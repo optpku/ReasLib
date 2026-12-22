@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NoncompactShrinkerMassClassification
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,15 +28,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance universalVolumeTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance universalVolumeCharted : ChartedSpace H F.M := F.charted
-local instance universalVolumeSmooth : IsManifold I ∞ F.M := F.smooth
-local instance universalVolumeC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance universalVolumeT2 : T2Space F.M := F.t2
-local instance universalVolumeSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem ancientKappaThree_reducedVolume_lower
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplaci
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.EigenCombination
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Analysis.Elliptic
@@ -106,11 +107,6 @@ def deTurckRemainderSection (g_bg : SmoothRiemannianMetric I M) {σ : ℝ}
   else
     0
 
-omit [BoundarylessManifold I M] in
-private lemma hCompact (g_bg : SmoothRiemannianMetric I M) :
-    IsCompactOperator (tensorResolventL2 (I := I) (M := M) g_bg 0 2) :=
-  tensorResolventL2_isCompactOperator (I := I) (M := M) g_bg 0 2
-
 def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1)) :
     TensorHs g_bg 0 2 (a : ℝ) :=
@@ -118,7 +114,7 @@ def deTurckGeometricN (g_bg : SmoothRiemannianMetric I M) (a : ℕ)
 
 @[simp] theorem deTurckGeometricN_coeff (g_bg : SmoothRiemannianMetric I M)
     (a : ℕ) (u : TensorHs (I := I) (M := M) g_bg 0 2 ((a : ℝ) + 1))
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g_bg 0 2) :
     (deTurckGeometricN (I := I) g_bg a u).coeff i =
       tensorL2Coeff (I := I) (M := M) (hCompact (I := I) g_bg)

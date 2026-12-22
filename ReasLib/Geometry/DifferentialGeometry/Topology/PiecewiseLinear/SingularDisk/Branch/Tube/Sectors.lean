@@ -148,11 +148,6 @@ theorem fourSpokeModelLeaf_add_three (k : Fin 4) :
   · change fourSpokeModelLeaf 2 = _
     simp [fourSpokeModelLeaf]
 
-theorem fourSpokeModelLeaf_norm (k : Fin 4) :
-    (fourSpokeModelLeaf k).1 * (fourSpokeModelLeaf k).1 +
-      (fourSpokeModelLeaf k).2 * (fourSpokeModelLeaf k).2 = 1 := by
-  rcases fourSpokeIndexCases k with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
-
 theorem fin_four_ne_add_one (k : Fin 4) : k ≠ k + 1 := by
   rcases fourSpokeIndexCases k with rfl | rfl | rfl | rfl <;> decide
 
@@ -188,7 +183,7 @@ theorem tubeLeafCoord_add_two (k : Fin 4) (p : ℝ × ℝ) :
   ring
 
 theorem tubeLeafCoord_self (k : Fin 4) : tubeLeafCoord k (fourSpokeModelLeaf k) = 1 :=
-  fourSpokeModelLeaf_norm k
+  fourSpokeModelLeaf_dot_self k
 
 theorem tubeLeafCoord_add_one_self (k : Fin 4) :
     tubeLeafCoord (k + 1) (fourSpokeModelLeaf k) = 0 := by
@@ -203,14 +198,14 @@ theorem tubeLeafCoord_self_add_one (k : Fin 4) :
 theorem tubeLeafCoord_add_one_add_one (k : Fin 4) :
     tubeLeafCoord (k + 1) (fourSpokeModelLeaf (k + 1)) = 1 := by
   rw [tubeLeafCoord_add_one, fourSpokeModelLeaf_add_one]
-  linear_combination fourSpokeModelLeaf_norm k
+  linear_combination fourSpokeModelLeaf_dot_self k
 
 theorem eq_tubeLeafCoord_smul_add (k : Fin 4) (p : ℝ × ℝ) :
     p = tubeLeafCoord k p • fourSpokeModelLeaf k +
       tubeLeafCoord (k + 1) p • fourSpokeModelLeaf (k + 1) := by
   rw [tubeLeafCoord_add_one, fourSpokeModelLeaf_add_one]
   obtain ⟨x, y⟩ := p
-  have hn := fourSpokeModelLeaf_norm k
+  have hn := fourSpokeModelLeaf_dot_self k
   refine Prod.ext ?_ ?_
   · simp only [tubeLeafCoord, Prod.fst_add, Prod.smul_fst, smul_eq_mul]
     linear_combination (-x) * hn
@@ -218,8 +213,8 @@ theorem eq_tubeLeafCoord_smul_add (k : Fin 4) (p : ℝ × ℝ) :
     linear_combination (-y) * hn
 
 theorem smul_fourSpokeModelLeaf_mem_spliceSquare_iff (k : Fin 4) (c : ℝ) :
-    c • fourSpokeModelLeaf k ∈ spliceSquare ↔ -1 ≤ c ∧ c ≤ 1 := by
-  rw [mem_spliceSquare]
+    c • fourSpokeModelLeaf k ∈ Set.symmetricUnitSquare ↔ -1 ≤ c ∧ c ≤ 1 := by
+  rw [Set.mem_symmetricUnitSquare]
   rcases fourSpokeIndexCases k with rfl | rfl | rfl | rfl <;>
     simp only [fourSpokeModelLeaf, Prod.smul_mk, smul_eq_mul, mul_one, mul_zero, mul_neg] <;>
     constructor <;> intro h <;> first
@@ -240,7 +235,7 @@ theorem smul_fourSpokeModelLeaf_mem_spliceSquareBoundary_iff (k : Fin 4) {c : �
        norm_num)
 
 theorem mem_tubeCellSphere_iff {p : (ℝ × ℝ) × ℝ} :
-    p ∈ tubeCellSphere ↔ (p.1 ∈ spliceSquare ∧ (p.2 = 0 ∨ p.2 = 1)) ∨
+    p ∈ tubeCellSphere ↔ (p.1 ∈ Set.symmetricUnitSquare ∧ (p.2 = 0 ∨ p.2 = 1)) ∨
       (p.1 ∈ spliceSquareBoundary ∧ 0 ≤ p.2 ∧ p.2 ≤ 1) := by
   simp only [tubeCellSphere, mem_union, mem_prod, mem_insert_iff, mem_singleton_iff, mem_Icc]
 

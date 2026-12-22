@@ -34,9 +34,6 @@ section Restriction
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance pointedSectionalRestrictionOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem riemannOp_restrictOpen_eq
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
@@ -71,57 +68,25 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedSectionalLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedSectionalLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedSectionalLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedSectionalLimitOne : IsManifold I 1 L.M :=
-  IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-local instance pointedSectionalLimitT2 : T2Space L.M := L.t2
-local instance pointedSectionalLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-local instance pointedSectionalApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedSectionalApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedSectionalApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedSectionalApproxOne (k : ℕ) :
-    IsManifold I 1 (X.obj k).M :=
-  IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-local instance pointedSectionalApproxT2 (k : ℕ) :
-    T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedSectionalApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianSeq.objTopology
 
-local instance pointedSectionalSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Φ k) := metricSourceDomainTopology Φ k
-local instance pointedSectionalSourceCharted (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Φ k) := metricSourceDomainChartedSpace Φ k
-local instance pointedSectionalSourceSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := metric_source_domain_smooth Φ k
-local instance pointedSectionalSourceOne (k : ℕ) :
-    IsManifold I 1 (MetricSourceDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricSourceDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedSectionalSourceT2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Φ k) := metric_source_domain_t2 Φ k
-local instance pointedSectionalSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
-  metric_source_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Φ k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricSourceDomainTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricSourceDomainChartedSpace
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_source_domain_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_source_domain_t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactSource
 
-local instance pointedSectionalTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Φ k) := metricTargetDomainTopology Φ k
-local instance pointedSectionalTargetCharted (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Φ k) := metricTargetDomainChartedSpace Φ k
-local instance pointedSectionalTargetSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) := metric_target_domain_smooth Φ k
-local instance pointedSectionalTargetOne (k : ℕ) :
-    IsManifold I 1 (MetricTargetDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricTargetDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedSectionalTargetT2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Φ k) := metric_target_domain_t2 Φ k
-local instance pointedSectionalTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
-  metric_target_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Φ k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricTargetDomainTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricTargetDomainChartedSpace
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_target_domain_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_target_domain_t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactTarget
 
 variable {Φ}
 

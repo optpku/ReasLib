@@ -110,7 +110,7 @@ theorem derivFiber_zero
   intro z
   -- `inr z = (0, z)`, `centerStable d.L (0, z) = (0, L z)`, and `snd (0, L z) = L z`.
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply,
-    LocalCutoff.centerStable_apply, ContinuousLinearMap.coe_snd', Prod.snd_zero]
+    LocalCutoff.centerStable_apply, ContinuousLinearMap.coe_snd']
 
 /-- Along a continuous graph, the fiber derivative of a `C²` metric remainder varies
 continuously with the center coordinate. -/

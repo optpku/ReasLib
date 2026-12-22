@@ -19,7 +19,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
 
@@ -175,24 +175,5 @@ theorem not_exists_eqOn_canonicalProductChart (y : Sphere 2)
       exact mem_image_of_mem _ (mem_chart_source _ y))
   refine chartAt_middleLevel_extend_ne_zero ?_
   simpa only [e] using continuousLinearMap_eq_zero_of_eqOn_of_mem_nhds hmem hconst
-
-namespace SmoothCutCapTransition
-
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
-
-def middleSphereCuttingSeparation : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace (P.component (E.childParent c)).toClosedOrientedManifold.Carrier →
-      SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
-theorem childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.childCoreSimplyConnectedOfParent :=
-  fun c hpar => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (hsep c hpar)
-
-theorem componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation
-    (hsep : E.middleSphereCuttingSeparation) : E.ComponentwisePuncturedCoreOfParent :=
-  fun c hpar => hsep c hpar
-
-end SmoothCutCapTransition
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -45,10 +45,10 @@ theorem isEtaleAt_iff_exists_etale_away [FinitePresentation R S] (q : PrimeSpect
       ∃ g : S, g ∉ q.asIdeal ∧ Etale R (Localization.Away g) := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact exists_etale_of_isEtaleAt q.asIdeal
   · rintro ⟨g, hg, h⟩
-    letI := h
+    let := h
     exact (basicOpen_subset_etaleLocus_iff (R := R) (f := g)).mpr inferInstance hg
 
 namespace IsEtaleAt
@@ -62,7 +62,7 @@ theorem of_exists_etale_away
     (h_etale_away : ∃ g : S, g ∉ q ∧ Etale R (Localization.Away g)) :
     IsEtaleAt R q := by
   obtain ⟨g, hg, h⟩ := h_etale_away
-  letI := h
+  let := h
   exact (basicOpen_subset_etaleLocus_iff (R := R) (f := g)).mpr inferInstance
     (show (⟨q, inferInstance⟩ : PrimeSpectrum S) ∈ PrimeSpectrum.basicOpen g from hg)
 
@@ -77,7 +77,7 @@ theorem of_exists_etale_away
     (q : Ideal S) [q.IsPrime]
     (h_etale_away : ∃ g : S, g ∉ q ∧ Etale R (Localization.Away g)) :
     IsUnramifiedAt R q := by
-  haveI := IsEtaleAt.of_exists_etale_away q h_etale_away
+  have := IsEtaleAt.of_exists_etale_away q h_etale_away
   infer_instance
 
 end IsUnramifiedAt
@@ -92,17 +92,17 @@ theorem atPrime_of_exists_etale_away
     (h_etale_away : ∃ g : S, g ∉ q ∧ Etale R (Localization.Away g)) :
     EssFiniteType R (Localization.AtPrime q) := by
   obtain ⟨g, hg, h⟩ := h_etale_away
-  letI := h
+  let := h
   have hle : Submonoid.powers g ≤ q.primeCompl := Submonoid.powers_le.mpr hg
-  letI : Algebra (Localization.Away g) (Localization.AtPrime q) :=
+  let : Algebra (Localization.Away g) (Localization.AtPrime q) :=
     IsLocalization.localizationAlgebraOfSubmonoidLe _ _ _ _ hle
-  haveI : IsScalarTower S (Localization.Away g) (Localization.AtPrime q) :=
+  have : IsScalarTower S (Localization.Away g) (Localization.AtPrime q) :=
     IsLocalization.localization_isScalarTower_of_submonoid_le _ _ _ _ hle
-  haveI : IsScalarTower R (Localization.Away g) (Localization.AtPrime q) :=
+  have : IsScalarTower R (Localization.Away g) (Localization.AtPrime q) :=
     IsScalarTower.to₁₃₄ R S (Localization.Away g) (Localization.AtPrime q)
-  haveI := IsLocalization.isLocalization_of_submonoid_le
+  have := IsLocalization.isLocalization_of_submonoid_le
     (Localization.Away g) (Localization.AtPrime q) _ _ hle
-  haveI : EssFiniteType (Localization.Away g) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.Away g) (Localization.AtPrime q) :=
     .of_isLocalization _ (q.primeCompl.map (algebraMap S (Localization.Away g)))
   exact EssFiniteType.comp R (Localization.Away g) (Localization.AtPrime q)
 
@@ -122,12 +122,12 @@ theorem residueField_finite_of_exists_away
     letI : Algebra (q.under R).ResidueField q.ResidueField :=
       Ideal.ResidueField.algebraOfLiesOver (q.under R) q
     Module.Finite (q.under R).ResidueField q.ResidueField := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI := IsUnramifiedAt.of_exists_etale_away q h_etale_away
-  haveI := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have := IsUnramifiedAt.of_exists_etale_away q h_etale_away
+  have := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   exact inferInstanceAs (Module.Finite (ResidueField (Localization.AtPrime (q.under R)))
     (ResidueField (Localization.AtPrime q)))
@@ -141,12 +141,12 @@ theorem residueField_isSeparable_of_exists_away
     letI : Algebra (q.under R).ResidueField q.ResidueField :=
       Ideal.ResidueField.algebraOfLiesOver (q.under R) q
     Algebra.IsSeparable (q.under R).ResidueField q.ResidueField := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI := IsUnramifiedAt.of_exists_etale_away q h_etale_away
-  haveI := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have := IsUnramifiedAt.of_exists_etale_away q h_etale_away
+  have := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   exact inferInstanceAs (Algebra.IsSeparable (ResidueField (Localization.AtPrime (q.under R)))
     (ResidueField (Localization.AtPrime q)))
@@ -161,12 +161,12 @@ theorem map_eq_maximalIdeal_of_exists_away
     (h_etale_away : ∃ g : S, g ∉ q ∧ Etale R (Localization.Away g)) :
     (q.under R).map (algebraMap R (Localization.AtPrime q)) =
       maximalIdeal (Localization.AtPrime q) := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI := IsUnramifiedAt.of_exists_etale_away q h_etale_away
-  haveI := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have := IsUnramifiedAt.of_exists_etale_away q h_etale_away
+  have := EssFiniteType.atPrime_of_exists_etale_away q h_etale_away
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   have h := FormallyUnramified.map_maximalIdeal
     (R := Localization.AtPrime (q.under R)) (S := Localization.AtPrime q)
@@ -185,10 +185,10 @@ theorem map_eq_maximalIdeal
     [EssFiniteType R (Localization.AtPrime q)] :
     (q.under R).map (algebraMap R (Localization.AtPrime q)) =
       maximalIdeal (Localization.AtPrime q) := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   have h := FormallyUnramified.map_maximalIdeal
     (R := Localization.AtPrime (q.under R)) (S := Localization.AtPrime q)
@@ -204,10 +204,10 @@ theorem residueField_finite
     letI : Algebra (q.under R).ResidueField q.ResidueField :=
       Ideal.ResidueField.algebraOfLiesOver (q.under R) q
     Module.Finite (q.under R).ResidueField q.ResidueField := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   exact inferInstanceAs (Module.Finite (ResidueField (Localization.AtPrime (q.under R)))
     (ResidueField (Localization.AtPrime q)))
@@ -221,10 +221,10 @@ theorem residueField_isSeparable
     letI : Algebra (q.under R).ResidueField q.ResidueField :=
       Ideal.ResidueField.algebraOfLiesOver (q.under R) q
     Algebra.IsSeparable (q.under R).ResidueField q.ResidueField := by
-  letI := Localization.AtPrime.algebraOfLiesOver (q.under R) q
-  haveI : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  let := Localization.AtPrime.algebraOfLiesOver (q.under R) q
+  have : FormallyUnramified (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_restrictScalars R _ _
-  haveI : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
+  have : EssFiniteType (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
     .of_comp R _ _
   exact inferInstanceAs (Algebra.IsSeparable (ResidueField (Localization.AtPrime (q.under R)))
     (ResidueField (Localization.AtPrime q)))

@@ -55,7 +55,7 @@ theorem rank_le_half_width_of_vanishing_qfold_column_products
     by_contra! h
     exact hx (Subtype.ext (funext fun j ↦ h (eval j) ⟨j, rfl⟩))
   obtain ⟨ι, pivot, hpivot, hbspan, hli⟩ := exists_linearIndependent' K eval
-  letI : Fintype ι := Fintype.ofInjective pivot hpivot
+  let : Fintype ι := Fintype.ofInjective pivot hpivot
   let b := Module.Basis.mk hli (by rw [hbspan, hspan])
   let x (i : ι) : V := (Module.evalEquiv K V).symm (b.dualBasis i)
   have hx (i j : ι) : (x i : Fin m → K) (pivot j) = if j = i then 1 else 0 := by

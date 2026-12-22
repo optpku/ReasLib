@@ -23,13 +23,13 @@ private noncomputable def amalgamatedProductCollapse
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))] :
     Monoid.PushoutI (fundamentalGroupAmalgamation U V x₀ hx₀) →*
-      FundamentalGroup U (leftBasepoint U x₀ hx₀.1) :=
+      FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) :=
   Monoid.PushoutI.lift
     (fun i => match i with
       | false => MonoidHom.id _
       | true => 1)
     (1 : FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀) →*
-      FundamentalGroup U (leftBasepoint U x₀ hx₀.1))
+      FundamentalGroup U (subsetBasepoint U x₀ hx₀.1))
     (by intro i; exact Subsingleton.elim _ _)
 
 private theorem amalgamatedProductCollapse_comp_of_false
@@ -45,7 +45,7 @@ private theorem amalgamatedProductCollapse_comp_of_false
 private theorem of_false_comp_amalgamatedProductCollapse
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))]
-    [Subsingleton (FundamentalGroup V (rightBasepoint V x₀ hx₀.2))] :
+    [Subsingleton (FundamentalGroup V (subsetBasepoint V x₀ hx₀.2))] :
     (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false).comp
         (amalgamatedProductCollapse U V x₀ hx₀) =
       MonoidHom.id _ := by
@@ -66,9 +66,9 @@ private theorem of_false_comp_amalgamatedProductCollapse
 private noncomputable def amalgamatedProductEquivLeft
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [Subsingleton (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))]
-    [Subsingleton (FundamentalGroup V (rightBasepoint V x₀ hx₀.2))] :
+    [Subsingleton (FundamentalGroup V (subsetBasepoint V x₀ hx₀.2))] :
     Monoid.PushoutI (fundamentalGroupAmalgamation U V x₀ hx₀) ≃*
-      FundamentalGroup U (leftBasepoint U x₀ hx₀.1) :=
+      FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) :=
   MonoidHom.toMulEquiv
     (amalgamatedProductCollapse U V x₀ hx₀)
     (Monoid.PushoutI.of (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false)
@@ -79,7 +79,7 @@ noncomputable def fundamentalGroupEquivOfOpenCover
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [SimplyConnectedSpace V] [SimplyConnectedSpace (↑(U ∩ V))] :
-    FundamentalGroup X x₀ ≃* FundamentalGroup U (leftBasepoint U x₀ hx₀.1) :=
+    FundamentalGroup X x₀ ≃* FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) :=
   (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x₀ hx₀).symm.trans
     (amalgamatedProductEquivLeft U V x₀ hx₀)
 
@@ -87,7 +87,7 @@ theorem subsingleton_fundamentalGroup_of_open_cover
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [SimplyConnectedSpace V] [SimplyConnectedSpace (↑(U ∩ V))]
-    (h : Subsingleton (FundamentalGroup U (leftBasepoint U x₀ hx₀.1))) :
+    (h : Subsingleton (FundamentalGroup U (subsetBasepoint U x₀ hx₀.1))) :
     Subsingleton (FundamentalGroup X x₀) :=
   (fundamentalGroupEquivOfOpenCover U V hU hV hcover x₀ hx₀).subsingleton
 

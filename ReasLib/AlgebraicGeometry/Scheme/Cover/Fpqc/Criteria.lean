@@ -114,7 +114,7 @@ private theorem imageCover_iff_isCompactOpenCovered (X : ι → Over T) (U : T.O
     · rintro ⟨i, y, hy, rfl⟩
       refine ⟨i, ?_, y, hy, rfl⟩
       intro hi
-      simpa [hi] using hy
+      simp [hi] at hy
   · rintro ⟨s, hs, V, hc, heq⟩
     let W : (i : ι) → (X i).left.Opens := fun i ↦ if hi : i ∈ s then V i hi else ⊥
     refine ⟨W, hs.subset ?_, ?_, ?_⟩
@@ -132,7 +132,7 @@ private theorem imageCover_iff_isCompactOpenCovered (X : ι → Over T) (U : T.O
       · rintro ⟨i, ht⟩
         by_cases hi : i ∈ s
         · exact ⟨i, hi, by simpa [W, hi] using ht⟩
-        · simpa [W, hi] using ht
+        · simp [W, hi] at ht
       · rintro ⟨i, hi, ht⟩
         exact ⟨i, by simpa [W, hi] using ht⟩
 
@@ -140,7 +140,7 @@ private theorem isCompact_inf_preimage {Y : Scheme.{u}} (f : Y ⟶ T)
     (V : Y.Opens) (hV : IsCompact (V : Set Y)) [QuasiSeparatedSpace T]
     (W : T.Opens) (hW : IsCompact (W : Set T)) :
     IsCompact (V ⊓ f ⁻¹ᵁ W : Set Y) := by
-  letI : CompactSpace V := isCompact_iff_compactSpace.mp hV
+  let : CompactSpace V := isCompact_iff_compactSpace.mp hV
   have hc := (V.ι ≫ f).isCompact_preimage hW
   convert hc.image V.ι.continuous using 1
   ext y
@@ -156,8 +156,8 @@ private theorem isCompact_inf_preimage_of_isAffineOpen {Y : Scheme.{u}} (f : Y �
     (W : T.Opens) (hW : IsCompact (W : Set T))
     (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ U) :
     IsCompact (V ⊓ f ⁻¹ᵁ W : Set Y) := by
-  letI : CompactSpace V := isCompact_iff_compactSpace.mp hV
-  letI : IsAffine U.toScheme := hU
+  let : CompactSpace V := isCompact_iff_compactSpace.mp hV
+  let : IsAffine U.toScheme := hU
   have hcW : IsCompact (U.ι ⁻¹ᵁ W : Set U) :=
     U.ι.isOpenEmbedding.isEmbedding.isInducing.isCompact_preimage' hW
       (by simpa using hWU)

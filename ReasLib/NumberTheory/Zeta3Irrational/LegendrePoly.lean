@@ -34,13 +34,13 @@ lemma Finsum_iterate_deriv [CommRing R] (k : ℕ) (h : ℕ → ℕ) :
     derivative^[k] (∑ m ∈ Finset.range (k + 1), (h m) • ((-1) ^ m : R[X]) * X ^ (k + m)) =
     ∑ m ∈ Finset.range (k + 1), (h m) • (-1) ^ m * derivative^[k] (X ^ (k + m)) := by
   induction' k + 1 with n hn
-  · simp only [Nat.zero_eq, Finset.range_zero, Finset.sum_empty, iterate_map_zero]
+  · simp only [Finset.range_zero, Finset.sum_empty, iterate_map_zero]
   · rw[Finset.sum_range, Finset.sum_range, Fin.sum_univ_castSucc, Fin.sum_univ_castSucc] at *
     simp only [Fin.val_castSucc, Fin.val_last, iterate_map_add, hn, add_right_inj]
     rw [nsmul_eq_mul, mul_assoc, ← nsmul_eq_mul, Polynomial.iterate_derivative_smul, nsmul_eq_mul,
       mul_assoc]
     rcases n.even_or_odd with (hn1 | hn2)
-    · simp_all only [nsmul_eq_mul, Int.even_coe_nat, Even.neg_pow, one_pow, one_mul]
+    · simp_all only [nsmul_eq_mul, Even.neg_pow, one_pow, one_mul]
     · rw [Odd.neg_one_pow]
       simp only [neg_mul, one_mul, iterate_map_neg, mul_neg]
       exact_mod_cast hn2
@@ -159,7 +159,7 @@ theorem differentiableAt_inv_special {x a : ℝ} {n : ℕ}
       rw [← mul_assoc, ← mul_div_assoc, ← pow_two]
       positivity
   · have : |q / 2 + x - x| < q := by
-      simp only [one_div, add_sub_cancel_right]
+      simp only [add_sub_cancel_right]
       rw [show |(q / 2 : ℝ)| = (q / 2 : ℝ) by exact abs_eq_self.2 (by linarith)]
       linarith
     specialize qqq this
@@ -205,8 +205,7 @@ lemma n_derivative {a : ℝ} (n : ℕ) (ha : a > 0) : deriv^[n] (fun x ↦ 1 / (
       apply deriv_zero_of_not_differentiableAt
       exact differentiableAt_inv_special ha h
     · rw [Function.iterate_succ_apply', hn, deriv_fun_div]
-      · simp only [differentiableAt_const, deriv_mul, deriv_const', zero_mul, deriv_fun_pow,
-        mul_zero, add_zero, zero_sub]
+      · simp only [deriv_const', zero_mul, zero_sub]
         rw [div_eq_div_iff]
         · rw [deriv_fun_pow, deriv_const_sub, deriv_const_mul]
           · simp only [Nat.cast_add, Nat.cast_one, add_tsub_cancel_right, deriv_id'', mul_one,
@@ -295,7 +294,7 @@ lemma n_derivative' {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 0 1) (hz : z ∈ S
     rcases eq_or_ne (1 - (1 - x * y) * z) 0 with (h | hne)
     · simp only [h, ne_eq, add_eq_zero, one_ne_zero, and_false, not_false_eq_true,
       zero_pow, div_zero]
-      simp only [Set.mem_Ioo, Set.mem_Icc] at hx hz
+      simp only [Set.mem_Ioo] at hx hz
       rw [Function.iterate_succ_apply', hn]
       apply deriv_zero_of_not_differentiableAt
       set c := (-1) ^ n * ↑n ! * (x * z) ^ n
@@ -308,8 +307,7 @@ lemma n_derivative' {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 0 1) (hz : z ∈ S
           nlinarith
       exact differentiableAt_inv_special' c x y z n hc hx hz h
     · rw [Function.iterate_succ_apply', hn, deriv_fun_div]
-      · simp only [differentiableAt_const, deriv_mul, deriv_const', zero_mul, deriv_fun_pow,
-        mul_zero, add_zero, zero_sub]
+      · simp only [deriv_const', zero_mul, zero_sub]
         have h : (fun y ↦ (1 - (1 - x * y) * z) ^ (n + 1)) = fun y ↦ (1 - z + x * z * y) ^ (n + 1) := by
           ext _; ring
         rw [div_eq_div_iff]
@@ -381,18 +379,18 @@ lemma shiftedLegendre_continuousOn {n m : ℕ} : ContinuousOn
   intro i _
   simp_rw [Algebra.smul_def, eval_mul]
   apply ContinuousOn.mul
-  · simp only [eq_natCast, eval_natCast, ge_iff_le, zero_le_one, Set.uIcc_of_le]
+  · simp only [eq_natCast, eval_natCast, zero_le_one, Set.uIcc_of_le]
     apply continuousOn_const
   · apply ContinuousOn.mul
     · simp_rw [Polynomial.iterate_derivative_X_pow_eq_smul]
-      simp only [eval_smul, eval_pow, eval_X, smul_eq_mul, ge_iff_le, zero_le_one,
+      simp only [eval_smul, eval_pow, eval_X, smul_eq_mul, zero_le_one,
         Set.uIcc_of_le]
       apply ContinuousOn.mul continuousOn_const (ContinuousOn.pow continuousOn_id _)
     · rw [show (1 - X : ℝ[X]) ^ n = (X ^ n : ℝ[X]).comp (1 - X) by simp,
         Polynomial.iterate_derivative_comp_one_sub_X (p := X ^ n),
         Polynomial.iterate_derivative_X_pow_eq_smul]
       simp only [smul_comp, pow_comp, X_comp, Algebra.mul_smul_comm, eval_smul, eval_mul,
-        eval_pow, eval_neg, eval_one, eval_sub, eval_X, smul_eq_mul, ge_iff_le, zero_le_one,
+        eval_pow, eval_neg, eval_one, eval_sub, eval_X, smul_eq_mul, zero_le_one,
         Set.uIcc_of_le]
       refine ContinuousOn.mul continuousOn_const (ContinuousOn.mul continuousOn_const ?_)
       apply ContinuousOn.pow (ContinuousOn.sub continuousOn_const continuousOn_id)
@@ -434,8 +432,8 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
       (u' := fun u ↦ eval u (derivative ((⇑derivative)^[n - (m + 1)] (X ^ n * (1 - X) ^ n : ℝ[X]))))
       (v := fun u ↦ (deriv^[m] fun y ↦ 1 / (1 - (1 - x * y) * z)) u)]
     · rw [shiftedLegendre_poly_eval_one_eq_zero h₁, shiftedLegendre_poly_eval_zero_eq_zero h₁]
-      simp only [one_mul, one_div, zero_mul, sub_zero, sub_self, zero_sub,
-        Function.iterate_succ_apply', neg_inj]
+      simp only [one_div, zero_mul, sub_self, zero_sub,
+        Function.iterate_succ_apply']
     · apply shiftedLegendre_continuousOn
     · apply special_deriv_div_continuousOn hx hz
     · intro x _
@@ -536,8 +534,7 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
             Polynomial.iterate_derivative_comp_one_sub_X (p := X ^ n),
             Polynomial.iterate_derivative_X_pow_eq_smul]
           simp only [smul_comp, pow_comp, X_comp, Algebra.mul_smul_comm, eval_smul, eval_mul,
-            eval_pow, eval_neg, eval_one, eval_sub, eval_X, smul_eq_mul, ge_iff_le, zero_le_one,
-            Set.uIcc_of_le]
+            eval_pow, eval_neg, eval_one, eval_sub, eval_X, smul_eq_mul]
           refine ContinuousOn.mul continuousOn_const (ContinuousOn.mul continuousOn_const ?_)
           apply ContinuousOn.pow (ContinuousOn.sub continuousOn_const continuousOn_id)
     · have : deriv (deriv^[m] fun y ↦ 1 / (1 - (1 - x * y) * z)) =
@@ -561,7 +558,7 @@ lemma integral_legendre_mul_smooth_eq {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 
   rw [mul_assoc]
   congr
   obtain h := integral_shiftedLegendre_mul_smooth_eq_aux (n := n) (m := n) (by norm_num) hx hz
-  simp only [one_div, ge_iff_le, le_refl, tsub_eq_zero_of_le, Function.iterate_zero, id_eq,
+  simp only [one_div, le_refl, tsub_eq_zero_of_le, Function.iterate_zero, id_eq,
     eval_mul, eval_pow, eval_X, eval_sub, eval_one] at h
   rw [h]
   simp_rw [← mul_assoc]

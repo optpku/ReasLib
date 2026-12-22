@@ -19,7 +19,7 @@ theorem injective_fundamentalGroup_map_inter_of_open_cover
     (x : X) (hx : x ∈ U ∩ V)
     (hleft : Function.Injective (fundamentalGroupInterToLeft U V x hx).hom)
     (hright : Function.Injective (fundamentalGroupInterToRight U V x hx).hom) :
-    Function.Injective ((fundamentalGroupLeftToAmbient U x hx.1).hom.comp
+    Function.Injective ((fundamentalGroupToAmbient U x hx.1).hom.comp
       (fundamentalGroupInterToLeft U V x hx).hom) := by
   let φ := fundamentalGroupAmalgamation U V x hx
   have hφ : ∀ i, Function.Injective (φ i) := by
@@ -29,14 +29,14 @@ theorem injective_fundamentalGroup_map_inter_of_open_cover
     | true => exact hright
   let e := fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x hx
   have hvalue (q : FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) :
-      e (Monoid.PushoutI.base φ q) = (fundamentalGroupLeftToAmbient U x hx.1).hom
+      e (Monoid.PushoutI.base φ q) = (fundamentalGroupToAmbient U x hx.1).hom
         ((fundamentalGroupInterToLeft U V x hx).hom q) := by
     calc
       e (Monoid.PushoutI.base φ q) = e
           ((fundamentalGroupAmalgamatedProductLeft U V x hx).hom
             ((fundamentalGroupInterToLeft U V x hx).hom q)) :=
         congrArg e (Monoid.PushoutI.of_apply_eq_base φ false q).symm
-      _ = (fundamentalGroupLeftToAmbient U x hx.1).hom
+      _ = (fundamentalGroupToAmbient U x hx.1).hom
           ((fundamentalGroupInterToLeft U V x hx).hom q) :=
         DFunLike.congr_fun
           (fundamentalGroupEquivAmalgamatedProduct_comp_left U V hU hV hcover x hx) _
@@ -51,7 +51,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_open_cover
     [PathConnectedSpace U] [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))]
     (x : X) (hx : x ∈ U ∩ V)
     (g : FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx)) (hg : g ≠ 1)
-    (hnull : (fundamentalGroupLeftToAmbient U x hx.1).hom
+    (hnull : (fundamentalGroupToAmbient U x hx.1).hom
       ((fundamentalGroupInterToLeft U V x hx).hom g) = 1) :
     (∃ a : FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x hx),
       a ≠ 1 ∧ (fundamentalGroupInterToLeft U V x hx).hom a = 1) ∨

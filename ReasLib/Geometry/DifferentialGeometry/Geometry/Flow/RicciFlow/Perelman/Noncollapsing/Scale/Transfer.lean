@@ -132,7 +132,7 @@ theorem parabolicBall_kappa
     _ ≤ ENNReal.ofReal (Real.sqrt R) ^ Module.finrank Real E * B.volume :=
       mul_le_mul_right hB.2 _
 
-private theorem parabolicWindow
+protected theorem Internal.parabolicWindow
     (tau R : Real) (hR : 0 < R) (s q r : Real)
     (hq : q ∈ Set.Icc (s - (Real.sqrt R * r) ^ 2) s) :
     parabolicTime tau R q ∈
@@ -162,10 +162,10 @@ theorem parabolicBall_rm
   rcases hB with ⟨hwindow, hcurv⟩
   constructor
   · intro q hq
-    have hq_old := parabolicWindow tau R hR (s : Real) q B.radius hq
+    have hq_old := Internal.parabolicWindow tau R hR (s : Real) q B.radius hq
     exact hwindow hq_old
   · intro q hq x hx
-    have hq_old := parabolicWindow tau R hR (s : Real) q B.radius hq
+    have hq_old := Internal.parabolicWindow tau R hR (s : Real) q B.radius hq
     have hx_old : x ∈ B.setAt (parabolicTime tau R q) := by
       rw [← parabolicBall_setAt (I := I) S tau R hR htau s B q]
       exact hx
@@ -280,7 +280,7 @@ theorem backBall_kappa
     simpa only [a, n, mul_assoc, mul_left_comm, mul_comm] using hscaled
   exact (ENNReal.mul_le_mul_iff_right hfac0 hfactop).mp hscaled'
 
-private theorem backWindow
+protected theorem Internal.backWindow
     (tau R : Real) (hR : 0 < R) (s q r : Real)
     (hq : q ∈ Set.Icc
       (parabolicTime tau R s - (r / Real.sqrt R) ^ 2) (parabolicTime tau R s)) :
@@ -315,14 +315,14 @@ theorem backBall_rm
   · intro q hq
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backWindow tau R hR (s : Real) q B.radius hq
+      Internal.backWindow tau R hR (s : Real) q B.radius hq
     have hmem := hwindow hq_new
     change parabolicTime tau R q' ∈ D.carrier at hmem
     simpa only [q', parabolicTime_back (ne_of_gt hR)] using hmem
   · intro q hq x hx
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backWindow tau R hR (s : Real) q B.radius hq
+      Internal.backWindow tau R hR (s : Real) q B.radius hq
     have hset := backBall_setAt (I := I) S tau R hR htau s B q'
     rw [parabolicTime_back (ne_of_gt hR)] at hset
     have hx_new : x ∈ B.setAt q' := by

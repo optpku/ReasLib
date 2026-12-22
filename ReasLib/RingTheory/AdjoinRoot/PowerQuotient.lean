@@ -281,7 +281,7 @@ lemma finrank_pow
     Module.finrank (AdjoinRoot P) (AdjoinRoot (P ^ k)) = k := by
   classical
   -- Local instance justification (proof-local temporary data): Mathlib's field instance on the residue field uses the given irreducibility proof.
-  haveI : Fact (Irreducible P) := ⟨hP⟩
+  have : Fact (Irreducible P) := ⟨hP⟩
   have hdegPpos : 0 < P.natDegree :=
     natDegree_pos_iff_degree_pos.2 (degree_pos_of_irreducible hP)
   have finrank_base : Module.finrank 𝕜 (AdjoinRoot P) = P.natDegree :=
@@ -326,7 +326,7 @@ theorem exists_xPowAlgEquiv
         AdjoinRoot.mk (P ^ k) P := by
   classical
   -- Local instance justification (proof-local temporary data): Mathlib's field instance on the residue field uses the given irreducibility proof.
-  haveI : Fact (Irreducible P) := ⟨hP⟩
+  have : Fact (Irreducible P) := ⟨hP⟩
   let ψ : AdjoinRoot ((Polynomial.X : Polynomial (AdjoinRoot P)) ^ k) →ₐ[AdjoinRoot P]
       AdjoinRoot (P ^ k) :=
     AdjoinRoot.xPowAlgHom (P := P) (k := k)
@@ -354,13 +354,13 @@ theorem exists_xPowAlgEquiv
   have hψ_surj : Function.Surjective ψ := by
     -- Use the finite-dimensional linear algebra lemma over the field `AdjoinRoot P`.
     -- Local instance justification (proof-local temporary data): The power basis of the target gives finiteness over 𝕜.
-    haveI : Module.Finite 𝕜 (AdjoinRoot (P ^ k)) :=
+    have : Module.Finite 𝕜 (AdjoinRoot (P ^ k)) :=
       Module.Finite.of_basis (powerBasis (pow_ne_zero k hP.ne_zero)).basis
     -- Local instance justification (proof-local temporary data): The supplied tower transfers target finiteness to AdjoinRoot P.
-    haveI : Module.Finite (AdjoinRoot P) (AdjoinRoot (P ^ k)) :=
+    have : Module.Finite (AdjoinRoot P) (AdjoinRoot (P ^ k)) :=
       Module.Finite.right 𝕜 (AdjoinRoot P) (AdjoinRoot (P ^ k))
     -- Local instance justification (proof-local temporary data): The monic polynomial X ^ k gives a finite power basis.
-    haveI : Module.Finite (AdjoinRoot P)
+    have : Module.Finite (AdjoinRoot P)
         (AdjoinRoot ((X : Polynomial (AdjoinRoot P)) ^ k)) :=
       (monic_X.pow k).finite_adjoinRoot
     have hsurj_lin :
@@ -381,9 +381,9 @@ private theorem exists_xPowAlgEquiv_restrictScalars
   obtain ⟨S, ⟨eS⟩⟩ := exists_algEquiv_subalgebra_pow P hP hP' k hk
   let f : AdjoinRoot P →ₐ[𝕜] AdjoinRoot (P ^ k) := S.val.comp eS.toAlgHom
   -- Local instance justification (noncanonical choice): The chosen coefficient embedding defines the algebra structure on the power quotient in this proof.
-  letI : Algebra (AdjoinRoot P) (AdjoinRoot (P ^ k)) := f.toRingHom.toAlgebra
+  let : Algebra (AdjoinRoot P) (AdjoinRoot (P ^ k)) := f.toRingHom.toAlgebra
   -- Local instance justification (proof-local temporary data): The chosen embedding commutes with base scalars, so the algebra structure just constructed forms a scalar tower.
-  haveI : IsScalarTower 𝕜 (AdjoinRoot P) (AdjoinRoot (P ^ k)) :=
+  have : IsScalarTower 𝕜 (AdjoinRoot P) (AdjoinRoot (P ^ k)) :=
     IsScalarTower.of_algebraMap_eq fun x => by
       simpa [RingHom.algebraMap_toAlgebra] using (f.commutes x).symm
   obtain ⟨e, -⟩ := exists_xPowAlgEquiv P hP hP' k hk
@@ -403,9 +403,9 @@ theorem nonempty_ringEquiv_pow_iff
   obtain ⟨e₁⟩ := exists_xPowAlgEquiv_restrictScalars P₁ hP₁ hP₁' k hk
   obtain ⟨e₂⟩ := exists_xPowAlgEquiv_restrictScalars P₂ hP₂ hP₂' k hk
   -- Local instance justification (proof-local temporary data): The given irreducibility proofs provide the field structures on the two coefficient quotients for truncation classification.
-  haveI : Fact (Irreducible P₁) := ⟨hP₁⟩
+  have : Fact (Irreducible P₁) := ⟨hP₁⟩
   -- Local instance justification (proof-local temporary data): The second coefficient quotient is a field by its own given irreducibility proof.
-  haveI : Fact (Irreducible P₂) := ⟨hP₂⟩
+  have : Fact (Irreducible P₂) := ⟨hP₂⟩
   have h := nonempty_ringEquiv_xPow_iff (AdjoinRoot P₁) (AdjoinRoot P₂) k hk
   constructor
   · rintro ⟨e⟩
@@ -428,9 +428,9 @@ theorem nonempty_algEquiv_pow_iff
   obtain ⟨e₁⟩ := exists_xPowAlgEquiv_restrictScalars P₁ hP₁ hP₁' k hk
   obtain ⟨e₂⟩ := exists_xPowAlgEquiv_restrictScalars P₂ hP₂ hP₂' k hk
   -- Local instance justification (proof-local temporary data): The given irreducibility proofs provide the field structures on the two coefficient quotients for truncation classification.
-  haveI : Fact (Irreducible P₁) := ⟨hP₁⟩
+  have : Fact (Irreducible P₁) := ⟨hP₁⟩
   -- Local instance justification (proof-local temporary data): The second coefficient quotient is a field by its own given irreducibility proof.
-  haveI : Fact (Irreducible P₂) := ⟨hP₂⟩
+  have : Fact (Irreducible P₂) := ⟨hP₂⟩
   have h := nonempty_algEquiv_xPow_iff (𝕜 := 𝕜) (AdjoinRoot P₁) (AdjoinRoot P₂) k hk
   constructor
   · rintro ⟨e⟩

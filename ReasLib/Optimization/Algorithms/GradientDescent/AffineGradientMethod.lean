@@ -46,7 +46,7 @@ def affine_gradient_step
     (A : E →ₗ[ℝ] E) (b : E) (Lf2 : Set.Ioi (0 : ℝ)) (x : E) :
     affine_gradient_step A b Lf2 x =
       x - ((Lf2 : ℝ)⁻¹) • (A x + b) := by
-  simp [affine_gradient_step, sub_eq_add_neg, smul_add, add_assoc, add_left_comm, add_comm]
+  simp [affine_gradient_step, sub_eq_add_neg, smul_add, add_left_comm, add_comm]
 
 /-- The affine-gradient trajectory starts at `x0` and recursively applies the affine step
 with linear part `A`, offset `b`, and positive parameter `Lf2`. -/

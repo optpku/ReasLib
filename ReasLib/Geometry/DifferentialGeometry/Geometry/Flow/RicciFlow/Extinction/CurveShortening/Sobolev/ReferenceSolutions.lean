@@ -83,15 +83,6 @@ private theorem precomposed_reference_coefficient_bounds
   · intro p t z
     exact extendClosedBall_apply hρ.le _ t z.val z.property
 
-private theorem scaled_coefficient_radius_bounds
-    (m Q J Ca : ℝ≥0) {R : ℝ} (hR : 0 < R)
-    (hCa : (Ca : ℝ) * R ≤ 1 / (32 * ((m : ℝ) * Q + 1))) :
-    let ρ := R / (1 + (J : ℝ))
-    0 < ρ ∧ ρ ≤ R ∧ (J : ℝ) * ρ ≤ R ∧
-      ((m : ℝ) * (2 * Ca * (1 + (J : ℝ))) * Q) * ρ ≤ 1 / 16 ∧
-      ((m : ℝ) * (Ca * J) * Q) * ρ ≤ 1 / 16 := by
-  exact QuasiLinear.precomp_radius_smallness m Q J Ca hR hCa
-
 private theorem circle_laplacian_add_shifted_remainder
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

@@ -28,7 +28,6 @@ open scoped BigOperators
 
 public section
 
-
 /-- The real `0,1` value corresponding to a Boolean entry. -/
 def bool_entry (b : Bool) : ℝ :=
   if b then 1 else 0
@@ -230,17 +229,6 @@ same binary pattern. -/
 @[simp] theorem identical_block_aggregate_lambda_apply {m p : ℕ}
     (lam : Fin p → (Fin m → Bool) → ℝ) (v : Fin m → Bool) :
     identical_block_aggregate_lambda lam v = ∑ j, lam j v := by simp [identical_block_aggregate_lambda]
-
-/-- The `j`th block family `Q_j` in the identical-block decomposition is exactly the finite `0,1` knapsack family
-defined by the inequality `∑_i t_ij v_i ≤ T_j`. -/
-theorem block_patterns_are_knapsack {m n : ℕ}
-    (t : Fin m → Fin n → ℝ) (T : Fin n → ℝ) (j : Fin n) {v : Fin m → Bool} :
-    v ∈ generalized_assignment_block_patterns t T j ↔
-      ∑ i, t i j * bool_entry (v i) ≤ T j := by
-  simpa using
-    (mem_generalized_assignment_block_patterns_iff :
-      v ∈ generalized_assignment_block_patterns t T j ↔
-        ∑ i, t i j * bool_entry (v i) ≤ T j)
 
 /-- A Dantzig-Wolfe feasible family `λ^j_v` for the generalized assignment
 blocks projects to a feasible point of the original linear-programming relaxation. -/

@@ -19,7 +19,6 @@ def RadialOn {X : Type*} [PseudoMetricSpace X]
     (o : X) (curve : ℝ → X) (T : ℝ) : Prop :=
   ∀ r ∈ Icc (0 : ℝ) T, dist o (curve r) = r
 
-
 def squaredDistanceDefect {X : Type*} [PseudoMetricSpace X]
     (α β : ℝ → X) (s t : ℝ) : ℝ :=
   s ^ 2 + t ^ 2 - dist (α s) (β t) ^ 2
@@ -30,7 +29,7 @@ theorem radial_sideInequalities {X : Type*} [PseudoMetricSpace X]
     |s - t| ≤ dist (α s) (β t) ∧
       dist (α s) (β t) ≤ s + t := by
   simpa only [hαs, hβt] using
-    metricComparisonAngle_sideInequalities (α s) o (β t)
+    Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities (α s) o (β t)
 
 theorem cos_metricComparisonAngle_of_radial
     {X : Type*} [PseudoMetricSpace X]
@@ -88,10 +87,10 @@ theorem metricComparisonAngle_antitone_fst_of_convex_defect
     exact hscaled
   have hθ1 : metricComparisonAngle (α s₁) o (β t) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   have hθ2 : metricComparisonAngle (α s₂) o (β t) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   rw [← Real.arccos_cos hθ2.1 hθ2.2,
     ← Real.arccos_cos hθ1.1 hθ1.2]
   exact Real.arccos_le_arccos hcos
@@ -154,10 +153,10 @@ theorem metricComparisonAngle_antitone_snd_of_convex_defect
     exact hscaled
   have hθ1 : metricComparisonAngle (α s) o (β t₁) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   have hθ2 : metricComparisonAngle (α s) o (β t₂) ∈
       Icc (0 : ℝ) Real.pi := by
-    exact comparisonAngle_mem_Icc _ _ _
+    exact Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
   rw [← Real.arccos_cos hθ2.1 hθ2.2,
     ← Real.arccos_cos hθ1.1 hθ1.2]
   exact Real.arccos_le_arccos hcos

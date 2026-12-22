@@ -14,7 +14,6 @@ import Mathlib.MeasureTheory.Covering.DensityTheorem
 import Mathlib.MeasureTheory.Integral.Average
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.RieszKernel
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
@@ -27,7 +26,6 @@ namespace EuclideanMorrey
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
 
 omit [NeZero d] in
 private lemma continuous_norm_fderiv {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
@@ -714,20 +712,6 @@ lemma norm_fderiv_eq_norm_partials_local
       _ = (WithLp.toLp 2
             (fun j : Fin d => (fderiv ℝ ψ y) (EuclideanSpace.single j 1))) i := by simp
   rw [h_fderiv_norm_eq_v, h_v_eq_components]
-
-omit [NeZero d] in
-lemma euclidean_norm_le_sum_norms (v : E) :
-    ‖v‖ ≤ ∑ i : Fin d, ‖v i‖ := by
-  classical
-  have h_v_sum :
-      v = ∑ i : Fin d, EuclideanSpace.single i (v i) := by
-    ext j
-    simp [Finset.sum_apply]
-  conv_lhs => rw [h_v_sum]
-  refine (norm_sum_le _ _).trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  simp
 
 private theorem smooth_holder_bound_unit_ball_components
     {p : ℝ} (hp : (d : ℝ) < p)

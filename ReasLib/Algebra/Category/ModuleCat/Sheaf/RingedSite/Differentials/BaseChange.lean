@@ -40,6 +40,6 @@ variable {phi' : O₁' ⟶ O₂'} {b : O₂ ⟶ O₂'}
 
 /-- Restriction of module presheaves along the lower edge of a square of ring sheaves. -/
 abbrev presheafRestriction (b : O₂ ⟶ O₂') :=
-  PresheafOfModules.restrictScalars (ringSheafMap b).hom
+  PresheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap b).hom
 
 end SheafOfModules.RingedSite.RelativeDifferentials

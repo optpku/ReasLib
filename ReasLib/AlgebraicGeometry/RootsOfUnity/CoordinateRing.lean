@@ -61,7 +61,7 @@ theorem generator_pow (n : ℕ) : generator.{u} n ^ n = 1 := by
   have hrel : Polynomial.X ^ n - (1 : Polynomial (ULift.{u} ℤ)) ∈
       ({Polynomial.X ^ n - (1 : Polynomial (ULift.{u} ℤ))} :
         Set (Polynomial (ULift.{u} ℤ))) := Set.mem_singleton _
-  simpa [relationIdeal] using Ideal.subset_span hrel
+  simp [relationIdeal]
 
 /-- Evaluation at an `n`th root annihilates the roots-of-unity relation. -/
 private theorem eval₂_eq_zero_of_mem_relationIdeal

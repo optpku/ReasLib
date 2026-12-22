@@ -78,7 +78,6 @@ def forwardUniquenessAvec (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t :
   christoffelDiffSpeed (I := I) (chartFrameInv (I := I) g₁) (chartFrameInv (I := I) g₂)
     (chartNablaRic (I := I) g₁) (chartNablaRic (I := I) g₂) t x
 
-
 def forwardUniquenessSvec (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t : Real) (y : M) :
     TangentSpace I y →L[Real] TangentSpace I y →L[Real] TangentSpace I y →L[Real]
       TangentSpace I y :=
@@ -89,7 +88,6 @@ def forwardUniquenessSvec (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t :
 def forwardUniquenessUflux (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t : Real) :
     Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 5 :=
   sdecUflux (I := I) g₁ g₂ (forwardUniquenessTf (I := I) g₁) (forwardUniquenessTf (I := I) g₂) (forwardUniquenessSfield (I := I) g₁ g₂) t
-
 
 def forwardUniquenessRem (g₁ g₂ : Real → SmoothRiemannianMetric I M) (t : Real) (x : M) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
@@ -156,7 +154,6 @@ private theorem forwardUniquenessInv_real (g : Real → SmoothRiemannianMetric I
   rw [hbasis]
   exact coordInvReal (I := I) (solutionOfMetric (I := I) (D := refD) g) x t
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [CompactSpace M] in
 theorem forwardUniquenessB_low (gN g : Real → SmoothRiemannianMetric I M)
@@ -196,7 +193,7 @@ theorem forwardUniquenessB_low (gN g : Real → SmoothRiemannianMetric I M)
         gInv e q * gInv f r *
           forwardUniquenessRm04 (I := I) g t x a e b f *
             forwardUniquenessRm04 (I := I) g t x c q d r) = _
-    rw [DifferentialGeometry.Tensor.SlotAlgebra.sum_rotate4_two]
+    rw [Fintype.sum_comm_blocks]
     refine Finset.sum_congr rfl fun f _ => ?_
     refine Finset.sum_congr rfl fun r _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_
@@ -219,7 +216,6 @@ theorem forwardUniquenessB_low (gN g : Real → SmoothRiemannianMetric I M)
   rw [hslots] at hcomp
   conv_lhs => rw [Tensor0SSpace.eval_eq]
   rw [hcomp, hB i j k l, hB i j l k, hB i k j l, hB i l j k]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessDrift_low (gN g : Real → SmoothRiemannianMetric I M)
@@ -251,7 +247,6 @@ theorem forwardUniquenessDrift_low (gN g : Real → SmoothRiemannianMetric I M)
         t x i j k l
   rw [ricciDrift_comp (I := I) (g t) basis gInv hinv]
   simp only [riemann04RicciDriftInFrame, hUp, forwardUniquenessRm04_real, basis]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessSpeed_low (g : Real → SmoothRiemannianMetric I M)
@@ -287,7 +282,7 @@ theorem forwardUniquenessSpeed_low (g : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [CompactSpace M] in
-private theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+protected theorem Internal.forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -311,7 +306,7 @@ private theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemanni
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+protected theorem Internal.forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -334,7 +329,7 @@ private theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiem
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
-private theorem lowerRm_cross
+protected theorem Internal.lowerRm_cross
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     lowerTri (I := I) (metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x) =
@@ -405,7 +400,6 @@ private theorem cwaSum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSp
       simp only [Finset.sum_insert hi]
       exact (h i (Finset.mem_insert_self i s)).add
         (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
@@ -526,7 +520,6 @@ theorem forwardUniquenessGamma (g₁ g₂ : Real → SmoothRiemannianMetric I M)
           ((forwardUniquenessAvec (I := I) g₁ g₂ t x (chartFrame I x j x)) (chartFrame I x i x))) t :=
   gamma_of_gram (I := I) g₁ g₂ hab hjoint₁ hjoint₂ hpde₁ hpde₂
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
 theorem forwardUniquenessRm (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} {hab : a < b}
@@ -562,7 +555,6 @@ theorem forwardUniquenessRm (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a
     (fun s hs y U W => (pde_hasDerivAt (I := I) g₁ hpde₁ (hsub' hs) y U W).hasDerivWithinAt)
     (fun s hs y U W => (pde_hasDerivAt (I := I) g₂ hpde₂ (hsub' hs) y U W).hasDerivWithinAt)
     t ⟨ht0, ht.2⟩ x X Y Z
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
@@ -777,7 +769,6 @@ private theorem forwardUniquenessMetricSqD (g₁ g₂ : Real → SmoothRiemannia
       (pde_hasDerivAt (I := I) g₂ hpde₂ ht x))
   simpa only [metricDiffSq_def] using hbase.deriv
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private theorem forwardUniquenessConnSqD (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
     (hjoint₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -810,7 +801,6 @@ private theorem forwardUniquenessConnSqD (g₁ g₂ : Real → SmoothRiemannianM
       (forwardUniquenessGamma (I := I) g₁ g₂ hab hjoint₁ hjoint₂ hpde₁ hpde₂ t ht x))
   simpa only [connectionDifferenceSq_def] using hbase.deriv
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
 private theorem forwardUniquenessRmSqD (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} {hab : a < b}
@@ -839,7 +829,6 @@ private theorem forwardUniquenessRmSqD (g₁ g₂ : Real → SmoothRiemannianMet
       (pde_hasDerivAt (I := I) g₁ hpde₁ ht x)
       (forwardUniquenessRm (I := I) g₁ g₂ hS₁ hS₂ hpde₁ hpde₂ t ht x))
   simpa only [rmDiffSq_def] using hbase.deriv
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessPairInt (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -881,7 +870,6 @@ theorem forwardUniquenessPairInt (g₁ g₂ : Real → SmoothRiemannianMetric I 
       (fun r x => rmDiffSq (I := I) (g₁ r) (g₂ r) x)
       (rmDiffSq_jointContMDiffOn (I := I) g₁ g₂ hgram₁ (forwardUniquenessGramIoo (I := I) g₂ hjoint₂))).sub
     (forwardUniquenessReactCont (I := I) g₁ g₂ hgram₁ hpde₁ ht)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessRemInt (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -953,7 +941,7 @@ theorem forwardUniquenessRemInt (g₁ g₂ : Real → SmoothRiemannianMetric I M
       (forwardUniquenessSfield (I := I) g₁ g₂ t)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem forwardUniquenessTraceRd {x : M} {t : Real}
+protected theorem Internal.forwardUniquenessTraceRd {x : M} {t : Real}
     (g : Real → SmoothRiemannianMetric I M)
     (Q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (hg : ∀ X Y : TangentSpace I x,
@@ -1045,7 +1033,7 @@ private theorem forwardUniquenessTraceCont (g₁ : Real → SmoothRiemannianMetr
         (CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₁ t))
           (metricCov_smooth (I := I) (g₁ t)) x) := by
     funext x
-    rw [forwardUniquenessTraceRd (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
+    rw [Internal.forwardUniquenessTraceRd (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
       (pde_hasDerivAt (I := I) g₁ hpde₁ ht x)]
     have hval : metricTracePair0SAt (I := I) (g₁ t) (metricRicciAt (I := I) (g₁ t) x) =
         inner0S (I := I) (g₁ t) x 2 (metricTensorField (I := I) (g₁ t) x)
@@ -1059,7 +1047,6 @@ private theorem forwardUniquenessTraceCont (g₁ : Real → SmoothRiemannianMetr
     (metricTensorField (I := I) (g₁ t))
     (CovariantDerivative.ricciSection (I := I) (metricCov (I := I) (g₁ t))
       (metricCov_smooth (I := I) (g₁ t))))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessRestInt (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1107,7 +1094,6 @@ theorem forwardUniquenessRestInt (g₁ g₂ : Real → SmoothRiemannianMetric I 
   exact (continuous_const.mul (forwardUniquenessTraceCont (I := I) g₁ hpde₁ ht)).mul
     (dens_continuous (I := I) g₁ g₂ t)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessEnergyDeriv (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
     (hjoint₁ : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -1145,7 +1131,6 @@ theorem forwardUniquenessEnergyDeriv (g₁ g₂ : Real → SmoothRiemannianMetri
     (fun x => rmSpeed_hasDerivAt (I := I) g₁ g₂ (forwardUniquenessSvec (I := I) g₁ g₂)
       (pde_hasDerivAt (I := I) g₁ hpde₁ ht x)
       (forwardUniquenessRm (I := I) g₁ g₂ hS₁ hS₂ hpde₁ hpde₂ t ht x))
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessEnergyCont (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1245,7 +1230,7 @@ theorem forwardUniquenessVolSlab (g₁ : Real → SmoothRiemannianMetric I M) {a
     fun x₀ i j => (h1smooth x₀ i j).mono (Set.prod_mono hsub (Set.Subset.refl _))
   obtain ⟨B, _, hB⟩ := ricciSlabSup (I := I) g₁ g₁ hres₁ hres₁
   refine volSlabSup (I := I) g₁ (fun t ht x => ?_) (fun t ht x => hB t (Ioo_subset_Icc_self ht) x)
-  exact forwardUniquenessTraceRd (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
+  exact Internal.forwardUniquenessTraceRd (I := I) g₁ (metricRicciAt (I := I) (g₁ t) x)
     (pde_hasDerivAt (I := I) g₁ h1pde ⟨ht.1, lt_trans ht.2 hc.2⟩ x)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1277,12 +1262,7 @@ theorem forwardUniquenessReactSlab (g₁ g₂ : Real → SmoothRiemannianMetric 
     (fun t ht x X Y => pde_hasDerivAt (I := I) g₁ h1pde ⟨ht.1, lt_trans ht.2 hc.2⟩ x X Y)
     (fun t ht x => hΛ t (Ioo_subset_Icc_self ht) x)
 
-
-private lemma sq_le_sq_of_nonneg {x y : Real} (hx : 0 ≤ x) (hxy : x ≤ y) :
-    x ^ 2 ≤ y ^ 2 :=
-  pow_le_pow_left₀ hx hxy 2
-
-private lemma forwardUniqueness_rem_kq_factor
+protected lemma Internal.forwardUniqueness_rem_kq_factor
     (n BP BR1 BR2 Λ BH d : Real) :
     16 * (4 * n ^ 14 * ((2 + 2 * n ^ 6 * BP) * d) * (BR1 + BR2) +
         2 * (6 * n ^ 18 * Λ ^ 2 + 4 * n ^ 22 * Λ ^ 4 * BH) *
@@ -1292,38 +1272,38 @@ private lemma forwardUniqueness_rem_kq_factor
           BR2 ^ 2)) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kd_factor (n BR1 BRic d : Real) :
+protected lemma Internal.forwardUniqueness_rem_kd_factor (n BR1 BRic d : Real) :
     32 * n ^ 6 * ((n ^ 4 * d) * BR1 + BRic * d) =
       (32 * n ^ 6 * (n ^ 4 * BR1 + BRic)) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kr0_factor (n B5 Λ B6 KQ KD d : Real) :
+protected lemma Internal.forwardUniqueness_rem_kr0_factor (n B5 Λ B6 KQ KD d : Real) :
     4 * (50 * n ^ 12 * d * B5 + 2 * n ^ 10 * Λ ^ 2 * d * B6) +
         16 * (KQ * d) + 2 * (KD * d) =
       (200 * n ^ 12 * B5 + 8 * n ^ 10 * Λ ^ 2 * B6 +
         16 * KQ + 2 * KD) * d := by
   ring
 
-private lemma forwardUniqueness_rem_rg_factor (n BP d : Real) :
+protected lemma Internal.forwardUniqueness_rem_rg_factor (n BP d : Real) :
     n ^ 6 * ((n ^ 4 * d) * BP) = n ^ 10 * BP * d := by
   ring
 
-private lemma forwardUniqueness_rem_kg_factor (n BP Ce BSpeed d : Real) :
+protected lemma Internal.forwardUniqueness_rem_kg_factor (n BP Ce BSpeed d : Real) :
     2 * (4 * (n ^ 10 * BP * d)) +
         2 * (Ce ^ 6 * n ^ 6 * BSpeed * d) =
       (8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed) * d := by
   ring
 
-private lemma forwardUniqueness_rem_kl_factor (n BP d : Real) :
+protected lemma Internal.forwardUniqueness_rem_kl_factor (n BP d : Real) :
     n ^ 6 * ((n ^ 6 * BP) * d) = n ^ 12 * BP * d := by
   ring
 
-private lemma forwardUniqueness_rem_pair_factor (n BP Background d : Real) :
+protected lemma Internal.forwardUniqueness_rem_pair_factor (n BP Background d : Real) :
     n ^ 8 * (BP * (4 * n ^ 3 * Background * d)) =
       4 * n ^ 11 * BP * Background * d := by
   ring
 
-private lemma forwardUniqueness_rem_trace_factor (n BP Background d : Real) :
+protected lemma Internal.forwardUniqueness_rem_trace_factor (n BP Background d : Real) :
     n ^ 6 * (4 * n ^ 11 * BP * Background * d) =
       4 * n ^ 17 * BP * Background * d := by
   ring
@@ -1491,7 +1471,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
       normSq0S_nonneg (I := I) (g₁ t) x 4 _
     have hTf2sq :
         normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₂ t x) ^ 2 ≤ BR2 ^ 2 := by
-      exact sq_le_sq_of_nonneg hTf20 hTf2
+      exact pow_le_pow_left₀ hTf20 hTf2 2
     have hQ0 := curvatureQuadraticCombination_difference_norm_sq_le (I := I) (g₁ t) (g₂ t)
       (forwardUniquenessTf (I := I) g₁ t) (forwardUniquenessTf (I := I) g₂ t) x hΛ0
       (hΛ t hIcc x) (hBH t hIcc x)
@@ -1507,7 +1487,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
                     (forwardUniquenessBRm (I := I) g₁ t x i l j k -
                       forwardUniquenessBRm (I := I) g₂ t x i l j k))) ≤
           KQ * d := by
-      rw [forwardUniquenessB_diff_low (I := I) g₁ g₂ t x]
+      rw [Internal.forwardUniquenessB_diff_low (I := I) g₁ g₂ t x]
       let ND := normSq0S (I := I) (g₁ t) x 4
         (forwardUniquenessTf (I := I) g₁ t x - forwardUniquenessTf (I := I) g₂ t x)
       let N1 := normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₁ t x)
@@ -1561,7 +1541,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
         _ = (16 * (4 * n ^ 14 * (2 + 2 * n ^ 6 * BP) * (BR1 + BR2) +
               2 * (6 * n ^ 18 * Λ ^ 2 + 4 * n ^ 22 * Λ ^ 4 * BH) *
                 BR2 ^ 2)) * d :=
-          forwardUniqueness_rem_kq_factor n BP BR1 BR2 Λ BH d
+          Internal.forwardUniqueness_rem_kq_factor n BP BR1 BR2 Λ BH d
     have hD0 := ricciDriftSq_le (I := I) (g₁ t) (g₂ t) x
     have hRicDiff := ricciSlabLe (I := I) g₁ g₂ t x
     have hRicDiffUpper0 : 0 ≤ n ^ 4 * d :=
@@ -1598,7 +1578,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
                   riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g₂)
                     (forwardUniquenessRm04 (I := I) g₂) t x i j k l)) ≤
           KD * d := by
-      rw [forwardUniquenessDrift_diff_low (I := I) g₁ g₂ t x]
+      rw [Internal.forwardUniquenessDrift_diff_low (I := I) g₁ g₂ t x]
       refine hD0.trans ?_
       dsimp only [KD]
       calc
@@ -1607,7 +1587,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
           exact mul_le_mul_of_nonneg_left (add_le_add hDprod1 hDprod2)
             (mul_nonneg (by norm_num) (pow_nonneg hn 6))
         _ = (32 * n ^ 6 * (n ^ 4 * BR1 + BRic21)) * d :=
-          forwardUniqueness_rem_kd_factor n BR1 BRic21 d
+          Internal.forwardUniqueness_rem_kd_factor n BR1 BRic21 d
     have hR0raw := rmDotRemSq_le (I := I) (g₁ t) (g₂ t)
       (forwardUniquenessTf (I := I) g₂ t) (coordBasisAt (I := I))
       (forwardUniquenessRm04 (I := I) g₁) (forwardUniquenessRm04 (I := I) g₂)
@@ -1641,7 +1621,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
         exact add_le_add (add_le_add hspace (le_refl _)) (le_refl _)
       _ = (200 * n ^ 12 * B5 + 8 * n ^ 10 * Λ ^ 2 * B6 +
           16 * KQ + 2 * KD) * d :=
-        forwardUniqueness_rem_kr0_factor n B5 Λ B6 KQ KD d
+        Internal.forwardUniqueness_rem_kr0_factor n B5 Λ B6 KQ KD d
   have hG : normSq0S (I := I) (g₁ t) x 4 G ≤ KG * d := by
     have hn : 0 ≤ n := by
       dsimp only [n]
@@ -1664,7 +1644,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     have hRg0 := lowerTriSq_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
-    rw [lowerRm_cross (I := I) (g₁ t) (g₂ t) x] at hRg0
+    rw [Internal.lowerRm_cross (I := I) (g₁ t) (g₂ t) x] at hRg0
     have hRicDiff := ricciSlabLe (I := I) g₁ g₂ t x
     have hCross0 :
         0 ≤ normSq0S (I := I) (g₁ t) x 4
@@ -1687,7 +1667,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
       calc
         _ ≤ n ^ 6 * ((n ^ 4 * d) * BP) :=
           mul_le_mul_of_nonneg_left hprodR (pow_nonneg hn 6)
-        _ = n ^ 10 * BP * d := forwardUniqueness_rem_rg_factor n BP d
+        _ = n ^ 10 * BP * d := Internal.forwardUniqueness_rem_rg_factor n BP d
     have h2Rg_eq :
         normSq0S (I := I) (g₁ t) x 4 ((2 : Real) • Rg) =
           4 * normSq0S (I := I) (g₁ t) x 4 Rg := by
@@ -1716,7 +1696,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     have hRm2sq :
         normSq0S (I := I) (g₂ t) x 4 (forwardUniquenessTf (I := I) g₂ t x) ^ 2 ≤
           BR2g2 ^ 2 := by
-      exact sq_le_sq_of_nonneg hRm20 hRm2
+      exact pow_le_pow_left₀ hRm20 hRm2 2
     have hRicRm :
         normSq0S (I := I) (g₂ t) x 2 (metricRicciAt (I := I) (g₂ t) x) *
             normSq0S (I := I) (g₂ t) x 4 (metricRm04At (I := I) (g₂ t) x) ≤
@@ -1805,7 +1785,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
           (mul_le_mul_of_nonneg_left h2Rg (by norm_num))
           (mul_le_mul_of_nonneg_left hHg (by norm_num))
       _ = (8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed) * d :=
-        forwardUniqueness_rem_kg_factor n BP Ce BSpeed d
+        Internal.forwardUniqueness_rem_kg_factor n BP Ce BSpeed d
   have hPfield :
       P = CovariantDerivative.rm04Section (I := I) (g₁ t)
         (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)) := by
@@ -1861,7 +1841,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     calc
       _ ≤ n ^ 6 * ((n ^ 6 * BP2) * d) :=
         mul_le_mul_of_nonneg_left hprod (pow_nonneg hn 6)
-      _ = n ^ 12 * BP2 * d := forwardUniqueness_rem_kl_factor n BP2 d
+      _ = n ^ 12 * BP2 * d := Internal.forwardUniqueness_rem_kl_factor n BP2 d
   have hT : normSq0S (I := I) (g₁ t) x 4 T ≤ KT * d := by
     have hn : 0 ≤ n := by
       dsimp only [n]
@@ -1920,7 +1900,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
       calc
         _ ≤ n ^ 8 * (BP1 * (4 * n ^ 3 * Background * d)) :=
           mul_le_mul_of_nonneg_left hPairProd (pow_nonneg hn 8)
-        _ = 4 * n ^ 11 * BP1 * Background * d := forwardUniqueness_rem_pair_factor n BP1 Background d
+        _ = 4 * n ^ 11 * BP1 * Background * d := Internal.forwardUniqueness_rem_pair_factor n BP1 Background d
     have hTrace0 := traceNormSq_le (I := I) (s := 4) (g₁ t) x
       (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P) K x)
     have hTrace :
@@ -1935,7 +1915,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     calc
       _ ≤ n ^ 6 * (4 * n ^ 11 * BP1 * Background * d) :=
         mul_le_mul_of_nonneg_left hPair (pow_nonneg hn 6)
-      _ = 4 * n ^ 17 * BP1 * Background * d := forwardUniqueness_rem_trace_factor n BP1 Background d
+      _ = 4 * n ^ 17 * BP1 * Background * d := Internal.forwardUniqueness_rem_trace_factor n BP1 Background d
   have hAB := normSq0S_add_le (I := I) (g₁ t) x 4 R0 G
   have hABC := normSq0S_sub_le (I := I) (g₁ t) x 4 (R0 + G) L
   have hABCD := normSq0S_sub_le (I := I) (g₁ t) x 4 ((R0 + G) - L) T
@@ -2186,7 +2166,6 @@ theorem forwardUniquenessAdotSlab (g₁ g₂ : Real → SmoothRiemannianMetric I
           normSq0S (I := I) (g₁ t) x 5
             (metricNabla0S (I := I) (g₁ t) (forwardUniquenessSfield (I := I) g₁ g₂ t) x)) := by ring
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessSlab_of_gram (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (h1smooth : ∀ (x₀ : M) (i j : Fin (Module.finrank Real E)),
@@ -2224,7 +2203,6 @@ theorem forwardUniquenessSlab_of_gram (g₁ g₂ : Real → SmoothRiemannianMetr
       volLe := hV }⟩
 
 end SlabFields
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem forwardUniquenessInputs_of_gram (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -2271,7 +2249,6 @@ theorem forwardUniquenessInputs_of_gram (g₁ g₂ : Real → SmoothRiemannianMe
       nabInt := fun t _ =>
         inab_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) (forwardUniquenessUflux (I := I) g₁ g₂ t)
       disInt := fun t _ => idis_integrable (I := I) g₁ t (forwardUniquenessSfield (I := I) g₁ g₂ t) }
-
 
 theorem forward_unique_of_gram (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real}
     (hab : a < b)

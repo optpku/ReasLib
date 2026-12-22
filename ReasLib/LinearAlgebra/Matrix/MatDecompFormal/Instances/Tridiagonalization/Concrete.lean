@@ -203,9 +203,9 @@ lemma tridiagonalizationConcreteStepQ_ready_boundary
 
 private lemma exists_between_head_and_tail_of_tail_rank_pos
     {ι : Type u} [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    [Fintype (TridiagonalTailIdx ι)]
-    (i : TridiagonalTailIdx ι)
-    (hi : 0 < finiteOrderRank (TridiagonalTailIdx ι) i) :
+    [Fintype (TailIdx ι)]
+    (i : TailIdx ι)
+    (hi : 0 < finiteOrderRank (TailIdx ι) i) :
     ∃ j : ι, headElem (α := ι) < j ∧ j < (i : ι) := by
   unfold finiteOrderRank at hi
   rw [Fintype.card_pos_iff] at hi
@@ -217,8 +217,8 @@ private lemma exists_between_head_and_tail_of_tail_rank_pos
 private lemma tridiagonalizationStepBasis_inner_A_firstVec_zero_of_tail_rank_pos
     {ι : Type u} [Fintype ι] [LinearOrder ι] [hne : Nonempty ι]
     (A : Matrix ι ι ℂ) (c : Matrix ι Unit ℂ)
-    (i : TridiagonalTailIdx ι)
-    (hi : 0 < finiteOrderRank (TridiagonalTailIdx ι) i) :
+    (i : TailIdx ι)
+    (hi : 0 < finiteOrderRank (TailIdx ι) i) :
     ⟪tridiagonalizationStepBasis A c i,
       WithLp.toLp 2 (A *ᵥ (tridiagonalizationFirstVec c).ofLp)⟫_ℂ = 0 := by
   classical
@@ -298,7 +298,7 @@ lemma tridiagonalizationConcreteStepQ_ready_matrix
           (x_sub.1.A *ᵥ q₀.ofLp))
         i)]
     exact hinner
-  simpa [TridiagonalizationReady, tridiagonalHeadTailMatrix, Matrix.toBlocks₂₁,
+  simpa [TridiagonalizationReady, headTailMatrix, Matrix.toBlocks₂₁,
     Matrix.reindex_apply, split, hQeq] using hentry.trans hcoord
 
 /-- The Gram-Schmidt boundary step supplies a unitary factor, first-column

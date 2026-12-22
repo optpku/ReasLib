@@ -34,20 +34,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 
-local instance euclideanDualNormedAddCommGroup : NormedAddCommGroup (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance euclideanDualNormedSpace : NormedSpace Real (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance euclideanBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance euclideanBilinearNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 noncomputable def constantModelVectorFieldSection (v : E) :
     ContMDiffSection 𝓘(Real, E) E (∞ : WithTop ℕ∞)
       (TangentSpace 𝓘(Real, E) : E → Type _) where
@@ -268,9 +254,9 @@ theorem metric_iterCovComp_mdifferentiableAt
             (fun i _ ↦ e i) Gamma base q y slots) (z : E) := by
   dsimp only
   let : NormedAddCommGroup (E →L[Real] E →L[Real] E) :=
-    MetricKoszul.sprayVecBilinNormedGroup
+    ContinuousLinearMap.toNormedAddCommGroup
   let : NormedSpace Real (E →L[Real] E →L[Real] E) :=
-    MetricKoszul.sprayVecBilinNormedSpace
+    ContinuousLinearMap.toNormedSpace
   let raised : E → E →L[Real] E →L[Real] E := fun z =>
     MetricKoszul.raisedKoszulOp (B z) (fderiv Real B z)
   have hraised : ContDiffOn Real (∞ : WithTop ℕ∞) raised V := by

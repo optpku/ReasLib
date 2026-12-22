@@ -226,7 +226,7 @@ private lemma clarkeQuotient_eventually_le_of_lt_rightDeriv
       calc
         dist (p.1 + t • d) x ≤ dist (p.1 + t • d) p.1 + dist p.1 x := dist_triangle _ _ _
         _ = t * ‖d‖ + dist p.1 x := by
-          simpa [dist_eq_norm, sub_eq_add_neg, add_assoc, add_left_comm, add_comm, norm_smul,
+          simp [dist_eq_norm, sub_eq_add_neg, add_assoc, norm_smul,
             Real.norm_of_nonneg ht_nonneg]
         _ = dist p.1 x + t * ‖d‖ := by ring
     have ht_scaled :

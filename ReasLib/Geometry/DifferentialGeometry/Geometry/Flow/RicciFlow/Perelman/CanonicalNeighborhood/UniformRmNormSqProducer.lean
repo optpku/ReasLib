@@ -168,7 +168,7 @@ theorem uniformRmNormSqBoundProducer_of_uniformScalarBound_and_curvatureOperator
     uniformRmNormSqBound_of_uniformScalarBound_and_curvatureOperatorNonnegative X
       (hscal eps heps hle X) (hcone eps heps hle X)⟩
 
-private theorem boundedAtDistance_of_uniformRmNormSqBound
+theorem boundedAtDistance_of_uniformRmNormSqBound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (h : UniformRmNormSqBound X) : BoundedAtDistance X := by
   obtain ⟨K, hK⟩ := h
@@ -178,7 +178,7 @@ private theorem boundedAtDistance_of_uniformRmNormSqBound
   rw [X.carrier_eq i]
   exact ⟨by linarith [X.depth_pos i, ht.1], ht.2⟩
 
-private theorem boundedAtDistanceShell_of_uniformRmNormSqBoundProducer
+theorem boundedAtDistanceShell_of_uniformRmNormSqBoundProducer
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (h : UniformRmNormSqBoundProducer.{u} kappa sigma Phi) :
     BoundedAtDistanceShell.{u} kappa sigma Phi := by

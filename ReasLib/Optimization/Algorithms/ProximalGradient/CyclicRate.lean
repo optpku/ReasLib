@@ -298,9 +298,7 @@ lemma cbpg_final_residual_coordinate_norm_le_lf_plus_lmax_mul_outer_step
           (Li j : ℝ) •
             ((stage k j.1) j -
               hproblem.toIsBlockProximalGradientProblem.prox_point (Li j) j (stage k j.1)) := by
-        simpa using
-          hproblem.toIsBlockProximalGradientProblem.gradient_mapping_def
-            (Li j) (stage k j.1) j
+        simp
       _ = (Li j : ℝ) • (stage k j.1 j - stage k (j.1 + 1) j) := by
         rw [hprox]
       _ = (Li j : ℝ) • (outer k j - outer (k + 1) j) := by
@@ -406,7 +404,7 @@ lemma cbpg_final_residual_coordinate_mem_euclideanSubdifferential
           (1 / M : ℝ) • v := by
       dsimp [v]
       rw [hxNext]
-      simp [smul_sub, smul_smul, one_div, hM0, sub_eq_add_neg]
+      simp [smul_smul, one_div, hM0, sub_eq_add_neg]
       abel
     have hsub_scaled :
         (InnerProductSpace.toDualMap ℝ (Ei j) ((1 / M : ℝ) • v) :
@@ -922,7 +920,7 @@ lemma cbpg_final_residual_norm_sq_le_outer_step
       exact hpilp_sq
     _ ≤ Finset.sum Finset.univ (fun _ : Fin p ↦ (C * s) ^ (2 : ℕ)) := hsum
     _ = (p : ℝ) * (C * s) ^ (2 : ℕ) := by
-      simp [Finset.card_univ, C, s, mul_assoc, mul_left_comm, mul_comm]
+      simp [Finset.card_univ, C, s]
     _ = (p : ℝ) * (C ^ (2 : ℕ)) * (s ^ (2 : ℕ)) := by
       rw [pow_two, pow_two]
       ring

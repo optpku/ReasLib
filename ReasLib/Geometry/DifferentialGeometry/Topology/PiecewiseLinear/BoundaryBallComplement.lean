@@ -12,8 +12,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable local instance boundaryBallComplementDecidableEq :
-    DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
+attribute [local instance] euclideanThreeDecidableEq
 
 open Classical in
 theorem IsCombinatorialManifoldWithBoundary.isPLBall_of_isPLSphere_boundaryComplex

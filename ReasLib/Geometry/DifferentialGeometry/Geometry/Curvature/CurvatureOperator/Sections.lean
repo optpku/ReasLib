@@ -14,7 +14,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
@@ -238,24 +237,24 @@ lemma riemannSec_eq_of_Z_eventuallyEq
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma mvfderiv_apply_contMDiff
+lemma mvfderivApply_contMDiff
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {Y : Π b : M, TangentSpace I b} (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y)) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (Y b)) := by
+    {X : Π b : M, TangentSpace I b} (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X)) :
+    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (X b)) := by
   classical
   have htan : ContMDiff I.tangent (𝓘(ℝ, ℝ).tangent) ∞ (tangentMap I 𝓘(ℝ, ℝ) f) := by
     have h₁ : ContMDiff I 𝓘(ℝ, ℝ) ((∞ : WithTop ℕ∞) + 1) f := by
       simpa using hf
     exact h₁.contMDiff_tangentMap (le_refl _)
   have hYsec : ContMDiff I I.tangent ∞
-      (fun b => (TotalSpace.mk' E b (Y b) : TangentBundle I M)) := hY
+      (fun b => (TotalSpace.mk' E b (X b) : TangentBundle I M)) := hX
   have hcomp : ContMDiff I (𝓘(ℝ, ℝ).tangent) ∞
-      (fun b => tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (Y b))) :=
+      (fun b => tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))) :=
     htan.comp hYsec
   have hsnd : ContMDiff (𝓘(ℝ, ℝ).tangent) 𝓘(ℝ, ℝ) ∞
       (fun p : TangentBundle 𝓘(ℝ, ℝ) ℝ => p.2) := contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)
   have hresult : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (Y b))).2) :=
+      (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))).2) :=
     hsnd.comp hcomp
   refine hresult.congr fun b => ?_
   simp only [tangentMap_snd, directionalDeriv_eq]
@@ -322,9 +321,9 @@ private lemma riemannSec_smul_third_smooth
   have hcXfZ_at := covApply_mdifferentiableAt_local (cov := cov) hX_at hfZ_le
   have hcYfZ_at := covApply_mdifferentiableAt_local (cov := cov) hY_at hfZ_le
   have hYf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (Y b)) :=
-    mvfderiv_apply_contMDiff hf hY
+    mvfderivApply_contMDiff hf hY
   have hXf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (X b)) :=
-    mvfderiv_apply_contMDiff hf hX
+    mvfderivApply_contMDiff hf hX
   have hYf_at : MDiffAt (fun b => mvfderiv (I := I) f b (Y b)) x :=
     (hYf x).mdifferentiableAt (by simp)
   have hXf_at : MDiffAt (fun b => mvfderiv (I := I) f b (X b)) x :=

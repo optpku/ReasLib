@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
 import Mathlib.Tactic.Positivity
+open DifferentialGeometry.Geometry.Curvature (delta3)
 
 set_option autoImplicit false
 
@@ -44,7 +45,7 @@ theorem curvatureTensorEval3_rm (K12 K13 K23 : Real)
       K12 * bivectorCoordinate3 0 1 v w * bivectorCoordinate3 0 1 u z +
       K13 * bivectorCoordinate3 0 2 v w * bivectorCoordinate3 0 2 u z +
       K23 * bivectorCoordinate3 1 2 v w * bivectorCoordinate3 1 2 u z := by
-  unfold curvatureTensorEval3 rm ricciFromSectional3 sc kd bivectorCoordinate3
+  unfold curvatureTensorEval3 rm ricciFromSectional3 sc delta3 bivectorCoordinate3
   simp [Fin.sum_univ_three]
   ring
 
@@ -117,7 +118,7 @@ theorem curvatureTensorReaction3_eq_rm (K12 K13 K23 : Real)
   rw [curvatureTensorReaction3, bsharp_eq_knC hsym]
   fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
     simp [knC, cc_closed hsym, R, rm, ricciFromSectional3,
-      sectionalReaction12, sectionalReaction13, sectionalReaction23, sc, Rsq, normSq, kd,
+      sectionalReaction12, sectionalReaction13, sectionalReaction23, sc, Rsq, normSq, delta3,
       Fin.sum_univ_three] <;> ring
 
 theorem sectionalReaction12_nonneg (K12 K13 K23 : Real)

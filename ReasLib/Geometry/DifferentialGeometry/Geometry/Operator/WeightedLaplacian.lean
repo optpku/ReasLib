@@ -214,7 +214,7 @@ theorem weightedLaplacian_mul
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I ∞ M] in
-private theorem contMDiff_rpow_const_of_pos
+protected theorem Internal.contMDiff_rpow_const_of_pos
     {u : C^∞⟮I, M; Real⟯} {p : Real} (hpos : ∀ y : M, 0 < u y) :
     ContMDiff I 𝓘(Real, Real) ∞ (fun y : M => u y ^ p) := by
   intro y
@@ -226,13 +226,13 @@ theorem weightedLaplacian_rpow
     (g : SmoothRiemannianMetric I M) (f u : C^∞⟮I, M; Real⟯)
     (p : Real) (hpos : ∀ y : M, 0 < u y) (x : M) :
     let up : C^∞⟮I, M; Real⟯ :=
-      ⟨fun y : M => u y ^ p, contMDiff_rpow_const_of_pos (I := I) hpos⟩
+      ⟨fun y : M => u y ^ p, Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f up x =
       (p * u x ^ (p - 1)) * weightedLaplacian (I := I) g f u x +
         (p * (p - 1) * u x ^ (p - 2)) *
           g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g u x) := by
   let up : C^∞⟮I, M; Real⟯ :=
-    ⟨fun y : M => u y ^ p, contMDiff_rpow_const_of_pos (I := I) hpos⟩
+    ⟨fun y : M => u y ^ p, Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f up x = _
   have hu : ∀ y : M,
       MDifferentiableAt I 𝓘(Real, Real) (u : M → Real) y :=
@@ -283,7 +283,7 @@ theorem weightedLaplacian_mul_rpow
     (g : SmoothRiemannianMetric I M) (f u v : C^∞⟮I, M; Real⟯)
     (p : Real) (hpos : ∀ y : M, 0 < v y) (x : M) :
     let vp : C^∞⟮I, M; Real⟯ :=
-      ⟨fun y : M => v y ^ p, contMDiff_rpow_const_of_pos (I := I) hpos⟩
+      ⟨fun y : M => v y ^ p, Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f (u * vp) x =
       v x ^ p * weightedLaplacian (I := I) g f u x +
         p * u x * v x ^ (p - 1) * weightedLaplacian (I := I) g f v x +
@@ -292,7 +292,7 @@ theorem weightedLaplacian_mul_rpow
         2 * p * v x ^ (p - 1) *
           g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) := by
   let vp : C^∞⟮I, M; Real⟯ :=
-    ⟨fun y : M => v y ^ p, contMDiff_rpow_const_of_pos (I := I) hpos⟩
+    ⟨fun y : M => v y ^ p, Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f (u * vp) x = _
   have hmul := weightedLaplacian_mul (I := I) g f u vp x
   have hpow := weightedLaplacian_rpow (I := I) g f v p hpos x
@@ -315,7 +315,7 @@ theorem weightedLaplacian_mul_inv_sq
     (hpos : ∀ y : M, 0 < v y) (x : M) :
     let vInvSq : C^∞⟮I, M; Real⟯ :=
       ⟨fun y : M => v y ^ (-2 : Real),
-        contMDiff_rpow_const_of_pos (I := I) hpos⟩
+        Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
     weightedLaplacian (I := I) g f (u * vInvSq) x =
       v x ^ (-2 : Real) * weightedLaplacian (I := I) g f u x -
         2 * u x * v x ^ (-3 : Real) * weightedLaplacian (I := I) g f v x +
@@ -325,7 +325,7 @@ theorem weightedLaplacian_mul_inv_sq
           g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) := by
   let vInvSq : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => v y ^ (-2 : Real),
-      contMDiff_rpow_const_of_pos (I := I) hpos⟩
+      Internal.contMDiff_rpow_const_of_pos (I := I) hpos⟩
   change weightedLaplacian (I := I) g f (u * vInvSq) x = _
   have h := weightedLaplacian_mul_rpow (I := I) g f u v (-2 : Real) hpos x
   change weightedLaplacian (I := I) g f (u * vInvSq) x = _ at h

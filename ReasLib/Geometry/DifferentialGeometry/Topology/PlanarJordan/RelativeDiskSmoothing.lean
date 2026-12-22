@@ -37,7 +37,7 @@ theorem exists_homeomorph_smoothing_jordan_disk
       hU hlocal h.injective.injOn
   have himage : h '' closure (Schoenflies.inside (range γ₀)) =
       closure (Schoenflies.inside (range γ₁)) := by
-    rw [h.image_closure, image_inside, hboundary]
+    rw [h.image_closure, Schoenflies.image_inside_homeomorph, hboundary]
   have hc : c.toOpenPartialHomeomorph.IsImage
       (closure (Schoenflies.inside (range γ₀)))
       (closure (Schoenflies.inside (range γ₁))) := by

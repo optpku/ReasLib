@@ -1152,7 +1152,7 @@ theorem normalizedGradientRicciSoliton_potential_eq_scalar_of_isLocalMin
     (ho : IsLocalMin (f : M → Real) o) :
     f o = metricScalarAt (I := I) g o := by
   have hgrad : gradFun (I := I) g f o = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g ho
+    gradientFun_eq_zero_of_isLocalMin (I := I) g ho
       ((f.contMDiff o).mdifferentiableAt (by simp))
   have hpot := normalizedGradientRicciSoliton_potential_equation (I := I) h o
   rw [hgrad] at hpot

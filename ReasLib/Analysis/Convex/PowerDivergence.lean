@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Analysis.Convex.Perspective.FiniteSum
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Data.EReal.BigOperators
 import Mathlib.Tactic.Ring
 
 /-!
@@ -148,7 +149,7 @@ theorem powerPerspectiveDivergence_apply_of_pos (ι : Type*) [Fintype ι] (α : 
     _ = ((∑ i, y i * (x i / y i) ^ α : ℝ) : EReal) := by
           -- Repackage the finite `EReal` sum as the cast of a real sum.
           symm
-          exact ereal_coe_sum Finset.univ (fun i ↦ y i * (x i / y i) ^ α)
+          exact EReal.coe_finsetSum Finset.univ (fun i ↦ y i * (x i / y i) ^ α)
     _ = ((∑ i, (x i) ^ α * (y i) ^ (1 - α) : ℝ) : EReal) := by
           have hsum_real :
               (∑ i, y i * (x i / y i) ^ α : ℝ) =

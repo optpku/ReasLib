@@ -31,21 +31,21 @@ theorem IsCylindricalDiagram.inter_region_of_base_inter_eq_zero
 theorem section34_outgoing_radial_bases (a b : Bool) {d : ℝ} (hd : 0 ≤ d) (hd1 : d ≤ 1) :
     let B₀ := (fun r : ℝ => r • (if a then (-1 : ℝ) else 1, (0 : ℝ))) '' Icc 0 d
     let B₁ := (fun r : ℝ => r • ((0 : ℝ), if b then (-1 : ℝ) else 1)) '' Icc 0 d
-    B₀ ⊆ spliceSquare ∧ B₁ ⊆ spliceSquare ∧
+    B₀ ⊆ Set.symmetricUnitSquare ∧ B₁ ⊆ Set.symmetricUnitSquare ∧
       B₀ ∩ section34CrossingQuadrant a b = {0} ∧
       B₁ ∩ section34CrossingQuadrant a b = {0} := by
   dsimp only
   have h₀ : (fun r : ℝ => r • (if a then (-1 : ℝ) else 1, (0 : ℝ))) '' Icc 0 d ⊆
-      spliceSquare := by
+      Set.symmetricUnitSquare := by
     rintro _ ⟨r, hr, rfl⟩
     cases a <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.smul_mk, smul_eq_mul,
-      mul_neg_one, mul_one, mul_zero, spliceSquare, mem_prod, mem_Icc]
+      mul_neg_one, mul_one, mul_zero, Set.symmetricUnitSquare, mem_prod, mem_Icc]
     all_goals constructor <;> constructor <;> linarith [hr.1, hr.2]
   have h₁ : (fun r : ℝ => r • ((0 : ℝ), if b then (-1 : ℝ) else 1)) '' Icc 0 d ⊆
-      spliceSquare := by
+      Set.symmetricUnitSquare := by
     rintro _ ⟨r, hr, rfl⟩
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.smul_mk, smul_eq_mul,
-      mul_neg_one, mul_one, mul_zero, spliceSquare, mem_prod, mem_Icc]
+      mul_neg_one, mul_one, mul_zero, Set.symmetricUnitSquare, mem_prod, mem_Icc]
     all_goals constructor <;> constructor <;> linarith [hr.1, hr.2]
   refine ⟨h₀, h₁, ?_, ?_⟩
   · apply Subset.antisymm
@@ -73,8 +73,8 @@ theorem section34_outgoing_radial_bases (a b : Bool) {d : ℝ} (hd : 0 ≤ d) (h
 
 theorem IsCylindricalDiagram.outgoing_ribbon_annuli
     {f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
-    {C R : Set (EuclideanSpace ℝ (Fin 3))} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) {a b : Bool} {d : ℝ}
+    {C R : Set (EuclideanSpace ℝ (Fin 3))} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1)) {a b : Bool} {d : ℝ}
     (hd : 0 < d) (hd1 : d ≤ 1)
     (hregion : f '' (section34CrossingQuadrant a b ×ˢ Icc (0 : ℝ) 1) = C ∩ R) :
     let v₀ : ℝ × ℝ := (if a then -1 else 1, 0)

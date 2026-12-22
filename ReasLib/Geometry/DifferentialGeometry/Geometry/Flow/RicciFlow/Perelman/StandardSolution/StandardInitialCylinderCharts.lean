@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.PDE.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem standard_uniform_initial_cylinder_charts (A : ℝ) (hA : 0 < A) :
     ∃ D : ℝ, 0 < D ∧ ∀ S : DifferentialGeometry.PDE.RicciFlow.StandardSolution, ∀ x : E3,

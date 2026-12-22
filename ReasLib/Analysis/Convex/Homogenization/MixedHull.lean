@@ -331,8 +331,7 @@ lemma mixedConvexCombination_of_liftingSet_sum {n m : Nat}
       x = (∑ i : I, c i.1 • p i) + (∑ j : J, c j.1 • d j) := hx_eq_subtype
       _ = (∑ i, a i • p' i) + (∑ j, b j • d' j) := by
           simp [hsum_p, hsum_d]
-  have ha_weights : a ∈ stdSimplex ℝ (Fin k) := ⟨ha, hsum_a⟩
-  have hk_pos : 1 ≤ k := one_le_of_IsConvexWeights (m := k) (w := a) ha_weights
+  have hk_pos : 1 ≤ k := one_le_of_IsConvexWeights (w := a) ⟨ha, hsum_a⟩
   suffices hcomb : IsMixedConvexCombination n (k + l) S₀ S₁' x by
     have hcard_or :
         Fintype.card {i : Fin m // isPoint i ∨ ¬ isPoint i} =

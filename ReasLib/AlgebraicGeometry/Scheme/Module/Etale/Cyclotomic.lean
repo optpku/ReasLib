@@ -40,9 +40,7 @@ theorem natCard_ne_zero_of_finite_ring : NeZero (Nat.card Λ) :=
     have : Nonempty Λ := ⟨0⟩
     exact Nat.card_ne_zero.mpr ⟨inferInstance, inferInstance⟩⟩
 
-/-- Finite rings have nonzero cardinality, as a typeclass instance. -/
-instance instNeZero_natCard : NeZero (Nat.card Λ) :=
-  natCard_ne_zero_of_finite_ring
+attribute [instance] AlgebraicGeometry.Scheme.Etale.natCard_ne_zero_of_finite_ring
 
 variable {G : Type v} [Group G]
 

@@ -369,16 +369,16 @@ private theorem normality_of_dualRelativeInterior {m n : ℕ}
     (hProper : ProperConvexBifunction F.1) :
     let p := convexProgramAssociatedWith F.1
     let q := concaveProgramAssociatedWith (adjointOfConvexBifunctionAsConcave ⟨F.1, F.2.1⟩)
-    (0 : Fin n → ℝ) ∈ euclideanRelativeInterior_fin n (extendedRealEffectiveDomain q) →
+    (0 : Fin n → ℝ) ∈ euclideanRelativeInterior_fin n (ERealConvex.concaveDomain q) →
       convexFunctionClosure p 0 = p 0 ∧ concaveClosure q 0 = q 0 := by
   intro p q h
   let g := fun xStar => -q xStar
   have hg : ConvexFunction g :=
     (perturbationFunction_concave_and_effectiveDomain_eq_bifunctionDomain
       (G := adjointOfConvexBifunctionAsConcave ⟨F.1, F.2.1⟩)).1
-  have hDom : effectiveDomain Set.univ g = extendedRealEffectiveDomain q := by
+  have hDom : effectiveDomain Set.univ g = ERealConvex.concaveDomain q := by
     ext xStar
-    simp [effectiveDomain_eq, extendedRealEffectiveDomain, g, lt_top_iff_ne_top, bot_lt_iff_ne_bot]
+    simp [effectiveDomain_eq, ERealConvex.concaveDomain, g, lt_top_iff_ne_top, bot_lt_iff_ne_bot]
   have hAgree := closure_at_zero_of_mem_ri hg (hDom.symm ▸ h)
   have hDual : concaveClosure q 0 = q 0 := by
     change -convexFunctionClosure g 0 = q 0
@@ -462,9 +462,9 @@ public theorem normality_of_primalPolyhedralOrBounded {m n : ℕ}
     rw [show ERealConvex.fenchelConjugate f = convexFunctionClosure g from by
       simpa [concaveClosure, g] using hConjugate] at hInterior
     have hActual := Rockafellar.zero_mem_interior_domain_of_closure hgProper hInterior
-    have hDom : effectiveDomain Set.univ g = extendedRealEffectiveDomain q := by
+    have hDom : effectiveDomain Set.univ g = ERealConvex.concaveDomain q := by
       ext xStar
-      simp [effectiveDomain_eq, extendedRealEffectiveDomain, g, lt_top_iff_ne_top, bot_lt_iff_ne_bot]
+      simp [effectiveDomain_eq, ERealConvex.concaveDomain, g, lt_top_iff_ne_top, bot_lt_iff_ne_bot]
     rw [hDom] at hActual
     exact normality_of_dualRelativeInterior F hProper
       (by rw [euclideanRelativeInterior_fin_eq_intrinsicInterior]; exact interior_subset_intrinsicInterior hActual)
@@ -522,8 +522,8 @@ bounded real level set, or unique or bounded nonempty optimizer conditions holds
   ProperConvexBifunction F.1 ∧
     ((p 0 ≠ ⊤ ∧ (0 : Fin m → ℝ) ∈ euclideanRelativeInterior_fin m (effectiveDomain Set.univ p)) ∨
       (p 0 ≠ ⊤ ∧ (0 : Fin m → ℝ) ∈ interior (effectiveDomain Set.univ p)) ∨
-      (q 0 ≠ ⊥ ∧ (0 : Fin n → ℝ) ∈ euclideanRelativeInterior_fin n (extendedRealEffectiveDomain q)) ∨
-      (q 0 ≠ ⊥ ∧ (0 : Fin n → ℝ) ∈ interior (extendedRealEffectiveDomain q)) ∨
+      (q 0 ≠ ⊥ ∧ (0 : Fin n → ℝ) ∈ euclideanRelativeInterior_fin n (ERealConvex.concaveDomain q)) ∨
+      (q 0 ≠ ⊥ ∧ (0 : Fin n → ℝ) ∈ interior (ERealConvex.concaveDomain q)) ∨
       ((p 0 ≠ ⊤ ∧ p 0 ≠ ⊥) ∧ ∃ uStar, IsPrimalKuhnTuckerVector C uStar) ∨
       ((q 0 ≠ ⊤ ∧ q 0 ≠ ⊥) ∧ ∃ x, IsDualKuhnTuckerVector C x) ∨
       (PolyhedralConvexBifunction F.1 ∧ p 0 ≠ ⊤) ∨

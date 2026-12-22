@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
@@ -40,21 +41,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent
 
-/-- The index of the two relation summands: the diagonal copy of `U`, and the punctured
-graph of the nontrivial Galois element. -/
-abbrev relationIndex : Type := Bool
-
-/-- The relation index is the two-element type of diagonal versus punctured-graph summands. -/
-theorem relationIndex_eq : relationIndex = Bool := rfl
-
-/-- The base scheme `S = Spec(k[x])`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} :=
-  Spec (CommRingCat.of (Polynomial k))
-
-/-- The base scheme is the spectrum of `k[x]`. -/
-theorem base_eq (k : Type u) [Field k] :
-    base k = Spec (CommRingCat.of (Polynomial k)) := rfl
-
 /-- The structure morphism of the cover, induced by `k[x] → k'[x]`. -/
 def coverAlgebraMap (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
     CommRingCat.of (Polynomial k) ⟶ CommRingCat.of (Polynomial k') :=
@@ -66,7 +52,7 @@ theorem coverAlgebraMap_eq (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
       CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k')) := rfl
 
 /-- The scheme `U = Spec(k'[x])` over `S = Spec(k[x])`. -/
-def cover (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (base k) :=
+def cover (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (Scheme.polynomialLine k) :=
   OverSpec.affine (coverAlgebraMap k k')
 
 /-- The underlying scheme of the cover is `Spec(k'[x])`. -/
@@ -157,7 +143,7 @@ instance instIsOpenImmersion_puncturedι (k k' : Type u) [Field k] [Field k'] [A
   infer_instance
 
 /-- The punctured locus as a scheme over `S`. -/
-def puncturedOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (base k) :=
+def puncturedOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (Scheme.polynomialLine k) :=
   Over.mk (puncturedι k k' ≫ (cover k k').hom)
 
 /-- The structure morphism of the punctured locus is the composite through `U → S`. -/
@@ -185,7 +171,7 @@ theorem diagonalHom_eq (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
 /-- The `i`-th summand of the relation scheme: `U` on the diagonal, and `U \ {0_U}` on
 the Galois graph. -/
 def relationComponent (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
-    relationIndex → Over (base k)
+    Bool → Over (Scheme.polynomialLine k)
   | false => cover k k'
   | true => puncturedOver k k'
 
@@ -198,7 +184,7 @@ theorem relationComponent_true (k k' : Type u) [Field k] [Field k'] [Algebra k k
     relationComponent k k' true = puncturedOver k k' := rfl
 
 /-- The relation scheme `R = Δ(U) ⨿ Δ'(U \ {0_U})` as an object over `S`. -/
-def relationOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (base k) :=
+def relationOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (Scheme.polynomialLine k) :=
   ∐ (relationComponent k k')
 
 /-- The underlying object of `relationOver` is the coproduct of the two summands. -/
@@ -206,7 +192,7 @@ theorem relationOver_eq (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
     relationOver k k' = ∐ (relationComponent k k') := rfl
 
 /-- The origin of `S`, as `Spec(k) → Spec(k[x])` given by evaluation at `0`. -/
-def originBase (k : Type u) [Field k] : Spec (CommRingCat.of k) ⟶ base k :=
+def originBase (k : Type u) [Field k] : Spec (CommRingCat.of k) ⟶ Scheme.polynomialLine k :=
   Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))
 
 /-- The origin of `S` is `Spec` of evaluation at `0`. -/
@@ -214,11 +200,11 @@ theorem originBase_eq (k : Type u) [Field k] :
     originBase k = Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k))) := rfl
 
 /-- The punctured open `S \ {0_S} = D(x)`. -/
-def basePuncturedOpen (k : Type u) [Field k] : (base k).Opens :=
-  (base k).basicOpen (coordinateX k)
+def basePuncturedOpen (k : Type u) [Field k] : (Scheme.polynomialLine k).Opens :=
+  (Scheme.polynomialLine k).basicOpen (coordinateX k)
 
 /-- The punctured base is the basic open of the coordinate section on `S`. -/
 theorem basePuncturedOpen_eq (k : Type u) [Field k] :
-    basePuncturedOpen k = (base k).basicOpen (coordinateX k) := rfl
+    basePuncturedOpen k = (Scheme.polynomialLine k).basicOpen (coordinateX k) := rfl
 
 end AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent

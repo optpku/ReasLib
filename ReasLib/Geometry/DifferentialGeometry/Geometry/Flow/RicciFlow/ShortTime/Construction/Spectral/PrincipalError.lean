@@ -286,8 +286,8 @@ theorem b2Error_quarter
     (D₂ : U →L[ℝ] J₂) (C₂ : J₂ →L[ℝ] Y)
     (hC₂ : ‖C₂‖ ≤ L * fineOscRadius r₀ L K₂)
     (hD₂ : ‖D₂.comp (H.comp E)‖ ≤ K₂) :
-    ‖principalError E H D₂ C₂‖ < (1 : ℝ) / 4 := by
-  refine (principalError_le E H D₂ C₂ ?_ hC₂ hD₂).trans_lt
+    ‖factoredErrorTerm E H D₂ C₂‖ < (1 : ℝ) / 4 := by
+  refine (factoredErrorTerm_le E H D₂ C₂ ?_ hC₂ hD₂).trans_lt
     (fineOsc_mul_lt hL hK₂)
   exact mul_nonneg hL (fineOscRadius_pos hr₀ hL hK₂).le
 

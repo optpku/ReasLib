@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseFourWeightLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointMatrixData
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAssembly
 meta import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalLowerEndpointMatrixData
@@ -41,10 +42,6 @@ generate_rational_lookups lookup_literalW from literalW
   with_doc "Exact entry of the candidate terminal storage block at row `{row}` and column `{column}`."
 generate_rational_lookups lookup_literalP from literalP
   with_doc "Exact entry of the candidate full storage matrix at row `{row}` and column `{column}`."
-generate_rational_lookups lookup_literalMuF from literalMu .F
-  with_doc "Exact candidate interpolation weight in block `F` for the ordered indices `{row}` and `{column}`."
-generate_rational_lookups lookup_literalMuJ from literalMu .J
-  with_doc "Exact candidate interpolation weight in block `J` for the ordered indices `{row}` and `{column}`."
 generate_rational_lookups lookup_descent from literalDescent
   with_doc "Exact entry of the rational descent candidate at row `{row}` and column `{column}`."
 generate_rational_lookups lookup_previous from MatrixAssembly.previousPadding literalP
@@ -55,10 +52,6 @@ generate_rational_lookups lookup_current from MatrixAssembly.currentPadding lite
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.Lower.MatrixBridge
 
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Lower.MatrixBridge
-
-/-- The interpolation weights at the two endpoints agree for every block and ordered index pair. -/
-@[simp] theorem literalMu_eq_upper (b : Block) (i j : Option (Fin 8)) :
-    literalMu b i j = _root_.ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseThree.Upper.MatrixBridge.literalMu b i j := rfl
 
 generate_rational_lookups lookup_literalQ from literalQ
   with_doc "Exact entry of the candidate supply matrix at row `{row}` and column `{column}`."

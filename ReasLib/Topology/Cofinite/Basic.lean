@@ -31,7 +31,7 @@ theorem not_quasiSober [Infinite X] : ¬ QuasiSober (CofiniteTopology X) := by
   intro h
   obtain ⟨x, hx⟩ := h.sober (IrreducibleSpace.isIrreducible_univ _) isClosed_univ
   rw [isGenericPoint_def, closure_singleton] at hx
-  haveI : Infinite (CofiniteTopology X) := CofiniteTopology.of.infinite_iff.mp inferInstance
+  have : Infinite (CofiniteTopology X) := CofiniteTopology.of.infinite_iff.mp inferInstance
   exact Set.infinite_univ.not_finite (hx ▸ Set.finite_singleton x)
 
 end CofiniteTopology

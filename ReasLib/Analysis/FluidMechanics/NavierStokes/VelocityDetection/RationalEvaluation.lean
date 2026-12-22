@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/RationalEvaluation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SmoothExpressions
 
 namespace OAI
@@ -152,24 +153,18 @@ namespace VelocityDetection.Effective
 open Set Filter Function
 open scoped Topology
 
-def accuracy (k : ℕ) : ℚ := (1/2)^k
-
 def Names {n : ℕ} (q : Fin n → ℕ → ℚ) (x : Fin n → ℝ) : Prop :=
-  ∀ i k, |x i-(q i k:ℝ)| ≤ (accuracy k:ℝ)
+  ∀ i k, |x i-(q i k:ℝ)| ≤ (dyadicTolerance k:ℝ)
 
 def inputBall {n : ℕ} (q : Fin n → ℕ → ℚ) (k : ℕ) (i : Fin n) : RatBall :=
-  ⟨q i k,accuracy k⟩
+  ⟨q i k,dyadicTolerance k⟩
 
-theorem accuracy_nonneg (k : ℕ) : 0 ≤ accuracy k := by unfold accuracy; positivity
-
-theorem accuracy_tendsto : Tendsto (fun k => (accuracy k:ℝ)) atTop (𝓝 0) := by
-  simpa only [accuracy,Rat.cast_pow,Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using
-    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0:ℝ)≤1/2) (by norm_num : (1/2:ℝ)<1))
+theorem accuracy_nonneg (k : ℕ) : 0 ≤ dyadicTolerance k := by unfold dyadicTolerance; positivity
 
 theorem inputBall_approximates {n : ℕ} {q : Fin n → ℕ → ℚ} {x : Fin n → ℝ}
     (hq : Names q x) (i : Fin n) :
     RatBall.Approximates (fun k => inputBall q k i) (x i) :=
-  ⟨hq i, accuracy_tendsto⟩
+  ⟨hq i, tendsto_dyadicTolerance⟩
 
 def trial {n : ℕ} (e : Expr n) (is : List (Fin n)) (q : Fin n → ℕ → ℚ)
     (ε : ℚ) (k : ℕ) : Option ℚ :=

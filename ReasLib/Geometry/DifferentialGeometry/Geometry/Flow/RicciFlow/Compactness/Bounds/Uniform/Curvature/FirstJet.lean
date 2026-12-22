@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.SectionBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.LowJets
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -19,7 +20,6 @@ open DifferentialGeometry.TensorMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -72,7 +72,6 @@ noncomputable def curvConnAt
       R (A X D) Y Z -
     R X (A Y D) Z -
   R X Y (A Z D)
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem nablaRm_split
@@ -274,26 +273,6 @@ private theorem jet1_eval (g : SmoothRiemannianMetric I M) (x : M)
       g.inner x W (nablaRiemannOp (I := I) g x D X Y Z) :=
   nablaRm04_apply (I := I) (M := M) g x D X Y Z W
 
-private theorem sqrt_cancel {q A : ℝ}
-    (hq : 0 ≤ q) (hA : 0 ≤ A) (h : q ^ 2 ≤ A * q) :
-    q ≤ A := by
-  rcases hq.eq_or_lt with hq0 | hqpos
-  · rw [← hq0]
-    exact hA
-  · exact le_of_mul_le_mul_right (by simpa [pow_two] using h) hqpos
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem base_le_scaled
-    (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
-    (hcomp : ∀ (x : M) (v : TangentSpace I x),
-      Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
-        g₀.inner x v v ≤ Λ * gBase.inner x v v)
-    (x : M) (v : TangentSpace I x) :
-    gBase.inner x v v ≤ Λ * g₀.inner x v v := by
-  have hΛ0 : (0 : ℝ) < Λ := lt_of_lt_of_le one_pos hΛ
-  have hz := mul_le_mul_of_nonneg_left (hcomp x v).1 hΛ0.le
-  rwa [← mul_assoc, mul_inv_cancel₀ hΛ0.ne', one_mul] at hz
-
 private theorem sqrt_scaled {a b Λ : ℝ}
     (hΛ : 0 ≤ Λ) (h : a ≤ Λ * b) :
     Real.sqrt a ≤ Real.sqrt Λ * Real.sqrt b := by
@@ -494,7 +473,7 @@ private theorem curvConn_le_of
     exact sqrt_scaled hΛ0 (hcomp x v).2
   have hB0 : ∀ v : TangentSpace I x, LB v ≤ S * L₀ v := by
     intro v
-    exact sqrt_scaled hΛ0 (base_le_scaled (I := I) (M := M)
+    exact sqrt_scaled hΛ0 (Internal.gBase_le_scaled (I := I) (M := M)
       gBase g₀ hΛ hcomp x v)
   have hA : ∀ v w : TangentSpace I x,
       LB (A v w) ≤ C₀ * LB v * LB w := by
@@ -651,7 +630,7 @@ private theorem fixedRmOpOne_of (g : SmoothRiemannianMetric I M)
   have hquad : q ^ 2 ≤ A * q := by
     rw [show q ^ 2 = g.inner x R R from Real.sq_sqrt hRR]
     simpa [A, mul_assoc] using hbound
-  have hq := sqrt_cancel (Real.sqrt_nonneg _) hA0 hquad
+  have hq := Analysis.Sobolev.Internal.real_le_of_sq_le_mul_self (Real.sqrt_nonneg _) hA0 hquad
   simpa [q, A, R] using hq
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -743,7 +722,6 @@ private theorem jet1_norm_le
     _ = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * K := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq hK]
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem uniformRmOpOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
@@ -805,7 +783,7 @@ theorem uniformRmOpOne_of
     exact sqrt_scaled hΛ0 (hcomp x v).2
   have hB0 : ∀ v : TangentSpace I x, LB v ≤ S * L₀ v := by
     intro v
-    exact sqrt_scaled hΛ0 (base_le_scaled (I := I) (M := M)
+    exact sqrt_scaled hΛ0 (Internal.gBase_le_scaled (I := I) (M := M)
       gBase g₀ hΛ hcomp x v)
   have hc : L₀ Vc ≤ Cc * L₀ D * L₀ X * L₀ Y * L₀ Z := by
     simpa [L₀, Vc] using hCc x D X Y Z
@@ -906,7 +884,6 @@ private theorem uniformRmOpOne
   · exact uniformRmOpOne_of (I := I) (M := M) gBase g₀ hΛ
       hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 theorem uniformRmJetOne_of
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
@@ -942,7 +919,6 @@ theorem uniformRmJetOne_of
   simpa [rmOneC] using
     jet1_norm_le (I := I) (M := M) g₀ hOp0 hOp x
 
-
 theorem uniformRmJetOne
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
     (hΛ : 1 ≤ Λ)
@@ -963,12 +939,6 @@ theorem uniformRmJetOne
   refine ⟨Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5) * C, by positivity, ?_⟩
   intro x
   exact jet1_norm_le (I := I) (M := M) g₀ hC0 hC x
-
-private theorem sq_le_of_sqrt_le {a K : ℝ}
-    (ha : 0 ≤ a) (h : Real.sqrt a ≤ K) :
-    a ≤ K ^ 2 := by
-  nlinarith [Real.sq_sqrt ha, Real.sqrt_nonneg a]
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem uniformRmSecOne_of
@@ -996,12 +966,11 @@ theorem uniformRmSecOne_of
             (riemannCurvatureSection (I := I) (M := M) g₀)).toSection x) ≤
         rmOneC (E := E) Λ Kb₀ Kb₁ ^ 2 := by
   intro x
-  apply sq_le_of_sqrt_le
+  apply DifferentialGeometry.Analysis.le_sq_of_sqrt_le
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + 1) x _)
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
   exact uniformRmJetOne_of (I := I) (M := M) gBase g₀ hΛ
     hKb₀0 hKb₀ hKb₁0 hKb₁ hcomp hjet1 hjet2 hjet3 x
-
 
 theorem uniformRmSecOne
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ}
@@ -1020,7 +989,7 @@ theorem uniformRmSecOne
     uniformRmJetOne (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2 hjet3
   refine ⟨K, hK0, fun x => ?_⟩
-  apply sq_le_of_sqrt_le
+  apply DifferentialGeometry.Analysis.le_sq_of_sqrt_le
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + 1) x _)
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 1 x]
   exact hK x

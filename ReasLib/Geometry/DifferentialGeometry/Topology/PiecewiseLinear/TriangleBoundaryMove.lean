@@ -15,12 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem IsPLHomeomorphOn.inter_closure_circle_sdiff
-    {S A : Set E} (hS : IsPLSphere 1 S) {γ : ℝ → E}
-    (hγ : IsPLHomeomorphOn γ (Icc 0 1) A) (hAS : A ⊆ S) :
-    A ∩ closure (S \ A) = {γ 0, γ 1} :=
-  _root_.DifferentialGeometry.Topology.PiecewiseLinear.IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc hS hγ hAS
-
 omit [FiniteDimensional ℝ E] in
 open Classical in
 theorem closure_simplexBoundary_sdiff_face (T : Finset E) (hT : T.Nonempty)
@@ -122,8 +116,8 @@ theorem exists_isPLHomeomorphOn_disk_boundary_one_edge_deletion
     change segment ℝ a b ∩ closure ((boundaryComplex 2 K).space \ A.space) = _
     rw [hdiff]
     simpa only [AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using
-      (isPLHomeomorphOn_lineMap_Icc_segment hab).inter_closure_circle_sdiff
-        (isPLSphere_boundaryComplex_space_of_isPLBall K hK) hsegsub
+      (isPLSphere_boundaryComplex_space_of_isPLBall K hK).inter_closure_sdiff_eq_pair_of_Icc
+        (isPLHomeomorphOn_lineMap_Icc_segment hab) hsegsub
   have hmeet : convexHull ℝ ({c, a, b} : Set E) ∩ R ⊆ {a, b} := by
     intro x hx
     exact hends.subset ⟨htrace.subset ⟨hRsub hx.2, hx.1⟩, hx.2⟩

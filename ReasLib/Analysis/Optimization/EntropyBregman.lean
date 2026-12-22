@@ -8,7 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Optimization.BregmanFDeriv
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import ReasLib.Analysis.Convex.MulLog
@@ -454,7 +454,7 @@ private lemma entropySupportFunctional_mem_subdifferential
       intro i
       exact
         entropyScalar_support
-          ((mem_Icc_of_mem_stdSimplex hz_simplex i).1)
+          ((mem_Icc_of_mem_standardSimplex hz_simplex i).1)
           (hy_pos i)
     have hsum :
         ∑ i, y.ofLp i * Real.log (y.ofLp i) +
@@ -644,8 +644,8 @@ theorem negative_entropy_bregman_le_log_of_mem_simplex
     refine Finset.sum_nonpos ?_
     intro i hi
     exact Real.mul_log_nonpos
-      (mem_Icc_of_mem_stdSimplex hx' i).1
-      (mem_Icc_of_mem_stdSimplex hx' i).2
+      (mem_Icc_of_mem_standardSimplex hx' i).1
+      (mem_Icc_of_mem_standardSimplex hx' i).2
   -- Rewrite the KL divergence against the uniform distribution and bound the entropy correction.
   calc
     B[negative_entropy_function n] (toLp 2 x') (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n))

@@ -262,9 +262,7 @@ theorem homApp.naturality [HasIndexedCoprod U V] [HasIndexedCoprod U W]
       homApp U f Δ₁ ≫ (indexedCoprod U W).map g := by
   apply Sigma.hom_ext
   intro u
-  simpa [homApp, Category.assoc] using
-    congrArg (fun k ↦ k ≫ Sigma.ι (fun _ : U.obj Δ₂ ↦ W.obj Δ₂) (U.map g u))
-      (f.naturality g)
+  simp [homApp]
 
 /-- A morphism of valued diagrams induces a morphism between their indexed coproducts. -/
 @[stacks 017C "indexed-coproduct induced morphism"]
@@ -328,9 +326,7 @@ theorem indexHomApp.naturality [HasIndexedCoprod U₁ V] [HasIndexedCoprod U₂ 
       indexHomApp V a Delta₁ ≫ (indexedCoprod U₂ V).map f := by
   apply Sigma.hom_ext
   intro u
-  simpa [indexHomApp, Category.assoc] using
-    congrArg (fun t ↦ V.map f ≫ Sigma.ι (fun _ : U₂.obj Delta₂ ↦ V.obj Delta₂) t)
-      (a.naturality_apply f u)
+  simp [indexHomApp]
 
 /-- A morphism of indexing diagrams induces a morphism between the corresponding indexed
 coproducts. -/

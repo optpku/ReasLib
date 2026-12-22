@@ -50,26 +50,6 @@ section
 variable {H : Type u} [NormedAddCommGroup H]
 variable {D : Set H}
 
-/-- On a subtype domain, `LipschitzWith 1` is equivalent to the
-pairwise nonexpansive norm inequality. -/
--- Proof sketch: rewrite the metric Lipschitz estimate using `Subtype.dist_eq` and `dist_eq_norm`.
-private lemma lipschitzWith_one_iff_pairwise_norm_sub_le {T : D → H} :
-    LipschitzWith 1 T ↔ ∀ x y : D, ‖T x - T y‖ ≤ ‖(x : H) - y‖ := by
-  constructor
-  · intro hT x y
-    -- Convert the ambient metric bound into the norm estimate on `H`.
-    simpa [Subtype.dist_eq, dist_eq_norm] using hT.dist_le_mul x y
-  · intro hT
-    -- Repackage the pointwise norm control as a Lipschitz estimate.
-    refine LipschitzWith.of_dist_le_mul ?_
-    intro x y
-    simpa only [NNReal.coe_one, one_mul, Subtype.dist_eq, dist_eq_norm] using hT x y
-
-/-- Comparing the squared norms of two vectors is equivalent to
-comparing their norms. -/
-private lemma norm_sq_le_norm_sq_iff {x y : H} : ‖x‖ ^ 2 ≤ ‖y‖ ^ 2 ↔ ‖x‖ ≤ ‖y‖ :=
-  sq_le_sq₀ (norm_nonneg x) (norm_nonneg y)
-
 /-- The residual difference `((Id - T) x) - ((Id - T) y)` is
 `(x - y) - (T x - T y)`. -/
 -- Proof sketch: expand both subtractions and reassociate the resulting sum.
@@ -114,7 +94,7 @@ private theorem averaging_transform_lipschitz_iff_residual_ineq
         ‖T x - T y‖ ^ 2 ≤
           ‖(x : H) - y‖ ^ 2 -
             ((1 - α) / α) * ‖((x : H) - T x) - (y - T y)‖ ^ 2 := by
-  rw [lipschitzWith_one_iff_pairwise_norm_sub_le]
+  rw [LipschitzWith.one_iff_norm_sub_le_subtype]
   constructor
   · intro hS x y
     -- First square the nonexpansive estimate for the affine transform.
@@ -122,7 +102,7 @@ private theorem averaging_transform_lipschitz_iff_residual_ineq
     rw [averaging_transform_sub] at hSxy
     have hsq :
         ‖(1 - α⁻¹) • ((x : H) - y) + α⁻¹ • (T x - T y)‖ ^ 2 ≤ ‖(x : H) - y‖ ^ 2 := by
-      exact (norm_sq_le_norm_sq_iff).2 hSxy
+      exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hSxy
     have hnonneg :
         0 ≤ α ^ 2 *
           (‖(x : H) - y‖ ^ 2 -
@@ -195,7 +175,7 @@ private theorem averaging_transform_lipschitz_iff_residual_ineq
           ‖(x : H) - y‖ ^ 2 := by
       rw [averaging_transform_sub]
       exact hsq
-    exact (norm_sq_le_norm_sq_iff).1 hsq'
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 hsq'
 
 /-- For `α ∈ (0, 1)`, the inverse affine companion is nonexpansive exactly when
 the pairwise inner-product bound holds. -/
@@ -207,7 +187,7 @@ private theorem averaging_transform_lipschitz_iff_inner_ineq
       ∀ x y : D,
         ‖T x - T y‖ ^ 2 + (1 - 2 * α) * ‖(x : H) - y‖ ^ 2 ≤
           2 * (1 - α) * inner ℝ ((x : H) - y) (T x - T y) := by
-  rw [lipschitzWith_one_iff_pairwise_norm_sub_le]
+  rw [LipschitzWith.one_iff_norm_sub_le_subtype]
   constructor
   · intro hS x y
     -- Square the pairwise nonexpansive estimate for the affine transform.
@@ -215,7 +195,7 @@ private theorem averaging_transform_lipschitz_iff_inner_ineq
     rw [averaging_transform_sub] at hSxy
     have hsq :
         ‖(1 - α⁻¹) • ((x : H) - y) + α⁻¹ • (T x - T y)‖ ^ 2 ≤ ‖(x : H) - y‖ ^ 2 := by
-      exact (norm_sq_le_norm_sq_iff).2 hSxy
+      exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hSxy
     have hnonneg :
         0 ≤ α ^ 2 *
           (‖(x : H) - y‖ ^ 2 -
@@ -263,7 +243,7 @@ private theorem averaging_transform_lipschitz_iff_inner_ineq
           ‖(x : H) - y‖ ^ 2 := by
       rw [averaging_transform_sub]
       exact hsq
-    exact (norm_sq_le_norm_sq_iff).1 hsq'
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 hsq'
 
 /-- For `α ∈ (0, 1)`, a map is `α`-averaged exactly when the squared distance between
 its values is bounded by the squared input distance minus `(1 - α) / α` times the

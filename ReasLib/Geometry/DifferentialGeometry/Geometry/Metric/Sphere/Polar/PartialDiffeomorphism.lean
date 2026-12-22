@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.UnitSpheres
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
 
@@ -18,11 +19,10 @@ namespace Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 2)]
 
-abbrev PolarDir (p : sphere (0 : E) 1) :=
-  sphere (0 : (ℝ ∙ (p : E))ᗮ) 1
+open DifferentialGeometry.LocalDegree (EquatorialSphere)
 
 def polarSource (p : sphere (0 : E) 1) :
-    Set (ℝ × PolarDir p) :=
+    Set (ℝ × EquatorialSphere p) :=
   {q | q.1 ∈ Ioo 0 Real.pi}
 
 def polarTarget (p : sphere (0 : E) 1) :
@@ -42,14 +42,14 @@ private noncomputable instance polarDirFact
 
 private noncomputable instance polarDirCharted
     (p : sphere (0 : E) 1) :
-    ChartedSpace (EuclideanSpace ℝ (Fin n)) (PolarDir p) := by
+    ChartedSpace (EuclideanSpace ℝ (Fin n)) (EquatorialSphere p) := by
   letI : Fact (finrank ℝ (ℝ ∙ (p : E))ᗮ = n + 1) :=
     polarDirFact (n := n) p
   exact EuclideanSpace.instChartedSpaceSphere
 
 private noncomputable instance polarDirMfld
     (p : sphere (0 : E) 1) :
-    IsManifold (𝓡 n) ∞ (PolarDir p) := by
+    IsManifold (𝓡 n) ∞ (EquatorialSphere p) := by
   let : Fact (finrank ℝ (ℝ ∙ (p : E))ᗮ = n + 1) :=
     polarDirFact (n := n) p
   exact EuclideanSpace.instIsManifoldSphere.of_le le_top
@@ -69,7 +69,7 @@ private theorem polarTarget_open (p : sphere (0 : E) 1) :
   exact isOpen_compl_singleton.inter isOpen_compl_singleton
 
 private def polarSourceO (p : sphere (0 : E) 1) :
-    Opens (ℝ × PolarDir p) :=
+    Opens (ℝ × EquatorialSphere p) :=
   ⟨polarSource p, polarSource_open p⟩
 
 private def polarTargetO (p : sphere (0 : E) 1) :
@@ -77,18 +77,18 @@ private def polarTargetO (p : sphere (0 : E) 1) :
   ⟨polarTarget p, polarTarget_open p⟩
 
 private theorem polar_dir_inner
-    (p : sphere (0 : E) 1) (w : PolarDir p) :
+    (p : sphere (0 : E) 1) (w : EquatorialSphere p) :
     ⟪(p : E), ((w : (ℝ ∙ (p : E))ᗮ) : E)⟫_ℝ = 0 :=
   Submodule.mem_orthogonal_singleton_iff_inner_right.mp w.1.2
 
 private theorem polar_dir_norm
-    (p : sphere (0 : E) 1) (w : PolarDir p) :
+    (p : sphere (0 : E) 1) (w : EquatorialSphere p) :
     ‖((w : (ℝ ∙ (p : E))ᗮ) : E)‖ = 1 := by
   simpa only [← Submodule.norm_coe] using
     (mem_sphere_zero_iff_norm.mp w.2)
 
 private theorem polar_norm
-    (p : sphere (0 : E) 1) (q : ℝ × PolarDir p) :
+    (p : sphere (0 : E) 1) (q : ℝ × EquatorialSphere p) :
     ‖spherePolar (p : E)
         (q.1, ((q.2 : (ℝ ∙ (p : E))ᗮ) : E))‖ = 1 := by
   have hp : ‖(p : E)‖ = 1 :=
@@ -118,7 +118,7 @@ private theorem polar_norm
 
 private noncomputable def polarMap
     (p : sphere (0 : E) 1) :
-    ℝ × PolarDir p → sphere (0 : E) 1 :=
+    ℝ × EquatorialSphere p → sphere (0 : E) 1 :=
   fun q =>
     ⟨spherePolar (p : E)
         (q.1, ((q.2 : (ℝ ∙ (p : E))ᗮ) : E)), by
@@ -132,13 +132,13 @@ private theorem polarMap_smooth
   let K : Submodule ℝ E := (ℝ ∙ (p : E))ᗮ
   have hdir :
       ContMDiff (𝓡 n) 𝓘(ℝ, E) ∞
-        (fun w : PolarDir p => ((w : K) : E)) := by
+        (fun w : EquatorialSphere p => ((w : K) : E)) := by
     exact
       K.subtypeL.contDiff.contMDiff.comp
         (contMDiff_coe_sphere (E := K) (n := n))
   have hamb :
       ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 n)) 𝓘(ℝ, E) ∞
-        (fun q : ℝ × PolarDir p =>
+        (fun q : ℝ × EquatorialSphere p =>
           spherePolar (p : E) (q.1, ((q.2 : K) : E))) := by
     exact
       ((Real.contDiff_cos.contMDiff.comp contMDiff_fst).smul
@@ -149,7 +149,7 @@ private theorem polarMap_smooth
     (fun q => mem_sphere_zero_iff_norm.mpr (polar_norm p q))
 
 private theorem polarMap_target
-    (p : sphere (0 : E) 1) {q : ℝ × PolarDir p}
+    (p : sphere (0 : E) 1) {q : ℝ × EquatorialSphere p}
     (hq : q ∈ polarSource p) :
     polarMap p q ∈ polarTarget p := by
   have hp : ‖(p : E)‖ = 1 :=
@@ -210,13 +210,13 @@ private noncomputable def polarBack
 
 @[simp] private theorem polarBack_fst
     (p : sphere (0 : E) 1) (x : polarTargetO p) :
-    (polarBack p x : ℝ × PolarDir p).1 =
+    (polarBack p x : ℝ × EquatorialSphere p).1 =
       Real.arccos ⟪(p : E), (x : E)⟫_ℝ :=
   rfl
 
 @[simp] private theorem polarBack_dir
     (p : sphere (0 : E) 1) (x : polarTargetO p) :
-    ((((polarBack p x : ℝ × PolarDir p).2 :
+    ((((polarBack p x : ℝ × EquatorialSphere p).2 :
         (ℝ ∙ (p : E))ᗮ)) : E) =
       (spherePolarInv (p : E) (x : E)).2 :=
   rfl
@@ -303,27 +303,27 @@ private theorem polarBack_smooth
   have hperp_eq (x : V) :
       K.orthogonalProjectionOnto
           (spherePolarInv (p : E) (x : E)).2 =
-        ((polarBack p x : ℝ × PolarDir p).2 : K) := by
+        ((polarBack p x : ℝ × EquatorialSphere p).2 : K) := by
     have hraw :
         (spherePolarInv (p : E) (x : E)).2 =
-          (((polarBack p x : ℝ × PolarDir p).2 : K) : E) :=
+          (((polarBack p x : ℝ × EquatorialSphere p).2 : K) : E) :=
       (polarBack_dir p x).symm
     rw [hraw, K.orthogonalProjectionOnto_mem_subspace_eq_self]
   have hdir :
       ContMDiff (𝓡 (n + 1)) (𝓡 n) ∞
-        (fun x : V => (polarBack p x : ℝ × PolarDir p).2) := by
+        (fun x : V => (polarBack p x : ℝ × EquatorialSphere p).2) := by
     exact ContMDiff.codRestrict_sphere
       (by simpa only [hperp_eq] using hperp)
-      (fun x => (polarBack p x : ℝ × PolarDir p).2.2)
+      (fun x => (polarBack p x : ℝ × EquatorialSphere p).2.2)
   have hpair :
       ContMDiff (𝓡 (n + 1)) (𝓘(ℝ, ℝ).prod (𝓡 n)) ∞
-        (fun x : V => (polarBack p x : ℝ × PolarDir p)) := by
+        (fun x : V => (polarBack p x : ℝ × EquatorialSphere p)) := by
     exact hfst.prodMk hdir
   intro x
   exact codRestr_contMDiffAt
     (I := 𝓡 (n + 1)) (J := 𝓘(ℝ, ℝ).prod (𝓡 n))
     (V := polarSourceO p)
-    (f := fun y : V => (polarBack p y : ℝ × PolarDir p))
+    (f := fun y : V => (polarBack p y : ℝ × EquatorialSphere p))
     (fun y => (polarBack p y).2) hpair.contMDiffAt
 
 private noncomputable def polarOpenDiffeo
@@ -333,7 +333,7 @@ private noncomputable def polarOpenDiffeo
   toFun q := ⟨polarMap p q, polarMap_target p q.2⟩
   invFun := polarBack p
   left_inv q := by
-    have hq : (q.1 : ℝ × PolarDir p) ∈ polarSource p :=
+    have hq : (q.1 : ℝ × EquatorialSphere p) ∈ polarSource p :=
       q.2
     have hleft :
         spherePolarInv (p : E)
@@ -363,8 +363,8 @@ private noncomputable def polarOpenDiffeo
     apply Subtype.ext
     change
       spherePolar (p : E)
-          ((polarBack p x : ℝ × PolarDir p).1,
-            (((polarBack p x : ℝ × PolarDir p).2 :
+          ((polarBack p x : ℝ × EquatorialSphere p).1,
+            (((polarBack p x : ℝ × EquatorialSphere p).2 :
               (ℝ ∙ (p : E))ᗮ) : E)) =
         (x : E)
     exact (polarBack_data p x).2.2.2
@@ -383,7 +383,7 @@ private noncomputable def polarOpenDiffeo
 
 private noncomputable def polarDefault
     (p : sphere (0 : E) 1) :
-    ℝ × PolarDir p := by
+    ℝ × EquatorialSphere p := by
   let K : Submodule ℝ E := (ℝ ∙ (p : E))ᗮ
   letI : Nontrivial K :=
     Module.nontrivial_of_finrank_pos (by
@@ -396,7 +396,7 @@ private noncomputable def polarDefault
 
 private noncomputable def polarInv
     (p : sphere (0 : E) 1) :
-    sphere (0 : E) 1 → ℝ × PolarDir p := by
+    sphere (0 : E) 1 → ℝ × EquatorialSphere p := by
   classical
   exact fun x =>
     if hx : x ∈ polarTarget p then
@@ -414,7 +414,7 @@ private theorem polarInv_mem
 noncomputable def spherePolarPD
     (p : sphere (0 : E) 1) :
     PartialDiffeomorph (𝓘(ℝ, ℝ).prod (𝓡 n)) (𝓡 (n + 1))
-      (ℝ × PolarDir p) (sphere (0 : E) 1) ∞ where
+      (ℝ × EquatorialSphere p) (sphere (0 : E) 1) ∞ where
   toFun := polarMap p
   invFun := polarInv (n := n) p
   source := polarSource p
@@ -467,7 +467,7 @@ noncomputable def spherePolarPD
         (U := V)).mp hsub |>.contMDiffWithinAt
 
 @[simp] theorem spherePolarPD_apply
-    (p : sphere (0 : E) 1) (q : ℝ × PolarDir p) :
+    (p : sphere (0 : E) 1) (q : ℝ × EquatorialSphere p) :
     spherePolarPD (n := n) p q = polarMap p q :=
   rfl
 

@@ -97,7 +97,7 @@ def ricciContractionWeightB (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 
 
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private lemma ricciContractionWeight_unitModel_gen (σ : Equiv.Perm (Fin 6))
+protected lemma Internal.ricciContractionWeight_unitModel_gen (σ : Equiv.Perm (Fin 6))
     (S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
     unitModel (I := I) (M := M) g₀ 4
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
@@ -219,7 +219,7 @@ private lemma ricciContractionWeights_unitModel_eq_kernel (S : SmoothCcTensor g�
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 6) 3) S x
+    rw [Internal.ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 6) 3) S x
       ![(v0 : E), (v1 : E), (p : E), (q : E)]]
     rw [tensorBilinearPairing_expand_left (I := I) (M := M) g₀ S x
       (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1]
@@ -299,7 +299,7 @@ private lemma ricciContractionWeights_unitModel_eq_kernel (S : SmoothCcTensor g�
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ ricciContractionWeightBPerm S x
+    rw [Internal.ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ ricciContractionWeightBPerm S x
       ![(v0 : E), (v1 : E), (p : E), (q : E)]]
     rw [tensorBilinearPairing_expand_right (I := I) (M := M) g₀ S x q
       (riemannOp (LeviCivita (I := I) g₀) x v0 p v1)]
@@ -1552,14 +1552,14 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
           diagonalGridGrowthFactor (E := E) w₂ *
             ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
               ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2),
+                CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2),
     fun w => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) w)
       (Finset.sum_nonneg fun w₁ _ => mul_nonneg (hKD_nn w₁)
         (Finset.sum_nonneg fun w₂ _ => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) w₂)
           (Finset.sum_nonneg fun w₃ _ =>
             mul_nonneg (pow_nonneg hfr_nn 3)
               (Finset.sum_nonneg fun w₄ _ => mul_nonneg (hCA_nn w₄)
-                (Combinatorics.windowPairCellCount_nonneg _ _))))), ?_⟩
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound w K hwK x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
@@ -1628,7 +1628,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
         (diagonalGridGrowthFactor (E := E) w₂ *
           ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
             ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-              CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+              CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
           Combinatorics.boundedFactorGridWindow b K (w₂ + 3) := by
     intro w₂ hw₂
     rw [riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq (I := I) (M := M) g₀ 0 6 σ _
@@ -1667,7 +1667,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
       _ ≤ (diagonalGridGrowthFactor (E := E) w₂ *
             ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
               ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
             Combinatorics.boundedFactorGridWindow b K (w₂ + 3) := by
           rw [mul_assoc]
           refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) w₂)
@@ -1682,7 +1682,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
                   (Combinatorics.boundedFactorGridWindow b K (w₃ + 2) *
                     Combinatorics.boundedFactorGridWindow b K (w₄ + 2)) := by ring
             _ ≤ (fr ^ 3 * CA w₄) *
-                  (Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2) *
+                  (Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2) *
                     Combinatorics.boundedFactorGridWindow b K
                       ((w₃ + 2) + (w₄ + 2) - 1)) := by
                 refine mul_le_mul_of_nonneg_left ?_
@@ -1691,17 +1691,17 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
                 exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn K (w₃ + 2)
                   (w₄ + 2) (by omega) (by omega)
             _ ≤ (fr ^ 3 * CA w₄) *
-                  (Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2) *
+                  (Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2) *
                     Combinatorics.boundedFactorGridWindow b K (w₂ + 3)) := by
                 refine mul_le_mul_of_nonneg_left ?_
                   (mul_nonneg (pow_nonneg hfr_nn 3)
                     (hCA_nn w₄))
                 refine mul_le_mul_of_nonneg_left ?_
-                  (Combinatorics.windowPairCellCount_nonneg _ _)
+                  (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
                 exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _)
                   (by omega)
             _ = fr ^ 3 *
-                  (CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                  (CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
                   Combinatorics.boundedFactorGridWindow b K (w₂ + 3) := by ring
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
@@ -1730,7 +1730,7 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
               ((diagonalGridGrowthFactor (E := E) w₂ *
                 ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
                   ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                    CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                    CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
                 Combinatorics.boundedFactorGridWindow b K (w + 3)) := by
         refine mul_le_mul_of_nonneg_left
           (Finset.sum_le_sum fun w₁ hw₁ => ?_) (diagonalGridGrowthFactor_nonneg (E := E) w)
@@ -1747,27 +1747,27 @@ lemma koszulConnectionDifferenceContractionWeight_jet_norm_sq_le_gridWindow
             (Finset.sum_nonneg fun w₃ _ =>
               mul_nonneg (pow_nonneg hfr_nn 3)
                 (Finset.sum_nonneg fun w₄ _ => mul_nonneg (hCA_nn w₄)
-                  (Combinatorics.windowPairCellCount_nonneg _ _))))
+                  (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))))
     _ = (diagonalGridGrowthFactor (E := E) w *
           ∑ w₁ ∈ Finset.range (w + 1), KD w₁ *
             ∑ w₂ ∈ Finset.range (w + 1 - w₁),
               diagonalGridGrowthFactor (E := E) w₂ *
                 ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
                   ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                    CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                    CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
           Combinatorics.boundedFactorGridWindow b K (w + 3) := by
         have hstep : ∀ w₁ : ℕ, (KD w₁ *
             ∑ w₂ ∈ Finset.range (w + 1 - w₁),
               ((diagonalGridGrowthFactor (E := E) w₂ *
                 ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
                   ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                    CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                    CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
                 Combinatorics.boundedFactorGridWindow b K (w + 3))) =
             (KD w₁ * ∑ w₂ ∈ Finset.range (w + 1 - w₁),
               diagonalGridGrowthFactor (E := E) w₂ *
                 ∑ w₃ ∈ Finset.range (w₂ + 1), fr ^ 3 *
                   ∑ w₄ ∈ Finset.range (w₂ + 1 - w₃),
-                    CA w₄ * Combinatorics.windowPairCellCount (w₃ + 2) (w₄ + 2)) *
+                    CA w₄ * Combinatorics.antidiagonalTuplePairCount (w₃ + 2) (w₄ + 2)) *
               Combinatorics.boundedFactorGridWindow b K (w + 3) := by
           intro w₁
           rw [← Finset.sum_mul]

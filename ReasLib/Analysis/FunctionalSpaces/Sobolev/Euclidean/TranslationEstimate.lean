@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.Sobolev.Translation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
@@ -40,13 +41,8 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanTranslationEstimate :
-    BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimate :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 /-! ## Derivative along a translated line -/
 
@@ -108,7 +104,6 @@ lemma enorm_sub_le_enorm_mul_lintegral_grad (x a : E) {f : E → ℝ} (hf : Cont
   refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun t => ?_)
   rw [mul_comm]
   exact enorm_fderiv_apply_le_enorm_grad_mul _ _ _
-
 
 end
 

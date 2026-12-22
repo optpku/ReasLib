@@ -19,9 +19,8 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
-  LWindow.mem_range_of_mem_Icc from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private eq_of_mem_Ioo_of_mem_Icc from
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 
 open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn from
 ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
@@ -31,16 +30,6 @@ ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry
 universe u
 
 variable {H : ObservedHistory.{u}}
-
-private theorem stageRegularizedLagrangian_congr_of_eventuallyEq (j : Fin (H.eventCount + 1))
-    (T : ℝ) {α β : ℝ → (H.stage j).Carrier} {s : ℝ} (h : α =ᶠ[𝓝 s] β) :
-    H.stageRegularizedLagrangian j T α s = H.stageRegularizedLagrangian j T β s := by
-  have hval : α s = β s := h.self_of_nhds
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel) h
-  have hvel : lVelocity (I := ThreeModel) α s = lVelocity (I := ThreeModel) β s := by
-    with_unfolding_all exact congrArg (fun L => L (1 : ℝ)) hmf
-  unfold stageRegularizedLagrangian
-  rw [hval, hvel]
 
 private theorem mem_Ioo_of_mem_regularizedStage_Ioo {j : Fin (H.eventCount + 1)} {T u v r : ℝ}
     (hr : r ∈ Ioo (H.regularizedStageStart T u j) (H.regularizedStageEnd T v j)) :
@@ -105,7 +94,7 @@ private theorem local_of_window {j lo hi : Fin (H.eventCount + 1)} {T : ℝ}
     have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel γ r :=
       ((hγ r (hsub hrI)).contMDiffAt (isOpen_Ioo.mem_nhds (hsub hrI))).mdifferentiableAt
         one_ne_zero
-    rw [stageRegularizedLagrangian_congr_of_eventuallyEq j T hev,
+    rw [Internal.stageRegularizedLagrangian_congr_of_eventuallyEq j T hev,
       H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j W.S (W.f ⟨j, hj⟩)
         (W.localDiffeomorph _) T hmd (W.metric ⟨j, hj⟩ r (hmet r hr))]
     have h := hC r hrI
@@ -154,7 +143,7 @@ private theorem localGood_of_interior (hv : 0 < v)
       (H.regularizedStageEnd T v j.val) s₀ := by
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s₀ ⟨hpos, hlt⟩
   have hts := H.mem_Icc_of_mem_regularizedStage_Icc le_rfl hv.le hupper hgeo.1 j hs₀
-  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.mem_range_of_mem_Icc W hsW hts
+  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.Internal.mem_range_of_mem_Icc W hsW hts
   set ε := min (s₀ - W.a) (W.b - s₀) / 4 with hεdef
   have hε : 0 < ε := by
     have := lt_min (sub_pos.2 hsW.1) (sub_pos.2 hsW.2)
@@ -170,10 +159,10 @@ private theorem localGood_of_interior (hv : 0 < v)
   refine localGood_of_window W hjW hε hγs (fun r hr => W.mem_carrier ⟨by linarith [hr.1],
     by linarith [hr.2]⟩) (fun r hr => ?_) (fun r hr => ?_)
   · have hrp := H.mem_Icc_of_mem_regularizedStage_Icc le_rfl hv.le hupper hgeo.1 j hr.1
-    have hrW := mem_regularizedStage_Icc W.nonneg
+    have hrW := Internal.mem_regularizedStage_Icc W.nonneg
       (show r ∈ Icc W.a W.b from ⟨by linarith [hr.2.1], by linarith [hr.2.2]⟩) hrp
     exact (heqW ⟨j.val, hjW⟩ hrW).symm
-  · exact mem_regularizedStage_Ioo W.nonneg
+  · exact Internal.mem_regularizedStage_Ioo W.nonneg
       (show r ∈ Ioo W.a W.b from ⟨by linarith [hr.2.1], by linarith [hr.2.2]⟩)
       (mem_Ioo_of_mem_regularizedStage_Ioo hr.1)
 
@@ -217,7 +206,7 @@ private theorem localGood_of_base (hv : 0 < v)
     rwa [sq_abs] at h
   · have hr0 : 0 ≤ r := (Real.sqrt_nonneg _).trans hr.1.1
     have hrp := H.mem_Icc_of_mem_regularizedStage_Icc le_rfl hv.le hupper hlower j hr.1
-    have hrW := mem_regularizedStage_Icc le_rfl
+    have hrW := Internal.mem_regularizedStage_Icc le_rfl
       (show r ∈ Icc 0 W.b from ⟨hr0, by linarith [hr.2.2]⟩) hrp
     have e := heqB ⟨j.val, hjW⟩ hrW
     have hrJ : r ∈ J := hsub ⟨by linarith [hr.2.1], by linarith [hr.2.2]⟩
@@ -226,7 +215,7 @@ private theorem localGood_of_base (hv : 0 < v)
     exact e.symm
   · have hr0 : 0 < r := (Real.sqrt_nonneg _).trans_lt hr.1.1
     rw [ha0]
-    exact mem_regularizedStage_Ioo le_rfl
+    exact Internal.mem_regularizedStage_Ioo le_rfl
       (show r ∈ Ioo 0 W.b from ⟨hr0, by linarith [hr.2.2]⟩)
       (mem_Ioo_of_mem_regularizedStage_Ioo hr.1)
 

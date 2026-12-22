@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 /-!
 # Differentiation rules for real functions
@@ -29,12 +30,6 @@ namespace Real
 /-- The derivative of the square function at a real point. -/
 lemma hasDerivAt_sq (c : ℝ) : HasDerivAt (fun x => x ^ 2) (2 * c) c := by
   simpa [pow_two, two_mul] using (_root_.hasDerivAt_pow 2 c)
-
-/-- The derivative of an affine real function is its linear coefficient. -/
-lemma hasDerivAt_affine (a b c : ℝ) : HasDerivAt (fun x => a * x + b) a c := by
-  have h_linear : HasDerivAt (fun x => a * x) a c := by
-    simpa [mul_one] using (_root_.hasDerivAt_id c).const_mul a
-  simpa using h_linear.add_const b
 
 /-- The derivative of the real square-root function at a positive point. -/
 lemma hasDerivAt_sqrt_pos {c : ℝ} (hc : 0 < c) :

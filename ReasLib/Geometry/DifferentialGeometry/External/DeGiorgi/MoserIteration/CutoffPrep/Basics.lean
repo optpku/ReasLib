@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.Se
 import Mathlib.Topology.MetricSpace.Thickening
 import ReasLib.MeasureTheory.Measure.Haar.Affine
 
-
 /-!
 # Moser Cutoff Preparation Basics
 
@@ -57,20 +56,11 @@ lemma moser_norm_fderivVec_eq_norm_fderiv
   exact norm_gradient_eq_norm_fderiv η x
 
 omit [NeZero d] in
-@[deprecated_arg hf _hf (since := "2026-12-16")]
 theorem moser_fderiv_norm_zero_outside_tsupport
     {f : E → ℝ} (_hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {x : E} (hx : x ∉ tsupport f) :
     ‖fderiv ℝ f x‖ = 0 := by
   rw [fderiv_of_notMem_tsupport ℝ hx, norm_zero]
-
-theorem moser_aestronglyMeasurable_matMulE
-    {Ω : Set E}
-    (A : EllipticCoeff d Ω)
-    {G : E → E}
-    (hG : AEStronglyMeasurable G (volume.restrict Ω)) :
-    AEStronglyMeasurable (fun x => matMulE (A.a x) (G x)) (volume.restrict Ω) := by
-  exact A.aestronglyMeasurable_matMulE hG
 
 omit [NeZero d] in
 theorem moser_tendsto_eLpNorm_zero_of_dominated
@@ -110,7 +100,6 @@ theorem one_add_rpow_le_two_rpow_mul_one_add_rpow
         linarith
 
 /-- Local Sobolev estimate expressed using a witness with real exponent. -/
-@[deprecated_arg hv_support _hv_support (since := "2026-12-16")]
 theorem sobolev_prepare_on_ball
     {x₀ : E} {s : ℝ} {v : E → ℝ}
     (hd : 2 < (d : ℝ))
@@ -128,10 +117,6 @@ theorem sobolev_prepare_on_ball
   let w := hvW01.memW1p.someWitness
   refine ⟨w.castExponent (by simp), ?_⟩
   exact hvW01.sobolev_two Metric.isOpen_ball hd w
-
-alias isSubsolution_restrict_ball := _root_.DeGiorgi.IsSubsolution.restrict_ball
-
-alias affine_preimage_ball_radius := _root_.DeGiorgi.affine_preimage_ball_mul
 
 omit [NeZero d] in
 lemma affine_map_volume
@@ -169,7 +154,7 @@ theorem local_ae_bound_on_halfBall_of_subsolution
     ⟨A.1.restrict (Metric.ball_subset_closedBall.trans hball_sub), A.2⟩
   have hsub_ball : IsSubsolution Aball.1 u := by
     simpa [Aball] using
-      isSubsolution_restrict_ball (d := d) (Ω := Metric.ball (0 : E) 1)
+      IsSubsolution.restrict_ball (d := d) (Ω := Metric.ball (0 : E) 1)
         Metric.isOpen_ball (c := x₀) (r := R) hR hball_sub hsub
   let huBall : MemW1pWitness 2 u (Metric.ball x₀ R) :=
     hu1.restrict Metric.isOpen_ball (Metric.ball_subset_closedBall.trans hball_sub)
@@ -410,7 +395,6 @@ theorem positivePartSub_sub_positivePartSub_eq_min_posPart
   simp only [positivePartSub, sub_zero, max_def, min_def]
   split_ifs <;> linarith
 
-@[deprecated_arg hs _hs (since := "2026-12-16"), deprecated_arg hN _hN (since := "2026-12-16")]
 noncomputable def moserClippedPosPartWitness
     {u : E → ℝ} {s N : ℝ}
     (_hs : 0 < s) (hs1 : s ≤ 1) (_hN : 0 ≤ N)

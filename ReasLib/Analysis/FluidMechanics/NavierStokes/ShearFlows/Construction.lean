@@ -29,10 +29,10 @@ def sourceRadius (d : Input) : ℚ := collarRadius d.planarLower d.planarUpper d
 def targetRadius (d : Input) : ℚ := collarRadius d.planarLower d.planarUpper d.targets
 
 def heightSpacing (d : Input) : ℚ :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   (d.chart.upper 2 - d.chart.lower 2) / (d.instructions.length + 1)
 def privateHeight (d : Input) (i : Fin d.instructions.length) : ℚ :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   d.chart.lower 2 + ((i : ℕ) + 1) * d.heightSpacing
 def heightRadius (d : Input) : ℚ := d.heightSpacing / 8
 
@@ -152,8 +152,8 @@ theorem circleCutoff_zero_in_chart {L A B a b c d x : ℝ}
   exact hout (Ioo_subset_Icc_self (Real.smoothWindow.support_subset hab hcd h))
 
 def planarMask (L : ℝ) (R : RationalBox 2) (r : ℚ) (X : Plane) : ℝ :=
-  letI := neZeroTwo
-  letI := twoAtLeastTwo
+  letI := Numerals.neZeroTwo
+  letI := Numerals.twoAtLeastTwo
   circleMask L (R.lower 0 - 2*r) (R.lower 0 - r) (R.upper 0 + r) (R.upper 0 + 2*r)
     (R.center 0) (X 0) *
   circleCutoff L (R.lower 1 - 2*r) (R.lower 1 - r) (R.upper 1 + r) (R.upper 1 + 2*r)

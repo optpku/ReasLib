@@ -67,7 +67,7 @@ theorem exists_dotProduct_eq_iff_dvd
     -- Scale a Bézout expression for `coefficientGcd a` by the quotient `k`.
     calc
       a ⬝ᵥ (fun i ↦ k * u i) = ∑ i : Fin n, k * (a i * u i) := by
-        simp [dotProduct, mul_assoc, mul_left_comm, mul_comm]
+        simp [dotProduct, mul_left_comm]
       _ = k * ∑ i : Fin n, a i * u i := by
         rw [Finset.mul_sum]
       _ = k * coefficientGcd a := by rw [hu]
@@ -200,8 +200,7 @@ theorem exists_vecMul_eq_gcdNormalForm_with_inverse
                 coefficientGcd]
               simpa [Int.abs_eq_normalize] using (abs_of_nonneg hs).symm
             · have hneg : a 0 < 0 := lt_of_not_ge hs
-              simp [s, hs, Matrix.vecMul, dotProduct, normalFormRow, coefficientGcd,
-                mul_comm]
+              simp [s, hs, Matrix.vecMul, dotProduct, normalFormRow, coefficientGcd]
               simpa [Int.abs_eq_normalize] using (abs_of_neg hneg).symm
       | succ n =>
           refine Fin.consCases ?_ a

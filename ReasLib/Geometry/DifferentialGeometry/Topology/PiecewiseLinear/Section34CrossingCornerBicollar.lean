@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem IsCylindricalDiagram.exists_signed_crossing_ribbon_chart
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     (i j : Fin 4) (hij : i ≠ j) :
     ∃ ρ : (Fin 3 → ℝ) × ℝ → E,
       IsPLHomeomorphOn ρ (stdSimplexBoundary 2 ×ˢ Icc (-1 : ℝ) 1)

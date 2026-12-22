@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 namespace DifferentialGeometry.Topology
 
@@ -2089,7 +2089,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     omega
   have hdetne : ∀ w : Fin m → (Fin m → ℝ), LinearIndependent ℝ w → (Matrix.of w).det ≠ 0 := by
     intro w hw
-    have hu : IsUnit (Matrix.of w) := Matrix.linearIndependent_rows_iff_isUnit.1 hw
+    have hu : IsUnit (Matrix.of w) := Matrix.linearIndependent_row_iff_isUnit.1 hw
     exact ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
   have hflip : ∀ (L : Matrix (Fin m) (Fin m) ℝ) (i : Fin m),
       (L.updateRow i (-(L i))).det = -L.det := by
@@ -2206,7 +2206,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
       intro x
       have hi := hcfi x x.2
       have hu : IsUnit (Matrix.of (Fin.cons (a x) (cf x) : Fin (m + 1) → Fin (m + 1) → ℝ)) :=
-        Matrix.linearIndependent_rows_iff_isUnit.1 hi
+        Matrix.linearIndependent_row_iff_isUnit.1 hi
       have h := ((Matrix.isUnit_iff_isUnit_det _).1 hu).ne_zero
       simpa [Φ] using h
     have hev := (isCompact_univ (X := K)).eventually_forall_of_forall_eventually
@@ -2224,7 +2224,7 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
     have e : cf y + (c' - cf y) = c' := by abel
     have h' : (Matrix.of (Fin.cons (a y) c' : Fin (m + 1) → Fin (m + 1) → ℝ)).det ≠ 0 := by
       simpa only [Φ, e] using h
-    exact Matrix.linearIndependent_rows_iff_isUnit.2
+    exact Matrix.linearIndependent_row_iff_isUnit.2
       ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h'))
   have hψi : InjOn ψ K := by
     intro y hy y' hy' h
@@ -4989,7 +4989,7 @@ theorem slideAnnulus_det {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
   have hLinj : ∀ u, Llin u = 0 → u = 0 := by
     intro u hu
     have h1 := congrArg (negPart d₁.hk) hu
-    rw [hLlin, ModelField.negPart_recombine] at h1
+    rw [hLlin, negPart_recombine] at h1
     have h2 : negPart d₁.hk (0 : Fin n → ℝ) = 0 := (ModelField.negPartL d₁.hk).map_zero
     rw [h2] at h1
     have h3 := congrArg norm h1
@@ -5603,8 +5603,8 @@ theorem slide_tubeSign_twist {g : M → ℝ} (hg : MorseStrip I g a b)
     rw [hve, ← hw, hwZ] at hs
     set Q := d.χ (recombine d.hk 0 (t • e)) with hQdef
     have hQ : recombine d.hk 0 (t • e) ∈ d.rightModelSphere ε := by
-      refine ⟨ModelField.negPart_recombine d.hk _ _, ?_⟩
-      rw [ModelField.posPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
+      refine ⟨negPart_recombine d.hk _ _, ?_⟩
+      rw [posPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
         abs_of_pos hsq, ht_def, Real.sq_sqrt (by linarith)]
     have hgQ : g Q = g q₂ + ε := d.f_chart_of_mem_rightModelSphere (hRq q₂ hq₂) hQ
     have hYQ : Y = D.flow (s + -(max T 0)) Q := by
@@ -6149,7 +6149,7 @@ theorem slide_class_change_pair {g : M → ℝ} (hg : MorseStrip I g a b)
     (hE : ∀ x, E.V x = D.V x + Z x) (hE₂ : ∀ x, E₂.V x = D.V x + Z₂ x)
     (hEchart : ∀ x hx, E.chart x hx = D.chart x hx)
     (hE₂chart : ∀ x hx, E₂.chart x hx = D.chart x hx)
-    (gD' : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
+    (gD' : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
       (ULift.down ⁻¹' diskSphere (ℓ + 1)) (ℓ + 1)) (hgD' : Handle.isGen gD') :
     ∃ m : ℤ, (m = 1 ∨ m = -1) ∧
       Handle.sphereClass (g ⁻¹' Icc a c) (g ⁻¹' {a}) (E.leftSphereHit q₁ (ℓ + 1) ε c)
@@ -6786,7 +6786,7 @@ theorem exists_slideField {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     (hnoc : ∀ x (hx : x ∈ crit), g x = g q₁ → ∃ r > 0, D.noCommon x hx q₂ hq₂ r r)
     (hrmgap : ∀ x hx, D.rm x hx ^ 2 < g q₁ - g q₂ - 2 * ε)
     (hV₀ : PathConnectedSpace ↥(g ⁻¹' {a})) {δ : ℤ} (hδ : δ = 1 ∨ δ = -1)
-    (gD' : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
+    (gD' : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk (ℓ + 1))))
       (ULift.down ⁻¹' diskSphere (ℓ + 1)) (ℓ + 1)) (hgD' : Handle.isGen gD') :
     ∃ E : GradientLikeStrip I g a b crit, (∀ x hx, E.chart x hx = D.chart x hx) ∧
       (∀ x hx, E.rm x hx = D.rm x hx) ∧

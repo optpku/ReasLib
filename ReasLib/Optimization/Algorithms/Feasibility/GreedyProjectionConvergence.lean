@@ -98,7 +98,6 @@ theorem greedy_projection_method_tendsto_feasible [ProperSpace E]
     have he := infDist_eq_dist_metricProjection (S (i n (x n))) (hS _) (hclosed _)
       (hconvex _) (x n)
     have he' : infDist (x n) (S (i n (x n))) = ‖x (n+1)-x n‖ := by
-      change infDist (x n) (S (i n (x n))) = _
       rw [greedy_projection_method_succ, ← dist_eq_norm']
       exact he
     exact h.trans he'.le

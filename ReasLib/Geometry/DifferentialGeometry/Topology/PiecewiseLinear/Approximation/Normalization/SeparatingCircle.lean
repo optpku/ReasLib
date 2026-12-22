@@ -19,7 +19,7 @@ theorem IsPLCellOn.boundary_simplyConnectedSpace {M : Type*} [TopologicalSpace M
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   let f : frontier P → M := fun x => u x.val
   have hf : Continuous f := (hu.continuousOn.mono hfront).domRestrict
   have hi : Function.Injective f := fun x y hxy =>
@@ -130,9 +130,9 @@ theorem exists_piercing_circle_separating_first_ends
     obtain ⟨P, -⟩ := (hPg e i i.isLt).1
     exact P.piece.isCompact.isClosed
   have hconn₀ : IsConnected (G (ends e).1 '' Ab₀ e) :=
-    ⟨hann.ends_nonempty.1, hann.isPreconnected_ends.1⟩
+    ⟨hann.boundaries_nonempty.1, hann.isPreconnected_ends.1⟩
   have hconn₁ : IsConnected (G (ends e).1 '' Ab₁ e) :=
-    ⟨hann.ends_nonempty.2, hann.isPreconnected_ends.2⟩
+    ⟨hann.boundaries_nonempty.2, hann.isPreconnected_ends.2⟩
   obtain ⟨i, hi⟩ := IsPLCellOn.exists_separating_member_on_boundary
       ((hCp (ends e).1).image (hG (ends e).1))
       ((hCp (ends e).2).isCompact.image_of_continuousOn (hG (ends e).2).continuousOn).isClosed

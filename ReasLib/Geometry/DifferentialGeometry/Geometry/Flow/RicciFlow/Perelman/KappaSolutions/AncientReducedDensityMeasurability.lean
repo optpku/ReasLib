@@ -31,7 +31,7 @@ private local instance terminalMeasurableTopology : TopologicalSpace F.M := F.to
 private local instance terminalMeasurableCharted : ChartedSpace H F.M := F.charted
 private local instance terminalMeasurableSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance terminalMeasurableT2 : T2Space F.M := F.t2
-private local instance terminalMeasurableSpace : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance terminalMeasurableBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_measurable_redDensity

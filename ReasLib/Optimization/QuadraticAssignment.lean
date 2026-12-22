@@ -90,12 +90,6 @@ theorem objectiveValue_mem_objectiveValues {n : ℕ} {P : QuadraticAssignmentPro
     P.objectiveValue x ∈ P.objectiveValues :=
   ⟨x, hx, rfl⟩
 
-/-- Membership in the attained objective set has a feasible-matrix witness. -/
-theorem mem_objectiveValues {n : ℕ} {P : QuadraticAssignmentProblem n} {r : ℝ} :
-    r ∈ P.objectiveValues ↔
-      ∃ x : Matrix (Fin n) (Fin n) ℝ, x ∈ P.feasibleSet ∧ P.objectiveValue x = r :=
-  mem_objectiveValues_iff_exists_feasible
-
 end QuadraticAssignmentProblem
 
 end

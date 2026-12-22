@@ -426,12 +426,6 @@ theorem supersolution_geometric_majorant_inv
     _ = (CWeakHarnack0 d * (A.1.Λ * p₀ ^ 2 + 1) ^ ((d : ℝ) / 2)) ^ (1 / p₀) := by
           simp [L]
 
-theorem supersolutionCloseoutExponent_tendsto_atTop
-    (hd : 2 < (d : ℝ)) :
-    Filter.Tendsto (fun n : ℕ => 2 * moserChi d ^ n) Filter.atTop Filter.atTop := by
-  exact Filter.Tendsto.const_mul_atTop (by norm_num : 0 < (2 : ℝ))
-    (tendsto_pow_atTop_atTop_of_one_lt (one_lt_moserChi (d := d) hd))
-
 theorem supersolutionInvBoundPow_nonneg
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
     {u : E → ℝ} {p₀ : ℝ} :
@@ -823,6 +817,5 @@ theorem supersolution_ae_closeout_inv
     _ ≤ K ^ (2 : ℝ) := hgpow
     _ = CWeakHarnack0 d * (A.1.Λ * p₀ ^ 2 + 1) ^ ((d : ℝ) / 2) *
           ∫ x in Metric.ball (0 : E) 1, |(u x)⁻¹| ^ p₀ ∂volume := hK_sq_eq
-
 
 end DeGiorgi

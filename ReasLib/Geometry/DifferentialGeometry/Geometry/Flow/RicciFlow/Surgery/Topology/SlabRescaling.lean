@@ -6,7 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 
 noncomputable section
 open Bundle Set Filter
@@ -35,14 +35,14 @@ private def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.scaledFl
     (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) :
     SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
   ((parabolicSolution S D.initial μ⁻¹ (inv_pos.mpr hμ) D.initial_mem).timeShift
-    (-D.initial / μ)).cast D'
+    (-D.initial / μ)).timeRestrict D'
 
 private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.scaledFlow_metric {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) (t : ℝ) :
     (scaledFlow S μ hμ D').base.metric t =
       scaleMetric μ⁻¹ (inv_pos.mpr hμ) (S.base.metric (μ * t)) := by
-  simp only [scaledFlow, SolutionOn.cast_metric, SolutionOn.timeShift_base,
+  simp only [scaledFlow, SolutionOn.timeRestrict_base_metric, SolutionOn.timeShift_base,
     SolutionFamily.timeShift_metric, parabolicSolution_metric, rescale_time _ _ _ hμ]
 
 private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.scaledFlow_metric_eq {D : RealTimeInterval}
@@ -213,7 +213,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   have ht' : μ * t ∈ Ioo d b := by
     rwa [preimage_Ioo_scale d b μ hμ] at ht
   rw [IncomingSlab.rescale_metric, restrictOpen_scaleMetric,
-    Perelman.KappaSolutions.metricDerivNorm_scale_all, inv_inv]
+    CheegerGromovCompactness.metricDerivNorm_scale_all, inv_inv]
   exact (mul_lt_mul_of_pos_left (hbound (μ * t) ht' x hx) hw).trans_eq
     (by field_simp [hw.ne'])
 

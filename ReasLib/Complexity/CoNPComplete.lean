@@ -59,7 +59,7 @@ abbrev isCoNPComplete (Q : DecisionProblem) : Prop :=
   DecisionProblem.IsCoNPComplete Q
 
 /-- Expanding `Q.isCoNPComplete` exposes membership and universal reduction components. -/
-theorem isCoNPComplete_spec
+theorem isCoNPComplete_iff
     (Q : DecisionProblem) :
     Q.isCoNPComplete ↔
       Q.inCoNP ∧
@@ -86,13 +86,5 @@ theorem isCoNPComplete_def
     exact ⟨hQ.inCoNP, hQ.isCoNPHard⟩
   · rintro ⟨h_inCoNP, h_isCoNPHard⟩
     exact IsCoNPComplete.ofParts h_inCoNP h_isCoNPHard
-
-/-- `Q.isCoNPComplete` means that `Q` lies in co-NP and every co-NP problem reduces to it. -/
-theorem isCoNPComplete_iff
-    (Q : DecisionProblem) :
-    Q.isCoNPComplete ↔
-      Q.inCoNP ∧
-        ∀ D : DecisionProblem, D.inCoNP → Nonempty (PolynomialTimeManyOneReduction D Q) :=
-  isCoNPComplete_spec Q
 
 end DecisionProblem

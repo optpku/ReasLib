@@ -17,6 +17,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNo
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.SymmetricCoefficientBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg)
@@ -51,13 +52,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianMetric_inner_left_injective (g : SmoothRiemannianMetric I M) (x : M)
-    {v w : TangentSpace I x} (h : ∀ u : TangentSpace I x, g.inner x v u = g.inner x w u) :
-    v = w :=
-  _root_.DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g h
-
 private def lieFirstOrderSharpModel (g₁ : SmoothRiemannianMetric I M) (x : M)
     (k : Fin (Module.finrank ℝ E)) : TangentSpace I x :=
   cometricLmodel (I := I) g₁ x
@@ -72,7 +66,7 @@ theorem lieFirstOrder_cometric_collapse (g₁ : SmoothRiemannianMetric I M) (x :
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) •
           lieFirstOrderSharpModel (I := I) g₁ x k = w := by
   classical
-  refine riemannianMetric_inner_left_injective (I := I) g₁ x (fun u => ?_)
+  refine Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g₁ (x := x) (fun u => ?_)
   rw [show g₁.inner x (∑ k : Fin (Module.finrank ℝ E),
         g₁.inner x w
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) •
@@ -290,23 +284,11 @@ def lieFirstOrderSigmaC : Equiv.Perm (Fin 4) := ⟨![2, 3, 0, 1], ![2, 3, 0, 1],
 
 def lieFirstOrderSigmaCSwap : Equiv.Perm (Fin 4) := ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
 
-def lieFirstOrderSigmaD : Equiv.Perm (Fin 4) := ⟨![3, 0, 2, 1], ![1, 3, 2, 0], by decide, by decide⟩
-
-def lieFirstOrderSigmaDSwap : Equiv.Perm (Fin 4) := ⟨![2, 0, 3, 1], ![1, 3, 0, 2], by decide, by decide⟩
-
 def lieFirstOrderSigmaESwap : Equiv.Perm (Fin 4) := ⟨![0, 1, 3, 2], ![0, 1, 3, 2], by decide, by decide⟩
 
 def lieFirstOrderSigmaF : Equiv.Perm (Fin 4) := ⟨![0, 3, 2, 1], ![0, 3, 2, 1], by decide, by decide⟩
 
 def lieFirstOrderSigmaFSwap : Equiv.Perm (Fin 4) := ⟨![0, 2, 3, 1], ![0, 3, 1, 2], by decide, by decide⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem lieFirstOrder_normSq_eq_integral (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : SmoothCcTensor g r s) :
-    ‖W‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
-      ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) W,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s W]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem lieFirstOrder_normSq_iteratedCovGrad_raise_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -318,41 +300,6 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_raise_eq (g : SmoothRiemannianMetri
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   exact riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g s W i x
 
-private theorem lieFirstOrder_traceHessianSlotPerm_inv_mul_apply (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
-    traceHessianSlotPerm ((traceHessianSlotPerm⁻¹ * σ) j) = σ j := by
-  rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem lieFirstOrder_dLTC_eq_reindex_traceHessian
-    (g₀ g₁ : SmoothRiemannianMetric I M) (σ ρ : Equiv.Perm (Fin 4))
-    (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
-    deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-        (traceHessianCoeff (I := I) (M := M) g₀ g₁) ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection, traceHessianCoeff_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib, traceHessianFib,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    domDomCongrFibPerm_apply, domDomCongrFib_apply,
-    Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-  have harg : ContinuousMultilinearMap.domDomCongr σ
-      (Tensor0SBundle.Tensor0SSpace.toModel D) =
-      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-        (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
-    apply ContinuousMultilinearMap.ext
-    intro v
-    simp only [ContinuousMultilinearMap.domDomCongr_apply]
-    refine congrArg _ (funext fun j => ?_)
-    rw [hcomp j]
-  rw [harg]
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -362,8 +309,8 @@ theorem lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq (g₀ g₁ : Smoot
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ').toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x) := by
-  rw [lieFirstOrder_dLTC_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁ σ'
-      (traceHessianSlotPerm⁻¹ * σ') (lieFirstOrder_traceHessianSlotPerm_inv_mul_apply σ'),
+  rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁ σ'
+      (traceHessianSlotPerm⁻¹ * σ') (Spectral.Internal.trace_perm_comp σ'),
     reindexCoefficientInputSlots_toSection]
   exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ 4 2 x
     (traceHessianSlotPerm⁻¹ * σ')
@@ -375,8 +322,8 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (g₀ g₁ : SmoothRiemanni
     (σ' : Equiv.Perm (Fin 4)) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 4 2 i (traceHessianCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2 := by
-  rw [lieFirstOrder_dLTC_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁ σ'
-      (traceHessianSlotPerm⁻¹ * σ') (lieFirstOrder_traceHessianSlotPerm_inv_mul_apply σ')]
+  rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁ σ'
+      (traceHessianSlotPerm⁻¹ * σ') (Spectral.Internal.trace_perm_comp σ')]
   rw [iteratedCovGrad_reindexCoefficientInputSlots, norm_reindexCoefficientInputSlots_eq]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -519,24 +466,6 @@ theorem lieFirstOrder_connectionDifference_bounds (g₀ : SmoothRiemannianMetric
   exact OperatorFieldCompositionJetBound.sum_le g₀ 1 1 2 a _ _ C2 hC2 (ΛK ^ 2) Λsf FK Fsf
     (sq_nonneg _) hΛsf_nn hKsup hsfsup (fun q hq => hKsum q (by omega)) hsfsum
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieFirstOrder_cotangentToDual_map_add (x : M) (om : Tensor0SSpace 1 I x)
-    (u v : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om (u + v) =
-      cotangentToDual (I := I) (x := x) om u + cotangentToDual (I := I) (x := x) om v := by
-  simp only [show ∀ w : TangentSpace I x, cotangentToDual (I := I) (x := x) om w =
-      cotangentToDualLinear (I := I) (x := x) om w from fun w => rfl]
-  exact map_add _ u v
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lieFirstOrder_om_add (x : M) (om : Tensor0SSpace 1 I x) (u v : TangentSpace I x) :
-    om (fun _ : Fin 1 => u + v) = om (fun _ : Fin 1 => u) + om (fun _ : Fin 1 => v) := by
-  rw [← cotangentToDual_apply (I := I) om (u + v), ← cotangentToDual_apply (I := I) om u,
-    ← cotangentToDual_apply (I := I) om v]
-  exact lieFirstOrder_cotangentToDual_map_add (I := I) (M := M) x om u v
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -577,7 +506,7 @@ theorem lieFirstOrder_connectionDifferenceBackground_decomp (g₀ g₁ g_bg : Sm
       PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (YZ 0) (YZ 1) +
         PDE.DeTurck.connectionDifference (I := I) g₀ g_bg x (YZ 0) (YZ 1) from
     PDE.DeTurck.connectionDifference_cocycle (I := I) g₀ g₁ g_bg x (YZ 0) (YZ 1)]
-  exact lieFirstOrder_om_add (I := I) (M := M) x om _ _
+  exact Geometry.Curvature.Internal.tensor0SOne_apply_add (I := I) (M := M) x om _ _
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

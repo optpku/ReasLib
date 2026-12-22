@@ -108,3 +108,39 @@ theorem MeasureTheory.LocallyIntegrableOn.integrable_mul_fderiv_of_hasCompactSup
   filter_upwards [] with x
   exact ((fderiv ℝ φ x).le_opNorm v).trans
     (mul_le_mul_of_nonneg_right (norm_fderiv_le_of_lipschitz ℝ hC) (norm_nonneg _))
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open scoped ENNReal
+
+variable {d : ℕ}
+
+local notation "EuN" => EuclideanSpace ℝ (Fin d)
+
+namespace NirenbergCrossBoundsNonSmooth
+
+lemma memLp_bounded_mul
+    {f g : EuN → ℝ}
+    (hf_aesm : AEStronglyMeasurable f (volume : Measure EuN))
+    {M : ℝ} (hM : ∀ x, |f x| ≤ M)
+    (hg : MemLp g 2 (volume : Measure EuN)) :
+    MemLp (fun x => f x * g x) 2 (volume : Measure EuN) := by
+  have h_aesm : AEStronglyMeasurable (fun x => f x * g x) (volume : Measure EuN) :=
+    hf_aesm.mul hg.aestronglyMeasurable
+  refine MemLp.of_le_mul (c := M) hg h_aesm ?_
+  refine Filter.Eventually.of_forall ?_
+  intro x
+  rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (hM x) (abs_nonneg _)
+
+end NirenbergCrossBoundsNonSmooth
+
+protected lemma Internal.memLp_two_restrict_of_continuous_compactSupport
+    {h : EuN → ℝ} (h_cont : Continuous h) (h_cs : HasCompactSupport h)
+    (S : Set EuN) :
+    MemLp h 2 (volume.restrict S) := by
+  have hMemLp_volume : MemLp h 2 (volume : Measure EuN) :=
+    h_cont.memLp_of_hasCompactSupport (μ := (volume : Measure EuN)) h_cs
+  exact hMemLp_volume.restrict S
+
+end DifferentialGeometry.Analysis.Sobolev

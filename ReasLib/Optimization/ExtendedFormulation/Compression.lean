@@ -606,7 +606,7 @@ lemma exists_compressed_nonnegative_lift
             simp [Pi.single]
           · simp [Pi.single, h]
         rw [hrow]
-        simpa using (single_one_dotProduct (basicXCoord i) x)
+        simp
       let DxBasicX : Matrix basicXIdx xFree ℝ := fun i j ↦ Dx i.1 j
       let DxBasicZ : Matrix basicZIdx xFree ℝ := fun i j ↦ Dx i.1 j
       have hvisibleFreeEqMul :
@@ -629,7 +629,7 @@ lemma exists_compressed_nonnegative_lift
       · -- Basic visible coordinates become equality rows after solving the basic block.
         ext i
         have huBasic : u i.1 = x (basicXCoord i) := by
-          simpa [u, hbasicXCoord i] using rfl
+          simp [u, hbasicXCoord i]
         have hui :
             u i.1 = rhs i.1 - (Dx *ᵥ xFreeVal + Dz *ᵥ zFreeVal) i.1 := by
           simpa [hDw] using congrFun huFormula i.1
@@ -661,7 +661,7 @@ lemma exists_compressed_nonnegative_lift
         rcases s with i | k
         · -- Basic auxiliary coordinates become substituted inequality rows.
           have huBasic : u i.1 = z (basicZCoord i) := by
-            simpa [u, hbasicZCoord i] using rfl
+            simp [u, hbasicZCoord i]
           have hzBasic_nonneg : 0 ≤ u i.1 := by
             have hk : -(z (basicZCoord i)) ≤ 0 := by
               simpa [Matrix.neg_mulVec] using hzLe (basicZCoord i)
@@ -721,7 +721,7 @@ lemma exists_compressed_nonnegative_lift
             simp [Pi.single]
           · simp [Pi.single, h]
         rw [hrow]
-        simpa using (single_one_dotProduct (basicXCoord i) x)
+        simp
       let DxBasicX : Matrix basicXIdx xFree ℝ := fun i j ↦ Dx i.1 j
       let DxBasicZ : Matrix basicZIdx xFree ℝ := fun i j ↦ Dx i.1 j
       have hvisibleFreeEqMul :
@@ -762,7 +762,7 @@ lemma exists_compressed_nonnegative_lift
           ring
         have hui :
             u i.1 = rhs i.1 - (Dx *ᵥ xFreeVal + Dz *ᵥ zFreeVal) i.1 := by
-          simpa [u, hDw] using rfl
+          simp [u, hDw]
         have hiEq :
             (Aeq₁ *ᵥ x + Beq₁ *ᵥ zFreeVal) i = rhs i.1 := by
           simpa [beq₁] using congrFun hzEq i
@@ -784,7 +784,7 @@ lemma exists_compressed_nonnegative_lift
           rw [Pi.add_apply, hAineqRow, hBineqRow, Pi.add_apply]
         have hui :
             u i.1 = rhs i.1 - (Dx *ᵥ xFreeVal + Dz *ᵥ zFreeVal) i.1 := by
-          simpa [u, hDw] using rfl
+          simp [u, hDw]
         have hiLe :
             (Aineq₁ *ᵥ x + Bineq₁ *ᵥ zFreeVal) (Sum.inl i) ≤ rhs i.1 := by
           simpa [bineq₁] using hzLe (Sum.inl i)

@@ -72,7 +72,7 @@ theorem IsConvexCompositeSmoothMinimizationProblem.f_effective_domain_convex
 the convexity of `effective_domain f` recovered from `f_convex`. -/
 theorem IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizationProblem
     {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
-    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
+    [h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf] :
     IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf := by
   refine
     { f_ne_bot := h.f_ne_bot
@@ -89,12 +89,8 @@ theorem IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizati
       optimal_set_nonempty := h.optimal_set_nonempty
       optimal_value_isGLB := h.optimal_value_isGLB }
 
-/-- A convex composite smooth problem supplies the composite smooth problem on the same inputs. -/
-instance IsConvexCompositeSmoothMinimizationProblem.instCompositeSmooth
-    {f g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
-    [h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf] :
-    IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf :=
-  h.toIsCompositeSmoothMinimizationProblem
+attribute [instance]
+  IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizationProblem
 
 /-- The nonsmooth term of a convex composite smooth minimization problem yields a `Fact` witness
 for lower semicontinuity. -/
@@ -224,7 +220,7 @@ after coercing the real-valued smooth term to `EReal` and retaining the regulari
 optimal value and smoothness bound. -/
 theorem IsFastProximalGradientProblem.toIsConvexCompositeSmoothMinimizationProblem
     {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
-    (h : IsFastProximalGradientProblem f g XStar FOpt Lf) :
+    [h : IsFastProximalGradientProblem f g XStar FOpt Lf] :
     IsConvexCompositeSmoothMinimizationProblem f.toEReal g XStar FOpt Lf := by
   -- Package the derived `f.toEReal` facts with the stored `g`-side and optimizer data.
   refine
@@ -242,13 +238,7 @@ theorem IsFastProximalGradientProblem.toIsConvexCompositeSmoothMinimizationProbl
       optimal_set_nonempty := h.optimal_set_nonempty
       optimal_value_isGLB := h.optimal_value_isGLB }
 
-/-- The extended-real lift of the smooth term of a fast proximal-gradient problem gives a
-convex composite smooth minimization problem with the same regularizer and optimal data. -/
-instance IsFastProximalGradientProblem.instConvexCompositeSmooth
-    {f : E → ℝ} {g : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
-    [h : IsFastProximalGradientProblem f g XStar FOpt Lf] :
-    IsConvexCompositeSmoothMinimizationProblem f.toEReal g XStar FOpt Lf :=
-  h.toIsConvexCompositeSmoothMinimizationProblem
+attribute [instance] IsFastProximalGradientProblem.toIsConvexCompositeSmoothMinimizationProblem
 
 /-- A fast proximal-gradient problem satisfies the composite smooth minimization assumptions
 after coercing the real-valued smooth term to `EReal`. -/
@@ -845,7 +835,7 @@ lemma sourceSublinearRateRule_stepsizeBound
   rcases hrule with ⟨hα, hLf_rule⟩ | ⟨hLf_pos, s, η, hα, hB2⟩
   · -- In the constant branch, the stepsize rule is exactly `L_n = L_f`.
     rw [hα, hLf_rule n]
-    simpa using (le_rfl : (Lf : ℝ) ≤ (Lf : ℝ))
+    simp
   · -- In the B2 branch, combine the global B2 bound with `α = max {η, s / L_f}`.
     rcases
         @proximal_gradient_backtracking_B2_stepsize_bounds E _ _ _ f g Lf
@@ -1026,7 +1016,7 @@ lemma mfistaStepsizeControl
     rcases hrule with ⟨hα, hLf_rule⟩ | ⟨hLf_pos, s, η, hα, hB3⟩
     · -- In the constant branch, the stepsize rule is literally `L_n = L_f` and `α = 1`.
       rw [hα, hLf_rule n]
-      simpa using (le_rfl : (Lf : ℝ) ≤ (Lf : ℝ))
+      simp
     · -- In the B3 branch, combine the B3 upper bound with the identity
       -- `α L_f = max {η L_f, s}`.
       rcases hproblem.uses_backtracking_procedure_B3_rule_stepsize_bounds s η hB3 n with

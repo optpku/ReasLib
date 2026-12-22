@@ -99,7 +99,7 @@ private def suffixWitnessSupport
     (t : ℕ)
     (j : Fin n)
     (s : ℕ) : Finset (Fin n) :=
-  insert j ((OrderedKnapsackCover.prefix t).filter fun i : Fin n ↦ s ≤ (i : ℕ))
+  insert j ((Finset.finPrefix t).filter fun i : Fin n ↦ s ≤ (i : ℕ))
 
 /-- The canonical suffix witness is the binary indicator of the support `{j} ∪ {i ∈ C | s ≤ i}`
 used in the interval and upper-bound arguments. -/
@@ -113,9 +113,9 @@ private def suffixWitness
 private theorem not_mem_cover_suffix
     {t : ℕ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (s : ℕ) :
-    j ∉ (OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) := by
+    j ∉ (Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) := by
   -- The suffix stays inside the cover, so an off-cover pivot cannot lie in it.
   intro hjSuffix
   exact hj ((Finset.mem_filter.mp hjSuffix).1)
@@ -125,25 +125,25 @@ off-cover pivot. -/
 private theorem suffixWitness_eq
     {t : ℕ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (s : ℕ) :
     suffixWitness t j s =
-      cover_indicator ((OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))) +
+      Finset.indicatorVector ((Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))) +
         Pi.single j (1 : ℝ) := by
   funext i
   by_cases hij : i = j
   · subst i
     -- On the pivot coordinate, only the singleton term survives.
     have hjsuffix :
-        j ∉ (OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) :=
+        j ∉ (Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) :=
       not_mem_cover_suffix (j := j) hj s
-    simp [suffixWitness, suffixWitnessSupport, cover_indicator, hjsuffix]
+    simp [suffixWitness, suffixWitnessSupport, Finset.indicatorVector, hjsuffix]
   · by_cases hi :
-      i ∈ (OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
+      i ∈ (Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
     · -- On the suffix, both descriptions are the same indicator value.
-      simp [suffixWitness, suffixWitnessSupport, cover_indicator, hi, hij]
+      simp [suffixWitness, suffixWitnessSupport, Finset.indicatorVector, hi, hij]
     · -- Away from the suffix and the pivot, both sides vanish.
-      simp [suffixWitness, suffixWitnessSupport, cover_indicator, hi, hij]
+      simp [suffixWitness, suffixWitnessSupport, Finset.indicatorVector, hi, hij]
 
 /-- The suffix witness weight equals the pivot weight plus the chosen cover-suffix weight `μ_t
 - μ_s`. -/
@@ -152,14 +152,14 @@ private theorem suffixWitnessWeight
     (t : ℕ)
     (ht : t ≤ n)
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (s : ℕ)
     (hst : s ≤ t) :
     ∑ i, (weights i : ℝ) * suffixWitness t j s i =
       (weights j : ℝ) +
         (((OrderedKnapsackCover.prefixSum weights t ht t - OrderedKnapsackCover.prefixSum weights t ht s : ℕ) : ℝ)) := by
   let suffix :=
-    (OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
+    (Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
   have hsuffix_sum :
       suffix.sum weights =
         OrderedKnapsackCover.prefixSum weights t ht t - OrderedKnapsackCover.prefixSum weights t ht s := by
@@ -169,13 +169,13 @@ private theorem suffixWitnessWeight
     ∑ i, (weights i : ℝ) * suffixWitness t j s i
       = (fun i ↦ (weights i : ℝ)) ⬝ᵥ suffixWitness t j s := by
           simp [dotProduct]
-    _ = (fun i ↦ (weights i : ℝ)) ⬝ᵥ (cover_indicator suffix + Pi.single j (1 : ℝ)) := by
+    _ = (fun i ↦ (weights i : ℝ)) ⬝ᵥ (Finset.indicatorVector suffix + Pi.single j (1 : ℝ)) := by
           rw [suffixWitness_eq (j := j) hj s]
-    _ = (fun i ↦ (weights i : ℝ)) ⬝ᵥ cover_indicator suffix +
+    _ = (fun i ↦ (weights i : ℝ)) ⬝ᵥ Finset.indicatorVector suffix +
           (fun i ↦ (weights i : ℝ)) ⬝ᵥ Pi.single j (1 : ℝ) := by
           rw [dotProduct_add]
     _ = suffix.sum (fun i ↦ (weights i : ℝ)) + weights j := by
-          rw [dotProduct_comm, coverIndicator_dot_eq_sum]
+          rw [dotProduct_comm, Finset.indicatorVector_dotProduct]
           simp
     _ = (((suffix.sum weights : ℕ) : ℝ)) + weights j := by
           rw [Nat.cast_sum]
@@ -190,14 +190,14 @@ private theorem suffixWitnessCoeff
     (t : ℕ)
     (ht : t ≤ n)
     {α : Fin n → ℝ}
-    (hαcover : ∀ i ∈ OrderedKnapsackCover.prefix t, α i = 1)
+    (hαcover : ∀ i ∈ Finset.finPrefix t, α i = 1)
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (s : ℕ)
     (hst : s ≤ t) :
     α ⬝ᵥ suffixWitness t j s = α j + (t - s : ℝ) := by
   let suffix :=
-    (OrderedKnapsackCover.prefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
+    (Finset.finPrefix t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))
   have hsuffix_sum_one :
       suffix.sum α = suffix.sum (fun _ ↦ (1 : ℝ)) := by
     -- On the suffix, the lifting agrees with the base cover coefficient.
@@ -206,15 +206,15 @@ private theorem suffixWitnessCoeff
     exact hαcover i ((Finset.mem_filter.mp hi).1)
   calc
     α ⬝ᵥ suffixWitness t j s
-      = α ⬝ᵥ (cover_indicator suffix + Pi.single j (1 : ℝ)) := by
+      = α ⬝ᵥ (Finset.indicatorVector suffix + Pi.single j (1 : ℝ)) := by
           rw [suffixWitness_eq (j := j) hj s]
-    _ = α ⬝ᵥ cover_indicator suffix + α ⬝ᵥ Pi.single j (1 : ℝ) := by
+    _ = α ⬝ᵥ Finset.indicatorVector suffix + α ⬝ᵥ Pi.single j (1 : ℝ) := by
           rw [dotProduct_add]
-    _ = cover_indicator suffix ⬝ᵥ α + α j := by
+    _ = Finset.indicatorVector suffix ⬝ᵥ α + α j := by
           rw [dotProduct_comm]
           simp
     _ = suffix.sum α + α j := by
-          rw [coverIndicator_dot_eq_sum]
+          rw [Finset.indicatorVector_dotProduct]
     _ = (suffix.card : ℝ) + α j := by
           rw [hsuffix_sum_one]
           simp
@@ -229,7 +229,7 @@ private theorem suffixWitnessFeasible
     (capacity t : ℕ)
     (ht : t ≤ n)
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (s : ℕ)
     (hst : s ≤ t)
     (hfeasible :
@@ -279,11 +279,11 @@ private theorem baseFacetData
     IsMinimalKnapsackCover weights capacity C ∧
       is_valid_inequality
         (zero_one_knapsack_polytope (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-        (cover_indicator C)
+        (Finset.indicatorVector C)
         (cover_inequality_rhs C) ∧
       facet_defining_inequality
         (cover_restricted_polytope weights capacity C)
-        (cover_indicator C)
+        (Finset.indicatorVector C)
         (cover_inequality_rhs C) := by
   rcases hctx with ⟨_, _, _, _, _, hweights_le, hCmin, _, _⟩
   have hcover : IsKnapsackCover weights capacity C := inferInstance
@@ -326,26 +326,26 @@ private theorem coeff_le_of_mem_validLifting
     α j ≤ h j := by
   rcases hctx with ⟨t, ht, rfl, hdescending, hweights_pos, hweights_le, hCmin, rfl, rfl⟩
   have hα_cover :
-      ∀ i ∈ OrderedKnapsackCover.prefix (n := n) t, α i = 1 :=
+      ∀ i ∈ Finset.finPrefix (n := n) t, α i = 1 :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hα).1
   have hαvalid_poly :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) :=
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hα).2
   -- First move the valid inequality from the convex hull back to the binary knapsack set.
   have hαvalid_set :
       is_valid_inequality
         (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     rw [zero_one_knapsack_polytope_eq_convexHull] at hαvalid_poly
     exact (is_valid_inequality_convexHull_iff.mp hαvalid_poly)
   by_cases hs : h j + 1 ≤ t
   · let suffix : Finset (Fin n) :=
-      (OrderedKnapsackCover.prefix (n := n) t).filter (fun i : Fin n ↦ h j + 1 ≤ (i : ℕ))
-    let x : Fin n → ℝ := cover_indicator suffix + Pi.single j (1 : ℝ)
+      (Finset.finPrefix (n := n) t).filter (fun i : Fin n ↦ h j + 1 ≤ (i : ℕ))
+    let x : Fin n → ℝ := Finset.indicatorVector suffix + Pi.single j (1 : ℝ)
     have hj_suffix : j ∉ suffix := by
       intro hj'
       exact hj ((Finset.mem_filter.mp hj').1)
@@ -358,12 +358,12 @@ private theorem coeff_le_of_mem_validLifting
         by_cases hij : i = j
         · subst hij
           right
-          simp [x, cover_indicator, hj_suffix]
+          simp [x, Finset.indicatorVector, hj_suffix]
         · by_cases hi_suffix : i ∈ suffix
           · right
-            simp [x, cover_indicator, hi_suffix, hij]
+            simp [x, Finset.indicatorVector, hi_suffix, hij]
           · left
-            simp [x, cover_indicator, hi_suffix, hij]
+            simp [x, Finset.indicatorVector, hi_suffix, hij]
       · have hupperj : weights j ≤ OrderedKnapsackCover.prefixSum weights t ht (h j + 1) -
             OrderedKnapsackCover.excess weights capacity t ht :=
           hupper j hj
@@ -376,10 +376,10 @@ private theorem coeff_le_of_mem_validLifting
             suffix.sum weights ≤ capacity := by
           have ht_pos : 0 < t := Nat.lt_of_lt_of_le (Nat.succ_pos _) hs
           let r0 : Fin t := ⟨0, ht_pos⟩
-          have hr0_mem : r0.castLE ht ∈ OrderedKnapsackCover.prefix (n := n) t := by
-            simp [OrderedKnapsackCover.prefix]
+          have hr0_mem : r0.castLE ht ∈ Finset.finPrefix (n := n) t := by
+            simp [Finset.finPrefix]
           have hsuffix_subset :
-              suffix ⊆ (OrderedKnapsackCover.prefix (n := n) t).erase (r0.castLE ht) := by
+              suffix ⊆ (Finset.finPrefix (n := n) t).erase (r0.castLE ht) := by
             intro i hi
             refine Finset.mem_erase.mpr ?_
             constructor
@@ -390,7 +390,7 @@ private theorem coeff_le_of_mem_validLifting
             · exact (Finset.mem_filter.mp hi).1
           have hsuffix_le_erase :
               suffix.sum weights ≤
-                ((OrderedKnapsackCover.prefix (n := n) t).erase (r0.castLE ht)).sum weights :=
+                ((Finset.finPrefix (n := n) t).erase (r0.castLE ht)).sum weights :=
             Finset.sum_le_sum_of_subset_of_nonneg hsuffix_subset (by
               intro i hi hino
               exact Nat.zero_le _)
@@ -413,11 +413,11 @@ private theorem coeff_le_of_mem_validLifting
             (Nat.le_sub_iff_add_le hlam_le_mu).mp hupperj'
           have hmu_t_ge_capacity :
               capacity ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
-            have hcover : IsKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := n) t) :=
+            have hcover : IsKnapsackCover weights capacity (Finset.finPrefix (n := n) t) :=
               inferInstance
             have hcover_lt :
-                capacity < (OrderedKnapsackCover.prefix (n := n) t).sum weights :=
-              (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix (n := n) t)).mp hcover
+                capacity < (Finset.finPrefix (n := n) t).sum weights :=
+              (isKnapsackCover_iff weights capacity (Finset.finPrefix (n := n) t)).mp hcover
             rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t ht] at hcover_lt
             exact Nat.le_of_lt hcover_lt
           have hupperj_total :
@@ -436,24 +436,24 @@ private theorem coeff_le_of_mem_validLifting
               OrderedKnapsackCover.prefixSum weights t ht (h j + 1) ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
             have hs_le_n : h j + 1 ≤ n := Nat.le_trans hs ht
             have hprefix_sum_le :
-                (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights ≤
-                  (OrderedKnapsackCover.prefix (n := n) t).sum weights :=
+                (Finset.finPrefix (n := n) (h j + 1)).sum weights ≤
+                  (Finset.finPrefix (n := n) t).sum weights :=
               Finset.sum_le_sum_of_subset_of_nonneg
                 (OrderedKnapsackCover.prefix_mono (n := n) hs)
                 (by
                   intro i hi hino
                   exact Nat.zero_le _)
             have hprefix_sum_eq :
-                (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights =
+                (Finset.finPrefix (n := n) (h j + 1)).sum weights =
                   OrderedKnapsackCover.prefixSum weights t ht (h j + 1) := by
               calc
-                (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights
+                (Finset.finPrefix (n := n) (h j + 1)).sum weights
                     = OrderedKnapsackCover.prefixSum weights (h j + 1) hs_le_n (h j + 1) := by
                         rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
                 _ = OrderedKnapsackCover.prefixSum weights t ht (h j + 1) := by
                       rw [OrderedKnapsackCover.prefixSum_cutoff_eq weights hs_le_n ht hs]
             have hcover_sum_eq :
-                (OrderedKnapsackCover.prefix (n := n) t).sum weights =
+                (Finset.finPrefix (n := n) t).sum weights =
                   OrderedKnapsackCover.prefixSum weights t ht t := by
               rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
             rw [hprefix_sum_eq, hcover_sum_eq] at hprefix_sum_le
@@ -487,13 +487,13 @@ private theorem coeff_le_of_mem_validLifting
                 = (fun i ↦ (weights i : ℝ)) ⬝ᵥ x := by
                     simp [dotProduct]
             _ = x ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by rw [dotProduct_comm]
-            _ = (cover_indicator suffix + Pi.single j (1 : ℝ)) ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
+            _ = (Finset.indicatorVector suffix + Pi.single j (1 : ℝ)) ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
                     simp [x]
-            _ = cover_indicator suffix ⬝ᵥ (fun i ↦ (weights i : ℝ)) +
+            _ = Finset.indicatorVector suffix ⬝ᵥ (fun i ↦ (weights i : ℝ)) +
                   Pi.single j (1 : ℝ) ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
                     rw [add_dotProduct]
             _ = (suffix.sum fun i ↦ (weights i : ℝ)) + weights j := by
-                    rw [coverIndicator_dot_eq_sum]
+                    rw [Finset.indicatorVector_dotProduct]
                     simp
             _ = (weights j + suffix.sum weights : ℝ) := by
                     rw [Nat.cast_sum]
@@ -514,21 +514,21 @@ private theorem coeff_le_of_mem_validLifting
         exact hα_cover i ((Finset.mem_filter.mp hi).1)
       calc
         α ⬝ᵥ x
-            = α ⬝ᵥ (cover_indicator suffix + Pi.single j (1 : ℝ)) := by
+            = α ⬝ᵥ (Finset.indicatorVector suffix + Pi.single j (1 : ℝ)) := by
                 simp [x]
-        _ = α ⬝ᵥ cover_indicator suffix + α ⬝ᵥ Pi.single j (1 : ℝ) := by
+        _ = α ⬝ᵥ Finset.indicatorVector suffix + α ⬝ᵥ Pi.single j (1 : ℝ) := by
                 rw [dotProduct_add]
-        _ = cover_indicator suffix ⬝ᵥ α + α j := by
+        _ = Finset.indicatorVector suffix ⬝ᵥ α + α j := by
                 rw [dotProduct_comm]
                 simp [dotProduct_comm]
         _ = suffix.sum α + α j := by
-                rw [coverIndicator_dot_eq_sum]
+                rw [Finset.indicatorVector_dotProduct]
         _ = (suffix.card : ℝ) + α j := by
                 rw [hsuffix_sum_one]
                 simp
     have hcover_rhs :
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) = (t : ℝ) - 1 := by
-      rw [cover_inequality_rhs_eq, OrderedKnapsackCover.card_prefix (n := n) t ht]
+        cover_inequality_rhs (Finset.finPrefix (n := n) t) = (t : ℝ) - 1 := by
+      rw [cover_inequality_rhs_eq, Finset.card_finPrefix (n := n) t ht]
     have hsuffix_card_real :
         (suffix.card : ℝ) = (t : ℝ) - ((h j + 1 : ℕ) : ℝ) := by
       rw [hsuffix_card, Nat.cast_sub hs]
@@ -563,8 +563,8 @@ private theorem coeff_le_of_mem_validLifting
         exact_mod_cast hweights_le j
     have hx_valid := is_valid_inequality_iff.mp hαvalid_set hx_mem
     have hcover_rhs :
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) = (t : ℝ) - 1 := by
-      rw [cover_inequality_rhs_eq, OrderedKnapsackCover.card_prefix (n := n) t ht]
+        cover_inequality_rhs (Finset.finPrefix (n := n) t) = (t : ℝ) - 1 := by
+      rw [cover_inequality_rhs_eq, Finset.card_finPrefix (n := n) t ht]
     have ht_le_hj_real : (t : ℝ) ≤ h j := by
       exact_mod_cast ht_le_hj
     rw [hcover_rhs] at hx_valid
@@ -636,24 +636,24 @@ private theorem liftingCoeff_snoc
     {m t : ℕ}
     (ht : t ≤ m)
     (h : Fin (m + 1) → ℕ) :
-    KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h =
+    KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h =
       Fin.snoc
-        (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m) t)
+        (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m) t)
           (fun i : Fin m ↦ h i.castSucc))
         (h (Fin.last m)) := by
   funext i
   rcases Fin.eq_castSucc_or_eq_last i with (⟨j, rfl⟩ | rfl)
   · -- On the old coordinates, the cover-membership test is unchanged by `castSucc`.
-    by_cases hj : j ∈ OrderedKnapsackCover.prefix (n := m) t
-    · have hj' : j.castSucc ∈ OrderedKnapsackCover.prefix (n := m + 1) t := by
-        exact OrderedKnapsackCover.mem_prefix_iff.mpr (by simpa using (OrderedKnapsackCover.mem_prefix_iff.mp hj))
+    by_cases hj : j ∈ Finset.finPrefix (n := m) t
+    · have hj' : j.castSucc ∈ Finset.finPrefix (n := m + 1) t := by
+        exact Finset.mem_finPrefix.mpr (by simpa using (Finset.mem_finPrefix.mp hj))
       simp [KnapsackCoverLifting.natCoeff, hj, hj']
-    · have hj' : j.castSucc ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
+    · have hj' : j.castSucc ∉ Finset.finPrefix (n := m + 1) t := by
         intro hj''
-        exact hj (OrderedKnapsackCover.mem_prefix_iff.mpr (by simpa using (OrderedKnapsackCover.mem_prefix_iff.mp hj'')))
+        exact hj (Finset.mem_finPrefix.mpr (by simpa using (Finset.mem_finPrefix.mp hj'')))
       simp [KnapsackCoverLifting.natCoeff, hj, hj']
   · -- The new last coordinate is off the cover because `t ≤ m`.
-    simp [KnapsackCoverLifting.natCoeff, OrderedKnapsackCover.prefix, Nat.not_lt.mpr ht]
+    simp [KnapsackCoverLifting.natCoeff, Finset.finPrefix, Nat.not_lt.mpr ht]
 
 /-- Validity on the previous prefix stage transfers directly to the zero slice `x_last = 0`
 when the next variable is already the literal last coordinate. -/
@@ -783,13 +783,13 @@ private theorem lastSingletonFeasible
 of the ambient `Finset.univ`. -/
 private theorem univCoverCoeff_eq_coverIndicator
     (h : Fin n → ℕ) :
-    KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) n) h =
-      cover_indicator Finset.univ := by
-  have huniv : OrderedKnapsackCover.prefix (n := n) n = Finset.univ := by
+    KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) n) h =
+      Finset.indicatorVector Finset.univ := by
+  have huniv : Finset.finPrefix (n := n) n = Finset.univ := by
     ext i
-    simp [OrderedKnapsackCover.mem_prefix_iff]
+    simp [Finset.mem_finPrefix]
   funext i
-  simp [huniv, KnapsackCoverLifting.natCoeff, cover_indicator]
+  simp [huniv, KnapsackCoverLifting.natCoeff, Finset.indicatorVector]
 
 /-- Applying the generic cover-coefficient constructor to the already normalized interval-index
 coefficient vector leaves it unchanged. -/
@@ -868,35 +868,35 @@ private theorem univCoverFacetMembership
       OrderedKnapsackCover.IsSetup
         weights
         capacity
-        (OrderedKnapsackCover.prefix (n := n) n)
+        (Finset.finPrefix (n := n) n)
         (OrderedKnapsackCover.prefixSum weights n (Nat.le_refl n))
         (OrderedKnapsackCover.excess weights capacity n (Nat.le_refl n))) :
-    KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) n) h ∈
+    KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) n) h ∈
       facet_defining_liftings_of_cover_inequality
         (fun j ↦ (weights j : ℝ))
         (capacity : ℝ)
-        (OrderedKnapsackCover.prefix (n := n) n) := by
+        (Finset.finPrefix (n := n) n) := by
   have hbase :=
     baseFacetData
       weights
       capacity
-      (OrderedKnapsackCover.prefix (n := n) n)
+      (Finset.finPrefix (n := n) n)
       (OrderedKnapsackCover.prefixSum weights n (Nat.le_refl n))
       (OrderedKnapsackCover.excess weights capacity n (Nat.le_refl n))
       hctx
   rcases hctx with ⟨_, _, _, _, _, hweights_le, hCmin, _, _⟩
   have hn_two : 2 ≤ n := by
-    simpa [OrderedKnapsackCover.card_prefix (n := n) n (Nat.le_refl n)] using
+    simpa [Finset.card_finPrefix (n := n) n (Nat.le_refl n)] using
       cover_card_ge_two
         weights
         capacity
         hweights_le
-        (OrderedKnapsackCover.prefix (n := n) n)
+        (Finset.finPrefix (n := n) n)
         hCmin.toIsKnapsackCover
   have hn_pos : 0 < n := lt_of_lt_of_le (by norm_num) hn_two
   rcases Nat.exists_eq_succ_of_ne_zero hn_pos.ne' with ⟨m, rfl⟩
-  let C : Finset (Fin (m + 1)) := OrderedKnapsackCover.prefix (n := m + 1) (m + 1)
-  let coeff : Fin (m + 1) → ℝ := cover_indicator C
+  let C : Finset (Fin (m + 1)) := Finset.finPrefix (n := m + 1) (m + 1)
+  let coeff : Fin (m + 1) → ℝ := Finset.indicatorVector C
   let P : Set (Fin (m + 1) → ℝ) :=
     zero_one_knapsack_polytope (fun j ↦ (weights j : ℝ)) (capacity : ℝ)
   let F : Set (Fin (m + 1) → ℝ) := face_set P coeff (cover_inequality_rhs C)
@@ -906,11 +906,11 @@ private theorem univCoverFacetMembership
     · intro hi
       simp
     · intro hi
-      exact OrderedKnapsackCover.mem_prefix_iff.mpr i.isLt
+      exact Finset.mem_finPrefix.mpr i.isLt
   have hcoeff_eq :
       KnapsackCoverLifting.natCoeff C h = coeff := by
     rw [univCoverCoeff_eq_coverIndicator]
-    exact congrArg cover_indicator hC_univ.symm
+    exact congrArg Finset.indicatorVector hC_univ.symm
   have hvalidHull :
       is_valid_inequality P coeff (cover_inequality_rhs C) := by
     simpa [P, coeff, C] using hbase.2.1
@@ -918,14 +918,14 @@ private theorem univCoverFacetMembership
       ∀ j : Fin (m + 1), omitPoint C j ∈ F := by
     intro j
     have hj : j ∈ C := by
-      simpa [C, OrderedKnapsackCover.mem_prefix_iff] using j.isLt
+      simpa [C, Finset.mem_finPrefix] using j.isLt
     refine (mem_face_set_iff).2 ⟨?_, ?_⟩
     · simpa only [P, zero_one_knapsack_polytope_eq_convexHull] using
         (subset_convexHull
           ℝ
           (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
           (omitPoint_mem_zeroOneKnapsackSet weights capacity C hCmin hj))
-    · simpa [coeff, coverIndicator_dot_eq_sum] using omitPoint_coverSum_eq_rhs C hj
+    · simpa [coeff, Finset.indicatorVector_dotProduct] using omitPoint_coverSum_eq_rhs C hj
   let p : Fin (m + 1) → Fin (m + 1) → ℝ := fun j ↦ omitPoint C j
   have hp_aff : AffineIndependent ℝ p := by
     rw [affineIndependent_iff_linearIndependent_tail_sub p]
@@ -933,7 +933,7 @@ private theorem univCoverFacetMembership
     intro g hg i
     have hcoord := congrArg (fun x : Fin (m + 1) → ℝ ↦ x i.succ) hg
     simp only [Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, omitPoint, Finset.mem_erase,
-      ne_eq, Fin.succ_inj, OrderedKnapsackCover.mem_prefix_iff, Fin.val_succ, Order.lt_add_one_iff,
+      ne_eq, Fin.succ_inj, Finset.mem_finPrefix, Fin.val_succ, Order.lt_add_one_iff,
       Order.add_one_le_iff, Fin.is_lt, and_true, ite_not, Fin.succ_ne_zero, not_false_eq_true,
       and_self, ↓reduceIte, smul_eq_mul, Pi.zero_apply, p, C] at hcoord
     rw [Fintype.sum_eq_single i] at hcoord
@@ -967,7 +967,7 @@ private theorem univCoverFacetMembership
   have hdir_le :
       Module.finrank ℝ (affineSpan ℝ F).direction ≤ m := by
     have hcoeffZero : coeff 0 = 1 := by
-      simp [coeff, C, cover_indicator]
+      simp [coeff, C, Finset.indicatorVector]
     have hcodim :=
       faceSet_finrank_add_one_le
         (P := P)
@@ -1012,31 +1012,31 @@ private theorem univCoverSetValid
       OrderedKnapsackCover.IsSetup
         weights
         capacity
-        (OrderedKnapsackCover.prefix (n := n) n)
+        (Finset.finPrefix (n := n) n)
         (OrderedKnapsackCover.prefixSum weights n (Nat.le_refl n))
         (OrderedKnapsackCover.excess weights capacity n (Nat.le_refl n))) :
     is_valid_inequality
       (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-      (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) n) h)
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) n)) := by
+      (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) n) h)
+      (cover_inequality_rhs (Finset.finPrefix (n := n) n)) := by
   have hbase :=
     baseFacetData
       weights
       capacity
-      (OrderedKnapsackCover.prefix (n := n) n)
+      (Finset.finPrefix (n := n) n)
       (OrderedKnapsackCover.prefixSum weights n (Nat.le_refl n))
       (OrderedKnapsackCover.excess weights capacity n (Nat.le_refl n))
       hctx
   have hcover_eq :
-      cover_indicator (OrderedKnapsackCover.prefix (n := n) n) =
-        cover_indicator Finset.univ := by
-    have huniv : OrderedKnapsackCover.prefix (n := n) n = Finset.univ := by
+      Finset.indicatorVector (Finset.finPrefix (n := n) n) =
+        Finset.indicatorVector Finset.univ := by
+    have huniv : Finset.finPrefix (n := n) n = Finset.univ := by
       ext i
-      simp [OrderedKnapsackCover.mem_prefix_iff]
+      simp [Finset.mem_finPrefix]
     simp [huniv]
   have hcoeff_eq :
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) n) h =
-        cover_indicator Finset.univ := by
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) n) h =
+        Finset.indicatorVector Finset.univ := by
     exact univCoverCoeff_eq_coverIndicator h
   apply is_valid_inequality_iff.mpr
   intro x hx
@@ -1051,26 +1051,26 @@ private theorem univCoverSetValid
 private theorem cover_eq_castSuccImage
     {m t : ℕ}
     (ht : t ≤ m) :
-    OrderedKnapsackCover.prefix (n := m + 1) t =
-      (OrderedKnapsackCover.prefix (n := m) t).map
+    Finset.finPrefix (n := m + 1) t =
+      (Finset.finPrefix (n := m) t).map
         Fin.castSuccEmb := by
   ext i
   rcases Fin.eq_castSucc_or_eq_last i with (⟨j, rfl⟩ | rfl)
-  · simp [OrderedKnapsackCover.mem_prefix_iff]
-  · simp [OrderedKnapsackCover.prefix, Nat.not_lt.mpr ht]
+  · simp [Finset.mem_finPrefix]
+  · simp [Finset.finPrefix, Nat.not_lt.mpr ht]
 
 /-- Erasing a prefix-cover coordinate commutes with passing to the `castSucc` image. -/
 private theorem cover_erase_eq_castSuccImage
     {m t : ℕ}
     (ht : t ≤ m)
     {j : Fin m} :
-    ((OrderedKnapsackCover.prefix (n := m) t).erase j).map
+    ((Finset.finPrefix (n := m) t).erase j).map
         Fin.castSuccEmb =
-      (OrderedKnapsackCover.prefix (n := m + 1) t).erase j.castSucc := by
+      (Finset.finPrefix (n := m + 1) t).erase j.castSucc := by
   ext i
   rcases Fin.eq_castSucc_or_eq_last i with (⟨k, rfl⟩ | rfl)
-  · simp [OrderedKnapsackCover.mem_prefix_iff]
-  · simp [OrderedKnapsackCover.prefix, Nat.not_lt.mpr ht]
+  · simp [Finset.mem_finPrefix]
+  · simp [Finset.finPrefix, Nat.not_lt.mpr ht]
 
 /-- Summing the prefix cover after deleting an off-cover last coordinate is unchanged by
 passing to the shorter `castSucc`-indexed stage. -/
@@ -1078,8 +1078,8 @@ private theorem coverSum_castSucc_eq
     {m t : ℕ}
     (ht : t ≤ m)
     (weights : Fin (m + 1) → ℕ) :
-    (OrderedKnapsackCover.prefix (n := m) t).sum (fun i : Fin m ↦ weights i.castSucc) =
-      (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights := by
+    (Finset.finPrefix (n := m) t).sum (fun i : Fin m ↦ weights i.castSucc) =
+      (Finset.finPrefix (n := m + 1) t).sum weights := by
   -- Package the `castSucc` transport once at the sum level instead of reopening `Finset.map`.
   rw [cover_eq_castSuccImage ht, Finset.sum_map]
   rfl
@@ -1091,8 +1091,8 @@ private theorem coverEraseSum_castSucc_eq
     (ht : t ≤ m)
     (weights : Fin (m + 1) → ℕ)
     {j : Fin m} :
-    (((OrderedKnapsackCover.prefix (n := m + 1) t).erase j.castSucc).sum weights) =
-      (((OrderedKnapsackCover.prefix (n := m) t).erase j).sum fun i : Fin m ↦ weights i.castSucc) := by
+    (((Finset.finPrefix (n := m + 1) t).erase j.castSucc).sum weights) =
+      (((Finset.finPrefix (n := m) t).erase j).sum fun i : Fin m ↦ weights i.castSucc) := by
   -- The erase transport uses the same `castSucc` image, so the transported sums coincide.
   rw [← cover_erase_eq_castSuccImage (m := m) (t := t) ht (j := j), Finset.sum_map]
   rfl
@@ -1139,26 +1139,26 @@ private theorem minimalCover_castSucc
     (capacity : ℕ)
     (ht : t ≤ m)
     (weights : Fin (m + 1) → ℕ)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t)) :
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t)) :
     IsMinimalKnapsackCover
       (fun i : Fin m ↦ weights i.castSucc)
       capacity
-      (OrderedKnapsackCover.prefix (n := m) t) := by
+      (Finset.finPrefix (n := m) t) := by
   refine (isMinimalKnapsackCover_iff _ _ _).2 ?_
   constructor
   · rw [isKnapsackCover_iff]
     have hsum_eq :
-        (OrderedKnapsackCover.prefix (n := m) t).sum (fun i : Fin m ↦ weights i.castSucc) =
-          (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights := by
+        (Finset.finPrefix (n := m) t).sum (fun i : Fin m ↦ weights i.castSucc) =
+          (Finset.finPrefix (n := m + 1) t).sum weights := by
       exact coverSum_castSucc_eq ht weights
     have hcover :
-        capacity < (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights :=
+        capacity < (Finset.finPrefix (n := m + 1) t).sum weights :=
       (isKnapsackCover_iff weights capacity
-        (OrderedKnapsackCover.prefix (n := m + 1) t)).mp hCmin.toIsKnapsackCover
+        (Finset.finPrefix (n := m + 1) t)).mp hCmin.toIsKnapsackCover
     simpa [hsum_eq] using hcover
   · intro j hj
-    have hj' : j.castSucc ∈ OrderedKnapsackCover.prefix (n := m + 1) t := by
-      simpa [OrderedKnapsackCover.mem_prefix_iff] using hj
+    have hj' : j.castSucc ∈ Finset.finPrefix (n := m + 1) t := by
+      simpa [Finset.mem_finPrefix] using hj
     have herase := hCmin.erase_sum_le j.castSucc hj'
     simpa [coverEraseSum_castSucc_eq ht weights (j := j)] using herase
 
@@ -1186,17 +1186,17 @@ private theorem intervalIndices_castSucc
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h) :
     HasIntervalIndices
       (fun i : Fin m ↦ weights i.castSucc)
-      (OrderedKnapsackCover.prefix (n := m) t)
+      (Finset.finPrefix (n := m) t)
       (OrderedKnapsackCover.prefixSum (fun i : Fin m ↦ weights i.castSucc) t ht)
       (fun i : Fin m ↦ h i.castSucc) := by
   intro j hj
-  have hj' : j.castSucc ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
-    simpa [OrderedKnapsackCover.mem_prefix_iff] using hj
+  have hj' : j.castSucc ∉ Finset.finPrefix (n := m + 1) t := by
+    simpa [Finset.mem_finPrefix] using hj
   simpa [prefixSum_castSucc_eq ht weights] using hinterval j.castSucc hj'
 
 /-- The positive and capacity-bounded weight assumptions also restrict to the shorter prefix
@@ -1223,7 +1223,7 @@ private theorem oneSliceResidualCapacity
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h) :
     ∀ x : Fin (m + 1) → ℝ,
@@ -1237,8 +1237,8 @@ private theorem oneSliceResidualCapacity
                 (Nat.le_trans ht (Nat.le_succ m))
                 (h (Fin.last m)) := by
   intro x hx hxlast
-  have hjLast : Fin.last m ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
-    simp [OrderedKnapsackCover.prefix, Nat.not_lt.mpr ht]
+  have hjLast : Fin.last m ∉ Finset.finPrefix (n := m + 1) t := by
+    simp [Finset.finPrefix, Nat.not_lt.mpr ht]
   have hlast_mu_le_nat :
       OrderedKnapsackCover.prefixSum
           weights
@@ -1357,20 +1357,20 @@ private theorem coverSubset_sum_le_prefixSum_card
     (ht : t ≤ n)
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (S : Finset (Fin n))
-    (hS : S ⊆ OrderedKnapsackCover.prefix t) :
+    (hS : S ⊆ Finset.finPrefix t) :
     S.sum weights ≤ OrderedKnapsackCover.prefixSum weights t ht S.card := by
   classical
   have hcard : S.card ≤ t := by
     calc
-      S.card ≤ (OrderedKnapsackCover.prefix (n := n) t).card := Finset.card_le_card hS
-      _ = t := OrderedKnapsackCover.card_prefix t ht
+      S.card ≤ (Finset.finPrefix (n := n) t).card := Finset.card_le_card hS
+      _ = t := Finset.card_finPrefix t ht
   let e : Fin S.card ↪o Fin n := S.orderEmbOfFin rfl
   have hterm :
       ∀ i : Fin S.card, weights (e i) ≤ weights (i.castLE (Nat.le_trans hcard ht)) := by
     intro i
-    have heiMem : e i ∈ OrderedKnapsackCover.prefix (n := n) t :=
+    have heiMem : e i ∈ Finset.finPrefix (n := n) t :=
       hS (by simp [e])
-    let ei : Fin t := ⟨(e i : ℕ), OrderedKnapsackCover.mem_prefix_iff.mp heiMem⟩
+    let ei : Fin t := ⟨(e i : ℕ), Finset.mem_finPrefix.mp heiMem⟩
     have hie : i.castLE hcard ≤ ei := by
       rw [Fin.le_iff_val_le_val]
       exact fin_le_strictMono_val e e.strictMono i
@@ -1392,7 +1392,7 @@ private theorem coverSubset_sum_le_prefixSum_card
       apply Finset.sum_congr rfl
       intro i hi
       have hit : (i : ℕ) < t := Nat.lt_of_lt_of_le i.isLt hcard
-      rw [dif_pos hit]
+      rw [dite_eq_left hit]
       exact congrArg weights (Fin.ext rfl)
 
 /-- A selected part of the cover pays for the terminal block of cover weights having the same
@@ -1403,23 +1403,23 @@ private theorem prefixSum_le_selectedCoverWeight_add
     (ht : t ≤ n)
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (A : Finset (Fin n))
-    (hA : A ⊆ OrderedKnapsackCover.prefix t) :
+    (hA : A ⊆ Finset.finPrefix t) :
     OrderedKnapsackCover.prefixSum weights t ht t ≤
       A.sum weights + OrderedKnapsackCover.prefixSum weights t ht (t - A.card) := by
-  let B := OrderedKnapsackCover.prefix (n := n) t \ A
-  have hB : B ⊆ OrderedKnapsackCover.prefix (n := n) t := Finset.sdiff_subset
+  let B := Finset.finPrefix (n := n) t \ A
+  have hB : B ⊆ Finset.finPrefix (n := n) t := Finset.sdiff_subset
   have hcard : A.card ≤ t := by
-    rw [← OrderedKnapsackCover.card_prefix t ht]
+    rw [← Finset.card_finPrefix t ht]
     exact Finset.card_le_card hA
   have hBcard : B.card = t - A.card := by
-    rw [show B = OrderedKnapsackCover.prefix (n := n) t \ A by rfl, Finset.card_sdiff]
-    rw [Finset.inter_eq_left.mpr hA, OrderedKnapsackCover.card_prefix t ht]
+    rw [show B = Finset.finPrefix (n := n) t \ A by rfl, Finset.card_sdiff]
+    rw [Finset.inter_eq_left.mpr hA, Finset.card_finPrefix t ht]
   have hBupper : B.sum weights ≤ OrderedKnapsackCover.prefixSum weights t ht (t - A.card) := by
     simpa [hBcard] using
       coverSubset_sum_le_prefixSum_card weights t ht hdescending B hB
   have hsplit : B.sum weights + A.sum weights = OrderedKnapsackCover.prefixSum weights t ht t := by
     calc
-      B.sum weights + A.sum weights = (OrderedKnapsackCover.prefix (n := n) t).sum weights := by
+      B.sum weights + A.sum weights = (Finset.finPrefix (n := n) t).sum weights := by
         simpa [B] using Finset.sum_sdiff hA (f := weights)
       _ = OrderedKnapsackCover.prefixSum weights t ht t := OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t ht
   omega
@@ -1433,17 +1433,17 @@ private theorem prefixSum_selectedOutsideScore_le_weight
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (h : Fin n → ℕ)
     (hintervalLower :
-      ∀ j, j ∉ OrderedKnapsackCover.prefix (n := n) t → OrderedKnapsackCover.prefixSum weights t ht (h j) ≤ weights j)
+      ∀ j, j ∉ Finset.finPrefix (n := n) t → OrderedKnapsackCover.prefixSum weights t ht (h j) ≤ weights j)
     (B : Finset (Fin n))
-    (hB : ∀ j ∈ B, j ∉ OrderedKnapsackCover.prefix (n := n) t) :
+    (hB : ∀ j ∈ B, j ∉ Finset.finPrefix (n := n) t) :
     OrderedKnapsackCover.prefixSum weights t ht (B.sum h) ≤ B.sum weights := by
   classical
   induction B using Finset.induction_on with
   | empty =>
       simp [OrderedKnapsackCover.prefixSum]
   | @insert j B hj ih =>
-      have hjOutside : j ∉ OrderedKnapsackCover.prefix (n := n) t := hB j (Finset.mem_insert_self j B)
-      have hBOld : ∀ i ∈ B, i ∉ OrderedKnapsackCover.prefix (n := n) t := by
+      have hjOutside : j ∉ Finset.finPrefix (n := n) t := hB j (Finset.mem_insert_self j B)
+      have hBOld : ∀ i ∈ B, i ∉ Finset.finPrefix (n := n) t := by
         intro i hi
         exact hB i (Finset.mem_insert_of_mem hi)
       have hsubadd :=
@@ -1467,16 +1467,16 @@ private theorem prefixSum_le_selectedWeight_add
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (h : Fin n → ℕ)
     (hintervalLower :
-      ∀ j, j ∉ OrderedKnapsackCover.prefix (n := n) t → OrderedKnapsackCover.prefixSum weights t ht (h j) ≤ weights j)
+      ∀ j, j ∉ Finset.finPrefix (n := n) t → OrderedKnapsackCover.prefixSum weights t ht (h j) ≤ weights j)
     (S : Finset (Fin n))
     (k : ℕ)
     (hscore :
-      t ≤ k + ((S ∩ OrderedKnapsackCover.prefix t).card + (S \ OrderedKnapsackCover.prefix t).sum h)) :
+      t ≤ k + ((S ∩ Finset.finPrefix t).card + (S \ Finset.finPrefix t).sum h)) :
     OrderedKnapsackCover.prefixSum weights t ht t ≤ S.sum weights + OrderedKnapsackCover.prefixSum weights t ht k := by
-  let A := S ∩ OrderedKnapsackCover.prefix (n := n) t
-  let B := S \ OrderedKnapsackCover.prefix (n := n) t
-  have hA : A ⊆ OrderedKnapsackCover.prefix (n := n) t := Finset.inter_subset_right
-  have hB : ∀ j ∈ B, j ∉ OrderedKnapsackCover.prefix (n := n) t := by
+  let A := S ∩ Finset.finPrefix (n := n) t
+  let B := S \ Finset.finPrefix (n := n) t
+  have hA : A ⊆ Finset.finPrefix (n := n) t := Finset.inter_subset_right
+  have hB : ∀ j ∈ B, j ∉ Finset.finPrefix (n := n) t := by
     intro j hj
     exact (Finset.mem_sdiff.mp hj).2
   have hcover := prefixSum_le_selectedCoverWeight_add weights t ht hdescending A hA
@@ -1513,10 +1513,10 @@ private theorem intervalIndex_succ_le
     (ht : t ≤ n)
     (h : Fin n → ℕ)
     (hinterval :
-      HasIntervalIndices weights (OrderedKnapsackCover.prefix (n := n) t)
+      HasIntervalIndices weights (Finset.finPrefix (n := n) t)
         (OrderedKnapsackCover.prefixSum weights t ht) h)
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix (n := n) t) :
+    (hj : j ∉ Finset.finPrefix (n := n) t) :
     h j + 1 ≤ t := by
   by_contra hnot
   have ht_le_hj : t ≤ h j := by omega
@@ -1534,14 +1534,14 @@ private theorem stageOneSliceUpperBound
     (weights : Fin (m + 1) → ℕ)
     (capacity : ℕ)
     (ht : t ≤ m)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t))
     (hdescending :
       OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_trans ht (Nat.le_succ m)))
     (h : Fin (m + 1) → ℕ)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h) :
     ∀ x : Fin (m + 1) → ℝ,
@@ -1549,10 +1549,10 @@ private theorem stageOneSliceUpperBound
         x (Fin.last m) = 1 →
           partial_lifting_value
               (KnapsackCoverLifting.natCoeff
-                (OrderedKnapsackCover.prefix (n := m) t)
+                (Finset.finPrefix (n := m) t)
                 (fun i : Fin m ↦ h i.castSucc))
               x ≤
-            cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) - h (Fin.last m) := by
+            cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) - h (Fin.last m) := by
   classical
   intro x hx hxlast
   have hresidual :=
@@ -1567,7 +1567,7 @@ private theorem stageOneSliceUpperBound
       hxlast
   let oldWeights : Fin m → ℕ := fun i ↦ weights i.castSucc
   let oldIndices : Fin m → ℕ := fun i ↦ h i.castSucc
-  let oldCover : Finset (Fin m) := OrderedKnapsackCover.prefix t
+  let oldCover : Finset (Fin m) := Finset.finPrefix t
   let selected : Finset (Fin m) := Finset.univ.filter fun i ↦ x i.castSucc = 1
   let score : ℕ :=
     (selected ∩ oldCover).card + (selected \ oldCover).sum oldIndices
@@ -1647,8 +1647,8 @@ private theorem stageOneSliceUpperBound
               true_and]
       _ = ((selected.sum oldWeights : ℕ) : ℝ) := by
             norm_cast
-  have hlastOutside : Fin.last m ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
-    simp [OrderedKnapsackCover.mem_prefix_iff, Nat.not_lt.mpr ht]
+  have hlastOutside : Fin.last m ∉ Finset.finPrefix (n := m + 1) t := by
+    simp [Finset.mem_finPrefix, Nat.not_lt.mpr ht]
   have hlastIndex : h (Fin.last m) + 1 ≤ t :=
     intervalIndex_succ_le
       weights t (Nat.le_trans ht (Nat.le_succ m)) h hinterval hlastOutside
@@ -1685,10 +1685,10 @@ private theorem stageOneSliceUpperBound
     have hcapacityLt :
         capacity < OrderedKnapsackCover.prefixSum oldWeights t ht t := by
       have hcover :
-          IsKnapsackCover oldWeights capacity (OrderedKnapsackCover.prefix (n := m) t) :=
+          IsKnapsackCover oldWeights capacity (Finset.finPrefix (n := m) t) :=
         (minimalCover_castSucc capacity ht weights hCmin).toIsKnapsackCover
       have hcoverLt :=
-        (isKnapsackCover_iff oldWeights capacity (OrderedKnapsackCover.prefix (n := m) t)).mp hcover
+        (isKnapsackCover_iff oldWeights capacity (Finset.finPrefix (n := m) t)).mp hcover
       simpa [OrderedKnapsackCover.sum_prefix_eq_prefixSum oldWeights t ht] using hcoverLt
     omega
   have htargetReal :
@@ -1702,12 +1702,12 @@ private theorem stageOneSliceUpperBound
   have hpartial' :
       partial_lifting_value
           (KnapsackCoverLifting.natCoeff
-            (OrderedKnapsackCover.prefix (n := m) t)
+            (Finset.finPrefix (n := m) t)
             (fun i : Fin m ↦ h i.castSucc))
           x = (score : ℝ) := by
     simpa [oldCover, oldIndices] using hpartial
   rw [hpartial', cover_inequality_rhs_eq,
-    OrderedKnapsackCover.card_prefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
+    Finset.card_finPrefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
   exact htargetReal
 
 /-- The interval-index coefficients yield a valid lifted cover inequality on the binary
@@ -1718,19 +1718,19 @@ private theorem setValidOfIntervalIndicesNormalized
     (ht : t ≤ n)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := n) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := n) t))
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (h : Fin n → ℕ)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := n) t)
+        (Finset.finPrefix (n := n) t)
         (OrderedKnapsackCover.prefixSum weights t ht)
         h) :
     is_valid_inequality
       (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-      (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h)
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+      (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h)
+      (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
   rcases Nat.exists_eq_add_of_le ht with ⟨m, rfl⟩
   -- Induct on the number of off-cover coordinates.
   let go :
@@ -1739,17 +1739,17 @@ private theorem setValidOfIntervalIndicesNormalized
           OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_add_right t m) →
           (∀ j, 0 < weights j) →
           (∀ j, weights j ≤ capacity) →
-          IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := t + m) t) →
+          IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := t + m) t) →
           ∀ h : Fin (t + m) → ℕ,
             HasIntervalIndices
               weights
-              (OrderedKnapsackCover.prefix (n := t + m) t)
+              (Finset.finPrefix (n := t + m) t)
               (OrderedKnapsackCover.prefixSum weights t (Nat.le_add_right t m))
               h →
               is_valid_inequality
                 (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-                (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := t + m) t) h)
-                (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m) t)) := by
+                (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := t + m) t) h)
+                (cover_inequality_rhs (Finset.finPrefix (n := t + m) t)) := by
     intro m
     induction m with
     | zero =>
@@ -1765,27 +1765,27 @@ private theorem setValidOfIntervalIndicesNormalized
         have hvalid_poly :
             is_valid_inequality
               (zero_one_knapsack_polytope (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-              (cover_indicator (OrderedKnapsackCover.prefix (n := t) t))
-              (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t) t)) := by
+              (Finset.indicatorVector (Finset.finPrefix (n := t) t))
+              (cover_inequality_rhs (Finset.finPrefix (n := t) t)) := by
           exact
             coverInequality_validOnKnapsackPolytope
               weights
               capacity
-              (OrderedKnapsackCover.prefix (n := t) t)
+              (Finset.finPrefix (n := t) t)
               hCmin.toIsKnapsackCover
         have hcoeff_eq :
-            KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := t) t) h =
-              cover_indicator (OrderedKnapsackCover.prefix (n := t) t) := by
-          have huniv : OrderedKnapsackCover.prefix (n := t) t = Finset.univ := by
+            KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := t) t) h =
+              Finset.indicatorVector (Finset.finPrefix (n := t) t) := by
+          have huniv : Finset.finPrefix (n := t) t = Finset.univ := by
             ext i
-            simp [OrderedKnapsackCover.mem_prefix_iff]
+            simp [Finset.mem_finPrefix]
           simpa [huniv] using univCoverCoeff_eq_coverIndicator h
         simpa [hcoeff_eq] using is_valid_inequality_iff.mp hvalid_poly hxpoly
     | succ m ih =>
         intro weights hdescending hweights_pos hweights_le hCmin h hinterval
         let αPrev : Fin (t + m) → ℝ :=
           KnapsackCoverLifting.natCoeff
-            (OrderedKnapsackCover.prefix (n := t + m) t)
+            (Finset.finPrefix (n := t + m) t)
             (fun i : Fin (t + m) ↦ h i.castSucc)
         have hcastBounds :=
           castSuccWeightBounds weights capacity hweights_pos hweights_le
@@ -1795,7 +1795,7 @@ private theorem setValidOfIntervalIndicesNormalized
                 (fun j : Fin (t + m) ↦ (weights j.castSucc : ℝ))
                 (capacity : ℝ))
               αPrev
-              (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m) t)) := by
+              (cover_inequality_rhs (Finset.finPrefix (n := t + m) t)) := by
           -- Restrict the theorem to the old coordinates and apply the induction hypothesis there.
           exact
             ih
@@ -1818,25 +1818,25 @@ private theorem setValidOfIntervalIndicesNormalized
                 h
                 hinterval)
         have hbeta_eq :
-            cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m) t) =
-              cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m + 1) t) := by
+            cover_inequality_rhs (Finset.finPrefix (n := t + m) t) =
+              cover_inequality_rhs (Finset.finPrefix (n := t + m + 1) t) := by
           rw [cover_inequality_rhs_eq, cover_inequality_rhs_eq,
-            OrderedKnapsackCover.card_prefix (n := t + m) t (Nat.le_add_right t m),
-            OrderedKnapsackCover.card_prefix (n := t + m + 1) t
+            Finset.card_finPrefix (n := t + m) t (Nat.le_add_right t m),
+            Finset.card_finPrefix (n := t + m + 1) t
               (Nat.le_trans (Nat.le_add_right t m) (Nat.le_succ _))]
         have hzero :
             is_valid_inequality
               (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ) ∩
                 last_coordinate_eq_set (t + m) 0)
               (Fin.snoc αPrev 0)
-              (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m + 1) t)) := by
+              (cover_inequality_rhs (Finset.finPrefix (n := t + m + 1) t)) := by
           -- The zero slice is exactly the previous-stage problem with one appended zero coordinate.
           exact
             lastCoordinateZeroSliceValid
               weights
               capacity
               αPrev
-              (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m + 1) t))
+              (cover_inequality_rhs (Finset.finPrefix (n := t + m + 1) t))
               (by simpa [hbeta_eq] using hvalidPrev)
         have hone :=
           stageOneSliceUpperBound
@@ -1848,19 +1848,19 @@ private theorem setValidOfIntervalIndicesNormalized
             h
             hinterval
         have hsnoc :
-            KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := t + m + 1) t) h =
+            KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := t + m + 1) t) h =
               Fin.snoc αPrev (h (Fin.last (t + m))) :=
           liftingCoeff_snoc (Nat.le_add_right t m) h
         have hvalidSucc :
             is_valid_inequality
               (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
               (Fin.snoc αPrev (h (Fin.last (t + m))))
-              (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m + 1) t)) :=
+              (cover_inequality_rhs (Finset.finPrefix (n := t + m + 1) t)) :=
           valid_of_zeroSlice_and_oneSliceBound
             weights
             capacity
             αPrev
-            (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + m + 1) t))
+            (cover_inequality_rhs (Finset.finPrefix (n := t + m + 1) t))
             (h (Fin.last (t + m)))
             hzero
             hone
@@ -1908,19 +1908,19 @@ private theorem excessMargin_castSucc
     (hupper :
       HasExcessMargin
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h
         lam) :
     HasExcessMargin
       (fun i : Fin m ↦ weights i.castSucc)
-      (OrderedKnapsackCover.prefix (n := m) t)
+      (Finset.finPrefix (n := m) t)
       (OrderedKnapsackCover.prefixSum (fun i : Fin m ↦ weights i.castSucc) t ht)
       (fun i : Fin m ↦ h i.castSucc)
       lam := by
   intro j hj
-  have hj' : j.castSucc ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
-    simpa [OrderedKnapsackCover.mem_prefix_iff] using hj
+  have hj' : j.castSucc ∉ Finset.finPrefix (n := m + 1) t := by
+    simpa [Finset.mem_finPrefix] using hj
   simpa [prefixSum_castSucc_eq ht weights] using hupper j.castSucc hj'
 
 /-- The strengthened upper bound produces a feasible one-slice witness at the literal last
@@ -1931,12 +1931,12 @@ private theorem lastCoordinateTightWitness
     (capacity : ℕ)
     (ht : t ≤ m)
     (hweights_pos : ∀ j, 0 < weights j)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t))
     (h : Fin (m + 1) → ℕ)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h)
     (lam : ℕ)
@@ -1950,7 +1950,7 @@ private theorem lastCoordinateTightWitness
     (hupper :
       HasExcessMargin
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h
         lam) :
@@ -1959,12 +1959,12 @@ private theorem lastCoordinateTightWitness
         x (Fin.last m) = 1 ∧
           partial_lifting_value
               (KnapsackCoverLifting.natCoeff
-                (OrderedKnapsackCover.prefix (n := m) t)
+                (Finset.finPrefix (n := m) t)
                 (fun i : Fin m ↦ h i.castSucc))
               x =
-            cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) - h (Fin.last m) := by
-  have hjLast : Fin.last m ∉ OrderedKnapsackCover.prefix (n := m + 1) t := by
-    simp [OrderedKnapsackCover.mem_prefix_iff, Nat.not_lt.mpr ht]
+            cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) - h (Fin.last m) := by
+  have hjLast : Fin.last m ∉ Finset.finPrefix (n := m + 1) t := by
+    simp [Finset.mem_finPrefix, Nat.not_lt.mpr ht]
   have hs : h (Fin.last m) + 1 ≤ t := by
     -- The interval condition forces the last off-cover index to occur before the cover sum
     -- stabilizes.
@@ -2017,24 +2017,24 @@ private theorem lastCoordinateTightWitness
           OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)) t := by
       have hs_le_n : h (Fin.last m) + 1 ≤ m + 1 := Nat.le_trans hs (Nat.le_trans ht (Nat.le_succ m))
       have hprefix_sum_le :
-          (OrderedKnapsackCover.prefix (n := m + 1) (h (Fin.last m) + 1)).sum weights ≤
-            (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights :=
+          (Finset.finPrefix (n := m + 1) (h (Fin.last m) + 1)).sum weights ≤
+            (Finset.finPrefix (n := m + 1) t).sum weights :=
         Finset.sum_le_sum_of_subset_of_nonneg
           (OrderedKnapsackCover.prefix_mono (n := m + 1) hs)
           (by
             intro i hi hino
             exact Nat.zero_le _)
       have hprefix_sum_eq :
-          (OrderedKnapsackCover.prefix (n := m + 1) (h (Fin.last m) + 1)).sum weights =
+          (Finset.finPrefix (n := m + 1) (h (Fin.last m) + 1)).sum weights =
             OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)) (h (Fin.last m) + 1) := by
         calc
-          (OrderedKnapsackCover.prefix (n := m + 1) (h (Fin.last m) + 1)).sum weights
+          (Finset.finPrefix (n := m + 1) (h (Fin.last m) + 1)).sum weights
               = OrderedKnapsackCover.prefixSum weights (h (Fin.last m) + 1) hs_le_n (h (Fin.last m) + 1) := by
                   rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
           _ = OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)) (h (Fin.last m) + 1) := by
                 rw [OrderedKnapsackCover.prefixSum_cutoff_eq weights hs_le_n (Nat.le_trans ht (Nat.le_succ m)) hs]
       have hcover_sum_eq :
-          (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights =
+          (Finset.finPrefix (n := m + 1) t).sum weights =
             OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)) t := by
         rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
       rw [hprefix_sum_eq, hcover_sum_eq] at hprefix_sum_le
@@ -2042,11 +2042,11 @@ private theorem lastCoordinateTightWitness
     simp only [ge_iff_le] at hupperLast_add ⊢
     have hmu_t_ge_capacity :
         capacity ≤ OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)) t := by
-      have hcover : IsKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t) :=
+      have hcover : IsKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t) :=
         inferInstance
       have hcover_lt :
-          capacity < (OrderedKnapsackCover.prefix (n := m + 1) t).sum weights :=
-        (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t)).mp hcover
+          capacity < (Finset.finPrefix (n := m + 1) t).sum weights :=
+        (isKnapsackCover_iff weights capacity (Finset.finPrefix (n := m + 1) t)).mp hcover
       rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t (Nat.le_trans ht (Nat.le_succ m))] at hcover_lt
       exact Nat.le_of_lt hcover_lt
     have hupperLast_total :
@@ -2115,25 +2115,25 @@ private theorem lastCoordinateTightWitness
     simp [x, suffixWitness, suffixWitnessSupport]
   let αPrev : Fin m → ℝ :=
     KnapsackCoverLifting.natCoeff
-      (OrderedKnapsackCover.prefix (n := m) t)
+      (Finset.finPrefix (n := m) t)
       (fun i : Fin m ↦ h i.castSucc)
   have hx_eq :
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h ⬝ᵥ x =
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h ⬝ᵥ x =
+        cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) := by
     -- The same suffix witness saturates the canonical lifted inequality at equality.
     calc
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h ⬝ᵥ x
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h ⬝ᵥ x
           =
-            KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h ⬝ᵥ
+            KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h ⬝ᵥ
               suffixWitness t (Fin.last m) (h (Fin.last m) + 1) := by
                 rfl
-      _ = KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h (Fin.last m) +
+      _ = KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h (Fin.last m) +
             ((t - (h (Fin.last m) + 1 : ℕ)) : ℝ) := by
               refine
                 suffixWitnessCoeff
                   (t := t)
                   (ht := Nat.le_trans ht (Nat.le_succ m))
-                  (α := KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h)
+                  (α := KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h)
                   ?_
                   hjLast
                   (h (Fin.last m) + 1)
@@ -2141,26 +2141,26 @@ private theorem lastCoordinateTightWitness
               intro i hi
               simpa using
                 KnapsackCoverLifting.natCoeff_of_mem
-                  (C := OrderedKnapsackCover.prefix (n := m + 1) t)
+                  (C := Finset.finPrefix (n := m + 1) t)
                   (h := h)
                   hi
       _ = (h (Fin.last m) : ℝ) + ((t - (h (Fin.last m) + 1 : ℕ)) : ℝ) := by
             simp [KnapsackCoverLifting.natCoeff_of_not_mem hjLast]
-      _ = cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+      _ = cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) := by
             rw [cover_inequality_rhs_eq,
-              OrderedKnapsackCover.card_prefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
+              Finset.card_finPrefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
             norm_num
             ring
   have hx_partial :
       partial_lifting_value αPrev x =
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) - h (Fin.last m) := by
+        cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) - h (Fin.last m) := by
     have hx_snoc :
         Fin.snoc αPrev (h (Fin.last m)) ⬝ᵥ x =
-          cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+          cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) := by
       simpa [αPrev, liftingCoeff_snoc ht h] using hx_eq
     have hx_expand :
         partial_lifting_value αPrev x + (h (Fin.last m) : ℝ) * x (Fin.last m) =
-          cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+          cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) := by
       simpa [dotProduct_last_coordinate_lifting_coeffs] using hx_snoc
     rw [hx_last] at hx_expand
     linarith
@@ -2175,14 +2175,14 @@ private theorem stageLastCoefficientEq
     (ht : t ≤ m)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t))
     (hdescending :
       OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_trans ht (Nat.le_succ m)))
     (h : Fin (m + 1) → ℕ)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h)
     (lam : ℕ)
@@ -2196,23 +2196,23 @@ private theorem stageLastCoefficientEq
     (hupper :
       HasExcessMargin
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h
         lam) :
     last_coordinate_lifting_coefficient
       (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
       (KnapsackCoverLifting.natCoeff
-        (OrderedKnapsackCover.prefix (n := m) t)
+        (Finset.finPrefix (n := m) t)
         (fun i : Fin m ↦ h i.castSucc))
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)) =
+      (cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)) =
       h (Fin.last m) := by
   let S := zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ)
   let αPrev : Fin m → ℝ :=
     KnapsackCoverLifting.natCoeff
-      (OrderedKnapsackCover.prefix (n := m) t)
+      (Finset.finPrefix (n := m) t)
       (fun i : Fin m ↦ h i.castSucc)
-  let β := cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)
+  let β := cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)
   let coeff :=
     last_coordinate_lifting_coefficient
       S
@@ -2226,7 +2226,7 @@ private theorem stageLastCoefficientEq
           (fun j : Fin m ↦ (weights j.castSucc : ℝ))
           (capacity : ℝ))
         αPrev
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m) t)) := by
+        (cover_inequality_rhs (Finset.finPrefix (n := m) t)) := by
     -- Rebuild the old-stage validity before lifting the literal last coordinate.
     exact
       setValidOfIntervalIndicesNormalized
@@ -2241,11 +2241,11 @@ private theorem stageLastCoefficientEq
         (fun j : Fin m ↦ h j.castSucc)
         (intervalIndices_castSucc ht weights h hinterval)
   have hbeta_eq :
-      cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m) t) =
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+      cover_inequality_rhs (Finset.finPrefix (n := m) t) =
+        cover_inequality_rhs (Finset.finPrefix (n := m + 1) t) := by
     rw [cover_inequality_rhs_eq, cover_inequality_rhs_eq,
-      OrderedKnapsackCover.card_prefix (n := m) t ht,
-      OrderedKnapsackCover.card_prefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ _))]
+      Finset.card_finPrefix (n := m) t ht,
+      Finset.card_finPrefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ _))]
   have hzero :
       is_valid_inequality
         (S ∩ last_coordinate_eq_set m 0)
@@ -2268,8 +2268,8 @@ private theorem stageLastCoefficientEq
     have hvalidCurrent :
         is_valid_inequality
           (zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ))
-          (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h)
-          (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)) := by
+          (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h)
+          (cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)) := by
       exact
         setValidOfIntervalIndicesNormalized
           weights
@@ -2531,14 +2531,14 @@ private theorem successorFacetOfUpperBound
     (ht : t ≤ m)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := m + 1) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := m + 1) t))
     (hdescending :
       OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_trans ht (Nat.le_succ m)))
     (h : Fin (m + 1) → ℕ)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h)
     (lam : ℕ)
@@ -2552,23 +2552,23 @@ private theorem successorFacetOfUpperBound
     (hupper :
       HasExcessMargin
         weights
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         (OrderedKnapsackCover.prefixSum weights t (Nat.le_trans ht (Nat.le_succ m)))
         h
         lam)
     (hfacetPrev :
       KnapsackCoverLifting.natCoeff
-          (OrderedKnapsackCover.prefix (n := m) t)
+          (Finset.finPrefix (n := m) t)
           (fun i : Fin m ↦ h i.castSucc) ∈
         facet_defining_liftings_of_cover_inequality
           (fun j : Fin m ↦ (weights j.castSucc : ℝ))
           (capacity : ℝ)
-          (OrderedKnapsackCover.prefix (n := m) t)) :
-    KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h ∈
+          (Finset.finPrefix (n := m) t)) :
+    KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h ∈
       facet_defining_liftings_of_cover_inequality
         (fun j ↦ (weights j : ℝ))
         (capacity : ℝ)
-        (OrderedKnapsackCover.prefix (n := m + 1) t) := by
+        (Finset.finPrefix (n := m + 1) t) := by
   -- Compare the dimensions of the old face, zero slice, and lifted face.
   let S := zero_one_knapsack_set (fun j ↦ (weights j : ℝ)) (capacity : ℝ)
   let P := convexHull ℝ S
@@ -2580,9 +2580,9 @@ private theorem successorFacetOfUpperBound
       (capacity : ℝ)
   let alphaPrev : Fin m → ℝ :=
     KnapsackCoverLifting.natCoeff
-      (OrderedKnapsackCover.prefix (n := m) t)
+      (Finset.finPrefix (n := m) t)
       (fun i : Fin m ↦ h i.castSucc)
-  let beta := cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)
+  let beta := cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)
   let coeff := last_coordinate_lifting_coefficient S alphaPrev beta
   let oldFace : Set (Fin m → ℝ) := face_set oldP alphaPrev beta
   let zeroSliceFace : Set (Fin (m + 1) → ℝ) :=
@@ -2593,14 +2593,14 @@ private theorem successorFacetOfUpperBound
   let liftedFace : Set (Fin (m + 1) → ℝ) :=
     face_set
       P
-      (KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h)
+      (KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h)
       beta
   have hbetaEq :
-      cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m) t) = beta := by
+      cover_inequality_rhs (Finset.finPrefix (n := m) t) = beta := by
     -- Consecutive ambient prefix stages contain the same `t` cover coordinates.
     simp [beta, cover_inequality_rhs_eq,
-      OrderedKnapsackCover.card_prefix (n := m) t ht,
-      OrderedKnapsackCover.card_prefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
+      Finset.card_finPrefix (n := m) t ht,
+      Finset.card_finPrefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
   have hfacetOldRaw :=
     (mem_facet_defining_liftings_of_cover_inequality_iff).mp hfacetPrev
   rw [lifted_cover_face, liftingCoeff_idempotent] at hfacetOldRaw
@@ -2719,7 +2719,7 @@ private theorem successorFacetOfUpperBound
         hupper
   have hcoeffVectorEq :
       Fin.snoc alphaPrev coeff =
-        KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h := by
+        KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h := by
     rw [hcoeffEq]
     exact (liftingCoeff_snoc ht h).symm
   let d := Module.finrank ℝ (affineSpan ℝ zeroSliceFace).direction
@@ -2776,7 +2776,7 @@ private theorem successorFacetOfUpperBound
       partial_lifting_value alphaPrev x = beta - h (Fin.last m) := by
     simpa [alphaPrev, beta] using hxpartial
   have hxTight :
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h ⬝ᵥ x = beta := by
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h ⬝ᵥ x = beta := by
     rw [liftingCoeff_snoc ht h, dotProduct_last_coordinate_lifting_coeffs,
       hxlast, hxpartialNormalized]
     ring
@@ -2790,26 +2790,26 @@ private theorem successorFacetOfUpperBound
         weights
         capacity
         hweights_le
-        (OrderedKnapsackCover.prefix (n := m + 1) t)
+        (Finset.finPrefix (n := m + 1) t)
         hCmin.toIsKnapsackCover
-    simpa [OrderedKnapsackCover.card_prefix (n := m + 1) t
+    simpa [Finset.card_finPrefix (n := m + 1) t
       (Nat.le_trans ht (Nat.le_succ m))] using hcoverTwo
   have hzeroIndexLt : (0 : Fin (m + 1)) < t := by
     have hzeroLtTwo : 0 < 2 := by
       norm_num
     simpa using (lt_of_lt_of_le hzeroLtTwo htTwo)
-  have hzeroIndexMem : (0 : Fin (m + 1)) ∈ OrderedKnapsackCover.prefix t :=
-    OrderedKnapsackCover.mem_prefix_iff.mpr hzeroIndexLt
+  have hzeroIndexMem : (0 : Fin (m + 1)) ∈ Finset.finPrefix t :=
+    Finset.mem_finPrefix.mpr hzeroIndexLt
   have hzeroCoeff :
       KnapsackCoverLifting.natCoeff
-          (OrderedKnapsackCover.prefix (n := m + 1) t) h 0 = 1 := by
+          (Finset.finPrefix (n := m + 1) t) h 0 = 1 := by
     exact KnapsackCoverLifting.natCoeff_of_mem hzeroIndexMem
   have hliftedFaceCodimUpper :
       Module.finrank ℝ (affineSpan ℝ liftedFace).direction + 1 ≤ m + 1 := by
     simpa [liftedFace, P] using
       faceSet_finrank_add_one_le
         (P := P)
-        (c := KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := m + 1) t) h)
+        (c := KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := m + 1) t) h)
         (β := beta)
         0
         hzeroCoeff
@@ -2855,28 +2855,28 @@ private theorem coverFacetMembershipOfUpperBoundNormalized
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hCmin : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := n) t))
+    (hCmin : IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := n) t))
     (h : Fin n → ℕ)
     (lam : ℕ)
     (hlam : lam = OrderedKnapsackCover.excess weights capacity t ht)
     (hinterval :
       HasIntervalIndices
         weights
-        (OrderedKnapsackCover.prefix (n := n) t)
+        (Finset.finPrefix (n := n) t)
         (OrderedKnapsackCover.prefixSum weights t ht)
         h)
     (hupper :
       HasExcessMargin
         weights
-        (OrderedKnapsackCover.prefix (n := n) t)
+        (Finset.finPrefix (n := n) t)
         (OrderedKnapsackCover.prefixSum weights t ht)
         h
         lam) :
-    KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h ∈
+    KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h ∈
       facet_defining_liftings_of_cover_inequality
         (fun j ↦ (weights j : ℝ))
         (capacity : ℝ)
-        (OrderedKnapsackCover.prefix (n := n) t) := by
+        (Finset.finPrefix (n := n) t) := by
   rcases Nat.exists_eq_add_of_le ht with ⟨m, rfl⟩
   -- Route correction: the facet proof now follows the same prefix-stage induction as validity.
   let go :
@@ -2885,26 +2885,26 @@ private theorem coverFacetMembershipOfUpperBoundNormalized
           OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_add_right t m) →
           (∀ j, 0 < weights j) →
           (∀ j, weights j ≤ capacity) →
-          IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := t + m) t) →
+          IsMinimalKnapsackCover weights capacity (Finset.finPrefix (n := t + m) t) →
           ∀ h : Fin (t + m) → ℕ,
             HasIntervalIndices
               weights
-              (OrderedKnapsackCover.prefix (n := t + m) t)
+              (Finset.finPrefix (n := t + m) t)
               (OrderedKnapsackCover.prefixSum weights t (Nat.le_add_right t m))
               h →
             ∀ lam : ℕ,
             lam = OrderedKnapsackCover.excess weights capacity t (Nat.le_add_right t m) →
             HasExcessMargin
               weights
-              (OrderedKnapsackCover.prefix (n := t + m) t)
+              (Finset.finPrefix (n := t + m) t)
               (OrderedKnapsackCover.prefixSum weights t (Nat.le_add_right t m))
               h
               lam →
-              KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := t + m) t) h ∈
+              KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := t + m) t) h ∈
                 facet_defining_liftings_of_cover_inequality
                   (fun j ↦ (weights j : ℝ))
                   (capacity : ℝ)
-                  (OrderedKnapsackCover.prefix (n := t + m) t) := by
+                  (Finset.finPrefix (n := t + m) t) := by
     intro m
     induction m with
     | zero =>
@@ -2913,7 +2913,7 @@ private theorem coverFacetMembershipOfUpperBoundNormalized
             OrderedKnapsackCover.IsSetup
               weights
               capacity
-              (OrderedKnapsackCover.prefix (n := t) t)
+              (Finset.finPrefix (n := t) t)
               (OrderedKnapsackCover.prefixSum weights t (Nat.le_refl t))
               (OrderedKnapsackCover.excess weights capacity t (Nat.le_refl t)) := by
           refine ⟨t, Nat.le_refl t, rfl, ?_, hweights_pos, hweights_le, hCmin, rfl, rfl⟩
@@ -2934,12 +2934,12 @@ private theorem coverFacetMembershipOfUpperBoundNormalized
             hlam
         have hfacetPrev :
             KnapsackCoverLifting.natCoeff
-                (OrderedKnapsackCover.prefix (n := t + m) t)
+                (Finset.finPrefix (n := t + m) t)
                 (fun i : Fin (t + m) ↦ h i.castSucc) ∈
               facet_defining_liftings_of_cover_inequality
                 (fun j : Fin (t + m) ↦ (weights j.castSucc : ℝ))
                 (capacity : ℝ)
-                (OrderedKnapsackCover.prefix (n := t + m) t) := by
+                (Finset.finPrefix (n := t + m) t) := by
           exact
             ih
               (fun j : Fin (t + m) ↦ weights j.castSucc)
@@ -2985,9 +2985,9 @@ private theorem coverFacetMembershipOfUpperBoundNormalized
             hfacetPrev
   exact go m weights hdescending hweights_pos hweights_le hCmin h hinterval lam hlam hupper
 
-/-- The excess margin makes the interval-index lifting define a facet of the binary knapsack
-polytope. -/
-private theorem coverFacetMembershipOfUpperBound
+/-- Under the ordered cover setup, interval conditions, and excess margin, the lifted equality
+face of the natural coefficient vector is a facet of the knapsack polytope. -/
+theorem natCoeff_mem_coverFacetLiftings
     (weights : Fin n → ℕ)
     (capacity : ℕ)
     (C : Finset (Fin n))
@@ -3290,24 +3290,24 @@ private theorem canonicalFaceWitness
         OrderedKnapsackCover.prefixSum weights t ht (h j + 1) ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
       have hs_le_n : h j + 1 ≤ n := Nat.le_trans hs ht
       have hprefix_sum_le :
-          (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights ≤
-            (OrderedKnapsackCover.prefix (n := n) t).sum weights :=
+          (Finset.finPrefix (n := n) (h j + 1)).sum weights ≤
+            (Finset.finPrefix (n := n) t).sum weights :=
         Finset.sum_le_sum_of_subset_of_nonneg
           (OrderedKnapsackCover.prefix_mono (n := n) hs)
           (by
             intro i hi hino
             exact Nat.zero_le _)
       have hprefix_sum_eq :
-          (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights =
+          (Finset.finPrefix (n := n) (h j + 1)).sum weights =
             OrderedKnapsackCover.prefixSum weights t ht (h j + 1) := by
         calc
-          (OrderedKnapsackCover.prefix (n := n) (h j + 1)).sum weights
+          (Finset.finPrefix (n := n) (h j + 1)).sum weights
               = OrderedKnapsackCover.prefixSum weights (h j + 1) hs_le_n (h j + 1) := by
                   rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
           _ = OrderedKnapsackCover.prefixSum weights t ht (h j + 1) := by
                 rw [OrderedKnapsackCover.prefixSum_cutoff_eq weights hs_le_n ht hs]
       have hcover_sum_eq :
-          (OrderedKnapsackCover.prefix (n := n) t).sum weights =
+          (Finset.finPrefix (n := n) t).sum weights =
             OrderedKnapsackCover.prefixSum weights t ht t := by
         rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
       rw [hprefix_sum_eq, hcover_sum_eq] at hprefix_sum_le
@@ -3315,11 +3315,11 @@ private theorem canonicalFaceWitness
     simp only [ge_iff_le] at hupperj_add ⊢
     have hmu_t_ge_capacity :
         capacity ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
-      have hcover : IsKnapsackCover weights capacity (OrderedKnapsackCover.prefix (n := n) t) :=
+      have hcover : IsKnapsackCover weights capacity (Finset.finPrefix (n := n) t) :=
         inferInstance
       have hcover_lt :
-          capacity < (OrderedKnapsackCover.prefix (n := n) t).sum weights :=
-        (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix (n := n) t)).mp hcover
+          capacity < (Finset.finPrefix (n := n) t).sum weights :=
+        (isKnapsackCover_iff weights capacity (Finset.finPrefix (n := n) t)).mp hcover
       rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t ht] at hcover_lt
       exact Nat.le_of_lt hcover_lt
     have hupperj_total :
@@ -3365,22 +3365,22 @@ private theorem canonicalFaceWitness
     rw [zero_one_knapsack_polytope_eq_convexHull]
     exact subset_convexHull ℝ _ hx_set
   have hx_eq :
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h ⬝ᵥ x =
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) := by
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h ⬝ᵥ x =
+        cover_inequality_rhs (Finset.finPrefix (n := n) t) := by
     -- The same witness saturates the canonical lifted inequality at equality.
     calc
-      KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h ⬝ᵥ x
+      KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h ⬝ᵥ x
           =
-            KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h ⬝ᵥ
+            KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h ⬝ᵥ
               suffixWitness t j (h j + 1) := by
                 rfl
-      _ = KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h j +
+      _ = KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h j +
             ((t - (h j + 1 : ℕ)) : ℝ) := by
               refine
                 suffixWitnessCoeff
                   (t := t)
                   (ht := ht)
-                  (α := KnapsackCoverLifting.natCoeff (OrderedKnapsackCover.prefix (n := n) t) h)
+                  (α := KnapsackCoverLifting.natCoeff (Finset.finPrefix (n := n) t) h)
                   ?_
                   hj
                   (h j + 1)
@@ -3388,13 +3388,13 @@ private theorem canonicalFaceWitness
               intro i hi
               simpa using
                 KnapsackCoverLifting.natCoeff_of_mem
-                  (C := OrderedKnapsackCover.prefix (n := n) t)
+                  (C := Finset.finPrefix (n := n) t)
                   (h := h)
                   hi
       _ = (h j : ℝ) + ((t - (h j + 1 : ℕ)) : ℝ) := by
             simp [KnapsackCoverLifting.natCoeff_of_not_mem hj]
-      _ = cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) := by
-            rw [cover_inequality_rhs_eq, OrderedKnapsackCover.card_prefix (n := n) t ht]
+      _ = cover_inequality_rhs (Finset.finPrefix (n := n) t) := by
+            rw [cover_inequality_rhs_eq, Finset.card_finPrefix (n := n) t ht]
             norm_num
             ring
   have hxj : x j = 1 := by
@@ -3470,7 +3470,7 @@ private theorem offCoverEqOfMemFacetDefining
             (KnapsackCoverLifting.natCoeff C h)) := by
       simpa [P] using
         (mem_facet_defining_liftings_of_cover_inequality_iff.mp
-          (coverFacetMembershipOfUpperBound
+          (natCoeff_mem_coverFacetLiftings
             weights capacity C μ h lam hctx hinterval hupper))
     have hface_eq :
         lifted_cover_face
@@ -3571,30 +3571,8 @@ theorem natCoeff_mem_facetDefiningLiftings
     exact natCoeff_mem_validLiftings weights capacity C μ h ⟨lam, hctx⟩ hinterval
   · -- The strengthened upper bound upgrades the valid lifting to a facet-defining one.
     exact
-      coverFacetMembershipOfUpperBound
+      natCoeff_mem_coverFacetLiftings
         weights capacity C μ h lam hctx hinterval hupper
-
-/-- Under the ordered cover setup, interval conditions, and excess margin, the lifted equality
-face of the natural coefficient vector is a facet of the knapsack polytope. -/
-theorem natCoeff_mem_coverFacetLiftings
-    (weights : Fin n → ℕ)
-    (capacity : ℕ)
-    (C : Finset (Fin n))
-    (μ : ℕ → ℕ)
-    (h : Fin n → ℕ)
-    (lam : ℕ)
-    (hctx : OrderedKnapsackCover.IsSetup weights capacity C μ lam)
-    (hinterval : HasIntervalIndices weights C μ h)
-    (hupper : HasExcessMargin weights C μ h lam) :
-    KnapsackCoverLifting.natCoeff C h ∈
-      facet_defining_liftings_of_cover_inequality
-        (fun j ↦ (weights j : ℝ))
-        (capacity : ℝ)
-        C := by
-  exact
-    (mem_facet_defining_liftings_of_minimal_cover_inequality_iff.mp
-      (natCoeff_mem_facetDefiningLiftings
-        weights capacity C μ h lam hctx hinterval hupper)).2
 
 /-- Under the ordered cover setup, interval conditions, and excess margin, every facet-defining
 lifting coincides with the natural coefficient vector on all coordinates. -/
@@ -3681,7 +3659,7 @@ theorem suffixWeight_add_le_capacity
     (weights : Fin n → ℕ)
     (capacity t : ℕ)
     (ht : t ≤ n)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     {j : Fin n}
     {s : ℕ}
     (hst : s ≤ t)
@@ -3692,10 +3670,10 @@ theorem suffixWeight_add_le_capacity
         OrderedKnapsackCover.excess weights capacity t ht) :
     weights j + (OrderedKnapsackCover.prefixSum weights t ht t - OrderedKnapsackCover.prefixSum weights t ht s) ≤ capacity := by
   have hmu_t_ge_capacity : capacity ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
-    have hcover : IsKnapsackCover weights capacity (OrderedKnapsackCover.prefix t) := inferInstance
+    have hcover : IsKnapsackCover weights capacity (Finset.finPrefix t) := inferInstance
     have hcover_lt :
-        capacity < (OrderedKnapsackCover.prefix t).sum weights :=
-      (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix t)).mp hcover
+        capacity < (Finset.finPrefix t).sum weights :=
+      (isKnapsackCover_iff weights capacity (Finset.finPrefix t)).mp hcover
     rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t ht] at hcover_lt
     exact Nat.le_of_lt hcover_lt
   have hupper' :
@@ -3705,27 +3683,27 @@ theorem suffixWeight_add_le_capacity
   have hmu_prefix_le :
       OrderedKnapsackCover.prefixSum weights t ht s ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
     have hnonnegative :
-        ∀ i ∈ OrderedKnapsackCover.prefix (n := n) t,
-          i ∉ OrderedKnapsackCover.prefix (n := n) s → 0 ≤ weights i := by
+        ∀ i ∈ Finset.finPrefix (n := n) t,
+          i ∉ Finset.finPrefix (n := n) s → 0 ≤ weights i := by
       intro i hi hino
       exact Nat.zero_le _
     have hprefix_sum_le :
-        (OrderedKnapsackCover.prefix (n := n) s).sum weights ≤
-          (OrderedKnapsackCover.prefix (n := n) t).sum weights :=
+        (Finset.finPrefix (n := n) s).sum weights ≤
+          (Finset.finPrefix (n := n) t).sum weights :=
       Finset.sum_le_sum_of_subset_of_nonneg
         (OrderedKnapsackCover.prefix_mono (n := n) hst)
         hnonnegative
     have hprefix_sum_eq :
-        (OrderedKnapsackCover.prefix (n := n) s).sum weights =
+        (Finset.finPrefix (n := n) s).sum weights =
           OrderedKnapsackCover.prefixSum weights t ht s := by
       calc
-        (OrderedKnapsackCover.prefix (n := n) s).sum weights
+        (Finset.finPrefix (n := n) s).sum weights
             = OrderedKnapsackCover.prefixSum weights s hs_le_n s := by
                 rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
         _ = OrderedKnapsackCover.prefixSum weights t ht s := by
               rw [OrderedKnapsackCover.prefixSum_cutoff_eq weights hs_le_n ht hst]
     have hcover_sum_eq :
-        (OrderedKnapsackCover.prefix (n := n) t).sum weights =
+        (Finset.finPrefix (n := n) t).sum weights =
           OrderedKnapsackCover.prefixSum weights t ht t := by
       rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum]
     rw [hprefix_sum_eq, hcover_sum_eq] at hprefix_sum_le
@@ -3742,31 +3720,31 @@ theorem coeff_le_of_inExactInterval
     (weights : Fin n → ℕ)
     (capacity t : ℕ)
     (ht : t ≤ n)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     {α : Fin n → ℝ}
     (hαvalid :
-      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t))
+      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hh : h < t)
     (hinterval : InExactInterval weights capacity t ht j h) :
     α j ≤ h := by
   have hαcover :
-      ∀ i ∈ OrderedKnapsackCover.prefix t, α i = 1 :=
+      ∀ i ∈ Finset.finPrefix t, α i = 1 :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).1
   have hαvalid_poly :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix t)) :=
+        (cover_inequality_rhs (Finset.finPrefix t)) :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).2
   -- Move validity from the convex hull owner back to the binary knapsack set.
   have hαvalid_set :
       is_valid_inequality
         (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     rw [zero_one_knapsack_polytope_eq_convexHull] at hαvalid_poly
     exact is_valid_inequality_convexHull_iff.mp hαvalid_poly
   have hs : h + 1 ≤ t := Nat.succ_le_of_lt hh
@@ -3796,8 +3774,8 @@ theorem coeff_le_of_inExactInterval
   have hx_valid := is_valid_inequality_iff.mp hαvalid_set hx_mem
   have hcoeff := suffixWitnessCoeff t ht hαcover hj (h + 1) hs
   have hcover_rhs :
-      cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) = (t : ℝ) - 1 := by
-    rw [cover_inequality_rhs_eq, OrderedKnapsackCover.card_prefix (n := n) t ht]
+      cover_inequality_rhs (Finset.finPrefix (n := n) t) = (t : ℝ) - 1 := by
+    rw [cover_inequality_rhs_eq, Finset.card_finPrefix (n := n) t ht]
   have hsucc_real :
       ((h + 1 : ℕ) : ℝ) = (h : ℝ) + 1 := by
     norm_num
@@ -3812,31 +3790,31 @@ theorem coeff_le_succ_of_inBoundaryInterval
     (capacity t : ℕ)
     (ht : t ≤ n)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     {α : Fin n → ℝ}
     (hαvalid :
-      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t))
+      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hh : h < t)
     (hinterval : InBoundaryInterval weights capacity t ht j h) :
     α j ≤ h + 1 := by
   have hαcover :
-      ∀ i ∈ OrderedKnapsackCover.prefix t, α i = 1 :=
+      ∀ i ∈ Finset.finPrefix t, α i = 1 :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).1
   have hαvalid_poly :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix t)) :=
+        (cover_inequality_rhs (Finset.finPrefix t)) :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).2
   -- Move validity from the convex hull owner back to the binary knapsack set.
   have hαvalid_set :
       is_valid_inequality
         (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         α
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     rw [zero_one_knapsack_polytope_eq_convexHull] at hαvalid_poly
     exact is_valid_inequality_convexHull_iff.mp hαvalid_poly
   rcases Nat.lt_or_eq_of_le (Nat.succ_le_of_lt hh) with hs | hs
@@ -3883,8 +3861,8 @@ theorem coeff_le_succ_of_inBoundaryInterval
     have hx_valid := is_valid_inequality_iff.mp hαvalid_set hx_mem
     have hcoeff := suffixWitnessCoeff t ht hαcover hj (h + 2) hs'
     have hcover_rhs :
-        cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) = (t : ℝ) - 1 := by
-      rw [cover_inequality_rhs_eq, OrderedKnapsackCover.card_prefix (n := n) t ht]
+        cover_inequality_rhs (Finset.finPrefix (n := n) t) = (t : ℝ) - 1 := by
+      rw [cover_inequality_rhs_eq, Finset.card_finPrefix (n := n) t ht]
     have hsucc_real :
         ((h + 2 : ℕ) : ℝ) = (h : ℝ) + 2 := by
       norm_num
@@ -3892,10 +3870,10 @@ theorem coeff_le_succ_of_inBoundaryInterval
     rw [hcoeff, hcover_rhs] at hx_valid
     linarith [hsucc_real]
   · have hmu_t_ge_capacity : capacity ≤ OrderedKnapsackCover.prefixSum weights t ht t := by
-      have hcover : IsKnapsackCover weights capacity (OrderedKnapsackCover.prefix t) := inferInstance
+      have hcover : IsKnapsackCover weights capacity (Finset.finPrefix t) := inferInstance
       have hcover_lt :
-          capacity < (OrderedKnapsackCover.prefix t).sum weights :=
-        (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix t)).mp hcover
+          capacity < (Finset.finPrefix t).sum weights :=
+        (isKnapsackCover_iff weights capacity (Finset.finPrefix t)).mp hcover
       rw [OrderedKnapsackCover.sum_prefix_eq_prefixSum weights t ht] at hcover_lt
       exact Nat.le_of_lt hcover_lt
     have hcapacity_eq :
@@ -3925,10 +3903,10 @@ private theorem coverExchange_mem_knapsack
     (hjH : j ∉ H)
     (hzero : ∀ i ∈ H, x i = 0)
     (hweight : H.sum weights ≤ weights j) :
-    x + cover_indicator H - Pi.single j (1 : ℝ) ∈
+    x + Finset.indicatorVector H - Pi.single j (1 : ℝ) ∈
       zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ) := by
   have hxData := (mem_zero_one_knapsack_set_iff _ _ _).mp hx
-  let y : Fin n → ℝ := x + cover_indicator H - Pi.single j (1 : ℝ)
+  let y : Fin n → ℝ := x + Finset.indicatorVector H - Pi.single j (1 : ℝ)
   change y ∈ zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ)
   rw [mem_zero_one_knapsack_set_iff]
   constructor
@@ -3939,16 +3917,16 @@ private theorem coverExchange_mem_knapsack
         subst i
         exact hjH hiH
       right
-      simp [y, Pi.add_apply, Pi.sub_apply, cover_indicator, hiH, hzero i hiH, hij]
+      simp [y, Pi.add_apply, Pi.sub_apply, Finset.indicatorVector, hiH, hzero i hiH, hij]
     · by_cases hij : i = j
       · subst i
         left
-        simp [y, Pi.add_apply, Pi.sub_apply, cover_indicator, hiH, hxj]
+        simp [y, Pi.add_apply, Pi.sub_apply, Finset.indicatorVector, hiH, hxj]
       · rcases hxData.1 i with hxi | hxi
         · left
-          simp [y, Pi.add_apply, Pi.sub_apply, cover_indicator, hiH, hxi, hij]
+          simp [y, Pi.add_apply, Pi.sub_apply, Finset.indicatorVector, hiH, hxi, hij]
         · right
-          simp [y, Pi.add_apply, Pi.sub_apply, cover_indicator, hiH, hxi, hij]
+          simp [y, Pi.add_apply, Pi.sub_apply, Finset.indicatorVector, hiH, hxi, hij]
   · have hweightReal : ((H.sum weights : ℕ) : ℝ) ≤ weights j := by
       exact_mod_cast hweight
     have hdot :
@@ -3957,16 +3935,16 @@ private theorem coverExchange_mem_knapsack
       calc
         ∑ i, (weights i : ℝ) * y i =
             (fun i ↦ (weights i : ℝ)) ⬝ᵥ
-              (x + cover_indicator H - Pi.single j (1 : ℝ)) := by
+              (x + Finset.indicatorVector H - Pi.single j (1 : ℝ)) := by
                 simp [y, dotProduct]
         _ = (fun i ↦ (weights i : ℝ)) ⬝ᵥ x +
-              (fun i ↦ (weights i : ℝ)) ⬝ᵥ cover_indicator H -
+              (fun i ↦ (weights i : ℝ)) ⬝ᵥ Finset.indicatorVector H -
                 (fun i ↦ (weights i : ℝ)) ⬝ᵥ Pi.single j (1 : ℝ) := by
                   rw [dotProduct_sub, dotProduct_add]
         _ = ∑ i, (weights i : ℝ) * x i +
               H.sum (fun i ↦ (weights i : ℝ)) - weights j := by
-                rw [dotProduct_comm (fun i ↦ (weights i : ℝ)) (cover_indicator H),
-                  coverIndicator_dot_eq_sum]
+                rw [dotProduct_comm (fun i ↦ (weights i : ℝ)) (Finset.indicatorVector H),
+                  Finset.indicatorVector_dotProduct]
                 simp [dotProduct, Pi.single_apply]
         _ = ∑ i, (weights i : ℝ) * x i + ((H.sum weights : ℕ) : ℝ) - weights j := by
               rw [Nat.cast_sum]
@@ -3980,69 +3958,69 @@ private theorem updatedCoeff_dot_exchange
     {t h : ℕ}
     {x α : Fin n → ℝ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (hxj : x j = 1)
     (H : Finset (Fin n))
-    (hHC : H ⊆ OrderedKnapsackCover.prefix t)
+    (hHC : H ⊆ Finset.finPrefix t)
     (hHcard : H.card = h) :
     lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ
-        (x + cover_indicator H - Pi.single j (1 : ℝ)) := by
+          (Finset.finPrefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
+      lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ
+        (x + Finset.indicatorVector H - Pi.single j (1 : ℝ)) := by
   have hjH : j ∉ H := fun hj' ↦ hj (hHC hj')
   have hHcoeff :
-      H.sum (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α) = (h : ℝ) := by
+      H.sum (lifted_cover_inequality_coeff (Finset.finPrefix t) α) = (h : ℝ) := by
     calc
-      H.sum (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α) =
+      H.sum (lifted_cover_inequality_coeff (Finset.finPrefix t) α) =
           H.sum (fun _ ↦ (1 : ℝ)) := by
             apply Finset.sum_congr rfl
             intro i hi
             simp [lifted_cover_inequality_coeff, hHC hi]
       _ = (H.card : ℝ) := by simp
       _ = (h : ℝ) := by rw [hHcard]
-  have hbasej : lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α j = α j := by
+  have hbasej : lifted_cover_inequality_coeff (Finset.finPrefix t) α j = α j := by
     simp [lifted_cover_inequality_coeff, hj]
   have hupdate :
       lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j (h : ℝ)) =
-        lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α +
+          (Finset.finPrefix t) (Function.update α j (h : ℝ)) =
+        lifted_cover_inequality_coeff (Finset.finPrefix t) α +
           Pi.single j ((h : ℝ) - α j) := by
     funext i
     by_cases hij : i = j
     · subst i
       simp [lifted_cover_inequality_coeff, hj]
-    · by_cases hi : i ∈ OrderedKnapsackCover.prefix t
+    · by_cases hi : i ∈ Finset.finPrefix t
       · simp [lifted_cover_inequality_coeff, hi, hij]
       · simp [lifted_cover_inequality_coeff, hi, hij, Function.update]
   have hleft :
       lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
-        lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
+          (Finset.finPrefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
+        lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
           ((h : ℝ) - α j) := by
     rw [hupdate, add_dotProduct]
     simp [dotProduct, Pi.single_apply, hxj]
   have hright :
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ
-          (x + cover_indicator H - Pi.single j (1 : ℝ)) =
-        lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
+      lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ
+          (x + Finset.indicatorVector H - Pi.single j (1 : ℝ)) =
+        lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
           (h : ℝ) - α j := by
     calc
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ
-            (x + cover_indicator H - Pi.single j (1 : ℝ)) =
-          lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
-            lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ cover_indicator H -
-              lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ
+      lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ
+            (x + Finset.indicatorVector H - Pi.single j (1 : ℝ)) =
+          lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
+            lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ Finset.indicatorVector H -
+              lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ
                 Pi.single j (1 : ℝ) := by
                   rw [dotProduct_sub, dotProduct_add]
-      _ = lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
-            H.sum (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α) -
-              lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α j := by
+      _ = lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
+            H.sum (lifted_cover_inequality_coeff (Finset.finPrefix t) α) -
+              lifted_cover_inequality_coeff (Finset.finPrefix t) α j := by
                 rw [dotProduct_comm
-                    (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α)
-                    (cover_indicator H),
-                  coverIndicator_dot_eq_sum]
+                    (lifted_cover_inequality_coeff (Finset.finPrefix t) α)
+                    (Finset.indicatorVector H),
+                  Finset.indicatorVector_dotProduct]
                 simp [dotProduct, Pi.single_apply]
-      _ = lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
+      _ = lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
             (h : ℝ) - α j := by rw [hHcoeff, hbasej]
   -- Both objectives are the same singleton perturbation of the old lifted objective.
   rw [hleft, hright]
@@ -4054,36 +4032,36 @@ private theorem validCoefficientUpdateOfMuLeWeight
     (weights : Fin n → ℕ)
     (capacity t : ℕ)
     (ht : t ≤ n)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights ht)
     {α : Fin n → ℝ}
     (hαvalid :
       α ∈ valid_liftings_of_minimal_cover_inequality
-        weights capacity (OrderedKnapsackCover.prefix t))
+        weights capacity (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hmu : OrderedKnapsackCover.prefixSum weights t ht h ≤ weights j) :
     is_valid_inequality
       (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
       (lifted_cover_inequality_coeff
-        (OrderedKnapsackCover.prefix t) (Function.update α j (h : ℝ)))
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (Finset.finPrefix t) (Function.update α j (h : ℝ)))
+      (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
   classical
-  have hαcover : ∀ i ∈ OrderedKnapsackCover.prefix t, α i = 1 :=
+  have hαcover : ∀ i ∈ Finset.finPrefix t, α i = 1 :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).1
   have hαfixed :
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α = α := by
+      lifted_cover_inequality_coeff (Finset.finPrefix t) α = α := by
     funext i
-    by_cases hi : i ∈ OrderedKnapsackCover.prefix t
+    by_cases hi : i ∈ Finset.finPrefix t
     · simp [lifted_cover_inequality_coeff, hi, hαcover i hi]
     · simp [lifted_cover_inequality_coeff, hi]
   have hαpoly := (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).2
   have hαset :
       is_valid_inequality
         (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-        (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α)
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (lifted_cover_inequality_coeff (Finset.finPrefix t) α)
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     rw [zero_one_knapsack_polytope_eq_convexHull] at hαpoly
     simpa [hαfixed] using is_valid_inequality_convexHull_iff.mp hαpoly
   rw [zero_one_knapsack_polytope_eq_convexHull]
@@ -4095,8 +4073,8 @@ private theorem validCoefficientUpdateOfMuLeWeight
   · -- When the pivot is zero, updating its coefficient does not alter the objective.
     have hcoeffEq :
         lifted_cover_inequality_coeff
-              (OrderedKnapsackCover.prefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
-          lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x := by
+              (Finset.finPrefix t) (Function.update α j (h : ℝ)) ⬝ᵥ x =
+          lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x := by
       rw [dotProduct, dotProduct]
       apply Finset.sum_congr rfl
       intro i hi
@@ -4107,8 +4085,8 @@ private theorem validCoefficientUpdateOfMuLeWeight
     rw [hcoeffEq]
     exact is_valid_inequality_iff.mp hαset hx
   · let Z : Finset (Fin n) :=
-      (OrderedKnapsackCover.prefix t).filter (fun i ↦ x i = 0)
-    have hZsubset : Z ⊆ OrderedKnapsackCover.prefix t := by
+      (Finset.finPrefix t).filter (fun i ↦ x i = 0)
+    have hZsubset : Z ⊆ Finset.finPrefix t := by
       intro i hi
       exact (Finset.mem_filter.mp hi).1
     have hZzero : ∀ i ∈ Z, x i = 0 := by
@@ -4150,40 +4128,40 @@ private theorem validCoefficientUpdateOfMuLeWeight
         exact_mod_cast hreal
       have hjX : j ∈ X := Finset.mem_filter.mpr ⟨Finset.mem_univ j, hxj⟩
       have hselectedSubset :
-          insert j (OrderedKnapsackCover.prefix t \ Z) ⊆ X := by
+          insert j (Finset.finPrefix t \ Z) ⊆ X := by
         intro i hi
         rcases Finset.mem_insert.mp hi with hij | hiCover
         · simpa [hij] using hjX
-        · have hiC : i ∈ OrderedKnapsackCover.prefix t := (Finset.mem_sdiff.mp hiCover).1
+        · have hiC : i ∈ Finset.finPrefix t := (Finset.mem_sdiff.mp hiCover).1
           have hiZ : i ∉ Z := (Finset.mem_sdiff.mp hiCover).2
           rcases hxData.1 i with hxi | hxi
           · exact False.elim (hiZ (Finset.mem_filter.mpr ⟨hiC, hxi⟩))
           · exact Finset.mem_filter.mpr ⟨Finset.mem_univ i, hxi⟩
       have hselectedWeight :
-          (insert j (OrderedKnapsackCover.prefix t \ Z)).sum weights ≤ X.sum weights :=
+          (insert j (Finset.finPrefix t \ Z)).sum weights ≤ X.sum weights :=
         Finset.sum_le_sum_of_subset_of_nonneg hselectedSubset
           (fun _ _ _ ↦ Nat.zero_le _)
-      have hjDiff : j ∉ OrderedKnapsackCover.prefix t \ Z := by
+      have hjDiff : j ∉ Finset.finPrefix t \ Z := by
         intro hj'
         exact hj (Finset.mem_sdiff.mp hj').1
       have hcoverSplit :
-          Z.sum weights + (OrderedKnapsackCover.prefix t \ Z).sum weights =
-            (OrderedKnapsackCover.prefix t).sum weights := by
+          Z.sum weights + (Finset.finPrefix t \ Z).sum weights =
+            (Finset.finPrefix t).sum weights := by
         simpa [add_comm] using Finset.sum_sdiff hZsubset (f := weights)
-      have hcoverLe : (OrderedKnapsackCover.prefix t).sum weights ≤ X.sum weights := by
+      have hcoverLe : (Finset.finPrefix t).sum weights ≤ X.sum weights := by
         calc
-          (OrderedKnapsackCover.prefix t).sum weights =
-              Z.sum weights + (OrderedKnapsackCover.prefix t \ Z).sum weights := hcoverSplit.symm
-          _ ≤ weights j + (OrderedKnapsackCover.prefix t \ Z).sum weights :=
+          (Finset.finPrefix t).sum weights =
+              Z.sum weights + (Finset.finPrefix t \ Z).sum weights := hcoverSplit.symm
+          _ ≤ weights j + (Finset.finPrefix t \ Z).sum weights :=
             Nat.add_le_add_right hZsum_le_weight _
-          _ = (insert j (OrderedKnapsackCover.prefix t \ Z)).sum weights := by
+          _ = (insert j (Finset.finPrefix t \ Z)).sum weights := by
             rw [Finset.sum_insert hjDiff]
           _ ≤ X.sum weights := hselectedWeight
-      have hcoverLt : capacity < (OrderedKnapsackCover.prefix t).sum weights :=
-        (isKnapsackCover_iff weights capacity (OrderedKnapsackCover.prefix t)).mp hC.toIsKnapsackCover
+      have hcoverLt : capacity < (Finset.finPrefix t).sum weights :=
+        (isKnapsackCover_iff weights capacity (Finset.finPrefix t)).mp hC.toIsKnapsackCover
       omega
     obtain ⟨H, hHZ, hHcard⟩ := Finset.exists_subset_card_eq hZcard
-    have hHC : H ⊆ OrderedKnapsackCover.prefix t := Set.Subset.trans hHZ hZsubset
+    have hHC : H ⊆ Finset.finPrefix t := Set.Subset.trans hHZ hZsubset
     have hjH : j ∉ H := fun hj' ↦ hj (hHC hj')
     have hHzero : ∀ i ∈ H, x i = 0 := by
       intro i hi
@@ -4195,7 +4173,7 @@ private theorem validCoefficientUpdateOfMuLeWeight
         (coverSubset_sum_le_prefixSum_card weights t ht hdescending H hHC)
         hmuAtCard
     have hy :
-        x + cover_indicator H - Pi.single j (1 : ℝ) ∈
+        x + Finset.indicatorVector H - Pi.single j (1 : ℝ) ∈
           zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ) :=
       coverExchange_mem_knapsack
         weights capacity hx hxj H hjH hHzero hHweight
@@ -4211,17 +4189,17 @@ private theorem updatedLiftedCoeff_eq
     {t : ℕ}
     {α : Fin n → ℝ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     (σ : ℝ) :
-    lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) (Function.update α j σ) =
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α +
+    lifted_cover_inequality_coeff (Finset.finPrefix t) (Function.update α j σ) =
+      lifted_cover_inequality_coeff (Finset.finPrefix t) α +
         Pi.single j (σ - α j) := by
   -- The update is a single-coordinate perturbation.
   funext i
   by_cases hij : i = j
   · subst i
     simp [lifted_cover_inequality_coeff, hj]
-  · by_cases hi : i ∈ OrderedKnapsackCover.prefix t
+  · by_cases hi : i ∈ Finset.finPrefix t
     · simp [lifted_cover_inequality_coeff, hi, hij]
     · simp [lifted_cover_inequality_coeff, hi, hij, Function.update]
 
@@ -4232,34 +4210,34 @@ private theorem faceCoordinateZero_of_strict_update
     (capacity t : ℕ)
     {α : Fin n → ℝ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {σ : ℝ}
     (hασ : α j < σ)
     (hvalidσ :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-        (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) (Function.update α j σ))
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t))) :
+        (lifted_cover_inequality_coeff (Finset.finPrefix t) (Function.update α j σ))
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t))) :
     ∀ ⦃x : Fin n → ℝ⦄,
-      x ∈ lifted_cover_face (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (OrderedKnapsackCover.prefix t) α →
+      x ∈ lifted_cover_face (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (Finset.finPrefix t) α →
         x j = 0 := by
   intro x hx
   have hxFace : x ∈ face_set
       (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-      (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α)
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+      (lifted_cover_inequality_coeff (Finset.finPrefix t) α)
+      (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     simpa [lifted_cover_face] using hx
   rcases mem_face_set_iff.mp hxFace with ⟨hxP, hxEq⟩
   have hxUpdated : (lifted_cover_inequality_coeff
-      (OrderedKnapsackCover.prefix t) (Function.update α j σ)) ⬝ᵥ x ≤
-        cover_inequality_rhs (OrderedKnapsackCover.prefix t) :=
+      (Finset.finPrefix t) (Function.update α j σ)) ⬝ᵥ x ≤
+        cover_inequality_rhs (Finset.finPrefix t) :=
     is_valid_inequality_iff.mp hvalidσ hxP
   have hxNonneg : 0 ≤ x j :=
     (ZeroOneKnapsack.coord_bounds hxP j).1
   have hxUpdatedEq :
       (lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j σ)) ⬝ᵥ x =
-        lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
+          (Finset.finPrefix t) (Function.update α j σ)) ⬝ᵥ x =
+        lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
           (σ - α j) * x j := by
     -- Expand the singleton perturbation and evaluate its dot product.
     rw [updatedLiftedCoeff_eq (t := t) (α := α) (j := j) hj σ, add_dotProduct]
@@ -4279,25 +4257,25 @@ private theorem faceSubset_of_strict_update
     (capacity t : ℕ)
     {α : Fin n → ℝ}
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {σ : ℝ}
     (hασ : α j < σ)
     (hvalidσ :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-        (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) (Function.update α j σ))
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t))) :
-    lifted_cover_face (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (OrderedKnapsackCover.prefix t) α ⊆
+        (lifted_cover_inequality_coeff (Finset.finPrefix t) (Function.update α j σ))
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t))) :
+    lifted_cover_face (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (Finset.finPrefix t) α ⊆
       lifted_cover_face
         (fun i ↦ (weights i : ℝ))
         (capacity : ℝ)
-        (OrderedKnapsackCover.prefix t)
+        (Finset.finPrefix t)
         (Function.update α j σ) := by
   intro x hx
   have hxFace : x ∈ face_set
       (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-      (lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α)
-      (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+      (lifted_cover_inequality_coeff (Finset.finPrefix t) α)
+      (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
     simpa [lifted_cover_face] using hx
   rcases mem_face_set_iff.mp hxFace with ⟨hxP, hxEq⟩
   have hxj0 :
@@ -4306,8 +4284,8 @@ private theorem faceSubset_of_strict_update
       weights capacity t hj hασ hvalidσ hx
   have hxUpdatedEq :
       (lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j σ)) ⬝ᵥ x =
-        lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α ⬝ᵥ x +
+          (Finset.finPrefix t) (Function.update α j σ)) ⬝ᵥ x =
+        lifted_cover_inequality_coeff (Finset.finPrefix t) α ⬝ᵥ x +
           (σ - α j) * x j := by
     -- The singleton perturbation vanishes because `x_j = 0` on the old face.
     rw [updatedLiftedCoeff_eq (t := t) (α := α) (j := j) hj σ, add_dotProduct]
@@ -4324,27 +4302,27 @@ private theorem validUpdate_le_facetCoefficient
     (weights : Fin n → ℕ)
     (capacity t : ℕ)
     (hweights_le : ∀ i, weights i ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     {α : Fin n → ℝ}
     (hαfacet :
       α ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity
-        (OrderedKnapsackCover.prefix t))
+        (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {σ : ℝ}
     (hvalidσ :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         (lifted_cover_inequality_coeff
-          (OrderedKnapsackCover.prefix t) (Function.update α j σ))
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t))) :
+          (Finset.finPrefix t) (Function.update α j σ))
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t))) :
     σ ≤ α j := by
   by_contra hnot
   have hstrict : α j < σ := lt_of_not_ge hnot
   let P := zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ)
-  let c := lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α
+  let c := lifted_cover_inequality_coeff (Finset.finPrefix t) α
   let F := lifted_cover_face
-    (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (OrderedKnapsackCover.prefix t) α
+    (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (Finset.finPrefix t) α
   have hfacet : IsFacetOf P F := by
     simpa [P, F] using
       mem_facet_defining_liftings_of_cover_inequality_iff.mp
@@ -4355,7 +4333,7 @@ private theorem validUpdate_le_facetCoefficient
     intro x hx
     have hxFace :
         x ∈ lifted_cover_face
-          (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (OrderedKnapsackCover.prefix t) α := by
+          (fun i ↦ (weights i : ℝ)) (capacity : ℝ) (Finset.finPrefix t) α := by
       simpa [F] using hx
     exact faceCoordinateZero_of_strict_update
       weights capacity t hj hstrict hvalidσ hxFace
@@ -4426,11 +4404,11 @@ private theorem validUpdate_le_facetCoefficient
     omega
   have hspanCoeff :
       (affineSpan ℝ F : Set (Fin n → ℝ)) ⊆
-        {x | c ⬝ᵥ x = cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)} := by
+        {x | c ⬝ᵥ x = cover_inequality_rhs (Finset.finPrefix (n := n) t)} := by
     apply affineSpan_subset_hyperplane_of_subset
     intro x hx
     have hxFace : x ∈ face_set P c
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t)) := by
+        (cover_inequality_rhs (Finset.finPrefix (n := n) t)) := by
       simpa [F, lifted_cover_face, c] using hx
     exact (mem_face_set_iff.mp hxFace).2
   have hdirectionCoeff :
@@ -4442,13 +4420,13 @@ private theorem validUpdate_le_facetCoefficient
     rcases hv with ⟨x, hxspan, rfl⟩
     have hxEq := hspanCoeff hxspan
     have hx₀Eq := hspanCoeff hx₀span
-    change c ⬝ᵥ x = cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) at hxEq
-    change c ⬝ᵥ x₀ = cover_inequality_rhs (OrderedKnapsackCover.prefix (n := n) t) at hx₀Eq
+    change c ⬝ᵥ x = cover_inequality_rhs (Finset.finPrefix (n := n) t) at hxEq
+    change c ⬝ᵥ x₀ = cover_inequality_rhs (Finset.finPrefix (n := n) t) at hx₀Eq
     simp [dotProductStrongDual_apply, vsub_eq_sub, hxEq, hx₀Eq]
-  have hcoverCard : 2 ≤ (OrderedKnapsackCover.prefix (n := n) t).card :=
+  have hcoverCard : 2 ≤ (Finset.finPrefix (n := n) t).card :=
     cover_card_ge_two weights capacity hweights_le _ hC.toIsKnapsackCover
-  have hcoverCardPos : 0 < (OrderedKnapsackCover.prefix (n := n) t).card := by omega
-  obtain ⟨i, hi⟩ : (OrderedKnapsackCover.prefix (n := n) t).Nonempty := by
+  have hcoverCardPos : 0 < (Finset.finPrefix (n := n) t).card := by omega
+  obtain ⟨i, hi⟩ : (Finset.finPrefix (n := n) t).Nonempty := by
     exact Finset.card_pos.mp hcoverCardPos
   have hbasisCoordKer :
       Pi.single i (1 : ℝ) ∈
@@ -4499,14 +4477,14 @@ private theorem existsSuccessorFacetLifting
     {α : Fin m → ℝ}
     (hα :
       α ∈ facet_defining_liftings_of_minimal_cover_inequality
-        (fun i : Fin m ↦ weights i.castSucc) capacity (OrderedKnapsackCover.prefix t)) :
+        (fun i : Fin m ↦ weights i.castSucc) capacity (Finset.finPrefix t)) :
     ∃ γ : ℝ,
       Fin.snoc α γ ∈ facet_defining_liftings_of_minimal_cover_inequality
-        weights capacity (OrderedKnapsackCover.prefix t) ∧
+        weights capacity (Finset.finPrefix t) ∧
       IsGreatest
         (valid_last_coordinate_lifting_coefficients
           (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ)) α
-          (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)))
+          (cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)))
         γ := by
   let S := zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ)
   let P := convexHull ℝ S
@@ -4515,23 +4493,23 @@ private theorem existsSuccessorFacetLifting
   let oldP :=
     zero_one_knapsack_polytope
       (fun i : Fin m ↦ (weights i.castSucc : ℝ)) (capacity : ℝ)
-  let β := cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) t)
+  let β := cover_inequality_rhs (Finset.finPrefix (n := m + 1) t)
   let coeff := last_coordinate_lifting_coefficient S α β
   let oldFace : Set (Fin m → ℝ) := face_set oldP α β
   let zeroSliceFace : Set (Fin (m + 1) → ℝ) :=
     face_set (P ∩ last_coordinate_eq_set m 0) (Fin.snoc α 0) β
   let liftedFace : Set (Fin (m + 1) → ℝ) := face_set P (Fin.snoc α coeff) β
   have hαvalid := (mem_facet_defining_liftings_of_minimal_cover_inequality_iff.mp hα).1
-  have hαcover : ∀ i ∈ OrderedKnapsackCover.prefix t, α i = 1 :=
+  have hαcover : ∀ i ∈ Finset.finPrefix t, α i = 1 :=
     (mem_valid_liftings_of_minimal_cover_inequality_iff.mp hαvalid).1
-  have hαnorm : lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) α = α :=
+  have hαnorm : lifted_cover_inequality_coeff (Finset.finPrefix t) α = α :=
     liftedCoeff_eq_self_of_cover _ _ hαcover
   have hbetaEq :
-      cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m) t) = β := by
+      cover_inequality_rhs (Finset.finPrefix (n := m) t) = β := by
     -- Consecutive stages have the same `t` cover coordinates.
     simp [β, cover_inequality_rhs_eq,
-      OrderedKnapsackCover.card_prefix (n := m) t ht,
-      OrderedKnapsackCover.card_prefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
+      Finset.card_finPrefix (n := m) t ht,
+      Finset.card_finPrefix (n := m + 1) t (Nat.le_trans ht (Nat.le_succ m))]
   have hfacetOldRaw :=
     (mem_facet_defining_liftings_of_cover_inequality_iff.mp
       (mem_facet_defining_liftings_of_minimal_cover_inequality_iff.mp hα).2)
@@ -4623,19 +4601,19 @@ private theorem existsSuccessorFacetLifting
       finrank_bot] at hliftedDimLower
     omega
   have hnextCover :
-      ∀ i ∈ OrderedKnapsackCover.prefix t, (Fin.snoc α coeff : Fin (m + 1) → ℝ) i = 1 := by
+      ∀ i ∈ Finset.finPrefix t, (Fin.snoc α coeff : Fin (m + 1) → ℝ) i = 1 := by
     intro i hi
     rcases Fin.eq_castSucc_or_eq_last i with ⟨k, rfl⟩ | rfl
     · have hklt : k < t := by
-        simpa using OrderedKnapsackCover.mem_prefix_iff.mp hi
-      simpa using hαcover k (OrderedKnapsackCover.mem_prefix_iff.mpr hklt)
-    · exact False.elim (Nat.not_lt_of_ge ht (OrderedKnapsackCover.mem_prefix_iff.mp hi))
+        simpa using Finset.mem_finPrefix.mp hi
+      simpa using hαcover k (Finset.mem_finPrefix.mpr hklt)
+    · exact False.elim (Nat.not_lt_of_ge ht (Finset.mem_finPrefix.mp hi))
   have hnextNorm :
-      lifted_cover_inequality_coeff (OrderedKnapsackCover.prefix t) (Fin.snoc α coeff) =
+      lifted_cover_inequality_coeff (Finset.finPrefix t) (Fin.snoc α coeff) =
         Fin.snoc α coeff :=
     liftedCoeff_eq_self_of_cover _ _ hnextCover
-  have hzeroMem : (0 : Fin (m + 1)) ∈ OrderedKnapsackCover.prefix t := by
-    exact OrderedKnapsackCover.mem_prefix_iff.mpr htPositive
+  have hzeroMem : (0 : Fin (m + 1)) ∈ Finset.finPrefix t := by
+    exact Finset.mem_finPrefix.mpr htPositive
   have hzeroCoeff :
       (Fin.snoc α coeff : Fin (m + 1) → ℝ) (0 : Fin (m + 1)) = 1 :=
     hnextCover 0 hzeroMem
@@ -4692,10 +4670,10 @@ private theorem existsFacetLiftingExtension
     (hα :
       α ∈ facet_defining_liftings_of_minimal_cover_inequality
         (fun i : Fin m ↦ weights (i.castLE (Nat.le_add_right m r)))
-        capacity (OrderedKnapsackCover.prefix t)) :
+        capacity (Finset.finPrefix t)) :
     ∃ extendedCoeff : Fin (m + r) → ℝ,
       extendedCoeff ∈ facet_defining_liftings_of_minimal_cover_inequality
-        weights capacity (OrderedKnapsackCover.prefix t) ∧
+        weights capacity (Finset.finPrefix t) ∧
       ∀ i : Fin m, extendedCoeff (i.castLE (Nat.le_add_right m r)) = α i := by
   induction r with
   | zero =>
@@ -4713,7 +4691,7 @@ private theorem existsFacetLiftingExtension
           α ∈ facet_defining_liftings_of_minimal_cover_inequality
             (fun i : Fin m ↦ previousWeights (i.castLE (Nat.le_add_right m r)))
             capacity
-            (OrderedKnapsackCover.prefix t) := by
+            (Finset.finPrefix t) := by
         simpa [previousWeights] using hα
       obtain ⟨αPrevious, hfacetPrevious, hpreservedPrevious⟩ :=
         ih previousWeights hpreviousWeights_le hαPrevious
@@ -4748,11 +4726,11 @@ private theorem minimalCover_castLE
     (ht : t ≤ m)
     (weights : Fin (m + r) → ℕ)
     (capacity : ℕ)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t)) :
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t)) :
     IsMinimalKnapsackCover
       (fun i : Fin m ↦ weights (i.castLE (Nat.le_add_right m r)))
       capacity
-      (OrderedKnapsackCover.prefix t) := by
+      (Finset.finPrefix t) := by
   induction r with
   | zero =>
       -- Restriction across an empty suffix is the original minimal cover.
@@ -4761,7 +4739,7 @@ private theorem minimalCover_castLE
       let previousWeights : Fin (m + r) → ℕ := fun i ↦ weights i.castSucc
       have hpreviousCover :
           IsMinimalKnapsackCover
-            previousWeights capacity (OrderedKnapsackCover.prefix t) :=
+            previousWeights capacity (Finset.finPrefix t) :=
         minimalCover_castSucc
           capacity (Nat.le_trans ht (Nat.le_add_right m r)) weights hC
       have hrestricted := ih previousWeights hpreviousCover
@@ -4822,21 +4800,21 @@ theorem coeff_eq_of_inExactInterval
     (ht : t ≤ n)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hordered : OrderedKnapsackCover.HasDescendingWeights weights ht)
     {α : Fin n → ℝ}
     (hαfacet :
       α ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity
-        (OrderedKnapsackCover.prefix t))
+        (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hh : h < t)
     (hinterval : InExactInterval weights capacity t ht j h) :
     α j = h :=
   by
   have hαvalid :
-      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t) :=
+      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t) :=
     (mem_facet_defining_liftings_of_minimal_cover_inequality_iff.mp hαfacet).1
   have hupper : α j ≤ h := by
     -- The exact interval already supplies the validity upper bound.
@@ -4861,21 +4839,21 @@ theorem coeff_bounds_of_inBoundaryInterval
     (ht : t ≤ n)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hordered : OrderedKnapsackCover.HasDescendingWeights weights ht)
     {α : Fin n → ℝ}
     (hαfacet :
       α ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity
-        (OrderedKnapsackCover.prefix t))
+        (Finset.finPrefix t))
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hh : h < t)
     (hinterval : InBoundaryInterval weights capacity t ht j h) :
     (h : ℝ) ≤ α j ∧ α j ≤ h + 1 :=
   by
   have hαvalid :
-      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t) :=
+      α ∈ valid_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t) :=
     (mem_facet_defining_liftings_of_minimal_cover_inequality_iff.mp hαfacet).1
   have hupper : α j ≤ h + 1 := by
     -- The shifted suffix witness gives the validity upper bound on the boundary interval.
@@ -4914,30 +4892,30 @@ private theorem univCoverFacetLifting
     (weights : Fin n → ℕ)
     (capacity : ℕ)
     (hweights_le : ∀ i, weights i ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix n)) :
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix n)) :
     (fun _ : Fin n ↦ (1 : ℝ)) ∈
       facet_defining_liftings_of_minimal_cover_inequality
-        weights capacity (OrderedKnapsackCover.prefix n) := by
+        weights capacity (Finset.finPrefix n) := by
   have hnTwo : 2 ≤ n := by
-    simpa [OrderedKnapsackCover.card_prefix (n := n) n (Nat.le_refl n)] using
+    simpa [Finset.card_finPrefix (n := n) n (Nat.le_refl n)] using
       cover_card_ge_two weights capacity hweights_le _ hC.toIsKnapsackCover
   have hnPositive : 0 < n := by omega
   rcases Nat.exists_eq_succ_of_ne_zero hnPositive.ne' with ⟨m, rfl⟩
-  let C := OrderedKnapsackCover.prefix (n := m + 1) (m + 1)
-  let coeff : Fin (m + 1) → ℝ := cover_indicator C
+  let C := Finset.finPrefix (n := m + 1) (m + 1)
+  let coeff : Fin (m + 1) → ℝ := Finset.indicatorVector C
   let P := zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ)
   let F := face_set P coeff (cover_inequality_rhs C)
   have hCUniv : C = Finset.univ := by
     apply Finset.eq_univ_of_forall
     intro i
-    exact OrderedKnapsackCover.mem_prefix_iff.mpr i.isLt
+    exact Finset.mem_finPrefix.mpr i.isLt
   have honesEq : (fun _ : Fin (m + 1) ↦ (1 : ℝ)) = coeff := by
     funext i
-    simp [coeff, C, hCUniv, cover_indicator]
+    simp [coeff, C, hCUniv, Finset.indicatorVector]
   have hvalidHull : is_valid_inequality P coeff (cover_inequality_rhs C) := by
     simpa [P, coeff, C] using
       coverInequality_validOnKnapsackPolytope
-        weights capacity (OrderedKnapsackCover.prefix (m + 1)) hC.toIsKnapsackCover
+        weights capacity (Finset.finPrefix (m + 1)) hC.toIsKnapsackCover
   have hpMem : ∀ i : Fin (m + 1), omitPoint C i ∈ F := by
     intro i
     have hi : i ∈ C := by simp [hCUniv]
@@ -4947,14 +4925,14 @@ private theorem univCoverFacetLifting
         subset_convexHull ℝ
           (zero_one_knapsack_set (fun k ↦ (weights k : ℝ)) (capacity : ℝ))
           (omitPoint_mem_zeroOneKnapsackSet weights capacity C hC hi)
-    · simpa [coeff, coverIndicator_dot_eq_sum] using omitPoint_coverSum_eq_rhs C hi
+    · simpa [coeff, Finset.indicatorVector_dotProduct] using omitPoint_coverSum_eq_rhs C hi
   let p : Fin (m + 1) → Fin (m + 1) → ℝ := fun i ↦ omitPoint C i
   have hpAffine : AffineIndependent ℝ p := by
     rw [affineIndependent_iff_linearIndependent_tail_sub p, Fintype.linearIndependent_iff]
     intro g hg i
     have hcoord := congrArg (fun x : Fin (m + 1) → ℝ ↦ x i.succ) hg
     simp only [Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, omitPoint, Finset.mem_erase,
-      ne_eq, Fin.succ_inj, OrderedKnapsackCover.mem_prefix_iff, Fin.val_succ, Order.lt_add_one_iff,
+      ne_eq, Fin.succ_inj, Finset.mem_finPrefix, Fin.val_succ, Order.lt_add_one_iff,
       Order.add_one_le_iff, Fin.is_lt, and_true, ite_not, Fin.succ_ne_zero, not_false_eq_true,
       and_self, ↓reduceIte, smul_eq_mul, Pi.zero_apply, p, C] at hcoord
     rw [Fintype.sum_eq_single i] at hcoord
@@ -4982,7 +4960,7 @@ private theorem univCoverFacetLifting
       simpa [u] using finrank_span_eq_card (R := ℝ) (b := u) huIndependent
     simpa [hspanRank] using Submodule.finrank_mono hspanLe
   have hdimUpper : Module.finrank ℝ (affineSpan ℝ F).direction ≤ m := by
-    have hcoeffZero : coeff 0 = 1 := by simp [coeff, C, cover_indicator]
+    have hcoeffZero : coeff 0 = 1 := by simp [coeff, C, Finset.indicatorVector]
     have hcodim := faceSet_finrank_add_one_le 0 hcoeffZero hFNonempty
     have hcodim' : Module.finrank ℝ (affineSpan ℝ F).direction + 1 ≤ m + 1 := by
       simpa [F] using hcodim
@@ -5018,7 +4996,7 @@ private theorem univCoverFacetLifting
         is_valid_inequality
           (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
           (fun _ : Fin (m + 1) ↦ (1 : ℝ))
-          (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := m + 1) (m + 1))) := by
+          (cover_inequality_rhs (Finset.finPrefix (n := m + 1) (m + 1))) := by
       simpa [P, C] using hvalidOnes
     exact ⟨hcoverOnes, hvalidOriginal⟩
   · rw [mem_facet_defining_liftings_of_cover_inequality_iff, lifted_cover_face]
@@ -5036,7 +5014,7 @@ private theorem boundaryFirstStageCoefficientIsGreatest
     (weights : Fin (t + 1) → ℕ)
     (capacity : ℕ)
     (hweights_le : ∀ i, weights i ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hdescending :
       OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_succ t))
     {h : ℕ}
@@ -5048,29 +5026,29 @@ private theorem boundaryFirstStageCoefficientIsGreatest
       (valid_last_coordinate_lifting_coefficients
         (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
         (fun _ : Fin t ↦ (1 : ℝ))
-        (cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t + 1) t)))
+        (cover_inequality_rhs (Finset.finPrefix (n := t + 1) t)))
       (h + 1 : ℝ) := by
   classical
-  let C := OrderedKnapsackCover.prefix (n := t + 1) t
+  let C := Finset.finPrefix (n := t + 1) t
   let S := zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ)
   let α : Fin t → ℝ := fun _ ↦ 1
   let β := cover_inequality_rhs C
   have hjLast : Fin.last t ∉ C := by
-    simp [C, OrderedKnapsackCover.mem_prefix_iff]
+    simp [C, Finset.mem_finPrefix]
   have hCprev :
       IsMinimalKnapsackCover
-        (fun i : Fin t ↦ weights i.castSucc) capacity (OrderedKnapsackCover.prefix t) :=
+        (fun i : Fin t ↦ weights i.castSucc) capacity (Finset.finPrefix t) :=
     minimalCover_castSucc capacity (Nat.le_refl t) weights hC
-  have hprevUniv : OrderedKnapsackCover.prefix (n := t) t = Finset.univ := by
+  have hprevUniv : Finset.finPrefix (n := t) t = Finset.univ := by
     ext i
-    simp [OrderedKnapsackCover.mem_prefix_iff]
-  have hαeq : α = cover_indicator (OrderedKnapsackCover.prefix (n := t) t) := by
+    simp [Finset.mem_finPrefix]
+  have hαeq : α = Finset.indicatorVector (Finset.finPrefix (n := t) t) := by
     funext i
-    simp [α, hprevUniv, cover_indicator]
-  have hbetaEq : cover_inequality_rhs (OrderedKnapsackCover.prefix (n := t) t) = β := by
+    simp [α, hprevUniv, Finset.indicatorVector]
+  have hbetaEq : cover_inequality_rhs (Finset.finPrefix (n := t) t) = β := by
     simp [β, C, cover_inequality_rhs_eq,
-      OrderedKnapsackCover.card_prefix (n := t) t (Nat.le_refl t),
-      OrderedKnapsackCover.card_prefix (n := t + 1) t (Nat.le_succ t)]
+      Finset.card_finPrefix (n := t) t (Nat.le_refl t),
+      Finset.card_finPrefix (n := t + 1) t (Nat.le_succ t)]
   have hvalidPrevPoly :
       is_valid_inequality
         (zero_one_knapsack_polytope
@@ -5079,7 +5057,7 @@ private theorem boundaryFirstStageCoefficientIsGreatest
       coverInequality_validOnKnapsackPolytope
         (fun i : Fin t ↦ weights i.castSucc)
         capacity
-        (OrderedKnapsackCover.prefix t)
+        (Finset.finPrefix t)
         hCprev.toIsKnapsackCover
     simpa [hαeq, hbetaEq] using hbase
   have hvalidPrevSet :
@@ -5117,7 +5095,7 @@ private theorem boundaryFirstStageCoefficientIsGreatest
       have hZcard : h + 2 ≤ Z.card := by
         by_contra hnot
         have hZcardLe : Z.card ≤ h + 1 := by omega
-        have hZsubsetPrefix : Z ⊆ OrderedKnapsackCover.prefix (n := t + 1) t := by
+        have hZsubsetPrefix : Z ⊆ Finset.finPrefix (n := t + 1) t := by
           simpa [C] using hZsubset
         have hZweight : Z.sum weights ≤ OrderedKnapsackCover.prefixSum weights t (Nat.le_succ t) (h + 1) :=
           le_trans
@@ -5194,11 +5172,11 @@ private theorem boundaryFirstStageCoefficientIsGreatest
           rw [cover_eq_castSuccImage (Nat.le_refl t), Finset.sum_map, hprevUniv]
           rfl
         rw [← hreindex, hcoverSumX]
-        simp [C, OrderedKnapsackCover.card_prefix (n := t + 1) t (Nat.le_succ t)]
+        simp [C, Finset.card_finPrefix (n := t + 1) t (Nat.le_succ t)]
       have hZcardLe : Z.card ≤ t := by
         calc
           Z.card ≤ C.card := Finset.card_le_card hZsubset
-          _ = t := by simp [C, OrderedKnapsackCover.card_prefix (n := t + 1) t (Nat.le_succ t)]
+          _ = t := by simp [C, Finset.card_finPrefix (n := t + 1) t (Nat.le_succ t)]
       have hnat : t - Z.card + (h + 1) ≤ t - 1 := by omega
       have hreal :
           ((t - Z.card : ℕ) : ℝ) + ((h + 1 : ℕ) : ℝ) ≤ ((t - 1 : ℕ) : ℝ) := by
@@ -5207,7 +5185,7 @@ private theorem boundaryFirstStageCoefficientIsGreatest
       have hbetaValue : β = (t : ℝ) - 1 := by
         dsimp [β, C]
         rw [cover_inequality_rhs_eq,
-          OrderedKnapsackCover.card_prefix (n := t + 1) t (Nat.le_succ t)]
+          Finset.card_finPrefix (n := t + 1) t (Nat.le_succ t)]
       have hpartialValue :
           partial_lifting_value α x = ((t - Z.card : ℕ) : ℝ) := by
         simpa [partial_lifting_value, α] using hprefixSum
@@ -5246,7 +5224,7 @@ private theorem boundaryFirstStageFacetLifting
     (weights : Fin (t + 1) → ℕ)
     (capacity : ℕ)
     (hweights_le : ∀ i, weights i ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hdescending : OrderedKnapsackCover.HasDescendingWeights weights (Nat.le_succ t))
     {h : ℕ}
     (hh : h < t)
@@ -5255,10 +5233,10 @@ private theorem boundaryFirstStageFacetLifting
         weights capacity t (Nat.le_succ t) (Fin.last t) h) :
     Fin.snoc (fun _ : Fin t ↦ (1 : ℝ)) (h + 1 : ℝ) ∈
       facet_defining_liftings_of_minimal_cover_inequality
-        weights capacity (OrderedKnapsackCover.prefix t) := by
+        weights capacity (Finset.finPrefix t) := by
   have hCprev :
       IsMinimalKnapsackCover
-        (fun i : Fin t ↦ weights i.castSucc) capacity (OrderedKnapsackCover.prefix t) :=
+        (fun i : Fin t ↦ weights i.castSucc) capacity (Finset.finPrefix t) :=
     minimalCover_castSucc capacity (Nat.le_refl t) weights hC
   have hweightsPrev : ∀ i : Fin t, weights i.castSucc ≤ capacity := by
     intro i
@@ -5266,11 +5244,11 @@ private theorem boundaryFirstStageFacetLifting
   have hbaseFacet :
       (fun _ : Fin t ↦ (1 : ℝ)) ∈
         facet_defining_liftings_of_minimal_cover_inequality
-          (fun i : Fin t ↦ weights i.castSucc) capacity (OrderedKnapsackCover.prefix t) :=
+          (fun i : Fin t ↦ weights i.castSucc) capacity (Finset.finPrefix t) :=
     univCoverFacetLifting
       (fun i : Fin t ↦ weights i.castSucc) capacity hweightsPrev hCprev
   have htwo : 2 ≤ t := by
-    simpa [OrderedKnapsackCover.card_prefix (n := t + 1) t (Nat.le_succ t)] using
+    simpa [Finset.card_finPrefix (n := t + 1) t (Nat.le_succ t)] using
       cover_card_ge_two weights capacity hweights_le _ hC.toIsKnapsackCover
   obtain ⟨γ, hγfacet, hγgreatest⟩ :=
     existsSuccessorFacetLifting
@@ -5595,15 +5573,15 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
     (ht : t ≤ n)
     (hweights_pos : ∀ j, 0 < weights j)
     (hweights_le : ∀ j, weights j ≤ capacity)
-    (hC : IsMinimalKnapsackCover weights capacity (OrderedKnapsackCover.prefix t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (hordered : OrderedKnapsackCover.HasDescendingWeights weights ht)
     {j : Fin n}
-    (hj : j ∉ OrderedKnapsackCover.prefix t)
+    (hj : j ∉ Finset.finPrefix t)
     {h : ℕ}
     (hh : h < t)
     (hinterval : InBoundaryInterval weights capacity t ht j h) :
     ∃ α' : Fin n → ℝ,
-      α' ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t) ∧
+      α' ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t) ∧
         α' j = h + 1 :=
   by
   -- Move the boundary item to the first coordinate after the cover.
@@ -5611,7 +5589,7 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
   have hjge : t ≤ j := by
     apply Nat.le_of_not_gt
     intro hjlt
-    exact hj (OrderedKnapsackCover.mem_prefix_iff.mpr hjlt)
+    exact hj (Finset.mem_finPrefix.mpr hjlt)
   have htlt : t < n := lt_of_le_of_lt hjge j.isLt
   have hstageFull : t + 1 ≤ n := Nat.succ_le_of_lt htlt
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hstageFull
@@ -5628,41 +5606,41 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
     have hij : i ≠ j := by
       intro hij
       subst i
-      exact hj (OrderedKnapsackCover.mem_prefix_iff.mpr hi)
+      exact hj (Finset.mem_finPrefix.mpr hi)
     simp [e, Equiv.swap_apply_of_ne_of_ne hik hij]
   have hePreservesCover :
       ∀ i : Fin (t + 1 + r),
-        e i ∈ OrderedKnapsackCover.prefix t ↔ i ∈ OrderedKnapsackCover.prefix t := by
+        e i ∈ Finset.finPrefix t ↔ i ∈ Finset.finPrefix t := by
     intro i
     by_cases hik : i = k
     · subst i
-      simp [e, k, OrderedKnapsackCover.mem_prefix_iff, hj]
+      simp [e, k, Finset.mem_finPrefix, hj]
     · by_cases hij : i = j
       · subst i
-        simp [e, k, OrderedKnapsackCover.mem_prefix_iff, hj]
+        simp [e, k, Finset.mem_finPrefix, hj]
       · have hei : e i = i := by
           simp [e, Equiv.swap_apply_of_ne_of_ne hik hij]
         rw [hei]
   have hreindexedCover :
       IsMinimalKnapsackCover
-        reindexedWeights capacity (OrderedKnapsackCover.prefix t) := by
+        reindexedWeights capacity (Finset.finPrefix t) := by
     have hsumEq
         (D : Finset (Fin (t + 1 + r)))
-        (hD : D ⊆ OrderedKnapsackCover.prefix t) :
+        (hD : D ⊆ Finset.finPrefix t) :
         D.sum reindexedWeights = D.sum weights := by
       apply Finset.sum_congr rfl
       intro i hi
       have hiCover := hD hi
-      have hiLt : i < t := OrderedKnapsackCover.mem_prefix_iff.mp hiCover
+      have hiLt : i < t := Finset.mem_finPrefix.mp hiCover
       dsimp [reindexedWeights]
       rw [heFixBelow i hiLt]
     rw [isMinimalKnapsackCover_iff] at hC ⊢
     constructor
     · rw [isKnapsackCover_iff] at hC ⊢
-      rw [hsumEq (OrderedKnapsackCover.prefix t) (fun _ hi ↦ hi)]
+      rw [hsumEq (Finset.finPrefix t) (fun _ hi ↦ hi)]
       exact hC.1
     · intro i hi
-      rw [hsumEq ((OrderedKnapsackCover.prefix t).erase i) (Finset.erase_subset i _)]
+      rw [hsumEq ((Finset.finPrefix t).erase i) (Finset.erase_subset i _)]
       exact hC.2 i hi
   have hfull : t + 1 ≤ t + 1 + r := Nat.le_add_right (t + 1) r
   let firstWeights : Fin (t + 1) → ℕ :=
@@ -5672,7 +5650,7 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
     exact hweights_le (e (i.castLE hfull))
   have hfirstCover :
       IsMinimalKnapsackCover
-        firstWeights capacity (OrderedKnapsackCover.prefix t) := by
+        firstWeights capacity (Finset.finPrefix t) := by
     simpa [firstWeights] using
       minimalCover_castLE
         (t + 1) r t (Nat.le_succ t) reindexedWeights capacity hreindexedCover
@@ -5727,11 +5705,11 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
   have hfirstFacet :
       Fin.snoc (fun _ : Fin t ↦ (1 : ℝ)) (h + 1 : ℝ) ∈
         facet_defining_liftings_of_minimal_cover_inequality
-          firstWeights capacity (OrderedKnapsackCover.prefix t) :=
+          firstWeights capacity (Finset.finPrefix t) :=
     boundaryFirstStageFacetLifting
       firstWeights capacity hfirstWeights_le hfirstCover hfirstDescending hh hfirstInterval
   have htwo : 2 ≤ t := by
-    simpa [OrderedKnapsackCover.card_prefix (n := t + 1 + r) t
+    simpa [Finset.card_finPrefix (n := t + 1 + r) t
       (Nat.le_trans (Nat.le_succ t) hfull)] using
       cover_card_ge_two weights capacity hweights_le _ hC.1
   obtain ⟨αReindexed, hαReindexed, hpreserved⟩ :=
@@ -5741,10 +5719,10 @@ theorem exists_facetLifting_coeff_eq_succ_of_inBoundaryInterval
       (Fin.snoc (fun _ : Fin t ↦ (1 : ℝ)) (h + 1 : ℝ)) hfirstFacet
   let α' : Fin (t + 1 + r) → ℝ := fun i ↦ αReindexed (e.symm i)
   have hα' :
-      α' ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity (OrderedKnapsackCover.prefix t) := by
+      α' ∈ facet_defining_liftings_of_minimal_cover_inequality weights capacity (Finset.finPrefix t) := by
     apply
       (facetDefiningLifting_reindex_iff
-        e weights capacity (OrderedKnapsackCover.prefix t) hePreservesCover α').mpr
+        e weights capacity (Finset.finPrefix t) hePreservesCover α').mpr
     simpa [α'] using hαReindexed
   have hpreservedLast := hpreserved (Fin.last t)
   have hαReindexedK : αReindexed k = h + 1 := by

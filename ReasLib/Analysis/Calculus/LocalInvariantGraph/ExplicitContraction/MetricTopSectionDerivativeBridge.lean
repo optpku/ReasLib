@@ -32,18 +32,6 @@ namespace LocalInvariantGraph
 
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-! ## Continuity of the multilinear top section.
-
-The section value `topSectionValue m v = (smulRight 1 (piFieldEquiv v)).uncurryLeft` is built from
-`v` by continuous (in fact linear) constructions, so `u ↦ topSectionValue m (v u)` is continuous as
-soon as `v` is. -/
-
-/-- Continuity of `u ↦ topSectionValue m (v u)` follows from continuity of `v` through the
-continuous linear constructions `piFieldEquiv`, `smulRight`, and `uncurryLeft`. -/
-theorem continuous_topJetSectionValue (m : ℕ) (v : ℝ → X) (hv : Continuous v) :
-    Continuous (fun u ↦ topSectionValue m (v u)) :=
-  continuous_topSectionValue m v hv
-
 /-! ## Derivative sections and finite-order regularity. -/
 
 /-- For every order `m` below `d.nu`, the graph has a continuous derivative-value section
@@ -65,7 +53,7 @@ theorem topSectionWitness_of_core
       Continuous a ∧
         ∀ u, HasFDerivAt (fun y ↦ (ftaylorSeries ℝ ζ y) (r - 1))
           ((a u).curryLeft) u := by
-  refine ⟨fun u ↦ topSectionValue (r - 1) (v u), continuous_topJetSectionValue (r - 1) v hv, ?_⟩
+  refine ⟨fun u ↦ topSectionValue (r - 1) (v u), continuous_topSectionValue (r - 1) v hv, ?_⟩
   intro u
   exact hasFDerivAt_iteratedFDeriv_of_hasDerivAt (r - 1) ζ v u (hderiv u)
 

@@ -144,18 +144,18 @@ lemma proximal_gradient_forward_objective_eq_scaled_curvature_model
       let innerTerm : EReal := ((inner ℝ (∇ (fun y ↦ (f y).toReal) xk) (x - xk) : ℝ) : EReal)
       let quadTerm : EReal := (((((Lk : ℝ) / 2) * ‖x - xk‖ ^ (2 : ℕ)) : ℝ) : EReal)
       simp [α, gradk, c, proximal_gradient_curvature_model_apply, hxk_value, EReal.coe_add,
-        EReal.coe_mul, sub_eq_add_neg, scale, innerTerm, quadTerm]
+        EReal.coe_mul, sub_eq_add_neg]
       have hdistrib :
           scale * (f xk + innerTerm + g x + quadTerm) =
             scale * g x + scale * (f xk + innerTerm + quadTerm) := by
         calc
           scale * (f xk + innerTerm + g x + quadTerm) =
               scale * ((f xk + innerTerm + quadTerm) + g x) := by
-            simp [add_assoc, add_left_comm, add_comm]
+            simp [add_left_comm, add_comm]
           _ = scale * (f xk + innerTerm + quadTerm) + scale * g x := by
             exact EReal.left_distrib_of_nonneg_of_ne_top hscale_nonneg hscale_ne_top _ _
           _ = scale * g x + scale * (f xk + innerTerm + quadTerm) := by
-            simp [add_assoc, add_left_comm, add_comm]
+            simp [add_left_comm, add_comm]
       have hdistrib_explicit :
           ((((1 / (Lk : ℝ)) : ℝ) : EReal) *
               (f xk +

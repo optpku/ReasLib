@@ -84,7 +84,7 @@ def chartToS {S : Scheme.{u}} {A : BaseAtlas S} {i : S.carrier}
 
 theorem chartToS_etale {S : Scheme.{u}} {A : BaseAtlas S} {i : S.carrier}
     (c : ChartCode A i) : Etale (chartToS c) := by
-  letI : Etale (chartToAffine c.1) := c.2
+  let : Etale (chartToAffine c.1) := c.2
   change Etale (chartToAffine c.1 ≫ (A.affine i).isoSpec.inv ≫
     (A.affineOpen i).ι)
   infer_instance
@@ -727,8 +727,7 @@ theorem t_rT_factor {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{
       _ = projectionToImage C A hA ≫ j A := by
         rw [← Category.assoc, hprime_fst c]
       _ = C.h ≫ pullback.fst g f := by
-        simpa [j, commaInputProjection] using
-          (projectionToImage_comp_inclusion C A hA)
+        simp [j, commaInputProjection]
   · calc
       (t c ≫ rT c) ≫ pullback.snd g f =
           hprime c ≫ (ψT c).inv ≫
@@ -738,7 +737,7 @@ theorem t_rT_factor {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{
           ((ψT c).hom ≫ pullback.snd (gprime A) f) := by
         rw [ψT_hom_snd c]
       _ = hprime c ≫ pullback.snd (gprime A) f := by
-        simp [Category.assoc]
+        simp
       _ = C.h ≫ pullback.snd g f := (hprime_snd c).trans C.overT.symm
 
 theorem t_overT {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{u}}
@@ -755,7 +754,7 @@ theorem t_overT {S T : Scheme.{u}} {f : T ⟶ S} {V : T.Etale} {U : Scheme.{u}}
         ((ψT c).hom ≫ pullback.snd (gprime A) f) := by
       rw [ψT_hom_snd c]
     _ = hprime c ≫ pullback.snd (gprime A) f := by
-      simp [Category.assoc]
+      simp
     _ = V.hom := hprime_snd c
 
 /- These are the two actual factor-layer laws: factorization through `rT` and

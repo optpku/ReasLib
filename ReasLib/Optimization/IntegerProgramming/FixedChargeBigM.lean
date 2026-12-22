@@ -133,7 +133,7 @@ theorem exists_activation_eq_modeledCost (P : FixedChargeBigM) {y : ℝ}
   · refine ⟨0, ?_⟩
     refine ⟨?_, ?_⟩
     · rw [P.feasible_iff]
-      exact ⟨by simpa [hy_zero], by simpa [hy_zero], Or.inl rfl⟩
+      exact ⟨by simp [hy_zero], by simp [hy_zero], Or.inl rfl⟩
     · rw [hy_zero, P.objectiveValue_def, P.modeledCost_zero]
       simp
   · have hy_pos : 0 < y := by

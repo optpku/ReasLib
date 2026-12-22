@@ -13,8 +13,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem IsCylindricalDiagram.exists_crossing_corner_exterior_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) (a b : Bool) :
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1)) (a b : Bool) :
     let L := section34CornerBase a b
     let B := f '' (L ×ˢ Icc (0 : ℝ) 1)
     let Q := section34CornerExteriorPush a b '' (L ×ˢ Icc (0 : ℝ) 1)
@@ -37,8 +37,8 @@ theorem IsCylindricalDiagram.exists_crossing_corner_exterior_collar
 theorem IsCylindricalDiagram.exists_crossing_corner_collar_outside_filling
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C X Y R : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) (a b : Bool)
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1)) (a b : Bool)
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y)
     (hpages : ∀ i : Fin 4, f '' section34MarkedRibbon i = C ∩

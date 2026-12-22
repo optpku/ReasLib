@@ -13,9 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -57,7 +55,7 @@ lemma localized_lowerOrderTerm_eq_sum
       chartPushedRaw I α (tensorChartComponentRaw g r s S α p.1 p.2) y) :
     chartPushedRaw I α χ y * covDerivLowerOrderTerm g r s S α m Idx Jdx y =
       ∑ p, covDerivLowerOrderCoeff g r s α m Idx p.1 Jdx p.2 y * F p y := by
-  rw [covDerivComponent_lowerOrder_eq_linearCombination g r s S α m Idx Jdx y, Finset.mul_sum]
+  rw [covDerivLowerOrderTerm_def g r s S α m Idx Jdx y, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [hF p, chartPushedRaw_apply_of_mem (I := I) α
     (tensorChartComponentRaw g r s S α p.1 p.2) hy, mul_left_comm]

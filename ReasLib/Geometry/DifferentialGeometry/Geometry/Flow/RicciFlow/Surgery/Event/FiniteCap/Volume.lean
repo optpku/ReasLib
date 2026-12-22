@@ -63,17 +63,17 @@ theorem exists_uniform_metricCutCapEvent_volume_bound :
         (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
       ∃ hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
       ∃ d : ∀ b : Bidx, normalizedDatum L.metric
-        ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
+        ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
       ∃ hmap : ∀ b : Bidx, (d b).map =
-        (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (d b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (d b) A hA D m ε,
-        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
           metricScalarAt L.metric (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
         (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
         (∀ b : Bidx, c * precision b.val.1 ≤ δcap) ∧
         (∀ b : Bidx, metricScalarAt L.metric (x₀ b.val.1) / 2 ≤
-          metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) ∧
+          metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) ∧
       ∃ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)
         (oDisc : SmoothOrientation ThreeModel Disc)
         (F : (ι × Bool) → ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
@@ -128,7 +128,7 @@ theorem exists_uniform_metricCutCapEvent_volume_bound :
     retainedCoreChartedSpace ThreeModel finrank_threeSpace_eq_three hδ f hf hdisj R
   obtain ⟨hrec, d, w, hmap, hside, hratio, hlow, hupp, hw, hcapvol⟩ := hprep L.metric
     (fun b : Bidx => x₀ b.val.1) (fun b : Bidx => precision b.val.1) (fun b : Bidx => d₀ b.val.1)
-    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => cuttingSign b.val.2) (fun b => cuttingSign_sq b.val.2)
+    (fun b => (hle b.val.1).trans (min_le_left _ _)) (fun b => Bool.realSign b.val.2) (fun b => Bool.realSign_sq b.val.2)
   let gRet : SmoothRiemannianMetric ThreeModel Ret := finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
     G.terminalRegularOpen L.metric R hRet c hc x₀ (fun _ => m + 6) d₀ hOriginal hrec d hmap hside w
   have hTensor := finiteFullPreparedMetric_retainedCore_inner ThreeModel hδ f hf hdisj hs

@@ -205,17 +205,6 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_o
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (unitModel (I := I) (M := M) g₀ (t + 2) (iteratedCovGrad (I := I) g₀ 0 t 2 W) x) v).symm
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma toModel_contract_covariant_eval (s : ℕ) (b : M) (v : TangentSpace I b)
-    (A : TensorRSSpace 0 (s + 1) I b) (D : Tensor0SSpace 0 I b) (m : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          Tensor0SBundle.contractCovariant 0 s b v A) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from A) D)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b v) m) := rfl
-
 private lemma vecTail_cons_eq {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
     Matrix.vecTail (Fin.cons a w) = w := by
   funext j
@@ -277,7 +266,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
         (smoothOrthoFrame (I := I) g₀ x i z)) x :=
     (smoothOrthoFrame_smooth (I := I) g₀ x i).contMDiffAt.mdifferentiableAt (by simp)
   rw [codiffPsi_apply (I := I) (M := M) g₀ s V x hSmooth_at hSmooth_at]
-  rw [toModel_contract_covariant_eval (I := I) (M := M) s x
+  rw [Internal.contract_toModel_apply (I := I) (M := M) s x
     (smoothOrthoFrame (I := I) g₀ x i x)
     ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
         (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x
@@ -327,7 +316,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
     Fin.cons_zero] using hcov.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
+protected theorem Internal.l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ T : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s (S₁.toFun - S₂.toFun) T.toFun =
       tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
@@ -355,7 +344,7 @@ private theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem l2Inner_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
+protected theorem Internal.l2Inner_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S T₁ T₂ : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r s S.toFun (T₁.toFun - T₂.toFun) =
       tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
@@ -428,10 +417,10 @@ theorem pointwiseTensorCurv_l2Inner_eq_covDivergence_commutator
           (rawTensorConnLapSmooth (I := I) g 0 (s + 1) Z)).toFun :=
     SmoothCcTensor.toFun_sub _ _
   rw [hptc, hK]
-  rw [l2Inner_sub_left_cc (I := I) (M := M) g 0 (s + 1)
+  rw [Internal.l2Inner_sub_left_cc (I := I) (M := M) g 0 (s + 1)
     (rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s X))
     (covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s X)) Z]
-  rw [l2Inner_sub_right_cc (I := I) (M := M) g 0 s X
+  rw [Internal.l2Inner_sub_right_cc (I := I) (M := M) g 0 s X
     (rawTensorConnLapSmooth (I := I) g 0 s (covDivergence (I := I) (M := M) g s Z))
     (covDivergence (I := I) (M := M) g s (rawTensorConnLapSmooth (I := I) g 0 (s + 1) Z))]
   have h1 : tensorL2Inner (I := I) (M := M) g 0 (s + 1)

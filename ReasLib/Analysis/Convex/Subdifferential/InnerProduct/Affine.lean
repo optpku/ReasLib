@@ -1,7 +1,9 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang
+Authors: Shu Miao, Zhiyan Wang, Suwan Wu, Changyu Zou, Xinyi Guo, Yunxi Duan, Wanli Ma, Zichen Wang,
+  ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -30,6 +32,20 @@ open InnerProductSpace (toDualMap)
 
 variable {m n : ℕ}
 
+/-- Pulling back a Riesz functional along a Euclidean matrix map yields the Riesz functional
+of the transpose image. -/
+lemma dualMap_riesz_eq_riesz_transpose
+    (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m)) :
+    (A.toEuclideanLin.dualMap (toDualMap ℝ (EuclideanSpace ℝ (Fin m)) y) :
+      Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) =
+      toDualMap ℝ (EuclideanSpace ℝ (Fin n)) (A.transpose.toEuclideanLin y) := by
+  -- Compare the two dual functionals pointwise and rewrite the pairing through the adjoint.
+  ext x
+  have hAdj : A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint := by
+    simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
+  simpa [LinearMap.dualMap_apply, InnerProductSpace.toDualMap_apply_apply, hAdj] using
+    (A.toEuclideanLin.adjoint_inner_left x y).symm
+
 /-- For a globally convex real-valued function `g` on Euclidean space, the subdifferential
 of `y ↦ g (A y + b)` at `x` is the image under `Aᵀ` of the subdifferential of `g`
 at the affine residual `A x + b`. -/
@@ -51,15 +67,6 @@ theorem Euclidean.subdifferentialAt_affine_eq_transpose_image
         (hconvex := Function.toEReal_isConvexFunction hg_convexOn)
         (hφx := by
           simp [finite_domain, effective_domain, Function.toEReal]))
-  have hRiesz (y : EuclideanSpace ℝ (Fin m)) :
-      (A.toEuclideanLin.dualMap (toDualMap ℝ (EuclideanSpace ℝ (Fin m)) y) :
-        Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) =
-        toDualMap ℝ (EuclideanSpace ℝ (Fin n)) (A.transpose.toEuclideanLin y) := by
-    ext x
-    have hAdj : A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint := by
-      simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
-    simpa [LinearMap.dualMap_apply, InnerProductSpace.toDualMap_apply_apply, hAdj] using
-      (A.toEuclideanLin.adjoint_inner_left x y).symm
   ext z
   constructor
   · intro hz
@@ -90,7 +97,7 @@ theorem Euclidean.subdifferentialAt_affine_eq_transpose_image
           Module.Dual ℝ (EuclideanSpace ℝ (Fin n)))
           = A.toEuclideanLin.dualMap (toDualMap ℝ (EuclideanSpace ℝ (Fin m)) w) := by
               symm
-              simpa using hRiesz w
+              exact dualMap_riesz_eq_riesz_transpose A w
       _ = A.toEuclideanLin.dualMap g' := by rw [hw_dual]
       _ = (toDualMap ℝ (EuclideanSpace ℝ (Fin n)) z : Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) := hz'
   · rintro ⟨w, hw, rfl⟩
@@ -100,4 +107,4 @@ theorem Euclidean.subdifferentialAt_affine_eq_transpose_image
     rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
       mem_strongDualSubdifferential] at hw
     refine ⟨(toDualMap ℝ (EuclideanSpace ℝ (Fin m)) w : Module.Dual ℝ (EuclideanSpace ℝ (Fin m))), hw, ?_⟩
-    simpa using hRiesz w
+    exact dualMap_riesz_eq_riesz_transpose A w

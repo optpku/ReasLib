@@ -71,7 +71,11 @@ lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃
     fun _ ⟨f, k⟩ ↦ have n T := k ▸ map_eq T f ▸ Ideal.map_eq_bot_iff_le_ker _
     by cases not_or_of_imp fun a b ↦ M.ne_top (eq_top_mono ((n _).1 (congr(I.I (.mk $(z _ ((n _).2
       b)))) ▸ (n (L _)).2 a))
-      y.2) <;> peel exists_notMem_eq_top _ ‹_› <;> use Subtype.prop _, by tauto
+      y.2)
+       · refine ((L x).exists_notMem_eq_top ‹_›).imp fun _ ↦
+           .imp_right fun H d f u ↦ ⟨Subtype.prop _, Or.inl (H d f u)⟩
+       · refine (J.exists_notMem_eq_top ‹_›).imp fun _ ↦
+           .imp_right fun H d f u ↦ ⟨Subtype.prop _, Or.inr (H d f u)⟩
   refine ((relFreeAb.isCohomEquiv_of_le inf_le_left (K.zariski_descent E)).bijective_totalH.2
     ((K.mulClass ξ.toTotalH (pullbackAlong (relFreeAb.map (𝟙 _) inf_le_left) δ)).pullbackAlong
     (relFreeAb.map {app _ := ↾Function.diag} (by rintro _ _ ⟨_, ⟨⟩⟩ <;> tauto) ≫ relFreeAb.prod

@@ -52,7 +52,6 @@ namespace AlgebraicGeometry.RingedSpace.ModuleDerived.Cohomology
 
 variable {X : RingedSpace.{u}}
 
-set_option backward.privateInPublic true in
 /-- Sheafifying the underlying presheaf of a module recovers its underlying sheaf. -/
 private def underlyingSheafificationIso (X : RingedSpace.{u}) :
     moduleUnderlyingPresheaf X ⋙

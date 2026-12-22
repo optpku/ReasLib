@@ -129,7 +129,7 @@ theorem homCocone_naturality {s t : (MorphismProperty.Over W ⊤ X)ᵒᵖ} (a : 
   apply Quot.sound
   refine ⟨t.unop.left, 𝟙 _, a.unop.left, ?_, ?_, ?_⟩
   · change (𝟙 _) ≫ t.unop.hom = a.unop.left ≫ s.unop.hom
-    simpa using (Over.w a.unop).symm
+    simp
   · change (𝟙 _) ≫ (a.unop.left ≫ f.down) = a.unop.left ≫ f.down
     simp
   · change W ((𝟙 _) ≫ t.unop.hom)

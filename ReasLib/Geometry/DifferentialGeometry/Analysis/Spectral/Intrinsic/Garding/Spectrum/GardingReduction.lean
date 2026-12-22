@@ -46,8 +46,8 @@ variable (g : SmoothRiemannianMetric I M)
 
 open scoped Classical in
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
         (rawTensorConnLapIter (I := I) g 0 2 j
@@ -79,8 +79,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq_le_spectral
   exact mul_le_mul_of_nonneg_right h_lam_le (sq_nonneg (c i))
 
 theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     {j k : ℕ} (hjk : j ≤ k) :
     ‖SmoothCcTensor.toL2
         (rawTensorConnLapIter (I := I) g 0 2 j
@@ -92,8 +92,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2Norm_le_spectral
 
 open scoped Classical in
 theorem eigenSpan_pouHs_le_spectral_of_elliptic
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ)
     {C : ℝ} (hC : 0 ≤ C)
     (h_elliptic :
       (tensorPouSobolevHsNorm (I := I) (M := M) g k
@@ -144,8 +144,8 @@ theorem eigenSpan_pouHs_le_spectral_of_elliptic
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem finiteEigenComboHs_norm_eq_sqrt_spectral
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (k : ℕ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F c ((2 * k : ℕ) : ℝ)‖ =
       Real.sqrt
         (∑ i ∈ F,

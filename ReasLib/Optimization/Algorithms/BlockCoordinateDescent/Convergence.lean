@@ -16,7 +16,17 @@ public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct
 public import ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.ClosedGraph
 public import ReasLib.Analysis.KurdykaLojasiewicz.Convergence
 public import ReasLib.Analysis.KurdykaLojasiewicz.Uniform
-public import ReasLib.Analysis.MetricSpace.ConnectedClusterSet
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.UrysohnsLemma
+public import ReasLib.Analysis.MetricSpace.Sequence
 public import ReasLib.Lean.PrivateAccess
 public import ReasLib.Optimization.Algorithms.BlockCoordinateDescent.Scheme
 

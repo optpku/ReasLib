@@ -66,7 +66,6 @@ omit [NeZero d] in
     (hw.rescaleToUnitBall hR).weakGrad = fun z => R • hw.weakGrad (x₀ + R • z) := rfl
 
 omit [NeZero d] in
-@[deprecated_arg hp' _hp' (since := "2026-12-15")]
 theorem eLpNorm_rescale_to_unitBall
     {p : ℝ≥0∞} {x₀ : E} {R : ℝ} {f : E → ℝ}
     (hR : 0 < R) (_hp : p ≠ 0) (_hp' : p ≠ ⊤) :

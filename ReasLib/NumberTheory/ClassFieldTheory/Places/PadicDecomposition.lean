@@ -114,7 +114,7 @@ through j, is the absolute Galois group of the fixed field of j(Γ), in the sens
 lemma isLocalGalois_localFieldOf {j : Γ →* Gp p} (hj :
   IsOpenEmbedding j) : let := compHom (PadicAlgCl p) j
   IsLocalGalois Γ (fixedFieldOf j.range) (intQpBar p) := by intro; exact
-  { IsClosedEmbedding.compactSpace ⟨hj.1, j.range.isClosed_of_isOpen hj.2⟩, hj.topologicalGroup,
+  { IsClosedEmbedding.compactSpace ⟨hj.1, j.range.isClosed_of_isOpen hj.2⟩, hj.isTopologicalGroup,
   hj.toHomeomorph.symm.totallyDisconnectedSpace, IsGaloisGroup.of_mulEquiv (j.ofInjective
   hj.1.2) (by tauto), (isLocalGalois_padic.of_finite (id ⟨j.range, hj.2⟩)).1 with
                                 mem_decompGroup g := isLocalGalois_padic.4 _, isOpen_stabilizer x :=

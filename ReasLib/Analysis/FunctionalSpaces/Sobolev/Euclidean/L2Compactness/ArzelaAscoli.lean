@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Compactness
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
@@ -46,14 +47,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance instMeasurableSpaceE_L2CompactnessArzelaAscoli : MeasurableSpace E := borel E
-local instance instBorelSpaceE_L2CompactnessArzelaAscoli : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_L2CompactnessArzelaAscoli : OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_L2CompactnessArzelaAscoli : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_L2CompactnessArzelaAscoli : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {K : Set E} {ψ : E → ℝ}
 
@@ -134,15 +129,15 @@ theorem smoothBCF_image_closedBall_isCompact (hK : IsCompact K) (hKm : Measurabl
     simp [hball]
   · have hRpos : 0 < R := lt_of_le_of_ne hR (Ne.symm hR0)
     -- Compactness of the codomain.
-    letI : CompactSpace ↥(Kψ (K := K) (ψ := ψ)) :=
+    let : CompactSpace ↥(Kψ (K := K) (ψ := ψ)) :=
       isCompact_iff_compactSpace.1 (isCompact_Kψ (K := K) (ψ := ψ) hK hψcs)
     let A :
         Set (BoundedContinuousFunction (↥(Kψ (K := K) (ψ := ψ))) ℝ) :=
       smoothBCF (E := E) (K := K) (ψ := ψ) hK hKm hψc hψcs '' Metric.closedBall (0 : _) R
     -- `volume.restrict K` is finite since `K` is compact.
     have hμK : (volume : Measure E) K < ∞ := hK.measure_lt_top (μ := (volume : Measure E))
-    letI : Fact ((volume : Measure E) K < ∞) := ⟨hμK⟩
-    haveI : IsFiniteMeasure (volume.restrict K) := by
+    let : Fact ((volume : Measure E) K < ∞) := ⟨hμK⟩
+    have : IsFiniteMeasure (volume.restrict K) := by
       infer_instance
     let μ : Measure E := (volume : Measure E).restrict K
     let mK : ℝ :=

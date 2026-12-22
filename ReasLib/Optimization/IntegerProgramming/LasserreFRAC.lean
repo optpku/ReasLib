@@ -251,9 +251,9 @@ lemma twoBlockDifferencePosSemidef
   refine ⟨?_, ?_⟩
   · -- The diagonal principal blocks show that both `A` and `B` are Hermitian.
     have hA : A.IsHermitian := by
-      convert hBlock.1.submatrix Sum.inl using 1 <;> ext i j <;> rfl
+      convert hBlock.1.submatrix Sum.inl using 1; ext i j; rfl
     have hB : B.IsHermitian := by
-      convert hBlock.1.submatrix Sum.inr using 1 <;> ext i j <;> rfl
+      convert hBlock.1.submatrix Sum.inr using 1; ext i j; rfl
     exact hA.sub hB
   · intro x
     have hDifference :
@@ -356,11 +356,11 @@ lemma threeBlockDifferencePosSemidef
   refine ⟨?_, ?_⟩
   · -- Each diagonal block is Hermitian because it is a principal submatrix.
     have hA : A.IsHermitian := by
-      convert hBlock.1.submatrix Sum.inl using 1 <;> ext i j <;> rfl
+      convert hBlock.1.submatrix Sum.inl using 1; ext i j; rfl
     have hB : B.IsHermitian := by
-      convert hBlock.1.submatrix (fun i ↦ Sum.inr (Sum.inl i)) using 1 <;> ext i j <;> rfl
+      convert hBlock.1.submatrix (fun i ↦ Sum.inr (Sum.inl i)) using 1; ext i j; rfl
     have hC : C.IsHermitian := by
-      convert hBlock.1.submatrix (fun i ↦ Sum.inr (Sum.inr i)) using 1 <;> ext i j <;> rfl
+      convert hBlock.1.submatrix (fun i ↦ Sum.inr (Sum.inr i)) using 1; ext i j; rfl
     exact (hA.sub hB).sub hC
   · intro x
     have hDifference :

@@ -11,16 +11,16 @@ open Set Function
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem mapsTo_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
+protected theorem mapsTo_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     {S : Set X} (hfix : EqOn f id Sᶜ) : MapsTo f S S := by
   intro x hx
   by_contra hnot
   have heq : f x = x := f.injective (hfix hnot)
   exact hnot (heq.symm ▸ hx)
 
-private theorem image_eq_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
+protected theorem Internal.image_eq_of_eqOn_compl {X : Type*} [TopologicalSpace X] (f : X ≃ₜ X)
     {S : Set X} (hfix : EqOn f id Sᶜ) : f '' S = S := by
-  refine Subset.antisymm (mapsTo_of_eqOn_compl f hfix).image_subset ?_
+  refine Subset.antisymm (PiecewiseLinear.mapsTo_of_eqOn_compl f hfix).image_subset ?_
   intro y hy
   obtain ⟨x, rfl⟩ := f.surjective y
   refine ⟨x, ?_, rfl⟩
@@ -57,7 +57,7 @@ theorem exists_isPL_homeomorph_of_finite_disjoint_support {ι M : Type*}
         change φ i (Φ x) = φ i x
         rw [hΦfix hxout, id_eq]
       · have hji : j ≠ i := fun heq => hi (heq ▸ hj)
-        have hy : φ j x ∈ Ω j := mapsTo_of_eqOn_compl (φ j)
+        have hy : φ j x ∈ Ω j := PiecewiseLinear.mapsTo_of_eqOn_compl (φ j)
           (hfix j (Finset.mem_insert_of_mem hj)) hx
         change φ i (Φ x) = φ j x
         rw [hΦeq j hj hx]
@@ -91,7 +91,7 @@ theorem homeomorph_image_eq_of_disjoint_support {ι M : Type*} [TopologicalSpace
   intro i
   by_cases hi : i ∈ s
   · rw [image_congr (heq i hi)]
-    exact image_eq_of_eqOn_compl (φ i) (hφfix i hi)
+    exact Internal.image_eq_of_eqOn_compl (φ i) (hφfix i hi)
   · rw [image_congr (homeomorph_eqOn_of_disjoint_support hdis hfix hi), image_id]
 
 theorem dist_lt_of_disjoint_support {ι M : Type*} [PseudoMetricSpace M]

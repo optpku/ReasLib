@@ -114,7 +114,7 @@ theorem PMF.klDiv_eq_tsum_klFun (p : PMF E) (q : E → ENNReal)
       ∑' e : E, ENNReal.ofReal ((q e).toReal * klFun (((p e : ENNReal) / q e).toReal)) := by
   let ν : Measure E := Measure.count.withDensity q
   -- Local instance justification (proof-local temporary data): the KL lemmas require finiteness of this particular weighted counting measure, supplied by the subprobability mass bound.
-  letI : IsFiniteMeasure ν := by
+  let : IsFiniteMeasure ν := by
     refine ⟨?_⟩
     change (Measure.count.withDensity q) Set.univ < (⊤ : ENNReal)
     rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, lintegral_count]
@@ -180,7 +180,7 @@ theorem exists_singleton_mass_witness_of_not_absolutelyContinuous
     by_cases ha : a ∈ s
     · have hμsingle : (μ : Measure S) {a} = 0 := by
         apply le_antisymm
-        · exact le_trans (measure_mono (Set.singleton_subset_iff.mpr ha)) (by simpa [hμs])
+        · exact le_trans (measure_mono (Set.singleton_subset_iff.mpr ha)) (by simp [hμs])
         · exact bot_le
       simp [Set.indicator_of_mem ha, hSingleton a hμsingle]
     · simp [Set.indicator_of_notMem ha]
@@ -207,11 +207,10 @@ theorem klDiv_eq_sum_klFun_of_absolutelyContinuous
   let q : S → ENNReal := fun a ↦ (μ : Measure S) {a}
   have hq : (∑' a : S, q a) ≤ 1 := by
     -- Proof comment: the comparison singleton masses are exactly the PMF weights of `μ`.
-    exact le_of_eq (by simpa [q, Measure.toPMF_apply] using (PMF.tsum_coe ((μ : Measure S).toPMF)))
+    exact le_of_eq (by simp [q])
   have hnozero : ∀ a ∈ p.support, q a ≠ 0 := by
     -- Proof comment: absolute continuity forces positive `ν`-atoms to sit over positive `μ`-atoms.
-    intro a ha
-    intro hqa
+    intro a ha hqa
     have hνa : (ν : Measure S) {a} = 0 := h_ac hqa
     exact (PMF.mem_support_iff p a).1 ha (by simpa [p, Measure.toPMF_apply] using hνa)
   have hqMeasure : Measure.count.withDensity q = (μ : Measure S) := by
@@ -251,11 +250,10 @@ theorem klDiv_toReal_eq_sum_logRatio_of_absolutelyContinuous
   have hq : (∑' a : S, q a) ≤ 1 := by
     -- Proof comment: the comparison singleton masses sum to `1` because they come from `μ`.
     exact le_of_eq <| by
-      simpa [q, Measure.toPMF_apply] using (PMF.tsum_coe ((μ : Measure S).toPMF))
+      simp [q]
   have hnozero : ∀ a ∈ p.support, q a ≠ 0 := by
     -- Proof comment: every atom in the support of `ν` must lie over a positive `μ`-atom.
-    intro a ha
-    intro hqa
+    intro a ha hqa
     have hνa : (ν : Measure S) {a} = 0 := h_ac hqa
     exact (PMF.mem_support_iff p a).1 ha (by simpa [p, Measure.toPMF_apply] using hνa)
   have hterm_ne_top :
@@ -373,7 +371,7 @@ theorem klDiv_toReal_le_convexCombination {α : Type v}
           (InformationTheory.klDiv (ν₂ : Measure α) (μ : Measure α)).toReal := by
   classical
   -- Local instance justification (proof-local temporary data): The singleton KL formula needs an enumeration of the finite alphabet.
-  letI : Fintype α := Fintype.ofFinite α
+  let : Fintype α := Fintype.ofFinite α
   let νp : ProbabilityMeasure α :=
     ⟨unitInterval.toNNReal p • (ν₁ : Measure α) +
         unitInterval.toNNReal (unitInterval.symm p) • (ν₂ : Measure α), inferInstance⟩

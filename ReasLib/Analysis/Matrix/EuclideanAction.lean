@@ -156,7 +156,7 @@ theorem toEuclideanLin_norm_sq_eq_of_orthogonal
         x.ofLp ⬝ᵥ (Vᵀ *ᵥ (V *ᵥ x.ofLp)) := by
           rw [Matrix.dotProduct_transpose_mulVec]
     _ = x.ofLp ⬝ᵥ x.ofLp := by
-      simpa [Matrix.mulVec_mulVec, hVtV]
+      simp [Matrix.mulVec_mulVec, hVtV]
     _ = ∑ i, x.ofLp i ^ 2 := by
       simp [dotProduct, pow_two]
 
@@ -248,7 +248,7 @@ theorem toEuclideanLin_apply_transpose_of_orthogonal
   calc
     Matrix.toEuclideanLin V (Matrix.toEuclideanLin Vᵀ x) =
         Matrix.toEuclideanLin (V * Vᵀ) x := by
-          simpa using (toEuclideanLin_mul_apply V Vᵀ x)
+          simp
     _ = x := by
       rw [hVVt]
       simp [Matrix.toEuclideanLin]
@@ -265,7 +265,7 @@ theorem toEuclideanLin_transpose_apply_of_orthogonal
   calc
     Matrix.toEuclideanLin Vᵀ (Matrix.toEuclideanLin V x) =
         Matrix.toEuclideanLin (Vᵀ * V) x := by
-          simpa using (toEuclideanLin_mul_apply Vᵀ V x)
+          simp
     _ = x := by
       rw [hVtV]
       simp [Matrix.toEuclideanLin]
@@ -293,16 +293,13 @@ theorem toEuclideanLin_gramian_in_right_coordinates
           (Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)) := by
             congr 1
             symm
-            simpa [Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply V
-                (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w)
+            simp [Matrix.mul_assoc]
     _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2) * Vᵀ) w := by
           exact Matrix.toEuclideanLin_transpose_apply_of_orthogonal V hV _
     _ = Matrix.toEuclideanLin (Matrix.diagonal (fun i ↦ s i ^ 2))
           (Matrix.toEuclideanLin Vᵀ w) := by
             symm
-            simpa [Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply (Matrix.diagonal (fun i ↦ s i ^ 2)) Vᵀ w)
+            simp
 
 /-- The rank-one matrix `ggᵀ` contributes exactly the square
 of `⟪g, z⟫`. -/

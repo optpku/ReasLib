@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 open scoped Manifold ContDiff
 

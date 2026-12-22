@@ -363,7 +363,7 @@ lemma optimalU_in_dualEntropySet [IsProbabilityMeasure μ]
     filter_upwards with ω
     intro hY_pos
     show optimalU Y mean ω = ((if 0 < Y ω then log (Y ω) - log mean else 0) : ℝ)
-    simp only [optimalU, if_pos hY_pos]
+    simp only [optimalU, ite_eq_left hY_pos]
   · -- u * Y is integrable
     have h_eq : (fun ω => u ω * Y ω) =ᵐ[μ] (optimalU_mul_Y_toReal Y mean) := by
       filter_upwards [hY_nn] with ω hY_nn_ω
@@ -676,13 +676,13 @@ lemma integralYLogT_of_pos_on_Y (Y T : Ω → ℝ)
     (hT_pos_on_Y : ∀ᵐ ω ∂μ, 0 < Y ω → 0 < T ω) :
     integralYLogT μ Y T =
       ((∫ ω, Y ω * (Real.log (T ω) - Real.log (∫ ω', T ω' ∂μ)) ∂μ) : ℝ) := by
-  simp only [integralYLogT, if_pos hT_pos_on_Y]
+  simp only [integralYLogT, ite_eq_left hT_pos_on_Y]
 
 /-- The score is `⊥` if almost-everywhere positivity of `T` on `{Y > 0}` fails. -/
 lemma integralYLogT_eq_bot (Y T : Ω → ℝ)
     (hT_not_pos : ¬∀ᵐ ω ∂μ, 0 < Y ω → 0 < T ω) :
     integralYLogT μ Y T = ⊥ := by
-  simp only [integralYLogT, if_neg hT_not_pos]
+  simp only [integralYLogT, ite_eq_right hT_not_pos]
 
 /-- The extended-real scores of measurable, almost everywhere nonnegative,
 integrable tests `T` with positive mean. Each score is the normalized logarithmic
@@ -723,7 +723,7 @@ lemma T_value_in_dualEntropySet [IsProbabilityMeasure μ]
       (fun ω => Y ω * (Real.log (T ω) - Real.log mean)) := by
     filter_upwards [hY_nn, hT_pos_on_Y] with ω hY_nn_ω hT_pos_ω
     by_cases hY_pos : 0 < Y ω
-    · simp only [u, if_pos (hT_pos_ω hY_pos), mul_comm]
+    · simp only [u, ite_eq_left (hT_pos_ω hY_pos), mul_comm]
     · have hY_zero : Y ω = 0 := le_antisymm (le_of_not_gt hY_pos) hY_nn_ω
       simp [hY_zero]
   refine ⟨optimalU T mean, optimalU_measurable T hT_meas mean,
@@ -732,7 +732,7 @@ lemma T_value_in_dualEntropySet [IsProbabilityMeasure μ]
   · exact (hT_meas.log.sub measurable_const).ite
       (measurableSet_lt measurable_const hT_meas) measurable_const
   · filter_upwards [hT_pos_on_Y] with ω hT_pos_ω hY_pos
-    simp only [optimalU, u, if_pos (hT_pos_ω hY_pos)]
+    simp only [optimalU, u, ite_eq_left (hT_pos_ω hY_pos)]
   · exact (integral_congr_ae h_eq).symm
 
 /-- A measurable, almost everywhere nonnegative `Y` of positive mean attains

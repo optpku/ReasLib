@@ -57,9 +57,4 @@ theorem isPathConnectedCoveringMap (X : ConnectedCoveringSpace B) :
 instance instPathConnectedSpace (X : ConnectedCoveringSpace B) : PathConnectedSpace X.obj.left :=
   X.2.2
 
-/-- The total space of an object of `Cov(B)` is path connected. -/
-theorem pathConnectedSpace (X : ConnectedCoveringSpace B) :
-    PathConnectedSpace X.obj.left :=
-  inferInstance
-
 end ConnectedCoveringSpace

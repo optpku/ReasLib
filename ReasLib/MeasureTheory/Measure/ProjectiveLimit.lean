@@ -122,7 +122,7 @@ lemma IsAmbientMarginal.map_restrict_eq_of_subset
     rw [Measure.map_apply hRestrict MeasurableSet.univ, Set.preimage_univ]
     exact hνU.1.measure_univ
   -- Local instance justification (proof-local temporary data): finite-measure extensionality needs finiteness of the projected measure μJ, whose total mass is one by the marginal hypothesis.
-  haveI : IsFiniteMeasure μJ := ⟨by rw [hμJ]; exact ENNReal.one_lt_top⟩
+  have : IsFiniteMeasure μJ := ⟨by rw [hμJ]; exact ENNReal.one_lt_top⟩
   refine ext_of_generate_finite
     (measurableCylinders (fun j : J ↦ Ω j))
     generateFrom_measurableCylinders.symm
@@ -187,7 +187,7 @@ lemma exists_ambientMarginal_of_finite
     ext i
     simp [K]
   -- Local instance justification (proof-local temporary data): Singleton marginal laws give the nonempty coordinates required by the finite extension map.
-  letI : ∀ i, Nonempty (Ω i) := fun i ↦ coordinateNonempty (Ω := Ω) P i
+  let : ∀ i, Nonempty (Ω i) := fun i ↦ coordinateNonempty (Ω := Ω) P i
   refine ⟨(P K).map (extendCoordinatesFinset (Ω := Ω) K), ?_⟩
   refine ⟨Measure.isProbabilityMeasure_map
     ((measurable_extendCoordinatesFinset (Ω := Ω) K).aemeasurable), ?_⟩
@@ -233,17 +233,17 @@ private noncomputable def prefixSupportEquiv
     have hEq : e i = j.1 := hji
     have hi : e.symm j.1 = i := by
       apply e.injective
-      simpa [hEq]
-    simpa [hi] using i.2⟩
+      simp [hEq]
+    simp [hi]⟩
   left_inv i := by
     -- Proof comment: the enumeration and its inverse cancel on the index `i`.
     apply Subtype.ext
-    simpa using e.left_inv i
+    simp
   right_inv j := by
     -- Proof comment: every point of the finite prefix support comes from a unique index in
     -- `Iic n`, so applying the inverse recovers that support point.
     apply Subtype.ext
-    simpa using e.right_inv j.1
+    simp
 
 /-- Reindexing tuples from the finite subsystem `prefixSupport e n` to
 the ordered prefix `Iic n` is a measurable equivalence. -/
@@ -559,7 +559,7 @@ lemma exists_measure_map_frestrictLe
       (muOrd (n + 1)).map (Preorder.frestrictLe₂ (π := X) (Nat.le_succ n)) = muOrd n) :
     ∃ muInf : Measure ((n : ℕ) → X n), ∀ n, muInf.map (Preorder.frestrictLe n) = muOrd n := by
   -- Local instance justification (proof-local temporary data): Prefix laws give nonempty coordinates, required to form the conditional kernels.
-  letI : ∀ n, Nonempty (X n) := fun n ↦ orderedCoordinateNonempty (muOrd := muOrd) n
+  let : ∀ n, Nonempty (X n) := fun n ↦ orderedCoordinateNonempty (muOrd := muOrd) n
   let μ0 : Measure (X 0) :=
     (muOrd 0).map (MeasurableEquiv.piUnique (fun i : Finset.Iic 0 ↦ X i))
   let ρ : (n : ℕ) → Measure (((i : Finset.Iic n) → X i) × X (n + 1)) :=
@@ -567,13 +567,13 @@ lemma exists_measure_map_frestrictLe
   let κ : (n : ℕ) → Kernel ((i : Finset.Iic n) → X i) (X (n + 1)) :=
     fun n ↦ (ρ n).condKernel
   -- Local instance justification (proof-local temporary data): The trajectory existence theorem requires the initial pushforward to be a probability measure.
-  haveI : IsProbabilityMeasure μ0 := by
+  have : IsProbabilityMeasure μ0 := by
     -- Proof comment: the initial law is a measurable pushforward of the probability measure
     -- `muOrd 0`, so it is again a probability measure.
     exact Measure.isProbabilityMeasure_map
       ((MeasurableEquiv.piUnique (fun i : Finset.Iic 0 ↦ X i)).measurable.aemeasurable)
   -- Local instance justification (proof-local temporary data): The trajectory construction requires the Markov law for each conditional kernel of a successor law.
-  haveI : ∀ n, IsMarkovKernel (κ n) := fun n ↦ by
+  have : ∀ n, IsMarkovKernel (κ n) := fun n ↦ by
     dsimp [κ]
     infer_instance
   have hμ0 :
@@ -639,11 +639,7 @@ lemma exists_measure_map_frestrictLe
       _ = (ρ n).map ((orderedSuccHistoryMeasurableEquiv (X := X) n).symm) := by
             rw [hcompProd]
       _ = muOrd (n + 1) := by
-            simpa [ρ] using
-              (Measure.map_map
-                ((orderedSuccHistoryMeasurableEquiv (X := X) n).symm.measurable)
-                (orderedSuccHistoryMeasurableEquiv (X := X) n).measurable
-                (μ := muOrd (n + 1)))
+            simp [ρ]
   have hpartial :
       ∀ n,
         ProbabilityTheory.Kernel.partialTraj κ 0 n ∘ₘ
@@ -817,13 +813,13 @@ lemma exists_ambientMarginal_of_countable
     exact exists_ambientMarginal_of_finite (Ω := Ω) P hP hFinite
   ·
     -- Local instance justification (proof-local temporary data): the singleton marginals give the nonempty coordinates required by the ambient extension map.
-    letI : ∀ i, Nonempty (Ω i) := fun i ↦ coordinateNonempty (Ω := Ω) P i
+    let : ∀ i, Nonempty (Ω i) := fun i ↦ coordinateNonempty (Ω := Ω) P i
     -- Local instance justification (proof-local temporary data): The support countability hypothesis supplies the countability instance for the enumeration equivalence.
-    haveI : Countable J := hJ.to_subtype
+    have : Countable J := hJ.to_subtype
     have hJInfinite : J.Infinite := by
       simpa using hFinite
     -- Local instance justification (proof-local temporary data): The infinite support branch supplies the infinitude instance for the enumeration equivalence.
-    letI : Infinite J := Set.infinite_coe_iff.mpr hJInfinite
+    let : Infinite J := Set.infinite_coe_iff.mpr hJInfinite
     let e : ℕ ≃ J := Classical.choice (nonempty_equiv_of_countable (α := ℕ) (β := J))
     let Psub : ∀ L : Finset J, Measure ((l : L) → Ω l.1) :=
       fun L ↦
@@ -833,13 +829,13 @@ lemma exists_ambientMarginal_of_countable
     let μsub : (m : ℕ) → Measure ((j : prefixSupport e m) → Ω j.1) :=
       fun m ↦ Psub (prefixSupport e m)
     -- Local instance justification (proof-local temporary data): The subtype prefix probability law is needed for its pushforward to the ordered prefix.
-    haveI : ∀ m, IsProbabilityMeasure (μsub m) := fun m ↦ by
+    have : ∀ m, IsProbabilityMeasure (μsub m) := fun m ↦ by
       exact Measure.isProbabilityMeasure_map
         ((measurable_pullbackToSubtypeSupport (Ω := Ω) (prefixSupport e m)).aemeasurable)
     let μord : (m : ℕ) → Measure ((i : Finset.Iic m) → Ω ((e i).1)) :=
       fun m ↦ (μsub m).map (prefixSupportMeasurableEquiv (Ω := Ω) e m)
     -- Local instance justification (proof-local temporary data): The sequence extension theorem needs probability of each reindexed prefix law.
-    haveI : ∀ m, IsProbabilityMeasure (μord m) := fun m ↦ by
+    have : ∀ m, IsProbabilityMeasure (μord m) := fun m ↦ by
       exact Measure.isProbabilityMeasure_map
         ((prefixSupportMeasurableEquiv (Ω := Ω) e m).measurable.aemeasurable)
     have hμordCompat :
@@ -889,11 +885,7 @@ lemma exists_ambientMarginal_of_countable
         _ = (μord n).map (prefixSupportMeasurableEquiv (Ω := Ω) e n).symm := by
               rw [hmuInf n]
         _ = μsub n := by
-              simpa [μord] using
-                (Measure.map_map
-                  ((prefixSupportMeasurableEquiv (Ω := Ω) e n).symm.measurable)
-                  ((prefixSupportMeasurableEquiv (Ω := Ω) e n).measurable)
-                  (μ := μsub n))
+              simp [μord]
         _ = Psub (prefixSupport e n) := by
               rfl
     have hμJFinite :
@@ -940,7 +932,7 @@ lemma exists_ambientMarginal_of_countable
               symm
               exact hPsub (prefixSupport e n) L hL
     -- Local instance justification (proof-local temporary data): The time-zero marginal gives total mass one, needed to push forward the full sequence law as a probability measure.
-    haveI : IsProbabilityMeasure muInf := by
+    have : IsProbabilityMeasure muInf := by
       refine ⟨?_⟩
       have hmuInf0 :
           (muInf.map (Preorder.frestrictLe (π := fun i : ℕ ↦ Ω ((e i).1)) 0)) Set.univ = 1 := by
@@ -957,10 +949,10 @@ lemma exists_ambientMarginal_of_countable
         MeasurableSet.univ, Set.preimage_univ] at hmuInf0
       simpa using hmuInf0
     -- Local instance justification (proof-local temporary data): The enumerated law transports to a probability measure on the restricted product, needed for its ambient pushforward.
-    haveI : IsProbabilityMeasure μJ :=
+    have : IsProbabilityMeasure μJ :=
       Measure.isProbabilityMeasure_map
         (((MeasurableEquiv.piCongrLeft (fun j : J ↦ Ω j.1) e).measurable).aemeasurable)
-    letI : DecidablePred J := fun i ↦ Classical.propDecidable (J i)
+    let : DecidablePred J := fun i ↦ Classical.propDecidable (J i)
     let ν : Measure ((i : I) → Ω i) :=
       μJ.map (extendCoordinates (Ω := Ω) J)
     refine ⟨ν, ⟨?_, ?_⟩⟩

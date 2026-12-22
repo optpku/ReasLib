@@ -29,6 +29,7 @@ public import ReasLib.Analysis.Convex.ProxRegularizer
 public import ReasLib.Analysis.Convex.StrongConvex
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import ReasLib.Analysis.Convex.StandardSimplex
+import ReasLib.Analysis.Normed.Lp.PiLp
 
 /-!
 # Negative entropy on the standard simplex
@@ -764,36 +765,6 @@ theorem EuclideanSpace.normalizedEntropyProx_strongConvexOn (n : ℕ+) :
 
 open scoped NNReal
 
-/-- The squared `Pi`/sup norm on `Fin n → ℝ` is bounded by the sum of squared coordinates. -/
-private lemma norm_sq_le_sum_sq_pi (n : ℕ) (z : Fin n → ℝ) :
-    ‖z‖ ^ (2 : ℕ) ≤ ∑ i, (z i) ^ (2 : ℕ) := by
-  classical
-  by_cases hn : n = 0
-  · subst hn
-    simp [Pi.norm_def]
-  · have hnpos : 0 < n := Nat.pos_of_ne_zero hn
-    have : Nonempty (Fin n) := ⟨⟨0, hnpos⟩⟩
-    have huniv : (Finset.univ : Finset (Fin n)).Nonempty := Finset.univ_nonempty
-    set f : Fin n → ℝ≥0 := fun i => ‖z i‖₊
-    rcases Finset.exists_mem_eq_sup (s := Finset.univ) huniv f with ⟨i0, hi0, hsup⟩
-    have hnorm : ‖z‖ = ‖z i0‖ := by
-      simp [Pi.norm_def, f, hsup]
-    have hle' : ‖z i0‖ ^ (2 : ℕ) ≤ ∑ i, ‖z i‖ ^ (2 : ℕ) := by
-      have hle'' :
-          ‖z i0‖ ^ (2 : ℕ) ≤
-            ∑ i ∈ (Finset.univ : Finset (Fin n)), ‖z i‖ ^ (2 : ℕ) := by
-        refine
-          Finset.single_le_sum (s := (Finset.univ : Finset (Fin n)))
-            (f := fun i => ‖z i‖ ^ (2 : ℕ)) ?_ hi0
-        intro i hi
-        exact pow_two_nonneg ‖z i‖
-      simpa using hle''
-    calc
-      ‖z‖ ^ (2 : ℕ) = ‖z i0‖ ^ (2 : ℕ) := by simp [hnorm]
-      _ ≤ ∑ i, ‖z i‖ ^ (2 : ℕ) := hle'
-      _ = ∑ i, (z i) ^ (2 : ℕ) := by
-        simp [Real.norm_eq_abs]
-
 /-- Derivative formula for `x ↦ x * log x - (1/2) * x^2` away from `0`. -/
 private lemma deriv_mul_log_sub_half_sq {x : ℝ} (hx : x ≠ 0) :
     deriv (fun t : ℝ => t * Real.log t - (1 / 2 : ℝ) * t ^ 2) x = Real.log x + 1 - x := by
@@ -916,12 +887,6 @@ lemma entropyFunction_strongConvexOn_stdSimplex (n : ℕ) :
             (a • (x i * Real.log (x i)) + b • (y i * Real.log (y i)) -
               a * b * ((1 : ℝ) / 2 * ‖x i - y i‖ ^ 2)) := by
       -- work directly with `Finset.univ.sum` to avoid simp-normalization of sums
-      change
-          (Finset.univ.sum fun i : Fin n =>
-              ((a • x + b • y) i) * Real.log ((a • x + b • y) i)) ≤
-            Finset.univ.sum fun i : Fin n =>
-              (a • (x i * Real.log (x i)) + b • (y i * Real.log (y i)) -
-                a * b * ((1 : ℝ) / 2 * ‖x i - y i‖ ^ (2 : ℕ)))
       refine Finset.sum_le_sum ?_
       intro i hi
       exact hcoord i
@@ -934,8 +899,7 @@ lemma entropyFunction_strongConvexOn_stdSimplex (n : ℕ) :
       simp [smul_eq_mul, sub_eq_add_neg, Finset.sum_add_distrib, Finset.mul_sum, add_comm, mul_assoc,
         mul_comm]
     have hnormSq : ‖x - y‖ ^ (2 : ℕ) ≤ ∑ i, ‖x i - y i‖ ^ (2 : ℕ) := by
-      have h :=
-        norm_sq_le_sum_sq_pi (n := n) (z := x - y)
+      have h := PiLp.norm_sq_le_sum_sq n (x - y)
       simpa [Pi.sub_apply, Real.norm_eq_abs, pow_two, abs_mul_self] using h
     have hab0 : 0 ≤ a * b := mul_nonneg ha hb
     have hhalf :

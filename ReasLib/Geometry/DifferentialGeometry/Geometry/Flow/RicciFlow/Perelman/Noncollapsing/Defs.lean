@@ -62,6 +62,14 @@ def IsRmControlled (B : FlowMetricBall S time) : Prop :=
     ∀ t ∈ Set.Icc ((time : Real) - B.radius ^ 2) (time : Real), ∀ x ∈ B.setAt t,
       B.radius ^ 4 * rmNormSq S t x ≤ 1
 
+theorem radius_sq_mul_curvature_scale (n : ℕ) {r : ℝ} (hr : 0 < r) :
+    r ^ 2 * ((n : ℝ) ^ 2 * Real.sqrt (1 / r ^ 4)) = (n : ℝ) ^ 2 := by
+  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
+  rw [show r ^ 4 = (r ^ 2) ^ 2 by ring]
+  rw [show 1 / (r ^ 2) ^ 2 = (1 / r ^ 2) ^ 2 by field_simp]
+  rw [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr hr2)]
+  field_simp
+
 def IsKappaNoncollapsed (kappa : Real) (B : FlowMetricBall S time) : Prop :=
   0 < kappa ∧
     ENNReal.ofReal kappa * ENNReal.ofReal B.radius ^ Module.finrank Real E ≤ B.volume

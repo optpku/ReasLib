@@ -25,8 +25,6 @@ The induced functor on their co-Grothendieck constructions extends through stack
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open FiberedCategoryOver.Groupoids
 open Functor Opposite

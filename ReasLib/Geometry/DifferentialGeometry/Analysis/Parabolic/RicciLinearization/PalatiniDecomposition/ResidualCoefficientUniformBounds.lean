@@ -120,8 +120,8 @@ theorem koszul_residual_uniform_bound_on_metric_path
   classical
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
-  obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
-  obtain ⟨C4, hC4_nn, hC4⟩ := palatiniPureDT_tgrid (I := I) (M := M) g₀ 4 hδ₁_lt
+  obtain ⟨CP, hCP_nn, hCP⟩ := DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_antidiagonal_sum_bound (I := I) (M := M) g₀ hδ₁_lt
+  obtain ⟨C4, hC4_nn, hC4⟩ := DifferentialGeometry.Analysis.Sobolev.exists_riemannianFiberNormSq_pureDT_tgrid (I := I) (M := M) g₀ 4 hδ₁_lt
   obtain ⟨Csob1, hCsob1_nn, hcap1⟩ :=
     exists_fiberNormSq_iteratedCovGrad_le_of_l2_bounds g₀ 0 2 1 (a + 2) (by omega)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
@@ -742,7 +742,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_riemannianF
   classical
   set δ₁ : ℝ := max δ₀ 0 with hδ₁_def
   have hδ₁_lt : δ₁ < 1 := max_lt hδ₀ one_pos
-  obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₁_lt
+  obtain ⟨CP, hCP_nn, hCP⟩ := DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_antidiagonal_sum_bound (I := I) (M := M) g₀ hδ₁_lt
   obtain ⟨Csob, hCsob_nn, hTcapAll⟩ :=
     exists_fiberNormSq_iteratedCovGrad_le_of_l2_bounds g₀ 0 2 0 (a + 2) (by omega)
   obtain ⟨KD4, hKD4_nn, hKD4⟩ :=

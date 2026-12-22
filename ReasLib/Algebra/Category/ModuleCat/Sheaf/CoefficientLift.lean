@@ -55,9 +55,9 @@ private theorem ringForgetReflectsLimit {D : Type c} [Category.{v} D]
     (F : D ⥤ RingCat.{u}) : ReflectsLimit F (CategoryTheory.forget RingCat.{u}) where
   reflects {s} hs := by
     -- Local instance justification (proof-local temporary data): the supplied limiting cone makes its section type small, enabling the explicit ring limit for this diagram.
-    letI : HasLimit (F ⋙ CategoryTheory.forget RingCat.{u}) := ⟨_, hs⟩
+    let : HasLimit (F ⋙ CategoryTheory.forget RingCat.{u}) := ⟨_, hs⟩
     -- Local instance justification (proof-local temporary data): this smallness comes from the supplied cone and is needed only to construct the same diagram's ring limit.
-    letI : Small.{u} (F ⋙ CategoryTheory.forget RingCat.{u}).sections :=
+    let : Small.{u} (F ⋙ CategoryTheory.forget RingCat.{u}).sections :=
       (Types.hasLimit_iff_small_sections _).mp inferInstance
     exact (reflectsLimit_of_reflectsIsomorphisms F
       (CategoryTheory.forget RingCat.{u})).reflects hs
@@ -72,9 +72,9 @@ private theorem commRingForgetReflectsLimit {D : Type c} [Category.{v} D]
     (F : D ⥤ CommRingCat.{u}) : ReflectsLimit F (CategoryTheory.forget CommRingCat.{u}) where
   reflects {s} hs := by
     -- Local instance justification (proof-local temporary data): the supplied cone determines smallness of its own section type before constructing the commutative-ring limit.
-    letI : HasLimit (F ⋙ CategoryTheory.forget CommRingCat.{u}) := ⟨_, hs⟩
+    let : HasLimit (F ⋙ CategoryTheory.forget CommRingCat.{u}) := ⟨_, hs⟩
     -- Local instance justification (proof-local temporary data): the section-type bound is obtained from this cone alone and supplies the actual commutative-ring limit.
-    letI : Small.{u} (F ⋙ CategoryTheory.forget CommRingCat.{u}).sections :=
+    let : Small.{u} (F ⋙ CategoryTheory.forget CommRingCat.{u}).sections :=
       (Types.hasLimit_iff_small_sections _).mp inferInstance
     exact (reflectsLimit_of_reflectsIsomorphisms F
       (CategoryTheory.forget CommRingCat.{u})).reflects hs
@@ -88,7 +88,7 @@ private instance commRingForgetReflectsLimits :
 private instance commRingForgetPreservesLimits :
     PreservesLimitsOfSize.{v, c} (forget₂ CommRingCat.{u} RingCat.{u}) := by
   -- Local instance justification (defeq pin): identify the composite forgetful functor with the underlying-set right adjoint while transferring its limit-preservation law.
-  letI : PreservesLimitsOfSize.{v, c}
+  let : PreservesLimitsOfSize.{v, c}
       (forget₂ CommRingCat.{u} RingCat.{u} ⋙ CategoryTheory.forget RingCat.{u}) :=
     inferInstanceAs (PreservesLimitsOfSize.{v, c} (CategoryTheory.forget CommRingCat.{u}))
   exact preservesLimits_of_reflects_of_preserves _ (CategoryTheory.forget RingCat.{u})
@@ -245,4 +245,3 @@ theorem inverse_map_apply (R : Sheaf J RingCat.{u})
     (((equivalence R).inverse.map f).val.app V) m = f.val.app V m := rfl
 
 end SheafOfModules.CoefficientLift
-

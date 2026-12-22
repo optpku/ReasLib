@@ -12,7 +12,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter NormedSpace
@@ -224,7 +223,7 @@ private lemma covApply_frameVec_eq_coord_sum_on_goodSet
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma chartBasisVecFiber_mdiffAt
+protected lemma Internal.chartBasisVecFiber_mdiffAt
     (α : M) (k : Fin (Module.finrank ℝ E))
     {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
@@ -242,7 +241,7 @@ private lemma chartBasisVecFiber_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covApply_chartBasisVecFiber_T₀_mdiffAt
+protected lemma Internal.covApply_chartBasisVecFiber_T₀_mdiffAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (k : Fin (Module.finrank ℝ E))
@@ -268,7 +267,7 @@ private lemma covApply_chartBasisVecFiber_T₀_mdiffAt
   have hX_at : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun z : M => TotalSpace.mk' E (E := TangentSpace I) z
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k z)) b :=
-    chartBasisVecFiber_mdiffAt (I := I) (M := M) α k (b := b) hb
+    Internal.chartBasisVecFiber_mdiffAt (I := I) (M := M) α k (b := b) hb
   have hHomSec_on :
       ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r s ℝ E)) ∞
         (fun z : M => TotalSpace.mk' (E →L[ℝ] TensorRSModel r s ℝ E)
@@ -288,7 +287,7 @@ private lemma covApply_chartBasisVecFiber_T₀_mdiffAt
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma finsum_smul_section_mdiffAt
+protected lemma Internal.finsum_smul_section_mdiffAt
     {ι : Type*} (s_finset : Finset ι)
     (r s : ℕ) (f : ι → M → ℝ)
     (σ : ι → Π z : M, TensorRSSpace r s I z)
@@ -349,7 +348,7 @@ private lemma finsum_smul_section_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma cov_RS_finsum_smul_section_leibniz_apply
+protected lemma Internal.cov_RS_finsum_smul_section_leibniz_apply
     {ι : Type*} (s_finset : Finset ι)
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : ι → M → ℝ) (σ : ι → Π z : M, TensorRSSpace r s I z)
@@ -406,7 +405,7 @@ private lemma cov_RS_finsum_smul_section_leibniz_apply
     have h_sum_mdiff : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
         (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun w : M => TensorRSSpace r s I w) z (∑ i ∈ t, f i z • σ i z)) b :=
-      finsum_smul_section_mdiffAt (I := I) (M := M)
+      Internal.finsum_smul_section_mdiffAt (I := I) (M := M)
         (s_finset := t) r s f σ (b := b) hf_rest hσ_rest
     have hfun_eq :
         (fun z : M => ∑ i ∈ insert k t, f i z • σ i z) =
@@ -485,7 +484,7 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
             (LeviCivita (I := I) g))
             (fun w : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k w)
             (fun w : M => T₀.toSection w) z)) b := fun k =>
-    covApply_chartBasisVecFiber_T₀_mdiffAt
+    Internal.covApply_chartBasisVecFiber_T₀_mdiffAt
       (I := I) (M := M) g r s α T₀ k (b := b) hb_base
   have hOrig_mdiff : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
@@ -534,7 +533,7 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
               (LeviCivita (I := I) g))
               (fun w : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k w)
               (fun w : M => T₀.toSection w) z)) b :=
-    finsum_smul_section_mdiffAt (I := I) (M := M)
+    Internal.finsum_smul_section_mdiffAt (I := I) (M := M)
       (s_finset := Finset.univ) r s
       (fun k => fun z =>
         chartFrameNormGlobalSmoothCoordMatrix (I := I) (M := M) g α i k z)
@@ -579,7 +578,7 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
                 (fun w : M => T₀.toSection w) z) b :=
     cov_RS.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
       hOrig_mdiff hSum_mdiff (Filter.univ_mem) hEvent
-  have hLeibniz := cov_RS_finsum_smul_section_leibniz_apply
+  have hLeibniz := Internal.cov_RS_finsum_smul_section_leibniz_apply
     (ι := Fin (Module.finrank ℝ E))
     (s_finset := Finset.univ) (g := g) (r := r) (s := s)
     (f := fun k : Fin (Module.finrank ℝ E) => fun z : M =>

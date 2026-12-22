@@ -59,7 +59,7 @@ theorem pullbackFunctor_isContinuous
     (J : GrothendieckTopology C) (h : HasPullbacks C) (f : T ⟶ S) :
     Functor.IsContinuous (pullbackFunctor h f) (J.over S) (J.over T) := by
   -- Local instance justification (defeq pin): the explicit HasPullbacks argument selects the upstream pullback construction for this bridge.
-  letI := h
+  let := h
   change Functor.IsContinuous (Site.pullbackFunctor f) (J.over S) (J.over T)
   infer_instance
 

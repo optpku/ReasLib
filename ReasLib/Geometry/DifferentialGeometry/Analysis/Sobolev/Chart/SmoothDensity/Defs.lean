@@ -13,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.BanachComple
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -102,15 +101,6 @@ lemma support_chartPullback_subset_chartAt_source (α : M)
   apply hx
   exact chartPullback_apply_of_notMem (I := I) (M := M) α ψ hx_off
 
-omit [IsManifold I ∞ M] in
-omit [FiniteDimensional ℝ E] in
-lemma tsupport_pou_mul_subset_tsupport_pou
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ) :
-    tsupport (fun x : M =>
-        (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) ⊆
-      tsupport (ρ α : M → ℝ) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_pou_mul_fun_subset ρ α u
-
 lemma tsupport_chartAtlasPOU_mul_subset_chartAt_source
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (u : M → ℝ) :
@@ -119,7 +109,7 @@ lemma tsupport_chartAtlasPOU_mul_subset_chartAt_source
           u x) ⊆
       (chartAt H α).source :=
   Set.Subset.trans
-    (tsupport_pou_mul_subset_tsupport_pou (I := I) (M := M)
+    (tsupport_pou_mul_fun_subset (I := I) (M := M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
 
@@ -129,7 +119,7 @@ lemma hasCompactSupport_chartAtlasPOU_mul
     HasCompactSupport (fun x : M =>
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
           u x) := by
-  have h_subset := tsupport_pou_mul_subset_tsupport_pou (I := I) (M := M)
+  have h_subset := tsupport_pou_mul_fun_subset (I := I) (M := M)
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
   have h_compact : IsCompact (tsupport
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)) :=

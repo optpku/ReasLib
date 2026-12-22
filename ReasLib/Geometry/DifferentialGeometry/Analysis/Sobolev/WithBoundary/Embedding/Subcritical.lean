@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -22,24 +21,6 @@ namespace WithBoundary
 variable {n : ℕ} [NeZero n]
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
-
-theorem wkpNormHalfSpace_eq_wkpNorm_interiorHalfSpace
-    (k : ℕ) (p : ℝ≥0∞) (u : EuN → ℝ) (Ω : Set EuN) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
-      (d := n) k p u Ω =
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := n) k p u
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace_def k p u Ω
-
-theorem memWkpHalfSpace_iff_memWkp_interiorHalfSpace
-    (k : ℕ) (p : ℝ≥0∞) (u : EuN → ℝ) (Ω : Set EuN) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-        (d := n) k p u Ω ↔
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := n) k p u
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace_def k p u Ω
 
 theorem eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
     {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) {Ω : Set EuN}

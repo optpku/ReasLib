@@ -6,6 +6,8 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Coordinates
+import ReasLib.Geometry.DifferentialGeometry.Topology.Covering.UniversalCover.LocalDiffeomorph
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Completeness.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Ricci
@@ -47,47 +49,18 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M] [PseudoEMetricSpace M] [SecondCountableTopology M]
 
-omit [PseudoEMetricSpace M] [SecondCountableTopology M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
+omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)]
+    [PseudoEMetricSpace M] [SecondCountableTopology M]
     [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem hasMFDerivAt_proj
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
-    HasMFDerivAt I I
+theorem liftedMetric_eq_localPullMetric
+    (g : SmoothRiemannianMetric I M) :
+    liftedMetric (I := I) g = localPullMetric g
       (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-      x' (ContinuousLinearMap.id ℝ E) := by
-  refine ⟨(proj_contMDiff (I := I) (M := M)).continuous.continuousAt, ?_⟩
-  have hEq :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-        =ᶠ[𝓝[range I] (extChartAt I x' x')] (id : E → E) := by
-    have hmem : (extChartAt I x').target ∈ 𝓝[range I] (extChartAt I x' x') :=
-      extChartAt_target_mem_nhdsWithin x'
-    refine Filter.eventuallyEq_of_mem hmem ?_
-    intro y hy
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm y)) = y
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x' ((extChartAt I x').symm y)).symm
-    rw [hproj]
-    exact (extChartAt I x').right_inv hy
-  have hId : HasFDerivWithinAt (id : E → E) (ContinuousLinearMap.id ℝ E)
-      (range I) (extChartAt I x' x') :=
-    (hasFDerivAt_id _).hasFDerivWithinAt
-  have hx0 :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-          (extChartAt I x' x') = (id : E → E) (extChartAt I x' x') := by
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm (extChartAt I x' x'))) =
-        extChartAt I x' x'
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x'
-        ((extChartAt I x').symm (extChartAt I x' x'))).symm
-    rw [hproj]
-    rw [extChartAt_to_inv]
-  exact hId.congr_of_eventuallyEq hEq hx0
-
+      (proj_localDiffeo (I := I)) := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [localPullMetric_inner, (hasMFDerivAt_proj (I := I) x).mfderiv]
+  rfl
 
 section ProjLipschitz
 

@@ -55,7 +55,6 @@ open private
   DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_pos_parameterPrincipal_norm_le from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 open private
-  scaled_coefficient_radius_bounds
   circle_shifted_equation_ae
   referenceCircleSolutionFacts
   referenceCircleCoefficientFacts
@@ -67,7 +66,6 @@ open private
   fixedAmbientSobolev
   continuous_fixedAmbientSobolev
   exists_isOpen_fixedAmbientSobolev_mem_closedBall
-  DifferentialGeometry.Analysis.Parabolic.scaled_coefficient_radius_bounds
   DifferentialGeometry.Analysis.Parabolic.circle_shifted_equation_ae
   DifferentialGeometry.Analysis.Parabolic.referenceCircleSolutionFacts
   DifferentialGeometry.Analysis.Parabolic.referenceCircleCoefficientFacts
@@ -1112,7 +1110,6 @@ private theorem reference_circle_translated_lipschitz_solutions_of_coefficients
     rw [extendClosedBall_apply hρ.le _ t z hz', ← hbaseline]
     exact haclose f t ⟨(neg_le_neg hρR).trans ht.1, ht.2.trans hρR⟩ _
 
-
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
@@ -1254,7 +1251,6 @@ private theorem ambient_reference_translated_lipschitz_solutions
   exact parameter_principal_bounds_of_norm_sub_le (c₀.pullbackMetric (g 0))
     hprincipal (alpha f t z) hsmall
 
-
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
@@ -1370,7 +1366,6 @@ private theorem ambient_reference_translated_solutions_on_smooth_neighborhood
   exact ⟨u ∘ pull, gforce ∘ pull, huLip.continuous.comp hpull,
     hFLip.continuous.comp hpull, fun p => hfacts (pull p)⟩
 
-
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 end
@@ -1474,7 +1469,6 @@ private theorem ambient_reference_joint_start_time_solutions
     simpa only [gshift, add_comm] using hG.timeShift t₀
   exact ambient_reference_translated_solutions_on_smooth_neighborhood
     c₀ gshift hzero e hr hEU hleft β hshift
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 

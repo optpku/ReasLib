@@ -86,11 +86,11 @@ theorem cos_riemannianEDistOf_roundMetric (n : ℕ) [Fact (finrank ℝ E = n + 1
   have hrpos : 0 < r := ENNReal.toReal_pos hdne hfin
   obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top g hEnorm p q hfin
   have hinner_v : g.inner p v v = r ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg g p v), hvnorm]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg g p v), hvnorm]
   let w : TangentSpace (𝓡 n) p := r⁻¹ • v
   have hinner_w : g.inner p w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self, hinner_v, ← mul_pow, inv_mul_cancel₀ hrpos.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hinner_v, ← mul_pow, inv_mul_cancel₀ hrpos.ne', one_pow]
   have hw : ‖dIncl (n := n) p w‖ = 1 := by
     have hsq : ‖dIncl (n := n) p w‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ← roundMetric_inner]

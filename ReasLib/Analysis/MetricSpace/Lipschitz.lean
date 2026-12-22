@@ -8,7 +8,6 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 import Mathlib.Analysis.Normed.Group.Uniform
-import Mathlib.Tactic.Ring
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.EReal.Basic
@@ -428,37 +427,6 @@ public theorem LocallyLipschitzAt.abs_real {f : E → ℝ} {x : E}
     _ = dist (f y) (f z) := by rw [Real.dist_eq]
     _ ≤ K * dist y z := hK.dist_le_mul y hy z hz
 
-/-- The sum of two locally Lipschitz scalar fields is locally
-Lipschitz at `x`. -/
-public theorem LocallyLipschitzAt.add_real {f g : E → ℝ} {x : E}
-    (hf : LocallyLipschitzAt f x) (hg : LocallyLipschitzAt g x) :
-    LocallyLipschitzAt (fun y ↦ f y + g y) x := by
-  rcases locallyLipschitzAt_iff.mp hf with ⟨εf, hεf, Kf, hKf⟩
-  rcases locallyLipschitzAt_iff.mp hg with ⟨εg, hεg, Kg, hKg⟩
-  refine locallyLipschitzAt_iff.mpr ?_
-  refine ⟨min εf εg, lt_min hεf hεg, Kf + Kg, ?_⟩
-  -- Intersect the two closed-ball witnesses and add the branchwise distance estimates.
-  refine LipschitzOnWith.of_dist_le_mul
-    (s := Metric.closedBall x (min εf εg))
-    (f := fun y ↦ f y + g y)
-    (K := Kf + Kg) fun y hy z hz ↦ ?_
-  have hyf : y ∈ Metric.closedBall x εf :=
-    Metric.closedBall_subset_closedBall (min_le_left _ _) hy
-  have hzf : z ∈ Metric.closedBall x εf :=
-    Metric.closedBall_subset_closedBall (min_le_left _ _) hz
-  have hyg : y ∈ Metric.closedBall x εg :=
-    Metric.closedBall_subset_closedBall (min_le_right _ _) hy
-  have hzg : z ∈ Metric.closedBall x εg :=
-    Metric.closedBall_subset_closedBall (min_le_right _ _) hz
-  calc
-    dist (f y + g y) (f z + g z)
-        ≤ dist (f y) (f z) + dist (g y) (g z) := by
-            simpa [dist_eq_norm, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-              dist_add_add_le (f y) (g y) (f z) (g z)
-    _ ≤ Kf * dist y z + Kg * dist y z := add_le_add
-          (hKf.dist_le_mul y hyf z hzf) (hKg.dist_le_mul y hyg z hzg)
-    _ = (Kf + Kg) * dist y z := by ring
-
 /-- A finite sum of locally Lipschitz scalar fields is
 locally Lipschitz at `x`. -/
 public theorem LocallyLipschitzAt.finsetSum_real
@@ -479,6 +447,6 @@ public theorem LocallyLipschitzAt.finsetSum_real
         ih (fun j hj ↦ h_local j (by simp [hj]))
       -- The `Finset.cons` formula rewrites the larger finite sum as one new summand plus the tail.
       simpa [Finset.sum_cons, hi] using
-        LocallyLipschitzAt.add_real hi_local ht_local
+        LocallyLipschitzAt.add hi_local ht_local
 
 end

@@ -43,7 +43,7 @@ class IsMinimalLiftingOf
 a minimal lifting when the continuous coefficient `ψ` is held fixed. -/
 theorem IsMinimalValidGomoryJohnsonPair.toIsMinimalLiftingOf
     {f : Fin q → ℝ} {π ψ : (Fin q → ℝ) → ℝ}
-    (hπψ : IsMinimalValidGomoryJohnsonPair f π ψ) :
+    [hπψ : IsMinimalValidGomoryJohnsonPair f π ψ] :
     IsMinimalLiftingOf f π ψ := by
   refine
     { toIsValidGomoryJohnsonPair := hπψ.toIsValidGomoryJohnsonPair
@@ -51,12 +51,7 @@ theorem IsMinimalValidGomoryJohnsonPair.toIsMinimalLiftingOf
   intro π' hπ' hle
   exact (hπψ.eq_of_le hπ' hle (fun r ↦ le_rfl)).1
 
-/-- Pair minimality implies minimality of the lifting with the same continuous coefficient. -/
-instance IsMinimalValidGomoryJohnsonPair.instIsMinimalLiftingOf
-    {f : Fin q → ℝ} {π ψ : (Fin q → ℝ) → ℝ}
-    [hπψ : IsMinimalValidGomoryJohnsonPair f π ψ] :
-    IsMinimalLiftingOf f π ψ :=
-  hπψ.toIsMinimalLiftingOf
+attribute [instance] IsMinimalValidGomoryJohnsonPair.toIsMinimalLiftingOf
 
 /-- A valid lifting `pi_l` of `ψ` is minimal if each `pi_l d` is the least valid scalar
 coefficient for the one-column relaxation in direction `d`. -/
@@ -513,11 +508,11 @@ private lemma trivialLiftingNonnegativeOfContinuousValid
     -- Every translate is another point of `ℝ^q`, so the global nonnegativity theorem applies.
     exact continuousValidFunctionNonnegative hψ (fun i ↦ r i + (w i : ℝ))
 
-/-- If `ψ` is valid for the continuous relaxation `R_f`, then the trivial lifting assigns
-nonnegative coefficients to integer columns and satisfies the mixed cut inequality for `f`. -/
-private theorem trivialLiftingIsLiftingOfContinuousValid
-    {f : Fin q → ℝ}
-    {ψ : (Fin q → ℝ) → ℝ}
+/-- If `ψ` is a valid function for the continuous relaxation `R_f`, then the trivial lifting of `ψ`
+is a Gomory–Johnson lifting of `ψ`. -/
+theorem trivial_lifting_is_lifting
+    (f : Fin q → ℝ)
+    (ψ : (Fin q → ℝ) → ℝ)
     (hψ : IsValidFunctionForContinuousInfiniteRelaxation f ψ) :
     IsValidGomoryJohnsonPair f (trivial_lifting ψ) ψ := by
   refine
@@ -540,7 +535,7 @@ private lemma trivialLiftingNonnegativeOfExistsMinimal
   rcases hexists with ⟨π, hπ⟩
   -- Defer the pointwise nonnegativity to the direct validity theorem for the trivial lifting.
   exact
-    (trivialLiftingIsLiftingOfContinuousValid
+    (trivial_lifting_is_lifting f ψ
       (hψ := IsValidGomoryJohnsonPair.toContinuousValidFunction
         hπ.toIsValidGomoryJohnsonPair)).nonneg r
 
@@ -612,17 +607,8 @@ theorem trivialLiftingIsLiftingOfExistsMinimal
   rcases hexists with ⟨π, hπ⟩
   -- The existence hypothesis is only used to recover continuous validity of `ψ`.
   simpa using
-    (trivialLiftingIsLiftingOfContinuousValid
+    (trivial_lifting_is_lifting f ψ
       (hψ := IsValidGomoryJohnsonPair.toContinuousValidFunction hπ.toIsValidGomoryJohnsonPair))
-
-/-- If `ψ` is a valid function for the continuous relaxation `R_f`, then the trivial lifting of `ψ`
-is a Gomory–Johnson lifting of `ψ`. -/
-theorem trivial_lifting_is_lifting
-    (f : Fin q → ℝ)
-    (ψ : (Fin q → ℝ) → ℝ)
-    (hψ : IsValidFunctionForContinuousInfiniteRelaxation f ψ) :
-    IsValidGomoryJohnsonPair f (trivial_lifting ψ) ψ := by
-  simpa using trivialLiftingIsLiftingOfContinuousValid (f := f) (ψ := ψ) hψ
 
 /-- Scalar Gomory–Johnson validity is validity in dimension one with constant shift `f` and
 coefficient functions evaluated at coordinate zero. -/

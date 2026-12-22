@@ -64,11 +64,11 @@ lemma exists_smul_mulVec_mem_latticeBall {Ω} (hΩ : IsCompact Ω) : ∃ c ≠ (
   let x := g⁻¹ * V.ratEmbed γ * g'; x.2 ∈ Ω → (∀ w, ‖(x.1 w).1.1‖ ≤ R) →
     ∀ y ∈ (V.move g').baseLattice,
   (c : E) • γ *ᵥ y ∈ (V.move g).latticeBall (c * R * ‖(V.move g').archCoords y‖) := by
-  peel exists_natCast_smul_mem_of_isCompact E (hΩ.image_auto (·.1.1))
-    (isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem)
+  refine (exists_natCast_smul_mem_of_isCompact E (hΩ.image_auto (·.1.1))
+    (isOpen_Ô.matrix.mem_nhds (Ô E).matrix.zero_mem)).imp fun _ ↦ .imp_right fun hm ↦ ?_
   use fun h r _ k ↦ (mem_and_norm_le_of_vecAtPoint _ _ _ (G.mat (_ * _)) _ r
     (by simp [move_vecAtPoint, ← ratEmbed_mulVec_vecAtPoint, ← G.mat_mul])).imp_left
-    (· (this _ ⟨_, h, rfl⟩) k)
+    (· (hm _ ⟨_, h, rfl⟩) k)
 
 /-- If a, b lie in the lattice of V and ‖a‖‖b‖ < 1, then h(a,b) = aᴴJb = 0. -/
 lemma form_eq_zero_of_norm_mul_lt_one {a b} (ha : a ∈ V.baseLattice) (hb :

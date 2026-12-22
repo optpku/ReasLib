@@ -61,7 +61,7 @@ theorem integralZeroSignFunctional_vertex {X : Type u} [TopologicalSpace X]
 variable {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
   (A B : Set X) [ContractibleSpace A] [ContractibleSpace B]
   (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = Set.univ)
-  (s : C(subspaceIntersection A B, ULift.{u} Bool)) (b : Bool)
+  (s : C(Set.subspaceIntersection A B, ULift.{u} Bool)) (b : Bool)
 
 def integralHomologyOneCoverSignFunctional : integralSingularHomology 1 X →ₗ[ℤ] ℤ :=
   (integralZeroSignFunctional s b).comp ((Submodule.subtype _).comp
@@ -74,9 +74,9 @@ theorem integralHomologyOneCoverSignFunctional_apply
     (zB : integralSingularCoefficients ⟶ (integralSingularChains B).X 1)
     (hsplit : zA ≫ (integralSingularChainMap (singularSubspaceInclusion A)).f 1 +
       zB ≫ (integralSingularChainMap (singularSubspaceInclusion B)).f 1 = z)
-    (x₀ x₁ : subspaceIntersection A B)
+    (x₀ x₁ : Set.subspaceIntersection A B)
     (ha : integralChainHom 0 (integralVertexChain x₁ - integralVertexChain x₀) ≫
-        (integralSingularChainMap (singularSubspaceInclusion (subspaceIntersection A B))).f 0 =
+        (integralSingularChainMap (singularSubspaceInclusion (Set.subspaceIntersection A B))).f 0 =
       zB ≫ (integralSingularChains B).d 1 0) :
     integralHomologyOneCoverSignFunctional A B hA hB hcover s b
       (integralHomologyClassOf 0 z hz) =

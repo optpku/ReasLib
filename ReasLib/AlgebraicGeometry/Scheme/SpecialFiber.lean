@@ -48,7 +48,7 @@ instance instIsClosedImmersionSpecialFiber
     {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of R)) :
     IsClosedImmersion (f.fiberι (IsLocalRing.closedPoint R)) := by
-  letI : IsClosedImmersion
+  let : IsClosedImmersion
       ((Spec (CommRingCat.of R)).fromSpecResidueField (IsLocalRing.closedPoint R)) :=
     isClosed_singleton_iff_isClosedImmersion.mp (IsLocalRing.isClosed_singleton_closedPoint R)
   change IsClosedImmersion (Limits.pullback.fst f

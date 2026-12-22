@@ -18,7 +18,7 @@ private abbrev PosE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev PosS2 := Metric.sphere (0 : PosE3) 1
 private abbrev PosIC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev PosIR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ PosE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def positiveCuttingCollarInclusion (B : ℝ) : positiveCuttingCylinder B → PosS2 × Ico (0 : ℝ) B :=
   fun q => (q.val.1, ⟨q.val.2, q.property.1.le, q.property.2⟩)
@@ -59,9 +59,9 @@ theorem cuttingPositiveCylinderMap_mfderiv {δ : ℝ} (hδ : 0 < δ) (b : Bool)
     (q : positiveCuttingCylinder (cuttingCollarWidth δ)) :
     mfderiv PosIC PosIC (cuttingPositiveCylinderMap hδ b) q =
       mfderiv PosIC PosIC (cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-        (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)) q.val := by
+        (Bool.realSign b) (Bool.realSign b) (Bool.realSign_sq b)) q.val := by
   let D := cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-    (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)
+    (Bool.realSign b) (Bool.realSign b) (Bool.realSign_sq b)
   have hκ := cuttingPositiveCylinderMap_contMDiff hδ b
   have hl := mfderiv_comp q
     ((contMDiff_subtype_val (I := PosIC) (U := bufferedCylinder δ) (n := ∞)).mdifferentiableAt (by simp))
@@ -88,7 +88,7 @@ theorem cuttingPositiveCylinderMap_isLocalDiffeomorph {δ : ℝ} (hδ : 0 < δ) 
   intro q
   rw [cuttingPositiveCylinderMap_mfderiv]
   exact ((cylinderAxialDiffeomorph (I := 𝓡 2) (M := PosS2)
-    (cuttingSign b) (cuttingSign b) (cuttingSign_sq b)).isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) q.val).injective
+    (Bool.realSign b) (Bool.realSign b) (Bool.realSign_sq b)).isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) q.val).injective
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H)

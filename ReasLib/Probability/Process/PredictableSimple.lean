@@ -311,7 +311,7 @@ private theorem not_mem_Ioo_between_orderEmbOfFin_consecutive
     have happly :
         ((B.orderIsoOfFin hB) ((B.orderIsoOfFin hB).symm ⟨x, hx⟩) : B) = ⟨x, hx⟩ :=
       (B.orderIsoOfFin hB).apply_symm_apply ⟨x, hx⟩
-    simpa [j] using congrArg Subtype.val happly
+    simp [j]
   have hij_left : i.castSucc < j := by
     exact (B.orderEmbOfFin hB).lt_iff_lt.mp (by simpa [hjx] using hxIoo.1)
   have hij_right : j < i.succ := by
@@ -336,7 +336,7 @@ private theorem le_orderEmbOfFin_last_of_mem
     have happly :
         ((B.orderIsoOfFin hB) ((B.orderIsoOfFin hB).symm ⟨x, hx⟩) : B) = ⟨x, hx⟩ :=
       (B.orderIsoOfFin hB).apply_symm_apply ⟨x, hx⟩
-    simpa [j] using congrArg Subtype.val happly
+    simp [j]
   have hj_last : j ≤ Fin.last n := Fin.le_last j
   simpa [hjx] using (B.orderEmbOfFin hB).monotone hj_last
 
@@ -370,7 +370,7 @@ private theorem add_mem_predictableSimpleProcesses {ℱ : Filtration NNReal mΩ}
     calc
       times 0 = B.min' (Finset.card_pos.mp hBpos) := by
         have hzero :=
-          Finset.orderEmbOfFin_zero (s := B) hBcard (by simpa [hBcard] using hBpos)
+          Finset.orderEmbOfFin_zero (s := B) hBcard (by simp)
         simpa [times] using hzero
       _ = 0 := hBmin
   have hTimesStrictMono : StrictMono times := (B.orderEmbOfFin hBcard).strictMono

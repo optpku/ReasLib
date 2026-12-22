@@ -37,7 +37,7 @@ variable {X Y : Scheme.{u}} (b : Y ⟶ X)
 abbrev preimage (U : X.Opens) : Y.Opens := RingedSpace.preimageOpen b.toShHom U
 
 def ringMap {U : X.Opens} {V : Y.Opens} (h : V ≤ preimage b U) : Γ(X, U) →+* Γ(Y, V) :=
-  (ActualAffineRestriction.ringMap Y h).comp
+  (Y.toRingedSpace.restrictionRingHom h).comp
     (RingedSpace.sectionsMapOnOpen b.toShHom U).hom
 
 abbrev push : Y.Modules ⥤ X.Modules := RingedSpace.Hom.pushforward b.toShHom

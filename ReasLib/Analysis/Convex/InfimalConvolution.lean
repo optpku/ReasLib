@@ -189,7 +189,7 @@ lemma infimalConvolution_eq_bot_of_exists_eq_bot (h₁ : E → EReal) (h₂ : E 
   -- Use the witness `u` in the defining infimum.
   rw [infimal_convolution_apply]
   apply le_antisymm
-  · exact iInf_le_of_le u (by simpa [hu])
+  · exact iInf_le_of_le u (by simp [hu])
   · exact bot_le
 
 /-- The infimal convolution of a proper convex extended-real-valued function with
@@ -495,24 +495,14 @@ theorem infimalConvolutionFamily_attains_iff_of_isEmpty
     rw [infimalConvolutionFamily_eq_indicator_of_isEmpty f]
     simp
 
-/-- A positive-dimensional real coordinate space contains a nonzero vector. -/
-private lemma exists_ne_zero_coordinate_vector
-    {n : ℕ} (hn : 0 < n) :
-    ∃ xStar : Fin n → ℝ, xStar ≠ 0 := by
-  classical
-  let i : Fin n := ⟨0, hn⟩
-  refine ⟨Pi.single i 1, ?_⟩
-  intro h
-  have hi := congrFun h i
-  simpa using hi
-
 /-- An empty sum cannot decompose every vector in positive dimension. -/
 private lemma not_forall_exists_empty_split
     {n : ℕ} (hn : 0 < n) :
     ¬ (∀ xStar : Fin n → ℝ,
         ∃ xStarFamily : Fin 0 → Fin n → ℝ, (∑ i, xStarFamily i) = xStar) := by
   intro hall
-  obtain ⟨x, hx⟩ := exists_ne_zero_coordinate_vector hn
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨x, hx⟩ := exists_ne (0 : Fin n → ℝ)
   exact no_split_of_isEmpty_of_ne_zero hx (hall x)
 
 /-- The infimal convolution of an empty family cannot attain at every vector in
@@ -538,7 +528,8 @@ private lemma exists_nonattaining_empty_family
         (∑ i, xStarFamily i) = xStar ∧
           infimalConvolutionFamily g xStar =
             ∑ i, g i (xStarFamily i) := by
-  obtain ⟨x, hx⟩ := exists_ne_zero_coordinate_vector hn
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  obtain ⟨x, hx⟩ := exists_ne (0 : Fin n → ℝ)
   exact ⟨x, fun h => hx ((infimalConvolutionFamily_attains_iff_of_isEmpty g x).mp h)⟩
 
 /-- The alternative between value `⊤` and an attaining split gives a split at
@@ -608,7 +599,7 @@ lemma infimalConvolutionFamily_attains_of_eq_top {ι X : Type*} [Fintype ι] [Ad
   have hsum : Finset.univ.sum u = x := by
     calc
       Finset.univ.sum u = u i₀ := Finset.sum_eq_single i₀
-        (fun i _ hi => if_neg hi) (by simp)
+        (fun i _ hi => ite_eq_right hi) (by simp)
       _ = x := by simp [u]
   refine ⟨u, hsum, le_antisymm ?_ ?_⟩
   · rw [infimalConvolutionFamily_apply]

@@ -191,9 +191,9 @@ theorem restrictCardinalLE_hasCardinalLE (J : Precoverage C) (κ : Cardinal.{wκ
 theorem isSite_restrictCardinalLE {J : Precoverage C} [J.IsSite]
     {κ : Cardinal.{wκ}} (hκ : ℵ₀ ≤ κ) : (J.restrictCardinalLE κ).IsSite :=
   by
-    letI : (cardinalLE C κ).HasIsos :=
+    let : (cardinalLE C κ).HasIsos :=
       hasIsos_cardinalLE (Cardinal.one_le_aleph0.trans hκ)
-    letI : Fact (Order.succ κ).IsRegular := ⟨Cardinal.isRegular_succ hκ⟩
+    let : Fact (Order.succ κ).IsRegular := ⟨Cardinal.isRegular_succ hκ⟩
     refine
       { toHasIsos := (inferInstance : (J ⊓ cardinalLE C κ).HasIsos)
         toHasPullbacks := ⟨fun f hR ↦ J.hasPullbacks_of_mem f hR.1⟩
@@ -217,7 +217,7 @@ theorem isSite_restrictCardinalLE {J : Precoverage C} [J.IsSite]
       refine ⟨IsStableUnderPullbackArrows.pullbackArrows_mem f hR.1, ?_⟩
       apply mem_cardinalLE_iff_hasCardinalLT.mpr
       have h := mem_cardinalLE_iff_hasCardinalLT.mp hR.2
-      haveI (i : R.uncurry) : Limits.HasPullback i.1.2 f := R.hasPullback f i.2
+      have (i : R.uncurry) : Limits.HasPullback i.1.2 f := R.hasPullback f i.2
       refine h.of_surjective
         (fun i ↦ ⟨⟨Limits.pullback i.1.2 f, Limits.pullback.snd i.1.2 f⟩,
           Presieve.pullbackArrows.mk _ _ i.2⟩) ?_

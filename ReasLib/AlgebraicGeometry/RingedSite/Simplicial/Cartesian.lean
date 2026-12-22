@@ -27,8 +27,6 @@ public import ReasLib.CategoryTheory.Functor.Derived.Composition.Left
 Restriction comparisons for module sheaves and their unbounded derived categories.
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor RingedSite ComplexShape

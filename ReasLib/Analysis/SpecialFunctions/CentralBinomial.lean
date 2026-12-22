@@ -103,7 +103,7 @@ theorem tendsto_sqrt_mul_centralBinom_div_four_pow :
     · ext n
       field_simp [ne_of_gt (Real.Wallis.W_pos n)]
       congr 1
-      simpa [mul_comm]
+      simp [mul_comm]
     · field_simp [Real.pi_ne_zero]
   have hsq :
       Tendsto (fun n : ℕ ↦ (a n) ^ (2 : ℕ)) atTop (nhds (1 / Real.pi)) := by

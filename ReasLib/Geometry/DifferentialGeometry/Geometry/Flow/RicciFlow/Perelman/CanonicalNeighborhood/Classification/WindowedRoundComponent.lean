@@ -80,12 +80,12 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_round_component
   have hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_left hdE hE.le
     rwa [mul_inv_cancel₀ hE.ne'] at hh
-  have hbuffer : 2 * (2 * C1) ≤ modelRadius delta := by
+  have hbuffer : 2 * (2 * C1) ≤ Real.invSqrt delta := by
     calc
-      2 * (2 * C1) = modelRadius ((4 * C1)⁻¹ ^ 2) := by
-        rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
+      2 * (2 * C1) = Real.invSqrt ((4 * C1)⁻¹ ^ 2) := by
+        rw [Real.invSqrt, Real.sqrt_sq (by positivity), inv_inv]
         ring
-      _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
+      _ ≤ Real.invSqrt delta := Real.invSqrt_anti W.eps_pos hdradius
   let K : CanonicalWitness W.model.S eta (2 * C1) C2 W.model.basepoint 0 :=
     K0.enlargeConstants (by linarith) le_rfl
   have hKuniv : K.domain.carrier = univ := hK0univ

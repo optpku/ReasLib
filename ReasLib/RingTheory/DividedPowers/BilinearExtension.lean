@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.RingTheory.DividedPowers.Predecessor
 public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.Algebra.Ring.MinimalAxioms
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
@@ -19,8 +20,7 @@ For a commutative ring `A`, two `A`-modules `M` and `N`, and a bilinear map
 The product combines the scalar product and the scalar actions with the contribution
 `q m m' + q m' m` in the third component.
 
-The module also defines the divided powers with indices shifted down by one or two,
-setting the value to zero when the shifted index would be negative.
+The shifted divided powers used for this extension are defined in `DividedPowers.Predecessor`.
 -/
 
 @[expose] public section
@@ -77,14 +77,6 @@ instance instMul : Mul (BilinearExtension A M N q) where
 /-- The unit for the explicit triple multiplication. -/
 instance instOne : One (BilinearExtension A M N q) where
   one := ofTriple q (1, 0, 0)
-
-/-- The predecessor divided power, with the negative index convention interpreted as zero. -/
-def dpowPred {I : Ideal A} (gamma : DividedPowers I) (n : ℕ) (x : A) : A :=
-  if n = 0 then 0 else gamma.dpow (n - 1) x
-
-/-- The twice-predecessor divided power, with negative indices interpreted as zero. -/
-def dpowPredTwo {I : Ideal A} (gamma : DividedPowers I) (n : ℕ) (x : A) : A :=
-  if n < 2 then 0 else gamma.dpow (n - 2) x
 
 end BilinearExtension
 end DividedPowers

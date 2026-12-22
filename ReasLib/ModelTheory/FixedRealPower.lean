@@ -102,7 +102,7 @@ inductive PowerSymbol : ℕ → Type
   Relations := fun _ ↦ Empty
 
 /-- Interpret each fixed power on positive inputs and extend by zero. -/
-@[expose] noncomputable instance powerStructure : powerLanguage.Structure ℝ where
+noncomputable instance powerStructure : powerLanguage.Structure ℝ where
   funMap {_} symbol := match symbol with
     | .power exponent => fun point ↦ if 0 < point 0 then point 0 ^ exponent else 0
   RelMap symbol := Empty.elim symbol
@@ -121,7 +121,7 @@ abbrev ringInclusion : Language.ring →ᴸ language := Language.LHom.sumInl
 
 /-- The expanded language on the reals uses the ordinary ring operations and
 the zero-extended unary real powers. -/
-@[expose] noncomputable instance languageStructure : language.Structure ℝ :=
+noncomputable instance languageStructure : language.Structure ℝ :=
   @Language.sumStructure Language.ring powerLanguage ℝ
     (Ring.compatibleRingOfRing ℝ).toStructure powerStructure
 

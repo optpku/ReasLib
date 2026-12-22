@@ -419,10 +419,8 @@ attribute [fun_prop] Primrec Computable
 attribute [fun_prop] Primrec.const Primrec.id Primrec.fst Primrec.snd Primrec.comp Primrec.pair Primrec.succ Primrec.encode Primrec.ofNat
 attribute [fun_prop] Computable.const Computable.id Computable.fst Computable.snd Computable.comp Computable.pair
 
-@[fun_prop] theorem pr_add {α} [Primcodable α] {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => f a + g a) := Primrec.nat_add.comp hf hg
-@[fun_prop] theorem pr_mul {α} [Primcodable α] {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
-    Primrec (fun a => f a * g a) := Primrec.nat_mul.comp hf hg
+attribute [fun_prop] pr_add pr_mul
+
 @[fun_prop] theorem pr_sub {α} [Primcodable α] {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :
     Primrec (fun a => f a - g a) := Primrec.nat_sub.comp hf hg
 @[fun_prop] theorem pr_div {α} [Primcodable α] {f g : α → ℕ} (hf : Primrec f) (hg : Primrec g) :

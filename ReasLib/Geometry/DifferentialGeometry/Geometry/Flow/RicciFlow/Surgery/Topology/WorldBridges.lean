@@ -24,8 +24,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem finrank_threeSpace_eq_three : Module.finrank ℝ ThreeSpace = 3 := by simp
-
 noncomputable def _root_.DifferentialGeometry.ManifoldOrientation.ofSmoothOrientation {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel M) :
@@ -159,16 +157,6 @@ theorem nonempty_terminalLimitMetric_of_metricCutCapEvent {P Q : OrientedThreeSt
     Nonempty E.incoming.TerminalLimitMetric :=
   ⟨E.terminal⟩
 
-private noncomputable def threeSpaceSmoothOrientation :
-    DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel ThreeSpace :=
-  DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
-    (Orientation.reindex ℝ ThreeSpace (finCongr finrank_threeSpace_eq_three).symm
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
-
-theorem nonempty_tangentOrientationSection_threeSpace :
-    Nonempty (TangentOrientationSection ThreeSpace) :=
-  ⟨DifferentialGeometry.ManifoldOrientation.ofSmoothOrientation threeSpaceSmoothOrientation⟩
-
 private noncomputable def sphereThreeSmoothOrientation :
     DifferentialGeometry.Topology.Manifold.SmoothOrientation ThreeModel (Sphere 3) :=
   DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation ThreeModel
@@ -221,7 +209,6 @@ theorem _root_.DifferentialGeometry.ManifoldOrientation.ofSmoothOrientation_appl
         ThreeModel o)) x)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
 
 end
 

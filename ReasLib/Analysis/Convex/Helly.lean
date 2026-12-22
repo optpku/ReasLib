@@ -106,7 +106,7 @@ private lemma small_intersection_nonempty
     omega
   rcases hs_cases with hs_zero | hs_one | hs_two
   · -- The empty subfamily intersects to `univ`.
-    simpa [Finset.card_eq_zero.mp hs_zero]
+    simp [Finset.card_eq_zero.mp hs_zero]
   · -- Rewrite the singleton subfamily and invoke the dedicated helper.
     rcases Finset.card_eq_one.mp hs_one with ⟨i, rfl⟩
     exact singleton_intersection_nonempty J hpair i

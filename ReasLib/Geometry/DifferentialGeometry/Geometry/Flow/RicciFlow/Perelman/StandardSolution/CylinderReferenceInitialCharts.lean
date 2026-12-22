@@ -23,7 +23,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def cylinderReferenceOpenCylinder (L : ℝ) : Opens Q :=
   ⟨cylinderReferenceCopy.equiv.symm ⁻¹' (openCylinder L : Set C),

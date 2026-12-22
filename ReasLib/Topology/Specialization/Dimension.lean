@@ -243,7 +243,7 @@ protected noncomputable def IsDimensionFunction.gradeOrder {δ : X → ℤ}
       (fun heq ↦ hxy.ne (ofEquiv.injective heq).symm)
   covBy_grade := by
     intro x y hxy
-    letI : T0Space X := hδ.t0Space
+    let : T0Space X := hδ.t0Space
     have himmediate : IsImmediateSpecialization (ofEquiv y) (ofEquiv x) :=
       isImmediateSpecialization_iff_covBy.mpr hxy
     exact Order.covBy_iff_add_one_eq.mpr

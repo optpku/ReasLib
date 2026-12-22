@@ -11,8 +11,6 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.Module.Derived.Pullback
 
 /-! # Composition isomorphisms for derived module pullback -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Functor

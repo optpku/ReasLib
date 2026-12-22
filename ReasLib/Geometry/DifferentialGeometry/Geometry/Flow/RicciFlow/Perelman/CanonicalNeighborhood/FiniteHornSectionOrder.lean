@@ -19,11 +19,8 @@ open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 
-local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-local instance : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-  (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-    (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-    (by norm_num : (0 : ℝ) ≤ 1))
+open scoped EuclideanSpace
+attribute [local instance] sphere_connectedSpace
 
 private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : T.height (T.map (p, q)) = q := by

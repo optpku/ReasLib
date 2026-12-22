@@ -41,10 +41,10 @@ attribute [local instance] spherePuncture_contractible
 theorem exists_cubeSphereFundamentalClass_cover_intersection_chain
     (v : Metric.sphere (0 : liftedSphereSpace.{u} 2) 1) :
     ∃ (a : integralSingularCoefficients ⟶
-        (integralSingularChains (subspaceIntersection
+        (integralSingularChains (Set.subspaceIntersection
           ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
           ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)))).X 2)
-      (ha : a ≫ (integralSingularChains (subspaceIntersection
+      (ha : a ≫ (integralSingularChains (Set.subspaceIntersection
         ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
         ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)))).d 2 1 = 0),
       integralHomologyContractibleCoverEquiv 1
@@ -54,11 +54,11 @@ theorem exists_cubeSphereFundamentalClass_cover_intersection_chain
           (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeClass
             (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose
               (liftedSphereHomeomorph 2).toHomotopyEquiv.toFun (cubeSphereCollapse 2))) =
-        (((integralSingularChains (subspaceIntersection
+        (((integralSingularChains (Set.subspaceIntersection
           ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
           ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)))).liftCycles a 1
           ((ComplexShape.down ℕ).next_eq' (by rfl)) ha ≫
-          (integralSingularChains (subspaceIntersection
+          (integralSingularChains (Set.subspaceIntersection
             ({v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1))
             ({-v}ᶜ : Set (Metric.sphere (0 : liftedSphereSpace.{u} 2) 1)))).homologyπ 2)
           (ULift.up 1)) := by

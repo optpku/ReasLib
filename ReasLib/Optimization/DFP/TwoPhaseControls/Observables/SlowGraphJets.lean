@@ -268,7 +268,7 @@ theorem slowGraphObservableJets (i : Fin 13) :
             (-2 * ε ^ 2 - (122 / 5) * ε ^ 5 + (88 / 15) * ε ^ 6)) =O[nhds 0]
           (fun ε : ℝ ↦ ε ^ (6 + 1)) := by
       simpa [CompleteTwoLegObservables.coordinates, DFP.TwoLeg.observableCoordinates] using
-        DFP.TwoLeg.EndpointAngleJet.slowFirst
+        DFP.TwoLeg.EndpointAngleJet.slowFirstRemainder
     have hjet := slowObservableCoordinateJet_eq_of_remainder 6 6
       (fun ε : ℝ ↦ -2 * ε ^ 2 - (122 / 5) * ε ^ 5 + (88 / 15) * ε ^ 6)
       hmodel hremainder
@@ -282,7 +282,7 @@ theorem slowGraphObservableJets (i : Fin 13) :
             (-ε ^ 2 - (104 / 5) * ε ^ 5 + (71 / 15) * ε ^ 6)) =O[nhds 0]
           (fun ε : ℝ ↦ ε ^ (6 + 1)) := by
       simpa [CompleteTwoLegObservables.coordinates, DFP.TwoLeg.observableCoordinates] using
-        DFP.TwoLeg.EndpointAngleJet.slowSecond
+        DFP.TwoLeg.EndpointAngleJet.slowSecondRemainder
     have hjet := slowObservableCoordinateJet_eq_of_remainder 7 6
       (fun ε : ℝ ↦ -ε ^ 2 - (104 / 5) * ε ^ 5 + (71 / 15) * ε ^ 6)
       hmodel hremainder

@@ -32,8 +32,8 @@ theorem locallyCompactSpace_iff_weaklyLocallyCompactSpace [R1Space X] :
     LocallyCompactSpace X ↔ WeaklyLocallyCompactSpace X := by
   constructor
   · intro h
-    letI := h
+    let := h
     infer_instance
   · intro h
-    letI := h
+    let := h
     infer_instance

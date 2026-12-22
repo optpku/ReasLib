@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Optimization.NetworkFlow.ResidualPath
+import all ReasLib.Optimization.NetworkFlow.Augmentation
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.List.Chain
 import Mathlib.Data.Multiset.Count
@@ -129,6 +130,7 @@ private lemma sap_rank_eq_bound_of_no_residual_path
 
 end
 
+omit [Fintype A] [DecidableEq A] in
 /-- Every arc on a shortest residual `s,t`-path is relevant in the
 rank decomposition. -/
 private lemma memShortestResidualPathIsRelevant
@@ -140,34 +142,6 @@ private lemma memShortestResidualPathIsRelevant
   -- equality used by `relevant_edge_count`.
   refine ⟨hPshort.1.2.1 a ha, ?_⟩
   exact shortestResidualPathMemberTotalEquality tail head c x hst hPshort ha
-
-/-- A positive forward-use count recovers a concrete forward traversal
-of the same original edge on the augmenting path. -/
-private lemma existsForwardResidualUseOfCountPos
-    {P : List (ResidualArc A)} {e : A}
-    (hcount : 0 < residual_forward_use_count P e) :
-    ∃ a ∈ P, a.edge = e ∧ a.orientation = .forward := by
-  -- Convert the list count to the multiset positivity criterion to recover a path witness.
-  have hcount' :
-      0 < Multiset.countP (fun a : ResidualArc A ↦ a.edge = e ∧ a.orientation = .forward)
-        (P : Multiset (ResidualArc A)) := by
-    simpa [residual_forward_use_count] using hcount
-  rcases Multiset.countP_pos.mp hcount' with ⟨a, haP, hae, haori⟩
-  exact ⟨a, by simpa using haP, hae, haori⟩
-
-/-- A positive backward-use count recovers a concrete backward traversal
-of the same original edge on the augmenting path. -/
-private lemma existsBackwardResidualUseOfCountPos
-    {P : List (ResidualArc A)} {e : A}
-    (hcount : 0 < residual_backward_use_count P e) :
-    ∃ a ∈ P, a.edge = e ∧ a.orientation = .backward := by
-  -- Convert the list count to the multiset positivity criterion to recover a path witness.
-  have hcount' :
-      0 < Multiset.countP (fun a : ResidualArc A ↦ a.edge = e ∧ a.orientation = .backward)
-        (P : Multiset (ResidualArc A)) := by
-    simpa [residual_backward_use_count] using hcount
-  rcases Multiset.countP_pos.mp hcount' with ⟨a, haP, hae, haori⟩
-  exact ⟨a, by simpa using haP, hae, haori⟩
 
 omit [Fintype V] in
 /-- If a residual arc is active after a shortest augmenting-path step
@@ -231,10 +205,10 @@ private lemma newActiveResidualArcReversesPathArc
         linarith
       have hbackward_pos : 0 < residual_backward_use_count P a.edge :=
         Nat.pos_of_ne_zero hbackward_ne_zero
-      rcases existsBackwardResidualUseOfCountPos hbackward_pos with ⟨b, hbP, hbe, hbori⟩
+      rcases exists_backward_residual_use_of_count_pos hbackward_pos with ⟨b, hbP, hbe, hbori⟩
       refine ⟨b, hbP, hbe, ?_, ?_⟩
-      · simpa [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
-      · simpa [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
+      · simp [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
+      · simp [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
   | backward =>
       -- A newly active backward residual arc forces a net positive use-count gap, hence some
       -- forward traversal of the same original edge on the augmenting path.
@@ -274,10 +248,10 @@ private lemma newActiveResidualArcReversesPathArc
         linarith
       have hforward_pos : 0 < residual_forward_use_count P a.edge :=
         Nat.pos_of_ne_zero hforward_ne_zero
-      rcases existsForwardResidualUseOfCountPos hforward_pos with ⟨b, hbP, hbe, hbori⟩
+      rcases exists_forward_residual_use_of_count_pos hforward_pos with ⟨b, hbP, hbe, hbori⟩
       refine ⟨b, hbP, hbe, ?_, ?_⟩
-      · simpa [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
-      · simpa [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
+      · simp [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
+      · simp [ResidualArc.tail, ResidualArc.head, hori, hbori, hbe]
 
 /-- Every residual arc that is active after a shortest augmenting-path
 step still satisfies the old source-distance triangle inequality in the pre-augmentation
@@ -353,7 +327,7 @@ private lemma oldSourceDistanceLeOfStepPath
               refine ⟨by simp, ?_, ?_, ?_, hchain'.2⟩
               · intro z hz
                 exact hP_active z (by simp [hz])
-              · simpa [hchain'.1]
+              · simp [hchain'.1]
               · simpa using hP_last
             have hrec :=
               ih (u := ResidualArc.head tail head a) (n := n + 1) ha_bound hsuffix
@@ -452,7 +426,7 @@ private lemma oldSinkDistanceLeOfStepPath
               refine ⟨by simp, ?_, ?_, ?_, hchain'.2⟩
               · intro z hz
                 exact hP_active z (by simp [hz])
-              · simpa [hchain'.1]
+              · simp [hchain'.1]
               · simpa using hP_last
             have hrec :=
               ih (u := ResidualArc.head tail head a) (n := n) hv hsuffix
@@ -465,7 +439,7 @@ private lemma oldSinkDistanceLeOfStepPath
                   (a := a) (hP_active a (by simp))
               _ ≤ (b :: Q).length + n + 1 := Nat.add_le_add_right hrec 1
               _ = (a :: b :: Q).length + n := by
-                simp [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+                simp [Nat.add_left_comm, Nat.add_comm]
 
 /-- A shortest augmenting-path step cannot decrease any residual
 distance measured to the fixed sink `t`. -/
@@ -573,6 +547,7 @@ private lemma relevantResidualArcOfEqualDistanceAfterStep
       omega
     exact False.elim this
 
+omit [Fintype A] in
 /-- A shortest residual path cannot use the opposite residual
 orientation of one of its member edges elsewhere on the same path. -/
 private lemma oppositeResidualUseCountZeroOfShortestPathMember
@@ -588,7 +563,7 @@ private lemma oppositeResidualUseCountZeroOfShortestPathMember
   | forward =>
       by_contra hcount
       have hcount_pos : 0 < residual_backward_use_count P a.edge := Nat.pos_of_ne_zero hcount
-      rcases existsBackwardResidualUseOfCountPos hcount_pos with ⟨b, hbP, hbe, hbori⟩
+      rcases exists_backward_residual_use_of_count_pos hcount_pos with ⟨b, hbP, hbe, hbori⟩
       have ha_labels :=
         shortestResidualPathMemberDistanceEqualities tail head c x hst hPshort ha
       have hb_labels :=
@@ -601,7 +576,7 @@ private lemma oppositeResidualUseCountZeroOfShortestPathMember
   | backward =>
       by_contra hcount
       have hcount_pos : 0 < residual_forward_use_count P a.edge := Nat.pos_of_ne_zero hcount
-      rcases existsForwardResidualUseOfCountPos hcount_pos with ⟨b, hbP, hbe, hbori⟩
+      rcases exists_forward_residual_use_of_count_pos hcount_pos with ⟨b, hbP, hbe, hbori⟩
       have ha_labels :=
         shortestResidualPathMemberDistanceEqualities tail head c x hst hPshort ha
       have hb_labels :=
@@ -677,6 +652,7 @@ private lemma bottleneckPathArcInactiveAfterAugment
         nlinarith [hbcap', hε_pos, hback_one]
       exact (not_lt_of_ge hnonpos) hnew
 
+omit [Fintype A] [DecidableEq A] in
 /-- A relevant residual arc forces the source label to increase by one
 along the arc and the sink label to decrease by one. -/
 private lemma relevantResidualArcDistanceEqualities
@@ -713,6 +689,7 @@ private lemma relevantResidualArcDistanceEqualities
     omega
   exact ⟨Nat.le_antisymm htriangle.1 hsource_lower, Nat.le_antisymm htriangle.2 hsink_lower⟩
 
+omit [Fintype A] [DecidableEq A] in
 /-- One original edge cannot be relevant in both residual orientations
 at the same time, because relevance forces contradictory source-label increments. -/
 private lemma notBothOrientationsRelevantOnSameEdge
@@ -824,6 +801,7 @@ private lemma sap_rank_le_bound
 
 end
 
+omit [DecidableEq A] in
 /-- If a residual `s,t`-path exists between distinct terminals, the rank is strictly below
 its terminal value `|V| |A|`. -/
 private lemma sap_rank_lt_bound_of_path
@@ -867,7 +845,7 @@ private lemma sap_rank_lt_bound_of_path
       residualDistance tail head c x s t * Fintype.card A + Fintype.card A := by
       exact Nat.add_lt_add_left hsub_lt _
     _ = (residualDistance tail head c x s t + 1) * Fintype.card A := by
-      simpa [Nat.succ_mul, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+      simp [Nat.succ_mul, Nat.add_comm]
     _ ≤ Fintype.card V * Fintype.card A := by
       exact Nat.mul_le_mul_right _ (Nat.succ_le_of_lt hdist_lt)
 
@@ -1031,7 +1009,7 @@ private lemma sap_rank_strict_increase_of_step
           residualDistance tail head c x s t * Fintype.card A + Fintype.card A := by
           exact Nat.add_lt_add_left hsub_lt _
         _ = (residualDistance tail head c x s t + 1) * Fintype.card A := by
-          simpa [Nat.succ_mul, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+          simp [Nat.succ_mul, Nat.add_comm]
         _ ≤ residualDistance tail head c (augment_flow x ε P) s t * Fintype.card A := by
           exact Nat.mul_le_mul_right _ (Nat.succ_le_of_lt hdist_lt)
         _ ≤
@@ -1070,8 +1048,8 @@ theorem shortestAugmentingPath_iteration_bound
     -- Equal bounded ranks force equal stage indices because the ranks are strictly increasing.
     rcases lt_trichotomy i j with hij_lt | rfl | hij_gt
     · exfalso
-      let i' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨i.1, by simpa⟩
-      let j' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨j.1, by simpa⟩
+      let i' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨i.1, by simp⟩
+      let j' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨j.1, by simp⟩
       have hij_lt' : i' < j' := hij_lt
       have hltRanks :
           sap_rank tail head c s t (xs.get i) < sap_rank tail head c s t (xs.get j) := by
@@ -1082,8 +1060,8 @@ theorem shortestAugmentingPath_iteration_bound
       exact (Nat.ne_of_lt hltRanks) hEqRanks
     · rfl
     · exfalso
-      let i' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨i.1, by simpa⟩
-      let j' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨j.1, by simpa⟩
+      let i' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨i.1, by simp⟩
+      let j' : Fin (xs.map (fun x ↦ sap_rank tail head c s t x)).length := ⟨j.1, by simp⟩
       have hij_gt' : j' < i' := hij_gt
       have hltRanks :
           sap_rank tail head c s t (xs.get j) < sap_rank tail head c s t (xs.get i) := by

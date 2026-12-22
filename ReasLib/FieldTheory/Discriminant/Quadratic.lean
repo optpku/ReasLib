@@ -97,15 +97,14 @@ theorem discriminantEqZeroOfNotSeparable
     discriminant K L = SquareClassWithZero.mk K 0 := by
   have hdiscr_zero : Algebra.discr K (Module.finBasis K L) = 0 := by
     -- Local instance justification (proof-local temporary data): the quadratic degree makes the trace-matrix index type nonempty for the determinant computation.
-    haveI : Nonempty (Fin (Module.finrank K L)) := by
+    have : Nonempty (Fin (Module.finrank K L)) := by
       rw [Algebra.IsQuadraticExtension.finrank_eq_two K L]
       infer_instance
     rw [Algebra.discr_def]
     have hmatrix_zero : Algebra.traceMatrix K (Module.finBasis K L) = 0 := by
       ext i j
       simp [Algebra.traceMatrix_apply, Algebra.trace_eq_zero_of_not_isSeparable hsep]
-    simpa [hmatrix_zero] using
-      (Matrix.det_zero (n := Fin (Module.finrank K L)) (R := K))
+    simp [hmatrix_zero]
   calc
     discriminant K L = SquareClassWithZero.mk K (Algebra.discr K (Module.finBasis K L)) := by
       simpa using (discriminant_eq (K := K) (L := L) (Module.finBasis K L))
@@ -116,7 +115,7 @@ theorem notSeparableOfIsPurelyInseparable
     (hpure : IsPurelyInseparable K L) :
     ¬ Algebra.IsSeparable K L := by
   -- Local instance justification (proof-local temporary data): use the supplied hypothesis with the canonical surjectivity theorem.
-  letI : IsPurelyInseparable K L := hpure
+  let : IsPurelyInseparable K L := hpure
   intro hsep
   have htop : (⊥ : IntermediateField K L) = ⊤ := by
     apply top_unique
@@ -172,14 +171,14 @@ theorem existsSquareGeneratorOfIsPurelyInseparable
     (hpure : IsPurelyInseparable K L) :
     ∃ x : L, x ^ 2 ∈ (⊥ : IntermediateField K L) ∧ K⟮x⟯ = ⊤ := by
   -- Local instance justification (proof-local temporary data): the supplied hypothesis controls the element exponent of the selected generator.
-  letI : IsPurelyInseparable K L := hpure
+  let : IsPurelyInseparable K L := hpure
   have hnotsep : ¬ Algebra.IsSeparable K L :=
     notSeparableOfIsPurelyInseparable (K := K) (L := L) hpure
   have hchar : ringChar K = 2 :=
     (isPurelyInseparableAndRingCharEqTwoOfNotSeparable
       (K := K) (L := L) hnotsep).2
   -- Local instance justification (proof-local temporary data): express the established characteristic equation in the form needed by the purely inseparable exponent API.
-  haveI : CharP K 2 := ringChar.of_eq hchar
+  have : CharP K 2 := ringChar.of_eq hchar
   have hprime : Nat.Prime (Module.finrank K L) := by
     simpa [Algebra.IsQuadraticExtension.finrank_eq_two K L] using Nat.prime_two
   obtain ⟨x, _, hx_adjoin_top⟩ :=
@@ -211,7 +210,7 @@ private theorem monicEqXPowTwoAddCMulXAddC {p : K[X]} (hp : p.Monic)
     simpa [hdeg] using hp.coeff_natDegree
   have hnext : p.nextCoeff = p.coeff 1 := by
     have hpos : 0 < p.natDegree := by
-      simpa [hdeg]
+      simp [hdeg]
     simpa [hdeg] using (Polynomial.nextCoeff_of_natDegree_pos (p := p) hpos)
   calc
     p = C (p.coeff 2) * X ^ 2 + C (p.coeff 1) * X + C (p.coeff 0) := hquad
@@ -222,7 +221,7 @@ private theorem monicEqXPowTwoAddCMulXAddC {p : K[X]} (hp : p.Monic)
 /-- In a field of ring characteristic two, `-1 = 1`. -/
 private theorem negOneEqOneOfRingCharEqTwo (hchar : ringChar K = 2) : (-(1 : K)) = 1 := by
   -- Local instance justification (proof-local temporary data): convert the characteristic equation to the `CharP` interface used for scalar arithmetic.
-  letI : CharP K 2 := ringChar.of_eq hchar
+  let : CharP K 2 := ringChar.of_eq hchar
   have htwo_zero : (2 : K) = 0 := CharP.cast_eq_zero K 2
   apply add_right_cancel (b := (1 : K))
   simp [one_add_one_eq_two, htwo_zero]
@@ -266,12 +265,12 @@ private theorem existsArtinSchreierGeneratorOfSeparableCharTwo
     ∃ z : L, Algebra.trace K L z = 1 ∧ z ^ 2 - z ∈ (⊥ : IntermediateField K L) ∧
       K⟮z⟯ = ⊤ := by
   -- Local instance justification (proof-local temporary data): translate the source characteristic equality to `CharP` for the Artin-Schreier calculation.
-  letI : CharP K 2 := ringChar.of_eq hchar
+  let : CharP K 2 := ringChar.of_eq hchar
   -- Local instance justification (proof-local temporary data): transport characteristic two along the injective field map for arithmetic in `L`.
-  letI : CharP L 2 := charP_of_injective_algebraMap (algebraMap K L).injective 2
+  let : CharP L 2 := charP_of_injective_algebraMap (algebraMap K L).injective 2
   have htrace_ne_zero : Algebra.trace K L ≠ 0 := by
     -- Local instance justification (proof-local temporary data): expose the supplied separability hypothesis to the trace nonvanishing API.
-    letI : Algebra.IsSeparable K L := hsep
+    let : Algebra.IsSeparable K L := hsep
     exact Algebra.trace_ne_zero K L
   obtain ⟨x, hx_trace⟩ : ∃ x : L, Algebra.trace K L x ≠ 0 := by
     by_contra hx
@@ -348,11 +347,11 @@ private theorem discriminantEqOneOfTraceOneGeneratorCharTwo
     (hchar : ringChar K = 2) :
     discriminant K L = SquareClassWithZero.mk K 1 := by
   -- Local instance justification (proof-local temporary data): expose the supplied separability hypothesis to the power-basis discriminant formula.
-  letI : Algebra.IsSeparable K L := hsep
+  let : Algebra.IsSeparable K L := hsep
   -- Local instance justification (proof-local temporary data): convert the characteristic equation to the `CharP` interface used for the derivative calculation.
-  letI : CharP K 2 := ringChar.of_eq hchar
+  let : CharP K 2 := ringChar.of_eq hchar
   -- Local instance justification (proof-local temporary data): transport characteristic two to the extension field for arithmetic on the generator.
-  letI : CharP L 2 := charP_of_injective_algebraMap (algebraMap K L).injective 2
+  let : CharP L 2 := charP_of_injective_algebraMap (algebraMap K L).injective 2
   have hz_int : IsIntegral K z := Algebra.IsIntegral.isIntegral z
   have hdeg : (minpoly K z).natDegree = 2 :=
     minpolyNatDegreeEqTwoOfAdjoinSimpleEqTop (K := K) (L := L) hz_top
@@ -378,7 +377,7 @@ private theorem discriminantEqOneOfTraceOneGeneratorCharTwo
       congrArg IntermediateField.toSubalgebra hz_top
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hz_int hz_top_subalg
   have hpb_gen : pb.gen = z := by
-    simpa [pb] using (PowerBasis.ofAdjoinEqTop_gen (K := K) (S := L) hz_int hz_top_subalg)
+    simp [pb]
   have hdiscr : Algebra.discr K pb.basis = 1 := by
     calc
       Algebra.discr K pb.basis =
@@ -476,7 +475,7 @@ private theorem discriminantEqMkOfTraceZeroSquareGenerator
   have hsep : Algebra.IsSeparable K L :=
     isSeparableOfRingCharNeTwo (K := K) (L := L) hchar
   -- Local instance justification (proof-local temporary data): expose the derived separability fact to the power-basis discriminant formula.
-  letI : Algebra.IsSeparable K L := hsep
+  let : Algebra.IsSeparable K L := hsep
   have htwo_ne_zero : (2 : K) ≠ 0 := by
     intro htwo_zero
     exact hchar (CharP.ringChar_of_prime_eq_zero (R := K) Nat.prime_two htwo_zero)
@@ -512,13 +511,13 @@ private theorem discriminantEqMkOfTraceZeroSquareGenerator
       congrArg IntermediateField.toSubalgebra hy_top
   let pb : PowerBasis K L := PowerBasis.ofAdjoinEqTop hy_int hy_top_subalg
   have hpb_gen : pb.gen = y := by
-    simpa [pb] using (PowerBasis.ofAdjoinEqTop_gen (K := K) (S := L) hy_int hy_top_subalg)
+    simp [pb]
   have hpb_dim : pb.dim = 2 := by
-    simpa [pb, hdeg] using (PowerBasis.ofAdjoinEqTop_dim (K := K) (S := L) hy_int hy_top_subalg)
+    simp [pb, hdeg]
   have hy_deriv : Polynomial.aeval y (minpoly K y).derivative = (2 : L) * y := by
     have hderiv : (minpoly K y).derivative = C (2 : K) * X := by
       rw [hpoly]
-      simpa [hnext_zero, one_add_one_eq_two, C_eq_natCast]
+      simp [hnext_zero, one_add_one_eq_two]
     rw [hderiv]
     calc
       Polynomial.aeval y (C (2 : K) * X) = algebraMap K L (2 : K) * y := by simp

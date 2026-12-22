@@ -13,6 +13,7 @@ Attribution scope: project formalization contributors, confirmed by the submitte
 -/
 
 public import ReasLib.Analysis.Convex.ProjectionCone
+import all ReasLib.Analysis.Convex.ProjectionCone
 public import ReasLib.Geometry.Convex.Conic
 public import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import ReasLib.Analysis.Convex.FinitelyGeneratedCone.Closed
@@ -69,15 +70,6 @@ private lemma projectionConeCastNonnegRow
     simp [Pi.single]
   · simp [Pi.single, h]
 
-/-- The nonnegativity row `-Pi.single i 1` evaluates to `-u i`. -/
-private lemma projectionConeNonnegRow_dot
-    {r : ℕ}
-    (u : Fin r → ℝ)
-    (i : Fin r) :
-    (fun j ↦ -((Pi.single i (1 : ℝ) : Fin r → ℝ) j)) ⬝ᵥ u = -u i := by
-  change (-(Pi.single i (1 : ℝ))) ⬝ᵥ u = -u i
-  rw [neg_dotProduct, single_one_dotProduct]
-
 /-- The projection cone of a rational matrix is exactly one explicit
 rational homogeneous inequality system. -/
 lemma Matrix.projectionCone_eq_primal_feasible_region
@@ -130,7 +122,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
                         simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
                 _ = (fun j ↦ -((Pi.single i (1 : ℝ) : Fin r → ℝ) j)) ⬝ᵥ u := by
                       rw [projectionConeCastNonnegRow i]
-                _ = -u i := projectionConeNonnegRow_dot u i
+                _ = -u i := Matrix.neg_single_one_dotProduct u i
             rw [hi]
             exact neg_nonpos.mpr (hu_nonneg i)
   · intro hu
@@ -152,7 +144,7 @@ lemma Matrix.projectionCone_eq_primal_feasible_region
                   simp [Matrix.projectionConePresentationMatrix, Matrix.mulVec, Matrix.map_apply, Matrix.of_apply, Fin.addCases_right]
           _ = (fun j ↦ -((Pi.single i (1 : ℝ) : Fin r → ℝ) j)) ⬝ᵥ u := by
                 rw [projectionConeCastNonnegRow i]
-          _ = -u i := projectionConeNonnegRow_dot u i
+          _ = -u i := Matrix.neg_single_one_dotProduct u i
       rw [hi] at hi_nonpos
       exact neg_nonpos.mp hi_nonpos
     · ext j

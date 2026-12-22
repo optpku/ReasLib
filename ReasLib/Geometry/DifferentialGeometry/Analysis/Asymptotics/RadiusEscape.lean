@@ -52,7 +52,7 @@ private theorem exists_radius_of_not_eventually_bounded
     have hrS : r ∈ S := ⟨C, eventually_atTop.mpr ⟨N, h⟩⟩
     exact (not_le_of_gt hr) (le_csSup hSbdd hrS)
 
-private theorem abs_sub_lt_div_of_escape_radii {R d : ℝ} {k : ℕ} (hR : 0 < R)
+protected theorem Internal.abs_sub_lt_div_of_escape_radii {R d : ℝ} {k : ℕ} (hR : 0 < R)
     (hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤ d)
     (hhi : d < R * (((k : ℝ) + 2) / ((k : ℝ) + 1))) :
     |d - R| < R / ((k : ℝ) + 1) := by
@@ -124,7 +124,7 @@ theorem exists_subsequence_radius_escape
   choose y hy using hpoint
   have hfinite (k) : d (ind k) (y k) ≠ ⊤ := ne_top_of_lt (hy k).2.1
   have habs (k) : |(d (ind k) (y k)).toReal - R| < R / ((k : ℝ) + 1) := by
-    apply abs_sub_lt_div_of_escape_radii hR
+    apply Internal.abs_sub_lt_div_of_escape_radii hR
     · exact (ENNReal.ofReal_le_iff_le_toReal (hfinite k)).mp (hy k).1
     · exact ENNReal.toReal_lt_of_lt_ofReal (hy k).2.1
   have hlim : Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) atTop (𝓝 0) := by
@@ -138,7 +138,6 @@ theorem exists_subsequence_radius_escape
     rwa [Real.dist_eq]
   · apply tendsto_atTop_mono (fun n => (hy n).2.2.le)
     exact tendsto_natCast_atTop_atTop (R := ℝ)
-
 
 theorem tendsto_radius_of_inner_bounds_of_escape
     {M : ℕ → Type*} (d : ∀ n, M n → ℝ≥0∞) (f : ∀ n, M n → ℝ)
@@ -166,6 +165,5 @@ theorem tendsto_radius_of_inner_bounds_of_escape
   · intro b hb
     filter_upwards [hdist.eventually_lt_const hb] with n hn
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
-
 
 end DifferentialGeometry.Analysis

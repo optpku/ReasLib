@@ -36,7 +36,7 @@ variable {R S : Type u} [CommRing R] [CommRing S]
 noncomputable abbrev cotangent (σ : R →+* S) (M : ModuleCat.{u} S) : ModuleCat.{u} S :=
   -- Local instance justification (instance diamond): relative differentials are specialized to
   -- this explicit `σ`, and another map `R →+* S` can induce a competing algebra structure.
-  letI : Algebra R S := algebra σ
+  letI : Algebra R S := σ.toAlgebra
   ModuleCat.of S (TensorProduct S (Ω[S⁄R]) M)
 
 /-- The induced morphism on cotangent tensor modules. -/
@@ -44,7 +44,7 @@ noncomputable def cotangentMap (σ : R →+* S) {M N : ModuleCat.{u} S} (f : M �
     cotangent σ M ⟶ cotangent σ N :=
   -- Local instance justification (instance diamond): the cotangent factor is formed relative to
   -- the explicit `σ`; maps with the same endpoints can define different relative objects.
-  letI : Algebra R S := algebra σ
+  letI : Algebra R S := σ.toAlgebra
   ModuleCat.ofHom
     (TensorProduct.map (LinearMap.id : Ω[S⁄R] →ₗ[S] Ω[S⁄R]) f.hom)
 

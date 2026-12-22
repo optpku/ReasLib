@@ -36,7 +36,7 @@ theorem WindowedModelWitness.mono_of_regular_strict_of_lt
     ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
           ((W.monoOfRegular hS hde.le he hreg).model.S.base.metric 0)
-          (W.monoOfRegular hS hde.le he hreg).model.basepoint (modelRadius eps),
+          (W.monoOfRegular hS hde.le he hreg).model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a ((W.monoOfRegular hS hde.le he hreg).comparison.jet b s)
           ((W.monoOfRegular hS hde.le he hreg).model.S.base.metric s)
           ((W.monoOfRegular hS hde.le he hreg).model.S.base.metric s) y < eps := by
@@ -44,7 +44,7 @@ theorem WindowedModelWitness.mono_of_regular_strict_of_lt
   have ht : s ∈ Icc (-modelDepth delta) 0 :=
     ⟨(neg_le_neg (modelDepth_anti W.eps_pos hde.le)).trans hs.1, hs.2⟩
   have hy' := riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
-    (modelRadius_anti W.eps_pos hde.le) hy
+    (Real.invSqrt_anti W.eps_pos hde.le) hy
   exact (W.comparison.close a b (hab.trans (modelOrder_anti W.eps_pos hde.le)) s ht y
     hy').trans_lt hde
 
@@ -55,7 +55,7 @@ theorem WindowedModelWitness.exists_strict_of_lt
     ∃ W' : WindowedModelWitness eps kappa S x t,
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
-            (modelRadius eps),
+            (Real.invSqrt eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps :=
   ⟨W.monoOfRegular hS hde.le he hreg, W.mono_of_regular_strict_of_lt hS hde he hreg⟩
@@ -87,15 +87,6 @@ theorem WindowedModelWitness.window_subset_regular_of_lt
     ring
   rwa [hpt] at hmem
 
-theorem orientedWitness_mono_of_regular
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
-    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1) {x : M} {t : ℝ}
-    (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0, parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (hw : OrientedWitness S o delta kappa x t) :
-    OrientedWitness S o eps kappa x t := by
-  obtain ⟨W, oN, hO⟩ := hw
-  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
-
 theorem orientedWitness_exists_strict_of_lt
     (hS : IsSolutionOn S) (o : TangentOrientationSection M)
     {delta eps kappa : ℝ} (hde : delta < eps) (he : eps < 1) {x : M} {t : ℝ}
@@ -108,7 +99,7 @@ theorem orientedWitness_exists_strict_of_lt
             PreservesTangentOrientationAt oN o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
-            (modelRadius eps),
+            (Real.invSqrt eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   obtain ⟨W, oN, hO⟩ := hw
@@ -168,7 +159,7 @@ variable [SigmaCompactSpace U] {eps kappa t : ℝ}
 def WindowedModelWitness.toRestrictOpen
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) :
+      (Real.invSqrt eps + 1) ⊆ (U : Set M)) :
     WindowedModelWitness eps kappa (solutionOnRestrictOpen S U) x t := by
   let F := W.embedding.trans
     (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩).symm
@@ -185,13 +176,13 @@ def WindowedModelWitness.toRestrictOpen
       ((S.base.metric (parabolicTime t (S.scalar t x.val) v)).restrictOpen U).inner y V Z = _
     rfl
   have hbuf : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ F.source := by
+      (Real.invSqrt eps + 1) ⊆ F.source := by
     intro y hy
     rw [trans_subtypeVal_symm_source U x]
     exact ⟨W.buffered_ball hy, hU ⟨y, hy, rfl⟩⟩
   have hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) :=
+      (Real.invSqrt eps) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
+      (Real.invSqrt eps + 1) :=
     riemannianClosedBallOf_mono _ _ (by linarith)
   have hbase : W.embedding W.model.basepoint ∈ (U : Set M) := by rw [W.base_map]; exact x.2
   refine
@@ -223,7 +214,7 @@ def WindowedModelWitness.toRestrictOpen
   · intro z hz
     rw [hmetric] at hz
     have hz' : z.val ∈ riemannianBallOf (rescaledMetric S t (S.scalar t x.val) W.scalar_pos 0)
-        x.val (modelRadius eps - 1) :=
+        x.val (Real.invSqrt eps - 1) :=
       (DifferentialGeometry.riemannianEDistOf_le_restrictOpen _ U x z).trans_lt hz
     obtain ⟨w, hw, hweq⟩ := W.source_capture hz'
     have hwU : W.embedding w ∈ (U : Set M) := hweq ▸ z.2
@@ -234,41 +225,41 @@ def WindowedModelWitness.toRestrictOpen
 @[simp] theorem WindowedModelWitness.toRestrictOpen_model
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) :
+      (Real.invSqrt eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).model = W.model := rfl
 
 theorem WindowedModelWitness.toRestrictOpen_embedding
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) :
+      (Real.invSqrt eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := I3) U ⟨x⟩).symm := rfl
 
 theorem WindowedModelWitness.toRestrictOpen_source
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) :
+      (Real.invSqrt eps + 1) ⊆ (U : Set M)) :
     (W.toRestrictOpen hU).embedding.source = W.embedding.source ∩ W.embedding ⁻¹' (U : Set M) :=
   trans_subtypeVal_symm_source U x W.embedding
 
 theorem WindowedModelWitness.toRestrictOpen_embedding_coe
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) {y : W.model.M} (hy : W.embedding y ∈ (U : Set M)) :
+      (Real.invSqrt eps + 1) ⊆ (U : Set M)) {y : W.model.M} (hy : W.embedding y ∈ (U : Set M)) :
     ((W.toRestrictOpen hU).embedding y : M) = W.embedding y :=
   trans_subtypeVal_symm_coe U x W.embedding hy
 
 theorem WindowedModelWitness.toRestrictOpen_strict
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M))
+      (Real.invSqrt eps + 1) ⊆ (U : Set M))
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps) :
     ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf ((W.toRestrictOpen hU).model.S.base.metric 0)
-          (W.toRestrictOpen hU).model.basepoint (modelRadius eps),
+          (W.toRestrictOpen hU).model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a ((W.toRestrictOpen hU).comparison.jet b s)
           ((W.toRestrictOpen hU).model.S.base.metric s)
           ((W.toRestrictOpen hU).model.S.base.metric s) y < eps :=
@@ -277,7 +268,7 @@ theorem WindowedModelWitness.toRestrictOpen_strict
 theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M))
+      (Real.invSqrt eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
       ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
@@ -308,7 +299,7 @@ theorem WindowedModelWitness.toRestrictOpen_preservesTangentOrientationAt
 theorem WindowedModelWitness.orientedWitness_toRestrictOpen
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M))
+      (Real.invSqrt eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source,
       ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),

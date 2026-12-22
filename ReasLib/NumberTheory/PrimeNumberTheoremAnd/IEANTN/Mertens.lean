@@ -33,15 +33,12 @@ Euler–Maclaurin, zeta integral and prime-power formulas in IEANTN notation.
 
 theorem Filter.EventuallyEq.iff_eventually {α : Type _} {β : Type _} {l : Filter α} {f g : α → β} : f =ᶠ[l] g ↔ ∀ᶠ (x : α) in l, f x = g x := by rfl
 
-
 namespace Real
 
 open Filter Asymptotics
 
 theorem inv_log_eq_o_one : (fun x ↦ 1 / log x) =o[atTop] (fun _ ↦ (1:ℝ)) := by
   simpa only [one_div] using inv_log_isLittleO_one
-
-alias one_eq_o_log_log := _root_.Real.one_isLittleO_log_log
 
 end Real
 
@@ -60,14 +57,6 @@ private lemma integrableOn_log_mul_exp_neg :
 private lemma integral_log_mul_exp_neg_eq_deriv_Gamma :
     ∫ t in Ioi (0:ℝ), Real.log t * Real.exp (-t) = deriv Real.Gamma 1 :=
   Real.deriv_Gamma_one_eq_integral_log.symm
-
-/-- Core of #1584, stated with explicit qualifiers (outside `namespace Mertens`,
-where `Finset` is open and would clash with `Set.Ioi`). -/
-private theorem mul_integ_log_log_eq_aux (s : ℝ) (hs : 1 < s) :
-    (s - 1) * ∫ x in Ioi (1:ℝ), Real.log (Real.log x) * x ^ (-s) =
-      - Real.log (s - 1) + deriv Real.Gamma 1 := by
-  rw [Real.deriv_Gamma_one_eq_integral_log_log hs]
-  ring
 
 end Issue1584
 
@@ -90,7 +79,6 @@ The arguments here are drawn from Leo Goldmakher's ``A quick proof of Mertens' t
 
 The unfinished formalization of Mertens' theorems by Arend Mellendijk in https://github.com/FLDutchmann/Analytic/blob/main/Analytic/Mertens.lean may also be relevant here.
 -/
-
 
 open Real Finset Filter Asymptotics Topology
 open ArithmeticFunction hiding log
@@ -128,7 +116,7 @@ theorem sum_log_eq {x : ℝ} (hx : 1 ≤ x) :
   · simp only [deriv_log', Set.uIcc_of_le hx]
     fun_prop (disch := grind)
 
-@[blueprint
+attribute [blueprint
   "Mertens-sum-log-le"
   (title := "Partial sum of logarithm upper bound")
   (statement := /-- For any $x \geq 1$, one has
@@ -137,12 +125,7 @@ $$ \sum_{n \leq x} \log n \leq x \log x.$$
   (proof := /-- Trivial since $\log n \leq \log x$.
  -/)
   (latexEnv := "lemma")
-  (discussion := 1304)]
-theorem sum_log_le {x : ℝ} (hx : 1 ≤ x) :
-    ∑ n ∈ Ioc 0 ⌊ x ⌋₊, log n ≤ x * log x :=
-  Real.sum_log_le' hx
-
-
+  (discussion := 1304)] Real.sum_log_le'
 lemma integral_log_le {a b : ℝ} (ha : 1 ≤ a) (hab : a ≤ b) :
     ∫ t in a..b, log t ≤ log b * (b - a) := by
   apply le_of_abs_le
@@ -480,7 +463,7 @@ attribute [blueprint
 attribute [blueprint
   "Mertens-second-error-mangoldt-bound"] E₂Λ.bound'
 
-@[blueprint
+attribute [blueprint
   "log-zeta-eq-1"
   (title := "Dirichlet series for $\\log \\zeta(s)$")
   (statement := /-- If $s > 1$ then $\log\zeta(s) = - \log (s-1) + \Gamma'(1) + \gamma + (s-1) \int_1^\infty E_{2,\Lambda}(x) x^{-s}\ ds$.
@@ -491,15 +474,11 @@ attribute [blueprint
   $-\frac{\zeta'(u)}{\zeta(u)} = \sum_n \frac{\Lambda(n)}{n^u}$ and integrate term by term.
   -/)
   (latexEnv := "sublemma")
-  (discussion := 1582)]
-theorem log_zeta_eq_sum (s : ℝ) (hs : 1 < s) :
-    log (riemannZeta (s:ℂ)).re = ∑' n, Λ n / (n^s * log n) :=
-  log_riemannZeta_eq hs
-
+  (discussion := 1582)] log_riemannZeta_eq
 section
 open MeasureTheory Set
 
--- Helpers for `log_zeta_eq_integ` (#1583): Abel summation / sum-integral interchange.
+-- Abel summation and integral interchange for `LogZetaInteg.log_zeta_eq_integ_aux` (#1583).
 namespace LogZetaInteg
 
 /-- The summatory coefficient `Λ d / (d log d)`. -/
@@ -575,10 +554,19 @@ private lemma summable_c_term (s : ℝ) (hs : 1 < s) :
       exact div_le_div_of_nonneg_left vonMangoldt_nonneg (by positivity) hcb
 
 /-- The integration-by-parts identity (#1583), with explicit qualifiers. -/
+@[blueprint
+  "log-zeta-eq-2"
+  (title := "Integration by parts identity for $\\log \\zeta(s)$")
+  (statement := /-- If $s > 1$ then $\log\zeta(s) = (s-1) \int_1^\infty (\log \log x + \gamma + E_{2,\Lambda}(x)) x^{-s})\ dx$.
+-/)
+  (proof := /-- Apply the preceding identity then integrate by parts.
+  -/)
+  (latexEnv := "sublemma")
+  (discussion := 1583)]
 theorem log_zeta_eq_integ_aux (s : ℝ) (hs : 1 < s) :
     Real.log (riemannZeta (s:ℂ)).re =
       (s - 1) * ∫ x in Set.Ioi 1, (Real.log (Real.log x) + γ + E₂Λ x) * x ^ (-s) := by
-  rw [Mertens.log_zeta_eq_sum s hs]
+  rw [log_riemannZeta_eq hs]
   have hr : 0 < (s - 1) / 2 := by linarith
   have hO : (fun n ↦ ∑ k ∈ Finset.Icc 1 n, c k) =O[atTop]
       fun n ↦ (n : ℝ) ^ ((s - 1) / 2) := by
@@ -606,19 +594,6 @@ end LogZetaInteg
 end
 
 @[blueprint
-  "log-zeta-eq-2"
-  (title := "Integration by parts identity for $\\log \\zeta(s)$")
-  (statement := /-- If $s > 1$ then $\log\zeta(s) = (s-1) \int_1^\infty (\log \log x + \gamma + E_{2,\Lambda}(x)) x^{-s})\ dx$.
--/)
-  (proof := /-- Apply the preceding identity then integrate by parts.
-  -/)
-  (latexEnv := "sublemma")
-  (discussion := 1583)]
-private theorem log_zeta_eq_integ (s : ℝ) (hs : 1 < s) :
-    log (riemannZeta (s:ℂ)).re = (s - 1) * ∫ x in .Ioi 1, (log (log x) + γ + E₂Λ x) * x^(-s) :=
-  LogZetaInteg.log_zeta_eq_integ_aux s hs
-
-@[blueprint
   "log-zeta-eq-3"
   (title := "First integral identity")
   (statement := /-- If $s > 1$ then $(s-1) \int_1^\infty \log \log x \cdot x^{-s}\ dx = -\log (s-1) + \Gamma'(1)$.
@@ -628,8 +603,9 @@ private theorem log_zeta_eq_integ (s : ℝ) (hs : 1 < s) :
   (latexEnv := "sublemma")
   (discussion := 1584)]
 private theorem mul_integ_log_log_eq (s : ℝ) (hs : 1 < s) :
-    (s - 1) * ∫ x in .Ioi 1, log (log x) * x^(-s) = - log (s - 1) + deriv Gamma 1 :=
-  mul_integ_log_log_eq_aux s hs
+    (s - 1) * ∫ x in .Ioi 1, log (log x) * x^(-s) = - log (s - 1) + deriv Gamma 1 := by
+  rw [Real.deriv_Gamma_one_eq_integral_log_log hs]
+  ring
 
 @[blueprint
   "log-zeta-eq-4"
@@ -725,7 +701,7 @@ private theorem integrableOn_E₂Λ_mul_rpow (s : ℝ) (hs : 1 < s) :
 private theorem log_zeta_eq (s : ℝ) (hs : 1 < s) :
     log (riemannZeta (s:ℂ)).re = - log (s - 1) + deriv Gamma 1 + γ + (s - 1) * ∫ x in Set.Ioi 1, E₂Λ x * x^(-s) := by
   -- Start from the integration-by-parts identity (#1583).
-  rw [log_zeta_eq_integ s hs]
+  rw [LogZetaInteg.log_zeta_eq_integ_aux s hs]
   -- Linearity of the integral: split into the three summands (uses the integrability helpers).
   have key : (∫ x in Set.Ioi 1, (log (log x) + γ + E₂Λ x) * x ^ (-s))
       = (∫ x in Set.Ioi 1, log (log x) * x ^ (-s))
@@ -934,10 +910,8 @@ theorem sum_mangoldt_div_log_eq_log_log' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋�
   (asymptotics_of_log_log_error (c := γ)
     (fun _ hx ↦ (E₂Λ.eq_and_bound hx).2)).2.1
 
-@[blueprint
-  "Mertens-second-theorem-mangoldt-weak"]
-theorem sum_mangoldt_div_log_eq_log_log'' : (fun x ↦ ∑ d ∈ Ioc 0 ⌊ x ⌋₊, (Λ d) / (d * log d)) ~[atTop] (fun x ↦ log (log x)) :=
-  sum_mangoldt_div_log_isEquivalent
+attribute [blueprint
+  "Mertens-second-theorem-mangoldt-weak"] sum_mangoldt_div_log_isEquivalent
 
 @[blueprint
   "Meissel-Mertens-constant"
@@ -1036,14 +1010,8 @@ theorem sum_prime_div_eq_log_log' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p
   (asymptotics_of_log_log_error (c := M)
     (fun _ hx ↦ (E₂p.eq_and_bound hx).2)).2.1
 
-@[blueprint
-  "Mertens-second-theorem-prime-weak"]
-theorem sum_prime_div_eq_log_log'' : (fun x ↦ ∑ p ∈ Ioc 0 ⌊x⌋₊ with p.Prime, (1:ℝ) / p) ~[atTop] (fun x ↦ log (log x)) :=
-  sum_prime_div_isEquivalent
-
-lemma HasSum_log_one_sub_one_div_prime {p : ℕ} (hp : p.Prime) :
-    HasSum (fun n : ℕ ↦ (-1 : ℝ) / (( n + 1) * p ^ (n + 1))) (log (1 - 1 / p)) :=
-  hasSum_log_one_sub_one_div_prime hp
+attribute [blueprint
+  "Mertens-second-theorem-prime-weak"] sum_prime_div_isEquivalent
 
 lemma E₂Λ_sub_E₂p_tendsto :
     Tendsto (E₂Λ - E₂p) atTop (nhds 0) := by
@@ -1224,23 +1192,17 @@ The result follows by combining with \ref{Mertens-second-error-prime-abs-le}.
 theorem E₃.abs_le : ∃ C, ∀ x, 2 ≤ x → |E₃ x| ≤ C / log x :=
   ⟨_, fun _ hx ↦ E₃.abs_le_explicit hx⟩
 
-@[blueprint
-  "Mertens-third-theorem-error-le"]
-theorem E₃.bound : E₃ =O[atTop] (fun x ↦ 1 / log x) :=
-  E₃.isBigO
+attribute [blueprint
+  "Mertens-third-theorem-error-le"] E₃.isBigO
 
 @[blueprint
   "Mertens-third-theorem-error-le"]
-theorem E₃.bound' : E₃ =o[atTop] (fun _ ↦ (1:ℝ)) := E₃.bound.trans_isLittleO inv_log_eq_o_one
+theorem E₃.bound' : E₃ =o[atTop] (fun _ ↦ (1:ℝ)) := E₃.isBigO.trans_isLittleO inv_log_eq_o_one
 
-@[blueprint
-  "Mertens-third-theorem-error-le"]
-theorem E₃.bound'' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p)) ~[atTop] (fun x ↦ exp (-eulerMascheroniConstant) / log x) :=
-  prod_one_sub_inv_prime_isEquivalent
+attribute [blueprint
+  "Mertens-third-theorem-error-le"] prod_one_sub_inv_prime_isEquivalent
 
-@[blueprint
-  "Mertens-third-theorem-error-le"]
-theorem E₃.bound''' : (fun x ↦ ∏ p ∈ Ioc 0 ⌊ x ⌋₊ with p.Prime, (1 - (1:ℝ) / p) - exp (-eulerMascheroniConstant) / log x) =O[atTop] (fun x ↦ 1 / (log x)^2) :=
-  prod_one_sub_inv_prime_sub_main_isBigO
+attribute [blueprint
+  "Mertens-third-theorem-error-le"] prod_one_sub_inv_prime_sub_main_isBigO
 
 end Mertens

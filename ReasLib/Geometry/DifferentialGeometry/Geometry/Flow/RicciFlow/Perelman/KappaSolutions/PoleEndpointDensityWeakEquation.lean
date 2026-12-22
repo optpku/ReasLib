@@ -10,7 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness
 
 noncomputable section
 
-private theorem locallyLipschitzOn_comp_lipschitzWith
+protected theorem DifferentialGeometry.Analysis.Internal.locallyLipschitzOn_comp_lipschitzWith
     {X Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
     {S : Set X} {T : Set Y} {f : Y → Z} {g : X → Y} {C : NNReal}
     (hf : LocallyLipschitzOn T f) (hg : LipschitzWith C g) (hmap : Set.MapsTo g S T) :
@@ -135,7 +135,7 @@ theorem exists_lp_weak_equation_poleEndpoint_redDensity_limit_of_chartResidual_e
   have hf : LocallyLipschitzOn (Icc a c ×ˢ closure Ω)
       (fun v : ℝ × EuStd => f (v.1, (toEuclidean (E := E)).symm v.2)) := by
     simpa only [Function.comp_def, T, f] using
-      locallyLipschitzOn_comp_lipschitzWith hfchart hT hmaps
+      DifferentialGeometry.Analysis.Internal.locallyLipschitzOn_comp_lipschitzWith hfchart hT hmaps
   let Dτ := RealTimeInterval.openInfinite 1 a ha
   have hYreg : Iio 0 ⊆ (Y).D.regular := by
     change Iio 0 ⊆ ancientTimeInterval.regular

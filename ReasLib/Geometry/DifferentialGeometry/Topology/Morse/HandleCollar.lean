@@ -178,17 +178,6 @@ private theorem contDiff_collarPosPart {n k : ℕ} (hk : k ≤ n) :
   change ContDiff ℝ ∞ (fun y : MorseModel n => y (posIdx hk i))
   fun_prop
 
-private theorem contDiff_collarRecombine {n k : ℕ} (hk : k ≤ n) :
-    ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin (n - k)) =>
-      recombine hk p.1 p.2) := by
-  apply contDiff_pi.2
-  intro i
-  by_cases hi : i.val < k
-  · simp only [recombine, dite_eq_left hi]
-    fun_prop
-  · simp only [recombine, dite_eq_right hi]
-    fun_prop
-
 section Smooth
 
 variable {n k : ℕ} (hk : k ≤ n) [NeZero k]
@@ -263,7 +252,7 @@ private theorem contMDiffOn_collarModelPoint (ε r : ℝ) :
       {p | 0 < collarRadicand ε r p} := by
     apply (contMDiffOn_prod_module_iff _).mpr
     exact ⟨hs.smul hu.contMDiffOn, (hrconst.smul hv).contMDiffOn⟩
-  exact (contDiff_collarRecombine hk).contMDiff.comp_contMDiffOn hpair
+  exact (CellAttachment.recombine_pair_contDiff hk).contMDiff.comp_contMDiffOn hpair
 
 end Smooth
 

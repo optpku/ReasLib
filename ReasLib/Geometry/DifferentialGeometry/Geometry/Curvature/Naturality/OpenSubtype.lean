@@ -7,7 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Basic
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -27,11 +27,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
-
-private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by
-  decide
-
-alias SmoothRiemannianMetric.eq_of_inner_eq_gen := _root_.DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] in
@@ -231,7 +226,7 @@ theorem metricCov_restrictOpen_apply_section
         (restrictOpenTangentField (I := I) U (fun y : M => Y y)) x)
         (restrictOpenTangentField (I := I) U (fun y : M => X y) x) =
       (metricCov (I := I) (M := M) g (fun y : M => Y y) (x : M)) (X (x : M)) := by
-  apply SmoothRiemannianMetric.eq_of_inner_eq_gen (g.restrictOpen (I := I) U)
+  apply Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (g.restrictOpen (I := I) U)
   intro ζ
   let ζM : TangentSpace I (x : M) := ζ
   obtain ⟨Z, hZx⟩ :=

@@ -58,17 +58,11 @@ theorem is_iff (S : Scheme.{u}) (j : Arrow (Over S)) :
 
 namespace Is
 
-/-- A compactification interior arrow carries its canonical open-immersion instance. -/
-instance instIsOpenImmersion (S : Scheme.{u}) (j : Arrow (Over S)) [h : Is S j] :
-    IsOpenImmersion j.hom.left := h.isOpenImmersion
+attribute [instance] AlgebraicGeometry.Scheme.Compactification.Is.isOpenImmersion
 
-/-- A compactification interior arrow carries its canonical quasi-compactness instance. -/
-instance instQuasiCompact (S : Scheme.{u}) (j : Arrow (Over S)) [h : Is S j] :
-    QuasiCompact j.hom.left := h.quasiCompact
+attribute [instance] AlgebraicGeometry.Scheme.Compactification.Is.quasiCompact
 
-/-- A compactification ambient scheme carries its canonical properness instance over the base. -/
-instance instIsProper (S : Scheme.{u}) (j : Arrow (Over S)) [h : Is S j] :
-    IsProper j.right.hom := h.isProper
+attribute [instance] AlgebraicGeometry.Scheme.Compactification.Is.isProper
 
 end Is
 end Compactification

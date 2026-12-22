@@ -62,7 +62,7 @@ def mk : WittCFlat →ₗ[WittCFlat] ρ →ₗ[ℤ_[p]] DiagTensor ρ := Algebra
 
 lemma _root_.Lift.diagTensor_induction {P : DiagTensor ρ → Prop} (h : ∀ a t, P (mk a t)) (k : ∀ x y,
   P x → P y →
-  P (x + y) := by simp +contextual <;> grind) x : P x := x.induction_on (by simpa using! h 0) h k
+  P (x + y) := by simp +contextual <;> grind) x : P x := x.inductionOn h k
 
 @[simp] lemma smul_mk m a t : m • no_index (mk a t) = mk (m • a) (ρ.ρ (FrobGroup.snd m) t) := rfl
 
@@ -121,8 +121,8 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
   use fun x ↦ ⟨(artin_schreier_witt 1 x).imp (by aesop), fun a _ ⟨w, _⟩ ↦ ?_⟩, fun _ _ ha h ↦ by
     erw [mem_wittMaxIdeal, ← wittVector_map_algebraMap (R := OFlat), ← map_dvd_iff (equiv p).symm,
       map_pow, map_natCast, ← sub_zero ((equiv p).symm _), pow_dvd_sub_iff_coeff_eq] at *
-    peel h
-    simpa using ha _ ∘ ((coe_inj ..).1 this).subst ∘ .map _, diagTensor_induction (fun x y ↦
+    intro i hi
+    simpa using ha _ ∘ ((coe_inj ..).1 (h i hi)).subst ∘ .map _, diagTensor_induction (fun x y ↦
     (s (L (.mk 1 y))).rec fun d _ ↦
     ((WittCFlat.eventually_smul_sub_mem x d m).comap _).mp ((h y).mono fun _ ⟨_, _⟩ ↦ by
     erw [← M, DiagTensor.mk.map_smul₂]
@@ -131,9 +131,9 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
   obtain ⟨⟨e, rfl⟩, w, rfl⟩ := a.exists_frobEnd_sub_xi_pow_mul_eq 0, artin_schreier_witt 1 w
   obtain ⟨c⟩ := exists_algebraMap_eq_of_frobenius_eq (toWittResidue e) (by simp_all [wittMaxIdeal,
     toWittResidue, frobEnd_eq_frobenius, WittVector.ext_iff])
-  peel exists_algebraMap_eq_of_frobenius_eq (x - (p ^ m * w + ↑(e - c)) : WittCFlat) (by
-    simp_all [← phi_smul_wittCFlat, frobGroup_phi_smul, smul_sub, sub_eq_iff_eq_add]; ring)
-  exact ⟨e - c, by simp_all [WittCFlat, wittMaxIdeal]⟩
+  refine (exists_algebraMap_eq_of_frobenius_eq (x - (p ^ m * w + ↑(e - c)) : WittCFlat) (by
+    simp_all [← phi_smul_wittCFlat, frobGroup_phi_smul, smul_sub, sub_eq_iff_eq_add]; ring)).imp
+    fun _ _ ↦ ⟨e - c, by simp_all [WittCFlat, wittMaxIdeal]⟩
 
 end
 

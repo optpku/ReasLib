@@ -53,7 +53,7 @@ theorem matchingWeight_eq_sum (w : Sym2 V → α) (M : G.Subgraph) :
       letI : Fintype M.edgeSet := Fintype.ofFinite M.edgeSet
       ∑ e : M.edgeSet, w e := by
   -- Local instance justification (noncanonical choice): expose the same finite edge subtype sum.
-  letI : Fintype M.edgeSet := Fintype.ofFinite M.edgeSet
+  let : Fintype M.edgeSet := Fintype.ofFinite M.edgeSet
   rfl
 
 variable [Preorder α]

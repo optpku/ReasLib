@@ -97,10 +97,10 @@ theorem Bifunction.GraphIndicator.leftPairing_convexIndicator
     refine le_iInf ?_
     intro x
     by_cases hx : x = A u
-    · rw [convexIndicatorBifunctionLinear, if_pos hx]
+    · rw [convexIndicatorBifunctionLinear, ite_eq_left hx]
       simp [hx]
     · have htop : ((xStar x : ℝ) : EReal) + convexIndicatorBifunctionLinear A u x = ⊤ := by
-        rw [convexIndicatorBifunctionLinear, if_neg hx]
+        rw [convexIndicatorBifunctionLinear, ite_eq_right hx]
         exact EReal.add_top_of_ne_bot (EReal.coe_ne_bot (xStar x))
       rw [htop]
       simp
@@ -124,7 +124,7 @@ theorem Bifunction.GraphIndicator.adjoint_eq_zero_of_eq
     refine le_iInf ?_
     intro x
     by_cases hx : x = A u
-    · rw [convexIndicatorBifunctionLinear, if_pos hx]
+    · rw [convexIndicatorBifunctionLinear, ite_eq_left hx]
       simp only [add_zero, hx, LinearMap.dualMap_apply]
       have hnonneg :
           (0 : EReal) ≤ (((xStar (A u) : ℝ) : EReal) - ((xStar (A u) : ℝ) : EReal)) := by
@@ -137,7 +137,7 @@ theorem Bifunction.GraphIndicator.adjoint_eq_zero_of_eq
       have htop :
           ((xStar x : ℝ) : EReal) + (-(((A.dualMap xStar) u : ℝ) : EReal)) +
             convexIndicatorBifunctionLinear A u x = ⊤ := by
-        rw [convexIndicatorBifunctionLinear, if_neg hx]
+        rw [convexIndicatorBifunctionLinear, ite_eq_right hx]
         exact EReal.add_top_of_ne_bot hfinite
       rw [htop]
       simp

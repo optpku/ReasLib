@@ -13,9 +13,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import ReasLib.Analysis.Calculus.Gradient.PowerDistance
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
+import all ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.Rayleigh
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -303,32 +303,6 @@ private theorem powerDistanceThreeSndFDerivDiagonalScale {x0 x z : E} (hz : z �
 section
 omit [CompleteSpace E]
 
-/-- A symmetric operator is controlled in norm by a quadratic-form bound.
--/
-private theorem symmetricOpNormLeOfQuadraticBound
-    {T : E →L[ℝ] E} {s : ℝ}
-    (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
-    (hs : 0 ≤ s)
-    (hquad : ∀ z : E, |inner ℝ (T z) z| ≤ s * ‖z‖ ^ (2 : ℕ)) :
-    ‖T‖ ≤ s := by
-  -- Normalize the quadratic-form estimate to the Rayleigh quotient on nonzero directions.
-  have hbound : ∀ z : E, |T.rayleighQuotient z| ≤ s := by
-    intro z
-    by_cases hz : z = 0
-    · simpa [hz] using hs
-    · have hz_pos : 0 < ‖z‖ ^ (2 : ℕ) := by positivity
-      rw [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply, abs_div,
-        abs_of_nonneg (by positivity : 0 ≤ ‖z‖ ^ (2 : ℕ))]
-      exact (div_le_iff₀ hz_pos).2 (by simpa using hquad z)
-  -- The Rayleigh-quotient characterization turns the diagonal bound into an operator bound.
-  rw [ContinuousLinearMap.norm_eq_iSup_rayleighQuotient T hT]
-  exact ciSup_le hbound
-
-end
-
-section
-omit [CompleteSpace E]
-
 /-- Every affine test of the normalized quadratic model lies below the
 exact model. -/
 private theorem unitDirectionQuadraticModel_affineLe (u e : E) (t : ℝ) :
@@ -587,7 +561,8 @@ private theorem powerDistanceThreeSndFDerivNormSubLe (x0 x y : E) :
     rw [hdiag z]
     exact powerDistanceThreeSndFDerivQuadraticSubLe x0 x y z
   have hTnorm : ‖T‖ ≤ 2 * ‖x - y‖ :=
-    symmetricOpNormLeOfQuadraticBound hsymm (by positivity) hquad
+    HasLipschitzContinuousHessian.selfAdjoint_norm_le_of_quadratic_bound
+      hsymm (by positivity) hquad
   rw [hrepr]
   refine le_trans ?_ hTnorm
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) ?_

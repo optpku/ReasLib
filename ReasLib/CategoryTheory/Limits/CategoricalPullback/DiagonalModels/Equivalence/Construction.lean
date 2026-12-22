@@ -35,9 +35,6 @@ variable {C : Type uC} [Category.{vC} C]
 variable {S : Type uS} [Category.{vS} S]
 variable (G₁ G₂ : C ⥤ S)
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace CategoricalPullback.DiagonalModel.equivalence.Implementation
 
 /-- The explicit inverse image of an iterated-pullback object. -/

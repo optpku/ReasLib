@@ -19,7 +19,6 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2.Eigenframe
 public import ReasLib.Geometry.Euclidean.Plane.Rotation
 import all ReasLib.Geometry.Euclidean.Plane.Rotation
-public import ReasLib.Optimization.DFP.SpectralRecovery
 import all ReasLib.Optimization.DFP.SpectralRecovery
 public import ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
@@ -353,7 +352,7 @@ theorem outputEqStep (z : DFP.AbstractSecantStep (Fin 2)) (ε p h G : ℝ)
       ring
 
 /-- Each entry of the canceled first updated metric is analytic at the base parameters. -/
-private lemma analyticAt_outputMetricEntry (i j : Fin 2) : AnalyticAt ℝ
+theorem outputMetricEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ outputMetric x.1 x.2.1 x.2.2 i j) (0, 2, 1) := by
   have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
   have hp : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.2.1) (0, 2, 1) :=
@@ -378,7 +377,7 @@ private lemma analyticAt_outputMetricEntry (i j : Fin 2) : AnalyticAt ℝ
       fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
 
 /-- Each coordinate of the canceled first updated gradient is analytic at the base parameters. -/
-private lemma analyticAt_outputGradientEntry (i : Fin 2) : AnalyticAt ℝ
+theorem outputGradientEntry_analyticAt (i : Fin 2) : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ outputGradient x.1 x.2.1 x.2.2 i) (0, 2, 1) := by
   have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
   have hp : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.2.1) (0, 2, 1) :=
@@ -401,8 +400,8 @@ private def metricEntryTriple (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
 /-- The metric-entry triple is analytic at the base parameters. -/
 private lemma analyticAt_metricEntryTriple : AnalyticAt ℝ metricEntryTriple (0, 2, 1) := by
   -- Assemble the three previously established entrywise analytic functions.
-  exact (analyticAt_outputMetricEntry 0 0).prod
-    ((analyticAt_outputMetricEntry 0 1).prod (analyticAt_outputMetricEntry 1 1))
+  exact (outputMetricEntry_analyticAt 0 0).prod
+    ((outputMetricEntry_analyticAt 0 1).prod (outputMetricEntry_analyticAt 1 1))
 
 /-- At the base parameters, the metric-entry triple is the reference diagonal triple. -/
 private lemma metricEntryTriple_base :
@@ -416,8 +415,9 @@ private lemma frame_eq_frameOfMetricEntries (x : ℝ × ℝ × ℝ) :
         (metricEntryTriple x).2.1 (metricEntryTriple x).2.2) := by
   rfl
 
-/-- Each entry of the fixed first-leg eigenframe is analytic at the base parameters. -/
-private lemma analyticAt_frameEntry (i j : Fin 2) : AnalyticAt ℝ
+/-- Every entry of the canonical first-leg eigenframe is real analytic at the common base
+point. -/
+theorem frameEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ frame x.1 x.2.1 x.2.2 i j) (0, 2, 1) := by
   have houter := RealSymmetric2.analyticOnNhd_frame i j
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
@@ -439,10 +439,10 @@ theorem frameOriented :
         PseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
       with_reducible_and_instances rfl
     rw [htop]
-    have hsum := ((analyticAt_frameEntry 0 0).continuousAt.mul
-        (analyticAt_outputGradientEntry 0).continuousAt).add
-        ((analyticAt_frameEntry 1 0).continuousAt.mul
-          (analyticAt_outputGradientEntry 1).continuousAt)
+    have hsum := ((frameEntry_analyticAt 0 0).continuousAt.mul
+        (outputGradientEntry_analyticAt 0).continuousAt).add
+        ((frameEntry_analyticAt 1 0).continuousAt.mul
+          (outputGradientEntry_analyticAt 1).continuousAt)
     have hsum' : ContinuousAt (fun x : ℝ × ℝ × ℝ ↦
         frame x.1 x.2.1 x.2.2 0 0 * outputGradient x.1 x.2.1 x.2.2 0 +
           frame x.1 x.2.1 x.2.2 1 0 * outputGradient x.1 x.2.1 x.2.2 1) (0, 2, 1) := by

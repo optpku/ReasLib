@@ -16,6 +16,13 @@ universe u
 
 variable {A : Type u} [AddCommGroup A] [Module ℤ A]
 
+/-- A class generates an infinite cyclic group exactly when its integer coordinate
+is a unit. In these coordinates taking multiples is right multiplication. -/
+theorem isUnit_iff_bijective_zsmul_of_equivInt (e : A ≃ₗ[ℤ] ℤ) (c : A) :
+    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) := by
+  rw [IsUnit.isUnit_iff_mulRight_bijective, ← e.bijective.of_comp_iff' (fun z : ℤ => z • c)]
+  simp only [Function.comp_def, map_zsmul, smul_eq_mul]
+
 theorem nonempty_linearEquiv_int_of_bijective_toSpanSingleton {c : A}
     (h : Function.Bijective (LinearMap.toSpanSingleton ℤ A c)) :
     Nonempty (A ≃ₗ[ℤ] ℤ) :=

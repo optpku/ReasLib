@@ -205,7 +205,7 @@ theorem IsOrdinalSmall.colimitPost_bijective
     (hB : I.IsOrdinalDiagram B) [HasColimit B]
     [HasColimit (B ⋙ coyoneda.obj (Opposite.op A))] :
     Function.Bijective (colimit.post B (coyoneda.obj (Opposite.op A))) := by
-  letI := hA B hB
+  let := hA B hB
   exact (isIso_iff_bijective _).mp inferInstance
 
 /-- The canonical Hom-colimit comparison is bijective for every strict ordinal diagram covered
@@ -217,7 +217,7 @@ theorem IsStrictOrdinalSmall.colimitPost_bijective
     (hB : I.IsStrictOrdinalDiagram B) [HasColimit B]
     [HasColimit (B ⋙ coyoneda.obj (Opposite.op A))] :
     Function.Bijective (colimit.post B (coyoneda.obj (Opposite.op A))) := by
-  letI := hA B hB
+  let := hA B hB
   exact (isIso_iff_bijective _).mp inferInstance
 
 end MorphismProperty

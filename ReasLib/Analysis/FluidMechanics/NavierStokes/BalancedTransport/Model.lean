@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
 
 namespace OAI
@@ -82,8 +83,6 @@ abbrev Family (F : Type*) := (M : FiniteMachine) → Input M → F
 abbrev MaterialFlow := ℝ → Space → Space
 
 abbrev MultiIndex := List (Option (Fin 3))
-
-abbrev RationalPoint := ℚ × (Fin 3 → ℚ)
 
 end BalancedTransport
 end
@@ -193,7 +192,7 @@ def rationalSpace (x : Fin 3 → ℚ) : Space := fun i => (x i : ℝ)
 def error (n : ℕ) : ℝ := (2 : ℝ)⁻¹ ^ n
 
 def EffectiveFamily (v : Family Velocity) : Prop :=
-  ∃ E : (ℕ × MultiIndex × RationalPoint × ℕ) → (Fin 3 → ℚ),
+  ∃ E : (ℕ × MultiIndex × RationalSpaceTime × ℕ) → (Fin 3 → ℚ),
   ∃ b : (ℕ × MultiIndex) → ℕ,
   ∃ R : ℕ → ℕ,
     Computable E ∧ Computable b ∧ Computable R ∧
@@ -206,7 +205,7 @@ def EffectiveFamily (v : Family Velocity) : Prop :=
       (R (inputCode M w) : ℝ) < ‖x‖ → v M w t x = 0)
 
 def EffectiveFieldIn (O : Set (ℕ →. ℕ)) (v : Velocity) : Prop :=
-  ∃ E : (MultiIndex × RationalPoint × ℕ) → (Fin 3 → ℚ),
+  ∃ E : (MultiIndex × RationalSpaceTime × ℕ) → (Fin 3 → ℚ),
   ∃ b : MultiIndex → ℕ,
     ComputableIn O E ∧ ComputableIn O b ∧
     (∀ a z n, 0 ≤ z.1 → ∀ i,

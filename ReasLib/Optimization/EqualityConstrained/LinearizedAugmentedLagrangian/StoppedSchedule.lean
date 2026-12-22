@@ -55,56 +55,6 @@ variable {params : LALM.Parameters h x₀ multiplier₀}
 variable {confidence : ℝ} {K : ℕ}
 variable {X : Set (EuclideanSpace ℝ (Fin n))}
 
-/-- The base stochastic error-step coefficient is strictly positive for any valid parameters. -/
-lemma errorStepConstant_pos
-    (h : EqualityConstrained.Regularity f c)
-    (params : LALM.Parameters h x₀ multiplier₀) :
-    0 < LALM.Base.errorStepConstant h params := by
-  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
-  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
-  have hfirst : 0 < (2 : ℝ) / params.beta := by positivity
-  have hsecond : 0 ≤ LALM.multiplierErrorConstant h / params.rho := by
-    rw [LALM.multiplierErrorConstant_def]
-    positivity
-  have hlyapunov : 0 < LALM.Base.lyapunovErrorConstant h params := by
-    rw [LALM.Base.lyapunovErrorConstant_def]
-    exact add_pos_of_pos_of_nonneg hfirst hsecond
-  rw [LALM.Base.errorStepConstant_def]
-  positivity
-
-/-- For every horizon, the base SPIDER schedule rounds the inner batch up so that
-the product of the base error-step weight and the moment recursion coefficient is at most one half. -/
-lemma baseScheduleErrorStepCoefficient_le_half
-    (h : EqualityConstrained.Regularity f c)
-    (oracle : EqualityConstrained.StochasticOracle f h.region ν)
-    (params : LALM.Parameters h x₀ multiplier₀) (K : ℕ) :
-    LALM.Base.errorStepConstant h params *
-        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 /
-          (SPIDER.roundedInnerBatchSize (LALM.Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ)) ≤
-      (1 : ℝ) / 2 := by
-  let b := SPIDER.roundedInnerBatchSize (LALM.Base.errorStepConstant h params)
-    oracle.meanSquareLipschitz (SPIDER.refreshPeriod K)
-  have hbatch :=
-    (SPIDER.sufficientInnerBatchSize_iff (LALM.Base.errorStepConstant h params)
-      oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) b).mp
-      (SPIDER.roundedInnerBatchSize_isSufficient (LALM.Base.errorStepConstant h params)
-        oracle.meanSquareLipschitz (SPIDER.refreshPeriod K))
-  have hb : 0 < (b : ℝ) := by positivity
-  change LALM.Base.errorStepConstant h params *
-    ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 / (b : ℝ)) ≤ (1 : ℝ) / 2
-  have hdivided :
-      (2 * LALM.Base.errorStepConstant h params *
-        (SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2) / (b : ℝ) ≤ 1 :=
-    (div_le_iff₀ hb).2 (by simpa only [one_mul] using hbatch)
-  calc
-    LALM.Base.errorStepConstant h params *
-        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 / (b : ℝ)) =
-        ((2 * LALM.Base.errorStepConstant h params *
-          (SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2) / (b : ℝ)) / 2 := by
-      ring
-    _ ≤ (1 : ℝ) / 2 := div_le_div_of_nonneg_right hdivided (by norm_num)
-
 /-- At a base SPIDER horizon of at least two, the finite stopped path and actual
 stopped moment recursion give bounds on the total clipped estimator-error and base-step
 energies by the stochastic allowances, provided the path budget and error coefficient
@@ -147,7 +97,7 @@ theorem finiteStoppedScheduledEnergyBounds
   have hvariance :
       (K : ℝ) * (oracle.noiseLevel : ℝ) ^ 2 / K =
         (oracle.noiseLevel : ℝ) ^ 2 := by
-    field_simp [hKzero] <;> ring
+    field_simp [hKzero]
   rw [hvariance] at herrors
   have hDpos : 0 < LALM.Base.errorStepConstant h params :=
     errorStepConstant_pos h params
@@ -192,7 +142,7 @@ theorem finiteStoppedScheduledEnergyBounds
             LALM.Base.initialStepBound h params :=
         mul_le_mul_of_nonneg_right hcoefficientLe hD0nonneg
       _ = LALM.Base.initialStepBound h params / (2 * LALM.Base.errorStepConstant h params) := by
-        field_simp [hDzero] <;> ring
+        field_simp [hDzero]
   have hbound :
       stoppedGradientErrorEnergy attempt ≤
         (oracle.noiseLevel : ℝ) ^ 2 + LALM.Base.initialStepBound h params /
@@ -216,7 +166,7 @@ theorem finiteStoppedScheduledEnergyBounds
         (2 * LALM.Base.errorStepConstant h params)) =
         LALM.Base.initialStepBound h params /
           LALM.Base.errorStepConstant h params := by
-    field_simp [hDzero] <;> ring
+    field_simp [hDzero]
   have herrorBound :
       stoppedGradientErrorEnergy attempt ≤
         LALM.StochasticComplexity.errorAverageConstant oracle.noiseLevel
@@ -242,7 +192,8 @@ theorem finiteStoppedScheduledEnergyBounds
           (LALM.Base.initialStepBound h params) (LALM.Base.errorStepConstant h params) := by
         rw [LALM.StochasticComplexity.errorAverageConstant_def,
           LALM.StochasticComplexity.stepAverageConstant_def]
-        field_simp [hDzero] <;> ring
+        field_simp [hDzero]
+        ring
   exact ⟨herrorBound, hstepBound⟩
 
 /-- For the finite stopped SPIDER schedule with horizon at least two, the actual

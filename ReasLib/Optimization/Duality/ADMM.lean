@@ -281,7 +281,7 @@ theorem admm_dual_objective_eq_sInf_lagrangian
             (((A.dualMap (-y)) xz.1 : EReal) - h₁ xz.1) +
               (((B.dualMap (-y)) xz.2 : EReal) - h₂ xz.2)) +
             (y c : EReal)) := by
-            rw [ereal_iSup_add_eq_iSup_prod]
+            rw [EReal.iSup_add_eq_iSup_prod]
     _ = -(⨆ xz : X × Z,
             ((((A.dualMap (-y)) xz.1 : EReal) - h₁ xz.1) +
               (((B.dualMap (-y)) xz.2 : EReal) - h₂ xz.2)) + (y c : EReal)) := by
@@ -346,7 +346,7 @@ the ADMM duality API. -/
 
 /-- If both conjugate terms avoid `⊥`, then the minimization-form
 objective is pointwise the negation of the maximization-form dual objective. -/
-theorem admm_dual_minimization_view_apply_of_nonbot
+@[simp] theorem admm_dual_minimization_view_apply
     (h₁ : X → EReal) (h₂ : Z → EReal)
     (A : X →ₗ[ℝ] Y) (B : Z →ₗ[ℝ] Y) (c : Y) (y : Module.Dual ℝ Y)
     (h₁_ne_bot : conjugate_function h₁ (A.dualMap (-y)) ≠ ⊥)
@@ -378,16 +378,6 @@ theorem admm_dual_minimization_view_apply_of_nonbot
     _ = -admm_dual_objective h₁ h₂ A B c y := by
       rfl
 
-/-- Evaluating the minimization view gives the positive conjugate sum from the ADMM duality API. -/
-@[simp] theorem admm_dual_minimization_view_apply
-    (h₁ : X → EReal) (h₂ : Z → EReal)
-    (A : X →ₗ[ℝ] Y) (B : Z →ₗ[ℝ] Y) (c : Y) (y : Module.Dual ℝ Y)
-    (h₁_ne_bot : conjugate_function h₁ (A.dualMap (-y)) ≠ ⊥)
-    (h₂_ne_bot : conjugate_function h₂ (B.dualMap (-y)) ≠ ⊥) :
-    admm_dual_minimization_objective h₁ h₂ A B c y =
-      -admm_dual_objective h₁ h₂ A B c y :=
-  admm_dual_minimization_view_apply_of_nonbot h₁ h₂ A B c y h₁_ne_bot h₂_ne_bot
-
 /-- Under properness hypotheses on both block objectives, the minimization-form ADMM dual
 objective is pointwise the negation of the maximization-form dual objective. -/
 theorem admm_dual_minimization_objective_eq_neg_admm_dual_objective
@@ -415,14 +405,14 @@ theorem admm_dual_minimization_range_eq_neg_dual_range_of_nonbot
   ext z
   constructor
   · rintro ⟨y, rfl⟩
-    rw [admm_dual_minimization_view_apply_of_nonbot h₁ h₂ A B c y (h₁_ne_bot y) (h₂_ne_bot y)]
+    rw [admm_dual_minimization_view_apply h₁ h₂ A B c y (h₁_ne_bot y) (h₂_ne_bot y)]
     simp [Set.mem_neg]
   · intro hz
     have hz' : -z ∈ Set.range (admm_dual_objective h₁ h₂ A B c) := by
       simpa [Set.mem_neg] using hz
     rcases hz' with ⟨y, hy⟩
     refine ⟨y, ?_⟩
-    rw [admm_dual_minimization_view_apply_of_nonbot h₁ h₂ A B c y (h₁_ne_bot y) (h₂_ne_bot y)]
+    rw [admm_dual_minimization_view_apply h₁ h₂ A B c y (h₁_ne_bot y) (h₂_ne_bot y)]
     simpa using congrArg Neg.neg hy
 
 /--  optimization-value companion to the ADMM duality API (4): the minimization-form ADMM

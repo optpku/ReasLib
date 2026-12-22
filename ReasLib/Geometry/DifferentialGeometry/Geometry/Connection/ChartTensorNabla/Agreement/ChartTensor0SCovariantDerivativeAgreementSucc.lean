@@ -204,14 +204,14 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         T X b 0 (Fin.cons v m₀)]
     have hSlot0_tuple :
         (fun i : Fin (0 + 1) =>
-            localSlotCLM (I := I) (0 + 1) (0 : Fin (0 + 1))
+            DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (0 + 1) (0 : Fin (0 + 1))
               (chartLeviCivitaParallelCLM (I := I) g α b X) i
               ((Fin.cons v m₀ : Fin (0 + 1) → TangentSpace I b) i)) =
           (Fin.cons (chartLeviCivitaParallelCLM (I := I) g α b X v) m₀
             : Fin (0 + 1) → TangentSpace I b) := by
       funext i
       refine Fin.cases ?_ ?_ i
-      · simp [Fin.cons_zero, localSlotCLM]
+      · simp [Fin.cons_zero, DifferentialGeometry.Tensor0SBundle.tangentSlotCLM]
       · intro k; exact k.elim0
     have h_cov_TM_eq : (LeviCivita (I := I) g).toFun
         (chartParallelExtend (I := I) α b v) b (X b) =
@@ -367,17 +367,17 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
         T X b 0 (Fin.cons v mt)]
     have hSlot0_tuple :
         (fun i : Fin (s + 1 + 1) =>
-            localSlotCLM (I := I) (s + 1 + 1) (0 : Fin (s + 1 + 1))
+            DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (s + 1 + 1) (0 : Fin (s + 1 + 1))
               (chartLeviCivitaParallelCLM (I := I) g α b X) i
               ((Fin.cons v mt : Fin (s + 1 + 1) → TangentSpace I b) i)) =
           (Fin.cons (chartLeviCivitaParallelCLM (I := I) g α b X v) mt
             : Fin (s + 1 + 1) → TangentSpace I b) := by
       funext i
       refine Fin.cases ?_ ?_ i
-      · simp [Fin.cons_zero, localSlotCLM]
+      · simp [Fin.cons_zero, DifferentialGeometry.Tensor0SBundle.tangentSlotCLM]
       · intro k
         have hne : (k.succ : Fin (s + 1 + 1)) ≠ 0 := Fin.succ_ne_zero k
-        simp [hne, localSlotCLM]
+        simp [hne, DifferentialGeometry.Tensor0SBundle.tangentSlotCLM]
     rw [hSlot0_tuple]
     have hSlotSucc_sum :
         (∑ k : Fin (s + 1),

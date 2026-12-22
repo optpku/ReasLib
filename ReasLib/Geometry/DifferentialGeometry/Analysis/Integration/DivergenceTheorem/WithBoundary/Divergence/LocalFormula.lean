@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Trace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.PartialDerivWithin
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
-
 noncomputable section
 
 open Bundle Manifold Set DifferentialGeometry.Tensor.Coordinates
@@ -114,12 +113,12 @@ lemma partialDerivWithin_chartCoeffOnE_mul_chartDensityOnE_contDiffOn
   exact partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := i) hu hUD
 
 omit [Module.Finite ℝ E] in
-private lemma extChartAt_contMDiffOn_chartAt_source (α : M) :
+protected lemma Internal.extChartAt_contMDiffOn_chartAt_source (α : M) :
     ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E) (chartAt H α).source :=
   contMDiffOn_extChartAt (I := I) (x := α)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma extChartAt_mapsTo_target (α : M) :
+protected lemma Internal.extChartAt_mapsTo_target (α : M) :
     Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
       (extChartAt I α).target := by
   intro x hx
@@ -157,10 +156,10 @@ lemma localDivergenceWithin_summand_contMDiffOn
       (extChartAt I α).target := hpartial.contMDiffOn
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
       (chartAt H α).source :=
-    extChartAt_contMDiffOn_chartAt_source (I := I) α
+    Internal.extChartAt_contMDiffOn_chartAt_source (I := I) α
   have hsubset : (chartAt H α).source ⊆
       (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
-    fun x hx => extChartAt_mapsTo_target (I := I) α hx
+    fun x hx => Internal.extChartAt_mapsTo_target (I := I) α hx
   exact hpartialM.comp hchart hsubset
 
 lemma localDivergenceWithin_numerator_contMDiffOn

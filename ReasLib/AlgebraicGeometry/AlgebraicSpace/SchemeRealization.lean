@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CartesianMonoidal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 
@@ -29,10 +30,6 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.SchemeRealization
-
-/-- The morphism of algebraic spaces represented by a morphism of schemes over `S`. -/
-def ofOverMap {S : Scheme.{u}} {U V : Over S} (f : U ⟶ V) : ofOver U ⟶ ofOver V :=
-  (yoneda.map f : yoneda.obj U ⟶ yoneda.obj V)
 
 /-- The morphism `T ⟶ U` associated to a `T`-point of `ofOver U`. -/
 def ofOverPoint {S : Scheme.{u}} {U : Over S} {T : (Over S)ᵒᵖ}

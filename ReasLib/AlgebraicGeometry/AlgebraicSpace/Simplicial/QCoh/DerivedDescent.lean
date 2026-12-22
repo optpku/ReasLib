@@ -46,9 +46,6 @@ open scoped Simplicial
 
 noncomputable section
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
-
 namespace AlgebraicGeometry.AlgebraicSpace.Simplicial.QCohDerived
 
 section DualWitness

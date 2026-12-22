@@ -117,13 +117,13 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound
     le_antisymm hpx_upper hpx_lower
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
   have he_unit : g.inner tail.splitPoint e e = 1 := by
     dsimp only [e]
-    rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   have hscale : tail.terminalLength • e = tail.endpointVector := by
     dsimp only [e]
@@ -197,7 +197,7 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound
           hessFun (I := I) g (branchRadius (I := I) g tail.branch) x from hhess]
     exact hcomp Y
   refine htail_bound.trans ?_
-  have hnorm : 0 ≤ g.inner x Y Y := gInner_self_nonneg (I := I) g x Y
+  have hnorm : 0 ≤ g.inner x Y Y := metric_inner_self_nonneg (I := I) g x Y
   have hmodel :=
     Geometry.Riemannian.modelRadialLogDeriv_le hK tail.terminalLength_pos
   have hell : 1 / tail.terminalLength ≤ 2 / r := by
@@ -288,10 +288,6 @@ theorem calabiDist_hess_support_of_sectional_lower_bound_of_complete_metric
     simpa [riemannianEDistOf] using hfin
   exact calabiDist_hess_support_of_sectional_lower_bound
     (I := I) (M := M) g hEnorm hK hsec hOx hfin'
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-alias calabiDist_hess_support_on_of_sectional_lower_bound_zero := _root_.DifferentialGeometry.calabiDist_hess_support_on
 
 end DifferentialGeometry
 

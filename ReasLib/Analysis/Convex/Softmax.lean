@@ -10,7 +10,6 @@ module
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.Convex.Jensen
-public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.MeanInequalities
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
@@ -86,7 +85,7 @@ theorem softmax_point_le_one [NeZero n] (y : Fin n → ℝ) (i : Fin n) :
         (by simp : i ∈ (Finset.univ : Finset (Fin n))))
   simpa using hle_sum.trans_eq (sum_softmax_point y)
 
-/-- For `n ≠ 0`, the softmax point is a point of the standard simplex `stdSimplex ℝ (Fin n)`. -/
+/-- For `n ≠ 0`, the softmax point is a point of the standard simplex `standardSimplex ℝ (Fin n)`. -/
 theorem softmax_point_mem_stdSimplex [NeZero n] (y : Fin n → ℝ) :
     softmax_point y ∈ standardSimplex ℝ (Fin n) := by
   refine ⟨fun i ↦ le_of_lt (softmax_point_pos y i), sum_softmax_point y⟩
@@ -227,7 +226,7 @@ lemma softmaxRatio_arithMean_le_one
       intro i _
       by_cases hxi : x i = 0
       · simp [hxi, le_of_lt (softmax_point_pos y i)]
-      · simpa [hterm_eq i hxi]
+      · simp [hterm_eq i hxi]
     _ = 1 := @sum_softmax_point n (neZero_of_mem_stdSimplex hx) y
 
 -- Proof sketch: identify the softmax objective gap with a weighted logarithmic ratio, bound its
@@ -334,17 +333,14 @@ lemma softmax_eq_of_objective_eq
       have hsum_erase_raw :
           s.sum (fun j ↦ x j * z j) + x i * z i = ∑ j, x j * z j := by
         dsimp [s]
-        simpa using
-          (Finset.sum_erase_add (s := Finset.univ) (f := fun j ↦ x j * z j) i (Finset.mem_univ i))
+        simp
       have hsum_erase : (∑ j, x j * z j) = s.sum (fun j ↦ x j * z j) := by
         rw [← hsum_erase_raw]
         simp [z, hxi]
       have hsoft_sum_raw :
           s.sum (fun j ↦ softmax_point y j) + softmax_point y i = ∑ j, softmax_point y j := by
         dsimp [s]
-        simpa using
-          (Finset.sum_erase_add (s := Finset.univ) (f := fun j ↦ softmax_point y j) i
-            (Finset.mem_univ i))
+        simp
       calc
         ∑ j, x j * z j = s.sum (fun j ↦ x j * z j) := hsum_erase
         _ ≤ s.sum (fun j ↦ softmax_point y j) := by
@@ -352,7 +348,7 @@ lemma softmax_eq_of_objective_eq
           intro j hj
           by_cases hxj : x j = 0
           · simp [z, hxj, le_of_lt (softmax_point_pos y j)]
-          · simpa [hterm_eq j hxj]
+          · simp [hterm_eq j hxj]
         _ < 1 := by
           calc
             s.sum (fun j ↦ softmax_point y j)
@@ -362,7 +358,7 @@ lemma softmax_eq_of_objective_eq
                   exact hsoft_sum_raw
             _ = 1 := @sum_softmax_point n (neZero_of_mem_stdSimplex hx) y
     have : ¬ ((∑ j, x j * z j) < 1) := by
-      simpa [harith_eq_one]
+      simp [harith_eq_one]
     exact this harith_lt
   -- Every coordinate has positive weight, so the AM-GM equality condition forces each ratio to be `1`.
   ext i
@@ -373,7 +369,7 @@ lemma softmax_eq_of_objective_eq
     simpa using hcoord'
   exact hcoord.symm
 
-/-- Any minimizer of `entropy_linear_objective y` on `stdSimplex ℝ (Fin n)` has strictly positive
+/-- Any minimizer of `entropy_linear_objective y` on `standardSimplex ℝ (Fin n)` has strictly positive
 coordinates. -/
 theorem isMinOn_stdSimplex_entropyLinearObjective_pos
     (y xstar : Fin n → ℝ)
@@ -418,7 +414,7 @@ theorem softmax_eq_of_min
 /-- In positive dimension, the softmax point lies in the standard simplex and its
 exponential normalizer is positive. -/
 theorem softmax_point_mem_stdSimplex_and_sum_exp_pos {n : ℕ} (hn : 0 < n) (y : Fin n → ℝ) :
-    softmax_point y ∈ stdSimplex ℝ (Fin n) ∧ 0 < ∑ j, Real.exp (y j) := by
+    softmax_point y ∈ standardSimplex ℝ (Fin n) ∧ 0 < ∑ j, Real.exp (y j) := by
   refine ⟨@softmax_point_mem_stdSimplex n ⟨Nat.ne_of_gt hn⟩ y, ?_⟩
   exact Finset.sum_pos (fun j _ => Real.exp_pos (y j))
     ⟨⟨0, hn⟩, Finset.mem_univ _⟩

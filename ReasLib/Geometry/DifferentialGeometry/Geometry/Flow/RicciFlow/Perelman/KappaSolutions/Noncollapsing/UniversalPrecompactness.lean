@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit.AncientKappa
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalKappaGap
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,11 +29,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem threeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 variable (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
-
 
 def universalNormalizedFlow {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
@@ -42,13 +37,11 @@ def universalNormalizedFlow {kappa : ℝ}
   curvatureNormalizedFlow F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p
 
-
 theorem universalNormalizedFlow_isAncientKappaSolution {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
     IsAncientKappaSolution (I := I3) kappa (universalNormalizedFlow F hF ht p) :=
   isAncientKappaSolution_curvatureNormalizedFlow F hF t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
-
 
 theorem universalNormalizedFlow_scalarAtBase {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F) {t : ℝ} (ht : t ≤ 0) (p : F.M) :
@@ -56,17 +49,15 @@ theorem universalNormalizedFlow_scalarAtBase {kappa : ℝ}
   curvatureNormalizedFlow_scalar_base F hF.carrier_eq hF.regular_eq t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p rfl
 
-
 theorem universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
     (hnotround : ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) F)
     {t : ℝ} (ht : t ≤ 0) (p : F.M) :
     ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) (universalNormalizedFlow F hF ht p) := by
   intro hround
-  exact hnotround (round_of_curvatureNormalizedFlow_round F threeSpace_finrank
+  exact hnotround (round_of_curvatureNormalizedFlow_round F finrank_threeSpace_eq_three
     hF.connected t (F.S.scalar t p)
     (ancientKappa_scalar_pos F hF ht p) ht p hround)
-
 
 theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I3) kappa F)
@@ -75,12 +66,11 @@ theorem universalNormalizedFlow_isAncientKappaSolution_universal {kappa : ℝ}
     IsAncientKappaSolution (I := I3) universalKappaConstant
       (universalNormalizedFlow F hF ht p) := by
   rcases ancientKappaThree_universal_kappa_gap (universalNormalizedFlow F hF ht p)
-    (universalNormalizedFlow_isAncientKappaSolution F hF ht p) threeSpace_finrank with
+    (universalNormalizedFlow_isAncientKappaSolution F hF ht p) finrank_threeSpace_eq_three with
     hround | huniversal
   · exact absurd hround
       (universalNormalizedFlow_not_isShrinkingSphericalSpaceFormFlow F hF hnotround ht p)
   · exact huniversal
-
 
 def universalNormalizedSeq
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -89,7 +79,6 @@ def universalNormalizedSeq
     PointedFlowSeq.{u, 0, 0} (I := I3) where
   D := ancientTimeInterval
   term := fun i => universalNormalizedFlow (X i) (hX i) (ht i) (p i)
-
 
 theorem exists_universal_precompactness
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -125,7 +114,7 @@ theorem exists_universal_precompactness
     universalNormalizedFlow_scalarAtBase (X i) (hX i) (ht i) (p i)
   obtain ⟨L, phi, hphi, Phi, hKL, hbaseL, hconv, hcmp, hanc⟩ :=
     exists_fixed_kappa_compactness (universalNormalizedSeq X hX ht p) rfl
-      (fun i => ancientKappaThree_toKLim _ (hnorm i) threeSpace_finrank) hbase
+      (fun i => ancientKappaThree_toKLim _ (hnorm i) finrank_threeSpace_eq_three) hbase
   refine ⟨L, phi, hphi, Phi, hanc, hbaseL, hKL, hconv, hcmp, ?_⟩
   intro hnoncompact
   exact klim_pointedLimit_noncompact Phi (fun i => (hX i).connected) hnoncompact

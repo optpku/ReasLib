@@ -19,6 +19,21 @@ def IsSpine (S J : Set (EuclideanSpace ℝ (Fin 3))) : Prop :=
     p ∈ interior (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) ∧
     J = Subtype.val '' (φ '' {q | (q.1 : EuclideanSpace ℝ (Fin 2)) = p})
 
+theorem IsSpine.subset {S J : Set (EuclideanSpace ℝ (Fin 3))} (hJ : IsSpine S J) : J ⊆ S := by
+  obtain ⟨e, -, -, rfl⟩ := hJ
+  exact Subtype.coe_image_subset S _
+
+open _root_.Topology in
+theorem isSpine_image_of_isEmbedding {f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
+    {S J : Set (EuclideanSpace ℝ (Fin 3))} (hf : IsEmbedding (S.domRestrict f))
+    (hJ : IsSpine S J) : IsSpine (f '' S) (f '' J) := by
+  obtain ⟨e, p, hp, hJ⟩ := hJ
+  let ef := hf.toHomeomorph.trans (Homeomorph.setCongr (Set.range_domRestrict f S))
+  refine ⟨e.trans ef, p, hp, ?_⟩
+  rw [hJ]
+  simp only [image_image]
+  rfl
+
 private abbrev DiskModel := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
 private abbrev CircleModel := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
 

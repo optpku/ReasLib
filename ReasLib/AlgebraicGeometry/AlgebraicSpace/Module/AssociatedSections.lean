@@ -17,7 +17,10 @@ public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sites.FpqcPrecoverage
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Comparison
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IdentityKanExtension
 
 /-!
 # Associated module sections on `(Spaces/X)_étale`

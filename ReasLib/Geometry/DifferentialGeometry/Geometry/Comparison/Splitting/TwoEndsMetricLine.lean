@@ -156,10 +156,10 @@ theorem exists_riemannian_metric_line_of_two_ends (g : SmoothRiemannianMetric I 
       have hd : 0 < d := dist_pos.mpr hpq
       let u : TangentSpace I p := d⁻¹ • v
       have hsq : g.inner p v v = d ^ 2 := by
-        rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen, ← hdist p q]
+        rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v), hlen, ← hdist p q]
       have hu : g.inner p u u = 1 := by
         dsimp only [u]
-        rw [gInner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
+        rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
           inv_mul_cancel₀ hd.ne', one_pow]
       have hsmul : d • u = v := by
         dsimp only [u]

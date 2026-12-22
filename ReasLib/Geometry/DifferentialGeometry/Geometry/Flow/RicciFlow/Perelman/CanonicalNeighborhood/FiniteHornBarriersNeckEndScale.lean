@@ -58,24 +58,6 @@ theorem not_unrestricted_neckEndScale {g : SmoothRiemannianMetric I3 W} (H : Fin
   rw [hrad, show (1 + 0.05) * d i = 1.05 * d i by norm_num] at hx2
   linarith [hd i]
 
-private theorem radialSpread_lt_half {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
-    (h : (2 * L / eta) ^ 2 < s * e) : L / Real.sqrt (s * e) < eta / 2 := by
-  have hpos : 0 < 2 * L / eta := by positivity
-  have hlt : 2 * L / eta < Real.sqrt (s * e) := by
-    rw [Real.lt_sqrt hpos.le]
-    exact h
-  have hdiv := div_lt_div_of_pos_left hL hpos hlt
-  have heq : L / (2 * L / eta) = eta / 2 := by field_simp
-  simpa only [heq] using hdiv
-
-private theorem div_sqrt_lt_mul {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
-    (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
-  have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
-    rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
-  rw [hsqrt] at h
-  calc L / Real.sqrt s = d * (L / (Real.sqrt s * d)) := by field_simp
-    _ < d * eta := mul_lt_mul_of_pos_left h hd
-
 omit [SigmaCompactSpace W] in
 theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
     (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (ray : EndRay H.endpoint)
@@ -98,7 +80,7 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
     nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
   have hspread : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 2 := by
-    refine radialSpread_lt_half (transverseShortcutConstant_pos W) he ?_
+    refine Internal.sqrt_ratio_bound (transverseShortcutConstant_pos W) he ?_
     have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
         metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
     linarith
@@ -106,7 +88,7 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
     intro q
     have hle : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 2) :=
-      div_sqrt_lt_mul hs_pos hdpos hspread
+      Internal.div_sqrt_lt_mul_of_scaled hs_pos hdpos hspread
     have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hx (E.F (q, 0))
       (by
         rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),

@@ -43,7 +43,7 @@ noncomputable def pushforwardAsModule (f : X ⟶ S) :
       ringedSiteModuleCategory (Opens.grothendieckTopology S)
         ((TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj X.sheaf) :=
   SheafOfModules.pushforward
-    (𝟙 (ringSheaf (Opens.grothendieckTopology S)
+    (𝟙 (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S)
       ((TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj X.sheaf)))
 
 end Modules

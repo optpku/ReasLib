@@ -27,7 +27,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 theorem exists_cap_reparametrization_map_orientation

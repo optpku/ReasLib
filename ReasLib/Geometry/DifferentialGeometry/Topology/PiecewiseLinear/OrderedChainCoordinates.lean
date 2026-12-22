@@ -215,7 +215,7 @@ variable {E : Type u}
 
 theorem incidenceIndex_orderEmbOfFin (r : LinearOrder E) (s : Finset E)
     {n : ℕ} (hn : s.card = n) (i : Fin n) :
-    incidenceIndex r s (s.orderEmbOfFin hn i) = i := by
+    finiteOrderRank r s (s.orderEmbOfFin hn i) = i := by
   let _ := r
   classical
   have hfilter : s.filter (fun w => w < s.orderEmbOfFin hn i) =
@@ -231,7 +231,7 @@ theorem incidenceIndex_orderEmbOfFin (r : LinearOrder E) (s : Finset E)
       exact ⟨j, (s.orderEmbOfFin hn).lt_iff_lt.mp hwi, rfl⟩
     · rintro ⟨j, hji, rfl⟩
       exact ⟨Finset.orderEmbOfFin_mem s hn j, (s.orderEmbOfFin hn).lt_iff_lt.mpr hji⟩
-  rw [incidenceIndex, hfilter, Finset.card_image_of_injective _
+  rw [finiteOrderRank, hfilter, Finset.card_image_of_injective _
     (s.orderEmbOfFin hn).injective, Fin.card_Iio]
 
 theorem incidenceSign_orderEmbOfFin (r : LinearOrder E) (s : Finset E)

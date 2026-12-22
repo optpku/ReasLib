@@ -21,7 +21,7 @@ def initialValue {T : ℝ} (D : CompatibleData T) : Plane → ℝ :=
 theorem initialValue_eq {T : ℝ} (D : CompatibleData T) (k : ℕ) :
     D.initialValue = (BoundedSpatialJets.function Plane ℝ k (D.initial k) : Plane → ℝ) := by
   funext x
-  have he := congrArg (fun J : Jet 0 => BoundedSpatialJets.function Plane ℝ 0 J x)
+  have he := congrArg (fun J : PlaneJet 0 => BoundedSpatialJets.function Plane ℝ 0 J x)
     (D.initial_truncate 0 k (Nat.zero_le k))
   change BoundedSpatialJets.function Plane ℝ 0
     (BoundedSpatialJets.truncate Plane ℝ 0 k (Nat.zero_le k) (D.initial k)) x = D.initialValue x at he
@@ -42,7 +42,7 @@ theorem solutionValue_heat_form {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     D.solutionValue hT hν t x = PlaneHeat.evolution ℝ D.initialValue (ν*t) x +
       heatSourceValue hT hν 3 (D.effectiveSource hT hν 3) t x := by
   let t' : Icc (0 : ℝ) T := ⟨t, ht⟩
-  have hs := congrArg (fun u : WeaklySingular.Path (Jet 3) T => u t')
+  have hs := congrArg (fun u : WeaklySingular.Path (PlaneJet 3) T => u t')
     (D.solutionJet_heat_form hT hν 3)
   change D.solutionJet hT hν 3 t' = initialHeatPath hν 3 (D.initial 4) t' +
     heatSourcePath hT hν 3 (D.effectiveSource hT hν 3) t' at hs

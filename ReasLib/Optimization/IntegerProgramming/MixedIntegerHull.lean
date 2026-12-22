@@ -92,7 +92,7 @@ theorem mixed_integer_hull_eq_iff_minimal_faces_contain_mixed_integer_point
     exact houtside.2 hqF
   · intro hfaces
     let e : MixedRealPoint n p ≃ₗ[ℝ] (Fin (n + p) → ℝ) :=
-      (Fin.appendEquiv n p).toLinearEquiv isLinearMap_appendEquiv
+      (Fin.appendEquiv n p).toLinearEquiv Fin.isLinearMap_appendEquiv
     let Q : Set (Fin (n + p) → ℝ) := e '' P
     let X : Set (Fin (n + p) → ℝ) := e '' mixed_integer_points P
     have hXQ : X ⊆ Q := by
@@ -133,7 +133,7 @@ theorem mixed_integer_hull_eq_iff_minimal_faces_contain_mixed_integer_point
         Q X hP hXQ hfaceCoverage htranslate
     -- Injectivity of flattening transports the flat convex-hull equality back to the product.
     apply e.injective.image_injective
-    have hImageHull := isLinearMap_appendEquiv.image_convexHull
+    have hImageHull := Fin.isLinearMap_appendEquiv.image_convexHull
       (mixed_integer_points P)
     exact hQeq.trans hImageHull.symm
 
@@ -151,7 +151,7 @@ theorem mixed_integer_hull_eq_iff_linear_maxima_attained_by_mixed_integer_points
   · intro hHull c h z hz
     -- Flatten the objective and transfer greatest-element attainment from a convex hull.
     let e : MixedRealPoint n p ≃ₗ[ℝ] (Fin (n + p) → ℝ) :=
-      (Fin.appendEquiv n p).toLinearEquiv isLinearMap_appendEquiv
+      (Fin.appendEquiv n p).toLinearEquiv Fin.isLinearMap_appendEquiv
     let a : Fin (n + p) → ℝ := Fin.append c h
     have hObjectiveImage (T : Set (MixedRealPoint n p)) :
         mixed_linear_objective c h '' T = (fun u ↦ a ⬝ᵥ u) '' (e '' T) := by
@@ -168,7 +168,7 @@ theorem mixed_integer_hull_eq_iff_linear_maxima_attained_by_mixed_integer_points
     have hFlatHull :
         e '' convexHull ℝ (mixed_integer_points P) =
           convexHull ℝ (e '' mixed_integer_points P) := by
-      exact isLinearMap_appendEquiv.image_convexHull (mixed_integer_points P)
+      exact Fin.isLinearMap_appendEquiv.image_convexHull (mixed_integer_points P)
     have hzFlatHull :
         IsGreatest ((fun u ↦ a ⬝ᵥ u) '' convexHull ℝ (e '' mixed_integer_points P)) z := by
       rw [← hFlatHull, ← hObjectiveImage]
@@ -186,7 +186,7 @@ theorem mixed_integer_hull_eq_iff_linear_maxima_attained_by_mixed_integer_points
       (mixed_integer_hull_eq_iff_minimal_faces_contain_mixed_integer_point P hP).mpr
     intro F hF
     let e : MixedRealPoint n p ≃ₗ[ℝ] (Fin (n + p) → ℝ) :=
-      (Fin.appendEquiv n p).toLinearEquiv isLinearMap_appendEquiv
+      (Fin.appendEquiv n p).toLinearEquiv Fin.isLinearMap_appendEquiv
     let Q : Set (Fin (n + p) → ℝ) := e '' P
     let Fflat : Set (Fin (n + p) → ℝ) := e '' F
     have hFflat : IsMinimalFaceOf ℝ Q Fflat := by
@@ -257,7 +257,6 @@ theorem mixed_integer_hull_eq_iff_linear_maxima_attained_by_mixed_integer_points
     rcases hexyFlat with ⟨xy', hxy'F, hxy'⟩
     have hxyEq : xy' = xy := e.injective hxy'
     exact ⟨xy, hxyEq ▸ hxy'F, hxyMixed⟩
-
 
 /-- A nonempty rational mixed polyhedron has a flattened rational presentation whose homogeneous system describes its recession cone. -/
 private lemma exists_flattened_recession_system_of_nonempty
@@ -570,7 +569,7 @@ theorem mixed_integer_hull_recessionCone_eq
         refine Set.mem_add.2 ⟨u₀, hu₀, c₀ + (t : ℝ) • (fun u : Fin (n + p) ↦ (raysInt j u : ℝ)),
           hc₀', ?_⟩
         rw [← hx₀_eq]
-        simpa [add_assoc]
+        simp [add_assoc]
       have hx_translate_Sflat :
           x₀ + (t : ℝ) • (fun u : Fin (n + p) ↦ (raysInt j u : ℝ)) ∈ Sflat := by
         simpa [hSflat] using hx_translate
@@ -908,7 +907,7 @@ private lemma isPolyhedron_fixedFirstBlock
         have hi : u (Fin.castAdd p i) = z i := huFix i
         rw [fixedFirstBlockRows_mulVec_upper, hi]
         have hc : c (Fin.natAdd m (Fin.castAdd n i)) = z i := by
-          simpa [c] using fixedFirstBlockRhs_upper (n := n) (m := m) b z i
+          simp [c]
         rw [hc]
       · intro i
         have hi : u (Fin.castAdd p i) = z i := huFix i
@@ -928,7 +927,7 @@ private lemma isPolyhedron_fixedFirstBlock
       have hUpper' : u (Fin.castAdd p i) ≤ z i := by
         rw [fixedFirstBlockRows_mulVec_upper] at hUpper
         have hc : c (Fin.natAdd m (Fin.castAdd n i)) = z i := by
-          simpa [c] using fixedFirstBlockRhs_upper (n := n) (m := m) b z i
+          simp [c]
         rw [hc] at hUpper
         exact hUpper
       have hLower' : -u (Fin.castAdd p i) ≤ -z i := by

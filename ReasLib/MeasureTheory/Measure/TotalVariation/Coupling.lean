@@ -135,6 +135,7 @@ public theorem totalVariationDistance_le_couplingOffDiagonal
 
 variable [TopologicalSpace E] [BorelSpace E] [PolishSpace E] [MeasurableEq E]
 
+omit [TopologicalSpace E] [BorelSpace E] [PolishSpace E] [MeasurableEq E] in
 /-- A Hahn decomposition set yields the common part and the two residual
 measures whose masses equal `totalVariationDistance P Q`. -/
 private theorem hahnResidualDecomposition
@@ -323,6 +324,7 @@ private theorem hahnResidualDecomposition
     rw [← hρ_mass, hρ_tv]
   exact ⟨hP_decomp, hQ_decomp, hρ_compl, hσ_A, hExcess_tv, hρ_tv, hσ_tv⟩
 
+omit [TopologicalSpace E] [BorelSpace E] [PolishSpace E] [MeasurableEq E] in
 /-- The diagonal pushforward of a measure has the original first
 marginal. -/
 private theorem map_diagonal_fst_eq (μ : Measure E) :
@@ -338,6 +340,7 @@ private theorem map_diagonal_fst_eq (μ : Measure E) :
               (s := Prod.fst ⁻¹' s) (measurable_id.prodMk measurable_id) (measurable_fst hs)]
     _ = μ s := by rfl
 
+omit [TopologicalSpace E] [BorelSpace E] [PolishSpace E] [MeasurableEq E] in
 /-- The diagonal pushforward of a measure has the original second
 marginal. -/
 private theorem map_diagonal_snd_eq (μ : Measure E) :
@@ -354,6 +357,7 @@ private theorem map_diagonal_snd_eq (μ : Measure E) :
               (s := Prod.snd ⁻¹' s) (measurable_id.prodMk measurable_id) (measurable_snd hs)]
     _ = μ s := by rfl
 
+omit [TopologicalSpace E] [BorelSpace E] [PolishSpace E] in
 /-- The diagonal pushforward gives zero mass to the off-diagonal set. -/
 private theorem map_diagonal_offDiagonal_eq_zero (μ : Measure E) :
     Measure.map (fun x : E ↦ (x, x)) μ
@@ -368,6 +372,7 @@ private theorem map_diagonal_offDiagonal_eq_zero (μ : Measure E) :
       (measurable_id.prodMk measurable_id) hOff]
   simp [Set.diagonal]
 
+omit [BorelSpace E] [MeasurableEq E] in
 /-- Dividing the product of two finite residual measures of equal mass by that mass gives
 the first residual measure as its first marginal. -/
 private theorem scaledResidualProduct_fst_eq
@@ -396,6 +401,7 @@ private theorem scaledResidualProduct_fst_eq
       _ = ρ := by
               rw [ENNReal.inv_mul_cancel hρ0 (measure_ne_top _ _), one_smul]
 
+omit [BorelSpace E] [MeasurableEq E] in
 /-- Dividing the product of two finite residual measures of equal mass by that mass gives
 the second residual measure as its second marginal. -/
 private theorem scaledResidualProduct_snd_eq
@@ -421,6 +427,7 @@ private theorem scaledResidualProduct_snd_eq
       _ = σ := by
               rw [ENNReal.inv_mul_cancel hρ0 (measure_ne_top _ _), one_smul]
 
+omit [BorelSpace E] [MeasurableEq E] in
 /-- The normalized residual product lives off the diagonal because the
 two residual measures live on opposite Hahn pieces. -/
 private theorem scaledResidualProduct_diagonal_eq_zero
@@ -559,9 +566,7 @@ public theorem existsCoupling_offDiagonal_eq_totalVariationDistance
               rfl
       _ = common (((Set.univ : Set (E × E)) \ Set.diagonal E)) +
             residual (((Set.univ : Set (E × E)) \ Set.diagonal E)) := by
-              simpa using
-                (Measure.add_apply common residual
-                  (((Set.univ : Set (E × E)) \ Set.diagonal E)) hOffMeas)
+              simp
       _ = residual (((Set.univ : Set (E × E)) \ Set.diagonal E)) := by
               rw [hCommon_offDiag, zero_add]
   refine ⟨π, hπ, ?_⟩

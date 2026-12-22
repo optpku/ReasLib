@@ -38,11 +38,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance temporalActionTopology : TopologicalSpace F.M := F.topology
-local instance temporalActionCharted : ChartedSpace H F.M := F.charted
-local instance temporalActionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance temporalActionT2 : T2Space F.M := F.t2
-local instance temporalActionSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 omit [I.Boundaryless] in
 private theorem contMDiff_exponential_reparametrization
@@ -121,7 +121,6 @@ private theorem continuousOn_lVelocity_real_parameter_family
   refine Bundle.TotalSpace.ext rfl ?_
   exact heq_of_eq (by
     simpa only [lVelocity, hzero, zero_add] using hsplit.symm)
-
 
 omit [I.Boundaryless] in
 private theorem continuous_lRegularizedLagrangian_real_parameter
@@ -301,11 +300,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance temporalInnerTopology : TopologicalSpace F.M := F.topology
-local instance temporalInnerCharted : ChartedSpace H F.M := F.charted
-local instance temporalInnerSmooth : IsManifold I ∞ F.M := F.smooth
-local instance temporalInnerT2 : T2Space F.M := F.t2
-local instance temporalInnerSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 private theorem exists_lCost_time_upper_support_exponential_of_ancient_of_innerProductSpace
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -415,11 +414,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance temporalTransferTopology : TopologicalSpace F.M := F.topology
-local instance temporalTransferCharted : ChartedSpace H F.M := F.charted
-local instance temporalTransferSmooth : IsManifold I ∞ F.M := F.smooth
-local instance temporalTransferT2 : T2Space F.M := F.t2
-local instance temporalTransferSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_lCost_time_upper_support_exponential_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

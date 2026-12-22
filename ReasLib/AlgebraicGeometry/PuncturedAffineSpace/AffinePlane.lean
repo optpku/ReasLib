@@ -267,7 +267,7 @@ theorem coe_eq_compl_origin :
     (puncturedOpen k : Set (affinePlane k)) =
       ({origin k} : Set (affinePlane k))ᶜ := by
   let e := PuncturedAffineSpace.coordinateModelIso (ULift.{u} (Fin 2)) k
-  haveI : (PuncturedAffinePlane.originIdeal k).IsMaximal :=
+  have : (PuncturedAffinePlane.originIdeal k).IsMaximal :=
     RingHom.ker_isMaximal_of_surjective (PuncturedAffinePlane.evalAtOrigin k) (fun a ↦
       ⟨MvPolynomial.C a, (PuncturedAffinePlane.evalAtOriginAlgHom k).commutes a⟩)
   have hV : PrimeSpectrum.zeroLocus (PuncturedAffinePlane.originIdeal k :

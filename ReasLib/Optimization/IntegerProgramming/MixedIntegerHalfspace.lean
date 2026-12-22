@@ -196,12 +196,12 @@ lemma convexHull_eq_pureIntegerHull_of_continuous_zero
           (fun i ↦ (a i : ℝ)) ⬝ᵥ xy.1 := by
       rw [mixed_linear_objective_def]
       simp [dotProduct, hg]
-    simpa [PureIntegerHalfspace.mem_set_iff, hrow]
+    simp [PureIntegerHalfspace.mem_set_iff, hrow]
   by_cases ha : ∃ i : Fin n, a i ≠ 0
   · have ha_nonzero : a ≠ 0 := by
       intro hzero
       rcases ha with ⟨i, hi⟩
-      exact hi (by simpa [hzero] using congrFun hzero i)
+      exact hi (by simp [hzero])
     have hpureHull :
         convexHull ℝ (PureIntegerHalfspace.set a b) = PureIntegerHalfspace.roundedHalfspace a b :=
       PureIntegerHalfspace.convexHull_eq_roundedHalfspace a b ha_nonzero

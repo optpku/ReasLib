@@ -140,6 +140,42 @@ theorem ceilDiv_le_refreshPeriod (K : ℕ) (hK : 2 ≤ K) :
   have hq : 0 < (refreshPeriod K : ℕ) := (refreshPeriod K).pos
   exact (ceilDiv_le_iff_le_mul hq).2 (iteration_le_refreshPeriod_sq K hK)
 
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-- A prefix of at most `K` steps has at most `K ⌈/⌉ q` refresh indices, including zero. -/
+protected lemma Internal.refreshIndexCard_le_ceilDiv
+    (L K q : ℕ) (hq : 0 < q) (hLK : L ≤ K) :
+    ((Finset.range L).filter (fun k ↦ k % q = 0)).card ≤ K ⌈/⌉ q := by
+  have hKq : K ≤ (K ⌈/⌉ q) * q := by
+    simpa only [mul_comm] using (ceilDiv_le_iff_le_mul hq).mp (le_refl (K ⌈/⌉ q))
+  have hcard : ((Finset.range L).filter (fun k ↦ k % q = 0)).card ≤
+      (Finset.range (K ⌈/⌉ q)).card := by
+    apply Finset.card_le_card_of_injOn (fun k ↦ k / q)
+    · intro k hk
+      have hk' := Finset.mem_filter.mp hk
+      apply Finset.mem_range.mpr
+      rw [Nat.div_lt_iff_lt_mul hq]
+      exact lt_of_lt_of_le (lt_of_lt_of_le (Finset.mem_range.mp hk'.1) hLK) hKq
+    · intro a ha b hb hab
+      change a / q = b / q at hab
+      have ha' := Finset.mem_filter.mp ha
+      have hb' := Finset.mem_filter.mp hb
+      have harepr := Nat.div_add_mod a q
+      have hbrepr := Nat.div_add_mod b q
+      calc
+        a = q * (a / q) + a % q := harepr.symm
+        _ = q * (a / q) := by rw [ha'.2, Nat.add_zero]
+        _ = q * (b / q) := by rw [hab]
+        _ = q * (b / q) + b % q := by rw [hb'.2, Nat.add_zero]
+        _ = b := hbrepr
+  simpa only [Finset.card_range] using hcard
+
 end SPIDER
 
 end

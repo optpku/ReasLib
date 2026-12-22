@@ -21,8 +21,7 @@ private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev S3 := Metric.sphere (0 : E4) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def angularCollarDiffeomorph (B : E3 ≃ₗᵢ[ℝ] E3) :
     Diffeomorph IC IC SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=

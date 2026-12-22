@@ -37,12 +37,6 @@ public section
 
 namespace ERealConvex
 
-private theorem effectiveDomain_univ_eq {n : ℕ} (f : (Fin n → ℝ) → EReal) :
-    effectiveDomain Set.univ f = effective_domain f := by
-  rw [effectiveDomain_eq]
-  ext x
-  simp [effective_domain]
-
 /-- A real bound on the directional dot products over the effective domain of a proper
 convex function bounds the increments of its Fenchel conjugate in the same direction. -/
 private lemma fenchelConjugate_increment_le_of_domain_bound {n : ℕ}
@@ -116,7 +110,7 @@ theorem support_domain_eq_recession_conjugate {n : ℕ} (f : (Fin n → ℝ) →
       intro xStar α hxepi
       have hxdom : xStar ∈ effectiveDomain (Set.univ : Set (Fin n → Real)) fStar := ⟨α, hxepi⟩
       have hsub : fStar (xStar + y) - fStar xStar ≤ (μ : EReal) := by
-        simpa [fStar] using hdiff xStar (effectiveDomain_univ_eq fStar ▸ hxdom)
+        simpa [fStar] using hdiff xStar (effectiveDomain_univ_eq_effective_domain fStar ▸ hxdom)
       have h1 : fStar xStar ≠ (⊥ : EReal) ∨ (μ : EReal) ≠ ⊤ := Or.inr (by simp)
       have h2 : fStar xStar ≠ (⊤ : EReal) ∨ (μ : EReal) ≠ ⊥ := Or.inr (by simp)
       have hadd : fStar (xStar + y) ≤ (μ : EReal) + fStar xStar :=

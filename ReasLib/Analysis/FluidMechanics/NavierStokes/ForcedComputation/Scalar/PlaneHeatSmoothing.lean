@@ -30,7 +30,7 @@ theorem heatConvolution_eq (t : ℝ) (f : Plane → F) (x : Plane) :
   rw [← integral_sub_left_eq_self _ volume x]
   simp only [sub_sub_self]
 
-private theorem integrand_integrable {t : ℝ} (ht : 0 < t) (f : Plane → F)
+theorem integrand_integrable {t : ℝ} (ht : 0 < t) (f : Plane → F)
     (hf : Continuous f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C) (x : Plane) :
     Integrable (fun y => kernel t (x - y) • f y) := by
   have hi := BoundedKernel.integrand_integrable Plane F volume (kernel t) f

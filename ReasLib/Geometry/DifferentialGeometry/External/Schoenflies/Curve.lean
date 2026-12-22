@@ -64,10 +64,6 @@ def IsJordanCurve (C : Set Plane) : Prop :=
 
 /-! ### The unit interval, as a subset of `ℝ` -/
 
-alias zero_mem_I := _root_.unitInterval.zero_mem
-
-alias one_mem_I := _root_.unitInterval.one_mem
-
 theorem isCompact_I : IsCompact I := isCompact_Icc
 
 theorem isConnected_I : IsConnected I := isConnected_Icc zero_le_one
@@ -90,11 +86,11 @@ theorem isArc (h : IsArcBetween A p q) : IsArc A := by
 
 theorem left_mem (h : IsArcBetween A p q) : p ∈ A := by
   obtain ⟨f, -, -, rfl, rfl, -⟩ := h
-  exact mem_image_of_mem f zero_mem_I
+  exact mem_image_of_mem f unitInterval.zero_mem
 
 theorem right_mem (h : IsArcBetween A p q) : q ∈ A := by
   obtain ⟨f, -, -, rfl, -, rfl⟩ := h
-  exact mem_image_of_mem f one_mem_I
+  exact mem_image_of_mem f unitInterval.one_mem
 
 /-- Running a piece the other way round. -/
 theorem reverse (h : IsArcBetween A p q) : IsArcBetween A q p := by

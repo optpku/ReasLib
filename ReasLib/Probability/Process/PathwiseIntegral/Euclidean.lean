@@ -87,14 +87,14 @@ theorem dyadicMultidimensionalItoApproximationUpTo_eq_sum_coordinateIntegrals
     (F : EuclideanSpace ℝ (Fin d) → ℝ) (X : VectorPathSpace d) (T : NNReal) (n : ℕ) :
     dyadicMultidimensionalItoApproximationUpTo F X T n =
       ∑ k : Fin d,
-        partitionPathwiseItoApproximationUpTo
+        leftPartitionSum
           (fun t ↦ ReasLib.coordinatePartialDeriv F k (X t))
           (vectorPathComponent X k)
           dyadicPartitionSequence
           T
           n := by
   rw [dyadicMultidimensionalItoApproximationUpTo, Finset.sum_comm]
-  simp only [partitionPathwiseItoApproximationUpTo, leftPartitionSum, vectorPathComponent_apply]
+  simp only [leftPartitionSum, vectorPathComponent_apply]
 
 -- Proof sketch: the previous identity rewrites the multidimensional dyadic approximations as a
 -- finite sum of the coordinate dyadic approximations. The coordinate convergence hypotheses then
@@ -120,7 +120,7 @@ theorem pathwiseMultidimensionalItoIntegral_eq_sum_of_coordinateRealizations
       Tendsto
         (fun n ↦
           ∑ k : Fin d,
-            partitionPathwiseItoApproximationUpTo
+            leftPartitionSum
               (H k)
               (vectorPathComponent X k)
               dyadicPartitionSequence
@@ -134,7 +134,7 @@ theorem pathwiseMultidimensionalItoIntegral_eq_sum_of_coordinateRealizations
       (fun n ↦ dyadicMultidimensionalItoApproximationUpTo F X T n) =
         fun n ↦
           ∑ k : Fin d,
-            partitionPathwiseItoApproximationUpTo
+            leftPartitionSum
               (H k)
               (vectorPathComponent X k)
               dyadicPartitionSequence

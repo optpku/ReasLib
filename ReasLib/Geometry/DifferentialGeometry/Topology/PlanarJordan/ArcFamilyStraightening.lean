@@ -110,9 +110,9 @@ theorem exists_homeomorph_polygonal_arc_family_of_polygonal_ends
   have hCends (i : ι) : Disjoint (C i) ({f i 0, f i 1} : Set Plane) := by
     refine disjoint_left.mpr ?_
     rintro x ⟨t, ht, rfl⟩ (h0 | h1)
-    · have heq := hi i ⟨(ha i).le.trans ht.1, ht.2.trans (hb i).le⟩ zero_mem_I h0
+    · have heq := hi i ⟨(ha i).le.trans ht.1, ht.2.trans (hb i).le⟩ unitInterval.zero_mem h0
       linarith [ht.1, ha i]
-    · have heq := hi i ⟨(ha i).le.trans ht.1, ht.2.trans (hb i).le⟩ one_mem_I h1
+    · have heq := hi i ⟨(ha i).le.trans ht.1, ht.2.trans (hb i).le⟩ unitInterval.one_mem h1
       linarith [ht.2, hb i]
   have hCA_dis (i j : ι) (hij : i ≠ j) : Disjoint (C i) (A j) := disjoint_left.mpr fun x hx hy =>
     disjoint_left.mp (hCends i) hx (hmeet i j hij ⟨hCA i hx, hy⟩)

@@ -11,6 +11,7 @@ public import ReasLib.Optimization.Algorithms.ProximalGradient.ERealDescent
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Lipschitz
 public import ReasLib.Optimization.BestValue
 public import ReasLib.Topology.Semicontinuity.EReal
+import ReasLib.Optimization.Algorithms.ConditionalGradient.Convergence
 
 /-!
 # Residual decay and stationarity for extended-real proximal gradient
@@ -107,27 +108,7 @@ lemma best_residual_sq_mul_prefix_length_le_sum
           (fun n ↦ ‖G[d, f, g] (proximal_gradient_trajectory_iterate htraj n)‖ ^ (2 : ℕ)) := by
       exact Finset.sum_le_sum hpointwise
 
-/-- A real-valued antitone sequence that is bounded below has
-successive differences converging to `0`. -/
-private lemma objective_gap_tendsto_zero_of_antitone_bddBelow
-    {φ : ℕ → ℝ}
-    (hanti : Antitone φ)
-    (hbelow : BddBelow (Set.range φ)) :
-    Filter.Tendsto (fun k ↦ φ k - φ (k + 1)) Filter.atTop (nhds 0) := by
-  let ℓ : ℝ := ⨅ k, φ k
-  have hobj :
-      Filter.Tendsto (fun k ↦ φ k) Filter.atTop (nhds ℓ) :=
-    tendsto_atTop_ciInf hanti hbelow
-  have hobj_shift :
-      Filter.Tendsto (fun k ↦ φ (k + 1)) Filter.atTop (nhds ℓ) := by
-    have hshift :
-        Filter.Tendsto (fun k : ℕ ↦ k + 1) Filter.atTop Filter.atTop :=
-      (show StrictMono (fun k : ℕ ↦ k + 1) from
-        fun a b hab ↦ Nat.add_lt_add_right hab 1).tendsto_atTop
-    simpa [ℓ] using! hobj.comp hshift
-  -- Subtracting the shifted copy leaves a sequence converging to `ℓ - ℓ = 0`.
-  simpa [ℓ] using hobj.sub hobj_shift
-
+omit [InnerProductSpace ℝ E] [ProperSpace E] in
 /-- If a positive scalar multiple of squared residual norms tends to
 `0`, then the residuals themselves tend to `0`. -/
 private lemma tendsto_zero_of_scaled_sq_norm_tendsto_zero
@@ -248,7 +229,7 @@ theorem proximal_gradient_constant_stepsize_residual_tendsto_zero
           k)
   have hgap_tendsto_zero :
       Filter.Tendsto (fun k ↦ φ k - φ (k + 1)) Filter.atTop (nhds 0) :=
-    objective_gap_tendsto_zero_of_antitone_bddBelow hanti hbelow
+    objective_difference_tendsto_zero_of_antitone_bddBelow hanti hbelow
   have hscaled_tendsto_zero :
       Filter.Tendsto
         (fun k ↦ c * ‖G[barL, f, g] (proximal_gradient_trajectory_iterate htraj (k + 1))‖ ^ (2 : ℕ))
@@ -358,7 +339,7 @@ theorem proximal_gradient_backtracking_B1_residual_tendsto_zero
           s γ η hB1 k)
   have hgap_tendsto_zero :
       Filter.Tendsto (fun k ↦ φ k - φ (k + 1)) Filter.atTop (nhds 0) :=
-    objective_gap_tendsto_zero_of_antitone_bddBelow hanti hbelow
+    objective_difference_tendsto_zero_of_antitone_bddBelow hanti hbelow
   have hscaled_tendsto_zero :
       Filter.Tendsto
         (fun k ↦ c * ‖G[s, f, g] (proximal_gradient_trajectory_iterate htraj k)‖ ^ (2 : ℕ))
@@ -530,7 +511,7 @@ theorem constant_step_best_residual_bound
       exact le_antisymm le_top (not_lt.mp (by simpa using hx0g))
     have hFx0_top : (f + g) (x 0) = ⊤ := by
       rw [Pi.add_apply, hgx0_top]
-      simpa [hf_ne_bot (x 0)]
+      simp [hf_ne_bot (x 0)]
     -- If the initial iterate is infeasible for `g`, then `(f + g)(x^0) = ⊤` and the estimate is trivial.
     rw [hFx0_top]
     exact le_top

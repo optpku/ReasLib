@@ -30,9 +30,6 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
 
 namespace KernelFiber
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- The forward counit component, explicitly given by the unit of `p.ker`. -/

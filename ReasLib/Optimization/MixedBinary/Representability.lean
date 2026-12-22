@@ -230,7 +230,7 @@ private lemma mixedBinaryRepresentableOfBoundedFlatMixedIntegerRepresentable
     -- Empty components are replaced by the fixed nonempty one `i0`.
     dsimp [P]
     by_cases hi : Set.Nonempty (mixed_integer_points (Q0 i))
-    · simpa [hi] using hi
+    · simp [hi]
     · simpa [hi] using hi0_nonempty
   · -- Replacing empty components does not change the represented union.
     ext x
@@ -322,11 +322,11 @@ private lemma isZeroOneVector_iff_realBounds
   · intro hz j
     rcases ReasLib.Optimization.IntegerProgramming.is_zero_one_vector.apply hz j with hzj | hzj
     · constructor
-      · simpa [hzj]
-      · simpa [hzj]
+      · simp [hzj]
+      · simp [hzj]
     · constructor
       · linarith
-      · simpa [hzj]
+      · simp [hzj]
   · intro hz
     apply ReasLib.Optimization.IntegerProgramming.is_zero_one_vector_iff.mpr
     intro j
@@ -338,9 +338,9 @@ private lemma isZeroOneVector_iff_realBounds
       omega
     rcases hz_cases with hzj | hzj
     · left
-      simpa [hzj]
+      simp [hzj]
     · right
-      simpa [hzj]
+      simp [hzj]
 
 /-- The flattened image of a mixed-binary linear representable set is mixed-integer
 linear representable. Each binary auxiliary coordinate can be represented by an integer
@@ -431,7 +431,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
           intro k
           have hnat : j'.addNat q = Fin.natAdd q j' := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [C']
           rw [hnat, Fin.addCases_right]
           by_cases hk : k = j' <;> simp [hk]
@@ -450,7 +450,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
               (∑ k : Fin n, (Aint' (Fin.natAdd r (Fin.natAdd q j')) k : ℝ) * x.1 k) = 0 := by
             have hnat : j'.addNat q = Fin.natAdd q j' := by
               apply Fin.ext
-              simpa [Nat.add_comm] using rfl
+              simp [Nat.add_comm]
             simp [Aint']
             rw [hnat, Fin.addCases_right]
             simp
@@ -458,7 +458,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
               (∑ k : Fin p, (Areal' (Fin.natAdd r (Fin.natAdd q j')) k : ℝ) * x.2 k) = 0 := by
             have hnat : j'.addNat q = Fin.natAdd q j' := by
               apply Fin.ext
-              simpa [Nat.add_comm] using rfl
+              simp [Nat.add_comm]
             simp [Areal']
             rw [hnat, Fin.addCases_right]
             simp
@@ -466,7 +466,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
             (∑ k : Fin m, (B' (Fin.natAdd r (Fin.natAdd q j')) k : ℝ) * y k) = 0 := by
             have hnat : j'.addNat q = Fin.natAdd q j' := by
               apply Fin.ext
-              simpa [Nat.add_comm] using rfl
+              simp [Nat.add_comm]
             simp [B']
             rw [hnat, Fin.addCases_right]
             simp
@@ -480,7 +480,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
         have hdrow : (d' (Fin.natAdd r (Fin.natAdd q j')) : ℝ) = 0 := by
           have hnat : j'.addNat q = Fin.natAdd q j' := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [d']
           rw [hnat, Fin.addCases_right]
         -- The lower extra row is the single inequality `-z_j ≤ 0`.
@@ -514,7 +514,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
         intro k
         have hnat : j.addNat q = Fin.natAdd q j := by
           apply Fin.ext
-          simpa [Nat.add_comm] using rfl
+          simp [Nat.add_comm]
         simp [C']
         rw [hnat, Fin.addCases_right]
         by_cases hk : k = j <;> simp [hk]
@@ -533,7 +533,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
             (∑ k : Fin n, (Aint' (Fin.natAdd r (Fin.natAdd q j)) k : ℝ) * x.1 k) = 0 := by
           have hnat : j.addNat q = Fin.natAdd q j := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [Aint']
           rw [hnat, Fin.addCases_right]
           simp
@@ -541,7 +541,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
             (∑ k : Fin p, (Areal' (Fin.natAdd r (Fin.natAdd q j)) k : ℝ) * x.2 k) = 0 := by
           have hnat : j.addNat q = Fin.natAdd q j := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [Areal']
           rw [hnat, Fin.addCases_right]
           simp
@@ -549,7 +549,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
             (∑ k : Fin m, (B' (Fin.natAdd r (Fin.natAdd q j)) k : ℝ) * y k) = 0 := by
           have hnat : j.addNat q = Fin.natAdd q j := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [B']
           rw [hnat, Fin.addCases_right]
           simp
@@ -567,7 +567,7 @@ theorem mixedInteger_repr_of_mixedBinary_repr
         have hdrow : (d' (Fin.natAdd r (Fin.natAdd q j)) : ℝ) = 0 := by
           have hnat : j.addNat q = Fin.natAdd q j := by
             apply Fin.ext
-            simpa [Nat.add_comm] using rfl
+            simp [Nat.add_comm]
           simp [d']
           rw [hnat, Fin.addCases_right]
         rw [hlowerRow] at hlower

@@ -17,21 +17,6 @@ open scoped Manifold ContDiff _root_.Topology
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M]
 
-theorem exists_index_one_partner (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryless]
-    [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [DecidableEq M] (h5 : 5 ≤ n)
-    {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) (hsi : isSelfIndexing I f a b)
-    (hidx : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → 0 < morseIndex I f x ∧ morseIndex I f x < n)
-    (hW : SimplyConnectedSpace (f ⁻¹' Icc a b)) (hV₀ : ConnectedSpace (f ⁻¹' {a}))
-    {p : M} (hp : f p ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f p ∧ morseIndex I f p = 1) :
-    ∃ f₁ : M → ℝ, ModifiedWithin f a b f₁ ∧ MorseStrip I f₁ a b ∧
-      ∃ q : M, ∃ a' b' : ℝ, a < a' ∧ b' < b ∧
-        (∀ x, f₁ x = a' ∨ f₁ x = b' → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x) ∧
-        isCancellingPair I f₁ a' b' p q ∧
-        ∀ x, f₁ x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f₁ x →
-          (DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x ∧ morseIndex I f₁ x = morseIndex I f x) ∨ x = q ∨
-            morseIndex I f₁ x = 3 := by
-  exact IndexOnePartner.partner_target I h5 hf hsi hidx hW hV₀ hp
-
 theorem exists_trade_index_one_step (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] (h5 : 5 ≤ n)
     {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) (hsi : isSelfIndexing I f a b)

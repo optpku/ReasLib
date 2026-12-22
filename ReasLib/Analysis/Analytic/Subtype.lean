@@ -494,12 +494,10 @@ lemma realAnalyticAt_of_analyticWithinAt_zeroExtension
       funext n
       calc
         p n (fun _ : Fin n => x - (a : ℝ)) = (∏ i : Fin n, (x - (a : ℝ))) * p.coeff n := by
-          simpa [smul_eq_mul] using
-            (FormalMultilinearSeries.apply_eq_prod_smul_coeff
-              (p := p) (y := fun _ : Fin n => x - (a : ℝ)))
+          simp [smul_eq_mul]
         _ = (x - (a : ℝ)) ^ n * p.coeff n := by simp
         _ = c n * (x - (a : ℝ)) ^ n := by
-          simp [c, mul_comm, mul_left_comm, mul_assoc]
+          simp [c, mul_comm]
     have hHasSumTarget :
         HasSum (fun n : ℕ => c n * (x - (a : ℝ)) ^ n) (G x) := by
       rw [← hTermEq]
@@ -537,12 +535,10 @@ lemma realAnalyticAt_of_analyticWithinAt_zeroExtension
       funext n
       calc
         p n (fun _ : Fin n => x - (a : ℝ)) = (∏ i : Fin n, (x - (a : ℝ))) * p.coeff n := by
-          simpa [smul_eq_mul] using
-            (FormalMultilinearSeries.apply_eq_prod_smul_coeff
-              (p := p) (y := fun _ : Fin n => x - (a : ℝ)))
+          simp [smul_eq_mul]
         _ = (x - (a : ℝ)) ^ n * p.coeff n := by simp
         _ = c n * (x - (a : ℝ)) ^ n := by
-          simp [c, mul_comm, mul_left_comm, mul_assoc]
+          simp [c, mul_comm]
     have hHasSumTarget :
         HasSum (fun n : ℕ => c n * (x - (a : ℝ)) ^ n) (G x) := by
       rw [← hTermEq]
@@ -693,9 +689,9 @@ private lemma SubtypeAnalytic.interval_center_factorial_coeff
     refine tsum_eq_single 0 ?_
     intro n hn
     have hnpos : 0 < n := Nat.pos_of_ne_zero hn
-    simp [term, hn, hnpos.ne']
+    simp [term, hn]
   have hTermZero : term 0 = (Nat.factorial k : ℝ) * c k := by
-    simp [term, mul_comm, mul_left_comm, mul_assoc]
+    simp [term, mul_comm, mul_assoc]
   calc
     IteratedDerivativeSub (Set.Ioo (a - r) (a + r)) f k ⟨a, haI⟩
         = iteratedDerivWithin
@@ -1417,7 +1413,7 @@ private lemma tsum_triangular_eq_shifted_powerSeries
     intro m hm
     have hmle : m ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hm)
     have hmn : m + (n - m) = n := Nat.add_sub_of_le hmle
-    simp [K, hmn, mul_assoc, mul_left_comm, mul_comm]
+    simp [K, hmn, mul_left_comm, mul_comm]
   have hRows : ∀ m : ℕ, (∑' n : ℕ, K m n) = d m * (x - b) ^ m := by
     intro m
     simpa [K, mul_assoc, mul_left_comm, mul_comm, add_comm, add_left_comm, add_assoc] using

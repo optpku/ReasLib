@@ -112,7 +112,7 @@ private lemma eigenvectorRotatedTestSection_tsupport_subset
   by_contra hb_notin
   refine hb ?_
   rw [eigenvectorRotatedTestSection, rotatedTestSection]
-  rw [show (∑ Q : CompIdx E r s,
+  rw [show (∑ Q : TensorCompIdx (E := E) r s,
         chartBasisTensorSection (I := I) (M := M) g r s α
           (fun c : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q c *
             chartTestPullback (I := I) (M := M) α ψ c)
@@ -122,7 +122,7 @@ private lemma eigenvectorRotatedTestSection_tsupport_subset
             (chartTestPullback_tsupport_subset_source (I := I) (M := M) α
               hψ_cs hψ_support))
           Q).toFun b =
-      ∑ Q : CompIdx E r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         (chartBasisTensorSection (I := I) (M := M) g r s α
           (fun c : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q c *
             chartTestPullback (I := I) (M := M) α ψ c)
@@ -133,7 +133,7 @@ private lemma eigenvectorRotatedTestSection_tsupport_subset
               hψ_cs hψ_support))
           Q).toFun b
       from by
-        induction (Finset.univ : Finset (CompIdx E r s)) using Finset.induction with
+        induction (Finset.univ : Finset (TensorCompIdx (E := E) r s)) using Finset.induction with
         | empty => simp [SmoothCcTensor.toFun_apply, SmoothCcTensor.toSection_zero]
         | insert Q t hQ ih =>
             rw [Finset.sum_insert hQ, Finset.sum_insert hQ,
@@ -226,7 +226,7 @@ lemma eigenvectorMainDir_tendsto
           TensorL2 r s g), φ⟫_ℝ =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s vRot α P y *
               ((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
@@ -239,7 +239,7 @@ lemma eigenvectorMainDir_tendsto
   have h_collapse :
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
-            (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+            (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
               covChartMetricGram (I := I) (M := M) g r s α P Q y *
                 tensorComponentEuclid (I := I) (M := M) g r s vRot α P y *
                 ((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
@@ -252,12 +252,12 @@ lemma eigenvectorMainDir_tendsto
             ψ y ∂(volume : Measure EuclN) := by
     refine MeasureTheory.setIntegral_congr_fun
       (chartTargetEuclid_measurableSet (I := I) (M := M) α) (fun y hy => ?_)
-    have hcomp : ∀ P : CompIdx E r s,
+    have hcomp : ∀ P : TensorCompIdx (E := E) r s,
         tensorComponentEuclid (I := I) (M := M) g r s vRot α P y =
           covChartMetricGramInv (I := I) (M := M) g r s α y P P₀ * ψ y :=
       fun P => tensorComponentEuclid_eigenvectorRotatedTestSection_eqOn
         (I := I) (M := M) g r s α P₀ hψ hψ_cs hψ_support P hy
-    rw [show (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+    rw [show (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s vRot α P y *
             ((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
@@ -267,8 +267,8 @@ lemma eigenvectorMainDir_tendsto
         from ?_]
     · ring
     rw [Finset.sum_comm]
-    have hstep : ∀ Q : CompIdx E r s,
-        (∑ P : CompIdx E r s,
+    have hstep : ∀ Q : TensorCompIdx (E := E) r s,
+        (∑ P : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s vRot α P y *
             ((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
@@ -278,12 +278,12 @@ lemma eigenvectorMainDir_tendsto
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
               ψ y) := by
       intro Q
-      rw [show (∑ P : CompIdx E r s,
+      rw [show (∑ P : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s vRot α P y *
               ((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) =
-          (∑ P : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α Q P y *
               covChartMetricGramInv (I := I) (M := M) g r s α y P P₀) *
             (((tensorL2ChartComponent (I := I) (M := M) g r s φ α Q :
@@ -1431,7 +1431,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
         euclidPartial (E := E) l ψ y with hgradIntegrand_def
   have h_integrand_ae :
       (fun y => densityOnEuclid (I := I) g α y *
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
                 (((eigenvectorSmoothApprox (I := I) (M := M)
@@ -1456,7 +1456,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
         (I := I) (M := M) g r s i α n :
         ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α), _)]
       with y hy hcut
-    have hdec : ∀ Q : CompIdx E r s,
+    have hdec : ∀ Q : TensorCompIdx (E := E) r s,
         tensorComponentEuclid (I := I) (M := M) g r s
           (covDerivAlongGrad (I := I) (M := M) g r s
             (rotatedTestSection (I := I) (M := M) g r s α P₀
@@ -1472,7 +1472,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
       fun Q => tensorComponentEuclid_covDerivAlongGrad_rotatedTestSection_chartTestPullback_eqOn
         (I := I) (M := M) g r s α P₀ hψ hψ_cs hψ_support Q hy
     change densityOnEuclid (I := I) g α y *
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
                 (((eigenvectorSmoothApprox (I := I) (M := M)
@@ -1496,7 +1496,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
               (eigenvectorSmoothApprox (I := I) (M := M)
                 g r s i n).toCcTensor α P₀ l y *
           euclidPartial (E := E) l ψ y =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           densityOnEuclid (I := I) g α y *
             (covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
@@ -1514,7 +1514,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
       rw [← hcut P]
       ring
     have hLHS : densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
                   (((eigenvectorSmoothApprox (I := I) (M := M)
@@ -1529,7 +1529,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
                     (chartTestPullback_tsupport_subset_source (I := I) (M := M) α
                       hψ_cs hψ_support))
                   (chartAtlasPOU I M α)) α Q y) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           densityOnEuclid (I := I) g α y *
             (covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
@@ -1547,7 +1547,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
       refine Finset.sum_congr rfl (fun Q _ => ?_)
       rw [hdec Q]
     have hVal : densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
                 crossRightTestValueCoeff (I := I) (M := M) g r s α P₀ Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
@@ -1556,7 +1556,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
                 α P :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) *
           ψ y =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           densityOnEuclid (I := I) g α y *
             (covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
@@ -1577,7 +1577,7 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
                 (eigenvectorSmoothApprox (I := I) (M := M)
                   g r s i n).toCcTensor α P₀ l y *
             euclidPartial (E := E) l ψ y) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           densityOnEuclid (I := I) g α y *
             (covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s

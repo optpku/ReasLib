@@ -37,7 +37,7 @@ def linearOptimizationOracleErrorBound
     (V0 : ℝ) (a : ℕ → ℝ) (Gν D ν : ℝ) (t : ℕ) : ℝ :=
   a 0 * V0 +
     Finset.sum (Finset.Icc 1 t)
-        (fun k ↦ Real.rpow (a k) (1 + ν) / Real.rpow (accumulatedWeights a k) ν) *
+        (fun k ↦ Real.rpow (a k) (1 + ν) / Real.rpow (Finset.sumThrough a k) ν) *
       Gν * Real.rpow D (1 + ν)
 
 /-- The weighted oracle-error accumulation expands to the initial contribution plus the
@@ -48,7 +48,7 @@ theorem linearOptimizationOracleErrorBound_def
     linearOptimizationOracleErrorBound V0 a Gν D ν t =
       a 0 * V0 +
         Finset.sum (Finset.Icc 1 t)
-            (fun k ↦ Real.rpow (a k) (1 + ν) / Real.rpow (accumulatedWeights a k) ν) *
+            (fun k ↦ Real.rpow (a k) (1 + ν) / Real.rpow (Finset.sumThrough a k) ν) *
           Gν * Real.rpow D (1 + ν) :=
   rfl
 
@@ -60,7 +60,7 @@ def stronglyConvexLinearOracleErrorBound
     (V0 : ℝ) (a : ℕ → ℝ) (v Gv D sigmaPsi : ℝ) (t : ℕ) : ℝ :=
   a 0 * V0 +
     Finset.sum (Finset.Icc 1 t)
-        (fun k ↦ Real.rpow (a k) (1 + 2 * v) / Real.rpow (accumulatedWeights a k) (2 * v)) *
+        (fun k ↦ Real.rpow (a k) (1 + 2 * v) / Real.rpow (Finset.sumThrough a k) (2 * v)) *
       (Gv ^ (2 : ℕ) * Real.rpow D (2 * v) / (2 * sigmaPsi))
 
 /-- The strongly convex linear-oracle error bound expands to the initial gap contribution
@@ -71,7 +71,7 @@ theorem stronglyConvexLinearOracleErrorBound_def
     stronglyConvexLinearOracleErrorBound V0 a v Gv D sigmaPsi t =
       a 0 * V0 +
         Finset.sum (Finset.Icc 1 t)
-            (fun k ↦ Real.rpow (a k) (1 + 2 * v) / Real.rpow (accumulatedWeights a k) (2 * v)) *
+            (fun k ↦ Real.rpow (a k) (1 + 2 * v) / Real.rpow (Finset.sumThrough a k) (2 * v)) *
           (Gv ^ (2 : ℕ) * Real.rpow D (2 * v) / (2 * sigmaPsi)) := rfl
 
 end

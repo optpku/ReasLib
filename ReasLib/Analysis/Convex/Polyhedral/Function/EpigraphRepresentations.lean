@@ -120,7 +120,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
             (Finset.sum (Finset.univ.filter (fun i : Fin (k + (m - k)) => (i : ℕ) < k))
               (fun i => lam0 (castKM i)))
                 = Finset.sum (Finset.univ.map emb) (fun i => lam0 (castKM i)) := by
-                    simpa [hfilter]
+                    simp [hfilter]
             _ =
                 ∑ i : Fin k,
                   (fun j : Fin (k + (m - k)) => lam0 (castKM j))
@@ -267,7 +267,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
           have hxj := hlin j0
           calc
             x0 j0 = (∑ i : Fin m, lam i * a i j0) := by
-              simpa [hxj] using hxj.symm
+              simp [hxj]
             _ =
                 (∑ i : Fin k, lam (leftIdx i) * a (leftIdx i) j0) +
                   (∑ j : Fin (m - k), lam (rightIdx j) * a (rightIdx j) j0) :=
@@ -336,7 +336,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
           (prodLinearEquiv_append_coord (n := n)) (x0, μ0)
               = (prodLinearEquiv_append_coord (n := n))
                   ((∑ i, aCoeff i • preP i) + (∑ j, bCoeff j • preD j)) := by
-                    simpa [hpair]
+                    simp [hpair]
           _ = (∑ i, aCoeff i • (prodLinearEquiv_append_coord (n := n)) (preP i)) +
                 (∑ j, bCoeff j • (prodLinearEquiv_append_coord (n := n)) (preD j)) := by
                   simp
@@ -453,7 +453,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
                       (p := fun u : Fin k' => ip u = i)
                       (f := fun t : Fin k' => a' t • pPack i))
             _ = ∑ t, ∑ i, (if ip t = i then a' t • pPack i else 0) := by
-                  simpa [Finset.sum_comm]
+                  simp [Finset.sum_comm]
             _ = ∑ t, a' t • pPack (ip t) := by
                   refine Finset.sum_congr rfl ?_
                   intro t ht
@@ -481,7 +481,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
                       (p := fun u : Fin m' => id u = j)
                       (f := fun t : Fin m' => b' t • dPack j))
             _ = ∑ t, ∑ j, (if id t = j then b' t • dPack j else 0) := by
-                  simpa [Finset.sum_comm]
+                  simp [Finset.sum_comm]
             _ = ∑ t, b' t • dPack (id t) := by
                   refine Finset.sum_congr rfl ?_
                   intro t ht
@@ -489,11 +489,11 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
         have hsum_points' : (∑ t, a' t • pPack (ip t)) = (∑ t, a' t • p' t) := by
           refine Finset.sum_congr rfl ?_
           intro t ht
-          simpa [hip t]
+          simp [hip t]
         have hsum_dirs' : (∑ t, b' t • dPack (id t)) = (∑ t, b' t • d' t) := by
           refine Finset.sum_congr rfl ?_
           intro t ht
-          simpa [hid t]
+          simp [hid t]
         calc
           (prodLinearEquiv_append_coord (n := n)) (x, μ)
               = (∑ t, a' t • p' t) + (∑ t, b' t • d' t) := hy_repr'
@@ -513,7 +513,7 @@ lemma isFinitelyGenerated_packedEpigraph_of_representation
                     (Finset.sum_filter (s := (Finset.univ : Finset (Fin k')))
                       (p := fun u : Fin k' => ip u = i) (f := fun t : Fin k' => a' t))
           _ = ∑ t, ∑ i, (if ip t = i then a' t else 0) := by
-                simpa [Finset.sum_comm]
+                simp [Finset.sum_comm]
           _ = ∑ t, a' t := by
                 refine Finset.sum_congr rfl ?_
                 intro t ht
@@ -916,7 +916,7 @@ private lemma exists_appendedCoeffs_of_packed_sum
       (∑ i, lamDec i * aDec i j0)
           = (∑ i, a' i * (preP i).1 j0) + (∑ j, b' j * (preD j).1 j0) := hsplit
       _ = x j0 := by
-            simpa [hxj] using hxj.symm
+            simp [hxj]
   have hnorm :
       (Finset.sum (Finset.univ.filter (fun i : Fin (k' + m') => (i : ℕ) < k'))
         (fun i => lamDec i)) = 1 := by
@@ -949,7 +949,7 @@ private lemma exists_appendedCoeffs_of_packed_sum
       (∑ i, lamDec i * αDec i : ℝ)
           = (∑ i, a' i * (preP i).2) + (∑ j, b' j * (preD j).2) := hsplit
       _ = μ := by
-            simpa [hμ_repr] using hμ_repr.symm
+            simp [hμ_repr]
   refine ⟨lamDec, ?_, hnorm, hnonneg, ?_⟩
   · simpa [aDec, preP, preD] using hlin
   · simpa [αDec, preP, preD] using hobj
@@ -1123,7 +1123,7 @@ private lemma packed_mem_of_appendedCoeffs
                 (∑ j : Fin m', bCoeff j * (preD j).1 j0) := by
                 simp [aCoeff, bCoeff, aDec, preP, preD]
       have hxj : x j0 = (∑ i, lam i * aDec i j0) := by
-        simpa [hlin' j0] using (hlin' j0).symm
+        simp [hlin' j0]
       calc
         x j0 = (∑ i, lam i * aDec i j0) := hxj
         _ =
@@ -1252,12 +1252,12 @@ lemma exists_representation_of_epigraph_finite
     exact (sInf_le hmem).trans hobj_cast
   have hsInf_le_fx : sInf Sx ≤ f x := by
     by_cases htop : f x = ⊤
-    · simpa [htop] using (le_top : sInf Sx ≤ (⊤ : EReal))
+    · simp [htop]
     · by_cases hbot : f x = ⊥
       · have hforall_real_le : ∀ z : ℝ, sInf Sx ≤ (z : EReal) := by
           intro z
           apply hsInf_le_of_le_real
-          simpa [hbot] using (EReal.bot_lt_coe z).le
+          simp [hbot]
         have hle_bot : sInf Sx ≤ (⊥ : EReal) := by
           exact
             (EReal.le_of_forall_lt_iff_le (x := (⊥ : EReal)) (y := sInf Sx)).1

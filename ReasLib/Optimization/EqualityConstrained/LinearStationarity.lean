@@ -236,7 +236,7 @@ lemma exists_multiplier_iff_nonnegative_pairing
                 multiplier := by
                   rw [inner_matrix_action_eq_inner_transpose_action]
         _ = 0 := by simp [hker]
-    simpa [hg, hinner_zero]
+    simp [hg, hinner_zero]
   · intro hpair
     have hxStar_lin :
         Matrix.toEuclideanLin problem.constraintMatrix.transpose xStar =

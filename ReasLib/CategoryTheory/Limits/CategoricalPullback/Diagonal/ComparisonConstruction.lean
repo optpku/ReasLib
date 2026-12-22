@@ -27,7 +27,7 @@ open scoped CategoricalPullback
 
 namespace CategoryTheory.Limits
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 universe vA vB vC vD uA uB uC uD
 
@@ -37,9 +37,6 @@ variable {C : Type uC} [Category.{vC} C]
 variable {D : Type uD} [Category.{vD} D]
 
 namespace CategoricalPullback
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace Implementation
 

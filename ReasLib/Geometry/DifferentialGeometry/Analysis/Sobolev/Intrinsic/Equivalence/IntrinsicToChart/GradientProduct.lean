@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Boun
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -35,20 +34,6 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 
 local notation "EuclN_E" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [FiniteDimensional ℝ E] in
-lemma g_inner_cauchy_schwarz_sq
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    (g.inner x v w)^2 ≤ g.inner x v v * g.inner x w w :=
-  SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v w
-
-omit [FiniteDimensional ℝ E] in
-lemma abs_g_inner_le_sqrt_mul_sqrt
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
-  SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x v w
 
 lemma gradFun_mul_pointwise
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -126,16 +111,6 @@ lemma gradFun_mul_pointwise
     rw [hd_ρ_def]
     exact DifferentialGeometry.Geometry.Operator.inner_gradFun (I := I) g ρ x v]
 
-lemma continuous_sqrt_g_inner_gradFun_self
-    [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    Continuous (fun x : M => Real.sqrt
-      (g.inner x
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
-        (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x))) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Equivalence.continuous_g_norm_gradFun g hf
-
 lemma exists_continuous_sup_of_compactSpace
     [CompactSpace M]
     {f : M → ℝ} (hf : Continuous f) (hf_nn : ∀ x, 0 ≤ f x) :
@@ -196,7 +171,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)))
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g ρ.contMDiff)
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g ρ.contMDiff)
       (fun _ => Real.sqrt_nonneg _)
   refine ⟨max 1 K_grad_ρ, le_trans zero_le_one (le_max_left _ _), ?_⟩
   intro x
@@ -253,7 +228,7 @@ lemma sqrt_g_inner_gradFun_pou_mul_le
     rw [h_step, (g.inner x a).map_add, (g.inner x b).map_add]
     rw [h_sym]
     ring
-  have h_CS_ab := abs_g_inner_le_sqrt_mul_sqrt (I := I) g x a b
+  have h_CS_ab := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g x a b
   have h_apb_le_sum_sq :
       g.inner x (a + b) (a + b) ≤
         (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b))^2 := by

@@ -22,7 +22,7 @@ theorem exists_isCutPair_inter_closed_eq_singleton {C F : Set Plane} {v : Plane}
   obtain ⟨A, B, hcut⟩ := exists_isCutPair hC hv hqC hvq
   obtain ⟨f, hf, hi, himage, hf0, hf1⟩ := hcut.fst
   obtain ⟨t, ht, _, htF, hbefore⟩ := exists_first_mem hf hF
-    one_mem_I (hf1.symm ▸ hqF)
+    unitInterval.one_mem (hf1.symm ▸ hqF)
   have htpos : 0 < t := lt_of_le_of_ne ht.1 (by
     intro heq
     apply hvF
@@ -46,16 +46,16 @@ theorem exists_isCutPair_inter_closed_eq_singleton {C F : Set Plane} {v : Plane}
   have htt : t < 1 := lt_of_le_of_ne ht.2 ht1
   have harcP : IsArcBetween P v (f t) := by
     simpa only [uIcc_of_le htpos.le, hf0] using
-      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I ht htpos.ne
+      isArcBetween_subarc_of_injOn_I hf hi unitInterval.zero_mem ht htpos.ne
   have harcT : IsArcBetween T (f t) q := by
     simpa only [uIcc_of_le ht.2, hf1] using
-      isArcBetween_subarc_of_injOn_I hf hi ht one_mem_I ht1
+      isArcBetween_subarc_of_injOn_I hf hi ht unitInterval.one_mem ht1
   have hBT : ∀ x ∈ B, x ∈ T → x = q := by
     intro x hxB hxT
     have hx := hcut.inter_eq.subset ⟨hTA hxT, hxB⟩
     rcases hx with rfl | rfl
     · obtain ⟨s, hs, hsf⟩ := hxT
-      have hs0 : s = 0 := hi (hTI hs) zero_mem_I (hsf.trans hf0.symm)
+      have hs0 : s = 0 := hi (hTI hs) unitInterval.zero_mem (hsf.trans hf0.symm)
       exact (not_le_of_gt htpos (hs0 ▸ hs.1)).elim
     · rfl
   have hinterPB : P ∩ B = {v} := by
@@ -64,7 +64,7 @@ theorem exists_isCutPair_inter_closed_eq_singleton {C F : Set Plane} {v : Plane}
       rcases hcut.inter_eq.subset ⟨hPA hx.1, hx.2⟩ with rfl | rfl
       · rfl
       · obtain ⟨s, hs, hsf⟩ := hx.1
-        have hs1 : s = 1 := hi (hPI hs) one_mem_I (hsf.trans hf1.symm)
+        have hs1 : s = 1 := hi (hPI hs) unitInterval.one_mem (hsf.trans hf1.symm)
         exact (not_le_of_gt htt (hs1 ▸ hs.2)).elim
     · exact singleton_subset_iff.mpr ⟨harcP.left_mem, hcut.snd.left_mem⟩
   have hinterPT : P ∩ T = {f t} := by

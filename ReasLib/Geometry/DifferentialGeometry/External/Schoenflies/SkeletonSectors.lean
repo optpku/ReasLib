@@ -533,7 +533,6 @@ theorem exists_isSectorPair {D : Set Plane} (hfin : D.Finite) (hdir : ∀ v ∈ 
     rw [mem_arcCCW_rotate, mem_arcCCW_rotate] at h
     exact h
 
-
 /-! #### The sector a direction lies in is unique
 
 Distinct consecutive pairs bound disjoint arcs, so the sectors are a *partition* of the free
@@ -623,7 +622,6 @@ theorem arcCCW_disjoint_of_isSectorPair {D : Set Plane} {d w d' w' : Plane}
   obtain ⟨h1, h2⟩ := IsSectorPair.unique hdir hp hp' hv hv'
   exact hne.elim (fun h => h h1) fun h => h h2
 
-
 end Plane
 
 /-! ### The punctured local disk is a finite union of open sectors
@@ -706,7 +704,6 @@ theorem IsLocalRadius.ball_diff_eq_iUnion_cone (h : IsLocalRadius S x r)
     obtain ⟨p, hp, hzp⟩ := Set.mem_iUnion₂.1 hz
     exact h.cone_subset_ball_diff hp hzp
 
-
 /-- **The sectors are pairwise disjoint**, so the decomposition of the punctured disk is a
 partition and not merely a cover. -/
 theorem cone_disjoint_of_isSectorPair {d w d' w' : Plane}
@@ -718,7 +715,6 @@ theorem cone_disjoint_of_isSectorPair {d w d' w' : Plane}
   exact Set.disjoint_left.1 (Plane.arcCCW_disjoint_of_isSectorPair
     (fun _ hv => isDirection_of_mem_localDirs hv) hp hp' hne)
     (Plane.mem_cone_iff.1 hz).1 (Plane.mem_cone_iff.1 hz').1
-
 
 /-- **Each sector is a connected component of the punctured disk.** The sectors are open,
 connected, pairwise disjoint and cover, so each is exactly the component of any of its points.
@@ -759,7 +755,6 @@ theorem IsLocalRadius.connectedComponentIn_eq_cone (h : IsLocalRadius S x r)
         (Set.disjoint_left.1 hdisj hz)
   · exact (h.isConnected_cone hp).isPreconnected.subset_connectedComponentIn hz
       (h.cone_subset_ball_diff hp)
-
 
 /-! ### Radial segments, two at a time
 
@@ -806,7 +801,6 @@ theorem mem_openSegment_radial {d : Plane} (hd : Plane.IsDirection d) (hr : 0 < 
   · nlinarith
   · exact hd.ne_zero h'
 
-
 end Schoenflies
 
 /-! ## Finite polygonal plane graphs
@@ -848,7 +842,7 @@ theorem IsDrawing.exists_isLocalDisk [G.Finite] (h : IsDrawing G drawing)
     (hpoly : ∀ e ∈ E(G), IsPolygonal (edgeArc drawing e)) (hx : x ∈ pointSet G drawing) :
     ∃ r, IsLocalDisk G drawing x r := by
   obtain ⟨r₀, hr₀⟩ := h.exists_isLocalRadius hpoly hx
-  have hfinV : (V(G) \ {x}).Finite := (Graph.finite_vertexSet G).sdiff
+  have hfinV : (V(G) \ {x}).Finite := (Graph.Finite.finite_vertexSet (G := G)).sdiff
   have hdisj : Disjoint ({x} : Set Plane) (V(G) \ {x}) :=
     Set.disjoint_singleton_left.2 (fun hmem => hmem.2 rfl)
   obtain ⟨ρ, hρ, hsep⟩ :=
@@ -897,7 +891,7 @@ theorem IsDrawing.exists_edge_radial [G.Finite] (h : IsDrawing G drawing)
   -- The interior is covered by the arc of `e₀` and by the union of all the other arcs, two
   -- closed sets that cannot both meet it.
   have hrest : IsClosed (⋃ e ∈ E(G) \ {e₀}, edgeArc drawing e) :=
-    ((Graph.finite_edgeSet G).sdiff (t := {e₀})).isClosed_biUnion
+    ((Graph.Finite.finite_edgeSet (G := G)).sdiff (t := {e₀})).isClosed_biUnion
       fun e he => (h.isCompact_edgeArc he.1).isClosed
   have hcover : O ⊆ edgeArc drawing e₀ ∪ ⋃ e ∈ E(G) \ {e₀}, edgeArc drawing e := by
     intro z hz
@@ -1079,7 +1073,7 @@ theorem IsDrawing.localDirs_ncard_le [G.Finite] (h : IsDrawing G drawing)
       (ha.2 ▸ (hf a ha.1).2) (hb.2 ▸ (hf b hb.1).2) (hc.2 ▸ (hf c hc.1).2)
   have hcard := Finset.card_le_mul_card_image_of_maps_to hmaps 2 hfib
   have hE : E(G).ncard = (G.edgeFinset).card :=
-    Set.ncard_eq_toFinset_card _ (Graph.finite_edgeSet G)
+    Set.ncard_eq_toFinset_card _ (Graph.Finite.finite_edgeSet (G := G))
   have hD : (localDirs (pointSet G drawing) x).ncard = (hfin.toFinset).card :=
     Set.ncard_eq_toFinset_card _ hfin
   rw [hD, hE]

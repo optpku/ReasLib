@@ -46,20 +46,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma gNorm_self_sub_triangle
-    (g : SmoothRiemannianMetric I M) (x : M) (a b : TangentSpace I x) :
-    Real.sqrt (g.inner x (a - b) (a - b)) ≤
-      Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b) := by
-  have h := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x a (-b)
-  have hnb : g.inner x (-b) (-b) = g.inner x b b := by
-    rw [map_neg (g.inner x), neg_apply, map_neg, neg_neg]
-  rw [hnb] at h
-  rw [show a - b = a + (-b) from by abel]
-  exact h
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
@@ -282,11 +268,11 @@ theorem exists_riemannOp_LeviCivita_difference_gQuadratic_le_of_jetEnvelope
         _ = CA * Sv * Sw * Su := by ring
     have htri1 : Real.sqrt (g₀.inner x (A1 - A2) (A1 - A2)) ≤
         CA * Sv * Sw * Su + CA * Sv * Sw * Su :=
-      le_trans (gNorm_self_sub_triangle (I := I) (M := M) g₀ x A1 A2)
+      le_trans (Analysis.Sobolev.sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x A1 A2)
         (add_le_add hA1_norm hA2_norm)
     have htri2 : Real.sqrt (g₀.inner x (Q1 - Q2) (Q1 - Q2)) ≤
         (C0 ^ 2 * B ^ 2) * Sv * Sw * Su + (C0 ^ 2 * B ^ 2) * Sv * Sw * Su :=
-      le_trans (gNorm_self_sub_triangle (I := I) (M := M) g₀ x Q1 Q2)
+      le_trans (Analysis.Sobolev.sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x Q1 Q2)
         (add_le_add hQ1_bd hQ2_bd)
     have htri := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g₀ x (A1 - A2) (Q1 - Q2)
     calc Real.sqrt (g₀.inner x ((A1 - A2) + (Q1 - Q2)) ((A1 - A2) + (Q1 - Q2)))

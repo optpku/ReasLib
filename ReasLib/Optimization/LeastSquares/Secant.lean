@@ -53,12 +53,12 @@ theorem correctionSecant_of_componentSecants
             EuclideanSpace.equiv (Fin m) ℝ (r y) i) xk1 -
           gradient (fun y : EuclideanSpace ℝ (Fin n) ↦
             EuclideanSpace.equiv (Fin m) ℝ (r y) i) xk) :
-    satisfiesQuasiNewtonEquationHessianForm
+    satisfiesQuasiNewtonEquation
       Bnext.toEuclideanLin
       (xk1 - xk)
       (((residualJacobianMatrix r xk1 - residualJacobianMatrix r xk)ᵀ).toEuclideanLin
         (r xk1)) := by
-  rw [satisfiesQuasiNewtonEquationHessianForm]
+  rw [satisfiesQuasiNewtonEquation]
   let weight (i : Fin m) : ℝ := EuclideanSpace.equiv (Fin m) ℝ (r xk1) i
   let coordinate (i : Fin m) (y : EuclideanSpace ℝ (Fin n)) : ℝ :=
     EuclideanSpace.equiv (Fin m) ℝ (r y) i

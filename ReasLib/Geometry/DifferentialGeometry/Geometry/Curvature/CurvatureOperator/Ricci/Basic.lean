@@ -10,10 +10,10 @@ import Mathlib.LinearAlgebra.Dual.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
-
 
 noncomputable section
 
@@ -32,30 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 open DifferentialGeometry.Integral.Measure
-
-noncomputable local instance modelEndomorphismNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance modelEndomorphismNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance modelBilinearEndomorphismNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance modelBilinearEndomorphismNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance modelTrilinearEndomorphismNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance modelTrilinearEndomorphismNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
 
 def ricciEndo (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) : TangentSpace I x →ₗ[ℝ] TangentSpace I x where
@@ -325,35 +301,13 @@ private lemma covApply_smooth_section
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] [CompleteSpace E] in
-private lemma inner_smooth_scalar
-    (g : SmoothRiemannianMetric I M)
-    {Y Z : Π b : M, TangentSpace I b}
-    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
-    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => g.inner b (Y b) (Z b)) := by
-  have hg : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-        (E := fun (x : M) => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) b
-        (g.inner b)) := g.contMDiff
-  have hgY : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b (g.inner b (Y b))) :=
-    ContMDiff.clm_bundle_apply
-      (E₁ := fun x : M => TangentSpace I x)
-      (E₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-      (b := fun b : M => b)
-      (ϕ := fun b => g.inner b) (v := fun b => Y b) hg hY
-  exact cotangentCov_pairing_contMDiff hgY hZ
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] [CompleteSpace E] in
 private lemma inner_mdiffAt_scalar
     (g : SmoothRiemannianMetric I M)
     {Y Z : Π b : M, TangentSpace I b}
     (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
     (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) (x : M) :
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b => g.inner b (Y b) (Z b)) x :=
-  ((inner_smooth_scalar g hY hZ) x).mdifferentiableAt (by simp)
+  ((Operator.contMDiff_g_inner_of_smooth_sections g ⟨Y, hY⟩ ⟨Z, hZ⟩) x).mdifferentiableAt (by simp)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -430,12 +384,12 @@ private lemma metric_compat_two
       (fun b : M => g.inner b (covApply cov Y Z b) (W b)) := by
     have hcovYZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov Y Z)) :=
       covApply_smooth_section g hY hZ
-    exact inner_smooth_scalar g hcovYZ hW
+    exact Operator.contMDiff_g_inner_of_smooth_sections g ⟨covApply cov Y Z, hcovYZ⟩ ⟨W, hW⟩
   have hsmooth_second : ContMDiff I 𝓘(ℝ, ℝ) ∞
       (fun b : M => g.inner b (Z b) (covApply cov Y W b)) := by
     have hcovYW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (covApply cov Y W)) :=
       covApply_smooth_section g hY hW
-    exact inner_smooth_scalar g hZ hcovYW
+    exact Operator.contMDiff_g_inner_of_smooth_sections g ⟨Z, hZ⟩ ⟨covApply cov Y W, hcovYW⟩
   have hfirst_mdiff : MDiff (fun b : M => g.inner b (covApply cov Y Z b) (W b)) :=
     hsmooth_first.mdifferentiable (by simp)
   have hsecond_mdiff : MDiff (fun b : M => g.inner b (Z b) (covApply cov Y W b)) :=
@@ -501,7 +455,7 @@ theorem riemannSec_metric_skew
   have hZ_at : MDiffAt (T% Z) x := (hZ x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
   have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b => g.inner b (Z b) (W b)) := inner_smooth_scalar g hZ hW
+      (fun b => g.inner b (Z b) (W b)) := Operator.contMDiff_g_inner_of_smooth_sections g ⟨Z, hZ⟩ ⟨W, hW⟩
   have hf_2 : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun b => g.inner b (Z b) (W b)) x := by
     have hle : (2 : WithTop ℕ∞) ≤ ∞ := by
       have h1 : ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
@@ -1034,7 +988,7 @@ theorem riemannOp_section_continuous (g : SmoothRiemannianMetric I M) :
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [CompleteSpace E] in
-private lemma trace_eq_chart_sum
+protected lemma Internal.trace_eq_chart_sum
     (x : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet)
     (F : TangentSpace I b →L[ℝ] TangentSpace I b) :
@@ -1185,7 +1139,7 @@ theorem ricciTensor_pairing_contMDiff
       change F Z = riemannOp (LeviCivita (I := I) g) b Z (Y b) (W b)
       rfl
     rw [h1, ← hF_eq]
-    rw [trace_eq_chart_sum (I := I) (x := x) (b := b) hb F]
+    rw [Internal.trace_eq_chart_sum (I := I) (x := x) (b := b) hb F]
     refine Finset.sum_congr rfl ?_
     intro i _
     have hframe_eq : e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i b =

@@ -61,11 +61,6 @@ abbrev Index (G : I.FiniteGeneratingFamily) : Type := Fin G.count
 theorem mem (G : I.FiniteGeneratingFamily) (i : G.Index) : G.generator i ∈ I :=
   G.generator_mem i
 
-/-- The range of a finite generating family spans its ideal. -/
-theorem span_range_eq (G : I.FiniteGeneratingFamily) :
-    Ideal.span (Set.range G.generator) = I :=
-  G.span_eq
-
 /-- The generator function obtained by adjoining one element to a finite generating family. -/
 def prependGenerator (G : I.FiniteGeneratingFamily) (a : I) : Fin (G.count + 1) → R :=
   Fin.cons (α := fun _ : Fin (G.count + 1) ↦ R) (a : R) G.generator
@@ -138,8 +133,8 @@ theorem span_range_finsetOfFG (I : Ideal R) (hI : I.FG) :
 
 /-- A finite generating family selected from an `Ideal.FG` witness.
 
-The data fields use only `finsetOfFG`; consumers should use `mem` and
-`span_range_eq` rather than rely on a particular choice. -/
+The data fields use only `finsetOfFG`. Use `mem` and `span_eq` to work with the
+generators independently of this choice. -/
 noncomputable def ofFG (I : Ideal R) (hI : I.FG) : I.FiniteGeneratingFamily where
   count := (finsetOfFG I hI).card
   generator := fun i ↦ (finsetOfFG I hI).equivFin.symm i
@@ -155,7 +150,7 @@ theorem ofFG_mem (I : Ideal R) (hI : I.FG) (i : (ofFG I hI).Index) :
 /-- The generators selected by `ofFG` span the original ideal. -/
 theorem span_range_ofFG (I : Ideal R) (hI : I.FG) :
     Ideal.span (Set.range (ofFG I hI).generator) = I :=
-  (ofFG I hI).span_range_eq
+  (ofFG I hI).span_eq
 
 end FiniteGeneratingFamily
 

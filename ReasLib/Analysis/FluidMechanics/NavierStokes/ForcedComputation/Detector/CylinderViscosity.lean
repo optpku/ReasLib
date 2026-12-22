@@ -89,7 +89,7 @@ theorem diffusion_boundary_pairing {φ : Plane → ℝ} (hφ : ContDiff ℝ ∞ 
     rw [hd.fderiv]
     simp only [ContinuousLinearMap.comp_apply]
     ring
-  have hi := weighted_integrable (ExpandingDetector.scalarLaplacian_smooth hφ).continuous
+  have hi := weighted_integrable (VelocityDetector.scalarLaplacian_smooth hφ).continuous
     (ExpandingDetector.scalarLaplacian_compactSupport hc) (dot_continuous hW.continuous hW.continuous)
   have hj := weight_derivative_integrable (hφ.of_le (by simp)) hc
     (diffusionFlux_continuous hW)

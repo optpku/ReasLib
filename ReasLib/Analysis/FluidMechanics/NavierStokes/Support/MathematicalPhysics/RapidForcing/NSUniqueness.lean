@@ -28,17 +28,17 @@ lemma spatialMulti_single {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     spatialMulti (Pi.single i n) f = (spatialD i)^[n] f := by
   fin_cases i <;> simp [spatialMulti]
 
-lemma order_single (i : Fin 3) (n : ℕ) : order (Pi.single i n) = n := by
-  simp [order]
+lemma order_single (i : Fin 3) (n : ℕ) : OAI.MultiIndex.order (Pi.single i n) = n := by
+  simp [OAI.MultiIndex.order]
 
 lemma EnergyRegularity.memLp_velocity {u : Field Space} {p : Field ℝ}
     (h : EnergyRegularity u p) {t : ℝ} (ht : 0 ≤ t) : MemLp (u t) 2 volume := by
-  have he := (h t ht).1 0 (by simp [order])
+  have he := (h t ht).1 0 (by simp [OAI.MultiIndex.order])
   simpa using he.memLp (right_mem_Icc.mpr ht)
 
 lemma EnergyRegularity.memLp_pressure {u : Field Space} {p : Field ℝ}
     (h : EnergyRegularity u p) {t : ℝ} (ht : 0 ≤ t) : MemLp (p t) 2 volume := by
-  have he := (h t ht).2.2 0 (by simp [order])
+  have he := (h t ht).2.2 0 (by simp [OAI.MultiIndex.order])
   simpa using he.memLp (right_mem_Icc.mpr ht)
 
 lemma EnergyRegularity.memLp_velocityD {u : Field Space} {p : Field ℝ}

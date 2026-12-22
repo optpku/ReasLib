@@ -68,9 +68,9 @@ noncomputable def familyGenerator
 noncomputable def generatedIdeal
     (f : Fin r → (unitModule J O).sections) : Subobject (unitModule J O) := by
   letI : HasSheafify J AddCommGrpCat.{u} := inferInstance
-  letI : HasImages (SheafOfModules.{u} (ringSheaf J O)) := inferInstance
-  exact @imageSubobject (SheafOfModules.{u} (ringSheaf J O)) _ _ _ (familyMap f).hom
-    (HasImages.has_image (C := SheafOfModules.{u} (ringSheaf J O)) (familyMap f).hom)
+  letI : HasImages (SheafOfModules.{u} (Sheaf.ringSheafOfComm O)) := inferInstance
+  exact @imageSubobject (SheafOfModules.{u} (Sheaf.ringSheafOfComm O)) _ _ _ (familyMap f).hom
+    (HasImages.has_image (C := SheafOfModules.{u} (Sheaf.ringSheafOfComm O)) (familyMap f).hom)
 
 /-- The value of a global structure-module section, regarded in the corresponding local
 section ring. -/
@@ -84,6 +84,6 @@ noncomputable def targetUnit (alpha : O ⟶ O') : ringedSiteModuleCategory J O :
 /-- The structure-sheaf morphism as a map to the restricted target structure module. -/
 noncomputable def unitMap (alpha : O ⟶ O') : unitModule J O ⟶ targetUnit alpha :=
   SheafOfModules.unitToPushforwardObjUnit
-    (ChangeOfRings.homOverId (ringSheafMap alpha))
+    (ChangeOfRings.homOverId (Sheaf.ringSheafOfCommMap alpha))
 
 end SheafOfModules.RingedSite.ExtendedCech

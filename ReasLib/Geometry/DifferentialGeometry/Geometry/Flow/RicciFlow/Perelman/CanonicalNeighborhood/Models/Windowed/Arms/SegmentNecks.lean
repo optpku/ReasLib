@@ -36,7 +36,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
     (W : WindowedModelWitness eps kappa S x t)
     (hA : 0 < A) (hB : 0 ≤ B) (hdelta : 0 < delta) (hdelta_one : delta < 1)
     (heps : eps ≤ delta / (1 + delta))
-    (hradius : (1 + delta) * (3 * (A + B) + 2) ≤ modelRadius eps)
+    (hradius : (1 + delta) * (3 * (A + B) + 2) ≤ Real.invSqrt eps)
     (γ : ℝ → M)
     (hcenter : riemannianEDistOf
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (γ 0) ≤ ENNReal.ofReal B)
@@ -79,8 +79,8 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
       (show (0 : ℝ) ∈ Icc (-modelDepth eps) 0 from
         ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩) y hyfull v
     rw [W.comparison.pullback_eq 0 y hyfull (fun _ => v)] at hc
-    have ha := inner_self_nonneg g y v
-    have hb := inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
+    have ha := metric_inner_self_nonneg g y v
+    have hb := metric_inner_self_nonneg h (W.embedding y) (mfderiv I3 I3 W.embedding y v)
     constructor
     · exact hc.2.trans (mul_le_mul_of_nonneg_right
         ((by dsimp only [L]; nlinarith : 1 + eps ≤ L ^ 2)) ha)
@@ -149,7 +149,7 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment
     (W : WindowedModelWitness eps kappa S x t)
     (hA : 0 < A) (hdelta : 0 < delta) (hdelta_one : delta < 1)
     (heps : eps ≤ delta / (1 + delta))
-    (hradius : (1 + delta) * (3 * A + 2) ≤ modelRadius eps)
+    (hradius : (1 + delta) * (3 * A + 2) ≤ Real.invSqrt eps)
     (γ : ℝ → M) (hcenter : γ 0 = x)
     (hsegment : ∀ s ∈ Icc (-A) A, ∀ r ∈ Icc (-A) A,
       riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
@@ -174,7 +174,6 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment
     W.buffered_ball (by change riemannianEDistOf _ _ _ ≤ _; rw [riemannianEDistOf_self]; exact bot_le)
   exact (congrArg (fun z => W.embedding.symm z)
     (hcenter.trans W.base_map.symm)).trans (W.embedding.left_inv' hbaseSource)
-
 
 theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
     (hB : 0 ≤ B)
@@ -214,10 +213,10 @@ theorem exists_windowed_strongNeck_near_minimizing_segment (kappa B : ℝ)
     heps.trans ((min_le_right _ _).trans (min_le_left _ _))
   have heps_radius : eps ≤ (R + 1)⁻¹ ^ 2 :=
     heps.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hradius : R ≤ modelRadius eps := by
-    have hh := modelRadius_anti W.eps_pos heps_radius
-    have heq : modelRadius ((R + 1)⁻¹ ^ 2) = R + 1 := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr (by linarith)), inv_inv]
+  have hradius : R ≤ Real.invSqrt eps := by
+    have hh := Real.invSqrt_anti W.eps_pos heps_radius
+    have heq : Real.invSqrt ((R + 1)⁻¹ ^ 2) = R + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr (by linarith)), inv_inv]
     rw [heq] at hh
     linarith
   obtain ⟨hbase, hmodelSegment⟩ := W.almost_isometric_inverse_segment_of_center_distance_le

@@ -143,8 +143,10 @@ lemma isPrecomplete_of_shiftDiff_surjective (ha : (shiftDiff R x).Surjective) (h
   choose u v e using by simpa [span_singleton_pow, ← span_insert, mem_span_pair] using fun n ↦
     sup_pow_add_le_pow_sup_pow (span_insert x _ ▸ hf (Nat.le_add_right (n + n) 2) :)
   obtain ⟨⟨U, rfl⟩, V, rfl⟩ := ha u, hb v
-  peel (⟨_, Nat.rec rfl (by grind [shiftDiff, smul_eq_mul, e ·])⟩ :
-    ∃ L, ∀ n, L = f (n + n) + -U n * x ^ n + -V n * y ^ n)
+  obtain ⟨L, hL⟩ : ∃ L, ∀ n, L = f (n + n) + -U n * x ^ n + -V n * y ^ n :=
+    ⟨_, Nat.rec rfl (by grind [shiftDiff, smul_eq_mul, e ·])⟩
+  refine ⟨L, fun n ↦ ?_⟩
+  specialize hL n
   aesop (add simp sub_add_eq_sub_sub, 1% [mul_mem_left, pow_mem_pow])⟩
 
 lemma ringHom_ext_of_approx {p : ℕ} {A R} [CommRing A] [CommRing R] [IsHausdorff (.span

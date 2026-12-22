@@ -116,7 +116,7 @@ theorem hurewiczThreeSphereGeneration_of_surjective_homologyMap {Y : Type u}
 theorem sphereHomologyGeneration_of_open_cover_of_subsingleton (n : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
     (hA' : Subsingleton (integralSingularHomology (n + 1) ↥A))
-    (hI : Subsingleton (integralSingularHomology n ↥(subspaceIntersection A B)))
+    (hI : Subsingleton (integralSingularHomology n ↥(Set.subspaceIntersection A B)))
     (hgen : ∀ y : integralSingularHomology (n + 1) ↥B,
       ∃ f : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1, ↥B),
         freeSphereHomologyImage n (integralLiftedSphereGenerator.{u} n)
@@ -136,9 +136,9 @@ theorem sphereHomologyGeneration_of_open_cover_of_subsingleton (n : ℕ) (A B : 
       rw [← integralRelativeOpenExcisionIso_hom (n + 1) A B hA hB hcover]
       exact CategoryTheory.Iso.toLinearMap_toLinearEquiv e
     have hz : e.toLinearEquiv.symm (integralAbsoluteToRelative (n + 1) A y) ∈
-        LinearMap.range (integralAbsoluteToRelative (n + 1) (subspaceIntersection A B)) := by
+        LinearMap.range (integralAbsoluteToRelative (n + 1) (Set.subspaceIntersection A B)) := by
       rw [← LinearMap.exact_iff.mp
-        (integralRelative_exact_relative n (subspaceIntersection A B))]
+        (integralRelative_exact_relative n (Set.subspaceIntersection A B))]
       exact LinearMap.mem_ker.mpr (Subsingleton.elim _ _)
     obtain ⟨w, hw⟩ := LinearMap.mem_range.mp hz
     refine ⟨w, hinj ?_⟩
@@ -146,7 +146,7 @@ theorem sphereHomologyGeneration_of_open_cover_of_subsingleton (n : ℕ) (A B : 
         (integralSingularHomologyMap (n + 1) (singularSubspaceInclusion B) w) =
         integralRelativeHomologyMap (n + 1) (singularSubspaceInclusion B)
           (subspaceIntersection_mapsTo A B)
-          (integralAbsoluteToRelative (n + 1) (subspaceIntersection A B) w) :=
+          (integralAbsoluteToRelative (n + 1) (Set.subspaceIntersection A B) w) :=
       LinearMap.congr_fun (integralAbsoluteToRelative_natural (n + 1)
         (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)) w
     rw [hnat, hw, hrel]
@@ -157,7 +157,7 @@ theorem sphereHomologyGeneration_of_open_cover_of_subsingleton (n : ℕ) (A B : 
 theorem hurewiczThreeSphereGeneration_of_open_cover_of_subsingleton (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
     (hA' : Subsingleton (integralSingularHomology 3 ↥A))
-    (hI : Subsingleton (integralSingularHomology 2 ↥(subspaceIntersection A B)))
+    (hI : Subsingleton (integralSingularHomology 2 ↥(Set.subspaceIntersection A B)))
     (hgen : HurewiczThreeSphereGeneration ↥B) :
     HurewiczThreeSphereGeneration X :=
   sphereHomologyGeneration_of_open_cover_of_subsingleton 2 A B hA hB hcover hA' hI hgen
@@ -165,7 +165,7 @@ theorem hurewiczThreeSphereGeneration_of_open_cover_of_subsingleton (A B : Set X
 theorem hurewiczTwoSphereGeneration_of_open_cover_of_subsingleton (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
     (hA' : Subsingleton (integralSingularHomology 2 ↥A))
-    (hI : Subsingleton (integralSingularHomology 1 ↥(subspaceIntersection A B)))
+    (hI : Subsingleton (integralSingularHomology 1 ↥(Set.subspaceIntersection A B)))
     (hgen : HurewiczTwoSphereGeneration ↥B) :
     HurewiczTwoSphereGeneration X :=
   sphereHomologyGeneration_of_open_cover_of_subsingleton 1 A B hA hB hcover hA' hI hgen
@@ -194,9 +194,9 @@ theorem exists_freeSphereHomologyImage_eq_add_of_additive [PathConnectedSpace X]
 def integralOpenCoverLinkingMap (n : ℕ) (A B : Set X) (hA : IsOpen A) (hB : IsOpen B)
     (hcover : A ∪ B = univ) :
     integralSingularHomology (n + 1) X →ₗ[ℤ]
-      integralSingularHomology n ↥(subspaceIntersection A B) :=
+      integralSingularHomology n ↥(Set.subspaceIntersection A B) :=
   let e := integralRelativeOpenExcisionIso (n + 1) A B hA hB hcover
-  (integralRelativeConnecting n (subspaceIntersection A B)).comp
+  (integralRelativeConnecting n (Set.subspaceIntersection A B)).comp
     (e.toLinearEquiv.symm.toLinearMap.comp (integralAbsoluteToRelative (n + 1) A))
 
 theorem exists_subspace_class_of_integralOpenCoverLinkingMap_eq_zero (n : ℕ) (A B : Set X)
@@ -214,9 +214,9 @@ theorem exists_subspace_class_of_integralOpenCoverLinkingMap_eq_zero (n : ℕ) (
     rw [← integralRelativeOpenExcisionIso_hom (n + 1) A B hA hB hcover]
     exact CategoryTheory.Iso.toLinearMap_toLinearEquiv e
   have hz : e.toLinearEquiv.symm (integralAbsoluteToRelative (n + 1) A y) ∈
-      LinearMap.range (integralAbsoluteToRelative (n + 1) (subspaceIntersection A B)) := by
+      LinearMap.range (integralAbsoluteToRelative (n + 1) (Set.subspaceIntersection A B)) := by
     rw [← LinearMap.exact_iff.mp
-      (integralRelative_exact_relative n (subspaceIntersection A B))]
+      (integralRelative_exact_relative n (Set.subspaceIntersection A B))]
     exact LinearMap.mem_ker.mpr (by
       simpa only [integralOpenCoverLinkingMap, LinearMap.comp_apply,
         LinearEquiv.coe_toLinearMap] using hy)
@@ -226,7 +226,7 @@ theorem exists_subspace_class_of_integralOpenCoverLinkingMap_eq_zero (n : ℕ) (
       (integralSingularHomologyMap (n + 1) (singularSubspaceInclusion B) w) =
       integralRelativeHomologyMap (n + 1) (singularSubspaceInclusion B)
         (subspaceIntersection_mapsTo A B)
-        (integralAbsoluteToRelative (n + 1) (subspaceIntersection A B) w) :=
+        (integralAbsoluteToRelative (n + 1) (Set.subspaceIntersection A B) w) :=
     LinearMap.congr_fun (integralAbsoluteToRelative_natural (n + 1)
       (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)) w
   rw [hnat, hw, hrel]

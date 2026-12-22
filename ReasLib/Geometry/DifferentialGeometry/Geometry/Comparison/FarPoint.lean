@@ -105,7 +105,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsec : hasPositiveSectionalCurvature (I := I) g)
+    (hsec : HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     (C : Set M) (hCne : C.Nonempty) (hCcompact : IsCompact C) :
     ∃ D : Set M,
@@ -179,11 +179,11 @@ theorem farPoint_noLocalMin_of_geodesicAt
       dsimp only [L]
       rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm])
   have hvInner : g.inner q v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g q v), hvNormL]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v), hvNormL]
   let w : TangentSpace I q := L⁻¹ • v
   have hwUnit : g.inner q w w = 1 := by
     dsimp only [w]
-    rw [gInner_smul_self (I := I) g q L⁻¹ v, hvInner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v, hvInner]
     rw [← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
   have hLw : L • w = v := by
     dsimp only [w]
@@ -410,7 +410,7 @@ theorem farPoint_noLocalMin_distance
     [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsec : hasPositiveSectionalCurvature (I := I) g)
+    (hsec : HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     (C : Set M) (hCne : C.Nonempty) (hCcompact : IsCompact C) :
     letI : IsManifold I 1 M :=

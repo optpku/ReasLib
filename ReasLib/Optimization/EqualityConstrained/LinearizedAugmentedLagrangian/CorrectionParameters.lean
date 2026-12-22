@@ -943,4 +943,28 @@ theorem ofBase_values {h : EqualityConstrained.Regularity f c}
 
 end Parameters
 
+namespace StochasticRun.BoundedAdmissiblePath
+
+variable {x₀ : EuclideanSpace ℝ (Fin n)}
+variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
+
+/-- The corrected parameter inequality absorbs the
+multiplier-primal coefficient after division by the penalty. -/
+lemma multiplierPrimalConstant_div_rho_le_beta_div_eight
+    (h : EqualityConstrained.Regularity f c)
+    (params : Parameters h x₀ multiplier₀) :
+    multiplierPrimalConstant h params.delta params.beta params.rho
+          params.multiplierBound / params.rho ≤
+      params.beta / 8 := by
+  -- Clear the two positive denominators in the stored parameter inequality.
+  have hscaled :
+      8 * multiplierPrimalConstant h params.delta params.beta params.rho
+          params.multiplierBound ≤ params.rho * params.beta :=
+    (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.1).1
+      params.multiplierPrimalConstant_le
+  apply (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.2.1).2
+  nlinarith
+
+end StochasticRun.BoundedAdmissiblePath
+
 end LALM.Correction

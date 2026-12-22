@@ -55,9 +55,9 @@ def deTurckSmoothRemainder (g₀ g_bg : SmoothRiemannianMetric I M)
   - rawTensorConnLapSmooth (I := I) g₀ 0 2 T
 
 theorem finiteEigenComboHs_eq (g₀ : SmoothRiemannianMetric I M)
-    (F : Finset (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (F : Finset (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
     finiteEigenComboHs (I := I) (M := M) g₀ F c σ =
       ccTensorToHs (I := I) (M := M) g₀ 2 σ

@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Iterated
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory Topology Function
@@ -27,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -55,7 +53,7 @@ theorem tensorComponent_perturbedSource_contDiff
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (l : Fin (Module.finrank ℝ E)) :
@@ -102,7 +100,7 @@ theorem tensorComponent_perturbedSource_contDiff
       (fderiv ℝ (fun z : EuclN => B.a z i j) y) (EuclideanSpace.single l 1)) := by
     have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞)
         (fderiv ℝ (fun z : EuclN => B.a z i j)) :=
-      (B.contDiff_a i j).fderiv_right (m := (⊤ : ℕ∞)) (by simp)
+      (B.smooth_a i j).fderiv_right (m := (⊤ : ℕ∞)) (by simp)
     exact (ContinuousLinearMap.apply ℝ ℝ
       (EuclideanSpace.single l (1 : ℝ))).contDiff.comp h_fderiv_smooth
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
@@ -127,7 +125,7 @@ theorem tensorComponent_partial_isSmoothWeakSolution
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
@@ -260,23 +258,6 @@ lemma hasCompactSupport_sq {h : EE → ℝ} (hh : HasCompactSupport h) :
   have h_eq : (fun x => h x ^ 2) = h * h := by funext x; rw [Pi.mul_apply, sq]
   rw [h_eq]
   exact hh.mul_right
-
-private lemma le_rpow_half_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-lemma rpow_half_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
 
 theorem smooth_cc_h2_local_memWkp_two
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE))
@@ -610,8 +591,8 @@ theorem smooth_cc_h2_local_memWkp_two
         (volume.restrict Ω'')) ^ 2 ≤ ENNReal.ofReal (C₀ * D) := by
       rw [h_sq_eq]
       exact ENNReal.ofReal_le_ofReal h_int_le
-    have h_le_rpow := le_rpow_half_of_sq_le h_sq_le
-    rwa [rpow_half_ofReal_eq_ofReal_sqrt (by positivity)] at h_le_rpow
+    have h_le_rpow := ENNReal.le_rpow_half_of_sq_le h_sq_le
+    rwa [ENNReal.rpow_half_ofReal_eq_ofReal_sqrt (by positivity)] at h_le_rpow
   have h_wkp_le :
       iteratedWeakSobolevNorm (d := d) 2 2 u Ω'' ≤
         ∑ j ∈ Finset.range 3, ∑ _β : Fin j → Fin d,

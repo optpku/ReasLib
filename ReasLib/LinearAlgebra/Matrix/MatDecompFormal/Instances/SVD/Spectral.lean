@@ -310,12 +310,12 @@ lemma svdLeftHeadVectorOfPositive_singleton_orthonormal
     (A : Matrix m n ℂ) (leftHead : m) (rightHead : n)
     (hpos : 0 < svdRightEigenvalue A rightHead) :
     Orthonormal ℂ
-      (({leftHead} : Set m).restrict
+      (({leftHead} : Set m).domRestrict
         (fun _ : m => svdLeftHeadVectorOfPositive A rightHead)) := by
   rw [orthonormal_iff_ite]
   intro i j
   have hij : i = j := Subtype.ext (i.2.trans j.2.symm)
-  rw [if_pos hij]
+  rw [ite_eq_left hij]
   change
     inner ℂ (svdLeftHeadVectorOfPositive A rightHead)
       (svdLeftHeadVectorOfPositive A rightHead) = 1

@@ -44,6 +44,7 @@ variable {ι : Type v} [Fintype ι]
 
 namespace ConstraintQualification
 
+omit [Fintype ι] in
 /-- The active derivative of the tilted correction direction is the
 active derivative of `y` shifted by the tilt parameter. -/
 private lemma activeGradient_pairing_tiltedCorrection
@@ -63,6 +64,7 @@ private lemma activeGradient_pairing_tiltedCorrection
           rw [inner_smul_right]
     _ = inner ℝ (gradient (c i.1) fStar) y + δ := by rw [hu i, mul_one]
 
+omit [CompleteSpace H] in
 /-- Along a tilt parameter `δ ∈ [0, 1]`, the corrected direction stays
 uniformly bounded by the norms of `y` and `u`. -/
 private lemma norm_tiltedCorrection_le
@@ -77,6 +79,7 @@ private lemma norm_tiltedCorrection_le
           gcongr
           nlinarith [norm_nonneg u]
 
+omit [Fintype ι] in
 /-- Differentiability at the base point bounds the active constraint's linearization error
 along the ray in direction `z` by `ε * |t| * ‖z‖` for sufficiently small `t`. -/
 private lemma activeConstraint_rayLinearization
@@ -108,6 +111,7 @@ private lemma activeConstraint_rayLinearization
   -- Rewriting the one-dimensional remainder estimate gives the explicit ray inequality.
   simpa [show c i.1 fStar = 0 from i.2, inner_smul_right, norm_smul, Real.norm_eq_abs, sub_eq_add_neg, mul_assoc] using hball
 
+omit [CompleteSpace H] in
 /-- Every inactive constraint stays strictly feasible in one common
 neighborhood of `fStar`. -/
 private lemma exists_inactiveConstraintNeighborhood
@@ -144,6 +148,7 @@ private lemma exists_inactiveConstraintNeighborhood
   intro h hh i hi
   exact hρball (y := h) (by simpa [dist_eq_norm] using hh) i hi
 
+omit [CompleteSpace H] in
 /-- A positive `ℝ≥0` inverse rescales a real ray back to its direction. -/
 private lemma nnrealInv_smul_realRay {t : ℝ} (ht : 0 < t) (z : H) :
     ((⟨t, le_of_lt ht⟩ : NNReal)⁻¹) • (t • z) = z := by

@@ -96,7 +96,7 @@ theorem exists_eventually_pointed_pullback_lower_bound_on_window
     eventually_pointed_pullback_lower_bound X hphi F C ?_ hc.le hlow⟩
   intro i
   rw [hcanonical i]
-  exact canonicalSourceData_referenceMetric_eq_limitMetric F i
+  exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric F i
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

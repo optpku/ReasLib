@@ -64,8 +64,7 @@ lemma segment_zero_map_cast_eq_standardLoop (n : ℤ) :
       fourierChar_zero_eq_one.symm (fourierChar_int_eq_one n).symm = standardLoop n := by
   ext s
   rw [standardLoop_eq_fourierChar_mul]
-  simp only [Path.cast_coe, Path.map_coe, Function.comp_apply, Path.segment_apply,
-    SetLike.coe_eq_coe]
+  simp only [Path.cast_coe, Path.map_coe, Function.comp_apply, Path.segment_apply]
   rw [AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul]
   rw [mul_zero, zero_add, mul_comm (s : ℝ) (n : ℝ)]
 
@@ -78,7 +77,7 @@ lemma segment_translate_map_cast_eq_standardLoop (m n : ℤ) :
   funext s
   rw [standardLoop_eq_fourierChar_mul]
   simp only [Path.cast_coe, Path.map_coe, Function.comp_apply, Path.segment_apply,
-    Int.cast_add, SetLike.coe_eq_coe]
+    Int.cast_add]
   rw [AffineMap.lineMap_apply_module, smul_eq_mul, smul_eq_mul]
   have hline : (1 - (s : ℝ)) * (n : ℝ) + (s : ℝ) * ((n : ℝ) + (m : ℝ)) =
       (n : ℝ) + (m : ℝ) * (s : ℝ) := by

@@ -95,12 +95,12 @@ theorem geometricallyReduced_iff_morphismGeometricallyReduced :
     geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   constructor
   · intro h K _ _
-    haveI (x' : FieldExtension.baseChange k K X.hom) :
+    have (x' : FieldExtension.baseChange k K X.hom) :
         _root_.IsReduced ((FieldExtension.baseChange k K X.hom).presheaf.stalk x') :=
       h (FieldExtension.toSource k K X.hom x') K x' rfl
     exact isReduced_of_isReduced_stalk _
   · intro h x K _ _ x' _
-    haveI : IsReduced (FieldExtension.baseChange k K X.hom) := h K
+    have : IsReduced (FieldExtension.baseChange k K X.hom) := h K
     infer_instance
 
 /-- Geometric reducedness over `k` can equivalently be checked by reducedness of

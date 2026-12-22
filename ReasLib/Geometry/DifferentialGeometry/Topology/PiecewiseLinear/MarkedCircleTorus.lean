@@ -15,8 +15,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-noncomputable local instance markedCircleTorusDecidableEq :
-    DecidableEq (EuclideanSpace ℝ (Fin 3)) := Classical.decEq _
+attribute [local instance] euclideanThreeDecidableEq
 
 open Classical in
 theorem isSpine_derivedNeighborhood_circle

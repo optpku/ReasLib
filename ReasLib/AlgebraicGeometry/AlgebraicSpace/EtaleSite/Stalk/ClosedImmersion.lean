@@ -34,7 +34,6 @@ namespace GeometricPoint
 
 variable {S : Scheme.{u}} {X Z : AlgebraicSpace S} (i : Z ⟶ X) [IsClosedImmersion i]
 
-set_option backward.privateInPublic true in
 private abbrev closedImmersionRepresentable : yoneda.relativelyRepresentable i :=
   (IsClosedImmersion.presheaf (f := i)).1
 

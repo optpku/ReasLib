@@ -188,7 +188,7 @@ private theorem coalescentDiagonalOffDiagonalMass_eq_zero
       independentCoalescentMatrix_apply_diag_of_ne (p := p) (x := x) hs
   · -- Proof comment: diagonal singletons lie outside `offDiag`, so the restricted Dirac mass
     -- vanishes immediately.
-    simp [Measure.smul_apply, Measure.dirac_apply', offDiag, hs]
+    simp [Measure.smul_apply, offDiag, hs]
 
 /-- Subtracting a diagonal coalescent row collapses to the absorbing
 Dirac row at `0`. -/

@@ -395,7 +395,7 @@ private lemma evalLinearTerms_negate (terms : List LinearTerm) (assignment : Lis
       simp [evalLinearTerms]
   | cons term terms ih =>
       -- Negation distributes over the head contribution and the already normalized tail.
-      simp [evalLinearTerms, LinearTerm.negate, ih, add_assoc, add_left_comm, add_comm]
+      simp [evalLinearTerms, LinearTerm.negate, ih, add_comm]
 
 /-- Negating all coded quadratic monomials negates their total
 contribution. -/
@@ -408,7 +408,7 @@ private lemma evalQuadraticTerms_negate (terms : List QuadraticTerm) (assignment
   | cons term terms ih =>
       -- The quadratic head contribution changes sign exactly once, and so does the normalized
       -- tail contribution.
-      simp [evalQuadraticTerms, QuadraticTerm.negate, ih, add_assoc, add_left_comm, add_comm,
+      simp [evalQuadraticTerms, QuadraticTerm.negate, ih, add_comm,
         mul_assoc]
 
 /-- Negating a coded inequality negates its evaluation on every
@@ -418,7 +418,7 @@ lemma evalConstraint_negate (constraint : Constraint) (assignment : List ℤ) :
   -- Rewrite both evaluations to explicit term sums and then push negation through each summand.
   rw [Constraint.negate, evalConstraint_eq, evalConstraint_eq, evalLinearTerms_negate,
     evalQuadraticTerms_negate]
-  simp [add_assoc, add_left_comm, add_comm]
+  simp [add_assoc, add_comm]
 
 /-- The paired inequalities of `constraint.asEquation` hold exactly when
 the underlying coded polynomial evaluates to zero. -/
@@ -440,10 +440,10 @@ lemma equationConstraints_correct (constraint : Constraint) (assignment : List �
     -- Once the compiled polynomial is zero, both inequalities are immediate.
     intro eqConstraint hMem
     rcases List.mem_cons.1 hMem with rfl | hMem
-    · simpa [hZero]
+    · simp [hZero]
     · simp only [List.mem_singleton] at hMem
       subst hMem
       rw [evalConstraint_negate]
-      simpa [hZero]
+      simp [hZero]
 
 end QuadraticIntegerFeasibility

@@ -31,20 +31,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem h1_norm_sq_jet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
-  rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-    tensorH1Inner_def,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
-    ← tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
-      (I := I) (M := M) g r s S S,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-      (covGrad (I := I) (M := M) g r s S)]
-
 theorem operator_field_application_h1_h2_to_h1_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r c : ℕ) :
@@ -92,7 +78,7 @@ theorem operator_field_application_h1_h2_to_h1_bound
       norm_nonneg (covGrad (I := I) (M := M) g r c Φ)]
   have hΦH1 : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ≤ A := by
     have hsq : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ^ 2 ≤ A ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g r c Φ]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r c Φ]
       exact hΦsq
     nlinarith [norm_nonneg (⟨Φ⟩ : SmoothCcTensorH1 g r c)]
   have hJ :
@@ -122,7 +108,7 @@ theorem operator_field_application_h1_h2_to_h1_bound
     have hsq : ‖(⟨G⟩ : SmoothCcTensorH1 g 0 (r + 1))‖ ^ 2 =
         ‖G‖ ^ 2 +
           ‖covGrad (I := I) (M := M) g 0 (r + 1) G‖ ^ 2 :=
-      h1_norm_sq_jet (I := I) (M := M) g 0 (r + 1) G
+      smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g 0 (r + 1) G
     have hprod : 0 ≤ ‖G‖ *
         ‖covGrad (I := I) (M := M) g 0 (r + 1) G‖ :=
       mul_nonneg (norm_nonneg _) (norm_nonneg _)

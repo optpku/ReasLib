@@ -71,11 +71,11 @@ lemma addressPath_bound (M : Machine) (w : M.Input) (n m : ℕ) (σ : ℝ) (i : 
       (M.scaleData w).b n := by
   have h := addressDisplacement_bound M w n m i
   change |(addressCenter (M.scaleData w) n m i +
-    θ σ * addressDisplacement M (M.scaleData w) n m i) -
+    OAI.transitionClock σ * addressDisplacement M (M.scaleData w) n m i) -
       addressCenter (M.scaleData w) n m i| ≤ _
-  rw [add_sub_cancel_left, abs_mul, abs_of_nonneg (theta_nonneg σ)]
-  exact (mul_le_mul_of_nonneg_left h (theta_nonneg σ)).trans
-    (mul_le_of_le_one_left (M.scaleData w |>.b_pos n).le (theta_le_one σ))
+  rw [add_sub_cancel_left, abs_mul, abs_of_nonneg (OAI.transitionClock.nonneg σ)]
+  exact (mul_le_mul_of_nonneg_left h (OAI.transitionClock.nonneg σ)).trans
+    (mul_le_of_le_one_left (M.scaleData w |>.b_pos n).le (OAI.transitionClock.le_one σ))
 
 lemma addressCurl_tsupport_subset_box (M : Machine) (w : M.Input)
     (n m : ℕ) (σ : ℝ) :
@@ -113,18 +113,18 @@ lemma initial_coordinate_mem (M : Machine) (w : M.Input) :
     _ < 1 := by norm_num
 
 lemma loadingCurl_tsupport_subset_K (M : Machine) (w : M.Input) (t : ℝ) :
-    tsupport (movingCurl (fun s => θ s •
+    tsupport (movingCurl (fun s => OAI.transitionClock s •
       vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0) 1 t) ⊆ K := by
   apply (movingCurl_tsupport_subset _ (by norm_num : (0 : ℝ) < 1) _).trans
   apply supportBox_subset_K
   · norm_num
-  · change -1 ≤ θ t * (-1) ∧ θ t * (-1) ≤ 0
-    constructor <;> linarith [theta_nonneg t, theta_le_one t]
-  · change 0 ≤ θ t * ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) ∧
-      θ t * ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) ≤ 1
+  · change -1 ≤ OAI.transitionClock t * (-1) ∧ OAI.transitionClock t * (-1) ≤ 0
+    constructor <;> linarith [OAI.transitionClock.nonneg t, OAI.transitionClock.le_one t]
+  · change 0 ≤ OAI.transitionClock t * ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) ∧
+      OAI.transitionClock t * ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) ≤ 1
     obtain ⟨hy, hy'⟩ := initial_coordinate_mem M w
-    exact ⟨mul_nonneg (theta_nonneg t) hy,
-      (mul_le_of_le_one_left hy (theta_le_one t)).trans hy'.le⟩
+    exact ⟨mul_nonneg (OAI.transitionClock.nonneg t) hy,
+      (mul_le_of_le_one_left hy (OAI.transitionClock.le_one t)).trans hy'.le⟩
   · simp
 
 theorem addressedVelocity_supported (M : Machine) (w : M.Input) :

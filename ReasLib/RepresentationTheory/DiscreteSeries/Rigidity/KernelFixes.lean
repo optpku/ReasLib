@@ -183,7 +183,7 @@ lemma coeff_eq_dsCoeff_of_isKHighest g : B (ι v) (π g (ι v)) = B (ι v) (ι v
     (by simpa [-sub_eq_zero, ← f, ← hg.toL2_spec.2, mem_orthogonal', ↓inner_smul_left] using!
     mem_orthogonal_filtration_of_casimirK 0 I (W 1) _ (W
     (-inner ℂ x x)).casimirK_eq_smul (by simp) ((W 1).filtration_le_of_word_mem (innerSLFlip ℂ
-    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word, coe_norm]))) g
+    _).ker (by simp +contextual [I.1, (W _).2, -neg_smul]) (by simp [*, word]))) g
 
 include hf in
 /-- Rigidity: let λ have gap 500n³+A, π satisfy `IsUnitaryRep` with exponent A, ρ be its derivative

@@ -62,6 +62,10 @@ def cutIndices (C : ConnectedComponents M.Carrier) : Finset E.tubes.Index := by
     ∀ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Set.Icc (-2 : ℝ) 2,
       (E.tubes.tube a) z ∈ ClosedOrientedManifold.componentSet M C
 
+theorem cutIndices_eq_empty_of_isEmpty_index [IsEmpty E.tubes.Index]
+    (C : ConnectedComponents M.Carrier) : E.cutIndices C = ∅ :=
+  Finset.not_nonempty_iff_eq_empty.mp fun h => h.elim fun a _ => isEmptyElim a
+
 local instance instLocallyConnectedQ : LocallyConnectedSpace Q.Carrier :=
   ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 3)) _
 
@@ -149,6 +153,12 @@ def cappedCutComponents (C : ConnectedComponents M.Carrier) :
   {D | ∃ x : E.tubes.core, ConnectedComponents.mk x.1 = C ∧
     ConnectedComponents.mk (E.capping.coreInclusion x) = D}
 
+theorem cappedCutComponents_finite (C : ConnectedComponents M.Carrier) :
+    (E.cappedCutComponents C).Finite := by
+  let _ : Finite (ConnectedComponents E.capped.Carrier) :=
+    DifferentialGeometry.Topology.ClosedOrientedManifold.finite_components E.capped
+  exact Set.toFinite _
+
 noncomputable def cappedFactor (C : ConnectedComponents M.Carrier)
     (D : E.cappedCutComponents C) : ConnectedClosedOrientedManifold.{u} 3 :=
   E.associatedFactor (Classical.choose D.2)
@@ -209,8 +219,6 @@ theorem exists_completeEnumeration (C : ConnectedComponents M.Carrier) :
   exact ⟨s.toList, s.nodup_toList, fun F hF => (hs F).mp (Finset.mem_toList.mp hF),
     fun F hF => Finset.mem_toList.mpr ((hs F).mpr hF)⟩
 
-
 end SphericalCutCapTransition
-
 
 end DifferentialGeometry.Topology

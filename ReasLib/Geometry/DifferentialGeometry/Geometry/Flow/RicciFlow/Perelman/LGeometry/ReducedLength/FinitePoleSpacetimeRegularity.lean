@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.FinitePoleRegularity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman
@@ -24,50 +23,6 @@ variable {E H M : Type*}
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem rm_bound_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x) :
-    ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
-  have hdom := ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hsigma := lMinDomain_pos S T x Z sigma hmin
-  apply hRm sigma hsigma
-  intro t ht
-  have ht0 : 0 ≤ T - t := sub_nonneg.mpr ht.2
-  have htS : T - t ≤ sigma := by linarith only [ht.1]
-  have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-    ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt htS⟩
-  have h := lExpPosDom_regularity S T x Z hdom hsqrt
-  have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
-  simpa only [heq] using h
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinDomain_down_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    (Z : E) {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hrho : 0 < rho) (hle : rho ≤ sigma) : (Z, rho) ∈ lMinDomain S T x := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinimizingVector_nconj_lt_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hle : rho < sigma) : ¬ IsLConjugate S T x Z rho := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinVec_nconj_lt_of_rm S hS K T x hmin hle hK
-
-
 theorem lCost_joint_contMDiffAt_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (T : ℝ) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
@@ -79,11 +34,11 @@ theorem lCost_joint_contMDiffAt_of_rm
       (fun q : M × ℝ => lCost S T x q.1 q.2) (lExp S T x Z tau, tau) := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm Z hmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hmin htau hsigma.le
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hnconj : ¬ IsLConjugate S T x Z tau :=
-    lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
+    Internal.lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
   let J := (modelWithCornersSelf ℝ E).prod (modelWithCornersSelf ℝ ℝ)
   let K := I.prod (modelWithCornersSelf ℝ ℝ)
   let F : E × ℝ → M × ℝ := fun q => (lExp S T x q.1 q.2, q.2)
@@ -128,7 +83,7 @@ theorem lCost_joint_contMDiffAt_of_rm
       rwa [hp2] at hh
     obtain ⟨theta, hRhoTheta, hWmin⟩ := hqInj
     have hminq : ((p q).1, q.2) ∈ lMinDomain S T x :=
-      lMinDomain_down_of_slab_bounds S hS T x hRm (p q).1 hWmin hqTime.1
+      Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hWmin hqTime.1
         (hqTime.2.trans hRhoTheta).le
     have hcost := ((mem_lMinDomain S T x (p q).1 q.2).mp hminq).2
     change lRegularizedAction S T (lRegularizedCurve S T x (p q).1)
@@ -174,9 +129,9 @@ theorem isOpen_lInjDomain_spacetime_image_of_rm
   subst y
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm Z hmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hmin htau hsigma.le
   have hdom := ((mem_lMinDomain S T x Z tau).mp hminTau).1
-  have hnconj := lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
+  have hnconj := Internal.lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
   let J := (modelWithCornersSelf ℝ E).prod (modelWithCornersSelf ℝ ℝ)
   let K := I.prod (modelWithCornersSelf ℝ ℝ)
   let F : E × ℝ → M × ℝ := fun q => (lExp S T x q.1 q.2, q.2)

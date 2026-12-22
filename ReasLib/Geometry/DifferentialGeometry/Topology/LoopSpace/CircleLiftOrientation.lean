@@ -39,13 +39,6 @@ theorem loopCircle_coe_eq_coe_iff (x y : ℝ) :
   · rintro ⟨n, hn⟩
     exact ⟨n, by simpa using hn.symm⟩
 
-theorem exists_lift_mem_Ico (θ : loopCircle) : ∃ t ∈ Ico (0 : ℝ) 1, ((t : ℝ) : loopCircle) = θ := by
-  have hmem : θ ∈ ((↑) : ℝ → loopCircle) '' Ico (0 : ℝ) (0 + 1) := by
-    rw [AddCircle.coe_image_Ico_eq]
-    exact mem_univ θ
-  obtain ⟨t, ht, hθ⟩ := hmem
-  exact ⟨t, by simpa using ht, hθ⟩
-
 theorem hasIncreasingCircleLift_of_three_fixed (ψ : loopCircle ≃ₜ loopCircle)
     {a b c : loopCircle} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
     (ha : ψ a = a) (hb : ψ b = b) (hc : ψ c = c) :

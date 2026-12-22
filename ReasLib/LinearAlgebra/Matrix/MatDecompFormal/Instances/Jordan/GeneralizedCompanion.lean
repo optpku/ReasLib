@@ -438,11 +438,11 @@ private theorem generalizedJordanBlock_action_last_connector
         exact hsne (Fin.ext hs)
       have hconnzero : (generalizedJordanConnector p.natDegree s r : K) = 0 := by
         unfold generalizedJordanConnector
-        rw [if_neg]
+        rw [ite_eq_right]
         intro h
         exact hs0 h.1
-      rw [if_pos hb, hconnzero, zero_smul]
-    · rw [if_neg hb, zero_smul]
+      rw [ite_eq_left hb, hconnzero, zero_smul]
+    · rw [ite_eq_right hb, zero_smul]
 
 /-- Last grouped columns with a following layer combine the companion tail and connector. -/
 private theorem generalizedJordanBlock_action_last_not_top

@@ -14,8 +14,9 @@ open TopologicalSpace
 
 namespace DifferentialGeometry
 
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
+local instance projectiveThreeFinrankFact :
+    Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 instance puncturedRealProjectiveThreeSpaceChartedSpace :
     ChartedSpace (EuclideanSpace Real (Fin 3)) PuncturedRealProjectiveThreeSpace :=

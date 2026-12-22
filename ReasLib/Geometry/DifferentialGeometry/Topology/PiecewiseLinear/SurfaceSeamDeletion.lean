@@ -26,12 +26,6 @@ def IsInnermostSplitStep (I H K C C' L L' T F Ω : Set E3) : Prop :=
     C' = T ∪ L' ∧ T ⊆ C' ∧ (traceCircles L T).Finite ∧ (traceCircles L' T).Finite ∧
       nullTraceCount L' T < nullTraceCount L T
 
-theorem pairwiseDisjoint_traceCircles (L T : Set E3) :
-    (traceCircles L T).PairwiseDisjoint id := by
-  rintro C ⟨x, -, rfl, -⟩ D ⟨y, -, rfl, -⟩ hne
-  refine disjoint_left.mpr fun z hzx hzy => ?_
-  exact hne ((connectedComponentIn_eq hzx).trans (connectedComponentIn_eq hzy).symm)
-
 theorem traceCircles_eq_sdiff_singleton {L L' T G : Set E3}
     (hfin : (traceCircles L T).Finite)
     (hcover : L ∩ T = ⋃ H ∈ traceCircles L T, H)

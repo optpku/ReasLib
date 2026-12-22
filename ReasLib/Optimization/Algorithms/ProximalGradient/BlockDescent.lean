@@ -516,7 +516,7 @@ theorem block_partial_gradient_sufficient_decrease_of_block_lipschitz
           hreal_active
     have hF_xPlus_ne_bot : (f + separableSum g) xPlus ≠ ⊥ := by
       have hsum_ne_bot : separableSum g xPlus ≠ ⊥ :=
-        (separableSum_proper g hproblem.block_g_proper).ne_bot xPlus
+        (separableSum_proper g (hf_proper := hproblem.block_g_proper)).ne_bot xPlus
       rw [Pi.add_apply, EReal.add_ne_bot_iff]
       exact ⟨hproblem.f_ne_bot xPlus, hsum_ne_bot⟩
     have hF_xPlus_ne_top : (f + separableSum g) xPlus ≠ ⊤ := by

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.Inputs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactnessFrontierReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerNormalization
@@ -122,145 +123,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-section BackwardSlice
-
-variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
-variable [NeZero (Module.finrank ℝ E)]
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitCharted
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSmooth
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSigmaCompact
-
-local instance rescaledBackwardSliceTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
-
-def RescaledBackwardSliceShrinkerLimit {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I) kappa F)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) : Prop :=
-  ∃ (q : ℕ → F.M) (p : F.M),
-    AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) ∧
-    backwardSliceApproximateMetricCompactness (I := I) F hF tau htau q ∧
-    backwardSliceLimitGradientShrinker (I := I) F tau htau q p
-
-theorem exists_backward_slice_asymptotic_shrinker_of_rescaledSliceShrinkerLimit
-    {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
-    (h : RescaledBackwardSliceShrinkerLimit (I := I) F hF tau htau) :
-    ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
-      StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
-        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
-        (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
-        MetricComplete (I := I) L ∧
-        (let _ : TopologicalSpace L.M := L.topology
-         let _ : ChartedSpace H L.M := L.charted
-         let _ : IsManifold I ∞ L.M := L.smooth
-         let _ : T2Space L.M := L.t2
-         ConnectedSpace L.M ∧
-         (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
-         ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1) := by
-  obtain ⟨q, p, hmono, hcompact, hlimit⟩ := h
-  obtain ⟨L, phi, hphi, Phi, C, hdomain, hreference, hcomplete, hgeometry⟩ :=
-    exists_backward_slice_asymptotic_shrinker_of_blowdownInput (I := I) F hF tau htau q p
-      hmono hcompact hlimit
-  exact ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete, hgeometry⟩
-
-end BackwardSlice
-
-section SamePole
-
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-variable [NeZero (Module.finrank ℝ E)]
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeTopology
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeCharted
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeSmooth
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeSigma
-
-local instance samePoleRescaledSliceTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
-
-def SamePoleRescaledSliceLimit {kappa : ℝ}
-    (hF : IsAncientKappaSolution (I := I) kappa F)
-    (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) : Prop :=
-  ∃ q : ℕ → F.M,
-    (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
-      (Module.finrank ℝ E : ℝ) / 2) ∧
-    backwardSliceApproximateMetricCompactness (I := I) F hF tau htau q ∧
-    ∀ (phi : ℕ → ℕ) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)),
-      StrictMono phi →
-      ∀ (Phi : PointedRiemannianConvergenceMaps (I := I)
-        (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
-      (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) →
-      MetricComplete (I := I) L →
-      (let _ : TopologicalSpace L.M := L.topology
-       let _ : ChartedSpace H L.M := L.charted
-       let _ : IsManifold I ∞ L.M := L.smooth
-       let _ : T2Space L.M := L.t2
-       let _ : SigmaCompactSpace L.M := L.sigmaCompact
-       ConnectedSpace L.M →
-       (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
-       (∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
-         0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt L.metric x (v i) (w i) (w j) (v j)) ∧
-       ∃ f : C^∞⟮I, L.M; ℝ⟯,
-         gradientRicciSoliton L.metric f 1 ∧
-         IsHamiltonNormalizedPotential L.metric f ∧
-         Tendsto (fun i => intrinsicReducedVolume F.S 0 p (tau (phi i)))
-           atTop (𝓝 (normalizedShrinkerMass L.metric f)))
-
-theorem exists_samePole_normalized_asymptotic_shrinker_of_samePoleRescaledSliceLimit
-    {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F) (p : F.M)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
-    (h : SamePoleRescaledSliceLimit (I := I) F hF p tau htau) :
-    ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
-      StrictMono phi ∧
-      (∀ i, lCost F.S 0 p (q i) (tau i) / (2 * Real.sqrt (tau i)) ≤
-        (Module.finrank ℝ E : ℝ) / 2) ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
-        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData Phi k) ∧
-        MetricComplete (I := I) L ∧
-        (let _ : TopologicalSpace L.M := L.topology
-         let _ : ChartedSpace H L.M := L.charted
-         let _ : IsManifold I ∞ L.M := L.smooth
-         let _ : T2Space L.M := L.t2
-         let _ : SigmaCompactSpace L.M := L.sigmaCompact
-         ConnectedSpace L.M ∧
-         (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
-         (∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),
-           0 ≤ ∑ i, ∑ j, c i * c j * metricRm04StandardAt L.metric x (v i) (w i) (w j) (v j)) ∧
-         ∃ f : C^∞⟮I, L.M; ℝ⟯,
-           gradientRicciSoliton L.metric f 1 ∧
-           IsHamiltonNormalizedPotential L.metric f ∧
-           Tendsto (fun i => intrinsicReducedVolume F.S 0 p (tau (phi i)))
-             atTop (𝓝 (normalizedShrinkerMass L.metric f))) := by
-  obtain ⟨q, hcost, hcompact, hlimit⟩ := h
-  obtain ⟨L, phi, hphi, Phi, C, hdomain, _hreference, hcomplete, hconnected⟩ :=
-    exists_backward_slice_pointed_limit (I := I) F hF tau htau q hcompact
-  exact ⟨q, L, phi, hphi, hcost, Phi, C, hdomain, hcomplete,
-    hconnected, hlimit phi L hphi Phi C hdomain hcomplete hconnected⟩
-
-end SamePole
-
 section ReducedVolumeSlab
 
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance slabTerminalTopology : TopologicalSpace F.M := F.topology
-local instance slabTerminalCharted : ChartedSpace H F.M := F.charted
-local instance slabTerminalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance slabTerminalT2 : T2Space F.M := F.t2
-local instance slabTerminalSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance slabTerminalTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 omit [I.Boundaryless] in
 theorem ancient_reducedVolume_antitone_of_slabAntitone
@@ -289,56 +161,6 @@ theorem Ico_neg_one_zero_subset_ancientTimeInterval_regular :
   exact ht.2
 
 end ReducedVolumeSlab
-
-section NullPlane
-
-variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeCharted
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeSmooth
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeC1
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeSigma
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.upstreamAncientSplittingInhabited
-local instance nullPlaneTerminalLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance nullPlaneTerminalSemilocallySimplyConnected : SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
-theorem ancient_fixed_universal_cover_product_of_null_plane_of_negativeTimeSplitting
-    (hconnected : ConnectedSpace F.M)
-    (hcomplete : ∀ t : ℝ, t ≤ 0 → MetricComplete (I := I) (F.atTime t))
-    (hsplit : NegativeTimeUniversalCoverSplitting (I := I) F) :
-    let _ : ConnectedSpace F.M := hconnected
-    ∃ G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval,
-      let _ : TopologicalSpace G.M := G.topology
-      let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
-      let _ : IsManifold (𝓡 2) ∞ G.M := G.smooth
-      let _ : IsManifold (𝓡 2) 1 G.M :=
-        IsManifold.of_le (I := 𝓡 2) (M := G.M) (n := ∞) (by decide)
-      let _ : T2Space G.M := G.t2
-      let _ : SigmaCompactSpace G.M := G.sigmaCompact
-      ConnectedSpace G.M ∧ SimplyConnectedSpace G.M ∧
-      (∀ t : ℝ, t ≤ 0 → MetricComplete (I := 𝓡 2) (G.atTime t)) ∧
-      (∀ t : ℝ, t ≤ 0 → ∀ y : G.M, 0 < G.S.scalar t y) ∧
-      ∃ Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M,
-        ∀ (t : ℝ), t ≤ 0 → ∀ (y : G.M) (s : ℝ)
-          (v w : TangentSpace (𝓡 2) y) (a c : ℝ),
-          (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
-              (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (v, a))
-              (mfderiv ((𝓡 2).prod 𝓘(ℝ, ℝ)) I Phi (y, s) (w, c)) =
-            (G.S.family.metric t).inner y v w + a * c :=
-  ancient_fixed_universal_cover_product_of_negative_time_splitting F hconnected hcomplete hsplit
-
-end NullPlane
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

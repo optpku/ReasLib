@@ -57,16 +57,6 @@ theorem main_not_globalWeakWolfeConvergence_of_parameterRange
   exact not_globalWeakWolfeConvergenceAt_of_counterexample
     counterexample.toWolfeCounterexample hdimension hlower hupper
 
-/-- The preceding negative convergence theorem is uniform over all
-coefficient pairs satisfying `0 < c₁ < 2 / 3` and `2 / 3 ≤ c₂ < 1`. -/
-theorem main_not_globalWeakWolfeConvergence_forall_parameterRange :
-    ∀ (c₁ c₂ : ℝ), 0 < c₁ → c₁ < 2 / 3 →
-      (2 / 3 : ℝ) ≤ c₂ → c₂ < 1 →
-      ¬ GlobalWeakWolfeConvergenceAt c₁ c₂ := by
-  intro c₁ c₂ hc₁_pos hc₁_lt_two_thirds hc₂_ge_two_thirds hc₂_lt_one
-  exact main_not_globalWeakWolfeConvergence_of_parameterRange
-    hc₁_pos hc₁_lt_two_thirds hc₂_ge_two_thirds hc₂_lt_one
-
 /-- For coefficients satisfying `0 < c₁`, `c₁ < 2 / 3`, `2 / 3 ≤ c₂`, and `c₂ < 1`, the level-set global-convergence predicate is false; the required level-set containment is supplied by the Armijo/DFP descent bridge. -/
 theorem main_not_levelSetGlobalWeakWolfeConvergence_of_parameterRange
     {c₁ c₂ : ℝ} (hc₁_pos : 0 < c₁)
@@ -84,15 +74,6 @@ theorem main_not_levelSetGlobalWeakWolfeConvergence_of_parameterRange
     norm_num
   exact not_levelSetGlobalWeakWolfeConvergenceAt_of_counterexample
     counterexample.toWolfeCounterexample hdimension hlower hupper
-
-/-- The level-set global-convergence predicate is false for every coefficient pair satisfying `0 < c₁`, `c₁ < 2 / 3`, `2 / 3 ≤ c₂`, and `c₂ < 1`. -/
-theorem main_not_levelSetGlobalWeakWolfeConvergence_forall_parameterRange :
-    ∀ (c₁ c₂ : ℝ), 0 < c₁ → c₁ < 2 / 3 →
-      (2 / 3 : ℝ) ≤ c₂ → c₂ < 1 →
-      ¬ LevelSetGlobalWeakWolfeConvergenceAt c₁ c₂ := by
-  intro c₁ c₂ hc₁_pos hc₁_lt_two_thirds hc₂_ge_two_thirds hc₂_lt_one
-  exact main_not_levelSetGlobalWeakWolfeConvergence_of_parameterRange
-    hc₁_pos hc₁_lt_two_thirds hc₂_ge_two_thirds hc₂_lt_one
 
 /-- A predicate asserting global weak-Wolfe convergence for every coefficient pair satisfying `0 < c₁`, `c₁ < 2 / 3`, `2 / 3 ≤ c₂`, and `c₂ < 1`. -/
 def PaperRangeGlobalWeakWolfeConvergence : Prop :=
@@ -128,31 +109,6 @@ theorem not_PaperRangeLevelSetGlobalWeakWolfeConvergence :
   exact main_not_levelSetGlobalWeakWolfeConvergence_of_parameterRange
     hc₁ hc₁Upper hc₂Lower hc₂Upper
     (hGlobal _ _ hc₁ hc₁Upper hc₂Lower hc₂Upper)
-
-/-- Under the stated coefficient inequalities, an explicit counterexample together with the factorization, Loewner-order, and positive gradient-map bounds yields an identity-initialized strong-Wolfe operator certificate. -/
-theorem identityInitializedStrongWolfe_of_parameterRange
-    (n : ℕ) {c₁ c₂ a b q : ℝ}
-    (counterexample : StrongWolfeCounterexample
-      (Fin n) (1 / 2) (3 / 2) c₁ c₂)
-    (hc₁_pos : 0 < c₁) (hc₁_lt_two_thirds : c₁ < 2 / 3)
-    (hc₂_ge_two_thirds : (2 / 3 : ℝ) ≤ c₂) (hc₂_lt_one : c₂ < 1)
-    (L : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n))
-    (factor : (Matrix.toEuclideanCLM : Matrix (Fin n) (Fin n) ℝ ≃⋆ₐ[ℝ]
-        EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))
-        (counterexample.iteration.inverseHessian 0) =
-      L.toContinuousLinearMap.pushforward 1)
-    (lowerMap : a • (1 : EuclideanSpace ℝ (Fin n) →L[ℝ]
-        EuclideanSpace ℝ (Fin n)) ≤ L.toContinuousLinearMap.pullback 1)
-    (upperMap : L.toContinuousLinearMap.pullback 1 ≤
-      b • (1 : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))
-    (hq : 0 < q)
-    (gradientMapLower : q • (1 : EuclideanSpace ℝ (Fin n) →L[ℝ]
-        EuclideanSpace ℝ (Fin n)) ≤ L.toContinuousLinearMap.pushforward 1) :
-    Nonempty (WolfeCounterexample.IdentityInitializedStrongWolfeOperatorCertificate
-      (Fin n) ((1 / 2 : ℝ) * a) ((3 / 2 : ℝ) * b) c₁ c₂) := by
-  exact WolfeCounterexample.identityInitializedStrongWolfe_of_dimension_ge_two
-    n counterexample hc₁_pos hc₁_lt_two_thirds hc₂_ge_two_thirds hc₂_lt_one
-    L factor lowerMap upperMap hq gradientMapLower
 
 /-- For every coefficient pair satisfying `0 < c₁`, `c₁ < 2 / 3`, `2 / 3 ≤ c₂`, and `c₂ < 1`, and every dimension `n ≥ 2`, an initial positive-definite matrix yields a matrix identity-initialized strong-Wolfe certificate with positive ordered Hessian bounds and the associated `liminf` conclusion. -/
 theorem existsMatrixIdentityLiminfStrongWolfe_of_parameterRange

@@ -22,9 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
+attribute [local instance] DifferentialGeometry.completeSpace_of_finiteDimensional_real
 
 theorem curvCovDeriv_restrictOpen (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) (k : ℕ) (x : U)

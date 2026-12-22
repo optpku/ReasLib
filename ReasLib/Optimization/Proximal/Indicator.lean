@@ -126,7 +126,7 @@ theorem prox_nonnegative_interval_indicator_eq_singleton (eta : ENNReal) (x : �
     simpa using hsingle
   · let c : ℝ := ((Set.projIcc 0 eta.toReal (by positivity) x : Set.Icc 0 eta.toReal) : ℝ)
     have hc_mem_Icc : c ∈ Set.Icc 0 eta.toReal := by
-      simpa [c] using (Set.projIcc 0 eta.toReal (by positivity) x).property
+      simp [c]
     have hc_feasible : 0 ≤ c ∧ (c : EReal) ≤ (eta : EReal) := by
       exact (nonnegative_interval_mem_iff_mem_Icc_toReal eta htop c).2 hc_mem_Icc
     have hc_value :
@@ -250,7 +250,7 @@ variable {E : Type u} [NormedAddCommGroup E]
 -- the points of `P[C] x`.
 /-- The proximal mapping of the extended indicator of a nonempty set in a normed additive
 commutative group is its set-valued metric projection. -/
-theorem source0_prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :
+theorem prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :
     prox[extendedIndicator C] x = P[C] x := by
   ext y
   rw [mem_proximal_mapping_iff, mem_projection_mapping_iff, isMinOn_univ_iff]
@@ -313,18 +313,6 @@ theorem source0_prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C
       exact le_top
 
 end NormedGroup
-
-/- The proximal mapping of the indicator of `[0, η]` is the singleton given by the clamp `min (max x 0) η.toReal` for finite η and by `max x 0` for infinite η. -/
-
-section
-universe u
-variable {E : Type u} [NormedAddCommGroup E]
-
-/-- For a nonempty set `C` in a normed additive commutative group, the proximal mapping of
-its extended indicator is the set-valued projection mapping. -/
-alias prox_extendedIndicator_eq_projection_mapping := _root_.source0_prox_extendedIndicator_eq_projection_mapping
-
-end
 
 section ScaledIndicator
 

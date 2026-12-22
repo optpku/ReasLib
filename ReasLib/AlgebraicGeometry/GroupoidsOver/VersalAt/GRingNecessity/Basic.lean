@@ -96,7 +96,7 @@ theorem completedLocalRing_residue_locallyOfFiniteType (m : MaximalSpectrum Λ) 
             (maximalIdeal (CompletedLocalRing m.toPrimeSpectrum)))) ≫
         Spec.map (CommRingCat.ofHom
           (algebraMap Λ (CompletedLocalRing m.toPrimeSpectrum)))) := by
-  letI : m.toPrimeSpectrum.asIdeal.IsMaximal := m.isMaximal
+  let : m.toPrimeSpectrum.asIdeal.IsMaximal := m.isMaximal
   let A := Localization.AtPrime m.toPrimeSpectrum.asIdeal
   let R := CompletedLocalRing m.toPrimeSpectrum
   have hA : Function.Surjective (algebraMap Λ (ResidueField A)) :=

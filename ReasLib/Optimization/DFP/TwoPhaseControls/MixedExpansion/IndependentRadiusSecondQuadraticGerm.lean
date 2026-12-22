@@ -990,7 +990,7 @@ theorem independentSecondFactorQuadraticGerms_of_residualGerms
   have hnumPath : ∀ r : ℝ,
       spectralNumerator r = A r * D r - C r * C r := by
     intro r
-    simp [spectralNumerator, pow_two]
+    simp [spectralNumerator]
   have hnum := hnumRaw.congrFunction hnumPath
   have hnum' : HasQuadraticGerm spectralNumerator 2
       (a₁ + 6 * d₁ - 4 * c₁)
@@ -1042,7 +1042,7 @@ theorem independentSecondFactorQuadraticGerms_of_residualGerms
   have hlowNumPath : ∀ r : ℝ,
       lowNumerator r = (mD r - low r) * q r - X r * X r * C r * u r := by
     intro r
-    simp [lowNumerator, pow_two]
+    simp [lowNumerator]
   have hlowNum := hlowNumCombined.congrFunction hlowNumPath
   have hlowNum' : HasQuadraticGerm lowNumerator 1 d₁ (q₂ + d₂ - 2) := by
     apply hlowNum.congrCoefficients
@@ -1091,25 +1091,25 @@ theorem independentSecondFactorQuadraticGerms_of_residualGerms
   refine ⟨?_, ?_, ?_, ?_⟩
   · apply hlowSpectral'.congrFunction
     intro r
-    simp [spectralLow, independentSecondSpectralFactors, low, high,
-      rad, gap, denomRad, denom, mA, mC, mD, X, spectralNumerator,
+    simp [spectralLow, high,
+      rad, gap, mA, mC, mD, X, spectralNumerator,
       RealSymmetric2.high_apply, RealSymmetric2.gap_apply, pow_two]
     ring_nf
   · apply hhigh'.congrFunction
     intro r
-    simp [high, independentSecondSpectralFactors, low, rad, gap, mA, mC, mD, X,
+    simp [high, rad, gap, mA, mC, mD, X,
       RealSymmetric2.high_apply, RealSymmetric2.gap_apply, pow_two]
     ring_nf
   · apply hlowGradient'.congrFunction
     intro r
-    simp [lowGradient, independentSecondGradientFactors, low, denom,
+    simp [lowGradient, low, denom,
       denomRad, rad, gap, mA, mC, mD, X, lowNumerator,
       RealSymmetric2.low_apply, RealSymmetric2.lowDenom_apply,
       RealSymmetric2.gap_apply, pow_two]
     ring_nf
   · apply hhighGradient'.congrFunction
     intro r
-    simp [highGradient, independentSecondGradientFactors, low, denom,
+    simp [highGradient, low, denom,
       denomRad, rad, gap, mA, mC, mD, X, highNumerator,
       RealSymmetric2.low_apply, RealSymmetric2.lowDenom_apply,
       RealSymmetric2.gap_apply, pow_two]

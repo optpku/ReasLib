@@ -384,8 +384,8 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
       mvfderiv (I := I) (fun y : M => (1 / 2 : Real) * scalarTrace y)
           x (frame i x) =
         (1 / 2 : Real) * mvfderiv (I := I) scalarTrace x (frame i x) := by
-    rw [ricci_mvfderiv_mul (I := I) (v := frame i x)
-      (f := fun _ : M => (1 / 2 : Real)) (g := scalarTrace)
+    rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (v := frame i x)
+      (f := fun _ : M => (1 / 2 : Real)) (h := scalarTrace)
       (mdifferentiableAt_const
         (I := I) (I' := 𝓘(Real, Real)) (c := (1 / 2 : Real)) (x := x))
       hscalar_mdiff]
@@ -489,11 +489,9 @@ theorem differentiatedContractedBianchiInFrameOnLocal_of_regular
     filter_upwards [hu.mem_nhds hx] with y hy
     exact (hbianchi t y hy j).2
   have hA_deriv :=
-    ricci_mvfderiv_congr_eventually (I := I) (x := x)
-      (v := frame i x) hA_event
+    mvfderiv_eventuallyEq_congr (I := I) (x := x) (frame i x) hA_event
   have hB_deriv :=
-    ricci_mvfderiv_congr_eventually (I := I) (x := x)
-      (v := frame i x) hB_event
+    mvfderiv_eventuallyEq_congr (I := I) (x := x) (frame i x) hB_event
   have hA_correction :
       (∑ a : Idx, Γj a *
         (∑ k : Idx, ∑ l : Idx,

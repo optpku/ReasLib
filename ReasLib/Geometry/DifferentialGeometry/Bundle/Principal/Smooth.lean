@@ -112,7 +112,7 @@ theorem contMDiffSMul_of_principal_atlas {n : ℕ∞ω} [ContMDiffMul IG n G]
   have heq : e (y.1 • y.2) = ((e y.2).1, y.1 * (e y.2).2) := by
     apply Prod.ext
     · exact (e.coe_fst' (e.mem_source.mp hys)).trans (e.coe_fst' hybase).symm
-    · exact e.apply_smul (e.mem_source.mp hy) y.1 y.2.snd
+    · exact Bundle.IsPrincipalBundle.trivialization_smul' e inferInstance _ (e.mem_source.mp hy) y.1 y.2.snd
   exact (e.toOpenPartialHomeomorph.left_inv hys).symm.trans
     (congrArg e.toOpenPartialHomeomorph.symm heq)
 

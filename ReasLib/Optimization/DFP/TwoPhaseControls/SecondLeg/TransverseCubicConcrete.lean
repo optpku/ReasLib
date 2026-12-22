@@ -12,7 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
-import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg.Analyticity
+import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 
 /-!
 # The second-leg low-gradient quotient
@@ -56,9 +56,9 @@ theorem lowGradientTransverseDenominator_analyticAt :
     AnalyticAt ℝ lowGradientTransverseDenominator (0, 2, 1) := by
   have houter := RealSymmetric2.analyticOnNhd_lowDenom
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
-  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+  have hmetric : AnalyticAt ℝ metricEntryTriple (0, 2, 1) :=
     DFP.SecondLeg.outputMetricTriple_analyticAt
-  have hcomp := houter.comp_of_eq hmetric metricEntriesForAnalyticity_base
+  have hcomp := houter.comp_of_eq hmetric metricEntryTriple_base
   apply hcomp.congr
   filter_upwards [] with x
   rfl
@@ -69,9 +69,9 @@ theorem lowGradientTransverseNumerator_analyticAt :
     AnalyticAt ℝ lowGradientTransverseNumerator (0, 2, 1) := by
   have houter := RealSymmetric2.analyticOnNhd_low
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
-  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
+  have hmetric : AnalyticAt ℝ metricEntryTriple (0, 2, 1) :=
     DFP.SecondLeg.outputMetricTriple_analyticAt
-  have hlow := houter.comp_of_eq hmetric metricEntriesForAnalyticity_base
+  have hlow := houter.comp_of_eq hmetric metricEntryTriple_base
   have h11 := outputMetricEntry_analyticAt 1 1
   have h01 := outputMetricEntry_analyticAt 0 1
   have hg0 := outputGradientEntry_analyticAt 0
@@ -86,10 +86,10 @@ state `(0, 2, 1)`. -/
 theorem lowGradientTransverseDenominator_base :
     lowGradientTransverseDenominator (0, 2, 1) = 1 := by
   change RealSymmetric2.lowDenom
-    (metricEntriesForAnalyticity (0, 2, 1)).1
-    (metricEntriesForAnalyticity (0, 2, 1)).2.1
-    (metricEntriesForAnalyticity (0, 2, 1)).2.2 = 1
-  rw [metricEntriesForAnalyticity_base]
+    (metricEntryTriple (0, 2, 1)).1
+    (metricEntryTriple (0, 2, 1)).2.1
+    (metricEntryTriple (0, 2, 1)).2.2 = 1
+  rw [metricEntryTriple_base]
   norm_num [RealSymmetric2.lowDenom, RealSymmetric2.low, RealSymmetric2.gap]
 
 /-- The low-gradient transverse quotient denominator is nonzero throughout a

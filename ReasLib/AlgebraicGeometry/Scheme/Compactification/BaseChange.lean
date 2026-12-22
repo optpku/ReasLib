@@ -61,7 +61,7 @@ private theorem interiorAmbientIso_hom_fst :
     (interiorAmbientIso a p q j b j' h).hom ≫ pullback.fst b (pullback.fst j q) =
       pullback.fst j' (pullback.fst (pullback.snd a p) q) := by
   simp [interiorAmbientIso, pullback.congrHom_hom, Category.assoc,
-    pullback.map, pullback.lift_fst]
+    pullback.map]
 
 @[reassoc (attr := simp)]
 private theorem interiorAmbientIso_hom_snd_snd :
@@ -70,7 +70,7 @@ private theorem interiorAmbientIso_hom_snd_snd :
       pullback.snd j' (pullback.fst (pullback.snd a p) q) ≫
         pullback.snd (pullback.snd a p) q := by
   simp [interiorAmbientIso, pullback.congrHom_hom, Category.assoc,
-    pullback.map, pullback.lift_snd]
+    pullback.map]
 
 /-- The outer first projection and the innermost second projection determine a map. -/
 private theorem nestedPullback_hom_ext {V : C}

@@ -105,14 +105,12 @@ theorem not_riemannianEDistOf_restrictOpen_le_puncturedLine :
   rw [htop, hbase] at hbad
   exact absurd hbad (by simp)
 
-alias exists_scaling_of_uniform_quad_bound := _root_.DifferentialGeometry.Analysis.exists_scaling_of_uniform_quad_bound
-
 theorem exists_scaling_of_uniform_quad_bound_witness {α : Type*} {Q : ℝ → α → ℝ}
     {s₀ T : ℝ} (hT : s₀ < T) (hQ : ∀ s x, 0 ≤ Q s x) :
     ∃ s₁ ∈ Ioo s₀ T, ∃ ell : ℝ → ℝ, (∀ s ∈ Ioo s₁ T, 1 ≤ ell s) ∧
       Filter.Tendsto ell (𝓝[<] T) (𝓝 1) ∧
       ∀ s ∈ Ioo s₁ T, ∀ x, Q s x ≤ (ell s) ^ 2 * Q s x :=
-  exists_scaling_of_uniform_quad_bound (P := Q) hQ fun ε hε =>
+  Analysis.exists_scaling_of_uniform_quad_bound (P := Q) hQ fun ε hε =>
     ⟨(s₀ + T) / 2, ⟨by linarith, by linarith⟩, fun s hs x => by
       rw [sub_self, abs_zero]
       exact mul_nonneg hε.le (hQ s x)⟩
@@ -180,7 +178,7 @@ theorem exists_quadFormComparison_of_uniformConvergence
       Filter.Tendsto ell (𝓝[<] (H.time i.succ)) (𝓝 1) ∧
       G.TerminalParentQuadFormComparison s₁ ell := by
   obtain ⟨s₁, hs₁, ell, hell, htend, hquad⟩ :=
-    DifferentialGeometry.Geometry.Metric.exists_scaling_of_uniform_quad_bound
+    Analysis.exists_scaling_of_uniform_quad_bound
       (α := Σ x : (H.event i).incoming.terminalRegularOpen, TangentSpace ThreeModel x)
       (P := fun s a => (H.event i).terminal.metric.inner a.1 a.2 a.2)
       (Q := fun s a => (((H.event i).incoming.flow.base.metric s).restrictOpen

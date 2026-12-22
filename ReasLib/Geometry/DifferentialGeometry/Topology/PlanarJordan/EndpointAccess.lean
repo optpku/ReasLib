@@ -26,7 +26,7 @@ theorem IsArcBetween.exists_isArcBetween_inter_eq_singleton
   have havoid (n : ℕ) : Disjoint (B n) (f '' unitInterval) :=
     disjoint_left.mpr fun x hx => ((hO (n + 1)).2.2 ((hB n).2.2.2 hx)).2
   have hq (n : ℕ) : f 0 ∉ B n := fun hx =>
-    disjoint_left.mp (havoid n) hx (mem_image_of_mem f zero_mem_I)
+    disjoint_left.mp (havoid n) hx (mem_image_of_mem f unitInterval.zero_mem)
   have hBlim : Tendsto B atTop (𝓝 (f 0)).smallSets :=
     (hlim.comp (tendsto_add_atTop_nat 1)).smallSets_mono
       (Eventually.of_forall fun n => (hB n).2.2.2)
@@ -43,6 +43,6 @@ theorem IsArcBetween.exists_isArcBetween_inter_eq_singleton
       · obtain ⟨n, hn⟩ := mem_iUnion.mp hx
         exact False.elim (disjoint_left.mp (havoid n) hn (himage.symm ▸ hxA))
     · apply singleton_subset_iff.mpr
-      exact ⟨Or.inl hf0.symm, hf0 ▸ himage.subset (mem_image_of_mem f zero_mem_I)⟩
+      exact ⟨Or.inl hf0.symm, hf0 ▸ himage.subset (mem_image_of_mem f unitInterval.zero_mem)⟩
 
 end Schoenflies

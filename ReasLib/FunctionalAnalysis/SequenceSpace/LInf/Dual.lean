@@ -82,7 +82,7 @@ theorem exists_limit_extension_not_mem_range_l1ToLInfDual :
     have h_const :
         l1ToLInfDual b (1 : ℓ^∞(ℕ, ℝ)) = 1 :=
       hF_limit (by
-        simpa using (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (1 : ℝ)) atTop (𝓝 1)))
+        simp)
     have h_zero :
         l1ToLInfDual b (1 : ℓ^∞(ℕ, ℝ)) = 0 := by
       -- Once all coefficients vanish, the representing functional is the zero functional.

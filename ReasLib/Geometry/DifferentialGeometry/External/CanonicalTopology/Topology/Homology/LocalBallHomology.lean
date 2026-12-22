@@ -145,7 +145,7 @@ private theorem closedBall_complement_subset_point_complement_at
   exact hx (h.symm ▸ hy)
 
 omit [NormedSpace ℝ E] in
-private theorem point_complement_center_translation_mapsTo (c y : E) :
+protected theorem Internal.point_complement_center_translation_mapsTo (c y : E) :
     MapsTo (Homeomorph.addRight (c - y)) ({y}ᶜ : Set E) ({c}ᶜ : Set E) := by
   intro x hx h
   apply hx
@@ -160,7 +160,7 @@ private theorem closedBall_center_translation_mapsTo
     {c y : E} {r : ℝ} (hy : y ∈ closedBall c r) :
     MapsTo (toContinuousMap (Homeomorph.addRight (c - y)))
       ((closedBall c r)ᶜ) ({c}ᶜ : Set E) :=
-  fun _ hx => point_complement_center_translation_mapsTo c y
+  fun _ hx => Internal.point_complement_center_translation_mapsTo c y
     (closedBall_complement_subset_point_complement_at hy hx)
 
 private theorem closedBall_center_translation_homotopy_ne_center
@@ -221,7 +221,7 @@ private theorem integralClosedBall_center_translation_map_eq
 theorem integralRelativeHomologyMap_closedBall_translation
     (n : ℕ) (c : E) (r : ℝ) (y : E) (hy : y ∈ closedBall c r) :
     (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
-        (point_complement_center_translation_mapsTo c y)).comp
+        (Internal.point_complement_center_translation_mapsTo c y)).comp
         (integralRelativeHomologyMap n (ContinuousMap.id E)
           (closedBall_complement_subset_point_complement_at hy)) =
       integralRelativeHomologyMap n (ContinuousMap.id E)
@@ -229,7 +229,7 @@ theorem integralRelativeHomologyMap_closedBall_translation
           (mem_closedBall_self (dist_nonneg.trans (mem_closedBall.mp hy)))) := by
   have hr : 0 ≤ r := dist_nonneg.trans (mem_closedBall.mp hy)
   have hT : MapsTo (toContinuousMap (Homeomorph.addRight (c - y)))
-      ({y}ᶜ : Set E) ({c}ᶜ : Set E) := point_complement_center_translation_mapsTo c y
+      ({y}ᶜ : Set E) ({c}ᶜ : Set E) := Internal.point_complement_center_translation_mapsTo c y
   have hR : MapsTo (ContinuousMap.id E) ((closedBall c r)ᶜ) ({y}ᶜ : Set E) :=
     closedBall_complement_subset_point_complement_at hy
   change (integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y))) hT).comp
@@ -242,7 +242,7 @@ theorem existsUnique_closedBall_class_with_normalized_local_maps
     ∃! a : integralRelativeHomology n ((closedBall c r)ᶜ),
       ∀ (y : E) (hy : y ∈ closedBall c r),
         integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
-          (point_complement_center_translation_mapsTo c y)
+          (Internal.point_complement_center_translation_mapsTo c y)
           (integralRelativeHomologyMap n (ContinuousMap.id E)
             (closedBall_complement_subset_point_complement_at hy) a) = ζ := by
   let e := integralClosedBallLocalHomologyIso n c r hr
@@ -251,7 +251,7 @@ theorem existsUnique_closedBall_class_with_normalized_local_maps
     integralClosedBallLocalHomologyIso_hom n c r hr
   have ha : ∀ (y : E) (hy : y ∈ closedBall c r),
       integralRelativeHomologyMap n (toContinuousMap (Homeomorph.addRight (c - y)))
-        (point_complement_center_translation_mapsTo c y)
+        (Internal.point_complement_center_translation_mapsTo c y)
         (integralRelativeHomologyMap n (ContinuousMap.id E)
           (closedBall_complement_subset_point_complement_at hy) (e.inv.hom ζ)) = ζ := by
     intro y hy

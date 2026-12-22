@@ -24,11 +24,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance twoFormFiniteDimensionalNaturality (x : M) :
-    FiniteDimensional Real
-      (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
 
 omit [CompleteSpace E] [T2Space M] in
 theorem twoFormMetricData_inner_congrLeft

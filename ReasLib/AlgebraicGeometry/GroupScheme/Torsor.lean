@@ -152,7 +152,7 @@ theorem IsStandardTorsor.isTorsor {τ : StandardTopology}
     | smooth =>
       apply Scheme.precoverage_mono
       intro Y Z f hf
-      letI : Smooth f := hf
+      let : Smooth f := hf
       refine ⟨⟨?_⟩, ⟨?_⟩⟩
       · intro V hV U hU e
         exact (f.smooth_appLE hV hU e).flat

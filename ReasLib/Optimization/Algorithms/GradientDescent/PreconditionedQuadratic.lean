@@ -165,7 +165,8 @@ theorem gap_trial
   rw [← ha, ← hcRay]
   have hcRay_ne : cRay ≠ 0 := ne_of_gt hcRay_pos
   -- The scalar quadratic collapses to the reduced value after clearing the denominator.
-  field_simp [hcRay_ne] <;> ring
+  field_simp [hcRay_ne]
+  ring
 
 /-- The centered energy `Matrix.QuadraticError.energy G xStar x`
 becomes the centered quadratic objective of `T = sqrt(Hk) * G * sqrt(Hk)` after transport by
@@ -185,8 +186,8 @@ theorem energy_eq_centeredObjective
   have hRecover :
       Matrix.toEuclideanLin (CFC.sqrt Hk) y = x - xStar := by
     -- Apply `sqrt(Hk)` back to the transported state and cancel the inverse.
-    simpa [y, Matrix.toEuclideanLin, Matrix.toLpLin_apply,
-      WithLp.ofLp_toLp, WithLp.ofLp_sub, Matrix.mulVec_mulVec,
+    simp [y, Matrix.toEuclideanLin, Matrix.toLpLin_apply,
+      WithLp.ofLp_sub, Matrix.mulVec_mulVec,
       Matrix.mul_nonsing_inv _ hSdet, Matrix.one_mulVec]
   have hCore :
       dotProduct (x - xStar) (Matrix.toEuclideanLin G (x - xStar)) =
@@ -245,7 +246,7 @@ theorem transport_step
     -- Compute the centered quadratic gradient at the transported state.
     rw [gradient_quadraticObjective ((CFC.sqrt Hk) * G * CFC.sqrt Hk) 0 0 hTsymm]
     simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply,
-      WithLp.ofLp_toLp, WithLp.ofLp_sub, hgk_eq, Matrix.mulVec_mulVec,
+      WithLp.ofLp_sub, hgk_eq, Matrix.mulVec_mulVec,
       Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hSdet, Matrix.one_mulVec]
   have hMul :
       Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ (Matrix.toEuclideanLin Hk gk) =
@@ -257,7 +258,7 @@ theorem transport_step
       Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ (Matrix.toEuclideanLin Hk gk)
         = Matrix.toEuclideanLin (((CFC.sqrt Hk)⁻¹) * Hk) gk := by
             simp [Matrix.toEuclideanLin, Matrix.toLpLin_apply,
-              WithLp.ofLp_toLp, WithLp.ofLp_sub, Matrix.mulVec_mulVec]
+              Matrix.mulVec_mulVec]
       _ = Matrix.toEuclideanLin (CFC.sqrt Hk) gk := by
             have hMatrix : (CFC.sqrt Hk)⁻¹ * Hk = CFC.sqrt Hk := by
               calc
@@ -356,11 +357,11 @@ theorem gap_step_le
   by_cases hgk0 : gk = 0
   · have hxk1 : xk1 = xk := by
       -- A zero gradient makes the Newton-like point coincide with the current iterate.
-      simpa [hStep, step, hgk0]
+      simp [hStep, step, hgk0]
     have hGap0 : Matrix.QuadraticError.gap G b c xStar xk = 0 := by
       rw [hGapEq]
       simp [hgk0]
-    simpa [hxk1, hGap0, GradientDescent.Quadratic.contractionFactor]
+    simp [hxk1, hGap0, GradientDescent.Quadratic.contractionFactor]
   · let u : EuclideanSpace ℝ (Fin n) := Matrix.toEuclideanLin Hk gk
     let S : Matrix (Fin n) (Fin n) ℝ := CFC.sqrt Hk
     let T : Matrix (Fin n) (Fin n) ℝ := S * G * S
@@ -382,7 +383,7 @@ theorem gap_step_le
       -- A nonzero gradient forces a nonzero displacement from the minimizer.
       intro hZero
       apply hgk0
-      simpa [Matrix.QuadraticError.gradient_eq_displacement_of_minimizer hMin hGpos hGrad, hZero]
+      simp [Matrix.QuadraticError.gradient_eq_displacement_of_minimizer hMin hGpos hGrad, hZero]
     have hyk_ne : yk ≠ 0 := by
       -- Transporting by the invertible square root preserves nonzeroness.
       intro hZero

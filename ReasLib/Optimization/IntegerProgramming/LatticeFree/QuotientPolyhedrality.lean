@@ -104,14 +104,15 @@ lemma linealityQuotientImage_bounded_of_recessionEqLineality
   have hπr : π r = 0 := LinearMap.mem_ker.mp hrKer
   exact hd_ne (hr.symm.trans hπr)
 
-/-- an interior recession direction lets a large floor-rounded translate enter the integer lattice. -/
-private lemma not_latticeFree_of_memInterior_recessionCone
+/-- the recession cone of a full-dimensional lattice-free set has empty ambient interior. -/
+lemma latticeFree_recessionCone_interior_eq_empty
     {K : Set (Fin p → ℝ)}
-    {x r : Fin p → ℝ}
-    (hx : x ∈ interior K)
-    (hr : r ∈ interior (recessionCone ℝ K))
+    (hKInterior : (interior K).Nonempty)
     (hfree : is_lattice_free K) :
-    False := by
+    interior (recessionCone ℝ K) = ∅ := by
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro r hr
+  rcases hKInterior with ⟨x, hx⟩
   -- A small ball around `r` remains in the recession cone.
   rw [mem_interior_iff_mem_nhds] at hr
   rcases Metric.mem_nhds_iff.mp hr with ⟨ε, hεPos, hεBall⟩
@@ -161,18 +162,6 @@ private lemma not_latticeFree_of_memInterior_recessionCone
   have hzInteger : zReal ∈ (ℤ^p : Set (Fin p → ℝ)) :=
     (mem_integerVectors_iff).2 ⟨z, rfl⟩
   exact (is_lattice_free.not_mem_interior hfree hzInteger) hzInterior
-
-/-- the recession cone of a full-dimensional lattice-free set has empty ambient interior. -/
-lemma latticeFree_recessionCone_interior_eq_empty
-    {K : Set (Fin p → ℝ)}
-    (hKInterior : (interior K).Nonempty)
-    (hfree : is_lattice_free K) :
-    interior (recessionCone ℝ K) = ∅ := by
-  -- Any point of this interior would contradict lattice-freeness by the rounding lemma.
-  apply Set.eq_empty_iff_forall_notMem.mpr
-  intro r hr
-  rcases hKInterior with ⟨x, hx⟩
-  exact not_latticeFree_of_memInterior_recessionCone hx hr hfree
 
 /-- the lineality quotient saturates a set under its defining translations. -/
 lemma linealityQuotientImage_preimage_eq
@@ -320,7 +309,7 @@ lemma finite_inter_addSubgroup_of_isBounded_of_isDiscrete
   have hfinite :
       ((fun s : S ↦ (s : Fin q → ℝ)) ⁻¹' closure B).Finite :=
     tendsto_cofinite_cocompact_iff.mp
-      (S.tendsto_coe_cofinite_of_discrete hS) (closure B) hB.isCompact_closure
+      (S.tendsto_coe_cofinite_of_isDiscrete hS) (closure B) hB.isCompact_closure
   refine (hfinite.image fun s : S ↦ (s : Fin q → ℝ)).subset ?_
   intro x hx
   refine ⟨⟨x, hx.2⟩, ?_, rfl⟩
@@ -352,7 +341,7 @@ private lemma addSubgroup_isDiscrete_iff_exists_ball
       subst x
       exact ⟨by simpa using hεPos, S.zero_mem⟩
   · rintro ⟨ε, hεPos, hball⟩
-    rw [isDiscrete_iff_forall_exists_isOpen]
+    rw [isDiscrete_iff_forall_mem_exists_isOpen]
     intro y hyS
     refine ⟨Metric.ball y ε, Metric.isOpen_ball, ?_⟩
     apply Set.Subset.antisymm

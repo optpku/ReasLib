@@ -120,7 +120,7 @@ namespace DifferentialGeometry.Analysis
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem iteratedFDeriv_two_iteratedFDeriv_apply
+protected theorem Internal.iteratedFDeriv_two_iteratedFDeriv_apply
     {f : E → F} {x : E} (n : ℕ) (a b : E) (v : Fin n → E) :
     iteratedFDeriv ℝ 2 (iteratedFDeriv ℝ n f) x ![a, b] v =
       iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by
@@ -144,7 +144,7 @@ theorem iteratedFDeriv_two_apply_const
   have hT : ContDiffAt ℝ 2 (iteratedFDeriv ℝ n f) x :=
     hf.iteratedFDeriv_right (by norm_cast; omega)
   have h := congrArg (fun A => A ![a, b]) (L.iteratedFDeriv_comp_left hT le_rfl)
-  exact h.trans (iteratedFDeriv_two_iteratedFDeriv_apply n a b v)
+  exact h.trans (Internal.iteratedFDeriv_two_iteratedFDeriv_apply n a b v)
 
 end DifferentialGeometry.Analysis
 

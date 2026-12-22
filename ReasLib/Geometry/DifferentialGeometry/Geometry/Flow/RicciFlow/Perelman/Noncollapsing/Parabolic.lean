@@ -68,45 +68,6 @@ theorem parabolicNoLocalCollapsing_of_spatial
   obtain ⟨kappa, hkappa, hbelow⟩ := h
   exact ⟨kappa, hkappa, parabolicallyKappaNoncollapsedBelowScale_of_spatially hbelow⟩
 
-private theorem parabolicControlWindow
-    (tau R : Real) (hR : 0 < R) (s q r : Real)
-    (hq : q ∈ Set.Icc (s - (Real.sqrt R * r) ^ 2) s) :
-    parabolicTime tau R q ∈
-      Set.Icc (parabolicTime tau R s - r ^ 2) (parabolicTime tau R s) := by
-  have hrad : (Real.sqrt R * r) ^ 2 = R * r ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hR.le]
-  have hlo : s - R * r ^ 2 ≤ q := by simpa only [hrad] using hq.1
-  have hlo_div : (s - R * r ^ 2) / R ≤ q / R :=
-    (div_le_div_iff_of_pos_right hR).2 hlo
-  have hsplit : (s - R * r ^ 2) / R = s / R - r ^ 2 := by
-    field_simp [ne_of_gt hR]
-  rw [hsplit] at hlo_div
-  have hhi_div : q / R ≤ s / R := (div_le_div_iff_of_pos_right hR).2 hq.2
-  unfold parabolicTime
-  constructor <;> linarith
-
-private theorem backwardControlWindow
-    (tau R : Real) (hR : 0 < R) (s q r : Real)
-    (hq : q ∈ Set.Icc
-      (parabolicTime tau R s - (r / Real.sqrt R) ^ 2) (parabolicTime tau R s)) :
-    parabolicBackward tau R q ∈ Set.Icc (s - r ^ 2) s := by
-  have hrad : (r / Real.sqrt R) ^ 2 = r ^ 2 / R := by
-    rw [div_pow, Real.sq_sqrt hR.le]
-  have hlo0 := hq.1
-  rw [hrad] at hlo0
-  unfold parabolicTime at hlo0
-  have hlo_div : (s - r ^ 2) / R ≤ q - tau := by
-    rw [sub_div]
-    linarith
-  have hlo := (div_le_iff₀ hR).1 hlo_div
-  have hhi0 := hq.2
-  unfold parabolicTime at hhi0
-  have hhi_div : q - tau ≤ s / R := by linarith
-  have hhi := (le_div_iff₀ hR).1 hhi_div
-  constructor
-  · simpa [parabolicBackward, mul_comm] using hlo
-  · simpa [parabolicBackward, mul_comm] using hhi
-
 section Scaling
 
 variable [CompleteSpace E]
@@ -122,9 +83,9 @@ theorem parabolicBall_isParabolicallyRmControlled
   rcases hB with ⟨hwindow, hcurv⟩
   constructor
   · intro q hq
-    exact hwindow (parabolicControlWindow tau R hR (s : Real) q B.radius hq)
+    exact hwindow (Internal.parabolicWindow tau R hR (s : Real) q B.radius hq)
   · intro q hq x hx
-    have hq_old := parabolicControlWindow tau R hR (s : Real) q B.radius hq
+    have hq_old := Internal.parabolicWindow tau R hR (s : Real) q B.radius hq
     have hx_old : x ∈ B.set := by
       rwa [parabolicBall_set] at hx
     have hold := hcurv (parabolicTime tau R q) hq_old x hx_old
@@ -156,14 +117,14 @@ theorem backBall_isParabolicallyRmControlled
   · intro q hq
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backwardControlWindow tau R hR (s : Real) q B.radius hq
+      Internal.backWindow tau R hR (s : Real) q B.radius hq
     have hmem := hwindow hq_new
     change parabolicTime tau R q' ∈ D.carrier at hmem
     simpa only [q', parabolicTime_back (ne_of_gt hR)] using hmem
   · intro q hq x hx
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backwardControlWindow tau R hR (s : Real) q B.radius hq
+      Internal.backWindow tau R hR (s : Real) q B.radius hq
     have hset := parabolicBall_set (I := I) S tau R hR htau s
       (backBall S tau R hR htau s B)
     rw [parabolicBall_back] at hset
@@ -375,6 +336,5 @@ theorem exists_curvature_contact_of_not_exists_larger_isParabolicallyRmControlle
   apply exists_larger_isParabolicallyRmControlled_of_strict_curvature_bound hS B hBR hcompact hwindow
   intro t ht x hx
   exact lt_of_le_of_ne (hbound t ht x hx) (fun he => hnone ⟨t, ht, x, hx, he⟩)
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.FlowMetricBall

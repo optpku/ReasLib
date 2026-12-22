@@ -37,18 +37,6 @@ noncomputable section
 
 variable {p q : ℕ}
 
-/-- A lattice-free set with an interior point has no interior recession direction,
-since a large floor-rounded translate would give an interior lattice point. -/
-private lemma LatticeFree.not_latticeFree_of_memInterior_recessionConeInterior
-    {K : Set (Fin p → ℝ)}
-    {xbar r : Fin p → ℝ}
-    (hxbar : xbar ∈ interior K)
-    (hr : r ∈ interior (recessionCone ℝ K))
-    (hK_lattice_free : is_lattice_free K) :
-    False := by
-  rw [latticeFree_recessionCone_interior_eq_empty ⟨xbar, hxbar⟩ hK_lattice_free] at hr
-  exact hr
-
 /-- The maximal centered facet slope cannot be negative for a lattice-free
 polyhedron with the displayed centered presentation. -/
 lemma supFacetSlopeNonnegOfLatticeFree
@@ -76,11 +64,9 @@ lemma supFacetSlopeNonnegOfLatticeFree
   have hrInterior :
       r ∈ interior (recessionCone ℝ K) :=
     hpresentation.mem_interior_recessionCone_of_neg hneg
-  exact
-    LatticeFree.not_latticeFree_of_memInterior_recessionConeInterior
-      hpresentation.center_mem_interior
-      hrInterior
-      hK_lattice_free
+  rw [latticeFree_recessionCone_interior_eq_empty
+    ⟨xbar, hpresentation.center_mem_interior⟩ hK_lattice_free] at hrInterior
+  exact hrInterior
 
 /-- The pointwise maximum of a nonempty finite family of linear functionals is sublinear. -/
 private lemma facetSupSublinear
@@ -148,7 +134,7 @@ lemma gaugeTranslatedCenteredPolyhedron_eq_supFacetNormals
     -- The centered inequalities become homogeneous after translating the center to the origin.
     ext x
     rw [hpresentation.eq_centered_polyhedron_of_normals]
-    simp only [centered_polyhedron_of_normals, Set.mem_setOf_eq,
+    simp only [centered_polyhedron_of_normals, Set.mem_ofPred_eq,
       mem_sublinear_unit_sublevel_set]
     constructor
     · intro hx

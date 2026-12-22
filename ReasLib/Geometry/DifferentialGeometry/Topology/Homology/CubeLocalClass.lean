@@ -104,45 +104,6 @@ theorem staircaseSimplex_refl_face_ne_cubeStaircasePoint (i : Fin 4)
   rw [hi] at hh
   norm_num at hh
 
-
-private theorem singularSimplexChain_comp_projection_of_mem {X : Type u} [TopologicalSpace X]
-    (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
-    (hσ : ∀ t, σ t ∈ A) :
-    SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
-  let τ : C(coordinateSet ℝ (Fin (n + 1)), A) :=
-    ⟨fun t => ⟨σ t, hσ t⟩, σ.continuous.subtype_mk _⟩
-  have hchain : SimplexDegree.integralSimplexChain n τ ≫
-      (integralSingularChainMap (singularSubspaceInclusion A)).f n =
-      SimplexDegree.integralSimplexChain n σ :=
-    SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of A))
-      (TopCat.toSSet.obj (TopCat.of X))
-      (TopCat.toSSet.map (TopCat.ofHom (singularSubspaceInclusion A)))
-      integralSingularCoefficients
-      ((TopCat.toSSetObjEquiv (TopCat.of A) (.op ⦋n⦌)).symm
-        (τ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
-  have hπ : (integralSingularChainMap (singularSubspaceInclusion A)).f n ≫
-      (integralRelativeProjection A).f n = 0 :=
-    congrArg (fun f => f.f n) (integralRelativeProjection_condition A)
-  rw [← hchain]
-  erw [Category.assoc, hπ, Limits.comp_zero]
-
-private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat.{u} ℤ} (s : Finset ι)
-    (f : ι → (M ⟶ N)) (x : M) : s.sum f x = s.sum (fun i => f i x) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a s ha ih => simp [Finset.sum_insert ha]
-
-private theorem cubeTetrahedralChain_eq_sum :
-    cubeTetrahedralChain =
-      ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
-        DifferentialGeometry.Topology.integralSimplexChain 3
-          ((TopCat.toSSetObjEquiv (TopCat.of (Fin 3 → unitInterval)) (.op ⦋3⦌)).symm
-            (staircaseSimplex e)) := by
-  rw [cubeTetrahedralChain, cubeChain]
-  erw [moduleCat_sum_apply]
-  exact Finset.sum_congr rfl fun e _ => rfl
-
 private theorem integralChainHom_cubeTetrahedralChain_image {X : Type u} [TopologicalSpace X]
     (f : C(Fin 3 → unitInterval, X)) :
     integralChainHom 3 (singularChainImageGen 3 f cubeTetrahedralChain) =
@@ -159,8 +120,8 @@ private theorem integralChainHom_cubeTetrahedralChain_image {X : Type u} [Topolo
   rw [hk, map_zsmul, map_zsmul]
   congr 1
   rw [integralChainHom_hom, LinearMap.comp_apply]
-  erw [LinearMap.toSpanSingleton_apply_one, moduleCat_sum_apply]
-  rw [cubeTetrahedralChain_eq_sum, map_sum]
+  erw [LinearMap.toSpanSingleton_apply_one, PDE.RicciFlow.Surgery.Topology.Internal.moduleCat_sum_apply]
+  rw [PDE.RicciFlow.Surgery.Topology.Internal.cubeTetrahedralChain_eq_sum, map_sum]
   apply Finset.sum_congr rfl
   intro e he
   rw [map_zsmul, singularChainImageGen_simplex]
@@ -196,7 +157,7 @@ private theorem cubeChain_image_comp_projection_eq_simplex {X : Type u} [Topolog
   · simp only [Equiv.Perm.sign_refl, Units.val_one, one_smul]
   · intro e he hne
     erw [Linear.smul_comp,
-      singularSimplexChain_comp_projection_of_mem 3 ({p}ᶜ : Set X)
+      SimplexDegree.integralSimplexChain_comp_relativeProjection_of_mem 3 ({p}ᶜ : Set X)
         ((f.comp (staircaseSimplex e)).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) (fun t => hp e hne ((coordinateHomeomorph ℝ _).symm t)), smul_zero]
   · intro h

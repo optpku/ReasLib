@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplyConnected
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.OrientationDegree
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.CanonicalClass
@@ -539,12 +540,8 @@ theorem historyWidth_incoming (H : ObservedHistory.{u})
   rw [historyStageAt_of_mem_incoming H i t ht]
   simp only [W, historyStageMetric, Fin.lastCases_castSucc]
 
-def historyStageDomain (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) : Set ℝ :=
-  Fin.lastCases (Icc (H.time (Fin.last H.eventCount)) H.horizon)
-    (fun i => Ico (H.time i.castSucc) (H.time i.succ)) j
-
 theorem historyStageAt_mem (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
-    t.1 ∈ historyStageDomain H (historyStageAt H t) := by
+    t.1 ∈ DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain H (historyStageAt H t) := by
   have hmem : historyStageAt H t ∈ Finset.univ.filter (fun k => H.time k ≤ t.1) := by
     unfold historyStageAt
     exact Finset.max'_mem _ _
@@ -552,10 +549,10 @@ theorem historyStageAt_mem (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizo
   generalize hj : historyStageAt H t = j at *
   cases j using Fin.lastCases with
   | last =>
-    simp only [historyStageDomain, Fin.lastCases_last, Set.mem_Icc]
+    simp only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc]
     exact ⟨hstart, t.2.2⟩
   | cast i =>
-    simp only [historyStageDomain, Fin.lastCases_castSucc, Set.mem_Ico]
+    simp only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_castSucc, Set.mem_Ico]
     refine ⟨hstart, ?_⟩
     by_contra h
     have hmem : i.succ ∈ Finset.univ.filter (fun k => H.time k ≤ t.1) :=
@@ -622,10 +619,10 @@ theorem continuousOn_historyStageComponentWidth (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (c : ConnectedComponents (H.stage j).Carrier)
     (hSC : SimplyConnectedSpace ((H.stage j).component c).toClosedOrientedManifold.Carrier) :
     ContinuousOn (fun t => componentWidth (H.stage j) (historyStageMetric H j t) c hSC)
-      (historyStageDomain H j) := by
+      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain H j) := by
   cases j using Fin.lastCases with
   | last =>
-    simp only [historyStageMetric, historyStageDomain, Fin.lastCases_last]
+    simp only [historyStageMetric, DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_last]
     split_ifs with h
     · exact continuousOn_componentWidth_metricFamily _ _ _ (H.finalSlab h).equation.smoothMetric c hSC
     · exact continuous_const.continuousOn
@@ -635,7 +632,7 @@ theorem continuousOn_historyStageComponentWidth (H : ObservedHistory.{u})
     change ContinuousOn (fun s => componentWidth (H.stage i.castSucc)
       ((H.event i).incoming.flow.base.metric s) c hSC)
       (Ico (H.time i.castSucc) (H.time i.succ)) at hc
-    simpa only [historyStageMetric, historyStageDomain, Fin.lastCases_castSucc] using hc
+    simpa only [historyStageMetric, DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hc
 
 private theorem historyWidth_tendsto_of_stage_eventually_constant (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
@@ -649,10 +646,10 @@ private theorem historyWidth_tendsto_of_stage_eventually_constant (H : ObservedH
   let c := (finiteAncestorChain H terminal).component j
   let hSC := rfs_simply_connected_history H h0 j c
   let f : ℝ → ℝ := fun s => componentWidth (H.stage j) (historyStageMetric H j s) c hSC
-  have hc : ContinuousWithinAt f (historyStageDomain H j) t.1 :=
+  have hc : ContinuousWithinAt f (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain H j) t.1 :=
     continuousOn_historyStageComponentWidth H j c hSC t.1 (historyStageAt_mem H t)
   have hcoe : Tendsto (fun s : Icc (0 : ℝ) H.horizon => s.1) F
-      (𝓝[historyStageDomain H j] t.1) := by
+      (𝓝[DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain H j] t.1) := by
     apply tendsto_nhdsWithin_iff.mpr
     refine ⟨(continuous_subtype_val.tendsto t).mono_left hF, ?_⟩
     filter_upwards [hstage] with s hs

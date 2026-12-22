@@ -113,6 +113,7 @@ private lemma ray_gradient_inner_intervalIntegrable
     exact (by continuity : Continuous fun t : ℝ ↦ η * t * ‖dk‖ ^ 2).intervalIntegrable 0 αk
   simpa only [Pi.add_apply, sub_add_cancel] using hshift.add hlinear
 
+omit [CompleteSpace Point] in
 /-- The oriented integral from zero to `αk` of `η * (αk - t) * ‖dk‖ ^ 2` equals half the
 modulus times the squared displacement. -/
 private lemma integral_affine_lineSearch_lowerBound
@@ -196,7 +197,7 @@ theorem decrease_of_endpointSlope_nonpos
             DifferentiableAt ℝ (LineSearch.profile f xk dk) t := by
           have hray :
               DifferentiableAt ℝ (fun s : ℝ ↦ xk + s • dk) t := by
-            simpa using ((differentiableAt_id' t).smul_const dk).const_add xk
+            simp
           change DifferentiableAt ℝ (fun s : ℝ ↦ f (xk + s • dk)) t
           exact (h_hasGradient (xk + t • dk)).differentiableAt.comp t hray
         have hDerivEq :

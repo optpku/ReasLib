@@ -107,15 +107,6 @@ theorem primeDivisorOrderOfVanishing_def
       primeDivisorOrderOfVanishingInGenericPointStalk Z data.quotient data.krullDimLE := by
   rfl
 
-/-- A local presentation computes the order of vanishing through its quotient. -/
-theorem PrimeDivisorOrderPresentation.orderOfVanishing_eq
-    {ℒ : X.Modules} {s : X.toLocallyRingedSpace.meromorphicSections ℒ}
-    {Z : PrimeDivisor X}
-    (data : PrimeDivisorOrderPresentation ℒ s Z) :
-    primeDivisorOrderOfVanishing s Z data =
-      primeDivisorOrderOfVanishingInGenericPointStalk Z data.quotient data.krullDimLE :=
-  primeDivisorOrderOfVanishing_def data
-
 namespace RegularMeromorphicSectionOrderPresentation
 
 end RegularMeromorphicSectionOrderPresentation

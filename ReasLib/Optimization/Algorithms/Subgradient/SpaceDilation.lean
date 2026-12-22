@@ -11,6 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.Data.Real.InvSucc
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -85,17 +86,6 @@ theorem matrixUpdate_eq
           Matrix.vecMulVec (H.mulVec g.ofLp) (H.transpose.mulVec g.ofLp)) :=
   rfl
 
-/-- The fixed step size `1 / (n + 1)` in dimension `n`. -/
-def stepSize (n : ℕ) : ℝ :=
-  1 / (n + 1 : ℝ)
-
-/-- The fixed step size `1 / (n + 1)` is positive in every natural dimension. -/
-theorem stepSize_pos (n : ℕ) :
-    0 < stepSize n := by
-  have hden : 0 < (n + 1 : ℝ) := by
-    exact_mod_cast Nat.succ_pos n
-  simpa [stepSize] using one_div_pos.mpr hden
-
 /-- The fixed contraction coefficient `2 / (n + 2)` in dimension `n`. -/
 def beta (n : ℕ) : ℝ :=
   2 / (n + 2 : ℝ)
@@ -167,7 +157,7 @@ structure SpaceDilationMethod (n : ℕ) where
     0 < SpaceDilationMethod.denominator (dilation k) (subgradient k)
   iterate_succ {k : ℕ} (hk : 1 ≤ k) :
     iterate (k + 1) =
-      iterate k + SpaceDilationMethod.stepSize n • SpaceDilationMethod.direction (dilation k) (subgradient k)
+      iterate k + Real.invSucc n • SpaceDilationMethod.direction (dilation k) (subgradient k)
   dilation_succ {k : ℕ} (hk : 1 ≤ k) :
     dilation (k + 1) =
       SpaceDilationMethod.matrixUpdate
@@ -238,13 +228,6 @@ theorem matrixUpdateAt_eq
         (beta n) :=
   rfl
 
-/-- For every `k ≥ 1`, the chosen vector `g_k` lies in the vector subdifferential of the objective
-at `x_k`. -/
-theorem subgradient_mem_at
-    (method : SpaceDilationMethod n) {k : ℕ} (hk : 1 ≤ k) :
-    method.subgradient k ∈ innerProductSubdifferentialAt method.objective (method.iterate k) :=
-  method.subgradient_mem hk
-
 /-- The dimension of a space-dilation run is strictly greater than one. -/
 theorem one_lt_dimension
     (method : SpaceDilationMethod n) :
@@ -260,7 +243,7 @@ theorem denominator_pos_at
 /-- For `k ≥ 1`, the next iterate adds the stage direction scaled by `1 / (n + 1)`. -/
 theorem iterate_succ_eq_add_direction
     (method : SpaceDilationMethod n) {k : ℕ} (hk : 1 ≤ k) :
-    method.iterate (k + 1) = method.iterate k + stepSize n • method.directionAt k := by
+    method.iterate (k + 1) = method.iterate k + Real.invSucc n • method.directionAt k := by
   simpa [directionAt] using method.iterate_succ hk
 
 /-- For `k ≥ 1`, the next dilation matrix is the stage update computed from `H_k`, `g_k`,

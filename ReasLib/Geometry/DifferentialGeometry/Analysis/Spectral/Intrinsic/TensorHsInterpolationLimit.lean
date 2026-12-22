@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevSca
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Filter
@@ -102,18 +101,6 @@ lemma eigenFinset_tendsto (g : SmoothRiemannianMetric I M) (r s : ℕ) :
 namespace TensorHs
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma weight_mul_coeff_sq_le_normSq {σ : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s σ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
-  rw [norm_sq_eq_tsum (I := I) (M := M) T]
-  refine Summable.le_tsum T.weighted_summable i (fun j _ => ?_)
-  have hw : 0 ≤ tensorSobolevWeight (I := I) (M := M) j σ :=
-    tensorSobolevWeight_nonneg (I := I) (M := M) j σ
-  positivity
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in

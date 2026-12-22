@@ -151,7 +151,7 @@ theorem addApp_naturality (R : Sheaf J RingCat.{w}) {U V : Cᵒᵖ} (f : U ⟶ V
     ((underlying R) ⊗ (underlying R)).obj.map f ≫ addApp R V =
       addApp R U ≫ (underlying R).obj.map f := by
   ext x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change (R.obj.map f).hom x.1 + (R.obj.map f).hom x.2 = (R.obj.map f).hom (x.1 + x.2)
   exact (map_add (R.obj.map f).hom x.1 x.2).symm
 
@@ -176,7 +176,7 @@ theorem mulApp_naturality (R : Sheaf J RingCat.{w}) {U V : Cᵒᵖ} (f : U ⟶ V
     ((underlying R) ⊗ (underlying R)).obj.map f ≫ mulApp R V =
       mulApp R U ≫ (underlying R).obj.map f := by
   ext x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change (R.obj.map f).hom x.1 * (R.obj.map f).hom x.2 = (R.obj.map f).hom (x.1 * x.2)
   exact (map_mul (R.obj.map f).hom x.1 x.2).symm
 
@@ -201,7 +201,7 @@ theorem negApp_naturality (R : Sheaf J RingCat.{w}) {U V : Cᵒᵖ} (f : U ⟶ V
     (underlying R).obj.map f ≫ negApp R V =
       negApp R U ≫ (underlying R).obj.map f := by
   ext x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change -(R.obj.map f).hom x = (R.obj.map f).hom (-x)
   exact (map_neg (R.obj.map f).hom x).symm
 
@@ -215,7 +215,7 @@ def neg (R : Sheaf J RingCat.{w}) : underlying R ⟶ underlying R :=
 theorem zero_add (R : Sheaf J RingCat.{w}) :
     zero R ▷ underlying R ≫ add R = (λ_ (underlying R)).hom := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change 0 + x.2 = x.2
   exact _root_.zero_add x.2
 
@@ -223,7 +223,7 @@ theorem zero_add (R : Sheaf J RingCat.{w}) :
 theorem add_zero (R : Sheaf J RingCat.{w}) :
     underlying R ◁ zero R ≫ add R = (ρ_ (underlying R)).hom := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change x.1 + 0 = x.1
   exact _root_.add_zero x.1
 
@@ -233,7 +233,7 @@ theorem add_assoc (R : Sheaf J RingCat.{w}) :
       (α_ (underlying R) (underlying R) (underlying R)).hom ≫
         (underlying R ◁ add R) ≫ add R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change (x.1.1 + x.1.2) + x.2 = x.1.1 + (x.1.2 + x.2)
   exact _root_.add_assoc x.1.1 x.1.2 x.2
 
@@ -251,7 +251,7 @@ theorem neg_add (R : Sheaf J RingCat.{w}) :
     lift (neg R) (𝟙 (underlying R)) ≫ add R =
       toUnit (underlying R) ≫ zero R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change -x + x = (0 : R.obj.obj U)
   exact neg_add_cancel x
 
@@ -260,7 +260,7 @@ theorem add_neg (R : Sheaf J RingCat.{w}) :
     lift (𝟙 (underlying R)) (neg R) ≫ add R =
       toUnit (underlying R) ≫ zero R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change x + -x = (0 : R.obj.obj U)
   exact add_neg_cancel x
 
@@ -276,21 +276,21 @@ def addGrpObj (R : Sheaf J RingCat.{w}) : AddGrpObj (underlying R) where
 theorem add_comm (R : Sheaf J RingCat.{w}) :
     (β_ (underlying R) (underlying R)).hom ≫ add R = add R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change x.2 + x.1 = (x.1 + x.2 : R.obj.obj U)
   exact _root_.add_comm x.2 x.1
 
 /-- The commutativity witness for the additive structure of a ring-valued sheaf. -/
 theorem isCommAddMonObj (R : Sheaf J RingCat.{w}) :
     @IsCommAddMonObj (Sheaf J (Type w)) _ _ _ (underlying R) (addMonObj R) := by
-  letI := addMonObj R
+  let := addMonObj R
   exact ⟨add_comm R⟩
 
 /-- The unit section is a left identity for sectionwise multiplication. -/
 theorem one_mul (R : Sheaf J RingCat.{w}) :
     one R ▷ underlying R ≫ mul R = (λ_ (underlying R)).hom := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change 1 * x.2 = x.2
   exact _root_.one_mul x.2
 
@@ -298,7 +298,7 @@ theorem one_mul (R : Sheaf J RingCat.{w}) :
 theorem mul_one (R : Sheaf J RingCat.{w}) :
     underlying R ◁ one R ≫ mul R = (ρ_ (underlying R)).hom := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change x.1 * 1 = x.1
   exact _root_.mul_one x.1
 
@@ -308,7 +308,7 @@ theorem mul_assoc (R : Sheaf J RingCat.{w}) :
       (α_ (underlying R) (underlying R) (underlying R)).hom ≫
         (underlying R ◁ mul R) ≫ mul R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change (x.1.1 * x.1.2) * x.2 = x.1.1 * (x.1.2 * x.2)
   exact _root_.mul_assoc x.1.1 x.1.2 x.2
 
@@ -327,7 +327,7 @@ theorem mul_add (R : Sheaf J RingCat.{w}) :
       lift ((underlying R ◁ fst _ _) ≫ mul R)
           ((underlying R ◁ snd _ _) ≫ mul R) ≫ add R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change x.1 * (x.2.1 + x.2.2) = x.1 * x.2.1 + x.1 * x.2.2
   exact _root_.mul_add x.1 x.2.1 x.2.2
 
@@ -337,7 +337,7 @@ theorem add_mul (R : Sheaf J RingCat.{w}) :
       lift (fst _ _ ▷ underlying R ≫ mul R)
           (snd _ _ ▷ underlying R ≫ mul R) ≫ add R := by
   ext U x
-  letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+  let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
   change (x.1.1 + x.1.2) * x.2 = x.1.1 * x.2 + x.1.2 * x.2
   exact _root_.add_mul x.1.1 x.1.2 x.2
 
@@ -363,12 +363,12 @@ theorem toInternal_isRingHom {R S : Sheaf J RingCat.{w}} (f : R ⟶ S) :
   · ext U x
     exact map_zero (f.hom.app U).hom
   · ext U x
-    letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+    let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
     exact map_add (f.hom.app U).hom x.1 x.2
   · ext U x
     exact map_one (f.hom.app U).hom
   · ext U x
-    letI : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
+    let : Ring ((underlying R).obj.obj U) := RingCat.ring (R.obj.obj U)
     exact map_mul (f.hom.app U).hom x.1 x.2
 
 /-- Forget a ring-valued sheaf to its canonically associated internal ring object. -/

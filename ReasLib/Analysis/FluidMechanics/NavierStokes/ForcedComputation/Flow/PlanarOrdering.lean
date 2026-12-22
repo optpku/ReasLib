@@ -64,12 +64,12 @@ open ShearFlows PlanarRouting
 
 def sourceOrder (M : Alternating.Machine) (hM : M.WellFormed) :
     List (Branch (finiteMachine M hM)) :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   sortBy (fun b => -centerQ (instruction M hM b).source 0) (geometricBranches M hM)
 
 def targetOrder (M : Alternating.Machine) (hM : M.WellFormed) :
     List (Branch (finiteMachine M hM)) :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   sortBy (fun b => centerQ (instruction M hM b).target 0) (geometricBranches M hM)
 
 theorem sourceOrder_perm (M : Alternating.Machine) (hM : M.WellFormed) :

@@ -408,7 +408,7 @@ theorem exists_endpoint_action_branch_of_minimal
     simp only [Phi, joint, p, hp2, delta, head, hheadEta, c]
   have hfull : lRegularizedAction S T gamma 0 b = lRegularizedAction S T (η) 0 b := hZaction
   have hheadTail : head + fixed y = lRegularizedAction S T gamma 0 b := by
-    have hheadInt := lRayLag_int S hS T x Z hb hbdom
+    have hheadInt := intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
     have hheadInt' : IntervalIntegrable (lRegularizedLagrangian S T gamma) volume 0 a :=
       hheadInt.mono_set (by
         simpa only [uIcc_of_le hb.le, uIcc_of_le ha0.le] using
@@ -802,7 +802,6 @@ theorem exists_endpoint_action_branch_of_minimal
   intro z hz rho hrho
   exact hsupport z hz.1.1 rho hrho
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_redWeak_sup [ConnectedSpace M]
@@ -922,7 +921,6 @@ theorem exists_redWeak_sup [ConnectedSpace M]
   rw [hPhi]
   exact div_le_div_of_nonneg_right hh (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -986,7 +984,6 @@ theorem exists_upper_support_of_free_endpoint_minimizers_on
   rw [hPhi]
   exact div_le_div_of_nonneg_right hle (mul_pos (by norm_num) hsqrt).le
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1018,7 +1015,6 @@ theorem exists_upper_support_of_free_endpoint_minimizers
   exact exists_upper_support_of_free_endpoint_minimizers_on S hS T sigma tau (Ioo 0 sigma)
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
-
 
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -1099,7 +1095,6 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers_on
     rw [hcancel] at hh
     linarith
 
-
 omit [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1130,7 +1125,6 @@ theorem exists_scaled_action_upper_support_of_free_endpoint_minimizers
   exact exists_scaled_action_upper_support_of_free_endpoint_minimizers_on S hS T sigma tau (Ioo 0 sigma)
     isOpen_Ioo ⟨htau, htausigma⟩ Subset.rfl hreg x η
     hη hstart hmin eps heps
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman
 
@@ -1201,7 +1195,6 @@ theorem exists_time_upper_support_of_free_endpoint_minimizers_on
       convert ((hasDerivAt_id tau).const_mul (2 * (Module.finrank ℝ E : ℝ))) using 1 <;> first | rfl | simp only [mul_one]
     convert hderiv.sub hdlin using 1
   · linarith
-
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in

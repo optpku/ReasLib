@@ -143,22 +143,22 @@ since they retime differently; the loop needs the outer ends as well as the midd
 
 theorem lowerHalf_at_finish (hfi : InjOn f I) {t : ℝ} (ht : t ∈ lowerHalf)
     (h : f (2 * t) = f 1) : t = 1 / 2 := by
-  have := hfi (double_mem_I ht) one_mem_I h
+  have := hfi (double_mem_I ht) unitInterval.one_mem h
   linarith
 
 theorem lowerHalf_at_start (hfi : InjOn f I) {t : ℝ} (ht : t ∈ lowerHalf)
     (h : f (2 * t) = f 0) : t = 0 := by
-  have := hfi (double_mem_I ht) zero_mem_I h
+  have := hfi (double_mem_I ht) unitInterval.zero_mem h
   linarith
 
 theorem upperHalf_at_start (hgi : InjOn g I) {t : ℝ} (ht : t ∈ upperHalf)
     (h : g (2 * t - 1) = g 0) : t = 1 / 2 := by
-  have := hgi (doubleBack_mem_I ht) zero_mem_I h
+  have := hgi (doubleBack_mem_I ht) unitInterval.zero_mem h
   linarith
 
 theorem upperHalf_at_finish (hgi : InjOn g I) {t : ℝ} (ht : t ∈ upperHalf)
     (h : g (2 * t - 1) = g 1) : t = 1 := by
-  have := hgi (doubleBack_mem_I ht) one_mem_I h
+  have := hgi (doubleBack_mem_I ht) unitInterval.one_mem h
   linarith
 
 /-! ### Injectivity -/

@@ -76,7 +76,7 @@ private theorem metric_self_norm
   simpa only [Fintype.card_fin] using hcard
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem sqrt_normSq_zero
+protected theorem Internal.sqrt_normSq_zero
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
     Real.sqrt (normSq0S (I := I) g x s
       (0 : Tensor0SSpace s I x)) = 0 := by
@@ -110,7 +110,7 @@ theorem metric_self_sum
   · intro k hk hk0
     obtain ⟨a, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0
     rw [iterCov_metric_zero (I := I) g a]
-    exact sqrt_normSq_zero (I := I) g x _
+    exact Internal.sqrt_normSq_zero (I := I) g x _
   · simp
 
 noncomputable def revJetOneC (Λ : ℝ) : ℝ :=

@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Gronwall.EnergyIntegral
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GoodWindows
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
@@ -62,7 +61,7 @@ theorem rampLengthEvolution_of_hasDerivAt_length
     h lambda hlambda hlambda_one c hsol s t has hst htb
   exact ⟨hcont, hint, hnn,
     DifferentialGeometry.Analysis.ODE.integral_le_exp_mul_of_hasDerivAt_sub B.B₀_nonneg hst
-      hcont hderiv hint hnn (productCurve_length_nonneg B.family.metric lambda t c),
+      hcont hderiv hint hnn (ProductCurve.length_nonneg B.family.metric lambda t c),
     hgrowth⟩
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
@@ -90,7 +89,6 @@ theorem rfs_rampProductBounds_of_length_evolution
     hreverse,
     henergy.trans (mul_le_mul_of_nonneg_left hlen hexp),
     htot_add⟩
-
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rfs_goodWindows_energy_of_length_evolution

@@ -20,27 +20,12 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
-private theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (Fin 3)) :
-    ∃ L : ThreeSpace ≃L[ℝ] ThreeSpace,
-      Orientation.map (Fin 3) L.toLinearEquiv o = standardThreeOrientation := by
-  let b₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  let b := b₀.adjustToOrientation o
-  let L := (b.equiv b₀ (Equiv.refl (Fin 3))).toContinuousLinearEquiv
-  refine ⟨L, ?_⟩
-  have hb : b.orientation = o := b₀.orientation_adjustToOrientation o
-  have he : b.map L.toLinearEquiv = b₀ := by
-    change b.map (b.equiv b₀ (Equiv.refl (Fin 3))) = b₀
-    simp
-  rw [← hb, ← Module.Basis.orientation_map, he]
-  rfl
-
-
 theorem exists_open_orientedChartSimplex (o : TangentOrientationSection M) (p : M) :
     ∃ (e : OpenPartialHomeomorph M ThreeSpace) (U : Set M),
       IsOpen U ∧ p ∈ U ∧ ∀ y ∈ U, ∃ T : OrientedChartSimplex o y, T.chart = e := by
   have hp : p ∈ (trivializationAt ThreeSpace (TangentSpace ThreeModel) p).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt ThreeSpace (TangentSpace ThreeModel) p
-  obtain ⟨L, hL⟩ := exists_orientation_adjustment
+  obtain ⟨L, hL⟩ := exists_map_eq_standardThreeOrientation
     (Orientation.map (Fin 3) (tangentChartEquiv M p p hp) (o.orientation p))
   obtain ⟨U, hUopen, hpU, hU, hconst⟩ := o.locally_constant p p hp
   let e₀ := chartAt ThreeSpace p

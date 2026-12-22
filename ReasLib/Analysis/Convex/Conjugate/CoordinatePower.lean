@@ -42,24 +42,15 @@ open scoped BigOperators Matrix
 
 namespace ERealConvex
 
-/-- Triangle inequality for affine combinations. -/
-private lemma abs_affineCombination_le (a b t : ℝ) (ht0 : 0 ≤ t) (ht1 : 0 ≤ 1 - t) :
-    |(1 - t) * a + t * b| ≤ (1 - t) * |a| + t * |b| := by
-  calc
-    |(1 - t) * a + t * b| ≤ |(1 - t) * a| + |t * b| := by
-      simpa using (abs_add_le ((1 - t) * a) (t * b))
-    _ = |1 - t| * |a| + |t| * |b| := by
-      simp [abs_mul]
-    _ = (1 - t) * |a| + t * |b| := by
-      simp [abs_of_nonneg ht1, abs_of_nonneg ht0]
-
 /-- Convexity inequality for `|·|^p` with `p ≥ 1`. -/
 private lemma abs_rpow_affineCombination_le {p : ℝ} (hp : 1 ≤ p) (a b t : ℝ)
     (ht0 : 0 ≤ t) (ht1 : 0 ≤ 1 - t) :
     Real.rpow (|((1 - t) * a + t * b)|) p ≤
       (1 - t) * Real.rpow (|a|) p + t * Real.rpow (|b|) p := by
-  have hcombo : |(1 - t) * a + t * b| ≤ (1 - t) * |a| + t * |b| :=
-    abs_affineCombination_le a b t ht0 ht1
+  have hcombo : |(1 - t) * a + t * b| ≤ (1 - t) * |a| + t * |b| := by
+    simpa only [smul_eq_mul, Real.norm_eq_abs] using
+      (convexOn_univ_norm (E := ℝ)).2
+        (Set.mem_univ a) (Set.mem_univ b) ht1 ht0 (sub_add_cancel 1 t)
   have hnonneg : 0 ≤ |(1 - t) * a + t * b| := abs_nonneg _
   have hp0 : 0 ≤ p := by linarith
   have hmono :

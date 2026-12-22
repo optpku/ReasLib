@@ -258,8 +258,7 @@ private lemma scaledWitnessMemSplitSidesOfInnerLambda
   refine ⟨?_, ?_, ?_⟩
   · rw [mem_split_polyhedron_left_iff]
     refine ⟨?_, ?_⟩
-    · change A *ᵥ (lam⁻¹ • x1) ≤ b
-      intro i
+    · intro i
       have hrow : (A *ᵥ x1) i ≤ lam * b i := by
         simpa [Pi.smul_apply, smul_eq_mul] using hAx1 i
       have hdiv : (A *ᵥ x1) i / lam ≤ b i := by
@@ -272,8 +271,7 @@ private lemma scaledWitnessMemSplitSidesOfInnerLambda
         mul_assoc, mul_left_comm, mul_comm] using hdiv
   · rw [mem_split_polyhedron_right_iff]
     refine ⟨?_, ?_⟩
-    · change A *ᵥ ((1 - lam)⁻¹ • x2) ≤ b
-      intro i
+    · intro i
       have hrow : (A *ᵥ x2) i ≤ (1 - lam) * b i := by
         simpa [Pi.smul_apply, smul_eq_mul] using hAx2 i
       have hdiv : (A *ᵥ x2) i / (1 - lam) ≤ b i := by
@@ -1002,7 +1000,7 @@ lemma split_hull_is_polyhedron
     (π : Fin n → ℤ)
     (π0 : ℤ) :
     is_polyhedron ((primal_feasible_region A b)^(π, π0)) := by
-  simpa only [split_hull, split_branch_lower, split_branch_upper, split_dot,
+  simpa only [split_hull, split_branch_lower, split_branch_upper, Int.realDotProduct,
     split_polyhedron_left, split_polyhedron_right] using
     convexHull_split_polyhedra_is_polyhedron
       A b (fun j ↦ (π j : ℝ)) (π0 : ℝ) ((π0 : ℝ) + 1)

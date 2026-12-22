@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -332,12 +333,6 @@ theorem chartPhaseVF_extChartAt_zero_section
   rw [extChartAt_tangent_zero_apply_chartFiber (I := I) α hp]
   rfl
 
-private theorem hasDerivAt_affine (c d s₀ : ℝ) :
-    HasDerivAt (fun s : ℝ => c * s + d) c s₀ := by
-  have h1 : HasDerivAt (fun s : ℝ => c * s + d) (c * 1) s₀ :=
-    ((hasDerivAt_id s₀).const_mul c).add_const d
-  simpa using h1
-
 private noncomputable def fiberRescaleCLM (c : ℝ) : (E × E) →L[ℝ] (E × E) :=
   (ContinuousLinearMap.id ℝ E).prodMap (c • (ContinuousLinearMap.id ℝ E))
 
@@ -367,7 +362,7 @@ private theorem inchart_rescaledLift_chartPhase
   set a : ℝ := c * s₀ + d with ha_def
   set aff : ℝ → ℝ := fun s => c * s + d with haff_def
   have haff_deriv : HasDerivWithinAt aff c {s : ℝ | c * s + d ∈ S} s₀ :=
-    (hasDerivAt_affine c d s₀).hasDerivWithinAt
+    (Real.hasDerivAt_affine c d s₀).hasDerivWithinAt
   have hmaps : MapsTo aff {s : ℝ | c * s + d ∈ S} S := fun s hs => hs
   have haff_s0 : aff s₀ = a := rfl
   have hfwd : HasDerivWithinAt
@@ -467,7 +462,7 @@ private theorem offchart_rescaledLift_chartDeriv_self
   set aff : ℝ → ℝ := fun s => c * s + d with haff_def
   set β : M := (f a).proj with hβ
   have haff_deriv : HasDerivWithinAt aff c {s : ℝ | c * s + d ∈ S} s₀ :=
-    (hasDerivAt_affine c d s₀).hasDerivWithinAt
+    (Real.hasDerivAt_affine c d s₀).hasDerivWithinAt
   have hmaps : MapsTo aff {s : ℝ | c * s + d ∈ S} S := fun s hs => hs
   have haff_s0 : aff s₀ = a := rfl
   have hself_source : f a ∈ (extChartAt I.tangent (f a)).source := mem_extChartAt_source (f a)
@@ -540,7 +535,7 @@ private theorem rescaledLift_continuousWithinAt
   set L : ℝ → TangentBundle I M :=
     fun s => (⟨(f (aff s)).proj, c • (f (aff s)).snd⟩ : TangentBundle I M) with hL
   have haff_cont : ContinuousWithinAt aff {s : ℝ | c * s + d ∈ S} s₀ :=
-    (hasDerivAt_affine c d s₀).continuousAt.continuousWithinAt
+    (Real.hasDerivAt_affine c d s₀).continuousAt.continuousWithinAt
   have hmaps : MapsTo aff {s : ℝ | c * s + d ∈ S} S := fun s hs => hs
   have hf_cont_a : ContinuousWithinAt f S (aff s₀) := hf.continuousWithinAt hs₀
   have hfaff_cont : ContinuousWithinAt (fun s => f (aff s)) {s : ℝ | c * s + d ∈ S} s₀ :=
@@ -675,7 +670,6 @@ theorem isMIntegralCurveOn_geodesicVectorField_comp_affine [I.Boundaryless]
     (I := I) g α hLsrc] using hderiv'
 
 section AffinePathELengthReparam
-
 
 variable [Bundle.RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 

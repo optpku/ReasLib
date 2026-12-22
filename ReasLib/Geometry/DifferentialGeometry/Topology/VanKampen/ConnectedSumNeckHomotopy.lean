@@ -19,9 +19,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.CellAttachment
 
-noncomputable def connectedSumNeckBoundaryBasepoint : CellBoundary 3 :=
-  cellBoundaryThreeHomeomorphSphereTwo.symm DifferentialGeometry.Topology.sphereTwoNorth
-
 
 
 
@@ -77,7 +74,7 @@ noncomputable def connectedSumNeckLeftRawRetractionTotal
     ConnectedSumNeckCylinder ⊕ (K ⊕ L) → K
   | Sum.inl p => leftBoundary p.1
   | Sum.inr (Sum.inl k) => k
-  | Sum.inr (Sum.inr _) => leftBoundary connectedSumNeckBoundaryBasepoint
+  | Sum.inr (Sum.inr _) => leftBoundary CellAttachment.cellBoundaryThreeNorth
 
 theorem continuous_connectedSumNeckLeftRawRetractionTotal
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -86,7 +83,7 @@ theorem continuous_connectedSumNeckLeftRawRetractionTotal
   have h : Continuous (Sum.elim
       (fun p : ConnectedSumNeckCylinder ↦ leftBoundary p.1)
       (Sum.elim id
-        (fun _ : L ↦ leftBoundary connectedSumNeckBoundaryBasepoint))) := by
+        (fun _ : L ↦ leftBoundary CellAttachment.cellBoundaryThreeNorth))) := by
     apply Continuous.sumElim
     · exact hleft.comp continuous_fst
     · apply Continuous.sumElim
@@ -303,7 +300,7 @@ noncomputable def connectedSumNeckLeftPushRawTotal
       connectedSumNeckLeftInclusion leftBoundary rightBoundary glue k
   | (_, Sum.inr (Sum.inr _)) =>
       connectedSumNeckLeftInclusion leftBoundary rightBoundary glue
-        (leftBoundary connectedSumNeckBoundaryBasepoint)
+        (leftBoundary CellAttachment.cellBoundaryThreeNorth)
 
 theorem continuous_connectedSumNeckLeftPushRawTotal
     {K L : Type u} [TopologicalSpace K] [TopologicalSpace L]
@@ -314,7 +311,7 @@ theorem continuous_connectedSumNeckLeftPushRawTotal
   have hright : Continuous (Sum.elim
       (connectedSumNeckLeftInclusion leftBoundary rightBoundary glue)
       (fun _ : L ↦ connectedSumNeckLeftInclusion leftBoundary rightBoundary glue
-        (leftBoundary connectedSumNeckBoundaryBasepoint))) := by
+        (leftBoundary CellAttachment.cellBoundaryThreeNorth))) := by
     apply Continuous.sumElim
     · exact continuous_connectedSumNeckLeftInclusion
         leftBoundary rightBoundary glue
@@ -327,7 +324,7 @@ theorem continuous_connectedSumNeckLeftPushRawTotal
       (fun p : I × (K ⊕ L) ↦ Sum.elim
         (connectedSumNeckLeftInclusion leftBoundary rightBoundary glue)
         (fun _ : L ↦ connectedSumNeckLeftInclusion leftBoundary rightBoundary glue
-          (leftBoundary connectedSumNeckBoundaryBasepoint)) p.2)) := by
+          (leftBoundary CellAttachment.cellBoundaryThreeNorth)) p.2)) := by
     apply Continuous.sumElim
     · exact (continuous_adjunctionCell connectedSumNeckBoundaryInclusion
         (connectedSumNeckAttachingMap leftBoundary rightBoundary glue)).comp

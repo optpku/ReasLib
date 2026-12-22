@@ -13,7 +13,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Topology.Algebra.Support
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -39,11 +38,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 private lemma gradFun_eq_zero_on_compl_tsupport
     (g : SmoothRiemannianMetric I M) {f : M → ℝ}
@@ -95,7 +89,7 @@ def gradGWithBoundarySection (g : SmoothRiemannianMetric I M)
     (hf_int : tsupport f ⊆ I.interior M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   ⟨fun x : M => gradFun (I := I) g f x, by
-    have hs_open : IsOpen (I.interior M) := isOpen_interior_M
+    have hs_open : IsOpen (I.interior M) := Integral.DivergenceTheorem.WithBoundary.Internal.isOpen_interior_M
     have ht_open : IsOpen ((tsupport f)ᶜ) := (isClosed_tsupport _).isOpen_compl
     have hs : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
         (fun x : M => TotalSpace.mk' E x (gradFun (I := I) g f x))
@@ -211,7 +205,7 @@ theorem Δ_g_with_boundary_continuous [T2Space M]
     have hcont_int : ContinuousOn (ΔGWithBoundary (I := I) g hf hf_int)
         (I.interior M) :=
       (Δ_g_with_boundary_contMDiffOn_interior (I := I) g hf hf_int).continuousOn
-    exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+    exact (hcont_int x hx_int).continuousAt (Integral.DivergenceTheorem.WithBoundary.Internal.isOpen_interior_M.mem_nhds hx_int)
   · have h_open : IsOpen (tsupport (ΔGWithBoundary (I := I) g hf hf_int))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
     have hev_zero : (ΔGWithBoundary (I := I) g hf hf_int) =ᶠ[𝓝 x]

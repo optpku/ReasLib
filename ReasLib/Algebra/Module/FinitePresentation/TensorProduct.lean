@@ -48,13 +48,13 @@ instance tensorProduct [Module.FinitePresentation R M]
   have hNM : Module.FinitePresentation R (N ⊗[R] M) := by
     obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R M
     -- Local instance justification (proof-local temporary data): tensoring this finite free presentation supplies the source of the surjection.
-    letI : Module.FinitePresentation R (N ⊗[R] (Fin n → R)) :=
+    let : Module.FinitePresentation R (N ⊗[R] (Fin n → R)) :=
       tensorProduct_finite_free (R := R) (N := N) n
     have hker_finite : Module.Finite R (LinearMap.ker f) := by
       exact Module.Finite.of_fg (Module.FinitePresentation.fg_ker f hf)
     have hker_fg : (LinearMap.ker (LinearMap.lTensor N f)).FG := by
       -- Local instance justification (proof-local temporary data): the finite kernel of this chosen surjection supplies Submodule.fg_range.
-      letI : Module.Finite R (LinearMap.ker f) := hker_finite
+      let : Module.Finite R (LinearMap.ker f) := hker_finite
       have hExact : Function.Exact ((LinearMap.ker f).subtype) f :=
         LinearMap.exact_subtype_ker_map f
       have hTensorExact : Function.Exact

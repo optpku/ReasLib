@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 
-
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -28,19 +26,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by
-  decide
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-    [IsManifold I ∞ N] in
-private theorem mfderiv_eq_cle_apply
-    (Phi : M ≃ₘ⟮I, I⟯ N) (x : M) (v : TangentSpace I x) :
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zero x v =
-      mfderiv I I Phi x v := by
-  have h :=
-    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Phi) (x := x) infty_ne_zero
-  exact congrArg (fun f : TangentSpace I x →L[Real] TangentSpace I (Phi x) => f v) h
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [IsManifold I ∞ N] in
@@ -91,7 +76,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     pushFwdField (I := I) Phi X (Phi x) =
       mfderiv I I (Phi : M -> N) x (X x) :=
   mpullback_symm_apply (I := I) Phi X x
-
 
 noncomputable def pushFwdSection
     [IsManifold I 1 M] [IsManifold I 1 N]
@@ -217,7 +201,6 @@ private theorem inner_bracket_pullback_pushFwd
   rw [Diffeomorph.pullbackMetric_inner]
   rw [pushFwdSection_apply_at_image]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem koszulScalar_pullback_pushFwd
     [T2Space M]
@@ -260,7 +243,7 @@ theorem metricCov_pullback
   set e := Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zero x with he
   set w : TangentSpace I x := e.symm u with hw_def
   have hdw : mfderiv I I (Phi : M -> N) x w = u := by
-    rw [← mfderiv_eq_cle_apply (I := I) Phi x w, hw_def]
+    rw [← mfderivToContinuousLinearEquiv_apply (I := I) Phi x w, hw_def]
     exact e.apply_symm_apply u
   obtain ⟨Xv, hXv⟩ :=
     ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)

@@ -22,8 +22,6 @@ namespace Analysis
 namespace Parabolic
 namespace TimeSobolev
 
-alias locallyIntegrable_ae_hasDerivAt_integral := _root_.LocallyIntegrable.ae_hasDerivAt_integral
-
 variable {X : Type*} [NormedAddCommGroup X] [CompleteSpace X]
 variable {T : ℝ}
 

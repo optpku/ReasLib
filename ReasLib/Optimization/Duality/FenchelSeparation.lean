@@ -204,7 +204,7 @@ public lemma balanceGenerators_nonempty {n : ℕ}
   refine ⟨(1, x0, r0), ?_⟩
   exact
     mem_balanceGenerators_upper
-      (α := α) (f := f) (g := g) (x := x0) (μ := r0) (by simpa [hr0])
+      (α := α) (f := f) (g := g) (x := x0) (μ := r0) (by simp [hr0])
 
 /-- On the effective domain of `g`, the primal lower bound
 `α ≤ f - g` rewrites to the more geometric inequality `α + g ≤ f`. -/
@@ -595,7 +595,7 @@ public theorem exists_conjugateGap_of_sliceMinorant {n : ℕ}
   have hvG : v ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) g := by
     refine ⟨gv, ?_⟩
     rw [mem_epigraph_univ_iff]
-    simpa [hgv]
+    simp [hgv]
   let μv : ℝ := v ⬝ᵥ xStar + β - α - gv
   have hFenchelF : fenchelConjugate f xStar ≤ (μv : EReal) := by
     -- Fix the lower slice at the finite point `v`; every admissible `u` then gives an affine
@@ -613,7 +613,7 @@ public theorem exists_conjugateGap_of_sliceMinorant {n : ℕ}
           (ℓ (u - v) : EReal) ≤ f u - ((α : EReal) + g v) :=
         le_trans (hMinorant (u - v)) hSliceUpper
       have hgv_ne_bot : g v ≠ (⊥ : EReal) := by
-        simpa [hgv] using (EReal.coe_ne_bot gv)
+        simp [hgv]
       have hShifted_ne_bot : (α : EReal) + g v ≠ (⊥ : EReal) :=
         EReal.add_ne_bot_iff.mpr ⟨EReal.coe_ne_bot α, hgv_ne_bot⟩
       have hfu_ne_top : f u ≠ (⊤ : EReal) :=
@@ -634,7 +634,7 @@ public theorem exists_conjugateGap_of_sliceMinorant {n : ℕ}
                   ring
           _ = ((((u - v) ⬝ᵥ xStar - β + α + gv : ℝ) : EReal)) := by
                   congr 1
-                  simp [dotProduct_sub, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+                  simp [sub_eq_add_neg, add_left_comm, add_comm]
           _ = (ℓ (u - v) : EReal) + ((α : EReal) + g v) := by
                   rw [hrepr (u - v), hgv]
                   simp [EReal.coe_add, add_assoc]
@@ -805,8 +805,7 @@ public theorem exists_packedBalanceSeparator {n : ℕ}
     exact hKle y (by simpa [K] using (ConvexCone.subset_hull (R := ℝ) (s := S) hy))
   have hDotForbidden :
       dotProduct (packedNegativeVertical (n := n)) w = -p.2 := by
-    simpa [packedNegativeVertical, hdotPacked, p, q]
-      using hdotPacked (0 : ℝ) 0 (-1 : ℝ)
+    simp [packedNegativeVertical, hdotPacked, p, q]
   have htle : p.2 ≤ 0 := by
     have hNonneg := hForbidden_ge (packedNegativeVertical (n := n)) (by simp)
     rw [hβ0, hDotForbidden] at hNonneg
@@ -836,7 +835,7 @@ public theorem exists_packedBalanceSeparator {n : ℕ}
           prodLinearEquiv_append_coord (n := n + 1)
               (prodLinearEquiv_append_coord (n := n) (x, μ), (1 : ℝ)) ∈ S :=
         mem_packedBalanceGenerators_upper
-          (α := α) (f := f) (g := g) (x := x) (μ := μ) (by simpa [hμ_eq])
+          (α := α) (f := f) (g := g) (x := x) (μ := μ) (by simp [hμ_eq])
       have hyLe : dotProduct
             (prodLinearEquiv_append_coord (n := n + 1)
               (prodLinearEquiv_append_coord (n := n) (x, μ), (1 : ℝ)))
@@ -970,9 +969,9 @@ public theorem exists_packedBalanceSeparator {n : ℕ}
           _ = ∑ j, c j * dotProduct (v j) w := by
             refine Finset.sum_congr rfl ?_
             intro j hj
-            simp [dotProduct_smul, smul_eq_mul]
+            simp [smul_eq_mul]
       calc
-        dotProduct y w = dotProduct (∑ j, c j • v j) w := by simpa [hyEq]
+        dotProduct y w = dotProduct (∑ j, c j • v j) w := by simp [hyEq]
         _ = ∑ j, c j * dotProduct (v j) w := hsum
         _ = 0 := by
               refine Finset.sum_eq_zero ?_
@@ -1076,13 +1075,13 @@ public theorem exists_affineSandwich_of_separatorCoeffs {n : ℕ}
   · intro x
     -- For `f x < ⊤`, choose the exact real upper slice; if `f x = ⊤`, the upper sandwich is trivial.
     by_cases hfx_top : f x = (⊤ : EReal)
-    · simpa [hfx_top]
+    · simp [hfx_top]
     · have hfx_ne_bot : f x ≠ (⊥ : EReal) := hf.2.2 x (by simp)
       let μ : ℝ := (f x).toReal
       have hμ_eq : f x = (μ : EReal) := by
         simpa [μ] using (EReal.coe_toReal (x := f x) hfx_top hfx_ne_bot).symm
       have hSlice : a + x ⬝ᵥ b + t * μ ≤ 0 := by
-        exact hUpper (x := x) (μ := μ) (by simpa [hμ_eq])
+        exact hUpper (x := x) (μ := μ) (by simp [hμ_eq])
       have hNumerator : μ * t ≤ -(a + x ⬝ᵥ b) := by
         have hSlice' : a + x ⬝ᵥ b + μ * t ≤ 0 := by
           simpa [mul_comm, add_assoc, add_left_comm, add_comm] using hSlice
@@ -1113,7 +1112,7 @@ public theorem le_conjugate_of_shift_le_affine {n : ℕ}
   have hx0Dom : x0 ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) g := by
     refine ⟨r0, ?_⟩
     rw [mem_epigraph_univ_iff]
-    simpa [hx0Val]
+    simp [hx0Val]
   have hgx0_ne_bot : g x0 ≠ (⊥ : EReal) := hg.2.2 x0 (by simp)
   have hgx0_ne_top : g x0 ≠ (⊤ : EReal) :=
     mem_effectiveDomain_imp_ne_top (S := (Set.univ : Set (Fin n → ℝ))) (f := g) hx0Dom
@@ -1208,7 +1207,7 @@ public theorem exists_conjugateGap_of_le_sub {n : ℕ}
     · exfalso
       have : (α : EReal) ≤ (⊥ : EReal) := by
         simpa [hgx_top, EReal.sub_top] using hPointwise x
-      simpa using this
+      simp at this
     · have hxDom : x ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) g := by
         rw [effectiveDomain_eq]
         exact ⟨by simp, (lt_top_iff_ne_top).2 hgx_top⟩

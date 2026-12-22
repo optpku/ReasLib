@@ -89,9 +89,9 @@ private lemma vecMul_eq_mulVec_of_isHermitian {n : Type u} [Fintype n]
   rw [hH.eq] at hstar
   simpa using hstar.symm
 
-/-- The quadratic form of a DFP update is the base form minus and plus its two
-rank-one scalar contributions. -/
-private lemma inverseDFPUpdate_quadraticForm {n : Type u} [Fintype n]
+/-- For a Hermitian real base matrix, the quadratic form of the inverse-form DFP
+update is the usual difference and sum of two scalar squares. -/
+theorem _root_.Matrix.inverseDFPUpdate_dotProduct_mulVec_of_isHermitian {n : Type u} [Fintype n]
     {H : Matrix n n ℝ} (hH : H.IsHermitian) (s y x : n → ℝ) :
     x ⬝ᵥ (Matrix.inverseDFPUpdate H s y *ᵥ x) =
       x ⬝ᵥ (H *ᵥ x) - (y ⬝ᵥ (H *ᵥ y))⁻¹ * (x ⬝ᵥ (H *ᵥ y)) ^ 2 +
@@ -154,7 +154,7 @@ theorem inverseDFPUpdate {n : Type u} [Fintype n] {H : Matrix n n ℝ}
     exact (hH.isHermitian.sub hmetricScaled).add hsecantScaled
   · intro x hx
     -- Rewrite the quadratic form as a positive base residual plus a secant square.
-    have hform := inverseDFPUpdate_quadraticForm hH.isHermitian s y x
+    have hform := Matrix.inverseDFPUpdate_dotProduct_mulVec_of_isHermitian hH.isHermitian s y x
     rw [quadraticForm_sub_projection hH.isHermitian y x hq] at hform
     have hpositive : 0 < x ⬝ᵥ (Matrix.inverseDFPUpdate H s y *ᵥ x) := by
       by_cases hresidual :

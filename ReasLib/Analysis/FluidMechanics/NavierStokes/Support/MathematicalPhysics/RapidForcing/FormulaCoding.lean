@@ -13,7 +13,7 @@ namespace OAI
 section
 open Encodable Denumerable Nat.Partrec
 namespace RapidForcing.EffectiveArithmetic
-local instance : DecidableEq Code := Encodable.decidableEqOfEncodable Code
+attribute [local instance] OAI.RapidForcing.EffectiveProfile.Expr.instDecidableEqCode
 
 def codeUnary (c : Code) : Code := match c with | .rfind' a => a | _ => .zero
 @[simp] lemma codeUnary_rfind (a : Code) : codeUnary (.rfind' a) = a := rfl
@@ -30,7 +30,7 @@ end RapidForcing.EffectiveArithmetic
 
 namespace RapidForcing.EffectiveProfile.Formula
 open EffectiveArithmetic
-local instance : DecidableEq Code := Encodable.decidableEqOfEncodable Code
+attribute [local instance] OAI.RapidForcing.EffectiveProfile.Expr.instDecidableEqCode
 variable {d : ℕ}
 
 def toCode : Formula d → Code

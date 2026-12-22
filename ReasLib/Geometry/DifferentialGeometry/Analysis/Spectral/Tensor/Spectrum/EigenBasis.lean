@@ -99,8 +99,8 @@ lemma frequency_even_pow (μ : TensorNonzeroResolventEigenvalue (I := I) g r s) 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma one_add_laplacianEigenvalue_eq_inv_val
     (μ : TensorNonzeroResolventEigenvalue (I := I) g r s) :
-    1 + tensorLaplacianEigenvalueOf μ.val = μ.val⁻¹ := by
-  unfold tensorLaplacianEigenvalueOf
+    1 + DifferentialGeometry.Analysis.Laplacian.laplacianEigenvalueOf μ.val = μ.val⁻¹ := by
+  unfold DifferentialGeometry.Analysis.Laplacian.laplacianEigenvalueOf
   have := μ.val_ne_zero
   field_simp
   ring
@@ -114,11 +114,17 @@ end TensorNonzeroResolventEigenvalue
 
 /-- Index of an orthonormal eigenvector, recording the multiplicity within
 the eigenspace as well as the nonzero eigenvalue of the resolvent. -/
-abbrev TensorResolventEigenIndex
+abbrev TensorEigenIdx
     (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
   Σ μ : TensorNonzeroResolventEigenvalue g r s,
     Fin (Module.finrank ℝ
       (tensorResolventEigenspace g r s μ.val))
+
+/-- The Laplace eigenvalue of a tensor eigenmode, obtained from its resolvent eigenvalue. -/
+noncomputable abbrev TensorEigenIdx.lambda
+    {g : SmoothRiemannianMetric I M} {r s : ℕ}
+    (i : TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
+  DifferentialGeometry.Analysis.Laplacian.laplacianEigenvalueOf i.fst.val
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem TensorNonzeroResolventEigenvalue.countable_ofCompact
@@ -131,7 +137,7 @@ theorem TensorNonzeroResolventEigenvalue.countable_ofCompact
 noncomputable def tensorResolventEigenbasisVec
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2 g r s))
-    (i : TensorResolventEigenIndex g r s) :
+    (i : TensorEigenIdx g r s) :
     TensorL2 r s g :=
   h_compact.eigenbasisVector (tensorResolventL2_injective g r s) i
 
@@ -139,7 +145,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventEigenbasisVec_mem
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2 g r s))
-    (i : TensorResolventEigenIndex g r s) :
+    (i : TensorEigenIdx g r s) :
     tensorResolventEigenbasisVec h_compact i ∈
       tensorResolventEigenspace g r s i.1.val := by
   exact h_compact.eigenbasisVector_mem (tensorResolventL2_injective g r s) i
@@ -158,7 +164,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventL2_apply_eigenbasisVec
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (hc : IsCompactOperator (tensorResolventL2 g r s))
-    (i : TensorResolventEigenIndex (I := I) g r s) :
+    (i : TensorEigenIdx (I := I) g r s) :
     tensorResolventL2 g r s (tensorResolventEigenbasisVec hc i) =
       i.1.val • tensorResolventEigenbasisVec hc i :=
   (mem_tensorResolventEigenspace_iff g r s i.1.val _).mp (tensorResolventEigenbasisVec_mem hc i)
@@ -167,7 +173,7 @@ noncomputable def tensorResolventHilbertEigenbasisSigma
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2 g r s)) :
     HilbertBasis
-      (TensorResolventEigenIndex g r s)
+      (TensorEigenIdx g r s)
       ℝ (TensorL2 r s g) :=
   h_compact.hilbertEigenbasis
     (tensorResolventL2_isPositive g r s).isSymmetric (tensorResolventL2_injective g r s)
@@ -176,7 +182,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorResolventHilbertEigenbasisSigma_apply
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2 g r s))
-    (i : TensorResolventEigenIndex g r s) :
+    (i : TensorEigenIdx g r s) :
     tensorResolventHilbertEigenbasisSigma h_compact i =
       tensorResolventEigenbasisVec h_compact i := by
   exact h_compact.hilbertEigenbasis_apply
@@ -186,7 +192,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorResolventHilbertEigenbasisSigma_ofCompact_isEigenvector
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (h_compact : IsCompactOperator (tensorResolventL2 g r s))
-    (i : TensorResolventEigenIndex g r s) :
+    (i : TensorEigenIdx g r s) :
     tensorResolventL2 g r s
         (tensorResolventHilbertEigenbasisSigma h_compact i) =
       i.1.val •

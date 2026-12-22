@@ -665,14 +665,6 @@ end ReasLib
 
 end
 
-/-- In `Fin n → ℝ` with `0 < n`, one can choose an explicit nonzero vector. -/
-private lemma exists_nonzero_coordinate_normal {n : Nat} (hn : 0 < n) :
-    ∃ b : Fin n → Real, b ≠ 0 := by
-  classical
-  let j : Fin n := ⟨0, hn⟩
-  refine ⟨Pi.single j (1 : Real), ?_⟩
-  exact Function.ne_iff.2 ⟨j, by simp [j]⟩
-
 /-- If `C` is not `n`-dimensional (so that `affineSpan ℝ C ≠ ⊤`), then there exists
 a hyperplane containing (and hence extending) `affineSpan ℝ C`, and therefore containing all of
 `C`. -/
@@ -722,5 +714,6 @@ public theorem exists_hyperplane_superset_affineSpan_of_affineSpan_ne_top (n : N
       simpa using hAset
   · have hCempty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hCne
     subst hCempty
-    rcases exists_nonzero_coordinate_normal (n := n) hn with ⟨b, hb0⟩
+    have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+    rcases exists_ne (0 : Fin n → ℝ) with ⟨b, hb0⟩
     refine ⟨b, (0 : Real), hb0, ?_, ?_⟩ <;> simp

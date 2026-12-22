@@ -35,8 +35,8 @@ variable {x₀ : U} {k₀ k : ℕ} {δ : ℝ}
 variable (d₀ : normalizedDatum g x₀ (precision b.1) k₀)
 variable (hOriginal : f b.1 = neckAmbientMap U d₀)
 variable (hrec : δ⁻¹ + 1 ≤ (precision b.1)⁻¹)
-variable (d : normalizedDatum g (d₀.offsetPoint (cuttingSign_sq b.2)) δ k)
-variable (hmap : d.map = d₀.recenteringMap (cuttingSign_sq b.2) hrec) (hside : d.retainedSide = true)
+variable (d : normalizedDatum g (d₀.offsetPoint (Bool.realSign_sq b.2)) δ k)
+variable (hmap : d.map = d₀.recenteringMap (Bool.realSign_sq b.2) hrec) (hside : d.retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ} (w : CanonicalStaticInsertionWitness d A hA D m ε)
 variable (hstatic : r ≤ δ⁻¹)
 local notation "PreparedOverlapPatch" => finiteCapRestrictedNeighborhood transitionEnd_pos hδ f hf hdisj b r

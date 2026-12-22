@@ -47,6 +47,7 @@ namespace ProbabilityTheory
 variable {E : Type u} [MeasurableSpace E] [MetricSpace E] [BorelSpace E]
 variable [CompleteSpace E] [SecondCountableTopology E]
 
+omit [CompleteSpace E] in
 /-- For fixed finite marginals, the finite-coupling constraint set is
 closed in the weak topology on probability measures. -/
 private theorem isClosed_setOf_isCoupling
@@ -71,6 +72,7 @@ private theorem isClosed_setOf_isCoupling
   exact (isClosed_singleton.preimage hfstCont).inter
     (isClosed_singleton.preimage hsndCont)
 
+omit [CompleteSpace E] in
 /-- On a finite subtype, the real-valued transport cost depends
 continuously on the coupling. -/
 private theorem continuous_couplingCost
@@ -79,7 +81,7 @@ private theorem continuous_couplingCost
       ∫ z : t × t, dist z.1 z.2 ∂(π : Measure (t × t)) := by
   classical
   -- Local instance justification (proof-local temporary data): compactness of the finite metric subtype uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let costMap : C(t × t, ℝ) := ⟨fun z ↦ dist z.1 z.2, continuous_fst.dist continuous_snd⟩
   -- Proof comment: finite subtypes are compact, so integrating a continuous cost function against
   -- a probability measure varies continuously with the measure.
@@ -96,7 +98,7 @@ public theorem existsOptimalFiniteCoupling
           ∫ z : t × t, dist z.1 z.2 ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
   classical
   -- Local instance justification (proof-local temporary data): compactness of the finite metric subtype uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let S : Set (ProbabilityMeasure (t × t)) := {π | IsCoupling π P Q}
   have hScompact : IsCompact S := by
     exact (isClosed_setOf_isCoupling (P := P) (Q := Q)).isCompact
@@ -111,6 +113,7 @@ public theorem existsOptimalFiniteCoupling
   intro π
   exact hminLe π.1 π.2
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- A feasible finite pair of transport potentials collapses to one
 Lipschitz potential that dominates the first potential and negates the second. -/
 private theorem existsLipschitzPotential_of_transportInequalities
@@ -181,7 +184,7 @@ private theorem anchorShift_integralDifference_eq
         ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let g₀ : t → ℝ := fun x ↦ g x - g a₀
   have hg₀_zero : g₀ a₀ = 0 := by
     simp [g₀]
@@ -215,6 +218,7 @@ private theorem anchorShift_integralDifference_eq
   refine ⟨g₀, hg₀_zero, hg₀Lip, ?_⟩
   linarith [hPg₀, hQg₀]
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a finite subtype, the Wasserstein distance is finite because the
 product coupling has finite transport cost. -/
 private theorem finiteSubtype_wassersteinDistance_lt_top
@@ -222,7 +226,7 @@ private theorem finiteSubtype_wassersteinDistance_lt_top
     wassersteinDistance P Q < ∞ := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let C : ℝ := ∑ z : t × t, dist z.1 z.2
   have hC_nonneg : 0 ≤ C := by
     -- Proof comment: the finite transport-cost bound is a sum of nonnegative distances.
@@ -254,6 +258,7 @@ private theorem finiteSubtype_wassersteinDistance_lt_top
   rw [wassersteinDistance]
   exact sInf_le ⟨⟨P.prod Q, isCoupling_prod P Q⟩, rfl⟩
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The anchored finite dual set always contains `0`, witnessed by the
 zero function. -/
 private theorem zeroAnchoredPotential_mem_finiteDualSet
@@ -266,6 +271,7 @@ private theorem zeroAnchoredPotential_mem_finiteDualSet
   refine ⟨fun _ ↦ 0, by simp, LipschitzWith.const' (K := 1) 0, ?_⟩
   simp
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- An exact anchored finite dual maximizer immediately yields every
 strict lower witness below the Wasserstein value. -/
 private theorem existsAnchoredPotential_gt_of_lt_of_exactWitness
@@ -289,6 +295,7 @@ private theorem existsAnchoredPotential_gt_of_lt_of_exactWitness
   rw [← hgEq]
   exact hr
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a real-valued metric target, `1`-Lipschitz continuity is
 equivalent to the pointwise bound `‖g x - g y‖ ≤ dist x y`. -/
 private theorem lipschitzWith_one_iff_norm_sub_le_dist
@@ -305,6 +312,7 @@ private theorem lipschitzWith_one_iff_norm_sub_le_dist
     refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
     simpa [Real.dist_eq] using hg x y
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The anchored finite dual feasible set is compact in the product
 topology on `t → ℝ`. -/
 private theorem anchoredFeasibleSet_isCompact
@@ -325,7 +333,7 @@ private theorem anchoredFeasibleSet_isCompact
           {g : t → ℝ | LipschitzWith 1 g} =
             ⋂ x : t, ⋂ y : t, {g : t → ℝ | ‖g x - g y‖ ≤ dist x y} := by
         ext g
-        simpa [lipschitzWith_one_iff_norm_sub_le_dist (g := g)]
+        simp [lipschitzWith_one_iff_norm_sub_le_dist (g := g)]
       rw [hlip_eq]
       refine isClosed_iInter fun x ↦ isClosed_iInter fun y ↦ ?_
       -- Proof comment: each pairwise Lipschitz constraint is a closed inequality because the
@@ -359,7 +367,7 @@ private theorem continuous_anchoredDualObjective
       ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   have hP :
       (fun g : t → ℝ ↦ ∫ x, g x ∂(P : Measure t)) =
         fun g : t → ℝ ↦ ∑ x, (P : Measure t).real {x} * g x := by
@@ -408,7 +416,7 @@ private theorem existsMaximizingAnchoredPotential
     simpa [feasible] using anchoredFeasibleSet_isCompact (a₀ := a₀)
   have hnonempty : feasible.Nonempty := by
     refine ⟨fun _ ↦ 0, ?_⟩
-    exact ⟨by simp [feasible], LipschitzWith.const' (K := 1) 0⟩
+    exact ⟨by simp, LipschitzWith.const' (K := 1) 0⟩
   have hcont :
       ContinuousOn
         (fun g : t → ℝ ↦
@@ -422,6 +430,7 @@ private theorem existsMaximizingAnchoredPotential
   -- witness by maximality on the feasible set.
   exact hgmax ⟨hh₀, hhLip⟩
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Every coupling on a finite subtype has finite transport cost. -/
 private theorem finiteCoupling_cost_lt_top
     {t : Set E} (htfin : t.Finite) {P Q : ProbabilityMeasure t}
@@ -430,7 +439,7 @@ private theorem finiteCoupling_cost_lt_top
         ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) < ∞ := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let C : ℝ := ∑ z : t × t, dist z.1 z.2
   have hbound :
       ∀ z : t × t, ENNReal.ofReal (dist z.1 z.2) ≤ ENNReal.ofReal C := by
@@ -461,7 +470,7 @@ private theorem anchoredPotential_objective_le_wassersteinDistance
     ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) ≤
       (wassersteinDistance P Q).toReal := by
   -- Local instance justification (proof-local temporary data): finite-type integrability requires a Finite instance built from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hW_ne_top : wassersteinDistance P Q ≠ ∞ := by
     exact (ne_of_lt (finiteSubtype_wassersteinDistance_lt_top htfin P Q))
   have hdual_le :
@@ -496,7 +505,7 @@ private theorem supportTightPair_objective_eq_couplingCost
       ∫ z : t × t, dist z.1 z.2 ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   rcases π.2 with ⟨hfst, hsnd⟩
   have hIntU : Integrable u (P : Measure t) := MeasureTheory.Integrable.of_finite
   have hIntV : Integrable v (Q : Measure t) := MeasureTheory.Integrable.of_finite
@@ -520,11 +529,11 @@ private theorem supportTightPair_objective_eq_couplingCost
       Integrable (fun z : t × t ↦ u z.1) ((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
     -- Proof comment: transport the integrability of `u` along the first projection of the
     -- coupling.
-    simpa [Measure.fst] using hIntUFstMap.comp_measurable measurable_fst
+    simp
   have hIntVSnd :
       Integrable (fun z : t × t ↦ v z.2) ((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
     -- Proof comment: the second coordinate is handled by the same marginal rewrite.
-    simpa [Measure.snd] using hIntVSndMap.comp_measurable measurable_snd
+    simp
   have hfstIntegral :
       ∫ z : t × t, u z.1 ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) =
         ∫ x, u x ∂(P : Measure t) := by
@@ -607,7 +616,7 @@ private theorem transportPotentialPair_objective_eq_integral_pairSum
         ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   rcases π.2 with ⟨hfst, hsnd⟩
   have hIntU : Integrable u (P : Measure t) := MeasureTheory.Integrable.of_finite
   have hIntV : Integrable v (Q : Measure t) := MeasureTheory.Integrable.of_finite
@@ -630,11 +639,11 @@ private theorem transportPotentialPair_objective_eq_integral_pairSum
   have hIntUFst :
       Integrable (fun z : t × t ↦ u z.1) ((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
     -- Proof comment: pull the first potential back along the first projection of the coupling.
-    simpa [Measure.fst] using hIntUFstMap.comp_measurable measurable_fst
+    simp
   have hIntVSnd :
       Integrable (fun z : t × t ↦ v z.2) ((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
     -- Proof comment: the same projection rewrite handles the second potential.
-    simpa [Measure.snd] using hIntVSndMap.comp_measurable measurable_snd
+    simp
   have hfstIntegral :
       ∫ z : t × t, u z.1 ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) =
         ∫ x, u x ∂(P : Measure t) := by
@@ -681,7 +690,7 @@ private theorem optimalFiniteCoupling_cost_eq_toReal
         (wassersteinDistance P Q).toReal := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   obtain ⟨πopt, hopt⟩ := existsOptimalFiniteCoupling (htfin := htfin) P Q
   let costE : Coupling P Q → ℝ≥0∞ := fun π ↦
     ∫⁻ z : t × t, ENNReal.ofReal (dist z.1 z.2)
@@ -772,7 +781,7 @@ private theorem existsMaximizingTransportPotentialPair
             ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let a₀ : t := Classical.choice P.nonempty
   obtain ⟨g, hg₀, hgLip, hgmax⟩ :=
     existsMaximizingAnchoredPotential (htfin := htfin) (a₀ := a₀) P Q
@@ -856,7 +865,7 @@ private theorem maximizingTransportPotentialPair_inducesAnchoredPotential
             ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hfeasOne : ∀ x y, u x + v y ≤ (1 : ℝ) * dist x y := by
     intro x y
     simpa using hfeas x y
@@ -948,7 +957,7 @@ private theorem existsExactAnchoredPotential_of_transportPotentialPair
           ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hPIntU : Integrable u (P : Measure t) := MeasureTheory.Integrable.of_finite
   have hQIntV : Integrable v (Q : Measure t) := MeasureTheory.Integrable.of_finite
   have hfeasOne : ∀ x y, u x + v y ≤ (1 : ℝ) * dist x y := by
@@ -1013,7 +1022,7 @@ private theorem transportPotentialPair_objective_le_couplingCost
         ∂((π.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hpairIntegral :
       ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) =
         ∫ z : t × t, (u z.1 + v z.2)
@@ -1054,7 +1063,7 @@ private theorem exactTransportPotentialPair_tight_on_positiveMass
     ∀ x y, ((π.1 : Measure (t × t)) {(x, y)}) ≠ 0 → u x + v y = dist x y := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let gap : t × t → ℝ := fun z ↦ dist z.1 z.2 - (u z.1 + v z.2)
   have hgap_nonneg : ∀ z : t × t, 0 ≤ gap z := by
     intro z
@@ -1172,7 +1181,7 @@ private theorem eq_on_positiveAtoms_of_integral_eq
     ∀ x, ((μ : Measure t) {x}) ≠ 0 → f x = g x := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let gap : t → ℝ := fun x ↦ g x - f x
   have hgap_nonneg : ∀ x, 0 ≤ gap x := by
     intro x
@@ -1239,7 +1248,7 @@ private theorem coupling_positiveAtom_gives_positiveMarginals
     ((P : Measure t) {x}) ≠ 0 ∧ ((Q : Measure t) {y}) ≠ 0 := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   rcases π.2 with ⟨hfst, hsnd⟩
   have hrow :
       ∑ b : t, ((π.1 : Measure (t × t)) {(x, b)}) = ((P : Measure t) {x}) := by
@@ -1304,7 +1313,7 @@ private theorem transportEnvelope_eq_on_positiveMarginals
           ∫ x, g x ∂(P : Measure t) - ∫ y, g y ∂(Q : Measure t)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hfeasOne : ∀ x y, u x + v y ≤ (1 : ℝ) * dist x y := by
     intro x y
     simpa using hfeas x y
@@ -1376,6 +1385,7 @@ private def shiftedTransportPotentialRight
     {t : Set E} (B : Set t) (v : t → ℝ) (ε : ℝ) : t → ℝ :=
   fun y ↦ @ite ℝ (y ∈ B) (Classical.decPred B y) (v y - ε) (v y)
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Raising `u` on `A` and lowering `v` on `B` preserves feasibility as
 soon as the shifted inequality is checked on the only new cross-term `A × Bᶜ`. -/
 private theorem shiftedTransportPotentialPair_feasible
@@ -1419,7 +1429,7 @@ private theorem shiftedTransportPotentialPair_objective_eq
         ε * (((P : Measure t).real A) - ((Q : Measure t).real B)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hAmeas : MeasurableSet A := (Set.toFinite A).measurableSet
   have hBmeas : MeasurableSet B := (Set.toFinite B).measurableSet
   have hshiftU :
@@ -1434,7 +1444,7 @@ private theorem shiftedTransportPotentialPair_objective_eq
         fun y : t ↦ v y + B.indicator (fun _ : t ↦ -ε) y := by
     funext y
     by_cases hy : y ∈ B
-    · simp [shiftedTransportPotentialRight, hy, Set.indicator_of_mem, sub_eq_add_neg, add_assoc]
+    · simp [shiftedTransportPotentialRight, hy, Set.indicator_of_mem, sub_eq_add_neg]
     · simp [shiftedTransportPotentialRight, hy, Set.indicator_of_notMem]
   have hIntU :
       Integrable u (P : Measure t) := MeasureTheory.Integrable.of_finite
@@ -1481,19 +1491,19 @@ private theorem cutGap_contradictsTransportPotentialMaximality
     False := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   have hA_nonempty : A.Nonempty := by
     by_contra hA
     have hAeq : A = ∅ := Set.not_nonempty_iff_eq_empty.mp hA
     have hQ_nonneg : 0 ≤ ((Q : Measure t).real B) := measureReal_nonneg
     have : ¬ ((Q : Measure t).real B < 0) := not_lt.mpr hQ_nonneg
-    exact this (by simpa [hAeq] using hmassGap)
+    exact this (by simp [hAeq] at hmassGap)
   have hB_ne_univ : B ≠ Set.univ := by
     intro hB
     have hPA_le_one : ((P : Measure t).real A) ≤ 1 := by
-      simpa using (measureReal_le_one (μ := (P : Measure t)) (s := A))
+      simp
     have hQB_eq_one : ((Q : Measure t).real B) = 1 := by
-      simpa [hB] using (show ((Q : Measure t).real Set.univ) = 1 by simp)
+      simp [hB]
     have hPA_gt_one : 1 < ((P : Measure t).real A) := by
       simpa [hQB_eq_one] using hmassGap
     exact (not_lt_of_ge hPA_le_one) hPA_gt_one
@@ -1633,6 +1643,7 @@ private theorem maximizingPair_objective_eq_sSupAnchoredDual
   rw [hobjEq]
   exact le_antisymm hg_le hsSup_le
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Once the reduced-cost/support graph is fixed, a reachable left
 vertex cannot have a tight edge into an unreachable right vertex. -/
 private theorem tightSupportReachabilityCrossSlack
@@ -1686,6 +1697,7 @@ private theorem tightSupportReachabilityRectangleZero
     exact hzA ((hA z.1).2 hxReach)
   simp [Measure.real_def, hzZero]
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- A right-reaching witness in the bipartite reduced-cost graph ends
 with a tight edge from some reachable left predecessor. -/
 private theorem reachableRight_hasLastTightEdge
@@ -1705,6 +1717,7 @@ private theorem reachableRight_hasLastTightEdge
     | inr y =>
         exact False.elim (hstep_right_right y y₀ hcy)
 
+omit [MetricSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- A nontrivial left-reaching witness in the bipartite reduced-cost
 graph ends with a positive-mass support edge from some reachable right predecessor. -/
 private theorem reachableLeft_hasLastSupportEdge
@@ -1854,6 +1867,7 @@ private def ReachableRightData.supportPairs
   | .direct _ => []
   | .extend (x₁ := x₁) (y₁ := y₁) _ _ tail => (x₁, y₁) :: tail.supportPairs
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Every ordered alternating witness has exactly one more tight edge
 than support edge, matching the open path from the anchor to the terminal right vertex. -/
 private theorem ReachableRightData.tightPairs_length_eq_supportPairs_length_succ
@@ -1866,6 +1880,7 @@ private theorem ReachableRightData.tightPairs_length_eq_supportPairs_length_succ
   | extend _ _ tail ih =>
       simp [ReachableRightData.tightPairs, ReachableRightData.supportPairs, ih]
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Every recorded backward support edge in ordered alternating data
 comes from a positive-mass singleton of `πμ`. -/
 private theorem ReachableRightData.supportPairs_mass_ne_zero
@@ -1876,7 +1891,7 @@ private theorem ReachableRightData.supportPairs_mass_ne_zero
   induction data with
   | direct =>
       -- Proof comment: the base alternating witness has no backward support edges.
-      simpa [ReachableRightData.supportPairs] using hp
+      simp [ReachableRightData.supportPairs] at hp
   | extend htight hsupport tail ih =>
       -- Proof comment: the head support edge is positive by construction, and every tail support
       -- edge keeps the same positivity certificate by induction.
@@ -1893,6 +1908,7 @@ private def leftEndpointCount {α : Type*} [DecidableEq α] (x : α) (pairs : Li
 private def rightEndpointCount {α : Type*} [DecidableEq α] (y : α) (pairs : List (α × α)) : Nat :=
   (pairs.map Prod.snd).count y
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The tight/add list and the removable list carry the same left-endpoint
 multiplicities once the slack atom is appended at the end. -/
 private theorem ReachableRightData.leftEndpointCount_balance
@@ -1921,19 +1937,19 @@ private theorem ReachableRightData.leftEndpointCount_balance
           · have hxa : ¬ x = a := by
               intro hxa
               exact hax hxa.symm
-            simpa [ReachableRightData.tightPairs, leftEndpointCount, List.count_cons, hxa,
-              Nat.add_comm]
+            simp [ReachableRightData.tightPairs, leftEndpointCount, hxa]
         _ = List.count a [x] + leftEndpointCount a (tail.supportPairs ++ [(x₁, y₀)]) := by
           rw [ih a]
         _ = List.count a [x₁] + (List.count a [x] + leftEndpointCount a tail.supportPairs) := by
-          simp [leftEndpointCount, List.map_append, Nat.add_assoc, Nat.add_left_comm,
+          simp [leftEndpointCount, List.map_append, Nat.add_left_comm,
             Nat.add_comm]
         _ = leftEndpointCount a (((ReachableRightData.extend htight hsupport tail).supportPairs) ++
             [(x, y₀)]) := by
           simp [ReachableRightData.supportPairs, leftEndpointCount, List.map_append,
-            List.count_cons, List.count_append, Nat.add_assoc, Nat.add_left_comm,
+            List.count_cons, List.count_append, Nat.add_left_comm,
             Nat.add_comm]
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The tight/add list and the removable list carry the same right-endpoint
 multiplicities once the slack atom is appended at the end. -/
 private theorem ReachableRightData.rightEndpointCount_balance
@@ -1961,19 +1977,17 @@ private theorem ReachableRightData.rightEndpointCount_balance
           · have hy₁b : ¬ y₁ = b := by
               intro hy₁b
               exact hby₁ hy₁b.symm
-            simpa [ReachableRightData.tightPairs, rightEndpointCount, List.count_cons, hy₁b,
-              Nat.add_comm]
+            simp [ReachableRightData.tightPairs, rightEndpointCount, hy₁b]
         _ = List.count b [y₁] + rightEndpointCount b (tail.supportPairs ++ [(x₁, y₀)]) := by
           rw [ih b]
         _ = List.count b [y₁] + (List.count b [y₀] + rightEndpointCount b tail.supportPairs) := by
-          simp [rightEndpointCount, List.map_append, Nat.add_assoc, Nat.add_left_comm,
-            Nat.add_comm]
+          simp [rightEndpointCount, List.map_append, Nat.add_comm]
         _ = rightEndpointCount b (((ReachableRightData.extend htight hsupport tail).supportPairs) ++
             [(x, y₀)]) := by
           simp [ReachableRightData.supportPairs, rightEndpointCount, List.map_append,
-            List.count_cons, List.count_append, Nat.add_assoc, Nat.add_left_comm,
-            Nat.add_comm]
+            List.count_cons, List.count_append, Nat.add_comm]
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Ordered alternating data preserves both left-endpoint and
 right-endpoint multiplicities between added tight edges and removable support edges plus the final
 slack atom. -/
@@ -1992,6 +2006,7 @@ private theorem ReachableRightData.endpointCountBalance
 private def pairTransportCost {α : Type*} [MetricSpace α] (p : α × α) : ℝ :=
   dist p.1 p.2
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The total cost along the tight edges is bounded by the total cost
 along the backward support edges plus the endpoint potential gap. -/
 private theorem ReachableRightData.tightCost_le_supportCost_add_gap
@@ -2031,9 +2046,9 @@ private theorem ReachableRightData.tightCost_le_supportCost_add_gap
           gcongr
         _ = ((ReachableRightData.extend htight hsupport tail).supportPairs.map pairTransportCost).sum +
               (g₀ x - g₀ y₀) := by
-          simp [ReachableRightData.supportPairs, pairTransportCost, add_assoc, add_left_comm,
-            add_comm]
+          simp [ReachableRightData.supportPairs, pairTransportCost, add_assoc, add_comm]
 
+omit [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Once the closing slack atom is appended to the removable support
 list, the removable total transport cost strictly exceeds the added tight cost. -/
 private theorem ReachableRightData.strictCostDrop
@@ -2052,7 +2067,7 @@ private theorem ReachableRightData.strictCostDrop
     _ < (data.supportPairs.map pairTransportCost).sum + dist x y := by
       gcongr
     _ = ((data.supportPairs ++ [(x, y)]).map pairTransportCost).sum := by
-      simp [pairTransportCost, List.map_append, add_assoc, add_left_comm, add_comm]
+      simp [pairTransportCost, List.map_append, add_comm]
 
 /-- Summing pair multiplicities over the second coordinate recovers the
 multiplicity of the left endpoint. -/
@@ -2142,8 +2157,7 @@ private theorem sum_count_mul_eq_listSum
   | cons a pairs ih =>
       -- Proof comment: the head contributes one extra copy of `f a`, and the induction
       -- hypothesis handles the tail multiplicities.
-      simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_assoc, add_left_comm,
-        add_comm]
+      simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_comm]
 
 /-- On a finite subtype, summing the multiplicities of all pairs in the
 `a`-row recovers the left-endpoint multiplicity of `a`. -/
@@ -2227,8 +2241,7 @@ private theorem subtypeSum_count_mul_eq_listSum
   | cons p pairs ih =>
       -- Proof comment: the head contributes one extra copy of `f p`, and the tail follows by
       -- induction.
-      simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_assoc, add_left_comm,
-        add_comm]
+      simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_comm]
 
 /-- A finite family of positive singleton masses admits a uniform
 positive perturbation scale that fits beneath every multiplicity-weighted singleton mass. -/
@@ -2317,7 +2330,7 @@ private theorem reachableRightDataAtomicPerturbationContradictsOptimality
     False := by
   classical
   -- Local instance justification (defeq pin): the atomic scale bound counts pairs using the BEq derived from DecidableEq.
-  letI : BEq (t × t) := instBEqOfDecidableEq
+  let : BEq (t × t) := instBEqOfDecidableEq
   subst πμ
   let removable : List (t × t) := data.supportPairs ++ [(x, y)]
   let added : List (t × t) := data.tightPairs
@@ -2453,8 +2466,7 @@ private theorem reachableRightDataAtomicPerturbationContradictsOptimality
     | nil =>
         simp
     | cons p pairs ih =>
-        simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_assoc, add_left_comm,
-          add_comm]
+        simp [List.count_cons, ih, Finset.sum_add_distrib, add_mul, add_comm]
   have hrowWeight :
       ∀ a : t, ∑ b : t, weight (a, b) = (P : Measure t).real {a} := by
     intro a
@@ -2819,7 +2831,7 @@ private theorem wassersteinDistanceToReal_le_sSupAnchoredDual
           r = ∫ x, g x ∂(P : Measure t) - ∫ y, g y ∂(Q : Measure t)} := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let dualSet : Set ℝ :=
     {r : ℝ | ∃ g : t → ℝ,
       g a₀ = 0 ∧
@@ -3134,9 +3146,9 @@ private theorem optimalFiniteCoupling_supportTightPotentials
   exact exactTransportPotentialPair_tight_on_positiveMass
     (htfin := htfin) (π := πopt) hfeas hobjCost
 
-/-- An optimal finite coupling yields an anchored 1-Lipschitz potential attaining the real
-Wasserstein cost. -/
-private theorem existsExactAnchoredPotential_of_optimalFiniteCoupling
+/-- On a finite subtype, the anchored finite dual problem admits an
+exact maximizer realizing `(wassersteinDistance P Q).toReal`. -/
+public theorem existsExactAnchoredPotential_eq_wassersteinDistance
     {t : Set E} (htfin : t.Finite) (a₀ : t) (P Q : ProbabilityMeasure t) :
     ∃ g : t → ℝ,
       g a₀ = 0 ∧
@@ -3179,7 +3191,7 @@ private theorem existsAnchoredPotential_gt_of_lt_wassersteinDistance
           r < ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
   intro r hr
   obtain ⟨g, hg₀, hgLip, hgEq⟩ :=
-    existsExactAnchoredPotential_of_optimalFiniteCoupling
+    existsExactAnchoredPotential_eq_wassersteinDistance
       (htfin := htfin) (a₀ := a₀) (P := P) (Q := Q)
   -- Proof comment: once one anchored witness realizes the exact finite Wasserstein value, the
   -- strict lower-bound version is the standard exact-witness handoff.
@@ -3249,44 +3261,6 @@ private theorem maximizingTransportPotentialPair_objective_eq_wassersteinDistanc
   rw [hobjEq]
   exact hgEq
 
-/-- On a finite metric subtype, a feasible pair of transport potentials attains the real
-Wasserstein cost. -/
-private theorem existsExactTransportPotentialPair_of_costRealizer
-    {t : Set E} (htfin : t.Finite) (P Q : ProbabilityMeasure t) :
-    ∃ u v : t → ℝ,
-      (∀ x y, u x + v y ≤ dist x y) ∧
-        (wassersteinDistance P Q).toReal =
-          ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) := by
-  exact existsExactTransportPotentialPair (htfin := htfin) P Q
-
-/-- Given a finite coupling attaining the real Wasserstein cost, there exists a feasible pair
-of transport potentials attaining that cost. -/
-private theorem existsExactTransportPotentialPair_of_costOptimalCoupling
-    {t : Set E} (htfin : t.Finite) {P Q : ProbabilityMeasure t}
-    (πopt : Coupling P Q)
-    (hπoptCost :
-      ∫ z : t × t, dist z.1 z.2 ∂((πopt.1 : ProbabilityMeasure (t × t)) : Measure (t × t)) =
-        (wassersteinDistance P Q).toReal) :
-    ∃ u v : t → ℝ,
-      (∀ x y, u x + v y ≤ dist x y) ∧
-        (wassersteinDistance P Q).toReal =
-          ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) := by
-  exact existsExactTransportPotentialPair (htfin := htfin) P Q
-
-/-- An optimal finite coupling gives a feasible pair of transport potentials attaining the real
-Wasserstein cost. -/
-private theorem existsExactTransportPotentialPair_of_optimalFiniteCoupling
-    {t : Set E} (htfin : t.Finite) (P Q : ProbabilityMeasure t) :
-    ∃ u v : t → ℝ,
-      (∀ x y, u x + v y ≤ dist x y) ∧
-        (wassersteinDistance P Q).toReal =
-          ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) := by
-  obtain ⟨πopt, hπoptCost⟩ := optimalFiniteCoupling_cost_eq_toReal (htfin := htfin) P Q
-  -- Proof comment: the public optimal-coupling wrapper now factors through support tightness of
-  -- the chosen cost-realizing coupling, instead of reopening the transport-maximizer wrapper.
-  exact existsExactTransportPotentialPair_of_costOptimalCoupling
-    (htfin := htfin) (P := P) (Q := Q) πopt hπoptCost
-
 /-- A strict finite transport-potential pair yields an anchored
 `1`-Lipschitz witness with the same strict gap. -/
 private theorem existsAnchoredPotential_gt_of_transportPotentialPair
@@ -3301,7 +3275,7 @@ private theorem existsAnchoredPotential_gt_of_transportPotentialPair
         r < ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   have hPIntU : Integrable u (P : Measure t) := MeasureTheory.Integrable.of_finite
   have hQIntV : Integrable v (Q : Measure t) := MeasureTheory.Integrable.of_finite
   have hfeasOne : ∀ x y, u x + v y ≤ (1 : ℝ) * dist x y := by
@@ -3373,7 +3347,7 @@ private theorem existsFiniteTransportPotentialPair_gt_of_lt_distance
           r < ∫ x, u x ∂(P : Measure t) + ∫ y, v y ∂(Q : Measure t) := by
   intro r hr
   obtain ⟨u, v, hfeas, huvEq⟩ :=
-    existsExactTransportPotentialPair_of_optimalFiniteCoupling
+    existsExactTransportPotentialPair
       (htfin := htfin) (P := P) (Q := Q)
   refine ⟨u, v, hfeas, ?_⟩
   -- Proof comment: the exact finite pair already realizes the Wasserstein value, so it beats
@@ -3393,7 +3367,7 @@ public theorem finiteSubtype_wassersteinDistance_le_dual
             r = ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t)}) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let dualSet : Set ℝ :=
     {r : ℝ | ∃ g : t → ℝ,
       g a₀ = 0 ∧
@@ -3433,71 +3407,5 @@ public theorem finiteSubtype_wassersteinDistance_le_dual
   -- Proof comment: the finite Wasserstein value is finite, so the real comparison upgrades back
   -- to the desired `ENNReal` inequality.
   exact (ENNReal.le_ofReal_iff_toReal_le hW_ne_top hdual_nonneg).2 hleSup
-
-/-- On a finite subtype, the anchored finite dual problem admits an
-exact maximizer realizing `(wassersteinDistance P Q).toReal`. -/
-public theorem existsExactAnchoredPotential_eq_wassersteinDistance
-    {t : Set E} (htfin : t.Finite) (a₀ : t) (P Q : ProbabilityMeasure t) :
-    ∃ g : t → ℝ,
-      g a₀ = 0 ∧
-        LipschitzWith 1 g ∧
-        (wassersteinDistance P Q).toReal =
-          ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
-  -- Local instance justification (proof-local temporary data): finite-type integrability requires a Finite instance built from htfin.
-  letI : Finite t := htfin.to_subtype
-  -- Route correction: after isolating the strict reverse inequality at the dual-supremum level,
-  -- the exact theorem only has to compare the compactness maximizer against that supremum.
-  obtain ⟨g, hg₀, hgLip, hgmax⟩ :=
-    existsMaximizingAnchoredPotential (htfin := htfin) (a₀ := a₀) P Q
-  let dualSet : Set ℝ :=
-    {r : ℝ | ∃ h : t → ℝ,
-      h a₀ = 0 ∧
-        LipschitzWith 1 h ∧
-        r = ∫ x, h x ∂(P : Measure t) - ∫ x, h x ∂(Q : Measure t)}
-  have hdual_nonempty : dualSet.Nonempty := by
-    exact ⟨0, zeroAnchoredPotential_mem_finiteDualSet a₀ P Q⟩
-  have hdual_nonneg : 0 ≤ sSup dualSet := by
-    exact le_csSup
-      (by
-        refine ⟨(∫⁻ z : t × t, ENNReal.ofReal (dist z.1 z.2)
-          ∂((P.prod Q : ProbabilityMeasure (t × t)) : Measure (t × t))).toReal, ?_⟩
-        intro r hr
-        rcases hr with ⟨h, hh₀, hhLip, rfl⟩
-        exact lipschitzIntegralDifference_le_couplingCost
-          (x₀ := a₀) (P := P) (Q := Q) (π := P.prod Q) (isCoupling_prod P Q) hh₀ hhLip
-          MeasureTheory.Integrable.of_finite MeasureTheory.Integrable.of_finite)
-      (zeroAnchoredPotential_mem_finiteDualSet a₀ P Q)
-  have hW_ne_top : wassersteinDistance P Q ≠ ∞ := by
-    exact (ne_of_lt (finiteSubtype_wassersteinDistance_lt_top htfin P Q))
-  have hupper :
-      ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) ≤
-        (wassersteinDistance P Q).toReal :=
-    anchoredPotential_objective_le_wassersteinDistance
-      (htfin := htfin) (a₀ := a₀) P Q hg₀ hgLip
-  have hsSup_le :
-      sSup dualSet ≤
-        ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
-    refine csSup_le hdual_nonempty ?_
-    intro r hr
-    rcases hr with ⟨h, hh₀, hhLip, rfl⟩
-    -- Proof comment: the compactness maximizer dominates every anchored feasible witness, so it
-    -- also dominates the whole dual supremum.
-    exact hgmax h hh₀ hhLip
-  have hlower :
-      (wassersteinDistance P Q).toReal ≤
-        ∫ x, g x ∂(P : Measure t) - ∫ x, g x ∂(Q : Measure t) := by
-    have hW_le_dual :
-        wassersteinDistance P Q ≤ ENNReal.ofReal (sSup dualSet) := by
-      simpa [dualSet] using
-        finiteSubtype_wassersteinDistance_le_dual
-          (htfin := htfin) (a₀ := a₀) (P := P) (Q := Q)
-    have hW_le_sSup :
-        (wassersteinDistance P Q).toReal ≤ sSup dualSet :=
-      (ENNReal.le_ofReal_iff_toReal_le hW_ne_top hdual_nonneg).1 hW_le_dual
-    -- Proof comment: the standalone dual-sup lower bound and the maximality of `g` now combine
-    -- to give the exact reverse inequality for the compactness-selected witness.
-    exact le_trans hW_le_sSup hsSup_le
-  refine ⟨g, hg₀, hgLip, ?_⟩
-  exact le_antisymm hlower hupper
 
 end ProbabilityTheory

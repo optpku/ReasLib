@@ -40,7 +40,7 @@ theorem ext_of_reductions (q : ℕ) (x y : PrimeTo q)
   -- Local instance justification (proof-local temporary data): the selected
   -- product index supplies its own actual prime-number proof.
   -- Local instance justification (proof-local temporary data): This chosen product index supplies the actual prime proof for its p-adic component.
-  letI : Fact p.1.val.Prime := ⟨p.1.property⟩
+  let : Fact p.1.val.Prime := ⟨p.1.property⟩
   apply PadicInt.ext_of_toZModPow.mp
   intro k
   cases k with
@@ -52,7 +52,7 @@ theorem ext_of_reductions (q : ℕ) (x y : PrimeTo q)
       -- Local instance justification (proof-local temporary data): the
       -- reduction modulus is a positive prime power chosen in this proof.
       -- Local instance justification (proof-local temporary data): The reduction modulus is this positive power of the selected prime.
-      letI : NeZero m := ⟨pow_ne_zero _ p.1.property.ne_zero⟩
+      let : NeZero m := ⟨pow_ne_zero _ p.1.property.ne_zero⟩
       have hc : m.Coprime q :=
         (p.1.property.coprime_iff_not_dvd.mpr p.2).pow_left _
       have hpdiv : p.1.val ∣ m := ⟨p.1.val ^ k, by simp [m, pow_succ, mul_comm]⟩

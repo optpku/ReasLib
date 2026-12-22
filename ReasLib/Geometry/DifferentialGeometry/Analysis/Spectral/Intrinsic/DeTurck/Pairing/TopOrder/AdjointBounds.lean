@@ -62,87 +62,6 @@ private local instance edgePartnerTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_symm_eq (g : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g 0 2)
-    (hsymm : ∀ (x : M) (u w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g S x u w =
-        smoothCcTensorBilinForm (I := I) g S x w u) :
-    ccTensor02Symm (I := I) (M := M) g S = S := by
-  have hswap : domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) S = S := by
-    refine smoothCcTensor_ext_of_unitModel (I := I) (M := M) g (fun x => ?_)
-    rw [domDomCongrSection_unitModel]
-    refine ContinuousMultilinearMap.ext (fun v => ?_)
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    have hv : ∀ u w : TangentSpace I x,
-        unitModel (I := I) (M := M) g 2 S x ![u, w] =
-          unitModel (I := I) (M := M) g 2 S x ![w, u] := by
-      intro u w
-      rw [unitModel_eq_ccTensorBilin (I := I) (M := M) g S x u w,
-        unitModel_eq_ccTensorBilin (I := I) (M := M) g S x w u]
-      exact hsymm x u w
-    have hveta : (fun i => v ((Equiv.swap (0 : Fin 2) 1) i)) = ![v 1, v 0] := by
-      funext i
-      fin_cases i <;> rfl
-    have hveta' : v = ![v 0, v 1] := by
-      funext i
-      fin_cases i <;> rfl
-    rw [hveta]
-    conv_rhs => rw [hveta']
-    exact hv (v 1) (v 0)
-  have htwo : S + S = (2 : Real) • S := (two_smul Real S).symm
-  rw [ccTensor02Symm, hswap, htwo, smul_smul,
-    show (1 / 2 : Real) * 2 = 1 by norm_num, one_smul]
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem edge_insert_add
-    (g : SmoothRiemannianMetric I M) (s : Nat)
-    (A B : ContMDiffSection I (E →L[Real] E) ∞
-      (fun x : M => TangentSpace I x →L[Real] TangentSpace I x)) :
-    slotInsertEndoCc (I := I) (M := M) g s (A + B) =
-      slotInsertEndoCc (I := I) (M := M) g s A +
-        slotInsertEndoCc (I := I) (M := M) g s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((slotInsertEndoCc (I := I) (M := M) g s A +
-      slotInsertEndoCc (I := I) (M := M) g s B).toSection x) =
-      (slotInsertEndoCc (I := I) (M := M) g s A).toSection x +
-        (slotInsertEndoCc (I := I) (M := M) g s B).toSection x from by
-          rw [SmoothCcTensor.toSection_add]
-          rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by
-    rw [ContMDiffSection.coe_add]
-    rfl]
-  rw [slotInsertEndomorphism_add_left, add_apply]
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M]
-  [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma edge_endo_id_zero (g : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M)
-    (v : TangentSpace I x) :
-    ((endoCovariantDerivative (I := I) (M := M) g)
-        (metricComparisonEndomorphismField (I := I) (M := M) g g) x v) (Y x) = 0 := by
-  have hLeib := endoCovariantDerivative_apply (I := I) (M := M) g
-    (metricComparisonEndomorphismField (I := I) (M := M) g g) Y x v
-  have hLambda : (fun y : M =>
-      (metricComparisonEndomorphismField (I := I) (M := M) g g y) (Y y)) =
-      (fun y : M => Y y) := by
-    funext y
-    rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_apply,
-      inverseMetricSharpFib_g0FlatCLM]
-  rw [hLeib, hLambda]
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_apply,
-    inverseMetricSharpFib_g0FlatCLM, sub_self]
-
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank Real E)] in
 set_option backward.isDefEq.respectTransparency false in
@@ -172,7 +91,7 @@ private lemma edge_cov_insert_id (g : SmoothRiemannianMetric I M) (s : Nat) :
     obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I)
       (F := E) (V := fun y : M => TangentSpace I y) (n := (⊤ : ℕ∞)) x w
     rw [← hY]
-    exact edge_endo_id_zero (I := I) (M := M) g Y x
+    exact endoCovariantDerivative_fullRaised_self_eq_zero (I := I) (M := M) g Y x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))]
   rw [show slotInsertEndomorphism (I := I) (M := M) (s + 1) 0 x
         (0 : TangentSpace I x →L[Real] TangentSpace I x) = 0 from by
@@ -194,7 +113,7 @@ private theorem edge_cov_full_eq
         (slotInsertEndoCc (I := I) (M := M) g s
           (metricComparisonDifferenceEndomorphismField (I := I) g gm)) := by
   rw [metricComparisonEndomorphismField_eq_diff_add_self g gm g,
-    edge_insert_add (I := I) (M := M) g s, covGrad_add,
+    Geometry.Connection.slotInsertEndoCc_add (I := I) (M := M) g s, covGrad_add,
     edge_cov_insert_id (I := I) (M := M) g s, add_zero]
 
 omit [SigmaCompactSpace M] in
@@ -301,7 +220,7 @@ theorem fullMetricComparisonCoefficient_norm_bound
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma edge_app_le (g : SmoothRiemannianMetric I M)
+protected lemma Internal.edge_app_le (g : SmoothRiemannianMetric I M)
     (r s : Nat) (Phi : SmoothCcTensor g r s)
     (W : SmoothCcTensor g 0 r) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
@@ -344,7 +263,7 @@ theorem slotInsertionCoefficient_norm_bound
           ((operatorFieldApply (I := I) (M := M) g 2 2 Phi P).toSection x) := by
     simpa only [secondSlotInsertionCoefficient, Phi, P, iteratedCovGrad_zero] using hout
   rw [hout']
-  have happ := edge_app_le (I := I) (M := M) g 2 2 Phi P x
+  have happ := Internal.edge_app_le (I := I) (M := M) g 2 2 Phi P x
   have hphi := fullMetricComparisonCoefficient_norm_bound (I := I) (M := M) g gm T htie hdelta hdelta0 hbound x
   have hp := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g (Equiv.swap (0 : Fin 2) j) S 0 x
@@ -448,7 +367,7 @@ theorem slotInsertionCoefficient_covariantDerivative_bound (g : SmoothRiemannian
       A * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x (S.toSection x) := by
-    refine (edge_app_le (I := I) (M := M) g 2 3
+    refine (Internal.edge_app_le (I := I) (M := M) g 2 3
       (covGrad (I := I) (M := M) g 2 2 Phi) P x).trans ?_
     rw [hp0]
     exact mul_le_mul_of_nonneg_right hphi1
@@ -545,7 +464,7 @@ theorem metricComparisonRaiseCoefficient_iteratedCovGrad_bound (g : SmoothRieman
     secondSlotInsertionCoefficient (I := I) (M := M) g
       (metricComparisonEndomorphismField (I := I) (M := M) g gm) 0 T
   have hsymm : ccTensor02Symm (I := I) (M := M) g T = T :=
-    edge_symm_eq (I := I) (M := M) g T hTsymm
+    Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hTsymm
   have hT0 := riemannianFiberNormSq_tensorSymmetrization_le_finrank_sq_mul_sq g T hTbound x
   rw [hsymm] at hT0
   have hT0' : T0 ≤ d ^ 2 * delta ^ 2 := by
@@ -670,7 +589,7 @@ theorem metricComparisonRaiseCoefficient_bounds (g : SmoothRiemannianMetric I M)
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma edge_extend2_one (g : SmoothRiemannianMetric I M)
+protected lemma Internal.edge_extend2_one (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 5 x
         ((covGrad (I := I) (M := M) g 2 4
@@ -741,7 +660,7 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
   let T1 : Real := riemannianFiberNormSq (I := I) (M := M) g 0 3 x
     ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x)
   have hsymm : ccTensor02Symm (I := I) (M := M) g T = T :=
-    edge_symm_eq (I := I) (M := M) g T hTsymm
+    Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hTsymm
   have hT0raw := riemannianFiberNormSq_tensorSymmetrization_le_finrank_sq_mul_sq g T hTbound x
   rw [hsymm] at hT0raw
   have hT0 : T0 ≤ d ^ 2 * delta ^ 2 := by
@@ -762,21 +681,21 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
   have hPhi1 : riemannianFiberNormSq (I := I) (M := M) g 2 5 x
       ((covGrad (I := I) (M := M) g 2 4 Phi).toSection x) = d ^ 2 * T1 := by
     simpa only [Phi, d, T1, iteratedCovGrad_succ, iteratedCovGrad_zero] using
-      edge_extend2_one (I := I) (M := M) g T x
+      Internal.edge_extend2_one (I := I) (M := M) g T x
   have hprod : covGrad (I := I) (M := M) g 0 4
-      (fourTensorProductCoefficient (I := I) (M := M) g A T) = U + V := by
-    simpa only [fourTensorProductCoefficient, Phi, U, V] using
+      (pairProd4 (I := I) (M := M) g A T) = U + V := by
+    simpa only [pairProd4, Phi, U, V] using
       covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g A T) 1 x
+    (pairProd4 (I := I) (M := M) g A T) 1 x
   have hout' :
       riemannianFiberNormSq (I := I) (M := M) g 0 5 x
           ((covGrad (I := I) (M := M) g 0 4
             (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T sigma)).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 5 x
           ((covGrad (I := I) (M := M) g 0 4
-            (fourTensorProductCoefficient (I := I) (M := M) g A T)).toSection x) := by
+            (pairProd4 (I := I) (M := M) g A T)).toSection x) := by
     simpa only [topOrderPairingAdjointCoefficient, A, iteratedCovGrad_succ,
       iteratedCovGrad_zero] using hout
   rw [hout', hprod]
@@ -784,7 +703,7 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
     (I := I) (M := M) g 0 5 x (U.toSection x) (V.toSection x)
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 5 x (U.toSection x) ≤
       d ^ 2 * Z * delta ^ 2 * T1 := by
-    refine (edge_app_le (I := I) (M := M) g 2 5
+    refine (Internal.edge_app_le (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) A x).trans ?_
     rw [hPhi1]
     calc
@@ -870,15 +789,15 @@ theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
       riemannianFiberNormSq_slotExtendIter_eq (I := I) (M := M) g 0 2 2 T x
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
-    (fourTensorProductCoefficient (I := I) (M := M) g A T) 0 x
+    (pairProd4 (I := I) (M := M) g A T) 0 x
   have hout' :
       riemannianFiberNormSq (I := I) (M := M) g 0 4 x
           ((topOrderPairingAdjointCoefficient (I := I) (M := M) g gm T sigma).toSection x) =
         riemannianFiberNormSq (I := I) (M := M) g 0 4 x
-          ((fourTensorProductCoefficient (I := I) (M := M) g A T).toSection x) := by
+          ((pairProd4 (I := I) (M := M) g A T).toSection x) := by
     simpa only [topOrderPairingAdjointCoefficient, A, iteratedCovGrad_zero] using hout
   rw [hout']
-  refine (edge_app_le (I := I) (M := M) g 2 4 Phi A x).trans ?_
+  refine (Internal.edge_app_le (I := I) (M := M) g 2 4 Phi A x).trans ?_
   rw [hPhi0]
   calc
     d ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 2 x
@@ -922,7 +841,7 @@ theorem topOrderPairingAdjoint_covariantDerivative_bound (g : SmoothRiemannianMe
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_bound_mono (g : SmoothRiemannianMetric I M)
+protected lemma Internal.edge_bound_mono (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) {a b : Real} (hab : a ≤ b)
     (ha : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g T) a) :
@@ -991,7 +910,7 @@ theorem ricciDeTurckTopOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetri
     nlinarith
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
-    exact edge_bound_mono (I := I) (M := M) g P hrad
+    exact Internal.edge_bound_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y
@@ -1258,7 +1177,7 @@ theorem ricciDeTurckTopOrderPairingAdjoint_covariantDerivative_bound (g : Smooth
     nlinarith
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta := by
-    exact edge_bound_mono (I := I) (M := M) g P hrad
+    exact Internal.edge_bound_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y

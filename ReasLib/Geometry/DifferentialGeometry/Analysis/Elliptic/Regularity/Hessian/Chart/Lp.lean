@@ -55,7 +55,7 @@ theorem smoothTensorPairing_eq_hessPairingChart_on_chartSource
     smoothTensorPairingChart (I := I) (M := M) g α φ v
         ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
   classical
   have hx_source_ext : x ∈ (extChartAt I α).source := by
     rwa [extChartAt_source_eq_chartAt_source]
@@ -81,7 +81,7 @@ theorem pou_weighted_tensor_pairing_eq_hessPairingChart_pointwise
           smoothTensorPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
   classical
   have h_per_term : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
       (chartAtlasPOU I M α : M → ℝ) x *
@@ -89,7 +89,7 @@ theorem pou_weighted_tensor_pairing_eq_hessPairingChart_pointwise
           ((toEuclidean (E := E)) (extChartAt I α x)) =
       (chartAtlasPOU I M α : M → ℝ) x *
         hessPairingChart (I := I) g φ
-          (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
     intro α hα
     by_cases h_pou : (chartAtlasPOU I M α : M → ℝ) x = 0
     · rw [h_pou, zero_mul, zero_mul]

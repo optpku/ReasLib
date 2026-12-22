@@ -31,7 +31,7 @@ private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
   IsManifold.of_le (n := ∞) (by decide)
 
 include hle in
-private theorem exists_closed_stage_of_mem_Icc
+protected theorem Internal.exists_closed_stage_of_mem_Icc
     {t : ℝ} (ht : t ∈ Icc (H.time first) (H.time i.succ)) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.castSucc ≤ i.castSucc ∧
       t ∈ Icc (H.time j.castSucc) (H.time j.succ) := by
@@ -111,7 +111,7 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
   let x := H.backwardSurvivorFootprintMap first i hle K z
   have hx : x ∈ K := interior_subset z.property
   let A : BackwardPointTrace H first i.castSucc hle x.val := Classical.choice z.val.val.property
-  obtain ⟨j,hf,hl,htj⟩ := exists_closed_stage_of_mem_Icc (hle := hle) ht
+  obtain ⟨j,hf,hl,htj⟩ := Internal.exists_closed_stage_of_mem_Icc (hle := hle) ht
   by_cases he : j = i
   · subst j
     rw [hlast t htj, rmNorm_footprint_last]
@@ -127,7 +127,6 @@ private theorem rmNorm_footprint_of_closed_stage_bounds
     · exact H.backwardSurvivorMap_eq_point first i.castSucc hle j.castSucc hf hl z.val.val A
     · exact htj
     · exact hct
-
 
 private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
@@ -248,6 +247,5 @@ theorem ObservedHistory.metricScalarAt_backwardSurvivorFootprint
       ObservedHistory.backwardSurvivorSlabMetric, metricScalarAt_localPull,
       (H.event j).terminal.extendedMetric_before ht.2, CheegerGromovCompactness.metricScalarAt_restrictOpen]
     rfl
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

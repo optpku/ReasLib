@@ -500,11 +500,11 @@ private theorem pullbackStage_shortExact
     (S : ShortComplex (ModuleCat.{u} R)) (hS : S.ShortExact)
     (P : ColimitPresentation J S.X₃) (j : J) :
     (pullbackStage S P j).ShortExact := by
-  letI : Mono S.f := hS.mono_f
-  letI : Epi S.g := hS.epi_g
-  haveI : Mono (pullbackStage S P j).f :=
+  let : Mono S.f := hS.mono_f
+  let : Epi S.g := hS.epi_g
+  have : Mono (pullbackStage S P j).f :=
     mono_of_mono_fac (pullbackStage_f_fst S P j)
-  haveI : Epi (pullbackStage S P j).g := by
+  have : Epi (pullbackStage S P j).g := by
     dsimp only [pullbackStage]
     infer_instance
   have hker : IsLimit (KernelFork.ofι
@@ -591,7 +591,7 @@ theorem equational_of_tensorRight (hTensor : tensorRight S) : equational S := by
     · simp
   let Q : Type u := (Fin n → R) ⧸ LinearMap.range d
   let q : (Fin n → R) →ₗ[R] Q := (LinearMap.range d).mkQ
-  letI : Module.FinitePresentation R Q :=
+  let : Module.FinitePresentation R Q :=
     Module.finitePresentation_of_surjective q (Submodule.mkQ_surjective _)
       (by
         rw [show LinearMap.ker q = LinearMap.range d by simp [q, Q]]
@@ -782,14 +782,14 @@ theorem filteredSplitColimit_of_homSurjective (hS : S.ShortExact)
   classical
   obtain ⟨J, hJ, hFiltered, P, hP⟩ :=
     ModuleCat.isFinitePresentation_ind (R := R) S.X₃
-  letI : SmallCategory J := hJ
-  letI : IsFiltered J := hFiltered
-  letI : IsConnected J := IsFiltered.isConnected J
+  let : SmallCategory J := hJ
+  let : IsFiltered J := hFiltered
+  let : IsConnected J := IsFiltered.isConnected J
   let F : J ⥤ ShortComplex (ModuleCat.{u} R) := pullbackDiagram S P
   refine ⟨J, inferInstance, inferInstance, F, ?_, ?_, ?_, ?_⟩
   · simpa only [F] using pullbackDiagramLeftIso S P
   · intro j
-    letI : Module.FinitePresentation R (P.diag.obj j) := hP j
+    let : Module.FinitePresentation R (P.diag.obj j) := hP j
     simpa only [F] using pullbackStage_splitting S hS P hHom j
   · intro j
     simpa only [F] using hP j
@@ -813,15 +813,15 @@ theorem filteredSplitColimit_of_homSurjective (hS : S.ShortExact)
       pullbackCoconeRightIsColimit S P
     let i₁ := h₁.coconePointUniqueUpToIso ht₁
     let i₃ := h₃.coconePointUniqueUpToIso ht₃
-    haveI : IsIso e.τ₁ := by
+    have : IsIso e.τ₁ := by
       change IsIso i₁.hom
       infer_instance
-    haveI : IsIso e.τ₃ := by
+    have : IsIso e.τ₃ := by
       change IsIso i₃.hom
       infer_instance
-    haveI : IsIso e.τ₂ :=
+    have : IsIso e.τ₂ :=
       ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ e hcolim hS
-    haveI : IsIso e := ShortComplex.isIso_of_isIso e
+    have : IsIso e := ShortComplex.isIso_of_isIso e
     exact ⟨e, inferInstance⟩
 
 /-- A short complex presented as a filtered colimit of split short exact complexes is
@@ -830,9 +830,9 @@ universally exact. -/
 theorem universallyExact_of_filteredSplitColimit
     (h : filteredSplitColimit S) : S.UniversallyExact := by
   obtain ⟨J, hJ, hFiltered, F, _, hSplit, _, e, he⟩ := h
-  letI : Category.{u} J := hJ
-  letI : IsFiltered J := hFiltered
-  letI : IsIso e := he
+  let : Category.{u} J := hJ
+  let : IsFiltered J := hFiltered
+  let : IsIso e := he
   exact UniversallyExact.of_iso (asIso e)
     (UniversallyExact.colimit_of_split F hSplit)
 

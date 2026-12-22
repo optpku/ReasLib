@@ -13,8 +13,8 @@ namespace AlternatingNS
 namespace Profiles
 
 noncomputable def selector (b a : ℕ) (v : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
-  letI := eightAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
+  letI := Numerals.eightAtLeastTwo
   Real.smoothTransition (8 * ((b : ℝ) * v - 2 * a) + 2) *
     Real.smoothTransition (8 * (2 * a + 1 - (b : ℝ) * v) + 2)
 

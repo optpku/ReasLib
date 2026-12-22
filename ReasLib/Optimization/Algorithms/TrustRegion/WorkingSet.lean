@@ -56,6 +56,7 @@ structure InequalityConstrainedNullSpaceTrustRegionMethod
   iterate_inequality_feasible :
     ∀ k : ℕ, 1 ≤ k →
       ∀ i : Fin mIneq, 0 ≤ inequalityResidual k i
+  /-- Every constraint in the working set is active at the current iterate. -/
   workingSet_subset_activeSet :
     ∀ k : ℕ, 1 ≤ k →
       ∀ i : Fin mIneq,
@@ -99,44 +100,6 @@ theorem iterateSequence_apply
     (method : InequalityConstrainedNullSpaceTrustRegionMethod n mEq mIneq t) (k : ℕ) :
     method.iterateSequence k = method.iterate k :=
   rfl
-
-/-- At stage `k ≥ 1`, the stored inequality residual is the fixed inequality residual map
-evaluated at the iterate `x_k`. -/
-theorem inequalityResidual_eq_inequalityResidualAt_iterate
-    (method : InequalityConstrainedNullSpaceTrustRegionMethod n mEq mIneq t)
-    (k : ℕ)
-    (hk : 1 ≤ k) :
-    method.inequalityResidual k = method.inequalityResidualAt (method.iterate k) :=
-  method.inequalityResidual_spec k hk
-
-/-- At stage `k ≥ 1`, the stored inequality Jacobian is the fixed inequality Jacobian map
-evaluated at the iterate `x_k`. -/
-theorem inequalityJacobian_eq_inequalityJacobianAt_iterate
-    (method : InequalityConstrainedNullSpaceTrustRegionMethod n mEq mIneq t)
-    (k : ℕ)
-    (hk : 1 ≤ k) :
-    method.inequalityJacobian k = method.inequalityJacobianAt (method.iterate k) :=
-  method.inequalityJacobian_spec k hk
-
-/-- At stage `k ≥ 1`, every stored inequality residual component is feasible. -/
-theorem inequalityResidual_nonneg
-    (method : InequalityConstrainedNullSpaceTrustRegionMethod n mEq mIneq t)
-    (k : ℕ)
-    (hk : 1 ≤ k)
-    (i : Fin mIneq) :
-    0 ≤ method.inequalityResidual k i :=
-  method.iterate_inequality_feasible k hk i
-
-/-- At stage `k ≥ 1`, each index in the recorded working set is active for the stored
-inequality residual. -/
-theorem workingSet_mem_inequalityResidual_eq_zero
-    (method : InequalityConstrainedNullSpaceTrustRegionMethod n mEq mIneq t)
-    (k : ℕ)
-    (hk : 1 ≤ k)
-    (i : Fin mIneq)
-    (hi : i ∈ method.workingSet k) :
-    method.inequalityResidual k i = 0 :=
-  method.workingSet_subset_activeSet k hk i hi
 
 /-- The recorded mixed linearized trust-region feasible set at stage `k`. -/
 def feasibleSetAt

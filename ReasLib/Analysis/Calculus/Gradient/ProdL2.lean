@@ -49,7 +49,8 @@ theorem gradient_fst_eq_slice (h : Differentiable ℝ H) (z : WithLp 2 (E × F))
     intro u
     rw [ContinuousLinearMap.adjoint_inner_left]
     change inner ℝ (gradient H z) (WithLp.toLp 2 (u,0)) = _
-    simp only [WithLp.prod_inner_apply, WithLp.ofLp_toLp, inner_zero_right, add_zero, zero_add] <;> rfl
+    simp only [WithLp.prod_inner_apply, inner_zero_right, add_zero]
+    rfl
   simpa only [he, Function.comp_def] using hg.gradient.symm
 
 /-- The second component of the product gradient is the second slice gradient. -/
@@ -67,7 +68,8 @@ theorem gradient_snd_eq_slice (h : Differentiable ℝ H) (z : WithLp 2 (E × F))
     intro u
     rw [ContinuousLinearMap.adjoint_inner_left]
     change inner ℝ (gradient H z) (WithLp.toLp 2 (0,u)) = _
-    simp only [WithLp.prod_inner_apply, WithLp.ofLp_toLp, inner_zero_right, add_zero, zero_add] <;> rfl
+    simp only [WithLp.prod_inner_apply, inner_zero_right, zero_add]
+    rfl
   simpa only [he, Function.comp_def] using hg.gradient.symm
 
 /-- The first slice-gradient field inherits the full gradient Lipschitz bound. -/

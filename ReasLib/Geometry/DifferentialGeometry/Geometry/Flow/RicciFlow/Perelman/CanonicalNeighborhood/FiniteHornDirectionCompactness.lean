@@ -179,7 +179,8 @@ theorem separatedEndRays_of_scaleSeparated (H : FiniteHorn g) (angles : EndAngle
     lt_of_not_ge hcon
   have hmono := Real.cos_lt_cos_of_nonneg_of_le_pi
     (x := endComparisonAngle a b s s) (y := Real.arccos (1 - (min c 2) ^ 2 / 2))
-    (comparisonAngle_mem_Icc s s (dist (a.point s) (b.point s))).1 hbetapi hlt
+    (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc s s (dist (a.point s) (b.point s))).1
+      hbetapi hlt
   linarith [hcos, hmono]
 
 theorem exists_pos_angle_of_separatedEndRays (H : FiniteHorn g) (angles : EndAngles H)
@@ -256,6 +257,5 @@ theorem finite_horn_direction_compactness_of_geometric_inputs
   exact finite_horn_direction_compactness_of_inputs hnet
     ⟨H₂, hH₂, fun g H hdepth angles => separatedEndRays_of_scaleSeparated H angles
       (hsep' g H hdepth)⟩
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

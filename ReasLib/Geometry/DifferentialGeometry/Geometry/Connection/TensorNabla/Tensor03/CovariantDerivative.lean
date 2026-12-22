@@ -12,7 +12,6 @@ noncomputable section
 open Bundle Manifold Set FiberBundle
 open scoped Manifold Topology ContDiff
 
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
@@ -23,38 +22,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-
-noncomputable local instance covariantDerivativeModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance covariantDerivativeModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance covariantDerivativeModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance covariantDerivativeModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance covariantDerivativeModelTrilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance covariantDerivativeModelTrilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance covariantDerivativeModelQuadrilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance covariantDerivativeModelQuadrilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 noncomputable local instance covariantDerivativeTangentDualNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x →L[ℝ] ℝ) :=

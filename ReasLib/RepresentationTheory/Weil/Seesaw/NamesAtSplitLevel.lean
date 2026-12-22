@@ -171,7 +171,7 @@ functions. -/
 lemma lastRowDatum_conj_u₀ (S : Matrix (n' ⊕ _) (n ⊕ _) (LocProd P)) : lastRowDatum
   ((Λ.diagNInv (n := n'))⁻¹.1 * S * Λ.diagNInv (n := n).1) = lastColDatum lastBasisVector S := by
   simp [diagNInv, diagN, ← map_inv, reduction_eq_iff, @funext_iff (_ ⊕ _), ↓mem_O_locProd,
-    Λ.v_natCast, field, mul_left_comm, -WithZero.exp_neg]
+    Λ.v_natCast, field, mul_left_comm]
   grind [mul_le_one', show exp (-1) ≤ 1 by tauto]
 
 lemma exists_inclGL_eq {f} {g : GL n (LocProd P)} (a : Λ.liftFn f g ≠ 0) (b : liftFn f ↑g⁻¹ ≠ 0) :
@@ -511,7 +511,9 @@ lemma translateSum_eq_sum_name (h' : IsSplitLevel S N) v v' :
     grind [IsSplitLevel, star_star, idem_mul_mem_Ô, v_star_apply]
   have e t s : ∃ b, ∀ y : S → ZMod N, j * (t - residueOverN y) ∈ Ô E ∧ j * (s - star
     (residueOverN y)) ∈ Ô E ↔ (j * (t * p) ∈ Ô E ∧ j * ((N + 1 - p) * s) ∈ Ô E) ∧ b = y := by
-    let z := j * t + star (j * s); peel h'.exists_sub_residueOverN_mem_iff z with b y _
+    let z := j * t + star (j * s)
+    refine (h'.exists_sub_residueOverN_mem_iff z).imp fun _ hb y ↦ ?_
+    specialize hb y
     obtain ⟨c, d⟩ := k (z - residueOverN y), k (p * z); simp [z, p] at c d
     grind [idem_mul_star h.disjoint_star]
   choose b e using fun i ↦ e (T (i, .inr ())) (R (.inr (), i))

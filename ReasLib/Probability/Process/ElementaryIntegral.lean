@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Probability.Process.PredictableSimple
+import all ReasLib.Probability.Process.PredictableSimple
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.Ring
 
@@ -136,46 +137,6 @@ private theorem PredictableStepRepresentation.toPredictableSimpleProcess_eq_of_t
   apply Subtype.ext
   exact hHK
 
-/-- No element of a finite ordered set lies strictly between two consecutive entries of its
-increasing enumeration. -/
-private theorem not_mem_Ioo_between_orderEmbOfFin_consecutive
-    (B : Finset NNReal) {n : ℕ} (hB : B.card = n + 1) (i : Fin n) {x : NNReal} (hx : x ∈ B) :
-    x ∉ Set.Ioo (B.orderEmbOfFin hB i.castSucc) (B.orderEmbOfFin hB i.succ) := by
-  -- pull `x` back to its index in the increasing enumeration and compare indices.
-  intro hxIoo
-  let j : Fin (n + 1) := (B.orderIsoOfFin hB).symm ⟨x, hx⟩
-  have hjx : B.orderEmbOfFin hB j = x := by
-    change ((B.orderIsoOfFin hB) j : NNReal) = x
-    have happly :
-        ((B.orderIsoOfFin hB) ((B.orderIsoOfFin hB).symm ⟨x, hx⟩) : B) = ⟨x, hx⟩ :=
-      (B.orderIsoOfFin hB).apply_symm_apply ⟨x, hx⟩
-    simpa [j] using congrArg Subtype.val happly
-  have hij_left : i.castSucc < j := by
-    exact (B.orderEmbOfFin hB).lt_iff_lt.mp (by simpa [hjx] using hxIoo.1)
-  have hij_right : j < i.succ := by
-    exact (B.orderEmbOfFin hB).lt_iff_lt.mp (by simpa [hjx] using hxIoo.2)
-  have hij_left_nat : (i : ℕ) < (j : ℕ) := by
-    change ((i.castSucc : Fin (n + 1)) : ℕ) < (j : ℕ)
-    exact hij_left
-  have hij_right_nat : (j : ℕ) < (i : ℕ) + 1 := by
-    change (j : ℕ) < ((i.succ : Fin (n + 1)) : ℕ)
-    exact hij_right
-  omega
-
-/-- Every element of a finite ordered set is at most the last entry of its increasing enumeration. -/
-private theorem le_orderEmbOfFin_last_of_mem
-    (B : Finset NNReal) {n : ℕ} (hB : B.card = n + 1) {x : NNReal} (hx : x ∈ B) :
-    x ≤ B.orderEmbOfFin hB (Fin.last n) := by
-  -- compare the index of `x` with the last index of the increasing enumeration.
-  let j : Fin (n + 1) := (B.orderIsoOfFin hB).symm ⟨x, hx⟩
-  have hjx : B.orderEmbOfFin hB j = x := by
-    change ((B.orderIsoOfFin hB) j : NNReal) = x
-    have happly :
-        ((B.orderIsoOfFin hB) ((B.orderIsoOfFin hB).symm ⟨x, hx⟩) : B) = ⟨x, hx⟩ :=
-      (B.orderIsoOfFin hB).apply_symm_apply ⟨x, hx⟩
-    simpa [j] using congrArg Subtype.val happly
-  exact hjx ▸ (B.orderEmbOfFin hB).monotone (Fin.le_last j)
-
 /-- The indices of the original partition endpoints in a strictly increasing refinement grid
 are strictly increasing. -/
 private theorem commonRefinementEndpointIndexStrictMono
@@ -299,7 +260,7 @@ theorem brownianElementaryIntegral_eq_commonRefinementSum
       ∀ {j : ℕ} (hj : j < data.n), endpointNat j ≤ endpointNat (j + 1) := by
     intro j hj
     rw [hEndpointNat_eq (Nat.le_of_lt hj), hEndpointNat_eq (Nat.succ_le_of_lt hj)]
-    exact (hEndpointIndexStrictMono (by simpa using Nat.lt_succ_self j)).le
+    exact (hEndpointIndexStrictMono (by simp)).le
   have hEndpointNat_castSucc :
       ∀ i : Fin data.n, endpointNat i = (endpointIndex i.castSucc : ℕ) := by
     intro i
@@ -349,7 +310,7 @@ theorem brownianElementaryIntegral_eq_commonRefinementSum
       ∀ {j : ℕ} (hj : j < data.n), endpointNat j < endpointNat (j + 1) := by
     intro j hj
     rw [hEndpointNat_eq (Nat.le_of_lt hj), hEndpointNat_eq (Nat.succ_le_of_lt hj)]
-    exact hEndpointIndexStrictMono (by simpa using Nat.lt_succ_self j)
+    exact hEndpointIndexStrictMono (by simp)
   -- `x` is just the integrator path evaluated on the refined partition whenever the
   -- nat index stays inside the refinement range.
   have hX_apply :
@@ -411,7 +372,7 @@ theorem brownianElementaryIntegral_eq_commonRefinementSum
         x (k + 1) = W (min (times (⟨k, hklt⟩ : Fin nRef).succ) t) ω := by
       rw [hX_apply hk1_le, hsucc]
     symm
-    simpa [s, hklt, hxSucc, hxCast]
+    simp [s, hklt, hxSucc, hxCast]
   -- on each coarse block, all refined coefficients agree with the coarse one, so
   -- the block sum telescopes to the single coarse increment.
   have hBlockSum :
@@ -597,8 +558,7 @@ theorem brownianElementaryIntegral_congr {ℱ : Filtration NNReal mΩ}
     refine ⟨(B.orderIsoOfFin hBcard).symm ⟨H.times j, hj⟩, ?_⟩
     change ((B.orderIsoOfFin hBcard) ((B.orderIsoOfFin hBcard).symm ⟨H.times j, hj⟩) :
       NNReal) = H.times j
-    simpa using congrArg Subtype.val
-      ((B.orderIsoOfFin hBcard).apply_symm_apply ⟨H.times j, hj⟩)
+    simp
   have hEndpointMemK :
       ∀ j : Fin (K.n + 1), ∃ k : Fin (nRef + 1), times k = K.times j := by
     intro j
@@ -608,8 +568,7 @@ theorem brownianElementaryIntegral_congr {ℱ : Filtration NNReal mΩ}
     refine ⟨(B.orderIsoOfFin hBcard).symm ⟨K.times j, hj⟩, ?_⟩
     change ((B.orderIsoOfFin hBcard) ((B.orderIsoOfFin hBcard).symm ⟨K.times j, hj⟩) :
       NNReal) = K.times j
-    simpa using congrArg Subtype.val
-      ((B.orderIsoOfFin hBcard).apply_symm_apply ⟨K.times j, hj⟩)
+    simp
   have hLastH_le : H.times (Fin.last H.n) ≤ times (Fin.last nRef) := by
     apply le_orderEmbOfFin_last_of_mem (B := B) (hB := hBcard)
     apply Finset.mem_union_left

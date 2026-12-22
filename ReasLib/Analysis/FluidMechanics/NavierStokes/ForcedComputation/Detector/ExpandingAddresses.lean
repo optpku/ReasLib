@@ -28,8 +28,8 @@ theorem Address.index_positive {N B : ℕ} (a : Address N B) : 0 < a.index := by
 
 theorem Address.index_le {N B : ℕ} (a : Address N B) : a.index ≤ N * B ^ 2 := by
   have hin : a.right.val + B * a.state.val < B * N :=
-    Lattice.prepend_lt a.right.isLt a.state.isLt
-  have hout := Lattice.prepend_lt a.left.isLt hin
+    Nat.radix_pair_lt a.right.isLt a.state.isLt
+  have hout := Nat.radix_pair_lt a.left.isLt hin
   have he : a.index = 1 + (a.left.val + B * (a.right.val + B * a.state.val)) := by
     simp only [index, Lattice.pack, Lattice.stackBase, pow_one]
   rw [he]

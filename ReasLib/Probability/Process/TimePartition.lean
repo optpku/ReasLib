@@ -81,11 +81,6 @@ class IsAdmissiblePartitionSequence (P : ℕ → ℕ → NNReal) : Prop where
 
 variable [hP : IsAdmissiblePartitionSequence P]
 
-/-- In an admissible partition sequence, each fixed row is strictly increasing. -/
-theorem instStrictMono_of_isAdmissiblePartitionSequence (n : ℕ) :
-    StrictMono (P n) :=
-  hP.strictMono n
-
 /-- Every admissible partition row eventually reaches any prescribed time horizon `T`. -/
 theorem exists_partition_index_le_time (n : ℕ) (T : NNReal) :
     ∃ k : ℕ, T ≤ P n k := by
@@ -406,14 +401,6 @@ instance instIsAdmissiblePartitionSequenceDyadicTimePartition :
 
 namespace TimePartition
 
-/-- Every partition point that contributes to the truncated sum up to
-`T` lies strictly before `T`. -/
-alias partitionPoint_lt_time_of_lt_truncationBoundIndex := _root_.TimePartition.point_lt_time_of_lt_boundIndex
-
-/-- Every partition point that contributes to the truncated sum up to
-`T` belongs to `Set.Icc 0 T`. -/
-alias partitionPoint_mem_Icc_of_lt_truncationBoundIndex := _root_.TimePartition.point_mem_Icc_of_lt_boundIndex
-
 /-- Every clipped interval from `P n k` to
 `partitionNextPointUpTo P n k T` still lies in `Set.Icc 0 T`. -/
 theorem partitionNextPointUpTo_mem_Icc_of_lt_partitionBoundIndex
@@ -424,14 +411,6 @@ theorem partitionNextPointUpTo_mem_Icc_of_lt_partitionBoundIndex
   constructor
   · exact bot_le
   · simp [partitionNextPointUpTo]
-
-/-- Every clipped interval from `P n k` to
-`partitionNextPointUpTo P n k T` has size at most one mesh width. -/
-lemma edist_partitionPoint_partitionNextPointUpTo_le_truncationMesh
-    (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
-    (n k : ℕ) (T : NNReal) (hk : k < partitionBoundIndex P n T) :
-    edist (P n k) (partitionNextPointUpTo P n k T) ≤ partitionMesh P n :=
-  _root_.TimePartition.edist_nextPointUpTo_le_mesh P n k T hk
 
 /-- Summing the clipped increments of a continuous path along one
 partition row telescopes to the endpoint increment on `[0,T]`. -/
@@ -481,7 +460,7 @@ theorem partitionIncrementSum_eq_endpointIncrement
           simpa [m, hk] using Nat.succ_lt_succ (Finset.mem_range.mp hj)
         have hnext : partitionNextPointUpTo P n j T = P n (j + 1) := by
           rw [partitionNextPointUpTo, min_eq_left]
-          exact le_of_lt (partitionPoint_lt_time_of_lt_truncationBoundIndex P n (j + 1) T hj_lt)
+          exact le_of_lt (point_lt_time_of_lt_boundIndex P n (j + 1) T hj_lt)
         rw [hnext]
       exact hraw.trans (hsum k)
     have hlast : G (partitionNextPointUpTo P n k T) - G (P n k) = G T - G (P n k) := by

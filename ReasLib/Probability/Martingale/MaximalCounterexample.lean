@@ -5,6 +5,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Measure.UnitInterval
 public import ReasLib.Probability.Process.RunningSup
 public import ReasLib.Probability.Process.PathRegularity
 public import Mathlib.Probability.Martingale.Basic
@@ -44,21 +45,6 @@ namespace ProbabilityTheory
 
 section Counterexample
 
-/-- Lebesgue measure restricted to the closed unit interval. -/
-private def unitIntervalVolume : Measure ℝ :=
-  volume.restrict (Set.Icc (0 : ℝ) 1)
-
-/-- The restricted Lebesgue measure on `[0, 1]` is a probability
-measure. -/
-private lemma unitIntervalVolume_isProbability :
-    IsProbabilityMeasure unitIntervalVolume := by
-  -- Proof comment: the restricted volume of `[0, 1]` evaluates to `1` on the full space.
-  refine ⟨?_⟩
-  change (volume.restrict (Set.Icc (0 : ℝ) 1)) Set.univ = 1
-  rw [Measure.restrict_apply₀]
-  · simp [Real.volume_Icc]
-  · exact MeasurableSet.univ.nullMeasurableSet
-
 /-- The spike process has value one at the time equal to the sample point and zero elsewhere. -/
 private def spikeProcess : NNReal → ℝ → ℝ :=
   fun t ↦ Set.indicator ({(t : ℝ)} : Set ℝ) (fun _ ↦ (1 : ℝ))
@@ -74,30 +60,30 @@ private lemma spikeProcess_stronglyMeasurable (t : NNReal) :
 /-- Every spike slice vanishes almost everywhere under the atomless
 measure on `[0, 1]`. -/
 private lemma spikeProcess_ae_eq_zero (t : NNReal) :
-    spikeProcess t =ᵐ[unitIntervalVolume] 0 := by
+    spikeProcess t =ᵐ[volumeUnitInterval] 0 := by
   -- Proof comment: the spike lives on a singleton, and singletons have zero restricted Lebesgue
   -- measure.
-  have hsingleton : unitIntervalVolume ({(t : ℝ)} : Set ℝ) = 0 := by
+  have hsingleton : volumeUnitInterval ({(t : ℝ)} : Set ℝ) = 0 := by
     have hsubs : ({(t : ℝ)} : Set ℝ).Subsingleton := by
       intro x hx y hy
       simpa using hx.trans hy.symm
     change (volume.restrict (Set.Icc (0 : ℝ) 1)) _ = 0
     exact hsubs.measure_zero _
   simpa [spikeProcess] using
-    (indicator_meas_zero (μ := unitIntervalVolume) (f := fun _ : ℝ ↦ (1 : ℝ)) hsingleton)
+    (indicator_meas_zero (μ := volumeUnitInterval) (f := fun _ : ℝ ↦ (1 : ℝ)) hsingleton)
 
 /-- Each slice of the spike process is integrable because it vanishes almost everywhere. -/
 private lemma spikeProcess_integrable (t : NNReal) :
-    Integrable (spikeProcess t) unitIntervalVolume :=
-  (integrable_zero ℝ ℝ unitIntervalVolume).congr (spikeProcess_ae_eq_zero t).symm
+    Integrable (spikeProcess t) volumeUnitInterval :=
+  (integrable_zero ℝ ℝ volumeUnitInterval).congr (spikeProcess_ae_eq_zero t).symm
 
 /-- Under the full filtration, the spike process is a martingale
 because every time slice is almost surely zero. -/
 private lemma spikeProcess_martingale :
     Martingale (m0 := Real.measureSpace.toMeasurableSpace) spikeProcess
-      (⊤ : Filtration NNReal Real.measureSpace.toMeasurableSpace) unitIntervalVolume := by
+      (⊤ : Filtration NNReal Real.measureSpace.toMeasurableSpace) volumeUnitInterval := by
   exact (martingale_zero ℝ (⊤ : Filtration NNReal Real.measureSpace.toMeasurableSpace)
-    unitIntervalVolume).congr
+    volumeUnitInterval).congr
     (fun t ↦ spikeProcess_stronglyMeasurable t)
     (fun t ↦ (spikeProcess_ae_eq_zero t).symm)
 
@@ -132,10 +118,10 @@ private lemma unitInterval_subset_spikeEvent :
 /-- The terminal `L¹` moment at time `1` vanishes for the spike
 process because the terminal spike occurs on a singleton. -/
 private lemma spikeProcess_terminalMoment_eq_zero :
-    ∫⁻ ω, ENNReal.ofReal (Real.rpow |spikeProcess 1 ω| (1 : ℝ)) ∂unitIntervalVolume = 0 := by
+    ∫⁻ ω, ENNReal.ofReal (Real.rpow |spikeProcess 1 ω| (1 : ℝ)) ∂volumeUnitInterval = 0 := by
   -- Proof comment: the terminal slice is almost everywhere zero, so its `L¹` moment vanishes.
   have hzero :
-      (fun ω ↦ ENNReal.ofReal (Real.rpow |spikeProcess 1 ω| (1 : ℝ))) =ᵐ[unitIntervalVolume] 0 := by
+      (fun ω ↦ ENNReal.ofReal (Real.rpow |spikeProcess 1 ω| (1 : ℝ))) =ᵐ[volumeUnitInterval] 0 := by
     filter_upwards [spikeProcess_ae_eq_zero (1 : NNReal)] with ω hω
     simp [hω]
   exact MeasureTheory.lintegral_eq_zero_of_ae_eq_zero hzero
@@ -179,7 +165,7 @@ private abbrev LiftedSpikeSpace : Type u := ULift.{u} ℝ
 
 /-- The pushforward of the unit-interval probability measure along `ULift.up`. -/
 private def liftedUnitIntervalVolume : Measure LiftedSpikeSpace :=
-  Measure.map ULift.up unitIntervalVolume
+  Measure.map ULift.up volumeUnitInterval
 
 /-- The lifted spike process is the base spike process composed with
 `ULift.down`. -/
@@ -192,9 +178,9 @@ private lemma liftedUnitIntervalVolume_isProbability :
   -- Proof comment: the pushforward of a probability measure along a measurable equivalence is
   -- again a probability measure.
   refine ⟨?_⟩
-  change Measure.map ULift.up unitIntervalVolume Set.univ = 1
+  change Measure.map ULift.up volumeUnitInterval Set.univ = 1
   rw [Measure.map_apply measurable_up MeasurableSet.univ]
-  exact unitIntervalVolume_isProbability.measure_univ
+  exact isProbabilityMeasure_volumeUnitInterval.measure_univ
 
 /-- Each lifted spike slice is strongly measurable. -/
 private lemma liftedSpikeProcess_stronglyMeasurable (t : NNReal) :
@@ -252,8 +238,8 @@ private lemma liftedSpikeEvent_measure_ge_one :
     exact measurable_down measurableSet_Icc
   have hsupport_measure : liftedUnitIntervalVolume supportSet = 1 := by
     rw [liftedUnitIntervalVolume, Measure.map_apply measurable_up hsupport_meas]
-    change unitIntervalVolume (Set.Icc (0 : ℝ) 1) = 1
-    rw [unitIntervalVolume, Measure.restrict_apply₀]
+    change volumeUnitInterval (Set.Icc (0 : ℝ) 1) = 1
+    rw [volumeUnitInterval, Measure.restrict_apply₀]
     · simp [Real.volume_Icc]
     · exact measurableSet_Icc.nullMeasurableSet
   calc

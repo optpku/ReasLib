@@ -22,7 +22,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem memLp_mul_cpt
+protected theorem Internal.memLp_mul_cpt
     {f g : E → ℝ} (hf : Continuous f) (hf_cpt : HasCompactSupport f)
     (hg : MemLp g 2 (volume : Measure E)) :
     MemLp (fun x => f x * g x) 2 (volume : Measure E) := by
@@ -34,8 +34,7 @@ private theorem integrable_cpt_mul_two
     (hf : MemLp f 2 (volume : Measure E))
     (hg : MemLp g 2 (volume : Measure E)) :
     Integrable (fun x => a x * f x * g x) (volume : Measure E) :=
-  MemLp.integrable_mul (memLp_mul_cpt ha ha_cpt hf) hg
-
+  MemLp.integrable_mul (Internal.memLp_mul_cpt ha ha_cpt hf) hg
 
 omit [NeZero d] in
 private theorem ibp_pair
@@ -91,7 +90,7 @@ private theorem inner_memLp
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hterm1 : MemLp (fun x => eta x ^ 2 * diffQuot k h g x) 2
       (volume : Measure E) :=
-    memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_g
+    Internal.memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_g
   let coeff : E → ℝ := fun x =>
     2 * eta x * (fderiv ℝ eta x) (EuclideanSpace.single i 1)
   have hcoeff_cont : Continuous coeff := by
@@ -105,7 +104,7 @@ private theorem inner_memLp
     simp [coeff, hetax]
   have hterm2 : MemLp (fun x => coeff x * diffQuot k h u x) 2
       (volume : Measure E) :=
-    memLp_mul_cpt hcoeff_cont hcoeff_cpt hdq_u
+    Internal.memLp_mul_cpt hcoeff_cont hcoeff_cpt hdq_u
   simpa only [Pi.add_apply, coeff] using! hterm1.add hterm2
 
 private theorem coeff_mul_memLp
@@ -198,7 +197,6 @@ private theorem outer_zero_off
   change diffQuot k (-h) F x = 0
   rw [diffQuot_apply_of_ne (d := d) k (neg_ne_zero.mpr hh), hFshift, hFx]
   ring
-
 
 theorem nirenberg_substitution_identity_of_eqOn
     {Omega K : Set E}
@@ -406,7 +404,7 @@ theorem nirenberg_substitution_identity_of_eqOn
   have hdq_B_cont : ∀ i j : Fin d,
       Continuous (diffQuot k h (fun x : E => B.a x i j)) := by
     intro i j
-    exact (contDiff_diffQuot_of_contDiff (d := d) (B.contDiff_a i j) k hh).continuous
+    exact (contDiff_diffQuot_of_contDiff (d := d) (B.smooth_a i j) k hh).continuous
   have heta_sq_cpt : HasCompactSupport (fun x : E => eta x ^ 2) := by
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hP_int : ∀ i j : Fin d, Integrable (fun x =>

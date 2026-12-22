@@ -104,13 +104,6 @@ open Plane
 Copies of two `private` facts of `Schoenflies/PolygonalJordan.lean`; they are `private` there and
 so are these. -/
 
-/-- In `ZMod 2` nothing is its own successor: this is what "the parities differ" comes down to. -/
-private theorem ne_add_one_zmod_two (x : ZMod 2) : x ≠ x + 1 := by revert x; decide
-
-/-- The only two values, named. -/
-private theorem eq_one_of_ne_zero_zmod_two {x : ZMod 2} (h : x ≠ 0) : x = 1 := by
-  revert h; revert x; decide
-
 /-! ## The two parity values from separation alone
 
 The blueprint reads the two values off a point far along the ray direction and off a point either
@@ -213,7 +206,7 @@ theorem parity_eq_one_of_mem_inside_cover (hu : Plane.IsDirection u)
       (fun z hz => hz.1) hy hx
   have hma : a ∈ inside (cover L) ∪ outside (cover L) := by rw [inside_union_outside]; exact ha
   have hmb : b ∈ inside (cover L) ∪ outside (cover L) := by rw [inside_union_outside]; exact hb
-  refine eq_one_of_ne_zero_zmod_two ?_
+  refine Internal.zmod_two_eq_one_of_ne_zero ?_
   rcases hma with h | h <;> rcases hmb with h' | h'
   · exact absurd ((hconst a h).trans (hconst b h').symm) hab
   · rw [hzero b h'] at hab
@@ -439,7 +432,7 @@ theorem exists_parity_ne (P : PrePolygon m) {u : Plane} (hu : Plane.IsDirection 
   obtain ⟨h1, h2, h3⟩ := hmain (δ / 2) (by linarith) (by linarith)
   refine ⟨_, _, h1, h2, fun hh => ?_⟩
   rw [h3] at hh
-  exact ne_add_one_zmod_two _ hh.symm
+  exact Internal.zmod_two_ne_add_one _ hh.symm
 
 /-- **`π_C = 0` on the unbounded region** (Theorem 2.3), for a polygon presented with redundant
 vertices. -/

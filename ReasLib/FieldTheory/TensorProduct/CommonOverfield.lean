@@ -40,9 +40,9 @@ theorem existsCommonOverfield :
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (E ⊗[k] F)
   let M : Type (max v w) := (E ⊗[k] F) ⧸ m
   -- Local instance justification (proof-local temporary data): the selected maximal ideal supplies the quotient-field structure only while constructing the existential witness.
-  letI : m.IsMaximal := hm
+  let : m.IsMaximal := hm
   -- Local instance justification (proof-local temporary data): the quotient field is used only to produce the common overfield and its two embedding maps.
-  letI : Field M := Ideal.Quotient.field m
+  let : Field M := Ideal.Quotient.field m
   refine ⟨M, inferInstance, inferInstance, (Ideal.Quotient.mkₐ k m).comp includeLeft,
     (Ideal.Quotient.mkₐ k m).comp includeRight, RingHom.injective _, RingHom.injective _⟩
 

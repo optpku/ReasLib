@@ -8,7 +8,6 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.PNat.Defs
 public import ReasLib.Analysis.Seminorm.QuadraticDistance
@@ -109,8 +108,8 @@ theorem stdSimplexQuadraticProx_apply (n : ℕ+) (x : standardSimplex ℝ (Fin (
 `2`. -/
 theorem norm_sq_sub_le_two_of_mem_stdSimplex {ι : Type*} [Fintype ι]
     {x y : EuclideanSpace ℝ ι}
-    (hx : x ∈ WithLp.toLp 2 '' stdSimplex ℝ ι)
-    (hy : y ∈ WithLp.toLp 2 '' stdSimplex ℝ ι) :
+    (hx : x ∈ WithLp.toLp 2 '' standardSimplex ℝ ι)
+    (hy : y ∈ WithLp.toLp 2 '' standardSimplex ℝ ι) :
     ‖x - y‖ ^ (2 : ℕ) ≤ 2 := by
   rcases hx with ⟨x', hx', rfl⟩
   rcases hy with ⟨y', hy', rfl⟩
@@ -123,8 +122,8 @@ theorem norm_sq_sub_le_two_of_mem_stdSimplex {ι : Type*} [Fintype ι]
       intro i hi
       have hx0 : 0 ≤ x' i := hx'.1 i
       have hy0 : 0 ≤ y' i := hy'.1 i
-      have hx1 : x' i ≤ 1 := (mem_Icc_of_mem_stdSimplex hx' i).2
-      have hy1 : y' i ≤ 1 := (mem_Icc_of_mem_stdSimplex hy' i).2
+      have hx1 : x' i ≤ 1 := (mem_Icc_of_mem_standardSimplex hx' i).2
+      have hy1 : y' i ≤ 1 := (mem_Icc_of_mem_standardSimplex hy' i).2
       nlinarith
     _ = 2 := by
       rw [Finset.sum_add_distrib, hx'.2, hy'.2]
@@ -134,10 +133,10 @@ end EuclideanSpace
 
 /-- The uniform point of the Euclidean standard simplex of positive dimension `n`,
 obtained by transporting the coordinate simplex barycenter. -/
-@[expose] noncomputable abbrev uniform_simplex_point {n : ℕ} (hn : 0 < n) :
-    (WithLp.toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) :=
-  let b : stdSimplex ℝ (Fin n) :=
-    @stdSimplex.barycenter (Fin n) _ ℝ _ _ _ (Fin.pos_iff_nonempty.mp hn)
+noncomputable abbrev uniform_simplex_point {n : ℕ} (hn : 0 < n) :
+    (WithLp.toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) :=
+  letI : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
+  let b : standardSimplex ℝ (Fin n) := standardSimplex.barycenter
   ⟨EuclideanSpace.stdSimplexBarycenter ⟨n, hn⟩, ⟨b.val, b.property, rfl⟩⟩
 
 /-- The uniform simplex point has every ambient Euclidean coordinate equal to `1 / n`. -/
@@ -150,7 +149,7 @@ obtained by transporting the coordinate simplex barycenter. -/
 /-- A Euclidean vector lies in the transported standard simplex exactly when its coordinate
 vector lies in the standard simplex. -/
 lemma memDelta_iff_ofLp_mem_stdSimplex {n : ℕ} {z : EuclideanSpace ℝ (Fin n)} :
-    z ∈ WithLp.toLp 2 '' stdSimplex ℝ (Fin n) ↔ z.ofLp ∈ stdSimplex ℝ (Fin n) := by
+    z ∈ WithLp.toLp 2 '' standardSimplex ℝ (Fin n) ↔ z.ofLp ∈ standardSimplex ℝ (Fin n) := by
   constructor
   · intro hz
     rcases hz with ⟨z', hz', rfl⟩

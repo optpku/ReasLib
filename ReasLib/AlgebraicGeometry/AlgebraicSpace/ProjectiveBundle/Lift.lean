@@ -9,7 +9,10 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
@@ -76,10 +79,5 @@ theorem identity_hom (π : P ⟶ X) :
     (identity π).hom = 𝟙 P := rfl
 
 end Lift
-
-/-- The commuting triangle of a lift. -/
-theorem Lift.fac_spec {T : AlgebraicSpace S} {π : P ⟶ X} {f : T ⟶ X}
-    (σ : Lift π f) :
-    σ.hom ≫ π = f := σ.fac
 
 end AlgebraicGeometry.AlgebraicSpace.ProjectiveBundle

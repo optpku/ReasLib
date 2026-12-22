@@ -87,7 +87,7 @@ theorem ae_limsup_eq_top
     (hX_indep : iIndepFun (fun n ω ↦ X (n + 1) ω - X n ω) P) :
     ∀ᵐ ω ∂P, limsup (fun n ↦ (((X n ω : ℤ) : ℝ) : EReal)) atTop = ⊤ := by
   -- Local instance justification (proof-local temporary data): The first increment law supplies the probability instance required by the fair-sign threshold theorem.
-  letI : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
+  let : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
   let Δ : ℕ → Ω → ℤ := fun n ω ↦ X (n + 1) ω - X n ω
   let Δm : ℕ → Ω → ℤ := fun n ↦ (hX_law n).aemeasurable.mk (Δ n)
   have hΔm_eq : ∀ n, Δ n =ᵐ[P] Δm n := by
@@ -200,7 +200,7 @@ theorem not_ae_improperly_convergent
     ¬ ∀ᵐ ω ∂P, ∃ ℓ : EReal,
         Tendsto (fun n ↦ (((X n ω : ℤ) : ℝ) : EReal)) atTop (𝓝 ℓ) := by
   -- Local instance justification (proof-local temporary data): The first increment law supplies the probability instance for the almost-sure event's mass.
-  letI : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
+  let : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
   intro hconv
   have hcontra : ∀ᵐ ω ∂P, False := by
     filter_upwards
@@ -222,7 +222,7 @@ theorem not_uniformIntegrable
     (hX_indep : iIndepFun (fun n ω ↦ X (n + 1) ω - X n ω) P) :
     ¬ UniformIntegrable (fun n ω ↦ (X n ω : ℝ)) 1 P := by
   -- Local instance justification (proof-local temporary data): The first increment law makes the measure finite, as required by submartingale convergence.
-  letI : IsFiniteMeasure P := (hX_law 0).isFiniteMeasure
+  let : IsFiniteMeasure P := (hX_law 0).isFiniteMeasure
   intro hUI
   let Δ : ℕ → Ω → ℤ := fun n ω ↦ X (n + 1) ω - X n ω
   let Δm : ℕ → Ω → ℤ := fun n ↦ (hX_law n).aemeasurable.mk (Δ n)

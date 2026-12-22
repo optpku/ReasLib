@@ -290,7 +290,7 @@ theorem directionValue_eq_piecewise
     · have hfract_ne : Int.fract (a j) ≠ 0 := by
         intro hzero
         apply hle
-        simpa [hzero] using Int.fract_nonneg b
+        simp [hzero]
       have hnotint : a j ∉ Set.range (Int.cast : ℤ → ℝ) :=
         (Int.fract_ne_zero_iff).1 hfract_ne
       have hceil : Int.ceil (a j) = Int.floor (a j) + 1 :=

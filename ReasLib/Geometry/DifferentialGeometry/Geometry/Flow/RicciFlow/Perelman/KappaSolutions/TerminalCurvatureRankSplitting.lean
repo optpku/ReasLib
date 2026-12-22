@@ -27,24 +27,16 @@ variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
-local instance terminalRankSplittingTopology : TopologicalSpace F.M := F.topology
-local instance terminalRankSplittingCharted : ChartedSpace H F.M := F.charted
-local instance terminalRankSplittingSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalRankSplittingC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankSplittingT2 : T2Space F.M := F.t2
-local instance terminalRankSplittingSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalRankSplittingInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance terminalRankSplittingLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-local instance terminalRankSplittingSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 abbrev terminalCurvatureOperatorImageRank (F : PointedFlowData.{0, 0, uHF} (I := I) D)
     (x : F.M) : ℕ :=

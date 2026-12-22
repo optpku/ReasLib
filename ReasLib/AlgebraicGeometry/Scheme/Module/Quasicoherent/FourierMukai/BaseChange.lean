@@ -59,7 +59,7 @@ variable (x : X ⟶ Spec (CommRingCat.of R)) (y : Y ⟶ Spec (CommRingCat.of R))
 affine morphism. -/
 instance isAffineHom_pullback_snd [IsAffine X] :
     IsAffineHom (Limits.pullback.snd x y) := by
-  letI : MorphismProperty.IsStableUnderBaseChange
+  let : MorphismProperty.IsStableUnderBaseChange
       (@IsAffineHom : MorphismProperty Scheme.{u}) :=
     isAffineHom_isStableUnderBaseChange
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)

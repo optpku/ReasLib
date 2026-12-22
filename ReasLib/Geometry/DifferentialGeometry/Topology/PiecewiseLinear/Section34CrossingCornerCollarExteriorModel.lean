@@ -34,7 +34,7 @@ theorem section34_corner_exterior_push_injOn (a b : Bool) :
 
 theorem section34_corner_exterior_push_mapsTo (a b : Bool) :
     MapsTo (section34CornerExteriorPush a b) (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1)
-      spliceSquare := by
+      Set.symmetricUnitSquare := by
   cases a <;> cases b <;>
     rintro ⟨⟨x, y⟩, t⟩ ⟨⟨hx, hy⟩ | ⟨hx, hy⟩, ht⟩ <;>
     simp only [Bool.false_eq_true, ↓reduceIte, mem_Icc, mem_singleton_iff] at * <;>

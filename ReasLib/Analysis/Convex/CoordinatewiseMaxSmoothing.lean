@@ -107,7 +107,7 @@ def log_cardinality_posreal (hn : 1 < n) : PosReal :=
 lemma log_sum_exp_function_toReal_convexOn (hn : 0 < n) :
     ConvexOn ℝ Set.univ (fun x : E ↦ (log_sum_exp_function x).toReal) := by
   -- Local instance justification (proof-local temporary data): derives the finite-index nonzeroness from the theorem hypothesis for this proof.
-  letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+  let : NeZero n := ⟨Nat.ne_of_gt hn⟩
   let f : E → EReal := fun x ↦ negative_entropy_on_stdSimplex n x.ofLp
   let fstar : E → EReal := fun x ↦ conjugate_function f (InnerProductSpace.toDualMap ℝ E x)
   have hstar_eq : fstar = fun x : E ↦ log_sum_exp_function x.ofLp := by
@@ -174,7 +174,7 @@ lemma log_sum_exp_max_bounds (hn : 0 < n) (μ : PosReal) (z : Fin n → ℝ) :
       (coordinatewiseMax z ≤
         (μ : ℝ) * Real.log (∑ i : Fin n, Real.exp (z i / (μ : ℝ)))) := by
   -- Local instance justification (proof-local temporary data): derives the finite-index nonzeroness from the theorem hypothesis for this proof.
-  letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+  let : NeZero n := ⟨Nat.ne_of_gt hn⟩
   have hμ_pos : 0 < (μ : ℝ) := PosReal.coe_pos μ
   have hμ_nonneg : 0 ≤ (μ : ℝ) := le_of_lt hμ_pos
   have hμ_ne : (μ : ℝ) ≠ 0 := ne_of_gt hμ_pos
@@ -480,6 +480,6 @@ lemma coordinatewiseMax_pair_eq_abs :
   rw [coordinatewiseMax, ← Finset.sup'_univ_eq_ciSup]
   change ({0, 1} : Finset (Fin 2)).sup' (by simp)
       (fun i : Fin 2 ↦ (WithLp.toLp 2 ![x, -x] : EuclideanSpace ℝ (Fin 2)) i) = abs x
-  simpa [abs_eq_max_neg]
+  simp [abs_eq_max_neg]
 
 end

@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Op
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise
   riemannianFiberNormSq_nonneg
@@ -19,7 +20,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
-
 
 namespace DifferentialGeometry.Analysis.Spectral
 
@@ -42,50 +42,6 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private theorem grad_inner_eq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r (s + 1)
-        (covGrad (I := I) (M := M) g r s S).toFun
-        (covGrad (I := I) (M := M) g r s S).toFun =
-      ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  unfold tensorL2Inner
-  refine integral_congr_ae (Filter.Eventually.of_forall ?_)
-  intro x
-  change tensorInnerPointwise (I := I) (M := M) g r (s + 1) x
-      (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s S).toSection x))
-      (TensorRSSpace.toModel
-        ((covGrad (I := I) (M := M) g r s S).toSection x)) =
-    tensorCovDerivPointwiseInner (I := I) (M := M) g r s S S x
-  exact (tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
-    (I := I) (M := M) g r s S S x).symm
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem h1_norm_sq_jet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 := by
-  rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
-    tensorH1Inner_def,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
-    ← grad_inner_eq (I := I) (M := M) g r s S,
-    ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
-      (covGrad (I := I) (M := M) g r s S)]
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem smooth_cc_tensor_h1_norm_sq_eq_covariant_jet
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖(⟨S⟩ : SmoothCcTensorH1 g r s)‖ ^ 2 =
-      ‖S‖ ^ 2 + ‖covGrad (I := I) (M := M) g r s S‖ ^ 2 :=
-  h1_norm_sq_jet (I := I) (M := M) g r s S
 
 private noncomputable def rsFiberFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -114,40 +70,6 @@ private theorem fiber_rs_nonneg
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] in
-private theorem tensor_l2_sq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
-    tensorL2Norm (I := I) (M := M) g r s S.toFun ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hfun : S.toFun = fun x =>
-      TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-        (r := r) (s := s) (x := x) (S.toSection x) := rfl
-  rw [hfun]
-  exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
-    (I := I) (M := M) g r s _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
-private theorem normSq_le_int
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) (F : M → ℝ)
-    (hF : Integrable F (riemannianVolumeMeasure (I := I) (M := M) g))
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r s x
-        (C.toSection x) ≤ F x) :
-    ‖C‖ ^ 2 ≤ ∫ x, F x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  classical
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensor_l2_sq (I := I) (M := M) g r s C]
-  have hint : Integrable
-      (fun x => riemannianFiberNormSq (I := I) (M := M) g r s x
-        (C.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g r s C
-  exact integral_mono hint hF (fun x => hpt x)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] in
 private theorem fiber_rs_lp2
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
@@ -172,7 +94,7 @@ private theorem fiber_rs_lp2
   simp_rw [hpoint]
   rw [show ((2 : ENNReal).toReal)⁻¹ = (1 / 2 : ℝ) by norm_num,
     ← Real.sqrt_eq_rpow]
-  rw [← tensor_l2_sq (I := I) (M := M) g r s S,
+  rw [← Internal.l2_sq_eq_fiber_int (I := I) (M := M) g r s S,
     Real.sqrt_sq (tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun),
     ← SmoothCcTensor.norm_def (I := I) (M := M) S]
 
@@ -237,99 +159,6 @@ private theorem rsFiber3_le_6
     show 1 / (3 : ℝ≥0∞).toReal - 1 / (6 : ℝ≥0∞).toReal =
       (1 / 6 : ℝ) by norm_num] at hreal
   simpa only [V, mul_comm] using hreal
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem rs_l2_right
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
-    (B : ℝ) (hB : 0 ≤ B)
-    (hW : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p r x
-        (W.toSection x) ≤ B ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤ ‖Φ‖ * B := by
-  classical
-  set F : M → ℝ := fun x => B ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g r c x
-      (Φ.toSection x) with hF_def
-  have hF_int : Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g r c Φ).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p c x
-          ((ccOperatorFieldComp (I := I) (M := M) g p r c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul
-      (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    calc
-      riemannianFiberNormSq (I := I) (M := M) g r c x (Φ.toSection x) *
-          riemannianFiberNormSq (I := I) (M := M) g p r x (W.toSection x)
-          ≤ riemannianFiberNormSq (I := I) (M := M) g r c x
-              (Φ.toSection x) * B ^ 2 :=
-        mul_le_mul_of_nonneg_left (hW x)
-          (riemannianFiberNormSq_nonneg (I := I) (M := M) g r c x _)
-      _ = B ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r c x
-          (Φ.toSection x) := by ring
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 ≤
-      ‖Φ‖ ^ 2 * B ^ 2 := by
-    have h1 := normSq_le_int
-      (I := I) (M := M) g p c
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) F hF_int hpt
-    rw [hF_def, integral_const_mul] at h1
-    have hbridge :=
-      tensor_l2_sq
-        (I := I) (M := M) g r c Φ
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    nlinarith [h1]
-  have hrhs : 0 ≤ ‖Φ‖ * B := mul_nonneg (norm_nonneg _) hB
-  refine le_of_sq_le_sq ?_ hrhs
-  rw [mul_pow]
-  exact hsq
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private theorem rs_l2_left
-    (g : SmoothRiemannianMetric I M) (p r c : ℕ)
-    (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
-    (A : ℝ) (hA : 0 ≤ A)
-    (hΦ : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g r c x
-        (Φ.toSection x) ≤ A ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ≤ A * ‖W‖ := by
-  classical
-  set F : M → ℝ := fun x => A ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g p r x
-      (W.toSection x) with hF_def
-  have hF_int : Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g p r W).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g p c x
-          ((ccOperatorFieldComp (I := I) (M := M) g p r c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul
-      (I := I) (M := M) g p r c x (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    exact mul_le_mul_of_nonneg_right (hΦ x)
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g p r x _)
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g p r c Φ W‖ ^ 2 ≤
-      A ^ 2 * ‖W‖ ^ 2 := by
-    have h1 := normSq_le_int
-      (I := I) (M := M) g p c
-      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) F hF_int hpt
-    rw [hF_def, integral_const_mul] at h1
-    have hbridge := tensor_l2_sq (I := I) (M := M) g p r W
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    exact h1
-  have hrhs : 0 ≤ A * ‖W‖ := mul_nonneg hA (norm_nonneg _)
-  refine le_of_sq_le_sq ?_ hrhs
-  rw [mul_pow]
-  exact hsq
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private theorem rs_l6_l3_l2
@@ -444,7 +273,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
       norm_nonneg (covGrad (I := I) (M := M) g r c Φ)]
   have hΦH1 : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ≤ A := by
     have hsq : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ^ 2 ≤ A ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g r c Φ]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r c Φ]
       exact hΦsq
     nlinarith [norm_nonneg (⟨Φ⟩ : SmoothCcTensorH1 g r c)]
   have hWsup : ∀ x : M,
@@ -469,7 +298,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
       _ ≤ B ^ 2 := hWjet
   have hGH1 : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ≤ B := by
     have hsq : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ^ 2 ≤ B ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g p (r + 1) G]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p (r + 1) G]
       exact hGsq
     nlinarith [norm_nonneg (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))]
   have hΦ6' :
@@ -496,7 +325,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
     rw [rsFiber_slotExtend (I := I) (M := M) g r c Φ 6]
     exact mul_le_mul_of_nonneg_left hΦ6' (Real.sqrt_nonneg _)
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_right
+    have h0 := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r c Φ W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
     dsimp [Y]
@@ -508,7 +337,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
   have hcross :
       ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
           (covGrad (I := I) (M := M) g r c Φ) W‖ ≤ Cpt * A * B := by
-    have hc := rs_l2_right
+    have hc := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r (c + 1)
       (covGrad (I := I) (M := M) g r c Φ) W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
@@ -554,7 +383,7 @@ theorem operator_field_composition_h1_bound_of_embedding_bounds
       ‖covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
         ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
-      h1_norm_sq_jet (I := I) (M := M) g p c Y
+      smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c Y
     have hprod : 0 ≤ ‖Y‖ * ‖covGrad (I := I) (M := M) g p c Y‖ :=
       mul_nonneg (norm_nonneg _) (norm_nonneg _)
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
@@ -608,7 +437,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
       norm_nonneg (covGrad (I := I) (M := M) g r c Φ)]
   have hΦH1 : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ≤ A := by
     have hsq : ‖(⟨Φ⟩ : SmoothCcTensorH1 g r c)‖ ^ 2 ≤ A ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g r c Φ]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r c Φ]
       exact hΦsq
     nlinarith [norm_nonneg (⟨Φ⟩ : SmoothCcTensorH1 g r c)]
   have hrange : Finset.range (Module.finrank ℝ E / 2 + 2) = Finset.range 3 := by
@@ -637,7 +466,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
       _ ≤ B ^ 2 := hWjet
   have hGH1 : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ≤ B := by
     have hsq : ‖(⟨G⟩ : SmoothCcTensorH1 g p (r + 1))‖ ^ 2 ≤ B ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g p (r + 1) G]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p (r + 1) G]
       exact hGsq
     nlinarith [norm_nonneg (⟨G⟩ : SmoothCcTensorH1 g p (r + 1))]
   have hΦ6' :
@@ -666,7 +495,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
     rw [rsFiber_slotExtend (I := I) (M := M) g r c Φ 6]
     exact mul_le_mul_of_nonneg_left hΦ6' (Real.sqrt_nonneg _)
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_right
+    have h0 := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r c Φ W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
     dsimp [Y]
@@ -678,7 +507,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
   have hcross :
       ‖ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
           (covGrad (I := I) (M := M) g r c Φ) W‖ ≤ Cpt * A * B := by
-    have hc := rs_l2_right
+    have hc := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
       (I := I) (M := M) g p r (c + 1)
       (covGrad (I := I) (M := M) g r c Φ) W
       (Cpt * B) (mul_nonneg hCpt hB) hWsup
@@ -726,7 +555,7 @@ theorem operator_field_composition_h1_h2_to_h1_bound
       ‖covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
         ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
-      h1_norm_sq_jet (I := I) (M := M) g p c Y
+      smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c Y
     have hprod : 0 ≤ ‖Y‖ * ‖covGrad (I := I) (M := M) g p c Y‖ :=
       mul_nonneg (norm_nonneg _) (norm_nonneg _)
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
@@ -817,7 +646,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
       _ ≤ A ^ 2 := hΦjet
   have hGΦH1 : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ≤ A := by
     have hsq : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ^ 2 ≤ A ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g r (c + 1) GΦ]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r (c + 1) GΦ]
       exact hGΦsq
     nlinarith [norm_nonneg (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))]
   have hWsq :
@@ -826,7 +655,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hWjet
   have hWH1 : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ≤ B := by
     have hsq : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ^ 2 ≤ B ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g p r W]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p r W]
       exact hWsq
     nlinarith [norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g p r)]
   have hGΦ6' :
@@ -864,7 +693,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
           simp only [sd, Real.sq_sqrt hfr]]
         ring
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_left
+    have h0 := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p r c Φ W
       (Cpt * A) (mul_nonneg hCpt hA) hΦsup
     dsimp only [Y]
@@ -889,7 +718,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
       ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
           (slotExtend (I := I) (M := M) g r c Φ) GW‖ ≤
         Kslot * A * B := by
-    have hs := rs_l2_left
+    have hs := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p (r + 1) (c + 1)
       (slotExtend (I := I) (M := M) g r c Φ) GW
       (sd * (Cpt * A))
@@ -919,7 +748,7 @@ theorem operator_field_composition_h2_bound_of_embedding_bounds
       ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
         ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
-      h1_norm_sq_jet (I := I) (M := M) g p c Y
+      smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c Y
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
     rw [hsq]
     nlinarith only [mul_nonneg (norm_nonneg Y)
@@ -1012,7 +841,7 @@ theorem operator_field_composition_h2_h1_to_h1_bound
       _ ≤ A ^ 2 := hΦjet
   have hGΦH1 : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ≤ A := by
     have hsq : ‖(⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))‖ ^ 2 ≤ A ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g r (c + 1) GΦ]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g r (c + 1) GΦ]
       exact hGΦsq
     nlinarith [norm_nonneg (⟨GΦ⟩ : SmoothCcTensorH1 g r (c + 1))]
   have hWsq :
@@ -1021,7 +850,7 @@ theorem operator_field_composition_h2_h1_to_h1_bound
       iteratedCovGrad_zero, iteratedCovGrad_succ, Nat.zero_add, Nat.add_zero] using hWjet
   have hWH1 : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ≤ B := by
     have hsq : ‖(⟨W⟩ : SmoothCcTensorH1 g p r)‖ ^ 2 ≤ B ^ 2 := by
-      rw [h1_norm_sq_jet (I := I) (M := M) g p r W]
+      rw [smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p r W]
       exact hWsq
     nlinarith [norm_nonneg (⟨W⟩ : SmoothCcTensorH1 g p r)]
   have hGΦ6 :
@@ -1061,7 +890,7 @@ theorem operator_field_composition_h2_h1_to_h1_bound
         rw [← hsd]
         ring
   have hY0 : ‖Y‖ ≤ Cpt * A * B := by
-    have h0 := rs_l2_left
+    have h0 := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p r c Φ W
       (Cpt * A) (mul_nonneg hCpt hA) hΦsup
     dsimp only [Y]
@@ -1087,7 +916,7 @@ theorem operator_field_composition_h2_h1_to_h1_bound
       ‖ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
           (slotExtend (I := I) (M := M) g r c Φ) GW‖ ≤
         Kslot * A * B := by
-    have hs := rs_l2_left
+    have hs := Sobolev.operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
       (I := I) (M := M) g p (r + 1) (c + 1)
       (slotExtend (I := I) (M := M) g r c Φ) GW
       (sd * (Cpt * A))
@@ -1117,7 +946,7 @@ theorem operator_field_composition_h2_h1_to_h1_bound
       ‖Y‖ + ‖covGrad (I := I) (M := M) g p c Y‖ := by
     have hsq : ‖(⟨Y⟩ : SmoothCcTensorH1 g p c)‖ ^ 2 =
         ‖Y‖ ^ 2 + ‖covGrad (I := I) (M := M) g p c Y‖ ^ 2 :=
-      h1_norm_sq_jet (I := I) (M := M) g p c Y
+      smooth_cc_tensor_h1_norm_sq_eq_covariant_jet (I := I) (M := M) g p c Y
     refine le_of_sq_le_sq ?_ (add_nonneg (norm_nonneg _) (norm_nonneg _))
     rw [hsq]
     nlinarith only [mul_nonneg (norm_nonneg Y)

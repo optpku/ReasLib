@@ -109,7 +109,7 @@ lemma quotientSpanRootXPowEquiv_algebraMap
       Ideal.Quotient.mk (Ideal.span ({AdjoinRoot.root ((X : Polynomial A) ^ k)} : Set _))
         ((algebraMap A (AdjoinRoot ((X : Polynomial A) ^ k))) a) := by
     unfold quotientSpanRootXPowEquiv
-    simp only [RingEquiv.symm_trans, id_eq, Ideal.quotEquivOfEq_symm]
+    simp only
     rfl
   rw [← key, RingEquiv.apply_symm_apply]
 

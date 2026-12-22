@@ -62,7 +62,7 @@ abbrev IsGenerated (f : R →+* S) : Prop :=
 /-- The shift-power predicate is equivalent to top generation by its canonical adjoin. -/
 theorem isGenerated_iff_adjoin_top (f : R →+* S) :
     IsGenerated f ↔ f.adjoin (generators f) = ⊤ := by
-  letI : Algebra R S := f.toAlgebra
+  let : Algebra R S := f.toAlgebra
   change Subring.closure ((f.range : Set S) ∪ generators f) = ⊤ ↔
     Algebra.adjoin R (generators f) = ⊤
   rw [← Algebra.toSubring_eq_top, Algebra.adjoin_eq_ring_closure]
@@ -127,7 +127,7 @@ lemma expand_frobenius_charP
     {K : Type*} {L : Type*} [Field K] [CommRing L] [Nontrivial L] (φ : K →+* L)
     {p : ℕ} [Fact p.Prime] [CharP K p] (y : L) (k m : ℕ) :
     Polynomial.expand L (p ^ k) ((X - C (y ^ (p ^ k))) ^ m) = (X - C y) ^ (p ^ k * m) := by
-  letI : CharP L p := charP_of_injective_ringHom φ.injective p
+  let : CharP L p := charP_of_injective_ringHom φ.injective p
   simp only [map_pow, map_sub, expand_X, expand_C]
   rw [pow_mul, sub_pow_expChar_pow]
 
@@ -164,7 +164,7 @@ end Witness
 theorem isIntegral
     (f : R →+* S) (hgen : IsGenerated f) :
     f.IsIntegral := by
-  letI : Algebra R S := f.toAlgebra
+  let : Algebra R S := f.toAlgebra
   have hgens : ∀ x ∈ (f.range : Set S) ∪ generators f, _root_.IsIntegral R x := by
     intro x hx
     obtain hx | hx := hx

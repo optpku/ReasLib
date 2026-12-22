@@ -189,26 +189,6 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreHistory
 universe u
 
-private theorem exists_stage_covering_time_before
-    (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
-    ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ t ∧
-      ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → t < H.time j.succ := by
-  by_cases hlast : H.time last ≤ t
-  · refine ⟨last,le_rfl,hlast,?_⟩
-    intro j hj hnext
-    exact False.elim ((not_le_of_gt j.castSucc_lt_succ) (hnext.trans hj))
-  · let tH : Icc (0 : ℝ) H.horizon := ⟨t,ht,(not_le.mp hlast).le.trans (H.time_le_horizon_at last)⟩
-    have hle : H.activeStage tH ≤ last := by
-      apply H.time_strictMono.le_iff_le.mp
-      exact (H.activeStage_time_le tH).trans (not_le.mp hlast).le
-    refine ⟨H.activeStage tH,hle,H.activeStage_time_le tH,?_⟩
-    intro j hj hnext
-    have hn : (H.activeStage tH).val < H.eventCount := lt_of_le_of_lt hj j.isLt
-    exact (H.activeStage_before_next tH hn).trans_le
-      (H.time_strictMono.monotone (show (⟨(H.activeStage tH).val + 1,by omega⟩ : Fin (H.eventCount+1)) ≤ j.succ from
-        Nat.succ_le_succ hj))
-
-
 theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (Dbig c ρ q Qbar tau : ℝ) (C Cgrad : ℝ≥0)
@@ -279,7 +259,7 @@ theorem exists_uniform_backward_ball_flow_of_bounded_terminal_scalar
   have hr : 0 < r := div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   refine ⟨Phi, ε₀, δ₀, Δ, r, hPhi, hε₀, hδ₀, hΔ, hΔtau, hr, ?_⟩
   intro p₀ hpD hpc hpm hpε H₀ hident hInv H last s G L hinit hs x hx hgradient hderiv hfinal
-  obtain ⟨first, hle, hroom, hcross⟩ := exists_stage_covering_time_before H last
+  obtain ⟨first, hle, hroom, hcross⟩ := ObservedHistory.Internal.exists_stage_time_le_and_lt_succ H last
     (show 0 ≤ s - Δ by linarith)
   refine ⟨first, hle, ?_⟩
   exact hflow p₀ hpD hpc hpm hpε H₀ hident hInv first last hle s G L hinit x
@@ -543,7 +523,7 @@ theorem exists_uniform_backward_ball_flow_with_stage_bounds
   have hr : 0 < r := div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   refine ⟨Phi, ε₀, δ₀, Δ, r, hPhi, hε₀, hδ₀, hΔ, hΔtau, hr, ?_⟩
   intro p₀ hpD hpc hpm hpε H₀ hident hInv H last s G L hinit hs x hx hgradient hderiv hfinal
-  obtain ⟨first, hle, hroom, hcross⟩ := exists_stage_covering_time_before H last
+  obtain ⟨first, hle, hroom, hcross⟩ := ObservedHistory.Internal.exists_stage_time_le_and_lt_succ H last
     (show 0 ≤ s - Δ by linarith)
   refine ⟨first, hle, hroom, hcross, ?_⟩
   exact hflow p₀ hpD hpc hpm hpε H₀ hident hInv first last hle s G L hinit x

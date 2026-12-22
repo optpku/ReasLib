@@ -111,7 +111,6 @@ private def additiveVerticalIso [RepresentablyFlat F]
     (sheafCompose K (forget₂ CommRingCat.{u} RingCat.{u} ⋙
       forget₂ RingCat.{u} AddCommGrpCat.{u})).mapIso (asIso (adjointMap F m))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem additive_square [RepresentablyFlat F]
     (middle : P ⟶ (F.sheafPushforwardContinuous CommRingCat.{u} J K).obj P')
     (target : B ⟶ (F.sheafPushforwardContinuous CommRingCat.{u} J K).obj B')
@@ -120,10 +119,10 @@ private theorem additive_square [RepresentablyFlat F]
     [IsIso (adjointMap (J := J) (K := K) F middle)]
     [IsIso (adjointMap (J := J) (K := K) F target)] :
     (F.sheafPullback AddCommGrpCat.{u} J K).map
-        ((SheafOfModules.toSheaf (ringSheaf J P)).map (KernelIdeal.map alpha)) ≫
+        ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P)).map (KernelIdeal.map alpha)) ≫
         (additiveVerticalIso F target).hom =
       (additiveVerticalIso F middle).hom ≫
-        (SheafOfModules.toSheaf (ringSheaf K P')).map (KernelIdeal.map alpha') := by
+        (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P')).map (KernelIdeal.map alpha') := by
   have hn := (Functor.sheafPullback.compSheafComposeIso F
     (forget₂ CommRingCat.{u} RingCat.{u} ⋙ forget₂ RingCat.{u} AddCommGrpCat.{u})
     J K).inv.naturality alpha
@@ -146,12 +145,10 @@ private theorem additive_square [RepresentablyFlat F]
     ((additiveCoefficientIso F P).hom ≫ _) ≫
       (sheafCompose K (forget₂ CommRingCat.{u} RingCat.{u} ⋙
         forget₂ RingCat.{u} AddCommGrpCat.{u})).map alpha'
-  change _ ≫ ((additiveCoefficientIso F B).hom ≫ _) = _
   rw [← Category.assoc, hn, Category.assoc]
   simpa only [Functor.map_comp, Category.assoc, Functor.mapIso_hom, asIso_hom] using
     congrArg (fun t ↦ (additiveCoefficientIso F P).hom ≫ t) hs
 
-set_option backward.isDefEq.respectTransparency false in
 private def additiveKernelIso [RepresentablyFlat F]
     (middle : P ⟶ (F.sheafPushforwardContinuous CommRingCat.{u} J K).obj P')
     (target : B ⟶ (F.sheafPushforwardContinuous CommRingCat.{u} J K).obj B')
@@ -160,15 +157,15 @@ private def additiveKernelIso [RepresentablyFlat F]
     [IsIso (adjointMap (J := J) (K := K) F middle)]
     [IsIso (adjointMap (J := J) (K := K) F target)] :
     (F.sheafPullback AddCommGrpCat.{u} J K).obj
-        ((SheafOfModules.toSheaf (ringSheaf J P)).obj (KernelIdeal.sheaf alpha)) ≅
-      (SheafOfModules.toSheaf (ringSheaf K P')).obj (KernelIdeal.sheaf alpha') :=
+        ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P)).obj (KernelIdeal.sheaf alpha)) ≅
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P')).obj (KernelIdeal.sheaf alpha') :=
   (F.sheafPullback AddCommGrpCat.{u} J K).mapIso (KernelIdeal.underlyingKernelIso alpha) ≪≫
     CategoryTheory.Limits.PreservesKernel.iso (F.sheafPullback AddCommGrpCat.{u} J K)
-      ((SheafOfModules.toSheaf (ringSheaf J P)).map (KernelIdeal.map alpha)) ≪≫
+      ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P)).map (KernelIdeal.map alpha)) ≪≫
     CategoryTheory.Limits.kernel.mapIso
       ((F.sheafPullback AddCommGrpCat.{u} J K).map
-        ((SheafOfModules.toSheaf (ringSheaf J P)).map (KernelIdeal.map alpha)))
-      ((SheafOfModules.toSheaf (ringSheaf K P')).map (KernelIdeal.map alpha'))
+        ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P)).map (KernelIdeal.map alpha)))
+      ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm P')).map (KernelIdeal.map alpha'))
       (additiveVerticalIso F middle) (additiveVerticalIso F target)
       (additive_square F middle target square) ≪≫
     (KernelIdeal.underlyingKernelIso alpha').symm
@@ -185,22 +182,6 @@ variable [IsIso (adjointMap (J := J) (K := K) F middle)]
 variable [IsIso (adjointMap (J := J) (K := K) F target)]
 
 end Reverse
-
-section Canonical
-
-variable {O₂ O₃ : Sheaf J CommRingCat.{u}}
-
-/-- The inverse-image morphism obtained by applying ring-sheaf pullback. -/
-@[stacks 08TM "inverse-image ring-sheaf morphism"]
-abbrev pullbackMap (alpha : O₂ ⟶ O₃) :
-    (ringPullback
-        (J := J) (K := K) F).obj O₂ ⟶
-      (ringPullback
-        (J := J) (K := K) F).obj O₃ :=
-  (ringPullback
-    (J := J) (K := K) F).map alpha
-
-end Canonical
 
 end InverseImage
 end Conormal

@@ -52,7 +52,7 @@ theorem inverseUpdate_isUniqueWeightedMinimizer
         IsMinOn objective feasibleSet Hhat → Hhat = Hbar := by
   have hBfgs : symmetrizedBroydenLimit H y s s = inverseUpdate H y s := by
     rw [Broyden.symmetrizedLimit_eq_dfp H y s hH, DFP.update_eq_inverseUpdate_swap]
-  simpa [hBfgs, satisfiesQuasiNewtonEquation, satisfiesQuasiNewtonEquationHessianForm] using
+  simpa [hBfgs, satisfiesQuasiNewtonEquation, satisfiesQuasiNewtonEquation] using
     (Broyden.symmetrizedLimit_isUniqueWeightedMinimizer H M s y s hH hM hMdet hsy hMs)
 
 /-- For symmetric `H` and symmetric nonsingular `M`, if `sᵀy > 0` and `M s = M⁻¹ y`,

@@ -261,11 +261,7 @@ theorem isMoorePenroseInverse_normalEquation
       rw [normalEquationInverseCompAdjoint, ← comp_assoc, hcancel, one_def, id_comp]
     exact congrArg (fun A : 𝓚 →L[ℝ] 𝓗 ↦ A y) hcomp
 
-/-- Registers the normal-equation formula for the Moore-Penrose inverse when
-`T.adjoint ∘L T` is a unit. -/
-instance instIsMoorePenroseInverseNormalEquation (T : 𝓗 →L[ℝ] 𝓚) [Fact (IsUnit (T.adjoint ∘L T))] :
-    IsMoorePenroseInverse T ((T.adjoint ∘L T).inverse ∘L T.adjoint) :=
-  isMoorePenroseInverse_normalEquation T
+attribute [instance] ContinuousLinearMap.isMoorePenroseInverse_normalEquation
 
 omit [CompleteSpace 𝓚] in
 /-- Each point in `range T` has a preimage lying in `(ker T)ᗮ`. -/
@@ -612,6 +608,7 @@ noncomputable def partialPseudoInverseOnRange
     (K : H₁ →L[𝕜] H₂) : K.range →ₗ[𝕜] H₁ :=
   K.kerᗮ.subtype ∘ₗ (K.partialPseudoInverse ∘ₗ Submodule.inclusion le_sup_left)
 
+omit [CompleteSpace H₂] in
 /-- Applying `K` to `K.partialPseudoInverse g` recovers the
 `K.range` component of `g`. -/
 private theorem kerOrthogonalRangeRestrict_partialPseudoInverse

@@ -136,7 +136,8 @@ theorem nonempty_linearEquiv_int_iff_exists_ne_zero_generator (x₀ : M)
     refine ⟨e.symm 1, fun h0 => ?_, ?_⟩
     · have hone : (1 : ℤ) = 0 := by rw [← e.apply_symm_apply 1, h0, map_zero]
       exact one_ne_zero hone
-    · refine (isUnit_apply_iff_bijective_zsmul e (e.symm 1)).mp ?_
+    · refine (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
+        e (e.symm 1)).mp ?_
       rw [e.apply_symm_apply 1]
       exact isUnit_one
   · rintro ⟨z, hz, -⟩

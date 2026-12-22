@@ -58,7 +58,7 @@ noncomputable def idIso (O : Sheaf J CommRingCat.{max u v}) :
         ringedSiteModuleCategory J O ⥤ ringedSiteModuleCategory J O) ≅
       restriction (𝟙 O) :=
   SheafOfModules.Restriction.idIso'
-    (ringSheafMap (𝟙 O))
+    (Sheaf.ringSheafOfCommMap (𝟙 O))
     ((sheafCompose J (forget₂ CommRingCat RingCat)).map_id O)
 
 /-- The canonical comparison from two successive square restrictions to restriction along
@@ -69,7 +69,7 @@ noncomputable def compIso
     (a : O₁ ⟶ O₁') (a' : O₁' ⟶ O₁'') :
     restriction a' ⋙ restriction a ≅ restriction (a ≫ a') :=
   SheafOfModules.Restriction.compIso'
-    (ringSheafMap a) (ringSheafMap a') (ringSheafMap (a ≫ a'))
+    (Sheaf.ringSheafOfCommMap a) (Sheaf.ringSheafOfCommMap a') (Sheaf.ringSheafOfCommMap (a ≫ a'))
     ((sheafCompose J (forget₂ CommRingCat RingCat)).map_comp a a')
 
 namespace Complex

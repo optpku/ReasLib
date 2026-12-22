@@ -126,8 +126,7 @@ private theorem tendsto_withRealDensity_cutoffTail_zero
     exact
       ((hHm_meas measurableSet_Ici).inter (hHm_meas measurableSet_Iio)).compl.nullMeasurableSet
   have hs_anti : Antitone s := by
-    intro m n hmn ω hω
-    intro hωm
+    intro m n hmn ω hω hωm
     have h_lower_n : (1 : ℝ) / (n + 1) ≤ Hm ω := by
       exact le_trans (Nat.one_div_le_one_div hmn) hωm.1
     have h_upper_n : Hm ω < n + 1 := by
@@ -514,7 +513,7 @@ almost-everywhere classes. -/
     (hH_int : Integrable H μ) (hH_pos : ∀ᵐ ω ∂μ, 0 < H ω) {f g : Ω →ₘ[μ] E} :
     weightedTruncDist μ H f g = 0 ↔ f = g := by
   let ν := Measure.withRealDensity μ H
-  refine ⟨fun hfg ↦ ?_, fun hfg ↦ by simpa [hfg] using weightedTruncDist_self μ H f⟩
+  refine ⟨fun hfg ↦ ?_, fun hfg ↦ by simp [hfg]⟩
   have h_int := integrable_weightedTruncDist μ H hH_int f g
   have h_nonneg :
       0 ≤ᵐ[ν] fun ω ↦ min (1 : ℝ) (dist (f ω) (g ω)) := by
@@ -730,7 +729,7 @@ theorem tendsto_weightedTruncDist_iff_tendstoInMeasure_withRealDensity
       TendstoInMeasure (Measure.withRealDensity μ H) (fun n ω ↦ fSeq n ω) atTop f := by
   let ν := Measure.withRealDensity μ H
   -- Local instance justification (proof-local temporary data): The real deviation criterion needs finiteness of the weighted measure.
-  letI : IsFiniteMeasure ν := isFiniteMeasure_withDensity_ofReal hH_int.hasFiniteIntegral
+  let : IsFiniteMeasure ν := isFiniteMeasure_withDensity_ofReal hH_int.hasFiniteIntegral
   refine ⟨fun hdist ↦ ?_, fun h_meas ↦ ?_⟩
   · refine (tendstoInMeasure_iff_measureReal_dist).2 ?_
     intro ε hε
@@ -840,13 +839,13 @@ theorem tendsto_weightedTruncDist_iff_tendstoInMeasureOnFiniteMeasureSets
   · have h_weightedHm : TendstoInMeasure (Measure.withRealDensity μ Hm) (fun n ω ↦ fSeq n ω) atTop f := by
       simpa [h_weighted_eq] using h_weighted
     -- Local instance justification (proof-local temporary data): The real deviation criterion uses finiteness of this measure.
-    letI : IsFiniteMeasure (Measure.withRealDensity μ Hm) :=
+    let : IsFiniteMeasure (Measure.withRealDensity μ Hm) :=
       isFiniteMeasure_withDensity_ofReal hHm_int.hasFiniteIntegral
     have h_weighted_real := (tendstoInMeasure_iff_measureReal_dist.1 h_weightedHm)
     rw [tendstoInMeasureOnFiniteMeasureSets_iff_forall_measurable]
     intro A hA hA_fin
     -- Local instance justification (proof-local temporary data): The real deviation criterion uses finiteness of this measure.
-    letI : IsFiniteMeasure (μ.restrict A) := isFiniteMeasure_restrict.2 hA_fin.ne
+    let : IsFiniteMeasure (μ.restrict A) := isFiniteMeasure_restrict.2 hA_fin.ne
     refine (tendstoInMeasure_iff_measureReal_dist).2 ?_
     intro ε hε
     refine Metric.tendsto_atTop.2 ?_
@@ -912,7 +911,7 @@ theorem tendsto_weightedTruncDist_iff_tendstoInMeasureOnFiniteMeasureSets
   · have h_local_meas := (tendstoInMeasureOnFiniteMeasureSets_iff_forall_measurable μ).1 h_local
     have h_weightedHm : TendstoInMeasure (Measure.withRealDensity μ Hm) (fun n ω ↦ fSeq n ω) atTop f := by
       -- Local instance justification (proof-local temporary data): The real deviation criterion uses finiteness of this measure.
-      letI : IsFiniteMeasure (Measure.withRealDensity μ Hm) :=
+      let : IsFiniteMeasure (Measure.withRealDensity μ Hm) :=
         isFiniteMeasure_withDensity_ofReal hHm_int.hasFiniteIntegral
       refine (tendstoInMeasure_iff_measureReal_dist).2 ?_
       intro ε hε
@@ -943,7 +942,7 @@ theorem tendsto_weightedTruncDist_iff_tendstoInMeasureOnFiniteMeasureSets
           exact ENNReal.mul_lt_top ENNReal.coe_lt_top (measure_lt_top (Measure.withRealDensity μ Hm) B)
         exact lt_of_le_of_lt hB_enn h_rhs_lt_top
       -- Local instance justification (proof-local temporary data): The real deviation criterion uses finiteness of this measure.
-      letI : IsFiniteMeasure (μ.restrict B) := isFiniteMeasure_restrict.2 hB_finite.ne
+      let : IsFiniteMeasure (μ.restrict B) := isFiniteMeasure_restrict.2 hB_finite.ne
       have h_localB : TendstoInMeasure (μ.restrict B) (fun n ω ↦ fSeq n ω) atTop f :=
         h_local_meas B hB_meas hB_finite
       have h_localB_real := (tendstoInMeasure_iff_measureReal_dist.1 h_localB)
@@ -1005,6 +1004,7 @@ theorem tendsto_weightedTruncDist_iff_tendstoInMeasure
     hH_int hH_pos]
   exact tendstoInMeasureOnFiniteMeasureSets_iff_mathlib_tendstoInMeasure μ
 
+omit [MeasurableSpace E] [BorelSpace E] [TopologicalSpace.SeparableSpace E] in
 /-- A Cauchy sequence in the weighted truncated metric admits a strict
 subsequence with geometrically small successive weighted distances. -/
 private lemma exists_strictMono_subsequence_geometric_weightedTruncDist
@@ -1093,7 +1093,7 @@ private lemma ae_exists_limit_of_fastWeightedSubsequence [CompleteSpace E]
       weightedBadSet_le_geometric_of_fastSubsequence
         (μ := μ) (H := H) hH_int (u := u) (ns := ns) hstep k
   have hgeom_ne_top : ∑' k, ((1 / 2 : ℝ≥0∞) ^ k) ≠ ∞ := by
-    simpa [one_div, ENNReal.tsum_geometric_two]
+    simp [one_div]
   have hbad_ne_top : ∑' k, ν (bad k) ≠ ∞ := by
     exact ne_top_of_le_ne_top hgeom_ne_top (ENNReal.tsum_le_tsum hbad_le)
   have h_bad_limsup : ν (limsup bad atTop) = 0 :=
@@ -1187,7 +1187,7 @@ theorem weightedTruncMetricSpace_complete [CompleteSpace E]
     @CompleteSpace (Ω →ₘ[μ] E)
       (weightedTruncMetricSpace μ H hH_int hH_pos).toUniformSpace := by
   -- Local instance justification (defeq pin): the sequential metric lemmas use the metric selected by μ and H.
-  letI : MetricSpace (Ω →ₘ[μ] E) := weightedTruncMetricSpace μ H hH_int hH_pos
+  let : MetricSpace (Ω →ₘ[μ] E) := weightedTruncMetricSpace μ H hH_int hH_pos
   refine Metric.complete_of_cauchySeq_tendsto fun u hu ↦ ?_
   have hu_weighted :
       ∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N, weightedTruncDist μ H (u m) (u n) < ε := by

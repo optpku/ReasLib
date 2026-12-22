@@ -1295,7 +1295,7 @@ theorem branchingDiffusion_increment_fourth_moment
           rw [hY.toKernelTransitions.map_pair_eq_compProd x s t]
     _ = ∫ y, ∫ z, (((z : ℝ) - (y : ℝ)) ^ 4) ∂κ t y ∂(μ.map (Y s)) := by
           -- Local instance justification (proof-local temporary data): the composition-product integral requires the S-finite instance for the lag kernel derived from the realization.
-          letI : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
+          let : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
           simpa [F] using
             (MeasureTheory.Measure.integral_compProd (μ := μ.map (Y s)) (κ := κ t) hcomp_int)
     _ = ∫ y, (24 * (y : ℝ) * (t : ℝ) ^ 3 + 12 * (y : ℝ) ^ 2 * (t : ℝ) ^ 2)

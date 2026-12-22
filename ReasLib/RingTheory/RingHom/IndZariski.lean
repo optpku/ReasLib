@@ -47,22 +47,22 @@ theorem localIso_iff {R S : CommRingCat.{u}} (f : R ⟶ S) :
 instance localIso_respectsIso : CommRingCat.localIso.RespectsIso := by
   refine RespectsIso.mk _ ?_ ?_
   · intro R S T e f hf
-    letI := e.hom.hom.toAlgebra
-    letI := f.hom.toAlgebra
-    letI := (f.hom.comp e.hom.hom).toAlgebra
-    haveI : IsScalarTower R S T := .of_algebraMap_eq' rfl
-    haveI : Algebra.IsStandardOpenImmersion R S :=
+    let := e.hom.hom.toAlgebra
+    let := f.hom.toAlgebra
+    let := (f.hom.comp e.hom.hom).toAlgebra
+    have : IsScalarTower R S T := .of_algebraMap_eq' rfl
+    have : Algebra.IsStandardOpenImmersion R S :=
       .of_bijective e.commRingCatIsoToRingEquiv.bijective
-    haveI : Algebra.IsLocalIso S T := hf
+    have : Algebra.IsLocalIso S T := hf
     exact Algebra.IsLocalIso.trans R S T
   · intro R S T e f hf
-    letI := f.hom.toAlgebra
-    letI := e.hom.hom.toAlgebra
-    letI := (e.hom.hom.comp f.hom).toAlgebra
-    haveI : IsScalarTower R S T := .of_algebraMap_eq' rfl
-    haveI : Algebra.IsStandardOpenImmersion S T :=
+    let := f.hom.toAlgebra
+    let := e.hom.hom.toAlgebra
+    let := (e.hom.hom.comp f.hom).toAlgebra
+    have : IsScalarTower R S T := .of_algebraMap_eq' rfl
+    have : Algebra.IsStandardOpenImmersion S T :=
       .of_bijective e.commRingCatIsoToRingEquiv.bijective
-    haveI : Algebra.IsLocalIso R S := hf
+    have : Algebra.IsLocalIso R S := hf
     exact Algebra.IsLocalIso.trans R S T
 
 end CommRingCat
@@ -101,21 +101,21 @@ variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 private theorem isLocalIso_ulift [Algebra.IsLocalIso R A] :
     @Algebra.IsLocalIso (ULift.{v} R) (ULift.{u} A) _ _
       ((algebraMap R A).ulift.{v, u}).toAlgebra := by
-  letI : Algebra (ULift.{v} R) R := ULift.ringEquiv.toRingHom.toAlgebra
-  letI : Algebra A (ULift.{u} A) := ULift.ringEquiv.symm.toRingHom.toAlgebra
-  letI : Algebra (ULift.{v} R) A :=
+  let : Algebra (ULift.{v} R) R := ULift.ringEquiv.toRingHom.toAlgebra
+  let : Algebra A (ULift.{u} A) := ULift.ringEquiv.symm.toRingHom.toAlgebra
+  let : Algebra (ULift.{v} R) A :=
     ((algebraMap R A).comp ULift.ringEquiv.toRingHom).toAlgebra
-  letI : Algebra (ULift.{v} R) (ULift.{u} A) :=
+  let : Algebra (ULift.{v} R) (ULift.{u} A) :=
     ((algebraMap R A).ulift.{v, u}).toAlgebra
-  haveI := IsScalarTower.of_algebraMap_eq'
+  have := IsScalarTower.of_algebraMap_eq'
     (R := ULift.{v} R) (S := R) (A := A) (by rfl)
-  haveI := IsScalarTower.of_algebraMap_eq'
+  have := IsScalarTower.of_algebraMap_eq'
     (R := ULift.{v} R) (S := A) (A := ULift.{u} A) (by rfl)
-  haveI : Algebra.IsStandardOpenImmersion (ULift.{v} R) R :=
+  have : Algebra.IsStandardOpenImmersion (ULift.{v} R) R :=
     .of_bijective ULift.ringEquiv.bijective
-  haveI : Algebra.IsStandardOpenImmersion A (ULift.{u} A) :=
+  have : Algebra.IsStandardOpenImmersion A (ULift.{u} A) :=
     .of_bijective ULift.ringEquiv.symm.bijective
-  haveI : Algebra.IsLocalIso (ULift.{v} R) A :=
+  have : Algebra.IsLocalIso (ULift.{v} R) A :=
     .trans (ULift.{v} R) R A
   exact Algebra.IsLocalIso.trans (ULift.{v} R) A (ULift.{u} A)
 

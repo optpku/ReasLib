@@ -20,8 +20,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -85,7 +84,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collar_metric_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
+protected theorem Internal.collar_metric_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
     riemannianEDistOf (I := I3) g x y = riemannianEDistOf (I := I3) g y x := by
   let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_comm
@@ -190,11 +189,10 @@ theorem collar_axial_edist_le (C : CylinderReference)
             (ENNReal.ofReal_mul (Real.sqrt_nonneg _)).symm
   rcases le_total 0 k with h0 | hk0
   · have h1 := key (a := 0) (b := k) h0 ⟨by linarith, by linarith⟩ hk
-    rw [collar_metric_edist_comm (g 0) (F (p, 0)) (F (p, k))] at h1
+    rw [Internal.collar_metric_edist_comm (g 0) (F (p, 0)) (F (p, k))] at h1
     simpa [abs_of_nonneg h0] using h1
   · have h1 := key (a := k) (b := 0) hk0 hk ⟨by linarith, by linarith⟩
     simpa [abs_of_nonpos hk0] using h1
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

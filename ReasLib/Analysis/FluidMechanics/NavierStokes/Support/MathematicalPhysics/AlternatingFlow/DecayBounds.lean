@@ -164,13 +164,13 @@ lemma piece_decay : ∃ C : (Machine × List ℕ) × ℕ → ℕ, Computable C �
 lemma pulse_scaled : Scaled (fun _ : Unit => fun _ => 1) (fun _ _ => Profiles.pulse) := by
   have hclock := transition_scaled.affine (fun _ _ => zero_le_one) (fun _ _ => 2)
     (fun _ _ => -1/2) (fun _ => 2) (Computable.const 2) (by intros; norm_num)
-  have he : (fun t => Real.smoothTransition (2 * t + -1/2)) = Profiles.clock := by
-    funext t; unfold Profiles.clock; congr 1; ring
+  have he : (fun t => Real.smoothTransition (2 * t + -1/2)) = OAI.transitionClock := by
+    funext t; unfold OAI.transitionClock; congr 1; ring
   obtain ⟨hs,C,hC,hc⟩ := hclock
   refine ⟨fun _ _ => Profiles.pulse_smooth, fun z => C ((),z.2+1),
     hC.comp ((Computable.const ()).pair (Computable.succ.comp Computable.snd)), fun a r n x => ?_⟩
   rw [he] at hc
-  change ‖iteratedFDeriv ℝ r (deriv Profiles.clock) x‖ ≤ _
+  change ‖iteratedFDeriv ℝ r (deriv OAI.transitionClock) x‖ ≤ _
   simpa [one_pow, norm_iteratedFDeriv_eq_norm_iteratedDeriv, iteratedDeriv_succ'] using hc () (r+1) 0 x
 
 lemma pulsePiece_decay : ∃ C : (Machine × List ℕ) × ℕ → ℕ, Computable C ∧ ∀ M w r n z,

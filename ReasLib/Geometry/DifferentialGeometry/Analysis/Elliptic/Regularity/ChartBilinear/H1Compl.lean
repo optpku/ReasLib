@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Weighted
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -81,29 +80,6 @@ structure ChartBilinearH1ComplData
         ∂(volume : Measure EuclN)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chart_bilinear_identity_h1Compl
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartial i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.uChart y * ψ y
-      ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.fChart y * ψ y
-      ∂(volume : Measure EuclN) :=
-  D.variational_identity ψ hψ hψ_cs hψ_support
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma densityOnEuclid_bounded_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -124,7 +100,6 @@ lemma densityOnEuclid_continuousOn (g : SmoothRiemannianMetric I M) (α : M) :
   (densityOnEuclid_contDiffOn (I := I) g α).continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hK_meas _hK_meas (since := "2026-12-15")]
 theorem volume_restrict_compact_le_chartPulledWeightedMeasure
     [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} (α : M)

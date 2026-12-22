@@ -29,7 +29,10 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FormallyUnramified
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.KernelIdeal
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
 
@@ -62,4 +65,3 @@ noncomputable def pullbackHom {S : Scheme.{u}} {X Y W W' : AlgebraicSpace S}
     (Category.comp_id (iW ≫ fW))
 
 end AlgebraicGeometry.AlgebraicSpace.IsUniversalFirstOrder
-

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_insertedMetric_core_sectionalCurvature_pos (A : ℝ) (hA : 0 < A) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ (B : ℝ) (hAB : 2 * A < B) (η : ℝ) (hη : 0 < η)

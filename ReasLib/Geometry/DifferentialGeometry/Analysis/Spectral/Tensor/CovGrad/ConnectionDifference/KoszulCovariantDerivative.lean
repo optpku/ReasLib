@@ -12,9 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -38,28 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensorSectionMDiffAt_curriedSection_apply_local
-    (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) s
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SModel s ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SSpace s I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
 
 private def bilinEvalFn (V : Π b : M, Tensor0SSpace 2 I b)
     (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
@@ -111,7 +87,7 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
   set W₁ : Π b : M, Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (Y b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    tensorSectionMDiffAt_curriedSection_apply_local (I := I) (M := M) 1 V hV Y
+    Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1 V hV Y
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 1 V hV Y v ![Z x]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
@@ -181,7 +157,7 @@ theorem covGrad02_unitModel_eval_eq_leibnizDefect
   rw [tensorCovDerivAt_def (I := I) (M := M) g₀ 0 2 S x
     (tangentSpaceModelContinuousLinearEquiv (I := I) x v)]
   rw [ContinuousLinearEquiv.symm_apply_apply]
-  rw [covDeriv_unit_eval_eq (I := I) (M := M) g₀ 2 S.toSection x v]
+  rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ 2 S.toSection x v]
   exact tensor0SCovariantDerivative02_consEval_leibnizDefect (I := I) (M := M) g₀
     (unitEvalSection (I := I) (M := M) g₀ 2 S) hV Y Z v
 

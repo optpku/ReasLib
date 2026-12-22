@@ -117,7 +117,7 @@ private theorem lateral_band_eq_of_disjoint_caps {M : Type*}
           · exact disjoint_left.mp hdis hxcap.1 hx₁
           · exact hx.2 (Or.inl (hcap₀.subset ⟨hxF, hxcap.1⟩))) with h | h
       · have hDsub : D ⊆ D₀ := hclO ▸ closure_minimal h hD₀
-        obtain ⟨x, hx⟩ := hannD.ends_nonempty.2
+        obtain ⟨x, hx⟩ := hannD.boundaries_nonempty.2
         exact (disjoint_left.mp hdis (hDsub (hannD.second_subset hx))
           (hcap₁.superset hx).2).elim
       · exact h
@@ -137,7 +137,7 @@ private theorem lateral_band_eq_of_disjoint_caps {M : Type*}
           · exact disjoint_left.mp hdis hx₀ hxcap.1
           · exact hx.2 (Or.inr (hcap₁.subset ⟨hxF, hxcap.1⟩))) with h | h
       · have hDsub : D ⊆ D₁ := hclO ▸ closure_minimal h hD₁
-        obtain ⟨x, hx⟩ := hannD.ends_nonempty.1
+        obtain ⟨x, hx⟩ := hannD.boundaries_nonempty.1
         exact (disjoint_left.mp hdis (hcap₀.superset hx).2
           (hDsub (hannD.first_subset hx))).elim
       · exact h
@@ -228,7 +228,7 @@ theorem IsPLCellOn.image_lateral_eq_of_same_ends {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hAP : A ⊆ u '' P := hAB.trans (hB ▸ image_mono hfront)
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn

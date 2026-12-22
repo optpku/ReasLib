@@ -16,14 +16,14 @@ open Set ShearFlows MeasureTheory
 open scoped Topology Interval BigOperators BoundedContinuousFunction
 
 private def scalarPathEvaluation {T : ℝ} (k : ℕ) (t : Icc (0 : ℝ) T) (x : Plane) :
-    WeaklySingular.Path (Jet k) T →L[ℝ] ℝ :=
+    WeaklySingular.Path (PlaneJet k) T →L[ℝ] ℝ :=
   (BoundedContinuousFunction.evalCLM ℝ x).comp
     ((BoundedSpatialJets.functionMap Plane ℝ k).comp
       ((ContinuousMap.evalCLM ℝ t).comp
-        (WeaklySingular.pathEquiv (Jet k) T).toContinuousLinearEquiv.toContinuousLinearMap))
+        (WeaklySingular.pathEquiv (PlaneJet k) T).toContinuousLinearEquiv.toContinuousLinearMap))
 
 @[simp] private theorem scalarPathEvaluation_apply {T : ℝ} (k : ℕ)
-    (t : Icc (0 : ℝ) T) (x : Plane) (u : WeaklySingular.Path (Jet k) T) :
+    (t : Icc (0 : ℝ) T) (x : Plane) (u : WeaklySingular.Path (PlaneJet k) T) :
     scalarPathEvaluation k t x u = BoundedSpatialJets.function Plane ℝ k (u t) x := rfl
 
 namespace CompatibleData
@@ -79,7 +79,7 @@ theorem solution_initial {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (x : Plane) :
     D.solution hT hν ⟨0, le_rfl, hT⟩ x = BoundedSpatialJets.function Plane ℝ 0 (D.initial 0) x := by
   let t₀ : Icc (0 : ℝ) T := ⟨0, le_rfl, hT⟩
-  have he := congrArg (fun u : WeaklySingular.Path (Jet 0) T => u t₀)
+  have he := congrArg (fun u : WeaklySingular.Path (PlaneJet 0) T => u t₀)
     (D.solutionJet_heat_form hT hν 0)
   change D.solutionJet hT hν 0 t₀ = initialHeatPath hν 0 (D.initial 1) t₀ +
     heatSourcePath hT hν 0 (D.effectiveSource hT hν 0) t₀ at he
@@ -87,7 +87,7 @@ theorem solution_initial {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
   simp only [t₀, mul_zero, PlaneHeat.evolutionOperator_initial, ContinuousLinearMap.id_apply,
     intervalIntegral.integral_same, add_zero] at he
   have hJ := D.initial_truncate 0 1 (by omega)
-  have hs := congrArg (fun J : Jet 0 => BoundedSpatialJets.function Plane ℝ 0 J x) (he.trans hJ)
+  have hs := congrArg (fun J : PlaneJet 0 => BoundedSpatialJets.function Plane ℝ 0 J x) (he.trans hJ)
   exact (D.solutionJet_function hT hν 0 t₀ x).symm.trans hs
 
 end CompatibleData

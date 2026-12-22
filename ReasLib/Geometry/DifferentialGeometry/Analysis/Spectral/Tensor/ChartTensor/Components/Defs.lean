@@ -24,7 +24,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -323,28 +322,14 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E) (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tensorTrivProj_contMDiffOn_chart_source
+lemma tensorTrivProj_contMDiffOn_chart_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) :
     ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (tensorTrivProj (I := I) (M := M) g r s S α)
       ((chartAt H α).source) := by
   classical
-  have hbase := rs_baseSet_eq_chart_source' (I := I) (M := M) α r s
+  have hbase := Tensor0SBundle.tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=

@@ -2,7 +2,6 @@
 Project repository: https://github.com/optpku/ReasLib
 -/
 
-
 /-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -148,12 +147,6 @@ theorem f_proper
   ne_bot := h.f_ne_bot
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
-/-- The smooth term of a composite smooth minimization problem is proper. -/
-theorem instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem
-    (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
-    IsProperExtendedRealFunction f :=
-  h.f_proper
-
 /-- The nonsmooth term of a composite smooth minimization problem is proper. -/
 theorem instIsProperExtendedRealFunctionRight
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
@@ -190,7 +183,6 @@ lemma objective_eq_optimalValue_of_mem_optimalSet
   · exact h.optimal_value_isGLB.1 ⟨x, rfl⟩
 
 end IsCompositeSmoothMinimizationProblem
-
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -263,7 +255,6 @@ theorem IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem
           exact h_problem.optimal_value_isGLB.right <| by
             rintro _ ⟨x, hxC, rfl⟩
             exact hb ⟨x, by simp [extendedIndicator, hxC]⟩ }
-
 
 end
 

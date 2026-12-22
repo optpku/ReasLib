@@ -45,6 +45,29 @@ theorem halfSpaceOneLift_eq (t : ℝ) :
   change max t 0 = max 0 t
   exact max_comm _ _
 
+theorem t2Space_euclideanHalfSpace_one : T2Space (EuclideanHalfSpace 1) :=
+  T2Space.of_injective_continuous (f := Subtype.val) Subtype.val_injective continuous_subtype_val
+
+theorem sigmaCompactSpace_euclideanHalfSpace_one : SigmaCompactSpace (EuclideanHalfSpace 1) :=
+  IsClosed.sigmaCompactSpace
+    (isClosed_Ici.preimage (EuclideanSpace.proj (𝕜 := ℝ) 0).continuous)
+
+theorem zero_mem_boundary_halfSpaceOne :
+    (0 : EuclideanHalfSpace 1) ∈ (𝓡∂ 1).boundary (EuclideanHalfSpace 1) := by
+  change (Subtype.val (0 : EuclideanHalfSpace 1)) ∈ frontier (range Subtype.val)
+  rw [range_euclideanHalfSpace, frontier_halfSpace]
+  rfl
+
+theorem halfSpaceOneLift_coordinate (t : ℝ) : (halfSpaceOneLift t).1 0 = max t 0 := rfl
+
+theorem halfSpaceOneLift_eq_self (t : EuclideanHalfSpace 1) :
+    halfSpaceOneLift (t.1 0) = t := by
+  rw [halfSpaceOneLift_eq]
+  have heq : (⟨max 0 (t.1 0), le_max_left 0 (t.1 0)⟩ : Ici (0 : ℝ)) =
+      halfSpaceOneHomeomorph t := Subtype.ext (max_eq_right t.2)
+  rw [heq]
+  exact halfSpaceOneHomeomorph.symm_apply_apply t
+
 theorem contMDiffOn_halfSpaceOneLift :
     ContMDiffOn 𝓘(ℝ) (𝓡∂ 1) ∞ halfSpaceOneLift (Ici 0) := by
   let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)

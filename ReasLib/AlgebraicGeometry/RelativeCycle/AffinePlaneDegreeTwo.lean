@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.AlgebraicGeometry.AffineSpace
@@ -44,34 +45,25 @@ universe u
 
 namespace AlgebraicGeometry.AffinePlaneDegreeTwo
 
-/-- The affine plane `X = 𝔸(2; Spec k)`. -/
-abbrev plane (k : Type u) [Field k] : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 2); Spec (.of k))
-
 /-- The structure morphism `X ⟶ Spec k`. -/
-abbrev planeHom (k : Type u) [Field k] : plane k ⟶ Spec (.of k) :=
-  plane k ↘ Spec (.of k)
+abbrev planeHom (k : Type u) [Field k] : Scheme.affineSpaceOfRing 2 k ⟶ Spec (.of k) :=
+  Scheme.affineSpaceOfRing 2 k ↘ Spec (.of k)
 
 /-- The structure morphism of the affine plane is locally of finite type. -/
 instance instLocallyOfFiniteType_planeHom (k : Type u) [Field k] :
     LocallyOfFiniteType (planeHom k) :=
   inferInstance
 
-/-- The affine plane over a field is locally Noetherian. -/
-instance instIsLocallyNoetherian_plane (k : Type u) [Field k] :
-    IsLocallyNoetherian (plane k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (planeHom k)
-
 /-- The fibre product `W = X ×_S X`. -/
 abbrev square (k : Type u) [Field k] : Scheme.{u} :=
   pullback (planeHom k) (planeHom k)
 
 /-- The first projection `W ⟶ X`. -/
-abbrev fst (k : Type u) [Field k] : square k ⟶ plane k :=
+abbrev fst (k : Type u) [Field k] : square k ⟶ Scheme.affineSpaceOfRing 2 k :=
   pullback.fst (planeHom k) (planeHom k)
 
 /-- The second projection `W ⟶ X`. -/
-abbrev snd (k : Type u) [Field k] : square k ⟶ plane k :=
+abbrev snd (k : Type u) [Field k] : square k ⟶ Scheme.affineSpaceOfRing 2 k :=
   pullback.snd (planeHom k) (planeHom k)
 
 /-- The structure morphism `W ⟶ Spec k`. -/
@@ -93,11 +85,11 @@ abbrev involution (k : Type u) [Field k] : square k ⟶ square k :=
   (pullbackSymmetry (planeHom k) (planeHom k)).hom
 
 /-- The `u`-coordinate on the affine plane. -/
-def planeCoordU (k : Type u) [Field k] : Γ(plane k, ⊤) :=
+def planeCoordU (k : Type u) [Field k] : Γ(Scheme.affineSpaceOfRing 2 k, ⊤) :=
   AffineSpace.coord (Spec (.of k)) (ULift.up (0 : Fin 2))
 
 /-- The `v`-coordinate on the affine plane. -/
-def planeCoordV (k : Type u) [Field k] : Γ(plane k, ⊤) :=
+def planeCoordV (k : Type u) [Field k] : Γ(Scheme.affineSpaceOfRing 2 k, ⊤) :=
   AffineSpace.coord (Spec (.of k)) (ULift.up (1 : Fin 2))
 
 /-- The total space `X_W = W ×_S X`. -/
@@ -176,7 +168,7 @@ private theorem section_fiberPoint_dimension {X S : Scheme.{u}} (f : X ⟶ S)
     refine ⟨r, (t.residueFieldMap p).hom.injective ?_⟩
     rw [Scheme.residueFieldMap_comp] at hr
     exact hr
-  haveI : Algebra.IsAlgebraic
+  have : Algebra.IsAlgebraic
       ((Spec (S.residueField y)).residueField (q (t p)))
       ((f.fiber y).residueField (t p)) := ⟨fun a ↦ by
     obtain ⟨r, hr⟩ := hsur a
@@ -269,7 +261,8 @@ def symmetricSquareToBase (k : Type u) [Field k] :
     symmetricSquare k ⟶ Spec (.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k (invariantSubalgebra k)))
 
-private theorem toSymmetricSquare_comp_base (k : Type u) [Field k] :
+/-- The morphism `W ⟶ Sym²_S(X)` lies over `Spec k`. -/
+theorem toSymmetricSquare_comp (k : Type u) [Field k] :
     toSymmetricSquare k ≫ symmetricSquareToBase k = squareToBase k := by
   change (squareToSpecCoordRing k ≫ Spec.map (CommRingCat.ofHom
     (algebraMap (invariantSubalgebra k) (coordRing k)))) ≫
@@ -290,8 +283,8 @@ private theorem finiteType_invariantSubalgebra (k : Type u) [CommRing k] :
 /-- The symmetric square is locally Noetherian. -/
 instance instIsLocallyNoetherian_symmetricSquare (k : Type u) [Field k] :
     IsLocallyNoetherian (symmetricSquare k) := by
-  letI := finiteType_invariantSubalgebra k
-  letI := Algebra.FiniteType.isNoetherianRing k (invariantSubalgebra k)
+  let := finiteType_invariantSubalgebra k
+  let := Algebra.FiniteType.isNoetherianRing k (invariantSubalgebra k)
   exact inferInstanceAs (IsLocallyNoetherian (Spec (.of (invariantSubalgebra k))))
 
 /-- The structure morphism of the symmetric square is locally of finite type. -/
@@ -304,14 +297,9 @@ instance instLocallyOfFiniteType_symmetricSquareToBase (k : Type u) [Field k] :
 instance instLocallyOfFiniteType_toSymmetricSquare (k : Type u) [Field k] :
     LocallyOfFiniteType (toSymmetricSquare k) := by
   have : LocallyOfFiniteType (toSymmetricSquare k ≫ symmetricSquareToBase k) := by
-    rw [toSymmetricSquare_comp_base]
+    rw [toSymmetricSquare_comp]
     infer_instance
   exact locallyOfFiniteType_of_comp (toSymmetricSquare k) (symmetricSquareToBase k)
-
-/-- The morphism `W ⟶ Sym²_S(X)` lies over `Spec k`. -/
-theorem toSymmetricSquare_comp (k : Type u) [Field k] :
-    toSymmetricSquare k ≫ symmetricSquareToBase k = squareToBase k := by
-  exact toSymmetricSquare_comp_base k
 
 /-- The closed subscheme `V = Spec(k[u₁², v₁²])`, the image of the diagonal in
 `Sym²_S(X)` in characteristic 2. -/
@@ -342,23 +330,20 @@ theorem invariantToDiagonal_mem (k : Type u) [Field k] [CharP k 2]
       rw [← two_mul, htwo, zero_mul]
     rcases hy with rfl | rfl | rfl | rfl | rfl
     · change diagonalSubstitution k (genU1 k + genU2 k) ∈ diagonalSubalgebra k
-      simpa [diagonalSubstitution, genU1, genU2, hadd] using
-        (diagonalSubalgebra k).zero_mem
+      simp [diagonalSubstitution, genU1, genU2, hadd]
     · change diagonalSubstitution k (genU1 k * genU2 k) ∈ diagonalSubalgebra k
       simpa [diagonalSubstitution, diagonalSubalgebra, genU1, genU2, genV1, pow_two] using
         (Algebra.subset_adjoin (R := k)
           (by simp : genU1 k ^ 2 ∈ ({genU1 k ^ 2, genV1 k ^ 2} : Set (coordRing k))))
     · change diagonalSubstitution k (genV1 k + genV2 k) ∈ diagonalSubalgebra k
-      simpa [diagonalSubstitution, genV1, genV2, hadd] using
-        (diagonalSubalgebra k).zero_mem
+      simp [diagonalSubstitution, genV1, genV2, hadd]
     · change diagonalSubstitution k (genV1 k * genV2 k) ∈ diagonalSubalgebra k
       simpa [diagonalSubstitution, diagonalSubalgebra, genU1, genV1, genV2, pow_two] using
         (Algebra.subset_adjoin (R := k)
           (by simp : genV1 k ^ 2 ∈ ({genU1 k ^ 2, genV1 k ^ 2} : Set (coordRing k))))
     · change diagonalSubstitution k
           (genU1 k * genV1 k + genU2 k * genV2 k) ∈ diagonalSubalgebra k
-      simpa [diagonalSubstitution, genU1, genU2, genV1, genV2, hadd] using
-        (diagonalSubalgebra k).zero_mem
+      simp [diagonalSubstitution, genU1, genU2, genV1, genV2, hadd]
   exact h x.property
 
 /-- Restriction of the invariant subalgebra along the diagonal substitution. -/
@@ -376,7 +361,7 @@ def diagonalImageToSymmetricSquare (k : Type u) [Field k] [CharP k 2] :
 /-- The structure morphism of `W` is smooth. -/
 instance instSmooth_squareToBase (k : Type u) [Field k] : Smooth (squareToBase k) :=
   by
-  letI : Smooth (planeHom k) := by
+  let : Smooth (planeHom k) := by
     change Smooth (𝔸(ULift.{u} (Fin 2); Spec (.of k)) ↘ Spec (.of k))
     infer_instance
   exact inferInstanceAs (Smooth (snd k ≫ planeHom k))

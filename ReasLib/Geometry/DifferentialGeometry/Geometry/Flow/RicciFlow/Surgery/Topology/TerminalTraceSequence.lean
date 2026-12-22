@@ -28,25 +28,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem exists_stage_time_le_and_lt_succ (H : ObservedHistory.{u})
-    (last : Fin (H.eventCount + 1)) {c : ℝ} (hc : 0 ≤ c) :
-    ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ c ∧
-      ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ := by
-  by_cases hlast : H.time last ≤ c
-  · refine ⟨last, le_rfl, hlast, ?_⟩
-    intro j hj hl
-    exact False.elim ((not_lt_of_ge hl) (hj.trans_lt j.castSucc_lt_succ))
-  · have hclast : c < H.time last := lt_of_not_ge hlast
-    let t : Set.Icc (0 : ℝ) H.horizon :=
-      ⟨c, hc, hclast.le.trans (H.time_le_horizon_at last)⟩
-    refine ⟨H.activeStage t,
-      H.time_strictMono.le_iff_le.mp ((H.activeStage_time_le t).trans hclast.le),
-      H.activeStage_time_le t, ?_⟩
-    intro j hj _
-    by_contra h
-    have hsucc := H.le_activeStage t j.succ (le_of_not_gt h)
-    exact (not_lt_of_ge hsucc) (hj.trans_lt j.castSucc_lt_succ)
-
 private theorem exists_backwardPointTrace_or_recent_presented_cap_of_nonnegative_window
     (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
     {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
@@ -89,7 +70,7 @@ private theorem exists_backwardPointTrace_or_recent_presented_cap_of_nonnegative
         (S j hl b).neck.scale * (s - H.time j.succ) < 4 * θ ∧
         (S j hl b).neck.scale * (s - H.time j.succ) < 1 ∧
         s - θ / Q < H.time j.succ) := by
-  obtain ⟨first, hle, hfirst, hcross⟩ := H.exists_stage_time_le_and_lt_succ last hroom
+  obtain ⟨first, hle, hfirst, hcross⟩ := Internal.exists_stage_time_le_and_lt_succ H last hroom
   refine ⟨first, hle, hfirst, ?_⟩
   rcases H.exists_backwardPointTrace_or_recent_presented_cap_on_time_window first last hle G L hinit x
     hq hqQ hθsmall hbudget hcross hscalar
@@ -480,7 +461,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem exists_canonical_cap_scalar_contact_exclusion_of_high_curvature
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -601,7 +581,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 theorem exists_fixed_backward_window_at_scalar_derivative_contact
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -696,7 +675,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_scalar_derivative_contact_exclusion_near_high_curvature_caps
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
@@ -872,7 +850,7 @@ private theorem exists_backward_traces_on_set_or_recent_presented_cap_of_nonnega
         (S j hl b).neck.scale * (s - H.time j.succ) < 1 ∧
         s - θ / Q < H.time j.succ) := by
   classical
-  obtain ⟨first, hle, hfirst, hcross⟩ := exists_stage_time_le_and_lt_succ H last hroom
+  obtain ⟨first, hle, hfirst, hcross⟩ := Internal.exists_stage_time_le_and_lt_succ H last hroom
   refine ⟨first, hle, hfirst, ?_⟩
   by_cases hall : ∀ x ∈ K, Nonempty (BackwardPointTrace H first last hle x.val)
   · exact Or.inl hall
@@ -1114,7 +1092,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 theorem exists_fixed_backward_window_on_ball_at_scalar_derivative_contact
     (N : ℕ) (hN : 2 ≤ N) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -1272,7 +1249,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem exists_uniform_scalar_derivative_contact_exclusion_near_high_curvature_caps :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (N : ℕ), 4 ≤ N → ∀ (D r eps : ℝ),
     0 < eps → eps ≤ 1 / 1000 → StandardCap.transitionEnd + eps⁻¹ + 1 < r →
@@ -1401,7 +1377,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 private theorem exists_fixed_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
@@ -1565,7 +1540,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem exists_eventually_backward_window_on_bounded_scalar_ball_of_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →
     ∀ (N : ℕ), 4 ≤ N → ∀ (D r eps : ℝ),
@@ -1673,7 +1647,6 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
-
 
 theorem exists_eventually_backward_window_on_bounded_scalar_ball_at_scalar_derivative_contact :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ (R Amax : ℝ), 0 < R → 1 ≤ Amax →

@@ -368,15 +368,6 @@ private theorem iteratedFDeriv_centerR_eq_zero_of_notMem_tsupport
   exact iteratedFDeriv_eq_zero_of_notMem_tsupport
     (fun w : ℝ × X ↦ (d.R w).1) n (fun hw ↦ hz (hsupport hw))
 
-/-- Supporting fact: the inverse center map cancels the center map at every
-source coordinate. -/
-private theorem inverseCenter_centerMap
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope) (x : ℝ) :
-    d.inverseCenter ζ (d.centerMap ζ x) = x := by
-  rw [d.inverseCenter_eq ζ]
-  exact Function.leftInverse_invFun (d.centerMap_bijective ζ).1 x
-
 /-- Supporting fact: on a fixed graph, the previous-order reserved-top forcing
 has compact support. Its support is controlled by the center projection of `tsupport d.R`
 together with the inverse-center image of `tsupport ζ`. -/
@@ -406,7 +397,7 @@ theorem metricReservedTopForcing_hasCompactSupport
     intro hmem
     apply hxKζ
     refine ⟨d.centerMap ζ x, hmem, ?_⟩
-    exact inverseCenter_centerMap d ζ x
+    exact d.inverseCenter_centerMap ζ x
   have hstable_atomic :
       iteratedFDeriv ℝ r (fun z : ℝ × X ↦ (d.R z).2)
         (x, (ζ : ℝ → X) x)
@@ -726,7 +717,7 @@ theorem metricReservedTopOperator_apply_centerMap
     metricReservedTopOperator d ζ hfixed hr hrν hprev b (d.centerMap ζ x) =
       metricReservedTopCoefficient d ζ r x (b x) +
         metricReservedTopForcing d ζ r x := by
-  rw [metricReservedTopOperator_apply, inverseCenter_centerMap]
+  rw [metricReservedTopOperator_apply, d.inverseCenter_centerMap]
 
 /-- Supporting fact: the reserved-top affine operator has the sharp pointwise
 contraction factor `metricGraphTransformRate * lower⁻ʳ`. -/

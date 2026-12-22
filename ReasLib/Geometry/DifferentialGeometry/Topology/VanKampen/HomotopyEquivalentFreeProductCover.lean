@@ -37,25 +37,25 @@ noncomputable def fundamentalGroupSourceFactorEquiv
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2) :
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2) :
     ∀ i, fundamentalGroupSourceFactor k₀ l₀ i ≃*
       fundamentalGroupFactor U V x₀ hx₀ i
   | false => DifferentialGeometry.Topology.fundamentalGroupMulEquivOfHomotopyEquiv
-      eU k₀ (leftBasepoint U x₀ hx₀.1) hbaseU
+      eU k₀ (subsetBasepoint U x₀ hx₀.1) hbaseU
   | true => DifferentialGeometry.Topology.fundamentalGroupMulEquivOfHomotopyEquiv
-      eV l₀ (rightBasepoint V x₀ hx₀.2) hbaseV
+      eV l₀ (subsetBasepoint V x₀ hx₀.2) hbaseV
 
 theorem fundamentalGroupSourceFactorEquiv_false_toMonoidHom
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2) :
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2) :
     (↑(fundamentalGroupSourceFactorEquiv
       U V x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV false) :
         FundamentalGroup K k₀ →*
-          FundamentalGroup U (leftBasepoint U x₀ hx₀.1)) =
+          FundamentalGroup U (subsetBasepoint U x₀ hx₀.1)) =
       FundamentalGroup.mapOfEq eU.toFun hbaseU := by
   rfl
 
@@ -63,12 +63,12 @@ theorem fundamentalGroupSourceFactorEquiv_true_toMonoidHom
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2) :
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2) :
     (↑(fundamentalGroupSourceFactorEquiv
       U V x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV true) :
         FundamentalGroup L l₀ →*
-          FundamentalGroup V (rightBasepoint V x₀ hx₀.2)) =
+          FundamentalGroup V (subsetBasepoint V x₀ hx₀.2)) =
       FundamentalGroup.mapOfEq eV.toFun hbaseV := by
   rfl
 
@@ -76,8 +76,8 @@ noncomputable def fundamentalGroupEquivFreeProductOfHomotopyEquiv
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2)
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2)
     [PathConnectedSpace U] [PathConnectedSpace V]
     [SimplyConnectedSpace (↑(U ∩ V))] :
     fundamentalGroupSourceFreeProduct k₀ l₀ ≃* FundamentalGroup X x₀ :=
@@ -91,15 +91,15 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_left
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2)
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2)
     [PathConnectedSpace U] [PathConnectedSpace V]
     [SimplyConnectedSpace (↑(U ∩ V))] :
     (↑(fundamentalGroupEquivFreeProductOfHomotopyEquiv
       U V hU hV hcover x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV) :
         fundamentalGroupSourceFreeProduct k₀ l₀ →* FundamentalGroup X x₀).comp
       (Monoid.CoprodI.of (M := fundamentalGroupSourceFactor k₀ l₀) (i := false)) =
-      (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+      (fundamentalGroupToAmbient U x₀ hx₀.1).hom.comp
         (FundamentalGroup.mapOfEq eU.toFun hbaseU) := by
   apply MonoidHom.ext
   intro g
@@ -112,7 +112,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_left
   have hmap := DFunLike.congr_fun
     (fundamentalGroupSourceFactorEquiv_false_toMonoidHom
       U V x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV) g
-  refine (congrArg (fun a : FundamentalGroup U (leftBasepoint U x₀ hx₀.1) =>
+  refine (congrArg (fun a : FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) =>
     fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) a))
     hmap).trans ?_
@@ -126,15 +126,15 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_right
     {K L X : Type u} [TopologicalSpace K] [TopologicalSpace L] [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) (k₀ : K) (l₀ : L)
-    (eU : K ≃ₕ U) (hbaseU : eU k₀ = leftBasepoint U x₀ hx₀.1)
-    (eV : L ≃ₕ V) (hbaseV : eV l₀ = rightBasepoint V x₀ hx₀.2)
+    (eU : K ≃ₕ U) (hbaseU : eU k₀ = subsetBasepoint U x₀ hx₀.1)
+    (eV : L ≃ₕ V) (hbaseV : eV l₀ = subsetBasepoint V x₀ hx₀.2)
     [PathConnectedSpace U] [PathConnectedSpace V]
     [SimplyConnectedSpace (↑(U ∩ V))] :
     (↑(fundamentalGroupEquivFreeProductOfHomotopyEquiv
       U V hU hV hcover x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV) :
         fundamentalGroupSourceFreeProduct k₀ l₀ →* FundamentalGroup X x₀).comp
       (Monoid.CoprodI.of (M := fundamentalGroupSourceFactor k₀ l₀) (i := true)) =
-      (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom.comp
+      (fundamentalGroupToAmbient V x₀ hx₀.2).hom.comp
         (FundamentalGroup.mapOfEq eV.toFun hbaseV) := by
   apply MonoidHom.ext
   intro g
@@ -147,7 +147,7 @@ theorem fundamentalGroupEquivFreeProductOfHomotopyEquiv_comp_right
   have hmap := DFunLike.congr_fun
     (fundamentalGroupSourceFactorEquiv_true_toMonoidHom
       U V x₀ hx₀ k₀ l₀ eU hbaseU eV hbaseV) g
-  refine (congrArg (fun a : FundamentalGroup V (rightBasepoint V x₀ hx₀.2) =>
+  refine (congrArg (fun a : FundamentalGroup V (subsetBasepoint V x₀ hx₀.2) =>
     fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) a))
     hmap).trans ?_

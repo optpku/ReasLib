@@ -120,7 +120,7 @@ wraps the actual componentwise inverse from `BasedNatTrans.isoOfTargetInGroupoid
 @[stacks 0040 "locally groupoidal bicategory of groupoid-fibred categories"]
 instance locallyGroupoid : IsLocallyGroupoid (FiberedCategoryOver.Groupoids C) := by
   intro X Y
-  letI : Functor.IsFibered.InGroupoids Y.p := Y.property
+  let : Functor.IsFibered.InGroupoids Y.p := Y.property
   constructor
   intro F G α
   let e : F ≅ G :=

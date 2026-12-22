@@ -22,7 +22,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

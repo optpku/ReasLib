@@ -113,9 +113,9 @@ theorem not_exists_linearOrder_strictOrderedRing :
     ¬ ∃ o : LinearOrder ℂ, @IsStrictOrderedRing ℂ inferInstance o.toPartialOrder := by
   rintro ⟨o, ho⟩
   -- Local instance justification (noncanonical choice): The existential witness supplies the hypothetical linear order for the comparisons and ordered-ring lemmas below.
-  letI : LinearOrder ℂ := o
+  let : LinearOrder ℂ := o
   -- Local instance justification (proof-local temporary data): The witness supplies strict ordered ring compatibility for its own order, required by square positivity and positivity of one.
-  letI : IsStrictOrderedRing ℂ := ho
+  let : IsStrictOrderedRing ℂ := ho
   have hpos : (0 : ℂ) < -1 :=
     Complex.I_sq ▸ sq_pos_of_ne_zero Complex.I_ne_zero
   have hneg : (-1 : ℂ) < 0 := neg_lt_zero.mpr zero_lt_one

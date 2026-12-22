@@ -22,8 +22,6 @@ public import Mathlib.CategoryTheory.EssentiallySmall
 
 /-! # Small-coefficient total topoi and their augmentations -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u
@@ -132,7 +130,6 @@ private instance totalFppfLocallySmall : LocallySmall.{u} (sliceTotalSite U) whe
         intro f g e
         apply Grothendieck.ext _ _ (congrArg Prod.fst e)
         apply Over.OverMorphism.ext
-        change (eqToHom _ ≫ f.fiber).left = g.fiber.left
         rw [Over.comp_left, Over.eqToHom_left]
         change 𝟙 _ ≫ f.fiber.left = g.fiber.left
         exact (Category.id_comp _).trans

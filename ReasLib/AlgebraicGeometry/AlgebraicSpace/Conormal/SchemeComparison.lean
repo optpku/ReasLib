@@ -19,7 +19,17 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Coherent
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Glueing
+public import Mathlib.CategoryTheory.Category.Cat
+public import Mathlib.CategoryTheory.Whiskering
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IdentityChart
+public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
+public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.RestrictToScheme.Pullback
 
 /-! # Comparison of scheme and algebraic-space conormal sheaves

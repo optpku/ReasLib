@@ -7,9 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
 
-
 open DifferentialGeometry.Geometry.Curvature
-
 
 set_option autoImplicit false
 
@@ -29,19 +27,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-private lemma infty_ne_zeroC : (∞ : WithTop ℕ∞) ≠ 0 := by
-  decide
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
-    [CompleteSpace F] [NeZero (Module.finrank ℝ F)] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-private theorem mfderiv_eq_cle_applyCross
-    (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) (v : TangentSpace I x) :
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zeroC x v =
-      mfderiv I J Phi x v := by
-  have h :=
-    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Phi) (x := x) infty_ne_zeroC
-  exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Phi x) => f v) h
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [CompleteSpace F] [NeZero (Module.finrank ℝ F)] [IsManifold I ∞ M] [IsManifold J ∞ N] in
 theorem mpullback_symm_applyCross
@@ -55,9 +40,9 @@ theorem mpullback_symm_applyCross
         mfderiv I J (Phi : M -> N) x := by
     apply ContinuousLinearMap.inverse_eq
     · have hPhi : MDifferentiableAt I J (Phi : M -> N) x :=
-        Phi.mdifferentiable infty_ne_zeroC x
+        Phi.mdifferentiable infty_ne_zero x
       have hPhiSymm : MDifferentiableAt J I (Phi.symm : N -> M) (Phi x) :=
-        Phi.symm.mdifferentiable infty_ne_zeroC (Phi x)
+        Phi.symm.mdifferentiable infty_ne_zero (Phi x)
       have hcomp : (Phi.symm : N -> M) ∘ (Phi : M -> N) = id := by
         funext y
         exact Phi.symm_apply_apply y
@@ -65,10 +50,10 @@ theorem mpullback_symm_applyCross
       rw [hcomp, mfderiv_id] at hchain
       exact hchain.symm
     · have hPhiSymm : MDifferentiableAt J I (Phi.symm : N -> M) (Phi x) :=
-        Phi.symm.mdifferentiable infty_ne_zeroC (Phi x)
+        Phi.symm.mdifferentiable infty_ne_zero (Phi x)
       have hPhi : MDifferentiableAt I J (Phi : M -> N) (Phi.symm (Phi x)) := by
         rw [Phi.symm_apply_apply]
-        exact Phi.mdifferentiable infty_ne_zeroC x
+        exact Phi.mdifferentiable infty_ne_zero x
       have hcomp : (Phi : M -> N) ∘ (Phi.symm : N -> M) = id := by
         funext y
         exact Phi.apply_symm_apply y
@@ -92,7 +77,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
       mfderiv I J (Phi : M -> N) x (X x) :=
   mpullback_symm_applyCross (I := I) (J := J) Phi X x
 
-
 noncomputable def pushFwdSectionCross
     [IsManifold I 1 M] [IsManifold J 1 N]
     (Phi : M ≃ₘ⟮I, J⟯ N)
@@ -107,7 +91,7 @@ noncomputable def pushFwdSectionCross
       X.contMDiff Phi.symm.contMDiff ?_ ?_
     · intro q
       rw [← Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi.symm) (x := q) infty_ne_zeroC]
+        (Φ := Phi.symm) (x := q) infty_ne_zero]
       exact ContinuousLinearMap.isInvertible_equiv
     · simp
 
@@ -173,7 +157,6 @@ theorem directionalDeriv_pullbackCross
       (f := (Phi : M -> N)) (x := x) hG_diff hPhi_diff (A x)
   simpa [Function.comp_def] using hcomp
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
 private theorem inner_bracket_pullback_pushFwdCross
@@ -221,7 +204,6 @@ private theorem inner_bracket_pullback_pushFwdCross
   rw [Diffeomorph.pullbackMetricCross_inner]
   rw [pushFwdSectionCross_apply_at_image]
 
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [NeZero (Module.finrank ℝ F)] in
 private theorem koszulScalar_pullback_pushFwdCross
@@ -246,7 +228,6 @@ private theorem koszulScalar_pullback_pushFwdCross
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi B C A x,
     inner_bracket_pullback_pushFwdCross (I := I) (J := J) g Phi C A B x]
 
-
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in
 theorem metricCov_pullbackCross
     [T2Space M]
@@ -263,10 +244,10 @@ theorem metricCov_pullbackCross
   apply tangentFlatLinear_injective (I := J) g (Phi x)
   ext u
   simp only [tangentFlatLinear_apply]
-  set e := Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zeroC x with he
+  set e := Diffeomorph.mfderivToContinuousLinearEquiv Phi infty_ne_zero x with he
   set w : TangentSpace I x := e.symm u with hw_def
   have hdw : mfderiv I J (Phi : M -> N) x w = u := by
-    rw [← mfderiv_eq_cle_applyCross (I := I) (J := J) Phi x w, hw_def]
+    rw [← mfderivToContinuousLinearEquiv_apply (I := I) (J := J) Phi x w, hw_def]
     exact e.apply_symm_apply u
   obtain ⟨Xv, hXv⟩ :=
     ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)

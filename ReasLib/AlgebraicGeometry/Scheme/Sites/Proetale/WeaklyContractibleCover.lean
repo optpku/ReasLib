@@ -53,10 +53,10 @@ private theorem isWeaklyContractible_sigma {ι : Type u} (V : ι → Scheme.{u})
   intro F G pi hpi x
   have hZar : Scheme.zariskiTopology ≤ Scheme.proetaleTopology :=
     le_trans Scheme.zariskiTopology_le_etaleTopology Scheme.etaleTopology_le_proetaleTopology
-  haveI : PreservesLimitsOfShape (Discrete ι) F.obj :=
+  have : PreservesLimitsOfShape (Discrete ι) F.obj :=
     preservesLimitsOfShape_discrete_of_isSheaf_zariskiTopology
       ((isSheaf_iff_isSheaf_of_type _ _).mp (F.property.of_le hZar))
-  haveI : PreservesLimitsOfShape (Discrete ι) G.obj :=
+  have : PreservesLimitsOfShape (Discrete ι) G.obj :=
     preservesLimitsOfShape_discrete_of_isSheaf_zariskiTopology
       ((isSheaf_iff_isSheaf_of_type _ _).mp (G.property.of_le hZar))
   have hF := isLimitFanMkObjOfIsLimit F.obj (fun i ↦ op (V i))

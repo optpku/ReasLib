@@ -20,9 +20,9 @@ namespace DifferentialGeometry.Geometry.Neck
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
-private theorem pointwise_scaled_error_bound {η c : ℝ} (hη : 0 < η)
+protected theorem Internal.pointwise_scaled_error_bound {η c : ℝ} (hη : 0 < η)
     (hsmall : η ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * η) :
     0 < c ∧ c * η + |c - 1| * Real.sqrt 3 < 20000 * η := by
   have hc := abs_le.mp he
@@ -75,7 +75,7 @@ def pointwiseNormalizedDatum (e : E3 ≃ₗᵢ[ℝ] E3)
     (he : sphereDiffeo (n := 2) e spherePoint = p.val.1) :
     normalizedDatum g (Φ p) d k := by
   have hratio := pointwise_scalar_ratio_bound g Φ hΦ hinj hm q hq hk hηsmall herr p hd hfit
-  have hb := pointwise_scaled_error_bound hη hηsmall hratio
+  have hb := Internal.pointwise_scaled_error_bound hη hηsmall hratio
   have hQ : 0 < metricScalarAt g (Φ p) := (div_pos_iff_of_pos_right hq).mp hb.1
   have hnew := pointwiseMetric_error_lt e p.val.2 hfit hBL
     (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ
@@ -122,7 +122,7 @@ end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_pointwise_recentering :
     ∃ c ηpt : ℝ, 4 ≤ c ∧ 0 < ηpt ∧

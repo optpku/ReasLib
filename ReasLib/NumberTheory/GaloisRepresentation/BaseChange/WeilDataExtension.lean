@@ -78,7 +78,7 @@ lemma exists_global_root {E E' n} [Field E] [CMType E] [Field E'] [Algebra E E']
       hμ.exists_selfAdjoint_of_norm hx
       adjoinRoot_eq_top (hu q).unit (.trans congr(μ $(by ext; simp [*])) (hd q))
       (by simpa [*, Semiconj.iterate_right (gb := (_ * adeleMap _ ·)) (hT f) p _] using! N)
-    peel exists_star_principalIdele_mul_eq _ N using ⟨1, by simpa⟩
+    exact (exists_star_principalIdele_mul_eq _ N).imp fun _ _ ↦ ⟨1, by simpa⟩
   let r q := @invFun _ _ ⟨q⟩ (periodicOrbit τ) (periodicOrbit τ q)
   choose e j J hr using by simpa [periodicOrbit] using (by simp [r, τ.injective.mem_periodicPts,
     invFun_eq, periodicOrbit_apply_eq] : ∀ q, r (τ q) = r q ∧ q ∈ periodicOrbit τ (r q))

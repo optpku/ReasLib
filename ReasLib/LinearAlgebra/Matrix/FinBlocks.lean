@@ -148,7 +148,7 @@ theorem liftHeadMatrix_mul_eq_one
                       (1 : Matrix (Fin n) (Fin n) ℤ) i j := by
                     rw [Matrix.one_mul]
                   rw [Matrix.mul_apply] at h
-                  simpa [liftHeadMatrix, Fin.sum_univ_succ, Matrix.one_apply] using h
+                  simp [liftHeadMatrix, Fin.sum_univ_succ, Matrix.one_apply]
 
 /-- On an integer row with zero tail, right multiplication by the head extension applies the
 `2 × 2` matrix to the first two coordinates and leaves the tail zero. -/

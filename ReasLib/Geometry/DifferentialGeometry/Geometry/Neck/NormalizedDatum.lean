@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Geometry.Neck
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def spherePoint : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -105,7 +105,7 @@ end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : Fact
     (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3) := ⟨by simp⟩
 

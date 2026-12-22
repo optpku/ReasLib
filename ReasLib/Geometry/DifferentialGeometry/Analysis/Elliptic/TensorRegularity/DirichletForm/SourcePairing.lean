@@ -10,9 +10,7 @@ open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwis
   tensorInnerPointwise_zero_right)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -48,11 +45,11 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 noncomputable def sourcePairingCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) : EuclN → ℝ :=
+    (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   fun y =>
-    ∑ Q : CompIdx E r s,
+    ∑ Q : TensorCompIdx (E := E) r s,
       covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
-        ∑ P : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s F α P y
 
@@ -61,11 +58,11 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma sourcePairingCoeff_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) (y : EuclN) :
+    (P₀ : TensorCompIdx (E := E) r s) (y : EuclN) :
     sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y =
-      ∑ Q : CompIdx E r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
-          ∑ P : CompIdx E r s,
+          ∑ P : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s F α P y := rfl
 
@@ -74,7 +71,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem sourcePairingCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (sourcePairingCoeff (I := I) (M := M) g r s F α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -88,15 +85,15 @@ theorem sourcePairingCoeff_contDiffOn
 
 private noncomputable def rotatedSummandBump
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ Q : CompIdx E r s) (χ : M → ℝ) : M → ℝ :=
+    (P₀ Q : TensorCompIdx (E := E) r s) (χ : M → ℝ) : M → ℝ :=
   fun b => gramInvWeight (I := I) (M := M) g r s α P₀ Q b * χ b
 
 private noncomputable def rotatedSummand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) : SmoothCcTensor g r s :=
+    (Q : TensorCompIdx (E := E) r s) : SmoothCcTensor g r s :=
   chartBasisTensorSection (I := I) (M := M) g r s α
     (rotatedSummandBump (I := I) (M := M) g r s α P₀ Q χ)
     (gramInvWeight_mul_bump_contMDiffOn (I := I) (M := M) g r s α P₀ Q hχs)
@@ -107,11 +104,11 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma rotatedTestSection_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) :
     rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt =
-      ∑ Q : CompIdx E r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q := rfl
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -133,11 +130,11 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma rotatedTestSection_toFun_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) (x : M) :
     (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt).toFun x =
-      ∑ Q : CompIdx E r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         (rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toFun x := by
   rw [rotatedTestSection_eq_sum (I := I) (M := M) g r s α P₀ hχs hχt]
   exact smoothCcTensor_finsetSum_toFun_apply (I := I) (M := M) g r s
@@ -147,10 +144,10 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma rotatedSummand_toFun_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) (x : M) :
+    (Q : TensorCompIdx (E := E) r s) (x : M) :
     (rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toFun x =
       TensorRSSpace.toModel
         (rotatedSummandBump (I := I) (M := M) g r s α P₀ Q χ x •
@@ -165,10 +162,10 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma rotatedSummand_toFun_eq_zero_of_bump_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) {x : M} (hx : χ x = 0) :
+    (Q : TensorCompIdx (E := E) r s) {x : M} (hx : χ x = 0) :
     (rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toFun x = 0 := by
   rw [rotatedSummand_toFun_apply (I := I) (M := M) g r s α P₀ hχs hχt Q x]
   have hbump : rotatedSummandBump (I := I) (M := M) g r s α P₀ Q χ x = 0 := by
@@ -180,7 +177,7 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma rotatedTestSection_toFun_eq_zero_of_bump_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     {x : M} (hx : χ x = 0) :
@@ -196,7 +193,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma sourcePairingIntegrand_eq_zero_of_bump_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     {x : M} (hx : χ x = 0) :
@@ -212,7 +209,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma sourcePairingIntegrand_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) :
     tsupport
@@ -234,7 +231,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma sourcePairingIntegrand_continuous
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) :
     Continuous
@@ -248,7 +245,7 @@ private lemma sourcePairingIntegrand_continuous
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+protected lemma Internal.wrappedComponentProj_F_section_eq_tensorChartComponentRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M) (b : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -262,10 +259,10 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma wrappedComponentProj_rotatedSummand_section
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s)
+    (Q : TensorCompIdx (E := E) r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
@@ -295,7 +292,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
     [SigmaCompactSpace M] in
 private lemma chartPushedRaw_rotatedSummandBump_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ Q : CompIdx E r s) {χ : M → ℝ}
+    (P₀ Q : TensorCompIdx (E := E) r s) {χ : M → ℝ}
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedRaw I α (rotatedSummandBump (I := I) (M := M) g r s α P₀ Q χ) y =
       covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
@@ -319,10 +316,10 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorInnerPointwise_F_rotatedSummand_chart
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s)
+    (Q : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     tensorInnerPointwise (I := I) (M := M) g r s
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -331,7 +328,7 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
       covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
         chartPushedRaw I α χ y *
-        ∑ P : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s F α P y := by
   classical
@@ -346,7 +343,7 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
   rw [tensorInnerPointwise_toModel_eq_component_sum (I := I) (M := M)
     g r s α hb_chart (F.toSection b)
     ((rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toSection b)]
-  have hterm : ∀ P Q' : CompIdx E r s,
+  have hterm : ∀ P Q' : TensorCompIdx (E := E) r s,
       chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b
             (tensorChartBasisElement (E := E) r s P.1 P.2)
             (tensorChartBasisElement (E := E) r s Q'.1 Q'.2) *
@@ -366,7 +363,7 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
           (tensorChartBasisElement (E := E) r s Q'.1 Q'.2) =
         covChartMetricGram (I := I) (M := M) g r s α P Q' y from by
       rw [covChartMetricGram_def, ← hb_def]]
-    rw [wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+    rw [Internal.wrappedComponentProj_F_section_eq_tensorChartComponentRaw
       (I := I) (M := M) g r s F α b P.1 P.2]
     rw [show tensorChartComponentRaw (I := I) (M := M) g r s F α P.1 P.2 b =
         tensorComponentEuclid (I := I) (M := M) g r s F α P y from by
@@ -376,8 +373,8 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
       g r s α P₀ hχs hχt Q Q'.1 Q'.2 hy]
   rw [Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl
     (fun Q' _ => hterm P Q'))]
-  have hcollapse : ∀ P : CompIdx E r s,
-      (∑ Q' : CompIdx E r s,
+  have hcollapse : ∀ P : TensorCompIdx (E := E) r s,
+      (∑ Q' : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q' y *
             (tensorComponentEuclid (I := I) (M := M) g r s F α P y *
               (chartPushedRaw I α
@@ -389,7 +386,7 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
               (rotatedSummandBump (I := I) (M := M) g r s α P₀ Q χ) y) := by
     intro P
     rw [Finset.sum_eq_single Q]
-    · rw [show ((Q.1, Q.2) : CompIdx E r s) = Q from Prod.ext rfl rfl,
+    · rw [show ((Q.1, Q.2) : TensorCompIdx (E := E) r s) = Q from Prod.ext rfl rfl,
         ite_eq_left rfl, mul_one]
     · intro Q' _ hne
       rw [ite_eq_right (fun h => hne (Prod.ext (congrArg Prod.fst h)
@@ -408,7 +405,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorInnerPointwise_F_rotatedTestSection_chart
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
@@ -424,12 +421,12 @@ private lemma tensorInnerPointwise_F_rotatedTestSection_chart
   rw [rotatedTestSection_toFun_apply (I := I) (M := M) g r s α P₀ hχs hχt b]
   have hadd :
       tensorInnerPointwise (I := I) (M := M) g r s b (F.toFun b)
-          (∑ Q : CompIdx E r s,
+          (∑ Q : TensorCompIdx (E := E) r s,
             (rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toFun b) =
-        ∑ Q : CompIdx E r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           tensorInnerPointwise (I := I) (M := M) g r s b (F.toFun b)
             ((rotatedSummand (I := I) (M := M) g r s α P₀ hχs hχt Q).toFun b) := by
-    induction (Finset.univ : Finset (CompIdx E r s)) using Finset.induction with
+    induction (Finset.univ : Finset (TensorCompIdx (E := E) r s)) using Finset.induction with
     | empty =>
         rw [Finset.sum_empty, Finset.sum_empty]
         exact tensorInnerPointwise_zero_right (I := I) (M := M) g r s b
@@ -450,7 +447,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorL2Inner_rotatedTestSection_chart_pull
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) :
     tensorL2Inner (I := I) (M := M) g r s F.toFun

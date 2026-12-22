@@ -73,10 +73,10 @@ theorem eq_of_isPLHomeomorphOn_of_separated {S X F J U₁ U₂ : Set E} (hS : Is
 
 end Generic
 
-theorem lt_of_mem_spliceSquare_of_notMem {q : ℝ × ℝ} (hq : q ∈ spliceSquare)
+theorem lt_of_mem_spliceSquare_of_notMem {q : ℝ × ℝ} (hq : q ∈ Set.symmetricUnitSquare)
     (hb : q ∉ spliceSquareBoundary) : -1 < q.1 ∧ q.1 < 1 ∧ -1 < q.2 ∧ q.2 < 1 := by
   have hq' := hq
-  rw [mem_spliceSquare] at hq'
+  rw [Set.mem_symmetricUnitSquare] at hq'
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hq'
   exact ⟨lt_of_le_of_ne h1 fun h => hb ⟨hq, Or.inl h.symm⟩,
     lt_of_le_of_ne h2 fun h => hb ⟨hq, Or.inr (Or.inl h)⟩,
@@ -86,8 +86,8 @@ theorem lt_of_mem_spliceSquare_of_notMem {q : ℝ × ℝ} (hq : q ∈ spliceSqua
 theorem zero_notMem_spliceSquareBoundary : (0 : ℝ × ℝ) ∉ spliceSquareBoundary := fun h => by
   rcases h.2 with h | h | h | h <;> norm_num at h
 
-theorem zero_mem_spliceSquare : (0 : ℝ × ℝ) ∈ spliceSquare := by
-  rw [mem_spliceSquare]
+theorem zero_mem_spliceSquare : (0 : ℝ × ℝ) ∈ Set.symmetricUnitSquare := by
+  rw [Set.mem_symmetricUnitSquare]
   norm_num
 
 theorem tubeCellPole_mem_tubeCellSphere {z : ℝ} (hz : z = 0 ∨ z = 1) :
@@ -115,7 +115,7 @@ theorem eq_bottom_face_of_isPLHomeomorphOn {X : Set ((ℝ × ℝ) × ℝ)}
     (hXS : X ⊆ tubeCellSphere)
     (hqJ : q '' stdSimplexBoundary 2 = spliceSquareBoundary ×ˢ ({0} : Set ℝ))
     (h0 : ((0 : ℝ × ℝ), (0 : ℝ)) ∈ X) (h1 : ((0 : ℝ × ℝ), (1 : ℝ)) ∉ X) :
-    X = spliceSquare ×ˢ ({0} : Set ℝ) := by
+    X = Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ) := by
   refine eq_of_isPLHomeomorphOn_of_separated (a := ((0 : ℝ × ℝ), (0 : ℝ)))
     (b := ((0 : ℝ × ℝ), (1 : ℝ))) isPLSphere_tubeCellSphere hq hXS hqJ
     (prod_mono (fun x hx => hx.1) subset_rfl)
@@ -151,7 +151,7 @@ theorem eq_top_face_of_isPLHomeomorphOn {X : Set ((ℝ × ℝ) × ℝ)}
     (hXS : X ⊆ tubeCellSphere)
     (hqJ : q '' stdSimplexBoundary 2 = spliceSquareBoundary ×ˢ ({1} : Set ℝ))
     (h1 : ((0 : ℝ × ℝ), (1 : ℝ)) ∈ X) (h0 : ((0 : ℝ × ℝ), (0 : ℝ)) ∉ X) :
-    X = spliceSquare ×ˢ ({1} : Set ℝ) := by
+    X = Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ) := by
   refine eq_of_isPLHomeomorphOn_of_separated (a := ((0 : ℝ × ℝ), (1 : ℝ)))
     (b := ((0 : ℝ × ℝ), (0 : ℝ))) isPLSphere_tubeCellSphere hq hXS hqJ
     (prod_mono (fun x hx => hx.1) subset_rfl)
@@ -384,8 +384,8 @@ theorem exists_tubeCellSphere_capFix {Δ₀ Δ₁ : Set ((ℝ × ℝ) × ℝ)}
     (hb₁ : ∀ k, q₁ '' stdSimplexBoundary 2 ∩ tubeCellArc k = {(fourSpokeModelLeaf k, 1)})
     (hp₀ : ((0 : ℝ × ℝ), (0 : ℝ)) ∈ Δ₀) (hp₁ : ((0 : ℝ × ℝ), (1 : ℝ)) ∈ Δ₁) :
     ∃ h : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ, IsPLHomeomorphOn h tubeCellSphere tubeCellSphere ∧
-      (∀ k, EqOn h id (tubeCellArc k)) ∧ h '' Δ₀ = spliceSquare ×ˢ ({0} : Set ℝ) ∧
-        h '' Δ₁ = spliceSquare ×ˢ ({1} : Set ℝ) := by
+      (∀ k, EqOn h id (tubeCellArc k)) ∧ h '' Δ₀ = Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ) ∧
+        h '' Δ₁ = Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ) := by
   have hsub : ∀ {q : (Fin 3 → ℝ) → (ℝ × ℝ) × ℝ} {Δ : Set ((ℝ × ℝ) × ℝ)},
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ → q '' stdSimplexBoundary 2 ⊆ Δ := by
     intro q Δ hq

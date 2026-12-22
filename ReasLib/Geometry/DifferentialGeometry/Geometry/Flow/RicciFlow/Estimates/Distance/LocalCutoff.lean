@@ -435,12 +435,12 @@ theorem exists_distance_cutoff_lower_support_of_ricci_le_on_ball
   have husq : (S.base.metric t).inner x
       (gradientFun (I := I) (S.base.metric t) (u t) x)
       (gradientFun (I := I) (S.base.metric t) (u t) x) = a ^ 2 := by
-    rw [hgu, gInner_smul_self, hρsq, mul_one]
+    rw [hgu, SmoothRiemannianMetric.metric_inner_smul_self, hρsq, mul_one]
   have huz : u t x = a * (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal := by
     dsimp only [u]
     rw [hρeq]
   refine ⟨φ, heq, hlower, hftime, hfspace, hfgrad, ?_, ?_⟩
-  · rw [hgf, gInner_smul_self, husq, huz]
+  · rw [hgf, SmoothRiemannianMetric.metric_inner_smul_self, husq, huz]
   · have hd : deriv (fun s => φ s x) t =
         deriv Analysis.CutoffProfile.value (u t x) * (a * deriv (fun s => ρ s x) t) := by
       with_unfolding_all exact
@@ -490,7 +490,6 @@ private theorem eventually_distance_cutoff_eq_one
   have hmul := mul_le_mul_right hdist (ENNReal.ofReal a)
   rw [← ENNReal.ofReal_mul ha] at hmul
   exact hmul.trans (by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hp.le)
-
 
 theorem exists_distance_cutoff_lower_support_at
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

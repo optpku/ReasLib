@@ -6,7 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderAxialNormalization
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
 
 set_option autoImplicit false
@@ -105,8 +105,8 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
     intro x hx
     exact ⟨mem_univ _, hx.1.le, hx.2.le⟩
   let p := Nat.ceil epsilon⁻¹
-  let A := metricJetScaleLoss (1 / 2) p
-  have hA : 0 < A := metricJetScaleLoss_pos (1 / 2) p
+  let A := CheegerGromovCompactness.metricJetScaleLoss (1 / 2) p
+  have hA : 0 < A := CheegerGromovCompactness.metricJetScaleLoss_pos (1 / 2) p
   let gRef := (Diffeomorph.pullbackMetricCross L.metric e').restrictOpen
     (I := SpatialNeckCylinderModel) U
   have hreference : scaleMetric (1 / 2) (by norm_num) gRef =
@@ -148,7 +148,7 @@ theorem pointedCylinderLimit_eventually_spatialNeckWitness
     calc
       _ ≤ A * metricDerivNormSupOn (I := SpatialNeckCylinderModel)
           (spatialNeckClosedCore epsilon) p gk gRef gRef :=
-        metricDerivNormSupOn_scale_all_le (1 / 2) (by norm_num)
+        CheegerGromovCompactness.metricDerivNormSupOn_scale_all_le (1 / 2) (by norm_num)
           (spatialNeckClosedCore_isCompact epsilon) p gk gRef gRef
       _ < A * (epsilon / A) := mul_lt_mul_of_pos_left hclose hA
       _ = epsilon := by field_simp [hA.ne']

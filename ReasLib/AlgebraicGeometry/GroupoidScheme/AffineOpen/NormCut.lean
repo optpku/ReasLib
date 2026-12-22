@@ -68,7 +68,7 @@ theorem exists_basicOpen_contains_finite {A : Type u} [CommRing A]
 theorem exists_affine_basicOpen_contains_finite {X : Scheme.{u}} (W : X.affineOpens)
     (E : Set X) (hE : E.Finite) (V : X.Opens) (hEW : E ⊆ W) (hEV : E ⊆ V) :
     ∃ f : Γ(X, W), E ⊆ X.basicOpen f ∧ X.basicOpen f ≤ V := by
-  letI : IsOpenImmersion W.2.fromSpec := W.2.isOpenImmersion_fromSpec
+  let : IsOpenImmersion W.2.fromSpec := W.2.isOpenImmersion_fromSpec
   let points : Set (PrimeSpectrum Γ(X, W)) := W.2.fromSpec ⁻¹' E
   have hpoints : points.Finite := hE.preimage W.2.fromSpec.isOpenEmbedding.injective.injOn
   obtain ⟨f, hf, hfV⟩ := exists_basicOpen_contains_finite points hpoints

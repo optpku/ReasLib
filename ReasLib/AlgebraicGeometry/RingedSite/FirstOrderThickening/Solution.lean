@@ -63,10 +63,10 @@ noncomputable def underlyingTargetAdditiveIso
     [J.HasSheafCompose (forget₂ RingCat.{w} AddCommGrpCat.{w})]
     {A Q : Sheaf J CommRingCat.{w}} (π : A ⟶ Q) :
     KernelIdeal.underlyingTarget π ≅ KernelIdeal.underlyingUnit Q :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).mapIso
-      ((SheafOfModules.ChangeOfRings.pushforwardIso (ringSheafMap π)).app
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).mapIso
+      ((SheafOfModules.ChangeOfRings.pushforwardIso (Sheaf.ringSheafOfCommMap π)).app
         (unitModule J Q)) ≪≫
-    (SheafOfModules.restrictScalarsCompToSheaf (ringSheafMap π)).app (unitModule J Q)
+    (SheafOfModules.restrictScalarsCompToSheaf (Sheaf.ringSheafOfCommMap π)).app (unitModule J Q)
 
 /-- Inverse image of commutative ring sheaves commutes with forgetting to additive sheaves. -/
 noncomputable def inverseImageAdditiveIso
@@ -125,7 +125,7 @@ noncomputable def kernelInverseImageIso
     {O_B' O_B : Sheaf J CommRingCat.{w}} (π : O_B' ⟶ O_B)
     [(F.sheafPullback AddCommGrpCat.{w} J K).PreservesZeroMorphisms]
     [PreservesLimit
-      (parallelPair (SheafOfModules.unitUnderlyingMap (ringSheafMap π)) 0)
+      (parallelPair (SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap π)) 0)
       (F.sheafPullback AddCommGrpCat.{w} J K)] :
     KernelIdeal.underlyingAdditive (inverseImageHom J K F π) ≅
       (F.sheafPullback AddCommGrpCat.{w} J K).obj
@@ -133,20 +133,20 @@ noncomputable def kernelInverseImageIso
   KernelIdeal.underlyingKernelIso (inverseImageHom J K F π) ≪≫
     kernel.mapIso
       (f := KernelIdeal.underlyingProjection (inverseImageHom J K F π))
-      (SheafOfModules.unitUnderlyingMap (ringSheafMap (inverseImageHom J K F π)))
+      (SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap (inverseImageHom J K F π)))
       (Iso.refl _) (underlyingTargetAdditiveIso (inverseImageHom J K F π)) rfl ≪≫
     kernel.mapIso
-      (f := SheafOfModules.unitUnderlyingMap (ringSheafMap (inverseImageHom J K F π)))
+      (f := SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap (inverseImageHom J K F π)))
       ((F.sheafPullback AddCommGrpCat.{w} J K).map
-        (SheafOfModules.unitUnderlyingMap (ringSheafMap π)))
+        (SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap π)))
       ((inverseImageAdditiveIso J K F).app O_B')
       ((inverseImageAdditiveIso J K F).app O_B)
       ((inverseImageAdditiveIso J K F).hom.naturality π) ≪≫
     (PreservesKernel.iso (F.sheafPullback AddCommGrpCat.{w} J K)
-      (SheafOfModules.unitUnderlyingMap (ringSheafMap π))).symm ≪≫
+      (SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap π))).symm ≪≫
     (F.sheafPullback AddCommGrpCat.{w} J K).mapIso
       (kernel.mapIso
-          (f := SheafOfModules.unitUnderlyingMap (ringSheafMap π))
+          (f := SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap π))
           (KernelIdeal.underlyingProjection π) (Iso.refl _)
           (underlyingTargetAdditiveIso π).symm rfl ≪≫
         (KernelIdeal.underlyingKernelIso π).symm)
@@ -163,7 +163,7 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable (hπ : KernelIdeal.IsSquareZero π)
 variable (fSharp : O_B ⟶ O)
-variable (G : SheafOfModules (ringSheaf J O))
+variable (G : SheafOfModules (Sheaf.ringSheafOfComm O))
 
 variable {π hπ fSharp G c}
 

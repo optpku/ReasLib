@@ -51,12 +51,10 @@ namespace FiberedCategoryOver.Groupoids.ProductSlice
 
 section ProductSliceSourceRightVertical
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 variable [Limits.HasBinaryProducts C]
 variable {U V : C}
 
+omit [HasBinaryProducts C] in
 /-- The canonical precomposition lift through a slice projection is strongly Cartesian.
 This proved certificate supplies the source comparison's Cartesian choices directly, without
 using the statement-stage discrete-fibration refinement proofs. -/

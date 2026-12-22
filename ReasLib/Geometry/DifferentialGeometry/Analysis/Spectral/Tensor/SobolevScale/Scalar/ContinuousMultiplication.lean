@@ -23,17 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-omit [SigmaCompactSpace M] in
-private theorem scalar0_comp (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
-    (S T : SmoothCcTensor g 0 0) (x : M) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
-      TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
-  let f : C^∞⟮𝓘(ℝ, ℝ), M; ℝ⟯ :=
-    ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
-  have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
-    scalar0_smul_cc, scalar0_scalarCc]
-
 theorem scalarH1ToContinuous_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M)
     (u v : TensorHs g 0 0 ((1 : ℕ) : ℝ)) (x : M) :
@@ -65,6 +54,6 @@ theorem scalarH1ToContinuous_scalarHsMul
     (ccTensorToHs g 0 ((1 : ℕ) : ℝ) T))) x = _
   simp only [scalarHsMul_apply_ccTensorToHs, J, tensorHsInclusion_ccTensorToHs,
     scalarH1ToContinuous_apply_ccTensorToHs, ccToHsLin_apply]
-  exact scalar0_comp g S T x
+  exact scalar0_ccOperatorFieldComp g S T x
 
 end DifferentialGeometry.Analysis.Spectral

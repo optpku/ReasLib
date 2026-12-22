@@ -173,23 +173,6 @@ theorem isMinOn_iff_exists_subgradient_neg_mem_normal_cone
     (f := f) hf hconv (C := C) hC hri xStar]
   exact zero_mem_subdifferential_add_normalCone_iff (f := f) (C := C) (xStar := xStar)
 
--- Downstream Chapter 3 files use this properness-exported companion name for the same
--- optimality criterion.
-/-- For a proper convex function `f` and a convex set `C` with
-`ri(dom f) ∩ ri(C) ≠ ∅`, a feasible point `xStar ∈ C` minimizes `f` on `C` if and only if there exists a
-subgradient `g ∈ ∂ f(xStar)` whose negation belongs to the normal cone `N[C](xStar)`. -/
-theorem isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper
-    {f : E → EReal} (hf : IsProperExtendedRealFunction f) (hconv : is_convex_function f)
-    {C : Set E} (hC : Convex ℝ C)
-    (hri : (intrinsicInterior ℝ (effective_domain f) ∩ intrinsicInterior ℝ C).Nonempty)
-    {xStar : E} (hxStar : xStar ∈ C) :
-    IsMinOn f C xStar ↔
-      ∃ g : Module.Dual ℝ E, g ∈ ∂ f(xStar) ∧ -g ∈ N[C](xStar) := by
-  -- Reuse the source-facing owner theorem verbatim; this name just exports properness explicitly.
-  simpa using
-    isMinOn_iff_exists_subgradient_neg_mem_normal_cone
-      (f := f) hf hconv (C := C) hC hri (xStar := xStar) hxStar
-
 /-- For a proper convex function `f` and a convex set `C` with
 `ri(dom f) ∩ ri(C) ≠ ∅`, a feasible point minimizes `f` on `C` exactly when some
 subgradient is nonnegative on every feasible displacement. -/
@@ -201,7 +184,7 @@ theorem isMinOn_iff_exists_subgradient_nonneg_on_convex_set
     IsMinOn f C xStar ↔
       ∃ g : Module.Dual ℝ E,
         g ∈ ∂ f(xStar) ∧ ∀ x ∈ C, 0 ≤ g (x - xStar) := by
-  rw [isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper
+  rw [isMinOn_iff_exists_subgradient_neg_mem_normal_cone
     (f := f) hf hconv hC hri hxStar]
   constructor
   · rintro ⟨g, hg, hgcone⟩
@@ -304,7 +287,7 @@ private lemma exists_normalCone_agree_on_direction
     rw [hA, mem_primal_feasible_region_iff]
   -- A basis of the annihilator gives equations for the affine space through `x`.
   let W := M.direction.dualAnnihilator
-  letI : Module.Free ℝ ↥W := Module.Free.of_divisionRing ℝ ↥W
+  let : Module.Free ℝ ↥W := Module.Free.of_divisionRing ℝ ↥W
   let I := Fin (Module.finrank ℝ W)
   let basis : Module.Basis I ℝ W := Module.finBasis ℝ W
   let L : Matrix I (Fin n) ℝ := fun i => (dotProductEquiv ℝ (Fin n)).symm (basis i).val

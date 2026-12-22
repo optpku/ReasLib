@@ -185,10 +185,10 @@ lemma QLearningSpec.lipschitz_of_update :
       rcases y with ⟨y, y'⟩
       rw [←sub_smul, norm_smul]
       rw [sub_sub_sub_comm, add_sub_add_comm]
-      simp [-PiLp.inner_apply]
+      simp
       rw [←mul_sub]
       grw [abs_sub_le (b := 0)]
-      simp [-PiLp.inner_apply]
+      simp
       simp [maxₐ]
       grw [abs_sup'_sub_sup'_le_sup' (by simp)]
       have := PiLp.norm_apply_le (toLinfty (z' - z)) (sa_to_fin y)
@@ -393,7 +393,7 @@ lemma QLearningSpec.contraction_of_expected_update_target :
     simp [μmin]
     intro s a
     apply pos_of_stationary spec.MRP.μ spec.MRP.P
-  have : μmin ≤ 1 := by
+  have hμmin : μmin ≤ 1 := by
     simp [μmin]
     use ymin.1
     use ymin.2
@@ -403,10 +403,8 @@ lemma QLearningSpec.contraction_of_expected_update_target :
   case η => exact 1 - μmin * (1 - spec.γ)
   case hηnonneg =>
     simp
-    apply mul_le_one₀
-    linarith
-    linarith
-    linarith
+    exact (mul_le_of_le_one_left (sub_nonneg.mpr spec.hγ.2.le) hμmin).trans
+      (sub_le_self _ spec.hγ.1)
   case hηlt =>
     simp
     apply @_root_.mul_pos
@@ -527,8 +525,7 @@ instance : DecreaseAlong (half_sq_Lp_euclidean spec.pmin)
     apply LE.le.trans (b := 1) (by simp)
     apply le_of_lt (by exact_mod_cast hcard)
   case hη =>
-    intro y hy
-    intro x
+    intro y hy x
     set T := spec.expected_update_target
     let δ := toLpSpace spec.pmin (x - y)
     let τ := toLpSpace spec.pmin (T x - T y)

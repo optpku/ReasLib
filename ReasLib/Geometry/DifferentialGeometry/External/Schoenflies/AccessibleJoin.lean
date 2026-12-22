@@ -419,7 +419,8 @@ theorem exists_simple_poly_of_pointSet [G.Finite]
     ∃ ws : List Plane, ∃ h : ws ≠ [], ws.head h = a ∧ ws.getLast h = b ∧
       poly ws ⊆ pointSet G drawing ∧ IsArcBetween (poly ws) a b := by
   have hfin : (Sum.inl '' V(G) ∪ Sum.inr '' E(G) : Set (Plane ⊕ β)).Finite :=
-    ((G.finite_vertexSet).image _).union ((G.finite_edgeSet).image _)
+    ((Finite.finite_vertexSet (G := G)).image _).union
+      ((Finite.finite_edgeSet (G := G)).image _)
   have hA : ∀ i ∈ (Sum.inl '' V(G) ∪ Sum.inr '' E(G) : Set (Plane ⊕ β)),
       IsPolygonal (Sum.elim (fun v : Plane => ({v} : Set Plane)) (edgeArc drawing) i) := by
     rintro (v | e) hi

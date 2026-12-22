@@ -129,8 +129,8 @@ noncomputable def genericMap {X : Scheme.{u}} {x' x : X} (D : DvrRealization x' 
 @[simp, stacks 054F "DVR generic-map closed-point readout"]
 theorem genericMap_closedPoint {X : Scheme.{u}} {x' x : X} (D : DvrRealization x' x) :
     D.genericMap D.fractionPoint = x' := by
-  letI : CommRing D.R := D.commRing
-  letI : IsDomain D.R := D.domain
+  let : CommRing D.R := D.commRing
+  let : IsDomain D.R := D.domain
   change D.hom (PrimeSpectrum.comap (algebraMap D.R (FractionRing D.R))
     (IsLocalRing.closedPoint (FractionRing D.R))) = x'
   have hp : PrimeSpectrum.comap (algebraMap D.R (FractionRing D.R))
@@ -173,9 +173,9 @@ theorem spec {X : Scheme.{u}} {x' x : X} (D : DvrRealization x' x) :
 @[stacks 054F "specialization underlying a DVR realization"]
 theorem specializes {X : Scheme.{u}} {x' x : X} (D : DvrRealization x' x) :
     x' ⤳ x := by
-  letI : CommRing D.R := D.commRing
-  letI : IsDomain D.R := D.domain
-  letI : IsDiscreteValuationRing D.R := D.dvr
+  let : CommRing D.R := D.commRing
+  let : IsDomain D.R := D.domain
+  let : IsDiscreteValuationRing D.R := D.dvr
   simpa only [D.map_genericPoint, D.map_closedPoint] using
     (IsLocalRing.specializes_closedPoint
       (_root_.genericPoint (Spec (CommRingCat.of D.R)))).map D.hom.continuous

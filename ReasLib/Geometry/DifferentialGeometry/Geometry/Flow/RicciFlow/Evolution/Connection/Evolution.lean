@@ -127,10 +127,10 @@ theorem christoffelEvolution_of_metricFrameTimeRegularity
         (t : Real) := by
     refine hRhs.congr ?_ ?_
     · intro s _hs
-      exact gammaSubLocal
+      exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
         (I := I) S gInv frame hframe hmetricFrame.nondegenerateGram
         (t : Real) s hx i j k
-    · exact gammaSubLocal
+    · exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
         (I := I) S gInv frame hframe hmetricFrame.nondegenerateGram
         (t : Real) (t : Real) hx i j k
   have hGammaPlus :
@@ -212,10 +212,10 @@ theorem gammaEvolutionOfInv
         (t : Real) := by
     refine hRhs.congr ?_ ?_
     · intro s _hs
-      exact gammaSubLocal
+      exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
         (I := I) S gInv frame hframe hinv
         (t : Real) s hx i j k
-    · exact gammaSubLocal
+    · exact christoffelSymbol_sub_eq_sum_inv_connectionDiff
         (I := I) S gInv frame hframe hinv
         (t : Real) (t : Real) hx i j k
   have hGammaPlus :
@@ -232,28 +232,6 @@ theorem gammaEvolutionOfInv
       ring
     · ring
   simpa [gamma, target, christoffelEvolutionRHSInFrame] using hGamma
-
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem gammaEvolutionLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u)
-    (metricCovDerivDt nablaRic :
-      Real -> M -> Idx -> Idx -> Idx -> Real)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (hinvEvolution : InverseMetricEvolutionEquationInFrame
-      (I := I) S gInv frame u)
-    (hmetric :
-      MetricCovDerivDerivativeComponentsInFrameOnLocal
-        (I := I) S frame u metricCovDerivDt)
-    (hmetricRicci :
-      MetricCovDerivDerivativeIsRicciFlowInFrame metricCovDerivDt nablaRic) :
-    ChristoffelEvolutionEquationInFrameOn
-      (I := I) S gInv frame hframe nablaRic :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.gammaEvolutionOfInv S gInv frame hframe hu metricCovDerivDt nablaRic hinv hinvEvolution hmetric hmetricRicci
 
 omit [SigmaCompactSpace M] in
 theorem christoffelEvolution_of_spacetimeSmoothMetric
@@ -309,7 +287,7 @@ theorem evolution_christoffel_inFrame
         DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
           (S.family.connection s) frame hframe x i j k)
       (DifferentialGeometry.Tensor.Coordinates.ricciFlowChristoffelEvolutionRHSInFrame
-        (nablaRicLastRaisedInFrame (M := M) gInv nablaRic)
+        (raiseLastIndexInFrame (M := M) gInv nablaRic)
         (nablaRicDirectionRaisedInFrame (M := M) gInv nablaRic)
         (t : Real) x i j k)
       D.carrier

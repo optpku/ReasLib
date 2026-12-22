@@ -70,10 +70,10 @@ theorem planar_inverse_estimates {H : FieldExpr} (hH : H.Valid)
     (hT : SpatialExpression.NoTime H) {Ψ : ℝ → ℝ → Plane → Plane}
     (hv : PlanarVariations (planarSlice H) Ψ) (a : ℝ) (x : Plane) {t : ℝ}
     (ht : 0 ≤ t) :
-    ‖fderiv ℝ (Ψ (a + t) (-t)) x‖ ≤ Real.exp ((planarFlowBound H : ℝ) * t) ∧
+    ‖fderiv ℝ (Ψ (a + t) (-t)) x‖ ≤ Real.exp ((doubledPlanarVariationCoefficient H : ℝ) * t) ∧
       ‖fderiv ℝ (fderiv ℝ (Ψ (a + t) (-t))) x‖ ≤
-        Real.exp (2 * (planarFlowBound H : ℝ) * t) -
-          Real.exp ((planarFlowBound H : ℝ) * t) := by
+        Real.exp (2 * (doubledPlanarVariationCoefficient H : ℝ) * t) -
+          Real.exp ((doubledPlanarVariationCoefficient H : ℝ) * t) := by
   have hK : (0 : ℝ) < planarVariationCoefficient H := by
     exact_mod_cast planarVariationCoefficient_pos H
   have hb₁ := fun s y => (planar_derivative_bounds hH hT s y).1
@@ -81,10 +81,10 @@ theorem planar_inverse_estimates {H : FieldExpr} (hH : H.Valid)
   constructor
   · apply (planar_first_variation_reverse hv hb₁ (a + t) x ht).trans
     apply Real.exp_le_exp.mpr
-    simp only [planarFlowBound, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [doubledPlanarVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
     nlinarith
   · have h := planar_second_variation_reverse hv hK hb₁ hb₂ (a + t) x ht
-    simp only [planarFlowBound, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [doubledPlanarVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
     rw [show 2 * (2 * (planarVariationCoefficient H : ℝ)) * t =
       4 * (planarVariationCoefficient H : ℝ) * t by ring]
     exact h

@@ -5,6 +5,7 @@ Source: https://github.com/openai/math
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/ParabolicComparison.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.Model
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.UniformDerivatives
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 
 namespace OAI
 
@@ -15,18 +16,6 @@ open Set Function Filter
 open Set Function Filter MeasureTheory
 open scoped Topology BigOperators ContDiff
 open scoped Topology ContDiff BigOperators
-
-theorem second_deriv_nonneg {f : ℝ → ℝ} {x : ℝ}
-    (hmin : IsLocalMin f x) (hc : ContinuousAt f x) : 0 ≤ deriv (deriv f) x := by
-  by_contra hn
-  have hneg : deriv (deriv f) x < 0 := lt_of_not_ge hn
-  have hmax := isLocalMax_of_deriv_deriv_neg hneg hmin.deriv_eq_zero hc
-  have heq : f =ᶠ[𝓝 x] (fun _ => f x) := by
-    filter_upwards [hmin, hmax] with y hy₁ hy₂
-    exact le_antisymm hy₂ hy₁
-  have hz : deriv (deriv f) x = 0 := by
-    simpa only [deriv_const', deriv_const] using heq.deriv.deriv_eq
-  linarith
 
 theorem deriv_nonpos_at_past_min {f : ℝ → ℝ} {t f' : ℝ} (ht : 0 < t)
     (hf : HasDerivAt f f' t) (hmin : ∀ s ∈ Icc 0 t, f t ≤ f s) : f' ≤ 0 := by
@@ -104,7 +93,8 @@ theorem spatial_minimum {n : ℕ} {ρ : ScalarField n} {t : ℝ} {X : Coord n}
   apply Finset.sum_nonneg
   intro i _
   rw [spatialD_twice_eq_deriv]
-  exact second_deriv_nonneg (hm i) (hρ.comp (by fun_prop : Continuous (fun s => update X i s))).continuousAt
+  exact DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin (hm i)
+    (hρ.comp (by fun_prop : Continuous (fun s => update X i s))).continuousAt
 
 theorem nonnegative_of_uniformTails {n : ℕ} {ν : ℝ} {a : VectorField n}
     {g ρ : ScalarField n} (hν : 0 ≤ ν) (hρ : ContDiff ℝ 2 (uncurry ρ))

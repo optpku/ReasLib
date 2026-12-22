@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.ChartMeasureRiemannian
 import ReasLib.MeasureTheory.Measure.HausdorffVolume
 
@@ -37,7 +38,7 @@ namespace Manifold
 namespace Sobolev
 
 open Set Filter Topology
-open scoped ENNReal MeasureTheory Manifold NNReal
+open scoped ENNReal MeasureTheory _root_.RellichKondrachov.Geometry.Manifold NNReal
 open MeasureTheory
 open _root_.Manifold _root_.Bundle
 
@@ -59,17 +60,8 @@ variable
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T3Space M]
 
-attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instMeasurableSpaceM_SobolevChartDataRiemannian
-
-attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instBorelSpaceM_SobolevChartDataRiemannian
-
-attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instMeasurableSpaceE_SobolevChartDataRiemannian
-
-attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instBorelSpaceE_SobolevChartDataRiemannian
-local instance
-    instOpensMeasurableSpaceE_SobolevChartMeasureRiemannianVolume :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace RiemannianFiniteChartData
 

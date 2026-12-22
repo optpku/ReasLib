@@ -31,15 +31,11 @@ theorem doublePointSet_comp_of_bijOn {X Y Z : Type*} {e : X → Y} {f : Y → Z}
     obtain ⟨z, hz, rfl⟩ := he.surjOn hb
     exact ⟨x, hx, z, hz, fun h => hab (congrArg e h), hfa, hfb⟩
 
-theorem image_doublePointSet_of_injOn {X Y Z : Type*} {f : X → Y} {g : Y → Z} {P : Set X}
-    (hg : InjOn g (f '' P)) : doublePointSet (g ∘ f) P = g '' doublePointSet f P :=
-  _root_.DifferentialGeometry.Topology.PiecewiseLinear.doublePointSet_comp_of_injOn f g P hg
-
 theorem spliceCore_subset_spliceCylinder : spliceCore ⊆ spliceCylinder := by
   intro p hp
   refine ⟨?_, hp.2⟩
   have h : p.1 = ((0 : ℝ), (0 : ℝ)) := hp.1
-  rw [h, mem_spliceSquare]
+  rw [h, Set.mem_symmetricUnitSquare]
   norm_num
 
 theorem crossingFigure_subset_spliceCylinder : crossingFigure ⊆ spliceCylinder := by
@@ -62,7 +58,7 @@ theorem spliceSquareBoundary_prod_subset_spliceCylinder :
   rintro p ⟨h, ht⟩
   exact ⟨h.1, ht⟩
 
-def spliceEndDisks : Set ((ℝ × ℝ) × ℝ) := spliceSquare ×ˢ ({0, 1} : Set ℝ)
+def spliceEndDisks : Set ((ℝ × ℝ) × ℝ) := Set.symmetricUnitSquare ×ˢ ({0, 1} : Set ℝ)
 
 theorem spliceEndDisks_subset_spliceCylinder : spliceEndDisks ⊆ spliceCylinder := by
   rintro p ⟨hp, ht⟩
@@ -148,13 +144,13 @@ theorem tubeWitnessSheetX_inter_crossingSheetY :
     h, spliceCore]
 
 theorem disjoint_tubeWitnessFarArc_spliceSquare :
-    Disjoint (tubeWitnessFarArcX ∪ tubeWitnessFarArcY) spliceSquare := by
+    Disjoint (tubeWitnessFarArcX ∪ tubeWitnessFarArcY) Set.symmetricUnitSquare := by
   rw [Set.disjoint_left]
   rintro q (h | h) hq
-  · rw [mem_spliceSquare] at hq
+  · rw [Set.mem_symmetricUnitSquare] at hq
     have h4 : q.1 = 4 := h.1
     linarith [hq.1.2]
-  · rw [mem_spliceSquare] at hq
+  · rw [Set.mem_symmetricUnitSquare] at hq
     have h4 : q.2 = 4 := h.2
     linarith [hq.2.2]
 
@@ -163,7 +159,7 @@ theorem disjoint_tubeWitnessNear_tubeWitnessFar :
       (tubeWitnessFarSheetX ∪ tubeWitnessFarSheetY) := by
   rw [Set.disjoint_left]
   intro p hnear hfar
-  have hsq : p.1 ∈ spliceSquare := by
+  have hsq : p.1 ∈ Set.symmetricUnitSquare := by
     rcases hnear with h | h
     · exact h.1.1
     · exact h.1.1
@@ -198,7 +194,7 @@ theorem spliceCore_subset_tubeWitnessDouble : spliceCore ⊆ tubeWitnessDouble :
 
 theorem spliceCylinder_subset_tubeWitnessTube : spliceCylinder ⊆ tubeWitnessTube := by
   rintro p ⟨hsq, ht⟩
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   rw [Set.mem_Icc] at ht
   refine ⟨⟨?_, ?_⟩, ?_⟩ <;> constructor <;>
     linarith [hsq.1.1, hsq.1.2, hsq.2.1, hsq.2.2, ht.1, ht.2]
@@ -223,7 +219,7 @@ theorem tubeWitnessDouble_inter_tubeWitnessTube :
 theorem tubeWitnessTop_mem_surface :
     (((0 : ℝ), (0 : ℝ)), (2 : ℝ)) ∈ tubeWitnessSurface := by
   refine Or.inl (Or.inl (Or.inl ⟨⟨?_, rfl⟩, ?_⟩))
-  · rw [mem_spliceSquare]
+  · rw [Set.mem_symmetricUnitSquare]
     norm_num
   · rw [Set.mem_Icc]
     norm_num
@@ -443,7 +439,8 @@ theorem doublePointSet_reglued_tube (R : CrossSeamRegluedData T G) :
         (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) :=
     doublePointSet_congr R.reglued_eq
   rw [hcongr, doublePointSet_comp_of_bijOn R.bijOn_coord,
-    image_doublePointSet_of_injOn hinj, doublePointSet_crossSeamInclude,
+    doublePointSet_comp_of_injOn crossSeamInclude T.chart bentSource hinj,
+    doublePointSet_crossSeamInclude,
     T.isTube.image_spliceCore]
 
 theorem cell_notMem_tube (R : CrossSeamRegluedData T G) {x : EuclideanSpace ℝ (Fin 2)}

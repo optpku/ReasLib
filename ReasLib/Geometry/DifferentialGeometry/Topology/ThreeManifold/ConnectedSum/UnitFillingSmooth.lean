@@ -15,44 +15,6 @@ open Set Function
 
 namespace DifferentialGeometry.Topology
 
-theorem isLocalDiffeomorphAt_of_eventuallyEq
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : WithTop ℕ∞}
-    {f g : M → N} {x : M} (h : f =ᶠ[𝓝 x] g)
-    (hg : IsLocalDiffeomorphAt I J n g x) : IsLocalDiffeomorphAt I J n f x := by
-  obtain ⟨φ, hx, hφ⟩ := hg
-  obtain ⟨W, hWsub, hWopen, hxW⟩ := mem_nhds_iff.mp h
-  have hsm : ∀ y ∈ φ.toPartialEquiv.source ∩ W, f y = φ.toPartialEquiv.toFun y :=
-    fun y hy => (hWsub hy.2).trans (hφ hy.1)
-  refine ⟨{ toFun := f
-            invFun := φ.toPartialEquiv.invFun
-            source := φ.toPartialEquiv.source ∩ W
-            target := φ.toPartialEquiv.toFun '' (φ.toPartialEquiv.source ∩ W)
-            map_source' := fun y hy => ⟨y, hy, (hsm y hy).symm⟩
-            map_target' := fun y hy => by
-              obtain ⟨z, hz, rfl⟩ := hy
-              rw [φ.toPartialEquiv.left_inv' hz.1]
-              exact hz
-            left_inv' := fun y hy => by
-              rw [hsm y hy]
-              exact φ.toPartialEquiv.left_inv' hy.1
-            right_inv' := fun y hy => by
-              obtain ⟨z, hz, rfl⟩ := hy
-              rw [φ.toPartialEquiv.left_inv' hz.1]
-              exact hsm z hz
-            open_source := φ.open_source.inter hWopen
-            open_target := φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-              (φ.open_source.inter hWopen) inter_subset_left
-            contMDiffOn_toFun := (φ.contMDiffOn_toFun.mono inter_subset_left).congr
-              (fun y hy => hsm y hy)
-            contMDiffOn_invFun := φ.contMDiffOn_invFun.mono
-              (by rintro z ⟨w, hw, rfl⟩; exact φ.map_source hw.1) },
-    ⟨hx, hxW⟩, fun y hy => rfl⟩
-
 theorem isLocalDiffeomorphAt_subtype_val
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

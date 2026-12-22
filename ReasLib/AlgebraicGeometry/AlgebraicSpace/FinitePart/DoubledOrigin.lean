@@ -36,17 +36,13 @@ namespace AlgebraicGeometry.AlgebraicSpace.FinitePart
 
 variable (k : Type u) [Field k]
 
-/-- The base scheme `Spec k`. -/
-abbrev base : Scheme.{u} :=
-  Spec (CommRingCat.of k)
-
 /-- The affine line `A¹_k`, as a scheme over `Spec k`. -/
-abbrev affineLineOver : Over (base k) :=
+abbrev affineLineOver : Over (Spec (.of k)) :=
   Over.mk (PuncturedAffineSpace.toBase (ULift.{u} (Fin 1)) k)
 
 /-- The origin `Spec k` of the affine line, as a scheme over `Spec k`. -/
-abbrev originOver : Over (base k) :=
-  Over.mk (𝟙 (base k))
+abbrev originOver : Over (Spec (.of k)) :=
+  Over.mk (𝟙 (Spec (.of k)))
 
 /-- The unique point of `Spec k`, as a point of the algebraic space `ofOver originOver`. -/
 def originClosedPoint : Points (ofOver (originOver k)) :=

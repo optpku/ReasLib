@@ -722,8 +722,8 @@ private lemma inverseCubeTail_truncatedMean_zero (B R : ℝ) :
     have hodd : (g ∘ fun x : ℝ ↦ -x) = (fun x : ℝ ↦ -(g x)) := by
       funext x
       by_cases hx : |x| ≤ R
-      · simp [g, hx, abs_neg, mul_comm, mul_left_comm, mul_assoc]
-      · simp [g, hx, abs_neg, mul_comm, mul_left_comm, mul_assoc]
+      · simp [g, hx, abs_neg, mul_comm]
+      · simp [g, hx, abs_neg]
     rw [hodd]
     exact hg_int.neg
   have hg_map_int : Integrable g (μ.map (fun x : ℝ ↦ -x)) := by
@@ -736,8 +736,8 @@ private lemma inverseCubeTail_truncatedMean_zero (B R : ℝ) :
       _ = ∫ x, -(g x) ∂μ := by
             refine integral_congr_ae <| Filter.Eventually.of_forall fun x ↦ ?_
             by_cases hx : |x| ≤ R
-            · simp [g, hx, abs_neg, mul_comm, mul_left_comm, mul_assoc]
-            · simp [g, hx, abs_neg, mul_comm, mul_left_comm, mul_assoc]
+            · simp [g, hx, abs_neg, mul_comm]
+            · simp [g, hx, abs_neg]
       _ = -∫ x, g x ∂μ := by rw [integral_neg]
   -- Proof comment: rewrite the symmetric law as the average of the one-sided Pareto law and its
   -- reflection, then cancel the two odd contributions.
@@ -947,7 +947,7 @@ private lemma inverseCubeTailTruncatedShiftedArray_entry_abs_le
             rw [div_eq_mul_inv, mul_comm]
   · calc
       |(inverseCubeTailTruncatedShiftedArray P X hX_law) n i ω| = 0 := by
-            simp [inverseCubeTailTruncatedShiftedArray_apply, B, R, x, hx]
+            simp [inverseCubeTailTruncatedShiftedArray_apply, R, x, hx]
       _ ≤ R / B := by
             have : 0 ≤ R / B := by positivity
             exact this
@@ -1619,7 +1619,7 @@ private lemma inverseCubeTailTruncatedShiftedArray_satisfiesLindebergCondition
       have hrowEq :=
         inverseCubeTail_rowTailMoment_eq_zero
           P X hX_law hε n hcutoff_lt
-      simp [A, expr, hcutoff_le, hrowEq]
+      simp [A, hcutoff_le, hrowEq]
   -- Proof comment: after the eventual `1 ≤ ε B_{n+1}` cutoff, the rowwise Lindeberg sum is
   -- exactly a shell formula in the nonempty branch and `0` in the empty branch.
   exact Tendsto.congr' heventuallyEq.symm hpiece

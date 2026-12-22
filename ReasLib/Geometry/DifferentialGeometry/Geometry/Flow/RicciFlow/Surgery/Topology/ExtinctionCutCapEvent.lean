@@ -26,14 +26,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_incomingSlab_terminalLimitMetric (P : OrientedThreeStage.{u}) (g : P.Metric)
-    (a : ℝ) :
-    ∃ b : ℝ, a < b ∧ ∃ G : P.IncomingSlab a b,
-      Nonempty G.TerminalLimitMetric ∧ G.flow.base.metric a = g := by
-  obtain ⟨b, hab, S, hinit⟩ := exists_closedSlab_of_metric P g a
-  exact ⟨b, hab, S.restrictIncoming le_rfl hab le_rfl,
-    ⟨DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.endpointTerminalLimitMetric P S⟩, hinit⟩
-
 theorem nonempty_metricCutCapEvent_of_isEmpty_output
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (g : P.Metric) (a : ℝ) :

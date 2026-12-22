@@ -25,10 +25,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (F : PointedFlowData (I := I) ancientTimeInterval)
 
-local instance terminalDistanceTopology : TopologicalSpace F.M := F.topology
-local instance terminalDistanceCharted : ChartedSpace H F.M := F.charted
-local instance terminalDistanceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalDistanceT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 theorem continuousWithinAt_moving_distance_zero
     (x y : ℝ → F.M) (hx : ContinuousAt x 0) (hy : ContinuousAt y 0)

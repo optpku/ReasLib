@@ -64,8 +64,8 @@ theorem deTurckRemainderDiff_iteratedCovGradSum_ballLipschitz
   have hlt' := lt_of_le_of_lt hδ'_le hδ₀
   let S := ccTensor02Symm g₀ T
   let S' := ccTensor02Symm g₀ T'
-  have hs := gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T hδ
-  have hs' := gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm g₀ T' hδ'
+  have hs := fiberwiseOperatorNormBound_of_tensorSymmetrization g₀ T hδ
+  have hs' := fiberwiseOperatorNormBound_of_tensorSymmetrization g₀ T' hδ'
   obtain ⟨A₀, A₁, A₂, hid, h₀, h₁, h₂, hj₀, hj₁, hj₂⟩ :=
     hcoeff S S' (hδ_le.trans (le_max_left _ _)) hs (hδ'_le.trans (le_max_left _ _)) hs'
       (smoothCcTensorBilinForm_ccTensor02Symm_symm g₀ T)

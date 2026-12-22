@@ -37,7 +37,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-private lemma hyperbolic_shift_le
+protected lemma Internal.hyperbolic_shift_le
     (d : Nat) {q s D : Real} (hq : 0 ≤ q) (hs : 0 < s) (hD : 0 ≤ D) :
     hyperbolicRadialVolume q d (D + s) ≤
       (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
@@ -106,7 +106,7 @@ private lemma hyperbolic_shift_le
                 rw [Real.exp_add]
                 ring
 
-private lemma ofReal_add_mul {a b c : Real}
+protected lemma Internal.ofReal_add_mul {a b c : Real}
     (ha : 0 ≤ a) (hb : 0 ≤ b) :
     ENNReal.ofReal a * ENNReal.ofReal c +
         ENNReal.ofReal b * ENNReal.ofReal c =
@@ -114,15 +114,15 @@ private lemma ofReal_add_mul {a b c : Real}
   rw [← add_mul, ← ENNReal.ofReal_add ha hb,
     ← ENNReal.ofReal_mul (add_nonneg ha hb)]
 
-private lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
+protected lemma Internal.cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
     s + 2 * s < 5 * s := by
   nlinarith
 
-private lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
+protected lemma Internal.cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
     s < (5 * s) / 4 := by
   nlinarith
 
-private lemma shift_exp_mul_decay
+protected lemma Internal.shift_exp_mul_decay
     {shift lower s C D : Real} (hshift : shift ≠ 0) :
     (shift * Real.exp (C * D)) *
         ((lower / shift) * s * Real.exp (-C * D)) = lower * s := by
@@ -530,7 +530,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       hyperbolicRadialVolume q d (D + s) ≤
         (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
-      (hyperbolic_shift_le d hq hs hD)
+      (Internal.hyperbolic_shift_le d hq hs hD)
   have hcoeffNonneg :
       0 ≤ shiftC * Real.exp (C * D) :=
     mul_nonneg hshift.le (Real.exp_pos _).le
@@ -575,7 +575,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       (shiftC * Real.exp (C * D)) * low =
         lowerC * s ^ n := by
     dsimp only [low]
-    exact shift_exp_mul_decay hshift.ne'
+    exact Internal.shift_exp_mul_decay hshift.ne'
   have hVxLow : ENNReal.ofReal low ≤ Vx := by
     apply
       (ENNReal.mul_le_mul_iff_right
@@ -714,12 +714,12 @@ def injectivityRadiusDecayOfBoundedGeometry
             ENNReal.ofReal sphereP * ENNReal.ofReal T :=
         add_le_add hVxUpper hPUpper
       _ = ENNReal.ofReal ((sphereB + sphereP) * T) :=
-        ofReal_add_mul hsphereB.le hsphereP
+        Internal.ofReal_add_mul hsphereB.le hsphereP
       _ = ENNReal.ofReal den := rfl
   have hfivePos : 0 < 5 * s :=
     mul_pos (by norm_num) hs
-  have hfit : s + 2 * s < 5 * s := cheeger_gromov_taylor_fit hs
-  have hquarter : s < (5 * s) / 4 := cheeger_gromov_taylor_quarter hs
+  have hfit : s + 2 * s < 5 * s := Internal.cheeger_gromov_taylor_fit hs
+  have hquarter : s < (5 * s) / 4 := Internal.cheeger_gromov_taylor_quarter hs
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
         intrinsicInjRadius (I := I) Y.metric hEnorm x := by

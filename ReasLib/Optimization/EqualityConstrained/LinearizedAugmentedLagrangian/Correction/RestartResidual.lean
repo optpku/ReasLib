@@ -55,7 +55,7 @@ variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 namespace SafeguardedRestart
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 variable {Ξ : Type u} [MeasurableSpace Ξ] {ν : Measure Ξ} [IsProbabilityMeasure ν]
 variable {Ω : Type v} [MeasurableSpace Ω] {ℙ : Measure Ω} [IsProbabilityMeasure ℙ]
@@ -290,20 +290,6 @@ private lemma restrictedTrajectoryResidualSq_actual
     unfold restrictedTrajectoryResidualSq
     rw [Set.indicator_of_notMem hpair, Set.indicator_of_notMem homega]
 
-/-- Mapping the right coordinate of a product measure
-commutes with a measurable nonnegative integral. -/
-private lemma lintegral_prod_map_right
-    {E : Type*} [MeasurableSpace E]
-    (mu : Measure ℕ) (g : Ω → E) (hg : AEMeasurable g ℙ)
-    (F : ℕ × E → ℝ≥0∞) (hF : Measurable F) :
-    (∫⁻ z, F z ∂mu.prod (ℙ.map g)) =
-      ∫⁻ z, F (z.1, g z.2) ∂mu.prod ℙ := by
-  rw [Measure.map_congr hg.ae_eq_mk]
-  refine (MeasureTheory.lintegral_prod_map_right mu _ hg.measurable_mk F hF).trans ?_
-  apply lintegral_congr_ae
-  filter_upwards [(Measure.quasiMeasurePreserving_snd (μ := mu)).ae hg.ae_eq_mk.symm] with z hz
-  rw [hz]
-
 /-- The corrected trajectory normal form on the
 uniform product space is the terminal-survival restricted residual almost surely. -/
 private lemma restrictedTrajectoryResidualSq_reference
@@ -448,7 +434,8 @@ private lemma successRestrictedSelectedResidual_eq
     _ = ∫⁻ z, integrand z ∂muIndex.prod (ℙ.map trajectory) :=
       hjointLaw.lintegral_comp hintegrand.aemeasurable
     _ = ∫⁻ z, integrand (z.1, trajectory z.2) ∂muIndex.prod ℙ :=
-      lintegral_prod_map_right muIndex trajectory htrajectory integrand hintegrand
+      MeasureTheory.Internal.lintegral_prod_map_right_ae
+        muIndex trajectory htrajectory integrand hintegrand
     _ = ∫⁻ output,
         (Set.univ ×ˢ StochasticRun.Localization.survivalEvent
           (restart.attempt i) X K).indicator

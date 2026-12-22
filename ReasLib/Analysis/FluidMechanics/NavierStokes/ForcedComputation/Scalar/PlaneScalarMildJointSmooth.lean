@@ -22,7 +22,7 @@ private def smoothCurves {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (D : Compatibl
   smooth := hs
   compatible := by
     intro k n hkn t _
-    have he := congrArg (fun q : WeaklySingular.Path (Jet k) T =>
+    have he := congrArg (fun q : WeaklySingular.Path (PlaneJet k) T =>
       q (projIcc 0 T hT.le t)) (D.solutionJet_truncate hT.le hν k n hkn)
     exact he
 

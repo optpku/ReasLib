@@ -8,7 +8,11 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import Mathlib.CategoryTheory.Whiskering
 public import Mathlib.CategoryTheory.Functor.FullyFaithful
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
@@ -33,6 +37,7 @@ noncomputable section
 universe u w
 
 namespace AlgebraicGeometry.AlgebraicSpace
+
 namespace Etale
 namespace SmallToBig
 
@@ -56,7 +61,7 @@ def relocalizationFunctor_id_iso :
 /-- The identity-base relocalization is full. -/
 instance relocalizationFunctor_id_full :
     (relocalizationFunctor (𝟙 X)).Full := by
-  letI : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Full :=
+  let : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Full :=
     (MorphismProperty.Comma.forgetFullyFaithful
       (Functor.id (AlgebraicSpace S)) (Functor.fromPUnit.{0} X) (@Etale S)).full
   exact Functor.Full.of_iso (relocalizationFunctor_id_iso X).symm
@@ -64,7 +69,7 @@ instance relocalizationFunctor_id_full :
 /-- The identity-base relocalization is faithful. -/
 instance relocalizationFunctor_id_faithful :
     (relocalizationFunctor (𝟙 X)).Faithful := by
-  letI : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Faithful :=
+  let : (MorphismProperty.Over.forget (@Etale S) ⊤ X).Faithful :=
     (MorphismProperty.Comma.forgetFullyFaithful
       (Functor.id (AlgebraicSpace S)) (Functor.fromPUnit.{0} X) (@Etale S)).faithful
   exact Functor.Faithful.of_iso (relocalizationFunctor_id_iso X).symm

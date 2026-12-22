@@ -8,14 +8,11 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabl
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff
 open DifferentialGeometry.Tensor0SBundle
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -34,7 +31,7 @@ open DifferentialGeometry.Tensor0SNabla
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
+protected lemma Internal.tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
     (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
         ((tensor0Iso (I := I) (M := M) x).symm a))
       (fun i => Fin.elim0 i) = a := by
@@ -58,16 +55,6 @@ private lemma tensor0Iso_symm_apply_empty (x : M) (a : ℝ) :
   rw [h_inputs]
   rw [← hT0x]
   rw [hscalarFn, hscalar]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v =
-      tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ)) (f x)
-        (mfderiv I 𝓘(ℝ) f x v) := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
@@ -128,13 +115,13 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_zero
           (mfderiv I 𝓘(ℝ) (scalarFn I M T) b (X b)) :=
       mfderiv_section_zero_eq_scalarFn (I := I) (M := M) T b (X b)
     _ = mvfderiv (I := I) (scalarFn I M T) b (X b) :=
-      (mvfderiv_apply_scalar (I := I) (scalarFn I M T) b (X b)).symm
+      (Geometry.Operator.mvfderiv_apply_scalar (I := I) (scalarFn I M T) b (X b)).symm
     _ = Tensor0SSpace.eval
         ((tensor0Iso I M b).symm
           (mvfderiv (I := I) (scalarFn I M T) b (X b)))
         (fun i : Fin 0 => Fin.elim0 i) :=
       ((Tensor0SSpace.eval_eq _ _).trans
-        (tensor0Iso_symm_apply_empty (I := I) (M := M) b
+        (Internal.tensor0Iso_symm_apply_empty (I := I) (M := M) b
           (mvfderiv (I := I) (scalarFn I M T) b (X b)))).symm
 
 end Connection

@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Selection.Support
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -34,22 +33,6 @@ variable [InnerProductSpace Real E] [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-
-noncomputable local instance centerAverageModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance centerAverageModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance centerAverageModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance centerAverageModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem uniform_center_average_convergence (hd : InjectivityRadiusDecay (I := I) X) {D : Real}
     (P : forall k : Nat, ProperMetricOn (I := I) (X.obj k))

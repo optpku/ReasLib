@@ -46,14 +46,14 @@ theorem iff_fiberPrime [Algebra.FiniteType R S]
         (PrimeSpectrum.fiberPrime p q hq).asIdeal := by
   constructor
   · intro h
-    letI : Algebra.QuasiFiniteAt R q.asIdeal := h
+    let : Algebra.QuasiFiniteAt R q.asIdeal := h
     exact Algebra.QuasiFiniteAt.baseChange q.asIdeal
       (PrimeSpectrum.fiberPrime p q hq).asIdeal
       (by simpa using (PrimeSpectrum.fiberPrime_comap_asIdeal p q hq).symm)
   · intro h
-    letI : q.asIdeal.LiesOver p.asIdeal :=
+    let : q.asIdeal.LiesOver p.asIdeal :=
       ⟨(congrArg PrimeSpectrum.asIdeal hq).symm⟩
-    letI : Algebra.QuasiFiniteAt p.asIdeal.ResidueField
+    let : Algebra.QuasiFiniteAt p.asIdeal.ResidueField
         (PrimeSpectrum.fiberPrime p q hq).asIdeal := h
     exact Algebra.QuasiFiniteAt.of_quasiFiniteAt_residueField
       p.asIdeal q.asIdeal (PrimeSpectrum.fiberPrime p q hq).asIdeal

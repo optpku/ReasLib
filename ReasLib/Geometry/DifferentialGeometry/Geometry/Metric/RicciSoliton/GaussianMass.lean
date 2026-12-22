@@ -47,7 +47,7 @@ theorem isGaussianGradientRicciSoliton_exists_isometry_of_hamiltonNormalized
     change f (e.symm 0) ≤ f x
     have hx := hpot x
     nlinarith [sq_nonneg ‖e x‖]
-  have hgrad := Operator.gradientFun_eq_zero_at_spatial_min g
+  have hgrad := Operator.gradientFun_eq_zero_of_isLocalMin g
     (hmin.isLocalMin (isOpen_univ.mem_nhds (Set.mem_univ _)))
     (f.contMDiff.mdifferentiableAt (by simp))
   have hscalar : metricScalarAt g (e.symm 0) = 0 :=

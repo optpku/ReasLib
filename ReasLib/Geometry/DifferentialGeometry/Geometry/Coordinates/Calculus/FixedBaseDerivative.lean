@@ -27,6 +27,35 @@ theorem mvfderiv_real_eq_mfderiv
         (mfderiv I 𝓘(Real, Real) f x V) := by
   rfl
 
+/-- The product rule for two real-valued functions, evaluated on a tangent vector. -/
+theorem Geometry.Operator.mvfderiv_mul
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {f h : M → Real} {x : M} (v : TangentSpace I x)
+    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
+    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
+    mvfderiv (I := I) (fun y : M => f y * h y) x v =
+      f x * mvfderiv (I := I) h x v +
+        mvfderiv (I := I) f x v * h x := by
+  change mvfderiv (I := I) (f • h) x v =
+      f x * mvfderiv (I := I) h x v +
+        mvfderiv (I := I) f x v * h x
+  have hprod := DFunLike.congr_fun (_root_.mvfderiv_mul hf hh) v
+  simpa [Pi.mul_apply, Pi.smul_apply, smul_eq_mul, mul_comm] using hprod
+
+theorem PDE.RicciFlow.mvfderiv_eventuallyEq_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {f g : M → Real} {x : M} (V : TangentSpace I x)
+    (h : f =ᶠ[𝓝 x] g) :
+    mvfderiv (I := I) f x V = mvfderiv (I := I) g x V := by
+  rw [mvfderiv_real_eq_mfderiv (I := I) f x V,
+    mvfderiv_real_eq_mfderiv (I := I) g x V]
+  rw [Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h]
+  rfl
+
 theorem mvfderiv_real_model_eq_fderiv
     (f : Real -> Real) (x : Real)
     (V : TangentSpace 𝓘(Real, Real) x) :
@@ -45,7 +74,6 @@ private theorem writtenInExtChartAt_real_apply
       f ((extChartAt I x).symm y) := by
   rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
   rfl
-
 
 theorem mvfderiv_comp_diffeomorph
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -331,7 +359,6 @@ theorem fixedBaseExtDerivTimeDerivativeOn_apply
       t :=
   h t x hx V
 
-
 theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -349,7 +376,6 @@ theorem fixedBaseExtDerivTimeDerivativeOnRegular_apply
       timeSet
       t :=
   h t ht x hx V
-
 
 theorem FixedBaseExtDerivTimeDerivativeOn.toRegular
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -925,6 +951,5 @@ theorem fixedBaseOnRegularitySmooth
   intro t ht x hx V
   exact ((hswapRegularity t ht x hx V).hasDerivAt
     (hregular_open.mem_nhds ht)).hasDerivWithinAt
-
 
 end DifferentialGeometry

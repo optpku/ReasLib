@@ -27,7 +27,7 @@ open scoped CategoricalPullback
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -80,9 +80,6 @@ def sndIso :
 end functor
 
 section Implementation
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace inverse.Implementation
 

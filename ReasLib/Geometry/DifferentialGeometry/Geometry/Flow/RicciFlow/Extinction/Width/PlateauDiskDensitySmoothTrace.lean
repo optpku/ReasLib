@@ -23,28 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-private theorem contMDiff_diskBoundary_coe :
-    ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun t : ℝ => (diskBoundary (t : Surgery.Topology.Circle) : ℂ)) := by
-  let _ := (Complex.finrank_real_complex_fact : Fact (Module.finrank ℝ ℂ = 1 + 1))
-  have h1 : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞
-      (fun t : ℝ => _root_.Circle.exp (2 * Real.pi * t)) :=
-    contMDiff_circleExp.comp (contDiff_const.mul contDiff_id).contMDiff
-  have h2 : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞
-      (fun t : ℝ => ((_root_.Circle.exp (2 * Real.pi * t) : _root_.Circle) : ℂ)) :=
-    (contMDiff_coe_sphere (E := ℂ) (n := 1) (m := ∞)).comp h1
-  exact h2.congr fun t => diskBoundary_coe t
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem SmoothDisk.contMDiff_trace (u : SmoothDisk (I := I) (Q := Q)) :
-    ContMDiff 𝓘(ℝ, ℝ) I ∞
-      (fun t : ℝ => u.map (diskBoundary (t : Surgery.Topology.Circle))) := by
-  have h := (u.contMDiffOn_extension).comp_contMDiff contMDiff_diskBoundary_coe
-    (fun t => (diskBoundary (t : Surgery.Topology.Circle)).property)
-  exact h.congr fun t =>
-    (Geometry.diskExtension_coe u.map (diskBoundary (t : Surgery.Topology.Circle))).symm
-
 omit [FiniteDimensional ℝ E] in
 theorem contMDiff_loopLift_of_plateauDiskDensity
     (g : SmoothRiemannianMetric I Q) (γ : DifferentialGeometry.Topology.freeLoop Q)
@@ -60,7 +38,7 @@ theorem DiskSmoothExtension.contMDiff_trace {u : C(closedDisk, Q)} {U : ℂ → 
     ContMDiff 𝓘(ℝ, ℝ) I ∞
       (fun t : ℝ => u (diskBoundary (t : Surgery.Topology.Circle))) := by
   obtain ⟨heq, N, _hN, hDN, hU⟩ := h
-  have hcomp := hU.comp_contMDiff contMDiff_diskBoundary_coe
+  have hcomp := hU.comp_contMDiff Geometry.diskBoundary_lift_contMDiff
     (fun t => hDN (diskBoundary (t : Surgery.Topology.Circle)).property)
   exact hcomp.congr fun t =>
     (heq (diskBoundary (t : Surgery.Topology.Circle))).symm

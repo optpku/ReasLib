@@ -8,9 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.C
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -48,12 +46,6 @@ theorem curvOpField_apply_eq_pureRGenuineDiffOp
       pureRGenuineDiffOp (I := I) (M := M) g 0 s S :=
   (Classical.choose_spec (exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g)
     s S).symm
-
-theorem operatorFieldApplication_curvOpField_eq_pureRGenuineDiffOp
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    operatorFieldApply (I := I) (M := M) g (s + 0) (s + 0) (curvOpField (I := I) (M := M) g s) S =
-      pureRGenuineDiffOp (I := I) (M := M) g 0 s S :=
-  curvOpField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g s S
 
 noncomputable def genuineDiffCurvSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :

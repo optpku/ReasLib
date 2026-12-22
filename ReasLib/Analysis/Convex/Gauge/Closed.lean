@@ -82,8 +82,7 @@ theorem SupportFunction.coordinate_polar_closedGauge_and_unitSublevel {n : ℕ}
     intro x hx
     simp
   have hCpolarconv : Convex ℝ Cpolar := by
-    intro x hx y hy a b ha hb hab
-    intro z hz
+    intro x hx y hy a b ha hb hab z hz
     have hle := add_le_add (mul_le_mul_of_nonneg_left (hx z hz) ha)
       (mul_le_mul_of_nonneg_left (hy z hz) hb)
     simpa [dotProduct_add, dotProduct_smul, smul_eq_mul, hab] using hle

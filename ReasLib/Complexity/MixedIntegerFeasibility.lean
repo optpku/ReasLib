@@ -11,6 +11,7 @@ module
 public import ReasLib.Optimization.MixedIntegerFeasibility
 public import ReasLib.Complexity.NP
 public import ReasLib.Complexity.AnswerReduction
+import all ReasLib.Complexity.AnswerReduction
 public import ReasLib.Complexity.Completeness
 
 /-!
@@ -31,18 +32,10 @@ open scoped BigOperators Matrix
 
 namespace MixedIntegerLinearFeasibility
 
-/-- the self-verifier runs in constant time. -/
-private theorem selfVerifierMapRuntimeLe
+/-- The self-verifier has constant runtime and Boolean output size, both bounded by one. -/
+private theorem selfVerifierMapBound
     (x : Sigma fun _ : decisionProblem.Instance ↦ Unit) :
     1 ≤ (Polynomial.C 1).eval (decisionProblem.encodingSize x.1 + 0) := by
-  -- The verifier runtime is the constant function `1`.
-  simp
-
-/-- the self-verifier always returns a Boolean of encoding size `1`. -/
-private theorem selfVerifierMapOutputLe
-    (x : Sigma fun _ : decisionProblem.Instance ↦ Unit) :
-    (1 : ℕ) ≤ (Polynomial.C 1).eval (decisionProblem.encodingSize x.1 + 0) := by
-  -- Every Boolean output has the declared constant encoding-size bound.
   simp
 
 /-- the self-verifier for mixed-integer linear feasibility ignores the
@@ -56,9 +49,9 @@ private noncomputable def selfVerifierMap :
   toFun := fun x ↦ decisionProblem.answer x.1
   runtime := fun _ ↦ 1
   timeBound := Polynomial.C 1
-  runtime_le := selfVerifierMapRuntimeLe
+  runtime_le := selfVerifierMapBound
   outputSizeBound := Polynomial.C 1
-  outputSize_le := selfVerifierMapOutputLe
+  outputSize_le := selfVerifierMapBound
 
 /-- the trivial certificate has zero encoding size. -/
 private theorem selfVerifierCertificateEncodingSizeLe
@@ -145,7 +138,7 @@ private theorem trivialInfeasibleInstanceNotFeasible :
       ¬ (((0 : Fin 1 → ℝ) + 0) 0 ≤ (-1 : ℝ)) := by
     have hLeft : (((0 : Fin 1 → ℝ) + 0) 0) = (0 : ℝ) := by
       simp
-    simpa [hLeft] using (show ¬ ((0 : ℝ) ≤ (-1 : ℝ)) from by norm_num)
+    simp [hLeft]
   exact hNot hRow
 
 /-- the contradictory one-row mixed-integer instance has Boolean answer
@@ -164,14 +157,6 @@ private noncomputable def answerBranchInstance
     (i : D.Instance) :
     Instance :=
   if D.answer i = true then trivialFeasibleInstance else trivialInfeasibleInstance
-
-/-- the answer-branching translation runs in constant time. -/
-private theorem answerBranchInstanceRuntimeLe
-    (D : DecisionProblem)
-    (i : D.Instance) :
-    1 ≤ (Polynomial.C 1).eval (D.encodingSize i) := by
-  -- The branch translation runtime is the constant function `1`.
-  simp
 
 /-- the answer-branching translation has a uniform constant output-size
 bound. -/
@@ -209,7 +194,7 @@ private noncomputable def answerBranchManyOneReduction
     { toFun := answerBranchInstance D
       runtime := fun _ ↦ 1
       timeBound := Polynomial.C 1
-      runtime_le := answerBranchInstanceRuntimeLe D
+      runtime_le := DecisionProblem.one_le_eval_const_one D
       outputSizeBound :=
         Polynomial.C
           (max trivialFeasibleInstance.encodingSize trivialInfeasibleInstance.encodingSize)
@@ -239,5 +224,3 @@ theorem decisionProblem_isNPComplete :
   refine ⟨decisionProblem_inNP, ?_⟩
   intro D hD
   exact decisionProblem_manyOneReduction D hD
-
-

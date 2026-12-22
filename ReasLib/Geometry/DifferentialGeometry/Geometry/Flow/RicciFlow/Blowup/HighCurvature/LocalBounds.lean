@@ -52,10 +52,10 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
     (lt_min (sq_pos_of_pos (inv_pos.mpr (by positivity))) (inv_pos.mpr (by linarith)))
   have heps4 : eps ≤ 1 / 4 := min_le_left _ _
   have heps1 : eps < 1 := by linarith
-  have hbuffer : 2 * r + 1 ≤ modelRadius eps := by
-    have h := modelRadius_anti heps ((min_le_right _ _).trans (min_le_left _ _))
-    have heq : modelRadius ((2 * r + 1)⁻¹ ^ 2) = 2 * r + 1 := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr (by positivity)), inv_inv]
+  have hbuffer : 2 * r + 1 ≤ Real.invSqrt eps := by
+    have h := Real.invSqrt_anti heps ((min_le_right _ _).trans (min_le_left _ _))
+    have heq : Real.invSqrt ((2 * r + 1)⁻¹ ^ 2) = 2 * r + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr (by positivity)), inv_inv]
     rwa [heq] at h
   have hdepth : A + 2 ≤ modelDepth eps := by
     have h := modelDepth_anti heps ((min_le_right _ _).trans (min_le_right _ _))
@@ -83,7 +83,7 @@ theorem exists_high_curvature_rescaled_curvature_derivative_bounds :
     exact (W.normalized_window hwindowReg).1 (hwindow hs)
   · intro a ha s hs y hy m
     obtain ⟨_, hcapture⟩ := W.source_closedBall_compact_subset (by positivity : 0 < 2 * r)
-      (by linarith : 2 * r ≤ modelRadius eps) hradius (hwindow ha)
+      (by linarith : 2 * r ≤ Real.invSqrt eps) hradius (hwindow ha)
     obtain ⟨z, hz, rfl⟩ := hcapture hy
     have h := W.normalized_curvDerivNorm_bound_on_model_ball (K := K r) hS heps4 (Real.sqrt_nonneg _)
       (by positivity : 0 ≤ 2 * r) hbuffer hwindowReg
@@ -125,6 +125,6 @@ theorem exists_high_curvature_rescaled_curvature_bounds :
   refine ⟨(hbound x t ht hQ).1, ?_⟩
   intro a ha s hs y hy
   have h := (hbound x t ht hQ).2 a ha s hs y hy 0
-  exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
+  exact DifferentialGeometry.Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) h
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -26,7 +26,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem norm_sq_eq_integral_scalar0_sq
+protected theorem Internal.norm_sq_eq_integral_scalar0_sq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S : SmoothCcTensor g 0 0) :
     ‖S‖ ^ 2 = ∫ z, (TensorRSField.scalar0 S.toSection z) ^ 2
@@ -45,7 +45,7 @@ private theorem exists_agmon_ccTensor
         ≤ K * ‖S‖ ^ 2 := by
     have h := hbound (fun z => (TensorRSField.scalar0 S.toSection z) ^ 2)
       ((TensorRSField.scalar0_smooth S.toSection).continuous.pow 2) (fun z => sq_nonneg _)
-    simpa only [sq_abs, ← norm_sq_eq_integral_scalar0_sq] using h
+    simpa only [sq_abs, ← Internal.norm_sq_eq_integral_scalar0_sq] using h
   have hsqrt (S : SmoothCcTensor g 0 0) :
       Real.sqrt (∫ x in Icc (0 : ℝ) 1,
         |TensorRSField.scalar0 S.toSection (x : AddCircle (1 : ℝ))| ^ 2)
@@ -166,7 +166,6 @@ theorem exists_norm_scalarH1ToContinuous_sq_le
     rw [Real.norm_eq_abs]
     exact (Real.le_sqrt (abs_nonneg _) hnonneg).mpr (hpoint z)
   nlinarith [Real.sq_sqrt hnonneg, norm_nonneg (scalarH1ToContinuous g u)]
-
 
 theorem exists_norm_scalarH1PiToContinuous_sq_le {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :

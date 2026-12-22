@@ -46,12 +46,7 @@ class HasSmallAssociatedTypeSections {X Y : GroupoidsOver S} (f : X ⟶ Y)
   small : ∀ F : Sheaf (X.associatedTopology τ) (Type u), ∀ Z : Y.totalᵒᵖ,
     Small.{u} (StructuredArrow.proj Z (toFunctor f).op ⋙ F.obj).sections
 
-/-- The section-size condition supplies smallness of every actual sheaf diagram. -/
-instance associatedTypeSections_small {X Y : GroupoidsOver S} (f : X ⟶ Y)
-    (τ : StandardTopology) [h : HasSmallAssociatedTypeSections f τ] :
-    ∀ F : Sheaf (X.associatedTopology τ) (Type u), ∀ Z : Y.totalᵒᵖ,
-      Small.{u} (StructuredArrow.proj Z (toFunctor f).op ⋙ F.obj).sections :=
-  h.small
+attribute [instance] AlgebraicGeometry.GroupoidsOver.HasSmallAssociatedTypeSections.small
 
 /-- Right Kan extensions of all presheaves imply the section-size condition for sheaves. -/
 instance hasSmallAssociatedTypeSections_of_hasPointwiseRightKanExtension

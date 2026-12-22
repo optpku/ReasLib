@@ -51,6 +51,7 @@ couplings of the measures, of the nonnegative integral of the metric transport c
 
 variable [CompleteSpace E] [SecondCountableTopology E]
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- An anchored real-valued `1`-Lipschitz function is pointwise
 dominated by the distance to the anchor. -/
 private theorem anchoredLipschitz_norm_le_dist
@@ -215,6 +216,7 @@ public theorem lipschitzIntegralDifference_le_couplingCost
     exact le_trans (le_abs_self _) (by simpa [Real.norm_eq_abs] using hnorm)
   simpa [hdiffIntegral] using haux
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Clamping an anchored `1`-Lipschitz witness to `[-R, R]` preserves
 the anchor normalization and the `1`-Lipschitz constant. -/
 private theorem clampAnchoredWitness_zero_lipschitz
@@ -242,6 +244,7 @@ private theorem clampAnchoredWitness_zero_lipschitz
       (Set.projIcc_of_mem (a := -R) (b := R) (h := neg_le_self hR) hzero_mem)
   exact ⟨hg₀, hgLip⟩
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On points whose distance to the anchor is at most `R`, clamping an
 anchored `1`-Lipschitz witness to `[-R, R]` does not change its value. -/
 private theorem clampAnchoredWitness_eq_self_of_dist_le
@@ -256,6 +259,7 @@ private theorem clampAnchoredWitness_eq_self_of_dist_le
   simpa using congrArg (fun z : Set.Icc (-R) R => (z : ℝ))
     (Set.projIcc_of_mem (a := -R) (b := R) (h := neg_le_self hR) hfx_mem)
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- The pointwise error between an anchored `1`-Lipschitz witness and
 its clamp to `[-R, R]` is controlled by the distance to the anchor. -/
 private theorem clampAnchoredWitness_sub_norm_le_dist

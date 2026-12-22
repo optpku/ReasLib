@@ -72,6 +72,14 @@ theorem of (hfree : K.IsTermwiseFree) (hfinite : K.IsTermwiseFinite) :
     K.IsTermwiseFiniteFree :=
   ⟨fun i => ⟨hfree i, hfinite i⟩⟩
 
+/-- A specified term of a termwise finite free complex is free. -/
+@[stacks 064Q "termwise finite-free component free"]
+theorem free [hK : K.IsTermwiseFiniteFree] (i : ι) : Module.Free R (K.X i) := (hK.out i).1
+
+/-- A specified term of a termwise finite free complex is finite. -/
+@[stacks 064Q "termwise finite-free component finite"]
+theorem finite [hK : K.IsTermwiseFiniteFree] (i : ι) : Module.Finite R (K.X i) := (hK.out i).2
+
 end IsTermwiseFiniteFree
 
 /-- Unfolding the termwise-free predicate exposes the free structure in every degree. -/
@@ -88,20 +96,14 @@ theorem isTermwiseFinite_iff (K : HomologicalComplex (ModuleCat R) c) :
 @[stacks 064Q "termwise finite-free characterization"]
 theorem isTermwiseFiniteFree_iff (K : HomologicalComplex (ModuleCat R) c) :
     K.IsTermwiseFiniteFree ↔ K.IsTermwiseFree ∧ K.IsTermwiseFinite :=
-  ⟨fun hK => ⟨fun i => (hK.out i).1, fun i => (hK.out i).2⟩,
+  ⟨fun hK => ⟨hK.free, hK.finite⟩,
     fun hK => IsTermwiseFiniteFree.of hK.1 hK.2⟩
 
-/-- A termwise finite free complex supplies the canonical free instance in every degree. -/
-@[stacks 064Q "termwise finite-free free instance"]
-instance (K : HomologicalComplex (ModuleCat R) c) [hK : K.IsTermwiseFiniteFree] (i : ι) :
-    Module.Free R (K.X i) :=
-  (hK.out i).1
+attribute [stacks 064Q "termwise finite-free free instance"] IsTermwiseFiniteFree.free
+attribute [instance] IsTermwiseFiniteFree.free
 
-/-- A termwise finite free complex supplies the canonical finite instance in every degree. -/
-@[stacks 064Q "termwise finite-free finite instance"]
-instance (K : HomologicalComplex (ModuleCat R) c) [hK : K.IsTermwiseFiniteFree] (i : ι) :
-    Module.Finite R (K.X i) :=
-  (hK.out i).2
+attribute [stacks 064Q "termwise finite-free finite instance"] IsTermwiseFiniteFree.finite
+attribute [instance] IsTermwiseFiniteFree.finite
 
 namespace IsTermwiseFree
 
@@ -114,7 +116,7 @@ theorem free (hK : K.IsTermwiseFree) (i : ι) : Module.Free R (K.X i) := hK i
 /-- A termwise-free complex has a projective object in each specified degree. -/
 @[stacks 00LQ "termwise free projective component"]
 theorem projective (hK : K.IsTermwiseFree) (i : ι) : Projective (K.X i) := by
-  letI := hK.free i
+  let := hK.free i
   infer_instance
 
 /-- A nonzerodivisor acts regularly on every term of a termwise-free complex. -/
@@ -122,7 +124,7 @@ theorem projective (hK : K.IsTermwiseFree) (i : ι) : Projective (K.X i) := by
 theorem isTermwiseSMulRegular (hK : K.IsTermwiseFree) {r : R}
     (hr : r ∈ nonZeroDivisors R) : K.IsTermwiseSMulRegular r := by
   intro i
-  letI := hK.free i
+  let := hK.free i
   exact (isRegular_iff_mem_nonZeroDivisors.mpr hr).isSMulRegular
 
 end IsTermwiseFree
@@ -139,8 +141,8 @@ theorem finite (hK : K.IsTermwiseFinite) (i : ι) : Module.Finite R (K.X i) := h
 @[stacks 0AZ4 "finiteness of homology"]
 theorem finite_homology [IsNoetherianRing R] (hK : K.IsTermwiseFinite) (i : ι) :
     Module.Finite R ((HomologicalComplex.homologyFunctor (ModuleCat R) c i).obj K) := by
-  letI := hK.finite i
-  haveI : Module.Finite R (K.cycles i) :=
+  let := hK.finite i
+  have : Module.Finite R (K.cycles i) :=
     Module.Finite.of_injective (K.iCycles i).hom
       ((ModuleCat.mono_iff_injective _).mp inferInstance)
   exact Module.Finite.of_surjective (K.homologyπ i).hom
@@ -151,14 +153,6 @@ end IsTermwiseFinite
 namespace IsTermwiseFiniteFree
 
 variable {K : HomologicalComplex (ModuleCat R) c}
-
-/-- A specified term of a termwise finite free complex is free. -/
-@[stacks 064Q "termwise finite-free component free"]
-theorem free (hK : K.IsTermwiseFiniteFree) (i : ι) : Module.Free R (K.X i) := (hK.out i).1
-
-/-- A specified term of a termwise finite free complex is finite. -/
-@[stacks 064Q "termwise finite-free component finite"]
-theorem finite (hK : K.IsTermwiseFiniteFree) (i : ι) : Module.Finite R (K.X i) := (hK.out i).2
 
 /-- A termwise finite free complex is termwise free. -/
 @[stacks 064Q "finite-free to termwise free"]
@@ -184,8 +178,8 @@ theorem isTermwiseSMulRegular (hK : K.IsTermwiseFiniteFree) {r : R}
 theorem of_iso (hK : K.IsTermwiseFiniteFree)
     {L : HomologicalComplex (ModuleCat R) c} (e : K ≅ L) : L.IsTermwiseFiniteFree := by
   refine ⟨fun i => ?_⟩
-  letI := hK.free i
-  letI := hK.finite i
+  let := hK.free i
+  let := hK.finite i
   exact ⟨Module.Free.of_equiv (HomologicalComplex.Hom.isoApp e i).toLinearEquiv,
     Module.Finite.equiv (HomologicalComplex.Hom.isoApp e i).toLinearEquiv⟩
 
@@ -195,7 +189,7 @@ end IsTermwiseFiniteFree
 instance instIsTermwiseFiniteFreeZeroModuleCat :
     (HomologicalComplex.zero : HomologicalComplex (ModuleCat R) c).IsTermwiseFiniteFree := by
   refine ⟨fun i => ?_⟩
-  letI : Subsingleton ((HomologicalComplex.zero : HomologicalComplex (ModuleCat R) c).X i) :=
+  let : Subsingleton ((HomologicalComplex.zero : HomologicalComplex (ModuleCat R) c).X i) :=
     ModuleCat.subsingleton_of_isZero (Limits.isZero_zero _)
   exact ⟨inferInstance, inferInstance⟩
 

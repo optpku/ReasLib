@@ -36,8 +36,8 @@ variable {V A : Type} [Fintype A]
 incoming arc at each vertex, at least one outgoing arc across every nonempty proper cut, and
 binary arc values. -/
 @[expose] def feasible (P : AsymmetricTravelingSalesmanProblem V A) (x : A → ℝ) : Prop :=
-  (∀ v : V, Finset.sum (NetworkFlow.outgoingArcs P.tail v) (fun a ↦ x a) = (1 : ℝ)) ∧
-    (∀ v : V, Finset.sum (NetworkFlow.incomingArcs P.head v) (fun a ↦ x a) = (1 : ℝ)) ∧
+  (∀ v : V, Finset.sum (NetworkFlow.arcsAt P.tail v) (fun a ↦ x a) = (1 : ℝ)) ∧
+    (∀ v : V, Finset.sum (NetworkFlow.arcsAt P.head v) (fun a ↦ x a) = (1 : ℝ)) ∧
       (∀ S : Set V, S.Nonempty → S ≠ Set.univ →
         (1 : ℝ) ≤ Finset.sum (NetworkFlow.outgoingCutArcs P.tail P.head S) (fun a ↦ x a)) ∧
         ∀ a : A, x a = 0 ∨ x a = 1
@@ -47,8 +47,8 @@ cut, and binary constraints. -/
 theorem feasible_iff
     {P : AsymmetricTravelingSalesmanProblem V A} {x : A → ℝ} :
     feasible P x ↔
-      (∀ v : V, Finset.sum (NetworkFlow.outgoingArcs P.tail v) (fun a ↦ x a) = (1 : ℝ)) ∧
-        (∀ v : V, Finset.sum (NetworkFlow.incomingArcs P.head v) (fun a ↦ x a) = (1 : ℝ)) ∧
+      (∀ v : V, Finset.sum (NetworkFlow.arcsAt P.tail v) (fun a ↦ x a) = (1 : ℝ)) ∧
+        (∀ v : V, Finset.sum (NetworkFlow.arcsAt P.head v) (fun a ↦ x a) = (1 : ℝ)) ∧
           (∀ S : Set V, S.Nonempty → S ≠ Set.univ →
             (1 : ℝ) ≤ Finset.sum (NetworkFlow.outgoingCutArcs P.tail P.head S) (fun a ↦ x a)) ∧
             ∀ a : A, x a = 0 ∨ x a = 1 := by
@@ -59,7 +59,7 @@ theorem feasible_iff
 theorem feasible_outgoing_eq_one
     {P : AsymmetricTravelingSalesmanProblem V A} {x : A → ℝ}
     (h_feasible : feasible P x) (v : V) :
-    Finset.sum (NetworkFlow.outgoingArcs P.tail v) (fun a ↦ x a) = (1 : ℝ) := by
+    Finset.sum (NetworkFlow.arcsAt P.tail v) (fun a ↦ x a) = (1 : ℝ) := by
   -- Project the outgoing-degree constraint from the normalized feasibility data.
   exact (feasible_iff.mp h_feasible).1 v
 
@@ -67,7 +67,7 @@ theorem feasible_outgoing_eq_one
 theorem feasible_incoming_eq_one
     {P : AsymmetricTravelingSalesmanProblem V A} {x : A → ℝ}
     (h_feasible : feasible P x) (v : V) :
-    Finset.sum (NetworkFlow.incomingArcs P.head v) (fun a ↦ x a) = (1 : ℝ) := by
+    Finset.sum (NetworkFlow.arcsAt P.head v) (fun a ↦ x a) = (1 : ℝ) := by
   -- Project the incoming-degree constraint from the normalized feasibility data.
   exact (feasible_iff.mp h_feasible).2.1 v
 

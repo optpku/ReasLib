@@ -85,7 +85,7 @@ lemma saddleExtensionWith_rowInf_eq_of_mem
       · have htop :
             (iInf fun w : {v // v ∈ D} => (K ⟨u, hu⟩ w : EReal)) ≤ (⊤ : EReal) :=
           le_top
-        simpa [saddleExtensionWith, hu, hv] using htop
+        simp [saddleExtensionWith, hu, hv]
 
 /-- For nonempty `D` and `u ∉ C`, the ambient row infimum of the signed-infinity
 extension at `u` is `⊥`. -/
@@ -159,7 +159,7 @@ private lemma saddleExtensionWith_rowInf_spec
           (C := C) (D := D) (hD := hD) (K := K) (Z := Z) (u := u) hu
       refine ⟨?_, ?_, ?_⟩
       · simpa [hu] using hEq
-      · simpa [hEq]
+      · simp [hEq]
       · intro _
         exact hEq
 
@@ -187,7 +187,7 @@ lemma saddleExtensionWith_colSup_eq_of_mem
             le_iSup (fun u : {u // u ∈ C} => (K u ⟨v, hv⟩ : EReal)) ⟨u, hu⟩
       · have hbot : (⊥ : EReal) ≤ iSup fun u : {u // u ∈ C} => (K u ⟨v, hv⟩ : EReal) :=
           bot_le
-        simpa [saddleExtensionWith, hu, hv] using hbot
+        simp [saddleExtensionWith, hu, hv]
     · refine iSup_le ?_
       intro u
       calc
@@ -263,7 +263,7 @@ private lemma saddleExtensionWith_colSup_spec
           (C := C) (D := D) (hC := hC) (K := K) (Z := Z) (v := v) hv
       refine ⟨?_, ?_, ?_⟩
       · simpa [hv] using hEq
-      · simpa [hEq]
+      · simp [hEq]
       · intro _
         exact hEq
 

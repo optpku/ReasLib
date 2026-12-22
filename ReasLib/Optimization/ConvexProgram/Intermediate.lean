@@ -151,7 +151,7 @@ lemma not_dualFeasible_iff
       exact hnotfeas ⟨hnonneg, hbalance⟩
     · left
       -- Negating the nonnegative branch produces the explicit negative multiplier witness.
-      push_neg at hnonneg
+      push Not at hnonneg
       exact hnonneg
   · rintro (hneg | ⟨hnonneg, hbalance_ne⟩) hfeas
     · rcases hneg with ⟨i, hi⟩

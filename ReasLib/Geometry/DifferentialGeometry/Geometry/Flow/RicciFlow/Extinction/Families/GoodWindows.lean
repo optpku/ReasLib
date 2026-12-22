@@ -10,8 +10,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-
-
+import ReasLib.MeasureTheory.Measure.Lebesgue.CantorSet
 
 noncomputable section
 
@@ -217,7 +216,6 @@ theorem rfs_ramp_small_angle (g : SmoothRiemannianMetric I Q)
     (v := fun z => c.speed (fun _ => g) lambda z t) (x₀ := x) (K := K) (ell := ell)
     (lam := lambda) hK hell hucont hvcont hvnn hunonneg hslope hmass hlen
 
-
 def localRegularityDelta (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Theta₀ : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀) : ℝ :=
   K.delta
@@ -229,7 +227,6 @@ def localRegularityRadius (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Th
 def localRegularityCoefficient (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Theta₀ : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀) : ℕ → ℝ :=
   K.coefficient
-
 
 def goodWindowUnion (starts : Finset ℝ) (d : ℝ) : Set ℝ :=
   {t | ∃ w ∈ starts, t ∈ Icc (w + 5 * d / 8) (w + 7 * d / 8)}
@@ -275,21 +272,6 @@ theorem volume_lt_le_of_integral_le {f : ℝ → ℝ} {s t B C : ℝ}
     _ ≤ ENNReal.ofReal C / ENNReal.ofReal B :=
         ENNReal.div_le_div_right (ENNReal.ofReal_le_ofReal hE) _
     _ = ENNReal.ofReal (C / B) := (ENNReal.ofReal_div_of_pos hB).symm
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
-theorem volume_image_add_right (c : ℝ) (B : Set ℝ) :
-    volume ((fun v : ℝ => v + c) '' B) = volume B := by
-  have hfun : (fun v : ℝ => v + c) '' B = (fun v : ℝ => v + (-c)) ⁻¹' B := by
-    ext v; constructor
-    · rintro ⟨u, hu, rfl⟩
-      simpa only [Set.mem_preimage, add_assoc, add_neg_cancel, add_zero] using hu
-    · intro hv
-      exact ⟨v + -c, hv, by ring⟩
-  rw [hfun]
-  exact measure_preimage_add_right volume (-c) B
-
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -470,7 +452,7 @@ theorem exists_goodWindow_finset_of_energy_bound {a b d C threshold : ℝ} (hd :
         have hA : p (K + 7) = p (K + 6) + h := by rw [hp_add K 7, hp_add K 6]; ring
         rw [hA]; ring
       have hvB : volume Btr ≤ ENNReal.ofReal (C / threshold) := by
-        rw [hBtr, volume_image_add_right]; exact hMarkov
+        rw [hBtr, Real.volume_image_add_const]; exact hMarkov
       have hfind : ∀ t : ℝ, p 6 ≤ t → t < p (K + 7) →
           ∃ j ≤ K, t ∈ Icc (p (j + 6)) (p (j + 7)) := by
         intro t ht6 htK7

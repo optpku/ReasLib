@@ -37,25 +37,25 @@ variable [CompactSpace M]
 
 theorem acyclic_compl_image_diskInterior_integerCoefficients (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
     (h₁ : isChartDisk e₁) :
-    acyclic integerCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M)) :=
-  acyclic_of_homotopyEquivInclusion integerCoefficients h₁.isHomotopyEquivInclusion_compl_diskInterior
+    acyclic integralSingularCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M)) :=
+  acyclic_of_homotopyEquivInclusion integralSingularCoefficients h₁.isHomotopyEquivInclusion_compl_diskInterior
     (acyclic_compl_singleton_integerCoefficients hn e (e₁ (diskCenter n)))
 
 theorem isZero_relativeHomology_compl_image_diskInterior_range (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁))
     (k : ℕ) :
-    IsZero (relativeHomology integerCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M))
+    IsZero (relativeHomology integralSingularCoefficients.{u} (TopCat.of ((e₁ '' diskInterior n)ᶜ : Set M))
       (Subtype.val ⁻¹' (range e₀)) k) :=
   have := contractibleSpace_preimage_val_range h₀ hdisj
-  isZero_relativeHomology_of_contractible_of_acyclic' integerCoefficients (acyclic_compl_image_diskInterior_integerCoefficients hn e h₁) k
+  isZero_relativeHomology_of_contractible_of_acyclic' integralSingularCoefficients (acyclic_compl_image_diskInterior_integerCoefficients hn e h₁) k
 
 theorem isZero_relativeHomology_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁))
     (k : ℕ) :
-    IsZero (relativeHomology integerCoefficients.{u} (TopCat.of ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M))
+    IsZero (relativeHomology integralSingularCoefficients.{u} (TopCat.of ((e₀ '' diskInterior n ∪ e₁ '' diskInterior n)ᶜ : Set M))
       (Subtype.val ⁻¹' (e₀ '' diskSphere n)) k) :=
   (isZero_relativeHomology_compl_image_diskInterior_range hn e h₀ h₁ hdisj k).of_iso
-    (relativeHomologyTwoDiskComplementIso integerCoefficients h₀ hdisj k)
+    (relativeHomologyTwoDiskComplementIso integralSingularCoefficients h₀ hdisj k)
 
 theorem relHomologyVanishes_compl_chartDisks (hn : 2 ≤ n) (e : M ≃ₕ unitSphere n)
     (h₀ : isChartDisk e₀) (h₁ : isChartDisk e₁) (hdisj : Disjoint (range e₀) (range e₁)) :

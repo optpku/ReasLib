@@ -26,28 +26,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureT2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureSigma
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance terminalProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-local instance terminalProductLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-
-local instance terminalProductSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def TerminalProductBranch (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ¬ DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)

@@ -202,9 +202,7 @@ theorem IsEuclideanKKTPoint.objective_fderiv_eq_sum
       (problem.euclideanObjective_fderiv_eq xStar d).symm
     _ = inner ℝ (WithLp.toLp 2 d)
           (gradient problem.euclideanObjective (WithLp.toLp 2 xStar)) := by
-      simpa using
-        (inner_gradient_right (𝕜 := ℝ) (f := problem.euclideanObjective)
-          (x := WithLp.toLp 2 d) (y := WithLp.toLp 2 xStar)).symm
+      simp
     _ = ∑ i : ι, lam i * problem.linearizedConstraintPairing xStar d i := by
       rw [hstationary, inner_sum]
       refine Finset.sum_congr rfl fun i _ ↦ ?_

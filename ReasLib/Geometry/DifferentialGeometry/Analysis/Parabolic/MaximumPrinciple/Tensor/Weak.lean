@@ -28,21 +28,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
-theorem tensorBarrier_first_null_of_failure
-    {G : Real -> SmoothRiemannianMetric I M}
-    {S : TwoTensorFamily (I := I) (M := M)}
-    {epsilon delta t0 : Real}
-    (hcompact : TensorFirstNullCompactnessOn (I := I) (M := M)
-      G S epsilon delta t0)
-    (hinit_pos : ∀ x, TwoTensorPositiveDefiniteAt (I := I) (M := M)
-      (tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0 t0) x)
-    (hfail : ¬ TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-      (tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0)
-      (Set.Icc t0 (t0 + delta))) :
-    Nonempty (TensorFirstNullData (I := I) (M := M) G S epsilon delta t0) := by
-  exact hcompact.firstNull_of_failure hinit_pos hfail
-
 private theorem firstNullOrder
     {timeDeriv laplacian drift reaction : Real}
     (htime : timeDeriv ≤ 0)
@@ -163,10 +148,7 @@ theorem shortSlab_cert
   have hcompact : TensorFirstNullCompactnessOn (I := I) (M := M)
       G S epsilon delta t0 :=
     hreg.firstNullCompactness epsilon delta t0 hepsilon.1 hdelta hsub
-  obtain ⟨d⟩ :=
-    tensorBarrier_first_null_of_failure (I := I) (M := M)
-      (G := G) (S := S) (epsilon := epsilon) (delta := delta) (t0 := t0)
-      hcompact hinit_pos hfail
+  obtain ⟨d⟩ := hcompact.firstNull_of_failure hinit_pos hfail
   have hnull_slab : TensorNullEigenvectorCondition (I := I) (M := M) G
       N (Set.Icc t0 (t0 + delta)) := by
     intro t ht A x hsym hbilin hA v hv
@@ -344,23 +326,6 @@ theorem tensor_weak_maximum_principle
     data.regularity data.parabolic data.null data.initial
     data.connection_contMDiff_one data.connection_contMDiff_infty
       data.metricCompatible data.spatial
-
-omit [IsManifold I 2 M] in
-theorem hamilton_tensor_weak_maximum_principle
-    {G : Real -> SmoothRiemannianMetric I M}
-    {S : TwoTensorFamily (I := I) (M := M)}
-    {X : TimeDependentVectorField (I := I) (M := M)}
-    {N : TwoTensorReaction (I := I) (M := M)}
-    {nabla2S : TensorNabla2Family (I := I) (M := M)}
-    {nablaS : TensorNabla1Family (I := I) (M := M)}
-    {T : Real}
-    (hreg : TensorWeakMaximumPrincipleRegularityOn (I := I) (M := M) G S X N T)
-    (hparabolic : TensorParabolicSupersolutionWithDriftOn
-      (I := I) (M := M) G S X N nabla2S nablaS T)
-    (hnull : TensorNullEigenvectorCondition (I := I) (M := M) G N (Set.Icc 0 T))
-    (hinit : TwoTensorFamilyNonnegativeAtTime (I := I) (M := M) S 0) :
-    TwoTensorFamilyNonnegativeOn (I := I) (M := M) S (Set.Icc 0 T) :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.tensor_weak_maximum_principle_of_barrier_limit hreg hparabolic hnull hinit
 
 omit [IsManifold I 2 M] in
 theorem hamilton_tensor_weak_maximum_principle_section

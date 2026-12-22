@@ -265,7 +265,7 @@ private lemma Quadrilateral.radonPartition_twoTwo
           show j ≠ i
           intro hji
           have hj_not_compl : j ∉ Iᶜ := by simpa [Set.mem_compl_iff] using hj
-          have hj_compl : j ∈ Iᶜ := by simpa [hIceq, hji]
+          have hj_compl : j ∈ Iᶜ := by simp [hIceq, hji]
           exact hj_not_compl hj_compl
         · intro hj
           by_contra hjI

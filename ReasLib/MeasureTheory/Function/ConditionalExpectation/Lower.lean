@@ -72,7 +72,6 @@ lemma ae_coe_condExp_eq_condLExp_of_nonneg
       fun ω ↦ (P⁻[fun ω ↦ ENNReal.ofReal (Y ω) | ℱ] ω : EReal) := by
   have hcond_nonneg : 0 ≤ᵐ[P] P[Y | ℱ] := condExp_nonneg hY_nonneg
   filter_upwards [condLExp_ofReal ℱ hY hY_nonneg, hcond_nonneg] with ω hω hω_nonneg
-  change (P[Y | ℱ] ω : EReal) = (P⁻[fun ω ↦ ENNReal.ofReal (Y ω) | ℱ] ω : EReal)
   change 0 ≤ P[Y | ℱ] ω at hω_nonneg
   rw [hω, EReal.coe_ennreal_ofReal, max_eq_left hω_nonneg]
 

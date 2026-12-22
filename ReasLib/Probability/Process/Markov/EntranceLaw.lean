@@ -119,6 +119,7 @@ lemma iteratedEntranceTime_index_le
         rw [← ENat.natCast_toNat htop]
         exact_mod_cast Nat.succ_le_of_lt hk_toNat_lt
 
+omit [MeasurableSpace Ω] [MeasurableSingletonClass E] in
 /-- Every coordinate `Y i` is measurable with respect to the generated
 history filtration at any later time `n ≥ i`. -/
 private lemma measurable_process_generated
@@ -129,6 +130,7 @@ private lemma measurable_process_generated
   exact Measurable.of_comap_le <|
     le_iSup_of_le i <| le_iSup_of_le hi le_rfl
 
+omit [MeasurableSpace Ω] in
 /-- The state event `{ω | Y i ω = y}` is measurable in every generated
 history filtration that already contains time `i`. -/
 private lemma measurableSet_stateEvent_generated
@@ -179,7 +181,7 @@ private lemma iteratedEntranceTime_le_measurable_generated
             ⟨j, hτj, hjN, hjy⟩
           have hj_pos : 0 < j := by
             cases j with
-            | zero => simpa using hτj
+            | zero => simp at hτj
             | succ j => exact Nat.succ_pos j
           exact Set.mem_iUnion.2 ⟨j, Set.mem_iUnion.2 ⟨Finset.mem_Icc.mpr ⟨hj_pos, hjN⟩,
             ⟨hτj, hjy⟩⟩⟩
@@ -197,7 +199,7 @@ private lemma iteratedEntranceTime_le_measurable_generated
         cases j with
         | zero =>
             have hj_false : ¬ 0 ∈ (Finset.Icc 1 N : Finset ℕ) := by
-              simpa using hj
+              simp
             exact False.elim (hj_false hj)
         | succ j =>
             have hle_j :
@@ -223,7 +225,7 @@ private lemma iteratedEntranceTime_lt_measurable_generated
   cases N with
   | zero =>
       -- Proof comment: no `ℕ∞` value is strictly smaller than `0`.
-      simpa using (MeasurableSet.empty : MeasurableSet (∅ : Set Ω))
+      simp
   | succ N =>
       -- Proof comment: on `ℕ∞`, strict inequality below `N + 1` is the same as a non-strict bound
       -- by `N`, and that bounded event is already measurable one time step earlier.
@@ -257,8 +259,8 @@ private lemma entranceSlice_measurable_generated
       have hτ : (iteratedEntranceTime Y y k) ω = n := by
         simpa [entranceSlice] using hω
       constructor
-      · simpa [hτ]
-      · simpa [hτ]
+      · simp [hτ]
+      · simp [hτ]
     · intro hω
       exact by
         simp [entranceSlice, le_antisymm_iff, not_lt] at hω ⊢
@@ -268,6 +270,7 @@ private lemma entranceSlice_measurable_generated
     (iteratedEntranceTime_le_measurable_generated (Y := Y) y k n).diff
       (iteratedEntranceTime_lt_measurable_generated (Y := Y) y k n)
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The exact entrance slice at time `0` is empty. -/
 private lemma entranceSlice_zero_eq_empty
     (Y : ℕ → Ω → E) (y : E) (k : ℕ+) :
@@ -283,20 +286,21 @@ private lemma entranceSlice_zero_eq_empty
         have hτ1 : hittingAfter Y ({y} : Set E) 1 ω = 0 := by
           simpa [iteratedEntranceTime_one] using! hτ
         have hlt : hittingAfter Y ({y} : Set E) 1 ω < 1 := by
-          simpa [hτ1]
+          simp [hτ1]
         rcases (MeasureTheory.hittingAfter_lt_iff
             (u := Y) (s := ({y} : Set E)) (n := 1) (ω := ω) (i := 1)).1 hlt with
           ⟨j, hj_mem, _⟩
-        simpa [Set.mem_Ico] using hj_mem
+        simp at hj_mem
     | succ k =>
-        have hle : (iteratedEntranceTime Y y (k + 1)) ω ≤ 0 := by simpa [hτ]
+        have hle : (iteratedEntranceTime Y y (k + 1)) ω ≤ 0 := by simp [hτ]
         rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter Y y ω k 0).1 hle with
           ⟨n, hτn, hn_le, _⟩
         have hn_zero : n = 0 := Nat.eq_zero_of_le_zero hn_le
         subst hn_zero
-        simpa using hτn
-  · simpa
+        simp at hτn
+  · simp
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- Every nonzero exact entrance slice forces the process to be at `y`
 at the slice time. -/
 private lemma entranceSlice_subset_state
@@ -310,7 +314,7 @@ private lemma entranceSlice_subset_state
       by_contra hstate
       have hτ : (iteratedEntranceTime Y y 1) ω = n + 1 := by simpa [entranceSlice] using hω
       have hle : (iteratedEntranceTime Y y 1) ω ≤ n + 1 := by
-        simpa [hτ]
+        simp [hτ]
       have hleHit : hittingAfter Y ({y} : Set E) 1 ω ≤ n + 1 := by
         simpa [iteratedEntranceTime_one] using! hle
       rcases (MeasureTheory.hittingAfter_le_iff
@@ -335,7 +339,7 @@ private lemma entranceSlice_subset_state
       by_contra hstate
       have hτ : (iteratedEntranceTime Y y (k + 1)) ω = n + 1 := by simpa [entranceSlice] using hω
       have hle : (iteratedEntranceTime Y y (k + 1)) ω ≤ n + 1 := by
-        simpa [hτ]
+        simp [hτ]
       rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter Y y ω k (n + 1)).1 hle with
         ⟨m, hmτ, hm_le, hm_state⟩
       have hm_ne_last : m ≠ n + 1 := by
@@ -351,6 +355,7 @@ private lemma entranceSlice_subset_state
         exact_mod_cast Nat.lt_succ_self n
       exact (not_le_of_gt hlt) hcontra
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The finite entrance event is the union of its exact-time slices. -/
 private lemma finiteEntranceEvent_eq_iUnion_entranceSlice
     (Y : ℕ → Ω → E) (y : E) (k : ℕ+) :
@@ -364,8 +369,9 @@ private lemma finiteEntranceEvent_eq_iUnion_entranceSlice
   · intro hω
     rcases Set.mem_iUnion.mp hω with ⟨n, hn⟩
     simp [entranceSlice] at hn
-    simpa [hn]
+    simp [hn]
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- Exact entrance slices for a fixed `k` are pairwise disjoint. -/
 private lemma entranceSlice_pairwiseDisjoint
     (Y : ℕ → Ω → E) (y : E) (k : ℕ+) :
@@ -376,6 +382,7 @@ private lemma entranceSlice_pairwiseDisjoint
   simp [entranceSlice] at hm hn
   exact hmn (ENat.natCast_inj.mp (hm.symm.trans hn))
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- On the exact `k`th entrance slice at time `n`, finiteness of the
 next entrance is equivalent to one further future hit after time `n`. -/
 private lemma entranceSlice_inter_nextEntranceFinite_eq_futureHit
@@ -390,7 +397,7 @@ private lemma entranceSlice_inter_nextEntranceFinite_eq_futureHit
     have hnext_ne_top : (iteratedEntranceTime X y (k + 1)) ω ≠ ⊤ := ne_of_lt hNext
     let N : ℕ := ENat.toNat ((iteratedEntranceTime X y (k + 1)) ω)
     have hle : (iteratedEntranceTime X y (k + 1)) ω ≤ N := by
-      simpa [N, ENat.natCast_toNat hnext_ne_top]
+      simp [N, ENat.natCast_toNat hnext_ne_top]
     rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter X y ω k N).1 hle with
       ⟨j, hjτ, _, hjy⟩
     have hj_gt_n : n < j := by
@@ -421,7 +428,7 @@ private lemma entranceSlice_measurable
 
 /-- The deterministic future-hit event is measurable in the ambient
 sigma-algebra. -/
-private lemma futureHitEvent_measurable
+protected lemma Internal.futureHitEvent_measurable
     {κ : ℕ → Kernel E E} [IsMarkovProcessRealization κ P X]
     (y : E) (n : ℕ) :
     MeasurableSet {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = y} := by
@@ -431,6 +438,7 @@ private lemma futureHitEvent_measurable
       ((inferInstance : IsMarkovProcessRealization κ P X).measurable_process (n + m)
         (MeasurableSet.singleton y))
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The finite entrance event is the union of the nonzero exact
 entrance slices. -/
 private lemma finiteEntranceEvent_eq_iUnion_succEntranceSlice
@@ -448,8 +456,8 @@ private lemma finiteEntranceEvent_eq_iUnion_succEntranceSlice
     cases n with
     | zero =>
         have hzero : ω ∈ (∅ : Set Ω) := by
-          simpa [entranceSlice_zero_eq_empty (Y := X) (y := y) (k := k)] using hn
-        simpa using hzero
+          simp [entranceSlice_zero_eq_empty (Y := X) (y := y) (k := k)] at hn
+        simp at hzero
     | succ n =>
         exact Set.mem_iUnion.2 ⟨n, by simpa using hn⟩
   · intro hω
@@ -507,7 +515,8 @@ theorem measure_iteratedEntranceTime_succ_lt_top
       simpa [nextSlice] using
         (entranceSlice_inter_nextEntranceFinite_eq_futureHit
           (X := X) (y := y) (k := k) (n := n + 1))]
-    exact (hprev_meas n).inter (futureHitEvent_measurable (κ := κ) (P := P) (X := X) y (n + 1))
+    exact (hprev_meas n).inter
+      (Internal.futureHitEvent_measurable (κ := κ) (P := P) (X := X) y (n + 1))
   have hnext_union :
       {ω | (iteratedEntranceTime X y (k + 1)) ω < ⊤} = ⋃ n : ℕ, nextSlice n := by
     ext ω
@@ -517,7 +526,7 @@ theorem measure_iteratedEntranceTime_succ_lt_top
         let N : ℕ := ENat.toNat ((iteratedEntranceTime X y (k + 1)) ω)
         have hnext_ne_top : (iteratedEntranceTime X y (k + 1)) ω ≠ ⊤ := ne_of_lt hω
         have hle : (iteratedEntranceTime X y (k + 1)) ω ≤ N := by
-          simpa [N, ENat.natCast_toNat hnext_ne_top]
+          simp [N, ENat.natCast_toNat hnext_ne_top]
         rcases (iteratedEntranceTime_succ_le_iff_existsHitAfter X y ω k N).1 hle with
           ⟨j, hjτ, _, _⟩
         exact lt_of_lt_of_le hjτ le_top
@@ -647,6 +656,7 @@ private lemma prefixHasIteratedReturn_succ_iff
         prefixHasIteratedReturn x k i (fun j : Fin i ↦ f ⟨j, Nat.lt_trans j.2 i.2⟩) := by
   simp [prefixHasIteratedReturn]
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The bounded event `τ_[Y,x]^k < m` is equivalent to the recursive
 finite-prefix predicate on the first `m` coordinates of the path. -/
 private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
@@ -662,7 +672,7 @@ private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
       | zero =>
           constructor
           · intro h
-            simpa using h
+            simp at h
           · intro h
             rcases h with ⟨i, _, _⟩
             exact Fin.elim0 i
@@ -693,7 +703,7 @@ private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
       | zero =>
           constructor
           · intro h
-            simpa using h
+            simp at h
           · intro h
             rcases (prefixHasIteratedReturn_succ_iff x k 0 (fun i : Fin 0 ↦ Y i ω)).1 h with
               ⟨i, _, _, _⟩
@@ -713,7 +723,7 @@ private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
               by_contra hn_zero
               have hn_eq_zero : n = 0 := Nat.eq_zero_of_not_pos hn_zero
               have : ¬ (iteratedEntranceTime Y x k) ω < (0 : ℕ) := by simp
-              exact this (by simpa [hn_eq_zero] using hτn)
+              exact this (by simp [hn_eq_zero] at hτn)
             exact (prefixHasIteratedReturn_succ_iff x k (m + 1)
               (fun i : Fin (m + 1) ↦ Y i ω)).2
               ⟨⟨n, Nat.lt_succ_iff.mpr hn_le⟩, by simpa using hn_pos,
@@ -729,6 +739,7 @@ private lemma iteratedEntranceTime_lt_iff_prefixHasIteratedReturn
                 ⟨i, (ih i).2 hi_prefix, Nat.le_of_lt_succ i.2, by simpa using hi_eq⟩
             exact hbound.mpr hle
 
+omit [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The recursive finite-prefix witness forces at least the
 corresponding number of positive visits in that prefix. -/
 private lemma prefixHasIteratedReturn_le_card
@@ -773,6 +784,7 @@ private lemma prefixHasIteratedReturn_le_card
         exact Nat.succ_le_succ hk_le_erase
       simpa [s] using hs_succ
 
+omit [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- A prefix with at least `k` positive visits already carries the
 recursive witness for the `k`th iterated return. -/
 private lemma prefixHasIteratedReturn_of_le_card
@@ -867,6 +879,7 @@ private lemma prefixHasIteratedReturn_of_le_card
       have hk_le_t : (k : ℕ) ≤ t.card := le_trans hk_le_erase herase_le_t
       exact (prefixHasIteratedReturn_succ_iff x k m f).2 ⟨i, hi_props.1, hi_props.2, ih hk_le_t⟩
 
+omit [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The recursive finite-prefix predicate is equivalent to the
 corresponding prefix visit-count lower bound. -/
 private lemma prefixHasIteratedReturn_iff_prefixVisitCountAtLeast
@@ -877,6 +890,7 @@ private lemma prefixHasIteratedReturn_iff_prefixVisitCountAtLeast
   · exact prefixHasIteratedReturn_le_card x
   · exact prefixHasIteratedReturn_of_le_card x
 
+omit [MeasurableSpace Ω] in
 /-- The event `τ_[Y,x]^k < m` is equivalent to having at least `k`
 positive visits to `x` in the first `m` coordinates of the path. -/
 private lemma iteratedEntranceTime_lt_iff_prefixVisitCountAtLeast
@@ -1095,9 +1109,7 @@ private lemma tsum_iteratedEntranceIndicators_eq_countFiniteIteratedEntrances
               (s := {k : ℕ+ | (iteratedEntranceTime X x k) ω < ⊤})
               (f := fun _ : ℕ+ ↦ (1 : ℝ≥0∞)))
     _ = ENat.card {k : ℕ+ | (iteratedEntranceTime X x k) ω < ⊤} := by
-          simpa using
-            (ENNReal.tsum_one : ∑' _ : {k : ℕ+ | (iteratedEntranceTime X x k) ω < ⊤}, (1 : ℝ≥0∞) =
-              ENat.card {k : ℕ+ | (iteratedEntranceTime X x k) ω < ⊤})
+          simp
     _ = ({k : ℕ+ | (iteratedEntranceTime X x k) ω < ⊤}).encard := by
           rw [ENat.card_coe_set_eq]
 

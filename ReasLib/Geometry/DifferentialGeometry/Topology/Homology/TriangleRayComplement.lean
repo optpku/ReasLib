@@ -181,7 +181,7 @@ theorem puncturedPlaneRayComplements_cover :
 
 
 theorem puncturedPlaneRayOverlap_coordinate_ne
-    (x : subspaceIntersection puncturedPlanePositiveRayComplement.{u}
+    (x : Set.subspaceIntersection puncturedPlanePositiveRayComplement.{u}
       puncturedPlaneNegativeRayComplement) :
     x.val.val.val.down 0 ≠ x.val.val.val.down 1 := by
   intro h
@@ -210,14 +210,14 @@ private theorem continuous_decide_lt_of_ne {X : Type*} [TopologicalSpace X]
   · exact isOpen_lt hf hg
 
 def puncturedPlaneRayOverlapSign :
-    C(subspaceIntersection puncturedPlanePositiveRayComplement.{u}
+    C(Set.subspaceIntersection puncturedPlanePositiveRayComplement.{u}
       puncturedPlaneNegativeRayComplement, ULift.{u} Bool) where
   toFun x := ULift.up (decide (x.val.val.val.down 0 < x.val.val.val.down 1))
   continuous_toFun := continuous_uliftUp.comp (continuous_decide_lt_of_ne
     (by fun_prop) (by fun_prop) puncturedPlaneRayOverlap_coordinate_ne)
 
 theorem puncturedPlaneRayOverlapSign_apply
-    (x : subspaceIntersection puncturedPlanePositiveRayComplement.{u}
+    (x : Set.subspaceIntersection puncturedPlanePositiveRayComplement.{u}
       puncturedPlaneNegativeRayComplement) :
     puncturedPlaneRayOverlapSign x =
       ULift.up (decide (x.val.val.val.down 0 < x.val.val.val.down 1)) := rfl

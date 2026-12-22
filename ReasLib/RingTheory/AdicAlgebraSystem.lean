@@ -168,10 +168,6 @@ instance instIsObjectQuotientSystem (I : Ideal A) :
     exact (DoubleQuot.quotQuotEquivQuotOfLE
       (Ideal.pow_le_pow_right (Nat.le_succ (n : ℕ)))).bijective
 
-/-- Stages of an `IsObject` system are finite-type over `A ⧸ I ^ n` via `stageAlgebraMap`. -/
-theorem finiteType_stage {I : Ideal A} {B : Under (quotientSystem I)} [IsObject I B] (n : ℕ+) :
-    (stageAlgebraMap I B n).FiniteType := IsObject.finiteType_stage n
-
 namespace IsObject
 
 variable {I : Ideal A} {B : Under (quotientSystem I)}
@@ -195,7 +191,7 @@ end IsObject
 /-- Finite type of the structure map yields `Algebra.FiniteType` on the stage. -/
 instance finiteType_stage_algebra {I : Ideal A} (B : Under (quotientSystem I)) [IsObject I B]
     (n : ℕ+) : Algebra.FiniteType (A ⧸ I ^ (n : ℕ)) (B.right.stage n) :=
-  finiteType_stage n
+  IsObject.finiteType_stage n
 
 /-- The object property of finite-type adic inverse systems of algebras over `I`. -/
 abbrev isObject (I : Ideal A) : ObjectProperty (Under (quotientSystem I)) :=

@@ -498,7 +498,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
           nablaRic (t : Real) y b a c)
         (g := fun y : M => nablaRic (t : Real) y c a b)
         ((hN_mdiff a b c).neg.sub (hN_mdiff b a c)) (hN_mdiff c a b)]
-      rw [ricci_mvfderiv_sub (I := I) (v := frame d x₀)
+      rw [Tensor.RicciIdentity.mvfderiv_sub_at (I := I) (v := frame d x₀)
         (f := fun y : M => -nablaRic (t : Real) y a b c)
         (g := fun y : M => nablaRic (t : Real) y b a c)
         (hN_mdiff a b c).neg (hN_mdiff b a c)]
@@ -533,16 +533,16 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame_
         ext y
         simp
       rw [hsumfun]
-      rw [ricci_mvfderiv_finset_sum (I := I)
+      rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)))
         (f := fun l y =>
           gInv (t : Real) y k l *
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)
         (x := x₀) (v := frame d x₀)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x₀)
+        rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (v := frame d x₀)
           (f := fun y : M => gInv (t : Real) y k l)
-          (g := fun y : M =>
+          (h := fun y : M =>
             christoffelVariationLoweredRHSInFrame nablaRic (t : Real) y i j l)
           (hginv_mdiff k l) (hlower_mdiff i j l)]
         rw [hlower_deriv i j l]
@@ -665,7 +665,7 @@ theorem christoffelVariationCovDerivCoordAt_eq_nablaGammaDtFromNabla2RicInFrame
           (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
           (t : Real) x₀ d k l = 0 := by
     intro k l
-    exact invCovZeroLocal
+    exact inverseMetricCovDerivCompInFrame_eq_zero
       (I := I) S gInv (S.family.connection (t : Real)) frame hframe
       hmetricRegularity.nondegenerateGram (t : Real)
       hmc hu hx₀ hginv_mdiff hmetric_mdiff d k l
@@ -913,7 +913,7 @@ theorem ricciVariationFormulaInCoordFrameAt_of_christoffelEvolution_nabla2
         (S.family.connection (t : Real)) (S.family.metric (t : Real)) :=
       DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.metricCompatibleAt_regular
         (I := I) S.family t
-    exact invCovZeroLocal
+    exact inverseMetricCovDerivCompInFrame_eq_zero
       (I := I) S gInv (S.family.connection (t : Real)) frame hframe
       hmetricRegularity.nondegenerateGram (t : Real)
       hmc hu hx₀ (hginv_mdiff t) (hmetric_mdiff t) d k l

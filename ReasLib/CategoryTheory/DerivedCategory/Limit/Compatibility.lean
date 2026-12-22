@@ -104,7 +104,7 @@ theorem canonical_mem_distTriang {K : SequentialInverseSystem D} {X : D}
     Triangle.mk h.canonicalInclusion
       (SequentialInverseSystem.Milnor.ProductCone.difference K h.canonicalProduct)
       h.canonicalConnecting ∈ distTriang D := by
-  letI := h.hasProduct
+  let := h.hasProduct
   change Triangle.mk h.milnor.ι
     (SequentialInverseSystem.Milnor.ProductCone.difference K
       (getLimitCone (Discrete.functor K.family))) h.milnor.δ ∈ distTriang D
@@ -219,7 +219,7 @@ theorem nonempty_isDerivedLimit_iff_isOf
     exact h.toIsOf
   · rintro ⟨Q, ι, δ, hdist⟩
     let P : Presentation K X := ⟨Q, ι, δ, hdist⟩
-    letI := P.hasProduct
+    let := P.hasProduct
     refine ⟨{ hasProduct := P.hasProduct, milnor :=
       { ι := P.ι ≫ SequentialInverseSystem.Milnor.ProductCone.map P.product
           (getLimitCone (Discrete.functor K.family)) (𝟙 K)

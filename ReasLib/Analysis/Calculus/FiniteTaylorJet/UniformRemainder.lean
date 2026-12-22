@@ -45,25 +45,6 @@ universe u v w x
 
 namespace FiniteTaylorJet
 
-/-- Pointwise product-neighborhood control over a compact second factor becomes
-uniform control in the first factor. -/
-lemma compactFiberEventually {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [TopologicalSpace Y] {x : X} {K : Set Y}
-    (hK : IsCompact K) {P : X → Y → Prop}
-    (hP : ∀ y ∈ K, ∀ᶠ z : X × Y in 𝓝 (x, y), P z.1 z.2) :
-    ∀ᶠ x' in 𝓝 x, ∀ y ∈ K, P x' y := by
-  -- Compactness turns the pointwise product neighborhoods into one first-factor neighborhood.
-  exact hK.eventually_forall_of_forall_eventually hP
-
-/-- Product-neighborhood control over a compact parameter set holds on one
-positive norm ball in the increment variable. -/
-lemma compactFiberNormRadius {X : Type u} {Y : Type v}
-    [SeminormedAddCommGroup X] [TopologicalSpace Y] {K : Set Y}
-    (hK : IsCompact K) {P : X → Y → Prop}
-    (hP : ∀ y ∈ K, ∀ᶠ z : X × Y in 𝓝 (0, y), P z.1 z.2) :
-    ∃ δ > 0, ∀ y ∈ K, ∀ h : X, ‖h‖ < δ → P h y := by
-  exact hK.exists_pos_forall_of_eventually_nhds_zero hP
-
 variable {Y : Type u} {X : Type v} {Z : Type w}
 variable [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 variable [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -78,82 +59,6 @@ lemma eval_ofFunction_zero (f : X → Z) (x h : X) :
   rw [coeff_ofFunction_apply]
   simp only [Fin.val_zero, Nat.factorial_zero, Nat.cast_one, inv_one, one_smul]
   exact iteratedFDeriv_zero_apply (𝕜 := ℝ) (f := f) (x := x) (fun _ ↦ h)
-
-/-- Pointwise finite-order differentiability along a compact fiber holds on
-one common tube around that fiber. -/
-lemma compactContDiffAtTube {m : ℕ} {g : Y × X → Z} {x : X} {K : Set Y}
-    (hK : IsCompact K) (hg : ∀ y ∈ K, ContDiffAt ℝ m g (y, x)) :
-    ∃ δ > 0, ∀ y ∈ K, ∀ h : X, ‖h‖ < δ → ContDiffAt ℝ m g (y, x + h) := by
-  exact hK.exists_pos_forall_contDiffAt hg
-
-/-- A continuous family on a compact parameter set admits one common radius
-for the prescribed oscillation in the increment variable. -/
-alias compactValueOscillation := IsCompact.exists_pos_forall_norm_sub_lt
-
-/-- On a compact fiber, the top iterated derivative has one common radius on
-which its variation in the second coordinate is uniformly small. -/
-lemma compactIteratedFDerivOscillation {m : ℕ} {g : Y × X → Z} {x : X}
-    {K : Set Y} (hK : IsCompact K)
-    (hg : ∀ y ∈ K, ContDiffAt ℝ m g (y, x)) {c : ℝ} (hc : 0 < c) :
-    ∃ δ > 0, ∀ y ∈ K, ∀ h : X, ‖h‖ < δ →
-      ‖iteratedFDeriv ℝ m g (y, x + h) - iteratedFDeriv ℝ m g (y, x)‖ < c := by
-  exact hK.exists_pos_forall_iteratedFDeriv_sub_lt hg hc
-
-/-- Differentiating a function along an affine line applies its Fréchet
-derivative to the line direction. -/
-lemma deriv_comp_add_smul_of_differentiableAt {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {f : V → W} {x h : V} {t : ℝ} (hf : DifferentiableAt ℝ f (x + t • h)) :
-    deriv (fun s : ℝ ↦ f (x + s • h)) t = fderiv ℝ f (x + t • h) h := by
-  exact ReasLib.deriv_comp_add_smul_of_differentiableAt hf
-
-/-- The derivative of a diagonal evaluation of an iterated Fréchet derivative
-along a line is the next diagonal iterated derivative. -/
-lemma deriv_iteratedFDeriv_comp_add_smul {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {f : V → W} {x h : V} {t : ℝ} {n : ℕ}
-    (hf : ContDiffAt ℝ (n + 1) f (x + t • h)) :
-    deriv (fun s : ℝ ↦ iteratedFDeriv ℝ n f (x + s • h) (fun _ ↦ h)) t =
-      iteratedFDeriv ℝ (n + 1) f (x + t • h) (fun _ ↦ h) := by
-  exact ReasLib.deriv_iteratedFDeriv_comp_add_smul hf
-
-/-- Iterated derivatives of an affine-line restriction are diagonal evaluations
-of the corresponding iterated Fréchet derivatives. -/
-lemma iteratedDeriv_comp_add_smul {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    {f : V → W} {x h : V} {t : ℝ} {n : ℕ}
-    (hf : ContDiffAt ℝ n f (x + t • h)) :
-    iteratedDeriv n (fun s : ℝ ↦ f (x + s • h)) t =
-      iteratedFDeriv ℝ n f (x + t • h) (fun _ ↦ h) := by
-  exact ReasLib.iteratedDeriv_comp_add_smul hf
-
-/-- The top iterated derivative of a factorial-normalized vector monomial is
-the constant vector coefficient. -/
-lemma iteratedDeriv_factorialInv_pow_smul (m : ℕ) (a : Z) (t : ℝ) :
-    iteratedDeriv m (fun s : ℝ ↦ ((m.factorial : ℝ)⁻¹ * s ^ m) • a) t = a := by
-  exact ReasLib.iteratedDeriv_factorialInv_pow_smul m a t
-
-/-- Every derivative below the degree of a factorial-normalized vector
-monomial vanishes at zero. -/
-lemma iteratedDeriv_factorialInv_pow_smul_zero {m k : ℕ} (hk : k < m) (a : Z) :
-    iteratedDeriv k (fun s : ℝ ↦ ((m.factorial : ℝ)⁻¹ * s ^ m) • a) 0 = 0 := by
-  exact ReasLib.iteratedDeriv_factorialInv_pow_smul_zero hk a
-
-/-- An operator-norm oscillation bound for a joint iterated derivative bounds
-the corresponding scalar radial derivative difference. -/
-lemma norm_iteratedDeriv_radial_sub_le (m : ℕ) (g : Y × X → Z)
-    (y : Y) (x h : X) (t c : ℝ)
-    (ht : ContDiffAt ℝ m g (y, x + t • h))
-    (hzero : ContDiffAt ℝ m g (y, x))
-    (hosc : ‖iteratedFDeriv ℝ m g (y, x + t • h) -
-      iteratedFDeriv ℝ m g (y, x)‖ ≤ c) :
-    ‖iteratedDeriv m (fun s : ℝ ↦ g (y, x + s • h)) t -
-      iteratedDeriv m (fun s : ℝ ↦ g (y, x + s • h)) 0‖ ≤
-        c * ‖h‖ ^ m := by
-  exact ReasLib.norm_iteratedDeriv_radial_sub_le m g y x h t c ht hzero hosc
 
 /-- Oscillation of the top joint derivative along a radial segment controls
 the successor-order Taylor-jet remainder of the corresponding slice. -/
@@ -201,10 +106,10 @@ lemma norm_taylorRemainder_le_of_iteratedFDerivOscillation (n : ℕ)
       (uniqueDiffOn_Icc zero_lt_one)
       ((hradial t ht).sub hmonomial.contDiffAt) ht]
     rw [iteratedDeriv_fun_sub (hradial t ht) hmonomial.contDiffAt]
-    rw [iteratedDeriv_factorialInv_pow_smul]
+    rw [ReasLib.iteratedDeriv_factorialInv_pow_smul]
     have hregZero : ContDiffAt ℝ (n + 1) g (y, x) := by
       simpa only [zero_smul, add_zero] using hreg 0 hzero
-    exact norm_iteratedDeriv_radial_sub_le (n + 1) g y x h t c
+    exact ReasLib.norm_iteratedDeriv_radial_sub_le (n + 1) g y x h t c
       (hreg t ht) hregZero (hosc t ht)
   have htaylor := taylor_mean_remainder_bound (E := Z) (n := n)
     (a := 0) (b := 1) (C := c * ‖h‖ ^ (n + 1)) (x := 1)
@@ -227,7 +132,7 @@ lemma norm_taylorRemainder_le_of_iteratedFDerivOscillation (n : ℕ)
     rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one)
       hradialZero hzero]
     rw [iteratedDeriv_fun_sub hradialZero hmonomialZero]
-    rw [iteratedDeriv_factorialInv_pow_smul_zero hk_lt]
+    rw [ReasLib.iteratedDeriv_factorialInv_pow_smul_zero hk_lt]
     simp only [sub_zero]
   have hjetTaylor :
       (ofFunction ℝ (n + 1) (fun z ↦ g (y, z)) x).eval h =
@@ -245,7 +150,7 @@ lemma norm_taylorRemainder_le_of_iteratedFDerivOscillation (n : ℕ)
         iteratedDeriv (k : ℕ) radial 0 =
           iteratedFDeriv ℝ (k : ℕ) (fun z ↦ g (y, z)) x (fun _ ↦ h) := by
       simpa only [radial, zero_smul, add_zero] using
-        (iteratedDeriv_comp_add_smul (x := x) (h := h) (t := 0)
+        (ReasLib.iteratedDeriv_comp_add_smul (x := x) (h := h) (t := 0)
           ((hslice 0 hzero).of_le (by exact_mod_cast hk_le)))
     rw [hradialDeriv]
     simp only [sub_zero, one_pow, mul_one]
@@ -451,7 +356,7 @@ theorem uniformRemainderOn_of_contDiffAt (m : ℕ) (f : Θ → E → F) (x : E)
   cases m with
   | zero =>
       -- At order zero, compact-uniform continuity directly controls the value remainder.
-      obtain ⟨δ, hδ, hvalue⟩ := compactValueOscillation hK
+      obtain ⟨δ, hδ, hvalue⟩ := IsCompact.exists_pos_forall_norm_sub_lt hK
         (fun θ hθ ↦ (hf θ hθ).continuousAt) hC
       refine (IsUniformRemainderOn.spec f
         (fun θ ↦ ofFunction ℝ 0 (f θ) x) x K C _).mpr
@@ -465,9 +370,9 @@ theorem uniformRemainderOn_of_contDiffAt (m : ℕ) (f : Θ → E → F) (x : E)
         exact_mod_cast Nat.factorial_pos n
       have htolerance : 0 < C * (n.factorial : ℝ) := mul_pos hC hfactorialPos
       -- Choose common radii for segment regularity and top-derivative oscillation.
-      obtain ⟨δreg, hδreg, hreg⟩ := compactContDiffAtTube hK hf
+      obtain ⟨δreg, hδreg, hreg⟩ := hK.exists_pos_forall_contDiffAt hf
       obtain ⟨δosc, hδosc, hosc⟩ :=
-        compactIteratedFDerivOscillation hK hf htolerance
+        hK.exists_pos_forall_iteratedFDeriv_sub_lt hf htolerance
       refine (IsUniformRemainderOn.spec f
         (fun θ ↦ ofFunction ℝ (n + 1) (f θ) x) x K C _).mpr
         ⟨min δreg δosc, lt_min hδreg hδosc, ?_⟩

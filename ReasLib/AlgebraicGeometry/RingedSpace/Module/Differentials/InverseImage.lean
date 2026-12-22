@@ -44,8 +44,8 @@ abbrev structureMap (f : Y ⟶ X) (O : X.Sheaf CommRingCat.{u}) :=
 instance pushforwardIsRightAdjoint (f : Y ⟶ X) (O : X.Sheaf CommRingCat.{u}) :
     (SheafOfModules.pushforward.{u} (F := Opens.map f) (structureMap f O)).IsRightAdjoint :=
   SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := Opens.map f)
-    (S := ringSheaf (Opens.grothendieckTopology X) O)
-    (R := ringSheaf (Opens.grothendieckTopology Y)
+    (S := CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O)
+    (R := CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology Y)
       ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O))
     (structureMap f O)
 

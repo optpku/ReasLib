@@ -205,7 +205,7 @@ theorem mem_points_of_isExtremePoint_mixedConvexHull {n : ℕ} {S₀ S₁ : Set 
     (isFace_singleton_iff_isExtremePoint (𝕜 := ℝ)
       (C := mixedConvexHull (n := n) S₀ S₁) x).2 ⟨convex_mixedConvexHull S₀ S₁, hxext⟩
   have hconv_singleton : Convex ℝ ({x} : Set (Fin n → ℝ)) := by
-    simpa using (convex_singleton (x := x))
+    simp
   have hEq :
       ({x} : Set (Fin n → ℝ)) =
         mixedConvexHull (n := n) (S₀ ∩ {x}) (S₁ ∩ Set.rayRecessionCone ℝ ({x} : Set (Fin n → ℝ))) :=
@@ -243,8 +243,8 @@ theorem mem_points_of_isExtremePoint_mixedConvexHull {n : ℕ} {S₀ S₁ : Set 
       (mixedConvexHull_empty_points (n := n)
         (S₁ := S₁ ∩ Set.rayRecessionCone ℝ ({x} : Set (Fin n → ℝ))))
   have : x ∈ (∅ : Set (Fin n → ℝ)) := by
-    simpa [hEmpty] using hxmem'
-  simpa using this
+    simp [hEmpty] at hxmem'
+  simp at this
 
 /-- A convex half-line face with nonzero direction has a nonzero direction generator in its
 recession cone if the point generators meet each ray contained in the hull in a bounded set. -/

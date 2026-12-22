@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Stalk
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Derivation.Stalk
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -32,17 +33,13 @@ namespace PresheafOfModules.RelativeDifferentials.Stalk
 
 variable {X : TopCat.{u}} {R S : X.Presheaf CommRingCat.{u}}
 
-/-- The morphism on stalk rings induced by a morphism of commutative-ring presheaves. -/
-abbrev ringMap (f : R ⟶ S) (x : X) : R.stalk x ⟶ S.stalk x :=
-  (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f
-
 /-- The stalk of the sectionwise relative-differentials presheaf. -/
 noncomputable abbrev source (f : R ⟶ S) (x : X) : ModuleCat (S.stalk x) :=
   PresheafOfModules.stalkModuleCatOfCommRing (relativeDifferentials' f) x
 
 /-- The relative differentials of the morphism induced on stalk rings. -/
 noncomputable abbrev target (f : R ⟶ S) (x : X) : ModuleCat (S.stalk x) :=
-  CommRingCat.KaehlerDifferential (ringMap f x)
+  CommRingCat.KaehlerDifferential (PresheafOfModules.stalkRingMap f x)
 
 /-- The map from the relative differentials on one neighborhood to the relative differentials
 of the induced morphism on stalk rings. -/

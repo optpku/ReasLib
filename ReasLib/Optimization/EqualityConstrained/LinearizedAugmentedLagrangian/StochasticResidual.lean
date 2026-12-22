@@ -67,7 +67,7 @@ private lemma normStationaritySucc_le
     {N k : ℕ} (h_admissible : run.IsAdmissiblePrefix N)
     (hk : k < N) (ω : Ω) :
     ‖KKT.stationarity f c (run.point (k + 1) ω) (run.multiplier (k + 1) ω)‖ ≤
-      Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      LALM.primalComparisonConstant h params.delta params.beta params.rho
           params.multiplierBound * ‖run.step k ω‖ +
         ‖run.gradientError k ω‖ := by
   -- Extract the segment endpoints and the simultaneous step/multiplier invariant.
@@ -155,7 +155,7 @@ private lemma normStationaritySucc_le
       ‖-(params.beta : ℝ) • run.step k ω +
           (params.rho : ℝ) • EqualityConstrained.constraintGradient c
             (run.point k ω) (constraintLinearizationError run k ω)‖ ≤
-        Uncorrected.primalConstant h params.delta params.beta params.rho *
+        LALM.primalConstant h params.delta params.beta params.rho *
           ‖run.step k ω‖ := by
     calc
       ‖-(params.beta : ℝ) • run.step k ω +
@@ -171,9 +171,9 @@ private lemma normStationaritySucc_le
       _ ≤ (params.beta : ℝ) * ‖run.step k ω‖ +
           (params.rho : ℝ) * h.constraintGradientBound * linearizationConstant h *
             params.delta * ‖run.step k ω‖ := add_le_add_right herror _
-      _ = Uncorrected.primalConstant h params.delta params.beta params.rho *
+      _ = LALM.primalConstant h params.delta params.beta params.rho *
           ‖run.step k ω‖ := by
-        rw [Uncorrected.primalConstant]
+        rw [LALM.primalConstant]
         ring
   -- Collect the three deterministic terms, then add the estimator error once.
   have hdeterministic :
@@ -184,7 +184,7 @@ private lemma normStationaritySucc_le
         (EqualityConstrained.constraintGradient c (run.point (k + 1) ω) -
           EqualityConstrained.constraintGradient c (run.point k ω))
             (run.multiplier (k + 1) ω)‖ ≤
-        Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+        LALM.primalComparisonConstant h params.delta params.beta params.rho
           params.multiplierBound * ‖run.step k ω‖ := by
     calc
       ‖(-(params.beta : ℝ) • run.step k ω +
@@ -215,14 +215,14 @@ private lemma normStationaritySucc_le
             EqualityConstrained.constraintGradient c (run.point k ω))
               (run.multiplier (k + 1) ω))
         linarith
-      _ ≤ Uncorrected.primalConstant h params.delta params.beta params.rho *
+      _ ≤ LALM.primalConstant h params.delta params.beta params.rho *
           ‖run.step k ω‖ + h.gradientLipschitz * ‖run.step k ω‖ +
           h.constraintGradientLipschitz * params.multiplierBound *
             ‖run.step k ω‖ :=
         add_le_add (add_le_add hproximalError hgradientDifference) hoperatorApplied
-      _ = Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      _ = LALM.primalComparisonConstant h params.delta params.beta params.rho
           params.multiplierBound * ‖run.step k ω‖ := by
-        rw [Uncorrected.primalComparisonConstant]
+        rw [LALM.primalComparisonConstant]
         ring
   rw [hstationarityIdentity]
   calc
@@ -241,7 +241,7 @@ private lemma normStationaritySucc_le
             EqualityConstrained.constraintGradient c (run.point k ω))
               (run.multiplier (k + 1) ω)‖ + ‖run.gradientError k ω‖ :=
       norm_sub_le _ _
-    _ ≤ Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+    _ ≤ LALM.primalComparisonConstant h params.delta params.beta params.rho
         params.multiplierBound * ‖run.step k ω‖ + ‖run.gradientError k ω‖ :=
       add_le_add hdeterministic (le_refl _)
 
@@ -281,12 +281,12 @@ theorem residual_sq_le_of_isAdmissiblePrefix
   -- Square the stochastic stationarity estimate and separate step and error terms.
   have hstationarity := normStationaritySucc_le run h_admissible hk ω
   have hcomparisonNonneg :
-      0 ≤ Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      0 ≤ LALM.primalComparisonConstant h params.delta params.beta params.rho
         params.multiplierBound := by
-    rw [Uncorrected.primalComparisonConstant, Uncorrected.primalConstant]
+    rw [LALM.primalComparisonConstant, LALM.primalConstant]
     positivity
   have hstationarityRightNonneg :
-      0 ≤ Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      0 ≤ LALM.primalComparisonConstant h params.delta params.beta params.rho
           params.multiplierBound * ‖run.step k ω‖ +
         ‖run.gradientError k ω‖ := by
     exact add_nonneg
@@ -294,38 +294,38 @@ theorem residual_sq_le_of_isAdmissiblePrefix
   have hstationaritySquared :
       ‖KKT.stationarity f c (run.point (k + 1) ω)
           (run.multiplier (k + 1) ω)‖ ^ 2 ≤
-        (Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+        (LALM.primalComparisonConstant h params.delta params.beta params.rho
             params.multiplierBound * ‖run.step k ω‖ +
           ‖run.gradientError k ω‖) ^ 2 :=
     (sq_le_sq₀ (norm_nonneg _) hstationarityRightNonneg).2 hstationarity
   have hstationaritySquare :
       ‖KKT.stationarity f c (run.point (k + 1) ω)
           (run.multiplier (k + 1) ω)‖ ^ 2 ≤
-        2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+        2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
             params.multiplierBound ^ 2 * ‖run.step k ω‖ ^ 2 +
           2 * ‖run.gradientError k ω‖ ^ 2 := by
     calc
       ‖KKT.stationarity f c (run.point (k + 1) ω)
           (run.multiplier (k + 1) ω)‖ ^ 2 ≤
-          (Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+          (LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound * ‖run.step k ω‖ +
             ‖run.gradientError k ω‖) ^ 2 := hstationaritySquared
       _ ≤ 2 *
-          (Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+          (LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound * ‖run.step k ω‖) ^ 2 +
             2 * ‖run.gradientError k ω‖ ^ 2 := by
         nlinarith [sq_nonneg
-          (Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+          (LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound * ‖run.step k ω‖ -
             ‖run.gradientError k ω‖)]
-      _ = 2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      _ = 2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
           params.multiplierBound ^ 2 * ‖run.step k ω‖ ^ 2 +
         2 * ‖run.gradientError k ω‖ ^ 2 := by ring
   have htwo : (0 : ℝ) ≤ 2 := by norm_num
   have hstationarityExpanded :
       ‖KKT.stationarity f c (run.point (k + 1) ω)
           (run.multiplier (k + 1) ω)‖ ^ 2 ≤
-        2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+        2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
             params.multiplierBound ^ 2 *
           (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
         2 * (‖run.gradientError k ω‖ ^ 2 +
@@ -333,16 +333,16 @@ theorem residual_sq_le_of_isAdmissiblePrefix
     calc
       ‖KKT.stationarity f c (run.point (k + 1) ω)
           (run.multiplier (k + 1) ω)‖ ^ 2 ≤
-          2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+          2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound ^ 2 * ‖run.step k ω‖ ^ 2 +
             2 * ‖run.gradientError k ω‖ ^ 2 := hstationaritySquare
-      _ ≤ 2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      _ ≤ 2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound ^ 2 *
             (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
           2 * (‖run.gradientError k ω‖ ^ 2 +
             ‖run.gradientError (k - 1) ω‖ ^ 2) := by
         have hstepCoefficientNonneg :
-            0 ≤ 2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+            0 ≤ 2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound ^ 2 :=
           mul_nonneg htwo (sq_nonneg _)
         exact add_le_add
@@ -354,7 +354,7 @@ theorem residual_sq_le_of_isAdmissiblePrefix
   have hmultiplier := norm_multiplier_increment_sq_le run h_admissible hk_pos hk ω
   have hfeasibility :
       ‖c (run.point (k + 1) ω)‖ ^ 2 ≤
-        Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+        LALM.multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound / (params.rho : ℝ) ^ 2 *
           (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
         multiplierErrorConstant h / (params.rho : ℝ) ^ 2 *
@@ -365,7 +365,7 @@ theorem residual_sq_le_of_isAdmissiblePrefix
           ‖run.multiplier (k + 1) ω - run.multiplier k ω‖ ^ 2 /
             (params.rho : ℝ) ^ 2 :=
         constraintNormSq_eq_multiplierIncrementNormSqDiv run k ω
-      _ ≤ (Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+      _ ≤ (LALM.multiplierPrimalConstant h params.delta params.beta params.rho
               params.multiplierBound *
             (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
           multiplierErrorConstant h *
@@ -374,10 +374,10 @@ theorem residual_sq_le_of_isAdmissiblePrefix
             (params.rho : ℝ) ^ 2 :=
         div_le_div_of_nonneg_right (by
           simpa only [_root_.LALM.multiplierPrimalConstant_def, _root_.LALM.primalComparisonConstant_def,
-            _root_.LALM.primalConstant_def, Uncorrected.multiplierPrimalConstant,
-            Uncorrected.primalComparisonConstant, Uncorrected.primalConstant] using hmultiplier)
+            _root_.LALM.primalConstant_def, LALM.multiplierPrimalConstant,
+            LALM.primalComparisonConstant, LALM.primalConstant] using hmultiplier)
           (sq_nonneg _)
-      _ = Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+      _ = LALM.multiplierPrimalConstant h params.delta params.beta params.rho
               params.multiplierBound / (params.rho : ℝ) ^ 2 *
             (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
           multiplierErrorConstant h / (params.rho : ℝ) ^ 2 *
@@ -385,9 +385,9 @@ theorem residual_sq_le_of_isAdmissiblePrefix
               ‖run.gradientError (k - 1) ω‖ ^ 2) := by ring
   -- Each grouped coefficient is dominated by the defining residual maximum.
   have hprimalCoefficient :
-      2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+      2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
             params.multiplierBound ^ 2 +
-          Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+          LALM.multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound / (params.rho : ℝ) ^ 2 ≤
         stochasticResidualConstant h params.delta params.beta params.rho
           params.multiplierBound := by
@@ -413,9 +413,9 @@ theorem residual_sq_le_of_isAdmissiblePrefix
           ‖c (run.point (k + 1) ω)‖ ^ 2 := by
       rw [KKT.residual_def,
         Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
-    _ ≤ (2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+    _ ≤ (2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
               params.multiplierBound ^ 2 +
-            Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+            LALM.multiplierPrimalConstant h params.delta params.beta params.rho
               params.multiplierBound / (params.rho : ℝ) ^ 2) *
           (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
         (2 + multiplierErrorConstant h / (params.rho : ℝ) ^ 2) *
@@ -425,21 +425,21 @@ theorem residual_sq_le_of_isAdmissiblePrefix
         ‖KKT.stationarity f c (run.point (k + 1) ω)
             (run.multiplier (k + 1) ω)‖ ^ 2 +
             ‖c (run.point (k + 1) ω)‖ ^ 2 ≤
-            (2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+            (2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
                 params.multiplierBound ^ 2 *
               (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
             2 * (‖run.gradientError k ω‖ ^ 2 +
               ‖run.gradientError (k - 1) ω‖ ^ 2)) +
-            (Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+            (LALM.multiplierPrimalConstant h params.delta params.beta params.rho
                 params.multiplierBound / (params.rho : ℝ) ^ 2 *
               (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
             multiplierErrorConstant h / (params.rho : ℝ) ^ 2 *
               (‖run.gradientError k ω‖ ^ 2 +
                 ‖run.gradientError (k - 1) ω‖ ^ 2)) :=
           add_le_add hstationarityExpanded hfeasibility
-        _ = (2 * Uncorrected.primalComparisonConstant h params.delta params.beta params.rho
+        _ = (2 * LALM.primalComparisonConstant h params.delta params.beta params.rho
                 params.multiplierBound ^ 2 +
-              Uncorrected.multiplierPrimalConstant h params.delta params.beta params.rho
+              LALM.multiplierPrimalConstant h params.delta params.beta params.rho
                 params.multiplierBound / (params.rho : ℝ) ^ 2) *
             (‖run.step k ω‖ ^ 2 + ‖run.step (k - 1) ω‖ ^ 2) +
           (2 + multiplierErrorConstant h / (params.rho : ℝ) ^ 2) *

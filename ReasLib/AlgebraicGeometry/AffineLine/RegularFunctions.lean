@@ -56,7 +56,7 @@ theorem isZariskiLocallyClosed_univ : IsZariskiLocallyClosed (Set.univ : Set k) 
       constructor
       · intro p hp
         have hp0 : p = 0 := (Ideal.mem_bot.mp hp)
-        simpa [hp0]
+        simp [hp0]
       · intro hx
         have hx1 : (1 : k) = 0 := by
           simpa using hx (1 : Polynomial k) (by simp)

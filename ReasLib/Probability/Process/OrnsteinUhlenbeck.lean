@@ -45,7 +45,7 @@ pathwise Itô integral of the exponential kernel against the continuous driver `
 `[0, t]`, scaled by the diffusion coefficient `σ`. -/
 def ornsteinUhlenbeckStochasticConvolution (σ b : ℝ) (w : BrownianPathSpace) : NNReal → ℝ :=
   fun t ↦
-    σ * pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
+    σ * PathwiseIto.pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
       TimePartition.dyadicPartitionSequence t
 
 /-- At time `t`, the Ornstein–Uhlenbeck convolution equals `σ` times the totalized dyadic
@@ -53,7 +53,7 @@ pathwise Itô integral of the kernel at horizon `t` against `w`. -/
 theorem ornsteinUhlenbeckStochasticConvolution_apply
     (σ b : ℝ) (w : BrownianPathSpace) (t : NNReal) :
     ornsteinUhlenbeckStochasticConvolution σ b w t =
-      σ * pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
+      σ * PathwiseIto.pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
         TimePartition.dyadicPartitionSequence t :=
   rfl
 
@@ -68,7 +68,7 @@ theorem ornsteinUhlenbeckSolutionPath_apply
     (ξ σ b : ℝ) (w : BrownianPathSpace) (t : NNReal) :
     ornsteinUhlenbeckSolutionPath ξ σ b w t =
       Real.exp (b * (t : ℝ)) * ξ +
-        σ * pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
+        σ * PathwiseIto.pathwiseItoIntegralAlong (ornsteinUhlenbeckKernel b t) w
           TimePartition.dyadicPartitionSequence t := by
   rw [ornsteinUhlenbeckSolutionPath, ornsteinUhlenbeckStochasticConvolution_apply]
 

@@ -103,7 +103,7 @@ private theorem convexFunctionClosure_zero_eq_liminf
       exact lt_irrefl _ hbot_lt
     have hWitnessLtZero : ∃ x : Fin m → ℝ, p x < (0 : EReal) := by
       refine ⟨u0, ?_⟩
-      simpa [hu0Bot]
+      simp [hu0Bot]
     obtain ⟨x, hxri, _⟩ :=
       exists_lt_on_ri_effectiveDomain_of_convexFunction
         (f := p) hConvex (α := 0) hWitnessLtZero

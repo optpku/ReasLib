@@ -118,7 +118,7 @@ private theorem initialArc_exists_geodesic
     exact hvnorm
   have hsq : g.inner q v v =
       (riemannianEDistOf (I := I) g q y).toReal ^ 2 := by
-    rw [← hnorm, Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+    rw [← hnorm, Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v)]
   refine ⟨beta, hbeta, hstart, hend, ?_⟩
   intro s
   have hvel := initialArc_velocity_affine gamma (b - a)⁻¹ a s
@@ -131,7 +131,7 @@ private theorem initialArc_exists_geodesic
   change g.inner (gamma ((b - a)⁻¹ * (s - a)))
     (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s)
     (lVelocity (I := I) (fun r ↦ gamma ((b - a)⁻¹ * (r - a))) s) = _
-  rw [hvel, gInner_smul_self, hspeed, hsq]
+  rw [hvel, SmoothRiemannianMetric.metric_inner_smul_self, hspeed, hsq]
   simp only [div_eq_mul_inv, inv_pow]
   ring
 

@@ -31,7 +31,7 @@ private theorem contMDiff_scalar_compOn
     ContMDiff I 𝓘(ℝ) ∞
       (fun x => F (fun i => TensorRSField.scalar0 (u i).toSection x)) := by
   exact hF.contMDiffOn.comp_contMDiff
-    (contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)) hu
+    (contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)) hu
 
 noncomputable def scalarCompOn [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (F : (ι → ℝ) → ℝ)
@@ -147,7 +147,7 @@ private theorem contMDiff_scalar_compParamOn
       (fun x => F (x, fun i => TensorRSField.scalar0 (u i).toSection x)) := by
   exact hF.comp_contMDiff
     (contMDiff_id.prodMk
-      (contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection))) hu
+      (contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection))) hu
 
 noncomputable def scalarCompParamOn [CompactSpace M]
     (u : ι → SmoothCcTensor g 0 0) (F : M × (ι → ℝ) → ℝ)

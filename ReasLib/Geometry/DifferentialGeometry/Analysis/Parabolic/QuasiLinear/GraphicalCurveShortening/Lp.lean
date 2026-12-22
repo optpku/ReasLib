@@ -10,6 +10,7 @@ import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.ReciprocalCoefficient
 
 noncomputable section
 open MeasureTheory Filter
@@ -39,16 +40,9 @@ private theorem lp_top_ae_norm_le (p : Lp E ∞ μ) :
   simpa only [← toReal_eLpNorm, Lp.norm_def] using
     ae_le_lpNorm_exponent_top (Lp.memLp p)
 
-private theorem lp_top_norm_le_of_ae_bound {c : Lp ℝ ∞ μ} {C : ℝ} (hC : 0 ≤ C)
-    (h : ∀ᵐ x ∂μ, ‖c x‖ ≤ C) : ‖c‖ ≤ C := by
-  rw [Lp.norm_def]
-  apply (ENNReal.toReal_le_of_le_ofReal hC)
-  rw [eLpNorm_exponent_top c.1.aestronglyMeasurable]
-  exact eLpNormEssSup_le_of_ae_bound h
-
 theorem graphDiffusionRemainderLp_norm_le (p : Lp E ∞ μ) :
     ‖graphDiffusionRemainderLp p‖ ≤ ‖p‖ ^ 2 := by
-  apply lp_top_norm_le_of_ae_bound (sq_nonneg _)
+  apply MeasureTheory.Internal.norm_top_le_of_ae_bound _ (sq_nonneg _)
   filter_upwards [graphDiffusionRemainderLp_ae p, lp_top_ae_norm_le p] with x hx hp
   rw [hx, Real.norm_eq_abs]
   apply (graphDiffusionCoefficient_sub_one_bound (p x)).trans
@@ -57,7 +51,7 @@ theorem graphDiffusionRemainderLp_norm_le (p : Lp E ∞ μ) :
 theorem graphDiffusionRemainderLp_sub_norm_le (p q : Lp E ∞ μ) :
     ‖graphDiffusionRemainderLp p - graphDiffusionRemainderLp q‖ ≤
       (‖p‖ + ‖q‖) * ‖p - q‖ := by
-  apply lp_top_norm_le_of_ae_bound (by positivity)
+  apply MeasureTheory.Internal.norm_top_le_of_ae_bound _ (by positivity)
   filter_upwards [Lp.coeFn_sub (graphDiffusionRemainderLp p) (graphDiffusionRemainderLp q),
     graphDiffusionRemainderLp_ae p, graphDiffusionRemainderLp_ae q,
     lp_top_ae_norm_le p, lp_top_ae_norm_le q, lp_top_ae_norm_le (p - q),

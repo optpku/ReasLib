@@ -47,10 +47,10 @@ theorem compactTransition_derivative_bounds (I : Alternating.MachineInput)
     (hΩ : IsPlanarTransition (planarSlice (normalizedHamiltonian I hI)) Ω)
     (hv : PlanarVariations (planarSlice (normalizedHamiltonian I hI)) Ω)
     (a : ℝ) (x : Plane) {t : ℝ} (ht : 0 ≤ t) :
-    ‖fderiv ℝ (Ψ a t) x‖ ≤ Real.exp ((planarFlowBound (normalizedHamiltonian I hI) : ℝ) * t) ∧
+    ‖fderiv ℝ (Ψ a t) x‖ ≤ Real.exp ((doubledPlanarVariationCoefficient (normalizedHamiltonian I hI) : ℝ) * t) ∧
     ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x‖ ≤
-      Real.exp (2 * (planarFlowBound (normalizedHamiltonian I hI) : ℝ) * t) -
-        Real.exp ((planarFlowBound (normalizedHamiltonian I hI) : ℝ) * t) := by
+      Real.exp (2 * (doubledPlanarVariationCoefficient (normalizedHamiltonian I hI) : ℝ) * t) -
+        Real.exp ((doubledPlanarVariationCoefficient (normalizedHamiltonian I hI) : ℝ) * t) := by
   by_cases hx : x ∈ commonSupport (normalizedPulse I hI)
   · have hg := compactTransition_germ I hI hΨ hΩ
       (commonSupport_in_unit (normalizedPulse_inUnit I hI) hx) a t
@@ -63,7 +63,7 @@ theorem compactTransition_derivative_bounds (I : Alternating.MachineInput)
     have hz : fderiv ℝ (fderiv ℝ (id : Plane → Plane)) x = 0 := by
       rw [hi]
       exact fderiv_const_apply (ContinuousLinearMap.id ℝ Plane)
-    have hL : (0 : ℝ) ≤ planarFlowBound (normalizedHamiltonian I hI) := Nat.cast_nonneg _
+    have hL : (0 : ℝ) ≤ doubledPlanarVariationCoefficient (normalizedHamiltonian I hI) := Nat.cast_nonneg _
     constructor
     · rw [hg.fderiv.self_of_nhds, fderiv_id]
       exact (ContinuousLinearMap.norm_id_le).trans (Real.one_le_exp (mul_nonneg hL ht))

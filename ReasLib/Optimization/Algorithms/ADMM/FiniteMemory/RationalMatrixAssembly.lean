@@ -96,8 +96,7 @@ theorem polar_storage {k : ℕ}
     (P : Matrix (Fin k × Fin 2) (Fin k × Fin 2) ℚ)
     (i j : Fin k × Fin 2) :
     matrixOfQuadratic (quadraticStorage P) i j = (P i j + P j i) / 2 := by
-  simp [matrixOfQuadratic, quadraticStorage_apply, mul_add, add_mul,
-    Finset.sum_add_distrib]
+  simp [matrixOfQuadratic, quadraticStorage_apply, mul_add, Finset.sum_add_distrib]
   ring
 
 /-- Interpolation positions are additive in the history. -/
@@ -223,7 +222,7 @@ theorem graphPosition_add {ℓ : ℕ} (b : Block) (d : Fin (ℓ + 1))
     ADMM.FiniteMemory.graphPosition b (x + y) d =
       ADMM.FiniteMemory.graphPosition b x d + ADMM.FiniteMemory.graphPosition b y d := by
   cases b <;> simp [ADMM.FiniteMemory.graphPosition, ADMM.FiniteMemory.residual,
-    Pi.add_apply] <;> ring
+    Pi.add_apply]; ring
 
 /-- For any rational parameter, block, and history index, the graph normal is additive in the history. -/
 theorem graphNormal_add {ℓ : ℕ} (γ : ℚ) (b : Block) (d : Fin (ℓ + 1))

@@ -19,8 +19,6 @@ The constructors use sieve pullback and intersection directly, without choosing
 from a stack-effectiveness or equivalence theorem.
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory Opposite GrothendieckTopology

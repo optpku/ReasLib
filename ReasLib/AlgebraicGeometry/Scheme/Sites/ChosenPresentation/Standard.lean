@@ -52,7 +52,7 @@ theorem precoverage_le_fppfPrecoverage (τ : StandardTopology) :
   | etale | smooth =>
       apply Scheme.precoverage_mono
       intro S T f hf
-      letI := hf
+      let := hf
       exact ⟨⟨fun {_} hU {_} hV e => (f.smooth_appLE hU hV e).flat⟩,
         ⟨fun {_} hU {_} hV e => (f.smooth_appLE hU hV e).finitePresentation⟩⟩
   | syntomic =>

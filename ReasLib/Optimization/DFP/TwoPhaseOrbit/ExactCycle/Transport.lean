@@ -85,13 +85,6 @@ theorem phaseDisplacement_one (s : State) :
 
 namespace PhaseValidity
 
-/-- The fixed first-leg eigenframe of valid phase data is special orthogonal. -/
-theorem firstLegFrame_mem_specialOrthogonal {s : State} (h : PhaseValidity s) :
-    DFP.FirstLeg.frame s.ε s.p s.h ∈
-      Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-  exact DFP.FirstLeg.frame_mem_specialOrthogonalGroup s.ε s.p s.h
-    (ne_of_gt h.firstGradientLow_pos)
-
 /-- The physical middle frame of valid phase data is special orthogonal. -/
 theorem middleFrame_mem_specialOrthogonal {s : State} (h : PhaseValidity s) :
     s.middleFrame ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ := by

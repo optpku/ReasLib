@@ -146,9 +146,9 @@ def pointGroupoid {S : Scheme.{u}} (G : GroupoidScheme S) (T : Over S) :
   comp := fun f g ↦
     { arrow := G.compose g.arrow f.arrow (g.source.trans f.target.symm)
       source := by
-        simp [compose, Category.assoc, G.comp_source, pullback.lift_snd_assoc, f.source]
+        simp [compose, Category.assoc, G.comp_source, f.source]
       target := by
-        simp [compose, Category.assoc, G.comp_target, pullback.lift_fst_assoc, g.target] }
+        simp [compose, Category.assoc, G.comp_target, g.target] }
   id_comp := by
     intro x y f
     apply PointHom.ext

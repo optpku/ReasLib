@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormChartConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.UniformTimeJetConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -24,7 +23,7 @@ section Calculus
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem sampled_mapCInf_zero_of_uniform_jets
+protected theorem Internal.sampled_mapCInf_zero_of_uniform_jets
     {U : Set E} (hU : IsOpen U) {J : Set ℝ}
     (f : ℕ → ℝ → E → F) (hf : ∀ n t, t ∈ J → ContDiffOn ℝ ∞ (f n t) U)
     (hunif : ∀ K : Set E, IsCompact K → K ⊆ U → ∀ r : ℕ, ∀ ε : ℝ, 0 < ε →
@@ -54,7 +53,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance uniformCovTensorC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem uniform_tensor02_covariant_norm_of_time_convergence
@@ -98,7 +96,7 @@ private theorem uniform_tensor02_covariant_norm_of_time_convergence
       (fun n z => A (k (σ n)) (τ (σ n)) ((extChartAt I p).symm z)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z)))
       (fun _ => 0) :=
-    sampled_mapCInf_zero_of_uniform_jets hU
+    Internal.sampled_mapCInf_zero_of_uniform_jets hU
       (fun n t z => A n t ((extChartAt I p).symm z)
         (fun j => chartBasisVecFiber (I := I) p (slots j) ((extChartAt I p).symm z)))
       (fun n t _ => tensor_field_chart_components_contDiffOn (A n t) p hUt slots)

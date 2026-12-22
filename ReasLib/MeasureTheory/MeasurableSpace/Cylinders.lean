@@ -912,8 +912,8 @@ private lemma iInter_eq_empty_of_restrict_preimage
     Set.mem_iInter.2 hxA
   have : extendCoordinates (Ω := Ω) J x ∈ (∅ : Set ((i : I) → Ω i)) := by
     -- Proof comment: the lifted point would lie in the ambient empty intersection, contradiction.
-    simpa [hEmpty] using hLift
-  simpa using this
+    simp [hEmpty] at hLift
+  simp at this
 
 /-- With nonempty coordinate spaces, a decreasing sequence of measurable events with empty
 intersection is the pullback of such a sequence on a countable set of coordinates. -/
@@ -933,7 +933,7 @@ lemma exists_countable_restrict_preimage_of_antitone_empty
   refine ⟨J, hJ, B, hB, hEq, hBmono, ?_⟩
   -- Proof comment: apply the subsystem-lifting contradiction once the ambient intersection is
   -- known to be empty.
-  letI : DecidablePred J := fun i => Classical.propDecidable (J i)
+  let : DecidablePred J := fun i => Classical.propDecidable (J i)
   exact iInter_eq_empty_of_restrict_preimage (Ω := Ω) J A B hEq hEmpty
 
 /-- If a decreasing sequence of measurable events on a restricted product has restriction
@@ -992,12 +992,3 @@ lemma measurableSet_cylinderEvents_cylinder
     (MeasureTheory.measurable_restrict_cylinderEvents (X := Ω) (s : Set I))
 
 end MeasureTheory
-
-open scoped MeasureTheory
-
-/-- A subset of a dependent product is measurable if and only if it is measurable in the
-cylinder σ-algebra of some countable set of coordinates. -/
-theorem measurableSet_iff_exists_countable_cylinderEvents
-    {ι : Type u} {Ω : ι → Type v} [∀ i, MeasurableSpace (Ω i)] {s : Set ((i : ι) → Ω i)} :
-    MeasurableSet s ↔ ∃ J : Set ι, J.Countable ∧ MeasurableSet[MeasureTheory.cylinderEvents J] s :=
-  MeasureTheory.measurableSet_pi_iff_exists_countable_cylinderEvents

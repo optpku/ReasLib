@@ -53,16 +53,16 @@ theorem centerKey_coordinate_le {n : ℕ} {f : Fin n → ℚ} {i j : Fin n}
     (hij : centerKey f i < centerKey f j) : f i ≤ f j :=
   Prod.Lex.monotone_fst _ _ hij.le
 
-def spreadCenter {n : ℕ} (a : Fin n → RationalSpace) (D θ : ℝ) (i : Fin n) : Space :=
+def spreadCenter {n : ℕ} (a : Fin n → RationalVector3) (D θ : ℝ) (i : Fin n) : Space :=
   fun j => if j = 0 then (a i 0 : ℝ) + θ * D * coordinateRank (fun q => a q 0) i
     else (a i j : ℝ)
 
-@[simp] theorem spreadCenter_zero {n : ℕ} (a : Fin n → RationalSpace) (D : ℝ) (i : Fin n) :
+@[simp] theorem spreadCenter_zero {n : ℕ} (a : Fin n → RationalVector3) (D : ℝ) (i : Fin n) :
     spreadCenter a D 0 i = realPoint (a i) := by
   ext j
   by_cases hj : j = 0 <;> simp [spreadCenter, hj, realPoint]
 
-theorem spreadCenter_gap {n : ℕ} (a : Fin n → RationalSpace) {D θ : ℝ}
+theorem spreadCenter_gap {n : ℕ} (a : Fin n → RationalVector3) {D θ : ℝ}
     (hD : 0 ≤ D) (hθ : 0 ≤ θ) (i j : Fin n) (k : Fin 3) :
     |(a i k : ℝ) - (a j k : ℝ)| ≤ |spreadCenter a D θ i k - spreadCenter a D θ j k| := by
   by_cases hk : k = 0
@@ -85,7 +85,7 @@ theorem spreadCenter_gap {n : ℕ} (a : Fin n → RationalSpace) {D θ : ℝ}
   · simp only [spreadCenter, ite_eq_right hk]
     exact le_rfl
 
-theorem spreadCenter_separated {n : ℕ} (a : Fin n → RationalSpace) {D : ℝ}
+theorem spreadCenter_separated {n : ℕ} (a : Fin n → RationalVector3) {D : ℝ}
     (hD : 0 ≤ D) {i j : Fin n} (hij : i ≠ j) :
     D ≤ |spreadCenter a D 1 i 0 - spreadCenter a D 1 j 0| := by
   wlog hkey : centerKey (fun q => a q 0) i < centerKey (fun q => a q 0) j generalizing i j
@@ -102,7 +102,7 @@ theorem spreadCenter_separated {n : ℕ} (a : Fin n → RationalSpace) {D : ℝ}
     ((a j 0 : ℝ) + D * coordinateRank (fun q => a q 0) j))
   nlinarith
 
-theorem spreadCenter_disjoint {n : ℕ} (a : Fin n → RationalSpace) (r : Fin n → Space)
+theorem spreadCenter_disjoint {n : ℕ} (a : Fin n → RationalVector3) (r : Fin n → Space)
     {D θ : ℝ} (hD : 0 ≤ D) (hθ : 0 ≤ θ) (hr : ∀ i k, 0 ≤ r i k)
     (hsep : Pairwise fun i j => Disjoint (realBox (realPoint (a i)) (r i))
       (realBox (realPoint (a j)) (r j))) :
@@ -166,7 +166,7 @@ theorem stageSwitch_cases (t : ℝ) :
   exact ⟨stageSwitch_one (by norm_num; linarith), stageSwitch_one (by norm_num; linarith),
     stageSwitch_one (by norm_num; linarith), stageSwitch_one (by norm_num; linarith)⟩
 
-def routeCenterParameters {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+def routeCenterParameters {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     (u : Fin 5 → ℝ) (i : Fin n) : Space :=
   ![(a i 0 : ℝ) + u 0 * D * coordinateRank (fun q => a q 0) i +
       u 2 * ((b i 0 : ℝ) + D * coordinateRank (fun q => b q 0) i -
@@ -176,51 +176,51 @@ def routeCenterParameters {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
     (a i 2 : ℝ) + u 1 * (D * (i : ℝ) - (a i 2 : ℝ)) +
       u 3 * ((b i 2 : ℝ) - D * (i : ℝ))]
 
-noncomputable def routeCenters {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+noncomputable def routeCenters {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     (i : Fin n) (t : ℝ) : Space := routeCenterParameters a b D (fun j => stageSwitch j t) i
 
-theorem contDiff_routeCenters {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ) (i : Fin n) :
+theorem contDiff_routeCenters {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ) (i : Fin n) :
     ContDiff ℝ ∞ (routeCenters a b D i) := by
   have hs := contDiff_stageSwitch
   apply contDiff_pi.mpr
   intro j
   fin_cases j <;> dsimp [routeCenters, routeCenterParameters] <;> fun_prop
 
-theorem routeCenter_stage₀ {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenter_stage₀ {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     {u : Fin 5 → ℝ} (h₁ : u 1 = 0) (h₂ : u 2 = 0) (h₃ : u 3 = 0) (h₄ : u 4 = 0)
     (i : Fin n) : routeCenterParameters a b D u i = spreadCenter a D (u 0) i := by
   ext j
   fin_cases j <;> simp [routeCenterParameters, spreadCenter, h₁, h₂, h₃, h₄]
 
-theorem routeCenter_stage₁ {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenter_stage₁ {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     {u : Fin 5 → ℝ} (h₀ : u 0 = 1) (h₂ : u 2 = 0) (_h₃ : u 3 = 0) (h₄ : u 4 = 0)
     (i : Fin n) : routeCenterParameters a b D u i 0 = spreadCenter a D 1 i 0 := by
   simp [routeCenterParameters, spreadCenter, h₀, h₂, h₄]
 
-theorem routeCenter_stage₂ {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenter_stage₂ {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     {u : Fin 5 → ℝ} (_h₀ : u 0 = 1) (h₁ : u 1 = 1) (h₃ : u 3 = 0) (_h₄ : u 4 = 0)
     (i : Fin n) : routeCenterParameters a b D u i 2 = D * (i : ℝ) := by
   simp [routeCenterParameters, h₁, h₃]
 
-theorem routeCenter_stage₃ {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenter_stage₃ {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     {u : Fin 5 → ℝ} (h₀ : u 0 = 1) (_h₁ : u 1 = 1) (h₂ : u 2 = 1) (h₄ : u 4 = 0)
     (i : Fin n) : routeCenterParameters a b D u i 0 = spreadCenter b D 1 i 0 := by
   simp [routeCenterParameters, spreadCenter, h₀, h₂, h₄]
 
-theorem routeCenter_stage₄ {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenter_stage₄ {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     {u : Fin 5 → ℝ} (h₀ : u 0 = 1) (h₁ : u 1 = 1) (h₂ : u 2 = 1) (h₃ : u 3 = 1)
     (i : Fin n) : routeCenterParameters a b D u i = spreadCenter b D (1 - u 4) i := by
   ext j
   fin_cases j <;> simp [routeCenterParameters, spreadCenter, h₀, h₁, h₂, h₃]
   ring
 
-theorem routeCenters_before {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenters_before {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     (i : Fin n) {t : ℝ} (ht : t ≤ 1 / 4) : routeCenters a b D i t = realPoint (a i) := by
   rw [routeCenters, routeCenter_stage₀ a b D
     (stageSwitch_before 1 ht) (stageSwitch_before 2 ht) (stageSwitch_before 3 ht)
     (stageSwitch_before 4 ht), stageSwitch_before 0 ht, spreadCenter_zero]
 
-theorem routeCenters_after {n : ℕ} (a b : Fin n → RationalSpace) (D : ℝ)
+theorem routeCenters_after {n : ℕ} (a b : Fin n → RationalVector3) (D : ℝ)
     (i : Fin n) {t : ℝ} (ht : 3 / 4 ≤ t) : routeCenters a b D i t = realPoint (b i) := by
   rw [routeCenters, routeCenter_stage₄ a b D
     (stageSwitch_after 0 ht) (stageSwitch_after 1 ht) (stageSwitch_after 2 ht)
@@ -234,7 +234,7 @@ theorem private_layers_separated {n : ℕ} {D : ℝ} (hD : 0 ≤ D) {i j : Fin n
   have ha := neg_le_abs (D * (i : ℝ) - D * (j : ℝ))
   nlinarith
 
-def scaleRatio {n : ℕ} (h k : Fin n → RationalSpace) (i : Fin n) (j : Fin 3) : ℝ :=
+def scaleRatio {n : ℕ} (h k : Fin n → RationalVector3) (i : Fin n) (j : Fin 3) : ℝ :=
   ((k i j / h i j : ℚ) : ℝ)
 
 noncomputable def balancedScale (s : Space) (u : ℝ) : Space :=
@@ -328,22 +328,22 @@ theorem balancedScale_le (s : Space) (hs : ∀ j, 0 < s j)
     rw [← hd]
     exact inv_anti₀ (mul_pos (hs 0) (hs 1)) hp
 
-noncomputable def routeScales {n : ℕ} (h k : Fin n → RationalSpace) (i : Fin n) (t : ℝ) : Space :=
+noncomputable def routeScales {n : ℕ} (h k : Fin n → RationalVector3) (i : Fin n) (t : ℝ) : Space :=
   balancedScale (scaleRatio h k i) (stageSwitch 2 t)
 
-theorem scaleRatio_pos {n : ℕ} {h k : Fin n → RationalSpace}
+theorem scaleRatio_pos {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) (j : Fin 3) :
     0 < scaleRatio h k i j := by
   unfold scaleRatio
   exact_mod_cast div_pos (hk i j) (hh i j)
 
-theorem scaleRatio_mul_width {n : ℕ} {h k : Fin n → RationalSpace}
+theorem scaleRatio_mul_width {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (i : Fin n) (j : Fin 3) :
     scaleRatio h k i j * (h i j : ℝ) = (k i j : ℝ) := by
   unfold scaleRatio
   exact_mod_cast div_mul_cancel₀ (k i j) (ne_of_gt (hh i j))
 
-theorem contDiff_routeScales {n : ℕ} {h k : Fin n → RationalSpace}
+theorem contDiff_routeScales {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) :
     ContDiff ℝ ∞ (routeScales h k i) := by
   have hp (j : Fin 3) (t : ℝ) := linearBlend_pos (scaleRatio_pos hh hk i j) (stageSwitch_mem 2 t)
@@ -361,24 +361,24 @@ theorem contDiff_routeScales {n : ℕ} {h k : Fin n → RationalSpace}
         ((contDiff_const.sub (contDiff_stageSwitch 2)).add ((contDiff_stageSwitch 2).mul contDiff_const))
     · intro t; exact ne_of_gt (mul_pos (hp 0 t) (hp 1 t))
 
-theorem routeScales_pos {n : ℕ} {h k : Fin n → RationalSpace}
+theorem routeScales_pos {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) (t : ℝ) (j : Fin 3) :
     0 < routeScales h k i t j :=
   balancedScale_pos _ (scaleRatio_pos hh hk i) (stageSwitch_mem 2 t) j
 
-theorem routeScales_det {n : ℕ} {h k : Fin n → RationalSpace}
+theorem routeScales_det {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (_hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) (i : Fin n) (t : ℝ) :
     ∏ j : Fin 3, routeScales h k i t j = 1 :=
   balancedScale_det _ (scaleRatio_pos hh hk i) (stageSwitch_mem 2 t)
 
-theorem scaleRatio_det {n : ℕ} {h k : Fin n → RationalSpace}
+theorem scaleRatio_det {n : ℕ} {h k : Fin n → RationalVector3}
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1) (i : Fin n) :
     ∏ j : Fin 3, scaleRatio h k i j = 1 := by
   unfold scaleRatio
   exact_mod_cast hvol i
 
-theorem routeScales_le {n : ℕ} {h k : Fin n → RationalSpace}
+theorem routeScales_le {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1)
     {M : ℝ} (hM : 1 ≤ M) (hsM : ∀ i j, scaleRatio h k i j ≤ M)
@@ -386,16 +386,16 @@ theorem routeScales_le {n : ℕ} {h k : Fin n → RationalSpace}
   (balancedScale_le _ (scaleRatio_pos hh hk i) (scaleRatio_det hvol i) (stageSwitch_mem 2 t) j).trans
     (max_le hM (hsM i j))
 
-theorem routeScales_before {n : ℕ} (h k : Fin n → RationalSpace)
+theorem routeScales_before {n : ℕ} (h k : Fin n → RationalVector3)
     (i : Fin n) {t : ℝ} (ht : t ≤ 1 / 4) : routeScales h k i t = 1 := by
   simp [routeScales, stageSwitch_before 2 ht]
 
-theorem routeScales_after {n : ℕ} (h k : Fin n → RationalSpace)
+theorem routeScales_after {n : ℕ} (h k : Fin n → RationalVector3)
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1)
     (i : Fin n) {t : ℝ} (ht : 3 / 4 ≤ t) : routeScales h k i t = scaleRatio h k i := by
   simp only [routeScales, stageSwitch_after 2 ht, balancedScale_one _ (scaleRatio_det hvol i)]
 
-theorem routeScales_width_le {n : ℕ} {h k : Fin n → RationalSpace}
+theorem routeScales_width_le {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1)
     {R : ℝ} (hhR : ∀ i j, (h i j : ℝ) ≤ R) (hkR : ∀ i j, (k i j : ℝ) ≤ R)
@@ -406,16 +406,16 @@ theorem routeScales_width_le {n : ℕ} {h k : Fin n → RationalSpace}
   rw [max_mul_of_nonneg _ _ hh', one_mul, scaleRatio_mul_width hh]
   exact max_le (hhR i j) (hkR i j)
 
-def boxDataBound {n : ℕ} (h k : Fin n → RationalSpace) : ℚ :=
+def boxDataBound {n : ℕ} (h k : Fin n → RationalVector3) : ℚ :=
   1 + ∑ i : Fin n, ∑ j : Fin 3, (|h i j| + |k i j| + |k i j / h i j| + 1)
 
-theorem boxDataBound_ge_one {n : ℕ} (h k : Fin n → RationalSpace) : 1 ≤ boxDataBound h k := by
+theorem boxDataBound_ge_one {n : ℕ} (h k : Fin n → RationalVector3) : 1 ≤ boxDataBound h k := by
   unfold boxDataBound
   have hn : 0 ≤ ∑ i : Fin n, ∑ j : Fin 3, (|h i j| + |k i j| + |k i j / h i j| + 1) :=
     Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ => by positivity))
   linarith
 
-theorem boxDataBound_bounds {n : ℕ} (h k : Fin n → RationalSpace) (i : Fin n) (j : Fin 3) :
+theorem boxDataBound_bounds {n : ℕ} (h k : Fin n → RationalVector3) (i : Fin n) (j : Fin 3) :
     h i j ≤ boxDataBound h k ∧ k i j ≤ boxDataBound h k ∧ k i j / h i j ≤ boxDataBound h k := by
   have h₁ : |h i j| + |k i j| + |k i j / h i j| + 1 ≤
       ∑ l : Fin 3, (|h i l| + |k i l| + |k i l / h i l| + 1) :=
@@ -438,7 +438,7 @@ theorem boxDataBound_bounds {n : ℕ} (h k : Fin n → RationalSpace) (i : Fin n
   · linarith
   constructor <;> linarith
 
-theorem route_padded_disjoint {n : ℕ} {a b h k : Fin n → RationalSpace}
+theorem route_padded_disjoint {n : ℕ} {a b h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1)
     {R η : ℝ} (hR : 0 < R) (hη : 0 < η) (hηR : η < R / 8)
@@ -582,11 +582,11 @@ theorem stationaryMotionField_realizes {n : ℕ}
   exact hasDerivAt_affineTrajectory ((hc i).differentiable (by simp) s).hasDerivAt
     (hasDerivAt_diagonalLogVelocity (hd i) (hdpos i) s) (a i) x
 
-noncomputable def routedField {n : ℕ} (a b h k : Fin n → RationalSpace) (η : ℚ) : Field :=
+noncomputable def routedField {n : ℕ} (a b h k : Fin n → RationalVector3) (η : ℚ) : Field :=
   stationaryMotionField (routeCenters a b (30 * (boxDataBound h k : ℝ)))
     (routeScales h k) (fun i => realPoint (h i)) η
 
-theorem routedField_realizes {n : ℕ} (a b h k : Fin n → RationalSpace)
+theorem routedField_realizes {n : ℕ} (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (hvol : ∀ i, ∏ j : Fin 3, k i j / h i j = 1)
     {η : ℚ} (hη : 0 < η) (hηR : η < boxDataBound h k / 8)
@@ -636,7 +636,7 @@ theorem routedField_realizes {n : ℕ} (a b h k : Fin n → RationalSpace)
     routeScales_after h k hvol i (t := 1) (by norm_num), scaleRatio, realPoint, prescribedAffine]
 
 theorem exists_routedField_realization
-    (n : ℕ) (a b h k : Fin n → RationalSpace)
+    (n : ℕ) (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))
     (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))

@@ -112,29 +112,6 @@ open scoped Topology ContDiff Manifold ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem integral_annulus_closedDisk_eq_boundaryLens_sdiff (f : ℂ → ℝ) (a b : ℝ) :
-    (∫ z in {z : ℂ | dist z (-1) ∈ Icc a b} ∩ closedBall (0 : ℂ) 1, f z) =
-      ∫ z in boundaryLens b \ boundaryLens a, f z := by
-  have hzero : ∀ᵐ z : ℂ ∂volume, z ∉ sphere (-1 : ℂ) a := by
-    rw [ae_iff]
-    convert Measure.addHaar_sphere volume (-1 : ℂ) a using 1
-    congr 1
-    ext z
-    simp only [mem_ofPred_eq, not_not]
-  apply setIntegral_congr_set
-  filter_upwards [hzero] with z hz
-  have hne : dist z (-1) ≠ a := hz
-  apply propext
-  change ((a ≤ dist z (-1) ∧ dist z (-1) ≤ b) ∧ dist z 0 ≤ 1) ↔
-    ((dist z (-1) ≤ b ∧ dist z 0 ≤ 1) ∧ ¬ (dist z (-1) ≤ a ∧ dist z 0 ≤ 1))
-  constructor
-  · rintro ⟨⟨ha, hb⟩, hD⟩
-    refine ⟨⟨hb, hD⟩, ?_⟩
-    intro h
-    exact hne (le_antisymm h.1 ha)
-  · rintro ⟨⟨hb, hD⟩, hn⟩
-    exact ⟨⟨le_of_not_ge (fun h => hn ⟨h, hD⟩), hb⟩, hD⟩
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -219,7 +196,7 @@ theorem exists_uniform_intrinsic_boundary_energy_contraction
   have hAnn : B = (∫ z in boundaryLens (2 * s), d z) - ∫ z in boundaryLens s, d z := by
     rw [show B = ∫ z in {z : ℂ | dist z (-1) ∈ Icc s (2 * s)} ∩
       closedBall (0 : ℂ) 1, d z from rfl,
-      integral_annulus_closedDisk_eq_boundaryLens_sdiff]
+      Analysis.Internal.integral_annulus_closedDisk_eq_boundaryLens_sdiff]
     exact setIntegral_sdiff (isClosed_closedBall.inter isClosed_closedBall).measurableSet
       (hdi.mono_set inter_subset_right) hsub
   rw [hAnn] at hestimate

@@ -22,7 +22,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.NormalizedNeck
 universe u v
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]

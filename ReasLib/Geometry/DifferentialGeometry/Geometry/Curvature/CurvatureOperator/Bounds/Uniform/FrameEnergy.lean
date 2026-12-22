@@ -37,19 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 omit [SigmaCompactSpace M] in
-theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound
-    (g : SmoothRiemannianMetric I M) (t : ℕ) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (x : M) {n : ℕ} (e : Fin n → TangentSpace I x),
-        (∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) →
-        ∀ (i j : Fin n) (J : Fin t → Fin n),
-          riemannianFiberNormSq (I := I) (M := M) g 0 t x
-            (riemannOp (tensorCov (I := I) g 0 t) x (e i) (e j)
-              (dualTensorFrameRS g x 0 t e default J)) ≤ K :=
-  exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound_of_leviCivitaGNormBound
-    (I := I) (M := M) g t
-
-omit [SigmaCompactSpace M] in
 theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_const
     (g : SmoothRiemannianMetric I M) (t : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -61,7 +48,8 @@ theorem exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_const
                 (dualTensorFrameRS g x 0 t e default J))) ≤ C := by
   classical
   obtain ⟨K, hK_nonneg, hK_term⟩ :=
-    exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound (I := I) (M := M) g t
+    exists_uniform_riemannOp_tensorCovS_dualFrameEnergy_single_term_bound_of_leviCivitaGNormBound
+      (I := I) (M := M) g t
   set d : ℕ := Module.finrank ℝ E with hd_def
   refine ⟨(d : ℝ) ^ (t + 2) * K, ?_, ?_⟩
   · exact mul_nonneg (pow_nonneg (Nat.cast_nonneg d) _) hK_nonneg

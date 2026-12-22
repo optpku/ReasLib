@@ -59,9 +59,6 @@ private theorem SpatialNeck.exists_diffeomorph_center_eq_graph
   have he := hD q 0 (by norm_num)
   simpa only [zero_add, add_zero] using congrArg nk.map he
 
-
-
-
 private theorem SpatialNeck.isConnected_slab
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
@@ -228,7 +225,7 @@ private theorem SpatialNeck.exists_orientation_into_compact_side
     simp only [neg_one_mul]
     exact hnc ⟨(q, -t), ⟨mem_univ _, by constructor <;> linarith⟩, rfl⟩
 
-private theorem compactSide_cast
+protected theorem Internal.compactSide_cast
     {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
     (h ▸ d).compactSide = d.compactSide := by
   cases h
@@ -253,7 +250,6 @@ private theorem reflection_half_slab
   · rintro ⟨⟨q,t⟩, ht, rfl⟩
     refine ⟨(q,-t), ⟨mem_univ _, by constructor <;> linarith [ht.2.1,ht.2.2]⟩, ?_⟩
     simp only [SpatialNeck.axialReflection_apply, neg_neg]
-
 
 private theorem exists_spatial_neck_compact_side_step_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
@@ -288,7 +284,7 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
     obtain ⟨η,h,hh,hb,_,heq⟩ := hstep eps heps M g p p' nk₀ nk' nk₀.center rfl
     let d₀ : SphereSides (range (fun q : Sphere 2 => nk₀.map (q,0))) := hcenter.symm ▸ d
     have hd₀ : d₀.compactSide = d.compactSide := by
-      exact compactSide_cast hcenter.symm d
+      exact Internal.compactSide_cast hcenter.symm d
     have hin₀ : ∀ q t, 0 < t → t < 2 → nk₀.map (q,t) ∈ d₀.compactSide := by
       intro q t ht ht2
       rw [hd₀]
@@ -304,7 +300,7 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
         obtain ⟨r,rfl⟩ := η.surjective q
         exact ⟨r,heq r⟩
     let d₂ : SphereSides (range (fun q : Sphere 2 => nk'.map (q, 0))) := hsphere ▸ d₁
-    have hd₂ : d₂.compactSide = d₁.compactSide := compactSide_cast hsphere d₁
+    have hd₂ : d₂.compactSide = d₁.compactSide := Internal.compactSide_cast hsphere d₁
     refine ⟨p',hp',nk',d₂,?_,?_⟩
     · rw [hd₂]
       simpa only [hd₀] using hsub
@@ -467,7 +463,6 @@ private theorem not_half_slab_avoiding_sequence_in_compact
     (lt_inv_comm₀ (by norm_num) (neck 0).eps_pos).mpr (by linarith [(neck 0).eps_small])
   apply not_slab_avoiding_sequence_in_compact g hK p neck hp (1 / 2) (by norm_num) hlen
   simpa only [neg_div] using havoid
-
 
 theorem exists_spatial_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

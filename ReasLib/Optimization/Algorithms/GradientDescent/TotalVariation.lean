@@ -34,19 +34,6 @@ universe u v
 
 namespace TVSteepestDescent
 
-/-- The steepest-descent trajectory starts at the initial guess `f0`. -/
-abbrev IsInitialized {n : Type u} (f0 : n → ℝ) (f : ℕ → n → ℝ) : Prop :=
-  _root_.Optimization.IsInitialized f0 f
-
-/-- Initialization at `f0` is equivalent to the zeroth iterate being `f0`. -/
-theorem isInitialized_iff {n : Type u} {f0 : n → ℝ} {f : ℕ → n → ℝ} :
-    IsInitialized f0 f ↔ f 0 = f0 := Iff.rfl
-
-/-- An initialized trajectory has zeroth iterate `f0`. -/
-theorem IsInitialized.init_eq {n : Type u} {f0 : n → ℝ} {f : ℕ → n → ℝ}
-    (h : IsInitialized f0 f) :
-    f 0 = f0 := h
-
 /-- The discrete gradient vector `Kᵀ (K f - d) + α • L(f) f` at a current iterate `f`. -/
 @[expose] def gradientAt {m : Type u} {n : Type v}
     [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
@@ -147,7 +134,7 @@ theorem firstIterate_eq {m : Type u} {n : Type v}
     {f0 : n → ℝ} {K : Matrix m n ℝ} {d : m → ℝ}
     {L : (n → ℝ) → Matrix n n ℝ} {α : ℝ}
     {f g : ℕ → n → ℝ} {τ : ℕ → ℝ}
-    (hinit : IsInitialized f0 f)
+    (hinit : Optimization.IsInitialized f0 f)
     (hgrad : HasGradientFormula K d L α f g)
     (hupdate : HasIterateUpdate f g τ) :
     f 1 = f0 - τ 0 • gradientAt K d L α f0 := by
@@ -165,7 +152,7 @@ abbrev IsRun {m : Type u} {n : Type v}
     (f0 : n → ℝ) (K : Matrix m n ℝ) (d : m → ℝ)
     (L : (n → ℝ) → Matrix n n ℝ) (α : ℝ) (T : (n → ℝ) → ℝ)
     (f g : ℕ → n → ℝ) (τ : ℕ → ℝ) : Prop :=
-  IsInitialized f0 f ∧
+  Optimization.IsInitialized f0 f ∧
     HasGradientFormula K d L α f g ∧
     HasExactLineSearch T f g τ ∧
     HasIterateUpdate f g τ
@@ -177,7 +164,7 @@ theorem IsRun.of_clauses {m : Type u} {n : Type v}
     {f0 : n → ℝ} {K : Matrix m n ℝ} {d : m → ℝ}
     {L : (n → ℝ) → Matrix n n ℝ} {α : ℝ} {T : (n → ℝ) → ℝ}
     {f g : ℕ → n → ℝ} {τ : ℕ → ℝ}
-    (h_init : TVSteepestDescent.IsInitialized f0 f)
+    (h_init : Optimization.IsInitialized f0 f)
     (h_gradient : TVSteepestDescent.HasGradientFormula K d L α f g)
     (h_lineSearch : TVSteepestDescent.HasExactLineSearch T f g τ)
     (h_update : TVSteepestDescent.HasIterateUpdate f g τ) :

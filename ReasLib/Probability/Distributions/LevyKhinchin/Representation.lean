@@ -8,14 +8,15 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Probability.Distributions.LevyKhinchin
+import all ReasLib.Probability.Distributions.LevyKhinchin
 public import ReasLib.Probability.InfiniteDivisibility
 
 import ReasLib.Analysis.Complex.ExpTaylor
 import ReasLib.Analysis.Complex.LogLift
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction
 import ReasLib.MeasureTheory.Measure.CharacteristicFunction.Convergence
-import ReasLib.Probability.Distributions.LevyKhinchin.FiniteJump
-import ReasLib.Probability.InfiniteDivisibility.PowerLimits
+import all ReasLib.Probability.Distributions.LevyKhinchin.FiniteJump
+import all ReasLib.Probability.InfiniteDivisibility.PowerLimits
 import ReasLib.Probability.InfiniteDivisibility.Roots
 import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -76,24 +77,6 @@ private def levyKhinchinSineKernelLocal (t : ℝ) : ℝ → ℂ :=
   fun x ↦
     Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1 -
       (((t * Real.sin x : ℝ) : ℂ) * Complex.I)
-
-/-- Inside the unit ball the canonical truncated second moment is just
-`x²`. -/
-private lemma sqMinOne_eq_sq_of_abs_lt_one_local {x : ℝ} (hx : |x| < 1) :
-    min (x ^ (2 : ℕ)) 1 = x ^ (2 : ℕ) := by
-  -- Proof comment: inside the unit ball the truncation `min (x^2) 1` does not cut anything off.
-  refine min_eq_left ?_
-  exact le_of_lt ((sq_lt_one_iff_abs_lt_one x).2 hx)
-
-/-- Outside the unit ball the canonical truncated second moment is `1`.
--/
-private lemma sqMinOne_eq_one_of_one_le_abs_local {x : ℝ} (hx : 1 ≤ |x|) :
-    min (x ^ (2 : ℕ)) 1 = 1 := by
-  -- Proof comment: once `|x| ≥ 1`, the truncation saturates at `1`.
-  refine min_eq_right ?_
-  have hxSq : 1 ≤ |x| * |x| := by
-    nlinarith
-  simpa [pow_two, sq_abs] using hxSq
 
 /-- Once continuity is supplied, two Lévy--Khintchin representations of
 the same law have the same exponent. -/
@@ -1198,72 +1181,6 @@ private theorem existsExactRootFamily_of_isInfinitelyDivisible_local
   intro n
   exact Classical.choose_spec (hμ.exists_root n)
 
-/-- The canonical centering cutoff is uniformly bounded by `1`. -/
-private lemma norm_levyKhinchinCanonicalCentering_le_one_local (x : ℝ) :
-    ‖levyKhinchinCanonicalCentering x‖ ≤ 1 := by
-  -- Proof comment: on the unit ball the cutoff equals `x`, while off the unit ball it vanishes.
-  by_cases hx : |x| < 1
-  · simpa [levyKhinchinCanonicalCentering, hx, Real.norm_eq_abs] using le_of_lt hx
-  · simp [levyKhinchinCanonicalCentering, hx]
-
-/-- The complex cutoff correction is integrable against every finite
-measure. -/
-private lemma integrable_complexCenteringCorrection_of_isFiniteMeasure_local
-    (ν : Measure ℝ) [IsFiniteMeasure ν] (t : ℝ) :
-    Integrable
-      (fun x : ℝ ↦ (((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) * Complex.I)) ν := by
-  -- Proof comment: the cutoff has norm at most `1`, so the complex correction is bounded by
-  -- `|t|`.
-  refine (integrable_const ‖t‖).mono'
-    (((Complex.measurable_ofReal.comp
-      (measurable_const.mul measurable_levyKhinchinCanonicalCentering)).mul_const
-        Complex.I).aestronglyMeasurable) ?_
-  exact Filter.Eventually.of_forall fun x ↦ by
-    calc
-      ‖(((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) * Complex.I)‖
-          = ‖t * levyKhinchinCanonicalCentering x‖ := by simp
-      _ = ‖t‖ * ‖levyKhinchinCanonicalCentering x‖ := by simp [norm_mul]
-      _ ≤ ‖t‖ * 1 := by
-            exact mul_le_mul_of_nonneg_left
-              (norm_levyKhinchinCanonicalCentering_le_one_local x) (norm_nonneg t)
-      _ = ‖t‖ := by ring
-
-/-- The compound-Poisson kernel `x ↦ exp(i t x) - 1` is integrable
-against every finite measure. -/
-private lemma integrable_compoundPoissonKernel_of_isFiniteMeasure_local
-    (ν : Measure ℝ) [IsFiniteMeasure ν] (t : ℝ) :
-    Integrable (fun x : ℝ ↦ Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1) ν := by
-  -- Proof comment: the oscillatory factor has norm `1`, so subtracting `1` leaves a uniform
-  -- bound by `2`.
-  refine (integrable_const (2 : ℝ)).mono' (by fun_prop) ?_
-  exact Filter.Eventually.of_forall fun x ↦ by
-    calc
-      ‖Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1‖
-          ≤ ‖Complex.exp (((t * x : ℝ) : ℂ) * Complex.I)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
-      _ = 1 + 1 := by
-            rw [Complex.norm_exp_ofReal_mul_I]
-            simp
-      _ = 2 := by norm_num
-
-/-- The integrated complex cutoff correction equals the linear drift
-term `i t ∫ x 𝟙_{|x|<1} ν(dx)`. -/
-private lemma integral_complexCenteringCorrection_eq_local
-    (ν : Measure ℝ) [IsFiniteMeasure ν] (t : ℝ) :
-    ∫ x : ℝ, (((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) * Complex.I) ∂ν =
-      ((((t * ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂ν : ℝ) : ℂ)) * Complex.I) := by
-  -- Proof comment: first move the constant `I` outside the integral, then rewrite the remaining
-  -- complex integral as the complexification of the real one.
-  calc
-    ∫ x : ℝ, (((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) * Complex.I) ∂ν
-        = (∫ x : ℝ, ((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) ∂ν) * Complex.I := by
-            simpa using
-              (integral_mul_const (μ := ν) Complex.I
-                (fun x : ℝ ↦ ((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ)))
-    _ = ((((∫ x : ℝ, t * levyKhinchinCanonicalCentering x ∂ν : ℝ)) : ℂ)) * Complex.I := by
-          rw [integral_complex_ofReal]
-    _ = ((((t * ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂ν : ℝ)) : ℂ)) * Complex.I := by
-          rw [integral_const_mul]
-
 /-- The exact-root compound-Poisson approximation can be written with
 the punctured jump intensity only. -/
 private noncomputable def exactRootApproxIntensity
@@ -1568,11 +1485,11 @@ private lemma exactRootApproxExponent_eq_rawKernelIntegral_local
     inferInstanceAs (IsFiniteMeasure (exactRootApproxIntensity μroot n : Measure ℝ))
   have hkernel :
       Integrable (fun x : ℝ ↦ Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1) ν :=
-    @integrable_compoundPoissonKernel_of_isFiniteMeasure_local ν hνFinite t
+    @integrable_compoundPoissonKernel_of_isFiniteMeasure ν hνFinite t
   have hcorr :
       Integrable
         (fun x : ℝ ↦ (((t * levyKhinchinCanonicalCentering x : ℝ) : ℂ) * Complex.I)) ν :=
-    @integrable_complexCenteringCorrection_of_isFiniteMeasure_local ν hνFinite t
+    @integrable_complexCenteringCorrection_of_isFiniteMeasure ν hνFinite t
   have hsplit :
       ∫ x : ℝ,
           (Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1 -
@@ -1602,7 +1519,7 @@ private lemma exactRootApproxExponent_eq_rawKernelIntegral_local
           ((((t * ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂ν : ℝ) : ℂ)) * Complex.I) +
             (∫ x : ℝ, (Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1) ∂ν -
               ((((t * ∫ x : ℝ, levyKhinchinCanonicalCentering x ∂ν : ℝ) : ℂ)) * Complex.I)) := by
-            rw [integral_complexCenteringCorrection_eq_local]
+            rw [integral_complexCenteringCorrection_eq]
             congr 1
             ring
     _ = ∫ x : ℝ, (Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1) ∂ν := by
@@ -2047,46 +1964,6 @@ private lemma compactAverageLiftZero_pos_of_notDirac_local
   apply ProbabilityMeasure.toMeasure_injective
   simpa [MeasureTheory.diracProba] using hbMeasure
 
-/-- Read the unique coordinate of `ℝ¹` measurably. -/
-private lemma measurable_euclidean1ToReal_local :
-    Measurable (euclidean1ToReal : (EuclideanSpace ℝ (Fin 1)) → ℝ) := by
-  -- Proof comment: `euclidean1ToReal` is evaluation at the sole coordinate of `ℝ¹`.
-  exact (PiLp.continuous_apply (p := 2) (β := fun _ : Fin 1 ↦ ℝ) (0 : Fin 1)).measurable
-
-/-- Continuity at `0` on `ℝ` gives the one-dimensional
-`PartiallyContinuousAtZero` condition after transport to `ℝ¹`. -/
-private lemma partiallyContinuousAtZero_comp_euclidean1ToReal_local
-    {φ : ℝ → ℂ} (hφ0 : ContinuousAt φ 0) :
-    PartiallyContinuousAtZero (d := 1) (fun x : (EuclideanSpace ℝ (Fin 1)) ↦ φ (euclidean1ToReal x)) := by
-  intro i
-  have hi : i = 0 := Subsingleton.elim _ _
-  subst hi
-  -- Proof comment: in dimension one the unique coordinate axis is exactly the original real
-  -- line.
-  simpa [euclidean1ToReal, realToEuclidean1] using hφ0
-
-/-- Mapping a one-dimensional Euclidean law back to `ℝ` recovers the
-real characteristic function by evaluating at `realToEuclidean1`. -/
-private lemma charFun_map_euclidean1ToReal_local
-    (μ : ProbabilityMeasure (EuclideanSpace ℝ (Fin 1))) (t : ℝ) :
-    charFun
-      (μ.map euclidean1ToReal).toMeasure t =
-      charFun (μ : Measure (EuclideanSpace ℝ (Fin 1))) (realToEuclidean1 t) := by
-  -- Proof comment: rewrite the pushforward characteristic function via `integral_map`, then
-  -- identify the one-dimensional inner product with scalar multiplication by `t`.
-  change
-    charFun (Measure.map euclidean1ToReal (μ : Measure (EuclideanSpace ℝ (Fin 1)))) t =
-      charFun (μ : Measure (EuclideanSpace ℝ (Fin 1))) (realToEuclidean1 t)
-  rw [MeasureTheory.charFun_apply_real, MeasureTheory.charFun_apply,
-    MeasureTheory.integral_map measurable_euclidean1ToReal_local.aemeasurable (by fun_prop)]
-  congr with x
-  congr 1
-  have hinner :
-      inner ℝ x (realToEuclidean1 t) = t * euclidean1ToReal x := by
-    simpa [euclidean1ToReal, realToEuclidean1] using
-      (EuclideanSpace.inner_single_right (i := (0 : Fin 1)) t x)
-  exact congrArg (fun z : ℂ ↦ z * Complex.I) (by exact_mod_cast hinner.symm)
-
 /-- Normalizing a nonzero finite measure scales its characteristic
 function by the reciprocal total mass. -/
 private lemma charFun_normalize_eq_invMass_local
@@ -2181,14 +2058,14 @@ private lemma exists_auxFiniteMeasure_with_normalizedLimit_of_tendsto_charFun_lo
   have hφ0 :
       PartiallyContinuousAtZero (d := 1)
         (fun x : (EuclideanSpace ℝ (Fin 1)) ↦ (((m⁻¹ : NNReal) : ℂ)) * Φ (euclidean1ToReal x)) := by
-    exact partiallyContinuousAtZero_comp_euclidean1ToReal_local hcont
+    exact partiallyContinuousAtZero_comp_euclidean1ToReal hcont
   rcases exists_probabilityMeasure_of_tendsto_charFun (d := 1) Ps hcharE1 hφ0 with
     ⟨ρE1, hρE1char, hPsTendsto⟩
   let ρ : ProbabilityMeasure ℝ := ρE1.map euclidean1ToReal
   have hρchar :
       ∀ t : ℝ, charFun (ρ : Measure ℝ) t = (((m⁻¹ : NNReal) : ℂ)) * Φ t := by
     intro t
-    rw [charFun_map_euclidean1ToReal_local]
+    rw [charFun_map_euclidean1ToReal]
     simpa [realToEuclidean1, euclidean1ToReal] using hρE1char (realToEuclidean1 t)
   have hnormChar :
       ∀ t : ℝ,
@@ -2933,10 +2810,10 @@ private lemma norm_sin_sub_levyKhinchinCanonicalCentering_le_sqMinOne_local (x :
       have hAbs : |Real.sin x - x| ≤ x ^ (2 : ℕ) := by
         simpa using (div_le_iff₀ hxSqPos).mp hDiv'
       simpa [levyKhinchinCanonicalCentering, hx, Real.norm_eq_abs,
-        sqMinOne_eq_sq_of_abs_lt_one_local hx, abs_sub_comm] using hAbs
+        sqMinOne_eq_sq_of_abs_lt_one hx, abs_sub_comm] using hAbs
   · have hx' : 1 ≤ |x| := le_of_not_gt hx
     simpa [levyKhinchinCanonicalCentering, hx, Real.norm_eq_abs,
-      sqMinOne_eq_one_of_one_le_abs_local hx', abs_sub_comm] using Real.abs_sin_le_one x
+      sqMinOne_eq_one_of_one_le_abs hx', abs_sub_comm] using Real.abs_sin_le_one x
 
 /-- The sine-to-canonical centering correction is integrable against
 every canonical Lévy measure. -/
@@ -3554,7 +3431,7 @@ private lemma exactRootApproxCompactAverageMeasure_charFun_eq_local
     @integrable_fourierKernel_of_isFiniteMeasure ν hνFinite t
   have hRaw :
       Integrable (fun x : ℝ ↦ Complex.exp (((t * x : ℝ) : ℂ) * Complex.I) - 1) ν :=
-    @integrable_compoundPoissonKernel_of_isFiniteMeasure_local ν hνFinite t
+    @integrable_compoundPoissonKernel_of_isFiniteMeasure ν hνFinite t
   have hShiftProdIntegrable :
       Integrable
         (Function.uncurry fun s x : ℝ ↦
@@ -3682,7 +3559,7 @@ private lemma exactRootApproxCompactAverageMeasure_charFun_eq_local
     intro s
     have hRawShift :
         Integrable (fun x : ℝ ↦ Complex.exp (((((t + s) * x : ℝ) : ℂ) * Complex.I)) - 1) ν :=
-      @integrable_compoundPoissonKernel_of_isFiniteMeasure_local ν hνFinite (t + s)
+      @integrable_compoundPoissonKernel_of_isFiniteMeasure ν hνFinite (t + s)
     calc
       ∫ x : ℝ, Complex.exp (((((t + s) * x : ℝ) : ℂ) * Complex.I)) ∂ν =
           ∫ x : ℝ,

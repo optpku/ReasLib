@@ -18,6 +18,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.Completenes
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Product
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Real.Sqrt
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
 set_option autoImplicit false
 
@@ -49,33 +50,12 @@ omit [FiniteDimensional Real E] in
     gaussianPotential x = ‖x‖ ^ 2 / 4 := by
   rfl
 
-private lemma euclideanMetric_chartGramOnE
-    (x : E) (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j =
-      fun _ => inner Real (chartModelBasis E i) (chartModelBasis E j) := by
-  funext y
-  simp only [chartGramOnE, chartGramMatrix, Matrix.of_apply,
-    chartBasisVecFiber]
-  simp only [TangentBundle.symmL_model_space]
-  rw [DifferentialGeometry.euclideanMetric_inner]
-  change inner Real ((1 : E →L[Real] E) (chartModelBasis E i))
-      ((1 : E →L[Real] E) (chartModelBasis E j)) = _
-  rfl
-
-private lemma euclideanMetric_chartChristoffel
-    (x : E) (i j k : Fin (Module.finrank Real E)) :
-    chartChristoffel (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k = 0 := by
-  funext y
-  rw [chartChristoffel_def]
-  simp_rw [euclideanMetric_chartGramOnE]
-  simp [partialDeriv]
-
 private lemma euclideanMetric_chartRiemannTensor
     (x : E) (i j k l : Fin (Module.finrank Real E)) :
     chartRiemannTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k l = 0 := by
   funext y
   rw [chartRiemannTensor_def]
-  simp_rw [euclideanMetric_chartChristoffel]
+  simp_rw [Connection.chartChristoffel_euclideanMetric]
   simp [partialDeriv]
 
 theorem euclideanMetric_metricRm04At_eq_zero (x : E) :
@@ -98,7 +78,7 @@ theorem euclideanMetric_ricciTensor
     ricciTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x v w = 0 := by
   rw [Connection.ricciTensor_eq_chartRicciSwap_of_basis_identity
     (euclideanMetric (E := E)) x
-    (Connection.chartRiemannBasisIdentity_holds
+    (Connection.chartRiemannBasisIdentity_LeviCivita
       (euclideanMetric (E := E)) x)]
   simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor]
   simp
@@ -160,7 +140,7 @@ private lemma gaussianPotential_chartHessianTensor
     rw [extChartAt_model_space_eq_id]
     rfl
   rw [hscalar, gaussianPotential_iteratedPartialDeriv]
-  simp_rw [euclideanMetric_chartChristoffel]
+  simp_rw [Connection.chartChristoffel_euclideanMetric]
   simp
 
 private lemma gaussianPotential_hessFun_eq (x : E) :

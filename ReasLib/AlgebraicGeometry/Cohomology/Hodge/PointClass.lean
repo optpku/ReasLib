@@ -122,9 +122,11 @@ lemma IsPointSum.map_eq_sum_pointClass [IsSepFunctor X] {s : Finset _} {n} (h :
     (𝟙 _) (by simp)) x)).1 ((HodgeH.map _).sub_mem_ker_iff.2 (by simpa using! E.symm))
   have O {t A B l l' x y} t' (e : ξ = .map (map (𝟙 X) (U := A) l) x + .map (map (𝟙 X) (U := B)
       l') y) : B = offPoints t' → t = ↑(insert z s) \ t' → IsPointSum t n x := by
-    rintro rfl rfl w o; peel 4 h w o.1
+    rintro rfl rfl w o
+    obtain ⟨a, g, hw, D, hξ⟩ := h w o.1
+    refine ⟨a, g, hw, D, ?_⟩
     exact ⟨_, by simpa [e, -ComesFromPoints, (hom_ext fun _ _ ↦ mk_eq_zero fun K _ l ↦
       (mem_offPoints_iff l).1 (X.map_comp_apply .. ▸ by_contra (exists_isOpenSub_le_offPoints (z :=
-      w) (by aesop) l · |>.elim (by tauto))) : map _ this.1 ≫ map _ l' = 0)] using this.2⟩
+      w) (by aesop) l · |>.elim (by tauto))) : map _ hξ.1 ≫ map _ l' = 0)] using hξ.2⟩
   cases add_eq_of_eq_sub' E
   simp [hz, ih (O _ (add_comm ..) rfl _), (O s rfl _ _).map_eq_smul_pointClass, π_map]

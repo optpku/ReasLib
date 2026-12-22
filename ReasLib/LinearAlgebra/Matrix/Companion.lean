@@ -122,9 +122,9 @@ theorem companionMatrixFin_eq_adjoinRoot_leftMulMatrix_powerBasis
       have hi_eq : (i : Nat) = p.natDegree := by omega
       exact Nat.ne_of_lt i.2 hi_eq
     unfold companionMatrixFin
-    rw [if_pos hlast, if_neg hnot_shift]
+    rw [ite_eq_left hlast, ite_eq_right hnot_shift]
     have hjlast : (j : Nat) = p.natDegree - 1 := by omega
-    rw [if_pos hjlast]
+    rw [ite_eq_left hjlast]
   · have hnot_last : ¬(j : Nat) = p.natDegree - 1 := by
       intro hj
       have : (j : Nat) + 1 = p.natDegree := by omega
@@ -132,10 +132,10 @@ theorem companionMatrixFin_eq_adjoinRoot_leftMulMatrix_powerBasis
     by_cases hshift : (i : Nat) = (j : Nat) + 1
     · have hshift' : (j : Nat) + 1 = (i : Nat) := by omega
       unfold companionMatrixFin
-      rw [if_neg hlast, if_pos hshift', if_pos hshift]
+      rw [ite_eq_right hlast, ite_eq_left hshift', ite_eq_left hshift]
     · have hshift' : ¬(j : Nat) + 1 = (i : Nat) := by omega
       unfold companionMatrixFin
-      rw [if_neg hlast, if_neg hshift', if_neg hnot_last, if_neg hshift]
+      rw [ite_eq_right hlast, ite_eq_right hshift', ite_eq_right hnot_last, ite_eq_right hshift]
 
 /--
 For a monic polynomial, multiplication by the adjoined root in the standard
@@ -179,7 +179,7 @@ theorem singleCompanionBlockForm_adjoinRoot_leftMulMatrix_powerBasis_ulift
     singleCompanionBlockForm_adjoinRoot_leftMulMatrix_powerBasis p hmonic hpos
   rcases hfin with ⟨hp, hdeg, hcard, hcomp⟩
   refine ⟨hp, hdeg, ?_, ?_⟩
-  · simpa using hcard
+  · simp
   · rcases hcomp with ⟨e, he⟩
     refine ⟨Equiv.ulift.trans e, ?_⟩
     exact he

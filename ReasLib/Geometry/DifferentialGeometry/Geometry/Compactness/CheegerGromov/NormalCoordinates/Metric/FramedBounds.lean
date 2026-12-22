@@ -28,14 +28,6 @@ variable [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Re
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-local instance framedBoundsFormNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance framedBoundsFormNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 omit [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)] H I in
 theorem metricEquivOn_ball_of_norm_fderiv_le_innerSL
     {F : E → E →L[Real] E →L[Real] Real} {s C : Real} (hs : 0 < s) (hC : 0 ≤ C)

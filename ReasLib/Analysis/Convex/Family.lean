@@ -422,7 +422,7 @@ theorem family_bounds_of_bddOnSubset
   let A := affineSpan ℝ C
   let p : A := ⟨x₀, subset_affineSpan ℝ C hx₀⟩
   -- Local instance justification (proof-local temporary data): the lower-bound point inhabits the affine span, supplying the torsor instance needed to construct its isometric chart.
-  haveI : Nonempty A := ⟨p⟩
+  have : Nonempty A := ⟨p⟩
   let φ := AffineIsometryEquiv.constVSub ℝ p
   let g : A.direction →ᵃ[ℝ] E := A.subtype.comp φ.symm.toAffineEquiv.toAffineMap
   have hg : Isometry g := isometry_subtype_coe.comp φ.symm.isometry
@@ -458,7 +458,7 @@ theorem family_bounds_of_bddOnSubset
       rwa [hgC x₀ hx₀], by
       rw [hgC x₀ hx₀]
       exact hlower⟩
-    (hSclosed.preimage hg.continuous) (hg.antilipschitz.isBounded_preimage hSbdd)
+    (hSclosed.preimage hg.continuous) (hg.antilipschitzWith.isBounded_preimage hSbdd)
     (preimage_mono hSsubset)
   obtain ⟨⟨m, M, hbound⟩, ⟨L, hLip⟩⟩ := hmodel
   have lift_mem (x : E) (hx : x ∈ S) : φ ⟨x, subset_affineSpan ℝ C (hSsubset hx)⟩ ∈ g ⁻¹' S := by

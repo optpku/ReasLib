@@ -20,9 +20,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -108,7 +106,7 @@ theorem gZeroInner_self_le_neumann_of_g1_unit
   rw [show (1 - δ)⁻¹ = 1 / (1 - δ) from (one_div _).symm, le_div_iff₀ hcoeff]
   linarith
 
-private lemma inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
+protected lemma Internal.inv_le_inv_of_le_of_pos {a b : ℝ} (hb : 0 < b) (hab : b ≤ a) :
     a⁻¹ ≤ b⁻¹ := by
   have ha : 0 < a := lt_of_lt_of_le hb hab
   rw [inv_le_inv₀ ha hb]; exact hab
@@ -293,7 +291,7 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
     have hbnd : (1 + m) * (C1 ^ 2 * (1 - δ)⁻¹ * g₀.inner x v v * g₀.inner x Λ Λ) ≤
         Kc ^ 2 * g₀.inner x v v * g₀.inner x Λ Λ := by
       have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ :=
-        inv_le_inv_of_le_of_pos hmpos (by linarith)
+        Internal.inv_le_inv_of_le_of_pos hmpos (by linarith)
       have hKcsq : Kc ^ 2 = C1 ^ 2 * ((1 + m) * (1 - m)⁻¹) := by
         rw [hKc, mul_pow, Real.sq_sqrt (by positivity)]
       rw [hKcsq]
@@ -375,7 +373,7 @@ theorem exists_ricEndoRaisedFib_perturbed_gQuadratic_le_of_jetEnvelope
       _ ≤ (1 - δ)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) :=
         mul_le_mul_of_nonneg_left hmono (inv_nonneg.mpr hδpos.le)
   have hSle_m : S ≤ (1 - m)⁻¹ * (N * Kc) * Real.sqrt (g₀.inner x v v) := by
-    have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := inv_le_inv_of_le_of_pos hmpos (by linarith)
+    have hinv_le : (1 - δ)⁻¹ ≤ (1 - m)⁻¹ := Internal.inv_le_inv_of_le_of_pos hmpos (by linarith)
     have hrhs_nn : 0 ≤ N * (Kc * Real.sqrt (g₀.inner x v v)) :=
       mul_nonneg hN0 (mul_nonneg hKc_nn (Real.sqrt_nonneg _))
     calc S ≤ (1 - δ)⁻¹ * (N * (Kc * Real.sqrt (g₀.inner x v v))) := hS_final

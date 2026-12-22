@@ -12,7 +12,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheo
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -188,8 +187,6 @@ theorem green_second_with_boundary_family
   exact green_second_with_boundary (I := I) (g_fam t) hf hh hf_int hh_int
 
 end StokesGlobal
-
-alias volumeVariation_hasDerivAt_with_boundary := _root_.DifferentialGeometry.Integral.DivergenceTheorem.volumeVariation_hasDerivAt
 
 end WithBoundary
 end DivergenceTheorem

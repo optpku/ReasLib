@@ -28,9 +28,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
 
 def curvatureQuadraticPairing (g : SmoothRiemannianMetric I M) (σ : Fin 8 ≃ Fin 8)
     (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -53,7 +51,6 @@ def curvatureQuadraticPairingPermutationZeroTwoOneThree : Equiv.Perm (Fin 8) :=
 
 def curvatureQuadraticPairingPermutationZeroThreeOneTwo : Equiv.Perm (Fin 8) :=
   Equiv.ofBijective ![4, 0, 7, 2, 5, 1, 6, 3] (by decide)
-
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -130,7 +127,6 @@ theorem curvatureQuadraticPairing_zero_one_two_three_component {Idx : Type*} [Fi
   rw [hA, hB]
   ring
 
-
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -206,7 +202,6 @@ theorem curvatureQuadraticPairing_zero_one_three_two_component {Idx : Type*} [Fi
   rw [hA, hB]
   ring
 
-
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -281,7 +276,6 @@ theorem curvatureQuadraticPairing_zero_two_one_three_component {Idx : Type*} [Fi
       simp [curvatureQuadraticPairingPermutationZeroTwoOneThree, Equiv.ofBijective, Fin.natAdd, metricTraceInput_apply]
   rw [hA, hB]
   ring
-
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticPairing_zero_three_one_two_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -365,7 +359,6 @@ def curvatureQuadraticCombination (g : SmoothRiemannianMetric I M)
       (n := (∞ : WithTop ℕ∞)) 4 :=
   (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneTwoThree A A - curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroOneThreeTwo A A) +
     (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroTwoOneThree A A - curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroThreeOneTwo A A)
-
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem curvatureQuadraticCombination_component {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -467,7 +460,7 @@ theorem curvatureQuadraticCombination_apply_isometry_basis
       bComp hInv R a b' c d =
         ∑ f, ∑ r, ∑ e, ∑ q, hInv f r * hInv e q * R a e b' f * R c q d r := by
     unfold bComp
-    rw [DifferentialGeometry.Tensor.SlotAlgebra.sum_rotate4_two]
+    rw [Fintype.sum_comm_blocks]
     refine Finset.sum_congr rfl fun f _ => ?_
     refine Finset.sum_congr rfl fun r _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_

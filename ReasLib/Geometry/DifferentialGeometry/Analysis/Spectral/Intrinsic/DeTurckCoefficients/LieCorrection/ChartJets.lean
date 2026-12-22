@@ -496,17 +496,6 @@ theorem lieR4_center (hδ_lt : δ < 1)
       · refine congrArg Neg.neg (Finset.sum_congr rfl (fun t _ => ?_))
         rw [tensorChartComponentRaw_ccTensor02Symm_sub_center (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x c t]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma lieTerm_euclidPartial_add_local
-    (l : Fin (Module.finrank ℝ E))
-    {f h : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hf : DifferentiableAt ℝ f y) (hh : DifferentiableAt ℝ h y) :
-    euclidPartial (E := E) l (fun z => f z + h z) y =
-      euclidPartial (E := E) l f y + euclidPartial (E := E) l h y := by
-  rw [euclidPartial_def, euclidPartial_def, euclidPartial_def, fderiv_fun_add hf hh,
-    add_apply]
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma lieTerm_covDerivLowerOrderTerm_differentiableAt_center
@@ -607,7 +596,7 @@ private lemma lieTerm_unitModel4_basisChart_decomposition
       (covDerivLowerOrderTerm (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d])
       (toEuclidean (E := E) (extChartAt I x x)) :=
     lieTerm_covDerivLowerOrderTerm_differentiableAt_center (I := I) (M := M) g₀ 0 2 h x b ![] ![c, d]
-  rw [lieTerm_euclidPartial_add_local a hPdiff hQdiff]
+  rw [Parabolic.TensorSpectral.Internal.euclidPartial_add a hPdiff hQdiff]
   ring
 
 omit [BoundarylessManifold I M] in

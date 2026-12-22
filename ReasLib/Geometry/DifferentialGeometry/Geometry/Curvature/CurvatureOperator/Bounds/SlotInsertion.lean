@@ -38,7 +38,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] in
-private lemma fiberComponent_slotInsertEndoFib_eq_two
+protected lemma Internal.fiberComponent_slotInsertEndoFib_eq_two
     (g₀ : SmoothRiemannianMetric I M) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -86,7 +86,7 @@ lemma riemannianFiberNormSq_slotInsertEndoFib_le_card_mul_two
           TensorRSSpace.ofCLM (slotInsertEndomorphism (I := I) (M := M) 2 0 x Λ)) n e K J) ^ 2 =
         (g₀.inner x (e (K 0)) (Λ (e (J 0)))) ^ 2 * (if K 1 = J 1 then (1 : ℝ) else 0) := by
     intro K J
-    rw [fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
+    rw [Internal.fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
     rw [g₀.symm x (Λ (e (J 0))) (e (K 0))]
     by_cases hkj : K 1 = J 1
     · simp only [hkj, ite_true, mul_one]

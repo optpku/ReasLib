@@ -86,8 +86,8 @@ every time slice of the filtration. -/
 private lemma measurableSet_filtration_of_null (t : NNReal) {s : Set Ω} (hs : μ s = 0) :
     MeasurableSet[ℱ t] s := by
   -- Proof comment: time-zero completeness propagates forward by filtration monotonicity.
-  exact
-    initialAmbientNullMeasurable_mono ℱ μ (usualConditions_timeZeroComplete ℱ μ) t hs
+  exact initialAmbientNullMeasurable_mono ℱ μ
+    (UsualConditions.complete_timeZero (ℱ := ℱ) (μ := μ)) t hs
 
 omit [UsualConditions ℱ μ] in
 /-- If a supermartingale does not lose expectation between `t` and `s`,
@@ -144,6 +144,7 @@ private def dyadicGridAbsMax21_24 (q : NNReal) (n : ℕ) (ω : Ω) : ℝ :=
   (Finset.range (dyadicCutoff q n + 1)).sup' Finset.nonempty_range_add_one
     (fun k ↦ |X (clippedDyadicPoint q n k) ω|)
 
+omit mΩ in
 /-- Refining the dyadic row can only increase the bounded-horizon
 sampled absolute maximum. -/
 private lemma dyadicGridAbsMax21_24_mono (q : NNReal) (n : ℕ) (ω : Ω) :
@@ -152,7 +153,7 @@ private lemma dyadicGridAbsMax21_24_mono (q : NNReal) (n : ℕ) (ω : Ω) :
   have hs : s.Nonempty := Finset.nonempty_range_add_one
   have hcutoff_succ : dyadicCutoff q (n + 1) = 2 * dyadicCutoff q n := by
     unfold dyadicCutoff
-    simp [pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    simp [pow_succ, Nat.mul_left_comm, Nat.mul_comm]
   have hbound :
       s.sup' hs (fun k ↦ |X (clippedDyadicPoint q n k) ω|) ≤ dyadicGridAbsMax21_24 (X := X) q (n + 1) ω := by
     refine Finset.sup'_le (H := hs) (f := fun k : ℕ ↦ |X (clippedDyadicPoint q n k) ω|) ?_
@@ -172,6 +173,7 @@ private lemma dyadicGridAbsMax21_24_mono (q : NNReal) (n : ℕ) (ω : Ω) :
           exact Finset.le_sup' (f := fun j : ℕ ↦ |X (clippedDyadicPoint q (n + 1) j) ω|) hk'
   simpa [dyadicGridAbsMax21_24, s] using hbound
 
+omit [ℱ.UsualConditions μ] in
 /-- Each sampled dyadic row on a bounded horizon satisfies the discrete
 absolute-maximal tail bound with constants depending only on `X 0` and `X q`. -/
 private lemma dyadicGridAbsMax21_24_tail_bound
@@ -199,6 +201,7 @@ private lemma dyadicGridAbsMax21_24_tail_bound
       c
       hc)
 
+omit mΩ in
 /-- If one dyadic row maximum on `[0, q]` is bounded at `ω`, then the
 corresponding exact dyadic right-approximation sample is bounded by the same constant whenever that
 sample time still lies in `[0, q]`. -/
@@ -272,6 +275,7 @@ private lemma dyadicLeftApprox_lt_self21_24
   -- inequality.
   simpa [dyadicLeftApprox] using hdiv'
 
+omit mΩ in
 /-- If one dyadic row maximum on `[0, q]` is bounded at `ω`, then the
 positive-time dyadic left-approximation sample is bounded by the same constant whenever the
 corresponding right approximation still lies in `[0, q]`. -/
@@ -522,6 +526,7 @@ private lemma tendsto_dyadicLeftApprox21_24
       hnhds
       (Eventually.of_forall fun n ↦ hstrict n))
 
+omit mΩ in
 /-- An alternating lower/upper witness prefix for a real sequence
 forces the finite-horizon upcrossing count to exceed the prefix length. -/
 private lemma lt_upcrossingsBefore_ofWitnessPrefix
@@ -609,6 +614,7 @@ private lemma lt_upcrossingsBefore_ofWitnessPrefix
   -- required strict lower bound on the terminal finite-horizon upcrossing count.
   exact hPrefix K le_rfl
 
+omit mΩ in
 /-- A witness prefix on one clipped dyadic row of `-X` feeds directly
 into the generic finite-prefix upcrossing lower bound on the sign-reversed interval
 `[-(b : ℝ), -(a : ℝ)]`. -/
@@ -653,6 +659,7 @@ private lemma commonRowWitnessPrefix_lt_rowUpcrossingsBefore21_24
       hLowerLeUpper
       hUpperLeNextLower
 
+omit mΩ in
 /-- A single closed witness pair `f N₁ ω ≤ a ≤ b ≤ f N₂ ω` still
 forces one extra upcrossing before `N₂ + 1`. This is the closed-value companion of
 `MeasureTheory.upcrossingsBefore_lt_of_exists_upcrossing`, tailored to the crossing-time API,
@@ -684,6 +691,7 @@ private lemma upcrossingsBefore_lt_of_exists_closedUpcrossing21_24
   · rw [Nat.eq_zero_of_not_pos hN, MeasureTheory.upcrossingsBefore_zero, MeasureTheory.upperCrossingTime_zero,
       Pi.bot_apply, bot_eq_zero']
 
+omit mΩ in
 /-- An alternating closed lower/upper witness prefix already forces the
 finite-horizon upcrossing count to exceed the prefix length. This is the closed-value companion of
 `lt_upcrossingsBefore_ofWitnessPrefix`, so the exact crossing-time API can be consumed without
@@ -811,6 +819,7 @@ private lemma commonRowClosedWitnessPrefix_lt_rowUpcrossingsBefore21_24
       hLowerLeUpper
       hUpperLeNextLower
 
+omit [IsProbabilityMeasure μ] in
 /-- Right continuity of the expectation function transports directly
 along the canonical dyadic right-approximation sequence. -/
 private lemma tendsto_expectation_dyadicRightApprox
@@ -828,6 +837,7 @@ private lemma tendsto_expectation_dyadicRightApprox
   -- Proof comment: compose the right-continuous expectation map with the dyadic approximants.
   simpa [Function.comp] using! Filter.Tendsto.comp (hEX_rc t) happrox
 
+omit [ℱ.UsualConditions μ] in
 /-- The conditional expectations of the dyadic future samples back to
 time `t` converge to `X t` in `L¹`. -/
 private lemma tendsto_eLpNorm_condExp_dyadicRightApprox_sub_slice
@@ -889,6 +899,7 @@ private lemma tendsto_eLpNorm_condExp_dyadicRightApprox_sub_slice
   -- `ofReal` transports the vanishing real gap to the desired `eLpNorm` limit.
   simpa using! (ENNReal.continuous_ofReal.tendsto 0).comp hGapTendsto
 
+omit [ℱ.UsualConditions μ] in
 /-- The time-`t` conditional expectations of the dyadic future samples
 converge back to the original slice `X t` in measure. -/
 private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_slice
@@ -928,7 +939,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_slice
                 1 μ := by
                   refine eLpNorm_congr_ae ?_
                   exact ae_of_all μ (fun ω ↦ by
-                    simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc])
+                    simp [sub_eq_add_neg, add_comm])
         _ = eLpNorm
               (fun ω ↦ X t ω - μ[X (NNReal.dyadicRightApprox t n) | ℱ t] ω)
               1 μ := by
@@ -944,6 +955,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_slice
   -- convergence in measure.
   exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero hL1
 
+omit [ℱ.UsualConditions μ] in
 /-- Almost-sure convergence of the dyadic future samples to an
 `ℱ t`-measurable candidate already gives convergence in measure to that same candidate. -/
 private lemma tendstoInMeasure_dyadicRightApprox_to_candidate
@@ -967,6 +979,7 @@ private lemma tendstoInMeasure_dyadicRightApprox_to_candidate
   -- directly to convergence in measure.
   exact tendstoInMeasure_of_tendsto_ae hmeas hXt_lim
 
+omit [ℱ.UsualConditions μ] in
 /-- Once the dyadic future samples form a uniformly integrable family,
 their conditional expectations back to `ℱ t` converge in measure to the `ℱ t`-measurable
 candidate limit. -/
@@ -1072,6 +1085,7 @@ private lemma tendstoInMeasure_condExp_dyadicRightApprox_to_candidate_of_ui
   -- measure.
   exact tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero hCondL1
 
+omit [IsProbabilityMeasure μ] in
 /-- Precomposing a uniformly integrable family with a deterministic
 index map preserves uniform integrability. -/
 private lemma uniformIntegrable_comp
@@ -1083,6 +1097,7 @@ private lemma uniformIntegrable_comp
   rcases hf.2 with ⟨C, hC⟩
   exact ⟨C, fun k ↦ hC (τ k)⟩
 
+omit [IsProbabilityMeasure μ] [ℱ.UsualConditions μ] in
 /-- On a bounded horizon, the negative part of an earlier slice is
 dominated by the conditional expectation of the terminal negative part. -/
 private lemma negPart_slice_le_condExp_terminalNegPart
@@ -1105,6 +1120,7 @@ private lemma negPart_slice_le_condExp_terminalNegPart
   change max (-X s.1 ω) 0 ≤ μ[(fun ω ↦ (-X q ω)⁺) | ℱ s.1] ω
   exact max_le_iff.mpr ⟨le_trans hsliceω hmonoω, hnonnegω⟩
 
+omit [ℱ.UsualConditions μ] in
 /-- The bounded-horizon negative-part slice family is uniformly
 integrable. -/
 private lemma boundedHorizonNegPartUniformIntegrable
@@ -1318,6 +1334,7 @@ private lemma aeAll_boundedHorizonDyadicNegRowUpcrossings
     n
     hab
 
+omit mΩ in
 /-- Refining one clipped dyadic row to the next finer row doubles the
 available horizon while preserving every coarse crossing witness at the corresponding even index. -/
 private lemma dyadicNegRowCrossingTime_le_refine21_24
@@ -1491,6 +1508,7 @@ private lemma dyadicNegRowCrossingTime_le_refine21_24
           · exact Nat.mul_le_mul_left 2 lowerCrossingTime_le
       exact ⟨hUpper, hLower⟩
 
+omit mΩ in
 /-- Refining the clipped dyadic row cannot decrease finite-horizon
 upcrossings of `-X`. -/
 private lemma dyadicNegRowUpcrossingsBefore_le_succ21_24
@@ -1645,7 +1663,7 @@ private lemma aeLtTop_boundedHorizonDyadicNegRowEnvelope21_24
       have hsubpos : 0 < (b : ℝ) - (a : ℝ) := sub_pos.mpr (Rat.cast_lt.2 hab)
       exact (ENNReal.ofReal_pos.mpr hsubpos).ne'
     exact ENNReal.div_lt_top
-      (by simpa [C] using ENNReal.add_ne_top.2 ⟨ENNReal.coe_ne_top, by simp⟩)
+      (by simp [C])
       hden
   filter_upwards [ae_lt_top hEnvelopeMeas hEnvelopeFinite] with ω hω
   exact hω
@@ -1711,6 +1729,7 @@ private lemma existsFullMeasureDyadicNegRowEnvelopeEvent
   · intro ω hω q a b hab
     exact hω q a b hab
 
+omit mΩ in
 /-- A finite clipped-row envelope on one rational interval gives one
 uniform natural-number bound for every row and every finite horizon on that interval. -/
 private lemma natBoundOfBoundedHorizonDyadicNegRowEnvelope21_24
@@ -1791,6 +1810,7 @@ private lemma existsFullMeasureDyadicNegRowEvent
   · intro ω hω q n a b hab
     exact hω q n a b hab
 
+omit [IsProbabilityMeasure μ] [ℱ.UsualConditions μ] in
 /-- Each bounded-horizon dyadic grid maximum is measurable because it is
 the supremum of finitely many measurable sampled absolute values. -/
 private lemma measurable_dyadicGridAbsMax21_24
@@ -1803,6 +1823,7 @@ private lemma measurable_dyadicGridAbsMax21_24
       ((hX.stronglyMeasurable (clippedDyadicPoint q n k)).mono
         (ℱ.le (clippedDyadicPoint q n k))).measurable.norm)
 
+omit [ℱ.UsualConditions μ] in
 /-- On every fixed natural horizon `q`, there is a full-measure event on
 which the monotone dyadic grid maxima stay bounded across all mesh levels. -/
 private lemma existsFullMeasureDyadicGridBoundedEvent
@@ -2070,7 +2091,7 @@ private lemma dyadicRightApprox_succ_le (t : NNReal) (n : ℕ) :
   have hrewrite :
       (((Nat.ceil ((t : ℝ) * ((2 : ℝ) ^ n * 2)) : ℕ) : ℝ) / ((2 : ℝ) ^ n * 2)) =
         ((((Nat.ceil ((t : ℝ) * ((2 : ℝ) ^ n * 2)) : ℕ) : ℝ) / 2) / (2 : ℝ) ^ n) := by
-    simpa [div_div, mul_comm, mul_left_comm, mul_assoc]
+    simp [div_div, mul_comm]
   rw [hrewrite]
   exact (div_le_div_iff_of_pos_right hpow_pos).2 hhalf
 
@@ -2217,9 +2238,9 @@ private lemma integrable_candidate_of_dyadicRightApprox
       filter_upwards [] with ω
       have hpoint : (X (NNReal.dyadicRightApprox t n) ω)⁺ ≤ |X (NNReal.dyadicRightApprox t n) ω| := by
         by_cases hω : 0 ≤ X (NNReal.dyadicRightApprox t n) ω
-        · simp [Real.norm_eq_abs, hω, abs_of_nonneg hω]
+        · simp [hω, abs_of_nonneg hω]
         · have hω' : X (NNReal.dyadicRightApprox t n) ω ≤ 0 := le_of_not_ge hω
-          simp [posPart_eq_zero.2 hω', abs_of_nonpos hω', hω']
+          simp [abs_of_nonpos hω', hω']
       exact_mod_cast hpoint
     calc
       ∫⁻ ω, ENNReal.ofReal ((X (NNReal.dyadicRightApprox t n) ω)⁺) ∂μ
@@ -2260,6 +2281,7 @@ private lemma integrable_candidate_of_dyadicRightApprox
   exact
     (integrable_norm_iff ((hXt_meas.mono (ℱ.le t)).aestronglyMeasurable)).1 hNormInt'
 
+omit [ℱ.UsualConditions μ] in
 /-- Each fixed dyadic future slice conditioned back to time `t` lies
 below the dyadic-limit candidate. -/
 private lemma condExp_futureSlice_ae_le_candidate
@@ -2676,6 +2698,7 @@ private noncomputable def dyadicControlCandidate
   else
     0
 
+omit mΩ in
 /-- On the control event, the candidate is exactly the
 `limUnder` of the exact right-dyadic tail. -/
 private lemma dyadicControlCandidate_eq_limUnder_of_mem21_24
@@ -2687,6 +2710,7 @@ private lemma dyadicControlCandidate_eq_limUnder_of_mem21_24
   -- Proof comment: on the control branch the definition unfolds to the pathwise dyadic limit.
   simp [dyadicControlCandidate, hω]
 
+omit mΩ in
 /-- Outside the control event, the candidate vanishes exactly.
 -/
 private lemma dyadicControlCandidate_eq_zero_of_not_mem21_24
@@ -3112,6 +3136,7 @@ private lemma dyadicRightTailUpcrossings_lt_top_of_memDyadicControlEvent21_24
       (fun n M ↦ by simpa using hK n M)
       (fun m _ ↦ hq m)
 
+omit mΩ in
 /-- The bounded-grid branch of the dyadic control event forces the exact
 right-dyadic tail to have finite norm `liminf` along any fixed time `t`. -/
 private lemma dyadicRightApprox_liminf_lt_top_of_memDyadicControlEvent21_24
@@ -3267,8 +3292,7 @@ private lemma dyadicRightApprox_eq_rightApprox21_24
       NNReal.dyadicRightApprox (NNReal.dyadicRightApprox t n) n = NNReal.dyadicRightApprox t n := by
     -- Proof comment: `NNReal.dyadicRightApprox t n` is itself a dyadic rational with denominator
     -- `2 ^ n`, so applying the same mesh again does not move it.
-    simpa [NNReal.dyadicRightApprox, k] using
-      dyadicRightApprox_eq_gridTime21_24 k n n le_rfl
+    simp [NNReal.dyadicRightApprox]
   exact dyadicRightApprox_eq_of_exactMesh21_24 hExact hnm
 
 /-- Every finer right approximation of the dyadic left sample
@@ -3284,6 +3308,7 @@ private lemma dyadicRightApprox_eq_leftApprox21_24
       dyadicRightApprox_eq_gridTime21_24 k n n le_rfl
   exact dyadicRightApprox_eq_of_exactMesh21_24 hExact hnm
 
+omit mΩ in
 /-- If the future right-dyadic tail of `s` is eventually constant, then
 the candidate at time `s` agrees with that exact sample value. -/
 private lemma dyadicControlCandidate_eq_exact_of_stableRightApprox21_24
@@ -4427,6 +4452,7 @@ private lemma isCadlag_rightLim_of_oneSidedLimits21_24
     -- of the original path, then reuse the transported convergence.
     simpa [hEq] using hTendsto
 
+omit mΩ in
 /-- If the raw sample path has the candidate as its actual right limit at
 every time, then the candidate path agrees pointwise with the `rightLim`
 regularization of the raw path. -/
@@ -4449,6 +4475,7 @@ private lemma dyadicControlCandidate_eq_rightLim_of_rightTendsto21_24
     (rightLim_eq_of_tendsto
       (hRight t)).symm
 
+omit mΩ in
 /-- Once the candidate path has the required one-sided limits,
 it is càdlàg on that sample point. -/
 private lemma isCadlag_dyadicControlCandidate_of_oneSidedLimits21_24
@@ -4933,8 +4960,7 @@ private lemma tendsto_candidate_of_exactRightApproxTimeMeshSqueezedSeq21_24
             exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
           have hInvLe :
               (((exactRightApproxTimeMesh21_24 m0 (N m) + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-            simpa using
-              one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+            simp
           calc
             exactRightApproxTime21_24 t m0 (N m) =
                 t + (((exactRightApproxTimeMesh21_24 m0 (N m) + 1 : ℕ) : NNReal)⁻¹) := by
@@ -4954,8 +4980,7 @@ private lemma tendsto_candidate_of_exactRightApproxTimeMeshSqueezedSeq21_24
             exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
           have hInvLe :
               (((exactRightApproxTimeMesh21_24 m0 (N (m + 1)) + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-            simpa using
-              one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+            simp
           calc
             exactRightApproxTime21_24 t m0 (N (m + 1)) =
                 t + (((exactRightApproxTimeMesh21_24 m0 (N (m + 1)) + 1 : ℕ) : NNReal)⁻¹) := by
@@ -5063,8 +5088,7 @@ private lemma tendsto_candidate_of_rightSqueezedSeq_toAnchorLimit21_24
               exact_mod_cast Nat.succ_le_succ (Nat.zero_le (N m))
             have hInvLe :
                 (((N m + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-              simpa using
-                one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+              simp
             calc
               rightApproxTime t (N m) = t + (((N m + 1 : ℕ) : NNReal)⁻¹) := by
                 simp [rightApproxTime]
@@ -5081,8 +5105,7 @@ private lemma tendsto_candidate_of_rightSqueezedSeq_toAnchorLimit21_24
               exact_mod_cast Nat.succ_le_succ (Nat.zero_le (N (m + 1)))
             have hInvLe :
                 (((N (m + 1) + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-              simpa using
-                one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+              simp
             calc
               rightApproxTime t (N (m + 1)) = t + (((N (m + 1) + 1 : ℕ) : NNReal)⁻¹) := by
                 simp [rightApproxTime]
@@ -5157,8 +5180,7 @@ private lemma exists_rightLimit_dyadicControlCandidate_of_memDyadicControlEvent2
         exact_mod_cast Nat.succ_le_succ (Nat.zero_le _)
       have hInvLe :
           (((exactRightApproxTimeMesh21_24 m0 n + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-        simpa using
-          one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+        simp
       calc
         exactRightApproxTime21_24 t m0 n =
             t + (((exactRightApproxTimeMesh21_24 m0 n + 1 : ℕ) : NNReal)⁻¹) := by
@@ -5250,7 +5272,7 @@ private lemma exists_rightLimit_dyadicControlCandidate_of_memDyadicControlEvent2
         exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
       have hInvLe :
           (((n + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-        simpa using one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
+        simp
       calc
         rightApproxTime t n = t + (((n + 1 : ℕ) : NNReal)⁻¹) := by
           simp [rightApproxTime]
@@ -5379,8 +5401,7 @@ private lemma hasCadlagPaths_rightLimDyadicControlCandidate21_24
               (𝓝 c) := by
       intro t
       refine ⟨0, ?_⟩
-      simpa [hZero] using
-        (tendsto_const_nhds : Tendsto (fun _ : NNReal ↦ (0 : ℝ)) (𝓝[>] t) (𝓝 0))
+      simp [hZero]
     have hLeft :
         ∀ t : Set.Ioi (0 : NNReal),
           ∃ c,
@@ -5396,6 +5417,7 @@ private lemma hasCadlagPaths_rightLimDyadicControlCandidate21_24
     -- regularization is also a constant càdlàg path.
     exact isCadlag_rightLim_of_oneSidedLimits21_24 _ hRight hLeft
 
+omit [IsProbabilityMeasure μ] [ℱ.UsualConditions μ] in
 /-- The dyadic control candidate is measurable in each filtration slice.
 -/
 private lemma stronglyMeasurable_dyadicControlCandidate
@@ -5476,6 +5498,7 @@ private lemma stronglyMeasurable_dyadicControlCandidate
   -- required separable range.
   exact (hSliceMeas 0).isSeparable_range
 
+omit [IsProbabilityMeasure μ] in
 /-- The `rightLim` regularization of the dyadic control candidate is
 measurable in each filtration slice. -/
 private lemma stronglyMeasurable_rightLimDyadicControlCandidate21_24
@@ -5570,9 +5593,7 @@ private lemma stronglyMeasurable_rightLimDyadicControlCandidate21_24
             Function.rightLim (fun s : NNReal ↦ dyadicControlCandidate X A s ω) t = 0 := by
           exact
             rightLim_eq_of_tendsto
-              (by simpa [hZero] using
-                (tendsto_const_nhds :
-                  Tendsto (fun _ : NNReal ↦ (0 : ℝ)) (𝓝[>] t) (𝓝 0)))
+              (by simp [hZero])
         -- Proof comment: off the control event, the candidate is the zero path, so both owners
         -- reduce to the constant-zero branch.
         simp [Set.piecewise, hω, hRightZero]
@@ -5617,10 +5638,10 @@ private lemma rightApproxTime_le_self_add_one (t : NNReal) (n : ℕ) :
     exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
   have hInvLe :
       (((n + 1 : ℕ) : NNReal)⁻¹) ≤ 1 := by
-    simpa using
-      one_div_le_one_div_of_le (show (0 : NNReal) < 1 from zero_lt_one) hOneLe
-  simpa [rightApproxTime] using add_le_add_left hInvLe t
+    simp
+  simp [rightApproxTime]
 
+omit [IsProbabilityMeasure μ] in
 /-- Right continuity of the expectation function transports directly
 along the reciprocal right-approximation sequence. -/
 private lemma tendsto_expectation_rightApproxTime21_24
@@ -5639,6 +5660,7 @@ private lemma tendsto_expectation_rightApproxTime21_24
   -- Proof comment: compose the right-continuous expectation map with the reciprocal future mesh.
   simpa [Function.comp] using! Filter.Tendsto.comp (hEX_rc t) happrox
 
+omit [ℱ.UsualConditions μ] in
 /-- The conditional expectations of the reciprocal future samples back
 to time `t` converge to `X t` in `L¹`. -/
 private lemma tendsto_eLpNorm_condExp_rightApproxTime_sub_slice21_24
@@ -5859,9 +5881,9 @@ private lemma integrable_candidate_of_rightApproxTime21_24
       have hpoint :
           (X (rightApproxTime t n) ω)⁺ ≤ |X (rightApproxTime t n) ω| := by
         by_cases hω : 0 ≤ X (rightApproxTime t n) ω
-        · simp [Real.norm_eq_abs, hω, abs_of_nonneg hω]
+        · simp [hω, abs_of_nonneg hω]
         · have hω' : X (rightApproxTime t n) ω ≤ 0 := le_of_not_ge hω
-          simp [posPart_eq_zero.2 hω', abs_of_nonpos hω', hω']
+          simp [abs_of_nonpos hω', hω']
       exact_mod_cast hpoint
     calc
       ∫⁻ ω, ENNReal.ofReal ((X (rightApproxTime t n) ω)⁺) ∂μ

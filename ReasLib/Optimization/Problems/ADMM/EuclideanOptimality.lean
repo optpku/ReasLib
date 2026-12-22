@@ -33,58 +33,30 @@ namespace ADMM
 public section
 
 section
-variable {X : Type u} {Z : Type v} {Y : Type w}
+variable {X : Type u} {Y : Type w}
 variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ X]
-variable [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
 variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
 
-/-- A point minimizes the ADMM x-subproblem exactly when the negative adjoint multiplier
+/-- A point minimizes the ADMM subproblem for one block exactly when the negative adjoint multiplier
 belongs to the Euclidean subdifferential of its objective at that point. -/
-theorem mem_x_subproblem_iff
-    (h₁ : X → EReal) (A : X →ₗ[ℝ] Y)
-    (hh₁_dom : (effective_domain h₁).Nonempty)
+theorem mem_subproblem_iff
+    (h : X → EReal) (A : X →ₗ[ℝ] Y)
+    (hh_dom : (effective_domain h).Nonempty)
     (y : Y) (x : X) :
-    x ∈ unconstrained_problem_solutions (admm_x_subproblem h₁ A y) ↔
-      -A.adjoint y ∈ euclideanSubdifferential h₁ x := by
+    x ∈ unconstrained_problem_solutions (admm_subproblem h A y) ↔
+      -A.adjoint y ∈ euclideanSubdifferential h x := by
   have hdom :
-      (effective_domain (admm_x_subproblem h₁ A y)).Nonempty := by
-    rcases hh₁_dom with ⟨x₀, hx₀⟩
+      (effective_domain (admm_subproblem h A y)).Nonempty := by
+    rcases hh_dom with ⟨x₀, hx₀⟩
     exact ⟨x₀, by
-      simpa [admm_x_subproblem] using
-        (InnerProductAffine.mem_domain_perturbation_iff h₁ (A.adjoint y) x₀).2 hx₀⟩
+      simpa [admm_subproblem] using
+        (InnerProductAffine.mem_domain_perturbation_iff h (A.adjoint y) x₀).2 hx₀⟩
   rw [mem_unconstrained_problem_solutions_iff]
   exact (isMinOn_univ_iff_zero_mem_subdifferential hdom).trans <| by
-    simpa [admm_x_subproblem] using!
+    simpa [admm_subproblem] using!
       InnerProductAffine.zero_mem_perturbation_iff
-        h₁ (A.adjoint y) x
+        h (A.adjoint y) x
 
-end
-
-section
-
-variable {Z : Type v} {Y : Type w}
-variable [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
-variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
-
-/-- A point minimizes the ADMM z-subproblem exactly when the negative adjoint multiplier
-belongs to the Euclidean subdifferential of its objective at that point. -/
-theorem mem_z_subproblem_iff
-    (h₂ : Z → EReal) (B : Z →ₗ[ℝ] Y)
-    (hh₂_dom : (effective_domain h₂).Nonempty)
-    (y : Y) (z : Z) :
-    z ∈ unconstrained_problem_solutions (admm_z_subproblem h₂ B y) ↔
-      -B.adjoint y ∈ euclideanSubdifferential h₂ z := by
-  have hdom :
-      (effective_domain (admm_z_subproblem h₂ B y)).Nonempty := by
-    rcases hh₂_dom with ⟨z₀, hz₀⟩
-    exact ⟨z₀, by
-      simpa [admm_z_subproblem] using
-        (InnerProductAffine.mem_domain_perturbation_iff h₂ (B.adjoint y) z₀).2 hz₀⟩
-  rw [mem_unconstrained_problem_solutions_iff]
-  exact (isMinOn_univ_iff_zero_mem_subdifferential hdom).trans <| by
-    simpa [admm_z_subproblem] using!
-      InnerProductAffine.zero_mem_perturbation_iff
-        h₂ (B.adjoint y) z
 
 end
 
@@ -116,10 +88,10 @@ theorem dual_optimality_iff_subgradient_update
       ⟨xNext, hxMin, zNext, hzMin, hyNext⟩
     refine ⟨xNext, ?_, zNext, ?_, hyNext⟩
     · exact
-        (mem_x_subproblem_iff
+        (mem_subproblem_iff
           h₁ A hPair.toIsProperExtendedRealFunction.effective_domain_nonempty yNext xNext).1 hxMin
     · exact
-        (mem_z_subproblem_iff
+        (mem_subproblem_iff
           h₂ B hPair.h₂_proper.effective_domain_nonempty yNext zNext).1 hzMin
   · rintro ⟨xNext, hxNext, zNext, hzNext, hyNext⟩
     refine
@@ -127,10 +99,10 @@ theorem dual_optimality_iff_subgradient_update
         ρ h₁ h₂ A B c yk yNext hPair).2 ?_
     refine ⟨xNext, ?_, zNext, ?_, hyNext⟩
     · exact
-        (mem_x_subproblem_iff
+        (mem_subproblem_iff
           h₁ A hPair.toIsProperExtendedRealFunction.effective_domain_nonempty yNext xNext).2 hxNext
     · exact
-        (mem_z_subproblem_iff
+        (mem_subproblem_iff
           h₂ B hPair.h₂_proper.effective_domain_nonempty yNext zNext).2 hzNext
 
 

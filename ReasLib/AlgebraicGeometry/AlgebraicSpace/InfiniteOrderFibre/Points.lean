@@ -34,11 +34,11 @@ namespace AlgebraicGeometry.AlgebraicSpace.InfiniteOrderFibre
 
 /-- The section of `𝔸¹_K` over `Spec(K)` with coordinate `t = n`. -/
 def integerSection (K : Type u) [Field K] [CharZero K] (n : ℤ) :
-    specK K ⟶ affineLine K :=
-  homOfVector (𝟙 (specK K)) fun _ : ULift.{u} (Fin 1) ↦ (n : Γ(specK K, ⊤))
+    (Spec (.of K)) ⟶ Scheme.affineSpaceOfRing 1 K :=
+  homOfVector (𝟙 (Spec (.of K))) fun _ : ULift.{u} (Fin 1) ↦ (n : Γ((Spec (.of K)), ⊤))
 
 /-- The closed point of `Spec(K)` viewed as a point of the affine line via `t = n`. -/
-def integerSectionPoint (K : Type u) [Field K] [CharZero K] (n : ℤ) : affineLine K :=
+def integerSectionPoint (K : Type u) [Field K] [CharZero K] (n : ℤ) : Scheme.affineSpaceOfRing 1 K :=
   integerSection K n (IsLocalRing.closedPoint K)
 
 end AlgebraicGeometry.AlgebraicSpace.InfiniteOrderFibre

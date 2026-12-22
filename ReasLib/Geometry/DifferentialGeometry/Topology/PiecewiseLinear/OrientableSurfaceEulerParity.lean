@@ -151,9 +151,7 @@ private theorem isCoboundary_of_barycentricSubdivision_union
 
 variable [FiniteDimensional ℝ E]
 
-local instance finite_faceStarComplex_faces_orientableGluing
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+attribute [local instance] finite_faceStarComplex_faces
 
 open Classical in
 private theorem isCoboundary_ofLe_orientationCocycle {n : ℕ}

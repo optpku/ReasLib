@@ -679,7 +679,7 @@ theorem chartHessFrobeniusPairOnChartAlpha_eq_hessPairingChart_of_invariance
     chartHessFrobeniusPairOnChartAlpha (I := I) (M := M) g α
         (φ : M → ℝ) v.toFun x =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
   classical
   have h_pol_left : 4 * chartHessFrobeniusPairOnChartAlpha (I := I) (M := M) g α
       (φ : M → ℝ) v.toFun x =
@@ -700,35 +700,35 @@ theorem chartHessFrobeniusPairOnChartAlpha_eq_hessPairingChart_of_invariance
           (fun y : M => (φ : M → ℝ) y - v.toFun y) x := by
     rw [h_inv_add, h_inv_sub]
   have h_v_bundle_eq : ∀ y : M,
-      (smoothScalarToContMDiffMap (I := I) (g := g) v : M → ℝ) y = v.toFun y := by
+      (SmoothScalar.toContMDiffMap (I := I) (g := g) v : M → ℝ) y = v.toFun y := by
     intro y
     rfl
   have h_pol_right : 4 * hessPairingChart (I := I) g φ
-      (smoothScalarToContMDiffMap (I := I) (g := g) v) x =
+      (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x =
       chartHessFrobeniusSq (I := I) g
           (fun y : M => (φ : M → ℝ) y + v.toFun y) x -
         chartHessFrobeniusSq (I := I) g
           (fun y : M => (φ : M → ℝ) y - v.toFun y) x := by
     rw [hessPairingChart_def]
     have h_add_eq : (fun x : M => (φ : M → ℝ) x +
-          (smoothScalarToContMDiffMap (I := I) (g := g) v : M → ℝ) x) =
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v : M → ℝ) x) =
         (fun y : M => (φ : M → ℝ) y + v.toFun y) := by
       funext y
       rw [h_v_bundle_eq y]
     have h_sub_eq : (fun x : M => (φ : M → ℝ) x -
-          (smoothScalarToContMDiffMap (I := I) (g := g) v : M → ℝ) x) =
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v : M → ℝ) x) =
         (fun y : M => (φ : M → ℝ) y - v.toFun y) := by
       funext y
       rw [h_v_bundle_eq y]
     have h_phi_eq : ∀ x : M, (φ : C^∞⟮I, M; ℝ⟯) x = (φ : M → ℝ) x := by
       intro x; rfl
     rw [show (fun x : M => (φ : C^∞⟮I, M; ℝ⟯) x +
-          (smoothScalarToContMDiffMap (I := I) (g := g) v : C^∞⟮I, M; ℝ⟯) x) =
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v : C^∞⟮I, M; ℝ⟯) x) =
         (fun y : M => (φ : M → ℝ) y + v.toFun y) from by
       funext y
       rw [h_v_bundle_eq y]]
     rw [show (fun x : M => (φ : C^∞⟮I, M; ℝ⟯) x -
-          (smoothScalarToContMDiffMap (I := I) (g := g) v : C^∞⟮I, M; ℝ⟯) x) =
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v : C^∞⟮I, M; ℝ⟯) x) =
         (fun y : M => (φ : M → ℝ) y - v.toFun y) from by
       funext y
       rw [h_v_bundle_eq y]]
@@ -736,7 +736,7 @@ theorem chartHessFrobeniusPairOnChartAlpha_eq_hessPairingChart_of_invariance
   have h_4eq : 4 * chartHessFrobeniusPairOnChartAlpha (I := I) (M := M) g α
       (φ : M → ℝ) v.toFun x =
       4 * hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
     rw [h_pol_left, h_subst, ← h_pol_right]
   have h4ne : (4 : ℝ) ≠ 0 := by norm_num
   exact mul_left_cancel₀ h4ne h_4eq
@@ -774,7 +774,7 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_of_invariance
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) :
     smoothTensorPairingChart (I := I) (M := M) g α φ v y =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
   classical
   set x_y : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_y_def
@@ -898,7 +898,7 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_of_HSBridge
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) :
     smoothTensorPairingChart (I := I) (M := M) g α φ v y =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
   classical
   have hf_add : ContMDiff I 𝓘(ℝ) ∞ (fun z : M => (φ : M → ℝ) z + v.toFun z) :=

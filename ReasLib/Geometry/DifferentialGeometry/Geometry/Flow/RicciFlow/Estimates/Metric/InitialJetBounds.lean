@@ -24,7 +24,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [I.Boundaryless] in
-private theorem zero_norm_bound (g gRef : SmoothRiemannianMetric I M) (Λ : ℝ) (hΛ : 1 ≤ Λ)
+protected theorem Internal.zero_norm_bound (g gRef : SmoothRiemannianMetric I M) (Λ : ℝ) (hΛ : 1 ≤ Λ)
     (he : MetricUniformEquivalentOn univ gRef g Λ) (x : M) :
     metricCovDerivNorm 0 g gRef x ≤ Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E) := by
   classical
@@ -83,7 +83,7 @@ theorem exists_uniform_closed_initial_metric_bounds {D : RealTimeInterval}
       by_cases hN : N = 0
       · subst N
         exact ⟨Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E), by positivity,
-          fun S hS t ht x => zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
+          fun S hS t ht x => Internal.zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
       · let Cg := fun r => if hr : r < N then (ih r hr).choose else 0
         have hCg (r : ℕ) (hr : r < N) : 0 ≤ Cg r ∧
             ∀ S : SolutionOn (I := I) (M := M) D, Good S →

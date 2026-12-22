@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarInitialShift.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarRecorder
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PeriodicLoaderGeometry
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.UnitSpatialClock
@@ -56,14 +57,12 @@ theorem point_vertical_bound (M : Alternating.Machine) (hM : M.WellFormed)
 def initialShift (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) : Fin 2 → ℚ :=
   fun j => 1 / 4 - initialPoint I hI j
 
-def shiftPoint (δ : Fin 2 → ℚ) (x : Plane) : Plane := fun j => x j + (δ j : ℝ)
-
 theorem initialShift_spec (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) :
-    shiftPoint (initialShift I hI) (point I.1 hI.1 (finiteInitializedRecorder I hI)) =
+    translatedPoint (initialShift I hI) (point I.1 hI.1 (finiteInitializedRecorder I hI)) =
       ![1 / 4, 1 / 4] := by
   rw [← initialPoint_spec I hI]
   funext j
-  fin_cases j <;> simp [shiftPoint, initialShift]
+  fin_cases j <;> simp [translatedPoint, initialShift]
 
 theorem initialShift_small (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
     (hn : recorderHalting I.1 (finiteInitializedRecorder I hI).control = false) :
@@ -105,8 +104,8 @@ theorem initialShift_small_rat (I : Alternating.MachineInput) (hI : Alternating.
 theorem shifted_nonhalting_height (M : Alternating.Machine) (hM : M.WellFormed)
     (C : Configuration (State M) (Alphabet M)) (δ : Fin 2 → ℚ)
     (hn : recorderHalting M C.control = false) (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) :
-    3 / 16 ≤ shiftPoint δ (point M hM C) 1 ∧
-      shiftPoint δ (point M hM C) 1 ≤ 7 / 8 := by
+    3 / 16 ≤ translatedPoint δ (point M hM C) 1 ∧
+      translatedPoint δ (point M hM C) 1 ≤ 7 / 8 := by
   have hy := point_vertical_bound M hM C
   rw [hn] at hy
   simp only [Bool.false_eq_true, ite_false] at hy
@@ -122,8 +121,8 @@ observer, including the rational initial normalization. -/
 theorem shifted_halting_clearance (M : Alternating.Machine) (hM : M.WellFormed)
     (C : Configuration (State M) (Alphabet M)) (δ : Fin 2 → ℚ)
     (hh : recorderHalting M C.control = true) (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) :
-    1 / 16 ≤ shiftPoint δ (point M hM C) 1 ∧
-      shiftPoint δ (point M hM C) 1 ≤ 3 / 32 := by
+    1 / 16 ≤ translatedPoint δ (point M hM C) 1 ∧
+      translatedPoint δ (point M hM C) 1 ≤ 3 / 32 := by
   have hy := point_vertical_bound M hM C
   rw [hh] at hy
   simp only [ite_true] at hy
@@ -137,7 +136,7 @@ theorem shifted_halting_clearance (M : Alternating.Machine) (hM : M.WellFormed)
 theorem shifted_point_observer_iff (M : Alternating.Machine) (hM : M.WellFormed)
     (C : Configuration (State M) (Alphabet M)) (δ : Fin 2 → ℚ)
     (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) :
-    shiftPoint δ (point M hM C) ∈ observer ↔ recorderHalting M C.control = true := by
+    translatedPoint δ (point M hM C) ∈ observer ↔ recorderHalting M C.control = true := by
   have hy := point_vertical_bound M hM C
   have hk := bandScale_le_real M
   obtain ⟨hdlo, hdhi⟩ := abs_le.mp hδ
@@ -161,7 +160,7 @@ theorem shifted_coding_rectangle_clock (M : Alternating.Machine) (hM : M.WellFor
     (hδ₁ : |(δ 1 : ℝ)| ≤ 3 / 1024) {x : Plane}
     (hx : |x 0 - 1 / 4| ≤ (compression M hM : ℝ) / 8 ∧
       (5 / 128 : ℝ) ≤ x 1 ∧ x 1 ≤ 19 / 64) :
-    shiftPoint δ x ∈ clockRectangle.carrier := by
+    translatedPoint δ x ∈ clockRectangle.carrier := by
   obtain ⟨hd₀lo, hd₀hi⟩ := abs_le.mp hδ₀
   obtain ⟨hd₁lo, hd₁hi⟩ := abs_le.mp hδ₁
   obtain ⟨hxlo, hxhi⟩ := abs_le.mp hx.1
@@ -181,7 +180,7 @@ theorem shifted_instruction_source_clock (M : Alternating.Machine) (hM : M.WellF
     (b : Branch (finiteMachine M hM)) (δ : Fin 2 → ℚ)
     (hδ₀ : |(δ 0 : ℝ)| ≤ 1 / 512) (hδ₁ : |(δ 1 : ℝ)| ≤ 3 / 1024)
     {x : Plane} (hx : x ∈ (instruction M hM b).source.carrier) :
-    unitSpatialClock (shiftPoint δ x) = 1 :=
+    unitSpatialClock (translatedPoint δ x) = 1 :=
   unitSpatialClock_one (shifted_coding_rectangle_clock M hM δ hδ₀ hδ₁
     (instruction_source_bounds M hM b hx))
 
@@ -189,25 +188,25 @@ theorem shifted_instruction_target_clock (M : Alternating.Machine) (hM : M.WellF
     (b : Branch (finiteMachine M hM)) (δ : Fin 2 → ℚ)
     (hδ₀ : |(δ 0 : ℝ)| ≤ 1 / 512) (hδ₁ : |(δ 1 : ℝ)| ≤ 3 / 1024)
     {x : Plane} (hx : x ∈ (instruction M hM b).target.carrier) :
-    unitSpatialClock (shiftPoint δ x) = 1 :=
+    unitSpatialClock (translatedPoint δ x) = 1 :=
   unitSpatialClock_one (shifted_coding_rectangle_clock M hM δ hδ₀ hδ₁
     (instruction_target_bounds M hM b hx))
 
 theorem shifted_run_observer_iff (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) (δ : Fin 2 → ℚ)
     (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) :
-    (∃ n, shiftPoint δ (point I.1 hI.1
+    (∃ n, translatedPoint δ (point I.1 hI.1
       (run (finiteMachine I.1 hI.1) (finiteInitializedRecorder I hI) n)) ∈ observer) ↔
         Alternating.Halts I := by
   have he (C : Configuration (State I.1) (Alphabet I.1)) :
-      shiftPoint δ (point I.1 hI.1 C) ∈ observer ↔ point I.1 hI.1 C ∈ observer :=
+      translatedPoint δ (point I.1 hI.1 C) ∈ observer ↔ point I.1 hI.1 C ∈ observer :=
     (shifted_point_observer_iff I.1 hI.1 C δ hδ).trans (point_observer_iff I.1 hI.1 C).symm
   simp_rw [he]
   exact run_observer_iff I hI
 
 theorem normalized_run_observer_iff (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) :
-    (∃ n, shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+    (∃ n, translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
       (point (freshMachine I.1) (freshInput_valid hI).1
         (run (finiteMachine (freshMachine I.1) (freshInput_valid hI).1)
           (finiteInitializedRecorder (freshInput I) (freshInput_valid hI)) n)) ∈ observer) ↔

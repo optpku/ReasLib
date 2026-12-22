@@ -46,7 +46,7 @@ theorem ofBound (X : SSet.{u}) (d : ℕ) [X.HasDimensionLE d] :
 instance (priority := 50) ofFinite (X : SSet.{u}) [X.Finite] :
     X.EventuallyDegenerate := by
   obtain ⟨d, hd⟩ := X.hasDimensionLT_of_finite
-  letI := hd
+  let := hd
   exact ⟨⟨d, X.hasDimensionLT_of_le d (d + 1) (Nat.le_succ d)⟩⟩
 
 /-- An existential dimension bound can be bundled as eventual degeneracy. -/
@@ -60,7 +60,7 @@ theorem ofExists {X : SSet.{u}} (h : ∃ d : ℕ, X.HasDimensionLE d) :
 theorem ofMono {X Y : SSet.{u}} (f : X ⟶ Y) [Mono f]
     [Y.EventuallyDegenerate] : X.EventuallyDegenerate := by
   obtain ⟨d, hd⟩ := EventuallyDegenerate.exists_bound (X := Y)
-  letI := hd
+  let := hd
   exact ofExists ⟨d, hasDimensionLT_of_mono f (d + 1)⟩
 
 /-- Eventual degeneracy passes to the codomain of an epimorphism. -/
@@ -68,7 +68,7 @@ theorem ofMono {X Y : SSet.{u}} (f : X ⟶ Y) [Mono f]
 theorem ofEpi {X Y : SSet.{u}} (f : X ⟶ Y) [Epi f]
     [X.EventuallyDegenerate] : Y.EventuallyDegenerate := by
   obtain ⟨d, hd⟩ := EventuallyDegenerate.exists_bound (X := X)
-  letI := hd
+  let := hd
   exact ofExists ⟨d, hasDimensionLT_of_epi f (d + 1)⟩
 
 /-- Eventual degeneracy transports across an isomorphism. -/

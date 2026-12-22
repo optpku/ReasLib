@@ -468,9 +468,9 @@ theorem exists_coordinate_bounds_of_subgradient_ray
     have hfiniteLe := hdirLePair 0
     intro htop
     have : (⊤ : EReal) ≤ (((dotProduct (qSeq 0) u : Real) : EReal)) := by
-      simpa [htop] using hfiniteLe
+      simp [htop] at hfiniteLe
     have htopCoe : (((dotProduct (qSeq 0) u : Real) : EReal)) = ⊤ := top_le_iff.mp this
-    simpa using htopCoe
+    simp at htopCoe
   lift upperDirectionalDerivativeAt f x u to Real using ⟨hdirNeTop, hdirNeBot⟩ with d hd
   have hpairLower :
       ∀ i : ℕ, d ≤ dotProduct (qSeq i) u := by

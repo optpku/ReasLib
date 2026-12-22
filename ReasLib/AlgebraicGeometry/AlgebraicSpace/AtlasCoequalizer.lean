@@ -177,8 +177,8 @@ theorem isCoequalizer {S : Scheme.{u}} {F : AlgebraicSpace S} {U : Over S}
     (h_etale : (MorphismProperty.over (@Etale)).presheaf f)
     (h_surj : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) f) :
     Nonempty (IsColimit (cofork f h_etale)) := by
-  letI := h_surj
-  haveI : IsIso (Sheaf.imageι (sheafHom f)) :=
+  let := h_surj
+  have : IsIso (Sheaf.imageι (sheafHom f)) :=
     (Sheaf.isLocallySurjective_iff_isIso (sheafHom f)).mp inferInstance
   let imageIso : Sheaf.image (sheafHom f) ≅ toSmallSheaf F :=
     asIso (Sheaf.imageι (sheafHom f))

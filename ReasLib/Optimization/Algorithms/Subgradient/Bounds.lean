@@ -77,12 +77,14 @@ theorem subgradient_weighted_lower_bound {f:E→ℝ} {x g:ℕ→E} {a:ℕ→ℝ}
 
 open scoped NNReal
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 private lemma subgradient_prefix_best_le {f : E → ℝ} (x : ℕ → E) {n i : ℕ} (hi : i<n) :
     sInf {v | ∃ j∈Finset.range n,f (x j)=v} ≤ f (x i) := by
   have hfin : {v | ∃ j∈Finset.range n,f (x j)=v}.Finite :=
     (Finset.finite_toSet (Finset.range n)).image (fun j => f (x j))
   exact csInf_le hfin.bddBelow ⟨i,Finset.mem_range.mpr hi,rfl⟩
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 private lemma subgradient_prefix_best_ge {f : E → ℝ} (x : ℕ → E) (z : E)
     {n : ℕ} (hn : 0<n) (hmin : ∀ i<n,f z≤f (x i)) :
     f z ≤ sInf {v | ∃ j∈Finset.range n,f (x j)=v} := by
@@ -97,7 +99,7 @@ private lemma subgradient_prefix_precise_bound {f : E → ℝ} {x g : ℕ → E}
     2*(∑ i∈Finset.range n,a i)*(sInf {v | ∃ i∈Finset.range n,f (x i)=v}-f z) ≤
       ‖x 0-z‖^2-‖x n-z‖^2+∑ i∈Finset.range n,(a i)^2*‖g i‖^2 :=
   subgradient_weighted_lower_bound n ha hg hupdate z _
-    (fun i hi => subgradient_prefix_best_le x hi)
+    (fun _ hi => subgradient_prefix_best_le x hi)
 
 /- A complete running-best finite-step estimate for an explicit subgradient
 orbit with bounded selected supports. The comparison point is arbitrary; no

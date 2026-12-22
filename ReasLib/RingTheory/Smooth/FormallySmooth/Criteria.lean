@@ -80,7 +80,7 @@ theorem tfae :
     simpa [and_comm] using (Algebra.formallySmooth_iff (R := R) (A := S))
   tfae_have 1 → 3 := by
     intro hS P hP
-    letI : Algebra.FormallySmooth R P.Ring := hP
+    let : Algebra.FormallySmooth R P.Ring := hP
     change ∃ g, (IsScalarTower.toAlgHom R P.Ring S).kerSquareLift.comp g = AlgHom.id R S
     exact (Algebra.FormallySmooth.iff_split_surjection
       (f := IsScalarTower.toAlgHom R P.Ring S) P.algebraMap_surjective).mp hS
@@ -93,7 +93,7 @@ theorem tfae :
     exact ⟨P, hP, h P hP⟩
   tfae_have 2 → 4 := by
     rintro ⟨P, hP, hSection⟩
-    letI : Algebra.FormallySmooth R P.Ring := hP
+    let : Algebra.FormallySmooth R P.Ring := hP
     have hS : Algebra.FormallySmooth R S :=
       (Algebra.FormallySmooth.iff_split_surjection
         (f := IsScalarTower.toAlgHom R P.Ring S) P.algebraMap_surjective).mpr hSection
@@ -101,7 +101,7 @@ theorem tfae :
       (Algebra.Extension.formallySmooth_iff_split_injection P).mp hS⟩
   tfae_have 3 → 5 := by
     intro h P hP
-    letI : Algebra.FormallySmooth R P.Ring := hP
+    let : Algebra.FormallySmooth R P.Ring := hP
     have hS : Algebra.FormallySmooth R S :=
       (Algebra.FormallySmooth.iff_split_surjection
         (f := IsScalarTower.toAlgHom R P.Ring S) P.algebraMap_surjective).mpr (h P hP)
@@ -115,7 +115,7 @@ theorem tfae :
     exact ⟨P, hP, h P hP⟩
   tfae_have 4 → 1 := by
     rintro ⟨P, hP, hRetraction⟩
-    letI : Algebra.FormallySmooth R P.Ring := hP
+    let : Algebra.FormallySmooth R P.Ring := hP
     exact (Algebra.Extension.formallySmooth_iff_split_injection P).mpr hRetraction
   tfae_finish
 

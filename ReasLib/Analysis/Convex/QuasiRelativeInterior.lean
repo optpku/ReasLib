@@ -48,6 +48,7 @@ section
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {C : Set E}
 
+omit [NormedSpace ℝ E] in
 private theorem mem_sub_singleton_iff_translate {x z : E} :
     z ∈ C - ({x} : Set E) ↔ z + x ∈ C := by
   constructor
@@ -162,6 +163,7 @@ section
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [hComplete : CompleteSpace H] {C : Set H}
 
+omit hComplete in
 private theorem normalized_tsum_smul_mem (hC : Convex ℝ C) (hclosed : IsClosed C)
     {p : H} (hp : p ∈ C) {z : ℕ → H} (hz : ∀ n, z n ∈ C) {w : ℕ → ℝ}
     (hw : ∀ n, 0 ≤ w n) (hws : Summable w) (hzs : Summable fun n ↦ w n • z n)

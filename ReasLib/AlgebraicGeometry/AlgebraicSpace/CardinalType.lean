@@ -89,14 +89,6 @@ theorem iff {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
   · rintro ⟨hfinite, hcover⟩
     exact { toLocallyOfFiniteType := hfinite, of_affineOpen := hcover }
 
-/-- Inverse images of affine opens along a countable locally finite type
-morphism have countable affine covers. -/
-theorem spec_of_affineOpen {S : Scheme.{u}} {X : AlgebraicSpace S}
-    {U : Over S} (f : X ⟶ ofOver U) [CountablyAffineLocallyOfFiniteType f]
-    {W : U.left.Opens} (hW : IsAffineOpen W) :
-    CoveredByCountablyManyAffines (inverseImageAlongOpen f W) :=
-  of_affineOpen hW
-
 end CountablyAffineLocallyOfFiniteType
 
 /-- A morphism of algebraic spaces is of `κ`-type when étale scheme squares have
@@ -142,25 +134,6 @@ theorem iff {κ : Cardinal.{u}} {S : Scheme.{u}} {X Y : AlgebraicSpace S}
     exact ⟨h.of_etale, h.of_affine⟩
   · rintro ⟨hgen, hcover⟩
     exact ⟨hgen, hcover⟩
-
-/-- The generator-bound field of a morphism of `κ`-type. -/
-theorem spec_of_etale {κ : Cardinal.{u}} {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [OfCardinalType κ f]
-    {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-    (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V)
-    (ha : (over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = yoneda.map h ≫ b) {W : V.left.Opens} (hW : IsAffineOpen W)
-    {Z : U.left.Opens} (hZ : IsAffineOpen Z) (e : Z ≤ h.left ⁻¹ᵁ W) :
-    RingHom.generatorsBounded κ (h.left.appLE W Z e).hom :=
-  of_etale a b h ha hb w hW hZ e
-
-/-- The affine-cover field of a morphism of `κ`-type. -/
-theorem spec_of_affine {κ : Cardinal.{u}} {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) [OfCardinalType κ f] {Z : Over S}
-    [AlgebraicGeometry.IsAffine Z.left] (g : ofOver Z ⟶ Y) :
-    CoveredByCardinalAffines (pullbackAlongScheme f g) κ :=
-  of_affine g
 
 end OfCardinalType
 

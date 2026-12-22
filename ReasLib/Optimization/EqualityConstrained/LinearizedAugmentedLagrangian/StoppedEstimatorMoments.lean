@@ -16,6 +16,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedEstimatorRecursion
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
+import all ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
@@ -56,17 +57,6 @@ variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : LALM.Parameters h x₀ multiplier₀}
 variable {Q B b : ℕ+} {confidence : ℝ} {K : ℕ}
 variable {X : Set (EuclideanSpace ℝ (Fin n))}
-
-/-- Averaging a positive-size batch after subtracting a fixed vector equals the
-batch average minus that vector. -/
-private theorem batchAverage_sub
-    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
-    (a : EuclideanSpace ℝ (Fin n)) :
-    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
-      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
-  have hbatch : (batch : ℝ) ≠ 0 := by positivity
-  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
 
 /-- The squared raw SPIDER error on a finite pre-batch state and a fresh sample row,
 computed against the measurable gradient extension. It is zero unless the activity flag is one. -/
@@ -154,10 +144,10 @@ theorem activeRawGradientErrorMeanSquare_le_of_statewiseBounds
       by_cases hactive : attempt.activeAt ⟨k, Nat.lt_succ_of_lt hk⟩ omega
       · have hflag : (attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega).1 = 1 := hactive
         simp only [finiteRawGradientErrorObservable, activeRawGradientErrorIntegrand,
-          dif_pos hk, if_pos hflag, if_pos hactive, StoppedAttempt.point]
+          dite_eq_left hk, ite_eq_left hflag, ite_eq_left hactive, StoppedAttempt.point]
       · have hflag : (attempt.state ⟨k, Nat.lt_succ_of_lt hk⟩ omega).1 ≠ 1 := hactive
         simp only [finiteRawGradientErrorObservable, activeRawGradientErrorIntegrand,
-          dif_pos hk, if_neg hflag, if_neg hactive]
+          dite_eq_left hk, ite_eq_right hflag, ite_eq_right hactive]
   refine ⟨hpair.1.congr hidentify, ?_⟩
   rw [activeRawGradientErrorMeanSquare, ← integral_congr_ae hidentify]
   exact hpair.2
@@ -218,15 +208,15 @@ theorem activeRawGradientError_refresh
           finiteRawGradientErrorObservable h oracle Q B b k (s, batch) =
             ‖(B : ℝ)⁻¹ • ∑ i ∈ Finset.range B,
                 (oracle.sampleGradient s.2.1 (batch i) - gradient f s.2.1)‖ ^ 2 := by
-        rw [finiteRawGradientErrorObservable, if_pos hs,
+        rw [finiteRawGradientErrorObservable, ite_eq_left hs,
           rawEstimateAt_of_refresh oracle Q B b k s.2.1 s.2.2.1 s.2.2.2.2
             batch hrefresh, h.objectiveGradientExtension_eq hx]
-        rw [← batchAverage_sub]
+        rw [← SPIDER.batchAverage_sub]
       refine (integrable_map_measure hsectionMeasurable.aestronglyMeasurable hbatch).2 ?_
       exact hfixed.1.congr (Filter.Eventually.of_forall fun omega ↦ by
         simpa only [Function.comp_apply, StoppedAttempt.batch] using
           (hobs (attempt.batch k omega)).symm)
-    · simpa only [finiteRawGradientErrorObservable, if_neg hs] using
+    · simpa only [finiteRawGradientErrorObservable, ite_eq_right hs] using
         (integrable_const (μ := P.map (attempt.batch k)) (0 : ℝ))
   have hbound : ∀ᵐ s ∂P.map (attempt.state kfin),
       (∫ batch, finiteRawGradientErrorObservable h oracle Q B b k
@@ -247,16 +237,16 @@ theorem activeRawGradientError_refresh
           finiteRawGradientErrorObservable h oracle Q B b k (s, batch) =
             ‖(B : ℝ)⁻¹ • ∑ i ∈ Finset.range B,
                 (oracle.sampleGradient s.2.1 (batch i) - gradient f s.2.1)‖ ^ 2 := by
-        rw [finiteRawGradientErrorObservable, if_pos hs,
+        rw [finiteRawGradientErrorObservable, ite_eq_left hs,
           rawEstimateAt_of_refresh oracle Q B b k s.2.1 s.2.2.1 s.2.2.2.2
             batch hrefresh, h.objectiveGradientExtension_eq hx]
-        rw [← batchAverage_sub]
+        rw [← SPIDER.batchAverage_sub]
       rw [integral_map hbatch hsectionMeasurable.aestronglyMeasurable]
       rw [integral_congr_ae (Filter.Eventually.of_forall fun omega ↦ by
         simpa only [Function.comp_apply, StoppedAttempt.batch] using
           hobs (attempt.batch k omega))]
       exact hfixed.2
-    · simp only [finiteRawGradientErrorObservable, if_neg hs, integral_zero]
+    · simp only [finiteRawGradientErrorObservable, ite_eq_right hs, integral_zero]
       positivity
   have hbridge := activeRawGradientErrorMeanSquare_le_of_statewiseBounds
     attempt k hk (fun _ ↦ (oracle.noiseLevel : ℝ) ^ 2 / (B : ℝ))
@@ -289,7 +279,7 @@ theorem finiteUpdateConditionalBound_of_active
       ‖s.2.2.2.2 - h.objectiveGradientExtension s.2.2.1‖ ^ 2 +
         (oracle.meanSquareLipschitz : ℝ) ^ 2 / (b : ℝ) *
           ‖s.2.1 - s.2.2.1‖ ^ 2 := by
-  simp only [finiteUpdateConditionalBound, if_pos hs]
+  simp only [finiteUpdateConditionalBound, ite_eq_left hs]
 
 /-- The statewise nonrefresh majorant vanishes on an
 inactive pre-batch state. -/
@@ -298,7 +288,7 @@ theorem finiteUpdateConditionalBound_of_inactive
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (b : ℕ+) (s : PreBatchState n m) (hs : s.1 ≠ 1) :
     finiteUpdateConditionalBound h oracle b s = 0 := by
-  simp only [finiteUpdateConditionalBound, if_neg hs]
+  simp only [finiteUpdateConditionalBound, ite_eq_right hs]
 
 /-- The statewise nonrefresh majorant is measurable. -/
 theorem measurable_finiteUpdateConditionalBound
@@ -369,8 +359,8 @@ theorem finiteUpdateConditionalBound_state_le
     rw [hsucc] at hstored hpreviousField
     have hflag : (attempt.state kfin omega).1 = 1 := hactive
     rw [finiteUpdateConditionalBound_of_active h oracle b _ hflag,
-      activeRawGradientErrorIntegrand, dif_pos hj, if_pos hprevNat,
-      activeDisplacementIntegrand, dif_pos hj]
+      activeRawGradientErrorIntegrand, dite_eq_left hj, ite_eq_left hprevNat,
+      activeDisplacementIntegrand, dite_eq_left hj]
     change _ ≤
       ‖rawEstimateAt oracle Q B b j.1
           (attempt.state j.castSucc omega).2.1
@@ -498,11 +488,11 @@ theorem finiteRawGradientErrorObservable_of_update
           ((oracle.sampleGradient s.2.1 (batch i) -
               oracle.sampleGradient s.2.2.1 (batch i)) -
             (gradient f s.2.1 - gradient f s.2.2.1))‖ ^ 2 := by
-  rw [finiteRawGradientErrorObservable, if_pos hs,
+  rw [finiteRawGradientErrorObservable, ite_eq_left hs,
     rawEstimateAt_of_not_refresh oracle Q B b k s.2.1 s.2.2.1 s.2.2.2.2
       batch hupdate, h.objectiveGradientExtension_eq hx]
   apply congrArg (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ 2)
-  rw [batchAverage_sub b _ (gradient f s.2.1 - gradient f s.2.2.1)]
+  rw [SPIDER.batchAverage_sub b _ (gradient f s.2.1 - gradient f s.2.2.1)]
   abel
 
 /-- At a fixed active nonrefresh state with both points in the regularity region, the
@@ -637,7 +627,7 @@ theorem activeRawGradientError_update
     by_cases hs : s.1 = 1
     · exact (finiteRawGradientErrorObservable_updateBatch_le
         attempt k hupdate hbatchIndependent s hs (hsCurrent hs) (hsPrevious hs)).1
-    · simpa only [finiteRawGradientErrorObservable, if_neg hs] using
+    · simpa only [finiteRawGradientErrorObservable, ite_eq_right hs] using
         (integrable_const (μ := P.map (attempt.batch k)) (0 : ℝ))
   have hbound : ∀ᵐ s ∂P.map (attempt.state kfin),
       (∫ batch, finiteRawGradientErrorObservable h oracle Q B b k
@@ -648,7 +638,7 @@ theorem activeRawGradientError_update
     · exact (finiteRawGradientErrorObservable_updateBatch_le
         attempt k hupdate hbatchIndependent s hs (hsCurrent hs) (hsPrevious hs)).2
     · rw [finiteUpdateConditionalBound_of_inactive h oracle b s hs]
-      simp only [finiteRawGradientErrorObservable, if_neg hs, integral_zero]
+      simp only [finiteRawGradientErrorObservable, ite_eq_right hs, integral_zero]
       exact le_rfl
   have hCcomp := integrable_finiteUpdateConditionalBound_comp
     attempt invariant k hk hkpos hprevious

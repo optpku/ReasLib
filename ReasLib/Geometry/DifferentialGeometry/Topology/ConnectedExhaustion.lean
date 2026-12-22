@@ -44,7 +44,7 @@ theorem ExhaustsByOpen.connectedComponentIn [PreconnectedSpace X] [LocallyConnec
     refine ⟨max n m, ?_⟩
     rw [← heq]
     exact mem_connectedComponentIn (hU.monotone (le_max_left n m) hn)
-  have hVuniv : V = univ := by
+  have hVuniv : V = Set.univ := by
     obtain ⟨n, hn⟩ := hcover p
     exact (show IsClopen V from ⟨hVclosed, hVopen⟩).eq_univ
       ⟨p, mem_iUnion.mpr ⟨n, mem_connectedComponentIn hn⟩⟩

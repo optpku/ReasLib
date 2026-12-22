@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Schauder.Holder.Basic
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
 
 noncomputable section
 open Set Filter
@@ -16,32 +17,6 @@ namespace DifferentialGeometry.Analysis.Elliptic
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-private theorem iteratedFDeriv_two_iteratedFDeriv_apply
-    {f : E → F} {x : E} (n : ℕ) (a b : E) (v : Fin n → E) :
-    iteratedFDeriv ℝ 2 (iteratedFDeriv ℝ n f) x ![a, b] v =
-      iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by
-  let e := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (n + 1) => E) F).symm
-  have heq : fderiv ℝ (iteratedFDeriv ℝ (n + 1) f) x =
-      e.toContinuousLinearEquiv.toContinuousLinearMap.comp
-        (fderiv ℝ (fderiv ℝ (iteratedFDeriv ℝ n f)) x) := by
-    change fderiv ℝ (e ∘ fderiv ℝ (iteratedFDeriv ℝ n f)) x = _
-    exact LinearIsometryEquiv.comp_fderiv
-      (𝕜 := ℝ) (E := E →L[ℝ] E [×n]→L[ℝ] F) (F := E [×(n + 1)]→L[ℝ] F)
-      (G := E) e (f := fderiv ℝ (iteratedFDeriv ℝ n f)) (x := x)
-  rw [iteratedFDeriv_two_apply, iteratedFDeriv_succ_apply_left, heq]
-  rfl
-
-private theorem iteratedFDeriv_two_apply_const
-    {f : E → F} {x : E} {n : ℕ} (hf : ContDiffAt ℝ (n + 2) f x)
-    (a b : E) (v : Fin n → E) :
-    iteratedFDeriv ℝ 2 (fun y => iteratedFDeriv ℝ n f y v) x ![a, b] =
-      iteratedFDeriv ℝ (n + 2) f x (Fin.cons a (Fin.cons b v)) := by
-  let L := ContinuousMultilinearMap.apply ℝ (fun _ : Fin n => E) F v
-  have hT : ContDiffAt ℝ 2 (iteratedFDeriv ℝ n f) x :=
-    hf.iteratedFDeriv_right (by norm_cast; omega)
-  have h := congrArg (fun A => A ![a, b]) (L.iteratedFDeriv_comp_left hT le_rfl)
-  exact h.trans (iteratedFDeriv_two_iteratedFDeriv_apply n a b v)
 
 private theorem laplacian_jet_recurrence
     {s : Set ℂ} (hs : IsOpen s) {f h : ℂ → F} {n : ℕ}
@@ -57,7 +32,7 @@ private theorem laplacian_jet_recurrence
     ← ((hf x hx).contDiffAt (hs.mem_nhds hx)).laplacian_iteratedFDeriv,
     InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [add_apply]
-  rw [iteratedFDeriv_two_iteratedFDeriv_apply, iteratedFDeriv_two_iteratedFDeriv_apply]
+  rw [Internal.iteratedFDeriv_two_iteratedFDeriv_apply, Internal.iteratedFDeriv_two_iteratedFDeriv_apply]
 
 private theorem exists_perm_of_bool_count_eq
     {N : ℕ} (v w : Fin N → Bool)
@@ -159,7 +134,7 @@ private theorem exists_holderOnWith_normalTuple
           ![complexDirection a, complexDirection b] =
         iteratedFDeriv ℝ (n + 2) f z
           (fun i => complexDirection ((Fin.cons a (Fin.cons b (fun _ : Fin n => false)) : Fin (n + 2) → Bool) i)) := by
-      rw [iteratedFDeriv_two_apply_const (hfa z hz)]
+      rw [Analysis.iteratedFDeriv_two_apply_const (hfa z hz)]
       congr 1
       ext i
       refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun j => ?_) i) i <;> rfl

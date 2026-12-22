@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.SubdivisionFactor
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.MeshBoundary
 
 /-! # Geometric mesh shrinking for the original affine subdivision -/
@@ -15,20 +16,6 @@ open CategoryTheory Set Module
 universe u
 
 namespace DifferentialGeometry.Topology
-
-/-- The barycentric subdivision factor in dimension n. -/
-def affineSubdivisionFactor (n : ℕ) : ℝ := (n : ℝ) / (n + 1)
-
-/-- The factor is nonnegative in every dimension. -/
-theorem affineSubdivisionFactor_nonneg (n : ℕ) : 0 ≤ affineSubdivisionFactor n := by
-  unfold affineSubdivisionFactor
-  positivity
-
-/-- In each fixed finite dimension the factor is strictly below one. -/
-theorem affineSubdivisionFactor_lt_one (n : ℕ) : affineSubdivisionFactor n < 1 := by
-  unfold affineSubdivisionFactor
-  rw [div_lt_one (by positivity)]
-  linarith
 
 /-- The face-dimensional factor is no larger than the original factor. -/
 theorem affineSubdivisionFactor_le_succ (n : ℕ) :

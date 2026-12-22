@@ -37,15 +37,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
 
-
-
-private theorem sqrt_le_of_le_mul_sqrt {a B : Real} (ha : 0 ≤ a) (hB : 0 ≤ B)
-    (h : a ≤ B * Real.sqrt a) : Real.sqrt a ≤ B := by
-  rcases (Real.sqrt_nonneg a).eq_or_lt with h0 | h0
-  · rw [← h0]
-    exact hB
-  · nlinarith [Real.mul_self_sqrt ha]
-
 private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
     (h : a ≤ Real.exp (2 * c) * b) :
     Real.sqrt a ≤ Real.exp c * Real.sqrt b := by
@@ -56,8 +47,6 @@ private theorem sqrt_le_exp_mul_sqrt {a b c : Real}
   calc Real.sqrt a ≤ Real.sqrt (Real.exp c ^ 2 * b) := Real.sqrt_le_sqrt h
     _ = Real.exp c * Real.sqrt b := by
         rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (Real.exp_nonneg c)]
-
-
 
 def ConnectionVariationKoszulOn
     {D : RealTimeInterval}
@@ -95,11 +84,6 @@ def NablaRicciNormBoundOn
   ∀ s ∈ Set.Icc (0 : Real) T, ∀ y : M,
     Real.sqrt (normSq0S (I := I) (S.base.metric s) y 3 (NR s y)) ≤
       cn * Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y)
-
-
-
-
-
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_connectionVariation
@@ -259,7 +243,7 @@ theorem initialConnectionDifferenceBound_of_connectionVariation
           rw [intervalIntegral.integral_const_mul]
           rfl
       _ = _ := by ring
-  refine sqrt_le_of_le_mul_sqrt
+  refine Geometry.Connection.Internal.sqrt_le_of_le_mul_sqrt
     (DifferentialGeometry.metric_inner_self_nonneg
       (I := I) (M := M) (S.base.metric 0) x _)
     (mul_nonneg (mul_nonneg (mul_nonneg hCc0 hThetann) (Real.sqrt_nonneg _))

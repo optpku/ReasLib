@@ -58,23 +58,6 @@ theorem exists_uniform_norm_fderiv_le_on_flow_box
   refine ⟨‖fderiv ℝ (f q₀.2) (Φ q₀)‖, norm_nonneg _, fun x hx τ hτ => ?_⟩
   exact hq₀_max (show (x, τ) ∈ B from ⟨hx, hτ⟩)
 
-theorem isVariationalFlowProjection_mono_box
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-    {hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ}
-    {T T' : ℝ} {ρ ρ' : ℝ≥0} {Y : E × ℝ → (E →L[ℝ] E)} {k : ℕ∞}
-    (hY : IsVariationalFlowProjection hΦ T ρ Y k)
-    (hT' : T' ≤ T) (hρ' : (ρ' : ℝ) ≤ (ρ : ℝ)) :
-    IsVariationalFlowProjection hΦ T' ρ' Y k := by
-  have hbox :
-      (Metric.ball x₀ (ρ' : ℝ)) ×ˢ Set.Ioo (t₀ - T') (t₀ + T') ⊆
-        (Metric.ball x₀ (ρ : ℝ)) ×ˢ Set.Ioo (t₀ - T) (t₀ + T) :=
-    Set.prod_mono (Metric.ball_subset_ball hρ')
-      (Set.Ioo_subset_Ioo (by linarith) (by linarith))
-  exact
-    { contDiffOn := hY.contDiffOn.mono hbox
-      fderiv_eq := fun q hq => hY.fderiv_eq q (hbox hq) }
-
 theorem exists_isLocalFlow_contDiffOn_Ck
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
       [FiniteDimensional ℝ E]
@@ -106,7 +89,7 @@ theorem exists_isLocalFlow_contDiffOn_Ck
     have hrN_pos : (0 : ℝ) < (rN : ℝ) := hrN
     have ht₀_Ioo : t₀ ∈ Set.Ioo (t₀ - εN) (t₀ + εN) := ⟨by linarith, by linarith⟩
     obtain ⟨T_Y, ρ_Y, hT_Y, hρ_Y, Y, hY_raw⟩ :=
-      exists_isVariationalFlowProjection_of_C hΦ ht₀_Ioo hrN_pos m hf_C
+      hΦ.exists_variationalProjection ht₀_Ioo hrN_pos m hf_C
     obtain ⟨Mglob, hMglob_nn, hMglob_bound⟩ :=
       exists_uniform_norm_fderiv_le_on_flow_box hΦ hf_C1
     set Tcap : ℝ := min εN (min (1 / (2 * (Mglob + 1))) (2 * T_Y)) with hTcap_def

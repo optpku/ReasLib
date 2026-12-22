@@ -30,7 +30,7 @@ namespace PresheafOfModules.TensorAlgebra
 
 variable {C : Type u} [Category.{v} C]
 variable (R : Cᵒᵖ ⥤ CommRingCat.{w})
-variable (F : PresheafOfModules.{w} (RingPresheaf R))
+variable (F : PresheafOfModules.{w} (ringPresheaf R))
 
 /-- The tensor algebra of a module of sections, retaining its ring structure. -/
 abbrev ringObj (U : Cᵒᵖ) : RingCat.{w} :=
@@ -43,7 +43,7 @@ noncomputable abbrev ringMap {U V : Cᵒᵖ} (i : U ⟶ V) :
 
 /-- The objectwise structural ring map into the sectionwise tensor algebra. -/
 noncomputable abbrev ringUnitApp (U : Cᵒᵖ) :
-    (RingPresheaf R).obj U ⟶ ringObj R F U :=
+    (ringPresheaf R).obj U ⟶ ringObj R F U :=
   RingCat.ofHom
     (algebraMap (R.obj U) (TensorAlgebra (R.obj U) (sectionObj R F U)))
 

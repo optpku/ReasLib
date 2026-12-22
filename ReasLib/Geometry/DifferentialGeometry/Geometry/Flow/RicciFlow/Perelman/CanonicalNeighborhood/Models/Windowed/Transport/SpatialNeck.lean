@@ -39,7 +39,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
         ∀ nk : SpatialNeck (W.model.S.base.metric 0) (neckModelTolerance alpha) y,
           (∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
             nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-              W.model.basepoint (modelRadius delta)) →
+              W.model.basepoint (Real.invSqrt delta)) →
           ∃ nk' : SpatialNeck (S.base.metric t) (2 * alpha) (W.embedding y),
             nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
   let n := ⌈(2 * alpha)⁻¹⌉₊
@@ -64,10 +64,10 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
   have hdrest'' := hdrest'.trans (min_le_right _ _)
   have hdF : delta ≤ F⁻¹ := hdrest''.trans (min_le_left _ _)
   have hdB : delta ≤ neckSourceTolerance alpha / B := hdrest''.trans (min_le_right _ _)
-  have hbuffer : 2 * C1 ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdR
-    have heq : modelRadius ((2 * C1 + 1)⁻¹ ^ 2) = 2 * C1 + 1 := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv]
+  have hbuffer : 2 * C1 ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdR
+    have heq : Real.invSqrt ((2 * C1 + 1)⁻¹ ^ 2) = 2 * C1 + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv]
     rw [heq] at hh
     linarith
   have hord : n ≤ modelOrder delta := by
@@ -85,7 +85,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold {alpha C1 C2 : ℝ}
   exact nk.exists_transport_of_local_comparisons hQ W.embedding C ha hsmall
     (mul_nonneg hB.le W.eps_pos.le) hbudget le_rfl rfl houter
     ((riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
-      (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans W.buffered_ball)
+      (by linarith : Real.invSqrt delta ≤ Real.invSqrt delta + 1)).trans W.buffered_ball)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -152,16 +152,16 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
   have hrest'' := hrest'.trans (min_le_right _ _)
   have hdA : delta ≤ A⁻¹ := hrest''.trans (min_le_left _ _)
   have hdB : delta ≤ neckSourceTolerance alpha / B := hrest''.trans (min_le_right _ _)
-  have hLbuffer : L ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdL
-    have heq : modelRadius (L⁻¹ ^ 2) = L := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hL.le), inv_inv]
+  have hLbuffer : L ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdL
+    have heq : Real.invSqrt (L⁻¹ ^ 2) = L := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hL.le), inv_inv]
     rwa [heq] at hh
-  have houterbuffer : rho + R * Real.sqrt K ≤ modelRadius delta :=
+  have houterbuffer : rho + R * Real.sqrt K ≤ Real.invSqrt delta :=
     (le_trans (le_max_left _ _) (by dsimp [L]; linarith)).trans hLbuffer
-  have hdistbuffer : 8 * rho ≤ modelRadius delta :=
+  have hdistbuffer : 8 * rho ≤ Real.invSqrt delta :=
     (le_trans (le_max_right _ _) (by dsimp [L]; linarith)).trans hLbuffer
-  have hyrad : rho ≤ modelRadius delta := by nlinarith [houterbuffer, mul_nonneg hR.le (Real.sqrt_nonneg K)]
+  have hyrad : rho ≤ Real.invSqrt delta := by nlinarith [houterbuffer, mul_nonneg hR.le (Real.sqrt_nonneg K)]
   have hynorm := riemannianClosedBallOf_mono _ _ hyrad hy
   have hn : n ≤ modelOrder delta :=
     (Nat.ceil_le_ceil (inv_anti₀ W.eps_pos hdalpha)).trans (Nat.le_add_right _ 1)
@@ -181,7 +181,7 @@ theorem exists_windowed_spatial_neck_center_transfer_threshold
       mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hqinv) hR.le
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
       nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta) := by
+        W.model.basepoint (Real.invSqrt delta) := by
     intro z hz
     have hscale := riemannianClosedBallOf_scaleMetric (W.model.S.scalar 0 y) nk.Q_pos
       (W.model.S.base.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))

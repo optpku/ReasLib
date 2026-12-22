@@ -51,7 +51,7 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] [SigmaCompactSpace M] in
-private lemma chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase
+protected lemma Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase
     {n : WithTop ℕ∞} (hn : n ≠ 0)
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t))
     (t : ℝ) (β : M)
@@ -467,7 +467,7 @@ theorem commute_ds_dt_curvature_innerS
             (covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityS s v) t) := by
     intro s hs
     rw [hY_chartRepAtBase_u s]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    exact (Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun w : ℝ => f s w) (fun w : ℝ => velocityS s w) t β (hslice_u s) hs
       (hinnerL_diff s)).symm
   have hinnerR_diff : ∀ v : ℝ, DifferentiableAt ℝ
@@ -479,7 +479,7 @@ theorem commute_ds_dt_curvature_innerS
             (covDerivAlong (I := I) g (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0) := by
     intro v hv
     rw [hY_chartRepAtBase_v v]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    exact (Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun w : ℝ => f w v) (fun w : ℝ => velocityS w v) 0 β (hslice_v v) hv (hinnerR_diff v)).symm
   set innerL : ∀ s : ℝ, TangentSpace I ((fun s : ℝ => f s t) s) :=
     fun s => covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityS s v) t with
@@ -509,7 +509,7 @@ theorem commute_ds_dt_curvature_innerS
         = chartCovDerivAlong (I := I) g β (fun s : ℝ => f s t)
             (fun s : ℝ => chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v)
               (fun v : ℝ => Y s v) t) 0 := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    rw [Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun s : ℝ => f s t) innerL 0 β htransverse (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterL]
     rw [show chartRepAtBase (I := I) β (fun s : ℝ => f s t) innerL
         = chartRepAt (I := I) (fun s : ℝ => f s t) innerL 0 from
@@ -521,7 +521,7 @@ theorem commute_ds_dt_curvature_innerS
         = chartCovDerivAlong (I := I) g β (fun v : ℝ => f 0 v)
             (fun v : ℝ => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v)
               (fun u : ℝ => Y u v) 0) t := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    rw [Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun v : ℝ => f 0 v) innerR t β hcentral (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterR]
     rw [show chartRepAtBase (I := I) β (fun v : ℝ => f 0 v) innerR
         = chartRepAt (I := I) (fun v : ℝ => f 0 v) innerR t from
@@ -667,7 +667,7 @@ theorem commute_ds_dt_curvature
             (covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityT s v) t) := by
     intro s hs
     rw [hY_chartRepAtBase_u s]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    exact (Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun w : ℝ => f s w) (fun w : ℝ => velocityT s w) t β (hslice_u s) hs
       (slice_velocityField_chartRep_differentiableAt (I := I) f hf s t)).symm
   have hinnerR_diff : ∀ v : ℝ, DifferentiableAt ℝ
@@ -679,7 +679,7 @@ theorem commute_ds_dt_curvature
             (covDerivAlong (I := I) g (fun u : ℝ => f u v) (fun u : ℝ => velocityT u v) 0) := by
     intro v hv
     rw [hY_chartRepAtBase_v v]
-    exact (chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    exact (Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun w : ℝ => f w v) (fun w : ℝ => velocityT w v) 0 β (hslice_v v) hv (hinnerR_diff v)).symm
   set innerL : ∀ s : ℝ, TangentSpace I ((fun s : ℝ => f s t) s) :=
     fun s => covDerivAlong (I := I) g (fun v : ℝ => f s v) (fun v : ℝ => velocityT s v) t with
@@ -709,7 +709,7 @@ theorem commute_ds_dt_curvature
         = chartCovDerivAlong (I := I) g β (fun s : ℝ => f s t)
             (fun s : ℝ => chartCovDerivAlong (I := I) g β (fun v : ℝ => f s v)
               (fun v : ℝ => Y s v) t) 0 := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    rw [Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun s : ℝ => f s t) innerL 0 β htransverse (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterL]
     rw [show chartRepAtBase (I := I) β (fun s : ℝ => f s t) innerL
         = chartRepAt (I := I) (fun s : ℝ => f s t) innerL 0 from
@@ -721,7 +721,7 @@ theorem commute_ds_dt_curvature
         = chartCovDerivAlong (I := I) g β (fun v : ℝ => f 0 v)
             (fun v : ℝ => chartCovDerivAlong (I := I) g β (fun u : ℝ => f u v)
               (fun u : ℝ => Y u v) 0) t := by
-    rw [chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
+    rw [Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (by norm_num) g
       (fun v : ℝ => f 0 v) innerR t β hcentral (by rw [hβ] at hsrcβ ⊢; exact hsrcβ) houterR]
     rw [show chartRepAtBase (I := I) β (fun v : ℝ => f 0 v) innerR
         = chartRepAt (I := I) (fun v : ℝ => f 0 v) innerR t from
@@ -997,7 +997,7 @@ lemma slice_secondCovDeriv_central_chartRep_differentiableAt
     change (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ (f 0 v)
         (covDerivAlong (I := I) g (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0)
       = Z v
-    have hfwd := chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I)
+    have hfwd := Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I)
       (by norm_num) g
       (fun u : ℝ => f u v) (fun u : ℝ => velocityS u v) 0 β (hslice_v v) hv (hinnerR_diff v)
     rw [hfwd]

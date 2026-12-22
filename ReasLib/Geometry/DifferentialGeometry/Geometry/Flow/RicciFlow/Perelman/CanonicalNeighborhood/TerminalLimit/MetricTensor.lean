@@ -120,13 +120,6 @@ private theorem slabComparison_quadraticField_uniform
   apply abs_lt.mpr
   constructor <;> nlinarith
 
-private theorem slabMetricTensor_polarization
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (v w : V) :
-    B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
-  simp only [map_add, add_apply, hB w v]
-  ring
-
 theorem slabComparison_metricPair_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
@@ -156,7 +149,7 @@ theorem slabComparison_metricPair_continuousOn
       hcont.frequently
   have hsum := hquad (fun x => V x + W x) (hV.add_section hW).continuousOn
   exact ((hsum.sub (hquad V hV.continuousOn)).sub (hquad W hW.continuousOn)).div_const 2 |>.congr
-    (fun p _ => slabMetricTensor_polarization ((g p.1).inner p.2) ((g p.1).symm p.2)
+    (fun p _ => Internal.symmetricBilin_polarization ((g p.1).inner p.2) ((g p.1).symm p.2)
       (V p.2) (W p.2))
 
 theorem slabComparison_metricTensor_cont

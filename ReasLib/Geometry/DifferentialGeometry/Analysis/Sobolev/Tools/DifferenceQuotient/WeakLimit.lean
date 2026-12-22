@@ -11,7 +11,6 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.MeasureTheory.Function.L2Space
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -254,9 +253,8 @@ omit [NeZero d] in
     smoothTestFunctional (d := d) hw_l2 k φ =
       -∫ x, w x * (fderiv ℝ φ.1 x) (EuclideanSpace.single k 1) := rfl
 
-
 omit [NeZero d] in
-private lemma diffQuot_eq_zero_of_notMem_cthickening
+protected lemma Internal.diffQuot_eq_zero_of_notMem_cthickening
     {φ : E → ℝ} (_hφ_support : HasCompactSupport φ)
     (k : Fin d) {h₀ : ℝ} (_hh₀ : 0 ≤ h₀) {h : ℝ} (hh_bd : |h| ≤ h₀) :
     ∀ x : E, x ∉ Metric.cthickening h₀ (tsupport φ) →
@@ -288,40 +286,6 @@ private lemma diffQuot_eq_zero_of_notMem_cthickening
     simp
 
 omit [NeZero d] in
-private lemma abs_diffQuot_le_lipschitz_bound
-    {φ : E → ℝ} (hφ_C1 : ContDiff ℝ 1 φ) (hφ_support : HasCompactSupport φ)
-    (k : Fin d) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ h : ℝ, ∀ x : E, |diffQuot k h φ x| ≤ L := by
-  obtain ⟨L, hL_nn, hLip⟩ :=
-    lipschitz_of_contDiff_compactSupport (d := d) hφ_C1 hφ_support
-  refine ⟨L, hL_nn, fun h x => ?_⟩
-  by_cases hh : h = 0
-  · rw [hh, diffQuot_zero_h]; simpa using hL_nn
-  · rw [diffQuot_apply_of_ne (d := d) k hh φ x]
-    have hLip_apply :
-        ‖φ (x + h • EuclideanSpace.single k 1) - φ x‖ ≤
-          L * ‖x + h • EuclideanSpace.single k 1 - x‖ := hLip _ _
-    have hsimp : x + h • EuclideanSpace.single k 1 - x =
-        h • EuclideanSpace.single k 1 := by
-      rw [add_sub_cancel_left]
-    rw [hsimp] at hLip_apply
-    have hsing_norm :
-        ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 := by simp
-    have hnorm_smul :
-        ‖h • EuclideanSpace.single k (1 : ℝ)‖ = |h| := by
-      rw [norm_smul, hsing_norm, mul_one, Real.norm_eq_abs]
-    rw [hnorm_smul] at hLip_apply
-    rw [abs_div]
-    have habs_h : 0 < |h| := abs_pos.mpr hh
-    rw [div_le_iff₀ habs_h]
-    have h_lhs_norm :
-        |φ (x + h • EuclideanSpace.single k 1) - φ x| =
-          ‖φ (x + h • EuclideanSpace.single k 1) - φ x‖ :=
-      (Real.norm_eq_abs _).symm
-    rw [h_lhs_norm]
-    exact hLip_apply
-
-omit [NeZero d] in
 private lemma abs_partialDeriv_le_lipschitz_bound
     {φ : E → ℝ} (hφ_C1 : ContDiff ℝ 1 φ) (hφ_support : HasCompactSupport φ)
     (k : Fin d) :
@@ -344,7 +308,7 @@ private lemma abs_partialDeriv_le_lipschitz_bound
   rwa [Real.norm_eq_abs] at h_app_le
 
 omit [NeZero d] in
-private lemma abs_integral_mul_le_eLpNorm_two
+protected lemma Internal.abs_integral_mul_le_eLpNorm_two
     {μ : Measure E} {f g : E → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ eLpNorm f 2 μ * eLpNorm g 2 μ := by
   have h_abs_le_lintegral :
@@ -388,7 +352,7 @@ private lemma abs_integral_mul_le_norm_lp_mul_norm_lp
     |∫ x, f x * g x ∂(volume : Measure E)| ≤
       (eLpNorm f 2 (volume : Measure E)).toReal *
         (eLpNorm g 2 (volume : Measure E)).toReal := by
-  have h_ennreal := abs_integral_mul_le_eLpNorm_two
+  have h_ennreal := Internal.abs_integral_mul_le_eLpNorm_two
     (μ := (volume : Measure E)) hf hg
   have h_finite_f : eLpNorm f 2 (volume : Measure E) ≠ ∞ := hf.eLpNorm_lt_top.ne
   have h_finite_g : eLpNorm g 2 (volume : Measure E) ≠ ∞ := hg.eLpNorm_lt_top.ne
@@ -408,7 +372,6 @@ private lemma volume_cthickening_lt_top
   have hK_thick : IsCompact (Metric.cthickening r K) := hK.cthickening
   exact hK_thick.measure_lt_top
 
-
 omit [NeZero d] in
 private lemma tendsto_integral_w_diffQuot_phi
     {w : E → ℝ} (hw_l2 : MemLp w 2 (volume : Measure E))
@@ -423,7 +386,7 @@ private lemma tendsto_integral_w_diffQuot_phi
         ∂(volume : Measure E))) := by
   have hφ_C1 : ContDiff ℝ 1 φ := hφ_smooth.of_le (by norm_cast)
   obtain ⟨L, _hL_nn, hLip⟩ :=
-    abs_diffQuot_le_lipschitz_bound (d := d) hφ_C1 hφ_support k
+    NirenbergEuclidean.diffQuot_bound_of_smooth_compactSupport (d := d) hφ_C1 hφ_support k
   set h₀ : ℝ := 1 with h₀_def
   have hh₀_nn : (0 : ℝ) ≤ h₀ := by simp [h₀_def]
   have hN : ∀ᶠ n in atTop, |hₙ n| ≤ h₀ := by
@@ -485,7 +448,7 @@ private lemma tendsto_integral_w_diffQuot_phi
       linarith
     · have h_neg_h_bd : |-(hₙ n)| ≤ h₀ := by rw [abs_neg]; exact hn
       have hdq_zero : diffQuot k (-(hₙ n)) φ x = 0 :=
-        diffQuot_eq_zero_of_notMem_cthickening (d := d) hφ_support k hh₀_nn
+        Internal.diffQuot_eq_zero_of_notMem_cthickening (d := d) hφ_support k hh₀_nn
           h_neg_h_bd x hx
       rw [hdq_zero, mul_zero, norm_zero]
       simp [bound, Set.indicator_of_notMem hx]
@@ -521,7 +484,6 @@ private lemma tendsto_integral_w_diffQuot_phi
   exact tendsto_integral_filter_of_dominated_convergence
     bound (Filter.Eventually.of_forall h_aesm_seq)
     h_pointwise_bound h_bound_int h_pointwise_convergence
-
 
 omit [NeZero d] in
 private lemma abs_smoothTestFunctional_le
@@ -623,7 +585,6 @@ private lemma abs_smoothTestFunctional_le
   have h_lim_le := le_of_tendsto_of_tendsto'
     h_abs_convergence tendsto_const_nhds (fun n => h_dual_bound n)
   exact h_lim_le
-
 
 omit [NeZero d] in
 private lemma abs_smoothTestFunctional_le_lpNorm

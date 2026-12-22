@@ -14,7 +14,6 @@ import Mathlib.Topology.UnitInterval
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 open Set Bundle Manifold
 open scoped Topology Manifold ContDiff ENNReal
 
@@ -224,54 +223,6 @@ theorem minJoin_pathLen
 
 omit [T2Space (TangentBundle I M)] in
 omit [ConnectedSpace M] in
-private lemma intrinsicGeodesic_speedSq_const
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p) (t : ℝ) :
-    g.inner (intrinsicGeodesic (I := I) g hEnorm p v t)
-        (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t 1)
-        (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t 1)
-      = g.inner p v v := by
-  set γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p v with hγ_def
-  have hgeo : IsGeodesic (I := I) g γ :=
-    intrinsicGeodesic_isGeodesic (I := I) g hEnorm p v
-  have hC1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ Set.univ :=
-    intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p v
-  have hconst := HopfRinow.isGeodesicOn_speedSq_const (I := I) g (t₀ := t) (t₁ := 0)
-    isOpen_univ (hgeo.isGeodesicOn Set.univ) hC1 (Set.subset_univ _)
-  rw [hconst]
-  have h0 : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p v
-  have hvelE : (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = (v : E) :=
-    intrinsicGeodesic_mfderiv_zero (I := I) g hEnorm p v
-  exact congrArg₂ (fun (x : M) (w : E) => g.inner x w w) h0 hvelE
-
-omit [T2Space (TangentBundle I M)] in
-omit [ConnectedSpace M] in
-private lemma intrinsicGeodesic_velocity_enorm_le'
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (v : TangentSpace I p) (t : ℝ) :
-    ‖mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm p v) t (1 : ℝ)‖ₑ
-      ≤ ENNReal.ofReal (Real.sqrt (g.inner p v v)) := by
-  set γ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p v with hγ_def
-  have hnn : (0 : ℝ) ≤ g.inner p v v := by
-    rcases eq_or_ne v 0 with h | h
-    · subst h; simp
-    · exact (g.pos p v h).le
-  set c : ℝ := Real.sqrt (g.inner p v v) with hc_def
-  have hc_nn : (0 : ℝ) ≤ c := Real.sqrt_nonneg _
-  have hspeedSq : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
-      (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = c ^ 2 := by
-    rw [intrinsicGeodesic_speedSq_const (I := I) g hEnorm p v t, hc_def,
-      Real.sq_sqrt hnn]
-  rw [hEnorm]
-  refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
-  calc Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1))
-      = Real.sqrt (c ^ 2) := by rw [hspeedSq]
-    _ = c := Real.sqrt_sq hc_nn
-
-omit [T2Space (TangentBundle I M)] in
-omit [ConnectedSpace M] in
 theorem intrinsicGeodesic_riemannianEDist_le_radius
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -293,7 +244,7 @@ theorem intrinsicGeodesic_riemannianEDist_le_radius
           ≤ ∫⁻ _ in Set.Icc 0 t, ENNReal.ofReal c := by
       refine MeasureTheory.setLIntegral_mono' measurableSet_Icc (fun τ _ => ?_)
       simpa [hγ_def, hc_def] using
-        intrinsicGeodesic_velocity_enorm_le' (I := I) g hEnorm p v τ
+        Exponential.intrinsicGeodesic_velocity_enorm_le (I := I) g hEnorm p v τ
     have h_const :
         (∫⁻ _ in Set.Icc 0 t, ENNReal.ofReal c)
           = ENNReal.ofReal c * MeasureTheory.volume (Set.Icc 0 t) :=

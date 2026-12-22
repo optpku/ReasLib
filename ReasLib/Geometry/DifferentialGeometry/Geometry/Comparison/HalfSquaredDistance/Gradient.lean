@@ -7,14 +7,13 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Set Function Filter Manifold Bundle
 open scoped Manifold Topology ContDiff ENNReal
@@ -26,7 +25,6 @@ namespace Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
@@ -113,17 +111,6 @@ theorem halfSqDist_curve_hasDerivAt
   rw [hβ0] at hcurve
   convert hcurve using 1
   all_goals rfl
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] in
-theorem arcLength_nonneg
-    (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a b : ℝ} (hab : a ≤ b) :
-    0 ≤ arcLength (I := I) g γ a b := by
-  unfold DifferentialGeometry.Geometry.Riemannian.Variation.arcLength
-  exact intervalIntegral.integral_nonneg hab (fun t _ => Real.sqrt_nonneg _)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -231,7 +218,7 @@ theorem grad_halfSqDist_min
       rw [riemannianEDist_self, ENNReal.toReal_zero] at hlen
       exact hlen
     have hinner0 : g.inner q v v = 0 := by
-      nlinarith [Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+      nlinarith [Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v)]
     have hv0 : v = 0 := by
       by_contra hv
       exact absurd hinner0 (ne_of_gt (g.pos q v hv))
@@ -260,7 +247,7 @@ theorem grad_halfSqDist_min
     have hLne : L ≠ 0 := ne_of_gt hLpos
     set u : TangentSpace I q := L⁻¹ • v with hu
     have hu_unit : g.inner q u u = 1 := by
-      rw [hu, gInner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
+      rw [hu, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v, ← hLsq, inv_pow]
       exact inv_mul_cancel₀ (pow_ne_zero 2 hLne)
     have hLu : (L • u : TangentSpace I q) = v := by
       rw [hu, smul_smul, mul_inv_cancel₀ hLne, one_smul]

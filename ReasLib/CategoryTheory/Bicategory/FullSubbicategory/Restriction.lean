@@ -32,9 +32,6 @@ open scoped Bicategory
 
 namespace ObjectProperty.FullSubbicategory
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 variable {D : Type u} [Bicategory.{w, v} D] [Bicategory.Strict D]
 variable {P : ObjectProperty D} {X Y Z : P.FullSubbicategory}
 

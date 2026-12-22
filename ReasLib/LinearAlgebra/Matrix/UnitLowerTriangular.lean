@@ -116,7 +116,7 @@ theorem IsUnitLowerTriangular.fromBlocks_sumLex {α β : Type*} [LT α] [LT β]
 /-- A unit lower triangular matrix over a commutative ring has determinant `1`. -/
 theorem IsUnitLowerTriangular.det_eq_one {ι S : Type*} [Fintype ι] [LinearOrder ι]
     [CommRing S] {M : Matrix ι ι S} (hM : M.IsUnitLowerTriangular) : M.det = 1 := by
-  rw [Matrix.det_of_lowerTriangular M hM.blockTriangular_toDual]
+  rw [Matrix.det_of_isLowerTriangular M hM.blockTriangular_toDual]
   simp [hM.apply_diag]
 
 end Matrix

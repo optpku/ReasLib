@@ -654,7 +654,7 @@ private theorem cross_entropy_remainder_eq_zero_iff (b : LogBase) (hb : 1 < (b :
     entropyInBase b p = crossEntropyInBase b p q ↔ q = (p : E → ENNReal) := by
   let ν : Measure E := Measure.count.withDensity q
   -- Local instance justification (proof-local temporary data): the KL lemmas require finiteness of this particular weighted counting measure, supplied by the subprobability mass bound.
-  letI : IsFiniteMeasure ν := by
+  let : IsFiniteMeasure ν := by
     refine ⟨?_⟩
     change (Measure.count.withDensity q) Set.univ < (⊤ : ENNReal)
     rw [withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ, lintegral_count]
@@ -759,7 +759,7 @@ theorem entropyInBase_le_crossEntropyInBase (b : LogBase) (hb : 1 < (b : ℝ)) (
       intro e he hqe
       exact hzero ⟨e, he, hqe⟩
     -- Local instance justification (noncanonical choice): the bare alphabet needs the discrete measurable space for the counting-measure decomposition, where every mass is measurable.
-    letI : MeasurableSpace E := ⊤
+    let : MeasurableSpace E := ⊤
     rw [cross_entropy_gap_full_decomposition b hb p q hq hnozero]
     have hcoeff_nonneg : (0 : EReal) ≤ ((Real.log (b : ℝ) : EReal)⁻¹) := by
       rw [← EReal.coe_inv]
@@ -801,7 +801,7 @@ theorem entropyInBase_eq_crossEntropyInBase_iff (b : LogBase) (hb : 1 < (b : ℝ
         exact hcross_ne_top (crossEntropyInBase_eq_top_of_exists_zero_on_support b hb p q
           ⟨e, he, hqe⟩)
       -- Local instance justification (noncanonical choice): on the bare alphabet use the discrete measurable space to recover the masses from equality on singletons.
-      letI : MeasurableSpace E := ⊤
+      let : MeasurableSpace E := ⊤
       exact Or.inr ((cross_entropy_remainder_eq_zero_iff b hb p q hq hnozero htop).1 hEq)
   · intro h
     rcases h with htop | hpq

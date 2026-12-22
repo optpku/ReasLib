@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Algebra.Product
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.TensorProduct
@@ -22,28 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_mul_real
-    {f h : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) (fun y : M => f y * h y) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x := by
-  change mvfderiv (I := I) (f • h) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x
-  have hprod := congrArg (fun L : TangentSpace I x →L[ℝ] ℝ => L v)
-    (mvfderiv_mul hf hh)
-  simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hprod
-
-private theorem castAdd_natAdd_ne {s q : ℕ} (a : Fin s) (b : Fin q) :
-    Fin.castAdd q a ≠ Fin.natAdd s b := by
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at hcoe
-  omega
 
 theorem tensor0SField_product_apply {s q : ℕ}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -136,7 +115,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
           mvfderiv (I := I) af x (X x) * bf x := by
     rw [show (fun y : M => P y (fun a : Fin (s + q) => V a y)) =
         fun y : M => af y * bf y from funext hPeval]
-    exact mvfderiv_mul_real (I := I) (f := af) (h := bf) (X x) haf hbf
+    exact Geometry.Operator.mvfderiv_mul (I := I) (f := af) (h := bf) (X x) haf hbf
   have hAeval := TotalNabla0SRealizes.eval_smooth_slots (I := I) hA X Vfirst x
   have hBeval := TotalNabla0SRealizes.eval_smooth_slots (I := I) hB X Vlast x
   rw [heval]
@@ -175,7 +154,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
         funext b
         simp only [Function.comp_apply, Vlast]
         rw [Function.update_of_ne (fun h => by
-          exact absurd h.symm (castAdd_natAdd_ne a b))]
+          exact absurd h.symm (Fin.Internal.castAdd_ne_natAdd a b))]
     · rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun a _ => ?_
       dsimp only [P]
@@ -190,7 +169,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
         funext b
         simp only [Function.comp_apply, Vfirst]
         rw [Function.update_of_ne (fun h => by
-          exact absurd h (castAdd_natAdd_ne b a))]
+          exact absurd h (Fin.Internal.castAdd_ne_natAdd b a))]
       · congr 1
         funext b
         simp only [Function.comp_apply]

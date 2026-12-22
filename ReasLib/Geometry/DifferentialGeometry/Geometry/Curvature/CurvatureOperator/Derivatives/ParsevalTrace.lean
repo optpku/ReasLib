@@ -10,9 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -294,29 +292,6 @@ private lemma nablaCurvSec_add_right
   rw [h1, h2, h3, h4]
   abel
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma mvfderiv_apply_smooth
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {X : Π b : M, TangentSpace I b} (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X)) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (X b)) := by
-  classical
-  have htan : ContMDiff I.tangent (𝓘(ℝ, ℝ).tangent) ∞ (tangentMap I 𝓘(ℝ, ℝ) f) := by
-    have h₁ : ContMDiff I 𝓘(ℝ, ℝ) ((∞ : WithTop ℕ∞) + 1) f := by simpa using hf
-    exact h₁.contMDiff_tangentMap (le_refl _)
-  have hXsec : ContMDiff I I.tangent ∞
-      (fun b => (TotalSpace.mk' E b (X b) : TangentBundle I M)) := hX
-  have hcomp : ContMDiff I (𝓘(ℝ, ℝ).tangent) ∞
-      (fun b => tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))) :=
-    htan.comp hXsec
-  have hsnd : ContMDiff (𝓘(ℝ, ℝ).tangent) 𝓘(ℝ, ℝ) ∞
-      (fun p : TangentBundle 𝓘(ℝ, ℝ) ℝ => p.2) := contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)
-  have hresult : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))).2) :=
-    hsnd.comp hcomp
-  refine hresult.congr fun b => ?_
-  exact mvfderiv_real_eq_mfderiv I f b (X b)
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -361,7 +336,7 @@ private lemma nablaCurvSec_smul_right
       ((hf b).mdifferentiableAt (by simp))]
     simp [covApply, Xf, add_apply, smul_apply,
       ContinuousLinearMap.smulRight_apply]
-  have hXfsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ Xf := mvfderiv_apply_smooth hf hX
+  have hXfsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ Xf := Geometry.Curvature.mvfderivApply_contMDiff hf hX
   have hcXY := covApply_contMDiff (cov := cov) hX hY
   have h2 : riemannSec cov (covApply cov (fun b => X b) (f • fun b => Y b)) (fun b => Z b)
         (fun b => W b) x =
@@ -610,7 +585,7 @@ private lemma nablaCurvSec_eq_of_Y_eventuallyEq
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private lemma exists_global_smooth_eqOn_nhd_scalar
+protected lemma Internal.exists_global_smooth_eqOn_nhd_scalar
     {f : M → ℝ} {U : Set M} {x : M} (hU : IsOpen U) (hxU : x ∈ U)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) :
     ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] f := by
@@ -668,7 +643,7 @@ private lemma nablaCurvSec_vanish_secondSlot
     (V := fun z : M => TangentSpace I z) (n := (⊤ : ℕ∞)) (s := sLocal)
     (fun i => (hsLocal_on i).of_le (by exact_mod_cast le_top)) hbase_open hx_base
   have hfglob : ∀ i, ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] cLocal i :=
-    fun i => exists_global_smooth_eqOn_nhd_scalar hbase_open hx_base (hcLocal_on i)
+    fun i => Internal.exists_global_smooth_eqOn_nhd_scalar hbase_open hx_base (hcLocal_on i)
   choose fglob hfglob_smooth hfglob_eq using hfglob
   set Ssec : Module.Basis.ofVectorSpaceIndex ℝ E → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     fun i => Sglob i with hSsec_def
@@ -804,8 +779,8 @@ theorem nablaTensor0SCurv_eq_of_pointwise_eq_leftMid
   intro u
   change Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s X Y Z A x) u =
     Tensor0SSpace.eval (nablaTensor0SCurv (I := I) g s X' Y' Z A x) u
-  rw [nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X' Y' Z A hA x u]
+  rw [nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X' Y' Z A hA x u]
   refine congrArg Neg.neg (Finset.sum_congr rfl (fun k _ => ?_))
   rw [nablaBaseSlotCurv_eq_of_leftMid (I := I) g X X' Y Y' Z x hX_eq hY_eq (u k)]
 
@@ -827,9 +802,9 @@ theorem nablaTensor0SCurv_add_left
       (nablaTensor0SCurv (I := I) g s X Y Z A x +
         nablaTensor0SCurv (I := I) g s X' Y Z A x) u
   rw [Tensor0SSpace.eval_add,
-      nablaTensorCov_baseSlot_eval (I := I) g s (X + X') Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X' Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s (X + X') Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X' Y Z A hA x u]
   rw [← neg_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -854,8 +829,8 @@ theorem nablaTensor0SCurv_smul_left
       (nablaTensor0SCurv (I := I) g s (c • X) Y Z A x) u =
     Tensor0SSpace.eval (c • nablaTensor0SCurv (I := I) g s X Y Z A x) u
   rw [Tensor0SSpace.eval_smul,
-      nablaTensorCov_baseSlot_eval (I := I) g s (c • X) Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s (c • X) Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u]
   rw [smul_neg, Finset.smul_sum]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -881,9 +856,9 @@ theorem nablaTensor0SCurv_add_mid
       (nablaTensor0SCurv (I := I) g s X Y Z A x +
         nablaTensor0SCurv (I := I) g s X Y' Z A x) u
   rw [Tensor0SSpace.eval_add,
-      nablaTensorCov_baseSlot_eval (I := I) g s X (Y + Y') Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y' Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s X (Y + Y') Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y' Z A hA x u]
   rw [← neg_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -908,8 +883,8 @@ theorem nablaTensor0SCurv_smul_mid
       (nablaTensor0SCurv (I := I) g s X (c • Y) Z A x) u =
     Tensor0SSpace.eval (c • nablaTensor0SCurv (I := I) g s X Y Z A x) u
   rw [Tensor0SSpace.eval_smul,
-      nablaTensorCov_baseSlot_eval (I := I) g s X (c • Y) Z A hA x u,
-      nablaTensorCov_baseSlot_eval (I := I) g s X Y Z A hA x u]
+      nablaTensor0SCurv_apply_eval (I := I) g s X (c • Y) Z A hA x u,
+      nablaTensor0SCurv_apply_eval (I := I) g s X Y Z A hA x u]
   rw [smul_neg, Finset.smul_sum]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)

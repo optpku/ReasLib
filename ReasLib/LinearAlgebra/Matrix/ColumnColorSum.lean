@@ -92,8 +92,7 @@ theorem balanced_color_sums_le_rhs_of_total_bound
         Finset.sum (Finset.univ.erase t) s := by
     exact Finset.sum_le_sum fun d hd ↦ hall d
   have hsplit : (∑ d : Fin k, s d) = s t + Finset.sum (Finset.univ.erase t) s := by
-    simpa using
-      (Finset.sum_erase_add (s := Finset.univ) (a := t) (f := s) (Finset.mem_univ t)).symm
+    simp
   have hlarge : k * B + 1 ≤ ∑ d : Fin k, s d := by
     rw [hsplit]
     have hrest' : (((Finset.univ.erase t).card : ℕ) : ℤ) * B ≤ Finset.sum (Finset.univ.erase t) s := by
@@ -229,7 +228,7 @@ private lemma duplicatedColorRowSum_eq_sum_mul_fiberCounts
           intro j
           by_cases hj : κFin j = t
           · simp [hj, Matrix.reindex_apply]
-          · simp [hj, Matrix.reindex_apply]
+          · simp [hj]
     _ =
       (Finset.univ.filter (fun a : Σ j', Fin (u j') ↦ κFin (e a) = t)).sum
         (fun a ↦ A i a.1) := by
@@ -243,7 +242,7 @@ private lemma duplicatedColorRowSum_eq_sum_mul_fiberCounts
           congr
           ext a
           rcases a with ⟨j, h⟩
-          simp [Finset.filter_sigma']
+          simp
     _ = ∑ j,
           (Finset.univ.filter fun h : Fin (u j) ↦ κFin (e ⟨j, h⟩) = t).sum
             (fun _ ↦ A i j) := by

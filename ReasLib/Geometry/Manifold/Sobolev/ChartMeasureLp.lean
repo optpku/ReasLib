@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.ChartMeasure
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Measure.Map
@@ -40,7 +41,7 @@ namespace Geometry
 namespace Manifold
 namespace Sobolev
 
-open scoped Manifold MeasureTheory Topology
+open scoped _root_.RellichKondrachov.Geometry.Manifold MeasureTheory Topology
 open MeasureTheory
 
 section
@@ -50,14 +51,8 @@ variable {H : Type*} [TopologicalSpace H]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ E H} [IsManifold I (⊤ : WithTop ℕ∞) M]
 
-local instance instMeasurableSpaceM_SobolevChartMeasureLp : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevChartMeasureLp : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevChartMeasureLp : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevChartMeasureLp : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevChartMeasureLp :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace FiniteChartData
 

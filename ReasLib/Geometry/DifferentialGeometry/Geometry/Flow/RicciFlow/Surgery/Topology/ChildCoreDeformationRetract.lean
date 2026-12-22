@@ -530,7 +530,7 @@ section Manifold
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem frontier_range_tube_subset {a : T.Index}
@@ -786,7 +786,7 @@ section Assembly
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem core_subset_puncturedCore : T.core ⊆ T.puncturedCore := by

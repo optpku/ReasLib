@@ -174,7 +174,7 @@ lemma is_polyhedron.isClosed {P : Set (Fin n → ℝ)} (hP : is_polyhedron P) :
       ⋂ i : Fin m, {x : Fin n → ℝ | (A *ᵥ x) i ≤ b i} by
     ext x
     rw [mem_primal_feasible_region_iff]
-    simp only [Set.mem_iInter, Set.mem_setOf_eq, Pi.le_def]]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq, Pi.le_def]]
   refine isClosed_iInter fun i ↦ isClosed_le ?_ continuous_const
   exact (continuous_apply i).comp A.mulVecLin.continuous_of_finiteDimensional
 

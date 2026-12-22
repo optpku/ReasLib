@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Closeness.Orientation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Compactness.Family
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Windowed.Stability.EndpointPerturbation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.Closeness.Windowed
 
 set_option autoImplicit false
 noncomputable section
@@ -28,12 +29,6 @@ section Core
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-
-private theorem scaleMetric_one_eq {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] (g : SmoothRiemannianMetric I M) :
-    scaleMetric 1 one_pos g = g :=
-  SmoothRiemannianMetric.ext_inner fun x v w => by rw [scaleMetric_one]
 
 private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     {δ Θ D T₀ : ℝ} (hδ : 0 < δ) (hΘ : Θ < 1)
@@ -57,11 +52,11 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     (W : WindowedModelWitness δ standardModelKappa
       (parabolicSolution Q'.val.toSolutionOn T₀ 1 one_pos hT₀mem) z₀.val 0)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder δ → ∀ s ∈ Icc (-modelDepth δ) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius δ),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt δ),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < δ)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace))
+      (Real.invSqrt δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace))
     (hO : ∀ o : TangentOrientationSection (standardCapWindow D),
       ∃ oN : TangentOrientationSection W.model.M,
         ∀ y ∈ (W.toRestrictOpen hU).embedding.source,
@@ -182,7 +177,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
         (S n).base.metric ((T₀ + τ) + (T n - T₀)) := by
       rw [hS'pos n hbn]
       change scaleMetric 1 one_pos ((S n).base.metric (parabolicTime (T n) 1 τ)) = _
-      rw [scaleMetric_one_eq]
+      rw [Internal.scaleMetric_one_eq]
       congr 1
       simp only [parabolicTime, div_one]
       ring
@@ -192,7 +187,7 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
         (Q'.val.metric (T₀ + τ)).restrictOpen (standardCapWindow D) := by
       change (scaleMetric 1 one_pos (Q'.val.toSolutionOn.base.metric
         (parabolicTime T₀ 1 τ))).restrictOpen _ = _
-      rw [scaleMetric_one_eq]
+      rw [Internal.scaleMetric_one_eq]
       simp only [parabolicTime, div_one]
       rfl
     rw [e1, e2]
@@ -212,7 +207,6 @@ private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
   have hw3 := (orientedWitness_paraSolution_iff (S n) o one_pos (hTn n) 0 (z n) δ
     standardModelKappa).mp (orientedWitness_of_timeRestrict (hcarS n hbn) hw)
   rwa [parabolicTime_zero] at hw3
-
 
 private theorem eventually_orientedWitness_of_standard_close_endpoint
     {δ Θ D T₀ Λ r : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (hΘ : Θ < 1)
@@ -237,7 +231,7 @@ private theorem eventually_orientedWitness_of_standard_close_endpoint
     (hT₀ : 0 < T₀) (hR1 : 1 ≤ Q'.val.toSolutionOn.scalar T₀ z₀.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
       Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q'.val.metric T₀).inner y v v)
-    (hz₀ : ‖z₀.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
+    (hz₀ : ‖z₀.val‖ ≤ r) (hD : r + 2 * (Real.invSqrt δ + 1) * Real.sqrt Λ ≤ D) :
     ∀ᶠ n in atTop, ∀ o : TangentOrientationSection (standardCapWindow D),
       OrientedWitness (S n) o δ standardModelKappa (z n) (T n) := by
   have hT₀Θ : T₀ ≤ Θ := le_of_tendsto' hT hTΘ
@@ -282,9 +276,9 @@ theorem exists_uniform_orientedWitness_of_standard_close_endpoint {δ : ℝ} (h�
     have h := (hstd Q.val (max Θ 0) (le_max_right _ _) le_rfl (hlife Q) (hRm Q)).1 t
       ⟨ht.1, ht.2.trans (le_max_left _ _)⟩
     exact (h.2 y (mem_univ y) v).1
-  set D := r + 2 * (modelRadius δ + 1) * Real.sqrt Λ with hDdef
+  set D := r + 2 * (Real.invSqrt δ + 1) * Real.sqrt Λ with hDdef
   have hrD : r < D := by
-    have : 0 < modelRadius δ := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
+    have : 0 < Real.invSqrt δ := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
     have : 0 < Real.sqrt Λ := Real.sqrt_pos.mpr (by linarith)
     rw [hDdef]
     nlinarith

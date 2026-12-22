@@ -13,8 +13,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem IsCylindricalDiagram.exists_signed_ribbon_chart_matching_cylindrical_core
     {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1))
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1))
     (i j : Fin 4) (hij : i ≠ j)
     {g : A × ℝ → E} {P B : Set A} {R : Set E} (hg : IsCylindricalDiagram g P R)
     (hgends : ∀ p ∈ P, g (p, 0) = g (p, 1)) {γ : ℝ → A}

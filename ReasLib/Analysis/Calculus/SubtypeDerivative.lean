@@ -353,7 +353,7 @@ lemma isOnceDifferentiableSub_iteratedDerivativeSub_of_contDiffOn
   have hDiff :
       DifferentiableWithinAt ℝ (iteratedDerivWithin n (SubtypeExtension E f) E) E x := by
     exact (hcont.differentiableOn_iteratedDerivWithin
-      (by simpa using (WithTop.coe_lt_top : ((n : ℕ∞) : WithTop ℕ∞) < ⊤)) hunique) x x.property
+      (by simp) hunique) x x.property
   have hEqOn :
       Set.EqOn
         (SubtypeExtension E (IteratedDerivativeSub E f n))
@@ -378,7 +378,7 @@ lemma isKTimesDifferentiableSub_of_allOnceDifferentiable
   refine ⟨hNoIso, ?_⟩
   induction k with
   | zero =>
-      simp [IsKTimesDifferentiableSub]
+      simp
   | succ k ih =>
       simpa [IsKTimesDifferentiableSub] using And.intro (hOnce k) ih
 
@@ -484,7 +484,7 @@ lemma iteratedDerivativeSub_eq_centeredIoo_at_center
     intro x hx
     have hxIoo : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) := hI_mem_of_mem_I hx
     have hxE : x ∈ E := hI hxIoo
-    simp [SubtypeExtension, fI, I, hx, hxE, hxIoo]
+    simp [SubtypeExtension, fI, I, hx, hxE]
   have hSetChange :
       iteratedDerivWithin k (SubtypeExtension E f) E (a : ℝ) =
         iteratedDerivWithin k (SubtypeExtension E f) I (a : ℝ) :=

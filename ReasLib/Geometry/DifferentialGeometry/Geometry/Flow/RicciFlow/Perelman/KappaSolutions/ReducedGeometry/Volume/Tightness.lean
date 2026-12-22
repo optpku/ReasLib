@@ -45,7 +45,7 @@ theorem ancient_redLength_ge_rescaled_distance_sq
     let g := scaleMetric tau⁻¹ (inv_pos.mpr htau) (F.S.base.metric (-tau))
     (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ * (riemannianEDistOf g q x).toReal ^ 2 - 1 - A ≤
       redLength F.S 0 p x tau := by
-  have h := ancient_reducedCost_two_point_between F hF p q x htau
+  have h := ancientKappa_reducedCost_two_point_between F hF p q x htau
   simp only [one_div] at h
   change (576 * ((Module.finrank ℝ E : ℝ) + 1) ^ 2)⁻¹ *
     (riemannianEDistOf (I := I) (F.S.base.metric (-tau)) q x).toReal ^ 2 / tau - 1 -

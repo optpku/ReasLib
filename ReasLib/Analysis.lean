@@ -862,7 +862,7 @@ import ReasLib.Analysis.InnerProductSpace.NonlinearErgodic
 import ReasLib.Analysis.InnerProductSpace.NormAlongLine
 import ReasLib.Analysis.InnerProductSpace.NormSquare
 import ReasLib.Analysis.InnerProductSpace.OrthogonalProjection
-import ReasLib.Analysis.InnerProductSpace.Packing
+import ReasLib.Analysis.InnerProductSpace.Euclidean.Packing
 import ReasLib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Analysis.InnerProductSpace.Picard
 import ReasLib.Analysis.InnerProductSpace.Polar
@@ -940,7 +940,6 @@ import ReasLib.Analysis.KurdykaLojasiewicz.SubgradientConvergence
 import ReasLib.Analysis.KurdykaLojasiewicz.UniformConvexity
 import ReasLib.Analysis.LaplaceTransform.PartialFractions
 import ReasLib.Analysis.LaplaceTransform.Resolvent
-import ReasLib.Analysis.LocallyConvex.WeakDual
 import ReasLib.Analysis.LocallyConvex.WeakDualSeparation
 import ReasLib.Analysis.Matrix.CirculantApproximation
 import ReasLib.Analysis.Matrix.Compact
@@ -964,7 +963,6 @@ import ReasLib.Analysis.Matrix.MulVecSpectrum
 import ReasLib.Analysis.Matrix.NeumannSeries
 import ReasLib.Analysis.Matrix.NonnegProjection
 import ReasLib.Analysis.Matrix.OperatorNorm.Dual
-import ReasLib.Analysis.Matrix.OperatorNorm.Gram
 import ReasLib.Analysis.Matrix.OrientationPath
 import ReasLib.Analysis.Matrix.OrthonormalBasis
 import ReasLib.Analysis.Matrix.PenaltyShift
@@ -1010,7 +1008,6 @@ import ReasLib.Analysis.MetricSpace.Boundary
 import ReasLib.Analysis.MetricSpace.BoundedTransform
 import ReasLib.Analysis.MetricSpace.Compact
 import ReasLib.Analysis.MetricSpace.Completion
-import ReasLib.Analysis.MetricSpace.ConnectedClusterSet
 import ReasLib.Analysis.MetricSpace.Continuity
 import ReasLib.Analysis.MetricSpace.Discrete
 import ReasLib.Analysis.MetricSpace.FixedPointStability

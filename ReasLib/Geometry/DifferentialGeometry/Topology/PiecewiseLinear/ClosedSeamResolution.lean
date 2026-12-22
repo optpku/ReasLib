@@ -50,9 +50,9 @@ theorem spliceArcFlip_apply (p : ℝ × ℝ) : spliceArcFlip p = (-p.2, -p.1) :=
 
 theorem mapsTo_spliceArcFlip : MapsTo spliceArcFlip spliceArcPos spliceArcPos := by
   rintro p ⟨hsq, hd⟩
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   rw [spliceArcFlip_apply]
-  refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ -p.2
     linarith [hsq.2.2]
   · change -p.2 ≤ (1 : ℝ)
@@ -73,7 +73,7 @@ theorem spliceArcFlip_apply_left : spliceArcFlip ((0 : ℝ), (-1 : ℝ)) = (1, 0
   norm_num
 
 theorem right_mem_spliceArcPos : ((1 : ℝ), (0 : ℝ)) ∈ spliceArcPos :=
-  ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩
+  ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩
 
 theorem exists_spliceArcFlip_ne_self : ∃ p ∈ spliceArcPos, spliceArcFlip p ≠ p := by
   refine ⟨((1 : ℝ), (0 : ℝ)), right_mem_spliceArcPos, ?_⟩
@@ -113,9 +113,9 @@ theorem spliceArcPos_inter_lateral_ne_crossingArcY :
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hmem
   norm_num at hmem
 
-def spliceSumArcPos : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 + p.2 = 1}
+def spliceSumArcPos : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.1 + p.2 = 1}
 
-def spliceSumArcNeg : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 + p.2 = -1}
+def spliceSumArcNeg : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.1 + p.2 = -1}
 
 theorem swap_mem_spliceSumArcPos {p : ℝ × ℝ} (hp : p ∈ spliceSumArcPos) :
     p.swap ∈ spliceSumArcPos :=
@@ -132,7 +132,7 @@ theorem swap_image_spliceSumArcPos : Prod.swap '' spliceSumArcPos = spliceSumArc
     exact ⟨p.swap, swap_mem_spliceSumArcPos hp, Prod.swap_swap p⟩
 
 theorem exists_swap_ne_self_mem_spliceSumArcPos : ∃ p ∈ spliceSumArcPos, p.swap ≠ p := by
-  refine ⟨((1 : ℝ), (0 : ℝ)), ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩, ?_⟩
+  refine ⟨((1 : ℝ), (0 : ℝ)), ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩, ?_⟩
   norm_num
 
 theorem spliceSumArcPos_inter_spliceSquareBoundary :
@@ -140,34 +140,34 @@ theorem spliceSumArcPos_inter_spliceSquareBoundary :
   ext p
   constructor
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
-    rw [mem_spliceSquare] at hsq
+    rw [Set.mem_symmetricUnitSquare] at hsq
     rcases hb with h | h | h | h
     · exfalso; rw [h] at hd; linarith [hsq.2.2]
     · exact Or.inl (Prod.ext h (by linarith [hd, h]))
     · exfalso; rw [h] at hd; linarith [hsq.1.2]
     · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
 
 theorem spliceSumArcNeg_inter_spliceSquareBoundary :
     spliceSumArcNeg ∩ spliceSquareBoundary = {((-1 : ℝ), (0 : ℝ)), ((0 : ℝ), (-1 : ℝ))} := by
   ext p
   constructor
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
-    rw [mem_spliceSquare] at hsq
+    rw [Set.mem_symmetricUnitSquare] at hsq
     rcases hb with h | h | h | h
     · exact Or.inl (Prod.ext h (by linarith [hd, h]))
     · exfalso; rw [h] at hd; linarith [hsq.2.1]
     · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
     · exfalso; rw [h] at hd; linarith [hsq.1.1]
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inl rfl⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inl rfl⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
 
 theorem spliceSumArc_inter_spliceSquareBoundary :
     (spliceSumArcPos ∪ spliceSumArcNeg) ∩ spliceSquareBoundary = spliceEnds := by
@@ -214,7 +214,7 @@ theorem crossSeamChordPos_apply_swap (s : ℝ) :
 theorem crossSeamChordPos_mem_spliceArcPos {s : ℝ} (hs : -1 ≤ s) (hs' : s ≤ 1) :
     crossSeamChordPos ((0 : ℝ), s) ∈ spliceArcPos := by
   rw [crossSeamChordPos_apply_crossingArcX]
-  refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ (s + 1) / 2
     linarith
   · change (s + 1) / 2 ≤ (1 : ℝ)
@@ -229,7 +229,7 @@ theorem crossSeamChordPos_mem_spliceArcPos {s : ℝ} (hs : -1 ≤ s) (hs' : s �
 theorem crossSeamChordNeg_mem_spliceArcNeg {s : ℝ} (hs : -1 ≤ s) (hs' : s ≤ 1) :
     crossSeamChordNeg (s, (0 : ℝ)) ∈ spliceArcNeg := by
   rw [crossSeamChordNeg_apply_crossingArcY]
-  refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · change (-1 : ℝ) ≤ (s - 1) / 2
     linarith
   · change (s - 1) / 2 ≤ (1 : ℝ)
@@ -244,7 +244,7 @@ theorem crossSeamChordNeg_mem_spliceArcNeg {s : ℝ} (hs : -1 ≤ s) (hs' : s �
 theorem exists_crossSeamChordPos_eq_of_mem_spliceArcPos {a : ℝ × ℝ} (ha : a ∈ spliceArcPos) :
     ∃ s : ℝ, -1 ≤ s ∧ s ≤ 1 ∧ crossSeamChordPos ((0 : ℝ), s) = a := by
   obtain ⟨hsq, hd⟩ := ha
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   refine ⟨2 * a.1 - 1, by linarith [hsq.2.1], by linarith [hsq.1.2], ?_⟩
   rw [crossSeamChordPos_apply_crossingArcX]
   refine Prod.ext ?_ ?_
@@ -256,7 +256,7 @@ theorem exists_crossSeamChordPos_eq_of_mem_spliceArcPos {a : ℝ × ℝ} (ha : a
 theorem exists_crossSeamChordNeg_eq_of_mem_spliceArcNeg {a : ℝ × ℝ} (ha : a ∈ spliceArcNeg) :
     ∃ s : ℝ, -1 ≤ s ∧ s ≤ 1 ∧ crossSeamChordNeg (s, (0 : ℝ)) = a := by
   obtain ⟨hsq, hd⟩ := ha
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   refine ⟨2 * a.2 - 1, by linarith [hsq.1.1], by linarith [hsq.2.2], ?_⟩
   rw [crossSeamChordNeg_apply_crossingArcY]
   refine Prod.ext ?_ ?_
@@ -492,23 +492,23 @@ theorem image_closedSeamInclude :
     rw [mem_closedSeamSource] at hp
     by_cases h1 : p.2 ≤ 1
     · refine ⟨(((0 : ℝ), p.1), p.2), ⟨Or.inl ⟨?_, rfl⟩, Set.mem_Icc.mpr ⟨hp.2.1, h1⟩⟩, ?_⟩
-      · exact mem_spliceSquare.mpr ⟨⟨by norm_num, by norm_num⟩, hp.1⟩
+      · exact Set.mem_symmetricUnitSquare.mpr ⟨⟨by norm_num, by norm_num⟩, hp.1⟩
       · exact (closedSeamInclude_of_le_one h1).symm
     · have h1' : 1 < p.2 := not_le.mp h1
       refine ⟨((p.1, (0 : ℝ)), p.2 - 1),
         ⟨Or.inr ⟨?_, rfl⟩, Set.mem_Icc.mpr ⟨by linarith, by linarith [hp.2.2]⟩⟩, ?_⟩
-      · exact mem_spliceSquare.mpr ⟨hp.1, by norm_num, by norm_num⟩
+      · exact Set.mem_symmetricUnitSquare.mpr ⟨hp.1, by norm_num, by norm_num⟩
       · exact (closedSeamInclude_of_one_le (le_of_lt h1')).symm
   · rintro y ⟨z, ⟨hz1, hz2⟩, rfl⟩
     rw [Set.mem_Icc] at hz2
     rcases hz1 with ha | ha
-    · have hsq := mem_spliceSquare.mp ha.1
+    · have hsq := Set.mem_symmetricUnitSquare.mp ha.1
       refine ⟨(z.1.2, z.2), mem_closedSeamSource.mpr ⟨hsq.2, hz2.1, by linarith [hz2.2]⟩, ?_⟩
       have h1 : closedSeamInclude ((z.1.2, z.2) : ℝ × ℝ)
           = spliceMk (((0 : ℝ), z.1.2), z.2) := closedSeamInclude_of_le_one hz2.2
       rw [h1]
       exact congrArg spliceMk (Prod.ext (Prod.ext ha.2.symm rfl) rfl)
-    · have hsq := mem_spliceSquare.mp ha.1
+    · have hsq := Set.mem_symmetricUnitSquare.mp ha.1
       have hzz : ((z.1.1, (0 : ℝ)), z.2) = z := Prod.ext (Prod.ext rfl ha.2.symm) rfl
       rcases lt_or_eq_of_le hz2.2 with hlt | heq
       · refine ⟨(z.1.1, z.2 + 1),
@@ -698,7 +698,7 @@ theorem image_spliceFigure_ne_image_crossingFigure :
   refine spliceMk_core_notMem_image_spliceFigure ?_
   rw [h]
   exact ⟨(((0 : ℝ), (0 : ℝ)), (0 : ℝ)),
-    ⟨Or.inl ⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
+    ⟨Or.inl ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩,
       Set.mem_Icc.mpr ⟨le_rfl, by norm_num⟩⟩, rfl⟩
 
 theorem image_closedSeamResolve_nonempty :

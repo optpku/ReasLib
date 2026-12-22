@@ -38,7 +38,7 @@ variable [CompactSpace D.left] [QuasiSeparatedSpace D.left]
 def geometricMap : geometricBaseChange D ⟶ geometricBaseChange C :=
   pullback.map D.hom (FieldExtension.specMap k (AlgebraicClosure k))
     C.hom (FieldExtension.specMap k (AlgebraicClosure k)) f.left (𝟙 _) (𝟙 _)
-    (by simpa using f.w.symm) (by simp)
+    (by simp) (by simp)
 
 variable [EnoughInjectives (Sheaf C.left.smallEtaleTopology (ModuleCat.{u + 1} R))]
 variable [EnoughInjectives (Sheaf D.left.smallEtaleTopology (ModuleCat.{u + 1} R))]

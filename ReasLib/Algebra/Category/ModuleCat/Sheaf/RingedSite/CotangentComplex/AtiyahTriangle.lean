@@ -113,7 +113,7 @@ private def constantAssemblyMap
     D.obj n ⟶ (restrictionAlong
       (((SimplicialObject.const (Sheaf J CommRingCat.{u})).obj B).map f)).obj (D.obj m) :=
   D.map f ≫ (SheafOfModules.Restriction.idComponentIso'
-    (ringSheafMap (𝟙 B))
+    (Sheaf.ringSheafOfCommMap (𝟙 B))
     ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).map_id B) (D.obj m)).hom
 
 /-- The Moore cochain complex of a simplicial `B`-module sheaf. -/

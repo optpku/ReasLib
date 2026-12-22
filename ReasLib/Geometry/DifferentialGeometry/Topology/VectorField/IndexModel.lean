@@ -24,16 +24,12 @@ theorem continuousOn_model_tangentSection_iff {V : E → E} {s : Set E} :
     apply (FiberBundle.continuousWithinAt_section E).mpr
     simpa only [trivializationAt_model_space_apply] using! hc y hy
 
-theorem hasContinuousIsolatedZero_model_iff {V : E → E} {x : E} :
-    HasContinuousIsolatedZero 𝓘(ℝ, E) V x ↔ DifferentialGeometry.LocalDegree.isolatedZero V x :=
-  _root_.DifferentialGeometry.VectorField.hasContinuousIsolatedZero_modelSpace_iff
-
 theorem index_model_eq_localDegree {d : ℕ}
     {V : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (d + 1))}
     {x : EuclideanSpace ℝ (Fin (d + 1))}
     (hV : HasContinuousIsolatedZero 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) V x) :
     index 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) V x hV =
-      DifferentialGeometry.LocalDegree.euclideanLocalDegree V x (hasContinuousIsolatedZero_model_iff.mp hV) := by
+      DifferentialGeometry.LocalDegree.euclideanLocalDegree V x (hasContinuousIsolatedZero_modelSpace_iff.mp hV) := by
   let f : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1)))
       𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1)))
       (EuclideanSpace ℝ (Fin (d + 1))) (EuclideanSpace ℝ (Fin (d + 1))) 1 :=
@@ -48,6 +44,6 @@ theorem index_model_eq_localDegree {d : ℕ}
       𝓘(ℝ, EuclideanSpace ℝ (Fin (d + 1))) id V = V :=
     _root_.VectorField.mpullback_id
   exact hh.trans (DifferentialGeometry.LocalDegree.euclideanLocalDegree_congr _
-    (hasContinuousIsolatedZero_model_iff.mp hV) (Filter.Eventually.of_forall (congrFun hid)))
+    (hasContinuousIsolatedZero_modelSpace_iff.mp hV) (Filter.Eventually.of_forall (congrFun hid)))
 
 end DifferentialGeometry.VectorField

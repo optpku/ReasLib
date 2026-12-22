@@ -92,7 +92,7 @@ lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y,
   y ↦ by rw [_root_.zpow_mul, ← mul_zpow, eq_mul_inv_of_mul_eq (Units.ext _ : t * _ * (χ g).map
   (algebraMap ..).1 = t.map (MulDistribMulAction.toMonoidHom _ (ofAdd n, toGp g)))] <;> induction y
   <;> simp_all [mul_zpow, ← map_zpow, Algebra.smul_def, FrobGal.smul_def n _ τ ▸
-  Function.Commute.iterate_eq_of_map_eq (map_nsmul _ p) n (by simp [B, ← smul_frobEnd])] <;> ring!⟩
+  Function.Commute.iterate_eq_of_map_eq (map_nsmul _ p) n (by simp [B, ← smul_frobEnd])]; ring!⟩
 
 include h e in
 /-- Tate twists: if B⊗T is spanned over B by the elements fixed under ρ by F-almost all g, the

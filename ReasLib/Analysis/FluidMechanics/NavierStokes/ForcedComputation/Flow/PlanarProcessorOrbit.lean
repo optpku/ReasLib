@@ -17,7 +17,7 @@ open ShearFlows Set Radix
 
 def normalizedPoint (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
     (C : Configuration (State (freshMachine I.1)) (Alphabet (freshMachine I.1))) : Plane :=
-  shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+  translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
     (point (freshMachine I.1) (freshInput_wellFormed hI) C)
 
 def normalizedInitial (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) :=

@@ -280,7 +280,7 @@ lemma exists_coordinate_counterexample_of_properSeparation
     have hyNe : dotProduct y b ≠ β := by
       intro hyEq
       apply hyNotH
-      simpa [hHdef, hyEq]
+      simp [hHdef, hyEq]
     have hyLe : dotProduct y b ≤ β := hC₂_le y hyC₂
     have hyLt : dotProduct y b < β := lt_of_le_of_ne hyLe hyNe
     have hyGt : (-β : ℝ) < dotProduct y xStar := by

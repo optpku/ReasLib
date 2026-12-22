@@ -16,7 +16,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embeddin
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Metric Function
@@ -31,7 +30,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem exists_smooth_cutoff_ball
+protected theorem Internal.exists_smooth_cutoff_ball
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R) :
     ∃ η : EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) η ∧
@@ -79,6 +78,22 @@ private theorem exists_smooth_cutoff_ball
     exact (subset_tsupport _).trans h_support_in_closedBall
   · intro x hx
     exact (hη_one_iff x).1 hx
+
+omit [NeZero d] in
+/-- A smooth cutoff equal to one on the inner ball and supported in the outer closed ball. -/
+protected theorem Internal.exists_smooth_cutoff_between {x₀ : E} {r R : ℝ} (hr : r < R) :
+    ∃ χ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ ∧ HasCompactSupport χ ∧
+      Set.range χ ⊆ Set.Icc (0 : ℝ) 1 ∧
+      (∀ x ∈ Metric.closedBall x₀ r, χ x = 1) ∧ tsupport χ ⊆ Metric.closedBall x₀ R := by
+  obtain ⟨χ, hχ, hRange, hSupp, hOne⟩ := exists_contMDiff_support_eq_eq_one_iff
+    (I := modelWithCornersSelf ℝ E) (s := Metric.ball x₀ R) (t := Metric.closedBall x₀ r)
+    Metric.isOpen_ball Metric.isClosed_closedBall (Metric.closedBall_subset_ball hr)
+  have hSub : tsupport χ ⊆ Metric.closedBall x₀ R := by
+    rw [tsupport, hSupp]
+    exact closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall
+  exact ⟨χ, contMDiff_iff_contDiff.mp hχ,
+    HasCompactSupport.of_support_subset_isCompact (isCompact_closedBall (x := x₀) R)
+      ((subset_tsupport _).trans hSub), hRange, fun x hx => (hOne x).mp hx, hSub⟩
 
 omit [NeZero d] in
 private lemma cutoff_norm_le_one {η : EuclideanSpace ℝ (Fin d) → ℝ}
@@ -145,15 +160,6 @@ omit [NeZero d] in
 private lemma euclidean_norm_le_sum_abs (v : EuclideanSpace ℝ (Fin d)) :
     ‖v‖ ≤ ∑ i : Fin d, |v i| := by
   exact euclidean_norm_le_sum_norms v
-
-omit [NeZero d] in
-private lemma norm_fderiv_eq_partial_norm
-    {f : EuclideanSpace ℝ (Fin d) → ℝ} (x : EuclideanSpace ℝ (Fin d)) :
-    ‖fderiv ℝ f x‖ =
-      ‖(WithLp.toLp 2
-        (fun i : Fin d => (fderiv ℝ f x) (EuclideanSpace.single i 1)) :
-          EuclideanSpace ℝ (Fin d))‖ :=
-  norm_fderiv_eq_norm_partials_local (ψ := f) x
 
 private theorem smooth_pointwise_holder_bound_components
     {p : ℝ} (hp : (d : ℝ) < p) {z : E} {r : ℝ} (hr : 0 < r)
@@ -804,7 +810,6 @@ private lemma cutoffWitness_weakGrad_eq_on_open
         (fderiv ℝ η x) (EuclideanSpace.single j 1) * u x : E)) i = hu.weakGrad x i
   simp [h_eta_x, h_fderiv_zero]
 
-
 theorem mean_value_inequality_W1p
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R)
@@ -840,7 +845,7 @@ theorem mean_value_inequality_W1p
   refine ⟨C, hC_pos, ?_⟩
   intro x y hx hy
   obtain ⟨η, hη_smooth, hη_compact, hη_range, hη_one, hη_support⟩ :=
-    exists_smooth_cutoff_ball (d := d) (x₀ := x₀) hR
+    Internal.exists_smooth_cutoff_ball (d := d) (x₀ := x₀) hR
   have hsupp_in_ball : tsupport η ⊆ Metric.ball x₀ R := by
     intro z hz
     have hz_close : z ∈ Metric.closedBall x₀ (7 * R / 8) := hη_support hz
@@ -1469,48 +1474,16 @@ theorem mean_value_inequality_W1p
     exact h_final
 
 omit [NeZero d] in
-private theorem exists_smooth_cutoff_inner
+protected theorem Internal.exists_smooth_cutoff_inner
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R) :
     ∃ χ : EuclideanSpace ℝ (Fin d) → ℝ,
       ContDiff ℝ (⊤ : ℕ∞) χ ∧
       HasCompactSupport χ ∧
       Set.range χ ⊆ Set.Icc (0 : ℝ) 1 ∧
       (∀ x ∈ Metric.closedBall x₀ (R / 4), χ x = 1) ∧
-      tsupport χ ⊆ Metric.closedBall x₀ (R / 3) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 24 := by linarith
-  have hclosed : IsClosed (Metric.closedBall x₀ (R / 4)) := Metric.isClosed_closedBall
-  have hopen_thick : IsOpen (Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4))) :=
-    isOpen_thickening
-  have hsub : Metric.closedBall x₀ (R / 4) ⊆
-      Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin d)))
-      (s := Metric.thickening (R / 24) (Metric.closedBall x₀ (R / 4)))
-      (t := Metric.closedBall x₀ (R / 4))
-      hopen_thick hclosed hsub with
-    ⟨χ, hχ_smooth, hχ_range, hχ_support, hχ_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport χ ⊆ Metric.closedBall x₀ (R / 3) := by
-    have h_closed_R3 : IsClosed (Metric.closedBall x₀ (R / 3)) := Metric.isClosed_closedBall
-    rw [tsupport, hχ_support]
-    refine closure_minimal ?_ h_closed_R3
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 24 + R / 4 := by
-          have hyz_le : dist y z ≤ R / 24 := le_of_lt hyz
-          linarith
-      _ ≤ R / 3 := by linarith
-  refine ⟨χ, contMDiff_iff_contDiff.mp hχ_smooth, ?_, hχ_range, ?_, h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (R / 3)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hχ_one_iff x).1 hx
+      tsupport χ ⊆ Metric.closedBall x₀ (R / 3) :=
+  Internal.exists_smooth_cutoff_between (x₀ := x₀)
+    (r := R / 4) (R := R / 3) (by linarith)
 
 omit [NeZero d] in
 private lemma eLpNorm_diff_real_bound
@@ -1580,6 +1553,7 @@ private lemma eLpNorm_grad_norm_le_sum_components_real
   rw [ENNReal.toReal_sum (fun i _ => h_finite i)] at h_real_le
   exact h_real_le
 
+omit [NeZero d] in
 private lemma eLpNorm_weakGrad_component_le_norm_real
     {p : ℝ} {x₀ : E} {R : ℝ}
     {u : E → ℝ}
@@ -1625,7 +1599,6 @@ private lemma eLpNorm_weakGrad_component_le_norm_real
   refine h_step1.trans ?_
   exact eLpNorm_mono_measure _ (Measure.restrict_mono_set _ hS)
 
-
 private theorem morrey_representative_of_W1pWitness_uniform
     {d : ℕ} [NeZero d] {p : ℝ} (hp : (d : ℝ) < p)
     {x₀ : EuclideanSpace ℝ (Fin d)} {R : ℝ} (hR : 0 < R) :
@@ -1664,9 +1637,9 @@ private theorem morrey_representative_of_W1pWitness_uniform
   have h_exp_pos : 0 < 1 - (d : ℝ) / p := by
     rw [sub_pos, div_lt_one hp_pos]; exact hp
   obtain ⟨η, hη_smooth, hη_compact, hη_range, hη_one, hη_support⟩ :=
-    exists_smooth_cutoff_ball (d := d) (x₀ := x₀) hR
+    Internal.exists_smooth_cutoff_ball (d := d) (x₀ := x₀) hR
   obtain ⟨χ, hχ_smooth, hχ_compact, hχ_range, hχ_one, hχ_support⟩ :=
-    exists_smooth_cutoff_inner (d := d) (x₀ := x₀) hR
+    Internal.exists_smooth_cutoff_inner (d := d) (x₀ := x₀) hR
   have hχ_cont : Continuous χ := hχ_smooth.continuous
   have hΩ_open : IsOpen (Metric.ball x₀ R) := Metric.isOpen_ball
   have h_R34_pos : (0 : ℝ) < 3 * R / 4 := by linarith

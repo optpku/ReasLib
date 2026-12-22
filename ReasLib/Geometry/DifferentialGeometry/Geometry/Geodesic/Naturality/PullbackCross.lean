@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curve.VelocityRegularity
 
 set_option autoImplicit false
 
@@ -31,58 +31,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem velocity_rep_diffAt
-    (gamma : ℝ → M) (t : ℝ)
-    (hgamma : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ gamma t) :
-    DifferentiableAt ℝ
-      (chartRepAt (I := I) gamma
-        (fun s => (mfderiv 𝓘(ℝ, ℝ) I gamma s :
-          ℝ →L[ℝ] TangentSpace I (gamma s)) (1 : ℝ)) t) t := by
-  let a : M := gamma t
-  let u : ℝ → E := chartCurve (I := I) a gamma
-  have hsrc : ∀ᶠ s in nhds t, gamma s ∈ (chartAt H a).source := by
-    exact hgamma.continuousAt.preimage_mem_nhds
-      ((chartAt H a).open_source.mem_nhds (by simp [a]))
-  have hmdiff : ∀ᶠ s in nhds t,
-      MDifferentiableAt 𝓘(ℝ, ℝ) I gamma s := by
-    have hgamma2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 gamma t :=
-      hgamma.of_le
-        (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
-    have hsmooth : ∀ᶠ s in nhds t,
-        ContMDiffAt 𝓘(ℝ, ℝ) I 2 gamma s :=
-      (contMDiffAt_iff_contMDiffAt_nhds (n := 2) (by decide)).mp hgamma2
-    filter_upwards [hsmooth] with s hs
-    exact hs.mdifferentiableAt (by decide)
-  have hev :
-      chartRepAt (I := I) gamma
-          (fun s => (mfderiv 𝓘(ℝ, ℝ) I gamma s :
-            ℝ →L[ℝ] TangentSpace I (gamma s)) (1 : ℝ)) t =ᶠ[nhds t]
-        deriv u := by
-    filter_upwards [hsrc, hmdiff] with s hs hms
-    rw [chartRepAt_apply]
-    rw [MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
-      (I := I) (M := M) (γ := gamma) hms a (t := s) hs]
-    rfl
-  have hu : ContDiffAt ℝ ∞ u t := by
-    have hchart : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞
-        (fun s => extChartAt I a (gamma s)) t := by
-      exact (contMDiffAt_extChartAt (I := I) (x := a)).comp t hgamma
-    exact contMDiffAt_iff_contDiffAt.mp hchart
-  have hu2 : ContDiffAt ℝ 2 u t :=
-    hu.of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))
-  have hdu : DifferentiableAt ℝ (deriv u) t := by
-    have hfd : ContDiffAt ℝ 1 (fderiv ℝ u) t :=
-      hu2.fderiv_right (m := 1) (by norm_num)
-    have happ : DifferentiableAt ℝ (fun s => fderiv ℝ u s (1 : ℝ)) t :=
-      (hfd.clm_apply contDiffAt_const).differentiableAt (by norm_num)
-    have heq : (fun s => fderiv ℝ u s (1 : ℝ)) = deriv u := by
-      funext s
-      exact fderiv_apply_one_eq_deriv
-    rw [← heq]
-    exact happ
-  exact hdu.congr_of_eventuallyEq (by simpa [a, u] using hev)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private theorem geoEq_of_covVelocity_C2
@@ -193,7 +141,7 @@ theorem geoEq_mapCrossAt
   let W : ∀ s, TangentSpace J (delta s) :=
     fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-    simpa [V] using velocity_rep_diffAt (I := I) gamma t hgamma
+    simpa [V] using Variation.velocity_rep_diffAt (I := I) gamma t hgamma
   have hsourceZero : covDerivAlong (I := I)
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma V t = 0 := by
@@ -273,7 +221,7 @@ theorem geoEq_of_mapCrossAt
   let W : ∀ s, TangentSpace J (delta s) :=
     fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t := by
-    simpa [V] using velocity_rep_diffAt (I := I) gamma t hgamma
+    simpa [V] using Variation.velocity_rep_diffAt (I := I) gamma t hgamma
   have hnat := covAlong_natCrossAt
     (I := I) (J := J) g Phi gamma V t hgamma hVdiff
   have hgamma2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 gamma t :=

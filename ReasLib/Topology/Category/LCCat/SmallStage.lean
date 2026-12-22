@@ -52,19 +52,9 @@ class IsClosedUnderCountableColimits (P : ObjectProperty LCCat.{u}) : Prop where
   isoClosure_isClosedUnderColimitsOfShape {J : Type u} [SmallCategory J] [CountableCategory J] :
     P.isoClosure.IsClosedUnderColimitsOfShape J
 
-/-- Typeclass access to the closure of `P.isoClosure` under limits of a countable shape. -/
-instance instIsClosedUnderCountableLimitShape
-    (P : ObjectProperty LCCat.{u}) [IsClosedUnderCountableLimits P]
-    {J : Type u} [SmallCategory J] [CountableCategory J] :
-    P.isoClosure.IsClosedUnderLimitsOfShape J :=
-  IsClosedUnderCountableLimits.isoClosure_isClosedUnderLimitsOfShape
+attribute [instance] LCCat.SmallStage.IsClosedUnderCountableLimits.isoClosure_isClosedUnderLimitsOfShape
 
-/-- Typeclass access to the closure of `P.isoClosure` under colimits of a countable shape. -/
-instance instIsClosedUnderCountableColimitShape
-    (P : ObjectProperty LCCat.{u}) [IsClosedUnderCountableColimits P]
-    {J : Type u} [SmallCategory J] [CountableCategory J] :
-    P.isoClosure.IsClosedUnderColimitsOfShape J :=
-  IsClosedUnderCountableColimits.isoClosure_isClosedUnderColimitsOfShape
+attribute [instance] LCCat.SmallStage.IsClosedUnderCountableColimits.isoClosure_isClosedUnderColimitsOfShape
 
 /-- A limit in `LCCat` of a countable diagram in `P` is isomorphic to an object of `P`. -/
 theorem limitsOfShape_le_isoClosure
@@ -136,23 +126,11 @@ end LCCat
 
 namespace LCCat.SmallStage
 
-/-- Smallness is available to typeclass search for every bundled stage. -/
-instance instSmall {Bound : Cardinal.{u} → Cardinal.{u}}
-    (S : LCCat.SmallStage.{u} Bound) :
-    ObjectProperty.Small.{u} S.property :=
-  S.small
+attribute [instance] LCCat.SmallStage.small
 
-/-- Countable-limit closure is available to typeclass search for every bundled stage. -/
-instance instCountableLimits {Bound : Cardinal.{u} → Cardinal.{u}}
-    (S : LCCat.SmallStage.{u} Bound) :
-    IsClosedUnderCountableLimits S.property :=
-  S.limits
+attribute [instance] LCCat.SmallStage.limits
 
-/-- Countable-colimit closure is available to typeclass search for every bundled stage. -/
-instance instCountableColimits {Bound : Cardinal.{u} → Cardinal.{u}}
-    (S : LCCat.SmallStage.{u} Bound) :
-    IsClosedUnderCountableColimits S.property :=
-  S.colimits
+attribute [instance] LCCat.SmallStage.colimits
 
 /-- The canonical qc precoverage associated with a bundled small stage. -/
 abbrev qcPrecoverageOf {Bound : Cardinal.{u} → Cardinal.{u}}

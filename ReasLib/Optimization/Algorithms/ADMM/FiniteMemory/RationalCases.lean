@@ -110,7 +110,7 @@ theorem caseOne_valueStorage (Φ : Block → Fin 2 → ℝ) :
   have blocks : (Finset.univ : Finset Block) = {.F, .J} := by decide
   rw [blocks, Finset.sum_pair (by decide : Block.F ≠ Block.J)]
   norm_num [ADMM.FiniteMemory.lagCoefficient_apply, Fin.sum_univ_two,
-    lagMinusNNReal_coe, lagPlusNNReal_coe, show ¬ (1 : Fin 2) ≤ 0 by decide] <;> ring
+    lagMinusNNReal_coe, lagPlusNNReal_coe, show ¬ (1 : Fin 2) ≤ 0 by decide]; ring
 
 /-- Both current function values in the memory-two rational certificate have
 strictly negative real lag coefficients. -/
@@ -146,7 +146,7 @@ theorem caseOne_firstBalance :
     norm_num [lagCoefficient_apply, Fin.sum_univ_two]
   refine ⟨?_, coefficient⟩
   have balance := reconstructMu_balance caseOne .F 0
-  simp only [Fintype.sum_option, Fin.sum_univ_two, reconstructMu_diag, zero_add, add_zero]
+  simp only [Fintype.sum_option, Fin.sum_univ_two, reconstructMu_diag, zero_add]
     at balance
   simpa only [sub_sub, ← coefficient] using balance
 

@@ -31,7 +31,7 @@ open scoped CategoricalPullback
 
 namespace CategoryTheory.Limits
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -66,7 +66,7 @@ scoped[CategoricalPullback] notation "Δₚ" =>
 
 namespace CategoryTheory.Limits
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 universe vA vB vC vD uA uB uC uD
 

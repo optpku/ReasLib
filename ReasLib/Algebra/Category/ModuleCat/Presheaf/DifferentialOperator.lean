@@ -140,18 +140,6 @@ private theorem linear_comp {D : L →ₗ[R] M} {E : M →ₗ[R] N} {k l : ℕ}
       · show ((E.scalarCommutator s).comp D).IsDifferentialOperatorOfOrder S ((k + 1) + l)
         exact ih' (hE s)
 
-private theorem linear_le_succ {D : M →ₗ[R] N} {k : ℕ}
-    (hD : D.IsDifferentialOperatorOfOrder S k) :
-    D.IsDifferentialOperatorOfOrder S (k + 1) := by
-  induction k generalizing D with
-  | zero =>
-    intro s
-    rw [hD s]
-    exact linear_zero 0
-  | succ k ih =>
-    intro s
-    exact ih (hD s)
-
 end LinearMapProofs
 
 section ModuleCatProofs
@@ -250,7 +238,7 @@ theorem le_succ
     {k : ℕ} (hD : IsDifferentialOperatorOfOrder φ D k) :
     IsDifferentialOperatorOfOrder φ D (k + 1) := by
   intro X
-  exact linear_le_succ (hD X)
+  exact LinearMap.IsDifferentialOperatorOfOrder.le_succ (hD X)
 
 /-- A presheaf differential operator has every larger order bound. -/
 theorem mono

@@ -13,9 +13,11 @@ public import Mathlib.CategoryTheory.Limits.ExactFunctor
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.CategoryTheory.Sites.Derived.Sections
@@ -25,8 +27,8 @@ public import ReasLib.RingTheory.Henselian.StrictHenselian
 # Schemes with strictly henselian stalks
 
 The class `HasStrictlyHenselianStalks S` requires every local ring of the scheme `S`
-to be henselian with separably closed residue field. The theorem
-`HasStrictlyHenselianStalks.spec` gives this condition at any point of `S`.
+to be henselian with separably closed residue field. The field
+`HasStrictlyHenselianStalks.stalks` gives this condition at each point of `S`.
 -/
 
 @[expose] public section
@@ -46,10 +48,5 @@ namespace AlgebraicGeometry.Scheme
 /-- A scheme whose structure-sheaf stalks are all strictly henselian local rings. -/
 class HasStrictlyHenselianStalks (S : Scheme.{u}) : Prop where
   stalks : ∀ x : S, StrictHenselianLocalRing (S.presheaf.stalk x)
-
-/-- The defining stalk condition of `HasStrictlyHenselianStalks`. -/
-theorem HasStrictlyHenselianStalks.spec (S : Scheme.{u}) [HasStrictlyHenselianStalks S]
-    (x : S) : StrictHenselianLocalRing (S.presheaf.stalk x) :=
-  HasStrictlyHenselianStalks.stalks x
 
 end AlgebraicGeometry.Scheme

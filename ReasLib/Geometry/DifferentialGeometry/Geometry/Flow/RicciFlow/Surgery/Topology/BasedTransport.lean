@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LoopClass
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.BasepointGroup
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -71,7 +72,7 @@ def pathTransport (p : Path x y) : HomotopyGroup (Fin k) X x → HomotopyGroup (
 theorem pathTransport_pathTransportClass (p : Path x y) (c : GenLoop (Fin k) X x) :
     pathTransport p (Quotient.mk _ c) = pathTransportClass p c := rfl
 
-private theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
+protected theorem Internal.pathTransport_class_eq (n : ℕ) (p : Path x y)
     (a : HomotopyGroup (Fin (n + 1)) X x) :
     pathTransport (k := n + 1) p a = Topology.homotopyGroupTransport n p a := by
   induction a using Quotient.inductionOn with
@@ -81,13 +82,15 @@ private theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
 
 theorem pathTransport_one (p : Path x y) : pathTransport (k := k) p 1 = 1 := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n p]
+  rw [Internal.pathTransport_class_eq n p]
   exact (Topology.homotopyGroupBasepointMulEquiv n p).map_one
 
 theorem pathTransport_mul (p : Path x y) (a b : HomotopyGroup (Fin k) X x) :
     pathTransport p (a*b) = pathTransport p a * pathTransport p b := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n p, pathTransport_class_eq n p, pathTransport_class_eq n p]
+  rw [Internal.pathTransport_class_eq n p,
+    Internal.pathTransport_class_eq n p,
+    Internal.pathTransport_class_eq n p]
   exact Topology.homotopyGroupTransport_mul n p a b
 
 def pathTransportHom (p : Path x y) : HomotopyGroup (Fin k) X x →* HomotopyGroup (Fin k) X y :=
@@ -97,7 +100,7 @@ def pathTransportHom (p : Path x y) : HomotopyGroup (Fin k) X x →* HomotopyGro
 
 theorem pathTransport_bijective (p : Path x y) : Function.Bijective (pathTransport (k := k) p) := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [funext_iff.mpr (fun a => pathTransport_class_eq n p a)]
+  rw [funext_iff.mpr (fun a => Internal.pathTransport_class_eq n p a)]
   exact (Topology.homotopyGroupBasepointEquiv n p).bijective
 
 def pathTransportEquiv (p : Path x y) : HomotopyGroup (Fin k) X x ≃* HomotopyGroup (Fin k) X y :=
@@ -106,13 +109,15 @@ def pathTransportEquiv (p : Path x y) : HomotopyGroup (Fin k) X x ≃* HomotopyG
 theorem pathTransport_refl (a : HomotopyGroup (Fin k) X x) :
     pathTransport (Path.refl x) a = a := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n (Path.refl x)]
+  rw [Internal.pathTransport_class_eq n (Path.refl x)]
   exact Topology.homotopyGroupTransport_refl n a
 
 theorem pathTransport_trans (p : Path x y) (q : Path y z) (a : HomotopyGroup (Fin k) X x) :
     pathTransport (p.trans q) a = pathTransport q (pathTransport p a) := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n (p.trans q), pathTransport_class_eq n p, pathTransport_class_eq n q]
+  rw [Internal.pathTransport_class_eq n (p.trans q),
+    Internal.pathTransport_class_eq n p,
+    Internal.pathTransport_class_eq n q]
   exact (Topology.homotopyGroupTransport_trans n p q a).symm
 
 theorem pathTransport_natural {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
@@ -133,7 +138,7 @@ theorem pathTransport_independent [SimplyConnectedSpace X] (p q : Path x y) :
     pathTransport (k := k) p = pathTransport q := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
   funext a
-  rw [pathTransport_class_eq n p, pathTransport_class_eq n q]
+  rw [Internal.pathTransport_class_eq n p, Internal.pathTransport_class_eq n q]
   exact Topology.homotopyGroupTransport_path_independent n p q a
 
 section
@@ -183,28 +188,6 @@ private theorem collapsedCubeFactor_class (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) =
       hurewiczCubeClass c := rfl
 
-private theorem cubeClass_natural' {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
-    (c : GenLoop (Fin 3) X x) :
-    hurewiczCubeClass (genLoopPostcompose f c) =
-      integralHomologyMap 3 f (hurewiczCubeClass c) := by
-  let F : IntegralChains X ⟶ IntegralChains Y := integralChainsFunctor.map (TopCat.ofHom f)
-  have he :
-      (IntegralChains X).liftCycles (hurewiczCubeChain c) 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary c) ≫
-        (IntegralChains X).homologyπ 3 ≫ HomologicalComplex.homologyMap F 3 =
-      (IntegralChains Y).liftCycles (hurewiczCubeChain (genLoopPostcompose f c)) 2
-        ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary _) ≫
-        (IntegralChains Y).homologyπ 3 := by
-    rw [HomologicalComplex.homologyπ_naturality, ← CategoryTheory.Category.assoc,
-      HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : integralCoefficients ⟶ (IntegralChains Y).cycles 3 =>
-      k ≫ (IntegralChains Y).homologyπ 3)
-    apply (CategoryTheory.cancel_mono ((IntegralChains Y).iCycles 3)).1
-    simp only [HomologicalComplex.liftCycles_i]
-    exact hurewiczCubeChain_natural f c
-  exact (congrArg (fun k : integralCoefficients ⟶ IntegralHomology Y 3 =>
-    k (ULift.up 1)) he).symm
-
 private def collapsedCubeHomotopy {c : GenLoop (Fin 3) X x} {d : GenLoop (Fin 3) X y}
     (H : ContinuousMap.Homotopy c.val d.val) (p : Path x y)
     (hH : ∀ t w, w ∈ Cube.boundary (Fin 3) → H (t, w) = p t) :
@@ -235,7 +218,7 @@ private theorem integralHomologyMap_homotopic' {Y : Type u} [TopologicalSpace Y]
   obtain ⟨H⟩ := h
   exact @TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor (ModuleCat.{u} ℤ)
       _ _ _ (TopCat.of X) (TopCat.of Y) (TopCat.ofHom f) (TopCat.ofHom g) _ H
-        integralCoefficients n
+        integralSingularCoefficients n
 
 private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (Topology.genLoopTransport 2 p c) = hurewiczCubeClass c := by
@@ -252,12 +235,12 @@ private theorem hurewiczCubeClass_transport (p : Path x y) (c : GenLoop (Fin 3) 
         (collapsedCubeFactor_class (Topology.genLoopTransport 2 p c)).symm
     _ = integralHomologyMap 3 (collapsedCubeFactor (Topology.genLoopTransport 2 p c))
           (hurewiczCubeClass universalCollapsedLoop) :=
-        cubeClass_natural' _ _
+        DifferentialGeometry.Topology.hurewiczCubeClass_natural _ _
     _ = integralHomologyMap 3 (collapsedCubeFactor c)
           (hurewiczCubeClass universalCollapsedLoop) :=
         congrArg (fun k => k (hurewiczCubeClass universalCollapsedLoop)) hm.symm
     _ = hurewiczCubeClass (genLoopPostcompose (collapsedCubeFactor c) universalCollapsedLoop) :=
-        (cubeClass_natural' _ _).symm
+        (DifferentialGeometry.Topology.hurewiczCubeClass_natural _ _).symm
     _ = hurewiczCubeClass c := collapsedCubeFactor_class c
 
 end

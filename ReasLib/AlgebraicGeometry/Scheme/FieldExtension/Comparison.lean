@@ -84,7 +84,7 @@ theorem hom_toSource
     hom f i ≫ FieldExtension.toSource k K f =
       FieldExtension.toSource k L f := by
   change Scheme.AffineBaseChange.mapAlg f i ≫ pullback.fst f _ = pullback.fst f _
-  simp [Scheme.AffineBaseChange.mapAlg, Scheme.AffineBaseChange.map, pullback.lift_fst]
+  simp [Scheme.AffineBaseChange.mapAlg, Scheme.AffineBaseChange.map]
 
 /-- The field-extension comparison morphism is compatible with the extension-base projections. -/
 theorem hom_toBase
@@ -95,7 +95,7 @@ theorem hom_toBase
       FieldExtension.toBase k L f ≫ baseMap i := by
   change Scheme.AffineBaseChange.mapAlg f i ≫ pullback.snd f _ =
     pullback.snd f _ ≫ Spec.map (ofHom i.toRingHom)
-  simp [Scheme.AffineBaseChange.mapAlg, Scheme.AffineBaseChange.map, pullback.lift_snd]
+  simp [Scheme.AffineBaseChange.mapAlg, Scheme.AffineBaseChange.map]
 
 /-- The comparison morphism induced by the identity extension homomorphism is the identity. -/
 @[simp]

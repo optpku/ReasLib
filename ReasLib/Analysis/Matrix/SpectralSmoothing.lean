@@ -310,16 +310,16 @@ theorem logSumExp_eq_zero_dim :
 spectral value and that value plus μ log n, also in dimension zero. -/
 theorem bounds
     (μ : {μ : ℝ // 0 < μ}) (X : selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :
-    Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) ≤ logSumExpMaxEigenvalueSmoothing μ X ∧
+    Matrix.lambdaMax (X : Matrix (Fin n) (Fin n) ℝ) ≤ logSumExpMaxEigenvalueSmoothing μ X ∧
       logSumExpMaxEigenvalueSmoothing μ X ≤
-        Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) + (μ : ℝ) * Real.log (n : ℝ) := by
+        Matrix.lambdaMax (X : Matrix (Fin n) (Fin n) ℝ) + (μ : ℝ) * Real.log (n : ℝ) := by
   by_cases hzero : n = 0
   · subst hzero
     -- In the empty-dimensional case, both the spectrum and the smoothing value collapse to `0`.
     have hsmoothing : logSumExpMaxEigenvalueSmoothing μ X = 0 :=
       (logSumExpMaxEigenvalueSmoothing_eq μ X).trans (by simp)
-    have hgreatest : Matrix.greatestEigenvalue (X : Matrix (Fin 0) (Fin 0) ℝ) = 0 := by
-      simp [Matrix.greatestEigenvalue, spectrum.of_subsingleton, Real.sSup_empty]
+    have hgreatest : Matrix.lambdaMax (X : Matrix (Fin 0) (Fin 0) ℝ) = 0 := by
+      simp [Matrix.lambdaMax, spectrum.of_subsingleton, Real.sSup_empty]
     exact ⟨(hgreatest.trans hsmoothing.symm).le, hsmoothing.le.trans (by simp [hgreatest])⟩
   · let hX := (mem_iff_isSymm.mp X.property).isHermitian_of_real
     let e : Fin (Fintype.card (Fin n)) ≃ Fin n := Fintype.equivOfCardEq (Fintype.card_fin _)
@@ -382,12 +382,12 @@ theorem bounds
     have hsmoothing : logSumExpMaxEigenvalueSmoothing μ X = (μ : ℝ) * Real.log s :=
       logSumExpMaxEigenvalueSmoothing_eq μ X
     have hgreatest :
-        Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 :=
+        Matrix.lambdaMax (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 :=
       hX.greatestEigenvalue_eq_eigenvalues₀ i00.isLt
     constructor
     · -- The largest eigenvalue is controlled by the logarithm of the sum through the largest term.
       calc
-        Matrix.greatestEigenvalue (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 := hgreatest
+        Matrix.lambdaMax (X : Matrix (Fin n) (Fin n) ℝ) = lambda0 := hgreatest
         _ ≤ (μ : ℝ) * Real.log s := hlower_scaled
         _ = logSumExpMaxEigenvalueSmoothing μ X := hsmoothing.symm
     · -- The whole sum is at most `n` copies of the largest exponential term.

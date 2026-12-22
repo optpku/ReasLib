@@ -10,37 +10,18 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.CompiledGe
 namespace OAI
 
 noncomputable section
-namespace BalancedTransport.Effectivity.RationalConstant
-open BalancedTransport.Geometry Set
-
-lemma neg {x : ℝ} (h : RationalConstant x) : RationalConstant (-x) := by
-  obtain ⟨q,rfl⟩ := h; exact ⟨-q, by simp⟩
-
-lemma inv {x : ℝ} (h : RationalConstant x) : RationalConstant x⁻¹ := by
-  obtain ⟨q,rfl⟩ := h; exact ⟨q⁻¹, by simp⟩
-
-lemma div {x y : ℝ} (hx : RationalConstant x) (hy : RationalConstant y) : RationalConstant (x/y) := by
-  simpa only [div_eq_mul_inv] using hx.mul hy.inv
-
-lemma pow {x : ℝ} (h : RationalConstant x) (n : ℕ) : RationalConstant (x^n) := by
-  obtain ⟨q,rfl⟩ := h; exact ⟨q^n, by simp⟩
-
-end BalancedTransport.Effectivity.RationalConstant
-end
-
-noncomputable section
 namespace BalancedTransport.Effectivity
 open BalancedTransport.Geometry Set
 
 lemma elementary_motion_velocity {ι : Type*} [Fintype ι] {A B : BoxLayout ι} {safe : Set ι}
-    {η : ℝ} (hr : RationalConstant η) (Ar : RationalLayout A) {m : BoxMotion A B safe η}
+    {η : ℝ} (hr : RationalParameter η) (Ar : RationalLayout A) {m : BoxMotion A B safe η}
     (hm : ElementaryMotion m) (d : ℕ) : ElementaryField (fun _ : Fin d → ℝ => m.velocity) := by
   apply ElementaryField.sum Finset.univ
   intro i _
   have ht : ElementaryCurve (fun t : ℝ => 2*t-1/2) := by
     simpa using
-      ((ElementaryCurve.const (RationalConstant.nat 2)).mul ElementaryCurve.id).sub
-        (ElementaryCurve.const (RationalConstant.rat (1/2)))
+      ((ElementaryCurve.const (RationalParameter.ofNat 2)).mul ElementaryCurve.id).sub
+        (ElementaryCurve.const (RationalParameter.rat (1/2)))
   have hc : ElementaryField (fun _ : Fin d → ℝ => fun t _ => m.fieldCenter i t) :=
     fun k => ElementaryScalar.time.curve ((hm.1 i k).comp ht)
   have hw : ElementaryField (fun _ : Fin d → ℝ => fun t _ => m.fieldScale i t) :=
@@ -63,36 +44,36 @@ lemma elementary_motion_velocity {ι : Type*} [Fintype ι] {A B : BoxLayout ι} 
       · exact hh s ⟨by linarith,by linarith⟩
   · exact hr
 
-lemma rational_word {S : Type*} {r : ℝ} {digit : S → ℝ} (hr : RationalConstant r)
-    (hd : ∀s, RationalConstant (digit s)) (w : List S) : RationalConstant (Coding.word r digit w) := by
+lemma rational_word {S : Type*} {r : ℝ} {digit : S → ℝ} (hr : RationalParameter r)
+    (hd : ∀s, RationalParameter (digit s)) (w : List S) : RationalParameter (Coding.word r digit w) := by
   induction w with
-  | nil => exact RationalConstant.zero
+  | nil => exact RationalParameter.zero
   | cons a w ih => exact hr.mul ((hd a).add ih)
 
-lemma rational_origin (n : ℕ) : ∀i, RationalConstant (Coding.origin n i) := by
+lemma rational_origin (n : ℕ) : ∀i, RationalParameter (Coding.origin n i) := by
   intro i
   fin_cases i
-  · exact (RationalConstant.nat 4).mul (RationalConstant.nat n)
-  · exact RationalConstant.zero
-  · exact RationalConstant.zero
+  · exact (RationalParameter.ofNat 4).mul (RationalParameter.ofNat n)
+  · exact RationalParameter.zero
+  · exact RationalParameter.zero
 
 lemma rational_coding_layout {S ι : Type*} {r : ℝ} {digit : S → ℝ} {o : ι → Space}
-    (hr : RationalConstant r) (hd : ∀s, RationalConstant (digit s)) (ho : RationalCenters o)
+    (hr : RationalParameter r) (hd : ∀s, RationalParameter (digit s)) (ho : RationalCenters o)
     (u : ι → Fin 3 → List S) : RationalLayout (Coding.layout r digit o u) := by
   constructor
   · intro i k
-    exact ((ho i k).add (rational_word hr hd _)).add ((hr.pow _).div (RationalConstant.nat 2))
+    exact ((ho i k).add (rational_word hr hd _)).add ((hr.pow _).div (RationalParameter.ofNat 2))
   · intro i k
-    exact (hr.pow _).div (RationalConstant.nat 2)
+    exact (hr.pow _).div (RationalParameter.ofNat 2)
 
 lemma rational_sourceLayout {Q Γ : Type*} [Fintype Q] [Fintype Γ] [DecidableEq Q] [DecidableEq Γ]
     (M : Recorder.Machine Q Γ) : RationalLayout (Recorder.sourceLayout M) :=
-  rational_coding_layout (RationalConstant.nat _).inv (fun _ => RationalConstant.nat _)
+  rational_coding_layout (RationalParameter.ofNat _).inv (fun _ => RationalParameter.ofNat _)
     (fun _ => rational_origin _) _
 
 lemma rational_targetLayout {Q Γ : Type*} [Fintype Q] [Fintype Γ] [DecidableEq Q] [DecidableEq Γ]
     (M : Recorder.Machine Q Γ) : RationalLayout (Recorder.targetLayout M) :=
-  rational_coding_layout (RationalConstant.nat _).inv (fun _ => RationalConstant.nat _)
+  rational_coding_layout (RationalParameter.ofNat _).inv (fun _ => RationalParameter.ofNat _)
     (fun _ => rational_origin _) _
 
 theorem exists_elementary_guarded_template {Q Γ : Type*} [Fintype Q] [Fintype Γ]
@@ -108,7 +89,7 @@ theorem exists_elementary_guarded_template {Q Γ : Type*} [Fintype Q] [Fintype �
   have hp : (0 : ℝ) < (η : ℝ) := by exact_mod_cast hη
   obtain ⟨K,hK,hs⟩ := m.velocity_compact_support hp
   refine ⟨m.velocity,K,hK,m.velocity_jointSmooth,m.velocity_collars,hs,m.velocity_divergence,?_,
-    elementary_motion_velocity (RationalConstant.rat η) (rational_sourceLayout M) hm d⟩
+    elementary_motion_velocity (RationalParameter.rat η) (rational_sourceLayout M) hm d⟩
   intro r hr x hx
   let i : Recorder.ActiveRow M := ⟨r, (Recorder.mem_table M r).mpr hr⟩
   have hm : x ∈ (Recorder.sourceLayout M).solid i := by rwa [Recorder.sourceLayout_solid]

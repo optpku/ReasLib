@@ -649,6 +649,7 @@ section ConvexProblemContext
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {m : ℕ} (f : E → ℝ) (g : Fin m → E → ℝ) (xstar : E)
 
+omit [FiniteDimensional ℝ E] in
 /-- Membership in a weighted finite sum of subdifferentials yields explicit indexed subgradient witnesses. -/
 private theorem existsWeightedSubgradientFamily_of_mem_sum
     {m : ℕ} {g : Fin m → E → ℝ} {xstar : E}
@@ -698,6 +699,7 @@ private theorem subgradientInequality_of_mem_subdifferentialAt
   rw [mem_subdifferential, is_subgradient_at_coe_iff] at hphi'
   simpa using hphi' y
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 /-- A nonzero nonnegative multiplier vector has strictly negative weighted sum at a strict feasible point. -/
 private theorem weightedConstraintSum_lt_zero_of_strict_feasible
     {lambda : Fin m → ℝ} {x : E}
@@ -834,7 +836,7 @@ theorem exists_kkt_multiplier_of_isMinOn_of_slaters_condition
         (x := fun i ↦ mu i • phi i) hphi_scaled_mem
     rw [Set.mem_add]
     refine ⟨phi0, hphi0_mem, ∑ i : Fin m, mu i • phi i, hsum_mem, ?_⟩
-    simpa [hnormalized_sum]
+    simp [hnormalized_sum]
   · -- Complementary slackness survives the same normalization.
     intro i
     have hscaled :=

@@ -54,7 +54,7 @@ theorem strictifyOneBlock (γ : ℝ) (η ν : ZMod N → E) (hN : 2 ≤ N)
           (HasOrthogonalCyclicSymmetry η ν → HasOrthogonalCyclicSymmetry eta' nu') := by
   classical
   -- Local instance justification (proof-local temporary data): hN supplies NeZero N for the Fintype on ZMod N used by the cyclic Euclidean inner product, perturbation, and compression.
-  letI : NeZero N := ⟨by omega⟩
+  let : NeZero N := ⟨by omega⟩
   -- A sufficiently small positive scale preserves the original strict block.
   have positive_scale {P : ℝ → Prop} (h : ∀ᶠ ε in nhds (0 : ℝ), P ε) :
       ∃ ε : ℝ, ε ≠ 0 ∧ P ε := by

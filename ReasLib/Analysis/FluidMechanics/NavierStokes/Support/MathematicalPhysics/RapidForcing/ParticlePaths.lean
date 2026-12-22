@@ -137,7 +137,7 @@ theorem addressedVelocity_at_addressPath (M : Machine) (w : M.Input) (n m : ℕ)
     _ = _ := movingCurl_at_center _ _ _
 
 theorem addressedVelocity_at_loadingPath (M : Machine) (w : M.Input) {t : ℝ} (ht : t ≤ 1) :
-    let c := fun s => θ s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0
+    let c := fun s => OAI.transitionClock s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0
     addressedVelocity M w t (c t) = deriv c t := by
   dsimp
   unfold addressedVelocity

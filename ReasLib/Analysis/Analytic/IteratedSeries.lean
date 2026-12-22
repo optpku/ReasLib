@@ -112,7 +112,7 @@ lemma FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_apply
   calc
     ((p.iteratedFDerivSeries k n) (fun _ : Fin n => y)) (fun _ : Fin k => (1 : ℝ))
         = (((∏ i : Fin n, y) • (p.iteratedFDerivSeries k).coeff n) (fun _ : Fin k => (1 : ℝ))) := by
-            simpa [FormalMultilinearSeries.apply_eq_prod_smul_coeff]
+            simp [FormalMultilinearSeries.apply_eq_prod_smul_coeff]
     _ = (∏ i : Fin n, y) * (((p.iteratedFDerivSeries k).coeff n) (fun _ : Fin k => (1 : ℝ))) := by
           simp [smul_eq_mul]
     _ = y ^ n * (((p.iteratedFDerivSeries k).coeff n) (fun _ : Fin k => (1 : ℝ))) := by

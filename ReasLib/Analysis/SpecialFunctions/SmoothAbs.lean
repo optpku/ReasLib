@@ -112,7 +112,7 @@ theorem convexOn {ε : ℝ} (hε : 0 < ε) : ConvexOn ℝ Set.univ (smoothAbs ε
     (div_le_div_of_nonneg_right (sub_le_sub_left hxy ε) (by positivity : 0 ≤ 2 * ε))
   linarith
 
-private theorem eq_self_of_le_aux {ε x : ℝ} (hε : 0 < ε) (hx : ε ≤ x) :
+theorem eq_self_of_le {ε x : ℝ} (hε : 0 < ε) (hx : ε ≤ x) :
     smoothAbs ε x = x := by
   have hi : (∫ t in x..ε, smoothTransition ((ε - t) / (2 * ε))) = 0 := by
     calc
@@ -141,13 +141,10 @@ theorem neg {ε : ℝ} (hε : ε ≠ 0) (x : ℝ) : smoothAbs ε (-x) = smoothAb
 theorem eq_abs_of_le {ε x : ℝ} (hε : 0 < ε) (hx : ε ≤ |x|) : smoothAbs ε x = |x| := by
   rcases le_or_gt 0 x with hx0 | hx0
   · rw [abs_of_nonneg hx0] at hx ⊢
-    exact eq_self_of_le_aux hε hx
+    exact eq_self_of_le hε hx
   · rw [abs_of_neg hx0] at hx ⊢
     rw [← neg hε.ne' x]
-    exact eq_self_of_le_aux hε hx
-
-theorem eq_self_of_le {ε x : ℝ} (hε : 0 < ε) (hx : ε ≤ x) : smoothAbs ε x = x :=
-  (eq_abs_of_le hε (hx.trans (le_abs_self x))).trans (abs_of_nonneg (hε.le.trans hx))
+    exact eq_self_of_le hε hx
 
 theorem eq_neg_of_le {ε x : ℝ} (hε : 0 < ε) (hx : x ≤ -ε) : smoothAbs ε x = -x := by
   have hx0 : x ≤ 0 := by linarith

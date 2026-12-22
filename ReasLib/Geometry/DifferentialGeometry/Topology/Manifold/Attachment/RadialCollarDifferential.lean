@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.Manifold.Attachment
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem mfderiv_radialCollarOrientationMap {L B : ℝ} (hB : 0 < B)
     (q : S2 × Ico (0 : ℝ) B)
@@ -78,7 +78,7 @@ namespace DifferentialGeometry.Topology.Manifold.Attachment
 
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E1 := EuclideanSpace ℝ (Fin 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem mfderiv_sphere_linear_isometry_coe
     (A : E3 ≃ₗᵢ[ℝ] E3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)

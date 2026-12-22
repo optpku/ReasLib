@@ -41,9 +41,9 @@ theorem condExp_sq_error_decomposition [IsFiniteMeasure μ] (hm : m ≤ m0) {X Y
     ∫ ω, (X ω - Y ω) ^ 2 ∂μ =
       ∫ ω, (X ω - μ[X | m] ω) ^ 2 ∂μ + ∫ ω, (μ[X | m] ω - Y ω) ^ 2 ∂μ := by
   -- Local instance justification (defeq pin): lpMeas must use m0, the measurable space indexing μ.
-  letI : MeasurableSpace Ω := m0
+  let : MeasurableSpace Ω := m0
   -- Local instance justification (proof-local temporary data): Mathlib needs hm as a Fact to infer completeness and orthogonal projection for lpMeas.
-  letI : Fact (m ≤ m0) := ⟨hm⟩
+  let : Fact (m ≤ m0) := ⟨hm⟩
   let U : Submodule ℝ (Lp ℝ 2 μ) := lpMeas ℝ ℝ m 2 μ
   let X₂ : Lp ℝ 2 μ := hX.toLp X
   let Y₂ : Lp ℝ 2 μ := hY.toLp Y

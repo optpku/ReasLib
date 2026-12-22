@@ -50,10 +50,6 @@ structure ConeOver where
 
 namespace ConeOver
 
-/-- The structure morphism of a cone is affine. -/
-theorem isAffineHom (X : ConeOver S) : IsAffineHom X.π :=
-  X.affine
-
 /-- The chosen degree-zero identification attached to a cone. -/
 def degreeZeroIso (X : ConeOver S) :
     X.pushforwardGrading.degreePiece 0 ≅ SheafOfModules.unit S.ringCatSheaf :=

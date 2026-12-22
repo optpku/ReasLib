@@ -36,14 +36,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem rauch_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
 theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
@@ -55,13 +47,11 @@ theorem dist_le_arcLength (g : SmoothRiemannianMetric I M)
     exact intervalIntegral.integral_nonneg hab fun _ _ => Real.sqrt_nonneg _
   have h := Geodesic.riemannianEDist_le_arcLength (I := I) g hab hη
     fun t _ => hEnorm (η t) _
-  rw [← rauch_toReal_eq_dist (I := I)]
+  rw [← riemannianEDist_toReal_eq_dist (I := I)]
   calc (riemannianEDist I (η a) (η b)).toReal
       ≤ (ENNReal.ofReal (arcLength (I := I) g η a b)).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top h
     _ = arcLength (I := I) g η a b := ENNReal.toReal_ofReal hnn
-
-
 
 omit [ConnectedSpace M] in
 theorem exists_parallel_perp_unit_field
@@ -137,8 +127,6 @@ theorem exists_isParallelPerpUnitField
     exists_parallel_perp_unit_field (I := I) g hEnorm u w hw huw hL
   exact ⟨ξ, h0, h1, h2, h3, h4⟩
 
-
-
 def parallelShift (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (y : M) (u : TangentSpace I y)
     (ξ : ∀ t : ℝ, TangentSpace I (intrinsicGeodesic (I := I) g hEnorm y u t))
@@ -180,8 +168,6 @@ theorem parallelShift_zero_time (g : SmoothRiemannianMetric I M)
       (h • (show TangentSpace I z from w))) hτ0
   rw [hbase, expMapIntrinsic_def]
   exact intrinsicGeodesic_smul (I := I) g hEnorm y w h
-
-
 
 def HasParallelVariationLengthBound (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) : Prop :=

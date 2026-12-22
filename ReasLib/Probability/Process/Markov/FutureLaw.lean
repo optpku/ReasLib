@@ -77,6 +77,7 @@ of future times, including repeated times and the empty tuple. -/
         (P x : Measure Ω)]
         fun ω ↦ ∫ y, f (fun i ↦ y (t i)) ∂κ (X s ω)
 
+omit [Add I] [Zero I] [Preorder I] in
 /-- The projection of a path onto any finite family of its coordinates is measurable. -/
 private lemma measurable_pathCoordinateProjection {n : ℕ} (t : Fin n → I) :
     Measurable (fun y : I → E ↦ fun i ↦ y (t i)) := by
@@ -260,6 +261,7 @@ private lemma mapRestrict_eq_of_orderedTupleMap_eq
             rw [hmap t ht]
     _ = ν₂.map J.restrict := hmap₂
 
+omit [Add I] [Zero I] [LinearOrder I] in
 /-- A finite path measure is determined by its finite coordinate restrictions. -/
 private lemma measure_eq_of_mapRestrict_eq
     {ν₁ ν₂ : Measure (I → E)} [IsFiniteMeasure ν₁]
@@ -274,7 +276,7 @@ private lemma measure_eq_of_mapRestrict_eq
     intro J
     exact (hmap J).symm
   -- Local instance justification (proof-local temporary data): Projective-limit uniqueness requires the family of finite marginal instances induced by ν₁.
-  haveI : ∀ J : Finset I, IsFiniteMeasure (ν₁.map J.restrict) := fun _ ↦ inferInstance
+  have : ∀ J : Finset I, IsFiniteMeasure (ν₁.map J.restrict) := fun _ ↦ inferInstance
   -- Proof comment: `IsProjectiveLimit.unique` is the canonical owner theorem that reconstructs
   -- the whole path measure from its finite restrictions.
   exact MeasureTheory.IsProjectiveLimit.unique hν hρ
@@ -299,7 +301,7 @@ lemma kernelRowMass_univ_ae_one_of_orderedFormula
     -- constant-one test function.
     simpa [μ, t] using
       @hOrdered 0 (fun _ : Fin 0 → E ↦ (1 : ℝ)) measurable_const
-        (by simpa using Bornology.isBounded_singleton)
+        (by simp)
         t ht s x hs
   have hconst :
       μ[fun _ ↦ (1 : ℝ) | generatedFiltrationSpace X s] = fun _ ↦ (1 : ℝ) := by
@@ -316,9 +318,7 @@ lemma kernelRowMass_univ_ae_one_of_orderedFormula
         (fun ω ↦ ∫ y, (1 : ℝ) ∂κ (X s ω)) =ᵐ[μ]
           fun ω ↦ (κ (X s ω)).real Set.univ := by
       exact Filter.Eventually.of_forall fun ω ↦ by
-        simpa using
-          (MeasureTheory.integral_indicator_one (μ := κ (X s ω))
-            (s := Set.univ) MeasurableSet.univ)
+        simp
     exact hmass.symm.trans <| hordered_zero.symm.trans <| Filter.EventuallyEq.of_eq hconst
   -- Proof comment: once the real mass of the whole row is `1`, the row itself has total mass
   -- exactly `1`.
@@ -370,7 +370,7 @@ lemma restrictedFuturePathLaw_eq_mix
     rw [hρB_univ]
     exact (measure_lt_top μ B).ne
   -- Local instance justification (proof-local temporary data): The mixed measure is finite by the almost-everywhere row mass identity for this history event.
-  haveI : IsFiniteMeasure ρB := ⟨by
+  have : IsFiniteMeasure ρB := ⟨by
     simpa [lt_top_iff_ne_top] using hρB_univ_ne_top⟩
   have hOrderedTuples :
       ∀ {n : ℕ} (t : Fin n → I), StrictMono t →
@@ -410,7 +410,7 @@ lemma restrictedFuturePathLaw_eq_mix
         dsimp [ρB, κt]
         simpa using Measure.map_comp (((μ.restrict B).map (X s))) κ htupleProjection_meas
       -- Local instance justification (proof-local temporary data): Finiteness of the mixed tuple law transfers from the mapped restricted path law.
-      haveI : IsFiniteMeasure (κt ∘ₘ ((μ.restrict B).map (X s))) := by
+      have : IsFiniteMeasure (κt ∘ₘ ((μ.restrict B).map (X s))) := by
         rw [← hmap]
         infer_instance
       have hIndicatorInt :
@@ -452,9 +452,9 @@ lemma restrictedFuturePathLaw_eq_mix
                 exact congrArg (fun ν : Measure (Fin n → E) ↦ ν.real A) hrow
     refine Measure.ext fun A hA ↦ ?_
     have hleft_ne_top : (νB.map tupleProjection) A ≠ ⊤ := by
-      simpa using measure_lt_top (νB.map tupleProjection) A
+      simp
     have hright_ne_top : (ρB.map tupleProjection) A ≠ ⊤ := by
-      simpa using measure_lt_top (ρB.map tupleProjection) A
+      simp
     exact
       (MeasureTheory.measureReal_eq_measureReal_iff
         (μ := νB.map tupleProjection) (ν := ρB.map tupleProjection)
@@ -464,7 +464,7 @@ lemma restrictedFuturePathLaw_eq_mix
       ∀ J : Finset I, νB.map J.restrict = ρB.map J.restrict :=
     mapRestrict_eq_of_orderedTupleMap_eq hOrderedTuples
   -- Local instance justification (proof-local temporary data): Projective-limit uniqueness uses finiteness of the restricted path pushforward.
-  haveI : IsFiniteMeasure νB := by
+  have : IsFiniteMeasure νB := by
     dsimp [νB]
     infer_instance
   -- Proof comment: once the restricted future-path law and the mixed path-kernel law have the
@@ -518,9 +518,9 @@ lemma HasOrderedFutureFormula.toFuturePathFormula
         refine IntegrableOn.of_bound hμB hKernelIntegral_meas_ambient.aestronglyMeasurable C ?_
         filter_upwards [hrowMass.filter_mono ae_restrict_le] with ω hω
         have hωne : κ (X s ω) Set.univ ≠ ⊤ := by
-          simpa [hω]
+          simp [hω]
         -- Local instance justification (proof-local temporary data): The integral bound uses finiteness of this row, derived from the almost-everywhere mass identity.
-        haveI : IsFiniteMeasure (κ (X s ω)) := ⟨by
+        have : IsFiniteMeasure (κ (X s ω)) := ⟨by
           simpa [lt_top_iff_ne_top] using hωne⟩
         have hbound_row :
             ‖∫ y, f y ∂κ (X s ω)‖ ≤ C := by
@@ -537,7 +537,7 @@ lemma HasOrderedFutureFormula.toFuturePathFormula
             restrictedFuturePathLaw_eq_mix X P κ hX_meas hOrdered
               s x hs hB
         -- Local instance justification (proof-local temporary data): Bounded integrability uses finiteness of the restricted path pushforward.
-        haveI : IsFiniteMeasure νB := by
+        have : IsFiniteMeasure νB := by
           dsimp [νB]
           infer_instance
         have hf_νB_int : Integrable f νB := by
@@ -548,7 +548,6 @@ lemma HasOrderedFutureFormula.toFuturePathFormula
           exact hf_νB_int
         have hleft :
             ∫ ω in B, f (futurePath X s ω) ∂μ = ∫ y, f y ∂νB := by
-          change ∫ ω, f (futurePath X s ω) ∂(μ.restrict B) = ∫ y, f y ∂νB
           rw [show νB = (μ.restrict B).map (futurePath X s) by rfl]
           exact
             (MeasureTheory.integral_map hfuture_meas.aemeasurable
@@ -666,12 +665,11 @@ lemma pathLaw_eq_kernel_of_futurePathFormula_zero
     have huniv : ((μ.map pathMap).real Set.univ) = (κ x).real Set.univ :=
       hreal_of_measurable MeasurableSet.univ
     have huniv' : ((μ.map pathMap).real Set.univ) = 0 := by
-      simpa [MeasureTheory.Measure.real_def, htop] using huniv
+      simp [MeasureTheory.Measure.real_def, htop] at huniv
     have hmap_univ : ((μ.map pathMap).real Set.univ) = 1 := by
       have hmap_univ' : ((μ.map pathMap).real Set.univ) = μ.real Set.univ :=
         MeasureTheory.map_measureReal_apply hpathMap_meas MeasurableSet.univ
-      simpa [μ] using
-        hmap_univ'
+      simp [μ]
     have h10 : (1 : ℝ) = 0 := by
       have : ((μ.map pathMap).real Set.univ) = 0 := huniv'
       simp [hmap_univ] at this
@@ -870,7 +868,7 @@ private lemma restrictedSingleFutureLaw_eq_mix
       (((κu ∘ₘ ((μ.restrict B).map (X s))).real A)) =
         ∫ ω in B, ((κu (X s ω)).real A) ∂μ := by
     -- Local instance justification (proof-local temporary data): The real-mass comparison uses finiteness of this mixed law derived from the Markov transition.
-    haveI : IsFiniteMeasure (κu ∘ₘ ((μ.restrict B).map (X s))) := by
+    have : IsFiniteMeasure (κu ∘ₘ ((μ.restrict B).map (X s))) := by
       infer_instance
     have hIndicatorInt :
         Integrable indicatorA (κu ∘ₘ ((μ.restrict B).map (X s))) := by
@@ -922,9 +920,9 @@ private lemma restrictedSingleFutureLaw_eq_mix
             filter_upwards [hmarkov] with ω hω hωB
             exact hω
   have hleft_ne_top : (((μ.restrict B).map (X (u + s))) A) ≠ ⊤ := by
-    simpa using measure_lt_top (((μ.restrict B).map (X (u + s)))) A
+    simp
   have hright_ne_top : ((κu ∘ₘ ((μ.restrict B).map (X s))) A) ≠ ⊤ := by
-    simpa using measure_lt_top (κu ∘ₘ ((μ.restrict B).map (X s))) A
+    simp
   exact
     (MeasureTheory.measureReal_eq_measureReal_iff
       (μ := ((μ.restrict B).map (X (u + s))))
@@ -967,7 +965,7 @@ private lemma orderedFutureFormula_finOne
     congr 1
     funext i
     have hi : i = 0 := Subsingleton.elim i 0
-    simpa [stateObservable, u, futurePathCoordinates, hi]
+    simp [u, futurePathCoordinates, hi]
   have hkernel_eq :
       (fun ω ↦ ∫ y, f (fun i ↦ y (t i)) ∂κ (X s ω)) = fun ω ↦
         ∫ z, stateObservable z ∂transitionKernel κ u (X s ω) := by
@@ -1047,8 +1045,6 @@ private lemma orderedFutureFormula_finOne
         have hleft :
             ∫ ω in B, stateObservable (X (u + s) ω) ∂μ =
               ∫ z, stateObservable z ∂(((μ.restrict B).map (X (u + s)))) := by
-          change ∫ ω, stateObservable (X (u + s) ω) ∂(μ.restrict B) =
-            ∫ z, stateObservable z ∂(((μ.restrict B).map (X (u + s))))
           exact
             (MeasureTheory.integral_map (hX_meas (u + s)).aemeasurable
               hstateObservable_meas.aestronglyMeasurable).symm
@@ -1056,7 +1052,7 @@ private lemma orderedFutureFormula_finOne
             ∫ z, stateObservable z ∂(κu ∘ₘ (((μ.restrict B).map (X s)))) =
               ∫ ω in B, ∫ y, stateObservable y ∂κu (X s ω) ∂μ := by
           -- Local instance justification (proof-local temporary data): The bounded test is integrable under the mixed transition on this history event.
-          haveI : IsFiniteMeasure (κu ∘ₘ (((μ.restrict B).map (X s)))) := by
+          have : IsFiniteMeasure (κu ∘ₘ (((μ.restrict B).map (X s)))) := by
             infer_instance
           let κ₀ : Kernel Unit E := Kernel.const Unit (((μ.restrict B).map (X s)))
           have hcomp : (κu ∘ₖ κ₀) () = κu ∘ₘ (((μ.restrict B).map (X s))) := by
@@ -1097,6 +1093,7 @@ private lemma orderedFutureFormula_finOne
     _ =ᵐ[μ] fun ω ↦ ∫ y, f (fun i ↦ y (t i)) ∂κ (X s ω) :=
       Filter.EventuallyEq.of_eq hkernel_eq.symm
 
+omit mΩ mE in
 private lemma monotoneFutureTupleFactorsThroughOrderedImage
     {n : ℕ} (X : I → Ω → E) (s : I) {t : Fin n → I} (_ht : Monotone t) :
     let J : Finset I := Finset.univ.image t
@@ -1122,6 +1119,7 @@ private lemma monotoneFutureTupleFactorsThroughOrderedImage
 
 omit mE in
 
+omit [AddCommMonoid I] in
 private lemma monotonePathCoordinateProjectionFactorsThroughOrderedImage
     {n : ℕ} {t : Fin n → I} (_ht : Monotone t) :
     let J : Finset I := Finset.univ.image t
@@ -1150,6 +1148,7 @@ private lemma measurable_tuplePostcompose {m n : ℕ} (lift : Fin n → Fin m) :
   refine Measurable.of_eval fun i ↦ ?_
   exact measurable_pi_apply (lift i)
 
+omit mΩ mE [LinearOrder I] in
 private lemma futurePathCoordinates_succSplit {n : ℕ}
     (X : I → Ω → E) (s : I) (t : Fin (n + 2) → I) :
     futurePathCoordinates X s t =
@@ -1165,6 +1164,7 @@ private lemma futurePathCoordinates_succSplit {n : ℕ}
   · simp [futurePathCoordinates, Fin.snoc_castSucc]
   · simp [futurePathCoordinates, Fin.snoc_last]
 
+omit mE [AddCommMonoid I] [LinearOrder I] in
 private lemma pathCoordinateProjection_succSplit {n : ℕ} (t : Fin (n + 2) → I) :
     (fun y : I → E ↦ fun i ↦ y (t i)) =
       fun y ↦
@@ -1190,6 +1190,7 @@ private lemma measurable_tupleSnoc {n : ℕ} :
 
 variable [AddRightMono I]
 
+omit mΩ in
 private lemma measurable_futurePathCoordinates_atLastFiltration {n : ℕ}
     (X : I → Ω → E) {u : Fin (n + 1) → I} (hu : StrictMono u) (s : I) :
     Measurable[generatedFiltrationSpace X (u (Fin.last n) + s)] (futurePathCoordinates X s u) := by
@@ -1306,7 +1307,7 @@ private lemma restrictedFutureSuccSplitLaw_eq_compProdWithGap
           X (tPrev + s) ⁻¹' A := by
       ext ω
       simp [prefixTuple, tp, tPrev, futurePathCoordinates]
-    simp [histEvent, prefixEvent, hcoord, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm]
+    simp [histEvent, prefixEvent, hcoord, Set.inter_left_comm, Set.inter_comm]
   have hdt_shift : dt + (tPrev + s) = tLast + s := by
     -- Proof comment: shifting the predecessor-step identity by `s` identifies the final time.
     simpa [add_assoc] using congrArg (fun u : I ↦ u + s) hdt
@@ -1333,8 +1334,7 @@ private lemma restrictedFutureSuccSplitLaw_eq_compProdWithGap
               rw [Measure.restrict_apply (hsplitTupleMeas (hC.prod hD))]
               rw [Measure.restrict_apply hlastEventMeas]
               rw [hsplitEvent]
-              simp [histEvent, prefixEvent, lastEvent, Set.inter_assoc,
-                Set.inter_left_comm, Set.inter_comm]
+              simp [histEvent, prefixEvent, lastEvent, Set.inter_left_comm, Set.inter_comm]
       _ = ((transitionKernel κ dt) ∘ₘ ((μ.restrict histEvent).map (X (tPrev + s)))) D := by
             rw [hstepLaw]
       _ = ((transitionKernel κ dt) ∘ₘ
@@ -1646,7 +1646,7 @@ private lemma strictOrderedFutureFormula_of_markovWithGap
                 have htuple : futurePathCoordinates X 0 t ω' = fun i ↦ X (t i) ω' := by
                   funext i
                   simp [futurePathCoordinates]
-                simpa [htuple]
+                simp [htuple]
               calc
                 ∫ ω' in (Set.univ : Set Ω), f (futurePathCoordinates X 0 t ω') ∂
                     (P (X s ω) : Measure Ω)
@@ -1667,7 +1667,7 @@ private lemma strictOrderedFutureFormula_of_markovWithGap
                 have htuple : futurePathCoordinates X 0 tp ω' = fun i ↦ X (tp i) ω' := by
                   funext i
                   simp [futurePathCoordinates]
-                simpa [htuple]
+                simp [htuple]
               calc
                 ∫ ω' in (Set.univ : Set Ω), g (futurePathCoordinates X 0 tp ω') ∂
                     (P (X s ω) : Measure Ω)

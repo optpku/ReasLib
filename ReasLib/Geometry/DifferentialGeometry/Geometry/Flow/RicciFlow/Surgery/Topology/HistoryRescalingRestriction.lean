@@ -22,11 +22,6 @@ private theorem stageMetric_last (H : ObservedHistory.{u}) (t : ℝ) :
       else fun _ => H.initialMetric (Fin.last H.eventCount)) t := by
   simp only [stageMetric, Fin.lastCases_last]
 
-private theorem stageMetric_castSucc (H : ObservedHistory.{u})
-    (i : Fin H.eventCount) (t : ℝ) :
-    H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
-  simp only [stageMetric, Fin.lastCases_castSucc]
-
 theorem rescale_activeStage (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     (t : Icc (0 : ℝ) H.horizon) :
     (H.rescale r hr).activeStage
@@ -63,7 +58,7 @@ theorem rescale_stageMetric (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     let i' : Fin (H.rescale r hr).eventCount := i
     change (H.rescale r hr).stageMetric i'.castSucc t =
       scaleMetric r⁻¹ (inv_pos.mpr hr) (H.stageMetric i.castSucc (r * t))
-    rw [stageMetric_castSucc (H.rescale r hr) i' t, stageMetric_castSucc H i (r * t)]
+    rw [stageMetric_castSucc_apply (H := H.rescale r hr) i' t, stageMetric_castSucc_apply (H := H) i (r * t)]
     exact MetricCutCapEvent.rescale_incoming_metric (H.event i) r hr t
 
 theorem rescale_stageDomain (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
@@ -78,32 +73,6 @@ theorem rescale_stageDomain (H : ObservedHistory.{u}) (r : ℝ) (hr : 0 < r)
     ext t
     simp only [stageDomain, rescale, Fin.lastCases_castSucc,
       mem_Ico, mem_preimage, div_le_iff₀ hr, lt_div_iff₀ hr, mul_comm t r]
-
-private theorem stageDomain_eq_of_count_time {H K : ObservedHistory.{u}}
-    (hc : H.eventCount = K.eventCount) (hh : H.horizon = K.horizon)
-    (ht : ∀ j : Fin (H.eventCount + 1),
-      H.time j = K.time (Fin.cast (congrArg (· + 1) hc) j))
-    (j : Fin (H.eventCount + 1)) :
-    H.stageDomain j = K.stageDomain (Fin.cast (congrArg (· + 1) hc) j) := by
-  cases j using Fin.lastCases with
-  | last =>
-    have hj : Fin.cast (congrArg (· + 1) hc) (Fin.last H.eventCount) =
-        Fin.last K.eventCount := Fin.ext hc
-    have he := ht (Fin.last H.eventCount)
-    rw [hj] at he ⊢
-    simp only [stageDomain, Fin.lastCases_last]
-    exact congrArg₂ Icc he hh
-  | cast i =>
-    have hj : Fin.cast (congrArg (· + 1) hc) i.castSucc =
-        (Fin.cast hc i).castSucc := Fin.ext rfl
-    have hs : Fin.cast (congrArg (· + 1) hc) i.succ =
-        (Fin.cast hc i).succ := Fin.ext rfl
-    have hl := ht i.castSucc
-    have hu := ht i.succ
-    rw [hj] at hl ⊢
-    rw [hs] at hu
-    simp only [stageDomain, Fin.lastCases_castSucc]
-    exact congrArg₂ Ico hl hu
 
 theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     (r : ℝ) (hr : 0 < r) :
@@ -127,7 +96,7 @@ theorem restrict_rescale (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
     event_eq := fun _ => MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }
   intro j τ hτ
-  have hdom := stageDomain_eq_of_count_time hc rfl htime j
+  have hdom := Internal.stageDomain_eq_of_data S T hc rfl htime j
   have hτT : τ ∈ T.stageDomain (Fin.cast (congrArg (· + 1) hc) j) := by
     rw [← hdom]
     exact hτ

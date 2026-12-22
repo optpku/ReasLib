@@ -52,10 +52,10 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
   intro M _ _ _ _ _ D S delta kappa eps x t W hdelta K y hy nk
   have hdsq : delta ≤ (B + 1)⁻¹ ^ 2 := hdelta.trans (min_le_left _ _)
   have hdd : delta ≤ d := hdelta.trans (min_le_right _ _)
-  have hbuffer : B ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdsq
-    have heq : modelRadius ((B + 1)⁻¹ ^ 2) = B + 1 := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv]
+  have hbuffer : B ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdsq
+    have heq : Real.invSqrt ((B + 1)⁻¹ ^ 2) = B + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv]
     rw [heq] at hh
     linarith
   have hC2pos : 0 < C2 := zero_lt_one.trans_le hC2
@@ -74,7 +74,7 @@ theorem exists_windowed_spatial_neck_transfer_threshold_of_strongNeck
     (K.inside_ball hy).le.trans (ENNReal.ofReal_le_ofReal (by linarith))
   have houter : ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
       nk.map z ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta) := by
+        W.model.basepoint (Real.invSqrt delta) := by
     intro z hz
     have hscale := riemannianClosedBallOf_scaleMetric (W.model.S.scalar 0 y) nk.Q_pos
       (W.model.S.base.metric 0) y (R / Real.sqrt (W.model.S.scalar 0 y))

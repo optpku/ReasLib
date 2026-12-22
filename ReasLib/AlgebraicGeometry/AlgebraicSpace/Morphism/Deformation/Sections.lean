@@ -8,7 +8,11 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorUnit
 public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.CategoryTheory.MonoidalCategory.TensorPower

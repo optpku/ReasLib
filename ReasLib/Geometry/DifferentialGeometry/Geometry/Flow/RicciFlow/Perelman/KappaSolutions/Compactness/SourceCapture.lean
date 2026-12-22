@@ -5,9 +5,8 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaFixedCompactness
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +28,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
-
 
 theorem metricSourceCapture_of_convergesOn
     (X : ℕ → PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
@@ -67,7 +65,7 @@ theorem metricSourceCapture_of_convergesOn
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith
-  have hcap := ball_subset_image_of_metric_lower_crossModel (L.S.base.metric 0)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (L.S.base.metric 0)
     ((X (f i)).S.base.metric 0) (F.partialDiffeomorph i) L.basepoint hR hsqrt hK hsrc hlower
   have hbase : F.partialDiffeomorph i L.basepoint = (X (f i)).basepoint := F.basepoint_map i
   have hr' : r ≤ R / Real.sqrt 2 := by
@@ -85,7 +83,6 @@ theorem metricSourceCapture_of_convergesOn
     exact riemannianBallOf_mono _ _ hr' hy
   obtain ⟨z, hz, hzy⟩ := hcap hy'
   exact ⟨z, hsrc hz, hzy⟩
-
 
 theorem exists_ancientKappa_fixed_kappa_compactness_captured {kappa : ℝ}
     (hkappa : 0 < kappa)

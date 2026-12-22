@@ -2,6 +2,13 @@
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+The two ENNReal lemmas on half powers adapt the proofs from DifferentialGeometry.
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
@@ -13,6 +20,19 @@ import Mathlib.MeasureTheory.Integral.MeanInequalities
 public section
 
 open scoped ENNReal NNReal
+
+/-- Take the nonnegative square root of an extended-real bound, including at infinity. -/
+lemma ENNReal.le_rpow_half_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
+    x ≤ y ^ ((1 : ℝ) / 2) := by
+  calc
+    x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
+      rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
+      norm_num
+    _ ≤ y ^ ((1 : ℝ) / 2) := ENNReal.rpow_le_rpow h (by positivity)
+
+lemma ENNReal.rpow_half_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
+    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
+  rw [Real.sqrt_eq_rpow, ENNReal.ofReal_rpow_of_nonneg hS (by positivity)]
 
 /-- Remove a square in a nonnegative extended-real estimate before taking a real norm. -/
 lemma ENNReal.le_ofReal_sqrt_of_sq_le {x : ℝ≥0∞} {S : ℝ}

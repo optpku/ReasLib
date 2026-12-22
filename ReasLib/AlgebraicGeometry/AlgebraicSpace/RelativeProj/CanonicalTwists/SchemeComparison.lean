@@ -34,7 +34,7 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 /-- The affine open `U ⊂ Z` as a scheme over `S`. -/
 def affineOpenOver {Z : Over S} (U : Z.left.affineOpens) : Over S :=
-  openOver Z (U : Z.left.Opens)
+  Scheme.openOver Z (U : Z.left.Opens)
 
 /-- The underlying scheme of `affineOpenOver U` is the affine open `U`. -/
 theorem affineOpenOver_left {Z : Over S} (U : Z.left.affineOpens) :
@@ -49,7 +49,7 @@ instance affineOpenOver_isAffine {Z : Over S} (U : Z.left.affineOpens) :
 /-- The restricted morphism `U ⟶ X` associated to `g : Z ⟶ X`. -/
 def affineOpenHom {Z : Over S} (g : ofOver Z ⟶ X) (U : Z.left.affineOpens) :
     ofOver (affineOpenOver U) ⟶ X :=
-  ofOverMap (openOverι Z (U : Z.left.Opens)) ≫ g
+  ofOverMap (Scheme.openOverι Z (U : Z.left.Opens)) ≫ g
 
 section AffineScheme
 variable {T Z : Over S} (g : ofOver Z ⟶ X) (q : ofOver T ⟶ X)

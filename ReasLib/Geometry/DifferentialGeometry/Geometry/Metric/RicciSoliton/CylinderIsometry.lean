@@ -161,7 +161,7 @@ private theorem mfderiv_roundThreeCylinderCentralSliceInclusion
   rw [mfderiv_id, mfderiv_const]
   rfl
 
-private theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux
+private theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal
     (Φ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
         RoundThreeCylinder)
@@ -245,8 +245,8 @@ theorem roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
         (roundThreeCylinderHorizontal y 0 v)
         (roundThreeCylinderHorizontal y 0 w)) hmetric
   rw [Diffeomorph.pullbackMetric_inner,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux,
+    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal,
+    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal,
     roundThreeCylinderCentralSliceDiffeomorph_apply,
     roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal,
     roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal] at hinner
@@ -327,25 +327,6 @@ private theorem roundThreeCylinderShrinkerMetric_inner_vertical_horizontal
     mfderiv_fst_roundThreeCylinderVertical]
   have hzero := map_zero (roundTwoSphereShrinkerMetric.inner y)
   exact congrArg (fun L => L v) hzero
-
-private theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal
-    (Φ : RoundThreeCylinder
-      ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
-        RoundThreeCylinder)
-    (hpotential : ∀ x,
-      roundThreeCylinderShrinkerPotential (Φ x) =
-        roundThreeCylinderShrinkerPotential x)
-    (y : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1)
-    (v : TangentSpace (𝓡 2) y) :
-    mfderiv ((𝓡 2).prod 𝓘(Real, Real))
-        ((𝓡 2).prod 𝓘(Real, Real)) Φ (y, 0)
-          (roundThreeCylinderHorizontal y 0 v) =
-      roundThreeCylinderHorizontal
-        (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential y) 0
-        (mfderiv (𝓡 2) (𝓡 2)
-          (roundThreeCylinderCentralSliceDiffeomorph Φ hpotential) y v) := by
-  exact mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux
-    Φ hpotential y v
 
 private def roundThreeCylinderLineUnit :
     TangentSpace 𝓘(Real, Real) (0 : Real) :=

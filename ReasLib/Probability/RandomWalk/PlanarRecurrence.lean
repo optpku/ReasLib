@@ -9,7 +9,7 @@ module
 
 public import ReasLib.Analysis.Fourier.Lattice
 public import ReasLib.Probability.RandomWalk.LatticeRecurrence
-import ReasLib.Probability.RandomWalk.LatticeFourier
+import all ReasLib.Probability.RandomWalk.LatticeFourier
 import ReasLib.Probability.RandomWalk.IntegerRecurrence
 import ReasLib.Probability.RandomWalk.Markov
 import ReasLib.Probability.Kernel.TranslationMatrix
@@ -101,14 +101,6 @@ private lemma planarSecondMomentSummable
   simpa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (sq_nonneg _)] using
     (ENNReal.summable_toReal hsum_ne_top)
 
-/-- The coordinatewise lattice embedding preserves the additive
-origin. -/
-private lemma latticeEmbedding_zero (d : ℕ) :
-    latticeEmbedding (0 : LatticePoint d) = (0 : EuclideanSpace ℝ (Fin d)) := by
-  -- Proof comment: every coordinate of the embedded origin is zero.
-  ext i
-  simp [latticeEmbedding]
-
 /-- The coordinatewise lattice embedding is additive. -/
 private lemma latticeEmbedding_add {d : ℕ} (x y : LatticePoint d) :
     latticeEmbedding (x + y) = latticeEmbedding x + latticeEmbedding y := by
@@ -142,7 +134,7 @@ private lemma planarCharFun_mul_norm_le
     (t : EuclideanSpace ℝ (Fin 2)) :
     ‖(r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t‖ ≤ r := by
   -- Local instance justification (proof-local temporary data): the mapped step law is a probability measure by measurability of the lattice embedding.
-  letI : IsProbabilityMeasure (ν.toMeasure.map latticeEmbedding) := by
+  let : IsProbabilityMeasure (ν.toMeasure.map latticeEmbedding) := by
     simpa using
       Measure.isProbabilityMeasure_map
         (μ := ν.toMeasure)
@@ -228,7 +220,7 @@ private lemma stepLaw_eq_pure_zero_of_supportSpan_eq_bot
     -- Proof comment: once the support is exactly `{0}`, the origin carries total mass `1`.
     simpa [hsupp] using (ν.apply_eq_one_iff (0 : LatticePoint 2)).2 hsupp
   · -- Proof comment: off the support singleton, both PMFs vanish.
-    simp [hx, (ν.apply_eq_zero_iff x).2 (by simpa [hsupp, hx])]
+    simp [hx, (ν.apply_eq_zero_iff x).2 (by simp [hsupp, hx])]
 
 /-- The convolution walk driven by the zero step law stays at its
 starting point at every deterministic time. -/
@@ -258,7 +250,7 @@ private lemma latticeKernelPow_apply_eq_dirac_of_pure_zero
               (ν := (PMF.pure (0 : LatticePoint d)).toMeasure))
         _ = Measure.dirac x := by
           rw [ih]
-          simpa [PMF.toMeasure_pure] using (Measure.conv_dirac_zero (Measure.dirac x))
+          simp [PMF.toMeasure_pure]
 
 /-- A walk with zero increments has return mass one at every time, so the sum diverges. -/
 private lemma planarOriginMass_tsum_eq_top_of_stepLaw_eq_pure_zero
@@ -321,7 +313,7 @@ private lemma pmfMapSubtypeVal_apply
       by_cases hxy : y = x.1
       · exact (hx (Subtype.ext hxy.symm)).elim
       · simp [hxy]
-    · simpa [hy]
+    · simp [hy]
   · -- Proof comment: when `y ∉ s`, the fiber is empty, so every term in the pushforward sum
     -- vanishes.
     have hzero : ∑' a : s, (if y = ↑a then p a else 0) = 0 := by
@@ -371,8 +363,7 @@ private lemma supportSpanStepPMF_supportSpan_eq_top
           (supportSpanStepPMF ν).support =
           (PMF.map (supportSpan ν).subtype (supportSpanStepPMF ν)).support := by
             symm
-            simpa using
-              (PMF.support_map (f := (supportSpan ν).subtype) (p := supportSpanStepPMF ν))
+            simp
       _ = ν.support := by
             rw [supportSpanStepPMF_map_subtype_eq (ν := ν)]
   -- Proof comment: after pushing the restricted support back to `ℤ²`, we recover exactly the
@@ -404,7 +395,7 @@ private lemma supportSpanOriginLaw_map_subtype_eq
       -- Proof comment: at time `0`, both laws are Dirac masses at the additive origin.
       change Measure.map (supportSpan ν).subtype (Measure.dirac (0 : supportSpan ν)) =
         Measure.dirac (0 : LatticePoint 2)
-      simpa using Measure.map_dirac' (by fun_prop) (0 : supportSpan ν)
+      simp
   | n + 1 => by
       let κsub : Kernel (supportSpan ν) (supportSpan ν) :=
         Kernel.translate (supportSpanStepPMF ν).toMeasure
@@ -464,7 +455,7 @@ private lemma supportSpanOriginLaw_map_equiv_eq_integerOriginLaw
       -- Proof comment: at time `0`, the linear equivalence also sends the support-span origin to
       -- the integer origin.
       change Measure.map e.symm (Measure.dirac (0 : supportSpan ν)) = Measure.dirac (0 : ℤ)
-      simpa using Measure.map_dirac' (by fun_prop) (0 : supportSpan ν)
+      simp
   | n + 1 => by
       let κsub : Kernel (supportSpan ν) (supportSpan ν) :=
         Kernel.translate (supportSpanStepPMF ν).toMeasure
@@ -555,7 +546,7 @@ private lemma supportSpanOriginMass_eq_integerOriginMass
               have hpreimage :
                   e.symm ⁻¹' ({0} : Set ℤ) = ({0} : Set (supportSpan ν)) := by
                 ext z
-                simp [LinearEquiv.map_eq_zero_iff]
+                simp
               rw [hpreimage]
         _ = ((Kernel.translate
               (PMF.map e.symm.toEquiv (supportSpanStepPMF ν)).toMeasure ^ n) (0 : ℤ))
@@ -620,7 +611,7 @@ private lemma supportSpanOriginLaw_map_equiv_eq_latticeOriginLaw
       -- the planar origin.
       change Measure.map e.symm (Measure.dirac (0 : supportSpan ν)) =
         Measure.dirac (0 : LatticePoint 2)
-      simpa using Measure.map_dirac' (by fun_prop) (0 : supportSpan ν)
+      simp
   | n + 1 => by
       let κsub : Kernel (supportSpan ν) (supportSpan ν) :=
         Kernel.translate (supportSpanStepPMF ν).toMeasure
@@ -713,7 +704,7 @@ private lemma supportSpanOriginMass_eq_latticeOriginMass
               have hpreimage :
                   e.symm ⁻¹' ({0} : Set (LatticePoint 2)) = ({0} : Set (supportSpan ν)) := by
                 ext z
-                simp [LinearEquiv.map_eq_zero_iff]
+                simp
               rw [hpreimage]
         _ = ((Kernel.translate
               (PMF.map e.symm.toEquiv (supportSpanStepPMF ν)).toMeasure ^ n)
@@ -867,7 +858,7 @@ private lemma integerStepLaw_integrable_mean_zero_of_planarRankOne
   have hu_ne : u ≠ 0 := by
     intro hu
     have hone : (1 : ℤ) = 0 := by
-      exact e.injective (by simpa [u] using hu)
+      exact e.injective (by simp [u] at hu)
     exact one_ne_zero hone
   have hu_coord_nonzero : ∃ i : Fin 2, u.1 i ≠ 0 := by
     by_contra h
@@ -1127,7 +1118,7 @@ private lemma supportSpanEquiv_coordinateLinearForm
       (supportSpanEquivRealLinearMap_apply_latticeEmbedding_symm (ν := ν) (e := e) x).symm
   calc
     ((e.symm x i : ℤ) : ℝ) = (latticeEmbedding (e.symm x)) i := by
-      simp [latticeEmbedding]
+      simp
     _ = ((supportSpanEquivRealLinearEquiv e).symm (latticeEmbedding x.1)) i := by
       rw [hsymm]
     _ = ℓ (latticeEmbedding x.1) := by
@@ -1136,7 +1127,7 @@ private lemma supportSpanEquiv_coordinateLinearForm
       -- Proof comment: expand the linear functional on the Euclidean standard basis and collect
       -- the basis coefficients of `latticeEmbedding x.1`.
       rw [← B.sum_repr (latticeEmbedding x.1), map_sum]
-      simp [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+      simp [smul_eq_mul, mul_comm]
     _ = ∑ j : Fin 2, ℓ (B j) * (x.1 j : ℝ) := by
       refine Finset.sum_congr rfl ?_
       intro j hj
@@ -1368,7 +1359,7 @@ private lemma latticeEmbedding_single_eq_single (i : Fin 2) :
   by_cases hij : j = i
   · subst hij
     simp
-  · simp [latticeEmbedding, EuclideanSpace.basisFun_apply, hij]
+  · simp [hij]
 
 /-- The lattice embedding commutes with integer scalar
 multiplication. -/
@@ -1378,7 +1369,7 @@ private lemma latticeEmbedding_zsmul
   -- Proof comment: the embedding is coordinatewise, so integer scalar multiplication commutes
   -- with the cast into `ℝ²`.
   ext i
-  simp [latticeEmbedding, zsmul_eq_mul]
+  simp [latticeEmbedding]
 
 /-- The characteristic-function period set is closed under addition. -/
 private lemma add_mem_charFunPeriodSet
@@ -1428,7 +1419,7 @@ private lemma support_mem_charFunPeriodSet_of_charFun_eq_one
     latticeEmbedding z ∈ MeasureTheory.charFunPeriodSet t := by
   let μ : Measure (EuclideanSpace ℝ (Fin 2)) := ν.toMeasure.map latticeEmbedding
   -- Local instance justification (proof-local temporary data): the mapped step law is a probability measure by measurability of the lattice embedding.
-  letI : IsProbabilityMeasure μ := by
+  let : IsProbabilityMeasure μ := by
     simpa [μ] using
       Measure.isProbabilityMeasure_map
         (μ := ν.toMeasure)
@@ -1451,7 +1442,7 @@ private lemma support_mem_charFunPeriodSet_of_charFun_eq_one
       ({latticeEmbedding z} : Set (EuclideanSpace ℝ (Fin 2))) ⊆ (MeasureTheory.charFunPeriodSet t)ᶜ := by
     intro x hx
     have hxz : x = latticeEmbedding z := by simpa using hx
-    simpa [hxz, hzperiod]
+    simp [hxz, hzperiod]
   have hsingle_zero :
       μ ({latticeEmbedding z} : Set (EuclideanSpace ℝ (Fin 2))) = 0 :=
     measure_mono_null hsingle_subset hcompl_zero
@@ -1468,7 +1459,7 @@ private lemma support_mem_charFunPeriodSet_of_charFun_eq_one
       · intro hx
         exact latticeEmbedding_injective hx
       · intro hx
-        simpa [hx]
+        simp [hx]
     rw [hpreimage, PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton z)]
     exact bot_lt_iff_ne_bot.mpr ((PMF.mem_support_iff ν z).1 hz)
   exact (ne_of_gt hz_mass) hsingle_zero
@@ -1510,9 +1501,7 @@ private lemma planarCharFun_eq_one_only_at_zero_of_supportSpan_eq_top
   have hi_mem :
       latticeEmbedding (Pi.single i (1 : ℤ) : LatticePoint 2) ∈ MeasureTheory.charFunPeriodSet t := by
     apply supportSpan_mem_charFunPeriodSet_of_charFun_eq_one (ν := ν) (hφ := hφ)
-    simpa [hspan] using
-      (show (Pi.single i (1 : ℤ) : LatticePoint 2) ∈ (⊤ : Submodule ℤ (LatticePoint 2)) from
-        Submodule.mem_top)
+    simp [hspan]
   have hi_period : EuclideanSpace.single i (1 : ℝ) ∈ MeasureTheory.charFunPeriodSet t := by
     simpa [latticeEmbedding_single_eq_single i] using hi_mem
   obtain ⟨m, hm⟩ := MeasureTheory.mem_charFunPeriodSet_iff_exists_int.mp hi_period
@@ -1547,7 +1536,7 @@ private lemma one_sub_mul_planarCharFun_ne_zero_of_shell
     (hδt : δ ≤ ‖t‖) :
     (1 : ℂ) - (r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t ≠ 0 := by
   -- Local instance justification (proof-local temporary data): the mapped step law is a probability measure by measurability of the lattice embedding.
-  letI : IsProbabilityMeasure (ν.toMeasure.map latticeEmbedding) := by
+  let : IsProbabilityMeasure (ν.toMeasure.map latticeEmbedding) := by
     simpa using
       Measure.isProbabilityMeasure_map
         (μ := ν.toMeasure)
@@ -1611,8 +1600,7 @@ private lemma supportImageSpan_eq_top_of_supportSpan_eq_top
     | mem y hy =>
         exact Submodule.subset_span ⟨y, (PMF.mem_support_iff ν y).2 hy, rfl⟩
     | zero =>
-        simpa [S, latticeEmbedding_zero] using
-          (Submodule.zero_mem (Submodule.span ℝ S))
+        simp [S, latticeEmbedding_zero]
     | add y z _ _ hy hz =>
         simpa [S, latticeEmbedding_add] using
           (Submodule.add_mem (Submodule.span ℝ S) hy hz)
@@ -1628,9 +1616,7 @@ private lemma supportImageSpan_eq_top_of_supportSpan_eq_top
     intro i
     have hsingle :
         (Pi.single i (1 : ℤ) : LatticePoint 2) ∈ supportSpan ν := by
-      simpa [hspan] using
-        (show (Pi.single i (1 : ℤ) : LatticePoint 2) ∈ (⊤ : Submodule ℤ (LatticePoint 2)) from
-          Submodule.mem_top)
+      simp [hspan]
     -- Proof comment: full support span puts each lattice basis vector in the support span, so
     -- their Euclidean images lie in the real span of the embedded support atoms.
     simpa [S, EuclideanSpace.basisFun_apply, latticeEmbedding_single_eq_single i] using
@@ -1714,10 +1700,10 @@ private lemma existsSupportPair_spanTop_of_supportSpan_eq_top
       · refine Submodule.span_le.mpr ?_
         intro z hz
         rcases hz with ⟨x, hx, rfl⟩
-        simpa [h x hx]
+        simp [h x hx]
       · exact bot_le
     have htop_bot : (⊤ : Submodule ℝ (EuclideanSpace ℝ (Fin 2))) = ⊥ := by
-      simpa [himage_top] using hspan_bot
+      simp [himage_top] at hspan_bot
     exact top_ne_bot htop_bot
   obtain ⟨x, hx, hx0⟩ := hnonzero
   have hsecond_atom :
@@ -1744,7 +1730,7 @@ private lemma existsSupportPair_spanTop_of_supportSpan_eq_top
       simpa using finrank_span_singleton hx0
     have hambient_finrank :
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 := by
-      simpa using (Module.finrank_fin_fun (R := ℝ) (n := 2))
+      simp
     have : (1 : ℕ) = 2 := by
       calc
         1 = Module.finrank ℝ
@@ -1798,10 +1784,10 @@ private lemma weightedInnerSqCoercive_of_spanTop
       { toFun := fun t ↦ Real.sqrt (w i) * inner ℝ (v i) t
         map_add' := by
           intro x y
-          simp [inner_add_right, mul_add, add_mul]
+          simp [inner_add_right, mul_add]
         map_smul' := by
           intro a t
-          simp [inner_smul_right, mul_assoc, mul_left_comm, mul_comm] }
+          simp [inner_smul_right, mul_left_comm] }
   let A : EuclideanSpace ℝ (Fin D) →ₗ[ℝ] EuclideanSpace ℝ ι :=
     (WithLp.linearEquiv 2 ℝ (ι → ℝ)).symm.toLinearMap.comp B
   have hA_ker : LinearMap.ker A = ⊥ := by
@@ -1875,7 +1861,7 @@ private lemma weightedInnerSqCoercive_of_spanTop
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         have hwi : 0 ≤ w i := le_of_lt (hw i)
         have hAi : A t i = Real.sqrt (w i) * inner ℝ (v i) t := by
-          simpa [A, B] using show B t i = Real.sqrt (w i) * inner ℝ (v i) t by simp [B]
+          simp [A, B]
         rw [hAi, Real.norm_eq_abs, sq_abs, mul_pow, Real.sq_sqrt hwi]
   simpa [hA_norm_sq] using hbound_sq
 
@@ -1897,7 +1883,7 @@ private lemma planarCharFunExpSeriesSummable
       ‖(ν z).toReal • Complex.exp ((((inner ℝ (latticeEmbedding z) t : ℝ)) : ℂ) * Complex.I)‖
           = ‖(((ν z).toReal : ℂ) *
               Complex.exp ((((inner ℝ (latticeEmbedding z) t : ℝ)) : ℂ) * Complex.I))‖ := by
-                simp [smul_eq_mul]
+                simp
       _ = ‖((ν z).toReal : ℂ)‖ *
             ‖Complex.exp ((((inner ℝ (latticeEmbedding z) t : ℝ)) : ℂ) * Complex.I)‖ := by
               rw [norm_mul]
@@ -1958,7 +1944,7 @@ private lemma planarInner_eq_sum_coords
         t.ofLp 0 * (latticeEmbedding z).ofLp 0 by rfl]
   rw [show inner ℝ ((latticeEmbedding z).ofLp 1) (t.ofLp 1) =
         t.ofLp 1 * (latticeEmbedding z).ofLp 1 by rfl]
-  simp [latticeEmbedding, mul_comm]
+  simp [mul_comm]
 
 /-- The zero-drift hypothesis kills the weighted planar inner product
 against any fixed frequency vector. -/
@@ -2036,7 +2022,7 @@ private lemma expMulIRemainder_norm_le_quadratic (u : ℝ) :
       ‖Complex.exp ((u : ℂ) * Complex.I) - 1 - ((u : ℂ) * Complex.I)‖
           ≤ ‖((u : ℂ) * Complex.I)‖ ^ (2 : ℕ) := hquad
       _ = |u| ^ (2 : ℕ) := by
-            simp [Complex.norm_mul, RCLike.norm_ofReal]
+            simp
       _ = u ^ (2 : ℕ) := by rw [sq_abs]
       _ ≤ 3 * u ^ (2 : ℕ) := by
             nlinarith [sq_nonneg u]
@@ -2057,7 +2043,7 @@ private lemma expMulIRemainder_norm_le_quadratic (u : ℝ) :
                 _ = 2 := by
                       rw [Complex.norm_exp_ofReal_mul_I]
                       norm_num
-            · simp [Complex.norm_mul, RCLike.norm_ofReal]
+            · simp
     calc
       ‖Complex.exp ((u : ℂ) * Complex.I) - 1 - ((u : ℂ) * Complex.I)‖ ≤ 2 + |u| := hbound
       _ ≤ 3 * |u| ^ (2 : ℕ) := by
@@ -2318,7 +2304,7 @@ private lemma planarCharFunComplexDefect_le_quadratic_of_meanZero
     let u : ℝ := inner ℝ (latticeEmbedding z) t
     have hu_norm :
         ‖phase z‖ = |u| := by
-      simp [phase, u, Complex.norm_mul, RCLike.norm_ofReal]
+      simp [phase, u]
     have hu_abs :
         |u| ≤ ‖latticeEmbedding z‖ * ‖t‖ := by
       simpa [u, Real.norm_eq_abs] using
@@ -2338,8 +2324,7 @@ private lemma planarCharFunComplexDefect_le_quadratic_of_meanZero
     calc
       ‖remainderTerm z‖
         = (ν z).toReal * ‖Complex.exp (phase z) - 1 - phase z‖ := by
-            simp [remainderTerm, Real.norm_of_nonneg hcoeff_nonneg, mul_comm, mul_left_comm,
-              mul_assoc]
+            simp [remainderTerm, Real.norm_of_nonneg hcoeff_nonneg]
       _ ≤ (ν z).toReal * (3 * u ^ (2 : ℕ)) := by
             exact mul_le_mul_of_nonneg_left
               (by simpa [phase, u, hu_norm, sq_abs] using expMulIRemainder_norm_le_quadratic u)
@@ -2366,7 +2351,7 @@ private lemma planarCharFunComplexDefect_le_quadratic_of_meanZero
             (oneTerm z + (linearTerm z + remainderTerm z)) := by
               rw [planarCharFun_eq_tsum_exp]
               refine tsum_congr fun z ↦ ?_
-              simp [oneTerm, linearTerm, remainderTerm, phase, smul_eq_mul]
+              simp [oneTerm, linearTerm, remainderTerm, phase]
               ring
       _ = (∑' z : LatticePoint 2, oneTerm z) +
             ∑' z : LatticePoint 2, (linearTerm z + remainderTerm z) := by
@@ -2480,7 +2465,7 @@ private lemma planarCharFun_reDefect_lowerBound_near_zero
       simpa using finrank_span_singleton hx_embed_ne_zero
     have hambient_finrank :
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 := by
-      simpa using (Module.finrank_fin_fun (R := ℝ) (n := 2))
+      simp
     have : (1 : ℕ) = 2 := by
       calc
         1 = Module.finrank ℝ
@@ -2612,7 +2597,7 @@ private lemma planarCharFun_reDefect_lowerBound_near_zero
     let s : Finset (LatticePoint 2) := {x, y}
     calc
       defect x + defect y = Finset.sum s defect := by
-        simp [s, hxy_ne, add_comm]
+        simp [s, hxy_ne]
       _ ≤ ∑' z : LatticePoint 2, defect z := by
         exact hdefectSummable.sum_le_tsum s
           (fun z hz ↦ hdefect_nonneg z)
@@ -2750,7 +2735,7 @@ private lemma planarReciprocalRealPart_lowerBound_smallBall
     exact lt_of_lt_of_le (mul_pos hm_pos ha_pos) hz_re_lower
   have hz_ne_zero : z ≠ 0 := by
     intro hz0
-    have : z.re = 0 := by simpa [hz0]
+    have : z.re = 0 := by simp [hz0]
     exact hz_re_pos.ne' this
   have hz_normSq_pos : 0 < Complex.normSq z := Complex.normSq_pos.mpr hz_ne_zero
   have hcore :
@@ -2888,9 +2873,9 @@ private lemma planarAbelizedOriginMass_eq_complexReciprocalIntegral
   let F : ℕ → EuclideanSpace ℝ (Fin 2) → ℂ := fun n t ↦ ((r : ℂ) * φ t) ^ n
   let c : ℂ := (((2 * Real.pi : ℝ) ^ 2)⁻¹ : ℂ)
   -- Local instance justification (proof-local temporary data): the restricted measure is finite by the volume formula for the frequency cube.
-  letI : IsFiniteMeasure μ := by
+  let : IsFiniteMeasure μ := by
     refine ⟨?_⟩
-    simp [μ, measurableSet_latticeFrequencyCube, volume_latticeFrequencyCube]
+    simp [μ, volume_latticeFrequencyCube]
   have hF_meas : ∀ n : ℕ, AEStronglyMeasurable (F n) μ := by
     intro n
     dsimp [F, φ]
@@ -2908,7 +2893,7 @@ private lemma planarAbelizedOriginMass_eq_complexReciprocalIntegral
   have hF_int : ∀ n : ℕ, Integrable (F n) μ := by
     intro n
     refine Integrable.mono' (g := fun _ ↦ r ^ n) ?_ (hF_meas n) ?_
-    · simpa using (integrable_const (μ := μ) (r ^ n : ℝ))
+    · simp
     · filter_upwards [] with t
       exact hF_bound n t
   have hF_sum : Summable (fun n : ℕ ↦ ∫ t, ‖F n t‖ ∂μ) := by
@@ -2940,7 +2925,7 @@ private lemma planarAbelizedOriginMass_eq_complexReciprocalIntegral
                 = (r : ℂ) ^ n *
                     ((((Kernel.translate ν.toMeasure ^ n) (0 : LatticePoint 2)).real
                       ({0} : Set (LatticePoint 2)) : ℝ) : ℂ) := by
-                        simp [mul_comm, mul_left_comm, mul_assoc]
+                        simp [mul_comm]
             _ = (r : ℂ) ^ n *
                 (c * ∫ t in latticeFrequencyCube 2, φ t ^ n ∂volume) := by
                   rw [hmass]
@@ -2981,9 +2966,9 @@ private lemma planarAbelizedOriginMass_eq_reciprocalIntegral
           Complex.re ((1 - (r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t)⁻¹) ∂volume := by
   let μ : Measure (EuclideanSpace ℝ (Fin 2)) := volume.restrict (latticeFrequencyCube 2)
   -- Local instance justification (proof-local temporary data): the restricted measure is finite by the volume formula for the frequency cube.
-  letI : IsFiniteMeasure μ := by
+  let : IsFiniteMeasure μ := by
     refine ⟨?_⟩
-    simp [μ, measurableSet_latticeFrequencyCube, volume_latticeFrequencyCube]
+    simp [μ, volume_latticeFrequencyCube]
   have hRecipMeas :
       AEStronglyMeasurable
         (fun t : EuclideanSpace ℝ (Fin 2) ↦
@@ -3000,7 +2985,7 @@ private lemma planarAbelizedOriginMass_eq_reciprocalIntegral
         (fun t : EuclideanSpace ℝ (Fin 2) ↦
           (1 - (r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t)⁻¹) μ := by
     refine Integrable.mono' (g := fun _ ↦ (1 - r)⁻¹) ?_ hRecipMeas ?_
-    · simpa using (integrable_const (μ := μ) ((1 - r)⁻¹ : ℝ))
+    · simp
     · filter_upwards [] with t
       have hratio_le :
           ‖(r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t‖ ≤ r :=
@@ -3141,9 +3126,9 @@ private lemma planarReciprocalRealPart_integrableOnCube
       (volume.restrict (latticeFrequencyCube 2)) := by
   let μ : Measure (EuclideanSpace ℝ (Fin 2)) := volume.restrict (latticeFrequencyCube 2)
   -- Local instance justification (proof-local temporary data): the restricted measure is finite by the volume formula for the frequency cube.
-  letI : IsFiniteMeasure μ := by
+  let : IsFiniteMeasure μ := by
     refine ⟨?_⟩
-    simp [μ, measurableSet_latticeFrequencyCube, volume_latticeFrequencyCube]
+    simp [μ, volume_latticeFrequencyCube]
   have hRecipMeas :
       AEStronglyMeasurable
         (fun t : EuclideanSpace ℝ (Fin 2) ↦
@@ -3160,7 +3145,7 @@ private lemma planarReciprocalRealPart_integrableOnCube
         (fun t : EuclideanSpace ℝ (Fin 2) ↦
           (1 - (r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t)⁻¹) μ := by
     refine Integrable.mono' (g := fun _ ↦ (1 - r)⁻¹) ?_ hRecipMeas ?_
-    · simpa using (integrable_const (μ := μ) ((1 - r)⁻¹ : ℝ))
+    · simp
     · filter_upwards [] with t
       have hratio_le :
           ‖(r : ℂ) * charFun (ν.toMeasure.map latticeEmbedding) t‖ ≤ r :=
@@ -3251,10 +3236,10 @@ private lemma planarModelIntegrableOnSmallBall
       volume smallBall ≤ volume (latticeFrequencyCube 2) := by
         exact measure_mono fun t ht ↦ ht.1
       _ < ⊤ := by
-        simpa [volume_latticeFrequencyCube]
+        simp [volume_latticeFrequencyCube]
   let μ : Measure (EuclideanSpace ℝ (Fin 2)) := volume.restrict smallBall
   -- Local instance justification (proof-local temporary data): the restricted measure is finite by the local bound on the volume of the small ball.
-  letI : IsFiniteMeasure μ := by
+  let : IsFiniteMeasure μ := by
     refine ⟨?_⟩
     simpa [μ, hsmall_meas] using hsmall_lt_top
   have hf_meas : AEMeasurable f μ := by
@@ -3607,7 +3592,7 @@ private lemma planarModelSmallBallIntegral_eventually_ge_nat
         MeasureTheory.integral_iUnion_fintype
           (fun k ↦
             (MeasurableEquiv.toLp 2 (Fin 2 → ℝ)).measurableEmbedding.measurableSet_image.2 <| by
-              simp [box, coordBox])
+              simp [coordBox])
           hbox_pairwise hbox_int
     _ ≤ ∫ t in smallBall, f t ∂volume := hsmall_dominates
     _ = ∫ t in (latticeFrequencyCube 2 ∩ {t | ‖t‖ ≤ δ}),
@@ -3832,8 +3817,7 @@ private lemma planarOriginMass_tsum_eq_top_of_supportRank_eq_two
       intro z
       rw [show μ z = ENNReal.ofReal (μ z).toReal by
         exact (ENNReal.ofReal_toReal (PMF.apply_lt_top μ z).ne).symm]
-      simpa using
-        (ENNReal.ofReal_mul (p := ‖latticeEmbedding z‖ ^ 2) (q := (μ z).toReal) (sq_nonneg _)).symm
+      simp
     calc
       ∑' z : LatticePoint 2, ENNReal.ofReal (‖latticeEmbedding z‖ ^ 2) * μ z
         = ∑' z : LatticePoint 2,

@@ -318,7 +318,7 @@ theorem LowerScaleActionCoefficients.firstOrderCoefficientDifference_firstOrderA
     LowerScaleActionCoefficients.firstOrderAction, operatorFieldApplication_sub_left]
   module
 
-private theorem firstOrderActionThirdToSecondOrder_apply_ccTensorToHs
+theorem firstOrderActionThirdToSecondOrder_apply
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (A : LowerScaleActionCoefficients g)
     (W : SmoothCcTensor g 0 2) :
@@ -436,22 +436,6 @@ theorem firstOrderActionSecondToFirstOrder_apply_ccTensorToHs
   apply LinearMap.extendOfNorm_eq hdense2
   exact ⟨Cs * Real.sqrt Q, hspec A Q hQ hact⟩
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem covariantJetNormSq_iteratedCovGrad_one_le
-    (g : SmoothRiemannianMetric I M) {s : ℕ}
-    (W : SmoothCcTensor g 0 s) :
-    covariantJetNormSq (I := I) (M := M) g 1
-        (iteratedCovGrad (I := I) g 0 s 1 W) ≤
-      covariantJetNormSq (I := I) (M := M) g 2 W := by
-  have h0 := Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 s 1 0 W
-  have h1 := Analysis.Sobolev.norm_iteratedCovGrad_comp g 0 s 1 1 W
-  unfold covariantJetNormSq
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
-    Nat.reduceAdd] at h0 h1 ⊢
-  rw [h0, h1]
-  nlinarith [sq_nonneg ‖W‖]
-
 theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -507,7 +491,7 @@ theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
         covariantJetNormSq (I := I) (M := M) g 1
             (iteratedCovGrad (I := I) g 0 2 1 W) ≤ S ^ 2 := by
       rw [hSsq]
-      exact covariantJetNormSq_iteratedCovGrad_one_le (I := I) (M := M) g W
+      exact Internal.covariantJetNormSq_iteratedCovGrad_one_le (I := I) (M := M) g W
     have hY0 :
         ‖(⟨Y0⟩ : SmoothCcTensorH1 g 0 2)‖ ≤
           C0 * R0 * S := by
@@ -719,8 +703,8 @@ theorem exists_firstOrderAction_spectralSobolev_difference_bounds
         simp only [Function.comp_apply, L, P, ccToHsLin_apply,
           sub_apply]
         rw [hDhiCore,
-          firstOrderActionThirdToSecondOrder_apply_ccTensorToHs (I := I) (M := M) hDim g A W,
-          firstOrderActionThirdToSecondOrder_apply_ccTensorToHs (I := I) (M := M) hDim g B W,
+          firstOrderActionThirdToSecondOrder_apply (I := I) (M := M) hDim g A W,
+          firstOrderActionThirdToSecondOrder_apply (I := I) (M := M) hDim g B W,
           LowerScaleActionCoefficients.firstOrderCoefficientDifference_firstOrderAction (I := I) (M := M) A B W]
         simpa only [ccToHsLin_apply] using
           map_sub (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))

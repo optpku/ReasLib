@@ -62,7 +62,7 @@ theorem measurableSet_successRecord
     MeasurableSet (successRecord (Ξ := Ξ) (n := n) (m := m) K X) := by
   change MeasurableSet {z : stoppedAttemptFiniteObservableType Ξ n m K |
     ∀ k : Fin K, z.2.1 k.succ ∈ X}
-  rw [Set.setOf_forall]
+  rw [Set.ofPred_forall]
   exact MeasurableSet.iInter fun k ↦
     hX.preimage ((measurable_pi_apply k.succ).comp measurable_snd.fst)
 

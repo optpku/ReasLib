@@ -8,10 +8,12 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.RingTheory.DirectLimit.Algebra
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
 public import Mathlib.Algebra.Colimit.Ring
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Kähler differentials and directed limits
@@ -86,15 +88,7 @@ instance baseChangeModule (i : I) :
 
 end Stage
 
-/-- The ring map induced by a compatible family of stage maps. -/
-@[stacks 031G]
-abbrev ringHom
-    (hcomm :
-      ∀ ⦃i j : I⦄ (h : i ≤ j),
-        (algebraMap (R j) (S j)).comp (ρ i j h) =
-          (σ i j h).comp (algebraMap (R i) (S i))) :
-    Rlim →+* Slim :=
-  Ring.DirectLimit.map (fun i ↦ algebraMap (R i) (S i)) fun _ _ h ↦ hcomm h
+add_to_stacks 031G Ring.DirectLimit.Algebra.mapOfAlgebras
 
 /-- The Kähler differential module of the induced direct-limit ring map. -/
 @[stacks 031G]
@@ -104,7 +98,7 @@ abbrev target
         (algebraMap (R j) (S j)).comp (ρ i j h) =
           (σ i j h).comp (algebraMap (R i) (S i))) :
     ModuleCat Slim :=
-  CommRingCat.KaehlerDifferential (CommRingCat.ofHom (ringHom (ρ := ρ) (σ := σ) hcomm))
+  CommRingCat.KaehlerDifferential (CommRingCat.ofHom (Ring.DirectLimit.Algebra.mapOfAlgebras (ρ := ρ) (σ := σ) hcomm))
 
 /-- The direct-limit differential has its canonical module structure over the
 target direct-limit ring. -/

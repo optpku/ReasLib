@@ -41,9 +41,6 @@ variable (sq : Bicategory.PseudoPullbackCone z (f ≫ g))
 
 section FactorRightFunctorImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- The upper-left comparison after factoring the right edge of a dotted-arrow square. -/

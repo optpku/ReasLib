@@ -599,7 +599,6 @@ theorem exists_weakly_monotone_disks_tendsto_energy_in_embedding_neighborhood
     change (ψ₀ (2 / 3) : loopCircle) = ((2 / 3 : ℝ) : loopCircle)
     rw [hψ2]
 
-
 end DifferentialGeometry.Geometry
 
 end
@@ -651,7 +650,7 @@ theorem exists_weakly_monotone_disks_tendsto_energy_of_contMDiffOn
     intro t
     simp only [Γ, AddCircle.coe_add, AddCircle.coe_period, add_zero]
   have hΓdper : Function.Periodic (deriv Γ) 1 := by
-    simpa only [iteratedDeriv_one] using periodic_iteratedDeriv hΓper 1
+    simpa only [iteratedDeriv_one] using Function.Periodic.iteratedDeriv hΓper 1
   obtain ⟨B, hB, hBd⟩ := exists_bound_of_continuous_unit_periodic
     (hΓs.continuous_deriv (by simp)) hΓdper
   have hΓLip : LipschitzWith (Real.toNNReal B) Γ :=

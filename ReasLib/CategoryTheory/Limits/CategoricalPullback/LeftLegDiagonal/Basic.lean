@@ -79,9 +79,6 @@ def sndIso (P : CatCommSqOver F G U) :
 
 end map
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace iso.Implementation
 
 end iso.Implementation

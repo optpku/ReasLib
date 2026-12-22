@@ -184,7 +184,7 @@ theorem _root_.exists_indexed_convex_decomposition_of_mem_convexHull_biUnion
   by_cases hk : k = 0
   · subst hk
     have : False := by
-      simpa [convexHull_empty] using hq
+      simp [convexHull_empty] at hq
     exact False.elim this
   · let S : Finset (Fin n → ℝ) := Finset.univ.biUnion V
     have hqS : q ∈ convexHull ℝ (S : Set (Fin n → ℝ)) := by
@@ -262,7 +262,7 @@ theorem _root_.exists_indexed_convex_decomposition_of_mem_convexHull_biUnion
           intro y hy
           simp [hzero_weights y hy]
         -- Zero-mass fibers contribute nothing to the regrouped sum.
-        simpa [coeff, v, hci, hsum_smul_zero]
+        simp [coeff, v, hci, hsum_smul_zero]
       · have hsum_ne : ∑ y ∈ fiber i, w y ≠ 0 := by
           simpa [coeff] using hci
         -- Positive-mass fibers are rewritten through the center-of-mass identity.
@@ -323,8 +323,8 @@ private lemma exists_indexed_cone_decomposition_of_mem_coneHull_biUnion
         simpa [hyOwner] using howner_mem hySupport
       · intro y
         by_cases hy : owner y = i
-        · simp [Finsupp.filter_apply, hy, hcoeff_nonneg y]
-        · simp [Finsupp.filter_apply, hy]
+        · simp [hy, hcoeff_nonneg y]
+        · simp [hy]
     have hr_eq :
         ∀ i, r i = Finset.sum (coeff.support.filter (fun y ↦ owner y = i))
           (fun y ↦ coeff y • y) := by
@@ -445,9 +445,8 @@ private lemma approximant_mem_convexHull_iUnion
         -- The unscaled local vertex point is already in `P i` by adding the zero cone element.
         refine Set.mem_iUnion.2 ⟨i, ?_⟩
         rw [h_repr i]
-        refine ⟨v i, hv_mem i, 0, ?_, by simpa [z]⟩
-        simpa using (show (0 : Fin n → ℝ) ∈
-          (PointedCone.hull ℝ (R i : Set (Fin n → ℝ)) : Set (Fin n → ℝ)) from zero_mem _)
+        refine ⟨v i, hv_mem i, 0, ?_, by simp [z]⟩
+        simp
     | inr i =>
         -- The scaled ray correction remains in the same local cone because `η > 0`.
         refine Set.mem_iUnion.2 ⟨i, ?_⟩
@@ -469,7 +468,7 @@ private lemma approximant_mem_convexHull_iUnion
   -- Package the two source families into one finite convex combination indexed by `Fin k ⊕ Fin k`.
   refine mem_convexHull_of_exists_fintype w z hw_nonneg ?_ hz_mem ?_
   · simpa [w, Fintype.sum_sum_type] using hα_sum
-  · simpa [w, z, Fintype.sum_sum_type, add_assoc, add_left_comm, add_comm]
+  · simp [w, z, Fintype.sum_sum_type]
 
 /-- The positive support of the coefficient vector has a uniform positive
 lower bound. -/
@@ -552,7 +551,7 @@ private lemma approximant_error_eq_smul_drift
       Finset.sum I (fun i ↦ ((κ * η) • v i)) = Finset.sum I (fun i ↦ η • (κ • v i)) := by
         refine Finset.sum_congr rfl ?_
         intro i hi
-        simpa [smul_smul, mul_comm]
+        simp [smul_smul, mul_comm]
       _ = η • Finset.sum I (fun i ↦ κ • v i) := by
         simp [Finset.smul_sum]
   have hmain :
@@ -659,7 +658,7 @@ theorem closure_convexHull_iUnion_eq_convexHull_add_coneHull
       have hI_eq : I = ∅ := Finset.not_nonempty_iff_eq_empty.mp hI_empty
       have hcoeff_zero : ∀ i, coeff i = 0 := by
         intro i
-        have hi_not : i ∉ I := by simpa [hI_eq]
+        have hi_not : i ∉ I := by simp [hI_eq]
         have hnotpos : ¬ 0 < coeff i := by
           simpa [I] using hi_not
         exact le_antisymm (le_of_not_gt hnotpos) (hcoeff_nonneg i)

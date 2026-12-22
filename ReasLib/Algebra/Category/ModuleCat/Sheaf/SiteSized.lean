@@ -47,12 +47,12 @@ instance pushforwardIsRightAdjoint {C D : Type u} [Category.{v} C] [Category.{v}
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj R) :
     (SheafOfModules.pushforward.{max u v} φ).IsRightAdjoint := by
   -- Local instance justification (instance diamond): select the explicit site-sized presheaf extension adjunction.
-  letI := PresheafOfModules.SiteSized.pushforwardIsRightAdjoint φ.hom
+  let := PresheafOfModules.SiteSized.pushforwardIsRightAdjoint φ.hom
   -- Local instance justification (instance diamond): fix the proved plus-construction weak sheafification for this adjunction.
-  letI : HasWeakSheafify K AddCommGrpCat.{max u v} :=
+  let : HasWeakSheafify K AddCommGrpCat.{max u v} :=
     (inferInstance : HasSheafify K AddCommGrpCat.{max u v}).isRightAdjoint
   -- Local instance justification (instance diamond): use the locally-bijective criterion of the same plus construction.
-  letI : K.WEqualsLocallyBijective AddCommGrpCat.{max u v} := inferInstance
+  let : K.WEqualsLocallyBijective AddCommGrpCat.{max u v} := inferInstance
   exact (SheafOfModules.PullbackConstruction.adjunction φ).isRightAdjoint
 
 end SheafOfModules.SiteSized

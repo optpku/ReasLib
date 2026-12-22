@@ -528,7 +528,7 @@ public lemma summable_abs_of_eventually_sq_tail_decay
               positivity)
       _ = Finset.sum (Finset.Ico K (K + m + 1)) weighted := by
             rw [Finset.sum_Ico_eq_sum_range]
-            simp [weighted, add_assoc, add_comm, add_left_comm]
+            simp [weighted, add_assoc, add_comm]
       _ ≤ C := by
             simpa [weighted, add_assoc, add_comm, add_left_comm] using
               hC (K + m) (le_add_of_nonneg_right (Nat.zero_le m))

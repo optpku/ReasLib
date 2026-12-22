@@ -332,7 +332,7 @@ private theorem eventually_secondPartialOscillation_on_dyadicSegments
     have hk_lt : k < partitionBoundIndex dyadicPartitionSequence n T := Finset.mem_range.mp hk
     have hleftTime :
         dyadicPartitionSequence n k ∈ Set.Icc (0 : NNReal) T :=
-      partitionPoint_mem_Icc_of_lt_truncationBoundIndex dyadicPartitionSequence n k T hk_lt
+      TimePartition.point_mem_Icc_of_lt_boundIndex dyadicPartitionSequence n k T hk_lt
     have hrightTime :
         partitionNextPointUpTo dyadicPartitionSequence n k T ∈ Set.Icc (0 : NNReal) T :=
       partitionNextPointUpTo_mem_Icc_of_lt_partitionBoundIndex
@@ -355,9 +355,8 @@ private theorem eventually_secondPartialOscillation_on_dyadicSegments
               (dyadicPartitionSequence n k)
               (partitionNextPointUpTo dyadicPartitionSequence n k T) ≤
             ENNReal.ofReal η := by
-        exact
-          (edist_partitionPoint_partitionNextPointUpTo_le_truncationMesh
-            dyadicPartitionSequence n k T hk_lt).trans hn
+        exact (TimePartition.edist_nextPointUpTo_le_mesh
+          dyadicPartitionSequence n k T hk_lt).trans hn
       exact (edist_le_ofReal (le_of_lt hη_pos)).1 hedist
     have hendpoint : dist x y ≤ δ := by
       -- Proof comment: small mesh makes the dyadic endpoint values close in the state space.

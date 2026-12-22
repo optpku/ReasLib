@@ -41,21 +41,21 @@ theorem asFiber_mem_closedPoints_iff_moduleFinite_residueField
   · intro hx
     -- Local instance justification (proof-local temporary data): register the closed immersion
     -- derived from `hx` only for the adjacent finite-type argument.
-    letI : IsClosedImmersion (f.asFiberHom x) :=
+    let : IsClosedImmersion (f.asFiberHom x) :=
       IsClosedImmersion.of_isPreimmersion _ (by
         rw [f.range_asFiberHom x]
         exact hx)
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from the closed immersion only for the adjacent composition step.
-    haveI : LocallyOfFiniteType (f.asFiberHom x) := inferInstance
+    have : LocallyOfFiniteType (f.asFiberHom x) := inferInstance
     -- Local instance justification (proof-local temporary data): register the pullback-derived
     -- finite-type property only for the adjacent comparison step.
-    haveI : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+    have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
       change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
       infer_instance
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from the comparison equality only for the adjacent ring-map step.
-    haveI : LocallyOfFiniteType (Spec.map (f.residueFieldMap x)) := by
+    have : LocallyOfFiniteType (Spec.map (f.residueFieldMap x)) := by
       rw [← f.asFiberHom_fiberToSpecResidueField x]
       infer_instance
     have hft : (f.residueFieldMap x).hom.FiniteType :=
@@ -69,17 +69,17 @@ theorem asFiber_mem_closedPoints_iff_moduleFinite_residueField
       exact hfin
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from `hft` only for the adjacent composition step.
-    haveI : LocallyOfFiniteType (Spec.map (f.residueFieldMap x)) :=
+    have : LocallyOfFiniteType (Spec.map (f.residueFieldMap x)) :=
       HasRingHomProperty.Spec_iff.mpr hft
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from the comparison equality only for the adjacent cancellation step.
-    haveI : LocallyOfFiniteType
+    have : LocallyOfFiniteType
         (f.asFiberHom x ≫ f.fiberToSpecResidueField (f x)) := by
       rw [f.asFiberHom_fiberToSpecResidueField x]
       infer_instance
     -- Local instance justification (proof-local temporary data): register the finite-type
     -- property derived from the composite only for the adjacent closed-point image step.
-    haveI : LocallyOfFiniteType (f.asFiberHom x) :=
+    have : LocallyOfFiniteType (f.asFiberHom x) :=
       locallyOfFiniteType_of_comp (f.asFiberHom x)
         (f.fiberToSpecResidueField (f x))
     have h := (f.asFiberHom x).closedPoints_subset_preimage_closedPoints

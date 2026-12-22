@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.No
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Restriction.Distance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalNorm
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegion
 
 set_option autoImplicit false
 
@@ -59,20 +60,6 @@ private theorem activeStage_eq_of_time_mem (v : Icc (0 : ℝ) K.horizon)
   have hs : i.succ ≤ K.activeStage v := Fin.castSucc_lt_iff_succ_le.mp hlt
   have hle := (K.time_strictMono.monotone hs).trans (K.activeStage_time_le v)
   exact absurd (hnext i rfl) (not_lt.mpr hle)
-
-private theorem time_lt_succ_of_activeStage_eq_castSucc (v : Icc (0 : ℝ) K.horizon)
-    (i : Fin K.eventCount) (hi : K.activeStage v = i.castSucc) :
-    (v : ℝ) < K.time i.succ := by
-  have hval : (K.activeStage v).val < K.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := K.activeStage_before_next v hval
-  have he : (⟨(K.activeStage v).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (K.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
 
 private theorem exists_slab_of_mem_Icc {first last : Fin (K.eventCount + 1)} (hlt : first < last)
     {r : ℝ} (hr : r ∈ Icc (K.time first) (K.time last)) :
@@ -194,14 +181,6 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem normSq_le_of_sqrt_le_two_mul {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
-    (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
-    N ≤ (2 * C * M) ^ 2 := by
-  have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
-  have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
-  calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
-    _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-
 private theorem normSq_stageMetric_le_of_backwardPointTrace
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
@@ -234,11 +213,11 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace
     (fun h => absurd (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)) hne)
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
-  have hN := normSq_le_of_sqrt_le_two_mul (normSq0S_nonneg _ _ _ _) hC hs hscal hM
+  have hN := Internal.normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs hscal hM
   calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
     _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
 
-private theorem exists_window_point_of_edist_le {p : CutoffParameters}
+protected theorem Internal.exists_window_point_of_edist_le {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
     (hacc : p.modelAccuracy ≤ 1 / 2) (j : Fin H.eventCount)
@@ -605,7 +584,7 @@ theorem exists_cap_capture_of_ball_point_without_trace {p : CutoffParameters}
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  obtain ⟨x, hxn', hxeq⟩ := H.exists_window_point_of_edist_le records hcan hacc j b hsM hDstar
+  obtain ⟨x, hxn', hxeq⟩ := Internal.exists_window_point_of_edist_le H records hcan hacc j b hsM hDstar
     hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hr.le) hwin'
   have hzxc : As.point j.succ le_rfl hlj = ((records j).static b).window xz := hzc.trans hxz.symm

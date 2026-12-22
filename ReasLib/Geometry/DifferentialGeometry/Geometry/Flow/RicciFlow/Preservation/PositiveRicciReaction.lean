@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Components
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.Realization
 open DifferentialGeometry.Tensor.RSTensor
@@ -17,35 +18,25 @@ noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
-
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-def ricciSq3 (Ric : Fin 3 -> Fin 3 -> Real) (i j : Fin 3) : Real :=
-  ∑ k : Fin 3, Ric i k * Ric k j
-
-
 def ricciScal3 (Ric : Fin 3 -> Fin 3 -> Real) : Real :=
   ∑ i : Fin 3, Ric i i
-
-
-def ricciNorm3 (Ric : Fin 3 -> Fin 3 -> Real) : Real :=
-  ∑ i : Fin 3, ∑ j : Fin 3, Ric i j * Ric i j
 
 def ricciPresReact
     (Rm : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
     (Ric : Fin 3 -> Fin 3 -> Real) (i j : Fin 3) : Real :=
   2 * (∑ k : Fin 3, ∑ l : Fin 3, Rm i k j l * Ric k l) -
-    2 * ricciSq3 Ric i j
-
+    2 * DifferentialGeometry.Dim3Reaction.Rsq Ric i j
 
 def pinchReact
     (delta : Real)
     (Rm : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)
     (Ric : Fin 3 -> Fin 3 -> Real) (i j : Fin 3) : Real :=
   ricciPresReact Rm Ric i j -
-    2 * delta * (ricciNorm3 Ric * DifferentialGeometry.Geometry.Curvature.delta3 i j -
+    2 * delta * (DifferentialGeometry.Dim3Reaction.normSq Ric * DifferentialGeometry.Geometry.Curvature.delta3 i j -
       ricciScal3 Ric * Ric i j)
 
 def standardRmOfRic3
@@ -72,11 +63,10 @@ theorem pinchReact_add_g00
       pinchReact delta (standardRmOfRic3 Ric) Ric 0 0 =
         a * (2 * delta - 1) *
           (3 * Ric 0 0 - ricciScal3 Ric) := by
-  unfold pinchReact ricciPresReact ricciSq3 ricciNorm3 standardRmOfRic3
+  unfold pinchReact ricciPresReact DifferentialGeometry.Dim3Reaction.Rsq DifferentialGeometry.Dim3Reaction.normSq standardRmOfRic3
     DifferentialGeometry.Geometry.Curvature.delta3
   simp [Fin.sum_univ_three, ricciScal3]
   ring_nf
-
 
 theorem ricciReactNull
     (l1 l2 l3 : Real) (hnull : l1 = 0) :
@@ -84,13 +74,12 @@ theorem ricciReactNull
       (DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3) 0 0 =
       (l2 - l3) ^ 2 := by
   subst l1
-  unfold ricciPresReact ricciSq3 DifferentialGeometry.Geometry.Curvature.standardRmDiag3
+  unfold ricciPresReact DifferentialGeometry.Dim3Reaction.Rsq DifferentialGeometry.Geometry.Curvature.standardRmDiag3
     DifferentialGeometry.Geometry.Curvature.ricciDiag3
       DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
     DifferentialGeometry.Geometry.Curvature.delta3
   simp [Fin.sum_univ_three]
   ring
-
 
 theorem ricciReact_ge
     (l1 l2 l3 : Real) (hnull : l1 = 0) :
@@ -98,7 +87,6 @@ theorem ricciReact_ge
       (DifferentialGeometry.Geometry.Curvature.ricciDiag3 l1 l2 l3) 0 0 := by
   rw [ricciReactNull l1 l2 l3 hnull]
   positivity
-
 
 theorem pinchReactNull
     (delta l1 l2 l3 : Real)
@@ -125,7 +113,7 @@ theorem pinchReactNull
           (3 * delta ^ 2 * l1 + 3 * delta ^ 2 * l2 + 3 * delta ^ 2 * l3 +
             2 * delta * l1 - delta * l2 - delta * l3 + 2 * l1 - l2 - l3) := by
     dsimp [lhs, rhs]
-    unfold pinchReact ricciPresReact ricciSq3 ricciNorm3 ricciScal3
+    unfold pinchReact ricciPresReact DifferentialGeometry.Dim3Reaction.Rsq DifferentialGeometry.Dim3Reaction.normSq ricciScal3
       DifferentialGeometry.Geometry.Curvature.standardRmDiag3
         DifferentialGeometry.Geometry.Curvature.ricciDiag3
       DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
@@ -136,7 +124,6 @@ theorem pinchReactNull
     rw [hfactor, hrel]
     ring
   nlinarith
-
 
 theorem pinchReact_ge
     (delta l1 l2 l3 : Real)
@@ -166,7 +153,6 @@ def shiftRic1 (delta a b : Real) : Real := delta * shiftScal3 delta a b
 def shiftRic2 (delta a b : Real) : Real := a + delta * shiftScal3 delta a b
 def shiftRic3 (delta a b : Real) : Real := b + delta * shiftScal3 delta a b
 
-
 theorem shiftScal3_eq
     (delta a b : Real) (hdelta13 : delta < (1 : Real) / 3) :
     DifferentialGeometry.Geometry.Curvature.ricciEigenScalar3
@@ -181,7 +167,6 @@ theorem shiftScal3_eq
   field_simp [hden, hden']
   ring
 
-
 theorem shiftNull3
     (delta a b : Real) (hdelta13 : delta < (1 : Real) / 3) :
     shiftRic1 delta a b =
@@ -189,7 +174,6 @@ theorem shiftNull3
         (shiftRic1 delta a b) (shiftRic2 delta a b) (shiftRic3 delta a b) := by
   rw [shiftScal3_eq delta a b hdelta13]
   rfl
-
 
 theorem pinchShiftNull_ge
     (delta a b : Real)
@@ -212,7 +196,6 @@ def shiftReact3 (delta a b : Real) : Real :=
       (shiftRic1 delta a b) (shiftRic2 delta a b) (shiftRic3 delta a b))
     0 0
 
-
 theorem shiftReact3_nonneg
     (delta a b : Real)
     (hdelta13 : delta < (1 : Real) / 3) :
@@ -227,7 +210,6 @@ def shiftBlockS3 (a b c : Real) (i j : Fin 3) : Real :=
   else
     if j = 1 then c else b
 
-
 def shiftRicBlock3 (delta a b c : Real) (i j : Fin 3) : Real :=
   shiftBlockS3 a b c i j +
     delta * shiftScal3 delta a b * DifferentialGeometry.Geometry.Curvature.delta3 i j
@@ -236,7 +218,6 @@ def shiftReactBlock3 (delta a b c : Real) : Real :=
   pinchReact delta
     (standardRmOfRic3 (shiftRicBlock3 delta a b c))
     (shiftRicBlock3 delta a b c) 0 0
-
 
 theorem shiftReactBlock3_eq
     (delta a b c : Real) (hdelta13 : delta < (1 : Real) / 3) :
@@ -249,7 +230,7 @@ theorem shiftReactBlock3_eq
     have hsq : (1 - delta * 3) ^ 2 ≠ 0 := pow_ne_zero 2 hden'
     convert hsq using 1
     ring
-  unfold shiftReactBlock3 pinchReact ricciPresReact ricciSq3 ricciNorm3
+  unfold shiftReactBlock3 pinchReact ricciPresReact DifferentialGeometry.Dim3Reaction.Rsq DifferentialGeometry.Dim3Reaction.normSq
     standardRmOfRic3 shiftRicBlock3 shiftBlockS3 shiftScal3
     DifferentialGeometry.Geometry.Curvature.delta3
   simp [Fin.sum_univ_three, ricciScal3]
@@ -275,13 +256,6 @@ theorem shiftReactBlock3_nonneg_of_lt
       0 <= (1 - delta) * ((a - b) ^ 2 + 4 * c ^ 2) := by
     positivity
   exact add_nonneg hterm1 hterm2
-
-
-theorem shiftReactBlock3_nonneg
-    (delta a b c : Real)
-    (hdelta13 : delta < (1 : Real) / 3) :
-    0 <= shiftReactBlock3 delta a b c := by
-  exact shiftReactBlock3_nonneg_of_lt delta a b c hdelta13
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -415,7 +389,7 @@ theorem exists_nullOrthonormalBasis3At
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (basis i) (basis j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← (tangentMetricData (I := I) g x).realizes_inner
       (basis i) (basis j)]
     change D.inner (ob i) (ob j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
     rw [← hinner]
@@ -444,7 +418,6 @@ def shiftRic3At
     Tensor02At (I := I) (M := M) x :=
   A + (δ * shiftScalar3At (I := I) (M := M) δ g A) •
     metricTensorField (I := I) g x
-
 
 omit [IsManifold I 2 M] in
 theorem metricTrace_metric3
@@ -689,7 +662,6 @@ def tensorPairPermutationOneThreeZeroTwo : Equiv.Perm (Fin 4) where
     intro i
     fin_cases i <;> simp
 
-
 def tensor04Pair
     {x : M} (A B : Tensor02At (I := I) (M := M) x)
     (σ : Equiv.Perm (Fin 4)) :
@@ -876,13 +848,12 @@ theorem rm04Mid02At_apply
         (vec2 (I := I) K L) =
       Rm04 (vec4 (I := I) X K Y L) := by
   unfold rm04Mid02At
-  rw [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons]
-  rw [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons]
+  rw [DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons]
+  rw [DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons]
   rw [Tensor0SSpace.domDomCongr_apply]
   congr 1
   funext i
   fin_cases i <;> rfl
-
 
 def rm04MidCLMAt
     {x : M} (Rm04 : Tensor04At (I := I) (M := M) x) :
@@ -902,7 +873,6 @@ theorem rm04MidCLMAt_apply
       rm04Mid02At (I := I) (M := M) Rm04 X Y := by
   unfold rm04MidCLMAt rm04Mid02At
   rfl
-
 
 def inner02RightCLM
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -969,7 +939,6 @@ theorem rm04ContrRightCLM_apply
         (rm04Mid02At (I := I) (M := M) Rm04 X Y) := by
   rfl
 
-
 def rm04ContrCurried
     (g : SmoothRiemannianMetric I M) {x : M}
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -1020,7 +989,6 @@ def rm04ContrCurried
             c • inner02RightCLM (I := I) (M := M) g Ric
               (rm04Mid02At (I := I) (M := M) Rm04 X (m 0))
         rw [map_smul] }
-
 
 def rm04RicciContrAt
     (g : SmoothRiemannianMetric I M) {x : M}
@@ -1085,7 +1053,6 @@ def shiftNAt (delta : Real) : Tensor02ReactionAt (I := I) (M := M) :=
     ricciReaction3At (I := I) (M := M) g Ric -
       (2 * delta) •
         (RicNormSq • metricTensorField (I := I) g x - R • Ric)
-
 
 def shiftNRaw (delta : Real) : TwoTensorReaction (I := I) (M := M) :=
   Tensor02ReactionAt.toRawSymm (I := I) (M := M)
@@ -1163,7 +1130,7 @@ theorem ricciQuadAt_comp_orthonormal
     (i j : Fin 3) :
     ricciQuadAt (I := I) (M := M) g Ric
         (vec2 (I := I) (basis i) (basis j)) =
-      ricciSq3 (fun a b : Fin 3 =>
+      DifferentialGeometry.Dim3Reaction.Rsq (fun a b : Fin 3 =>
         Ric (vec2 (I := I) (basis a) (basis b))) i j := by
   rw [ricciQuadAt_apply]
   have hEnd :
@@ -1190,7 +1157,7 @@ theorem ricciQuadAt_comp_orthonormal
           (fun _ : Fin 1 => basis j) by
     funext q
     fin_cases q <;> rfl]
-  rw [← DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons
+  rw [← DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons
     (I := I) (M := M) (s := 1) Ric
       (∑ k : Fin 3,
         basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k
@@ -1204,13 +1171,13 @@ theorem ricciQuadAt_comp_orthonormal
             k •
             basis k))
         (fun _ : Fin 1 => basis j) =
-      ricciSq3
+      DifferentialGeometry.Dim3Reaction.Rsq
         (fun a b : Fin 3 => Ric (vec2 (I := I) (basis a) (basis b))) i j
   rw [map_sum]
-  simp [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons,
+  simp [DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons,
     finCons1_eq_vec2, smul_eq_mul]
   simp [ricciEnd_repr_orthonormal (I := I) (M := M) basis horth Ric,
-    ricciSq3]
+    DifferentialGeometry.Dim3Reaction.Rsq]
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] in
 theorem ricciNorm3_comp_orthonormal
@@ -1219,13 +1186,13 @@ theorem ricciNorm3_comp_orthonormal
     (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt (I := I) g x basis)
     (Ric : Tensor02At (I := I) (M := M) x) :
     inner0S (I := I) g x 2 Ric Ric =
-      ricciNorm3 (fun a b : Fin 3 =>
+      DifferentialGeometry.Dim3Reaction.normSq (fun a b : Fin 3 =>
         Ric (vec2 (I := I) (basis a) (basis b))) := by
   have hinv : MetricInverseInBasis (I := I) g x basis
     DifferentialGeometry.Geometry.Curvature.delta3 :=
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   rw [inner0S_two_eq_coord (I := I) g x basis DifferentialGeometry.Geometry.Curvature.delta3 hinv]
-  norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, ricciNorm3,
+  norm_num [Fin.sum_univ_three, DifferentialGeometry.Geometry.Curvature.delta3, DifferentialGeometry.Dim3Reaction.normSq,
     vec2, DifferentialGeometry.Geometry.Curvature.vec2]
   simp [fin2_const_eq_vec2, fin2_if_eq_vec2]
 
@@ -1560,7 +1527,7 @@ theorem shiftNRaw_null_symm_of_lt
     {G : Real -> SmoothRiemannianMetric I M} {U : Set Real} {delta : Real}
     (hdelta13 : delta < (1 : Real) / 3)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G
+    TensorNullEigenvectorCondition (I := I) (M := M) G
       (shiftNRaw (I := I) (M := M) delta) U := by
   intro t ht A x hsym hbilin hpsd v hv
   have hBout :
@@ -1602,16 +1569,6 @@ theorem shiftNRaw_null_symm_of_lt
     rw [heval]
     exact mul_nonneg (sq_nonneg r)
       (shiftReactBlock3_nonneg_of_lt delta a b c hdelta13)
-
-omit [IsManifold I 2 M] in
-theorem shiftNRaw_null_symm
-    {G : Real -> SmoothRiemannianMetric I M} {U : Set Real} {delta : Real}
-    (hdelta13 : delta < (1 : Real) / 3)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G
-      (shiftNRaw (I := I) (M := M) delta) U := by
-  exact shiftNRaw_null_symm_of_lt (I := I) (M := M)
-    (G := G) (U := U) hdelta13 hdim
 
 def tensor02FromBasis
     {x : M}
@@ -1692,7 +1649,6 @@ theorem tensor02_smul2
     simpa [h1left, h1right, smul_eq_mul] using h1
   rw [h1eq, h0eq]
   ring
-
 
 omit [IsManifold I 2 M] in
 theorem shiftNScaled

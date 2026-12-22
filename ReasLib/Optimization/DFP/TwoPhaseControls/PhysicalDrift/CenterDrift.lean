@@ -982,7 +982,7 @@ theorem centerResidualKernelFilledQuotient_eq_kernel_of_projectionTube
   · simp only [centerResidualKernelFilledQuotient, hweight, ite_eq_left]
   · have hres := centerResidual_eq_cubicKernel_of_projectionTube hscale hcover hkernel hθ hr
     have hweight' : θ.1 * r ^ (3 : ℕ) ≠ 0 := hweight
-    simp only [centerResidualKernelFilledQuotient, hweight, ite_false,
+    simp only [centerResidualKernelFilledQuotient, ite_false,
       centerBracketZeroFilledQuotient, hweight', hres, physicalCenterCubicWeight, smul_eq_mul]
     exact mul_div_cancel_left₀ _ hweight'
 

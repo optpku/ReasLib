@@ -88,12 +88,6 @@ theorem shrinking_scale_not_uniform :
     rw [le_div_iff₀ (by positivity : (0 : ℝ) < ((n : ℝ) + 1) ^ 2)] at hle
     linarith
 
-theorem windowedTerminalComparison_inhabited {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} (B : BackwardExtension L J) :
-    WindowedTerminalComparison B J B.solution.base.metric :=
-  terminalComparison_of_backwardExtension B
-
 end AncientExtensionAudit
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

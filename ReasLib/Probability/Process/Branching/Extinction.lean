@@ -347,7 +347,7 @@ theorem galtonWatson_fixedPoints_eq_extinctionProbability_or_one (p : PMF ℕ) (
       have hqEqOne :
           galtonWatsonExtinctionProbability p = 1 :=
         galtonWatson_fixedPoint_eq_one_of_no_mass_ge_two p hp1 hmass hLeast.1
-      simpa [hrEqOne, hqEqOne, Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp [hrEqOne, hqEqOne, Set.mem_singleton_iff]
   · intro hr
     -- The two advertised points are indeed fixed points in `[0,1]`.
     rcases hr with rfl | rfl
@@ -541,16 +541,12 @@ theorem galtonWatson_supercriticality_iff
                   rw [hfun]
             _ = deriv (fun z : ℝ ↦ (p 1).toReal * z) z := by simp
             _ = (p 1).toReal := by
-              simpa using deriv_const_mul (p 1).toReal (x := z) differentiableAt_id
+              simp
         have hConstTendsto :
             Filter.Tendsto
               (fun z : ℝ ↦ ENNReal.ofReal (deriv (probabilityGeneratingFunctionReal p) z))
               (𝓝[<] (1 : ℝ)) (𝓝 (ENNReal.ofReal ((p 1).toReal))) := by
-          simpa [hConst] using
-            (tendsto_const_nhds :
-              Filter.Tendsto
-                (fun _ : ℝ ↦ ENNReal.ofReal ((p 1).toReal))
-                (𝓝[<] (1 : ℝ)) (𝓝 (ENNReal.ofReal ((p 1).toReal))))
+          simp [hConst]
         have hlEq : l = ENNReal.ofReal ((p 1).toReal) := tendsto_nhds_unique hl hConstTendsto
         have hp1LeENN : p 1 ≤ 1 := by
           simpa [p.tsum_coe] using (ENNReal.le_tsum (f := fun n : ℕ ↦ p n) 1)

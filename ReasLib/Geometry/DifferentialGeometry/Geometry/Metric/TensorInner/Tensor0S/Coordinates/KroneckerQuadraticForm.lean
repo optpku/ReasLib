@@ -16,7 +16,7 @@ open scoped BigOperators
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-private lemma isHermitian_entry
+protected lemma Internal.isHermitian_entry
     {A : Matrix n n ℝ} (hA : A.IsHermitian) (i j : n) :
     A i j = ∑ k : n,
         (hA.eigenvectorUnitary : Matrix n n ℝ) i k *
@@ -58,7 +58,7 @@ theorem sum_posSemidef_mul_posSemidef_nonneg
   have hexp : ∀ i j : n, M i j * G i j =
       ∑ k, hM.isHermitian.eigenvalues k * (U i k * U j k * G i j) := by
     intro i j
-    rw [isHermitian_entry hM.isHermitian i j, Finset.sum_mul]
+    rw [Internal.isHermitian_entry hM.isHermitian i j, Finset.sum_mul]
     exact Finset.sum_congr rfl (fun k _ => by rw [hU]; ring)
   have hreorder : ∑ i, ∑ j, M i j * G i j =
       ∑ k, hM.isHermitian.eigenvalues k * (∑ i, ∑ j, U i k * U j k * G i j) := by

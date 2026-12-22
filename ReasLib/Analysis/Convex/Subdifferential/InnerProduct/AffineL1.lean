@@ -8,8 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import ReasLib.Analysis.Convex.SubdifferentialAffine
+public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Affine
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.L1
 
 /-!
@@ -51,20 +50,6 @@ private theorem l1Norm_convexOn : ConvexOn ℝ Set.univ (fun y : Em ↦ Euclidea
     simpa using! convexOn_univ_norm.comp_linearMap l1Map
   -- Unfolding `l1Map` recovers the Euclidean `ℓ₁` norm.
   simpa [EuclideanSpace.l1Norm, l1Map] using hconv
-
-/-- pulling back the Riesz functional of `w` along the Euclidean
-matrix map `A.toEuclideanLin` gives the Riesz functional of the transpose image
-`A.transpose.toEuclideanLin w`. -/
-private lemma dualMap_riesz_eq_riesz_transpose
-    (A : Matrix (Fin m) (Fin n) ℝ) (w : Em) :
-    (A.toEuclideanLin.dualMap (toDualMap ℝ Em w) : Module.Dual ℝ En) =
-      toDualMap ℝ En (A.transpose.toEuclideanLin w) := by
-  -- Compare the two dual functionals pointwise and rewrite the pairing through the adjoint.
-  ext x
-  have hAdj : A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint := by
-    simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
-  simpa [LinearMap.dualMap_apply, InnerProductSpace.toDualMap_apply_apply, hAdj] using
-    (A.toEuclideanLin.adjoint_inner_left x w).symm
 
 namespace InnerProductAffine
 
@@ -234,7 +219,6 @@ theorem transpose_sgn_mem_l1
   simpa using
     sign_vector_mem_l1CoordinateSubgradientVectors
       (fun i ↦ (A.toEuclideanLin x + b) i)
-
 
 end InnerProductAffine
 

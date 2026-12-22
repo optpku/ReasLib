@@ -15,7 +15,6 @@ public import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
 public import ReasLib.Analysis.Convex.FunctionScaling
 import ReasLib.Optimization.Algorithms.ProximalGradient.Stepsize
 import ReasLib.Algebra.Order.Ring.QuadraticError
-import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
 import ReasLib.Analysis.InnerProductSpace.Cocoercive
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -183,11 +182,6 @@ theorem gradient_mapping_lipschitz_at_smoothness_constant
     ring_nf
   rw [hcoeff]
   exact gradient_mapping_lipschitz hf_smooth L
-
-/-- For a proper lower semicontinuous convex penalty, the proximal set of the penalty
-scaled by `1/L` at the forward-gradient point is the singleton containing the proximal-gradient
-update, where `L > 0`. -/
-alias prox_gradient_operator_eq_singleton := _root_.prox_gradient_operator_real_eq_singleton_forward
 
 private theorem gradient_difference_sq_le_of_convex_l_smooth
     (f : E → ℝ) (L : PosReal)

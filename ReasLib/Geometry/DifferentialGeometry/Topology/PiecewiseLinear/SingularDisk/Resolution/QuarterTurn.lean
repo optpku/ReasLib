@@ -42,7 +42,7 @@ theorem mapsTo_crossQuarterTurn_prod {S : Set (ℝ × ℝ)} {I : Set ℝ}
   fun _ hp => ⟨hS hp.1, hp.2⟩
 
 theorem mapsTo_crossQuarterTurn_spliceSquare :
-    MapsTo (fun q : ℝ × ℝ => (-q.2, q.1)) spliceSquare spliceSquare := by
+    MapsTo (fun q : ℝ × ℝ => (-q.2, q.1)) Set.symmetricUnitSquare Set.symmetricUnitSquare := by
   rintro ⟨a, b⟩ ⟨ha, hb⟩
   refine ⟨?_, ha⟩
   rw [Set.mem_Icc] at hb ⊢

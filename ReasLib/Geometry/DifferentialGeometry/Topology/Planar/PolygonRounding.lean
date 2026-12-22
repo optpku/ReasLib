@@ -465,7 +465,6 @@ theorem PrePolygon.exists_normalized_finite_compact_vertex_rounding
   · exact P.regular_frontier_of_finite_replacement hD'.isClosed U K H
       (fun i => (hU i).1) (fun i => (hU i).2.1) hK hKU hH hreg hlocal hout
 
-
 theorem PrePolygon.exists_finite_compact_vertex_rounding
     {m : ℕ} (P : PrePolygon m) (O : ZMod (m + 3) → Set Plane)
     (hO : ∀ i, IsOpen (O i)) (hiO : ∀ i, P.vertex i ∈ O i) :
@@ -1800,32 +1799,6 @@ section
 open scoped Topology
 
 namespace Schoenflies
-
-private theorem mesh_erase_triangle_sides_of_not_mem
-    (M : LeanEval.Topology.ClassificationOfSurfaces.Moise.TriangleMesh)
-    (T : M.Triangle) {p : Plane} (hp : p ∉ M.triangleCarrier T.1) :
-    (p ∈ M.toPlaneComplex.support ↔ p ∈ (M.eraseTriangle T.1).toPlaneComplex.support) ∧
-    (p ∈ interior M.toPlaneComplex.support ↔
-      p ∈ interior (M.eraseTriangle T.1).toPlaneComplex.support) ∧
-    (p ∈ frontier M.toPlaneComplex.support ↔
-      p ∈ frontier (M.eraseTriangle T.1).toPlaneComplex.support) := by
-  have hclosed : IsClosed (M.triangleCarrier T.1) :=
-    (T.1.finite_toSet.image M.position).isClosed_convexHull ℝ
-  have hsplit := M.support_eq_eraseTriangle_union_triangleCarrier T.2
-  have heq (q : Plane) (hq : q ∉ M.triangleCarrier T.1) :
-      q ∈ M.toPlaneComplex.support ↔ q ∈ (M.eraseTriangle T.1).toPlaneComplex.support := by
-    rw [hsplit]
-    exact or_iff_left hq
-  have hs : M.toPlaneComplex.support =ᶠ[𝓝 p] (M.eraseTriangle T.1).toPlaneComplex.support := by
-    filter_upwards [hclosed.isOpen_compl.mem_nhds hp] with q hq
-    exact propext (heq q hq)
-  refine ⟨heq p hp, hs.mem_interior_iff, ?_⟩
-  rw [M.toPlaneComplex.isCompact_support.isClosed.frontier_eq,
-    (M.eraseTriangle T.1).toPlaneComplex.isCompact_support.isClosed.frontier_eq]
-  change (p ∈ M.toPlaneComplex.support ∧ p ∉ interior M.toPlaneComplex.support) ↔
-    (p ∈ (M.eraseTriangle T.1).toPlaneComplex.support ∧
-      p ∉ interior (M.eraseTriangle T.1).toPlaneComplex.support)
-  rw [heq p hp, hs.mem_interior_iff]
 
 end Schoenflies
 
@@ -3658,7 +3631,6 @@ open Set Metric
 open scoped ContDiff Manifold
 
 namespace Schoenflies
-
 
 theorem PrePolygon.exists_local_corner_replacement_isotopy_of_two_edge_free_triangle
     {m : ℕ} (P : PrePolygon m)

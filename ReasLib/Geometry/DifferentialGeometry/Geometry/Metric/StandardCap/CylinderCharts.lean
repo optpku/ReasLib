@@ -21,7 +21,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def initialPolarDiffeomorph (e : E3 ≃ₗᵢ[ℝ] E3) (a : ℝ) :
     PartialDiffeomorph IC (𝓡 3) (S2 × ℝ) E3 ∞ :=

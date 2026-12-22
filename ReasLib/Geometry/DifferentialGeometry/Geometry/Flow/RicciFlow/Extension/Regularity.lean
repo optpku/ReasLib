@@ -88,8 +88,6 @@ omit [CompactSpace M]
   [I.Boundaryless]
   [T2Space M]
   [SigmaCompactSpace M] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15"),
-  deprecated_arg hk _hk (since := "2026-12-15")]
 theorem chartGram_jet_set
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (_hJ : UniqueDiffOn ℝ J) (α : M)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -203,7 +201,6 @@ omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem ricciCont_of_joint [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (_hJ : UniqueDiffOn ℝ J)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -244,7 +241,6 @@ omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem rm04Cont_of_joint [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (_hJ : UniqueDiffOn ℝ J)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -289,7 +285,6 @@ omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem scalarCont_of_joint [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (_hJ : UniqueDiffOn ℝ J)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -320,7 +315,6 @@ theorem scalarCont_interior_of_chartGram [I.Boundaryless]
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem scalarTime_of_joint [I.Boundaryless]
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (_hJ : UniqueDiffOn ℝ J)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),

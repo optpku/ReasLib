@@ -79,7 +79,7 @@ theorem coordinateZeroFace_two_eq_singleton
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoSwap, hx00, hx01, hx10, hx11, ht_zero]
-      simpa [hx_eq]
+      simp [hx_eq]
     · intro hx
       rcases Set.mem_singleton_iff.1 hx with rfl
       exact ⟨twoSwap_mem_polytope, by norm_num [twoSwap]⟩
@@ -96,7 +96,7 @@ theorem coordinateZeroFace_two_eq_singleton
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoDiag, hx00, hx01, hx10, hx11, ht_one]
-      simpa [hx_eq]
+      simp [hx_eq]
     · intro hx
       rcases Set.mem_singleton_iff.1 hx with rfl
       exact ⟨twoDiag_mem_polytope, by norm_num [twoDiag]⟩
@@ -113,7 +113,7 @@ theorem coordinateZeroFace_two_eq_singleton
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoDiag, hx00, hx01, hx10, hx11, ht_one]
-      simpa [hx_eq]
+      simp [hx_eq]
     · intro hx
       rcases Set.mem_singleton_iff.1 hx with rfl
       exact ⟨twoDiag_mem_polytope, by norm_num [twoDiag]⟩
@@ -130,7 +130,7 @@ theorem coordinateZeroFace_two_eq_singleton
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoSwap, hx00, hx01, hx10, hx11, ht_zero]
-      simpa [hx_eq]
+      simp [hx_eq]
     · intro hx
       rcases Set.mem_singleton_iff.1 hx with rfl
       exact ⟨twoSwap_mem_polytope, by norm_num [twoSwap]⟩
@@ -169,7 +169,7 @@ theorem isExposed_singleton_twoDiag :
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoDiag, hx00', hx01, hx10, hx11, ht_one]
-      simpa [hx_eq]
+      simp [hx_eq]
   -- Rewriting the singleton as a maximizer set turns exposedness into the canonical mathlib fact.
   rw [hface]
   exact ContinuousLinearMap.toExposed.isExposed
@@ -209,7 +209,7 @@ theorem isExposed_singleton_twoSwap :
         rcases p with ⟨a, b⟩
         fin_cases a <;> fin_cases b <;>
           simp [twoSwap, hx00', hx01, hx10, hx11, ht_zero]
-      simpa [hx_eq]
+      simp [hx_eq]
   -- Rewriting the singleton as a maximizer set turns exposedness into the canonical mathlib fact.
   rw [hface]
   exact ContinuousLinearMap.toExposed.isExposed
@@ -279,7 +279,7 @@ theorem isFacetOf_coordinateZeroFace_two
     have hface_dim :
         Module.finrank ℝ (affineSpan ℝ (coordinateZeroFace 2 i j)).direction = 0 := by
       rw [coordinateZeroFace_two_eq_singleton]
-      by_cases hij : i = j <;> simp [hij, direction_affineSpan, vectorSpan_singleton]
+      by_cases hij : i = j <;> simp [hij]
     have hamb_dim :
         Module.finrank ℝ (affineSpan ℝ (polytope 2)).direction = 1 := by
       simpa using finrank_direction_affineSpan_polytope 2
@@ -296,7 +296,7 @@ theorem not_isFacetOf_polytope_one
     simpa using finrank_direction_affineSpan_polytope 1
   -- The codimension-one equation would force a natural number to satisfy `k + 1 = 0`.
   have : Module.finrank ℝ (affineSpan ℝ F).direction + 1 = 0 := by
-    simpa [hdim] using hcodim
+    simp [hdim] at hcodim
   omega
 
 /-- When `n = 2`, the facets of the assignment polytope are exactly the
@@ -332,7 +332,7 @@ theorem isFacetOf_polytope_two_iff
       · intro hx
         have hx_span : x ∈ affineSpan ℝ F := mem_affineSpan ℝ hx
         rw [hspan_eq, AffineSubspace.mem_affineSpan_singleton] at hx_span
-        simpa [hx_span]
+        simp [hx_span]
       · intro hx
         rcases Set.mem_singleton_iff.1 hx with rfl
         exact hx₀F
@@ -441,8 +441,7 @@ by
     simpa using div_pos hnm2_real_pos (pow_pos hnm1_real_pos _)
   have hcard_erase : ∀ a : Fin n, (Finset.univ.erase a).card = n - 1 := by
     intro a
-    simpa [Finset.card_univ, Fintype.card_fin] using
-      Finset.card_erase (s := Finset.univ) (a := a) (Finset.mem_univ a)
+    simp [Finset.card_univ, Fintype.card_fin]
   constructor
   · refine ⟨?_, coordinateZeroFaceWitness_apply_self i j⟩
     rw [mem_polytope_iff]
@@ -455,12 +454,7 @@ by
               Finset.sum (Finset.univ.erase j)
                 (fun c ↦ coordinateZeroFaceWitness n i j (i, c)) +
               coordinateZeroFaceWitness n i j (i, j) := by
-          simpa using
-            (Finset.sum_erase_add
-              (s := Finset.univ)
-              (f := fun c : Fin n ↦ coordinateZeroFaceWitness n i j (i, c))
-              (a := j)
-              (by simp)).symm
+          simp
         have hsum_row :
             Finset.sum (Finset.univ.erase j)
                 (fun c ↦ coordinateZeroFaceWitness n i j (i, c)) =
@@ -492,12 +486,7 @@ by
               Finset.sum (Finset.univ.erase j)
                 (fun c ↦ coordinateZeroFaceWitness n i j (r, c)) +
               coordinateZeroFaceWitness n i j (r, j) := by
-          simpa using
-            (Finset.sum_erase_add
-              (s := Finset.univ)
-              (f := fun c : Fin n ↦ coordinateZeroFaceWitness n i j (r, c))
-              (a := j)
-              (by simp)).symm
+          simp
         -- Every other row has one compensating `1 / (n - 1)` entry in column `j`.
         calc
           ∑ c : Fin n, coordinateZeroFaceWitness n i j (r, c) = _ := hdecomp
@@ -517,12 +506,7 @@ by
               Finset.sum (Finset.univ.erase i)
                 (fun r ↦ coordinateZeroFaceWitness n i j (r, j)) +
               coordinateZeroFaceWitness n i j (i, j) := by
-          simpa using
-            (Finset.sum_erase_add
-              (s := Finset.univ)
-              (f := fun r : Fin n ↦ coordinateZeroFaceWitness n i j (r, j))
-              (a := i)
-              (by simp)).symm
+          simp
         have hsum_col :
             Finset.sum (Finset.univ.erase i)
                 (fun r ↦ coordinateZeroFaceWitness n i j (r, j)) =
@@ -554,12 +538,7 @@ by
               Finset.sum (Finset.univ.erase i)
                 (fun r ↦ coordinateZeroFaceWitness n i j (r, c)) +
               coordinateZeroFaceWitness n i j (i, c) := by
-          simpa using
-            (Finset.sum_erase_add
-              (s := Finset.univ)
-              (f := fun r : Fin n ↦ coordinateZeroFaceWitness n i j (r, c))
-              (a := i)
-              (by simp)).symm
+          simp
         -- Every other column has one compensating `1 / (n - 1)` entry in row `i`.
         calc
           ∑ r : Fin n, coordinateZeroFaceWitness n i j (r, c) = _ := hdecomp
@@ -637,7 +616,7 @@ theorem le_coordinateZeroFaceWitness_of_ne
     simpa [coordinateZeroFaceWitness, hc] using hbackground_le_row_or_col
   · by_cases hc : c = j
     · simpa [coordinateZeroFaceWitness, hr, hc] using hbackground_le_row_or_col
-    · simpa [coordinateZeroFaceWitness, hr, hc]
+    · simp [coordinateZeroFaceWitness, hr, hc]
 
 /-- For `n ≥ 3`, the coordinate-zero face contains a point that is strictly positive
 at every other coordinate. -/
@@ -884,22 +863,6 @@ theorem direction_coordinateZeroFace_eq_tangentSpace_inf_ker
     (direction_coordinateZeroFace_le_tangentSpace_inf_ker hn i j)
     (tangentSpace_inf_ker_le_direction_coordinateZeroFace hn i j)
 
-/-- In `Fin n` with `n ≥ 2`, every index has a distinct companion. -/
-private theorem exists_distinct_index
-    {n : ℕ} (hn : 2 ≤ n) (i : Fin n) :
-    ∃ k : Fin n, k ≠ i := by
-  let k0 : Fin n := ⟨0, by omega⟩
-  let k1 : Fin n := ⟨1, by omega⟩
-  by_cases hi : i = k0
-  · refine ⟨k1, ?_⟩
-    intro hk
-    have : (1 : ℕ) = 0 := by
-      simpa [k0, k1] using congrArg Fin.val (hk.trans hi)
-    omega
-  · refine ⟨k0, ?_⟩
-    intro hk
-    exact hi hk.symm
-
 /-- For `n ≥ 3`, each coordinate-zero face of the assignment polytope
 is a facet. -/
 theorem isFacetOf_coordinateZeroFace_of_three_le
@@ -909,8 +872,9 @@ theorem isFacetOf_coordinateZeroFace_of_three_le
     isExposed_coordinateZeroFace_of_three_le hn i j, ?_⟩
   have htwo : 2 ≤ n := by
     omega
-  obtain ⟨r, hr⟩ := exists_distinct_index htwo i
-  obtain ⟨c, hc⟩ := exists_distinct_index htwo j
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr htwo
+  obtain ⟨r, hr⟩ := exists_ne i
+  obtain ⟨c, hc⟩ := exists_ne j
   let w : (Fin n × Fin n) → ℝ := Matrix.rectangleDirection n i r j c
   have hw_mem : w ∈ tangentSpace n := by
     -- A `2 × 2` rectangle move always stays inside the tangent space.
@@ -1200,7 +1164,7 @@ theorem exists_subset_coordinateZeroFace_of_isFacetOf
       _ = l xF := by
             calc
               (1 / N) * ∑ p : Fin n × Fin n, l xF = (1 / N) * (N * l xF) := by
-                simp [N, Finset.mul_sum]
+                simp [N]
               _ = l xF := by
                 field_simp [hN_ne]
   have hxbar_pos : ∀ q : Fin n × Fin n, 0 < xbar q := by

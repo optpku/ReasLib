@@ -7,14 +7,17 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SmallAtlas
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Restrict
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
@@ -49,19 +52,10 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The scheme over `S` underlying an object of the small étale site of `U`. -/
-def schemeEtaleOverObj {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) : Over S :=
-  Over.mk (W.hom ≫ U.hom)
-
 /-- The structure morphism of `schemeEtaleOverObj U W` is `W.hom ≫ U.hom`. -/
 theorem schemeEtaleOverObj_hom {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) :
     (schemeEtaleOverObj U W).hom = W.hom ≫ U.hom :=
   rfl
-
-/-- The morphism `ofOver (schemeEtaleOverObj U W) ⟶ ofOver U` induced by `W.hom`. -/
-def schemeEtaleOverHom {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) :
-    schemeEtaleOverObj U W ⟶ U :=
-  Over.homMk W.hom rfl
 
 /-- The underlying scheme morphism of `schemeEtaleOverHom U W` is `W.hom`. -/
 theorem schemeEtaleOverHom_left {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) :
@@ -72,13 +66,5 @@ theorem schemeEtaleOverHom_left {S : Scheme.{u}} (U : Over S) (W : U.left.Etale)
 instance etale_schemeEtaleOverHom_left {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) :
     AlgebraicGeometry.Etale (schemeEtaleOverHom U W).left :=
   W.prop
-
-namespace Modules
-
-end Modules
-
-namespace QCoh
-
-end QCoh
 
 end AlgebraicGeometry.AlgebraicSpace

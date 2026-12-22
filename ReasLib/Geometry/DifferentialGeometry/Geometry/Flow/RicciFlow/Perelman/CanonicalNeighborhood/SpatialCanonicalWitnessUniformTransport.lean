@@ -52,8 +52,8 @@ theorem MetricComparisonOn.abs_metricScalarAt_sub_le_of_rm_bound
     intro a b c
     have hh := riemannOp_normSq_le_of_rmNormSq_le g y hB a b c
     refine (Real.sqrt_le_sqrt hh).trans (le_of_eq ?_)
-    rw [Real.sqrt_mul' _ (inner_self_nonneg g y c), Real.sqrt_mul' _ (inner_self_nonneg g y b),
-      Real.sqrt_mul' _ (inner_self_nonneg g y a), Real.sqrt_sq hK0]
+    rw [Real.sqrt_mul' _ (metric_inner_self_nonneg g y c), Real.sqrt_mul' _ (metric_inner_self_nonneg g y b),
+      Real.sqrt_mul' _ (metric_inner_self_nonneg g y a), Real.sqrt_sq hK0]
   have hdim : (Module.finrank ℝ ThreeSpace : ℝ) = 3 := by
     rw [show Module.finrank ℝ ThreeSpace = 3 from finrank_euclideanSpace_fin]
     norm_num
@@ -161,7 +161,6 @@ theorem SpatialNeck.exists_scale_invariant_transport_tolerance {alpha Lam : ℝ}
     linarith)
   exact nk.exists_transport_of_local_comparisons hc F hcmp ha hsmall ht.le le_rfl horder rfl
     hout hUF
-
 
 omit [T2Space P] [SigmaCompactSpace P] in
 private theorem SpatialNeck.map_mem_closedBall_of_mem_window {g : SmoothRiemannianMetric I3 P}
@@ -288,7 +287,7 @@ private theorem ball_subset_image_of_comparison
     rw [heq] at hcm
     rw [Real.sq_sqrt hLsq.le, ← div_eq_inv_mul, le_div_iff₀ hpos]
     linarith
-  have hcap := ball_subset_image_of_metric_lower_crossModel g g' F x hR0pos hL hcpt0
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower g g' F x hR0pos hL hcpt0
     (hsub0.trans hUF) hlower
   have hrL : r ≤ (1 + m / 2) * r / Real.sqrt ((1 - δ)⁻¹) := by
     rw [le_div_iff₀ hL]
@@ -402,7 +401,6 @@ private theorem depth_image_of_comparison
     _ ≤ Real.sqrt (1 - δ) * metricDistance g x y :=
         mul_le_mul_of_nonneg_left (hdeep y hy) (Real.sqrt_nonneg _)
     _ ≤ metricDistance g' (F x) (F y) := hlow
-
 
 omit [SigmaCompactSpace N] in
 private theorem rm_image_le_of_comparison
@@ -595,7 +593,6 @@ private theorem exists_spatialCanonicalWitness_of_bounds {g' : SmoothRiemannianM
      alternative := A
      volume := fun _ => hvol
      gradient := hgrad }, hA, rfl⟩
-
 
 private theorem window_radius_real {r C1 C2 ai q qv : ℝ} (hq : 0 < q) (hqv : q ≤ C2 * qv)
     (hC2 : 1 ≤ C2) (hC1 : 0 ≤ C1) (hai : 0 < ai) (hr : r ≤ C1 / Real.sqrt q) :

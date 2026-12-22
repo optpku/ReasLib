@@ -20,7 +20,7 @@ to the supporting inequality.
 @[expose] public section
 
 /-- Continuous linear supports on a set. The base point need not belong to the set. -/
-@[expose] def subdifferentialWithinAt {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
+def subdifferentialWithinAt {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → ℝ) (s : Set E) (x : E) : Set (StrongDual ℝ E) :=
   {g | ∀ y∈s, f x+g (y-x)≤f y}
 

@@ -107,11 +107,11 @@ private theorem frobenius_norm_normalizedOuterProduct_le_one
 secant equation for `s` and `y` and minimizes the Frobenius norm of the change from `B`. -/
 theorem rankOneUpdate_isLeastChange
     (B : Matrix (Fin n) (Fin n) ℝ) (s y : EuclideanSpace ℝ (Fin n)) (hs : s ≠ 0) :
-    QuasiNewton.IsLeastChangeHessianUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖)
+    QuasiNewton.IsLeastChangeUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖)
       B (broydenRankOneUpdate B s y) s y := by
   refine ⟨?_, ?_⟩
   · -- The primitive Broyden rank-one update already satisfies the secant equation.
-    simpa [satisfiesQuasiNewtonEquationHessianForm] using
+    simpa [satisfiesQuasiNewtonEquation] using
       broydenRankOneUpdate_mulVec B s y hs
   · intro A hA
     let r : EuclideanSpace ℝ (Fin n) := y - Matrix.toEuclideanLin B s
@@ -147,14 +147,14 @@ secant equation for `s` and `y`. -/
 theorem eq_rankOneUpdate_iff_isLeastChange
     (B : Matrix (Fin n) (Fin n) ℝ) (s y : EuclideanSpace ℝ (Fin n)) (Bhat : Matrix (Fin n) (Fin n) ℝ) (hs : s ≠ 0) :
     Bhat = broydenRankOneUpdate B s y ↔
-      QuasiNewton.IsLeastChangeHessianUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖) B Bhat s y := by
+      QuasiNewton.IsLeastChangeUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖) B Bhat s y := by
   constructor
   · intro hEq
     rw [hEq]
     exact rankOneUpdate_isLeastChange B s y hs
   · intro hLeast
     have hBroyden :
-        QuasiNewton.IsLeastChangeHessianUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖)
+        QuasiNewton.IsLeastChangeUpdate (fun A : Matrix (Fin n) (Fin n) ℝ ↦ ‖A‖)
           B (broydenRankOneUpdate B s y) s y :=
       rankOneUpdate_isLeastChange B s y hs
     have hBhatLe :

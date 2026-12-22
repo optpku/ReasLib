@@ -196,18 +196,4 @@ theorem subset_support :
 
 end associatedPrimesOfModule
 
-namespace Module
-
-/-- The radical-based associated-prime set of a module lies in its support. -/
-theorem associatedPrimes_subset_support :
-    PrimeSpectrum.asIdeal ⁻¹' associatedPrimes R M ⊆ support R M :=
-  associatedPrimes.subset_support R M
-
-/-- The exact-annihilator associated-prime set of a module lies in its support. -/
-theorem associatedPrimesOfModule_subset_support :
-    PrimeSpectrum.asIdeal ⁻¹' associatedPrimesOfModule R M ⊆ support R M :=
-  associatedPrimesOfModule.subset_support R M
-
-end Module
-
 end

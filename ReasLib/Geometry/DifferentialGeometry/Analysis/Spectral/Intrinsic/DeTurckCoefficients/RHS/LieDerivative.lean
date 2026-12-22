@@ -54,12 +54,11 @@ private noncomputable def realizedDeTurckLiePathValue
       (le_max_left 0 (min s 1))
       (max_le zero_le_one (min_le_right s 1)))
     (deTurckVF (I := I)
-      (smoothRiemannianMetricToInfty (I := I)
-        (DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
-          (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-          (le_max_left 0 (min s 1))
-          (max_le zero_le_one (min_le_right s 1))))
-      (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w
+      (DifferentialGeometry.PDE.DeTurck.RicciLinearization.realizedMetricPath
+        (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+        (le_max_left 0 (min s 1))
+        (max_le zero_le_one (min_le_right s 1)))
+      g_bg) x v w
 
 noncomputable def linearizedDeTurckLieAt
     (g₀ g_bg : SmoothRiemannianMetric I M)
@@ -125,7 +124,6 @@ private theorem realizedDeTurckLiePathValue_eq_chartSum_on_Icc
     lieDerivMetricClm_apply, realizedDeTurckLieChartSum]
   rw [DifferentialGeometry.PDE.DeTurck.lieDerivMetric_apply]
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-  simp only [smoothRiemannianMetricToInfty]
   rw [DifferentialGeometry.PDE.DeTurck.lieDerivMetricMatrix_def_chart,
     DeTurckCoefficients.chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp
       (I := I)
@@ -198,15 +196,13 @@ theorem lieDerivMetricClm_realized_sub_eq_integral_linearizedDeTurckLie
     lieDerivMetricClm (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)
         (deTurckVF (I := I)
-          (smoothRiemannianMetricToInfty (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ))
-          (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w -
+          (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)
+          g_bg) x v w -
       lieDerivMetricClm (I := I)
         (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
         (deTurckVF (I := I)
-          (smoothRiemannianMetricToInfty (I := I)
-            (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ'))
-          (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w =
+          (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
+          g_bg) x v w =
       ∫ s in (0 : ℝ)..1,
         linearizedDeTurckLieAt (I := I) g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w s := by
   have hreg := realizedDeTurckLiePathValue_contDiffOn_Icc g₀ g_bg T T' hδ_lt hδ hδ'_lt hδ' x v w
@@ -424,7 +420,7 @@ theorem deTurckLieZeroOrderCoefficient_path_joint
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg +
         lieCorrectionZeroField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) := by
-  have h1 := deTurckLieCoeffField_metricPerturbationPath_jointSmooth
+  have h1 := deTurckLieCoeffField_metricPerturbationPath_jointContMDiff
     (I := I) g₀ T T' hδ hδ' g_bg
   have h2 := lieCorrectionZero_path_joint (I := I) g₀ T T' hδ hδ' g_bg
   exact JointlySmoothCcTensorFamily.add g₀ h1 h2
@@ -502,7 +498,7 @@ theorem realizedDeTurckLie_covariantJet_symmAbsorbed_permutations
       (deTurckLieZeroOrderCoefficient_path_joint (I := I) g₀ T T' hδ
         hδ' g_bg),
     jointlySmooth_symmAbsorbedCoeff (I := I) g₀ 1 _ σ'₁
-      (deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth (I := I) g₀ T T' hδ hδ' g_bg),
+      (deTurckLieFirstOrderCoeff_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ' g_bg),
     jointlySmooth_symmAbsorbedCoeff (I := I) g₀ 2 _ σ'₂
       (deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jointSmooth (I := I) g₀ T T' hδ hδ'),
     ?_⟩

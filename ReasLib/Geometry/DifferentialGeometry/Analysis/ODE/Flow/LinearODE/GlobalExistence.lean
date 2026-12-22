@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 
-
 noncomputable section
 
 open Set
@@ -19,18 +18,6 @@ namespace Flow
 section GlobalExistence
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
-
-theorem exists_linearODE_solution_of_short_at
-    {A : ℝ → (G →L[ℝ] G)} {c T M : ℝ}
-    (hT : 0 < T) (hM : 0 ≤ M) (hMT : M * T < 1)
-    (hA_cont : ContinuousOn A (Icc (c - T) (c + T)))
-    (hA_bd : ∀ t ∈ Icc (c - T) (c + T), ‖A t‖ ≤ M)
-    (Y_c : G) :
-    ∃ Z : ℝ → G, Z c = Y_c ∧
-      ∀ t ∈ Icc (c - T) (c + T), HasDerivWithinAt Z (A t (Z t))
-        (Icc (c - T) (c + T)) t :=
-  exists_linearODE_solution_of_short (A := A) (h₀ := c) (T := T) (M := M)
-    hT hM hMT hA_cont hA_bd Y_c
 
 theorem hasLinearODESolution_of_continuousOn
     {F G : Type*} [NormedAddCommGroup F]

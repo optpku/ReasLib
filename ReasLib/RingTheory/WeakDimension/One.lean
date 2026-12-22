@@ -38,11 +38,11 @@ private theorem flat_submodule_of_fg_ideals_flat
     (h : ∀ I : Ideal R, I.FG → Module.Flat R I)
     {M : Type v} [AddCommMonoid M] [Module R M]
     (hM : Module.Flat R M) (N : Submodule R M) : Module.Flat R N := by
-  letI := Module.addCommMonoidToAddCommGroup R (M := M)
-  letI := hM
+  let := Module.addCommMonoidToAddCommGroup R (M := M)
+  let := hM
   apply Module.Flat.iff_rTensor_injective.mpr
   intro I hI
-  letI := h I hI
+  let := h I hI
   apply Function.Injective.of_comp (f := N.subtype.lTensor R)
   change Function.Injective ((N.subtype.lTensor R).comp (I.subtype.rTensor N))
   rw [LinearMap.lTensor_comp_rTensor, ← LinearMap.rTensor_comp_lTensor,

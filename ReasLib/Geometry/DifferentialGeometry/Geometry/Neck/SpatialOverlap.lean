@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.SpatialChart
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckImageRadius
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Cylinder.BallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Distance.Ball
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 
 noncomputable section
 
@@ -70,24 +71,6 @@ private theorem scaled_edist_le_twice
   rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2)] at h
   norm_num only [ENNReal.ofReal_ofNat] at h
   exact h
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem intrinsic_edist_triangle
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y z : M) :
-    riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I3) (x := x) (y := y) (z := z)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem intrinsic_edist_comm
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
 
 theorem exists_spatial_neck_intersection_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ eta < 1 / 200000 ∧
@@ -168,12 +151,12 @@ theorem exists_spatial_neck_intersection_tolerance :
     have hpy := (scaled_edist_le_twice g nq.Q_pos np.Q_pos hscalar p y).trans
       (mul_le_mul' le_rfl (himage p np y hy))
     have hqp : riemannianEDistOf gq q p ≤ ENNReal.ofReal R + 2 * ENNReal.ofReal R := by
-      apply (intrinsic_edist_triangle gq q x p).trans
-      rw [intrinsic_edist_comm gq x p]
+      apply (PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collarEDist_triangle gq q x p).trans
+      rw [PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collar_metric_edist_comm gq x p]
       exact add_le_add hqx hpx
     have hqy : riemannianEDistOf gq q y ≤
         (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R :=
-      (intrinsic_edist_triangle gq q p y).trans (add_le_add hqp hpy)
+      (PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collarEDist_triangle gq q p y).trans (add_le_add hqp hpy)
     have hreal : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
         ENNReal.ofReal (5 * R) := by
       have heq : (ENNReal.ofReal R + 2 * ENNReal.ofReal R) + 2 * ENNReal.ofReal R =
@@ -268,7 +251,7 @@ theorem exists_spatial_neck_overlap_tolerance :
   have h₀₁ : p₀ ∈ nk₁.map '' (univ ×ˢ Icc (-1 : ℝ) 1) := by
     apply nk₁.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 1) hunit
     change riemannianEDistOf (scaleMetric (metricScalarAt g p₁) nk₁.Q_pos g) p₁ p₀ < _
-    rw [intrinsic_edist_comm _ p₁ p₀]
+    rw [PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collar_metric_edist_comm _ p₁ p₀]
     have hle := scaled_edist_le_twice g nk₁.Q_pos nk₀.Q_pos hscalar p₀ p₁
     have hmul : 2 * riemannianEDistOf (scaleMetric (metricScalarAt g p₀) nk₀.Q_pos g) p₀ p₁ <
         2 * ENNReal.ofReal (1 / 8 : ℝ) :=

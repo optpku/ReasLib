@@ -7,11 +7,13 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.LinearAlgebra.Finset.IndicatorVector
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Algebra.BigOperators.Triangular
 public import ReasLib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Optimization.Constraints.ExposedFace.Facet
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron
+public import ReasLib.Data.Fin.Split
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.EquivFin
 import ReasLib.LinearAlgebra.Dual.Kernel
@@ -34,35 +36,25 @@ open scoped BigOperators Matrix
 
 public section
 
-/-- The coefficient vector of the subset-sum inequality indexed by `K`. -/
-@[expose] def subsetSumIndicator {n : ℕ} (K : Finset (Fin n)) : Fin n → ℝ :=
-  fun i ↦ if i ∈ K then 1 else 0
-
-/-- `subsetSumIndicator K ⬝ᵥ x` is the sum of the coordinates of `x` over `K`. -/
-lemma dot_subsetSumIndicator_eq_sum {n : ℕ} (K : Finset (Fin n)) (x : Fin n → ℝ) :
-    subsetSumIndicator K ⬝ᵥ x = ∑ i ∈ K, x i := by
-  classical
-  simp [subsetSumIndicator, dotProduct]
-
 /-- Membership in the subset-sum equality face means lying in `Π_n` and satisfying the
 subset-sum inequality for `K` at equality. -/
 theorem mem_permutahedron_subset_sum_face_iff {n : ℕ} {K : Finset (Fin n)} {x : Fin n → ℝ} :
-    x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) ↔
       x ∈ permutahedron n ∧ ∑ i ∈ K, x i = (Nat.choose (K.card + 1) 2 : ℝ) := by
   rw [mem_face_set_iff]
   constructor
   · rintro ⟨hxP, hxEq⟩
     refine ⟨hxP, ?_⟩
-    simpa [dot_subsetSumIndicator_eq_sum] using congrArg Neg.neg hxEq
+    simpa [Finset.indicatorVector_dotProduct] using congrArg Neg.neg hxEq
   · rintro ⟨hxP, hxEq⟩
     refine ⟨hxP, ?_⟩
-    simpa [dot_subsetSumIndicator_eq_sum] using congrArg Neg.neg hxEq
+    simpa [Finset.indicatorVector_dotProduct] using congrArg Neg.neg hxEq
 
 /-- For every coordinate subset `K`, the negative of its coordinate sum is at most
 `-(Nat.choose (K.card + 1) 2 : ℝ)` on the permutahedron. -/
 theorem permutahedron_subset_sum_is_valid_inequality (n : ℕ) (K : Finset (Fin n)) :
-    is_valid_inequality (permutahedron n) (-subsetSumIndicator K)
+    is_valid_inequality (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
   classical
   let c : ℝ := (Nat.choose (K.card + 1) 2 : ℝ)
@@ -97,7 +89,7 @@ theorem permutahedron_subset_sum_is_valid_inequality (n : ℕ) (K : Finset (Fin 
   apply is_valid_inequality_iff.mpr
   intro x hx
   have hxH : c ≤ ∑ i ∈ K, x i := hsubset hx
-  simpa [c, dot_subsetSumIndicator_eq_sum] using neg_le_neg hxH
+  simpa [c, Finset.indicatorVector_dotProduct] using neg_le_neg hxH
 
 /-- Every point of the permutahedron has coordinate sum over `K` at least
 `Nat.choose (K.card + 1) 2`, for any coordinate subset `K`. -/
@@ -106,80 +98,34 @@ theorem permutahedron_subset_sum_inequality_valid (n : ℕ) (K : Finset (Fin n))
       {x : Fin n → ℝ | ∑ i ∈ K, x i ≥ (Nat.choose (K.card + 1) 2 : ℝ)} := by
   intro x hx
   have hx' := is_valid_inequality_iff.mp (permutahedron_subset_sum_is_valid_inequality n K) hx
-  simpa [dot_subsetSumIndicator_eq_sum] using neg_le_neg hx'
+  simpa [Finset.indicatorVector_dotProduct] using neg_le_neg hx'
 
 /-- Swapping two coordinates both in `K` or both outside `K` preserves the subset-sum functional. -/
 lemma dot_subsetSumIndicator_comp_swap_eq_of_same_membership {n : ℕ}
     (K : Finset (Fin n)) (x : Fin n → ℝ) (i j : Fin n)
     (hmem : i ∈ K ↔ j ∈ K) :
-    subsetSumIndicator K ⬝ᵥ (x ∘ Equiv.swap i j) = subsetSumIndicator K ⬝ᵥ x := by
+    Finset.indicatorVector K ⬝ᵥ (x ∘ Equiv.swap i j) = Finset.indicatorVector K ⬝ᵥ x := by
   -- Reduce the claim to the swap formula and note that the two coefficients are equal.
   apply sub_eq_zero.mp
-  rw [dotProduct_comp_swap_sub_eq (c := subsetSumIndicator K) (x := x) i j]
+  rw [dotProduct_comp_swap_sub_eq (c := Finset.indicatorVector K) (x := x) i j]
   by_cases hi : i ∈ K
   · have hj : j ∈ K := hmem.mp hi
-    simp [subsetSumIndicator, hi, hj]
+    simp [Finset.indicatorVector, hi, hj]
   · have hj : j ∉ K := fun hj ↦ hi (hmem.mpr hj)
-    simp [subsetSumIndicator, hi, hj]
+    simp [Finset.indicatorVector, hi, hj]
 
 /-- Swapping a coordinate in `K` with a strictly larger coordinate outside `K`
 strictly increases the subset-sum functional. -/
 lemma dot_subsetSumIndicator_lt_comp_swap_of_mem_not_mem {n : ℕ}
     (K : Finset (Fin n)) (x : Fin n → ℝ) (i j : Fin n)
     (hi : i ∈ K) (hj : j ∉ K) (hijx : x i < x j) :
-    subsetSumIndicator K ⬝ᵥ x < subsetSumIndicator K ⬝ᵥ (x ∘ Equiv.swap i j) := by
+    Finset.indicatorVector K ⬝ᵥ x < Finset.indicatorVector K ⬝ᵥ (x ∘ Equiv.swap i j) := by
   -- The cross-block swap replaces `x i` in the `K`-sum by the larger value `x j`.
   have hpos :
-      0 < subsetSumIndicator K ⬝ᵥ (x ∘ Equiv.swap i j) - subsetSumIndicator K ⬝ᵥ x := by
-    rw [dotProduct_comp_swap_sub_eq (c := subsetSumIndicator K) (x := x) i j]
-    simpa [subsetSumIndicator, hi, hj] using sub_pos.mpr hijx
+      0 < Finset.indicatorVector K ⬝ᵥ (x ∘ Equiv.swap i j) - Finset.indicatorVector K ⬝ᵥ x := by
+    rw [dotProduct_comp_swap_sub_eq (c := Finset.indicatorVector K) (x := x) i j]
+    simpa [Finset.indicatorVector, hi, hj] using sub_pos.mpr hijx
   exact sub_pos.mp hpos
-
-/-- There is a permutation sending the indices in `K` precisely to the ranks below `K.card`. -/
-lemma exists_block_order_permutation {n : ℕ} (K : Finset (Fin n)) :
-    ∃ σ : Equiv.Perm (Fin n), ∀ i : Fin n, i ∈ K ↔ (σ i : Nat) < K.card := by
-  classical
-  let splitIndex : Fin n ≃ ↥K ⊕ {i // i ∉ K} :=
-    (Equiv.sumCompl fun i : Fin n ↦ i ∈ K).symm
-  let blockIndex : ↥K ≃ Fin K.card := Finset.equivFin K
-  let complSubtype :
-      {i : Fin n // i ∉ K} ≃ ↥(Kᶜ) :=
-    { toFun := fun i ↦
-        match i with
-        | ⟨j, hj⟩ => ⟨j, by simpa [Finset.mem_compl] using hj⟩
-      invFun := fun i ↦
-        match i with
-        | ⟨j, hj⟩ => ⟨j, by simpa [Finset.mem_compl] using hj⟩
-      left_inv := by
-        intro i
-        cases i
-        rfl
-      right_inv := by
-        intro i
-        cases i
-        rfl }
-  let complIndexKc : ↥(Kᶜ) ≃ Fin (n - K.card) :=
-    Finset.equivFinOfCardEq (by simp [Finset.card_compl, Fintype.card_fin])
-  let complIndex : {i // i ∉ K} ≃ Fin (n - K.card) :=
-    complSubtype.trans complIndexKc
-  have hcard_sum : K.card + (n - K.card) = n := by
-    simpa [Fintype.card_fin] using Nat.add_sub_of_le (Finset.card_le_univ K)
-  let σ : Equiv.Perm (Fin n) :=
-    ((splitIndex.trans (Equiv.sumCongr blockIndex complIndex)).trans finSumFinEquiv).trans
-      (Fin.castOrderIso hcard_sum).toEquiv
-  refine ⟨σ, ?_⟩
-  intro i
-  constructor
-  · intro hi
-    -- The `K`-part of the split lands in the initial `K.card` segment after concatenation.
-    simp [σ, splitIndex, blockIndex, complSubtype, complIndexKc, complIndex, hi]
-  · intro hiσ
-    by_contra hiK
-    -- Outside `K`, the concatenated index is in the trailing block, so it cannot be `< K.card`.
-    have hσi :
-        (σ i : Nat) = K.card + ((complIndex ⟨i, hiK⟩ : Fin (n - K.card)) : Nat) := by
-      simp [σ, splitIndex, blockIndex, complSubtype, complIndexKc, complIndex, hiK]
-    omega
 
 /-- For a permutation sending exactly the indices in `K` to the first `K.card` ranks, the sum
 of the permuted ascending vector over `K` equals `Nat.choose (K.card + 1) 2`. -/
@@ -235,7 +181,7 @@ in `K` strictly smaller than every coordinate outside `K`. -/
 lemma exists_tight_permutahedron_vertex_with_block_order
     {n : ℕ} (K : Finset (Fin n)) (_hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
     ∃ xbar : Fin n → ℝ,
-      xbar ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+      xbar ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ)) ∧
       xbar ∈ permutahedron_vertices n ∧
       (∀ ⦃i j : Fin n⦄, i ∈ K → j ∈ K → i ≠ j → xbar i ≠ xbar j) ∧
@@ -257,7 +203,7 @@ lemma exists_tight_permutahedron_vertex_with_block_order
     simpa [xbar] using
       sum_on_block_ordered_permutation_eq_choose K hK_proper.le σ hσ
   have hx_face :
-      xbar ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+      xbar ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
     -- The ordered vertex is tight for the subset-sum inequality by the computed equality.
     rw [mem_permutahedron_subset_sum_face_iff]
@@ -305,11 +251,11 @@ lemma coefficient_eq_of_swap_in_face {n : ℕ} {x c : Fin n → ℝ} {δ : ℝ} 
 complement preserves membership in the subset-sum equality face. -/
 lemma swap_mem_permutahedron_subset_sum_face_of_same_membership {n : ℕ}
     {K : Finset (Fin n)} {x : Fin n → ℝ} {i j : Fin n}
-    (hx : x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    (hx : x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)))
     (hx_vertices : x ∈ permutahedron_vertices n)
     (hmem : i ∈ K ↔ j ∈ K) :
-    x ∘ Equiv.swap i j ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    x ∘ Equiv.swap i j ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
   have hx_sum :
       ∑ t ∈ K, x t = (Nat.choose (K.card + 1) 2 : ℝ) :=
@@ -321,12 +267,12 @@ lemma swap_mem_permutahedron_subset_sum_face_of_same_membership {n : ℕ}
   rw [mem_permutahedron_subset_sum_face_iff]
   refine ⟨hswap_perm, ?_⟩
   calc
-    ∑ t ∈ K, (x ∘ Equiv.swap i j) t = subsetSumIndicator K ⬝ᵥ (x ∘ Equiv.swap i j) := by
+    ∑ t ∈ K, (x ∘ Equiv.swap i j) t = Finset.indicatorVector K ⬝ᵥ (x ∘ Equiv.swap i j) := by
       symm
-      exact dot_subsetSumIndicator_eq_sum K (x ∘ Equiv.swap i j)
-    _ = subsetSumIndicator K ⬝ᵥ x := by
+      exact Finset.indicatorVector_dotProduct K (x ∘ Equiv.swap i j)
+    _ = Finset.indicatorVector K ⬝ᵥ x := by
       exact dot_subsetSumIndicator_comp_swap_eq_of_same_membership K x i j hmem
-    _ = ∑ t ∈ K, x t := dot_subsetSumIndicator_eq_sum K x
+    _ = ∑ t ∈ K, x t := Finset.indicatorVector_dotProduct K x
     _ = (Nat.choose (K.card + 1) 2 : ℝ) := hx_sum
 
 /-- If an equality section contains the subset-sum equality face and the latter contains a
@@ -334,10 +280,10 @@ permutation vertex with pairwise distinct values within each block, the section 
 are constant on each block, with values given by the anchors `i0 ∈ K` and `j0 ∉ K`. -/
 lemma coefficients_constant_on_blocks_of_containing_face {n : ℕ} {K : Finset (Fin n)}
     {xbar c : Fin n → ℝ} {δ : ℝ} {i0 j0 : Fin n}
-    (hxbarF : xbar ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    (hxbarF : xbar ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)))
     (hxbar_vertices : xbar ∈ permutahedron_vertices n)
-    (hFG : face_set (permutahedron n) (-subsetSumIndicator K)
+    (hFG : face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) ⊆
         face_set (permutahedron n) c δ)
     (hK_distinct : ∀ ⦃i j : Fin n⦄, i ∈ K → j ∈ K → i ≠ j → xbar i ≠ xbar j)
@@ -352,7 +298,7 @@ lemma coefficients_constant_on_blocks_of_containing_face {n : ℕ} {K : Finset (
     · subst hii0
       simp [hi0]
     · have hswapF :
-          xbar ∘ Equiv.swap i i0 ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+          xbar ∘ Equiv.swap i i0 ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
             (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
         exact swap_mem_permutahedron_subset_sum_face_of_same_membership hxbarF hxbar_vertices
           (by simp [hi, hi0])
@@ -364,7 +310,7 @@ lemma coefficients_constant_on_blocks_of_containing_face {n : ℕ} {K : Finset (
     · subst hij0
       simp [hj0]
     · have hswapF :
-          xbar ∘ Equiv.swap i j0 ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+          xbar ∘ Equiv.swap i j0 ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
             (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
         exact swap_mem_permutahedron_subset_sum_face_of_same_membership hxbarF hxbar_vertices
           (by simp [hi, hj0])
@@ -378,13 +324,13 @@ if its coefficients are constant on each block and the coefficient on `K` is str
 than the coefficient on the complement. -/
 lemma face_set_eq_subset_sum_face_of_two_block_coefficients {n : ℕ} {K : Finset (Fin n)}
     {xbar c : Fin n → ℝ} {δ lam mu : ℝ}
-    (hxbarF : xbar ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    (hxbarF : xbar ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)))
     (hxbarG : xbar ∈ face_set (permutahedron n) c δ)
     (hc : c = fun i ↦ if i ∈ K then lam else mu)
     (hlt : lam < mu) :
     face_set (permutahedron n) c δ =
-      face_set (permutahedron n) (-subsetSumIndicator K)
+      face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
   let triK : ℝ := (Nat.choose (K.card + 1) 2 : ℝ)
   let triN : ℝ := (Nat.choose (n + 1) 2 : ℝ)
@@ -444,11 +390,11 @@ of the permutahedron. -/
 theorem permutahedron_subset_sum_face_is_facet
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
     is_facet (permutahedron n)
-      (face_set (permutahedron n) (-subsetSumIndicator K)
+      (face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))) := by
   classical
   let F : Set (Fin n → ℝ) :=
-    face_set (permutahedron n) (-subsetSumIndicator K)
+    face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ))
   rcases exists_tight_permutahedron_vertex_with_block_order K hK_nonempty hK_proper with
     ⟨xbar, hxbarF0, hxbar_vertices, hK_distinct, hKc_distinct, hcross⟩
@@ -468,7 +414,7 @@ theorem permutahedron_subset_sum_face_is_facet
     have hxbar_sum :
         ∑ i ∈ K, xbar i = (Nat.choose (K.card + 1) 2 : ℝ) :=
       (mem_permutahedron_subset_sum_face_iff.mp hxbarF0).2
-    change xbar ∘ Equiv.swap i0 j0 ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+    change xbar ∘ Equiv.swap i0 j0 ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) at hxswapF
     have hxswap_sum :
         ∑ i ∈ K, (xbar ∘ Equiv.swap i0 j0) i = (Nat.choose (K.card + 1) 2 : ℝ) :=
@@ -476,14 +422,14 @@ theorem permutahedron_subset_sum_face_is_facet
     have hlt_sum :
         ∑ i ∈ K, xbar i < ∑ i ∈ K, (xbar ∘ Equiv.swap i0 j0) i := by
       -- Swapping a `K`-coordinate with a larger `Kᶜ`-coordinate strictly increases the `K`-sum.
-      simpa [dot_subsetSumIndicator_eq_sum] using
+      simpa [Finset.indicatorVector_dotProduct] using
         dot_subsetSumIndicator_lt_comp_swap_of_mem_not_mem K xbar i0 j0 hi0 hj0
           (hcross hi0 hj0)
     linarith
   have hF_subset : F ⊆ permutahedron n := by
     intro x hx
     have hx' :
-        x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+        x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
           (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
       simpa [F] using hx
     exact (mem_face_set_iff.mp hx').1
@@ -503,7 +449,7 @@ theorem permutahedron_subset_sum_face_is_facet
   · obtain ⟨x, hx⟩ := hG_nonempty
     simp [hG_empty] at hx
   · have hFG_face :
-        face_set (permutahedron n) (-subsetSumIndicator K)
+        face_set (permutahedron n) (-Finset.indicatorVector K)
           (-(Nat.choose (K.card + 1) 2 : ℝ)) ⊆
             face_set (permutahedron n) c δ := by
         intro x hx
@@ -569,7 +515,7 @@ theorem permutahedron_subset_sum_face_is_facet
     have hcoeff_lt : c i0 < c j0 := lt_of_le_of_ne hcoeff_le hcoeff_ne
     have hface_eq :
         face_set (permutahedron n) c δ =
-          face_set (permutahedron n) (-subsetSumIndicator K)
+          face_set (permutahedron n) (-Finset.indicatorVector K)
             (-(Nat.choose (K.card + 1) 2 : ℝ)) :=
       face_set_eq_subset_sum_face_of_two_block_coefficients hxbarF0 hxbarG hcblock hcoeff_lt
     simpa [F] using hG_eq.trans hface_eq
@@ -578,7 +524,7 @@ theorem permutahedron_subset_sum_face_is_facet
 facet of the permutahedron. -/
 theorem permutahedron_subset_sum_facet_defining_inequality
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
-    facet_defining_inequality (permutahedron n) (-subsetSumIndicator K)
+    facet_defining_inequality (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
   exact facet_defining_inequality_iff.mpr ⟨permutahedron_subset_sum_is_valid_inequality n K,
     permutahedron_subset_sum_face_is_facet n K hK_nonempty hK_proper⟩
@@ -588,14 +534,14 @@ equality face lies in the kernels of the total and restricted coordinate sums. -
 private lemma subsetSumFaceDirection_le_sumCoordsKer_inf_sumOnKKer
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
     let F :=
-      face_set (permutahedron n) (-subsetSumIndicator K)
+      face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))
     let sumCoords : (Fin n → ℝ) →ₗ[ℝ] ℝ := (Pi.basisFun ℝ (Fin n)).sumCoords
     let sumOnK : (Fin n → ℝ) →ₗ[ℝ] ℝ := ∑ i ∈ K, LinearMap.proj i
     (affineSpan ℝ F).direction ≤ LinearMap.ker sumCoords ⊓ LinearMap.ker sumOnK := by
   classical
   let F : Set (Fin n → ℝ) :=
-    face_set (permutahedron n) (-subsetSumIndicator K)
+    face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ))
   let sumCoords : (Fin n → ℝ) →ₗ[ℝ] ℝ := (Pi.basisFun ℝ (Fin n)).sumCoords
   let sumOnK : (Fin n → ℝ) →ₗ[ℝ] ℝ := ∑ i ∈ K, LinearMap.proj i
@@ -610,7 +556,7 @@ private lemma subsetSumFaceDirection_le_sumCoordsKer_inf_sumOnKKer
     change x ∈ H
     rw [AffineSubspace.mem_mk', Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_ker]
     have hxF :
-        x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+        x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
           (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
       simpa [F] using hx
     have hx_perm : x ∈ permutahedron n := (mem_permutahedron_subset_sum_face_iff.mp hxF).1
@@ -648,12 +594,12 @@ private lemma basisDifference_mem_subsetSumFaceDirection_of_same_block
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n)
     {i j : Fin n} (hij : i ≠ j) (hmem : i ∈ K ↔ j ∈ K) :
     let F :=
-      face_set (permutahedron n) (-subsetSumIndicator K)
+      face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))
     Pi.single i (1 : ℝ) - Pi.single j 1 ∈ (affineSpan ℝ F).direction := by
   classical
   let F : Set (Fin n → ℝ) :=
-    face_set (permutahedron n) (-subsetSumIndicator K)
+    face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ))
   rcases exists_tight_permutahedron_vertex_with_block_order K hK_nonempty hK_proper with
     ⟨xbar, hxbarF0, hxbar_vertices, hK_distinct, hKc_distinct, -⟩
@@ -861,14 +807,14 @@ private lemma eq_sum_sameBlockBasisDifferences_of_zero_sums
 private lemma sumCoordsKer_inf_sumOnKKer_le_subsetSumFaceDirection
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
     let F :=
-      face_set (permutahedron n) (-subsetSumIndicator K)
+      face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))
     let sumCoords : (Fin n → ℝ) →ₗ[ℝ] ℝ := (Pi.basisFun ℝ (Fin n)).sumCoords
     let sumOnK : (Fin n → ℝ) →ₗ[ℝ] ℝ := ∑ i ∈ K, LinearMap.proj i
     LinearMap.ker sumCoords ⊓ LinearMap.ker sumOnK ≤ (affineSpan ℝ F).direction := by
   classical
   let F : Set (Fin n → ℝ) :=
-    face_set (permutahedron n) (-subsetSumIndicator K)
+    face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ))
   let sumCoords : (Fin n → ℝ) →ₗ[ℝ] ℝ := (Pi.basisFun ℝ (Fin n)).sumCoords
   let sumOnK : (Fin n → ℝ) →ₗ[ℝ] ℝ := ∑ i ∈ K, LinearMap.proj i
@@ -909,11 +855,11 @@ theorem permutahedron_subset_sum_face_finrank_direction_affineSpan
     (n : ℕ) (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n) :
     Module.finrank ℝ
       (affineSpan ℝ
-        (face_set (permutahedron n) (-subsetSumIndicator K)
+        (face_set (permutahedron n) (-Finset.indicatorVector K)
           (-(Nat.choose (K.card + 1) 2 : ℝ)))).direction = n - 2 := by
   classical
   let F : Set (Fin n → ℝ) :=
-    face_set (permutahedron n) (-subsetSumIndicator K)
+    face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ))
   let sumCoords : (Fin n → ℝ) →ₗ[ℝ] ℝ := (Pi.basisFun ℝ (Fin n)).sumCoords
   let sumOnK : (Fin n → ℝ) →ₗ[ℝ] ℝ := ∑ i ∈ K, LinearMap.proj i
@@ -969,18 +915,18 @@ lemma subset_sum_face_isFacetOf
     {n : ℕ} (K : Finset (Fin n)) (hK_nonempty : K.Nonempty) (hK_proper : K.card < n)
     {x : Fin n → ℝ}
     (hx :
-      x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+      x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))) :
     IsFacetOf (permutahedron n)
-      (face_set (permutahedron n) (-subsetSumIndicator K)
+      (face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))) := by
   have h_nonempty :
-      (face_set (permutahedron n) (-subsetSumIndicator K)
+      (face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ))).Nonempty := ⟨x, hx⟩
   -- Convert the defining equality slice into an exposed face coming from the valid inequality.
   have h_exposed :
       IsExposed ℝ (permutahedron n)
-        (face_set (permutahedron n) (-subsetSumIndicator K)
+        (face_set (permutahedron n) (-Finset.indicatorVector K)
           (-(Nat.choose (K.card + 1) 2 : ℝ))) := by
     rw [face_set_eq_toExposed_of_mem
       (permutahedron_subset_sum_is_valid_inequality n K) hx]
@@ -988,7 +934,7 @@ lemma subset_sum_face_isFacetOf
   have h_dim :
       Module.finrank ℝ
         (affineSpan ℝ
-          (face_set (permutahedron n) (-subsetSumIndicator K)
+          (face_set (permutahedron n) (-Finset.indicatorVector K)
             (-(Nat.choose (K.card + 1) 2 : ℝ)))).direction + 1 =
         Module.finrank ℝ (affineSpan ℝ (permutahedron n)).direction := by
     -- The subset-sum face has dimension `n - 2`, while the permutahedron has dimension `n - 1`.

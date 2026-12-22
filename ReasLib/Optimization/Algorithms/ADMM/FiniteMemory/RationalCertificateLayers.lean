@@ -39,11 +39,11 @@ open MatrixAssembly
 interpolation weights match their literals and the resulting entry formula matches the candidate. -/
 theorem lowerMatrix_eq_candidate
     (hP : storageMatrix caseData .upper = literalP)
-    (hmu : ∀ b a d, reconstructMu caseData b a d = literalMu b a d)
+    (hmu : ∀ b a d, reconstructMu caseData b a d = RationalCertificates.CaseFour.InterpolationWeights.literalMu b a d)
     (hentries : ∀ i j : Fin 9 × Fin 2,
       (literalP i j + literalP j i) / 2 -
         (∑ b : Block, ∑ a : Option (Fin 8), ∑ d : Option (Fin 8),
-          literalMu b a d * interpolationEntry (endpointGamma caseData .upper) b a d i j) -
+          RationalCertificates.CaseFour.InterpolationWeights.literalMu b a d * interpolationEntry (endpointGamma caseData .upper) b a d i j) -
         caseData.zeta * currentPairMatrix 8 i j = candidateK i j) :
     lowerMatrix caseData .upper = candidateK := by
   ext i j

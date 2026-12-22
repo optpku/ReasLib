@@ -44,10 +44,10 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (U : Set W.model.M) (hU : U ⊆ W.embedding.source)
     (hbuffer : riemannianClosedBallOf
       (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
-      (modelRadius eps + 1) ⊆ W.embedding.source)
+      (Real.invSqrt eps + 1) ⊆ W.embedding.source)
     (hcompare : riemannianClosedBallOf
       (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z
-      (modelRadius eps) ⊆ U)
+      (Real.invSqrt eps) ⊆ U)
     (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := W.model.M) (n := ∞) 2)
     (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace I3 y,
       A 0 s y v = (S.base.metric s).inner (W.embedding y)
@@ -62,7 +62,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     (hmodelMap : MapsTo (parabolicTime 0 (W.model.S.scalar 0 z)) (Icc (-modelDepth eps) 0) L)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
       ∀ y ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps),
+        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (Real.invSqrt eps),
         tensor02CovDerivNormWith (I := I3) a
           (rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z)) b s -
             rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z) b s)
@@ -70,7 +70,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
           (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hc s) y < eps) :
     ∃ W' : WindowedModelWitness eps kappa S (W.embedding z) t',
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (Real.invSqrt eps),
           tensor02CovDerivNormWith (I := I3) a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -87,10 +87,10 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
   let g := rescaledMetric S t' (S.scalar t' (W.embedding z)) hQ
   let A' := rescaledTensorTimeTower A t' (S.scalar t' (W.embedding z))
   let B' := rescaledTensorTimeTower B 0 (W.model.S.scalar 0 z)
-  let V := riemannianClosedBallOf (h 0) z (modelRadius eps)
+  let V := riemannianClosedBallOf (h 0) z (Real.invSqrt eps)
   have hVU : V ⊆ U := by
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hcompare
-  have hbuff : riemannianClosedBallOf (h 0) z (modelRadius eps + 1) ⊆ W.embedding.source := by
+  have hbuff : riemannianClosedBallOf (h 0) z (Real.invSqrt eps + 1) ⊆ W.embedding.source := by
     simpa only [h, rescaledMetric, parabolicTime_zero] using hbuffer
   have hA'₀ (s : ℝ) (y : W.model.M) (hy : y ∈ V) (v : Fin 2 → TangentSpace I3 y) :
       A' 0 s y v = (g s).inner (W.embedding y)
@@ -113,7 +113,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
       (s : ℝ) (hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M) (hy : y ∈ V) :
       tensor02CovDerivNormWith a (A' b s - B' b s) (h s) (h s) y ≤ eps := by
     have hy' : y ∈ riemannianClosedBallOf
-        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps) := by
+        (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (Real.invSqrt eps) := by
       simpa only [V, h, rescaledMetric, parabolicTime_zero] using hy
     exact (hstrict a b hab s hs y hy').le
   let C := metricComparisonOnOfGenuineTimeTowers h g W.embedding V (Icc (-modelDepth eps) 0)
@@ -127,7 +127,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   obtain ⟨eta, heta, hcapture⟩ := MetricComparisonOn.exists_source_capture_reserve h g W.embedding z
     htime W.eps_pos W.eps_lt_one C
-    (RiemannianMetricComplete.closedEBall_isCompact hcomplete z (modelRadius eps)) (hVU.trans hU)
+    (RiemannianMetricComplete.closedEBall_isCompact hcomplete z (Real.invSqrt eps)) (hVU.trans hU)
   let W' : WindowedModelWitness eps kappa S (W.embedding z) t' := {
     eps_pos := W.eps_pos
     eps_lt_one := W.eps_lt_one
@@ -143,8 +143,8 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
     comparison := C
     source_capture := by
       intro q hq
-      have hq' : q ∈ riemannianClosedBallOf (g 0) (W.embedding z) (modelRadius eps - 1 + eta) := by
-        change riemannianEDistOf (g 0) (W.embedding z) q ≤ ENNReal.ofReal (modelRadius eps - 1 + eta)
+      have hq' : q ∈ riemannianClosedBallOf (g 0) (W.embedding z) (Real.invSqrt eps - 1 + eta) := by
+        change riemannianEDistOf (g 0) (W.embedding z) q ≤ ENNReal.ofReal (Real.invSqrt eps - 1 + eta)
         exact (le_of_lt hq).trans (ENNReal.ofReal_le_ofReal (by linarith))
       obtain ⟨y, hy, hyq⟩ := hcapture hq'
       exact ⟨y, hU (hVU hy), hyq⟩ }
@@ -152,7 +152,7 @@ theorem WindowedModelWitness.exists_recentered_strict_of_time_towers
   intro a b hab s hs y hy
   change y ∈ V at hy
   have hy' : y ∈ riemannianClosedBallOf
-      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (modelRadius eps) := by
+      (scaleMetric (W.model.S.scalar 0 z) hc (W.model.S.base.metric 0)) z (Real.invSqrt eps) := by
     simpa only [V, h, rescaledMetric, parabolicTime_zero] using hy
   exact hstrict a b hab s hs y hy'
 

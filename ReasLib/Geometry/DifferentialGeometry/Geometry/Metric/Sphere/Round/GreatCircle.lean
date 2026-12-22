@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Sca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovariantDerivative.Variation.ChainRule
 import Mathlib.Analysis.InnerProductSpace.LinearMap
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -112,7 +111,7 @@ private noncomputable def coordGrad (w : E) :
     ⟨fun x => DifferentialGeometry.Geometry.Operator.gradFun
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
       (innerCoordFun (E := E) (n := n) w) x,
-      DifferentialGeometry.Geometry.Connection.gradFun_contMDiff_total_section
+      Operator.gradFun_contMDiff_total
         (I := 𝓡 n) (roundMetric (E := E) (n := n))
         (innerCoordFun (E := E) (n := n) w).contMDiff⟩
 

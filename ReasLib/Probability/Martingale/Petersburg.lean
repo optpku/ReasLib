@@ -799,7 +799,7 @@ private theorem measure_all_losses_eq_zero :
     have hpow_enn :
         Tendsto (fun n : ℕ ↦ ((1 / 2 : NNReal) ^ n : ENNReal)) atTop (nhds (0 : ENNReal)) := by
       exact (ENNReal.continuous_coe.tendsto 0).comp hpow
-    simpa [measure_prefixLosses] using hpow_enn
+    simp [measure_prefixLosses]
   have hinter_tendsto_comp :
       Tendsto (FairCoin.sequenceMeasure ∘ prefixLosses) atTop
         (nhds (FairCoin.sequenceMeasure (⋂ n, prefixLosses n))) := by

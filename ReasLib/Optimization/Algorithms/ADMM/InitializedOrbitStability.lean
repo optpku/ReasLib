@@ -51,7 +51,7 @@ theorem initialized_discountedProx_eq {m : ℕ}
   have ha : α ^ (k + 1) ≠ 0 := pow_ne_zero _ hα.ne'
   fin_cases b
   · simp [discountedProx, discountedProxBlock, initializedInputs, discountedOutputs,
-      smul_smul, ← mul_assoc, inv_mul_cancel₀ ha, hq]
+      smul_smul, inv_mul_cancel₀ ha, hq]
   · simp [discountedProx, discountedProxBlock, initializedInputs, discountedOutputs,
       smul_smul, ← mul_assoc, inv_mul_cancel₀ ha, hη]
 

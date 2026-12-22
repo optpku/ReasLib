@@ -145,15 +145,15 @@ theorem isProper_toComposite : IsProper (toComposite X g C) :=
 
 /-- The induced map `j : X ⟶ U` is an open immersion. -/
 theorem isOpenImmersion_ιInterior : IsOpenImmersion (ιInterior X g C) := by
-  haveI : IsOpenImmersion (ιInterior X g C ≫ openImmersion X g C) := by
+  have : IsOpenImmersion (ιInterior X g C ≫ openImmersion X g C) := by
     rw [ιInterior_comp_openImmersion]
     exact C.P_bar.property.isOpenImmersion
   exact IsOpenImmersion.of_comp (ιInterior X g C) (openImmersion X g C)
 
 /-- The induced map `j : X ⟶ U` is quasi-compact. -/
 theorem quasiCompact_ιInterior : QuasiCompact (ιInterior X g C) := by
-  haveI : IsSeparated (Of.ι C.P_g) := IsSeparated.isSeparated_of_mono _
-  haveI : QuasiCompact (ιInterior X g C ≫ openImmersion X g C) := by
+  have : IsSeparated (Of.ι C.P_g) := IsSeparated.isSeparated_of_mono _
+  have : QuasiCompact (ιInterior X g C ≫ openImmersion X g C) := by
     rw [ιInterior_comp_openImmersion]
     exact C.P_bar.property.quasiCompact
   exact QuasiCompact.of_comp (ιInterior X g C) (openImmersion X g C)

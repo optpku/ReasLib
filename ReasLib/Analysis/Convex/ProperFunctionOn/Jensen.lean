@@ -58,7 +58,7 @@ lemma properConvexFunctionOn_univ_of_properJensenConvex
     refine ⟨(x, (f x).toReal), ?_⟩
     exact
       (mem_epigraph_univ_iff (f := f)).2
-        (by simpa [EReal.coe_toReal hx (hf.1.1 x)])
+        (by simp [EReal.coe_toReal hx (hf.1.1 x)])
   · intro x hx
     simpa using hf.1.1 x
 

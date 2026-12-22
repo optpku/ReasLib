@@ -15,6 +15,7 @@ import Mathlib.InformationTheory.KullbackLeibler.KLFun
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Real.ExtendedSupInf
 
 /-!
 # Subadditivity of Shannon entropy
@@ -35,21 +36,11 @@ open scoped BigOperators
 
 universe u v
 
-/-- Coercion from `ℝ` to `EReal` commutes with finite sums. -/
-private theorem coeReal_finsetSum {α : Type*} (s : Finset α) (f : α → ℝ) :
-    ((s.sum f : ℝ) : EReal) = s.sum fun x ↦ ((f x : ℝ) : EReal) := by
-  -- Induct on the finite set to move the coercion through one real summand at a time.
-  induction s using Finset.cons_induction with
-  | empty =>
-      simp
-  | @cons a s ha ih =>
-      simp [ih]
-
 /-- Coercion from `ℝ` to `EReal` commutes with negated finite sums. -/
 private theorem coeReal_neg_finsetSum {α : Type*} (s : Finset α) (f : α → ℝ) :
     ((-s.sum f : ℝ) : EReal) = -s.sum fun x ↦ ((f x : ℝ) : EReal) := by
   -- First pull the negation outside the coercion, then use the finite-sum coercion lemma.
-  rw [EReal.coe_neg, coeReal_finsetSum]
+  rw [EReal.coe_neg, ereal_coe_finset_sum]
 
 section
 

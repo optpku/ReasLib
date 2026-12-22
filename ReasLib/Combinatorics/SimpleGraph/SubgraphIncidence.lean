@@ -83,8 +83,7 @@ lemma sum_edgeIncidenceVector
         (∑ e : G.edgeSet, if e.1 ∈ M.edgeSet then (1 : ℝ) else 0) := by
           simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply]
     _ = ((Finset.univ.filter fun e : G.edgeSet ↦ e.1 ∈ M.edgeSet).card : ℝ) := by
-          simpa using
-            (Finset.sum_boole (fun e : G.edgeSet ↦ e.1 ∈ M.edgeSet) Finset.univ : _)
+          simp
     _ = Fintype.card M.edgeSet := hfilter
 
 end SimpleGraph.Subgraph
@@ -96,6 +95,16 @@ open scoped BigOperators Classical
 variable {V : Type*}
 
 noncomputable section
+
+/-- The endpoints of an edge form the corresponding two-element
+finset. -/
+lemma edge_toFinset_eq_pair (G : SimpleGraph V) (e : G.edgeSet) :
+    ((e : Sym2 V).toFinset) = {e.1.out.1, e.1.out.2} := by
+  -- Rewrite the edge through its canonical `Sym2.out` endpoints before taking `toFinset`.
+  calc
+    ((e : Sym2 V).toFinset) = (s(e.1.out.1, e.1.out.2)).toFinset := by
+      simp [e.1.out_eq]
+    _ = {e.1.out.1, e.1.out.2} := Sym2.toFinset_mk_eq
 
 section
 variable (G : SimpleGraph V) [Fintype V]
@@ -110,6 +119,19 @@ theorem mem_inducedEdgeCoordFinset_iff {U : Set V} {e : G.edgeSet} :
   simp [inducedEdgeCoordFinset]
 
 end
+
+/-- An induced edge is characterized by both canonical endpoints lying
+in the chosen vertex set. -/
+lemma mem_inducedEdgeFinset_endpoints_iff [Fintype V] (G : SimpleGraph V)
+    (S : Set V) (e : G.edgeSet) :
+    e ∈ (G.inducedEdgeCoordFinset S) ↔ e.1.out.1 ∈ S ∧ e.1.out.2 ∈ S := by
+  have hadj : G.Adj e.1.out.1 e.1.out.2 := by
+    have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
+      simp [e.1.out_eq]
+    exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
+  -- Rewrite induced-edge membership through the canonical endpoint presentation of `e`.
+  rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
+  simp [SimpleGraph.Subgraph.induce, hadj]
 
 variable {G : SimpleGraph V}
 

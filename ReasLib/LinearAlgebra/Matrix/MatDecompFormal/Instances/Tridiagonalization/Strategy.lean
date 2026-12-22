@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.Reindex
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Reductions.Submatrix
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
@@ -26,34 +27,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Tail index obtained by removing the distinguished head element. -/
-abbrev TridiagonalTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { i : ι // i ≠ headElem (α := ι) }
-
-/-- Head-tail block view used by the concrete tridiagonal boundary condition. -/
-noncomputable def tridiagonalHeadTailMatrix
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι ℂ) :
-    Matrix (Unit ⊕ TridiagonalTailIdx ι) (Unit ⊕ TridiagonalTailIdx ι) ℂ :=
-  Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-
-/-- Lower-right head-tail slice used by the tridiagonalization descent. -/
-noncomputable def tridiagonalTailSlice
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι ℂ) :
-    Matrix (TridiagonalTailIdx ι) (TridiagonalTailIdx ι) ℂ :=
-  A.submatrix
-    (fun i : TridiagonalTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
-    (fun j : TridiagonalTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j))
-
-/-- The recursive slice is exactly the lower-right head-tail block. -/
-theorem tridiagonalTailSlice_eq_lowerRightBlock
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι ℂ) :
-    tridiagonalTailSlice ι A =
-      (tridiagonalHeadTailMatrix ι A).toBlocks₂₂ := by
-  rfl
-
 /--
 Concrete first-column readiness for tridiagonalization.
 
@@ -64,16 +37,16 @@ first-row zeros follow by conjugate symmetry.
 def TridiagonalizationReady
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
     (A : Matrix ι ι ℂ) : Prop :=
-  let A' := tridiagonalHeadTailMatrix ι A
-  ∀ i : TridiagonalTailIdx ι,
-    0 < finiteOrderRank (TridiagonalTailIdx ι) i →
+  let A' := headTailMatrix ι A
+  ∀ i : TailIdx ι,
+    0 < finiteOrderRank (TailIdx ι) i →
       A'.toBlocks₂₁ i () = 0
 
 /-- Deleting the least row and column of a Hermitian matrix leaves a Hermitian principal submatrix. -/
 lemma tridiagonalTailSlice_isHermitian
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
     {A : Matrix ι ι ℂ} (hA : A.IsHermitian) :
-    (tridiagonalTailSlice ι A).IsHermitian :=
+    (tailSlice ι A).IsHermitian :=
   hA.submatrix _
 
 /--
@@ -86,19 +59,13 @@ lifts to a tridiagonalization of the full matrix.
 def TridiagonalizationLiftReady
     (ι : Type*) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
     (A : Matrix ι ι ℂ) : Prop :=
-  Tridiagonalization_P (SquareUniverse.ofMatrix (tridiagonalTailSlice ι A)) →
+  Tridiagonalization_P (SquareUniverse.ofMatrix (tailSlice ι A)) →
     Tridiagonalization_P (SquareUniverse.ofMatrix A)
-
-/-- Slicability predicate used by the strategy. -/
-def TridiagonalizationDescentReady
-    (ι : Type*) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι ℂ) : Prop :=
-  TridiagonalizationLiftReady ι A
 
 /-- Classical decidability of the tail-to-parent tridiagonalization implication. -/
 private noncomputable def tridiagonalizationDescentReadyDecidable
     (ι : Type*) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    DecidablePred (fun A : Matrix ι ι ℂ => TridiagonalizationDescentReady ι A) := by
+    DecidablePred (fun A : Matrix ι ι ℂ => TridiagonalizationLiftReady ι A) := by
   classical
   intro A
   exact inferInstance
@@ -112,7 +79,7 @@ structure TridiagonalizationSimilarityOracle
   Q : Matrix ι ι ℂ → Matrix ι ι ℂ
   unitary_Q : ∀ A, IsUnitaryMatrix (Q A)
   descentReady :
-    ∀ A, TridiagonalizationDescentReady ι ((Q A)ᴴ * A * (Q A))
+    ∀ A, TridiagonalizationLiftReady ι ((Q A)ᴴ * A * (Q A))
 
 /--
 A choice of unitary matrix for every input matrix such that, after conjugation,
@@ -178,7 +145,7 @@ noncomputable def tridiagonalizationUnitaryTransform
     (oracle : TridiagonalizationSimilarityOracle ι) :
     Transformation (Matrix ι ι ℂ) where
   T := { Q : Matrix ι ι ℂ // IsUnitaryMatrix Q }
-  Goal := TridiagonalizationDescentReady ι
+  Goal := TridiagonalizationLiftReady ι
   decGoal := tridiagonalizationDescentReadyDecidable ι
   apply := fun Q A => Q.1ᴴ * A * Q.1
   find := fun A _h => ⟨oracle.Q A, oracle.unitary_Q A⟩
@@ -189,11 +156,11 @@ noncomputable def tridiagonalizationUnitaryTransform
 /-- Head-tail lower-right-block reduction for a lift-ready matrix. -/
 noncomputable def tridiagonalizationHeadTailReduction
     (ι : Type*) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ReductionMethod ι ι (TridiagonalTailIdx ι) (TridiagonalTailIdx ι) ℂ :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) ℂ :=
   SubmatrixMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
-    (TridiagonalizationDescentReady ι)
+    (TridiagonalizationLiftReady ι)
 
 /-- Tridiagonalization strategy core parameterized by one oracle per index type. -/
 noncomputable def tridiagonalization_strategy_core
@@ -201,7 +168,7 @@ noncomputable def tridiagonalization_strategy_core
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         TridiagonalizationSimilarityOracle ι) :
     SquareStrategyCore ℂ where
-  SliceIdx := fun {ι} fι _ oι nι => @TridiagonalTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι _ oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -218,13 +185,13 @@ noncomputable def tridiagonalization_strategy_core
         reduction := tridiagonalizationHeadTailReduction ι
         goal_is_sliceable := rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (TridiagonalTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
-          have hlt : Fintype.card (TridiagonalTailIdx ι) < Fintype.card ι :=
+          have hlt : Fintype.card (TailIdx ι) < Fintype.card ι :=
             MatDecompFormal.Framework.headTail_card_lt (α := ι)
           simpa using hlt }
   μ_eq := by

@@ -49,7 +49,6 @@ theorem iteratedParameterDerivativeHs_scalarHsMul_succ
           (by simpa using (show 1 ≤ n + (k + 1) by omega)) u v)) = _
   rw [h, map_add]
 
-
 private theorem scalarH1ToContinuous_inclusion_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n) (u v : TensorHs g 0 0 (n : ℝ))
@@ -292,17 +291,6 @@ private theorem parameter_derivative_cc_smul
     ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_smul_right]
 
-private theorem scalar0_operator_comp
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
-      TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
-  let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
-    ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
-  have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
-    scalar0_smul_cc, scalar0_scalarCc]
-
 theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (k : ℕ) (S T : SmoothCcTensor g 0 0) :
@@ -321,7 +309,7 @@ theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
       funext x
       simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_smul,
         TensorRSField.scalar0_add, TensorRSField.scalar0_smul, Pi.add_apply, Pi.smul_apply,
-        smul_eq_mul, scalar0_operator_comp]
+        smul_eq_mul, DifferentialGeometry.Analysis.Spectral.scalar0_ccOperatorFieldComp]
       ring
   | succ k ih =>
       change parameterDerivativeCcTensor g
@@ -353,7 +341,7 @@ theorem iteratedParameterDerivativeMulRemainderCcTensor_add_eq
           funext x
           simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_smul,
             TensorRSField.scalar0_add, TensorRSField.scalar0_smul, Pi.add_apply, Pi.smul_apply,
-            smul_eq_mul, scalar0_operator_comp]
+            smul_eq_mul, DifferentialGeometry.Analysis.Spectral.scalar0_ccOperatorFieldComp]
           push_cast
           ring
         _ = parameterDerivativeCcTensor g

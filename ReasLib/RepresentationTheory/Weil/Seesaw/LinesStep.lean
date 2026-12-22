@@ -70,7 +70,8 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
   finHeisOp _ (b.1 • y) f = f) (hg : ∀ {b β}, Y'.IsAdaptedAt x'.2 b β → ∀ i w, ideleLogVal (β i) w +
   ideleLogVal (β i.rev) (star w) ≤ 0) : Y'.HasNearLines a Q m' (k + 1) x'.2 := by
   obtain ⟨⟨B, γ, p, _⟩, rfl, rfl⟩ := hx, hs, hm
-  peel Y'.exists_isAdaptedAt x'.2 with B' γ' q
+  obtain ⟨B', γ', q⟩ := Y'.exists_isAdaptedAt x'.2
+  refine ⟨B', γ', ?_⟩
   have H i : ite (Odd s' ↔ i ≤ Fin.rev i) Y.c.1 1 • (star (b / γ i.rev.succ) / α /
     γ' i).1 ∈ Ô E := ?_
   simp [apply_ite ideleLogVal, ↓ite_smul, ite_mem, mem_Ô, smul_def] at *; unfold ideleLogVal at *

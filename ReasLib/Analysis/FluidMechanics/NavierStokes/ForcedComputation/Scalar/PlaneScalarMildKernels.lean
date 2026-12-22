@@ -16,7 +16,6 @@ namespace ForcedComputation.PlaneScalarMild
 open Real Set ShearFlows
 open scoped Topology
 
-abbrev Jet (k : ℕ) := BoundedSpatialJets.Space Plane ℝ k
 abbrev PositiveTime := {r : ℝ // 0 < r}
 
 private def zeroExtension {E : Type*} [Zero E] (L : PositiveTime → E) (r : ℝ) : E :=
@@ -44,8 +43,8 @@ theorem heatCutoff_nonneg (T : ℝ) (r : PositiveTime) : 0 ≤ heatCutoff T r :=
   le_min zero_le_one (div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
 
 theorem heatCutoff_le (T : ℝ) (r : PositiveTime) :
-    heatCutoff T r ≤ Real.sqrt (T+1) * ReasLib.Volterra.inverseSqrt (r : ℝ) := by
-  simpa only [heatCutoff, div_eq_mul_inv, ReasLib.Volterra.inverseSqrt] using
+    heatCutoff T r ≤ Real.sqrt (T+1) * Real.invSqrt (r : ℝ) := by
+  simpa only [heatCutoff, div_eq_mul_inv, Real.invSqrt] using
     (min_le_right (1 : ℝ) (Real.sqrt (T+1) / Real.sqrt (r : ℝ)))
 
 theorem heatCutoff_eq_one {T : ℝ} (r : PositiveTime) (hr : (r : ℝ) ≤ T) :
@@ -61,17 +60,17 @@ private theorem scaledTime_continuous {ν : ℝ} (hν : 0 < ν) : Continuous (sc
   (continuous_const.mul continuous_subtype_val).subtype_mk _
 
 /-- The unmodified heat operator, set to zero only at nonpositive times. -/
-def rawHeatKernel {ν : ℝ} (hν : 0 < ν) (k : ℕ) : ℝ → Jet k →L[ℝ] Jet k :=
+def rawHeatKernel {ν : ℝ} (hν : 0 < ν) (k : ℕ) : ℝ → PlaneJet k →L[ℝ] PlaneJet k :=
   zeroExtension (fun r => PlaneHeat.heatOperator ℝ k (ν * r.val) (mul_pos hν r.property))
 
 /-- The globally square-root-bounded heat kernel, unchanged on the working interval. -/
-def heatKernel {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) : ℝ → Jet k →L[ℝ] Jet k :=
+def heatKernel {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) : ℝ → PlaneJet k →L[ℝ] PlaneJet k :=
   zeroExtension (fun r => heatCutoff T r •
     PlaneHeat.heatOperator ℝ k (ν * r.val) (mul_pos hν r.property))
 
 /-- A Cartesian heat derivative needs no additional cutoff. -/
 def gradientKernel {ν : ℝ} (hν : 0 < ν) (k : ℕ) (j : Fin 2) :
-    ℝ → Jet k →L[ℝ] Jet k :=
+    ℝ → PlaneJet k →L[ℝ] PlaneJet k :=
   zeroExtension (fun r => PlaneHeat.gradientOperator ℝ k (ν * r.val) (mul_pos hν r.property) j)
 
 theorem rawHeatKernel_pos {ν r : ℝ} (hν : 0 < ν) (k : ℕ) (hr : 0 < r) :
@@ -107,7 +106,7 @@ theorem heatKernel_eq_raw {ν T r : ℝ} (hν : 0 < ν) (k : ℕ) (hr : r ≤ T)
 
 theorem heatKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
     ∀ r, 0 ≤ r → ‖heatKernel hν k T r‖ ≤
-      Real.sqrt (T+1) * ReasLib.Volterra.inverseSqrt r := by
+      Real.sqrt (T+1) * Real.invSqrt r := by
   intro r _
   by_cases hr : 0 < r
   · rw [heatKernel, zeroExtension, dite_eq_left hr]
@@ -119,28 +118,28 @@ theorem heatKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
         rw [mul_one]
         exact heatCutoff_le T ⟨r,hr⟩
   · simp only [heatKernel, zeroExtension, dite_eq_right hr, ContinuousLinearMap.opNorm_zero]
-    exact mul_nonneg (Real.sqrt_nonneg _) (ReasLib.Volterra.inverseSqrt_nonneg _)
+    exact mul_nonneg (Real.sqrt_nonneg _) (Real.invSqrt_nonneg _)
 
 theorem gradientKernel_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (j : Fin 2) :
     ∀ r, 0 ≤ r → ‖gradientKernel hν k j r‖ ≤
-      (2 / Real.sqrt ν) * ReasLib.Volterra.inverseSqrt r := by
+      (2 / Real.sqrt ν) * Real.invSqrt r := by
   intro r _
   by_cases hr : 0 < r
   · rw [gradientKernel, zeroExtension, dite_eq_left hr]
     apply (PlaneHeat.norm_gradientOperator_le ℝ k (ν*r) (mul_pos hν hr) j).trans_eq
     rw [Real.sqrt_mul hν.le]
-    simp only [div_eq_mul_inv, mul_inv_rev, ReasLib.Volterra.inverseSqrt]
+    simp only [div_eq_mul_inv, mul_inv_rev, Real.invSqrt]
     ring
   · simp only [gradientKernel, zeroExtension, dite_eq_right hr, ContinuousLinearMap.opNorm_zero]
     exact mul_nonneg (div_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg ν))
-      (ReasLib.Volterra.inverseSqrt_nonneg r)
+      (Real.invSqrt_nonneg r)
 
 /-- Index zero is the heat term; the other two indices are Cartesian derivatives. -/
 def kernels {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) :
-    Fin 3 → ℝ → Jet k →L[ℝ] Jet k :=
+    Fin 3 → ℝ → PlaneJet k →L[ℝ] PlaneJet k :=
   Fin.cases (heatKernel hν k T) (gradientKernel hν k)
 
-def rawKernels {ν : ℝ} (hν : 0 < ν) (k : ℕ) : Fin 3 → ℝ → Jet k →L[ℝ] Jet k :=
+def rawKernels {ν : ℝ} (hν : 0 < ν) (k : ℕ) : Fin 3 → ℝ → PlaneJet k →L[ℝ] PlaneJet k :=
   Fin.cases (rawHeatKernel hν k) (gradientKernel hν k)
 
 def kernelConstants (ν T : ℝ) : Fin 3 → ℝ :=
@@ -158,7 +157,7 @@ theorem kernels_continuous {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) (i : Fi
   · exact gradientKernel_continuous hν k j
 
 theorem kernels_bound {ν : ℝ} (hν : 0 < ν) (k : ℕ) (T : ℝ) (i : Fin 3) :
-    ∀ r, 0 ≤ r → ‖kernels hν k T i r‖ ≤ kernelConstants ν T i * ReasLib.Volterra.inverseSqrt r := by
+    ∀ r, 0 ≤ r → ‖kernels hν k T i r‖ ≤ kernelConstants ν T i * Real.invSqrt r := by
   refine Fin.cases ?_ (fun j => ?_) i
   · exact heatKernel_bound hν k T
   · exact gradientKernel_bound hν k j

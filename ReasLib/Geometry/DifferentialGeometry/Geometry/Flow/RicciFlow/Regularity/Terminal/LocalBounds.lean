@@ -25,11 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance terminalLocalC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance terminalLocalC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem closedBall_isCompact_subset_of_local_metric_lower
     (h g : SmoothRiemannianMetric I M) (p : M) {R L r : ℝ}

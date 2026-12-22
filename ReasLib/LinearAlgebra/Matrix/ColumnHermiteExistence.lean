@@ -147,7 +147,7 @@ private lemma exists_unimodular_columnHermiteNormalForm_oneRow
     | inr j =>
         change (↑(if 1 + j.val = 0 then ReasLib.CoefficientGcd.coefficientGcd a else 0) : ℚ) = 0
         have hj : 1 + j.val ≠ 0 := by omega
-        simp [hj]
+        simp
   · -- A `1 × 1` matrix is automatically lower triangular.
     intro i j hij
     fin_cases i
@@ -243,7 +243,7 @@ private lemma tailBlockNonzero_of_fullRankCast
   have : m + 2 ≤ m + 1 := by
     exact hRank ▸ hbound
   have hcontra : Nat.succ (m + 1) ≤ m + 1 := by
-    simpa [Nat.succ_eq_add_one, Nat.add_assoc] using this
+    simp at this
   exact Nat.not_succ_le_self (m + 1) hcontra
 
 /-- Once a row reindex sends the `inl` branch back to `Fin.castSucc`,
@@ -317,7 +317,7 @@ private lemma normalizeTailBlock_reindexed
         Matrix.fromBlocks
           (1 : Matrix (Fin (m + 1)) (Fin (m + 1)) ℚ) 0 0 (T.map (Int.castRingHom ℚ)) := by
     -- Coefficient casting commutes with the four block entries of the lifted matrix.
-    ext i j <;> cases i <;> cases j <;> simp [Matrix.one_apply]
+    ext i j; cases i <;> cases j <;> simp [Matrix.one_apply]
   rw [hLift, Matrix.fromBlocks_multiply]
   simp only [Matrix.mul_one, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, hTformQ]
 
@@ -708,7 +708,7 @@ theorem exists_unimodular_columnHermiteNormalForm_of_int_rank_eq
             -- Row and column reindexing preserve rank.
             calc
               MRq.rank = Mq.rank := by
-                simpa [MRq] using Matrix.rank_reindex erow e Mq
+                simp [MRq]
               _ = m + 2 := hMqRank
           have hBlockRank :
               (Matrix.fromRows

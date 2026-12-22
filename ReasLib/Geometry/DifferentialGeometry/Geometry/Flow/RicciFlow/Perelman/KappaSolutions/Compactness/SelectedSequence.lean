@@ -28,15 +28,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance klimSelectedFlowTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance klimSelectedFlowCharted : ChartedSpace H F.M := F.charted
-local instance klimSelectedFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedFlowOne : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance klimSelectedFlowT2 : T2Space F.M := F.t2
-local instance klimSelectedFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 variable {kappa : ℝ}
 
@@ -63,16 +60,6 @@ theorem KLim.metric_zero_le (hK : KLim kappa F) {s : ℝ} (hs : s ≤ 0)
   exact hanti ⟨le_rfl, hs⟩ ⟨hs, le_rfl⟩ hs
 
 omit [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem klimSelectedFlow_edist_comm
-    (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
-    riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
-  let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩
-  change Manifold.riemannianEDist I y z = Manifold.riemannianEDist I z y
-  exact Manifold.riemannianEDist_comm (I := I) (x := y) (y := z)
-
-omit [I.Boundaryless] in
 theorem eventually_terminalCurvatureNormalizedFlowSeq_klim_three_rmNormSq_bound
     (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3)
@@ -95,7 +82,7 @@ theorem eventually_terminalCurvatureNormalizedFlowSeq_klim_three_rmNormSq_bound
       (F.S.base.metric (parabolicTime 0 (F.S.scalar 0 (x i)) 0))
   have hdist : (riemannianEDistOf (I := I) g z (x i)).toReal <
       r i * Real.sqrt (F.S.scalar 0 (x i)) := by
-    exact (congrArg ENNReal.toReal (klimSelectedFlow_edist_comm F g z (x i))).trans_lt
+    exact (congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g z (x i))).trans_lt
       ((ENNReal.toReal_le_of_le_ofReal hA hz).trans_lt hi)
   exact terminalCurvatureNormalizedFlowSeq_klim_three_rmNormSq_bound
     F hK hdim x hQ i (r i) (hlocal i) hs z hdist

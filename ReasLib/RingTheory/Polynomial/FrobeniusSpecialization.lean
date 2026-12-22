@@ -140,7 +140,7 @@ theorem exists_intEvalXPowMod_irreducible_infinite :
     ∃ f : ℤ[X][Y], {p : ℕ | p.Prime ∧ Irreducible (intEvalXPowMod p f)}.Infinite := by
   refine ⟨C X, Nat.infinite_setOfPred_prime.mono ?_⟩
   intro p hp
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   exact ⟨hp, by simpa [intEvalXPowMod, evalXPowRingHom_X] using
     (irreducible_X : Irreducible (X : (ZMod p)[X]))⟩
 
@@ -150,7 +150,7 @@ theorem ySubXSucc_intEvalXPowMod_irreducible_infinite :
     {p : ℕ | p.Prime ∧ Irreducible (intEvalXPowMod p ySubXSucc)}.Infinite := by
   apply Nat.infinite_setOfPred_prime.mono
   intro p hp
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   refine ⟨hp, ?_⟩
   simpa [intEvalXPowMod_ySubXSucc] using
     irreducible_X_pow_sub_X_sub_C_zmod p 1 one_ne_zero
@@ -179,7 +179,7 @@ theorem ySqSubXSqAddOne_intEvalXPowMod_irreducible_infinite :
         rw [natDegree_sub_eq_left_of_natDegree_lt (by simpa using hp.one_lt)]
         simpa using hp.pos
     have hcomp : Irreducible (F.comp (X ^ 2)) := by
-      letI : Fact (Irreducible F) := ⟨hirr⟩
+      let : Fact (Irreducible F) := ⟨hirr⟩
       refine irreducible_comp hirr ?_
       simp only [Polynomial.map_pow, map_X]
       apply (X_pow_sub_C_irreducible_iff_of_prime Nat.prime_two).mpr
@@ -190,7 +190,7 @@ theorem ySqSubXSqAddOne_intEvalXPowMod_irreducible_infinite :
           Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly,
           AdjoinRoot.minpoly_powerBasis_gen_of_monic hm hirr.ne_zero,
           AdjoinRoot.powerBasis_dim, hd]
-        simp [F, hp.ne_zero, Ne.symm hp.ne_zero, hpodd.neg_one_pow]
+        simp [F, Ne.symm hp.ne_zero, hpodd.neg_one_pow]
       have hs : Algebra.norm (ZMod p) y ^ 2 = -1 := by
         rw [← map_pow, hy, hn]
       exact ZMod.mod_four_ne_three_of_sq_eq_neg_one hs hp3
@@ -199,7 +199,7 @@ theorem ySqSubXSqAddOne_intEvalXPowMod_irreducible_infinite :
     (by decide) (by decide)
   apply hinf.mono
   intro p hp
-  letI : Fact p.Prime := ⟨hp.1⟩
+  let : Fact p.Prime := ⟨hp.1⟩
   refine ⟨hp.1, ?_⟩
   have hp3 : p % 4 = 3 := by simpa [Nat.ModEq] using hp.2
   rw [intEvalXPowMod_ySqSubXSqAddOne]
@@ -215,7 +215,7 @@ theorem natDegree_intEvalXPowMod {f : ℤ[X][Y]} (hf : f ≠ 0) :
   let a := f.leadingCoeff.leadingCoeff
   refine ⟨max (M + 1) (a.natAbs + 1), ?_⟩
   intro p hp hN
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hM : M < p := lt_of_lt_of_le (Nat.lt_succ_self M) ((le_max_left _ _).trans hN)
   have ha : a.natAbs < p :=
     lt_of_lt_of_le (Nat.lt_succ_self _) ((le_max_right _ _).trans hN)

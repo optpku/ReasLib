@@ -44,18 +44,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma two_mul_le_eps {η x y : ℝ} (hη : 0 < η) :
-    2 * x * y ≤ η * x ^ 2 + η⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ η⁻¹ := inv_nonneg.mpr hη.le
-  have hs := mul_nonneg hinv (sq_nonneg (η * x - y))
-  have hexpand :
-      η⁻¹ * (η * x - y) ^ 2 =
-        η * x ^ 2 - 2 * x * y + η⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt hη]
-    ring
-  rw [hexpand] at hs
-  linarith
-
 theorem low1_pair_h4_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
@@ -258,7 +246,7 @@ theorem low1_pair_abs_uniform
     calc
       C0 * z * y ≤ 2 * z * (C0 * y) := by
         nlinarith [mul_nonneg hC0 (mul_nonneg hz hy)]
-      _ ≤ e * z ^ 2 + e⁻¹ * (C0 * y) ^ 2 := two_mul_le_eps he
+      _ ≤ e * z ^ 2 + e⁻¹ * (C0 * y) ^ 2 := two_mul_le_add_mul_sq he
       _ = e * z ^ 2 + G * y ^ 2 := by
         dsimp only [G]
         ring

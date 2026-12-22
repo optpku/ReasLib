@@ -28,31 +28,21 @@ variable {H : Type} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, 0} (I := I) D)
 
-local instance terminalConstantRankProductTopology : TopologicalSpace F.M := F.topology
-local instance terminalConstantRankProductCharted : ChartedSpace H F.M := F.charted
-local instance terminalConstantRankProductSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalConstantRankProductT2 : T2Space F.M := F.t2
-local instance terminalConstantRankProductSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalConstantRankProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance terminalConstantRankProductLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance terminalConstantRankProductSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
-private theorem finrank_morseModel_three_aux :
-    Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
-  simp [DifferentialGeometry.Topology.Morse.MorseModel]
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 omit [I.Boundaryless] in
 private theorem terminalTangentFinrank_aux (x : F.M) :
     Module.finrank ℝ (TangentSpace I x) = 3 :=
   (show Module.finrank ℝ (TangentSpace I x) =
     Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) from rfl).trans
-    finrank_morseModel_three_aux
+    Internal.finrank_morseModel_three
 
 theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     [ConnectedSpace F.M] {kappa : ℝ}

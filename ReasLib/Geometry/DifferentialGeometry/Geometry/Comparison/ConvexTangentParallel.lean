@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
 
 set_option autoImplicit false
 noncomputable section
@@ -34,29 +35,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem mfderiv_shift {f : ℝ → M} {s : ℝ}
-    (hf : MDifferentiableAt 𝓘(ℝ, ℝ) I f s) :
-    (mfderiv 𝓘(ℝ, ℝ) I (fun σ : ℝ => f (s + σ)) 0 1 : E)
-      = (mfderiv 𝓘(ℝ, ℝ) I f s 1 : E) := by
-  have hline : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun σ : ℝ => s + σ) 0
-      (ContinuousLinearMap.id ℝ ℝ) :=
-    ((hasFDerivAt_id (0 : ℝ)).const_add s).hasMFDerivAt
-  have hf0 : MDifferentiableAt 𝓘(ℝ, ℝ) I f ((fun σ : ℝ => s + σ) 0) := by
-    simpa only [add_zero] using hf
-  have hcomp : HasMFDerivAt 𝓘(ℝ, ℝ) I (fun σ : ℝ => f (s + σ)) 0
-      ((mfderiv 𝓘(ℝ, ℝ) I f ((fun σ : ℝ => s + σ) 0)).comp
-        (ContinuousLinearMap.id ℝ ℝ)) :=
-    HasMFDerivAt.comp (0 : ℝ) hf0.hasMFDerivAt hline
-  rw [hcomp.mfderiv]
-  exact congrArg (fun t : ℝ => (mfderiv 𝓘(ℝ, ℝ) I f t 1 : E)) (add_zero s)
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
@@ -76,7 +54,7 @@ theorem curveVelocity_mem_sliceTangent {S : Set M} {c : ℝ → M} {t : ℝ}
     (x := c t) (by simp) hev hshift
   have heq : (mfderiv 𝓘(ℝ, ℝ) I c t 1 : TangentSpace I (c t))
       = (mfderiv 𝓘(ℝ, ℝ) I (fun σ : ℝ => c (t + σ)) 0 1 : TangentSpace I (c t)) :=
-    (mfderiv_shift hc).symm
+    (Internal.mfderiv_shift hc).symm
   rw [heq]
   exact h
 
@@ -99,8 +77,6 @@ theorem curveVelocity_intrinsicGeodesic_mem_sliceTangent
     exact hτ (t + σ) ⟨by linarith [hσ.1, ht.1], by linarith [hσ.2]⟩
   exact curveVelocity_mem_sliceTangent hc hev
 
-
-
 theorem parallelShift_mem_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
@@ -119,7 +95,8 @@ theorem parallelShift_mem_maxSliceLocus
       (intrinsicGeodesic (I := I) g hEnorm y u t)).smul_mem h hξt
   have hlen : Real.sqrt (g.inner (intrinsicGeodesic (I := I) g hEnorm y u t)
       (h • ξ t) (h • ξ t)) = |h| := by
-    rw [gInner_smul_self (I := I) g (intrinsicGeodesic (I := I) g hEnorm y u t) h (ξ t),
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g
+      (intrinsicGeodesic (I := I) g hEnorm y u t) h (ξ t),
       hunit, mul_one, Real.sqrt_sq_eq_abs]
   have hexp := expMapIntrinsic_mem_maxSliceLocus hEnorm hC hCclosed hτt hmem
     (by rw [hlen]; exact hh)
@@ -137,8 +114,6 @@ theorem mem_sliceTangent_of_parallelShift_mem
       (intrinsicGeodesic (I := I) g hEnorm y u t) := by
   refine mem_sliceTangent_of_isInnerDirection (g := g) (hEnorm := hEnorm) (C := C) ?_
   exact hmem
-
-
 
 def HasSliceParallelTransport (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=

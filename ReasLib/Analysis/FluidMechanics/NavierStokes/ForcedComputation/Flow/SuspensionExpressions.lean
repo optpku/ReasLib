@@ -105,7 +105,7 @@ theorem suspensionCode_noTime {e : FieldExpr} (ht : NoTime e) (j : Fin 3) :
     decide
 
 noncomputable def suspensionField (e : FieldExpr) (x : Space) : Space :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   ![scalarD 1 (spatialValue e) x, -scalarD 0 (spatialValue e) x,
     unitSpatialClock (horizontal x)]
 

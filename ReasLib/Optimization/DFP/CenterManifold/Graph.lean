@@ -65,10 +65,7 @@ noncomputable section
 open Filter
 open scoped Asymptotics EuclideanSpace Matrix Topology
 
-
 namespace ReasLib.Optimization.DFP.CenterManifold
-
-
 
 theorem twoStepAnalytic :
     AnalyticAt ℝ DFP.TwoLeg.stateMap ((0, 2, 1) : ℝ × ℝ × ℝ) ∧
@@ -360,17 +357,6 @@ theorem invariantGraphSourceExpansions (p h : ℝ → ℝ)
         ring
       · rfl
 
-/-- the actual two-stage spectral recovery
-is the source signed square-root scale update and its two transverse coordinates. -/
-
-theorem twoStepActualRecovery :
-    ∀ᶠ x in 𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ), 0 < x.1 →
-      DFP.TwoLeg.stateMap x =
-        (Real.sqrt (DFP.SecondLeg.recovered x.1 x.2.1 x.2.2).1,
-          (DFP.SecondLeg.recovered x.1 x.2.1 x.2.2).2,
-          (DFP.SecondLeg.eigenvalues x.1 x.2.1 x.2.2).2) := by
-  exact DFP.TwoLeg.stateMap_eventuallyEq_recovered
-
 /-- the source fixed-scale alternating
 controls have exact directional curvature ratios `1/3` and `2/3`. -/
 
@@ -462,15 +448,6 @@ theorem slowCurveFrameRotation (curve : DFP.TwoLeg.SlowCurve) :
             3 * (orbit.state j).ε ^ 2| ≤ C * (orbit.state j).ε ^ 4 := by
   exact DFP.TwoPhaseOrbit.slowCurveFrameRotation curve.shape curve.high
     curve.isInvariant curve.shapeRemainder curve.highRemainder
-
-/-- the scale coordinate of the physical
-source orbit is exactly the scale of the iterated normalized map. -/
-
-theorem orbitScale_eq_iterate (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ) :
-    ((DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀).state j).ε =
-      (DFP.TwoLeg.stateMap^[j] (ε₀, p ε₀, h ε₀)).1 := by
-  have hcoordinates := DFP.TwoPhaseOrbit.ofSlowCurve_coordinates p h ε₀ j
-  simpa only [DFP.TwoPhaseOrbit.State.coordinates_def] using congrArg Prod.fst hcoordinates
 
 /-- the source inverse-cubic comparison scale
 converges to zero. -/

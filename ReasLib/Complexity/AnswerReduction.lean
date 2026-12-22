@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Complexity.PolynomialTime
 public import ReasLib.Optimization.Problems.Computational
+import ReasLib.Algebra.Polynomial.NatEval
 
 /-!
 # Polynomial-time answer and many-one reductions
@@ -30,6 +31,13 @@ answer reduction to the associated computational problem.
 -/
 
 @[expose] public section
+
+/- From the ReasBook Team's answer-branching reductions (https://github.com/optpku/ReasBook). -/
+/-- The constant polynomial one bounds a unit cost at any instance size. -/
+private theorem DecisionProblem.one_le_eval_const_one
+    (D : DecisionProblem) (i : D.Instance) :
+    1 ≤ (Polynomial.C 1).eval (D.encodingSize i) := by
+  simp
 
 /-- A polynomial-time answer reduction translates instances of a decision problem into instances
 of a computational problem and recovers the correct Boolean answer from every translated solution
@@ -80,16 +88,6 @@ def transIntermediateSolution
   ⟨second.recover.toFun ⟨first.translate.toFun i, s⟩,
     transIntermediateRecoverCorrect first second i s⟩
 
-/-- Evaluation of a natural-coefficient polynomial is monotone on `ℕ`. -/
-private lemma polynomialEvalNatMonotone (p : Polynomial ℕ) :
-    Monotone p.eval := by
-  refine Polynomial.induction_on' p ?_ ?_
-  · intro q r hq hr x y hxy
-    simpa [Polynomial.eval_add] using add_le_add (hq hxy) (hr hxy)
-  · intro n a x y hxy
-    simpa [Polynomial.eval_monomial, Nat.mul_comm] using
-      mul_le_mul_left (pow_le_pow_left' hxy n) a
-
 /-- The composed recovery runtime is bounded by the advertised polynomial. -/
 theorem transRecoverRuntimeLe
     {D E : DecisionProblem}
@@ -130,7 +128,7 @@ theorem transRecoverRuntimeLe
       E.encodingSize (first.translate.toFun x.1) ≤ first.translate.outputSizeBound.eval n := by
     -- Monotonicity lets us enlarge the first-stage output bound to the composed input size.
     exact le_trans hTranslateOutput
-      (polynomialEvalNatMonotone first.translate.outputSizeBound hSourceLe)
+      (Polynomial.monotone_nat_eval first.translate.outputSizeBound hSourceLe)
   have hSecondInputLeRaw :
       E.encodingSize (first.translate.toFun x.1) +
           Q.solutionEncodingSize
@@ -160,7 +158,7 @@ theorem transRecoverRuntimeLe
           second.recover.runtime_le ⟨first.translate.toFun x.1, x.2⟩
       _ ≤ second.recover.timeBound.eval
             ((first.translate.outputSizeBound + Polynomial.X).eval n) := by
-        exact polynomialEvalNatMonotone second.recover.timeBound hSecondInputLe
+        exact Polynomial.monotone_nat_eval second.recover.timeBound hSecondInputLe
       _ = (second.recover.timeBound.comp
             (first.translate.outputSizeBound + Polynomial.X)).eval n := by
         rw [Polynomial.eval_comp]
@@ -197,7 +195,7 @@ theorem transRecoverRuntimeLe
                 (first.translate.toFun x.1) (transIntermediateSolution first second x.1 x.2)) := by
         exact first.recover.runtime_le ⟨x.1, transIntermediateSolution first second x.1 x.2⟩
       _ ≤ first.recover.timeBound.eval ((Polynomial.X + Polynomial.C 1).eval n) := by
-        exact polynomialEvalNatMonotone first.recover.timeBound hFirstInputLe
+        exact Polynomial.monotone_nat_eval first.recover.timeBound hFirstInputLe
       _ = (first.recover.timeBound.comp (Polynomial.X + Polynomial.C 1)).eval n := by
         rw [Polynomial.eval_comp]
   -- Add the two component runtime bounds and normalize the sum of polynomials.

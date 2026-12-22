@@ -69,7 +69,7 @@ theorem integer_shift_eq_one_or_neg_one_of_surjective_fundamentalGroup
     exact hlift (t : ℝ)
   have himage : φ (FundamentalGroup.map ρ 0 s) =
       MulOpposite.op (Multiplicative.ofAdd zn) := by
-    apply circleQuotientCovering.fundamentalGroupToMulOpposite_apply_eq_Iff.mpr
+    apply circleQuotientCovering.fundamentalGroupToMulOpposite_apply_eq_iff.mpr
     rw [hmon]
     change (n : ℝ) + F 0 = F 1
     have h := hshift 0

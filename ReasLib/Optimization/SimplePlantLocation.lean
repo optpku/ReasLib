@@ -13,6 +13,7 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.StdBasis
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Optimization.UncapacitatedFacilityLocation
+import ReasLib.LinearAlgebra.Dual.Kernel
 
 /-!
 # The simple plant location polytope
@@ -439,7 +440,7 @@ private theorem reassignPoint_sub_basePoint
       · by_cases hja : j = a
         · subst hja
           simp [reassignPoint, basePoint,
-            assignmentBasis, hjℓ, hℓa]
+            assignmentBasis, hjℓ]
         · simp [reassignPoint, basePoint,
             assignmentBasis, hjℓ, hja]
     · by_cases hja : j = a
@@ -449,9 +450,9 @@ private theorem reassignPoint_sub_basePoint
       · by_cases hjℓ : j = ℓ
         · subst hjℓ
           simp [reassignPoint, basePoint,
-            assignmentBasis, hi, hja, hℓa]
+            assignmentBasis, hi, hja]
         · simp [reassignPoint, basePoint,
-            assignmentBasis, hi, hja, hjℓ]
+            assignmentBasis, hi, hja]
   · ext j
     by_cases hja : j = a
     · subst hja
@@ -839,7 +840,7 @@ private theorem direction_le_ker_of_level
     · intro y hy
       exact hlevel hy
     · intro c u v w hu hv hw
-      simp [hu, hv, hw, sub_eq_add_neg, mul_add, add_comm, add_left_comm, add_assoc]
+      simp [hu, hv, hw, sub_eq_add_neg, add_comm]
   intro v hv
   have hx₀_aff : x₀ ∈ affineSpan ℝ F := subset_affineSpan ℝ _ hx₀
   rw [LinearMap.mem_ker]
@@ -849,21 +850,6 @@ private theorem direction_le_ker_of_level
   have hx_eq : L x = δ := hspan_level hx_aff
   have hx₀_eq : L x₀ = δ := hlevel hx₀
   simp [vsub_eq_sub, hx_eq, hx₀_eq]
-
-/-- With at least two facilities there is always a facility different
-from a chosen `j`. -/
-private theorem exists_facility_ne
-    {n : ℕ} (hn : 2 ≤ n) (j : Fin n) :
-    ∃ a : Fin n, a ≠ j := by
-  let zero : Fin n := ⟨0, lt_of_lt_of_le (by decide : 0 < 2) hn⟩
-  let one : Fin n := ⟨1, lt_of_lt_of_le (by decide : 1 < 2) hn⟩
-  by_cases hj : j = zero
-  · refine ⟨one, ?_⟩
-    intro hone
-    have hval : (1 : ℕ) = 0 := by
-      simpa [one, zero] using congrArg Fin.val (hone.trans hj)
-    exact (by decide : (1 : ℕ) ≠ 0) hval
-  · exact ⟨zero, fun hzero ↦ hj hzero.symm⟩
 
 /-- With at least three facilities, the direction of the affine span of the simple plant
 location polytope is the kernel of the assignment row-sum map. -/
@@ -1016,7 +1002,7 @@ theorem finrank_direction_polytope
     have hx :
         Module.finrank ℝ (Fin m → Fin n → ℝ) = m * n := by
       rw [Module.finrank_pi_fintype]
-      simp [Module.finrank_fin_fun]
+      simp
     have hy :
         Module.finrank ℝ (Fin n → ℝ) = n := by
       rw [Module.finrank_fin_fun]
@@ -1044,7 +1030,8 @@ theorem assignmentZeroFace_nonempty
     {m n : ℕ} (hn : 3 ≤ n) (i : Fin m) (j : Fin n) :
     (assignmentZeroFace m n i j).Nonempty := by
   have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-  obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+  obtain ⟨a, haj⟩ := exists_ne j
   have hja : j ≠ a := fun hja ↦ haj hja.symm
   refine ⟨reassignPoint m n j i a, ?_⟩
   refine ⟨reassignPoint_mem_polytope j i a, ?_⟩
@@ -1160,41 +1147,6 @@ theorem linkingFace_isExposed
   rw [hface]
   exact ContinuousLinearMap.toExposed.isExposed
 
-/-- If a linear functional takes the value `1` on some vector of a
-submodule `D`, then the kernel cut `D ⊓ ker L` has codimension one inside `D`. -/
-private theorem finrank_inf_ker_add_one_of_eval_one
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (D : Submodule ℝ E) (L : E →ₗ[ℝ] ℝ) {w : E}
-    (hwD : w ∈ D) (hw : L w = 1) :
-    Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1 = Module.finrank ℝ ↥D := by
-  have hne : L.domRestrict D ≠ 0 := by
-    -- Evaluating the restricted map on the chosen witness prevents it from vanishing.
-    intro hzero
-    have hvalue := congrArg (fun f : D →ₗ[ℝ] ℝ ↦ f ⟨w, hwD⟩) hzero
-    simpa [LinearMap.domRestrict_apply, hw] using hvalue
-  have hdim :
-      Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) + 1 =
-        Module.finrank ℝ ↥D := by
-    simpa using Module.Dual.finrank_ker_add_one_of_ne_zero (f := L.domRestrict D) hne
-  have hmap :
-      (LinearMap.ker (L.domRestrict D)).map D.subtype = D ⊓ LinearMap.ker L := by
-    rw [LinearMap.ker_domRestrict, Submodule.map_comap_subtype]
-  have hfin :
-      Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) =
-        Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) := by
-    -- Rewrite the ambient intersection back to the subtype pushforward, then use the standard
-    -- finrank invariance of `map` along the subtype embedding.
-    rw [← hmap]
-    simpa using
-      (Submodule.finrank_map_subtype_eq (R := ℝ) (p := D)
-        (q := LinearMap.ker (L.domRestrict D)))
-  -- Transport the restricted-kernel codimension statement back to the ambient submodule `D`.
-  calc
-    Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1
-        = Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) + 1 := by
-            rw [hfin]
-    _ = Module.finrank ℝ ↥D := hdim
-
 /-- With facility `j` fixed open, opening a different facility gives
 the corresponding `y`-basis direction inside the face direction. -/
 private theorem openingBasis_mem_openingOneFace_direction
@@ -1211,7 +1163,7 @@ private theorem openingBasis_mem_openingOneFace_direction
   have hextra_mem : extraOpenPoint m n j ℓ ∈ F := by
     refine ⟨extraOpenPoint_mem_polytope (m := m) (n := n) j ℓ, ?_⟩
     -- Adding one extra open facility leaves `y j = 1`.
-    simp [extraOpenPoint, hℓj]
+    simp [extraOpenPoint]
   have hbase_aff :
       basePoint m n j ∈ affineSpan ℝ F :=
     subset_affineSpan ℝ _ hbase_mem
@@ -1253,11 +1205,11 @@ private theorem assignmentGenerator_mem_openingOneFace_direction
     have hreassign_mem : reassignPoint m n j i ℓ ∈ F := by
       refine ⟨reassignPoint_mem_polytope (m := m) (n := n) j i ℓ, ?_⟩
       -- Reassigning one row away from `j` still leaves facility `j` open.
-      simp [reassignPoint, hℓj]
+      simp [reassignPoint]
     have hextra_mem : extraOpenPoint m n j ℓ ∈ F := by
       refine ⟨extraOpenPoint_mem_polytope (m := m) (n := n) j ℓ, ?_⟩
       -- Opening one extra facility also keeps `j` open.
-      simp [extraOpenPoint, hℓj]
+      simp [extraOpenPoint]
     have hbase_aff :
         basePoint m n j ∈ affineSpan ℝ F :=
       subset_affineSpan ℝ _ hbase_mem
@@ -1362,10 +1314,10 @@ private theorem assignmentGenerator_mem_assignmentZeroFace_direction
         have hjℓ : j ≠ ℓ := fun hjℓ ↦ hℓj hjℓ.symm
         subst r
         -- Reassigning row `i` to a facility `ℓ ≠ j` preserves the face equation `x i j = 0`.
-        simp [reassignPoint, hja, hℓj, hjℓ]
+        simp [reassignPoint, hjℓ]
       · -- Reassigning a different row leaves row `i` fixed at the anchor `a ≠ j`.
         have hir : i ≠ r := fun hir ↦ hri hir.symm
-        simp [reassignPoint, hja, hri, hir]
+        simp [reassignPoint, hja, hir]
     have hbase_aff :
         basePoint m n a ∈ affineSpan ℝ F :=
       subset_affineSpan ℝ _ hbase_mem
@@ -1552,8 +1504,7 @@ theorem openingOneFace_direction_eq
     exact Submodule.sum_mem FD fun ℓ _ ↦ by
       by_cases hℓj : ℓ = j
       · subst ℓ
-        simpa [hyj] using (Submodule.zero_mem FD :
-          (0 : (Fin m → Fin n → ℝ) × (Fin n → ℝ)) ∈ FD)
+        simp [hyj]
       · exact Submodule.smul_mem FD (y ℓ)
           (openingBasis_mem_openingOneFace_direction
             (m := m) (n := n) j ℓ hℓj)
@@ -1602,7 +1553,8 @@ theorem assignmentZeroFace_direction_eq
           intro x hx
           exact hx.2))
   have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-  obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+  obtain ⟨a, haj⟩ := exists_ne j
   obtain ⟨b, hba, hbj⟩ := exists_facility_ne_and_ne hn a j
   refine le_antisymm (le_inf hle_poly hle_ker) ?_
   intro v hv
@@ -1641,8 +1593,7 @@ theorem assignmentZeroFace_direction_eq
         · by_cases hℓj : ℓ = j
           · subst r
             subst ℓ
-            simpa [hxij] using (Submodule.zero_mem FD :
-              (0 : (Fin m → Fin n → ℝ) × (Fin n → ℝ)) ∈ FD)
+            simp [hxij]
           · exact Submodule.smul_mem FD (x r ℓ)
               (assignmentGenerator_mem_assignmentZeroFace_direction
                 (m := m) (n := n) i j a r ℓ haj (Or.inr hℓj))
@@ -1699,7 +1650,8 @@ theorem assignmentZeroFace_isFacetOf
       (affineSpan ℝ (polytope m n)).direction
     let L := assignmentCoordinate m n i j
     have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-    obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+    have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+    obtain ⟨a, haj⟩ := exists_ne j
     have hwD :
         ((((assignmentBasis m n i j -
             assignmentBasis m n i a), (0 : Fin n → ℝ))) :
@@ -1720,7 +1672,7 @@ theorem assignmentZeroFace_isFacetOf
           = Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1 := by
               rw [assignmentZeroFace_direction_eq (m := m) (n := n) hn i j]
       _ = Module.finrank ℝ D := by
-            exact finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
+            exact submodule_finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
       _ = Module.finrank ℝ (affineSpan ℝ (polytope m n)).direction := by
             rfl
 
@@ -1737,7 +1689,8 @@ theorem openingOneFace_isFacetOf
       (affineSpan ℝ (polytope m n)).direction
     let L := openingCoordinate m n j
     have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-    obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+    have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+    obtain ⟨a, haj⟩ := exists_ne j
     have hwD :
         ((((0 : Fin m → Fin n → ℝ), openingBasis n j)) :
           ((Fin m → Fin n → ℝ) × (Fin n → ℝ))) ∈ D := by
@@ -1756,7 +1709,7 @@ theorem openingOneFace_isFacetOf
           = Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1 := by
               rw [openingOneFace_direction_eq (m := m) (n := n) hn j]
       _ = Module.finrank ℝ D := by
-            exact finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
+            exact submodule_finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
       _ = Module.finrank ℝ (affineSpan ℝ (polytope m n)).direction := by
             rfl
 
@@ -1777,7 +1730,7 @@ private theorem openingBasis_mem_linkingFace_direction
   have hextra_mem : extraOpenPoint m n j ℓ ∈ F := by
     refine ⟨extraOpenPoint_mem_polytope (m := m) (n := n) j ℓ, ?_⟩
     -- Opening one extra non-anchor facility keeps the linking equality tight at `j`.
-    simp [extraOpenPoint, hℓj]
+    simp [extraOpenPoint]
   have hbase_aff :
       basePoint m n j ∈ affineSpan ℝ F :=
     subset_affineSpan ℝ _ hbase_mem
@@ -1820,7 +1773,7 @@ private theorem offRowAssignmentGenerator_mem_linkingFace_direction
       refine ⟨reassignPoint_mem_polytope (m := m) (n := n) j r ℓ, ?_⟩
       -- Reassigning a different row keeps row `i` anchored at `j`, so `x i j = y j = 1`.
       have hir : i ≠ r := fun hir ↦ hri hir.symm
-      simp [reassignPoint, hri, hir, hℓj]
+      simp [reassignPoint, hir]
     have hbase_aff :
         basePoint m n j ∈ affineSpan ℝ F :=
       subset_affineSpan ℝ _ hbase_mem
@@ -1865,7 +1818,7 @@ private theorem mixedGenerator_mem_linkingFace_direction
   have hreassign_mem : reassignPoint m n a i j ∈ F := by
     refine ⟨reassignPoint_mem_polytope (m := m) (n := n) a i j, ?_⟩
     -- Reassigning row `i` to `j` opens `j` and sets `x i j = y j = 1`.
-    simp [reassignPoint, haj]
+    simp [reassignPoint]
   have hbase_aff :
       basePoint m n a ∈ affineSpan ℝ F :=
     subset_affineSpan ℝ _ hbase_mem
@@ -1908,7 +1861,7 @@ private theorem distinguishedRowAssignmentGenerator_mem_linkingFace_direction
     have hreassign_mem : reassignPoint m n a i ℓ ∈ F := by
       refine ⟨reassignPoint_mem_polytope (m := m) (n := n) a i ℓ, ?_⟩
       -- Reassigning row `i` to a facility `ℓ ≠ j` still leaves the linking equality at zero.
-      simp [reassignPoint, hja, hℓj]
+      simp [reassignPoint, hja]
     have hbase_aff :
         basePoint m n a ∈ affineSpan ℝ F :=
       subset_affineSpan ℝ _ hbase_mem
@@ -1980,7 +1933,8 @@ theorem linkingFace_direction_eq
             openingCoordinate, sub_eq_add_neg] using
             sub_eq_zero.mpr hx.2))
   have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-  obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+  have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+  obtain ⟨a, haj⟩ := exists_ne j
   let rowIVec : Fin n → ((Fin m → Fin n → ℝ) × (Fin n → ℝ)) :=
     fun ℓ ↦
       ((((assignmentBasis m n i ℓ -
@@ -2119,9 +2073,7 @@ theorem linkingFace_direction_eq
     calc
       x i j • rowIVec j + Finset.sum (Finset.univ.erase j) (fun ℓ : Fin n ↦ x i ℓ • rowIVec ℓ)
           = ∑ ℓ : Fin n, x i ℓ • rowIVec ℓ := by
-              simpa [add_comm] using
-                (Finset.sum_erase_add (s := Finset.univ)
-                  (f := fun ℓ : Fin n ↦ x i ℓ • rowIVec ℓ) (by simp : j ∈ Finset.univ))
+              simp
       _ = (((xRow, (0 : Fin n → ℝ))) :
             ((Fin m → Fin n → ℝ) × (Fin n → ℝ))) := hfull
   have hy_eq : y' = y := by
@@ -2154,14 +2106,12 @@ theorem linkingFace_direction_eq
       x i j • yVec j + Finset.sum (Finset.univ.erase j) (fun ℓ : Fin n ↦ y ℓ • yVec ℓ)
           = x i j • yVec j + Finset.sum (Finset.univ.erase j) (fun ℓ : Fin n ↦ y' ℓ • yVec ℓ) := hrewrite
       _ = ∑ ℓ : Fin n, y' ℓ • yVec ℓ := by
-            simpa [y', add_comm] using
-              (Finset.sum_erase_add (s := Finset.univ)
-                (f := fun ℓ : Fin n ↦ y' ℓ • yVec ℓ) (by simp : j ∈ Finset.univ))
+            simp [y']
       _ = ((((0 : Fin m → Fin n → ℝ), y')) :
             ((Fin m → Fin n → ℝ) × (Fin n → ℝ))) := hfull
       _ = ((((0 : Fin m → Fin n → ℝ), y)) :
             ((Fin m → Fin n → ℝ) × (Fin n → ℝ))) := by
-            simpa [hy_eq]
+            simp [hy_eq]
   have hrow_i_and_y_eq :
       ((x i j •
           ((((assignmentBasis m n i j -
@@ -2234,7 +2184,8 @@ theorem linkingFace_isFacetOf
       (affineSpan ℝ (polytope m n)).direction
     let L := linkingGap m n i j
     have hn_two : 2 ≤ n := le_trans (by decide : 2 ≤ 3) hn
-    obtain ⟨a, haj⟩ := exists_facility_ne hn_two j
+    have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr hn_two
+    obtain ⟨a, haj⟩ := exists_ne j
     have hwD :
         ((((assignmentBasis m n i j -
             assignmentBasis m n i a), (0 : Fin n → ℝ))) :
@@ -2257,7 +2208,7 @@ theorem linkingFace_isFacetOf
           = Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1 := by
               rw [linkingFace_direction_eq (m := m) (n := n) hn i j]
       _ = Module.finrank ℝ D := by
-            exact finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
+            exact submodule_finrank_inf_ker_add_one_of_eval_one D L hwD hw_eval
       _ = Module.finrank ℝ (affineSpan ℝ (polytope m n)).direction := by
             rfl
 

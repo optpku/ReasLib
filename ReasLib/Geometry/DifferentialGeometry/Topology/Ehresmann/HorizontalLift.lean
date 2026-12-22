@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Analysis.Normed.Module.ContinuousInverse
 import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import Mathlib.Geometry.Manifold.PartitionOfUnity
@@ -29,9 +30,7 @@ local instance (y : N) : T2Space (TangentSpace J y) := by
   change T2Space E'
   infer_instance
 
-local instance (y : N) : FiniteDimensional ℝ (TangentSpace J y) := by
-  change FiniteDimensional ℝ E'
-  infer_instance
+attribute [local instance] Tensor0SBundle.tangentSpace_finiteDimensional
 
 theorem mfderiv_hasRightInverse_of_surjective
     (f : M → N) (x : M)

@@ -23,9 +23,6 @@ in `Comma.Pseudo.MapArrow.Computations`.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 universe wA vA uA wB vB uB
 
 namespace CategoryTheory

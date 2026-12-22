@@ -44,10 +44,6 @@ theorem mem_feasibleSet_iff {n : ℕ} {x : Fin n → ℝ} :
         ∀ ⦃i j k : Fin n⦄, i < j → j < k → x i + x j + x k ≤ 2 :=
   Iff.rfl
 
-/-- The unit-weight objective is the sum of all coordinates of the vector. -/
-def objective {n : ℕ} (x : Fin n → ℝ) : ℝ :=
-  ∑ j : Fin n, x j
-
 /-- Labels for the prescribed branch-and-bound enumeration of the binary triple-constraint
 formulation. The index counts the variables already fixed to zero along the left spine. -/
 inductive Node where

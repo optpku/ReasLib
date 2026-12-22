@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem isCompact_revolutionOf_of_isCompact {X : Set E3} (hX : IsCompact X) :
+theorem isCompact_revolutionOf {X : Set E3} (hX : IsCompact X) :
     IsCompact (revolutionOf X) := by
   obtain ⟨R, hR⟩ := hX.isBounded.subset_closedBall 0
   have hC : IsCompact ({z : E3 × E3 | z.1 ∈ X} ∩
@@ -46,7 +46,7 @@ private theorem isCompact_revolutionOf_of_isCompact {X : Set E3} (hX : IsCompact
   · rintro ⟨⟨q, p'⟩, ⟨hq, h2, h0, h1, hsq⟩, rfl⟩
     exact ⟨q, hq, h2, h0, h1, hsq⟩
 
-private theorem smul_mem_closedBall_zero_one {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
+theorem smul_mem_closedBall_zero_one {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ ≤ 1) :
     t • v ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
   rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht0]
@@ -320,7 +320,7 @@ theorem exists_innerSolidTorus_toroidalShell_of_annulusImage
   have hA : IsCompact (h '' A j) := by
     have hseg : IsCompact (A j) := by
       rw [hc.annulusEq j, segment_eq_image ℝ]
-      exact isCompact_revolutionOf_of_isCompact (isCompact_Icc.image (by fun_prop))
+      exact isCompact_revolutionOf (isCompact_Icc.image (by fun_prop))
     exact hseg.image_of_continuousOn ((continuousOn_iff_continuous_domRestrict.mpr
       hemb.continuous).mono ((hc.annulusSubset j).trans interior_subset))
   have hAint : h '' A j ⊆ interior (h '' S j) := by

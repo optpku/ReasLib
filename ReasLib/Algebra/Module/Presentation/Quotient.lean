@@ -39,7 +39,7 @@ presentation map to `M`. -/
 @[simp]
 theorem cokernelEquiv_mk (P : Module.Presentation.{w₀, w₁} R M) (x : P.G →₀ R) :
     P.cokernelEquiv (Submodule.Quotient.mk x) = P.π x := by
-  simp only [cokernelEquiv, LinearEquiv.trans_apply, Submodule.quotEquivOfEq_mk]
+  simp only [cokernelEquiv]
   change P.toIsPresentation.linearEquiv (P.toRelations.toQuotient x) = P.π x
   rw [P.toIsPresentation.linearEquiv_apply,
     P.toSolution.fromQuotient_toQuotient]

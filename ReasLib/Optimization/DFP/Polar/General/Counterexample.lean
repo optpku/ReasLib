@@ -64,7 +64,7 @@ private theorem sourceInitialLevelSet_eq {p : Parameters} {κ : ℝ}
     DFP.Polar.OrthogonalExtension.initialLevelSet c.iteration = Objective.initialLevelSet p κ := by
   ext x
   rw [DFP.Polar.OrthogonalExtension.initialLevelSet_def, Objective.mem_initialLevelSet]
-  simp only [Set.mem_setOf_eq, hsource.objective, hsource.point]
+  simp only [Set.mem_ofPred_eq, hsource.objective, hsource.point]
 
 /-- The canonical secant residual function is
 the same actual explicit residual function. -/

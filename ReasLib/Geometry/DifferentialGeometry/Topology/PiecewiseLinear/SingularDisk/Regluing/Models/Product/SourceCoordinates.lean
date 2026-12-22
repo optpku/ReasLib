@@ -140,7 +140,7 @@ private theorem narrowSheetPos_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × �
     narrowSheetPos r p ∈ spliceCylinder ↔ p ∈ narrowBand r (3 / 2) := by
   constructor
   · rintro ⟨hsq, ht⟩
-    rcases mem_spliceSquare.mp hsq with ⟨⟨_, hx⟩, ⟨hy, _⟩⟩
+    rcases Set.mem_symmetricUnitSquare.mp hsq with ⟨⟨_, hx⟩, ⟨hy, _⟩⟩
     change max (3 - 2 * bandParameter r (3 / 2) p.1) 0 ≤ 1 at hx
     change -1 ≤ min (3 - 2 * bandParameter r (3 / 2) p.1) 0 at hy
     have hx' := (le_max_left (3 - 2 * bandParameter r (3 / 2) p.1) 0).trans hx
@@ -155,7 +155,7 @@ private theorem narrowSheetNeg_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × �
     narrowSheetNeg r p ∈ spliceCylinder ↔ p ∈ narrowBand r (7 / 2) := by
   constructor
   · rintro ⟨hsq, ht⟩
-    rcases mem_spliceSquare.mp hsq with ⟨⟨hx, _⟩, ⟨_, hy⟩⟩
+    rcases Set.mem_symmetricUnitSquare.mp hsq with ⟨⟨hx, _⟩, ⟨_, hy⟩⟩
     change -1 ≤ min (2 * bandParameter r (7 / 2) p.1 - 7) 0 at hx
     change max (2 * bandParameter r (7 / 2) p.1 - 7) 0 ≤ 1 at hy
     have hx' := hx.trans (min_le_left (2 * bandParameter r (7 / 2) p.1 - 7) 0)

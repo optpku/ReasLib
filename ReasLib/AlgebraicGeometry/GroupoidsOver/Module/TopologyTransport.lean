@@ -19,8 +19,6 @@ public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Restriction
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open AlgebraicGeometry CategoryTheory Opposite
 
 noncomputable section

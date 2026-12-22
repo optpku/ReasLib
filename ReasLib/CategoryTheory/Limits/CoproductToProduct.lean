@@ -35,7 +35,7 @@ variable {I : Type w} (X : I → C) [HasCoproduct X] [HasProduct X]
 
 -- Local instance justification (noncanonical choice): `Sigma.π` requires decidable equality on
 -- the index type; the comparison is noncomputable and does not expose this choice.
-local instance indexDecidableEq : DecidableEq I := Classical.decEq I
+attribute [local instance] Classical.decEq
 
 /-- The canonical diagonal morphism from the coproduct of a family to its product. -/
 @[stacks 02FT "canonical coproduct-to-product comparison"]

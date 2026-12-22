@@ -165,7 +165,7 @@ theorem sqrtCongruence_inverseForm
   have hRecover :
       Matrix.toEuclideanLin (CFC.sqrt Hk)⁻¹ zVec = gk := by
     -- Applying the inverse square root to `z` recovers the original gradient vector.
-    simpa [zVec, Matrix.toLpLin_apply, Matrix.mulVec_mulVec,
+    simp [zVec, Matrix.toLpLin_apply, Matrix.mulVec_mulVec,
       Matrix.nonsing_inv_mul _ hSdet, Matrix.one_mulVec]
   have hCore :
       dotProduct gk (Matrix.toEuclideanLin G⁻¹ gk) =

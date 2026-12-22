@@ -60,7 +60,7 @@ membership, and disjointness. -/
 private theorem mem_disjointPairs_iff {n : ℕ} {A B : Finset (Finset (Fin n))}
     {a : Finset (Fin n)} {b : Finset (Fin n)} :
     (a, b) ∈ disjointPairs A B ↔ a ∈ A ∧ b ∈ B ∧ Disjoint a b := by
-  simp [disjointPairs, and_left_comm, and_assoc]
+  simp [disjointPairs, and_assoc]
 
 /-- `disjointPairs` distributes over a union of row families. -/
 private theorem disjointPairs_union_left {n : ℕ}
@@ -184,7 +184,7 @@ private theorem allDisjointPairs_card : ∀ n : ℕ, (allDisjointPairs n).card =
             = Fintype.card (Fin n → Fin 3) :=
               Fintype.card_congr (disjointPairSubtypeEquivFinThreeFunctions n)
         _ = 3 ^ n := by
-          simpa using (Fintype.card_fun (α := Fin n) (β := Fin 3))
+          simp
     · intro p
       rcases p with ⟨a, b⟩
       simp [allDisjointPairs, disjointPairs]
@@ -265,7 +265,7 @@ private theorem coverDisjointPairs_card_le_sum {n : ℕ} {k : ℕ}
     rw [hR.support_eq] at hMemU
     rcases Set.mem_iUnion.mp hMemU with ⟨t, ht⟩
     refine ⟨t, ?_⟩
-    simpa [localPairs, ht, hp'.2.2]
+    simp [localPairs, ht, hp'.2.2]
   let chooseRect :
       {p : Finset (Fin n) × Finset (Fin n) // p ∈ allDisjointPairs n} → Fin k :=
     fun p ↦ Classical.choose (hCovered p)
@@ -288,8 +288,7 @@ private theorem coverDisjointPairs_card_le_sum {n : ℕ} {k : ℕ}
     intro p hp
     refine Finset.mem_sigma.mpr ?_
     refine ⟨by simp, ?_⟩
-    simpa [embed] using
-      (Finset.mem_attach (localPairs (chooseRect p)) ⟨p.1, hChooseRect p⟩)
+    simp [embed]
   have hInj :
       Set.InjOn embed
         ((↑source :

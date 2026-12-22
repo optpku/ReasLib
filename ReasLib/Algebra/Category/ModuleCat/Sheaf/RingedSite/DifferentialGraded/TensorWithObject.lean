@@ -67,7 +67,7 @@ abbrev Section (K : Complex (J := J) (O := O)) (U : Cᵒᵖ) (n : ℤ) :
 /-- Multiplication by a local structure-ring section on a fixed homogeneous section module. -/
 @[stacks 09LV "local scalar action on homogeneous sections"]
 def scalarValue (K : Complex (J := J) (O := O)) (U : Cᵒᵖ) (n : ℤ)
-    (r : (ringSheaf J O).obj.obj U) (x : Section K U n) : Section K U n :=
+    (r : (Sheaf.ringSheafOfComm O).obj.obj U) (x : Section K U n) : Section K U n :=
   r • x
 
 end SheafOfModules.RingedSite.TensorWithObject

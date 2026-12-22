@@ -46,24 +46,6 @@ end DifferentialGeometry.Analysis.Parabolic
 
 namespace DifferentialGeometry.Analysis
 
-open Filter
-open scoped _root_.Topology
-
-private theorem time_spatial_derivatives_eq_zero
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (ψ : ℝ × E → ℝ) {z : ℝ × E} (hz : z ∉ tsupport ψ) :
-    deriv (fun t => ψ (t, z.2)) z.1 = 0 ∧
-      fderiv ℝ (fun y => ψ (z.1, y)) z.2 = 0 := by
-  have ht : z.1 ∉ tsupport (fun t => ψ (t, z.2)) := by
-    intro ht
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_id.prodMk continuous_const) ht)
-  have hx : z.2 ∉ tsupport (fun y => ψ (z.1, y)) := by
-    intro hx
-    exact hz (tsupport_comp_subset_preimage ψ
-      (continuous_const.prodMk continuous_id) hx)
-  exact ⟨deriv_of_notMem_tsupport ht, fderiv_of_notMem_tsupport ℝ hx⟩
-
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.CheegerGromovCompactness
@@ -167,7 +149,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_Ioi_of_
           (fderiv ℝ (fun y => f (z.1, y)) z.2)
           (fderiv ℝ (fun y => ψ (z.1, y)) z.2))
   have hrzero {z : ℝ × E} (hz : z ∉ tsupport ψ) : r z = 0 := by
-    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.time_spatial_derivatives_eq_zero ψ hz
+    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.Internal.time_spatial_derivatives_eq_zero ψ hz
     simp only [r, ht, hx, map_zero, zero_add, mul_zero]
   have hzero :=
     co.integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_interval_of_ancient

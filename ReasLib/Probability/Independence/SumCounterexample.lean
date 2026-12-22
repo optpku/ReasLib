@@ -662,7 +662,7 @@ public theorem exists_same_sum_independent_copy_counterexample :
     if x = 0 then 0 else if x = 1 then 1 else if x = 2 then 2 else 3
   have hDecodeCast : ∀ i : Fin 4, decodeFin4 (i : ℝ) = i := by
     intro i
-    fin_cases i <;> norm_num [decodeFin4] <;> decide
+    fin_cases i <;> norm_num [decodeFin4]
   have hNotIndep : ¬ IndepFun X Y μ := by
     intro hIndep
     have hDecodeMeas : Measurable decodeFin4 := by

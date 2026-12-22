@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Algebra.Order.Ring.Abs
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Algebra.Ring.Parity
@@ -16,7 +17,7 @@ public import Mathlib.Tactic.NormNum
 /-!
 # A jump discontinuity at zero
 
-`Real.jumpDiscontinuity` is minus one on negative inputs and one
+`Real.absRightSlope` is minus one on negative inputs and one
 on nonnegative inputs. Its values along sequences approaching zero
 from the left and right have distinct limits. Along the sequence
 `(-1)^n / (n + 1)`, the function values alternate and diverge.
@@ -34,30 +35,26 @@ open scoped Topology Rat
 
 namespace Real
 
-/-- The real jump function has value −1 on negative arguments and value 1 on nonnegative arguments. -/
-noncomputable def jumpDiscontinuity (x : ℝ) : ℝ :=
-  if x < 0 then -1 else 1
-
 /-- The jump function has value −1 at every negative real number. -/
-lemma jumpDiscontinuity_of_neg {x : ℝ} (hx : x < 0) :
-    jumpDiscontinuity x = -1 := by
-  unfold jumpDiscontinuity
+lemma absRightSlope_of_neg {x : ℝ} (hx : x < 0) :
+    absRightSlope x = -1 := by
+  unfold absRightSlope
   simp [hx]
 
 /-- The jump function has value 1 at every nonnegative real number. -/
-lemma jumpDiscontinuity_of_nonneg {x : ℝ} (hx : 0 ≤ x) :
-    jumpDiscontinuity x = 1 := by
-  unfold jumpDiscontinuity
+lemma absRightSlope_of_nonneg {x : ℝ} (hx : 0 ≤ x) :
+    absRightSlope x = 1 := by
+  unfold absRightSlope
   have hx' : ¬ x < 0 := not_lt_of_ge hx
   simp [hx']
 
 /-- The jump function along negative reciprocal successor integers tends to −1. -/
-lemma jumpDiscontinuity_left_sequence :
-    Tendsto (fun n : ℕ => jumpDiscontinuity (-((n.succ : ℝ)⁻¹)))
+lemma absRightSlope_left_sequence :
+    Tendsto (fun n : ℕ => absRightSlope (-((n.succ : ℝ)⁻¹)))
       atTop (𝓝 (-1 : ℝ)) := by
   classical
   have hconst :
-      (fun n : ℕ => jumpDiscontinuity (-((n.succ : ℝ)⁻¹))) =
+      (fun n : ℕ => absRightSlope (-((n.succ : ℝ)⁻¹))) =
         fun _ : ℕ => (-1 : ℝ) := by
     funext n
     have hxpos :
@@ -66,35 +63,35 @@ lemma jumpDiscontinuity_left_sequence :
     have hxneg :
         -((n.succ : ℝ)⁻¹) < 0 := by
       simpa using mul_neg_of_neg_of_pos (by norm_num : (-1 : ℝ) < 0) hxpos
-    exact jumpDiscontinuity_of_neg hxneg
+    exact absRightSlope_of_neg hxneg
   have hlimit :
       Tendsto (fun _ : ℕ => (-1 : ℝ)) atTop (𝓝 (-1 : ℝ)) :=
     tendsto_const_nhds
   exact hconst ▸ hlimit
 
 /-- The jump function along positive reciprocal successor integers tends to 1. -/
-lemma jumpDiscontinuity_right_sequence :
-    Tendsto (fun n : ℕ => jumpDiscontinuity ((n.succ : ℝ)⁻¹))
+lemma absRightSlope_right_sequence :
+    Tendsto (fun n : ℕ => absRightSlope ((n.succ : ℝ)⁻¹))
       atTop (𝓝 (1 : ℝ)) := by
   classical
   have hconst :
-      (fun n : ℕ => jumpDiscontinuity ((n.succ : ℝ)⁻¹)) =
+      (fun n : ℕ => absRightSlope ((n.succ : ℝ)⁻¹)) =
         fun _ : ℕ => (1 : ℝ) := by
     funext n
     have hxpos :
         0 < (n.succ : ℝ)⁻¹ :=
       inv_pos.2 (by exact_mod_cast Nat.succ_pos n)
-    exact jumpDiscontinuity_of_nonneg hxpos.le
+    exact absRightSlope_of_nonneg hxpos.le
   have hlimit :
       Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 (1 : ℝ)) :=
     tendsto_const_nhds
   exact hconst ▸ hlimit
 
 /-- The jump function along the alternating reciprocal successor sequence has no real limit. -/
-lemma jumpDiscontinuity_alternating_sequence_diverges :
+lemma absRightSlope_alternating_sequence_diverges :
     ¬ ∃ l : ℝ,
       Tendsto (fun n : ℕ =>
-        jumpDiscontinuity (((-1 : ℝ) ^ n) / (n.succ : ℝ))) atTop (𝓝 l) := by
+        absRightSlope (((-1 : ℝ) ^ n) / (n.succ : ℝ))) atTop (𝓝 l) := by
   classical
   intro h
   rcases h with ⟨l, hlim⟩
@@ -123,7 +120,7 @@ lemma jumpDiscontinuity_alternating_sequence_diverges :
     exact le_trans hn (le_trans hle hsucc)
   have h_even_values :
       ∀ n : ℕ,
-        jumpDiscontinuity (((-1 : ℝ) ^ (2 * n)) / ((2 * n).succ : ℝ)) = 1 := by
+        absRightSlope (((-1 : ℝ) ^ (2 * n)) / ((2 * n).succ : ℝ)) = 1 := by
     intro n
     have h_even := (even_two_mul n).neg_one_pow (α := ℝ)
     have hden_pos :
@@ -133,10 +130,10 @@ lemma jumpDiscontinuity_alternating_sequence_diverges :
         0 < ((-1 : ℝ) ^ (2 * n)) / ((2 * n).succ : ℝ) := by
       have : 0 < ((2 * n).succ : ℝ)⁻¹ := inv_pos.mpr hden_pos
       simpa [h_even, div_eq_mul_inv] using this
-    exact jumpDiscontinuity_of_nonneg hxpos.le
+    exact absRightSlope_of_nonneg hxpos.le
   have h_odd_values :
       ∀ n : ℕ,
-        jumpDiscontinuity (((-1 : ℝ) ^ (2 * n + 1)) /
+        absRightSlope (((-1 : ℝ) ^ (2 * n + 1)) /
             ((2 * n + 1).succ : ℝ)) = -1 := by
     intro n
     have h_odd := (show Odd (2 * n + 1) from ⟨n, rfl⟩).neg_one_pow (α := ℝ)
@@ -155,10 +152,10 @@ lemma jumpDiscontinuity_alternating_sequence_diverges :
           ((-1 : ℝ) ^ (2 * n + 1)) * ((2 * n + 1).succ : ℝ)⁻¹ < 0 :=
         mul_neg_of_neg_of_pos hnum_neg hden_inv
       simpa [div_eq_mul_inv] using hxneg'
-    exact jumpDiscontinuity_of_neg hxneg
+    exact absRightSlope_of_neg hxneg
   have h_even_const :
       (fun n : ℕ =>
-          jumpDiscontinuity (((-1 : ℝ) ^ (2 * n)) / ((2 * n).succ : ℝ))) =
+          absRightSlope (((-1 : ℝ) ^ (2 * n)) / ((2 * n).succ : ℝ))) =
         fun _ : ℕ => (1 : ℝ) := by
     funext n
     exact h_even_values n
@@ -167,7 +164,7 @@ lemma jumpDiscontinuity_alternating_sequence_diverges :
     h_even_const ▸ (hlim.comp h_even_index)
   have h_odd_const :
       (fun n : ℕ =>
-          jumpDiscontinuity (((-1 : ℝ) ^ (2 * n + 1)) /
+          absRightSlope (((-1 : ℝ) ^ (2 * n + 1)) /
             ((2 * n + 1).succ : ℝ))) =
         fun _ : ℕ => (-1 : ℝ) := by
     funext n
@@ -187,7 +184,7 @@ lemma jumpDiscontinuity_alternating_sequence_diverges :
   exact (by norm_num : (1 : ℝ) ≠ -1) this
 
 /-- The jump function is discontinuous at zero. -/
-lemma not_continuousAt_jumpDiscontinuity_zero : ¬ ContinuousAt jumpDiscontinuity 0 := by
+lemma not_continuousAt_absRightSlope_zero : ¬ ContinuousAt absRightSlope 0 := by
   intro hcont
   have h_inv :
       Tendsto (fun n : ℕ => (n.succ : ℝ)⁻¹) atTop (𝓝 (0 : ℝ)) := by
@@ -197,16 +194,16 @@ lemma not_continuousAt_jumpDiscontinuity_zero : ¬ ContinuousAt jumpDiscontinuit
       Tendsto (fun n : ℕ => -((n.succ : ℝ)⁻¹)) atTop (𝓝 (0 : ℝ)) := by
     simpa using h_inv.neg
   have hcomp :
-      Tendsto (fun n : ℕ => jumpDiscontinuity (-((n.succ : ℝ)⁻¹)))
-        atTop (𝓝 (jumpDiscontinuity 0)) :=
+      Tendsto (fun n : ℕ => absRightSlope (-((n.succ : ℝ)⁻¹)))
+        atTop (𝓝 (absRightSlope 0)) :=
     hcont.tendsto.comp hneg
   have hvalue :
-      jumpDiscontinuity 0 = (-1 : ℝ) :=
+      absRightSlope 0 = (-1 : ℝ) :=
     tendsto_nhds_unique
-      (f := fun n : ℕ => jumpDiscontinuity (-((n.succ : ℝ)⁻¹)))
-      hcomp jumpDiscontinuity_left_sequence
-  have hzero : jumpDiscontinuity 0 = (1 : ℝ) := by
-    simp [jumpDiscontinuity]
+      (f := fun n : ℕ => absRightSlope (-((n.succ : ℝ)⁻¹)))
+      hcomp absRightSlope_left_sequence
+  have hzero : absRightSlope 0 = (1 : ℝ) := by
+    simp [absRightSlope]
   have : (1 : ℝ) = (-1 : ℝ) := hzero.symm.trans hvalue
   exact (by norm_num : (1 : ℝ) ≠ -1) this
 

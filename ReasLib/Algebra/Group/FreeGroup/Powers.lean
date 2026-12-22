@@ -31,7 +31,7 @@ noncomputable section
 namespace FreeGroup
 
 -- Local instance justification (noncanonical choice): `toWord` requires a decidable generator equality, and the theorem is stated for arbitrary generator types.
-local instance freeGroupDecidableEq (α : Type u) : DecidableEq α := Classical.decEq α
+attribute [local instance] Classical.decEq
 
 /-- If the reduced word of a free-group element is cyclically reduced, every power is represented
 by the concatenation of the corresponding number of copies of that reduced word. -/
@@ -53,7 +53,7 @@ end FreeGroup
 namespace FreeGroupBasis
 
 -- Local instance justification (noncanonical choice): `repr` and `toWord` require a decidable basis-index equality, with no canonical choice available.
-local instance basisDecidableEq (ι : Type v) : DecidableEq ι := Classical.decEq ι
+attribute [local instance] Classical.decEq
 
 /-- Relative to a chosen free basis, the reduced-word norm of powers of an element whose
 representation is cyclically reduced grows linearly. -/

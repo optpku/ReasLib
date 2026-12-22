@@ -14,6 +14,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.IterationBudget
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.Trace
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RestartCost
+import all ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RestartCost
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 public import Mathlib.Basic.Real.ENatENNReal
 public import ReasLib.Data.ENat.PrefixSum
@@ -51,7 +52,6 @@ variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 
 namespace SafeguardedRestart
-
 
 variable {Ξ : Type u} [MeasurableSpace Ξ] {ν : Measure Ξ} [IsProbabilityMeasure ν]
 variable {Ω : Type v} [MeasurableSpace Ω] {ℙ : Measure Ω} [IsProbabilityMeasure ℙ]
@@ -367,7 +367,7 @@ theorem expectedMembershipTestCount_isBigO_of_totalIterations
 
 section
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 /-- A pointwise corrected per-attempt budget controls
 the expected accumulated extended-natural cost. -/
@@ -392,24 +392,6 @@ private lemma lintegralCost_le_attemptCount_mul
       rw [lintegral_mul_const']
       exact ENNReal.natCast_ne_top budget
 
-/-- Coercion of a finite natural cost commutes with
-the positive-denominator geometric expected-attempt factor. -/
-private lemma geometricBudget_ofReal
-    (confidence : ℝ) (confidence_lt_one : confidence < 1) (budget : ℕ) :
-    ENNReal.ofReal (1 / (1 - confidence)) * budget =
-      ENNReal.ofReal ((budget : ℝ) / (1 - confidence)) := by
-  -- Move the finite budget into `ofReal` and commute the real factors.
-  have honeMinusConfidence : 0 < 1 - confidence := sub_pos.mpr confidence_lt_one
-  calc
-    ENNReal.ofReal (1 / (1 - confidence)) * budget =
-        ENNReal.ofReal (1 / (1 - confidence)) *
-          ENNReal.ofReal (budget : ℝ) := by
-      rw [ENNReal.ofReal_natCast]
-    _ = ENNReal.ofReal ((1 / (1 - confidence)) * (budget : ℝ)) :=
-      (ENNReal.ofReal_mul (one_div_nonneg.mpr honeMinusConfidence.le)).symm
-    _ = ENNReal.ofReal ((budget : ℝ) / (1 - confidence)) := by
-      rw [one_div, div_eq_mul_inv, mul_comm]
-
 /-- A deterministic corrected per-attempt budget
 inherits the geometric expected-attempt factor. -/
 theorem expectedCost_le_of_le_attemptCount_mul
@@ -432,7 +414,7 @@ theorem expectedCost_le_of_le_attemptCount_mul
       mul_le_mul_left (expectedAttemptCount_le confidence confidence_pos
         confidence_lt_one hX initial_mem restart h_region) budget
     _ = ENNReal.ofReal ((budget : ℝ) / (1 - confidence)) :=
-      geometricBudget_ofReal confidence confidence_lt_one budget
+      LALM.SafeguardedRestart.geometricBudget_ofReal confidence confidence_lt_one budget
 
 /-- Expected corrected executed iterations are at
 most the horizon times the geometric expected-attempt factor. -/

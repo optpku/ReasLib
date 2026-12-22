@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.ApplicationJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ApplicationJetBound
 
-
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
@@ -37,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+attribute [local instance] DifferentialGeometry.completeSpace_of_finiteDimensional_real
 
 private local instance slotPairTensorRSModelNormedAddCommGroup (r s : ℕ) :
     NormedAddCommGroup (TensorRSModel r s ℝ E) :=
@@ -184,15 +183,6 @@ private theorem slot_iter_bdd (g : SmoothRiemannianMetric I M) (sigma : ℕ)
   intro m i t ht x
   exact (riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le g sigma sigma m
     (C t) i x).trans (mul_le_mul_of_nonneg_left (hB i t ht x) (by positivity))
-
-private theorem abs_add4 (a b c d : ℝ) :
-    |a + b + c + d| ≤ |a| + |b| + |c| + |d| := by
-  calc
-    |a + b + c + d| ≤ |a + b + c| + |d| := abs_add_le _ _
-    _ ≤ |a + b| + |c| + |d| := by
-      linarith [abs_add_le (a + b) c]
-    _ ≤ |a| + |b| + |c| + |d| := by
-      linarith [abs_add_le a b]
 
 private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
     (σ m k : ℕ) {α : Type*} (C : α → SmoothCcTensor g σ σ) (A : Set α)
@@ -425,7 +415,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
               W₁).toFun) := by
     ring
   rw [hcancel]
-  refine le_trans (abs_add4 _ _ _ _) ?_
+  refine le_trans (Estimates.Internal.abs_add4_le _ _ _ _) ?_
   exact le_trans (add_le_add (add_le_add (add_le_add hZ hAD) hDsum) hEsum)
     (le_of_eq (by ring))
 

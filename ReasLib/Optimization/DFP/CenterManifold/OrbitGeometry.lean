@@ -14,6 +14,7 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap.Linearization
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit
 public import ReasLib.Optimization.DFP.AbstractSecantStep.Wolfe
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ExactCycle.Transport
 public import ReasLib.Analysis.Calculus.LocalCutoff.CenterStable
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.GraphIterateBounds
@@ -63,10 +64,7 @@ noncomputable section
 open Filter
 open scoped Asymptotics EuclideanSpace Matrix Topology
 
-
 namespace ReasLib.Optimization.DFP.CenterManifold
-
-
 
 theorem prescribedInitialization (p h : ℝ → ℝ) (ε₀ : ℝ) :
     (DFP.TwoPhaseOrbit.State.initial p h ε₀).point =
@@ -88,15 +86,6 @@ theorem prescribedInitialization (p h : ℝ → ℝ) (ε₀ : ℝ) :
       DFP.TwoPhaseOrbit.State.initial_epsilon]
     simp
 
-/-- the second-stage factor package exposes
-its spectral, gradient, and canonical pairs. -/
-
-theorem secondFactors_apply (ε p h : ℝ) :
-    DFP.SecondLeg.factors ε p h =
-      (DFP.SecondLeg.spectralFactors ε p h, DFP.SecondLeg.gradientFactors ε p h,
-        DFP.SecondLeg.canonicalFactors ε p h) := by
-  exact DFP.SecondLeg.factors_apply ε p h
-
 /-- the ten positive removable factors for
 both actual stages, in spectral, gradient, and radius order. -/
 
@@ -117,7 +106,7 @@ theorem twoStageFactors_apply (ε p h : ℝ) :
         (DFP.SecondLeg.spectralFactors ε p h).1, (DFP.SecondLeg.spectralFactors ε p h).2,
         (DFP.SecondLeg.gradientFactors ε p h).1, (DFP.SecondLeg.gradientFactors ε p h).2,
         (DFP.SecondLeg.canonicalFactors ε p h).1] := by
-  simp only [twoStageFactors, DFP.FirstLeg.factors_apply, secondFactors_apply]
+  simp only [twoStageFactors, DFP.FirstLeg.factors_apply, DFP.SecondLeg.factors_apply]
 
 /-- both actual stages have continuous
 removable factor data at the common base state. -/
@@ -249,16 +238,6 @@ theorem frameConjugate_posDef (H R : Matrix (Fin 2) (Fin 2) ℝ)
   rw [← Matrix.conjTranspose_eq_transpose_of_trivial R, ← Matrix.star_eq_conjTranspose]
   exact (Matrix.IsUnit.posDef_star_right_conjugate_iff hunit).mpr hH
 
-/-- the first source eigenframe update
-preserves the orientation of the physical middle frame. -/
-
-theorem middleFrame_oriented (s : DFP.TwoPhaseOrbit.State) (h : s.PhaseValidity) :
-    s.middleFrame ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-  rw [DFP.TwoPhaseOrbit.State.middleFrame_def]
-  exact mul_mem h.frame_specialOrthogonal
-    (DFP.FirstLeg.frame_mem_specialOrthogonalGroup s.ε s.p s.h
-      (ne_of_gt h.firstGradientLow_pos))
-
 /-- all three physical inverse Hessians
 in an admissible source cycle are positive definite. -/
 
@@ -279,7 +258,7 @@ theorem physicalMatrices_posDef (s : DFP.TwoPhaseOrbit.State) (h : s.PhaseValidi
     · rw [hsecond.metric]
       exact frameConjugate_posDef _ _
         (DFP.TwoPhaseOrbit.State.secondStep s h).nextInverseHessian_posDef
-        (middleFrame_oriented s h)
+        h.middleFrame_mem_specialOrthogonal
 
 /-- a single fixed neighborhood gives two
 exact source stages and positive physical matrices, before any initial scale is selected. -/

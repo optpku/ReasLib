@@ -978,7 +978,7 @@ theorem hamiltonP_time_derivative_component_eq_field
   rw [hamiltonPTimeDerivativeField_apply_orthonormal
     (I := I) (S.base.metric (t : Real)) basis horth a b c]
   unfold hamiltonPTimeDerivativeComponent
-  simp only [ricciFlowConnectionVariationOrthonormal]
+  simp only [lowerRHS]
   simp_rw [ricciFlowConnectionVariationField_apply]
 
 private theorem hamiltonPHeatField_eq_reaction_of_orthonormal

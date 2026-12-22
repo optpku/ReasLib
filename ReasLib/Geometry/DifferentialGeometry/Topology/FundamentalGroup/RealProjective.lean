@@ -25,7 +25,7 @@ theorem antipodalScalar_coe : (antipodalScalar : ℝ) = -1 := rfl
 
 
 noncomputable def twoElementAntipodalScalarHom :
-    TwoElementGroup →* sphere (0 : ℝ) 1 :=
+    (Multiplicative (ZMod 2)) →* sphere (0 : ℝ) 1 :=
   AddMonoidHom.toMultiplicativeLeft <| ZMod.lift 2 ⟨
     zmultiplesHom (Additive (sphere (0 : ℝ) 1)) (Additive.ofMul antipodalScalar), by
       change Additive.ofMul (antipodalScalar ^ (2 : ℕ)) = 0
@@ -76,7 +76,7 @@ theorem twoElementAntipodalScalarHom_injective :
   · simpa using congrArg Multiplicative.ofAdd (hg.trans hh.symm)
 
 
-noncomputable instance twoElementAntipodalMulAction : MulAction TwoElementGroup SphereThree :=
+noncomputable instance twoElementAntipodalMulAction : MulAction (Multiplicative (ZMod 2)) SphereThree :=
   MulAction.compHom SphereThree twoElementAntipodalScalarHom
 
 
@@ -90,12 +90,12 @@ theorem twoElementAntipodal_generator_smul (x : SphereThree) :
   simp
 
 noncomputable instance twoElementAntipodalContinuousConstSMul :
-    ContinuousConstSMul TwoElementGroup SphereThree :=
+    ContinuousConstSMul (Multiplicative (ZMod 2)) SphereThree :=
   ⟨fun g ↦ continuous_const_smul (twoElementAntipodalScalarHom g)⟩
 
 
 noncomputable instance twoElementAntipodalIsCancelSMul :
-    IsCancelSMul TwoElementGroup SphereThree where
+    IsCancelSMul (Multiplicative (ZMod 2)) SphereThree where
   right_cancel' g h x hsmul := by
     apply twoElementAntipodalScalarHom_injective
     apply Subtype.ext
@@ -112,15 +112,15 @@ noncomputable instance twoElementAntipodalIsCancelSMul :
     exact sub_eq_zero.mp ((smul_eq_zero.mp hzero).resolve_right hx0)
 
 
-abbrev RealProjectiveThree := MulActionOrbitQuotient TwoElementGroup SphereThree
+abbrev RealProjectiveThree := MulActionOrbitQuotient (Multiplicative (ZMod 2)) SphereThree
 
 
 noncomputable def realProjectiveThreeBasepoint : RealProjectiveThree :=
-  Quotient.mk (MulAction.orbitRel TwoElementGroup SphereThree) sphereThreeNorth
+  Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod 2)) SphereThree) sphereThreeNorth
 
 
 noncomputable def fundamentalGroupRealProjectiveThreeEquivTwoElement :
-    FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint ≃* TwoElementGroup :=
+    FundamentalGroup RealProjectiveThree realProjectiveThreeBasepoint ≃* (Multiplicative (ZMod 2)) :=
   fundamentalGroupFiniteFreeSphereThreeQuotientEquiv
 
 end DifferentialGeometry.Topology

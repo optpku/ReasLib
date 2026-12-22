@@ -31,7 +31,7 @@ omit [MeasurableSpace V]
 theorem fluxShell_cover {t : ℝ} (ht : 0 < t) (x : V) (k : ℕ) :
     ∃ s : Finset V,
       s.card ≤ (5 * (k + 1)) ^ Module.finrank ℝ V ∧
-        fluxShell t x k ⊆ ⋃ c ∈ s, Metric.ball c (heatScale t) := by
+        heatShell t x k ⊆ ⋃ c ∈ s, Metric.ball c (heatScale t) := by
   obtain ⟨s, hcard, hcover⟩ :=
     exists_shell_cover x (heatScale_pos ht) k
   refine ⟨s, hcard, fun y hy ↦ hcover ?_⟩

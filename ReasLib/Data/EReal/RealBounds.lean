@@ -14,6 +14,7 @@ public import Mathlib.Order.Bounds.Image
 public import Mathlib.Order.Hom.WithTopBot
 public import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 import Mathlib.Data.EReal.Inv
+import ReasLib.Data.EReal.PositiveScaling
 
 /-!
 # Real bounds in the extended real line
@@ -364,14 +365,6 @@ lemma ereal_mul_le_mul_of_pos_left_general {t : ℝ} (ht : 0 < t) {x y : EReal} 
     (t : EReal) * x ≤ (t : EReal) * y :=
   mul_le_mul_of_nonneg_left h (EReal.coe_nonneg.mpr ht.le)
 
-/-- Multiplication by a positive real cancels multiplication by its inverse on `EReal`. -/
-lemma ereal_mul_inv_smul {t : ℝ} (ht : 0 < t) (x : EReal) :
-    (t : EReal) * (((t⁻¹ : ℝ) : EReal) * x) = x := by
-  rw [EReal.coe_inv t, EReal.mul_comm ((t : EReal)⁻¹) x]
-  change (t : EReal) * (x / (t : EReal)) = x
-  exact EReal.mul_div_cancel (EReal.coe_ne_bot t) (EReal.coe_ne_top t)
-    (EReal.coe_ne_zero.mpr ht.ne')
-
 open scoped Pointwise in
 /-- Positive dilation of a real set scales the infimum of its coerced image in `EReal`,
 including for empty and unbounded sets. -/
@@ -388,7 +381,8 @@ lemma sInf_image_real_smul {S : Set ℝ} {t : ℝ} (ht : 0 < t) :
         ⟨t • r, ⟨r, hr, rfl⟩, rfl⟩
       have h := ereal_mul_le_mul_of_pos_left_general (inv_pos.mpr ht) (sInf_le hmem)
       simpa only [← EReal.coe_mul, inv_mul_cancel_left₀ ht.ne'] using h
-    simpa only [ereal_mul_inv_smul ht] using ereal_mul_le_mul_of_pos_left_general ht hinv
+    simpa only [EReal.coe_mul_coe_inv_mul_cancel_of_pos ht] using
+      ereal_mul_le_mul_of_pos_left_general ht hinv
   · apply le_sInf
     rintro _ ⟨_, ⟨r, hr, rfl⟩, rfl⟩
     have hmem : (r : EReal) ∈ (fun μ : ℝ => (μ : EReal)) '' S := ⟨r, hr, rfl⟩

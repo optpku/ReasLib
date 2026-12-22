@@ -33,7 +33,7 @@ lemma relπ_eq_zero_of_mem_range_inclMap {X : TopCat.{u}} {K B : Set X} (hKB : K
   rfl
 
 lemma relπ_comp_relativeHomologyMap_id {X : TopCat.{u}} {A B : Set X} (h : A ⊆ B) (n : ℕ) :
-    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) (id_mapsTo h) n = relπ R X B n := by
+    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) (mapsTo_id_of_subset h) n = relπ R X B n := by
   rw [relπ_natural, singularHomologyMap_id, Category.id_comp]
 
 theorem eq_zero_of_relπ_eq_zero_of_isOpen {X : TopCat.{u}} {P Q : Set X} (hP : IsOpen P)
@@ -94,10 +94,10 @@ theorem isZero_singularHomology_of_not_compactSpace (hn : 1 ≤ n) [ConnectedSpa
 
 end charted
 
-theorem not_isZero_integerCoefficients : ¬ IsZero (integerCoefficients.{u}) := by
+theorem not_isZero_integerCoefficients : ¬ IsZero (integralSingularCoefficients.{u}) := by
   intro h
-  have := h.eq_zero_of_src (𝟙 integerCoefficients)
-  have h1 := congrArg (fun f : integerCoefficients ⟶ integerCoefficients => (f : integerCoefficients → integerCoefficients) ⟨1⟩) this
+  have := h.eq_zero_of_src (𝟙 integralSingularCoefficients)
+  have h1 := congrArg (fun f : integralSingularCoefficients ⟶ integralSingularCoefficients => (f : integralSingularCoefficients → integralSingularCoefficients) ⟨1⟩) this
   have h2 := congrArg ULift.down h1
   simp at h2
 
@@ -118,8 +118,8 @@ theorem compactSpace_of_homotopyEquiv_sphere_of_one_le {n : ℕ} (hn : 1 ≤ n) 
   have : PathConnectedSpace M := pathConnectedSpace_of_homotopyEquiv_target e
   have : ConnectedSpace M := inferInstance
   by_contra hM
-  exact not_isZero_integerCoefficients ((isZero_singularHomology_of_not_compactSpace integerCoefficients hn hM).of_iso
-    (Sphere.singularHomologyTopIsoOfHomotopyEquivSphere integerCoefficients e (by omega)).symm)
+  exact not_isZero_integerCoefficients ((isZero_singularHomology_of_not_compactSpace integralSingularCoefficients hn hM).of_iso
+    (Sphere.singularHomologyTopIsoOfHomotopyEquivSphere integralSingularCoefficients e (by omega)).symm)
 
 end DifferentialGeometry.Topology.SingularPair
 

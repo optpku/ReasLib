@@ -58,7 +58,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
     have hy : (K.sc' (n + 2) (n + 1) n).moduleCatCyclesIso.hom y =
         (⟨c, hc⟩ : integralSingularCycles n X) := by
       apply Subtype.ext
-      rw [moduleCatCyclesIso_hom_val]
+      rw [SimplexDegree.moduleCatCyclesIso_hom_val]
       have hi : (K.sc' (n + 2) (n + 1) n).iCycles y = K.iCycles (n + 1) x := by
         have h := congrArg ModuleCat.Hom.hom
           (HomologicalComplex.cyclesIsoSc'_hom_iCycles K (n + 2) (n + 1) n (by simp) (by simp))
@@ -71,7 +71,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
           (by rw [integralChainHom_d n c, hc, integralChainHom_zero]))
       simp only [ModuleCat.hom_comp] at hli
       have hli2 := LinearMap.congr_fun hli (ULift.up 1)
-      rw [integralChainHom_apply_one] at hli2
+      rw [SimplexDegree.integralChainHom_apply_one] at hli2
       exact hli2
     rw [hy]
     rfl
@@ -91,7 +91,6 @@ theorem integralPathChain_map_eq_singularChainImageGen (f : C(X, Y)) {x y : X} (
     integralPathChain (p.map f.continuous) =
       singularChainImageGen 1 f (integralPathChain p) := by
   rw [integralPathChain, integralPathChain, integralPathSimplex_map, singularChainImageGen_simplex]
-
 
 def circleSphereLoop :
     Path (ULift.up (cubeSphereBasepoint 0) : liftedHomotopySphere.{u} 0)

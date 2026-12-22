@@ -165,6 +165,7 @@ private def normalizedFiberLaw [Nonempty E]
     (μ : ProbabilityMeasure E) {t : Set E} (ρ : E → t) (a : t) : ProbabilityMeasure E :=
   (μ.toFiniteMeasure.restrict (ρ ⁻¹' {a})).normalize
 
+omit [MeasurableSingletonClass E] in
 /-- Scaling the normalized fiber law by the mass of its fiber recovers
 the corresponding restriction of `μ`. -/
 private theorem fiberMass_smul_normalizedFiberLaw_apply
@@ -180,6 +181,7 @@ private theorem fiberMass_smul_normalizedFiberLaw_apply
       ((MeasureTheory.FiniteMeasure.self_eq_mass_smul_normalize
         (μ := μ.toFiniteMeasure.restrict (ρ ⁻¹' {a}))).symm)
 
+omit [MeasurableSingletonClass E] in
 /-- Scaling the normalized fiber law by the mass of its fiber recovers
 the corresponding restriction of `μ`. -/
 private theorem fiberMass_smul_normalizedFiberLaw_eq_restrict
@@ -257,8 +259,7 @@ private theorem fiberMass_eq_mapSingleton
   calc
     (((μ.toFiniteMeasure.restrict (ρ ⁻¹' {a})).mass : ℝ≥0∞)) =
         ((μ.toFiniteMeasure : Measure E) (ρ ⁻¹' {a})) := by
-      simpa using congrArg (fun r : ℝ≥0 ↦ (r : ℝ≥0∞))
-        ((μ.toFiniteMeasure).restrict_mass (ρ ⁻¹' {a}))
+      simp
     _ = (μ : Measure E) (ρ ⁻¹' {a}) := by
       simp
     _ = (((μ.map ρ : ProbabilityMeasure t) : Measure t) {a}) := by
@@ -300,7 +301,7 @@ theorem liftedMapCoupling_fst_eq [hE : Nonempty E] {t : Set E} [Fintype t]
       rw [← Measure.sum_fintype]
       rw [Measure.map_sum measurable_fst.aemeasurable]
       rw [Measure.sum_fintype]
-      simp [Measure.sum_fintype, Measure.map_smul _ measurable_fst.aemeasurable, Measure.map_fst_prod]
+      simp [Measure.map_smul _ measurable_fst.aemeasurable, Measure.map_fst_prod]
     _ = ∑ a : t, (∑ b : t, ((ν : Measure (t × t)) {(a, b)})) •
           (((normalizedFiberLaw P ρ a : ProbabilityMeasure E) : Measure E)) := by
       simp_rw [← Finset.sum_smul]
@@ -339,7 +340,7 @@ theorem liftedMapCoupling_snd_eq [hE : Nonempty E] {t : Set E} [Fintype t]
       rw [← Measure.sum_fintype]
       rw [Measure.map_sum measurable_snd.aemeasurable]
       rw [Measure.sum_fintype]
-      simp [Measure.sum_fintype, Measure.map_smul _ measurable_snd.aemeasurable, Measure.map_snd_prod]
+      simp [Measure.map_smul _ measurable_snd.aemeasurable, Measure.map_snd_prod]
     _ = ∑ b : t, ∑ a : t,
           ((ν : Measure (t × t)) {(a, b)}) •
             (((normalizedFiberLaw Q ρ b : ProbabilityMeasure E) : Measure E)) := by
@@ -360,6 +361,7 @@ theorem liftedMapCoupling_snd_eq [hE : Nonempty E] {t : Set E} [Fintype t]
     _ = (Q : Measure E) := by
       simpa using sum_smul_normalizedFiberLaw_eq (μ := Q) (ρ := ρ) hρmeas
 
+omit [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- Inside the fiber of `a`, the preimage of a set `s` containing `a`
 is the whole fiber. -/
 private theorem preimage_inter_fiber_eq_fiber_of_mem
@@ -377,6 +379,7 @@ private theorem preimage_inter_fiber_eq_fiber_of_mem
     refine ⟨?_, hx⟩
     simpa [hxEq] using hsa
 
+omit [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- If `a ∉ s`, then the preimage of `s` is disjoint from the fiber of
 `a`. -/
 private theorem preimage_inter_fiber_eq_empty_of_notMem
@@ -412,15 +415,13 @@ private theorem map_normalizedFiberLaw_apply_of_fiberMass_ne_zero
       (μ : Measure E) (ρ ⁻¹' {a}) = ((μ.toFiniteMeasure : Measure E) (ρ ⁻¹' {a})) := by
         simp
       _ = ((ν.mass : ℝ≥0∞)) := by
-        simpa [ν] using
-          (congrArg (fun r : ℝ≥0 ↦ (r : ℝ≥0∞))
-            ((μ.toFiniteMeasure).restrict_mass (ρ ⁻¹' {a}))).symm
+        simp [ν]
   have hν_ne : ν ≠ 0 := by
     -- Proof comment: positive fiber mass rules out the zero finite measure, so normalization
     -- reduces to inverse-mass scaling of the restricted fiber measure.
     intro hν
     have hν_mass_zero : ((ν.mass : ℝ≥0∞)) = 0 := by
-      simpa [hν]
+      simp [hν]
     exact ha <| by simpa [hmass] using hν_mass_zero
   rw [Measure.map_apply hρmeas hs]
   rw [normalizedFiberLaw, ν.toMeasure_normalize_eq_of_nonzero hν_ne, Measure.smul_apply]
@@ -434,13 +435,13 @@ private theorem map_normalizedFiberLaw_apply_of_fiberMass_ne_zero
     have hν_mass_ne : ((ν.mass : ℝ≥0∞)) ≠ 0 := by
       exact ENNReal.coe_ne_zero.2 ((MeasureTheory.FiniteMeasure.mass_nonzero_iff ν).2 hν_ne)
     have hν_univ_eq : ((ν : Measure E) Set.univ) = ((ν.mass : ℝ≥0∞)) := by
-      simpa using (MeasureTheory.FiniteMeasure.ennreal_mass (μ := ν)).symm
+      simp
     simp [hsa]
     rw [hν_univ_eq]
     rw [ENNReal.coe_inv hν_mass_nnreal_ne]
     exact ENNReal.inv_mul_cancel hν_mass_ne (by simp)
   · rw [preimage_inter_fiber_eq_empty_of_notMem hsa]
-    simpa [hsa]
+    simp [hsa]
 
 /-- Once the fiber of `a` has positive mass, pushing the normalized
 fiber law forward along `ρ` gives the Dirac mass at `a`. -/
@@ -603,7 +604,7 @@ theorem liftedMapCoupling_map_representatives_eq [hE : Nonempty E] {t : Set E} [
       intro b hb
       simpa using hcell a b
     _ = ∑ p : t × t, ((ν : Measure (t × t)) {p}) • Measure.dirac p := by
-      simpa [Fintype.sum_prod_type]
+      simp [Fintype.sum_prod_type]
     _ = (ν : Measure (t × t)) := by
       simpa [Measure.sum_fintype] using
         (Measure.sum_smul_dirac (μ := (ν : Measure (t × t))))

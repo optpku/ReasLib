@@ -137,7 +137,7 @@ private lemma killedFirstEntranceEvent_measurable
           have hω' : τ ω = n + 1 := by simpa using hω
           refine ⟨?_, ?_⟩
           · show τ ω ≤ n + 1
-            simpa [hω']
+            simp [hω']
           have hnot : ¬ ((n + 1 : ℕ∞) ≤ n) := by
             exact_mod_cast Nat.not_succ_le_self n
           · show ¬ τ ω ≤ n

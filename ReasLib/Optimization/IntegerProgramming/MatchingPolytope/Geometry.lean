@@ -11,7 +11,7 @@ public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope
 public import ReasLib.Combinatorics.SimpleGraph.CycleOrPath
 public import ReasLib.Analysis.Convex.PolytopeSkeleton
 import ReasLib.Analysis.Convex.Segment
-import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
+import all ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
 import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
 import ReasLib.Analysis.Convex.SupportingHyperplane
 import ReasLib.Analysis.Convex.FiniteCombination
@@ -26,6 +26,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
+import ReasLib.LinearAlgebra.Matrix.Kernel
 
 /-!
 # Edges and cardinality slices of matching polytopes
@@ -85,25 +86,6 @@ private lemma exists_nonzero_coordinate_of_ne_zero
   by_contra hj
   exact h ⟨j, hj⟩
 
-/-- Any non-auxiliary row of `Fin (m + 2)` is a tail row. -/
-private lemma exists_tail_index_of_ne_auxiliary_slice_row
-    {m : ℕ}
-    {p : Fin (m + 2)}
-    (hp0 : p ≠ 0)
-    (hp1 : p ≠ 1) :
-    ∃ i : Fin m, p = i.succ.succ := by
-  -- A row index is either one of the two auxiliary rows or an original row shifted by two.
-  rcases p with ⟨k, hk⟩
-  cases k with
-  | zero =>
-      exact False.elim (hp0 rfl)
-  | succ k =>
-      cases k with
-      | zero =>
-          exact False.elim (hp1 rfl)
-      | succ k =>
-          refine ⟨⟨k, by omega⟩, rfl⟩
-
 /-- A one-dimensional submodule is the span of any nonzero vector it
 contains. -/
 private lemma submodule_eq_span_singleton_of_finrank_eq_one
@@ -122,141 +104,11 @@ private lemma submodule_eq_span_singleton_of_finrank_eq_one
   rw [hfinrank]
   simpa using finrank_span_singleton hr_ne_zero
 
-/-- If `n - 1` linearly independent selected rows of `A` annihilate
-both `r` and `s`, then `s` lies on the line spanned by the nonzero vector `r`. -/
-private lemma selectedRowsZero_mem_spanSingleton
-    {m n : ℕ}
-    (A : Matrix (Fin m) (Fin n) ℝ)
-    {r s : Fin n → ℝ}
-    (hr_ne_zero : r ≠ 0)
-    (I : Fin (n - 1) ↪ Fin m)
-    (hI_active : ∀ i : Fin (n - 1), Matrix.mulVec A r (I i) = 0)
-    (hI_linearIndependent : LinearIndependent ℝ (fun i : Fin (n - 1) ↦ A (I i)))
-    (hs_zero : ∀ i : Fin (n - 1), Matrix.mulVec A s (I i) = 0) :
-    s ∈ Submodule.span ℝ ({r} : Set (Fin n → ℝ)) := by
-  have hn_pos : 0 < n := by
-    -- A nonzero vector cannot live in the zero-dimensional ambient space.
-    by_contra hn
-    have hn_zero : n = 0 := Nat.eq_zero_of_not_pos hn
-    subst n
-    apply hr_ne_zero
-    ext i
-    exact Fin.elim0 i
-  let B : Matrix (Fin (n - 1)) (Fin n) ℝ := fun i j ↦ A (I i) j
-  have hB_rows : LinearIndependent ℝ B.row := by
-    -- The selected rows of `A` become the row family of the submatrix `B`.
-    simpa [B, Matrix.row] using hI_linearIndependent
-  have hB_rank : B.rank = n - 1 := by
-    -- Full row rank records that the chosen active rows stay independent.
-    simpa [B] using LinearIndependent.rank_matrix hB_rows
-  have hker_finrank : Module.finrank ℝ (LinearMap.ker B.mulVecLin) = 1 := by
-    -- The kernel of an `(n - 1) × n` full-row-rank matrix is one-dimensional.
-    calc
-      Module.finrank ℝ (LinearMap.ker B.mulVecLin) = n - B.rank := by
-        simpa using finrank_matrix_kernel_eq_ambient_sub_rank B
-      _ = n - (n - 1) := by rw [hB_rank]
-      _ = 1 := by omega
-  have hr_ker : r ∈ LinearMap.ker B.mulVecLin := by
-    -- The reference direction `r` is annihilated by every selected row.
-    change Matrix.mulVec B r = 0
-    ext i
-    simpa [B, Matrix.mulVec] using hI_active i
-  have hs_ker : s ∈ LinearMap.ker B.mulVecLin := by
-    -- The candidate direction `s` satisfies the same selected-row equalities.
-    change Matrix.mulVec B s = 0
-    ext i
-    simpa [B, Matrix.mulVec] using hs_zero i
-  have hker_eq :
-      LinearMap.ker B.mulVecLin = ℝ ∙ r :=
-    submodule_eq_span_singleton_of_finrank_eq_one hr_ker hr_ne_zero hker_finrank
-  -- Once the selected-row kernel is identified with `ℝ ∙ r`, `s` lies on that line.
-  simpa [hker_eq] using hs_ker
-
 variable {V : Type u} (G : SimpleGraph V)
 
 section FiniteVertices
 
 variable [Finite V]
-
-omit [Finite V] in
-/-- An edge belongs to `M.spanningCoe ∆ N.spanningCoe` exactly when it
-lies in exactly one of the two matchings. -/
-private lemma memSymmDiffSpanningCoe_iff {M N : G.Subgraph} {v w : V} :
-    s(v, w) ∈ M.spanningCoe.edgeSet ∆ N.spanningCoe.edgeSet ↔
-      (M.Adj v w ∨ N.Adj v w) ∧ ¬ (M.Adj v w ∧ N.Adj v w) := by
-  -- Expand symmetric-difference membership into exclusive disjunction.
-  constructor
-  · intro h
-    simp [symmDiff_def, SimpleGraph.Subgraph.mem_edgeSet] at h
-    rcases h with ⟨hMvw, hNvw⟩ | ⟨hNvw, hMvw⟩
-    · exact ⟨Or.inl hMvw, fun hBoth ↦ hNvw hBoth.2⟩
-    · exact ⟨Or.inr hNvw, fun hBoth ↦ hMvw hBoth.1⟩
-  · intro h
-    rcases h.1 with hMvw | hNvw
-    · exact Or.inl ⟨hMvw, fun hNvw ↦ h.2 ⟨hMvw, hNvw⟩⟩
-    · exact Or.inr ⟨hNvw, fun hMvw ↦ h.2 ⟨hMvw, hNvw⟩⟩
-
-omit [Finite V] in
-/-- The symmetric difference of two matchings alternates with respect to
-the first matching. -/
-private lemma matchingSymmDiff_isAlternating {M N : G.Subgraph}
-    (hM : M.IsMatching) (hN : N.IsMatching) :
-    (M.spanningCoe ∆ N.spanningCoe).IsAlternating M.spanningCoe := by
-  intro v w w' hww' hvw hvw'
-  -- Two distinct symmetric-difference neighbors of one vertex cannot both come from the same
-  -- matching, because each matching uses at most one edge at that vertex.
-  have hxor : (M.Adj v w ∨ N.Adj v w) ∧ ¬ (M.Adj v w ∧ N.Adj v w) := by
-    simpa [SimpleGraph.Subgraph.mem_edgeSet] using
-      (memSymmDiffSpanningCoe_iff G).mp hvw
-  have hxor' : (M.Adj v w' ∨ N.Adj v w') ∧ ¬ (M.Adj v w' ∧ N.Adj v w') := by
-    simpa [SimpleGraph.Subgraph.mem_edgeSet] using
-      (memSymmDiffSpanningCoe_iff G).mp hvw'
-  have hM_iff : M.Adj v w ↔ ¬ M.Adj v w' := by
-    constructor
-    · intro hMv
-      intro hMw'
-      exact hww' (hM.eq_of_adj_left hMv hMw')
-    · intro hnot
-      rcases hxor.1 with hMv | hNv
-      · exact hMv
-      · exfalso
-        have hNw' : ¬ N.Adj v w' := by
-          intro hNw'
-          exact hww' (hN.eq_of_adj_left hNv hNw')
-        rcases hxor'.1 with hMw' | hNalt
-        · exact hnot hMw'
-        · exact hNw' hNalt
-  -- Rewrite the conclusion back into the spanning-coercion graph.
-  simpa [SimpleGraph.Subgraph.spanningCoe_adj] using hM_iff
-
-/-- Every vertex of the symmetric difference of two matchings has at
-most two neighbors. -/
-private lemma matchingSymmDiff_neighborSet_ncard_le_two {M N : G.Subgraph}
-    (hM : M.IsMatching) (hN : N.IsMatching) (v : V) :
-    ((M.spanningCoe ∆ N.spanningCoe).neighborSet v).ncard ≤ 2 := by
-  classical
-  by_contra hgt
-  have hthree : 2 < ((M.spanningCoe ∆ N.spanningCoe).neighborSet v).ncard := by
-    exact lt_of_not_ge hgt
-  obtain ⟨w, hw, w', hw', z, hz, hww', hwz, hw'z⟩ :=
-    (Set.two_lt_ncard).mp hthree
-  have halt : (M.spanningCoe ∆ N.spanningCoe).IsAlternating M.spanningCoe :=
-    matchingSymmDiff_isAlternating G hM hN
-  have hmww' : M.spanningCoe.Adj v w ↔ ¬ M.spanningCoe.Adj v w' := halt hww' hw hw'
-  have hmwz : M.spanningCoe.Adj v w ↔ ¬ M.spanningCoe.Adj v z := halt hwz hw hz
-  have hmw'z : M.spanningCoe.Adj v w' ↔ ¬ M.spanningCoe.Adj v z := halt hw'z hw' hz
-  by_cases hMw : M.spanningCoe.Adj v w
-  · have hMw' : ¬ M.spanningCoe.Adj v w' := hmww'.mp hMw
-    have hMz : ¬ M.spanningCoe.Adj v z := hmwz.mp hMw
-    have hMw'' : M.spanningCoe.Adj v w' := hmw'z.mpr hMz
-    exact hMw' hMw''
-  · have hMw' : M.spanningCoe.Adj v w' := by
-      by_contra hMw''
-      exact hMw (hmww'.mpr hMw'')
-    have hMz : M.spanningCoe.Adj v z := by
-      by_contra hMz'
-      exact hMw (hmwz.mpr hMz')
-    exact hw'z (hM.eq_of_adj_left hMw' hMz)
 
 /-- A finite connected graph with a nonempty edge set and vertex degree
 at most `2` is either a union of cycles or a tree. -/
@@ -279,7 +131,7 @@ private lemma connectedIsCycles_or_isTree_of_neighborSet_ncard_le_two {W : Type*
           intro hvone
           have hvone' : Fintype.card (K.neighborSet v) = 1 := by
             rcases Set.ncard_eq_one.mp hvone with ⟨a, ha⟩
-            simpa [ha]
+            simp [ha]
           exact hnoLeaf ⟨v, by
             calc
               K.degree v = Fintype.card (K.neighborSet v) := by
@@ -335,7 +187,7 @@ private lemma connectedIsCycles_isCycleOrPath {W : Type*}
   | h v w =>
       let c : K.ConnectedComponent := K.connectedComponentMk v
       have hv : v ∈ c.supp := by
-        simpa [c] using (K.connectedComponentMk_mem : v ∈ K.connectedComponentMk v)
+        simp [c]
       have hneigh : (K.neighborSet v).Nonempty := ⟨w, by simpa using he⟩
       have hc_supp : c.supp = Set.univ := by
         -- Connectedness collapses the chosen connected component to the whole vertex set.
@@ -451,7 +303,7 @@ private lemma connectedIsTree_isPath_of_neighborSet_ncard_le_two {W : Type*}
     SimpleGraph.Subgraph.Connected.exists_verts_eq_connectedComponentSupp
       hSconn hSadj
   have huS : u ∈ S.verts := by
-    simpa [S] using p.start_mem_support
+    simp [S]
   have huC : u ∈ c.supp := by
     rw [← hc]
     exact huS
@@ -499,7 +351,7 @@ private lemma connectedIsTree_isPath_of_neighborSet_ncard_le_two {W : Type*}
     have hpnil : p = .nil := by
       clear hp
       exact?
-    simpa [hpnil] using hlen_pos
+    simp [hpnil] at hlen_pos
   exact ⟨u, v, huv, p, hp, hp_eq⟩
 
 /-- A connected finite graph with a nonempty edge set and degree at
@@ -559,8 +411,7 @@ private lemma symmDiffConnectedComponent_isCycles_or_isTree {M N : G.Subgraph}
   have hdeg_component : ∀ v : c.supp, (c.toSimpleGraph.neighborSet v).ncard ≤ 2 := by
     intro v
     rw [connectedComponentNeighborSet_ncard_eq_ambient (M.spanningCoe ∆ N.spanningCoe) c v]
-    simpa using matchingSymmDiff_neighborSet_ncard_le_two
-      G hM hN v.1
+    simpa using SimpleGraph.Subgraph.IsMatching.ncard_neighborSet_symmDiff_le_two hM hN v.1
   -- The component inherits connectedness and the ambient degree bound, so the generic split
   -- applies verbatim on the subtype graph.
   exact connectedIsCycles_or_isTree_of_neighborSet_ncard_le_two
@@ -577,12 +428,12 @@ private lemma symmDiffConnectedComponent_isCycleOrPath {M N : G.Subgraph}
   have hdeg_component : ∀ v : c.supp, (c.toSimpleGraph.neighborSet v).ncard ≤ 2 := by
     intro v
     rw [connectedComponentNeighborSet_ncard_eq_ambient (M.spanningCoe ∆ N.spanningCoe) c v]
-    simpa using matchingSymmDiff_neighborSet_ncard_le_two
-      G hM hN v.1
+    simpa using SimpleGraph.Subgraph.IsMatching.ncard_neighborSet_symmDiff_le_two hM hN v.1
   -- The generic connected degree-`≤ 2` classifier now applies directly to the component graph.
   exact connectedIsCycleOrPath_of_neighborSet_ncard_le_two
     c.toSimpleGraph c.connected_toSimpleGraph hc hdeg_component
 
+omit [Finite V] in
 /-- If a connected component is the unique edge-nonempty component of
 `H`, then its spanning coercion already recovers all edges of `H`. -/
 private lemma spanningCoe_eq_of_uniqueEdgeNonemptyConnectedComponent {H : SimpleGraph V}
@@ -598,7 +449,7 @@ private lemma spanningCoe_eq_of_uniqueEdgeNonemptyConnectedComponent {H : Simple
   · intro h
     let d : H.ConnectedComponent := H.connectedComponentMk v
     have hdv : v ∈ d.supp := by
-      simpa [d] using (H.connectedComponentMk_mem : v ∈ H.connectedComponentMk v)
+      simp [d]
     have hdw : w ∈ d.supp := (d.mem_supp_congr_adj h).mp hdv
     have hdnon : d.toSimpleGraph.edgeSet.Nonempty := by
       -- The ambient edge `vw` witnesses that the component of `v` is edge-nonempty.
@@ -610,6 +461,7 @@ private lemma spanningCoe_eq_of_uniqueEdgeNonemptyConnectedComponent {H : Simple
     -- The spanning-coercion adjacency test now reduces the goal to ambient adjacency.
     exact (SimpleGraph.ConnectedComponent.adj_spanningCoe_toSimpleGraph c).2 ⟨hvc, h⟩
 
+omit [Finite V] in
 /-- If a walk spans an edge-nonempty connected component after applying
 `spanningCoe`, then it already uses every edge and vertex of that component. -/
 private lemma walkToSubgraph_eq_top_of_spanningCoe_eq_connectedComponent
@@ -637,6 +489,7 @@ private lemma walkToSubgraph_eq_top_of_spanningCoe_eq_connectedComponent
       rwa [hspan]
     simpa [SimpleGraph.Subgraph.spanningCoe_adj] using hxy'
 
+omit [Finite V] in
 /-- After a spanning walk fills a connected component, mapping the walk
 back to the ambient graph recovers that component as a spanning subgraph. -/
 private lemma mapWalk_spanningCoe_eq_connectedComponent
@@ -660,6 +513,7 @@ private lemma mapWalk_spanningCoe_eq_connectedComponent
     have hy : y ∈ c.supp := (c.mem_supp_congr_adj hxy).mp hx
     exact ⟨⟨x, hx⟩, ⟨y, hy⟩, (c.toSimpleGraph_adj hx hy).2 hxy, rfl, rfl⟩
 
+omit [Finite V] in
 /-- A graph with exactly one edge-nonempty connected component is a
 cycle or a path as soon as that component is. -/
 private lemma isCycleOrPath_of_uniqueEdgeNonemptyConnectedComponent {H : SimpleGraph V}
@@ -701,6 +555,7 @@ private lemma isCycleOrPath_of_uniqueEdgeNonemptyConnectedComponent {H : SimpleG
         exact mapWalk_spanningCoe_eq_connectedComponent c hpTop
       _ = H := hspan
 
+omit [Finite V] in
 /-- If a walk spans `H` after applying `spanningCoe`, then the walk
 support is exactly the support of one connected component of `H`. -/
 private lemma walkSupport_eq_connectedComponentSupp_of_spanningCoe_eq {H : SimpleGraph V}
@@ -719,6 +574,7 @@ private lemma walkSupport_eq_connectedComponentSupp_of_spanningCoe_eq {H : Simpl
     p.toSubgraph_connected.exists_verts_eq_connectedComponentSupp hclosed
   exact ⟨c, by simpa [SimpleGraph.Walk.verts_toSubgraph] using hc⟩
 
+omit [Finite V] in
 /-- A graph that is a single spanning cycle or path has only one
 edge-nonempty connected component. -/
 private lemma isCycleOrPath_has_uniqueEdgeNonemptyConnectedComponent {H : SimpleGraph V}
@@ -806,6 +662,7 @@ private lemma existsTwoEdgeNonemptySymmDiffComponents_of_not_isCycleOrPath
             G hM hN c hc)
       exact hnot hcyc
 
+omit [Finite V] in
 /-- Every subgraph incidence coordinate is a `0/1` value. -/
 private lemma subgraphIncidenceVector_eq_zero_or_one {H : G.Subgraph} (e : G.edgeSet) :
     (H.edgeIncidenceVector ℝ) e = 0 ∨ (H.edgeIncidenceVector ℝ) e = 1 := by
@@ -852,6 +709,7 @@ private lemma zeroOne_pair_sum_eq_one {a b : ℝ}
     · exact Or.inl ⟨rfl, rfl⟩
     · norm_num at hsum
 
+omit [Finite V] in
 /-- If two incidence-vector pairs have the same sum, then every edge
 outside `M △ N` is fixed in both midpoint components. -/
 private lemma subgraphIncidenceVector_agrees_off_symmDiff_of_add_eq
@@ -866,7 +724,7 @@ private lemma subgraphIncidenceVector_agrees_off_symmDiff_of_add_eq
   have hMN_mem : ((e : Sym2 V) ∈ M.edgeSet) ↔ ((e : Sym2 V) ∈ N.edgeSet) := by
     -- Outside the symmetric difference, the two endpoint matchings make the same edge decision.
     by_cases hMe : (e : Sym2 V) ∈ M.edgeSet <;> by_cases hNe : (e : Sym2 V) ∈ N.edgeSet <;>
-      simp [symmDiff_def, SimpleGraph.Subgraph.mem_edgeSet, hMe, hNe] at he ⊢
+      simp [symmDiff_def, hMe, hNe] at he ⊢
   have hMN :
       (M.edgeIncidenceVector ℝ) e = (N.edgeIncidenceVector ℝ) e := by
     -- Rewrite the shared edge decision into equality of the two `0/1` coordinates.
@@ -887,6 +745,7 @@ private lemma subgraphIncidenceVector_agrees_off_symmDiff_of_add_eq
     (subgraphIncidenceVector_eq_zero_or_one G e)
     hsume
 
+omit [Finite V] in
 /-- If two incidence-vector pairs have the same sum, then every edge
 of `M △ N` is split complementary between the two midpoint components. -/
 private lemma subgraphIncidenceVector_complementary_on_symmDiff_of_add_eq
@@ -924,6 +783,7 @@ private lemma subgraphIncidenceVector_complementary_on_symmDiff_of_add_eq
     (subgraphIncidenceVector_eq_zero_or_one G e)
     hsume
 
+omit [Finite V] in
 /-- The edge set obtained by keeping the edges of `A` off `S` and the
 edges of `B` on `S` is still a subgraph of `G`. -/
 private lemma swapEdgeSet_subset
@@ -934,6 +794,7 @@ private lemma swapEdgeSet_subset
   · exact A.edgeSet_subset hA.1
   · exact B.edgeSet_subset hB.1
 
+omit [Finite V] in
 /-- The adjacency relation obtained by swapping two subgraphs on `S` is
 supported by the ambient graph. -/
 private lemma swapEdgeSubgraph_adj_sub
@@ -943,6 +804,7 @@ private lemma swapEdgeSubgraph_adj_sub
   intro v w h
   exact G.mem_edgeSet.1 (swapEdgeSet_subset G A B S h)
 
+omit [Finite V] in
 /-- The adjacency relation obtained by swapping two subgraphs on `S` is
 symmetric. -/
 private lemma swapEdgeSubgraph_symm
@@ -958,6 +820,7 @@ private lemma swapEdgeSubgraph_symm
     exact ⟨by simpa [Sym2.eq_swap] using hB.1,
       by simpa [Sym2.eq_swap] using hB.2⟩
 
+omit [Finite V] in
 /-- Each edge of a swapped subgraph is supported at both of its
 endpoints. -/
 private lemma swapEdgeSubgraph_edge_vert
@@ -1030,7 +893,7 @@ private lemma swapEdgeSubgraph_incidence_add_eq
       G he]
     rw [subgraphIncidenceVector_swapEdgeSubgraph_apply_of_mem
       G he]
-    simpa [add_comm]
+    simp [add_comm]
   · -- Off the swap set, both swapped subgraphs keep their original coordinates.
     rw [Pi.add_apply, Pi.add_apply]
     rw [subgraphIncidenceVector_swapEdgeSubgraph_apply_of_not_mem
@@ -1038,6 +901,7 @@ private lemma swapEdgeSubgraph_incidence_add_eq
     rw [subgraphIncidenceVector_swapEdgeSubgraph_apply_of_not_mem
       G he]
 
+omit [Finite V] in
 /-- An ambient edge lies in the spanning coercion of a connected
 component exactly when it is an ambient edge with both endpoints in that component. -/
 private lemma connectedComponentSpanningCoe_edgeSet_iff {H : SimpleGraph V}
@@ -1069,6 +933,7 @@ private lemma componentSwapIncidence_add_eq_of_connectedComponent
   -- This is the generic swap identity specialized to the connected-component edge set.
   simp [swapEdgeSubgraph_incidence_add_eq]
 
+omit [Finite V] in
 /-- Distinct connected components have disjoint spanning edge sets. -/
 private lemma spanningCoe_edgeSet_disjoint_of_ne_connectedComponent {H : SimpleGraph V}
     [DecidableEq V] [DecidableRel H.Adj]
@@ -1084,6 +949,7 @@ private lemma spanningCoe_edgeSet_disjoint_of_ne_connectedComponent {H : SimpleG
         (connectedComponentSpanningCoe_edgeSet_iff d).1 hd |>.2.1
       exact hcd <| SimpleGraph.ConnectedComponent.eq_of_common_vertex hcv hdv
 
+omit [Finite V] in
 /-- Every edge of a nonempty connected component can be viewed as an
 ambient edge coordinate of `G`. -/
 private lemma existsAmbientEdgeCoord_of_component_nonempty {M N : G.Subgraph}
@@ -1105,7 +971,7 @@ private lemma existsAmbientEdgeCoord_of_component_nonempty {M N : G.Subgraph}
         simpa using huvDiff
       have hGAdj : G.Adj u.1 v.1 := by
         rcases
-            (memSymmDiffSpanningCoe_iff G).mp
+            (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp
               heDiff with
           ⟨huvM | huvN, _⟩
         · exact huvM.adj_sub
@@ -1114,6 +980,7 @@ private lemma existsAmbientEdgeCoord_of_component_nonempty {M N : G.Subgraph}
       change s(u.1, v.1) ∈ c.toSimpleGraph.spanningCoe.edgeSet
       simpa using he
 
+omit [Finite V] in
 /-- A symmetric-difference edge touching a chosen connected component
 already belongs to that component. -/
 private lemma symmDiffEdge_mem_component_of_incidentVertex {M N : G.Subgraph}
@@ -1145,7 +1012,7 @@ private lemma swapEdgeSubgraph_adj_iff_right_of_mem_component {M N : G.Subgraph}
       have hsymm :
           s(v, w) ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
         exact
-          (memSymmDiffSpanningCoe_iff G).2
+          (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).2
             ⟨Or.inl hMAdj, fun hBoth ↦ hNAdj hBoth.2⟩
       exact hnotC <|
         symmDiffEdge_mem_component_of_incidentVertex G c hv hsymm
@@ -1162,7 +1029,7 @@ private lemma swapEdgeSubgraph_adj_iff_right_of_mem_component {M N : G.Subgraph}
         have hsymm :
             s(v, w) ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
           exact
-            (memSymmDiffSpanningCoe_iff G).2
+            (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).2
               ⟨Or.inr hNAdj, fun hBoth ↦ hMAdj hBoth.1⟩
         exact hC <|
           symmDiffEdge_mem_component_of_incidentVertex G c hv hsymm
@@ -1212,7 +1079,7 @@ private lemma swapEdgeSubgraph_adj_iff_left_of_mem_component {M N : G.Subgraph}
       have hsymm :
           s(v, w) ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
         exact
-          (memSymmDiffSpanningCoe_iff G).2
+          (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).2
             ⟨Or.inr hNAdj, fun hBoth ↦ hMAdj hBoth.1⟩
       exact hnotC <|
         symmDiffEdge_mem_component_of_incidentVertex G c hv hsymm
@@ -1229,7 +1096,7 @@ private lemma swapEdgeSubgraph_adj_iff_left_of_mem_component {M N : G.Subgraph}
         have hsymm :
             s(v, w) ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
           exact
-            (memSymmDiffSpanningCoe_iff G).2
+            (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).2
               ⟨Or.inl hMAdj, fun hBoth ↦ hNAdj hBoth.2⟩
         exact hC <|
           symmDiffEdge_mem_component_of_incidentVertex G c hv hsymm
@@ -1335,6 +1202,7 @@ private lemma componentSwapIsMatching_of_connectedComponent
           (swapEdgeSubgraph_adj_iff_right_of_not_mem_component
             G c hv).1 hw'
 
+omit [Finite V] in
 /-- Any linear upper bound checked on every matching-incidence generator
 is valid on the whole matching polytope. -/
 private lemma matchingPolytope_le_of_generatorBound
@@ -1381,31 +1249,6 @@ private lemma convexHull_eq_segment_of_subset_pair
   · exact convexHull_subset_segment_of_subset_pair hA
   · -- The ambient convex hull is convex and already contains both endpoints.
     exact (convex_convexHull ℝ A).segment_subset ha hb
-
-/-- A finite center of mass supported only on two endpoints lies on the
-segment joining those endpoints. -/
-private lemma centerMass_mem_segment_of_posSupport_eq_endpoints
-    {ι E : Type*} [AddCommGroup E] [Module ℝ E]
-    (t : Finset ι) (w : ι → ℝ) (z : ι → E) {x y : E}
-    (hw_nonneg : ∀ i ∈ t, 0 ≤ w i)
-    (hw_sum : ∑ i ∈ t, w i = 1)
-    (hz : ∀ i ∈ t, w i ≠ 0 → z i = x ∨ z i = y) :
-    t.centerMass w z ∈ segment ℝ x y := by
-  classical
-  -- Filter away the zero-weight generators before applying the finite convex-hull criterion.
-  rw [← Finset.centerMass_filter_ne_zero (t := t) (w := w) (z := z)]
-  rw [← convexHull_pair]
-  refine Finset.centerMass_mem_convexHull {i ∈ t | w i ≠ 0} ?_ ?_ ?_
-  · intro i hi
-    exact hw_nonneg i (Finset.mem_filter.mp hi).1
-  · -- The positive-weight support still has total mass `1`, so the center of mass is defined.
-    have hw_sum_filter : ∑ i ∈ {i ∈ t | w i ≠ 0}, w i = 1 := by
-      rw [Finset.sum_filter_ne_zero]
-      exact hw_sum
-    simp [hw_sum_filter]
-  · intro i hi
-    -- Every positive-weight support point is one of the two designated endpoints.
-    rcases hz i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2 with rfl | rfl <;> simp
 
 /-- The incident-coordinate functional at `v` sums the ambient edge
 coordinates incident to `v`. -/
@@ -1520,6 +1363,7 @@ private lemma matchingPolytopeIncidentSum_le_one
   rw [incidentCoordinateSumFunctional_apply G] at hle
   exact hle
 
+omit [Finite V] in
 /-- Every coordinate of a point of the matching polytope lies in
 `[0,1]`. -/
 private lemma matchingPolytope_coordinateBounds {x : G.edgeSet → ℝ}
@@ -1535,8 +1379,8 @@ private lemma matchingPolytope_coordinateBounds {x : G.edgeSet → ℝ}
               (M.edgeIncidenceVector ℝ) ≤ 0 := by
       intro M _hM
       rcases subgraphIncidenceVector_eq_zero_or_one (G := G) (H := M) e with h0 | h1
-      · simpa [-Subgraph.edgeIncidenceVector_apply, h0]
-      · simpa [-Subgraph.edgeIncidenceVector_apply, h1]
+      · simp [-Subgraph.edgeIncidenceVector_apply, h0]
+      · simp [-Subgraph.edgeIncidenceVector_apply, h1]
     exact matchingPolytope_le_of_generatorBound G hgen x hx
   have hupper :
       (ContinuousLinearMap.proj e : StrongDual ℝ (G.edgeSet → ℝ)) x ≤ 1 := by
@@ -1548,14 +1392,15 @@ private lemma matchingPolytope_coordinateBounds {x : G.edgeSet → ℝ}
               (M.edgeIncidenceVector ℝ) ≤ 1 := by
       intro M _hM
       rcases subgraphIncidenceVector_eq_zero_or_one (G := G) (H := M) e with h0 | h1
-      · simpa [-Subgraph.edgeIncidenceVector_apply, h0]
-      · simpa [-Subgraph.edgeIncidenceVector_apply, h1]
+      · simp [-Subgraph.edgeIncidenceVector_apply, h0]
+      · simp [-Subgraph.edgeIncidenceVector_apply, h1]
     exact matchingPolytope_le_of_generatorBound G hgen x hx
   exact ⟨by
     have hneg : -(x e) ≤ 0 := by
       simpa using hlower
     linarith, by simpa using hupper⟩
 
+omit [Finite V] in
 /-- Every adjacency of `M.spanningCoe ∆ N.spanningCoe` is already an
 ambient adjacency of `G`. -/
 private lemma ambientAdj_of_symmDiff_adj
@@ -1564,7 +1409,7 @@ private lemma ambientAdj_of_symmDiff_adj
     G.Adj v w := by
   have hmem : s(v, w) ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
     simpa [SimpleGraph.Subgraph.mem_edgeSet] using hvw
-  rcases (memSymmDiffSpanningCoe_iff G).mp hmem with
+  rcases (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp hmem with
     ⟨hMvw | hNvw, _⟩
   · exact hMvw.adj_sub
   · exact hNvw.adj_sub
@@ -1697,10 +1542,10 @@ private lemma existsComponentSwapMidpointCounterexample
                 simpa using congrArg (fun x : G.edgeSet → ℝ ↦ x eC) hKt
           _ = (N.edgeIncidenceVector ℝ) eC := hKeC
       rcases heC_xor with ⟨heCM, heCN⟩ | ⟨heCN, heCM⟩
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heCM, heCN] at hcoord
         linarith
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heCM, heCN] at hcoord
         linarith
     have ht_zero : t = 0 := by
@@ -1716,10 +1561,10 @@ private lemma existsComponentSwapMidpointCounterexample
                 simpa using congrArg (fun x : G.edgeSet → ℝ ↦ x eD) hKt
           _ = (M.edgeIncidenceVector ℝ) eD := hKeD
       rcases heD_xor with ⟨heDM, heDN⟩ | ⟨heDN, heDM⟩
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heDM, heDN] at hcoord
         linarith
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heDM, heDN] at hcoord
         linarith
     linarith
@@ -1754,10 +1599,10 @@ private lemma existsComponentSwapMidpointCounterexample
                 simpa using congrArg (fun x : G.edgeSet → ℝ ↦ x eC) hLt
           _ = (M.edgeIncidenceVector ℝ) eC := hLeC
       rcases heC_xor with ⟨heCM, heCN⟩ | ⟨heCN, heCM⟩
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heCM, heCN] at hcoord
         linarith
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heCM, heCN] at hcoord
         linarith
     have ht_one : t = 1 := by
@@ -1773,15 +1618,16 @@ private lemma existsComponentSwapMidpointCounterexample
                 simpa using congrArg (fun x : G.edgeSet → ℝ ↦ x eD) hLt
           _ = (N.edgeIncidenceVector ℝ) eD := hLeD
       rcases heD_xor with ⟨heDM, heDN⟩ | ⟨heDN, heDM⟩
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heDM, heDN] at hcoord
         linarith
-      · simp [AffineMap.lineMap_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      · simp [AffineMap.lineMap_apply, Pi.smul_apply, smul_eq_mul,
           SimpleGraph.Subgraph.edgeIncidenceVector_apply, heDM, heDN] at hcoord
         linarith
     linarith
   exact ⟨K, L, hKLmatching.1, hKLmatching.2, hadd, hK_out, hL_out⟩
 
+omit [Finite V] in
 /-- Equality of subgraph incidence vectors forces equality of the
 underlying ambient edge sets. -/
 private lemma edgeSet_eq_of_subgraphIncidenceVector_eq {M N : G.Subgraph}
@@ -1803,6 +1649,7 @@ private lemma edgeSet_eq_of_subgraphIncidenceVector_eq {M N : G.Subgraph}
         congrArg (fun x : G.edgeSet → ℝ ↦ x ⟨e, N.edgeSet_subset heN⟩) hMN
       simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, heM, heN] at hcoord
 
+omit [Finite V] in
 /-- In any midpoint barycentric decomposition, every positive-weight
 generator agrees with the endpoint matchings on edges outside `M.spanningCoe ∆ N.spanningCoe`. -/
 private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
@@ -1853,7 +1700,7 @@ private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
       have hNe0 : (N.edgeIncidenceVector ℝ) e = 0 := by
         rw [← hMN]
         exact hMe0
-      simpa [-Subgraph.edgeIncidenceVector_apply, midpoint_eq_smul_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul, hMe0, hNe0]
+      simp [-Subgraph.edgeIncidenceVector_apply, hMe0, hNe0]
     have hcoord_zero :
         ∑ j ∈ t, w j * ((K j).edgeIncidenceVector ℝ) e = 0 := by
       calc
@@ -1865,8 +1712,8 @@ private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
         ∀ j ∈ t, -(((K j).edgeIncidenceVector ℝ) e) ≤ 0 := by
       intro j hj
       rcases subgraphIncidenceVector_eq_zero_or_one (G := G) (H := K j) e with hKe0 | hKe1
-      · simpa [-Subgraph.edgeIncidenceVector_apply, hKe0]
-      · simpa [-Subgraph.edgeIncidenceVector_apply, hKe1]
+      · simp [-Subgraph.edgeIncidenceVector_apply, hKe0]
+      · simp [-Subgraph.edgeIncidenceVector_apply, hKe1]
     have hsum_neg :
         ∑ j ∈ t, w j * (-(((K j).edgeIncidenceVector ℝ) e)) = 0 := by
       -- Negating the vanishing coordinate sum puts the problem into the helper's `≤ c` format.
@@ -1891,7 +1738,7 @@ private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
       have hNe1 : (N.edgeIncidenceVector ℝ) e = 1 := by
         rw [← hMN]
         exact hMe1
-      simpa [-Subgraph.edgeIncidenceVector_apply, midpoint_eq_smul_add, Pi.smul_apply, Pi.add_apply, smul_eq_mul, hMe1, hNe1]
+      simp [-Subgraph.edgeIncidenceVector_apply, hMe1, hNe1]
     have hcoord_one :
         ∑ j ∈ t, w j * ((K j).edgeIncidenceVector ℝ) e = 1 := by
       calc
@@ -1903,8 +1750,8 @@ private lemma midpointCenterMass_generator_eq_endpoint_off_symmDiff
         ∀ j ∈ t, ((K j).edgeIncidenceVector ℝ) e ≤ 1 := by
       intro j hj
       rcases subgraphIncidenceVector_eq_zero_or_one (G := G) (H := K j) e with hKe0 | hKe1
-      · simpa [-Subgraph.edgeIncidenceVector_apply, hKe0]
-      · simpa [-Subgraph.edgeIncidenceVector_apply, hKe1]
+      · simp [-Subgraph.edgeIncidenceVector_apply, hKe0]
+      · simp [-Subgraph.edgeIncidenceVector_apply, hKe1]
     simpa [-Subgraph.edgeIncidenceVector_apply, hMe1] using
       eq_of_weighted_sum_eq_of_nonneg_of_le t w
         (fun j ↦ ((K j).edgeIncidenceVector ℝ) e) 1 hw₀ hw₁ hle_one hcoord_one
@@ -1976,10 +1823,10 @@ private lemma midpoint_incidentSum_eq_one_of_symmDiff_adjPair
       (midpoint ℝ (M.edgeIncidenceVector ℝ)
         (N.edgeIncidenceVector ℝ)) = 1 := by
   have haltM : (M.spanningCoe ∆ N.spanningCoe).IsAlternating M.spanningCoe :=
-    matchingSymmDiff_isAlternating G hM hN
+    SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left hM hN
   have haltN : (M.spanningCoe ∆ N.spanningCoe).IsAlternating N.spanningCoe := by
     have haltN' : (N.spanningCoe ∆ M.spanningCoe).IsAlternating N.spanningCoe :=
-      matchingSymmDiff_isAlternating G hN hM
+      SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left hN hM
     simpa [symmDiff_comm] using
       haltN'
   have hMiff : M.Adj v w ↔ ¬ M.Adj v w' := by
@@ -1994,14 +1841,14 @@ private lemma midpoint_incidentSum_eq_one_of_symmDiff_adjPair
       simpa only [symmDiff_def, SimpleGraph.edgeSet_sup, SimpleGraph.edgeSet_sdiff,
         Set.sup_eq_union] using
         ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.2 hvw)
-    exact (memSymmDiffSpanningCoe_iff G).mp hmem
+    exact (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp hmem
   have hxor_w' : (M.Adj v w' ∨ N.Adj v w') ∧ ¬ (M.Adj v w' ∧ N.Adj v w') := by
     have hmem :
         s(v, w') ∈ M.spanningCoe.edgeSet ∆ N.spanningCoe.edgeSet := by
       simpa only [symmDiff_def, SimpleGraph.edgeSet_sup, SimpleGraph.edgeSet_sdiff,
         Set.sup_eq_union] using
         ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.2 hvw')
-    exact (memSymmDiffSpanningCoe_iff G).mp hmem
+    exact (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp hmem
   have hvM : v ∈ M.verts := by
     -- One of the two support edges must belong to `M`, so `v` is covered in `M`.
     rcases hxor_w.1 with hMvw | hNvw
@@ -2133,9 +1980,9 @@ private lemma matchingGenerator_edgePairSum_eq_one_of_symmDiff_adjPair
         Set.sup_eq_union] using
         ((M.spanningCoe ∆ N.spanningCoe).mem_edgeSet.2 hvw₂)
     have hxor :=
-      (memSymmDiffSpanningCoe_iff G).mp hmem
+      (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp hmem
     have hxor' :=
-      (memSymmDiffSpanningCoe_iff G).mp hmem'
+      (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G)).mp hmem'
     rcases hxor.1 with hMw₁ | hNw₁
     · exact Or.inl hMw₁
     · rcases hxor'.1 with hMw₂ | hNw₂
@@ -2166,7 +2013,7 @@ private lemma matchingGenerator_edgePairSum_eq_one_of_symmDiff_adjPair
         · simpa using hvu
       have hdeg :
           ((M.spanningCoe ∆ N.spanningCoe).neighborSet v).ncard ≤ 2 :=
-        matchingSymmDiff_neighborSet_ncard_le_two G hM hN v
+        SimpleGraph.Subgraph.IsMatching.ncard_neighborSet_symmDiff_le_two hM hN v
       omega
     let eu : G.edgeSet := ⟨s(v, u), G.mem_edgeSet.2 hu.adj_sub⟩
     have heuK : (eu : Sym2 V) ∈ (K i).edgeSet := by
@@ -2266,6 +2113,7 @@ private lemma matchingGenerator_adj_iff_not_adj_of_symmDiff_adjPair
       simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, e₂, he₂_not_mem]
     linarith
 
+omit [Finite V] in
 /-- The two endpoint incidence vectors agree on every ambient edge
 outside `M.spanningCoe ∆ N.spanningCoe`. -/
 private lemma endpointIncidence_eq_of_not_mem_symmDiff
@@ -2313,10 +2161,10 @@ private lemma matching_eq_endpoints_of_walkWitnessSeed
       simpa [SimpleGraph.Subgraph.spanningCoe_adj] using hpAdj
     simpa [H, hspan] using hpAdj'
   have hAltM : H.IsAlternating M.spanningCoe := by
-    simpa [H] using matchingSymmDiff_isAlternating (G := G) hM hN
+    simpa [H] using SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left (G := G) hM hN
   have hAltN : H.IsAlternating N.spanningCoe := by
     simpa [H, symmDiff_comm] using
-      (matchingSymmDiff_isAlternating (G := G) (M := N) (N := M) hN hM)
+      (SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left (G := G) (M := N) (N := M) hN hM)
   have hOffMCoord :
       ∀ {e : G.edgeSet}, (e : Sym2 V) ∉ (M.spanningCoe ∆ N.spanningCoe).edgeSet →
         ((K i).edgeIncidenceVector ℝ) e = (M.edgeIncidenceVector ℝ) e := by
@@ -2430,7 +2278,7 @@ private lemma matching_eq_endpoints_of_walkWitnessSeed
       (M.Adj (p.getVert 0) (p.getVert 1) ∨ N.Adj (p.getVert 0) (p.getVert 1)) ∧
         ¬ (M.Adj (p.getVert 0) (p.getVert 1) ∧ N.Adj (p.getVert 0) (p.getVert 1)) := by
     simpa [H] using
-      (memSymmDiffSpanningCoe_iff (G := G) (M := M) (N := N)
+      (SimpleGraph.Subgraph.mem_symmDiff_spanningCoe_iff (G := G) (M := M) (N := N)
         (v := p.getVert 0) (w := p.getVert 1)).mp hFirstMem
   by_cases hKFirst : (K i).Adj (p.getVert 0) (p.getVert 1)
   · by_cases hMFirst : M.Adj (p.getVert 0) (p.getVert 1)
@@ -2543,8 +2391,7 @@ private lemma matching_eq_endpoints_of_pathWitnessSeed
   have hpos : 0 < p.length := by
     exact SimpleGraph.Walk.not_nil_iff_lt_length.mp (p.not_nil_of_ne huv)
   have hstepNe : ∀ j, j + 1 < p.length → p.getVert j ≠ p.getVert (j + 2) := by
-    intro j hj
-    intro hEq
+    intro j hj hEq
     have hEq' := hp.getVert_injOn
       (by simp only [Set.mem_ofPred_eq]; omega)
       (by simp only [Set.mem_ofPred_eq]; omega) hEq
@@ -2732,7 +2579,7 @@ private lemma SimpleGraph.matchingMidpoint_notMem_chord
     -- Every positive-weight generator in the decomposition of `x` is one endpoint incidence
     -- vector, so `x` itself lies on the endpoint segment.
     simpa [hxcenter'] using
-      (centerMass_mem_segment_of_posSupport_eq_endpoints tx wx
+      (Finset.centerMass_mem_segment_of_nonzero_weight tx wx
         (fun i ↦ ((Kx i).edgeIncidenceVector ℝ)) hwx₀ hwx₁
         (by
           intro i hi hwi
@@ -2764,14 +2611,14 @@ theorem SimpleGraph.matchingSegment_isEdge_iff
       linarith
     have hMN : M ≠ N := by
       intro hEq
-      exact hvec_ne (by simpa [hEq])
+      exact hvec_ne (by simp [hEq])
     obtain ⟨K, L, hKmatch, hLmatch, hadd, hKout, _hLout⟩ :=
       existsComponentSwapMidpointCounterexample
         G hM hN hMN hnot
     have hExtreme :
         IsExtreme ℝ G.matchingIncidencePolytope
           (segment ℝ (M.edgeIncidenceVector ℝ) (N.edgeIncidenceVector ℝ)) :=
-      hEdge.toIsExtreme
+      hEdge.isExtreme
     have hKpoly :
         (K.edgeIncidenceVector ℝ) ∈ G.matchingIncidencePolytope := by
       -- Matching-incidence vectors are generators of the matching polytope.
@@ -3168,19 +3015,6 @@ private lemma finite_cardinality_k_matching_generators [Fintype V] (k : ℕ) :
   rcases hy with ⟨M, _, _, rfl⟩
   exact ⟨M, rfl⟩
 
-/-- Every matching-incidence vector is already an integral edge
-coordinate vector. -/
-private lemma subgraphIncidenceVector_mem_integerRange {M : G.Subgraph} :
-    (M.edgeIncidenceVector ℝ) ∈
-      Set.range (fun z : G.edgeSet → ℤ ↦ Int.cast ∘ z) := by
-  -- Each matching-incidence coordinate is literally the cast of the corresponding `0/1`
-  -- integer indicator on the ambient edge set.
-  refine ⟨fun e ↦ if e.1 ∈ M.edgeSet then 1 else 0, ?_⟩
-  funext e
-  by_cases he : e.1 ∈ M.edgeSet
-  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, he]
-  · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, he]
-
 /-- The whole matching polytope lies in the convex hull of the integral
 ambient edge-coordinate vectors. -/
 private lemma matchingPolytope_subset_convexHull_integerRange :
@@ -3191,7 +3025,7 @@ private lemma matchingPolytope_subset_convexHull_integerRange :
   intro x hx
   rcases hx with ⟨M, _hM, rfl⟩
   -- Every generator of the matching polytope is already an integral `0/1` point.
-  exact subset_convexHull ℝ _ (subgraphIncidenceVector_mem_integerRange (G := G))
+  exact subset_convexHull ℝ _ (SimpleGraph.Subgraph.edgeIncidenceVector_mem_integerRange M)
 
 /-- Every integral point of the matching polytope is already the
 incidence vector of a matching. -/
@@ -3269,7 +3103,7 @@ private lemma integralSupportSubgraph_mem_edgeSet_iff
     e.1 ∈ (integralSupportSubgraph G x).edgeSet ↔ x e = 1 := by
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     rw [← G.mem_edgeSet]
-    simpa [e.1.out_eq] using e.2
+    simp [e.1.out_eq]
   rw [← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet,
     integralSupportSubgraph_adj_iff (G := G) (x := x)]
   constructor
@@ -3406,7 +3240,7 @@ private lemma totalEdgeSum_lineMap [Fintype V]
       AffineMap.lineMap (∑ e, x e) (∑ e, y e) t := by
   -- Expand `lineMap` coordinatewise and move the scalar coefficients outside the finite sum.
   simp [AffineMap.lineMap_apply_module, Finset.sum_add_distrib, Finset.mul_sum,
-    sub_eq_add_neg, add_comm, add_left_comm, add_assoc, mul_add, add_mul]
+    sub_eq_add_neg, add_comm, add_left_comm, add_assoc, add_mul]
 
 /-- A strict convex combination of consecutive integers cannot equal the
 smaller endpoint. -/
@@ -3564,7 +3398,7 @@ private lemma eqSegment_of_isCompact_of_convex_of_direction_eq_spanSingleton
       have hwz : w j ≤ z j := (hcoord w hwF).2
       have hw_eq : w j = y j := by
         nlinarith [hyw, hwz, hyz_eq]
-      simpa [LinearMap.mem_ker, hw_eq]
+      simp [LinearMap.mem_ker, hw_eq]
     have hr_ker : r ∈ LinearMap.ker (LinearMap.proj j) := hspan_zero hr_dir'
     have : r j = 0 := by
       simpa [LinearMap.mem_ker] using hr_ker
@@ -3576,7 +3410,7 @@ private lemma eqSegment_of_isCompact_of_convex_of_direction_eq_spanSingleton
   have hsegment_subset : segment ℝ y z ⊆ F := hF_convex.segment_subset hyF hzF
   have hyz_ne : y ≠ z := by
     intro hyz_eq
-    exact (ne_of_gt hyz) (by simpa [hyz_eq])
+    exact (ne_of_gt hyz) (by simp [hyz_eq])
   exact ⟨y, z, hyF, hzF, hyz_ne, Set.Subset.antisymm hsubset hsegment_subset⟩
 
 /-- A nonvertex of a polyhedron cannot become a vertex of the
@@ -3707,7 +3541,7 @@ private lemma mem_cardinalitySliceAugmentedPolyhedron_iff
           linarith
         simpa [Matrix.mulVec, dotProduct, cardinalitySliceAugmentedMatrix_one_row,
           cardinalitySliceAugmentedRhs_one, hsum'] using (le_of_eq hsum')
-      · obtain ⟨j, rfl⟩ := exists_tail_index_of_ne_auxiliary_slice_row h0 h1
+      · obtain ⟨j, rfl⟩ := Matrix.exists_tail_index_of_ne_auxiliary_slice_row h0 h1
         simpa [Matrix.mulVec, cardinalitySliceAugmentedMatrix_tail_row,
           cardinalitySliceAugmentedRhs_tail_row] using hx j
 
@@ -3763,12 +3597,12 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
         exact haux ⟨k, Or.inr h1⟩
     let tail : Fin n → Fin m := fun k ↦
       Classical.choose
-        (exists_tail_index_of_ne_auxiliary_slice_row (hJ_nonaux k).1 (hJ_nonaux k).2)
+        (Matrix.exists_tail_index_of_ne_auxiliary_slice_row (hJ_nonaux k).1 (hJ_nonaux k).2)
     have htail_eq : ∀ k : Fin n, J k = (tail k).succ.succ := by
       intro k
       exact
         Classical.choose_spec
-          (exists_tail_index_of_ne_auxiliary_slice_row (hJ_nonaux k).1 (hJ_nonaux k).2)
+          (Matrix.exists_tail_index_of_ne_auxiliary_slice_row (hJ_nonaux k).1 (hJ_nonaux k).2)
     have htail_active : ∀ k : Fin n, Matrix.mulVec A xbar (tail k) = b (tail k) := by
       intro k
       have hk := hJ_active k
@@ -3783,7 +3617,7 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
         ⟨tail, by
           intro i i' hij
           apply J.injective
-          simpa [htail_eq i, htail_eq i', hij]⟩
+          simp [htail_eq i, htail_eq i', hij]⟩
           htail_active htail_linearIndependent
     exact hxbarNotAmbient hxbarExtreme
   obtain ⟨kAux, hkAux⟩ := haux_exists
@@ -3837,8 +3671,7 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
   let pivot : Fin ((n - 1) + 1) := Fin.cast hn_cast.symm kAux
   let skip : Fin (n - 1) → Fin n := fun i ↦ Fin.cast hn_cast (pivot.succAboveEmb i)
   have hskip_ne_aux : ∀ i : Fin (n - 1), skip i ≠ kAux := by
-    intro i
-    intro hskip
+    intro i hskip
     have :
         pivot.succAboveEmb i = pivot := by
       apply Fin.cast_injective hn_cast
@@ -3846,7 +3679,7 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
     exact Fin.succAbove_ne pivot i this
   let tail : Fin (n - 1) → Fin m := fun i ↦
     Classical.choose
-      (exists_tail_index_of_ne_auxiliary_slice_row
+      (Matrix.exists_tail_index_of_ne_auxiliary_slice_row
         ((hother_nonaux (k := skip i)) (hskip_ne_aux i)).1
         ((hother_nonaux (k := skip i)) (hskip_ne_aux i)).2)
   have htail_eq :
@@ -3854,7 +3687,7 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
     intro i
     exact
       Classical.choose_spec
-        (exists_tail_index_of_ne_auxiliary_slice_row
+        (Matrix.exists_tail_index_of_ne_auxiliary_slice_row
           ((hother_nonaux (k := skip i)) (hskip_ne_aux i)).1
           ((hother_nonaux (k := skip i)) (hskip_ne_aux i)).2)
   let I : Fin (n - 1) ↪ Fin m :=
@@ -3865,7 +3698,7 @@ private lemma augmentedSliceActiveRowsDropToOriginalRows
       apply J.injective
       calc
         J (skip i) = (tail i).succ.succ := htail_eq i
-        _ = (tail i').succ.succ := by simpa [hij]
+        _ = (tail i').succ.succ := by simp [hij]
         _ = J (skip i') := (htail_eq i').symm⟩
   have hI_apply (i : Fin (n - 1)) : I i = tail i := rfl
   refine ⟨I, ?_, ?_⟩
@@ -4053,11 +3886,11 @@ private lemma cycleVertex_mem_walkMatchingPieces
     (hp : p.IsCycle) {x : V} (hx : x ∈ p.toSubgraph.verts) :
     x ∈ (walkMatchingPiece G M p).verts ∧ x ∈ (walkMatchingPiece G N p).verts := by
   classical
-  have hAlt := matchingSymmDiff_isAlternating G hM hN
+  have hAlt := SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left hM hN
   have hxSupport : x ∈ p.support := p.mem_verts_toSubgraph.mp hx
   obtain ⟨w, w', hww, hneigh⟩ := Set.ncard_eq_two.mp (hp.ncard_neighborSet_toSubgraph_eq_two hxSupport)
-  have hwMem : w ∈ p.toSubgraph.neighborSet x := by simpa [hneigh]
-  have hw'Mem : w' ∈ p.toSubgraph.neighborSet x := by simpa [hneigh]
+  have hwMem : w ∈ p.toSubgraph.neighborSet x := by simp [hneigh]
+  have hw'Mem : w' ∈ p.toSubgraph.neighborSet x := by simp [hneigh]
   have hw : p.toSubgraph.Adj x w := (p.toSubgraph.mem_neighborSet _ _).1 hwMem
   have hw' : p.toSubgraph.Adj x w' := (p.toSubgraph.mem_neighborSet _ _).1 hw'Mem
   have hDiffw : (M.spanningCoe ∆ N.spanningCoe).Adj x w := hw.adj_sub
@@ -4093,7 +3926,7 @@ private lemma internalVertex_mem_walkMatchingPieces
     (hxu : x ≠ u) (hxv : x ≠ v) :
     x ∈ (walkMatchingPiece G M p).verts ∧ x ∈ (walkMatchingPiece G N p).verts := by
   classical
-  have hAlt := matchingSymmDiff_isAlternating G hM hN
+  have hAlt := SimpleGraph.Subgraph.IsMatching.isAlternating_symmDiff_left hM hN
   have hxSupport : x ∈ p.support := p.mem_verts_toSubgraph.mp hx
   obtain ⟨i, hi0, hil, hxi⟩ :=
     Walk.existsInternalIndex_of_mem_support_ne_endpoints hp hxSupport hxu hxv
@@ -4230,9 +4063,9 @@ private lemma pathWitness_interEdgeDist_le_one
         simpa [KM] using (walkMatchingPiece_adj_iff (G := G) (M := M) (p := p)).mp hxy
       exact p.toSubgraph.edge_vert hxy'.2
     by_cases hxu : x = u
-    · simpa [hxu]
+    · simp [hxu]
     · by_cases hxv : x = v
-      · simpa [hxv]
+      · simp [hxv]
       · exact False.elim (hx.2 (internalVertex_mem_walkMatchingPieces G hM hN hp hxPath hxu hxv).2)
   have hKNdiffSub : KN.verts \ KM.verts ⊆ ({u, v} : Set V) := by
     intro x hx
@@ -4245,9 +4078,9 @@ private lemma pathWitness_interEdgeDist_le_one
         simpa [KN] using (walkMatchingPiece_adj_iff (G := G) (M := N) (p := p)).mp hxy
       exact p.toSubgraph.edge_vert hxy'.2
     by_cases hxu : x = u
-    · simpa [hxu]
+    · simp [hxu]
     · by_cases hxv : x = v
-      · simpa [hxv]
+      · simp [hxv]
       · exact False.elim (hx.2 (internalVertex_mem_walkMatchingPieces G hM hN hp hxPath hxu hxv).1)
   have hKMdiffLeTwo : (KM.verts \ KN.verts).ncard ≤ 2 := by
     exact le_trans (Set.ncard_mono hKMdiffSub) (by simpa using (Set.ncard_pair huv).le)
@@ -4281,7 +4114,7 @@ private lemma exclusiveEdgeSet_eq_inter_walkEdgeSet
     refine ⟨he.1, ?_⟩
     have heSymm : e ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
       -- Exclusive `M`-edges are, by definition, edges of the symmetric difference.
-      simpa [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.1, he.2]
+      simp [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.1, he.2]
     have heSpan : e ∈ p.toSubgraph.spanningCoe.edgeSet := by
       simpa [hspan] using heSymm
     have heSub : e ∈ p.toSubgraph.edgeSet := by
@@ -4298,12 +4131,12 @@ private lemma exclusiveEdgeSet_eq_inter_walkEdgeSet
       simpa [hspan] using heSpan
     -- An edge on the witness walk cannot belong to both matchings, because the walk spans the
     -- symmetric difference itself.
-    simpa [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.1, heN] using heSymm
+    simp [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.1, heN] at heSymm
   · intro he
     refine ⟨he.1, ?_⟩
     have heSymm : e ∈ (M.spanningCoe ∆ N.spanningCoe).edgeSet := by
       -- The same normalization applies with the roles of `M` and `N` reversed.
-      simpa [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.2, he.1]
+      simp [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, he.2, he.1]
     have heSpan : e ∈ p.toSubgraph.spanningCoe.edgeSet := by
       simpa [hspan] using heSymm
     have heSub : e ∈ p.toSubgraph.edgeSet := by
@@ -4320,7 +4153,7 @@ private lemma exclusiveEdgeSet_eq_inter_walkEdgeSet
       simpa [hspan] using heSpan
     -- Symmetric-difference edges are exclusive, so a witness edge already chosen by `N` cannot
     -- simultaneously belong to `M`.
-    simpa [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, heM, he.1] using heSymm
+    simp [symmDiff_def, SimpleGraph.Subgraph.edgeSet_spanningCoe, heM, he.1] at heSymm
 
 /-- A single path/cycle witness for the symmetric difference forces the
 exclusive edge counts of the two matchings to differ by at most one. -/
@@ -4573,7 +4406,7 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
         rw [Matrix.mulVec_sub, Pi.sub_apply, hw_eq, hu₀_eq]
         ring
       exact
-        selectedRowsZero_mem_spanSingleton
+        Matrix.mem_span_singleton_of_selected_rows_zero
           A hr₀_ne_zero I₀ hI₀_r₀_zero hI₀_linearIndependent hd_zero
     rw [direction_affineSpan]
     exact hspan_le
@@ -4636,7 +4469,7 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
     have hfinrank_seg :
         Module.finrank ℝ ↥(affineSpan ℝ (segment ℝ y z)).direction = 1 := by
       have hspan_eq : affineSpan ℝ (segment ℝ y z) = affineSpan ℝ F := by
-        simpa [hF_eqSeg]
+        simp [hF_eqSeg]
       rw [hspan_eq]
       exact hfinrank_eq_one
     refine ⟨convex_segment _ _, ?_, ?_⟩
@@ -4644,10 +4477,10 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
     · exact hfinrank_seg
   have hyAmbient :
       y ∈ (primal_feasible_region A b).extremePoints ℝ := by
-    exact hEdgeAmbient.toIsExtreme.extremePoints_subset_extremePoints hySegExtreme
+    exact hEdgeAmbient.isExtreme.extremePoints_subset_extremePoints hySegExtreme
   have hzAmbient :
       z ∈ (primal_feasible_region A b).extremePoints ℝ := by
-    exact hEdgeAmbient.toIsExtreme.extremePoints_subset_extremePoints hzSegExtreme
+    exact hEdgeAmbient.isExtreme.extremePoints_subset_extremePoints hzSegExtreme
   obtain ⟨M, hM, hyEq⟩ :
       ∃ M : G.Subgraph, M.IsMatching ∧ y = L (M.edgeIncidenceVector ℝ) := by
     have hyImage : y ∈ (L '' G.matchingIncidencePolytope).extremePoints ℝ := by
@@ -4672,7 +4505,7 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
       (M.edgeIncidenceVector ℝ) ≠ (N.edgeIncidenceVector ℝ) := by
     intro hEq
     apply hyz_ne
-    simpa [hyEq, hzEq, hEq]
+    simp [hyEq, hzEq, hEq]
   have hL_segment (x₁ y₁ : G.edgeSet → ℝ) :
       L '' segment ℝ x₁ y₁ = segment ℝ (L x₁) (L y₁) := by
     -- The coordinate reindexing equivalence preserves closed segments.
@@ -4697,7 +4530,7 @@ private lemma existsMatchingEdgeThrough_nonambientSliceExtreme
       IsExtreme ℝ (L '' G.matchingIncidencePolytope)
         (segment ℝ (L (M.edgeIncidenceVector ℝ)) (L (N.edgeIncidenceVector ℝ))) := by
     rw [hpolyhedron]
-    simpa [hyEq, hzEq] using hEdgeAmbient.toIsExtreme
+    simpa [hyEq, hzEq] using hEdgeAmbient.isExtreme
   have hEdge :
       IsEdgeOf G.matchingIncidencePolytope
         (segment ℝ (M.edgeIncidenceVector ℝ) (N.edgeIncidenceVector ℝ)) := by
@@ -5036,4 +4869,3 @@ theorem SimpleGraph.matchingCardSlice_eq_convexHull
     exact
       convexHull_matchingIncidenceSetOfCard_subset_slice
         G k
-

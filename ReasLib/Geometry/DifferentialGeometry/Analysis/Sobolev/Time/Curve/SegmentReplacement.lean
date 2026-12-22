@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open Bundle Function Set
 open scoped Manifold Topology Interval
 
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -30,11 +29,6 @@ private theorem fin_segment_left {m : Nat} {i j : Fin m} (hji : j < i) :
     j.succ ≤ i.castSucc := by
   change j.val + 1 ≤ i.val
   exact hji
-
-private theorem fin_segment_right {m : Nat} {i j : Fin m} (hij : i < j) :
-    i.succ ≤ j.castSucc := by
-  change i.val + 1 ≤ j.val
-  exact hij
 
 omit [FiniteDimensional ℝ E] in
 theorem exists_continuous_curve_of_chartH1_segment_replacement
@@ -147,7 +141,7 @@ theorem exists_continuous_curve_of_chartH1_segment_replacement
       · have hle : t j.succ ≤ t i.castSucc := htmono (fin_segment_left hlt)
         have heq : s = t i.castSucc := le_antisymm (hs.2.trans hle) hsel.1
         simpa only [heq] using hpiece_left
-      · have hle : t i.succ ≤ t j.castSucc := htmono (fin_segment_right hgt)
+      · have hle : t i.succ ≤ t j.castSucc := htmono (Fin.succ_le_castSucc_iff.mpr hgt)
         have heq : s = t i.succ := le_antisymm hsel.2 (hle.trans hs.1)
         simpa only [heq] using hpiece_right
     · exact hpiece_not hsel

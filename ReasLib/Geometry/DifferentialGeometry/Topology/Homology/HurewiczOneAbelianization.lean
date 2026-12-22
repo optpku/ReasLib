@@ -305,15 +305,11 @@ theorem pathConcatSquare_right {a b c : X} (p : Path a b) (q : Path b c) (s : un
     push_cast
     ring
 
-theorem stdSimplexHomeomorphUnitInterval_coe (t : Convexity.StdSimplex ℝ (Fin 2)) :
-    ((Convexity.StdSimplex.homeomorphI t : unitInterval) : ℝ) = t.weights 1 :=
-  _root_.Convexity.StdSimplex.homeomorphI_apply_coe t
-
 theorem squareInterpCoord_origin_east_zero (t : Convexity.StdSimplex ℝ (Fin 2)) :
     squareInterpCoord squareOrigin squareEast t 0 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareOrigin, squareEast, squarePoint_zero,
-    stdSimplexHomeomorphUnitInterval_coe]
+    _root_.Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -336,7 +332,7 @@ theorem squareInterpCoord_east_northEast_one (t : Convexity.StdSimplex ℝ (Fin 
     squareInterpCoord squareEast squareNorthEast t 1 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareEast, squareNorthEast, squarePoint_one,
-    stdSimplexHomeomorphUnitInterval_coe]
+    _root_.Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -344,7 +340,7 @@ theorem squareInterpCoord_north_northEast_zero (t : Convexity.StdSimplex ℝ (Fi
     squareInterpCoord squareNorth squareNorthEast t 0 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareNorth, squareNorthEast, squarePoint_zero,
-    stdSimplexHomeomorphUnitInterval_coe]
+    _root_.Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 
@@ -366,7 +362,7 @@ theorem squareInterpCoord_origin_north_one (t : Convexity.StdSimplex ℝ (Fin 2)
     squareInterpCoord squareOrigin squareNorth t 1 = Convexity.StdSimplex.homeomorphI t := by
   apply Subtype.ext
   simp only [squareInterpCoord, Subtype.coe_mk, squareOrigin, squareNorth, squarePoint_one,
-    stdSimplexHomeomorphUnitInterval_coe]
+    _root_.Convexity.StdSimplex.homeomorphI_apply_coe]
   push_cast
   ring
 

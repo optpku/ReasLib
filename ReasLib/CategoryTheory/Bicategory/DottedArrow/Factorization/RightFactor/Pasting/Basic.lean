@@ -37,9 +37,6 @@ variable (sq : Bicategory.PseudoPullbackCone z (f ≫ g))
 
 section PasteFunctorImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- The lower-right comparison obtained by pasting a left-factor dotted arrow with d. -/

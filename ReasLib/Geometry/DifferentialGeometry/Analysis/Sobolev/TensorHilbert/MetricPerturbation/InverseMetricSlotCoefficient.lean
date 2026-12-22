@@ -463,74 +463,6 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_toSection_eval
   exact covGrad_slotInsertEndoCc_toSection_eq (I := I) (M := M) g₀ 1
     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x D v
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem covGrad_inverseMetricDifferenceSlotCoefficient_endoCov_apply
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) (v : TangentSpace I x) :
-    ((endoCovariantDerivative (I := I) (M := M) g₀)
-        (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x v) (Y x) =
-      - PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (metricComparisonEndomorphism (I := I) g₀ g₁ x (Y x)) v
-      + inverseMetricSharpFib (I := I) g₁ x
-          (dualToCotangent (I := I)
-            (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (Y x))).comp
-                ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap) :=
-  endoCov_gInvDiffRaisedField_apply (I := I) (M := M) g₀ g₁ Y x v
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_add_comp (x : M) (om : Tensor0SSpace 1 I x)
-    (a b : TangentSpace I x) :
-    om (fun _ : Fin 1 => a + b) = om (fun _ : Fin 1 => a) + om (fun _ : Fin 1 => b) := by
-  let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
-    (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-  have heval (v : TangentSpace I x) :
-      (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-        (fun _ : Fin 1 => v) = φ v := by
-    have hconst : (fun _ : Fin 1 => v) = Fin.snoc 0 v := by
-      funext i
-      fin_cases i
-      rfl
-    rw [hconst]
-    exact (continuousMultilinearCurryFin1_apply
-      (f := (om : ContinuousMultilinearMap ℝ
-        (fun _ : Fin 1 => TangentSpace I x) ℝ)) (x := v)).symm
-  change (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ => a + b) = _
-  rw [heval (a + b), heval a, heval b, map_add]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_smul_comp (x : M) (om : Tensor0SSpace 1 I x)
-    (c : ℝ) (a : TangentSpace I x) :
-    om (fun _ : Fin 1 => c • a) = c • om (fun _ : Fin 1 => a) := by
-  let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
-    (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-  have heval (v : TangentSpace I x) :
-      (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-        (fun _ : Fin 1 => v) = φ v := by
-    have hconst : (fun _ : Fin 1 => v) = Fin.snoc 0 v := by
-      funext i
-      fin_cases i
-      rfl
-    rw [hconst]
-    exact (continuousMultilinearCurryFin1_apply
-      (f := (om : ContinuousMultilinearMap ℝ
-        (fun _ : Fin 1 => TangentSpace I x) ℝ)) (x := v)).symm
-  change (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ => c • a) = _
-  rw [heval (c • a), heval a, map_smul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_neg_comp (x : M) (om : Tensor0SSpace 1 I x)
-    (a : TangentSpace I x) :
-    om (fun _ : Fin 1 => -a) = -om (fun _ : Fin 1 => a) := by
-  have h := tensor0SOne_apply_smul_comp (I := I) x om (-1) a
-  simp only [neg_smul, one_smul] at h
-  exact h
-
 def connectionDifferenceGInvCompositePairing (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SSpace 1 I x) : Tensor0SSpace 2 I x :=
   (show ContinuousMultilinearMap ℝ (fun _ : Fin 2 => TangentSpace I x) ℝ from
@@ -545,7 +477,7 @@ def connectionDifferenceGInvCompositePairing (g₀ g₁ : SmoothRiemannianMetric
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               add_apply, map_add]
-            rw [tensor0SOne_apply_add_comp (I := I) x om]
+            rw [Geometry.Curvature.Internal.tensor0SOne_apply_add (I := I) x om]
       map_update_smul' := by
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
@@ -554,7 +486,7 @@ def connectionDifferenceGInvCompositePairing (g₀ g₁ : SmoothRiemannianMetric
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               smul_apply, map_smul]
-            rw [tensor0SOne_apply_smul_comp (I := I) x om]
+            rw [Geometry.Curvature.Internal.tensor0SOne_apply_smul (I := I) x om]
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)
@@ -734,9 +666,9 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_operatorFieldCompositi
             (dualToCotangent (I := I)
               (-(cotangentToCLM (I := I) (g0FlatCLM (I := I) g₀ x (Y x))).comp
                   ((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v)).toLinearMap)) := by
-  rw [covGrad_inverseMetricDifferenceSlotCoefficient_endoCov_apply (I := I) g₀ g₁ Y x v]
-  rw [tensor0SOne_apply_add_comp (I := I) x om,
-    tensor0SOne_apply_neg_comp (I := I) x om]
+  rw [endoCov_gInvDiffRaisedField_apply (I := I) g₀ g₁ Y x v]
+  rw [Geometry.Curvature.Internal.tensor0SOne_apply_add (I := I) x om,
+    Geometry.Curvature.Internal.tensor0SOne_apply_neg (I := I) x om]
   rw [connectionDifferenceGInvComposite_pairing_apply (I := I) g₀ g₁ x om
     (fun j : Fin 2 => if j = 0 then Y x else v)]
   simp only [Fin.isValue, ite_true, ite_eq_right (by decide : (1 : Fin 2) ≠ 0)]
@@ -761,7 +693,7 @@ theorem endoCov_gInvDiffRaisedField_fibrewise
   classical
   obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
     (F := E) (V := (TangentSpace I : M → Type _)) x w
-  have hk := covGrad_inverseMetricDifferenceSlotCoefficient_endoCov_apply (I := I) (M := M) g₀ g₁ Y x v0
+  have hk := endoCov_gInvDiffRaisedField_apply (I := I) (M := M) g₀ g₁ Y x v0
   rw [hYx] at hk
   exact hk
 

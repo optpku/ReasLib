@@ -767,9 +767,7 @@ private lemma scaledCentralWindowContribution_bounds (δ η : ℝ)
         · simp [windowContribution, hwin])
       (fun n ↦ by
         by_cases hwin : |(2 * n : ℝ) - μ| ≤ δ * μ
-        · simpa [windowContribution, hwin] using
-            le_rfl
-              (poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n))
+        · simp [windowContribution, hwin]
         · have hTermNonneg :
             0 ≤ poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n) := by
               refine mul_nonneg measureReal_nonneg ?_
@@ -889,8 +887,7 @@ private lemma scaledComplementContribution_le (δ : ℝ) (hδ : 0 < δ) :
               · positivity
               · positivity
           simpa [complementTerm, hwin] using hTermNonneg
-        · simpa [complementTerm, hwin] using
-            le_rfl (poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n)))
+        · simp [complementTerm, hwin])
       (summableEvenPoissonCentralBinomialSeries μ)
   have hTailSummable : Summable tail := by
     refine Summable.of_nonneg_of_le
@@ -966,10 +963,10 @@ private lemma scaledComplementContribution_le (δ : ℝ) (hδ : 0 < δ) :
           have hInvSqrt : Real.sqrt μ / (μ : ℝ) = 1 / Real.sqrt μ := by
             -- Proof comment: replace `μ` by `√μ * √μ` and cancel one square-root factor.
             have hμeq : (μ : ℝ) = Real.sqrt (μ : ℝ) * Real.sqrt (μ : ℝ) := by
-              simpa [pow_two] using (Real.sq_sqrt (show 0 ≤ (μ : ℝ) by positivity)).symm
+              simp
             rw [hμeq]
             field_simp [hSqrtNe]
-            simp [Real.sqrt_sq_eq_abs, Real.sqrt_nonneg]
+            simp
           have hEq :
               Real.sqrt μ / (δ ^ (2 : ℕ) * (μ : ℝ)) =
                 (1 / (δ ^ (2 : ℕ))) * (Real.sqrt μ / (μ : ℝ)) := by
@@ -1060,8 +1057,7 @@ private lemma scaledEvenPoissonCentralBinomialSeries_split (δ : ℝ) (μ : ℝ�
         · simp [centralTerm, hwin])
       (fun n ↦ by
         by_cases hwin : |(2 * n : ℝ) - μ| ≤ δ * μ
-        · simpa [centralTerm, hwin] using
-            le_rfl (poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n))
+        · simp [centralTerm, hwin]
         · have hCoeffNonneg :
             0 ≤ poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n) := by
               refine mul_nonneg measureReal_nonneg ?_
@@ -1091,8 +1087,7 @@ private lemma scaledEvenPoissonCentralBinomialSeries_split (δ : ℝ) (μ : ℝ�
               · positivity
               · positivity
           simpa [complementTerm, hwin] using hCoeffNonneg
-        · simpa [complementTerm, hwin] using
-            le_rfl (poissonMass μ (2 * n) * ((Nat.choose (2 * n) n : ℝ) / (4 : ℝ) ^ n)))
+        · simp [complementTerm, hwin])
       (summableEvenPoissonCentralBinomialSeries μ)
   calc
     scaledEvenPoissonCentralBinomialSeries μ

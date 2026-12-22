@@ -18,8 +18,8 @@ variable {A : Type*} [Primcodable A]
 
 lemma JetBound.named_fullDt {f : A → Velocity}
     (hf : JetBound (fun a => Function.uncurry (f a)))
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
-    Named (fun z : (A × Fin 3) × RationalPoint => Analytic.fullDt (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
+    Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => Analytic.fullDt (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
   have h := hf.named_component_words hn |>.comp
     ((Computable.fst.pair (Computable.const [0])).pair Computable.snd)
   apply h.congr
@@ -29,8 +29,8 @@ lemma JetBound.named_fullDt {f : A → Velocity}
 
 lemma JetBound.named_dx {f : A → Velocity}
     (hf : JetBound (fun a => Function.uncurry (f a)))
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) (i : Fin 3) :
-    Named (fun z : (A × Fin 3) × RationalPoint => dx i (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) (i : Fin 3) :
+    Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => dx i (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
   have h := hf.named_component_words hn |>.comp
     ((Computable.fst.pair (Computable.const [i.succ])).pair Computable.snd)
   apply h.congr
@@ -44,8 +44,8 @@ lemma Named.sum3 {f : Fin 3 → A → ℝ} (hf : ∀ i, Named (f i)) :
 
 lemma Certified.named_advection {f : A → Velocity}
     (hf : Certified (fun a => Function.uncurry (f a)))
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
-    Named (fun z : (A × Fin 3) × RationalPoint => AlternatingNS.advection (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
+    Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => AlternatingNS.advection (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
   have hi (i : Fin 3) := (hn.comp
     (((Computable.fst.comp Computable.fst).pair (Computable.const i)).pair Computable.snd)).mul
       (hf.jetBound.named_dx hn i)
@@ -56,8 +56,8 @@ lemma Certified.named_advection {f : A → Velocity}
 
 lemma Certified.named_laplacian {f : A → Velocity}
     (hf : Certified (fun a => Function.uncurry (f a)))
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
-    Named (fun z : (A × Fin 3) × RationalPoint => AlternatingNS.laplacian (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
+    Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => AlternatingNS.laplacian (f z.1.1) (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
   have hi (i : Fin 3) := (hf.dx i).jetBound.named_dx (hf.jetBound.named_dx hn i) i
   exact (Named.sum3 hi).congr (fun z => by simp only [AlternatingNS.laplacian, WithLp.ofLp_sum, Finset.sum_apply])
 
@@ -70,7 +70,7 @@ lemma Named.computableReal_const {r : ℝ} (hr : ComputableReal r) : Named (fun 
   simpa only [tolerance_cast] using h n
 
 lemma force_named (ν : ℝ) (hν : ComputableReal ν) :
-    Named (fun z : ((Machine × List ℕ) × Fin 3) × RationalPoint =>
+    Named (fun z : ((Machine × List ℕ) × Fin 3) × RationalSpaceTimeTuple =>
       fullForce ν z.1.1.1 z.1.1.2 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2) := by
   exact ((velocity_certified.jetBound.named_fullDt velocity_named).add
     (velocity_certified.named_advection velocity_named)).sub

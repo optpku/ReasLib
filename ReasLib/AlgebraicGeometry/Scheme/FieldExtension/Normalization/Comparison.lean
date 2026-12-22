@@ -47,14 +47,14 @@ instance instBaseChangeCoproductQuasiCompact
   classical
   let Y := FieldExtension.baseChange k K X.hom
   let F := fun η : genericPoints Y ↦ Spec (Y.residueField η.1)
-  letI : IsLocallyNoetherian Y :=
+  let : IsLocallyNoetherian Y :=
     LocallyOfFiniteType.isLocallyNoetherian (FieldExtension.toBase k K X.hom)
   rw [quasiCompact_iff_forall_isAffineOpen]
   intro U hU
   let I : Set (genericPoints Y) := {η | η.1 ∈ U}
   have hfinite : I.Finite := by
-    letI : IsAffine (U : Scheme) := hU
-    letI : IsNoetherian (U : Scheme) :=
+    let : IsAffine (U : Scheme) := hU
+    let : IsNoetherian (U : Scheme) :=
       { toIsLocallyNoetherian := inferInstance
         toCompactSpace := inferInstance }
     have hfiniteU : Finite (genericPoints (U : Scheme)) :=

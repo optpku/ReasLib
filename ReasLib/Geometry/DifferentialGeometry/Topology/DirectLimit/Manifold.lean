@@ -100,11 +100,10 @@ theorem mem_atlas_iff {e : OpenPartialHomeomorph S.Lim H} :
   simp only [mem_iUnion, mem_singleton_iff]
 
 
-instance instSigmaCompactSpaceLim [∀ k, SigmaCompactSpace (A k)] :
-    SigmaCompactSpace S.Lim := S.sigmaCompact
+attribute [instance] DifferentialGeometry.SeqSystem.sigmaCompact
 
 
-instance instT2SpaceLim [∀ k, T2Space (A k)] : T2Space S.Lim := S.t2Space
+attribute [instance] DifferentialGeometry.SeqSystem.t2Space
 
 instance instNonemptyLim : Nonempty S.Lim :=
   ⟨S.incl 0 (Classical.arbitrary (A 0))⟩

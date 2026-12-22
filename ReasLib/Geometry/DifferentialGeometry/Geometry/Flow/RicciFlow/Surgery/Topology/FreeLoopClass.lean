@@ -60,7 +60,7 @@ private lemma sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boundar
   classical
   simp only [sphereCubeVector, ite_eq_right hx, sphereCubeInteriorParam, openCubeCoordinate]
 
-private lemma vec3_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := by
+protected lemma Internal.vec3_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := by
   rw [Matrix.cons_val_two]
   rfl
 
@@ -69,7 +69,7 @@ private lemma norm_sq_sphereCubeInteriorParam (p : ℝ × ℝ) :
   have hd : 1 + p.1 ^ 2 + p.2 ^ 2 ≠ 0 := by positivity
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
   simp only [sphereCubeInteriorParam, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    vec3_two]
+    Internal.vec3_two]
   field_simp
   ring
 
@@ -77,7 +77,7 @@ private lemma inner_sphereCubeInteriorParam_single (p : ℝ × ℝ) :
     inner ℝ (sphereCubeInteriorParam p) (EuclideanSpace.single 2 1) =
       (p.1 ^ 2 + p.2 ^ 2 - 1) / (1 + p.1 ^ 2 + p.2 ^ 2) := by
   rw [EuclideanSpace.inner_single_right]
-  simp only [sphereCubeInteriorParam, PiLp.toLp_apply, vec3_two]
+  simp only [sphereCubeInteriorParam, PiLp.toLp_apply, Internal.vec3_two]
   simp
 
 private lemma norm_single_two : ‖(EuclideanSpace.single 2 1 : ThreeSpace)‖ ^ 2 = 1 := by
@@ -285,7 +285,6 @@ theorem sphereCubeVector_continuous : Continuous sphereCubeVector := by
         (openCubeCoordinate ((x' 0 : I) : ℝ), openCubeCoordinate ((x' 1 : I) : ℝ)))
       continuous_sphereCubeInteriorParam.continuousAt (continuousAt_cubeCoords_two x hx)
 
-
 def sphereCubeParameter : C(I^(Fin 2), Sphere 2) :=
   ⟨fun x => ⟨sphereCubeVector x, by
     simpa only [Sphere, Metric.mem_sphere, dist_zero_right] using sphereCubeVector_norm x⟩,
@@ -298,7 +297,7 @@ private def sfParam (p : ℝ × ℝ) : ThreeSpace :=
   WithLp.toLp 2 ![2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2), -2 * p.2 / (1 + p.1 ^ 2 + p.2 ^ 2),
     (p.1 ^ 2 + p.2 ^ 2 - 1) / (1 + p.1 ^ 2 + p.2 ^ 2)]
 
-private lemma sf_single_eq : (EuclideanSpace.single 2 1 : ThreeSpace) = PiLp.single 2 2 1 := rfl
+protected lemma Internal.sf_single_eq : (EuclideanSpace.single 2 1 : ThreeSpace) = PiLp.single 2 2 1 := rfl
 
 private lemma sf_coe (x : I^(Fin 2)) :
     ((sphereCubeParameter x : Sphere 2) : ThreeSpace) = sphereCubeVector x := rfl
@@ -308,21 +307,21 @@ private lemma sf_sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boun
   classical
   simp only [sphereCubeVector, ite_eq_right hx, sfParam, sfMap]
 
-private lemma sf_sphereCubeVector_eq_north (x : I^(Fin 2)) (hx : x ∈ Cube.boundary (Fin 2)) :
+protected lemma Internal.sf_sphereCubeVector_eq_north (x : I^(Fin 2)) (hx : x ∈ Cube.boundary (Fin 2)) :
     sphereCubeVector x = EuclideanSpace.single 2 1 := by
   classical
   simp only [sphereCubeVector, ite_eq_left hx]
 
-private lemma sf_north_zero : ((EuclideanSpace.single 2 1 : ThreeSpace)) 0 = 0 := by
+protected lemma Internal.sf_north_zero : ((EuclideanSpace.single 2 1 : ThreeSpace)) 0 = 0 := by
   have h : ¬ ((0 : Fin 3) = 2) := by decide
-  simp only [sf_single_eq, PiLp.single_apply, h, ite_false]
+  simp only [Internal.sf_single_eq, PiLp.single_apply, h, ite_false]
 
-private lemma sf_north_one : ((EuclideanSpace.single 2 1 : ThreeSpace)) 1 = 0 := by
+protected lemma Internal.sf_north_one : ((EuclideanSpace.single 2 1 : ThreeSpace)) 1 = 0 := by
   have h : ¬ ((1 : Fin 3) = 2) := by decide
-  simp only [sf_single_eq, PiLp.single_apply, h, ite_false]
+  simp only [Internal.sf_single_eq, PiLp.single_apply, h, ite_false]
 
-private lemma sf_north_two : ((EuclideanSpace.single 2 1 : ThreeSpace)) 2 = 1 := by
-  simp only [sf_single_eq, PiLp.single_apply]
+protected lemma Internal.sf_north_two : ((EuclideanSpace.single 2 1 : ThreeSpace)) 2 = 1 := by
+  simp only [Internal.sf_single_eq, PiLp.single_apply]
   norm_num
 
 private lemma sf_param_zero (p : ℝ × ℝ) :
@@ -341,11 +340,11 @@ private lemma sf_param_two (p : ℝ × ℝ) :
 
 private lemma sf_denom_pos (p : ℝ × ℝ) : 0 < p.1 ^ 2 + p.2 ^ 2 + 1 := by positivity
 
-private lemma sf_denom_ne (p : ℝ × ℝ) : p.1 ^ 2 + p.2 ^ 2 + 1 ≠ 0 :=
+protected lemma Internal.sphereCube_denom_ne (p : ℝ × ℝ) : p.1 ^ 2 + p.2 ^ 2 + 1 ≠ 0 :=
   ne_of_gt (sf_denom_pos p)
 
 private lemma sf_norm_sq (p : ℝ × ℝ) : ‖sfParam p‖ ^ 2 = 1 := by
-  have hd := sf_denom_ne p
+  have hd := Internal.sphereCube_denom_ne p
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
   simp only [sf_param_zero, sf_param_one, sf_param_two]
   field_simp
@@ -353,23 +352,23 @@ private lemma sf_norm_sq (p : ℝ × ℝ) : ‖sfParam p‖ ^ 2 = 1 := by
 
 private lemma sf_norm_sq_sub (p : ℝ × ℝ) :
     ‖sfParam p - EuclideanSpace.single 2 1‖ ^ 2 = 4 / (p.1 ^ 2 + p.2 ^ 2 + 1) := by
-  have hd := sf_denom_ne p
+  have hd := Internal.sphereCube_denom_ne p
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  simp only [PiLp.sub_apply, sf_north_zero, sf_north_one, sf_north_two, sub_zero,
+  simp only [PiLp.sub_apply, Internal.sf_north_zero, Internal.sf_north_one, Internal.sf_north_two, sub_zero,
     sf_param_zero, sf_param_one, sf_param_two]
   field_simp
   ring
 
 private lemma sf_recover_zero (p : ℝ × ℝ) :
     2 * (sfParam p 0) / ‖sfParam p - EuclideanSpace.single 2 1‖ ^ 2 = p.1 := by
-  have hd := sf_denom_ne p
+  have hd := Internal.sphereCube_denom_ne p
   rw [sf_param_zero, sf_norm_sq_sub]
   field_simp
   ring
 
 private lemma sf_recover_one (p : ℝ × ℝ) :
     -2 * (sfParam p 1) / ‖sfParam p - EuclideanSpace.single 2 1‖ ^ 2 = p.2 := by
-  have hd := sf_denom_ne p
+  have hd := Internal.sphereCube_denom_ne p
   rw [sf_param_one, sf_norm_sq_sub]
   field_simp
   ring
@@ -455,7 +454,7 @@ private lemma sf_not_boundary_coords {y : I^(Fin 2)} (hy : y ∉ Cube.boundary (
   have h1 : ((y i : I) : ℝ) ≠ 1 := fun hc => hy ⟨i, Or.inr (Subtype.ext hc)⟩
   exact ⟨lt_of_le_of_ne (y i).2.1 (Ne.symm h0), lt_of_le_of_ne (y i).2.2 h1⟩
 
-private lemma sf_sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
+protected lemma Internal.sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
     sphereCubeVector a = sphereCubeVector b ↔
       a = b ∨ (a ∈ Cube.boundary (Fin 2) ∧ b ∈ Cube.boundary (Fin 2)) := by
   classical
@@ -464,10 +463,10 @@ private lemma sf_sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
     by_cases ha : a ∈ Cube.boundary (Fin 2)
     · by_cases hb : b ∈ Cube.boundary (Fin 2)
       · exact Or.inr ⟨ha, hb⟩
-      · rw [sf_sphereCubeVector_eq_north a ha, sf_sphereCubeVector_eq_param b hb] at h
+      · rw [Internal.sf_sphereCubeVector_eq_north a ha, sf_sphereCubeVector_eq_param b hb] at h
         exact absurd h.symm (sf_param_ne_north _)
     · by_cases hb : b ∈ Cube.boundary (Fin 2)
-      · rw [sf_sphereCubeVector_eq_param a ha, sf_sphereCubeVector_eq_north b hb] at h
+      · rw [sf_sphereCubeVector_eq_param a ha, Internal.sf_sphereCubeVector_eq_north b hb] at h
         exact absurd h (sf_param_ne_north _)
       · refine Or.inl (funext fun i => Subtype.ext ?_)
         have hp : sfParam (sfMap ((a 0 : I) : ℝ), sfMap ((a 1 : I) : ℝ)) =
@@ -484,7 +483,7 @@ private lemma sf_sphereCubeVector_eq_iff (a b : I^(Fin 2)) :
         · exact sf_map_injective h2.1 h2.2 h3.1 h3.2 (congrArg Prod.snd hpq)
   · rintro (rfl | ⟨ha, hb⟩)
     · rfl
-    · rw [sf_sphereCubeVector_eq_north a ha, sf_sphereCubeVector_eq_north b hb]
+    · rw [Internal.sf_sphereCubeVector_eq_north a ha, Internal.sf_sphereCubeVector_eq_north b hb]
 
 private lemma sf_param_recover_aux (a b c S : ℝ) (hS : S ≠ 0)
     (hp : a ^ 2 + b ^ 2 + c ^ 2 = 1) (hS2 : S = 2 - 2 * c) :
@@ -523,7 +522,7 @@ private lemma sf_param_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     ne_of_gt (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
   have hT : ‖v - EuclideanSpace.single 2 1‖ ^ 2 = 2 - 2 * (v 2) := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-    simp only [PiLp.sub_apply, sf_north_zero, sf_north_one, sf_north_two, sub_zero]
+    simp only [PiLp.sub_apply, Internal.sf_north_zero, Internal.sf_north_one, Internal.sf_north_two, sub_zero]
     nlinarith [hv2]
   rw [sf_param_recover_aux (v 0) (v 1) (v 2) _ hTne hv2 hT]
   apply PiLp.ext
@@ -537,12 +536,12 @@ private lemma sf_param_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     rw [PiLp.toLp_apply, Matrix.cons_val_two]
     rfl
 
-private lemma sf_sphereCubeParameter_surjective : Function.Surjective sphereCubeParameter := by
+protected lemma Internal.sphereCubeParameter_surjective : Function.Surjective sphereCubeParameter := by
   intro z
   by_cases hz : (z : ThreeSpace) = EuclideanSpace.single 2 1
   · refine ⟨0, ?_⟩
     apply Subtype.ext
-    rw [sf_coe, sf_sphereCubeVector_eq_north 0 ⟨0, Or.inl rfl⟩]
+    rw [sf_coe, Internal.sf_sphereCubeVector_eq_north 0 ⟨0, Or.inl rfl⟩]
     exact hz.symm
   · obtain ⟨s, hs0, hs1, hsmap⟩ := sf_map_surjective
       (2 * (z : ThreeSpace) 0 / ‖(z : ThreeSpace) - EuclideanSpace.single 2 1‖ ^ 2)
@@ -583,14 +582,14 @@ private lemma sf_factorsThrough (c : GenLoop (Fin 2) X x) :
   intro a b hab
   have hv : sphereCubeVector a = sphereCubeVector b := by
     simpa only [sf_coe] using congrArg (fun y : Sphere 2 => (y : ThreeSpace)) hab
-  rcases (sf_sphereCubeVector_eq_iff a b).mp hv with h | ⟨ha, hb⟩
+  rcases (Internal.sphereCubeVector_eq_iff a b).mp hv with h | ⟨ha, hb⟩
   · rw [h]
   · rw [c.property a ha, c.property b hb]
 
 theorem exists_unique_sphereFactor (c : GenLoop (Fin 2) X x) :
     ∃! f : C(Sphere 2, X), f.comp sphereCubeParameter = c.val := by
   have hq : Topology.IsQuotientMap sphereCubeParameter :=
-    Topology.IsQuotientMap.of_surjective_continuous sf_sphereCubeParameter_surjective
+    Topology.IsQuotientMap.of_surjective_continuous Internal.sphereCubeParameter_surjective
       sphereCubeParameter.continuous
   refine ⟨hq.lift c.val (sf_factorsThrough c), hq.lift_comp c.val (sf_factorsThrough c), ?_⟩
   intro f hf
@@ -598,7 +597,7 @@ theorem exists_unique_sphereFactor (c : GenLoop (Fin 2) X x) :
       sphereCubeParameter := by
     rw [hf, hq.lift_comp]
   refine ContinuousMap.ext fun y => ?_
-  obtain ⟨a, ha⟩ := sf_sphereCubeParameter_surjective y
+  obtain ⟨a, ha⟩ := Internal.sphereCubeParameter_surjective y
   rw [← ha]
   exact congrFun (congrArg (fun g : C(I^(Fin 2), X) => (g : (I^(Fin 2)) → X)) h1) a
 
@@ -618,7 +617,7 @@ theorem sphereFactor_homotopic {c d : GenLoop (Fin 2) X x}
       continuous_fst.prodMk (sphereCubeParameter.continuous.comp continuous_snd)⟩
   have hQsurj : Function.Surjective Q := by
     rintro ⟨t, y⟩
-    obtain ⟨a, ha⟩ := sf_sphereCubeParameter_surjective y
+    obtain ⟨a, ha⟩ := Internal.sphereCubeParameter_surjective y
     refine ⟨(t, a), ?_⟩
     exact Prod.ext rfl ha
   have hQ : Topology.IsQuotientMap Q :=
@@ -629,7 +628,7 @@ theorem sphereFactor_homotopic {c d : GenLoop (Fin 2) X x}
     have hq2 : sphereCubeParameter p.2 = sphereCubeParameter q.2 := (Prod.ext_iff.mp hpq).2
     have hv : sphereCubeVector p.2 = sphereCubeVector q.2 := by
       simpa only [sf_coe] using congrArg (fun y : Sphere 2 => (y : ThreeSpace)) hq2
-    rcases (sf_sphereCubeVector_eq_iff p.2 q.2).mp hv with hpq2 | ⟨hp, hq'⟩
+    rcases (Internal.sphereCubeVector_eq_iff p.2 q.2).mp hv with hpq2 | ⟨hp, hq'⟩
     · exact congrArg H.toContinuousMap (Prod.ext ht hpq2)
     · exact ((H.eq_fst p.1 hp).trans (c.property p.2 hp)).trans
         (((H.eq_fst q.1 hq').trans (c.property q.2 hq')).symm)
@@ -667,14 +666,13 @@ theorem sphereFactor_homotopic {c d : GenLoop (Fin 2) X x}
     change F (1, y) = sphereFactor d y
     simpa only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, K1] using h
 
-
 private theorem sphereCubeParameter_eq_of_mem_boundary {v : I^(Fin 2)}
     (hv : v ∈ Cube.boundary (Fin 2)) :
     sphereCubeParameter v = sphereCubeParameter 0 := by
   apply Subtype.ext
   change sphereCubeVector v = sphereCubeVector 0
-  rw [sf_sphereCubeVector_eq_north v hv,
-    sf_sphereCubeVector_eq_north 0 ⟨0, Or.inl rfl⟩]
+  rw [Internal.sf_sphereCubeVector_eq_north v hv,
+    Internal.sf_sphereCubeVector_eq_north 0 ⟨0, Or.inl rfl⟩]
 
 private def sphereCubeFamilyQuotient (K : Type v) [TopologicalSpace K] :
     C(K × I^(Fin 2), K × Sphere 2) :=
@@ -686,7 +684,7 @@ private theorem isQuotientMap_sphereCubeFamilyQuotient (K : Type v) [Topological
     isProperMap_id.prodMap sphereCubeParameter.continuous.isProperMap
   exact hp.isClosedMap.isQuotientMap hp.continuous
     ((Function.surjective_id : Function.Surjective (id : K → K)).prodMap
-      sf_sphereCubeParameter_surjective)
+      Internal.sphereCubeParameter_surjective)
 
 private theorem sphereCubeFamily_factors {K : Type v} [TopologicalSpace K]
     (F : C(K × I^(Fin 2), X)) (b : C(K, X))
@@ -697,7 +695,7 @@ private theorem sphereCubeFamily_factors {K : Type v} [TopologicalSpace K]
     change ((sphereCubeParameter v : Sphere 2) : ThreeSpace) =
       ((sphereCubeParameter v' : Sphere 2) : ThreeSpace)
     exact congrArg (fun y : Sphere 2 => (y : ThreeSpace)) hv
-  rcases (sf_sphereCubeVector_eq_iff v v').mp hvv with h | ⟨h1, h2⟩
+  rcases (Internal.sphereCubeVector_eq_iff v v').mp hvv with h | ⟨h1, h2⟩
   · rw [h]
   · rw [hb k v h1, hb k v' h2]
 
@@ -705,19 +703,19 @@ private def sphereCubeFamilyDescendValue {K : Type v} [TopologicalSpace K]
     (F : C(K × I^(Fin 2), X))
     (hfac : ∀ k v v', sphereCubeParameter v = sphereCubeParameter v' → F (k, v) = F (k, v')) :
     C(K × Sphere 2, X) :=
-  ⟨fun z => F (z.1, Classical.choose (sf_sphereCubeParameter_surjective z.2)), by
+  ⟨fun z => F (z.1, Classical.choose (Internal.sphereCubeParameter_surjective z.2)), by
     refine (isQuotientMap_sphereCubeFamilyQuotient K).continuous_iff.mpr ?_
     refine F.continuous.congr ?_
     intro z
     exact (hfac z.1 _ _ (Classical.choose_spec
-      (sf_sphereCubeParameter_surjective (sphereCubeParameter z.2)))).symm⟩
+      (Internal.sphereCubeParameter_surjective (sphereCubeParameter z.2)))).symm⟩
 
 private theorem sphereCubeFamilyDescendValue_projection {K : Type v} [TopologicalSpace K]
     (F : C(K × I^(Fin 2), X))
     (hfac : ∀ k v v', sphereCubeParameter v = sphereCubeParameter v' → F (k, v) = F (k, v'))
     (k : K) (v : I^(Fin 2)) :
     sphereCubeFamilyDescendValue F hfac (k, sphereCubeParameter v) = F (k, v) :=
-  hfac k _ _ (Classical.choose_spec (sf_sphereCubeParameter_surjective (sphereCubeParameter v)))
+  hfac k _ _ (Classical.choose_spec (Internal.sphereCubeParameter_surjective (sphereCubeParameter v)))
 
 theorem genLoop_homotopic_of_sphereFactor_homotopic [SimplyConnectedSpace X]
     (c d : GenLoop (Fin 2) X x) (h : (sphereFactor c).Homotopic (sphereFactor d)) :
@@ -770,10 +768,10 @@ theorem exists_sphereFactor_homotopic [PathConnectedSpace X] (x : X) (f : C(Sphe
     sphereCubeFamilyDescendValue_projection F hfac t v
   refine ⟨Γ, ⟨⟨K, ?_, ?_⟩⟩⟩
   · intro z
-    obtain ⟨v, rfl⟩ := sf_sphereCubeParameter_surjective z
+    obtain ⟨v, rfl⟩ := Internal.sphereCubeParameter_surjective z
     exact (hK 0 v).trans ((DifferentialGeometry.Topology.cubePathHomotopy 1 p c₀).apply_zero v)
   · intro z
-    obtain ⟨v, rfl⟩ := sf_sphereCubeParameter_surjective z
+    obtain ⟨v, rfl⟩ := Internal.sphereCubeParameter_surjective z
     refine (hK 1 v).trans ?_
     refine ((DifferentialGeometry.Topology.cubePathHomotopy 1 p c₀).apply_one v).trans ?_
     exact (by simpa only [ContinuousMap.comp_apply] using
@@ -835,23 +833,6 @@ theorem forgetBasedSphere_natural {P Q : Type u} [TopologicalSpace P] [Topologic
       DifferentialGeometry.Topology.FreeHomotopyClass.mk (sphereFactor (genLoopPostcompose (DifferentialGeometry.Topology.FreeLoop.postcompose g) c))
     rw [sphereFactor_natural g c]
 
-private theorem pathTransportClass_eq_mk_genLoopTransport {x y : X} (n : ℕ) (p : Path x y)
-    (c : GenLoop (Fin (n + 1)) X x) :
-    pathTransportClass p c = Quotient.mk _
-      (DifferentialGeometry.Topology.genLoopTransport n p c) :=
-  ((Classical.choose_spec (exists_unique_pathTransportClass p c)).2 _
-    ⟨DifferentialGeometry.Topology.genLoopTransport n p c, rfl,
-      ⟨⟨DifferentialGeometry.Topology.cubePathHomotopy n p c,
-        DifferentialGeometry.Topology.cubePathHomotopy_boundary n p c⟩⟩⟩).symm
-
-private theorem pathTransport_eq_homotopyGroupTransport {x y : X} (n : ℕ) (p : Path x y)
-    (a : HomotopyGroup (Fin (n + 1)) X x) :
-    pathTransport (k := n + 1) p a = DifferentialGeometry.Topology.homotopyGroupTransport n p a := by
-  induction a using Quotient.inductionOn with
-  | h c =>
-    rw [pathTransport_pathTransportClass, pathTransportClass_eq_mk_genLoopTransport n p c]
-    rfl
-
 theorem sphereFactor_genLoopTransport_homotopic {x y : X} (γ : Path x y)
     (c : GenLoop (Fin 2) X x) :
     (sphereFactor c).Homotopic
@@ -866,12 +847,12 @@ theorem sphereFactor_genLoopTransport_homotopic {x y : X} (γ : Path x y)
     sphereCubeFamilyDescendValue_projection F hfac t v
   refine ⟨⟨K, ?_, ?_⟩⟩
   · intro z
-    obtain ⟨v, rfl⟩ := sf_sphereCubeParameter_surjective z
+    obtain ⟨v, rfl⟩ := Internal.sphereCubeParameter_surjective z
     exact (hK 0 v).trans (((DifferentialGeometry.Topology.cubePathHomotopy 1 γ c).apply_zero v).trans
       (by simpa only [ContinuousMap.comp_apply] using
         (DFunLike.congr_fun (sphereFactor_eq c) v).symm))
   · intro z
-    obtain ⟨v, rfl⟩ := sf_sphereCubeParameter_surjective z
+    obtain ⟨v, rfl⟩ := Internal.sphereCubeParameter_surjective z
     exact (hK 1 v).trans (((DifferentialGeometry.Topology.cubePathHomotopy 1 γ c).apply_one v).trans
       (by simpa only [ContinuousMap.comp_apply] using
         (DFunLike.congr_fun (sphereFactor_eq
@@ -1247,7 +1228,6 @@ theorem cubeAdjunct_homotopic {c d : GenLoop (Fin 3) X x}
              (cubeAdjunctHomotopy_eq_const H s hp).trans
                ((cubeAdjunct c).property p hp).symm }⟩
 
-
 def basedLoopAdjunction (x : X) : HomotopyGroup (Fin 3) X x →
     HomotopyGroup (Fin 2) (DifferentialGeometry.Topology.basedCircleLoop x) (DifferentialGeometry.Topology.basedCircleConstant x) :=
   Quotient.map cubeAdjunct (fun _ _ h => cubeAdjunct_homotopic h)
@@ -1575,7 +1555,6 @@ def basedLoopAdjunctionEquiv (x : X) : HomotopyGroup (Fin 3) X x ≃*
       HomotopyGroup (Fin 2) (DifferentialGeometry.Topology.basedCircleLoop x) (DifferentialGeometry.Topology.basedCircleConstant x))
     (basedLoopAdjunction_bijective x)
 
-
 def freeLoopAdjunction (x : X) : HomotopyGroup (Fin 3) X x →
     HomotopyGroup (Fin 2) (DifferentialGeometry.Topology.freeLoop X) (DifferentialGeometry.Topology.FreeLoop.constants x) :=
   basedHomotopyMap (DifferentialGeometry.Topology.basedCircleInclusion x) (DifferentialGeometry.Topology.basedCircleConstant x) ∘ basedLoopAdjunction x
@@ -1693,7 +1672,7 @@ theorem positiveFreeLoopClass_eq (o : TangentOrientationSection M) (q : M) :
   rw [hbase]
   have htransport : DifferentialGeometry.Topology.homotopyGroupTransport 2 p
       (positiveHomotopyClass o q₀) = positiveHomotopyClass o q := by
-    rw [← pathTransport_eq_homotopyGroupTransport 2 p (positiveHomotopyClass o q₀)]
+    rw [← Internal.pathTransport_class_eq 2 p (positiveHomotopyClass o q₀)]
     exact positiveHomotopyClass_pathTransport o p
   have hmain : positiveBasedLoopClass o q =
       DifferentialGeometry.Topology.homotopyGroupTransport 1 (p.map DifferentialGeometry.Topology.FreeLoop.constants.continuous)
@@ -1720,12 +1699,8 @@ theorem positiveFreeLoopClass_nontrivial (o : TangentOrientationSection M) (q : 
     (by simpa only [zpow_one, zpow_zero] using ha)
   norm_num at h10
 
-omit [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] hT2 hCompact hConnected in
-theorem every_continuousLoop_contractible (γ : DifferentialGeometry.Topology.freeLoop M) : ContinuousMap.Nullhomotopic γ :=
-  _root_.DifferentialGeometry.Topology.circleLoop_nullhomotopic γ
-
 def toContractibleLoops : C(DifferentialGeometry.Topology.freeLoop M, DifferentialGeometry.Topology.contractibleLoop M) :=
-  ⟨fun γ => ⟨γ, every_continuousLoop_contractible γ⟩, continuous_id.subtype_mk _⟩
+  ⟨fun γ => ⟨γ, DifferentialGeometry.Topology.circleLoop_nullhomotopic γ⟩, continuous_id.subtype_mk _⟩
 
 def positiveFreeContractibleClass (o : TangentOrientationSection M) : FreeContractibleSphereClass M :=
   DifferentialGeometry.Topology.FreeHomotopyClass.map toContractibleLoops (positiveFreeLoopClass o)

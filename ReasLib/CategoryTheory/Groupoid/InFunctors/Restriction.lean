@@ -30,10 +30,9 @@ universe u u' u'' v v' v'' w
 
 namespace CategoryTheory.GroupoidInFunctors
 
-set_option backward.isDefEq.respectTransparency false
-
 variable {C : Type u} [Category.{v} C] [HasPullbacks (C ⥤ Type w)]
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- The first projection of a pullback transported through precomposition. -/
 @[reassoc (attr := simp)]
 private theorem restrict_pullback_inv_fst {C' : Type u'} [Category.{v'} C']
@@ -44,6 +43,7 @@ private theorem restrict_pullback_inv_fst {C' : Type u'} [Category.{v'} C']
       pullback.fst (whiskerLeft ι f) (whiskerLeft ι g) :=
   PreservesPullback.iso_inv_fst _ _ _
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- The second projection of a pullback transported through precomposition. -/
 @[reassoc (attr := simp)]
 private theorem restrict_pullback_inv_snd {C' : Type u'} [Category.{v'} C']
@@ -72,30 +72,35 @@ private theorem restrict_comp_target {C' : Type u'} [Category.{v'} C'] [HasPullb
   rw [Category.assoc, ← whiskerLeft_comp, G.comp_target, whiskerLeft_comp,
     ← Category.assoc, restrict_pullback_inv_fst]
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- In the precomposed groupoid, identity arrows have the specified source. -/
 private theorem restrict_identity_source {C' : Type u'} [Category.{v'} C'] [HasPullbacks (C' ⥤ Type w)]
     (G : GroupoidInFunctors.{u, v, w} C) (ι : C' ⥤ C) :
     (whiskerLeft ι G.e) ≫ (whiskerLeft ι G.s) = 𝟙 (ι ⋙ G.U) := by
   rw [← whiskerLeft_comp, G.identity_source, whiskerLeft_id']
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- In the precomposed groupoid, identity arrows have the specified target. -/
 private theorem restrict_identity_target {C' : Type u'} [Category.{v'} C'] [HasPullbacks (C' ⥤ Type w)]
     (G : GroupoidInFunctors.{u, v, w} C) (ι : C' ⥤ C) :
     (whiskerLeft ι G.e) ≫ (whiskerLeft ι G.t) = 𝟙 (ι ⋙ G.U) := by
   rw [← whiskerLeft_comp, G.identity_target, whiskerLeft_id']
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- In the precomposed groupoid, inversion exchanges source with target. -/
 private theorem restrict_inverse_source {C' : Type u'} [Category.{v'} C'] [HasPullbacks (C' ⥤ Type w)]
     (G : GroupoidInFunctors.{u, v, w} C) (ι : C' ⥤ C) :
     (whiskerLeft ι G.i) ≫ (whiskerLeft ι G.s) = whiskerLeft ι G.t := by
   rw [← whiskerLeft_comp, G.inverse_source]
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- In the precomposed groupoid, inversion exchanges target with source. -/
 private theorem restrict_inverse_target {C' : Type u'} [Category.{v'} C'] [HasPullbacks (C' ⥤ Type w)]
     (G : GroupoidInFunctors.{u, v, w} C) (ι : C' ⥤ C) :
     (whiskerLeft ι G.i) ≫ (whiskerLeft ι G.t) = whiskerLeft ι G.s := by
   rw [← whiskerLeft_comp, G.inverse_target]
 
+omit [HasPullbacks (C ⥤ Type w)] in
 /-- Transport a pullback lift, then precompose by an arbitrary generalized element. -/
 private theorem restrict_lift_comp {C' : Type u'} [Category.{v'} C']
     [HasPullbacks (C' ⥤ Type w)] (ι : C' ⥤ C)
@@ -382,7 +387,7 @@ theorem restrict_id (G : GroupoidInFunctors.{u, v, w} C) : G.restrict (𝟭 C) =
     rw [Iso.inv_hom_id, hh]
     rfl
   cases G
-  simp only [restrict, hi, Category.id_comp]
+  simp only [restrict, hi]
   rfl
 
 /-- Restriction along a composite functor is the composite of restrictions. -/

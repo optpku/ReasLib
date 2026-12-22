@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGe
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPartition
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MasterFlowCompatibility
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.TimeContinuity
 
 noncomputable section
 open Set Filter MeasureTheory Manifold
@@ -40,14 +41,6 @@ private theorem stage_scalar_continuousOn
         Fin.lastCases_last, SolutionOn.scalar, SolutionFamily.scalar, RealTimeInterval.closed] using hh
     · simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right h]
       exact continuousOn_const
-
-private theorem stage_const_lagrangian_eq
-    (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) (T : ℝ) (x : (H.stage j).Carrier) (s : ℝ) :
-    H.stageRegularizedLagrangian j T (fun _ => x) s = 2 * s ^ 2 * metricScalarAt (H.stageMetric j (T-s^2)) x := by
-  have hv : lVelocity (I := ThreeModel) (fun _ : ℝ => x) s = 0 := by
-    simp only [lVelocity, mfderiv_const]
-    rfl
-  simp only [ObservedHistory.stageRegularizedLagrangian, hv, map_zero, mul_zero, zero_add]
 
 private theorem trace_norm_transport {H : ObservedHistory.{u}}
     {first last j k : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -133,12 +126,12 @@ private theorem trace_constant_action_integrable_bound
       (continuous_const.sub (continuous_id.pow 2)).continuousOn
       (H.mapsTo_regularizedStage_Ioo t 0 v j.val)
     have hp := ((continuousOn_const (c := (2 : ℝ))).mul (continuousOn_id.pow 2)).mul hc
-    exact hp.congr (fun s _ => stage_const_lagrangian_eq H j.val t z s)
+    exact hp.congr (fun s _ => ObservedHistory.Internal.stage_const_lagrangian_eq H j.val t z s)
   have hpoly : IntervalIntegrable (fun s : ℝ => (18/r^2)*s^2) volume l b :=
     (by fun_prop : Continuous (fun s : ℝ => (18/r^2)*s^2)).intervalIntegrable _ _
   have hbound : ∀ s ∈ Ioo l b, ‖f s‖ ≤ (18/r^2)*s^2 := by
     intro s hs
-    rw [Real.norm_eq_abs,show f s = _ from stage_const_lagrangian_eq H j.val t z s,abs_mul,
+    rw [Real.norm_eq_abs,show f s = _ from ObservedHistory.Internal.stage_const_lagrangian_eq H j.val t z s,abs_mul,
       abs_of_nonneg (by positivity : 0 ≤ 2*s^2)]
     calc
       _ ≤ 2*s^2*(9/r^2) := mul_le_mul_of_nonneg_left (hscalar s hs) (by positivity)
@@ -157,7 +150,6 @@ private theorem trace_constant_action_integrable_bound
     ring
   change (∫ s in l..b, f s) ≤ (6/r^2)*(b^3-l^3)
   rwa [hpolyval] at hle
-
 
 theorem BackwardPointTrace.exists_regularizedC1ActionValues_le_of_isRmControlled
     {H : ObservedHistory.{u}} {a t : Icc (0 : ℝ) H.horizon} {hat : a ≤ t}
@@ -234,7 +226,6 @@ theorem ObservedHistory.exists_short_low_action_seed_of_parabolicallyRmControlle
   · apply (div_le_iff₀ (by positivity : 0 < 2*v)).mpr
     linarith
   · nlinarith [sq_pos_of_pos hv]
-
 
 theorem ObservedHistory.exists_short_regularizedCost_upper_bound_of_parabolicallyRmControlledBall
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)

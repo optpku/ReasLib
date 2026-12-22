@@ -31,13 +31,6 @@ theorem inner_sub_smul_self (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
   ring
 
 omit [FiniteDimensional ℝ E] in
-theorem inner_smul_self_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
-    (T : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
-    g.inner p (a • T) (a • T) = a ^ 2 * g.inner p T T := by
-  rw [map_smul (g.inner p), smul_apply, smul_eq_mul, map_smul (g.inner p T), smul_eq_mul]
-  ring
-
-omit [FiniteDimensional ℝ E] in
 theorem inner_sub_smul_self_eq_orthogonalProjection_add
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
     (W T : TangentSpace 𝓘(ℝ, E) p) (hT : 0 < g.inner p T T) :

@@ -15,15 +15,15 @@ namespace ForcedComputation.PlaneScalarMild
 open ShearFlows Set Filter MeasureTheory
 open scoped Topology ContDiff BigOperators
 
-def laplacianJetCLM (k : ℕ) : Jet (k+2) →L[ℝ] Jet k :=
+def laplacianJetCLM (k : ℕ) : PlaneJet (k+2) →L[ℝ] PlaneJet k :=
   ∑ j : Fin 2, (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k (Pi.single j 1)).comp
     (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ (k+1) (Pi.single j 1))
 
-theorem function_laplacianJetCLM (k : ℕ) (J : Jet (k+2)) (x : Plane) :
+theorem function_laplacianJetCLM (k : ℕ) (J : PlaneJet (k+2)) (x : Plane) :
     BoundedSpatialJets.function Plane ℝ k (laplacianJetCLM k J) x =
       ∑ j : Fin 2, PlaneHeat.spatialPartial ℝ j (PlaneHeat.spatialPartial ℝ j
         (BoundedSpatialJets.function Plane ℝ (k+2) J)) x := by
-  let L : Jet k →L[ℝ] ℝ :=
+  let L : PlaneJet k →L[ℝ] ℝ :=
     (BoundedContinuousFunction.evalCLM ℝ x).comp (BoundedSpatialJets.functionMap Plane ℝ k)
   change L ((laplacianJetCLM k) J) = _
   simp only [laplacianJetCLM, sum_apply, ContinuousLinearMap.comp_apply, map_sum]
@@ -44,21 +44,21 @@ theorem function_laplacianJetCLM (k : ℕ) (J : Jet (k+2)) (x : Plane) :
 namespace CompatibleData
 
 def solutionJetValue {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (D : CompatibleData T)
-    (k : ℕ) (s : ℝ) : Jet k := WeaklySingular.extendPath (Jet k) hT (D.solutionJet hT hν k) s
+    (k : ℕ) (s : ℝ) : PlaneJet k := WeaklySingular.extendPath (PlaneJet k) hT (D.solutionJet hT hν k) s
 
 def timeRHSJet {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (D : CompatibleData T)
-    (k : ℕ) (s : ℝ) : Jet k :=
+    (k : ℕ) (s : ℝ) : PlaneJet k :=
   ν • laplacianJetCLM k (D.solutionJetValue hT hν (k+2) s) +
-    WeaklySingular.extendPath (Jet k) hT (D.effectiveSource hT hν k) s
+    WeaklySingular.extendPath (PlaneJet k) hT (D.effectiveSource hT hν k) s
 
 theorem solutionJetValue_continuous {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (k : ℕ) : Continuous (D.solutionJetValue hT hν k) :=
-  WeaklySingular.continuous_extendPath (Jet k) hT _
+  WeaklySingular.continuous_extendPath (PlaneJet k) hT _
 
 theorem timeRHSJet_continuous {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (k : ℕ) : Continuous (D.timeRHSJet hT hν k) :=
   ((laplacianJetCLM k).continuous.comp (D.solutionJetValue_continuous hT hν (k+2))).const_smul ν |>.add
-    (WeaklySingular.continuous_extendPath (Jet k) hT _)
+    (WeaklySingular.continuous_extendPath (PlaneJet k) hT _)
 
 theorem solutionJetValue_function {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (k : ℕ) (s : ℝ) :

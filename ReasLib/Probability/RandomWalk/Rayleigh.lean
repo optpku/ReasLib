@@ -59,7 +59,7 @@ private theorem cofiniteBoundaryConductance_mono_of_edgeWeights_le
       conductance C x * escapeToSetProbability P X x A := by
   classical
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype {y : E // y ∉ A} := hAfinite.fintype
+  let : Fintype {y : E // y ∉ A} := hAfinite.fintype
   let xA : {y : E // y ∉ A} := ⟨x, hxA⟩
   let A0 : Set ({y : E // y ∉ A} ⊕ Unit) := {Sum.inl xA}
   let A1 : Set ({y : E // y ∉ A} ⊕ Unit) := {Sum.inr ()}
@@ -67,7 +67,7 @@ private theorem cofiniteBoundaryConductance_mono_of_edgeWeights_le
   have hA1 : A1.Nonempty := ⟨Sum.inr (), by simp [A1]⟩
   have hdisj : Disjoint A0 A1 := by
     rw [Set.disjoint_singleton_right]
-    simp [A0, A1]
+    simp [A0]
   rw [escapeConductance_eq_collapsedEffectiveConductance
     (p := p') (C := C') (P := P') (X := X') x hAfinite hxA]
   rw [escapeConductance_eq_collapsedEffectiveConductance
@@ -198,6 +198,7 @@ private abbrev ambientVisibleEquivPullbackSum
       simp [hy]
     · simp [y.2.2]
 
+omit [DiscreteMeasurableSpace E] in
 /-- For the fixed ambient target `B`, the sink edge of the pulled-back
 subgraph collapse is bounded directly by the ambient sink edge at `B`. -/
 private theorem cofiniteTargetCollapse_sinkEdge_subgraph_le_ambient_of_pullbackTarget
@@ -270,9 +271,9 @@ private theorem cofiniteBoundaryConductance_subgraph_le_ambient_of_cofiniteTarge
   have hxA : x ∉ A := by
     simpa [A] using B.2.2
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype {z : s // z ∉ A} := hAfinite.fintype
+  let : Fintype {z : s // z ∉ A} := hAfinite.fintype
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype {z : E // z ∉ B.1} := B.2.1.fintype
+  let : Fintype {z : E // z ∉ B.1} := B.2.1.fintype
   rw [escapeConductance_eq_collapsedEffectiveConductance
     (p := p') (C := simpleGraphWeights G') (P := P') (X := X') x hAfinite hxA]
   rw [escapeConductance_eq_collapsedEffectiveConductance
@@ -282,7 +283,7 @@ private theorem cofiniteBoundaryConductance_subgraph_le_ambient_of_cofiniteTarge
   have hExtraFinite : ({z : E | z ∉ B.1 ∧ z ∉ s} : Set E).Finite := by
     exact B.2.1.subset fun _ hz ↦ hz.1
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype Extra := by
+  let : Fintype Extra := by
     dsimp [Extra]
     exact hExtraFinite.fintype
   let eVisible :
@@ -395,7 +396,7 @@ private theorem cofiniteBoundaryConductance_subgraph_le_ambient_of_cofiniteTarge
   have hA1 : A1.Nonempty := ⟨Sum.inl (Sum.inr ()), by simp [A1]⟩
   have hdisj : Disjoint A0 A1 := by
     rw [Set.disjoint_singleton_right]
-    simp [A0, A1]
+    simp [A0]
   have hsubEq :
       _root_.ProbabilityTheory.Dirichlet.effectiveConductance Dsub A0 A1 =
         _root_.ProbabilityTheory.Dirichlet.effectiveConductance (collapseConductance (simpleGraphWeights G') A)

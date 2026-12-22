@@ -46,7 +46,7 @@ def IsConstructibleEtaleAddCommGrp.SupportAway
       (fun {Y} f ↦
         ((Scheme.smallEtalePullback f).sheafPullback (AddCommGrpCat.{u + 1})
           X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} G ↦ IsFiniteLocallyConstantAddCommGrp G) G ∧
+      (fun {_} G ↦ IsFiniteLocallyConstantAddCommGrp G) G ∧
     ∃ Z : Closeds X, η ∉ Z ∧ abelianSheafSupport G ⊆ (Z : Set X)
 
 /-- Constructible étale module sheaves whose support is contained in a closed subset avoiding a
@@ -59,7 +59,7 @@ def IsConstructibleEtaleModule.SupportAway
       (fun {Y} f ↦
         ((Scheme.smallEtalePullback f).sheafPullback (ModuleCat.{u + 1} Λ)
           X.smallEtaleTopology Y.smallEtaleTopology).obj)
-      (fun {Y} G ↦ IsFiniteTypeLocallyConstantModule G) G ∧
+      (fun {_} G ↦ IsFiniteTypeLocallyConstantModule G) G ∧
     ∃ Z : Closeds X, η ∉ Z ∧ moduleSheafSupport G ⊆ (Z : Set X)
 
 end CategoryTheory.Sheaf

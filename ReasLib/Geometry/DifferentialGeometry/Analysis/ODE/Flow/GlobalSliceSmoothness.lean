@@ -66,7 +66,6 @@ theorem orbit_unique_Icc
     (fun s _ => h.contDiffAt.comp (s, f s) contDiffAt_snd) ht
 
 omit [CompleteSpace E] in
-@[deprecated_arg hgΩ _hgΩ (since := "2026-12-15")]
 theorem orbit_unique_Icc_on
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -153,7 +152,6 @@ theorem contDiffOn_solutionFamily
     exact ⟨propagate r s hr hs hsr, propagate s r hs hr ((dist_comm r s).trans_lt hsr)⟩
   exact step t right_mem_uIcc htQ t ht (by simpa using hε)
 
-@[deprecated_arg hA _hA (since := "2026-12-15")]
 theorem flow_joint_right_on
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
@@ -203,7 +201,6 @@ theorem flow_slice_right
   exact flow_slice_right_on isOpen_univ hv.contDiffOn hA ha₀ hγ
     (fun _ _ _ _ => mem_univ _)
 
-@[deprecated_arg hA _hA (since := "2026-12-15")]
 theorem contDiffOn_solutionFamily_of_stays
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {J : Set ℝ} (hJ : IsOpen J)
@@ -258,8 +255,6 @@ theorem ode_slice_right
   exact ode_slice_right_on isOpen_univ isOpen_univ hv.contDiffOn hA
     (subset_univ _) ha₀ hγ (fun _ _ _ _ => mem_univ _)
 
-@[deprecated_arg hD _hD (since := "2026-12-15"),
-  deprecated_arg hcont _hcont (since := "2026-12-15")]
 theorem flow_slice_smooth
     {v : E → E} (hv : ContDiff ℝ ∞ v)
     {D : Set E} (_hD : IsOpen D) {a b t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)

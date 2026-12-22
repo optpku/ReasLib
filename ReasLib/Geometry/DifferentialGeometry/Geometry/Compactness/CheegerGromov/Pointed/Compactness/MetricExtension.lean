@@ -58,17 +58,6 @@ theorem exists_metricConvergenceData_canonicalSourceData
   · with_unfolding_all
     rfl
 
-omit [I.Boundaryless] [CompleteSpace E] in
-theorem canonicalSourceData_referenceMetric_eq_limitMetric
-    (Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi) (k : ℕ) :
-    let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Ψ k
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Ψ k) := D.topology
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Ψ k) := D.charted
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Ψ k) := D.smooth
-    D.referenceMetric = D.limitMetric := by
-  with_unfolding_all
-    rfl
-
 omit [I.Boundaryless] in
 theorem exists_metricConvergenceData_canonicalSourceData_iff
     (Ψ : PointedRiemannianConvergenceMaps (I := I) X L phi) :
@@ -96,7 +85,7 @@ theorem exists_metricConvergenceData_canonicalSourceData_iff
       exists_metricConvergenceData_canonicalSourceData (I := I) Ψ hconv
     refine ⟨C, hC, fun k => ?_⟩
     rw [hC k]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric (I := I) Ψ k
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric (I := I) Ψ k
 
 end CanonicalSourceData
 
@@ -212,7 +201,6 @@ theorem canonicalSourceData_derivNormSupOn_eq_of_pullback
     · intro hx
       exact ⟨⟨x, hKU hx⟩, hx, rfl⟩
   rw [himage]
-
 
 theorem exists_canonicalMetricConvergenceData_of_metric_extension
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

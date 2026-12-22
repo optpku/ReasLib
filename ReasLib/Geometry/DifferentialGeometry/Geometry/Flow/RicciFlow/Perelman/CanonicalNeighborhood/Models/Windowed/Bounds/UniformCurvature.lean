@@ -49,9 +49,9 @@ theorem exists_uniform_windowed_source_curvature_bounds :
   refine ⟨min (1 / 4) (R⁻¹ ^ 2), lt_min (by norm_num) (sq_pos_of_pos (inv_pos.mpr hR)), ?_⟩
   intro M _ _ _ _ D S eps kappa x t W heps a ha
   have heps4 : eps ≤ 1 / 4 := heps.trans (min_le_left _ _)
-  have hbuffer : R ≤ modelRadius eps := by
-    have hh := modelRadius_anti W.eps_pos (heps.trans (min_le_right _ _))
-    rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv] at hh
+  have hbuffer : R ≤ Real.invSqrt eps := by
+    have hh := Real.invSqrt_anti W.eps_pos (heps.trans (min_le_right _ _))
+    rwa [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv] at hh
   have hroot : (1 / 2 : ℝ) < Real.sqrt (1 - eps) := by
     apply (Real.lt_sqrt (by norm_num)).mpr
     linarith

@@ -46,7 +46,7 @@ namespace Presentation
 principal-parts sequence. -/
 noncomputable abbrev cotangentPresheaf (phi : O₁ ⟶ O₂)
     (F : ringedSiteModuleCategory J O₂) :
-    PresheafOfModules (ringSheaf J O₂).obj :=
+    PresheafOfModules (Sheaf.ringSheafOfComm O₂).obj :=
   PresheafOfModules.PrincipalParts.FirstOrder.cotangent phi.hom F.val
 
 /-- The sheafification of the objectwise cotangent tensor presentation. -/

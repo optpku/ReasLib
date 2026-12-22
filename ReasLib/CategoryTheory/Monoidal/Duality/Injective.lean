@@ -46,7 +46,7 @@ injective objects. -/
 theorem tensorLeft_preservesInjectiveObjects_of_reverse
     {X Y : C} (p : ExactPairing X Y) (q : ExactPairing Y X) :
     (tensorLeft X).PreservesInjectiveObjects := by
-  letI : PreservesLimits (tensorLeft Y) :=
+  let : PreservesLimits (tensorLeft Y) :=
     q.tensorLeftAdjunction.rightAdjoint_preservesLimits
   exact Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     p.tensorLeftAdjunction
@@ -57,7 +57,7 @@ injective objects. -/
 theorem tensorRight_preservesInjectiveObjects_of_reverse
     {X Y : C} (p : ExactPairing X Y) (q : ExactPairing Y X) :
     (tensorRight X).PreservesInjectiveObjects := by
-  letI : PreservesLimits (tensorRight Y) :=
+  let : PreservesLimits (tensorRight Y) :=
     p.tensorRightAdjunction.rightAdjoint_preservesLimits
   exact Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     q.tensorRightAdjunction
@@ -109,7 +109,7 @@ object. -/
 theorem tensor_injective
     {X I : C} (hX : IsRightDualizable X) (hI : Injective I) :
     Injective (X ⊗ I) := by
-  letI := hX.tensorLeft_preservesInjectiveObjects
+  let := hX.tensorLeft_preservesInjectiveObjects
   exact (tensorLeft X).injective_obj_of_injective hI
 
 /-- Tensoring an injective object on the left with a dualizable object gives an injective
@@ -117,7 +117,7 @@ object. -/
 theorem injective_tensor
     {X I : C} (hX : IsRightDualizable X) (hI : Injective I) :
     Injective (I ⊗ X) := by
-  letI := hX.tensorRight_preservesInjectiveObjects
+  let := hX.tensorRight_preservesInjectiveObjects
   exact (tensorRight X).injective_obj_of_injective hI
 
 end IsRightDualizable

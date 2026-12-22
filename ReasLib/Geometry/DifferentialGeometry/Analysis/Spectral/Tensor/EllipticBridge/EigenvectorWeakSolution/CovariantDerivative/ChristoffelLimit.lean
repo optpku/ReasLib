@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
   RealInnerProductSpace InnerProductSpace
@@ -19,7 +18,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -39,30 +37,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompactSpace M] in
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covDerivLowerOrderTerm_pouSmul_eqOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s)
-    (m : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    covDerivLowerOrderTerm (I := I) (M := M) g r s
-        (pouSmul (I := I) (M := M) g r s α S) α m Idx Jdx y =
-      ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)),
-        covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
-          tensorChartComponent (I := I) (M := M) g r s S α p.1 p.2 y := by
-  classical
-  rw [covDerivLowerOrderTerm_def]
-  refine Finset.sum_congr rfl (fun p _ => ?_)
-  rw [tensorChartComponentRaw_pouSmul_eq_tensorChartComponentPou
-    (I := I) (M := M) g r s α S p.1 p.2,
-    tensorChartComponent_def,
-    chartPushedRaw_apply_of_mem (I := I) (M := M) α
-      (tensorChartComponentPou (I := I) (M := M) g r s S α p.1 p.2) hy]
 
 omit [CompleteSpace E] in
 theorem covDerivLowerOrderTerm_pouSmul_memLp
@@ -88,7 +62,7 @@ theorem covDerivLowerOrderTerm_pouSmul_memLp
   refine (ae_restrict_iff'
     (chartTargetEuclid_measurableSet (I := I) (M := M) α)).mpr ?_
   exact Filter.Eventually.of_forall (fun y hy =>
-    covDerivLowerOrderTerm_pouSmul_eqOn (I := I) (M := M) g r s α
+    covDerivLowerOrderTerm_pouSmul_eqOn_coeffFactors (I := I) (M := M) g r s α
       (eigenvectorSmoothApprox (I := I) (M := M)
         g r s i n).toCcTensor k P₀.1 P₀.2 hy)
 
@@ -218,7 +192,7 @@ private theorem covDerivLowerOrderTerm_pouSmul_tendsto
     refine (ae_restrict_iff'
       (chartTargetEuclid_measurableSet (I := I) (M := M) α)).mpr ?_
     exact Filter.Eventually.of_forall (fun y hy =>
-      covDerivLowerOrderTerm_pouSmul_eqOn (I := I) (M := M) g r s α
+      covDerivLowerOrderTerm_pouSmul_eqOn_coeffFactors (I := I) (M := M) g r s α
         (eigenvectorSmoothApprox (I := I) (M := M)
           g r s i n).toCcTensor k P₀.1 P₀.2 hy)
   have hFlim_eq :

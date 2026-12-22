@@ -156,7 +156,7 @@ theorem StrongConvexOnWith.lower_tangent_quadratic
     have hmul : inner ℝ (inner ℝ (∇ f x) (y - x)) (1 : ℝ) =
         (1 : ℝ) * inner ℝ (∇ f x) (y - x) := by
       exact RCLike.inner_apply _ _
-    simpa using hmul
+    simp
   have htangent' : f y - c ≥ f x + inner ℝ (∇ f x) (y - x) := by
     simpa [hφ0, hφ1, hinner_one] using htangent
   have hresult : f y ≥ f x + inner ℝ (∇ f x) (y - x) + c := by

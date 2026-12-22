@@ -343,7 +343,7 @@ theorem transportedSourceMetric_derivNorm_le
         (transportedSourceMetric (I := I) Phi k₀ k hkk)
         (fixedSourceLimitMetric (I := I) Phi k₀)
         (fixedSourceLimitMetric (I := I) Phi k₀) x ≤
-          (canonicalMetricSourceData (I := I) Phi k).derivNormSupOn
+          (CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k).derivNormSupOn
             (I := I) ({(x : L.M)} : Set L.M) p := by
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -414,7 +414,7 @@ theorem transportedSourceMetric_derivNorm_le
       (metricSourceTargetDiffeomorph (I := I) Phi k))
     (L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k))
     (L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)) hx'
-  have hDsup : (canonicalMetricSourceData (I := I) Phi k).derivNormSupOn
+  have hDsup : (CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k).derivNormSupOn
       (I := I) ({(x : L.M)} : Set L.M) p =
       metricDerivNormSupOn (I := I)
         (metricSourceCompactSet (I := I) Phi k ({(x : L.M)} : Set L.M)) p

@@ -68,9 +68,9 @@ theorem normalized_planar_step (I : Alternating.MachineInput)
     (hΨ : IsPlanarTransition (planarSlice (normalizedHamiltonian I hI)) Ψ)
     {C D : Configuration (State (freshMachine I.1)) (Alphabet (freshMachine I.1))}
     (hstep : Step (finiteMachine (freshMachine I.1) (freshInput_valid hI).1) C D) :
-    Ψ 0 1 (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+    Ψ 0 1 (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
       (point (freshMachine I.1) (freshInput_valid hI).1 C)) =
-    shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+    translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
       (point (freshMachine I.1) (freshInput_valid hI).1 D) := by
   obtain ⟨b, _, _, hx, he⟩ := step_branch hstep
   have h := (normalized_branch_planar I hI b hx hΨ).1

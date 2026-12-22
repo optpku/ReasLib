@@ -146,7 +146,7 @@ theorem contMDiff_multilinearSection_iff_coord {d : ℕ}
     rw [show g = fun x => Bb.equivFun.symm (Bb.equivFun (g x)) from
         funext fun x => (Bb.equivFun.symm_apply_apply (g x)).symm]
     exact (Bb.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt).comp x₀
-      (contMDiffAt_pi_space.mpr fun σ => hcoord σ x₀)
+      (contMDiffAt_pi_module_iff.mpr fun σ => hcoord σ x₀)
 
 end smooth
 

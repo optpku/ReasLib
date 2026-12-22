@@ -43,7 +43,7 @@ as a proposition value rather than an installed instance. -/
 @[stacks 030O "explicit equivalence transport bridge"]
 theorem of_algEquiv_of (hK : IsSeparablyGenerated k' K') (e : K' ≃ₐ[k'] L) :
     IsSeparablyGenerated k' L := by
-  letI := hK
+  let := hK
   exact e.isSeparablyGenerated
 
 /-- Explicit-hypothesis algebraic specialization; use this bridge when separably generatedness is
@@ -63,7 +63,8 @@ variable {F : Type u} {E : Type v} [Field F] [Field E] [Algebra F E]
 variable {L : Type w} [Field L] [Algebra F L]
 
 /-- Separability over the base is invariant under equivalence of field extensions over that base. -/
-@[stacks 030P "equivalence transport"]
+@[stacks 030P "equivalence transport",
+  stacks 030P "explicit equivalence transport bridge"]
 theorem of_algEquiv [IsSeparableOver F E] (e : E ≃ₐ[F] L) :
     IsSeparableOver F L := by
   constructor
@@ -78,17 +79,10 @@ theorem of_algEquiv [IsSeparableOver F E] (e : E ≃ₐ[F] L) :
     (IsSeparableOver.isSeparablyGenerated_of_fg (M.map e.symm.toAlgHom) hmap)
     (M.equivMap e.symm.toAlgHom).symm
 
-/-- Explicit-hypothesis form of `AlgEquiv.isSeparablyGenerated`; use this bridge when separability over the base is
-available as a proposition value rather than an installed instance. -/
-@[stacks 030P "explicit equivalence transport bridge"]
-theorem of_algEquiv_of (hK : IsSeparableOver F E) (e : E ≃ₐ[F] L) :
-    IsSeparableOver F L := by
-  letI := hK
-  exact of_algEquiv e
-
 /-- Restricting a separable-over extension to an intermediate field preserves separability over
 the original base. -/
-@[stacks 030P]
+@[stacks 030P,
+  stacks 030P "explicit intermediate-field bridge"]
 theorem of_intermediateField [IsSeparableOver F E] (L : IntermediateField F E) :
     IsSeparableOver F L := by
   constructor
@@ -103,54 +97,39 @@ theorem of_intermediateField [IsSeparableOver F E] (L : IntermediateField F E) :
     (IsSeparableOver.isSeparablyGenerated_of_fg (M.map L.val) hmap)
     (M.equivMap L.val).symm
 
-/-- Explicit-hypothesis form of `of_intermediateField`; use this bridge when separability over the
-base is available as a proposition value rather than an installed instance. -/
-@[stacks 030P "explicit intermediate-field bridge"]
-theorem of_intermediateField_of (hK : IsSeparableOver F E) (L : IntermediateField F E) :
-    IsSeparableOver F L := by
-  letI := hK
-  exact of_intermediateField L
-
 /-- Every extension of a perfect field is separable over that field. -/
 @[stacks 030Y "perfect-field consequence"]
 theorem of_perfectField [PerfectField F] : IsSeparableOver F E := by
   constructor
   intro K hK
   -- Local instance justification (proof-local temporary data): hK is converted to the EssFiniteType instance required only within this proof.
-  letI : EssFiniteType F K := IntermediateField.essFiniteType_iff.mpr hK
+  let : EssFiniteType F K := IntermediateField.essFiniteType_iff.mpr hK
   obtain ⟨s, hs, hsep⟩ :=
     exists_isTranscendenceBasis_and_isSeparable_of_perfectField F K
   have hs' : IsTranscendenceBasis F (fun x : (s : Set K) ↦ (x : K)) := by
-    convert hs using 1 <;> simp only [Finset.coe_sort_coe]
+    convert hs using 1
   exact ⟨⟨(s : Set K), hs', hsep⟩⟩
 
 /-- For algebraic extensions, separability over the base gives the usual separability predicate. -/
-@[stacks 030X "algebraic specialization"]
+@[stacks 030X "algebraic specialization",
+  stacks 030X "algebraic specialization bridge"]
 theorem isSeparable [IsSeparableOver F E] [Algebra.IsAlgebraic F E] :
     Algebra.IsSeparable F E := by
   constructor
   intro x
   let M := F⟮x⟯
-  haveI : IsSeparablyGenerated F M :=
+  have : IsSeparablyGenerated F M :=
     IsSeparableOver.isSeparablyGenerated_of_fg M
       (IntermediateField.fg_adjoin_of_finite (Set.finite_singleton x))
-  haveI : Algebra.IsSeparable F M :=
+  have : Algebra.IsSeparable F M :=
     IsSeparablyGenerated.isSeparable_of (inferInstance : IsSeparablyGenerated F M)
   exact (Algebra.IsSeparable.isSeparable F (⟨x, IntermediateField.mem_adjoin_simple_self F x⟩ : M)).map
     M.val M.val.injective
 
-/-- Explicit-hypothesis form of `isSeparable`; use this bridge when separability over the base is
-available as a proposition rather than an installed instance. -/
-@[stacks 030X "algebraic specialization bridge"]
-theorem isSeparable_of
-    (hsep : IsSeparableOver F E) [Algebra.IsAlgebraic F E] :
-    Algebra.IsSeparable F E := by
-  letI := hsep
-  exact isSeparable
-
 /-- An essentially finite-type field extension that is separable over its base
 is separably generated. -/
-@[stacks 030X "essentially finite-type converse"]
+@[stacks 030X "essentially finite-type converse",
+  stacks 030X "explicit essentially finite-type bridge"]
 theorem isSeparablyGenerated
     [IsSeparableOver F E] [EssFiniteType F E] :
     IsSeparablyGenerated F E :=
@@ -160,22 +139,6 @@ theorem isSeparablyGenerated
 
 end IsSeparableOver
 
-namespace IsSeparablyGenerated
-
-variable {F : Type u} {E : Type v} [Field F] [Field E] [Algebra F E]
-
-/-- Explicit-hypothesis form of `Algebra.IsSeparableOver.isSeparablyGenerated`; this avoids
-installing a separability proposition as a local instance merely to obtain the generatedness
-conclusion. -/
-@[stacks 030X "explicit essentially finite-type bridge"]
-theorem of_isSeparableOver
-    (hsep : IsSeparableOver F E) [EssFiniteType F E] :
-    IsSeparablyGenerated F E := by
-  letI := hsep
-  exact IsSeparableOver.isSeparablyGenerated
-
-end IsSeparablyGenerated
-
 namespace IsSeparableOver
 
 /-- A separable algebraic field extension is separable over its base. -/
@@ -184,14 +147,12 @@ instance instOfIsSeparable [Algebra.IsSeparable k K] :
     IsSeparableOver k K := by
   constructor
   intro L _
-  haveI : Algebra.IsSeparable k L :=
+  have : Algebra.IsSeparable k L :=
     Algebra.isSeparable_tower_bot_of_isSeparable k L K
   infer_instance
 
-/-- Every extension of a perfect field is separable over its base. -/
-@[stacks 030Y "perfect-field instance", instance low]
-instance instOfPerfectField [PerfectField k] :
-    IsSeparableOver k K := IsSeparableOver.of_perfectField
+attribute [stacks 030Y "perfect-field instance"] Algebra.IsSeparableOver.of_perfectField
+attribute [instance] Algebra.IsSeparableOver.of_perfectField
 
 end IsSeparableOver
 
@@ -208,13 +169,14 @@ theorem iff_forall_isSeparableOver {k : Type u} [Field k] :
       ∀ (K : Type (max u v)) [Field K] [Algebra k K], Algebra.IsSeparableOver k K := by
   constructor
   · intro h K _ _
-    letI := h
+    let := h
     exact Algebra.IsSeparableOver.of_perfectField
   · intro h
-    haveI : Algebra.IsSeparableOver k (AlgebraicClosure k) :=
-      Algebra.IsSeparableOver.of_algEquiv_of (h (ULift.{v} (AlgebraicClosure k)))
-        ULift.algEquiv
-    haveI : Algebra.IsSeparable k (AlgebraicClosure k) :=
+    have : Algebra.IsSeparableOver k (AlgebraicClosure k) := by
+      let := h (ULift.{v} (AlgebraicClosure k))
+      exact Algebra.IsSeparableOver.of_algEquiv
+        (E := ULift.{v} (AlgebraicClosure k)) ULift.algEquiv
+    have : Algebra.IsSeparable k (AlgebraicClosure k) :=
       Algebra.IsSeparableOver.isSeparable
     exact (perfectField_iff_isSeparable_algebraicClosure k (AlgebraicClosure k)).mpr inferInstance
 

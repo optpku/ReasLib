@@ -33,7 +33,7 @@ variable {G : SimpleGraph V}
 
 /-- A spanning tree of `G` is a subgraph whose spanning coercion is a
 tree. -/
-@[expose] abbrev IsTreeOnAmbient (T : G.Subgraph) : Prop :=
+abbrev IsTreeOnAmbient (T : G.Subgraph) : Prop :=
   T.spanningCoe.IsTree
 
 /-- A subgraph is a spanning tree exactly when its spanning coercion is a tree. -/

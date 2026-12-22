@@ -58,8 +58,10 @@ dense in V, then U is dense in Y. -/
 lemma trans (h : IsCohomDense F V) (k : IsCohomDense F (U.preimage V.ι)) : IsCohomDense F U :=
   fun _ y ↦ by
   have := (k.preimage (fromPreimage ..)).isCohomEquiv.comp_iff.2 (h _ y)
-  rwa [← (h.preimage (ι _ ≫ pointMap y)).isCohomEquiv.comp_iff, ← freeAb.map_comp,
-    isCohomEquiv_iff_range] at * <;> aesop
+  rw [← (h.preimage (ι _ ≫ pointMap y)).isCohomEquiv.comp_iff, ← freeAb.map_comp,
+    isCohomEquiv_iff_range] at *
+  assumption
+  all_goals aesop
 
 /-- If the subfunctor U of Y is dense for F and V is a subfunctor of Y containing U, then V is
 dense for F. -/

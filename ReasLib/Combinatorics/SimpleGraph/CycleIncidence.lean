@@ -32,10 +32,6 @@ namespace Matrix
 
 variable {n : ℕ}
 
-/-- Rotating a non-last index sends `i.castSucc` to `i.succ`. -/
-private lemma finRotate_castSucc (i : Fin n) : finRotate (n + 1) i.castSucc = i.succ :=
-  finRotate_of_lt i.isLt
-
 /-- The square integer incidence matrix with columns indexed by consecutive edges. An entry is
 `1` when its row is the column index or its cyclic successor, and `0` otherwise. -/
 @[expose] def cycleIncidence (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
@@ -76,7 +72,8 @@ private lemma cycleIncidence_minorLast_eq_zero_of_lt
     {n : ℕ} {i j : Fin n} (hij : j < i) :
     ((cycleIncidence (n + 1)).submatrix Fin.succ Fin.castSucc) i j = 0 := by
   -- Rotation sends the column index to its successor.
-  rw [Matrix.submatrix_apply, cycleIncidence, finRotate_castSucc]
+  rw [Matrix.submatrix_apply, cycleIncidence,
+    show finRotate (n + 1) j.castSucc = j.succ from finRotate_of_lt j.isLt]
   apply ite_eq_right
   rintro (hdiag | hrotate)
   · have hval : i.val + 1 = j.val := by

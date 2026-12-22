@@ -23,7 +23,7 @@ commutativity, together with the induced module-sheafification functor.
 @[expose] public section
 
 open CategoryTheory
-open SheafOfModules.RingedSite (ringSheaf ringedSiteModuleCategory)
+open SheafOfModules.RingedSite (ringedSiteModuleCategory)
 
 noncomputable section
 
@@ -49,7 +49,7 @@ abbrev commRingSheafificationMap {𝒪 𝒪' : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- The canonical ring map from a commutative-ring-valued presheaf to the underlying ring
 presheaf of its sheafification. -/
 abbrev sheafificationRingMap (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w}) :
-    ringPresheaf 𝒪 ⟶ (ringSheaf J (commRingSheafification J 𝒪)).obj :=
+    ringPresheaf 𝒪 ⟶ (Sheaf.ringSheafOfComm (commRingSheafification J 𝒪)).obj :=
   presheafStructureMap (CategoryTheory.toSheafify J 𝒪)
 
 /-- Sheafification of presheaves of modules along the canonical map from a commutative-ring

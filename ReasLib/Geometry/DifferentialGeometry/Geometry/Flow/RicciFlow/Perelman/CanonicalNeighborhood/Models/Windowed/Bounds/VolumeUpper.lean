@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
 
 noncomputable section
@@ -29,7 +29,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem WindowedModelWitness.normalized_ball_volume_le
     {δ κ r : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness δ κ S x t)
-    (hδ : δ ≤ 1 / 4) (hr : 0 < r) (hbuffer : 3 * r ≤ modelRadius δ) :
+    (hδ : δ ≤ 1 / 4) (hr : 0 < r) (hbuffer : 3 * r ≤ Real.invSqrt δ) :
     riemannianVolumeMeasure I3 M (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
         (riemannianBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x r) ≤
       3 * riemannianVolumeMeasure I3 W.model.M (W.model.S.base.metric 0)
@@ -44,7 +44,7 @@ theorem WindowedModelWitness.normalized_ball_volume_le
   have hKV : K ⊆ V := by
     intro y hy
     exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by positivity)).mpr (by linarith))
-  have hVU : V ⊆ riemannianClosedBallOf gm W.model.basepoint (modelRadius δ) := by
+  have hVU : V ⊆ riemannianClosedBallOf gm W.model.basepoint (Real.invSqrt δ) := by
     intro y hy
     exact hy.le.trans (ENNReal.ofReal_le_ofReal hbuffer)
   have hVsrc : V ⊆ W.embedding.source :=
@@ -58,11 +58,12 @@ theorem WindowedModelWitness.normalized_ball_volume_le
           (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) := by
       intro y hy v
       have h := (W.comparison.inner_image_bounds ht0 (hVU (hKV hy)) v).1
-      have hg := inner_self_nonneg gm y v
+      have hg := metric_inner_self_nonneg gm y v
       change (1 - δ) * gm.inner y v v ≤ gs.inner (W.embedding y)
         (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) at h
       nlinarith
-    have hc := ball_subset_image_of_metric_lower_crossModel gm gs W.embedding W.model.basepoint
+    have hc := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower
+      gm gs W.embedding W.model.basepoint
       (L := 2) (by positivity : 0 < 2 * r) (by norm_num) hK (hKV.trans hVsrc) hlow
     rw [W.base_map] at hc
     simpa only [mul_div_cancel_left₀ r (by norm_num : (2 : ℝ) ≠ 0)] using hc

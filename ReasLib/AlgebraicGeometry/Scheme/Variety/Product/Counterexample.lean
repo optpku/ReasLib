@@ -67,9 +67,9 @@ private theorem ratSqrtNegOnePolynomial_irreducible :
 /-- The affine `ℚ`-scheme `Spec(ℚ(i))` is a variety over `Spec(ℚ)`. -/
 instance ratSqrtNegOneOverRatVariety :
     Variety ratSqrtNegOneOverRat := by
-  letI : Fact (Irreducible ratSqrtNegOnePolynomial) :=
+  let : Fact (Irreducible ratSqrtNegOnePolynomial) :=
     ⟨ratSqrtNegOnePolynomial_irreducible⟩
-  haveI : LocallyOfFiniteType ratSqrtNegOneToSpecRat := by
+  have : LocallyOfFiniteType ratSqrtNegOneToSpecRat := by
     apply HasRingHomProperty.Spec_iff.mpr
     exact RingHom.finiteType_algebraMap.mpr inferInstance
   refine { toIsIntegral := ?_, toIsSeparated := ?_, toFiniteType := ?_ }
@@ -231,11 +231,11 @@ noncomputable def ratSqrtNegOneTensorSelfEquivProd :
     intro z
     apply Prod.ext <;>
       simp only [ratSqrtNegOneProdToTensorSelf, ratSqrtNegOneTensorSelfToProd, map_add,
-        Algebra.TensorProduct.productMap_left_apply, Algebra.TensorProduct.productMap_apply_tmul,
+        Algebra.TensorProduct.productMap_apply_tmul,
         ratSqrtNegOneToProdDiagonal, ratSqrtNegOneToProdPair, AlgHom.coe_prod,
         Function.prod_apply, AlgHom.id_apply, ratSqrtNegOneConj_root,
         Prod.mk_mul_mk, Prod.mk_add_mk, map_one, mul_one, smul_mul_assoc, mul_neg,
-        mul_assoc, ← pow_two, ratSqrtNegOne_root_sq, neg_neg] <;>
+        mul_assoc, ← pow_two, ratSqrtNegOne_root_sq] <;>
       module
   map_mul' := ratSqrtNegOneTensorSelfToProd.map_mul
   map_add' := ratSqrtNegOneTensorSelfToProd.map_add
@@ -265,10 +265,10 @@ noncomputable def ratSqrtNegOneSelfFiberProductIsoCoprod :
 theorem ratSqrtNegOneSelfFiberProductReducible :
     ¬ IrreducibleSpace ratSqrtNegOneSelfFiberProduct := by
   intro h
-  haveI : IsIntegral ratSqrtNegOneSpec := ratSqrtNegOneOverRatVariety.toIsIntegral
+  have : IsIntegral ratSqrtNegOneSpec := ratSqrtNegOneOverRatVariety.toIsIntegral
   let e := (coprodMk ratSqrtNegOneSpec ratSqrtNegOneSpec).trans
     ratSqrtNegOneSelfFiberProductIsoCoprod.inv.homeomorph
-  haveI : IrreducibleSpace (ratSqrtNegOneSpec ⊕ ratSqrtNegOneSpec) :=
+  have : IrreducibleSpace (ratSqrtNegOneSpec ⊕ ratSqrtNegOneSpec) :=
     e.irreducibleSpace_iff.mpr h
   obtain ⟨x, ⟨a, ha⟩, ⟨b, hb⟩⟩ := nonempty_preirreducible_inter
     (isOpen_range_inl (X := ratSqrtNegOneSpec) (Y := ratSqrtNegOneSpec))
@@ -280,7 +280,7 @@ a variety. -/
 theorem ratSqrtNegOneSelfFiberProductOverRatNotVariety :
     ¬ Variety ratSqrtNegOneSelfFiberProductOverRat := by
   intro h
-  haveI : IsIntegral ratSqrtNegOneSelfFiberProduct := h.toIsIntegral
+  have : IsIntegral ratSqrtNegOneSelfFiberProduct := h.toIsIntegral
   exact ratSqrtNegOneSelfFiberProductReducible inferInstance
 
 end AlgebraicGeometry

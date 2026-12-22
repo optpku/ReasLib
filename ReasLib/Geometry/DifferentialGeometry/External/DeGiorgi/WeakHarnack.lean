@@ -13,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Supersolutions.St
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Crossover.PublicEstimate
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
 
-
 /-!
 # Chapter 06: Weak Harnack Inequality
 
@@ -55,39 +54,6 @@ noncomputable def weakHarnackDecayExp (d : ℕ) [NeZero d] : ℝ :=
   ((d : ℝ) * moserChi d) / cCrossover' d
 
 /-! ### Arithmetic helpers -/
-
-private theorem c_crossover_bmo_scale_nonneg : 0 ≤ cCrossoverBmoScale d := by
-  let B1 : Set E := Metric.ball (0 : E) 1
-  have hvol_pos : 0 < volume.real B1 := by
-    exact ENNReal.toReal_pos
-      (measure_ball_pos (μ := volume) (0 : E) (by norm_num : (0 : ℝ) < 1)).ne'
-      (measure_ball_lt_top (μ := volume) (x := (0 : E)) (r := (1 : ℝ))).ne
-  have hd_pos : 0 < d := Nat.pos_of_ne_zero (NeZero.ne d)
-  have hCp_nonneg : 0 ≤ CPoincVal d := le_of_lt (C_poinc_val_pos (d := d) hd_pos)
-  unfold cCrossoverBmoScale
-  have h1 : 0 ≤ (volume.real B1) ^ (-(1 / 2 : ℝ)) := by
-    exact Real.rpow_nonneg hvol_pos.le _
-  have h2 : 0 ≤ (1 / 2 : ℝ) ^ (1 - (d : ℝ) / 2) := by
-    exact Real.rpow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) _
-  have h3 : 0 ≤ 8 * (Mst : ℝ) * (volume.real B1) ^ ((1 : ℝ) / 2) := by
-    refine mul_nonneg ?_ ?_
-    · positivity
-    · exact Real.rpow_nonneg hvol_pos.le _
-  have hleft_nonneg :
-      0 ≤ ((volume.real B1) ^ (-(1 / 2 : ℝ)) * CPoincVal d) := by
-    exact mul_nonneg h1 hCp_nonneg
-  have hfirst_nonneg :
-      0 ≤
-        ((volume.real B1) ^ (-(1 / 2 : ℝ)) * CPoincVal d) *
-          (1 / 2 : ℝ) ^ (1 - (d : ℝ) / 2) := by
-    exact mul_nonneg hleft_nonneg h2
-  have htotal_nonneg :
-      0 ≤
-        (((volume.real B1) ^ (-(1 / 2 : ℝ)) * CPoincVal d) *
-          (1 / 2 : ℝ) ^ (1 - (d : ℝ) / 2)) *
-          (8 * (Mst : ℝ) * (volume.real B1) ^ ((1 : ℝ) / 2)) := by
-    exact mul_nonneg hfirst_nonneg h3
-  simpa [cCrossoverBmoScale, B1, mul_assoc] using htotal_nonneg
 
 private theorem c_crossover_bmo_scale_pos : 0 < cCrossoverBmoScale d := by
   let B1 : Set E := Metric.ball (0 : E) 1
@@ -559,16 +525,6 @@ private theorem C_weakHarnack_eq_C_chain_rpow (hd : 2 < (d : ℝ)) :
     CWeakHarnack (d := d) hd = C_chain (d := d) hd ^ (1 / cCrossover' d) := by
   rfl
 
-private theorem abs_rpow_neg_eq_abs_inv_rpow
-    {a p : ℝ} (ha : 0 < a) :
-    |a| ^ (-p) = |a⁻¹| ^ p := by
-  rw [abs_of_pos ha, abs_of_pos (inv_pos.mpr ha)]
-  calc
-    a ^ (-p) = (a ^ p)⁻¹ := by
-      rw [Real.rpow_neg ha.le]
-    _ = (a⁻¹) ^ p := by
-      rw [← Real.inv_rpow ha.le]
-
 private theorem integral_abs_neg_eq_integral_abs_inv
     (A : NormalizedEllipticCoeff d (ball (0 : E) 1))
     {u : E → ℝ}
@@ -579,7 +535,7 @@ private theorem integral_abs_neg_eq_integral_abs_inv
   intro p₀
   refine integral_congr_ae ?_
   filter_upwards [ae_restrict_mem measurableSet_ball] with x hx
-  exact abs_rpow_neg_eq_abs_inv_rpow
+  exact crossover_abs_rpow_neg_eq_abs_inv_rpow
     (hu_pos x ((Metric.ball_subset_ball (by norm_num : (1 / 2 : ℝ) ≤ 1)) hx))
 
 omit [NeZero d] in
@@ -1648,7 +1604,7 @@ theorem weak_harnack_chain
     have hq'_int_half :
         IntegrableOn (fun x => |u x| ^ q') (ball (0 : E) (1 / 2 : ℝ)) volume := by
       exact hq'_int_ball1.mono_set (Metric.ball_subset_ball (by norm_num : (1 / 2 : ℝ) ≤ 1))
-    have hstep2 := supersolution_reverseHolder_forward
+    have hstep2 := supersolution_preMoser_forward
       (d := d) hd A (u := u) (p := q') (r := (1 / 4 : ℝ)) (s := (1 / 2 : ℝ))
       hq'_pos hq'_lt_one (by norm_num) (by norm_num) (by norm_num)
       hu_pos hsuper hq'_int_half

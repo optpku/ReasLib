@@ -145,6 +145,7 @@ private theorem compactPieceRadonFiniteMeasure_restrict_succ
         MeasurableSet.subtype_image ((K.isCompact (n + 1)).measurableSet) hs)
       (μ := (μ : Measure E)))
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- There exists a compactly supported continuous bump function that is
 identically `1` on `K n`, has topological support inside `K (n + 1)`, and takes values in
 `[0, 1]`. -/
@@ -171,6 +172,7 @@ private def compactPieceCutoffFamily [LocallyCompactSpace E] (K : CompactExhaust
       let b := Classical.choose (exists_compactPieceBump K n)
       compactPieceCutoffFamily K n ⊔ b
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Every cutoff in the exhaustion-adapted family takes values in
 `[0, 1]`. -/
 private theorem compactPieceCutoffFamily_mem_Icc
@@ -194,6 +196,7 @@ private theorem compactPieceCutoffFamily_mem_Icc
         (show max (compactPieceCutoffFamily K n x) (b x) ∈ Set.Icc 0 1 from
           ⟨le_trans hprev0 (le_max_left _ _), max_le hprev1 hb1⟩)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Each cutoff is supported inside the matching exhaustion piece. -/
 private theorem compactPieceCutoffFamily_tsupport_subset
     [LocallyCompactSpace E] (K : CompactExhaustion E) :
@@ -234,6 +237,7 @@ private theorem compactPieceCutoffFamily_tsupport_subset
       exact (closure_mono hsupp).trans <| by
         rw [(K.isClosed (n + 1)).closure_eq]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The cutoff family reaches the value `1` on each exhaustion piece one
 step later. -/
 private theorem compactPieceCutoffFamily_eqOn_one
@@ -250,6 +254,7 @@ private theorem compactPieceCutoffFamily_eqOn_one
   change max (compactPieceCutoffFamily K n x) (b x) = 1
   rw [hb1, max_eq_right hprev1]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The exhaustion-adapted cutoff family is monotone. -/
 private theorem monotone_compactPieceCutoffFamily
     [LocallyCompactSpace E] (K : CompactExhaustion E) :
@@ -263,13 +268,14 @@ private theorem monotone_compactPieceCutoffFamily
       -- Proof comment: each successor cutoff is defined by taking the pointwise maximum with one
       -- more bump, so the family can only increase.
       refine fun x ↦ (ih x).trans ?_
-      simp [compactPieceCutoffFamily, b]
+      simp [compactPieceCutoffFamily]
 
 /-- The annulus weights are the successive differences of the monotone
 cutoff family. -/
 private def annulusWeight [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) : C_c(E, ℝ) :=
   compactPieceCutoffFamily K (n + 1) - compactPieceCutoffFamily K n
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Every annulus weight is nonnegative. -/
 private theorem annulusWeight_nonneg
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) (x : E) :
@@ -277,6 +283,7 @@ private theorem annulusWeight_nonneg
   -- Proof comment: the annulus weights are successive differences in a monotone cutoff family.
   exact sub_nonneg.mpr ((monotone_compactPieceCutoffFamily K) (Nat.le_succ n) x)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Every annulus weight still takes values in `[0, 1]`. -/
 private theorem annulusWeight_mem_Icc
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) (x : E) :
@@ -290,6 +297,7 @@ private theorem annulusWeight_mem_Icc
     change compactPieceCutoffFamily K (n + 1) x - compactPieceCutoffFamily K n x ≤ 1
     linarith
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Each annulus weight is supported inside the next exhaustion piece. -/
 private theorem annulusWeight_tsupport_subset
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) :
@@ -316,6 +324,7 @@ private theorem annulusWeight_tsupport_subset
   exact (closure_mono hsupp).trans <| by
     rw [(K.isClosed (n + 1)).closure_eq]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The annulus weights telescope back to the cutoff family. -/
 private theorem sum_annulusWeight_eq_cutoff
     [LocallyCompactSpace E] (K : CompactExhaustion E) :
@@ -337,6 +346,7 @@ private theorem sum_annulusWeight_eq_cutoff
                 ext x
                 abel
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The finite partial sums of the annulus weights form a partition of
 unity on the matching exhaustion piece. -/
 private theorem sum_annulusWeight_eqOn_one
@@ -348,6 +358,7 @@ private theorem sum_annulusWeight_eqOn_one
   simpa [compactPieceCutoffFamily_eqOn_one K N hx] using
     congrArg (fun g : C_c(E, ℝ) ↦ g x) (sum_annulusWeight_eq_cutoff K (N + 1))
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Later annulus weights vanish on earlier exhaustion pieces. -/
 private theorem annulusWeight_eq_zero_on_piece
     [LocallyCompactSpace E] (K : CompactExhaustion E) {N n : ℕ} (hn : N < n) :
@@ -459,7 +470,7 @@ private theorem compactLayerRecovery_leftInverse
       exact hxn.1
     · intro hx
       rcases Set.mem_iUnion.1 (show x ∈ ⋃ n, K.layer n by
-        simpa [K.iUnion_layer]) with ⟨n, hxn⟩
+        simp [K.iUnion_layer]) with ⟨n, hxn⟩
       exact Set.mem_iUnion.2 ⟨n, ⟨hx, hxn⟩⟩
   calc
     ((compactLayerRecovery K
@@ -503,7 +514,7 @@ private theorem compactPieceRadonEmbedding_induced_le_vague
     simpa [compactPieceRadonEmbedding, g] using
       radonVagueIntegral_factorsThroughCompactPiece K μ f hfn
   -- Local instance justification (proof-local temporary data): the finite-measure continuity theorem needs compactness of the selected exhaustion subtype.
-  haveI : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
+  have : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
   let coordTopology : TopologicalSpace { μ : Measure E // IsRadonMeasure μ } :=
     TopologicalSpace.induced (compactPieceRadonEmbedding K) inferInstance
   have hcoord :
@@ -545,6 +556,7 @@ private def weightedCompactPieceTest
       (annulusWeightOnCompactPiece K n).continuous.smul
         (f.continuous.comp continuous_subtype_val) }
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The support of the weighted test `annulusWeight K n * f` stays inside
 `K (n + 1)`. -/
 private theorem annulusWeight_mul_tsupport_subset
@@ -565,6 +577,7 @@ private def compactPieceWeightedRecoverySummand
     (u (n + 1) : Measure ↥(K (n + 1))).withDensity
       fun x ↦ ((annulusWeightOnCompactPiece K n x : NNReal) : ℝ≥0∞)
 
+omit [BorelSpace E] in
 /-- Evaluating one annulus-weighted recovery summand on a measurable set
 rewrites directly to the restricted `withDensity` formula on the corresponding compact piece. -/
 private theorem compactPieceWeightedRecoverySummand_apply
@@ -588,6 +601,7 @@ private def compactPieceWeightedRecoveryMeasure
     Measure E :=
   Measure.sum (compactPieceWeightedRecoverySummand K u)
 
+omit [BorelSpace E] in
 /-- Each annulus-weighted summand is dominated by the corresponding raw
 compact-piece coordinate measure after mapping to `E`. -/
 private theorem compactPieceWeightedRecoverySummand_le
@@ -666,7 +680,7 @@ private theorem isRadonMeasure_compactPieceWeightedRecoveryMeasure
     (u : (n : ℕ) → MeasureTheory.FiniteMeasure ↥(K n)) :
     IsRadonMeasure (compactPieceWeightedRecoveryMeasure K u) := by
   -- Local instance justification (proof-local temporary data): the Radon owner law uses local finiteness of this particular recovered measure.
-  letI : IsLocallyFiniteMeasure (compactPieceWeightedRecoveryMeasure K u) :=
+  let : IsLocallyFiniteMeasure (compactPieceWeightedRecoveryMeasure K u) :=
     isLocallyFiniteMeasure_compactPieceWeightedRecoveryMeasure K u
   -- Proof comment: on locally compact Polish spaces, locally finite Borel measures are Radon.
   exact IsRadonMeasure.of_owner _
@@ -698,6 +712,7 @@ private theorem integral_compactPieceWeightedRecoverySummand_eq
       (f_meas := (annulusWeightOnCompactPiece K n).continuous.measurable)
       (g := fun x : ↥(K (n + 1)) ↦ f x))
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- If the support of `f` is already contained in `K N`, then every
 later weighted compact-piece test vanishes identically. -/
 private theorem weightedCompactPieceTest_eq_zero_of_tsupport_subset
@@ -744,7 +759,7 @@ private theorem radonVagueIntegral_compactPieceWeightedRecovery_eq_sum
         ∫ x : ↥(K (i + 1)), weightedCompactPieceTest K i f x
           ∂(u (i + 1) : Measure ↥(K (i + 1))) := by
   -- Local instance justification (proof-local temporary data): integrability of the compactly supported test uses local finiteness of this constructed recovery measure.
-  letI : IsLocallyFiniteMeasure (compactPieceWeightedRecoveryMeasure K u) :=
+  let : IsLocallyFiniteMeasure (compactPieceWeightedRecoveryMeasure K u) :=
     IsRadonMeasure.locallyFinite (isRadonMeasure_compactPieceWeightedRecoveryMeasure K u)
   have hfInt : Integrable f (compactPieceWeightedRecoveryMeasure K u) := f.integrable
   have hsum :
@@ -886,11 +901,12 @@ private theorem continuous_compactPieceWeightedRecovery
   rw [hEq']
   refine continuous_finsetSum _ fun i hi ↦ ?_
   -- Local instance justification (proof-local temporary data): continuity of the coordinate integral uses compactness of this selected exhaustion subtype.
-  haveI : CompactSpace ↥(K (i + 1)) := isCompact_iff_compactSpace.mp (K.isCompact (i + 1))
+  have : CompactSpace ↥(K (i + 1)) := isCompact_iff_compactSpace.mp (K.isCompact (i + 1))
   exact
     (FiniteMeasure.continuous_integral_continuousMap (weightedCompactPieceTest K i f)).comp
       (continuous_apply (i + 1))
 
+omit [BorelSpace E] in
 /-- Each annulus-weighted recovery summand is finite because it is
 dominated by the corresponding mapped compact-piece finite measure. -/
 private theorem isFiniteMeasure_compactPieceWeightedRecoverySummand
@@ -1064,7 +1080,7 @@ private theorem radonVagueIntegral_factorsThroughWeightedEmbedding
                   =
                     Finset.sum (Finset.range (N + 1))
                       (fun i ↦ f.toBoundedContinuousFunction x * annulusWeight K i x) := by
-                        simp [Pi.smul_apply]
+                        simp
               _ =
                     f.toBoundedContinuousFunction x *
                       Finset.sum (Finset.range (N + 1)) (fun i ↦ annulusWeight K i x) := by
@@ -1187,6 +1203,7 @@ private def ambientWeightDensity
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ) : E → NNReal :=
   fun x ↦ Real.toNNReal (annulusWeight K n x)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The `NNReal` ambient annulus density agrees with the original real
 weight. -/
 private theorem ambientWeightDensity_coe
@@ -1196,6 +1213,7 @@ private theorem ambientWeightDensity_coe
   rw [ambientWeightDensity]
   exact Real.coe_toNNReal _ (annulusWeight_nonneg K n x)
 
+omit [BorelSpace E] in
 /-- Annulus-weighting an ambient finite measure can only decrease it. -/
 private theorem ambientWeightedMeasure_le
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ)
@@ -1216,6 +1234,7 @@ private theorem ambientWeightedMeasure_le
     _ = (ν : Measure E) := by
           rw [withDensity_one]
 
+omit [BorelSpace E] in
 /-- Annulus-weighting an ambient finite measure stays finite. -/
 private theorem isFiniteMeasure_ambientWeightedMeasure
     [LocallyCompactSpace E] (K : CompactExhaustion E) (n : ℕ)
@@ -1300,7 +1319,6 @@ private theorem ambientWeightedFiniteMeasure_eq_zero_on_piece
     (ν : Measure E).withDensity
       (fun x ↦ (ambientWeightDensity K n x : ℝ≥0∞)) (K N) = 0
   rw [withDensity_apply']
-  change ∫⁻ a in K N, (ambientWeightDensity K n a : ℝ≥0∞) ∂((ν : Measure E)) = 0
   refine (setLIntegral_eq_zero_iff (K.isCompact N).measurableSet ?_).2 ?_
   · simpa [ambientWeightDensity] using
       ((annulusWeight K n).continuous.measurable.real_toNNReal.coe_nnreal_ennreal)
@@ -1401,6 +1419,7 @@ private theorem isClosed_compactPieceWeightedCompatibility
   -- Hausdorff finite-measure space.
   exact isClosed_eq (continuous_apply n) (hcoord n)
 
+omit [BorelSpace E] in
 /-- If a compactly supported test is supported inside a measurable set of
 zero mass, then its integral against that finite measure vanishes. -/
 private theorem integral_eq_zero_of_tsupport_subset_measure_zero
@@ -1465,7 +1484,7 @@ private theorem isLocallyFiniteMeasure_compatibleWeightedRecoveryMeasure
   rw [tsum_eq_sum hzero]
   -- Proof comment: the surviving prefix is finite, and every coordinate is already a finite
   -- measure on `E`.
-  simpa [measure_lt_top]
+  simp [measure_lt_top]
 
 /-- The recovered measure from a compatible weighted sequence is Radon. -/
 private theorem isRadonMeasure_compatibleWeightedRecoveryMeasure
@@ -1474,7 +1493,7 @@ private theorem isRadonMeasure_compatibleWeightedRecoveryMeasure
     (hu : compactPieceWeightedCompatible K u) :
     IsRadonMeasure (compatibleWeightedRecoveryMeasure u) := by
   -- Local instance justification (proof-local temporary data): the Radon owner law uses local finiteness of this particular recovered measure.
-  letI : IsLocallyFiniteMeasure (compatibleWeightedRecoveryMeasure u) :=
+  let : IsLocallyFiniteMeasure (compatibleWeightedRecoveryMeasure u) :=
     isLocallyFiniteMeasure_compatibleWeightedRecoveryMeasure K hu
   -- Proof comment: on locally compact Polish spaces, locally finite Borel measures are Radon.
   exact IsRadonMeasure.of_owner _
@@ -1500,7 +1519,7 @@ private theorem compactPieceWeightedCompatibility_exists_preimage
       (tsupport_smul_subset_right g (annulusWeight K n)).trans
         (annulusWeight_tsupport_subset K n)
   -- Local instance justification (proof-local temporary data): integrability of the compactly supported test uses local finiteness of this constructed recovery measure.
-  letI : IsLocallyFiniteMeasure (compatibleWeightedRecoveryMeasure u) :=
+  let : IsLocallyFiniteMeasure (compatibleWeightedRecoveryMeasure u) :=
     IsRadonMeasure.locallyFinite (isRadonMeasure_compatibleWeightedRecoveryMeasure K hu)
   have hfInt : Integrable f (compatibleWeightedRecoveryMeasure u) := f.integrable
   have htailZero :
@@ -1590,10 +1609,10 @@ private theorem compactPieceRadonProduct_polish
     (K : CompactExhaustion E) :
     PolishSpace ((n : ℕ) → MeasureTheory.FiniteMeasure ↥(K n)) := by
   -- Local instance justification (proof-local temporary data): each factor uses the compactness proof of its exhaustion piece.
-  letI : ∀ n : ℕ, CompactSpace ↥(K n) := fun n ↦
+  let : ∀ n : ℕ, CompactSpace ↥(K n) := fun n ↦
     isCompact_iff_compactSpace.mp (K.isCompact n)
   -- Local instance justification (proof-local temporary data): the closedness of each exhaustion piece proves Polishness of the corresponding factor carrier.
-  letI : ∀ n : ℕ, PolishSpace ↥(K n) := fun n ↦
+  let : ∀ n : ℕ, PolishSpace ↥(K n) := fun n ↦
     (K.isCompact n).isClosed.polishSpace
   -- Proof comment: each compact exhaustion piece contributes a Polish finite-measure factor, and
   -- countable products of Polish spaces remain Polish.

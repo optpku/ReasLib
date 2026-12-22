@@ -146,37 +146,3 @@ end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 end
 
 end
-
-
-section
-
-
-noncomputable section
-
-open Bundle Manifold Set Filter
-open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
-  [hNonempty : Nonempty M] [SigmaCompactSpace M]
-  {a b : ℝ}
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] hBoundary hT2 hCompact hNonempty
-  [SigmaCompactSpace M] in
-def HasBoundaryIsotopyVelocityExtension (a b : ℝ) : Prop :=
-  ∀ γ : ℝ → DifferentialGeometry.Topology.freeLoop M,
-    (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
-    (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →
-    (∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) →
-    LoopFamilyVelocityExtension (I := I) a b γ
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-end
-
-end

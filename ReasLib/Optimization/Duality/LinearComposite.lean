@@ -66,6 +66,7 @@ theorem graphOn_convex
   rw [graphOn_eq_linearMap_graph]
   exact (LinearMap.graph A).convex
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] in
 /-- The origin lies in the graph of `A`. -/
 private theorem zero_mem_graphOn
     (A : E →ₗ[ℝ] V) :
@@ -83,7 +84,7 @@ theorem graphIndicator_proper
     by_cases hxz : xz ∈ Set.univ.graphOn A
     · simp [extendedIndicator, hxz]
     · simp [extendedIndicator, hxz]
-  · exact ⟨0, by simpa [effective_domain_extendedIndicator] using zero_mem_graphOn A⟩
+  · exact ⟨0, by simp [effective_domain_extendedIndicator]⟩
 
 /-- The graph indicator is convex because the graph of `A` is convex. -/
 theorem graphIndicator_convex
@@ -298,7 +299,7 @@ underlying dual variable. -/
   apply LinearMap.ext
   intro xz
   -- Expand both graph-dual evaluations pointwise and regroup the real terms.
-  simp [graphDual_apply, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  simp [graphDual_apply, sub_eq_add_neg, add_comm]
 
 /-- The support function of the graph constraint is exactly the indicator
 of the graph-dual range. -/
@@ -339,13 +340,13 @@ theorem neg_mem_graphDualRange_iff
   · rintro ⟨y, hy⟩
     refine ⟨-y, ?_⟩
     calc
-      graphDual A (-y) = -graphDual A y := by simpa using graphDual_neg A y
-      _ = ψ := by simpa [hy]
+      graphDual A (-y) = -graphDual A y := by simp
+      _ = ψ := by simp [hy]
   · rintro ⟨y, hy⟩
     refine ⟨-y, ?_⟩
     calc
-      graphDual A (-y) = -graphDual A y := by simpa using graphDual_neg A y
-      _ = -ψ := by simpa [hy]
+      graphDual A (-y) = -graphDual A y := by simp
+      _ = -ψ := by simp [hy]
 
 /-- Subtracting the graph functional from the block objective gives the split
 Lagrangian at the corresponding multiplier. -/
@@ -388,10 +389,10 @@ theorem negConjugate_splitObjective_graphDual_eqDualObjective
           constructor
           · rintro ⟨xz, rfl⟩
             refine ⟨xz, ?_⟩
-            simpa using splitObjective_sub_graphDual_eq_lagrangian f g A h_problem y xz
+            simp
           · rintro ⟨xz, rfl⟩
             refine ⟨xz, ?_⟩
-            simpa using splitObjective_sub_graphDual_eq_lagrangian f g A h_problem y xz
+            simp
     _ = dual_based_proximal_gradient_lagrange_dual_objective f g A y := by
       symm
       simpa only [dual_based_proximal_gradient_lagrangian_apply] using
@@ -415,7 +416,7 @@ theorem splitGraphFenchelDualObjective_onGraphDual
     negConjugate_splitObjective_graphDual_eqDualObjective f g A h_problem]
   have hneg_mem : -graphDual A y ∈ Set.range (graphDual A) := by
     refine ⟨-y, ?_⟩
-    simpa using graphDual_neg A y
+    simp
   simp [extendedIndicator, hneg_mem]
 
 /-- Away from the graph-dual range, the unrestricted Fenchel dual
@@ -463,42 +464,6 @@ theorem splitGraphFenchelDualProblemValue_eqLagrangeDualProblemValue
     rw [← splitGraphFenchelDualObjective_onGraphDual f g A h_problem y]
     exact le_sSup ⟨graphDual A y, rfl⟩
 
-/-- The primal-space linear-composite Lagrange dual objective agrees with the algebraic-dual objective
-evaluated at the Riesz image `toDualMap ℝ V y`. -/
-private theorem primalDualObjective_eqDualOwner
-    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) (y : V) :
-    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
-      dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V y) := by
-  -- Rewrite the primal-space formula through the canonical dual-space owner.
-  calc
-    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
-        -dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V y) -
-          dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V y) := by
-          rw [dual_based_proximal_gradient_lagrange_dual_objective_primal_apply,
-            ← dual_based_proximal_gradient_dual_F_primal_apply (f := f) (A := A) (y := y),
-            ← dual_based_proximal_gradient_dual_G_primal_apply (g := g) (y := y)]
-    _ =
-        dual_based_proximal_gradient_lagrange_dual_objective
-          f g A (toDualMap ℝ V y) := by
-          rw [dual_based_proximal_gradient_lagrange_dual_objective_apply,
-            dual_based_proximal_gradient_dual_F_term_apply,
-            dual_based_proximal_gradient_dual_G_term_apply]
-
-/-- Every primal-space dual value is bounded above by the linear-composite
-dual supremum. -/
-private theorem primalDualObjective_leDualProblemValue
-    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) (y : V) :
-    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y ≤
-      dual_based_proximal_gradient_lagrange_dual_problem_value f g A := by
-  -- Compare the primal-space value with the defining supremum of the canonical dual owner.
-  rw [dual_based_proximal_gradient_lagrange_dual_problem_value_eq_sSup]
-  calc
-    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
-        dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V y) :=
-      primalDualObjective_eqDualOwner f g A y
-    _ ≤ sSup (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A)) := by
-      exact le_sSup ⟨toDualMap ℝ V y, rfl⟩
-
 /-- Riesz representation transports the canonical dual-space value back
 to the primal-space linear-composite Lagrange dual objective. -/
 private theorem primalDualObjective_eqDualOwner_ofDual
@@ -518,7 +483,7 @@ private theorem primalDualObjective_eqDualOwner_ofDual
   calc
     dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
         dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V y) :=
-      primalDualObjective_eqDualOwner f g A y
+      primalDualObjective_eq_dualOwner f g A y
     _ = dual_based_proximal_gradient_lagrange_dual_objective f g A yDual := by
       rw [hyDual]
 
@@ -702,7 +667,7 @@ lemma _root_.shifted_objective_gap_ge_half_sigma_sqdist_of_mem_primal_argmax
     rw [show φ z = f z + (((-inner ℝ z (A.adjoint yBar) : ℝ) : EReal)) by
       simp [φ, sub_eq_add_neg],
       EReal.toReal_add hz_top hz_bot (EReal.coe_ne_top _) (EReal.coe_ne_bot _)]
-    simp [EReal.coe_toReal hz_top hz_bot, sub_eq_add_neg]
+    simp [sub_eq_add_neg]
   have hstrongShift :
       StrongConvexOn (effective_domain φ) (σ : ℝ) (fun z ↦ (φ z).toReal) := by
     refine ⟨?_, ?_⟩
@@ -1150,7 +1115,7 @@ theorem exists_isGreatest_dual
         calc
           dual_based_proximal_gradient_lagrange_dual_objective_primal f g A yBar =
               dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V yBar) :=
-            primalDualObjective_eqDualOwner f g A yBar
+            primalDualObjective_eq_dualOwner f g A yBar
           _ =
               fenchel_dual_objective
                 (admm_objective f g)
@@ -1240,7 +1205,7 @@ theorem exists_isGreatest_dual
       calc
         dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =
             dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap ℝ V y) :=
-          primalDualObjective_eqDualOwner f g A y
+          primalDualObjective_eq_dualOwner f g A y
         _ =
             fenchel_dual_objective
               (admm_objective f g)
@@ -1310,7 +1275,7 @@ private theorem dualBasedDualProblemValue_finite
     have hle :
         dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y0 ≤
           dual_based_proximal_gradient_lagrange_dual_problem_value f g A := by
-      exact primalDualObjective_leDualProblemValue f g A y0
+      exact dualObjective_le_dualProblemValue f g A y0
     intro hbot
     rw [hbot] at hle
     exact hdualValue_ne_bot (le_bot_iff.mp hle)

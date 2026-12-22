@@ -62,12 +62,12 @@ lemma independentRadiusFirstResiduals_hasDerivAt (θ : ℝ × ℝ × ℝ) :
   have hp : HasDerivAt p (θ.1 * θ.2.1) 0 := by
     have h := ((hP.mul hb).mul hX).const_add 2
     apply h.congr_deriv
-    · simp [p, P, b, X]
+    · simp [P, b, X]
       ring
   have hh : HasDerivAt h (θ.1 * θ.2.2) 0 := by
     have h' := ((hJ.mul hb).mul hX).const_add 1
     apply h'.congr_deriv
-    · simp [h, J, b, X]
+    · simp [J, b, X]
       ring
   have hB : HasDerivAt B (2 * θ.1) 0 := by
     have h' := ((hb.mul hX).const_mul 2).add (hX.pow 2) |>.const_add 1
@@ -86,7 +86,7 @@ lemma independentRadiusFirstResiduals_hasDerivAt (θ : ℝ × ℝ × ℝ) :
     have h' := ((hb.mul hX).const_add 1).pow 2 |>.add
       ((hp.mul (hX.pow 2)).mul ((hb.add hX).pow 2))
     apply h'.congr_deriv
-    · simp [C, b, X, p, P]
+    · simp [b, X, p, P]
   have hB0 : B 0 ≠ 0 := by simp [B, b, X]
   have hC0 : C 0 ≠ 0 := by simp [C, b, X, p, P]
   have ha : HasDerivAt a (θ.1 * (2 * θ.2.2 + θ.2.1 - 2)) 0 := by
@@ -94,14 +94,14 @@ lemma independentRadiusFirstResiduals_hasDerivAt (θ : ℝ × ℝ × ℝ) :
       (((((hh.mul (hp.pow 2)).mul (hX.pow 2)).mul ((hb.add hX).pow 2)).div hC hC0)) |>.add
       ((hasDerivAt_const (x := (0 : ℝ)) (c := (1 : ℝ))).div hB hB0)
     apply h'.congr_deriv
-    · simp [a, b, P, J, X, p, h, B, C]
+    · simp [b, P, J, X, p, h, B, C]
       ring
   have hc : HasDerivAt c (-4 * θ.1) 0 := by
     have h' := (hasDerivAt_const (x := (0 : ℝ)) (c := (1 : ℝ))).div hB hB0 |>.sub
       (((((hh.mul hp).mul hX).mul (hb.add hX)).mul
         ((hb.mul hX).const_add 1)).div hC hC0)
     apply h'.congr_deriv
-    · simp [c, b, P, J, X, p, h, B, C]
+    · simp [b, P, J, X, p, h, B, C]
       ring
   have hd : HasDerivAt d (-2 * θ.1) 0 := by
     have hterm := (hh.mul (((hb.mul hX).const_add 1).pow 2)).div hC hC0
@@ -142,7 +142,7 @@ lemma independentRadiusFirstGradientResiduals_hasDerivAt (θ : ℝ × ℝ × ℝ
   have hp : HasDerivAt p (θ.1 * θ.2.1) 0 := by
     have h' := ((hP.mul hb).mul hX).const_add 2
     apply h'.congr_deriv
-    · simp [p, P, b, X]
+    · simp [P, b, X]
       ring
   have hB : HasDerivAt B (2 * θ.1) 0 := by
     have h' := ((hb.mul hX).const_mul 2).add (hX.pow 2) |>.const_add 1

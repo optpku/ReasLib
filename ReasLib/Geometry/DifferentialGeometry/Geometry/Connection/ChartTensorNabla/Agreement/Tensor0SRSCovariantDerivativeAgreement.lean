@@ -41,31 +41,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem tensorRSCovariantDerivative_zeroS_unit_eval
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (σ : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun y : M => TensorRSSpace 0 s I y)⟯)
-    (x : M) (v : TangentSpace I x) :
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
-          (fun y : M => σ y) x v)
-        (unitZeroSec (I := I) (M := M) x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-        (fun y : M =>
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from σ y)
-            (unitZeroSec (I := I) (M := M) y))
-        x v := by
-  classical
-  rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 s
-    (LeviCivita (I := I) g) σ (unitZeroSec (I := I) (M := M)) x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitZeroSec (I := I) (M := M) y) x v) = 0 from
-    tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
-  rw [map_zero, sub_zero]
-
 noncomputable def unitScalarRSLift {s : ℕ} (x : M) (T : Tensor0SSpace s I x) :
     TensorRSSpace 0 s I x :=
   TensorRSSpace.ofCLM

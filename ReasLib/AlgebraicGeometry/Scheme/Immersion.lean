@@ -36,7 +36,7 @@ private theorem surjectiveOnStalks_of_locallySurjective_structureMap
       (LocallyRingedSpace.Hom.commRingSheafPushforwardMap f.toLRSHom)) :
     SurjectiveOnStalks f := by
   refine ⟨fun x ↦ ?_⟩
-  letI := TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
+  let := TopCat.Presheaf.stalkPushforward.stalkPushforward_iso_of_isInducing
     CommRingCat hf.isInducing X.presheaf x
   have hstalk := (TopCat.Presheaf.locally_surjective_iff_surjective_on_stalks
     f.toPshHom.c).mp hsurj (f x)
@@ -52,7 +52,7 @@ theorem Scheme.Hom.isClosedImmersion_of_toLRSHom
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : LocallyRingedSpace.IsClosedImmersion f.toLRSHom) : IsClosedImmersion f := by
   have hclosed : Topology.IsClosedEmbedding f := hf.isClosedEmbedding
-  letI := surjectiveOnStalks_of_locallySurjective_structureMap
+  let := surjectiveOnStalks_of_locallySurjective_structureMap
     f hclosed.isEmbedding hf.toIsLocallySurjective
   exact ⟨hclosed⟩
 
@@ -81,7 +81,7 @@ theorem of_isClosedEmbedding_of_isLocallySurjective
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hf_base : Topology.IsClosedEmbedding f)
     (hf_surj : Sheaf.IsLocallySurjective f.commRingSheafPushforwardMap) :
     IsClosedImmersion f := by
-  letI := surjectiveOnStalks_of_locallySurjective_structureMap f hf_base.isEmbedding hf_surj
+  let := surjectiveOnStalks_of_locallySurjective_structureMap f hf_base.isEmbedding hf_surj
   exact ⟨hf_base⟩
 
 /-- A topological closed embedding together with surjectivity on all stalks is a closed

@@ -48,16 +48,11 @@ theorem exists_spherical_cover_of_admits_constant_positive_sectional_curvature
   have hp : IsCoveringMap p :=
     (Riemannian.Topology.UniversalCover.proj_isCoveringMap (X := M)).comp_homeomorph
       d.toHomeomorph
-  have hproj : Function.Surjective
-      (Riemannian.Topology.UniversalCover.proj : Riemannian.Topology.UniversalCover M → M) := by
+  have hs : Function.Surjective p := by
     let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-    intro x
-    exact ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
-  have hs : Function.Surjective p := hproj.comp d.surjective
+    exact (Riemannian.Topology.UniversalCover.proj_surjective (X := M)).comp d.surjective
   have hl : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p :=
-    DifferentialGeometry.isLocalDiffeomorph_comp
-      (Riemannian.Topology.UniversalCover.proj_localDiffeo (I := 𝓡 3) (M := M))
-      d.isLocalDiffeomorph
+    Riemannian.Topology.UniversalCover.proj_comp_localDiffeo d
   exact ⟨⟨p, hp, hs, hl⟩,
     finite_fundamentalGroup_of_compact_simplyConnected_cover p hp hs⟩
 

@@ -83,7 +83,7 @@ private theorem backward_flow_limit_cutoff_flux_integrable_and_tendsto
     obtain ⟨C, hC⟩ := hconv t ht
     refine ⟨C, fun i => ?_⟩
     rw [hC i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric _ i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric _ i
   have hm : Integrable (fun z => ρ z * u z.1 z.2)
       (μ.prod (riemannianVolumeMeasure (I := I) (M := L.M) g)) :=
     integrable_backward_flow_limit_perelmanDensity F hF p tau htau q L hescape Phi

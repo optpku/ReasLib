@@ -84,6 +84,7 @@ lemma massTendstoOfLiminfLimsup {a : ℕ → NNReal} {m : NNReal}
   -- lower bound and the standard liminf/limsup squeeze theorem finishes.
   exact tendsto_of_le_liminf_of_limsup_le hInf hSup hBound ⟨0, by simp⟩
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- Integrating against the normalized probability measure rewrites as
 dividing the original integral by the total mass. -/
 private lemma integralNormalize_eq_invMass_mul_integral
@@ -109,7 +110,7 @@ lemma tendsto_of_forall_bounded_lipschitz_integral_tendsto
   · suffices ∀ [Nonempty E], Tendsto μs atTop (𝓝 μ) from @this hE
     intro _
     have hone_bdd : Bornology.IsBounded (range fun _ : E ↦ (1 : ℝ)) := by
-      simpa [Set.range_const] using (Bornology.isBounded_singleton (1 : ℝ))
+      simp [Set.range_const]
     have hmassReal :
         Tendsto (fun n ↦ ∫ x, (1 : ℝ) ∂(μs n : Measure E)) atTop
           (𝓝 (∫ x, (1 : ℝ) ∂(μ : Measure E))) :=
@@ -156,7 +157,7 @@ lemma tendsto_of_forall_bounded_lipschitz_integral_tendsto
     have hconst : μs = fun _ : ℕ ↦ μ := by
       funext n
       rw [hzero (μs n), hzero μ]
-    simpa [hconst] using (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ μ) atTop (𝓝 μ))
+    simp [hconst]
 
 /-- If the total masses converge to a nonzero limit mass, then the
 finite measures are eventually nonzero. -/
@@ -168,6 +169,7 @@ lemma eventually_ne_zero_of_tendsto_mass_nonzero
     hmass (isOpen_compl_singleton.mem_nhds (μ.mass_nonzero_iff.mpr hμ))
   exact hmass_ne.mono fun n hn ↦ (μs n).mass_nonzero_iff.mp hn
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- Total-mass convergence uniformly bounds the mass of every fixed set
 along the sequence. -/
 private lemma isBoundedUnderApplyOfMassTendsto
@@ -178,6 +180,7 @@ private lemma isBoundedUnderApplyOfMassTendsto
   filter_upwards [hmass (Iio_mem_nhds (by simp : μ.mass < μ.mass + 1))] with n hn
   exact le_trans ((μs n).apply_le_mass s) hn.le
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- An `ENNReal` liminf lower bound on a fixed set converts to the
 corresponding `NNReal` inequality for finite measures. -/
 private lemma finiteMeasureApply_le_liminf_of_measureApply_le_liminf
@@ -203,6 +206,7 @@ private lemma finiteMeasureApply_le_liminf_of_measureApply_le_liminf
     simpa [hAux] using h''
   exact ENNReal.coe_le_coe.mp h'
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- An `ENNReal` limsup upper bound on a fixed set converts to the
 corresponding `NNReal` inequality for finite measures. -/
 private lemma finiteMeasureLimsup_le_of_measureLimsup_le
@@ -374,7 +378,7 @@ private lemma openConditionOfMassTendstoAndClosedCondition
     ∀ G : Set E, IsOpen G → μ G ≤ liminf (fun n ↦ μs n G) atTop := by
   by_cases hμ : μ = 0
   · intro G hG
-    simpa [hμ] using (show (0 : NNReal) ≤ liminf (fun n ↦ μs n G) atTop from bot_le)
+    simp [hμ]
   · have hE : Nonempty E := by
       by_contra hE
       exact hμ (toMeasure_injective <|
@@ -391,8 +395,7 @@ private lemma openConditionOfMassTendstoAndClosedCondition
     have hNormalizeMass :
         Tendsto (fun n ↦ ((μs n).normalize.toFiniteMeasure).mass) atTop
           (𝓝 ((μ.normalize.toFiniteMeasure).mass)) := by
-      simpa [ProbabilityMeasure.mass_toFiniteMeasure] using
-        (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (1 : NNReal)) atTop (𝓝 1))
+      simp [ProbabilityMeasure.mass_toFiniteMeasure]
     have hOpenNorm :
         μ.normalize G ≤ liminf (fun n ↦ (μs n).normalize G) atTop := by
       exact finiteMeasureApply_le_liminf_of_measureApply_le_liminf
@@ -456,8 +459,7 @@ private lemma closedConditionOfMassTendstoAndOpenCondition
     have hNormalizeMass :
         Tendsto (fun n ↦ ((μs n).normalize.toFiniteMeasure).mass) atTop
           (𝓝 ((μ.normalize.toFiniteMeasure).mass)) := by
-      simpa [ProbabilityMeasure.mass_toFiniteMeasure] using
-        (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (1 : NNReal)) atTop (𝓝 1))
+      simp [ProbabilityMeasure.mass_toFiniteMeasure]
     have hClosedNorm :
         limsup (fun n ↦ (μs n).normalize F) atTop ≤ μ.normalize F := by
       exact finiteMeasureLimsup_le_of_measureLimsup_le
@@ -542,6 +544,7 @@ private lemma closedConditionOfTendsto {μs : ℕ → FiniteMeasure E} {μ : Fin
       exact hF''
     exact_mod_cast hObs
 
+omit [BorelSpace E] in
 /-- For a sequence of subprobability measures, the mass liminf and closed-set limsup
 bounds force convergence of the total masses. -/
 private lemma massTendstoOfClosedCondition {μs : ℕ → FiniteMeasure E} {μ : FiniteMeasure E}
@@ -633,6 +636,7 @@ private lemma nullBoundaryConditionOfOpenCondition
   have hBound : atTop.IsBoundedUnder (· ≤ ·) (fun n ↦ μs n A) := hApplyBound A
   exact massTendstoOfLiminfLimsup hBound hLower hUpper
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- A frontier point of a closed-ray superlevel set is either a level
 point or a discontinuity point of the function. -/
 private lemma frontier_preimageIci_subset_preimage_level_union_discontinuity
@@ -676,6 +680,7 @@ private lemma frontier_preimageIci_subset_preimage_level_union_discontinuity
         exact False.elim <| (mem_frontier_iff_notMem_interior hxMem).1 hx hxInterior
   · exact Or.inr hcont
 
+omit [BorelSpace E] in
 /-- If both the relevant level set and the discontinuity set are
 `μ`-null, then the corresponding closed-ray superlevel set is a `μ`-continuity set. -/
 private lemma nullBoundary_superlevel_of_atomFree
@@ -715,6 +720,7 @@ private lemma tendstoMeasureReal_superlevel_of_nullBoundaryCondition
     exact nullBoundary_superlevel_of_atomFree (μ := μ) hdisc hlevel
   exact (NNReal.tendsto_coe).2 htail
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- The real-valued superlevel-mass function
 `t ↦ ν.real {x | t ≤ g x}` is measurable on every bounded interval. -/
 private lemma aestronglyMeasurable_measureReal_superlevel
@@ -728,6 +734,7 @@ private lemma aestronglyMeasurable_measureReal_superlevel
   simpa [measureReal_def] using
     (Measurable.ennreal_toReal hmeas).aestronglyMeasurable
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- A uniform bound on the total mass bounds every real-valued
 superlevel mass on the same interval. -/
 private lemma ae_norm_measureReal_superlevel_le_of_mass_le
@@ -743,6 +750,7 @@ private lemma ae_norm_measureReal_superlevel_le_of_mass_le
   simpa [Real.norm_eq_abs, abs_of_nonneg measureReal_nonneg, abs_of_nonneg hC_nonneg] using
     htail.trans hmass
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- Layer-cake rewrites the integral of a bounded nonnegative measurable
 function as the integral of its real-valued superlevel masses over `Set.Ioc 0 M`. -/
 private lemma integral_eq_integral_Ioc_measureReal_superlevel
@@ -763,6 +771,7 @@ private lemma integral_eq_integral_Ioc_measureReal_superlevel
     hg_int.integral_eq_integral_Ioc_meas_le
       (Eventually.of_forall hg_nonneg) (Eventually.of_forall hg_upper)
 
+omit [MetricSpace E] [BorelSpace E] in
 /-- A bounded nonnegative measurable function is determined by its
 superlevel measures on `Set.Ioc 0 M`, so almost-everywhere convergence of those real-valued
 superlevel masses plus a uniform mass bound yields convergence of the integrals. -/
@@ -903,7 +912,6 @@ lemma tendsto_integral_of_null_discontinuity_of_null_boundary
         exact pos_iff_ne_zero.mpr <| by
           simpa [FiniteMeasure.ennreal_coeFn_eq_coeFn_toMeasure] using hlevel
       exact ht (by
-        change t ∈ atoms
         simpa [atoms] using hlevel_pos)
     -- Proof comment: outside the countable exceptional set of atom levels, each superlevel set is
     -- a `μ`-continuity set, so the hypothesis gives convergence of its real mass.
@@ -926,13 +934,13 @@ lemma tendsto_integral_of_null_discontinuity_of_null_boundary
     -- Proof comment: shifting by the constant `R` isolates the mass term of `μs n`.
     dsimp [g]
     rw [integral_add (hf_int_μs n) (integrable_const R), integral_const]
-    simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+    simp [smul_eq_mul, mul_comm]
   have hShift_μ :
       ∫ x, g x ∂(μ : Measure E) =
         ∫ x, f x ∂(μ : Measure E) + R * (μ : Measure E).real Set.univ := by
     dsimp [g]
     rw [integral_add hf_int_μ (integrable_const R), integral_const]
-    simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+    simp [smul_eq_mul, mul_comm]
   have hmassScaled :
       Tendsto (fun n ↦ R * (μs n : Measure E).real Set.univ) atTop
         (𝓝 (R * (μ : Measure E).real Set.univ)) := by
@@ -1228,6 +1236,7 @@ variable {E₁ : Type u} {E₂ : Type v}
 variable [MeasurableSpace E₁] [MetricSpace E₁] [BorelSpace E₁]
 variable [MeasurableSpace E₂] [MetricSpace E₂] [BorelSpace E₂]
 
+omit [MeasurableSpace E₁] [BorelSpace E₁] [MeasurableSpace E₂] [BorelSpace E₂] in
 /-- Composing a bounded continuous test function with `φ` introduces no discontinuities outside
 the discontinuity set of `φ`. -/
 private lemma compDiscontinuitySet_subset (φ : E₁ → E₂) (f : E₂ →ᵇ ℝ) :

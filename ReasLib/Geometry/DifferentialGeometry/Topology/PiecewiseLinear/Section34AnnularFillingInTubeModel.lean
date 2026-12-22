@@ -87,7 +87,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-
 theorem section34_annular_filling_boundary_carries_generators
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
@@ -112,8 +111,8 @@ theorem section34_annular_filling_boundary_carries_generators
   have hgen := piercing_generators_of_essential_second hprep hpack e hi hess
   have hFS := hFT.trans
     ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
-  exact ⟨hgen.2.1.mono_of_isPathConnected hF.ends_nonempty.1 hJF hFT hpath,
-    hgen.1.mono_of_isPathConnected hF.ends_nonempty.1 hJF hFS hpath⟩
+  exact ⟨hgen.2.1.mono_of_isPathConnected hF.boundaries_nonempty.1 hJF hFT hpath,
+    hgen.1.mono_of_isPathConnected hF.boundaries_nonempty.1 hJF hFS hpath⟩
 
 theorem exists_section34_empty_annular_filling_in_tube_model
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁

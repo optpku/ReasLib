@@ -45,11 +45,11 @@ theorem integralSingularTwoSetSmallChains_decompose (n : ℕ) (A B : Set X)
 
 /-- The original map of pairs (B, B ∩ A) → (X,A). -/
 theorem subspaceIntersection_mapsTo (A B : Set X) :
-    MapsTo (singularSubspaceInclusion B) (subspaceIntersection A B) A := fun _ h => h
+    MapsTo (singularSubspaceInclusion B) (Set.subspaceIntersection A B) A := fun _ h => h
 
 /-- The SAME original pair square factors through the two-set small complex. -/
 theorem integralSingularTwoSetSmall_square (A B : Set X) :
-    integralSingularChainMap (singularSubspaceInclusion (subspaceIntersection A B)) ≫
+    integralSingularChainMap (singularSubspaceInclusion (Set.subspaceIntersection A B)) ≫
       integralSingularChainToSmall (twoSetCover A B) true =
         integralSingularChainMap (singularPairRestriction (singularSubspaceInclusion B)
           (subspaceIntersection_mapsTo A B)) ≫ integralSingularChainToSmall (twoSetCover A B) false := by

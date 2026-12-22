@@ -25,6 +25,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import ReasLib.LinearAlgebra.Matrix.Euclidean.Adjoint
 
 /-!
 # Reduced gradients by elimination of basic variables
@@ -236,25 +237,6 @@ theorem reducedMultiplier_eq
           Matrix (Fin nB) (Fin nB) ℝ)
         (partialGradientB f (xBMap xN) xN) :=
   rfl
-
-/-- Pairing against `Aᵀ g_B` is the same as
-pairing `g_B` against `A v`. -/
-private lemma inner_toEuclideanLin_transpose_apply
-    (A : Matrix (Fin nB) (Fin nN) ℝ) (gB : EuclideanSpace ℝ (Fin nB)) (v : EuclideanSpace ℝ (Fin nN)) :
-    inner ℝ (Matrix.toEuclideanLin A.transpose gB) v =
-      inner ℝ gB (Matrix.toEuclideanLin A v) := by
-  have hadj : LinearMap.adjoint (Matrix.toEuclideanLin A.transpose) = Matrix.toEuclideanLin A := by
-    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using
-      (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := A.transpose)).symm
-  -- Rewrite the transpose action through the adjoint of `Matrix.toEuclideanLin A.transpose`.
-  calc
-    inner ℝ (Matrix.toEuclideanLin A.transpose gB) v
-        = inner ℝ gB ((Matrix.toEuclideanLin A.transpose).adjoint v) := by
-            symm
-            simpa using
-              (LinearMap.adjoint_inner_right (Matrix.toEuclideanLin A.transpose) gB v)
-    _ = inner ℝ gB (Matrix.toEuclideanLin A v) := by
-          rw [hadj]
 
 /-- The matrix `basicVariableJacobian`
 acts by the derivative of the basic-variable map. -/
@@ -622,8 +604,8 @@ lemma lagrangianPartialGradientB_eq
                 (((constraintJacobianB c xB xN).transpose) : Matrix (Fin nB) (Fin nB) ℝ)
                 lam)) u := by
               simpa [InnerProductSpace.toDual_apply_apply, real_inner_comm] using
-                (inner_toEuclideanLin_transpose_apply
-                  (constraintJacobianB c xB xN) lam u).symm
+                Matrix.inner_matrix_action_eq_inner_transpose_action
+                  (constraintJacobianB c xB xN) lam u
     rw [hDerivative] at hPair
     simpa using hPair.hasGradientAt
   have hLagrangianGrad :
@@ -752,8 +734,8 @@ lemma lagrangianPartialGradientN_eq
                 (((constraintJacobianN c xB xN).transpose) : Matrix (Fin nN) (Fin nB) ℝ)
                 lam)) u := by
               simpa [InnerProductSpace.toDual_apply_apply, real_inner_comm] using
-                (inner_toEuclideanLin_transpose_apply
-                  (constraintJacobianN c xB xN) lam u).symm
+                Matrix.inner_matrix_action_eq_inner_transpose_action
+                  (constraintJacobianN c xB xN) lam u
     rw [hDerivative] at hPair
     simpa using hPair.hasGradientAt
   have hLagrangianGrad :
@@ -1014,8 +996,7 @@ theorem reducedGradient_eq_partialGradientN_add_basicVariableContribution
                         Matrix (Fin nN) (Fin nB) ℝ)
                       (partialGradientB f (xBMap xN) xN))
                     v := by
-                      symm
-                      exact inner_toEuclideanLin_transpose_apply
+                      exact Matrix.inner_matrix_action_eq_inner_transpose_action
                         (basicVariableJacobian xBMap xN)
                         (partialGradientB f (xBMap xN) xN)
                         v

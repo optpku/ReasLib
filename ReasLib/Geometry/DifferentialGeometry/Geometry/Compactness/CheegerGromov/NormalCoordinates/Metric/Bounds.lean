@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -293,25 +294,6 @@ theorem koszul_vec_pair_le
           ‖z - y‖ * ‖v‖ * ‖w‖ := by
       ring
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-private theorem fderiv_eval3
-    {G : E → E →L[Real] E →L[Real] Real} {q : E}
-    (hG : DifferentiableAt Real (fderiv Real G) q)
-    (d u v w : E) :
-    fderiv Real (fun p ↦ fderiv Real G p u v w) q d =
-      fderiv Real (fderiv Real G) q d u v w := by
-  have hu : HasFDerivAt (fun _ : E ↦ u) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) u
-  have hv : HasFDerivAt (fun _ : E ↦ v) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) v
-  have hw : HasFDerivAt (fun _ : E ↦ w) 0 q :=
-    hasFDerivAt_const (𝕜 := Real) (x := q) w
-  have hfirst := hG.hasFDerivAt.clm_apply hu
-  have hsecond := hfirst.clm_apply hv
-  have hthird := hsecond.clm_apply hw
-  have happ := DFunLike.congr_fun hthird.fderiv d
-  simpa using happ
-
 omit [NeZero (Module.finrank Real E)] in
 theorem koszul_vec_lip_on
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
@@ -387,7 +369,7 @@ theorem koszul_vec_lip_on
     have hFbound : ∀ q ∈ U, ‖fderiv Real F q‖ ≤ C := by
       intro q hq
       refine ContinuousLinearMap.opNorm_le_bound _ hC fun d ↦ ?_
-      rw [fderiv_eval3 (hdiffD q hq) d u a b]
+      rw [Geometry.Riemannian.NormalCoordinates.Internal.fderiv_eval3 (hdiffD q hq) d u a b]
       have hdu :
           iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E) =
             fderiv Real (fderiv Real G) q d u := by

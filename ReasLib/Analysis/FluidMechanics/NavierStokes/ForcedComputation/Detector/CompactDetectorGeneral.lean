@@ -17,7 +17,7 @@ open ShearFlows Set
 open scoped ContDiff
 
 def centerShift (p : Plane) : Plane :=
-  letI := ShearFlows.fourAtLeastTwo
+  letI := Numerals.fourAtLeastTwo
   p - ![1 / 4, 1 / 4]
 
 theorem reference_add_shift (p : Plane) : ![1 / 4, 1 / 4] + centerShift p = p := by

@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Segment.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.IntrinsicGeometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeOverlap
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.InjectivityRadiusDecay.Existence
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -114,22 +115,6 @@ structure IsFlowNoncollapsingScaleBound
     letI : T2Space (X.term i).M := (X.term i).t2
     (PointedFlowData.baseFlowBall (I := I) (X.term i)
       V.zero_mem V.radius V.radius_pos).IsKappaNoncollapsed V.kappa
-
-private lemma ofReal_add_mul {a b c : Real}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ENNReal.ofReal a * ENNReal.ofReal c +
-        ENNReal.ofReal b * ENNReal.ofReal c =
-      ENNReal.ofReal ((a + b) * c) := by
-  rw [← add_mul, ← ENNReal.ofReal_add ha hb,
-    ← ENNReal.ofReal_mul (add_nonneg ha hb)]
-
-private lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
-    s + 2 * s < 5 * s := by
-  nlinarith
-
-private lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
-    s < (5 * s) / 4 := by
-  nlinarith
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -440,7 +425,7 @@ noncomputable def flowInjOfVol
             ENNReal.ofReal sphereP * ENNReal.ofReal modelTwo :=
         add_le_add hVxUpper hPUpper
       _ = ENNReal.ofReal ((sphereB + sphereP) * modelTwo) :=
-        ofReal_add_mul hsphereB.le hsphereP
+        Internal.ofReal_add_mul hsphereB.le hsphereP
       _ = ENNReal.ofReal den := rfl
   have hVxFin : Vx ≠ ⊤ :=
     ne_top_of_le_ne_top
@@ -505,7 +490,7 @@ noncomputable def flowInjOfVol
       (intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
         (r₀ := s) (s := s) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint hK (by positivity) hfivePi hRm hlocalFive
-        hs (cheeger_gromov_taylor_fit hs) (cheeger_gromov_taylor_quarter hs))
+        hs (Internal.cheeger_gromov_taylor_fit hs) (Internal.cheeger_gromov_taylor_quarter hs))
   have hratio :
       ENNReal.ofReal ρ ≤
         ENNReal.ofReal (s / 2) * Vx / (Vx + P) := by

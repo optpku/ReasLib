@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstima
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.ChartBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.GradientProduct
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBoundFromH1
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
     tensorInnerPointwise_nonneg)
@@ -21,7 +22,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -53,12 +53,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
-    (x : X) :
-    (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
-    ← ofReal_norm x]
 
 private lemma norm_sq_map_neg_sum_add_sum_le
     {r' s' : ℕ} {X Y : Type*} [SeminormedAddCommGroup X]
@@ -399,7 +393,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
   have h_sq_to_lint : (eLpNorm TinnerSqrt 2 μ) ^ 2 =
       ∫⁻ b, (‖TinnerSqrt b‖ₑ : ℝ≥0∞) ^ 2 ∂μ :=
     DifferentialGeometry.Analysis.Integration.eLpNorm_two_sq_eq_lintegral_enorm_sq TinnerSqrt
-      (Sobolev.EquivalenceReverse.continuous_sqrt_g_inner_gradFun_self g
+      (Sobolev.Equivalence.continuous_g_norm_gradFun g
         (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
   have h_sq_bound : (eLpNorm TinnerSqrt 2 μ) ^ 2 ≤
       ENNReal.ofReal (C_sq * ‖S‖ ^ 2) := by

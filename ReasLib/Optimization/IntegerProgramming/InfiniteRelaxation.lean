@@ -44,16 +44,6 @@ class pure_integer_feasible_point (f : Fin q → ℝ) (x : (Fin q → ℝ) →�
   /-- The shifted weighted sum belongs to the integer lattice. -/
   lattice_mem : pure_integer_balance f x ∈ ℤ^q
 
-namespace pure_integer_feasible_point
-
-/-- A feasible point has lattice-valued shifted balance in the canonical vector form. -/
-theorem balance_mem_integerVectors {f : Fin q → ℝ} {x : (Fin q → ℝ) →₀ ℤ}
-    (hx : pure_integer_feasible_point f x) :
-    pure_integer_balance f x ∈ ℤ^q :=
-  hx.lattice_mem
-
-end pure_integer_feasible_point
-
 /-- The pure integer infinite relaxation consists of finitely supported integer assignments
 with nonnegative coefficients and shifted balance in the integer lattice. -/
 @[expose] def pure_integer_feasible_set (f : Fin q → ℝ) : Set ((Fin q → ℝ) →₀ ℤ) :=
@@ -124,25 +114,12 @@ class pure_integer_valid_function (f : Fin q → ℝ) (π : (Fin q → ℝ) → 
   one_le_sum : ∀ ⦃x : (Fin q → ℝ) →₀ ℤ⦄, x ∈ pure_integer_feasible_set f →
     1 ≤ x.sum (fun r n ↦ (n : ℝ) * π r)
 
-/-- A valid function satisfies the defining inequality on every feasible point. -/
-theorem pure_integer_valid_function_one_le_sum {f : Fin q → ℝ}
-    {π : (Fin q → ℝ) → ℝ} (hπ : pure_integer_valid_function f π)
-    {x : (Fin q → ℝ) →₀ ℤ} (hx : x ∈ pure_integer_feasible_set f) :
-    1 ≤ x.sum (fun r n ↦ (n : ℝ) * π r) :=
-  hπ.one_le_sum hx
-
 /-- A valid function is minimal when every valid function below it pointwise equals it. -/
 class pure_integer_minimal_valid_function (f : Fin q → ℝ) (π : (Fin q → ℝ) → ℝ)
     : Prop extends pure_integer_valid_function f π where
   /-- Pointwise domination by another valid function forces equality. -/
   eq_of_le : ∀ ⦃π' : (Fin q → ℝ) → ℝ⦄, pure_integer_valid_function f π' →
     (∀ r, π' r ≤ π r) → π' = π
-
-/-- A minimal valid function is valid. -/
-theorem pure_integer_minimal_valid_function_to_valid_function {f : Fin q → ℝ}
-    {π : (Fin q → ℝ) → ℝ} [hπ : pure_integer_minimal_valid_function f π] :
-    pure_integer_valid_function f π :=
-  inferInstance
 
 /-- A valid function bounded above pointwise by a minimal valid function equals it. -/
 theorem pure_integer_minimal_valid_function_eq_of_le {f : Fin q → ℝ}
@@ -209,7 +186,7 @@ lemma pure_integer_valid_function_lower_at_one {f : Fin q → ℝ}
             x.sum (fun s n ↦ (n : ℝ) * π s) := by
         simpa [ρ] using hsum_eq
       rw [hsum_eq']
-      exact pure_integer_valid_function_one_le_sum hπ hx
+      exact hπ.one_le_sum hx
     · -- Otherwise the changed value is exactly `1`.
       have hlt : 1 < π r := lt_of_not_ge hle
       by_cases hxr : x r = 0
@@ -229,7 +206,7 @@ lemma pure_integer_valid_function_lower_at_one {f : Fin q → ℝ}
               x.sum (fun s n ↦ (n : ℝ) * π s) := by
           simpa [ρ] using hsum_eq
         rw [hsum_eq']
-        exact pure_integer_valid_function_one_le_sum hπ hx
+        exact hπ.one_le_sum hx
       · -- If `x r ≠ 0`, then `x r ≥ 1`, so the contribution at `r` already gives the bound.
         have hr_mem : r ∈ x.support := by
           simpa [Finsupp.mem_support_iff] using hxr
@@ -260,9 +237,9 @@ theorem pure_integer_minimal_valid_function_le_one {f : Fin q → ℝ}
   have hρ_le : ∀ s, (if s = r then min (π r) 1 else π s) ≤ π s := by
     intro s
     by_cases hs : s = r
-    · rw [if_pos hs, hs]
+    · rw [ite_eq_left hs, hs]
       exact min_le_left _ _
-    · rw [if_neg hs]
+    · rw [ite_eq_right hs]
   have hEq :
       (fun s ↦ if s = r then min (π r) 1 else π s) = π :=
     pure_integer_minimal_valid_function_eq_of_le hπ hρ hρ_le
@@ -285,7 +262,7 @@ theorem pure_integer_minimal_valid_function_neg_f_eq_one {f : Fin q → ℝ}
         (Finsupp.single (-f) (1 : ℤ)).sum (fun r n ↦ (n : ℝ) * π r) = π (-f) := by
       simp
     rw [← hsum]
-    exact pure_integer_valid_function_one_le_sum hvalid
+    exact hvalid.one_le_sum
       (single_neg_f_mem_pure_integer_feasible_set f)
   have hle_one : π (-f) ≤ 1 := pure_integer_minimal_valid_function_le_one hπ (-f)
   exact le_antisymm hle_one hone_le
@@ -305,7 +282,7 @@ theorem pure_integer_valid_function_symmetry_lower_bound {f : Fin q → ℝ}
     · intro a ha b₁ b₂
       simp [Int.cast_add, add_mul]
   rw [← hsum]
-  exact pure_integer_valid_function_one_le_sum hπ
+  exact hπ.one_le_sum
     (pair_mem_pure_integer_feasible_set f r)
 
 /-- The symmetry condition requires the values at `r` and `-f - r` to sum to exactly one
@@ -396,9 +373,9 @@ theorem pure_integer_valid_functions_convex {f : Fin q → ℝ} :
   · -- The defining inequality is linear in the coefficient function.
     intro x hx
     have h₁ : 1 ≤ x.sum (fun r n ↦ (n : ℝ) * π₁ r) :=
-      pure_integer_valid_function_one_le_sum hπ₁ hx
+      hπ₁.one_le_sum hx
     have h₂ : 1 ≤ x.sum (fun r n ↦ (n : ℝ) * π₂ r) :=
-      pure_integer_valid_function_one_le_sum hπ₂ hx
+      hπ₂.one_le_sum hx
     rw [pure_integer_sum_combo]
     nlinarith [h₁, h₂, ha, hb, hab]
 
@@ -578,7 +555,7 @@ theorem pure_integer_reflected_valid_function_of_le
     rw [pure_integer_sum_combo]
     have hx' : pure_integer_feasible_point f x := hx
     have hπ_sum : 1 ≤ x.sum (fun r n ↦ (n : ℝ) * π r) :=
-      pure_integer_valid_function_one_le_sum hπ hx
+      hπ.one_le_sum hx
     have hπ'_sum : x.sum (fun r n ↦ (n : ℝ) * π' r) ≤ x.sum (fun r n ↦ (n : ℝ) * π r) :=
       pure_integer_sum_le_of_le hx'.nonneg hle
     linarith

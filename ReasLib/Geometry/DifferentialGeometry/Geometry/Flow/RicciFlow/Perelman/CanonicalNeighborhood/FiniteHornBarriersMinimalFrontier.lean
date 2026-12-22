@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CurvatureBounds.BoundedDistance
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideDiameterRefutation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndChartTipSideScale
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersRadialNesting
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornConstruction
 
@@ -29,48 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold I3 ∞ W] [SigmaCompactSpace W]
-
-theorem not_endChartTipSideDiameterBound {g : SmoothRiemannianMetric I3 W} (H : FiniteHorn g)
-    (ray : EndRay H.endpoint) (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
-    (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop) :
-    ¬ EndChartTipSideDiameterBound g H ray d := by
-  rintro ⟨L, hL, hbound⟩
-  obtain ⟨i, hrest⟩ :=
-    ((((endChart_tipSide_pair_height_and_dist H ray d hd hzero hlarge (3 / 4)
-        (by norm_num) (by norm_num)).and hbound).and
-      (eventually_mem_tail g H ray d hd hzero)).and
-      (hlarge.eventually_ge_atTop (max 1 ((L / (3 / 4)) ^ 2 + 1)))).exists
-  obtain ⟨⟨⟨hpair, hb⟩, hgood⟩, hbig⟩ := hrest
-  obtain ⟨hxle, hyeq, hdist⟩ := hpair hgood (endChart g H (ray.point (d i)) hgood)
-  have hle := hb hgood (endChart g H (ray.point (d i)) hgood)
-    (ray.point ((1 - 3 / 4) * d i)) (ray.point (d i)) hxle hyeq.le
-  have hdpos : 0 < d i := (hd i).1
-  have hs_pos : 0 < metricScalarAt g (ray.point (d i)) := by
-    have hone : 1 ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 :=
-      le_trans (le_max_left _ _) hbig
-    nlinarith [hone, sq_nonneg (d i), sq_pos_of_pos hdpos]
-  have hchain : (3 / 4) * d i ≤ L / Real.sqrt (metricScalarAt g (ray.point (d i))) :=
-    le_trans hdist hle
-  have hmul : (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) ≤ L := by
-    have h := (le_div_iff₀ (Real.sqrt_pos.mpr hs_pos)).mp hchain
-    nlinarith [h]
-  have hroot : L / (3 / 4) < Real.sqrt (metricScalarAt g (ray.point (d i))) * d i := by
-    have hsqrt : Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) =
-        Real.sqrt (metricScalarAt g (ray.point (d i))) * d i := by
-      rw [Real.sqrt_mul hs_pos.le, Real.sqrt_sq hdpos.le]
-    rw [← hsqrt]
-    rw [Real.lt_sqrt (by positivity)]
-    have hsq : (L / (3 / 4)) ^ 2 + 1 ≤ metricScalarAt g (ray.point (d i)) * d i ^ 2 :=
-      le_trans (le_max_right _ _) hbig
-    linarith
-  have hgt : L < (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) := by
-    have h := mul_lt_mul_of_pos_left hroot (by norm_num : (0 : ℝ) < 3 / 4)
-    calc L = (3 / 4) * (L / (3 / 4)) := by field_simp
-      _ < (3 / 4) * (Real.sqrt (metricScalarAt g (ray.point (d i))) * d i) := h
-      _ = (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) := by ring
-  linarith
 
 omit [SigmaCompactSpace W] in
 theorem finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric I3 W}

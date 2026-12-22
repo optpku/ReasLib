@@ -233,14 +233,6 @@ section Trace
 
 variable {Q : Type*} [TopologicalSpace Q]
 
-theorem periodic_circle_coe_of_add_one {ψ : ℝ → ℝ}
-    (hinc : ∀ t, ψ (t + 1) = ψ t + 1) :
-    Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by
-  intro t
-  change ((ψ (t + 1) : ℝ) : Surgery.Topology.Circle) =
-    ((ψ t : ℝ) : Surgery.Topology.Circle)
-  rw [hinc t, AddCircle.coe_add, AddCircle.coe_period, add_zero]
-
 theorem periodic_circle_coe_of_sub_one {ψ : ℝ → ℝ}
     (hinc : ∀ t, ψ (t + 1) = ψ t - 1) :
     Function.Periodic (fun t : ℝ => (ψ t : Surgery.Topology.Circle)) 1 := by

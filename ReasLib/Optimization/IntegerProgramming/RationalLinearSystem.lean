@@ -172,7 +172,7 @@ lemma realBlockSolution_head_eq
     (fun i ↦ x (Fin.castAdd p i)) = fun i ↦ (ybar i : ℝ) := by
   -- Mapping the canonical inverse supplies precisely the invertibility needed over `ℝ`.
   -- Local instance justification (proof-local temporary data): mapped inverse is needed only for this coefficient homomorphism.
-  letI : Invertible (D.map (Rat.castHom ℝ)) :=
+  let : Invertible (D.map (Rat.castHom ℝ)) :=
     Invertible.map (Rat.castHom ℝ).mapMatrix D
   have hblock :
       A.map (Rat.castHom ℝ) =
@@ -707,7 +707,7 @@ theorem integerFarkasLemma
       rw [RingHom.map_mulVec] at hi
       have hxcast : (Rat.cast : ℚ → ℝ) ∘ (fun j ↦ (x j : ℚ)) = (fun j ↦ (x j : ℝ)) := by
         funext j; simp [Function.comp_apply, Rat.cast_def]
-      convert hi using 1 <;> simp [hxcast, Function.comp_apply, Rat.cast_def]
+      convert hi using 1 <;> simp [hxcast, Rat.cast_def]
     rw [← hcastSolution, Matrix.dotProduct_mulVec, hz]
     exact intCastDotProduct_mem_range z x
 

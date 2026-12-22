@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem scalarDecay_edist_ne_top [ConnectedSpace M]
+protected theorem Internal.scalarDecay_edist_ne_top [ConnectedSpace M]
     (g : SmoothRiemannianMetric I M) (p x : M) :
     riemannianEDistOf (I := I) g p x ≠ ⊤ := by
   let _ : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
@@ -61,7 +61,7 @@ theorem exists_compact_exceptional_ball_of_scalar_decay
   calc
     riemannianEDistOf (I := I) g p x =
         ENNReal.ofReal ((riemannianEDistOf (I := I) g p x).toReal) :=
-      (ENNReal.ofReal_toReal (scalarDecay_edist_ne_top g p x)).symm
+      (ENNReal.ofReal_toReal (Internal.scalarDecay_edist_ne_top g p x)).symm
     _ ≤ ENNReal.ofReal D := ENNReal.ofReal_le_ofReal (lt_of_not_ge hdist).le
 
 theorem exists_scalar_decay_compact_and_global_bound

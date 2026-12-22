@@ -207,25 +207,6 @@ theorem exists_boundaryParam_paths_of_isCutPair_union
     exists_boundaryParam_paths_of_isCutPair_union_with_endpoints hR hT hinter hfront
   exact ⟨a', b', ρ, κ, e, hρ, hκ, he, hρi, hκi⟩
 
-private theorem IsPLOn.comp_isPiecewiseAffineOn
-    {n m p : ℕ} {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]
-    {f : EuclideanSpace ℝ (Fin n) → M}
-    {g : EuclideanSpace ℝ (Fin p) → EuclideanSpace ℝ (Fin n)}
-    {P : Set (EuclideanSpace ℝ (Fin n))} {Q : Set (EuclideanSpace ℝ (Fin p))}
-    (hf : IsPLOn n m f P) (hg : IsPiecewiseAffineOn g Q) (hmap : MapsTo g Q P) :
-    IsPLOn p m (f ∘ g) Q := by
-  intro x hx
-  have hfx :=
-    (StructureGroupoid.liftPropWithinAt_self_source).mp
-      (hf (g x) (hmap hx))
-  apply (StructureGroupoid.liftPropWithinAt_self_source).mpr
-  refine ⟨hfx.1.comp (hg x hx).continuousWithinAt hmap, ?_⟩
-  have hcomp := hfx.2.comp (hg x hx)
-  have hQP : Q ∩ g ⁻¹' P = Q := inter_eq_left.mpr hmap
-  rw [hQP] at hcomp
-  exact IsPiecewiseAffineWithinAt.congr hcomp fun _ _ => rfl
-
 open Classical in
 theorem exists_complementary_frontier_arcs_of_isPLBall_union_between
     {C D : Set (EuclideanSpace ℝ (Fin 2))}
@@ -309,7 +290,7 @@ theorem exists_complementary_frontier_arcs_of_isPLBall_union_between
   have hCDball : IsPLBall 2 (C ∪ D) :=
     (isPLBall_union_and_finite_frontier_inter hC hD hI hIC hID).1
   have hfrontierEq : A ∪ B = frontier (C ∪ D) :=
-    DifferentialGeometry.Topology.PlanarJordan.eq_of_isJordanCurve_of_subset
+    Schoenflies.IsJordanCurve.eq_of_subset
       (isJordanCurve_of_isPLSphere_one hABsphere)
       (isJordanCurve_of_isPLSphere_one hCDball.isPLSphere_frontier)
       (union_subset hAfront hBfront)
@@ -347,25 +328,25 @@ theorem IsPLHomeomorphOn.maps_arc_endpoints
   let k := Function.invFunOn β (Icc (0 : ℝ) 1) ∘ g ∘ α
   have hk : IsPLHomeomorphOn k (Icc (0 : ℝ) 1) (Icc (0 : ℝ) 1) :=
     (hα.trans hg).trans hβ.symm
-  have hk0mem : k 0 ∈ Icc (0 : ℝ) 1 := hk.bijOn.mapsTo Schoenflies.zero_mem_I
-  have hk1mem : k 1 ∈ Icc (0 : ℝ) 1 := hk.bijOn.mapsTo Schoenflies.one_mem_I
+  have hk0mem : k 0 ∈ Icc (0 : ℝ) 1 := hk.bijOn.mapsTo unitInterval.zero_mem
+  have hk1mem : k 1 ∈ Icc (0 : ℝ) 1 := hk.bijOn.mapsTo unitInterval.one_mem
   have hβ0comp : β (k 0) = g (α 0) := by
     change β (Function.invFunOn β (Icc (0 : ℝ) 1) (g (α 0))) = g (α 0)
-    exact hβ.bijOn.invOn_invFunOn.2 ((hα.trans hg).bijOn.mapsTo Schoenflies.zero_mem_I)
+    exact hβ.bijOn.invOn_invFunOn.2 ((hα.trans hg).bijOn.mapsTo unitInterval.zero_mem)
   have hβ1comp : β (k 1) = g (α 1) := by
     change β (Function.invFunOn β (Icc (0 : ℝ) 1) (g (α 1))) = g (α 1)
-    exact hβ.bijOn.invOn_invFunOn.2 ((hα.trans hg).bijOn.mapsTo Schoenflies.one_mem_I)
+    exact hβ.bijOn.invOn_invFunOn.2 ((hα.trans hg).bijOn.mapsTo unitInterval.one_mem)
   rcases hk.isPiecewiseAffineOn.continuousOn.strictMonoOn_of_injOn_Icc'
       (by norm_num : (0 : ℝ) ≤ 1) hk.bijOn.injOn with hmono | hanti
-  · obtain ⟨t₀, ht₀, hkt₀⟩ := hk.bijOn.surjOn Schoenflies.zero_mem_I
-    obtain ⟨t₁, ht₁, hkt₁⟩ := hk.bijOn.surjOn Schoenflies.one_mem_I
+  · obtain ⟨t₀, ht₀, hkt₀⟩ := hk.bijOn.surjOn unitInterval.zero_mem
+    obtain ⟨t₁, ht₁, hkt₁⟩ := hk.bijOn.surjOn unitInterval.one_mem
     have hk0 : k 0 = 0 := by
       apply le_antisymm
-      · simpa only [hkt₀] using hmono.monotoneOn Schoenflies.zero_mem_I ht₀ ht₀.1
+      · simpa only [hkt₀] using hmono.monotoneOn unitInterval.zero_mem ht₀ ht₀.1
       · exact hk0mem.1
     have hk1 : k 1 = 1 := by
       apply le_antisymm hk1mem.2
-      simpa only [hkt₁] using hmono.monotoneOn ht₁ Schoenflies.one_mem_I ht₁.2
+      simpa only [hkt₁] using hmono.monotoneOn ht₁ unitInterval.one_mem ht₁.2
     exact Or.inl ⟨by
       calc
         g p = g (α 0) := congrArg g hα0.symm
@@ -377,14 +358,14 @@ theorem IsPLHomeomorphOn.maps_arc_endpoints
         _ = β (k 1) := hβ1comp.symm
         _ = β 1 := congrArg β hk1
         _ = s := hβ1⟩
-  · obtain ⟨t₀, ht₀, hkt₀⟩ := hk.bijOn.surjOn Schoenflies.zero_mem_I
-    obtain ⟨t₁, ht₁, hkt₁⟩ := hk.bijOn.surjOn Schoenflies.one_mem_I
+  · obtain ⟨t₀, ht₀, hkt₀⟩ := hk.bijOn.surjOn unitInterval.zero_mem
+    obtain ⟨t₁, ht₁, hkt₁⟩ := hk.bijOn.surjOn unitInterval.one_mem
     have hk0 : k 0 = 1 := by
       apply le_antisymm hk0mem.2
-      simpa only [hkt₁] using hanti.antitoneOn Schoenflies.zero_mem_I ht₁ ht₁.1
+      simpa only [hkt₁] using hanti.antitoneOn unitInterval.zero_mem ht₁ ht₁.1
     have hk1 : k 1 = 0 := by
       apply le_antisymm
-      · simpa only [hkt₀] using hanti.antitoneOn ht₀ Schoenflies.one_mem_I ht₀.2
+      · simpa only [hkt₀] using hanti.antitoneOn ht₀ unitInterval.one_mem ht₀.2
       · exact hk1mem.1
     exact Or.inr ⟨by
       calc
@@ -555,9 +536,11 @@ theorem exists_glue_of_isPLHomeomorphOn_boundary_arc
   let F₁ := D₁.toFun ∘ f₁
   let F₂ := D₂.toFun ∘ f₂
   have hF₁ : IsPLOn 2 3 F₁ K.space :=
-    D₁.isPLOn.comp_isPiecewiseAffineOn hf₁.isPiecewiseAffineOn hf₁.bijOn.mapsTo
+    isPLOn_comp_isPiecewiseAffineOn_of_mapsTo D₁.isPLOn
+      hf₁.isPiecewiseAffineOn hf₁.bijOn.mapsTo
   have hF₂ : IsPLOn 2 3 F₂ L.space :=
-    D₂.isPLOn.comp_isPiecewiseAffineOn hf₂.isPiecewiseAffineOn hf₂.bijOn.mapsTo
+    isPLOn_comp_isPiecewiseAffineOn_of_mapsTo D₂.isPLOn
+      hf₂.isPiecewiseAffineOn hf₂.bijOn.mapsTo
   have hFcompat : EqOn F₁ F₂ (K.space ∩ L.space) := by
     rw [hinter]
     intro x hx
@@ -1069,7 +1052,7 @@ theorem exists_three_segment_parameters_of_injective_param
   have hpq : p ≠ q := by
     intro hpq
     obtain ⟨g, hgc, hgi, hgim, hg0, hg1⟩ := hR
-    exact zero_ne_one (hgi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hgi unitInterval.zero_mem unitInterval.one_mem
       (hg0.trans (hpq.trans hg1.symm)))
   have hpS : p ∈ S := hRsub hR.left_mem
   have hqS : q ∈ S := hRsub hR.right_mem

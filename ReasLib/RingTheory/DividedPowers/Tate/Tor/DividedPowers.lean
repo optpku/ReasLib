@@ -10,7 +10,7 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Counit
 public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Homology
-public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars.Composition
+public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
 public import ReasLib.RingTheory.DividedPowers.DifferentialGraded.BaseChange.Map
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra.Representative

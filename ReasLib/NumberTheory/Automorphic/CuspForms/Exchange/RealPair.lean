@@ -29,8 +29,9 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
   ContDiff ℝ ∞ τ) {v} (hv : IsRapidDatum v) (k : HasCompactSupport τ) (h : 0 ≤ τ) y (o : τ y ≠ 0) :
   ∃ κ Λ, IsRapidDatum Λ ∧ realSlice D.symm V' 0 Λ = v ∧ ∀ x,
   (isAdapted_homSource D V').mixedModel.slice x Λ = (τ x • (κ : ℂ)) • realWeil 1 v := by
-  peel 1 (ofReal_ne_zero.2 (c.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+  obtain ⟨κ, hκ⟩ := (ofReal_ne_zero.2 (c.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
     (μ := GaussianFourier.normalizedVolume _) k h o).ne').isUnit.dvd
+  refine ⟨κ, ?_⟩
   refine (exists_section _ (c.smul_const _) k.smul_right contDiff_const hv).imp fun _ ↦
     .imp_right fun l ↦ ⟨eq_of_integrated_zeroTerm_eq (isAdapted_homSource D.symm V') fun f ↦ ?_, l⟩
   erw [← zeroTerm_integrated, symm_homSource_zeroTerm_eq_integral,
@@ -41,7 +42,7 @@ lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
     isAdapted_homSource]
   simp [(adelicSum E 1).integral_eq_integral_prod, adelicSum, realCoord.eq_unfold, l]
   repeat rw [(congrArg _ (funext (by simp; tauto))).trans (integral_prod_smul ..)]
-  erw [integral_mul_const, integral_ofReal, ← this]
+  erw [integral_mul_const, integral_ofReal, ← hκ]
 
 /-- Witt's theorem, smooth local form: for `J` Hermitian and a frame `x` with invertible Gram
 matrix, elements `k y` of `U J`, smooth in `y`, carry the span of `x` to that of `y` near

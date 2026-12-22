@@ -24,11 +24,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance ancientMinimizerInteriorTopology : TopologicalSpace F.M := F.topology
-local instance ancientMinimizerInteriorCharted : ChartedSpace H F.M := F.charted
-local instance ancientMinimizerInteriorSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientMinimizerInteriorT2 : T2Space F.M := F.t2
-local instance ancientMinimizerInteriorSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_lRegularizedMin_contMDiffOn_one_regularizedGeodesicOn_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -102,11 +102,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance ancientGlobalMinimizerInteriorTopology : TopologicalSpace F.M := F.topology
-local instance ancientGlobalMinimizerInteriorCharted : ChartedSpace H F.M := F.charted
-local instance ancientGlobalMinimizerInteriorSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientGlobalMinimizerInteriorT2 : T2Space F.M := F.t2
-local instance ancientGlobalMinimizerInteriorSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_lRegularizedMin_contMDiff_one_regularizedGeodesicOn_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

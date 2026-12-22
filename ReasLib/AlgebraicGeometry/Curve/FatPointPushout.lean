@@ -69,7 +69,7 @@ def thickening (a b c : k) : Scheme.{u} :=
 
 /-- The standard identification of the projective-line affine chart with `Spec(k[t])`. -/
 def affineLineIso :
-    ProjectiveLine.affineLine k ≅ Spec (CommRingCat.of (Polynomial k)) :=
+    Scheme.affineSpaceOfRing 1 k ≅ Spec (CommRingCat.of (Polynomial k)) :=
   AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k) ≪≫
     Scheme.Spec.mapIso
       (RingEquiv.toCommRingCatIso

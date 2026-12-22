@@ -144,8 +144,6 @@ theorem exists_stage_metric
   · simpa only [V, Φ, psi, Function.comp_apply] using hconvAlpha
   · simpa only [V] using hQAlpha.2
 
-alias of_boundedGeometryNormalChartData_exists_stage_metric := _root_.DifferentialGeometry.CheegerGromovCompactness.BoundedGeometryNormalChartData.exists_stage_metric
-
 def phaseK
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {hd : InjectivityRadiusDecay (I := I) X}

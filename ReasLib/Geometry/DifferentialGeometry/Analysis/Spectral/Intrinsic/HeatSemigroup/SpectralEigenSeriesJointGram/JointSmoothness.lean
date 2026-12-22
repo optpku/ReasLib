@@ -24,13 +24,14 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSem
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.SobolevWeightSummability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.RawComponentJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.EigenChartIncrementMajorant
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorCompIdx)
 open DifferentialGeometry.Analysis.Calculus DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
     DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -60,35 +61,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorBilinSymm_add (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (S + T) x v w =
-      ccTensorBilinSymm (I := I) g S x v w + ccTensorBilinSymm (I := I) g T x v w := by
-  rw [ccTensorBilinSymm_apply, ccTensorBilinSymm_apply, ccTensorBilinSymm_apply]
-  have hbilin : ∀ (a b : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g (S + T) x a b =
-        smoothCcTensorBilinForm (I := I) g S x a b + smoothCcTensorBilinForm (I := I) g T x a
-          b := by
-    intro a b
-    rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-    show ccTensorModel (I := I) g (S + T) x ![a, b] =
-      ccTensorModel (I := I) g S x ![a, b] + ccTensorModel (I := I) g T x ![a, b]
-    have hmodel : ccTensorModel (I := I) g (S + T) x =
-        ccTensorModel (I := I) g S x + ccTensorModel (I := I) g T x := by
-      rw [ccTensorModel, ccTensorModel, ccTensorModel]
-      have hmul : (ccTensorMultilinear (I := I) g (S + T) x :
-            Tensor0SBundle.Tensor0SSpace 2 I x) =
-          (ccTensorMultilinear (I := I) g S x : Tensor0SBundle.Tensor0SSpace 2 I x) +
-            (ccTensorMultilinear (I := I) g T x : Tensor0SBundle.Tensor0SSpace 2 I x) := by
-        rw [ccTensorMultilinear_apply, ccTensorMultilinear_apply, ccTensorMultilinear_apply,
-          SmoothCcTensor.toSection_add]
-        exact add_apply _ _ _
-      rw [hmul, Tensor0SBundle.Tensor0SSpace.toModel_add]
-    rw [hmodel, add_apply]
-  rw [hbilin v w, hbilin w v]; ring
 
 omit [BoundarylessManifold I M] in
 theorem allHs_of_weighted_summable
@@ -211,7 +183,7 @@ theorem ccTensorBilinSymm_eq_sum_chartBasis (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 2) (β : M) {b : M} (hb : b ∈ (chartAt H β).source)
     (v w : TangentSpace I b) :
     ccTensorBilinSymm (I := I) g S b v w =
-      ∑ Q : CompIdx E 0 2,
+      ∑ Q : TensorCompIdx (E := E) 0 2,
         tensorChartComponentRaw (I := I) (M := M) g 0 2 S β Q.1 Q.2 b *
           fibreSymmBilinForm (I := I) b
             (chartBasisFiberSection (I := I) (M := M) 0 2 β Q b) v w := by
@@ -304,7 +276,7 @@ theorem spectralChartComponent_tendsto
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
 open DifferentialGeometry.Analysis.Sobolev.Chart in
-private theorem spectralPartialSum_ccTensorBilinSymm_tendsto
+theorem spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
     (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
       ∃ v : TensorHs (I := I) (M := M) g 0 2 σ,
@@ -352,14 +324,14 @@ private theorem spectralPartialSum_ccTensorBilinSymm_tendsto
   have hround : (extChartAt I β).symm (toEuclidean.symm yx) = x := by
     rw [hyx_def, ContinuousLinearEquiv.symm_apply_apply]
     exact (extChartAt I β).left_inv (by rw [extChartAt_source (I := I)]; exact hx_source)
-  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : CompIdx E 0 2),
+  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : TensorCompIdx (E := E) 0 2),
       tensorChartComponent (I := I) (M := M) g 0 2 Z β Q.1 Q.2 yx =
         ρ * tensorChartComponentRaw (I := I) (M := M) g 0 2 Z β Q.1 Q.2 x := by
     intro Z Q
     rw [tensorChartComponent_def,
       chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hyx_mem, hround]
     rfl
-  have hraw_tendsto : ∀ Q : CompIdx E 0 2,
+  have hraw_tendsto : ∀ Q : TensorCompIdx (E := E) 0 2,
       Tendsto (fun n => tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x)
         atTop (𝓝 (tensorChartComponentRaw (I := I) (M := M) g 0 2 Trep β Q.1 Q.2 x)) := by
     intro Q
@@ -372,7 +344,7 @@ private theorem spectralPartialSum_ccTensorBilinSymm_tendsto
     exact hscaled
   rw [ccTensorBilinSymm_eq_sum_chartBasis (I := I) (M := M) g Trep β hx_source v w]
   have hrw : (fun n => ccTensorBilinSymm (I := I) g (F n) x v w) =
-      fun n => ∑ Q : CompIdx E 0 2,
+      fun n => ∑ Q : TensorCompIdx (E := E) 0 2,
         tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x *
           fibreSymmBilinForm (I := I) x
             (chartBasisFiberSection (I := I) (M := M) 0 2 β Q x) v w := by
@@ -439,7 +411,7 @@ private theorem realizedChartGramIncrement_eigenSeries_eq
           eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i q)
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g (T_rep t) x vv ww)) := by
-    have h := spectralPartialSum_ccTensorBilinSymm_tendsto
+    have h := spectralPartialSum_ccTensorBilinSymm_tendsto_of_representative
       (I := I) (M := M) g u hu (T_rep t) hTrep_u x vv ww
     refine h.congr (fun n => (hpartial n))
   set Ω : Set E := interior (extChartAt I α).target with hΩ_def

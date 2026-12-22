@@ -70,8 +70,6 @@ theorem exists_smooth_ae_eq_of_weakly_harmonic
   exact (isSolution_laplaceCoeff_of_integral_inner_weakGrad_smoothGrad_eq_zero hΩ hu hweak)
     |>.exists_contDiffOn_ae_eq hΩ laplaceForm (fun _ _ => rfl)
 
-@[deprecated_arg hV _hV (since := "2026-12-15"),
-  deprecated_arg hV_compact _hV_compact (since := "2026-12-15")]
 theorem exists_contDiffOn_ae_eq_of_integral_inner_weakGrad_smoothGrad_eq_zero
     {Ω V : Set E} (hΩ : IsOpen Ω) (_hV : IsOpen V)
     (_hV_compact : IsCompact (closure V)) (hV_sub : closure V ⊆ Ω)

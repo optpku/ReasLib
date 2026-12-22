@@ -46,14 +46,6 @@ section MaxFlowResidualPaths
 
 variable {V A : Type}
 
-private abbrev HasForwardResidualArc
-    (tail head : A → V) (c x : A → ℝ) (u v : V) : Prop :=
-  ∃ e : A, tail e = u ∧ head e = v ∧ x e < c e
-
-private abbrev HasPositiveFlowArc
-    (tail head : A → V) (x : A → ℝ) (u v : V) : Prop :=
-  ∃ e : A, tail e = u ∧ head e = v ∧ 0 < x e
-
 /-- The vertices reachable from `s` in the endpoint residual digraph. -/
 @[expose]
 def NetworkFlow.residualReachableSet
@@ -78,31 +70,25 @@ noncomputable def NoResidualSTPath
     (tail head : A → V) (c x : A → ℝ) (s t : V) : Prop :=
   ¬ Relation.TransGen (ResidualStep tail head c x) s t
 
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
 /-- Every residual step can be realized by an active residual arc witness
 with matching endpoints. -/
-private lemma exists_residual_arc_of_step
+protected theorem NetworkFlow.Internal.exists_residual_arc_of_step
     (tail head : A → V) (c x : A → ℝ) {u v : V}
     (hstep : ResidualStep tail head c x u v) :
     ∃ a : ResidualArc A,
       ResidualArc.tail tail head a = u ∧
         ResidualArc.head tail head a = v ∧
         IsActiveResidualArc c x a := by
-  -- Split the residual step into the forward and backward cases from the residual-digraph API.
-  have hstep' :
-      HasForwardResidualArc tail head c x u v ∨ HasPositiveFlowArc tail head x v u := by
-    simpa [HasForwardResidualArc, HasPositiveFlowArc] using
-      (residualStep_iff tail head c x u v).1 hstep
-  rcases hstep' with hforward | hbackward
-  · rcases hforward with ⟨e, he_tail, he_head, hlt⟩
-    refine ⟨⟨e, .forward⟩, ?_, ?_, ?_⟩
-    · simp [ResidualArc.tail, he_tail]
-    · simp [ResidualArc.head, he_head]
-    · simpa [IsActiveResidualArc, residual_arc_capacity] using sub_pos.mpr hlt
-  · rcases hbackward with ⟨e, he_tail, he_head, hpos⟩
-    refine ⟨⟨e, .backward⟩, ?_, ?_, ?_⟩
-    · simp [ResidualArc.tail, he_head]
-    · simp [ResidualArc.head, he_tail]
-    · simpa [IsActiveResidualArc, residual_arc_capacity] using hpos
+  -- Unpack the step witness directly into its oriented-edge realization.
+  rcases hstep with ⟨a, ha_active, ha_tail, ha_head⟩
+  exact ⟨a, ha_tail, ha_head, ha_active⟩
 
 /-- A residual `TransGen` witness can be realized as a concrete nonempty
 list of active residual arc witnesses with matching consecutive endpoints. -/
@@ -113,7 +99,8 @@ theorem NetworkFlow.exists_residualSTPath_of_transGen
   -- Build the realized path by following the transitive-closure proof one step at a time.
   induction hpath using Relation.TransGen.head_induction_on with
   | single hstep =>
-      rcases exists_residual_arc_of_step tail head c x hstep with ⟨a, ha_tail, ha_head, ha_active⟩
+      rcases Internal.exists_residual_arc_of_step tail head c x hstep with
+        ⟨a, ha_tail, ha_head, ha_active⟩
       refine ⟨[a], ?_⟩
       -- A single residual step gives a singleton active residual path from `s` to `t`.
       refine ⟨by simp, ?_, ?_, ?_, List.IsChain.singleton _⟩
@@ -123,7 +110,8 @@ theorem NetworkFlow.exists_residualSTPath_of_transGen
       · simp [ha_tail]
       · simp [ha_head]
   | head hstep htail ih =>
-      rcases exists_residual_arc_of_step tail head c x hstep with ⟨a, ha_tail, ha_head, ha_active⟩
+      rcases Internal.exists_residual_arc_of_step tail head c x hstep with
+        ⟨a, ha_tail, ha_head, ha_active⟩
       rcases ih with ⟨P, hP⟩
       rcases hP with ⟨hP_ne, hP_active, hP_head, hP_last, hP_chain⟩
       cases P with
@@ -313,6 +301,7 @@ private def path_incidence
   ((P.countP fun a ↦ ResidualArc.tail tail head a = v : ℕ) : ℝ) -
     (((P.countP fun a ↦ ResidualArc.head tail head a = v : ℕ) : ℝ))
 
+omit [Fintype A] [DecidableEq A] in
 /-- Every nonempty finite list of positive residual capacities has a
 positive common lower bound. -/
 private lemma exists_positive_residual_capacity_lower_bound
@@ -346,6 +335,7 @@ private lemma exists_positive_residual_capacity_lower_bound
           · exact min_le_left _ _
           · exact le_trans (min_le_right _ _) (hδ_le z hz')
 
+omit [DecidableEq V] [Fintype A] [DecidableEq A] in
 /-- A residual path admits a positive augmentation amount `ε` whose
 product with the path length is bounded by every residual capacity on the path. -/
 private lemma scaled_bottleneck_exists_of_residual_path
@@ -375,6 +365,7 @@ private lemma scaled_bottleneck_exists_of_residual_path
     (P.length : ℝ) * (δ / P.length) = δ := hmul
     _ ≤ residual_arc_capacity c x a := hδ_le a ha
 
+omit [Fintype A] in
 /-- The forward-use count of an arc is bounded by the total path
 length. -/
 private lemma residual_forward_use_count_le_length
@@ -384,6 +375,7 @@ private lemma residual_forward_use_count_le_length
   simpa [residual_forward_use_count] using
     (List.countP_le_length (p := fun a ↦ a.edge = e ∧ a.orientation = .forward) (l := P))
 
+omit [Fintype A] in
 /-- The backward-use count of an arc is bounded by the total path
 length. -/
 private lemma residual_backward_use_count_le_length
@@ -393,6 +385,7 @@ private lemma residual_backward_use_count_le_length
   simpa [residual_backward_use_count] using
     (List.countP_le_length (p := fun a ↦ a.edge = e ∧ a.orientation = .backward) (l := P))
 
+omit [Fintype A] in
 /-- A positive forward-use count yields a concrete forward traversal of
 the corresponding original arc on the path. -/
 private lemma exists_forward_residual_use_of_count_pos
@@ -407,6 +400,7 @@ private lemma exists_forward_residual_use_of_count_pos
   rcases Multiset.countP_pos.mp hcount' with ⟨a, haP, hae, haori⟩
   exact ⟨a, by simpa using haP, hae, haori⟩
 
+omit [Fintype A] in
 /-- A positive backward-use count yields a concrete backward traversal of
 the corresponding original arc on the path. -/
 private lemma exists_backward_residual_use_of_count_pos
@@ -421,6 +415,7 @@ private lemma exists_backward_residual_use_of_count_pos
   rcases Multiset.countP_pos.mp hcount' with ⟨a, haP, hae, haori⟩
   exact ⟨a, by simpa using haP, hae, haori⟩
 
+omit [Fintype A] in
 /-- The whole-path augmentation can be peeled into the first realized
 residual step followed by augmentation along the remaining suffix. -/
 private lemma augment_flow_cons
@@ -440,6 +435,7 @@ private lemma augment_flow_cons
           simp [augment_flow, augment_residual_arc_flow, residual_forward_use_count,
             residual_backward_use_count, he]
 
+omit [Fintype A] [DecidableEq A] in
 /-- The signed path incidence splits into the first residual step plus
 the signed incidence of the remaining suffix. -/
 private lemma path_incidence_cons
@@ -459,6 +455,7 @@ private lemma path_incidence_cons
     · simp [path_incidence, htail, hhead, sub_eq_add_neg, add_comm, add_assoc]
     · simp [path_incidence, htail, hhead, sub_eq_add_neg, add_comm]
 
+omit [Fintype A] in
 /-- Summing a single-point delta over a finite arc set isolates that one
 changed arc when it lies in the set and otherwise gives zero. -/
 private lemma sum_single_edge_delta
@@ -482,64 +479,37 @@ private lemma sum_single_edge_delta
       exact ha (hae ▸ heS)
     simp [hne]
 
-/-- A single residual-step augmentation changes the outgoing flow at a
-vertex only when that vertex is the tail of the underlying original arc. -/
-private lemma outgoing_flow_augment_residual_arc_flow
-    (tail : A → V) (x : A → ℝ) (ε : ℝ) (a : ResidualArc A) (v : V) :
-    outgoing tail (augment_residual_arc_flow x ε a) v =
-      outgoing tail x v +
-        if tail a.edge = v then
+/-- An augmentation changes the flow precisely at the chosen endpoint of the original arc. -/
+private lemma flowAt_augment_residual_arc_flow
+    (endpoint : A → V) (x : A → ℝ) (ε : ℝ) (a : ResidualArc A) (v : V) :
+    flowAt endpoint (augment_residual_arc_flow x ε a) v =
+      flowAt endpoint x v +
+        if endpoint a.edge = v then
           match a.orientation with
           | .forward => ε
           | .backward => -ε
         else 0 := by
-  -- Rewrite as a finite sum over outgoing arcs and isolate the single changed original arc.
-  rw [outgoing_def, outgoing_def]
+  -- Rewrite as a finite sum over the arcs at this vertex and isolate the single changed original arc.
+  rw [flowAt_def, flowAt_def]
   unfold augment_residual_arc_flow
   rw [Finset.sum_add_distrib]
   congr 1
-  simpa [mem_outgoingArcs_iff] using
-    (sum_single_edge_delta (S := outgoingArcs tail v) (a := a.edge)
-      (δ := match a.orientation with
-        | .forward => ε
-        | .backward => -ε))
-
-/-- A single residual-step augmentation changes the incoming flow at a
-vertex only when that vertex is the head of the underlying original arc. -/
-private lemma incoming_flow_augment_residual_arc_flow
-    (head : A → V) (x : A → ℝ) (ε : ℝ) (a : ResidualArc A) (v : V) :
-    incoming head (augment_residual_arc_flow x ε a) v =
-      incoming head x v +
-        if head a.edge = v then
-          match a.orientation with
-          | .forward => ε
-          | .backward => -ε
-        else 0 := by
-  -- Rewrite as a finite sum over incoming arcs and isolate the single changed original arc.
-  rw [incoming_def, incoming_def]
-  unfold augment_residual_arc_flow
-  rw [Finset.sum_add_distrib]
-  congr 1
-  simpa [mem_incomingArcs_iff] using
-    (sum_single_edge_delta (S := incomingArcs head v) (a := a.edge)
-      (δ := match a.orientation with
-        | .forward => ε
-        | .backward => -ε))
+  simp [mem_arcsAt_iff]
 
 /-- Augmenting along one realized residual step changes the net outflow
 at a vertex by `+ε` at the residual tail, `-ε` at the residual head, and `0` elsewhere. -/
 private lemma net_outflow_augment_residual_arc_flow
     (tail head : A → V) (x : A → ℝ) (ε : ℝ) (a : ResidualArc A) (v : V) :
-    outgoing tail (augment_residual_arc_flow x ε a) v -
-        incoming head (augment_residual_arc_flow x ε a) v =
-      (outgoing tail x v - incoming head x v) +
+    flowAt tail (augment_residual_arc_flow x ε a) v -
+        flowAt head (augment_residual_arc_flow x ε a) v =
+      (flowAt tail x v - flowAt head x v) +
         ε * (((if ResidualArc.tail tail head a = v then (1 : ℝ) else 0) -
           (if ResidualArc.head tail head a = v then (1 : ℝ) else 0))) := by
   -- Split into the forward and backward orientation cases and simplify the endpoint bookkeeping.
   cases a with
   | mk edge orientation =>
       cases orientation
-      · rw [outgoing_flow_augment_residual_arc_flow, incoming_flow_augment_residual_arc_flow]
+      · rw [flowAt_augment_residual_arc_flow, flowAt_augment_residual_arc_flow]
         by_cases htail : tail edge = v
         · by_cases hhead : head edge = v
           · simp [ResidualArc.tail, ResidualArc.head, sub_eq_add_neg, htail, hhead]
@@ -549,7 +519,7 @@ private lemma net_outflow_augment_residual_arc_flow
           · simp [ResidualArc.tail, ResidualArc.head, sub_eq_add_neg, htail, hhead]
             ring_nf
           · simp [ResidualArc.tail, ResidualArc.head, sub_eq_add_neg, htail, hhead]
-      · rw [outgoing_flow_augment_residual_arc_flow, incoming_flow_augment_residual_arc_flow]
+      · rw [flowAt_augment_residual_arc_flow, flowAt_augment_residual_arc_flow]
         by_cases htail : tail edge = v
         · by_cases hhead : head edge = v
           · simp [ResidualArc.tail, ResidualArc.head, sub_eq_add_neg, htail, hhead]
@@ -560,6 +530,7 @@ private lemma net_outflow_augment_residual_arc_flow
             ring_nf
           · simp [ResidualArc.tail, ResidualArc.head, sub_eq_add_neg, htail, hhead]
 
+omit [DecidableEq V] in
 /-- A scaled bottleneck keeps every augmented arc value between `0` and
 its capacity. -/
 private lemma augment_flow_bounds_of_scaled_bottleneck
@@ -630,8 +601,8 @@ private lemma augment_flow_bounds_of_scaled_bottleneck
 `ε` times the signed path incidence at the chosen vertex. -/
 private lemma augment_flow_net_outflow_eq_add_path_incidence
     (tail head : A → V) (x : A → ℝ) (ε : ℝ) (P : List (ResidualArc A)) (v : V) :
-    outgoing tail (augment_flow x ε P) v - incoming head (augment_flow x ε P) v =
-      (outgoing tail x v - incoming head x v) + ε * path_incidence tail head P v := by
+    flowAt tail (augment_flow x ε P) v - flowAt head (augment_flow x ε P) v =
+      (flowAt tail x v - flowAt head x v) + ε * path_incidence tail head P v := by
   -- Induct on the realized residual path, peeling off one residual step at a time.
   revert x
   induction P with
@@ -647,6 +618,7 @@ private lemma augment_flow_net_outflow_eq_add_path_incidence
         net_outflow_augment_residual_arc_flow, path_incidence_cons]
       ring_nf
 
+omit [Fintype A] [DecidableEq A] in
 /-- The signed incidence of a realized residual `u,v`-path is the indicator of its
 initial vertex minus the indicator of its terminal vertex. -/
 private lemma residual_path_incidence_eq_endpoints
@@ -730,7 +702,7 @@ theorem NetworkFlow.exists_strictly_larger_feasible_flow_of_residual_path
     simpa [y] using
       augment_flow_bounds_of_scaled_bottleneck tail head c x s t hx hε_nonneg hε e
   have hy_conservation :
-      ∀ v, v ≠ s → v ≠ t → incoming head y v = outgoing tail y v := by
+      ∀ v, v ≠ s → v ≠ t → flowAt head y v = flowAt tail y v := by
     intro v hs ht
     -- Away from the endpoints, the path incidence is zero, so conservation is preserved.
     have hs' : s ≠ v := by
@@ -742,13 +714,13 @@ theorem NetworkFlow.exists_strictly_larger_feasible_flow_of_residual_path
     have hinc_v : path_incidence tail head P v = 0 := by
       simpa [hs', ht'] using
         residual_path_incidence_eq_endpoints tail head c x v hP
-    have hx_net_zero : outgoing tail x v - incoming head x v = 0 := by
+    have hx_net_zero : flowAt tail x v - flowAt head x v = 0 := by
       linarith [hx.conservation v hs ht]
     have hnet_y := augment_flow_net_outflow_eq_add_path_incidence tail head x ε P v
-    have hy_net_zero : outgoing tail y v - incoming head y v = 0 := by
+    have hy_net_zero : flowAt tail y v - flowAt head y v = 0 := by
       rw [hinc_v] at hnet_y
-      have : outgoing tail y v - incoming head y v =
-          outgoing tail x v - incoming head x v := by
+      have : flowAt tail y v - flowAt head y v =
+          flowAt tail x v - flowAt head x v := by
         simpa [y] using hnet_y
       linarith
     linarith

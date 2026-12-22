@@ -27,13 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance harnackLimitTopology : TopologicalSpace F.M := F.topology
-local instance harnackLimitCharted : ChartedSpace H F.M := F.charted
-local instance harnackLimitSmooth : IsManifold I ∞ F.M := F.smooth
-local instance harnackLimitC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance harnackLimitSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance harnackLimitT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 structure KLim (kappa : ℝ) (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop where
   dimension_ge_two : 2 ≤ Module.finrank ℝ E

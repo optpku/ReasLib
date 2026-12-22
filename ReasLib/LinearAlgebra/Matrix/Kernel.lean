@@ -152,7 +152,7 @@ lemma exists_isUnit_deleteColumn_of_row_independent
       have hval : J (τ i) = pivot.succAbove i := by
         change Subtype.val (J' (τ i)) = Subtype.val (finSuccAboveEquiv pivot i)
         exact congrArg Subtype.val hsub
-      simpa [hval]
+      simp [hval]
     have hperm_linear : LinearIndependent ℝ (fun i : Fin r ↦ N.col (J (τ i))) := by
       exact hJ_cols.comp τ τ.injective
     exact hperm.symm ▸ hperm_linear
@@ -211,7 +211,7 @@ lemma deletedColumnCramerKernelWitness
               = (-(B *ᵥ B.cramer rhs)) i := by
                   simpa using congrFun hmul_neg i
           _ = (-(B.det • rhs)) i := by
-                simpa using congrArg Neg.neg (congrFun (Matrix.mulVec_cramer B rhs) i)
+                simp
       simpa [Matrix.mulVec, dotProduct, rhs] using hAt
     -- Split the full row sum at the deleted pivot coordinate and rewrite the remaining block part
     -- through Cramer's rule on `B`.
@@ -300,7 +300,7 @@ lemma row_mem_span_of_selected_rows_annihilate
     obtain ⟨k, hk_nonzero⟩ := Function.ne_iff.mp hr_ne_zero
     intro hL_zero
     have hk_eval : L (Pi.single k 1) = 0 := by
-      simpa [hL_zero]
+      simp [hL_zero]
     have : r k = 0 := by
       simpa [L, dotProductStrongDual_apply, dotProduct, Pi.single_apply] using hk_eval
     exact hk_nonzero this

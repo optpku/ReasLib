@@ -41,7 +41,7 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
 theorem gradientFun_congr_metric (g g' : SmoothRiemannianMetric I M)
     (f : M → Real) {x : M} (heq : g'.inner x = g.inner x) :
     gradientFun (I := I) g' f x = gradientFun (I := I) g f x := by
-  refine SmoothRiemannianMetric.eq_of_inner_eq_gen g (fun ζ => ?_)
+  refine Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun ζ => ?_)
   calc
     g.inner x (gradientFun (I := I) g' f x) ζ =
         g'.inner x (gradientFun (I := I) g' f x) ζ := by rw [heq]
@@ -187,8 +187,6 @@ theorem riemannianEDistOf_eq_of_eqOn_ball (g g' : SmoothRiemannianMetric I M)
     rwa [hγ0, hγ1] at h
   exact absurd ((hbound.trans hlen'.le).trans_lt hlen) (not_lt.mpr hcd.le)
 
-
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
@@ -284,13 +282,13 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
     le_antisymm hpx_upper hpx_lower
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
   have he_unit : g.inner tail.splitPoint e e = 1 := by
     dsimp only [e]
-    rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   have hscale : tail.terminalLength • e = tail.endpointVector := by
     dsimp only [e]
@@ -382,15 +380,13 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
           hessFun (I := I) g (branchRadius (I := I) g tail.branch) x from hhess]
     exact hcomp Y
   refine htail_bound.trans ?_
-  have hnorm : 0 ≤ g.inner x Y Y := gInner_self_nonneg (I := I) g x Y
+  have hnorm : 0 ≤ g.inner x Y Y := metric_inner_self_nonneg (I := I) g x Y
   have hmodel :=
     Geometry.Riemannian.modelRadialLogDeriv_le hK tail.terminalLength_pos
   have hell : 1 / tail.terminalLength ≤ 2 / r := by
     rw [div_le_div_iff₀ tail.terminalLength_pos hr]
     linarith [tail.half_le_terminalLength]
   exact mul_le_mul_of_nonneg_right (by linarith) hnorm
-
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -77,8 +77,8 @@ theorem sharpnessPolynomial_rootSet_subset (s : ℕ) (hs : 0 < s) :
   intro z hz
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
   rcases hz with rfl | rfl
-  · simp [Metric.mem_closedBall, Complex.norm_def]
-  · simp [Metric.mem_closedBall, Complex.norm_def]
+  · simp [Metric.mem_closedBall]
+  · simp [Metric.mem_closedBall]
 
 /-- A linear factor times a shifted power is a difference of two shifted powers. -/
 private lemma linearFactorMulShiftedPower (a b : ℂ) (s : ℕ) :

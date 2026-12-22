@@ -38,7 +38,7 @@ namespace AlgebraicGeometry.RelativeCycle
 
 /-- The big `h` topology restricted to schemes locally of finite type over `S`. -/
 def locallyOfFiniteTypeOverHTopology (S : Scheme.{u}) :
-    GrothendieckTopology (LocallyOfFiniteTypeOver S) :=
+    GrothendieckTopology (Scheme.RelativeFiniteType S) :=
   (MorphismProperty.Over.forget (@LocallyOfFiniteType) ⊤ S).restrictedTopology
     ((Scheme.hPrecoverage.toGrothendieck).over S)
 

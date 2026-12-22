@@ -37,9 +37,7 @@ theorem walkMonodromy_ofLe (ε : SimplicialBoolCocycle K) (hLK : L.faces ⊆ K.f
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_ambientPolygon
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+attribute [local instance] finite_faceStarComplex_faces
 
 open Classical in
 theorem isOrientable_of_ambient_nullHomotopic_polygon (hLK : L.faces ⊆ K.faces)

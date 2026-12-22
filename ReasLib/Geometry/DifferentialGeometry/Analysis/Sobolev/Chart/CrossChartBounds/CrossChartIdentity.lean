@@ -74,7 +74,7 @@ theorem chartPushed_chartPullback_pointwise_identity
     (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K_M
     with hKEγ_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
+    kEuclid_compact (I := I) (M := M) γ hKM_compact hKM_in_γ
   have hKEγ_subset_target : K_E_γ ⊆ chartTargetEuclid (I := I) (M := M) γ := by
     intro y hy
     rcases hy with ⟨x, hxK, hxy⟩

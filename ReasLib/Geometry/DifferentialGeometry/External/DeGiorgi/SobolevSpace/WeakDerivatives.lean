@@ -112,7 +112,6 @@ theorem HasWeakPartialDeriv.mono {Ω Ω' : Set E} {i : Fin d} {g f : E → ℝ}
     hasWeakPartialDeriv_iff_integral.mp hf φ hs hc (ht.trans hsub)
 
 omit [NeZero d] in
-@[deprecated_arg hΩ' _hΩ' (since := "2026-12-15")]
 theorem HasWeakPartialDeriv.restrict {Ω Ω' : Set E}
     (_hΩ' : IsOpen Ω') (h_sub : Ω' ⊆ Ω)
     {i : Fin d} {g f : E → ℝ}
@@ -170,7 +169,6 @@ theorem HasWeakPartialDeriv.of_tendsto_eLpNorm_sub
 
 omit [NeZero d] in
 /-- `L^p`-closure of weak partial derivatives on an open set, for `1 < p < ∞`. -/
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 theorem HasWeakPartialDeriv.of_eLpNormApprox_p
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {p : ℝ} (hp : 1 < p)

@@ -23,18 +23,18 @@ namespace BoxTransport.Routing.Computation
   unfold stageSwitch
   fun_prop
 
-@[fun_prop] theorem representable_routeCenters {n : ℕ} (a b : Fin n → RationalSpace) (D : ℚ)
+@[fun_prop] theorem representable_routeCenters {n : ℕ} (a b : Fin n → RationalVector3) (D : ℚ)
     (i : Fin n) (j : Fin 3) :
     Representable (fun p : SpaceTime => routeCenters a b (D : ℝ) i p.1 j) := by
   fin_cases j <;> dsimp [routeCenters, routeCenterParameters] <;> fun_prop
 
-@[fun_prop] theorem representable_linearBlend {n : ℕ} (h k : Fin n → RationalSpace)
+@[fun_prop] theorem representable_linearBlend {n : ℕ} (h k : Fin n → RationalVector3)
     (i : Fin n) (j : Fin 3) : Representable (fun p : SpaceTime =>
       1 - stageSwitch 2 p.1 + stageSwitch 2 p.1 * scaleRatio h k i j) := by
   unfold scaleRatio
   fun_prop
 
-@[fun_prop] theorem representable_routeScales {n : ℕ} {h k : Fin n → RationalSpace}
+@[fun_prop] theorem representable_routeScales {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) (j : Fin 3) :
     Representable (fun p : SpaceTime => routeScales h k i p.1 j) := by
   fin_cases j
@@ -53,7 +53,7 @@ namespace BoxTransport.Routing.Computation
       (linearBlend_between (stageSwitch_mem 2 p.1)).1
       (le_of_lt (lt_min zero_lt_one (scaleRatio_pos hh hk i 1))) (hp 0).le
 
-theorem routeScales_separated_from_zero {n : ℕ} {h k : Fin n → RationalSpace}
+theorem routeScales_separated_from_zero {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) (j : Fin 3) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ p : SpaceTime, ε ≤ |routeScales h k i p.1 j| := by
   have hs := scaleRatio_pos hh hk i
@@ -90,7 +90,7 @@ theorem time_partial_curve {c : ℝ → Space} (hc : ContDiff ℝ ∞ c) (p : Sp
   have h := (hrep j).directional none
   simpa only [time_partial_curve hc] using h
 
-@[fun_prop] theorem representable_diagonalLogVelocity {n : ℕ} {h k : Fin n → RationalSpace}
+@[fun_prop] theorem representable_diagonalLogVelocity {n : ℕ} {h k : Fin n → RationalVector3}
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (i : Fin n) (j : Fin 3) :
     Representable (fun p : SpaceTime => diagonalLogVelocity (routeScales h k i) p.1 j) := by
   exact (representable_curve_deriv (contDiff_routeScales hh hk i) (representable_routeScales hh hk i) j).div
@@ -148,7 +148,7 @@ theorem time_partial_curve {c : ℝ → Space} (hc : ContDiff ℝ ∞ c) (p : Sp
   · exact (hd (some 2) 0).sub (hd (some 0) 2)
   · exact (hd (some 0) 1).sub (hd (some 1) 0)
 
-theorem representable_routedField {n : ℕ} (a b h k : Fin n → RationalSpace)
+theorem representable_routedField {n : ℕ} (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (η : ℚ) (j : Fin 3) :
     Representable (fun p => routedField a b h k η p j) := by
   have hc (i : Fin n) (j : Fin 3) : Representable (fun p : SpaceTime =>
@@ -163,7 +163,7 @@ theorem representable_routedField {n : ℕ} (a b h k : Fin n → RationalSpace)
   · intro i j
     exact (representable_routeScales hh hk i j).mul (Representable.rational (h i j))
 
-theorem effective_routedField {n : ℕ} (a b h k : Fin n → RationalSpace)
+theorem effective_routedField {n : ℕ} (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j) (η : ℚ)
     (hs : ContDiff ℝ ∞ (routedField a b h k η)) (hc : HasCompactSupport (routedField a b h k η)) :
     Effective (routedField a b h k η) := by
@@ -175,7 +175,7 @@ end BoxTransport.Routing.Computation
 namespace BoxTransport.Routing
 
 theorem balanced_box_routing
-    (n : ℕ) (a b h k : Fin n → RationalSpace)
+    (n : ℕ) (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) (hk : ∀ i j, 0 < k i j)
     (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))
     (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))

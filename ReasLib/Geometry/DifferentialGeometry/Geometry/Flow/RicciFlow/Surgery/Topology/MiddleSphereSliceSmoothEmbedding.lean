@@ -13,7 +13,7 @@ noncomputable section
 open Set Topology Manifold Function Filter
 open scoped Manifold ContDiff
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 namespace Manifold
 

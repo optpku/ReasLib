@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Topology
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderTranslationSlab
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CrossModelNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.CurvatureNorm
@@ -11,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Product.CurvatureNo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+import ReasLib.MeasureTheory.Measure.BorelSpace
 
 set_option autoImplicit false
 
@@ -68,21 +70,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientCylinderBaseTopology : TopologicalSpace F.M := F.topology
-local instance ancientCylinderBaseCharted : ChartedSpace H F.M := F.charted
-local instance ancientCylinderBaseSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientCylinderBaseC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance ancientCylinderBaseT2 : T2Space F.M := F.t2
-local instance ancientCylinderBaseSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientCylinderBaseInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance ancientCylinderBaseMeasurable : MeasurableSpace F.M := borel F.M
-local instance ancientCylinderBaseBorel : BorelSpace F.M := ⟨rfl⟩
-local instance ancientCylinderBaseLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance ancientCylinderBaseSemilocallySimplyConnected : SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
+attribute [local instance] BorelSpace.of_borel
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem ancientKappa_fixed_cylinder_deck_translation_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)

@@ -43,17 +43,11 @@ private noncomputable def intrinsicEigenbasis
   tensorResolventHilbertEigenbasisSigma
     (tensorResolventL2_isCompactOperator g r s)
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma intrinsic_lambda_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∀ i : TensorEigenIdx g r s,
-      0 ≤ TensorEigenIdx.lambda i :=
-  fun i => tensor_lambda_nonneg i
-
 /-- The heat semigroup on square-integrable tensor fields, of any tensor type. -/
 def tensorHeatSemigroup (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     QuasiLinear.BoundedC0Semigroup (TensorL2 r s g) :=
   abstractSpectralBoundedC0Semigroup (intrinsicEigenbasis g r s)
-    (intrinsic_lambda_nonneg g r s)
+    (Parabolic.TensorHeatEquation.tensor_lambda_nonneg (g := g) (r := r) (s := s))
 
 theorem tensorHeatSemigroup_inner_eigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -67,7 +61,7 @@ theorem tensorHeatSemigroup_inner_eigenbasis
             (tensorResolventL2_isCompactOperator g r s) i,
           u₀⟫_ℝ := by
   exact (intrinsicEigenbasis g r s).heatSemigroup_inner_apply
-    (intrinsic_lambda_nonneg g r s) ht u₀ i
+    (Parabolic.TensorHeatEquation.tensor_lambda_nonneg (g := g) (r := r) (s := s)) ht u₀ i
 
 theorem tensorHeatSemigroup_hasDerivAt
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

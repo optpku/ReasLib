@@ -291,8 +291,7 @@ theorem diagonalSection_naturality {V W : U.Etale} (f : V ⟶ W) :
       Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst]
     change 𝟙 V.left ≫ f.left = f.left ≫ 𝟙 W.left
     simp
-  · simpa [diagonalSectionHom, MorphismProperty.Over.pullback_map_left] using
-      (MorphismProperty.Over.w f).symm
+  · simp [diagonalSectionHom, MorphismProperty.Over.pullback_map_left]
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The naturality square of the diagonal sections is cartesian. -/

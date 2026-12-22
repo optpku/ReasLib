@@ -37,7 +37,7 @@ def Grading.SpansLattice [Fintype ι] {ε s N} {V : Space E ι ε} (Y : Grading 
 /-- The subring of complex numbers whose image under every ring homomorphism ℂ → ℂ_l is
 integral, for every prime l coprime to n. -/
 def integralAway n := (by use! {z | ∀ l [Fact l.Prime], l.Coprime n → ∀ ι : _ →+* ℂ_[l], ‖ι z‖ ≤
-        1} <;> simp <;> grind [mul_le_one₀, IsUltrametricDist.norm_add_le_max] : Subring ℂ)
+        1} <;> simp <;> grind [Bound.mul_le_one, IsUltrametricDist.norm_add_le_max] : Subring ℂ)
 
 /-- The conditions on a finitely supported r: support in A, each d·r(x) integral away from n
 and, if p holds, ∑|σ r(x)| ≤ B for all automorphisms σ of ℂ. -/

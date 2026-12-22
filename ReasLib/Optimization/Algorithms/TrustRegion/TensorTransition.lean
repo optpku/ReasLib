@@ -65,6 +65,7 @@ structure TensorMethodTransition (n p : ℕ) where
   quadraticSubproblem : TrustRegionSubproblem n
   quadraticSubproblem_fAtCenter_eq : quadraticSubproblem.fAtCenter = f xc
   hasGradientAt : HasGradientAt f quadraticSubproblem.gradient xc
+  /-- In Step `6` the quadratic model uses a Hessian matrix of `f` at `xc`. -/
   hasHessianApproxAt : HasHessianMatrixAt f xc quadraticSubproblem.hessianApprox
   recentPastPoint : Fin (Nat.nthRoot 3 n) → EuclideanSpace ℝ (Fin n)
   selectedPastIndex : Fin p → Fin (Nat.nthRoot 3 n)
@@ -78,6 +79,7 @@ structure TensorMethodTransition (n p : ℕ) where
   ΔN : ℝ
   tensorRadius_pos : 0 < ΔT
   quadraticRadius_pos : 0 < ΔN
+  /-- The trial step in Step `6` is feasible for the quadratic subproblem. -/
   quadraticStep_feasible :
     dN ∈ (quadraticSubproblem.feasibleSet : Set (EuclideanSpace ℝ (Fin n)))
 
@@ -88,25 +90,19 @@ theorem gradient_eq_quadraticSubproblem_gradient (A : TensorMethodTransition n p
     gradient A.f A.xc = A.quadraticSubproblem.gradient :=
   A.hasGradientAt.gradient
 
-/-- Step `6` records that the trust-region Hessian matrix is a genuine Hessian matrix witness for
-`f` at `xc`. -/
-theorem hasHessianMatrixAt (A : TensorMethodTransition n p) :
-    HasHessianMatrixAt A.f A.xc A.quadraticSubproblem.hessianApprox :=
-  A.hasHessianApproxAt
-
 /-- Step `6` identifies the trust-region Hessian matrix with the upstream Chapter 3 matrix bridge
 `ConvexAnalysis.hessian`. -/
 theorem hessianApprox_eq_hessianMatrixAt (A : TensorMethodTransition n p) :
     A.quadraticSubproblem.hessianApprox = ConvexAnalysis.hessian A.f A.xc :=
-  A.hasHessianMatrixAt.eq_hessianMatrixAt
+  A.hasHessianApproxAt.eq_hessianMatrixAt
 
 /-- Converting the Step `6` matrix identification back to a continuous linear map recovers the
-canonical Hessian owner `hessianAt f xc`. -/
+canonical Hessian owner `hessian f xc`. -/
 theorem hessianAt_eq_hessianApprox (A : TensorMethodTransition n p) :
     ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point)
         A.quadraticSubproblem.hessianApprox) =
-      hessianAt A.f A.xc := by
-  exact A.hasHessianMatrixAt.toEuclideanCLM_eq_hessianAt
+      hessian A.f A.xc := by
+  exact A.hasHessianApproxAt.toEuclideanCLM_eq_hessianAt
 
 /-- Re-expressing the source-facing Hessian identification as a derivative statement recovers the
 usual matrix-Hessian bridge for the Step `6` quadratic model. -/
@@ -115,7 +111,7 @@ theorem hasHessianAt (A : TensorMethodTransition n p) :
       (((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point)
         A.quadraticSubproblem.hessianApprox))
       A.xc := by
-  exact A.hasHessianMatrixAt
+  exact A.hasHessianApproxAt
 
 /-- The `i`th selected past point is chosen from the `Nat.nthRoot 3 n` most recent past points by
 the Step `3` selection map `selectedPastIndex`. -/
@@ -180,11 +176,6 @@ theorem Vc_isMinOn_feasibleSet (A : TensorMethodTransition n p) :
   simpa [Vc] using
     Tensor4.Quartic.interpolant_isMinOn A.selectedPastPoint
       A.quarticInterpolationData A.linearIndependent_selectedPastPoint
-
-/-- Step `6` records a feasible trial step for the canonical quadratic trust-region subproblem. -/
-theorem quadraticStep_mem_feasibleSet (A : TensorMethodTransition n p) :
-    A.dN ∈ A.quadraticSubproblem.feasibleSet :=
-  A.quadraticStep_feasible
 
 /-- The Step `6` trial step satisfies the current trust-region bound from the canonical quadratic
 subproblem. -/

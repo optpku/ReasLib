@@ -85,11 +85,12 @@ lemma exists_sections_of_translation_stable [Finite κ] [IsPosRiemann B] {n : �
   obtain ⟨⟨J, K⟩, y⟩ := K u rfl rfl, ((h.4 ..).1.1 (o.comp _)).ne_zero
   choose! l Φ hΦ s using H
   choose! c hc using (K _ _ <| hΦ · ·)
-  peel h.2.exists_proportional_orbit_lattice (⟨_, hf ·⟩) (⟨_, h.3 ·⟩) i p c hn l (by simpa)
+  refine (h.2.exists_proportional_orbit_lattice (⟨_, hf ·⟩) (⟨_, h.3 ·⟩) i p c hn l (by simpa)
     (y congr($(·).1 _)) fun a n ↦ ((hΦ a n).mul (hΦ _ (neg_mem n))).elim fun _ ⟨b, e⟩ ↦
     ⟨(b.2 (p, p) _ _ (by simpa)).unit, by simpa [↓G, ↓hc, *, h.2.thetaShift_thetaShift,
     ValuativeArc.genericPt_eq, field, coordSection, b.1.1 _ _, L.5, o.comp, atGeneric, -map_zero]
-    using (e (coordSection h.1 p) p p _ _ · · ▸ (E (Φ a _) _).1 rfl p _ y :)⟩ with γ _ H
+    using (e (coordSection h.1 p) p p _ _ · · ▸ (E (Φ a _) _).1 rfl p _ y :)⟩).imp
+    fun γ ↦ .imp_right fun H ↦ ?_
   replace H N := by
     simpa +contextual [E _ (γ • _), ← G, ← hc, J.eq_iff, -Subtype.exists,
       -Subtype.forall] using H (.map Q N)

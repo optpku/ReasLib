@@ -269,7 +269,7 @@ theorem valid_center (a T S S' σ : Expr n) (k l : ℕ) (t : Expr n) {x}
   fin_cases i <;> simp [center,hh,hS,hS',hσ]
 
 def gate (R : Expr n) (c G X : Fin 2 → Expr n) : Fin 2 → Expr n :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   ![window ((X 0-c 0)/R)*(windowD ((X 1-c 1)/R)/R)*
       (G 0*(X 1-c 1)-G 1*(X 0-c 0))+
       window ((X 0-c 0)/R)*window ((X 1-c 1)/R)*G 0,
@@ -292,7 +292,7 @@ theorem valid_gate (R : Expr n) (c G X : Fin 2 → Expr n) {x}
   fin_cases i <;> simp [gate,hw,hd,hG,hR,h,hX,hc]
 
 def impulse (t : Expr n) (p X : Fin 2 → Expr n) : Expr n :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   pulse t*pulse (X 0-p 0+.rat (1/2))*pulse (X 1-p 1+.rat (1/2))
 
 @[simp] theorem eval_impulse (t : Expr n) (p X : Fin 2 → Expr n) (x) :
@@ -307,7 +307,7 @@ theorem valid_impulse (t : Expr n) (p X : Fin 2 → Expr n) {x}
     valid_pulse _ ⟨⟨hX 1,hp 1⟩,trivial⟩⟩
 
 def packet (R : Expr n) (X : Fin 2 → Expr n) : Expr n :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   window (3*(X 0/R))*window (3*(X 1/R))
 
 @[simp] theorem eval_packet (R : Expr n) (X : Fin 2 → Expr n) (x) :

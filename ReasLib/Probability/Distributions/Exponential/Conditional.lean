@@ -288,6 +288,7 @@ private lemma wedgeKernel_eq_uniformIccZero_of_pos {θ s : ℝ} (hθ : 0 < θ) (
   rw [ProbabilityTheory.cond_apply' ht (volume : Measure ℝ), Real.volume_Icc]
   simp [ENNReal.ofReal_inv_of_pos hs, Set.inter_comm]
 
+omit [IsProbabilityMeasure P] in
 /-- A variable with exponential law is almost surely strictly
 positive. -/
 private lemma aePosOfHasLawExp {X : Ω → ℝ} {θ : ℝ} (hX : HasLaw X (expMeasure θ) P) :
@@ -298,7 +299,7 @@ private lemma aePosOfHasLawExp {X : Ω → ℝ} {θ : ℝ} (hX : HasLaw X (expMe
     simp
   have hne_zero_exp : ∀ᵐ x ∂expMeasure θ, x ≠ 0 := by
     rw [ae_iff]
-    simpa using hsingleton
+    simp
   have hne_zero : ∀ᵐ ω ∂P, X ω ≠ 0 := by
     have hp : Measurable fun x : ℝ ↦ x ≠ 0 := by fun_prop
     exact (hX.ae_iff (p := fun x : ℝ ↦ x ≠ 0) hp).2 hne_zero_exp

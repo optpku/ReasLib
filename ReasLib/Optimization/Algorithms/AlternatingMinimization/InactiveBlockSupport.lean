@@ -221,7 +221,7 @@ lemma convexContactSupportAtTouchedConvexMajorant
     eta y ≥ eta x0 + (inner ℝ (∇ chi x0) (y - x0) : EReal) := by
   let chiE : E → EReal := fun x ↦ (chi x : EReal)
 -- Local instance justification (proof-local temporary data): finite-dimensionality is derived only inside this contact-support proof from ProperSpace.
-  letI : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
+  let : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
   have hdom_univ : effective_domain eta = Set.univ := by
     -- A real-valued majorant keeps every point of `eta` finite from above.
     ext x
@@ -233,7 +233,7 @@ lemma convexContactSupportAtTouchedConvexMajorant
       exact lt_of_le_of_lt (heta_le_chi x) (by simp)
   have hx0_int : x0 ∈ interior (effective_domain eta) := by
     -- The majorant finiteness upgrade turns the effective domain into all of `E`.
-    simpa [hdom_univ] using (show x0 ∈ interior (Set.univ : Set E) by simp)
+    simp [hdom_univ]
   rcases subdifferential_nonempty_at_interior_point eta x0 heta_convex hx0_int with ⟨p, hp_eta⟩
   have hp_chi : p ∈ ∂ chiE(x0) := by
     -- The subgradient of the touched lower function also supports the touching majorant.
@@ -242,7 +242,7 @@ lemma convexContactSupportAtTouchedConvexMajorant
     · simp [chiE, effective_domain]
     · intro z hz
       have hz_eta : z ∈ effective_domain eta := by
-        simpa [hdom_univ] using hz
+        simp [hdom_univ]
       calc
         chiE z ≥ eta z := heta_le_chi z
         _ ≥ eta x0 + (p (z - x0) : EReal) := hp_eta.2 z hz_eta
@@ -274,7 +274,7 @@ lemma convexContactSupportAtTouchedConvexMajorant
   have hsupport_eta : eta y ≥ eta x0 + (p (y - x0) : EReal) := by
     -- Reuse the original owner-level support inequality for `eta`.
     have hy_eta : y ∈ effective_domain eta := by
-      simpa [hdom_univ]
+      simp [hdom_univ]
     exact hp_eta.2 y hy_eta
   calc
     eta y ≥ eta x0 + (p (y - x0) : EReal) := hsupport_eta

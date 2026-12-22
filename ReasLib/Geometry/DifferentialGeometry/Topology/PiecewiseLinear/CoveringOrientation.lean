@@ -21,8 +21,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {X' : Type u} [TopologicalSpace X'] {p : X' → K.space}
   [Finite (coveringVertex K p)]
 
-local instance (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
+attribute [local instance] finite_faceStarComplex_faces
 
 open Classical in
 noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K p).faces :=
@@ -448,8 +447,8 @@ omit [FiniteDimensional ℝ E] [Finite K.faces] in
 private theorem coveringIncidenceIndex
     {q : Finset (EuclideanSpace ℝ (Fin (Nat.card (coveringVertex K p))))}
     (hq : q ∈ (coveringComplex K p).faces) {y : _} (hy : y ∈ q) :
-    incidenceIndex (coveringOrientationVertexOrder (K := K) (p := p)) q y =
-      incidenceIndex (linearOrderOfSTO WellOrderingRel)
+    finiteOrderRank (coveringOrientationVertexOrder (K := K) (p := p)) q y =
+      finiteOrderRank (linearOrderOfSTO WellOrderingRel)
         (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y) := by
   let r := coveringOrientationVertexOrder (K := K) (p := p)
   have hinj := coveringBaseVertex_injective_on_geometricFace hq
@@ -472,9 +471,9 @@ private theorem coveringIncidenceIndex
       apply Finset.mem_image.mpr
       refine ⟨x, Finset.mem_filter.mpr ⟨hx, ?_⟩, rfl⟩
       exact (coveringOrientationVertexOrder_lt_iff_of_mem_face hq hx hy).mpr hz'.2
-  change incidenceIndex r q y = incidenceIndex (linearOrderOfSTO WellOrderingRel)
+  change finiteOrderRank r q y = finiteOrderRank (linearOrderOfSTO WellOrderingRel)
     (q.image (coveringBaseVertex K p)) (coveringBaseVertex K p y)
-  unfold incidenceIndex
+  unfold finiteOrderRank
   change (q.filter fun x => @LT.lt _ r.toLT x y).card =
     ((q.image (coveringBaseVertex K p)).filter
       fun z => @LT.lt E (linearOrderOfSTO WellOrderingRel).toLT z

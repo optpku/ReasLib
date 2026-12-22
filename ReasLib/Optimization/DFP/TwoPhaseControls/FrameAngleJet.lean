@@ -46,7 +46,7 @@ theorem slowGraphFrameAngleRemainder :
     (fun ε : ℝ ↦
       (observableMap (slowGraphJetPath ε)).frameAngleIncrement -
         (-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 7) := by
-  exact slowGraphFrameAngleRemainder_viaSlope
+      (fun ε : ℝ ↦ ε ^ 7) :=
+  slowGraphFrameAngleRemainder_of_relativeFrameSlope slowGraphRelativeFrameSlopeGerm
 
 end DFP.TwoLeg

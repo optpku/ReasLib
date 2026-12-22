@@ -714,7 +714,7 @@ lemma indicator_extension_has_linewise_min
       exfalso
       rcases hFinite with ⟨s, hsC, _hsTop⟩
       have hsT : s ∈ T := by simpa [T] using hsC
-      simpa [hEmpty] using hsT
+      simp [hEmpty] at hsT
     · -- The bounded slice is handled by compact minimization on the interval.
       exact
         line_min_of_compact_feasible_interval

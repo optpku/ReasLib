@@ -14,7 +14,15 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ResidueField
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField.Extension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Open.InverseImage
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import Mathlib.CategoryTheory.CommSq
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 
 /-!
 # Henselization of a decent algebraic space at a point

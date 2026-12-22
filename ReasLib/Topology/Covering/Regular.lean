@@ -50,18 +50,13 @@ namespace IsRegularCoveringMap
 
 variable {p : E → B} {e : E}
 
-/-- A regular covering map is, in particular, a path-connected covering map. -/
-theorem isPathConnectedCoveringMap (hp : IsRegularCoveringMap p e) :
-    IsPathConnectedCoveringMap p :=
-  hp.toIsPathConnectedCoveringMap
-
 /-- A regular covering map is, in particular, a covering map. -/
 theorem isCoveringMap (hp : IsRegularCoveringMap p e) : IsCoveringMap p :=
-  hp.isPathConnectedCoveringMap.isCoveringMap
+  hp.toIsPathConnectedCoveringMap.isCoveringMap
 
 /-- A regular covering map is surjective. -/
 theorem surjective (hp : IsRegularCoveringMap p e) : Function.Surjective p :=
-  hp.isPathConnectedCoveringMap.surjective
+  hp.toIsPathConnectedCoveringMap.surjective
 
 /-- Bundle a regular covering map `p` with the continuity supplied by its covering property. -/
 def toContinuousMap (hp : IsRegularCoveringMap p e) : C(E, B) :=

@@ -7,8 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OrientationCover.Canonical
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.CoveringTangentAtlas
 
-
-
 noncomputable section
 open Bundle Manifold Set Filter
 open scoped Topology Manifold ContDiff
@@ -19,7 +17,7 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 theorem tangentOrientationCanonical_chart (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim

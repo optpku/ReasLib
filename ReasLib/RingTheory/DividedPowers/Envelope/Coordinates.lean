@@ -30,8 +30,6 @@ completed envelope ring.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 noncomputable section
 
 open scoped TensorProduct

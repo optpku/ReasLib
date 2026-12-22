@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Optimization.Farkas
 public import ReasLib.Data.EReal.FiniteSum
+import Mathlib.Data.EReal.BigOperators
 import Mathlib
 
 /-!
@@ -45,7 +46,7 @@ lemma real_margin_of_ereal_margin
           (fun i => ((lam i : ℝ) : EReal) * ((((dotProduct (a i) x - α i : ℝ)) : EReal))) =
         (((Finset.sum lam.support
             (fun i => lam i * (dotProduct (a i) x - α i)) : ℝ)) : EReal) := by
-    rw [ereal_coe_sum]
+    rw [EReal.coe_finsetSum]
     refine Finset.sum_congr rfl ?_
     intro i hi
     simp [EReal.coe_mul]

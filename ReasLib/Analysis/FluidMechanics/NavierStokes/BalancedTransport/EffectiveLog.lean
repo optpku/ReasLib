@@ -140,8 +140,8 @@ lemma log_abs_bound {q : ℚ} (hq : 0 < q) :
   have h₀ := Real.log_le_sub_one_of_pos hq'
   have h₁ := Real.log_le_sub_one_of_pos (inv_pos.mpr hq')
   rw [Real.log_inv] at h₁
-  have ha := rat_abs_le_num q
-  have hb := rat_abs_le_num q⁻¹
+  have ha := Rat.abs_cast_le_natAbs_num q
+  have hb := Rat.abs_cast_le_natAbs_num q⁻¹
   rw [Rat.cast_inv] at hb
   rw [abs_of_pos hq'] at ha
   rw [abs_of_pos (inv_pos.mpr hq')] at hb

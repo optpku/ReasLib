@@ -207,24 +207,6 @@ theorem IsDrawing.mem_walkVertices_of_mem_edgesCover_walk (hdraw : IsDrawing G d
   · exact mem_walkVertices_of_mem_covered ⟨e, heW, hxy.inc_left⟩
   · exact mem_walkVertices_of_mem_covered ⟨e, heW, hxy.inc_right⟩
 
-/-- Adding edges without adding vertices preserves 2-connectivity. -/
-theorem IsTwoConnected.spanning_mono {α δ : Type*} {A B : Graph α δ}
-    (hA : A.IsTwoConnected) (hAB : A ≤ B) (hV : V(B) ⊆ V(A)) :
-    B.IsTwoConnected where
-  hasThreeVertices := hA.hasThreeVertices.mono hAB.vertexSet_mono
-  connected := by
-    obtain ⟨u, hu⟩ := hA.connected.nonempty
-    exact Connected.of_hub (hAB.vertexSet_mono hu) fun x hx =>
-      (hA.connected.reaches hu (hV hx)).mono hAB
-  deleteVerts_connected := by
-    intro x _
-    have hdel := deleteVerts_mono hAB ({x} : Set α)
-    obtain ⟨u, hu⟩ := (hA.deleteVerts_connected' x).nonempty
-    exact Connected.of_hub (hdel.vertexSet_mono hu) fun y hy =>
-      ((hA.deleteVerts_connected' x).reaches hu (by
-        rw [vertexSet_deleteVerts] at hy ⊢
-        exact ⟨hV hy.1, hy.2⟩)).mono hdel
-
 end Graph
 
 namespace Schoenflies
@@ -1055,7 +1037,7 @@ theorem skeleton_isTwoConnected {d : S.SubdivData}
     hS2.replace_edge_by_path d.isLink hlr hcompat hP hnew
   have hBle : (S.skel.deleteEdges {d.edge}).union P ≤ d.skeleton :=
     Graph.union_le hdel hPle
-  apply hB2.spanning_mono hBle
+  apply hB2.of_le_of_vertexSet_subset hBle
   intro x hx
   rw [d.skeleton_vertexSet] at hx
   rcases hx with rfl | hx
@@ -1587,7 +1569,7 @@ noncomputable def commonSubdivisionData [Infinite γ]
     rw [Graph.traceGraph_vertexSet] at hx
     exact hx.2
   let w := Classical.choice (GeneratedPair.exists_subdivideSetData P
-    (Graph.finite_vertexSet K) hvertices)
+    (Graph.Finite.finite_vertexSet (G := K)) hvertices)
   exact {
     graph := K
     pair := w.pair

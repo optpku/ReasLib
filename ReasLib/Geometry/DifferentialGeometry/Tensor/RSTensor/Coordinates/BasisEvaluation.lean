@@ -19,7 +19,6 @@ open DifferentialGeometry.Tensor.Multilinear
 
 noncomputable section
 
-
 namespace DifferentialGeometry
 namespace Tensor
 namespace Coordinates
@@ -55,7 +54,7 @@ private lemma eval0SLinear_injective (n : ℕ) :
   intro v
   exact congr_fun h v
 
-private lemma finrank_tensor0SModel_local (n : ℕ) :
+protected lemma Internal.finrank_tensor0SModel (n : ℕ) :
     Module.finrank ℝ (Tensor0SModel n ℝ E) =
       (Module.finrank ℝ E) ^ n := by
   induction n with
@@ -78,7 +77,7 @@ private lemma finrank_tensor0SModel_local (n : ℕ) :
       ring
 
 omit [Module.Finite ℝ E] in
-private lemma finrank_basis_pi_local (n : ℕ) :
+protected lemma Internal.finrank_basis_pi (n : ℕ) :
     Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) =
       (Module.finrank ℝ E) ^ n := by
   rw [Module.finrank_pi, Fintype.card_pi]
@@ -90,7 +89,7 @@ private lemma eval0SLinear_bijective (n : ℕ) :
   refine ⟨h_inj, ?_⟩
   have h_eq : Module.finrank ℝ (Tensor0SModel n ℝ E) =
       Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) := by
-    rw [finrank_tensor0SModel_local, finrank_basis_pi_local]
+    rw [Internal.finrank_tensor0SModel, Internal.finrank_basis_pi]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_eq).mp h_inj
 
 noncomputable def eval0SLinearEquiv (n : ℕ) :
@@ -187,8 +186,8 @@ private lemma finrank_tensorRSModel_local (r s : ℕ) :
   change Module.finrank ℝ (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) =
       (Module.finrank ℝ E) ^ (r + s)
   rw [e.finrank_eq, Module.finrank_linearMap,
-    finrank_tensor0SModel_local (E := E) r,
-    finrank_tensor0SModel_local (E := E) s, ← pow_add]
+    Internal.finrank_tensor0SModel (E := E) r,
+    Internal.finrank_tensor0SModel (E := E) s, ← pow_add]
 
 omit [Module.Finite ℝ E] in
 private lemma finrank_basis_pair_pi_local (r s : ℕ) :
@@ -234,6 +233,28 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
+protected lemma Internal.contMDiffOn_into_tensor0SModel_of_eval_basis
+    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
+    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
+      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
+        Φ b (fun k : Fin n => (chartModelBasis E) (φ k))) U) :
+    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
+  have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
+      (fun b : M => eval0SCLE (E := E) n (Φ b)) U := by
+    rw [contMDiffOn_pi_module_iff]
+    intro φ
+    exact h φ
+  have hsymm_smooth :
+      ContMDiff 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ)
+        𝓘(ℝ, Tensor0SModel n ℝ E) ∞
+        (eval0SCLE (E := E) n).symm :=
+    (eval0SCLE (E := E) n).symm.toContinuousLinearMap.contMDiff
+  have hcomp := hsymm_smooth.comp_contMDiffOn hpi
+  refine hcomp.congr ?_
+  intro b _
+  exact ((eval0SCLE (E := E) n).symm_apply_apply (Φ b)).symm
+
+omit [IsManifold I ∞ M] in
 theorem contMDiffOn_into_tensorRSModel_of_eval_basis
     {r s : ℕ}
     {f : M → (ContinuousMultilinearMap ℝ (fun _ : Fin r => E) ℝ →L[ℝ]
@@ -264,14 +285,14 @@ theorem contMDiffOn_into_tensorRSModel_of_eval_basis
           (Fin s → Fin (Module.finrank ℝ E)) → ℝ) ∞
           (fun b : M => evalAtBasisCLETensorRSModel (E := E) r s (f b)) U :=
       hCLE.comp_contMDiffOn hf
-    have hpi := (contMDiffOn_pi_space).1 hcomp
+    have hpi := (contMDiffOn_pi_module_iff).1 hcomp
     exact hpi (Idx, Jdx)
   · intro h
     have hpi : ContMDiffOn I
         𝓘(ℝ, (Fin r → Fin (Module.finrank ℝ E)) ×
           (Fin s → Fin (Module.finrank ℝ E)) → ℝ) ∞
         (fun b : M => evalAtBasisCLETensorRSModel (E := E) r s (f b)) U := by
-      rw [contMDiffOn_pi_space]
+      rw [contMDiffOn_pi_module_iff]
       intro p
       exact h p.1 p.2
     have hsymm_smooth :

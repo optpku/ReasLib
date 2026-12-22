@@ -18,18 +18,6 @@ open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H]
 
-theorem ball_subset_of_le
-    {X : Type*} [PseudoMetricSpace X] {x : X} {r R : Real}
-    (hr : r ≤ R) :
-    Metric.ball x r ⊆ Metric.ball x R :=
-  _root_.Metric.ball_subset_ball hr
-
-theorem cball_subset_of_le
-    {X : Type*} [PseudoMetricSpace X] {x : X} {r R : Real}
-    (hr : r ≤ R) :
-    Metric.closedBall x r ⊆ Metric.closedBall x R :=
-  _root_.Metric.closedBall_subset_closedBall hr
-
 theorem injOn_of_return
     {X Y ι : Type*} [PseudoMetricSpace X]
     {S : Set X} {F : X → Y} {H : Y → X}

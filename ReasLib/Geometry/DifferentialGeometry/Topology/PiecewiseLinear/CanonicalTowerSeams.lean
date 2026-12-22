@@ -17,6 +17,12 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 def traceCircles (L T : Set E3) : Set (Set E3) :=
   {G | ∃ x ∈ L ∩ T, G = connectedComponentIn (L ∩ T) x ∧ IsPLSphere 1 G}
 
+theorem pairwiseDisjoint_traceCircles (L T : Set E3) :
+    (traceCircles L T).PairwiseDisjoint id := by
+  rintro C ⟨x, -, rfl, -⟩ D ⟨y, -, rfl, -⟩ hne
+  refine disjoint_left.mpr fun z hzx hzy => ?_
+  exact hne ((connectedComponentIn_eq hzx).trans (connectedComponentIn_eq hzy).symm)
+
 def boundsDiskIn (G T : Set E3) : Prop :=
   ∃ (Δ : Set E3) (r : (Fin 3 → ℝ) → E3),
     IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ ∧ Δ ⊆ T ∧

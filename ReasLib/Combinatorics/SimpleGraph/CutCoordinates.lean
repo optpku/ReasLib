@@ -333,19 +333,13 @@ def subtourValue
     {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) : ℝ :=
   Finset.sum (edgeBoundary S) x
 
-/-- Every coordinate of the canonical cut-incidence vector is either `0` or `1`. -/
-theorem cutIncidenceVector_eq_zero_or_one
-    {n : ℕ} (S : Finset (Fin n)) (e : complete_graph_edges n) :
-    completeGraphCutIncidenceVector S e = 0 ∨ completeGraphCutIncidenceVector S e = 1 :=
-  _root_.CompleteGraphCut.incidenceVector_eq_zero_or_one S e
-
 /-- The canonical cut-incidence vector is the indicator of the boundary-edge finset `δ(S)`. -/
 theorem cutIncidenceVector_eq_indicator_edgeBoundary
     {n : ℕ} (S : Finset (Fin n)) (e : complete_graph_edges n) :
     completeGraphCutIncidenceVector S e = if e ∈ edgeBoundary S then 1 else 0 := by
   by_cases he : e ∈ edgeBoundary S
   · simpa [he] using (mem_edgeBoundary_iff_cutValue_eq_one S e).mp he
-  · rcases cutIncidenceVector_eq_zero_or_one S e with hzero | hone
+  · rcases incidenceVector_eq_zero_or_one S e with hzero | hone
     · simp [he, hzero]
     · exfalso
       exact he ((mem_edgeBoundary_iff_cutValue_eq_one S e).2 hone)

@@ -23,7 +23,7 @@ open scoped Manifold ContDiff BigOperators Topology
 namespace DifferentialGeometry.PDE.RicciFlow
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-private theorem pi_jet_continuous {E F A : Type*}
+protected theorem Internal.pi_jet_continuous {E F A : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [Fintype A] (f : A → ℝ → E → F) (J : Set ℝ) (V : Set E) (hV : IsOpen V)
     (hs : ∀ i, ∀ t ∈ J, ContDiffOn ℝ ∞ (f i t) V)
@@ -59,11 +59,11 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric 𝓘(ℝ,
     contDiffOn_pi.mpr (fun a => contDiffOn_pi.mpr (fun b => hs a b t ht))
   have hGjets (r : ℕ) : ContinuousOn
       (fun p : ℝ × E => iteratedFDeriv ℝ r (G p.1) p.2) (Icc α β ×ˢ V) := by
-    apply pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc α β) V isOpen_interior
+    apply Internal.pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc α β) V isOpen_interior
     · intro a t ht
       exact contDiffOn_pi.mpr (fun b => hs a b t ht)
     · intro a k
-      exact pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc α β) V
+      exact Internal.pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc α β) V
         isOpen_interior (hs a) (fun b k => hjets k x₀ a b) k
   let Ω : Set (MatJet E (Module.finrank ℝ E)) := {p | (Matrix.of p.1).det ≠ 0}
   have hΩ : IsOpen Ω := isOpen_ne_fun

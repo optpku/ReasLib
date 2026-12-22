@@ -56,7 +56,7 @@ private theorem localPullMetric_restrict_inner {M N : Type*} [TopologicalSpace M
   rw [hd]
   rfl
 
-private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStage.{u}} {a b : ℝ}
+protected theorem Internal.isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)
     (g : SmoothRiemannianMetric ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -72,7 +72,7 @@ private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStag
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+protected theorem Internal.scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
     (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
     scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
@@ -82,7 +82,7 @@ private theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpac
   rw [habc]
   ring
 
-private theorem isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
+protected theorem Internal.isCompact_closedBall_of_lt_dist_puncture {W : Type*} [MetricSpace W]
     {q : UniformSpace.Completion W} {d : ℝ} (hK : IsCompact (Metric.closedBall q d))
     (hcover : Metric.closedBall q d ⊆
       insert q (range (fun z : W => (z : UniformSpace.Completion W))))
@@ -657,7 +657,7 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness
       nlinarith [mul_nonneg (zero_le_one.trans hC2) hθ.le]
     refine ⟨r, C2, θ, hr, hRr, hC2, hθ, hbudget, ?_⟩
     filter_upwards [hqy] with m hm
-    refine ⟨isCompact_riemannianClosedBallOf_endpoint (A m) _ _ _, ?_,
+    refine ⟨Internal.isCompact_riemannianClosedBallOf_endpoint (A m) _ _ _, ?_,
       Fin.last (H m).eventCount, fun z _ =>
         ⟨BackwardPointTrace.singleton (H m).toHistory _ z.val⟩, ?_⟩
     · intro z hz
@@ -840,7 +840,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
   let Fcmp := fun m => inc.trans (F.partialDiffeomorph (k m))
   let Gcmp := fun m => scaleMetric (qk m) (lt_of_lt_of_le zero_lt_one (hqk1 m))
     (Pl.metric.restrictOpen W)
-  have hHeq (m : ℕ) := scaleMetric_mul_eq (L (f (k m))).metric
+  have hHeq (m : ℕ) := Internal.scaleMetric_mul_eq (L (f (k m))).metric
     (lt_of_lt_of_le zero_lt_one (hqk1 m)) (hQpos (f (k m))) (zero_lt_one.trans_le (hQ₂ m))
     (hQ₂eq m)
   have hcapture (m : ℕ) : riemannianClosedBallOf
@@ -1012,7 +1012,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion
       rw [edist_dist, ENNReal.ofReal_le_ofReal_iff (by positivity), dist_comm]
     rw [hball]
     have h4' : dist (xW' n : UniformSpace.Completion W) qW < delta / 2 := h4
-    exact isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith) (by linarith)
+    exact Internal.isCompact_closedBall_of_lt_dist_puncture hK hcover (xW' n) (by linarith) (by linarith)
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW' n : Pl.M)) atTop atTop :=
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,

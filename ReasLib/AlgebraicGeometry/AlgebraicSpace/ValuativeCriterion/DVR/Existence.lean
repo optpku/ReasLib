@@ -49,20 +49,6 @@ instance of_existence {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     [ValuativeCriterion.Existence f] : ExistsExtension f where
   nonempty_extension sq _ := ValuativeCriterion.Existence.nonempty_extension sq
 
-/-- A morphism satisfies DVR existence after a dominating extension if and only if
-every DVR valuative square admits such an extension. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    ExistsExtension f ↔
-      ∀ sq : ValuativeCommSq f, IsDiscreteValuationRing sq.R → Nonempty sq.Extension :=
-  ⟨fun h ↦ h.nonempty_extension, fun h ↦ ⟨h⟩⟩
-
-/-- Under `ExistsExtension f`, every DVR valuative square admits a dominating
-valuation-ring extension with a lift. -/
-theorem exists_extension {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [ExistsExtension f] (sq : ValuativeCommSq f) (hR : IsDiscreteValuationRing sq.R) :
-    Nonempty sq.Extension :=
-  ExistsExtension.nonempty_extension sq hR
-
 end ValuativeCriterion.DVR.ExistsExtension
 
 /-- A morphism of algebraic spaces satisfies existence of a finite separable
@@ -78,21 +64,6 @@ class ValuativeCriterion.DVR.ExistsFiniteSeparableExtension
       ∃ e : sq.Extension,
         FiniteDimensional sq.K e.K' ∧ Algebra.IsSeparable sq.K e.K' ∧
           IsDiscreteValuationRing e.R'
-
-namespace ValuativeCriterion.DVR.ExistsFiniteSeparableExtension
-
-/-- A morphism satisfies finite-separable DVR existence after a dominating
-extension if and only if every DVR valuative square admits a finite separable
-dominating discrete valuation ring extension with a lift. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    ExistsFiniteSeparableExtension f ↔
-      ∀ sq : ValuativeCommSq f, IsDiscreteValuationRing sq.R →
-        ∃ e : sq.Extension,
-          FiniteDimensional sq.K e.K' ∧ Algebra.IsSeparable sq.K e.K' ∧
-            IsDiscreteValuationRing e.R' :=
-  ⟨fun h ↦ h.exists_finiteSeparable, fun h ↦ ⟨h⟩⟩
-
-end ValuativeCriterion.DVR.ExistsFiniteSeparableExtension
 
 namespace ValuativeCriterion.DVR.ExistsExtension
 

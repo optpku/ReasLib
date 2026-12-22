@@ -459,7 +459,7 @@ private lemma conjugate_liftSnd
       let t : ℝ := (y + r - dotProduct u0 b + 1) / q
       let z : Fin (n + m) → ℝ := Fin.append (t • a) u0
       have hscale : dotProduct (t • a) a = t * q := by
-        simpa [q, smul_eq_mul] using (smul_dotProduct t a a)
+        simp [q, smul_eq_mul]
       have hdot : dotProduct z (Fin.append a b) = y + r + 1 := by
         rw [show z = Fin.append (t • a) u0 by rfl,
           dotProduct_finAppend, hscale]
@@ -540,7 +540,7 @@ private lemma conjugate_liftFst
       let t : ℝ := (y + r - dotProduct u0 b + 1) / q
       let z : Fin (m + n) → ℝ := Fin.append u0 (t • a)
       have hscale : dotProduct (t • a) a = t * q := by
-        simpa [q, smul_eq_mul] using (smul_dotProduct t a a)
+        simp [q, smul_eq_mul]
       have hdot : dotProduct z (Fin.append b a) = y + r + 1 := by
         rw [show z = Fin.append u0 (t • a) by rfl,
           dotProduct_finAppend, hscale]
@@ -558,7 +558,7 @@ private lemma conjugate_liftFst
               (((y + r + 1 : ℝ) : EReal) - (r : EReal)) := by
                 simp [z, hfu, hdot]
           _ = ((((y + r + 1) - r : ℝ) : EReal)) := by rw [EReal.coe_sub]
-          _ = (((y + 1 : ℝ) : EReal)) := by congr 1 <;> ring
+          _ = (((y + 1 : ℝ) : EReal)) := by congr 1; ring
       have hlt : ((y : ℝ) : EReal) < (((y + 1 : ℝ) : EReal)) := by
         exact_mod_cast (show y < y + 1 by linarith)
       exact lt_of_lt_of_le hlt (by

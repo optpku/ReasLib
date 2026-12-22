@@ -180,7 +180,7 @@ theorem inclusionCounitIsoApp_naturality
       (inclusionCounitIsoApp F X).hom ≫ f := by
   apply CategoricalPullback.hom_ext
   · change F.map f.snd ≫ Y.iso.inv = X.iso.inv ≫ f.fst
-    simpa using f.w'
+    simp
   · change f.snd ≫ 𝟙 Y.snd = 𝟙 X.snd ≫ f.snd
     simp
 

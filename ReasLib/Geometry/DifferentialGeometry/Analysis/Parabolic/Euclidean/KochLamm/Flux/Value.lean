@@ -51,10 +51,10 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     calc
       (∫⁻ z in (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)), q z
           ∂(spaceTimeVolume : Measure (ℝ × V))) ≤
-          ∫⁻ z in (⋃ k : ℕ, fluxShellCylinder t x k), q z
+          ∫⁻ z in (⋃ k : ℕ, shellCylinder t x k), q z
             ∂(spaceTimeVolume : Measure (ℝ × V)) :=
-        lintegral_mono_set (earlyFluxSlab_sub ht x)
-      _ ≤ ∑' k : ℕ, ∫⁻ z in fluxShellCylinder t x k, q z
+        lintegral_mono_set (earlySlab_sub ht x)
+      _ ≤ ∑' k : ℕ, ∫⁻ z in shellCylinder t x k, q z
           ∂(spaceTimeVolume : Measure (ℝ × V)) :=
         lintegral_iUnion_le _ _
       _ = ∑' k : ℕ, fluxShellMass t w f x k := by rfl

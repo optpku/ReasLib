@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAllOrders
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.DerivativeNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -21,8 +22,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 open Bundle
 open scoped _root_.Manifold ContDiff BigOperators Bundle _root_.Topology
-
-
 
 section MetricRescaling
 
@@ -62,29 +61,6 @@ theorem isCompact_closedBall_scaleMetric
   exact hball
 
 omit [SigmaCompactSpace M] in
-theorem metricRm04_scaleMetric_smul
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M) :
-    metricRm04 (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
-      c • metricRm04 (I := I) (M := M) g x :=
-  parabolicSolution_rm04 (I := I) (M := M)
-    (D := DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0)
-    (⟨⟨fun _ => g⟩⟩ :
-      SolutionOn (I := I) (M := M)
-        (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0))
-    0 c hc (Set.mem_univ 0) 0 x
-
-omit [SigmaCompactSpace M] in
-theorem metricRm04StandardAt_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
-    (X Y Z W : TangentSpace I x) :
-    metricRm04StandardAt (I := I) (M := M) (scaleMetric (I := I) c hc g) x X Y Z W =
-      c * metricRm04StandardAt (I := I) (M := M) g x X Y Z W := by
-  have h : metricRm04At (I := I) (M := M) (scaleMetric (I := I) c hc g) x =
-      c • metricRm04At (I := I) (M := M) g x := by
-    simpa using metricRm04_scaleMetric_smul (I := I) c hc g x
-  simp [metricRm04StandardAt_apply, h]
-
-omit [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_scaleMetric
     {g : SmoothRiemannianMetric I M} {Ksec : Real} {x : M}
     (hsec : Geometry.Riemannian.SectionalBoundedBelowAt (I := I) g x Ksec)
@@ -94,7 +70,7 @@ theorem sectionalBoundedBelowAt_scaleMetric
   intro v w
   have h := hsec v w
   have hcne : c ≠ 0 := ne_of_gt hc
-  simp only [scaleMetric_inner, metricRm04StandardAt_scaleMetric (I := I) c hc g x v w w v]
+  simp only [scaleMetric_inner, Geometry.Curvature.metricRmStandard_scale (I := I) c hc g x v w w v]
   have hLHS :
       Ksec / c * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
         c * (Ksec * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by
@@ -103,8 +79,6 @@ theorem sectionalBoundedBelowAt_scaleMetric
   exact mul_le_mul_of_nonneg_left h hc.le
 
 end MetricRescaling
-
-
 
 section CurvatureScale
 
@@ -124,11 +98,11 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem nablaKRm04Field_cast
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (k : ℕ) :
-    nablaKRm04Field (I := I) (S.cast D') t k = nablaKRm04Field (I := I) S t k := by
+    nablaKRm04Field (I := I) (S.timeRestrict D') t k = nablaKRm04Field (I := I) S t k := by
   induction k with
-  | zero => simp only [nablaKRm04Field_zero, SolutionOn.cast_base]
+  | zero => simp only [nablaKRm04Field_zero, SolutionOn.timeRestrict_base]
   | succ k ih =>
-      simp only [nablaKRm04Field_succ, ih, SolutionOn.cast_family_connection]
+      simp only [nablaKRm04Field_succ, ih, SolutionOn.timeRestrict_family_connection]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
     [BoundarylessManifold I M]
@@ -136,10 +110,10 @@ omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem nablaKRm04NormSqIntrinsic_cast
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (k : ℕ) (t : Real) (x : M) :
-    nablaKRm04NormSqIntrinsic (I := I) (S.cast D') k t x =
+    nablaKRm04NormSqIntrinsic (I := I) (S.timeRestrict D') k t x =
       nablaKRm04NormSqIntrinsic (I := I) S k t x := by
   simp only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_cast (I := I) S t k,
-    SolutionOn.cast_metric]
+    SolutionOn.timeRestrict_base_metric]
 
 def curvatureScaleSolution
     {alpha omega : Real} {halphaomega : alpha < omega}
@@ -153,7 +127,7 @@ def curvatureScaleSolution
     SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen
         (K * alpha) (K * omega) (mul_lt_mul_of_pos_left halphaomega hK)) :=
-  (parabolicSolution (I := I) S 0 K hK h0).cast _
+  (parabolicSolution (I := I) S 0 K hK h0).timeRestrict _
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompleteSpace E]
     [I.Boundaryless] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M]
@@ -250,8 +224,6 @@ theorem isSolutionOn_curvatureScaleSolution
     rfl
 
 end CurvatureScale
-
-
 
 section Corollary
 

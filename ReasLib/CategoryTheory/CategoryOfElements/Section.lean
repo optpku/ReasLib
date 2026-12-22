@@ -72,8 +72,7 @@ theorem map_property (p : D ⥤ C) (F : Cᵒᵖ ⥤ Type w)
     F.map (p.map f).op (element p F σ e).2 = (element p F σ d).2 := by
   rw [element_snd, element_snd]
   convert σ.property f.op using 1 <;>
-    simp [Functor.comp_obj, Functor.op_obj, Opposite.unop_op] <;>
-    rfl
+    simp [Functor.comp_obj, Functor.op_obj, Opposite.unop_op]
 
 /-- The morphism in the opposite category of elements induced by a section and a morphism of
 the indexing category. -/

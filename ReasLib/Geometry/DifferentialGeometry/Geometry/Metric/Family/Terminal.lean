@@ -81,7 +81,7 @@ theorem exists_terminal_metric_of_reference_bounds (hne : Nonempty M)
   have hscale := mul_le_mul_of_nonneg_left (sub_le_sub_right (huI (φ n)).2.le t) (hL N)
   exact hh.trans (add_le_add (htime.trans hscale) hn.le)
 
-private theorem closed_gram_jets_of_time_bounds
+protected theorem Internal.closed_gram_jets_of_time_bounds
     (gRef : SmoothRiemannianMetric I M) (τ : ℝ) (g : ℝ → SmoothRiemannianMetric I M)
     (hlip : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
       ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
@@ -195,7 +195,7 @@ theorem exists_closed_terminal_family_of_reference_bounds (hne : Nonempty M)
     exact RiemannianMetricComplete.of_lower hRef
       (inv_pos.mpr (lt_of_lt_of_le zero_lt_one hΛ))
       (fun x v => ((heG t ht).2 x (mem_univ x) v).1)
-  · apply closed_gram_jets_of_time_bounds gRef T G
+  · apply Internal.closed_gram_jets_of_time_bounds gRef T G
     intro K _ p
     let A := ∑ a ∈ Finset.range (p + 1), L a
     refine ⟨A, Finset.sum_nonneg (fun a _ => hL a), ?_⟩

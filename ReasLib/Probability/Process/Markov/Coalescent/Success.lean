@@ -114,6 +114,7 @@ private lemma avoidDiagonalUntilWithEndpoint_measurableSet
       ({ω : Ω' | X n ω = w} ∩ {ω | ∀ m ≤ n, (X m ω).1 ≠ (X m ω).2})
   exact hState.inter hAvoid
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] in
 /-- If the prescribed endpoint is diagonal, then bounded diagonal
 avoidance with that endpoint is impossible. -/
 private lemma avoidDiagonalUntilWithEndpoint_eq_empty_of_diag
@@ -199,6 +200,7 @@ private theorem independentProductPairMatrix_isStochastic
     _ = 1 := by
           simp [hp x]
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] in
 /-- Absorbing the diagonal preserves stochasticity of the free
 product-pair matrix. -/
 private theorem independentProductPairAbsorbDiagonalMatrix_isStochastic
@@ -705,7 +707,7 @@ private theorem coalescentOffDiagonalEndpointMass_eq_absorbedProductPairEndpoint
           have hws : w ≠ (v, v) := by
             intro hEq
             have hwdiag : w.1 = w.2 := by
-              simpa [hEq] using hdiag
+              simp [hEq]
             exact hw hwdiag
           rw [discreteMatrixKernel_apply_singleton]
           simp [independentProductPairAbsorbDiagonalMatrix, hdiag, hws]

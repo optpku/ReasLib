@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Curvature.ScalarBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.SmallTime
 
 set_option autoImplicit false
 noncomputable section
@@ -86,33 +87,6 @@ theorem lSourceGaussian_tail_eq_reducedSourceGaussianTail
     gaussSPDTail_eq (lSourceGram S T x) (lSourceGram_posDef S T x) R
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem original_min_and_nonconj
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ y : M,
-        normSq0S (I := I) (S.base.metric t) y 4 (S.base.rm04 t y) ≤ K)
-    {tau : ℝ} (htau : 0 < tau) {Z : E}
-    (hZ : Z ∈ lInjDomain S T x tau) :
-    (Z, tau) ∈ lMinDomain S T x ∧ ¬ IsLConjugate S T x Z tau := by
-  obtain ⟨sigma, hlt, hmin⟩ := hZ
-  have hsigma : 0 < sigma := lMinDomain_pos S T x Z sigma hmin
-  have hdom : (Z, sigma) ∈ lExpPosDom S T x :=
-    ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hreg : Icc (T - sigma) T ⊆ D.regular := by
-    intro t ht
-    have hnonneg : 0 ≤ T - t := sub_nonneg.mpr ht.2
-    have hback : T - t ≤ sigma := by linarith only [ht.1]
-    have hclock := lExpPosDom_regularity S T x Z hdom
-      ⟨Real.sqrt_nonneg (T - t), Real.sqrt_le_sqrt hback⟩
-    have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by
-      rw [Real.sq_sqrt hnonneg]; ring
-    simpa only [heq] using hclock
-  obtain ⟨K, hK⟩ := hRm sigma hsigma hreg
-  exact ⟨lMinDomain_down_of_rm S hS K T x Z hmin htau hlt.le hK,
-    lMinVec_nconj_lt_of_rm S hS K T x hmin hlt hK⟩
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem original_ray_redLength_lower_of_fixed_set_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : ℝ) (x : M) (r : ℝ) (hr : 0 < r) {U : Set M}
@@ -136,7 +110,7 @@ theorem original_ray_redLength_lower_of_fixed_set_rm
   have hb : 0 < b := Real.sqrt_pos.mpr htau
   have hbSq : b ^ 2 = tau := Real.sq_sqrt htau.le
   have hK : 0 ≤ K := mul_nonneg (sq_nonneg n) (Real.sqrt_nonneg _)
-  have hmin := (original_min_and_nonconj S hS T x hRmQual htau hZ).1
+  have hmin := (Internal.original_inj_min_nonconj S hS T x hRmQual _ htau hZ).1
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
     ((mem_lMinDomain S T x Z tau).mp hmin).1
   have hbdom : b ∈ lRegularizedDomain S T x Z :=
@@ -322,7 +296,7 @@ theorem redVolume_fixed_terminal_ball_split
     refine MeasureTheory.setLIntegral_congr_fun hAmeas ?_
     intro Z hZA
     have hZsrc := hAsource hZA
-    obtain ⟨hmin, hnconj⟩ := original_min_and_nonconj S hS T B.center hRmQual htau hZA.1
+    obtain ⟨hmin, hnconj⟩ := Internal.original_inj_min_nonconj S hS T B.center hRmQual _ htau hZA.1
     have hdom := ((mem_lMinDomain S T B.center Z tau).mp hmin).1
     dsimp only [f]
     rw [paramDensity_eq_lExpDensity_of_eqOn S T B.center tau Ψ hΨmap Z hZsrc,

@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Profiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.TransitionClock
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Encoding
 
 namespace OAI
@@ -11,30 +12,6 @@ open scoped BigOperators ENNReal NNReal Topology ContDiff
 open MeasureTheory
 namespace AlternatingNS
 namespace Profiles
-
-noncomputable def clock (t : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
-  Real.smoothTransition (2 * t - 1 / 2)
-
-lemma clock_smooth : ContDiff ℝ ∞ clock := by
-  unfold clock
-  fun_prop
-
-lemma clock_mem (t : ℝ) : clock t ∈ Set.Icc (0 : ℝ) 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-
-lemma clock_zero (t : ℝ) (ht : t ≤ 1 / 4) : clock t = 0 := by
-  apply Real.smoothTransition.zero_of_nonpos
-  linarith
-
-lemma clock_one (t : ℝ) (ht : 3 / 4 ≤ t) : clock t = 1 := by
-  apply Real.smoothTransition.one_of_one_le
-  linarith
-
-lemma clock_monotone : Monotone clock := by
-  intro a b hab
-  apply Real.smoothTransition.monotone
-  linarith
 
 noncomputable def periodizer (a c x : ℝ) : ℝ :=
   Int.fract x - Real.smoothTransition ((Int.fract x - a) / (c - a))
@@ -90,8 +67,8 @@ lemma periodizer_smooth (a c : ℝ) (ha : 0 < a) (hac : a < c) (hc : c < 1) :
     simp only [periodizer, Int.fract, hy']
 
 noncomputable def decoder (b : ℕ) : ℝ → ℝ :=
-  letI := twoAtLeastTwo
-  letI := threeAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
   periodizer ((2 * Encoding.tailMax b + 1) / 3) ((Encoding.tailMax b + 2) / 3)
 
 lemma decoder_law (b : ℕ) (hb : 2 ≤ b) : Encoding.DecoderLaw b (decoder b) := by

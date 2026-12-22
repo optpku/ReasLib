@@ -57,19 +57,19 @@ theorem lifted_gradient_divergence {φ : Plane → ℝ} (hφ : ContDiff ℝ ∞ 
   have hg : Differentiable ℝ (gradient (scalarPlaneLift φ)) :=
     (lifted_gradient_smooth hφ).differentiable (by simp)
   have he (j : Fin 3) : derivative (gradient (scalarPlaneLift φ)) j x j =
-      scalarSpatialD j (scalarSpatialD j (scalarPlaneLift φ)) x := by
+      scalarD j (scalarD j (scalarPlaneLift φ)) x := by
     unfold derivative
     rw [← fderiv_coordinate hg]
     rfl
   have hh (j : Fin 2) :
-      scalarSpatialD j.castSucc (scalarSpatialD j.castSucc (scalarPlaneLift φ)) x =
+      scalarD j.castSucc (scalarD j.castSucc (scalarPlaneLift φ)) x =
         PlanarHamiltonian.spatialD j (PlanarHamiltonian.spatialD j φ) (horizontalLinear x) := by
     rw [scalarPlaneLift_spatialD hφ,
       scalarPlaneLift_spatialD (PlanarHamiltonian.spatialD_smooth j hφ)]
     rfl
-  have hv : scalarSpatialD 2 (scalarSpatialD 2 (scalarPlaneLift φ)) x = 0 := by
+  have hv : scalarD 2 (scalarD 2 (scalarPlaneLift φ)) x = 0 := by
     rw [scalarPlaneLift_verticalD hφ]
-    simp only [scalarSpatialD, fderiv_const_apply, zero_apply]
+    simp only [scalarD, fderiv_const_apply, zero_apply]
   simp only [divergence, he, Fin.sum_univ_three]
   change _ + _ + _ = _
   rw [show (0 : Fin 3) = (0 : Fin 2).castSucc from rfl, hh,

@@ -11,7 +11,11 @@ public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts

@@ -299,8 +299,8 @@ def reducedHomologyZeroUnitZeroSphereIso : reducedHomologyZero R₀ (TopCat.of (
 def singularHomologyZeroUnitZeroSphereIso : singularHomology R₀ (TopCat.of (unitSphere 0)) 0 ≅ R₀ ⊞ R₀ :=
   singularHomologyZeroIsoOfHomotopyEquivZeroSphere R₀ (ContinuousMap.HomotopyEquiv.refl (unitSphere 0))
 
-def integralHomologyTopUnitSphereIso (n : ℕ) (hn : n ≠ 0) : singularHomology integerCoefficients (TopCat.of (unitSphere n)) n ≅ integerCoefficients :=
-  singularHomologyTopUnitSphereIso integerCoefficients n hn
+def integralHomologyTopUnitSphereIso (n : ℕ) (hn : n ≠ 0) : singularHomology integralSingularCoefficients (TopCat.of (unitSphere n)) n ≅ integralSingularCoefficients :=
+  singularHomologyTopUnitSphereIso integralSingularCoefficients n hn
 
 end univZero
 

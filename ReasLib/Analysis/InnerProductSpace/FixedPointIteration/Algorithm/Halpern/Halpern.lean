@@ -576,12 +576,11 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
           · assumption
           · assumption
         · simp only [autoParam, IsCoboundedUnder, IsCobounded, eventually_map, eventually_atTop,
-          ge_iff_le, forall_exists_index]; use 0; intro a p q
+          forall_exists_index]; use 0; intro a p q
           specialize q (p + 1) (by linarith)
           have h_norm_sq_nonneg : 0 ≤ ‖alg.x (p + 1 + 1) - m‖ ^ 2 := by apply sq_nonneg
           linarith
-        · simp only [autoParam, IsBoundedUnder, IsBounded, eventually_map, eventually_atTop,
-          ge_iff_le]; use (3 * ε + M), 0; intro b
+        · simp only [autoParam, IsBoundedUnder, IsBounded, eventually_map, eventually_atTop]; use (3 * ε + M), 0; intro b
           simp only [zero_le, add_le_add_iff_left, forall_const]; calc
             _ ≤ M * ∏ l ∈ Finset.Icc k b, (1 - alg.α l) := by
               apply mul_le_mul (hM k) (by simp only [le_refl]) ?_ ?_
@@ -604,13 +603,13 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
         · apply isBoundedUnder_const
         · apply eventually_atTop.2; use k; intro n hn; simp only [Pi.zero_apply]
           exact Finset.prod_nonneg fun i a ↦ h_nonneg_one_sub_α i
-        · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop, ge_iff_le]
+        · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop]
           use 1, k; intro n hn; apply Finset.prod_le_one₀
           · intro i hi; exact h_nonneg_one_sub_α i
           · intro i hi; exact h_α_le_one i
-      · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop, ge_iff_le]
+      · simp only [IsBoundedUnder, IsBounded, eventually_map, eventually_atTop]
         have h_M_nonneg : 0 ≤ M := by
-          by_contra h; push_neg at h; have := hM 1
+          by_contra h; push Not at h; have := hM 1
           have h_contradiction : ‖alg.x 1 - m‖ ^ 2 < 0 := by linarith
           linarith [sq_nonneg (‖alg.x 1 - m‖)]
         use M, k; intro n hn; rw [← mul_one M]; apply mul_le_mul (by convert hM k) ?_ ?_ h_M_nonneg
@@ -618,8 +617,11 @@ private lemma halpern_limsup_bound_from_prod [CompleteSpace H]
           · intro i hi; exact h_nonneg_one_sub_α i
           · intro i hi; exact h_α_le_one i
         · apply Finset.prod_nonneg; intro i hi; exact h_nonneg_one_sub_α i
-      · simp only [IsCoboundedUnder, IsCobounded, eventually_map, eventually_atTop, ge_iff_le,
-        forall_exists_index]; use 0; intro a p q; specialize q (p + 1) (by linarith)
+      · simp only [IsCoboundedUnder, IsCobounded, eventually_map, eventually_atTop,
+          forall_exists_index]
+        use 0
+        intro a p q
+        specialize q (p + 1) (by linarith)
         have : ‖alg.x k - m‖ ^ 2 * ∏ l ∈ Finset.Icc k (p + 1), (1 - alg.α l) ≥ 0 := by
           apply mul_nonneg (sq_nonneg _) (Finset.prod_nonneg fun i a ↦ h_nonneg_one_sub_α i)
         linarith
@@ -675,7 +677,7 @@ lemma halpern_convergence_aux [CompleteSpace H]
     · apply eventually_atTop.2; use 0; intro n hn; simp
     · simp only [autoParam]; apply Filter.IsCoboundedUnder.of_frequently_ge
       exact frequently_const.mpr h_limsup_neg
-    · simp only [autoParam, IsBoundedUnder, IsBounded, eventually_map, eventually_atTop, ge_iff_le]
+    · simp only [autoParam, IsBoundedUnder, IsBounded, eventually_map, eventually_atTop]
       obtain ⟨M, hM⟩ := halpern_norm_sq_bounded alg z m h_seq_bounded
       use M, 0; intro n hn; exact hM n
   have h_limsup_zero : limsup (fun n => ‖alg.x (n + 1) - m‖ ^ 2) atTop = 0 := by

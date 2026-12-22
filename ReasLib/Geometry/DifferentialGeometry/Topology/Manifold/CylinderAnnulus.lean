@@ -24,7 +24,7 @@ namespace DifferentialGeometry.Topology.Manifold
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_smooth_cylinder_annulus_parametrization
     {K : Set SphereCylinder} (hK : IsCompact K)

@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessNormalizedNormConvergence
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
@@ -28,7 +27,7 @@ private local instance movingNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem exists_compact_chart_sequence (p : M)
+protected theorem Internal.exists_compact_chart_sequence (p : M)
     {V : Set E} (hV : IsOpen V) (hpV : extChartAt I p p ∈ V)
     (y : ℕ → M) (hy : Tendsto y atTop (𝓝 p)) :
     ∃ (K : Set E) (z : ℕ → E), IsCompact K ∧ K ⊆ V ∧ extChartAt I p p ∈ K ∧
@@ -59,7 +58,6 @@ private theorem exists_compact_chart_sequence (p : M)
   filter_upwards [heq, hy (extChartAt_source_mem_nhds (I := I) p)] with n hn hsrc
   rw [hn, (extChartAt I p).left_inv hsrc]
 
-
 theorem weighted_error_covariant_norm_tendsto_at_point
     (g : ℝ → SmoothRiemannianMetric I M)
     (A B : ℝ → Tensor0SField (I := I) (M := M) (n := ∞) 2) (p : M)
@@ -89,7 +87,7 @@ theorem weighted_error_covariant_norm_tendsto_at_point
       atTop (𝓝 (tensor02CovDerivNormWith (I := I) a
         (alpha₀ • A t - beta₀ • B u)
         (scaleMetric c₀ hc₀ (g u)) (scaleMetric c₀ hc₀ (g u)) p)) := by
-  obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ := exists_compact_chart_sequence p hV hpV y hy
+  obtain ⟨K, z, hK, hKV, hpK, hzK, hz, heq⟩ := Internal.exists_compact_chart_sequence p hV hpV y hy
   have hn := weighted_error_covariant_norm_tendsto g A B p hV hVt hgram hA hB
     tau upsilon htau hupsilon ht hu htlim hulim c alpha beta hc hc₀ hclim halim hblim
     hK hKV z hzK hpK hz a

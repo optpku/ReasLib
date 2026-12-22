@@ -144,44 +144,6 @@ lemma unitModel4SlotBilin_apply
     quadrilinearMapSlotBilinearAt (E := E) f i j hij base c v =
       f (Function.update (Function.update base i c) j v) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma partialDeriv_scalarOnE_eq_euclidPartial_local
-    (f : M → ℝ) (α : M) (m : Fin (Module.finrank ℝ E))
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (scalarOnE (I := I) α f)
-        (extChartAt I α ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      euclidPartial (E := E) m
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f) y := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-    DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
-      (I := I) hy
-  have hphi_b : extChartAt I α b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  rw [euclidPartial_def]
-  have hpushed_eq :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α f =ᶠ[𝓝 y]
-        ((scalarOnE (I := I) α f) ∘ (toEuclidean (E := E)).symm) := by
-    have hopen : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-      DifferentialGeometry.Analysis.Laplacian.MetricExtension.chartTargetEuclid_isOpen
-        (I := I) (M := M) α
-    filter_upwards [hopen.mem_nhds hy] with z hz
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I) (M := M) α f hz]
-    rfl
-  rw [Filter.EventuallyEq.fderiv_eq hpushed_eq]
-  rw [(toEuclidean (E := E)).symm.comp_right_fderiv
-    (f := scalarOnE (I := I) α f) (x := y)]
-  rw [ContinuousLinearMap.comp_apply]
-  rw [show (toEuclidean (E := E)).symm.toContinuousLinearMap
-      (EuclideanSpace.single m (1 : ℝ)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m from by
-    rw [DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]; rfl]
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv]
-  rw [show (toEuclidean (E := E)).symm y = extChartAt I α b from hphi_b.symm]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma euclidPartial2_chartPushedRaw_eq_partialDeriv2_scalarOnE

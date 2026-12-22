@@ -90,7 +90,7 @@ lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x
   simp [← mul_assoc, coeff_mul_X', mul_comm (s.coeff _), ← @eq_of_le_of_not_lt _ _ 1 ⇑α (hc.forall.2
     fun a ↦ Nat.pos_of_ne_zero fun z ↦ by simpa [*] using congr(($hr a a).coeff α))
     (by bound [by simpa using sum_strictMono ·])] at *
-  grind [diagonal_apply, MvPolynomial.coeff_zero]
+  grind [diagonal_apply, AddMonoidAlgebra.coeff_zero]
 
 /-- Division: let continuous r: G_E → GL_N(K) span all diagonal matrices and monic P_y of degree n
 kill r at most Frobenii y. If polynomials vanishing at Q·r(g) near 1 vanish at diag(T^κ)Q over

@@ -199,12 +199,6 @@ theorem mem_transpose_nonnegative_dual_cone {m n : ℕ} (A : Matrix (Fin m) (Fin
   simpa only [transpose_nonnegative_dual_cone] using
     MatrixCone.mem_transpose_nonnegative_dual_cone A y
 
-/-- Dual evaluation agrees with the dot product of its coordinate representative. -/
-theorem dotProduct_dotProductEquiv_symm_apply {n : ℕ} (y : Module.Dual ℝ (Fin n → ℝ))
-    (x : Fin n → ℝ) :
-    dotProduct ((dotProductEquiv ℝ (Fin n)).symm y) x = y x := by
-  exact MatrixCone.dotProduct_dotProductEquiv_symm_apply y x
-
 /-- Polar membership is equivalent to the matrix inequality implication. -/
 theorem mem_polar_cone_matrix_nonpositive_cone_iff {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) ℝ) (y : Module.Dual ℝ (Fin n → ℝ)) :

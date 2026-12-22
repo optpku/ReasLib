@@ -906,7 +906,7 @@ theorem exists_prePolygon_of_isJordanCurve {C : Set Plane} (hJ : IsJordanCurve C
   obtain ⟨f, hf, hfC⟩ := hJ
   -- Two distinct points of `C`, so that the clean presentation does not collapse.
   have hmemC : ∀ s ∈ I, f s ∈ C := fun s hs => hfC ▸ ⟨s, hs, rfl⟩
-  have h0C : f 0 ∈ C := hmemC 0 zero_mem_I
+  have h0C : f 0 ∈ C := hmemC 0 unitInterval.zero_mem
   have hhC : f (1 / 2) ∈ C := hmemC _ ⟨by norm_num, by norm_num⟩
   have hne : f 0 ≠ f (1 / 2) := fun he =>
     absurd (hf.injOn ⟨le_refl 0, by norm_num⟩ ⟨by norm_num, by norm_num⟩ he) (by norm_num)

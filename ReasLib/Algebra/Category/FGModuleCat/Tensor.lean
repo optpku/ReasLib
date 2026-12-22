@@ -184,7 +184,7 @@ instance isIso_tensorNatTrans (L : FGModuleCat.{u} K ⥤ ModuleCat.{u} K) [L.Mod
       simpa only [L.map_comp, ModuleCat.hom_sum, LinearMap.sum_apply,
         ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_id, LinearMap.id_apply]
         using congrArg (fun f : L.obj V ⟶ L.obj V => f.hom y) hy
-  letI : ∀ V : FGModuleCat.{u} K, IsIso ((tensorNatTrans L).app V) := happ
+  let : ∀ V : FGModuleCat.{u} K, IsIso ((tensorNatTrans L).app V) := happ
   exact NatIso.isIso_of_isIso_app (tensorNatTrans L)
 
 end FGModuleCat

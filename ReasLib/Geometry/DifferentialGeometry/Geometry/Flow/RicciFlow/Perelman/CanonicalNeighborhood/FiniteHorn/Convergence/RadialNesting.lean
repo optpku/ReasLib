@@ -102,7 +102,7 @@ def raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
   sSup {R : ℝ | R ≤ ray.length ∧
     ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i}
 
-private theorem bddAbove_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+protected theorem Internal.bddAbove_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) :
     BddAbove {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend i} :=
@@ -122,7 +122,7 @@ private theorem exists_pos_mem_raySubendScale (g : SmoothRiemannianMetric I3 W)
       have := min_le_left delta ray.length
       linarith))
 
-private theorem nonempty_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
+protected theorem Internal.nonempty_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) :
     {R : ℝ | R ≤ ray.length ∧
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R →
@@ -144,25 +144,25 @@ private theorem subend_nonempty (g : SmoothRiemannianMetric I3 W) (H : FiniteHor
 theorem raySubendScale_pos (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) : 0 < raySubendScale g H ray i := by
   obtain ⟨R, hR, hRpos⟩ := exists_pos_mem_raySubendScale g H ray i
-  exact lt_of_lt_of_le hRpos (le_csSup (bddAbove_raySubendScale g H ray i) hR)
+  exact lt_of_lt_of_le hRpos (le_csSup (Internal.bddAbove_raySubendScale g H ray i) hR)
 
 theorem raySubendScale_le_length (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) : raySubendScale g H ray i ≤ ray.length :=
-  csSup_le (nonempty_raySubendScale g H ray i) (fun _ hR => hR.1)
+  csSup_le (Internal.nonempty_raySubendScale g H ray i) (fun _ hR => hR.1)
 
 theorem mem_subend_of_lt_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) (i : ℕ) {x : W}
     (hx : dist (x : UniformSpace.Completion W) H.endpoint < raySubendScale g H ray i) :
     x ∈ H.subend i := by
-  obtain ⟨R, hR, hxR⟩ := (lt_csSup_iff (bddAbove_raySubendScale g H ray i)
-    (nonempty_raySubendScale g H ray i)).mp hx
+  obtain ⟨R, hR, hxR⟩ := (lt_csSup_iff (Internal.bddAbove_raySubendScale g H ray i)
+    (Internal.nonempty_raySubendScale g H ray i)).mp hx
   exact hR.2 x hxR
 
 theorem raySubendScale_le_of_subend_subset_ball (g : SmoothRiemannianMetric I3 W)
     (H : FiniteHorn g) (ray : EndRay H.endpoint) (i : ℕ) {R : ℝ}
     (hsub : H.subend i ⊆ {x : W | dist (x : UniformSpace.Completion W) H.endpoint < R}) :
     raySubendScale g H ray i ≤ R := by
-  refine csSup_le (nonempty_raySubendScale g H ray i) (fun R' hR' => ?_)
+  refine csSup_le (Internal.nonempty_raySubendScale g H ray i) (fun R' hR' => ?_)
   by_contra hcon
   have hlt : R < R' := lt_of_not_ge hcon
   have hRpos : 0 < R := by
@@ -210,7 +210,7 @@ theorem exists_raySubendScale_of_subendRadialNesting {g : SmoothRiemannianMetric
       ∀ x : W, dist (x : UniformSpace.Completion W) H.endpoint < R → x ∈ H.subend j} :=
     ⟨min_le_right _ _, fun x hx => hsub (lt_of_lt_of_le hx (min_le_left _ _))⟩
   have hle : min ((1 + e / 2) * d i) ray.length ≤ raySubendScale g H ray j :=
-    le_csSup (bddAbove_raySubendScale g H ray j) hRmem
+    le_csSup (Internal.bddAbove_raySubendScale g H ray j) hRmem
   have hdi : 0 < d i := (hd i).1
   have hdle : d i ≤ ray.length := (hd i).2
   have h1 : d i ≤ (1 + e / 2) * d i := by nlinarith

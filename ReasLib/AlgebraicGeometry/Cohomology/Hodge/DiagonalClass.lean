@@ -57,8 +57,11 @@ lemma exists_diagonal_class {k} [Field k] [CharZero k] {X d} : @HasAtlas k _ d X
     ((V i).exists_locus_eq_inf (V j)).elim fun c e ↦ (e ▸ c.point_mem_locus
     :).elim fun ⟨_, m⟩ ⟨_, n⟩ ↦ ?_).imp fun δ H K z k ↦ (N k z).elim (⟨a ·, _, isOpenSub _, ·,
     fun | _, _, ⟨⟨χ⟩, rfl⟩ => ⟨tensorInl ≫ l ≫ χ, tensorInr ≫ l ≫ χ, ?_⟩⟩)
-  simpa [← map_sub] using ⟨rfl, rfl, by peel 2 G rfl; erw [← H,
-    ← δ.map_comp _ (relFreeAb.map _ le_rfl), relFreeAb.map_comp] at this; tauto⟩
+  simpa [← map_sub] using ⟨rfl, rfl, by
+    obtain ⟨D, l, u⟩ := G rfl
+    refine ⟨D, l, ?_⟩
+    erw [← H, ← δ.map_comp _ (relFreeAb.map _ le_rfl), relFreeAb.map_comp] at u
+    exact u⟩
   obtain ⟨⟨D, _, u⟩, F, _, v⟩ := G m, G n
   refine (Q e _).1 (.trans ?_ (u.trans (c.symbolClass_eq_of_cutsOutLocus D F ▸ v ▸ ?_))) <;>
     erw [← (x _).map_comp _ (relFreeAb.restrict _ (by simp)), relFreeAb.map_comp] <;> rfl

@@ -577,7 +577,7 @@ private theorem trace_normalized_reaction_matrix
   rw [trace_curvatureOperatorReaction3]
   simp [traceNormalizedCurvatureOperatorMatrix3, curvatureOperatorMatrixOfRicci,
     Matrix.trace, Matrix.diag, Matrix.mul_apply, Fin.sum_univ_three,
-    bivectorIndex3, rm, kd, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
+    bivectorIndex3, rm, delta3, sc, normSq, hR 1 0, hR 2 0, hR 2 1]
   ring
 
 private theorem trace_reaction_curvature_matrix
@@ -595,7 +595,7 @@ private theorem trace_reaction_curvature_matrix
   have hrep : R = rm Ric := by
     funext a b c d
     rw [standardRiemannFromRicci3D_of_algebraic_curvature_symmetries hR]
-    dsimp [standardRiemannFromRicciRhs3, rm, Ric, kd, delta3, sc, standardScalar3]
+    dsimp [standardRiemannFromRicciRhs3, rm, Ric, delta3, delta3, sc, standardScalar3]
     ring
   have h := trace_normalized_reaction_matrix Ric hRic
   change (curvatureOperatorReaction3 (fun i j =>

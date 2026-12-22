@@ -39,11 +39,11 @@ private theorem hasTailFactorization_of
     (hQx : ∀ j, IsFinitelyPresentable.{x} (Q.diag.obj j))
     (h : P.diag.HasTailFactorization) : Q.diag.HasTailFactorization := by
   intro j
-  letI : IsFinitelyPresentable.{w} (Q.diag.obj j) := hQw j
+  let : IsFinitelyPresentable.{w} (Q.diag.obj j) := hQw j
   obtain ⟨i, a, ha⟩ :=
     IsFinitelyPresentable.exists_hom_of_isColimit P.isColimit (Q.ι.app j)
   obtain ⟨i', f, hf⟩ := h i
-  letI : IsFinitelyPresentable.{x} (P.diag.obj i') := hPx i'
+  let : IsFinitelyPresentable.{x} (P.diag.obj i') := hPx i'
   obtain ⟨j', b, hb⟩ :=
     IsFinitelyPresentable.exists_hom_of_isColimit Q.isColimit (P.ι.app i')
   have haX : a ≫ (P.ι.app i : P.diag.obj i ⟶ X) =
@@ -67,11 +67,11 @@ private theorem hasTailFactorization_of
       Q.diag.map p ≫ Q.ι.app l = (t ≫ Q.diag.map q) ≫ Q.ι.app l := by
     rw [Q.w p, Category.assoc, Q.w q]
     exact ht.symm
-  letI : IsFinitelyPresentable.{x} (Q.diag.obj j) := hQx j
+  let : IsFinitelyPresentable.{x} (Q.diag.obj j) := hQx j
   obtain ⟨m, r, s, hrs⟩ := IsFinitelyPresentable.exists_eq_of_isColimit
     Q.isColimit (Q.diag.map p) (t ≫ Q.diag.map q) heq
   refine ⟨m, p ≫ r, fun k g ↦ ?_⟩
-  letI : IsFinitelyPresentable.{w} (Q.diag.obj k) := hQw k
+  let : IsFinitelyPresentable.{w} (Q.diag.obj k) := hQw k
   obtain ⟨n, c, hc⟩ :=
     IsFinitelyPresentable.exists_hom_of_isColimit P.isColimit (Q.ι.app k)
   have heq' : a ≫ P.ι.app i = (Q.diag.map g ≫ c) ≫ P.ι.app n := by

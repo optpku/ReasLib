@@ -380,7 +380,7 @@ private theorem le_integral_liftIoc_thickenedIndicator_innerIcc {a b c δ : ℝ}
               simp [hx]
             have hnonneg : 0 ≤ (thickenedIndicator hδ Finner x : ℝ) := by
               positivity
-            simpa [hzero] using hnonneg
+            simp [hzero]
   have hcc : c ≤ c + 1 := by linarith
   have hLift :
       ∫ x : UnitAddCircle,
@@ -583,7 +583,7 @@ private theorem tendsto_chart_Ico_frequency {α a b c : ℝ}
               _ = (i + 1) • (α : UnitAddCircle) := by
                   simpa using (AddCircle.coe_nsmul (p := (1 : ℝ)) (n := i + 1) (x := α))
               _ = x₀ + i • (α : UnitAddCircle) := by
-                  simp [x₀, add_assoc, add_left_comm, add_comm, add_nsmul]
+                  simp [x₀, add_comm, add_nsmul]
           rw [horbit] at hiMem
           simpa [s] using hiMem
         · intro hi
@@ -597,7 +597,7 @@ private theorem tendsto_chart_Ico_frequency {α a b c : ℝ}
               _ = (i + 1) • (α : UnitAddCircle) := by
                   simpa using (AddCircle.coe_nsmul (p := (1 : ℝ)) (n := i + 1) (x := α))
               _ = x₀ + i • (α : UnitAddCircle) := by
-                  simp [x₀, add_assoc, add_left_comm, add_comm, add_nsmul]
+                  simp [x₀, add_comm, add_nsmul]
           rw [← horbit] at hiMem
           simpa [s] using hiMem
       symm
@@ -731,7 +731,7 @@ theorem tendsto_fract_mul_Ico_frequency {α a b : ℝ}
           refine Finset.mem_filter.mpr ?_
           constructor
           · have hjRange' : j < n := by simpa [Finset.mem_range] using hjRange
-            simp [Finset.mem_Icc, hjRange', Nat.succ_le_iff]
+            simp [Finset.mem_Icc, hjRange']
           · simpa using hjMem
       rw [hImage]
       exact Finset.card_image_of_injective _ Nat.succ_injective

@@ -67,8 +67,8 @@ noncomputable instance factorIsScalarTower
     let _ : Module R (factor s.1 i) :=
       Module.compHom (factor s.1 i) (C : R →+* R[X])
     IsScalarTower R R[X] (factor s.1 i) := by
-  letI : Module R[X] M := φ.toPolynomialModule
-  letI : Module R (factor s.1 i) :=
+  let : Module R[X] M := φ.toPolynomialModule
+  let : Module R (factor s.1 i) :=
     Module.compHom (factor s.1 i) (C : R →+* R[X])
   refine ⟨?_⟩
   intro r p x
@@ -156,15 +156,16 @@ section LocalRing
 
 variable [IsLocalRing R]
 
+omit [IsLocalRing R] in
 private theorem nonempty_stableCompositionSeries [IsNoetherian R M] [IsArtinian R M]
     (φ : Module.End R M) : Nonempty (StableCompositionSeries φ) := by
-  letI : Module R[X] M := φ.toPolynomialModule
-  letI : IsScalarTower R R[X] M :=
+  let : Module R[X] M := φ.toPolynomialModule
+  let : IsScalarTower R R[X] M :=
     IsScalarTower.of_algebraMap_smul fun r x => by
       change (aeval φ) (C r) x = r • x
       simp
-  letI : IsNoetherian R[X] M := isNoetherian_of_tower R inferInstance
-  letI : IsArtinian R[X] M := isArtinian_of_tower R inferInstance
+  let : IsNoetherian R[X] M := isNoetherian_of_tower R inferInstance
+  let : IsArtinian R[X] M := isArtinian_of_tower R inferInstance
   obtain ⟨s, hs⟩ := exists_compositionSeries_of_isNoetherian_isArtinian R[X] M
   exact ⟨⟨s, hs⟩⟩
 

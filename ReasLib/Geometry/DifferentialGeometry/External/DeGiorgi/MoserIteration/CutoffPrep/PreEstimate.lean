@@ -25,31 +25,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => AmbientSpace d
 
-/-- Hard nonlinear core of the Moser pre-estimate: build a `W^{1,2}` witness for
-the cutoff-power `η · (u_+)^(p/2)` and prove the exact energy bound. The
-zero-trace conclusion is derived separately from compact support. -/
-theorem moser_powerCutoff_memW1p_energy_of_subsolution_core
-    (hd : 2 < (d : ℝ))
-    (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
-    {u η : E → ℝ} {p s Cη : ℝ}
-    (hp : 1 < p)
-    (hs : 0 < s) (hs1 : s ≤ 1)
-    (hsub : IsSubsolution A.1 u)
-    (hpInt :
-      IntegrableOn (fun x => |max (u x) 0| ^ p)
-        (Metric.ball (0 : E) s) volume)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    (hη_nonneg : ∀ x, 0 ≤ η x)
-    (hη_bound : ∀ x, |η x| ≤ 1)
-    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ Cη)
-    (hη_sub_ball : tsupport η ⊆ Metric.ball (0 : E) s) :
-    ∃ hwv : MemW1pWitness 2 (moserPowerCutoff (d := d) η u p) (Metric.ball (0 : E) s),
-      ∫ x in Metric.ball (0 : E) s, ‖hwv.weakGrad x‖ ^ 2 ∂volume ≤
-        2 * Cη ^ 2 * (A.1.Λ * (p / (p - 1)) ^ 2 + 1) *
-          ∫ x in Metric.ball (0 : E) s, |max (u x) 0| ^ p ∂volume := by
-  exact moserPowerCutoff_memW1pWitness (d := d) hd A hp hs hs1 hsub hpInt hη hη_nonneg
-    hη_bound hη_grad_bound hη_sub_ball
-
 /-- Analytic core of the Moser pre-estimate: the cutoff-power
 `η · (u_+)^(p/2)` belongs to `W₀^{1,2}` on the outer ball and satisfies the
 exact energy bound needed for Sobolev. The only remaining nonlinear gap is the
@@ -79,7 +54,7 @@ theorem moser_powerCutoff_memW01p_energy_of_subsolution
   have hv_support : tsupport v ⊆ Ω :=
     moserPowerCutoff_tsupport_subset (d := d) (u := u) (η := η) (p := p) hη_sub_ball
   obtain ⟨hwv, henergy⟩ :=
-    moser_powerCutoff_memW1p_energy_of_subsolution_core
+    moserPowerCutoff_memW1pWitness
       (d := d) hd A (u := u) (η := η) (p := p) (s := s) (Cη := Cη)
       hp hs hs1 hsub hpInt hη hη_nonneg hη_bound hη_grad_bound hη_sub_ball
   have hv_compact : HasCompactSupport v :=

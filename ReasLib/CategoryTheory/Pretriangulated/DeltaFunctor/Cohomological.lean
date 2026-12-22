@@ -75,14 +75,12 @@ noncomputable def toCohomologicalDeltaFunctor
     convert H.homologySequenceComposableArrows₅_exact
       (G.triangle hS) (G.triangle_distinguished hS) (n : ℤ) ((n + 1 : ℕ) : ℤ) (by simp) using 1
     all_goals simp [cohomologyFunctor, cohomologyConnecting, triangle]
-    all_goals rfl
   δ_naturality := fun {_ _} hS hT φ n ↦ by
     refine CommSq.mk ?_
     convert H.homologySequenceδ_naturality
       (G.triangleMap hS hT φ)
       (n : ℤ) ((n + 1 : ℕ) : ℤ) (by simp) using 1
     all_goals simp [cohomologyFunctor, cohomologyConnecting, triangle]
-    all_goals rfl
 
 end
 

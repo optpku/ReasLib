@@ -871,7 +871,7 @@ private lemma tendsto_setIntegral_abs_compl_finiteSpanning
       ∀ᵐ ω ∂μ, Tendsto (fun N : ℕ ↦ ((U N)ᶜ.indicator fun ω' ↦ |g ω'|) ω) atTop (𝓝 0) := by
     refine Filter.Eventually.of_forall fun ω ↦ ?_
     have hω_cover : ω ∈ ⋃ i : ℕ, S.set i := by
-      simpa [S.spanning] using (show ω ∈ (Set.univ : Set Ω) from trivial)
+      simp [S.spanning]
     rcases mem_iUnion.mp hω_cover with ⟨k, hk⟩
     have hmem : ∀ᶠ N : ℕ in atTop, ω ∈ U N := by
       refine (Filter.eventually_ge_atTop k).mono fun N hN ↦ ?_
@@ -1027,7 +1027,7 @@ private lemma finiteSpanningPartialUnion_indicator_le_sum
         calc
           (⋃ k ∈ Finset.range (N + 2), S.set k) = A ∪ U := by
             rw [hRange]
-            simp [U, A, Finset.notMem_range_self, union_comm, union_left_comm, union_assoc]
+            simp [U, A]
           _ = U ∪ (A \ U) := by
             ext ω
             by_cases hωU : ω ∈ U <;> by_cases hωA : ω ∈ A <;> simp [hωU, hωA]
@@ -1048,7 +1048,7 @@ private lemma finiteSpanningPartialUnion_indicator_le_sum
                 exact add_le_add hN le_rfl
         _ =
             Finset.sum (Finset.range (N + 2)) (fun k ↦ eLpNorm ((S.set k).indicator f) 1 μ) := by
-                simp [A, Finset.sum_range_succ, add_comm, add_left_comm, add_assoc]
+                simp [A, Finset.sum_range_succ, add_comm, add_left_comm]
 
 /-- Finite partial unions of the limiting `σ`-algebra inherit the
 restricted reverse-Lévy `L¹` convergence. -/
@@ -1088,7 +1088,7 @@ private lemma finiteSpanningPartialUnion_condExp_tendstoL1
   have hBoundTendsto : Tendsto bound atTop (𝓝 0) := by
     -- Proof comment: each slice term tends to `0`, and finite sums preserve that convergence.
     simpa [bound] using
-      (tendsto_finset_sum (Finset.range (N + 1)) fun k hk ↦
+      (tendsto_finsetSum (Finset.range (N + 1)) fun k hk ↦
         finiteSpanningSlice_indicator_condExp_tendstoL1
           (mΩ := mΩ) (μ := μ) hInt hmInf hm_le hm_anti hiInf S k)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le

@@ -253,14 +253,4 @@ theorem slowGraphRelativeFrameSlopeGerm :
     (fun ε => -3 * ε ^ 2 - (196 / 5) * ε ^ 5 - (17 / 5) * ε ^ 6)
   exact hslopeEightRaw.mono (by norm_num : 7 ≤ 8)
 
-/-- Along `slowGraphJetPath`, the frame-angle increment of `observableMap` differs
-from `-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6` by an
-`O(ε ^ 7)` remainder as `ε` tends to zero. -/
-theorem slowGraphFrameAngleRemainder_viaSlope :
-    (fun ε : ℝ ↦
-      (observableMap (slowGraphJetPath ε)).frameAngleIncrement -
-        (-3 * ε ^ 2 - (196 / 5) * ε ^ 5 + (28 / 5) * ε ^ 6)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 7) :=
-  slowGraphFrameAngleRemainder_of_relativeFrameSlope slowGraphRelativeFrameSlopeGerm
-
 end DFP.TwoLeg

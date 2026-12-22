@@ -45,7 +45,7 @@ private lemma chartAtlasPOU_mul_one_eq (α : M) :
 
 theorem contDiff_chartSmoothExt_chartAtlasPOU (α : M) :
     ContDiff ℝ ∞
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have hone : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) := contMDiff_const
   have hsmooth :=
@@ -57,7 +57,7 @@ theorem contDiff_chartSmoothExt_chartAtlasPOU (α : M) :
 omit [I.Boundaryless] in
 theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU (α : M) :
     HasCompactSupport
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have hsupp :=
     hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
@@ -70,9 +70,9 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
     (α : M) (u : M → ℝ) {y : EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u y =
-      chartSmoothExt (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
-        chartSmoothExt (I := I) (M := M) α u y := by
+        smoothExtensionScalar (I := I) (M := M) α u y := by
   classical
   have h_symm_target :
       (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
@@ -82,11 +82,11 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
   change ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
       u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
-    chartSmoothExt (I := I) (M := M) α
+    smoothExtensionScalar (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y *
-      chartSmoothExt (I := I) (M := M) α u y
+      smoothExtensionScalar (I := I) (M := M) α u y
   have hPOU :
-      chartSmoothExt (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y =
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -94,7 +94,7 @@ theorem chartPushed_pou_eq_smoothExt_mul_smoothExt_on_target
         _ else (0 : ℝ)) = _
     rw [ite_eq_left h_symm_target]
   have hU :
-      chartSmoothExt (I := I) (M := M) α u y =
+      smoothExtensionScalar (I := I) (M := M) α u y =
         u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
     change (if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
         _ else (0 : ℝ)) = _
@@ -107,9 +107,9 @@ theorem chartPushed_eventuallyEq_smoothExt_mul (α : M) (u : M → ℝ)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u =ᶠ[nhds y]
       (fun z : EuclN E =>
-        chartSmoothExt (I := I) (M := M) α
+        smoothExtensionScalar (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
-          chartSmoothExt (I := I) (M := M) α u z) := by
+          smoothExtensionScalar (I := I) (M := M) α u z) := by
   refine Filter.eventually_of_mem
     ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy) ?_
   intro z hz
@@ -120,7 +120,7 @@ omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem contDiffAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    ContDiffAt ℝ ∞ (chartSmoothExt (I := I) (M := M) α u) y := by
+    ContDiffAt ℝ ∞ (smoothExtensionScalar (I := I) (M := M) α u) y := by
   classical
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -157,13 +157,13 @@ omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem differentiableAt_chartSmoothExt_of_chartTarget
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     {y : EuclN E} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    DifferentiableAt ℝ (chartSmoothExt (I := I) (M := M) α u) y := by
+    DifferentiableAt ℝ (smoothExtensionScalar (I := I) (M := M) α u) y := by
   have h := contDiffAt_chartSmoothExt_of_chartTarget (I := I) (M := M) α hu hy
   exact h.differentiableAt (by decide)
 
 theorem differentiable_chartSmoothExt_chartAtlasPOU (α : M) :
     Differentiable ℝ
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
   have h := contDiff_chartSmoothExt_chartAtlasPOU (I := I) (M := M) α
   exact h.differentiable (by decide)
@@ -172,12 +172,12 @@ theorem fderiv_chartPushed_pou_eq_leibniz_on_target
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {y : EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y =
-      chartSmoothExt (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y •
-          fderiv ℝ (chartSmoothExt (I := I) (M := M) α u) y +
-        chartSmoothExt (I := I) (M := M) α u y •
+          fderiv ℝ (smoothExtensionScalar (I := I) (M := M) α u) y +
+        smoothExtensionScalar (I := I) (M := M) α u y •
           fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (smoothExtensionScalar (I := I) (M := M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y := by
   classical
   rw [Filter.EventuallyEq.fderiv_eq
@@ -189,7 +189,7 @@ theorem fderiv_chartPushed_pou_eq_leibniz_on_target
 
 theorem contDiff_chartSmoothExt_chartAtlasPOU_sq (α : M) :
     ContDiff ℝ ∞
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) := by
   classical
@@ -202,7 +202,7 @@ theorem contDiff_chartSmoothExt_chartAtlasPOU_sq (α : M) :
 omit [I.Boundaryless] in
 theorem hasCompactSupport_chartSmoothExt_chartAtlasPOU_sq (α : M) :
     HasCompactSupport
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
   hasCompactSupport_chartSmoothExt_pou_mul (I := I) (M := M) α
@@ -216,7 +216,7 @@ theorem fderiv_chartPushed_pou_self_eq_fderiv_chartSmoothExt_sq
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
       fderiv ℝ
-        (chartSmoothExt (I := I) (M := M) α
+        (smoothExtensionScalar (I := I) (M := M) α
           (fun x : M =>
             ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) y := by
@@ -236,7 +236,7 @@ theorem exists_fderiv_chartPushed_pou_uniform_bound (α : M) :
             (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
               ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y‖ ≤ M_pou := by
   classical
-  set F : EuclN E → ℝ := chartSmoothExt (I := I) (M := M) α
+  set F : EuclN E → ℝ := smoothExtensionScalar (I := I) (M := M) α
     (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hF_def
   have hF_smooth : ContDiff ℝ ∞ F :=

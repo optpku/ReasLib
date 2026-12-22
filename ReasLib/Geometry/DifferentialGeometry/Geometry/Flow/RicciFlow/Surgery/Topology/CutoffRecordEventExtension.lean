@@ -26,21 +26,6 @@ private theorem castStageMap_smooth {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases h
   exact hf
 
-private theorem neck_normalizedMetric_eq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
-    (hE : HEq E F) {δ : ℝ} {k : ℕ}
-    {N : NormalizedNeck E.terminal.metric δ k} {N' : NormalizedNeck F.terminal.metric δ k}
-    (hN : HEq N N') : N.normalizedMetric = N'.normalizedMetric := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  cases eq_of_heq hN
-  rfl
-
 private theorem neck_chart_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
@@ -92,7 +77,6 @@ private theorem metric_transport
   cases hs
   cases eq_of_heq hE
   rfl
-
 
 def IncomingBackwardNeck.ofInitialEmbedding
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
@@ -156,7 +140,7 @@ def IncomingBackwardNeck.ofInitialEmbedding
       (htime j₀.castSucc).symm (htime j₀.succ).symm (hevent j₀).symm
       (B.stageChart j₀ hj.le ha₀) (B.stageChart next₀ (by change j.val + 1 ≤ i.val; omega) hn₀)
       (B.crossing j₀ hj ha₀ hn₀)
-  · exact neck_normalizedMetric_eq (hstage i.castSucc).symm (hstage i.succ).symm
+  · exact MetricCutCapEvent.normalizedMetric_eq_of_heq (hstage i.castSucc).symm (hstage i.succ).symm
       (htime i.castSucc).symm (htime i.succ).symm (hevent i).symm hneck.symm
   · intro j hj ha v hv hlo hhi x V W
     let j₀ := old j hj
@@ -178,7 +162,6 @@ def IncomingBackwardNeck.ofInitialEmbedding
       (htime j₀.castSucc).symm (htime j₀.succ).symm (hevent j₀).symm (B.stageChart j₀ hj ha₀) (H.time i.succ + r ^ 2 * v) x V W
     exact (B.metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
-
 
 def IncomingBackwardNeck.appendEvent
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
@@ -280,7 +263,6 @@ private structure CutoffFields {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (∀ x : E.incoming.terminalRegularOpen,
       L ≤ metricScalarAt E.terminal.metric x) →
     ∀ x : Q.Carrier, L ≤ metricScalarAt E.outputMetric x
-
 
 private def CutoffFields.ofRecord
     {H : ObservedHistory.{u}} {i : Fin H.eventCount} {p : CutoffParameters}
@@ -537,7 +519,6 @@ theorem GeometricCutoffRecord.appendEvent_order_heq
   exact CutoffFields.transport_order_heq _ _ _ _ _ _ _
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
-
 
 noncomputable section
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

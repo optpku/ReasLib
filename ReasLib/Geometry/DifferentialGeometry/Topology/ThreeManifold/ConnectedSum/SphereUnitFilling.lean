@@ -18,10 +18,7 @@ namespace DifferentialGeometry.Topology.SphereUnitFilling
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
-
-lemma starRingEnd_real (c : ℝ) : (starRingEnd ℝ) c = c :=
-  _root_.RCLike.conj_to_real
+open scoped EuclideanSpace
 
 lemma norm_coe_sphere (x : S3) : ‖(x : E4)‖ = 1 := by
   simpa only [Metric.mem_sphere, dist_zero_right] using x.2
@@ -38,7 +35,7 @@ lemma inner_stereographic_symm_apply (P : S3) (v : E3) :
     rw [inner_self_eq_norm_sq_to_K, norm_coe_sphere P]
     norm_num
   simp only [inner_add_left, inner_smul_left, horth, hP, hnorm, mul_zero, mul_one,
-    starRingEnd_real]
+    RCLike.conj_to_real]
   field_simp
   ring
 
@@ -299,8 +296,6 @@ def sphereChartPartial (P : S3) : PartialDiffeomorph 𝓘(ℝ, E3) (𝓡 3) E3 S
 lemma sphereChartPartial_toFun (P : S3) (u : E3) :
     (sphereChartPartial P).toPartialEquiv u = (stereographic' 3 P).symm (-((2 : ℝ) • u)) := rfl
 
-alias sphereChartPartial_apply := _root_.DifferentialGeometry.Topology.SphereUnitFilling.sphereChartPartial_toFun
-
 def sphereBallChart (P : S3) : BallChart 3 (𝓡 3) S3 where
   chart := sphereChartPartial P
   closedBall_subset_source := fun x _ => Set.mem_univ x
@@ -491,7 +486,6 @@ lemma capToBall_surjective (P : S3) : Function.Surjective (capToBall P) := by
     exact (stereographic' 3 P).right_inv (mem_target_stereographic P v)
   rw [hpoint, hvw]
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 abbrev sphereAnti (z : Metric.sphere (0 : E3) 1) : Metric.sphere (0 : E3) 1 :=
   DifferentialGeometry.Topology.Manifold.sphereAntipodalDiffeomorph (n := 2) z

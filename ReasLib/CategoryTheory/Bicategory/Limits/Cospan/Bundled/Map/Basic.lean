@@ -24,9 +24,6 @@ This file owns the resulting pseudofunctor. Its downstream computation API is la
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
 
 universe w v u w' v' u'

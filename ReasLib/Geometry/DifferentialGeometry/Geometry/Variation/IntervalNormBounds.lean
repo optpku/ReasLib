@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.TailNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.FirstVariation.Basic
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
@@ -105,7 +104,7 @@ theorem exists_uniform_smooth_interval_variation_with_geodesic_endpoint_norm_bou
     simpa only [F, hd.deriv, one_smul] using hc
   have hVdiff (t : ℝ) : DifferentiableAt ℝ
       (chartRepAt (I := I) (f 0) V t) t :=
-    chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       (hVtotal.contMDiffAt.of_le (by
         change ((2 : ℕ∞) : ℕ∞ω) ≤ ((⊤ : ℕ∞) : ℕ∞ω)
         exact WithTop.coe_le_coe.mpr le_top))

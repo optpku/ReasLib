@@ -155,7 +155,7 @@ theorem transitiveAction_elements_isCovering
         -- Compare the two morphisms only on their underlying arrows in `B`.
         apply Functor.Elements.Hom.ext
         have hmap : (Functor.Elements.π T).map (eqToHom hY) = 𝟙 Y.obj := by
-          rw [eqToHom_map (Functor.Elements.π T), eqToHom_refl] <;> rfl
+          rw [eqToHom_map (Functor.Elements.π T), eqToHom_refl]; rfl
         change f.hom ≫ (eqToHom hY).hom = f.hom
         rw [show (eqToHom hY).hom = 𝟙 Y.obj from hmap, Category.comp_id]
       calc

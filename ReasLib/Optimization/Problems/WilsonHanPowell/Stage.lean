@@ -126,7 +126,7 @@ coordinate is an equality constraint. -/
     (wilsonHanPowellPenaltyProblem objectiveFunction constraintFunction).nonsmoothExactPenalty
         EuclideanSpace.l1Norm σ x =
       objectiveFunction x + σ * EuclideanSpace.l1Norm (constraintFunction x) := by
-  rw [MixedConstraintProblem.nonsmoothExactPenalty_apply, penaltyProblem_constraintViolation] <;>
+  rw [MixedConstraintProblem.nonsmoothExactPenalty_apply, penaltyProblem_constraintViolation];
     rfl
 
 /-- The Lagrangian `L(x, λ) = f(x) + λᵀ c(x)` determined by the objective and constraints. -/

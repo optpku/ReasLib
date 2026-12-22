@@ -36,6 +36,14 @@ namespace Sendov.Classical
 
 variable {n : ℕ} {α t : ℝ}
 
+/-- At a successor degree the real degree shift is the predecessor. -/
+lemma M_succ (k : ℕ) : M (k + 1) = (k : ℝ) := by
+  simp [M]
+
+/-- At degree `k + 1` the denominator of the squared-radius parameter is `k`. -/
+lemma A_succ (k : ℕ) (α : ℝ) : A (k + 1) α = 1 - 2 * α / (k : ℝ) := by
+  rw [A, M_succ]
+
 /-- The real degree shift `M n = (n : ℝ) - 1` is positive for `2 ≤ n`. -/
 lemma M_pos (hn : 2 ≤ n) : 0 < M n := by
   have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn

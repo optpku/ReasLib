@@ -81,8 +81,7 @@ theorem stripFirstCoordinate_intensity_apply
       ν A * (((t - s : NNReal) : ℝ≥0∞)) := by
   -- evaluate the product measure on the measurable rectangle and rewrite the
   -- Lebesgue factor by the interval-length formula on `NNReal`.
-  simpa [MeasureTheory.nnrealLebesgue_Ioc s t hst] using
-    (Measure.prod_prod ν MeasureTheory.nnrealLebesgue A (Set.Ioc s t))
+  simp [MeasureTheory.nnrealLebesgue_Ioc s t hst]
 
 /-- Restricting the source Poisson point process to one time strip and
 then projecting to the first coordinate preserves independent increments. -/
@@ -311,7 +310,7 @@ theorem stripFirstCoordinate_identDistrib_of_sameLength
       (ν.prod MeasureTheory.nnrealLebesgue) (A ×ˢ Set.Ioc s t) =
         (ν.prod MeasureTheory.nnrealLebesgue) (A ×ˢ Set.Ioc s' t') := by
     rw [stripFirstCoordinate_intensity_apply ν hst, stripFirstCoordinate_intensity_apply ν hst']
-    simpa [hlen]
+    simp [hlen]
   have hLaw :
       HasLaw
         (fun ω ↦ stripFirstCoordinate X s t ω A)
@@ -522,48 +521,6 @@ private theorem measureMeasurableSpace_eq_comap_measurableSetEvaluationFamily :
   -- family, so it is measurable for the pulled-back sigma-algebra.
   exact (measurable_pi_apply A').comp hSelf
 
-/-- A probability measure on a pullback product sigma-algebra is
-determined by its pushforward along the full coordinate family. -/
-private theorem probabilityMeasureEqOfMapEqOfComapPi
-    {Ω' : Type*} {ι : Type*} {α : ι → Type*} [mΩ' : MeasurableSpace Ω']
-    [∀ i, MeasurableSpace (α i)] {P Q : ProbabilityMeasure Ω'} {X : Ω' → ∀ i, α i}
-    (hX :
-      mΩ' =
-        MeasurableSpace.comap X (inferInstance : MeasurableSpace ((i : ι) → α i)))
-    (hmap : (P : Measure Ω').map X = (Q : Measure Ω').map X) :
-    P = Q := by
-  apply ProbabilityMeasure.toMeasure_injective
-  have hXm : Measurable X := by
-    exact Measurable.of_comap_le (by simpa [hX])
-  let G : Set (Set Ω') := Set.preimage X '' measurableCylinders α
-  have hgen : mΩ' = MeasurableSpace.generateFrom G := by
-    -- the domain sigma-algebra is the pullback of the cylinder generator.
-    calc
-      mΩ' = MeasurableSpace.comap X (inferInstance : MeasurableSpace ((i : ι) → α i)) := hX
-      _ = MeasurableSpace.comap X (MeasurableSpace.generateFrom (measurableCylinders α)) := by
-            rw [generateFrom_measurableCylinders]
-      _ = MeasurableSpace.generateFrom G := by
-            rw [MeasurableSpace.comap_generateFrom]
-  have hG : IsPiSystem G := by
-    have hmc : IsPiSystem (measurableCylinders α) := by
-      simpa using
-        (isPiSystem_measurableCylinders : IsPiSystem (measurableCylinders α))
-    intro s hs t ht hst
-    rcases hs with ⟨u, hu, rfl⟩
-    rcases ht with ⟨v, hv, rfl⟩
-    have huv_nonempty : (u ∩ v).Nonempty := by
-      rcases hst with ⟨ω, hωu, hωv⟩
-      exact ⟨X ω, hωu, hωv⟩
-    refine ⟨u ∩ v, hmc u hu v hv huv_nonempty, ?_⟩
-    ext ω
-    rfl
-  refine ext_of_generate_finite G hgen hG ?_ ?_
-  · intro s hs
-    rcases hs with ⟨u, hu, rfl⟩
-    have hu_meas : MeasurableSet u := MeasurableSet.of_mem_measurableCylinders hu
-    rw [← Measure.map_apply hXm hu_meas, hmap, Measure.map_apply hXm hu_meas]
-  · simp
-
 /-- Finite tuples of `Measure NNReal` are measurable through the full
 coordinatewise evaluation family. -/
 private theorem measurePiMeasurableSpace_eq_comap_measureMeasurableSetEvaluationFamily
@@ -636,7 +593,7 @@ private theorem measurableSet_membershipPatternCell {m : ℕ}
       · have hnotin : x ∉ (As i).1 := by
           intro hxi
           exact hi ((hx i).1 hxi)
-        simpa [hi, Set.mem_compl_iff, hnotin]
+        simp [hi, Set.mem_compl_iff, hnotin]
     · intro hx
       have hx' : ∀ i, x ∈ if i ∈ s then (As i).1 else ((As i).1)ᶜ := by
         simpa [Set.mem_iInter] using hx
@@ -1065,7 +1022,7 @@ private theorem stripFirstCoordinate_iIndepFunFin_of_monotoneTimes
     ⟨(P : Measure Ω).map (fun ω i ↦ stripFamily ω i),
       Measure.isProbabilityMeasure_map hstripFamily_meas.aemeasurable⟩
   -- Local instance justification (proof-local temporary data): the product law and its mapped marginals require probability and sigma-finiteness instances for these pushforwards.
-  letI : ∀ i : Fin n,
+  let : ∀ i : Fin n,
       IsProbabilityMeasure ((P : Measure Ω).map (fun ω ↦ stripFamily ω i)) := fun i ↦
     Measure.isProbabilityMeasure_map (hMeas i)
   let productLaw : ProbabilityMeasure (Fin n → Measure NNReal) :=
@@ -1120,8 +1077,8 @@ private theorem stripFirstCoordinate_iIndepFunFin_of_monotoneTimes
     -- the full tuple law on `Fin n → Measure NNReal` is determined by the full
     -- evaluation family because that family generates the ambient measurable space.
     exact
-      probabilityMeasureEqOfMapEqOfComapPi
-        (Ω' := Fin n → Measure NNReal)
+      MeasureTheory.ProbabilityMeasure.eq_of_map_eq_of_comap_pi
+        (Ω := Fin n → Measure NNReal)
         (ι := Fin n)
         (α := fun _ : Fin n ↦ MeasurableSetNNReal → ENNReal)
         (P := jointLaw)
@@ -1179,10 +1136,7 @@ theorem stripFirstCoordinate_iIndepFun_of_monotoneTimes
   · have hs' : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hs
     subst hs'
     -- the empty family is independent for trivial reasons.
-    simpa using
-      (iIndepFun.of_subsingleton
-        (μ := (P : Measure Ω))
-        (X := fun i ω ↦ stripFirstCoordinate X (τ i) (τ (i + 1)) ω))
+    simp
 
 /-- The nonnegative-real integrals of adjacent strips of a Poisson point process form an
 independent family along a monotone time grid. -/

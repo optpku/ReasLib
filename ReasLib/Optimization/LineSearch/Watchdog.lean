@@ -254,22 +254,6 @@ theorem lineSearchType_succ_eq
   · rw [method.lineSearchType_succ_standard k hk hrelaxed]
     exact (Watchdog.nextLineSearchType_eq_standard hrelaxed).symm
 
-/-- If `k ≥ 1` and the relaxed criterion holds at stage `k`, the next search mode is
-relaxed. -/
-theorem lineSearchType_succ_eq_relaxed
-    (method : WatchdogMethod n) (k : ℕ) (hk : 1 ≤ k)
-    (hrelaxed : method.relaxedCriterion k) :
-    method.lineSearchType (k + 1) = WatchdogLineSearchType.relaxed :=
-  method.lineSearchType_succ_relaxed k hk hrelaxed
-
-/-- If `k ≥ 1` and the relaxed criterion fails at stage `k`, the next search mode is
-standard. -/
-theorem lineSearchType_succ_eq_standard
-    (method : WatchdogMethod n) (k : ℕ) (hk : 1 ≤ k)
-    (hstandard : ¬ method.relaxedCriterion k) :
-    method.lineSearchType (k + 1) = WatchdogLineSearchType.standard :=
-  method.lineSearchType_succ_standard k hk hstandard
-
 /-- If `k ≥ 1`, the watchdog-index update is given by the penalty comparison with the
 current stored watchdog iterate. -/
 theorem candidateWatchdogIndexAt_eq

@@ -82,20 +82,6 @@ class IsInvariantUnderGroundFieldExtension {S : Scheme.{u}}
         (AlgebraicSpace.ofOverHomMk (FieldExtension.specMap k K) hσ) f) :
       P f ↔ P g
 
-/-- Invariance under ground field extensions means `P f ↔ P g` on every
-base-change square along `FieldExtension.specMap`. -/
-theorem IsInvariantUnderGroundFieldExtension.iff {S : Scheme.{u}}
-    {P : MorphismProperty (AlgebraicSpace S)}
-    [IsInvariantUnderGroundFieldExtension P] {k K : Type u} [Field k]
-    [Field K] [Algebra k K] {σk : Spec (.of k) ⟶ S}
-    {σK : Spec (.of K) ⟶ S} (hσ : FieldExtension.specMap k K ≫ σk = σK)
-    {X XK : AlgebraicSpace S} {f : X ⟶ AlgebraicSpace.ofOver (Over.mk σk)}
-    {g : XK ⟶ AlgebraicSpace.ofOver (Over.mk σK)} {h : XK ⟶ X}
-    (sq : IsPullback g h
-      (AlgebraicSpace.ofOverHomMk (FieldExtension.specMap k K) hσ) f) :
-    P f ↔ P g :=
-  IsInvariantUnderGroundFieldExtension.iff_groundFieldExtension hσ sq
-
 namespace automorphismGroup
 
 namespace HasAt

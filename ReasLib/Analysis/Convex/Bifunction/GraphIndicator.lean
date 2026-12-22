@@ -248,7 +248,7 @@ theorem inverse_and_adjoint {m n : ℕ}
               let graphSet : Set (Fin (n + m) → ℝ) :=
                 {z | (fun j => z (Fin.natAdd n j)) = B (fun i => z (Fin.castAdd m i))}
               have hGraphSetConvex : Convex ℝ graphSet := by
-                intro z₁ hz₁ z₂ hz₂ a b ha hb hab
+                intro z₁ hz₁ z₂ hz₂ a b _ _ _
                 change
                   (fun j => (a • z₁ + b • z₂) (Fin.natAdd n j)) =
                     B (fun i => (a • z₁ + b • z₂) (Fin.castAdd m i))
@@ -311,10 +311,8 @@ theorem isFiberwiseConvex {U X : Type*} [AddCommMonoid U] [Module ℝ U]
   have hSlice : convexIndicatorBifunctionLinear A u = extendedIndicator {A u} := by
     funext x
     by_cases hx : x = A u
-    · simp [convexIndicatorBifunctionLinear, hx,
-        extendedIndicator_of_mem (show x ∈ ({A u} : Set X) from hx)]
-    · simp [convexIndicatorBifunctionLinear, hx,
-        extendedIndicator_of_not_mem (show x ∉ ({A u} : Set X) from hx)]
+    · simp [convexIndicatorBifunctionLinear, hx]
+    · simp [convexIndicatorBifunctionLinear, hx]
   change Convex ℝ (realEpigraph (convexIndicatorBifunctionLinear A u))
   rw [hSlice]
   exact (extendedIndicator_convex_real_epigraph_iff_convex _).2 (convex_singleton (A u))

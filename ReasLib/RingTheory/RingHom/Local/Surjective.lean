@@ -48,8 +48,8 @@ theorem of_surjective [IsLocalRing R] [Nontrivial S] {f : R →+* S}
 already forces the target to be nontrivial. -/
 theorem isLocalRing [IsLocalRing R] {f : R →+* S} (hf : f.IsLocalSurjection) :
     IsLocalRing S := by
-  letI : IsLocalHom f := hf.1
-  haveI : Nontrivial S := nontrivial_of_ne (0 : S) 1 (by
+  let : IsLocalHom f := hf.1
+  have : Nontrivial S := nontrivial_of_ne (0 : S) 1 (by
     intro h
     have hunit : IsUnit (f 0) := by
       rw [map_zero, h]

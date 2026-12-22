@@ -21,7 +21,7 @@ namespace DifferentialGeometry.PDE.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem closed_comparison {D : RealTimeInterval}
     (S : SolutionOn (I := 𝓡 3) (M := S3) D) (τ K : ℝ) (hτ : 0 ≤ τ) (hK : 0 ≤ K)

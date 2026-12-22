@@ -9,7 +9,15 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Product
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Coproduct
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import Mathlib.CategoryTheory.CommSq
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Separation.Diagonal
 

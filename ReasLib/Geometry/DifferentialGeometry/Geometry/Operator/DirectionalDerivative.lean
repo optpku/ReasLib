@@ -20,7 +20,6 @@ import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -314,6 +313,11 @@ lemma extChartAt_target_subset_interior_of_boundaryless [I.Boundaryless] (α : M
   intro y hy
   exact (isOpen_extChartAt_target (I := I) α).interior_eq.symm ▸ hy
 
+omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
+protected lemma Internal.extChartAt_center_mem_interior [I.Boundaryless] (x : M) :
+    extChartAt I x x ∈ interior (extChartAt I x).target :=
+  extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)
+
 theorem tangent_chart_diff [I.Boundaryless]
     (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -368,7 +372,7 @@ theorem tangentSectionAction_chartLocal_of_boundaryless [I.Boundaryless]
     extChartAt_target_subset_interior_of_boundaryless (I := I) α hx_target
   exact tangentSectionAction_chartLocal (I := I) α X hf hx hx_int
 
-private lemma partialDeriv_scalarOnE_contDiffOn_interior
+protected lemma Internal.partialDeriv_scalarOnE_contDiffOn_interior
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
@@ -398,7 +402,7 @@ private lemma partialDeriv_scalarOnE_comp_extChartAt_contMDiffOn
   have hpartial : ContDiffOn ℝ ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) :=
-    partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf i
+    Internal.partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf i
   have hpartialM : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) := hpartial.contMDiffOn

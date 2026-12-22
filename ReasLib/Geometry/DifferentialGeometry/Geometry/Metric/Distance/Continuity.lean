@@ -26,6 +26,16 @@ open DifferentialGeometry (SmoothRiemannianMetric)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+
+omit [FiniteDimensional ℝ E] in
+theorem riemannianEDist_toReal_eq_dist
+    {M : Type*} [MetricSpace M] [ChartedSpace H M]
+    [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
+    (p q : M) :
+    (riemannianEDist I p q).toReal = dist p q := by
+  rw [← IsRiemannianManifold.out (I := I), edist_dist,
+    ENNReal.toReal_ofReal dist_nonneg]
+
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 

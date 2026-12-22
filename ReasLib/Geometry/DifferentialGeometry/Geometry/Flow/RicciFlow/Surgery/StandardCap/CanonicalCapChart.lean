@@ -22,7 +22,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
@@ -85,7 +85,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
     {x : E3 // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞
@@ -147,7 +147,7 @@ end CanonicalStaticInsertionWitness
 end DifferentialGeometry.PDE.RicciFlow.StandardCap
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
     {x : ThreeSpace // ‖x‖ ≤ StandardCap.transitionEnd} :=
   closedBallChartedSpace StandardCap.transitionEnd_pos
@@ -176,7 +176,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private abbrev E3Ball := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3Ball = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3)
     {x : E3Ball // ‖x‖ ≤ transitionEnd} := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞

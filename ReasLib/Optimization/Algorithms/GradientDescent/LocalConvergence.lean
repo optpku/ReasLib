@@ -199,7 +199,8 @@ theorem step_distance_le_of_lipschitz_hessian
     -- Expand the one-step map around `xStar` into the linearized part plus the Hessian remainder.
     dsimp [d]
     rw [hgradStar]
-    simp [sub_apply, smul_sub] <;> abel
+    simp [sub_apply, smul_sub]
+    abel
   calc
     ‖(x - (2 / (L + μ) : ℝ) • ∇ f x) - xStar‖
         = ‖(((1 : E →L[ℝ] E) - (2 / (L + μ) : ℝ) • hessian f xStar) d) -
@@ -226,7 +227,7 @@ theorem step_distance_le_of_lipschitz_hessian
             linarith
     _ = (((L - μ) + (M : ℝ) * ‖x - xStar‖) / (L + μ)) * ‖x - xStar‖ := by
           dsimp [d]
-          field_simp [hLμ.ne'] <;> ring
+          field_simp [hLμ.ne']
 
 /-- The trajectory distances satisfy a quadratic recurrence
 with coefficient `((L - μ) + M r_k) / (L + μ)`. -/
@@ -333,7 +334,7 @@ private lemma gradient_traj_gap_eq_scaled_div_q_sub_scaled
   change trajectoryDistance μ L f xStar x0 k / ((2 * μ / (M : ℝ)) - trajectoryDistance μ L f xStar x0 k) =
       (((M : ℝ) / (L + μ)) * trajectoryDistance μ L f xStar x0 k) /
           ((2 * μ / (L + μ)) - ((M : ℝ) / (L + μ)) * trajectoryDistance μ L f xStar x0 k)
-  field_simp [hLμ.ne', hM_ne, hgap_den, hscaled_den] <;> ring
+  field_simp [hLμ.ne', hM_ne, hgap_den, hscaled_den]
 
 /-- The scaled radius recurrence is exactly
 `a_{k+1} ≤ (1 - q + a_k) a_k`. -/
@@ -373,7 +374,8 @@ private lemma gradient_traj_scaled_recurrence
             (L + μ)) * trajectoryDistance μ L f xStar x0 k) := hraw
     _ = (1 - (2 * μ / (L + μ)) + scaledDistance μ L M f xStar x0 k) * scaledDistance μ L M f xStar x0 k := by
       dsimp [scaledDistance]
-      field_simp [hLμ.ne', hM.ne'] <;> ring
+      field_simp [hLμ.ne', hM.ne']
+      ring
 
 /-- The scalar gap-rate parameter `q / (1 + q)` is exactly the
 displayed rate `2 * μ / (L + 3 * μ)`. -/
@@ -389,7 +391,8 @@ private lemma local_gap_rate_eq_rate
   have hden : 1 + 2 * μ / (L + μ) ≠ 0 := by
     have hpos : 0 < L + μ := by linarith
     positivity
-  field_simp [hLμ, hL3μ, hden] <;> ring
+  field_simp [hLμ, hL3μ, hden]
+  ring
 
 /-- The gap ratio contracts by the factor `1 / (1 + q)` at each
 gradient step. -/
@@ -454,7 +457,8 @@ private lemma gradient_traj_gap_geometric_rate
     exact (div_le_iff₀ hone_add_q_pos).2 <| by
       nlinarith
   have hcontract : 1 - (2 * μ / (L + μ)) / (1 + (2 * μ / (L + μ))) = 1 / (1 + (2 * μ / (L + μ))) := by
-    field_simp [hone_add_q_pos.ne'] <;> ring
+    field_simp [hone_add_q_pos.ne']
+    ring
   -- Package the pointwise gap contraction through the generic one-step geometric-rate API.
   refine HasGeometricRateOfConvergence.of_step_bound hq_le_one ?_ ?_
   · exact le_rfl
@@ -503,7 +507,7 @@ theorem local_linear_rate_of_lipschitz_hessian
       intro k
       induction k with
       | zero =>
-          simpa [traj, gradient_method_zero, hx0]
+          simp [traj, gradient_method_zero, hx0]
       | succ k ih =>
           calc
             traj (k + 1) = traj k - step • ∇ f (traj k) := by
@@ -553,7 +557,7 @@ theorem local_linear_rate_of_lipschitz_hessian
         have hradius_gap :
             radius * gap k = (radius * r k) / (radius - r k) := by
           change radius * (r k / (radius - r k)) = (radius * r k) / (radius - r k)
-          simpa [div_eq_mul_inv, mul_assoc]
+          simp [div_eq_mul_inv, mul_assoc]
         rw [hradius_gap]
         exact hbound
       _ ≤ radius * (gap 0 * (1 - q / (1 + q)) ^ k) := by

@@ -94,10 +94,10 @@ theorem krullDim_eq_one_of_not_isArtinian
     (hprincipal : (maximalIdeal R).IsPrincipal) (hnot_artinian : ¬ IsArtinianRing R) :
     ringKrullDim R = 1 := by
   -- Local instance justification (proof-local temporary data): derived from non-Artinianness for this contradiction.
-  haveI : Nontrivial R := by
+  have : Nontrivial R := by
     by_contra h
     -- Local instance justification (proof-local temporary data): negated nontriviality supplies this contradiction instance.
-    letI : Subsingleton R := not_nontrivial_iff_subsingleton.mp h
+    let : Subsingleton R := not_nontrivial_iff_subsingleton.mp h
     exact hnot_artinian inferInstance
   have hspan := spanFinrank_maximalIdeal_le_one hprincipal
   have hdim_le : ringKrullDim R ≤ 1 :=

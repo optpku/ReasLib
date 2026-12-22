@@ -10,6 +10,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.EReal.BigOperators
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.EReal.Inv
 import Mathlib.Tactic.Linarith
@@ -42,16 +43,6 @@ open scoped BigOperators
 universe u v
 
 noncomputable section
-
-/-- Coercing a finite real sum to the extended reals equals the sum of the coerced terms. -/
-lemma ereal_coe_sum {κ : Type*} (s : Finset κ) (φ : κ → ℝ) :
-    (((∑ i ∈ s, φ i : ℝ) : EReal)) = ∑ i ∈ s, ((φ i : ℝ) : EReal) := by
-  classical
-  -- Induct over the finite set and push the coercion through one inserted term at a time.
-  refine Finset.induction_on s ?_ ?_
-  · simp
-  · intro a s ha hs
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, EReal.coe_add, hs]
 
 /-- Non-`⊤` is preserved by finite sums. -/
 lemma EReal.finset_sum_ne_top {α : Type*} (s : Finset α)
@@ -110,7 +101,7 @@ of the sum of their real values. -/
 lemma EReal.finset_sum_eq_coe_sum_toReal {κ : Type*} (s : Finset κ) (φ : κ → EReal)
     (h_top : ∀ i ∈ s, φ i ≠ ⊤) (h_bot : ∀ i ∈ s, φ i ≠ ⊥) :
     s.sum φ = ((s.sum (fun i ↦ (φ i).toReal) : ℝ) : EReal) := by
-  rw [ereal_coe_sum]
+  rw [EReal.coe_finsetSum]
   exact Finset.sum_congr rfl (fun i hi ↦ (EReal.coe_toReal (h_top i hi) (h_bot i hi)).symm)
 
 /-- A finite sum of extended-real values is strictly below top whenever every summand is strictly below top. -/
@@ -145,7 +136,7 @@ lemma EReal.mul_finset_sum_of_nonneg_of_ne_top {I : Type v}
 /-- A finite sum of real-coe values in `EReal` is the coe of the real sum. -/
 lemma ereal_sum_coe {ι : Type*} (s : Finset ι) (r : ι → Real) :
     s.sum (fun i => ((r i : Real) : EReal)) = ((s.sum r : Real) : EReal) := by
-  exact (ereal_coe_sum s r).symm
+  exact (EReal.coe_finsetSum s r).symm
 
 /-- Pointwise order is preserved by finite sums with the same nonnegative real
 weights on both extended-real families. -/

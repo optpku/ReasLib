@@ -29,7 +29,7 @@ theorem acyclic_filling (R : ModuleCat.{u} ℤ) (g : X → ℝ)
 theorem punctured_filling_hcobordism_input [T2Space X] {d : ℕ} (hd : 3 ≤ d)
     [ChartedSpace (EuclideanSpace ℝ (Fin d)) (X × ℝ)]
     (g : X → ℝ) [SimplyConnectedSpace (base g)]
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (base g)))
+    (hacyclic : SingularPair.acyclic integralSingularCoefficients.{u} (TopCat.of (base g)))
     {e : Disk d → X × ℝ} (he : isChartDisk e) (hD : range e ⊆ filling g) :
     SimplyConnectedSpace (filling g \ e '' diskInterior d : Set (X × ℝ)) ∧
       relHomologyVanishes (filling g \ e '' diskInterior d : Set (X × ℝ))
@@ -37,6 +37,6 @@ theorem punctured_filling_hcobordism_input [T2Space X] {d : ℕ} (hd : 3 ≤ d)
   have hB : IsSimplyConnected (filling g) := simplyConnectedSpace_filling g
   exact ⟨isSimplyConnected_sdiff_chartDisk hd he hD hB,
     SingularPair.relHomologyVanishes_puncturedFilling he hD
-      (acyclic_filling SingularPair.integerCoefficients g hacyclic)⟩
+      (acyclic_filling integralSingularCoefficients g hacyclic)⟩
 
 end DifferentialGeometry.Topology.RoundedDouble

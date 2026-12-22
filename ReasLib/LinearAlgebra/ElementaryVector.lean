@@ -236,12 +236,12 @@ lemma mem_span_elementaryVectors
       -- The zero-cardinality support case forces `x = 0`.
       have hx_zero : x = 0 := by
         exact eq_zero_of_support_ncard_eq_zero (Nat.le_zero.mp hxcard)
-      simpa [hx_zero] using Submodule.zero_mem (Submodule.span 𝕜 E)
+      simp [hx_zero]
     | succ n ih =>
       intro x hx hxcard
       -- Split first on whether the current vector already vanishes.
       by_cases hx_zero : x = 0
-      · simpa [hx_zero] using Submodule.zero_mem (Submodule.span 𝕜 E)
+      · simp [hx_zero]
       · by_cases hxElem : IsElementaryVector L x
         · -- Elementary vectors belong to the span by construction.
           exact Submodule.subset_span hxElem
@@ -280,7 +280,7 @@ lemma mem_span_elementaryVectors
           have hx_decomp : x = w + c • y := by
             -- Unfold the cancellation remainder and simplify coordinatewise.
             ext j
-            simp [w, c, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+            simp [w, c, sub_eq_add_neg, add_comm, add_left_comm]
           simpa [hx_decomp] using hsum_span
   -- Apply the bounded-support induction at the actual support size of `z`.
   exact hspan (Function.support z).ncard hz le_rfl

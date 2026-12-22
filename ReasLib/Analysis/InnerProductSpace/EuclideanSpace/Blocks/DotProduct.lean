@@ -47,3 +47,24 @@ lemma dotProduct_prodLinearEquiv_append_coord
   change dotProduct (Fin.append x (fun _ : Fin 1 => μ)) (Fin.append y (fun _ : Fin 1 => ν)) = _
   rw [dotProduct_finAppend]
   simp [dotProduct]
+
+/-- Pairing with `(x, -1)` subtracts the last coordinate of `y`. -/
+private lemma prodLinearEquiv_append_coord.dotProduct_neg_one {n : ℕ}
+    (x : Fin n → ℝ) (y : Fin (n + 1) → ℝ) :
+    dotProduct y (prodLinearEquiv_append_coord (n := n) (x, -1)) =
+      dotProduct x ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
+        ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
+  rw [dotProduct_comm]
+  simpa [sub_eq_add_neg] using
+    dotProduct_prodLinearEquiv_append_coord (n := n)
+      (x, -1) ((prodLinearEquiv_append_coord (n := n)).symm y)
+
+/-- Pairing with `(x, 0)` ignores the last coordinate of `y`. -/
+private lemma prodLinearEquiv_append_coord.dotProduct_zero {n : ℕ}
+    (x : Fin n → ℝ) (y : Fin (n + 1) → ℝ) :
+    dotProduct y (prodLinearEquiv_append_coord (n := n) (x, 0)) =
+      dotProduct x ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
+  rw [dotProduct_comm]
+  simpa using
+    dotProduct_prodLinearEquiv_append_coord (n := n)
+      (x, 0) ((prodLinearEquiv_append_coord (n := n)).symm y)

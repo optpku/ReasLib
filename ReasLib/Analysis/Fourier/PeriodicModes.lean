@@ -103,7 +103,7 @@ lemma inner_mode_mode
           Complex.exp (((((m - n : ℤ) : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ)))
       set z : ℂ := (((n : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ))
       have hStarExp : star (Complex.exp z) = Complex.exp (star z) := by
-        simpa using (Complex.exp_conj z).symm
+        simp
       have hz : star z = (-((n : ℂ) * (2 * Real.pi * Complex.I))) * (x : ℂ) := by
         simp [z, mul_comm]
       rw [show star (Complex.exp (((n : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ))) =
@@ -189,7 +189,7 @@ lemma inner_sumModes_mode_of_lt
               periodicInnerProduct (mode (n + 1))
                 (mode k) := by
               exact PeriodicL2.inner_add_left (sumModes n) (mode (n + 1)) (mode k)
-        _ = 0 := by simpa [ih k hnk, hMode]
+        _ = 0 := by simp [ih k hnk, hMode]
 
 /-- `sumModes N` is orthogonal to the next mode. -/
 private lemma inner_sumModes_next
@@ -225,7 +225,7 @@ lemma inner_mode_zero_sumModes
               periodicInnerProduct (mode 0)
                 (mode (n + 1)) := by
               exact PeriodicL2.inner_add_right (mode 0) (sumModes n) (mode (n + 1))
-        _ = 0 := by simpa [ih, hMode]
+        _ = 0 := by simp [ih, hMode]
 
 /-- `sumModes N` has exact `L^2` norm square `N`. -/
 lemma l2_sq_sumModes

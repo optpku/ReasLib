@@ -79,7 +79,7 @@ theorem mirrorCUpdateObjectiveHalfSquaredNormApply
   have hu : t • gradf - xk = -u := by
     dsimp [u]
     abel
-  have hquad := quadratic_translate_identity (0 : E) u x
+  have hquad := InnerProductSpace.half_norm_sub_sq_translate (0 : E) u x
   rw [sub_zero, sub_zero] at hquad
   rw [inner_sub_right, real_inner_self_eq_norm_sq] at hquad
   -- Complete the square around the forward point `u = xk - t • gradf`.
@@ -157,8 +157,6 @@ theorem isMinOnMirrorCHalfSquaredNormUpdateIffMemScaledProx
     rw [mirrorCUpdateObjectiveHalfSquaredNormApply]
     simp [u, sub_eq_add_neg, add_assoc]
 
-
-
 section RealEuclidean
 
 open scoped Gradient
@@ -178,7 +176,7 @@ theorem mdObjectiveEqHalfSqDist (x g y : F) (t : ℝ) :
     mirror_descent_update_objective ω₂real x g t y =
       ‖y - (x - t • g)‖ ^ (2 : ℕ) / 2 - ‖x - t • g‖ ^ (2 : ℕ) / 2 := by
   let u : F := x - t • g
-  have hquad := quadratic_translate_identity (0 : F) u y
+  have hquad := InnerProductSpace.half_norm_sub_sq_translate (0 : F) u y
   rw [mdObjectiveHalfSqApply]
   have hu : t • g - x = -u := by dsimp [u]; abel
   rw [hu, inner_neg_left]

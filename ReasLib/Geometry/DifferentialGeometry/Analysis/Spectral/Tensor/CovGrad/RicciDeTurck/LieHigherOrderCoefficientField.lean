@@ -357,19 +357,6 @@ theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jointContMDiff (g₀ : 
     (E := fun z : M => Tensor0SBundle.TensorRSSpace 3 2 I z) p.1 t) ?_
   rw [deTurckLieFirstOrderCoeff_toSection]
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (g_bg : SmoothRiemannianMetric I M) :
-    JointlySmoothCcTensorFamily g₀ 3 2 (metricPerturbationPathDomain δ δ')
-      (fun s => deTurckLieFirstOrderCoeff (I := I) g₀
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) :=
-  deTurckLieFirstOrderCoeff_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ' g_bg
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem dLieEvalScalar_section_contMDiff
@@ -529,34 +516,12 @@ private theorem dLieCovGradVal_toNabla {d : ℕ} (g₀ : SmoothRiemannianMetric 
   rw [hzero, htail, tensorCovDerivAt_def (I := I) (M := M) g₀ 0 d F x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v0),
     ContinuousLinearEquiv.symm_apply_apply,
-    covDeriv_unit_eval_eq (I := I) (M := M) g₀ d F.toSection x v0]
+    Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ d F.toSection x v0]
   rfl
 
 private def dLieTriEvalFn (V : Π b : M, Tensor0SBundle.Tensor0SSpace 3 I b)
     (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
   fun b => Tensor0SBundle.Tensor0SSpace.eval (V b) (Fin.cons (A b) (Fin.cons (B b) ![C b]))
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma dLieTriMDiffAt_curried
-    (s : ℕ) (W : Π x : M, Tensor0SBundle.Tensor0SSpace (s + 1) I x) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) s
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) s W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SBundle.Tensor0SModel s ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SBundle.Tensor0SSpace s I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -579,11 +544,13 @@ private theorem dLieNabla3_consEval_leibnizDefect
   set W₂ : Π b : M, Tensor0SBundle.Tensor0SSpace 2 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (A b) with hW₂
   have hW₂_mdiff : TensorSectionMDiffAt (I := I) 2 W₂ x :=
-    dLieTriMDiffAt_curried (I := I) (M := M) 2 V hV A
+    Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF
+      (I := I) (M := M) 2 V hV A
   set W₁ : Π b : M, Tensor0SBundle.Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M W₂ b (B b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    dLieTriMDiffAt_curried (I := I) (M := M) 1 W₂ hW₂_mdiff B
+    Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF
+      (I := I) (M := M) 1 W₂ hW₂_mdiff B
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 2 V hV A v (Fin.cons (B x) ![C x])
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
@@ -2018,17 +1985,38 @@ theorem deTurckLieCoeffField_metricPerturbationPath_jointContMDiff (g₀ : Smoot
   rw [deTurckLieCoeffField_toSection]
   rfl
 
-omit [SigmaCompactSpace M] in
-theorem deTurckLieCoeffField_metricPerturbationPath_jointSmooth (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (g_bg : SmoothRiemannianMetric I M) :
-    JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ')
-      (fun s => deTurckLieCoeffField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg) :=
-  deTurckLieCoeffField_metricPerturbationPath_jointContMDiff (I := I) g₀ T T' hδ hδ' g_bg
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
+  [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+/-- Reindexing the Hessian trace gives the DeTurck Lie trace coefficient. -/
+protected theorem Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (g₀ g₁ : SmoothRiemannianMetric I M)
+    (σ ρ : Equiv.Perm (Fin 4))
+    (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
+    deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
+      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+        (traceHessianCoeff (I := I) (M := M) g₀ g₁) ρ := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection,
+    traceHessianCoeff_toSection]
+  apply ContinuousLinearMap.ext
+  intro D
+  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib, traceHessianFib,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
+    domDomCongrFibPerm_apply, domDomCongrFib_apply,
+    Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
+  have harg : ContinuousMultilinearMap.domDomCongr σ
+      (Tensor0SBundle.Tensor0SSpace.toModel D) =
+      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
+        (ContinuousMultilinearMap.domDomCongr ρ
+          (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
+    apply ContinuousMultilinearMap.ext
+    intro v
+    simp only [ContinuousMultilinearMap.domDomCongr_apply]
+    refine congrArg _ (funext fun j => ?_)
+    rw [hcomp j]
+  rw [harg]
 
 end TensorSpectral
 end Parabolic

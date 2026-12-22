@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CurvatureBounds.ScalarLaplacian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TerminalSlope
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,14 +30,11 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-private theorem threeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private theorem threeSpace_finrank_cast : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
-  rw [threeSpace_finrank]; norm_num
+  rw [finrank_threeSpace_eq_three]; norm_num
 
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [threeSpace_finrank]; norm_num⟩
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 private local instance scalarDifferentialC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=
@@ -47,7 +43,6 @@ private local instance scalarDifferentialC1 {D : RealTimeInterval}
 private local instance scalarDifferentialC2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 private theorem rpow_mixedCurvatureWeight_zero_zero (R : ℝ) :
     R ^ mixedCurvatureWeight 0 0 = R := by
@@ -67,14 +62,12 @@ private theorem rpow_mixedCurvatureWeight_two_zero (R : ℝ) :
     simp only [mixedCurvatureWeight]; norm_num
   rw [hw, Real.rpow_natCast]
 
-
 def scalarDifferentialConstant (C₀ C₁ C₂ : ℝ) : ℝ :=
   max 1 (max (9 * C₁) (729 * C₂ + 162 * C₀ ^ 2))
 
 theorem one_le_scalarDifferentialConstant (C₀ C₁ C₂ : ℝ) :
     1 ≤ scalarDifferentialConstant C₀ C₁ C₂ :=
   le_max_left _ _
-
 
 theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
     (h10 : UniversalMixedJetBound.{u} 1 0 C₁) (kappa : ℝ)
@@ -104,7 +97,6 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
           (mul_le_mul_of_nonneg_left hbound (by norm_num)) hv
     _ = 9 * C₁ * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
           Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
-
 
 theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
@@ -173,14 +165,13 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
           2 * normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x))]
         nlinarith [hlap, hric']
 
-
 theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h20 : UniversalMixedJetBound.{u} 2 0 C₂)
     (hB : 729 * C₂ + 162 * C₀ ^ 2 ≤ B) (hB0 : 0 ≤ B) (kappa : ℝ)
     (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval)
     (hF : IsAncientKappaSolution (I := I3) kappa F) (x : F.M) :
     |derivWithin (fun s : ℝ => F.S.scalar s x) (Set.Iic 0) 0| ≤ B * F.S.scalar 0 x ^ 2 := by
-  have hK : KLim kappa F := ancientKappaThree_toKLim F hF threeSpace_finrank
+  have hK : KLim kappa F := ancientKappaThree_toKLim F hF finrank_threeSpace_eq_three
   have hcont : ContinuousOn (fun s : ℝ => F.S.scalar s x) (Set.Icc (-1 : ℝ) 0) := by
     have hmap : Continuous (fun s : ℝ => (s, x)) := continuous_id.prodMk continuous_const
     have h := F.isSolution.scalarCont.comp hmap.continuousOn
@@ -208,7 +199,6 @@ theorem abs_derivWithin_scalar_Iic_le_of_universal {C₀ C₂ B : ℝ}
       _ ≤ B * F.S.scalar 0 x ^ 2 := mul_le_mul_of_nonneg_left hsq hB0
   exact abs_derivWithin_Iic_le_of_interior_bound (fun s : ℝ => F.S.scalar s x)
     (a := -1) (b := 0) (by norm_num) (mul_nonneg hB0 (sq_nonneg _)) hcont hdiff hbound
-
 
 theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)
@@ -242,7 +232,8 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
           mul_le_mul_of_nonneg_right hηgrad hnn
       _ = η * F.S.scalar t x * Real.sqrt (F.S.scalar t x) *
             Real.sqrt ((F.S.base.metric t).inner x v v) := by ring
-  · exact (ancientKappaThree_toKLim F hF threeSpace_finrank).scalar_derivWithin_nonneg htc x
+  · exact (ancientKappaThree_toKLim F hF finrank_threeSpace_eq_three).scalar_derivWithin_nonneg
+      htc x
   · rcases lt_or_eq_of_le ht with htneg | rfl
     · have htreg : t ∈ ancientTimeInterval.regular := by
         simpa only [ancientTimeInterval_regular, Set.mem_Iio] using htneg
@@ -258,7 +249,6 @@ theorem exists_universal_scalarDifferentialBounds {C₀ C₁ C₂ : ℝ}
     · rw [ancientTimeInterval_carrier]
       exact le_trans (le_abs_self _)
         (abs_derivWithin_scalar_Iic_le_of_universal h00 h20 hηtime hη0 kappa F hF x)
-
 
 theorem ancientKappa_scalar_scale_comparison_of_universal {C₀ C₁ C₂ : ℝ}
     (h00 : UniversalMixedJetBound.{u} 0 0 C₀) (h10 : UniversalMixedJetBound.{u} 1 0 C₁)

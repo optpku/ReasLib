@@ -35,8 +35,6 @@ If `K` is a hypercovering of the terminal presheaf, derived global sections of
 followed by that Leray identification.
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite Functor ComplexShape

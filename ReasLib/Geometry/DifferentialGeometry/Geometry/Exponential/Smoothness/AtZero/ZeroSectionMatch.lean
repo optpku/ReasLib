@@ -32,21 +32,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-section ChartTargetInterior
-
-variable [I.Boundaryless]
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma extChartAt_self_mem_interior_target (p : M) :
-    extChartAt I p p ∈ interior (extChartAt I p).target := by
-  have hsrc : p ∈ (extChartAt I p).source :=
-    mem_extChartAt_source (I := I) p
-  have htgt : extChartAt I p p ∈ (extChartAt I p).target :=
-    (extChartAt I p).map_source hsrc
-  exact extChartAt_target_subset_interior_of_boundaryless (I := I) p htgt
-
-end ChartTargetInterior
-
 section ZeroSectionWitness
 
 variable [I.Boundaryless] [CompleteSpace E]
@@ -67,7 +52,7 @@ theorem exists_chartFlow_fixed_zero_section_near_zero
   classical
   set x₀ : E := extChartAt I p p with hx₀_def
   have hx₀_interior : x₀ ∈ interior (extChartAt I p).target :=
-    extChartAt_self_mem_interior_target (I := I) p
+    Internal.extChartAt_center_mem_interior (I := I) p
   obtain ⟨b, r, ε, ρ, T, Φ, hr, hε, hρ_pos, hT_pos, hb_sub, hΦ_local, hcd, hinit⟩ :=
     exists_chartPhase_contDiffOn_isLocalFlow_combined
       (I := I) (M := M) (g := g) (α := p)

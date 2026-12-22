@@ -57,9 +57,6 @@ structure SequentialHom {C : Type u} [Category.{v} C]
 
 namespace SequentialHom
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 variable {C : Type u} [Category.{v} C] {X Y : ℕᵒᵖ ⥤ C}
 
 end SequentialHom

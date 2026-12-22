@@ -26,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
+protected theorem Internal.continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {T : ℝ} (hT : 0 < T)
     (hgram : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
@@ -76,7 +76,7 @@ private theorem continuousWithinAt_initial_connection_pairing_of_metric_regular
       (LeviCivita (g 0)) (LeviCivita (g 0)) x u w = 0 := by
     simp only [← DifferentialGeometry.PDE.DeTurck.connectionDifference_eq_difference_leviCivita,
       DifferentialGeometry.PDE.DeTurck.connectionDifference_self,
-      Pi.zero_apply, ContinuousLinearMap.zero_apply]
+      Pi.zero_apply, zero_apply]
   change Tendsto _ _ _
   simpa only [hzero, map_zero, zero_apply] using hlim
 
@@ -96,7 +96,7 @@ theorem initialConnectionDifferenceBound_of_metric_regular
         Real.exp (3 * ((Module.finrank ℝ E : ℝ) ^ 2 * Real.sqrt K) * T))
       (nablaRmTimeIntegral S) := by
   have hn (m : ℕ) (x : M) :=
-    continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hT hgram m x
+    Internal.continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hT hgram m x
   have hint (x : M) : IntervalIntegrable
       (fun s => Real.sqrt (nablaKRm04NormSqIntrinsic S 1 s x))
       MeasureTheory.volume 0 T := by
@@ -122,7 +122,6 @@ theorem initialConnectionDifferenceBound_of_metric_regular
   exact (hint x).mono_set (by
     rw [uIcc_of_le ht.1.le, uIcc_of_le hT.le]
     exact Icc_subset_Icc le_rfl ht.2)
-
 
 theorem initialDistanceFlowLaplacianBound_of_metric_regular
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -150,7 +149,7 @@ theorem initialDistanceFlowLaplacianBound_of_metric_regular
   have hcont : ∀ t ∈ Ioc (0 : ℝ) T, ∀ y : M,
       ContinuousOn (fun s => nablaKRm04NormSqIntrinsic S 1 s y) (Icc 0 t) := by
     intro t ht y
-    exact (continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hT hgram 1 y).mono
+    exact (Internal.continuousOn_nablaKRm04NormSqIntrinsic_of_metric_regular S hT hgram 1 y).mono
       (Icc_subset_Icc le_rfl ht.2)
   exact initialDistanceFlowLaplacianBoundOn_of_solution_nablaRmSupWeight S hS hT
     hcarrier hregular hcurv hr₁ hCconn

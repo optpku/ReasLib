@@ -48,8 +48,7 @@ under pointwise addition. -/
 public theorem Set.IsPositiveCone.convex_iff_add_subset {C : Set X} (hC_cone : Set.IsPositiveCone C) :
     Convex ℝ C ↔ C + C ⊆ C := by
   constructor
-  · intro hC_convex
-    intro z hz
+  · intro hC_convex z hz
     rcases Set.mem_add.1 hz with ⟨x, hx, y, hy, rfl⟩
     have hmid : ((1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y) ∈ C := by
       -- Convexity gives midpoint closure for any two points in `C`.

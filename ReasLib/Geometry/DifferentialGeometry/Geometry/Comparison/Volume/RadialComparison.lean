@@ -309,46 +309,6 @@ theorem curveMean_le_model_on
   simpa only [R, d] using hRatioLower
 
 omit [T2Space (TangentBundle I M)] in
-theorem intrinsicJacobi_linearIndependent_of_not_conj
-    {ι : Type*}
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (u : TangentSpace I p) (v : ι → TangentSpace I p)
-    (hv : LinearIndependent ℝ v) {t : ℝ} (ht : t ≠ 0)
-    (hno : ¬ IsConjVec (I := I) g hEnorm p (t • (u : E))) :
-    LinearIndependent ℝ fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i) t := by
-  let L : E →L[ℝ] E :=
-    mfderiv 𝓘(ℝ, E) I
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
-        (show TangentSpace I p from z))
-      (t • (u : E))
-  have hLinj : Function.Injective L := by
-    unfold IsConjVec at hno
-    exact Classical.not_not.mp hno
-  let a : ℝˣ := Units.mk0 t ht
-  let as : ι → ℝˣ := fun _ => a
-  have hscaled : LinearIndependent ℝ fun i => t • v i := by
-    have has : as • v = fun i => t • v i := by
-      funext i
-      rfl
-    rw [← has]
-    exact hv.units_smul as
-  have hmapped : LinearIndependent ℝ fun i => L (t • (v i : E)) :=
-    hscaled.map' L.toLinearMap (LinearMap.ker_eq_bot.mpr hLinj)
-  have hfield :
-      (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i) t) =
-        fun i => L (t • (v i : E)) := by
-    funext i
-    unfold intrinsicJacobi
-    dsimp only [L]
-    apply eq_of_heq
-    exact heq_of_eq
-      (intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (v i : E) t)
-  rw [hfield]
-  exact hmapped
-
-omit [T2Space (TangentBundle I M)] in
 theorem modelPoleLimit
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (y : M) (w : TangentSpace I y),
@@ -469,7 +429,7 @@ theorem intrModelRatioOfFrame_on
       LinearIndependent ℝ fun i => V i t := by
     intro t ht
     simpa only [γ, V] using
-      intrinsicJacobi_linearIndependent_of_not_conj
+      Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
         (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
   have hW : ∀ t ∈ Set.Ioo (0 : ℝ) b, ∀ i j,
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
@@ -651,7 +611,7 @@ theorem intrHypRatioOfFrame_on
       LinearIndependent ℝ fun i => V i t := by
     intro t ht
     simpa only [γ, V] using
-      intrinsicJacobi_linearIndependent_of_not_conj
+      Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
         (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
   have hW : ∀ t ∈ Set.Ioo (0 : ℝ) b, ∀ i j,
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by

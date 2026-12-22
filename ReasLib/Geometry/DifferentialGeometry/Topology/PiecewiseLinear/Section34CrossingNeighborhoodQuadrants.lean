@@ -15,7 +15,7 @@ def section34CrossingQuadrant (a b : Bool) : Set (ℝ × ℝ) :=
     (if b then Icc (0 : ℝ) 1 else Icc (-1 : ℝ) 0)
 
 theorem section34_crossing_quadrant_subset_square (a b : Bool) :
-    section34CrossingQuadrant a b ⊆ spliceSquare := by
+    section34CrossingQuadrant a b ⊆ Set.symmetricUnitSquare := by
   cases a <;> cases b <;>
     rintro ⟨x, y⟩ ⟨⟨hx₀, hx₁⟩, ⟨hy₀, hy₁⟩⟩ <;>
     exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
@@ -23,8 +23,8 @@ theorem section34_crossing_quadrant_subset_square (a b : Bool) :
 theorem IsCylindricalDiagram.crossing_neighborhood_quadrant_images
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C X Y : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y)
     (hpages : ∀ i : Fin 4, f '' section34MarkedRibbon i = C ∩

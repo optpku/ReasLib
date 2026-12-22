@@ -34,11 +34,6 @@ open scoped Topology Asymptotics
 
 namespace DFP.Polar.AngularGeometry
 
-/-- The fixed angle `a = 2π/9` is positive. -/
-theorem baseAngle_pos : 0 < baseAngle := by
-  rw [baseAngle_def]
-  positivity
-
 /-- Cubing the named
 positive root recovers the prescribed cubic scale factor. -/
 theorem unitRoot_cube {t : ℝ} (ht : 0 ≤ t) :

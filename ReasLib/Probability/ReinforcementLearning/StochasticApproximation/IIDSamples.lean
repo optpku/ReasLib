@@ -110,7 +110,7 @@ theorem ae_tendsto_of_iterates_iid_samples
       constructor
       exact hx.init
       intro n ω
-      simp [-PiLp.inner_apply, e₁, e₂]
+      simp [e₁, e₂]
       rw [add_assoc, ←smul_add, sub_add_sub_cancel']
       rw [hx.step]
 
@@ -132,7 +132,7 @@ theorem ae_tendsto_of_iterates_iid_samples
     case he₂Adapted =>
       simp [e₂]
       intro n
-      simp [stronglyMeasurable_const]
+      simp
     case he₁Adapted =>
       simp [e₁]
       intro n
@@ -145,7 +145,7 @@ theorem ae_tendsto_of_iterates_iid_samples
         apply piLE.mono
         simp
         rfl
-      simp [Filtration.shift]
+      simp
       refine Measurable.const_smul (g := fun ω => F (x n ω) (ω (n + 1)) - f (x n ω)) ?_ (α n)
       apply Measurable.sub
       let F₁ := fun ω => (x n ω, ω (n + 1))

@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Ten
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.Difference
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 set_option autoImplicit false
 
@@ -35,45 +36,9 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 section Frame
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-private theorem innerSelfNonneg (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · simp [hv]
-  · exact (g.pos x v hv).le
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
 private theorem frankEq (x : M) :
     (Module.finrank Real (TangentSpace I x) : Real) = (Module.finrank Real E : Real) := rfl
-
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
-  intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem metricCS (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    |g.inner x u v| ≤ Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  set α : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x :=
-    dualToCotangent (I := I) (tangentFlatLinear (I := I) g x u) with hα
-  have hαnorm : normSq0S (I := I) g x 1 α = g.inner x u u := by
-    rw [hα, normSq0S_eq_inner, inner0S_one_eq_cotangent]
-    exact cotangentInner_dualToCotangent_tangentFlat (I := I) g x u u
-  have hαv : Tensor0SSpace.eval α (fun _ : Fin 1 => v) = g.inner x u v := by
-    rw [hα]
-    change tangentFlatLinear (I := I) g x u v = g.inner x u v
-    exact tangentFlatLinear_apply (I := I) g x u v
-  have h := abs_apply_le_sqrt_normSq0S (I := I) g x 1 basis hON α (fun _ : Fin 1 => v)
-  change |Tensor0SSpace.eval α (fun _ : Fin 1 => v)| ≤ _ at h
-  rw [hαv, hαnorm] at h
-  simpa using h
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem onFrame_coord {Idx : Type*} [DecidableEq Idx]
@@ -159,10 +124,10 @@ private theorem invDiag_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ 
     simp only [basisInvMetric]
     rw [← hu]
     exact onFrame_coord (I := I) g₁ basis hON k u
-  have hnn : 0 ≤ g₂.inner x u u := innerSelfNonneg (I := I) g₂ x u
+  have hnn : 0 ≤ g₂.inner x u u := metric_inner_self_nonneg (I := I) g₂ x u
   refine ⟨by rw [hQ]; exact hnn, ?_⟩
   have hcs : g₁.inner x (basis k) u ≤ Real.sqrt (g₁.inner x u u) := by
-    have h := metricCS (I := I) g₁ x (basis k) u
+    have h := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g₁ x (basis k) u
     rw [hON k k] at h
     simpa using le_trans (le_abs_self _) h
   have hle : Real.sqrt (g₁.inner x u u) ≤ Real.sqrt (Λ * g₂.inner x u u) :=
@@ -214,7 +179,7 @@ private theorem invEntry_le (g₁ g₂ : SmoothRiemannianMetric I M) {x : M} {Λ
   rw [hval]
   calc |g₂.inner x uj ui|
       ≤ Real.sqrt (g₂.inner x uj uj) * Real.sqrt (g₂.inner x ui ui) :=
-        metricCS (I := I) g₂ x uj ui
+        Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt (I := I) g₂ x uj ui
     _ ≤ Real.sqrt Λ * Real.sqrt Λ :=
         mul_le_mul (Real.sqrt_le_sqrt hdj.2) (Real.sqrt_le_sqrt hdi.2)
           (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
@@ -297,7 +262,7 @@ theorem traceDiffNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) {s :
         metricDiffSq (I := I) g₁ g₂ x * normSq0S (I := I) g₁ x (s + 2) W := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv1 := onFrame_inv (I := I) g₁ basis hON
+  have hinv1 := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
   have hinv2 := basisInvMetric_isInverse (I := I) g₂ x basis
   set nR : Real := (Module.finrank Real E : Real) with hnR
   have hnRnn : 0 ≤ nR := by rw [hnR]; positivity
@@ -426,7 +391,7 @@ theorem remNormSq_le (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
           metricDiffSq (I := I) g₁ g₂ x * B₂ := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := onFrame_inv (I := I) g₁ basis hON
+  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₁ basis hON
   set W : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (s + 2) :=
     metricNabla0S (I := I) g₂ (metricNabla0S (I := I) g₂ T) with hW

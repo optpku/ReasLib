@@ -58,14 +58,6 @@ lemma ae_all_coeff_eq {ι : Type*} [Countable ι] {μ : Measure ℝ}
   (MeasureTheory.ae_all_iff).2 h
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorHsWeightMulCoeffSqLeNormSq {a : ℝ}
-    (T : TensorHs (I := I) (M := M) g r s a)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
-  exact (TensorHs.coordinates (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a)).weighted_sq_le_norm_sq
-    (TensorHs.norm_sq_eq_tsum (I := I) (M := M)) T i
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma tensorHsAbsCoeffLe {a : ℝ}
     (T : TensorHs (I := I) (M := M) g r s a)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :

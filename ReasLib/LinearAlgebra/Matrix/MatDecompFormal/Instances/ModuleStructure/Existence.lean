@@ -128,15 +128,6 @@ theorem exists_structure_of_presentation_pid
     HasPIDModuleStructure A :=
   exists_presented_pid_module_structure A
 
-/-- A finite ordered presentation over a principal ideal domain has a Smith
-normal-form presentation with ordered pivot divisibility. -/
-theorem exists_structure_of_presentation
-    {rel gen : Type u} [Fintype rel] [DecidableEq rel] [LinearOrder rel]
-    [Fintype gen] [DecidableEq gen] [LinearOrder gen]
-    (A : Matrix rel gen R) :
-    HasPIDModuleStructure A :=
-  exists_structure_of_presentation_pid A
-
 end PublicPID
 
 /--

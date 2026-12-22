@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
@@ -46,27 +47,27 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.CoordinateAxesQuotient
 
 /-- The affine line `𝔸¹_k` as a scheme over `Spec k`. -/
-def affineLine (k : Type u) [Field k] : Over (base k) :=
-  Over.mk ((𝔸(ULift.{u} (Fin 1); base k) ↘ base k))
+def affineLine (k : Type u) [Field k] : Over (Spec (.of k)) :=
+  Over.mk (((Scheme.affineSpaceOfRing 1 k) ↘ (Spec (.of k))))
 
 /-- The underlying scheme of `affineLine` is affine 1-space over `k`. -/
 theorem affineLine_left (k : Type u) [Field k] :
-    (affineLine k).left = 𝔸(ULift.{u} (Fin 1); base k) := rfl
+    (affineLine k).left = (Scheme.affineSpaceOfRing 1 k) := rfl
 
 /-- The structure morphism of `affineLine` is the canonical map `𝔸¹_k ⟶ Spec k`. -/
 theorem affineLine_hom (k : Type u) [Field k] :
-    (affineLine k).hom = (𝔸(ULift.{u} (Fin 1); base k) ↘ base k) := rfl
+    (affineLine k).hom = ((Scheme.affineSpaceOfRing 1 k) ↘ (Spec (.of k))) := rfl
 
 /-- The unique coordinate function on `𝔸¹_k`. -/
 def affineLineCoord (k : Type u) [Field k] : Γ((affineLine k).left, ⊤) :=
-  AffineSpace.coord (base k) (ULift.up (0 : Fin 1))
+  AffineSpace.coord (Spec (.of k)) (ULift.up (0 : Fin 1))
 
 /-- The basic open `D(t) ⊆ 𝔸¹_k`. -/
 def puncturedAffineLineOpen (k : Type u) [Field k] : (affineLine k).left.Opens :=
   (affineLine k).left.basicOpen (affineLineCoord k)
 
 /-- The open `𝔸¹_k \ {0}` as a scheme over `Spec k`. -/
-def puncturedAffineLineOver (k : Type u) [Field k] : Over (base k) :=
+def puncturedAffineLineOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk ((puncturedAffineLineOpen k).ι ≫ (affineLine k).hom)
 
 /-- The structure morphism of `puncturedAffineLineOver` is the open immersion followed by
@@ -88,18 +89,18 @@ instance instIsOpenImmersion_puncturedAffineLineι (k : Type u) [Field k] :
     IsOpenImmersion (puncturedAffineLineι k).left := inferInstanceAs (IsOpenImmersion (puncturedAffineLineOpen k).ι)
 
 /-- The origin of `𝔸¹_k`, viewed as a scheme over `Spec k`. -/
-def affineLineOriginOver (k : Type u) [Field k] : Over (base k) :=
-  Over.mk (AffineSpace.homOfVector (𝟙 (base k)) (fun _ : ULift.{u} (Fin 1) ↦ 0) ≫ (affineLine k).hom)
+def affineLineOriginOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
+  Over.mk (AffineSpace.homOfVector (𝟙 (Spec (.of k))) (fun _ : ULift.{u} (Fin 1) ↦ 0) ≫ (affineLine k).hom)
 
 /-- The origin morphism `Spec k ⟶ 𝔸¹_k` over `Spec k`. -/
 def affineLineOriginToAffineLine (k : Type u) [Field k] :
     affineLineOriginOver k ⟶ affineLine k :=
-  Over.homMk (AffineSpace.homOfVector (𝟙 (base k)) (fun _ : ULift.{u} (Fin 1) ↦ 0))
+  Over.homMk (AffineSpace.homOfVector (𝟙 (Spec (.of k))) (fun _ : ULift.{u} (Fin 1) ↦ 0))
 
 /-- The underlying scheme morphism of `affineLineOriginToAffineLine` is the zero section. -/
 theorem affineLineOriginToAffineLine_left (k : Type u) [Field k] :
     (affineLineOriginToAffineLine k).left =
-      AffineSpace.homOfVector (𝟙 (base k)) (fun _ : ULift.{u} (Fin 1) ↦ 0) := rfl
+      AffineSpace.homOfVector (𝟙 (Spec (.of k))) (fun _ : ULift.{u} (Fin 1) ↦ 0) := rfl
 
 /-- The morphism `U ⟶ 𝔸¹_k` given by `(x, y) ↦ x + y` commutes with the structure
 morphisms to `Spec k`. -/
@@ -121,21 +122,21 @@ theorem sumOver_left (k : Type u) [Field k] :
 
 /-- The affine line over `k` is an integral scheme. -/
 instance instIsIntegral_affineLine (k : Type u) [Field k] :
-    AlgebraicGeometry.IsIntegral (affineLine k).left := inferInstanceAs (AlgebraicGeometry.IsIntegral 𝔸(ULift.{u} (Fin 1); base k))
+    AlgebraicGeometry.IsIntegral (affineLine k).left := inferInstanceAs (AlgebraicGeometry.IsIntegral (Scheme.affineSpaceOfRing 1 k))
 
 /-- The affine line over `k` is a locally Noetherian scheme. -/
 instance instIsLocallyNoetherian_affineLine (k : Type u) [Field k] :
     AlgebraicGeometry.IsLocallyNoetherian (affineLine k).left := by
-  change AlgebraicGeometry.IsLocallyNoetherian 𝔸(ULift.{u} (Fin 1); base k)
+  change AlgebraicGeometry.IsLocallyNoetherian (Scheme.affineSpaceOfRing 1 k)
   let e := AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)
-  letI : IsIso e.hom := Iso.isIso_hom e
-  letI : IsOpenImmersion e.hom := IsOpenImmersion.of_isIso e.hom
+  let : IsIso e.hom := Iso.isIso_hom e
+  let : IsOpenImmersion e.hom := IsOpenImmersion.of_isIso e.hom
   exact isLocallyNoetherian_of_isOpenImmersion e.hom
 
 /-- The affine line over `k` is a Noetherian scheme. -/
 instance instIsNoetherian_affineLine (k : Type u) [Field k] :
     AlgebraicGeometry.IsNoetherian (affineLine k).left where
-  toCompactSpace := inferInstanceAs (CompactSpace 𝔸(ULift.{u} (Fin 1); base k))
+  toCompactSpace := inferInstanceAs (CompactSpace (Scheme.affineSpaceOfRing 1 k))
 
 /-- The top open of the affine line is nonempty. -/
 instance instNonempty_top_affineLine (k : Type u) [Field k] :

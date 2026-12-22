@@ -208,13 +208,13 @@ instance instNonAssocRing (d : ℕ+) : NonAssocRing (UniversalAlgebra d) where
     intro x
     funext k
     change mul d (unit d) x k = x k
-    simp [mul, unit, coefficient_comm d 0, coefficient_unit, mul_ite] <;>
+    simp [mul, unit, coefficient_comm d 0, coefficient_unit, mul_ite];
       exact Finset.sum_ite_eq_of_mem' _ k x (Finset.mem_univ k)
   mul_one := by
     intro x
     funext k
     change mul d x (unit d) k = x k
-    simp [mul, unit, coefficient_unit, mul_ite] <;>
+    simp [mul, unit, coefficient_unit, mul_ite];
       exact Finset.sum_ite_eq_of_mem' _ k x (Finset.mem_univ k)
 
 /-- The defining relations make the coordinate multiplication associative and commutative. -/
@@ -385,7 +385,7 @@ private theorem coefficientRing_nontrivial (d : ℕ+) : Nontrivial (CoefficientR
 /-- The universal algebra is a free module of rank `d` over its coefficient ring. -/
 theorem finrank_eq (d : ℕ+) :
     Module.finrank (CoefficientRing d) (UniversalAlgebra d) = d := by
-  letI := coefficientRing_nontrivial d
+  let := coefficientRing_nontrivial d
   simpa using Module.finrank_eq_card_basis (basis d)
 
 end UniversalFiniteFreeAlgebra

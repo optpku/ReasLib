@@ -148,7 +148,7 @@ variable [∀ i, NormedAddCommGroup (E i)]
 /-- A finite separable sum is proper whenever every coordinate function is proper. -/
 theorem separableSum_proper
     (f : ∀ i, E i → EReal)
-    (hf_proper : ∀ i, IsProperExtendedRealFunction (f i)) :
+    [hf_proper : ∀ i, IsProperExtendedRealFunction (f i)] :
     IsProperExtendedRealFunction (separableSum f) := by
   classical
   refine ⟨?_, ?_⟩
@@ -165,11 +165,7 @@ theorem separableSum_proper
     exact ereal_sum_lt_top Finset.univ (fun i ↦ f i (x i))
       (fun i _ ↦ mem_effective_domain.mp (hx i))
 
-/-- A finite separable sum of proper coordinate functions is proper. -/
-instance instIsProperExtendedRealFunctionSeparableSum
-    (f : ∀ i, E i → EReal) [∀ i, IsProperExtendedRealFunction (f i)] :
-    IsProperExtendedRealFunction (separableSum f) :=
-  separableSum_proper f (fun i ↦ inferInstance)
+attribute [instance] separableSum_proper
 
 end SeparableSumProper
 
@@ -282,9 +278,9 @@ theorem separableSum_convex
     intro k
     -- Each coordinate summand inherits convexity directly from the corresponding block penalty.
     -- Local instance justification (proof-local temporary data): hG_proper k provides properness of G k for the target use of is_convex_function_iff_segment_ineq.
-    letI : IsProperExtendedRealFunction (G k) := hG_proper k
+    let : IsProperExtendedRealFunction (G k) := hG_proper k
     -- Local instance justification (proof-local temporary data): hg_proper (e.symm k) provides coordinate properness for the source use of is_convex_function_iff_segment_ineq.
-    letI : IsProperExtendedRealFunction (g (e.symm k)) := hg_proper (e.symm k)
+    let : IsProperExtendedRealFunction (g (e.symm k)) := hg_proper (e.symm k)
     rw [is_convex_function_iff_segment_ineq]
     intro x hx y hy t ht
     simpa [G] using

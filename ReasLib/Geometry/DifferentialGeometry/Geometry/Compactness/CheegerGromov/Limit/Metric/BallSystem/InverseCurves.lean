@@ -146,7 +146,7 @@ theorem exists_compact_uniform_inverse_curve_bound_of_chain_metric_approximation
               (L : ℝ≥0∞) * edist s t) ∧
           ∀ s ∈ Icc a b, Φ (Φ.symm (gamma k s)) = gamma k s := by
   intro S G
-  have : T2Space S.toSeqSystem.Lim := S.toSeqSystem.instT2SpaceLim
+  have : T2Space S.toSeqSystem.Lim := S.toSeqSystem.t2Space
   let : LocallyCompactSpace S.toSeqSystem.Lim := Manifold.locallyCompact_of_finiteDimensional I
   let : RiemannianBundle (fun z : S.toSeqSystem.Lim => TangentSpace I z) :=
     ⟨G.toRiemannianMetric⟩

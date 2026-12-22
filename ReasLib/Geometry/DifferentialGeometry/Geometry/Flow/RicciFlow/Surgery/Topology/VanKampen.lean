@@ -331,14 +331,10 @@ theorem fundamentalGroup_eq_one_of_path {X : Type*} [TopologicalSpace X] {x y : 
   obtain ⟨h, rfl⟩ := e.surjective g
   rw [hx h, map_one]
 
-theorem simplyConnectedSpace_iff_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
-    [PathConnectedSpace X] (x : X) : SimplyConnectedSpace X ↔ ∀ g : FundamentalGroup X x, g = 1 :=
-  DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one x
-
 theorem simplyConnectedSpace_of_fundamentalGroup_eq_one {X : Type*} [TopologicalSpace X]
     [PathConnectedSpace X] (x : X) (hx : ∀ g : FundamentalGroup X x, g = 1) :
     SimplyConnectedSpace X :=
-  (simplyConnectedSpace_iff_fundamentalGroup_eq_one x).mpr hx
+  (DifferentialGeometry.Topology.simplyConnectedSpace_iff_fundamentalGroup_eq_one x).mpr hx
 
 theorem SphereHomology.twoOpenCover_pathConnectedSpace {X : Type*} [TopologicalSpace X]
     (D : FundamentalGroupVanKampen.TwoOpenCover X) : PathConnectedSpace X := by

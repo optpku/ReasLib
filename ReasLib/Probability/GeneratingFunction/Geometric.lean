@@ -49,7 +49,6 @@ noncomputable abbrev geometricPMF {p : ℝ} (hp : 0 < p) (hp₁ : p ≤ 1) : PMF
 
 /-- The critical geometric offspring distribution is the geometric law of the number of failures
 before the first success with success probability `1 / 2`. -/
-@[expose]
 noncomputable abbrev criticalGeometricPMF : PMF ℕ :=
   geometricPMF
     (show 0 < (1 / 2 : ℝ) by norm_num)

@@ -180,8 +180,7 @@ lemma flipSpin_ne_self (σ : Spin) : flipSpin σ ≠ σ := by
   rcases spin_eq_one_or_eq_neg_one σ with hσ | hσ <;>
     simp [flipSpin, hσ, Subtype.ext_iff]
 
-variable [Nonempty Λ]
-
+omit [Nonempty Λ] in
 /-- The energy change at the flipped site is the negative sum of the centered disagreement
 indicators over its neighbors. -/
 private lemma localEnergy_flipAt_self_eq
@@ -214,6 +213,7 @@ private lemma localEnergy_flipAt_self_eq
     -- Non-neighbors contribute nothing before or after the flip.
     simp [hadj, hadji]
 
+omit [Nonempty Λ] in
 /-- Away from the flipped site, only the edge touching the flipped site
 can change the local energy. -/
 private lemma localEnergy_flipAt_of_ne_eq
@@ -258,6 +258,8 @@ private lemma localEnergy_flipAt_of_ne_eq
       simpa [ne_comm] using (flipSpin_ne_self (x k))
     simp [flipAt, hki, hxik, hflipSelf]
 
+variable [Nonempty Λ]
+
 -- Proof sketch: only the energy contributions involving the flipped site and its neighbors change;
 -- expanding those local terms yields the stated signed sum over neighboring disagreements.
 /-- Flipping the spin at a site changes the Hamiltonian by the signed sum over its neighboring
@@ -294,7 +296,7 @@ theorem hamiltonian_flip_difference_eq
     have hsplitΔ :=
       Finset.sum_erase_add Finset.univ (fun k ↦ -(Δ k)) (Finset.mem_univ i)
     rw [add_comm] at hsplitΔ
-    simpa [hdiag] using hsplitΔ
+    simp [hdiag]
   -- The site `i` contributes `-∑ Δ`, and every other site contributes the remaining `-Δ` term.
   calc
     (localEnergy G (flipAt x i) i - localEnergy G x i) +

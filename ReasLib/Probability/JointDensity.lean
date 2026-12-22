@@ -302,7 +302,7 @@ private theorem map_pair_eq_compProd_densityRatio
   have hκfinite : IsFiniteKernel κ := by
     refine ⟨⟨1, by simp, fun x ↦ ?_⟩⟩
     simpa [κ] using densityRatioKernel_univ_le_one (f := f) hf x
-  letI : IsSFiniteKernel
+  let : IsSFiniteKernel
       (Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
         (fun x y ↦ f x y / fstMarginalDensity f x)) :=
     Kernel.IsFiniteKernel.isSFiniteKernel (h := hκfinite)
@@ -386,7 +386,7 @@ theorem condDistrib_ae_eq_densityRatio
     exact measurable_snd.aemeasurable.comp_aemeasurable hXY_law.aemeasurable
   -- Proof comment: once the joint law is written as a composition-product, the a.e. uniqueness
   -- theorem for `condDistrib` identifies the conditional kernel with the density-ratio kernel.
-  letI : IsFiniteKernel κ := hκfinite
+  let : IsFiniteKernel κ := hκfinite
   exact condDistrib_ae_eq_of_measure_eq_compProd (κ := κ) hX_meas hY_meas hpair
 
 -- Proof sketch: apply the kernel-valued conditional-density statement above and evaluate both

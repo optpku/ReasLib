@@ -6,7 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.OpenCharts
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ScalarDecayCompactControl
 
 set_option autoImplicit false
 noncomputable section
@@ -25,18 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem pointed_chart_edist_ne_top [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M) (p x : M) :
-    riemannianEDistOf (I := I) g p x ≠ ⊤ := by
-  let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
-  let : IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro y v w; rfl⟩⟩
-  exact riemannianEDist_ne_top (I := I) p x
-
 omit [CompleteSpace E] in
 theorem exists_precompact_bounded_comparison_open
     [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M]
@@ -51,7 +39,7 @@ theorem exists_precompact_bounded_comparison_open
   have hU (n : ℕ) : IsOpen (U n) := isOpen_lt hd continuous_const
   have hcover : K ⊆ ⋃ n, U n := by
     intro x _hx
-    obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt (pointed_chart_edist_ne_top g p x)
+    obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt (Internal.scalarDecay_edist_ne_top g p x)
     exact mem_iUnion.mpr ⟨n, hn⟩
   obtain ⟨s, hs⟩ := hK.elim_finite_subcover U hU hcover
   let A : ℝ := ((s.sup id : ℕ) : ℝ) + 1

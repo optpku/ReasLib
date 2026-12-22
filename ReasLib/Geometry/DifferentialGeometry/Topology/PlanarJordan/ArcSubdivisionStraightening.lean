@@ -97,7 +97,7 @@ theorem exists_homeomorph_polygonal_intervals_of_strictAnti
   let R (n : ℕ) := Metric.diam (F '' Icc 0 (t n)) + (1 / 2 : ℝ) ^ n
   have hR (n : ℕ) : 0 < R n := add_pos_of_nonneg_of_pos Metric.diam_nonneg (pow_pos (by norm_num) n)
   have hRlim : Tendsto R atTop (𝓝 0) := by
-    have hd := (hF 0 zero_mem_I).tendsto_diam_image_Icc tendsto_const_nhds htlim
+    have hd := (hF 0 unitInterval.zero_mem).tendsto_diam_image_Icc tendsto_const_nhds htlim
       (Eventually.of_forall htail)
     have hp : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) atTop (𝓝 0) :=
       tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
@@ -188,11 +188,11 @@ theorem exists_homeomorph_polygonal_intervals_of_strictAnti
       · have hle := hanti.antitone (Nat.succ_le_of_lt (not_le.mp hnm))
         linarith [hm.1]
   · change e₁ (F 0) = f 0
-    refine (he₁param 0 zero_mem_I ?_).trans he₀0
+    refine (he₁param 0 unitInterval.zero_mem ?_).trans he₀0
     intro n hn
     exact (ht n.succ).1.not_gt hn.1
   · change e₁ (F 1) = f 1
-    refine (he₁param 1 one_mem_I ?_).trans he₀1
+    refine (he₁param 1 unitInterval.one_mem ?_).trans he₀1
     intro n hn
     exact (ht n).2.not_gt hn.2
   · intro x hx

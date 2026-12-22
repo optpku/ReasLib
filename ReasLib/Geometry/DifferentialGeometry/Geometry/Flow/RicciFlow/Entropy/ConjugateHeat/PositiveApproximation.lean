@@ -5,7 +5,8 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.EntropyMix
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import ReasLib.InformationTheory.Entropy
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -19,7 +20,6 @@ noncomputable section
 
 open MeasureTheory Filter
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Integration
 open DifferentialGeometry.Integral.L2
 open scoped Manifold ContDiff Topology
 
@@ -341,7 +341,7 @@ theorem exists_pos_wform
     calc
       Real.negMulLog (q x) = Real.negMulLog (a * p x + b) := by rfl
       _ ≤ Real.negMulLog (a * p x) + Real.negMulLog b :=
-        negMulLog_add_le (mul_nonneg ha (sq_nonneg _)) hb.le
+        Real.negMulLog_add_le (mul_nonneg ha (sq_nonneg _)) hb.le
       _ = p x * Real.negMulLog a + a * Real.negMulLog (p x) +
           Real.negMulLog b := by
         rw [Real.negMulLog_mul]

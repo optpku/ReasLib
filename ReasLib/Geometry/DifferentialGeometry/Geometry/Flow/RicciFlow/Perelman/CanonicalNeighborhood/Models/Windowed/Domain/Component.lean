@@ -32,7 +32,7 @@ theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent_of_isO
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hopenU : IsOpen K.domain.carrier) :
     W.embedding '' K.domain.carrier = connectedComponent x := by
   have hh := W.embedding.toOpenPartialHomeomorph.image_eq_connectedComponent_of_isCompact
@@ -46,7 +46,7 @@ theorem WindowedModelWitness.image_canonical_domain_eq_connectedComponent
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hwhole : K.domain.carrier = connectedComponent W.model.basepoint) :
     W.embedding '' K.domain.carrier = connectedComponent x := by
   let : LocallyConnectedSpace W.model.M :=

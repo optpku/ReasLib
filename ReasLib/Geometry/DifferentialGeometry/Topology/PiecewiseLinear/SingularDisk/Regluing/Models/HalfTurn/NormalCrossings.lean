@@ -21,7 +21,7 @@ private def stripSheet (l u : ℝ) : Set (ℝ × ℝ) := Icc l u ×ˢ Icc (0 : �
 
 private theorem crossingCoordinates_tube {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     crossingCoordinates (twistedTubeChart p) = p := by
-  have hsq := mem_spliceSquare.mp hp.1
+  have hsq := Set.mem_symmetricUnitSquare.mp hp.1
   have hb : (twistedTubeLift p).1.1 ∈ Ioo (0 - 1 / 4) (0 + 1 / 4) := by
     change 0 - 1 / 4 < (p.1.1 - p.1.2) / 16 ∧
       (p.1.1 - p.1.2) / 16 < 0 + 1 / 4
@@ -34,7 +34,7 @@ private theorem crossingCoordinates_tube {p : (ℝ × ℝ) × ℝ} (hp : p ∈ s
 private theorem first_sheet_tube {p : ℝ × ℝ} (hp : p ∈ stripSheet (-1 / 16) (1 / 16)) :
     ((16 * p.1, 0), p.2) ∈ spliceCylinder ∧
       twistedTubeChart ((16 * p.1, 0), p.2) = twistedStripMap p := by
-  refine ⟨⟨mem_spliceSquare.mpr ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩,
+  refine ⟨⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨by linarith [hp.1.1], by linarith [hp.1.2]⟩,
     by norm_num, by norm_num⟩, hp.2⟩, ?_⟩
   rw [twistedTubeChart_horizontal]
   congr 1
@@ -43,7 +43,7 @@ private theorem first_sheet_tube {p : ℝ × ℝ} (hp : p ∈ stripSheet (-1 / 1
 private theorem second_sheet_tube {p : ℝ × ℝ} (hp : p ∈ stripSheet (15 / 16) (17 / 16)) :
     ((0, 16 * (1 - p.1)), 1 - p.2) ∈ spliceCylinder ∧
       twistedTubeChart ((0, 16 * (1 - p.1)), 1 - p.2) = twistedStripMap p := by
-  refine ⟨⟨mem_spliceSquare.mpr ⟨⟨by norm_num, by norm_num⟩,
+  refine ⟨⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨by norm_num, by norm_num⟩,
     by linarith [hp.1.2], by linarith [hp.1.1]⟩,
       ⟨by linarith [hp.2.2], by linarith [hp.2.1]⟩⟩, ?_⟩
   rw [twistedTubeChart_vertical]
@@ -262,7 +262,7 @@ private theorem twistedStripMap_chart_crossing {t : ℝ} (ht : t ∈ Icc (0 : �
     simp only [Function.comp_apply, normalizedStripMap, crossingCoordinates,
       Homeomorph.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
   have hp : ((0, 0), t) ∈ spliceCylinder :=
-    ⟨mem_spliceSquare.mpr (by norm_num), ht⟩
+    ⟨Set.mem_symmetricUnitSquare.mpr (by norm_num), ht⟩
   have hy := twistedTubeChart_mapsTo_slab hp
   rw [twistedTubeChart_core] at hy
   have hpoint : spliceEmbedding (twistedTubeLift ((0, 0), t)) =

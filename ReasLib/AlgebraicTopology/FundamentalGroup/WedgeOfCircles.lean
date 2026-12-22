@@ -100,11 +100,11 @@ private theorem one_ne_circle_chart_removed_point :
   have hpi_lt : -Real.pi < Real.pi := by
     linarith [Real.pi_pos]
   have harg_exp : ((↑(Circle.exp Real.pi) : ℂ).arg) = Real.pi := by
-    simpa using Circle.arg_exp hpi_lt le_rfl
+    simp
   have hcoe : ((↑(Circle.exp Real.pi) : ℂ)) = 1 := by
     simpa using (congrArg (fun z : Circle ↦ (z : ℂ)) h).symm
   have harg_one : ((↑(Circle.exp Real.pi) : ℂ).arg) = 0 := by
-    simpa [hcoe] using (Complex.arg_one : Complex.arg (1 : ℂ) = 0)
+    simp [hcoe]
   linarith [Real.pi_pos, harg_exp, harg_one]
 
 /-- The circle punctured at the chart cut point, based at `1`. -/
@@ -409,7 +409,7 @@ private theorem based_circle_freeGroupUnit_symm_comp :
       based_circle_freeGroupUnit_equiv.toMonoidHom =
       MonoidHom.id (FreeGroup Unit) := by
   ext u
-  simpa using based_circle_freeGroupUnit_equiv.left_inv (FreeGroup.of u)
+  simp
 
 /-- The single-circle equivalence composed with its inverse is the identity on the
 circle fundamental group. -/

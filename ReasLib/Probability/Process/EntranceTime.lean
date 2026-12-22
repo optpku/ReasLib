@@ -50,7 +50,7 @@ theorem hittingAfter_zero_eq_one_of_not_mem_initial
   · have hle :
         hittingAfter X A 0 ω ≤ hittingAfter X A 1 ω :=
       hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)
-    simpa [htop] using hle
+    simp [htop]
   · lift hittingAfter X A 0 ω to ℕ using htop with n hn
     have hn_ne_top : hittingAfter X A 0 ω ≠ ⊤ := by
       rw [← hn]
@@ -92,7 +92,7 @@ theorem measurableSet_hittingAfter_lt_top
       by_cases hkn : k ≤ n
       · have hmem : Y n ω ∈ A := by simpa [hkn] using hn
         exact lt_of_le_of_lt (hittingAfter_le_of_mem (i := n) hkn hmem) (by simp)
-      · have : False := by simpa [hkn] using hn
+      · have : False := by simp [hkn] at hn
         exact this.elim
   rw [hEq]
   refine MeasurableSet.iUnion fun n ↦ ?_

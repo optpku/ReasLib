@@ -15,7 +15,6 @@ namespace DifferentialGeometry
 open DifferentialGeometry.Tensor.Mixed DifferentialGeometry.Tensor.Multilinear
     DifferentialGeometry.Tensor.Product
 
-
 noncomputable section
 
 open Bundle Set ContinuousLinearMap
@@ -33,14 +32,7 @@ variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-
-local instance (r : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional r
-local instance (s : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional s
-local instance (r : ℕ) : FiniteDimensional 𝕜
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional r
+attribute [local instance] DifferentialGeometry.Tensor.Mixed.finiteDimensionalDualMultilinearMap
 
 local instance instNormedAddCommGroupContinuousMultilinearMapFinContinuousLinearMapIdDifferentialGeometry
     (r : ℕ) : NormedAddCommGroup
@@ -86,7 +78,7 @@ local instance instDTTotalTop (r s : ℕ) :
        ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
                 Bundle.continuousMultilinearMap 𝕜 s F E x)) :=
-  Bundle.TensorProduct.tensorTotalSpaceTop (𝕜:=𝕜) (B:=B)
+  Bundle.TensorProduct.topologicalSpaceTotalSpace (𝕜:=𝕜) (B:=B)
     (F₁:=ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
     (F₂:=ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
     (E₁ := fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x)

@@ -52,8 +52,8 @@ valued sheaf used by `SheafOfModules`. -/
 @[stacks 0G3T "underlying-ring section scalar module"]
 abbrev ringSectionModule
     (φ : O₁ ⟶ O₂) (F : ringedSiteModuleCategory J O₂) (X : Cᵒᵖ) :
-    Module ((ringSheaf J O₁).obj.obj X) (F.val.obj X) :=
-  Module.compHom (F.val.obj X) ((ringSheafMap φ).hom.app X).hom
+    Module ((Sheaf.ringSheafOfComm O₁).obj.obj X) (F.val.obj X) :=
+  Module.compHom (F.val.obj X) ((Sheaf.ringSheafOfCommMap φ).hom.app X).hom
 
 end SheafOfModules.RingedSite
 

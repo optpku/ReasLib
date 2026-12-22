@@ -100,7 +100,7 @@ def cover : Spec (.of (representative X x).K) ⟶ Spec (.of (K X x)) :=
 
 theorem cover_faithfullyFlat : (invariantField X x).subtype.FaithfullyFlat := by
   -- Local instance justification (defeq pin): Use the displayed invariant-subfield inclusion as the scalar action when proving this field extension faithfully flat.
-  letI : Algebra (K X x) (representative X x).K := (invariantField X x).subtype.toAlgebra
+  let : Algebra (K X x) (representative X x).K := (invariantField X x).subtype.toAlgebra
   change Module.FaithfullyFlat (K X x) (representative X x).K
   infer_instance
 

@@ -15,6 +15,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Calculus.Monotone
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import ReasLib.Analysis.InnerProductSpace.CoordinateVariation
 
 /-!
 # Power desingularizers from subgradient bounds
@@ -364,20 +365,6 @@ private lemma Real.tendsto_div_of_monotoneProfile {V g : ℝ → ℝ} {ε : ℝ}
     simpa only [sub_self, mul_zero] using hUpperLim
   exact squeeze_zero' (hBounds.mono fun _ ht ↦ ht.1) (hBounds.mono fun _ ht ↦ ht.2) hZero
 
-/-- The Euclidean norm is bounded by the sum of the absolute
-values of the coordinates. -/
-private lemma euclideanNorm_le_sumAbs {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι) :
-    ‖x‖ ≤ ∑ i, |x i| := by
-  -- Each squared coordinate is bounded by its absolute value times the full sum.
-  have hNonneg : 0 ≤ ∑ i, |x i| := Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
-  rw [← sq_le_sq₀ (norm_nonneg x) hNonneg, EuclideanSpace.real_norm_sq_eq, pow_two, Finset.sum_mul]
-  refine Finset.sum_le_sum fun i _ ↦ ?_
-  have hi : |x i| ≤ ∑ j, |x j| :=
-    Finset.single_le_sum (fun j _ ↦ abs_nonneg (x j)) (Finset.mem_univ i)
-  calc
-    x i ^ 2 = |x i| * |x i| := by rw [← pow_two, sq_abs]
-    _ ≤ |x i| * (∑ j, |x j|) := mul_le_mul_of_nonneg_left hi (abs_nonneg _)
-
 /-- A differentiable curve with bounded monotone coordinates
 admits a bounded-below increasing scalar variation whose derivative dominates its speed. -/
 private lemma existsCoordinateVariation {ι : Type*} [Fintype ι] {γ : ℝ → EuclideanSpace ℝ ι}
@@ -416,7 +403,8 @@ private lemma existsCoordinateVariation {ι : Type*} [Fintype ι] {γ : ℝ → 
   · -- At interior points the signed coordinate derivative equals its absolute value.
     intro t ht
     rw [(hSum t ht).deriv]
-    refine (euclideanNorm_le_sumAbs (deriv γ t)).trans (Finset.sum_le_sum fun i _ ↦ ?_)
+    refine (EuclideanSpace.norm_le_sum_absCoordinates (deriv γ t)).trans
+      (Finset.sum_le_sum fun i _ ↦ ?_)
     have hAcc : AccPt t (Filter.principal (Set.Ioo 0 ε)) := by
       apply accPt_principal_iff_nhdsWithin.mpr
       rw [Set.sdiff_eq,

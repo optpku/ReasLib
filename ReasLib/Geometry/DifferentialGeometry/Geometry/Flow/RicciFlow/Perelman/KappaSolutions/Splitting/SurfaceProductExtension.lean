@@ -31,21 +31,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{w, uE, uH} (I := I) ancientTimeInterval)
 
-local instance productExtensionTopology : TopologicalSpace F.M := F.topology
-local instance productExtensionCharted : ChartedSpace H F.M := F.charted
-local instance productExtensionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance productExtensionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance productExtensionT2 : T2Space F.M := F.t2
-local instance productExtensionSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance productExtensionInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance productExtensionLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance productExtensionSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 set_option backward.isDefEq.respectTransparency false in
 theorem ancient_fixed_universal_cover_product_of_surface_product

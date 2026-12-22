@@ -5,9 +5,8 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarMetricControl
-
 
 set_option autoImplicit false
 noncomputable section
@@ -84,7 +83,6 @@ theorem crossModel_edist_transfer_of_comparison [T2Space M] [T2Space N]
   exact crossModel_edist_transfer h g F p hR heps0 heps1 hrho hcpt hsource hequiv hroom
 
 end ThreeDimensional
-
 
 theorem crossModel_room_of_length_scale_bound {eps Lplus : ℝ}
     (heps0 : 0 < eps) (hL : 0 ≤ Lplus)

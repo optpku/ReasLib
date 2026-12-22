@@ -86,8 +86,8 @@ private theorem quadrant_inter_vertical (a b : Bool) :
 theorem IsCylindricalDiagram.filling_face_ribbon_contacts
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C R A B F D : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ A)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ B)
     {a b : Bool}

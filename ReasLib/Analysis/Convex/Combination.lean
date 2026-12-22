@@ -8,7 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.Analysis.Convex.Jensen
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import Mathlib.Geometry.Convex.ConvexSpace.Module
 public import ReasLib.Analysis.Convex.FiniteCombination
 import Mathlib.Data.Fintype.EquivFin
@@ -109,7 +109,7 @@ theorem IsConvexCombination.iff_exists_coefficients (points : ι → E) (x : E) 
   unfold IsConvexCombination
   constructor
   · rintro ⟨w, hw⟩
-    exact ⟨w.weights, w.nonneg, by simpa [Finsupp.sum_fintype] using w.total,
+    exact ⟨w.weights, w.nonneg, by simp,
       by simpa only [StdSimplex.sConvexComb_map_eq_sum R w points] using hw⟩
   · rintro ⟨α, hαnonneg, hαsum, rfl⟩
     let w : StdSimplex R ι :=
@@ -130,7 +130,7 @@ theorem IsStrictConvexCombination.iff_exists_coefficients (points : ι → E) (x
   constructor
   · rintro ⟨w, hwx⟩
     refine ⟨w.1.weights, w.2, ?_, ?_⟩
-    · simpa [Finsupp.sum_fintype] using w.1.total
+    · simp
     · exact hwx.trans (StdSimplex.sConvexComb_map_eq_sum R w.1 points)
   · rintro ⟨α, hα_pos, hα_sum, rfl⟩
     let w : _root_.StdSimplex.Strict R ι :=
@@ -632,13 +632,13 @@ end
 /-- If `w` are nonnegative and sum to `1`, then `∑ i, w i • x i` is a convex combination
 in the sense of `IsConvexCombination`. -/
 theorem isConvexCombination_of_isConvexWeights (n m : Nat) (x : Fin m → Fin n → Real)
-    (w : Fin m → Real) (hw : w ∈ stdSimplex ℝ (Fin m)) :
+    (w : Fin m → Real) (hw : w ∈ standardSimplex ℝ (Fin m)) :
     IsConvexCombination n m x (∑ i, w i • x i) := by
   exact ⟨w, hw.1, hw.2, rfl⟩
 
 /-- Convex weights force at least one summand. -/
-lemma one_le_of_IsConvexWeights {m : Nat} {w : Fin m → Real} (hw : w ∈ stdSimplex ℝ (Fin m)) :
+lemma one_le_of_IsConvexWeights {m : Nat} {w : Fin m → Real} (hw : w ∈ standardSimplex ℝ (Fin m)) :
     1 ≤ m := by
   cases m with
-  | zero => simp [stdSimplex_of_isEmpty_index] at hw
+  | zero => simp [standardSimplex_of_isEmpty_index] at hw
   | succ m => exact Nat.succ_le_succ (Nat.zero_le m)

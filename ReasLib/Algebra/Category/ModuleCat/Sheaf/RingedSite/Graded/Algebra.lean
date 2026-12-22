@@ -43,16 +43,16 @@ restriction, associativity, and the unit laws.  The default grading monoid is `�
 structure GradedAlgebraSheaf (𝒪 : Sheaf J CommRingCat.{max u v})
     (ι : Type := ℤ) [AddMonoid ι] where
   /-- The degreewise family of `𝒪`-module sheaves. -/
-  obj : ι → SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)
+  obj : ι → SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)
   /-- The degree-zero unit section. -/
   one : ∀ U : Cᵒᵖ, (obj 0).val.obj U
   /-- The degreewise multiplication on local sections. -/
   mul :
     ∀ (U : Cᵒᵖ) (n m : ι),
-      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+      letI : CommRing ((Sheaf.ringSheafOfComm 𝒪).obj.obj U) :=
         inferInstanceAs (CommRing (𝒪.obj.obj U))
-      (obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
-        (obj m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (obj (n + m)).val.obj U
+      (obj n).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U]
+        (obj m).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U] (obj (n + m)).val.obj U
   /-- The unit section commutes with restriction maps. -/
   map_one :
     ∀ {U V : Cᵒᵖ} (f : U ⟶ V),
@@ -81,20 +81,20 @@ structure GradedAlgebraSheaf (𝒪 : Sheaf J CommRingCat.{max u v})
 /-- A graded algebra sheaf evaluates to its degreewise module-sheaf family. -/
 instance gradedAlgebraSheafCoeFun :
     CoeFun (GradedAlgebraSheaf 𝒪 ι)
-      fun _ ↦ ι → SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪) where
+      fun _ ↦ ι → SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪) where
   coe 𝒜 := 𝒜.obj
 
 namespace GradedAlgebraSheaf
 
 /-- The underlying graded object of module sheaves of a graded algebra sheaf. -/
 abbrev toGradedObject (𝒜 : GradedAlgebraSheaf 𝒪 ι) :
-    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) :=
+    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)) :=
   𝒜.obj
 
 /-- A graded algebra sheaf coerces to its underlying graded object. -/
 instance instCoeOut :
     CoeOut (GradedAlgebraSheaf 𝒪 ι)
-      (GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪))) where
+      (GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪))) where
   coe 𝒜 := 𝒜.toGradedObject
 
 /-- The degree-`n` local sections of a graded algebra sheaf over an object of the site. -/

@@ -34,7 +34,7 @@ thickening. -/
 instance morphismRestrict_isFirstOrderThickening {X X' : Scheme.{u}} (i : X ⟶ X')
     [IsFirstOrderThickening i] (U' : X'.Opens) :
     IsFirstOrderThickening (i ∣_ U') := by
-  letI : IsClosedImmersion i := IsFiniteOrderThickening.isClosedImmersion
+  let : IsClosedImmersion i := IsFiniteOrderThickening.isClosedImmersion
   have hker : (i ∣_ U').ker ^ 2 = 0 := by
     apply Scheme.IdealSheafData.ext
     funext W

@@ -430,14 +430,14 @@ theorem compL2_tower_le
       2 ^ (r + j) *
         Real.sqrt (Tensor0SBundle.normSq0S (I := I) gRef y (r + j)
           (iterCov (I := I) gM r T j y)) := by
-  have hsq : compL2Sq (iterCovComp (I := I) frame
+  have hsq : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (iterCovComp (I := I) frame
       (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
         Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
           (iterCov (I := I) gM r T j y) I0 ^ 2 := by
-    simp only [compL2Sq]
+    simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [iterCovComp_eq_iterCov (I := I) gM T frame hframe hu j hy n]
     congr 1
@@ -458,7 +458,7 @@ theorem compL2_tower_le
         (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y)
-      = Real.sqrt (compL2Sq (iterCovComp (I := I) frame
+      = Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti (iterCovComp (I := I) frame
           (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gM)
             frame hframe y')
           (frameComp0S (I := I) T frame) j y)) := rfl
@@ -594,14 +594,14 @@ theorem sqrt_tower_le_compL2
         (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
           frame hframe y')
         (frameComp0S (I := I) T frame) j y) := by
-  have hsq : compL2Sq (iterCovComp (I := I) frame
+  have hsq : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (iterCovComp (I := I) frame
       (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
         frame hframe y')
       (frameComp0S (I := I) T frame) j y) =
       ∑ I0 : Fin (r + j) → Idx,
         Tensor0SBundle.component0S (I := I) (hframe.toBasisAt hy)
           (iterCov (I := I) gRef r T j y) I0 ^ 2 := by
-    simp only [compL2Sq]
+    simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
     refine Finset.sum_congr rfl fun n _ => ?_
     rw [iterCovComp_eq_iterCov (I := I) gRef T frame hframe hu j hy n]
     congr 1
@@ -641,7 +641,7 @@ theorem sqrt_tower_le_compL2
             (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y) =
-          Real.sqrt (compL2Sq (iterCovComp (I := I) frame
+          Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti (iterCovComp (I := I) frame
             (fun y' => christoffelSymbolInFrame (leviCivitaConnectionOfMetric (I := I) gRef)
               frame hframe y')
             (frameComp0S (I := I) T frame) j y)) from rfl, hsq]

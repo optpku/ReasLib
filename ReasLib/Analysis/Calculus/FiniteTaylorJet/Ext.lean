@@ -46,15 +46,6 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
           funext n
           exact h n
 
-/-- Equality of finite Taylor jets is coefficientwise equality. -/
-theorem eq_iff_coeff_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    {m : ℕ} {J K : FiniteTaylorJet 𝕜 E F m} :
-    J = K ↔ ∀ n, J.coeff n = K.coeff n := by
-  constructor
-  · rintro rfl n
-    rfl
-  · exact ext_coeff
-
 /-- Two derivative-constructed one-variable jets agree exactly when their
 iterated derivatives agree through the truncation order. -/
 theorem ofFunction_eq_iff_iteratedDeriv_eq [CharZero 𝕜] (m : ℕ)

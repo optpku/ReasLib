@@ -12,9 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -116,7 +114,7 @@ theorem eLpNorm_chartPushed_le_const_mul_eLpNorm_riemannianVolumeMeasure_uniform
   rw [h_norm_f, h_norm_u]
   exact abs_pou_mul_le_abs_local (I := I) (M := M) β u x
 
-private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
+lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
     (x : X) :
     (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
   rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
@@ -232,24 +230,6 @@ theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
         rw [(ENNReal.ofReal_mul hC₁_nn).symm]
     _ ≤ ENNReal.ofReal (C₁ * C₂) * (‖S‖₊ : ℝ≥0∞) :=
         mul_le_mul_of_nonneg_left h_le (by exact zero_le)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm_forall
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α β : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ S : SmoothCcTensorH1 g r s,
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-          eLpNorm
-              (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
-                (tensorChartComponentScalar (I := I) (M := M)
-                  g r s S.toCcTensor α Idx Jdx)) 2
-              ((volume :
-                  Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict
-                (chartTargetEuclid (I := I) (M := M) β)) ≤
-            ENNReal.ofReal C * (‖S‖₊ : ℝ≥0∞) :=
-  eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm
-    (I := I) (M := M) g r s α β
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem eLpNorm_chartPushed_tensorChartComponentScalar_le_const_mul_h1Norm_single_chart

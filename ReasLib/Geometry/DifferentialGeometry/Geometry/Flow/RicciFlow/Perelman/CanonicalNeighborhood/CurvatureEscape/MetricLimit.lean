@@ -126,7 +126,6 @@ private theorem rescaled_sequence_noncollapsed
     with i hi
   exact hi _ (hQ i) (x i)
 
-
 private theorem rescaled_sequence_local_injectivity
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     {kappa' : ℝ} (hnc : X.TerminalSliceNoncollapsed kappa')
@@ -172,7 +171,7 @@ private theorem rescaled_sequence_local_injectivity
         _ = ENNReal.ofReal (R + 1) := (ENNReal.ofReal_add hR.le zero_le_one).symm
     have hj := hi z hz'
     have hsq : Tensor0SBundle.normSq0S Y.metric z 4 (metricRm04At Y.metric z) ≤ C ^ 2 := by
-      apply le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
+      apply DifferentialGeometry.Analysis.le_sq_of_sqrt_le (Tensor0SBundle.normSq0S_nonneg _ _ _ _)
       change Real.sqrt (Tensor0SBundle.normSq0S Y.metric z 4 (metricRm04 Y.metric z)) ≤ C at hj
       rwa [metricRm04_apply] at hj
     exact (mul_le_mul_of_nonneg_left hsq (pow_nonneg hr.le 4)).trans hscaled
@@ -223,7 +222,6 @@ private theorem rescaled_sequence_pinching
     rw [harg, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ (hQ i).ne', one_mul]
   rw [heq]
   exact X.pinching (f i) 0 hzero y
-
 
 theorem exists_terminalCurvatureRescaledSequence_metric_limit_of_not_boundedAtDistance
     {kappa : ℝ} (hkappa : 0 < kappa) :

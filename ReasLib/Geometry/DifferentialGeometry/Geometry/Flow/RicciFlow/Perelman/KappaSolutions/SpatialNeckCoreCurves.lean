@@ -107,7 +107,7 @@ theorem core_edist_upper (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   let _ : RiemannianBundle (fun q : N => TangentSpace I q) := ⟨h.toRiemannianMetric⟩
   exact (Manifold.riemannianEDist_le_pathELength hγ hγ0 hγ1 zero_le_one).trans hlength
 
-private theorem band_mem_core (hepsilon : 0 < epsilon)
+protected theorem Internal.band_mem_core (hepsilon : 0 < epsilon)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     (x : spatialNeckBuffer epsilon) (hx : |x.val.2| ≤ 5 * Real.pi) :
     x ∈ spatialNeckClosedCore epsilon := by
@@ -123,8 +123,8 @@ theorem band_edist_lt (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     riemannianEDistOf (I := I) h (W.embedding x) (W.embedding y) <
       ENNReal.ofReal (11 * Real.pi * spatialNeckScale h p) := by
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  have hupper := W.core_edist_upper hsmall x y (band_mem_core W.epsilon_pos hsmall x hx)
-    (band_mem_core W.epsilon_pos hsmall y hy)
+  have hupper := W.core_edist_upper hsmall x y (Internal.band_mem_core W.epsilon_pos hsmall x hx)
+    (Internal.band_mem_core W.epsilon_pos hsmall y hy)
   have htriangle := abs_sub_le y.val.2 0 x.val.2
   simp only [sub_zero, zero_sub, abs_neg] at htriangle
   have hdelta : |y.val.2 - x.val.2| ≤ 10 * Real.pi := by linarith

@@ -130,7 +130,6 @@ theorem smul_mem_frechetSubdifferential {F : E → EReal}
   simp only [←EReal.coe_mul,smul_apply,smul_eq_mul]
   congr 1
   field_simp
-  <;> ring
 
 /- A positive scalar gives an exact support correspondence; zero is excluded. -/
 theorem mem_frechetSubdifferential_pos_mul_iff {F : E → EReal} {c : ℝ} (hc : 0 < c) :

@@ -36,23 +36,6 @@ variable [ConnectedSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] [PseudoEMetricSpace M]
-    [IsRiemannianManifold I M] in
-private theorem edist_real_tri (x y z : M) :
-    (riemannianEDist I x z).toReal ≤
-      (riemannianEDist I x y).toReal +
-        (riemannianEDist I y z).toReal := by
-  have hxy : riemannianEDist I x y ≠ ⊤ :=
-    Exponential.riemannianEDist_ne_top (I := I) x y
-  have hyz : riemannianEDist I y z ≠ ⊤ :=
-    Exponential.riemannianEDist_ne_top (I := I) y z
-  have htri : riemannianEDist I x z ≤
-      riemannianEDist I x y + riemannianEDist I y z :=
-    Manifold.riemannianEDist_triangle
-  have hreal := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hxy, hyz⟩) htri
-  rwa [ENNReal.toReal_add hxy hyz] at hreal
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M]
@@ -88,7 +71,7 @@ theorem busemann_add_reverse_nonneg
       (riemannianEDist I (γ (-(n : ℝ))) (γ (n : ℝ))).toReal =
         (n : ℝ) - (-(n : ℝ)) :=
     line_dist_real (I := I) hγ (neg_le_self hn)
-  have htri := edist_real_tri (I := I) (γ (-(n : ℝ))) x (γ (n : ℝ))
+  have htri := Internal.edist_real_triangle (I := I) (γ (-(n : ℝ))) x (γ (n : ℝ))
   have hcomm :
       (riemannianEDist I x (γ (n : ℝ))).toReal =
         (riemannianEDist I (γ (n : ℝ)) x).toReal :=

@@ -29,7 +29,6 @@ open scoped BigOperators Matrix
 
 namespace LiftProject
 
-
 variable {n p : ℕ} (hp : p ≤ n)
 variable (StageRow RestrictedRow : ℕ → Type)
 
@@ -174,24 +173,8 @@ class IsAlgorithm : Prop where
       is_optimal_basic_solution_of_auxiliary_lp is_j_cut_of_auxiliary_solution
       next_stage_adds_cut k
 
-variable [h :
-  execution.IsAlgorithm hp c is_optimal_basic_solution_of_stage
-    is_optimal_original_solution is_restricted_system
-    is_optimal_basic_solution_of_auxiliary_lp is_j_cut_of_auxiliary_solution
-    next_stage_adds_cut]
-
-/-- An execution satisfies the stagewise contract at every stage. -/
-theorem stagewise (k : ℕ) :
-    execution.stagewiseClause hp c is_optimal_basic_solution_of_stage
-      is_optimal_original_solution is_restricted_system
-      is_optimal_basic_solution_of_auxiliary_lp is_j_cut_of_auxiliary_solution
-      next_stage_adds_cut k := by
-  -- Expose the packaged stagewise clause by projecting the single field of `IsAlgorithm`.
-  exact h.stagewise k
-
 end
 
 end Execution
-
 
 end LiftProject

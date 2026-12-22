@@ -7,8 +7,6 @@ import Mathlib.Data.Nat.Prime.Defs
 import PrimeCert
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.Tactic.Simprocs
 
-set_option linter.style.nativeDecide false
-
 /-!
 # Primality certificates and prime-counting tables
 

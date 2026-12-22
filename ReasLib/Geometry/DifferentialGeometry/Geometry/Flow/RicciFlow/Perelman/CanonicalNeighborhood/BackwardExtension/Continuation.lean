@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackwardExtension.LocalExistence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCongruence
 
 set_option autoImplicit false
 noncomputable section
@@ -109,51 +110,6 @@ private theorem nonempty_metricComparisonOn_glue
     split_ifs with htc
     · exact C₁.close p q hpq t ⟨ht.1, htc.trans hcs.le⟩ y hy
     · exact C₂.close p q hpq t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩ y hy
-
-
-private theorem nonempty_metricComparisonOn_congr_reference
-    {h h' : ℝ → SmoothRiemannianMetric I3 N}
-    {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M}
-    {U : Set N} {times : Set ℝ} {order : ℕ} {eps : ℝ}
-    (C : MetricComparisonOn h g F U times order eps)
-    (heq : Set.EqOn h' h times) :
-    Nonempty (MetricComparisonOn h' g F U times order eps) := by
-  let jet : ℕ → ℝ → Tensor0SField (I := I3) (M := N) ∞ 2 := fun b s =>
-    match b with
-    | 0 => C.pullback s - metricTensorField (h' s)
-    | b + 1 => C.jet (b + 1) s
-  have hj : ∀ b s, s ∈ times → jet b s = C.jet b s := by
-    intro b s hs
-    cases b with
-    | zero =>
-      apply DFunLike.ext
-      intro y
-      apply DFunLike.ext
-      intro v
-      change C.pullback s y v - metricTensorField (h' s) y v = C.jet 0 s y v
-      rw [metricTensorField_apply, heq hs, C.jet_zero]
-    | succ b => rfl
-  refine ⟨{ pullback := C.pullback
-            pullback_eq := C.pullback_eq
-            jet := jet
-            jet_zero := ?_
-            jet_succ := ?_
-            equivalence := ?_
-            close := ?_ }⟩
-  · intro s y v
-    change C.pullback s y v - metricTensorField (h' s) y v = _
-    rw [metricTensorField_apply]
-  · intro b s hs y hy v
-    rw [hj (b + 1) s hs, C.jet_succ b s hs y hy v]
-    exact derivWithin_congr (fun a ha => by rw [hj b a ha]) (by rw [hj b s hs])
-  · intro s hs y hy v
-    rw [heq hs]
-    exact C.equivalence s hs y hy v
-  · intro a b hab s hs y hy
-    rw [hj b s hs, heq hs]
-    exact C.close a b hab s hs y hy
-
-
 
 universe u
 
@@ -309,7 +265,6 @@ private theorem backwardExtension_of_overlapping_flow
       exact hTnonneg t ⟨ht.1, htc.trans hcs.le⟩
     · rw [hgB ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩]
       exact B.nonnegative t ⟨(hac.trans (lt_of_not_ge htc)).le, ht.2⟩
-
 
 theorem exists_backwardExtension_before_left_endpoint_of_model_curvature_bound
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}

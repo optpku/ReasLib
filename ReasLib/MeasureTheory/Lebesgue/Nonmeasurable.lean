@@ -100,7 +100,7 @@ lemma MeasureTheory.Lebesgue.exists_not_nullMeasurableSet_Icc_of_exists_not_null
       constructor
       · intro hx
         have hxCover : x ∈ (⋃ n : ℤ, Set.Icc (n : ℝ) ((n : ℝ) + 1)) := by
-          simpa [hCover] using (show x ∈ (Set.univ : Set ℝ) from trivial)
+          simp [hCover]
         rcases Set.mem_iUnion.mp hxCover with ⟨n, hn⟩
         exact Set.mem_iUnion.mpr ⟨n, ⟨hx, hn⟩⟩
       · intro hx
@@ -280,7 +280,7 @@ lemma MeasureTheory.Lebesgue.exists_not_nullMeasurableSet_Icc_of_exists_strict_s
   have hLtSelf :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) <
         ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) := by
-    simpa [hEq] using hStrict
+    simp [hEq] at hStrict
   exact (lt_irrefl _ hLtSelf)
 
 /-- Measurable-hull truncation of a set to `Set.Icc (0 : ℝ) 1`. -/
@@ -376,7 +376,7 @@ lemma MeasureTheory.Lebesgue.IccFullOuterMeasureExtension_properties
     calc
       m E = m (E ∩ ((Set.Icc (0 : ℝ) 1) \ B)) + m (E \ ((Set.Icc (0 : ℝ) 1) \ B)) := hC_car E
       _ = m ((Set.Icc (0 : ℝ) 1) \ B) + m A := by
-            simpa [hE_inter_C, hE_diff_C]
+            simp [hE_inter_C, hE_diff_C]
       _ = μ ((Set.Icc (0 : ℝ) 1) \ B) + μ A := by
             simp [m, MeasureTheory.Measure.toOuterMeasure_apply]
       _ = μ ((Set.Icc (0 : ℝ) 1) \ B) + μ B := by rw [hμB_eq_hμA]
@@ -433,7 +433,7 @@ lemma MeasureTheory.Lebesgue.outerMeasure_compl_IccFullOuterMeasureExtension_pos
         refine (MeasureTheory.ae_eq_set).2 ?_
         constructor
         · have hAB_empty : A \ B = ∅ := Set.sdiff_eq_empty.2 hA_subset_B
-          simpa [hAB_empty]
+          simp [hAB_empty]
         · simpa using hZero
       have hA_null : MeasureTheory.NullMeasurableSet A μ :=
         hB_meas.nullMeasurableSet.congr hAaeB.symm
@@ -637,7 +637,7 @@ lemma MeasureTheory.Lebesgue.exists_strict_split_Icc_of_exists_not_isCaratheodor
   refine ⟨E, hE_subset, ?_⟩
   have hIcc_ne_top :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) ≠ ⊤ := by
-    simpa [MeasureTheory.Measure.toOuterMeasure_apply, Real.volume_Icc]
+    simp [MeasureTheory.Measure.toOuterMeasure_apply, Real.volume_Icc]
   have hAdd0 :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) + 0 <
         ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) +
@@ -802,7 +802,7 @@ lemma MeasureTheory.Lebesgue.exists_strict_split_Icc_of_exists_full_outerMeasure
   refine ⟨E, hE_subset, ?_⟩
   have hIcc_ne_top :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) ≠ ⊤ := by
-    simpa [MeasureTheory.Measure.toOuterMeasure_apply, Real.volume_Icc]
+    simp [MeasureTheory.Measure.toOuterMeasure_apply, Real.volume_Icc]
   have hAdd0 :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) + 0 <
         ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) +

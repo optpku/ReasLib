@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ScalarEntropy.PoissonPairing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRicciAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
@@ -28,41 +29,14 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators Matrix
 
-private theorem surfaceSquares_fin_two_sum
-    {Idx : Type*} [Fintype Idx] (G : (Fin 2 → Idx) → Real) :
-    (∑ a : Fin 2 → Idx, G a) =
-      ∑ i : Idx, ∑ j : Idx, G (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  let etof : (Fin 2 → Idx) → Idx × Idx := fun a => (a 0, a 1)
-  let einv : Idx × Idx → (Fin 2 → Idx) :=
-    fun p a => if a = 0 then p.1 else p.2
-  let e : (Fin 2 → Idx) ≃ Idx × Idx :=
-    { toFun := etof
-      invFun := einv
-      left_inv := by
-        intro a
-        funext k
-        fin_cases k <;> simp [etof, einv]
-      right_inv := by
-        rintro ⟨i, j⟩
-        simp [etof, einv] }
-  rw [Fintype.sum_equiv e G (fun p : Idx × Idx =>
-    G (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro a
-    congr 1
-    change a = fun k : Fin 2 => if k = 0 then (etof a).1 else (etof a).2
-    funext k
-    fin_cases k <;> simp [etof]
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [I.Boundaryless] [T2Space M]
 
-local instance surfaceSquaresMeasurable : MeasurableSpace M := borel M
-local instance surfaceSquaresBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 omit [CompleteSpace E] in
 theorem surfaceEntropy_hessian_norm_eq_chart
@@ -114,10 +88,10 @@ theorem surfaceEntropy_hessian_norm_eq_chart
     (hessTensorAt (I := I) g f x)]
   unfold coordInner0S
   simp only [tensor0SComponent_apply]
-  rw [chartHessFrobeniusSq_def, surfaceSquares_fin_two_sum]
+  rw [chartHessFrobeniusSq_def, Integral.DivergenceTheorem.Internal.sum_finTwo_function]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [surfaceSquares_fin_two_sum]
+  rw [Integral.DivergenceTheorem.Internal.sum_finTwo_function]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine Finset.sum_congr rfl (fun l _ => ?_)
   have hprod :

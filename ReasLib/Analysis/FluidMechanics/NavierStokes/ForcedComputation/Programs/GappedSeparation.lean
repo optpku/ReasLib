@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/GappedSeparation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Topology.MetricSpace.PairwiseSeparation
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.GappedInstructions
 
 namespace OAI
@@ -15,16 +16,8 @@ namespace ForcedComputation.Radix
 
 open Set
 
-def Separated (δ : ℝ) (S T : Set ℝ) : Prop :=
-  ∀ x ∈ S, ∀ y ∈ T, δ ≤ |x - y|
-
-theorem Separated.symm {δ : ℝ} {S T : Set ℝ} (h : Separated δ S T) :
-    Separated δ T S := by
-  intro x hx y hy
-  simpa only [abs_sub_comm] using h y hy x hx
-
 theorem cylinder_separated {B : ℝ} (hB : 0 < B) {a b : ℝ}
-    (hab : 2 ≤ |a - b|) : Separated (1 / B) (cylinder B a) (cylinder B b) := by
+    (hab : 2 ≤ |a - b|) : Set.SeparatedBy (1 / B) (cylinder B a) (cylinder B b) := by
   intro x hx y hy
   rcases le_total a b with h | h
   · have hg : a + 2 ≤ b := by rw [abs_of_nonpos (sub_nonpos.mpr h)] at hab; linarith
@@ -49,9 +42,9 @@ theorem nested_subset_cylinder {B a d : ℝ} (hB : 0 < B)
 
 theorem nested_same_separated {B : ℝ} (hB : 0 < B) (a : ℝ) {d e : ℝ}
     (hde : 2 ≤ |d - e|) :
-    Separated (1 / B ^ 2) (push B a '' cylinder B d) (push B a '' cylinder B e) := by
+    Set.SeparatedBy (1 / B ^ 2) (push B a '' cylinder B d) (push B a '' cylinder B e) := by
   rintro x ⟨u, hu, rfl⟩ y ⟨v, hv, rfl⟩
-  have hg := cylinder_separated hB hde u hu v hv
+  have hg := cylinder_separated hB hde hu hv
   calc
     1 / B ^ 2 = (1 / B) / B := by ring
     _ ≤ |u - v| / B := (div_le_div_iff_of_pos_right hB).mpr hg
@@ -62,13 +55,13 @@ theorem nested_same_separated {B : ℝ} (hB : 0 < B) (a : ℝ) {d e : ℝ}
 theorem nested_different_separated {B : ℝ} (hB : 1 ≤ B)
     {a b d e : ℝ} (hab : 2 ≤ |a - b|)
     (hd : 0 ≤ d ∧ d + 1 ≤ B) (he : 0 ≤ e ∧ e + 1 ≤ B) :
-    Separated (1 / B ^ 2) (push B a '' cylinder B d) (push B b '' cylinder B e) := by
+    Set.SeparatedBy (1 / B ^ 2) (push B a '' cylinder B d) (push B b '' cylinder B e) := by
   have hp : 0 < B := lt_of_lt_of_le zero_lt_one hB
   have hBB : B ≤ B ^ 2 := by nlinarith
   have hrecip : 1 / B ^ 2 ≤ 1 / B := one_div_le_one_div_of_le hp hBB
   intro x hx y hy
-  exact hrecip.trans (cylinder_separated hp hab x (nested_subset_cylinder hp hd hx)
-    y (nested_subset_cylinder hp he hy))
+  exact hrecip.trans (cylinder_separated hp hab (nested_subset_cylinder hp hd hx)
+    (nested_subset_cylinder hp he hy))
 
 def rationalBase (N : ℕ) : ℚ := 2 * N + 2
 
@@ -108,7 +101,7 @@ theorem rationalDigit_gap {N : ℕ} {a b : Fin N} (hab : a ≠ b) :
 
 /-- Distinct two-symbol words have a gap at least one inverse square base. -/
 theorem twoSymbol_separated {N : ℕ} (a b d e : Fin N) (hne : (a, d) ≠ (b, e)) :
-    Separated (1 / (rationalBase N : ℝ) ^ 2)
+    Set.SeparatedBy (1 / (rationalBase N : ℝ) ^ 2)
       (push (rationalBase N) (rationalDigit a) ''
         cylinder (rationalBase N) (rationalDigit d))
       (push (rationalBase N) (rationalDigit b) ''

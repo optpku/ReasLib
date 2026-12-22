@@ -25,7 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem nativeFrame_chart_expansion (x₀ : M) {x : M}
+protected theorem Internal.nativeFrame_chart_expansion (x₀ : M) {x : M}
     (hx : x ∈ coordinateFrameSet (I := I) x₀) (i : CoordinateIdx (𝕜 := ℝ) E) :
     coordinateFrameAt (I := I) x₀ i x = ∑ j : Fin (Module.finrank ℝ E),
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x := by
@@ -95,7 +95,7 @@ theorem riemannComponents_contMDiffOn (x₀ : M) (idx : Fin 4 → CoordinateIdx 
         A (fun q => ∑ j : Fin (Module.finrank ℝ E), c (idx q) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j p.2) := by
       congr 1
       funext q
-      exact nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2) (idx q)
+      exact Internal.nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2) (idx q)
     _ = ∑ slots : Fin 4 → Fin (Module.finrank ℝ E),
         A (fun q => c (idx q) (slots q) • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (slots q) p.2) :=
       A.map_sum fun q j => c (idx q) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j p.2

@@ -28,15 +28,9 @@ theorem mem_neckBuffer_of_pos_of_lt_one {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1)
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
 
-local instance frontierTerminalSecondCountable (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    SecondCountableTopology (H.event i).incoming.terminalRegularOpen := by
-  let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
-  infer_instance
+attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.terminalSecondCountable
 
-local instance frontierTerminalLocallyCompact (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.terminalLocallyCompact
 
 theorem tube_in_buffer_of_normalizedNeck
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}

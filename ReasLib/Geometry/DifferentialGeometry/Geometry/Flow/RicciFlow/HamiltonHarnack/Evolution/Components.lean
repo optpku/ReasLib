@@ -522,7 +522,7 @@ theorem HamiltonHarnack.uhlenbeckNablaHeatPComponent_eq_hamiltonPHeatFieldNabla_
     fin_cases i <;> rfl
   simp_rw [hTrace]
   simp [hamiltonPComponent, Function.update_apply,
-    covariantTensorNablaRicciSlotAction, covariantTensorRicciSlotAction]
+    covariantTensorNablaRicciSlotAction, DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray]
   simp [Fin.sum_univ_three, ← add_assoc,
     hamiltonNablaPTimeDerivativeField, hamiltonNabla3PField]
 
@@ -550,7 +550,7 @@ theorem HamiltonHarnack.hamiltonPHeatComponent_eq_hamiltonPHeatField_of_orthonor
   simp only [uhlenbeckHeatNablaRicciComponent,
     uhlenbeckTimeDerivativeOfCovariantDerivative,
     roughLaplacianCovariantDerivativeComponents,
-    covariantTensorRicciSlotAction]
+    DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray]
   rw [hamiltonPTimeDerivativeField_apply_orthonormal g basis horth,
     ricciPActionField_apply_orthonormal g basis horth,
     hamiltonNabla2PField_eq_expected g]
@@ -558,13 +558,13 @@ theorem HamiltonHarnack.hamiltonPHeatComponent_eq_hamiltonPHeatField_of_orthonor
     Tensor0SSpace.sub_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply]
   have hConnection (i j k : Fin n) :
-      ricciFlowConnectionVariationOrthonormal
+      lowerRHS
           (fun p q r => metricNablaRic g x
             (vec3 (basis p) (basis q) (basis r))) i j k =
-        ricciFlowConnectionVariationOrthonormal
+        lowerRHS
           (fun p q r => metricNablaRic g x
             (vec3 (basis p) (basis q) (basis r))) j i k := by
-    unfold ricciFlowConnectionVariationOrthonormal
+    unfold lowerRHS
     change
       -metricNablaRic g x
             (vec3 (basis i) (basis j) (basis k)) -
@@ -600,7 +600,7 @@ theorem HamiltonHarnack.hamiltonPHeatComponent_eq_hamiltonPHeatField_of_orthonor
   simp_rw [htraceSwap]
   simp_rw [hConnection]
   simp_rw [hRic]
-  unfold ricciFlowConnectionVariationOrthonormal
+  unfold lowerRHS
   have hsum_sub (f h : Fin n → Real) :
       (∑ d, (f d - h d)) = (∑ d, f d) - (∑ d, h d) :=
     Finset.sum_sub_distrib (s := Finset.univ) f h

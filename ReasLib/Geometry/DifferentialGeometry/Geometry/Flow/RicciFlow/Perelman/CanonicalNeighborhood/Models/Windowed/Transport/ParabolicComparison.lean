@@ -38,7 +38,7 @@ def WindowedModelWitness.parabolicComparison
       (rescaledMetric W.model.S 0 c (W.eps_pos.trans hc))
       (rescaledMetric S t (c * S.scalar t x) (mul_pos (W.eps_pos.trans hc) W.scalar_pos))
       W.embedding
-      (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+      (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
       (Icc (-1 : ℝ) 0) p
       ((max 1 (Real.sqrt c)⁻¹) ^ p * delta) := by
   have hcpos : 0 < c := W.eps_pos.trans hc
@@ -69,7 +69,7 @@ def WindowedModelWitness.parabolicComparison
     (fun s => scaleMetric c hcpos (W.model.S.base.metric (parabolicTime 0 c s)))
     (rescaledMetric S t (c * S.scalar t x) (mul_pos hcpos W.scalar_pos))
     W.embedding
-    (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+    (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
     (Icc (-1 : ℝ) 0) p ((max 1 (Real.sqrt c)⁻¹) ^ p * delta)
   rw [← hg]
   exact C
@@ -80,7 +80,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     (hreg : ∀ s ∈ Ioo (-modelDepth delta) 0,
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     (p : ℕ) (hp : p ≤ modelOrder delta) {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     ∃ hQ : 0 < S.scalar t (W.embedding y),
@@ -89,7 +89,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
           (div_pos hQ W.scalar_pos))
         (rescaledMetric S t (S.scalar t (W.embedding y)) hQ)
         W.embedding
-        (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+        (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
         (Icc (-1 : ℝ) 0) p ((max 1 (Real.sqrt (2 * C2))) ^ p * delta)) := by
   have hC2 : 0 < C2 := zero_lt_one.trans_le K.one_le_comparison_constant
   have hbound := W.scalar_bounds_on_canonical_domain K hdelta hbuffer hsmall hy
@@ -127,7 +127,7 @@ theorem WindowedModelWitness.exists_source_curvature_normalized_comparison
     congr 1
   change Nonempty (MetricComparisonOn (rescaledMetric W.model.S 0 c hcpos)
     (rescaledMetric S t (S.scalar t (W.embedding y)) hQ) W.embedding
-    (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+    (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
     (Icc (-1 : ℝ) 0) p ((max 1 (Real.sqrt (2 * C2))) ^ p * delta))
   rw [← hg]
   exact ⟨C⟩

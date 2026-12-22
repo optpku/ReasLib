@@ -26,7 +26,6 @@ open IsLocalization
 public section
 namespace ReasLib.Optimization.IntegerProgramming
 
-
 universe u
 
 /-- rewriting a tableau row into its fractional remainder
@@ -152,7 +151,6 @@ theorem gomoryFractionalCut_valid_of_tableauRow
   calc
     Int.fract b = Int.fract s := hfract_eq
     _ ≤ s := fract_le_self_of_nonneg hs_nonneg
-
 
 /-- Rewriting the fixed tableau row isolates the Gomory-cut left-hand side as an affine expression. -/
 theorem gomoryTableauRowCut_eq_rowRhs
@@ -313,8 +311,8 @@ private lemma integerGap_nonneg_of_fractionalSum_nonneg
       exact lt_of_le_of_lt hbound hright_lt
     exact False.elim ((not_lt_of_ge h_nonneg) hsum_lt)
 
-/-- The Gomory fractional-cut inequality for an explicit nonnegative integer vector. -/
-private lemma gomoryFractionalCutCore
+/-- The Gomory fractional-cut validity theorem for an explicitly integer-valued point. -/
+theorem gomoryFractionalCutValid_of_int
     {n : ℕ}
     (a : Fin n → ℝ)
     (a0 : ℝ)
@@ -363,24 +361,8 @@ theorem gomoryFractionalCutValid
     have hzj_nonneg : (0 : ℝ) ≤ (z j : ℝ) := by
       simpa using hx_nonneg j
     exact_mod_cast hzj_nonneg
-  -- The main theorem is the lattice-owner wrapper around the explicit integer-coordinate core.
-  simpa using gomoryFractionalCutCore a a0 z hz_nonneg hx_eq
-
-/-- The Gomory fractional-cut validity theorem for an explicitly integer-valued point. -/
-theorem gomoryFractionalCutValid_of_int
-    {n : ℕ}
-    (a : Fin n → ℝ)
-    (a0 : ℝ)
-    (z : Fin n → ℤ)
-    (hz_nonneg : 0 ≤ z)
-    (hz_eq : ∑ j : Fin n, a j * (z j : ℝ) = a0) :
-    ∑ j : Fin n, Int.fract (a j) * (z j : ℝ) ≥ Int.fract a0 := by
-  refine gomoryFractionalCutValid a a0 (fun j ↦ (z j : ℝ)) ?_ ?_ hz_eq
-  · intro j
-    change (0 : ℝ) ≤ (z j : ℝ)
-    exact_mod_cast hz_nonneg j
-  · exact mem_integerVectors_iff.mpr ⟨z, rfl⟩
-
+  -- Apply the integer-coordinate inequality to the chosen lattice representative.
+  simpa using gomoryFractionalCutValid_of_int a a0 z hz_nonneg hx_eq
 
 end ReasLib.Optimization.IntegerProgramming
 
@@ -436,8 +418,6 @@ theorem tableauCornerBasePoint_mem_rationalTableauCornerRelaxation
     simp [tableauCornerBasePoint]
   · intro j
     simp [tableauCornerBasePoint]
-
-
 
 variable {B N : Type} [Fintype N]
 
@@ -805,8 +785,6 @@ theorem pure_gomory_basic_coordinates_nonnegative
     AB (pure_gomory_basis_abar AB AN) (pure_gomory_basis_bbar AB b)
       (pure_gomory_basis_reduced_costs AB AN cB cN) hdet rowMax hrowMax hstrictFromDual hbound
 
-
-
 end ReasLib.Optimization.IntegerProgramming
 
 section
@@ -872,6 +850,5 @@ theorem gomory_fractional_cut_eq_slack_projection
         simp [cutValue]
       linarith
     · simpa [cutValue] using hx
-
 
 end

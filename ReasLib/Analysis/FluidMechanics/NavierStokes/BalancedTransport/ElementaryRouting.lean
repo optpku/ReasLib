@@ -13,12 +13,6 @@ namespace BalancedTransport.Effectivity
 open BalancedTransport.Geometry Set
 variable {ι : Type*} [Fintype ι]
 
-lemma RationalConstant.max {a b : ℝ} (ha : RationalConstant a) (hb : RationalConstant b) :
-    RationalConstant (max a b) := by
-  rcases le_total a b with h | h
-  · simpa only [max_eq_right h] using hb
-  · simpa only [max_eq_left h] using ha
-
 lemma finite_upper_bound_nat {α : Type*} [Finite α] (f : α → ℝ) :
     ∃ R : ℕ, ∀ i, f i < (R : ℝ) := by
   obtain ⟨R,hR⟩ := finite_upper_bound f
@@ -47,7 +41,7 @@ lemma exists_nat_expansion {a b : ι → Space} (ha : Function.Injective a)
     scale_separation_mono (by linarith) hN.le hLb⟩
 
 lemma exists_rational_parking (a b : ι → Space) {D R : ℝ} (hD : 0 ≤ D) :
-    RationalConstant D → RationalConstant R →
+    RationalParameter D → RationalParameter R →
     ∃ p : ι → Space, RationalCenters p ∧
       (∀ i j, D < |a i 0 - p j 0|) ∧
       (∀ i j, D < |b i 0 - p j 0|) ∧
@@ -77,15 +71,15 @@ lemma exists_rational_parking (a b : ι → Space) {D R : ℝ} (hD : 0 ≤ D) :
     intro i
     dsimp [p]
     exact le_add_of_nonneg_right (mul_nonneg (by linarith) (Nat.cast_nonneg _))
-  have Kr : RationalConstant K :=
-    ((RationalConstant.nat 3).add Rr |>.max
-      ((RationalConstant.nat La).max (RationalConstant.nat Lb))).add Dr |>.add RationalConstant.one
+  have Kr : RationalParameter K :=
+    ((RationalParameter.ofNat 3).add Rr |>.max
+      ((RationalParameter.ofNat La).max (RationalParameter.ofNat Lb))).add Dr |>.add RationalParameter.one
   have pr : RationalCenters p := by
     intro i k
     fin_cases k
-    · exact Kr.add ((Dr.add RationalConstant.one).mul (RationalConstant.nat _))
-    · exact RationalConstant.zero
-    · exact RationalConstant.zero
+    · exact Kr.add ((Dr.add RationalParameter.one).mul (RationalParameter.ofNat _))
+    · exact RationalParameter.zero
+    · exact RationalParameter.zero
   refine ⟨p, pr, ?_, ?_, ?_, fun i => hKs.trans_le (hpn i)⟩
   · intro i j
     have := hKa i
@@ -124,14 +118,14 @@ theorem elementary_guarded_solid_box_motion (A B : BoxLayout ι) (safe : Set ι)
   obtain ⟨q,hq,hqm⟩ := exists_rat_btwn (lt_min hηA hηB)
   let η : ℝ := q
   have hη : 0 < η := hq
-  have ηr : RationalConstant η := RationalConstant.rat q
+  have ηr : RationalParameter η := RationalParameter.rat q
   have hmA' := hmA.mono (hqm.le.trans (min_le_left ηA ηB))
   have hmB' := hmB.mono (hqm.le.trans (min_le_right ηA ηB))
   obtain ⟨RA, hRA⟩ := finite_upper_bound_nat (fun p : ι × Fin 3 => A.width p.1 p.2)
   obtain ⟨RB, hRB⟩ := finite_upper_bound_nat (fun p : ι × Fin 3 => B.width p.1 p.2)
   let R : ℝ := max 1 (max (RA : ℝ) (RB : ℝ))
-  have Rr : RationalConstant R := RationalConstant.one.max
-    ((RationalConstant.nat RA).max (RationalConstant.nat RB))
+  have Rr : RationalParameter R := RationalParameter.one.max
+    ((RationalParameter.ofNat RA).max (RationalParameter.ofNat RB))
   have hR : 1 ≤ R := le_max_left _ _
   have hAR : ∀ i k, A.width i k ≤ R := fun i k => (hRA (i,k)).le.trans
     ((le_max_left _ _).trans (le_max_right _ _))
@@ -142,13 +136,13 @@ theorem elementary_guarded_solid_box_motion (A B : BoxLayout ι) (safe : Set ι)
   obtain ⟨L, hΛ, hΛR, hΛA, hΛB⟩ := exists_nat_expansion
     (BoxLayout.center_injective hA hsA) (BoxLayout.center_injective hB hsB) (R := R) hD
   let Λ : ℝ := L
-  have Λr : RationalConstant Λ := RationalConstant.nat L
+  have Λr : RationalParameter Λ := RationalParameter.ofNat L
   let a : ι → Space := fun i k => Λ * A.center i k
   let b : ι → Space := fun i k => Λ * B.center i k
   have ar : RationalCenters a := fun i k => Λr.mul (Ar.1 i k)
   have br : RationalCenters b := fun i k => Λr.mul (Br.1 i k)
-  have Dr : RationalConstant D := ((RationalConstant.nat 2).mul Rr).add
-    ((RationalConstant.nat 4).mul ηr)
+  have Dr : RationalParameter D := ((RationalParameter.ofNat 2).mul Rr).add
+    ((RationalParameter.ofNat 4).mul ηr)
   obtain ⟨p, pr, hpa, hpb, hpp, hpg⟩ := exists_rational_parking a b (R := R) hD Dr Rr
   have hag : ∀ i ∈ safe, 2 + R < a i 0 := by
     intro i hi
@@ -184,8 +178,8 @@ theorem elementary_guarded_solid_box_motion (A B : BoxLayout ι) (safe : Set ι)
   obtain ⟨HB, hHB⟩ := finite_upper_bound_nat (fun i => b i 1)
   obtain ⟨HP, hHP⟩ := finite_upper_bound_nat (fun i => p i 1)
   let H : ℝ := max (HA : ℝ) (max (HB : ℝ) (HP : ℝ)) + D + 1
-  have Hr : RationalConstant H := ((RationalConstant.nat HA).max
-    ((RationalConstant.nat HB).max (RationalConstant.nat HP))).add Dr |>.add RationalConstant.one
+  have Hr : RationalParameter H := ((RationalParameter.ofNat HA).max
+    ((RationalParameter.ofNat HB).max (RationalParameter.ofNat HP))).add Dr |>.add RationalParameter.one
   have hhA : ∀ i, D < H - a i 1 := by
     intro i
     have := le_max_left (HA : ℝ) (max (HB : ℝ) (HP : ℝ))

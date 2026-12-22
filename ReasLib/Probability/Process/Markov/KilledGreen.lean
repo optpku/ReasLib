@@ -10,6 +10,7 @@ module
 public import ReasLib.Probability.Process.KilledGreen
 public import ReasLib.Probability.Kernel.KilledMatrix
 public import ReasLib.Probability.Process.Markov.PathLaw
+import all ReasLib.Probability.Process.Markov.PathLaw
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.Analysis.SumOverResidueClass
@@ -17,6 +18,7 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 import ReasLib.Probability.Kernel.MatrixAction
 import Mathlib.Tactic
+import ReasLib.Probability.Process.EntranceTime
 
 /-!
 # Killed Green matrices of finite Markov chains
@@ -82,6 +84,7 @@ def killedGreenMatrix (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E) (
     Matrix E E ℝ :=
   fun x y ↦ (killedGreenFunction P X A x y).toReal
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- Rows indexed by `A` in the killed Green matrix are already
 the Kronecker delta rows. -/
 private lemma killedGreenMatrix_eq_kroneckerDelta_of_mem_aux
@@ -93,6 +96,7 @@ private lemma killedGreenMatrix_eq_kroneckerDelta_of_mem_aux
     killedGreenFunction_eq_kroneckerDelta_of_mem (P := P) (X := X) (A := A) hx]
   split_ifs <;> simp
 
+omit [Fintype E] in
 /-- Integrating a real-valued observable of `X n` under `P x`
 matches the `n`-step kernel row of the realization. -/
 private lemma localMarkovRealization_integral_comp_transition_eq
@@ -212,36 +216,6 @@ private lemma initialState_ae_eq_start_local (x : E)
     simpa using (hReal.measurable_process 0) (measurableSet_singleton x)
   exact (mem_ae_iff_prob_eq_one hmeas).2 hprob
 
-/-- If the realized trajectory starts outside `A`, then the first
-entrance time searched from `0` agrees with the first entrance time searched from `1`. -/
-private lemma hittingAfter_zero_eq_one_of_not_mem_initial_local
-    {A : Set E} {ω : Ω} (h0 : X 0 ω ∉ A) :
-    hittingAfter X A 0 ω = hittingAfter X A 1 ω := by
-  -- Proof comment: the time-`0` search cannot stop immediately once `X 0 ω ∉ A`.
-  refine le_antisymm (hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)) ?_
-  by_cases htop : hittingAfter X A 0 ω = ⊤
-  · have hle :
-        hittingAfter X A 0 ω ≤ hittingAfter X A 1 ω :=
-      hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)
-    simpa [htop] using hle
-  · lift hittingAfter X A 0 ω to ℕ using htop with n hn
-    have hn_ne_top : hittingAfter X A 0 ω ≠ ⊤ := by
-      rw [← hn]
-      simp
-    have hidx : (hittingAfter X A 0 ω).untopA = n := by
-      rw [← hn, WithTop.untopA_eq_untop (by simp)]
-      exact (WithTop.untop_eq_iff (by simp)).2 rfl
-    have hmem : X n ω ∈ A := by
-      -- Proof comment: a finite first entrance time always lands inside the target set.
-      simpa [hidx] using
-        hittingAfter_mem_set_of_ne_top (u := X) (s := A) (n := 0) (ω := ω) hn_ne_top
-    have hn_pos : 1 ≤ n := by
-      by_contra hn_pos
-      have hn_zero : n = 0 := by omega
-      exact h0 (hn_zero ▸ hmem)
-    simpa [hn] using
-      hittingAfter_le_of_mem (u := X) (s := A) (n := 1) (ω := ω) hn_pos hmem
-
 /-- The discrete-time future path of `X` after `k` steps. -/
 private def shiftedFuturePath (Y : ℕ → Ω → E) (k : ℕ) : Ω → ℕ → E :=
   fun ω n ↦ Y (n + k) ω
@@ -301,6 +275,7 @@ private def realizedTupleFromZero (Y : ℕ → Ω → E) (n : ℕ) : Ω → Fin 
 private def realizedTupleFromStep (Y : ℕ → Ω → E) (n : ℕ) : Ω → Fin n → E :=
   fun ω i ↦ Y (i + 1) ω
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Fixing a zero-start tuple of length `n + 2` is the same as
 fixing the initial state together with the shifted tail tuple of length `n + 1`. -/
 private lemma realizedTupleFromZero_preimage_singleton_eq_start_inter_stepTail
@@ -361,6 +336,7 @@ private lemma zeroTupleSingletonMeasure_eq_stepTailMeasure
   rw [hsplit]
   exact measure_congr htail_ae
 
+omit [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- The time-`1, ..., n` tuple is measurable on the history through
 time `n`. -/
 private lemma measurable_realizedTupleFromStep_filtration
@@ -373,6 +349,7 @@ private lemma measurable_realizedTupleFromStep_filtration
     le_iSup_of_le (i + 1) <|
       le_iSup_of_le (by exact_mod_cast i.2) le_rfl
 
+omit [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- The time-`0, ..., n` tuple is measurable on the history through
 time `n`. -/
 private lemma measurable_realizedTupleFromZero_filtration
@@ -715,34 +692,7 @@ from time `0` at the state `y`. -/
 private def firstEntrancePathEventFromZero (A : Set E) (y : E) : Set (ℕ → E) :=
   {ξ | y ∈ A ∧ ∃ n : ℕ, (∀ m < n, ξ m ∉ A) ∧ ξ n = y}
 
-/-- A finite prefix-avoidance condition on path space is measurable. -/
-private lemma avoidBeforePathEvent_measurable
-    (A : Set E) :
-    ∀ n : ℕ, MeasurableSet {ξ : ℕ → E | ∀ m < n, ξ m ∉ A}
-  | 0 => by
-      simp
-  | n + 1 => by
-      have hEq :
-          {ξ : ℕ → E | ∀ m < n + 1, ξ m ∉ A} =
-            {ξ : ℕ → E | ∀ m < n, ξ m ∉ A} ∩ {ξ : ℕ → E | ξ n ∉ A} := by
-        ext ξ
-        constructor
-        · intro hξ
-          refine ⟨?_, ?_⟩
-          · intro m hm
-            exact hξ m (Nat.lt_succ_of_lt hm)
-          · exact hξ n (Nat.lt_succ_self n)
-        · intro hξ m hm
-          rcases Nat.lt_succ_iff_lt_or_eq.mp hm with hm | rfl
-          · exact hξ.1 m hm
-          · exact hξ.2
-      -- Proof comment: split the length-`n + 1` avoidance event into the length-`n` prefix
-      -- avoidance and the single coordinate condition at time `n`.
-      rw [hEq]
-      refine (avoidBeforePathEvent_measurable A n).inter ?_
-      change MeasurableSet (((fun ξ : ℕ → E ↦ ξ n) ⁻¹' Aᶜ))
-      exact (measurable_pi_apply n) (by simpa using (MeasurableSet.of_discrete : MeasurableSet A))
-
+omit [Fintype E] in
 /-- A finite outside-`A` prefix through time `n` is measurable. -/
 private lemma avoidThroughPathEvent_measurable
     (A : Set E) (n : ℕ) :
@@ -755,6 +705,7 @@ private lemma avoidThroughPathEvent_measurable
   rw [hEq]
   exact avoidBeforePathEvent_measurable (A := A) (n + 1)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- The first-entrance path event is exactly the finite-coordinate
 description "stay outside `A` before time `n` and equal `y` at time `n`". -/
 private lemma firstEntrancePathEventFromZero_coordSpec
@@ -772,7 +723,7 @@ private lemma firstEntrancePathEventFromZero_measurable
         firstEntrancePathEventFromZero (A := A) y =
           ⋃ n : ℕ, ({ξ : ℕ → E | ∀ m < n, ξ m ∉ A} ∩ {ξ : ℕ → E | ξ n = y}) := by
         ext ξ
-        simp [firstEntrancePathEventFromZero, hy, and_left_comm, and_assoc]
+        simp [firstEntrancePathEventFromZero, hy]
     -- Proof comment: when `y ∈ A`, the first-entrance event is a countable union of finite
     -- coordinate conditions.
     rw [hEq]
@@ -786,6 +737,7 @@ private lemma firstEntrancePathEventFromZero_measurable
     rw [hEq]
     simp
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Shifting the path by one step turns the first-entrance event from
 time `0` on path space into the original first-entrance event from time `1`. -/
 private lemma futurePath_mem_firstEntrancePathEventFromZero_iff
@@ -868,6 +820,7 @@ private lemma futurePath_mem_firstEntrancePathEventFromZero_iff
     · rw [← hstop, stoppedValue, hτ_idx]
       simp [shiftedFuturePath]
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- If the realized path starts inside `A`, then the path-space
 first-entrance event from time `0` reduces to the time-`0` singleton event. -/
 private lemma realizationPath_firstEntrancePathEventFromZero_ae_eq_startEq_of_mem
@@ -900,6 +853,7 @@ private lemma realizationPath_firstEntrancePathEventFromZero_ae_eq_startEq_of_me
       exact False.elim (Nat.not_lt_zero _ hm)
     · exact hxy
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- If the realized path starts outside `A`, then the path-space
 first-entrance event from time `0` agrees with the original first-entrance event from time `1`. -/
 private lemma firstEntrancePath_ae_eq_firstEntranceEvent_of_not_mem
@@ -1042,6 +996,7 @@ through time `n` and is at `y` at time `n`. -/
 private def preHitStatePathEvent (A : Set E) (y : E) (n : ℕ) : Set (ℕ → E) :=
   {ξ | ξ n = y ∧ ∀ m ≤ n, ξ m ∉ A}
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- The pre-hit path event is exactly the finite-coordinate
 description "equal `y` at time `n` and stay outside `A` through time `n`". -/
 private lemma preHitStatePathEvent_coordSpec
@@ -1060,6 +1015,7 @@ private lemma preHitStatePathEvent_measurable
     ((measurable_pi_apply n) (measurableSet_singleton y)).inter
       (avoidThroughPathEvent_measurable (A := A) n)
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- Shifting the trajectory by one step turns the pre-hit path event
 on path space into the corresponding positive-time pre-hit slice of the original chain. -/
 private lemma futurePath_mem_preHitStatePathEvent_iff
@@ -1091,6 +1047,7 @@ private lemma futurePath_mem_preHitStatePathEvent_iff
       notMem_of_lt_hittingAfter (u := X) (s := A) (n := 1) (ω := ω) (k := m + 1) hm_lt_τ
         (by simp)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- From a starting state in `A`, the pre-hit path event is empty
 under the realized path law. -/
 private lemma realizationPath_preHitStatePathEvent_ae_eq_empty_of_mem
@@ -1114,10 +1071,11 @@ private lemma realizationPath_preHitStatePathEvent_ae_eq_empty_of_mem
     have h0mem : X 0 ω ∈ A := by
       simpa [hω] using hz
     have : False := (hcoord.2 0 (Nat.zero_le n)) h0mem
-    simpa using this
+    simp at this
   · intro hfalse
     exact False.elim hfalse
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] in
 /-- From a starting state outside `A`, the pre-hit path event under
 the realized path law is exactly the corresponding pre-hit state slice. -/
 private lemma realizationPath_preHitStatePathEvent_ae_eq_preHitSlice_of_not_mem
@@ -1142,7 +1100,7 @@ private lemma realizationPath_preHitStatePathEvent_ae_eq_preHitSlice_of_not_mem
       simpa [hω] using hz
     have hτ01 :
         hittingAfter X A 0 ω = hittingAfter X A 1 ω :=
-      hittingAfter_zero_eq_one_of_not_mem_initial_local (X := X) (A := A) (ω := ω) h0notA
+      hittingAfter_zero_eq_one_of_not_mem_initial (X := X) (A := A) (ω := ω) h0notA
     have hlt0 : (n : ℕ∞) < hittingAfter X A 0 ω := by
       by_contra hnot
       have hle : hittingAfter X A 0 ω ≤ n := le_of_not_gt hnot
@@ -1155,7 +1113,7 @@ private lemma realizationPath_preHitStatePathEvent_ae_eq_preHitSlice_of_not_mem
       simpa [hω] using hz
     have hτ01 :
         hittingAfter X A 0 ω = hittingAfter X A 1 ω :=
-      hittingAfter_zero_eq_one_of_not_mem_initial_local (X := X) (A := A) (ω := ω) h0notA
+      hittingAfter_zero_eq_one_of_not_mem_initial (X := X) (A := A) (ω := ω) h0notA
     have hlt0 : (n : ℕ∞) < hittingAfter X A 0 ω := by
       simpa [hτ01] using hτ
     refine (preHitStatePathEvent_coordSpec (A := A) (y := y) (n := n)
@@ -1167,6 +1125,7 @@ private lemma realizationPath_preHitStatePathEvent_ae_eq_preHitSlice_of_not_mem
       notMem_of_lt_hittingAfter (u := X) (s := A) (n := 0) (ω := ω) (k := m) hm_lt0
         (by simp)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- A fixed first-step branch of the successor pre-hit slice is the
 finite union of the shifted tuple singletons whose coordinates stay outside `A`, start at `z`,
 and end at `y`. -/
@@ -1178,7 +1137,7 @@ private lemma preHitSuccessorBranch_eq_biUnion_shiftedTupleSingletons
           t 0 = z ∧ t (Fin.last n) = y ∧ ∀ i : Fin (n + 1), t i ∉ A),
           (realizedTupleFromStep X (n + 1)) ⁻¹' ({t} : Set (Fin (n + 1) → E)) := by
   ext ω
-  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and,
     Set.mem_iUnion, exists_prop]
   constructor
   · rintro ⟨hstep, hslice⟩
@@ -1218,6 +1177,7 @@ private lemma preHitSuccessorBranch_eq_biUnion_shiftedTupleSingletons
         exact havoid i (hcoord.symm ▸ hjA)
       · simpa [realizedTupleFromStep, hty] using congrFun htup (Fin.last n)
 
+omit [MeasurableSpace Ω] in
 /-- Every pre-hit state slice is measurable. -/
 private lemma preHitStateSlice_measurable_generated
     (A : Set E) (y : E) (n : ℕ) :
@@ -1344,6 +1304,7 @@ private lemma preHitStateSlice_firstStepBranch_measurable
   refine (hX 1 (measurableSet_singleton z)).inter ?_
   exact preHitStateSlice_measurable (X := X) (A := A) y (n + 1) hX
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- If the first step lands in `A`, then the positive-time pre-hit
 slice is empty on that branch. -/
 private lemma preHitStateSlice_firstStepBranch_eq_empty_of_mem
@@ -1364,8 +1325,9 @@ private lemma preHitStateSlice_firstStepBranch_eq_empty_of_mem
       exact hω.1.symm ▸ hz
     exact False.elim (hnotA hmem)
   · intro hω
-    simpa using hω
+    simp at hω
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Distinct first-step branches of the same positive-time pre-hit
 slice are disjoint. -/
 private lemma preHitStateSlice_firstStepBranch_pairwiseDisjoint
@@ -1380,6 +1342,7 @@ private lemma preHitStateSlice_firstStepBranch_pairwiseDisjoint
   intro ω hz hw
   exact hzw (hz.1.symm.trans hw.1)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- A positive-time pre-hit slice is the finite union of its
 first-step branches over states outside `A`. -/
 private lemma preHitStateSlice_eq_biUnion_firstStepOutside
@@ -1389,7 +1352,7 @@ private lemma preHitStateSlice_eq_biUnion_firstStepOutside
         ({ω | X 1 ω = z} ∩
           {ω | (((n + 1 : ℕ) : ℕ∞) < hittingAfter X A 1 ω) ∧ X (n + 1) ω = y}) := by
   ext ω
-  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [Set.mem_ofPred_eq, Finset.mem_filter, Finset.mem_univ, true_and,
     Set.mem_iUnion, exists_prop]
   constructor
   · intro hω
@@ -1473,6 +1436,7 @@ private lemma preHitStateSlice_eq_sum_firstStepBranches_all_toReal
     (Finset.sum_filter (s := Finset.univ) (p := fun z : E ↦ z ∉ A)
       (f := fun z ↦ ((P x : Measure Ω) (branch z)).toReal))
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- When the restarted chain starts from `z ∉ A`, the finite union of
 zero-start tuple singletons encoding a length-`n` pre-hit slice is exactly the event that the
 start state is `z` and the chain is still outside `A` through time `n` while sitting at `y` at
@@ -1805,7 +1769,6 @@ private lemma preHitTailMass_succ_eq_kernelAverage_toReal
                 (fun z ↦ if z ∈ A then 0 else
                   (((P z : Measure Ω) {ω | ((n : ℕ∞) < hittingAfter X A 1 ω)}).toReal)))
 
-
 /-- Almost-sure entrance into `A` on the finite outside state space
 improves to a uniform positive lower bound on some bounded entrance window. -/
 private lemma uniformHittingWindowForSummableTail
@@ -1995,7 +1958,7 @@ private lemma summablePreHitTailMass_of_hitsSetAlmostSurely
         calc
           tailAt z (n.succ + N)
               = tailAt z ((n + N) + 1) := by
-                  simp [Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+                  simp [Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_comm]
           _ = ∫ w, (if w ∈ A then 0 else tailAt w (n + N)) ∂discreteMatrixKernel p z := by
                 simpa [tailAt] using
                   preHitTailMass_succ_eq_kernelAverage_toReal
@@ -2012,7 +1975,7 @@ private lemma summablePreHitTailMass_of_hitsSetAlmostSurely
                 refine Finset.sum_congr rfl fun w _ ↦ ?_
                 by_cases hw : w ∈ A
                 · simp [hw]
-                · simp [hw, mul_assoc, mul_left_comm, mul_comm]
+                · simp [hw, mul_left_comm]
           _ = q * ∑ w : E, (p z w).toReal * (if w ∈ A then 0 else tailAt w n) := by
                 rw [Finset.mul_sum]
           _ = q * ∫ w, (if w ∈ A then 0 else tailAt w n) ∂discreteMatrixKernel p z := by
@@ -2033,7 +1996,7 @@ private lemma summablePreHitTailMass_of_hitsSetAlmostSurely
     | succ k ih =>
         have hstep := hblock (N * k) x hx
         have hqpow : q * q ^ k = q ^ k.succ := by
-          simp [pow_succ, mul_comm, mul_left_comm, mul_assoc]
+          simp [pow_succ, mul_comm]
         calc
           tailAt x (N * k.succ) = tailAt x (N * k + N) := by
             rw [Nat.mul_succ]
@@ -2055,6 +2018,7 @@ private lemma summablePreHitTailMass_of_hitsSetAlmostSurely
     (@summable_indicator_mod_iff N hN₀ (tailAt x) htail_antitone 0).1
       hindicator_summable
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Pathwise, the pre-hit visit-count indicator series is the counting
 measure of the corresponding visit-index set. -/
 private lemma tsum_preHitStateSliceIndicators_eq_count
@@ -2229,6 +2193,7 @@ private lemma killedGreenMatrix_eq_tsum_preHitStateSliceMasses_of_not_mem
         {ω | ((n : ℕ∞) < hittingAfter X A 1 ω) ∧ X n ω = y})
       (fun _ ↦ measure_ne_top _ _))
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Hitting `A` from time `1` is the union of the positive-time
 coordinate hits of `A`. -/
 private lemma hittingAfter_one_lt_top_event_eq_iUnion_timeSlices
@@ -2270,6 +2235,7 @@ private lemma hittingAfter_one_lt_top_event_eq_iUnion_timeSlices
           (Nat.succ_le_succ (Nat.zero_le n)) hn_mem
     exact lt_of_le_of_lt hle (by simp)
 
+omit [Fintype E] in
 /-- The bounded entrance event `{τ_A ≤ N}` is measurable. -/
 private lemma hittingAfter_one_le_event_measurable
     (A : Set E) (N : ℕ) (hX : ∀ m : ℕ, Measurable (X m)) :
@@ -2291,6 +2257,7 @@ history event. -/
 private def avoidFirstPositiveTimesEvent (A : Set E) (n : ℕ) : Set Ω :=
   {ω | ∀ m < n, X (m + 1) ω ∉ A}
 
+omit [Fintype E] in
 /-- The positive-time avoidance event is measurable. -/
 private lemma avoidFirstPositiveTimesEvent_measurable
     (A : Set E) (hX : ∀ m : ℕ, Measurable (X m)) :
@@ -2336,6 +2303,7 @@ private lemma firstEntranceSliceEvent_measurable
   change MeasurableSet (X (n + 1) ⁻¹' ({y} : Set E))
   exact (hX (n + 1)) (measurableSet_singleton y)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- For a boundary target `y ∈ A`, the exact slice at time `n + 1`
 is exactly the event that the first positive entrance time equals `n + 1` and lands at `y`. -/
 private lemma mem_firstEntranceSliceEvent_iff
@@ -2390,6 +2358,7 @@ private lemma mem_firstEntranceSliceEvent_iff
           rw [stoppedValue, hτ_idx]
         _ = y := hstop
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- A fixed first-step branch of a successor exact entrance slice is
 the finite union of shifted tuple singletons whose first `n + 1` coordinates stay outside `A`,
 start at `z`, and end at `y`. -/
@@ -2401,8 +2370,8 @@ private lemma firstEntranceSuccessorBranch_eq_biUnion_shiftedTupleSingletons
           ∀ i : Fin (n + 1), t i.castSucc ∉ A),
         (realizedTupleFromStep X (n + 2)) ⁻¹' ({t} : Set (Fin (n + 2) → E)) := by
   ext ω
-  simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Set.mem_ofPred_eq,
-    Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_iUnion, exists_prop]
+  simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Finset.mem_filter,
+    Finset.mem_univ, true_and, Set.mem_iUnion, exists_prop]
   constructor
   · rintro ⟨hstep, havoid, hfinal⟩
     let t : Fin (n + 2) → E := realizedTupleFromStep X (n + 2) ω
@@ -2436,6 +2405,7 @@ private lemma firstEntranceSlice_firstStepBranch_measurable
   refine (hX 1 (measurableSet_singleton z)).inter ?_
   exact firstEntranceSliceEvent_measurable (X := X) (A := A) y (n + 1) hX
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- If the first step lands in `A`, then the successor exact
 entrance slice is empty on that branch. -/
 private lemma firstEntranceSlice_firstStepBranch_eq_empty_of_mem
@@ -2448,8 +2418,9 @@ private lemma firstEntranceSlice_firstStepBranch_eq_empty_of_mem
       exact hslice.1 0 (Nat.zero_lt_succ n)
     exact False.elim (hnotA (hstep.symm ▸ hz))
   · intro hω
-    simpa using hω
+    simp at hω
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Fintype E] [MeasurableSpace Ω] in
 /-- Distinct first-step branches of the same successor exact entrance
 slice are disjoint. -/
 private lemma firstEntranceSlice_firstStepBranch_pairwiseDisjoint
@@ -2462,6 +2433,7 @@ private lemma firstEntranceSlice_firstStepBranch_pairwiseDisjoint
   intro ω hz hw
   exact hzw (hz.1.symm.trans hw.1)
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- A successor exact entrance slice is the finite union of its
 first-step branches over states outside `A`. -/
 private lemma firstEntranceSlice_eq_biUnion_firstStepOutside
@@ -2471,7 +2443,7 @@ private lemma firstEntranceSlice_eq_biUnion_firstStepOutside
         ({ω | X 1 ω = z} ∩ firstEntranceSliceEvent (X := X) A y (n + 1)) := by
   ext ω
   simp only [firstEntranceSliceEvent, avoidFirstPositiveTimesEvent, Finset.mem_filter,
-    Finset.mem_univ, true_and, Set.mem_ofPred_eq, Set.mem_iUnion, exists_prop]
+    Finset.mem_univ, true_and, Set.mem_iUnion, exists_prop]
   constructor
   · intro hω
     have hnotA : X 1 ω ∉ A := hω.1 0 (Nat.zero_lt_succ n)
@@ -2541,6 +2513,7 @@ private lemma firstEntranceSlice_eq_sum_firstStepBranches_all_toReal
     (Finset.sum_filter (s := Finset.univ) (p := fun z : E ↦ z ∉ A)
       (f := fun z ↦ ((P x : Measure Ω) (branch z)).toReal))
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
 /-- When the restarted chain starts from `z ∉ A`, the finite union of
 zero-start tuple singletons encoding a length-`n` exact entrance slice is exactly the event that
 the start state is `z` and the chain first enters `A` at `y` after `n + 1` steps. -/
@@ -2861,17 +2834,6 @@ private lemma killedGreenMatrix_eq_tsum_firstEntranceSliceMasses_of_not_mem
       (f := fun n : ℕ ↦ (P x : Measure Ω) (firstEntranceSliceEvent (X := X) A y n))
       (fun _ ↦ measure_ne_top _ _))
 
-/-- Almost-sure entrance into `A` on the finite outside state space
-improves to a uniform positive lower bound on some bounded entrance window. -/
-private lemma uniformHittingWindow_of_hitsSetAlmostSurely
-    (p : E → E → ℝ≥0∞)
-    [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X]
-    (A : Set E) (hhit : HitsSetAlmostSurely P X A) :
-    ∃ N : ℕ, 1 ≤ N ∧ ∃ ε : ℝ, 0 < ε ∧
-      ∀ z : E, z ∉ A →
-        ε ≤ ((P z : Measure Ω) {ω | hittingAfter X A 1 ω ≤ N}).toReal := by
-  exact uniformHittingWindowForSummableTail (p := p) (P := P) (X := X) (A := A) hhit
-
 /-- The stochastic row `p x` defines a PMF whose measure is exactly
 the row measure `discreteMatrixKernel p x`. -/
 private lemma rowPmfToMeasure_eq_discreteMatrixKernel
@@ -2912,6 +2874,7 @@ private lemma integral_discreteMatrixKernel_eq_rowSum
   simpa only [tsum_fintype] using
     integral_discreteMatrixKernel_eq_tsum p hp f x Summable.of_finite
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- On the finite state space, a `tsum` over time commutes with the
 finite state sum once each state column is summable. -/
 private lemma tsum_sum_fintype_eq_sum_tsum
@@ -2929,7 +2892,7 @@ private lemma tsum_sum_fintype_eq_sum_tsum
   | @insert z s hz ih =>
       have hsummSum : Summable (fun n : ℕ ↦ Finset.sum s (fun w ↦ a n w)) := by
         refine Finset.induction_on s ?_ ?_
-        · simpa using summable_zero
+        · simp
         · intro w t hwt iht
           simpa [Finset.sum_insert, hwt] using (hSummable w).add iht
       -- Proof comment: peel off one state `z`, commute `tsum` with the finite sum on the
@@ -3005,7 +2968,7 @@ theorem killedGreenMatrix_resolvent_apply_of_not_mem
         ∀ z : E, Summable (fun n : ℕ ↦ (p x z).toReal * (if z ∈ A then 0 else slice z n)) := by
       intro z
       by_cases hz : z ∈ A
-      · simpa [hz] using summable_zero
+      · simp [hz]
       · simpa [hz] using
           (summableFirstEntranceSliceMasses_of_hitsSetAlmostSurely
             (p := p) (P := P) (X := X) (A := A) (z := z) (y := y) hhit hy hz).mul_left
@@ -3136,7 +3099,7 @@ theorem killedGreenMatrix_resolvent_apply_of_not_mem
         · simpa [Measure.map_apply (hX 0) (measurableSet_singleton y), hxy] using hstart
       have hsliceEq :
           slice x 0 = ((P x : Measure Ω) (X 0 ⁻¹' ({y} : Set E))).toReal := by
-        simpa [slice, hEq]
+        simp [slice, hEq]
       rw [hsliceEq, hinit]
       split_ifs <;> simp
     have hseries :
@@ -3158,7 +3121,7 @@ theorem killedGreenMatrix_resolvent_apply_of_not_mem
         ∀ z : E, Summable (fun n : ℕ ↦ (p x z).toReal * (if z ∈ A then 0 else slice z n)) := by
       intro z
       by_cases hz : z ∈ A
-      · simpa [hz] using summable_zero
+      · simp [hz]
       · simpa [hz] using
           (summablePreHitStateSliceMasses_of_hitsSetAlmostSurely
             (p := p) (P := P) (X := X) (A := A) (x := z) (y := y) hhit hz).mul_left
@@ -3282,6 +3245,7 @@ theorem inv_one_sub_killedKernelMatrix_eq_killedGreenMatrix
     (one_sub_killedKernelMatrix_mul_killedGreenMatrix_eq_one
       (p := p) (P := P) (X := X) (A := A) hhit)
 
+omit [Fintype E] in
 /-- After reindexing `E` as `A ⊕ Aᶜ`, the matrix
 `1 - killedKernelMatrix p A` becomes lower block-triangular with identity on the `A` block and
 `1 - restrictedKernelMatrix p A` on the `Aᶜ` block. -/
@@ -3310,7 +3274,7 @@ private lemma reindex_one_sub_killedKernelMatrix_eq_fromBlocks
     have hij : (↑i : E) ≠ ↑j := by
       intro h
       exact j.2 (h ▸ i.2)
-    simp [killedKernelMatrix_apply, i.2, Matrix.one_apply, hij]
+    simp [killedKernelMatrix_apply, i.2, hij]
   · -- Proof comment: the lower-left block is exactly the corresponding `toBlock` entry.
     -- Proof comment: after expanding the lower-right entry of the block matrix, both sides are
     -- the same Kronecker-delta term minus the same restricted kernel entry.
@@ -3322,9 +3286,8 @@ private lemma reindex_one_sub_killedKernelMatrix_eq_fromBlocks
     by_cases hij : i = j
     · subst hij
       have hone : ((1 : Matrix ↥(Aᶜ) ↥(Aᶜ) ℝ) i i) = 1 := by
-        simpa using
-          (show ((1 : Matrix ↥(Aᶜ) ↥(Aᶜ) ℝ) i i) = if i = i then 1 else 0 from Matrix.one_apply)
-      simpa using hone.symm
+        simp
+      simp
     · have hcoe : (↑i : E) ≠ ↑j := by
         intro h
         apply hij
@@ -3378,8 +3341,7 @@ theorem killedGreenMatrix_eq_inv_one_sub_restrictedKernelMatrix
     · intro _
       exact hrestrictedUnit
     · intro _
-      simpa using
-        (show IsUnit (1 : Matrix {z : E // z ∈ A} {z : E // z ∈ A} ℝ) from isUnit_one)
+      simp
   have hInv :
       Matrix.reindex e e ((1 - killedKernelMatrix p A)⁻¹) =
         Matrix.fromBlocks
@@ -3393,8 +3355,7 @@ theorem killedGreenMatrix_eq_inv_one_sub_restrictedKernelMatrix
       Matrix.reindex e e ((1 - killedKernelMatrix p A)⁻¹)
           = (Matrix.reindex e e (1 - killedKernelMatrix p A))⁻¹ := by
               symm
-              simpa [e] using
-                (Matrix.inv_reindex e e (1 - killedKernelMatrix p A))
+              simp [e]
       _ = (Matrix.fromBlocks
             (1 : Matrix {z : E // z ∈ A} {z : E // z ∈ A} ℝ)
             0

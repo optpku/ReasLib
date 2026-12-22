@@ -60,7 +60,12 @@ geometric Frobenii (w, A, s), at almost all w of prime norm, lie in X. -/
 def mostFrobenii (E : Type) [Field E] [EmbeddedNumberField E] : Filter (FrobeniusDatum E) :=
     ⟨{X | ∀ V, IsOpen V → V.Nonempty → ∃ O ⊆ V, IsOpen O ∧ O.Nonempty ∧ ∀ᶠ w in cofinite, ∀ A s p o
     f, s ∈ O → ⟨w, A, s, p, o, f⟩ ∈ X}, by aesop, fun _ _ _ ↦ by grind [Eventually.mono], fun h k ↦
-    (by choose O _ b c d using h · · ·; peel k O b c; grind [this.2.2.2.mp, d.mono])⟩
+    fun V hV h₀ ↦ by
+      obtain ⟨O, i, b, c, d⟩ := h V hV h₀
+      obtain ⟨U, j, u, n, e⟩ := k O b c
+      refine ⟨U, j.trans i, u, n, ?_⟩
+      filter_upwards [d, e] with w hw hw' A s p o f hs
+      exact ⟨hw A s p o f (j hs), hw' A s p o f hs⟩⟩
 
 /-- The filter of most Frobenii tending to g: `mostFrobenii` on triples (w, A, s), refined by the
 condition that s lies near g. -/

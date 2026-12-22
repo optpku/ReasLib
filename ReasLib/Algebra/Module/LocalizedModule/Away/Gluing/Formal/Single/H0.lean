@@ -47,7 +47,7 @@ variable {R S : Type u} [CommRing R] [CommRing S]
 abbrev Pullback (φ : R →+* S) (f : R) :=
   CategoricalPullback
     (ModuleCat.extendScalars (algebraMap S (Localization.Away (φ f))))
-    (ModuleCat.extendScalars (overlapMap φ f))
+    (ModuleCat.extendScalars (Localization.awayMap φ f))
 
 /-- The target-ring localization of the global component of a pullback datum. -/
 noncomputable abbrev localizedGlobal (φ : R →+* S) (f : R)
@@ -79,7 +79,7 @@ instance localTower (φ : R →+* S) (f : R) (X : Pullback φ f) :
 @[stacks 0BP3 "algebra structure on the overlap localization"]
 instance overlapAlgebra (φ : R →+* S) (f : R) :
     Algebra (Localization.Away f) (Localization.Away (φ f)) :=
-  (overlapMap φ f).toAlgebra
+  (Localization.awayMap φ f).toAlgebra
 
 /-- The localized global component carries the canonical base-ring action. -/
 @[stacks 0BP3 "base-ring action on the localized global component"]
@@ -113,7 +113,7 @@ instance overlapSelfIsScalarTower (φ : R →+* S) (f : R) :
 @[stacks 0BP3 "source-localized scalar tower on the overlap ring"]
 instance sideOverlapSelfIsScalarTower (φ : R →+* S) (f : R) :
     IsScalarTower (Localization.Away f) (Localization.Away (φ f))
-      ↑((ModuleCat.restrictScalars (overlapMap φ f)).obj
+      ↑((ModuleCat.restrictScalars (Localization.awayMap φ f)).obj
           (ModuleCat.of (Localization.Away (φ f)) (Localization.Away (φ f)))) :=
   IsScalarTower.of_algebraMap_smul (fun _ _ ↦ rfl)
 
@@ -129,7 +129,7 @@ noncomputable def overlapSelfEquiv (φ : R →+* S) (f : R) :
 
 /-- The scalar normalization along the source-to-overlap localization map. -/
 noncomputable def sideOverlapSelfEquiv (φ : R →+* S) (f : R) :
-    ↑((ModuleCat.restrictScalars (overlapMap φ f)).obj
+    ↑((ModuleCat.restrictScalars (Localization.awayMap φ f)).obj
       (ModuleCat.of (Localization.Away (φ f)) (Localization.Away (φ f)))) ≃ₗ[
         Localization.Away (φ f)] Localization.Away (φ f) :=
   { __ := AddEquiv.refl _

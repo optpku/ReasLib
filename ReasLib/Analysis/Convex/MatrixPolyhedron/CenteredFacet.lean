@@ -314,7 +314,7 @@ lemma minimalRepresentationOfCenteredFacetPresentation
   · -- Every facet appears exactly once among the centered equality faces by hypothesis.
     intro F hF
     have hF_exposed : IsExposed ℝ K F :=
-      (is_proper_face_iff.mp (is_facet_to_is_proper_face hF)).1
+      (is_proper_face_iff.mp hF.isProper).1
     have hF_polyhedron : is_facet (primal_feasible_region normals rhs) F := by
       simpa [hK_eq_polyhedron] using hF
     have hF_exposed_polyhedron : IsExposed ℝ (primal_feasible_region normals rhs) F := by

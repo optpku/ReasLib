@@ -40,7 +40,6 @@ theorem inter_eq_band_of_end_caps {M : Type*} [TopologicalSpace M]
     · exact hxF
   · exact subset_inter hFS hFC
 
-
 theorem subset_or_inter_eq_of_connected_interior {M : Type*} [TopologicalSpace M]
     {A C F : Set M} (hA : IsClosed A) (hreg : closure (interior C) = C)
     (hconn : IsPreconnected (interior C)) (hmeet : frontier A ∩ C = F)
@@ -102,8 +101,8 @@ theorem IsPLSphere.exists_annular_band_with_filling_trace
     rw [← hb₁]
     exact hr₁.isConnected_sdiff_image_stdSimplexBoundary.isPreconnected
   have hout : (D₀ \ C).Nonempty ∧ (D₁ \ C).Nonempty := by
-    obtain ⟨x, hx⟩ := hA.ends_nonempty.1
-    obtain ⟨y, hy⟩ := hA.ends_nonempty.2
+    obtain ⟨x, hx⟩ := hA.boundaries_nonempty.1
+    obtain ⟨y, hy⟩ := hA.boundaries_nonempty.2
     have hxC : x ∉ C := fun hxC => disjoint_left.mp hdis hxC (Or.inl hx)
     have hyC : y ∉ C := fun hyC => disjoint_left.mp hdis hyC (Or.inr hy)
     rcases hends with ⟨h₀, h₁⟩ | ⟨h₀, h₁⟩

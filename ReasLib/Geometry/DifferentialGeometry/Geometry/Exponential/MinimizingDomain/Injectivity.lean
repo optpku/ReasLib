@@ -45,7 +45,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
   [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_comp_add_const_apply_one
+protected theorem Internal.mfderiv_comp_add_const_apply_one
     {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ((⊤ : ℕ∞) : WithTop ℕ∞) γ) (T a : ℝ) :
     (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (s + T)) a (1 : ℝ) : E) =
       (mfderiv 𝓘(ℝ, ℝ) I γ (a + T) (1 : ℝ) : E) := by
@@ -68,7 +68,7 @@ private theorem mfderiv_comp_add_const_apply_one
 
 omit [T2Space (TangentBundle I M)]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem mfderiv_zero_eq_initial_velocity
+protected theorem Internal.mfderiv_zero_eq_initial_velocity
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {J : Set ℝ}
     {p : M} {v : TangentSpace I p} (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
     (hγ : Geodesic.IsGeodesicOnWithInitial (I := I) g γ J p v) :
@@ -129,11 +129,11 @@ theorem injOn_expMap_extendibleMinimizingDomain
   have hLne : L ≠ 0 := hLpos.ne'
   have hvinner : g.inner p (show TangentSpace I p from v)
       (show TangentSpace I p from v) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)
+    have hsq := Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v)
     simpa only [L] using hsq.symm
   have hwinner : g.inner p (show TangentSpace I p from w)
       (show TangentSpace I p from w) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p w)
+    have hsq := Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p w)
     rw [← hlen] at hsq
     exact hsq.symm
   let u : E := L⁻¹ • v
@@ -143,14 +143,14 @@ theorem injOn_expMap_extendibleMinimizingDomain
     dsimp only [u]
     change g.inner p (L⁻¹ • (show TangentSpace I p from v))
       (L⁻¹ • (show TangentSpace I p from v)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from v), hvinner]
     field_simp [hLne]
   have hzunit : g.inner p (show TangentSpace I p from z)
       (show TangentSpace I p from z) = 1 := by
     dsimp only [z]
     change g.inner p (L⁻¹ • (show TangentSpace I p from w))
       (L⁻¹ • (show TangentSpace I p from w)) = 1
-    rw [gInner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ (show TangentSpace I p from w), hwinner]
     field_simp [hLne]
   have hLu : L • u = v := by
     dsimp only [u]
@@ -320,7 +320,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
       g.inner (σ t) (mfderiv 𝓘(ℝ, ℝ) I σ t (1 : ℝ))
         (mfderiv 𝓘(ℝ, ℝ) I σ t (1 : ℝ)) = 1 := by
     intro t ht
-    have hderiv := mfderiv_comp_add_const_apply_one (I := I) hγvgsmooth L t
+    have hderiv := Internal.mfderiv_comp_add_const_apply_one (I := I) hγvgsmooth L t
     change g.inner (γvg (t + L))
       (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γvg (s + L)) t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γvg (s + L)) t (1 : ℝ)) = 1
@@ -401,7 +401,7 @@ theorem injOn_expMap_extendibleMinimizingDomain
       congrArg (fun L : ℝ →L[ℝ] E => L (1 : ℝ)) hγwgL.mfderiv_eq.symm
     have hσ0 : (mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) : E) =
         (mfderiv 𝓘(ℝ, ℝ) I γvg L (1 : ℝ) : E) := by
-      have hshift := mfderiv_comp_add_const_apply_one (I := I) hγvgsmooth L 0
+      have hshift := Internal.mfderiv_comp_add_const_apply_one (I := I) hγvgsmooth L 0
       dsimp only [σ]
       have hzero : (0 : ℝ) + L = L := by ring
       rw [hzero] at hshift
@@ -485,8 +485,8 @@ theorem injOn_expMap_extendibleMinimizingDomain
     simp only [Function.comp_apply, neg_add_cancel] at hneg
     have hsnd := congrArg (fun q : TangentBundle I M => (q.snd : E)) hneg
     simpa only [DifferentialGeometry.velocityLift_snd] using! hsnd
-  have hinitw := mfderiv_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
-  have hinitv := mfderiv_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
+  have hinitw := Internal.mfderiv_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
+  have hinitv := Internal.mfderiv_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
   have hzu : (z : E) = (u : E) := by
     rw [hinitw, hinitv] at hvel0
     exact hvel0

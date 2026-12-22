@@ -296,10 +296,6 @@ end
 
 end Matrix
 
-/-- The induced `(a,b)`-norm of a real matrix bounds the `b`-norm of its image by the
-`a`-norm of the input vector, for exponents `a` and `b` at least one. -/
-alias norm_mulVec_le_opNorm_toLpLin_mul_norm := Matrix.norm_mulVec_le_opNorm_toLpLin_mul_norm
-
 namespace Matrix
 
 section L2Operator

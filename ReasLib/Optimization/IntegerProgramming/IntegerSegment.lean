@@ -226,9 +226,9 @@ lemma exists_integerHalfEdge_of_unique_intrinsicInterior_integerPoint
   -- Rewriting the midpoint equation coordinatewise exposes the desired doubled half-edge.
   funext i
   have hm_coord : (m i) = (zm i : ℝ) := by
-    simpa [hm_eq] using congrFun hm_eq i
+    simp [hm_eq]
   have hp_coord : p i = (zp i : ℝ) := by
-    simpa [hp_eq] using congrFun hp_eq i
+    simp [hp_eq]
   have hmid_coord : m i = (p i + q i) / 2 := by
     simp [m, midpoint, AffineMap.lineMap_apply_module]
     ring

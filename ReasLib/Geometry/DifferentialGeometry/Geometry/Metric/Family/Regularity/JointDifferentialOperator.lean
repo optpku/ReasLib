@@ -35,8 +35,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15"),
-  deprecated_arg hk _hk (since := "2026-12-15")]
 theorem chartGram_jet_continuousOn_of_contMDiffOn
     (g : Real → SmoothRiemannianMetric I M) {J : Set Real}
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -55,7 +53,6 @@ theorem chartGram_jet_continuousOn_of_contMDiffOn
   exact (contMDiffOn_iteratedFDeriv_comp_prod_extChartAt hF hS k).continuousOn
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem chartGramPartialOnE_contDiffOn_of_contMDiffOn
     (g : Real → SmoothRiemannianMetric I M) {J : Set Real}
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -100,7 +97,6 @@ theorem chartInvGramOnE_continuousOn_of_contMDiffOn
   (chartInvGramOnE_contDiffOn_of_contMDiffOn (I := I) g hg α a b).continuousOn
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem chartChristoffelOnE_contDiffOn_of_contMDiffOn
     (g : Real → SmoothRiemannianMetric I M) {J : Set Real}
     (hg : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
@@ -130,7 +126,7 @@ theorem chartChristoffelOnE_continuousOn_of_contMDiffOn
   (chartChristoffelOnE_contDiffOn_of_contMDiffOn (I := I) g hg hJ α i j k).continuousOn
 
 omit [CompleteSpace E] in
-private theorem scalarPartialOnE_continuousOn
+protected theorem Internal.scalarPartialOnE_continuousOn
     (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (J : Set Real) (i : Fin (Module.finrank Real E)) :
     ContinuousOn
@@ -141,7 +137,7 @@ private theorem scalarPartialOnE_continuousOn
   exact hpartial.continuousOn.comp continuousOn_snd fun _ hp => hp.2
 
 omit [CompleteSpace E] in
-private theorem scalarSecondPartialOnE_continuousOn
+protected theorem Internal.scalarSecondPartialOnE_continuousOn
     (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
     (J : Set Real) (i j : Fin (Module.finrank Real E)) :
     ContinuousOn
@@ -172,7 +168,7 @@ private theorem gradientCoeffOnE_continuousOn
   classical
   refine continuousOn_finsetSum _ fun j _ => ?_
   exact (chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J j)
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J j)
 
 omit [CompleteSpace E] in
 theorem gradient_continuousOn_of_contMDiffOn [I.Boundaryless]
@@ -283,8 +279,8 @@ private theorem gradientNormSqOnE_continuousOn
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   exact ((chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J i)
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J i)
 
 omit [CompleteSpace E] in
 private theorem leviCivitaLaplacianOnE_continuousOn
@@ -308,10 +304,10 @@ private theorem leviCivitaLaplacianOnE_continuousOn
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   refine (chartInvGramOnE_continuousOn_of_contMDiffOn (I := I) g hg α i j).mul ?_
-  refine (scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
+  refine (Internal.scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
   exact (chartChristoffelOnE_continuousOn_of_contMDiffOn (I := I) g hg hJ α i j k).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J k)
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J k)
 
 omit [CompleteSpace E] in
 theorem gradient_norm_sq_continuousOn_of_contMDiffOn [I.Boundaryless]

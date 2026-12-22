@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import ReasLib.Analysis.Convex.IntervalEnvelope
+import all ReasLib.Analysis.Convex.IntervalEnvelope
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Analysis.Convex.StrictConvexSpace
 import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
@@ -87,7 +88,7 @@ private theorem abs_power_strictConvexOn_univ (p : ℝ) (hp : 1 < p) :
   intro x _ y _ hxy a b ha hb hab
   by_cases hnorm : |x| = |y|
   · have hy_le : |y| ≤ |x| := by
-      simpa [hnorm] using (le_rfl : |y| ≤ |y|)
+      simp [hnorm]
     have hlt_norm : |a • x + b • y| < |x| := by
       refine norm_combo_lt_of_ne le_rfl ?_ hxy ha hb hab
       simpa [Real.norm_eq_abs] using hy_le
@@ -101,7 +102,7 @@ private theorem abs_power_strictConvexOn_univ (p : ℝ) (hp : 1 < p) :
         |a • x + b • y| = ‖a * x + b * y‖ := by simp [Real.norm_eq_abs, smul_eq_mul]
         _ ≤ ‖a * x‖ + ‖b * y‖ := norm_add_le _ _
         _ = a * |x| + b * |y| := by
-          simp [Real.norm_eq_abs, abs_mul, abs_of_nonneg ha.le, abs_of_nonneg hb.le]
+          simp [Real.norm_eq_abs, abs_of_nonneg ha.le, abs_of_nonneg hb.le]
     have hlt_rpow : (a * |x| + b * |y|) ^ p < a * |x| ^ p + b * |y| ^ p := by
       exact (strictConvexOn_rpow hp).2 (by simp) (by simp) (by simpa using hnorm) ha hb
         (by simpa [smul_eq_mul] using hab)
@@ -160,11 +161,6 @@ private theorem inversePowerOpenInterval_zero_liminf_gt_bot (p : ℝ) (x : ℝ)
       (a := (0 : EReal))
       (by isBoundedDefault) hnonneg
   exact lt_of_lt_of_le (show ⊥ < (0 : EReal) by exact EReal.bot_lt_coe 0) hliminf
-
-private theorem liminf_gt_bot_of_eq_top_right
-    (g : ℝ → Set.Ioi (⊥ : EReal)) (x : ℝ) (hx : (⊤ : EReal) = (x : EReal)) :
-    ⊥ < Filter.liminf (fun y : ℝ ↦ (g y : EReal)) (nhdsWithin x (Set.Iio x)) := by
-  exact False.elim (EReal.top_ne_coe x hx)
 
 /-- The `]-∞,+∞]`-valued one-sided-limit extension of `x ↦ 1 / x^p` from `(0,+∞)`. -/
 noncomputable def inversePowerIoiExtension (p : ℝ) : ℝ → Set.Ioi (⊥ : EReal) :=
@@ -234,9 +230,9 @@ theorem effectiveDomain_inversePowerIoiExtension (p : ℝ) (hp : 0 < p) :
     · exact hpos
     have hxle : x ≤ 0 := le_of_not_gt hpos
     rcases hxle.eq_or_lt with rfl | hneg
-    · simpa [mem_effectiveDomain_iff, inversePowerIoiExtension_apply_zero, hp] using hx
+    · simp [mem_effectiveDomain_iff, inversePowerIoiExtension_apply_zero, hp] at hx
     · have htop := inversePowerIoiExtension_apply_of_neg p hneg
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
   · intro hx
     rw [mem_effectiveDomain_iff, inversePowerIoiExtension_apply_of_pos p hx]
     exact EReal.coe_lt_top _
@@ -357,12 +353,12 @@ theorem effectiveDomain_negPowerIciExtension (p : ℝ) (hp : 0 < p) :
     rcases hxle.eq_or_lt with rfl | hneg
     · simp
     · have htop := negPowerIciExtension_apply_of_neg p hp hneg
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
   · intro hx
     rw [mem_effectiveDomain_iff]
     have hx' : 0 ≤ x := hx
     rcases hx'.eq_or_lt with rfl | hpos
-    · simpa [negPowerIciExtension_apply_zero, hp]
+    · simp [negPowerIciExtension_apply_zero]
     · rw [negPowerIciExtension_apply_of_pos p hp hpos]
       exact EReal.coe_lt_top _
 
@@ -754,18 +750,18 @@ theorem effectiveDomain_inverseSqrtOneSubSqFunction :
   · intro hx
     by_cases hxL : x < -1
     · have htop := inverseSqrtOneSubSqFunction_apply_of_lt_neg_one hxL
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     have hxGe : -1 ≤ x := le_of_not_gt hxL
     by_cases hxR : 1 < x
     · have htop := inverseSqrtOneSubSqFunction_apply_of_one_lt hxR
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     have hxLe : x ≤ 1 := le_of_not_gt hxR
     rcases eq_or_lt_of_le hxGe with rfl | hxGt
     · have htop := inverseSqrtOneSubSqFunction_apply_neg_one
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     rcases eq_or_lt_of_le hxLe with rfl | hxLt
     · have htop := inverseSqrtOneSubSqFunction_apply_one
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     exact ⟨hxGt, hxLt⟩
   · intro hx
     rw [mem_effectiveDomain_iff]
@@ -994,19 +990,19 @@ theorem effectiveDomain_negSqrtOneSubSqFunction :
   · intro hx
     by_cases hxL : x < -1
     · have htop := negSqrtOneSubSqFunction_apply_of_lt_neg_one hxL
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     have hxGe : -1 ≤ x := le_of_not_gt hxL
     by_cases hxR : 1 < x
     · have htop := negSqrtOneSubSqFunction_apply_of_one_lt hxR
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     have hxLe : x ≤ 1 := le_of_not_gt hxR
     exact ⟨hxGe, hxLe⟩
   · intro hx
     rw [mem_effectiveDomain_iff]
     rcases eq_or_lt_of_le hx.1 with rfl | hxGt
-    · simpa [negSqrtOneSubSqFunction_apply_neg_one]
+    · simp [negSqrtOneSubSqFunction_apply_neg_one]
     rcases eq_or_lt_of_le hx.2 with rfl | hxLt
-    · simpa [negSqrtOneSubSqFunction_apply_one]
+    · simp [negSqrtOneSubSqFunction_apply_one]
     rw [negSqrtOneSubSqFunction_apply_of_mem_Ioo ⟨hxGt, hxLt⟩]
     exact EReal.coe_lt_top _
 
@@ -1038,7 +1034,7 @@ private theorem binaryEntropyOpenInterval_zero_liminf_gt_bot (x : ℝ)
     have hy' : y ∈ Set.Ioo (0 : ℝ) 1 := hy
     have hyE : y ∈ erealOpenInterval (0 : EReal) (1 : EReal) := by
       simpa [erealOpenInterval_zero_one] using hy'
-    simpa only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
+    simp only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
       binary_entropy_seed_eq_neg_binEntropy]
   have hreal :
       Filter.Tendsto (fun y : ℝ ↦ -Real.binEntropy y)
@@ -1071,7 +1067,7 @@ private theorem binaryEntropyOpenInterval_one_liminf_gt_bot (x : ℝ)
     have hy' : y ∈ Set.Ioo (0 : ℝ) 1 := ⟨hy.2, hy.1⟩
     have hyE : y ∈ erealOpenInterval (0 : EReal) (1 : EReal) := by
       simpa [erealOpenInterval_zero_one] using hy'
-    simpa only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
+    simp only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
       binary_entropy_seed_eq_neg_binEntropy]
   have hreal :
       Filter.Tendsto (fun y : ℝ ↦ -Real.binEntropy y)
@@ -1120,7 +1116,7 @@ noncomputable def negBinaryEntropy : ℝ → Set.Ioi (⊥ : EReal) :=
     have hy' : y ∈ Set.Ioo (0 : ℝ) 1 := hy
     have hyE : y ∈ erealOpenInterval (0 : EReal) (1 : EReal) := by
       simpa [erealOpenInterval_zero_one] using hy'
-    simpa only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
+    simp only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
       binary_entropy_seed_eq_neg_binEntropy]
   have hreal :
       Filter.Tendsto (fun y : ℝ ↦ -Real.binEntropy y)
@@ -1154,7 +1150,7 @@ noncomputable def negBinaryEntropy : ℝ → Set.Ioi (⊥ : EReal) :=
     have hy' : y ∈ Set.Ioo (0 : ℝ) 1 := ⟨hy.2, hy.1⟩
     have hyE : y ∈ erealOpenInterval (0 : EReal) (1 : EReal) := by
       simpa [erealOpenInterval_zero_one] using hy'
-    simpa only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
+    simp only [binaryEntropyOpenInterval, finiteOnOpenInterval_apply_of_mem _ _ _ hyE,
       binary_entropy_seed_eq_neg_binEntropy]
   have hreal :
       Filter.Tendsto (fun y : ℝ ↦ -Real.binEntropy y)
@@ -1221,18 +1217,18 @@ theorem effectiveDomain_negBinaryEntropy :
   · intro hx
     by_cases hx0 : x < 0
     · have htop := negBinaryEntropy_apply_of_lt_zero hx0
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     by_cases hx1 : 1 < x
     · have htop := negBinaryEntropy_apply_of_one_lt hx1
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
     exact ⟨le_of_not_gt hx0, le_of_not_gt hx1⟩
   · intro hx
     rw [mem_effectiveDomain_iff]
     rcases hx with ⟨hx0, hx1⟩
     rcases eq_or_lt_of_le hx0 with rfl | hx0'
-    · simpa [negBinaryEntropy_apply_zero]
+    · simp [negBinaryEntropy_apply_zero]
     rcases eq_or_lt_of_le hx1 with rfl | hx1'
-    · simpa [negBinaryEntropy_apply_one]
+    · simp [negBinaryEntropy_apply_one]
     · rw [negBinaryEntropy_apply_of_mem_Ioo ⟨hx0', hx1'⟩]
       exact EReal.coe_lt_top _
 
@@ -1338,9 +1334,9 @@ theorem effectiveDomain_negLogIoiExtension :
     · exact hpos
     have hxle : x ≤ 0 := le_of_not_gt hpos
     rcases hxle.eq_or_lt with rfl | hneg
-    · simpa [mem_effectiveDomain_iff, negLogIoiExtension_apply_zero] using hx
+    · simp [mem_effectiveDomain_iff, negLogIoiExtension_apply_zero] at hx
     · have htop := negLogIoiExtension_apply_of_neg hneg
-      simpa [mem_effectiveDomain_iff, htop] using hx
+      simp [mem_effectiveDomain_iff, htop] at hx
   · intro hx
     rw [mem_effectiveDomain_iff, negLogIoiExtension_apply_of_pos hx]
     exact EReal.coe_lt_top _

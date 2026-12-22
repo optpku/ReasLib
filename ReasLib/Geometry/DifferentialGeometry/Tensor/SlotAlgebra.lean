@@ -242,24 +242,6 @@ lemma sum_rotate4
     _ = ∑ m : κ', ∑ i : ι, ∑ k : κ, ∑ l : ι', F i k l m := by
           rw [sum_rotate3]
 
-lemma sum_rotate4_two
-    {ι κ ι' κ' A : Type*} [Fintype ι] [Fintype κ] [Fintype ι']
-    [Fintype κ'] [AddCommMonoid A] (F : ι → κ → ι' → κ' → A) :
-    (∑ i : ι, ∑ k : κ, ∑ l : ι', ∑ m : κ', F i k l m) =
-      ∑ l : ι', ∑ m : κ', ∑ i : ι, ∑ k : κ, F i k l m := by
-  calc
-    (∑ i : ι, ∑ k : κ, ∑ l : ι', ∑ m : κ', F i k l m)
-        = ∑ i : ι, ∑ l : ι', ∑ k : κ, ∑ m : κ', F i k l m := by
-          refine Finset.sum_congr rfl ?_
-          intro i _
-          rw [Finset.sum_comm]
-    _ = ∑ l : ι', ∑ i : ι, ∑ k : κ, ∑ m : κ', F i k l m := by
-          rw [Finset.sum_comm]
-    _ = ∑ l : ι', ∑ m : κ', ∑ i : ι, ∑ k : κ, F i k l m := by
-          refine Finset.sum_congr rfl ?_
-          intro l _
-          rw [sum_rotate3]
-
 lemma sum_mul_right3
     {ι κ ι' R : Type*} [Fintype ι] [Fintype κ] [Fintype ι']
     [NonUnitalNonAssocSemiring R] (F : ι → κ → ι' → R) (c : ι' → R) :

@@ -21,7 +21,7 @@ def prefixConstant (d : Input) : ℚ :=
   (d.instructions.map (fun b => 2*(1+b.factor+b.factor⁻¹))).foldr max 1
 
 def codingRadius (d : Input) : ℚ :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   min (d.codingHeight - d.chart.lower 2) (d.chart.upper 2 - d.codingHeight) / 4
 
 def tubeRadius (d : Input) : ℚ :=

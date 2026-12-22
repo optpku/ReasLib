@@ -47,19 +47,6 @@ private theorem lambda_sq_le (i : TensorEigenIdx (I := I) (M := M) g r s) :
   nlinarith
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem scaleLaplacianWeightMulTwo
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i τ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
-  have hbase_pos : (0 : ℝ) < 1 + TensorEigenIdx.lambda (I := I) (M := M) i :=
-    lt_of_lt_of_le one_pos (one_le_one_add_lambda (I := I) (M := M) i)
-  rw [tensorSobolevWeight, tensorSobolevWeight,
-    ← Real.rpow_natCast (1 + TensorEigenIdx.lambda (I := I) (M := M) i) 2,
-    ← Real.rpow_add hbase_pos]
-  norm_num
-
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem weightLambdaMulSqLe
     (v : TensorHs (I := I) (M := M) g r s (τ + 2))
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
@@ -78,7 +65,7 @@ private theorem weightLambdaMulSqLe
           ((1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 *
             (v.coeff i) ^ 2) := mul_le_mul_of_nonneg_left hsq hw_nonneg
     _ = tensorSobolevWeight (I := I) (M := M) i (τ + 2) * (v.coeff i) ^ 2 := by
-        rw [← mul_assoc, scaleLaplacianWeightMulTwo (I := I) (M := M) i]
+        rw [← mul_assoc, ← TensorHeatEquation.tensorSobolevWeight_add_two i τ]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem scaleLaplacianWeightedSummable

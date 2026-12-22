@@ -60,28 +60,4 @@ theorem supersolution_preMoser_inverse
   exact superPowerCutoff_energy_bound hd A hp (hr.trans hrs) hs1 hu_pos hsuper hpInt
     hη hb hdη ht
 
-/-- One-step inverse-power reverse-Holder estimate for positive supersolutions. -/
-theorem supersolution_reverseHolder_inverse
-    (hd : 2 < (d : ℝ))
-    (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
-    {u : E → ℝ} {p r s : ℝ}
-    (hp : 0 < p)
-    (hr : 0 < r) (hrs : r < s) (hs1 : s ≤ 1)
-    (hu_pos : ∀ x ∈ Metric.ball (0 : E) 1, 0 < u x)
-    (hsuper : IsSupersolution A.1 u)
-    (hpInt :
-      IntegrableOn (fun x => |(u x)⁻¹| ^ p)
-        (Metric.ball (0 : E) s) volume) :
-    IntegrableOn (fun x => |(u x)⁻¹| ^ (moserChi d * p))
-        (Metric.ball (0 : E) r) volume ∧
-      (∫ x in Metric.ball (0 : E) r,
-          |(u x)⁻¹| ^ (moserChi d * p) ∂volume) ^
-          (1 / (moserChi d * p)) ≤
-        ((CMoserAnchor d / (s - r) ^ 2) *
-            (A.1.Λ * (p / (1 + p)) ^ 2 + 1)) ^ (1 / p) *
-          (∫ x in Metric.ball (0 : E) s, |(u x)⁻¹| ^ p ∂volume) ^ (1 / p) := by
-  exact supersolution_preMoser_inverse hd A hp hr hrs hs1 hu_pos hsuper hpInt
-
-
-
 end DeGiorgi

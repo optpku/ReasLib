@@ -30,11 +30,10 @@ universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A groupoid scheme with monic `(t, s)` is an internal equivalence relation. -/
 theorem isEquivalenceRelation_of_mono {S : Scheme.{u}} (P : GroupoidScheme S)
     [Mono P.toPreRelation.hom.left] : IsEquivalenceRelation P.t P.s := by
-  letI : Mono (prod.lift P.t P.s) :=
+  let : Mono (prod.lift P.t P.s) :=
     Over.mono_of_mono_left P.toPreRelation.hom
   refine ⟨⟨{
     right_cancellation := ?_

@@ -60,11 +60,6 @@ def mk {S : Scheme.{u}} {T X : AlgebraicSpace S} (f : X ⟶ T) [FiniteType f] :
 theorem mk_hom {S : Scheme.{u}} {T X : AlgebraicSpace S} (f : X ⟶ T)
     [FiniteType f] : (mk f).of.obj.hom = f := rfl
 
-/-- An object of `FtOver T` has finite-type structure morphism. -/
-theorem spec {S : Scheme.{u}} {T : AlgebraicSpace S} (P : FtOver T) :
-    FiniteType P.of.obj.hom :=
-  P.of.property
-
 /-- The structure morphism of an object of `FtOver T` is of finite type. -/
 instance finiteType_hom {S : Scheme.{u}} {T : AlgebraicSpace S} (P : FtOver T) :
     FiniteType P.of.obj.hom :=

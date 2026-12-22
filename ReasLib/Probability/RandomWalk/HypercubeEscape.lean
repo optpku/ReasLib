@@ -307,7 +307,7 @@ private theorem integral_kernel_zeroVertex_four (g : Vertex 4 → ℝ) :
     ∫ y, g y ∂(discreteMatrixKernel p (zeroVertex 4)) =
       (∑ i : Fin 4, g (flipAt (zeroVertex 4) i)) / 4 := by
   classical
-  rw [integral_discreteMatrixKernel_eq_tsum_of_summable_norm hSimple.isStochasticMatrix
+  rw [integral_discreteMatrixKernel_eq_tsum_of_summable_norm hSimple.isStochastic
     g (zeroVertex 4) Summable.of_finite, tsum_fintype]
   calc
     ∑ y : Vertex 4, (p (zeroVertex 4) y).toReal * g y =

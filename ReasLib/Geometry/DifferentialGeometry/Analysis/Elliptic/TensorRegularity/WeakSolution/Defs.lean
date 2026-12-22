@@ -45,7 +45,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 noncomputable def tensorComponentEuclid
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) : EuclN → ℝ :=
+    (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   chartPushedRaw I α
     (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2)
 
@@ -54,7 +54,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma tensorComponentEuclid_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s) :
     tensorComponentEuclid (I := I) (M := M) g r s T α P₀ =
       chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2) := rfl
@@ -64,7 +64,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma tensorComponentEuclid_apply_of_mem
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     tensorComponentEuclid (I := I) (M := M) g r s T α P₀ y =
       tensorChartComponentRaw (I := I) (M := M) g r s T α P₀.1 P₀.2
@@ -77,7 +77,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma tensorComponentEuclid_apply_of_notMem
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     tensorComponentEuclid (I := I) (M := M) g r s T α P₀ y = 0 := by
   rw [tensorComponentEuclid_def]
@@ -89,7 +89,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 theorem tensorComponentEuclid_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P₀)
       (chartTargetEuclid (I := I) (M := M) α) :=
   chartPushedRaw_tensorChartComponentRaw_contDiffOn (I := I) (M := M)
@@ -152,7 +152,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactS
 theorem tensorComponentEuclid_tsupport_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
     tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆
       chartTargetEuclid (I := I) (M := M) α := by
@@ -164,7 +164,7 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem tensorComponentEuclid_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
     ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) := by
   exact (tensorComponentEuclid_contDiffOn g r s T α P₀).contDiff_of_tsupport_subset
@@ -176,7 +176,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactS
 theorem tensorComponentEuclid_hasCompactSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source) :
     HasCompactSupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) := by
   exact hasCompactSupport_chartPushedRaw
@@ -189,7 +189,7 @@ theorem tensorComponent_isSmoothWeakSolution_of_chartIdentity
     (T : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (f : EuclN → ℝ)
     (hbilin :

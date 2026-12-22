@@ -95,11 +95,11 @@ lemma mem_shiftedLowerLiftedEpigraph_of_mem_domain {n : ℕ}
   have hμ_eq : ((μ : ℝ) : EReal) = (α : EReal) + g x := by
     have hsum : (α : EReal) + g x = ((α + (g x).toReal : ℝ) : EReal) := by
       rw [hgx_eq]
-      simp [EReal.coe_add, add_comm, add_left_comm, add_assoc]
+      simp [EReal.coe_add]
     simpa [μ] using hsum.symm
   -- Use the exact finite `μ = α + g x` slice to place the lower generator in the corrected set.
   refine ⟨x, μ, ?_, rfl⟩
-  simpa [hμ_eq] using (le_rfl : (α : EReal) + g x ≤ (α : EReal) + g x)
+  simp [hμ_eq]
 
 /-- A nonempty effective domain of a proper convex `g` gives a point in the reflected
 shifted epigraph. -/
@@ -255,7 +255,7 @@ lemma upperLiftedEpigraph_nonempty {n : ℕ}
       (prodLinearEquiv_append_coord (n := n) (x0, μ0), (1 : ℝ)), ?_⟩
   exact
     mem_upperLiftedEpigraph
-      (f := f) (x := x0) (μ := μ0) (by simpa [hx0μ0])
+      (f := f) (x := x0) (μ := μ0) (by simp [hx0μ0])
 
 /-- The upper lifted epigraph of a proper convex function is convex, as packing preserves
 convex combinations within its last-coordinate slice. -/
@@ -557,13 +557,13 @@ lemma exists_affineMinorant_of_liftedEpigraph_separator {n : ℕ}
     -- The upper normalization compares the level-`β` numerator with the old zero-level one using
     -- the sign fact `β ≤ 0`.
     by_cases hfx_top : f x = (⊤ : EReal)
-    · simpa [hfx_top]
+    · simp [hfx_top]
     · have hfx_ne_bot : f x ≠ (⊥ : EReal) := hf.2.2 x (by simp)
       let μ : ℝ := (f x).toReal
       have hμ_eq : f x = (μ : EReal) := by
         simpa [μ] using (EReal.coe_toReal (x := f x) hfx_top hfx_ne_bot).symm
       have hUpperSlice : x ⬝ᵥ b + t * μ + c ≤ β := by
-        exact hUpper (x := x) (μ := μ) (by simpa [hμ_eq])
+        exact hUpper (x := x) (μ := μ) (by simp [hμ_eq])
       have hUpperSlice' : x ⬝ᵥ b + μ * t + c ≤ β := by
         simpa [mul_comm, add_assoc, add_left_comm, add_comm] using hUpperSlice
       have hUpperNumerator : μ * t ≤ β - c - x ⬝ᵥ b := by
@@ -609,7 +609,7 @@ private lemma liftedEpigraph_separator_slope_nonpos {n : ℕ}
   have htle : t ≤ 0 := by
     rcases properConvexFunctionOn_exists_finite_point (n := n) (f := f) hf with ⟨x0, μ0, hx0μ0⟩
     have hμ0 : f x0 ≤ (μ0 : EReal) := by
-      simpa [hx0μ0]
+      simp [hx0μ0]
     by_contra htPos
     have htPos : 0 < t := lt_of_not_ge htPos
     let A : ℝ := |β - (x0 ⬝ᵥ b + t * μ0 + c)|
@@ -711,7 +711,7 @@ lemma exists_lowerBoundary_minimizer
     refine ⟨xg, ?_⟩
     refine ⟨rg, ?_⟩
     rw [mem_epigraph_univ_iff]
-    simpa [hxgVal]
+    simp [hxgVal]
   have hLpoly : IsPolyhedralConvexSet (n + 2) L :=
     ERealConvex.shiftedLowerLiftedEpigraph_polyhedral
       (n := n) (g := g) α hg_poly
@@ -748,7 +748,7 @@ lemma exists_lowerBoundary_minimizer
     have hgx_ne_top : g x ≠ (⊤ : EReal) := by
       intro hgx_top
       have : (⊤ : EReal) ≤ (μ : EReal) := by
-        simpa [hgx_top] using hμ
+        simp [hgx_top] at hμ
       exact (not_top_le_coe μ) this
     have hxDom : x ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) g := by
       rw [effectiveDomain_eq]
@@ -796,8 +796,7 @@ lemma exists_lowerBoundary_minimizer
     · have hFx : F x = (⊤ : EReal) := by
         change extendedIndicator L x + φ x = (⊤ : EReal)
         rw [extendedIndicator_of_not_mem hxL]
-        simpa [φ] using
-          (EReal.top_add_of_ne_bot (EReal.coe_ne_bot (x ⬝ᵥ wPacked)))
+        simp [φ]
       rw [hFx]
       simp
   rcases hLnonempty with ⟨zW, hzW⟩
@@ -823,8 +822,8 @@ lemma exists_lowerBoundary_minimizer
   have hImage_ne_bot : imageUnderLinearMap A0 F y0 ≠ (⊥ : EReal) := by
     intro hbot
     have : (β : EReal) ≤ (⊥ : EReal) := by
-      simpa [hbot] using hImageLower
-    simpa using this
+      simp [hbot] at hImageLower
+    simp at this
   have hImageFinite :
       ∃ r : ℝ, imageUnderLinearMap A0 F y0 = (r : EReal) := by
     refine ⟨(imageUnderLinearMap A0 F y0).toReal, ?_⟩
@@ -838,8 +837,7 @@ lemma exists_lowerBoundary_minimizer
     have hFtop : F zMin = (⊤ : EReal) := by
       change extendedIndicator L zMin + φ zMin = (⊤ : EReal)
       rw [extendedIndicator_of_not_mem hzMinNotL]
-      simpa [φ] using
-        (EReal.top_add_of_ne_bot (EReal.coe_ne_bot (zMin ⬝ᵥ wPacked)))
+      simp [φ]
     have hImageTop : imageUnderLinearMap A0 F y0 = (⊤ : EReal) := by
       rw [hzMinEq, hFtop]
     exact hImage_ne_top hImageTop
@@ -847,7 +845,7 @@ lemma exists_lowerBoundary_minimizer
   have hgx0_ne_top : g x0 ≠ (⊤ : EReal) := by
     intro hgx0_top
     have : (⊤ : EReal) ≤ (μ0 : EReal) := by
-      simpa [hgx0_top] using hμ0
+      simp [hgx0_top] at hμ0
     exact (not_top_le_coe μ0) this
   have hx0Dom : x0 ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) g := by
     rw [effectiveDomain_eq]
@@ -1061,13 +1059,13 @@ lemma affineMinorant_of_upperLiftedBound
   intro x
   -- Evaluate `f` at a finite upper epigraph point when possible; the `⊤` case is immediate.
   by_cases hfx_top : f x = (⊤ : EReal)
-  · simpa [hfx_top]
+  · simp [hfx_top]
   · have hfx_ne_bot : f x ≠ (⊥ : EReal) := hf.2.2 x (by simp)
     let μ : ℝ := (f x).toReal
     have hμ_eq : f x = (μ : EReal) := by
       simpa [μ] using (EReal.coe_toReal (x := f x) hfx_top hfx_ne_bot).symm
     have hUpperSlice : x ⬝ᵥ b + t * μ + c ≤ β := by
-      exact hUpper (x := x) (μ := μ) (by simpa [hμ_eq])
+      exact hUpper (x := x) (μ := μ) (by simp [hμ_eq])
     have hUpperNumerator : μ * t ≤ β - c - x ⬝ᵥ b := by
       nlinarith [hUpperSlice]
     have hUpperReal : (β - c - x ⬝ᵥ b) / t ≤ μ := by
@@ -1132,7 +1130,7 @@ lemma upperLiftedValue_nonpos_of_commonDomain
   have hGapNonneg : 0 ≤ fx - (α + gx) := by
     linarith
   have hUpperAtWitness : x ⬝ᵥ b + t * fx + c ≤ β := by
-    exact hUpper (x := x) (μ := fx) (by simpa [hfx_eq])
+    exact hUpper (x := x) (μ := fx) (by simp [hfx_eq])
   have hLowerAtWitness : β ≤ -x ⬝ᵥ b + t * (-(α + gx)) - c := by
     simpa [gx] using hLower (x := x) hxG
   have hGapTermNonpos :
@@ -1144,7 +1142,7 @@ lemma upperLiftedValue_nonpos_of_commonDomain
   have hSumNonpos :
       (x ⬝ᵥ b + t * fx + c) + (-x ⬝ᵥ b + t * (-(α + gx)) - c) ≤ 0 := by
     have hCancel : x ⬝ᵥ b + -x ⬝ᵥ b = 0 := by
-      simpa using add_right_neg (x ⬝ᵥ b)
+      simp
     have hEq :
         (x ⬝ᵥ b + t * fx + c) + (-x ⬝ᵥ b + t * (-(α + gx)) - c) =
           t * (fx - (α + gx)) := by
@@ -1178,7 +1176,7 @@ lemma horizontalUpperBound_on_domain {n : ℕ}
   have hμ_eq : f x = (μ : EReal) := by
     simpa [μ] using (EReal.coe_toReal (x := f x) hfx_ne_top hfx_ne_bot).symm
   have hUpperAtX : x ⬝ᵥ b + (0 : ℝ) * μ + c ≤ β :=
-    hUpper (x := x) (μ := μ) (by simpa [hμ_eq])
+    hUpper (x := x) (μ := μ) (by simp [hμ_eq])
   -- Remove the degenerate vertical term `0 * μ`.
   simpa using hUpperAtX
 
@@ -1234,7 +1232,7 @@ lemma exists_horizontalUpperBound_strict {n : ℕ}
   have hfx_ne_top : f xF ≠ (⊤ : EReal) := by
     intro hTop
     have : (⊤ : EReal) ≤ (μF : EReal) := by
-      simpa [hTop] using hμF
+      simp [hTop] at hμF
     exact (not_top_le_coe μF) this
   have hxF : xF ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) f := by
     rw [effectiveDomain_eq]
@@ -1271,7 +1269,7 @@ lemma exists_horizontalUpperBound_strict {n : ℕ}
   have hNe : xF ⬝ᵥ b + c ≠ β := by
     intro hEq
     apply hzNotOnLevel
-    simpa [hDot, hEq]
+    simp [hDot, hEq]
   -- The upper epigraph witness already satisfies the non-strict inequality, so missing the level
   -- set means the projected value is strictly smaller than `β`.
   refine ⟨xF, hxF, lt_of_le_of_ne hLe hNe⟩

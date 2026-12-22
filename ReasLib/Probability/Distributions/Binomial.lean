@@ -154,7 +154,7 @@ private lemma binomial_factorialTwo_summand_shift (m k : ℕ) (p : I) (hk : k �
               hchoose2'
     _ = (((m + 2 : ℝ) * (m + 1 : ℝ) * (p : ℝ) ^ 2) *
           ((Nat.choose m k : ℝ) * (p : ℝ) ^ k * (1 - (p : ℝ)) ^ (m - k))) := by
-            simpa [mul_assoc, mul_left_comm, mul_comm]
+            simp [mul_assoc, mul_left_comm, mul_comm]
 
 /-- The factorial second moment of `Bin(ℝ, n, p)` is
 `n * (n - 1) * p²`. -/

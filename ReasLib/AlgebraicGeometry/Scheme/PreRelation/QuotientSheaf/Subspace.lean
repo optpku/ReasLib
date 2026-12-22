@@ -117,7 +117,7 @@ private theorem subobject_eq_of_represented_pullbacks
   apply Subobject.mk_eq_mk_of_comm i.left j.left ((Over.forget S).mapIso e)
   have w : e.hom ≫ j = i := by
     apply uliftYoneda.{u + 1}.map_injective
-    simpa [e] using ha.isoIsPullback_hom_snd hb
+    simp [e]
   exact congrArg Over.Hom.left w
 
 end LocallyClosedSubspace

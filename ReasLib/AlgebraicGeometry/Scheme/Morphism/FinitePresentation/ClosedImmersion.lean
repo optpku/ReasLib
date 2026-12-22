@@ -19,7 +19,7 @@ import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 import ReasLib.AlgebraicGeometry.RingedSite.Module.ChangeOfRings
 import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
-import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import all ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.FinitePresentation
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -53,7 +53,7 @@ private lemma continuousOver {T : Type u} [TopologicalSpace T]
     U.overEquivalence.functor.IsContinuous
       ((Opens.grothendieckTopology T).over U)
       (Opens.grothendieckTopology U) := by
-  letI := denseOver U
+  let := denseOver U
   infer_instance
 
 private lemma representablyFlatOver {T : Type u} [TopologicalSpace T]
@@ -66,9 +66,9 @@ private lemma typePullbackEquivalenceOver {T : Type u} [TopologicalSpace T]
     (U.overEquivalence.functor.sheafPullback (Type u)
       ((Opens.grothendieckTopology T).over U)
       (Opens.grothendieckTopology U)).IsEquivalence := by
-  letI := denseOver U
-  letI := continuousOver U
-  letI : (U.overEquivalence.functor.sheafPushforwardContinuous (Type u)
+  let := denseOver U
+  let := continuousOver U
+  let : (U.overEquivalence.functor.sheafPushforwardContinuous (Type u)
       ((Opens.grothendieckTopology T).over U)
       (Opens.grothendieckTopology U)).IsEquivalence := inferInstance
   exact (U.overEquivalence.functor.sheafAdjunctionContinuous (Type u)
@@ -87,37 +87,9 @@ private lemma structureMapIsoOver {T : Type u} [TopologicalSpace T]
                 (X := TopCat.of T) (A := CommRingCat) U).inverse).obj R from
           ((TopologicalSpace.Opens.sheafRestrictSheafEquivOver
             (X := TopCat.of T) (A := CommRingCat) U).app R).inv)) := by
-  letI : IsIso ((TopologicalSpace.Opens.sheafRestrictSheafEquivOver
+  let : IsIso ((TopologicalSpace.Opens.sheafRestrictSheafEquivOver
       (X := TopCat.of T) (A := CommRingCat) U).app R).inv := inferInstance
   infer_instance
-
-private lemma fromSpec_ΓIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
-    let g := U.2.fromSpec
-    letI : IsOpenImmersion g := U.2.isOpenImmersion_fromSpec
-    let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
-      g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
-    (g.appIso ⊤).symm ≪≫ X.presheaf.mapIso (eqToIso hImage).symm.op =
-      Scheme.ΓSpecIso Γ(X, U) := by
-  dsimp only
-  let g := U.2.fromSpec
-  letI : IsOpenImmersion g := U.2.isOpenImmersion_fromSpec
-  let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
-    g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
-  apply Iso.ext
-  rw [← cancel_mono (Scheme.ΓSpecIso Γ(X, U)).inv]
-  simp only [Iso.trans_hom, Category.assoc, Iso.hom_inv_id]
-  let q := (Spec Γ(X, U)).presheaf.map
-    (eqToHom U.2.fromSpec_preimage_self).op
-  rw [← cancel_mono q, Category.id_comp]
-  simp only [Category.assoc]
-  rw [← U.2.fromSpec_app_self]
-  simp only [Iso.symm_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.inv]
-  change (g.appIso ⊤).inv ≫ X.presheaf.map (eqToHom hImage.symm).op ≫
-    g.app U.1 = q
-  rw [g.naturality]
-  rw [Scheme.Hom.appIso_inv_app_assoc]
-  rw [← Functor.map_comp]
-  rfl
 
 private noncomputable def chartSectionsIso {X : Scheme.{u}} (M : X.Modules)
     (U : X.affineOpens) :
@@ -149,7 +121,7 @@ private noncomputable def chartSectionsIso {X : Scheme.{u}} (M : X.Modules)
           (((Scheme.ΓSpecIso Γ(X, U)).inv.hom r) • xN))
     rw [Scheme.Modules.smul_restrictAppIso_hom_apply]
     rw [M.map_smul]
-    have hRing := congrArg Iso.hom (fromSpec_ΓIsoTop U)
+    have hRing := congrArg Iso.hom (Scheme.Modules.fromSpecGammaIsoTop U)
     have hr := congrArg
       (fun f => f.hom ((Scheme.ΓSpecIso Γ(X, U)).inv.hom r)) hRing
     simp only [Iso.trans_hom, CommRingCat.hom_comp,
@@ -177,7 +149,7 @@ private lemma quotient_lfp_iff_fg {R : Type u} [CommRing R] (I : Ideal R) :
   rw [LocallyOfFinitePresentation.SpecMap_iff]
   constructor
   · intro h
-    letI : Algebra.FinitePresentation R (R ⧸ I) := h
+    let : Algebra.FinitePresentation R (R ⧸ I) := h
     simpa [Ideal.Quotient.mkₐ_ker] using
       (Algebra.FinitePresentation.ker_fG_of_surjective
         (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ_surjective R I))
@@ -188,7 +160,7 @@ private lemma quotient_lfp_iff_fg {R : Type u} [CommRing R] (I : Ideal R) :
 private lemma lfp_iff_forall_affine {X Z : Scheme.{u}} (i : Z ⟶ X) :
     LocallyOfFinitePresentation i ↔
       ∀ U : X.affineOpens, LocallyOfFinitePresentation (i ∣_ U) := by
-  letI : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
+  let : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
     @HasRingHomProperty.instIsZariskiLocalAtTarget
       (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
       instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation

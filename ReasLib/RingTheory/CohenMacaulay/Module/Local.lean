@@ -42,11 +42,11 @@ namespace Module.CohenMacaulay
 theorem of_linearEquiv [IsLocalRing R] {N : Type w} [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] N) [h : Module.CohenMacaulay R M] :
     Module.CohenMacaulay R N := by
-  letI : Module.Finite R N := Module.Finite.equiv e
-  letI : Nontrivial M := (Module.supportDim_ne_bot_iff_nontrivial R M).mp (by
+  let : Module.Finite R N := Module.Finite.equiv e
+  let : Nontrivial M := (Module.supportDim_ne_bot_iff_nontrivial R M).mp (by
     rw [h.supportDim_eq_moduleDepth]
     simp)
-  letI : Nontrivial N := e.symm.toEquiv.nontrivial
+  let : Nontrivial N := e.symm.toEquiv.nontrivial
   have hM := (Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
     (IsLocalRing.maximalIdeal_le_jacobson (Module.annihilator R M))).symm
   have hN := (Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
@@ -68,7 +68,7 @@ Cohen-Macaulay. -/
 theorem of_supportDim_eq_zero [IsLocalRing R] [Module.Finite R M]
     (hdim : Module.supportDim R M = 0) :
     Module.CohenMacaulay R M := by
-  letI : Nontrivial M := (Module.supportDim_ne_bot_iff_nontrivial R M).mp (by
+  let : Nontrivial M := (Module.supportDim_ne_bot_iff_nontrivial R M).mp (by
     rw [hdim]
     simp)
   have hM := (Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
@@ -79,10 +79,10 @@ theorem of_supportDim_eq_zero [IsLocalRing R] [Module.Finite R M]
     · change sSup (Ideal.regularSequenceLengths (IsLocalRing.maximalIdeal R) M) ≤ 0
       refine sSup_le ?_
       rintro d ⟨rs, hrs, _, rfl⟩
-      letI := hrs.quot_ofList_smul_nontrivial (⊤ : Submodule R M)
+      let := hrs.quot_ofList_smul_nontrivial (⊤ : Submodule R M)
       have hnonneg : 0 ≤ Module.supportDim R
           (M ⧸ (Ideal.ofList rs • (⊤ : Submodule R M))) := by
-        letI : Nonempty (Module.support R
+        let : Nonempty (Module.support R
             (M ⧸ (Ideal.ofList rs • (⊤ : Submodule R M)))) :=
           Module.nonempty_support_of_nontrivial.to_subtype
         exact Order.krullDim_nonneg
@@ -198,10 +198,10 @@ theorem support_eq_univ (h : Module.LocallyCohenMacaulay R M) :
 theorem of_linearEquiv {N : Type w} [AddCommGroup N] [Module R N]
     (e : M ≃ₗ[R] N) [h : Module.LocallyCohenMacaulay R M] :
     Module.LocallyCohenMacaulay R N := by
-  letI : Module.Finite R N := Module.Finite.equiv e
+  let : Module.Finite R N := Module.Finite.equiv e
   refine { localizedModule_cohenMacaulay := ?_ }
   intro p
-  letI := h.localizedModule_cohenMacaulay p
+  let := h.localizedModule_cohenMacaulay p
   exact Module.CohenMacaulay.of_linearEquiv
     (IsLocalizedModule.mapEquiv p.asIdeal.primeCompl
       (LocalizedModule.mkLinearMap p.asIdeal.primeCompl M)
@@ -209,17 +209,16 @@ theorem of_linearEquiv {N : Type w} [AddCommGroup N] [Module R N]
       (Localization.AtPrime p.asIdeal) e)
 
 /-- Over a Noetherian local ring, a locally Cohen-Macaulay module is Cohen-Macaulay. -/
-theorem toCohenMacaulay [IsLocalRing R] (h : Module.LocallyCohenMacaulay R M) :
+theorem toCohenMacaulay [IsLocalRing R] [h : Module.LocallyCohenMacaulay R M] :
     Module.CohenMacaulay R M := by
-  letI := h
   let p := IsLocalRing.closedPoint R
   let S := Localization.AtPrime p.asIdeal
   let N := LocalizedModule.AtPrime p.asIdeal M
   have hunits : p.asIdeal.primeCompl ≤ IsUnit.submonoid R := by
     intro r hr
     exact IsLocalRing.notMem_maximalIdeal.mp hr
-  letI : IsLocalization p.asIdeal.primeCompl R := IsLocalization.of_le_isUnit hunits
-  letI : IsLocalizedModule p.asIdeal.primeCompl (LinearMap.id : M →ₗ[R] M) :=
+  let : IsLocalization p.asIdeal.primeCompl R := IsLocalization.of_le_isUnit hunits
+  let : IsLocalizedModule p.asIdeal.primeCompl (LinearMap.id : M →ₗ[R] M) :=
     isLocalizedModule_id p.asIdeal.primeCompl M R
   let f : R ≃+* S := (IsLocalization.atUnits R p.asIdeal.primeCompl hunits).toRingEquiv
   let eR : M ≃ₗ[R] N := (IsLocalizedModule.iso p.asIdeal.primeCompl
@@ -229,11 +228,11 @@ theorem toCohenMacaulay [IsLocalRing R] (h : Module.LocallyCohenMacaulay R M) :
       map_smul' r m := by
         change eR (r • m) = algebraMap R S r • eR m
         rw [eR.map_smul, algebraMap_smul] }
-  letI hN : Module.CohenMacaulay S N := h.localizedModule_cohenMacaulay p
-  letI : Nontrivial N := (Module.supportDim_ne_bot_iff_nontrivial S N).mp (by
+  let hN : Module.CohenMacaulay S N := h.localizedModule_cohenMacaulay p
+  let : Nontrivial N := (Module.supportDim_ne_bot_iff_nontrivial S N).mp (by
     rw [hN.supportDim_eq_moduleDepth]
     simp)
-  letI : Nontrivial M := e.toEquiv.nontrivial
+  let : Nontrivial M := e.toEquiv.nontrivial
   refine { supportDim_eq_moduleDepth := ?_ }
   calc
     Module.supportDim R M = Module.supportDim S N := supportDim_eq_of_ringEquiv f e
@@ -244,11 +243,7 @@ end Module.LocallyCohenMacaulay
 
 namespace Module
 
-/-- Over a Noetherian local ring, local Cohen-Macaulayness supplies a Cohen-Macaulay instance. -/
-instance cohenMacaulay_of_locallyCohenMacaulay [IsLocalRing R]
-    [h : Module.LocallyCohenMacaulay R M] :
-    Module.CohenMacaulay R M :=
-  h.toCohenMacaulay
+attribute [instance] LocallyCohenMacaulay.toCohenMacaulay
 
 end Module
 

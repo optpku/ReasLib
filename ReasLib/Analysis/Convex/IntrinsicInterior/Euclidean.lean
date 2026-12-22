@@ -2006,7 +2006,7 @@ lemma exists_add_sub_mem_of_mem_ri_of_mem_direction {n : ℕ}
   have hxminus_mem :
       x - δ • v ∈ (fun y => x + y) '' (ε • euclideanUnitBall n) := by
     refine ⟨(-δ) • v, hvball_neg, ?_⟩
-    simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+    simp [sub_eq_add_neg]
   have hxplus : x + δ • v ∈ C := hsub ⟨hxplus_mem, hxplus_aff⟩
   have hxminus : x - δ • v ∈ C := hsub ⟨hxminus_mem, hxminus_aff⟩
   exact ⟨δ, hδpos, hxplus, hxminus⟩

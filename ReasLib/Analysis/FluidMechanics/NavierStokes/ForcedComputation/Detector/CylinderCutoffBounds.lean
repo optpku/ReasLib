@@ -36,7 +36,7 @@ theorem cylinderWeight_derivative_bounds :
       |scalarLaplacian (cylinderWeight n) x| ≤ C * ((n : ℝ) + 1)⁻¹ ^ 2 := by
   have hdc := (baseEnergyCutoff_smooth.fderiv_right (m := ∞) (by simp)).continuous
   obtain ⟨A, hA⟩ := hdc.bounded_above_of_compact_support (baseEnergyCutoff_support.fderiv ℝ)
-  have hlc := (ExpandingDetector.scalarLaplacian_smooth baseEnergyCutoff_smooth).continuous
+  have hlc := (scalarLaplacian_smooth baseEnergyCutoff_smooth).continuous
   obtain ⟨B, hB⟩ := hlc.bounded_above_of_compact_support
     (scalarLaplacian_compactSupport baseEnergyCutoff_support)
   let C := max 0 (max A B)

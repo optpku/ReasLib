@@ -39,14 +39,14 @@ theorem metric_inner_sq_le (g : SmoothRiemannianMetric I3 M) (x : M)
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le (𝕜 := ℝ)
     (F := TangentSpace I3 x) v w
   have hAB : Inner.inner ℝ v w = g.inner x v w :=
-    (MetricFiberData.toCore_inner D v w).trans (TangentMetricData.inner_eq _ v w)
+    (MetricFiberData.toCore_inner D v w).trans (TangentMetricData.realizes_inner _ v w)
   have hBA : Inner.inner ℝ w v = g.inner x v w :=
     (MetricFiberData.toCore_inner D w v).trans
-      ((MetricFiberData.symm D w v).trans (TangentMetricData.inner_eq _ v w))
+      ((MetricFiberData.symm D w v).trans (TangentMetricData.realizes_inner _ v w))
   have hAA : Inner.inner ℝ v v = g.inner x v v :=
-    (MetricFiberData.toCore_inner D v v).trans (TangentMetricData.inner_eq _ v v)
+    (MetricFiberData.toCore_inner D v v).trans (TangentMetricData.realizes_inner _ v v)
   have hBB : Inner.inner ℝ w w = g.inner x w w :=
-    (MetricFiberData.toCore_inner D w w).trans (TangentMetricData.inner_eq _ w w)
+    (MetricFiberData.toCore_inner D w w).trans (TangentMetricData.realizes_inner _ w w)
   rw [hAB, hBA, hAA, hBB] at hcs
   simpa [Real.norm_eq_abs, pow_two, sq_abs] using hcs
 
@@ -175,9 +175,6 @@ theorem roundComponent_of_constantCurvature (g : SmoothRiemannianMetric I3 M)
     have hnn : 0 ≤ g.inner z v v := metric_inner_self_nonneg g z v
     constructor <;> linarith
 
-private theorem one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
-  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
-
 theorem exists_canonicalWitness_of_constantCurvature
     (g : SmoothRiemannianMetric I3 M)
     [CompactSpace M] [ConnectedSpace M]
@@ -202,7 +199,7 @@ theorem exists_canonicalWitness_of_constantCurvature
     change metricScalarAt g y = 1
     exact hscalar y
   have hRnonneg : 0 ≤ R := hRpos.le
-  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, one_le_sqrt_three, ?_⟩
+  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, Internal.one_le_sqrt_three, ?_⟩
   refine ⟨{
     Q_pos := hQ
     time_mem := Set.mem_univ 0
@@ -249,8 +246,8 @@ theorem exists_canonicalWitness_of_constantCurvature
   · intro y hy
     rw [hsx, hsall y]
     constructor
-    · simpa using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · nlinarith [one_le_sqrt_three]
+    · simpa using inv_le_one_of_one_le₀ Internal.one_le_sqrt_three
+    · nlinarith [Internal.one_le_sqrt_three]
   · intro y hy
     have hnn : curvatureOperatorLowerBoundAt (I := I3)
         ((SolutionOn.const g (RealTimeInterval.univ 0)).base.metric 0) y
@@ -284,8 +281,6 @@ theorem exists_canonicalWitness_of_constantCurvature
       exact hsall x
     rw [h]
     simp
-
-alias exists_canonicalWitness_roundSphereThree_via_constantCurvature := _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.exists_canonicalWitness_roundSphereThree
 
 noncomputable def roundSphereQuotientUnitMetric
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3) :

@@ -31,7 +31,7 @@ theorem named_window {b : ℕ → RationalSpaceTime} {y : SpaceTime}
 
 def evaluate (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
     (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   NonperiodicResidual.evaluate (code I hI (windowLower b) (windowUpper b)) α a b ε hε
 
 theorem evaluate_spec (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)

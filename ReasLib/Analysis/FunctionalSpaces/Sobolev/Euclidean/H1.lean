@@ -7,6 +7,7 @@ Source: https://github.com/abenenson/rellich-kondrachov
 
 module
 
+public import ReasLib.MeasureTheory.Measure.BorelSpace
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Calculus.Gradient.Basic
@@ -61,9 +62,8 @@ section
 variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
-local instance : OpensMeasurableSpace E := by infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable (μ : Measure E) [IsFiniteMeasureOnCompacts μ]
 

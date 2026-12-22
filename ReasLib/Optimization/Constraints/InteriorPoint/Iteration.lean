@@ -55,6 +55,7 @@ structure InteriorPointPenaltyFunctionMethod (Point : Type*) (ι : Type*) [Finty
   active_one : active 1
   iterate_one : iterate 1 = initialPoint
   penaltyParameter_one : penaltyParameter 1 = initialPenaltyParameter
+  /-- The selected point minimizes the barrier objective over all strictly feasible points. -/
   subproblemSolution_spec (k : ℕ) (_ : 1 ≤ k) (_ : active k) :
     IsMinOn
       (toInteriorPointPenaltyProblem.penaltyFunction (penaltyParameter k))
@@ -124,25 +125,6 @@ theorem active_of_active_succ
     (hactive_succ : method.active (k + 1)) :
     method.active k :=
   (method.active_succ_iff k hk).1 hactive_succ |>.1
-
-/-- At each active stage `k ≥ 1`, the next iterate is the selected penalty subproblem
-solution `x(σ_k)`. -/
-theorem iterate_succ_eq_subproblemSolution
-    (method : InteriorPointPenaltyFunctionMethod Point ι) {k : ℕ} (hk : 1 ≤ k)
-    (hactive : method.active k) :
-    method.iterate (k + 1) = method.subproblemSolution k :=
-  method.iterate_succ k hk hactive
-
-/-- At an active stage `k ≥ 1`, the selected point has penalty objective value at most that
-of every strictly feasible point for the current parameter `σ_k`. -/
-theorem subproblemSolution_isMinimizer
-    (method : InteriorPointPenaltyFunctionMethod Point ι) {k : ℕ} (hk : 1 ≤ k)
-    (hactive : method.active k) :
-    IsMinOn
-      (method.toInteriorPointPenaltyProblem.penaltyFunction (method.penaltyParameter k))
-      method.toInteriorPointPenaltyProblem.strictFeasibleSet
-      (method.subproblemSolution k) :=
-  method.subproblemSolution_spec k hk hactive
 
 /-- At an active stage `k ≥ 1` where the stopping test fails, the next penalty parameter is
 ten times the current one. -/

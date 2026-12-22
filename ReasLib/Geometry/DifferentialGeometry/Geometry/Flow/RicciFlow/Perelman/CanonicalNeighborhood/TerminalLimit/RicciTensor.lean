@@ -141,13 +141,6 @@ private theorem slabComparison_ricciQuadraticField_uniform
   rw [dist_comm, Real.dist_eq]
   exact hb.trans_lt (hscale.trans_lt hAe)
 
-private theorem slabRicciTensor_polarization
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v w, B v w = B w v) (v w : V) :
-    B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
-  simp only [map_add, add_apply, hB w v]
-  ring
-
 theorem slabComparison_ricciPair_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
     (hle : delta ≤ depthBound) {k : ℕ → ℕ} (hk : StrictMono k)
@@ -177,7 +170,7 @@ theorem slabComparison_ricciPair_continuousOn
       hcont.frequently
   have hsum := hquad (fun x => V x + W x) (hV.add_section hW)
   exact ((hsum.sub (hquad V hV)).sub (hquad W hW)).div_const 2 |>.congr
-    (fun p _ => slabRicciTensor_polarization (ricciTensor (I := I3) (g p.1) p.2)
+    (fun p _ => Internal.symmetricBilin_polarization (ricciTensor (I := I3) (g p.1) p.2)
       (ricciTensor_symm _ _) (V p.2) (W p.2))
 
 theorem slabComparison_ricciTensor_cont

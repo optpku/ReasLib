@@ -56,8 +56,7 @@ theorem isPullback_oneSection_differenceMap {S : Scheme.{u}} (G : Grp (Over S)) 
     IsPullback (lift (𝟙 G.X) (𝟙 G.X)) (toUnit G.X) (differenceMap G) η[G.X] := by
   refine ⟨⟨?_⟩, ⟨PullbackCone.IsLimit.mk _ ?_ ?_ ?_ ?_⟩⟩
   · apply Over.OverMorphism.ext
-    simpa [differenceMap, Over.comp_left, Over.lift_left, Category.assoc, comp_lift_assoc]
-      using congrArg Over.Hom.left (GrpObj.left_inv (X := G.X))
+    simp [differenceMap, Over.comp_left, comp_lift_assoc]
   · intro s
     refine Over.homMk (s.fst.left ≫ (fst G.X G.X).left) ?_
     simpa using s.fst.w
@@ -95,10 +94,10 @@ theorem isPullback_oneSection_differenceMap {S : Scheme.{u}} (G : Grp (Over S)) 
   · intro s m hm₁ _hm₂
     apply Over.OverMorphism.ext
     have hm₁_left :
-        pullback.lift m.left m.left (by simpa using Over.w m) = s.fst.left := by
+        pullback.lift m.left m.left (by simp) = s.fst.left := by
       simpa [Over.comp_left, Over.lift_left] using congrArg Over.Hom.left hm₁
     calc
-      m.left = pullback.lift m.left m.left (by simpa using Over.w m) ≫
+      m.left = pullback.lift m.left m.left (by simp) ≫
           pullback.fst G.X.hom G.X.hom := by
         exact (pullback.lift_fst _ _ _).symm
       _ = s.fst.left ≫ (fst G.X G.X).left := by

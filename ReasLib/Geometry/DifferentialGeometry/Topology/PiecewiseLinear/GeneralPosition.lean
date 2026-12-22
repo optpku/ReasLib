@@ -4187,7 +4187,7 @@ theorem existsUnique_neighbor_mem_preimage_transverse_coface {F : Type*}
       B.linear (simplicialMap K φ q - simplicialMap K φ x) = q - x := by
     intro q hq
     change B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) = q - x
-    rw [B.linearMap_vsub, hB q hq, hB x hxws, vsub_eq_sub]
+    rw [B.linear_apply_vsub, hB q hq, hB x hxws, vsub_eq_sub]
   have hinj := injOn_simplicialMap_convexHull K φ hws hφ
   have hmem : ∀ q ∈ convexHull ℝ ((insert w s : Finset E) : Set E),
       simplicialMap K φ q ∈ convexHull ℝ ((insert (φ w) (s.image φ) : Finset F) : Set F) := by
@@ -4537,7 +4537,7 @@ theorem neighbors_eq_pair_of_preimage_finrank_inter_eq_one {F : Type*}
     have h := congrArg B.linear hc'
     rw [map_smul] at h
     change c • e = B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) at h
-    rw [B.linearMap_vsub, hB q hquv.1, hB x (openSimplex_subset_convexHull s hx), vsub_eq_sub] at h
+    rw [B.linear_apply_vsub, hB q hquv.1, hB x (openSimplex_subset_convexHull s hx), vsub_eq_sub] at h
     exact ⟨c, h⟩
 
 open Classical in
@@ -4647,7 +4647,7 @@ theorem existsUnique_neighbor_mem_preimage_target_coface {F : Type*}
       B.linear (simplicialMap K φ q - simplicialMap K φ x) = q - x := by
     intro q hq
     change B.linear (simplicialMap K φ q -ᵥ simplicialMap K φ x) = q - x
-    rw [B.linearMap_vsub, hB q (hmem q hq), hB x (openSimplex_subset_convexHull s hx), vsub_eq_sub]
+    rw [B.linear_apply_vsub, hB q (hmem q hq), hB x (openSimplex_subset_convexHull s hx), vsub_eq_sub]
   have hinj := injOn_simplicialMap_convexHull K φ hs hφ
   refine ⟨y, ⟨hyx, hyface, hywt⟩, ?_⟩
   rintro z ⟨hzx, hzface, hzwt⟩

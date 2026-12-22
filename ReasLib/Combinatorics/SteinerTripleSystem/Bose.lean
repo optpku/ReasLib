@@ -100,10 +100,6 @@ def boseBlocks (k : ℕ) : Set (Finset (BosePoint k)) :=
   {s | (∃ x, s = boseVerticalBlock k x) ∨
       ∃ x y i, x ≠ y ∧ s = boseSlantedBlock k x y i}
 
-/-- The next Bose color is always different from the current one. -/
-lemma boseColor_ne_succ (i : Fin 3) : i ≠ i + 1 := by
-  fin_cases i <;> decide
-
 /-- A vertical Bose block has cardinality `3`. -/
 lemma boseVerticalBlock_card (k : ℕ) (x : ZMod (2 * k + 1)) :
     (boseVerticalBlock k x).card = 3 := by
@@ -120,9 +116,9 @@ lemma boseSlantedBlock_card (k : ℕ) {x y : ZMod (2 * k + 1)} (hxy : x ≠ y) (
   · intro h
     exact hxy (congrArg Prod.fst h)
   · intro h
-    exact boseColor_ne_succ i (congrArg Prod.snd h)
+    exact fin3_ne_add_one i (congrArg Prod.snd h)
   · intro h
-    exact boseColor_ne_succ i (congrArg Prod.snd h)
+    exact fin3_ne_add_one i (congrArg Prod.snd h)
   · simp [boseSlantedBlock]
 
 /-- Every Bose block lies in the universal ground set. -/
@@ -181,13 +177,6 @@ lemma boseSlantedBlock_swap (k : ℕ) (x y : ZMod (2 * k + 1)) (i : Fin 3) :
   ext z
   simp [boseSlantedBlock, boseMidpoint, add_comm, or_left_comm]
 
-/-- Two distinct colors in `Fin 3` differ by one cyclic step in one of
-the two orientations. -/
-lemma fin3_eq_add_one_or_eq_add_one (i j : Fin 3) (hij : i ≠ j) :
-    j = i + 1 ∨ i = j + 1 := by
-  -- On `Fin 3`, checking the three colors directly isolates the only two cyclic orientations.
-  fin_cases i <;> fin_cases j <;> simp at hij ⊢
-
 /-- A mixed-color pair with one shared cyclic coordinate is covered by the
 vertical Bose block through that coordinate. -/
 lemma boseCoverOfMixedColorsSameCoordOriented (k : ℕ) (a : ZMod (2 * k + 1)) (i : Fin 3) :
@@ -204,7 +193,7 @@ lemma boseCoverOfMixedColorsSameCoordOriented (k : ℕ) (a : ZMod (2 * k + 1)) (
   · intro s hs
     rcases hs with ⟨hsB, hsub⟩
     have huPair : (a, i) ∈ ({(a, i), (a, i + 1)} : Finset (BosePoint k)) := by
-      simp [boseColor_ne_succ i]
+      simp [fin3_ne_add_one i]
     have hvPair : (a, i + 1) ∈ ({(a, i), (a, i + 1)} : Finset (BosePoint k)) := by
       simp
     rcases hsB with (⟨x, rfl⟩ | ⟨x, y, i₀, hxy, rfl⟩)
@@ -225,10 +214,10 @@ lemma boseCoverOfMixedColorsSameCoordOriented (k : ℕ) (a : ZMod (2 * k + 1)) (
       subst hi₀
       have huEnds : a = x ∨ a = y := by
         -- The point of color `i` must be one of the two same-color endpoints.
-        simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using huSlant
+        simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using huSlant
       have hmid : boseMidpoint k x y = a := by
         -- The point of color `i + 1` is forced to be the midpoint-colored vertex.
-        exact (by simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using hvSlant : a = _).symm
+        exact (by simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using hvSlant : a = _).symm
       rcases huEnds with hax | hay
       · -- Recovering the other endpoint from the midpoint equation contradicts distinctness.
         have hy' : y = a := by
@@ -284,7 +273,7 @@ lemma boseCoverOfMixedColorsDistinctCoordsOriented (k : ℕ)
   · intro s hs
     rcases hs with ⟨hsB, hsub⟩
     have huPair : (a, i) ∈ ({(a, i), (b, i + 1)} : Finset (BosePoint k)) := by
-      simp [hab, boseColor_ne_succ i]
+      simp [hab, fin3_ne_add_one i]
     have hvPair : (b, i + 1) ∈ ({(a, i), (b, i + 1)} : Finset (BosePoint k)) := by
       simp
     rcases hsB with (⟨x, rfl⟩ | ⟨x, y, i₀, hxy, rfl⟩)
@@ -304,10 +293,10 @@ lemma boseCoverOfMixedColorsDistinctCoordsOriented (k : ℕ)
       subst hi₀
       have huEnds : a = x ∨ a = y := by
         -- The point of color `i` is one of the same-color endpoints.
-        simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using huSlant
+        simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using huSlant
       have hmid' : boseMidpoint k x y = b := by
         -- The point of color `i + 1` is forced to be the midpoint-colored vertex.
-        exact (by simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using hvSlant : b = _).symm
+        exact (by simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using hvSlant : b = _).symm
       rcases huEnds with hax | hay
       · -- If `a = x`, endpoint recovery identifies the other endpoint with `c`.
         have hy' : y = c := by
@@ -364,9 +353,9 @@ lemma boseCoverOfTwoPoints (k : ℕ) {u v : BosePoint k} (huv : u ≠ v) :
         by_cases hi₀ : i₀ = i
         · subst hi₀
           have haCases : a = x ∨ a = y := by
-            simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using huSlant
+            simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using huSlant
           have hbCases : b = x ∨ b = y := by
-            simpa [boseSlantedBlock, hxy, boseColor_ne_succ] using hvSlant
+            simpa [boseSlantedBlock, hxy, fin3_ne_add_one] using hvSlant
           rcases haCases with rfl | rfl
           · rcases hbCases with hbx | hby
             · exact (hab hbx.symm).elim

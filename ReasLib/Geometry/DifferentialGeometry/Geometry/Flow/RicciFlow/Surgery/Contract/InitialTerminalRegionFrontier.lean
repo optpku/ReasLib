@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Terminal.CorePresentation.Uniform
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.Chart
+import ReasLib.Data.Finset.RealGaps
 
 set_option autoImplicit false
 noncomputable section
@@ -68,7 +69,6 @@ structure InitialTerminalRegion (D : OneStepIncoming.{u}) (ε Λ : ℝ) where
     metricScalarAt D.terminal.metric
       ⟨((core c).sphere b y).1, core_terminal c ((core c).sphere b y).2⟩ ≤
         Λ * (coreRadius ^ 2)⁻¹
-
 
 namespace TerminalNeckFrontier
 
@@ -137,8 +137,6 @@ theorem scalar_gt_on_core_frontier (c : {c // c ∈ R.component})
   have hxcore : x.1 ∈ (R.core c).region := (R.core c).compact.isClosed.frontier_subset hx
   have hcomp : ConnectedComponents.mk x = c.1 := R.core_component c ⟨x.1, hxcore⟩
   exact hx.2 (R.low_mem_interior c x hcomp hscalar)
-
-
 
 theorem low_mem_component {x : D.slab.terminalRegularOpen}
     (hx : metricScalarAt D.terminal.metric x ≤ (R.coreRadius ^ 2)⁻¹) :
@@ -225,7 +223,6 @@ theorem inv_sq_le_mul_inv_sq {Λ r : ℝ} (hΛ : 1 ≤ Λ) :
     mul_le_mul_of_nonneg_right hΛ (inv_nonneg.mpr (sq_nonneg r))
   simpa using h
 
-
 structure HasInitialTerminalRegion (τ : ℝ) where
   tau_pos : 0 < τ
   epsilon : ℝ
@@ -290,11 +287,6 @@ def InitialSphericalFrontierReduction.ofRegionAndPresentation {τ : ℝ}
   barrier := h
   completion := terminalRegionCompletion_of_forall_presentation hp
 
-theorem exists_terminalRegion_of_hasInitialTerminalRegion {τ : ℝ}
-    (h : HasInitialTerminalRegion.{u} τ) (D : OneStepIncoming.{u}) (hD : τ ≤ D.endTime) :
-    Nonempty (InitialTerminalRegion D h.epsilon h.Lambda) :=
-  h.region D hD
-
 theorem exists_uniform_terminalCorePresentation_of_initialTerminalRegion {τ : ℝ}
     (h : HasInitialTerminalRegion.{u} τ)
     (hc : TerminalRegionCompletion.{u} h.epsilon h.Lambda) :
@@ -321,15 +313,5 @@ theorem exists_one_le_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → 
   · have : Fintype ι := Fintype.ofFinite ι
     obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ f Finset.univ_nonempty
     exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
-
-theorem exists_pos_forall_le_of_finite {ι : Type u} [Finite ι] (f : ι → ℝ)
-    (hf : ∀ i, 0 < f i) : ∃ c : ℝ, 0 < c ∧ ∀ i, c ≤ f i := by
-  classical
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · exact ⟨1, one_pos, fun i => (hι.false i).elim⟩
-  · have : Fintype ι := Fintype.ofFinite ι
-    obtain ⟨j, -, hj⟩ := Finset.exists_min_image Finset.univ f Finset.univ_nonempty
-    exact ⟨f j, hf j, fun i => hj i (Finset.mem_univ i)⟩
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

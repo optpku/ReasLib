@@ -215,23 +215,24 @@ private theorem exists_shiftedSlowCurveGraph :
     slowCurveShiftedMap_hasFDerivAt DFPStable.weightedSum_isEquivalent
     slowCurveStableMap_isContractingHalf hrate
 
-/-- Translating the invariant graph
-back to state coordinates gives a `C^7` graph through `(2, 1)`, tangent to zero. -/
-private theorem exists_slowCurveGraphCore :
-    ∃ p h : ℝ → ℝ,
-      ContDiffAt ℝ 7 (fun ε ↦ (p ε, h ε)) 0 ∧
-        (p 0, h 0) = (2, 1) ∧
-          HasFDerivAt (fun ε ↦ (p ε, h ε))
-            (0 : ℝ →L[ℝ] (ℝ × ℝ)) 0 ∧
-            (fun ε ↦ stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
-              (fun ε ↦
-                let ε' := (stateMap (ε, p ε, h ε)).1
-                (ε', p ε', h ε')) := by
-  obtain ⟨ζ, hζ_smooth, hζ_zero, hζ_deriv, hζ_invariant⟩ :=
-    exists_shiftedSlowCurveGraph
-  let p : ℝ → ℝ := fun ε ↦ ζ ε 0 + 2
-  let h : ℝ → ℝ := fun ε ↦ ζ ε 1 + 1
-  refine ⟨p, h, ?_, ?_, ?_, ?_⟩
+/-- Translate a shifted invariant graph back to the original state coordinates. -/
+private theorem slowCurve_of_shiftedGraph
+    (ζ : ℝ → (Fin 2 → ℝ)) (hζ_smooth : ContDiffAt ℝ 7 ζ 0)
+    (hζ_zero : ζ 0 = 0) (hζ_deriv : HasFDerivAt ζ (0 : ℝ →L[ℝ] (Fin 2 → ℝ)) 0)
+    (hζ_invariant : (fun u ↦ (slowCurveShiftedMap (u, ζ u)).2) =ᶠ[𝓝 0]
+      (fun u ↦ ζ (slowCurveShiftedMap (u, ζ u)).1)) :
+    let p : ℝ → ℝ := fun ε ↦ ζ ε 0 + 2
+    let h : ℝ → ℝ := fun ε ↦ ζ ε 1 + 1
+    ContDiffAt ℝ 7 (fun ε ↦ (p ε, h ε)) 0 ∧
+      (p 0, h 0) = (2, 1) ∧
+        HasFDerivAt (fun ε ↦ (p ε, h ε))
+          (0 : ℝ →L[ℝ] (ℝ × ℝ)) 0 ∧
+          (fun ε ↦ stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
+            (fun ε ↦
+              let ε' := (stateMap (ε, p ε, h ε)).1
+              (ε', p ε', h ε')) := by
+  intro p h
+  refine ⟨?_, ?_, ?_, ?_⟩
   · have hpair := hζ_smooth.continuousLinearMap_comp
       (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).toContinuousLinearMap
     have hconstant : ContDiffAt ℝ 7
@@ -291,8 +292,12 @@ theorem exists_localForwardInvariantSlowCurve :
                     (DFP.TwoLeg.stateMap (ε, p ε, h ε)).1 -
                       (ε - (3 / 2) * ε ^ 4 + (5 / 4) * ε ^ 5)) =O[𝓝 0]
                     (fun ε : ℝ ↦ ε ^ 6) := by
-  obtain ⟨p, h, hcont, hbase, htangent, hinvariant⟩ :=
-    exists_slowCurveGraphCore
+  obtain ⟨ζ, hζ_smooth, hζ_zero, hζ_deriv, hζ_invariant⟩ :=
+    exists_shiftedSlowCurveGraph
+  let p : ℝ → ℝ := fun ε ↦ ζ ε 0 + 2
+  let h : ℝ → ℝ := fun ε ↦ ζ ε 1 + 1
+  obtain ⟨hcont, hbase, htangent, hinvariant⟩ :=
+    slowCurve_of_shiftedGraph ζ hζ_smooth hζ_zero hζ_deriv hζ_invariant
   have htwoSeven : (2 : WithTop ℕ∞) ≤ 7 := by
     norm_num
   have hfiveSeven : (5 : WithTop ℕ∞) ≤ 7 := by

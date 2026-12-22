@@ -70,14 +70,14 @@ theorem recentredCarrier_toFun_coeff (hT : 0 < T)
     rw [hlo_def, recentredCarrier, TimeSobolev.timeH1.deriv_mk]
   rw [← hderiv]
   have hcomm : ∫ s in (0 : ℝ)..t, (lo.deriv s).coeff i =
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+      (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
         (∫ s in (0 : ℝ)..t, lo.deriv s) := by
     rw [← ContinuousLinearMap.intervalIntegral_comp_comm
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+      (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
       (lo.intervalIntegrable_deriv h0 ht)]
     rfl
   have hval : (lo.toFun t).coeff i =
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i) (lo.toFun t) := rfl
+      (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i) (lo.toFun t) := rfl
   rw [hval, TimeSobolev.timeH1.toFun_apply, map_add, hcomm]
   have hinit : lo.initial = (0 : TensorHs (I := I) (M := M) g r s a) := by
     rw [hlo_def, recentredCarrier, TimeSobolev.timeH1.initial_mk]
@@ -292,18 +292,6 @@ theorem maximalRegularityHomogeneousDerivField_norm_le
   exact weighted_homDerivModeCoeff_le (I := I) (M := M) (a := a) (T := T) hT u₀ i
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem maximalRegularitySolutionField_norm_le
-    (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
-    (hT : 0 ≤ T) (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
-    ‖maximalRegularitySolutionField (I := I) (M := M) a hT f‖ ≤ (1 + T) * ‖f‖ := by
-  refine norm_le_of_weighted_perMode_le (I := I) (M := M)
-    (a := a) (b := a + 2) (h_compact := h_compact) (C := 1 + T)
-    (by linarith) _ f (fun i => ?_)
-  rw [maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT f i]
-  exact weighted_solutionModeCoeff_le (I := I) (M := M) (a := a) hT f i
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityDerivField_norm_le
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
     (hT : 0 ≤ T) (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T) :
@@ -454,7 +442,7 @@ theorem recentredHi_norm_le (hT : 0 < T)
   refine le_trans (add_le_add (norm_add_le _ _) (le_refl _)) ?_
   have hhom := maximalRegularityHomogeneousSolutionField_norm_le (I := I) (M := M)
     (h_compact := h_compact) u₀ hT.le
-  have hduh := maximalRegularitySolutionField_norm_le (I := I) (M := M)
+  have hduh := MaximalRegularity.maximalRegularityOp_norm_Ha2_le_of_nonneg (I := I) (M := M)
     (h_compact := h_compact) hT.le gforce
   have hconst : ‖TimeSobolev.const T u₀‖ = Real.sqrt T * ‖u₀‖ := TimeSobolev.norm_const T u₀
   rw [hconst]

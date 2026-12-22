@@ -50,18 +50,18 @@ theorem uniformlyEffective_of_certificate {F : Input → VectorField}
         ((Primrec.nat_add.comp ho (Primrec.const 1)).pair (Primrec.const 0)))).of_eq (fun _ => rfl)
     exact (Primrec.nat_add.comp (Primrec.nat_add.comp
       (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))) hK) (Primrec.const 6)).of_eq (fun _ => rfl)
-  let E : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint → Fin 3 → ℚ := fun p =>
+  let E : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime → Fin 3 → ℚ := fun p =>
     Q ((p.1,mixedWord p.2.1 p.2.2.1,p.2.2.2.2.2), 2^(p.2.2.2.2.1+6))
   have hE : Computable E := by
-    have harg : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint => (p.2.1, p.2.2.1)) :=
+    have harg : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime => (p.2.1, p.2.2.1)) :=
       (Primrec.fst.comp Primrec.snd).pair (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
-    have hw : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint => mixedWord p.2.1 p.2.2.1) :=
+    have hw : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime => mixedWord p.2.1 p.2.2.1) :=
       (mixedWord_recursive.comp harg).of_eq (fun _ => rfl)
-    have hn : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint => p.2.2.2.2.1) :=
+    have hn : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime => p.2.2.2.2.1) :=
       Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
-    have ha : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint => p.2.2.2.2.2) :=
+    have ha : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime => p.2.2.2.2.2) :=
       Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))
-    have hp : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalPoint =>
+    have hp : Primrec (fun p : ValidInput × ℕ × MultiIndex × ℕ × ℕ × RationalSpaceTime =>
         ((p.1,mixedWord p.2.1 p.2.2.1,p.2.2.2.2.2),2^(p.2.2.2.2.1+6))) :=
       (Primrec.fst.pair (hw.pair ha)).pair (Primrec.nat_pow.comp (Primrec.const 2) (Primrec.nat_add.comp hn (Primrec.const 6)))
     exact (hQ.comp hp.to_comp).of_eq (fun _ => rfl)
@@ -81,7 +81,7 @@ theorem uniformlyEffective_of_certificate {F : Input → VectorField}
             fieldWord (mixedWord r α) (F d) (time a.1) (torusMk (rationalVector a.2))‖ +
         ‖fieldWord (mixedWord r α) (F d) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (E (v,r,α,T,n,a))‖ :=
       norm_sub_le_norm_sub_add_norm_sub _ _ _
-    _ ≤ 4*(hF.budget (d,mixedOrder r α+1,0):ℝ)*accuracy (M (v,r,α,T,n)) + 3*error (2^(n+6)) :=
+    _ ≤ 4*(hF.budget (d,mixedOrder r α+1,0):ℝ)*accuracy (M (v,r,α,T,n)) + 3*Real.invSucc (2^(n+6)) :=
       add_le_add hb (bQ v (mixedWord r α) a (2^(n+6)))
     _ ≤ _ := evaluation_tolerance n _
 

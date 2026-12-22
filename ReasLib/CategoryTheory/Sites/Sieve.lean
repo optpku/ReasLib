@@ -32,11 +32,6 @@ namespace CategoryTheory.Sieve
 
 variable {C : Type u} [Category.{v} C] {U : C}
 
-/-- Membership in a sieve is preserved by precomposition. -/
-theorem precomp_mem (sieve : Sieve U) {T T' : C} (arrow : T ⟶ U)
-    (h_arrow : sieve arrow) (g : T' ⟶ T) : sieve (g ≫ arrow) :=
-  sieve.downward_closed h_arrow g
-
 /-- Pullback along a morphism is an order homomorphism between the lattices of
 sieves on its codomain and domain. -/
 def pullbackOrderHom {V : C} (morphism : V ⟶ U) : Sieve U →o Sieve V where

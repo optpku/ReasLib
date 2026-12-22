@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.L
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Forcing.SmoothIdentification
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.FirstOrder.Decomposition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.DenseExtension
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.Affine
 
 noncomputable section
 
@@ -38,57 +39,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem tensorHsCongr_smoothCc (g : SmoothRiemannianMetric I M) {a b : ℝ}
-    (hab : a = b) (S : SmoothCcTensor g 0 2) :
-    tensorHsCongr (I := I) (M := M) g 0 2 hab
-        (ccTensorToHs (I := I) (M := M) g 2 a S) =
-      ccTensorToHs (I := I) (M := M) g 2 b S := by
-  cases hab
-  rfl
-
-theorem tensorHsInclusion_ccToHs (g : SmoothRiemannianMetric I M) {τ σ : ℝ}
-    (hτσ : τ ≤ σ) (S : SmoothCcTensor g 0 2) :
-    tensorHsInclusion (I := I) (M := M) (g := g) (r := 0) (s := 2) hτσ
-        (ccTensorToHs (I := I) (M := M) g 2 σ S) =
-      ccTensorToHs (I := I) (M := M) g 2 τ S := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff, ccTensorToHs_coeff]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem tensorHsCongr_symm_self (g : SmoothRiemannianMetric I M) {a b : ℝ}
     (hab : a = b) (u : TensorHs (I := I) (M := M) g 0 2 a) :
     tensorHsCongr (I := I) (M := M) g 0 2 hab.symm
         (tensorHsCongr (I := I) (M := M) g 0 2 hab u) = u := by
   cases hab
-  rfl
-
-theorem norm_smoothCc_congr (g : SmoothRiemannianMetric I M) {a b : ℝ}
-    (hab : a = b) (S : SmoothCcTensor g 0 2) :
-    ‖ccTensorToHs (I := I) (M := M) g 2 a S‖ =
-      ‖ccTensorToHs (I := I) (M := M) g 2 b S‖ := by
-  cases hab
-  rfl
-
-theorem deTurckSmoothN_eq (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
-      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
-        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) :=
-  rfl
-
-omit [SigmaCompactSpace M] in
-theorem deTurckSmoothRem_congr (g₀ g_bg : SmoothRiemannianMetric I M)
-    {S U : SmoothCcTensor g₀ 0 2} (h : S = U) {δ : ℝ} (hδ_lt : δ < 1)
-    (hS : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ S) δ)
-    (hU : gFibreOpBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ U) δ) :
-    deTurckSmoothRemainder (I := I) g₀ g_bg S hδ_lt hS =
-      deTurckSmoothRemainder (I := I) g₀ g_bg U hδ_lt hU := by
-  subst h
   rfl
 
 section A1
@@ -112,7 +68,6 @@ abbrev LowA1CorePair (hρ : 0 ≤ ρ) (hδ0 : 0 ≤ δ) (hδ_le : δ ≤ 1 / 3)
 
 variable {g}
 
-
 theorem lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin {hρ : 0 ≤ ρ} {hδ0 : 0 ≤ δ} {hδ_le : δ ≤ 1 / 3}
     {hreal : ∀ S : SmoothCcTensor g 0 2,
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) S‖ ≤ ρ →
@@ -132,7 +87,6 @@ theorem lowerScaleFirstOrderActionSecondToFirstOrder_apply_ccToHsLin {hρ : 0 �
     (LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore_apply (I := I) (M := M)
       g hρ hδ0 hδ_le hreal)
     hpair S
-
 
 theorem lowerScaleFirstOrderActionSecondToFirstOrder_continuous {hρ : 0 ≤ ρ} {hδ0 : 0 ≤ δ} {hδ_le : δ ≤ 1 / 3}
     {hreal : ∀ S : SmoothCcTensor g 0 2,

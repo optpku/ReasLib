@@ -69,15 +69,15 @@ variable (h : 𝒪2 ⟶ 𝒪1)
 
 /-- The underlying additive inclusion of a mixed-scalar extension. -/
 @[expose] noncomputable def inclUnderlying :
-    (SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj E₂.kernel ⟶
-      (SheafOfModules.toSheaf (ringSheaf J 𝒪2)).obj E₂.middle :=
-  (SheafOfModules.toSheaf (ringSheaf J 𝒪2)).map E₂.ι
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).obj E₂.kernel ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪2)).obj E₂.middle :=
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪2)).map E₂.ι
 
 /-- The underlying abelian map of k : 𝒦₂ ⟶ 𝒦₁. -/
 @[expose] noncomputable def kernelUnderlying (k : K2 ⟶ K1) :
-    (SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj K2 ⟶
-      (SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj K1 :=
-  (SheafOfModules.toSheaf (ringSheaf J 𝒪)).map k
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).obj K2 ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).obj K1 :=
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).map k
 
 /-- The additive pushout of an extension inclusion along a map of kernel coefficients. -/
 @[expose] noncomputable def pushoutUnderlying (k : E₂.kernel ⟶ K1) :
@@ -86,12 +86,12 @@ variable (h : 𝒪2 ⟶ 𝒪1)
 
 /-- The comparison ℱ'₂ ⟶ ℱ'₁ of middle terms is the underlying pushout inclusion. -/
 @[expose] noncomputable def pushoutInlSheaf (k : E₂.kernel ⟶ K1) :
-    (SheafOfModules.toSheaf (ringSheaf J 𝒪2)).obj E₂.middle ⟶ pushoutUnderlying E₂ k :=
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪2)).obj E₂.middle ⟶ pushoutUnderlying E₂ k :=
   Limits.pushout.inl (inclUnderlying E₂) (kernelUnderlying k)
 
 /-- The 𝒦₁-leg of the abelian pushout. -/
 @[expose] noncomputable def pushoutInrSheaf (k : E₂.kernel ⟶ K1) :
-    (SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj K1 ⟶ pushoutUnderlying E₂ k :=
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).obj K1 ⟶ pushoutUnderlying E₂ k :=
   Limits.pushout.inr (inclUnderlying E₂) (kernelUnderlying k)
 
 /-- The kernel-ideal section of a - h(b) for a compatible lift with π₁(a) = π₂(b). -/

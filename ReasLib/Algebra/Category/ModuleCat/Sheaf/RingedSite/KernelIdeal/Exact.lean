@@ -40,27 +40,27 @@ variable {A Q : Sheaf J CommRingCat.{w}} (π : A ⟶ Q)
 
 /-- The kernel ideal of `π`, viewed as an additive sheaf. -/
 abbrev underlyingAdditive : Sheaf J AddCommGrpCat.{w} :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).obj (sheaf π)
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (sheaf π)
 
 /-- The unit `A`-module viewed as an additive sheaf. -/
 abbrev underlyingUnit (A : Sheaf J CommRingCat.{w}) : Sheaf J AddCommGrpCat.{w} :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).obj (unitModule J A)
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (unitModule J A)
 
 /-- The target term of the kernel sequence after restricting scalars to `A` and forgetting the
 module structure. -/
 abbrev underlyingTarget : Sheaf J AddCommGrpCat.{w} :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).obj
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj
     ((SheafOfModules.pushforward (ringedSiteStructureMap π)).obj (unitModule J Q))
 
 /-- The inclusion of the kernel ideal after forgetting to additive sheaves. -/
 abbrev underlyingInclusion :
     underlyingAdditive π ⟶ underlyingUnit A :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).map (ι π)
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).map (ι π)
 
 /-- The underlying additive map of a morphism of commutative-ring sheaves. -/
 abbrev underlyingProjection :
     underlyingUnit A ⟶ underlyingTarget π :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).map (map π)
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).map (map π)
 
 end KernelIdeal
 

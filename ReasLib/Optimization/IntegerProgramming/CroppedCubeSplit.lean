@@ -80,13 +80,13 @@ private lemma split_dot_eq_int_half_of_mem_halfIntegralLayer
     {π : Fin n → ℤ}
     {x : Fin n → ℝ}
     (hx : x ∈ halfIntegralLayer n j) :
-    ∃ z : ℤ, split_dot π x = (z : ℝ) / 2 := by
+    ∃ z : ℤ, Int.realDotProduct π x = (z : ℝ) / 2 := by
   rw [mem_halfIntegralLayer_iff] at hx
   let coeff : Fin n → ℤ :=
     fun i ↦ if x i = (1 / 2 : ℝ) then π i else if x i = 1 then 2 * π i else 0
   refine ⟨∑ i : Fin n, coeff i, ?_⟩
   -- Each coordinate contributes either `0`, `π i / 2`, or `π i`.
-  rw [split_dot_eq_sum]
+  rw [Int.realDotProduct_eq_sum]
   calc
     ∑ i : Fin n, (π i : ℝ) * x i = ∑ i : Fin n, ((coeff i : ℝ) / 2) := by
       refine Finset.sum_congr rfl ?_
@@ -129,7 +129,7 @@ private lemma split_dot_eq_threshold_add_half_of_mem_strip
     {x : Fin n → ℝ}
     (hx : x ∈ halfIntegralLayer n j)
     (hxStrip : x ∈ split_strip π π0) :
-    split_dot π x = (π0 : ℝ) + (1 / 2 : ℝ) := by
+    Int.realDotProduct π x = (π0 : ℝ) + (1 / 2 : ℝ) := by
   rcases split_dot_eq_int_half_of_mem_halfIntegralLayer (π := π) hx with ⟨z, hz⟩
   rw [mem_split_strip_iff] at hxStrip
   -- Multiplying the strip inequalities by `2` pins down the unique odd integer in the strip.
@@ -157,7 +157,7 @@ private lemma split_dot_eq_threshold_add_half_of_mem_strip
   have hzEq : z = 2 * π0 + 1 := by
     omega
   calc
-    split_dot π x = (z : ℝ) / 2 := hz
+    Int.realDotProduct π x = (z : ℝ) / 2 := hz
     _ = (((2 * π0 + 1 : ℤ) : ℝ) / 2) := by rw [hzEq]
     _ = (π0 : ℝ) + (1 / 2 : ℝ) := by
           calc
@@ -177,12 +177,12 @@ private lemma split_dot_eq_int_of_half_coeff_zero
     {x : Fin n → ℝ}
     (hx : x ∈ halfIntegralLayer n j)
     (hhalfZero : ∀ i : Fin n, x i = (1 / 2 : ℝ) → π i = 0) :
-    ∃ z : ℤ, split_dot π x = z := by
+    ∃ z : ℤ, Int.realDotProduct π x = z := by
   rw [mem_halfIntegralLayer_iff] at hx
   let coeff : Fin n → ℤ := fun i ↦ if x i = 1 then π i else 0
   refine ⟨∑ i : Fin n, coeff i, ?_⟩
   -- Once the half-contributions vanish, only the `1`-coordinates remain in the sum.
-  rw [split_dot_eq_sum]
+  rw [Int.realDotProduct_eq_sum]
   calc
     ∑ i : Fin n, (π i : ℝ) * x i = ∑ i : Fin n, (coeff i : ℝ) := by
       refine Finset.sum_congr rfl ?_
@@ -217,7 +217,7 @@ private lemma exists_half_coordinate_nonzero_of_split_dot_eq_add_half
     {π0 : ℤ}
     {x : Fin n → ℝ}
     (hx : x ∈ halfIntegralLayer n (j + 1))
-    (hsplit : split_dot π x = (π0 : ℝ) + (1 / 2 : ℝ)) :
+    (hsplit : Int.realDotProduct π x = (π0 : ℝ) + (1 / 2 : ℝ)) :
     ∃ i : Fin n, x i = (1 / 2 : ℝ) ∧ π i ≠ 0 := by
   by_contra hnone
   have hhalfZero : ∀ i : Fin n, x i = (1 / 2 : ℝ) → π i = 0 := by
@@ -246,10 +246,10 @@ private lemma split_dot_rounding_updates
     {x : Fin n → ℝ}
     {j : Fin n}
     (hj : x j = (1 / 2 : ℝ)) :
-    split_dot π (Function.update x j 0) = split_dot π x - (π j : ℝ) / 2 ∧
-      split_dot π (Function.update x j 1) = split_dot π x + (π j : ℝ) / 2 := by
+    Int.realDotProduct π (Function.update x j 0) = Int.realDotProduct π x - (π j : ℝ) / 2 ∧
+      Int.realDotProduct π (Function.update x j 1) = Int.realDotProduct π x + (π j : ℝ) / 2 := by
   -- Isolate the `j`th summand once and reuse it for both updates.
-  rw [split_dot_eq_sum, split_dot_eq_sum, split_dot_eq_sum]
+  rw [Int.realDotProduct_eq_sum, Int.realDotProduct_eq_sum, Int.realDotProduct_eq_sum]
   have hxSum :
       ∑ k : Fin n, (π k : ℝ) * x k =
         (Finset.univ.erase j).sum (fun k ↦ (π k : ℝ) * x k) + (π j : ℝ) * x j := by
@@ -329,7 +329,7 @@ private lemma mem_split_hull_of_halfIntegralLayer_mem_strip
     (hxStrip : x ∈ split_strip π π0) :
     x ∈ Q^(π, π0) := by
   have hsplit :
-      split_dot π x = (π0 : ℝ) + (1 / 2 : ℝ) :=
+      Int.realDotProduct π x = (π0 : ℝ) + (1 / 2 : ℝ) :=
     split_dot_eq_threshold_add_half_of_mem_strip (π := π) hx hxStrip
   rcases exists_half_coordinate_nonzero_of_split_dot_eq_add_half
       (π := π) (π0 := π0) hx hsplit with ⟨i, hi, hpi_ne_zero⟩
@@ -353,7 +353,7 @@ private lemma mem_split_hull_of_halfIntegralLayer_mem_strip
         have hpiHalf : (1 / 2 : ℝ) ≤ (π i : ℝ) / 2 := by
           nlinarith
         calc
-          split_dot π (Function.update x i 0)
+          Int.realDotProduct π (Function.update x i 0)
               = (π0 : ℝ) + (1 / 2 : ℝ) - (π i : ℝ) / 2 := by
                   rw [hupdate.1, hsplit]
           _ ≤ (π0 : ℝ) := by
@@ -370,7 +370,7 @@ private lemma mem_split_hull_of_halfIntegralLayer_mem_strip
               = (π0 : ℝ) + (1 / 2 : ℝ) + (1 / 2 : ℝ) := by ring
           _ ≤ (π0 : ℝ) + (1 / 2 : ℝ) + (π i : ℝ) / 2 := by
                 gcongr
-          _ = split_dot π (Function.update x i 1) := by
+          _ = Int.realDotProduct π (Function.update x i 1) := by
                 rw [hupdate.2, hsplit]
       have hx0Hull :
           Function.update x i 0 ∈
@@ -393,7 +393,7 @@ private lemma mem_split_hull_of_halfIntegralLayer_mem_strip
               = (π0 : ℝ) + (1 / 2 : ℝ) - (-(1 / 2 : ℝ)) := by ring
           _ ≤ (π0 : ℝ) + (1 / 2 : ℝ) - (π i : ℝ) / 2 := by
                 nlinarith
-          _ = split_dot π (Function.update x i 0) := by
+          _ = Int.realDotProduct π (Function.update x i 0) := by
                 rw [hupdate.1, hsplit]
       have hx1Lower : Function.update x i 1 ∈ split_branch_lower Q π π0 := by
         rw [mem_split_branch_lower_iff]
@@ -403,7 +403,7 @@ private lemma mem_split_hull_of_halfIntegralLayer_mem_strip
         have hpiHalf : (π i : ℝ) / 2 ≤ -(1 / 2 : ℝ) := by
           nlinarith
         calc
-          split_dot π (Function.update x i 1)
+          Int.realDotProduct π (Function.update x i 1)
               = (π0 : ℝ) + (1 / 2 : ℝ) + (π i : ℝ) / 2 := by
                   rw [hupdate.2, hsplit]
           _ ≤ (π0 : ℝ) := by
@@ -432,15 +432,15 @@ theorem halfIntegralLayer_succ_subset_splitClosure
   by_cases hxStrip : x ∈ split_strip π.1 π0
   · exact mem_split_hull_of_halfIntegralLayer_mem_strip hprev hx hxStrip
   · have hxPrev : x ∈ Q := halfIntegralLayer_succ_subset_of_convex hQ hprev hx
-    by_cases hLower : split_dot π.1 x ≤ (π0 : ℝ)
+    by_cases hLower : Int.realDotProduct π.1 x ≤ (π0 : ℝ)
     · exact subset_convexHull ℝ _
         (Or.inl ((mem_split_branch_lower_iff).2 ⟨hxPrev, hLower⟩))
-    · have hgt : (π0 : ℝ) < split_dot π.1 x := by
+    · have hgt : (π0 : ℝ) < Int.realDotProduct π.1 x := by
         exact lt_of_not_ge hLower
-      have hnotUpperLt : ¬ split_dot π.1 x < (π0 : ℝ) + 1 := by
+      have hnotUpperLt : ¬ Int.realDotProduct π.1 x < (π0 : ℝ) + 1 := by
         intro hlt
         exact hxStrip ((mem_split_strip_iff).2 ⟨hgt, hlt⟩)
-      have hUpper : (π0 : ℝ) + 1 ≤ split_dot π.1 x := not_lt.mp hnotUpperLt
+      have hUpper : (π0 : ℝ) + 1 ≤ Int.realDotProduct π.1 x := not_lt.mp hnotUpperLt
       exact subset_convexHull ℝ _
         (Or.inr ((mem_split_branch_upper_iff).2 ⟨hxPrev, hUpper⟩))
 

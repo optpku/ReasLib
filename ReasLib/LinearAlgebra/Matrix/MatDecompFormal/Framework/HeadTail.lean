@@ -24,6 +24,7 @@ induction step.
 
 ## Main definitions
 
+* `TailIdx`: the indices other than the minimum.
 * `headElem`: the minimum element of `α`.
 * `headTailEquiv`: equivalence `α ≃ Unit ⊕ { a // a ≠ headElem }`.
 * `headTailLexEquiv`: order-preserving variant using the lexicographic sum `⊕ₗ`.
@@ -48,6 +49,10 @@ variable {α : Type*} [Fintype α] [LinearOrder α] [Nonempty α]
 
 /-- The minimum element of `α`, taken over the full `Finset.univ`. -/
 noncomputable def headElem : α := Finset.min' Finset.univ Finset.univ_nonempty
+
+/-- The tail of a nonempty finite linear order, obtained by deleting its least element. -/
+abbrev TailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
+  { i : ι // i ≠ headElem (α := ι) }
 
 /-- Every element of `α` is at least `headElem`. -/
 lemma headElem_le (a : α) : headElem (α := α) ≤ a := by
@@ -79,12 +84,12 @@ noncomputable def headSubtypeOrderIsoUnit :
 /-- Split `α` into its head element and the remaining tail:
 `α ≃ Unit ⊕ { a : α // a ≠ headElem }`. -/
 noncomputable def headTailEquiv :
-    α ≃ Unit ⊕ { a : α // a ≠ headElem (α := α) } :=
+    α ≃ Unit ⊕ TailIdx α :=
   Equiv.sumComplUnit (headElem (α := α))
 
 /-- Removing the minimum from a nonempty finite linear order strictly decreases its cardinality. -/
-theorem headTail_card_lt [Fintype { a : α // a ≠ headElem (α := α) }] :
-    Fintype.card { a : α // a ≠ headElem (α := α) } < Fintype.card α :=
+theorem headTail_card_lt [Fintype (TailIdx α)] :
+    Fintype.card (TailIdx α) < Fintype.card α :=
   Fintype.card_subtype_lt (x := headElem (α := α)) (by simp)
 
 /-- The plain head-tail split sends the minimum to the left summand. -/
@@ -96,7 +101,7 @@ theorem headTail_card_lt [Fintype { a : α // a ≠ headElem (α := α) }] :
 
 /-- The plain head-tail split sends an element of the tail to the right summand. -/
 @[simp] theorem headTailEquiv_apply_tail
-    (x : { a : α // a ≠ headElem (α := α) }) :
+    (x : TailIdx α) :
     headTailEquiv (α := α) x = Sum.inr x := by
   simp [headTailEquiv]
 
@@ -108,7 +113,7 @@ theorem headTail_card_lt [Fintype { a : α // a ≠ headElem (α := α) }] :
 
 /-- The inverse plain head-tail split sends the right summand to its underlying element. -/
 @[simp] theorem headTailEquiv_symm_apply_inr
-    (x : { a : α // a ≠ headElem (α := α) }) :
+    (x : TailIdx α) :
     (headTailEquiv (α := α)).symm (Sum.inr x) = x := by
   simp [headTailEquiv]
 
@@ -137,8 +142,8 @@ noncomputable def sumToLexEquiv (β γ : Type*) : β ⊕ γ ≃ β ⊕ₗ γ := 
 where `Unit` carries the head (minimum) element and the right summand carries
 the tail, ordered lexicographically. -/
 noncomputable def headTailLexEquiv :
-    α ≃ Unit ⊕ₗ { a : α // a ≠ headElem (α := α) } :=
-  (headTailEquiv (α := α)).trans (sumToLexEquiv Unit { a : α // a ≠ headElem (α := α) })
+    α ≃ Unit ⊕ₗ TailIdx α :=
+  (headTailEquiv (α := α)).trans (sumToLexEquiv Unit (TailIdx α))
 
 /-- The lexicographic head-tail split sends the minimum to the left summand. -/
 @[simp] theorem headTailLexEquiv_apply_head :
@@ -147,7 +152,7 @@ noncomputable def headTailLexEquiv :
 
 /-- The lexicographic head-tail split sends an element of the tail to the right summand. -/
 @[simp] theorem headTailLexEquiv_apply_tail
-    (x : { a : α // a ≠ headElem (α := α) }) :
+    (x : TailIdx α) :
     headTailLexEquiv (α := α) x = Sum.inrₗ x := by
   simp [headTailLexEquiv, sumToLexEquiv]
 
@@ -158,7 +163,7 @@ noncomputable def headTailLexEquiv :
 
 /-- The inverse lexicographic head-tail split sends the right summand to its underlying element. -/
 @[simp] theorem headTailLexEquiv_symm_apply_inr
-    (x : { a : α // a ≠ headElem (α := α) }) :
+    (x : TailIdx α) :
     (headTailLexEquiv (α := α)).symm (Sum.inrₗ x) = x := by
   rfl
 

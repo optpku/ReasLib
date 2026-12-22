@@ -105,7 +105,7 @@ theorem orientedWitness_self (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterv
   have hbase' : P.S.scalar 0 P.basepoint = 1 := scalar_zero_base_eq_one P hbase
   have hQpos : 0 < P.S.scalar 0 P.basepoint := by rw [hbase']; norm_num
   let K : Set P.M :=
-    riemannianClosedBallOf (I := I3) (P.S.base.metric 0) P.basepoint (modelRadius delta)
+    riemannianClosedBallOf (I := I3) (P.S.base.metric 0) P.basepoint (Real.invSqrt delta)
   refine ⟨{ eps_pos := hdelta
             eps_lt_one := hdelta1
             time_mem := by simp only [ancientTimeInterval_carrier, Set.mem_Iic]; exact le_rfl
@@ -133,7 +133,7 @@ theorem orientedWitness_self (P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterv
     exact Function.bijective_id
   exact ⟨hbij, preservesTangentOrientationAt_refl o y hbij⟩
 
-theorem kappa_canonical_neighborhood_of_buffered_canonical_pullback :
+theorem kappa_canonical_neighborhood :
     ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
       ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
         ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
@@ -148,14 +148,5 @@ theorem kappa_canonical_neighborhood_of_buffered_canonical_pullback :
   exact hdelta (M := P.M) (D := ancientTimeInterval) (S := P.S) P.isSolution
     (o := o) (x := P.basepoint) (t := 0) (fun _ hs => hs.2)
     (orientedWitness_self P hanc hbase o hd hd1)
-
-theorem kappa_canonical_neighborhood :
-    ∃ epsCan : ℝ, 0 < epsCan ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsCan →
-      ∃ C1 C2 : ℝ, 1 ≤ C1 ∧ 1 ≤ C2 ∧ ∀ kappa : ℝ, 0 < kappa →
-        ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-          IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
-          TangentOrientationSection P.M →
-            Nonempty (CanonicalWitness P.S eps C1 C2 P.basepoint 0) :=
-  kappa_canonical_neighborhood_of_buffered_canonical_pullback
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

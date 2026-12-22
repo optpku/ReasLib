@@ -166,7 +166,7 @@ theorem exists_spliceSquare_cyclic :
       norm_num [fourSpokeModelLeaf]
 
 theorem boundaryComplex_space_of_space_eq_spliceSquare
-    (Pc : Geometry.SimplicialComplex ℝ (ℝ × ℝ)) [Finite Pc.faces] (hPc : Pc.space = spliceSquare) :
+    (Pc : Geometry.SimplicialComplex ℝ (ℝ × ℝ)) [Finite Pc.faces] (hPc : Pc.space = Set.symmetricUnitSquare) :
     (boundaryComplex 2 Pc).space = spliceSquareBoundary := by
   classical
   have hball : IsPLBall (1 + 1) Pc.space := by

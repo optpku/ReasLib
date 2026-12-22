@@ -70,7 +70,7 @@ lemma singletonActiveFace_subset_of_intrinsicInterior_tight
       -- Local instance justification (torsor witness): the relative-interior witness supplies a
       -- base point for the affine-span subtype used by homotheties.
       -- Local instance justification (proof-local temporary data): The chosen point xAff witnesses nonemptiness of the affine span of this facet.
-      letI : Nonempty ↥(affineSpan ℝ Fj) := ⟨xAff⟩
+      let : Nonempty ↥(affineSpan ℝ Fj) := ⟨xAff⟩
       have hyAff_mem : y ∈ affineSpan ℝ Fj := subset_affineSpan ℝ Fj hy
       let yAff : affineSpan ℝ Fj := ⟨y, hyAff_mem⟩
       have hhom :
@@ -311,7 +311,7 @@ lemma subset_extreme_of_intrinsicInterior_mem
   intro y hyF
   rcases mem_intrinsicInterior.mp hxF with ⟨xAff, hxAffInterior, hxAff_eq⟩
   -- Local instance justification (proof-local temporary data): The intrinsic-interior representative supplies the affine-span torsor witness needed for homothety.
-  letI : Nonempty ↥(affineSpan ℝ F) := ⟨xAff⟩
+  let : Nonempty ↥(affineSpan ℝ F) := ⟨xAff⟩
   have hyAff_mem : y ∈ affineSpan ℝ F := subset_affineSpan ℝ F hyF
   let yAff : affineSpan ℝ F := ⟨y, hyAff_mem⟩
   have hhom :
@@ -360,7 +360,7 @@ lemma isFacetOf_eq_of_subset_of_is_polyhedron
   have hG_facet : is_facet (primal_feasible_region A b) G :=
     isFacet_of_nonempty_finrank_direction_affineSpan_add_one_eq
       A b G hG.2.1 hG.1 hG.2.2
-  exact (is_facet_maximal hF_facet (is_facet_to_is_proper_face hG_facet) hFG).symm
+  exact (is_facet_maximal hF_facet hG_facet.isProper hFG).symm
 
 /-- Averaging a point outside a facet with a point in the facet's
 intrinsic interior gives a point in the ambient interior of a full-dimensional polyhedron. -/
@@ -473,7 +473,6 @@ lemma midpoint_memInterior_of_mem_notMem_facet
       simpa using hzImp
   change midpoint ℝ x y ∈ interior (primal_feasible_region A b)
   rwa [hK_eq_remaining]
-
 
 /-- Every frontier point of a closed full-dimensional polyhedron belongs
 to a facet in the canonical `IsFacetOf` sense. -/
@@ -595,5 +594,5 @@ lemma facetInteriorWitnesses_convexIndependent
       have hji : j = i := hFinj (Subtype.ext hFji)
       exact hj.2 hji
   have hziDiff : z i ∈ K \ (F i).1 :=
-    convexHull_min hgenerators (IsExtreme.convex_diff hconv (F i).2.2.1.isExtreme) hzi
+    convexHull_min hgenerators (IsExtreme.convex_sdiff hconv (F i).2.2.1.isExtreme) hzi
   exact hziDiff.2 (intrinsicInterior_subset (hz i))

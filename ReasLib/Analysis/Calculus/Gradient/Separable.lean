@@ -54,7 +54,7 @@ theorem hasFDerivAt_sum_single_comp_coordinate (g : ι → ℝ → ℝ) (a : ι 
         (fun y : EuclideanSpace ℝ ι ↦ single i (g i (y i))) := by
     funext y
     ext j
-    by_cases hj : j = i <;> simp [PiLp.smul_apply, PiLp.single_apply, hj]
+    by_cases hj : j = i <;> simp [PiLp.smul_apply, hj]
   rw [← hsingle]
   exact ((h i).comp_hasFDerivAt x
     (PiLp.hasFDerivAt_apply (p := 2) (𝕜 := ℝ) (E := fun _ : ι ↦ ℝ) x i)).smul_const

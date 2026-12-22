@@ -134,20 +134,11 @@ noncomputable def roundQuotientUC
       (orth_rep_of_iso (E := E) (n := n) φ
         (Nat.pos_of_ne_zero (NeZero.ne n)) hone hmul hiso)
   let proj : sphere (0 : E) 1 → Q := UniversalCover.proj ∘ d
-  have hprojSurj :
-      Function.Surjective (UniversalCover.proj : UniversalCover Q → Q) := by
-    let : PathConnectedSpace Q :=
-      PathConnectedSpace.of_locallyPathConnectedSpace
-    intro x
-    let γ : Path (default : Q) x :=
-      PathConnectedSpace.somePath default x
-    exact ⟨⟨x, Path.Homotopic.Quotient.mk γ⟩, rfl⟩
-  have hsurj : Function.Surjective proj :=
-    hprojSurj.comp d.surjective
-  have hloc :
-      IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj := by
-    exact isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := 𝓡 n) (M := Q))
-      d.isLocalDiffeomorph
+  have hsurj : Function.Surjective proj := by
+    let : PathConnectedSpace Q := PathConnectedSpace.of_locallyPathConnectedSpace
+    exact (UniversalCover.proj_surjective (X := Q)).comp d.surjective
+  have hloc : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj :=
+    UniversalCover.proj_comp_localDiffeo d
   letI : CompactSpace (UniversalCover Q) := d.toHomeomorph.compactSpace
   letI : Finite (FundamentalGroup Q (default : Q)) :=
     UniversalCover.finite_pi1_of_uc

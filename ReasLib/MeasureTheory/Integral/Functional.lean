@@ -119,6 +119,7 @@ lemma MeasureTheory.Lp.aestronglyMeasurable_ereal_toReal_comp {p : ENNReal}
 
 namespace pointwiseIntegralFunctional
 
+omit [MeasurableSpace H] [BorelSpace H] in
 /-- Evaluating an `L²` convex combination agrees almost everywhere
 with the pointwise convex combination. -/
 private lemma convex_combo_apply_ae
@@ -284,6 +285,7 @@ private lemma convex_combo_branch_condition
       hθ_real_le hupper_ae hθ_int hupper_int
   exact ⟨hz_int, hz_fin⟩
 
+omit [MeasurableSpace H] [NormedSpace ℝ H] [BorelSpace H] in
 /-- After all three points lie in the integral branch, integrating the
 pointwise convexity estimate yields the global convexity estimate. -/
 private lemma integral_convex_bound

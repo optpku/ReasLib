@@ -11,6 +11,7 @@ module
 public import Mathlib.Algebra.Category.Grp.Ulift
 public import ReasLib.Topology.Presheaf.Cech.Refinement
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Čech cohomology as an open-cover refinement colimit
@@ -34,12 +35,9 @@ namespace TopCat.Presheaf.Cech.Colimit
 
 variable {X : TopCat.{u}}
 
-/-- The universe lift used before taking a colimit over indexed open covers. -/
-@[stacks 09UZ "universe lift for open-cover Cech cohomology"]
-abbrev universeLift.{s} : AddCommGrpCat.{s} ⥤ AddCommGrpCat.{s + 1} :=
-  AddCommGrpCat.uliftFunctor.{s + 1, s}
+add_to_stacks 09UZ "universe lift for open-cover Cech cohomology" AddCommGrpCat.uliftFunctor
 
-/-- Postcomposition by `universeLift` on functors of the coefficient presheaf. -/
+/-- Postcomposition by `AddCommGrpCat.uliftFunctor` on functors of the coefficient presheaf. -/
 @[stacks 09UZ "coefficient lift for open-cover Cech cohomology"]
 abbrev coefficientLift :
     (X.Presheaf AddCommGrpCat.{max u v w} ⥤ AddCommGrpCat.{max u v w}) ⥤
@@ -48,7 +46,7 @@ abbrev coefficientLift :
   (Functor.whiskeringRight
     (X.Presheaf AddCommGrpCat.{max u v w}) AddCommGrpCat.{max u v w}
     AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)}).obj
-      universeLift.{max u v w}
+      AddCommGrpCat.uliftFunctor.{max (u + 1) (v + 1) (w + 1), max u v w}
 
 namespace cohomologyFunctor
 

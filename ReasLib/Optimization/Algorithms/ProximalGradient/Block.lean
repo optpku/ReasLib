@@ -371,16 +371,6 @@ theorem toRandomizedBlockProximalGradientAssumptions
 
 end BlockProximalGradientAssumptions
 
-/-- Smooth block proximal-gradient assumptions imply the block proximal-gradient problem laws. -/
-theorem instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions
-    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
-    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
-    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
-    {Lf : NNReal} {Li : (i : ι) → Set.Ioi (0 : ℝ)}
-    (h : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li) :
-    IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li :=
-  h.toIsBlockProximalGradientProblem
-
 namespace IsBlockProximalGradientProblem
 
 /-- The canonical one-block proximal-gradient update attached to a block proximal-gradient problem.
@@ -481,7 +471,7 @@ theorem prox_point_mem_effective_domain
   apply lt_top_iff_ne_top.mpr
   intro htop
   have hlt := mem_effective_domain.mp hfinite
-  simpa [Pi.smul_apply, smul_eq_mul, htop, EReal.coe_mul_top_of_pos invM.2] using hlt
+  simp [Pi.smul_apply, smul_eq_mul, htop, EReal.coe_mul_top_of_pos invM.2] at hlt
 
 /-- Replacing one block by the problem-level prox point preserves the effective domain of the
 block-separable regularizer. -/
@@ -540,7 +530,8 @@ theorem f_effective_domain_nonempty
     {Li : (i : ι) → Set.Ioi (0 : ℝ)}
     (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li) :
     (effective_domain f).Nonempty := by
-  rcases (separableSum_proper g h.block_g_proper).effective_domain_nonempty with ⟨x, hx⟩
+  rcases (separableSum_proper g (hf_proper := h.block_g_proper)).effective_domain_nonempty with
+    ⟨x, hx⟩
 
   exact ⟨x, interior_subset (h.g_effective_domain_subset_interior_f_effective_domain hx)⟩
 
@@ -591,16 +582,6 @@ theorem f_proper
     IsProperExtendedRealFunction f := by
   refine ⟨h.f_ne_bot, h.f_effective_domain_nonempty⟩
 
-/-- The smooth term of a block proximal-gradient problem is proper. -/
-theorem instIsProperExtendedRealFunctionOfIsBlockProximalGradientProblem
-    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
-    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
-    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
-    {Li : (i : ι) → Set.Ioi (0 : ℝ)}
-    (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li) :
-    IsProperExtendedRealFunction f :=
-  h.f_proper
-
 end IsBlockProximalGradientProblem
 
 namespace BlockProximalGradientAssumptions
@@ -621,7 +602,7 @@ theorem toIsCompositeSmoothMinimizationProblem
 
   refine
     { f_ne_bot := h.f_ne_bot
-      g_proper := separableSum_proper g h.block_g_proper
+      g_proper := separableSum_proper g (hf_proper := h.block_g_proper)
       f_closed := h.f_closed
       g_closed := separableSum_closed g h.block_g_closed
       g_convex := separableSum_convex g h.block_g_proper h.block_g_convex
@@ -644,18 +625,6 @@ theorem separableSum_proper
       BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li) :
     IsProperExtendedRealFunction (separableSum g) :=
   (toIsCompositeSmoothMinimizationProblem h).g_proper
-
-/-- The aggregate regularizer `separableSum g` is proper under the block proximal-gradient assumptions.
--/
-theorem instProperSeparableSum
-    {f : ((i : ι) → Ei i) → EReal} {g : (i : ι) → Ei i → EReal}
-    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
-    {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ}
-    {Lf : NNReal} {Li : (i : ι) → Set.Ioi (0 : ℝ)}
-    (h :
-      BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li) :
-    IsProperExtendedRealFunction (separableSum g) :=
-  h.separableSum_proper
 
 /-- The induced aggregate regularizer `x ↦ ∑ i, g_i(x_i)` is lower semicontinuous. -/
 theorem separableSum_closed
@@ -798,7 +767,6 @@ theorem f_toReal_differentiableOn_interior_effective_domain
   exact (hsmooth.1 x hx).differentiableWithinAt
 
 end BlockProximalGradientAssumptions
-
 
 namespace BlockProximalGradient
 
@@ -948,16 +916,7 @@ lemma block_partial_gradient_mapping_support_ineq_real
       block_partial_gradient_mapping g block_gradient hg_proper hg_closed hg_convex L i x =
         (L : ℝ) • (x i - Tpoint) := by
     -- Use the defining residual formula for the Chapter 11 block gradient mapping.
-    simpa [Tpoint] using
-      (block_partial_gradient_mapping_def
-        g
-        block_gradient
-        hg_proper
-        hg_closed
-        hg_convex
-        L
-        x
-        i)
+    simp [Tpoint]
   have hz :
       z - Tpoint =
         (1 / (L : ℝ)) •
@@ -1209,8 +1168,6 @@ theorem block_partial_gradient_mapping_norm_div_stepsize_antitone
   (block_partial_gradient_mapping_norm_ratio_bounds
     (g := g) (block_gradient := block_gradient) (hg_proper := hg_proper)
     (hg_closed := hg_closed) (hg_convex := hg_convex) (i := i) hL x).2
-
-
 
 section
 

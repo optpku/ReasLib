@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Derivat
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
 
 set_option autoImplicit false
 noncomputable section
@@ -27,21 +28,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem nativeFrame_chart_expansion (x₀ : M) {x : M}
-    (hx : x ∈ coordinateFrameSet (I := I) x₀) (i : CoordinateIdx (𝕜 := ℝ) E) :
-    coordinateFrameAt (I := I) x₀ i x = ∑ j : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((Module.finBasis ℝ E) i) j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x := by
-  let e := trivializationAt E (TangentSpace I) x₀
-  have he : coordinateFrameAt (I := I) x₀ i x = e.symmL ℝ x ((Module.finBasis ℝ E) i) := by
-    change e.localFrame (Module.finBasis ℝ E) i x = _
-    rw [e.localFrame_apply_of_mem_baseSet (b := Module.finBasis ℝ E) hx]
-    unfold Bundle.Trivialization.basisAt
-    rw [Module.Basis.map_apply, e.symmL_apply hx]
-    rfl
-  rw [he]
-  conv_lhs => rw [← (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr ((Module.finBasis ℝ E) i), map_sum]
-  exact Finset.sum_congr rfl fun j _ => by rw [map_smul]; rfl
 
 variable [CompleteSpace E] [T2Space M] [I.Boundaryless]
 variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
@@ -73,8 +59,8 @@ theorem metricFrameComponents_contMDiffOn (x₀ : M)
   intro p hp
   change (g p.1).inner p.2 (coordinateFrameAt (I := I) x₀ (idx 0) p.2)
     (coordinateFrameAt (I := I) x₀ (idx 1) p.2) = _
-  rw [nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2),
-    nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2)]
+  rw [Internal.nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2),
+    Internal.nativeFrame_chart_expansion x₀ (chartLeviCivitaGoodSet_mem_baseSet hp.2)]
   simp only [map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply, smul_apply, smul_eq_mul,
     Finset.mul_sum]
   rw [Finset.sum_comm]

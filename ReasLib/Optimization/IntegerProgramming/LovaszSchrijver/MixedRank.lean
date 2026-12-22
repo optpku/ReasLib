@@ -101,7 +101,7 @@ theorem iterate_subset_convexHull_mixedBinaryPointsOn
     (Fin.appendEquiv n n).symm '' ((lovasz_schrijver_N^[t]) ((Fin.appendEquiv n n) '' P)) ⊆
       convexHull ℝ (mixedBinaryPointsOn P I) := by
   let e : MixedRealPoint n n ≃ₗ[ℝ] (Fin (n + n) → ℝ) :=
-    (Fin.appendEquiv (α := ℝ) n n).toLinearEquiv isLinearMap_appendEquiv
+    (Fin.appendEquiv (α := ℝ) n n).toLinearEquiv Fin.isLinearMap_appendEquiv
   let Q : Set (Fin (n + n) → ℝ) := Fin.appendEquiv n n '' P
   let hp : n ≤ n + n := Nat.le_add_right n n
   have hQ_polytope : Q.IsPolytope ℝ := by

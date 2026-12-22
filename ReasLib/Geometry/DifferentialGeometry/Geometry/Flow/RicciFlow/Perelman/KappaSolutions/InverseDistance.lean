@@ -91,16 +91,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedDistanceLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedDistanceLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedDistanceLimitSmooth : IsManifold I ∞ L.M := L.smooth
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
 
-local instance pointedDistanceLimitTermTopology (k : ℕ) :
-    TopologicalSpace (X.obj (subseq k)).M := (X.obj (subseq k)).topology
-local instance pointedDistanceLimitTermCharted (k : ℕ) :
-    ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-local instance pointedDistanceLimitTermSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [I.Boundaryless] in

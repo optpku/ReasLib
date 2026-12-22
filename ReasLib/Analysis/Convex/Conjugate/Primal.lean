@@ -50,7 +50,7 @@ scoped[ConvexAnalysis] postfix:max "⋆" => fenchelDual
 `s` and `x` minus the embedded value `f x`, computed in `EReal`. -/
 public theorem fenchelDual_apply (f : E → WithTop ℝ) (s : E) :
     fenchelDual f s = ⨆ x : E, (inner ℝ s x : EReal) - withTopToEReal (f x) := by
-  rw [fenchelDual, conjugate_function_primal_apply, conjugate_function_apply, sSup_range] <;>
+  rw [fenchelDual, conjugate_function_primal_apply, conjugate_function_apply, sSup_range];
     simp [InnerProductSpace.toDualMap_apply_apply]
 
 open scoped ConvexAnalysis WithTopConvexAnalysis

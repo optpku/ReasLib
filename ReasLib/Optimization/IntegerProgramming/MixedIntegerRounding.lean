@@ -42,51 +42,6 @@ above the two consecutive integer levels bracketing the cut.
 
 namespace ReasLib.Optimization.IntegerProgramming.MixedIntegerRounding
 
-private lemma integerGap_mul_oneSubFract_le
-    (β : ℝ) (z : ℤ) (y : ℝ)
-    (hy : 0 ≤ y)
-    (hzy : (z : ℝ) - y ≤ β) :
-    ((z : ℝ) - (⌊β⌋ : ℝ)) * (1 - Int.fract β) ≤ y := by
-  have hdenPos : 0 < 1 - Int.fract β := by
-    linarith [Int.fract_lt_one β]
-  by_cases hz : z ≤ ⌊β⌋
-  · -- Below the floor, the scaled gap is nonpositive and hence bounded by `y`.
-    have hzReal : (z : ℝ) ≤ (⌊β⌋ : ℝ) := by
-      exact_mod_cast hz
-    have hgapNonpos : (z : ℝ) - (⌊β⌋ : ℝ) ≤ 0 := by
-      linarith
-    have hscaledNonpos :
-        ((z : ℝ) - (⌊β⌋ : ℝ)) * (1 - Int.fract β) ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg hgapNonpos hdenPos.le
-    exact hscaledNonpos.trans hy
-  · -- Above the floor, the integral gap is at least one and absorbs the fractional part.
-    have hgapOne : (1 : ℝ) ≤ (z : ℝ) - (⌊β⌋ : ℝ) := by
-      have hfloorSucc : ⌊β⌋ + 1 ≤ z :=
-        Int.add_one_le_iff.mpr (lt_of_not_ge hz)
-      have hfloorSuccReal : (⌊β⌋ : ℝ) + 1 ≤ (z : ℝ) := by
-        exact_mod_cast hfloorSucc
-      linarith
-    have hfractProductNonneg :
-        0 ≤ Int.fract β * ((z : ℝ) - (⌊β⌋ : ℝ) - 1) :=
-      mul_nonneg (Int.fract_nonneg β) (sub_nonneg.mpr hgapOne)
-    nlinarith [Int.floor_add_fract β]
-
-private lemma mixedIntegerStrip_cut_validOn
-    (β : ℝ) {p : ℝ × ℝ}
-    (hp : p ∈ mixedIntegerStrip β) :
-    p.1 - p.2 / (1 - Int.fract β) ≤ (⌊β⌋ : ℝ) := by
-  -- Replace the integral first coordinate by its witness and divide the scaled gap.
-  rw [mem_mixedIntegerStrip_iff] at hp
-  rcases hp with ⟨⟨z, hz⟩, hy, hzy⟩
-  rw [← hz] at hzy ⊢
-  have hdenPos : 0 < 1 - Int.fract β := by
-    linarith [Int.fract_lt_one β]
-  have hscaled := integerGap_mul_oneSubFract_le β z p.2 hy hzy
-  have hgapDiv :
-      (z : ℝ) - (⌊β⌋ : ℝ) ≤ p.2 / (1 - Int.fract β) :=
-    (le_div_iff₀ hdenPos).mpr hscaled
-  linarith
-
 private lemma convex_mixedIntegerStripRelaxation (β : ℝ) :
     Convex ℝ
       {p : ℝ × ℝ |
@@ -319,7 +274,7 @@ public theorem convexHull_explicitMixedIntegerStrip_eq
     refine convexHull_min ?_ (convex_mixedIntegerStripRelaxation β)
     intro p hp
     have hmem := (mem_mixedIntegerStrip_iff.mp hp)
-    exact ⟨hmem.2.2, mixedIntegerStrip_cut_validOn β hp, hmem.2.1⟩
+    exact ⟨hmem.2.2, ReasLib.Optimization.IntegerProgramming.mixedIntegerStrip_cut_validOn β hp, hmem.2.1⟩
   · -- The three-region interpolation lemma supplies the reverse inclusion.
     exact mixedIntegerStripRelaxation_subset_convexHull β
 

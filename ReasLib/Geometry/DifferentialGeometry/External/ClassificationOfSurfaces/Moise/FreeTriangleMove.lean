@@ -1003,7 +1003,7 @@ theorem exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
     rw [hq]
     exact hE1
 
-private theorem exists_pos_uniform_finset {α : Type*}
+protected theorem Internal.exists_pos_uniform_finset {α : Type*}
     (s : Finset α) (P : α → ℝ → Prop)
     (hP : ∀ x ∈ s, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P x δ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ s, ∀ δ : ℝ, 0 < δ → δ < ε → P x δ := by
@@ -1054,7 +1054,7 @@ theorem exists_supported_triangle_push_fixing_boundaryCarrier
     have heData := Finset.mem_erase.mp he
     exact M.exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       T k htrace e (M.mem_allBoundaryEdges_iff.mp heData.2) heData.1
-  obtain ⟨εB, hεB, hpatchB⟩ := exists_pos_uniform_finset movingEdges P hlocal
+  obtain ⟨εB, hεB, hpatchB⟩ := Internal.exists_pos_uniform_finset movingEdges P hlocal
   let δ := min εU εB / 2
   have hδ : 0 < δ := by
     dsimp [δ]

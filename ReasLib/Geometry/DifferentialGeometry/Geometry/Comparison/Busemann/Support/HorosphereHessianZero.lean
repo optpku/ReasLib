@@ -78,26 +78,6 @@ private theorem nonpos_of_monotone_of_energy_decay
   have hle : (b - a) * c ^ 2 ≤ 0 := ge_of_tendsto hlim hlower
   exact not_le_of_gt (mul_pos (sub_pos.mpr hab) (sq_pos_of_pos hc)) hle
 
-private theorem bilin_eq_zero_of_nonpos_of_trace_zero
-    {V : Type*} [AddCommGroup V] [Module ℝ V] {ι : Type*} [Fintype ι]
-    (b : Module.Basis ι ℝ V) (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
-    (hs : ∀ v w, B v w = B w v) (hn : ∀ v, B v v ≤ 0)
-    (ht : ∑ i, B (b i) (b i) = 0) : B = 0 := by
-  classical
-  have hd (i : ι) : B (b i) (b i) = 0 :=
-    (Finset.sum_eq_zero_iff_of_nonpos (fun i _ => hn (b i))).mp ht i (Finset.mem_univ i)
-  have hc (i j : ι) : B (b i) (b j) = 0 := by
-    have hp := hn (b i + b j)
-    have hm := hn (b i - b j)
-    simp only [map_add, LinearMap.add_apply, map_sub, LinearMap.sub_apply] at hp hm
-    rw [hd i, hd j, hs (b j) (b i)] at hp hm
-    linarith
-  apply b.ext
-  intro i
-  apply b.ext
-  intro j
-  simpa only [LinearMap.zero_apply] using hc i j
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -224,7 +204,7 @@ theorem tendsto_lineDistanceSupport_hessian_zero
     apply le_of_tendsto (hp z z)
     filter_upwards [eventually_gt_atTop s] with R hR
     exact lineDistanceSupport_hessian_nonpos (I := I) g hEnorm hRic p u hu hiso s R hR z
-  have hzero : L = 0 := bilin_eq_zero_of_nonpos_of_trace_zero b L hsym hnonpos (htrace b hON)
+  have hzero : L = 0 := Internal.bilin_eq_zero_of_nonpos_of_trace_zero b L hsym hnonpos (htrace b hON)
   constructor
   · simpa only [hzero, LinearMap.zero_apply] using hp v w
   · simpa only [hzero, LinearMap.zero_apply, neg_zero] using hm v w

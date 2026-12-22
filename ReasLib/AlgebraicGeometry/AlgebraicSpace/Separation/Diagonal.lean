@@ -35,7 +35,7 @@ private theorem diagonal_isPullback_diag {S : Scheme.{u}}
     {F G : (Over S)ᵒᵖ ⥤ Type u} (f : F ⟶ G) :
     IsPullback (𝟙 F) (pullback.diagonal f) (Limits.diag F)
       (prod.lift (pullback.fst f f) (pullback.snd f f)) := by
-  haveI : Mono (prod.lift (pullback.fst f f) (pullback.snd f f)) := by
+  have : Mono (prod.lift (pullback.fst f f) (pullback.snd f f)) := by
     constructor
     intro W a b h
     apply pullback.hom_ext
@@ -48,7 +48,7 @@ private theorem diagonal_isPullback_diag {S : Scheme.{u}}
 private theorem diagonal_presheaf_of_diag {S : Scheme.{u}}
     {F G : (Over S)ᵒᵖ ⥤ Type u} (f : F ⟶ G) {P : MorphismProperty (Over S)}
     (h : P.presheaf (Limits.diag F)) : P.presheaf (pullback.diagonal f) := by
-  letI := MorphismProperty.relative_isStableUnderBaseChange P (F := yoneda)
+  let := MorphismProperty.relative_isStableUnderBaseChange P (F := yoneda)
   exact MorphismProperty.of_isPullback (diagonal_isPullback_diag f) h
 
 /-- The diagonal of an algebraic space over a scheme is representably a monomorphism. -/
@@ -57,8 +57,8 @@ theorem monomorphisms_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
     (MorphismProperty.over (MorphismProperty.monomorphisms Scheme.{u})).presheaf (diag F) := by
   refine ⟨F.representableDiagonal, ?_⟩
   intro U V ξ fst snd sq
-  haveI : Mono (yoneda.map snd) := sq.mono_snd_of_mono
-  haveI : Mono snd := yoneda.mono_of_mono_map inferInstance
+  have : Mono (yoneda.map snd) := sq.mono_snd_of_mono
+  have : Mono snd := yoneda.mono_of_mono_map inferInstance
   exact inferInstanceAs (Mono snd.left)
 
 /-- The diagonal of an algebraic space over a scheme is representably separated. -/
@@ -68,7 +68,7 @@ theorem isSeparated_diag {S : Scheme.{u}} (F : AlgebraicSpace S) :
         MorphismProperty Scheme.{u})).presheaf (diag F) := by
   refine ⟨F.representableDiagonal, ?_⟩
   intro U V ξ fst snd sq
-  haveI : Mono snd.left := (monomorphisms_diag F).property ξ fst snd sq
+  have : Mono snd.left := (monomorphisms_diag F).property ξ fst snd sq
   exact inferInstanceAs (AlgebraicGeometry.IsSeparated snd.left)
 
 /-- The relative diagonal of a morphism of algebraic spaces over a scheme is representable
@@ -109,7 +109,7 @@ instance instIsClosedImmersion_pullbackDiagonal {S : Scheme.{u}}
       inv := sq.isoPullback.hom
       hom_inv_id := sq.isoPullback.inv_hom_id
       inv_hom_id := sq.isoPullback.hom_inv_id }
-  letI : IsIso e.hom := e.isIso_hom
+  let : IsIso e.hom := e.isIso_hom
   have hfst : e.hom ≫ pullback.fst (C := (Over S)ᵒᵖ ⥤ Type u) f f =
       (pullback.fst f f : pullback f f ⟶ X) :=
     sq.isoPullback_inv_fst

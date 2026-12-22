@@ -125,9 +125,8 @@ theorem ofActionAssociativity {B : Scheme.{u}} (G : Grp (Over B))
           actionComposition G X := by
   intro T a b d h_ab h_bd h_ab_d h_a_bd
   apply CartesianMonoidalCategory.hom_ext
-  · simp [actionComposition, comp_lift_assoc, pullback.lift_fst_assoc,
-      pullback.lift_snd_assoc, MonObj.lift_lift_assoc]
-  · simp [actionComposition, pullback.lift_snd_assoc]
+  · simp [actionComposition, comp_lift_assoc, MonObj.lift_lift_assoc]
+  · simp [actionComposition]
 
 /-- Composition in an action groupoid has the right identity law. -/
 theorem ofActionRightIdentity {B : Scheme.{u}} (G : Grp (Over B))
@@ -139,8 +138,7 @@ theorem ofActionRightIdentity {B : Scheme.{u}} (G : Grp (Over B))
         actionComposition G X = a := by
   intro T a h
   apply CartesianMonoidalCategory.hom_ext
-  · simp [actionComposition, actionIdentity, comp_lift_assoc, pullback.lift_fst_assoc,
-      pullback.lift_snd_assoc]
+  · simp [actionComposition, actionIdentity, comp_lift_assoc]
   · change (pullback.lift a ((a ≫ actionSource G X) ≫ actionIdentity G X) h ≫
         actionComposition G X) ≫ actionSource G X = a ≫ actionSource G X
     simp only [Category.assoc, ofActionCompSource, pullback.lift_snd_assoc,
@@ -156,9 +154,8 @@ theorem ofActionLeftIdentity {B : Scheme.{u}} (G : Grp (Over B))
         actionComposition G X = a := by
   intro T a h
   apply CartesianMonoidalCategory.hom_ext
-  · simp [actionComposition, actionIdentity, comp_lift_assoc, pullback.lift_fst_assoc,
-      pullback.lift_snd_assoc]
-  · simp [actionComposition, pullback.lift_snd_assoc]
+  · simp [actionComposition, actionIdentity, comp_lift_assoc]
+  · simp [actionComposition]
 
 /-- An arrow followed by its inverse in an action groupoid is the identity at its target. -/
 theorem ofActionInverseComp {B : Scheme.{u}} (G : Grp (Over B))

@@ -183,7 +183,7 @@ theorem rfs_family_deformation_of_input
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] hCompact hConnected
   hBoundary hT2 in
-private theorem productCurve_not_isRampOn_zero_of_nonempty
+theorem not_isRampOn_zero_of_nonempty
     (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) {J : Set ℝ}
     (hJ : J.Nonempty) : ¬ c.IsRampOn g 0 J := by
   rintro ⟨-, hangle⟩
@@ -206,7 +206,7 @@ theorem not_rampFamilyFlowSolutions_zero
     ⟨PiLp.single 2 (0 : Fin 3) (1 : ℝ), by
       rw [mem_sphere_zero_iff_norm, PiLp.norm_single, norm_one]⟩
   have hIcc : (Set.Icc a b).Nonempty := ⟨a, le_rfl, B.lt.le⟩
-  exact productCurve_not_isRampOn_zero_of_nonempty (solutions p) B.family.metric
+  exact not_isRampOn_zero_of_nonempty (solutions p) B.family.metric
     hIcc (hdata p).2.1
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families

@@ -24,7 +24,7 @@ local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
 local notation "T" => EuclideanSpace ℝ (Fin 2)
 
-private local instance halfTurnDimension : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def axis (i : Fin 3) : V := EuclideanSpace.basisFun (Fin 3) ℝ i
 
@@ -134,7 +134,7 @@ private theorem heightGradient_equator_continuous :
       (sphereEquator t) (heightGradient (sphereEquator t))) := by
   have hg : Continuous (fun x : S => TotalSpace.mk' T (E := TangentSpace (𝓡 2))
       x (heightGradient x)) :=
-    (gradFun_contMDiff_total_section (I := 𝓡 2)
+    (Geometry.Operator.gradFun_contMDiff_total (I := 𝓡 2)
       (roundMetric (E := V) (n := 2))
       (innerCoordFun (E := V) (n := 2) (axis 2)).contMDiff).continuous
   exact hg.comp sphereEquator_smooth.continuous

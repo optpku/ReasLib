@@ -54,14 +54,6 @@ def IsExtremeRayOfPointedPolyhedralCone.of_isEdgeOf
     IsExtremeRayOfPointedPolyhedralCone C r :=
   ⟨hC, hEdge⟩
 
-/-- An extreme ray of a pointed polyhedral cone is, in particular, an extreme ray of the ambient
-cone. -/
-theorem IsExtremeRayOfPointedPolyhedralCone.toIsExtremeRayOfCone
-    {C : Set (Fin n → ℝ)} {r : Fin n → ℝ}
-    (h : IsExtremeRayOfPointedPolyhedralCone C r) :
-    IsExtremeRayOfCone C r :=
-  h.isExtremeRay
-
 /-- An extreme ray of a pointed polyhedral cone is, in particular, an edge of the ambient cone
 along the generated half-line. -/
 theorem IsExtremeRayOfPointedPolyhedralCone.toIsEdgeOf

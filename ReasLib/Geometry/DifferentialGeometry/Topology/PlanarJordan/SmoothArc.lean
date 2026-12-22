@@ -132,13 +132,13 @@ private theorem exists_complementary_arc_affine_parameter
   have hθq : f θ = q := hq
   have hcut : Schoenflies.IsCutPair (range γ) p q (f '' Icc 0 θ) (f '' Icc θ 1) := by
     rw [← hrange, ← h0, ← hθq]
-    refine ⟨hf.middle_IsArcBetween Schoenflies.zero_mem_I ⟨hθpos.le, hθ.2.le⟩ hθ.2.ne hθpos,
+    refine ⟨hf.middle_IsArcBetween unitInterval.zero_mem ⟨hθpos.le, hθ.2.le⟩ hθ.2.ne hθpos,
       ?_, ?_, ?_⟩
     · simpa only [hf.closes] using
         (hf.back_IsArcBetween ⟨hθpos.le, hθ.2.le⟩ hθ.2.ne hθpos).reverse
     · simpa only [hfront] using
-        (Schoenflies.IsLoop.pieces_cover (f := f) Schoenflies.zero_mem_I ⟨hθpos.le, hθ.2.le⟩)
-    · simpa only [hfront] using (hf.pieces_meet_at_ends Schoenflies.zero_mem_I
+        (Schoenflies.IsLoop.pieces_cover (f := f) unitInterval.zero_mem ⟨hθpos.le, hθ.2.le⟩)
+    · simpa only [hfront] using (hf.pieces_meet_at_ends unitInterval.zero_mem
         ⟨hθpos.le, hθ.2.le⟩ (by norm_num) hθ.2.ne hθpos)
   have himage (x y : ℝ) :
       (fun t : ℝ => γ ((a + x + (a + y - (a + x)) * t : ℝ) : AddCircle (1 : ℝ))) '' Icc 0 1 =
@@ -237,7 +237,6 @@ theorem exists_smooth_parameter_of_arc_subset_circle
   obtain ⟨_, _, _, _, _, _, _, hcut⟩ :=
     exists_smooth_complementary_arc_parameter hγ hC hsub
   exact exists_smooth_parameter_of_circle_cut_pair hγ hcut.symm
-
 
 theorem exists_isSmoothEmbedding_complementary_arc
     {γ : AddCircle (1 : ℝ) → Schoenflies.Plane}

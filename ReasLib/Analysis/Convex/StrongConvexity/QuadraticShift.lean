@@ -60,7 +60,7 @@ lemma sub_coe_neBot_of_neBot {a : EReal} {r : ℝ} (ha : a ≠ ⊥) :
   | top => simp
   | coe a =>
       rw [show ((a : EReal) - (r : EReal)) = (((a - r : ℝ) : EReal)) by
-        simpa using (EReal.coe_sub a r).symm]
+        simp]
       exact EReal.coe_ne_bot _
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
@@ -75,7 +75,7 @@ lemma effective_domain_sub_coe_eq
   · intro hx
     rw [lt_top_iff_ne_top]
     intro htop
-    simpa [htop] using hx
+    simp [htop] at hx
   · intro hx
     rw [lt_top_iff_ne_top] at hx ⊢
     have hfx : f x = (((f x).toReal : ℝ) : EReal) := by
@@ -84,7 +84,7 @@ lemma effective_domain_sub_coe_eq
     have hshift :
         f x - ((q x : ℝ) : EReal) = (((f x).toReal - q x : ℝ) : EReal) := by
       rw [hfx]
-      simpa using (EReal.coe_sub (f x).toReal (q x)).symm
+      simp
     rw [hshift]
     exact EReal.coe_ne_top _
 

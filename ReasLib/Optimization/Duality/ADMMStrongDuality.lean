@@ -53,7 +53,6 @@ variable {h₁ : X → EReal} {h₂ : Z → EReal}
 variable {A : X →ₗ[ℝ] Y} {B : Z →ₗ[ℝ] Y} {c : Y}
 variable {ρ : PosReal} {G : X →ₗ[ℝ] X} {Q : Z →ₗ[ℝ] Z}
 
-
 variable (h₁_proper : IsProperExtendedRealFunction h₁)
 variable (h₂_proper : IsProperExtendedRealFunction h₂)
 variable (h₁_convex : is_convex_function h₁)
@@ -62,7 +61,6 @@ variable (hqual :
   ∃ xHat ∈ intrinsicInterior ℝ (effective_domain h₁),
     ∃ zHat ∈ intrinsicInterior ℝ (effective_domain h₂),
       A xHat + B zHat = c)
-
 
 /-- negating an affine perturbation turns its infimum into the negative
 Fenchel conjugate. -/
@@ -212,8 +210,7 @@ theorem effective_domain_admm_objective
   ext xz
   rcases xz with ⟨x, z⟩
   -- Turn finiteness of the block sum into coordinatewise finiteness using `≠ ⊥`.
-  simp [effective_domain, lt_top_iff_ne_top, admm_objective_apply,
-    EReal.add_ne_top_iff_ne_top₂, h₁_proper.ne_bot x, h₂_proper.ne_bot z]
+  simp [effective_domain, lt_top_iff_ne_top, EReal.add_ne_top_iff_ne_top₂, h₁_proper.ne_bot x, h₂_proper.ne_bot z]
 
 /-- the ADMM objective never takes the value `-∞`. -/
 theorem admm_objective_ne_bot
@@ -265,9 +262,6 @@ theorem admm_objective_convex
 
 export SupportFunction (linear_fiber_eq_singleton_add_ker support_function_singleton
   support_function_linear_fiber_eq_eval_add_indicator_dual_range)
-
-/-- The polar cone of a real submodule is its dual annihilator. -/
-alias polar_cone_submodule_eq_dualAnnihilator := _root_.polar_cone_submodule_eq_dualAnnihilator
 
 /-- the set-theoretic range of `dualMap` matches its linear-map range. -/
 theorem set_range_dualMap_eq_linearMap_range
@@ -329,7 +323,7 @@ theorem admm_feasible_set_convex :
   have hcomb :
       A (a • x₁ + b • x₂) + B (a • z₁ + b • z₂) =
         a • (A x₁ + B z₁) + b • (A x₂ + B z₂) := by
-    simp [map_add, smul_add, add_assoc, add_left_comm, add_comm]
+    simp [map_add, smul_add, add_assoc, add_left_comm]
   have hconstraint :
       A (a • x₁ + b • x₂) + B (a • z₁ + b • z₂) = c := by
     calc
@@ -337,7 +331,7 @@ theorem admm_feasible_set_convex :
           = a • (A x₁ + B z₁) + b • (A x₂ + B z₂) := hcomb
       _ = a • c + b • c := by rw [hx_eq, hy_eq]
       _ = (a + b) • c := by rw [← add_smul]
-      _ = c := by simpa [hab]
+      _ = c := by simp [hab]
   simpa [admm_feasible_set] using hconstraint
 
 /-- every feasible ADMM point lies in the intrinsic interior of the
@@ -366,7 +360,7 @@ theorem admm_problem_value_eq_fenchel_primal_infimum
         (admm_objective h₁ h₂) (admm_feasible_set A B c)
         (fun xz _ ↦ admm_objective_ne_bot h₁_proper h₂_proper xz)
   -- Substitute the normalized owner into the primal-value definition.
-  simpa [admm_problem_value_eq_sInf, hconstrained_eq]
+  simp [admm_problem_value_eq_sInf, hconstrained_eq]
 
 /-- Block relative-interior feasibility yields the Fenchel qualification on the product space. -/
 theorem admm_fenchel_qualification
@@ -438,7 +432,7 @@ theorem support_function_admm_feasible_set_eq_top_of_not_mem_dual_range
     refine ⟨-y, ?_⟩
     calc
       (A.coprod B).dualMap (-y) = -((A.coprod B).dualMap y) := hneg_map
-      _ = -(-ξ) := by simpa [hy]
+      _ = -(-ξ) := by simp [hy]
       _ = ξ := by simp
   -- Off the transpose range, the indicator term in the affine-fiber support formula is `⊤`.
   calc
@@ -470,7 +464,7 @@ theorem admm_objective_sub_coprodDual_neg_eq_lagrangian_add_eval
       have hreal : y (A x + B z - c) + y c = y (A x + B z) := by
         rw [map_sub]
         abel
-      simp [hreal]
+      simp
     rw [admm_lagrangian_apply]
     calc
       h₁ x + h₂ z + (y (A x + B z - c) : EReal) + (y c : EReal)
@@ -485,7 +479,7 @@ theorem admm_objective_sub_coprodDual_neg_eq_lagrangian_add_eval
             change
               h₁ x + h₂ z + (((-((-y) (A x + B z)) : ℝ)) : EReal) =
                 h₁ x + h₂ z + (y (A x + B z) : EReal)
-            simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+            simp [add_assoc, add_comm]
     _ = admm_lagrangian h₁ h₂ A B c x z y + (y c : EReal) := hpair.symm
 
 /-- translating an `EReal` range by a finite scalar translates its
@@ -691,7 +685,7 @@ theorem admm_feasible_set_indicator_proper
     by_cases hxz : xz ∈ admm_feasible_set A B c <;> simp [extendedIndicator, hxz]
   · rcases hqual with ⟨xHat, _hxHat, zHat, _hzHat, hEq⟩
     refine ⟨(xHat, zHat), ?_⟩
-    simpa [effective_domain_extendedIndicator, admm_feasible_set, hEq]
+    simp [effective_domain_extendedIndicator, admm_feasible_set, hEq]
 
 /-- the indicator of the ADMM feasible affine set is convex. -/
 theorem admm_feasible_set_indicator_convex :

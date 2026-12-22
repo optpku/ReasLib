@@ -96,9 +96,7 @@ class IsDense (S : Scheme.{u}) (X : Over S) (P : Of S X) : Prop where
 
 namespace IsDense
 
-/-- A dense fixed-interior compactification has a dominant interior immersion. -/
-instance instIsDominant (S : Scheme.{u}) (X : Over S) (P : Of S X)
-    [h : IsDense S X P] : IsDominant (Of.ι P) := h.isDominant
+attribute [instance] AlgebraicGeometry.Scheme.Compactification.IsDense.isDominant
 
 end IsDense
 
@@ -165,13 +163,13 @@ private theorem exists_dense_of_immersion (S : Scheme.{u}) {X : Over S}
     change j.left.toImage ≫ j.left.imageι ≫ Y.hom = X.hom
     rw [← Category.assoc, j.left.toImage_imageι]
     exact Over.w j
-  letI : IsOpenImmersion j'.left := by
+  let : IsOpenImmersion j'.left := by
     change IsOpenImmersion j.left.toImage
     infer_instance
-  letI : QuasiCompact j'.left := by
+  let : QuasiCompact j'.left := by
     change QuasiCompact j.left.toImage
     infer_instance
-  letI : IsProper Y'.hom := by
+  let : IsProper Y'.hom := by
     change IsProper (j.left.imageι ≫ Y.hom)
     infer_instance
   let P : Of S X := mk S Y' j'
@@ -218,14 +216,14 @@ instance instIsCofiltered (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace
       rw [Limits.pullback.lift_snd]
       rfl
     have hPopen : IsOpenImmersion P.ι := inferInstance
-    letI : IsOpenImmersion P.obj.hom.left := hPopen
-    letI : IsOpenImmersion Q.obj.hom.left := by
+    let : IsOpenImmersion P.obj.hom.left := hPopen
+    let : IsOpenImmersion Q.obj.hom.left := by
       change IsOpenImmersion (Of.ι Q)
       infer_instance
-    letI : IsProper p.left := by
+    let : IsProper p.left := by
       change IsProper (Limits.pullback.fst P.obj.right.hom Q.obj.right.hom)
       infer_instance
-    letI : IsProper Y.hom := by
+    let : IsProper Y.hom := by
       change IsProper (Limits.pullback.fst P.obj.right.hom Q.obj.right.hom ≫ P.obj.right.hom)
       infer_instance
     have : IsImmersion (j.left ≫ p.left) := by
@@ -244,10 +242,10 @@ instance instIsCofiltered (S : Scheme.{u}) [CompactSpace S] [QuasiSeparatedSpace
   cone_maps {P Q} f g := by
     let Y := Limits.equalizer f.hom.right g.hom.right
     let e : Y ⟶ P.obj.right := Limits.equalizer.ι _ _
-    letI : IsOpenImmersion P.obj.hom.left := by
+    let : IsOpenImmersion P.obj.hom.left := by
       change IsOpenImmersion (ι P)
       infer_instance
-    letI : IsProper Y.hom := by
+    let : IsProper Y.hom := by
       rw [← Over.w e]
       infer_instance
     let j : X ⟶ Y := Limits.equalizer.lift P.obj.hom
@@ -281,9 +279,9 @@ instance instInitialInclusion (S : Scheme.{u}) [CompactSpace S]
   change Functor.Initial (ObjectProperty.ι (IsDense S X))
   apply Functor.initial_of_exists_of_isCofiltered_of_fullyFaithful
   intro P
-  letI : IsOpenImmersion P.obj.hom.left := by
+  let : IsOpenImmersion P.obj.hom.left := by
     exact Of.instIsOpenImmersion S X P
-  letI : QuasiCompact P.obj.hom.left := by
+  let : QuasiCompact P.obj.hom.left := by
     exact Of.instQuasiCompact S X P
   obtain ⟨Q, hQ, f, hf⟩ := Of.exists_dense_of_immersion S P.obj.right P.obj.hom
   exact ⟨⟨Q, hQ⟩, ⟨ObjectProperty.homMk (Under.homMk f hf)⟩⟩
@@ -404,7 +402,7 @@ instance commonProduct_isProper {S : Scheme.{u}} {X : Over S} (P Q : Of S X) :
 
 instance interiorDiagonal_isImmersion {S : Scheme.{u}} {X : Over S} (P Q : Of S X) :
     IsImmersion (interiorDiagonal P Q).left := by
-  letI : IsOpenImmersion P.obj.hom.left := P.property.isOpenImmersion
+  let : IsOpenImmersion P.obj.hom.left := P.property.isOpenImmersion
   have : IsImmersion ((interiorDiagonal P Q).left ≫ (commonProductFst P Q).left) := by
     rw [← Over.comp_left, interiorDiagonal_fst]
     infer_instance
@@ -415,7 +413,7 @@ instance interiorDiagonal_quasiCompact {S : Scheme.{u}} {X : Over S} (P Q : Of S
   have : QuasiCompact ((interiorDiagonal P Q).left ≫ (commonProductFst P Q).left) := by
     rw [← Over.comp_left, interiorDiagonal_fst]
     exact P.property.quasiCompact
-  letI : IsProper (commonProductFst P Q).left := by
+  let : IsProper (commonProductFst P Q).left := by
     change IsProper (Limits.pullback.fst P.obj.right.hom Q.obj.right.hom)
     infer_instance
   exact QuasiCompact.of_comp _ (commonProductFst P Q).left

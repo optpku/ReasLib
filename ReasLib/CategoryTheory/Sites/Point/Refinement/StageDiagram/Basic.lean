@@ -52,6 +52,15 @@ namespace StageDiagram
 variable {δ : Type d} [Preorder δ]
 variable (D : StageDiagram.{u, v, d, r} δ C)
 
+/-- A representative records both the stage and the index within that stage.
+The telescope keeps these pairs and descent identifies equivalent representatives. -/
+abbrev Representative (D : StageDiagram.{u, v, d, r} δ C) : Type (max d r) :=
+  Σ a : δ, (D.obj a).index
+
+/-- Evaluate the original diagram before imposing either relation on representatives. -/
+def representativeObj (D : StageDiagram.{u, v, d, r} δ C) (x : Representative D) : C :=
+  (D.obj x.1).diagram.obj (Opposite.op x.2)
+
 /-- The order embedding between stage indices induced by a diagram transition. -/
 def index_map {a b : δ} (hab : a ≤ b) :
     (D.obj a).index ↪o (D.obj b).index :=

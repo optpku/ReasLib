@@ -69,14 +69,3 @@ theorem isTotallyConvex.isPreconnected
     isPreconnected_Icc.image γ hcont.continuousOn⟩
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry
-
-@[reducible] alias IsTotallyConvex := DifferentialGeometry.Geometry.isTotallyConvex
-end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.IsTotallyConvex
-
-alias isPreconnected := DifferentialGeometry.Geometry.isTotallyConvex.isPreconnected
-
-end DifferentialGeometry.Geometry.IsTotallyConvex

@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -49,22 +48,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma vec3_upd_zero {F : Type*} (a b c z : F) :
-    Function.update ![a, b, c] 0 z = ![z, b, c] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-private lemma vec3_upd_one {F : Type*} (a b c z : F) :
-    Function.update ![a, b, c] 1 z = ![a, z, c] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-private lemma vec3_upd_two {F : Type*} (a b c z : F) :
-    Function.update ![a, b, c] 2 z = ![a, b, z] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -81,17 +64,16 @@ lemma linearizedKoszulCovec_add_fst (g' : SmoothRiemannianMetric I M)
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e ζ, e (u + u'), e z] = G ![e ζ, e u, e z] + G ![e ζ, e u', e z] := by
     have h := G.map_update_add ![e ζ, e u, e z] 1 (e u) (e u')
-    simpa only [vec3_upd_one, map_add] using h
+    simpa only [Internal.vec3_update_one, map_add] using h
   have h2 : G ![e (u + u'), e ζ, e z] = G ![e u, e ζ, e z] + G ![e u', e ζ, e z] := by
     have h := G.map_update_add ![e u, e ζ, e z] 0 (e u) (e u')
-    simpa only [vec3_upd_zero, map_add] using h
+    simpa only [Internal.vec3_update_zero, map_add] using h
   have h3 : G ![e z, e ζ, e (u + u')] = G ![e z, e ζ, e u] + G ![e z, e ζ, e u'] := by
     have h := G.map_update_add ![e z, e ζ, e u] 2 (e u) (e u')
-    simpa only [vec3_upd_two, map_add] using h
+    simpa only [Internal.vec3_update_two, map_add] using h
   dsimp only [e] at h1 h2 h3
   rw [h1, h2, h3]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -107,18 +89,17 @@ lemma linearizedKoszulCovec_smul_fst (g' : SmoothRiemannianMetric I M)
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e ζ, e (c • u), e z] = c • G ![e ζ, e u, e z] := by
     have h := G.map_update_smul ![e ζ, e u, e z] 1 c (e u)
-    simpa only [vec3_upd_one, map_smul] using h
+    simpa only [Internal.vec3_update_one, map_smul] using h
   have h2 : G ![e (c • u), e ζ, e z] = c • G ![e u, e ζ, e z] := by
     have h := G.map_update_smul ![e u, e ζ, e z] 0 c (e u)
-    simpa only [vec3_upd_zero, map_smul] using h
+    simpa only [Internal.vec3_update_zero, map_smul] using h
   have h3 : G ![e z, e ζ, e (c • u)] = c • G ![e z, e ζ, e u] := by
     have h := G.map_update_smul ![e z, e ζ, e u] 2 c (e u)
-    simpa only [vec3_upd_two, map_smul] using h
+    simpa only [Internal.vec3_update_two, map_smul] using h
   dsimp only [e] at h1 h2 h3
   rw [h1, h2, h3]
   simp only [smul_eq_mul]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -136,17 +117,16 @@ lemma linearizedKoszulCovec_add_snd (g' : SmoothRiemannianMetric I M)
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e (ζ + ζ'), e u, e z] = G ![e ζ, e u, e z] + G ![e ζ', e u, e z] := by
     have h := G.map_update_add ![e ζ, e u, e z] 0 (e ζ) (e ζ')
-    simpa only [vec3_upd_zero, map_add] using h
+    simpa only [Internal.vec3_update_zero, map_add] using h
   have h2 : G ![e u, e (ζ + ζ'), e z] = G ![e u, e ζ, e z] + G ![e u, e ζ', e z] := by
     have h := G.map_update_add ![e u, e ζ, e z] 1 (e ζ) (e ζ')
-    simpa only [vec3_upd_one, map_add] using h
+    simpa only [Internal.vec3_update_one, map_add] using h
   have h3 : G ![e z, e (ζ + ζ'), e u] = G ![e z, e ζ, e u] + G ![e z, e ζ', e u] := by
     have h := G.map_update_add ![e z, e ζ, e u] 1 (e ζ) (e ζ')
-    simpa only [vec3_upd_one, map_add] using h
+    simpa only [Internal.vec3_update_one, map_add] using h
   dsimp only [e] at h1 h2 h3
   rw [h1, h2, h3]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -162,18 +142,17 @@ lemma linearizedKoszulCovec_smul_snd (g' : SmoothRiemannianMetric I M)
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have h1 : G ![e (c • ζ), e u, e z] = c • G ![e ζ, e u, e z] := by
     have h := G.map_update_smul ![e ζ, e u, e z] 0 c (e ζ)
-    simpa only [vec3_upd_zero, map_smul] using h
+    simpa only [Internal.vec3_update_zero, map_smul] using h
   have h2 : G ![e u, e (c • ζ), e z] = c • G ![e u, e ζ, e z] := by
     have h := G.map_update_smul ![e u, e ζ, e z] 1 c (e ζ)
-    simpa only [vec3_upd_one, map_smul] using h
+    simpa only [Internal.vec3_update_one, map_smul] using h
   have h3 : G ![e z, e (c • ζ), e u] = c • G ![e z, e ζ, e u] := by
     have h := G.map_update_smul ![e z, e ζ, e u] 1 c (e ζ)
-    simpa only [vec3_upd_one, map_smul] using h
+    simpa only [Internal.vec3_update_one, map_smul] using h
   dsimp only [e] at h1 h2 h3
   rw [h1, h2, h3]
   simp only [smul_eq_mul]
   ring
-
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -598,7 +577,6 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn_smoothTensor
     funext i
     fin_cases i <;> rfl
 
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] in
@@ -930,7 +908,6 @@ omit [SigmaCompactSpace M] in
     (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀ g₁ S).toSection x =
       (show TensorRSSpace 2 2 I x from
         TensorRSSpace.ofCLM (sharpGradKoszulBiContrFib (I := I) g₀ g₁ S x)) := rfl
-
 
 omit [SigmaCompactSpace M] in
 theorem ricciCovariantTermSharpGradKoszulResidualField_zero_weight

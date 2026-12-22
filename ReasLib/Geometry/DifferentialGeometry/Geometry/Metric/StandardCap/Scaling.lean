@@ -27,7 +27,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Sphere2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def scaledPolarDiffeomorph (h : ℝ) (hh : 0 < h) :
     PartialDiffeomorph IC (𝓡 3) (Sphere2 × ℝ) E3 ∞ :=

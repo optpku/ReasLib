@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
+import ReasLib.Data.Fin.Triangle
 import ReasLib.Analysis.Matrix.EuclideanAction
 import ReasLib.Analysis.Matrix.SingularValues
 import ReasLib.Probability.Concentration.ExpectedMaximum
@@ -1559,15 +1560,11 @@ lemma inner_matrix_eq_sum_entries {m n : ℕ}
   simpa [Aconst, hAconst] using h
 
 omit [MeasurableSpace Ω] in
-/-- The index pairs on and above the diagonal of an `n × n` matrix. -/
-abbrev UpperTriangleIndex (n : ℕ) :=
-  {p : Fin n × Fin n // p.1 ≤ p.2}
-
 omit [MeasurableSpace Ω] in
 /-- The coefficient of an upper-triangular entry in a symmetric quadratic form, equal to `xᵢ²` on
 the diagonal and `2xᵢxⱼ` above it. -/
 def upperTriangleQuadraticCoeff {n : ℕ} (x : EuclideanSpace ℝ (Fin n))
-    (p : UpperTriangleIndex n) : ℝ :=
+    (p : Fin.UpperTriangle n) : ℝ :=
   if p.val.1 = p.val.2 then x p.val.2 * x p.val.1
   else 2 * (x p.val.2 * x p.val.1)
 
@@ -1578,11 +1575,11 @@ lemma inner_randomMatrix_eq_sum_upperTriangle {n : ℕ}
     (A : Fin n → Fin n → Ω → ℝ) (hsym : ∀ ω i j, A i j ω = A j i ω)
     (ω : Ω) (x : EuclideanSpace ℝ (Fin n)) :
     inner ℝ ((randomMatrix A ω).toEuclideanLin x) x =
-      ∑ p : UpperTriangleIndex n,
+      ∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω := by
   classical
   let f : Fin n × Fin n → ℝ := fun p => (x p.2 * x p.1) * A p.1 p.2 ω
-  let U := UpperTriangleIndex n
+  let U := Fin.UpperTriangle n
   let D := {p : U // p.val.1 = p.val.2}
   let O := {p : U // p.val.1 ≠ p.val.2}
   let L := {p : Fin n × Fin n // ¬p.1 ≤ p.2}
@@ -1642,7 +1639,7 @@ lemma inner_randomMatrix_eq_sum_upperTriangle {n : ℕ}
           rw [hdiag, hoff]
           ring
     _ = ∑ p : U, g p := hsplit_upper_g
-    _ = ∑ p : UpperTriangleIndex n,
+    _ = ∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω := rfl
 
 /-- Every fixed bilinear evaluation of a matrix with measurable entries is measurable. -/
@@ -2012,7 +2009,7 @@ omit [MeasurableSpace Ω] in
 /-- Each squared upper-triangular coefficient is at most four times the squared product of its two
 vector coordinates. -/
 lemma upperTriangleQuadraticCoeff_sq_le_four_mul {n : ℕ}
-    (x : EuclideanSpace ℝ (Fin n)) (p : UpperTriangleIndex n) :
+    (x : EuclideanSpace ℝ (Fin n)) (p : Fin.UpperTriangle n) :
     upperTriangleQuadraticCoeff x p ^ 2 ≤ 4 * (x p.val.2 * x p.val.1) ^ 2 := by
   by_cases hp : p.val.1 = p.val.2
   · simp [upperTriangleQuadraticCoeff, hp]
@@ -2025,24 +2022,24 @@ omit [MeasurableSpace Ω] in
 /-- The sum of squared upper-triangular coefficients at `x` is at most `4 ‖x‖⁴`. -/
 lemma sum_upperTriangleQuadraticCoeff_sq_le_four_norm_pow_four {n : ℕ}
     (x : EuclideanSpace ℝ (Fin n)) :
-    (∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2) ≤ 4 * ‖x‖ ^ 4 := by
+    (∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2) ≤ 4 * ‖x‖ ^ 4 := by
   classical
   let imageUpper : Finset (Fin n × Fin n) :=
-    (Finset.univ : Finset (UpperTriangleIndex n)).image (fun p => p.val)
+    (Finset.univ : Finset (Fin.UpperTriangle n)).image (fun p => p.val)
   have hpoint :
-      ∀ p : UpperTriangleIndex n,
+      ∀ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p ^ 2 ≤ 4 * (x p.val.2 * x p.val.1) ^ 2 :=
     upperTriangleQuadraticCoeff_sq_le_four_mul x
   have hsum_point :
-      (∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2) ≤
-        ∑ p : UpperTriangleIndex n, 4 * (x p.val.2 * x p.val.1) ^ 2 :=
+      (∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2) ≤
+        ∑ p : Fin.UpperTriangle n, 4 * (x p.val.2 * x p.val.1) ^ 2 :=
     Finset.sum_le_sum fun p _ => hpoint p
   have hsum_image :
       (∑ q ∈ imageUpper, 4 * (x q.2 * x q.1) ^ 2) =
-        ∑ p : UpperTriangleIndex n, 4 * (x p.val.2 * x p.val.1) ^ 2 := by
+        ∑ p : Fin.UpperTriangle n, 4 * (x p.val.2 * x p.val.1) ^ 2 := by
     simp [imageUpper, Finset.sum_image]
   have hsum_subset :
-      (∑ p : UpperTriangleIndex n, 4 * (x p.val.2 * x p.val.1) ^ 2) ≤
+      (∑ p : Fin.UpperTriangle n, 4 * (x p.val.2 * x p.val.1) ^ 2) ≤
         ∑ q : Fin n × Fin n, 4 * (x q.2 * x q.1) ^ 2 := by
     rw [← hsum_image]
     exact Finset.sum_le_univ_sum_of_nonneg (s := imageUpper)
@@ -2062,7 +2059,7 @@ omit [MeasurableSpace Ω] in
 /-- On the Euclidean unit ball, the squared upper-triangular coefficients sum to at most four. -/
 lemma sum_upperTriangleQuadraticCoeff_sq_le_four_of_norm_le_one {n : ℕ}
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) :
-    (∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2) ≤ 4 := by
+    (∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2) ≤ 4 := by
   have hsum := sum_upperTriangleQuadraticCoeff_sq_le_four_norm_pow_four x
   have hx4 : ‖x‖ ^ 4 ≤ 1 := by
     have hx2 : ‖x‖ ^ 2 ≤ 1 := by
@@ -2072,7 +2069,7 @@ lemma sum_upperTriangleQuadraticCoeff_sq_le_four_of_norm_le_one {n : ℕ}
     rw [hpow]
     nlinarith [sq_nonneg (‖x‖ ^ 2), hx2, hsq_nonneg]
   calc
-    (∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2) ≤
+    (∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2) ≤
         4 * ‖x‖ ^ 4 := hsum
     _ ≤ 4 * 1 := mul_le_mul_of_nonneg_left hx4 (by norm_num : (0 : ℝ) ≤ 4)
     _ = 4 := by ring
@@ -2082,21 +2079,21 @@ omit [MeasurableSpace Ω] in
 triangular proxies is at most `(2K)²`. -/
 lemma upperTriangleQuadraticCoeff_variance_proxy_le {n : ℕ}
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) (K : ℝ) :
-    (((∑ p : UpperTriangleIndex n,
+    (((∑ p : Fin.UpperTriangle n,
       Real.toNNReal (upperTriangleQuadraticCoeff x p ^ 2) *
         Real.toNNReal (K ^ 2)) : ℝ≥0) : ℝ) ≤ (2 * K) ^ 2 := by
   rw [NNReal.coe_sum]
   simp only [NNReal.coe_mul]
   calc
-    (∑ p : UpperTriangleIndex n,
+    (∑ p : Fin.UpperTriangle n,
         ↑(Real.toNNReal (upperTriangleQuadraticCoeff x p ^ 2)) *
           ↑(Real.toNNReal (K ^ 2)))
-        = ∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2 * K ^ 2 := by
+        = ∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2 * K ^ 2 := by
           apply Finset.sum_congr rfl
           intro p _
           rw [Real.coe_toNNReal _ (sq_nonneg (upperTriangleQuadraticCoeff x p)),
             Real.coe_toNNReal _ (sq_nonneg K)]
-    _ = (∑ p : UpperTriangleIndex n, upperTriangleQuadraticCoeff x p ^ 2) * K ^ 2 := by
+    _ = (∑ p : Fin.UpperTriangle n, upperTriangleQuadraticCoeff x p ^ 2) * K ^ 2 := by
           rw [Finset.sum_mul]
     _ ≤ 4 * K ^ 2 := by
           exact mul_le_mul_of_nonneg_right
@@ -2107,14 +2104,14 @@ lemma upperTriangleQuadraticCoeff_variance_proxy_le {n : ℕ}
 the sum of the entry proxies times their squared coefficients. -/
 lemma upperTriangleQuadraticForm_hasSubgaussianMGF_explicit {n : ℕ}
     {A : Fin n → Fin n → Ω → ℝ} {μ : Measure Ω} {K : ℝ}
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     (x : EuclideanSpace ℝ (Fin n)) :
     HasSubgaussianMGF
-      (fun ω => ∑ p : UpperTriangleIndex n,
+      (fun ω => ∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω)
-      (∑ p : UpperTriangleIndex n,
+      (∑ p : Fin.UpperTriangle n,
         Real.toNNReal (upperTriangleQuadraticCoeff x p ^ 2) *
           Real.toNNReal (K ^ 2)) μ := by
   let cK : ℝ≥0 := Real.toNNReal (K ^ 2)
@@ -2122,7 +2119,7 @@ lemma upperTriangleQuadraticForm_hasSubgaussianMGF_explicit {n : ℕ}
     ext
     exact Real.coe_toNNReal (K ^ 2) (sq_nonneg K)
   have hA_subG' :
-      ∀ p ∈ (Finset.univ : Finset (UpperTriangleIndex n)),
+      ∀ p ∈ (Finset.univ : Finset (Fin.UpperTriangle n)),
         HasSubgaussianMGF (fun ω => A p.val.1 p.val.2 ω) cK μ := by
     intro p _
     rw [hcK]
@@ -2130,26 +2127,26 @@ lemma upperTriangleQuadraticForm_hasSubgaussianMGF_explicit {n : ℕ}
   have hsum :=
     ProbabilityTheory.HasSubgaussianMGF.sum_const_mul_of_iIndepFun
       (μ := μ) h_indep (s := Finset.univ) hA_subG'
-      (fun p : UpperTriangleIndex n => upperTriangleQuadraticCoeff x p)
+      (fun p : Fin.UpperTriangle n => upperTriangleQuadraticCoeff x p)
   simpa [cK] using hsum
 
 /-- Independent upper-triangular entries with common proxy `K²` give a quadratic form proxy `(2K)²`
 for every unit-ball test vector. -/
 lemma upperTriangleQuadraticForm_hasSubgaussianMGF_of_norm_le_one {n : ℕ}
     {A : Fin n → Fin n → Ω → ℝ} {μ : Measure Ω} {K : ℝ}
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) :
     HasSubgaussianMGF
-      (fun ω => ∑ p : UpperTriangleIndex n,
+      (fun ω => ∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω)
       ⟨(2 * K) ^ 2, sq_nonneg (2 * K)⟩ μ := by
   have h :=
     upperTriangleQuadraticForm_hasSubgaussianMGF_explicit
       (A := A) (μ := μ) (K := K) h_indep hA_subG x
   refine _root_.hasSubgaussianMGF_mono_param h ?_
-  change (((∑ p : UpperTriangleIndex n,
+  change (((∑ p : Fin.UpperTriangle n,
       Real.toNNReal (upperTriangleQuadraticCoeff x p ^ 2) *
         Real.toNNReal (K ^ 2)) : ℝ≥0) : ℝ) ≤ (2 * K) ^ 2
   exact upperTriangleQuadraticCoeff_variance_proxy_le hx K
@@ -2245,12 +2242,12 @@ Euclidean unit ball. -/
 lemma upperTriangleQuadraticForm_tail_of_norm_le_one {n : ℕ}
     {A : Fin n → Fin n → Ω → ℝ} {μ : Measure Ω} [IsProbabilityMeasure μ] {K u : ℝ}
     (hK : 0 < K)
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     {x : EuclideanSpace ℝ (Fin n)} (hx : ‖x‖ ≤ 1) (hu : 0 < u) :
     (μ {ω |
-      u ≤ |∑ p : UpperTriangleIndex n,
+      u ≤ |∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|}).toReal ≤
       2 * exp (-u ^ 2 / (8 * K ^ 2)) := by
   have hK2 : 0 < 2 * K := by nlinarith
@@ -2265,18 +2262,18 @@ lemma upperTriangleQuadraticForm_tail_of_norm_le_one {n : ℕ}
 lemma upperTriangleQuadraticForm_net_tail {n : ℕ}
     {A : Fin n → Fin n → Ω → ℝ} {μ : Measure Ω} [IsProbabilityMeasure μ] {K u : ℝ}
     (N : CenteredMatrixBilinearNet n n (1 / 4)) (hK : 0 < K)
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     (hu : 0 < u) :
     (μ (⋃ x ∈ N.domainNet,
       {ω |
-        u < |∑ p : UpperTriangleIndex n,
+        u < |∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|})).toReal ≤
       2 * (N.domainNet.card : ℝ) * exp (-u ^ 2 / (8 * K ^ 2)) := by
   let tailEvent : EuclideanSpace ℝ (Fin n) → Set Ω :=
     fun x => {ω |
-      u < |∑ p : UpperTriangleIndex n,
+      u < |∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|}
   have htail_each :
       ∀ x ∈ N.domainNet, μ.real (tailEvent x) ≤
@@ -2287,7 +2284,7 @@ lemma upperTriangleQuadraticForm_net_tail {n : ℕ}
     have hmono :
         μ.real (tailEvent x) ≤
           (μ {ω |
-            u ≤ |∑ p : UpperTriangleIndex n,
+            u ≤ |∑ p : Fin.UpperTriangle n,
               upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|}).toReal := by
       refine ENNReal.toReal_mono (measure_ne_top μ _) (measure_mono ?_)
       intro ω hω
@@ -2298,7 +2295,7 @@ lemma upperTriangleQuadraticForm_net_tail {n : ℕ}
   calc
     (μ (⋃ x ∈ N.domainNet,
       {ω |
-        u < |∑ p : UpperTriangleIndex n,
+        u < |∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|})).toReal
         = μ.real (⋃ x ∈ N.domainNet, tailEvent x) := by rfl
     _ ≤ ∑ x ∈ N.domainNet, μ.real (tailEvent x) :=
@@ -2319,18 +2316,18 @@ lemma matrixOperatorNorm_tail_of_quarter_centered_quadratic_net {n : ℕ}
     (hA_symm : ∀ ω, (randomMatrix A ω).IsSymm)
     (h_repr : ∀ ω x,
       inner ℝ ((randomMatrix A ω).toEuclideanLin x) x =
-        ∑ p : UpperTriangleIndex n,
+        ∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω)
     (hK : 0 < K)
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     (hu : 0 < u) :
     (μ {ω | 2 * u < matrixOperatorNorm (randomMatrix A ω)}).toReal ≤
       2 * (N.domainNet.card : ℝ) * exp (-u ^ 2 / (8 * K ^ 2)) := by
   let tailEvent : EuclideanSpace ℝ (Fin n) → Set Ω :=
     fun x => {ω |
-      u < |∑ p : UpperTriangleIndex n,
+      u < |∑ p : Fin.UpperTriangle n,
         upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω|}
   have hsubset :
       {ω | 2 * u < matrixOperatorNorm (randomMatrix A ω)} ⊆
@@ -2359,11 +2356,11 @@ lemma matrixOperatorNorm_tail_le_of_upperTriangle_subgaussian {n : ℕ} (hn : 0 
     (hA_symm : ∀ ω, (randomMatrix A ω).IsSymm)
     (h_repr : ∀ ω x,
       inner ℝ ((randomMatrix A ω).toEuclideanLin x) x =
-        ∑ p : UpperTriangleIndex n,
+        ∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω)
     (hK : 0 < K)
-    (h_indep : iIndepFun (fun p : UpperTriangleIndex n => A p.val.1 p.val.2) μ)
-    (hA_subG : ∀ p : UpperTriangleIndex n,
+    (h_indep : iIndepFun (fun p : Fin.UpperTriangle n => A p.val.1 p.val.2) μ)
+    (hA_subG : ∀ p : Fin.UpperTriangle n,
       HasSubgaussianMGF (A p.val.1 p.val.2) ⟨K ^ 2, sq_nonneg K⟩ μ)
     (hu : 0 < u) :
     (μ {ω | 2 * u < matrixOperatorNorm (randomMatrix A ω)}).toReal ≤
@@ -2631,7 +2628,7 @@ lemma matrixOperatorNorm_tail_le_of_upperTriangle_max_psi2 {n : ℕ} (hn : 0 < n
     (hA : HasIndependentMeanZeroSubGaussianUpperTriangle A μ)
     (h_repr : ∀ ω x,
       inner ℝ ((randomMatrix A ω).toEuclideanLin x) x =
-        ∑ p : UpperTriangleIndex n,
+        ∑ p : Fin.UpperTriangle n,
           upperTriangleQuadraticCoeff x p * A p.val.1 p.val.2 ω)
     {K u : ℝ}
     (hK_def : K = maxMatrixEntrySubGaussianPsi2Norm A μ) (hK : 0 < K) (hu : 0 < u) :

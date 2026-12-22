@@ -46,7 +46,6 @@ variable [(CategoryTheory.forget GrpCat.{w}).PreservesLeftKanExtensions f.op]
 variable [K.PreservesSheafification (CategoryTheory.forget GrpCat.{w})]
 variable [hLeftExact : PreservesFiniteLimits (f.sheafPullback (Type w) J K)]
 
-set_option backward.privateInPublic true in
 private def prodSection (A B : Sheaf K (Type w)) {U : Dᵒᵖ}
     (a : A.obj.obj U) (b : B.obj.obj U) : (A ⨯ B).obj.obj U :=
   (PreservesLimitPair.iso (sheafToPresheaf K (Type w)) A B).inv.app U

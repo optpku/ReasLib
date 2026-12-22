@@ -117,21 +117,21 @@ theorem WindowedModelWitness.exists_extra_spatial_buffer
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ delta : ℝ, 0 < delta ∧
       riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius eps + 1 + delta) ⊆ W.embedding.source := by
+        W.model.basepoint (Real.invSqrt eps + 1 + delta) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   apply exists_larger_riemannianClosedBall_subset _ hcomplete W.model.basepoint
-    (by unfold modelRadius; positivity) W.embedding.open_source W.buffered_ball
+    (by unfold Real.invSqrt; positivity) W.embedding.open_source W.buffered_ball
 
 omit [T2Space M] in
 theorem WindowedModelWitness.exists_moving_spatial_buffer
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ z ∈ riemannianBallOf (I := I3) (W.model.S.base.metric 0) W.model.basepoint eta,
-        ∀ r : ℝ, r ≤ modelRadius eps + 1 + eta →
+        ∀ r : ℝ, r ≤ Real.invSqrt eps + 1 + eta →
           riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0) z r ⊆
             W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
@@ -140,7 +140,7 @@ theorem WindowedModelWitness.exists_moving_spatial_buffer
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   exact exists_moving_riemannianClosedBall_subset _ hcomplete W.model.basepoint
-    (by unfold modelRadius; positivity) W.embedding.open_source W.buffered_ball
+    (by unfold Real.invSqrt; positivity) W.embedding.open_source W.buffered_ball
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

@@ -18,14 +18,6 @@ variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (v : Metric.sphere (0 : E) 1)
 
-private theorem poleComplement_cover : ∀ x : Metric.sphere (0 : E) 1,
-    x ∈ (poleComplement v : Set (Metric.sphere (0 : E) 1)) ∨ x ∈ (poleComplement (-v) : Set (Metric.sphere (0 : E) 1)) := by
-  intro x
-  have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
-    rw [poleComplement_sup]
-    trivial
-  exact h
-
 def sphereEquatorReducedHomologyIso (n : ℕ) :
     reducedSingularHomology R (TopCat.of (Metric.sphere (0 : E) 1)) (n + 1) ≅
       reducedSingularHomology R (TopCat.of (EquatorialSphere v)) n := by
@@ -40,7 +32,6 @@ def sphereCoverToEquator :
     TopCat.of ↥((poleComplement v : Set (Metric.sphere (0 : E) 1)) ∩ (poleComplement (-v) : Set (Metric.sphere (0 : E) 1))) ⟶
       TopCat.of (EquatorialSphere v) :=
   TopCat.ofHom (poleIntersectionHomotopyEquiv v).toFun
-
 
 @[simp]
 theorem sphereCoverToEquator_apply (x : poleIntersection v) :

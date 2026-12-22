@@ -55,17 +55,18 @@ theorem reindexedPureTrace_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (p
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (g₀ g₁ gB : SmoothRiemannianMetric I M) (x : M) :
+lemma RicciDeTurckPairing.metricConnectionDifferenceLoweredCoefficient_apply_unitTensor
+    (g gm gB : SmoothRiemannianMetric I M) (x : M) :
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-      (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB).toSection x)
+      (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB).toSection x)
         (unitTensor (I := I) (M := M) x) =
-      metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ gB x := by
+      metricConnectionDifferenceLoweredFib (I := I) gm gm gB x := by
   rw [show
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 3 I x from
-        (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB).toSection x)
+        (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gm gB).toSection x)
           (unitTensor (I := I) (M := M) x) =
         (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ gB x)
+          (metricConnectionDifferenceLoweredFib (I := I) gm gm gB x)
           (ContinuousMultilinearMap.constOfIsEmpty ℝ
             (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ)) from rfl]
   rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
@@ -155,7 +156,8 @@ private lemma lieCorrectionZeroMixedConnectionHalfExpansion_apply (g₀ g₁ gB 
   simp only [lieCorrectionZeroMixedConnectionHalfExpansion, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
   rw [slotExtendIter_zero_apply g₀ 2 3
     (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) x D, cast_eq]
-  rw [metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g₀ g₁ g₀ x]
+  rw [RicciDeTurckPairing.metricConnectionDifferenceLoweredCoefficient_apply_unitTensor
+    (I := I) (M := M) g₀ g₁ g₀ x]
   rw [show
       (show Tensor0SSpace 5 I x →L[ℝ] Tensor0SSpace 3 I x from
         (reindexedPureTrace g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour).toSection x)
@@ -168,7 +170,8 @@ private lemma lieCorrectionZeroMixedConnectionHalfExpansion_apply (g₀ g₁ gB 
       (reindexedPureTrace_toSection (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour x)) _]
   rw [slotExtendIter_zero_apply g₀ 3 3
     (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ gB) x _, cast_eq]
-  rw [metricConnectionDifferenceLoweredCoefficient_apply_unitTensor (I := I) (M := M) g₀ g₁ gB x]
+  rw [RicciDeTurckPairing.metricConnectionDifferenceLoweredCoefficient_apply_unitTensor
+    (I := I) (M := M) g₀ g₁ gB x]
   rw [show
       (show Tensor0SSpace 6 I x →L[ℝ] Tensor0SSpace 4 I x from
         (reindexedPureTrace g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne).toSection x)

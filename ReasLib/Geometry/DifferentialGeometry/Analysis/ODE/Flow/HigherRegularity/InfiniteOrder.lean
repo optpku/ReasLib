@@ -29,11 +29,6 @@ section HartmanTheorem
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-@[deprecated_arg hM _hM (since := "2026-12-15"),
-  deprecated_arg hMT_mid _hMT_mid (since := "2026-12-15"),
-  deprecated_arg hr' _hr' (since := "2026-12-15"),
-  deprecated_arg hρρ' _hρρ' (since := "2026-12-15"),
-  deprecated_arg hA_bd _hA_bd (since := "2026-12-15")]
 theorem IsLocalFlow.contDiffOn_top_local
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     {Ω : Set (ℝ × E)}

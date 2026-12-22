@@ -16,7 +16,7 @@ theorem IsPLBall.eq_of_subset_of_frontier_subset
     (hCD : C ⊆ D) (hbd : frontier D ⊆ C) : C = D := by
   have hsub : frontier D ⊆ frontier C := fun x hx =>
     ⟨subset_closure (hbd hx), fun hxi => hx.2 (interior_mono hCD hxi)⟩
-  have heq := PlanarJordan.eq_of_isJordanCurve_of_subset
+  have heq := Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one hD.isPLSphere_frontier)
     (isJordanCurve_of_isPLSphere_one hC.isPLSphere_frontier) hsub
   rw [← hC.closure_interior, ← hD.closure_interior,

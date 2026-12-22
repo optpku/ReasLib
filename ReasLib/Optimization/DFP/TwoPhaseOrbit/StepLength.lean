@@ -54,43 +54,6 @@ private theorem rawDisplacement_smul {n : Type*} [Fintype n]
 
 namespace DFP.TwoPhaseOrbit.State
 
-/-- The normalization denominator of the first-leg low eigenvector at a physical state. -/
-private noncomputable def firstLegFrameDenom (s : State) : ℝ :=
-  let M := DFP.FirstLeg.outputMetric s.ε s.p s.h
-  RealSymmetric2.lowDenom (M 0 0) (M 0 1) (M 1 1)
-
-/-- The unnormalized low-frame coordinate of the first-leg output gradient. -/
-private noncomputable def firstLegGradientLowNumerator (s : State) : ℝ :=
-  let M := DFP.FirstLeg.outputMetric s.ε s.p s.h
-  let g := DFP.FirstLeg.outputGradient s.ε s.p s.h
-  (M 1 1 - RealSymmetric2.low (M 0 0) (M 0 1) (M 1 1)) * g 0 - M 0 1 * g 1
-
-/-- The removable first-leg low gradient factor is its raw low coordinate divided by
-the low-eigenvector normalization denominator. -/
-private theorem firstLegGradientLow_eq_div (s : State) :
-    (DFP.FirstLeg.gradientFactors s.ε s.p s.h).1 =
-      firstLegGradientLowNumerator s / firstLegFrameDenom s := by
-  simp [firstLegGradientLowNumerator, firstLegFrameDenom,
-    DFP.FirstLeg.gradientFactors, DFP.FirstLeg.outputMetric,
-    DFP.FirstLeg.outputGradient]
-  ring
-
-/-- The first-leg eigenframe of a valid phase is special orthogonal. -/
-private theorem firstLegFrame_mem_specialOrthogonal (s : State) (h : PhaseValidity s) :
-    DFP.FirstLeg.frame s.ε s.p s.h ∈
-      Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
-  have hdenom : firstLegFrameDenom s ≠ 0 := by
-    intro hzero
-    have hfactor := h.firstGradientLow_pos
-    rw [firstLegGradientLow_eq_div, hzero, div_zero] at hfactor
-    exact lt_irrefl 0 hfactor
-  let M := DFP.FirstLeg.outputMetric s.ε s.p s.h
-  change EuclideanPlane.frame
-      (RealSymmetric2.lowVector (M 0 0) (M 0 1) (M 1 1)) ∈
-    Matrix.specialOrthogonalGroup (Fin 2) ℝ
-  exact RealSymmetric2.frame_mem_specialOrthogonalGroup_of_lowDenom_ne_zero
-    (M 0 0) (M 0 1) (M 1 1) hdenom
-
 /-- For a valid physical phase, the first displacement norm is the positive
 amplitude times its normalized two-leg observable. -/
 theorem norm_firstDisplacement (s : State) (h : PhaseValidity s) :
@@ -136,7 +99,7 @@ theorem norm_secondDisplacement (s : State) (h : PhaseValidity s) :
   let τ := (TwoPhaseControls.second s.ε).tau
   have hscale := rawDisplacement_smul H A g₀ τ s.amplitude
     (ne_of_gt h.amplitude_pos)
-  have hfirstFrame := firstLegFrame_mem_specialOrthogonal s h
+  have hfirstFrame := h.firstLegFrame_mem_specialOrthogonal
   have hmiddleFrame : s.middleFrame ∈
       Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
     rw [State.middleFrame_def]

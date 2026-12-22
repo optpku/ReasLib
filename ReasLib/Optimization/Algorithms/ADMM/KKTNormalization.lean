@@ -267,8 +267,7 @@ theorem firstMargin_bounds (k : ℕ) :
     ← EReal.coe_zero, EReal.coe_le_coe_iff] at hsupport
   constructor
   · exact firstObjective_nonneg P hf hg hKKT β γ hβ hγ z qBar vBar uBar hBar (q P β γ z qBar (k + 1))
-  · change (firstObjective P β qBar uBar) (q P β γ z qBar (k + 1)) ≤ _
-    rw [hc]
+  · rw [hc]
     apply EReal.coe_le_coe_iff.mpr
     dsimp only [Scaled.firstMargin]
     linarith
@@ -286,8 +285,7 @@ theorem secondMargin_bounds (k : ℕ) :
     ← EReal.coe_zero, EReal.coe_le_coe_iff] at hsupport
   constructor
   · exact secondObjective_nonneg P hf hg hKKT β γ hβ hγ z qBar vBar uBar hBar (eta P β γ z vBar (k + 1))
-  · change (secondObjective P β vBar uBar) (eta P β γ z vBar (k + 1)) ≤ _
-    rw [hc]
+  · rw [hc]
     apply EReal.coe_le_coe_iff.mpr
     dsimp only [Scaled.secondMargin]
     linarith

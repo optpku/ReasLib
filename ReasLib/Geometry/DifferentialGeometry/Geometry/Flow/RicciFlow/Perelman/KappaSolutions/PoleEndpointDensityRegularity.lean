@@ -284,14 +284,6 @@ private theorem contMDiffAt_of_contDiffOn_compact_chart
 
 end DifferentialGeometry.Analysis.Sobolev.Chart
 
-private theorem locallyLipschitzOn_comp_lipschitzWith
-    {X Y Z : Type*} [PseudoEMetricSpace X] [PseudoEMetricSpace Y] [PseudoEMetricSpace Z]
-    {S : Set X} {T : Set Y} {f : Y → Z} {g : X → Y} {C : NNReal}
-    (hf : LocallyLipschitzOn T f) (hg : LipschitzWith C g) (hmap : Set.MapsTo g S T) :
-    LocallyLipschitzOn S (f ∘ g) := by
-  apply locallyLipschitzOn_iff_restrict.mpr
-  exact hf.restrict.comp (hg.lipschitzOnWith.mapsToRestrict hmap).locallyLipschitz
-
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Bundle Filter _root_.Manifold MeasureTheory Set
@@ -407,7 +399,7 @@ theorem contDiffOn_poleEndpoint_redDensity_limit_time_chart_of_chartResidual_eq_
     fun v hv => ⟨hv.1, ⟨v.2, hv.2, rfl⟩⟩
   have huClosure : LocallyLipschitzOn (Icc a c ×ˢ closure Ω) uV := by
     simpa only [Function.comp_def, T, f, u, uV] using
-      locallyLipschitzOn_comp_lipschitzWith hchart hT hmaps
+      DifferentialGeometry.Analysis.Internal.locallyLipschitzOn_comp_lipschitzWith hchart hT hmaps
   have hu : LocallyLipschitzOn (Icc a c ×ˢ Ω) uV :=
     huClosure.mono (prod_mono Subset.rfl subset_closure)
   let Dτ := RealTimeInterval.openInfinite 1 a ha

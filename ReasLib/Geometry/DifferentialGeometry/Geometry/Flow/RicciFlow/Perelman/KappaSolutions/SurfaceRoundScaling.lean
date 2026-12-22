@@ -25,10 +25,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
 
-local instance surfaceRoundMeasurable : MeasurableSpace M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.surfaceEntropyMeasurable
+attribute [local instance] borel
 
-local instance surfaceRoundBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] BorelSpace.of_borel
 
 theorem totalScalarCurvature_eq_area_mul_of_spatially_constant
     (g : SmoothRiemannianMetric I M)

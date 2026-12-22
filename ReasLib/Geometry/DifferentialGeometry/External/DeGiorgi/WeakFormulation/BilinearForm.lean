@@ -67,7 +67,7 @@ theorem aestronglyMeasurable_bilinFormIntegrandOfCoeff
           refine Finset.aemeasurable_sum (s := (Finset.univ : Finset (Fin d)))
             (f := fun j x => A.a x i j * hu.weakGrad x j) ?_
           intro j _
-          exact (A.measurable_apply i j).aemeasurable.mul
+          exact (A.measurable_comp i j).aemeasurable.mul
             (hu.weakGrad_component_memLp j).aemeasurable
         convert hrow_sum using 1
         ext x

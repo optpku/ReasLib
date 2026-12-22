@@ -324,6 +324,7 @@ theorem boundaryLiminfExtensionEReal_of_mem_effectiveDomain
   classical
   simp [boundaryLiminfExtensionEReal, hx]
 
+omit [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- The boundary-liminf extension is `⊤` outside the closure of the effective domain. -/
 private theorem boundaryExtension_eq_top_of_notMem_closure
     (g : H → Set.Ioi (⊥ : EReal)) {x : H} (hx : x ∉ closure (effectiveDomain g)) :
@@ -338,6 +339,7 @@ private theorem boundaryExtension_eq_top_of_notMem_closure
   classical
   simp [boundaryLiminfExtensionEReal, hx_not_mem, hx_not_frontier]
 
+omit [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- The boundary-liminf extension of a frontier point uses the liminf branch whenever the point is
 not already in the effective domain. -/
 private theorem boundaryExtension_eq_liminf_of_mem_frontier
@@ -348,6 +350,7 @@ private theorem boundaryExtension_eq_liminf_of_mem_frontier
   classical
   simp [boundaryLiminfExtensionEReal, hx_not_mem, hx_frontier]
 
+omit [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- If the real representative of `g` is continuous on its open effective domain, the
 extended-real coercion of `g` is lower semicontinuous at each point of that domain. -/
 private theorem lowerSemicontinuousAt_coe_of_mem_open_domain
@@ -436,6 +439,7 @@ theorem boundaryLiminfExtensionEReal_eq_lowerSemicontinuousConvexEnvelope
   exact (boundaryExtension_eq_lowerSemicontinuousEnvelope g hopen hcont).trans
     (lowerSemicontinuousEnvelope_eq_convexEnvelope _ hconv.convex_realEpigraph)
 
+omit [CompleteSpace H] in
 /-- If a lower semicontinuous function with convex real-height epigraph takes the value
 `⊥` at one point, its value at each point is either `⊥` or `⊤`. -/
 private theorem eq_bot_or_top_of_lsc_of_convex_realEpigraph
@@ -655,16 +659,6 @@ private theorem exists_mem_convexHull_epigraph_of_mem_convexHull_dom
   change z = y at hz
   exact ⟨η, hz ▸ hzη⟩
 
-omit [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] in
-/-- At an effective-domain point where `f` is different from `⊥`, its value converted by
-`toReal` gives a point of the real-height epigraph. -/
-private theorem mem_epigraph_toReal_of_mem_dom_of_ne_bot_local
-    (f : H → EReal) {x : H} (hx : x ∈ effective_domain f) (hbot : f x ≠ ⊥) :
-    (x, (f x).toReal) ∈ realEpigraph f := by
-  -- Excluding both infinities lets `toReal` recover the original `EReal` value.
-  have htop : f x ≠ ⊤ := ne_of_lt ((mem_effective_domain).mp hx)
-  simp [mem_realEpigraph, EReal.coe_toReal htop hbot]
-
 omit [CompleteSpace H] in
 /-- The closed convex hull of `realEpigraph f` is stable under nonnegative
 vertical translation. -/
@@ -880,7 +874,7 @@ theorem envelopeEpigraph_eq_closure_convexHull
             -- The finite `toReal` height belongs to the original epigraph, hence to `C`.
             have hy_epi :
                 (y, (f y).toReal) ∈ realEpigraph f :=
-              mem_epigraph_toReal_of_mem_dom_of_ne_bot_local
+              ERealFunction.mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot
                 (f := f) hy hfy_bot
             simpa [C] using subset_closure (subset_convexHull ℝ (realEpigraph f) hy_epi)
           have hineq :

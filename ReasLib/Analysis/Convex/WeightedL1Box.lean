@@ -280,7 +280,7 @@ lemma zero_weights_eq_indicator_effective_domain
   · rw [weighted_l1_box_penalty_apply]
     have hy_not_eff : y ∉ effective_domain (weighted_l1_box_penalty ω α) := by
       simpa [mem_effective_domain_weighted_l1_box_penalty_iff (ω := ω) (α := α) (y := y)] using hy
-    simp [extendedIndicator, hy, hy_not_eff, EReal.add_top_of_ne_bot, EReal.coe_ne_bot]
+    simp [extendedIndicator, hy, hy_not_eff]
 
 end WeightedL1Box
 

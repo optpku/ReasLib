@@ -20,17 +20,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem scalar0_comp
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
-      TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
-  let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
-    ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
-  have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
-    scalar0_smul_cc, scalar0_scalarCc]
-
 theorem parameterDerivativeCcTensor_ccOperatorFieldComp
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (S T : SmoothCcTensor g 0 0) :
@@ -41,7 +30,7 @@ theorem parameterDerivativeCcTensor_ccOperatorFieldComp
   funext z
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
   simp only [scalar0_parameterDerivativeCcTensor_coe, SmoothCcTensor.toSection_add,
-    TensorRSField.scalar0_add, Pi.add_apply, scalar0_comp]
+    TensorRSField.scalar0_add, Pi.add_apply, DifferentialGeometry.Analysis.Spectral.scalar0_ccOperatorFieldComp]
   have hS : DifferentiableAt ℝ
       (fun t : ℝ => TensorRSField.scalar0 S.toSection (t : AddCircle (1 : ℝ))) x := by
     exact ((((TensorRSField.scalar0_smooth S.toSection).comp contMDiff_coe).contDiff).differentiable
@@ -140,7 +129,6 @@ theorem parameterDerivativeHs_scalarHsMul_of_one_le
   simp only [ccToHsLin_apply, M, m, scalarHsMul_apply_ccTensorToHs, hD, hJ,
     parameterDerivativeCcTensor_ccOperatorFieldComp, ccTensorToHs_add]
 
-
 theorem norm_parameterDerivativeHs_scalarHsMul_of_one_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {n : ℕ} (hn : 1 ≤ n)
@@ -160,7 +148,6 @@ theorem norm_parameterDerivativeHs_scalarHsMul_of_one_le
     _ ≤ ‖m‖ * ‖J u‖ * ‖D v‖ + ‖m‖ * ‖J v‖ * ‖D u‖ :=
       add_le_add (m.le_opNorm₂ _ _) (m.le_opNorm₂ _ _)
     _ = ‖m‖ * (‖J u‖ * ‖D v‖ + ‖J v‖ * ‖D u‖) := by ring
-
 
 theorem parameterSecondDerivativeHs_scalarHsMul
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

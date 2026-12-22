@@ -2,6 +2,7 @@
 Copyright (c) 2019 Alexander Bentkamp. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Alexander Bentkamp, Yury Kudryashov, Yaël Dillies, Joël Riou
+Source: https://github.com/leanprover-community/mathlib4
 Project repository: https://github.com/optpku/ReasLib
 -/
 module
@@ -27,6 +28,13 @@ def standardSimplex : Set (ι → 𝕜) :=
 theorem standardSimplex_eq_inter : standardSimplex 𝕜 ι = (⋂ x, { f | 0 ≤ f x }) ∩ { f | ∑ x, f x = 1 } := by
   ext f
   simp only [standardSimplex, Set.mem_inter_iff, Set.mem_iInter, Set.mem_ofPred_eq]
+
+/-- For finite index types, the coordinate simplex is exactly the image of the
+weights of Mathlib's finitely supported simplex. -/
+theorem standardSimplex_eq_range_weights :
+    standardSimplex 𝕜 ι =
+      Set.range (fun w : Convexity.StdSimplex 𝕜 ι ↦ (w.weights : ι → 𝕜)) := by
+  rw [standardSimplex_eq_inter, Convexity.StdSimplex.range_toFun_comp_weights]
 
 theorem convex_standardSimplex [IsOrderedRing 𝕜] : Convex 𝕜 (standardSimplex 𝕜 ι) := by
   refine fun f hf g hg a b ha hb hab => ⟨fun x => ?_, ?_⟩

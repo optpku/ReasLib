@@ -207,8 +207,6 @@ theorem extendPlanarCertificate (n : ℕ) (hn : 2 ≤ n) {β ε c₁ c₂ : ℝ}
       EuclideanSpace.OrthogonalSum.Gradient.objective_inl]
   exact ⟨w, ⟨hobjective, hpoint, hstep, hmatrix, hplane⟩, hproperties⟩
 
-
-
 /-- All geometric and regularity conclusions of the
 identity initialization for the prescribed exponent. -/
 structure EllipseObjectiveProperties {ι : Type*} [Fintype ι] (β : ℝ)
@@ -369,7 +367,7 @@ theorem extendNormalizedPlanar (n : ℕ) (hn : 2 ≤ n) {β m M c₁ c₂ : ℝ}
     rw [DFP.InverseIteration.pullback_linearIsometryEquiv_inverseHessian]
     dsimp only [itSum]
     rw [DFP.InverseIteration.orthogonalSum_inverseHessian, d.initialInverseHessian_eq_one,
-      orthogonal_matrix_one, map_one]
+      DFP.OrthogonalSum.matrix_one, map_one]
     exact isometric_matrix_one Q
   have hNorm (k : ℕ) : ‖DFP.gradients it.objective it.point k‖ =
       ‖DFP.gradients d.iteration.objective d.iteration.point k‖ := by
@@ -442,8 +440,6 @@ theorem extendNormalizedPlanar (n : ℕ) (hn : 2 ≤ n) {β m M c₁ c₂ : ℝ}
     exact ⟨hObjective, hPoint, hAlpha, hMatrix⟩
   · rw [hIt]
     exact hProperties
-
-
 
 /-- The same witness meeting a smaller global near-identity tolerance
 also meets every larger requested tolerance. -/

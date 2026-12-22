@@ -40,9 +40,9 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 theorem finite_pair_split
     (g : SmoothRiemannianMetric I M)
     (F : Finset
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2 → ℝ)
     (A : SmoothCcTensor g 0 2) (a b : ℕ) :
     ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (((a + b : ℕ) : ℝ)) *
@@ -55,7 +55,7 @@ theorem finite_pair_split
         (oneMinusConnLapSmoothIter (I := I) g 0 2 a A).toFun := by
   classical
   have hcoeff
-      (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (i : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2) :
       tensorL2Coeff (I := I) (M := M)
           (tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 2)
@@ -194,9 +194,9 @@ private theorem connIter_ccTensor02Symm
 theorem finite_symm_scale
     (g : SmoothRiemannianMetric I M)
     (F : Finset
-      (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+      (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
         (I := I) (M := M) g 0 2))
-    (c : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (c : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 2 → ℝ)
     (A : SmoothCcTensor g 0 2) (a b : ℕ) (theta : ℝ)
     (hA : ccTensor02Symm (I := I) (M := M) g A = A) :
@@ -233,7 +233,7 @@ theorem finite_symm_scale
 theorem finite_repr_norm
     (g : SmoothRiemannianMetric I M) (s m : ℕ)
     (T : TensorHs g 0 s 0) (hT : (Function.support T.coeff).Finite)
-    {S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S) :
+    {S : Finset (Parabolic.TensorSpectral.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S) :
     ‖ccTensorToHs g s (m : ℝ) (tensorHsSmoothRepr T hT)‖ ^ 2 =
       ∑ i ∈ S, tensorSobolevWeight i (m : ℝ) * (T.coeff i) ^ 2 := by
   rw [TensorHs.norm_sq_eq_tsum]
@@ -249,7 +249,7 @@ theorem finite_repr_norm
 theorem finite_cc_pair
     (g : SmoothRiemannianMetric I M) (s n : ℕ)
     (T : TensorHs g 0 s 0) (hT : (Function.support T.coeff).Finite)
-    {S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S)
+    {S : Finset (Parabolic.TensorSpectral.TensorEigenIdx g 0 s)} (hS : hT.toFinset ⊆ S)
     (A : SmoothCcTensor g 0 s) :
     ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) *
       (T.coeff i * tensorL2Coeff (tensorResolventL2_isCompactOperator g 0 s)
@@ -272,7 +272,7 @@ theorem finite_cc_pair
 space. The finite set may strictly contain the support of the coefficients. -/
 theorem finite_cc_energy_le (g : SmoothRiemannianMetric I M) (s n : ℕ)
     {κ C ε : ℝ} (hκ : 0 ≤ κ) (hC : 0 ≤ C) (hε : 0 < ε) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s)) (T : TensorHs g 0 s 0)
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx g 0 s)) (T : TensorHs g 0 s 0)
       (hT : (Function.support T.coeff).Finite), hT.toFinset ⊆ S →
       ∀ A : SmoothCcTensor g 0 s,
         (let U := tensorHsSmoothRepr T hT

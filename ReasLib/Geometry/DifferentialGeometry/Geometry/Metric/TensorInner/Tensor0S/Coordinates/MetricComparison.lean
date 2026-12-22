@@ -48,6 +48,17 @@ theorem diagonalInvMetric_eq_zero_of_ne {μ : Idx -> Real} {i j : Idx}
     diagonalInvMetric μ i j = 0 := by
   simp [diagonalInvMetric, hij]
 
+protected theorem Internal.sum_diagonalInvMetric_mul [Fintype Idx]
+    (μ : Idx → ℝ) (i : Idx) (F : Idx → ℝ) :
+    (∑ k : Idx, diagonalInvMetric μ i k * F k) = μ i * F i := by
+  classical
+  rw [Finset.sum_eq_single i]
+  · rw [diagonalInvMetric_apply_self]
+  · intro j _ hj
+    rw [diagonalInvMetric_eq_zero_of_ne (fun hh => hj hh.symm), zero_mul]
+  · intro hi
+    exact absurd (Finset.mem_univ i) hi
+
 private theorem prod_diagonalInvMetric_eq_zero_of_ne
     {s : Nat} {μ : Idx -> Real} {I0 J0 : Fin s -> Idx}
     (hIJ : I0 ≠ J0) :
@@ -555,7 +566,7 @@ theorem exists_diagInv_of_equiv
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (basis i) (basis j) = if i = j then 1 else 0
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← (tangentMetricData (I := I) g x).realizes_inner
       (basis i) (basis j)]
     change D.inner (ob i) (ob j) = if i = j then 1 else 0
     rw [← hinner]
@@ -767,8 +778,7 @@ theorem exists_orthonormal_basis
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) =
     if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
+  rw [← (tangentMetricData (I := I) g x).realizes_inner (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
   exact ob.inner_eq_ite i j

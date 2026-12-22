@@ -12,9 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -46,24 +44,13 @@ lemma symm_mem_baseSet_of_mem_interior_target
   rw [trivializationAt_baseSet_eq_chartAt_source]
   exact hsource
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma partialDeriv_contDiffOn_interior_of_contDiffOn
-    (α : M) {f : E → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
-    (a : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f) (interior (extChartAt I α).target) := by
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ f) (interior (extChartAt I α).target) :=
-    hf.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hfderiv.clm_apply contDiffOn_const
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partial_chartGramOnE_contDiffOn_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (a l b : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b))
       (interior (extChartAt I α).target) :=
-  partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α
+  Tensor.Coordinates.partialDeriv.contDiffOn (hU := isOpen_interior)
     ((chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset) a
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -72,7 +59,7 @@ private lemma partial_chartInvGramOnE_contDiffOn_int
     (m k l : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l))
       (interior (extChartAt I α).target) :=
-  partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α
+  Tensor.Coordinates.partialDeriv.contDiffOn (hU := isOpen_interior)
     ((chartInvGramOnE_contDiffOn (I := I) g α k l).mono interior_subset) m
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -82,11 +69,11 @@ private lemma partial2_chartGramOnE_contDiffOn_int
     ContDiffOn ℝ ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b)))
       (interior (extChartAt I α).target) :=
-  partialDeriv_contDiffOn_interior_of_contDiffOn (I := I) α
+  Tensor.Coordinates.partialDeriv.contDiffOn (hU := isOpen_interior)
     (partial_chartGramOnE_contDiffOn_int (I := I) g α a l b) c
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_bound_of_contDiffOn_interior
+protected lemma Internal.exists_bound_of_contDiffOn_interior
     {f : E → ℝ}
     (α : M)
     (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
@@ -102,7 +89,7 @@ private lemma exists_bound_of_contDiffOn_interior
   · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_uniform_bound_of_family
+protected lemma Internal.exists_uniform_bound_of_chartFamily
     {ι : Type*} [Finite ι] [Nonempty ι]
     (α : M) (f : ι → E → ℝ)
     (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (interior (extChartAt I α).target))
@@ -110,7 +97,7 @@ private lemma exists_uniform_bound_of_family
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ i, |f i y| ≤ C := by
   classical
   have hbound : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f i y| ≤ C := fun i =>
-    exists_bound_of_contDiffOn_interior (I := I) α (hf i) hK hKsub
+    Internal.exists_bound_of_contDiffOn_interior (I := I) α (hf i) hK hKsub
   choose C hC_nn hC_bd using hbound
   refine ⟨Finset.univ.sup' Finset.univ_nonempty C, ?_, ?_⟩
   · exact le_trans (hC_nn (Classical.arbitrary ι))
@@ -118,13 +105,13 @@ private lemma exists_uniform_bound_of_family
   · intro y hy i
     exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))
 
-private lemma exists_chartInvGramOnE_bound_on_compact
+protected lemma Internal.exists_chartInvGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ k l : Fin (Module.finrank ℝ E),
       |chartInvGramOnE (I := I) g α k l y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := Internal.exists_uniform_bound_of_chartFamily (I := I) α
     (fun p : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) =>
       chartInvGramOnE (I := I) g α p.1 p.2)
     (fun p => (chartInvGramOnE_contDiffOn (I := I) g α p.1 p.2).mono interior_subset) hK hKsub
@@ -145,19 +132,19 @@ private lemma exists_chartChristoffelBracket_bound_on_compact
     · exact partial_chartGramOnE_contDiffOn_int (I := I) g α p.1.1 p.2 p.1.2
     · exact partial_chartGramOnE_contDiffOn_int (I := I) g α p.1.2 p.2 p.1.1
     · exact partial_chartGramOnE_contDiffOn_int (I := I) g α p.2 p.1.1 p.1.2
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := Internal.exists_uniform_bound_of_chartFamily (I := I) α
     (fun p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E)) => chartChristoffelBracket (I := I) g α p.1.1 p.1.2 p.2)
     hbracket_smooth hK hKsub
   exact ⟨C, hC_nn, fun y hy i j l => hC y hy ((i, j), l)⟩
 
-private lemma exists_partialDeriv_chartInvGramOnE_bound_on_compact
+protected lemma Internal.exists_partialDeriv_chartInvGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ m k l : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l) y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := Internal.exists_uniform_bound_of_chartFamily (I := I) α
     (fun p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E)) =>
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1.1 (chartInvGramOnE (I := I) g α p.1.2 p.2))
@@ -184,7 +171,7 @@ theorem exists_chartChristoffel_lipschitz_on_compact
   obtain ⟨Cinv, hCinv_pos, hCinv⟩ :=
     exists_chartInvGramMatrix_lipschitz_on_compact (I := I) (M := M) g₁ g₂ α hK'_compact hK'_sub
   obtain ⟨M_b, hMb_nn, hMb⟩ :=
-    exists_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
+    Internal.exists_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
   obtain ⟨P, hP_nn, hP⟩ :=
     exists_chartChristoffelBracket_bound_on_compact (I := I) g₁ α hK hKsub
   refine ⟨(1 / 2 : ℝ) * (Module.finrank ℝ E : ℝ) * (Cinv * P + 3 * M_b) + 1, ?_, ?_⟩
@@ -224,20 +211,20 @@ private lemma exists_chartChristoffelBracketDeriv_bound_on_compact
     · exact partial2_chartGramOnE_contDiffOn_int (I := I) g α p.1.1.1 p.1.1.2 p.2 p.1.2
     · exact partial2_chartGramOnE_contDiffOn_int (I := I) g α p.1.1.1 p.1.2 p.2 p.1.1.2
     · exact partial2_chartGramOnE_contDiffOn_int (I := I) g α p.1.1.1 p.2 p.1.1.2 p.1.2
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := Internal.exists_uniform_bound_of_chartFamily (I := I) α
     (fun p : (((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E))) × (Fin (Module.finrank ℝ E)) =>
       chartChristoffelBracketDeriv (I := I) g α p.1.1.1 p.1.1.2 p.1.2 p.2)
     hsmooth hK hKsub
   exact ⟨C, hC_nn, fun y hy m i j l => hC y hy (((m, i), j), l)⟩
 
-private lemma exists_partial_chartGramOnE_bound_on_compact
+protected lemma Internal.exists_partial_chartGramOnE_bound_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ m a b : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b) y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := Internal.exists_uniform_bound_of_chartFamily (I := I) α
     (fun p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E)) =>
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1.1 (chartGramOnE (I := I) g α p.1.2 p.2))
@@ -264,15 +251,15 @@ theorem exists_chartChristoffelDeriv_lipschitz_on_compact
     rwa [extChartAt_source_eq_chartAt_source (I := I)] at hsource
   obtain ⟨Cinv, hCinv_pos, hCinv⟩ :=
     exists_chartInvGramMatrix_lipschitz_on_compact (I := I) (M := M) g₁ g₂ α hK'_compact hK'_sub
-  obtain ⟨Mb1, hMb1_nn, hMb1⟩ := exists_chartInvGramOnE_bound_on_compact (I := I) g₁ α hK hKsub
-  obtain ⟨Mb2, hMb2_nn, hMb2⟩ := exists_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
+  obtain ⟨Mb1, hMb1_nn, hMb1⟩ := Internal.exists_chartInvGramOnE_bound_on_compact (I := I) g₁ α hK hKsub
+  obtain ⟨Mb2, hMb2_nn, hMb2⟩ := Internal.exists_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
   set M_b : ℝ := max Mb1 Mb2 with hMb_def
   have hMb_nn : 0 ≤ M_b := le_max_of_le_left hMb1_nn
-  obtain ⟨Q, hQ_nn, hQ⟩ := exists_partial_chartGramOnE_bound_on_compact (I := I) g₁ α hK hKsub
+  obtain ⟨Q, hQ_nn, hQ⟩ := Internal.exists_partial_chartGramOnE_bound_on_compact (I := I) g₁ α hK hKsub
   obtain ⟨P, hP_nn, hP⟩ :=
     exists_chartChristoffelBracket_bound_on_compact (I := I) g₁ α hK hKsub
   obtain ⟨D, hD_nn, hD⟩ :=
-    exists_partialDeriv_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
+    Internal.exists_partialDeriv_chartInvGramOnE_bound_on_compact (I := I) g₂ α hK hKsub
   obtain ⟨R, hR_nn, hR⟩ :=
     exists_chartChristoffelBracketDeriv_bound_on_compact (I := I) g₁ α hK hKsub
   set Cd : ℝ := (Module.finrank ℝ E : ℝ) ^ 2 * (2 * Cinv * M_b * Q + M_b ^ 2) with hCd_def

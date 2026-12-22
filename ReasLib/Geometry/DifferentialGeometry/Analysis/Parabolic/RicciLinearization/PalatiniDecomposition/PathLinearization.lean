@@ -64,17 +64,17 @@ def linearizedKoszulCovec (g' : SmoothRiemannianMetric I M) (S : SmoothCcTensor 
       - ((unitModel (I := I) (M := M) g' 3
           (covGrad (I := I) (M := M) g' 0 2 S) x).toContinuousLinearMap ![0, ζ, u] 0).toLinearMap)
 
-private lemma vec3_update_zero {F : Type*} (a b c z : F) :
+protected lemma Internal.vec3_update_zero {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 0 z = ![z, b, c] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
-private lemma vec3_update_one {F : Type*} (a b c z : F) :
+protected lemma Internal.vec3_update_one {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 1 z = ![a, z, c] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
-private lemma vec3_update_two {F : Type*} (a b c z : F) :
+protected lemma Internal.vec3_update_two {F : Type*} (a b c z : F) :
     Function.update ![a, b, c] 2 z = ![a, b, z] := by
   funext k
   fin_cases k <;> simp [Function.update]
@@ -103,15 +103,15 @@ lemma linearizedKoszulCovec_apply (g' : SmoothRiemannianMetric I M) (S : SmoothC
   have h1 : ((G.toContinuousLinearMap ![e ζ, e u, 0] 2).toLinearMap) (e z) =
       G ![e ζ, e u, e z] := by
     change G (Function.update ![e ζ, e u, 0] 2 (e z)) = G ![e ζ, e u, e z]
-    rw [vec3_update_two]
+    rw [Internal.vec3_update_two]
   have h2 : ((G.toContinuousLinearMap ![e u, e ζ, 0] 2).toLinearMap) (e z) =
       G ![e u, e ζ, e z] := by
     change G (Function.update ![e u, e ζ, 0] 2 (e z)) = G ![e u, e ζ, e z]
-    rw [vec3_update_two]
+    rw [Internal.vec3_update_two]
   have h3 : ((G.toContinuousLinearMap ![0, e ζ, e u] 0).toLinearMap) (e z) =
       G ![e z, e ζ, e u] := by
     change G (Function.update ![0, e ζ, e u] 0 (e z)) = G ![e z, e ζ, e u]
-    rw [vec3_update_zero]
+    rw [Internal.vec3_update_zero]
   change ((1 / 2 : ℝ) •
       ((G.toContinuousLinearMap ![e ζ, e u, 0] 2).toLinearMap
         + (G.toContinuousLinearMap ![e u, e ζ, 0] 2).toLinearMap
@@ -139,13 +139,13 @@ private lemma continuous_linearizedKoszulCovec_fst (g' : SmoothRiemannianMetric 
     rw [linearizedKoszulCovec_apply]
     have e1 : (G.toContinuousLinearMap ![e ζ, e ζ, e z] 1) (e u) = G ![e ζ, e u, e z] := by
       change G (Function.update ![e ζ, e ζ, e z] 1 (e u)) = _
-      rw [vec3_update_one]
+      rw [Internal.vec3_update_one]
     have e2 : (G.toContinuousLinearMap ![e ζ, e ζ, e z] 0) (e u) = G ![e u, e ζ, e z] := by
       change G (Function.update ![e ζ, e ζ, e z] 0 (e u)) = _
-      rw [vec3_update_zero]
+      rw [Internal.vec3_update_zero]
     have e3 : (G.toContinuousLinearMap ![e z, e ζ, e ζ] 2) (e u) = G ![e z, e ζ, e u] := by
       change G (Function.update ![e z, e ζ, e ζ] 2 (e u)) = _
-      rw [vec3_update_two]
+      rw [Internal.vec3_update_two]
     rw [← e1, ← e2, ← e3]
   rw [heq]
   exact continuous_const.mul
@@ -449,7 +449,7 @@ theorem connectionDifference_metricPerturbationPath_eq_smul_sharp
   linarith [hkos]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma linearizedKoszulCovec_eq_endpoint_flat
+protected lemma Internal.linearizedKoszulCovec_eq_endpoint_flat
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
@@ -490,7 +490,7 @@ private lemma linearizedKoszulCovec_eq_endpoint_flat
   field_simp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma linearizedKoszulCovec_basis_contMDiffOn
+protected lemma Internal.linearizedKoszulCovec_basis_contMDiffOn
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
@@ -533,7 +533,7 @@ private lemma linearizedKoszulCovec_basis_contMDiffOn
           Tensor0SSpace.toModel (Kf b)
             (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := by
     intro b _
-    rw [linearizedKoszulCovec_eq_endpoint_flat (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs₀
+    rw [Internal.linearizedKoszulCovec_eq_endpoint_flat (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs₀
       b (Z b) (Y b)]
     rw [LinearMap.smul_apply, smul_eq_mul]
     congr 1
@@ -573,7 +573,7 @@ private lemma sharpPsiField_contMDiff
       linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) b (Z b) (Y b))
   intro α j
-  exact linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+  exact Internal.linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
     hs₀ Y Z α j
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -594,7 +594,7 @@ private lemma sharpPsiField_jointContMDiffOn
         (fun p : M × ℝ => chartInvGramMatrix (I := I)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') :=
-    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+    fun α i j => metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α i j
   have hcv : ∀ (α : M) (j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
@@ -604,7 +604,7 @@ private lemma sharpPsiField_jointContMDiffOn
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     intro α j
-    exact (linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+    exact (Internal.linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       hs₀ Y Z α j).comp contMDiffOn_fst (fun p hp => hp.1)
   exact metricSharp_jointContMDiffOn (I := I)
     (gfam := fun s : ℝ => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
@@ -761,7 +761,7 @@ private lemma continuousOn_metricPerturbationPath_invGram_slice
     ContinuousOn
       (fun s : ℝ => chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x i j)
       (metricPerturbationPathDomain δ δ') := by
-  have hjoint := metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free
+  have hjoint := metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn
     (I := I) g₀ T T' hδ hδ' x i j
   have hmap : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞ (fun s : ℝ => (x, s)) :=
     contMDiff_const.prodMk contMDiff_id
@@ -944,7 +944,7 @@ private lemma realizedRicciPathValue_eq_ricciTensor_metricPerturbationPath
           (le_max_left 0 (min s 1))
           (max_le (zero_le_one) (le_trans (min_le_right s 1) (le_refl 1))) =
         metricPerturbationPath (I := I) g₀ T T' hδ hδ' s := by
-    refine riemannianMetric_eq_of_inner _ _ (fun b' u' z' => ?_)
+    refine SmoothRiemannianMetric.ext_inner (fun b' u' z' => ?_)
     rw [realizedMetricPath_inner, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hmem,
       hclamp]
   rw [hmetric]

@@ -110,7 +110,7 @@ theorem bracket_eq_closed_of_ibp [MeasurableSpace M]
         ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure mu potential) = 0) :
     (∫ x, DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature gradPotentialNormSq x
       ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure mu potential)) =
-      ∫ x, DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential x
+      ∫ x, DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential x
         ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure mu potential) := by
   let μw := DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure mu potential
   have hdiff :
@@ -140,7 +140,7 @@ theorem bracket_eq_closed_of_ibp [MeasurableSpace M]
       ∫ x, scalarCurvature x + lapPotential x ∂μw := by
         exact (integral_add hscalar_int hlap_int).symm
     _ =
-      ∫ x, DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential x ∂μw := by
+      ∫ x, DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential x ∂μw := by
         rfl
 
 theorem weightedGreen
@@ -551,11 +551,6 @@ theorem expWeightedMeasureIntegral_hasDerivAt_at
     DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedMeasureVariationFactor
   ring
 
-def fFunctionalBracketVariation
-    (scalarCurvatureVariation gradPotentialNormSqVariation : M -> Real) :
-    M -> Real :=
-  fun x => scalarCurvatureVariation x + gradPotentialNormSqVariation x
-
 omit [TopologicalSpace M] in
 theorem fFunctionalBracket_hasDerivAt
     {scalarCurvaturePath gradPotentialNormSqPath : Real -> M -> Real}
@@ -574,40 +569,13 @@ theorem fFunctionalBracket_hasDerivAt
       (fun s : Real =>
         DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
           (gradPotentialNormSqPath s) x)
-      (fFunctionalBracketVariation scalarCurvatureVariation
+      (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
         gradPotentialNormSqVariation x)
       s0 := by
   have h := (hscalar_deriv x).add (hgrad_deriv x)
   change HasDerivAt
     (fun s : Real => scalarCurvaturePath s x + gradPotentialNormSqPath s x)
     (scalarCurvatureVariation x + gradPotentialNormSqVariation x) s0
-  exact h
-
-omit [TopologicalSpace M] in
-theorem closedBracket_deriv
-    {scalarCurvaturePath lapPotentialPath : Real -> M -> Real}
-    {s0 : Real}
-    {scalarCurvatureVariation lapPotentialVariation : M -> Real}
-    (hscalar_deriv :
-      ∀ x : M,
-        HasDerivAt (fun s : Real => scalarCurvaturePath s x)
-          (scalarCurvatureVariation x) s0)
-    (hlap_deriv :
-      ∀ x : M,
-        HasDerivAt (fun s : Real => lapPotentialPath s x)
-          (lapPotentialVariation x) s0)
-    (x : M) :
-    HasDerivAt
-      (fun s : Real =>
-        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
-          (lapPotentialPath s) x)
-      (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
-        lapPotentialVariation x)
-      s0 := by
-  have h := (hscalar_deriv x).add (hlap_deriv x)
-  change HasDerivAt
-    (fun s : Real => scalarCurvaturePath s x + lapPotentialPath s x)
-    (scalarCurvatureVariation x + lapPotentialVariation x) s0
   exact h
 
 theorem fFunctionalBaseIntegral_hasDerivAt_at
@@ -655,7 +623,7 @@ theorem fFunctionalBaseIntegral_hasDerivAt_at
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0))
       s0 :=
@@ -669,7 +637,7 @@ theorem fFunctionalBaseIntegral_hasDerivAt_at
     (potentialVariation := potentialVariation)
     (metricVariationTrace := metricVariationTrace)
     (phiVariation :=
-      fFunctionalBracketVariation scalarCurvatureVariation
+      DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
         gradPotentialNormSqVariation)
     hpotential_deriv
     (fFunctionalBracket_hasDerivAt
@@ -679,76 +647,6 @@ theorem fFunctionalBaseIntegral_hasDerivAt_at
       (scalarCurvatureVariation := scalarCurvatureVariation)
       (gradPotentialNormSqVariation := gradPotentialNormSqVariation)
       hscalar_deriv hgrad_deriv)
-    htrace hmetric_regularity hintegrand_regularity
-
-theorem closedBase_deriv
-    [T2Space M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    {scalarCurvaturePath lapPotentialPath potentialPath :
-      Real -> M -> Real}
-    {s0 : Real}
-    {scalarCurvatureVariation lapPotentialVariation potentialVariation
-      metricVariationTrace : M -> Real}
-    (hscalar_deriv :
-      ∀ x : M,
-        HasDerivAt (fun s : Real => scalarCurvaturePath s x)
-          (scalarCurvatureVariation x) s0)
-    (hlap_deriv :
-      ∀ x : M,
-        HasDerivAt (fun s : Real => lapPotentialPath s x)
-          (lapPotentialVariation x) s0)
-    (hpotential_deriv :
-      ∀ x : M,
-        HasDerivAt (fun s : Real => potentialPath s x)
-          (potentialVariation x) s0)
-    (htrace :
-      ∀ x : M,
-        traceTimeDerivMetricAt (I := I) G s0 x = metricVariationTrace x)
-    (hmetric_regularity :
-      MetricFamilyRegularAt (I := I)
-        (metricFamilyForMeasure (I := I) (M := M) G) s0)
-    (hintegrand_regularity :
-      FunctionRegularAt
-        (fun s : Real => fun x : M =>
-          DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x)
-        s0) :
-    HasDerivAt
-      (fun s : Real =>
-        ∫ x,
-          DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
-              (lapPotentialPath s) x
-          ∂(volumeMeasureFamily (I := I) (M := M) G s))
-      (∫ x,
-        DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand
-          (potentialPath s0) potentialVariation metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s0)
-            (lapPotentialPath s0))
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
-            lapPotentialVariation) x
-        ∂(volumeMeasureFamily (I := I) (M := M) G s0))
-      s0 :=
-  expWeightedMeasureIntegral_hasDerivAt_at
-    (I := I) (M := M) G
-    (potentialPath := potentialPath)
-    (phiPath := fun s : Real => fun x : M =>
-      DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
-        (lapPotentialPath s) x)
-    (s0 := s0)
-    (potentialVariation := potentialVariation)
-    (metricVariationTrace := metricVariationTrace)
-    (phiVariation :=
-      DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
-        lapPotentialVariation)
-    hpotential_deriv
-    (closedBracket_deriv
-      (M := M) (scalarCurvaturePath := scalarCurvaturePath)
-      (lapPotentialPath := lapPotentialPath) (s0 := s0)
-      (scalarCurvatureVariation := scalarCurvatureVariation)
-      (lapPotentialVariation := lapPotentialVariation)
-      hscalar_deriv hlap_deriv)
     htrace hmetric_regularity hintegrand_regularity
 
 omit [TopologicalSpace M] in
@@ -832,7 +730,7 @@ theorem FFunctionalHasFirstVariationAt_of_volumeVariation
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) s0 := by
   exact FFunctionalHasFirstVariationAt_of_baseIntegral_hasDerivAt

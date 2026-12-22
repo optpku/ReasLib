@@ -46,9 +46,9 @@ instance (priority := 95) preservesLimitsOfShape
     (F : C ⥤ D) [PreservesFiniteNonemptyLimits F]
     (J : Type w) [SmallCategory J] [FinCategory J] [Nonempty J] :
     PreservesLimitsOfShape J F := by
-  letI : Nonempty (FinCategory.AsType J) :=
+  let : Nonempty (FinCategory.AsType J) :=
     Nonempty.map (FinCategory.equivAsType J).inverse.obj (inferInstance : Nonempty J)
-  letI := PreservesFiniteNonemptyLimits.out (F := F) (FinCategory.AsType J)
+  let := PreservesFiniteNonemptyLimits.out (F := F) (FinCategory.AsType J)
   exact preservesLimitsOfShape_of_equiv (FinCategory.equivAsType J) F
 
 /-- Preservation of all finite limits implies preservation of finite nonempty limits. -/
@@ -75,10 +75,10 @@ theorem iff_ofIso {F G : C ⥤ D} (e : F ≅ G) :
     PreservesFiniteNonemptyLimits F ↔ PreservesFiniteNonemptyLimits G := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ofIso e
   · intro h
-    letI := h
+    let := h
     exact ofIso e.symm
 
 /-- Construct preservation of finite nonempty limits by supplying it in any one universe. -/
@@ -88,11 +88,11 @@ theorem ofSize
       PreservesLimitsOfShape J F) :
     PreservesFiniteNonemptyLimits F := by
   refine ⟨fun J _ _ _ => ?_⟩
-  letI : Category.{0} (ULift.{w} J) := uliftCategory J
-  letI : Nonempty (ULiftHom.{w} (ULift.{w} J)) :=
+  let : Category.{0} (ULift.{w} J) := uliftCategory J
+  let : Nonempty (ULiftHom.{w} (ULift.{w} J)) :=
     Nonempty.map (ULiftHomULiftCategory.objEquiv (C := J)).toFun
       (inferInstance : Nonempty J)
-  letI := h (ULiftHom.{w} (ULift.{w} J))
+  let := h (ULiftHom.{w} (ULift.{w} J))
   exact preservesLimitsOfShape_of_equiv (ULiftHomULiftCategory.equiv J).symm F
 
 /-- A functor preserves finite nonempty limits if and only if it preserves every finite nonempty
@@ -103,7 +103,7 @@ theorem iff_preservesLimitsOfShape (F : C ⥤ D) :
         PreservesLimitsOfShape J F := by
   constructor
   · intro h J _ _ _
-    letI := h
+    let := h
     infer_instance
   · exact ofSize F
 
@@ -121,16 +121,16 @@ private theorem preservesProductFinSucc
     [PreservesFiniteConnectedLimits F] :
     ∀ (n : ℕ) (f : Fin (n + 1) → C), PreservesLimit (Discrete.functor f) F
   | 0, f => by
-      letI : Nonempty (Discrete (Fin 1)) := ⟨⟨0⟩⟩
-      letI := PreservesFiniteConnectedLimits.out (F := F) (Discrete (Fin 1))
+      let : Nonempty (Discrete (Fin 1)) := ⟨⟨0⟩⟩
+      let := PreservesFiniteConnectedLimits.out (F := F) (Discrete (Fin 1))
       infer_instance
   | n + 1, f => by
-      letI := preservesProductFinSucc F n
-      letI : Nonempty (Discrete (Fin (n + 1))) := ⟨⟨0⟩⟩
-      letI : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
-      letI : HasLimitsOfShape (Discrete (Fin (n + 1))) C :=
+      let := preservesProductFinSucc F n
+      let : Nonempty (Discrete (Fin (n + 1))) := ⟨⟨0⟩⟩
+      let : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
+      let : HasLimitsOfShape (Discrete (Fin (n + 1))) C :=
         HasFiniteNonemptyLimits.out _
-      letI : HasBinaryProducts C := HasFiniteNonemptyLimits.out _
+      let : HasBinaryProducts C := HasFiniteNonemptyLimits.out _
       apply preservesLimit_of_preserves_limit_cone
         (CategoryTheory.extendFanIsLimit f (limit.isLimit _) (limit.isLimit _))
       apply (isLimitMapConeFanMkEquiv F _ _).symm _
@@ -164,27 +164,27 @@ theorem ofFiniteConnected
         obtain ⟨i⟩ := (inferInstance : Nonempty ι)
         exact Fin.elim0 (e i)
     | succ n =>
-        letI : PreservesLimitsOfShape (Discrete (Fin (n + 1))) F := by
+        let : PreservesLimitsOfShape (Discrete (Fin (n + 1))) F := by
           refine ⟨fun {K} => ?_⟩
-          letI := preservesProductFinSucc F n (fun i => K.obj ⟨i⟩)
+          let := preservesProductFinSucc F n (fun i => K.obj ⟨i⟩)
           let eK : (Discrete.functor fun i : Fin (n + 1) => K.obj ⟨i⟩) ≅ K :=
             Discrete.natIso fun ⟨i⟩ => Iso.refl _
           exact preservesLimit_of_iso_diagram F eK
         exact preservesLimitsOfShape_of_equiv (Discrete.equivalence e.symm) F
   refine ⟨fun J _ _ _ => ?_⟩
-  letI : Nonempty (Σ p : J × J, p.1 ⟶ p.2) :=
+  let : Nonempty (Σ p : J × J, p.1 ⟶ p.2) :=
     Nonempty.map (fun j : J => ⟨(j, j), 𝟙 j⟩) (inferInstance : Nonempty J)
-  letI : Nonempty (Discrete J) :=
+  let : Nonempty (Discrete J) :=
     Nonempty.map Discrete.mk (inferInstance : Nonempty J)
-  letI : Nonempty (Discrete (Σ p : J × J, p.1 ⟶ p.2)) :=
+  let : Nonempty (Discrete (Σ p : J × J, p.1 ⟶ p.2)) :=
     Nonempty.map Discrete.mk (inferInstance : Nonempty (Σ p : J × J, p.1 ⟶ p.2))
-  letI : HasLimitsOfShape (Discrete J) C := HasFiniteNonemptyLimits.out _
-  letI : HasLimitsOfShape (Discrete (Σ p : J × J, p.1 ⟶ p.2)) C :=
+  let : HasLimitsOfShape (Discrete J) C := HasFiniteNonemptyLimits.out _
+  let : HasLimitsOfShape (Discrete (Σ p : J × J, p.1 ⟶ p.2)) C :=
     HasFiniteNonemptyLimits.out _
-  letI : HasEqualizers C := HasFiniteNonemptyLimits.out _
-  letI := h J
-  letI := h (Σ p : J × J, p.1 ⟶ p.2)
-  letI := PreservesFiniteConnectedLimits.out (F := F) WalkingParallelPair
+  let : HasEqualizers C := HasFiniteNonemptyLimits.out _
+  let := h J
+  let := h (Σ p : J × J, p.1 ⟶ p.2)
+  let := PreservesFiniteConnectedLimits.out (F := F) WalkingParallelPair
   exact preservesLimit_of_preservesEqualizers_and_product F
 
 /-- For a functor whose source has finite nonempty limits, preservation of those limits is
@@ -196,12 +196,12 @@ theorem iff_finiteConnected
         PreservesFiniteConnectedLimits F := by
   constructor
   · intro h
-    letI := h
-    letI : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
+    let := h
+    let : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
     exact ⟨inferInstance, inferInstance⟩
   · rintro ⟨hprod, hconn⟩
-    letI := hprod
-    letI := hconn
+    let := hprod
+    let := hconn
     exact ofFiniteConnected F
 
 end BinaryProducts
@@ -223,9 +223,9 @@ instance (priority := 95) preservesColimitsOfShape
     (F : C ⥤ D) [PreservesFiniteNonemptyColimits F]
     (J : Type w) [SmallCategory J] [FinCategory J] [Nonempty J] :
     PreservesColimitsOfShape J F := by
-  letI : Nonempty (FinCategory.AsType J) :=
+  let : Nonempty (FinCategory.AsType J) :=
     Nonempty.map (FinCategory.equivAsType J).inverse.obj (inferInstance : Nonempty J)
-  letI := PreservesFiniteNonemptyColimits.out (F := F) (FinCategory.AsType J)
+  let := PreservesFiniteNonemptyColimits.out (F := F) (FinCategory.AsType J)
   exact preservesColimitsOfShape_of_equiv (FinCategory.equivAsType J) F
 
 /-- Preservation of all finite colimits implies preservation of finite nonempty colimits. -/
@@ -252,10 +252,10 @@ theorem iff_ofIso {F G : C ⥤ D} (e : F ≅ G) :
     PreservesFiniteNonemptyColimits F ↔ PreservesFiniteNonemptyColimits G := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ofIso e
   · intro h
-    letI := h
+    let := h
     exact ofIso e.symm
 
 /-- Construct preservation of finite nonempty colimits by supplying it in any one universe. -/
@@ -265,11 +265,11 @@ theorem ofSize
       PreservesColimitsOfShape J F) :
     PreservesFiniteNonemptyColimits F := by
   refine ⟨fun J _ _ _ => ?_⟩
-  letI : Category.{0} (ULift.{w} J) := uliftCategory J
-  letI : Nonempty (ULiftHom.{w} (ULift.{w} J)) :=
+  let : Category.{0} (ULift.{w} J) := uliftCategory J
+  let : Nonempty (ULiftHom.{w} (ULift.{w} J)) :=
     Nonempty.map (ULiftHomULiftCategory.objEquiv (C := J)).toFun
       (inferInstance : Nonempty J)
-  letI := h (ULiftHom.{w} (ULift.{w} J))
+  let := h (ULiftHom.{w} (ULift.{w} J))
   exact preservesColimitsOfShape_of_equiv (ULiftHomULiftCategory.equiv J).symm F
 
 /-- A functor preserves finite nonempty colimits if and only if it preserves every finite nonempty
@@ -280,7 +280,7 @@ theorem iff_preservesColimitsOfShape (F : C ⥤ D) :
         PreservesColimitsOfShape J F := by
   constructor
   · intro h J _ _ _
-    letI := h
+    let := h
     infer_instance
   · exact ofSize F
 
@@ -300,19 +300,19 @@ theorem ofFiniteConnected
     [PreservesColimitsOfShape (Discrete WalkingPair) F]
     [PreservesFiniteConnectedColimits F] :
     PreservesFiniteNonemptyColimits F := by
-  letI : HasFiniteNonemptyLimits Cᵒᵖ := by
+  let : HasFiniteNonemptyLimits Cᵒᵖ := by
     refine ⟨fun J _ _ _ => ?_⟩
-    letI := HasFiniteNonemptyColimits.out (C := C) Jᵒᵖ
+    let := HasFiniteNonemptyColimits.out (C := C) Jᵒᵖ
     exact hasLimitsOfShape_op_of_hasColimitsOfShape
-  letI : PreservesLimitsOfShape (Discrete WalkingPair) F.op := by
-    letI : PreservesColimitsOfShape (Discrete WalkingPair)ᵒᵖ F :=
+  let : PreservesLimitsOfShape (Discrete WalkingPair) F.op := by
+    let : PreservesColimitsOfShape (Discrete WalkingPair)ᵒᵖ F :=
       preservesColimitsOfShape_of_equiv (Discrete.opposite WalkingPair).symm F
     exact preservesLimitsOfShape_op _ F
-  letI : PreservesFiniteConnectedLimits F.op := by
+  let : PreservesFiniteConnectedLimits F.op := by
     refine ⟨fun J _ _ _ => ?_⟩
-    letI := PreservesFiniteConnectedColimits.out (F := F) Jᵒᵖ
+    let := PreservesFiniteConnectedColimits.out (F := F) Jᵒᵖ
     exact preservesLimitsOfShape_op J F
-  letI := PreservesFiniteNonemptyLimits.BinaryProducts.ofFiniteConnected F.op
+  let := PreservesFiniteNonemptyLimits.BinaryProducts.ofFiniteConnected F.op
   refine ⟨fun J _ _ _ => ?_⟩
   exact preservesColimitsOfShape_of_op J F
 
@@ -325,12 +325,12 @@ theorem iff_finiteConnected
         PreservesFiniteConnectedColimits F := by
   constructor
   · intro h
-    letI := h
-    letI : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
+    let := h
+    let : Nonempty (Discrete WalkingPair) := ⟨⟨WalkingPair.left⟩⟩
     exact ⟨inferInstance, inferInstance⟩
   · rintro ⟨hprod, hconn⟩
-    letI := hprod
-    letI := hconn
+    let := hprod
+    let := hconn
     exact ofFiniteConnected F
 
 end BinaryCoproducts
@@ -342,11 +342,11 @@ theorem iff_limits_op (F : C ⥤ D) :
       PreservesFiniteNonemptyLimits F.op := by
   constructor
   · intro h
-    letI := h
+    let := h
     refine ⟨fun J _ _ _ => ?_⟩
     exact preservesLimitsOfShape_op J F
   · intro h
-    letI := h
+    let := h
     refine ⟨fun J _ _ _ => ?_⟩
     exact preservesColimitsOfShape_of_op J F
 
@@ -374,11 +374,11 @@ theorem iff_colimits_op (F : C ⥤ D) :
       PreservesFiniteNonemptyColimits F.op := by
   constructor
   · intro h
-    letI := h
+    let := h
     refine ⟨fun J _ _ _ => ?_⟩
     exact preservesColimitsOfShape_op J F
   · intro h
-    letI := h
+    let := h
     refine ⟨fun J _ _ _ => ?_⟩
     exact preservesLimitsOfShape_of_op J F
 
@@ -398,4 +398,3 @@ theorem unop (F : Cᵒᵖ ⥤ Dᵒᵖ) [PreservesFiniteNonemptyLimits F] :
 end PreservesFiniteNonemptyLimits
 
 end CategoryTheory.Limits
-

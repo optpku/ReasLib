@@ -21,6 +21,25 @@ theorem subset_interior_of_isPreconnected_of_disjoint_frontier
   exact (Set.disjoint_left.mp hdisj hx.2)
     ⟨closure_mono interior_subset hx.1, hxi⟩
 
+theorem PiecewiseLinear.subset_interior_or_disjoint_of_isPreconnected
+    {X : Type*} [TopologicalSpace X]
+    {S E : Set X} (hS : IsPreconnected S) (hE : IsClosed E)
+    (hdisjoint : Disjoint S (frontier E)) : S ⊆ interior E ∨ Disjoint S E := by
+  by_cases hin : (S ∩ E).Nonempty
+  · refine Or.inl fun x hx => ?_
+    by_contra hxi
+    obtain ⟨y, hyS, hyE, hyout⟩ :=
+      isPreconnected_closed_iff.mp hS E (interior E)ᶜ hE isOpen_interior.isClosed_compl
+        (fun z _ => by
+          by_cases hz : z ∈ E
+          · exact Or.inl hz
+          · exact Or.inr fun hzi => hz (interior_subset hzi))
+        hin ⟨x, hx, hxi⟩
+    refine Set.disjoint_left.mp hdisjoint hyS ?_
+    rw [hE.frontier_eq]
+    exact ⟨hyE, hyout⟩
+  · exact Or.inr (Set.disjoint_iff_inter_eq_empty.mpr (Set.not_nonempty_iff_eq_empty.mp hin))
+
 theorem eq_of_closure_interior_eq_of_disjoint_interior_frontier
     {X : Type*} [TopologicalSpace X] {A B : Set X}
     (hA : closure (interior A) = A) (hB : closure (interior B) = B)
@@ -134,6 +153,5 @@ theorem connectedComponent_eq_preimage_of_frontier_union_subset
     apply _root_.Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rwa [Subtype.image_preimage_coe, inter_eq_right.mpr hKC]
   exact Subset.antisymm (hcl.connectedComponent_subset hx) (hpre.subset_connectedComponent hx)
-
 
 end DifferentialGeometry.Topology

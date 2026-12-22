@@ -23,7 +23,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem admitsConstantPositiveSectionalCurvature_of_positiveComponent
     (M : ConnectedClosedOrientedManifold.{u} 3)

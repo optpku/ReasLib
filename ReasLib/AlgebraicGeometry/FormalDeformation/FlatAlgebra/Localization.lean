@@ -45,7 +45,7 @@ variable {A B Q R : Type*} [CommRing A] [CommRing B] [CommRing Q] [CommRing R]
 /-- A surjective leg of an algebra pushout has the extended kernel. -/
 private theorem localization_pushout_ker (hf : Function.Surjective (algebraMap A B)) :
     RingHom.ker (algebraMap Q R) = (RingHom.ker (algebraMap A B)).map (algebraMap A Q) := by
-  haveI : Algebra.IsPushout A Q B R := Algebra.IsPushout.symm inferInstance
+  have : Algebra.IsPushout A Q B R := Algebra.IsPushout.symm inferInstance
   let e := (Algebra.TensorProduct.quotIdealMapEquivTensorQuot Q (RingHom.ker (algebraMap A B))).trans
     ((Algebra.TensorProduct.congr (AlgEquiv.refl : Q ≃ₐ[Q] Q)
       (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId A B) hf)).trans

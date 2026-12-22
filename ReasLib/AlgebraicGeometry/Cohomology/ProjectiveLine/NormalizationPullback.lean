@@ -509,7 +509,8 @@ lemma isGood_principal_open a :
   exact by_cases (fun k ↦ ((I ⊥).pullToTests.exists_notMem_eq_top (c := ⟨q.1⟩) fun h ↦
     M.ne_top (eq_top_mono (sup_le (le_sup_left.trans h) k) q.2)).imp fun _ ↦
     .imp_right fun H c f u ↦ .inl <| (multihomIdeal_eq_top_iff e).1 <| H (.mk (obj := g c) _)
-    ⟨g.map f, rfl⟩ u) (by peel (Q.whisker g).exists_notMem_eq_top ·; tauto)
+    ⟨g.map f, rfl⟩ u) fun k ↦ ((Q.whisker g).exists_notMem_eq_top k).imp fun _ ↦
+      .imp_right fun H c f u ↦ .inr (H c f u)
 
 /-- Let O be the locus where 𝔪_A generates the unit ideal, R[X] ≅ A[X_1,…,X_d], and (f, g) a
 standard étale pair over R. If `ComparedTheory.IsGood` holds for ℤ[pt]/ℤ[O], it holds for

@@ -55,18 +55,18 @@ inductive IsFiniteEtaleCoefficientBase (S : Scheme.{u}) : Prop where
       (e : S ≅ Scheme.Spec.obj (op (CommRingCat.of R)))
 
 /-- The transcendence degree of the residue-field extension at a point of `V`. -/
-def residueExtensionTrdeg {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) (v : V.left) :
+def residueExtensionTrdeg {S : Scheme.{u}} (V : Scheme.RelativeFiniteType S) (v : V.left) :
     WithBot ℕ∞ :=
   (@Algebra.trdeg (S.residueField (V.hom v) : Type u) (V.left.residueField v : Type u) _ _
       (RingHom.toAlgebra (V.hom.residueFieldMap v).hom)).toENat
 
 /-- The explicit extended-valued Gabber dimension formula for a locally finite type object. -/
-def cohomologyBoundFormula {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) : WithBot ℕ∞ :=
+def cohomologyBoundFormula {S : Scheme.{u}} (V : Scheme.RelativeFiniteType S) : WithBot ℕ∞ :=
   1 + 2 * topologicalKrullDim S +
     (⨆ v, residueExtensionTrdeg V v + 2 * ringKrullDim (V.left.presheaf.stalk v))
 
 /-- The natural-valued bound obtained by truncating the extended-valued Gabber formula. -/
-def cohomologyBound {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) : ℕ :=
+def cohomologyBound {S : Scheme.{u}} (V : Scheme.RelativeFiniteType S) : ℕ :=
   ((cohomologyBoundFormula V).unbotD 0).toNat
 
 end AlgebraicGeometry.Scheme.Etale

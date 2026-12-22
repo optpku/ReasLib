@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.MeasureTheory.Measure.UnitAddCircle
+import all ReasLib.MeasureTheory.Measure.UnitAddCircle
 public import ReasLib.Probability.Entropy.Generator
 import ReasLib.Probability.Entropy.Finite
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -106,7 +107,7 @@ private theorem unitAddCircleRightHalfSet_ne_bot :
   rcases unitAddCircleRightHalf_nonempty with ⟨x, hx⟩
   have hset : rightHalf = (∅ : Set UnitAddCircle) := by
     simpa [unitAddCircleRightHalfSet] using congrArg Subtype.val hEq
-  simpa [hset] using hx
+  simp [hset] at hx
 
 /-- The left-half atom also survives the `ofErase` construction. -/
 private theorem unitAddCircleLeftHalfSet_ne_bot :
@@ -115,7 +116,7 @@ private theorem unitAddCircleLeftHalfSet_ne_bot :
   rcases unitAddCircleLeftHalf_nonempty with ⟨x, hx⟩
   have hset : rightHalfᶜ = (∅ : Set UnitAddCircle) := by
     simpa [unitAddCircleLeftHalfSet] using congrArg Subtype.val hEq
-  simpa [hset] using hx
+  simp [hset] at hx
 
 /-- The left and right half atoms are distinct. -/
 private theorem unitAddCircleLeftHalfSet_ne_rightHalfSet :
@@ -140,8 +141,7 @@ two-piece partition. -/
 private theorem unitAddCircleLeftHalf_mem_parts :
     unitAddCircleLeftHalfSet ∈ halfPartition.parts := by
   -- Proof comment: the complementary half survives for the same reason.
-  simp [halfPartition, unitAddCircleRightHalfSet_ne_bot,
-    unitAddCircleLeftHalfSet_ne_bot]
+  simp [halfPartition, unitAddCircleLeftHalfSet_ne_bot]
 
 /-- Every atom of the half partition is either the right or the left
 half-circle. -/
@@ -205,13 +205,11 @@ theorem halfPartitionAtomToBool_injective :
   · rcases eq_right_or_left_of_mem_unitAddCircleHalfPartition_parts B.2 with hB | hB
     · exact Subtype.ext (hA.trans hB.symm)
     · have : true = false := by
-        simpa [hA, hB, halfPartitionAtomToBool,
-          unitAddCircleLeftHalfSet_ne_rightHalfSet] using hAB
+        simp [hA, hB, halfPartitionAtomToBool, unitAddCircleLeftHalfSet_ne_rightHalfSet] at hAB
       cases this
   · rcases eq_right_or_left_of_mem_unitAddCircleHalfPartition_parts B.2 with hB | hB
     · have : false = true := by
-        simpa [hA, hB, halfPartitionAtomToBool,
-          unitAddCircleLeftHalfSet_ne_rightHalfSet] using hAB
+        simp [hA, hB, halfPartitionAtomToBool, unitAddCircleLeftHalfSet_ne_rightHalfSet] at hAB
       cases this
     · exact Subtype.ext (hA.trans hB.symm)
 
@@ -263,7 +261,7 @@ theorem coe_mem_rightHalf_iff
     (((t : ℝ) : UnitAddCircle) ∈ rightHalf) ↔ t ∈ Set.Ico (1 / 2 : ℝ) 1 := by
   -- Proof comment: on the concrete `[0, 1)` chart, `AddCircle.equivIco` returns `t` itself.
   rw [rightHalf, Set.mem_preimage, AddCircle.coe_equivIco_mk_apply]
-  simpa [Int.fract_eq_self.mpr ht]
+  simp [Int.fract_eq_self.mpr ht]
 
 /-- The `[0,1)` chart of the `i`th iterate of the rotation starting at
 `x` is the fractional part of `x + i * r`. -/
@@ -276,7 +274,7 @@ private theorem unitAddCircleRotation_iterate_eq_chartFract
       ((((fun y : UnitAddCircle ↦ y + (r : UnitAddCircle))^[i]) ((x : ℝ) : UnitAddCircle))) =
         (((x : ℝ) : UnitAddCircle) + i • (r : UnitAddCircle)) := by
     -- Proof comment: collapse the `i`th iterate of a translation to translation by `i • r`.
-    simpa using congrFun (add_right_iterate (r : UnitAddCircle) i) (((x : ℝ) : UnitAddCircle))
+    simp
   have hmul :
       (((x : ℝ) : UnitAddCircle) + i • (r : UnitAddCircle)) =
         ((((x : ℝ) + i * r : ℝ) : UnitAddCircle)) := by
@@ -392,7 +390,7 @@ private theorem unitAddCircleRotation_iterate_eq_id_of_rational (r : ℝ)
   -- Proof comment: the `q.den`th iterate is translation by `q.den • q`, which is zero on the
   -- additive circle.
   ext x
-  simpa [hzero] using congrFun (add_right_iterate (((q : ℝ) : UnitAddCircle)) q.den) x
+  simp [hzero]
 
 /-- If `r` is rational, then every finite measurable partition has
 dynamical
@@ -437,15 +435,6 @@ theorem kolmogorovSinai_add_right_eq_zero_of_rational
             h(volume, ((· + (r : UnitAddCircle))),
               (measurePreserving_add_right volume (r : UnitAddCircle)).measurable; part)))
 
-/-- The forward orbit of an irrational rotation parameter is dense on
-`AddCircle 1`. -/
-private theorem unitAddCircleDenseRange_nsmul_of_irrational
-    (r : ℝ) (hr : Irrational r) :
-    DenseRange (fun n : ℕ ↦ n • (r : UnitAddCircle)) := by
-  have hz : DenseRange (fun z : ℤ ↦ z • (r : UnitAddCircle)) := by
-    exact AddCircle.denseRange_zsmul_coe_iff.mpr (by simpa using hr)
-  exact denseRange_zsmul_iff_nsmul.mp hz
-
 /-- Translating and negating the dense irrational orbit keeps it dense,
 so the orbit of the half-partition endpoint `1 / 2` under backward iterates is dense as well. -/
 private theorem unitAddCircleHalfEndpointDenseRange_of_irrational
@@ -463,11 +452,11 @@ private theorem unitAddCircleHalfEndpointDenseRange_of_irrational
       Function.Surjective shiftNeg := by
     intro x
     refine ⟨((1 / 2 : ℝ) : UnitAddCircle) - x, ?_⟩
-    simp [shiftNeg, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+    simp [shiftNeg, sub_eq_add_neg, add_comm, add_left_comm]
   -- Proof comment: compose the dense forward orbit with the circle automorphism `x ↦ 1/2 - x`.
   exact DenseRange.comp
     (Function.Surjective.denseRange hshiftNeg)
-    (unitAddCircleDenseRange_nsmul_of_irrational r hr)
+    (denseRange_nsmul_of_irrational r hr)
     hshiftNeg_cont
 
 /-- The left-threshold chart values `Int.fract (- n * r)` form a dense
@@ -491,7 +480,7 @@ private theorem unitAddCircleLeftThresholdDense_of_irrational
     -- forward irrational orbit.
     exact DenseRange.comp
       (Function.Surjective.denseRange hneg_surj)
-      (unitAddCircleDenseRange_nsmul_of_irrational r hr)
+      (denseRange_nsmul_of_irrational r hr)
       continuous_neg
   rw [dense_iff_exists_between]
   intro a b hab
@@ -520,7 +509,7 @@ private theorem unitAddCircleLeftThresholdDense_of_irrational
   have hxChart :
       (AddCircle.equivIco (1 : ℝ) 0 (((x : ℝ) : UnitAddCircle)) : ℝ) = x := by
     rw [AddCircle.coe_equivIco_mk_apply]
-    simpa [Int.fract_eq_self.mpr hxIco]
+    simp [Int.fract_eq_self.mpr hxIco]
   have hnChart :
       (AddCircle.equivIco (1 : ℝ) 0 (-(n • (r : UnitAddCircle))) : ℝ) =
         Int.fract (-((n : ℕ) * r)) := by
@@ -673,8 +662,7 @@ private theorem mem_edgeIntervals_iff_not_mem_middleIco
     {a b x : ℝ} (hx : x ∈ Set.Ico (0 : ℝ) 1) (hab : a ≤ b) :
     x ∈ Set.Ico (0 : ℝ) a ∪ Set.Ico b 1 ↔ x ∉ Set.Ico a b := by
   constructor
-  · intro hxedge
-    intro hmid
+  · intro hxedge hmid
     rcases hxedge with hxleft | hxright
     · linarith [hxleft.2, hmid.1]
     · linarith [hmid.2, hxright.1]
@@ -721,7 +709,7 @@ private theorem unitAddCircleHalfCode_eq_of_noCutBetween
         congr 1
         linarith
       _ = Int.fract ((1 / 2 : ℝ) - t) := by
-        simpa using Int.fract_sub_intCast ((1 / 2 : ℝ) - t) z
+        simp
   -- Proof comment: compare the `i`th Boolean bit by rewriting it through the chart and then
   -- showing that `x` and `y` lie in the same cut-free component.
   calc
@@ -833,7 +821,7 @@ private theorem unitAddCircleHalfCode_eq_of_noCutBetween
                 Int.fract ((1 / 2 : ℝ) - t) = Int.fract (((3 / 2 : ℝ) - t) - (1 : ℤ)) := by
                   ring
                 _ = Int.fract ((3 / 2 : ℝ) - t) := by
-                  simpa using Int.fract_sub_intCast ((3 / 2 : ℝ) - t) (1 : ℤ)
+                  simp
                 _ = (3 / 2 : ℝ) - t := by
                   have ht_lt_one : t < 1 := ht.2
                   refine Int.fract_eq_self.mpr ?_
@@ -971,7 +959,7 @@ theorem card_halfPartition_block_le_two_mul
         (AddCircle.equivIco (1 : ℝ) 0).symm (AddCircle.equivIco (1 : ℝ) 0 z) = z
       exact (AddCircle.equivIco (1 : ℝ) 0).symm_apply_apply z
     have hxz : (((x : ℝ) : UnitAddCircle)) = z := by
-      simpa [x] using hxz_raw
+      simp [x]
     by_cases hxcut : (x : ℝ) ∈ cuts
     · -- Proof comment: if the chart point is already a cut point, it is its own representative.
       refine ⟨⟨(x : ℝ), hxcut⟩, ?_⟩
@@ -1073,7 +1061,7 @@ private theorem unitAddCircleChart_roundtrip (z : UnitAddCircle) :
   have hraw : ((unitAddCircleChartOld z : ℝ) : UnitAddCircle) = z := by
     change (AddCircle.equivIco (1 : ℝ) 0).symm (AddCircle.equivIco (1 : ℝ) 0 z) = z
     exact (AddCircle.equivIco (1 : ℝ) 0).symm_apply_apply z
-  simpa [unitAddCircleChart, unitAddCircleChartOld] using hraw
+  simp
 
 /-- Each dense left-threshold chart ray is a Boolean combination of the
 time-`0` and time-`n` half-partition generators. -/
@@ -1107,7 +1095,7 @@ private theorem chartPreimageIioLeftThreshold_eq_generatorPieces
           UnitAddCircle)) = z := by
       change (AddCircle.equivIco (1 : ℝ) 0).symm (AddCircle.equivIco (1 : ℝ) 0 z) = z
       exact (AddCircle.equivIco (1 : ℝ) 0).symm_apply_apply z
-    simpa [x, unitAddCircleChart] using hraw
+    simp [x]
   have hz_right :
       z ∈ rightHalf ↔ (x : ℝ) ∈ Set.Ico (1 / 2 : ℝ) 1 := by
     -- Proof comment: rewrite right-half membership through the normalized `[0,1)` chart.
@@ -1214,7 +1202,7 @@ private theorem chartPreimageIioLeftThreshold_eq_generatorPieces
     · rintro ⟨hzl, hzr⟩
       have hxlt : (x : ℝ) < (1 / 2 : ℝ) := hz_notRight.mp hzl
       have hmid : (x : ℝ) ∈ Set.Ico (1 / 2 : ℝ) 1 := by
-        simpa [t, ht0] using (hz_iter_le (by simpa [t, ht0] : t ≤ (1 / 2 : ℝ))).mp hzr
+        simpa [t, ht0] using (hz_iter_le (by simp [t, ht0] : t ≤ (1 / 2 : ℝ))).mp hzr
       linarith [hmid.1, hxlt]
   · have ha_eq : a = 1 - t := by
       simpa [a, t] using (Int.fract_neg ht0 : Int.fract (-((n : ℕ) * r)) = 1 - Int.fract ((n : ℕ) * r))
@@ -1309,8 +1297,6 @@ private theorem chartMeasurable_generateFrom_of_irrational
   have hbase :
       Measurable[MeasurableSpace.generateFrom (unitAddCircleHalfGeneratorFamily r), borel ℝ]
         (fun z : UnitAddCircle ↦ (unitAddCircleChart z : ℝ)) := by
-    change Measurable[MeasurableSpace.generateFrom (unitAddCircleHalfGeneratorFamily r), borel ℝ]
-      (fun z : UnitAddCircle ↦ (unitAddCircleChart z : ℝ))
     rw [borel_eq_generateFrom_Iio ℝ]
     refine @measurable_generateFrom _ _
       (MeasurableSpace.generateFrom (unitAddCircleHalfGeneratorFamily r)) _ _ ?_
@@ -1325,7 +1311,7 @@ private theorem chartMeasurable_generateFrom_of_irrational
           exact False.elim ((not_lt_of_ge (unitAddCircleChart z).2.1) (lt_of_lt_of_le hz hx0))
         · intro hz
           exact False.elim hz
-      simpa [hpre]
+      simp [hpre]
     · by_cases hx1 : (1 : ℝ) ≤ x
       · -- Proof comment: the chart always lands in `[0,1)`, so lower rays above `1` pull back
         -- to the whole circle.
@@ -1337,7 +1323,7 @@ private theorem chartMeasurable_generateFrom_of_irrational
             simp
           · intro _
             exact lt_of_lt_of_le (unitAddCircleChart z).2.2 hx1
-        simpa [hpre]
+        simp [hpre]
       · let a : Set.Ico (0 : ℝ) 1 := ⟨x, ⟨le_of_lt (lt_of_not_ge hx0), lt_of_not_ge hx1⟩⟩
         have hIio :
             Set.Iio a = ⋃ n : {n : ℕ // leftThreshold n < a}, Set.Iio (leftThreshold n) := by
@@ -1398,7 +1384,7 @@ theorem halfPartition_isGenerator_add_right_of_irrational
         ((((unitAddCircleChart z : Set.Ico (0 : ℝ) 1) : ℝ) : UnitAddCircle))) = id := by
     -- Proof comment: decoding the normalized chart is literally the identity on the circle.
     funext z
-    simpa [id] using unitAddCircleChart_roundtrip z
+    simp [id]
   have hambient_le : mAmbient ≤ MeasurableSpace.generateFrom G := by
     -- Proof comment: since the measurable chart-decoder is the identity, every ambient
     -- measurable set pulls back to a set in the generated σ-algebra.
@@ -1572,7 +1558,7 @@ theorem halfPartition_dynamicalEntropy_add_right_eq_zero_of_irrational
             _ = ((Real.log (2 * (n : ℝ)) * (n : ℝ)⁻¹ : ℝ) : EReal) := by
                   rw [← EReal.coe_mul]
             _ = ((Real.log (2 * (n : ℝ)) / (n : ℝ) : ℝ) : EReal) := by
-                  simp [one_div, div_eq_mul_inv]
+                  simp [div_eq_mul_inv]
   have hsmall_term :
       ∀ w, 0 < w → ∃ a ∈ S, a < w := by
     intro w hw

@@ -33,7 +33,7 @@ namespace CategoryTheory
 open AlgebraicTopology
 open Limits
 open Opposite
-open SimplicialObject
+open _root_.CategoryTheory.SimplicialObject
 open scoped Simplicial
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)

@@ -271,7 +271,7 @@ lemma antitone_distinct_values_have_strict_cut_between
     omega
   have hnext_le : x ⟨rNat + 1, hrNat_succ_lt_n⟩ ≤ x j := by
     by_cases hnext_eq : rNat + 1 = j.1
-    · simpa [hnext_eq]
+    · simp [hnext_eq]
     · have hnext_lt_j : rNat + 1 < j.1 := by omega
       have hnotP : ¬ P (rNat + 1) :=
         Nat.findGreatest_is_greatest (show rNat < rNat + 1 by omega) (show rNat + 1 ≤ j.1 by omega)

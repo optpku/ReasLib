@@ -45,21 +45,6 @@ theorem originalStrong (hG : Functor.IsFibered.InGroupoids p)
   exact @Functor.IsFibered.isStronglyCartesian_of_isCartesian C X _ _ p hG.toIsFibered
     _ _ (p.map φ) _ _ φ (hG.all_isCartesian φ)
 
-/-- Evaluating the quotient representative preserves its displayed lift. -/
-theorem separatedRepresentativeLift {a b : Separated J p χ} {R S : C}
-    (f : R ⟶ S) (τ : a ⟶ b) (hτ : (Separated.projection J p χ).IsHomLift f τ) :
-    p.IsHomLift f (Quotient.out τ) :=
-  _root_.CategoryTheory.Functor.StackificationConstruction.Separated.representative_isHomLift J p χ f τ
-
-private theorem separatedMapLift {a b : X} {R S : C}
-    (f : R ⟶ S) (φ : a ⟶ b) (hφ : p.IsHomLift f φ) :
-    (Separated.projection J p χ).IsHomLift f ((Separated.ofOriginal J p χ).map φ) := by
-  cases hφ
-  change (Separated.projection J p χ).IsHomLift
-    ((Separated.projection J p χ).map ((Separated.ofOriginal J p χ).map φ))
-    ((Separated.ofOriginal J p χ).map φ)
-  exact Functor.IsHomLift.map _
-
 end CategoryTheory.Functor.StackificationConstruction
 
 namespace CategoryTheory.Functor.StackificationConstruction.DescentCompletion

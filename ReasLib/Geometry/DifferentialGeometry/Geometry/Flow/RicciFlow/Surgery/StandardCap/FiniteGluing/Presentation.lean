@@ -58,9 +58,9 @@ variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdis
   (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
 variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-  (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
   (d b).retainedSide = true)
 variable {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}

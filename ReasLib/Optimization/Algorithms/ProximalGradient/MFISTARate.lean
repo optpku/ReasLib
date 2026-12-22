@@ -294,7 +294,7 @@ lemma mfistaInitialEnergyBound
     rw [hxStar_sum_toReal] at hgap0
     -- Normalize the optimizer value, the initial base point, and the prox-point `z 0`.
     simpa [interior_effective_domain_point_of_real,
-      @is_mfista_trajectory.y_zero E _ _ _ f g
+      @is_mfista_trajectory.init E _ _ _ f g
         hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ x y z L htraj, @is_mfista_trajectory.z_eq E _ _ _ f g
         hproblem.g_proper ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ x y z L htraj 0,
       IsFastProximalGradientProblem.proxPoint, norm_sub_rev] using hgap0

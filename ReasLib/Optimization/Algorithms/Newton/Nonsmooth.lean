@@ -62,6 +62,7 @@ structure NonsmoothNewtonMethod (n : ℕ) where
     ∀ k, selectedMatrix k ∈ generalizedJacobianMatrix map (iterate k)
   selectedMatrix_nonsingular :
     ∀ k, IsUnit (selectedMatrix k)
+  /-- The nonsmooth Newton update is `x_(k + 1) = x_k - V_k⁻¹(F(x_k))`. -/
   iterate_succ :
     ∀ k,
       iterate (k + 1) =
@@ -96,12 +97,6 @@ theorem iterates_apply (method : NonsmoothNewtonMethod n) (k : ℕ) :
     jacobianMatrixOfMap (method.selectedOperator k) = method.selectedMatrix k := by
   simp [NonsmoothNewtonMethod.selectedOperator]
 
-/-- At each stage `k`, the recorded matrix `V_k` belongs to the generalized Jacobian
-`generalizedJacobianMatrix method.map (method.iterate k)`. -/
-theorem selectedMatrix_mem_at (method : NonsmoothNewtonMethod n) (k : ℕ) :
-    method.selectedMatrix k ∈ generalizedJacobianMatrix method.map (method.iterate k) :=
-  method.selectedMatrix_mem k
-
 /-- At each stage `k`, the recorded matrix `V_k` is the standard-basis matrix of some
 generalized-Jacobian map at the current iterate. -/
 theorem exists_selectedJacobianMap
@@ -112,14 +107,9 @@ theorem exists_selectedJacobianMap
   rcases
       (mem_generalizedJacobianMatrix_iff
         method.map (method.iterate k) (method.selectedMatrix k)).1
-        (method.selectedMatrix_mem_at k) with
+        (method.selectedMatrix_mem k) with
     ⟨A, hA, hMatrix⟩
   exact ⟨A, hA, hMatrix⟩
-
-/-- At each stage `k`, the recorded matrix `V_k` is nonsingular. -/
-theorem selectedMatrix_nonsingular_at (method : NonsmoothNewtonMethod n) (k : ℕ) :
-    IsUnit (method.selectedMatrix k) :=
-  method.selectedMatrix_nonsingular k
 
 /-- At each stage `k`, the intrinsic selected operator belongs to the generalized Jacobian
 `generalizedJacobian method.map (method.iterate k)`. -/
@@ -137,7 +127,7 @@ private theorem selectedOperator_inverse_comp_identities
     (jacobianMapOfMatrix (method.selectedMatrix k)⁻¹ ∘L method.selectedOperator k =
         ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n))) := by
   have hdet := (method.selectedMatrix k).isUnit_iff_isUnit_det.mp
-    (method.selectedMatrix_nonsingular_at k)
+    (method.selectedMatrix_nonsingular k)
   unfold selectedOperator
   constructor
   · rw [← jacobianMapOfMatrix_mul, Matrix.mul_nonsing_inv _ hdet, jacobianMapOfMatrix_one]
@@ -156,12 +146,5 @@ nonsingular matrix. -/
     (method.selectedOperator k).inverse = jacobianMapOfMatrix (method.selectedMatrix k)⁻¹ := by
   obtain ⟨hRight, hLeft⟩ := selectedOperator_inverse_comp_identities method k
   exact ContinuousLinearMap.inverse_eq hRight hLeft
-
-/-- The recorded iterate sequence satisfies the nonsmooth Newton update
-`x_(k + 1) = x_k - V_k⁻¹(F(x_k))`. -/
-theorem iterate_succ_eq (method : NonsmoothNewtonMethod n) (k : ℕ) :
-    method.iterate (k + 1) =
-      nonsmoothNewtonStep method.map (method.iterate k) (method.selectedMatrix k) :=
-  method.iterate_succ k
 
 end NonsmoothNewtonMethod

@@ -30,18 +30,6 @@ open private chartConnectionBilin chartConnectionBilin_apply
 open private chartMetricBilin_eq_sum
   from ReasLib.Geometry.DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
 
-local instance chartBilinearNormedAddCommGroup {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] :
-    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] W) :=
-  letI : NormedAddCommGroup (V →L[ℝ] W) := ContinuousLinearMap.toNormedAddCommGroup
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance chartBilinearNormedSpace {V W : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] :
-    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] W) :=
-  letI : NormedSpace ℝ (V →L[ℝ] W) := ContinuousLinearMap.toNormedSpace
-  ContinuousLinearMap.toNormedSpace
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

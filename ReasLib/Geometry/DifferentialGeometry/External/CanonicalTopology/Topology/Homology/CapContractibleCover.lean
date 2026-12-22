@@ -23,7 +23,7 @@ theorem integralSingularCohomologyCapProduct_zero_contractibleCover
     (c : integralSingularHomology (n + 2) X) :
     integralSingularCohomologyCapProduct (n + 2) 0 α c =
       integralSingularHomologyMap 0 (singularSubspaceInclusion B)
-        (integralSingularHomologyMap 0 (singularSubspaceInclusion (subspaceIntersection A B))
+        (integralSingularHomologyMap 0 (singularSubspaceInclusion (Set.subspaceIntersection A B))
           (integralSingularCohomologyCapProduct (n + 1) 0
             (integralCohomologyContractibleCoverEquiv n A B hA hB hcover α)
             (integralHomologyContractibleCoverEquiv n A B hA hB hcover c))) := by
@@ -39,26 +39,26 @@ theorem integralSingularCohomologyCapProduct_zero_contractibleCover
     eB.apply_symm_apply _
   have he : integralRelativeCohomologyMap (n + 2) (singularSubspaceInclusion B)
       (subspaceIntersection_mapsTo A B) a =
-      integralRelativeCohomologyConnecting (n + 1) (subspaceIntersection A B)
+      integralRelativeCohomologyConnecting (n + 1) (Set.subspaceIntersection A B)
         (integralCohomologyContractibleCoverEquiv n A B hA hB hcover α) := by
     rw [← ha]
     exact (integralCohomologyContractibleCoverEquiv_connecting n A B hA hB hcover a).symm
   have hc : integralHomologyContractibleCoverEquiv n A B hA hB hcover c =
-      integralRelativeConnecting (n + 1) (subspaceIntersection A B) b := rfl
+      integralRelativeConnecting (n + 1) (Set.subspaceIntersection A B) b := rfl
   calc
     integralSingularCohomologyCapProduct (n + 2) 0 α c =
         integralRelativeCohomologyCapToAbsolute A (n + 2) 0 a
           (integralAbsoluteToRelative (n + 2) A c) := by
       rw [integralRelativeCohomologyCapToAbsolute_absoluteToRelative, ha]
     _ = integralSingularHomologyMap 0 (singularSubspaceInclusion B)
-        (integralRelativeCohomologyCapToAbsolute (subspaceIntersection A B) (n + 2) 0
+        (integralRelativeCohomologyCapToAbsolute (Set.subspaceIntersection A B) (n + 2) 0
           (integralRelativeCohomologyMap (n + 2) (singularSubspaceInclusion B)
             (subspaceIntersection_mapsTo A B) a) b) := by
       rw [integralRelativeCohomologyCapToAbsolute_natural, hb]
     _ = _ := by
       rw [he, hc]
       congr 1
-      have h := integralRelativeCohomologyCapToAbsolute_connecting (subspaceIntersection A B)
+      have h := integralRelativeCohomologyCapToAbsolute_connecting (Set.subspaceIntersection A B)
         (n + 1) 0 (integralCohomologyContractibleCoverEquiv n A B hA hB hcover α) b
       exact h
 
@@ -76,13 +76,13 @@ theorem integralZeroAugmentation_cap_contractibleCover
   rw [integralSingularCohomologyCapProduct_zero_contractibleCover n A B hA hB hcover]
   calc
     _ = integralZeroAugmentation
-        (integralSingularHomologyMap 0 (singularSubspaceInclusion (subspaceIntersection A B))
+        (integralSingularHomologyMap 0 (singularSubspaceInclusion (Set.subspaceIntersection A B))
           (integralSingularCohomologyCapProduct (n + 1) 0
             (integralCohomologyContractibleCoverEquiv n A B hA hB hcover α)
             (integralHomologyContractibleCoverEquiv n A B hA hB hcover c))) :=
       LinearMap.congr_fun (integralZeroAugmentation_natural (singularSubspaceInclusion B)) _
     _ = _ := LinearMap.congr_fun
-      (integralZeroAugmentation_natural (singularSubspaceInclusion (subspaceIntersection A B))) _
+      (integralZeroAugmentation_natural (singularSubspaceInclusion (Set.subspaceIntersection A B))) _
 
 theorem integralZeroAugmentation_cap_bijective_contractibleCover_iff
     {X : Type u} [TopologicalSpace X] (n : ℕ) (A B : Set X)
@@ -91,11 +91,11 @@ theorem integralZeroAugmentation_cap_bijective_contractibleCover_iff
     (c : integralSingularHomology (n + 2) X) :
     Function.Bijective (fun α : integralSingularCohomology (n + 2) X =>
       integralZeroAugmentation (integralSingularCohomologyCapProduct (n + 2) 0 α c)) ↔
-      Function.Bijective (fun β : integralSingularCohomology (n + 1) (subspaceIntersection A B) =>
+      Function.Bijective (fun β : integralSingularCohomology (n + 1) (Set.subspaceIntersection A B) =>
         integralZeroAugmentation (integralSingularCohomologyCapProduct (n + 1) 0 β
           (integralHomologyContractibleCoverEquiv n A B hA hB hcover c))) := by
   let e := integralCohomologyContractibleCoverEquiv n A B hA hB hcover
-  let f := fun β : integralSingularCohomology (n + 1) (subspaceIntersection A B) =>
+  let f := fun β : integralSingularCohomology (n + 1) (Set.subspaceIntersection A B) =>
     integralZeroAugmentation (integralSingularCohomologyCapProduct (n + 1) 0 β
       (integralHomologyContractibleCoverEquiv n A B hA hB hcover c))
   have heq : (fun α : integralSingularCohomology (n + 2) X =>

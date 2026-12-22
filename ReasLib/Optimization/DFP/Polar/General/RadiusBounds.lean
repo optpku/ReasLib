@@ -97,13 +97,6 @@ theorem radiusCoefficientAlong_analyticAt
   simp only [radiusCoefficient_def]
   exact ((ha.mul hQ).mul hsinc).sub (((ha.pow 2).div_const).mul (hsincHalf.pow 2))
 
-/-- Analytic state paths with nonzero
-off-diagonal entry have analytic normalized slopes. -/
-theorem slopeAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {X : E → ℝ × ℝ × ℝ} {z : E} (hX : AnalyticAt ℝ X z) (hC : (X z).2.1 ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ DFP.Polar.Normalized.slope (X y)) z := by
-  exact DFP.Polar.RadiusExpansions.slopeAlong_analyticAt hX hC
-
 /-- The even base slope has the
 exact value `1 + δE` fixed by the two-cycle normalization. -/
 theorem slope_initialState (p : Parameters) :
@@ -360,7 +353,7 @@ theorem phaseSlope_joint_analyticAt (p : Parameters) (hβ : 0 < p.beta) (i : Fin
       (fun z : (ℝ × ℝ) × (ℝ × ℝ × ℝ) ↦ phaseSlope p i z.1.1 z.1.2 z.2)
       ((0, 0), p.initialState) := by
   simp only [phaseSlope_def]
-  exact slopeAlong_analyticAt (phaseInput_joint_analyticAt p hβ i)
+  exact DFP.Polar.Normalized.slopeAlong_analyticAt (phaseInput_joint_analyticAt p hβ i)
     (phaseInput_offDiagonal_base p hβ i).ne'
 
 /-- Actual canceled radial coefficients

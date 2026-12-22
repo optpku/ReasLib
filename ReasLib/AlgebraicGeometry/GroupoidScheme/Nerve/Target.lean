@@ -43,12 +43,11 @@ def rightDivision : pullback G.s G.s ⟶ G.R :=
 
 /-- The source of a right quotient is the target of the second arrow. -/
 theorem rightDivision_source : G.rightDivision ≫ G.s = pullback.snd G.s G.s ≫ G.t := by
-  simp [rightDivision, compose, Category.assoc, G.comp_source, pullback.lift_snd_assoc,
-    G.inverse_source]
+  simp [rightDivision, compose, Category.assoc, G.comp_source, G.inverse_source]
 
 /-- The target of a right quotient is the target of the first arrow. -/
 theorem rightDivision_target : G.rightDivision ≫ G.t = pullback.fst G.s G.s ≫ G.t := by
-  simp [rightDivision, compose, Category.assoc, G.comp_target, pullback.lift_fst_assoc]
+  simp [rightDivision, compose, Category.assoc, G.comp_target]
 
 /-- Degree `n` of the Čech nerve of `s`, as a scheme over `S` via the base projection through `U`. -/
 def sourceCechOver (n : SimplexCategoryᵒᵖ) : Over S :=
@@ -101,11 +100,11 @@ def sourceCechRightDivision (n : SimplexCategoryᵒᵖ) (i : Fin n.unop.len) :
 theorem sourceCechRightDivision_source (n : SimplexCategoryᵒᵖ) (i : Fin n.unop.len) :
     sourceCechRightDivision G n i ≫ G.s = sourceCechπOver G n i.succ ≫ G.t := by
   simp [sourceCechRightDivision, compose, Category.assoc, G.comp_source,
-    pullback.lift_snd_assoc, G.inverse_source]
+    G.inverse_source]
 
 /-- The target of `rᵢ ∘ rᵢ₊₁⁻¹` is the target of `rᵢ`. -/
 theorem sourceCechRightDivision_target (n : SimplexCategoryᵒᵖ) (i : Fin n.unop.len) :
     sourceCechRightDivision G n i ≫ G.t = sourceCechπOver G n i.castSucc ≫ G.t := by
-  simp [sourceCechRightDivision, compose, Category.assoc, G.comp_target, pullback.lift_fst_assoc]
+  simp [sourceCechRightDivision, compose, Category.assoc, G.comp_target]
 
 end AlgebraicGeometry.GroupoidScheme

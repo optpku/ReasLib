@@ -54,7 +54,7 @@ theorem exists_eq_active_constraint_face_singleton_of_is_facet
     ∃ j : {j // j ∈ remaining_inequality_indices A b},
       F = active_constraint_face A b ({j.1} : Set (Fin m)) := by
   classical
-  rcases is_proper_face_iff.mp (is_facet_to_is_proper_face hF_facet) with
+  rcases is_proper_face_iff.mp hF_facet.isProper with
     ⟨hF_face, hF_nonempty, hF_ssubset⟩
   obtain ⟨I, hI⟩ := exists_eq_active_constraint_face_of_isExposed A b F hF_face hF_nonempty
   have hI_has_remaining :
@@ -156,7 +156,7 @@ lemma isFacet_of_nonempty_finrank_direction_affineSpan_add_one_eq
   obtain ⟨G, hG_facet, hFG⟩ := exists_is_facet_superset_of_is_proper_face hP_poly hF_proper
   by_cases hGF : G = F
   · simpa [P, hGF] using hG_facet
-  · have hG_proper : is_proper_face P G := is_facet_to_is_proper_face hG_facet
+  · have hG_proper : is_proper_face P G := hG_facet.isProper
     rcases (is_proper_face_iff.mp hG_proper) with ⟨hG_face, hG_nonempty, hG_ssubset⟩
     have hFG_ssubset : F ⊂ G := by
       refine ⟨hFG, ?_⟩
@@ -262,7 +262,7 @@ lemma singletonActiveConstraintFace_eq_of_subset_of_isFacet
   let P : Set (Fin n → ℝ) := primal_feasible_region A b
   let Fi : Set (Fin n → ℝ) := active_constraint_face A b ({i} : Set (Fin m))
   have hFi_nonempty : Fi.Nonempty := by
-    rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨x, hx⟩
+    rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨x, hx⟩
     exact ⟨x, hsubset hx⟩
   have hFi_ssubset : Fi ⊂ P := by
     refine ⟨?_, ?_⟩
@@ -398,7 +398,7 @@ lemma MatrixPolyhedron.exists_mem_singletonFacet_strict_outside_rowClass
     induction s using Finset.induction_on with
     | empty =>
         intro _hs
-        rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨x, hx⟩
+        rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨x, hx⟩
         -- The empty set of strict rows only needs a point of the facet.
         exact ⟨x, hx, fun i hi ↦ by simp at hi⟩
     | @insert a s ha ih =>
@@ -501,7 +501,7 @@ private lemma MatrixPolyhedron.exists_sameFacetRowMultiplier_of_eq_singletonFace
     intro x hx
     exact hx i
   have hattained : (face_set P (A i) (b i)).Nonempty := by
-    rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨x, hxj⟩
+    rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨x, hxj⟩
     refine ⟨x, ?_⟩
     change x ∈ face_set (primal_feasible_region A b) (A i) (b i)
     rw [← active_constraint_face_singleton_eq A b i]
@@ -698,8 +698,7 @@ private lemma MatrixPolyhedron.nonimplicitPositiveSupportCard_single
       simp [u.2.symm]
   -- The non-implicit positive support of the singleton coefficient vector is equivalent to `PUnit`.
   have hsingleton : Nat.card {k : Fin m // k = i} = 1 := by
-    simpa [Nat.card_eq_fintype_card] using
-      (Fintype.card_subtype_eq i : Fintype.card {k : Fin m // k = i} = 1)
+    simp [Nat.card_eq_fintype_card]
   exact (Nat.card_congr hS).trans hsingleton
 
 /-- Two distinct non-implicit positive-support rows force the support
@@ -765,9 +764,9 @@ private lemma MatrixPolyhedron.existsSameFacetRowMultiplier_cardMinimal_subsingl
       -- The singleton multiplier reproduces row `i` exactly.
       ext c
       change Pi.single i (1 : ℝ) ⬝ᵥ (fun x : Fin m ↦ A x c) = A i c
-      simpa using (single_one_dotProduct i (fun x : Fin m ↦ A x c))
+      simp
     have hsingle_rhs : uSingle ⬝ᵥ b = b i := by
-      simpa [uSingle] using single_one_dotProduct i b
+      simp [uSingle]
     have hsingle_same :
         ∀ r : Fin m, 0 < uSingle r →
           is_implicit_equality A b r ∨
@@ -1480,7 +1479,7 @@ private lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit
     have huImp_dot :
         uImp ⬝ᵥ b = uImp_i ⬝ᵥ b - (lam • uImp_a) ⬝ᵥ b := by
       unfold dotProduct
-      simp [uImp, Pi.sub_apply, Finset.sum_sub_distrib, sub_mul, Finset.mul_sum]
+      simp [uImp, Finset.sum_sub_distrib, sub_mul]
     calc
       uImp ⬝ᵥ b + lam * b a
           = (uImp_i ⬝ᵥ b - (lam • uImp_a) ⬝ᵥ b) + lam * b a := by
@@ -1576,7 +1575,7 @@ private lemma MatrixPolyhedron.ambientFixedAnchorData_of_auxMultiplier
               simp
             · simp
       _ = uCast ⬝ᵥ b - uAux (Fin.natAdd m k) * b k := by
-            simp [uCast, dotProduct, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+            simp [uCast, dotProduct, sub_eq_add_neg, add_comm]
   have huCast_split :
       uCast = uImp + uCast k • Pi.single k (1 : ℝ) := by
     funext r
@@ -1939,7 +1938,7 @@ lemma remaining_row_of_eq_singletonFacet_of_isFacet
     have hproper_a :
         is_proper_face (primal_feasible_region A b)
           (active_constraint_face A b ({a} : Set (Fin m))) :=
-      is_facet_to_is_proper_face hfacet_a
+      hfacet_a.isProper
     exact (is_proper_face_iff.mp hproper_a).2.2.ne (by
       calc
         active_constraint_face A b ({a} : Set (Fin m))
@@ -2035,7 +2034,7 @@ private lemma MatrixPolyhedron.singletonFacetAuxBadSupportCard_strictDecrease_of
     rw [Matrix.vecMul, dotProduct, Finset.sum_eq_single idx]
     · simp [idx, coeff, activeConstraintFaceMatrix_castAdd]
     · intro p _ hp
-      simp [Pi.single_apply, hp]
+      simp [hp]
     · simp
   have hsingle_rhs :
       (coeff • Pi.single idx (1 : ℝ)) ⬝ᵥ
@@ -2045,7 +2044,7 @@ private lemma MatrixPolyhedron.singletonFacetAuxBadSupportCard_strictDecrease_of
     rw [dotProduct, Finset.sum_eq_single idx]
     · simp [idx, coeff, activeConstraintFaceRhs_castAdd]
     · intro p _ hp
-      simp [Pi.single_apply, hp]
+      simp [hp]
     · simp
   have huDrop_split :
       uAux = uDrop + coeff • Pi.single idx (1 : ℝ) := by
@@ -2221,7 +2220,7 @@ lemma MatrixPolyhedron.sameFacetRows_sub_eq_pos_smul_on_affineHull_of_isFacet
   let Fr : Submodule ℝ (Fin n → ℝ) := (affineSpan ℝ F).direction
   let Lr : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (A r)).toLinearMap
   let Lk : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (A k)).toLinearMap
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.1 with
+  rcases (is_proper_face_iff.mp hfacet_k.isProper).2.1 with
     ⟨xhat, hxhat_face⟩
   have hxhatP : xhat ∈ P := by
     exact mem_polyhedron_of_mem_active_constraint_face hxhat_face
@@ -2274,7 +2273,7 @@ lemma MatrixPolyhedron.sameFacetRows_sub_eq_pos_smul_on_affineHull_of_isFacet
         active_constraint_face A b ({k} : Set (Fin m)) = primal_feasible_region A b :=
       MatrixPolyhedron.activeConstraintFace_eq_polyhedron_of_forall_implicit A b ({k} : Set (Fin m))
         hsingleton_implicit
-    exact (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.2.ne hface_eq
+    exact (is_proper_face_iff.mp hfacet_k.isProper).2.2.ne hface_eq
   have hk : k ∈ remaining_inequality_indices A b :=
     (mem_remaining_inequality_indices_iff A b k).2 hk_not_implicit
   rcases exists_mem_polyhedron_le_set_lt_of_mem_remaining_inequality_indices A b k hk with
@@ -2409,8 +2408,8 @@ private lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit
         active_constraint_face A b ({k} : Set (Fin m)) = primal_feasible_region A b :=
       MatrixPolyhedron.activeConstraintFace_eq_polyhedron_of_forall_implicit A b ({k} : Set (Fin m))
         hsingleton_implicit
-    exact (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.2.ne hface_eq
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.1 with
+    exact (is_proper_face_iff.mp hfacet_k.isProper).2.2.ne hface_eq
+  rcases (is_proper_face_iff.mp hfacet_k.isProper).2.1 with
     ⟨xhat, hxhat_face⟩
   have hP_nonempty : (primal_feasible_region A b).Nonempty :=
     ⟨xhat, mem_polyhedron_of_mem_active_constraint_face hxhat_face⟩
@@ -2486,9 +2485,9 @@ private lemma MatrixPolyhedron.sameFacetRow_nonneg_fixed_anchor_add_implicit_of_
           intro i hi
           have hik : i = k := by simpa using hi
           simpa [hik] using hk_implicit)
-    exact (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.2.ne hface_k_eq
+    exact (is_proper_face_iff.mp hfacet_k.isProper).2.2.ne hface_k_eq
   have hP_nonempty : (primal_feasible_region A b).Nonempty := by
-    rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.1 with ⟨x, hx⟩
+    rcases (is_proper_face_iff.mp hfacet_k.isProper).2.1 with ⟨x, hx⟩
     exact ⟨x, mem_polyhedron_of_mem_active_constraint_face hx⟩
   have hraw :
       ∃ lam : ℝ, ∃ uRaw : Fin m → ℝ,
@@ -2900,45 +2899,47 @@ private lemma MatrixPolyhedron.sameSingletonFacetAuxNormalizedMultiplier_exists
   -- The minimal auxiliary certificate is the desired normalized multiplier.
   exact ⟨uAux, huAux_nonneg, huCastZero, hrowAux, hrhsAux⟩
 
-/-- Fixing a prescribed anchor row `k` reduces the common-anchor problem
-to one auxiliary-system translation problem for the singleton-face polyhedron of `{k}`. -/
-private lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit_aux
+/-- If two nonimplicit rows define the same singleton facet, the first row is a positive multiple
+of the prescribed second row plus a combination of implicit rows. The same coefficients decompose
+the right-hand side. -/
+lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit
     (A : Matrix (Fin m) (Fin n) ℝ)
     (b : Fin m → ℝ)
-    (i k : Fin m)
+    (i a : Fin m)
     (hi : i ∈ remaining_inequality_indices A b)
-    (hk : k ∈ remaining_inequality_indices A b)
-    (hfacet_k :
+    (ha : a ∈ remaining_inequality_indices A b)
+    (hfacet_a :
       is_facet (primal_feasible_region A b)
-        (active_constraint_face A b ({k} : Set (Fin m))))
-    (hik_face :
+        (active_constraint_face A b ({a} : Set (Fin m))))
+    (hia_face :
       active_constraint_face A b ({i} : Set (Fin m)) =
-        active_constraint_face A b ({k} : Set (Fin m))) :
-    ∃ lam_i : ℝ, ∃ uImp_i : Fin m → ℝ,
-      0 < lam_i ∧
-        uImp_i k = 0 ∧
-        (∀ r : Fin m, ¬ is_implicit_equality A b r → r ≠ k → uImp_i r = 0) ∧
-        uImp_i ᵥ* A + lam_i • A k = A i ∧
-        uImp_i ⬝ᵥ b + lam_i * b k = b i := by
+        active_constraint_face A b ({a} : Set (Fin m))) :
+    ∃ lam : ℝ, ∃ uImp : Fin m → ℝ,
+      0 < lam ∧
+        uImp a = 0 ∧
+        (∀ r : Fin m, ¬ is_implicit_equality A b r → r ≠ a → uImp r = 0) ∧
+        uImp ᵥ* A + lam • A a = A i ∧
+        uImp ⬝ᵥ b + lam * b a = b i := by
   -- Work in the auxiliary system defining the prescribed anchor face.
-  let A' : Matrix (Fin (m + m)) (Fin n) ℝ := activeConstraintFaceMatrix A ({k} : Set (Fin m))
-  let b' : Fin (m + m) → ℝ := activeConstraintFaceRhs b ({k} : Set (Fin m))
+  let A' : Matrix (Fin (m + m)) (Fin n) ℝ := activeConstraintFaceMatrix A ({a} : Set (Fin m))
+  let b' : Fin (m + m) → ℝ := activeConstraintFaceRhs b ({a} : Set (Fin m))
   have hAux_nonempty : (primal_feasible_region A' b').Nonempty := by
-    rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_k)).2.1 with ⟨x, hx⟩
+    rcases (is_proper_face_iff.mp hfacet_a.isProper).2.1 with ⟨x, hx⟩
     -- Reinterpret a point of the singleton face as a feasible point of the auxiliary polyhedron.
     exact ⟨x, by simpa [A', b', active_constraint_face_eq_polyhedronAux] using hx⟩
   have hiAux :
       is_implicit_equality A' b' (Fin.castAdd m i) := by
     -- Equality of singleton faces turns the original castAdd row into an auxiliary implicit row.
     simpa [A', b'] using
-      MatrixPolyhedron.singletonFacetAuxOriginalRowImplicit_of_eqSingletonFace A b i k hik_face
+      MatrixPolyhedron.singletonFacetAuxOriginalRowImplicit_of_eqSingletonFace A b i a hia_face
   obtain ⟨uAux, _huAux_nonneg, huCastZero, hrowAux, hrhsAux⟩ :=
-    MatrixPolyhedron.sameSingletonFacetAuxNormalizedMultiplier_exists A b i k hfacet_k hiAux hAux_nonempty
+    MatrixPolyhedron.sameSingletonFacetAuxNormalizedMultiplier_exists
+      A b i a hfacet_a hiAux hAux_nonempty
   obtain ⟨lam_i, uImp_i, hui_zero, huImp_i_zero, hrow_i, hrhs_i⟩ :=
-    MatrixPolyhedron.ambientFixedAnchorData_of_auxMultiplier A b i k uAux huCastZero hrowAux hrhsAux
+    MatrixPolyhedron.ambientFixedAnchorData_of_auxMultiplier A b i a uAux huCastZero hrowAux hrhsAux
   have hlam_i : 0 < lam_i :=
     MatrixPolyhedron.sameFacetRow_fixedAnchorPos_of_strictPoint
-      A b i k uImp_i lam_i hk hik_face hui_zero huImp_i_zero hrow_i hrhs_i
+      A b i a uImp_i lam_i ha hia_face hui_zero huImp_i_zero hrow_i hrhs_i
   -- Once the auxiliary support is normalized, the ambient prescribed-anchor certificate is ready.
   exact ⟨lam_i, uImp_i, hlam_i, hui_zero, huImp_i_zero, hrow_i, hrhs_i⟩
 
@@ -2986,7 +2987,8 @@ private lemma MatrixPolyhedron.sameFacetRowAndFacetRow_commonAnchor_exists
     -- Compose the given equality `Fi = Fa` with the anchor-row equality `Fk = Fa`.
     exact hia_face.trans hk_face.symm
   obtain ⟨lam_i, uImp_i, hlam_i, hui_zero, huImp_i_zero, hrow_i, hrhs_i⟩ :=
-    MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit_aux A b i k hi hk hfacet_k hik_face
+    MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit
+      A b i k hi hk hfacet_k hik_face
   -- Once the row-`i` certificate is normalized against the same anchor as row `a`, the common
   -- anchor package is just the pair of fixed-anchor decompositions.
   exact
@@ -3074,7 +3076,7 @@ private lemma MatrixPolyhedron.sameFacetRow_gapHyperplane_nonneg_rowMultiplier_o
       _ = ((gap a) • (uImp_i ᵥ* A) - (gap i) • (uImp_a ᵥ* A)) +
             (gap a * lam_i - gap i * lam_a) • A k := by
               ext c
-              simp [Matrix.vecMul, dotProduct, Finset.sum_sub_distrib, Finset.mul_sum, sub_mul,
+              simp [Matrix.vecMul, dotProduct, Finset.mul_sum, sub_mul,
                 mul_assoc]
       _ = (gap a) • (uImp_i ᵥ* A + lam_i • A k) -
             (gap i) • (uImp_a ᵥ* A + lam_a • A k) := by
@@ -3099,7 +3101,7 @@ private lemma MatrixPolyhedron.sameFacetRow_gapHyperplane_nonneg_rowMultiplier_o
                 rw [hvImp_eq]
       _ = (((gap a) • uImp_i) ⬝ᵥ b - ((gap i) • uImp_a) ⬝ᵥ b) +
             (gap a * lam_i - gap i * lam_a) * b k := by
-              simp [dotProduct_sub]
+              simp
       _ = ((gap a) * (uImp_i ⬝ᵥ b) - (gap i) * (uImp_a ⬝ᵥ b)) +
             (gap a * lam_i - gap i * lam_a) * b k := by
               simp [dotProduct, Finset.mul_sum, mul_assoc]
@@ -3256,9 +3258,9 @@ private lemma MatrixPolyhedron.sameFacetRow_gapHyperplane_nonneg_rowMultiplier
     refine ⟨0, by simp, ?_, ?_⟩
     · -- When the two rows coincide, the cross-gap row is the zero row.
       ext c
-      simp [gap]
+      simp
     · -- The right-hand side also collapses to zero in the diagonal case.
-      simp [gap]
+      simp
   · have hi :
       i ∈ remaining_inequality_indices A b :=
       remaining_row_of_eq_singletonFacet_of_isFacet A b i a hfacet_a hia_face
@@ -3296,7 +3298,7 @@ private lemma MatrixPolyhedron.sameFacetRow_gapHyperplane_valid_on_polyhedron
       ((gap a) • A i - (gap i) • A a)
       (gap a * b i - gap i * b a) := by
   let gap : Fin m → ℝ := fun s ↦ b s - (A *ᵥ xP) s
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_a)).2.1 with ⟨x0, hx0⟩
+  rcases (is_proper_face_iff.mp hfacet_a.isProper).2.1 with ⟨x0, hx0⟩
   have hP_nonempty : (primal_feasible_region A b).Nonempty := by
     exact ⟨x0, mem_polyhedron_of_mem_active_constraint_face hx0⟩
   -- Use the row multiplier criterion for validity.
@@ -3383,102 +3385,6 @@ private lemma MatrixPolyhedron.sameFacetRow_gapHyperplane_eq_on_polyhedron
       simpa [hG_eq_F] using hxP_mem_G
     exact False.elim (hxP_not_mem_F hxP_mem_F)
 
-/-- If two nonimplicit rows define the same singleton facet, the first row is a positive multiple
-of the prescribed second row plus a combination of implicit rows. The same coefficients decompose
-the right-hand side. -/
-lemma MatrixPolyhedron.sameFacetRow_eq_pos_smul_fixedAnchor_add_implicit
-    (A : Matrix (Fin m) (Fin n) ℝ)
-    (b : Fin m → ℝ)
-    (i a : Fin m)
-    (hi : i ∈ remaining_inequality_indices A b)
-    (ha : a ∈ remaining_inequality_indices A b)
-    (hfacet_a :
-      is_facet (primal_feasible_region A b)
-        (active_constraint_face A b ({a} : Set (Fin m))))
-    (hia_face :
-      active_constraint_face A b ({i} : Set (Fin m)) =
-        active_constraint_face A b ({a} : Set (Fin m))) :
-    ∃ lam : ℝ, ∃ uImp : Fin m → ℝ,
-      0 < lam ∧
-        uImp a = 0 ∧
-        (∀ r : Fin m, ¬ is_implicit_equality A b r → r ≠ a → uImp r = 0) ∧
-        uImp ᵥ* A + lam • A a = A i ∧
-        uImp ⬝ᵥ b + lam * b a = b i := by
-  let P : Set (Fin n → ℝ) := primal_feasible_region A b
-  let _ := hi
-  rcases exists_mem_polyhedron_le_set_lt_of_mem_remaining_inequality_indices A b a ha with
-    ⟨xP, hxP, hxP_lt⟩
-  let gap : Fin m → ℝ := fun s ↦ b s - (A *ᵥ xP) s
-  have hgap_a_pos : 0 < gap a := by
-    dsimp [gap]
-    linarith
-  have hgap_i_pos : 0 < gap i := by
-    have hxi_lt : (A *ᵥ xP) i < b i :=
-      MatrixPolyhedron.sameFacetRow_strict_of_eq_singletonFace A b i a hia_face hxP hxP_lt
-    dsimp [gap]
-    linarith
-  let lam : ℝ := gap i / gap a
-  have hrowEq_on_polyhedron :
-      ∀ {x : Fin n → ℝ}, x ∈ P → (A i - lam • A a) ⬝ᵥ x = b i - lam * b a := by
-    intro x hx
-    have hcross :
-        ((gap a) • A i - (gap i) • A a) ⬝ᵥ x = gap a * b i - gap i * b a := by
-      simpa [P, gap] using
-        (MatrixPolyhedron.sameFacetRow_gapHyperplane_eq_on_polyhedron
-          A b i a ha hfacet_a hia_face hxP hxP_lt hx)
-    have hcross' :
-        gap a * (A i ⬝ᵥ x - b i) = gap i * (A a ⬝ᵥ x - b a) := by
-      have hcross'' :
-          gap a * (A i ⬝ᵥ x) - gap i * (A a ⬝ᵥ x) = gap a * b i - gap i * b a := by
-        simpa [Matrix.mulVec, dotProduct, Finset.sum_sub_distrib, sub_mul, Finset.mul_sum,
-          mul_assoc] using hcross
-      linarith
-    have hgap_a_ne : gap a ≠ 0 := ne_of_gt hgap_a_pos
-    have hsubx' : A i ⬝ᵥ x - b i = lam * (A a ⬝ᵥ x - b a) := by
-      apply mul_right_cancel₀ hgap_a_ne
-      calc
-        (A i ⬝ᵥ x - b i) * gap a = gap a * (A i ⬝ᵥ x - b i) := by ring
-        _ = gap i * (A a ⬝ᵥ x - b a) := hcross'
-        _ = ((gap i / gap a) * (A a ⬝ᵥ x - b a)) * gap a := by
-              field_simp [hgap_a_ne]
-        _ = lam * (A a ⬝ᵥ x - b a) * gap a := by rfl
-    have hdot :
-        (A i - lam • A a) ⬝ᵥ x = A i ⬝ᵥ x - lam * (A a ⬝ᵥ x) := by
-      simp [dotProduct, Finset.sum_sub_distrib, sub_mul, Finset.mul_sum, mul_assoc]
-    -- Rewriting the cross-gap identity by the positive anchor gap gives an equality-valid row
-    -- difference against the prescribed row `a`.
-    calc
-      (A i - lam • A a) ⬝ᵥ x = A i ⬝ᵥ x - lam * (A a ⬝ᵥ x) := hdot
-      _ = b i - lam * b a := by linarith
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_a)).2.1 with ⟨x0, hx0⟩
-  have hP_nonempty : P.Nonempty := ⟨x0, mem_polyhedron_of_mem_active_constraint_face hx0⟩
-  obtain ⟨uImp, _huImp_nonneg, huImp_zero_all, hrow_diff, hrhs_diff⟩ :=
-    MatrixPolyhedron.implicitMultiplier_of_eq_on_polyhedron
-      A b (A i - lam • A a) (b i - lam * b a) hP_nonempty hrowEq_on_polyhedron
-  have ha_not_implicit : ¬ is_implicit_equality A b a :=
-    (mem_remaining_inequality_indices_iff A b a).1 ha
-  have huImp_anchor : uImp a = 0 := huImp_zero_all a ha_not_implicit
-  have huImp_zero :
-      ∀ r : Fin m, ¬ is_implicit_equality A b r → r ≠ a → uImp r = 0 := by
-    intro r hr_not_implicit _hra
-    exact huImp_zero_all r hr_not_implicit
-  have huImp_row :
-      uImp ᵥ* A + lam • A a = A i := by
-    calc
-      uImp ᵥ* A + lam • A a = (A i - lam • A a) + lam • A a := by rw [hrow_diff]
-      _ = A i := by
-            ext c
-            simp
-  have huImp_rhs :
-      uImp ⬝ᵥ b + lam * b a = b i := by
-    calc
-      uImp ⬝ᵥ b + lam * b a = (b i - lam * b a) + lam * b a := by rw [hrhs_diff]
-      _ = b i := by ring
-  -- The prescribed-anchor normalization now follows by packaging the equality-valid row
-  -- difference with its implicit-support multiplier.
-  exact ⟨lam, uImp, by dsimp [lam]; exact div_pos hgap_i_pos hgap_a_pos, huImp_anchor,
-    huImp_zero, huImp_row, huImp_rhs⟩
-
 /-- In the singleton-face auxiliary system for row `k`, the original
 row `i` evaluate to equality at any ambient affine-hull point where row `k` is
 tight, provided rows `i` and `k` cut out the same singleton facet. -/
@@ -3538,7 +3444,7 @@ private lemma MatrixPolyhedron.sameSingletonFacetAuxCastAdd_eval_of_affineHull_r
     (activeConstraintFaceMatrix A ({k} : Set (Fin m)) *ᵥ x) (Fin.castAdd m i) =
       activeConstraintFaceRhs b ({k} : Set (Fin m)) (Fin.castAdd m i) := by
   by_cases hk_irredundant : is_irredundant_row A b k
-  · rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨x0, hx0_face⟩
+  · rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨x0, hx0_face⟩
     have hP_nonempty : (primal_feasible_region A b).Nonempty := by
       exact ⟨x0, mem_polyhedron_of_mem_active_constraint_face hx0_face⟩
     have hxFaceAff :
@@ -3712,35 +3618,10 @@ private lemma MatrixPolyhedron.mem_affineSpan_singletonFacet_of_affineHull_rowEq
     change
       x ∈ ((affineSpan ℝ (primal_feasible_region A' b') :
         AffineSubspace ℝ (Fin n → ℝ)) : Set (Fin n → ℝ))
-    change x ∈ ((affineSpan ℝ (primal_feasible_region A' b') : AffineSubspace ℝ (Fin n → ℝ)) : Set (Fin n → ℝ))
     rw [LinearProgramming.affineSpan_primal_eq_implicit_eq_set A' b']
     exact hxAuxImplicit
   -- Reinterpret the auxiliary affine span as the affine span of the singleton active face.
   simpa [A', b', active_constraint_face_eq_polyhedronAux] using hxAuxAff
-
-/-- Row-`k` tightness on `affineSpan ℝ (primal_feasible_region A b)`
-propagates to every remaining row defining the same singleton facet. -/
-private lemma MatrixPolyhedron.sameFacetRowsTight_of_affineHull_rowEq
-    (A : Matrix (Fin m) (Fin n) ℝ)
-    (b : Fin m → ℝ)
-    (i k : Fin m)
-    (hi : i ∈ remaining_inequality_indices A b)
-    (hk : k ∈ remaining_inequality_indices A b)
-    (hfacet :
-      is_facet (primal_feasible_region A b)
-        (active_constraint_face A b ({k} : Set (Fin m))))
-    (hik_face :
-      active_constraint_face A b ({i} : Set (Fin m)) =
-        active_constraint_face A b ({k} : Set (Fin m)))
-    {x : Fin n → ℝ}
-    (hxAff : x ∈ affineSpan ℝ (primal_feasible_region A b))
-    (hxk : (A *ᵥ x) k = b k) :
-    (A *ᵥ x) i = b i := by
-  -- Tightness on row `k` places `x` in the affine span of the common singleton face.
-  have hxFaceAff :
-      x ∈ affineSpan ℝ (active_constraint_face A b ({k} : Set (Fin m))) :=
-    MatrixPolyhedron.mem_affineSpan_singletonFacet_of_affineHull_rowEq A b k hk hfacet hxAff hxk
-  exact MatrixPolyhedron.sameFacetRow_eq_on_affineSpan_singletonFacet A b i k hik_face hxFaceAff
 
 /-- The cross-multiplied gap identity already holds on the affine span of
 the singleton facet cut out by row `k`. -/
@@ -3904,7 +3785,7 @@ lemma MatrixPolyhedron.exists_small_step_mem_singletonFacet_of_affineHull_rowEq
             active_constraint_face A b ({i} : Set (Fin m)) =
               active_constraint_face A b ({j} : Set (Fin m))
         · have hx_eq : (A *ᵥ x) i = b i :=
-            MatrixPolyhedron.sameFacetRowsTight_of_affineHull_rowEq
+            MatrixPolyhedron.sameFacetRow_eq_on_affineHull
               A b i j hi_remaining hj hfacet hij_face hxAff hxj
           have hxbar_aff :
               xbar ∈ affineSpan ℝ (active_constraint_face A b ({j} : Set (Fin m))) :=
@@ -3990,7 +3871,7 @@ lemma MatrixPolyhedron.exists_small_step_mem_singletonFacet_of_affineHull_rowEq
           exact hbad_nonempty ⟨i, hi_bad⟩
         rw [hstep_eq]
         exact le_of_eq
-          (MatrixPolyhedron.sameFacetRowsTight_of_affineHull_rowEq
+          (MatrixPolyhedron.sameFacetRow_eq_on_affineHull
             A b i j hi_remaining hj hfacet hij_face hxAff hxj)
 
 /-- If activating a nonimplicit row defines a facet, its affine span is the ambient affine hull
@@ -4043,7 +3924,7 @@ lemma ambientAffineHull_eq_affineSpan_strictPoint_union_singletonFacet
   let S : AffineSubspace ℝ (Fin n → ℝ) := affineSpan ℝ ({xP} ∪ F)
   let D : Submodule ℝ (Fin n → ℝ) := (affineSpan ℝ P).direction
   let L : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (A k)).toLinearMap
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨xhat, hxhat_face⟩
+  rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨xhat, hxhat_face⟩
   have hxhat_poly : xhat ∈ P := by
     exact mem_polyhedron_of_mem_active_constraint_face hxhat_face
   have hxhat_face_aff : xhat ∈ affineSpan ℝ F := subset_affineSpan ℝ F hxhat_face
@@ -4096,7 +3977,7 @@ lemma ambientAffineHull_eq_affineSpan_strictPoint_union_singletonFacet
                         intro i hi
                         have hik : i = k := by simpa using hi
                         simpa [hik] using hk_implicit)
-                  exact (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.2.ne hface_eq
+                  exact (is_proper_face_iff.mp hfacet.isProper).2.2.ne hface_eq
                 exact (mem_remaining_inequality_indices_iff A b k).2 hk_not_implicit)
               hfacet] at hxFace
         calc
@@ -4137,7 +4018,7 @@ lemma ambientAffineHull_eq_affineSpan_strictPoint_union_singletonFacet
                         intro i hi
                         have hik : i = k := by simpa using hi
                         simpa [hik] using hk_implicit)
-                  exact (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.2.ne hface_eq
+                  exact (is_proper_face_iff.mp hfacet.isProper).2.2.ne hface_eq
                 exact (mem_remaining_inequality_indices_iff A b k).2 hk_not_implicit)
               hfacet]
           exact ⟨by simpa [P] using hxAffP', hxRow⟩
@@ -4319,7 +4200,7 @@ private lemma MatrixPolyhedron.sameFacetRow_gapCrossMul_eq_on_affineHull
   have hproper_k :
       is_proper_face (primal_feasible_region A b)
         (active_constraint_face A b ({k} : Set (Fin m))) :=
-    is_facet_to_is_proper_face hfacet
+    hfacet.isProper
   have hface_k_ssubset :
       active_constraint_face A b ({k} : Set (Fin m)) ⊂ primal_feasible_region A b :=
     (is_proper_face_iff.mp hproper_k).2.2
@@ -4428,7 +4309,7 @@ lemma MatrixPolyhedron.finrank_direction_affineSpan_add_one_eq_of_singleton_face
   let P : Set (Fin n → ℝ) := primal_feasible_region A b
   let D : Submodule ℝ (Fin n → ℝ) := (affineSpan ℝ P).direction
   let L : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (A j)).toLinearMap
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1 with ⟨xhat, hxhat_face⟩
+  rcases (is_proper_face_iff.mp hfacet.isProper).2.1 with ⟨xhat, hxhat_face⟩
   have hxhat_poly : xhat ∈ P := by
     exact mem_polyhedron_of_mem_active_constraint_face hxhat_face
   have hxhat_face_aff : xhat ∈ affineSpan ℝ F := subset_affineSpan ℝ F hxhat_face
@@ -4631,7 +4512,7 @@ theorem is_facet_iff_nonempty_finrank_direction_affineSpan_add_one_eq
   constructor
   · intro hF_facet
     have hF_nonempty : F.Nonempty :=
-      (is_proper_face_iff.mp (is_facet_to_is_proper_face hF_facet)).2.1
+      (is_proper_face_iff.mp hF_facet.isProper).2.1
     rcases
         exists_eq_active_constraint_face_singleton_of_is_facet
           A b h_nonempty F hF_facet with
@@ -4774,7 +4655,7 @@ private lemma facet_direction_eq_kernel_of_valid_inequality
       LinearMap.ker (dotProductStrongDual c).toLinearMap := by
   rcases hpolyhedron with ⟨m, A, b, rfl⟩
   obtain ⟨x₀, hx₀⟩ :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1
+    (is_proper_face_iff.mp hfacet.isProper).2.1
   have hP_nonempty : (primal_feasible_region A b).Nonempty := by
     exact ⟨x₀, (mem_face_set_iff.mp hx₀).1⟩
   have hdir_le :
@@ -4850,7 +4731,7 @@ lemma sameFacet_validInequalities_pos_smul
   have hfacet_d : is_facet P (face_set P d ε) := by
     simpa [hface] using hfacet
   obtain ⟨xF, hxF_face⟩ :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1
+    (is_proper_face_iff.mp hfacet.isProper).2.1
   have hxF_face_d : xF ∈ face_set P d ε := by
     simpa [hface] using hxF_face
   have hxF_eq_c : c ⬝ᵥ xF = δ := (mem_face_set_iff.mp hxF_face).2
@@ -4877,10 +4758,10 @@ lemma sameFacet_validInequalities_pos_smul
     calc
       LinearMap.ker (dotProductStrongDual c).toLinearMap
           = (affineSpan ℝ (face_set P c δ)).direction := hker_c.symm
-      _ = (affineSpan ℝ (face_set P d ε)).direction := by simpa [hface]
+      _ = (affineSpan ℝ (face_set P d ε)).direction := by simp [hface]
       _ = LinearMap.ker (dotProductStrongDual d).toLinearMap := hker_d
   have hface_ssubset :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.2.2
+    (is_proper_face_iff.mp hfacet.isProper).2.2.2
   have hx0_exists : ∃ x0 : Fin n → ℝ, x0 ∈ P ∧ x0 ∉ face_set P c δ := by
     exact Set.not_subset.mp hface_ssubset
   rcases hx0_exists with ⟨x0, hx0P, hx0_not_face⟩
@@ -4908,7 +4789,7 @@ lemma sameFacet_validInequalities_pos_smul
     calc
       ε = d ⬝ᵥ xF := hxF_eq_d.symm
       _ = ((d ⬝ᵥ w) • c) ⬝ᵥ xF := hd_eq_xF
-      _ = (d ⬝ᵥ w) * (c ⬝ᵥ xF) := by simp [dotProduct_smul]
+      _ = (d ⬝ᵥ w) * (c ⬝ᵥ xF) := by simp
       _ = (d ⬝ᵥ w) * δ := by rw [hxF_eq_c]
   have hgd_eq : gd = (d ⬝ᵥ w) * gc := by
     have hd_eq_x0 : d ⬝ᵥ x0 = ((d ⬝ᵥ w) • c) ⬝ᵥ x0 := by
@@ -4917,7 +4798,7 @@ lemma sameFacet_validInequalities_pos_smul
       gd = ε - d ⬝ᵥ x0 := hgd_def
       _ = (d ⬝ᵥ w) * δ - d ⬝ᵥ x0 := by rw [hε_eq]
       _ = (d ⬝ᵥ w) * δ - ((d ⬝ᵥ w) • c) ⬝ᵥ x0 := by rw [hd_eq_x0]
-      _ = (d ⬝ᵥ w) * δ - ((d ⬝ᵥ w) * (c ⬝ᵥ x0)) := by simp [dotProduct_smul]
+      _ = (d ⬝ᵥ w) * δ - ((d ⬝ᵥ w) * (c ⬝ᵥ x0)) := by simp
       _ = (d ⬝ᵥ w) * gc := by
             rw [hgc_def]
             ring

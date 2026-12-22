@@ -484,7 +484,7 @@ private lemma exactLineSearch_step_ge_firstHitThreshold
         (LineSearch.profile
           (J ∘ NonnegativeOrthant.projector n)
           f
-          (GradientProjection.direction J f))
+          (GradientDescent.direction J f))
         (Set.Ioi (0 : ℝ))
         τ)
     (hτ_pos : 0 < τ)
@@ -507,20 +507,20 @@ private lemma exactLineSearch_step_ge_firstHitThreshold
   have hβ_mem : β ∈ Set.Icc (0 : ℝ) θ := ⟨hβ_pos.le, hβ_ltθ.le⟩
   rw [isMinOn_iff] at hExact
   have hcompare : LineSearch.profile
-      (J ∘ NonnegativeOrthant.projector n) f (GradientProjection.direction J f) τ ≤
+      (J ∘ NonnegativeOrthant.projector n) f (GradientDescent.direction J f) τ ≤
         LineSearch.profile
-          (J ∘ NonnegativeOrthant.projector n) f (GradientProjection.direction J f) β :=
+          (J ∘ NonnegativeOrthant.projector n) f (GradientDescent.direction J f) β :=
     hExact β hβ_pos
   have hτ_rewrite :
       LineSearch.profile
-          (J ∘ NonnegativeOrthant.projector n) f (GradientProjection.direction J f) τ =
+          (J ∘ NonnegativeOrthant.projector n) f (GradientDescent.direction J f) τ =
         J (f - τ • NonnegativeOrthant.projectedGradient J ⟨f, hf⟩) := by
     -- Before the first hit, rewrite the exact-line-search profile onto the linear slice at `τ`.
     rw [profile_apply_eq_projector_sub_smul_gradient]
     exact hEq hτ_mem
   have hβ_rewrite :
       LineSearch.profile
-          (J ∘ NonnegativeOrthant.projector n) f (GradientProjection.direction J f) β =
+          (J ∘ NonnegativeOrthant.projector n) f (GradientDescent.direction J f) β =
         J (f - β • NonnegativeOrthant.projectedGradient J ⟨f, hf⟩) := by
     -- The same interval-level bridge rewrites the contradiction point `β`.
     rw [profile_apply_eq_projector_sub_smul_gradient]
@@ -1116,7 +1116,7 @@ private lemma remainingActiveCard_succ_lt
           (LineSearch.profile
             (J ∘ NonnegativeOrthant.projector n)
             (u v)
-            (GradientProjection.direction J (u v)))
+            (GradientDescent.direction J (u v)))
           (Set.Ioi (0 : ℝ))
           (τ v) := by
       rw [GradientProjection.isExactLineSearch_iff] at hLineSearch

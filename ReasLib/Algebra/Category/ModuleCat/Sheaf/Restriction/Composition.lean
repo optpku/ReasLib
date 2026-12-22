@@ -50,38 +50,38 @@ noncomputable def restrictionAlongCompIso {𝒪₁ 𝒪₂ 𝒪₃ : Sheaf J Com
     restrictionAlong (α ≫ β) ≅ restrictionAlong β ⋙ restrictionAlong α :=
   eqToIso (congrArg (fun t ↦ SheafOfModules.restrictScalars.{max u v} t)
       ((sheafCompose J (forget₂ CommRingCat.{max u v} RingCat.{max u v})).map_comp α β)) ≪≫
-    (SheafOfModules.Restriction.compIso (ringSheafMap α) (ringSheafMap β)).symm
+    (SheafOfModules.Restriction.compIso (Sheaf.ringSheafOfCommMap α) (Sheaf.ringSheafOfCommMap β)).symm
 
 /-- Extension of scalars along composable maps of commutative ring sheaves is canonically
 isomorphic to extension of scalars along a morphism identified with the composite. -/
 noncomputable def extendScalarsCompIsoOfEq {O1 O2 O3 : Sheaf J CommRingCat.{max u v}}
     (α : O1 ⟶ O2) (β : O2 ⟶ O3) (γ : O1 ⟶ O3) (hγ : α ≫ β = γ)
-    [(restrictScalars (ringSheafMap α)).IsRightAdjoint]
-    [(restrictScalars (ringSheafMap β)).IsRightAdjoint]
-    [(restrictScalars (ringSheafMap γ)).IsRightAdjoint] :
-    extendScalars (ringSheafMap α) ⋙ extendScalars (ringSheafMap β) ≅
-      extendScalars (ringSheafMap γ) :=
+    [(restrictScalars (Sheaf.ringSheafOfCommMap α)).IsRightAdjoint]
+    [(restrictScalars (Sheaf.ringSheafOfCommMap β)).IsRightAdjoint]
+    [(restrictScalars (Sheaf.ringSheafOfCommMap γ)).IsRightAdjoint] :
+    extendScalars (Sheaf.ringSheafOfCommMap α) ⋙ extendScalars (Sheaf.ringSheafOfCommMap β) ≅
+      extendScalars (Sheaf.ringSheafOfCommMap γ) :=
   Adjunction.leftAdjointUniq
-    (((extendRestrictAdjunction (ringSheafMap α)).comp
-        (extendRestrictAdjunction (ringSheafMap β))).ofNatIsoRight
+    (((extendRestrictAdjunction (Sheaf.ringSheafOfCommMap α)).comp
+        (extendRestrictAdjunction (Sheaf.ringSheafOfCommMap β))).ofNatIsoRight
       ((restrictionAlongCompIso α β).symm ≪≫
         eqToIso (congrArg (fun t ↦ restrictionAlong t) hγ)))
-    (extendRestrictAdjunction (ringSheafMap γ))
+    (extendRestrictAdjunction (Sheaf.ringSheafOfCommMap γ))
 
 /-- Extension of scalars along a section of a ring-sheaf morphism, followed by extension along
 that morphism, is isomorphic to the identity functor. -/
 noncomputable def extendScalarsSectionIso {O' O : Sheaf J CommRingCat.{max u v}}
     (σ : O ⟶ O') (π : O' ⟶ O) (hσ : σ ≫ π = 𝟙 O)
-    [(restrictScalars (ringSheafMap σ)).IsRightAdjoint]
-    [(restrictScalars (ringSheafMap π)).IsRightAdjoint] :
-    extendScalars (ringSheafMap σ) ⋙ extendScalars (ringSheafMap π) ≅
+    [(restrictScalars (Sheaf.ringSheafOfCommMap σ)).IsRightAdjoint]
+    [(restrictScalars (Sheaf.ringSheafOfCommMap π)).IsRightAdjoint] :
+    extendScalars (Sheaf.ringSheafOfCommMap σ) ⋙ extendScalars (Sheaf.ringSheafOfCommMap π) ≅
       𝟭 (ringedSiteModuleCategory.{u, v, max u v, max u v} J O) :=
   Adjunction.leftAdjointUniq
-    (((extendRestrictAdjunction (ringSheafMap σ)).comp
-        (extendRestrictAdjunction (ringSheafMap π))).ofNatIsoRight
+    (((extendRestrictAdjunction (Sheaf.ringSheafOfCommMap σ)).comp
+        (extendRestrictAdjunction (Sheaf.ringSheafOfCommMap π))).ofNatIsoRight
       ((restrictionAlongCompIso σ π).symm ≪≫
         eqToIso (congrArg (fun t ↦ restrictionAlong t) hσ) ≪≫
-          (SheafOfModules.Restriction.idIso' (ringSheafMap (𝟙 O))
+          (SheafOfModules.Restriction.idIso' (Sheaf.ringSheafOfCommMap (𝟙 O))
             ((sheafCompose J
                 (forget₂ CommRingCat.{max u v} RingCat.{max u v})).map_id O)).symm))
     Adjunction.id

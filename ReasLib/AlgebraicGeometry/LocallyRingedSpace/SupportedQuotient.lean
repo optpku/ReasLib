@@ -50,7 +50,7 @@ structure Presentation (X : LocallyRingedSpace.{u}) where
 /-- The underlying sheaf of rings whose support carries the quotient. -/
 @[stacks 01HM "supported quotient underlying ring sheaf"]
 abbrev underlyingRingSheaf {X : LocallyRingedSpace.{u}} (Q : Presentation X) :=
-  SheafOfModules.RingedSite.ringSheaf (Opens.grothendieckTopology X.toTopCat) Q.sheaf
+  CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X.toTopCat) Q.sheaf
 
 /-- The support of a quotient sheaf. -/
 @[stacks 01HM "support of a quotient sheaf"]

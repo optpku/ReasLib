@@ -38,7 +38,7 @@ theorem not_finiteDimensional (k : Type u) [Field k] :
     ¬ FiniteDimensional k (RatFunc k) := by
   intro h
   -- Local instance justification (proof-local temporary data): expose the assumed finite-dimensionality to the algebraicity API.
-  letI : FiniteDimensional k (RatFunc k) := h
+  let : FiniteDimensional k (RatFunc k) := h
   exact (Algebra.transcendental_iff_not_isAlgebraic.mp RatFunc.transcendental)
     (Algebra.IsAlgebraic.of_finite k (RatFunc k))
 

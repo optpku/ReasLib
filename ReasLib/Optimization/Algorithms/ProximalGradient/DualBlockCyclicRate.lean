@@ -112,7 +112,7 @@ private lemma cyclicDbpgDualIterateMemFiniteDomain
   -- Propagate finite dual values along the source DBPG recursion one step at a time.
   induction n with
   | zero =>
-      simpa [is_dual_block_proximal_gradient_primal_trajectory_zero h_trajectory] using
+      simpa [h_trajectory.zero] using
         initialDualPointMemFiniteDomain
           (σ := σ)
           (f := f)
@@ -134,7 +134,7 @@ private lemma cyclicDbpgDualIterateMemFiniteDomain
           g
           h_problem.toIsDualBlockProximalGradientProblem
           ihn
-          (is_dual_block_proximal_gradient_primal_trajectory_step h_trajectory n).2
+          (h_trajectory.step n).2
 
 /-- Every optimal dual point has a finite block-dual
 objective value. -/
@@ -1467,11 +1467,7 @@ private lemma dualBlockResidualCoord_norm_le_outerStep
           ((σ⁻¹ : PosReal) : ℝ) •
             (xStage j -
               hblock.toIsBlockProximalGradientProblem.prox_point (σ⁻¹) j xStage) := by
-        simpa using
-          hblock.toIsBlockProximalGradientProblem.gradient_mapping_def
-            (σ⁻¹)
-            xStage
-            j
+        simp
       _ =
           ((σ⁻¹ : PosReal) : ℝ) •
             (xStage j -
@@ -1807,7 +1803,7 @@ lemma dualBlockResidualCoord_mem_euclideanSubdifferential
             (((1 / (σ⁻¹) : ℝ)⁻¹) • ((1 / (σ⁻¹) : ℝ) • residualVec)) :
               Module.Dual ℝ E) := by
                 ext z
-                simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, inner_smul_left]
+                simp
         _ = (InnerProductSpace.toDualMap ℝ E residualVec : Module.Dual ℝ E) := by
               rw [smul_smul, hscalar, one_smul]
     exact hdescale_dual ▸ htransport
@@ -1996,7 +1992,7 @@ private lemma dualBlockObjectiveGap_le_residual_mul_dist
         h_problem.f_closed
         h_problem.f_strongly_convex).1
         s
-        (by simpa [s] using hs_mem)
+        (by simp [s])
   have hsupport :
       φ s - φ sStar ≤ inner ℝ (gradient φ s) (s - sStar) := by
     let line : ℝ →ᵃ[ℝ] E := AffineMap.lineMap s sStar
@@ -2033,10 +2029,7 @@ private lemma dualBlockObjectiveGap_le_residual_mul_dist
         simpa [ψ, line] using! HasFDerivAt.comp_hasDerivAt (x := 0) hbase0 hline
       have hgrad :
           fderiv ℝ φ s (sStar - s) = inner ℝ (gradient φ s) (sStar - s) := by
-        simpa [φ] using
-          (show
-              fderiv ℝ φ s (sStar - s) = inner ℝ (gradient φ s) (sStar - s)
-            from HasGradientAt.fderiv_apply hdiffAt.hasGradientAt)
+        simp [φ]
       rw [hgrad] at hcomp
       exact hcomp
     have hsecant :
@@ -2072,11 +2065,7 @@ private lemma dualBlockObjectiveGap_le_residual_mul_dist
               (∑ i : Fin p, (xCbpg (n + 1) i - wStar i)) := by
           simp [s, sStar, Finset.sum_sub_distrib]
         _ = ∑ i : Fin p, inner ℝ (gradient φ s) (xCbpg (n + 1) i - wStar i) := by
-          simpa using
-            (inner_sum
-              Finset.univ
-              (fun i : Fin p ↦ xCbpg (n + 1) i - wStar i)
-              (gradient φ s))
+          simp
     rw [DualBlockMinimizationView.smoothTerm_apply, DualBlockMinimizationView.smoothTerm_apply]
     rw [hinner_sum] at hsupport
     simpa [φ, s, sStar] using hsupport
@@ -2264,7 +2253,8 @@ private lemma dualBlockObjectiveGap_le_residual_mul_dist
   have hnorm_dist :
       ‖toPiLp (xCbpg (n + 1) - wStar)‖ =
         dist (WithLp.toLp 2 (xCbpg (n + 1))) (WithLp.toLp 2 wStar) := by
-    rw [dist_eq_norm, ← WithLp.toLp_sub] <;> rfl
+    rw [dist_eq_norm, ← WithLp.toLp_sub]
+    rfl
   simpa [xCbpg, r, toPiLp] using
     (calc
       (DualBlockMinimizationView.objective f g (xCbpg (n + 1))).toReal -
@@ -2273,7 +2263,8 @@ private lemma dualBlockObjectiveGap_le_residual_mul_dist
       _ = inner ℝ (toPiLp r) (toPiLp (xCbpg (n + 1) - wStar)) := hinner_residual
       _ ≤ ‖toPiLp r‖ * ‖toPiLp (xCbpg (n + 1) - wStar)‖ := hcs
       _ = ‖WithLp.toLp 2 r‖ * dist (WithLp.toLp 2 (xCbpg (n + 1))) (WithLp.toLp 2 wStar) := by
-        rw [hnorm_dist] <;> rfl)
+        rw [hnorm_dist]
+        rfl)
 
 /-- A Euclidean radius bound on the cyclic outer iterates yields the squared objective-gap
 certificate with the explicit gradient coefficient `p / σ`. -/
@@ -3079,7 +3070,7 @@ theorem cyclic_dual_gap_le_max_geometric_or_sublinear (k : ℕ) (hk : 2 ≤ k) :
                 0
       _ = (q_opt(f, g) - q(f, g) (y 0).ofLp).toReal := by simp
       _ = (q_opt(f, g) - q(f, g) y0.ofLp).toReal := by
-            simpa [is_dual_block_proximal_gradient_primal_trajectory_zero h_trajectory]
+            simp [h_trajectory.zero]
   have hγcoeff :
       4 * (γ : ℝ) / (((k - 1 : ℕ) : ℝ)) = 4 / (c * (((k - 1 : ℕ) : ℝ)) ) := by
     have hk1_nat : 1 ≤ k - 1 := by

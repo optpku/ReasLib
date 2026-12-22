@@ -452,7 +452,7 @@ noncomputable def torsionPartEquivULiftSmall
       PIDModuleTorsionPart R (uliftSmall.{u, v} torsionData) :=
   (LinearEquiv.piCongrLeft (R := R)
     (φ := fun i : torsionData.ι =>
-      PIDCyclicSummand R (torsionData.invariantFactor i))
+      QuotSpan (torsionData.invariantFactor i))
     (Equiv.ulift : ULift.{u, 0} torsionData.ι ≃ torsionData.ι)).symm
 
 end PIDInvariantFactorData

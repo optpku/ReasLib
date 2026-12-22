@@ -38,7 +38,4 @@ def diagonalIndex {M : ℕ → ℕᵒᵖ ⥤ C}
     (r : ∀ k, Pro.SequentialHom (M (k + 1)) (M k)) (k : ℕ) : ℕ :=
   (List.range k).foldl (fun n i ↦ (r i).reindex n) (k + 1)
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 end CategoryTheory.Pro.SequentialHom

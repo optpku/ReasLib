@@ -437,11 +437,11 @@ private lemma forall_mem_sub_le_zero_iff_subset_halfspace {n : Nat} {C : Set (Fi
   · intro h x hx
     have : x ⬝ᵥ b - β ≤ 0 := h x hx
     have : x ⬝ᵥ b ≤ β := (sub_nonpos.1 this)
-    simpa [Set.mem_setOf_eq] using this
+    simpa [Set.mem_ofPred_eq] using this
   · intro h x hx
     have hx' : x ∈ {x : Fin n → Real | x ⬝ᵥ b ≤ β} := h hx
     have : x ⬝ᵥ b ≤ β := by
-      simpa [Set.mem_setOf_eq] using hx'
+      simpa [Set.mem_ofPred_eq] using hx'
     exact (sub_nonpos.2 this)
 
 /-- For a convex set `C`, the real affine function `x ↦ x ⬝ᵥ b - β` lies below its
@@ -541,5 +541,5 @@ theorem ite_mem_eq_add_extendedIndicator {E : Type*} (C : Set E)
   classical
   funext x
   by_cases hx : x ∈ C
-  · rw [if_pos hx, add_extendedIndicator_apply_of_mem f C hx]
-  · rw [if_neg hx, add_extendedIndicator_apply_of_not_mem f C hbot hx]
+  · rw [ite_eq_left hx, add_extendedIndicator_apply_of_mem f C hx]
+  · rw [ite_eq_right hx, add_extendedIndicator_apply_of_not_mem f C hbot hx]

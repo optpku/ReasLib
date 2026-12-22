@@ -114,9 +114,6 @@ theorem supDist_lt_of_mem_segment {c p x : Plane} (hpc : 0 < supDist p c)
   nlinarith
 
 /-- A radial segment stays inside its square. -/
-theorem openSquare_subset_closedSquare (c : Plane) (r : ℝ) :
-    openSquare c r ⊆ closedSquare c r := fun x hx => show supDist x c ≤ r from le_of_lt hx
-
 theorem segment_subset_closedSquare {c p : Plane} {r : ℝ} (hr : 0 ≤ r)
     (hpc : supDist p c ≤ r) : segment ℝ c p ⊆ closedSquare c r :=
   (convex_closedSquare c r).segment_subset (mem_closedSquare_self c hr) hpc
@@ -468,7 +465,7 @@ theorem polygonal_redrawing {β : Type*} (G : Graph Plane β) [G.Finite]
   -- The plane minus the open squares, and its local polygonal connectedness (brick B5).
   set M : Set Plane := (⋃ c ∈ V(G), Plane.openSquare c r)ᶜ with hMdef
   have hMloc : IsLocallyPolyConn' M :=
-    isLocallyPolyConn'_compl_biUnion (Graph.finite_vertexSet (G := G)) (fun _ => r) hsqdisj
+    isLocallyPolyConn'_compl_biUnion (Graph.Finite.finite_vertexSet (G := G)) (fun _ => r) hsqdisj
   have hMV : ∀ c ∈ V(G), c ∉ M := fun c hc hcM =>
     hcM (mem_biUnion hc (Plane.mem_openSquare_self hr))
   -- The cores avoid the open squares.
@@ -491,12 +488,12 @@ theorem polygonal_redrawing {β : Type*} (G : Graph Plane β) [G.Finite]
   -- Brick B7: one `ε` making the tubes about the cores pairwise disjoint.
   obtain ⟨ε, hε, hεall⟩ : ∃ ε > 0, ∀ e ∈ E(G), ∀ f ∈ E(G), f ≠ e →
       ∀ a ∈ core e, ∀ b ∈ core f, 2 * ε ≤ dist a b := by
-    refine exists_pos_forall_of_finite (Graph.finite_edgeSet (G := G))
+    refine exists_pos_forall_of_finite (Graph.Finite.finite_edgeSet (G := G))
       (P := fun e ε => ∀ f ∈ E(G), f ≠ e → ∀ a ∈ core e, ∀ b ∈ core f, 2 * ε ≤ dist a b)
       (fun e δ ε _ hδε hP f hf hfe a ha b hb =>
         le_trans (by linarith) (hP f hf hfe a ha b hb)) ?_
     intro e he
-    refine exists_pos_forall_of_finite (Graph.finite_edgeSet (G := G))
+    refine exists_pos_forall_of_finite (Graph.Finite.finite_edgeSet (G := G))
       (P := fun f ε => f ≠ e → ∀ a ∈ core e, ∀ b ∈ core f, 2 * ε ≤ dist a b)
       (fun f δ ε _ hδε hP hfe a ha b hb => le_trans (by linarith) (hP hfe a ha b hb)) ?_
     intro f hf

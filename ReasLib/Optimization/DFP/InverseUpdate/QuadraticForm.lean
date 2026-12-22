@@ -76,23 +76,6 @@ theorem inverseDFPUpdate_dotProduct_mulVec {n : Type u} [Fintype n]
     vecMulVec_mulVec, dotProduct_add, dotProduct_sub, dotProduct_smul,
     op_smul_eq_mul, smul_eq_mul]
 
-/-- For a Hermitian real base matrix, the quadratic form of the inverse-form DFP
-update is the usual difference and sum of two scalar squares. -/
-theorem inverseDFPUpdate_dotProduct_mulVec_of_isHermitian {n : Type u} [Fintype n]
-    {H : Matrix n n ℝ} (hH : H.IsHermitian) (s y x : n → ℝ) :
-    x ⬝ᵥ (inverseDFPUpdate H s y *ᵥ x) =
-      x ⬝ᵥ (H *ᵥ x) - (y ⬝ᵥ (H *ᵥ y))⁻¹ * (x ⬝ᵥ (H *ᵥ y)) ^ 2 +
-        (s ⬝ᵥ y)⁻¹ * (x ⬝ᵥ s) ^ 2 := by
-  -- Hermitian symmetry identifies the row factor with `H *ᵥ y`.
-  have hyH : y ᵥ* H = H *ᵥ y := by
-    have hstar := Matrix.star_mulVec H y
-    rw [hH.eq] at hstar
-    simpa using hstar.symm
-  -- Substitute the row identity and commute the remaining real dot products.
-  rw [inverseDFPUpdate_dotProduct_mulVec, hyH,
-    dotProduct_comm (H *ᵥ y) x, dotProduct_comm s x]
-  ring
-
 /-- If both update denominators are nonzero, the inverse-form DFP update sends
 the secant vector `y` to the displacement vector `s`. -/
 theorem inverseDFPUpdate_mulVec_secant {n : Type u} [Fintype n]

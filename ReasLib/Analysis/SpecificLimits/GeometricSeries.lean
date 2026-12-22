@@ -2,7 +2,15 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Zichen Wang, Wanli Ma, Zaiwen Wen
+Source: https://github.com/openai/math
 Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-
+The dyadic estimate for the weight (n + 3) ^ J adapts the proofs in
+lean/OAI/MathematicalPhysics/NavierStokes/Material/Scales.lean and
+lean/OAI/MathematicalPhysics/RapidForcing/ScaleBounds.lean from openai/math at
+adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0).
 -/
 
 module
@@ -56,6 +64,11 @@ theorem summable_add_pow_mul_geometric (a : ℝ) (k : ℕ) {r : ℝ} (hr : ‖r�
   apply (summable_polynomial_eval_mul_geometric ((Polynomial.X + Polynomial.C a) ^ k) hr).congr
   intro n
   simp only [Polynomial.eval_pow, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C]
+
+/-- The dyadic series with polynomial weight `(n + 3) ^ J` is summable. -/
+theorem summable_add_three_pow_mul_half_pow (J : ℕ) :
+    Summable (fun n : ℕ ↦ ((n : ℝ) + 3) ^ J * (1 / 2 : ℝ) ^ n) :=
+  summable_add_pow_mul_geometric 3 J (r := 1 / 2) (by norm_num)
 
 /-- The geometric series term function on `(-1,1)` given by `x ↦ x^n`. -/
 def geometricSeriesTermOnIoo (n : ℕ) (x : {x : ℝ // x ∈ Set.Ioo (-1) 1}) : ℝ :=

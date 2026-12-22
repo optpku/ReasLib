@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.SupportedH1
 import ReasLib.Geometry.Manifold.Riemannian.VolumeMeasure.Finiteness
@@ -31,22 +32,19 @@ compactness proof.
 - `rhoSupportImage_measurable`: measurability of the fixed support set.
 -/
 
-
 namespace RellichKondrachov
 namespace Geometry
 namespace Manifold
 namespace Sobolev
 
 open Set Filter Topology
-open scoped BigOperators ENNReal MeasureTheory Manifold NNReal
+open scoped BigOperators ENNReal MeasureTheory _root_.RellichKondrachov.Geometry.Manifold NNReal
 open MeasureTheory
 open _root_.Manifold _root_.Bundle
 
 local notation "n∞" => (⊤ : WithTop ℕ∞)
 
 noncomputable section
-
-set_option linter.unnecessarySimpa false
 
 variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -60,17 +58,8 @@ variable
   [T3Space M]
   [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceM_SobolevRellichKondrachovRiemannian :
-    MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevRellichKondrachovRiemannian : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevRellichKondrachovRiemannian :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevRellichKondrachovRiemannian :
-    BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevRellichKondrachovRiemannian :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 -- On compact manifolds, the Riemannian volume measure is finite.
 local instance instIsFiniteMeasure_riemannianVolumeMeasure :

@@ -56,13 +56,13 @@ theorem WindowedModelWitness.mono_strict_of_interior_regular
     (hstrict : ∀ a b : ℕ, a + 2 * b ≤ modelOrder delta →
       ∀ s ∈ Set.Icc (-modelDepth delta) 0,
         ∀ y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius delta),
+          W.model.basepoint (Real.invSqrt delta),
           tensor02CovDerivNormWith (I := I3) a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < delta) :
     ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
       ∀ s ∈ Set.Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius eps),
+          W.model.basepoint (Real.invSqrt eps),
           tensor02CovDerivNormWith (I := I3) a
             ((W.monoOfInteriorRegular hS hregular hde he).comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps := by
@@ -70,7 +70,7 @@ theorem WindowedModelWitness.mono_strict_of_interior_regular
   have ht : s ∈ Set.Icc (-modelDepth delta) 0 :=
     ⟨(neg_le_neg (modelDepth_anti W.eps_pos hde)).trans hs.1, hs.2⟩
   have hy' := riemannianClosedBallOf_mono (W.model.S.base.metric 0) W.model.basepoint
-    (modelRadius_anti W.eps_pos hde) hy
+    (Real.invSqrt_anti W.eps_pos hde) hy
   exact (hstrict a b (hab.trans (modelOrder_anti W.eps_pos hde)) s ht y hy').trans_le hde
 
 

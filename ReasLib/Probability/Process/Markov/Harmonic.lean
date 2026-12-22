@@ -11,7 +11,7 @@ public import ReasLib.Probability.Kernel.Harmonic
 public import ReasLib.Probability.Process.Markov.Coupling
 public import ReasLib.Probability.Process.Markov.Matrix
 public import Mathlib.Probability.Martingale.Basic
-import ReasLib.Probability.Process.Markov.OneStep
+import all ReasLib.Probability.Process.Markov.OneStep
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 
 /-!
@@ -65,7 +65,7 @@ lemma harmonicIntegral_pow_eq
       -- At time `0`, the kernel power is `Kernel.id`, so the integral is evaluation at `x`.
       rw [pow_zero]
       change ∫ z, f z ∂(Kernel.id x) = f x
-      simpa [Kernel.id_apply] using (integral_dirac f x)
+      simp [Kernel.id_apply]
   | succ n ih =>
       intro x
       have hint : Integrable f ((κ ^ (n + 1)) x) := by
@@ -201,19 +201,6 @@ theorem bounded_harmonicFunction_constant_of_hasSuccessfulCoupling
   have habs_eq_zero : |f x - f y| = 0 :=
     le_antisymm habs_le_zero (abs_nonneg _)
   exact sub_eq_zero.mp (abs_eq_zero.mp habs_eq_zero)
-
-/-- A real observable of bounded range sampled along a coordinatewise measurable process
-on a discrete measurable state space is integrable under each starting probability law. -/
-private lemma integrable_comp_process_of_boundedRange
-    {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E} {f : E → ℝ}
-    (hX_meas : ∀ n : ℕ, Measurable (X n))
-    (hf_bdd : Bornology.IsBounded (Set.range f)) (x : E) :
-    ∀ n, Integrable (fun ω ↦ f (X n ω)) (P x : Measure Ω) := by
-  intro n
-  obtain ⟨R, hR⟩ := hf_bdd.exists_norm_le
-  refine Integrable.of_bound
-    ((Measurable.of_discrete.comp (hX_meas n)).aestronglyMeasurable) R ?_
-  exact ae_of_all _ fun ω ↦ hR (f (X n ω)) ⟨X n ω, rfl⟩
 
 section
 

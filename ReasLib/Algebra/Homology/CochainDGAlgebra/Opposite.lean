@@ -235,11 +235,11 @@ theorem oppositeMul_leibniz_apply (A : CochainDGAlgebra.{u, v} R) (n m : ℤ)
     (a : A.X n) (b : A.X m) :
     A.d (n + m) (oppositeMul A n m a b) =
       cast (congrArg (fun i : ℤ ↦ (A.X i : Type v))
-          (CochainDGAlgebra.leftLeibnizIndex n m))
+          (DifferentialGradedCategory.d_comp_right_index n m))
           (oppositeMul A (n + 1) m (A.d n a) b) +
         n.negOnePow •
           cast (congrArg (fun i : ℤ ↦ (A.X i : Type v))
-            (CochainDGAlgebra.rightLeibnizIndex n m))
+            (DifferentialGradedCategory.d_comp_left_index n m))
             (oppositeMul A n (m + 1) a (A.d m b)) := by
   have hn : (n.negOnePow : R) * (n.negOnePow : R) = 1 := by
     simpa only [oppositeSign, _root_.mul_one] using oppositeSign_mul_self (R := R) n 1
@@ -254,7 +254,8 @@ theorem oppositeMul_leibniz_apply (A : CochainDGAlgebra.{u, v} R) (n m : ℤ)
   rw [h]
   simp only [cast_add (fun i ↦ A.X (i + 1)) (add_comm m n),
     cast_smul (fun i ↦ A.X (i + 1)) (add_comm m n),
-    cast_smul A.X (leftLeibnizIndex n m), cast_smul A.X (rightLeibnizIndex n m),
+    cast_smul A.X (DifferentialGradedCategory.d_comp_right_index n m),
+    cast_smul A.X (DifferentialGradedCategory.d_comp_left_index n m),
     cast_smul A.X (add_comm m (n + 1)), cast_smul A.X (add_comm (m + 1) n),
     cast_cast, smul_add, smul_smul, oppositeSign_add_one_left, hs]
   exact _root_.add_comm _ _

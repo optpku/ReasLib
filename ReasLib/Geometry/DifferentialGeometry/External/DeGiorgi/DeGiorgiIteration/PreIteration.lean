@@ -223,7 +223,6 @@ theorem MemW01p.integral_positivePartSub_sq_le_of_eqOn
       exact h
 
 /-- Sobolev and Hölder on two concentric balls. -/
-@[deprecated_arg hr _hr (since := "2026-12-16")]
 theorem deGiorgi_cutoffSobolev_on_concentricBalls_of_ballPosPart
     {u η : E → ℝ} {x₀ : E} {r s θ lam : ℝ}
     (hd : 2 < (d : ℝ))
@@ -277,8 +276,6 @@ theorem deGiorgi_cutoffSobolev_on_concentricBalls
   exact deGiorgi_cutoffSobolev_on_concentricBalls_of_ballPosPart hd hr hrs hu
     (hu.posPartSubOnBall θ) hθl hη _hη_nonneg hη_eq_one hη_bound hη_sub_ball
 
-@[deprecated_arg hs _hs (since := "2026-12-16"),
-  deprecated_arg happroxBallTheta _happroxBallTheta (since := "2026-12-16")]
 theorem deGiorgi_cutoffSobolev_on_concentricBalls_of_posPartApprox
     {u η : E → ℝ} {x₀ : E} {r s θ lam : ℝ}
     (hd : 2 < (d : ℝ))
@@ -625,8 +622,6 @@ theorem deGiorgi_preiter_on_concentricBalls
   exact deGiorgi_preiter_on_concentricBalls_of_ballPosPart hd A hr hrs hsub hu
     (hu.posPartSubOnBall θ) hθl hη hη_nonneg hη_eq_one hη_bound hCη hη_grad_bound hη_sub_ball
 
-@[deprecated_arg hs _hs (since := "2026-12-16"),
-  deprecated_arg happroxBallTheta _happroxBallTheta (since := "2026-12-16")]
 theorem deGiorgi_preiter_on_concentricBalls_of_posPartApprox
     {u η : E → ℝ} {x₀ : E} {r s θ lam Cη : ℝ}
     (hd : 2 < (d : ℝ))

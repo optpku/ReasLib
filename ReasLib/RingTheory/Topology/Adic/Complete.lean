@@ -55,8 +55,8 @@ instance instT2SpaceOfIsAdicRing [IsAdicRing R] : T2Space R := by
 instance instCompleteSpaceOfIsAdicRing [IsAdicRing R] :
     @CompleteSpace R (IsTopologicalAddGroup.rightUniformSpace R) := by
   obtain ⟨I, hI, hcomplete⟩ := IsAdicRing.exists_ideal_isAdicComplete (R := R)
-  letI : UniformSpace R := IsTopologicalAddGroup.rightUniformSpace R
-  letI : IsUniformAddGroup R := isUniformAddGroup_of_addCommGroup
+  let : UniformSpace R := IsTopologicalAddGroup.rightUniformSpace R
+  let : IsUniformAddGroup R := isUniformAddGroup_of_addCommGroup
   exact hI.isPrecomplete_iff.mp hcomplete.toIsPrecomplete
 
 end

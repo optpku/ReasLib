@@ -4,6 +4,7 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Profiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.Signals
+import ReasLib.Analysis.Calculus.IteratedDeriv
 
 namespace OAI
 
@@ -21,12 +22,12 @@ open scoped ContDiff Topology
 open Filter Set
 
 def clock (t : ℝ) : ℝ :=
-  letI := threeAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
   Real.smoothTransition (3 * t - 1)
 
 def bump (x : ℝ) : ℝ :=
-  letI := threeAtLeastTwo
-  letI := eightAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
+  letI := Numerals.eightAtLeastTwo
   Real.smoothTransition (8 * x + 3) * Real.smoothTransition (3 - 8 * x)
 
 theorem clock_contDiff : ContDiff ℝ ∞ clock := by
@@ -101,7 +102,7 @@ theorem lattice_intervals_locallyFinite :
       (tendsto_intCast_atBot_iff.mpr tendsto_id)
 
 def latticeBump (e : ℝ) (j : ℤ) (y : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   bump ((y - 1 / 2) / e - j)
 
 theorem latticeBump_contDiff (e : ℝ) (j : ℤ) : ContDiff ℝ ∞ (latticeBump e j) := by
@@ -368,12 +369,6 @@ theorem pulse_iteratedDeriv (n r : ℕ) (t : ℝ) :
     iteratedDeriv r (pulse n) t = iteratedDeriv r (deriv clock) (t - n) := by
   exact congrFun (iteratedDeriv_comp_sub_const r (deriv clock) (n : ℝ)) t
 
-theorem compact_iteratedDeriv {f : ℝ → ℝ} (h : HasCompactSupport f) (k : ℕ) :
-    HasCompactSupport (iteratedDeriv k f) := by
-  induction k with
-  | zero => simpa using h
-  | succ k ih => rw [iteratedDeriv_succ]; exact ih.deriv
-
 theorem bump_hasCompactSupport : HasCompactSupport bump :=
   HasCompactSupport.of_support_subset_isCompact isCompact_Icc bump_support
 
@@ -388,10 +383,10 @@ theorem profile_derivative_bounds (r k : ℕ) :
       (∀ y, |iteratedDeriv k bump y| ≤ D) := by
   obtain ⟨T, hT⟩ := (clock_deriv_contDiff.continuous_iteratedDeriv r
     (WithTop.coe_le_coe.mpr le_top)).bounded_above_of_compact_support
-      (compact_iteratedDeriv clock_deriv_hasCompactSupport r)
+      (LocalInvariantGraph.iteratedDeriv_hasCompactSupport clock_deriv_hasCompactSupport r)
   obtain ⟨D, hD⟩ := (bump_contDiff.continuous_iteratedDeriv k
     (WithTop.coe_le_coe.mpr le_top)).bounded_above_of_compact_support
-      (compact_iteratedDeriv bump_hasCompactSupport k)
+      (LocalInvariantGraph.iteratedDeriv_hasCompactSupport bump_hasCompactSupport k)
   obtain ⟨T', hT'⟩ := exists_nat_gt T
   obtain ⟨D', hD'⟩ := exists_nat_gt D
   exact ⟨T', D', fun t => (hT t).trans hT'.le, fun y => (hD y).trans hD'.le⟩

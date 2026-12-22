@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/ScalarMassSolution.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.PartialDerivatives
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.ScalarMassEvolution
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.TriangularFluid
 
@@ -16,20 +17,6 @@ namespace ForcedComputation.VelocityDetector
 open ShearFlows Set MeasureTheory
 open scoped ContDiff
 
-def scalarTimeDerivative (w : ℝ → Plane → ℝ) (t : ℝ) (x : Plane) : ℝ :=
-  fderiv ℝ (Function.uncurry w) (t, x) (1, 0)
-
-theorem scalarTimeDerivative_smooth {w : ℝ → Plane → ℝ}
-    (hw : ContDiff ℝ ∞ (Function.uncurry w)) :
-    ContDiff ℝ ∞ (Function.uncurry (scalarTimeDerivative w)) :=
-  (hw.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
-
-theorem scalarTimeDerivative_hasDerivAt {w : ℝ → Plane → ℝ}
-    (hw : ContDiff ℝ ∞ (Function.uncurry w)) (t : ℝ) (x : Plane) :
-    HasDerivAt (fun s => w s x) (scalarTimeDerivative w t x) t := by
-  exact ((hw.differentiable (by simp) (t, x)).hasFDerivAt).comp_hasDerivAt t
-    ((hasDerivAt_id t).prodMk (hasDerivAt_const t x))
-
 theorem GlobalTorusScalarSolution.mass_hasDerivAt {ν : ℝ}
     {a : ℝ → Plane → Plane} {h w : ℝ → Plane → ℝ} {w₀ : Plane → ℝ}
     (hs : GlobalTorusScalarSolution ν a h w w₀)
@@ -40,10 +27,10 @@ theorem GlobalTorusScalarSolution.mass_hasDerivAt {ν : ℝ}
     (hh : ∀ t, Continuous (h t)) {t : ℝ} (ht : 0 ≤ t) :
     HasDerivAt (scalarMass w) (scalarMass h t) t := by
   have hd := scalarMass_hasDerivAt hw.continuous
-    (scalarTimeDerivative_smooth hw).continuous (scalarTimeDerivative_hasDerivAt hw) t
-  have he (x : Plane) : scalarTimeDerivative w t x =
+    (partialTimeDerivative_smooth hw).continuous (partialTimeDerivative_hasDerivAt hw) t
+  have he (x : Plane) : partialTimeDerivative w t x =
       scalarGenerator ν (a t) (w t) x + h t x := by
-    rw [← (scalarTimeDerivative_hasDerivAt hw t x).deriv]
+    rw [← (partialTimeDerivative_hasDerivAt hw t x).deriv]
     exact hs.deriv_eq hw ht x
   have hws : ContDiff ℝ ∞ (w t) := hw.comp (contDiff_const.prodMk contDiff_id)
   have hG : Continuous (fun x => scalarGenerator ν (a t) (w t) x) := by
@@ -54,7 +41,7 @@ theorem GlobalTorusScalarSolution.mass_hasDerivAt {ν : ℝ}
       exact (PlanarHamiltonian.spatialD_smooth j
         (PlanarHamiltonian.spatialD_smooth j hws)).continuous
     · exact ((hws.fderiv_right (m := ∞) (by simp)).clm_apply (ha t)).continuous
-  have hi : scalarMass (scalarTimeDerivative w) t = scalarMass h t := by
+  have hi : scalarMass (partialTimeDerivative w) t = scalarMass h t := by
     unfold scalarMass
     simp_rw [he]
     rw [integral_add hG.integrableOn_Icc (hh t).integrableOn_Icc,

@@ -23,8 +23,6 @@ inverse recovers the group element as the first coordinate.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 open CategoryTheory Opposite AlgebraicGeometry
 open scoped AlgebraicGeometry
 noncomputable section

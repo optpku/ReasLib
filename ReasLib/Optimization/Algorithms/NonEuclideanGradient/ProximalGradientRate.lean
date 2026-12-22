@@ -46,6 +46,7 @@ variable {f g ω : E → EReal} {XStar : Set E} {FOpt : ℝ} {Lf : NNReal}
 variable [hproblem : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf]
 variable {x : ℕ → E} {L : ℕ → PosReal} {α : ℝ} {xStar : E}
 
+omit [FiniteDimensional ℝ E] in
 /-- A real scalar multiple of a continuous linear functional is convex after lifting to
 the extended reals. -/
 private lemma finiteLinearTerm_isConvexFunction
@@ -377,7 +378,7 @@ private lemma scaledLinearizedObjective_three_point
             (u - x (n + 1)) : ℝ)) : EReal) +
           ψ (x (n + 1)) +
           (((B[ω] u (x n) : ℝ)) : EReal) := by
-            simp [EReal.coe_add, add_assoc, add_left_comm, add_comm]
+            simp [EReal.coe_add, add_left_comm, add_comm]
     _ ≤ ψ u + (((B[ω] u (x n) : ℝ)) : EReal) := hshift
 
 omit hproblem in
@@ -405,6 +406,7 @@ private lemma objective_eq_coe_toReal
   rw [IsConvexCompositeSmoothMinimizationProblem.add_apply_eq_coe_toReal_add_of_mem_effective_domain_g
     (hproblem := hproblem) hz, EReal.toReal_coe]
 
+omit [FiniteDimensional ℝ E] in
 /-- Every positive-index iterate of a non-Euclidean proximal-gradient trajectory belongs to
 the effective domain of the penalty. -/
 private lemma positive_iterate_mem_effective_domain

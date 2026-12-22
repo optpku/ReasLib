@@ -56,8 +56,6 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.StandardTopology.Big
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- On a fixed category and ring presheaf, topology-change inverse image is exact. -/
 theorem topologyChange_modulePullback_exact
     {C : Type uC} [Category.{vC} C]
@@ -72,34 +70,34 @@ theorem topologyChange_modulePullback_exact
     [(PresheafOfModules.pushforward.{z} α.hom).IsRightAdjoint]
     [(SheafOfModules.pushforward.{z} α).IsRightAdjoint] :
     exactFunctor _ _ (SheafOfModules.pullback.{z} α) := by
-  letI : CategoryTheory.Limits.PreservesFiniteLimits
+  let : CategoryTheory.Limits.PreservesFiniteLimits
       (𝟭 (PresheafOfModules.{z} R)) := by
-    letI : CategoryTheory.Limits.PreservesLimitsOfSize.{0, 0}
+    let : CategoryTheory.Limits.PreservesLimitsOfSize.{0, 0}
         (𝟭 (PresheafOfModules.{z} R)) :=
       CategoryTheory.Limits.id_preservesLimitsOfSize
     exact CategoryTheory.Limits.PreservesLimitsOfSize0.preservesFiniteLimits _
-  letI : Presheaf.IsLocallyInjective K (𝟙 R) :=
+  let : Presheaf.IsLocallyInjective K (𝟙 R) :=
     Presheaf.isLocallyInjective_of_injective K (𝟙 R) (fun _ ↦ Function.injective_id)
-  letI : Presheaf.IsLocallySurjective K (𝟙 R) :=
+  let : Presheaf.IsLocallySurjective K (𝟙 R) :=
     Presheaf.isLocallySurjective_of_surjective K (𝟙 R) (fun _ ↦ Function.surjective_id)
-  letI : CategoryTheory.Limits.PreservesFiniteLimits
+  let : CategoryTheory.Limits.PreservesFiniteLimits
       (SheafOfModules.forget.{z} (⟨R, hJ⟩ : Sheaf J RingCat.{w})) :=
     SheafOfModules.Finite.forgetPreservesFiniteLimits _
   let e : PresheafOfModules.pushforward.{z} α.hom ≅
       𝟭 (PresheafOfModules.{z} R) := by
     rw [hα]
     exact PresheafOfModules.pushforwardId R
-  letI : CategoryTheory.Limits.PreservesFiniteLimits
+  let : CategoryTheory.Limits.PreservesFiniteLimits
       (PresheafOfModules.pullback.{z} α.hom) :=
     CategoryTheory.Limits.preservesFiniteLimits_of_natIso
       ((PresheafOfModules.pullbackPushforwardAdjunction α.hom).leftAdjointIdIso e).symm
-  letI : CategoryTheory.Limits.PreservesFiniteLimits
+  let : CategoryTheory.Limits.PreservesFiniteLimits
       (PresheafOfModules.pullback.{z} α.hom ⋙
         PresheafOfModules.sheafification.{z}
           (R := (⟨R, hK⟩ : Sheaf K RingCat.{w})) (𝟙 R)) :=
     CategoryTheory.Limits.comp_preservesFiniteLimits _ _
   constructor
-  · letI : CategoryTheory.Limits.PreservesFiniteLimits
+  · let : CategoryTheory.Limits.PreservesFiniteLimits
         (SheafOfModules.forget.{z} (⟨R, hJ⟩ : Sheaf J RingCat.{w}) ⋙
           PresheafOfModules.pullback.{z} α.hom ⋙
             PresheafOfModules.sheafification.{z}

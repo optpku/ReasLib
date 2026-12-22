@@ -90,7 +90,7 @@ structure WindowedModelWitness {D : RealTimeInterval}
     letI := model.t2
     letI := model.sigmaCompact
     riemannianClosedBallOf (I := I3) (model.S.base.metric 0)
-      model.basepoint (modelRadius eps + 1) ⊆ embedding.source
+      model.basepoint (Real.invSqrt eps + 1) ⊆ embedding.source
   base_map : embedding model.basepoint = x
   comparison :
     letI := model.topology
@@ -100,10 +100,10 @@ structure WindowedModelWitness {D : RealTimeInterval}
     letI := model.sigmaCompact
     MetricComparisonOn (fun s => model.S.base.metric s)
       (rescaledMetric S t (S.scalar t x) scalar_pos) embedding
-      (riemannianClosedBallOf (I := I3) (model.S.base.metric 0) model.basepoint (modelRadius eps))
+      (riemannianClosedBallOf (I := I3) (model.S.base.metric 0) model.basepoint (Real.invSqrt eps))
       (Set.Icc (-modelDepth eps) 0) (modelOrder eps) eps
   source_capture : riemannianBallOf (I := I3)
-    (rescaledMetric S t (S.scalar t x) scalar_pos 0) x (modelRadius eps - 1) ⊆
+    (rescaledMetric S t (S.scalar t x) scalar_pos 0) x (Real.invSqrt eps - 1) ⊆
       embedding '' embedding.source
 
 def OrientedWitness {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D)

@@ -78,8 +78,8 @@ theorem stationary_program_flows (I : Alternating.MachineInput)
       IsMaterialFlow 1 (fun y =>
         SpatialExpression.suspensionField (normalizedHamiltonian I hI) y.2) Φ ∧
       IsMaterialFlow 1 (stationaryVelocity I hI)
-        (fun t x => Φ (accumulatedClock startupRamp t) x) ∧
-      ∀ x O, Reaches (fun t => Φ (accumulatedClock startupRamp t) x) O ↔
+        (fun t x => Φ (intervalIntegral.fromZero startupRamp t) x) ∧
+      ∀ x O, Reaches (fun t => Φ (intervalIntegral.fromZero startupRamp t) x) O ↔
         Reaches (fun t => Φ t x) O :=
   startup_materialFlow (by norm_num)
     (SpatialExpression.suspensionField_smooth (normalizedHamiltonian_valid I hI))

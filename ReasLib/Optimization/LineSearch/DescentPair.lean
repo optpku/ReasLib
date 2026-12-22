@@ -139,7 +139,7 @@ pairing, the negative gradient and `u` scaled by the negative sign of that pairi
 a descent pair. -/
 theorem isDescentPairAt_of_negative_eigenvector_nonorthogonal
     (f : E → ℝ) (x u : E) (μ : ℝ)
-    (hμ : μ < 0) (hu_eigen : hessianAt f x u = μ • u)
+    (hμ : μ < 0) (hu_eigen : hessian f x u = μ • u)
     (hu_grad : inner ℝ u (gradient f x) ≠ 0) :
     IsDescentPairAt f x (-gradient f x)
       ((-(Real.sign (inner ℝ u (gradient f x)))) • u) := by
@@ -174,7 +174,7 @@ theorem isDescentPairAt_of_negative_eigenvector_nonorthogonal
 gradient, either sign of the eigenvector forms a descent pair with the negative gradient. -/
 theorem isDescentPairAt_of_negative_eigenvector_orthogonal
     (f : E → ℝ) (x u : E) (μ : ℝ)
-    (hμ : μ < 0) (hu_eigen : hessianAt f x u = μ • u) (hu_ne : u ≠ 0)
+    (hμ : μ < 0) (hu_eigen : hessian f x u = μ • u) (hu_ne : u ≠ 0)
     (hu_grad : inner ℝ u (gradient f x) = 0) :
     IsDescentPairAt f x (-gradient f x) u ∧
       IsDescentPairAt f x (-gradient f x) (-u) := by

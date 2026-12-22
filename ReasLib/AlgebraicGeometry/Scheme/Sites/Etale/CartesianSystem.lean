@@ -63,12 +63,6 @@ def setConePullback (i : I) :
     (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i)))
     (hAdjType (c.π.app (OrderDual.toDual i)))
 
-/-- Continuity of small étale pullback along a cone projection. -/
-instance setConeLeg_isContinuous (i : I) :
-    (smallEtalePullback (c.π.app (OrderDual.toDual i))).IsContinuous
-      (D.obj (OrderDual.toDual i)).smallEtaleTopology c.pt.smallEtaleTopology :=
-  smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i))
-
 /-- The small étale pushforward along a cone projection is a right adjoint. -/
 instance setConeLeg_sheafPushforward_isRightAdjoint (i : I) :
     ((smallEtalePullback (c.π.app (OrderDual.toDual i))).sheafPushforwardContinuous

@@ -32,56 +32,6 @@ section
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private theorem diagonal_rank_three_nonzero (d : Fin 3 → Real)
-    (h : (Matrix.diagonal d).rank = 3) : ∀ i, d i ≠ 0 := by
-  intro i hi
-  have hcard : Fintype.card {j : Fin 3 // d j ≠ 0} = 3 := by
-    have hh := h
-    rw [Matrix.rank_diagonal] at hh
-    exact_mod_cast hh
-  have hcomp : Fintype.card {j : Fin 3 // ¬ d j ≠ 0} =
-      3 - Fintype.card {j : Fin 3 // d j ≠ 0} := by
-    simpa using (Fintype.card_subtype_compl (p := fun j : Fin 3 => d j ≠ 0))
-  have hnonempty : Fintype.card {j : Fin 3 // ¬ d j ≠ 0} ≥ 1 := by
-    apply Fintype.card_pos_iff.mpr
-    exact ⟨⟨i, by simp [hi]⟩⟩
-  omega
-
-private theorem diagonal_rank_one_cases (d : Fin 3 → Real)
-    (h : (Matrix.diagonal d).rank = 1) :
-    (d 0 ≠ 0 ∧ d 1 = 0 ∧ d 2 = 0) ∨
-      (d 0 = 0 ∧ d 1 ≠ 0 ∧ d 2 = 0) ∨
-      (d 0 = 0 ∧ d 1 = 0 ∧ d 2 ≠ 0) := by
-  classical
-  have hcard : Fintype.card {i : Fin 3 // d i ≠ 0} = 1 := by
-    simpa only using (Matrix.rank_diagonal d).symm.trans h
-  have hatMostOne {i j : Fin 3} (hij : i ≠ j) (hi : d i ≠ 0) (hj : d j ≠ 0) : False := by
-    let e : Fin 2 → {k : Fin 3 // d k ≠ 0} := fun q =>
-      if hq : q = 0 then ⟨i, hi⟩ else ⟨j, hj⟩
-    have he : Function.Injective e := by
-      intro q r hqr
-      fin_cases q <;> fin_cases r <;> simp_all [e]
-    have hle := Fintype.card_le_of_injective e he
-    rw [hcard] at hle
-    norm_num at hle
-  by_cases h0 : d 0 = 0
-  · by_cases h1 : d 1 = 0
-    · by_cases h2 : d 2 = 0
-      · have hzero : d = 0 := by
-          funext i
-          fin_cases i <;> simp_all
-        rw [hzero] at h
-        simp at h
-      · exact Or.inr (Or.inr ⟨h0, h1, h2⟩)
-    · by_cases h2 : d 2 = 0
-      · exact Or.inr (Or.inl ⟨h0, h1, h2⟩)
-      · exact False.elim (hatMostOne (i := 1) (j := 2) (by decide) h1 h2)
-  · by_cases h1 : d 1 = 0
-    · by_cases h2 : d 2 = 0
-      · exact Or.inl ⟨h0, h1, h2⟩
-      · exact False.elim (hatMostOne (i := 0) (j := 2) (by decide) h0 h2)
-    · exact False.elim (hatMostOne (i := 0) (j := 1) (by decide) h0 h1)
-
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnegative
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -145,7 +95,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
       rw [← hdiag_eq]
       exact hRrank
     have hdiag_ne' : ∀ j, Rmat j j ≠ 0 :=
-      diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
+      Internal.diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
     exact hdiag_ne' i hi
   have hdiag_pos : ∀ i, 0 < Rmat i i := fun i =>
     lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm (hdiag_ne i))
@@ -202,7 +152,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
         simpa [u] using hu
       exact hc (funext hc0)
     have hposu : 0 < g.inner x u u := g.pos x u hu
-    convert hposu using 1; try rfl
+    convert hposu using 1
     simp only [dotProduct, Matrix.mulVec, G, star_trivial]
     simp [u, vec2]
     ring
@@ -472,7 +422,7 @@ theorem two_mul_normSq0S_metricRicciAt_eq_metricScalarAt_sq_of_metricCurvatureOp
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_rank_one_cases d hdrank
+  have hcases := Internal.diagonal_fin_three_rank_one_cases d hdrank
   rw [normSq0S_metricRicciAt_eq_ricciEigenNormSq3_of_ricciDiag
     (I := I) (M := M) g x basis horth
       ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) hdiag,
@@ -517,7 +467,7 @@ theorem exists_metricRicciAt_nullVector_of_metricCurvatureOperatorRankAt_eq_one
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_rank_one_cases d hdrank
+  have hcases := Internal.diagonal_fin_three_rank_one_cases d hdrank
   rcases hcases with hnu | hmu | hlambda
   · refine ⟨basis 2, basis.ne_zero 2, ?_⟩
     have h := hdiag.2 2 2

@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.SmoothRepresentative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Smoothing.Sobolev
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 set_option autoImplicit false
 

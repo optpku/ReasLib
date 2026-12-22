@@ -19,14 +19,14 @@ open scoped Topology Interval
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private theorem scale_inverseSqrt {t : ℝ} (ht : 0 ≤ t) (r : ℝ) :
-    t * ReasLib.Volterra.inverseSqrt (t * r) = Real.sqrt t * ReasLib.Volterra.inverseSqrt r := by
+    t * Real.invSqrt (t * r) = Real.sqrt t * Real.invSqrt r := by
   have he : t * (Real.sqrt t)⁻¹ = Real.sqrt t := by
     by_cases hz : t = 0
     · simp [hz]
     · have hs : Real.sqrt t ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (lt_of_le_of_ne ht (Ne.symm hz)))
       change t / Real.sqrt t = Real.sqrt t
       exact (div_eq_iff hs).mpr (Real.mul_self_sqrt ht).symm
-  unfold ReasLib.Volterra.inverseSqrt
+  unfold Real.invSqrt
   rw [Real.sqrt_mul ht, mul_inv_rev]
   calc
     _ = (t * (Real.sqrt t)⁻¹) * (Real.sqrt r)⁻¹ := by ring
@@ -50,19 +50,19 @@ private theorem volterra_eq_scaled (K : ℝ → E →L[ℝ] E) (u : ℝ → E) (
 
 private theorem norm_scaled_le (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
     (C B : ℝ) (hC : 0 ≤ C)
-    (hK : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hK : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (hu : ∀ s, ‖u s‖ ≤ B) {t : ℝ} (ht : 0 ≤ t) {r : ℝ} (hr : r ∈ Icc 0 1) :
-    ‖scaled E K u t r‖ ≤ C * B * Real.sqrt t * ReasLib.Volterra.inverseSqrt (1 - r) := by
+    ‖scaled E K u t r‖ ≤ C * B * Real.sqrt t * Real.invSqrt (1 - r) := by
   have hp : 0 ≤ t * (1 - r) := mul_nonneg ht (sub_nonneg.mpr hr.2)
   calc
     _ = t * ‖K (t * (1 - r)) (u (t * r))‖ := by
       rw [scaled, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht]
-    _ ≤ t * ((C * ReasLib.Volterra.inverseSqrt (t * (1 - r))) * B) :=
+    _ ≤ t * ((C * Real.invSqrt (t * (1 - r))) * B) :=
       mul_le_mul_of_nonneg_left
         (((K (t * (1 - r))).le_opNorm (u (t * r))).trans
           (mul_le_mul (hK _ hp) (hu _) (norm_nonneg _)
-            (mul_nonneg hC (ReasLib.Volterra.inverseSqrt_nonneg _)))) ht
-    _ = C * B * (t * ReasLib.Volterra.inverseSqrt (t * (1 - r))) := by ring
+            (mul_nonneg hC (Real.invSqrt_nonneg _)))) ht
+    _ = C * B * (t * Real.invSqrt (t * (1 - r))) := by ring
     _ = _ := by rw [scale_inverseSqrt ht]; ring
 
 private theorem scaled_continuousAt_parameter (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
@@ -97,14 +97,14 @@ private theorem scaled_measurable (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
 theorem continuousAt_volterra (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
     (hK : ContinuousOn K (Ioi 0)) (hu : Continuous u)
     (C B : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (hub : ∀ s, ‖u s‖ ≤ B) {t : ℝ} (ht : 0 < t) :
     ContinuousAt (ReasLib.Volterra.volterra E K u) t := by
   have hB : 0 ≤ B := (norm_nonneg (u 0)).trans (hub 0)
   have hI : Ioo (t / 2) (2 * t) ∈ 𝓝 t := Ioo_mem_nhds (by linarith) (by linarith)
   have hc : ContinuousAt (fun s => ∫ r in 0..1, scaled E K u s r) t := by
     apply intervalIntegral.continuousAt_of_dominated_interval
-      (bound := fun r => (C * B * Real.sqrt (2 * t)) * ReasLib.Volterra.inverseSqrt (1 - r))
+      (bound := fun r => (C * B * Real.sqrt (2 * t)) * Real.invSqrt (1 - r))
     · filter_upwards [hI] with s hs
       exact scaled_measurable E K u hK hu (by linarith [hs.1])
     · filter_upwards [hI] with s hs
@@ -114,7 +114,7 @@ theorem continuousAt_volterra (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
         apply (norm_scaled_le E K u C B hC hbound hub hs₀ ⟨hr.1.le, hr.2⟩).trans
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hs.2.le) (mul_nonneg hC hB))
-          (ReasLib.Volterra.inverseSqrt_nonneg _)
+          (Real.invSqrt_nonneg _)
     · exact (ReasLib.Volterra.inverseSqrt_sub_intervalIntegrable (zero_le_one : (0 : ℝ) ≤ 1)).const_mul _
     · filter_upwards [(volume.ae_ne (1 : ℝ))] with r hr hrs
       rw [uIoc_of_le (zero_le_one : (0 : ℝ) ≤ 1)] at hrs
@@ -127,7 +127,7 @@ theorem continuousAt_volterra (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
 /-- The O(sqrt(t)) estimate supplies the missing continuity at the initial endpoint. -/
 theorem continuousWithinAt_volterra_zero (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
     (C B : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (hub : ∀ s, ‖u s‖ ≤ B) :
     ContinuousWithinAt (ReasLib.Volterra.volterra E K u) (Ici 0) 0 := by
   have hzero : ReasLib.Volterra.volterra E K u 0 = 0 := by simp [ReasLib.Volterra.volterra]
@@ -144,7 +144,7 @@ theorem continuousWithinAt_volterra_zero (K : ℝ → E →L[ℝ] E) (u : ℝ �
 theorem continuousOn_volterra (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
     (hK : ContinuousOn K (Ioi 0)) (hu : Continuous u)
     (C B : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (hub : ∀ s, ‖u s‖ ≤ B) : ContinuousOn (ReasLib.Volterra.volterra E K u) (Ici 0) := by
   intro t ht
   change 0 ≤ t at ht

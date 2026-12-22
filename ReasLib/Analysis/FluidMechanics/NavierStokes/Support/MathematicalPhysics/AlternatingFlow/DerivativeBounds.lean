@@ -271,7 +271,7 @@ lemma readA_scaled (M : Machine) (N : ℕ) :
     ((readB_scaled M N).cmul (readScale_nonneg M N) _ 1 zero_le_one
       (fun n => inverse_power_bound M _))
 
-lemma updateLeft_scaled (M : Machine) (N a l : ℕ) (r : Rule) :
+lemma updateLeft_scaled (M : Machine) (N a l : ℕ) (r : TapeInstruction) :
     ScaledJets (readScale M N) (fun n D =>
       LocalRule.updateLeft M.base a l r (LocalRule.readA M N n D) (LocalRule.readB M N n D)) := by
   unfold LocalRule.updateLeft
@@ -282,7 +282,7 @@ lemma updateLeft_scaled (M : Machine) (N a l : ℕ) (r : Rule) :
   · exact ((ScaledJets.constant (readScale_nonneg M N) _).add (readA_scaled M N)).div_const
       (readScale_nonneg M N) _
 
-lemma updateRight_scaled (M : Machine) (N a l : ℕ) (r : Rule) :
+lemma updateRight_scaled (M : Machine) (N a l : ℕ) (r : TapeInstruction) :
     ScaledJets (readScale M N) (fun n D =>
       LocalRule.updateRight M.base a l r (LocalRule.readA M N n D) (LocalRule.readB M N n D)) := by
   have hR := ((readB_scaled M N).const_mul (readScale_nonneg M N) (M.base : ℝ)).sub
@@ -297,7 +297,7 @@ lemma updateRight_scaled (M : Machine) (N a l : ℕ) (r : Rule) :
       (readScale_nonneg M N) _
   · exact hR
 
-lemma branchNumerator_scaled (M : Machine) (N a l : ℕ) (r : Rule) :
+lemma branchNumerator_scaled (M : Machine) (N a l : ℕ) (r : TapeInstruction) :
     ScaledJets (readScale M N) (fun n D => LocalRule.branchNumerator M.base
       (Scales.K N (n + 1)) a l r (LocalRule.readA M N n D) (LocalRule.readB M N n D)) := by
   exact ((ScaledJets.constant (readScale_nonneg M N) _).add (updateLeft_scaled M N a l r)).add

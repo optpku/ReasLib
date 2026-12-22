@@ -128,10 +128,10 @@ lemma Bifunction.exists_lipschitzWith_affineMap
   intro x y
   have hLinear :
       ‖Alinear x - Alinear y‖ ≤ (‖Alinear‖₊ : ℝ) * dist x y := by
-    simpa [dist_eq_norm] using Alinear.lipschitz.norm_sub_le x y
+    simpa [dist_eq_norm] using Alinear.lipschitzWith.norm_sub_le x y
   have hAffine :
       A x - A y = Alinear (x - y) := by
-    simpa [Alinear, sub_eq_add_neg] using (AffineMap.linearMap_vsub A x y).symm
+    simpa [Alinear, sub_eq_add_neg] using (AffineMap.linear_apply_vsub A x y).symm
   simpa [dist_eq_norm, hAffine] using hLinear
 
 /-- Helper for Theorem 35.1: an equi-Lipschitz estimate on the coordinate model pulls back along
@@ -288,10 +288,10 @@ lemma Bifunction.lipschitzOn_product_of_slices
     (hY q.1 hqX).dist_le_mul p.2 hpY q.2 hqY
   have hx' : (Lx : ℝ) * dist p.1 q.1 ≤ (Lx : ℝ) * dist p q := by
     gcongr
-    simpa [Prod.dist_eq] using (le_max_left (dist p.1 q.1) (dist p.2 q.2))
+    simp [Prod.dist_eq]
   have hy' : (Ly : ℝ) * dist p.2 q.2 ≤ (Ly : ℝ) * dist p q := by
     gcongr
-    simpa [Prod.dist_eq] using (le_max_right (dist p.1 q.1) (dist p.2 q.2))
+    simp [Prod.dist_eq]
   calc
     dist (Function.uncurry K p) (Function.uncurry K q)
         ≤ dist (K p.1 p.2) (K q.1 p.2) + dist (K q.1 p.2) (K q.1 q.2) := by

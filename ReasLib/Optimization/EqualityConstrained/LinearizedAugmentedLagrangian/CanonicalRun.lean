@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.PreBatchState
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticSchedule
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Probability.Independence.InfinitePi
@@ -94,12 +95,6 @@ lemma sample_iIndepFun :
     (P := fun _ : ℕ × ℕ ↦ ν) (X := fun _ xi ↦ xi)
     (fun _ ↦ measurable_id)
 
-/-- A pre-batch state records the current and previous
-points, the current multiplier, and the preceding raw estimate. -/
-abbrev PreBatchState :=
-  EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ×
-    EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n)
-
 /-- A pre-batch state and a fresh batch determine the
 next raw SPIDER estimate. -/
 private noncomputable def canonicalRawEstimateAt
@@ -114,17 +109,6 @@ private noncomputable def canonicalRawEstimateAt
     previousRaw + (b : ℝ)⁻¹ • ∑ i ∈ Finset.range b,
       (oracle.sampleGradient point (batch i) -
         oracle.sampleGradient previousPoint (batch i))
-
-/-- Radial clipping is measurable on the
-finite-dimensional gradient space. -/
-private lemma measurable_spiderClip (G : ℝ≥0) :
-    Measurable (SPIDER.clip G :
-      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) := by
-  unfold SPIDER.clip
-  apply Measurable.ite
-  · exact measurableSet_le continuous_norm.measurable measurable_const
-  · exact measurable_id
-  · exact (measurable_const.div continuous_norm.measurable).smul measurable_id
 
 /-- The raw-estimate transition is measurable in the
 pre-batch state and fresh batch. -/
@@ -175,7 +159,7 @@ private noncomputable def canonicalClippedEstimateAt
 private lemma measurable_canonicalClippedEstimateAt (k : ℕ) :
     Measurable (canonicalClippedEstimateAt h oracle Q B b k) := by
   unfold canonicalClippedEstimateAt
-  exact (measurable_spiderClip h.gradientBound).comp
+  exact (SPIDER.measurable_clip h.gradientBound).comp
     (measurable_canonicalRawEstimateAt oracle Q B b k)
 
 /-- The canonical model input groups the current

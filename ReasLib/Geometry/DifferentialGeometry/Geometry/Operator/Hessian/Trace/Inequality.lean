@@ -34,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem fin_two_sum_rewrite
+protected theorem Internal.sum_finTwo_function
     {Idx : Type*} [Fintype Idx]
     (G : (Fin 2 → Idx) → ℝ) :
     (∑ I0 : Fin 2 → Idx, G I0) =
@@ -154,10 +154,10 @@ private theorem hessianTrace_parseval_of_orthonormal
         = ∑ i : Fin (Module.finrank ℝ E),
           ∑ j : Fin (Module.finrank ℝ E),
             (hessFun (I := I) g f x (basis i) (basis j))^2 := by
-          rw [fin_two_sum_rewrite]
+          rw [Internal.sum_finTwo_function]
           refine Finset.sum_congr rfl (fun i _ => ?_)
           refine Finset.sum_congr rfl (fun j _ => ?_)
-          rw [fin_two_sum_rewrite]
+          rw [Internal.sum_finTwo_function]
           exact hinner i j
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -211,10 +211,10 @@ private theorem hessianTrace_chart_norm_of_boundaryless
   unfold coordInner0S
   simp only [tensor0SComponent_apply]
   rw [chartHessFrobeniusSq_def]
-  rw [fin_two_sum_rewrite]
+  rw [Internal.sum_finTwo_function]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [fin_two_sum_rewrite (fun J0 : Fin 2 → Fin (Module.finrank ℝ E) =>
+  rw [Internal.sum_finTwo_function (fun J0 : Fin 2 → Fin (Module.finrank ℝ E) =>
     (∏ a : Fin 2, cgInv ((fun a' : Fin 2 => if a' = 0 then i else j) a) (J0 a)) *
       hessTensorAt (I := I) g f x
         (fun a' : Fin 2 => cbasis (if a' = 0 then i else j)) *

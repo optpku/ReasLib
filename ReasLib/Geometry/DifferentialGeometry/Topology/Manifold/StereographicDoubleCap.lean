@@ -21,8 +21,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem stereographic_double_cap_complement (P : S3) {a b : ℝ} (hb : 0 < b) :
     (((stereographic' 3 P).symm '' Metric.ball 0 a) ∪

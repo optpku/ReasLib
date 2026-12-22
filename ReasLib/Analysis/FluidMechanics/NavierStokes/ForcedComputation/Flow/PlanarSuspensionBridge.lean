@@ -17,7 +17,7 @@ open ShearFlows Set
 open scoped ContDiff
 
 def planeInclusion : Plane →L[ℝ] Space :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ContinuousLinearMap.pi ![ContinuousLinearMap.proj 0, ContinuousLinearMap.proj 1, 0]
 
 theorem planeInclusion_basis (j : Fin 2) :

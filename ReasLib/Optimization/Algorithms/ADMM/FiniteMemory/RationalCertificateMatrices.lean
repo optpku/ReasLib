@@ -21,9 +21,9 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAs
 Exact rational rows specify the supply matrices, their actions on the two constant
 modes, the signed cumulative sums of those actions, and the storage blocks. The
 tables cover the memory-eight pilot, both memory-six endpoints, and the memory-two
-upper endpoint. They also specify interpolation weights for the pilot, the
-memory-six lower endpoint, and the memory-two upper endpoint, with moment tables
-for the last of these.
+upper endpoint. The pilot uses the shared Case Four interpolation
+weights. This file contains the weights for the memory-six lower endpoint and
+the memory-two upper endpoint, and moment tables for the latter.
 -/
 
 @[expose] public section
@@ -169,14 +169,6 @@ def literalPData : List (List ℚ) := [
   [(3634641 / 10000000000), (-4478129 / 2500000000), (7259151 / 5000000000), (-174103 / 10000000000), (394973 / 625000000), (-5174313 / 10000000000), (12417573 / 5000000000), (13078841 / 10000000000), (-48240463 / 10000000000), (1275477 / 10000000000), (-51970903 / 10000000000), (3757497 / 5000000000), (67386349 / 10000000000), (-400891 / 10000000000), (-4896641 / 5000000000), (-2665619 / 1000000000), (-3344679 / 5000000000), (1615078657 / 500000000000)]
 ]
 
-/-- Exact candidate interpolation weights for block F, including the origin row and column. -/
-def literalMuFData : List (List ℚ) :=
-  RationalCertificates.CaseFour.InterpolationWeights.literalMuFData
-
-/-- Exact candidate interpolation weights for block J, including the origin row and column. -/
-def literalMuJData : List (List ℚ) :=
-  RationalCertificates.CaseFour.InterpolationWeights.literalMuJData
-
 /-- The exact candidate supply matrix on ten paired coordinates. -/
 def literalQ : Matrix (Fin 10 × Fin 2) (Fin 10 × Fin 2) ℚ :=
   pairedMatrixOfRows literalQData
@@ -204,11 +196,6 @@ def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
 /-- The exact candidate full storage matrix on nine paired coordinates. -/
 def literalP : Matrix (Fin 9 × Fin 2) (Fin 9 × Fin 2) ℚ :=
   pairedMatrixOfRows literalPData
-
-/-- The exact candidate interpolation weight for block `b` and optional coordinates `i` and `j`. -/
-def literalMu (b : Block) (i j : Option (Fin 8)) : ℚ :=
-  Computation.blockEntryOfRows literalMuFData literalMuJData b
-    (Computation.optionIndex i).val (Computation.optionIndex j).val
 
 end ADMM.FiniteMemory.Reconstruction.Pilot
 
@@ -380,8 +367,7 @@ def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
 
 /-- The exact candidate interpolation weight for block `b` at the ordered optional coordinates `i` and `j`. -/
 def literalMu (b : Block) (i j : Option (Fin 6)) : ℚ :=
-  Computation.blockEntryOfRows literalMuFData literalMuJData b
-    (Computation.optionIndex i).val (Computation.optionIndex j).val
+  Computation.interpolationWeightOfRows literalMuFData literalMuJData b i j
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Lower.MatrixBridge
 
@@ -501,8 +487,7 @@ def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
 /-- The exact candidate interpolation weight for block `b` at ordered coordinates `i` and `j`,
 where `none` denotes the origin. -/
 def literalMu (b : Block) (i j : Option (Fin 2)) : ℚ :=
-  Computation.blockEntryOfRows literalMuFData literalMuJData b
-    (Computation.optionIndex i).val (Computation.optionIndex j).val
+  Computation.interpolationWeightOfRows literalMuFData literalMuJData b i j
 
 /-- Exact rational candidate interpolation moments for the F block at the memory-two upper endpoint.
 Rows are optional interpolation coordinates and columns are paired history coordinates. -/

@@ -35,9 +35,9 @@ section ArbitraryConvergence
 
 variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-local instance riemannianLineLimitTopology : TopologicalSpace L.M := L.topology
-local instance riemannianLineLimitCharted : ChartedSpace H L.M := L.charted
-local instance riemannianLineLimitSmooth : IsManifold I ∞ L.M := L.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
 
 theorem exists_riemannian_line_of_rescaled_pointed_convergence
     (g : SmoothRiemannianMetric I M) (hg : RiemannianMetricComplete (I := I) g)

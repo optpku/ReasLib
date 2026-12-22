@@ -14,9 +14,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 open Schoenflies
 
-theorem ne_of_isArcBetween {S : Set Plane} {a b : Plane} (h : IsArcBetween S a b) : a ≠ b :=
-  _root_.Schoenflies.IsArcBetween.ne h
-
 theorem isCrosscut_union_of_opposite_spokes {D T₀ T₂ : Set Plane} {c v₀ v₂ : Plane}
     (hD : IsPLBall 2 D) (h0 : IsPLBall 1 T₀) (h2 : IsPLBall 1 T₂)
     (ha0 : IsArcBetween T₀ c v₀) (ha2 : IsArcBetween T₂ c v₂)
@@ -132,12 +129,12 @@ theorem exists_isPLHomeomorphOn_of_fourSpokeDisk
     intro i j hij h
     have hmem : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hmem
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hmem).symm
   have hvne' : ∀ i j : Fin 4, i ≠ j → v' i ≠ v' j := by
     intro i j hij h
     have hmem : v' i ∈ T' i ∩ T' j := ⟨(harc' i).right_mem, by rw [h]; exact (harc' j).right_mem⟩
     rw [hTT' i j hij] at hmem
-    exact ne_of_isArcBetween (harc' i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc' i) (mem_singleton_iff.mp hmem).symm
   have hπ02 : π 0 ≠ π 2 := π.injective.ne (by decide)
   obtain ⟨hAball, hcrossA⟩ := isCrosscut_union_of_opposite_spokes hD (hT 0) (hT 2)
     (harc 0) (harc 2) (hTD 0) (hTD 2) (hTf 0) (hTf 2) (hTT 0 2 (by decide))

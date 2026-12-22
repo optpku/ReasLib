@@ -297,10 +297,10 @@ lemma fixedCoordinateFrontierGraphCore
     have hsmul_invertible :
         (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (gradient f x₀ i)).IsInvertible := by
       refine ContinuousLinearMap.IsInvertible.of_inverse (g := g) ?_ ?_
-      · ext t
-        simp [g, ContinuousLinearMap.smulRight_apply, mul_assoc, hgrad_ne, mul_comm, mul_left_comm]
-      · ext t
-        simp [g, ContinuousLinearMap.smulRight_apply, mul_assoc, hgrad_ne, mul_comm, mul_left_comm]
+      · ext
+        simp [g, ContinuousLinearMap.smulRight_apply, hgrad_ne]
+      · ext
+        simp [g, ContinuousLinearMap.smulRight_apply, hgrad_ne]
     simpa [hF_inr_eq] using hsmul_invertible
   let ψ := hF_contDiffAt.implicitFunction (pn := by norm_num) hF_inr_invertible
   have hψ_self : ψ u₀.1 = u₀.2 := by
@@ -665,10 +665,10 @@ lemma fixedCoordinateSignedGraphBox
     have hsmul_invertible :
         (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (gradient f x₀ i)).IsInvertible := by
       refine ContinuousLinearMap.IsInvertible.of_inverse (g := g) ?_ ?_
-      · ext t
-        simp [g, ContinuousLinearMap.smulRight_apply, mul_assoc, hgrad_ne, mul_comm, mul_left_comm]
-      · ext t
-        simp [g, ContinuousLinearMap.smulRight_apply, mul_assoc, hgrad_ne, mul_comm, mul_left_comm]
+      · ext
+        simp [g, ContinuousLinearMap.smulRight_apply, hgrad_ne]
+      · ext
+        simp [g, ContinuousLinearMap.smulRight_apply, hgrad_ne]
     simpa [hF_inr_eq] using hsmul_invertible
   let ψ := hF_contDiffAt.implicitFunction (pn := by norm_num) hF_inr_invertible
   have hψ_contDiffAt : ContDiffAt ℝ 2 ψ u₀.1 := by
@@ -1106,7 +1106,7 @@ lemma memFrontier_insertCoordinateMap_graphShear_iff
     -- At height `0`, the sheared chart point lies on the graph frontier.
     exact
       (memFrontier_insertCoordinateMap_iff_eq_of_graphBox h_boundary i hU_subset
-        hbox_subsetU hzero_graph hq).2 (by simpa [hq_zero])
+        hbox_subsetU hzero_graph hq).2 (by simp [hq_zero])
 
 /-- The signed graph shear identifies its lower-half
 preimage exactly with the part of the chart box lying in `E`. -/
@@ -1377,7 +1377,7 @@ private lemma fixedCoordinateGraphTangentIdentity
           fderiv ℝ f point (insertCoordinateMap i (0, slope)) := by
             rw [fderiv_definingFunction_insertCoordinateMap_single_zero h_boundary i point j,
               fderiv_definingFunction_insertCoordinateMap_zero h_boundary i point]
-            simpa [f]
+            simp [f]
     _ =
         fderiv ℝ f point
           (insertCoordinateMap i (e, 0) +
@@ -1765,7 +1765,7 @@ lemma compactFrontierSurfaceMeasure_ne_top
         apply Set.eq_empty_iff_forall_notMem.mpr
         intro x hx
         simpa [hfrontier] using hK_subset hx
-      simpa [hK_empty]
+      simp [hK_empty]
   | succ d =>
       obtain ⟨V, hV_open, hV_subsetΩ, hK_cover, hV_grad⟩ :=
         h_boundary.existsFiniteCoordinateGradientCoverOnCompact hK_compact hK_subset
@@ -1860,7 +1860,7 @@ lemma boundaryFluxIntegrable_of_continuous_compactSupport
     intro x hx
     have hφ_nonzero : φ x ≠ 0 := by
       intro hφ_zero
-      exact hx <| by simpa [g, hφ_zero]
+      exact hx <| by simp [g, hφ_zero]
     exact subset_tsupport φ hφ_nonzero
   have hcore_subset : frontier E ∩ tsupport φ ⊆ frontier E := by
     intro x hx

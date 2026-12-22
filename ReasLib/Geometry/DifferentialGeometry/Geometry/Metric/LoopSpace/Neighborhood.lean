@@ -106,7 +106,7 @@ theorem exists_loop_neighborhood_embedding_retraction
     intro t
     simp only [G, AddCircle.coe_add, AddCircle.coe_period, add_zero]
   have hdper : Periodic (deriv G) 1 := by
-    simpa only [iteratedDeriv_one] using periodic_iteratedDeriv hper 1
+    simpa only [iteratedDeriv_one] using Function.Periodic.iteratedDeriv hper 1
   obtain ⟨B, hB, hbound⟩ := exists_bound_of_continuous_unit_periodic
     (hGs.continuous_deriv (by simp)) hdper
   let Cγ : ℝ≥0 := ⟨B, hB.le⟩

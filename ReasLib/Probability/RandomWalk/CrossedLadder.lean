@@ -194,10 +194,7 @@ simple ladder graph. -/
 private theorem crossedLadder_connected :
     crossedLadderGraph7.Connected := by
   have hsimple : ladderGraph7.Connected := by
-    simpa [ladderGraph7] using
-      (connected_boxProd).2
-        ⟨by simpa using (pathGraph_connected 6),
-          by simpa using (pathGraph_connected 1)⟩
+    simp [ladderGraph7]
   exact hsimple.mono simpleLadderGraph_le_crossedLadderGraph
 
 /-- The crossed-ladder voltage agrees with the zero-one Dirichlet datum on the central rung,
@@ -253,7 +250,7 @@ private theorem crossedLadderKernelIntegral_eq_neighborAverage_at_a
   have hrow :
       ∫ y, g y ∂discreteMatrixKernel p ladder7Upper =
         ∑ y : Ladder7Vertex, (p ladder7Upper y).toReal * g y := by
-    rw [integral_discreteMatrixKernel_eq_tsum_of_summable_norm hSimple.isStochasticMatrix
+    rw [integral_discreteMatrixKernel_eq_tsum_of_summable_norm hSimple.isStochastic
       g ladder7Upper Summable.of_finite, tsum_fintype]
   have hweight :
       ∀ y : Ladder7Vertex,

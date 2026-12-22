@@ -64,7 +64,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
     {y : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta))
+      W.model.basepoint (Real.invSqrt delta))
     (hq : K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K)
     (hrm : W.model.rmNormSq 0 y ≤ K ^ 2)
     (n : ℕ) (hn : n ≤ modelOrder delta) :
@@ -77,7 +77,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison_
         (fun _ => scaleMetric (W.model.S.scalar 0 y) hq0 (W.model.S.base.metric 0))
         (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
         (riemannianClosedBallOf (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius delta)) {0} n
+          W.model.basepoint (Real.invSqrt delta)) {0} n
         ((2 * K * K ^ (n + 2) +
           243 * (1 + 3 * K) * K * Real.sqrt 3) * delta)) := by
   have hK0 : 0 < K := zero_lt_one.trans_le hK
@@ -165,7 +165,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     {y : W.model.M} (hy : y ∈ K.domain.carrier)
     (n : ℕ) (hn : n ≤ modelOrder delta) :
@@ -174,7 +174,7 @@ theorem WindowedModelWitness.exists_source_scalar_normalized_spatial_comparison
         (fun _ => scaleMetric (W.model.S.scalar 0 y) hq (W.model.S.base.metric 0))
         (fun _ => scaleMetric (S.scalar t (W.embedding y)) hR (S.base.metric t)) W.embedding
         (riemannianClosedBallOf (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius delta)) {0} n
+          W.model.basepoint (Real.invSqrt delta)) {0} n
         ((2 * C2 * C2 ^ (n + 2) +
           243 * (1 + 3 * C2) * C2 * Real.sqrt 3) * delta)) := by
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
@@ -221,7 +221,7 @@ theorem WindowedModelWitness.scalar_le_of_bounded_model
     {delta kappa K rho : ℝ} {x z : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t) (hK : 1 ≤ K)
     (hsmall : 486 * K * (1 + 3 * K) * delta ≤ 1)
-    (hradius : rho ≤ modelRadius delta)
+    (hradius : rho ≤ Real.invSqrt delta)
     (hmodel : ∀ y : W.model.M,
       y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho ∧
       K⁻¹ ≤ W.model.S.scalar 0 y ∧ W.model.S.scalar 0 y ≤ K ∧

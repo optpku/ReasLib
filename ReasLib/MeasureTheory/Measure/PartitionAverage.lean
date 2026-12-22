@@ -171,6 +171,7 @@ private theorem inter_cellUnion_eq_empty_of_notMem
     exact (disjoint_coe_of_mem_parts (hS hDS) hCZ hDC).le_bot ⟨hωD', hω.2⟩
   · simp
 
+omit [IsFiniteMeasure ν] in
 /-- Integrating the partition-average density over a finite union of
 selected partition cells collapses to the corresponding finite sum of cell masses. -/
 private theorem setIntegral_partitionAverageDensity_eq_sum_of_subset
@@ -252,6 +253,7 @@ theorem partitionAverageDensity_nonneg
     · simp [Set.indicator_of_mem, hωC, hμC, div_nonneg]
   · simp [Set.indicator_of_notMem, hωC]
 
+omit [IsFiniteMeasure μ] [IsFiniteMeasure ν] in
 /-- Every cell average `ν(C) / μ(C)` is nonnegative. -/
 private theorem cellAverage_nonneg
     (C : Subtype (MeasurableSet : Set Ω → Prop)) :
@@ -271,6 +273,7 @@ private theorem measurableSet_cellUnion
   unfold cellUnion
   exact Finset.measurableSet_biUnion _ fun C _ ↦ C.2
 
+omit [IsFiniteMeasure μ] [IsFiniteMeasure ν] in
 /-- On a partition cell, the partition-average density equals the
 corresponding cell average. -/
 private theorem partitionAverageDensity_eq_cellAverage_of_mem
@@ -395,6 +398,7 @@ private theorem eLpNorm_indicator_partitionAverageDensity_eq_setIntegral
     _ = ENNReal.ofReal (∫ ω in cellUnion S, partitionAverageDensity μ ν Z ω ∂μ) := by
           rw [integral_indicator hS_meas]
 
+omit [IsFiniteMeasure ν] in
 /-- A selected high-ratio cell has positive `μ`-mass and satisfies the
 cellwise inequality `K * μ(C) ≤ ν(C)` on real masses. -/
 private theorem highRatioCell_nonzero_and_mulMeasureReal_le
@@ -527,9 +531,7 @@ private theorem tailBound_partitionAverageDensity_of_absolutelyContinuous
   · -- If the total-continuity radius is `∞`, every finite-measure tail set is already small.
     refine ⟨1, tailBound_of_measureBound (K := 1) (by norm_num) ?_⟩
     intro Z
-    simpa [hδ_top] using
-      (measure_lt_top μ
-        (cellUnion (Z.parts.filter fun C ↦ (1 : ℝ) ≤ cellAverage (μ := μ) (ν := ν) C)))
+    simp [hδ_top]
   · -- Otherwise choose a real threshold large enough to force the normalized tail union below `δ`.
     have hδ_real_pos : 0 < δ.toReal :=
       ENNReal.toReal_pos hδ_pos.ne' hδ_top
@@ -615,6 +617,7 @@ private theorem twoCellPartition_parts
   -- Unfold the `Finpartition.ofErase` constructor once so later proofs can reason on the parts.
   simp [twoCellPartition, twoCellParts]
 
+omit [IsFiniteMeasure μ] in
 /-- When `μ A = 0` and `μ ≠ 0`, the complement cell survives in the
 two-cell partition. -/
 private theorem compl_mem_twoCellPartition_parts_of_null
@@ -649,6 +652,7 @@ private theorem eq_self_or_compl_of_mem_twoCellPartition_parts
     exact hC
   simpa [twoCellParts] using hC'
 
+omit [IsFiniteMeasure ν] in
 /-- When `A` is `μ`-null and `μ ≠ 0`, the partition-average density for
 the two-cell partition `{A, Aᶜ}` integrates to `ν(Aᶜ)`. -/
 private theorem integral_partitionAverageDensity_twoCell_of_null

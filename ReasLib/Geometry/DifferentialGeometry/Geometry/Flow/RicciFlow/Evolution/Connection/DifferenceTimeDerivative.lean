@@ -36,22 +36,8 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 0 z = vec3 (I := I) z q r := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
 private theorem vec3_update_one {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 1 z = vec3 (I := I) p z r := by
-  funext a
-  fin_cases a <;> simp [vec3, Function.update]
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
-    Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
 
@@ -95,32 +81,6 @@ private theorem inner_sum2_left {Idx : Type} [Fintype Idx] {x : M}
     exact Finset.sum_congr rfl fun i _ => by rw [map_smul]
   rw [h1]
   simp
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem exists_metricOrthonormalBasis
-    (g : SmoothRiemannianMetric I M) (y : M) :
-    ∃ b : Module.Basis (Fin (Module.finrank Real (TangentSpace I y))) Real
-        (TangentSpace I y),
-      ∀ i j, g.inner y (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  classical
-  let Dat := (tangentMetricData (I := I) g y).metric
-  let _ : InnerProductSpace.Core Real (TangentSpace I y) := Dat.toCore
-  let _ : NormedAddCommGroup (TangentSpace I y) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I y) _ _ _ Dat.toCore
-  let _ : InnerProductSpace Real (TangentSpace I y) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I y) _ _ _ Dat.toCore.toCore
-  let ob := stdOrthonormalBasis Real (TangentSpace I y)
-  refine ⟨ob.toBasis, ?_⟩
-  intro i j
-  have hinner : Inner.inner Real (ob i) (ob j) = Dat.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner Dat (ob i) (ob j)
-  change g.inner y (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g y) (ob.toBasis i) (ob.toBasis j)]
-  change Dat.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← hinner]
-  exact ob.inner_eq_ite i j
 
 private theorem abs_le_two_mul_sum_of_absorb {Idx : Type} [Fintype Idx]
     (alpha beta : Idx → Real) (dd : Idx → Idx → Real)
@@ -242,8 +202,6 @@ private theorem abs_inner_le_of_gram_close {Idx : Type} [Fintype Idx]
     (fun a b => gs.inner x (bas a) (bas b) - gr.inner x (bas a) (bas b))
     hsplit hclose k
 
-
-
 private theorem hasDerivWithinAt_zero_of_vanishing_product
     {K : Set Real} {s : Real} {a c : Real → Real} {c' : Real}
     (ha0 : a s = 0) (hc0 : c s = 0)
@@ -261,8 +219,6 @@ private theorem hasDerivWithinAt_zero_of_vanishing_product
   refine hmul.congr fun r => ?_
   rw [slope_def_field, slope_def_field, ha0, hc0]
   ring
-
-
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
@@ -282,7 +238,7 @@ private theorem hasDerivWithinAt_initialMetric_pairing
     HasDerivWithinAt (fun r : Real => (S.base.metric 0).inner x (V r) v)
       ((S.base.metric 0).inner x Z v) K s := by
   classical
-  obtain ⟨bas, hON⟩ := exists_metricOrthonormalBasis (I := I) (S.base.metric s) x
+  obtain ⟨bas, hON⟩ := Internal.exists_metricOrthonormalBasis (I := I) (S.base.metric s) x
   set mu : Fin (Module.finrank Real (TangentSpace I x)) → Real :=
     fun l => (S.base.metric 0).inner x (bas l) v with hmu
   have hkey : ∀ W : TangentSpace I x,
@@ -439,7 +395,6 @@ private theorem hasDerivWithinAt_initialMetric_pairing
     rw [add_zero, ← hkey Z]
   exact (hsum.congr (fun r _ => hdecomp r) (hdecomp s)).congr_deriv hval
 
-
 private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
     {K : Set Real} {s : Real} (f : J → Real → Real) (f' : J → Real)
     (h : ∀ i, HasDerivWithinAt (f i) (f' i) K s) :
@@ -451,15 +406,12 @@ private theorem hasDerivWithinAt_finsum {J : Type} [Fintype J]
   have hh := HasDerivWithinAt.sum (u := (Finset.univ : Finset J)) (fun i _ => h i)
   rwa [hfun] at hh
 
-
 private theorem sum3_neg_sub_add {Idx : Type} [Fintype Idx]
     (F G Hh : Idx → Idx → Idx → Real) :
     (∑ j, ∑ i, ∑ l, (-(F j i l) - G j i l + Hh j i l))
       = -(∑ j, ∑ i, ∑ l, F j i l) - (∑ j, ∑ i, ∑ l, G j i l)
         + ∑ j, ∑ i, ∑ l, Hh j i l := by
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-
-
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] in
@@ -471,14 +423,14 @@ private theorem tensor3_expand_slot0 {Idx : Type} [Fintype Idx] {x : M}
   classical
   have h0 : Function.update (vec3 (I := I) A B C) 0 (∑ i, bas.repr A i • bas i)
       = vec3 (I := I) A B C := by
-    rw [bas.sum_repr A, vec3_update_zero]
+    rw [bas.sum_repr A, Internal.vec3_update_zero]
   have hms : T (Function.update (vec3 (I := I) A B C) 0 (∑ i, bas.repr A i • bas i))
       = ∑ i, T (Function.update (vec3 (I := I) A B C) 0 (bas.repr A i • bas i)) :=
     T.toMultilinearMap.map_update_sum Finset.univ 0
       (fun i => bas.repr A i • bas i) (vec3 (I := I) A B C)
   rw [← h0, hms]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [T.map_update_smul, vec3_update_zero]
+  rw [T.map_update_smul, Internal.vec3_update_zero]
   simp
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -511,17 +463,15 @@ private theorem tensor3_expand_slot2 {Idx : Type} [Fintype Idx] {x : M}
   classical
   have h0 : Function.update (vec3 (I := I) A B C) 2 (∑ i, bas.repr C i • bas i)
       = vec3 (I := I) A B C := by
-    rw [bas.sum_repr C, vec3_update_two]
+    rw [bas.sum_repr C, Internal.vec3_update_two]
   have hms : T (Function.update (vec3 (I := I) A B C) 2 (∑ i, bas.repr C i • bas i))
       = ∑ i, T (Function.update (vec3 (I := I) A B C) 2 (bas.repr C i • bas i)) :=
     T.toMultilinearMap.map_update_sum Finset.univ 2
       (fun i => bas.repr C i • bas i) (vec3 (I := I) A B C)
   rw [← h0, hms]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [T.map_update_smul, vec3_update_two]
+  rw [T.map_update_smul, Internal.vec3_update_two]
   simp
-
-
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem hasDerivWithinAt_connectionDifference_pairing
@@ -790,8 +740,6 @@ theorem hasDerivWithinAt_connectionDifference_pairing
     · simp [hV]
   exact hfinal.mono hK
 
-
-
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem connectionDifferenceTimeDerivativeOn_connectionVariationSpeed
     {D : RealTimeInterval}
@@ -917,7 +865,7 @@ theorem connectionDifferenceTimeIntegralOn_of_initial_continuity
       (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
     simp only [← DifferentialGeometry.PDE.DeTurck.connectionDifference_eq_difference_leviCivita,
       DifferentialGeometry.PDE.DeTurck.connectionDifference_self,
-      Pi.zero_apply, ContinuousLinearMap.zero_apply]
+      Pi.zero_apply, zero_apply]
   have hftc := intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
     ht.1.le hcont hright hint
   simpa only [hzero, map_zero, zero_apply, sub_zero] using hftc.symm

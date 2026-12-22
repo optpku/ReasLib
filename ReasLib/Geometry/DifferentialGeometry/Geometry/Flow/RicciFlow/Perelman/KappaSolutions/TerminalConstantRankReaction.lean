@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalConstantRankFrontier
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalRankKernelPersistence
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -50,21 +49,19 @@ variable {H : Type uH} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
-local instance terminalConstantRankReactionTopology : TopologicalSpace F.M := F.topology
-local instance terminalConstantRankReactionCharted : ChartedSpace H F.M := F.charted
-local instance terminalConstantRankReactionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalConstantRankReactionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalConstantRankReactionT2 : T2Space F.M := F.t2
-local instance terminalConstantRankReactionSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalConstantRankReactionInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
 private abbrev terminalRmSub (x : F.M) :
     algebraicCurvatureTensorSubmodule (I := I) (M := F.M) x :=
   ⟨metricRm04 (I := I) (F.S.base.metric 0) x,
     metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (F.S.base.metric 0) x⟩
 
-private theorem finrank_morseModel_three :
+protected theorem Internal.finrank_morseModel_three :
     Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3 := by
   simp [DifferentialGeometry.Topology.Morse.MorseModel]
 
@@ -77,7 +74,7 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_kLim {kappa : ℝ}
           (terminalRmSub F x) a) a := by
   intro x a
   exact curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
-    (I := I) (M := F.M) finrank_morseModel_three (F.S.base.metric 0) x
+    (I := I) (M := F.M) Internal.finrank_morseModel_three (F.S.base.metric 0) x
     (terminalRmSub F x) (terminal_mem_nonnegativeCone F hK x) a
 
 theorem curvatureOperatorImageAt_finrank_ne_two_of_constantRankParallelKernel
@@ -111,7 +108,7 @@ theorem curvatureOperatorReactionEndomorphism3_eq_zero_of_mem_ker_of_finrank_ima
   have hdimx : Module.finrank ℝ (TangentSpace I x) = 3 :=
     (show Module.finrank ℝ (TangentSpace I x) =
       Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) from rfl).trans
-      finrank_morseModel_three
+      Internal.finrank_morseModel_three
   have htwo : Module.finrank ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) = 3 := by
     rw [ContinuousAlternatingMap.finrank_continuousAlternatingMap, hdimx]
     norm_num

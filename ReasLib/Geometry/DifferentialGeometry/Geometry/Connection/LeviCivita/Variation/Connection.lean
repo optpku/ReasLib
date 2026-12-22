@@ -25,7 +25,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Connection
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
@@ -44,14 +43,12 @@ variable {u : Set M}
 
 variable {u : Set M}
 
-
 def connectionDifferenceVec
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (base var : Real) (x : M) (i j : Idx) : TangentSpace I x :=
   (G.connection var (frame j) x) (frame i x) -
     (G.connection base (frame j) x) (frame i x)
-
 
 def connectionDifferenceLow
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
@@ -158,7 +155,6 @@ theorem metricCovVar_symm
       metricCovAtBase_symm (I := I) G frame base s x d a b
   exact h₁.unique (h₂.congr_of_eventuallyEq hEq)
 
-
 def metricVarOn
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -169,7 +165,6 @@ def metricVarOn
       (fun s : Real => (G.metric s).inner x (frame a x) (frame b x))
       (metricDot x a b)
       base
-
 
 def metricDotFrame
     (metricVariation :
@@ -266,14 +261,6 @@ def dotCovAt
     (∑ p : Idx,
       DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame cov frame hframe x d b p *
         metricDot x a p)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [Fintype Idx] in
-private theorem localFrame_mdiffAt
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
-    MDiffAt (T% (frame i)) x :=
-  (hframe.contMDiffAt hu hx i).mdifferentiableAt one_ne_zero
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricVarConnLeft
@@ -527,9 +514,9 @@ private theorem connectionDifferenceVec_symm
     connectionDifferenceVec (I := I) G frame base var x i j =
       connectionDifferenceVec (I := I) G frame base var x j i := by
   have hfi : MDiffAt (T% (frame i)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx i
+    Tensor.Coordinates.Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx i
   have hfj : MDiffAt (T% (frame j)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx j
+    Tensor.Coordinates.Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx j
   have hvar_torsion :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply
       (I := I) (hLC var).2 (hX := hfi) (hY := hfj)
@@ -587,9 +574,9 @@ theorem metricCovAtBase_eq_connectionDifference
         (G.metric var).inner x (frame a x)
           (connectionDifferenceVec (I := I) G frame base var x d b) := by
   have hfa : MDiffAt (T% (frame a)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx a
+    Tensor.Coordinates.Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
   have hfb : MDiffAt (T% (frame b)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx b
+    Tensor.Coordinates.Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
   have hmc :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) (hLC var).1 (frame d x) hfa hfb
@@ -1093,7 +1080,6 @@ theorem gammaSub_l2Sq_le
           rw [componentL2Sq3_swap12, componentL2Sq3_cyc]
     _ = 9 * componentL2Sq3 A := by ring
 
-
 theorem gammaSub_l2_le
     (A D : Idx -> Idx -> Idx -> Real)
     (hcombo :
@@ -1232,7 +1218,6 @@ theorem metricCov_l2Sq_le
             componentL2Sq3 D + componentL2Sq3 D
           rw [componentL2Sq3_swap23]
     _ = 4 * componentL2Sq3 D := by ring
-
 
 theorem metricCov_l2_le
     (A D : Idx -> Idx -> Idx -> Real)
@@ -1421,7 +1406,6 @@ theorem covGamma_l2_equiv [DecidableEq Idx]
       metricCovGeom_l2_le (I := I) G hLC frame hframe hu hx base var
         hmetric_id
 
-
 def gammaDerivOn
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (frame : Idx -> (x : M) -> TangentSpace I x)
@@ -1501,7 +1485,6 @@ theorem varLowDeriv
       simpa [gammaSub, metricComp] using
         connectionDifferenceLow_eq_sum_gammaSub (I := I) G frame hframe hx s base s i j l
   exact hsum.congr_of_eventuallyEq hEq
-
 
 def gammaVarEqOn
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1642,7 +1625,6 @@ def lowerPairDerivOn
           ((G.connection s (frame j) x) (frame i x)))
       (lowerDot x i j l)
       base
-
 
 def gammaFromLower
     (gInv : DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -1839,7 +1821,6 @@ theorem lcGammaVar [DecidableEq Idx]
       rw [hinner l]
     _ = metricVarGammaRHS gInv metricCovDerivDt x i j k := by
       rfl
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem gammaTraceVar_of_lcGammaVar [DecidableEq Idx]

@@ -133,12 +133,11 @@ lemma LinearlyConstrainedQuarteringSearchMethod.iterate_mem_feasibleSet
     cases j with
     | zero =>
         -- The first iterate is the given feasible starting point.
-        simpa [LinearlyConstrainedQuarteringSearchMethod.iterate_one_eq_initialPoint] using
-          method.initialPoint_mem_feasibleSet
+        simpa [method.iterate_one] using method.initialPoint_mem_feasibleSet
     | succ j =>
         have hj : 1 ≤ j + 1 := Nat.succ_le_succ (Nat.zero_le j)
         -- Every later iterate is the projected trial point chosen at the previous stage.
-        rw [LinearlyConstrainedQuarteringSearchMethod.iterate_succ_eq_trialPoint method hj]
+        rw [method.iterate_succ (j + 1) hj]
         rw [h_projectedTrialPath (j + 1) (method.stepSize (j + 1)) hj]
         exact
           LinearlyConstrainedQuarteringSearchMethod.projectedTrialPoint_mem_feasibleSet
@@ -178,7 +177,7 @@ private lemma LinearlyConstrainedQuarteringSearchMethod.acceptedObjectiveValues_
     -- Rewrite the accepted projected trial point as the next iterate.
     simpa [LinearlyConstrainedQuarteringSearchMethod.projectedSufficientDecrease,
       h_projectedTrialPath (k + 1) (method.stepSize (k + 1)) hk,
-      LinearlyConstrainedQuarteringSearchMethod.iterate_succ_eq_trialPoint method hk,
+      method.iterate_succ (k + 1) hk,
       sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using h11513
   have hμ_nonneg : 0 ≤ method.μ := le_of_lt method.mu_mem.1
   have hstep_nonneg : 0 ≤ method.stepSize (k + 1) := by
@@ -281,7 +280,7 @@ lemma trialRatio_eq_stepRatio
       method.stepSize k • (method.trialPoint k α - method.iterate k) =
         α • (method.iterate (k + 1) - method.iterate k) := by
     -- Use homogeneity, then rewrite the accepted trial point as the next iterate.
-    simpa [LinearlyConstrainedQuarteringSearchMethod.iterate_succ_eq_trialPoint method hk] using
+    simpa [method.iterate_succ k hk] using
       LinearlyConstrainedQuarteringSearchMethod.projected_trial_displacement_homogeneous
         f method h_projectedTrialPath hk α (method.stepSize k)
   have hnorm_scaled :
@@ -312,7 +311,7 @@ lemma stepRatio_eq_constraintKernelProjectionNorm
         K.starProjection (-method.stepSize k • gradient f (method.iterate k)) := by
     -- Rewrite the accepted displacement through the same star-projection normal form as every
     -- positive projected trial step.
-    simpa [K, LinearlyConstrainedQuarteringSearchMethod.iterate_succ_eq_trialPoint method hk] using
+    simpa [K, method.iterate_succ k hk] using
       LinearlyConstrainedQuarteringSearchMethod.projected_trial_displacement_eq_starProjection
         f method h_projectedTrialPath hk (method.stepSize k)
   -- The star-projection is linear, so the normalized accepted displacement is exactly the norm of
@@ -617,7 +616,7 @@ private lemma bad_ratio_subsequence_forces_small_steps
               (LinearlyConstrainedQuarteringSearchMethod.isComplete_feasibleSet method)
               (LinearlyConstrainedQuarteringSearchMethod.convex_feasibleSet method)
               (method.iterate k - method.stepSize k • gradient f (method.iterate k)) := by
-        rw [LinearlyConstrainedQuarteringSearchMethod.iterate_succ_eq_trialPoint method hk]
+        rw [method.iterate_succ k hk]
         simpa [LinearlyConstrainedQuarteringSearchMethod.projectedTrialPoint_eq, sub_eq_add_neg] using
           h_projectedTrialPath k (method.stepSize k) hk
       have hdecrease' :

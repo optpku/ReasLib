@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 noncomputable section
 
@@ -89,7 +89,7 @@ theorem band_setup : ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ c.βmax ∧ ∃ W 
     have hqa : c.qArc (c.qExtendedChart (c.dp.χ (c.pRayAt s))) = Real.sqrt (c.sqSum - t ^ 2) := by
       rw [hray, hΨ]
       unfold TransverseCancellingPair.qArc
-      rw [ModelField.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq,
+      rw [negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq,
         hunit.2.1]
       ring
     refine ⟨?_, ?_, hray ▸ hT, ?_, ?_⟩
@@ -236,20 +236,20 @@ theorem band_quad_le : ∃ η₀ β₀ r₀ : ℝ, 0 < η₀ ∧ 0 < β₀ ∧ �
     have hR : c.pRayAt s = recombine c.dp.hk 0 (t • c.e₁) := rfl
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · rw [hR, DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        ModelField.posPart_recombine, ModelField.negPart_recombine, norm_smul, he₁,
+        posPart_recombine, negPart_recombine, norm_smul, he₁,
         Real.norm_eq_abs, abs_of_pos htp]
       simp only [norm_zero]
       rw [mul_one, ht2]
       ring
-    · rw [hR, ModelField.negPart_recombine]
-    · rw [hR, hΨ, ModelField.posPart_recombine]
+    · rw [hR, negPart_recombine]
+    · rw [hR, hΨ, posPart_recombine]
     · rw [hR, hΨ]
       unfold TransverseCancellingPair.qPerp TransverseCancellingPair.qArc
-      rw [ModelField.negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
+      rw [negPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
       simp
     · rw [hR]
       unfold TransverseCancellingPair.pPerp TransverseCancellingPair.pArc
-      rw [ModelField.posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
+      rw [posPart_recombine, real_inner_smul_left, real_inner_self_eq_norm_sq, he₁]
       simp
   have h2le : ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
   have hσc : ContinuousOn c.pRayAt (Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀)) := by
@@ -516,9 +516,9 @@ theorem band_common_ascent :
     · rw [h2, abs_le]; constructor <;> linarith
     · rw [h2, hsq]; linarith
   have hσneg : ∀ s, negPart c.dp.hk (c.pRayAt s) = 0 := fun s =>
-    ModelField.negPart_recombine c.dp.hk _ _
+    negPart_recombine c.dp.hk _ _
   have hσpos : ∀ s, posPart c.dp.hk (c.pRayAt s) = Real.sqrt (2 * (s - f p)) • c.e₁ := fun s =>
-    ModelField.posPart_recombine c.dp.hk _ _
+    posPart_recombine c.dp.hk _ _
   have hTσ : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀),
       c.qExtendedChart (c.dp.χ (c.pRayAt s)) =
         recombine c.dq.hk (Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) • c.u₀) 0 :=
@@ -535,7 +535,7 @@ theorem band_common_ascent :
         -(Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) *
           qArcL (fderiv ℝ (fun y => c.qExtendedChart (c.dp.χ y)) (c.pRayAt s) w)) := by
     intro s hs w
-    rw [hNq _ (hσW s hs), hTσ s hs, ModelField.posPart_recombine, ModelField.negPart_recombine,
+    rw [hNq _ (hσW s hs), hTσ s hs, posPart_recombine, negPart_recombine,
       inner_zero_left, zero_sub, real_inner_smul_left]
     rfl
   have hσc : ContinuousOn c.pRayAt (Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀)) := by
@@ -586,16 +586,16 @@ theorem band_common_ascent :
       ring
     have hqa : c.qArc (recombine c.dq.hk (Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) •
         c.u₀) 0) = Real.sqrt (c.sqSum - Real.sqrt (2 * (s - f p)) ^ 2) := by
-      rw [TransverseCancellingPair.qArc, ModelField.negPart_recombine, real_inner_smul_left,
+      rw [TransverseCancellingPair.qArc, negPart_recombine, real_inner_smul_left,
         real_inner_self_eq_norm_sq, hu₀]
       ring
     refine ⟨?_, hσneg s, ?_, ?_, ?_⟩
     · rw [Topology.Morse.CellAttachment.morseNormalForm_split, hσneg, hσpos, norm_smul, mul_pow, he₁, norm_zero,
         Real.norm_eq_abs, sq_abs, (hray s hs).2.2.1]
       ring
-    · rw [hTσ s hs, ModelField.posPart_recombine]
+    · rw [hTσ s hs, posPart_recombine]
     · rw [TransverseCancellingPair.pPerp, hpa, hσpos, sub_self]
-    · rw [hTσ s hs, TransverseCancellingPair.qPerp, hqa, ModelField.negPart_recombine, sub_self]
+    · rw [hTσ s hs, TransverseCancellingPair.qPerp, hqa, negPart_recombine, sub_self]
   have hΦ : ∀ s ∈ Icc (c.fb - 3 * β₀) (c.fb + 3 * β₀), ∀ w : Fin n → ℝ,
       fderiv ℝ (morseNormalForm c.dp.hk (f p)) (c.pRayAt s) w = 0 →
         fderiv ℝ (negPart c.dp.hk) (c.pRayAt s) w = 0 →
@@ -1211,7 +1211,7 @@ theorem exists_p_piece {η β : ℝ} (hη : 0 < η) (hβ : 0 < β) (hβm : β �
         linarith
       have hfx := c.dq.hnorm _ (hlt.le.trans (c.D.hrm q hq).2)
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, c.unit_dirs.2.1,
+        negPart_recombine, posPart_recombine, norm_zero, norm_smul, c.unit_dirs.2.1,
         Real.norm_eq_abs, mul_one, sq_abs] at hfx
       rw [hfx] at hxf'
       linarith
@@ -1504,7 +1504,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       rw [hL, liftScale]; exact Real.sqrt_pos.2 (add_pos_of_pos_of_nonneg hA (Real.sqrt_nonneg _))
     have hq : c.qArc (modelLift c.dq.hk (f q) s y) =
         L / ‖negPart c.dq.hk y‖ * ⟪negPart c.dq.hk y, c.u₀⟫ := by
-      rw [TransverseCancellingPair.qArc, modelLift, ModelField.negPart_recombine, real_inner_smul_left, hL]
+      rw [TransverseCancellingPair.qArc, modelLift, negPart_recombine, real_inner_smul_left, hL]
     have hle : c.qArc (modelLift c.dq.hk (f q) s y) ≤ L := by
       rw [hq]
       have h1 := real_inner_le_norm (negPart c.dq.hk y) c.u₀
@@ -1563,7 +1563,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
     have hrmp := c.hrmp
     have hn : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ^ 2 = t ^ 2 := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-        c.dp.hk, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul,
+        c.dp.hk, negPart_recombine, posPart_recombine, norm_zero, norm_smul,
         he₁, mul_one, Real.norm_eq_abs, sq_abs]
       ring
     have hRp : morseNorm n (recombine c.dp.hk 0 (t • c.e₁)) ≤ c.dp.R := by
@@ -1571,14 +1571,14 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       rw [hn]; linarith
     have hfx := c.dp.hnorm _ hRp
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he₁,
+      negPart_recombine, posPart_recombine, norm_zero, norm_smul, he₁,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl1
     linarith
   · exfalso
     have hn : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ^ 2 = t ^ 2 := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-        c.dq.hk, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul,
+        c.dq.hk, negPart_recombine, posPart_recombine, norm_zero, norm_smul,
         hu₀, mul_one, Real.norm_eq_abs, sq_abs]
       ring
     have hRq : morseNorm n (recombine c.dq.hk (t • c.u₀) 0) ≤ c.dq.R := by
@@ -1586,7 +1586,7 @@ theorem exists_q_tube {β : ℝ} (hβ : 0 < β) (hβm : β ≤ c.βmax) :
       rw [hn]; linarith
     have hfx := c.dq.hnorm _ hRq
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, hu₀,
+      negPart_recombine, posPart_recombine, norm_zero, norm_smul, hu₀,
       mul_one, Real.norm_eq_abs, sq_abs] at hfx
     rw [hfx] at hxl2
     linarith
@@ -1801,7 +1801,7 @@ theorem exists_band_piece :
   have hnfrec : ∀ t : ℝ, morseNormalForm c.dp.hk (f p) (recombine c.dp.hk 0 (t • c.e₁)) =
       f p + t ^ 2 / 2 := by
     intro t
-    rw [hsplit, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul, he₁,
+    rw [hsplit, negPart_recombine, posPart_recombine, norm_smul, he₁,
       norm_zero, Real.norm_eq_abs, mul_one, sq_abs]
     ring
   have hnfray : ∀ s : ℝ, f p ≤ s → morseNormalForm c.dp.hk (f p) (c.pRayAt s) = s := by
@@ -2093,14 +2093,14 @@ theorem exists_band_piece :
         rw [htdef]
         exact hray0
       have hu : negPart c.dp.hk y = 0 := by
-        rw [hyr, ModelField.negPart_recombine]
+        rw [hyr, negPart_recombine]
       have hpA : c.pArc y = t := by
         unfold TransverseCancellingPair.pArc
-        rw [hyr, ModelField.posPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, he₁]
+        rw [hyr, posPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, he₁]
         simp
       have hpP : c.pPerp y = 0 := by
         unfold TransverseCancellingPair.pPerp
-        rw [hpA, sub_eq_zero, hyr, ModelField.posPart_recombine]
+        rw [hpA, sub_eq_zero, hyr, posPart_recombine]
       have hpQ0 : c.pQuad η y = 0 := by
         unfold TransverseCancellingPair.pQuad
         rw [hu, hpP]
@@ -2113,13 +2113,13 @@ theorem exists_band_piece :
       rw [← hUdef] at hΨ
       have hqA : c.qArc (c.qExtendedChart (c.dp.χ y)) = U := by
         unfold TransverseCancellingPair.qArc
-        rw [hΨ, ModelField.negPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
+        rw [hΨ, negPart_recombine, inner_smul_left, real_inner_self_eq_norm_sq, hu₀]
         simp
       have hqP : c.qPerp (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qPerp
-        rw [hqA, sub_eq_zero, hΨ, ModelField.negPart_recombine]
+        rw [hqA, sub_eq_zero, hΨ, negPart_recombine]
       have hqv : posPart c.dq.hk (c.qExtendedChart (c.dp.χ y)) = 0 := by
-        rw [hΨ, ModelField.posPart_recombine]
+        rw [hΨ, posPart_recombine]
       have hqQ0 : c.qQuad η (c.qExtendedChart (c.dp.χ y)) = 0 := by
         unfold TransverseCancellingPair.qQuad
         rw [hqP, hqv]

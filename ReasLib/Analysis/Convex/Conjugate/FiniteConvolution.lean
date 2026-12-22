@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Analysis.Convex.Conjugate.Envelope
 public import ReasLib.Analysis.Convex.InfimalConvolution
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Data.EReal.IndependentSum
 import ReasLib.Data.EReal.Infimum
 
@@ -41,7 +42,7 @@ theorem conjugate_infimalConvolutionFamily {n m : ℕ} (f : Fin m → (Fin n →
   have split (u : Fin m → Fin n → ℝ) :
       ((dotProduct (∑ i, u i) p : ℝ) : EReal) - cost u =
         ∑ i, (((dotProduct (u i) p : ℝ) : EReal) - f i (u i)) := by
-    rw [sum_dotProduct, ereal_coe_sum, sub_eq_add_neg, EReal.neg_finset_sum _ _ (fun i _ ↦ hf i (u i))]
+    rw [sum_dotProduct, EReal.coe_finsetSum, sub_eq_add_neg, EReal.neg_finset_sum _ _ (fun i _ ↦ hf i (u i))]
     simp only [sub_eq_add_neg, Finset.sum_add_distrib]
   simp only [fenchelConjugate_eq_iSup]
   rw [← EReal.iSup_fin_sum]

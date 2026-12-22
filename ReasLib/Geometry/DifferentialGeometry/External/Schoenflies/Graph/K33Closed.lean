@@ -673,7 +673,7 @@ theorem isHexRealization (h : IsK33Config G x y e) (hd : IsDrawing G drawing)
     IsHexRealization drawing e s := by
   obtain ⟨hcp, hcp1, hcp2⟩ := hgen (x s) (by simp)
   obtain ⟨hcq, hcq1, hcq2⟩ := hgen (y (s + 1)) (by simp)
-  have hpq : x s ≠ y (s + 1) := h.x_ne_y s (s + 1)
+  have hpq : x s ≠ y (s + 1) := h.ne s (s + 1)
   have hA1 := h.arcA_isArcBetween hd s
   have hA2 := h.arcB_isArcBetween hd s
   have hCh := hd.edge_isArcBetween (h.isLink s (s + 1))

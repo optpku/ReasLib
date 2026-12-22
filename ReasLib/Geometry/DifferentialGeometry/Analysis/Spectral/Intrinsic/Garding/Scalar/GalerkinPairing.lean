@@ -44,7 +44,7 @@ theorem cc_a2_closure
         (I := I) q k ((1 : ℝ) / 4)) (n : ℕ) :
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
       ∀ (S : Finset
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) q 0 0))
         (T : TensorHs (I := I) (M := M) q 0 0 0)
         (hT : (Function.support T.coeff).Finite),

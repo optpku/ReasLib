@@ -8,9 +8,11 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.Algebra.Category.ModuleCat.ExteriorAlgebra
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import ReasLib.LinearAlgebra.ExteriorAlgebra.Determinant.Basic
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Determinants in `ModuleCat`
@@ -41,14 +43,11 @@ output universe also contains the base ring because the ambient exterior algebra
 abbrev obj (M : ModuleCat.{v} R) : ModuleCat.{max u v} R :=
   ModuleCat.of R det[R](M)
 
-/-- The exterior algebra of a `ModuleCat R` object, bundled as an ambient module object. -/
-@[stacks 0FJA "ambient exterior algebra object in ModuleCat"]
-abbrev ambient (M : ModuleCat.{v} R) : ModuleCat.{max u v} R :=
-  ModuleCat.of R (ExteriorAlgebra R M)
+add_to_stacks 0FJA "ambient exterior algebra object in ModuleCat" ModuleCat.exteriorAlgebra
 
 /-- The determinant inclusion as a morphism in `ModuleCat R`. -/
 @[stacks 0FJA "determinant inclusion in ModuleCat"]
-abbrev ι (M : ModuleCat.{v} R) : obj R M ⟶ ambient R M :=
+abbrev ι (M : ModuleCat.{v} R) : obj R M ⟶ ModuleCat.exteriorAlgebra M :=
   ModuleCat.ofHom (Module.Determinant.ι R M)
 
 end ModuleCat.Determinant

@@ -373,7 +373,8 @@ theorem polar_recession_eq_univ_iff_zero_mem_interior_conjugate_domain
   let p := LinearMap.applyₗ (R := ℝ) (M := V) (M₂ := ℝ)
   have hconj (φ : Module.Dual ℝ V) :
       conjugate_function_strongDual f (e φ) = fenchelConjugateBilin p f φ := by
-    rw [conjugate_function_strongDual_apply, conjugate_function_apply, fenchelConjugateBilin_apply] <;> rfl
+    rw [conjugate_function_strongDual_apply, conjugate_function_apply, fenchelConjugateBilin_apply]
+    rfl
   have hmem (φ : Module.Dual ℝ V) :
       e φ ∈ D ↔ φ ∈ effective_domain (fenchelConjugateBilin p f) := by
     change conjugate_function_strongDual f (e φ) < ⊤ ↔ fenchelConjugateBilin p f φ < ⊤

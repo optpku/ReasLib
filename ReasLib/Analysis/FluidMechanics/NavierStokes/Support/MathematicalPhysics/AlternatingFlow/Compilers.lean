@@ -24,39 +24,39 @@ lemma space_norm_le_sum (v : Space) : ‖v‖ ≤ ∑ i : Fin 3, |v i| := by
     _ ≤ ∑ i : Fin 3, ‖v i • e i‖ := norm_sum_le _ _
     _ = _ := by simp only [norm_smul, Bounds.norm_e, mul_one, Real.norm_eq_abs]
 
-lemma rationalVector_error (q : RationalVector) (v : Space) (k : ℕ)
-    (h : ∀ i, |v i - rationalVector q i| ≤ (tolerance (k+2) : ℝ)) :
-    ‖rationalVector q - v‖ ≤ dyadicError k := by
+lemma rationalVector_error (q : RationalTriple) (v : Space) (k : ℕ)
+    (h : ∀ i, |v i - RationalTriple.toEuclidean q i| ≤ (dyadicTolerance (k+2) : ℝ)) :
+    ‖RationalTriple.toEuclidean q - v‖ ≤ dyadicError k := by
   apply (space_norm_le_sum _).trans
-  have hi (i : Fin 3) : |(rationalVector q-v) i| ≤ (tolerance (k+2) : ℝ) := by
-    change |rationalVector q i-v i| ≤ _
+  have hi (i : Fin 3) : |(RationalTriple.toEuclidean q-v) i| ≤ (dyadicTolerance (k+2) : ℝ) := by
+    change |RationalTriple.toEuclidean q i-v i| ≤ _
     rw [abs_sub_comm]
     exact h i
-  have hsum : (∑ i : Fin 3, |(rationalVector q-v) i|) ≤ 3 * (tolerance (k+2) : ℝ) := by
+  have hsum : (∑ i : Fin 3, |(RationalTriple.toEuclidean q-v) i|) ≤ 3 * (dyadicTolerance (k+2) : ℝ) := by
     calc
-      _ ≤ ∑ _i : Fin 3, (tolerance (k+2) : ℝ) := Finset.sum_le_sum (fun i _ => hi i)
+      _ ≤ ∑ _i : Fin 3, (dyadicTolerance (k+2) : ℝ) := Finset.sum_le_sum (fun i _ => hi i)
       _ = _ := by simp
   apply hsum.trans
   simp only [tolerance_cast, dyadicError, pow_add]
   nlinarith [pow_pos (by norm_num : (0:ℝ)<1/2) k]
 
-lemma mul_precision (C k : ℕ) : (C : ℝ) * (tolerance (k+C) : ℝ) ≤ tolerance k := by
+lemma mul_precision (C k : ℕ) : (C : ℝ) * (dyadicTolerance (k+C) : ℝ) ≤ dyadicTolerance k := by
   rw [tolerance_add, mul_left_comm]
   exact mul_le_of_le_one_right (tolerance_pos _).le (nat_mul_tolerance C)
 
-abbrev EvalInput := ℕ × IndexCode × RationalPoint × ℕ
+abbrev EvalInput := ℕ × IndexCode × RationalSpaceTimeTuple × ℕ
 abbrev ModInput := ℕ × IndexCode × ℕ × ℕ
 abbrev BoundInput := ℕ × ℕ × IndexCode
 
-def sample (b : (((A × Fin 3) × List (Fin 4)) × RationalPoint) × ℕ → ℚ)
+def sample (b : (((A × Fin 3) × List (Fin 4)) × RationalSpaceTimeTuple) × ℕ → ℚ)
     (a : A) (q : EvalInput) (i : Fin 3) : ℚ :=
   b ((((a,i),mixedWord q.1 q.2.1),q.2.2.1),q.2.2.2+2)
 
-def values (b : (((A × Fin 3) × List (Fin 4)) × RationalPoint) × ℕ → ℚ)
-    (a : A) (q : EvalInput) : RationalVector :=
+def values (b : (((A × Fin 3) × List (Fin 4)) × RationalSpaceTimeTuple) × ℕ → ℚ)
+    (a : A) (q : EvalInput) : RationalTriple :=
   (sample b a q 0,sample b a q 1,sample b a q 2)
 
-lemma sample_computable (b : (((A × Fin 3) × List (Fin 4)) × RationalPoint) × ℕ → ℚ)
+lemma sample_computable (b : (((A × Fin 3) × List (Fin 4)) × RationalSpaceTimeTuple) × ℕ → ℚ)
     (hb : Computable b) (i : Fin 3) : Computable₂ (fun a : A => fun q : EvalInput => sample b a q i) := by
   have hl : Computable (fun z : A × EvalInput => z.2.1) := Computable.fst.comp Computable.snd
   have hα : Computable (fun z : A × EvalInput => z.2.2.1) := Computable.fst.comp (Computable.snd.comp Computable.snd)
@@ -66,7 +66,7 @@ lemma sample_computable (b : (((A × Fin 3) × List (Fin 4)) × RationalPoint) �
     (mixedWord_computable.comp hl hα)).pair hq).pair
     (Primrec.nat_add.to_comp.comp hk (Computable.const 2)))
 
-lemma values_computable (b : (((A × Fin 3) × List (Fin 4)) × RationalPoint) × ℕ → ℚ)
+lemma values_computable (b : (((A × Fin 3) × List (Fin 4)) × RationalSpaceTimeTuple) × ℕ → ℚ)
     (hb : Computable b) : Computable₂ (values b) :=
   (sample_computable b hb 0).pair ((sample_computable b hb 1).pair (sample_computable b hb 2))
 
@@ -93,7 +93,7 @@ lemma bound_computable (B : A × ℕ × ℕ → ℕ) (hB : Computable B) : Compu
 
 lemma Certified.programs {f : A → Velocity}
     (hf : Certified (fun a => Function.uncurry (f a)))
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint =>
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple =>
       f z.1.1 (rationalPoint z.2).1 (rationalPoint z.2).2 z.1.2)) :
     ∃ compile : A → FieldProgram, Computable compile ∧ ∀ a, ProgramFor (compile a) (f a) := by
   obtain ⟨b,hb,hbError⟩ := hf.jetBound.named_component_words hn
@@ -111,7 +111,7 @@ lemma Certified.programs {f : A → Velocity}
       apply rationalVector_error
       intro i
       have hh := hbError (((a,i),mixedWord l α),q) (k+2)
-      have heq : rationalVector (values b a (l,α,q,k)) i = (sample b a (l,α,q,k) i : ℝ) := by
+      have heq : RationalTriple.toEuclidean (values b a (l,α,q,k)) i = (sample b a (l,α,q,k) i : ℝ) := by
         fin_cases i <;> rfl
       rw [heq]
       exact hh

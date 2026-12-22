@@ -193,7 +193,7 @@ lemma exists_feasible_objective_le_ofRecoloring
       feasible G x y ∧ objective y ≤ (Fintype.card A : ℤ) := by
   classical
   -- Local instance justification (proof-local temporary data): `feasible_iff` requires an enumeration.
-  letI : Fintype V := Fintype.ofFinite V
+  let : Fintype V := Fintype.ofFinite V
   let selected : Finset C := Finset.univ.image e
   let x : V → C → ℤ := fun v c ↦ if e (κ v) = c then 1 else 0
   let y : C → ℤ := fun c ↦ if c ∈ selected then 1 else 0
@@ -263,7 +263,7 @@ lemma chromaticNumber_le_objective_of_feasible
     (hxy : feasible G x y) :
     (ENat.toNat G.chromaticNumber : ℤ) ≤ objective y := by
   -- Local instance justification (proof-local temporary data): `feasible_iff` requires an enumeration.
-  letI : Fintype V := Fintype.ofFinite V
+  let : Fintype V := Fintype.ofFinite V
   rw [feasible_iff] at hxy
   have hindependent : ∀ c : C, G.IsIndepSet {v : V | x v c = 1} := by
     intro c u hu v hv huv hadj
@@ -362,4 +362,3 @@ theorem nodeColoring_optimalValue_eq_chromaticNumber
 end SimpleGraph
 
 end
-

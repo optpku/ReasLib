@@ -39,9 +39,9 @@ private theorem krullDim_fin_succ (n : ℕ) : Order.krullDim (Fin (n + 1)) = n :
 @[stacks 0057 "finite Alexandrov chains of arbitrary dimension"]
 theorem topologicalKrullDim_fin_succ (n : ℕ) :
     topologicalKrullDim (Topology.WithUpperSet (Fin (n + 1))) = n := by
-  letI : Fintype (Topology.WithUpperSet (Fin (n + 1))) :=
+  let : Fintype (Topology.WithUpperSet (Fin (n + 1))) :=
     Fintype.ofEquiv (Fin (n + 1)) Topology.WithUpperSet.toUpperSet
-  letI : T0Space (Topology.WithUpperSet (Fin (n + 1))) :=
+  let : T0Space (Topology.WithUpperSet (Fin (n + 1))) :=
     (t0Space_iff_inseparable _).2 fun x y h ↦ by
       apply Topology.WithUpperSet.ofUpperSet.injective
       exact le_antisymm

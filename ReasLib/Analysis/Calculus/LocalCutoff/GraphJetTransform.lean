@@ -25,6 +25,7 @@ public import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.ProofSuppo
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.ContDiff
 public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
 public import Mathlib.Analysis.Normed.Group.Bounded
+import ReasLib.Analysis.Calculus.LocalCutoff.GraphJetTransform.RadiusEnvelope
 
 /-!
 # Finite jets of the cutoff graph transform
@@ -1089,7 +1090,7 @@ private theorem finiteTaylorJet_comp_topCoeff_outer_ones_eq_zero_of_topCoeff_eq
     rw [FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le Q le_rfl,
       FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le R le_rfl, hTop,
       sub_self]
-  simpa only [hcoeff, zero_apply]
+  simp only [hcoeff, zero_apply]
 
 /-- Replacing only the top outer coefficient isolates the all-one composition
 branch from the remaining equal-top residual. -/
@@ -1336,6 +1337,7 @@ private theorem finiteTaylorJet_comp_coeff_eq_of_eq_below
     hPS ⟨c.blocksFun i, hblockBound.trans_lt n.isLt⟩
       (c.one_le_blocksFun i) hblockBound]
 
+omit [FiniteDimensional ℝ X] in
 /-- At a
 fixed center coordinate, the stable output of the cutoff map is Lipschitz in
 the fiber with constant `linearRate + stableFiber`. -/
@@ -1557,8 +1559,7 @@ theorem topCoeff_contraction (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ)
     rw [continuousMultilinearCurryFin1_apply,
       FiniteTaylorJet.coeff_ofFunction_apply]
     simp only [Nat.factorial_one, Nat.cast_one, inv_one, one_smul,
-      iteratedFDeriv_one_apply, fderiv_snd, ContinuousLinearMap.coe_snd',
-      Fin.snoc_zero]
+      iteratedFDeriv_one_apply, Fin.snoc_zero]
   have hcutoffSmooth : ContDiff ℝ ν (fun p : ℝ × X ↦ χ (ρ⁻¹ • p)) :=
     hχ_smooth.comp (contDiff_const_smul ρ⁻¹)
   have hremainderEq : LocalCutoff.remainder χ ρ N =
@@ -1786,6 +1787,7 @@ theorem topCoeff_contraction (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : ℝ)
           (rate lower linearRate stableCenter stableFiber centerFiber slope *
             lower⁻¹ ^ r).coe_nonneg
 
+omit [FiniteDimensional ℝ X] in
 /-- The differentiated
 construction has coefficientwise lower-order congruence through its jet stages. -/
 private theorem differentiatedJet_coeff_congr_of_lower
@@ -1925,41 +1927,6 @@ private theorem updateTaylorSeriesSuccTop
     · intro m hm
       exact hcont m (by exact_mod_cast hm)
   simpa only [q] using hseries
-
-/-- A first-order little-o remainder at a translated base point determines the
-Fréchet derivative at that point. -/
-private theorem hasFDerivAt_of_isLittleO_shift
-    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (p : ℝ → Y) (u : ℝ) (A : ℝ →L[ℝ] Y)
-    (h : (fun h : ℝ => p (u + h) - p u - A h) =o[𝓝 0] (fun h : ℝ => h)) :
-    HasFDerivAt p A u := by
-  -- Translate the remainder to the origin, where the standard derivative
-  -- characterization applies directly.
-  have hg : HasFDerivAt (fun h : ℝ => p (u + h)) A 0 := by
-    apply (hasFDerivAt_iff_isLittleO_nhds_zero (f := fun h : ℝ => p (u + h))
-      (f' := A) (x := 0)).mpr
-    simpa only [zero_add, add_zero, sub_zero] using h
-  -- Compose with the inverse affine translation and normalize its linear map.
-  have htranslate : HasFDerivAt (fun y : ℝ => y - u)
-      (ContinuousLinearMap.id ℝ ℝ) u := by
-    simpa only [id_eq] using (hasFDerivAt_id (𝕜 := ℝ) u).sub_const u
-  have hg' : HasFDerivAt (fun h : ℝ => p (u + h)) A (u - u) := by
-    simpa only [sub_self] using hg
-  have hcomp : HasFDerivAt ((fun h : ℝ => p (u + h)) ∘ (fun y : ℝ => y - u))
-      (A.comp (ContinuousLinearMap.id ℝ ℝ)) u := by
-    apply HasFDerivAt.comp u
-    · simpa only [sub_self] using hg'
-    · exact htranslate
-  have hA : A.comp (ContinuousLinearMap.id ℝ ℝ) = A := by
-    ext y
-    simp
-  rw [hA] at hcomp
-  change HasFDerivAt (fun y : ℝ => p (u + (y - u))) A u at hcomp
-  -- The translated function agrees everywhere with the original one.
-  exact hcomp.congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun y => by
-      congr 1
-      ring)
 
 /-- A strict contraction absorbs a lower-order
 remainder in a norm inequality. -/
@@ -2191,30 +2158,6 @@ private theorem contDiffOne_comp_coeff_universes
       intro i
       exact hinner_apply i
   exact hevaluation.comp harguments
-
-/-- The first-order secant remainder of a translated `C¹` function is uniform
-on every compact set of translation centers. -/
-private theorem translatedSecantUniformRemainderOn
-    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {f : ℝ → Y} (hf : ContDiff ℝ 1 f) {K : Set ℝ} (hK : IsCompact K)
-    {C : ℝ} (hC : 0 < C) :
-    ∃ δ > 0, ∀ u ∈ K, ∀ h : ℝ, ‖h‖ < δ →
-      ‖(FiniteTaylorJet.ofFunction ℝ 1 (fun z : ℝ ↦ f (u + z)) 0).remainder
-        (fun z : ℝ ↦ f (u + z)) 0 h‖ ≤ C * ‖h‖ := by
-  -- Apply the joint compact-fiber Taylor theorem to the translated family.
-  let g : ℝ → ℝ → Y := fun u h ↦ f (u + h)
-  have hg : ContDiff ℝ 1 (Function.uncurry g) := by
-    have hg' : ContDiff ℝ 1 (fun p : ℝ × ℝ ↦ f (p.1 + p.2)) :=
-      hf.comp (contDiff_fst.add contDiff_snd)
-    convert hg' using 1
-    funext p
-    rfl
-  have huniform := FiniteTaylorJet.uniformRemainderOn_of_contDiff
-    1 g 0 K hK hg C hC
-  obtain ⟨δ, hδ, hbound⟩ := FiniteTaylorJet.IsUniformRemainderOn.bound huniform
-  refine ⟨δ, hδ, ?_⟩
-  intro u hu h hh
-  simpa [g, pow_one] using hbound u hu h hh
 
 /-- A pointwise bound on bounded-continuous sections is a bound in the
     supremum metric. -/
@@ -3020,19 +2963,6 @@ private theorem nestedEndpointJet_eq_of_fixedEquation
     exact (hfixed x).symm
   rw [nestedEndpointJet, hparamJet, hstableComp, houterComp, hfunction]
 
-/-- Compact support is preserved by every
-scalar iterated derivative. -/
-private theorem iteratedDeriv_hasCompactSupport
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    {f : ℝ → X} (hf : HasCompactSupport f) (m : ℕ) :
-    HasCompactSupport (iteratedDeriv m f) := by
-  induction m with
-  | zero =>
-      simpa only [iteratedDeriv_zero] using hf
-  | succ m ih =>
-      rw [iteratedDeriv_succ]
-      exact ih.deriv
-
 /-- A continuous compactly supported normed
 space-valued function has a nonnegative uniform norm bound. -/
 private theorem exists_nnreal_norm_bound_of_continuous_compactSupport
@@ -3825,262 +3755,6 @@ private theorem weighted_radius_recurrence_iterate
         _ = e * x * ∑ j ∈ Finset.range n, (p * c) ^ j := by
           rw [Finset.mul_sum]
 
-/-- An
-expanding geometric orbit starting below `δ / c` has a first point in the
-annulus from `δ / c` to `δ`. -/
-private theorem geometricOrbit_reaches_annulus
-    {c δ x : ℝ} (hc : 1 < c) (hδ : 0 < δ) (hx : 0 < x)
-    (hsmall : x < δ / c) :
-    ∃ n : ℕ, δ / c ≤ c ^ n * x ∧ c ^ n * x < δ := by
-  have htarget_pos : 0 < (δ / c) / x :=
-    div_pos (div_pos hδ (zero_lt_one.trans hc)) hx
-  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt ((δ / c) / x) hc
-  have hexists : ∃ n : ℕ, δ / c ≤ c ^ n * x := by
-    refine ⟨n, ?_⟩
-    have hmul := mul_lt_mul_of_pos_right hn hx
-    calc
-      δ / c = ((δ / c) / x) * x := by field_simp
-      _ ≤ c ^ n * x := hmul.le
-  let n₀ := Nat.find hexists
-  have hn₀_lower : δ / c ≤ c ^ n₀ * x := Nat.find_spec hexists
-  have hn₀_ne : n₀ ≠ 0 := by
-    intro hzero
-    have hlower := hn₀_lower
-    rw [hzero, pow_zero, one_mul] at hlower
-    exact (not_le_of_gt hsmall) hlower
-  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hn₀_ne
-  have hk_min : ¬δ / c ≤ c ^ k * x := by
-    intro hk_lower
-    have hn₀_le := Nat.find_min' hexists hk_lower
-    change n₀ ≤ k at hn₀_le
-    rw [hk] at hn₀_le
-    exact (Nat.not_succ_le_self k) hn₀_le
-  have hk_lt : c ^ k * x < δ / c := lt_of_not_ge hk_min
-  refine ⟨n₀, hn₀_lower, ?_⟩
-  rw [hk, pow_succ]
-  calc
-    c ^ k * c * x = c * (c ^ k * x) := by ring
-    _ < c * (δ / c) :=
-      mul_lt_mul_of_pos_left hk_lt (zero_lt_one.trans hc)
-    _ = δ := by field_simp
-
-/-- A
-monotone radius envelope with a locally bounded affine recurrence is sublinear
-at zero when the recurrence factor times the transport factor is below one. -/
-private theorem radiusEnvelope_sublinear_of_localRecurrence
-    (F : ℝ → ℝ) (p c : ℝ)
-    (hmono : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → F x ≤ F y)
-    (hp : 0 ≤ p) (hp_lt : p < 1) (hc : 0 < c) (hpc : p * c < 1)
-    (hbounded : ∃ δ > 0, ∃ M ≥ 0, ∀ x, 0 ≤ x → x < δ → F x ≤ M)
-    (hrec : ∀ e > 0, ∃ δ > 0, ∀ x, 0 < x → x < δ →
-      F x ≤ p * F (c * x) + e * x) :
-    ∀ ε > 0, ∃ δ > 0, ∀ x, 0 < x → x < δ → F x ≤ ε * x := by
-  intro ε hε
-  by_cases hc_one : c ≤ 1
-  · -- A nonexpanding transported radius is absorbed by monotonicity.
-    have he_pos : 0 < ε * (1 - p) := mul_pos hε (sub_pos.mpr hp_lt)
-    obtain ⟨δ, hδ, hδrec⟩ := hrec (ε * (1 - p)) he_pos
-    refine ⟨δ, hδ, ?_⟩
-    intro x hx hxδ
-    have hcx_nonneg : 0 ≤ c * x := mul_nonneg hc.le hx.le
-    have hcx_le : c * x ≤ x := by nlinarith
-    have hFx := (hδrec x hx hxδ).trans <|
-      add_le_add (mul_le_mul_of_nonneg_left
-        (hmono hcx_nonneg hcx_le) hp) le_rfl
-    nlinarith
-  · -- For an expanding radius, stop at the first point in a fixed annulus.
-    have hc_one_lt : 1 < c := lt_of_not_ge hc_one
-    have hq_nonneg : 0 ≤ p * c := mul_nonneg hp hc.le
-    obtain ⟨δb, hδb, M, hM, hMbound⟩ := hbounded
-    have he_pos : 0 < ε * (1 - p * c) / 2 := by positivity
-    obtain ⟨δr, hδr, hδrec⟩ := hrec (ε * (1 - p * c) / 2) he_pos
-    let δ₀ := min δb δr
-    have hδ₀ : 0 < δ₀ := lt_min hδb hδr
-    let A := M * c / δ₀
-    have hA : 0 ≤ A := div_nonneg (mul_nonneg hM hc.le) hδ₀.le
-    have htarget : 0 < (ε / 2) / (A + 1) :=
-      div_pos (half_pos hε) (by linarith)
-    obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one htarget hpc
-    let δ := min (δ₀ / c) (δ₀ / c ^ (N + 1))
-    have hδ : 0 < δ := lt_min (div_pos hδ₀ hc)
-      (div_pos hδ₀ (pow_pos hc _))
-    refine ⟨δ, hδ, ?_⟩
-    intro x hx hxδ
-    have hx_annulus : x < δ₀ / c := hxδ.trans_le (min_le_left _ _)
-    obtain ⟨n, hn_lower, hn_upper⟩ :=
-      geometricOrbit_reaches_annulus hc_one_lt hδ₀ hx hx_annulus
-    have hNn : N ≤ n := by
-      by_contra hnot
-      have hnN : n < N := Nat.lt_of_not_ge hnot
-      have hpow_le : c ^ n ≤ c ^ N := pow_le_pow_right₀ hc_one_lt.le hnN.le
-      have hx_small : x < δ₀ / c ^ (N + 1) :=
-        hxδ.trans_le (min_le_right _ _)
-      have hmul := mul_lt_mul_of_pos_left hx_small (pow_pos hc n)
-      have hterminal_lt : c ^ n * x < δ₀ / c := by
-        calc
-          c ^ n * x < c ^ n * (δ₀ / c ^ (N + 1)) := hmul
-          _ ≤ c ^ N * (δ₀ / c ^ (N + 1)) := by
-            exact mul_le_mul_of_nonneg_right hpow_le
-              (div_nonneg hδ₀.le (pow_nonneg hc.le _))
-          _ = δ₀ / c := by
-            rw [pow_succ]
-            field_simp
-      exact (not_lt_of_ge hn_lower) hterminal_lt
-    let G : ℝ → ℝ := fun y ↦ F y / y
-    have hGrec : ∀ y, 0 < y → y < δ₀ →
-        G y ≤ (p * c) * G (c * y) + ε * (1 - p * c) / 2 := by
-      intro y hy hyδ₀
-      have hyδr : y < δr := hyδ₀.trans_le (min_le_right _ _)
-      have hraw := hδrec y hy hyδr
-      have hcy : 0 < c * y := mul_pos hc hy
-      dsimp only [G]
-      calc
-        F y / y ≤
-            (p * F (c * y) + ε * (1 - p * c) / 2 * y) / y :=
-          div_le_div_of_nonneg_right hraw hy.le
-        _ = (p * c) * (F (c * y) / (c * y)) +
-            ε * (1 - p * c) / 2 := by field_simp
-    have horbit : ∀ j < n, 0 < c ^ j * x ∧ c ^ j * x < δ₀ := by
-      intro j hj
-      have hjn : c ^ j ≤ c ^ n := pow_le_pow_right₀ hc_one_lt.le hj.le
-      refine ⟨mul_pos (pow_pos hc j) hx, ?_⟩
-      exact (mul_le_mul_of_nonneg_right hjn hx.le).trans_lt hn_upper
-    have hiter := scaledRecurrence_iterate_of_eventually
-      (F := G) (g := fun _ ↦ ε * (1 - p * c) / 2)
-      (q := p * c) (c := c) (δ := δ₀) (η := x)
-      hq_nonneg hc hGrec hx n horbit
-    have hiter' : G x ≤ (p * c) ^ n * G (c ^ n * x) +
-        (ε * (1 - p * c) / 2) *
-          ∑ j ∈ Finset.range n, (p * c) ^ j := by
-      calc
-        G x ≤ (p * c) ^ n * G (c ^ n * x) +
-            Finset.sum (Finset.range n)
-              (fun j ↦ (p * c) ^ j * (ε * (1 - p * c) / 2)) := hiter
-        _ = (p * c) ^ n * G (c ^ n * x) +
-            (ε * (1 - p * c) / 2) *
-              ∑ j ∈ Finset.range n, (p * c) ^ j := by
-          congr 1
-          rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl
-          intro j hj
-          ring
-    have hterminal_nonneg : 0 ≤ c ^ n * x :=
-      (mul_pos (pow_pos hc n) hx).le
-    have hterminal_bdd : F (c ^ n * x) ≤ M :=
-      hMbound _ hterminal_nonneg (hn_upper.trans_le (min_le_left _ _))
-    have hGterminal : G (c ^ n * x) ≤ A := by
-      dsimp only [G, A]
-      calc
-        F (c ^ n * x) / (c ^ n * x) ≤ M / (c ^ n * x) :=
-          div_le_div_of_nonneg_right hterminal_bdd hterminal_nonneg
-        _ ≤ M / (δ₀ / c) := by
-          exact div_le_div_of_nonneg_left hM (div_pos hδ₀ hc) hn_lower
-        _ = M * c / δ₀ := by field_simp
-    have hqpow : (p * c) ^ n ≤ (p * c) ^ N :=
-      pow_le_pow_of_le_one hq_nonneg hpc.le hNn
-    have hgeom : (∑ j ∈ Finset.range n, (p * c) ^ j) ≤
-        1 / (1 - p * c) := by
-      apply (le_div_iff₀ (sub_pos.mpr hpc)).mpr
-      rw [geom_sum_mul_neg]
-      exact sub_le_self 1 (pow_nonneg hq_nonneg n)
-    have hprincipal : (p * c) ^ n * G (c ^ n * x) ≤ ε / 2 := by
-      calc
-        (p * c) ^ n * G (c ^ n * x) ≤ (p * c) ^ n * A :=
-          mul_le_mul_of_nonneg_left hGterminal (pow_nonneg hq_nonneg n)
-        _ ≤ (p * c) ^ N * A := mul_le_mul_of_nonneg_right hqpow hA
-        _ ≤ ((ε / 2) / (A + 1)) * A :=
-          mul_le_mul_of_nonneg_right hN.le hA
-        _ ≤ ε / 2 := le_of_lt <| by
-          have hA_lt : A < A + 1 := lt_add_one A
-          calc
-            (ε / 2 / (A + 1)) * A <
-                (ε / 2 / (A + 1)) * (A + 1) :=
-              mul_lt_mul_of_pos_left hA_lt htarget
-            _ = ε / 2 := by field_simp
-    have hforcing : (ε * (1 - p * c) / 2) *
-        ∑ j ∈ Finset.range n, (p * c) ^ j ≤ ε / 2 := by
-      calc
-        _ ≤ (ε * (1 - p * c) / 2) * (1 / (1 - p * c)) :=
-          mul_le_mul_of_nonneg_left hgeom he_pos.le
-        _ = ε / 2 := by
-          field_simp [ne_of_gt (sub_pos.mpr hpc)]
-    have hGx : G x ≤ ε := hiter'.trans <| by nlinarith
-    dsimp only [G] at hGx
-    exact (div_le_iff₀ hx).mp hGx
-
-/-- A lower-equal fiber-jet variation passes linearly through a product-valued
-inner jet and a scalar reindexing jet at the repeated-one top coefficient. -/
-private theorem finiteTaylorJet_comp_prod_comp_topCoeff_sub_eq_linear_of_lower
-    {𝕜 : Type u} [NontriviallyNormedField 𝕜]
-    {E : Type v} {F : Type w}
-    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {m : ℕ} (hm : 0 < m)
-    (Q : FiniteTaylorJet 𝕜 (𝕜 × E) F m)
-    (C : FiniteTaylorJet 𝕜 𝕜 𝕜 m)
-    (P R : FiniteTaylorJet 𝕜 𝕜 E m)
-    (I : FiniteTaylorJet 𝕜 𝕜 𝕜 m)
-    (hPR : ∀ k : Fin (m + 1), (k : ℕ) < m → P.coeff k = R.coeff k) :
-    let top : Fin (m + 1) := ⟨m, Nat.lt_succ_self m⟩
-    let oneM : Fin m → 𝕜 := fun _ ↦ 1
-    let oneI : Fin 1 → 𝕜 := fun _ ↦ 1
-    (((FiniteTaylorJet.comp
-          (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C P)) I).coeff top -
-        (FiniteTaylorJet.comp
-          (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C R)) I).coeff top)
-      oneM) =
-      ((I.coeff ⟨1, Nat.succ_lt_succ hm⟩ oneI) ^ m) •
-        (continuousMultilinearCurryFin1 𝕜 (𝕜 × E) F
-          (Q.coeff ⟨1, Nat.succ_lt_succ hm⟩))
-          (0, (P.coeff top - R.coeff top) oneM) := by
-  classical
-  -- Product formation preserves the assumed agreement at every lower order.
-  have hprod_lower (k : Fin (m + 1)) (hk : (k : ℕ) < m) :
-      (FiniteTaylorJet.prod C P).coeff k =
-        (FiniteTaylorJet.prod C R).coeff k := by
-    rw [FiniteTaylorJet.coeff_prod, FiniteTaylorJet.coeff_prod, hPR k hk]
-  -- The first composition turns the fiber top gap into the stable linear branch.
-  have hinner := FiniteTaylorJet.comp_topCoeff_sub_eq_inner hm Q
-    (FiniteTaylorJet.prod C P) (FiniteTaylorJet.prod C R) hprod_lower
-  have hinner_lower (k : Fin (m + 1)) (hk : (k : ℕ) < m) :
-      (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C P)).coeff k =
-        (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C R)).coeff k := by
-    apply FiniteTaylorJet.comp_coeff_eq_of_eq_below
-    · intro j _hj
-      rfl
-    · intro j _hj_pos hj_le
-      exact hprod_lower j (hj_le.trans_lt hk)
-  -- The outer scalar composition contributes the repeated first coefficient.
-  have houter := FiniteTaylorJet.comp_topCoeff_sub_eq_outer
-    (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C P))
-    (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C R)) I hinner_lower
-  dsimp only
-  rw [houter, FiniteTaylorJet.comp_topCoeff_outer_ones_apply,
-    Composition.ones_length]
-  rw [FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le
-      (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C P)) le_rfl,
-    FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le
-      (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C R)) le_rfl,
-    FiniteTaylorJet.toFormalMultilinearSeries_coeff_of_le I
-      (Nat.one_le_iff_ne_zero.mpr (Nat.ne_of_gt hm)), hinner,
-    ContinuousLinearMap.compContinuousMultilinearMap_coe, Function.comp_apply]
-  simp only [FiniteTaylorJet.coeff_prod, ContinuousMultilinearMap.prod_apply,
-    sub_apply]
-  have hscale :=
-    ((FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C P)).coeff
-        ⟨m, Nat.lt_succ_self m⟩ -
-      (FiniteTaylorJet.comp Q (FiniteTaylorJet.prod C R)).coeff
-        ⟨m, Nat.lt_succ_self m⟩).map_smul_univ
-      (fun _ : Fin m ↦ I.coeff ⟨1, Nat.succ_lt_succ hm⟩ (fun _ ↦ 1))
-      (fun _ : Fin m ↦ (1 : 𝕜))
-  rw [hinner, ContinuousLinearMap.compContinuousMultilinearMap_coe,
-    Function.comp_apply] at hscale
-  simp only [FiniteTaylorJet.coeff_prod, ContinuousMultilinearMap.prod_apply,
-    sub_apply] at hscale
-  simp at hscale ⊢
-  simpa only [smul_eq_mul, mul_one, Finset.prod_const, Finset.card_fin,
-    continuousMultilinearCurryFin1_apply] using hscale
-
 namespace JetTransform
 
 /-- The top coefficient of a stable jet
@@ -4261,8 +3935,7 @@ private theorem stableJet_comp_topCoeff_sub_apply_eq_directStableOutput
     rw [continuousMultilinearCurryFin1_apply,
       FiniteTaylorJet.coeff_ofFunction_apply]
     simp only [Nat.factorial_one, Nat.cast_one, inv_one, one_smul,
-      iteratedFDeriv_one_apply, fderiv_snd, ContinuousLinearMap.coe_snd',
-      Fin.snoc_zero]
+      iteratedFDeriv_one_apply, Fin.snoc_zero]
   let scalarTop : ℝ :=
     I.coeff ⟨1, Nat.succ_lt_succ hr⟩ (fun _ : Fin 1 ↦ (1 : ℝ))
   have hscale :=
@@ -4368,7 +4041,7 @@ private theorem tendsto_boundedSection_of_radiusEnvelope
       dist (sections t) limitSection ≤ A * ‖t⁻¹‖ * F ‖t‖)
     (hzero : sections 0 = limitSection) :
     Tendsto sections (𝓝 0) (𝓝 limitSection) := by
-  have hsublinear := radiusEnvelope_sublinear_of_localRecurrence F p c
+  have hsublinear := radiusEnvelope_sublinear_of_recurrence F p c
     hmono hp hp_lt hc hpc hbounded hrec
   rw [Metric.tendsto_nhds]
   intro ε hε
@@ -4412,27 +4085,6 @@ private theorem tendsto_boundedSection_of_radiusEnvelope
               field_simp [hA_pos.ne']
         _ < ε := half_lt_self hε
 
-/-- Bounded continuous sections converge when their distance to the limit
-    section is controlled by a normalized radius envelope with a strict recurrence. -/
-private theorem tendsto_boundedMultilinearSection_of_radiusEnvelope
-    {Z : Type*} [NormedAddCommGroup Z]
-    (sections : ℝ → BoundedContinuousFunction ℝ Z)
-    (limitSection : BoundedContinuousFunction ℝ Z)
-    (F : ℝ → ℝ) (A p c : ℝ)
-    (hA : 0 ≤ A)
-    (hmono : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → F x ≤ F y)
-    (hp : 0 ≤ p) (hp_lt : p < 1) (hc : 0 < c) (hpc : p * c < 1)
-    (hbounded : ∃ δ > 0, ∃ M ≥ 0, ∀ x, 0 ≤ x → x < δ → F x ≤ M)
-    (hrec : ∀ e > 0, ∃ δ > 0, ∀ x, 0 < x → x < δ →
-      F x ≤ p * F (c * x) + e * x)
-    (hdist : ∀ t, t ≠ 0 →
-      dist (sections t) limitSection ≤ A * ‖t⁻¹‖ * F ‖t‖)
-    (hzero : sections 0 = limitSection) :
-    Tendsto sections (𝓝 0) (𝓝 limitSection) := by
-  -- Pin the codomain before invoking the existing envelope convergence theorem.
-  exact tendsto_boundedSection_of_radiusEnvelope sections limitSection F A p c hA
-    hmono hp hp_lt hc hpc hbounded hrec hdist hzero
-
 /-- Bounded continuous multilinear sections converge under a distance bound by
     a normalized radius envelope with a strict recurrence. -/
 private theorem tendsto_multilinearSection_of_radiusEnvelope_explicit
@@ -4453,7 +4105,7 @@ private theorem tendsto_multilinearSection_of_radiusEnvelope_explicit
     Tendsto sections (𝓝 0) (𝓝 limitSection) := by
   -- The fully instantiated adapter leaves only ordinary scalar arguments in
   -- the calling theorem.
-  exact tendsto_boundedMultilinearSection_of_radiusEnvelope
+  exact tendsto_boundedSection_of_radiusEnvelope
     sections limitSection F A p c hA hmono hp hp_lt hc hpc hbounded hrec hdist hzero
 
 /-- Every coefficient of a finite Taylor jet vanishes at a point outside the
@@ -4562,7 +4214,7 @@ private theorem topCoeff_truncateTopCoeff_comp_identity_zero
         (FiniteTaylorJet.ofFunction ℝ r (id : ℝ → ℝ) z) hblock_le_r]
       exact hid_coeff_zero_of_one_lt
         ⟨c.blocksFun i, hblock_lt_succ⟩ hi
-    ext w
+    ext
     rw [FormalMultilinearSeries.compAlongComposition_apply]
     apply ContinuousMultilinearMap.map_coord_zero _ i
     dsimp only [FormalMultilinearSeries.applyComposition]
@@ -5630,7 +5282,7 @@ theorem contDiff_succ_of_fixedPoint (r ν : ℕ) (χ : ℝ × X → ℝ) (ρ : �
         dsimp only [predecessorValue]
         exact hζ_prev.continuous_iteratedDeriv (r - 1) le_rfl
       have hpredecessor_support : HasCompactSupport predecessorValue := by
-        exact iteratedDeriv_hasCompactSupport hζ_support (r - 1)
+        exact LocalInvariantGraph.iteratedDeriv_hasCompactSupport hζ_support (r - 1)
       let Pfactor : ℝ≥0 :=
         rate lower linearRate stableCenter stableFiber centerFiber slope *
           lower⁻¹ ^ (r - 1)

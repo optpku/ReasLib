@@ -170,11 +170,11 @@ theorem one_step_lifting_valid_positive_part
       (β_i := -lam)]
   · intro y hy
     -- The affine function `y - lam` is pointwise bounded by its positive part.
-    simpa [one_mul] using (le_max_left (y - lam) (0 : ℝ))
+    simp [one_mul]
   · -- At the origin the profile value is `0` because `lam` is nonnegative.
     have hneg : 0 - lam ≤ 0 := by
       linarith
-    simpa [max_eq_right hneg]
+    simp
 
 /-- If `0 ≤ lam < a_i`, the coefficient pair `(1, -lam)` has two distinct tight levels,
 `lam` and `a_i`, for the profile `z ↦ max (z - lam) 0`. -/

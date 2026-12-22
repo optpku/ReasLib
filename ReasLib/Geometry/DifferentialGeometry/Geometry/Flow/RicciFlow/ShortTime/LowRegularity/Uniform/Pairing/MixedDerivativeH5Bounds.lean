@@ -52,24 +52,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iterated_covgrad_comp_l2_sq_h5
-    (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
-    (S : SmoothCcTensor g r s) :
-    ‖iteratedCovGrad (I := I) g r (s + l) m
-        (iteratedCovGrad (I := I) g r s l S)‖ ^ 2 =
-      ‖iteratedCovGrad (I := I) g r s (l + m) S‖ ^ 2 := by
-  simp only [SmoothCcTensor.norm_def]
-  rw [tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r ((s + l) + m),
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g r (s + (l + m))]
-  refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
-  simpa only [Nat.add_assoc] using
-    riemannianFiberNormSq_iteratedCovGrad_comp
-      (I := I) (M := M) g r s l m S x
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem slot_extend_sq_h5
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -120,7 +102,7 @@ private theorem iter_two_jet_two_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 1 S]
   nlinarith [sq_nonneg ‖S‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g r s 1 S‖]
@@ -140,12 +122,12 @@ private theorem iter_two_jet_three_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 1 S,
     show ‖iteratedCovGrad (I := I) g r (s + 2) 2
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 2 2 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -168,7 +150,7 @@ private theorem iter_three_jet_two_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 3) 1
       (iteratedCovGrad (I := I) g r s 3 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 3 1 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -249,12 +231,12 @@ private theorem slot_covgrad_jet_three_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 1 S] at h1
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 2
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq_h5
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 2 S] at h2
   simp only [iteratedCovGrad_zero] at h0
   have h0' :

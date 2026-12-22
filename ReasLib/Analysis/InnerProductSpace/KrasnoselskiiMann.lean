@@ -249,6 +249,7 @@ private theorem inexact_dist_le_initial_add_partialError
               rw [Finset.sum_range_succ]
               ring
 
+omit [InnerProductSpace ℝ H] in
 /-- The error scalar `λₙ ‖eₙ‖` is bounded by the total error sum. -/
 private theorem error_term_le_tsum
     (relax : ℕ → ℝ) (hrelax : ∀ n, relax n ∈ Set.Icc (0 : ℝ) 1) (e : ℕ → H)

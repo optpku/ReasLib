@@ -7,6 +7,8 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.DirectedPair
+public import ReasLib.Data.Fin.Triangle
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.MixedZeroOne
 public import Mathlib.Basic.Real.Basic
@@ -43,42 +45,6 @@ namespace SingleMachineReleaseTimeProblem
 
 variable {n : ℕ}
 
-/-- The directed off-diagonal job pairs indexing the ordering variables `δ_ij`. -/
-abbrev jobArc (n : ℕ) := { ij : Fin n × Fin n // ij.1 ≠ ij.2 }
-
-/-- Build the directed off-diagonal job pair `(i, j)` from an explicit proof `i ≠ j`. -/
-def jobArcOfNe
-    (i j : Fin n)
-    (hij : i ≠ j) :
-    jobArc n :=
-  ⟨(i, j), hij⟩
-
-/-- Reverse a directed off-diagonal job pair. -/
-def reverseJobArc
-    (a : jobArc n) :
-    jobArc n :=
-  ⟨(a.1.2, a.1.1), a.2.symm⟩
-
-/-- The tail job of a directed off-diagonal job pair. -/
-def jobArcTail
-    (a : jobArc n) :
-    Fin n :=
-  a.1.1
-
-/-- The head job of a directed off-diagonal job pair. -/
-def jobArcHead
-    (a : jobArc n) :
-    Fin n :=
-  a.1.2
-
-/-- Reversing a directed off-diagonal job pair twice returns the original pair. -/
-theorem reverseJobArc_reverseJobArc
-    (a : jobArc n) :
-    reverseJobArc (reverseJobArc a) = a := by
-  -- Both reversals restore the underlying ordered pair; subtype extensionality ignores proofs.
-  apply Subtype.ext
-  rfl
-
 /-- Construct a single-machine release-time scheduling problem from its source data. -/
 def ofData
     (releaseTime : Fin n → ℝ)
@@ -101,37 +67,37 @@ ordering, nonnegativity, and binary ordering variables. -/
 def feasible
   (P : SingleMachineReleaseTimeProblem n)
   (s C : Fin n → ℝ)
-  (δ : jobArc n → ℝ) : Prop :=
+  (δ : Fin.DirectedPair n → ℝ) : Prop :=
   (∀ i : Fin n, s i ≥ P.releaseTime i) ∧
     (∀ i : Fin n, C i = s i + P.processingTime i) ∧
-    (∀ a : jobArc n, s (jobArcHead a) ≥ C (jobArcTail a) - P.bigM * (1 - δ a)) ∧
-    (∀ a : jobArc n, s (jobArcTail a) ≥ C (jobArcHead a) - P.bigM * δ a) ∧
+    (∀ a : Fin.DirectedPair n, s (Fin.DirectedPair.head a) ≥ C (Fin.DirectedPair.tail a) - P.bigM * (1 - δ a)) ∧
+    (∀ a : Fin.DirectedPair n, s (Fin.DirectedPair.tail a) ≥ C (Fin.DirectedPair.head a) - P.bigM * δ a) ∧
     (∀ i j : Fin n, ∀ hij : i < j,
-      δ (jobArcOfNe i j (ne_of_lt hij)) +
-          δ (jobArcOfNe j i (ne_of_gt hij)) = 1) ∧
+      δ (Fin.DirectedPair.ofNe i j (ne_of_lt hij)) +
+          δ (Fin.DirectedPair.ofNe j i (ne_of_gt hij)) = 1) ∧
     (∀ i : Fin n, 0 ≤ s i) ∧
     (∀ i : Fin n, 0 ≤ C i) ∧
-    ∀ a : jobArc n, δ a = 0 ∨ δ a = 1
+    ∀ a : Fin.DirectedPair n, δ a = 0 ∨ δ a = 1
 
 /-- Membership in `P.feasible s C δ` is exactly the displayed conjunction of release-time,
 completion, disjunctive non-overlap, pairwise choice, nonnegativity, and binary constraints. -/
 theorem feasible_iff
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ} :
+    {δ : Fin.DirectedPair n → ℝ} :
     P.feasible s C δ ↔
       (∀ i : Fin n, s i ≥ P.releaseTime i) ∧
         (∀ i : Fin n, C i = s i + P.processingTime i) ∧
-        (∀ a : jobArc n,
-          s (jobArcHead a) ≥ C (jobArcTail a) - P.bigM * (1 - δ a)) ∧
-        (∀ a : jobArc n,
-          s (jobArcTail a) ≥ C (jobArcHead a) - P.bigM * δ a) ∧
+        (∀ a : Fin.DirectedPair n,
+          s (Fin.DirectedPair.head a) ≥ C (Fin.DirectedPair.tail a) - P.bigM * (1 - δ a)) ∧
+        (∀ a : Fin.DirectedPair n,
+          s (Fin.DirectedPair.tail a) ≥ C (Fin.DirectedPair.head a) - P.bigM * δ a) ∧
         (∀ i j : Fin n, ∀ hij : i < j,
-          δ (jobArcOfNe i j (ne_of_lt hij)) +
-              δ (jobArcOfNe j i (ne_of_gt hij)) = 1) ∧
+          δ (Fin.DirectedPair.ofNe i j (ne_of_lt hij)) +
+              δ (Fin.DirectedPair.ofNe j i (ne_of_gt hij)) = 1) ∧
         (∀ i : Fin n, 0 ≤ s i) ∧
         (∀ i : Fin n, 0 ≤ C i) ∧
-        ∀ a : jobArc n, δ a = 0 ∨ δ a = 1 := by
+        ∀ a : Fin.DirectedPair n, δ a = 0 ∨ δ a = 1 := by
   -- The theorem exposes the conjunction used to define source feasibility.
   rfl
 
@@ -139,7 +105,7 @@ theorem feasible_iff
 theorem feasible_releaseTime
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
     (i : Fin n) :
     s i ≥ P.releaseTime i := by
@@ -150,7 +116,7 @@ theorem feasible_releaseTime
 theorem feasible_completionTime
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
     (i : Fin n) :
     C i = s i + P.processingTime i := by
@@ -161,10 +127,10 @@ theorem feasible_completionTime
 theorem feasible_nonoverlapForward
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
-    (a : jobArc n) :
-    s (jobArcHead a) ≥ C (jobArcTail a) - P.bigM * (1 - δ a) := by
+    (a : Fin.DirectedPair n) :
+    s (Fin.DirectedPair.head a) ≥ C (Fin.DirectedPair.tail a) - P.bigM * (1 - δ a) := by
   -- Project the forward non-overlap inequality from source feasibility.
   exact (feasible_iff.mp h_feasible).2.2.1 a
 
@@ -172,10 +138,10 @@ theorem feasible_nonoverlapForward
 theorem feasible_nonoverlapBackward
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
-    (a : jobArc n) :
-    s (jobArcTail a) ≥ C (jobArcHead a) - P.bigM * δ a := by
+    (a : Fin.DirectedPair n) :
+    s (Fin.DirectedPair.tail a) ≥ C (Fin.DirectedPair.head a) - P.bigM * δ a := by
   -- Project the backward non-overlap inequality from source feasibility.
   exact (feasible_iff.mp h_feasible).2.2.2.1 a
 
@@ -183,12 +149,12 @@ theorem feasible_nonoverlapBackward
 theorem feasible_pairwiseChoice
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
     (i j : Fin n)
     (hij : i < j) :
-    δ (jobArcOfNe i j (ne_of_lt hij)) +
-        δ (jobArcOfNe j i (ne_of_gt hij)) = 1 := by
+    δ (Fin.DirectedPair.ofNe i j (ne_of_lt hij)) +
+        δ (Fin.DirectedPair.ofNe j i (ne_of_gt hij)) = 1 := by
   -- Project the pairwise-choice equation from source feasibility.
   exact (feasible_iff.mp h_feasible).2.2.2.2.1 i j hij
 
@@ -196,7 +162,7 @@ theorem feasible_pairwiseChoice
 theorem feasible_start_nonneg
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
     (i : Fin n) :
     0 ≤ s i := by
@@ -207,7 +173,7 @@ theorem feasible_start_nonneg
 theorem feasible_completion_nonneg
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
     (i : Fin n) :
     0 ≤ C i := by
@@ -218,9 +184,9 @@ theorem feasible_completion_nonneg
 theorem feasible_binary
     {P : SingleMachineReleaseTimeProblem n}
     {s C : Fin n → ℝ}
-    {δ : jobArc n → ℝ}
+    {δ : Fin.DirectedPair n → ℝ}
     (h_feasible : P.feasible s C δ)
-    (a : jobArc n) :
+    (a : Fin.DirectedPair n) :
     δ a = 0 ∨ δ a = 1 := by
   -- Project the binary coordinate condition from source feasibility.
   exact (feasible_iff.mp h_feasible).2.2.2.2.2.2.2 a
@@ -242,7 +208,7 @@ theorem objectiveValue_def
 /-- The set of objective values attained by feasible schedules of `P`. -/
 def objectiveValues
     (P : SingleMachineReleaseTimeProblem n) : Set ℝ :=
-  { r | ∃ s : Fin n → ℝ, ∃ C : Fin n → ℝ, ∃ δ : jobArc n → ℝ,
+  { r | ∃ s : Fin n → ℝ, ∃ C : Fin n → ℝ, ∃ δ : Fin.DirectedPair n → ℝ,
       P.feasible s C δ ∧ P.objectiveValue C = r }
 
 /-- Membership in `P.objectiveValues` means that some feasible schedule variables attain the
@@ -251,46 +217,43 @@ theorem mem_objectiveValues_iff
     {P : SingleMachineReleaseTimeProblem n}
     {r : ℝ} :
     r ∈ P.objectiveValues ↔
-      ∃ s : Fin n → ℝ, ∃ C : Fin n → ℝ, ∃ δ : jobArc n → ℝ,
+      ∃ s : Fin n → ℝ, ∃ C : Fin n → ℝ, ∃ δ : Fin.DirectedPair n → ℝ,
         P.feasible s C δ ∧ P.objectiveValue C = r := by
   -- Membership unfolds to the schedule witness tuple recorded by `objectiveValues`.
   rfl
 
-/-- The ordered pairs of distinct jobs whose first index is strictly smaller than the second. -/
-abbrev strictJobPair (n : ℕ) := { ij : Fin n × Fin n // ij.1 < ij.2 }
-
 /-- The disjoint sum indexing release bounds, completion equalities, big-M non-overlap rows,
 and the two inequalities encoding each pairwise ordering equation. -/
 abbrev constraintRow (n : ℕ) :=
-  Fin n ⊕ Fin n ⊕ Fin n ⊕ jobArc n ⊕ jobArc n ⊕ strictJobPair n ⊕ strictJobPair n
+  Fin n ⊕ Fin n ⊕ Fin n ⊕ Fin.DirectedPair n ⊕ Fin.DirectedPair n ⊕ Fin.StrictUpperTriangle n ⊕ Fin.StrictUpperTriangle n
 
-/-- Encode start times, completion times, and directed-job ordering variables as a mixed point with integer coordinates indexed by `jobArc n` and continuous coordinates in two consecutive `Fin n` blocks. -/
+/-- Encode start times, completion times, and directed-job ordering variables as a mixed point with integer coordinates indexed by `Fin.DirectedPair n` and continuous coordinates in two consecutive `Fin n` blocks. -/
 noncomputable def toMixedPoint
     (s C : Fin n → ℝ)
-    (δ : jobArc n → ℝ) :
-    MixedRealPoint (Fintype.card (jobArc n)) (n + n) :=
-  (fun k ↦ δ ((Fintype.equivFin (jobArc n)).symm k), Fin.addCases s C)
+    (δ : Fin.DirectedPair n → ℝ) :
+    MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n) :=
+  (fun k ↦ δ ((Fintype.equivFin (Fin.DirectedPair n)).symm k), Fin.addCases s C)
 
 /-- Decode the start-time vector from the first `Fin n` block of the continuous coordinates of a mixed point. -/
 def startTimeOfMixedPoint
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     Fin n → ℝ :=
   fun i ↦ xy.2 (Fin.castAdd n i)
 
 /-- Decode the completion-time vector from the second `Fin n` block of the continuous coordinates of a mixed point. -/
 def completionTimeOfMixedPoint
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     Fin n → ℝ :=
   fun i ↦ xy.2 (Fin.natAdd n i)
 
-/-- Decode the directed-job ordering variables from the integer coordinates of a mixed point, using the canonical enumeration of `jobArc n`. -/
+/-- Decode the directed-job ordering variables from the integer coordinates of a mixed point, using the canonical enumeration of `Fin.DirectedPair n`. -/
 noncomputable def orderingOfMixedPoint
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
-    jobArc n → ℝ :=
-  fun a ↦ xy.1 ((Fintype.equivFin (jobArc n)) a)
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
+    Fin.DirectedPair n → ℝ :=
+  fun a ↦ xy.1 ((Fintype.equivFin (Fin.DirectedPair n)) a)
 
 private theorem toMixedPoint_ofMixedPoint
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     toMixedPoint (startTimeOfMixedPoint xy) (completionTimeOfMixedPoint xy)
       (orderingOfMixedPoint xy) = xy := by
   -- Cancel the finite arc enumeration and the two-block continuous-coordinate split.
@@ -302,17 +265,17 @@ private theorem toMixedPoint_ofMixedPoint
     exact Fin.addCases_castAdd_natAdd xy.2 i
 
 /-- The canonical mixed integer linear program whose binary block is indexed by
-`jobArc n` and whose continuous block consists of the start and completion coordinates. -/
+`Fin.DirectedPair n` and whose continuous block consists of the start and completion coordinates. -/
 noncomputable def toMixedIntegerLinearProgram
     (P : SingleMachineReleaseTimeProblem n) :
     MixedIntegerLinearProgram
       (Fintype.card (constraintRow n))
-      (Fintype.card (jobArc n))
+      (Fintype.card (Fin.DirectedPair n))
       (n + n) :=
   MixedIntegerLinearProgram.ofCoefficients
     (fun r k ↦
       let row := (Fintype.equivFin (constraintRow n)).symm r
-      let a := (Fintype.equivFin (jobArc n)).symm k
+      let a := (Fintype.equivFin (Fin.DirectedPair n)).symm k
       match row with
       | Sum.inl _ => 0
       | Sum.inr (Sum.inl _) => 0
@@ -321,16 +284,16 @@ noncomputable def toMixedIntegerLinearProgram
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a')))) =>
           if a' = a then -P.bigM else 0
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl ij))))) =>
-          if a = jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2) then
+          if a = Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2) then
             1
-          else if a = jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2) then
+          else if a = Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2) then
             1
           else
             0
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr ij))))) =>
-          if a = jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2) then
+          if a = Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2) then
             -1
-          else if a = jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2) then
+          else if a = Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2) then
             -1
           else
             0)
@@ -351,13 +314,13 @@ noncomputable def toMixedIntegerLinearProgram
             c
       | Sum.inr (Sum.inr (Sum.inr (Sum.inl a))) =>
           Fin.addCases
-            (fun j : Fin n ↦ if j = jobArcHead a then -1 else 0)
-            (fun j : Fin n ↦ if j = jobArcTail a then 1 else 0)
+            (fun j : Fin n ↦ if j = Fin.DirectedPair.head a then -1 else 0)
+            (fun j : Fin n ↦ if j = Fin.DirectedPair.tail a then 1 else 0)
             c
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))) =>
           Fin.addCases
-            (fun j : Fin n ↦ if j = jobArcTail a then -1 else 0)
-            (fun j : Fin n ↦ if j = jobArcHead a then 1 else 0)
+            (fun j : Fin n ↦ if j = Fin.DirectedPair.tail a then -1 else 0)
+            (fun j : Fin n ↦ if j = Fin.DirectedPair.head a then 1 else 0)
             c
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl _))))) => 0
       | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr _))))) => 0)
@@ -376,7 +339,7 @@ noncomputable def toMixedIntegerLinearProgram
 
 private def integerRowValue
     (P : SingleMachineReleaseTimeProblem n)
-    (δ : jobArc n → ℝ) :
+    (δ : Fin.DirectedPair n → ℝ) :
     constraintRow n → ℝ
   | Sum.inl _ => 0
   | Sum.inr (Sum.inl _) => 0
@@ -384,11 +347,11 @@ private def integerRowValue
   | Sum.inr (Sum.inr (Sum.inr (Sum.inl a))) => P.bigM * δ a
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))) => -P.bigM * δ a
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl ij))))) =>
-      δ (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
-        δ (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
+      δ (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
+        δ (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr ij))))) =>
-      -δ (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) -
-        δ (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
+      -δ (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) -
+        δ (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
 
 private def continuousRowValue
     (s C : Fin n → ℝ) :
@@ -396,9 +359,9 @@ private def continuousRowValue
   | Sum.inl i => -s i
   | Sum.inr (Sum.inl i) => -s i + C i
   | Sum.inr (Sum.inr (Sum.inl i)) => s i - C i
-  | Sum.inr (Sum.inr (Sum.inr (Sum.inl a))) => -s (jobArcHead a) + C (jobArcTail a)
+  | Sum.inr (Sum.inr (Sum.inr (Sum.inl a))) => -s (Fin.DirectedPair.head a) + C (Fin.DirectedPair.tail a)
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))) =>
-      -s (jobArcTail a) + C (jobArcHead a)
+      -s (Fin.DirectedPair.tail a) + C (Fin.DirectedPair.head a)
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl _))))) => 0
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr _))))) => 0
 
@@ -414,26 +377,26 @@ private def constraintRowRhs
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr _))))) => -1
 
 private theorem jobArcSumTerm_eq
-    (f : jobArc n → ℝ)
-    (x : Fin (Fintype.card (jobArc n)) → ℝ)
-    (k : Fin (Fintype.card (jobArc n))) :
-    f ((Fintype.equivFin (jobArc n)).symm k) * x k =
-      f ((Fintype.equivFin (jobArc n)).symm k) *
-        x ((Fintype.equivFin (jobArc n)) ((Fintype.equivFin (jobArc n)).symm k)) := by
+    (f : Fin.DirectedPair n → ℝ)
+    (x : Fin (Fintype.card (Fin.DirectedPair n)) → ℝ)
+    (k : Fin (Fintype.card (Fin.DirectedPair n))) :
+    f ((Fintype.equivFin (Fin.DirectedPair n)).symm k) * x k =
+      f ((Fintype.equivFin (Fin.DirectedPair n)).symm k) *
+        x ((Fintype.equivFin (Fin.DirectedPair n)) ((Fintype.equivFin (Fin.DirectedPair n)).symm k)) := by
   -- Cancel the enumeration and its inverse in the vector coordinate.
   rw [Equiv.apply_symm_apply]
 
 private theorem sum_jobArcEquiv
-    (f : jobArc n → ℝ)
-    (x : Fin (Fintype.card (jobArc n)) → ℝ) :
-    (∑ k : Fin (Fintype.card (jobArc n)),
-        f ((Fintype.equivFin (jobArc n)).symm k) * x k) =
-      ∑ a : jobArc n, f a * x ((Fintype.equivFin (jobArc n)) a) := by
+    (f : Fin.DirectedPair n → ℝ)
+    (x : Fin (Fintype.card (Fin.DirectedPair n)) → ℝ) :
+    (∑ k : Fin (Fintype.card (Fin.DirectedPair n)),
+        f ((Fintype.equivFin (Fin.DirectedPair n)).symm k) * x k) =
+      ∑ a : Fin.DirectedPair n, f a * x ((Fintype.equivFin (Fin.DirectedPair n)) a) := by
   -- Transport the finite sum through the canonical enumeration of the arc type.
   exact
-    Fintype.sum_equiv (Fintype.equivFin (jobArc n)).symm
-      (fun k ↦ f ((Fintype.equivFin (jobArc n)).symm k) * x k)
-      (fun a ↦ f a * x ((Fintype.equivFin (jobArc n)) a))
+    Fintype.sum_equiv (Fintype.equivFin (Fin.DirectedPair n)).symm
+      (fun k ↦ f ((Fintype.equivFin (Fin.DirectedPair n)).symm k) * x k)
+      (fun a ↦ f a * x ((Fintype.equivFin (Fin.DirectedPair n)) a))
       (jobArcSumTerm_eq f x)
 
 private theorem finAddSumTerm_eq
@@ -474,10 +437,10 @@ private theorem sum_addCases_mul
 private theorem forwardArc_ne_backwardArc
     (i j : Fin n)
     (hij : i < j) :
-    jobArcOfNe i j (ne_of_lt hij) ≠ jobArcOfNe j i (ne_of_gt hij) := by
+    Fin.DirectedPair.ofNe i j (ne_of_lt hij) ≠ Fin.DirectedPair.ofNe j i (ne_of_gt hij) := by
   -- Equality of the arcs would identify their tails, contradicting strict order.
   intro h
-  have hij_eq : i = j := congrArg jobArcTail h
+  have hij_eq : i = j := congrArg Fin.DirectedPair.tail h
   exact (ne_of_lt hij) hij_eq
 
 private theorem sum_twoCoordinateSelectors
@@ -508,7 +471,7 @@ private theorem sum_twoCoordinateSelectors
 
 private theorem integerMatrix_mulVec_release
     (P : SingleMachineReleaseTimeProblem n)
-    (x : Fin (Fintype.card (jobArc n)) → ℝ)
+    (x : Fin (Fintype.card (Fin.DirectedPair n)) → ℝ)
     (i : Fin n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ x)
         ((Fintype.equivFin (constraintRow n)) (Sum.inl i)) = 0 := by
@@ -518,7 +481,7 @@ private theorem integerMatrix_mulVec_release
 
 private theorem integerMatrix_mulVec_completionUpper
     (P : SingleMachineReleaseTimeProblem n)
-    (x : Fin (Fintype.card (jobArc n)) → ℝ)
+    (x : Fin (Fintype.card (Fin.DirectedPair n)) → ℝ)
     (i : Fin n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ x)
         ((Fintype.equivFin (constraintRow n)) (Sum.inr (Sum.inl i))) = 0 := by
@@ -528,7 +491,7 @@ private theorem integerMatrix_mulVec_completionUpper
 
 private theorem integerMatrix_mulVec_completionLower
     (P : SingleMachineReleaseTimeProblem n)
-    (x : Fin (Fintype.card (jobArc n)) → ℝ)
+    (x : Fin (Fintype.card (Fin.DirectedPair n)) → ℝ)
     (i : Fin n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ x)
         ((Fintype.equivFin (constraintRow n)) (Sum.inr (Sum.inr (Sum.inl i)))) = 0 := by
@@ -538,8 +501,8 @@ private theorem integerMatrix_mulVec_completionLower
 
 private theorem integerMatrix_mulVec_nonoverlapForward
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
-    (a : jobArc n) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
+    (a : Fin.DirectedPair n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1)
         ((Fintype.equivFin (constraintRow n))
           (Sum.inr (Sum.inr (Sum.inr (Sum.inl a))))) =
@@ -553,8 +516,8 @@ private theorem integerMatrix_mulVec_nonoverlapForward
 
 private theorem integerMatrix_mulVec_nonoverlapBackward
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
-    (a : jobArc n) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
+    (a : Fin.DirectedPair n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1)
         ((Fintype.equivFin (constraintRow n))
           (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))))) =
@@ -568,47 +531,47 @@ private theorem integerMatrix_mulVec_nonoverlapBackward
 
 private theorem integerMatrix_mulVec_pairwiseUpper
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
-    (ij : strictJobPair n) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
+    (ij : Fin.StrictUpperTriangle n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1)
         ((Fintype.equivFin (constraintRow n))
           (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl ij))))))) =
-      orderingOfMixedPoint xy (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
-        orderingOfMixedPoint xy (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) := by
+      orderingOfMixedPoint xy (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
+        orderingOfMixedPoint xy (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) := by
   -- Reindex the arc dot product and evaluate the two disjoint selectors.
   rw [Matrix.mulVec, dotProduct]
   unfold toMixedIntegerLinearProgram MixedIntegerLinearProgram.ofCoefficients
   simp only [Equiv.symm_apply_apply]
   simpa [Equiv.symm_apply_eq, orderingOfMixedPoint, sub_eq_add_neg] using
     sum_twoCoordinateSelectors
-      ((Fintype.equivFin (jobArc n)) (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)))
-      ((Fintype.equivFin (jobArc n)) (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2)))
+      ((Fintype.equivFin (Fin.DirectedPair n)) (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)))
+      ((Fintype.equivFin (Fin.DirectedPair n)) (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2)))
       (fun h ↦ forwardArc_ne_backwardArc ij.1.1 ij.1.2 ij.2
-        ((Fintype.equivFin (jobArc n)).injective h)) 1 xy.1
+        ((Fintype.equivFin (Fin.DirectedPair n)).injective h)) 1 xy.1
 
 private theorem integerMatrix_mulVec_pairwiseLower
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
-    (ij : strictJobPair n) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
+    (ij : Fin.StrictUpperTriangle n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1)
         ((Fintype.equivFin (constraintRow n))
           (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr ij))))))) =
-      -orderingOfMixedPoint xy (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) -
-        orderingOfMixedPoint xy (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) := by
+      -orderingOfMixedPoint xy (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) -
+        orderingOfMixedPoint xy (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) := by
   -- Reindex the arc dot product and evaluate the two negative selectors.
   rw [Matrix.mulVec, dotProduct]
   unfold toMixedIntegerLinearProgram MixedIntegerLinearProgram.ofCoefficients
   simp only [Equiv.symm_apply_apply]
   simpa [Equiv.symm_apply_eq, orderingOfMixedPoint, sub_eq_add_neg] using
     sum_twoCoordinateSelectors
-      ((Fintype.equivFin (jobArc n)) (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)))
-      ((Fintype.equivFin (jobArc n)) (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2)))
+      ((Fintype.equivFin (Fin.DirectedPair n)) (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)))
+      ((Fintype.equivFin (Fin.DirectedPair n)) (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2)))
       (fun h ↦ forwardArc_ne_backwardArc ij.1.1 ij.1.2 ij.2
-        ((Fintype.equivFin (jobArc n)).injective h)) (-1) xy.1
+        ((Fintype.equivFin (Fin.DirectedPair n)).injective h)) (-1) xy.1
 
 private theorem integerMatrix_mulVec_apply
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
     (row : constraintRow n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1)
         ((Fintype.equivFin (constraintRow n)) row) =
@@ -630,7 +593,7 @@ private theorem integerMatrix_mulVec_apply
 
 private theorem continuousMatrix_mulVec_apply
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
     (row : constraintRow n) :
     (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ xy.2)
         ((Fintype.equivFin (constraintRow n)) row) =
@@ -671,25 +634,25 @@ private theorem rhs_apply
 private def rowCondition
     (P : SingleMachineReleaseTimeProblem n)
     (s C : Fin n → ℝ)
-    (δ : jobArc n → ℝ) :
+    (δ : Fin.DirectedPair n → ℝ) :
     constraintRow n → Prop
   | Sum.inl i => P.releaseTime i ≤ s i
   | Sum.inr (Sum.inl i) => C i ≤ s i + P.processingTime i
   | Sum.inr (Sum.inr (Sum.inl i)) => s i + P.processingTime i ≤ C i
   | Sum.inr (Sum.inr (Sum.inr (Sum.inl a))) =>
-      C (jobArcTail a) - P.bigM * (1 - δ a) ≤ s (jobArcHead a)
+      C (Fin.DirectedPair.tail a) - P.bigM * (1 - δ a) ≤ s (Fin.DirectedPair.head a)
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))) =>
-      C (jobArcHead a) - P.bigM * δ a ≤ s (jobArcTail a)
+      C (Fin.DirectedPair.head a) - P.bigM * δ a ≤ s (Fin.DirectedPair.tail a)
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl ij))))) =>
-      δ (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
-        δ (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) ≤ 1
+      δ (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
+        δ (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2)) ≤ 1
   | Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr ij))))) =>
-      1 ≤ δ (jobArcOfNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
-        δ (jobArcOfNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
+      1 ≤ δ (Fin.DirectedPair.ofNe ij.1.1 ij.1.2 (ne_of_lt ij.2)) +
+        δ (Fin.DirectedPair.ofNe ij.1.2 ij.1.1 (ne_of_gt ij.2))
 
 private theorem rowInequality_iff
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n))
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n))
     (row : constraintRow n) :
     (P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1 +
         P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ xy.2)
@@ -731,7 +694,7 @@ private theorem rowInequality_iff
 
 private theorem mixedPoint_linearConstraints_iff
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     P.toMixedIntegerLinearProgram.integerMatrix *ᵥ xy.1 +
           P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ xy.2 ≤
         P.toMixedIntegerLinearProgram.rhs ↔
@@ -739,17 +702,17 @@ private theorem mixedPoint_linearConstraints_iff
         (∀ i : Fin n,
           completionTimeOfMixedPoint xy i =
             startTimeOfMixedPoint xy i + P.processingTime i) ∧
-        (∀ a : jobArc n,
-          completionTimeOfMixedPoint xy (jobArcTail a) -
+        (∀ a : Fin.DirectedPair n,
+          completionTimeOfMixedPoint xy (Fin.DirectedPair.tail a) -
               P.bigM * (1 - orderingOfMixedPoint xy a) ≤
-            startTimeOfMixedPoint xy (jobArcHead a)) ∧
-        (∀ a : jobArc n,
-          completionTimeOfMixedPoint xy (jobArcHead a) -
+            startTimeOfMixedPoint xy (Fin.DirectedPair.head a)) ∧
+        (∀ a : Fin.DirectedPair n,
+          completionTimeOfMixedPoint xy (Fin.DirectedPair.head a) -
               P.bigM * orderingOfMixedPoint xy a ≤
-            startTimeOfMixedPoint xy (jobArcTail a)) ∧
+            startTimeOfMixedPoint xy (Fin.DirectedPair.tail a)) ∧
         ∀ i j : Fin n, ∀ hij : i < j,
-          orderingOfMixedPoint xy (jobArcOfNe i j (ne_of_lt hij)) +
-              orderingOfMixedPoint xy (jobArcOfNe j i (ne_of_gt hij)) = 1 := by
+          orderingOfMixedPoint xy (Fin.DirectedPair.ofNe i j (ne_of_lt hij)) +
+              orderingOfMixedPoint xy (Fin.DirectedPair.ofNe j i (ne_of_gt hij)) = 1 := by
   -- Read paired inequalities as equalities, and conversely dispatch every semantic row.
   constructor
   · intro hrows
@@ -769,7 +732,7 @@ private theorem mixedPoint_linearConstraints_iff
         (rowInequality_iff P xy
           (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl a)))))).mp (hrows _)
     · intro i j hij
-      let ij : strictJobPair n := ⟨(i, j), hij⟩
+      let ij : Fin.StrictUpperTriangle n := ⟨(i, j), hij⟩
       have hu :=
         (rowInequality_iff P xy
           (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inr (Sum.inl ij))))))).mp
@@ -798,15 +761,15 @@ private theorem mixedPoint_linearConstraints_iff
               · exact le_of_eq (hpair ij.1.1 ij.1.2 ij.2).symm
 
 private theorem jobArcOfNe_tail_head
-    (a : jobArc n) :
-    jobArcOfNe (jobArcTail a) (jobArcHead a) a.2 = a := by
+    (a : Fin.DirectedPair n) :
+    Fin.DirectedPair.ofNe (Fin.DirectedPair.tail a) (Fin.DirectedPair.head a) a.2 = a := by
   -- Subtype extensionality reduces the claim to the unchanged ordered pair.
   apply Subtype.ext
   rfl
 
 private theorem jobArcOfNe_head_tail
-    (a : jobArc n) :
-    jobArcOfNe (jobArcHead a) (jobArcTail a) a.2.symm = reverseJobArc a := by
+    (a : Fin.DirectedPair n) :
+    Fin.DirectedPair.ofNe (Fin.DirectedPair.head a) (Fin.DirectedPair.tail a) a.2.symm = Fin.DirectedPair.reverse a := by
   -- Subtype extensionality reduces the claim to the reversed ordered pair.
   apply Subtype.ext
   rfl
@@ -833,30 +796,30 @@ private theorem eq_zero_or_one_of_nonneg_of_le_one_of_intCast
     simp [hz_one]
 
 private theorem ordering_binary_of_pairwiseChoice
-    (δ : jobArc n → ℝ)
+    (δ : Fin.DirectedPair n → ℝ)
     (h_nonneg : ∀ a, 0 ≤ δ a)
     (h_int : ∀ a, ∃ z : ℤ, δ a = (z : ℝ))
     (h_pair : ∀ i j : Fin n, ∀ hij : i < j,
-      δ (jobArcOfNe i j (ne_of_lt hij)) +
-          δ (jobArcOfNe j i (ne_of_gt hij)) = 1) :
+      δ (Fin.DirectedPair.ofNe i j (ne_of_lt hij)) +
+          δ (Fin.DirectedPair.ofNe j i (ne_of_gt hij)) = 1) :
     ∀ a, δ a = 0 ∨ δ a = 1 := by
   -- Orient each off-diagonal arc, bound it using the opposite nonnegative arc, and use integrality.
   intro a
   rcases lt_or_gt_of_ne a.2 with hlt | hgt
-  · have hchoice := h_pair (jobArcTail a) (jobArcHead a) hlt
+  · have hchoice := h_pair (Fin.DirectedPair.tail a) (Fin.DirectedPair.head a) hlt
     rw [jobArcOfNe_tail_head a, jobArcOfNe_head_tail a] at hchoice
     have ha_le_one : δ a ≤ 1 := by
-      linarith [h_nonneg (reverseJobArc a)]
+      linarith [h_nonneg (Fin.DirectedPair.reverse a)]
     exact eq_zero_or_one_of_nonneg_of_le_one_of_intCast (h_nonneg a) ha_le_one (h_int a)
-  · have hchoice := h_pair (jobArcHead a) (jobArcTail a) hgt
+  · have hchoice := h_pair (Fin.DirectedPair.head a) (Fin.DirectedPair.tail a) hgt
     rw [jobArcOfNe_head_tail a, jobArcOfNe_tail_head a] at hchoice
     have ha_le_one : δ a ≤ 1 := by
-      linarith [h_nonneg (reverseJobArc a)]
+      linarith [h_nonneg (Fin.DirectedPair.reverse a)]
     exact eq_zero_or_one_of_nonneg_of_le_one_of_intCast (h_nonneg a) ha_le_one (h_int a)
 
 private theorem mixedPoint_mem_feasibleSet_iff
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     xy ∈ P.toMixedIntegerLinearProgram.feasibleSet ↔
       P.feasible (startTimeOfMixedPoint xy) (completionTimeOfMixedPoint xy)
         (orderingOfMixedPoint xy) := by
@@ -869,10 +832,10 @@ private theorem mixedPoint_mem_feasibleSet_iff
       ⟨hrelease, hcompletion, hforward, hbackward, hpair⟩
     have hordering_nonneg : ∀ a, 0 ≤ orderingOfMixedPoint xy a := by
       intro a
-      exact hx_nonneg ((Fintype.equivFin (jobArc n)) a)
+      exact hx_nonneg ((Fintype.equivFin (Fin.DirectedPair n)) a)
     have hordering_int : ∀ a, ∃ z : ℤ, orderingOfMixedPoint xy a = (z : ℝ) := by
       intro a
-      exact hx_int ((Fintype.equivFin (jobArc n)) a)
+      exact hx_int ((Fintype.equivFin (Fin.DirectedPair n)) a)
     have hbinary :=
       ordering_binary_of_pairwiseChoice (orderingOfMixedPoint xy)
         hordering_nonneg hordering_int hpair
@@ -890,7 +853,7 @@ private theorem mixedPoint_mem_feasibleSet_iff
         feasible_nonoverlapForward hsource, feasible_nonoverlapBackward hsource,
         feasible_pairwiseChoice hsource⟩
     · intro k
-      have hk := feasible_binary hsource ((Fintype.equivFin (jobArc n)).symm k)
+      have hk := feasible_binary hsource ((Fintype.equivFin (Fin.DirectedPair n)).symm k)
       simpa [orderingOfMixedPoint] using hk
     · have hs : ∀ i : Fin n, 0 ≤ xy.2 (Fin.castAdd n i) := by
         intro i
@@ -913,12 +876,12 @@ theorem toMixedIntegerLinearProgram_isMixedZeroOne
   rw [P.toMixedIntegerLinearProgram.mem_mixedZeroOneFeasibleSet_iff]
   refine ⟨hrows, ?_, hy_nonneg⟩
   intro k
-  have hk := feasible_binary hsource ((Fintype.equivFin (jobArc n)).symm k)
+  have hk := feasible_binary hsource ((Fintype.equivFin (Fin.DirectedPair n)).symm k)
   simpa [orderingOfMixedPoint] using hk
 
 @[simp] private theorem startTimeOfMixedPoint_toMixedPoint
     (s C : Fin n → ℝ)
-    (δ : jobArc n → ℝ) :
+    (δ : Fin.DirectedPair n → ℝ) :
     startTimeOfMixedPoint (toMixedPoint s C δ) = s := by
   -- Evaluate the left injection of the continuous coordinate split.
   funext i
@@ -926,7 +889,7 @@ theorem toMixedIntegerLinearProgram_isMixedZeroOne
 
 @[simp] private theorem completionTimeOfMixedPoint_toMixedPoint
     (s C : Fin n → ℝ)
-    (δ : jobArc n → ℝ) :
+    (δ : Fin.DirectedPair n → ℝ) :
     completionTimeOfMixedPoint (toMixedPoint s C δ) = C := by
   -- Evaluate the right injection of the continuous coordinate split.
   funext i
@@ -935,7 +898,7 @@ theorem toMixedIntegerLinearProgram_isMixedZeroOne
 
 @[simp] private theorem orderingOfMixedPoint_toMixedPoint
     (s C : Fin n → ℝ)
-    (δ : jobArc n → ℝ) :
+    (δ : Fin.DirectedPair n → ℝ) :
     orderingOfMixedPoint (toMixedPoint s C δ) = δ := by
   -- Cancel the finite equivalence used to enumerate directed arcs.
   funext a
@@ -943,7 +906,7 @@ theorem toMixedIntegerLinearProgram_isMixedZeroOne
 
 private theorem objectiveValue_eq_toMixedIntegerLinearProgram_objectiveValue
     (P : SingleMachineReleaseTimeProblem n)
-    (xy : MixedRealPoint (Fintype.card (jobArc n)) (n + n)) :
+    (xy : MixedRealPoint (Fintype.card (Fin.DirectedPair n)) (n + n)) :
     P.objectiveValue (completionTimeOfMixedPoint xy) =
       P.toMixedIntegerLinearProgram.objectiveValue xy := by
   -- The integer and start-time objective coefficients vanish; the completion block remains.

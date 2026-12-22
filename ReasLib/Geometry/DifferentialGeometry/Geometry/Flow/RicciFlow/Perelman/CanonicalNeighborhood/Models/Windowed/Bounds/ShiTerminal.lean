@@ -12,7 +12,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.Smooth
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
@@ -38,7 +37,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance shiTerminalC1 : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 def windowedShiConstant (K : ℝ) (m : ℕ) : ℝ :=
   shiLocalUniformBound 3 m (sourceCurvatureBound 3 K) (Real.sqrt (sourceCurvatureBound 3 K)) *
@@ -70,7 +68,6 @@ theorem WindowedModelWitness.normalized_window
       change t + s / S.scalar t x < t
       linarith
 
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.normalized_fixed_window
     {eps kappa : ℝ} {x : M} {t : ℝ}
@@ -86,11 +83,10 @@ theorem WindowedModelWitness.normalized_fixed_window
   exact ⟨(Icc_subset_Icc (neg_le_neg hdepth) le_rfl).trans hcarrier,
     (Ioo_subset_Ioo (neg_le_neg hdepth) le_rfl).trans hreg⟩
 
-
 theorem WindowedModelWitness.normalized_curvDerivNorm_bound_on_model_ball
     (hS : IsSolutionOn S) {eps kappa K R a b : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
-    (hR : 0 ≤ R) (hbuffer : R + 1 ≤ modelRadius eps)
+    (hR : 0 ≤ R) (hbuffer : R + 1 ≤ Real.invSqrt eps)
     (hregular : Ioo (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (ha : -modelDepth eps < a) (hab : a < b) (hb : b ≤ 0)
     (hmodel : ∀ s ∈ Icc a b, ∀ y ∈
@@ -155,7 +151,6 @@ theorem WindowedModelWitness.normalized_curvDerivNorm_bound_on_model_ball
   change curvDerivNorm m (P.base.metric s) (W.embedding y) ≤ _
   simpa only [show Module.finrank ℝ ThreeSpace = 3 by simp [ThreeSpace], K0] using h
 
-
 theorem WindowedModelWitness.normalized_interior_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -201,7 +196,6 @@ theorem WindowedModelWitness.normalized_interior_curvature_derivative_bound
       windowedShiConstant, K0] using hb
   exact hb'
 
-
 theorem WindowedModelWitness.normalized_terminal_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -219,9 +213,8 @@ theorem WindowedModelWitness.normalized_terminal_curvature_derivative_bound
   apply solution_nablaKRm04NormSqIntrinsic_le_terminal P hP
     (a := -4) (b := 0) (by norm_num) hslab hreg m x
   filter_upwards [Ioo_mem_nhdsLT (show (-1 : ℝ) < 0 by norm_num)] with r hr
-  exact le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _)
+  exact DifferentialGeometry.Analysis.le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel m hr)
-
 
 theorem WindowedModelWitness.terminal_curvature_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}

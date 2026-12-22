@@ -40,7 +40,7 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {F : C ⥤ D} [F.IsContinuous J K]
 variable {O₁ O₂ : Sheaf J CommRingCat.{max u v}}
 variable {R : Sheaf K RingCat.{max u v}}
-variable {alpha : ringSheaf J O₂ ⟶
+variable {alpha : Sheaf.ringSheafOfComm O₂ ⟶
   (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj R}
 variable [(SheafOfModules.pushforward alpha).IsRightAdjoint]
 variable {M : SheafOfModules R} {phi : O₁ ⟶ O₂}

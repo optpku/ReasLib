@@ -106,12 +106,12 @@ private theorem edgeProd_joint
     (A : Real → SmoothCcTensor g 0 2) (V : SmoothCcTensor g 0 2)
     (hA : JointlySmoothCcTensorFamily (I := I) g 0 2 S A) :
     JointlySmoothCcTensorFamily (I := I) g 0 4 S
-      (fun t => fourTensorProductCoefficient (I := I) (M := M) g (A t) V) := by
+      (fun t => pairProd4 (I := I) (M := M) g (A t) V) := by
   have hC := JointlySmoothCcTensorFamily.const (I := I) (M := M) (S := S) g
     (slotExtendIter (I := I) (M := M) g 0 2 2 V)
   have h := JointlySmoothCcTensorFamily.comp (I := I) (M := M)
     (a := 0) (b := 2) (c := 4) g hC hA
-  simpa only [fourTensorProductCoefficient, operatorFieldComposition_zero_eq_operatorFieldApply] using h
+  simpa only [pairProd4, operatorFieldComposition_zero_eq_operatorFieldApply] using h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem edgePartner_joint

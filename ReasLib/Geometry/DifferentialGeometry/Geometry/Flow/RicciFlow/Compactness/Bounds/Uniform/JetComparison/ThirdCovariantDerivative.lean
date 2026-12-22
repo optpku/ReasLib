@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Connection.SecondDerivative
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
 
 set_option autoImplicit false
 
@@ -37,22 +37,6 @@ private theorem covariant_derivative_step_zero (gRef : SmoothRiemannianMetric I 
   have hc : covStep (I := I) gRef s 0 + covStep (I := I) gRef s 0 =
       covStep (I := I) gRef s 0 + 0 := by rw [add_zero]; exact h.symm
   exact add_left_cancel hc
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem sqrt_covariant_tensor_norm_sq_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SBundle.Tensor0SSpace s I x)) = 0 := by
-  classical
-  obtain ⟨basis, hON⟩ :=
-    DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j; constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv]
-  rw [show (∑ slots : Fin s → Fin (Module.finrank Real (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SBundle.Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
-  · exact Real.sqrt_zero
-  · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]; simp
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private theorem telescoping_covariant_derivative_difference_accumulation_one (g₁ g₂ : SmoothRiemannianMetric I M) (r : ℕ)
@@ -295,7 +279,7 @@ theorem third_iterated_covariant_derivative_le_comparison_constant
     interval_cases m
     · simp only [ite_eq_right (by norm_num : (0 : ℕ) ≠ 1), ite_eq_right (by norm_num : (0 : ℕ) ≠ 2), zero_mul]
       rw [show telescAccum (I := I) g₁ g₂ r T 0 = 0 from rfl, covariant_derivative_step_zero]
-      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrt_covariant_tensor_norm_sq_zero, le_refl]
+      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, Internal.sqrt_normSq_zero, le_refl]
     · simp only [reduceIte]
       rw [telescoping_covariant_derivative_difference_accumulation_one (I := I) g₁ g₂ r T]
       refine le_trans (covStepDiff_of_jets (I := I) g₁ g₂ r T x

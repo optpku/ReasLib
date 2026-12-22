@@ -11,6 +11,7 @@ public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks
 public import ReasLib.Analysis.Convex.FunctionOn
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.Analysis.Convex.SupportFunction.Coordinate
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.EffectiveDomain
 import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Analysis.Convex.Function.Pointwise
@@ -317,7 +318,7 @@ private lemma sum_support_domain_le_support_blockSum {n m : Nat}
     rw [SupportFunction.coordinate_apply]
     congr 1
     ext z
-    simp only [S, domi, Set.mem_image, Set.mem_setOf_eq, eq_comm]
+    simp only [S, domi, Set.mem_image, Set.mem_ofPred_eq, eq_comm]
   have hsubset :
       sumSet (Finset.univ : Finset (Fin m)) ⊆
         {z : EReal |
@@ -361,7 +362,7 @@ private lemma sum_support_domain_le_support_blockSum {n m : Nat}
     have hsum_coe :
         (∑ i : Fin m, ((dotProduct (xBlocks i) (xStar i) : ℝ) : EReal)) =
           ((∑ i : Fin m, dotProduct (xBlocks i) (xStar i) : ℝ) : EReal) := by
-      exact (ereal_coe_sum Finset.univ
+      exact (EReal.coe_finsetSum Finset.univ
           (fun i => dotProduct (xBlocks i) (xStar i))).symm
     refine ⟨x, hx_dom, ?_⟩
     calc
@@ -450,7 +451,7 @@ lemma support_domain_blockSum {n m : Nat}
               ((∑ i : Fin m,
                   dotProduct (blockProjCoord (n := n) (m := m) i x) (xStar i) : ℝ) :
                 EReal) := by
-          exact (ereal_coe_sum Finset.univ
+          exact (EReal.coe_finsetSum Finset.univ
               (fun i =>
                 dotProduct (blockProjCoord (n := n) (m := m) i x) (xStar i))).symm
         calc
@@ -462,7 +463,7 @@ lemma support_domain_blockSum {n m : Nat}
           _ = ∑ i : Fin m,
               ((dotProduct (blockProjCoord (n := n) (m := m) i x) (xStar i) : ℝ) :
                 EReal) := by
-            simpa using hsum_coe.symm
+            exact hsum_coe.symm
       have hsum_le' :
           (∑ i : Fin m,
               ((dotProduct (blockProjCoord (n := n) (m := m) i x) (xStar i) : ℝ) : EReal)) ≤

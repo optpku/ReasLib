@@ -67,7 +67,6 @@ theorem exists_pos_perturbation_lt_on_compact
       exact hne ⟨x, hx, le_of_not_gt hbad⟩
     linarith [hf_le x hx]
 
-
 theorem exists_interior_max_of_boundary_perturbation
     {K : Set X} (hK : IsCompact K) {p : X} (hp : p ∈ interior K)
     {f h : X → ℝ} (hf : ContinuousOn f K) (hh : ContinuousOn h K)
@@ -103,21 +102,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-omit [FiniteDimensional ℝ E] in
-private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
-    ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y := by
-  have h : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 f y :=
-    (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
-  exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
-
 private theorem laplacian_neg_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
     laplacian (I := I) (LeviCivita (I := I) g) g (fun y => -f y) x =
       -laplacian (I := I) (LeviCivita (I := I) g) g f x := by
   have h := laplacian_smul_at (I := I) (LeviCivita (I := I) g) g (-1 : ℝ)
-    (eventually_mdifferentiable_of_smooth hf)
+    (Internal.eventually_mdifferentiable_of_smooth hf)
     ((gradientFun_contMDiffAt (I := I) g hf).mdifferentiableAt (by simp))
   have heq : (-1 : ℝ) • f = fun y => -f y := by
     funext y
@@ -125,14 +116,14 @@ private theorem laplacian_neg_of_contMDiffAt
   rw [heq, neg_one_mul] at h
   exact h
 
-private theorem laplacian_add_of_contMDiffAt
+protected theorem Internal.laplacian_add_of_contMDiffAt
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
     (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x) :
     laplacian (I := I) (LeviCivita (I := I) g) g (fun y => f y + h y) x =
       laplacian (I := I) (LeviCivita (I := I) g) g f x +
         laplacian (I := I) (LeviCivita (I := I) g) g h x := by
-  have hsub := laplacian_sub_of_contMDiffAt (I := I)
+  have hsub := Operator.laplacian_sub_at_of_contMDiffAt (I := I)
     (LeviCivita (I := I) g) g hf hh.neg
   rw [laplacian_neg_of_contMDiffAt (I := I) g hh] at hsub
   simpa only [sub_neg_eq_add] using hsub
@@ -171,9 +162,9 @@ theorem false_of_positive_laplacian_boundary_perturbation [I.Boundaryless]
   rw [laplacian_const] at hnonpos
   change laplacian (I := I) (LeviCivita (I := I) g) g
     (fun y => φ y + δ * h y) z ≤ 0 at hnonpos
-  rw [laplacian_add_of_contMDiffAt (I := I) g hφ hscaled] at hnonpos
+  rw [Internal.laplacian_add_of_contMDiffAt (I := I) g hφ hscaled] at hnonpos
   have hscale := laplacian_smul_at (I := I) (LeviCivita (I := I) g) g δ
-    (eventually_mdifferentiable_of_smooth hhz)
+    (Internal.eventually_mdifferentiable_of_smooth hhz)
     ((gradientFun_contMDiffAt (I := I) g hhz).mdifferentiableAt (by simp))
   change laplacian (I := I) (LeviCivita (I := I) g) g (fun y => δ * h y) z = δ * L at hscale
   rw [hscale] at hnonpos

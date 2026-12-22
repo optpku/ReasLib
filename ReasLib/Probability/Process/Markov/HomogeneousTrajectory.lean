@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Probability.Kernel.FiniteDimensional
+import all ReasLib.Probability.Kernel.FiniteDimensional
 public import ReasLib.Probability.Kernel.Trajectory
 public import ReasLib.Probability.Process.Stationary
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -90,6 +91,7 @@ the terminal coordinate projection on `Iic 1`. -/
   simpa [lastStateAsHistory] using
     (measurable_pi_apply (⟨1, mem_Iic.2 le_rfl⟩ : Iic 1))
 
+omit [MeasurableSpace E] in
 /-- On one-step histories, dropping the initial coordinate is exactly the
 same as repacking the terminal state as the unique length-zero history. -/
 private theorem dropFirstPrefix_zero_eq_lastStateAsHistory :
@@ -129,25 +131,6 @@ instance isMarkovKernel_homogeneousTrajectoryKernel (κ : Kernel E E) [IsMarkovK
     (n : ℕ) : IsMarkovKernel (homogeneousTrajectoryKernel κ n) :=
   IsMarkovKernel.comap κ _
 
-/-- After gluing a prefix history with a one-point tail, applying
-`historySuccEquiv` recovers the prefix together with the terminal state. -/
-@[simp] private theorem historySuccEquiv_apply_IicProdIoc
-    (n : ℕ) (z : (Π _ : Iic n, E) × (Π _ : Ioc n (n + 1), E)) :
-    historySuccEquiv (E := E) n
-        (_root_.IicProdIoc (X := fun _ : ℕ ↦ E) n (n + 1) z) =
-      Prod.map id (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n).symm z := by
-  -- Proof comment: `historySuccEquiv` splits the glued successor history back into its stored
-  -- prefix restriction and unique terminal coordinate.
-  rcases z with ⟨z₁, z₂⟩
-  ext i
-  · simpa [historySuccEquiv_apply] using
-      congrFun
-        (congrFun
-          (frestrictLe₂_comp_IicProdIoc (X := fun _ : ℕ ↦ E) (hab := Nat.le_succ n))
-          (z₁, z₂))
-        i
-  · simp [historySuccEquiv_apply, _root_.IicProdIoc_def, MeasurableEquiv.piSingleton]
-
 /-- The inverse of `historySuccEquiv` glues a prefix history and a final
 state back into the corresponding successor history. -/
 @[simp] private theorem historySuccEquiv_symm_apply
@@ -156,20 +139,9 @@ state back into the corresponding successor history. -/
       _root_.IicProdIoc (X := fun _ : ℕ ↦ E) n (n + 1)
         (z.1, MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n z.2) := by
   apply (historySuccEquiv (E := E) n).injective
-  rw [MeasurableEquiv.apply_symm_apply, historySuccEquiv_apply_IicProdIoc]
+  rw [MeasurableEquiv.apply_symm_apply, succHistoryEquivLocal_apply_IicProdIoc]
   rcases z with ⟨history, state⟩
   simp
-
-/-- Splitting a glued history extracts the stored prefix and evaluates its singleton tail. -/
-private theorem historySuccEquiv_comp_IicProdIoc
-    (n : ℕ) :
-    historySuccEquiv (E := E) n ∘
-        _root_.IicProdIoc (X := fun _ : ℕ ↦ E) n (n + 1) =
-      Prod.map id (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n).symm := by
-  -- Proof comment: the previous pointwise lemma is exactly the composed-map normal form needed
-  -- when rewriting mapped successor-history kernels.
-  funext z
-  simpa using historySuccEquiv_apply_IicProdIoc (E := E) n z
 
 /-- Dropping time `0` from a successor history and then splitting by
 `historySuccEquiv` is the same as first splitting and then dropping time `0` from the prefix
@@ -200,7 +172,7 @@ private theorem dropFirstPrefix_eq_historySuccEquiv_comp
       MeasurableEquiv.piSingleton, hi]
     have hi_eq : i.1 = n + 1 := by
       exact le_antisymm (mem_Iic.1 i.2) (Nat.succ_le_of_lt (lt_of_not_ge hi))
-    simpa [hi_eq]
+    simp [hi_eq]
 
 /-- The homogeneous kernel at stage `n + 1` is obtained from the stage-`n`
 kernel by forgetting the initial coordinate of the history. -/
@@ -230,7 +202,7 @@ theorem partialTraj_succ_self_map_historySuccEquiv
         (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n)))
     (f := _root_.IicProdIoc (X := fun _ : ℕ ↦ E) n (n + 1))
     (g := historySuccEquiv (E := E) n) measurable_IicProdIoc (by fun_prop)]
-  rw [historySuccEquiv_comp_IicProdIoc]
+  rw [succHistoryEquivLocal_comp_IicProdIoc]
   rw [← Kernel.map_prod_map _ _ measurable_id
     (MeasurableEquiv.symm (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n)).measurable]
   rw [Kernel.map_id]
@@ -240,7 +212,7 @@ theorem partialTraj_succ_self_map_historySuccEquiv
     (g := (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n).symm)
     (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n).measurable
     (MeasurableEquiv.symm (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) n)).measurable]
-  simpa using (Kernel.map_id (homogeneousTrajectoryKernel (E := E) κ n))
+  simp
 
 /-- Mapping the product split back through
 `historySuccEquiv.symm` reconstructs the one-step homogeneous partial trajectory. -/
@@ -434,7 +406,7 @@ theorem homogeneousTrajectoryKernel_zero_comp_initial
       ((fun x : Π _ : Iic 0, E ↦ x ⟨0, mem_Iic.2 le_rfl⟩) ∘ e) = id := by
     funext x
     simp [e]
-  simpa [heval] using (rfl : (Kernel.comap κ id measurable_id : Kernel E E) ∘ₘ π = κ ∘ₘ π)
+  simp [heval]
 
 /-- Packaging the one-step pushed-forward initial law as the unique
 zero-length history commutes with the zero-step homogeneous history kernel. -/

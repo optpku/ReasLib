@@ -61,14 +61,14 @@ theorem exists_integralSingularSubdivisionIterate_split (n : ℕ) (A B : Set X)
     ∃ (k : ℕ) (zA : integralSingularCoefficients ⟶ (integralSingularChains A).X (n + 2))
       (zB : integralSingularCoefficients ⟶ (integralSingularChains B).X (n + 2))
       (a : integralSingularCoefficients ⟶
-        (integralSingularChains (subspaceIntersection A B)).X (n + 1)),
+        (integralSingularChains (Set.subspaceIntersection A B)).X (n + 1)),
       zA ≫ (integralSingularChainMap (singularSubspaceInclusion A)).f (n + 2) +
         zB ≫ (integralSingularChainMap (singularSubspaceInclusion B)).f (n + 2) =
           integralSingularSubdivisionIterateChain (n + 1) k z ∧
       a ≫ (integralSingularChainMap
-          (singularSubspaceInclusion (subspaceIntersection A B))).f (n + 1) =
+          (singularSubspaceInclusion (Set.subspaceIntersection A B))).f (n + 1) =
         zB ≫ (integralSingularChains B).d (n + 2) (n + 1) ∧
-      a ≫ (integralSingularChains (subspaceIntersection A B)).d (n + 1) n = 0 := by
+      a ≫ (integralSingularChains (Set.subspaceIntersection A B)).d (n + 1) n = 0 := by
   obtain ⟨k, hk⟩ := exists_integralSingularSubdivisionIterate_small (n + 2) (twoSetCover A B)
     (twoSetCover_isOpen A B hA hB) (twoSetCover_cover A B hcover) (z (ULift.up 1))
   obtain ⟨a', b', hab⟩ := integralSingularTwoSetSmallChains_decompose (n + 2) A B
@@ -102,16 +102,16 @@ theorem exists_integralSingularSubdivisionIterate_split (n : ℕ) (A B : Set X)
       rw [integralSingularChainsIn_eq_range]
       exact ⟨_, rfl⟩)
   have hW' : (integralSingularChains B).d (n + 2) (n + 1) b' ∈
-      integralSingularChainsIn (n + 1) (subspaceIntersection A B) :=
+      integralSingularChainsIn (n + 1) (Set.subspaceIntersection A B) :=
     (integralSingularChainsIn_subspace_iff (n + 1) A B _).mpr hW
   have hac_inclusion : (integralSingularChainMap
-      (singularSubspaceInclusion (subspaceIntersection A B))).f (n + 1)
-      (integralSingularChainRestriction (n + 1) (subspaceIntersection A B)
+      (singularSubspaceInclusion (Set.subspaceIntersection A B))).f (n + 1)
+      (integralSingularChainRestriction (n + 1) (Set.subspaceIntersection A B)
         ⟨(integralSingularChains B).d (n + 2) (n + 1) b', hW'⟩) =
       (integralSingularChains B).d (n + 2) (n + 1) b' :=
-    integralSingularChainRestriction_inclusion (n + 1) (subspaceIntersection A B) _
-  have hac_cycle : (integralSingularChains (subspaceIntersection A B)).d (n + 1) n
-      (integralSingularChainRestriction (n + 1) (subspaceIntersection A B)
+    integralSingularChainRestriction_inclusion (n + 1) (Set.subspaceIntersection A B) _
+  have hac_cycle : (integralSingularChains (Set.subspaceIntersection A B)).d (n + 1) n
+      (integralSingularChainRestriction (n + 1) (Set.subspaceIntersection A B)
         ⟨(integralSingularChains B).d (n + 2) (n + 1) b', hW'⟩) = 0 := by
     have hW0 : (integralSingularChains B).d (n + 1) n
         ((integralSingularChains B).d (n + 2) (n + 1) b') = 0 := by
@@ -120,16 +120,16 @@ theorem exists_integralSingularSubdivisionIterate_split (n : ℕ) (A B : Set X)
         ((integralSingularChains B).d_comp_d (n + 2) (n + 1) n)
       simpa only [ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.hom_zero,
         LinearMap.zero_apply] using h
-    have h := integralSingularChainRestriction_boundary (n) (subspaceIntersection A B)
+    have h := integralSingularChainRestriction_boundary (n) (Set.subspaceIntersection A B)
       ⟨(integralSingularChains B).d (n + 2) (n + 1) b', hW'⟩
     simp only [hW0] at h
-    have hz : integralSingularChainRestriction n (subspaceIntersection A B)
-        (0 : integralSingularChainsIn n (subspaceIntersection A B)) = 0 := map_zero _
+    have hz : integralSingularChainRestriction n (Set.subspaceIntersection A B)
+        (0 : integralSingularChainsIn n (Set.subspaceIntersection A B)) = 0 := map_zero _
     rw [← h]
     exact hz
   refine ⟨k, integralSingularChainOfElement a', integralSingularChainOfElement b',
     integralSingularChainOfElement (integralSingularChainRestriction (n + 1)
-      (subspaceIntersection A B)
+      (Set.subspaceIntersection A B)
       ⟨(integralSingularChains B).d (n + 2) (n + 1) b', hW'⟩), ?_, ?_, ?_⟩
   · rw [integralSingularChainOfElement_comp, integralSingularChainOfElement_comp,
       ← integralSingularChainOfElement_add, hab]
@@ -144,15 +144,15 @@ theorem exists_integralHomologyContractibleCoverEquiv_liftCycles_eq
     (z : integralSingularCoefficients ⟶ (integralSingularChains X).X (n + 2))
     (hz : z ≫ (integralSingularChains X).d (n + 2) (n + 1) = 0) :
     ∃ (a : integralSingularCoefficients ⟶
-        (integralSingularChains (subspaceIntersection A B)).X (n + 1))
-      (ha : a ≫ (integralSingularChains (subspaceIntersection A B)).d (n + 1) n = 0),
+        (integralSingularChains (Set.subspaceIntersection A B)).X (n + 1))
+      (ha : a ≫ (integralSingularChains (Set.subspaceIntersection A B)).d (n + 1) n = 0),
       integralHomologyContractibleCoverEquiv n A B hA hB hcover
         (((integralSingularChains X).liftCycles z (n + 1)
           ((ComplexShape.down ℕ).next_eq' (by rfl)) hz ≫
           (integralSingularChains X).homologyπ (n + 2)) (ULift.up 1)) =
-        (((integralSingularChains (subspaceIntersection A B)).liftCycles a n
+        (((integralSingularChains (Set.subspaceIntersection A B)).liftCycles a n
           ((ComplexShape.down ℕ).next_eq' (by rfl)) ha ≫
-          (integralSingularChains (subspaceIntersection A B)).homologyπ (n + 1))
+          (integralSingularChains (Set.subspaceIntersection A B)).homologyπ (n + 1))
           (ULift.up 1)) := by
   obtain ⟨k, zA, zB, a, hsplit, ha, hac⟩ :=
     exists_integralSingularSubdivisionIterate_split n A B hA hB hcover z hz

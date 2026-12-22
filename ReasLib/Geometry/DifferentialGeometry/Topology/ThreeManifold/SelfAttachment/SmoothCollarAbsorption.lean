@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Topology.SelfAttachment
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def stretchedCollarInterior : TopologicalSpace.Opens (Sphere (n := 3) × ℝ) :=
   ⟨univ ×ˢ Ioo (1 : ℝ) 2, isOpen_univ.prod isOpen_Ioo⟩
@@ -405,7 +405,7 @@ end DifferentialGeometry.Topology.SelfAttachment
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)

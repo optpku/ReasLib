@@ -266,7 +266,7 @@ lemma isSeqCompact_subprobability_piece
     (K : CompactExhaustion E) (n : ℕ) :
     IsSeqCompact (Set.univ : Set {ν : FiniteMeasure ↥(K n) | ν.mass ≤ 1}) := by
   -- Local instance justification (proof-local temporary data): weak sequential compactness on the subtype uses compactness of this specific exhaustion piece.
-  letI : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
+  let : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
   exact isSeqCompact_iff_isSeqCompact_univ.mp
     (FiniteMeasure.isSeqCompact_subprobability (E := ↥(K n)))
 

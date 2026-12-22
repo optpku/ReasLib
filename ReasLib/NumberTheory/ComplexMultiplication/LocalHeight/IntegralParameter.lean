@@ -147,7 +147,12 @@ lemma CMLattice.norm_disc_eq_one [PrimeSevenModEight d] (ι : ℂ →+* ℂ_[p])
 
 lemma norm_lt_one_of_eq_mul_add_mul : ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ∀ {u v z}, z =
   x * u + y * v → ‖u‖ < 1 → ‖v‖ < 1 → ‖z‖ < 1 := by
-    simp_all [(norm_add_le_max ..).trans_lt, mul_lt_one_of_nonneg_of_lt_one_right]
+  rintro hx hy u v z rfl hu hv
+  refine (norm_add_le_max ..).trans_lt (max_lt ?_ ?_)
+  · rw [norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg u) hx).trans_lt hu
+  · rw [norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg v) hy).trans_lt hv
 
 attribute [-simp] Asymptotics.isBigO_top sup_of_le_left sup_of_le_right
 

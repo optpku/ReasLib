@@ -47,7 +47,7 @@ variable {ι : Type (max w u v)} {X : ι → C} (c : Cofan X)
 def sheafifiedRepresentableCoconeFamily
     (s : Cofan fun i ↦ J.uliftSheafifiedRepresentable.{w} (X i)) :
     Presieve.FamilyOfElements s.pt.obj (Sieve.ofArrows X c.inj).arrows :=
-  fun {Y} f hf ↦ s.pt.obj.map (Sieve.ofArrows.h hf).op
+  fun {_} _ hf ↦ s.pt.obj.map (Sieve.ofArrows.h hf).op
     (J.uliftSheafifiedRepresentableHomEquiv s.pt _ (s.inj (Sieve.ofArrows.i hf)))
 
 end DisjointCover

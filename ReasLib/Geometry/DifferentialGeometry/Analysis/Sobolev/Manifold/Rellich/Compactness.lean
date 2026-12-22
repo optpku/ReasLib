@@ -42,19 +42,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [IsManifold I ∞ M] in
-lemma chartPushed_eq_chartPushedRaw_pou_mul_on_target
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ)
-    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushed (I := I) (M := M) ρ α u y =
-      chartPushedRaw (I := I) (M := M) α
-        (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) y := by
-  classical
-  unfold chartPushed
-  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
-    (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) hy]
-
-omit [IsManifold I ∞ M] in
 lemma chartPushedRaw_pou_mul_eq_zero_off_target
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ)
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}

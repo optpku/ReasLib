@@ -73,7 +73,7 @@ lemma estimate (d : ℕ) [NeZero d] (o : NumericOp) (x : Fin d → ℚ)
         add_le_add hE hA
       _ ≤ _ := by nlinarith [Nat.cast_nonneg (b.getD a (0,0)).2 (α := ℝ)]
   fin_cases j <;> simp only [real, rational, rationalCase, bound, boundCase, tag, rat, left, right, Valid] at hv ⊢
-  · exact ⟨rat_abs_le_num r, by simp⟩
+  · exact ⟨Rat.abs_cast_le_natAbs_num r, by simp⟩
   · exact ⟨hi _, by simp⟩
   · constructor
     · simpa only [Nat.cast_add] using (abs_add_le _ _).trans (add_le_add hA hB)

@@ -49,11 +49,10 @@ theorem isIso_of_iteratedCounit
     IsIso (comparisonOfModels S εF εG εGF) := by
   rw [(fullSubcategoryLocalizerMorphism P S).isIso_iff_of_hasLeftResolutions L]
   intro X
-  letI := hGF X.obj X.property
+  let := hGF X.obj X.property
   exact (comparisonOfModels_app_isIso_iff S εF εG εGF X.obj).2
     (h_iterated X.obj X.property)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Stacks 05T2: if a full subcategory supplies left resolutions and the counits for two
 chosen left-derived models and their composite are invertible on it, then the canonical
 comparison from the iterated model to the composite model is an isomorphism. This is the
@@ -72,8 +71,8 @@ theorem isIso
   apply isIso_of_iteratedCounit S P εF εG εGF _ hGF
   intro X hX
   rw [iteratedCounit_app]
-  letI := hF X hX
-  letI := hG X hX
+  let := hF X hX
+  let := hG X hX
   infer_instance
 
 end CategoryTheory.Functor.LeftDerived.Composition.FullSubcategory

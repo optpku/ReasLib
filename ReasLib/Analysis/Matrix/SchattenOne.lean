@@ -164,7 +164,7 @@ theorem trace_abs_le_trace_add_of_psd_split
     calc
       Matrix.diagonal ((mem_iff_isSymm.mp U.property).isHermitian_of_real.eigenvalues) = star e * U.val * e := hdiag.symm
       _ = star e * ((P.val - N.val) * e) := by
-            simpa [hsub, Matrix.mul_assoc]
+            simp [hsub, Matrix.mul_assoc]
       _ = star e * (P.val * e) - star e * (N.val * e) := by
             rw [Matrix.sub_mul, Matrix.mul_sub]
       _ = A - B := by
@@ -330,7 +330,7 @@ theorem schattenOneUnitBall_eq_image_psdSplitTraceBudget :
       ⟨P, N, hP, hN, hsub, hbudget⟩
     refine ⟨(P, N), ?_, ?_⟩
     · exact ⟨hP, hN, hbudget⟩
-    · simpa [hsub]
+    · simp [hsub]
   · rintro ⟨z, hz, rfl⟩
     rcases hz with ⟨hP, hN, hbudget⟩
     exact

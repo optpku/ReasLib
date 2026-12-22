@@ -286,7 +286,7 @@ theorem differentiabilitySet_dense_null_and_continuous_gradient {n : ℕ}
   · have hn : ∀ᵐ x ∂volume, x ∉ U \ D := by
       filter_upwards [hAE] with x hx
       exact fun h => h.2 ⟨h.1, hx h.1⟩
-    simpa only [not_not, setOf_mem_eq] using ae_iff.mp hn
+    simpa only [not_not, ofPred_mem_eq] using ae_iff.mp hn
 
 private theorem basisValues_of_coordinatePartial {n : ℕ} {f : (Fin n → ℝ) → EReal}
     (hf : ConvexFunction f) {x : Fin n → ℝ} (hx : f x ≠ ⊤ ∧ f x ≠ ⊥)
@@ -545,7 +545,7 @@ private lemma isGδ_zeroSet_of_nonneg_upperSemicontinuousOn
         have hrPos : 0 < r := by
           have hrNeZero : r ≠ 0 := by
             intro hrZero
-            exact hkZero (by simp [hr, hrZero])
+            exact hkZero (by simp [hrZero])
           exact lt_of_le_of_ne hrNonneg (Ne.symm hrNeZero)
         obtain ⟨m, hm⟩ := exists_nat_one_div_lt hrPos
         have hxm : x ∈ V m := Set.mem_iInter.1 hxAll m

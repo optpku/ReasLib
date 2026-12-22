@@ -224,33 +224,6 @@ private theorem closedBall_subset_unitBall_of_mem_ball_half
       _ < r + 1 / 2 := by linarith
   exact lt_of_lt_of_le hlt (by linarith)
 
-omit [NeZero d] in
-private lemma affine_map_restrict_ball_mul
-    {x₀ : E} {R ρ : ℝ} (hR : 0 < R) :
-    Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) ρ)) =
-      ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
-        (volume.restrict (Metric.ball x₀ (R * ρ))) := by
-  have hmeas : Measurable (fun z : E => x₀ + R • z) :=
-    (measurable_const_add x₀).comp (measurable_const_smul R)
-  calc
-    Measure.map (fun z : E => x₀ + R • z) (volume.restrict (Metric.ball (0 : E) ρ))
-        = Measure.map (fun z : E => x₀ + R • z)
-            (volume.restrict ((fun z : E => x₀ + R • z) ⁻¹' Metric.ball x₀ (R * ρ))) := by
-              rw [affine_preimage_ball_mul (d := d) (x₀ := x₀) (R := R) (ρ := ρ) hR]
-    _ = (Measure.map (fun z : E => x₀ + R • z) volume).restrict (Metric.ball x₀ (R * ρ)) := by
-          rw [Measure.restrict_map hmeas measurableSet_ball]
-    _ = (ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) • (volume : Measure E)).restrict
-          (Metric.ball x₀ (R * ρ)) := by
-            rw [show (fun z : E => x₀ + R • z) = (fun z => x₀ + z) ∘ (fun z => R • z) from rfl]
-            rw [← Measure.map_map (measurable_const_add x₀) (measurable_const_smul R)]
-            rw [Measure.map_addHaar_smul volume hR.ne']
-            rw [Measure.map_smul (c := ENNReal.ofReal |(R ^ Module.finrank ℝ E)⁻¹|)
-              (f := fun z : E => x₀ + z) (measurable_const_add x₀).aemeasurable,
-              (measurePreserving_add_left volume x₀).map_eq, abs_inv]
-    _ = ENNReal.ofReal (|R ^ Module.finrank ℝ E|⁻¹) •
-          (volume.restrict (Metric.ball x₀ (R * ρ))) := by
-            rw [Measure.restrict_smul]
-
 /-- Quantitative constant used to absorb the local-ball Harnack chain into the
 final exponential form. -/
 noncomputable def CHarnack (d : ℕ) [NeZero d] : ℝ :=
@@ -324,7 +297,7 @@ private theorem quarterBallInf_eq_essInf_eighthBall
         ENNReal.ofReal (|((1 / 2 : ℝ) ^ Module.finrank ℝ E)|⁻¹) •
           volume.restrict (Metric.ball c (1 / 8 : ℝ)) := by
     convert
-      affine_map_restrict_ball_mul (d := d) (x₀ := c) (R := (1 / 2 : ℝ)) (ρ := (1 / 4 : ℝ))
+      affine_map_restrict_ball_radius (d := d) (x₀ := c) (R := (1 / 2 : ℝ)) (ρ := (1 / 4 : ℝ))
         (by norm_num) using 1
     · simp
       norm_num

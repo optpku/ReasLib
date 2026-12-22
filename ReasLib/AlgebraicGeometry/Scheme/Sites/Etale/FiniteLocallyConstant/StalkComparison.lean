@@ -61,16 +61,16 @@ instance forgetModule_preservesPointColimits :
     ModuleCat.restrictScalars e.toRingHom
   let E : ModuleCat.{u + 1} Λ ≌ ModuleCat.{u + 1} T :=
     ModuleCat.restrictScalarsEquivalenceOfRingEquiv e
-  letI : F.IsEquivalence := E.isEquivalence_functor
-  letI : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{u + 1} T)) :=
+  let : F.IsEquivalence := E.isEquivalence_functor
+  let : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{u + 1} T)) :=
     ModuleCat.FilteredColimits.forget_preservesFilteredColimits
-  letI : PreservesFilteredColimitsOfSize.{u, u}
+  let : PreservesFilteredColimitsOfSize.{u, u}
       (CategoryTheory.forget (ModuleCat.{u + 1} T)) :=
     preservesFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
-  letI : PreservesFilteredColimitsOfSize.{u, u} F :=
+  let : PreservesFilteredColimitsOfSize.{u, u} F :=
     { preserves_filtered_colimits := fun J _ _ ↦
         E.toAdjunction.leftAdjoint_preservesColimits.preservesColimitsOfShape }
-  letI : PreservesFilteredColimitsOfSize.{u, u}
+  let : PreservesFilteredColimitsOfSize.{u, u}
       (F ⋙ CategoryTheory.forget (ModuleCat.{u + 1} T)) :=
     Limits.comp_preservesFilteredColimits F (CategoryTheory.forget (ModuleCat.{u + 1} T))
   exact inferInstanceAs (PreservesFilteredColimitsOfSize.{u, u}
@@ -112,7 +112,7 @@ def underlyingSheaf (F : Sheaf X.smallEtaleTopology (ModuleCat.{u + 1} Λ)) :
 theorem underlyingSheaf_finite
     (F : (Sheaf.finiteTypeLocallyConstantModule X.smallEtaleTopology Λ).FullSubcategory) :
     Sheaf.IsFiniteLocallyConstant (underlyingSheaf Λ F.obj) := by
-  letI : Sheaf.IsFiniteTypeLocallyConstantModule F.obj := F.property
+  let : Sheaf.IsFiniteTypeLocallyConstantModule F.obj := F.property
   exact Sheaf.IsFiniteTypeLocallyConstantModule.underlying_isFiniteLocallyConstant F.obj
 
 /-- The actual finite underlying set sheaf used by the set-level unit. -/

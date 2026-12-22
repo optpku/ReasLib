@@ -32,6 +32,7 @@ structure SecantIteration (n : ℕ) where
   inverseHessianPosDef : ∀ k, (inverseHessian k).PosDef
   pointSucc : ∀ k, point (k + 1) = point k +
     steps stepLength (directions inverseHessian (gradients objective point)) k
+  /-- The secant equation relates the point and gradient differences along the orbit. -/
   secant : ∀ k, inverseHessian (k + 1) *ᵥ
     WithLp.ofLp (gradient objective (point (k + 1)) - gradient objective (point k)) =
       WithLp.ofLp (point (k + 1) - point k)
@@ -358,16 +359,6 @@ theorem orbitStepNormPos {n : ℕ}
   rw [hzero, inner_zero_right] at hdescent
   exact lt_irrefl 0 hdescent
 
-/-- The secant hypothesis gives the exact
-relation between point and gradient differences. -/
-theorem orbitSecantEquation {n : ℕ}
-    (iteration : SecantIteration n) (k : ℕ) :
-    iteration.inverseHessian (k + 1) *ᵥ
-        WithLp.ofLp (gradient iteration.objective (iteration.point (k + 1)) -
-          gradient iteration.objective (iteration.point k)) =
-      WithLp.ofLp (iteration.point (k + 1) - iteration.point k) := by
-  exact iteration.secant k
-
 /-- Normalizing the displacement and
 gradient change by the same step length preserves the exact secant equation. -/
 theorem normalizedOrbitSecantEquation {n : ℕ}
@@ -378,7 +369,7 @@ theorem normalizedOrbitSecantEquation {n : ℕ}
             gradient iteration.objective (iteration.point k))) =
       WithLp.ofLp (‖iteration.point (k + 1) - iteration.point k‖⁻¹ •
         (iteration.point (k + 1) - iteration.point k)) := by
-  simp only [WithLp.ofLp_smul, Matrix.mulVec_smul, orbitSecantEquation]
+  simp only [WithLp.ofLp_smul, Matrix.mulVec_smul, iteration.secant k]
 
 /-- On the actual secant orbit the
 new gradient has a uniformly small component along the previous normalized step. -/

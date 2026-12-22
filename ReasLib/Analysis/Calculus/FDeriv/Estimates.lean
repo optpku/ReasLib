@@ -752,9 +752,9 @@ lemma norm_sub_sub_fderiv_le_mul_max
     have hzD : z ∈ D := hD_convex.segment_subset hv hu hz
     -- Convexity of the closed ball bounds the distance to the base point along the segment.
     have huBall : u ∈ Metric.closedBall x (max ‖u - x‖ ‖v - x‖) := by
-      simpa [Metric.mem_closedBall, dist_eq_norm] using le_max_left ‖u - x‖ ‖v - x‖
+      simp [Metric.mem_closedBall, dist_eq_norm]
     have hvBall : v ∈ Metric.closedBall x (max ‖u - x‖ ‖v - x‖) := by
-      simpa [Metric.mem_closedBall, dist_eq_norm] using le_max_right ‖u - x‖ ‖v - x‖
+      simp [Metric.mem_closedBall, dist_eq_norm]
     have hzBall : z ∈ Metric.closedBall x (max ‖u - x‖ ‖v - x‖) := by
       exact (convex_closedBall x (max ‖u - x‖ ‖v - x‖)).segment_subset hvBall huBall hz
     have hz_norm : ‖z - x‖ ≤ max ‖u - x‖ ‖v - x‖ := by
@@ -1059,7 +1059,7 @@ theorem limsup_norm_div_norm_le_of_fderiv_equiv
       refine herr_u0.trans ?_
       have hmax_le : max ‖u t - x‖ ‖x - x‖ ≤ ω t := by
         dsimp [ω]
-        simpa using le_max_left ‖u t - x‖ ‖v t - x‖
+        simp
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hmax_le (NNReal.coe_nonneg γ))
         (norm_nonneg _)
@@ -1074,7 +1074,7 @@ theorem limsup_norm_div_norm_le_of_fderiv_equiv
       refine herr_v0.trans ?_
       have hmax_le : max ‖v t - x‖ ‖x - x‖ ≤ ω t := by
         dsimp [ω]
-        simpa using le_max_right ‖u t - x‖ ‖v t - x‖
+        simp
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left hmax_le (NNReal.coe_nonneg γ))
         (norm_nonneg _)
@@ -1088,7 +1088,7 @@ theorem limsup_norm_div_norm_le_of_fderiv_equiv
       calc
         ‖(A : E →L[ℝ] E) (u t - x)‖ =
             ‖F (u t) - F x - (F (u t) - F x - (A : E →L[ℝ] E) (u t - x))‖ := by
-              simpa using congrArg norm hdecomp
+              simp
         _ ≤ ‖F (u t) - F x‖ + ‖F (u t) - F x - (A : E →L[ℝ] E) (u t - x)‖ :=
               norm_sub_le _ _
         _ ≤ ‖F (u t) - F x‖ + (γ : ℝ) * ω t * ‖u t - x‖ := by
@@ -1205,7 +1205,7 @@ theorem limsup_norm_div_norm_le_of_fderiv_equiv
       exact
         (continuous_const.add (continuous_const.mul continuous_id)).continuousAt.div
           ((continuous_const.sub (continuous_const.mul continuous_id)).continuousAt)
-          (by simpa [hμ_ne] using one_div_ne_zero hμ_ne)
+          (by simp [hμ_ne])
     have hκ_zero :
         (‖(A : E →L[ℝ] E)‖ + (γ : ℝ) * 0) / ((1 / μ) - (γ : ℝ) * 0) = K := by
       calc

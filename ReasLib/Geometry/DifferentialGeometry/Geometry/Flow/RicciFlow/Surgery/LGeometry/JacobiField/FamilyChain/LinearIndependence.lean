@@ -181,7 +181,7 @@ private theorem covDerivField_jacobiFieldOf_sum (a : Fin (Module.finrank ℝ Thr
   rw [hfun, covDerivAlong_sum (I := ThreeModel) _ _ Finset.univ
     (fun i u => a i • ch.jacobiField i k u) s (fun i _ =>
       differentiableAt_chartRepAt_of_contMDiff_two (I := ThreeModel)
-        ((hsm i).of_le (natCast_le_infty 2)) s)]
+        ((hsm i).of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)) s)]
   refine Finset.sum_congr rfl fun i _ => ?_
   exact covDerivAlong_smul (I := ThreeModel) _ _ (a i) _ s
 

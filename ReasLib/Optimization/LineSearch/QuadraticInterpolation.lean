@@ -81,12 +81,12 @@ def quadraticInterpolationSequence (φ : ℝ → ℝ) (a₀ a₁ a₂ : ℝ) : �
 @[simp] theorem quadraticInterpolationSequence_zero
     (φ : ℝ → ℝ) (a₀ a₁ a₂ : ℝ) :
     quadraticInterpolationSequence φ a₀ a₁ a₂ 0 = a₀ := by
-  simp [quadraticInterpolationSequence, quadraticInterpolationWindow]
+  simp [quadraticInterpolationSequence]
 
 @[simp] theorem quadraticInterpolationSequence_one
     (φ : ℝ → ℝ) (a₀ a₁ a₂ : ℝ) :
     quadraticInterpolationSequence φ a₀ a₁ a₂ 1 = a₁ := by
-  simp [quadraticInterpolationSequence, quadraticInterpolationWindow]
+  simp [quadraticInterpolationSequence]
 
 @[simp] theorem quadraticInterpolationSequence_two
     (φ : ℝ → ℝ) (a₀ a₁ a₂ : ℝ) :

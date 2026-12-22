@@ -9,7 +9,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Affine
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
@@ -120,8 +120,6 @@ noncomputable section
 open Set MeasureTheory
 
 namespace DifferentialGeometry.Analysis
-
-
 
 theorem preimage_smul_ball_zero_plane {a : ℝ} (ha : 0 < a) (R : ℝ) :
     (fun x : EuclideanSpace ℝ (Fin 2) => a • x) ⁻¹' Metric.ball 0 R =

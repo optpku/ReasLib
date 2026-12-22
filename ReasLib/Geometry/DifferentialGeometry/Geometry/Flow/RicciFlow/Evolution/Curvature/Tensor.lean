@@ -56,7 +56,7 @@ private theorem curvatureQuadraticCombination_coord
         ∑ f, ∑ r, ∑ e, ∑ q, gInv f r * gInv e q *
           rmComp S x t x a e b f * rmComp S x t x c q d r := by
     unfold bComp
-    rw [DifferentialGeometry.Tensor.SlotAlgebra.sum_rotate4_two]
+    rw [Fintype.sum_comm_blocks]
     refine Finset.sum_congr rfl fun f _ => ?_
     refine Finset.sum_congr rfl fun r _ => ?_
     refine Finset.sum_congr rfl fun e _ => ?_

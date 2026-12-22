@@ -125,6 +125,7 @@ private lemma finset_bool_cases (s : Finset Bool) :
       | true =>
           simp [htrue]
 
+omit mΩ in
 /-- Intersecting a Bool-indexed family over `{false, true}` yields
 the intersection of its two branches. -/
 private lemma biInter_bool_pair (A : Bool → Set Ω) :

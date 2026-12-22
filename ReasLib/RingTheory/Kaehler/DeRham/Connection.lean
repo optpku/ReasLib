@@ -117,12 +117,6 @@ theorem of_leftWedge
     (of leftWedge leftWedgeTwo differential_smul differential_leftWedge
       leftWedge_assoc isDifferential).leftWedge p = leftWedge p := rfl
 
-/-- The scalar Leibniz law exposed from an exterior calculus. -/
-theorem differential_smul_apply (C : ExteriorCalculus D δ) (p : ℕ) (b : B)
-    (ω : exteriorPower.form B Ω p) :
-    δ p (b • ω) = C.leftWedge p (D b) ω + b • δ p ω :=
-  C.differential_smul p b ω
-
 end ExteriorCalculus
 
 namespace KaehlerDifferential.DeRham
@@ -274,7 +268,7 @@ theorem squaresToZero_of_isIntegrable (conn : Connection D M) (C : ExteriorCalcu
         induction (apply conn m) using TensorProduct.inductionOn with
         | tmul n ξ =>
           simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.flip_apply,
-            C.leftWedge_assoc] <;> rfl
+            C.leftWedge_assoc]; rfl
         | add x y hx hy => simp [map_add, hx, hy]
       rw [d₁_tmul]
       simp only [TensorProduct.map_tmul, LinearMap.id_apply, LinearMap.flip_apply,
@@ -292,9 +286,9 @@ theorem squaresToZero_of_isIntegrable (conn : Connection D M) (C : ExteriorCalcu
       DFunLike.congr_fun hconn m
     have hδ : δ (p + 2) (δ (p + 1) ω) = 0 := by
       -- Pin the source and target actions of the square-zero linear-map identity.
-      letI : Module A (exteriorPower.form B Ω (p + 1)) :=
+      let : Module A (exteriorPower.form B Ω (p + 1)) :=
         exteriorPower.form.moduleOfScalarTower (p + 1)
-      letI : Module A (exteriorPower.form B Ω (p + 3)) :=
+      let : Module A (exteriorPower.form B Ω (p + 3)) :=
         exteriorPower.form.moduleOfScalarTower (p + 3)
       exact LinearMap.congr_fun (C.isDifferential.square_zero (p + 1)) ω
     rw [differential_tmul, map_add, differential_wedge, differential_tmul]

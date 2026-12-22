@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.Embedding.Compact
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.Smooth
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDensity
 
 section
 
@@ -17,28 +18,6 @@ noncomputable section
 
 open Set Filter MeasureTheory Manifold Bundle Metric
 open scoped ContDiff Topology NNReal ENNReal Manifold Bundle
-
-private theorem exists_compact_target_for_uniform_tail
-    {X F : Type*} [PseudoMetricSpace F] [LocallyCompactSpace F]
-    {S : Set F} (hS : IsCompact S) {U : Set F} (hU : IsOpen U) (hSU : S ⊆ U)
-    {D : Set X} {v : X → F} {u : ℕ → X → F} (hv : MapsTo v D S)
-    (hu : TendstoUniformlyOn u v atTop D) :
-    ∃ (K : Set F) (N : ℕ), IsCompact K ∧ K ⊆ U ∧ S ⊆ K ∧
-      ∀ j ≥ N, MapsTo (u j) D K := by
-  obtain ⟨η, hη, hηU⟩ := hS.exists_cthickening_subset_open hU hSU
-  obtain ⟨ρ, hρ, hρK⟩ := hS.exists_isCompact_cthickening
-  let K := cthickening (min η ρ) S
-  have hK : IsCompact K := hρK.of_isClosed_subset isClosed_cthickening
-    (cthickening_mono (min_le_right η ρ) S)
-  have hnear : ∀ᶠ j in atTop, ∀ x ∈ D, dist (v x) (u j x) < min η ρ :=
-    Metric.tendstoUniformlyOn_iff.mp hu _ (lt_min hη hρ)
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hnear
-  refine ⟨K, N, hK, (cthickening_mono (min_le_left η ρ) S).trans hηU,
-    self_subset_cthickening S, ?_⟩
-  intro j hj x hx
-  exact mem_cthickening_of_dist_le (u j x) (v x) (min η ρ) S (hv hx)
-    (by simpa only [dist_comm] using (hN j hj x hx).le)
-
 
 namespace DifferentialGeometry.Geometry
 
@@ -92,7 +71,7 @@ private theorem exists_embedded_disk_approximation
     exact congrArg e (congrArg (fun f : freeLoop M => f θ) htrace)
   obtain ⟨w, B, hB, hws, hwtr, hwD, hwu, hwd⟩ :=
     exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv hLip γe hγe htre
-  obtain ⟨K, N, hK, hKU, heK, hwK⟩ := exists_compact_target_for_uniform_tail
+  obtain ⟨K, N, hK, hKU, heK, hwK⟩ := DifferentialGeometry.Geometry.MinimalSurface.Internal.exists_compact_target_for_uniform_tail
     ((isCompact_range v.continuous).image he.continuous) hU heU
       (fun z _ => ⟨diskExtension v z, mem_range_self (diskRetraction z), rfl⟩) hwu
   refine ⟨n, e, r, U, K, fun j => w (j + N), B, C * Lv, he, hU, hK, hKU, heK,

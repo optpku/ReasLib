@@ -13,6 +13,44 @@ open Set Function Filter
 noncomputable section
 
 namespace DifferentialGeometry.Topology
+theorem isLocalDiffeomorphAt_of_eventuallyEq
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : WithTop ℕ∞}
+    {f g : M → N} {x : M} (h : f =ᶠ[𝓝 x] g)
+    (hg : IsLocalDiffeomorphAt I J n g x) : IsLocalDiffeomorphAt I J n f x := by
+  obtain ⟨φ, hx, hφ⟩ := hg
+  obtain ⟨W, hWsub, hWopen, hxW⟩ := mem_nhds_iff.mp h
+  have hsm : ∀ y ∈ φ.toPartialEquiv.source ∩ W, f y = φ.toPartialEquiv.toFun y :=
+    fun y hy => (hWsub hy.2).trans (hφ hy.1)
+  refine ⟨{ toFun := f
+            invFun := φ.toPartialEquiv.invFun
+            source := φ.toPartialEquiv.source ∩ W
+            target := φ.toPartialEquiv.toFun '' (φ.toPartialEquiv.source ∩ W)
+            map_source' := fun y hy => ⟨y, hy, (hsm y hy).symm⟩
+            map_target' := fun y hy => by
+              obtain ⟨z, hz, rfl⟩ := hy
+              rw [φ.toPartialEquiv.left_inv' hz.1]
+              exact hz
+            left_inv' := fun y hy => by
+              rw [hsm y hy]
+              exact φ.toPartialEquiv.left_inv' hy.1
+            right_inv' := fun y hy => by
+              obtain ⟨z, hz, rfl⟩ := hy
+              rw [φ.toPartialEquiv.left_inv' hz.1]
+              exact hsm z hz
+            open_source := φ.open_source.inter hWopen
+            open_target := φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source
+              (φ.open_source.inter hWopen) inter_subset_left
+            contMDiffOn_toFun := (φ.contMDiffOn_toFun.mono inter_subset_left).congr
+              (fun y hy => hsm y hy)
+            contMDiffOn_invFun := φ.contMDiffOn_invFun.mono
+              (by rintro z ⟨w, hw, rfl⟩; exact φ.map_source hw.1) },
+    ⟨hx, hxW⟩, fun y hy => rfl⟩
+
 namespace ConnectedSumQuotient
 
 abbrev hn3 : 0 < (3 : ℕ) := by norm_num
@@ -59,7 +97,6 @@ theorem unitVecFun_rad (p : K) : unitVecFun (rad p) = p.1 := by
   rw [rad, smul_smul, inv_mul_cancel₀ (by linarith [p.2.2.1] : (1 + (p.2 : ℝ)) ≠ 0), one_smul]
 
 section Collar
-
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M]
@@ -133,7 +170,7 @@ theorem interiorLeft_isLocalDiffeomorph
   have hfsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f.symm f.target :=
     contMDiffOn_chart_symm_of_mem f hfmem
   have hsrcmem : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
-      L.symm q ∈ leftChartSource c f := by
+      L.symm q ∈ interiorChartSource c f := by
     intro q hq
     have hqs : q ∈ L.symm.source := by
       rw [OpenPartialHomeomorph.symm_source]
@@ -144,16 +181,16 @@ theorem interiorLeft_isLocalDiffeomorph
   let src : Set c.interior := {u | (u : M) ∈ f.source}
   let w : ConnectedSumQuotient c d aD.toHomeomorph → c.interior := fun q =>
     if h : q ∈ L.target then
-      ⟨f.symm (L.symm q), ((mem_leftChartSource c f (L.symm q)).mp (hsrcmem q h)).2⟩
+      ⟨f.symm (L.symm q), ((mem_interiorChartSource c f (L.symm q)).mp (hsrcmem q h)).2⟩
     else x
   have hLsrc_of : ∀ u : c.interior, (u : M) ∈ f.source → f u.1 ∈ L.source := by
     intro u hu
-    change f (u : M) ∈ leftChartSource c f
+    change f (u : M) ∈ interiorChartSource c f
     exact Set.mem_image_of_mem f ⟨hu, u.2⟩
   have hftgt_of : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
       L.symm q ∈ f.target := by
     intro q hq
-    exact ((mem_leftChartSource c f (L.symm q)).mp (hsrcmem q hq)).1
+    exact ((mem_interiorChartSource c f (L.symm q)).mp (hsrcmem q hq)).1
   have hcomp : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun u : c.interior => L (f (u : M))) src := by
     have h1 : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun y : M => L (f y))
         (f.source ∩ (c.interior : Set M)) :=
@@ -201,11 +238,11 @@ theorem interiorLeft_isLocalDiffeomorph
     rw [f.right_inv (hftgt_of q hq), L.right_inv hq]
   · exact f.open_source.preimage continuous_subtype_val
   · intro u hu
-    have hmem : f (u : M) ∈ leftChartSource c f := hLsrc_of u hu
+    have hmem : f (u : M) ∈ interiorChartSource c f := hLsrc_of u hu
     change interiorLeft c d aD u = L (f (u : M))
     rw [interiorLeft, Function.comp_apply, leftChart_apply]
     refine congrArg (inl c d aD.toHomeomorph) (Subtype.ext ?_)
-    rw [BallChart.interiorToPunctured_val, leftCoord_val_of_mem c hn3 f (f (u : M)) hmem,
+    rw [BallChart.interiorToPunctured_val, puncturedCoord_val_of_mem c hn3 f (f (u : M)) hmem,
       f.left_inv hu]
 
 omit [IsManifold (𝓡 3) ∞ M] [T2Space M] [IsManifold (𝓡 3) ∞ N] in
@@ -248,7 +285,7 @@ theorem interiorRight_isLocalDiffeomorph
   have hgsymmsmooth : ContMDiffOn (𝓡 3) (𝓡 3) ∞ g.symm g.target :=
     contMDiffOn_chart_symm_of_mem g hgmem
   have hsrcmem : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
-      L.symm q ∈ rightChartSource d g := by
+      L.symm q ∈ interiorChartSource d g := by
     intro q hq
     have hqs : q ∈ L.symm.source := by
       rw [OpenPartialHomeomorph.symm_source]
@@ -259,16 +296,16 @@ theorem interiorRight_isLocalDiffeomorph
   let src : Set d.interior := {u | (u : N) ∈ g.source}
   let w : ConnectedSumQuotient c d aD.toHomeomorph → d.interior := fun q =>
     if h : q ∈ L.target then
-      ⟨g.symm (L.symm q), ((mem_rightChartSource d g (L.symm q)).mp (hsrcmem q h)).2⟩
+      ⟨g.symm (L.symm q), ((mem_interiorChartSource d g (L.symm q)).mp (hsrcmem q h)).2⟩
     else x
   have hLsrc_of : ∀ u : d.interior, (u : N) ∈ g.source → g u.1 ∈ L.source := by
     intro u hu
-    change g (u : N) ∈ rightChartSource d g
+    change g (u : N) ∈ interiorChartSource d g
     exact Set.mem_image_of_mem g ⟨hu, u.2⟩
   have hgtgt_of : ∀ q : ConnectedSumQuotient c d aD.toHomeomorph, q ∈ L.target →
       L.symm q ∈ g.target := by
     intro q hq
-    exact ((mem_rightChartSource d g (L.symm q)).mp (hsrcmem q hq)).1
+    exact ((mem_interiorChartSource d g (L.symm q)).mp (hsrcmem q hq)).1
   have hcomp : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun u : d.interior => L (g (u : N))) src := by
     have h1 : ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun y : N => L (g y))
         (g.source ∩ (d.interior : Set N)) :=
@@ -314,11 +351,11 @@ theorem interiorRight_isLocalDiffeomorph
     rw [g.right_inv (hgtgt_of q hq), L.right_inv hq]
   · exact g.open_source.preimage continuous_subtype_val
   · intro u hu
-    have hmem : g (u : N) ∈ rightChartSource d g := hLsrc_of u hu
+    have hmem : g (u : N) ∈ interiorChartSource d g := hLsrc_of u hu
     change interiorRight c d aD u = L (g (u : N))
     rw [interiorRight, Function.comp_apply, rightChart_apply]
     refine congrArg (inr c d aD.toHomeomorph) (Subtype.ext ?_)
-    rw [BallChart.interiorToPunctured_val, rightCoord_val_of_mem d hn3 g (g (u : N)) hmem,
+    rw [BallChart.interiorToPunctured_val, puncturedCoord_val_of_mem d hn3 g (g (u : N)) hmem,
       g.left_inv hu]
 
 noncomputable def chartLin (v : Metric.sphere (0 : csModel) 1) :
@@ -658,8 +695,6 @@ theorem collarMap_isLocalDiffeomorph (hseam : seamChartX c d aD.toHomeomorph ∈
     exact collarMap_collarInv c d aD q hq
   · rw [← seamChartX_source]
     exact (seamChartX c d aD.toHomeomorph).open_source
-
-
 
 end Collar
 

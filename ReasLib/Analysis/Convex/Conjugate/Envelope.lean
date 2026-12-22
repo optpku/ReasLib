@@ -423,7 +423,7 @@ lemma fenchelConjugate_eq_of_convexFunctionClosure (n : Nat) (f : (Fin n → Rea
               (μ := μ)).2 hle_hull'
   · -- If `f` attains `⊥`, then `f*` is identically `⊤`, and so is `(cl f)*`.
     have hexists : ∃ x, f x = (⊥ : EReal) := by
-      push_neg at hnotbot
+      push Not at hnotbot
       exact hnotbot
     have htop_f : ERealConvex.fenchelConjugate f b = ⊤ := by
       unfold ERealConvex.fenchelConjugate

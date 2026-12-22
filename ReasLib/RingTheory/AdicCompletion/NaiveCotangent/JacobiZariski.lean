@@ -141,6 +141,7 @@ theorem toCompOnVars_liftBaseChange_injective :
     Function.Injective ((toCompOnVars (B := B) (C := C) (κ := κ) (ι := ι)).liftBaseChange C) := by
   exact Function.LeftInverse.injective toCompOnVarsRetraction_liftBaseChange
 
+omit [IsNoetherianRing A] [Algebra A C] [IsScalarTower A B C] [TopologicallyFiniteType I C] in
 /-- There are no incoming boundaries in degree one of the two-term complex. -/
 private theorem homologyOneToCotangent_condition :
     LinearMap.range ((naiveCotangent (I.map (algebraMap A B)) Q).sc 1).moduleCatToCycles ≤
@@ -167,6 +168,7 @@ private def homologyOneToCotangent :
       (homologyOneToCotangent_condition I Q)).comp
     ((naiveCotangent (I.map (algebraMap A B)) Q).sc 1).moduleCatHomologyIso.hom.hom
 
+omit [IsNoetherianRing A] [Algebra A C] [IsScalarTower A B C] [TopologicallyFiniteType I C] in
 /-- The explicit descent agrees with the inclusion of any representative cycle. -/
 private theorem homologyOneToCotangent_homologyπ
     (x : (naiveCotangent (I.map (algebraMap A B)) Q).cycles 1) :

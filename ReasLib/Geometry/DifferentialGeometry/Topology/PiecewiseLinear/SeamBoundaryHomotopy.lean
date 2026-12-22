@@ -82,7 +82,7 @@ theorem continuous_crossSeamResolveHomotopy :
 
 theorem crossSeamResolveHomotopy_mem_endDisk {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
     {q : Bool × ((ℝ × ℝ) × ℝ)} (hq : q ∈ bentSource) :
-    crossSeamResolveHomotopy s q ∈ spliceSquare ×ˢ ({q.2.2} : Set ℝ) := by
+    crossSeamResolveHomotopy s q ∈ Set.symmetricUnitSquare ×ˢ ({q.2.2} : Set ℝ) := by
   obtain ⟨b, x⟩ := q
   have hs0 : (0 : ℝ) ≤ 1 - s := by linarith [hs.2]
   have hsum : (1 - s) + s = 1 := by ring
@@ -142,7 +142,7 @@ theorem exists_lift_homotopic_of_crossSeamBoundary
     ∃ (δ : C(Θ, X)) (H : ContinuousMap.Homotopy γ δ), (∀ θ, ρ (δ θ) = h θ) ∧
       (∀ θ ∈ Ω₂, ∀ s : unitInterval, H (s, θ) = γ θ) ∧
       ∀ θ ∈ Ω₁, ∀ s : unitInterval,
-        ρ (H (s, θ)) ∈ chart '' (spliceSquare ×ˢ ({(co θ).2.2} : Set ℝ)) := by
+        ρ (H (s, θ)) ∈ chart '' (Set.symmetricUnitSquare ×ˢ ({(co θ).2.2} : Set ℝ)) := by
   classical
   obtain ⟨F, hFstrip, hFout⟩ :
       ∃ F : unitInterval × Θ → M,
@@ -226,7 +226,7 @@ theorem exists_lift_homotopic_of_crossSeamBoundary
       map_one_left := fun _ => rfl }, fun θ => ?_, fun θ hθ s => ?_, fun θ hθ s => ?_⟩
   · exact (hL (1, θ)).trans (hF1 θ)
   · exact hρ.injective ((hL (s, θ)).trans ((hstat (s, θ) hθ).trans (hγ θ).symm))
-  · change ρ (L (s, θ)) ∈ chart '' (spliceSquare ×ˢ ({(co θ).2.2} : Set ℝ))
+  · change ρ (L (s, θ)) ∈ chart '' (Set.symmetricUnitSquare ×ˢ ({(co θ).2.2} : Set ℝ))
     rw [hL (s, θ), hFstrip (s, θ) hθ]
     exact mem_image_of_mem _ (crossSeamResolveHomotopy_mem_endDisk s.2 (hsource hθ))
 

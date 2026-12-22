@@ -415,7 +415,7 @@ private lemma realHeight_mem_saddleClosure_iff_realEpigraphClosure
       simpa [ι] using
         hEmb.closure_eq_preimage_closure_image
           (s := epigraph (S := (Set.univ : Set (Fin m → ℝ))) φ)
-    simpa [hclosure]
+    simp [hclosure]
   have hEmbedClosure' :
       (x, (r : EReal)) ∈ closure (ι '' epigraph (S := (Set.univ : Set (Fin m → ℝ))) φ) ↔
         (x, r) ∈ closure (epigraph (S := (Set.univ : Set (Fin m → ℝ))) φ) := by
@@ -529,7 +529,7 @@ theorem extendedEpigraphEnvelope_eq_epigraphClosureInf
             apply not_le_of_gt
             exact_mod_cast (show a - 1 < a by linarith)
           exact (this (ha.symm ▸ hle_all (a - 1))).elim
-      simpa [hbot, eq_comm] using hμbot
+      simp [hbot]
     · simpa [hμtop] using (show sInf C ≤ (⊤ : EReal) from le_top)
     · rcases hμreal with ⟨r, hμr⟩
       have hr : (r : EReal) ∈ C := by
@@ -612,7 +612,7 @@ theorem epigraphClosure_directional_eq_support_of_nonempty
         g hg x hx xStar).1).1 hxStar) y
     have hcoeBot : ((xStar y : ℝ) : EReal) = (⊥ : EReal) := by
       have hminorantBot : ((xStar y : ℝ) : EReal) ≤ (⊥ : EReal) := by
-        simpa [hybot] using hminorant
+        simp [hybot] at hminorant
       exact le_antisymm hminorantBot bot_le
     exact (EReal.coe_ne_bot (xStar y)) hcoeBot
   calc

@@ -20,6 +20,12 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 
+theorem stereographic_symm_zero (p : Metric.sphere (0 : E) 1) :
+    (stereographic' n p).symm 0 = -p := by
+  apply Subtype.ext
+  change ((stereographic' n p).symm 0 : E) = -(p : E)
+  norm_num [stereographic'_symm_apply, smul_smul]
+
 def sphereAntipodalDiffeomorph :
     Metric.sphere (0 : E) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ Metric.sphere (0 : E) 1 where
   toFun := fun p => -p
@@ -86,7 +92,7 @@ open scoped Manifold ContDiff
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
 
-private local instance antipodalOrientationFact : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private noncomputable abbrev antipodalDiffeomorph : S ≃ₘ⟮𝓡 2, 𝓡 2⟯ S :=
   Topology.Manifold.sphereAntipodalDiffeomorph (E := V) (n := 2)

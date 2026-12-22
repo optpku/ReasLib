@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.ProductL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Time.WeakDerivative.FundamentalTheorem
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Lp.Curry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
 
 noncomputable section
 
@@ -53,25 +54,6 @@ private theorem hasCompactSupport_tensor_mul {η : ℝ → ℝ} {ψ : E → ℝ}
     HasCompactSupport (fun p : ℝ × E => η p.1 * ψ p.2) :=
   (hη.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
     tsupport_tensor_mul_subset
-
-omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-private theorem fderiv_tensor_mul_time {η : ℝ → ℝ} {ψ : E → ℝ}
-    (hη : Differentiable ℝ η) (hψ : Differentiable ℝ ψ) (p : ℝ × E) :
-    fderiv ℝ (fun p : ℝ × E => η p.1 * ψ p.2) p (1, 0) =
-      deriv η p.1 * ψ p.2 := by
-  have hηp : DifferentiableAt ℝ (fun p : ℝ × E => η p.1) p := hη.differentiableAt.comp p differentiableAt_fst
-  have hψp : DifferentiableAt ℝ (fun p : ℝ × E => ψ p.2) p := hψ.differentiableAt.comp p differentiableAt_snd
-  rw [fderiv_fun_mul hηp hψp]
-  change η p.1 * (fderiv ℝ (ψ ∘ Prod.snd) p) (1, 0) +
-    ψ p.2 * (fderiv ℝ (η ∘ Prod.fst) p) (1, 0) = _
-  rw [fderiv_comp p hψ.differentiableAt differentiableAt_snd,
-    fderiv_comp p hη.differentiableAt differentiableAt_fst]
-  rw [fderiv_snd, fderiv_fst]
-  change η p.1 * fderiv ℝ ψ p.2 0 + ψ p.2 * fderiv ℝ η p.1 1 = _
-  simp only [map_zero, mul_zero, zero_add]
-  rw [fderiv_apply_one_eq_deriv]
-  exact mul_comm _ _
-
 
 variable {a b : ℝ}
 
@@ -142,7 +124,7 @@ private theorem weak_deriv_of_spacetime_test_identity
       have heq : (∫ p, (Lp.uncurry ℝ (by norm_num : (2 : ℝ≥0∞) ≠ ⊤) P) p *
           deriv η p.1 * ψ p.2 ∂μ.prod (ν.restrict Ω)) =
           -(∫ p, R p * η p.1 * ψ p.2 ∂μ.prod (ν.restrict Ω)) := by
-        simpa only [fderiv_tensor_mul_time (hη.differentiable (by norm_cast))
+        simpa only [Internal.fderiv_tensor_mul_time (hη.differentiable (by norm_cast))
           (hψ.differentiable (by norm_cast)), mul_assoc] using htensor
       rw [heq, neg_add_cancel]
     rw [L2.inner_def] at hinner
@@ -231,7 +213,6 @@ theorem exists_timeH1_of_spacetime_weak_deriv
     exact hUt
   · rw [hdt]
     exact hRt
-
 
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 

@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 
 noncomputable section
 
@@ -26,83 +27,6 @@ variable {d : ℕ} [NeZero d]
 local notation "EuN" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private theorem exists_cutoff_ball
-    {x₀ : EuN} {R : ℝ} (hR : 0 < R) :
-    ∃ χ : EuN → ℝ,
-      ContDiff ℝ (⊤ : ℕ∞) χ ∧
-      HasCompactSupport χ ∧
-      Set.range χ ⊆ Set.Icc (0 : ℝ) 1 ∧
-      (∀ x ∈ Metric.closedBall x₀ R, χ x = 1) ∧
-      tsupport χ ⊆ Metric.closedBall x₀ (3 * R / 2) := by
-  classical
-  have hδ_pos : (0 : ℝ) < R / 4 := by linarith
-  have hclosed : IsClosed (Metric.closedBall x₀ R) := Metric.isClosed_closedBall
-  have hopen_thick :
-      IsOpen (Metric.thickening (R / 4) (Metric.closedBall x₀ R)) :=
-    isOpen_thickening
-  have hsub : Metric.closedBall x₀ R ⊆
-      Metric.thickening (R / 4) (Metric.closedBall x₀ R) :=
-    Metric.self_subset_thickening hδ_pos _
-  rcases exists_contMDiff_support_eq_eq_one_iff
-      (I := modelWithCornersSelf ℝ EuN)
-      (s := Metric.thickening (R / 4) (Metric.closedBall x₀ R))
-      (t := Metric.closedBall x₀ R)
-      hopen_thick hclosed hsub with
-    ⟨χ, hχ_smooth, hχ_range, hχ_support, hχ_one_iff⟩
-  have h_support_in_closedBall :
-      tsupport χ ⊆ Metric.closedBall x₀ (3 * R / 2) := by
-    have h_closed : IsClosed (Metric.closedBall x₀ (3 * R / 2)) :=
-      Metric.isClosed_closedBall
-    rw [tsupport, hχ_support]
-    refine closure_minimal ?_ h_closed
-    intro y hy
-    rw [Metric.mem_thickening_iff] at hy
-    rcases hy with ⟨z, hz_mem, hyz⟩
-    rw [Metric.mem_closedBall] at hz_mem ⊢
-    calc dist y x₀ ≤ dist y z + dist z x₀ := dist_triangle _ _ _
-      _ ≤ R / 4 + R := by
-          have hyz_le : dist y z ≤ R / 4 := le_of_lt hyz
-          linarith
-      _ ≤ 3 * R / 2 := by linarith
-  refine ⟨χ, contMDiff_iff_contDiff.mp hχ_smooth, ?_, hχ_range, ?_,
-    h_support_in_closedBall⟩
-  · refine HasCompactSupport.of_support_subset_isCompact
-      (isCompact_closedBall (x := x₀) (3 * R / 2)) ?_
-    exact (subset_tsupport _).trans h_support_in_closedBall
-  · intro x hx
-    exact (hχ_one_iff x).1 hx
-
-omit [NeZero d] in
-private lemma exists_uniform_iteratedFDeriv_bound
-    {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
-    (m : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ j ≤ m, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ C := by
-  classical
-  have h_per_j : ∀ j, ∃ Cj : ℝ, 0 ≤ Cj ∧
-      ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj := by
-    intro j
-    have h_cont : Continuous (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ.continuous_iteratedFDeriv (by exact_mod_cast le_top)
-    have h_support : HasCompactSupport (fun x : EuN => iteratedFDeriv ℝ j χ x) :=
-      hχ_compact.iteratedFDeriv (𝕜 := ℝ) j
-    obtain ⟨Mj, hMj⟩ := h_support.exists_bound_of_continuous h_cont
-    exact ⟨max 0 Mj, le_max_left _ _, fun x => (hMj x).trans (le_max_right _ _)⟩
-  let Cj : ℕ → ℝ := fun j => Classical.choose (h_per_j j)
-  have hCj_nn : ∀ j, 0 ≤ Cj j := fun j => (Classical.choose_spec (h_per_j j)).1
-  have hCj_bound : ∀ j, ∀ x : EuN, ‖iteratedFDeriv ℝ j χ x‖ ≤ Cj j := fun j =>
-    (Classical.choose_spec (h_per_j j)).2
-  have h_nonempty : (Finset.range (m + 1)).Nonempty :=
-    ⟨0, Finset.mem_range.mpr (Nat.zero_lt_succ _)⟩
-  let C : ℝ := (Finset.range (m + 1)).sup' h_nonempty Cj
-  have hC_ge : ∀ j ∈ Finset.range (m + 1), Cj j ≤ C := fun j hj =>
-    Finset.le_sup' Cj hj
-  refine ⟨C, le_trans (hCj_nn 0)
-    (hC_ge 0 (Finset.mem_range.mpr (Nat.zero_lt_succ _))), ?_⟩
-  intro j hj x
-  exact le_trans (hCj_bound j x)
-    (hC_ge j (Finset.mem_range.mpr (Nat.lt_succ_of_le hj)))
-
-omit [NeZero d] in
 private lemma cutoff_memWkp_two
     {x₀ : EuN} {R : ℝ} (hR : 0 < R)
     {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
@@ -116,65 +40,10 @@ private lemma cutoff_memWkp_two
   have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
     MemWkp.mono_set (d := d) hp_one hball_open hball hu
   obtain ⟨C, _hC_nn, hC_bound⟩ :=
-    exists_uniform_iteratedFDeriv_bound (d := d) hχ hχ_compact k
+    Euclidean.exists_iter_deriv_bound_of_smooth_compactSupport (d := d) hχ hχ_compact k
   have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
       ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
   exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ hχ_bound hu_ball
-
-private theorem tower_to_supercritical
-    {Ω : Set EuN} (hΩ_open : IsOpen Ω) (m : ℕ) :
-    ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
-      RegularExponent.IsRegular (d : ℝ) p (s + 1) →
-      (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p →
-      ∀ {f : EuN → ℝ}, HasCompactSupport f → tsupport f ⊆ Ω →
-        MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p) f Ω →
-          ∃ q : ℝ, 1 ≤ q ∧ (d : ℝ) < q ∧
-            MemWkp (d := d) (m + 1) (ENNReal.ofReal q) f Ω := by
-  intro s
-  induction s with
-  | zero =>
-      intro p hp_one _hreg hkp f _hf_compact _hf_support hf
-      have hp_dim : (d : ℝ) < p := by
-        have : ((0 + 1 : ℕ) : ℝ) = 1 := by norm_num
-        rw [this, one_mul] at hkp
-        exact hkp
-      exact ⟨p, hp_one, hp_dim, by simpa using hf⟩
-  | succ s ih =>
-      intro p hp_one hreg hkp f hf_compact hf_support hf
-      have hp_ne_d : p ≠ (d : ℝ) := hreg.p_ne_n_of_one_le (by omega)
-      rcases lt_or_gt_of_ne hp_ne_d with hp_lt | hp_gt
-      · have hp_pos : 0 < p := by linarith
-        have hf' : MemWkp (d := d) ((m + 1 + s) + 1) (ENNReal.ofReal p) f Ω := by
-          have h_idx : m + 1 + (s + 1) = (m + 1 + s) + 1 := by ring
-          rw [h_idx] at hf
-          exact hf
-        obtain ⟨h_mem_p1, _h_norm_p1⟩ :=
-          TowerStep.MemWkp_subcritical_iterated (d := d) (m + 1 + s)
-            hp_one hp_lt hΩ_open hf_compact hf_support hf'
-        set p_1 : ℝ := (d : ℝ) * p / ((d : ℝ) - p) with hp_1_def
-        have hd_pos : 0 < (d : ℝ) := by exact_mod_cast NeZero.pos d
-        have hd_p_pos : 0 < (d : ℝ) - p := by linarith
-        have hp_1_ge_p : p ≤ p_1 := by
-          rw [hp_1_def, le_div_iff₀ hd_p_pos]
-          nlinarith [hp_pos]
-        have hp_1_one : 1 ≤ p_1 := le_trans hp_one hp_1_ge_p
-        have hkp_next : (d : ℝ) < ((s + 1 : ℕ) : ℝ) * p_1 := by
-          have h_form : (d : ℝ) < ((s + 1 : ℕ) + 1 : ℝ) * p := by
-            have hkp_cast : ((s + 1 + 1 : ℕ) : ℝ) * p =
-                ((s + 1 : ℕ) + 1 : ℝ) * p := by push_cast; ring
-            rw [hkp_cast] at hkp
-            exact hkp
-          have h_id :=
-            IterationCalc.kp1_real_gt_d_of_kp1p_gt_d d (s + 1) p hp_pos hp_lt h_form
-          rw [hp_1_def]
-          exact h_id
-        have hreg_p_1 : RegularExponent.IsRegular (d : ℝ) p_1 (s + 1) := by
-          rw [hp_1_def]
-          exact hreg.tower_step hp_one hp_lt
-        have h_mem_p1' : MemWkp (d := d) (m + 1 + s) (ENNReal.ofReal p_1) f Ω := by
-          rw [hp_1_def]; exact h_mem_p1
-        exact ih hp_1_one hreg_p_1 hkp_next hf_compact hf_support h_mem_p1'
-      · exact ⟨p, hp_one, hp_gt, MemWkp.le_of_le (by omega) hf⟩
 
 private theorem exists_contDiff_m_rep_ball
     {x₀ : EuN} {R : ℝ} (hR : 0 < R)
@@ -189,7 +58,7 @@ private theorem exists_contDiff_m_rep_ball
   have h2R_pos : (0 : ℝ) < 2 * R := by linarith
   have hball_open : IsOpen (Metric.ball x₀ (2 * R)) := Metric.isOpen_ball
   obtain ⟨χ, hχ_smooth, hχ_compact, _hχ_range, hχ_one, hχ_support⟩ :=
-    exists_cutoff_ball (d := d) hR
+    Internal.exists_cutoff_ball (d := d) hR
   set v : EuN → ℝ := fun x => χ x * u x with hv_def
   have hv_memWkp : MemWkp (d := d) (m + 1 + s) 2 v (Metric.ball x₀ (2 * R)) :=
     cutoff_memWkp_two (d := d) hR hχ_smooth hχ_compact hball (m + 1 + s) hu
@@ -232,7 +101,7 @@ private theorem exists_contDiff_m_rep_ball
       ((measure_closedBall_lt_top (x := x₀) (r := 3 * R / 2)).ne)
       hp₀_one_enn hp₀_le_two_enn hv_support_closed hv_mem_two
   obtain ⟨q, _hq_one, hq_dim, hv_mem_q⟩ :=
-    tower_to_supercritical (d := d) hball_open m s hp₀_one hp₀_regularity
+    Internal.tower_to_supercritical (d := d) hball_open m s hp₀_one hp₀_regularity
       h_d_lt_kp₀ hv_compact hv_support_ball hv_mem_p₀
   obtain ⟨f, hf_cdiff, hf_ae⟩ :=
     EuclideanMorrey.morrey_iteratedFDeriv_representative (d := d) (p := q)

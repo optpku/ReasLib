@@ -67,7 +67,7 @@ theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
   have hends : ¬ HasAtLeastEnds N 2 := by
     intro htwo
     obtain ⟨C, hC⟩ := exists_metricScalarAt_le_of_nonnegative_ricci_of_two_ends h (W 0).complete
-      (fun x v => ricciTensor_nonneg_of_sectionalNonnegative h x (hsec x) v) htwo
+      (fun x v => Geometry.Riemannian.BonnetMyers.ricci_nonneg_of_sec h x (hsec x) v) htwo
     apply not_bddAbove_of_tendsto_atTop hscalar
     exact ⟨C, by rintro _ ⟨i, rfl⟩; exact hC (centers i)⟩
   obtain ⟨S, _hSne, hScompact, _hconv, _hboundary, r, hrange, hr, _hfix⟩ :=
@@ -148,7 +148,6 @@ theorem bddAbove_scalar_spatialNeck_centers_of_nonnegative
     tendsto_atTop_mono (fun n => (hidx n).le) (tendsto_natCast_atTop_atTop (R := ℝ))
   exact not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     (fun n => W (idx n)) hEnorm hsmall hsec hdiverges
-
 
 theorem bddAbove_scalar_spatialNeck_centers
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}

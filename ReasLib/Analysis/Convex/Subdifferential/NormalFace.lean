@@ -236,7 +236,7 @@ lemma exists_singleton_normalFace_nonpos_domainNormals
         (f := f) (x := x) hp with
     ⟨y, hFace⟩
   refine ⟨y, hFace, ?_⟩
-  have hpFace : p ∈ subdifferentialNormalFaceAt f x y := by simpa [hFace]
+  have hpFace : p ∈ subdifferentialNormalFaceAt f x y := by simp [hFace]
   have hpC : p ∈ C := by
     simpa [C] using hpFace.1
   intro v hv
@@ -274,7 +274,7 @@ lemma exists_singleton_normalFace_strict_domainNormals
       (f := f) hf hdom hx hp
   refine ⟨y, hFace, ?_⟩
   have hpFace : p ∈ subdifferentialNormalFaceAt f x y := by
-    simpa [hFace]
+    simp [hFace]
   have hpC : p ∈ C := by
     simpa [C] using hpFace.1
   intro v hv hvne
@@ -384,7 +384,7 @@ theorem normalFace_isBounded_of_strict_domainNormals
     change dotProduct (a • q + b • r) y = dotProduct p y
     calc
       dotProduct (a • q + b • r) y = a * dotProduct q y + b * dotProduct r y := by
-        simp [dotProduct_add, smul_dotProduct]
+        simp [smul_dotProduct]
       _ = dotProduct p y := by
         rw [hq, hr]
         rw [← add_mul, hab, one_mul]
@@ -450,7 +450,7 @@ theorem normalFace_isBounded_of_strict_domainNormals
             exact (not_lt_of_ge hpavReal) hgt
           simpa [dotProductEquiv_apply_apply] using hvLe
       by_cases hv0 : v = 0
-      · simpa [hv0]
+      · simp [hv0]
       · have hstrict : dotProduct v y < 0 := hyStrict v hvInNormal hv0
         linarith
     · intro hv

@@ -63,30 +63,6 @@ def IsInitialized.ofEq {ι : Type u} {δ : Type v}
     firstDual_eq := h_firstDual
     secondDual_eq := h_secondDual }
 
-/-- The initial primal iterate is `f0`. -/
-theorem IsInitialized.init_eq {ι : Type u} {δ : Type v}
-    {f0 : ι → ℝ} {u0 v0 : δ → ℝ}
-    {f : ℕ → ι → ℝ} {uDual vDual : ℕ → δ → ℝ}
-    (h : IsInitialized f0 u0 v0 f uDual vDual) :
-    f 0 = f0 :=
-  h.primal_eq
-
-/-- The initial first dual iterate is `u0`. -/
-theorem IsInitialized.u_init_eq {ι : Type u} {δ : Type v}
-    {f0 : ι → ℝ} {u0 v0 : δ → ℝ}
-    {f : ℕ → ι → ℝ} {uDual vDual : ℕ → δ → ℝ}
-    (h : IsInitialized f0 u0 v0 f uDual vDual) :
-    uDual 0 = u0 :=
-  h.firstDual_eq
-
-/-- The initial second dual iterate is `v0`. -/
-theorem IsInitialized.v_init_eq {ι : Type u} {δ : Type v}
-    {f0 : ι → ℝ} {u0 v0 : δ → ℝ}
-    {f : ℕ → ι → ℝ} {uDual vDual : ℕ → δ → ℝ}
-    (h : IsInitialized f0 u0 v0 f uDual vDual) :
-    vDual 0 = v0 :=
-  h.secondDual_eq
-
 /-- The diagonal, pointwise weight, correction matrices, diffusion matrix, and residual
 assignments for a total variation primal-dual Newton iterate `n`. -/
 structure IntermediateAssignmentsStep

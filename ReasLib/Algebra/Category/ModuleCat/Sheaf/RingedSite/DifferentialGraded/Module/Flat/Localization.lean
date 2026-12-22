@@ -56,15 +56,15 @@ variable {O : Sheaf J CommRingCat.{w}}
 degree zero.  This is the coefficient complex from which `j_! A_U` is freely generated. -/
 @[stacks 0FSB "localized degree-zero generator"]
 noncomputable def localizedGenerator (O : Sheaf J CommRingCat.{w}) (U : C)
-    [(SheafOfModules.Localization.restriction (ringSheaf J O) U :
-      SheafOfModules.{w} (ringSheaf J O) ⥤
-        SheafOfModules.{w} ((ringSheaf J O).over U)).IsRightAdjoint] :
+    [(SheafOfModules.Localization.restriction (Sheaf.ringSheafOfComm O) U :
+      SheafOfModules.{w} (Sheaf.ringSheafOfComm O) ⥤
+        SheafOfModules.{w} ((Sheaf.ringSheafOfComm O).over U)).IsRightAdjoint] :
     CochainComplex
       (DifferentialGradedAlgebra.moduleCategory (J := J) (𝒪 := O)) ℤ :=
   (HomologicalComplex.single
     (DifferentialGradedAlgebra.moduleCategory (J := J) (𝒪 := O))
       (ComplexShape.up ℤ) (0 : ℤ)).obj
-      (SheafOfModules.Localization.structureModule (ringSheaf J O) U)
+      (SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm O) U)
 
 namespace IsGradedFlat
 

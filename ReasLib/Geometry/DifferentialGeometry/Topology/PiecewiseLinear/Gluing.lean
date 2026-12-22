@@ -44,12 +44,6 @@ theorem mem_convexHull_filter_of_eq_zero (ℓ : G →ₗ[ℝ] ℝ) {t : Finset G
   · rw [Finset.sum_filter_of_ne fun u hu hne => hw' u hu fun h0 => hne (by rw [h0, zero_smul]),
       hwz]
 
-theorem space_mono_of_faces_subset {K L : Geometry.SimplicialComplex ℝ E}
-    (h : L.faces ⊆ K.faces) : L.space ⊆ K.space := by
-  intro x hx
-  obtain ⟨s, hs, hxs⟩ := L.mem_space_iff.mp hx
-  exact K.convexHull_subset_space (h hs) hxs
-
 section Embedding
 
 variable (K : Geometry.SimplicialComplex ℝ E) (Θ : E → G) (π : G →ᵃ[ℝ] E)

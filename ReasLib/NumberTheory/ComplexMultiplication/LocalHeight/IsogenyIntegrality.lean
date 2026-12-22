@@ -81,12 +81,13 @@ lemma exists_val_coeff_le_val_eval {K σ n} [Field K] [IsAlgClosed K] (v : Valua
     choose! k w _ using Set.exists_upper_bound_image f.support
       (v.valuationSubring.valuation ∘ f.coeff) (by simp)
     use f.coeff k, MvPolynomial.monomial k 1 + ∑ n ∈ f.support \ {k}, MvPolynomial.monomial n (w n)
-    simp_all [coeff_sum, MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
+    simp_all [MvPolynomial.ext_iff]; use ⟨k, by simp⟩, by grind)
   have := ((of_isIntegrallyClosedIn K).of_surjective
     (@residue_surjective v.valuationSubring _ _)).isAlgClosed
-  peel residue_surjective.comp_left.exists.1 (not_forall.1 (finprod_ne_zero hg ∘ funext))
+  refine (residue_surjective.comp_left.exists.1
+    (not_forall.1 (finprod_ne_zero hg ∘ funext))).imp fun _ h₀ ↦ ?_
   intros; simp_all [← eval₂_comp, prod_eq_zero_iff, finprod_eq_prod_of_fintype]
-  gcongr; use (Valuation.integer.integers _).le_of_dvd (this _).dvd
+  gcongr; use (Valuation.integer.integers _).le_of_dvd (h₀ _).dvd
 
 /-- Integrality principle: if f is a section of degree m with |ιf(z)| ≤ ht(z)^m for all z, its
 series over ℂ_p is θ^m·u, u ∈ 𝔬[[φ]]. For even f, u = (ιP)(ξ) with ιP an integral

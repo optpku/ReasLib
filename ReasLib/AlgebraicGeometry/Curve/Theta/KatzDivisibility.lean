@@ -46,6 +46,6 @@ lemma CMLattice.katz_divisibility_limit {d} [PrimeSevenModEight d] (C :
     Polynomial.natDegree_sub_eq_right_of_natDegree_lt]
   rw [← (_ : _ = Polynomial.toPowerSeries _)]
   simpa [smul_eq_C_mul, (residue_eq_zero_iff _).2, π2.ne] using congr(map (residue _) $E)
-  ext k; simp [coeff_trunc]; peel hl k; contrapose this
+  ext k; simp [coeff_trunc]; intro hk; have := hl k hk; contrapose this
   apply_fun (‖coeff k ·‖) at hS; simp [*, c, ← rpow_mul_natCast, ← PowerSeries.map.eq_1] at *
   grw [← hS, H, ← rpow_le_norm_factorial, mul_div_right_comm, ← rpow_sub] <;> (try ring) <;> bound

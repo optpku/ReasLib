@@ -245,7 +245,7 @@ def DualMethodInitialization.toInitControlStep
     DualMethodInitControlStep P (DualMethodControlState.atSelection s) where
   consistent := IsDualMethodConsistentControlState.atSelection h.consistent (by
     intro i _
-    simpa only [h.multiplier_eq, PiLp.zero_apply])
+    simp only [h.multiplier_eq, PiLp.zero_apply])
   entering_none := rfl
   initialization := h
 

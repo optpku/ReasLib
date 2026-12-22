@@ -119,7 +119,7 @@ lemma proximalObjective_radialLift_eq_scalar
     rw [hsub, norm_smul, Real.norm_eq_abs, abs_div, abs_of_pos hnorm_x]
     field_simp [hnorm_x.ne']
     simp [Real.norm_eq_abs]
-  simpa [proximal_objective_apply, Function.comp, hnorm_lift, hnorm_sub]
+  simp [proximal_objective_apply, Function.comp, hnorm_lift, hnorm_sub]
 
 open scoped Classical in
 /-- For a proper, lower-semicontinuous, convex scalar profile infinite on negative arguments,
@@ -199,9 +199,7 @@ theorem prox_norm_composition_eq_piecewise
           rw [ht_top]
           simp
       have hr_nonneg : 0 ≤ r := by
-        simpa [r] using scalarProx_nonneg
-          (g := g) (hproper := hproper) (hclosed := hclosed) (hconvex := hconvex) (hdom := hdom)
-          hr_mem
+        simp [r]
       have hnorm_x : 0 < ‖x‖ := norm_pos_iff.mpr hx
       let v : E := (r / ‖x‖) • x
       have hradial_eq : proximal_objective (g ∘ norm) x v = proximal_objective g ‖x‖ r := by

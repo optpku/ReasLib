@@ -22,7 +22,7 @@ private abbrev RetCollarS2 := Metric.sphere (0 : RetCollarE3) 1
 private abbrev RetCollarIR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev RetCollarIC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev RetCollarIH := ModelProd RetCollarE2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ RetCollarE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

@@ -67,10 +67,10 @@ lemma LinearTDSpec.lipschitz_of_update :
       rcases y with ⟨s, s'⟩
       rw [←sub_smul, norm_smul]
       rw [sub_sub_sub_comm, add_sub_add_comm]
-      simp [-PiLp.inner_apply]
+      simp
       rw [←mul_sub, ←inner_sub_right, ←inner_sub_right]
       grw [abs_sub_le (b := 0)]
-      simp [-PiLp.inner_apply]
+      simp
       grw [abs_real_inner_le_norm, abs_real_inner_le_norm]
       rw [←mul_assoc]
       grw [hC, hC, hC]
@@ -179,8 +179,7 @@ noncomputable def LinearTDSpec.X : Matrix S (Fin d) ℝ :=
 omit [Nonempty S] in
 lemma LinearTDSpec.fullRank_of_X :
   ∀ z : E d, z ≠ 0 → spec.X *ᵥ z ≠ 0 := by
-  intro z hz
-  intro h
+  intro z hz h
   change spec.X *ᵥ z.ofLp = (0 : S → ℝ) at h
   apply hz
   ext i
@@ -267,8 +266,7 @@ instance : DecreaseAlong (half_sq_Lp (p := 2)) (half_sq_Lp' (p := 2))
   use η * 2
   constructor
   linarith
-  intro z hz
-  intro x
+  intro z hz x
   have : half_sq_Lp' (x - z) = x - z := by
     unfold half_sq_Lp'
     ext i
@@ -276,12 +274,12 @@ instance : DecreaseAlong (half_sq_Lp (p := 2)) (half_sq_Lp' (p := 2))
   rw [this]
   unfold half_sq_Lp
   rw [LinearTDSpec.expected_update_target] at hz ⊢
-  simp [-PiLp.inner_apply, LinearTDSpec.expected_update_in_matrix] at hz ⊢
+  simp [LinearTDSpec.expected_update_in_matrix] at hz ⊢
   rw [←sub_zero (spec.b), ←hz, ←add_sub_assoc, add_sub_add_right_eq_sub]
   rw [←WithLp.toLp_sub 2 (spec.A *ᵥ x.ofLp) (spec.A *ᵥ z.ofLp), ←mulVec_sub]
   rw [←mul_assoc, mul_assoc (a := η), mul_inv_cancel₀]
   rw [EuclideanSpace.inner_eq_star_dotProduct]
-  simp only [WithLp.ofLp_toLp, star_trivial]
+  simp only [star_trivial]
   rw [dotProduct_comm]
   apply le_neg_of_le_neg
   rw [EuclideanSpace.real_norm_sq_eq]

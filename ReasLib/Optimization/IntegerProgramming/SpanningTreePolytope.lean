@@ -282,7 +282,7 @@ lemma spanningTreeConstraintSet_eq_empty_of_not_connected (G : SimpleGraph V) [F
       rw [← hsum_zero]
       exact hx_total
     have : (0 : ℝ) = (-1 : ℝ) := by
-      simpa [Fintype.card_ofIsEmpty] using this
+      simp at this
     norm_num at this
   · -- Choose a vertex and a second vertex outside its connected component.
     have hV_nonempty : Nonempty V := not_isEmpty_iff.mp hV
@@ -485,14 +485,6 @@ private theorem spanningTreeConstraint_subset_row_eval
           graphEdgeCoordinateReindex G y e =
       ∑ e : G.edgeSet,
         if e ∈ G.inducedEdgeCoordFinset (S.1 : Set V) then graphEdgeCoordinateReindex G y e else 0 := by
-          change
-            Finset.sum Finset.univ
-              (fun e : G.edgeSet ↦
-                ((spanningTreeConstraintMatrixNative G (Sum.inl S) e : ℚ) : ℝ) *
-                  graphEdgeCoordinateReindex G y e) =
-              Finset.sum Finset.univ
-                (fun e : G.edgeSet ↦
-                  if e ∈ G.inducedEdgeCoordFinset (S.1 : Set V) then graphEdgeCoordinateReindex G y e else 0)
           refine Finset.sum_congr rfl ?_
           intro e he_univ
           by_cases he : e ∈ G.inducedEdgeCoordFinset (S.1 : Set V)
@@ -500,7 +492,7 @@ private theorem spanningTreeConstraint_subset_row_eval
           · simp [spanningTreeConstraintMatrixNative, he]
     _ = Finset.sum (G.inducedEdgeCoordFinset (S.1 : Set V)) (fun e ↦ graphEdgeCoordinateReindex G y e) := by
           rw [← Finset.sum_filter]
-          simpa
+          simp
 
 /-- The total-sum upper-bound row evaluates to the full edge sum. -/
 private theorem spanningTreeConstraint_total_upper_row_eval
@@ -545,18 +537,11 @@ private theorem spanningTreeConstraint_nonneg_row_eval
         ((spanningTreeConstraintMatrixNative G (spanningTreeConstraintNonnegRow G e) e' : ℚ) : ℝ) *
           graphEdgeCoordinateReindex G y e' =
       ∑ e' : G.edgeSet, if e' = e then -graphEdgeCoordinateReindex G y e' else 0 := by
-          change
-            Finset.sum Finset.univ
-              (fun e' : G.edgeSet ↦
-                ((spanningTreeConstraintMatrixNative G (spanningTreeConstraintNonnegRow G e) e' : ℚ) : ℝ) *
-                  graphEdgeCoordinateReindex G y e') =
-              Finset.sum Finset.univ
-                (fun e' : G.edgeSet ↦ if e' = e then -graphEdgeCoordinateReindex G y e' else 0)
           refine Finset.sum_congr rfl ?_
           intro e' he_univ
           by_cases he' : e' = e
-          · simp [spanningTreeConstraintNonnegRow, spanningTreeConstraintMatrixNative, he']
-          · simp [spanningTreeConstraintNonnegRow, spanningTreeConstraintMatrixNative, he']
+          · simp [spanningTreeConstraintMatrixNative, he']
+          · simp [spanningTreeConstraintMatrixNative, he']
     _ = -graphEdgeCoordinateReindex G y e := by
           rw [Fintype.sum_eq_single e]
           · simp
@@ -867,29 +852,6 @@ private lemma edgeSet_sum_ite_eq_sum_filter
   -- This is the edge-owner version of `Finset.sum_filter`.
   rw [Finset.sum_filter]
 
-/-- The endpoints of an edge form the corresponding two-element
-finset. -/
-private lemma edge_toFinset_eq_pair (G : SimpleGraph V) (e : G.edgeSet) :
-    ((e : Sym2 V).toFinset) = {e.1.out.1, e.1.out.2} := by
-  -- Rewrite the edge through its canonical `Sym2.out` endpoints before taking `toFinset`.
-  calc
-    ((e : Sym2 V).toFinset) = (s(e.1.out.1, e.1.out.2)).toFinset := by
-      simpa [e.1.out_eq]
-    _ = {e.1.out.1, e.1.out.2} := Sym2.toFinset_mk_eq
-
-/-- An edge lies in `E[G] S` exactly when both of its endpoints lie in
-`S`. -/
-private lemma mem_inducedEdgeFinset_endpoints_iff
-    (G : SimpleGraph V) [Fintype V] (S : Set V) (e : G.edgeSet) :
-    e ∈ G.inducedEdgeCoordFinset S ↔ e.1.out.1 ∈ S ∧ e.1.out.2 ∈ S := by
-  -- The induced-edge owner is defined by requiring both endpoints to belong to `S`.
-  have hadj : G.Adj e.1.out.1 e.1.out.2 := by
-    rw [← G.mem_edgeSet]
-    simpa [e.1.out_eq] using e.2
-  rw [SimpleGraph.mem_inducedEdgeCoordFinset_iff]
-  rw [← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
-  simp [hadj, edge_toFinset_eq_pair]
-
 /-- The threshold-`τ` heavy subgraph keeps exactly the edges whose
 weight is at least `τ`. -/
 private def heavySubgraph (G : SimpleGraph V)
@@ -958,7 +920,7 @@ private lemma heavyEdge_mem_inducedEdgeFinset_component
   let C : H.ConnectedComponent := H.connectedComponentMk e.1.1.out.1
   have hAdjG : G.Adj e.1.1.out.1 e.1.1.out.2 := by
     rw [← G.mem_edgeSet]
-    simpa [e.1.1.out_eq] using e.1.2
+    simp [e.1.1.out_eq]
   have hAdjH : H.Adj e.1.1.out.1 e.1.1.out.2 := by
     -- The threshold witness on `e` promotes the ambient adjacency to a heavy-subgraph adjacency.
     change (heavySubgraph G w τ).Adj e.1.1.out.1 e.1.1.out.2
@@ -969,9 +931,7 @@ private lemma heavyEdge_mem_inducedEdgeFinset_component
       exact e.1.1.out_eq
     simpa [hSubtype] using e.2
   have hfst : e.1.1.out.1 ∈ C.supp := by
-    simpa [C] using
-      (show e.1.1.out.1 ∈ H.connectedComponentMk e.1.1.out.1 from
-        SimpleGraph.ConnectedComponent.connectedComponentMk_mem)
+    simp [C]
   have hsnd : e.1.1.out.2 ∈ C.supp := by
     exact (C.mem_supp_congr_adj hAdjH).mp hfst
   exact ⟨hfst, hsnd⟩
@@ -1129,7 +1089,7 @@ private lemma componentSupport_ne_univ_of_not_connected
   intro u
   have hvEq : G.connectedComponentMk v = C :=
     (SimpleGraph.ConnectedComponent.mem_supp_iff C v).mp hv
-  have hu : u ∈ C.supp := by simpa [hC]
+  have hu : u ∈ C.supp := by simp [hC]
   have huEq : G.connectedComponentMk u = C :=
     (SimpleGraph.ConnectedComponent.mem_supp_iff C u).mp hu
   exact SimpleGraph.ConnectedComponent.exact (hvEq.trans huEq.symm)
@@ -1147,7 +1107,7 @@ private lemma componentSupport_toFinset_ne_univ_of_not_connected
   · intro hv
     simp
   · intro hv
-    have hv' : v ∈ C.supp.toFinset := by simpa [hC]
+    have hv' : v ∈ C.supp.toFinset := by simp [hC]
     simpa using hv'
 
 /-- When the heavy subgraph is disconnected, each heavy connected
@@ -1187,8 +1147,7 @@ private lemma inducedHeavyFilterSum_le_card_sub_one_of_not_connected
     · simp [hτ]
     · simp [hτ, hx_nonneg e]
   have hcard_support : S.card = Fintype.card C.supp := by
-    simpa [S, Nat.card_eq_fintype_card] using
-      (Nat.card_eq_card_toFinset (C.supp : Set V)).symm
+    simp [S]
   calc
     Finset.sum (G.inducedEdgeCoordFinset (C.supp : Set V)) (fun e ↦ if τ ≤ w e then x e else 0) ≤
       Finset.sum (G.inducedEdgeCoordFinset (C.supp : Set V)) (fun e ↦ x e) := hdrop_guard
@@ -1248,10 +1207,10 @@ private lemma heavyEdgeSum_subgraphIncidenceVector_eq_card_heavyPart
       by_cases hT : e.1 ∈ T.edgeSet
       · by_cases hτ : τ ≤ w e
         · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hT, hτ, heavySubgraph_mem_edgeSet_iff]
-        · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hT, hτ, heavySubgraph_mem_edgeSet_iff]
+        · simp [hT, hτ, heavySubgraph_mem_edgeSet_iff]
       · by_cases hτ : τ ≤ w e
         · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hT, hτ, heavySubgraph_mem_edgeSet_iff]
-        · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hT, hτ, heavySubgraph_mem_edgeSet_iff]
+        · simp [hT, hτ, heavySubgraph_mem_edgeSet_iff]
     _ = Fintype.card ((T ⊓ heavySubgraph G w τ).edgeSet) :=
       by
       simpa only [Subgraph.edgeIncidenceVector_apply] using
@@ -1353,9 +1312,9 @@ private lemma edgeCoordinate_zero_or_one_of_integral
     omega
   rcases hz_zero_or_one with hz0 | hz1
   · left
-    simpa [hze, hz0]
+    simp [hze, hz0]
   · right
-    simpa [hze, hz1]
+    simp [hze, hz1]
 
 /-- Threshold domination on the finite weight levels, together with equal
 total sums, implies the weighted objective inequality. -/
@@ -1397,7 +1356,7 @@ private lemma weightedObjective_le_of_thresholdDomination
           by_contra hneq
           have hmemErase : w e ∈ W.erase τ := by
             exact Finset.mem_erase.mpr ⟨hneq, hwe⟩
-          simpa [hErase] using hmemErase
+          simp [hErase] at hmemErase
         have hxObj :
             ∑ e : G.edgeSet, w e * x e = τ * ∑ e : G.edgeSet, x e := by
           calc
@@ -1480,8 +1439,8 @@ private lemma weightedObjective_le_of_thresholdDomination
                     refine Finset.sum_congr rfl ?_
                     intro e he
                     by_cases hEq : w e = τ
-                    · have hτle : τ ≤ w e := by simpa [hEq]
-                      simp [w', hEq, hτle]
+                    · have hτle : τ ≤ w e := by simp [hEq]
+                      simp [w', hEq]
                       ring
                     · have hτnot : ¬ τ ≤ w e := by
                         intro hτle
@@ -1508,8 +1467,8 @@ private lemma weightedObjective_le_of_thresholdDomination
                     refine Finset.sum_congr rfl ?_
                     intro e he
                     by_cases hEq : w e = τ
-                    · have hτle : τ ≤ w e := by simpa [hEq]
-                      simp [w', hEq, hτle]
+                    · have hτle : τ ≤ w e := by simp [hEq]
+                      simp [w', hEq]
                       ring
                     · have hτnot : ¬ τ ≤ w e := by
                         intro hτle
@@ -1540,7 +1499,7 @@ private lemma weightedObjective_le_of_thresholdDomination
         by_contra hE
         exact hW ((Finset.univ_nonempty_iff.mpr (not_isEmpty_iff.mp hE)).image w)
       have hUniv : (Finset.univ : Finset G.edgeSet) = ∅ := Finset.univ_eq_empty_iff.mpr hEmpty
-      simp [hUniv]
+      simp
   exact hP (Finset.univ.image w).card w rfl hsum hdom
 
 /-- The support subgraph keeps exactly the edges whose coordinate is
@@ -1573,7 +1532,7 @@ private lemma integralSupportSubgraph_mem_edgeSet_iff
     e.1 ∈ (integralSupportSubgraph G x).edgeSet ↔ x e = 1 := by
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     rw [← G.mem_edgeSet]
-    simpa [e.1.out_eq] using e.2
+    simp [e.1.out_eq]
   rw [← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet,
     integralSupportSubgraph_adj_iff G x]
   constructor
@@ -1621,7 +1580,7 @@ private lemma mem_edgeSet_deleteEdges_singleton_iff
         simpa using he
       rw [SimpleGraph.Subgraph.mem_edgeSet, SimpleGraph.Subgraph.deleteEdges_adj,
         SimpleGraph.Subgraph.mem_edgeSet]
-      simp [huv]
+      simp
 
 /-- The singleton subgraph generated by `e` contains exactly the ambient
 edge coordinate `s(u, v)`. -/
@@ -1745,8 +1704,7 @@ private theorem integralSupportSubgraph_isSpanningTree
         calc
           Finset.sum Finset.univ (fun e : T.spanningCoe.edgeSet ↦ y e) =
               Fintype.card ((⊤ : T.spanningCoe.Subgraph).edgeSet) := by
-                simpa [y, SimpleGraph.Subgraph.edgeIncidenceVector_apply] using
-                  (⊤ : T.spanningCoe.Subgraph).sum_edgeIncidenceVector
+                simp [y]
           _ = Fintype.card T.edgeSet := by
                 simp [SimpleGraph.Subgraph.edgeSet_spanningCoe]
           _ = (Fintype.card V - 1 : ℝ) := by
@@ -1793,7 +1751,7 @@ private lemma heavyComponentCardSum_eq_total_of_connected
     simp [@Subsingleton.elim _ hUnique C C₀]
   have hcardSupp : Fintype.card C₀.supp = Fintype.card V := by
     rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card, hSupp]
-    simpa using Nat.card_congr (Equiv.Set.univ V)
+    simp
   -- After collapsing the component owner to the unique connected component, only the `|V| - 1`
   -- term remains.
   rw [hUniv, Finset.sum_singleton]
@@ -2144,10 +2102,7 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
             (SimpleGraph.Subgraph.spanningCoe_le_of_le
               (show T ≤ Tplus from le_sup_left))
         have hpplus_edges : pplus.edges = p.edges := by
-          simpa [pplus] using
-            p.edges_mapLe_eq_edges
-              (SimpleGraph.Subgraph.spanningCoe_le_of_le
-                (show T ≤ Tplus from le_sup_left))
+          simp [pplus]
         have hpplus_path : pplus.IsPath := by
           simpa [pplus] using hpPath.mapLe
             (SimpleGraph.Subgraph.spanningCoe_le_of_le
@@ -2177,7 +2132,7 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
             exact hfPath
           exact ((SimpleGraph.isBridge_iff_forall_cycle_notMem (pplus.edges_subset_edgeSet hf_in_pplus)).mp hfBridge')
             (SimpleGraph.Walk.cons hplus.symm pplus) hcycle (by
-              simpa [hf_in_pplus])
+              simp [hf_in_pplus])
         have hdelete_connected :
             (Tplus.spanningCoe.deleteEdges {f}).Connected := by
           simpa [f.out_eq] using
@@ -2225,14 +2180,12 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
         let qT : T.spanningCoe.Walk u.1 v.1 :=
           q.mapLe (SimpleGraph.Subgraph.spanningCoe_deleteEdges_le T {f})
         have hqT_edges : qT.edges = q.edges := by
-          simpa [qT] using
-            q.edges_mapLe_eq_edges
-              (SimpleGraph.Subgraph.spanningCoe_deleteEdges_le T {f})
+          simp [qT]
         have hqT_path : qT.IsPath := by
           simpa [qT] using hqPath.mapLe (SimpleGraph.Subgraph.spanningCoe_deleteEdges_le T {f})
         have hqT_eq_p : qT = p := by
           exact congrArg Subtype.val <|
-            hT.isAcyclic.path_unique ⟨qT, hqT_path⟩ ⟨p, hpPath⟩
+            hT.isAcyclic.subsingleton_path _ _ |>.elim ⟨qT, hqT_path⟩ ⟨p, hpPath⟩
         have hf_in_qT : f ∈ qT.edges := by
           simpa [hqT_eq_p] using hfPath
         have hf_in_q : f ∈ q.edges := by
@@ -2293,9 +2246,9 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
             intro heDel
             exact he_notin_T ((mem_edgeSet_deleteEdges_singleton_iff G T e f).1 heDel).1
           have heSub : e.1 ∈ (G.subgraphOfAdj hHeavyAdj.1).edgeSet := by
-            simpa [e] using (mem_edgeSet_subgraphOfAdj_iff_eq G hHeavyAdj.1 e).2 rfl
+            simp [e]
           simp [Tex, SimpleGraph.Subgraph.edgeSet_sup, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-            heDel, heSub, e]
+            heDel, e]
         · by_cases hgDel : g.1 ∈ (T.deleteEdges {f}).edgeSet
           · -- Existing deleted-tree edges remain present in the union.
             have hge_edge : (g : Sym2 V) ≠ s(u.1, v.1) := by
@@ -2310,7 +2263,7 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
                 simpa [e] using (mem_edgeSet_subgraphOfAdj_iff_eq G hHeavyAdj.1 g).1 hgSub
               exact hge hEq
             simp [Tex, SimpleGraph.Subgraph.edgeSet_sup, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-              hge, hge_edge, hgDel, hgSub, e]
+              hge, hge_edge, hgDel, e]
           · -- Edges outside both pieces keep coordinate `0`.
             have hge_edge : (g : Sym2 V) ≠ s(u.1, v.1) := by
               intro hgEq
@@ -2324,7 +2277,7 @@ private lemma heavyPartInduce_maximalAcyclic_of_maxWeight
                 simpa [e] using (mem_edgeSet_subgraphOfAdj_iff_eq G hHeavyAdj.1 g).1 hgSub
               exact hge hEq
             simp [Tex, SimpleGraph.Subgraph.edgeSet_sup, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-              hge, hge_edge, hgDel, hgSub, e]
+              hge, hge_edge, hgDel, e]
       have hweight_delete :
           treeWeight G w (T.deleteEdges {f}) = treeWeight G w T - w fE := by
         -- Removing `f` subtracts exactly its weight from the tree objective.

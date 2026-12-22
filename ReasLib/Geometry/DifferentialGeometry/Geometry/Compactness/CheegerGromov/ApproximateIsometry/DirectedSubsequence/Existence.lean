@@ -20,6 +20,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.IteratedApproxim
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.GeometricTail
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.ChainEstimates
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -43,18 +44,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
 section Endpoint
-
-private lemma sepNextC0_nonneg {c0 cov δ : ℝ} (hc0 : 0 ≤ c0) (hδ : 0 ≤ δ)
-    (hfeed : 0 ≤ sepEnvelope c0 cov) : 0 ≤ sepNextC0 c0 cov δ := by
-  unfold sepNextC0
-  have h : 0 ≤ δ * (1 + sepEnvelope c0 cov) := mul_nonneg hδ (by linarith)
-  linarith
-
-private lemma sepNextCov_nonneg {c0 cov δ B : ℝ} (hfeed : 0 ≤ sepEnvelope c0 cov)
-    (hδ : 0 ≤ δ) (hB : 0 ≤ B) : 0 ≤ sepNextCov c0 cov δ B := by
-  unfold sepNextCov
-  have h : 0 ≤ δ * B := mul_nonneg hδ hB
-  linarith
 
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
@@ -270,10 +259,10 @@ private theorem exists_directed_approximations_on_buffered_balls
         sepEnvelope_nonneg hc0F0 (lt_of_le_of_lt hc0F2 (by norm_num))
       have hfeedR0 : 0 ≤ sepEnvelope c0R covR :=
         sepEnvelope_nonneg hc0R0 (lt_of_le_of_lt hc0R2 (by norm_num))
-      have hc0NF0 : 0 ≤ c0NF := sepNextC0_nonneg hc0F0 hδF0 hfeedF0
-      have hcovNF0 : 0 ≤ covNF := sepNextCov_nonneg hfeedF0 hδF0 hBpos.le
-      have hc0NR0 : 0 ≤ c0NR := sepNextC0_nonneg hc0R0 hδR0 hfeedR0
-      have hcovNR0 : 0 ≤ covNR := sepNextCov_nonneg hfeedR0 hδR0 hBpos.le
+      have hc0NF0 : 0 ≤ c0NF := Internal.sepNextC0_nonneg hc0F0 hδF0 hfeedF0
+      have hcovNF0 : 0 ≤ covNF := Internal.sepNextCov_nonneg hfeedF0 hδF0 hBpos.le
+      have hc0NR0 : 0 ≤ c0NR := Internal.sepNextC0_nonneg hc0R0 hδR0 hfeedR0
+      have hcovNR0 : 0 ≤ covNR := Internal.sepNextCov_nonneg hfeedR0 hδR0 hBpos.le
       have hc0Next0 : 0 ≤ c0Next := by
         dsimp [c0Next]
         exact le_max_of_le_left hc0NF0
@@ -705,7 +694,6 @@ private theorem exists_directed_approximations_on_buffered_balls
       exact ⟨⟨by simpa [Rnext] using hLeftOpen⟩, fun m hm => by
         cases hm
         exact ⟨by simpa [Rnext] using hRightOpen⟩⟩
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_directed_approximate_isometry_subsequence (P : ∀ k, ProperMetricOn (I := I) (X.obj k))

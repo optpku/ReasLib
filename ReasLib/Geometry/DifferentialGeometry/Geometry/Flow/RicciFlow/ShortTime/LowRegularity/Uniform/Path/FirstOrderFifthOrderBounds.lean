@@ -46,17 +46,6 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand : eta⁻¹ * (eta * x - y) ^ 2 =
-      eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
-
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤
       ∑ j ∈ Finset.range 4, a j ^ 2 := by
@@ -525,8 +514,8 @@ theorem low1_pair_h5_uniform
       _ = 2 * z * (C * q + D * P) := by ring
   have hsplit : 2 * z * (C * q + D * P) =
       2 * z * (C * q) + 2 * z * (D * P) := by ring
-  have hY1 := two_mul_le_eps (eta := e) (x := z) (y := C * q) he
-  have hY2 := two_mul_le_eps (eta := e) (x := z) (y := D * P) he
+  have hY1 := two_mul_le_add_mul_sq (a := z) (b := C * q) he
+  have hY2 := two_mul_le_add_mul_sq (a := z) (b := D * P) he
   have heinv : e⁻¹ = 2 * eta⁻¹ := by
     dsimp only [e]
     field_simp [ne_of_gt heta]

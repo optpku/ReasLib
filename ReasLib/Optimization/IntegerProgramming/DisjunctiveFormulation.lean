@@ -17,6 +17,7 @@ public import ReasLib.Analysis.Convex.RationalPolytope
 public import ReasLib.Optimization.FeasibleRegion
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Prod
+import all ReasLib.Optimization.MixedInteger.Flattening
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.DeriveFintype
 import Mathlib.Tactic.Linarith
@@ -59,8 +60,7 @@ lemma oneHotIntegralSelector
       have :
           Finset.sum (Finset.univ.erase i) (fun j : Fin k ↦ δ j) + δ i =
             ∑ j : Fin k, δ j := by
-        simpa [add_comm] using
-          (Finset.sum_erase_add _ _ (Finset.mem_univ i))
+        simp [add_comm]
       rw [hδ_sum] at this
       simpa using this
     omega
@@ -87,8 +87,7 @@ lemma oneHotIntegralSelector
   let rest : ℤ := Finset.sum (Finset.univ.erase j) fun l : Fin k ↦ δ l
   have hsplit : rest + δ j = ∑ l : Fin k, δ l := by
     unfold rest
-    simpa [add_comm] using
-      (Finset.sum_erase_add _ _ (Finset.mem_univ j))
+    simp [add_comm]
   have hrest_zero : rest = 0 := by
     rw [hδ_sum] at hsplit
     rw [hj] at hsplit
@@ -390,20 +389,6 @@ private noncomputable def selectorConeWitnessRhs
     Fin (Fintype.card (SelectorConeLiftRow (n := n) (t := t) m)) → ℚ := fun row ↦
       selectorConeLiftRhs m ((selectorConeWitnessRowEquiv m).symm row)
 
-/-- A singleton-weighted finite sum collapses to its active coordinate. -/
-private lemma sumCastIteMul_eq_active
-    {k : ℕ}
-    (f : Fin k → ℝ)
-    (i : Fin k)
-    (c : ℚ) :
-    ∑ j : Fin k, (((if j = i then c else 0 : ℚ) : ℝ) * f j) = (c : ℝ) * f i := by
-  -- Only the selected coordinate survives the singleton coefficient family.
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hji
-    simp [hji]
-  · simp
-
 /-- A flattened selector-part coefficient family that only sees one
 outer block recovers the corresponding component sum. -/
 private lemma sumFlattenSelectorParts_eq_component
@@ -466,7 +451,7 @@ private lemma sumFlattenSelectorParts_eq_coordinate
           rw [Fintype.sum_prod_type]
           refine Finset.sum_congr rfl ?_
           intro i hi
-          simpa using sumCastIteMul_eq_active (xParts i) l c
+          simpa using MixedInteger.sumCastIteMul_eq_active (xParts i) l c
 
 /-- Splitting and recombining the selector/cone integer block recovers
 the original integer-coordinate vector. -/
@@ -583,9 +568,9 @@ private lemma selectorConePackedComponentRow_eval
   -- Split the appended blocks and collapse the singleton-supported selector coefficients.
   rw [dotProduct, dotProduct, Fin.sum_univ_add, Fin.sum_univ_add]
   simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff]
-  rw [sumCastIteMul_eq_active δ i (-(b i s)),
+  rw [MixedInteger.sumCastIteMul_eq_active δ i (-(b i s)),
     sumFlattenSelectorParts_eq_component xParts i (fun l ↦ A i s l)]
-  simp [Matrix.mulVec, dotProduct, add_comm, add_left_comm, add_assoc]
+  simp [Matrix.mulVec, dotProduct, add_comm]
 
 /-- Evaluating the `x ≤ ∑ xⁱ + ∑ μⱼ rʲ` row on the packed lift gives the
 corresponding coordinate residual. -/
@@ -613,9 +598,9 @@ private lemma selectorConePackedXEqLeRow_eval
   -- them into the displayed coordinate residual.
   rw [dotProduct, dotProduct, Fin.sum_univ_add, Fin.sum_univ_add]
   simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff]
-  rw [sumCastIteMul_eq_active x l 1,
+  rw [MixedInteger.sumCastIteMul_eq_active x l 1,
     sumFlattenSelectorParts_eq_coordinate xParts l (-1)]
-  simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
+  simp [sub_eq_add_neg, add_comm, add_assoc, mul_comm]
 
 /-- Evaluating the `x ≥ ∑ xⁱ + ∑ μⱼ rʲ` row on the packed lift gives the
 opposite coordinate residual. -/
@@ -643,9 +628,9 @@ private lemma selectorConePackedXEqGeRow_eval
   -- `xEqGe` row coefficients.
   rw [dotProduct, dotProduct, Fin.sum_univ_add, Fin.sum_univ_add]
   simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff]
-  rw [sumCastIteMul_eq_active x l (-1),
+  rw [MixedInteger.sumCastIteMul_eq_active x l (-1),
     sumFlattenSelectorParts_eq_coordinate xParts l 1]
-  simp [add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
+  simp [add_comm, add_assoc, mul_comm]
 
 /-- Evaluating the selector-sum upper row on the packed lift returns the
 selector total `∑ i, δ i`. -/
@@ -721,7 +706,7 @@ private lemma selectorConePackedDeltaNonnegRow_eval
       -δ i := by
   -- Only the selected `δ i` coordinate appears in this row.
   rw [dotProduct, dotProduct, Fin.sum_univ_add, Fin.sum_univ_add]
-  simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff, sumCastIteMul_eq_active]
+  simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff, MixedInteger.sumCastIteMul_eq_active]
 
 /-- Evaluating a cone-coefficient nonnegativity row on the packed lift
 returns the negated cone coordinate. -/
@@ -747,7 +732,7 @@ private lemma selectorConePackedMuNonnegRow_eval
       -μ j := by
   -- Only the selected `μ j` coordinate appears in this row.
   rw [dotProduct, dotProduct, Fin.sum_univ_add, Fin.sum_univ_add]
-  simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff, sumCastIteMul_eq_active]
+  simp [selectorConeLiftIntCoeff, selectorConeLiftRealCoeff, MixedInteger.sumCastIteMul_eq_active]
 
 /-- The selector/cone converse witness as a rational mixed polyhedron
 whose integer block stores `(δ, μ)` and whose real block stores `(x, flatten xParts)`. -/

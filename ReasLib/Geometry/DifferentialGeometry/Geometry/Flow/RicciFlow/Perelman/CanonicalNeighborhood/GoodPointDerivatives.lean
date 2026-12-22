@@ -34,8 +34,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
 
-
-
 section WitnessData
 
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -43,7 +41,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {S : SolutionOn (I := I) (M := M) D} {x : M}
 variable {t eps kappa : ℝ}
-
 
 def witnessGhat (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) :
     ℝ → SmoothRiemannianMetric I M :=
@@ -62,8 +59,7 @@ def witnessModelBall (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t
     infer_instance
   letI : SigmaCompactSpace W.model.M := W.model.sigmaCompact
   letI : T2Space W.model.M := W.model.t2
-  riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps)
-
+  riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps)
 
 def witnessImage (W : KappaModelWitness.{u, uE, uH} (I := I) eps kappa S x t) : Set M :=
   letI : TopologicalSpace W.model.M := W.model.topology
@@ -76,8 +72,6 @@ theorem scalar_pos_of_isGoodPoint
   hgood.elim fun W => W.scalar_pos
 
 end WitnessData
-
-
 
 section Interfaces
 
@@ -144,8 +138,6 @@ def ScalarLaplacianCurvatureJetBound (I : ModelWithCorners ℝ E H) (c : ℝ) :
 
 end Interfaces
 
-
-
 section OperatorNorm
 
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -165,12 +157,12 @@ theorem abs_inner_le_sqrt_mul_sqrt (g : SmoothRiemannianMetric I M) (x : M)
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hnorm : ∀ z : TangentSpace I x, Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) z z]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z, real_inner_self_eq_norm_sq,
       Real.sqrt_sq_eq_abs, abs_norm]
   have hinner : g.inner x u v = (inner ℝ u v : ℝ) := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) u v]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner u v]
     exact (MetricFiberData.toCore_inner D u v).symm
   rw [hnorm, hnorm, hinner]
   exact abs_real_inner_le_norm u v
@@ -224,8 +216,6 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
   rw [hc]
 
 end OperatorNorm
-
-
 
 section Naturality
 
@@ -311,8 +301,6 @@ theorem rmNormSq_openPullbackMetric
   rw [h1, rmNormSq_restrictOpen (I := I) g W' (Phi y), hval]
 
 end Naturality
-
-
 
 section ScalarGradient
 
@@ -436,8 +424,6 @@ theorem abs_scalarDifferential_le (S : SolutionOn (I := I) (M := M) D) (t : ℝ)
 
 end ScalarGradient
 
-
-
 section Transport
 
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -484,7 +470,7 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
   have hysrc : y ∈ F.source := by
     refine hC.buffered_ball_subset ?_
     exact riemannianClosedBallOf_mono (I := I) (h 0) W.model.basepoint
-      (by linarith : modelRadius (1 / 4 : ℝ) ≤ modelRadius (1 / 4 : ℝ) + 1) hyball
+      (by linarith : Real.invSqrt (1 / 4 : ℝ) ≤ Real.invSqrt (1 / 4 : ℝ) + 1) hyball
   let : SigmaCompactSpace ↥(sourceOpen (I := I) F) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (Geometry.isSigmaCompact_of_isOpen I (sourceOpen (I := I) F).isOpen)
@@ -577,20 +563,14 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
 
 end Transport
 
-
-
 section MainTheorem
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-theorem modelRadius_quarter : modelRadius (1 / 4 : ℝ) = 2 := by
+theorem modelRadius_quarter : Real.invSqrt (1 / 4 : ℝ) = 2 := by
   have h : (1 / 4 : ℝ) = (1 / 2 : ℝ) ^ 2 := by norm_num
-  unfold modelRadius
+  unfold Real.invSqrt
   rw [h, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)]
   norm_num
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
-theorem le_sq_of_sqrt_le {a c : ℝ} (ha : 0 ≤ a) (h : Real.sqrt a ≤ c) : a ≤ c ^ 2 :=
-  _root_.DifferentialGeometry.Analysis.le_sq_of_sqrt_le ha h
 
 def goodPointConst (n : ℕ) (clap C1 C2 K : ℝ) : ℝ :=
   max ((n : ℝ) ^ 2 * (C1 * sourceCurvatureBound n K))
@@ -677,7 +657,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       (RealTimeInterval.closedOpen alpha omega hao).regular := by
     rw [parabolicInterval_closedOpen_regular hT hQpos htau_mem]
     rfl
-  set S' := P.cast (RealTimeInterval.closedOpen alpha omega hao) with hS'def
+  set S' := P.timeRestrict (RealTimeInterval.closedOpen alpha omega hao) with hS'def
   have hS'sol : IsSolutionOn (I := I) S' := isSolutionOn_cast hPsol hcarrier hregular
   have hmetric : ∀ s : ℝ, S'.base.metric s = witnessGhat (I := I) W (s - 2) := by
     intro s
@@ -686,7 +666,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
       rw [htaudef]
       field_simp
       ring
-    simp only [hS'def, SolutionOn.cast_base, hPdef, parabolicSolution_metric, witnessGhat,
+    simp only [hS'def, SolutionOn.timeRestrict_base, hPdef, parabolicSolution_metric, witnessGhat,
       rescaledMetric, hpt]
     rfl
   have hmodelball : ∀ s ∈ Set.Icc (-(4 : ℝ)) 0, ∀ y : W.model.M,
@@ -779,7 +759,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hb : nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x ≤ (C1 * K0) ^ 2 := by
       have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by
         positivity
-      have h := le_sq_of_sqrt_le hA hshi1
+      have h := DifferentialGeometry.Analysis.le_sq_of_sqrt_le hA hshi1
       have h2 : (2 : ℝ) ^ (1 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x =
           2 * nablaKRm04NormSqIntrinsic (I := I) S' 1 2 x := by norm_num
       rw [h2] at h
@@ -796,7 +776,7 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
     have hb : nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x ≤ (C2 * K0) ^ 2 := by
       have hA : (0 : ℝ) ≤ (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by
         positivity
-      have h := le_sq_of_sqrt_le hA hshi2
+      have h := DifferentialGeometry.Analysis.le_sq_of_sqrt_le hA hshi2
       have h2 : (2 : ℝ) ^ (2 : ℕ) * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x =
           4 * nablaKRm04NormSqIntrinsic (I := I) S' 2 2 x := by norm_num
       rw [h2] at h

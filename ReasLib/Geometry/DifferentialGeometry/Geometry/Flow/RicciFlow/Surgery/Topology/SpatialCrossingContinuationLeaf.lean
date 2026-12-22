@@ -33,17 +33,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
-    {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
-    (h : G.DerivativeBoundBefore Ctime q t₀) :
-    G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
-  intro y t ht hqy
-  refine (h y t ht (by linarith)).trans ?_
-  push_cast
-  nlinarith [Ctime.coe_nonneg, sq_nonneg (G.flow.scalar t y)]
-
-private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
+protected theorem Internal.exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     {p : CutoffParameters} (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
     (Φ : (H.stage (Fin.last H.eventCount)).Carrier → ℝ → Prop)
@@ -84,7 +74,7 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
   have hηη₃ : η ≤ η₃ := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
   have hηpos : 0 < η := lt_min (lt_min hst hη₁) (lt_min hδ (lt_min (div_pos hς hS) hη₃))
   have hηlt : t₀ + η < s := by linarith
-  refine ⟨η, hηpos, hηlt, derivativeBoundBefore_double hq
+  refine ⟨η, hηpos, hηlt, Internal.derivativeBoundBefore_double hq
     (G.derivativeBoundBefore_of_derivativeBoundOn hdb hdOn (by linarith) hηlt.le),
     fun t ht x => ?_, ⟨S, hS, hSle, ?_⟩, hfail η hηpos hηη₃ hηlt.le⟩
   · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (by linarith)⟩
@@ -100,7 +90,7 @@ private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) 
   · have := (le_div_iff₀ hS).mp hηS
     linarith
 
-private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
+protected theorem Internal.le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
     {p₀ p : CutoffParameters} {δ₀ ρ₀ : ℝ}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
     (hrec : H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records)
@@ -120,39 +110,6 @@ private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
   have h3 := inv_anti₀ (by positivity) h2
   rw [inv_inv] at h3
   exact h3.trans hlt.le
-
-private theorem metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
-    (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
-    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-      H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
-    (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
-    (y : (H.stage (Fin.last H.eventCount)).Carrier)
-    (ŷ : ((H.extendAt hend G hG hat hts).toHistory.stageAt
-      (H.extendAtTime hend G hG hat hts)).Carrier) (hŷ : HEq ŷ y) :
-    metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
-        ((H.extendAt hend G hG hat hts).toHistory.activeStage
-          (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ŷ =
-      G.flow.scalar t y := by
-  have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
-      (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
-    H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
-      (H.extendAtTime hend G hG hat hts) hat.le
-  have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
-    H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
-      ⟨hat.le, le_rfl⟩
-  revert ŷ
-  change ∀ ŷ : ((H.extendAt hend G hG hat hts).toHistory.stage
-      ((H.extendAt hend G hG hat hts).toHistory.activeStage
-        (H.extendAtTime hend G hG hat hts))).Carrier, HEq ŷ y → _
-  generalize (H.extendAt hend G hG hat hts).toHistory.activeStage
-    (H.extendAtTime hend G hG hat hts) = k at hlast ⊢
-  subst hlast
-  intro ŷ hŷ
-  obtain rfl := eq_of_heq hŷ
-  rw [hmet]
-  rfl
 
 private theorem exists_spatialCanonicalWitness_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -276,7 +233,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
         hcOn, hfail⟩ := hev
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
+        RetainedCoreHistory.Internal.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
@@ -292,7 +249,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
         H.inCutoffClass_prefixAt hH j.castSucc,
         ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
         H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
+        fun i b => RetainedCoreHistory.Internal.le_static_scale_of_neckRadius_le
           (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
@@ -311,7 +268,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
         η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
+        RetainedCoreHistory.Internal.exists_spatial_crossing_bad_point H G records
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
@@ -323,7 +280,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
             ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
               ht.2.2.2.2.2.2.2⟩)
       exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
+        fun i b => RetainedCoreHistory.Internal.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩,
         ⟨hη, hηs, hder2, hsl, fun i b =>
@@ -364,7 +321,7 @@ theorem spatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u}) (g₀ 
     fun n => by rw [htime n]; exact (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
-    fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
+    fun n => RetainedCoreHistory.Internal.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1

@@ -22,7 +22,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_curvature_derivative_bounds_before_time_of_cylinder_convergence
     {δ b : ℝ} (hδ : 0 < δ) (hb : b ≤ 0) {D : RealTimeInterval}

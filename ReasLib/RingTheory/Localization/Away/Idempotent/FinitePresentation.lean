@@ -49,7 +49,7 @@ theorem exists_idempotent_localizationAway_of_surjective_of_flat
     simpa [I] using Algebra.FinitePresentation.ker_fG_of_surjective f hf
   have hI : IsIdempotentElem I := by
     let e : (R ⧸ I) ≃ₐ[R] S := Ideal.quotientKerAlgEquivOfSurjective hf
-    letI : I.Pure := by
+    let : I.Pure := by
       change Module.Flat R (R ⧸ I)
       exact Module.Flat.of_linearEquiv e.toLinearEquiv
     exact Ideal.isIdempotentElem_of_pure I

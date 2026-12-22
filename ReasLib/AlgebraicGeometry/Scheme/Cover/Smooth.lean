@@ -8,6 +8,7 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.FamilyPointMap
 public import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
@@ -27,15 +28,6 @@ universe u v
 namespace AlgebraicGeometry.Scheme
 
 variable {T : Scheme.{u}} {ι : Type v}
-
-/-- The map on points induced by an indexed family of schemes over `T`. -/
-abbrev smoothCoveringPointMap (family : ι → Over T) : (Σ i, (family i).left) → T :=
-  fun p ↦ (family p.1).hom.base p.2
-
-/-- The point map of an indexed family evaluates by its corresponding structure morphism. -/
-@[simp] theorem smoothCoveringPointMap_apply
-    (family : ι → Over T) (p : Σ i, (family i).left) :
-    smoothCoveringPointMap family p = (family p.1).hom.base p.2 := rfl
 
 /-- A smooth covering of `T` is an indexed family in the canonical smooth precoverage. -/
 @[stacks 021Z]

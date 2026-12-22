@@ -70,8 +70,8 @@ omit [IsLocallyNoetherian S] in
 theorem Hom.stageOverMap_naturality {ξ η : FormalObject X} (a : Hom ξ η) (n : ℕ) :
     ξ.base.stageHom n ≫ a.stageOverMap (n + 1) =
       a.stageOverMap n ≫ η.base.stageHom n := by
-  letI := ξ.over_step n
-  letI := η.over_step n
+  let := ξ.over_step n
+  let := η.over_step n
   have h := a.naturality (homOfLE (Nat.le_succ n))
   dsimp only [toFunctor, Functor.ofSequence] at h
   rw [Functor.OfSequence.map_le_succ, Functor.OfSequence.map_le_succ] at h
@@ -147,7 +147,7 @@ theorem completionQuotientHom_compatible {ξ η : FormalObject X} (a : Hom ξ η
         cases n with
         | zero =>
             ext x
-            letI : Subsingleton (ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ 0) :=
+            let : Subsingleton (ξ.base.carrier ⧸ maximalIdeal ξ.base.carrier ^ 0) :=
               Ideal.Quotient.subsingleton_iff.mpr (by simp)
             exact Subsingleton.elim _ _
         | succ n =>
@@ -216,7 +216,7 @@ private theorem hom_ext_of_truncations {R : Type u} [CommRing R] [IsLocalRing R]
           CommRingCat.ofHom r := by
       rfl
     rw [hq, Spec.map_comp, Category.assoc, h 0, Category.assoc]
-  letI : IsLocalHom (CommRingCat.ofHom (residue R)).hom :=
+  let : IsLocalHom (CommRingCat.ofHom (residue R)).hom :=
     inferInstanceAs (IsLocalHom (residue R))
   have hclosed : f (closedPoint R) = g (closedPoint R) := by
     have hp := congrArg (fun t ↦ t (closedPoint (ResidueField R))) hzero

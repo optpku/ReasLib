@@ -161,7 +161,8 @@ private lemma firstLegFactorsScale_hasDerivAt :
       RealSymmetric2.lowDenom, spectralLow, gradientLow, gradientHigh, denom,
       denomRad, low, high, gap, rad, A, E, a, b, d, q, v, B, C, onePlusCube,
       onePlus, one, two, three, six, X]
-    ring_nf <;> simp)
+    ring_nf
+    simp)
 
 /-- The second-leg removable factors are stationary along the signed-scale line
 through the base point. -/

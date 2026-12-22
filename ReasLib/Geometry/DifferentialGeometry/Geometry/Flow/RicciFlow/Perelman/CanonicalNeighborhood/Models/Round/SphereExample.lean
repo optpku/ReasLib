@@ -147,7 +147,7 @@ theorem roundSphereThree_curvatureOperatorLowerBoundAt (y : RoundSphereThree) :
     roundSphereThreeMetric (by simp [ThreeSpace]) 0 Set.univ).mp
       roundSphereThree_secLower_zero y trivial
 
-private theorem one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
+protected theorem Internal.one_le_sqrt_three : (1 : ℝ) ≤ Real.sqrt 3 := by
   nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
 
 theorem roundSphereThree_scalarDifferential_zero (x : RoundSphereThree)
@@ -234,7 +234,7 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
     rw [roundSphereThree_solution_scalar]
     norm_num
   have hRnonneg : 0 ≤ R := hRpos.le
-  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, one_le_sqrt_three, ?_⟩
+  refine ⟨max R 1, Real.sqrt 3, le_max_right _ _, Internal.one_le_sqrt_three, ?_⟩
   refine ⟨{
     Q_pos := hQ
     time_mem := Set.mem_univ 0
@@ -274,8 +274,8 @@ theorem exists_canonicalWitness_roundSphereThree (x : RoundSphereThree)
   · intro y hy
     rw [roundSphereThree_solution_scalar, roundSphereThree_solution_scalar]
     constructor
-    · simpa using inv_le_one_of_one_le₀ one_le_sqrt_three
-    · nlinarith [one_le_sqrt_three]
+    · simpa using inv_le_one_of_one_le₀ Internal.one_le_sqrt_three
+    · nlinarith [Internal.one_le_sqrt_three]
   · intro y hy
     rw [roundSphereThree_solution_scalar]
     have hnn : curvatureOperatorLowerBoundAt (I := I3)

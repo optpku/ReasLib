@@ -95,8 +95,8 @@ lemma Isotypic.mem_iff_eventually : f ∈ x.1 ↔ ∀ᶠ w in cofinite,
 
 lemma Isotypic.map_mem (ha : a ∈ localGroupAlgebra v) (h : f ∈ x.1) : a f ∈ x.1 :=
   mem_iff_eventually.2 (by
-  peel (mem_iff_eventually.1 h).and (eventually_notMem_star_notMem 1 {star v}); have C g (m :
-    g ∈ supportedOn n {‹_›}) : _ = V.formTranslation κ g
+  filter_upwards [mem_iff_eventually.1 h, eventually_notMem_star_notMem 1 {star v}] with w hw hv
+  have C g (m : g ∈ supportedOn n {w}) : _ = V.formTranslation κ g
     _ := congr($(commute_of_mem_localGroupAlgebra ha (by simp_all [eq_comm])) f).symm
   simp_all [eigenformsAt, ← map_heckeSplit _ _ a, ← C])
 

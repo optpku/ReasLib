@@ -55,7 +55,7 @@ variable {p : 𝒳 ⥤ Over S} [p.IsFibered]
     (φ : ξ ⟶ ξ') (f : Z ⟶ U) :
     (fiberInclusion.map (restrictHom φ f)) ≫ IsPreFibered.pullbackMap ξ'.property f =
       IsPreFibered.pullbackMap ξ.property f ≫ fiberInclusion.map φ := by
-  haveI := φ.property
+  have := φ.property
   exact IsCartesian.fac p f (IsPreFibered.pullbackMap ξ'.property f)
     (IsPreFibered.pullbackMap ξ.property f ≫ fiberInclusion.map φ)
 

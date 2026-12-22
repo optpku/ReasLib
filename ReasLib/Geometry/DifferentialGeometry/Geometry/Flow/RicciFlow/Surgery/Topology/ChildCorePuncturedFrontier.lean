@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 
@@ -56,10 +57,6 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-def ComponentwisePuncturedCoreSimpleConnected : Prop :=
-  ∀ c : ConnectedComponents Q.Carrier,
-    SimplyConnectedSpace ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c))
-
 theorem nonempty_puncturedCoreComponent_childCoreComponent (c : ConnectedComponents Q.Carrier) :
     (E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)).Nonempty := by
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
@@ -68,31 +65,22 @@ theorem nonempty_puncturedCoreComponent_childCoreComponent (c : ConnectedCompone
 
 theorem componentwisePuncturedCore_of_childCoreSimplyConnected
     (h : ∀ c : ConnectedComponents Q.Carrier, SimplyConnectedSpace (E.ChildCore c)) :
-    E.ComponentwisePuncturedCoreSimpleConnected :=
-  fun c => (E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_iff_coreComponent
-    (fun a => E.tube_smooth a) (E.childCoreComponent c)).mpr (h c)
+    E.ComponentwisePuncturedCoreSimplyConnected :=
+  E.componentwisePuncturedCore_iff_childCoreSimplyConnected.mpr h
 
 theorem childCoreSimplyConnected_of_componentwisePuncturedCore
-    (h : E.ComponentwisePuncturedCoreSimpleConnected) :
+    (h : E.ComponentwisePuncturedCoreSimplyConnected) :
     ∀ c : ConnectedComponents Q.Carrier, SimplyConnectedSpace (E.ChildCore c) :=
-  fun c => E.simplyConnectedSpace_childCore_of_puncturedCoreComponent c (h c)
+  E.componentwisePuncturedCore_iff_childCoreSimplyConnected.mp h
 
 theorem child_simplyConnected_of_frontiers
     (hcover : E.childCoreCapCoverProducer)
-    (hpc : E.ComponentwisePuncturedCoreSimpleConnected)
+    (hpc : E.ComponentwisePuncturedCoreSimplyConnected)
     (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).toClosedOrientedManifold.Carrier] :
     SimplyConnectedSpace (Q.component c).toClosedOrientedManifold.Carrier :=
   E.child_simplyConnected_of_childCarrierCoreCapCover
     (fun c' h' => Classical.choice (hcover c' h')) (fun c' => hpc c') c
-
-theorem child_simplyConnected_of_frontiers_apply
-    (hcover : E.childCoreCapCoverProducer)
-    (hpc : E.ComponentwisePuncturedCoreSimpleConnected)
-    (c : ConnectedComponents Q.Carrier)
-    (h : SimplyConnectedSpace (P.component (E.childParent c)).toClosedOrientedManifold.Carrier) :
-    SimplyConnectedSpace (Q.component c).toClosedOrientedManifold.Carrier :=
-  @SmoothCutCapTransition.child_simplyConnected_of_frontiers P Q D N E hcover hpc c h
 
 end SmoothCutCapTransition
 

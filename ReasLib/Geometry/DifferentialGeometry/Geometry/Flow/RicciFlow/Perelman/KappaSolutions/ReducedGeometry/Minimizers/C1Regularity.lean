@@ -24,11 +24,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance ancientMinimizerC1Topology : TopologicalSpace F.M := F.topology
-local instance ancientMinimizerC1Charted : ChartedSpace H F.M := F.charted
-local instance ancientMinimizerC1Smooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientMinimizerC1T2 : T2Space F.M := F.t2
-local instance ancientMinimizerC1Sigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_lRegularizedMin_contMDiffOn_one_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

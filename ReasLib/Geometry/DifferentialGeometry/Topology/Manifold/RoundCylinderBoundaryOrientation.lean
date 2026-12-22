@@ -23,7 +23,7 @@ private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private def b3 : Basis (Fin 3) ℝ E3 := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem normalFirstOrientation_radialSphereNormalFrame_one
     (z : S2) (b : Basis (Fin 2) ℝ E2) :
@@ -104,7 +104,7 @@ theorem normalFirstOrientation_eq_of_pos_smul
     apply (ray_eq_iff _ _).mpr
     have hscale : normalFirstContraction e' form = (r ^ 3) • normalFirstContraction e form := by
       ext v
-      rw [AlternatingMap.smul_apply, normalFirstContraction_apply, normalFirstContraction_apply]
+      rw [smul_apply, normalFirstContraction_apply, normalFirstContraction_apply]
       change form (Matrix.vecCons (e' (1, 0)) (fun i => e' (0, v i))) =
         r ^ 3 • form (Matrix.vecCons (e (1, 0)) (fun i => e (0, v i)))
       simp_rw [he]

@@ -221,8 +221,8 @@ lemma pentagonGram_apply_of_cycleGraph_adj {i j : Fin 5} (h : (SimpleGraph.cycle
   -- Check the ten actual cycle edges directly; every non-edge case contradicts adjacency.
   fin_cases i <;> fin_cases j
   · exfalso
-    simpa [SimpleGraph.cycleGraph_adj'] using h
-  · simpa [pentagonGram]
+    simp at h
+  · simp [pentagonGram]
   · exfalso
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
@@ -231,31 +231,11 @@ lemma pentagonGram_apply_of_cycleGraph_adj {i j : Fin 5} (h : (SimpleGraph.cycle
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
     norm_num at h
-  · simpa [pentagonGram]
-  · simpa [pentagonGram]
+  · simp [pentagonGram]
+  · simp [pentagonGram]
   · exfalso
-    simpa [SimpleGraph.cycleGraph_adj'] using h
-  · simpa [pentagonGram]
-  · exfalso
-    rw [SimpleGraph.cycleGraph_adj'] at h
-    change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
-    norm_num at h
-  · exfalso
-    rw [SimpleGraph.cycleGraph_adj'] at h
-    change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
-    norm_num at h
-  · exfalso
-    rw [SimpleGraph.cycleGraph_adj'] at h
-    change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
-    norm_num at h
-  · simpa [pentagonGram]
-  · exfalso
-    simpa [SimpleGraph.cycleGraph_adj'] using h
-  · simpa [pentagonGram]
-  · exfalso
-    rw [SimpleGraph.cycleGraph_adj'] at h
-    change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
-    norm_num at h
+    simp at h
+  · simp [pentagonGram]
   · exfalso
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
@@ -264,11 +244,18 @@ lemma pentagonGram_apply_of_cycleGraph_adj {i j : Fin 5} (h : (SimpleGraph.cycle
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
     norm_num at h
-  · simpa [pentagonGram]
   · exfalso
-    simpa [SimpleGraph.cycleGraph_adj'] using h
-  · simpa [pentagonGram]
-  · simpa [pentagonGram]
+    rw [SimpleGraph.cycleGraph_adj'] at h
+    change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
+    norm_num at h
+  · simp [pentagonGram]
+  · exfalso
+    simp at h
+  · simp [pentagonGram]
+  · exfalso
+    rw [SimpleGraph.cycleGraph_adj'] at h
+    change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
+    norm_num at h
   · exfalso
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
@@ -277,9 +264,22 @@ lemma pentagonGram_apply_of_cycleGraph_adj {i j : Fin 5} (h : (SimpleGraph.cycle
     rw [SimpleGraph.cycleGraph_adj'] at h
     change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
     norm_num at h
-  · simpa [pentagonGram]
+  · simp [pentagonGram]
   · exfalso
-    simpa [SimpleGraph.cycleGraph_adj'] using h
+    simp at h
+  · simp [pentagonGram]
+  · simp [pentagonGram]
+  · exfalso
+    rw [SimpleGraph.cycleGraph_adj'] at h
+    change (3 : Nat) = 1 ∨ (2 : Nat) = 1 at h
+    norm_num at h
+  · exfalso
+    rw [SimpleGraph.cycleGraph_adj'] at h
+    change (2 : Nat) = 1 ∨ (3 : Nat) = 1 at h
+    norm_num at h
+  · simp [pentagonGram]
+  · exfalso
+    simp at h
 
 end
 

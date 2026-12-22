@@ -15,7 +15,7 @@ open Set Metric
 
 namespace DifferentialGeometry.Analysis
 
-private theorem dist_normalize_of_norm_le_one
+protected theorem Internal.dist_normalize_of_norm_le_one
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     {x : V} (hx : x ≠ 0) (hx1 : ‖x‖ ≤ 1) :
     dist x (NormedSpace.normalize x) = 1 - ‖x‖ := by
@@ -76,7 +76,7 @@ theorem exists_uniform_truncated_ball_power_bound_of_boundary_bound_of_half_cont
     have hc : c ∈ sphere (0 : V) 1 := by
       rw [mem_sphere, dist_zero_right]
       exact NormedSpace.norm_normalize hx0
-    have hxc : dist x c = 1 - ‖x‖ := dist_normalize_of_norm_le_one hx0 hx1
+    have hxc : dist x c = 1 - ‖x‖ := Internal.dist_normalize_of_norm_le_one hx0 hx1
     have hcap : ball (0 : V) 1 ∩ closedBall x s ⊆
         ball (0 : V) 1 ∩ closedBall c (3 * s) := by
       intro z hz

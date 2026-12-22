@@ -39,7 +39,6 @@ variable {I : Type u} [Category.{v} I]
 
 namespace prodComparison
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The first coordinate of the binary-product comparison on a colimit representative. -/
 theorem colim.ι.fst
     [Small.{w} I] (M N : I ⥤ Type w) (k : I) (x : (M ⨯ N).obj k) :
@@ -55,7 +54,6 @@ theorem colim.ι.fst
       ConcreteCategory.congr_hom (prodComparison_fst colim M N) _
     _ = _ := ConcreteCategory.congr_hom (colimit.ι_map (prod.fst : M ⨯ N ⟶ M) k) x
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The second coordinate of the binary-product comparison on a colimit representative. -/
 theorem colim.ι.snd
     [Small.{w} I] (M N : I ⥤ Type w) (k : I) (x : (M ⨯ N).obj k) :
@@ -102,7 +100,7 @@ theorem colim.surjective_of_commonSuccessors
     (hObj : ∀ i j : I, ∃ k : I, Nonempty (i ⟶ k) ∧ Nonempty (j ⟶ k))
     (M N : I ⥤ Type w) :
     Function.Surjective (prodComparison colim M N) := by
-  letI : HasCommonSuccessors I := ⟨fun i j => by
+  let : HasCommonSuccessors I := ⟨fun i j => by
     obtain ⟨k, ⟨f⟩, ⟨g⟩⟩ := hObj i j
     exact ⟨⟨k, f, g⟩⟩⟩
   exact colim.surjective M N
@@ -199,8 +197,8 @@ theorem surjective_of_commonSuccessors
     (hObj : ∀ i j : I, ∃ k : I, Nonempty (i ⟶ k) ∧ Nonempty (j ⟶ k))
     (hI : Nonempty I) :
     Function.Surjective (colimitComparison M) := by
-  letI : Nonempty I := hI
-  letI : HasCommonSuccessors I := ⟨fun i j => by
+  let : Nonempty I := hI
+  let : HasCommonSuccessors I := ⟨fun i j => by
     obtain ⟨k, ⟨f⟩, ⟨g⟩⟩ := hObj i j
     exact ⟨⟨k, f, g⟩⟩⟩
   exact surjective
@@ -246,7 +244,6 @@ theorem Types.colimit_eq_of_hasSpanCocones [HasSpanCocones I]
           _ = F.map (g' ≫ s.inr) c.2 := by simp
   exact key _ _ (Types.colimit_eq h)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- If every span in the index category has a commuting cocone, its `Type`-valued colimit
 functor preserves monomorphisms. -/
 @[stacks 09WT "Type-valued colimits preserve objectwise injectivity"]

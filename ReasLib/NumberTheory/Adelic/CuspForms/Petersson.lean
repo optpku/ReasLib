@@ -76,7 +76,8 @@ lemma exists_rat_norm_le_height g₀ : ∀ᶠ a in .atTop, ∀ g,
   choose k b using exists_nat_pow_near (one_le_height g) one_lt_two; grw [← b.1, pow_right_comm]
   replace b := (le_firstMinimum_iff.1 (inv_le_of_inv_le₀ firstMinimum_pos b.2.le)).2
   induction' k with k ih generalizing g
-  peel H g (inv_le_of_inv_le₀ two_pos (by grind [le_firstMinimum_iff]))
+  refine (H g (inv_le_of_inv_le₀ two_pos (by grind [le_firstMinimum_iff]))).imp
+    fun _ ↦ .imp_right fun _ ↦ ?_
   grw [c] <;> simp [*]
   let W := V.move g
   choose y hy K _ using fun w ↦ exists_conj_mem_dilationGroup (A := fun i (ξ :
@@ -84,15 +85,16 @@ lemma exists_rat_norm_le_height g₀ : ∀ᶠ a in .atTop, ∀ g,
     h⟩ ⟨_, b, k⟩ ↦ (stdForm_dotProduct_fst ..).symm.trans (by rw [stdForm_vecAtPoint,
     form_eq_zero_of_norm_mul_lt_one a b (by grw [k.le, mul_one, h])]; simp)) 1 one_pos
   apply_rw [norm_le_norm_add_const_of_dist_le] at hy
-  peel 2 ih (g * (y⁻¹, 1)) fun ξ h₁ _ ↦ by_cases id fun l ↦ by
+  refine (ih (g * (y⁻¹, 1)) fun ξ h₁ _ ↦ by_cases id fun l ↦ by
     have ⟨h₁, q⟩ := (W.mem_and_norm_le_of_vecAtPoint ξ _ ξ (mat (y⁻¹, 1)) 1 ((U.norm_inv _).trans_le
       <| hy ·) (by simp [W, -inv_mk, move_vecAtPoint, mat])).imp_left (· (by simp [ite_mem]) h₁)
     norm_num [pow_succ] at *
     grw [(PiLp.ext _ : archCoords _ ξ = (2 : ℂ) • W.archCoords ξ), norm_smul, ← b] <;>
       simp_intro .. [*, W, archCoords, move_vecAtPoint, ← mulVec_mulVec]
     erw [fst_sum]; simpa [W, archCoords, move_vecAtPoint] using! congrFun₂ (K _) _ ⟨ξ, h₁, by
-      grw [q, l, (IsStarProjection.one _).norm_le, ← one_le_pow₀] <;> norm_num⟩
-  grw [pow_succ, ← mul_assoc, ← this, ← ha, ← c (1, y, 1) ⟨.inr rfl, by tauto⟩, ← norm_mul_le]
+      grw [q, l, (IsStarProjection.one _).norm_le, ← one_le_pow₀] <;> norm_num⟩).imp
+    fun _ ↦ .imp_right fun hγ ↦ ?_
+  grw [pow_succ, ← mul_assoc, ← hγ, ← ha, ← c (1, y, 1) ⟨.inr rfl, by tauto⟩, ← norm_mul_le]
   simp [Prod.mul_def, mul_assoc, ← map_mul]
 
 end ThetaKernel

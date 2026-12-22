@@ -64,7 +64,7 @@ theorem IsPLCellOn.exists_annular_band_with_carrier_trace {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hAP : A ⊆ u '' P := hAB.trans (hB ▸ image_mono hfront)
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn
@@ -150,6 +150,5 @@ theorem IsPLCellOn.exists_annular_band_with_carrier_trace {M : Type*}
     (hcell hr₀ hD₀S hJA hb₀).isConnected_sdiff_boundary.isPreconnected
     (hcell hr₁ hD₁S hLA hb₁).isConnected_sdiff_boundary.isPreconnected
     hmeet₀ hmeet₁ hout.1 hout.2 hCfront
-
 
 end DifferentialGeometry.Topology.PiecewiseLinear

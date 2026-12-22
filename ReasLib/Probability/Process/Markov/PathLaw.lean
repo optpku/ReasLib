@@ -49,6 +49,19 @@ variable {I : Type u}
 variable {Ω : Type v} [mΩ : MeasurableSpace Ω]
 variable {E : Type w} [mE : MeasurableSpace E]
 
+/-- Avoiding a set on a finite prefix of a path is a measurable event. -/
+private lemma avoidBeforePathEvent_measurable [DiscreteMeasurableSpace E]
+    (A : Set E) (n : ℕ) : MeasurableSet {ξ : ℕ → E | ∀ m < n, ξ m ∉ A} := by
+  have h :
+      {ξ : ℕ → E | ∀ m < n, ξ m ∉ A} =
+        ⋂ m : ℕ, ⋂ _ : m < n, {ξ : ℕ → E | ξ m ∉ A} := by
+    ext ξ
+    simp
+  rw [h]
+  refine MeasurableSet.iInter fun m ↦ MeasurableSet.iInter fun _ ↦ ?_
+  change MeasurableSet ((fun ξ : ℕ → E ↦ ξ m) ⁻¹' Aᶜ)
+  exact (measurable_pi_apply m) MeasurableSet.of_discrete
+
 /-- The time-`t` transition kernel induced by a path-space kernel `κ : Kernel E (I → E)`. -/
 abbrev transitionKernel (κ : Kernel E (I → E)) (t : I) : Kernel E E :=
   κ.map fun y ↦ y t
@@ -328,12 +341,7 @@ variable [Sub I] [OrderedSub I]
 variable {Ω : Type v} [mΩ : MeasurableSpace Ω]
 variable {E : Type w} [mE : MeasurableSpace E]
 
-/-- The coordinate transition kernels of a time-homogeneous Markov process realize it under
-its given starting laws on partially ordered additive time with ordered subtraction. -/
-instance instIsMarkovProcessRealizationTransitionKernel (X : I → Ω → E) {P : semiOutParam (E → ProbabilityMeasure Ω)}
-    {κ : semiOutParam (Kernel E (I → E))} [h : IsTimeHomogeneousMarkovProcess X P κ] :
-    IsMarkovProcessRealization (transitionKernel κ) P X :=
-  IsTimeHomogeneousMarkovProcess.toIsMarkovProcessRealization (X := X) (P := P) (κ := κ)
+attribute [instance] ProbabilityTheory.IsTimeHomogeneousMarkovProcess.toIsMarkovProcessRealization
 
 end
 

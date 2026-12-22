@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ModelChange.Pullbac
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
 
-
 noncomputable section
 
 universe u uE uF uH
@@ -81,9 +80,9 @@ theorem canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
     metricDerivNormSupOn (I := I) (Subtype.val ⁻¹' K : Set U) p
       (Diffeomorph.pullbackMetric old d)
       (P.metric.restrictOpen U) (P.metric.restrictOpen U)
-  rw [SmoothRiemannianMetric.transContinuousLinearEquiv_restrictOpen
+  rw [SmoothRiemannianMetric.restrictOpen_transContinuousLinearEquiv
       (X.obj (phi k)).metric e V,
-    SmoothRiemannianMetric.transContinuousLinearEquiv_restrictOpen P.metric e U,
+    SmoothRiemannianMetric.restrictOpen_transContinuousLinearEquiv P.metric e U,
     ← SmoothRiemannianMetric.transContinuousLinearEquiv_pullbackMetric old e d d' hd]
   exact metricDerivNormSupOn_model_change e (Subtype.val ⁻¹' K : Set U) p _ _ _
 
@@ -146,6 +145,5 @@ theorem exists_canonicalMetricConvergenceData_of_transContinuousLinearEquiv
   have heq := canonicalSourceData_derivNormSupOn_transContinuousLinearEquiv
     (Phi.ofTransContinuousLinearEquiv e) e k K p
   exact heq.symm.trans_lt h
-
 
 end DifferentialGeometry.CheegerGromovCompactness

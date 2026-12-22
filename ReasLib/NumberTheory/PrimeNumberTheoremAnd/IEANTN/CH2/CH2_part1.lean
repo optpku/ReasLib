@@ -19,7 +19,10 @@ import Mathlib.RingTheory.SimpleRing.Principal
 import ReasLib.NumberTheory.PrimeNumberTheoremAnd.IEANTN.PrimaryDefinitions
 import ReasLib.Analysis.Tauberian.FiniteHeight
 import ReasLib.Analysis.Fourier.BoundedVariation
+import ReasLib.Analysis.Fourier.TruncatedExponential
 import ReasLib.Analysis.Complex.RectangularContour.Residue
+import ReasLib.Analysis.Complex.HyperbolicCotangent
+import ReasLib.Analysis.Complex.HorizontalStrip
 
 open Real
 
@@ -28,7 +31,6 @@ blueprint_comment /--
 
 We record some estimates from \cite{CH2} for summing non-negative functions, with a particular interest in estimating $\psi$.
 -/
-
 
 namespace CH2
 
@@ -105,14 +107,6 @@ theorem prop_2_3_1 {a : ℕ → ℂ} {T β : ℝ} (hT : 0 < T) (_hβ : 1 < β)
     ring
   exact scale _ _
 
-
-private lemma rpow_neg_integrableAtFilter_atTop {β : ℝ} (hβ : 1 < β) :
-    IntegrableAtFilter (fun y : ℝ ↦ |y| ^ (-β)) Filter.atTop volume := by
-  refine ⟨Set.Ioi 1, Filter.Ioi_mem_atTop 1, ?_⟩
-  rw [integrableOn_congr_fun (fun y hy ↦ ?_) measurableSet_Ioi]
-  · rw [integrableOn_Ioi_rpow_iff zero_lt_one]; exact neg_lt_neg_iff.mpr hβ
-  · exact congrArg (· ^ (-β)) (abs_of_pos (zero_lt_one.trans_le (Set.mem_Ioi.mp hy).le))
-
 private lemma fourier_integrable_of_rpow_decay {β : ℝ} (hβ : 1 < β)
     {φ : ℝ → ℂ} (hφ_int : Integrable φ)
     (hφ_Fourier : ∃ C : ℝ, ∀ y : ℝ, y ≠ 0 → ‖𝓕 φ y‖ ≤ C / |y| ^ β) :
@@ -121,7 +115,7 @@ private lemma fourier_integrable_of_rpow_decay {β : ℝ} (hβ : 1 < β)
   have h_cont : Continuous (𝓕 φ) :=
     VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar (by fun_prop) hφ_int
   have h_loc : LocallyIntegrable (𝓕 φ) := h_cont.locallyIntegrable
-  have h_int_top := rpow_neg_integrableAtFilter_atTop hβ
+  have h_int_top := Real.Internal.rpow_neg_integrableAtFilter_atTop hβ
   have h_int_bot : IntegrableAtFilter (fun y : ℝ ↦ |y| ^ (-β)) Filter.atBot volume := by
     rw [← Filter.map_neg_atTop, measurableEmbedding_neg.integrableAtFilter_iff_comap]
     have : (volume : Measure ℝ).comap Neg.neg = volume := by
@@ -552,7 +546,6 @@ theorem prop_2_3 {a : ℕ → ℂ} {T β : ℝ} (hT : 0 < T) (hβ : 1 < β)
   have h_RHS_second_tendsto := prop_2_3_tendsto_polar_residual hT hβ hφ_int hφ_cont hφ_Fourier x hx
   have h_RHS_tendsto := Filter.Tendsto.add h_RHS_first_tendsto h_RHS_second_tendsto
   exact tendsto_nhds_unique h_LHS_tendsto (h_RHS_tendsto.congr' h_LHS_eq_RHS.symm)
-
 
 @[blueprint
   "ch2-S-def"
@@ -1028,35 +1021,11 @@ theorem prop_2_4_minus {a : ℕ → ℝ} (ha_pos : ∀ n, a n ≥ 0) {T β σ : 
       gcongr; norm_cast
       rw [Complex.re_ofReal_mul]
 
-
 blueprint_comment /--
 \subsection{Extremal approximants to the truncated exponential}\label{ch2-trunc-sec}
 
 In this section we construct extremal approximants to the truncated exponential function and establish their basic properties, following \cite[Section 4]{CH2}, although we skip the proof of their extremality.  As such, the material here is organized rather differently from that in the paper.
 -/
-
-noncomputable def coth (z : ℂ) : ℂ := 1 / tanh z
-
-theorem tanh_add_int_mul_pi_I (z : ℂ) (m : ℤ) : tanh (z + π * I * m) = tanh z := by
-  have step (w : ℂ) : tanh (w + π * I) = tanh w := by
-    rw [Complex.tanh_eq_sinh_div_cosh, Complex.tanh_eq_sinh_div_cosh,
-      sinh_add_pi_mul_I, cosh_add_pi_mul_I]; field_simp
-  induction m using Int.induction_on with
-  | zero => simp
-  | succ n ih =>
-    push_cast at ih ⊢
-    rw [show z + π * I * (n + 1) = (z + π * I * n) + π * I from by ring, step]; exact ih
-  | pred n ih =>
-    push_cast at ih ⊢
-    have h := step (z + π * I * (-n - 1))
-    rw [show z + π * I * (-n - 1) + π * I = z + π * I * -n from by ring] at h
-    rw [← h]; exact ih
-
-lemma coth_add_pi_mul_I (z : ℂ) : coth (z + π * I) = coth z := by
-  simp [coth]
-
-lemma coth_conj (z : ℂ) : (starRingEnd ℂ) (coth z) = coth ((starRingEnd ℂ) z) := by
-  simp [coth, Complex.tanh_conj]
 
 @[blueprint
   "Phi-circ-def"
@@ -1068,18 +1037,6 @@ lemma coth_conj (z : ℂ) : (starRingEnd ℂ) (coth z) = coth ((starRingEnd ℂ)
 noncomputable def Phi_circ (ν ε : ℝ) (z : ℂ) : ℂ :=
   let w := -2 * π * I * z + (ν : ℂ)
   (1 / 2) * (coth (w / 2) + ε)
-
-@[fun_prop]
-theorem analyticAt_tanh (z : ℂ) (hz : Complex.cosh z ≠ 0) : AnalyticAt ℂ Complex.tanh z := by
-  simpa [Complex.tanh_eq_sinh_div_cosh] using!
-    (Complex.analyticAt_sinh.div Complex.analyticAt_cosh hz :
-      AnalyticAt ℂ (fun z => Complex.sinh z / Complex.cosh z) z)
-
-lemma _root_.Complex.cosh_ne_zero_of_sinh_zero {z : ℂ} (h : Complex.sinh z = 0) : Complex.cosh z ≠ 0 := by
-  intro hc; have := Complex.cosh_sq_sub_sinh_sq z; simp [h, hc] at this
-
-@[fun_prop]
-theorem meromorphicAt_coth (z : ℂ) : MeromorphicAt coth z := by fun_prop [CH2.coth]
 
 @[blueprint
   "Phi-circ-mero"
@@ -1097,59 +1054,12 @@ theorem Phi_circ.meromorphic (ν ε : ℝ) : Meromorphic (Phi_circ ν ε) := by
     meromorphicOrderAt (f / g) x = meromorphicOrderAt f x - meromorphicOrderAt g x := by
   rw [div_eq_mul_inv, meromorphicOrderAt_mul hf hg.inv, meromorphicOrderAt_inv, sub_eq_add_neg]
 
-lemma sinh_zero_iff (ζ : ℂ) : sinh ζ = 0 ↔ (∃ k : ℤ, ζ = k * π * I) := by
-  rw [← mul_left_inj' I_ne_zero, ← Complex.sin_mul_I, zero_mul, Complex.sin_eq_zero_iff]
-  constructor
-  · rintro ⟨k, hk⟩; use -k; apply (mul_left_inj' I_ne_zero).mp; rw [hk]; ring_nf; simp; ring
-  · rintro ⟨k, hk⟩; use -k; rw [hk]; ring_nf; simp; ring
-
-lemma cosh_zero_iff (ζ : ℂ) : Complex.cosh ζ = 0 ↔ (∃ k : ℤ, ζ = ((k : ℂ) + 1 / 2) * π * I) := by
-  rw [← Complex.cos_mul_I, Complex.cos_eq_zero_iff]
-  constructor
-  · rintro ⟨k, hk⟩
-    use -k - 1
-    apply (mul_left_inj' I_ne_zero).mp
-    rw [hk]
-    field_simp [I_sq]
-    simp; ring
-  · rintro ⟨k, hk⟩
-    use -k - 1
-    rw [hk]
-    field_simp [I_sq]
-    simp; ring
-
-lemma sinh_ne_zero_of_re_ne_zero {z : ℂ} (hz : z.re ≠ 0) : Complex.sinh z ≠ 0 := by
-  rw [ne_eq, sinh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz
-  simpa using congr_arg Complex.re hk
-
-lemma sinh_ne_zero_of_im {z : ℂ} (hz : ∀ k : ℤ, z.im ≠ (k : ℝ) * π) : Complex.sinh z ≠ 0 := by
-  rw [ne_eq, sinh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz k
-  simpa using congr_arg Complex.im hk
-
-
-lemma cosh_ne_zero_of_re_ne_zero {z : ℂ} (hz : z.re ≠ 0) : Complex.cosh z ≠ 0 := by
-  rw [ne_eq, cosh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz
-  simpa using congr_arg Complex.re hk
-
 @[fun_prop]
 lemma _root_.ContinuousAt.coth {α : Type*} [TopologicalSpace α] {f : α → ℂ} {s : α}
     (hf : ContinuousAt f s) (h_sinh : Complex.sinh (f s) ≠ 0) :
-    ContinuousAt (fun t ↦ CH2.coth (f t)) s := by
-  have : CH2.coth = fun z ↦ Complex.cosh z / Complex.sinh z := by
-    ext z; simp [CH2.coth, Complex.tanh, div_eq_mul_inv, mul_inv_rev]
-  rw [this]
+    ContinuousAt (fun t ↦ Complex.coth (f t)) s := by
+  rw [funext Complex.coth_eq]
   exact (Complex.continuous_cosh.continuousAt.comp hf).div (Complex.continuous_sinh.continuousAt.comp hf) h_sinh
-
-/-- If `cosh z = 0` then `sinh z ≠ 0`, since `cosh² z - sinh² z = 1`. -/
-lemma _root_.Complex.sinh_ne_zero_of_cosh_zero {z : ℂ} (h : Complex.cosh z = 0) :
-    Complex.sinh z ≠ 0 := by
-  intro hs; have := Complex.cosh_sq_sub_sinh_sq z; simp [h, hs] at this
 
 /-- `Complex.cosh` is not identically zero near any point, so its `meromorphicOrderAt` is finite. -/
 lemma meromorphicOrderAt_cosh_ne_top (z : ℂ) : meromorphicOrderAt Complex.cosh z ≠ ⊤ := by
@@ -1280,8 +1190,8 @@ theorem Phi_circ.poles (ν ε : ℝ) (_hν : ν > 0) (z : ℂ) :
       meromorphicOrderAt_comp_of_deriv_ne_zero (f := coth) h_mero_w h_deriv_w
     rw [h_comp]
     exact meromorphicOrderAt_coth_lt_zero_iff _
-  -- Step 3: Rewrite with sinh_zero_iff and solve the linear equation
-  rw [h_ord_eq, h_pole_iff, sinh_zero_iff]
+  -- Step 3: Rewrite with Complex.sinh_zero_iff and solve the linear equation
+  rw [h_ord_eq, h_pole_iff, Complex.sinh_zero_iff]
   constructor
   · rintro ⟨k, hk⟩
     use -k
@@ -1439,7 +1349,7 @@ theorem B.continuous_zero (ε : ℝ) : ContinuousAt (B ε) 0 := by
   norm_num [Complex.tanh_eq_sinh_div_cosh]; ring_nf
 
 lemma sinh_ofReal_half_ne_zero {x : ℝ} (hx : x ≠ 0) : Complex.sinh ((x : ℂ) / 2) ≠ 0 := by
-  apply sinh_ne_zero_of_re_ne_zero
+  apply Complex.sinh_ne_zero_of_re_ne_zero
   simpa using (div_ne_zero hx (by norm_num : (2 : ℝ) ≠ 0))
 
 lemma B_ofReal_eq (ε ν : ℝ) (hν : ν ≠ 0) :
@@ -1567,7 +1477,7 @@ theorem analyticAt_B (ε : ℝ) (z₀ : ℂ) (h_not_pole : ∀ n : ℤ, n ≠ 0 
       apply ContinuousAt.add _ continuousAt_const
       apply ContinuousAt.coth (continuousAt_id.div_const 2)
       intro hc
-      rw [sinh_zero_iff] at hc
+      rw [Complex.sinh_zero_iff] at hc
       obtain ⟨n, hn⟩ := hc
       have : z₀ = 2 * π * I * n := by
         simp only [id_eq] at hn
@@ -1576,7 +1486,6 @@ theorem analyticAt_B (ε : ℝ) (z₀ : ℂ) (h_not_pole : ∀ n : ℤ, n ≠ 0 
       by_cases hn0 : n = 0
       · subst hn0; simp at this; contradiction
       · exact h_not_pole n hn0 this
-
 
 @[blueprint
   "Phi-star-mero"
@@ -1854,7 +1763,6 @@ theorem Phi_cancel (ν ε σ : ℝ) (hν : ν > 0) (hσ : |σ| = 1) :
   norm_cast at h_tendsto_zero
   omega
 
-
 @[blueprint
   "phi-pm-def"
   (title := "Definition of $\\varphi^{\\pm}$")
@@ -1897,7 +1805,7 @@ lemma h_comp (ε ν : ℝ) (hlam : ν ≠ 0) : ContDiff ℝ 2 (fun t : ℝ => (-
   · refine Complex.ofRealCLM.contDiff.comp ?_
     refine ContDiff.inv (by fun_prop) ?_
     intro x; rw [ne_eq, Complex.normSq_eq_zero]
-    exact sinh_ne_zero_of_re_ne_zero (by simp [hlam])
+    exact Complex.sinh_ne_zero_of_re_ne_zero (by simp [hlam])
 
 theorem Phi_star.contDiff_real (ν ε : ℝ) (hlam : ν ≠ 0) :
     ContDiff ℝ 2 (fun (t : ℝ) ↦ Phi_star ν ε (t : ℂ)) := by
@@ -1930,7 +1838,8 @@ theorem Phi_circ.continuousAt_imag (ν ε t : ℝ) (ht : 0 ≤ t) (hν : ν > 0)
     ContinuousAt (fun s : ℝ ↦ Phi_circ ν ε (I * ↑s)) t := by
   dsimp [Phi_circ]
   refine ContinuousAt.mul continuousAt_const (ContinuousAt.add ?_ continuousAt_const)
-  exact ContinuousAt.coth (by fun_prop) (sinh_ne_zero_of_re_ne_zero (by simp; nlinarith [Real.pi_pos]))
+  exact ContinuousAt.coth (by fun_prop)
+    (Complex.sinh_ne_zero_of_re_ne_zero (by simp; nlinarith [Real.pi_pos]))
 
 theorem Phi_star.continuousAt_imag (ν ε t : ℝ) (ht : 0 ≤ t) (hν : ν > 0) :
     ContinuousAt (fun s : ℝ ↦ Phi_star ν ε (I * ↑s)) t := by
@@ -1947,25 +1856,25 @@ theorem Phi_star.continuousAt_imag (ν ε t : ℝ) (ht : 0 ≤ t) (hν : ν > 0)
     exact hg.comp hf
   · exact continuousAt_const
 
-lemma w_re (ν : ℝ) (z : ℂ) : (-2 * π * I * z + ν).re = 2 * π * z.im + ν := by
-  simp [neg_mul, add_re, neg_re, mul_re, I_re, I_im, re_ofNat, im_ofNat, ofReal_re, ofReal_im]
-
 lemma w_re_pos {ν : ℝ} {z : ℂ} (hν : ν > 0) (hz_im : 0 ≤ z.im) :
     0 < (-2 * π * I * z + ν).re := by
-  rw [w_re]; nlinarith [Real.pi_pos]
+  rw [ExponentialKernel.w_re]
+  nlinarith [Real.pi_pos]
 
 lemma w_re_pos_gen {ν : ℝ} {z : ℂ} (hz_im : z.im > -ν / (2 * π)) :
     0 < (-2 * π * I * z + ν).re := by
-  rw [w_re]; have := Real.pi_pos; field_simp at *; linarith
+  rw [ExponentialKernel.w_re]
+  have := Real.pi_pos; field_simp at *; linarith
 
 lemma w_re_ne {ν : ℝ} {z : ℂ} (h_not_pole : z.im ≠ -ν / (2 * π)) :
     (-2 * π * I * z + ν).re ≠ 0 := by
-  rw [w_re]; contrapose! h_not_pole; have := Real.pi_pos; field_simp at *; linarith
+  rw [ExponentialKernel.w_re]
+  contrapose! h_not_pole; have := Real.pi_pos; field_simp at *; linarith
 
 lemma sinh_ne_zero_of_not_pole {ν : ℝ} {z : ℂ} (h_not_pole : ∀ n : ℤ, z ≠ n - I * ν / (2 * π)) :
     Complex.sinh ((-2 * π * I * z + ν) / 2) ≠ 0 := by
   intro h
-  obtain ⟨k, hk⟩ := (sinh_zero_iff _).mp h
+  obtain ⟨k, hk⟩ := (Complex.sinh_zero_iff _).mp h
   have h_z : z = ↑(-k) - I * ν / (2 * π) := by
     calc z = (2 * π * I * z) / (2 * π * I) := by field_simp [pi_ne_zero, I_ne_zero]
       _ = (ν - (-2 * π * I * z + ν)) / (2 * π * I) := by ring
@@ -2048,7 +1957,6 @@ theorem Phi_star.analyticAt_of_not_pole_nz (ν ε : ℝ) (z : ℂ) (h_not_pole :
 theorem Phi_star.analyticAt_of_not_pole (ν ε : ℝ) (z : ℂ) (h_not_pole : ∀ n : ℤ, z ≠ n - I * ν / (2 * π)) :
     AnalyticAt ℂ (Phi_star ν ε) z :=
   Phi_star.analyticAt_of_not_pole_nz ν ε z (fun n _ ↦ h_not_pole n)
-
 
 theorem Phi_star.analyticAt_of_im_ne_pole (ν ε : ℝ) (z : ℂ) (h_not_pole : z.im ≠ -ν / (2 * π)) :
     AnalyticAt ℂ (Phi_star ν ε) z :=
@@ -2505,7 +2413,6 @@ theorem ϕ_star_bound_left (ν₀ ν₁ ε c : ℝ) (hν₀ : 0 < ν₀) (hν₁
           apply mul_nonneg (le_trans (norm_nonneg _) (hM ν hν))
           positivity
       ])⟩
-
 
 @[blueprint
   "B-plus-mono"
@@ -3118,7 +3025,6 @@ theorem phi_bound_downwards (ν ε : ℝ) (hν : ν > 0) :
     linarith [hz])
   rwa [h_abs] at hC
 
-
 theorem phi_fourier_ray_bound (ν ε σ x : ℝ) (hν : ν > 0) (hsigma : σ ∈ Set.Icc (-1 : ℝ) 1)
     (f : ℂ → ℂ) (hf : ∀ z, ‖f z‖ ≤ (‖Phi_circ ν ε z‖ + ‖Phi_star ν ε z‖) * ‖E (-z * x)‖) :
     ∃ C, ∀ (y : ℝ), y ≥ 1 →
@@ -3146,7 +3052,6 @@ lemma pole_im (ν : ℝ) : (-(I * ν) / (2 * π)).im = -ν / (2 * π) := by
   simp [Complex.neg_im, Complex.mul_im, Complex.div_im, Complex.I_im, Complex.I_re,
         Complex.ofReal_im, Complex.ofReal_re]
   field_simp
-
 
 theorem Phi_circ.analyticAt_of_re_ne_int (ν ε : ℝ) (z : ℂ) (hz_re : ¬ ∃ n : ℤ, z.re = n) :
     AnalyticAt ℂ (Phi_circ ν ε) z :=
@@ -3203,7 +3108,6 @@ lemma integrableOn_Phi_star_p12 (ν ε x T : ℝ) :
       intro ⟨n, hn⟩; replace hn := congr_arg (· * 2) hn; norm_num at hn; norm_cast at hn; omega
     exact ContinuousAt.comp (f := fun a : ℝ ↦ (1 / 2 : ℂ) - I * ↑a) h_ana.continuousAt (by fun_prop)
   · exact Continuous.continuousOn (by fun_prop)
-
 
 theorem integrable_phi_fourier_ray (ν ε σ x : ℝ) (hν : ν > 0) (hsigma : σ ∈ Set.Icc (-1 : ℝ) 1) (hx : x < 0)
     (f : ℂ → ℂ)
@@ -3498,7 +3402,7 @@ theorem B_affine_periodic (ν ε : ℝ) (_hν : ν > 0) (z : ℂ) (m : ℤ)
         Complex.tanh ((-2 * Real.pi * I * z + ν) / 2) := by
     rw [show (-2 * π * I * (z - m) + ν) / 2 =
       (-2 * π * I * z + ν) / 2 + π * I * m by ring]
-    exact tanh_add_int_mul_pi_I _ m
+    exact Complex.tanh_add_int_mul_pi_I _ m
   grind
 
 @[blueprint
@@ -3534,7 +3438,7 @@ private lemma Phi_circ_periodic (ν ε : ℝ) (z : ℂ) : Phi_circ ν ε (z + 1)
   rw [← coth_add_pi_mul_I ((-2 * ↑π * I * z + ↑ν) / 2 - ↑π * I)]
   ring_nf
 
--- Used in both shift_upwards_simplified and shift_downwards_simplified.
+-- Shared by the Fourier formulas on the positive and negative half-lines.
 private lemma tendsto_div_two_pi :
     Filter.Tendsto (fun T : ℝ ↦ T / (2 * π)) Filter.atTop Filter.atTop :=
   Filter.tendsto_atTop_atTop_of_monotone
@@ -3592,7 +3496,7 @@ theorem shift_downwards_phi_diff (ν ε : ℝ) (hν : ν > 0) (t : ℝ)
   have h_re : (-2 : ℂ) * ↑π * I * (-I * ↑t) + ↑ν ≠ 0 := by
     intro h
     apply_fun Complex.re at h
-    rw [w_re] at h
+    rw [ExponentialKernel.w_re] at h
     simp at h
     apply ht_pole
     field_simp [Real.pi_pos.ne.symm]
@@ -3621,7 +3525,7 @@ theorem shift_downwards_phi_sum (ν ε : ℝ) (hν : ν > 0) (t : ℝ)
   have h_re : (-2 : ℂ) * ↑π * I * (-I * ↑t) + ↑ν ≠ 0 := by
     intro h
     apply_fun Complex.re at h
-    rw [w_re] at h
+    rw [ExponentialKernel.w_re] at h
     simp at h
     apply ht_pole
     field_simp [Real.pi_pos.ne.symm]
@@ -3722,12 +3626,15 @@ private lemma shift_upwards_change_of_variables (ν ε x T : ℝ) (hT : 0 ≤ T)
   rw [show (1 : ℂ) / (2 * ↑π) * (↑(2 * π) * ∫ x_1 in (0 : ℝ)..T, f (2 * π * x_1))
         = ∫ x_1 in (0 : ℝ)..T, f (2 * π * x_1) by push_cast; field_simp]
 
+-- The upward contour shift proves this formula (original discussion 1083).
 @[blueprint
-  "shift-upwards-simplified"
-  (title := "Simplified formula for upward contour shift")
-  (statement := /-- If $x < 0$, then $\widehat{\varphi^{\pm}_{\nu}}(x)$ equals
+  "fourier-formula-neg"
+  (title := "Fourier formula for negative $x$")
+  (statement := /--
+\label{shift-upwards-simplified}
+Let $\nu > 0$, $x < 0$. Since $x < 0$, $I_{\nu}(x) = 0$, and
 $$
-\frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu + y) - B^{\pm}(\nu))\, e^{xy}\, dy.
+\widehat{\varphi^{\pm}_{\nu}}(x) - I_{\nu}(x) = \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu + y) - B^{\pm}(\nu))\, e^{xy}\, dy.
 $$
   -/)
   (proof := /-- We have $\Phi^{\pm,\circ}_{\nu}(z) - \Phi^{\pm,\star}_{\nu}(z) = -\Phi^{\pm,\star}_{\nu}(z+1)$ and $\Phi^{\pm,\circ}_{\nu}(z) + \Phi^{\pm,\star}_{\nu}(z) = \Phi^{\pm,\star}_{\nu}(z-1)$, and so the formula in the previous lemma simplifies to
@@ -3736,9 +3643,9 @@ $$
 &= (2 - e(x) - e(-x)) \int_0^{\infty} \Phi^{\pm,\star}_{\nu}\!\left(\frac{iy}{2\pi}\right) e\!\left(\frac{xy}{2\pi}\right)\, dy = \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu + y) - B^{\pm}(\nu))\, e^{xy}\, dy.
 \end{align*}
   -/)
-  (latexEnv := "sublemma")
-  (discussion := 1083)]
-theorem shift_upwards_simplified (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x < 0) :
+  (latexEnv := "lemma")
+  (discussion := 1089)]
+theorem fourier_formula_neg (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x < 0) :
     Filter.atTop.Tendsto (fun T:ℝ ↦ (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν + t) - B ε ν) * Real.exp (x * t))) (nhds (𝓕 (ϕ_pm ν ε) x)) := by
   have h_key (T : ℝ) (hT : 0 ≤ T) :
       (I * ∫ t in Set.Icc 0 (T / (2 * π)),
@@ -4716,12 +4623,16 @@ theorem third_contour_limit (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) 
       _ = _ := by
         ring_nf
 
+-- The downward contour shift proves this formula (original discussion 1088).
 @[blueprint
-  "shift-downwards-simplified"
-  (title := "Simplified formula for downward contour shift")
+  "fourier-formula-pos"
+  (title := "Fourier formula for positive $x$")
   (statement := /--
-If $x > 0$, then $\widehat{\varphi^{\pm}_{\nu}}(x) - e^{-\nu x}$ equals
-$$ - \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu - y) - B^{\pm}(\nu))\, e^{-xy}\, dy. $$
+\label{shift-downwards-simplified}
+Let $\nu > 0$, $x > 0$. Then
+$$
+\widehat{\varphi^{\pm}_{\nu}}(x) - e^{-\nu x} = - \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu - y) - B^{\pm}(\nu))\, e^{-xy}\, dy.
+$$
   -/)
   (proof := /-- \begin{align*}
 &2\int_0^{-i\infty} \Phi^{\pm,\star}_{\nu}(z)\, e(-zx)\, dz - \int_0^{-i\infty} \Phi^{\pm,\star}_{\nu}(z)\, e(-(z-1)x)\, dz - \int_0^{-i\infty} \Phi^{\pm,\star}_{\nu}(z)\, e(-(z+1)x)\, dz\\
@@ -4729,13 +4640,13 @@ $$ - \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu - y) - B^{\pm}(\nu)
 &= -\frac{2i}{\pi}\sin^2 \pi x \int_0^{\infty} \Phi^{\pm,\star}_{\nu}\!\left(-\frac{iy}{2\pi}\right) e^{-xy}\, dy = -\frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu - y) - B^{\pm}(\nu))\, e^{-xy}\, dy.
 \end{align*}
  -/)
-  (latexEnv := "sublemma")
-  (discussion := 1088)]
-theorem shift_downwards_simplified (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) :
+  (latexEnv := "lemma")
+  (discussion := 1090)]
+theorem fourier_formula_pos (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) :
     Filter.atTop.Tendsto (fun T:ℝ ↦ - (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν - t) - B ε ν) * Real.exp (-x * t))) (nhds (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x))) := by
   have h_circ_periodic := Phi_circ_periodic ν ε
   have h_re {t : ℝ} (ht : t ≠ ν / (2 * π)) : (-2 : ℂ) * ↑π * I * (-I * ↑t) + ↑ν ≠ 0 := by
-    intro h; apply_fun Complex.re at h; rw [w_re] at h; simp at h
+    intro h; apply_fun Complex.re at h; rw [ExponentialKernel.w_re] at h; simp at h
     apply ht; field_simp [Real.pi_pos.ne.symm]; linarith [Real.pi_pos]
   have h_im {t : ℝ} (m : ℤ) (hm : m ≠ 0) : (-2 : ℂ) * ↑π * I * (-I * ↑t - ↑m) + ↑ν ≠ 0 := by
     intro h; apply_fun Complex.im at h; simp [Real.pi_pos.ne.symm, hm] at h
@@ -4866,38 +4777,6 @@ theorem shift_downwards_simplified (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : 
   · norm_cast
   · field_simp; norm_cast; simp_rw [mul_comm]
 
-@[blueprint
-  "fourier-formula-neg"
-  (title := "Fourier formula for negative $x$")
-  (statement := /--
-Let $\nu > 0$, $x < 0$. Since $x < 0$, $I_{\nu}(x) = 0$, and
-$$
-\widehat{\varphi^{\pm}_{\nu}}(x) - I_{\nu}(x) = \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu + y) - B^{\pm}(\nu))\, e^{xy}\, dy.
-$$
-  -/)
-  (proof := /-- This follows from the previous lemma. -/)
-  (latexEnv := "lemma")
-  (discussion := 1089)]
-theorem fourier_formula_neg (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x < 0) :
-    Filter.atTop.Tendsto (fun T:ℝ ↦ (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν + t) - B ε ν) * Real.exp (x * t))) (nhds (𝓕 (ϕ_pm ν ε) x)) := by
-    exact shift_upwards_simplified ν ε hν x hx
-
-@[blueprint
-  "fourier-formula-pos"
-  (title := "Fourier formula for positive $x$")
-  (statement := /--
-Let $\nu > 0$, $x > 0$. Then
-$$
-\widehat{\varphi^{\pm}_{\nu}}(x) - e^{-\nu x} = - \frac{\sin^2 \pi x}{\pi^2} \int_0^{\infty} (B^{\pm}(\nu - y) - B^{\pm}(\nu))\, e^{-xy}\, dy.
-$$
-  -/)
-  (proof := /-- This follows from the previous lemma. -/)
-  (latexEnv := "lemma")
-  (discussion := 1090)]
-theorem fourier_formula_pos (ν ε : ℝ) (hν : ν > 0) (x : ℝ) (hx : x > 0) :
-    Filter.atTop.Tendsto (fun T:ℝ ↦ - (Real.sin (π * x))^2 / π^2 * ∫ t in Set.Icc 0 T, ((B ε (ν - t) - B ε ν) * Real.exp (-x * t))) (nhds (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x))) := by
-    exact shift_downwards_simplified ν ε hν x hx
-
 private lemma integral_neg_one_zero_eq_zero_one (f : ℝ → ℂ) :
     ∫ t in Set.Icc (-1 : ℝ) 0, f t = ∫ t in Set.Icc 0 1, f (-t) := by
   rw [MeasureTheory.integral_Icc_eq_integral_Ioc, MeasureTheory.integral_Icc_eq_integral_Ioc]
@@ -4933,7 +4812,6 @@ theorem fourier_real (ν ε : ℝ) (hlam : ν ≠ 0) (x : ℝ) : (𝓕 (ϕ_pm ν
   have hstar_im : (starRingEnd ℂ I_pos).im = -I_pos.im := by rw [Complex.conj_im]
   linarith [h_conj ▸ hstar_im]
 
-
 @[blueprint
   "varphi-integ"
   (title := "$\\varphi$ integrable")
@@ -4947,11 +4825,10 @@ theorem varphi_integ (ν ε : ℝ) (hlam : ν ≠ 0) : Integrable (ϕ_pm ν ε) 
   refine IntegrableOn.union ((ϕ_continuous ν ε hlam).continuousOn.integrableOn_compact isCompact_Icc) ?_
   exact (integrable_zero ℝ ℂ volume).integrableOn.congr_fun (fun t ht ↦ (ite_eq_right ht).symm) measurableSet_Icc.compl
 
-@[blueprint
+attribute [blueprint
   "Inu_def"
   (title := "Definition of $I_\\nu$")
-  (statement := /-- For $\nu > 0$, define $I_\nu(x) := 1_{[0,\infty)}(x) e^{-\nu x}$. -/)]
-noncomputable def Inu (ν : ℝ) (x : ℝ) : ℝ := if 0 ≤ x then Real.exp (-ν * x) else 0
+  (statement := /-- For $\nu > 0$, define $I_\nu(x) := 1_{[0,\infty)}(x) e^{-\nu x}$. -/)] ExponentialKernel.truncated
 
 private lemma integral_re_B_mul_exp_add (ν T ε u : ℝ) :
     (∫ t in Set.Icc 0 T, (B ε (↑ν + ↑t) - B ε ↑ν) * (Real.exp (u * t) : ℂ)).re =
@@ -5000,8 +4877,8 @@ private lemma integral_B_diff_mul_exp_nonpos {T ε ν u : ℝ} (f : ℝ → ℂ)
   apply mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (hf t ht)) (Real.exp_nonneg _)
 
 lemma Inu_bounds_neg (ν x : ℝ) (hν : ν > 0) (hx : x < 0) :
-    (𝓕 (ϕ_pm ν (-1)) x).re ≤ Inu ν x ∧ Inu ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
-  have hI : Inu ν x = 0 := ite_eq_right (not_le.mpr hx)
+    (𝓕 (ϕ_pm ν (-1)) x).re ≤ ExponentialKernel.truncated ν x ∧ ExponentialKernel.truncated ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
+  have hI : ExponentialKernel.truncated ν x = 0 := ite_eq_right (not_le.mpr hx)
   rw [hI]
   refine ⟨?_, ?_⟩
   · apply le_of_tendsto ((continuous_re.tendsto _).comp (fourier_formula_neg ν (-1) hν x hx))
@@ -5024,14 +4901,14 @@ lemma Inu_bounds_neg (ν x : ℝ) (hν : ν > 0) (hx : x < 0) :
     push_cast at h_mono; exact h_mono
 
 lemma Inu_bounds_pos (ν x : ℝ) (hν : ν > 0) (hx : x > 0) :
-    (𝓕 (ϕ_pm ν (-1)) x).re ≤ Inu ν x ∧ Inu ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
-  have hI : Inu ν x = Real.exp (-ν * x) := ite_eq_left (le_of_lt hx)
+    (𝓕 (ϕ_pm ν (-1)) x).re ≤ ExponentialKernel.truncated ν x ∧ ExponentialKernel.truncated ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
+  have hI : ExponentialKernel.truncated ν x = Real.exp (-ν * x) := ite_eq_left (le_of_lt hx)
   have h_tendsto_plus := (continuous_re.tendsto _).comp (fourier_formula_pos ν 1 hν x hx)
   have h_tendsto_minus := (continuous_re.tendsto _).comp (fourier_formula_pos ν (-1) hν x hx)
-  have h_re_eq (ε : ℝ) : (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x)).re = (𝓕 (ϕ_pm ν ε) x).re - Inu ν x := by
+  have h_re_eq (ε : ℝ) : (𝓕 (ϕ_pm ν ε) x - Complex.exp (-ν * x)).re = (𝓕 (ϕ_pm ν ε) x).re - ExponentialKernel.truncated ν x := by
     rw [hI, Complex.sub_re]; simp only [neg_mul, sub_right_inj]; norm_cast
   rw [h_re_eq] at h_tendsto_plus h_tendsto_minus
-  have hpos : 0 ≤ (𝓕 (ϕ_pm ν 1) x).re - Inu ν x := by
+  have hpos : 0 ≤ (𝓕 (ϕ_pm ν 1) x).re - ExponentialKernel.truncated ν x := by
     apply ge_of_tendsto h_tendsto_plus
     apply Filter.Eventually.of_forall; intro T
     simp only [Function.comp_apply]
@@ -5042,7 +4919,7 @@ lemma Inu_bounds_pos (ν x : ℝ) (hν : ν > 0) (hx : x > 0) :
     · apply integral_B_diff_mul_exp_nonpos (fun t ↦ ↑ν - ↑t); intro t ht
       have h_mono := B_plus_mono (show ν - t ≤ ν by simp only [Set.mem_Icc] at ht; linarith)
       push_cast at h_mono; exact h_mono
-  have hneg : (𝓕 (ϕ_pm ν (-1)) x).re - Inu ν x ≤ 0 := by
+  have hneg : (𝓕 (ϕ_pm ν (-1)) x).re - ExponentialKernel.truncated ν x ≤ 0 := by
     apply le_of_tendsto h_tendsto_minus
     apply Filter.Eventually.of_forall; intro T
     simp only [Function.comp_apply]
@@ -5056,14 +4933,14 @@ lemma Inu_bounds_pos (ν x : ℝ) (hν : ν > 0) (hx : x > 0) :
   exact ⟨by linarith, by linarith⟩
 
 lemma Inu_bounds_zero (ν : ℝ) (hν : ν > 0) :
-    (𝓕 (ϕ_pm ν (-1)) 0).re ≤ Inu ν 0 ∧ Inu ν 0 ≤ (𝓕 (ϕ_pm ν 1) 0).re := by
-  rw [show Inu ν 0 = 1 by simp [Inu]]
+    (𝓕 (ϕ_pm ν (-1)) 0).re ≤ ExponentialKernel.truncated ν 0 ∧ ExponentialKernel.truncated ν 0 ≤ (𝓕 (ϕ_pm ν 1) 0).re := by
+  rw [ExponentialKernel.truncated_zero]
   have h_cont : ∀ ε : ℝ, Continuous (fun x : ℝ ↦ (𝓕 (ϕ_pm ν ε) x).re) := fun ε ↦
     continuous_re.comp <| VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
       (by fun_prop) (varphi_integ ν ε hν.ne')
   have hbot : Filter.NeBot (nhdsWithin 0 (Set.Ioi (0 : ℝ))) := nhdsWithin_Ioi_neBot le_rfl
-  have h_I_rcts : Filter.Tendsto (fun x : ℝ ↦ Inu ν x) (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 1) := by
-    have h_eq : (fun x : ℝ ↦ Inu ν x) =ᶠ[nhdsWithin 0 (Set.Ioi (0 : ℝ))] (fun x ↦ Real.exp (-ν * x)) :=
+  have h_I_rcts : Filter.Tendsto (fun x : ℝ ↦ ExponentialKernel.truncated ν x) (nhdsWithin 0 (Set.Ioi (0 : ℝ))) (nhds 1) := by
+    have h_eq : (fun x : ℝ ↦ ExponentialKernel.truncated ν x) =ᶠ[nhdsWithin 0 (Set.Ioi (0 : ℝ))] (fun x ↦ Real.exp (-ν * x)) :=
       eventually_nhdsWithin_of_forall fun _ hx ↦ ite_eq_left (le_of_lt hx)
     have h_tendsto_exp : Filter.Tendsto (fun x ↦ Real.exp (-ν * x)) (nhds 0) (nhds 1) := by
       simpa using Continuous.tendsto (by fun_prop : Continuous fun x ↦ Real.exp (-ν * x)) 0
@@ -5085,7 +4962,7 @@ $$-/)
   (latexEnv := "corollary")
   (discussion := 1224)]
 theorem Inu_bounds (ν x : ℝ) (hν : ν > 0) :
-    (𝓕 (ϕ_pm ν (-1)) x).re ≤ Inu ν x ∧ Inu ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
+    (𝓕 (ϕ_pm ν (-1)) x).re ≤ ExponentialKernel.truncated ν x ∧ ExponentialKernel.truncated ν x ≤ (𝓕 (ϕ_pm ν 1) x).re := by
   rcases lt_trichotomy x 0 with hx | rfl | hx
   · exact Inu_bounds_neg ν x hν hx
   · exact Inu_bounds_zero ν hν
@@ -5528,21 +5405,14 @@ theorem varphi_fourier_decay (ν ε : ℝ) (hlam : ν ≠ 0) : IsBigO Filter.atT
   have h_re_le_norm : ‖(𝓕 (ϕ_pm ν ε) x).re‖ ≤ ‖𝓕 (ϕ_pm ν ε) x‖ := Complex.abs_re_le_norm _
   exact h_re_le_norm.trans (h_bound x hx)
 
-private lemma Inu_integral (ν : ℝ) (hν : ν > 0) : ∫ x : ℝ, Inu ν x = 1 / ν := by
-  unfold Inu
+private lemma Inu_integral (ν : ℝ) (hν : ν > 0) : ∫ x : ℝ, ExponentialKernel.truncated ν x = 1 / ν := by
+  unfold ExponentialKernel.truncated
   have h_indicator : (fun x ↦ if 0 ≤ x then rexp (-ν * x) else 0) =
       Set.indicator (Set.Ici 0) (fun x ↦ rexp (-ν * x)) := by
     ext x; unfold Set.indicator; rfl
   rw [h_indicator, integral_indicator measurableSet_Ici,
       integral_Ici_eq_integral_Ioi, integral_exp_mul_Ioi (neg_lt_zero.mpr hν) 0]
   simp
-
-private lemma Inu_integrable (ν : ℝ) (hν : ν > 0) : Integrable (Inu ν) := by
-  unfold Inu
-  rw [show (fun x ↦ if 0 ≤ x then rexp (-ν * x) else 0) =
-      Set.indicator (Set.Ici 0) (fun x ↦ rexp (-ν * x)) by ext x; rfl]
-  rw [integrable_indicator_iff measurableSet_Ici, integrableOn_Ici_iff_integrableOn_Ioi]
-  apply exp_neg_integrableOn_Ioi 0 hν
 
 private lemma varphi_hat_integrable (ν ε : ℝ) (hlam : ν ≠ 0) :
     Integrable (𝓕 (ϕ_pm ν ε)) := by
@@ -5564,7 +5434,6 @@ private lemma varphi_fourier_inversion_re (ν ε : ℝ) (hlam : ν ≠ 0)
   have h_inv := (varphi_integ ν ε hlam).fourierInv_fourier_eq hf_hat_int (ϕ_continuous ν ε hlam).continuousAt (v := 0)
   erw [integral_re hf_hat_int, show ∫ x, 𝓕 (ϕ_pm ν ε) x = 𝓕⁻ (𝓕 (ϕ_pm ν ε)) 0 by rw [fourierInv_eq]; simp, h_inv]
   rfl
-
 
 @[blueprint
   "varphi-fourier-minus-error"
@@ -5591,7 +5460,7 @@ since $\int_{-\infty}^{\infty} I_\nu(x)\, dx = 1/\nu$. We are done by Corollary 
   (latexEnv := "proposition")
   (discussion := 1231)]
 theorem varphi_fourier_minus_error (ν : ℝ) (hν : ν > 0) :
-    ∫ x in Set.univ, (Inu ν x - (𝓕 (ϕ_pm ν (-1)) x).re) = 1 / ν - 1 / (Real.exp ν - 1) := by
+    ∫ x in Set.univ, (ExponentialKernel.truncated ν x - (𝓕 (ϕ_pm ν (-1)) x).re) = 1 / ν - 1 / (Real.exp ν - 1) := by
   let hf_hat_int := varphi_hat_integrable ν (-1) hν.ne'
   have h_phi_zero : (ϕ_pm ν (-1) 0).re = 1 / (rexp ν - 1) := by
     simp only [ϕ_pm, Real.sign_zero, ofReal_zero, zero_mul, add_zero, Phi_circ]
@@ -5603,7 +5472,7 @@ theorem varphi_fourier_minus_error (ν : ℝ) (hν : ν > 0) :
     field_simp [show -1 + rexp ν ≠ 0 by rw [add_comm]; exact sub_ne_zero.mpr ((Real.exp_eq_one_iff ν).not.mpr hν.ne')]
     ring
   simp only [MeasureTheory.setIntegral_univ]
-  erw [integral_sub (Inu_integrable ν hν) hf_hat_int.re, Inu_integral ν hν,
+  erw [integral_sub (ExponentialKernel.integrable_truncated hν) hf_hat_int.re, Inu_integral ν hν,
     varphi_fourier_inversion_re ν (-1) hν.ne' hf_hat_int, h_phi_zero]
 
 @[blueprint
@@ -5618,7 +5487,7 @@ theorem varphi_fourier_minus_error (ν : ℝ) (hν : ν > 0) :
   (latexEnv := "proposition")
   (discussion := 1232)]
 theorem varphi_fourier_plus_error (ν : ℝ) (hν : ν > 0) :
-    ∫ x in Set.univ, ((𝓕 (ϕ_pm ν 1) x).re - Inu ν x) = 1 / (1 - Real.exp (-ν)) - 1 / ν := by
+    ∫ x in Set.univ, ((𝓕 (ϕ_pm ν 1) x).re - ExponentialKernel.truncated ν x) = 1 / (1 - Real.exp (-ν)) - 1 / ν := by
   let hf_hat_int := varphi_hat_integrable ν 1 hν.ne'
   have h_phi_zero : (ϕ_pm ν 1 0).re = 1 / (1 - Real.exp (-ν)) := by
     simp only [ϕ_pm, Real.sign_zero, ofReal_zero, zero_mul, add_zero, Phi_circ]
@@ -5636,7 +5505,7 @@ theorem varphi_fourier_plus_error (ν : ℝ) (hν : ν > 0) :
       show 1 - rexp (-ν) ≠ 0 from sub_ne_zero.mpr (Real.exp_lt_one_iff.mpr (neg_lt_zero.mpr hν)).ne.symm]
     ring
   simp only [MeasureTheory.setIntegral_univ]
-  erw [integral_sub hf_hat_int.re (Inu_integrable ν hν), Inu_integral ν hν,
+  erw [integral_sub hf_hat_int.re (ExponentialKernel.integrable_truncated hν), Inu_integral ν hν,
     varphi_fourier_inversion_re ν 1 hν.ne' hf_hat_int, h_phi_zero]
 
 private lemma differentiableAt_coth (z : ℂ) (hz_sn : Complex.sinh z ≠ 0) :
@@ -5668,52 +5537,14 @@ private lemma deriv_z_coth_z_eq_alt (z : ℂ) (hz_sn : Complex.sinh z ≠ 0) :
   unfold coth; rw [Complex.tanh_eq_sinh_div_cosh, Complex.sinh_two_mul]
   field_simp [hz_sn]
 
-private lemma normSq_ofReal_mul_cos_add_mul_sin_mul_I (A B theta : ℝ) :
-    Complex.normSq (↑(A * Real.cos theta) + ↑(B * Real.sin theta) * Complex.I) = (A * Real.cos theta) ^ 2 + (B * Real.sin theta) ^ 2 := by
-  rw [Complex.normSq_add_mul_I]
-
-private lemma normSq_sinh (z : ℂ) : ‖Complex.sinh z‖ ^ 2 = Real.sinh z.re ^ 2 + Real.sin z.im ^ 2 := by
-  calc ‖Complex.sinh z‖ ^ 2
-    _ = Complex.normSq (Complex.sinh z) := by rw [Complex.sq_norm]
-    _ = (Real.sinh z.re * Real.cos z.im) ^ 2 + (Real.cosh z.re * Real.sin z.im) ^ 2 := by
-      rw [show Complex.sinh z = ↑(Real.sinh z.re * Real.cos z.im) + ↑(Real.cosh z.re * Real.sin z.im) * Complex.I by
-            nth_rw 1 [← Complex.re_add_im z]
-            rw [Complex.sinh_add, Complex.sinh_mul_I, Complex.cosh_mul_I]
-            push_cast; ring,
-          normSq_ofReal_mul_cos_add_mul_sin_mul_I]
-    _ = Real.sinh z.re ^ 2 + Real.sin z.im ^ 2 := by
-      ring_nf; rw [Real.cos_sq' z.im, Real.cosh_sq' z.re]; ring
-
-private lemma normSq_cosh (z : ℂ) : ‖Complex.cosh z‖ ^ 2 = Real.sinh z.re ^ 2 + Real.cos z.im ^ 2 := by
-  calc ‖Complex.cosh z‖ ^ 2
-    _ = Complex.normSq (Complex.cosh z) := by rw [Complex.sq_norm]
-    _ = (Real.cosh z.re * Real.cos z.im) ^ 2 + (Real.sinh z.re * Real.sin z.im) ^ 2 := by
-      rw [show Complex.cosh z = ↑(Real.cosh z.re * Real.cos z.im) + ↑(Real.sinh z.re * Real.sin z.im) * Complex.I by
-            nth_rw 1 [← Complex.re_add_im z]
-            rw [Complex.cosh_add, Complex.sinh_mul_I, Complex.cosh_mul_I]
-            push_cast; ring,
-          normSq_ofReal_mul_cos_add_mul_sin_mul_I]
-    _ = Real.sinh z.re ^ 2 + Real.cos z.im ^ 2 := by
-      ring_nf; rw [Real.cosh_sq' z.re, Real.sin_sq z.im]; ring
-
-private lemma sinh_two_mul_div_two_sub_z (z : ℂ) :
-    Complex.sinh (2 * z) / 2 - z =
-    ↑(Real.sinh (2 * z.re) / 2 * Real.cos (2 * z.im) - z.re) +
-    ↑(Real.cosh (2 * z.re) / 2 * Real.sin (2 * z.im) - z.im) * Complex.I := by
-  rw [show 2 * z = ↑(2 * z.re) + ↑(2 * z.im) * Complex.I by apply Complex.ext <;> simp,
-      Complex.sinh_add, Complex.sinh_mul_I, Complex.cosh_mul_I]
-  norm_cast
-  apply Complex.ext <;> simp <;> ring
-
-
 private lemma normSq_coth_eq (z : ℂ) (hz_sn : Complex.sinh z ≠ 0) :
     ‖coth z‖ ^ 2 = 1 + Real.cos (2 * z.im) / (Real.sinh z.re ^ 2 + Real.sin z.im ^ 2) := by
   unfold coth; rw [Complex.tanh_eq_sinh_div_cosh]
   have h_denom_ne_zero : Real.sinh z.re ^ 2 + Real.sin z.im ^ 2 ≠ 0 := by
-    rw [← normSq_sinh]
+    rw [← Complex.norm_sinh_sq]
     exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hz_sn)
   field_simp [h_denom_ne_zero, hz_sn]
-  rw [norm_div, div_pow, normSq_sinh, normSq_cosh]
+  rw [norm_div, div_pow, Complex.norm_sinh_sq, Complex.norm_cosh_sq]
   rw [Real.cos_two_mul, Real.cos_sq']
   field_simp [h_denom_ne_zero]; ring
 
@@ -5725,33 +5556,12 @@ lemma deriv_z_coth_z_odd (w : ℂ) :
   rw [funext h_even] at h_deriv_comp
   rw [h_deriv_comp, neg_neg]
 
-private lemma pi_cosh_two_mul_sub_bounds (x : ℝ) :
-    0 < π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2 := by
-  have h_cosh : 1 + 2 * x ^ 2 ≤ Real.cosh (2 * x) := by
-    rw [Real.cosh_two_mul, Real.sinh_sq]
-    have hx_le := Real.self_le_sinh_iff.mpr (abs_nonneg x)
-    linarith [Real.cosh_two_mul x, Real.sinh_sq x,
-      show x ^ 2 ≤ Real.sinh x ^ 2 by
-        rw [← sq_abs x, ← sq_abs (Real.sinh x), Real.abs_sinh]
-        exact pow_le_pow_left₀ (abs_nonneg x) hx_le 2]
-  calc 0 < π * (1 - π / 4) := by
-        apply mul_pos Real.pi_pos
-        linarith [Real.pi_lt_four]
-    _ = π - π ^ 2 / 4 := by ring
-    _ ≤ (π - π ^ 2 / 4) + (2 * π - 4) * x ^ 2 := by
-      have : 0 ≤ 2 * π - 4 := by linarith [Real.pi_gt_three]
-      linarith [mul_nonneg this (sq_nonneg x)]
-    _ = π * (1 + 2 * x ^ 2) - π ^ 2 / 4 - 4 * x ^ 2 := by ring
-    _ ≤ π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2 := by
-      apply sub_le_sub_right; apply sub_le_sub_right
-      exact mul_le_mul_of_nonneg_left h_cosh Real.pi_pos.le
-
 lemma deriv_z_coth_z_bound_boundary (x : ℝ) :
     ‖deriv (fun z : ℂ ↦ z * coth z) (↑x + ↑(π / 4) * Complex.I)‖ < 1 := by
   set z₀ := (↑x + ↑(π / 4) * Complex.I)
   set f := fun z : ℂ ↦ z * coth z
   have h_snz : Complex.sinh z₀ ≠ 0 := by
-    apply sinh_ne_zero_of_im
+    apply Complex.sinh_ne_zero_of_im
     intro k
     show z₀.im ≠ k * π
     simp [z₀]
@@ -5769,7 +5579,7 @@ lemma deriv_z_coth_z_bound_boundary (x : ℝ) :
   have h_normSq : ‖deriv f z₀‖^2 = 1 - (π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2) / (Real.cosh (2 * x) ^ 2) := by
     rw [h_deriv_eq, norm_div, div_pow, Complex.sq_norm, Complex.sq_norm]
     have h_snz_normSq : Complex.normSq (Complex.sinh z₀) = Real.cosh (2 * x) / 2 := by
-      rw [← Complex.sq_norm, normSq_sinh]
+      rw [← Complex.sq_norm, Complex.norm_sinh_sq]
       have : z₀.re = x := by simp [z₀]
       have : z₀.im = π / 4 := by simp [z₀]
       rw [this, ‹z₀.re = x›, Real.sin_pi_div_four]
@@ -5790,7 +5600,8 @@ lemma deriv_z_coth_z_bound_boundary (x : ℝ) :
         Complex.normSq_add_mul_I]
     field_simp [(Real.cosh_pos (2 * x)).ne.symm]
     ring
-  have h_pos : 0 < (π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2) := pi_cosh_two_mul_sub_bounds x
+  have h_pos : 0 < (π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2) :=
+    Complex.Internal.pi_cosh_two_mul_sub_bounds x
   have h_normSq_lt : ‖deriv f z₀‖^2 < 1 := by
     rw [h_normSq]; linarith [div_pos h_pos (by positivity : 0 < Real.cosh (2 * x) ^ 2)]
   nlinarith [norm_nonneg (deriv f z₀), sq_nonneg (‖deriv f z₀‖)]
@@ -5911,7 +5722,8 @@ private lemma tendsto_norm_coth_atTop_horizontalStrip (c : ℝ) :
     have h_eq : (fun z ↦ ‖coth z‖ ^ 2) =ᶠ[F] (fun z ↦ 1 + (Real.cos (2 * z.im)) / (Real.sinh z.re ^ 2 + Real.sin z.im ^ 2)) := by
       refine h_basis.eventually_iff.mpr ⟨1, True.intro, fun z hz ↦ ?_⟩
       simp only [Set.mem_ofPred_eq] at hz
-      have h_snz : Complex.sinh z ≠ 0 := sinh_ne_zero_of_re_ne_zero (abs_pos.mp (by linarith [hz.1]))
+      have h_snz : Complex.sinh z ≠ 0 :=
+        Complex.sinh_ne_zero_of_re_ne_zero (abs_pos.mp (by linarith [hz.1]))
       exact normSq_coth_eq z h_snz
     refine Filter.Tendsto.congr' h_eq.symm ?_
     have h_lim_frac : Filter.Tendsto (fun z ↦ (Real.cos (2 * z.im)) / (Real.sinh z.re ^ 2 + Real.sin z.im ^ 2)) F (nhds 0) := by
@@ -5947,7 +5759,7 @@ private lemma tendsto_z_div_sinh_sq_atTop_horizontalStrip (c : ℝ) :
   have h_le : ∀ᶠ (z : ℂ) in F, ‖z / Complex.sinh z ^ 2‖ ≤ (|z.re| + c) / Real.sinh z.re ^ 2 := by
     refine h_basis.eventually_iff.mpr ⟨1, True.intro, fun z hz ↦ ?_⟩
     simp only [Set.mem_ofPred_eq] at hz
-    rw [norm_div, norm_pow, normSq_sinh]
+    rw [norm_div, norm_pow, Complex.norm_sinh_sq]
     have h_snz_re : Real.sinh z.re ≠ 0 := Real.sinh_ne_zero.mpr (abs_pos.mp (by linarith [hz.1]))
     have h_sinh_pos : 0 < Real.sinh z.re ^ 2 := sq_pos_of_ne_zero h_snz_re
     have h_denom : ‖z‖ / (Real.sinh z.re ^ 2 + Real.sin z.im ^ 2) ≤ ‖z‖ / Real.sinh z.re ^ 2 :=
@@ -5963,7 +5775,6 @@ private lemma tendsto_z_div_sinh_sq_atTop_horizontalStrip (c : ℝ) :
     rw [← sq_abs (Real.sinh z.re), Real.abs_sinh]
   refine Filter.Tendsto.squeeze' (h := fun z ↦ (|z.re| + c) / Real.sinh z.re ^ 2) tendsto_const_nhds h_lim_upper ?_ h_le
   · filter_upwards with z; apply norm_nonneg
-
 
 private lemma analyticOn_deriv_z_coth_z {s : Set ℂ} (hs : s ⊆ {z | |z.im| < π}) :
     AnalyticOn ℂ (fun w ↦ deriv (fun z ↦ z * coth z) w) s := by
@@ -5991,7 +5802,8 @@ private lemma tendsto_norm_deriv_z_coth_z_atTop_horizontalStrip (c : ℝ) :
   have h_deriv_id : ∀ᶠ z in F, deriv (fun w ↦ w * coth w) z = coth z - z / (Complex.sinh z) ^ 2 := by
     refine h_basis.eventually_iff.mpr ⟨1, True.intro, fun z hz ↦ ?_⟩
     simp only [Set.mem_ofPred_eq] at hz
-    have h_snz : Complex.sinh z ≠ 0 := sinh_ne_zero_of_re_ne_zero (abs_pos.mp (by linarith [hz.1]))
+    have h_snz : Complex.sinh z ≠ 0 :=
+      Complex.sinh_ne_zero_of_re_ne_zero (abs_pos.mp (by linarith [hz.1]))
     exact deriv_z_coth_z_eq z h_snz
   have h_deriv_norm : (fun z ↦ ‖deriv (fun w ↦ w * coth w) z‖) =ᶠ[F] (fun z ↦ ‖coth z - z / Complex.sinh z ^ 2‖) :=
     Filter.EventuallyEq.fun_comp h_deriv_id norm
@@ -6055,7 +5867,6 @@ private lemma HorizontalStrip.exists_norm_deriv_z_coth_z_le (c : ℝ) (hc_lt : c
     rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)] at h_norm
     exact h_norm.trans ((le_max_right C_core C_tail).trans (le_max_left _ _))
 
-
 private lemma deriv_z_coth_z_growth_bound :
     ∃ c < π / (π / 4 - -(π / 4)), ∃ B,
       Asymptotics.IsBigO (Filter.comap (abs ∘ re) Filter.atTop ⊓ Filter.principal (im ⁻¹' Set.Ioo (-(π / 4)) (π / 4)))
@@ -6071,7 +5882,6 @@ private lemma deriv_z_coth_z_growth_bound :
     refine (hC z (by rw [abs_le]; constructor <;> linarith)).trans ?_
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     exact le_trans (mul_one C).symm.le (mul_le_mul_of_nonneg_left (Real.one_le_exp_iff.mpr (by positivity)) hC_pos.le)
-
 
 private lemma deriv_z_coth_z_le_one (w : ℂ) (hw : |w.im| ≤ π / 4) :
     ‖deriv (fun z ↦ z * coth z) w‖ ≤ 1 := by
@@ -6178,50 +5988,11 @@ theorem CH2_lemma_4_2a (z : ℂ) (hz : |z.im| ≤ π / 4) : ‖deriv (fun z:ℂ 
       rw [h_at_zero, norm_zero] at h_norm_zero; norm_num at h_norm_zero
   exact lt_of_le_of_ne h_le_one h_ne_one
 
-private lemma deriv_z_coth_z_bound_boundary_half_pi_real_ineq (x : ℝ) :
-    (x + Real.sinh x * Real.cosh x) ^ 2 + (π / 2) ^ 2 ≤ (x ^ 2 + (π / 2) ^ 2) * Real.cosh x ^ 4 := by
-  let a := (π / 2) ^ 2
-  have h_even : ∀ x, (x + Real.sinh x * Real.cosh x) ^ 2 + a = ((-x) + Real.sinh (-x) * Real.cosh (-x)) ^ 2 + a := by
-    intro x; simp; ring
-  have h_even_rhs : ∀ x, (x ^ 2 + a) * Real.cosh x ^ 4 = ((-x) ^ 2 + a) * Real.cosh (-x) ^ 4 := by
-    intro x; simp
-  suffices ∀ {x : ℝ}, 0 ≤ x → (x + Real.sinh x * Real.cosh x) ^ 2 + a ≤ (x ^ 2 + a) * Real.cosh x ^ 4 by
-    rcases abs_cases x with ⟨hx, hx_abs⟩ | ⟨hx, hx_abs⟩
-    · exact this hx_abs
-    · rw [h_even x, h_even_rhs x]
-      exact this (by linarith)
-  intro x hx
-  have h_cosh_sq : Real.cosh x ^ 2 = 1 + Real.sinh x ^ 2 := by rw [Real.cosh_sq]; ring
-  have h_cosh_pow_4 : Real.cosh x ^ 4 = 1 + 2 * Real.sinh x ^ 2 + Real.sinh x ^ 4 := by
-    rw [show Real.cosh x ^ 4 = (Real.cosh x ^ 2) ^ 2 by ring, h_cosh_sq]; ring
-  have h_lhs : (x + Real.sinh x * Real.cosh x) ^ 2 + a = x ^ 2 + 2 * x * Real.sinh x * Real.cosh x + Real.sinh x ^ 2 * Real.cosh x ^ 2 + a := by ring
-  have h_rhs : (x ^ 2 + a) * Real.cosh x ^ 4 = x ^ 2 + 2 * x ^ 2 * Real.sinh x ^ 2 + x ^ 2 * Real.sinh x ^ 4 + a + 2 * a * Real.sinh x ^ 2 + a * Real.sinh x ^ 4 := by
-    rw [h_cosh_pow_4]; ring
-  have ha2 : 2 ≤ a := by
-    unfold a; nlinarith [Real.pi_gt_three]
-  have ha3 : 3 ≤ 2 * a := by linarith
-  rw [h_lhs, h_rhs, Real.cosh_sq]; ring_nf
-  calc
-    x * Real.sinh x * Real.cosh x * 2 + x ^ 2 + Real.sinh x ^ 2 + Real.sinh x ^ 4 + a
-      ≤ x * Real.sinh x * (1 + Real.sinh x ^ 2 / 2) * 2 + x ^ 2 + Real.sinh x ^ 2 + Real.sinh x ^ 4 + a := by
-        gcongr
-        nlinarith [sq_nonneg (Real.cosh x - 1), h_cosh_sq]
-    _ = (2 * x * Real.sinh x + x * Real.sinh x ^ 3) + x ^ 2 + Real.sinh x ^ 2 + Real.sinh x ^ 4 + a := by ring
-    _ ≤ (2 * Real.sinh x * Real.sinh x + Real.sinh x * Real.sinh x ^ 3) + x ^ 2 + Real.sinh x ^ 2 + Real.sinh x ^ 4 + a := by
-        gcongr <;> exact Real.self_le_sinh_iff.mpr hx
-    _ = 3 * Real.sinh x ^ 2 + 2 * Real.sinh x ^ 4 + x ^ 2 + a := by ring
-    _ ≤ (2 * a) * Real.sinh x ^ 2 + a * Real.sinh x ^ 4 + x ^ 2 + a := by gcongr
-    _ ≤ (2 * x ^ 2 + 2 * a) * Real.sinh x ^ 2 + (x ^ 2 + a) * Real.sinh x ^ 4 + x ^ 2 + a := by
-        gcongr
-        · nlinarith [hx]
-        · nlinarith [hx]
-    _ = x ^ 2 + x ^ 2 * Real.sinh x ^ 2 * 2 + x ^ 2 * Real.sinh x ^ 4 + Real.sinh x ^ 2 * a * 2 + Real.sinh x ^ 4 * a + a := by ring
-
 private lemma deriv_z_coth_z_bound_boundary_half_pi (x : ℝ) :
     ‖deriv (fun z : ℂ ↦ z * coth z) (↑x + ↑(π / 2) * Complex.I)‖ ≤ ‖(↑x + ↑(π / 2) * Complex.I : ℂ)‖ := by
   set z₀ := (↑x + ↑(π / 2) * Complex.I)
   have h_snz : Complex.sinh z₀ ≠ 0 := by
-    apply sinh_ne_zero_of_im; intro k h_pi
+    apply Complex.sinh_ne_zero_of_im; intro k h_pi
     have : π / 2 = (k : ℝ) * π := by simpa [z₀] using h_pi
     have : (1 : ℝ) = 2 * k := by
       field_simp [Real.pi_pos.ne.symm] at this
@@ -6235,14 +6006,14 @@ private lemma deriv_z_coth_z_bound_boundary_half_pi (x : ℝ) :
   apply (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) (by norm_num : 2 ≠ 0)).mp
   rw [mul_pow, ← pow_mul]
   have h_normSq_lhs : Complex.normSq (Complex.sinh (2 * z₀) / 2 - z₀) = (x + Real.sinh x * Real.cosh x) ^ 2 + (π / 2) ^ 2 := by
-    rw [sinh_two_mul_div_two_sub_z, Complex.normSq_add_mul_I]
+    rw [Complex.sinh_two_mul_div_two_sub_z, Complex.normSq_add_mul_I]
     simp only [ofReal_div, ofReal_ofNat, add_re, ofReal_re, mul_re, div_ofNat_re, I_re, mul_zero,
       div_ofNat_im, ofReal_im, zero_div, I_im, mul_one, sub_self, add_zero, add_im, mul_im,
       zero_add, z₀]
     rw [show 2 * (π / 2) = π by ring, Real.cos_pi, Real.sin_pi, Real.sinh_two_mul]
     ring
   have h_normSq_rhs : normSq z₀ * ‖Complex.sinh z₀‖ ^ (2 * 2) = (x ^ 2 + (π / 2) ^ 2) * Real.cosh x ^ 4 := by
-    rw [pow_mul, normSq_sinh z₀]
+    rw [pow_mul, Complex.norm_sinh_sq z₀]
     rw [show z₀ = ↑x + ↑(π / 2) * I from by simp [z₀], Complex.normSq_add_mul_I]
     simp only [Complex.add_re, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im,
@@ -6251,7 +6022,7 @@ private lemma deriv_z_coth_z_bound_boundary_half_pi (x : ℝ) :
     norm_num; rw [← Real.cosh_sq]
     ring_nf; simp
   simp only [Complex.sq_norm, h_normSq_lhs, h_normSq_rhs]
-  exact deriv_z_coth_z_bound_boundary_half_pi_real_ineq x
+  exact Complex.Internal.half_strip_real_bound x
 
 private lemma deriv_z_coth_z_growth_bound_half_pi :
     ∃ c < π / (π / 2 - -(π / 2)), ∃ B,

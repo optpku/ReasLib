@@ -49,24 +49,8 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution
 
-/-- The index type of the relation scheme: `false` for the diagonal summand `Δ`, and `true`
-for the graph summand `Γ`. -/
-abbrev relationIndex : Type := Bool
-
-/-- The relation index is the boolean with `false` for `Δ` and `true` for `Γ`. -/
-theorem relationIndex_eq : relationIndex = Bool := rfl
-
-/-- The relation index is `u`-small, so the coproduct of relation summands exists in `Scheme`. -/
-instance instSmallRelationIndex : Small.{u} relationIndex := inferInstance
-
-/-- The base scheme `Spec k`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} := Spec (CommRingCat.of.{u} k)
-
-/-- The base scheme is the spectrum of `k`. -/
-theorem base_eq (k : Type u) [Field k] : base k = Spec (CommRingCat.of.{u} k) := rfl
-
 /-- The affine line `U = 𝔸¹_k` as a scheme over `Spec k`. -/
-def cover (k : Type u) [Field k] : Over (base k) :=
+def cover (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk (affineSpaceOverFieldHom k 1)
 
 /-- The underlying scheme of the cover is affine 1-space over `k`. -/
@@ -79,11 +63,11 @@ theorem cover_hom (k : Type u) [Field k] :
 
 /-- The unique coordinate function on the affine line over `k`. -/
 def coord (k : Type u) [Field k] : Γ((cover k).left, ⊤) :=
-  AffineSpace.coord (base k) (ULift.up (0 : Fin 1))
+  AffineSpace.coord (Spec (.of k)) (ULift.up (0 : Fin 1))
 
 /-- `coord k` is the standard coordinate of `𝔸¹_k`. -/
 theorem coord_eq (k : Type u) [Field k] :
-    coord k = AffineSpace.coord (base k) (ULift.up (0 : Fin 1)) := rfl
+    coord k = AffineSpace.coord (Spec (.of k)) (ULift.up (0 : Fin 1)) := rfl
 
 /-- The basic open `D(x) ⊆ 𝔸¹_k` on which the coordinate is invertible. -/
 def puncturedOpen (k : Type u) [Field k] : (cover k).left.Opens :=
@@ -99,7 +83,7 @@ theorem mem_puncturedOpen_iff (k : Type u) [Field k] (x : (cover k).left) :
     x ∈ puncturedOpen k ↔ x ∈ (cover k).left.basicOpen (coord k) := Iff.rfl
 
 /-- The open `D(x)` as a scheme over `Spec k`. -/
-def puncturedOver (k : Type u) [Field k] : Over (base k) :=
+def puncturedOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk ((puncturedOpen k).ι ≫ (cover k).hom)
 
 /-- The structure morphism of `puncturedOver` is the composite of the open immersion with the
@@ -131,7 +115,7 @@ theorem diagonalHom_eq (k : Type u) [Field k] :
 
 /-- The `i`-th summand of the relation scheme: the affine line on the diagonal index, and
 `D(x)` on the graph index. -/
-def relationComponent (k : Type u) [Field k] : relationIndex → Over (base k)
+def relationComponent (k : Type u) [Field k] : Bool → Over (Spec (.of k))
   | false => cover k
   | true => puncturedOver k
 
@@ -144,7 +128,7 @@ theorem relationComponent_true (k : Type u) [Field k] :
     relationComponent k true = puncturedOver k := rfl
 
 /-- The relation scheme `R = Δ ⨿ Γ` as an object over `Spec k`. -/
-def relationOver (k : Type u) [Field k] : Over (base k) :=
+def relationOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   ∐ relationComponent k
 
 /-- The underlying object of `relationOver` is the coproduct of the relation summands. -/
@@ -154,22 +138,22 @@ theorem relationOver_eq (k : Type u) [Field k] :
 /-- The relation scheme `R = Δ ⨿ Γ` is quasi-compact. -/
 instance instCompactSpace_relationOver (k : Type u) [Field k] :
     CompactSpace (relationOver k).left := by
-  haveI : IsAffine (cover k).left := by
+  have : IsAffine (cover k).left := by
     change IsAffine 𝔸(ULift.{u} (Fin 1); Spec (CommRingCat.of k))
     infer_instance
-  haveI : IsAffine (puncturedOver k).left := by
+  have : IsAffine (puncturedOver k).left := by
     change IsAffine ((cover k).left.basicOpen (coord k))
     infer_instance
-  haveI : ∀ i : relationIndex, IsAffine (relationComponent k i).left := by
+  have : ∀ i : Bool, IsAffine (relationComponent k i).left := by
     intro i
     cases i <;> assumption
-  haveI : IsAffine (∐ fun i : relationIndex ↦ (relationComponent k i).left) :=
+  have : IsAffine (∐ fun i : Bool ↦ (relationComponent k i).left) :=
     inferInstance
-  haveI : IsAffine (relationOver k).left := by
+  have : IsAffine (relationOver k).left := by
     refine @IsAffine.of_isIso _ _
-      (PreservesCoproduct.iso (Over.forget (base k)) (relationComponent k)).hom
-      (Iso.isIso_hom (PreservesCoproduct.iso (Over.forget (base k)) (relationComponent k))) ?_
-    change IsAffine (∐ fun i : relationIndex ↦ (relationComponent k i).left)
+      (PreservesCoproduct.iso (Over.forget (Spec (.of k))) (relationComponent k)).hom
+      (Iso.isIso_hom (PreservesCoproduct.iso (Over.forget (Spec (.of k))) (relationComponent k))) ?_
+    change IsAffine (∐ fun i : Bool ↦ (relationComponent k i).left)
     infer_instance
   infer_instance
 

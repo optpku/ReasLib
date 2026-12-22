@@ -45,7 +45,7 @@ lemma IsCycleOrPath.edgeSet_nonempty {H : SimpleGraph V} (hH : H.IsCycleOrPath) 
   · rcases SimpleGraph.Walk.not_nil_iff.mp hpCycle.not_nil with ⟨w, hvw, q, hpCons⟩
     refine ⟨s(v, w), ?_⟩
     have hAdjSub : p.toSubgraph.Adj v w := by
-      simpa [hpCons] using hvw
+      simp [hpCons]
     have hAdj : H.Adj v w := by
       have hAdjSpan : p.toSubgraph.spanningCoe.Adj v w := by
         simpa [SimpleGraph.Subgraph.spanningCoe_adj] using hAdjSub
@@ -55,7 +55,7 @@ lemma IsCycleOrPath.edgeSet_nonempty {H : SimpleGraph V} (hH : H.IsCycleOrPath) 
     rcases SimpleGraph.Walk.not_nil_iff.mp hpNotNil with ⟨w, huw, q, hpCons⟩
     refine ⟨s(u, w), ?_⟩
     have hAdjSub : p.toSubgraph.Adj u w := by
-      simpa [hpCons] using huw
+      simp [hpCons]
     have hAdj : H.Adj u w := by
       have hAdjSpan : p.toSubgraph.spanningCoe.Adj u w := by
         simpa [SimpleGraph.Subgraph.spanningCoe_adj] using hAdjSub
@@ -77,8 +77,7 @@ private lemma cycleSubgraph_card_edgeSet_eq_length
   let F : Finset (Sym2 V) := p.edges.toFinset
   have hF : ∀ e : Sym2 V, e ∈ F ↔ e ∈ p.toSubgraph.edgeSet := by
     intro e
-    simpa [F] using
-      (SimpleGraph.Walk.mem_edges_toSubgraph (p := p) (e := e)).symm
+    simp [F]
   calc
     Fintype.card p.toSubgraph.edgeSet = F.card := by
       exact Fintype.card_of_finset' F hF
@@ -109,12 +108,12 @@ lemma Walk.IsCycle.ncard_verts_toSubgraph_eq_card_edgeSet
         exact hNeighborCard
       calc
         T.spanningCoe.degree v = T.degree v := by
-          simpa using (SimpleGraph.Subgraph.degree_spanningCoe (G' := T) v)
+          simp
         _ = if v ∈ T.verts then 2 else 0 := by simp [hv, hdegT]
     · have hdegT : T.degree v = 0 := SimpleGraph.Subgraph.degree_of_notMem_verts hv
       calc
         T.spanningCoe.degree v = T.degree v := by
-          simpa using (SimpleGraph.Subgraph.degree_spanningCoe (G' := T) v)
+          simp
         _ = if v ∈ T.verts then 2 else 0 := by simp [hv, hdegT]
   have hsumDegrees :
       ∑ v : V, T.spanningCoe.degree v = 2 * Fintype.card T.edgeSet := by
@@ -135,7 +134,7 @@ lemma Walk.IsCycle.ncard_verts_toSubgraph_eq_card_edgeSet
       _ = T.verts.toFinset.card * 2 := by
         simp
       _ = 2 * Fintype.card T.verts := by
-        simp [Set.toFinset_card, Nat.card_coe_set_eq, Nat.card_eq_fintype_card, Nat.mul_comm]
+        simp [Set.toFinset_card, Nat.mul_comm]
   have hsumEdgesNat :
       ∑ v : V, T.spanningCoe.degree v = 2 * Nat.card T.edgeSet := by
     simpa [Nat.card_eq_fintype_card] using hsumDegrees

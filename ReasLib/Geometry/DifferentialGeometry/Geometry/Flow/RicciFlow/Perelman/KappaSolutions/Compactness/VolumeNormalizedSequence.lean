@@ -56,16 +56,13 @@ section OneFlow
 
 variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance seedInjTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance seedInjCharted : ChartedSpace H F.M := F.charted
-local instance seedInjSmooth : IsManifold I ∞ F.M := F.smooth
-local instance seedInjC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance seedInjT2 : T2Space F.M := F.t2
-local instance seedInjSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance seedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ}
 

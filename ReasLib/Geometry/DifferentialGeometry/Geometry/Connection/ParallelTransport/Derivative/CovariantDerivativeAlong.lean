@@ -608,14 +608,14 @@ theorem contDiffAt_chartRepAtBase {n : ℕ∞} {γ : ℝ → M}
     exact e.continuousLinearMapAt_apply_of_mem ℝ hs (V s)
   exact hread.contDiffAt.congr_of_eventuallyEq heq
 
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma chartRepAtBase_foot (γ : ℝ → M) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ) :
     chartRepAtBase (I := I) (γ t) γ V = chartRepAt (I := I) γ V t := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [Module.Finite ℝ E] in
-private theorem trivCoord_comp_symmL_eq_transition [I.Boundaryless]
+theorem _root_.DifferentialGeometry.Geometry.Riemannian.Variation.trivialization_coordinateChange_eq_chartTransitionAt
+    [I.Boundaryless]
     (α β : M) {b : M}
     (hα : b ∈ (chartAt H α).source) (hβ : b ∈ (chartAt H β).source) (v : E) :
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
@@ -691,7 +691,7 @@ theorem covDeriv_chartAt [I.Boundaryless]
               ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ s) (V s))) =
           chartTransitionAt (I := I) α β (extChartAt I α (γ s))
             ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ s) (V s)) :=
-      trivCoord_comp_symmL_eq_transition (I := I) α β hsα hsβ _
+      Variation.trivialization_coordinateChange_eq_chartTransitionAt (I := I) α β hsα hsβ _
     have hround :
         (trivializationAt E (TangentSpace I) α).symmL ℝ (γ s)
             ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ (γ s) (V s)) =
@@ -765,7 +765,7 @@ theorem covDeriv_chartAt [I.Boundaryless]
             (chartCovDerivAlong (I := I) g β γ repβ t)) =
         chartTransitionAt (I := I) β α xβ
           (chartCovDerivAlong (I := I) g β γ repβ t) := by
-    rw [trivCoord_comp_symmL_eq_transition (I := I) β α hβ hα
+    rw [Variation.trivialization_coordinateChange_eq_chartTransitionAt (I := I) β α hβ hα
       (chartCovDerivAlong (I := I) g β γ repβ t)]
     rw [hxβ_eq]
   rw [hAcoord]
@@ -859,7 +859,7 @@ theorem chartRep_base_diff [I.Boundaryless]
     filter_upwards [hU_nhds] with s hs
     obtain ⟨hsα, hsβ⟩ := hs
     have hbridge :=
-      trivCoord_comp_symmL_eq_transition (I := I) α β hsα hsβ
+      Variation.trivialization_coordinateChange_eq_chartTransitionAt (I := I) α β hsα hsβ
         ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ
           (γ s) (V s))
     have hround :
@@ -935,7 +935,7 @@ theorem chartRep_diff_base [I.Boundaryless]
     filter_upwards [hU_nhds] with s hs
     obtain ⟨hsβ, hsα⟩ := hs
     have hbridge :=
-      trivCoord_comp_symmL_eq_transition (I := I) β α hsβ hsα
+      Variation.trivialization_coordinateChange_eq_chartTransitionAt (I := I) β α hsβ hsα
         ((trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ
           (γ s) (V s))
     have hround :
@@ -1194,7 +1194,6 @@ end Geometry
 end DifferentialGeometry
 
 end
-
 
 open Bundle Filter Set
 open scoped Manifold ContDiff Topology

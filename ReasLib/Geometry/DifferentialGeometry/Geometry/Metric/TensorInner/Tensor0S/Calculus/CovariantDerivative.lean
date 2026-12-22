@@ -675,7 +675,7 @@ theorem inner0S_two_nabla
         mvfderiv (I := I)
           (fun y : M => ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
             U y i k * U y j l * Ac y i j * Bc y k l) x (X x) := by
-          exact DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds (I := I)
+          exact DifferentialGeometry.PDE.RicciFlow.mvfderiv_eventuallyEq_congr (I := I)
             (x := x) (X x) hlocal
       _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           (((DU i k * U x j l + U x i k * DU j l) * Ac x i j * Bc x k l +
@@ -1150,7 +1150,7 @@ theorem inner0S_two_metricCompatible_mvfderiv
         mvfderiv (I := I)
           (fun y : M => ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
             U y i k * U y j l * Ac y i j * Bc y k l) x (X x) := by
-          exact DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds (I := I)
+          exact DifferentialGeometry.PDE.RicciFlow.mvfderiv_eventuallyEq_congr (I := I)
             (x := x) (X x) hlocal
       _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           (((DU i k * U x j l + U x i k * DU j l) * Ac x i j * Bc x k l +

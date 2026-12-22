@@ -40,21 +40,21 @@ variable (O : Sheaf J CommRingCat.{max u v})
 /-- The bifunctor which tensors two module presheaves pointwise and then sheafifies. -/
 @[stacks 03L6 "sheafified pointwise tensor bifunctor"]
 noncomputable def tensorFunctor :
-    PresheafOfModules (ringSheaf J O).obj ⥤
-      PresheafOfModules (ringSheaf J O).obj ⥤ ringedSiteModuleCategory J O :=
+    PresheafOfModules (Sheaf.ringSheafOfComm O).obj ⥤
+      PresheafOfModules (Sheaf.ringSheafOfComm O).obj ⥤ ringedSiteModuleCategory J O :=
   (Functor.postcompose₂.obj (moduleSheafification O)).obj
     (MonoidalCategory.curriedTensor _)
 
 /-- Sheafification of the pointwise tensor product of two module presheaves. -/
 @[stacks 03L6 "sheafification of a pointwise module-presheaf tensor product"]
 noncomputable abbrev tensorObj
-    (P Q : PresheafOfModules (ringSheaf J O).obj) : ringedSiteModuleCategory J O :=
+    (P Q : PresheafOfModules (Sheaf.ringSheafOfComm O).obj) : ringedSiteModuleCategory J O :=
   ((tensorFunctor O).obj P).obj Q
 
 /-- The morphism between sheafified pointwise tensor products induced in the two factors. -/
 @[stacks 03L6 "maps between sheafified pointwise tensor products"]
 noncomputable def tensorMap
-    {P₁ P₂ Q₁ Q₂ : PresheafOfModules (ringSheaf J O).obj}
+    {P₁ P₂ Q₁ Q₂ : PresheafOfModules (Sheaf.ringSheafOfComm O).obj}
     (f : P₁ ⟶ P₂) (g : Q₁ ⟶ Q₂) :
     tensorObj O P₁ Q₁ ⟶ tensorObj O P₂ Q₂ :=
   ((tensorFunctor O).map f).app Q₁ ≫ ((tensorFunctor O).obj P₂).map g
@@ -63,7 +63,7 @@ noncomputable def tensorMap
 sheafification. -/
 @[stacks 03L6 "unit for a sheafified pointwise tensor product"]
 noncomputable def tensorUnitToVal
-    (P Q : PresheafOfModules (ringSheaf J O).obj) :
+    (P Q : PresheafOfModules (Sheaf.ringSheafOfComm O).obj) :
     PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := O.obj) P Q ⟶ (tensorObj O P Q).val :=
   moduleSheafificationUnitToVal O _
 
@@ -71,7 +71,7 @@ noncomputable def tensorUnitToVal
 from the pointwise tensor presheaf. -/
 @[stacks 03L6 "Hom equivalence for a sheafified tensor product"]
 noncomputable def tensorHomEquiv
-    {P Q : PresheafOfModules (ringSheaf J O).obj}
+    {P Q : PresheafOfModules (Sheaf.ringSheafOfComm O).obj}
     (H : ringedSiteModuleCategory J O) :
     (tensorObj O P Q ⟶ H) ≃
       (PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := O.obj) P Q ⟶ H.val) :=
@@ -80,7 +80,7 @@ noncomputable def tensorHomEquiv
 /-- Descend an explicitly supplied morphism from a pointwise tensor presheaf to a module sheaf. -/
 @[stacks 03L6 "descent from a pointwise tensor presheaf"]
 noncomputable def tensorLift
-    {P Q : PresheafOfModules (ringSheaf J O).obj}
+    {P Q : PresheafOfModules (Sheaf.ringSheafOfComm O).obj}
     (H : ringedSiteModuleCategory J O)
     (f : PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := O.obj) P Q ⟶ H.val) :
     tensorObj O P Q ⟶ H :=

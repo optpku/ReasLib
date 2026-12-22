@@ -71,7 +71,7 @@ private lemma metricComparisonEndomorphism_gradFun
   intro v
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_inner,
     cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  exact gradFun_metricDual q f x v
+  exact Geometry.Operator.inner_gradFun q f x v
 
 omit [T2Space M] [CompactSpace M] in
 private lemma dirichletCometricDifferenceForm_integrand
@@ -245,7 +245,7 @@ theorem dirichletCometricDifferenceForm_smul_left
     intro x
     change gradFun (I := I_half n) q (c • u.toFun) x =
       c • gradFun (I := I_half n) q u.toFun x
-    exact DifferentialGeometry.Geometry.Connection.gradFun_const_smul (I := I_half n) q c
+    exact Geometry.Operator.gradFun_const_smul (I := I_half n) q c
       (u.smooth.mdifferentiable (by simp) x)
   simp_rw [hgrad, map_smul]
   exact integral_const_mul c _

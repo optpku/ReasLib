@@ -18,26 +18,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem integral_annulus_eq_sub_closedBall
-    {f : ℂ → ℝ} {b : ℂ} {r R : ℝ} (hrR : r ≤ R)
-    (hf : IntegrableOn f (closedBall b R)) :
-    (∫ z in {z : ℂ | dist z b ∈ Icc r R}, f z) =
-      (∫ z in closedBall b R, f z) - ∫ z in closedBall b r, f z := by
-  have heq : {z : ℂ | dist z b ∈ Icc r R} =ᵐ[volume]
-      closedBall b R \ closedBall b r := by
-    filter_upwards [(measure_eq_zero_iff_ae_notMem).mp (Measure.addHaar_sphere volume b r)]
-      with z hz
-    have hne : dist z b ≠ r := by simpa only [mem_sphere] using hz
-    apply propext
-    change (r ≤ dist z b ∧ dist z b ≤ R) ↔ (dist z b ≤ R ∧ ¬ dist z b ≤ r)
-    constructor
-    · rintro ⟨hr, hR⟩
-      exact ⟨hR, not_le.mpr (lt_of_le_of_ne hr (Ne.symm hne))⟩
-    · rintro ⟨hR, hr⟩
-      exact ⟨(lt_of_not_ge hr).le, hR⟩
-  rw [setIntegral_congr_set heq]
-  exact setIntegral_sdiff measurableSet_closedBall hf (closedBall_subset_closedBall hrR)
-
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
@@ -105,7 +85,7 @@ theorem exists_dyadic_radius_energy_le_add_minimizing_defect
       ring
     have hann : (∫ z in {z : ℂ | dist z b ∈ Icc (rad (j + 1)) (rad j)},
         diskMapEnergyDensity g (diskExtension u) z) = e j - e (j + 1) :=
-      integral_annulus_eq_sub_closedBall hradlt.le (hi j)
+      Internal.integral_annular_energy_eq_sub hradlt.le (hi j)
     have h := hbound γ u hu b (rad (j + 1)) (rad j) (hradpos _) hradlt
       (by linarith) (by
         rw [hfactor, hann]

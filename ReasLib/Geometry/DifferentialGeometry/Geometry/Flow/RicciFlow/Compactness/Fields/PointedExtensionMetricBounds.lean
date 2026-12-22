@@ -83,7 +83,7 @@ theorem exists_eventually_pointed_extension_metric_bounds
   have href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric F i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric F i
   have hsol : ∀ᶠ i in atTop, ∃ S : SolutionOn (I := I) (M := U) X.D,
       IsSolutionOn S ∧ ∀ t, S.family.metric t = (G i t).restrictOpen U := by
     filter_upwards [hG K hK] with i hi

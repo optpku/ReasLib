@@ -54,7 +54,7 @@ theorem tensor_h2_local_chartComp
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
@@ -130,7 +130,7 @@ theorem tensor_h2_local_chartComp_all
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
-    (hT_K : ∀ P₀ : CompIdx E r s,
+    (hT_K : ∀ P₀ : TensorCompIdx (E := E) r s,
       tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
     (hweak : ∀ v : SmoothCcTensor g r s,
       ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
@@ -138,7 +138,7 @@ theorem tensor_h2_local_chartComp_all
         tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun)
     {Ω'' : Set EuclN} (hΩ'' : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω'')) :
-    ∀ (P₀ : CompIdx E r s) (i k : Fin (Module.finrank ℝ E)),
+    ∀ (P₀ : TensorCompIdx (E := E) r s) (i k : Fin (Module.finrank ℝ E)),
       ∃ g_ik : EuclN → ℝ,
       MemLp g_ik 2 ((volume : Measure EuclN).restrict Ω'') ∧
       DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k g_ik

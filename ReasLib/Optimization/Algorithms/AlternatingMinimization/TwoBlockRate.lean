@@ -842,7 +842,7 @@ private lemma two_block_x1_partial_infimum_support_at_current_iterate
       calc
         (two_block_alternating_minimization_objective f.toEReal g1 g2) (x1 n, x2 n)
             = ((((f (x1 n, x2 n) : ℝ) : EReal)) + g2 (x2 n)) + g1 (x1 n) := by
-                simp [two_block_alternating_minimization_objective_apply, add_assoc, add_left_comm,
+                simp [two_block_alternating_minimization_objective_apply, add_left_comm,
                   add_comm]
         _ = ⊤ + g1 (x1 n) := by rw [htop]
         _ = ⊤ := by
@@ -898,7 +898,7 @@ private lemma two_block_x2_partial_infimum_support_at_half_step
         (two_block_alternating_minimization_objective f.toEReal g1 g2) (two_block_alternating_minimization_half_step x1 x2 n)
             = ((((f (x1 (n + 1), x2 n) : ℝ) : EReal)) + g1 (x1 (n + 1))) + g2 (x2 n) := by
                 simp [two_block_alternating_minimization_objective_apply,
-                  two_block_alternating_minimization_half_step, add_assoc, add_left_comm, add_comm]
+                  two_block_alternating_minimization_half_step, add_comm]
         _ = ⊤ + g2 (x2 n) := by rw [htop]
         _ = ⊤ := by
               rw [EReal.top_add_of_ne_bot (hproblem.g2_proper.ne_bot (x2 n))]
@@ -1363,7 +1363,7 @@ lemma two_block_x1_half_step_gap_le_affine_quadratic
   have hconv_raw :
       g1 y1 ≤ ((1 - t : ℝ) : EReal) * g1 (x1 n) + (t : EReal) * g1 xStar.1 := by
     -- Convexity of `g₁` controls the trial penalty by the endpoint penalties.
-    letI : IsProperExtendedRealFunction g1 := hproblem.g1_proper
+    let : IsProperExtendedRealFunction g1 := hproblem.g1_proper
     have hseg :=
       (is_convex_function_iff_segment_ineq.mp hproblem.g1_convex)
         xStar.1 hg1_star_eff (x1 n) hg1_cur_eff ht
@@ -1721,7 +1721,7 @@ lemma two_block_x2_next_gap_le_affine_quadratic
   have hconv_raw :
       g2 y2 ≤ ((1 - t : ℝ) : EReal) * g2 (x2 n) + (t : EReal) * g2 xStar.2 := by
     -- Convexity of `g₂` controls the second-block trial penalty.
-    letI : IsProperExtendedRealFunction g2 := hproblem.g2_proper
+    let : IsProperExtendedRealFunction g2 := hproblem.g2_proper
     have hseg :=
       (is_convex_function_iff_segment_ineq.mp hproblem.g2_convex)
         xStar.2 hg2_star_eff (x2 n) hg2_cur_eff ht
@@ -1914,7 +1914,7 @@ lemma two_block_x1_half_step_quadratic_gap
     -- The affine-quadratic coefficient is strictly positive.
     have hL1_pos : 0 < (L1 : ℝ) := L1.2
     have hR_sq_pos : 0 < ((R : ℝ) ^ (2 : ℕ)) := by
-      simpa [pow_two] using sq_pos_of_pos (show 0 < (R : ℝ) from R.2)
+      simp [pow_two]
     dsimp [c]
     nlinarith
   have hbound :
@@ -1968,7 +1968,7 @@ lemma two_block_x2_next_step_quadratic_gap
     -- The second affine-quadratic coefficient is strictly positive.
     have hL2_pos : 0 < (L2 : ℝ) := L2.2
     have hR_sq_pos : 0 < ((R : ℝ) ^ (2 : ℕ)) := by
-      simpa [pow_two] using sq_pos_of_pos (show 0 < (R : ℝ) from R.2)
+      simp [pow_two]
     dsimp [c]
     nlinarith
   have hbound :

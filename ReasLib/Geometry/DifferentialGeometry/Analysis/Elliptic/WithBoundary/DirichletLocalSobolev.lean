@@ -153,7 +153,7 @@ private theorem exists_smoothLocalPartial_memLp_bound
     intro z hz
     rw [smoothLocalPartial, Real.norm_eq_abs,
       fderiv_chartInverse_eq_inner_grad g α s.smooth (hΩs (subset_closure hz)) i]
-    apply (DifferentialGeometry.Analysis.Sobolev.EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt
+    apply (DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
       g _ _ _).trans
     rw [mul_comm C]
     exact mul_le_mul_of_nonneg_left (hbound z hz) (Real.sqrt_nonneg _)

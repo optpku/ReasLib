@@ -13,7 +13,6 @@ open scoped ContDiff RealInnerProductSpace
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Analysis.ODE
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -114,7 +113,7 @@ theorem contDiffOn_infty_jacobi_system
   ⟨contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).1,
     contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).2⟩
 
-private theorem exists_quad_neg {κ Q : ℝ} (hκ : 0 < κ) :
+protected theorem Internal.exists_quad_neg {κ Q : ℝ} (hκ : 0 < κ) :
     ∃ s : ℝ, 2 * s * κ + s ^ 2 * Q < 0 := by
   have hden : 0 < |Q| + 1 := by positivity
   let s : ℝ := -κ / (|Q| + 1)
@@ -367,7 +366,7 @@ theorem exists_split_neg_on
         (indexTestFieldTo L (v c)) (indexTestDerivTo L (v c))
         (indexTestFieldTo L (v c)) (indexTestDerivTo L (v c))
   have hκ : 0 < κ := by simpa only [κ] using hcross
-  obtain ⟨s, hs⟩ := exists_quad_neg hκ (Q := Q)
+  obtain ⟨s, hs⟩ := Internal.exists_quad_neg hκ (Q := Q)
   refine ⟨s, ?_⟩
   calc
     indexForm R 0 c

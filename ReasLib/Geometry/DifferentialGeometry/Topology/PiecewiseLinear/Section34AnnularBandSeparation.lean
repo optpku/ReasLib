@@ -92,7 +92,7 @@ theorem IsPLCellOn.disjoint_lateral_bands_of_disjoint_ends
     have hyV : y ∈ V := hV.superset ⟨hFG.subset (hJsub hyJ), hyK⟩
     exact (hO.subset (heq.symm ▸ hyV)).2 hyJ
   obtain ⟨y, hy⟩ :=
-    (isAnnulusOn_stdSimplex_lateral.image_of_continuousOn_injOn hf hfi).ends_nonempty.1
+    (isAnnulusOn_stdSimplex_lateral.image_of_continuousOn_injOn hf hfi).boundaries_nonempty.1
   exact disjoint_left.mp hends (Or.inl hy) (hJK (Or.inl hy))
 
 theorem image_lateral_subset_of_same_side

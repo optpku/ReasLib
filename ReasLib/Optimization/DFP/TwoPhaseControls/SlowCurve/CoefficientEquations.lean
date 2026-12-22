@@ -289,13 +289,13 @@ theorem slowGraphCoefficientEquations
             ((6 * H₃ - 10 * P₃ + 348) / 9) * ε ^ 3 +
               ((6 * H₄ - 10 * P₄ - 18) / 9) * ε ^ 4) 0 =
         FiniteTaylorJet.ofFunction ℝ 4 (fun _ : ℝ ↦ 0) 0 := by
-    rw [← weightedTransversePDefectJet_via_scaleStationarity P₃ H₃ P₄ H₄]
+    rw [← weightedTransversePDefectJet P₃ H₃ P₄ H₄]
     simpa only [y₀, x₀, p₀, h₀, graphJetPath_apply] using hpDefectJetZero
   have hhPolynomialJetZero :
       FiniteTaylorJet.ofFunction ℝ 4
           (fun ε : ℝ ↦ (8 - H₃) * ε ^ 3 - H₄ * ε ^ 4) 0 =
         FiniteTaylorJet.ofFunction ℝ 4 (fun _ : ℝ ↦ 0) 0 := by
-    rw [← weightedTransverseHDefectJet_via_scaleStationarity P₃ H₃ P₄ H₄]
+    rw [← weightedTransverseHDefectJet P₃ H₃ P₄ H₄]
     simpa only [y₀, x₀, p₀, h₀, graphJetPath_apply] using hhDefectJetZero
   have hpCubic :=
     (FiniteTaylorJet.ofFunction_eq_iff_iteratedDeriv_eq 4

@@ -52,7 +52,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
 private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ConnectedSpace (Metric.sphere (0 : E3) 1) :=
   Subtype.connectedSpace (isConnected_sphere
     (Module.one_lt_rank_of_one_lt_finrank (by simp [E3])) (0 : E3) zero_le_one)

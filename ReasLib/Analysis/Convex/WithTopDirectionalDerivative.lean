@@ -195,7 +195,7 @@ private lemma directionalSlopeChoice_zero
         (fun α : ℝ ↦
           (withTopRealPart f (x + α • (0 : V)) - withTopRealPart f x) / α)
         (nhdsWithin (0 : ℝ) (Set.Ioi 0)) (nhds (0 : ℝ)) := by
-    simpa using (tendsto_const_nhds : Filter.Tendsto (fun _ : ℝ ↦ (0 : ℝ)) _ _)
+    simp
   exact tendsto_nhds_unique (hsecant 0) hconst
 
 /-- Rescaling the direction by a positive scalar rescales the chosen

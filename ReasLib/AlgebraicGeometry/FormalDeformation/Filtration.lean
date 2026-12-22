@@ -65,7 +65,7 @@ noncomputable def quotientAlgebra (n : ℕ) : Algebra Λ (R.carrier ⧸ I.ideal 
 /-- The quotient by a filtration stage is nontrivial. -/
 theorem quotient_nontrivial (n : ℕ) : Nontrivial (R.carrier ⧸ I.ideal n) := by
   -- Local instance justification (defeq pin): identify the maximal ideal using the stored local-ring proof.
-  letI := R.isLocalRing
+  let := R.isLocalRing
   exact Ideal.Quotient.nontrivial_iff.mpr
     (mt (fun h ↦ eq_top_iff.2 (h.symm.trans_le (I.le_maximal n)))
       (Ideal.IsMaximal.ne_top inferInstance))
@@ -73,9 +73,9 @@ theorem quotient_nontrivial (n : ℕ) : Nontrivial (R.carrier ⧸ I.ideal n) := 
 /-- The quotient by a filtration stage is a local ring. -/
 theorem quotient_isLocalRing (n : ℕ) : IsLocalRing (R.carrier ⧸ I.ideal n) := by
   -- Local instance justification (proof-local temporary data): apply the surjective local-ring theorem to the stored source local ring.
-  letI := R.isLocalRing
+  let := R.isLocalRing
   -- Local instance justification (proof-local temporary data): the surjective local-ring theorem requires nontriviality of this quotient.
-  letI := I.quotient_nontrivial n
+  let := I.quotient_nontrivial n
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk (I.ideal n))
     Ideal.Quotient.mk_surjective
 

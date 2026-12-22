@@ -11,35 +11,9 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def crossRegluedSourceVLeft (P' P : Set (EuclideanSpace ℝ (Fin 2)))
-    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
-    Set (EuclideanSpace ℝ (Fin 2)) :=
-  P' ∩ h ⁻¹' P
-
-def crossRegluedSourceVMiddle (P' Q : Set (EuclideanSpace ℝ (Fin 2)))
-    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
-    Set (EuclideanSpace ℝ (Fin 2)) :=
-  P' ∩ h ⁻¹' Q
-
-def crossRegluedSourceVRight (Q' : Set (EuclideanSpace ℝ (Fin 2))) :
-    Set (EuclideanSpace ℝ (Fin 2)) := Q'
-
-def crossRegluedSourceJFirst (P' P Q : Set (EuclideanSpace ℝ (Fin 2)))
-    (h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
-    Set (EuclideanSpace ℝ (Fin 2)) :=
-  P' ∩ h ⁻¹' (P ∩ Q)
-
-def crossRegluedSourceJSecond (P' Q' : Set (EuclideanSpace ℝ (Fin 2))) :
-    Set (EuclideanSpace ℝ (Fin 2)) :=
-  P' ∩ Q'
-
-def crossRegluedSourceFLeft (f₁ h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
-    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := f₁ ∘ h
-
-def crossRegluedSourceFMiddle (f₂ h : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) :
-    EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2) := f₂ ∘ h
-
-def crossRegluedSourceFRight (f₃ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) := f₃
+/-- Points in the reglued domain whose images are in the specified piece. -/
+def regluedSource {X Y : Type*} (U : Set X) (P : Set Y) (h : X → Y) : Set X :=
+  U ∩ h ⁻¹' P
 
 section Reading
 
@@ -56,25 +30,25 @@ theorem crossRegluedSource_reading
     (hsource : EqOn f₃ ((g ∘ f₂) ∘ h) (P' ∩ Q'))
     (hhseam : h '' (P' ∩ Q') = A') (hA'Q : A' ⊆ Q)
     (hA'notP : Disjoint A' P) :
-    EqOn G (D ∘ crossRegluedSourceFLeft f₁ h)
-        (crossRegluedSourceVLeft P' P h) ∧
-      EqOn G (D ∘ crossRegluedSourceFMiddle f₂ h)
-        (crossRegluedSourceVMiddle P' Q h) ∧
-      EqOn G (D ∘ crossRegluedSourceFRight f₃)
-        (crossRegluedSourceVRight Q') ∧
-      crossRegluedSourceVLeft P' P h ∩ crossRegluedSourceVMiddle P' Q h =
-        crossRegluedSourceJFirst P' P Q h ∧
-      crossRegluedSourceVMiddle P' Q h ∩ crossRegluedSourceVRight Q' =
-        crossRegluedSourceJSecond P' Q' ∧
-      Disjoint (crossRegluedSourceVLeft P' P h) (crossRegluedSourceVRight Q') ∧
-      Disjoint (crossRegluedSourceJFirst P' P Q h)
-        (crossRegluedSourceJSecond P' Q') ∧
-      EqOn (crossRegluedSourceFMiddle f₂ h)
-        (g ∘ crossRegluedSourceFLeft f₁ h)
-        (crossRegluedSourceJFirst P' P Q h) ∧
-      EqOn (crossRegluedSourceFRight f₃)
-        (g ∘ crossRegluedSourceFMiddle f₂ h)
-        (crossRegluedSourceJSecond P' Q') := by
+    EqOn G (D ∘ f₁ ∘ h)
+        (regluedSource P' P h) ∧
+      EqOn G (D ∘ f₂ ∘ h)
+        (regluedSource P' Q h) ∧
+      EqOn G (D ∘ f₃)
+        Q' ∧
+      regluedSource P' P h ∩ regluedSource P' Q h =
+        regluedSource P' (P ∩ Q) h ∧
+      regluedSource P' Q h ∩ Q' =
+        P' ∩ Q' ∧
+      Disjoint (regluedSource P' P h) Q' ∧
+      Disjoint (regluedSource P' (P ∩ Q) h)
+        (P' ∩ Q') ∧
+      EqOn (f₂ ∘ h)
+        (g ∘ f₁ ∘ h)
+        (regluedSource P' (P ∩ Q) h) ∧
+      EqOn f₃
+        (g ∘ f₂ ∘ h)
+        (P' ∩ Q') := by
   have hseamQ : P' ∩ Q' ⊆ h ⁻¹' Q := by
     intro x hx
     have hxA' : h x ∈ A' := by
@@ -93,7 +67,7 @@ theorem crossRegluedSource_reading
     exact apply_crossReglued_left hH₁ hGH hx.1 hx.2
   · intro x hx
     change G x = D (f₂ (h x))
-    exact apply_crossReglued_middle hH₂ hGH hx.1 hx.2
+    exact apply_crossReglued_left hH₂ hGH hx.1 hx.2
   · intro x hx
     change G x = D (f₃ x)
     exact apply_crossReglued_right hG₃ hx

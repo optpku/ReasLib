@@ -216,45 +216,6 @@ theorem selfLow_split_bg
   rw [h']
   abel
 
-omit [SigmaCompactSpace M] in
-theorem selfLow_split
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    (hT : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g T x u v =
-        ccTensorBilin (I := I) g T x v u)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ)
-    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    pathIntegrand (I := I) (M := M) g g T hδ hδZ s =
-      let gm := metricPerturbationPath (I := I) g T 0 hδ hδZ s
-      (-2 : ℝ) • symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm (s • T) +
-          (deTurckLieCovariantDerivativeTermField (I := I) (M := M) g gm g -
-            deTurckLieTopOrderPairingFamily (I := I) (M := M) g T hδ hδZ
-              lieDecompositionQ lieDecompositionEps s) +
-          lieCorrectionZeroVectorBundle (I := I) (M := M) g gm +
-          lieCorrectionZeroMixedConnection (I := I) (M := M) g gm g +
-          lieCorrectionZeroRiemann (I := I) (M := M) g gm := by
-  have h := tail_base_split (I := I) (M := M) g
-    (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g
-  rw [sub_self, zero_add] at h
-  have h' : lieCorrectionZeroField (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g =
-      lieCorrectionZeroVectorBundle (I := I) (M := M) g (metricPerturbationPath (I := I) g T 0 hδ hδZ s) +
-        lieCorrectionZeroMixedConnection (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g +
-        lieCorrectionZeroRiemann (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hδ hδZ s) -
-        deTurckLieEndoTermField (I := I) (M := M) g
-          (metricPerturbationPath (I := I) g T 0 hδ hδZ s) g := by
-    rw [← h]; abel
-  rw [selfLow_good (I := I) (M := M) g g T hT hδ_lt hδ hδZ hs]
-  simp only [deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm, h']
-  abel
-
 private theorem ricciGoodCap (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) {Λ : ℝ} (hΛ1 : 1 ≤ Λ) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
@@ -405,7 +366,8 @@ theorem selfLow_jet
         (capAdd (I := I) (M := M) g P
           (capAdd (I := I) (M := M) g P e1 e2) e3) e4) e5
     refine capCongr (I := I) (M := M) g P ?_ hsum
-    rw [selfLow_split (I := I) (M := M) g T hT hδ_lt hδg hδZ hs, hPeq]
+    rw [RicciDeTurckPairing.lowerScalePathIntegrand_decomposition (I := I) (M := M)
+      g T hT hδ_lt hδg hδZ hs, hPeq]
   have hq : ∀ q : ℕ, ‖iteratedCovGrad (I := I) g 2 2 q
         (pathIntegrand (I := I) (M := M) g g T hδg hδZ s)‖ ^ 2 ≤
       KS q * (∑ k ∈ Finset.range (q + 1), Kint k) *

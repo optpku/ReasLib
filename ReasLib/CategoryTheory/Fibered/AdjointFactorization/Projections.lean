@@ -19,9 +19,6 @@ This leaf owns their fibredness and objectwise computation rules.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open CategoryTheory
 open scoped Bicategory
 

@@ -9,12 +9,6 @@ import Mathlib.Analysis.Normed.Affine.Convex
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.MetricSpace.Lipschitz
 
-
-
-
-
-
-
 noncomputable section
 
 open Set Metric
@@ -24,7 +18,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {V Q : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [PseudoEMetricSpace Q]
 
-
 theorem exists_sphere_point_on_segment {x y : V} {r : ℝ}
     (hx : ‖x‖ ≤ r) (hy : r ≤ ‖y‖) :
     ∃ z ∈ segment ℝ x y, ‖z‖ = r := by
@@ -33,12 +26,6 @@ theorem exists_sphere_point_on_segment {x y : V} {r : ℝ}
   have hr : r ∈ Icc (f 0) (f 1) := by simpa [f] using And.intro hx hy
   obtain ⟨t, ht, htr⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hf.continuousOn hr
   exact ⟨AffineMap.lineMap x y t, lineMap_mem_segment ℝ x y ht, htr⟩
-
-
-
-theorem edist_add_edist_of_mem_segment {x y z : V} (h : z ∈ segment ℝ x y) :
-    edist x z + edist z y = edist x y := by
-  exact _root_.edist_add_edist_of_mem_segment h
 
 theorem lipschitzOnWith_of_radial_pieces {f : V → Q} {S : Set V} {r : ℝ} {K : ℝ≥0}
     (hS : Convex ℝ S)

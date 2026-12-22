@@ -18,7 +18,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Families
 
 open Surgery.Topology CurveShortening
 
-private theorem upper_slope_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
+protected theorem Internal.upper_slope_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
     (ht : t ∈ Ico a b) (heq : W t = f t)
     (hcompare : ∀ h : ℝ, 0 < h → t + h ≤ b → W (t + h) ≤ f (t + h))
     (hd : HasDerivWithinAt f L (Icc a b) t) :
@@ -194,7 +194,7 @@ theorem rfs_smooth_class_width (B : RicciBackground (I := I) (M := Q) D a b)
     have hd := (rfs_width_affine_comparison B).1 t ht'
       (Width.classWidth (B.family.metric t) ξ) t ht'
     simp only [affineComparison_self] at hd
-    apply upper_slope_of_comparison
+    apply Internal.upper_slope_of_comparison
       (W := fun u => Width.classWidth (B.family.metric u) ξ)
       (f := fun v => affineComparison B.family t v (Width.classWidth (B.family.metric t) ξ))
       ht (by simp only [affineComparison_self]) ?_ hd

@@ -28,9 +28,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance terminalCoordinateJetsC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 omit [CompleteSpace E] [T2Space M] in
 private theorem terminalCoordinate_metric_component_smooth
     (g : SmoothRiemannianMetric I M) (x₀ : M)

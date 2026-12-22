@@ -117,6 +117,26 @@ theorem norm_iteratedFDeriv_comp_le_on_compact
       hCgb i hi x hx
     exact norm_iteratedFDeriv_comp_le_envelope hf hg hn x hCf0 hCg0 hCf hCg
 
+protected lemma Internal.norm_iteratedFDeriv_clm_le
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
+    ‖iteratedFDeriv ℝ i (fun p => L p) x‖ ≤ (‖L‖ + 1) ^ i := by
+  rcases Nat.lt_or_ge i 2 with hlt | hge
+  · obtain rfl : i = 1 := by omega
+    rw [norm_iteratedFDeriv_one, ContinuousLinearMap.fderiv]
+    rw [pow_one]
+    exact le_add_of_nonneg_right zero_le_one
+  · obtain ⟨j, rfl⟩ : ∃ jj, i = (jj + 1) + 1 := ⟨i - 2, by omega⟩
+    have hz : ‖iteratedFDeriv ℝ ((j + 1) + 1) (fun p => L p) x‖ = 0 := by
+      rw [← norm_iteratedFDeriv_fderiv]
+      have hfd : fderiv ℝ (fun p => L p) = fun _ : F => (L : F →L[ℝ] G) := by
+        funext y; exact ContinuousLinearMap.fderiv L
+      rw [hfd, iteratedFDeriv_const_of_ne (by omega) (L : F →L[ℝ] G)]
+      simp
+    rw [hz]
+    exact pow_nonneg (add_nonneg (norm_nonneg _) zero_le_one) _
+
 end Calculus
 end Analysis
 end DifferentialGeometry

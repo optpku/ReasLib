@@ -171,7 +171,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         g₁.inner x v v ≤ (1 + 2 * α) * h.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := metric_inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + 2 * α := by linarith
     constructor
     · have hkey : (1 : ℝ) ≤ (1 - α) * (1 + 2 * α) := by nlinarith
@@ -269,7 +269,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         h.inner x v v ≤ (1 + ε₂) * g₁.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := metric_inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + ε₂ := by linarith
     constructor
     · have hup : g₁.inner x v v ≤ (1 + ε₂) * h.inner x v v :=

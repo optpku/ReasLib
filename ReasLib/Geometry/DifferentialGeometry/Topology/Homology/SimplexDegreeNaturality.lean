@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
 
 noncomputable section
@@ -15,6 +16,22 @@ open scoped Simplicial
 namespace DifferentialGeometry.Topology.SimplexDegree
 
 universe u
+
+theorem integralSimplexChain_comp_relativeProjection_of_mem {X : Type u} [TopologicalSpace X]
+    (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
+    (hσ : ∀ t, σ t ∈ A) :
+    integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
+  let τ : C(coordinateSet ℝ (Fin (n + 1)), A) :=
+    ⟨fun t => ⟨σ t, hσ t⟩, σ.continuous.subtype_mk _⟩
+  have hchain : integralSimplexChain n τ ≫
+      (integralSingularChainMap (singularSubspaceInclusion A)).f n =
+      integralSimplexChain n σ :=
+    integralSimplexChain_comp n (singularSubspaceInclusion A) τ
+  have hπ : (integralSingularChainMap (singularSubspaceInclusion A)).f n ≫
+      (integralRelativeProjection A).f n = 0 :=
+    congrArg (fun f => f.f n) (integralRelativeProjection_condition A)
+  rw [← hchain]
+  erw [Category.assoc, hπ, Limits.comp_zero]
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 

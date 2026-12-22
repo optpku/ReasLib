@@ -45,7 +45,7 @@ private theorem exists_holderOnWith_fderivWithin_iteratedFDerivWithin_apply
   rw [he x hx, he y hy]
   simpa only [Function.comp_def, one_mul, NNReal.coe_one, NNReal.rpow_one] using! h x hx y hy
 
-private theorem halfDisk_geometry {R : ℝ} (hR : 0 < R) :
+protected theorem Internal.halfDisk_geometry {R : ℝ} (hR : 0 < R) :
     Convex ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       UniqueDiffOn ℝ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} ∧
       closure {z : ℂ | ‖z‖ < R ∧ 0 < z.im} = {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} := by
@@ -93,7 +93,7 @@ private theorem iteratedFDerivWithin_tangent_eq_zero_on_halfDisk
         (fun _ : Fin n => (1 : ℂ)) = 0 := by
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S := K ∩ ball (0 : ℂ) R
-  have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry hR).2.1
+  have hKD : UniqueDiffOn ℝ K := (Internal.halfDisk_geometry hR).2.1
   have hSD : UniqueDiffOn ℝ S := hKD.inter isOpen_ball
   have hSeq : S = ball (0 : ℂ) R ∩ {z : ℂ | 0 ≤ z.im} := by
     ext z
@@ -147,7 +147,7 @@ private theorem fderivWithin_tangent_eq_zero_on_halfDisk
         (fun _ : Fin n => (1 : ℂ))) {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} (r : ℂ) Complex.I = 0 := by
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
-  obtain ⟨_, hKD, hcl⟩ := halfDisk_geometry hR
+  obtain ⟨_, hKD, hcl⟩ := Internal.halfDisk_geometry hR
   change closure S = K at hcl
   have hcl' : K ⊆ closure (interior K) := by
     have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
@@ -225,7 +225,7 @@ private theorem halfDisk_tangential_data
   dsimp only
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
-  have hK : UniqueDiffOn ℝ K := (halfDisk_geometry hR).2.1
+  have hK : UniqueDiffOn ℝ K := (Internal.halfDisk_geometry hR).2.1
   have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hSK : S ⊆ K := fun _ hz => ⟨hz.1.le, hz.2.le⟩
@@ -361,7 +361,6 @@ private theorem contDiffOn_succ_halfDisk_of_tangent_extension
   rw [hcl] at hnew hnewD
   exact ⟨hnew.of_le (by norm_cast), C, by simpa [Nat.add_assoc] using hnewD⟩
 
-
 theorem contDiffOn_succ_halfDisk_of_dirichlet
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     {r R : ℝ} (hr : 0 < r) (hrR : r < R) {f g : ℂ → F} {n : ℕ}
@@ -382,7 +381,7 @@ theorem contDiffOn_succ_halfDisk_of_dirichlet
     exists_contDiff_two_extension_halfDisk_of_tangent_dirichlet hr hrR hf hfi hg hfg hzero
       hα hα1 hDf hDg
   exact contDiffOn_succ_halfDisk_of_tangent_extension hrR
-    (halfDisk_geometry (hr.trans hrR)).2.1 (halfDisk_geometry hr).2.2
+    (Internal.halfDisk_geometry (hr.trans hrR)).2.1 (Internal.halfDisk_geometry hr).2.2
     hf hfi hg hfg hα hDg hL hue
 
 theorem contDiffOn_succ_halfDisk_of_neumann
@@ -405,7 +404,7 @@ theorem contDiffOn_succ_halfDisk_of_neumann
     exists_contDiff_two_extension_halfDisk_of_tangent_neumann hr hrR hf hfi hg hfg hzero
       hα hα1 hDf hDg
   exact contDiffOn_succ_halfDisk_of_tangent_extension hrR
-    (halfDisk_geometry (hr.trans hrR)).2.1 (halfDisk_geometry hr).2.2
+    (Internal.halfDisk_geometry (hr.trans hrR)).2.1 (Internal.halfDisk_geometry hr).2.2
     hf hfi hg hfg hα hDg hL hue
 
 private theorem exists_holderOnWith_iteratedFDerivWithin_clm_comp
@@ -447,8 +446,8 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
   let K : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
   let S : Set ℂ := {z | ‖z‖ < R ∧ 0 < z.im}
   let T : Set ℂ := {z | ‖z‖ ≤ r ∧ 0 ≤ z.im}
-  have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry (hr.trans hrR)).2.1
-  have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry hr).2.1
+  have hKD : UniqueDiffOn ℝ K := (Internal.halfDisk_geometry (hr.trans hrR)).2.1
+  have hTD : UniqueDiffOn ℝ T := (Internal.halfDisk_geometry hr).2.1
   have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const Complex.continuous_im)
   have hPDE (L : E →L[ℝ] E) : EqOn (Laplacian.laplacian (L ∘ f)) (L ∘ g) S := by
@@ -485,7 +484,6 @@ theorem contDiffOn_succ_halfDisk_of_mixed_linear_boundary
     iteratedFDerivWithin_add_apply (hP y hy) (hQ y hy) hTD hy]
   exact hsum ⟨x, hx⟩ ⟨y, hy⟩
 
-
 private theorem firstJet_forcing_data
     {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -512,7 +510,6 @@ private theorem firstJet_forcing_data
   apply (hA.of_le (by simp)).comp _ hmap
   exact contDiffOn_id.prodMk ((hu.of_le (by simp)).prodMk (hu.fderivWithin hsD le_rfl))
 
-
 theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (P Q : F →L[ℝ] F) (hPQ : P + Q = ContinuousLinearMap.id ℝ F)
@@ -535,7 +532,7 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       ∀ n : ℕ, ∃ C : ℝ≥0, HolderOnWith C α (iteratedFDerivWithin ℝ (n + 1) f
         {z : ℂ | ‖z‖ ≤ r ∧ 0 ≤ z.im}) {z : ℂ | ‖z‖ ≤ r ∧ 0 ≤ z.im} := by
   let T : Set ℂ := {z | ‖z‖ ≤ R ∧ 0 ≤ z.im}
-  have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry (hr.trans hrR)).2.1
+  have hTD : UniqueDiffOn ℝ T := (Internal.halfDisk_geometry (hr.trans hrR)).2.1
   have hreg (n : ℕ) : ∀ ρ : ℝ, 0 < ρ → ρ < R →
       ContDiffOn ℝ (n + 1) f {z : ℂ | ‖z‖ ≤ ρ ∧ 0 ≤ z.im} ∧
         ∃ C : ℝ≥0, HolderOnWith C α (iteratedFDerivWithin ℝ (n + 1) f
@@ -545,7 +542,7 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       intro ρ hρ hρR
       have hsub : {z : ℂ | ‖z‖ ≤ ρ ∧ 0 ≤ z.im} ⊆ T :=
         fun z hz => ⟨hz.1.trans hρR.le, hz.2⟩
-      have hρD := (halfDisk_geometry hρ).2.1
+      have hρD := (Internal.halfDisk_geometry hρ).2.1
       refine ⟨by simpa using hf.mono hsub, K, ?_⟩
       intro x hx y hy
       change edist (iteratedFDerivWithin ℝ 1 f _ x) (iteratedFDerivWithin ℝ 1 f _ y) ≤ _
@@ -561,8 +558,8 @@ theorem contDiffOn_halfDisk_of_semilinear_mixed_boundary
       obtain ⟨hfσ, C, hC⟩ := ih σ hσ hσR
       let S : Set ℂ := {z | ‖z‖ ≤ σ ∧ 0 ≤ z.im}
       have hsub : S ⊆ T := fun z hz => ⟨hz.1.trans hσR.le, hz.2⟩
-      have hSC : Convex ℝ S := (halfDisk_geometry hσ).1
-      have hSD : UniqueDiffOn ℝ S := (halfDisk_geometry hσ).2.1
+      have hSC : Convex ℝ S := (Internal.halfDisk_geometry hσ).1
+      have hSD : UniqueDiffOn ℝ S := (Internal.halfDisk_geometry hσ).2.1
       have hSK : IsCompact S := by
         apply (isCompact_closedBall (0 : ℂ) σ).of_isClosed_subset
           ((isClosed_le continuous_norm continuous_const).inter

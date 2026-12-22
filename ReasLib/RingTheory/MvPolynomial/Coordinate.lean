@@ -10,6 +10,7 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.Data.Fin.SuccPred
 
 /-!
 # Coordinate ideals in finite polynomial rings
@@ -51,19 +52,13 @@ def generator (n : ℕ) :
 theorem coe_generator (n : ℕ) (i : Fin n) :
     (generator (R := R) n i : base (R := R) n) = X i := rfl
 
-/-- The successor of a source-facing tail index lies in the ambient finite coordinate type. -/
-@[stacks 0G8R "finite-variable tail index bound"]
-theorem tailIndex_lt (n : ℕ) (i : Fin (n - 1)) : i.1 + 1 < n := by
-  have hi := i.isLt
-  omega
-
 /-- Stacks tag `0G8R`: the successor embedding of tail coordinates into `Fin n`.
 
-The implementation delegates to the canonical `Fin.succ` embedding; `tailIndex_lt` only
+The implementation delegates to the canonical `Fin.succ` embedding; `Fin.tailIndex_lt` only
 changes its target bound from the source-facing `Fin (n - 1)` indexing to `Fin n`. -/
 @[stacks 0G8R "finite-variable tail index"]
 def tailIndex (n : ℕ) (i : Fin (n - 1)) : Fin n :=
-  Fin.castLT i.succ (tailIndex_lt n i)
+  Fin.castLT i.succ (Fin.tailIndex_lt n i)
 
 /-- The finite-variable tail index has the expected value. -/
 @[stacks 0G8R "finite-variable tail index value", simp]

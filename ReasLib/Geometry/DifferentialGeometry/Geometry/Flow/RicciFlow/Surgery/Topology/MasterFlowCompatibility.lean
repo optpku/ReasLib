@@ -62,28 +62,6 @@ theorem nonempty_masterFlow_iff {P : OrientedThreeStage.{u}} {J₁ J₂ : Set �
 
 namespace ObservedHistory
 
-variable {H : ObservedHistory.{u}}
-
-theorem stageMetric_last_of_lt {h : H.time (Fin.last H.eventCount) < H.horizon} (τ : ℝ) :
-    H.stageMetric (Fin.last H.eventCount) τ =
-      (H.finalSlab h).flow.base.metric τ := by
-  rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left h]
-
-theorem stageMetric_last_of_le (h : H.horizon ≤ H.time (Fin.last H.eventCount)) (τ : ℝ) :
-    H.stageMetric (Fin.last H.eventCount) τ = H.initialMetric (Fin.last H.eventCount) := by
-  rw [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_right (not_lt.mpr h)]
-
-theorem mem_stageDomain_last (H : ObservedHistory.{u}) (τ : ℝ) :
-    τ ∈ H.stageDomain (Fin.last H.eventCount) ↔
-      τ ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
-  rw [ObservedHistory.stageDomain, Fin.lastCases_last]
-
-theorem restrict_time_last (K : ObservedHistory.{u}) (b : Icc (0 : ℝ) K.horizon)
-    (hb : K.activeStage b = Fin.last K.eventCount) :
-    (K.restrict b).time (Fin.last (K.restrict b).eventCount) = K.time (Fin.last K.eventCount) := by
-  have h := ObservedHistory.restrict_time_apply K b (Fin.last ((K.activeStage b).val))
-  exact h.trans (congrArg K.time (Fin.ext (by simp [hb])))
-
 end ObservedHistory
 
 namespace RetainedCoreHistory

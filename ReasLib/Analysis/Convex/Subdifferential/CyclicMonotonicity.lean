@@ -22,6 +22,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
+import ReasLib.Analysis.Real.ExtendedSupInf
 
 /-!
 # Cyclic monotonicity of subdifferentials
@@ -94,7 +95,6 @@ for every finite family of pairs `(x_i, x_i*)` with `x_i* ∈ ρ(x_i)`, the cycl
         Finset.univ.sum (fun i : Fin (m + 1) =>
           dotProduct (x ⟨(i.val + 1) % (m + 1), Nat.mod_lt _ (Nat.succ_pos _)⟩ - x i)
             (xStar i)) ≤ 0
-
 
 /-- A cyclically monotone relation is maximal when every cyclically monotone relation
 containing its graph has the same graph. -/
@@ -228,8 +228,6 @@ theorem isCyclicallyMonotone_subgradients {n : ℕ}
     _ = 0 :=
       sum_cyclicValueDifferences f x hfinite
 
-
-
 /-- If the graph of `ρ` is empty, the zero function already provides
 the required closed proper convex potential. -/
 private lemma exists_potential_of_emptyGraph
@@ -329,17 +327,6 @@ private lemma seedValue_le_pathSupremum
   · -- For the zero-length chain, the edge sum vanishes and only the affine tail remains.
     simp [chainValue]
 
-/-- Coercing a finite real sum into `EReal` commutes with the sum. -/
-private lemma coe_realSum
-    {α : Type*} (s : Finset α) (f : α → ℝ) :
-    (((Finset.sum s f : ℝ)) : EReal) = Finset.sum s (fun a => (((f a : ℝ)) : EReal)) := by
-  classical
-  -- Induct on the finite set and use that real coercions preserve addition in `EReal`.
-  refine Finset.induction_on s ?_ ?_
-  · simp
-  · intro a t hat hrec
-    simp [hat, hrec, EReal.coe_add]
-
 /-- Evaluating a candidate chain at its anchor point reproduces the
 cyclic sum of its graph edges. -/
 private lemma cyclicSum_eq_chainValue
@@ -436,9 +423,9 @@ private lemma chainValue_le_of_cyclicallyMonotone
             dotProduct (x - xChain (Fin.last m)) (xStarChain (Fin.last m)) : ℝ)) : EReal) := by
     -- Rewrite the candidate value as the `EReal` coercion of its real chain expression.
     rw [chainValue,
-      ← coe_realSum
+      ← ereal_coe_finset_sum
         (s := (Finset.univ : Finset (Fin m)))
-        (f := fun i => dotProduct (xChain i.succ - xChain i.castSucc) (xStarChain i.castSucc)),
+        (φ := fun i => dotProduct (xChain i.succ - xChain i.castSucc) (xStarChain i.castSucc)),
       EReal.coe_add]
   rw [hsumCoe]
   exact_mod_cast hreal
@@ -545,9 +532,9 @@ private lemma chainValue_convexCombination_le
           (((dotProduct (y - x (Fin.last m)) (xStar (Fin.last m)) : ℝ)) : EReal) =
         ((((∑ i : Fin m, dotProduct (x i.succ - x i.castSucc) (xStar i.castSucc) : ℝ)) : EReal)) +
             (((dotProduct (y - x (Fin.last m)) (xStar (Fin.last m)) : ℝ)) : EReal) := by
-              rw [← coe_realSum
+              rw [← ereal_coe_finset_sum
                 (s := (Finset.univ : Finset (Fin m)))
-                (f := fun i => dotProduct (x i.succ - x i.castSucc) (xStar i.castSucc))]
+                (φ := fun i => dotProduct (x i.succ - x i.castSucc) (xStar i.castSucc))]
       _ = (((c + dotProduct (y - x (Fin.last m)) (xStar (Fin.last m)) : ℝ)) : EReal) := by
             rw [EReal.coe_add]
   have h0' : c + dotProduct (y0 - x (Fin.last m)) (xStar (Fin.last m)) ≤ μ0 := by
@@ -581,7 +568,7 @@ private lemma chainValue_convexCombination_le
               (1 - b) * dotProduct (y0 - x (Fin.last m)) (xStar (Fin.last m)) +
                 b * dotProduct (y1 - x (Fin.last m)) (xStar (Fin.last m)) := by
                   rw [dotProduct_comm, dotProduct_add, dotProduct_smul, dotProduct_smul]
-                  simp [smul_eq_mul, dotProduct_comm, add_comm, add_left_comm, add_assoc]
+                  simp [smul_eq_mul, dotProduct_comm, add_comm]
       rw [htail]
       have hb0 : 0 ≤ 1 - b := by
         linarith
@@ -669,7 +656,7 @@ private lemma pathSupremum_convex
         epigraph_mem_of_le_aux (S := (Set.univ : Set (Fin n → ℝ)))
           (x := (1 - b) • p.1 + b • q.1) (μ := (1 - b) * p.2 + b * q.2) (by simp) hmix
     convert hmem using 1
-    ext <;> simp [hαeq, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+    ext <;> simp [hαeq, smul_eq_mul, mul_comm]
   simpa [ConvexFunction, ConvexFunctionOn] using hconvEpigraph
 
 /-- Once the raw potential is known to be proper, every raw
@@ -736,8 +723,7 @@ private lemma exists_potential_of_nonemptyGraph
   have hclosure :=
     (convexFunctionClosure_closed_properConvexFunctionOn_and_agrees_on_ri (f := g) hgproper).1
   refine ⟨f, hclosure.1, hclosure.2, ?_⟩
-  intro x
-  intro v hv
+  intro x v hv
   change dotProductEquiv ℝ (Fin n) v ∈ subgradientInequalitySet f x
   -- Every graph point of `ρ` is already a raw subgradient, and closure preserves it.
   simpa [f, g] using
@@ -884,7 +870,6 @@ theorem isMaximalCyclicallyMonotone_iff_exists_subgradients_and_unique
     exact
       exists_addReal_of_subgradients_eq
         f g hclosedF hproperF hclosedG hproperG hEq
-
 
 /-- The coordinate subdifferential of a proper convex function is monotone. -/
 theorem coordinateSubdifferential_monotone {n : ℕ}

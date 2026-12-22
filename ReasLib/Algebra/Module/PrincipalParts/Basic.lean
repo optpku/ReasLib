@@ -500,7 +500,7 @@ private theorem differentialOperatorOnFreeFun_smul
   apply Finsupp.lhom_ext
   intro m t
   simp [differentialOperatorOnFreeFun]
-  simpa [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+  simp [smul_smul, mul_comm]
 
 /-- Encode an ordinary differential operator as an `S`-linear map on the free presentation. -/
 private def differentialOperatorOnFree
@@ -559,18 +559,17 @@ private theorem differentialOperatorOnFree_memPresented
       rw [differentialOperatorOnFree_basisVector,
         differentialOperatorOnFree_basisVector,
         differentialOperatorOnFree_basisVector]
-      simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-        sub_eq_zero.mpr ((D : M →ₗ[R] N).map_add m m')
+      simp [sub_eq_add_neg, add_assoc]
     · rcases hsmul with ⟨r, m, rfl⟩
       -- The `R`-linear generator records compatibility with the `R`-action.
       have hEq :
           (algebraMap R S r) • (D : M →ₗ[R] N) m =
             (D : M →ₗ[R] N) (r • m) := by
-        simpa [Algebra.smul_def] using ((D : M →ₗ[R] N).map_smul r m).symm
+        simp
       rw [LinearMap.map_sub, LinearMap.map_smul]
       rw [differentialOperatorOnFree_basisVector,
         differentialOperatorOnFree_basisVector]
-      simpa using sub_eq_zero.mpr hEq
+      simp
     · rcases hcomm with ⟨l, hl, m, rfl⟩
       -- The length-`k + 1` commutator generators vanish by the differential-operator
       -- hypothesis and the commutator evaluation lemma.
@@ -589,11 +588,11 @@ private theorem differentialOperatorOnFree_memPresented
     (by
       intro a b _ _ ha hb
       -- Vanishing is preserved under addition because the free extension is linear.
-      simpa [map_add, ha, hb])
+      simp [map_add, ha, hb])
     (by
       intro s y _ hy
       -- Vanishing is also preserved under scalar multiplication.
-      simpa [map_smul, hy])
+      simp [map_smul, hy])
     x.2
 
 /-- The map from ordinary differential operators to the presentation-level encoding. -/
@@ -686,8 +685,7 @@ theorem universalDifferential_isDifferentialOperatorOfOrder (k : ℕ) :
     have hD : (D : M →ₗ[R] PrincipalParts.module R S M k) =
         universalDifferential (R := R) (S := S) (M := M) k := by
       ext m
-      simpa [D] using representingEquiv_apply_universalDifferential k
-        (LinearMap.id (R := S) (M := PrincipalParts.module R S M k)) m
+      simp [D]
     simpa [hD] using D.property
 
 /-- Evaluating the map represented by an order-bounded differential operator

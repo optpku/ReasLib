@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Topology
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceFixedCover
 import ReasLib.Geometry.DifferentialGeometry.Topology.Covering.SimplyConnectedCover
 
@@ -47,11 +48,7 @@ private local instance ancientSimplyConnectedSurfaceC1 : IsManifold I 1 F.M :=
 private local instance ancientSimplyConnectedSurfaceT2 : T2Space F.M := F.t2
 private local instance ancientSimplyConnectedSurfaceSigma : SigmaCompactSpace F.M := F.sigmaCompact
 
-private local instance ancientSimplyConnectedSurfaceLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
 theorem ancientKappaSurface_simplyConnected_fixed_round_diffeomorph
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

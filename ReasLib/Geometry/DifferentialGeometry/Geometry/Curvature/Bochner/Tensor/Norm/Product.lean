@@ -227,7 +227,7 @@ theorem nabla_partialEval0S {s : ℕ}
       mvfderiv (I := I)
           (fun p : M => B p (fun a : Fin s => V a p)) x (X x) = D := by
     rw [hDdef]
-    refine DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds
+    refine DifferentialGeometry.PDE.RicciFlow.mvfderiv_eventuallyEq_congr
       (I := I) (X x) ?_
     filter_upwards with p
     rw [hBeval p (fun a : Fin s => V a p)]

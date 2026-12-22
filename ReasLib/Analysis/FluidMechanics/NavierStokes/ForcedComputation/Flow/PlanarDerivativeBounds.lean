@@ -84,6 +84,11 @@ theorem planarSlice_second_fderiv_bound {H : FieldExpr} (hH : H.Valid)
 def planarVariationCoefficient (H : FieldExpr) : ℕ :=
   1 + suspensionLipschitzBound H + planarSecondBound H
 
+/-- Both the planar flow estimate and the change to Euclidean norms
+use twice the common first and second derivative bound. -/
+def doubledPlanarVariationCoefficient (H : FieldExpr) : ℕ :=
+  2 * planarVariationCoefficient H
+
 theorem planarVariationCoefficient_pos (H : FieldExpr) :
     0 < planarVariationCoefficient H := by
   unfold planarVariationCoefficient

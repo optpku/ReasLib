@@ -43,18 +43,17 @@ separably closed point, expressed in the slice category. -/
 def finiteEtaleFiberType (s : Spec (.of Ω) ⟶ X) : FiniteEtale X ⥤ Type u :=
   MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X ⋙ coyoneda.obj (op (Over.mk s))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A finite étale scheme has a finite fiber at a separably closed point. -/
 instance finiteEtaleFiberType_finite (s : Spec (.of Ω) ⟶ X) (V : FiniteEtale X) :
     Finite ((finiteEtaleFiberType s).obj V) := by
-  letI : IsFinite V.hom := V.prop.1
+  let : IsFinite V.hom := V.prop.1
   let P := pullback V.hom s
   let g : P ⟶ Spec (.of Ω) := pullback.snd V.hom s
   let R : CommRingCat := Γ(Spec (.of Ω), ⊤)
   let A : CommRingCat := Γ(P, ⊤)
-  letI : Algebra R A := g.appTop.hom.toAlgebra
-  letI : Algebra R Ω := (Scheme.ΓSpecIso (.of Ω)).hom.hom.toAlgebra
-  letI : Module.Finite R A := (RingHom.finite_algebraMap).mp g.finite_appTop
+  let : Algebra R A := g.appTop.hom.toAlgebra
+  let : Algebra R Ω := (Scheme.ΓSpecIso (.of Ω)).hom.hom.toAlgebra
+  let : Module.Finite R A := (RingHom.finite_algebraMap).mp g.finite_appTop
   -- Lifts give sections of the actual pullback, hence algebra maps to Ω.
   let lift (t : Over.mk s ⟶ Over.mk V.hom) : Spec (.of Ω) ⟶ P :=
     pullback.lift t.left (𝟙 _) (by simpa using Over.w t)

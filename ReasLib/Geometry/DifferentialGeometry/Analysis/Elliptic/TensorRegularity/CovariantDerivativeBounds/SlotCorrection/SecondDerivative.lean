@@ -240,18 +240,6 @@ private lemma outputSlotChartKernel_iteratedFDeriv_two_continuousOn
     exact (h_eq hy).symm
   exact continuous_norm.comp_continuousOn h_iter_cont
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma pouTsupport_subset_goodSet (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      chartLeviCivitaGoodSet (I := I) α := by
-  intro b hb
-  have h_eq :=
-    DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_eq_extChartAt_source
-    (I := I) α
-  rw [h_eq, extChartAt_source_eq_chartAt_source (I := I)]
-  exact (chartAtlasPOU_isSubordinate I M) α hb
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma inputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
@@ -274,7 +262,7 @@ private lemma inputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
   have hK_sub : K_set ⊆ (chartAt H α).source :=
     (chartAtlasPOU_isSubordinate I M) α
   have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α :=
-    pouTsupport_subset_goodSet (I := I) α
+    Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α
   have hmaps : Set.MapsTo (extChartAt I α) K_set
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     fun b hb => ⟨b, hK_sub_good hb, rfl⟩
@@ -316,7 +304,7 @@ private lemma outputSlotChartKernel_iteratedFDeriv_two_uniform_on_pouTsupport
   have hK_sub : K_set ⊆ (chartAt H α).source :=
     (chartAtlasPOU_isSubordinate I M) α
   have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α :=
-    pouTsupport_subset_goodSet (I := I) α
+    Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α
   have hmaps : Set.MapsTo (extChartAt I α) K_set
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     fun b hb => ⟨b, hK_sub_good hb, rfl⟩

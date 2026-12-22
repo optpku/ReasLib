@@ -51,14 +51,14 @@ abbrev obj {n : ℕ} {K : Fin n → Type z}
 
 local instance (priority := 2000) selectedCoverHasColimitsOfShape
     (ι : Type z) [Finite ι] : HasColimitsOfShape (Discrete ι) (SheafOfModules.{w} R) := by
-  letI : HasFiniteColimits (PresheafOfModules.{w} R.obj) :=
+  let : HasFiniteColimits (PresheafOfModules.{w} R.obj) :=
     PresheafOfModules.Finite.hasFiniteColimits R.obj
-  letI : HasFiniteCoproducts (PresheafOfModules.{w} R.obj) :=
+  let : HasFiniteCoproducts (PresheafOfModules.{w} R.obj) :=
     hasFiniteCoproducts_of_hasFiniteColimits _
-  letI : HasColimitsOfShape (Discrete ι) (PresheafOfModules.{w} R.obj) :=
+  let : HasColimitsOfShape (Discrete ι) (PresheafOfModules.{w} R.obj) :=
     hasColimitsOfShape_discrete _ ι
   refine ⟨fun F => ?_⟩
-  letI : HasColimit (F ⋙ SheafOfModules.forget R) :=
+  let : HasColimit (F ⋙ SheafOfModules.forget R) :=
     HasColimitsOfShape.has_colimit _
   let e : F ≅ (F ⋙ SheafOfModules.forget R) ⋙
       PresheafOfModules.sheafification (𝟙 R.obj) :=

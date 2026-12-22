@@ -67,8 +67,6 @@ def homComparison (X M : C) :
     (𝟙_ C ⟶ M ⊗ dual X) → (X ⟶ M) :=
   fun s => uncurry' (s ≫ tensorComparison X M)
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The tensor comparison is natural in its target. -/
 @[stacks 08I2 "tensor comparison target naturality"]
 theorem tensorComparison_natural
@@ -91,8 +89,6 @@ theorem tensorComparison_natural
     BraidedCategory.braiding_naturality_left_assoc, Category.assoc]
   rw [← whiskerLeft_comp_assoc, hu, whiskerLeft_comp_assoc, hc]
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The tensor comparison is contravariantly natural in the object being dualized. -/
 @[stacks 08I2 "tensor comparison source naturality"]
 theorem tensorComparison_natural_source
@@ -209,8 +205,6 @@ def bottom (M X : C) :
     ((X ⟶ M) × (𝟙_ C ⟶ X)) → (𝟙_ C ⟶ M) :=
   fun p ↦ p.2 ≫ p.1
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- Pointwise form of the canonical dual-evaluation square. -/
 @[stacks 0FVB "closed-monoidal dual-evaluation pairing"]
 theorem commSq_apply
@@ -319,7 +313,7 @@ identity under the tensor-to-internal-Hom comparison. -/
 theorem eq_coevaluation_iff
     (X : C) [IsIso (tensorIhomUnitToEnd X)] (η : 𝟙_ C ⟶ X ⊗ dual X) :
     η = coevaluation X ↔ η ≫ tensorComparison X X = curry' (𝟙 X) := by
-  letI := isIso_tensorComparison_self X
+  let := isIso_tensorComparison_self X
   rw [← coevaluation_comp_tensorComparison X, cancel_mono]
 
 /-- The canonical coevaluation is the unique map corresponding to the identity under the

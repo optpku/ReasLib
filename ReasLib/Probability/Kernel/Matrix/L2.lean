@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Function.L2
 public import ReasLib.Probability.Kernel.L2
 public import ReasLib.Probability.Kernel.Matrix.Integral
 public import ReasLib.Probability.Kernel.Matrix.Reversibility
@@ -73,7 +74,7 @@ private theorem innerSingletonTransition_eq_weightedKernelMass
     -- Proof comment: restricting to the singleton `{x}` turns the row-average into a constant.
     intro z hz
     simp at hz
-    simpa [g, hz]
+    simp [g, hz]
   have hvalue : g x = (p x y).toReal := by
     -- Proof comment: integrating the singleton indicator against the row kernel at `x` is just
     -- the singleton mass `p x y`, viewed in `ℝ`.
@@ -85,8 +86,7 @@ private theorem innerSingletonTransition_eq_weightedKernelMass
     have hInt :
         (∫ t, ({y} : Set E).indicator (fun _ ↦ (1 : ℝ)) t ∂ discreteMatrixKernel p x) =
           (discreteMatrixKernel p x).real ({y} : Set E) := by
-      simpa using
-        (MeasureTheory.integral_indicator_one (measurableSet_singleton y))
+      simp
     rw [hInt]
     simpa [Measure.real_def] using congrArg ENNReal.toReal hsingletonMass
   have hpxy_ne : p x y ≠ ∞ := hp.entry_ne_top x y
@@ -106,8 +106,7 @@ private theorem innerSingletonTransition_eq_weightedKernelMass
       rw [MeasureTheory.setIntegral_const, smul_eq_mul]
     _ = π.real ({x} : Set E) * (p x y).toReal := by rw [hvalue]
     _ = (p x y * π ({x} : Set E)).toReal := by
-      simpa [Measure.real_def, ENNReal.toReal_mul, hpxy_ne, (hπ_finite x).ne, mul_comm,
-        mul_left_comm, mul_assoc]
+      simp [Measure.real_def, ENNReal.toReal_mul, mul_comm]
 
 /-- A self-adjoint `L²(π)` realization of a stochastic matrix kernel on a countable discrete
 space with finite singleton masses gives the detailed-balance identities
@@ -247,7 +246,7 @@ private theorem rowSquareSummable_of_memLp_of_singleton_pos
         ≤ (π.real ({y} : Set E) / π.real ({x} : Set E)) * (φ y) ^ 2 := by
             exact mul_le_mul_of_nonneg_right hweight_bound hsq_nonneg
       _ = (π.real ({x} : Set E))⁻¹ * (π.real ({y} : Set E) * (φ y) ^ 2) := by
-            simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+            simp [div_eq_mul_inv, mul_left_comm, mul_comm]
   have hscaled :
       Summable (fun y : E ↦
         (π.real ({x} : Set E))⁻¹ * (π.real ({y} : Set E) * (φ y) ^ 2)) :=
@@ -269,7 +268,7 @@ private theorem rowSummable_of_memLp_of_singleton_pos
       Summable (fun y : E ↦ (p x y).toReal * (φ y) ^ 2) :=
     rowSquareSummable_of_memLp_of_singleton_pos hp hπ_finite hbal hπx hφ
   have hrow_ne_top : ∑' y : E, p x y ≠ ∞ := by
-    simpa [hp x]
+    simp [hp x]
   have hrow :
       Summable (fun y : E ↦ (p x y).toReal) :=
     ENNReal.summable_toReal hrow_ne_top
@@ -323,6 +322,7 @@ private theorem ae_nonzero_singletonMass
     simpa [s] using hzero
   exact hs_ae.mono fun x hx ↦ by simpa [s] using hx
 
+omit [DiscreteMeasurableSpace E] in
 /-- If two functions agree `π`-a.e., then they agree at every state
 whose singleton mass under `π` is positive. -/
 private theorem eq_of_aeEq_of_singletonMass_ne_zero
@@ -337,9 +337,10 @@ private theorem eq_of_aeEq_of_singletonMass_ne_zero
     refine measure_mono_null ?_ hnull
     intro z hz
     simp at hz
-    simpa [hz, hne]
+    simp [hz, hne]
   exact hπx hxnull
 
+omit [DiscreteMeasurableSpace E] in
 /-- Under detailed balance, transitions from positive-mass states to zero-mass states vanish. -/
 private theorem discreteMatrixKernel_entry_eq_zero_of_singletonMass_eq_zero
     {p : E → E → ℝ≥0∞} {π : Measure E}
@@ -460,7 +461,7 @@ private theorem weightedEdgeSquareSeries_eq_sourceSquareSeries
       ∀ y : E, ∑' x : E, edge (x, y) = π.real ({y} : Set E) * (φ y) ^ 2 := by
     intro y
     have hrow_ne_top : ∑' x : E, p y x ≠ ∞ := by
-      simpa [hp y]
+      simp [hp y]
     have hrow :
         Summable (fun x : E ↦ (p y x).toReal) :=
       ENNReal.summable_toReal hrow_ne_top
@@ -494,7 +495,7 @@ private theorem weightedEdgeSquareSeries_eq_sourceSquareSeries
     · constructor
       · intro y
         have hrow_ne_top : ∑' x : E, p y x ≠ ∞ := by
-          simpa [hp y]
+          simp [hp y]
         have hrow :
             Summable (fun x : E ↦ (p y x).toReal) :=
           ENNReal.summable_toReal hrow_ne_top
@@ -659,22 +660,6 @@ private theorem weightedSquare_discreteMatrixKernelAveraging_le_of_reversible
       ∑' x : E, π.real ({x} : Set E) * (avgFun x) ^ 2 ≤ ∑' x : E, rowSq x := havg_le_rowSq
       _ = ∑' y : E, π.real ({y} : Set E) * (φ y) ^ 2 := hrowSqEq
 
-/-- The square of the `L²(π)` norm of a real representative is the integral of its pointwise square. -/
-private theorem toLpNormSqEqIntegralSq
-    {π : Measure E} {φ : E → ℝ} (hφ : MemLp φ 2 π) :
-    ‖hφ.toLp φ‖ ^ 2 = ∫ x, (φ x) ^ 2 ∂π := by
-  -- Proof comment: rewrite the `L²` norm through the inner product of the class with itself, then
-  -- collapse the pointwise inner product on `ℝ` to an ordinary square.
-  calc
-    ‖hφ.toLp φ‖ ^ 2 = inner ℝ (hφ.toLp φ) (hφ.toLp φ) := by simp
-    _ = ∫ x, φ x * φ x ∂π := by
-          rw [MeasureTheory.L2.inner_def]
-          apply integral_congr_ae
-          filter_upwards [hφ.coeFn_toLp, hφ.coeFn_toLp] with x hx hy
-          simpa [hx, hy, pow_two]
-    _ = ∫ x, (φ x) ^ 2 ∂π := by
-          simp [sq]
-
 /-- A reversible stochastic matrix averages a square-integrable representative to another
 square-integrable function with at most the original `L²(π)` norm. -/
 private theorem discreteMatrixKernelAveraging_memLp_norm_le_of_reversible
@@ -712,7 +697,7 @@ private theorem discreteMatrixKernelAveraging_memLp_norm_le_of_reversible
     -- Proof comment: expand the square norm into the discrete singleton-mass weighted series.
     calc
       ‖havg.toLp avgFun‖ ^ 2 = ∫ x, (avgFun x) ^ 2 ∂π :=
-        toLpNormSqEqIntegralSq havg
+        MeasureTheory.L2.toLp_norm_sq_eq_integral_sq havg
       _ = ∑' x : E, π.real ({x} : Set E) • (avgFun x) ^ 2 := by
             simpa using (MeasureTheory.integral_countable hsqIntegrable)
       _ = ∑' x : E, π.real ({x} : Set E) * (avgFun x) ^ 2 := by
@@ -723,7 +708,7 @@ private theorem discreteMatrixKernelAveraging_memLp_norm_le_of_reversible
     -- Proof comment: the source `L²(π)` norm has the same discrete square expansion.
     calc
       ‖hφ.toLp φ‖ ^ 2 = ∫ x, (φ x) ^ 2 ∂π :=
-        toLpNormSqEqIntegralSq hφ
+        MeasureTheory.L2.toLp_norm_sq_eq_integral_sq hφ
       _ = ∑' x : E, π.real ({x} : Set E) • (φ x) ^ 2 := by
             simpa using (MeasureTheory.integral_countable hφSqIntegrable)
       _ = ∑' x : E, π.real ({x} : Set E) * (φ x) ^ 2 := by
@@ -810,6 +795,7 @@ private theorem discreteMatrixKernelAveraging_smul_ae_of_reversible
     integrable_discreteMatrixKernel_of_summable_norm hp (fun y ↦ (f : E → ℝ) y) x hfabs
   rw [havgx, integral_const_mul]
 
+omit [DiscreteMeasurableSpace E] in
 /-- Taking `toReal` turns singleton detailed balance into an equality
 of the real-valued edge weights used in the `L²(π)` symmetry argument. -/
 private theorem singletonBalance_toReal
@@ -856,7 +842,7 @@ private theorem weightedEdgeSummable_of_reversible
     · constructor
       · intro x
         have hrow_ne_top : ∑' y : E, p x y ≠ ∞ := by
-          simpa [hp x]
+          simp [hp x]
         have hrow :
             Summable (fun y : E ↦ (p x y).toReal) :=
           ENNReal.summable_toReal hrow_ne_top
@@ -868,7 +854,7 @@ private theorem weightedEdgeSummable_of_reversible
       · refine hgsqSource.congr ?_
         intro x
         have hrow_ne_top : ∑' y : E, p x y ≠ ∞ := by
-          simpa [hp x]
+          simp [hp x]
         have hrow :
             Summable (fun y : E ↦ (p x y).toReal) :=
           ENNReal.summable_toReal hrow_ne_top
@@ -924,7 +910,7 @@ private theorem weightedEdgeSummable_of_reversible
       _ = (1 / 2 : ℝ) *
             ((((p z.1 z.2).toReal * π.real ({z.1} : Set E)) * (((f : E → ℝ) z.2) ^ 2)) +
               (((p z.1 z.2).toReal * π.real ({z.1} : Set E)) * (g z.1) ^ 2)) := by
-            simp [a, b, w, mul_assoc, mul_left_comm, mul_comm]
+            simp [a, b, w, mul_left_comm, mul_comm]
   exact Summable.of_nonneg_of_le (fun z ↦ by positivity) hbound hmajorant
 
 /-- Every `L²(π)` realization of the reversible discrete kernel

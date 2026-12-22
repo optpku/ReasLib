@@ -82,14 +82,14 @@ theorem fiber_ringKrullDim_eq_zero :
     ∀ p : PrimeSpectrum (MvPolynomial (Fin (m + k)) R),
       Nonempty (PrimeSpectrum (p.asIdeal.Fiber (MvPolynomial (Fin m ⊕ Fin k) R))) →
         ringKrullDim (p.asIdeal.Fiber (MvPolynomial (Fin m ⊕ Fin k) R)) = 0 := by
-  letI := (map R m k).toAlgebra
+  let := (map R m k).toAlgebra
   intro p hp
-  letI : Module.Finite (MvPolynomial (Fin (m + k)) R)
+  let : Module.Finite (MvPolynomial (Fin (m + k)) R)
       (MvPolynomial (Fin m ⊕ Fin k) R) :=
     (RingHom.finite_algebraMap).mp (map_finite R m k)
-  letI : Module.Finite p.asIdeal.ResidueField
+  let : Module.Finite p.asIdeal.ResidueField
       (p.asIdeal.Fiber (MvPolynomial (Fin m ⊕ Fin k) R)) := inferInstance
-  letI : Nontrivial (p.asIdeal.Fiber (MvPolynomial (Fin m ⊕ Fin k) R)) :=
+  let : Nontrivial (p.asIdeal.Fiber (MvPolynomial (Fin m ⊕ Fin k) R)) :=
     PrimeSpectrum.nonempty_iff_nontrivial.mp hp
   exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp <|
     (Module.finite_iff_krullDimLE_zero p.asIdeal.ResidueField
@@ -102,8 +102,8 @@ theorem exists_presentation :
     ∃ P : Algebra.Presentation (MvPolynomial (Fin (m + k)) R)
         (MvPolynomial (Fin m ⊕ Fin k) R) (Fin (m + k)) (Fin (m + k)),
       P.IsRelativeGlobalCompleteIntersection := by
-  letI := (map R m k).toAlgebra
-  letI := (MvPolynomial.universalFactorizationMap R (m + k) m k rfl).toAlgebra
+  let := (map R m k).toAlgebra
+  let := (MvPolynomial.universalFactorizationMap R (m + k) m k rfl).toAlgebra
   let P₀ : Algebra.Presentation (MvPolynomial (Fin (m + k)) R)
       (MvPolynomial (Fin m ⊕ Fin k) R) (Fin m ⊕ Fin k) (Fin (m + k)) :=
     ((MvPolynomial.universalFactorizationMapPresentation R (m + k) m k rfl).toPresentation).ofAlgEquiv
@@ -134,7 +134,7 @@ theorem isRelativeGlobalCompleteIntersection :
   change @Algebra.IsRelativeGlobalCompleteIntersection
     (MvPolynomial (Fin (m + k)) R) (MvPolynomial (Fin m ⊕ Fin k) R) _ _
       (map R m k).toAlgebra
-  letI := (map R m k).toAlgebra
+  let := (map R m k).toAlgebra
   obtain ⟨P, hP⟩ := exists_presentation R m k
   exact { exists_presentation := ⟨m + k, m + k, P, hP⟩ }
 

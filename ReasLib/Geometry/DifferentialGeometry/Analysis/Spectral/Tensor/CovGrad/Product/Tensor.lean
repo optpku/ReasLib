@@ -12,9 +12,7 @@ open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -26,7 +24,6 @@ namespace TensorSpectral
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -239,7 +236,6 @@ noncomputable def unitModelProdSection (g : SmoothRiemannianMetric I M) {p q : �
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
       (E := (TangentSpace I : M → Type _)) ∞ (unitModelProdField (I := I) g S T)
   hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -510,58 +506,51 @@ private lemma toModel_tensor0SIntrinsicChartCLM_prodUnitEval_self (g : SmoothRie
         factor_chartPullback_self (I := I) g S x, factor_chartPullback_self (I := I) g T x]
   exact add_comm _ _
 
-private lemma fin_castAdd_ne_natAdd (p q : ℕ) (j : Fin p) (k : Fin q) :
-    Fin.castAdd q j ≠ Fin.natAdd p k := by
-  intro h
-  have hv := congrArg Fin.val h
-  simp only [Fin.castAdd, Fin.castLE, Fin.natAdd] at hv
-  omega
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma localSlotCLM_castAdd_castAdd {b : M} (p q : ℕ) (k₀ : Fin p)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin p) :
-    localSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ (Fin.castAdd q j) =
-      localSlotCLM (I := I) p k₀ Φ j := by
+    DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ (Fin.castAdd q j) =
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) p k₀ Φ j := by
   by_cases hj : j = k₀
   · subst hj
-    rw [localSlotCLM_self, localSlotCLM_self]
-  · rw [localSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ
+    rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self, DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self]
+  · rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ
         (by intro h; exact hj (Fin.castAdd_injective p q h)),
-      localSlotCLM_other (I := I) p k₀ Φ hj]
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) p k₀ Φ hj]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma localSlotCLM_castAdd_natAdd {b : M} (p q : ℕ) (k₀ : Fin p)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin q) :
-    localSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ (Fin.natAdd p j) =
+    DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ (Fin.natAdd p j) =
       ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  rw [localSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ]
+  rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) (p + q) (Fin.castAdd q k₀) Φ]
   intro h
-  exact absurd h.symm (fin_castAdd_ne_natAdd p q k₀ j)
+  exact absurd h.symm (Fin.Internal.castAdd_ne_natAdd k₀ j)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma localSlotCLM_natAdd_castAdd {b : M} (p q : ℕ) (k₀ : Fin q)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin p) :
-    localSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ (Fin.castAdd q j) =
+    DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ (Fin.castAdd q j) =
       ContinuousLinearMap.id ℝ (TangentSpace I b) := by
-  rw [localSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ]
+  rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ]
   intro h
-  exact absurd h (fin_castAdd_ne_natAdd p q j k₀)
+  exact absurd h (Fin.Internal.castAdd_ne_natAdd j k₀)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma localSlotCLM_natAdd_natAdd {b : M} (p q : ℕ) (k₀ : Fin q)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (j : Fin q) :
-    localSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ (Fin.natAdd p j) =
-      localSlotCLM (I := I) q k₀ Φ j := by
+    DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ (Fin.natAdd p j) =
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) q k₀ Φ j := by
   by_cases hj : j = k₀
   · subst hj
-    rw [localSlotCLM_self, localSlotCLM_self]
-  · rw [localSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ
+    rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self, DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self]
+  · rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) (p + q) (Fin.natAdd p k₀) Φ
         (by intro h; exact hj (Fin.natAdd_injective q p h)),
-      localSlotCLM_other (I := I) q k₀ Φ hj]
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other (I := I) q k₀ Φ hj]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -575,7 +564,7 @@ private lemma toModel_chartTensor0SSlotCorrection_prodUnitEval_apply
       Bundle.continuousMultilinearMap.modelProduct (𝕜 := ℝ) (F := E) p q
         (unitModel (I := I) (M := M) g p S x) (unitModel (I := I) (M := M) g q T x)
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) (p + q) k
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
   classical
@@ -590,12 +579,12 @@ private lemma toModel_chartTensor0SSlotCorrection_prodUnitEval_apply
         exact Tensor0SSpace.toModel_apply_model_vector _ m
     _ = (prodUnitEval (I := I) g S T x :
           ContinuousMultilinearMap ℝ (fun _ : Fin (p + q) => TangentSpace I x) ℝ)
-          (fun i => localSlotCLM (I := I) (p + q) k
+          (fun i => DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))) := h2
     _ = Tensor0SSpace.toModel (prodUnitEval (I := I) g S T x)
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (localSlotCLM (I := I) (p + q) k
+            (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) k
               (chartLeviCivitaParallelCLM (I := I) g x x X) i
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
         rw [Tensor0SSpace.toModel_apply_model_vector]
@@ -611,7 +600,7 @@ private lemma toModel_chartTensor0SSlotCorrection_factorUnitEval_apply
         (chartTensor0SSlotCorrection (I := I) p g x (factorUnitEval (I := I) g S) X x k) m =
       unitModel (I := I) (M := M) g p S x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) p k
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) p k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
   classical
@@ -626,12 +615,12 @@ private lemma toModel_chartTensor0SSlotCorrection_factorUnitEval_apply
         exact Tensor0SSpace.toModel_apply_model_vector _ m
     _ = (factorUnitEval (I := I) g S x :
           ContinuousMultilinearMap ℝ (fun _ : Fin p => TangentSpace I x) ℝ)
-          (fun i => localSlotCLM (I := I) p k
+          (fun i => DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) p k
             (chartLeviCivitaParallelCLM (I := I) g x x X) i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i))) := h2
     _ = Tensor0SSpace.toModel (factorUnitEval (I := I) g S x)
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-            (localSlotCLM (I := I) p k
+            (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) p k
               (chartLeviCivitaParallelCLM (I := I) g x x X) i
               ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) := by
         rw [Tensor0SSpace.toModel_apply_model_vector]
@@ -693,17 +682,17 @@ private lemma toModel_chartTensor0SSlotCorrection_sum_prodUnitEval (g : SmoothRi
   congr 1
   · refine Finset.sum_congr rfl (fun k₀ _ => ?_)
     have hSarg : ((fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) ∘
           Fin.castAdd q) =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) p k₀ Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) p k₀ Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
               (m (Fin.castAdd q i))))) := by
       funext j
       rw [Function.comp_apply, localSlotCLM_castAdd_castAdd (I := I) p q k₀ Φ j]
     have hTarg : ((fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.castAdd q k₀) Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) ∘
           Fin.natAdd p) = (fun i => m (Fin.natAdd p i)) := by
       funext j
@@ -713,18 +702,18 @@ private lemma toModel_chartTensor0SSlotCorrection_sum_prodUnitEval (g : SmoothRi
     simp only [Function.comp_def]
   · refine Finset.sum_congr rfl (fun k₀ _ => ?_)
     have hSarg : ((fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) ∘
           Fin.castAdd q) = (fun i => m (Fin.castAdd q i)) := by
       funext j
       rw [Function.comp_apply, localSlotCLM_natAdd_castAdd (I := I) p q k₀ Φ j]
       exact ContinuousLinearEquiv.apply_symm_apply _ _
     have hTarg : ((fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) (p + q) (Fin.natAdd p k₀) Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)))) ∘
           Fin.natAdd p) =
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (localSlotCLM (I := I) q k₀ Φ i
+          (DifferentialGeometry.Tensor0SBundle.tangentSlotCLM (I := I) q k₀ Φ i
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
               (m (Fin.natAdd p i))))) := by
       funext j

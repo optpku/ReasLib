@@ -34,9 +34,7 @@ variable {ι : Type u} [Fintype ι] [DecidableEq ι] {Ei : ι → Type v}
 variable [∀ i, NormedAddCommGroup (Ei i)] [∀ i, InnerProductSpace ℝ (Ei i)]
 
 -- Local instance justification (noncanonical choice): raw-tuple derivatives use the transported ℓ² seminorm.
-local instance (priority := 2000) coordinateUpdateRawTupleSeminormedAddCommGroup
-    : SeminormedAddCommGroup ((i : ι) → Ei i) :=
-  rawTupleNormedAddCommGroup.toSeminormedAddCommGroup
+attribute [local instance 2000] rawTupleSeminormedAddCommGroup
 
 -- Local instance justification (noncanonical choice): the gradient uses the transported ℓ² norm and pairing.
 attribute [local instance 2000] rawTupleNormedAddCommGroup rawTupleNormedSpace

@@ -350,7 +350,7 @@ include admm admm_kkt in private lemma Φ_isdescending_inequ7  (htau : 1 < τ ):
    have h := (Φ_isdescending (admm := admm) (admm_kkt := admm_kkt)) n
    simp only [ADMM.Proof.Φ, ADMM.Proof.Ψ,
      τ_min1_2 (admm := admm) htau, τ_min2_2 (admm := admm) htau,
-     τ_min3_2 (admm := admm) htau, one_mul] at h
+     τ_min3_2 (admm := admm) htau] at h
    have hr := (Φ_isdescending_eq3 (admm := admm) (admm_kkt := admm_kkt)) n
    have hn := norm_comm A₂ (x₂ n) (x₂ (n+1))
    rw [hr, ←hn]

@@ -50,7 +50,7 @@ in `NP` admits a polynomial-time many-one reduction to `Q` preserving the correc
 abbrev isNPComplete (Q : DecisionProblem) : Prop := DecisionProblem.IsNPComplete Q
 
 /-- Expanding `Q.isNPComplete` exposes its `NP` membership and universal many-one reduction components. -/
-theorem isNPComplete_spec (Q : DecisionProblem) :
+theorem isNPComplete_iff (Q : DecisionProblem) :
     Q.isNPComplete ↔ Q.inNP ∧ ∀ D : DecisionProblem, D.inNP → Nonempty (PolynomialTimeManyOneReduction D Q) := by
   constructor
   · intro hQ
@@ -76,11 +76,6 @@ theorem isNPComplete_def (Q : DecisionProblem) :
     exact ⟨hQ.inNP, hQ.isNPHard⟩
   · rintro ⟨h_inNP, h_isNPHard⟩
     exact IsNPComplete.ofParts h_inNP h_isNPHard
-
-/-- `Q.isNPComplete` means that `Q` lies in `NP` and every decision problem in `NP` polynomial-time many-one reduces to `Q`. -/
-theorem isNPComplete_iff (Q : DecisionProblem) :
-    Q.isNPComplete ↔ Q.inNP ∧ ∀ D : DecisionProblem, D.inNP → Nonempty (PolynomialTimeManyOneReduction D Q) := by
-  exact isNPComplete_spec Q
 
 /-- Any NP-complete decision problem is NP-hard when viewed as a computational problem. -/
 theorem isNPHard_of_isNPComplete {Q : DecisionProblem} :

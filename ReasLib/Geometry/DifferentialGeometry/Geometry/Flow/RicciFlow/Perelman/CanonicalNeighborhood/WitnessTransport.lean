@@ -27,8 +27,6 @@ universe u uE uH
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
-
-
 def witnessLambda (eps : ℝ) : ℝ := (1 - eps)⁻¹
 
 theorem one_le_witnessLambda {eps : ℝ} (h0 : 0 ≤ eps) (h1 : eps < 1) :
@@ -108,9 +106,6 @@ variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
-
-
 def sourceOpen (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     TopologicalSpace.Opens N :=
   ⟨F.source, F.open_source⟩
@@ -139,8 +134,6 @@ theorem openPullbackMetric_inner
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y v,
     PartialDiffeomorph.mfderiv_toOpensDiffeo F hU y w]
   rfl
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N]
   [BoundarylessManifold I N] in
@@ -210,7 +203,6 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
 theorem sourceOpen_subset (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     (sourceOpen (I := I) F : Set N) ⊆ F.source := subset_rfl
 
-
 def witnessModelMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞))
     (h : ℝ → SmoothRiemannianMetric I N) (s : ℝ) :
     SmoothRiemannianMetric I (sourceOpen (I := I) F) :=
@@ -223,9 +215,7 @@ def witnessPullbackMetric (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)
 
 def witnessWindow (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) (eps : ℝ)
     (h : ℝ → SmoothRiemannianMetric I N) (p : N) : Set (sourceOpen (I := I) F) :=
-  Subtype.val ⁻¹' riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps)
-
-
+  Subtype.val ⁻¹' riemannianClosedBallOf (I := I) (h 0) p (Real.invSqrt eps)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in
@@ -240,7 +230,7 @@ theorem modelComparison_metricUniformEquivalentOn
       (witnessLambda eps) := by
   refine ⟨one_le_witnessLambda heps0 heps1, ?_⟩
   intro y hy v
-  have hmem : (y : N) ∈ riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps) := hy
+  have hmem : (y : N) ∈ riemannianClosedBallOf (I := I) (h 0) p (Real.invSqrt eps) := hy
   obtain ⟨hlow, hhigh⟩ := C.metric_equivalence s hs (y : N) hmem v
   have hpb : (witnessPullbackMetric (I := I) F ghat s).inner y v v =
       C.pullback s (y : N) (fun _ => v) := by
@@ -286,7 +276,7 @@ theorem modelComparison_metricCovDerivOrderBoundOn
       (witnessPullbackMetric (I := I) F ghat s) (witnessModelMetric (I := I) F h s) eps := by
   obtain ⟨b, rfl⟩ : ∃ b : ℕ, a = b + 1 := ⟨a - 1, by omega⟩
   intro y hy
-  have hmem : (y : N) ∈ riemannianClosedBallOf (I := I) (h 0) p (modelRadius eps) := hy
+  have hmem : (y : N) ∈ riemannianClosedBallOf (I := I) (h 0) p (Real.invSqrt eps) := hy
   have hP : ∀ z : (sourceOpen (I := I) F), ∀ slots : Fin 2 → TangentSpace I (z : N),
       C.pullback s (z : N) slots =
         (ghat s).inner ((F : N → M) (z : N))
@@ -304,9 +294,7 @@ theorem modelComparison_metricCovDerivOrderBoundOn
   rw [hfield]
   exact hclose
 
-
-
-private theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
+protected theorem Internal.sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
     Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
   have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
@@ -388,7 +376,7 @@ theorem modelComparison_riemannOp_sub_norm_le
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y v v) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y u u) :=
-  sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps0.le (by linarith))
+  Internal.sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps0.le (by linarith))
     (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _)
     (metricSelfNonneg (I := I) _ _ _)
     (modelComparison_riemannOp_sub_sq_le (I := I) heps0 heps1 C hs hy v w u)
@@ -454,7 +442,7 @@ theorem modelComparison_riemannOp_norm_le
   have hRhb : Real.sqrt (hU.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
         Real.sqrt (hU.inner y u u) := by
-    refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (metricSelfNonneg (I := I) _ _ _)
+    refine Internal.sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (metricSelfNonneg (I := I) _ _ _)
       (metricSelfNonneg (I := I) _ _ _) (metricSelfNonneg (I := I) _ _ _) ?_
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u
@@ -495,8 +483,6 @@ theorem modelComparison_riemannOp_norm_le
           Real.sqrt (pb.inner y u u) := by
         rw [← hr4]
         ring
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace N] in
 theorem openPullbackMetric_scalar
@@ -588,8 +574,6 @@ theorem modelComparison_ricciTensor_sub_le
           Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
-
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M]
   [BoundarylessManifold I M] [SigmaCompactSpace N] [BoundarylessManifold I N] in

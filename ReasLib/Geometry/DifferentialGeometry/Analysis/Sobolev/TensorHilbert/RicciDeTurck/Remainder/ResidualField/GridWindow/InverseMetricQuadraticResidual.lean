@@ -861,12 +861,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_grid
   choose SW hSW_nn hSW using hSW_ex
   set Cq : ℕ → ℝ := fun n => K n *
     ∑ j₁ ∈ Finset.range (n + 1), ∑ j₂ ∈ Finset.range (n + 1 - j₁),
-      CA j₁ * CA j₂ * Combinatorics.windowPairCellCount (j₁ + 2) (j₂ + 2) with hCq_def
+      CA j₁ * CA j₂ * Combinatorics.antidiagonalTuplePairCount (j₁ + 2) (j₂ + 2) with hCq_def
   have hCq_nn : ∀ n, 0 ≤ Cq n := by
     intro n
     refine mul_nonneg (hK_nn n) (Finset.sum_nonneg fun j₁ _ => Finset.sum_nonneg fun j₂ _ => ?_)
     exact mul_nonneg (mul_nonneg (hCA_nn j₁) (hCA_nn j₂))
-      (Combinatorics.windowPairCellCount_nonneg _ _)
+      (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
   refine ⟨fun i => (1 / 2 : ℝ) * Cq i +
       (1 / 2 : ℝ) * (diagonalGridGrowthFactor (E := E) i * (∑ i' ∈ Finset.range (i + 1), Cq i') *
         (∑ l ∈ Finset.range (i + 1), SW l)), ?_, ?_⟩
@@ -911,7 +911,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_grid
               ((iteratedCovGrad (I := I) g₀ 1 2 j₂
                 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) ≤
           (∑ j₁ ∈ Finset.range (n + 1), ∑ j₂ ∈ Finset.range (n + 1 - j₁),
-            CA j₁ * CA j₂ * Combinatorics.windowPairCellCount (j₁ + 2) (j₂ + 2)) * W := by
+            CA j₁ * CA j₂ * Combinatorics.antidiagonalTuplePairCount (j₁ + 2) (j₂ + 2)) * W := by
         rw [Finset.sum_mul]
         refine Finset.sum_le_sum fun j₁ hj₁ => ?_
         rw [Finset.sum_mul]
@@ -943,18 +943,18 @@ theorem riemannianFiberNormSq_iteratedCovGrad_gInvDiffQuadResidualInputSymm_grid
                 (Combinatorics.boundedFactorGridWindow_mono b hb_nn (by omega) (le_refl _))
                 (Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _)
                 (Combinatorics.boundedFactorGridWindow_nonneg b hb_nn _ _)
-          _ ≤ (CA j₁ * CA j₂) * (Combinatorics.windowPairCellCount (j₁ + 2) (j₂ + 2) *
+          _ ≤ (CA j₁ * CA j₂) * (Combinatorics.antidiagonalTuplePairCount (j₁ + 2) (j₂ + 2) *
                 Combinatorics.boundedFactorGridWindow b (i + 1) ((j₁ + 2) + (j₂ + 2) - 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCA_nn j₁) (hCA_nn j₂))
               exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn (i + 1) (j₁ + 2)
                 (j₂ + 2) (by omega) (by omega)
-          _ ≤ (CA j₁ * CA j₂) * (Combinatorics.windowPairCellCount (j₁ + 2) (j₂ + 2) * W) := by
+          _ ≤ (CA j₁ * CA j₂) * (Combinatorics.antidiagonalTuplePairCount (j₁ + 2) (j₂ + 2) * W) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCA_nn j₁) (hCA_nn j₂))
               refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
               rw [hW_def]
               exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = CA j₁ * CA j₂ * Combinatorics.windowPairCellCount (j₁ + 2) (j₂ + 2) * W := by
+          _ = CA j₁ * CA j₂ * Combinatorics.antidiagonalTuplePairCount (j₁ + 2) (j₂ + 2) * W := by
               ring
       refine le_trans (mul_le_mul_of_nonneg_left hsum (hK_nn n)) (le_of_eq ?_)
       simp only [hCq_def]

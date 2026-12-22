@@ -146,7 +146,7 @@ theorem prox_cubic_norm_penalty_eq_piecewise (lam : ℝ) (hlam : 0 < lam) (x : E
   by_cases hE : Subsingleton E
   ·
     -- Local instance justification (proof-local temporary data): branch hypothesis supplies the required ambient instance.
-    letI : Subsingleton E := hE
+    let : Subsingleton E := hE
     have hx0 : x = 0 := Subsingleton.elim x 0
     -- In a subsingleton space, every proximal set is forced to be `{0}`.
     have hprox0 : prox[cubic_norm_penalty lam] (0 : E) = {(0 : E)} := by
@@ -171,7 +171,7 @@ theorem prox_cubic_norm_penalty_eq_piecewise (lam : ℝ) (hlam : 0 < lam) (x : E
       _ = {u : E | ‖u‖ ∈ prox[nonnegative_cubic_penalty lam] 0} := hvector0.symm
   ·
     -- Local instance justification (proof-local temporary data): negated branch supplies the required ambient instance.
-    letI : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
+    let : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
     have hpiece :=
       prox_norm_composition_eq_piecewise
         (nonnegative_cubic_penalty lam)
@@ -227,4 +227,3 @@ theorem mem_prox_cubic_norm_penalty_of_ne_zero_iff
 end ProximalFormula
 
 end
-

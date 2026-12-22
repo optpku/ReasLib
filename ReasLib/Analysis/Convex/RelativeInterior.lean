@@ -223,6 +223,7 @@ theorem Convex.zero_mem_strongRelativeInterior_of_eq_neg_of_span_closed {C : Set
   exact (ConvexCone.coe_hull_eq_span_of_eq_neg hC_nonempty hC_convex hC_symmetric).trans
     (congrArg (fun S : Submodule ℝ E => (S : Set E)) hclosure.symm)
 
+omit [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul ℝ E] in
 /-- A convex set contains the origin if it contains a point whose negative lies in its
 convex-cone hull. -/
 private theorem zero_mem_of_mem_and_neg_mem_cone {S : Set E} (hS : Convex ℝ S) {y : E}

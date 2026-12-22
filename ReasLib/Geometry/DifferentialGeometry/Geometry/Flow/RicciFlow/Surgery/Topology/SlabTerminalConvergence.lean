@@ -153,6 +153,20 @@ def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.endpo
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 
+namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem exists_incomingSlab_terminalLimitMetric (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (a : ℝ) :
+    ∃ b : ℝ, a < b ∧ ∃ G : P.IncomingSlab a b,
+      Nonempty G.TerminalLimitMetric ∧ G.flow.base.metric a = g := by
+  obtain ⟨b, hab, S, hinit⟩ := exists_closedSlab_of_metric P g a
+  exact ⟨b, hab, S.restrictIncoming le_rfl hab le_rfl,
+    ⟨S.endpointTerminalLimitMetric P⟩, hinit⟩
+
+end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
 
 open DifferentialGeometry.Topology.ClosedOrientedManifold

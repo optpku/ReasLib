@@ -286,7 +286,7 @@ also satisfies the Lindeberg condition. The finite higher moment gives entrywise
 integrability, and the rowwise bound gives convergence of the truncated second moments. -/
 theorem satisfiesLindebergCondition
     {A : RealRandomVariableArray Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
-    (hA : A.SatisfiesLyapunovCondition μ) :
+    [hA : A.SatisfiesLyapunovCondition μ] :
     A.SatisfiesLindebergCondition μ := by
   rcases hA.exists_delta with ⟨δ, hδ, _, hLyap⟩
   refine
@@ -333,12 +333,7 @@ theorem satisfiesLindebergCondition
   simpa only [u, ENNReal.toReal_ofReal (hLindeberg_nonneg _)] using
     (ENNReal.tendsto_toReal_zero_iff hu_finite).2 hu_tendsto
 
-/-- The Lyapunov condition supplies the Lindeberg condition for the same array and probability
-measure. -/
-instance instSatisfiesLindebergCondition
-    {A : RealRandomVariableArray Ω} {μ : Measure Ω} [IsProbabilityMeasure μ]
-    [hA : A.SatisfiesLyapunovCondition μ] : A.SatisfiesLindebergCondition μ :=
-  hA.satisfiesLindebergCondition
+attribute [instance] satisfiesLindebergCondition
 
 end SatisfiesLyapunovCondition
 

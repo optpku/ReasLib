@@ -81,8 +81,7 @@ theorem binary_one_hot_selector
   let rest : ℤ := Finset.sum (Finset.univ.erase j) fun t : Fin k ↦ δ t
   have hsplit : rest + δ j = ∑ t : Fin k, δ t := by
     unfold rest
-    simpa [add_comm] using
-      (Finset.sum_erase_add (fun t : Fin k ↦ δ t) (Finset.mem_univ j))
+    simp [add_comm]
   have hrest_zero : rest = 0 := by
     rw [hδ_sum] at hsplit
     rw [hj_one] at hsplit

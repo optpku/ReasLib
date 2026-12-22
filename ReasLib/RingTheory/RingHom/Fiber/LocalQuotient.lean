@@ -66,13 +66,13 @@ noncomputable instance localClosedFiberAtIsLocalRing (q : PrimeSpectrum S) :
     IsLocalRing (localClosedFiberAt R S q) := by
   -- Local instance justification (instance diamond): this is Mathlib's canonical relative
   -- localization algebra, kept out of global search to avoid competing localization maps.
-  letI : Algebra (Localization.AtPrime (q.asIdeal.under R))
+  let : Algebra (Localization.AtPrime (q.asIdeal.under R))
       (Localization.AtPrime q.asIdeal) :=
     Localization.AtPrime.algebraOfLiesOver (q.asIdeal.under R) q.asIdeal
   unfold localClosedFiberAt
   -- Local instance justification (defeq pin): the localness theorem is stated for the canonical
   -- `localRingHom`, which is the algebra map fixed immediately above.
-  letI : IsLocalHom
+  let : IsLocalHom
       (algebraMap (Localization.AtPrime (q.asIdeal.under R))
         (Localization.AtPrime q.asIdeal)) := by
     change IsLocalHom
@@ -88,13 +88,13 @@ noncomputable instance localClosedFiberAtIsNoetherianRing [IsNoetherianRing S]
     IsNoetherianRing (localClosedFiberAt R S q) := by
   -- Local declaration justification (instance diamond): unfold with the named relative
   -- localization algebra, without registering it globally.
-  letI : Algebra (Localization.AtPrime (q.asIdeal.under R))
+  let : Algebra (Localization.AtPrime (q.asIdeal.under R))
       (Localization.AtPrime q.asIdeal) :=
     Localization.AtPrime.algebraOfLiesOver (q.asIdeal.under R) q.asIdeal
   unfold localClosedFiberAt
   -- Local declaration justification (proof-local derived instance): localization of the
   -- Noetherian target supplies exactly the instance needed by the fiber theorem.
-  letI : IsNoetherianRing (Localization.AtPrime q.asIdeal) :=
+  let : IsNoetherianRing (Localization.AtPrime q.asIdeal) :=
     IsLocalization.isNoetherianRing q.asIdeal.primeCompl
       (Localization.AtPrime q.asIdeal) inferInstance
   exact Ideal.Fiber.isNoetherianRing (IsLocalRing.maximalIdeal

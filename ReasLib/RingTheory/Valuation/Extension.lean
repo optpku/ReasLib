@@ -133,25 +133,19 @@ theorem integer_comap :
     rw [← IsScalarTower.algebraMap_apply A B L,
       ← IsScalarTower.algebraMap_apply A K L]
 
-/-- The source fraction field carries the valuation relation induced by its valuation ring. -/
+/-- The fraction field carries the valuative relation of its valuation ring. -/
 @[stacks 0ASG "valuative relation on the source fraction field", instance]
-noncomputable instance fractionRingValuativeRel_source : ValuativeRel K :=
+noncomputable instance fractionRingValuativeRel : ValuativeRel K :=
   ValuativeRel.ofValuation vA
 
-/-- The target fraction field carries the valuation relation induced by its valuation ring. -/
-@[stacks 0ASG "valuative relation on the target fraction field", instance]
-noncomputable instance fractionRingValuativeRel_target : ValuativeRel L :=
-  ValuativeRel.ofValuation vB
+attribute [stacks 0ASG "valuative relation on the target fraction field"] IsExtensionOfValuationRings.fractionRingValuativeRel
 
-/-- The source valuation is compatible with its induced valuative relation. -/
+/-- The valuation on a fraction field is compatible with its induced relation. -/
 @[stacks 0ASG "compatibility of the source fraction-field valuation", instance]
-instance fractionRing_valuation_compatible_source : Valuation.Compatible vA :=
+instance fractionRing_valuation_compatible : Valuation.Compatible vA :=
   Valuation.Compatible.ofValuation vA
 
-/-- The target valuation is compatible with its induced valuative relation. -/
-@[stacks 0ASG "compatibility of the target fraction-field valuation", instance]
-instance fractionRing_valuation_compatible_target : Valuation.Compatible vB :=
-  Valuation.Compatible.ofValuation vB
+attribute [stacks 0ASG "compatibility of the target fraction-field valuation"] IsExtensionOfValuationRings.fractionRing_valuation_compatible
 
 include h
 /-- The fraction-field algebra map extends the source valuation to the target valuation. -/
@@ -168,10 +162,8 @@ theorem fractionRingValuativeExtension_spec : ValuativeExtension K L := by
   simpa only [Valuation.vle_iff_le vA, Valuation.vle_iff_le vB] using
     Valuation.HasExtension.val_map_le_iff vA vB x y
 
-/-- The canonical valuative extension of the fraction fields of an extension of valuation rings. -/
-@[stacks 0ASG "valuative extension on fraction fields", instance]
-instance fractionRingValuativeExtension : ValuativeExtension K L :=
-  fractionRingValuativeExtension_spec A B
+attribute [stacks 0ASG "valuative extension on fraction fields"] IsExtensionOfValuationRings.fractionRingValuativeExtension_spec
+attribute [instance] IsExtensionOfValuationRings.fractionRingValuativeExtension_spec
 
 /-- An extension `A ⊆ B` of valuation rings is weakly unramified when the induced map of value
 groups with zero is bijective. -/

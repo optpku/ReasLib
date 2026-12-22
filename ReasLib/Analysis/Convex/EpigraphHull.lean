@@ -1729,7 +1729,7 @@ lemma convexHullFunctionFamily_eq_top_of_isEmpty {n : Nat} {ι : Sort _}
     intro p hp
     obtain ⟨i, _⟩ := Set.mem_iUnion.mp hp
     exact hI.false i
-  simp [convexHullFunctionFamily, hunion, convexHull_empty]
+  simp [convexHullFunctionFamily, convexHull_empty]
 
 /-- In the empty-index case, the generated positively homogeneous convex function is `⊤` off zero. -/
 lemma posHomGen_convexHullFamily_eq_top_of_isEmpty {n : Nat} {ι : Sort _}

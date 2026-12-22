@@ -80,7 +80,7 @@ lemma memInterior_polyhedronWithoutRow_of_strict_nonimplicit
       · intro hy i hij hiImplicit
         have hyi := Set.mem_iInter.mp hy i
         dsimp [V] at hyi
-        rw [if_pos ⟨hij, hiImplicit⟩] at hyi
+        rw [ite_eq_left ⟨hij, hiImplicit⟩] at hyi
         exact hyi
     rw [hUeq]
     refine isOpen_iInter_of_finite fun i ↦ ?_
@@ -498,7 +498,7 @@ lemma polyhedronWithoutRow_preimage_linearMap_eq
       polyhedronWithoutRow (A * LinearMap.toMatrix' f) b j := by
   -- Omitting a row does not affect the same rowwise matrix-composition identity.
   ext x
-  simp only [Set.mem_preimage, polyhedronWithoutRow, Set.mem_setOf_eq]
+  simp only [Set.mem_preimage, polyhedronWithoutRow, Set.mem_ofPred_eq]
   rw [matrixMulVec_comp_linearMap]
 
 /-- once `recessionCone ℝ K = linealitySpace ℝ K`, the remaining forward

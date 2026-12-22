@@ -18,8 +18,7 @@ private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev S3 := Metric.sphere (0 : E4) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)

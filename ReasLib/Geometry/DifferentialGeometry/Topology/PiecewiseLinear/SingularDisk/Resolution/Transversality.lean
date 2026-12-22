@@ -80,7 +80,7 @@ theorem not_crossWedge_of_succ {β : (ℝ × ℝ) × ℝ → ℝ} {t₀ r : ℝ}
     have hn1 := (le_max_left _ _).trans hn
     have hn2 := (le_max_right _ _).trans hn
     rw [Real.norm_eq_abs, abs_le] at hn1 hn2
-    refine ⟨⟨mem_spliceSquare.mpr ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩, ht₀⟩,
+    refine ⟨⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩, ht₀⟩,
       ?_⟩
     rw [Metric.mem_ball, Prod.dist_eq, dist_self, dist_eq_norm]
     simp only [Prod.mk_zero_zero, sub_zero]

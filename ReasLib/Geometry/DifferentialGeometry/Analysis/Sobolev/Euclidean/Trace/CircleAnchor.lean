@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-private theorem lipschitz_circle_parameter :
+protected theorem Internal.lipschitz_circle_parameter :
     LipschitzWith ⟨2 * Real.pi, by positivity⟩
       (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) := by
   have hd (t : ℝ) : HasDerivAt (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi))
@@ -86,7 +86,7 @@ private theorem integral_norm_sub_start_sq_le_integral_deriv_sq
   simpa only [setIntegral_const, Measure.real, Real.volume_Icc, sub_zero,
     ENNReal.ofReal_one, ENNReal.toReal_one, one_smul] using h
 
-private theorem exists_unit_circle_parameter {z : ℂ} (hz : ‖z‖ = 1) :
+protected theorem Internal.exists_unit_circle_parameter {z : ℂ} (hz : ‖z‖ = 1) :
     ∃ t ∈ Icc (0 : ℝ) 1, circleMap 0 1 (2 * Real.pi * t - Real.pi) = z := by
   have hmem : z ∈ range (circleMap 0 1) := by
     rw [range_circleMap, Metric.mem_sphere, dist_zero_right]
@@ -109,9 +109,9 @@ theorem norm_sq_le_boundary_energy_of_circle_anchor
       ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b : ℝ → F := fun t => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩) b :=
-    hu.comp lipschitz_circle_parameter
+    hu.comp Internal.lipschitz_circle_parameter
   have hb0 : b 0 = p := by simpa only [b, mul_zero, zero_sub] using hanchor
-  obtain ⟨t, ht, htz⟩ := exists_unit_circle_parameter hz
+  obtain ⟨t, ht, htz⟩ := Internal.exists_unit_circle_parameter hz
   have he := norm_sub_start_sq_le_integral_deriv_sq hb ht
   rw [hb0] at he
   simpa only [b, htz] using he
@@ -125,7 +125,7 @@ theorem integral_norm_sq_le_boundary_energy_of_circle_anchor
         ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b : ℝ → F := fun t => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩) b :=
-    hu.comp lipschitz_circle_parameter
+    hu.comp Internal.lipschitz_circle_parameter
   have hb0 : b 0 = p := by simpa only [b, mul_zero, zero_sub] using hanchor
   have he := integral_norm_sub_start_sq_le_integral_deriv_sq hb
   rw [hb0] at he

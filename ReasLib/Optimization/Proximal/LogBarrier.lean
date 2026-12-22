@@ -53,7 +53,7 @@ theorem prox_log_barrier_penalty_eq_singleton {lam : ℝ} (hlam : 0 < lam)
           EReal.mul_top_of_pos hlamE]
     · refine ⟨1, ?_⟩
       rw [mem_effective_domain]
-      simp [negative_log_barrier, Pi.smul_apply, smul_eq_mul, ← EReal.coe_mul]
+      simp [negative_log_barrier, Pi.smul_apply, smul_eq_mul]
   refine
     (prox_separableSum_eq_singleton_iff_coordinatewise
       (fun _ ↦ (lam : EReal) • negative_log_barrier)

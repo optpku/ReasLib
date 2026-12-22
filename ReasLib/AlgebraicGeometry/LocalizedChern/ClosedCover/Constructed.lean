@@ -38,7 +38,7 @@ variable {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionF
 
 abbrev source₂ : Over S := Over.mk (i₂ ≫ X.hom)
 
-variable (p : ℤ) 
+variable (p : ℤ)
 
 variable {V V₂ : Over S} [LocallyOfFiniteType V.hom] [LocallyOfFiniteType V₂.hom]
   (a : V₂ ⟶ source₂ i₂) (j₂ : V₂ ⟶ V) (g : V ⟶ X)
@@ -61,7 +61,7 @@ instance inclusion₁_proper : IsProper (inclusion₁ i₁ g).left := by
 
 include square hc₂ in
 theorem second_proper : IsProper j₂.left := by
-  letI : IsClosedImmersion j₂.left := MorphismProperty.of_isPullback square hc₂
+  let : IsClosedImmersion j₂.left := MorphismProperty.of_isPullback square hc₂
   infer_instance
 
 include square in

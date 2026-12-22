@@ -22,10 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-noncomputable local instance twoFormExteriorImageFiniteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
 
 private theorem twoFormMetricData_inner_pullback_musical
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -182,6 +179,5 @@ theorem mem_curvatureOperatorImageAnnihilatorAt_pullback_musical_iff
     simpa [this] using hu
   · intro hv
     exact ⟨v, hv, rfl⟩
-
 
 end DifferentialGeometry.Geometry.Curvature

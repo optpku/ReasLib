@@ -349,11 +349,11 @@ lemma length_realize {expression : ArithmeticExpression} {nextSlot : ℕ} {assig
   | add left right ihLeft ihRight =>
       have hLeft := ihLeft hLength
       have hRight := ihRight hLeft
-      simpa [realize, compile, hRight]
+      simp [realize, compile, hRight]
   | mul left right ihLeft ihRight =>
       have hLeft := ihLeft hLength
       have hRight := ihRight hLeft
-      simpa [realize, compile, hRight]
+      simp [realize, compile, hRight]
 
 /-- Executing the compiler produces an assignment satisfying every
 emitted gate. -/
@@ -365,7 +365,7 @@ lemma blockHolds_realize {expression : ArithmeticExpression} {nextSlot : ℕ}
   | source slot =>
       trivial
   | const value =>
-      simp only [realize, compile, blockHolds, StraightLineGate.holds, true_and]
+      simp only [realize, compile, blockHolds, StraightLineGate.holds]
       rw [List.getD_append_right]
       · simp [hLength]
       · omega
@@ -436,7 +436,7 @@ lemma blockHolds_realize {expression : ArithmeticExpression} {nextSlot : ℕ}
       apply (blockHolds_append _ _ _).2
       constructor
       · exact (blockHolds_append_assignment hCoreRange).2 hCore
-      · simp only [blockHolds, StraightLineGate.holds, true_and]
+      · simp only [blockHolds, StraightLineGate.holds]
         constructor
         · rw [List.getD_append _ _ _ _ hLeftOutputBound,
             List.getD_append _ _ _ _ hRightOutputBound,
@@ -512,7 +512,7 @@ lemma blockHolds_realize {expression : ArithmeticExpression} {nextSlot : ℕ}
       apply (blockHolds_append _ _ _).2
       constructor
       · exact (blockHolds_append_assignment hCoreRange).2 hCore
-      · simp only [blockHolds, StraightLineGate.holds, true_and]
+      · simp only [blockHolds, StraightLineGate.holds]
         constructor
         · rw [List.getD_append _ _ _ _ hLeftOutputBound,
             List.getD_append _ _ _ _ hRightOutputBound,

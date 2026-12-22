@@ -245,7 +245,7 @@ theorem IsTwoConnected.ear_decomposition {motive : Graph α β → Prop} [G.Fini
       step B a b D hB hKB hBG hmot hpath hab ha hb hint, ?_⟩
     -- The new edge is one the old subgraph was missing, and nothing was lost.
     refine Set.ncard_lt_ncard ⟨fun f hf ↦ ⟨hf.1, fun hfB ↦ hf.2 (hBB'.edgeSet_mono hfB)⟩, ?_⟩
-      ((finite_edgeSet G).subset sdiff_subset)
+      ((Finite.finite_edgeSet (G := G)).subset sdiff_subset)
     exact fun hcon ↦ (hcon ⟨hB'G.edgeSet_mono hgB', hgB⟩).2 hgB'
   -- Strong induction on the number of edges of `G` the subgraph is still missing.
   have key : ∀ n, ∀ B : Graph α β, (E(G) \ E(B)).ncard ≤ n → B.IsTwoConnected → K ≤ B →

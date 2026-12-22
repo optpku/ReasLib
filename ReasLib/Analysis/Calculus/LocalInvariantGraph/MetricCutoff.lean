@@ -58,7 +58,7 @@ theorem exists_smallLipschitzCutoffRemainder
       (↑nu : WithTop ℕ∞) = (↑(⊤ : ℕ∞) : WithTop ℕ∞) →
         (↑nu : WithTop ℕ∞) = ⊤ := by
     intro h
-    simpa using h
+    simp at h
   obtain ⟨U, hU_nhds, hN_on_U⟩ := hN_smooth.contDiffOn le_rfl htop
   obtain ⟨V, hVU, hV_open, hzero_V⟩ := mem_nhds_iff.mp hU_nhds
   have hV_nhds : V ∈ 𝓝 (0 : E) := hV_open.mem_nhds hzero_V

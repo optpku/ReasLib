@@ -42,7 +42,7 @@ private lemma markovRealization_futureCondDistrib_eq_kernelRow
     (hY : IsMarkovProcessRealization κ P Y) (x s t : NNReal) :
     condDistrib (Y (s + t)) (Y s) (P x : Measure Ω) =ᵐ[(P x : Measure Ω).map (Y s)] κ t := by
   -- Local instance justification (proof-local temporary data): conditional-kernel uniqueness infers the finite-kernel class for the lag selected by the realization.
-  letI : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
+  let : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
   have hpair :
       (P x : Measure Ω).map (fun ω ↦ (Y s ω, Y (s + t) ω)) =
         ((P x : Measure Ω).map (Y s)) ⊗ₘ κ t := by
@@ -110,7 +110,7 @@ private lemma branchingDiffusion_historySetIntegral_futureCoordinate_eq_present
   let next : Ω → NNReal := Y (s + t)
   let ν : Measure NNReal := (μ.restrict B).map H
   -- Local instance justification (proof-local temporary data): the composition-product integral lemmas infer kernel classes for the lag selected by the realization.
-  letI : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
+  let : IsMarkovKernel (κ t) := hY.toKernelTransitions.isMarkovKernel t
   have hH_meas : Measurable H := by
     simpa [H] using hY.measurable_process s
   have hnext_meas : Measurable next := by

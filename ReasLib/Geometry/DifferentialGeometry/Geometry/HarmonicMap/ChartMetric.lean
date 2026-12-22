@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Chart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Lp
 
 noncomputable section
 
@@ -20,12 +21,6 @@ open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
-private theorem sum_smul_single {n : ℕ} (v : EuclideanSpace ℝ (Fin n)) :
-    (∑ i, v i • EuclideanSpace.single i 1) = v := by
-  classical
-  ext i
-  simp [Pi.single_apply]
-
 private theorem bilin_eq_sum_single {n : ℕ} {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G]
     (B : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] G)
@@ -34,7 +29,8 @@ private theorem bilin_eq_sum_single {n : ℕ} {G : Type*}
       (EuclideanSpace.single j 1) := by
   calc
     B u v = B (∑ i, u i • EuclideanSpace.single i 1)
-        (∑ j, v j • EuclideanSpace.single j 1) := by rw [sum_smul_single, sum_smul_single]
+        (∑ j, v j • EuclideanSpace.single j 1) := by
+          rw [EuclideanSpace.Internal.sum_smul_single, EuclideanSpace.Internal.sum_smul_single]
     _ = _ := by
       simp only [map_sum, map_smul, sum_apply, smul_apply, Finset.smul_sum, smul_smul]
       rw [Finset.sum_comm]
@@ -188,7 +184,7 @@ theorem pullbackMetricCoefficients_inverse_chart_invGram_column
     calc
       _ = ∑ j, invGramOnEuclid g p j k y *
           B (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by
-        rw [← sum_smul_single L, map_sum]
+        rw [← EuclideanSpace.Internal.sum_smul_single L, map_sum]
         simp only [map_smul, smul_eq_mul]
         rfl
       _ = ∑ j, gramOnEuclid g p i j y * invGramOnEuclid g p j k y := by
@@ -202,7 +198,7 @@ theorem pullbackMetricCoefficients_inverse_chart_invGram_column
   change B v L = v k
   calc
     _ = ∑ i, v i * B (EuclideanSpace.single i 1) L := by
-      conv_lhs => rw [← sum_smul_single v, map_sum]
+      conv_lhs => rw [← EuclideanSpace.Internal.sum_smul_single v, map_sum]
       simp only [map_smul, sum_apply, smul_apply, smul_eq_mul]
     _ = v k := by simp only [hrow]; simp
 
@@ -249,7 +245,7 @@ theorem chartChristoffel_contraction_eq_inverse_chart_metric_derivative
         rw [hinv, hsym i l j, hsym j l i, MetricKoszul.koszul_cov_apply]
         ring
       _ = _ := by
-        conv_rhs => rw [← sum_smul_single L, map_sum]
+        conv_rhs => rw [← EuclideanSpace.Internal.sum_smul_single L, map_sum]
         simp only [map_smul, smul_eq_mul]
         rfl
   have hsum := congrArg (fun A : Eucl →L[ℝ] ℝ => A L)

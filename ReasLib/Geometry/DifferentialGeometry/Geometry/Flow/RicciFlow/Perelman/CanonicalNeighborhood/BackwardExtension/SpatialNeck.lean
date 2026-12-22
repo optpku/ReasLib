@@ -33,7 +33,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem sectional_nonnegative_of_secLower_zero
+protected theorem Internal.sectional_nonnegative_of_secLower_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] (g : SmoothRiemannianMetric I3 M)
     (h : SecLower g 0 univ) : HasNonnegativeSectionalCurvature g := by
@@ -81,9 +81,9 @@ theorem exists_spatialNeck_of_backwardExtension_comparisonAngle
   have href : ∀ i, (Ct.domain i).referenceMetric = (Ct.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric F i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric F i
   have hsec : HasNonnegativeSectionalCurvature P.metric :=
-    sectional_nonnegative_of_secLower_zero P.metric (B.nonnegative s hs)
+    Internal.sectional_nonnegative_of_secLower_zero P.metric (B.nonnegative s hs)
   let q := B.solution.scalar s y
   have hqpos : 0 < q := by dsimp [q]; linarith
   let m := (Lmin + Lmax) / 2

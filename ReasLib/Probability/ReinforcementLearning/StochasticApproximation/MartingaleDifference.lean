@@ -239,7 +239,7 @@ theorem ae_tendsto_of_iterates_mds_noise
             apply Measurable.comp (g := fun x : E d => x i)
             exact (PiLp.continuous_apply 2 (β := fun _ : Fin d => ℝ) i).measurable
             have := he₁Adapted (n + n₀)
-            simp [shift] at this
+            simp at this
             exact this.mono (ℱ.le (n + n₀ + 1)) le_rfl
             apply (hgradφim i).mono
             apply ℱ.le
@@ -323,7 +323,7 @@ theorem ae_tendsto_of_iterates_mds_noise
             case H₂ =>
               apply Eventually.mono (he₁MDS (n + n₀))
               intro ω hω
-              simp [-PiLp.inner_apply]
+              simp
               apply inner_eq_zero_of_right
               simp
               exact hω
@@ -349,13 +349,13 @@ theorem ae_tendsto_of_iterates_mds_noise
             apply aestronglyMeasurable_const
             apply integrable_const
           have := (hf₁.add hf₂).add hf₃
-          simp [←Pi.add_def] at this
+          simp at this
           apply EventuallyEq.le
           apply this.trans
           apply EventuallyEq.add
           simp [f₁]
           simp [f₃]
-          field_simp [hB₁pos.ne'] <;> ring
+          field_simp [hB₁pos.ne']
 
     apply Eventually.mono this
     intro ω hTendsto

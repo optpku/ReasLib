@@ -47,15 +47,6 @@ structure SliceHom {X U : AlgebraicSpace S} (f : U ⟶ X) (V : smallEtaleSite X)
   /-- The morphism lies over `X`. -/
   w : hom ≫ f = V.hom
 
-namespace SliceHom
-
-/-- A `SliceHom` is a morphism over `X`. -/
-theorem hom_comp {X U : AlgebraicSpace S} {f : U ⟶ X} {V : smallEtaleSite X}
-    (φ : SliceHom f V) : φ.hom ≫ f = V.hom :=
-  φ.w
-
-end SliceHom
-
 /-- The module map `integerModule ⟶ M` sending `1` to a given element. -/
 private def integerModuleToSpan {M : IntegerModuleCat} (x : M) :
     ModuleCat.of integerModule integerModule ⟶ M :=

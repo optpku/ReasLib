@@ -37,8 +37,8 @@ private lemma single_one_mem_subprobabilitySimplex (n : ℕ) (j : Fin n) :
   · intro i
     by_cases h : i = j
     · subst h
-      simp [PiLp.single_apply]
-    · simp [PiLp.single_apply, h]
+      simp
+    · simp [h]
   · simp [PiLp.single_apply, Finset.sum_ite_eq']
 
 

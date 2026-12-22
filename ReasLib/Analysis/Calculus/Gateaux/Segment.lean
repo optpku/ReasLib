@@ -111,8 +111,7 @@ lemma segmentHasDerivWithinAt_of_isGateauxDerivativeWithinAt
     refine hcomp.congr ?_ ?_
     · intro s hs
       rw [htranslate s]
-    · simpa [z] using
-        htranslate t
+    · simp [z]
   -- The affine normalization turns the transported raw line map back into the segment pullback.
   simpa [z, map_sub] using hsegment
 

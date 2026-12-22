@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Barrier
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Cutoff.Basic
 
 set_option autoImplicit false
 noncomputable section
@@ -60,49 +61,6 @@ def finiteDistanceCutoff (S : SolutionOn (I := I) (M := M) D)
 
 variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
-
-private theorem finite_parabolic_algebra
-    (alpha U c q C e r P ep epp G : ℝ)
-    (ha : 0 ≤ alpha) (hU : 0 ≤ U) (hc : 0 ≤ c) (hq : 0 ≤ q) (hC : 0 ≤ C)
-    (he : 0 ≤ e) (heU : e ≤ U) (hr : 0 < r)
-    (hactive : 1 ≤ alpha * e * r)
-    (hP : -e * (2 * c / r + q) ≤ P)
-    (hep0 : ep ≤ 0) (hep : |ep| ≤ C) (hepp : |epp| ≤ C)
-    (hG0 : 0 ≤ G) (hG : G ≤ alpha ^ 2 * U ^ 2) :
-    ep * (alpha * P) - epp * G ≤
-      C * (2 * c * alpha ^ 2 * U ^ 2 + alpha * U * q + alpha ^ 2 * U ^ 2) := by
-  have he2 : e ^ 2 ≤ U ^ 2 := (sq_le_sq₀ he hU).2 heU
-  have hinv : 1 / r ≤ alpha * e := (div_le_iff₀ hr).2 (by simpa [mul_assoc] using hactive)
-  have hdiv : alpha * e / r ≤ alpha ^ 2 * U ^ 2 := by
-    calc
-      alpha * e / r = alpha * e * (1 / r) := by ring
-      _ ≤ alpha * e * (alpha * e) := mul_le_mul_of_nonneg_left hinv (mul_nonneg ha he)
-      _ = alpha ^ 2 * e ^ 2 := by ring
-      _ ≤ alpha ^ 2 * U ^ 2 := mul_le_mul_of_nonneg_left he2 (sq_nonneg alpha)
-  have hsum : alpha * e * (2 * c / r + q) ≤
-      2 * c * alpha ^ 2 * U ^ 2 + alpha * U * q := by
-    calc
-      alpha * e * (2 * c / r + q) = 2 * c * (alpha * e / r) + alpha * e * q := by ring
-      _ ≤ 2 * c * (alpha ^ 2 * U ^ 2) + alpha * U * q :=
-        add_le_add (mul_le_mul_of_nonneg_left hdiv (by positivity))
-          (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left heU ha) hq)
-      _ = _ := by ring
-  have hP' : -(alpha * e * (2 * c / r + q)) ≤ alpha * P := by
-    simpa only [neg_mul, mul_neg, mul_assoc] using mul_le_mul_of_nonneg_left hP ha
-  have hep' : -ep ≤ C := by linarith [(abs_le.mp hep).1]
-  have hepp' : -epp ≤ C := by linarith [(abs_le.mp hepp).1]
-  have hfirst : ep * (alpha * P) ≤ C *
-      (2 * c * alpha ^ 2 * U ^ 2 + alpha * U * q) := by
-    calc
-      ep * (alpha * P) ≤ ep * (-(alpha * e * (2 * c / r + q))) :=
-        mul_le_mul_of_nonpos_left hP' hep0
-      _ = (-ep) * (alpha * e * (2 * c / r + q)) := by ring
-      _ ≤ C * (alpha * e * (2 * c / r + q)) :=
-        mul_le_mul_of_nonneg_right hep' (by positivity)
-      _ ≤ _ := mul_le_mul_of_nonneg_left hsum hC
-  have hsecond : -epp * G ≤ C * (alpha ^ 2 * U ^ 2) :=
-    (mul_le_mul_of_nonneg_right hepp' hG0).trans (mul_le_mul_of_nonneg_left hG hC)
-  nlinarith only [hfirst, hsecond]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem profile_of_scaled_support
@@ -262,7 +220,7 @@ private theorem profile_of_scaled_support
       have hr : 0 < (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal := by
         have hp := lt_of_lt_of_le zero_lt_one hactive
         exact (mul_pos_iff_of_pos_left (mul_pos ha (Real.exp_pos _))).mp hp
-      have hh := finite_parabolic_algebra alpha U (n-1) (Real.sqrt ((n-1)*Lambda))
+      have hh := Internal.cutoff_par_bound alpha U (n-1) (Real.sqrt ((n-1)*Lambda))
         DifferentialGeometry.Analysis.CutoffProfile.derivBound
         (Real.exp (Lambda*t)) _ _
         (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x))

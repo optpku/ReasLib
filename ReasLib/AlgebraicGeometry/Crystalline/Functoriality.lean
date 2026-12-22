@@ -71,10 +71,6 @@ def of (base : S ⟶ S') (zeroFiberMap : I.subscheme ⟶ I'.subscheme)
   base_over := base_over
   ideal_compatible := ideal_compatible
 
-/-- The setup morphism exposes its ideal compatibility condition. -/
-theorem ideal_compatible_spec (g : DividedPowerSchemeHom I I' s s') :
-    I'.comap g.base ≤ I := g.ideal_compatible
-
 /-- The setup morphism exposes its closed-fibre, base, and ideal compatibility conditions. -/
 theorem spec (g : DividedPowerSchemeHom I I' s s') :
     (g.zeroFiberMap ≫ I'.subschemeι = I.subschemeι ≫ g.base ∧

@@ -296,7 +296,7 @@ lemma slack_factorization_lift_projection_eq
       have hij : slack_matrix A b vertices i j = (F * W) i j := by
         simpa [hFW] using congrFun (congrFun hFW i) j
       have hmul : (F *ᵥ z) i = (F * W) i j := by
-        simpa [z, Matrix.mulVec, dotProduct, Matrix.mul_apply]
+        simp [z, Matrix.mulVec, dotProduct, Matrix.mul_apply]
       calc
         (A *ᵥ vertices j + F *ᵥ z) i = (A *ᵥ vertices j) i + (F * W) i j := by
               rw [Pi.add_apply, hmul]
@@ -416,7 +416,7 @@ theorem nonnegative_rank_bounds_extended_formulations
     · intro ρ σ κ _ _ _ Aeq Beq beq Aineq Bineq bineq hEF
       exact Nat.zero_le _
     · -- The singleton case uses the equality-only lift `x = x₀`.
-      refine ⟨n, 0, 0, by simpa, by simpa,
+      refine ⟨n, 0, 0, by simp, by simp,
         (1 : Matrix (Fin n) (Fin n) ℝ), (0 : Matrix (Fin n) (Fin 0) ℝ), x₀,
         (0 : Matrix (Fin 0) (Fin n) ℝ), (0 : Matrix (Fin 0) (Fin 0) ℝ), (0 : Fin 0 → ℝ), ?_⟩
       ext x
@@ -454,14 +454,7 @@ theorem nonnegative_rank_bounds_extended_formulations
           intro i
           exact Fin.elim0 i
         · let i : Fin m := ⟨0, Nat.pos_of_ne_zero hm⟩
-          have hface_nonempty : (face_set P (A i) (b i)).Nonempty := by
-            have hproper :
-                is_proper_face P (face_set P (A i) (b i)) := by
-              exact
-                is_facet_to_is_proper_face
-                  (facet_defining_inequality_is_facet (hfacets i))
-            exact (is_proper_face_iff.mp hproper).2.1
-          rcases hface_nonempty with ⟨x, hxface⟩
+          obtain ⟨x, hxface⟩ := (is_proper_face_iff.mp (hfacets i).facet.isProper).2.1
           exact ⟨x, (mem_face_set_iff.mp hxface).1⟩
       let hvertices := vertices_feasible_of_polytope_description P A b vertices hP_vertices hP_system
       let S : Matrix.Nonnegative (Fin m) (Fin p) ℝ :=

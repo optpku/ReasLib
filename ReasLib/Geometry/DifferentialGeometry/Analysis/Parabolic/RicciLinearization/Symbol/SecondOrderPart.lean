@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearizati
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function
@@ -30,60 +29,11 @@ variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 section Differentiability
 
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartInvGramOnE_differentiableAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartInvGramOnE (I := I) g α j l) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α j l)
-      (extChartAt I α).target := chartInvGramOnE_contDiffOn (I := I) g α j l
-  have hcd_int : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α j l)
-      (interior (extChartAt I α).target) := hcd.mono interior_subset
-  have hop : IsOpen (interior (extChartAt I α).target) := isOpen_interior
-  have hat : ContDiffAt ℝ ∞ (chartInvGramOnE (I := I) g α j l) y :=
-    hcd_int.contDiffAt (hop.mem_nhds hy)
-  exact hat.differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma partialDeriv_contDiff_of_contDiff
-    {u : E → ℝ} (hu : ContDiff ℝ ∞ u) (i : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u) := by
-  have hfderiv : ContDiff ℝ ∞ (fderiv ℝ u) :=
-    hu.fderiv_right (by rw [ENat.coe_top_add_one])
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hfderiv.clm_apply contDiff_const
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma partialDeriv_perturbation_contDiff
-    (h : ChartMetricPerturbation E) (i a b : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h a b)) :=
-  partialDeriv_contDiff_of_contDiff (h.smooth a b) i
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_perturbation_differentiableAt
     (h : ChartMetricPerturbation E) (i a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentiableAt ℝ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h a b)) y :=
   ((partialDeriv_perturbation_contDiff h i a b).differentiable (by simp)).differentiableAt
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartLinearizedChristoffelPrincipal_differentiableAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (h : ChartMetricPerturbation E) (i j k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h i j k y') y := by
-  have hcd : ContDiffOn ℝ ∞
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h i j k y')
-      (interior (extChartAt I α).target) :=
-    (chartLinearizedChristoffelPrincipal_contDiffOn (I := I) g α h i j k).mono
-      interior_subset
-  have hat : ContDiffAt ℝ ∞
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h i j k y') y :=
-    hcd.contDiffAt (isOpen_interior.mem_nhds hy)
-  exact hat.differentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_partialDeriv_perturbation_swap
@@ -91,7 +41,7 @@ lemma partialDeriv_partialDeriv_perturbation_swap
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (h a b)) y := by
   classical
-  have hsmooth : ContDiff ℝ ∞ (h a b) := h.smooth a b
+  have hsmooth : ContDiff ℝ ∞ (h a b) := h.contDiff a b
   have hcontDiffAt : ContDiffAt ℝ ∞ (h a b) y := hsmooth.contDiffAt
   have hsymm2 : IsSymmSndFDerivAt ℝ (h a b) y := by
     refine ContDiffAt.isSymmSndFDerivAt hcontDiffAt ?_
@@ -230,7 +180,7 @@ lemma partialDeriv_chartLinearizedChristoffelPrincipal
     exact (h1.add h2).sub h3
   have hG_diff : ∀ l : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (chartInvGramOnE (I := I) g α j l) y :=
-    fun l => chartInvGramOnE_differentiableAt_interior (I := I) g α j l hy
+    fun l => DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α j l hy
   have hsummand_diff : ∀ l : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ
         (fun y' => chartInvGramOnE (I := I) g α j l y' * S l y') y :=
@@ -610,7 +560,7 @@ lemma chartRicciSecondOrderPrincipalSymbol_zero
   rw [Finset.sum_const_zero, Finset.sum_const_zero, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_add_apply
+protected lemma Internal.partialDeriv_partialDeriv_add_apply
     (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
@@ -628,7 +578,7 @@ private lemma partialDeriv_partialDeriv_add_apply
         (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_smul_apply
+protected lemma Internal.partialDeriv_partialDeriv_smul_apply
     (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
       c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by
@@ -655,10 +605,10 @@ theorem chartRicciSecondOrderPrincipalSymbol_add
   refine Finset.sum_congr rfl (fun j _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [partialDeriv_partialDeriv_add_apply h₁ h₂ j i l k y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ k l i j y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ j l i k y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ k i l j y]
+  rw [Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ j i l k y,
+    Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ k l i j y,
+    Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ j l i k y,
+    Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ k i l j y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -682,10 +632,10 @@ theorem chartRicciSecondOrderPrincipalSymbol_smul
          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h i k)) y -
          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h l j)) y)) := by
     intro j l
-    rw [partialDeriv_partialDeriv_smul_apply c h j i l k y,
-      partialDeriv_partialDeriv_smul_apply c h k l i j y,
-      partialDeriv_partialDeriv_smul_apply c h j l i k y,
-      partialDeriv_partialDeriv_smul_apply c h k i l j y]
+    rw [Internal.partialDeriv_partialDeriv_smul_apply c h j i l k y,
+      Internal.partialDeriv_partialDeriv_smul_apply c h k l i j y,
+      Internal.partialDeriv_partialDeriv_smul_apply c h j l i k y,
+      Internal.partialDeriv_partialDeriv_smul_apply c h k i l j y]
     ring
   rw [Finset.sum_congr rfl (fun j _ =>
     Finset.sum_congr rfl (fun l _ => hsummand j l))]

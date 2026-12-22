@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Family.Gram.Smoothness
@@ -69,13 +69,6 @@ variable (S : SolutionOn (I := I) (M := M) D) (J : Set ℝ)
 
 include hmetric
 
-omit [I.Boundaryless] [T2Space M] in
-private theorem chartGramFamilySmoothWithinOn_of_joint_metric (p : M) :
-    chartGramFamilySmoothWithinOn (I := I) S.base.metric p J := by
-  apply chartGramFamilySmoothWithinOn_of_contMDiffOn
-  intro i j
-  exact chartGramMatrix_joint_contMDiffOn S.base.metric J hmetric p i j
-
 omit [T2Space M] in
 theorem chartGram_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
     ContinuousOn (fun z : ℝ × E => fderiv ℝ
@@ -86,7 +79,7 @@ theorem chartGram_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
   have hg : ContDiffOn ℝ ∞ (fun z : ℝ × E =>
       chartGramOnE (I := I) (S.base.metric z.1) p i j z.2)
       (J ×ˢ interior (extChartAt I p).target) :=
-    fun _ hz => S.chartGramFamilySmoothWithinOn_of_joint_metric J hmetric p i j hz.1 hz.2
+    fun _ hz => S.chartGramFamilySmoothWithinOn_of_jointContMDiffOn hmetric p i j hz.1 hz.2
   exact (hg.iteratedFDeriv_snd (G := fun t y => chartGramOnE (I := I) (S.base.metric t) p i j y)
     isOpen_interior 1 (m := 0) (by simp)).continuousOn
 
@@ -95,7 +88,7 @@ theorem scalarOnE_spatial_fderiv_continuousOn_of_joint_metric (p : M) :
       (DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar z.1)) z.2)
       (J ×ˢ interior (extChartAt I p).target) := by
   have hg := scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn S.base.metric p
-    (S.chartGramFamilySmoothWithinOn_of_joint_metric J hmetric p)
+    (S.chartGramFamilySmoothWithinOn_of_jointContMDiffOn hmetric p)
   exact (hg.fderiv_snd
     (G := fun t y => DifferentialGeometry.Tensor.Coordinates.scalarOnE (I := I) p (S.scalar t) y)
     isOpen_interior (m := 0) (by simp)).continuousOn

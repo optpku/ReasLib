@@ -186,7 +186,7 @@ theorem sheafifiedStalkIsLocalization (x : X) :
       S.localizationPresheaf)
   -- Local instance justification (proof-local temporary data): this is the temporary stalk-unit
   -- isomorphism used by `asIso` below.
-  letI : IsIso unit := by
+  let : IsIso unit := by
     dsimp only [unit]
     exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso
       x CommRingCat S.localizationPresheaf
@@ -219,7 +219,7 @@ theorem sheafifiedStalkIsLocalization (x : X) :
           hcomp }
   -- Local instance justification (proof-local temporary data): this is the proved stalk-localization
   -- fact used by `isLocalization_of_algEquiv` below.
-  letI : IsLocalization (stalkSubmonoid S x)
+  let : IsLocalization (stalkSubmonoid S x)
       ((stalkFunctor CommRingCat x).obj S.localizationPresheaf) :=
     stalkIsLocalization S x
   exact IsLocalization.isLocalization_of_algEquiv (stalkSubmonoid S x) eAlg

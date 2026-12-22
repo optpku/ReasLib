@@ -35,7 +35,9 @@ open Matrix
 noncomputable section
 variable {n : ℕ}
 
-/-- The Broyden inverse-Hessian family interpolates the inverse DFP and BFGS updates. -/
+/-- The Broyden inverse-Hessian family interpolates the inverse DFP and BFGS updates.
+When `sᵀ y` and `yᵀ H y` are nonzero, the parameter range `0 ≤ φ ≤ 1` gives
+the Broyden convex class. -/
 def inverseUpdate (H : Matrix (Fin n) (Fin n) ℝ) (s y : EuclideanSpace ℝ (Fin n))
     (φ : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   (1 - φ) • dfpInverseUpdate H s y + φ • bfgsInverseUpdate H s y

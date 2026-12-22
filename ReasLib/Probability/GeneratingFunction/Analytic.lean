@@ -507,7 +507,7 @@ theorem probabilityGeneratingFunctionReal_eq_of_agree_on_samplingPoints
     refine hEqOn.eventuallyEq_of_mem ?_
     exact IsOpen.mem_nhds isOpen_Ioo ⟨by norm_num, by norm_num⟩
   have hpq : p = q := ProbabilityTheory.PGF.eq_of_eventuallyEq hEqZero
-  simpa [hpq]
+  simp [hpq]
 
 /-- If both pgf series are summable at the same `z > 1`, then agreement at every sample
 `r * (n + 1) / (n + 2)` for a fixed `r ∈ (0,z)` implies equality of the pgfs. -/
@@ -553,7 +553,7 @@ theorem ProbabilityTheory.PGF.eq_of_samples_of_summable
     refine hEqOn.eventuallyEq_of_mem ?_
     exact IsOpen.mem_nhds isOpen_Ioo ⟨by linarith [hz₁], by linarith [hz₁]⟩
   have hpq : p = q := ProbabilityTheory.PGF.eq_of_eventuallyEq hEqZero
-  simpa [hpq]
+  simp [hpq]
 
 /-- If the pgf series converges at some `z > 1`, then every iterated
 derivative has a finite left limit at `1`, equal to its value at `1`. -/
@@ -637,7 +637,7 @@ theorem probabilityGeneratingFunctionReal_eq_of_iteratedDeriv_eq_of_summable
     refine hEqOn.eventuallyEq_of_mem ?_
     exact IsOpen.mem_nhds isOpen_Ioo ⟨by linarith [hz₁], by linarith [hz₁]⟩
   have hpq : p = q := ProbabilityTheory.PGF.eq_of_eventuallyEq hEqZero
-  simpa [hpq]
+  simp [hpq]
 
 /-- The offspring probability generating function has an extended nonnegative derivative limit
 from the left at `1` that is strictly greater than `1`. -/

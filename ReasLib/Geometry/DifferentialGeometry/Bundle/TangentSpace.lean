@@ -13,6 +13,16 @@ open scoped Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+
+/-- A tangent space over a finite-dimensional model is finite-dimensional.
+Tensor bundles register this fact as an instance. Other users can opt in locally. -/
+theorem Tensor0SBundle.tangentSpace_finiteDimensional [FiniteDimensional 𝕜 E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (x : M) :
+    FiniteDimensional 𝕜 (TangentSpace I x) := by
+  change FiniteDimensional 𝕜 E
+  infer_instance
+
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 

@@ -91,8 +91,8 @@ theorem everyNetHasClusterPointIn_iff_everyNetHasConvergentSubnetIn (C : Set X) 
       frequently_atTop.mp (mapClusterPt_iff_frequently.mp hcluster s hs) a
     let B := {p : (Set X)ᵒᵈ × A //
       OrderDual.ofDual p.1 ∈ 𝓝 x ∧ net p.2 ∈ OrderDual.ofDual p.1}
-    haveI : Nonempty B := ⟨⟨(Set.univ, Classical.choice ‹Nonempty A›), univ_mem, Set.mem_univ _⟩⟩
-    haveI : IsDirectedOrder B := ⟨fun p q ↦ by
+    have : Nonempty B := ⟨⟨(Set.univ, Classical.choice ‹Nonempty A›), univ_mem, Set.mem_univ _⟩⟩
+    have : IsDirectedOrder B := ⟨fun p q ↦ by
       obtain ⟨a, hpa, hqa⟩ := exists_ge_ge p.val.2 q.val.2
       have hs := inter_mem p.property.1 q.property.1
       obtain ⟨b, hab, hb⟩ := hit ((p.val.1 : Set X) ∩ (q.val.1 : Set X)) hs a

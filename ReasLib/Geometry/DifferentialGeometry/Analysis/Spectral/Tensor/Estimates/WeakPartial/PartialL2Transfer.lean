@@ -11,7 +11,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -36,7 +35,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma le_sum_of_mem_finset_nonneg
+protected lemma Internal.le_sum_of_mem_finset_nonneg
     {ι : Type*} [Fintype ι]
     (f : ι → ℝ) (hf_nn : ∀ i, 0 ≤ f i) (i : ι) :
     f i ≤ ∑ j, f j := by
@@ -89,7 +88,7 @@ theorem exists_const_eLpNorm_chosenWeakPartialOrZero_chartPushed_le_uniform_indi
   refine ⟨Csum, Finset.sum_nonneg (fun IJ _ => hCIJ_nn IJ), ?_⟩
   intro Idx Jdx
   have hsmd : CIJ (Idx, Jdx) ≤ Csum :=
-    le_sum_of_mem_finset_nonneg
+    Internal.le_sum_of_mem_finset_nonneg
       (f := fun IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
                     (Fin s → Fin (Module.finrank ℝ E)) => CIJ IJ)
       (fun IJ => hCIJ_nn IJ) (Idx, Jdx)

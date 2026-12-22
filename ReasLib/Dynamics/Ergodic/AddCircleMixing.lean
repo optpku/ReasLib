@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.MeasureTheory.Measure.UnitAddCircle
+import all ReasLib.MeasureTheory.Measure.UnitAddCircle
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.NumberTheory.Real.Irrational
@@ -47,36 +48,6 @@ abbrev quarterArc : Set UnitAddCircle :=
 lemma measurableSet_quarterArc : MeasurableSet quarterArc :=
   measurableSet_closedBall
 
-/-- Every tail of the irrational `ℕ`-orbit hits the open ball around the
-antipode `1 / 2`. -/
-private lemma exists_ge_nsmul_mem_oppositeBall
-    (r : ℝ) (hr : Irrational r) (N : ℕ) :
-    ∃ n ≥ N, n • (r : UnitAddCircle) ∈
-      Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ) := by
-  let a : UnitAddCircle := (r : UnitAddCircle)
-  let U : Set UnitAddCircle :=
-    (fun t : UnitAddCircle ↦ N • a + t) ⁻¹' Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)
-  have hdense : DenseRange (fun n : ℕ ↦ n • a) := by
-    -- Irrationality turns the natural orbit of `a` into a dense subset of the circle.
-    apply denseRange_zsmul_iff_nsmul.mp
-    exact AddCircle.denseRange_zsmul_coe_iff.mpr (by simpa using hr)
-  have hU_open : IsOpen U := by
-    -- Translating an open ball preserves openness.
-    dsimp [U]
-    exact (Metric.isOpen_ball).preimage (continuous_const.add continuous_id)
-  have hU_nonempty : U.Nonempty := by
-    -- Translating the antipode back gives an explicit point in the preimage.
-    refine ⟨((1 / 2 : ℝ) : UnitAddCircle) - N • a, ?_⟩
-    change N • a + (((1 / 2 : ℝ) : UnitAddCircle) - N • a) ∈
-        Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)
-    rw [add_comm (N • a), sub_add_cancel]
-    exact Metric.mem_ball_self (by norm_num)
-  obtain ⟨m, hm⟩ := hdense.exists_mem_open hU_open hU_nonempty
-  refine ⟨N + m, Nat.le_add_right N m, ?_⟩
-  -- Repackage the dense hit as a large orbit time.
-  change N • a + m • a ∈ Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ) at hm
-  simpa [a, add_nsmul] using hm
-
 /-- Translating the quarter-arc pulls it back to a closed ball centered
 at the opposite point. -/
 private lemma quarterArc_preimage_add_eq_closedBall
@@ -87,33 +58,6 @@ private lemma quarterArc_preimage_add_eq_closedBall
   change (IsometryEquiv.addRight t) ⁻¹' quarterArc = _
   rw [quarterArc, IsometryEquiv.preimage_closedBall, IsometryEquiv.addRight_symm]
   exact congrArg (fun x : UnitAddCircle ↦ Metric.closedBall x (1 / 8 : ℝ)) (zero_add (-t))
-
-/-- Translation amounts within `1 / 8` of the antipode move the
-quarter-arc to a disjoint closed ball. -/
-private lemma quarterArc_disjoint_of_mem_oppositeBall
-    (t : UnitAddCircle)
-    (ht : t ∈ Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)) :
-    Disjoint (Metric.closedBall (0 : UnitAddCircle) (1 / 8 : ℝ))
-      (Metric.closedBall (-t) (1 / 8 : ℝ)) := by
-  have hhalf : dist (0 : UnitAddCircle) ((1 / 2 : ℝ) : UnitAddCircle) = 1 / 2 := by
-    -- The point `1 / 2` is the antipode of `0` on the additive circle.
-    simpa [dist_eq_norm] using (AddCircle.norm_half_period_eq (p := (1 : ℝ)))
-  have hdist : (1 / 4 : ℝ) < dist (0 : UnitAddCircle) t := by
-    -- A point inside the antipodal `1 / 8`-ball stays more than `1 / 4` from `0`.
-    have htriangle :
-        dist (0 : UnitAddCircle) ((1 / 2 : ℝ) : UnitAddCircle) ≤
-          dist (0 : UnitAddCircle) t + dist t ((1 / 2 : ℝ) : UnitAddCircle) :=
-      dist_triangle _ _ _
-    have hball : dist t ((1 / 2 : ℝ) : UnitAddCircle) < 1 / 8 := ht
-    linarith
-  have hdist_neg : dist (0 : UnitAddCircle) (-t) = dist (0 : UnitAddCircle) t := by
-    -- Negation preserves the distance from `0`.
-    simp [dist_eq_norm]
-  -- Two closed balls of radius `1 / 8` are disjoint once their centers are more than `1 / 4`
-  -- apart.
-  refine Metric.closedBall_disjoint_closedBall ?_
-  rw [hdist_neg]
-  linarith
 
 /-- If the orbit lands near the antipode, then the quarter-arc
 self-correlation term vanishes. -/
@@ -133,7 +77,8 @@ private lemma iterateSelfCorrelation_eq_zero_of_nsmul_mem_oppositeBall
   have hdisj :
       Disjoint (Metric.closedBall (0 : UnitAddCircle) (1 / 8 : ℝ))
         (Metric.closedBall (-t) (1 / 8 : ℝ)) :=
-    quarterArc_disjoint_of_mem_oppositeBall t (by simpa [t] using hn)
+    UnitAddCircle.quarterArc_disjoint_closedBall_of_mem_oppositeBall t
+      (by simpa [t] using hn)
   -- After normalizing the iterate and the preimage, the correlation is the measure of an empty
   -- intersection.
   rw [hIter, quarterArc_preimage_add_eq_closedBall, quarterArc]
@@ -169,7 +114,7 @@ theorem quarterArc_selfCorrelation_not_tendsto
     -- Convergence to a positive limit forces eventual positivity of the terms.
     exact htendsto.eventually (Ioi_mem_nhds hlimitPos)
   rcases Filter.eventually_atTop.1 hEventuallyPos with ⟨N, hN⟩
-  obtain ⟨n, hnN, hn⟩ := exists_ge_nsmul_mem_oppositeBall r hr N
+  obtain ⟨n, hnN, hn⟩ := UnitAddCircle.exists_ge_nsmul_mem_oppositeBall r hr N
   have hzero :
       volume
         (quarterArc ∩

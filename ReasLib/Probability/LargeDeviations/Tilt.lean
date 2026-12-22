@@ -63,7 +63,7 @@ to a probability measure, using integrability of the weight. -/
 @[expose] def tiltedProbabilityMeasureFamily [MeasurableSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E)) :
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E)) :
     PositiveProbabilityFamily E :=
   fun ε ↦
     ⟨(μ ε : Measure E).tilted (fun x ↦ φ x / (ε : ℝ)),
@@ -74,8 +74,8 @@ the potential `φ / ε`. -/
 theorem tiltedProbabilityMeasureFamily_apply [MeasurableSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
-    (ε : PositiveParameter) :
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
+    (ε : PosReal) :
     (tiltedProbabilityMeasureFamily μ φ h_integrable ε : Measure E) =
       (μ ε : Measure E).tilted (fun x ↦ φ x / (ε : ℝ)) := rfl
 
@@ -84,8 +84,8 @@ restricted Laplace exponent minus the common normalizing constant. -/
 private theorem tiltedScaledLogMass_eq_restrictedLaplaceExponent_sub_normalizer [MeasurableSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
-    (s : Set E) (ε : PositiveParameter) :
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
+    (s : Set E) (ε : PosReal) :
     scaledLogMassAlong
         (fun ε ↦ (tiltedProbabilityMeasureFamily μ φ h_integrable ε : Measure E)) id s ε =
       ((ε : ℝ) : EReal) *
@@ -288,7 +288,7 @@ private theorem sourceSup_ne_bot_of_hasLargeDeviationsPrinciple
     -- Proof comment: the original LDP upper bound on `Set.univ` compares the constant logarithmic
     -- mass `0` with the global infimum of the source rate.
     have hMassUniv :
-        scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id Set.univ = fun _ : PositiveParameter ↦ 0 := by
+        scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id Set.univ = fun _ : PosReal ↦ 0 := by
       funext ε
       simp [scaledLogMassAlong_def]
     simpa [hMassUniv] using (hLDP.closed_upper_bound (C := Set.univ) isClosed_univ)
@@ -297,7 +297,7 @@ private theorem sourceSup_ne_bot_of_hasLargeDeviationsPrinciple
     -- `⊤`, contradicting `hClosedUniv`.
     by_contra hAll
     push Not at hAll
-    have hNonempty : Nonempty E := (μ ⟨1, by simpa using zero_lt_one⟩).nonempty
+    have hNonempty : Nonempty E := (μ ⟨1, by simp⟩).nonempty
     have hImageTop :
         ((fun x ↦ (I x : EReal)) '' (Set.univ : Set E)) = ({(⊤ : EReal)} : Set EReal) := by
       ext y
@@ -316,7 +316,7 @@ private theorem sourceSup_ne_bot_of_hasLargeDeviationsPrinciple
     have hClosedUnivTop : (0 : EReal) ≤ -(⊤ : EReal) := by
       rw [← hInfTop]
       exact hClosedUniv
-    simpa using hClosedUnivTop
+    simp at hClosedUnivTop
   rcases hRateFinite with ⟨x, hx⟩
   have hPoint_ne_bot : ((φ x : EReal) - (I x : EReal)) ≠ ⊥ := by
     -- Proof comment: a finite real minus a finite-or-`∞` rate is `⊥` only when the rate itself is
@@ -373,7 +373,7 @@ private theorem neg_sInf_tiltedRateImage_eq_sourceSup_sub
         _ = y := hEq
   let shiftedImage : Set EReal := (fun a : EReal ↦ S - a) '' sourceImage
   have hShifted : {S} - sourceImage = shiftedImage := by
-    simpa [shiftedImage] using (Set.singleton_sub (a := S) (t := sourceImage))
+    simp [shiftedImage]
   have hInfShifted : sInf shiftedImage = S - sSup sourceImage := by
     have hLower :
         S - sSup sourceImage ≤ sInf shiftedImage := by
@@ -436,11 +436,11 @@ theorem hasLargeDeviationsPrinciple_tilted
     (hLDP : HasLargeDeviationsPrinciple μ I)
     (hφ : Continuous φ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
     (h_tail :
       sInf (Set.range fun M : {M : ℝ // 0 < M} ↦
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict
                 {x | M.1 ≤ φ x})))
@@ -449,13 +449,13 @@ theorem hasLargeDeviationsPrinciple_tilted
       (tiltedProbabilityMeasureFamily μ φ h_integrable)
       (tiltedRateFunction I φ) := by
   let S : EReal := sSup (Set.range fun z : E ↦ ((φ z : EReal) - (I z : EReal)))
-  let numerator : Set E → PositiveParameter → EReal := fun s ε ↦
+  let numerator : Set E → PosReal → EReal := fun s ε ↦
     ((ε : ℝ) : EReal) *
       ENNReal.log
         (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict s))
-  let normalizer : PositiveParameter → EReal := fun ε ↦
+  let normalizer : PosReal → EReal := fun ε ↦
     ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε)
-  let tiltedMass : Set E → PositiveParameter → EReal := fun s ε ↦
+  let tiltedMass : Set E → PosReal → EReal := fun s ε ↦
     scaledLogMassAlong
       (fun ε ↦ (tiltedProbabilityMeasureFamily μ φ h_integrable ε : Measure E)) id s ε
   have hTiltedMass :
@@ -535,12 +535,12 @@ theorem hasLargeDeviationsPrinciple_tilted
     rw [← hNormalizerLimsup]
     exact ne_of_lt hNormalizer_lt_top
   have hNegNormalizerLiminf :
-      Filter.liminf (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter = -S := by
+      Filter.liminf (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter = -S := by
     -- Proof comment: negating the convergent normalizer swaps `limsup` and `liminf`.
     change Filter.liminf (-normalizer) positiveParameterFilter = -S
     rw [EReal.liminf_neg, hNormalizerLimsup]
   have hNegNormalizerLimsup :
-      Filter.limsup (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter = -S := by
+      Filter.limsup (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter = -S := by
     change Filter.limsup (-normalizer) positiveParameterFilter = -S
     rw [EReal.limsup_neg, hNormalizerLiminf]
   refine
@@ -560,44 +560,44 @@ theorem hasLargeDeviationsPrinciple_tilted
       _ = sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' U)) + (-S) := by
             rw [sub_eq_add_neg]
       _ = sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' U)) +
-            Filter.liminf (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter := by
+            Filter.liminf (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter := by
             rw [hNegNormalizerLiminf]
       _ ≤ Filter.liminf (numerator U) positiveParameterFilter +
-            Filter.liminf (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter := by
+            Filter.liminf (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter := by
             gcongr
             exact hOpenNumerator hU
-      _ ≤ Filter.liminf (fun ε : PositiveParameter ↦ numerator U ε + (-normalizer ε))
+      _ ≤ Filter.liminf (fun ε : PosReal ↦ numerator U ε + (-normalizer ε))
             positiveParameterFilter := by
             simpa only [Pi.add_def] using
               (EReal.le_liminf_add
-                (u := numerator U) (v := fun ε : PositiveParameter ↦ -normalizer ε)
+                (u := numerator U) (v := fun ε : PosReal ↦ -normalizer ε)
                 (f := positiveParameterFilter))
       _ = Filter.liminf (tiltedMass U) positiveParameterFilter := by
             rw [(hTiltedMass U).symm]
   · intro C hC
     have hClosedAdd :
-        Filter.limsup (fun ε : PositiveParameter ↦ numerator C ε + (-normalizer ε))
+        Filter.limsup (fun ε : PosReal ↦ numerator C ε + (-normalizer ε))
             positiveParameterFilter ≤
           Filter.limsup (numerator C) positiveParameterFilter +
-            Filter.limsup (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter := by
+            Filter.limsup (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter := by
       -- Proof comment: after isolating one finite tail cutoff, the closed numerator limsup is not
       -- `⊤`, so `EReal.limsup_add_le` applies to the numerator-minus-normalizer decomposition.
       change Filter.limsup (numerator C + (fun ε ↦ -normalizer ε)) positiveParameterFilter ≤ _
       refine EReal.limsup_add_le ?_ ?_
       · right
         rw [hNegNormalizerLimsup]
-        simpa [hS_ne_bot]
+        simp [hS_ne_bot]
       · left
         exact hNumeratorLimsup_ne_top C
     -- Proof comment: combine the closed numerator upper bound with the limiting negative
     -- normalizer and then rewrite the right-hand side back to the tilted-rate image.
     calc
       Filter.limsup (tiltedMass C) positiveParameterFilter
-        = Filter.limsup (fun ε : PositiveParameter ↦ numerator C ε + (-normalizer ε))
+        = Filter.limsup (fun ε : PosReal ↦ numerator C ε + (-normalizer ε))
             positiveParameterFilter := by
               rw [hTiltedMass C]
       _ ≤ Filter.limsup (numerator C) positiveParameterFilter +
-            Filter.limsup (fun ε : PositiveParameter ↦ -normalizer ε) positiveParameterFilter :=
+            Filter.limsup (fun ε : PosReal ↦ -normalizer ε) positiveParameterFilter :=
           hClosedAdd
       _ = Filter.limsup (numerator C) positiveParameterFilter - S := by
             rw [hNegNormalizerLimsup, sub_eq_add_neg]

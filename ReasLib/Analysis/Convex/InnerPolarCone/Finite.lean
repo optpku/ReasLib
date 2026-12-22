@@ -67,7 +67,7 @@ theorem mem_hull_range_iff_polar_singletons_subset
       (⋂ i, ({u i} : Set 𝓗)ᵒ⊖) ⊆ ({v} : Set 𝓗)ᵒ⊖ := by
   classical
   -- Local instance justification (proof-local temporary data): enumerate all indices from hι for the finite sums over Finset.univ.
-  letI : Fintype ι := @Fintype.ofFinite ι hι
+  let : Fintype ι := @Fintype.ofFinite ι hι
   let U : Submodule ℝ 𝓗 := Submodule.span ℝ (insert v (Set.range u))
   have hdim : FiniteDimensional ℝ ↥U :=
     FiniteDimensional.span_of_finite (K := ℝ) ((Set.finite_range u).insert v)

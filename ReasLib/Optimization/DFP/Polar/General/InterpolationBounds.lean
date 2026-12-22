@@ -186,16 +186,6 @@ theorem coefficient_div_radius_le {a : E} {ρ τ κ A β : ℝ}
 
 variable [Nontrivial E]
 
-omit [FiniteDimensional ℝ E] [Nontrivial E] in
-/-- Each bump in
-the actual infinite sum is the explicit cutoff-times-affine correction with
-the same data. This file-local adapter exposes the function equality across
-module boundaries so derivative estimates transfer without unfolding. -/
-theorem bump_eq_correction (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (k : ℕ) :
-    InterpolationSum.bump c ρ a k = ExplicitCutoff.correction (c k) (ρ k) (a k) := by
-  ext x
-  rw [InterpolationSum.bump_apply, ExplicitCutoff.correction_apply]
-
 /-- The actual infinite perturbation built
 from the explicit cutoff has a global `β`-Hölder Hessian under the geometric
 gluing hypotheses and the scaled coefficient envelope. Its derivative-sum
@@ -214,7 +204,7 @@ theorem exists_hessian_holder_perturbation :
   intro β hβ hβone c ρ a h M hM hbound x y
   rw [InterpolationSum.secondFDeriv_perturbation h,
     InterpolationSum.secondFDeriv_perturbation h]
-  simpa only [bump_eq_correction] using
+  simpa only [InterpolationSum.bump_eq_correction] using
     hholder β hβ hβone c ρ a M hM h.radius_pos h.disjoint_open hbound x y
 
 /-- One fixed cutoff constant controls

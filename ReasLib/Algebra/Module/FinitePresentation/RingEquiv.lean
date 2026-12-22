@@ -39,10 +39,10 @@ theorem compHom_of_ringEquiv
     (e : R ≃+* S) [Module.FinitePresentation S M] :
     letI : Module R M := Module.compHom M e.toRingHom
     Module.FinitePresentation R M := by
-  letI : Algebra R S := e.toRingHom.toAlgebra
-  letI : Module R M := Module.compHom M e.toRingHom
-  letI : IsScalarTower R S M := RestrictScalars.isScalarTower R S M
-  letI : Module.FinitePresentation R S :=
+  let : Algebra R S := e.toRingHom.toAlgebra
+  let : Module R M := Module.compHom M e.toRingHom
+  let : IsScalarTower R S M := RestrictScalars.isScalarTower R S M
+  let : Module.FinitePresentation R S :=
     Module.FinitePresentation.of_equiv (Module.compHom.toLinearEquiv e)
   exact Module.FinitePresentation.trans (R := R) (M := M) S
 
@@ -52,20 +52,20 @@ module action along the ring equivalence. -/
 theorem compHom_iff_of_ringEquiv (e : R ≃+* S) :
     letI : Module R M := Module.compHom M e.toRingHom
     Module.FinitePresentation R M ↔ Module.FinitePresentation S M := by
-  letI : Module R M := Module.compHom M e.toRingHom
+  let : Module R M := Module.compHom M e.toRingHom
   constructor
   · intro hM
-    letI : Module.FinitePresentation R M := hM
-    letI : Algebra S R := e.symm.toRingHom.toAlgebra
-    letI : IsScalarTower S R M :=
+    let : Module.FinitePresentation R M := hM
+    let : Algebra S R := e.symm.toRingHom.toAlgebra
+    let : IsScalarTower S R M :=
       IsScalarTower.of_algebraMap_smul fun s m => by
         change e (e.symm s) • m = s • m
         rw [e.apply_symm_apply]
-    letI : Module.FinitePresentation S R :=
+    let : Module.FinitePresentation S R :=
       Module.FinitePresentation.of_equiv (Module.compHom.toLinearEquiv e.symm)
     exact Module.FinitePresentation.trans (R := S) (M := M) R
   · intro hM
-    letI : Module.FinitePresentation S M := hM
+    let : Module.FinitePresentation S M := hM
     exact compHom_of_ringEquiv e
 
 end Module.FinitePresentation

@@ -20,7 +20,6 @@ Holder regularity.
 
 noncomputable section
 
-
 open MeasureTheory Metric Filter Topology
 open scoped ENNReal NNReal
 
@@ -135,10 +134,6 @@ lemma setAverage_closedBall_eq_ball_of_pos
     {u : E → ℝ} (x : E) {r : ℝ} (hr : 0 < r) :
     ⨍ z in Metric.closedBall x r, u z ∂volume = ⨍ z in Metric.ball x r, u z ∂volume := by
   exact MeasureTheory.setAverage_congr (closedBall_ae_eq_ball_of_pos x hr)
-
-lemma tendsto_dyadic_radius_nhdsWithin_zero {ρ : ℝ} (hρ : 0 < ρ) :
-    Tendsto (fun n : ℕ => ρ / (2 : ℝ) ^ n) atTop (𝓝[>] 0) := by
-  exact Real.tendsto_div_two_pow_nhdsGT hρ
 
 lemma ball_subset_ball_of_mem_ball_half
     {x₀ x : E} {R r : ℝ}
@@ -316,7 +311,6 @@ lemma ae_eq_dyadicBallAverageLimit_of_integrableOn {u : E → ℝ} {s : Set E}
   exact (hx.comp (Real.tendsto_div_two_pow_nhdsGT hρ)).limUnder_eq
 
 /-- On the inner ball, the dyadic Campanato average limit agrees a.e. with the original function. -/
-@[deprecated_arg hα _hα (since := "2026-12-15")]
 lemma ae_eq_dyadicBallAverageLimit_on_halfBall
     {u : E → ℝ} {x₀ : E} {R α C_camp : ℝ}
     (_hα : 0 < α) (hR : 0 < R)
@@ -382,7 +376,6 @@ lemma dyadicBallAverageLimit_holder
   unfold CCampanatoHolder
   gcongr
 
-@[deprecated_arg hsmall _hsmall (since := "2026-12-15")]
 lemma dyadicBallAverageLimit_holder_small
     {u : E → ℝ} {x₀ : E} {R α C_camp : ℝ}
     (hα : 0 < α) (hα_le : α ≤ 1) (hR : 0 < R)
@@ -395,7 +388,6 @@ lemma dyadicBallAverageLimit_holder_small
       ≤ CCampanatoHolder d α * C_camp * ‖x - y‖ ^ α := by
   exact dyadicBallAverageLimit_holder hα hα_le hR hcamp hx hy
 
-@[deprecated_arg hlarge _hlarge (since := "2026-12-15")]
 lemma dyadicBallAverageLimit_holder_large
     {u : E → ℝ} {x₀ : E} {R α C_camp : ℝ}
     (hα : 0 < α) (hα_le : α ≤ 1) (hR : 0 < R)

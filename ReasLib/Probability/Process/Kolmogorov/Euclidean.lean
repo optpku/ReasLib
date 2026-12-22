@@ -203,6 +203,7 @@ private lemma mem_nestedClosedCube_of_mem_ball {x t : EuclideanSpace ℝ (Fin d)
     linarith
   simpa [Set.mem_Icc] using abs_le.mp (le_trans hcoord <| le_trans hnorm hradius)
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a nested cube, agreement on the chosen dense sequence upgrades
 to agreement everywhere once both paths are Hölder. -/
 private lemma eqOn_nestedClosedCube_of_denseEq
@@ -242,6 +243,7 @@ private lemma eqOn_nestedClosedCube_of_denseEq
   intro t
   exact congrFun hfun t
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On the full-measure good branch where adjacent nested-cube
 versions agree on dense sequences, all nested-cube versions are compatible on overlaps. -/
 private lemma nestedCubeVersion_eq_of_good
@@ -298,6 +300,7 @@ private noncomputable def clippedCubeProcess
     EuclideanSpace ℝ (Fin d) → Ω → E :=
   fun x ω ↦ X (clipToEuclideanClosedCube (d := d) T x).1 ω
 
+omit [MeasurableSpace Ω] [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On cube points, the clipped ambient process is literally `X`. -/
 private lemma clippedCubeProcess_eq_on_closedCube
     (T : ℝ≥0)
@@ -307,7 +310,7 @@ private lemma clippedCubeProcess_eq_on_closedCube
     clippedCubeProcess (d := d) T X x = X x := by
   -- Proof comment: once `x` already belongs to the cube, the clipping map is the identity.
   funext ω
-  simpa [clippedCubeProcess, clipToEuclideanClosedCube_eq_self (d := d) hx]
+  simp [clippedCubeProcess, clipToEuclideanClosedCube_eq_self (d := d) hx]
 
 /-- Clipping the ambient process into one fixed cube preserves the
 Kolmogorov condition with the same exponents and constant on every larger cube. -/
@@ -382,6 +385,7 @@ private theorem isKolmogorovProcessOnEuclideanClosedCube_clippedCubeProcess
       _ ≤ (C : ℝ≥0∞) * edist s t ^ (((d : ℝ≥0) : ℝ) + β) := by
             gcongr
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- Restricting an ambient locally Hölder map to the closed-cube
 subtype preserves local Hölder control. -/
 private lemma locallyHolderWith_restrict_euclideanClosedCube
@@ -397,6 +401,7 @@ private lemma locallyHolderWith_restrict_euclideanClosedCube
   · intro u hu v hv
     exact hC u.1 hu v.1 hv
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Ambient locally Hölder sample paths restrict to locally Hölder
 sample paths on every closed cube. -/
 private lemma hasLocallyHolderPaths_restrict_euclideanClosedCube
@@ -546,10 +551,9 @@ private lemma dist_cubeFiberPoint_eq
           rw [cubeFiberPoint_eq_base_add_single (d := d) T n i a s,
             cubeFiberPoint_eq_base_add_single (d := d) T n i a t, dist_add_left]
     _ = dist (((s : NNReal) : ℝ) - T) (((t : NNReal) : ℝ) - T) := by
-          simpa using
-            EuclideanSpace.dist_single_same i (((s : NNReal) : ℝ) - T) (((t : NNReal) : ℝ) - T)
+          simp
     _ = dist ((s : NNReal) : ℝ) ((t : NNReal) : ℝ) := by
-          simpa [sub_eq_add_neg] using dist_add_right ((s : NNReal) : ℝ) ((t : NNReal) : ℝ) (-(T : ℝ))
+          simp [sub_eq_add_neg]
     _ = dist s t := by
           rfl
 
@@ -657,6 +661,7 @@ private def intervalDyadicRowBadEvent
       dyadicStepThreshold q n <
         dist (X (TimePartition.clippedDyadicPoint T n (k + 1)) ω) (X (TimePartition.clippedDyadicPoint T n k) ω)}
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Outside the row bad event, every adjacent row increment is
 bounded by the dyadic threshold. -/
 private lemma dist_le_intervalDyadicStepThreshold_of_notMem_intervalDyadicRowBadEvent
@@ -687,6 +692,7 @@ private lemma dyadicApproxIndices_adjacent_of_dist_le
     Nat.ceil ((t : ℝ) * (2 : ℝ) ^ n) ≤ Nat.ceil ((s : ℝ) * (2 : ℝ) ^ n) + 1 := by
   exact TimePartition.dyadicCeilIndex_le_succ_of_dist_le hst hclose
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a good dyadic row, two clipped approximants within one mesh
 are separated by at most one threshold jump. -/
 private lemma intervalClippedDyadicApprox_pair_le_of_rowGood_of_dist_le
@@ -737,6 +743,7 @@ private lemma intervalClippedDyadicApprox_pair_le_of_rowGood_of_dist_le
                       TimePartition.clippedDyadicPoint, i]]
       _ ≤ dyadicStepThreshold q n := hrow
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- If the refined dyadic row is good, two successive clipped
 approximants of one fixed interval time differ by at most one good-row increment. -/
 private lemma intervalClippedDyadicApprox_step_le_of_rowGood
@@ -776,7 +783,7 @@ private lemma intervalClippedDyadicApprox_step_le_of_rowGood
         2 * j ≤ 2 * TimePartition.dyadicCutoff T n := Nat.mul_le_mul_left 2 hj_le
         _ = TimePartition.dyadicCutoff T (n + 1) := by
           unfold TimePartition.dyadicCutoff
-          simp [pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+          simp [pow_succ, Nat.mul_left_comm, Nat.mul_comm]
     have hj'_lt : j' < TimePartition.dyadicCutoff T (n + 1) := by
       omega
     have hrow :
@@ -797,6 +804,7 @@ private lemma intervalClippedDyadicApprox_step_le_of_rowGood
               rw [dist_comm]
       _ ≤ dyadicStepThreshold q (n + 1) := hrow
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- The adjacent-edge Markov estimate on an interval fiber. -/
 private lemma measureReal_intervalDyadicAdjacentIncrement_gt_threshold_le
     (μ : Measure Ω) [IsProbabilityMeasure μ]
@@ -876,6 +884,7 @@ private lemma measureReal_intervalDyadicAdjacentIncrement_gt_threshold_le
       hmeas
       hlintegral
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- The whole interval row bad event is controlled by summing the
 adjacent-edge bounds over the finite row. -/
 private lemma measureReal_intervalDyadicRowBadEvent_le_unionBound
@@ -1337,6 +1346,7 @@ private noncomputable def eventualCubeGoodRowStart
     (hgood : ∀ᶠ n in Filter.atTop, ω ∉ cubeDyadicRowBadEvent (d := d) X T q n) : ℕ :=
   Classical.choose (Filter.eventually_atTop.mp hgood)
 
+omit [MeasurableSpace Ω] [CompleteSpace E] [SecondCountableTopology E] in
 /-- Every cube row at or beyond the chosen index is good. -/
 private lemma eventualCubeGoodRowStart_spec
     {X : EuclideanSpace ℝ (Fin d) → Ω → E} {T q : ℝ≥0} {ω : Ω}
@@ -1536,7 +1546,7 @@ private lemma two_mul_cubeDyadicApproxIndex_le_refinedCutoff
       exact Nat.mul_le_mul_left 2 (cubeDyadicApproxIndex_le_cutoff (d := d) T t n i)
     _ = TimePartition.dyadicCutoff (2 * T) (n + 1) := by
       unfold TimePartition.dyadicCutoff
-      simp [pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      simp [pow_succ, Nat.mul_assoc, Nat.mul_comm]
 
 /-- The `m`-th row-step chain comparison is controlled by one
 refined-row coordinate fiber whose earlier coordinates are already refined and whose later
@@ -2049,8 +2059,7 @@ private lemma dist_translatedCubeCoordinate_le_dist
       dist (s.1 i + T) (t.1 i + T) ≤ dist s t := by
     calc
       dist (s.1 i + T) (t.1 i + T) = dist (s.1 i) (t.1 i) := by
-        simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-          dist_add_right (s.1 i) (t.1 i) T
+        simp [add_comm]
       _ ≤ dist s t := hcoord
   have htoNNReal :
       dist (Real.toNNReal (s.1 i + T)) (Real.toNNReal (t.1 i + T)) ≤
@@ -2507,6 +2516,7 @@ private lemma tendstoInMeasure_cubeClippedDyadicApprox_to_original
       (Filter.Eventually.of_forall hpointwise)
       hupper
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- Almost-sure convergence of a metric-valued dyadic extension
 identifies it with the original process once the same approximants also converge in measure to the
 original path value. -/
@@ -2893,7 +2903,7 @@ private lemma locallyHolderWith_cubeGoodRowVersion_of_goodBranch
       calc
         dist s t ≤ ((1 / 2 : ℝ) ^ m) * ((1 / 2 : ℝ) ^ (N + 1)) := hmul
         _ = (1 / 2 : ℝ) ^ n := by
-              simpa [hn_eq, pow_add, mul_comm]
+              simp [hn_eq, pow_add, mul_comm]
     have hlower : (1 / 2 : ℝ) ^ (n + 1) < dist s t := by
       have hpow_pos : 0 < ((1 / 2 : ℝ) ^ (N + 1)) := by positivity
       have hmul := (lt_div_iff₀ hpow_pos).mp hm_lt
@@ -3092,7 +3102,7 @@ private theorem exists_locallyHolderVersion_on_positiveCubeSubtype
       have ht0 : (t : EuclideanSpace ℝ (Fin d)) = 0 := by
         ext i
         exact (hd.false i).elim
-      simpa [YT, ht0]
+      simp [YT, ht0]
     · intro ω t
       -- Proof comment: in the zero-dimensional branch the chosen version is constant, hence
       -- locally Hölder with constant `0` on the whole subtype.
@@ -3178,7 +3188,7 @@ theorem exists_holderVersion_on_closedCube
       -- property is tautological.
       have ht0 : (t : EuclideanSpace ℝ (Fin d)) = 0 :=
         eq_zero_of_mem_euclideanClosedCube_zero (d := d) t
-      simpa [YT, ht0]
+      simp [YT, ht0]
     · intro ω
       refine ⟨0, ?_⟩
       intro s t
@@ -3188,7 +3198,7 @@ theorem exists_holderVersion_on_closedCube
         eq_zero_of_mem_euclideanClosedCube_zero (d := d) s
       have ht0 : (t : EuclideanSpace ℝ (Fin d)) = 0 :=
         eq_zero_of_mem_euclideanClosedCube_zero (d := d) t
-      simpa [YT, hs0, ht0]
+      simp [YT]
   · have hTpos : 0 < T := by
       exact lt_of_le_of_ne T.2 (Ne.symm hT)
     rcases

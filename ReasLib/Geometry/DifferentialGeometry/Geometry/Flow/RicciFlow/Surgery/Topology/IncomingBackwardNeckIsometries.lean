@@ -175,7 +175,7 @@ variable (B : IncomingBackwardNeck H i N r)
 end PullbackProjections
 
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 open DifferentialGeometry.Geometry.Neck
 

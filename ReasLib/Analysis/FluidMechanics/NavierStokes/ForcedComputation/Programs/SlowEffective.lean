@@ -31,7 +31,7 @@ def evaluateSlowForce {ν : ℝ} {y : SpaceTime} (loader body : Input)
     (hl : ValidInput loader) (hb : ValidInput body) (α : List (Fin 4))
     (a : ℕ → ℚ) (ha : IsFastRealName a ν)
     (b : ℕ → RationalSpaceTime) (hname : IsFastName b y)
-    (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   if h : (b 7).1 ≤ 0 then 0
   else evaluateVectorBalls
     (slowEvaluationBalls loader body hl hb a b (slowCoarsePositive hname h) hname α)
@@ -58,7 +58,7 @@ theorem evaluateSlowForce_spec {ν : ℝ} {y : SpaceTime} {loader body : Input}
       filter_upwards [(continuous_fst.tendsto y).eventually (eventually_lt_nhds htime)] with z hz'
       exact slowFromRest_force_zero hz ν hz' z.2
     rw [(mixedDerivative_eventuallyEq he α).self_of_nhds, mixedDerivative_zero]
-    have heq : rationalVector (0 : RationalVector) = 0 := by
+    have heq : rationalVector (0 : RationalVector3) = 0 := by
       ext j
       change ((0 : ℚ) : ℝ) = 0
       norm_num

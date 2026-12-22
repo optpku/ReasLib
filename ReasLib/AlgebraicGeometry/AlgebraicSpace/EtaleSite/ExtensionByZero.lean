@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.WeakSheafification
 public import Mathlib.Algebra.Category.Grp.Abelian
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Ring.FilteredColimits
@@ -40,24 +41,13 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-namespace EtaleRestriction
-
-variable {U X : AlgebraicSpace S} (f : U ⟶ X) [Etale f]
-  (V : smallEtaleSite X)
-
-end EtaleRestriction
-
 /-- Abelian sheaves on the small étale site of an algebraic space admit sheafification
 in the coefficient universe of the site's morphisms. -/
 instance smallEtaleTopology_hasSheafify_addCommGrpCat (X : AlgebraicSpace S) :
     HasSheafify (smallEtaleTopology X) AddCommGrpCat.{u + 1} := by
   infer_instance
 
-/-- Commutative-ring-valued sheaves on the small étale site of an algebraic space
-admit weak sheafification in the successor coefficient universe. -/
-instance smallEtaleTopology_hasWeakSheafify_commRingCat_succ (X : AlgebraicSpace S) :
-    HasWeakSheafify (smallEtaleTopology X) CommRingCat.{u + 1} := by
-  infer_instance
+attribute [instance] smallEtaleTopology_hasWeakSheafify_commRingCat_succ
 
 /-- Ring-valued sheaves on the small étale site of an algebraic space admit weak
 sheafification. -/
@@ -79,12 +69,7 @@ instance smallEtaleTopology_hasSheafCompose_ringCat (X : AlgebraicSpace S) :
       (forget₂ RingCat.{u + 1} AddCommGrpCat.{u + 1}) := by
   infer_instance
 
-/-- On the small étale topology of an algebraic space, sheafification equivalences of
-abelian sheaves in the morphism universe are the locally bijective morphisms. -/
-instance smallEtaleTopology_wEqualsLocallyBijective_addCommGrpCat
-    (X : AlgebraicSpace S) :
-    (smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{u + 1} := by
-  infer_instance
+attribute [instance] smallEtaleTopology_wEqualsLocallyBijective_addCommGrpCat
 
 /-- The canonical sheaf-valued extension-by-zero functor along an étale morphism of
 algebraic spaces, constructed by left Kan extension followed by sheafification. -/

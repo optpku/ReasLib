@@ -27,10 +27,6 @@ open MatDecompFormal.Framework
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Components.Properties
 
-/-- The subtype of non-head indices of `ι`, used as the tail index type for QR descent. -/
-abbrev QRTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { a : ι // a ≠ headElem (α := ι) }
-
 /-- `QRReady ι A` holds when the lower-left block of `A` (reindexed by `headTailEquiv`) is zero,
 i.e., the head column of `A` is already in upper-triangular position. -/
 def QRReady
@@ -46,11 +42,11 @@ theorem qrReady_iff
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
     {R : Type*} [Zero R]
     (A : Matrix ι ι R) :
-    QRReady ι A ↔ ∀ i : QRTailIdx ι, A i.1 (headElem (α := ι)) = 0 := by
+    QRReady ι A ↔ ∀ i : TailIdx ι, A i.1 (headElem (α := ι)) = 0 := by
   constructor
   · intro hA i
     unfold QRReady at hA
-    have hentry := congrArg (fun M : Matrix (QRTailIdx ι) Unit R => M i Unit.unit) hA
+    have hentry := congrArg (fun M : Matrix (TailIdx ι) Unit R => M i Unit.unit) hA
     simpa [Matrix.toBlocks₂₁, Matrix.reindex_apply,
       headTailEquiv_symm_apply_inl, headTailEquiv_symm_apply_inr] using hentry
   · intro hA
@@ -129,7 +125,7 @@ lemma qrHeadUnitVec_norm
 private lemma qrHeadAxisVec_norm
     (ι : Type*) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
     ‖qrHeadAxisVec ι‖ = 1 := by
-  simpa [qrHeadAxisVec] using (EuclideanSpace.basisFun ι ℝ).norm_eq_one (headElem (α := ι))
+  simp [qrHeadAxisVec]
 
 /-- The real linear isometry reflecting across the orthogonal complement of the span of the
 least-index axis vector minus the normalized least-index column, when QR readiness fails. -/
@@ -264,7 +260,7 @@ noncomputable def qrHeadTailSubmatrixReduction
     (ι : Type*)
     [Fintype ι] [LinearOrder ι] [Nonempty ι]
     {R : Type*} [Zero R] :
-    MatDecompFormal.Abstractions.ReductionMethod ι ι (QRTailIdx ι) (QRTailIdx ι) R :=
+    MatDecompFormal.Abstractions.ReductionMethod ι ι (TailIdx ι) (TailIdx ι) R :=
   SubmatrixMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
@@ -273,7 +269,7 @@ noncomputable def qrHeadTailSubmatrixReduction
 /-- The real QR strategy that clears the leading column below the diagonal by an orthogonal
 step and then passes to the trailing principal submatrix, decreasing the index cardinality. -/
 noncomputable def qrHeadTailSubmatrixStrategyCore : SquareStrategyCore ℝ where
-  SliceIdx := fun {ι} fι dι oι nι => @QRTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -292,14 +288,14 @@ noncomputable def qrHeadTailSubmatrixStrategyCore : SquareStrategyCore ℝ where
           funext A
           rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (QRTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       simp
     · intro A hA
-      have hlt : Fintype.card (QRTailIdx ι) < Fintype.card ι := by
-        simpa [QRTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι))

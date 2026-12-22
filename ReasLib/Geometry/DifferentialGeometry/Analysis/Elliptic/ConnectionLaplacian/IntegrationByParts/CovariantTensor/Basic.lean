@@ -27,9 +27,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -700,8 +698,6 @@ theorem tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_three
           (rawTensorConnLapSmooth (I := I) g 0 3 T).toFun v.toFun :=
   tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap
     (I := I) (M := M) g 3 (loweringIntertwiner_three (I := I) (M := M) g) T v
-
-alias tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two := _root_.DifferentialGeometry.Analysis.Elliptic.green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
 
 end Elliptic
 end Analysis

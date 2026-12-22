@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalEquality
+import all ReasLib.CategoryTheory.Fibered.Stack.Stackification.Construction.LocalEquality
 
 /-!
 # Compatible local morphisms in the separated stage
@@ -66,13 +67,6 @@ private theorem refinementArrow_fac (a : Separated J p χ) {T T' : C}
     first.source a.obj k first.hom first.isStronglyCartesian T' second.source l (l ≫ k)
     rfl second.hom second.isStronglyCartesian.toIsHomLift
 
-private theorem separated_map_isHomLift {a b : X} {R S : C} (f : R ⟶ S) (φ : a ⟶ b)
-    (hφ : p.IsHomLift f φ) :
-    (Separated.projection J p χ).IsHomLift f ((Separated.ofOriginal J p χ).map φ) := by
-  cases hφ
-  exact CategoryTheory.IsHomLift.map (Separated.projection J p χ)
-    ((Separated.ofOriginal J p χ).map φ)
-
 private theorem separated_cartesianHom_congr (a : Separated J p χ) {T : C}
     {f g : T ⟶ p.obj a.obj} (h : f = g) :
     eqToHom (congrArg ((Separated.ofOriginal J p χ).obj ∘ sourceRestriction J p χ a) h) ≫
@@ -120,7 +114,7 @@ private theorem ofSeparated_laws {a b : Separated J p χ} (φ : a ⟶ b) :
     have h : (Separated.projection J p χ).IsHomLift I.f
         ((Separated.ofOriginal J p χ).map
           (χ.cartesianHom I.f (⟨a.obj, rfl⟩ : p.Fiber (p.obj a.obj)))) :=
-      separated_map_isHomLift J p χ _ _
+      Separated.ofOriginal_isHomLift J p χ _ _
         (χ.reindexLift I.f (⟨a.obj, rfl⟩ : p.Fiber (p.obj a.obj))).isStronglyCartesian.toIsHomLift
     exact @IsHomLift.comp _ _ _ _ (Separated.projection J p χ) _ _ _ _ _ _ _ _ _ _ h
       (.map φ)
@@ -224,13 +218,13 @@ private theorem comp_ofSeparatedComponent {a b c : Separated J p χ} (f : a ⟶ 
       (Separated.ofOriginal J p χ).map
         (χ.cartesianHom K.f (⟨a.obj, rfl⟩ : p.Fiber (p.obj a.obj))) ≫ (f ≫ g) := by
   let target := χ.reindexLift K.toMiddle.base.f (⟨b.obj, rfl⟩ : p.Fiber (p.obj b.obj))
-  letI := @Separated.mapIsStronglyCartesian _ _ _ _ J p χ
+  let := @Separated.mapIsStronglyCartesian _ _ _ _ J p χ
     target.source b.obj _ _ K.toMiddle.base.f target.hom target.isStronglyCartesian
-  letI := separated_map_isHomLift J p χ K.toMiddleHom
+  let := Separated.ofOriginal_isHomLift J p χ K.toMiddleHom
     (refinementArrow J p χ a K.fromMiddle.f K.toMiddleHom)
     (refinementArrow_isHomLift J p χ a K.fromMiddle.f K.toMiddleHom)
-  letI := (ofSeparated J p χ f).isHomLift K.fromMiddle
-  letI : (Separated.projection J p χ).IsHomLift K.toMiddle.base.f
+  let := (ofSeparated J p χ f).isHomLift K.fromMiddle
+  let : (Separated.projection J p χ).IsHomLift K.toMiddle.base.f
       ((Separated.ofOriginal J p χ).map (refinementArrow J p χ a K.fromMiddle.f K.toMiddleHom) ≫
         (ofSeparated J p χ f).component K.fromMiddle) :=
     CategoryTheory.IsHomLift.comp (Separated.projection J p χ) K.toMiddleHom

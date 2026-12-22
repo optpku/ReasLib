@@ -14,6 +14,7 @@ import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import Mathlib.Analysis.Convex.Star
 import Mathlib.Analysis.Convex.PathConnected
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
 open DifferentialGeometry.Geometry.Curvature
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -97,26 +98,13 @@ private theorem p_mem_radialMinSet [T2Space (TangentBundle I M)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
-private lemma continuous_gInner_self (g : SmoothRiemannianMetric I M) (p : M) :
-    Continuous (fun v : TangentSpace I p => g.inner p v v) :=
-  (g.inner p).continuous.clm_apply continuous_id
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
-private lemma continuous_sqrt_gInner_self (g : SmoothRiemannianMetric I M)
-    (p : M) :
-    Continuous (fun v : TangentSpace I p => Real.sqrt (g.inner p v v)) :=
-  Real.continuous_sqrt.comp (continuous_gInner_self (I := I) g p)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
 private lemma isClosed_gBall (g : SmoothRiemannianMetric I M) (p : M)
     (R : ℝ) : IsClosed (gBall (I := I) g p R) := by
   have hpre : gBall (I := I) g p R =
       (fun v : TangentSpace I p => Real.sqrt (g.inner p v v)) ⁻¹' Set.Iic R := by
     ext v; simp only [gBall, Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_Iic]
   rw [hpre]
-  exact IsClosed.preimage (continuous_sqrt_gInner_self (I := I) g p) isClosed_Iic
+  exact IsClosed.preimage (Exponential.continuous_sqrt_gInner_self (I := I) g p) isClosed_Iic
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
@@ -140,7 +128,7 @@ private lemma isBounded_gBall (g : SmoothRiemannianMetric I M) (p : M)
     set w : TangentSpace I p := (R + 1)⁻¹ • v with hw
     have hgw : g.inner p w w < 1 := by
       have hsmul : g.inner p w w = (R + 1)⁻¹ ^ 2 * g.inner p v v :=
-        gInner_smul_self (I := I) g p _ v
+        SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p _ v
       rw [hsmul]
       have hinv_sq_pos : (0 : ℝ) < (R + 1)⁻¹ ^ 2 :=
         pow_pos (inv_pos.mpr hRpos) 2
@@ -216,12 +204,12 @@ private theorem sphere_jump_raw
       Real.mul_self_sqrt (inv_nonneg.mpr hc_pos.le)
     refine ⟨s • a, ?_⟩
     change g.inner x (s • a) (s • a) = 1
-    rw [gInner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x s a, show s ^ 2 = s * s by ring,
       hs_sq, inv_mul_cancel₀ (ne_of_gt hc_pos)]
   have hsph_compact : IsCompact sph := by
     have hsph_closed : IsClosed sph := by
       rw [hsph_def]
-      exact isClosed_eq (continuous_gInner_self (I := I) g x) continuous_const
+      exact isClosed_eq (Exponential.continuous_gInner_self (I := I) g x) continuous_const
     refine (gUnitSphere_isCompact (I := I) g x).of_isClosed_subset hsph_closed ?_
     intro w hw
     exact hw
@@ -345,7 +333,7 @@ private theorem sphere_jump_raw
       rw [hvz_norm] at hsquare
       linarith
     have hwz_unit : g.inner x wz wz = 1 := by
-      rw [hwz_def, gInner_smul_self (I := I) g x δ⁻¹
+      rw [hwz_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x δ⁻¹
         (show TangentSpace I x from vz), hgvz,
         show (δ⁻¹) ^ 2 = (δ ^ 2)⁻¹ by rw [inv_pow]]
       exact inv_mul_cancel₀ (by positivity)
@@ -453,41 +441,6 @@ private lemma geoOn_data
     exact hprojCont.congr (fun t _ht => (hproj t).symm)
   exact ⟨hgeo, hcont, Geodesic.isGeodesicOn_contMDiffOn_infty
     (I := I) g hJ hgeo hcont⟩
-
-omit [NeZero (Module.finrank ℝ E)]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] [T2Space M]
-    [SigmaCompactSpace M] [PseudoEMetricSpace M] [T2Space (TangentBundle I M)]
-    [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-    [IsRiemannianManifold I M] [ConnectedSpace M] [CompleteSpace M] in
-private lemma geo_init_deriv
-    (g : SmoothRiemannianMetric I M)
-    {γ : ℝ → M} {J : Set ℝ} {p : M} {v : TangentSpace I p}
-    (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
-    (hγ : IsGeodesicOnWithInitial (I := I) g γ J p v) :
-    mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) = v := by
-  obtain ⟨f, hproj, hf0, hf⟩ := hγ
-  have hf_at : IsMIntegralCurveAt f (geodesicVectorField (I := I) g) 0 :=
-    hf.isMIntegralCurveAt (hJ.mem_nhds h0J)
-  have hproj_cont : ContinuousAt (fun t => (f t).proj) 0 :=
-    (FiberBundle.continuous_proj E (TangentSpace I)).continuousAt.comp
-      hf_at.continuousAt
-  have hsrc0 : (f 0).proj ∈ (chartAt H p).source := by
-    rw [hf0]
-    exact mem_chart_source H p
-  have hsrc : (fun t => (f t).proj) ⁻¹' (chartAt H p).source ∈ 𝓝 (0 : ℝ) :=
-    hproj_cont.preimage_mem_nhds ((chartAt H p).open_source.mem_nhds hsrc0)
-  have hf_chart :
-      IsMIntegralCurveAt f (geodesicVectorFieldChart (I := I) g p) 0 := by
-    rw [isMIntegralCurveAt_iff]
-    refine ⟨J ∩ (fun t => (f t).proj) ⁻¹' (chartAt H p).source,
-      inter_mem (hJ.mem_nhds h0J) hsrc, ?_⟩
-    apply (isMIntegralCurveOn_geodesicVectorFieldChart_iff (I := I) g p
-      (fun _ ht => ht.2)).mpr
-    exact hf.mono inter_subset_left
-  have hvel := hf_chart.mfderiv_proj_one (I := I) hsrc0
-  have hfun : (fun t => (f t).proj) = γ := funext hproj
-  rw [hfun, hf0] at hvel
-  exact hvel
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [IsManifold I ∞ M] [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -599,7 +552,7 @@ theorem minExp_of_cptBall
     have h0J : (0 : ℝ) ∈ J := hsegJ ⟨le_rfl, hr_pos.le⟩
     have hγzero : γ 0 = p := hγinit.start_eq
     have hγderiv : mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 (1 : ℝ) = u :=
-      geo_init_deriv (I := I) g hJopen h0J hγinit
+      Exponential.Internal.mfderiv_zero_eq_initial_velocity (I := I) g hJopen h0J hγinit
     have hγunit : ∀ t ∈ Set.Icc (0 : ℝ) r,
         g.inner (γ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1)
           (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1) = 1 := by
@@ -733,7 +686,7 @@ theorem minExp_of_cptBall
       have h0Jσ : (0 : ℝ) ∈ Jσ := hsegJσ ⟨le_rfl, hδ'pos.le⟩
       have hσzero : σ 0 = c := hσinit.start_eq
       have hσderiv : mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 (1 : ℝ) = w₂ :=
-        geo_init_deriv (I := I) g hJσopen h0Jσ hσinit
+        Exponential.Internal.mfderiv_zero_eq_initial_velocity (I := I) g hJσopen h0Jσ hσinit
       have hσunit : ∀ t ∈ Set.Icc (0 : ℝ) δ',
           g.inner (σ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1)
             (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1) = 1 := by

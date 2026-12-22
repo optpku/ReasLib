@@ -68,7 +68,7 @@ lemma continuous_periodic_expTwoPiI :
     calc
       Complex.exp (2 * Real.pi * Complex.I * (x + 1 : ℝ))
           = Complex.exp ((2 * Real.pi * Complex.I * (x : ℂ)) + (2 * Real.pi * Complex.I)) := by
-              simp [mul_add, mul_assoc, add_comm, add_left_comm, add_assoc]
+              simp [mul_add, mul_assoc, add_comm]
       _ = Complex.exp (2 * Real.pi * Complex.I * (x : ℂ)) * Complex.exp (2 * Real.pi * Complex.I) := by
             simpa using Complex.exp_add (2 * Real.pi * Complex.I * (x : ℂ)) (2 * Real.pi * Complex.I)
       _ = Complex.exp (2 * Real.pi * Complex.I * (x : ℂ)) := by
@@ -91,7 +91,7 @@ private lemma PeriodicL2.exp_integrand_rewrite (x : ℝ) :
       Complex.exp ((-(2 * Real.pi * Complex.I)) * x) := by
   set z : ℂ := 2 * Real.pi * Complex.I * x
   have hExp : star (Complex.exp z) = Complex.exp (star z) := by
-    simpa using (Complex.exp_conj z).symm
+    simp
   calc
     (1 : ℂ) * star (Complex.exp (2 * Real.pi * Complex.I * x))
         = (1 : ℂ) * star (Complex.exp z) := by simp [z]
@@ -274,7 +274,7 @@ lemma periodicInnerProduct_re_eq_zero_iff
       periodicInnerProduct_re_pos_of_nonzero f hne
     linarith
   · intro hfZero
-    simpa [periodicInnerProduct, hfZero]
+    simp [periodicInnerProduct, hfZero]
 
 /-- The L² norm vanishes exactly when the real part of the self-pairing vanishes. -/
 private lemma PeriodicL2.norm_eq_zero_iff_re_self_eq_zero
@@ -312,7 +312,7 @@ private lemma PeriodicL2.memLp_two_restrict_unit_interval
 private lemma PeriodicL2.norm_integrand_eq_mul_norm
     (f g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (x : ℝ) :
     ‖f.1 x * star (g.1 x)‖ = ‖f.1 x‖ * ‖g.1 x‖ := by
-  simpa [norm_star] using norm_mul (f.1 x) (star (g.1 x))
+  simp
 
 /-- The integral of the product of two pointwise norms is bounded by their integral L² factors. -/
 private lemma PeriodicL2.integral_mul_norm_le_l2_factors
@@ -351,7 +351,7 @@ private lemma PeriodicL2.integral_rpow_factor_eq_norm
       _ = ∫ x in Set.Icc (0 : ℝ) 1, ‖u.1 x‖ ^ (2 : ℝ) := by
             refine MeasureTheory.integral_congr_ae ?_
             filter_upwards with x
-            simp [Complex.normSq_eq_norm_sq, Real.rpow_natCast]
+            simp [Complex.normSq_eq_norm_sq]
   rw [periodicL2Norm, ← hReEq]
   rw [Real.sqrt_eq_rpow]
 
@@ -396,7 +396,7 @@ lemma periodicInnerProduct_abs_le_periodicL2Norm_mul
 private lemma PeriodicL2.swap_integrand_eq_conj
     (f g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (x : ℝ) :
     g.1 x * star (f.1 x) = star (f.1 x * star (g.1 x)) := by
-  simp [mul_comm, mul_left_comm, mul_assoc]
+  simp [mul_comm]
 
 /-- Complex conjugation commutes with integration of the pairing integrand on the unit interval. -/
 private lemma PeriodicL2.integral_conj_integrand
@@ -468,7 +468,7 @@ lemma periodicInnerProduct_positivity
         periodicFunction_exists_nonzero_in_unit_interval f hne
       have hPos : 0 < (periodicInnerProduct f f).re :=
         PeriodicL2.re_self_pos_of_exists_nonzero f hExists
-      have hReZero : (periodicInnerProduct f f).re = 0 := by simpa [hInnerZero]
+      have hReZero : (periodicInnerProduct f f).re = 0 := by simp [hInnerZero]
       linarith
     · intro hfZero
       simp [periodicInnerProduct, hfZero]
@@ -511,7 +511,7 @@ private lemma PeriodicL2.add_self_integrand_expand
     ((f.1 + g.1) x) * star ((f.1 + g.1) x) =
       f.1 x * star (f.1 x) + f.1 x * star (g.1 x) + g.1 x * star (f.1 x) +
         g.1 x * star (g.1 x) := by
-  simp [add_mul, mul_add, add_assoc, add_left_comm, add_comm]
+  simp [add_mul, mul_add, add_assoc, add_left_comm]
 
 /-- The self-pairing of a pointwise sum is the sum of the two diagonal and two cross pairings. -/
 lemma periodicInnerProduct_add_self
@@ -631,7 +631,7 @@ private lemma PeriodicL2.re_add_self_le_sq_sum_norm
         (periodicInnerProduct f f).re + (periodicInnerProduct f g).re +
           (periodicInnerProduct g f).re + (periodicInnerProduct g g).re := by
     rw [periodicInnerProduct_add_self f g]
-    simp [Complex.add_re, add_assoc, add_left_comm, add_comm]
+    simp [Complex.add_re, add_left_comm, add_comm]
   have hSelfF : (periodicInnerProduct f f).re = periodicL2Norm f ^ (2 : ℕ) :=
     periodicInnerProduct_re_self_eq_sq_l2Norm f
   have hSelfG : (periodicInnerProduct g g).re = periodicL2Norm g ^ (2 : ℕ) :=
@@ -697,7 +697,7 @@ private lemma PeriodicL2.re_add_self_eq_sum_sq_of_orthogonal
         (periodicInnerProduct f f).re + (periodicInnerProduct f g).re +
           (periodicInnerProduct g f).re + (periodicInnerProduct g g).re := by
     rw [periodicInnerProduct_add_self f g]
-    simp [Complex.add_re, add_assoc, add_left_comm, add_comm]
+    simp [Complex.add_re, add_left_comm, add_comm]
   have hSelfF : (periodicInnerProduct f f).re = periodicL2Norm f ^ (2 : ℕ) :=
     periodicInnerProduct_re_self_eq_sq_l2Norm f
   have hSelfG : (periodicInnerProduct g g).re = periodicL2Norm g ^ (2 : ℕ) :=
@@ -789,7 +789,7 @@ lemma periodicL2Norm_smul
     PeriodicL2.re_self_nonneg f
   unfold periodicL2Norm
   rw [periodicInnerProduct_re_smul_self]
-  simpa using PeriodicL2.sqrt_norm_sq_mul c hReNonneg
+  simp
 
 /-- The product of one continuous periodic function and the conjugate of another is integrable on the closed unit interval. -/
 lemma periodicInnerProduct_integrableOn_integrand

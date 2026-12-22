@@ -1,7 +1,9 @@
 /-
 Copyright (c) 2023 Chenyi Li. All rights reserved.
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li, Ziyu Wang, Zaiwen Wen
+Authors: Chenyi Li, Ziyu Wang, Zaiwen Wen, Zichen Wang, ReasBook Team
+Integration reference: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 module
@@ -16,6 +18,22 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public section
 noncomputable section
 open Set InnerProductSpace
+
+/-- The derivative of an affine real function is its linear coefficient. -/
+lemma Real.hasDerivAt_affine (a b c : ℝ) : HasDerivAt (fun x ↦ a * x + b) a c := by
+  have h_linear : HasDerivAt (fun x ↦ a * x) a c := by
+    simpa [mul_one] using (_root_.hasDerivAt_id c).const_mul a
+  simpa using h_linear.add_const b
+
+/-- Differentiation of an affine line identifies the derivative with the gradient inner product. -/
+theorem Differentiable.hasDerivAt_line_inner_gradient {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [CompleteSpace F] {f : F → ℝ} (hf : Differentiable ℝ f)
+    (x v : F) (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ f (x + s • v)) (inner ℝ (gradient f (x + t • v)) v) t := by
+  have hline : HasDerivAt (fun s : ℝ ↦ x + s • v) v t := by
+    simpa only [one_smul] using (hasDerivAt_id' t).smul_const v |>.const_add x
+  rw [inner_gradient_left]
+  exact (hf (x + t • v)).hasFDerivAt.comp_hasDerivAt t hline
 
 /-- The mean value formula needs gradients only on the parameterized closed segment.
 It also applies to a zero direction; no continuity of the gradient is required. -/

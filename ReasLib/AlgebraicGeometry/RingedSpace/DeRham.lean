@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.RingedSpace.PullbackCoefficients
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.Definition
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.DeRham
 import Mathlib.Tactic.CrossRefAttribute
@@ -32,16 +33,8 @@ variable {X S : RingedSpace.{u}}
 variable [HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat]
 variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat]
 
-/-- The inverse-image coefficient sheaf `f⁻¹𝒪_S` of a morphism of ringed spaces. -/
-abbrev coefficients (f : X ⟶ S) : TopCat.Sheaf CommRingCat.{u} X :=
-  (TopCat.Sheaf.pullback CommRingCat.{u} f.hom.base).obj S.sheaf
-
 /-- Modules over the inverse-image coefficient sheaf `f⁻¹𝒪_S`. -/
-abbrev Modules (f : X ⟶ S) := SheafOfModules (TopCat.Sheaf.ringSheafOfComm (coefficients f))
-
-/-- The morphism `f⁻¹𝒪_S ⟶ 𝒪_X` defining relative differential forms. -/
-abbrev structureMap (f : X ⟶ S) : coefficients f ⟶ X.sheaf :=
-  RingedSpace.Hom.inverseImageStructureSheafHomComm f
+abbrev Modules (f : X ⟶ S) := SheafOfModules (TopCat.Sheaf.ringSheafOfComm (RingedSpace.pullbackCoefficients f))
 
 end AlgebraicGeometry.RingedSpace.DeRham
 

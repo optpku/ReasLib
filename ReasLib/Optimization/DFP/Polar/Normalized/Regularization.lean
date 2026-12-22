@@ -47,7 +47,7 @@ theorem unitRoot_def (t : ℝ) :
   rfl
 
 /-- The exp-log cubic root is analytic at the origin. -/
-private lemma unitRoot_analyticAt :
+theorem unitRoot_analyticAt_zero :
     AnalyticAt ℝ unitRoot 0 := by
   -- The logarithm input is positive at zero, so analytic composition applies.
   unfold unitRoot
@@ -82,7 +82,7 @@ private lemma unitRoot_sub_one_eq_cube_div (t : ℝ) (ht : 0 < 1 + t ^ 3) :
 private lemma unitRootDenominator_analyticAt :
     AnalyticAt ℝ (fun t : ℝ ↦ unitRoot t ^ 2 + unitRoot t + 1) 0 := by
   -- Build the denominator from the analytic cubic root by ring operations.
-  exact (unitRoot_analyticAt.pow 2).add unitRoot_analyticAt |>.add analyticAt_const
+  exact (unitRoot_analyticAt_zero.pow 2).add unitRoot_analyticAt_zero |>.add analyticAt_const
 
 /-- The analytic continuation of the cubic next-scale map. -/
 def nextScale (t : ℝ) : ℝ :=
@@ -264,7 +264,7 @@ theorem nextScale_analyticAt :
     norm_num [unitRoot]
   -- Divide the analytic identity map by the nonzero analytic root.
   unfold nextScale
-  exact analyticAt_id.div unitRoot_analyticAt hroot_ne
+  exact analyticAt_id.div unitRoot_analyticAt_zero hroot_ne
 
 /-- Each canceled stage angle is analytic at zero. -/
 theorem stageAngle_analyticAt (i : Fin 2) :
@@ -391,11 +391,11 @@ theorem nextScale_expansion :
       (3 * unitRoot t * (unitRoot t ^ 2 + unitRoot t + 1) ^ 2)
   have hnum :
       AnalyticAt ℝ (fun t : ℝ ↦ unitRoot t ^ 2 + 2 * unitRoot t + 3) 0 :=
-    (unitRoot_analyticAt.pow 2).add (analyticAt_const.mul unitRoot_analyticAt) |>.add
+    (unitRoot_analyticAt_zero.pow 2).add (analyticAt_const.mul unitRoot_analyticAt_zero) |>.add
       analyticAt_const
   have hdenom : AnalyticAt ℝ
       (fun t : ℝ ↦ 3 * unitRoot t * (unitRoot t ^ 2 + unitRoot t + 1) ^ 2) 0 :=
-    (analyticAt_const.mul unitRoot_analyticAt).mul
+    (analyticAt_const.mul unitRoot_analyticAt_zero).mul
       (unitRootDenominator_analyticAt.pow 2)
   have hdenom_ne :
       3 * unitRoot 0 * (unitRoot 0 ^ 2 + unitRoot 0 + 1) ^ 2 ≠ 0 := by
@@ -429,7 +429,7 @@ theorem stageAngle_expansion (i : Fin 2) :
       (unitRoot t ^ 2 + unitRoot t + 1) ^ 2
   have hnum : AnalyticAt ℝ
       (fun t : ℝ ↦ -3 * DFP.Polar.baseAngle * stageWeight i * (unitRoot t + 2)) 0 :=
-    analyticAt_const.mul (unitRoot_analyticAt.add analyticAt_const)
+    analyticAt_const.mul (unitRoot_analyticAt_zero.add analyticAt_const)
   have hdenom :
       AnalyticAt ℝ (fun t : ℝ ↦ (unitRoot t ^ 2 + unitRoot t + 1) ^ 2) 0 :=
     unitRootDenominator_analyticAt.pow 2
@@ -462,7 +462,7 @@ theorem rescaleFactor_analyticAt :
     norm_num [unitRoot]
   -- Invert the nonzero analytic root and retain its square.
   unfold rescaleFactor
-  exact (unitRoot_analyticAt.inv hroot_ne).pow 2
+  exact (unitRoot_analyticAt_zero.inv hroot_ne).pow 2
 
 /-- The rescaling defect factors through `t ^ 3` on the positive root branch. -/
 private lemma rescaleFactor_sub_one_eq (t : ℝ) (ht : 0 < 1 + t ^ 3) :
@@ -493,10 +493,10 @@ private lemma rescaleFactor_iteratedFDeriv_eq_zero (n : ℕ) (hn_pos : 0 < n)
     -(unitRoot t + 1) /
       (unitRoot t ^ 2 * (unitRoot t ^ 2 + unitRoot t + 1))
   have hnum : AnalyticAt ℝ (fun t : ℝ ↦ -(unitRoot t + 1)) 0 :=
-    (unitRoot_analyticAt.add analyticAt_const).neg
+    (unitRoot_analyticAt_zero.add analyticAt_const).neg
   have hdenom : AnalyticAt ℝ
       (fun t : ℝ ↦ unitRoot t ^ 2 * (unitRoot t ^ 2 + unitRoot t + 1)) 0 :=
-    (unitRoot_analyticAt.pow 2).mul unitRootDenominator_analyticAt
+    (unitRoot_analyticAt_zero.pow 2).mul unitRootDenominator_analyticAt
   have hdenom_ne :
       unitRoot 0 ^ 2 * (unitRoot 0 ^ 2 + unitRoot 0 + 1) ≠ 0 := by
     norm_num [unitRoot]
@@ -539,5 +539,20 @@ theorem rescaleFactor_secondIteratedFDeriv_eq_zero :
     iteratedFDeriv ℝ 2 rescaleFactor 0 = 0 := by
   -- Specialize the common cubic-order jet lemma to order two.
   exact rescaleFactor_iteratedFDeriv_eq_zero 2 (by norm_num) (by norm_num)
+
+/-- A two-entry vector is analytic when both scalar coordinates
+are analytic. -/
+private lemma analyticAtFin2Vec {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E]
+    {f : E → Fin 2 → ℝ} {z : E}
+    (h0 : AnalyticAt ℝ (fun y : E ↦ f y 0) z)
+    (h1 : AnalyticAt ℝ (fun y : E ↦ f y 1) z) :
+    AnalyticAt ℝ f z := by
+  -- Reduce the finite vector to its two coordinate germs.
+  rw [analyticAt_pi_iff]
+  intro j
+  fin_cases j
+  · simpa using h0
+  · simpa using h1
 
 end DFP.Polar.Normalized

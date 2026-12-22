@@ -16,6 +16,7 @@ public import ReasLib.Data.EReal.Function
 public import ReasLib.Data.EReal.SMul
 import Mathlib.Data.EReal.Inv
 import all ReasLib.Analysis.Convex.PositiveHomogeneous
+import ReasLib.Analysis.Convex.PositiveCone.Convexity
 
 /-!
 # Positive homogeneity and conic epigraphs
@@ -169,42 +170,13 @@ private theorem subadditive_of_add_subset_epigraph {f : H → EReal}
         _ = f x + f y := by
           rw [EReal.coe_add, EReal.coe_toReal hxtop hfx, EReal.coe_toReal hytop hfy]
 
-private theorem convex_iff_add_subset_of_isPositiveCone {C : Set H} (hC_cone : Set.IsPositiveCone C) :
-    Convex ℝ C ↔ C + C ⊆ C := by
-  constructor
-  · intro hC_convex z hz
-    rcases Set.mem_add.1 hz with ⟨x, hx, y, hy, rfl⟩
-    have hmid : ((1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y) ∈ C := by
-      exact (convex_iff_add_mem.1 hC_convex) hx hy (by positivity) (by positivity) (by norm_num)
-    have hsum : (2 : ℝ) • (((1 / 2 : ℝ) • x + (1 / 2 : ℝ) • y)) ∈ C := by
-      exact hC_cone.smul_subset (by positivity) (Set.smul_mem_smul_set hmid)
-    simpa [smul_add, smul_smul] using hsum
-  · intro hAdd
-    rw [convex_iff_add_mem]
-    intro x hx y hy a b ha hb hab
-    by_cases ha_zero : a = 0
-    · subst ha_zero
-      have hb_one : b = 1 := by linarith
-      subst hb_one
-      simpa using hy
-    by_cases hb_zero : b = 0
-    · subst hb_zero
-      have ha_one : a = 1 := by linarith
-      subst ha_one
-      simpa using hx
-    have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha_zero)
-    have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb_zero)
-    exact hAdd <| Set.add_mem_add
-      (hC_cone.smul_subset ha_pos (Set.smul_mem_smul_set hx))
-      (hC_cone.smul_subset hb_pos (Set.smul_mem_smul_set hy))
-
 /-- A positively homogeneous extended-real-valued function is subadditive if and only if its
 real-height epigraph is convex. -/
 theorem subadditive_iff_convex_epigraph_of_positivelyHomogeneous (f : H → EReal)
     (hf : PositivelyHomogeneous f) :
     Subadditive f ↔ Convex ℝ (realEpigraph f) := by
   have hcone := (positivelyHomogeneous_iff_isPositiveCone_realEpigraph f).1 hf
-  rw [convex_iff_add_subset_of_isPositiveCone hcone]
+  rw [hcone.convex_iff_add_subset]
   exact ⟨add_subset_epigraph_of_subadditive, subadditive_of_add_subset_epigraph⟩
 
 /-- Under a fixed positive-homogeneity hypothesis, a `]-∞,+∞]`-valued function is subadditive if

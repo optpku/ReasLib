@@ -38,45 +38,16 @@ variable [AddCommGroup N] [Module R N] [Module A N] [Module Bᵐᵒᵖ N]
 variable [IsScalarTower R A N] [IsScalarTower R Bᵐᵒᵖ N]
 variable [SMulCommClass A Bᵐᵒᵖ N]
 
-namespace RelativeTensor
-
-namespace Functor
-
-/-- The ground-ring module obtained from an ordinary right `A`-module by universe-polymorphic
-restriction of scalars along `R → Aᵐᵒᵖ`. -/
+/-- A right module over an algebra, viewed as a module over the ground ring.
+The relative tensor product and internal Hom use this same restriction. -/
 @[stacks 09LN "restricted carrier for ordinary relative tensor products"]
-abbrev restricted (M : ModuleCat.{x} Aᵐᵒᵖ) : ModuleCat.{x} R :=
+abbrev restrictRightModule (M : ModuleCat.{x} Aᵐᵒᵖ) : ModuleCat.{x} R :=
   (ModuleCat.restrictScalars (algebraMap R Aᵐᵒᵖ)).obj M
 
-end Functor
-
-namespace Functor
-
-end Functor
-
-end RelativeTensor
-
-namespace InternalHom
-
-namespace Functor
-
-/-- The ground-ring module obtained from an ordinary right `B`-module by universe-polymorphic
-restriction of scalars along `R → Bᵐᵒᵖ`. -/
-@[stacks 09LN "restricted carrier for ordinary relative internal Hom"]
-abbrev restricted (P : ModuleCat.{x} Bᵐᵒᵖ) : ModuleCat.{x} R :=
-  (ModuleCat.restrictScalars (algebraMap R Bᵐᵒᵖ)).obj P
-
-end Functor
-
-namespace Functor
-
-end Functor
-
-namespace Functor
-
-end Functor
-
-end InternalHom
+-- Retain the independent citation for internal Hom on the same declaration.
+run_cmd do
+  Mathlib.CrossRef.addTagEntry ``Module.Bimodule.restrictRightModule .stacks "09LN"
+    "restricted carrier for ordinary relative internal Hom"
 
 namespace TensorHom
 

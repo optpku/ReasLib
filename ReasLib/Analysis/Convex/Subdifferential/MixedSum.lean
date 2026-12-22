@@ -13,6 +13,7 @@ module
 
 public import ReasLib.Analysis.Convex.Conjugate.MixedSum
 public import ReasLib.Analysis.Convex.Conjugate.FenchelYoungSum
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import Mathlib.Data.Fintype.Sort
 import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
@@ -127,6 +128,6 @@ theorem subgradientInequalitySet_sum_of_mixed_domains {m n : ℕ}
     obtain ⟨u, hu, rfl⟩ := (Set.mem_fintype_sum _ _).mp hp
     intro y
     have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ ↦ hu i y)
-    simpa only [Finset.sum_add_distrib, ← ereal_coe_sum, LinearMap.sum_apply] using h
+    simpa only [Finset.sum_add_distrib, ← EReal.coe_finsetSum, LinearMap.sum_apply] using h
 
 end ERealConvex

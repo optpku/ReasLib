@@ -318,7 +318,7 @@ private lemma full_dual_row_eq_active_rows_reindexed_of_zero_off_active
       ((y ᵥ* (A.map (Rat.castHom ℝ))) j) =
         ∑ i : Fin m, y i * (((A i j : ℚ) : ℝ)) := by
     -- Expand the full-row vecMul coordinate into a finite sum over all rows.
-    simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
+    simp [Matrix.vecMul, dotProduct, Matrix.map_apply]
   have hfilter :
       Finset.sum (Finset.univ.filter (fun i : Fin m ↦ i ∈ α))
         (fun i ↦ y i * (((A i j : ℚ) : ℝ))) =
@@ -497,7 +497,7 @@ private lemma active_rows_real_vecMul_eq_of_nat_finsupp_sum
           RationalMatrixPolyhedron.activeRows A b F) j)
           = ∑ i : RationalMatrixPolyhedron.activeRowIndices A b F,
               (u i : ℚ) * RationalMatrixPolyhedron.activeRows A b F i j := by
-              simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
+              simp [Matrix.vecMul, dotProduct]
       _ = u.sum
             (fun i k ↦ (k : ℚ) * RationalMatrixPolyhedron.activeRows A b F i j) := by
             symm
@@ -505,7 +505,7 @@ private lemma active_rows_real_vecMul_eq_of_nat_finsupp_sum
             intro i
             simp
       _ = (u.sum (fun i k ↦ k • RationalMatrixPolyhedron.activeRows A b F i)) j := by
-            simpa [Finsupp.sum, Pi.smul_apply, smul_eq_mul]
+            simp [Finsupp.sum, Pi.smul_apply, smul_eq_mul]
       _ = (c j : ℚ) := by
             simpa using (congrFun hu j).symm
   have hqjR :
@@ -927,7 +927,7 @@ private lemma active_row_nat_finsupp_of_integral_dual_value_on_face
               Matrix.map (RationalMatrixPolyhedron.activeRows A b F) (Rat.castHom ℝ)) j) := by
                 symm
                 exact (activeRows_real_vecMul_apply A b F _ j).trans
-                  (by simp [Matrix.vecMul, dotProduct, α] <;> rfl)
+                  (by simp [Matrix.vecMul, dotProduct, α])
       _ = (c j : ℝ) := congrFun hu_row_real j
   have huj :
       ((fun i : α ↦ (u i : ℚ)) ᵥ* RationalMatrixPolyhedron.activeRows A b F) j = (c j : ℚ) := by
@@ -941,7 +941,7 @@ private lemma active_row_nat_finsupp_of_integral_dual_value_on_face
     _ = (u.sum (fun i k ↦ k • RationalMatrixPolyhedron.activeRows A b F i)) j := by
           symm
           rw [Finsupp.sum_fintype]
-          · simp [Pi.smul_apply, smul_eq_mul]
+          · simp
           · intro i
             simp
 
@@ -1015,8 +1015,7 @@ theorem totally_dual_integral_iff_active_rows_hilbert_basis
         (_hF_extreme : IsExtreme ℝ (rational_matrix_polyhedron A b) F),
           PointedCone.IsRationalHilbertBasis (RationalMatrixPolyhedron.activeRows A b F) := by
   constructor
-  · intro hTDI
-    intro F hF_nonempty hF_extreme c hc
+  · intro hTDI F hF_nonempty hF_extreme c hc
     let α := RationalMatrixPolyhedron.activeRowIndices A b F
     let cR : Fin n → ℝ := fun j ↦ (c j : ℝ)
     obtain ⟨xStar, hxStarF⟩ := hF_nonempty
@@ -1511,7 +1510,7 @@ private lemma existsIntegralHilbertAugmentationWithOptimalCertificates
     calc
       (y ᵥ* ((C.map (Int.castRingHom ℚ)).map (Rat.castHom ℝ))) u =
           ∑ r : Fin k, y r * (C r u : ℝ) := by
-            simp [Matrix.vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply]
+            simp [Matrix.vecMul, dotProduct, Matrix.map_apply]
       _ = ∑ j : Fin (t S), (μ j : ℝ) * (C (inj j) u : ℝ) :=
         hyAggregate (fun r ↦ (C r u : ℝ))
       _ = ∑ j : Fin (t S), (μ j : ℝ) * (h S j u : ℝ) := by

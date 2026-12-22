@@ -13,6 +13,16 @@ namespace DifferentialGeometry.Topology
 
 open Set
 
+theorem PiecewiseLinear.mem_frontier_union_of_notMem {X : Type*} [TopologicalSpace X]
+    {A B : Set X} (hB : IsClosed B) {q : X}
+    (hq : q ∈ frontier A) (hqB : q ∉ B) : q ∈ frontier (A ∪ B) := by
+  refine ⟨closure_mono subset_union_left hq.1, fun hqi => hq.2 ?_⟩
+  refine mem_interior.mpr ⟨interior (A ∪ B) ∩ Bᶜ, fun z hz => ?_,
+    isOpen_interior.inter hB.isOpen_compl, ⟨hqi, hqB⟩⟩
+  rcases interior_subset hz.1 with h | h
+  · exact h
+  · exact absurd h hz.2
+
 theorem frontier_union_eq_sdiff_closure_of_frontier_subset_interior
     {X : Type*} [TopologicalSpace X] {A B : Set X}
     (hB : frontier B ⊆ interior A) :

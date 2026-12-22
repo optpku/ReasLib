@@ -207,8 +207,8 @@ theorem combine_smoothness_of_summands
       (chartAt H α).source := by
   set W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     DifferentialGeometry.PDE.DeTurck.deTurckVF (I := I)
-      (smoothRiemannianMetricToInfty (I := I) g)
-      (smoothRiemannianMetricToInfty (I := I) g_bg) with hW_def
+      g
+      g_bg with hW_def
   have hRic : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun x : M => ricciTensor (I := I) g x
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
@@ -228,7 +228,7 @@ theorem combine_smoothness_of_summands
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by
     intro x
     change ((-2 : ℝ) • ricciTensor (I := I)
-            (smoothRiemannianMetricToInfty (I := I) g) x +
+            g x +
           lieDerivMetricClm (I := I) g W x)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) =
       (-2 : ℝ) * (ricciTensor (I := I) g x
@@ -241,18 +241,6 @@ theorem combine_smoothness_of_summands
     rfl
   refine ContMDiffOn.congr ?_ (fun x _ => (h_unfold x).symm)
   exact ((contMDiffOn_const (c := (-2 : ℝ))).mul hRic).add hLie
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem linearity_in_second_derivatives
-    (g_bg g : SmoothRiemannianMetric I M)
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun x : M =>
-        deTurckRicciRHS (I := I) g_bg g x
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x))
-      (chartAt H α).source :=
-  combine_smoothness_of_summands (I := I) g_bg g α i j
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

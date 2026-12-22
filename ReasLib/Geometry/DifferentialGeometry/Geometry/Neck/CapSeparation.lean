@@ -88,7 +88,7 @@ theorem SpatialNeck.set_subset_image_slab_of_intersects_unit_slab
   apply (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr
   linarith
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ConnectedSpace (Sphere 2) :=
   isConnected_iff_connectedSpace.mp
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)

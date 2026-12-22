@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 Source: https://github.com/qinz1yang/differential-geometry
 -/
+import ReasLib.Data.Set.SubspaceIntersection
 import ReasLib.Geometry.DifferentialGeometry.Topology.VanKampen.FullGroupoid
 import ReasLib.Geometry.DifferentialGeometry.Topology.VanKampen.Representative
 import ReasLib.Geometry.DifferentialGeometry.Topology.VanKampen.RetractPushout
@@ -18,8 +19,6 @@ namespace DifferentialGeometry.Topology.VanKampen
 
 abbrev FundamentalGroupoidOn (Y : Type u) [TopologicalSpace Y] (A : Set Y) :=
   (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid Y | z.as ∈ A}).objs
-
-def selectedIn {X : Type u} (A B : Set X) : Set B := {x | x.1 ∈ A}
 
 def fundamentalGroupoidMapOn {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
     {A : Set Y} {B : Set Z} (f : C(Y, Z)) (hf : MapsTo f A B) :
@@ -118,30 +117,25 @@ noncomputable def fundamentalGroupoidOnInclusionEquivalence
 
 def selectedInterToLeft {X : Type u} [TopologicalSpace X]
     (A U V : Set X) :
-    FundamentalGroupoidOn (↑(U ∩ V)) (selectedIn A (U ∩ V)) ⥤
-      FundamentalGroupoidOn U (selectedIn A U) :=
+    FundamentalGroupoidOn (↑(U ∩ V)) (Set.subspaceIntersection A (U ∩ V)) ⥤
+      FundamentalGroupoidOn U (Set.subspaceIntersection A U) :=
   fundamentalGroupoidMapOn (interToLeft U V) (fun _ hx => hx)
 
 def selectedInterToRight {X : Type u} [TopologicalSpace X]
     (A U V : Set X) :
-    FundamentalGroupoidOn (↑(U ∩ V)) (selectedIn A (U ∩ V)) ⥤
-      FundamentalGroupoidOn V (selectedIn A V) :=
+    FundamentalGroupoidOn (↑(U ∩ V)) (Set.subspaceIntersection A (U ∩ V)) ⥤
+      FundamentalGroupoidOn V (Set.subspaceIntersection A V) :=
   fundamentalGroupoidMapOn (interToRight U V) (fun _ hx => hx)
 
-def selectedLeftToAmbient {X : Type u} [TopologicalSpace X]
-    (A U : Set X) : FundamentalGroupoidOn U (selectedIn A U) ⥤
+def selectedToAmbient {X : Type u} [TopologicalSpace X]
+    (A U : Set X) : FundamentalGroupoidOn U (Set.subspaceIntersection A U) ⥤
       FundamentalGroupoidOn X A :=
   fundamentalGroupoidMapOn (subsetToAmbient U) (fun _ hx => hx)
 
-def selectedRightToAmbient {X : Type u} [TopologicalSpace X]
-    (A V : Set X) : FundamentalGroupoidOn V (selectedIn A V) ⥤
-      FundamentalGroupoidOn X A :=
-  fundamentalGroupoidMapOn (subsetToAmbient V) (fun _ hx => hx)
-
 theorem selectedGroupoid_coverSquare_commutes
     {X : Type u} [TopologicalSpace X] (A U V : Set X) :
-    selectedInterToLeft A U V ⋙ selectedLeftToAmbient A U =
-      selectedInterToRight A U V ⋙ selectedRightToAmbient A V := by
+    selectedInterToLeft A U V ⋙ selectedToAmbient A U =
+      selectedInterToRight A U V ⋙ selectedToAmbient A V := by
   apply Functor.hext
   · intro z
     rfl
@@ -158,19 +152,19 @@ theorem selectedGroupoid_coverSquare_commutes
 def selectedGroupoidSquareIsPushoutStatement
     {X : Type u} [TopologicalSpace X] (A U V : Set X) : Prop :=
   @IsPushout Grpd.{u, u} _
-    (Grpd.of (FundamentalGroupoidOn (↑(U ∩ V)) (selectedIn A (U ∩ V))))
-    (Grpd.of (FundamentalGroupoidOn U (selectedIn A U)))
-    (Grpd.of (FundamentalGroupoidOn V (selectedIn A V)))
+    (Grpd.of (FundamentalGroupoidOn (↑(U ∩ V)) (Set.subspaceIntersection A (U ∩ V))))
+    (Grpd.of (FundamentalGroupoidOn U (Set.subspaceIntersection A U)))
+    (Grpd.of (FundamentalGroupoidOn V (Set.subspaceIntersection A V)))
     (Grpd.of (FundamentalGroupoidOn X A))
     (selectedInterToLeft A U V)
     (selectedInterToRight A U V)
-    (selectedLeftToAmbient A U)
-    (selectedRightToAmbient A V)
+    (selectedToAmbient A U)
+    (selectedToAmbient A V)
 
 theorem isRepresentative_of_cover {X : Type u} [TopologicalSpace X]
     {A U V : Set X} (hcover : U ∪ V = univ)
-    (hAU : IsRepresentative (selectedIn A U))
-    (hAV : IsRepresentative (selectedIn A V)) : IsRepresentative A := by
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V)) : IsRepresentative A := by
   intro x
   have hx : x ∈ U ∪ V := by rw [hcover]; trivial
   rcases hx with hxU | hxV
@@ -180,10 +174,10 @@ theorem isRepresentative_of_cover {X : Type u} [TopologicalSpace X]
     exact ⟨a.1, haA, hax.map continuous_subtype_val⟩
 
 noncomputable def leftRepresentativeChoice {X : Type u} [TopologicalSpace X]
-    (A U V : Set X) (hAU : IsRepresentative (selectedIn A U))
+    (A U V : Set X) (hAU : IsRepresentative (Set.subspaceIntersection A U))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)}) :
-    RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ selectedIn A U} := by
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)}) :
+    RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ Set.subspaceIntersection A U} := by
   classical
   exact {
   obj z := if hzV : z.as.1 ∈ V then
@@ -208,10 +202,10 @@ noncomputable def leftRepresentativeChoice {X : Type u} [TopologicalSpace X]
         (representativeChoiceOfIsRepresentative hAU).hom z }
 
 noncomputable def rightRepresentativeChoice {X : Type u} [TopologicalSpace X]
-    (A U V : Set X) (hAV : IsRepresentative (selectedIn A V))
+    (A U V : Set X) (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)}) :
-    RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ selectedIn A V} := by
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)}) :
+    RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ Set.subspaceIntersection A V} := by
   classical
   exact {
   obj z := if hzU : z.as.1 ∈ U then
@@ -237,8 +231,8 @@ noncomputable def rightRepresentativeChoice {X : Type u} [TopologicalSpace X]
 
 noncomputable def ambientRepresentativeChoice {X : Type u} [TopologicalSpace X]
     (A U V : Set X) (hcover : U ∪ V = univ)
-    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ selectedIn A U})
-    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ selectedIn A V}) :
+    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ Set.subspaceIntersection A U})
+    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ Set.subspaceIntersection A V}) :
     RepresentativeChoice (FundamentalGroupoid X) {z | z.as ∈ A} := by
   classical
   exact {
@@ -276,9 +270,9 @@ noncomputable def ambientRepresentativeChoice {X : Type u} [TopologicalSpace X]
 set_option backward.isDefEq.respectTransparency false in
 theorem interToLeft_map_normalizedObj_eq
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAU : IsRepresentative (selectedIn A U))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid (↑(U ∩ V))) :
     (FundamentalGroupoid.map (interToLeft U V)).obj (dW.normalizedObj z) =
       (leftRepresentativeChoice A U V hAU dW).normalizedObj
@@ -300,11 +294,11 @@ theorem interToLeft_map_normalizedObj_eq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzU : J.obj z ∈ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzW : z ∈ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzU : J.obj z ∈ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     rw [dW.normalizedObj_of_mem hzW, dU.normalizedObj_of_mem hzU]
-  · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzU : J.obj z ∉ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzW : z ∉ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzU : J.obj z ∉ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     unfold RepresentativeChoice.normalizedObj
     rw [ite_eq_right hzW, ite_eq_right hzU]
     change J.obj (dW.obj z) = dU.obj (J.obj z)
@@ -313,9 +307,9 @@ theorem interToLeft_map_normalizedObj_eq
 set_option backward.isDefEq.respectTransparency false in
 theorem interToLeft_map_normalizedHom_heq
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAU : IsRepresentative (selectedIn A U))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid (↑(U ∩ V))) :
     (FundamentalGroupoid.map (interToLeft U V)).map (dW.normalizedHom z) ≍
       (leftRepresentativeChoice A U V hAU dW).normalizedHom
@@ -331,14 +325,14 @@ theorem interToLeft_map_normalizedHom_heq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzU : J.obj z ∈ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzW : z ∈ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzU : J.obj z ∈ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hmap := Functor.map_heq J (dW.normalizedObj_of_mem hzW) rfl
       (dW.normalizedHom_heq_id_of_mem hzW)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dU.normalizedHom_heq_id_of_mem hzU).symm)
-  · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzU : J.obj z ∉ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzW : z ∉ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzU : J.obj z ∉ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hmap := Functor.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzW]) rfl
       (dW.normalizedHom_heq_hom_of_not_mem hzW)
@@ -356,9 +350,9 @@ theorem interToLeft_map_normalizedHom_heq
 set_option backward.isDefEq.respectTransparency false in
 theorem interToLeft_comp_representativeRetraction
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAU : IsRepresentative (selectedIn A U))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)}) :
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)}) :
     FundamentalGroupoid.map (interToLeft U V) ⋙
         representativeRetraction (leftRepresentativeChoice A U V hAU dW) =
       representativeRetraction dW ⋙ selectedInterToLeft A U V := by
@@ -369,9 +363,9 @@ theorem interToLeft_comp_representativeRetraction
 set_option backward.isDefEq.respectTransparency false in
 theorem interToRight_map_normalizedObj_eq
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid (↑(U ∩ V))) :
     (FundamentalGroupoid.map (interToRight U V)).obj (dW.normalizedObj z) =
       (rightRepresentativeChoice A U V hAV dW).normalizedObj
@@ -393,11 +387,11 @@ theorem interToRight_map_normalizedObj_eq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzV : J.obj z ∈ {q | q.as ∈ selectedIn A V} := hzA
+  · have hzW : z ∈ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzV : J.obj z ∈ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
     rw [dW.normalizedObj_of_mem hzW, dV.normalizedObj_of_mem hzV]
-  · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzV : J.obj z ∉ {q | q.as ∈ selectedIn A V} := hzA
+  · have hzW : z ∉ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzV : J.obj z ∉ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
     unfold RepresentativeChoice.normalizedObj
     rw [ite_eq_right hzW, ite_eq_right hzV]
     change J.obj (dW.obj z) = dV.obj (J.obj z)
@@ -406,9 +400,9 @@ theorem interToRight_map_normalizedObj_eq
 set_option backward.isDefEq.respectTransparency false in
 theorem interToRight_map_normalizedHom_heq
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid (↑(U ∩ V))) :
     (FundamentalGroupoid.map (interToRight U V)).map (dW.normalizedHom z) ≍
       (rightRepresentativeChoice A U V hAV dW).normalizedHom
@@ -424,14 +418,14 @@ theorem interToRight_map_normalizedHom_heq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzW : z ∈ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzV : J.obj z ∈ {q | q.as ∈ selectedIn A V} := hzA
+  · have hzW : z ∈ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzV : J.obj z ∈ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
     have hmap := Functor.map_heq J (dW.normalizedObj_of_mem hzW) rfl
       (dW.normalizedHom_heq_id_of_mem hzW)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dV.normalizedHom_heq_id_of_mem hzV).symm)
-  · have hzW : z ∉ {q | q.as ∈ selectedIn A (U ∩ V)} := hzA
-    have hzV : J.obj z ∉ {q | q.as ∈ selectedIn A V} := hzA
+  · have hzW : z ∉ {q | q.as ∈ Set.subspaceIntersection A (U ∩ V)} := hzA
+    have hzV : J.obj z ∉ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
     have hmap := Functor.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzW]) rfl
       (dW.normalizedHom_heq_hom_of_not_mem hzW)
@@ -448,9 +442,9 @@ theorem interToRight_map_normalizedHom_heq
 
 theorem interToRight_comp_representativeRetraction
     {X : Type u} [TopologicalSpace X] (A U V : Set X)
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)}) :
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)}) :
     FundamentalGroupoid.map (interToRight U V) ⋙
         representativeRetraction (rightRepresentativeChoice A U V hAV dW) =
       representativeRetraction dW ⋙ selectedInterToRight A U V := by
@@ -461,8 +455,8 @@ theorem interToRight_comp_representativeRetraction
 set_option backward.isDefEq.respectTransparency false in
 theorem leftToAmbient_map_normalizedObj_eq
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ selectedIn A U})
-    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ selectedIn A V})
+    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ Set.subspaceIntersection A U})
+    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ Set.subspaceIntersection A V})
     (z : FundamentalGroupoid U) :
     (FundamentalGroupoid.map (subsetToAmbient U)).obj (dU.normalizedObj z) =
       (ambientRepresentativeChoice A U V hcover dU dV).normalizedObj
@@ -481,10 +475,10 @@ theorem leftToAmbient_map_normalizedObj_eq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzSelU : z ∈ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzSelU : z ∈ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hzSelX : J.obj z ∈ {q | q.as ∈ A} := hzA
     rw [dU.normalizedObj_of_mem hzSelU, dX.normalizedObj_of_mem hzSelX]
-  · have hzSelU : z ∉ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzSelU : z ∉ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hzSelX : J.obj z ∉ {q | q.as ∈ A} := hzA
     unfold RepresentativeChoice.normalizedObj
     rw [ite_eq_right hzSelU, ite_eq_right hzSelX]
@@ -494,8 +488,8 @@ theorem leftToAmbient_map_normalizedObj_eq
 set_option backward.isDefEq.respectTransparency false in
 theorem leftToAmbient_map_normalizedHom_heq
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ selectedIn A U})
-    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ selectedIn A V})
+    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ Set.subspaceIntersection A U})
+    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ Set.subspaceIntersection A V})
     (z : FundamentalGroupoid U) :
     (FundamentalGroupoid.map (subsetToAmbient U)).map (dU.normalizedHom z) ≍
       (ambientRepresentativeChoice A U V hcover dU dV).normalizedHom
@@ -510,13 +504,13 @@ theorem leftToAmbient_map_normalizedHom_heq
     apply Subtype.ext
     rfl
   by_cases hzA : z.as.1 ∈ A
-  · have hzSelU : z ∈ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzSelU : z ∈ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hzSelX : J.obj z ∈ {q | q.as ∈ A} := hzA
     have hmap := Functor.map_heq J (dU.normalizedObj_of_mem hzSelU) rfl
       (dU.normalizedHom_heq_id_of_mem hzSelU)
     exact hmap.trans ((heq_of_eq (J.map_id z)).trans
       (dX.normalizedHom_heq_id_of_mem hzSelX).symm)
-  · have hzSelU : z ∉ {q | q.as ∈ selectedIn A U} := hzA
+  · have hzSelU : z ∉ {q | q.as ∈ Set.subspaceIntersection A U} := hzA
     have hzSelX : J.obj z ∉ {q | q.as ∈ A} := hzA
     have hmap := Functor.map_heq J
       (by simp [RepresentativeChoice.normalizedObj, hzSelU]) rfl
@@ -533,11 +527,11 @@ theorem leftToAmbient_map_normalizedHom_heq
 
 theorem leftToAmbient_comp_representativeRetraction
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ selectedIn A U})
-    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ selectedIn A V}) :
+    (dU : RepresentativeChoice (FundamentalGroupoid U) {z | z.as ∈ Set.subspaceIntersection A U})
+    (dV : RepresentativeChoice (FundamentalGroupoid V) {z | z.as ∈ Set.subspaceIntersection A V}) :
     FundamentalGroupoid.map (subsetToAmbient U) ⋙
         representativeRetraction (ambientRepresentativeChoice A U V hcover dU dV) =
-      representativeRetraction dU ⋙ selectedLeftToAmbient A U := by
+      representativeRetraction dU ⋙ selectedToAmbient A U := by
   apply fundamentalGroupoidMap_comp_representativeRetraction
   · exact leftToAmbient_map_normalizedObj_eq A U V hcover dU dV
   · exact leftToAmbient_map_normalizedHom_heq A U V hcover dU dV
@@ -545,10 +539,10 @@ theorem leftToAmbient_comp_representativeRetraction
 set_option backward.isDefEq.respectTransparency false in
 theorem rightToAmbient_map_normalizedObj_eq
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (hAU : IsRepresentative (selectedIn A U))
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid V) :
     let dU := leftRepresentativeChoice A U V hAU dW
     let dV := rightRepresentativeChoice A U V hAV dW
@@ -598,10 +592,10 @@ theorem rightToAmbient_map_normalizedObj_eq
       apply Subtype.ext
       rfl
     by_cases hzA : z.as.1 ∈ A
-    · have hzSelV : z ∈ {q | q.as ∈ selectedIn A V} := hzA
+    · have hzSelV : z ∈ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
       have hzSelX : JV.obj z ∈ {q | q.as ∈ A} := hzA
       rw [dV.normalizedObj_of_mem hzSelV, dX.normalizedObj_of_mem hzSelX]
-    · have hzSelV : z ∉ {q | q.as ∈ selectedIn A V} := hzA
+    · have hzSelV : z ∉ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
       have hzSelX : JV.obj z ∉ {q | q.as ∈ A} := hzA
       unfold RepresentativeChoice.normalizedObj
       rw [ite_eq_right hzSelV, ite_eq_right hzSelX]
@@ -611,10 +605,10 @@ theorem rightToAmbient_map_normalizedObj_eq
 set_option backward.isDefEq.respectTransparency false in
 theorem rightToAmbient_map_normalizedHom_heq
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (hAU : IsRepresentative (selectedIn A U))
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)})
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
     (z : FundamentalGroupoid V) :
     let dU := leftRepresentativeChoice A U V hAU dW
     let dV := rightRepresentativeChoice A U V hAV dW
@@ -677,13 +671,13 @@ theorem rightToAmbient_map_normalizedHom_heq
       apply Subtype.ext
       rfl
     by_cases hzA : z.as.1 ∈ A
-    · have hzSelV : z ∈ {q | q.as ∈ selectedIn A V} := hzA
+    · have hzSelV : z ∈ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
       have hzSelX : JV.obj z ∈ {q | q.as ∈ A} := hzA
       have hmap := Functor.map_heq JV (dV.normalizedObj_of_mem hzSelV) rfl
         (dV.normalizedHom_heq_id_of_mem hzSelV)
       exact hmap.trans ((heq_of_eq (JV.map_id z)).trans
         (dX.normalizedHom_heq_id_of_mem hzSelX).symm)
-    · have hzSelV : z ∉ {q | q.as ∈ selectedIn A V} := hzA
+    · have hzSelV : z ∉ {q | q.as ∈ Set.subspaceIntersection A V} := hzA
       have hzSelX : JV.obj z ∉ {q | q.as ∈ A} := hzA
       have hmap := Functor.map_heq JV
         (by simp [RepresentativeChoice.normalizedObj, hzSelV]) rfl
@@ -700,15 +694,15 @@ theorem rightToAmbient_map_normalizedHom_heq
 
 theorem rightToAmbient_comp_representativeRetraction
     {X : Type u} [TopologicalSpace X] (A U V : Set X) (hcover : U ∪ V = univ)
-    (hAU : IsRepresentative (selectedIn A U))
-    (hAV : IsRepresentative (selectedIn A V))
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
     (dW : RepresentativeChoice (FundamentalGroupoid (↑(U ∩ V)))
-      {z | z.as ∈ selectedIn A (U ∩ V)}) :
+      {z | z.as ∈ Set.subspaceIntersection A (U ∩ V)}) :
     let dU := leftRepresentativeChoice A U V hAU dW
     let dV := rightRepresentativeChoice A U V hAV dW
     FundamentalGroupoid.map (subsetToAmbient V) ⋙
         representativeRetraction (ambientRepresentativeChoice A U V hcover dU dV) =
-      representativeRetraction dV ⋙ selectedRightToAmbient A V := by
+      representativeRetraction dV ⋙ selectedToAmbient A V := by
   dsimp only
   apply fundamentalGroupoidMap_comp_representativeRetraction
   · exact rightToAmbient_map_normalizedObj_eq A U V hcover hAU hAV dW
@@ -716,9 +710,9 @@ theorem rightToAmbient_comp_representativeRetraction
 
 theorem seifertVanKampenOn {X : Type u} [TopologicalSpace X] (A U V : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
-    (hAU : IsRepresentative (selectedIn A U))
-    (hAV : IsRepresentative (selectedIn A V))
-    (hAW : IsRepresentative (selectedIn A (U ∩ V))) :
+    (hAU : IsRepresentative (Set.subspaceIntersection A U))
+    (hAV : IsRepresentative (Set.subspaceIntersection A V))
+    (hAW : IsRepresentative (Set.subspaceIntersection A (U ∩ V))) :
     selectedGroupoidSquareIsPushoutStatement A U V := by
   let dW := representativeChoiceOfIsRepresentative hAW
   let dU := leftRepresentativeChoice A U V hAU dW
@@ -726,24 +720,24 @@ theorem seifertVanKampenOn {X : Type u} [TopologicalSpace X] (A U V : Set X)
   let dX := ambientRepresentativeChoice A U V hcover dU dV
   let iW := CategoryTheory.Subgroupoid.hom
     (CategoryTheory.Subgroupoid.full
-      {z : FundamentalGroupoid (↑(U ∩ V)) | z.as ∈ selectedIn A (U ∩ V)})
+      {z : FundamentalGroupoid (↑(U ∩ V)) | z.as ∈ Set.subspaceIntersection A (U ∩ V)})
   let iU := CategoryTheory.Subgroupoid.hom
-    (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid U | z.as ∈ selectedIn A U})
+    (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid U | z.as ∈ Set.subspaceIntersection A U})
   let iV := CategoryTheory.Subgroupoid.hom
-    (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid V | z.as ∈ selectedIn A V})
+    (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid V | z.as ∈ Set.subspaceIntersection A V})
   let iX := CategoryTheory.Subgroupoid.hom
     (CategoryTheory.Subgroupoid.full {z : FundamentalGroupoid X | z.as ∈ A})
   let R : @CommSqRetract Grpd.{u, u} _
-      (Grpd.of (FundamentalGroupoidOn (↑(U ∩ V)) (selectedIn A (U ∩ V))))
-      (Grpd.of (FundamentalGroupoidOn U (selectedIn A U)))
-      (Grpd.of (FundamentalGroupoidOn V (selectedIn A V)))
+      (Grpd.of (FundamentalGroupoidOn (↑(U ∩ V)) (Set.subspaceIntersection A (U ∩ V))))
+      (Grpd.of (FundamentalGroupoidOn U (Set.subspaceIntersection A U)))
+      (Grpd.of (FundamentalGroupoidOn V (Set.subspaceIntersection A V)))
       (Grpd.of (FundamentalGroupoidOn X A))
       (Grpd.of (FundamentalGroupoid (↑(U ∩ V))))
       (Grpd.of (FundamentalGroupoid U))
       (Grpd.of (FundamentalGroupoid V))
       (Grpd.of (FundamentalGroupoid X))
       (selectedInterToLeft A U V) (selectedInterToRight A U V)
-      (selectedLeftToAmbient A U) (selectedRightToAmbient A V)
+      (selectedToAmbient A U) (selectedToAmbient A V)
       (FundamentalGroupoid.map (interToLeft U V))
       (FundamentalGroupoid.map (interToRight U V))
       (FundamentalGroupoid.map (subsetToAmbient U))

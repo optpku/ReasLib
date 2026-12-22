@@ -33,13 +33,9 @@ namespace PresheafOfModules.KernelCotangent.Stalk
 
 variable {X : TopCat.{u}} {R S : X.Presheaf CommRingCat.{u}}
 
-/-- The morphism on stalk rings induced by a morphism of commutative-ring presheaves. -/
-abbrev ringMap (f : R ⟶ S) (x : X) : R.stalk x ⟶ S.stalk x :=
-  (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f
-
 /-- The kernel ideal of the induced morphism on stalk rings. -/
 abbrev ideal (f : R ⟶ S) (x : X) : Ideal (R.stalk x) :=
-  RingHom.ker (ringMap f x).hom
+  RingHom.ker (PresheafOfModules.stalkRingMap f x).hom
 
 /-- The kernel-cotangent module of the induced morphism on stalk rings. -/
 abbrev target (f : R ⟶ S) (x : X) : ModuleCat (R.stalk x) :=
@@ -74,7 +70,7 @@ noncomputable def representative (f : R ⟶ S) (x : X) (z : ideal f x) :
     imageGermEqZero :=
       (TopCat.Presheaf.stalkFunctor_map_germ_apply h.choose x h.choose_spec.choose f
           h.choose_spec.choose_spec.choose).symm.trans
-        ((congrArg (fun r : R.stalk x ↦ ringMap f x r)
+        ((congrArg (fun r : R.stalk x ↦ PresheafOfModules.stalkRingMap f x r)
             h.choose_spec.choose_spec.choose_spec).trans
           ((RingHom.mem_ker.mp z.2).trans
             (map_zero (S.germ h.choose x h.choose_spec.choose).hom).symm)) }

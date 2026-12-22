@@ -180,7 +180,7 @@ theorem eventually_spatialNeck_inverse_transport_of_mem_closedBall
   have hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k
     rw [hcanonical k]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric Phi k
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric Phi k
   obtain ⟨hAcompact, k0, hk0⟩ := KappaSolutions.exists_pointed_inverse_capture_at
     C hreference hcomplete L.basepoint (s := rho + R) (add_nonneg hrho hR.le)
     (show (0 : ℝ) < 1 by norm_num)

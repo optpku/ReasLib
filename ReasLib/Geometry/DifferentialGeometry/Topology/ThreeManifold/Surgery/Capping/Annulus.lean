@@ -21,10 +21,10 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "A" => S2 × Icc (1 / 4 : ℝ) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 local instance : Fact ((1 / 4 : ℝ) < 1) := ⟨by norm_num⟩
-local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
-local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private def capAnnulusPoint (q : A) : ClosedCell 3 :=
   ⟨q.2.val • q.1.val, by
@@ -98,7 +98,6 @@ def capAnnulusHomeomorphRange (b : T.Boundary) : A ≃ₜ range (C.capAnnulusMap
 private theorem quarter_norm (z : S2) : ‖(1 / 4 : ℝ) • z.val‖ < 1 := by
   rw [norm_smul, Real.norm_eq_abs, norm_eq_of_mem_sphere, mul_one]
   norm_num
-
 
 theorem capAnnulusMap_inner (b : T.Boundary) (z : S2) :
     C.capAnnulusMap b (z, ⟨1 / 4, by norm_num⟩) =

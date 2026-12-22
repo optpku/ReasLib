@@ -119,7 +119,7 @@ public lemma isCaratheodory_image_add_and_volume
         MeasureTheory.volume t =
           MeasureTheory.volume ((fun y : EuclideanSpace ℝ (Fin n) => x + y) ⁻¹' t) := by
       symm
-      simpa using (MeasureTheory.measure_preimage_add MeasureTheory.volume x t)
+      simp
     have hInterEq :
         MeasureTheory.volume (t ∩ ((fun y : EuclideanSpace ℝ (Fin n) => x + y) '' E)) =
           MeasureTheory.volume

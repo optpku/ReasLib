@@ -24,7 +24,7 @@ def cheegerGromollSoulTheorem {E H M : Type*}
     [SigmaCompactSpace M] [T2Space M]
     (g : SmoothRiemannianMetric I M) : Prop :=
   ConnectedSpace M → NoncompactSpace M → BoundarylessManifold I M →
-    RiemannianMetricComplete g → hasNonnegativeSectionalCurvature g →
+    RiemannianMetricComplete g → HasNonnegativeSectionalCurvature g →
     ∃ (S : Set M) (d : ℕ) (c : ChartedSpace (EuclideanSpace ℝ (Fin d)) S),
       letI := c
       let IS := 𝓘(ℝ, EuclideanSpace ℝ (Fin d))

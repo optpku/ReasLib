@@ -91,7 +91,7 @@ private theorem sourceLocus_preimage_of_precoverage
     (hopen : ∀ {A B : Scheme.{u}} (a : A ⟶ B), Q a → IsOpenMap a)
     {X Y X' : Scheme.{u}} (f : X ⟶ Y) (g : X' ⟶ X) (hg : Q g) :
     g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := by
-  letI : IsZariskiLocalAtSource P :=
+  let : IsZariskiLocalAtSource P :=
     IsLocalAtSource.of_le (Scheme.precoverage_mono hQ)
   apply le_antisymm
   · apply P.sourceLocus_maximal
@@ -129,26 +129,26 @@ theorem sourceLocus_preimage_fppf
     [P.IsLocalAtSource Scheme.fppfPrecoverage]
     (f : X ⟶ Y) (g : X' ⟶ X) [Flat g] [LocallyOfFinitePresentation g] :
     g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := by
-  letI : P.IsLocalAtSource
+  let : P.IsLocalAtSource
       (Scheme.precoverage ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation)) :=
     ‹P.IsLocalAtSource Scheme.fppfPrecoverage›
-  letI : MorphismProperty.IsStableUnderComposition
+  let : MorphismProperty.IsStableUnderComposition
       ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) :=
     { comp_mem := fun a b ha hb ↦
         ⟨Flat.comp a b (hf := ha.1) (hg := hb.1),
           locallyOfFinitePresentation_comp a b (hf := ha.2) (hg := hb.2)⟩ }
-  letI : MorphismProperty.IsStableUnderBaseChange
+  let : MorphismProperty.IsStableUnderBaseChange
       ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation) :=
     @MorphismProperty.IsStableUnderBaseChange.inf Scheme.{u} _ @Flat @LocallyOfFinitePresentation
       Flat.isStableUnderBaseChange locallyOfFinitePresentation_isStableUnderBaseChange
   refine sourceLocus_preimage_of_precoverage P
     ((@Flat : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFinitePresentation)
     (fun {_ _} a ha ↦ ?_) (fun {_ _} a ha ↦ ?_) f g ⟨inferInstance, inferInstance⟩
-  · letI : IsOpenImmersion a := ha
+  · let : IsOpenImmersion a := ha
     exact ⟨HasRingHomProperty.of_isOpenImmersion RingHom.Flat.containsIdentities,
       locallyOfFinitePresentation_of_isOpenImmersion a⟩
-  · letI : Flat a := ha.1
-    letI : LocallyOfFinitePresentation a := ha.2
+  · let : Flat a := ha.1
+    let : LocallyOfFinitePresentation a := ha.2
     exact a.isOpenMap
 
 /-- The source locus of a smooth-local property commutes with preimage along a
@@ -159,11 +159,11 @@ theorem sourceLocus_preimage_smooth
     g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := by
   refine sourceLocus_preimage_of_precoverage P (@Smooth : MorphismProperty Scheme.{u})
     (fun {_ _} a ha ↦ ?_) (fun {_ _} a ha ↦ ?_) f g inferInstance
-  · letI : IsOpenImmersion a := ha
+  · let : IsOpenImmersion a := ha
     infer_instance
-  · letI : Smooth a := ha
-    letI : Flat a := ⟨fun {_} hU {_} hV e ↦ (a.smooth_appLE hU hV e).flat⟩
-    letI : LocallyOfFinitePresentation a :=
+  · let : Smooth a := ha
+    let : Flat a := ⟨fun {_} hU {_} hV e ↦ (a.smooth_appLE hU hV e).flat⟩
+    let : LocallyOfFinitePresentation a :=
       ⟨fun {_} hU {_} hV e ↦ (a.smooth_appLE hU hV e).finitePresentation⟩
     exact a.isOpenMap
 
@@ -173,19 +173,19 @@ theorem sourceLocus_preimage_etale
     [P.IsLocalAtSource Scheme.etalePrecoverage]
     (f : X ⟶ Y) (g : X' ⟶ X) [Etale g] :
     g ⁻¹ᵁ P.sourceLocus f = P.sourceLocus (g ≫ f) := by
-  letI : P.IsLocalAtSource (Scheme.precoverage (@Etale : MorphismProperty Scheme.{u})) :=
+  let : P.IsLocalAtSource (Scheme.precoverage (@Etale : MorphismProperty Scheme.{u})) :=
     ‹P.IsLocalAtSource Scheme.etalePrecoverage›
-  letI : MorphismProperty.IsStableUnderComposition
+  let : MorphismProperty.IsStableUnderComposition
       (@Etale : MorphismProperty Scheme.{u}) :=
     { comp_mem := fun a b ha hb ↦ @Etale.etale_comp _ _ a _ b ha hb }
   refine sourceLocus_preimage_of_precoverage P (@Etale : MorphismProperty Scheme.{u})
     (fun {_ _} a ha ↦ ?_) (fun {_ _} a ha ↦ ?_) f g inferInstance
-  · letI : IsOpenImmersion a := ha
+  · let : IsOpenImmersion a := ha
     infer_instance
-  · letI : Etale a := ha
-    letI : Flat a := ⟨fun {_} hU {_} hV e ↦
+  · let : Etale a := ha
+    let : Flat a := ⟨fun {_} hU {_} hV e ↦
       (RingHom.Etale.iff_flat_and_formallyUnramified.mp (a.etale_appLE hU hV e)).1⟩
-    letI : LocallyOfFinitePresentation a :=
+    let : LocallyOfFinitePresentation a :=
       ⟨fun {_} hU {_} hV e ↦
         (RingHom.Etale.iff_flat_and_formallyUnramified.mp (a.etale_appLE hU hV e)).2.2⟩
     exact a.isOpenMap

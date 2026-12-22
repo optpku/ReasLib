@@ -196,8 +196,7 @@ theorem openImmersionStructureMap_isIso
             (sheafificationAdjunction (Opens.grothendieckTopology U) CommRingCat))
           (fullyFaithfulSheafToPresheaf (Opens.grothendieckTopology X) CommRingCat)
           (Functor.FullyFaithful.id _) (Iso.refl _) (Iso.refl _) X.sheaf
-        simp only [Functor.id_obj, Iso.refl_hom, NatTrans.id_app, Functor.map_id,
-          Category.comp_id, Adjunction.comp_unit_app] at h
+        simp only [Functor.id_obj, Iso.refl_hom, NatTrans.id_app, Adjunction.comp_unit_app] at h
         exact h
       have hpresheaf : beta0 ≫ beta1 = k.toShHom.hom.c := by
         let comparison := ((TopCat.Sheaf.pullbackIso CommRingCat k.base).inv.app X.sheaf ≫

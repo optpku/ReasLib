@@ -73,7 +73,7 @@ theorem WindowedModelWitness.eventually_composed_comparison
     intro z hz v
     have hh := (C.equivalence 0 (by norm_num) z hz v).2
     rw [C.pullback_eq 0 z hz (fun _ => v)] at hh
-    have hn := inner_self_nonneg (L.S.base.metric 0) z v
+    have hn := metric_inner_self_nonneg (L.S.base.metric 0) z v
     exact hh.trans (mul_le_mul_of_nonneg_right (by norm_num) hn)
   obtain ⟨R, hR, himage⟩ := F.exists_eventually_image_compact_subset_ball_of_metric_upper
     hcomplete (by norm_num : (0 : ℝ) < 2) hupper hUcompact
@@ -103,7 +103,7 @@ theorem WindowedModelWitness.eventually_composed_comparison
     subset_closure.trans hi.1
   have him : MapsTo Phi (U' : Set L.M)
       (riemannianClosedBallOf ((W (phi i)).model.S.base.metric 0)
-        (W (phi i)).model.basepoint (modelRadius (delta (phi i)))) := by
+        (W (phi i)).model.basepoint (Real.invSqrt (delta (phi i)))) := by
     intro y hy
     exact (riemannianClosedBallOf_mono _ _ hrad) (hi.2 ⟨y, subset_closure hy, rfl⟩)
   have hceil : order ≤ ⌈(delta (phi i))⁻¹⌉₊ := by

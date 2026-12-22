@@ -679,6 +679,7 @@ private theorem figure17_1_measurableSet_exists_positiveEq
     rw [hset]
     simp
 
+omit [MeasurableSpace Ω] in
 /-- A state-membership event at time `j ≤ n` is measurable for the
 generated filtration at time `n`. -/
 private theorem figure17_1_measurableSet_mem_of_le_generatedFiltration
@@ -701,7 +702,7 @@ private theorem figure17_1_measureReal_iUnion_null
     · exact hzero
     · exact False.elim (measure_ne_top μ (A n) htop)
   have hUnion_zero : μ (⋃ n : ℕ, A n) = 0 := measure_iUnion_null hA_zero_ennreal
-  simpa [Measure.real_def, hUnion_zero]
+  simp [Measure.real_def, hUnion_zero]
 
 /-- The probability of a one-step state slice is exactly the
 corresponding matrix entry of the eight-state chain. -/
@@ -822,7 +823,7 @@ private theorem figure17_1_closedClass_pow_outside_eq_zero
         all_goals
           change (Kernel.id _) _ = _
           rw [Kernel.id_apply]
-          simp [Pi.single_apply]
+          simp
   | succ n hn =>
       rcases hn with ⟨hs1, hs2, hs3, hs4, hs5⟩
       refine ⟨?_, ?_, ?_, ?_, ?_⟩
@@ -1004,7 +1005,7 @@ theorem transient_s1_s3_s4_s5 :
             cases this
           · intro hω
             cases hω
-        simpa [hEmpty]
+        simp [hEmpty]
       have hUnion :
           B ∩ {ω | ∃ n : ℕ, 0 < n ∧ X n ω = s3} =
             (B ∩ {ω | X 1 ω = s3}) ∪ ⋃ m : ℕ, B ∩ {ω | X (m + 2) ω = s3} := by
@@ -1109,7 +1110,7 @@ theorem transient_s1_s3_s4_s5 :
             cases this
           · intro hω
             cases hω
-        simpa [hEmpty]
+        simp [hEmpty]
       have hUnion :
           B ∩ {ω | ∃ n : ℕ, 0 < n ∧ X n ω = s4} =
             (B ∩ {ω | X 1 ω = s4}) ∪ ⋃ m : ℕ, B ∩ {ω | X (m + 2) ω = s4} := by
@@ -1340,7 +1341,7 @@ private theorem figure17_1_expectedFirstReturnTime_s6 :
   have hs8real := congrArg ENNReal.toReal hs8eq
   have hνself_real :
       (ν ({s6} : Set State)).toReal = 1 := by
-    simpa [hνself]
+    simp [hνself]
   have hs6quarter_ne_top :
       (ν ({s6} : Set State)) *
         (1 / 4 : ℝ≥0∞) ≠ ∞ := by
@@ -1517,7 +1518,7 @@ private theorem figure17_1_expectedFirstReturnTime_s7 :
   have hs8real := congrArg ENNReal.toReal hs8eq
   have hνself_real :
       (ν ({s7} : Set State)).toReal = 1 := by
-    simpa [hνself]
+    simp [hνself]
   have hs8half_ne_top :
       (ν ({s8} : Set State)) *
         (1 / 2 : ℝ≥0∞) ≠ ∞ := by
@@ -1698,7 +1699,7 @@ private theorem figure17_1_expectedFirstReturnTime_s8 :
       simpa [ENNReal.toReal_div] using congrArg ENNReal.toReal hs6mass
     have hνself_real :
         (ν ({s8} : Set State)).toReal = 1 := by
-      simpa [hνself]
+      simp [hνself]
     rw [ENNReal.toReal_add hs6quarter_ne_top hs8half_ne_top, ENNReal.toReal_mul,
       ENNReal.toReal_mul, hs6mass_real, hνself_real] at hs7real
     have hs7mass_real :

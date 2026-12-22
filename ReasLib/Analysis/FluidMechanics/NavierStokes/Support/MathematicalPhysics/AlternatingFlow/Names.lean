@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Names.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.DerivativeBounds
 import ReasLib.Computability.Primrec.Rat
 
@@ -17,24 +18,18 @@ namespace AlternatingNS.Effective
 
 open scoped Rat.ReducedPair
 
-def tolerance (n : ℕ) : ℚ := (1 / 2 : ℚ) ^ n
+lemma tolerance_cast (n : ℕ) : (dyadicTolerance n : ℝ) = dyadicError n := by
+  simp [dyadicTolerance, dyadicError]
 
-lemma tolerance_cast (n : ℕ) : (tolerance n : ℝ) = dyadicError n := by
-  simp [tolerance, dyadicError]
-
-lemma tolerance_primrec : Primrec tolerance :=
+lemma tolerance_primrec : Primrec dyadicTolerance :=
   Primrec.rat_pow.comp (Primrec.const (1 / 2)) Primrec.id
 
-lemma tolerance_pos (n : ℕ) : (0 : ℝ) < tolerance n := by
+lemma tolerance_pos (n : ℕ) : (0 : ℝ) < dyadicTolerance n := by
   rw [tolerance_cast]; exact pow_pos (by norm_num) _
-
-lemma tolerance_tendsto : Tendsto (fun n => (tolerance n : ℝ)) atTop (𝓝 0) := by
-  simp only [tolerance_cast, dyadicError]
-  exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
 
 def Named {A : Type*} [Primcodable A] (f : A → ℝ) : Prop :=
   ∃ a : A × ℕ → ℚ, Computable a ∧
-    ∀ x n, |f x - (a (x,n) : ℝ)| ≤ tolerance n
+    ∀ x n, |f x - (a (x,n) : ℝ)| ≤ dyadicTolerance n
 
 lemma computable_find {A : Type*} [Primcodable A] (p : A → ℕ → Prop)
     [DecidableRel p] (hp : Computable (fun z : A × ℕ => decide (p z.1 z.2)))
@@ -53,7 +48,7 @@ lemma Named.of_certificate {A : Type*} [Primcodable A] (f : A → ℝ)
     (hbound : ∀ x n, |f x - (a (x,n) : ℝ)| ≤ (e (x,n) : ℝ))
     (hlim : ∀ x, Tendsto (fun n => (e (x,n) : ℝ)) atTop (𝓝 0)) : Named f := by
   classical
-  let p (z : A × ℕ) (n : ℕ) : Prop := e (z.1,n) ≤ tolerance z.2
+  let p (z : A × ℕ) (n : ℕ) : Prop := e (z.1,n) ≤ dyadicTolerance z.2
   have hp : Computable (fun z : (A × ℕ) × ℕ => decide (p z.1 z.2)) :=
     Primrec.rat_le.decide.to_comp.comp
       (he.comp ((Computable.fst.comp Computable.fst).pair Computable.snd))
@@ -86,12 +81,12 @@ lemma Named.const {A : Type*} [Primcodable A] (q : ℚ) : Named (fun _ : A => (q
   Named.rational (Computable.const q)
 
 lemma approximation_tendsto {x : ℝ} {a : ℕ → ℚ}
-    (h : ∀ n, |x - (a n : ℝ)| ≤ tolerance n) :
+    (h : ∀ n, |x - (a n : ℝ)| ≤ dyadicTolerance n) :
     Tendsto (fun n => (a n : ℝ)) atTop (𝓝 x) := by
-  apply tendsto_of_tendsto_of_tendsto_of_le_of_le (g := fun n => x - (tolerance n : ℝ))
-    (h := fun n => x + (tolerance n : ℝ))
-  · simpa using tendsto_const_nhds.sub tolerance_tendsto
-  · simpa using tendsto_const_nhds.add tolerance_tendsto
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le (g := fun n => x - (dyadicTolerance n : ℝ))
+    (h := fun n => x + (dyadicTolerance n : ℝ))
+  · simpa using tendsto_const_nhds.sub tendsto_dyadicTolerance
+  · simpa using tendsto_const_nhds.add tendsto_dyadicTolerance
   · intro n; have := (abs_le.mp (h n)).2; linarith
   · intro n; have := (abs_le.mp (h n)).1; linarith
 
@@ -99,7 +94,7 @@ lemma Named.add {A : Type*} [Primcodable A] {f g : A → ℝ}
     (hf : Named f) (hg : Named g) : Named (fun x => f x + g x) := by
   obtain ⟨a,ha,hae⟩ := hf
   obtain ⟨b,hb,hbe⟩ := hg
-  apply Named.of_certificate _ (fun z => a z + b z) (fun z => 2 * tolerance z.2)
+  apply Named.of_certificate _ (fun z => a z + b z) (fun z => 2 * dyadicTolerance z.2)
     (Primrec.rat_add.to_comp.comp ha hb)
     (Primrec.rat_mul.to_comp.comp (Computable.const 2)
       (tolerance_primrec.to_comp.comp Computable.snd))
@@ -108,7 +103,7 @@ lemma Named.add {A : Type*} [Primcodable A] {f g : A → ℝ}
     calc
       _ = |(f x - (a (x,n) : ℝ)) + (g x - (b (x,n) : ℝ))| := by congr 1; ring
       _ ≤ _ := (abs_add_le _ _).trans (by linarith [hae x n, hbe x n])
-  · intro x; simpa using (tolerance_tendsto.const_mul 2)
+  · intro x; simpa using (tendsto_dyadicTolerance.const_mul 2)
 
 lemma Named.neg {A : Type*} [Primcodable A] {f : A → ℝ} (hf : Named f) :
     Named (fun x => -f x) := by
@@ -124,7 +119,7 @@ lemma Named.mul {A : Type*} [Primcodable A] {f g : A → ℝ}
     (hf : Named f) (hg : Named g) : Named (fun x => f x * g x) := by
   obtain ⟨a,ha,hae⟩ := hf
   obtain ⟨b,hb,hbe⟩ := hg
-  let e : A × ℕ → ℚ := fun z => (|a z| + |b z| + tolerance z.2) * tolerance z.2
+  let e : A × ℕ → ℚ := fun z => (|a z| + |b z| + dyadicTolerance z.2) * dyadicTolerance z.2
   have he : Computable e := Primrec.rat_mul.to_comp.comp
     (Primrec.rat_add.to_comp.comp
       (Primrec.rat_add.to_comp.comp (Primrec.rat_abs.to_comp.comp ha)
@@ -135,7 +130,7 @@ lemma Named.mul {A : Type*} [Primcodable A] {f g : A → ℝ}
     (Primrec.rat_mul.to_comp.comp ha hb) he
   · intro x n
     dsimp [e]; push_cast
-    have hf : |f x| ≤ |(a (x,n) : ℝ)| + (tolerance n : ℝ) := by
+    have hf : |f x| ≤ |(a (x,n) : ℝ)| + (dyadicTolerance n : ℝ) := by
       have h := abs_add_le (f x - (a (x,n) : ℝ)) (a (x,n))
       ring_nf at h
       linarith [hae x n]
@@ -143,8 +138,8 @@ lemma Named.mul {A : Type*} [Primcodable A] {f g : A → ℝ}
       _ = |f x * (g x - (b (x,n) : ℝ)) + (f x - (a (x,n) : ℝ)) * (b (x,n) : ℝ)| := by congr 1; ring
       _ ≤ |f x| * |g x - (b (x,n) : ℝ)| + |f x - (a (x,n) : ℝ)| * |(b (x,n) : ℝ)| := by
         simpa only [abs_mul] using abs_add_le (f x * (g x - (b (x,n) : ℝ))) ((f x - (a (x,n) : ℝ)) * (b (x,n) : ℝ))
-      _ ≤ (|(a (x,n) : ℝ)| + (tolerance n : ℝ)) * (tolerance n : ℝ) +
-          (tolerance n : ℝ) * |(b (x,n) : ℝ)| :=
+      _ ≤ (|(a (x,n) : ℝ)| + (dyadicTolerance n : ℝ)) * (dyadicTolerance n : ℝ) +
+          (dyadicTolerance n : ℝ) * |(b (x,n) : ℝ)| :=
         add_le_add (mul_le_mul hf (hbe x n) (abs_nonneg _) (add_nonneg (abs_nonneg _) (tolerance_pos n).le))
           (mul_le_mul_of_nonneg_right (hae x n) (abs_nonneg _))
       _ = _ := by ring
@@ -152,7 +147,7 @@ lemma Named.mul {A : Type*} [Primcodable A] {f g : A → ℝ}
     dsimp [e]
     simp only [Rat.cast_mul, Rat.cast_add, Rat.cast_abs]
     simpa using (((approximation_tendsto (hae x)).abs.add
-      (approximation_tendsto (hbe x)).abs).add tolerance_tendsto).mul tolerance_tendsto
+      (approximation_tendsto (hbe x)).abs).add tendsto_dyadicTolerance).mul tendsto_dyadicTolerance
 
 lemma Named.ite {A : Type*} [Primcodable A] (p : A → Prop) [DecidablePred p]
     (hp : Computable (fun a => decide (p a))) {f g : A → ℝ}
@@ -171,7 +166,7 @@ lemma Named.apply_lipschitz {A : Type*} [Primcodable A] (g : A → ℝ → ℝ)
   obtain ⟨a,ha,hae⟩ := hf
   obtain ⟨b,hb,hbe⟩ := hg
   apply Named.of_certificate _ (fun z => b ((z.1,a z),z.2))
-    (fun z => (L z.1 + 1) * tolerance z.2)
+    (fun z => (L z.1 + 1) * dyadicTolerance z.2)
     (hb.comp ((Computable.fst.pair ha).pair Computable.snd))
     (Primrec.rat_mul.to_comp.comp
       (Primrec.rat_add.to_comp.comp (hL.comp Computable.fst) (Computable.const 1))
@@ -180,11 +175,11 @@ lemma Named.apply_lipschitz {A : Type*} [Primcodable A] (g : A → ℝ → ℝ)
     push_cast
     calc
       _ ≤ |g x (f x) - g x (a (x,n))| + |g x (a (x,n)) - (b ((x,a (x,n)),n) : ℝ)| := abs_sub_le _ _ _
-      _ ≤ (L x : ℝ) * (tolerance n : ℝ) + (tolerance n : ℝ) :=
+      _ ≤ (L x : ℝ) * (dyadicTolerance n : ℝ) + (dyadicTolerance n : ℝ) :=
         add_le_add ((hLip x _ _).trans (mul_le_mul_of_nonneg_left (hae x n) (by exact_mod_cast hpos x)))
           (hbe (x,a (x,n)) n)
       _ = _ := by ring
-  · intro x; simpa using tolerance_tendsto.const_mul ((L x : ℝ) + 1)
+  · intro x; simpa using tendsto_dyadicTolerance.const_mul ((L x : ℝ) + 1)
 
 end AlternatingNS.Effective
 

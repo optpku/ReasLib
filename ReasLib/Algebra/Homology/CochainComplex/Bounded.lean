@@ -105,7 +105,7 @@ instance (J : Type*) [SmallCategory J] [FinCategory J]
           Finset.mem_image.mpr ⟨j, by simp, rfl⟩
       -- Local instance justification (proof-local temporary data): the bound supplied by `hn`
       -- varies with `j` and is not canonical.
-      haveI := hn j
+      have := hn j
       exact (p.diag.obj j).isStrictlyLE_of_le _ _ hnj
     refine ⟨n, ?_⟩
     rw [isStrictlyLE_iff]
@@ -114,7 +114,7 @@ instance (J : Type*) [SmallCategory J] [FinCategory J]
     exact (isLimitOfPreserves (HomologicalComplex.eval _ _ i) p.isLimit).hom_ext <| fun j ↦ by
       -- Local instance justification (proof-local temporary data): use the bound witness for the
       -- current component of the finite diagram.
-      haveI := hn j
+      have := hn j
       exact (isZero_of_isStrictlyLE (p.diag.obj j) n i).eq_of_tgt _ _
 
 /-- Finite colimits of bounded-above cochain complexes are bounded above. -/
@@ -132,7 +132,7 @@ instance (J : Type*) [SmallCategory J] [FinCategory J]
           Finset.mem_image.mpr ⟨j, by simp, rfl⟩
       -- Local instance justification (proof-local temporary data): the bound supplied by `hn`
       -- varies with `j` and is not canonical.
-      haveI := hn j
+      have := hn j
       exact (p.diag.obj j).isStrictlyLE_of_le _ _ hnj
     refine ⟨n, ?_⟩
     rw [isStrictlyLE_iff]
@@ -141,7 +141,7 @@ instance (J : Type*) [SmallCategory J] [FinCategory J]
     exact (isColimitOfPreserves (HomologicalComplex.eval _ _ i) p.isColimit).hom_ext <| fun j ↦ by
       -- Local instance justification (proof-local temporary data): use the bound witness for the
       -- current component of the finite diagram.
-      haveI := hn j
+      have := hn j
       exact (isZero_of_isStrictlyLE (p.diag.obj j) n i).eq_of_src _ _
 
 /-- Bounded-above cochain complexes admit finite limits when the coefficient category does. -/

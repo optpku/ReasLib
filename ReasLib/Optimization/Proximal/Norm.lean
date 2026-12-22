@@ -128,7 +128,7 @@ theorem prox_norm_penalty_eq_singleton_shrinkage
   by_cases hE : Subsingleton E
   ·
     -- Local instance justification (proof-local temporary data): this branch specializes the ambient typeclass to the subsingleton case for the local proof.
-    letI : Subsingleton E := hE
+    let : Subsingleton E := hE
     have hx0 : x = 0 := Subsingleton.elim x 0
     have hprox0 : prox[norm_penalty lam] (0 : E) = {(0 : E)} := by
       refine Set.eq_singleton_iff_unique_mem.2 ?_
@@ -142,7 +142,7 @@ theorem prox_norm_penalty_eq_singleton_shrinkage
     simpa [hx0, max_eq_right (le_of_lt hlam)] using hprox0
   ·
     -- Local instance justification (proof-local temporary data): this branch specializes the ambient typeclass to the nontrivial case for the local radial theorem.
-    letI : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
+    let : Nontrivial E := not_subsingleton_iff_nontrivial.mp hE
     have hpiece :=
       prox_norm_composition_eq_piecewise
         (nonnegative_linear_penalty lam)

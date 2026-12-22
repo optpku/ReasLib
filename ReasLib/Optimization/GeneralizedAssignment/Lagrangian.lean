@@ -618,7 +618,7 @@ lemma capacityRelaxedValue_eq_itemChoiceSum {m n : ℕ}
             simp [hne]
           · intro hj_mem
             exact False.elim (hj_mem (by simp))
-        simpa [xStar, ho, hrow_sum]
+        simp [xStar, ho, hrow_sum]
   have hitemSup :
       ∀ i,
         sSup ((fun o : Option (Fin n) ↦ itemChoiceValue a c μ i o) ''

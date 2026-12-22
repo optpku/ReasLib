@@ -73,7 +73,7 @@ lemma mixingHull_extremePoint_zero_lt_one
       intro t
       obtain ⟨m, hm⟩ := htail t
       refine ⟨m + 1, ?_⟩
-      simpa [y, r, hm, exercise_3_29_ray_apply, sub_eq_add_neg]
+      simp [y, r, hm, exercise_3_29_ray_apply, sub_eq_add_neg]
     · intro t
       have ht := hineq t
       simp [y, r, exercise_3_29_ray_apply]
@@ -89,7 +89,7 @@ lemma mixingHull_extremePoint_zero_lt_one
       intro t
       obtain ⟨m, hm⟩ := htail t
       refine ⟨m - 1, ?_⟩
-      simpa [z, r, hm, exercise_3_29_ray_apply, sub_eq_add_neg]
+      simp [z, r, hm, exercise_3_29_ray_apply, sub_eq_add_neg]
     · intro t
       have ht := hineq t
       simp [z, r, exercise_3_29_ray_apply]
@@ -117,7 +117,7 @@ lemma mixingSet_add_successor_ray_mem
   rw [mem_mixingSet_iff] at hx ⊢
   rcases hx with ⟨hx0_nonneg, htail, hineq⟩
   have hneq : (0 : Fin (n + 1)) ≠ i.succ := by
-    simpa [eq_comm] using (Fin.succ_ne_zero i)
+    simp [eq_comm]
   have hzero : exercise_3_29_ray i.succ 0 = 0 := by
     rw [exercise_3_29_ray_apply]
     simp [hneq]
@@ -154,7 +154,7 @@ lemma mixingSet_sub_successor_ray_of_sub_le
   rw [mem_mixingSet_iff] at hx ⊢
   rcases hx with ⟨hx0_nonneg, htail, hineq⟩
   have hneq : (0 : Fin (n + 1)) ≠ i.succ := by
-    simpa [eq_comm] using (Fin.succ_ne_zero i)
+    simp [eq_comm]
   have hzero : exercise_3_29_ray i.succ 0 = 0 := by
     rw [exercise_3_29_ray_apply]
     simp [hneq]
@@ -243,7 +243,7 @@ lemma ceil_sub_eq_floor_or_ceil_by_fract
       if mixingFractionalPart b i ≤ c then (⌊b i⌋ : ℝ) else (⌈b i⌉ : ℝ) := by
   let a : ℝ := b i
   have hfract : mixingFractionalPart b i = Int.fract a := by
-    simpa [a] using mixingFractionalPart_eq_fract b i
+    simp [a]
   have hrewrite : a - c = (⌊a⌋ : ℝ) + (Int.fract a - c) := by
     calc
       a - c = ((⌊a⌋ : ℝ) + Int.fract a) - c := by rw [Int.floor_add_fract a]
@@ -287,8 +287,7 @@ lemma extendedMixingFractionalPart_nonneg
   refine Fin.cases ?_ ?_ t
   · simp
   · intro i
-    simpa [extendedMixingFractionalPart, mixingFractionalPart] using
-      (Int.fract_nonneg ((b i : ℚ) : ℝ))
+    simp [extendedMixingFractionalPart, mixingFractionalPart]
 
 /-- Every entry of the extended fractional-part vector is strictly below one. -/
 lemma extendedMixingFractionalPart_lt_one
@@ -332,7 +331,7 @@ private lemma exists_positive_margin_away_from_extended_fractional_values
   have hc_ne_zero : c ≠ 0 := by
     intro hc_zero
     apply hc_not_mem
-    exact ⟨0, by simpa [hc_zero] using (extendedMixingFractionalPart_zero b)⟩
+    exact ⟨0, by simp [hc_zero]⟩
   have hc_pos : 0 < c := by
     exact lt_of_le_of_ne hc_nonneg hc_ne_zero.symm
   have hone_sub_pos : 0 < 1 - c := by
@@ -1315,4 +1314,4 @@ theorem mixingHull_extremePoints_subset_range_mixingVertexCandidate
   · intro i
     rw [mixingHull_extremePoint_succ_eq_ceil_sub_zero hx i,
       mixingVertexCandidate_succ_eq_ceil_sub_of_last_occurrence hmono hlast' i]
-    simpa [ht]
+    simp [ht]

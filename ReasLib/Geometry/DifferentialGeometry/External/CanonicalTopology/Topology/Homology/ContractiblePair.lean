@@ -44,9 +44,9 @@ using the SAME original pair maps and connecting homomorphism. -/
 def integralHomologyContractibleCoverEquiv (n : ℕ) (A B : Set X)
     [ContractibleSpace A] [ContractibleSpace B]
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ) :
-    integralSingularHomology (n + 2) X ≃ₗ[ℤ] integralSingularHomology (n + 1) (subspaceIntersection A B) :=
+    integralSingularHomology (n + 2) X ≃ₗ[ℤ] integralSingularHomology (n + 1) (Set.subspaceIntersection A B) :=
   ((integralAbsoluteToRelativeIsoOfContractible n A).toLinearEquiv.trans
     (integralRelativeOpenExcisionIso (n + 2) A B hA hB hcover).symm.toLinearEquiv).trans
-      (integralRelativeConnectingEquivOfContractible (n + 1) (by omega) (subspaceIntersection A B))
+      (integralRelativeConnectingEquivOfContractible (n + 1) (by omega) (Set.subspaceIntersection A B))
 
 end DifferentialGeometry.Topology

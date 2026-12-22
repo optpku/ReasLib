@@ -139,7 +139,7 @@ lemma mixingSet_add_headRay_mem
         (x + exercise_3_29_ray (0 : Fin (n + 1))) 0 +
             (x + exercise_3_29_ray (0 : Fin (n + 1))) t.succ =
           x 0 + x t.succ := by
-      simp [exercise_3_29_ray_apply, sub_eq_add_neg]
+      simp [exercise_3_29_ray_apply]
       ring
     rw [hmixed]
     exact ht
@@ -282,7 +282,7 @@ lemma typeOneSumAux_slice_eq_last_sub_target
       -- Terms at or below the selected breakpoint contribute `0`, and the strict tail above that
       -- breakpoint contributes the remaining telescoping gap.
       have hfrac_nonneg : 0 ≤ mixingFractionalPart b i :=
-        (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b i : ℚ) : ℝ))
+        (by simp [mixingFractionalPart_eq_fract])
       have hfrac_lt_one : mixingFractionalPart b i < 1 := by
         rw [mixingFractionalPart_eq_fract]
         exact Int.fract_lt_one (((b i : ℚ) : ℝ))
@@ -492,7 +492,7 @@ lemma sliceWitness_mem_region
             simpa using
               typeOneSumAux_last_le_sliceWitness
                 (b := b) hc_nonneg hc_lt_one (prev := 0) (s := j :: js) hc_nonneg
-                (fun k _hk ↦ (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b k : ℚ) : ℝ))) hfracChain
+                (fun k _hk ↦ (by simp [mixingFractionalPart_eq_fract])) hfracChain
           cases hrev : (j :: js).reverse with
           | nil =>
               simp at hrev
@@ -524,7 +524,7 @@ lemma sliceWitness_mem_region
           have htypeOne :=
             typeOneSumAux_last_le_sliceWitness
               (b := b) hc_nonneg hc_lt_one (prev := 0) (s := first :: tail) hc_nonneg
-              (fun j _hj ↦ (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b j : ℚ) : ℝ))) hfracChain
+              (fun j _hj ↦ (by simp [mixingFractionalPart_eq_fract])) hfracChain
           cases hrev : (first :: tail).reverse with
           | nil =>
               simp at hrev
@@ -543,7 +543,7 @@ lemma sliceWitness_mem_region
             simpa using
               typeOneSumAux_last_le_sliceWitness
                 (b := b) hc_nonneg hc_lt_one (prev := 0) (s := first :: tail) hc_nonneg
-                (fun j _hj ↦ (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b j : ℚ) : ℝ))) hfracChain
+                (fun j _hj ↦ (by simp [mixingFractionalPart_eq_fract])) hfracChain
           have hfirst_shift_nonneg :
               0 ≤ sliceWitness b c first.succ - (⌊b first⌋ : ℝ) := by
             -- The slice witness shift is always either `0` or `1`.
@@ -598,7 +598,7 @@ lemma region_add_headRay_mem
         have hxIneq := hxZeroStart i s hs
         cases hrev : s.reverse with
         | nil =>
-            simpa [typeTwoZeroStart, hrev]
+            simp [typeTwoZeroStart, hrev]
         | cons last revTail =>
             rw [typeTwoZeroStart, hrev] at hxIneq ⊢
             have hsum :
@@ -789,7 +789,7 @@ lemma region_add_successorRay_mem
               simpa [mixingInequalityTypeOneSum] using
                 typeOneSumAux_le_add_successorRay
                   (b := b) (x := x) (i := i) (prev := 0) (s := first :: tail)
-                  (fun k _hk ↦ (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b k : ℚ) : ℝ))) hfracChain
+                  (fun k _hk ↦ (by simp [mixingFractionalPart_eq_fract])) hfracChain
             cases hrev : (first :: tail).reverse with
             | nil =>
                 simp at hrev
@@ -838,7 +838,7 @@ lemma region_add_successorRay_mem
             simpa [mixingInequalityTypeOneSum] using
               typeOneSumAux_le_add_successorRay
                 (b := b) (x := x) (i := i) (prev := 0) (s := first :: tail)
-                (fun k _hk ↦ (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b k : ℚ) : ℝ))) hfracChain
+                (fun k _hk ↦ (by simp [mixingFractionalPart_eq_fract])) hfracChain
           constructor
           · cases hrev : (first :: tail).reverse with
             | nil =>
@@ -912,7 +912,7 @@ lemma region_subset_relaxation
   intro i
   by_cases hfi_zero : mixingFractionalPart b i = 0
   · exact hxZeroCover i hfi_zero
-  · have hfi_nonneg : 0 ≤ mixingFractionalPart b i := (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b i : ℚ) : ℝ))
+  · have hfi_nonneg : 0 ≤ mixingFractionalPart b i := (by simp [mixingFractionalPart_eq_fract])
     have hfi_pos : 0 < mixingFractionalPart b i := by
       exact lt_of_le_of_ne hfi_nonneg (by simpa [eq_comm] using hfi_zero)
     have hs : IsMixingIndexSequence b [i] := by
@@ -987,7 +987,7 @@ private lemma add_nonneg_smul_mem_of_unitStep
   have hfloor_fract :
       a = (m : ℝ) + t := by
     calc
-      a = (Int.floor a : ℝ) + Int.fract a := by simpa using (Int.floor_add_fract a).symm
+      a = (Int.floor a : ℝ) + Int.fract a := by simp
       _ = (m : ℝ) + t := by simp [mZ, t, hm_cast]
   convert hcomb using 1
   ext j
@@ -1020,47 +1020,8 @@ private lemma add_sum_nonneg_smul_successorRays_mem
           exact add_nonneg_smul_mem_of_unitStep hconv hs_mem (hstep i) (hδ i)
         convert hnext using 1
         ext j
-        simp [raySum, Finset.sum_insert, hi, Pi.add_apply, add_assoc, add_left_comm, add_comm]
+        simp [raySum, Finset.sum_insert, hi, Pi.add_apply, add_left_comm, add_comm]
   simpa [raySum] using hacc Finset.univ
-
-/-- The sum of successor-ray
-multiples vanishes at the zeroth coordinate. -/
-private lemma successorRaySum_apply_zero
-    (δ : Fin n → ℝ) :
-    (∑ i : Fin n, δ i • exercise_3_29_ray i.succ) 0 = 0 := by
-  -- Every successor ray has zeroth coordinate `0`.
-  rw [Finset.sum_apply]
-  apply Finset.sum_eq_zero
-  intro i _hi
-  have hsucc_ne_zero : ¬ (i.succ : Fin (n + 1)) = 0 := by
-    simp
-  have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = i.succ := by
-    simpa [eq_comm] using hsucc_ne_zero
-  rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_right hzero_ne_succ]
-  ring
-
-/-- The successor-ray sum
-recovers the chosen coefficient on each successor coordinate. -/
-private lemma successorRaySum_apply_succ
-    (δ : Fin n → ℝ) (j : Fin n) :
-    (∑ i : Fin n, δ i • exercise_3_29_ray i.succ) j.succ = δ j := by
-  -- Only the `j`-th successor ray contributes at coordinate `j.succ`.
-  rw [Finset.sum_apply, Finset.sum_eq_single j]
-  · have hsucc_ne_zero : ¬ (j.succ : Fin (n + 1)) = 0 := by
-      simp
-    rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_left rfl]
-    ring
-  · intro i _hi hij
-    have hsucc_ne_zero : ¬ (i.succ : Fin (n + 1)) = 0 := by
-      simp
-    have hs : ¬ (j.succ : Fin (n + 1)) = i.succ := by
-      intro h
-      apply hij
-      simpa [eq_comm] using h
-    rw [Pi.smul_apply, exercise_3_29_ray_apply, ite_eq_right hsucc_ne_zero, ite_eq_right hs]
-    ring
-  · intro hj
-    simp at hj
 
 /-- Affine combinations
 distribute through the shifted type-one sum because the coefficients add to `1`. -/
@@ -1512,7 +1473,7 @@ lemma mixingSet_subset_region
     dsimp [c]
     exact Int.fract_lt_one (x 0)
   have hx0_eq : x 0 = (mZ : ℝ) + c := by
-    simpa [mZ, c] using (Int.floor_add_fract (x 0)).symm
+    simp [mZ, c]
   have hdom :
       ∀ i : Fin n, sliceWitness b c i.succ ≤ y i.succ := by
     intro i
@@ -1521,7 +1482,7 @@ lemma mixingSet_subset_region
       calc
         (b i : ℝ) ≤ x 0 + x i.succ := hcover i
         _ = (mZ : ℝ) + c + x i.succ := by rw [hx0_eq]
-        _ = c + y i.succ := by simp [y, add_assoc, add_left_comm, add_comm]
+        _ = c + y i.succ := by simp [y, add_left_comm, add_comm]
     have hyi :
         y i.succ = ((zi + mZ : ℤ) : ℝ) := by
       simp [y, hzi]
@@ -1572,13 +1533,13 @@ lemma mixingSet_subset_region
                     exercise_3_29_ray i.succ) 0 := by
                     simp [Pi.add_apply]
           _ = c := by
-                rw [successorRaySum_apply_zero]
+                rw [MixingRelaxation.Internal.sum_succ_rays_head]
                 simp [sliceWitness]
           _ = y 0 := by
                 simp [y]
       · intro i
         -- At successor coordinates, the accumulated ray sum adds exactly the needed slack.
-        rw [Pi.add_apply, successorRaySum_apply_succ]
+        rw [Pi.add_apply, MixingRelaxation.Internal.sum_succ_rays_apply_succ]
         simp [y]
     simpa [hy_eq] using htranslate
   -- Add back the integer head part by iterating the head ray.
@@ -1645,7 +1606,7 @@ private lemma typeTwo_on_firstSliceWitness
     typeTwo b (first :: tail)
       (sliceWitness b (mixingFractionalPart b first)) := by
   have hfrac_nonneg : 0 ≤ mixingFractionalPart b first :=
-    (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b first : ℚ) : ℝ))
+    (by simp [mixingFractionalPart_eq_fract])
   have hfrac_lt_one : mixingFractionalPart b first < 1 := by
     rw [mixingFractionalPart_eq_fract]
     exact Int.fract_lt_one (((b first : ℚ) : ℝ))

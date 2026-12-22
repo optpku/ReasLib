@@ -12,6 +12,7 @@ public import ReasLib.Data.EReal.Infimum
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.SeparableSum
 public import Mathlib.Algebra.BigOperators.WithTop
+import Mathlib.Data.EReal.BigOperators
 
 /-!
 # Moreau envelopes of separable sums
@@ -53,8 +54,8 @@ lemma separable_moreau_objective_eq_sum_coordinate_objectives
       ((((1 / (2 * μ) : ℝ) * ∑ i, ‖x i - u i‖ ^ (2 : ℕ)) : ℝ) : EReal) =
         ∑ i, ((((1 / (2 * μ) : ℝ) * ‖x i - u i‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
     rw [Finset.mul_sum]
-    simpa using
-      (ereal_coe_sum Finset.univ
+    exact
+      (EReal.coe_finsetSum Finset.univ
         (fun i : ι ↦ (1 / (2 * μ) : ℝ) * ‖x i - u i‖ ^ (2 : ℕ)))
   -- After distributing the scalar penalty over the finite sum, each coordinate is independent.
   rw [hquad, ← Finset.sum_add_distrib]

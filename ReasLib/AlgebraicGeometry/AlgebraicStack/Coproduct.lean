@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OpenOver
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Data.Fintype.EquivFin
@@ -40,7 +41,7 @@ over a morphism of test schemes and act piecewise on the summand objects.
 
 @[expose] public section
 
--- Public coproduct formulas use private empty-fibre and transport constructions.
+-- Public coproduct formulas use private transport constructions.
 -- Enable this before declaring those helpers so their bodies remain available.
 set_option backward.privateInPublic true
 
@@ -51,18 +52,7 @@ noncomputable section
 
 universe u v
 
-namespace AlgebraicGeometry
-
-/-- The empty open subscheme of a scheme is an empty scheme. -/
-private instance instIsEmptyEmptyOpen {X : Scheme.{u}} : IsEmpty (⊥ : X.Opens).toScheme :=
-  inferInstanceAs (IsEmpty (∅ : Set X))
-
-/-- The empty open of a test scheme over `S` is an empty object of `Over S`. -/
-private instance instIsEmptyEmptyPiece {S : Scheme.{u}} (T : Over S) :
-    IsEmpty (Over.mk ((⊥ : T.left.Opens).ι ≫ T.hom)).left :=
-  inferInstanceAs (IsEmpty (⊥ : T.left.Opens).toScheme)
-
-end AlgebraicGeometry
+attribute [local instance] Scheme.isEmptyBotOpen Scheme.isEmptyBotOpenOver
 
 namespace AlgebraicGeometry.GroupoidsOver
 
@@ -73,11 +63,6 @@ abbrev coproductIndex (I : Type v) [Finite I] : Type u :=
 /-- Identification of a finite index type with its `u`-small model. -/
 def coproductIndexEquiv (I : Type v) [Finite I] : I ≃ coproductIndex.{u} I :=
   (@Fintype.equivFin I (Fintype.ofFinite I)).trans (Equiv.ulift.{u, 0}).symm
-
-/-- The unique morphism in `Over S` out of an empty test scheme. -/
-private def emptyOverHom {S : Scheme.{u}} (T U : Over S) [IsEmpty T.left] : T ⟶ U :=
-  Over.homMk (isInitialOfIsEmpty.to U.left)
-    (isInitialOfIsEmpty.hom_ext (isInitialOfIsEmpty.to U.left ≫ U.hom) T.hom)
 
 /-- Transport a morphism of summand total categories along an equality of indices. -/
 private def coproductSummandHom_eqRec {S : Scheme.{u}} {I : Type v}
@@ -109,24 +94,20 @@ structure coproductTotal {S : Scheme.{u}} {I : Type v} [Finite I]
   /-- Each summand object lies over the corresponding piece. -/
   obj_p : ∀ i,
     (X ((coproductIndexEquiv.{u} I).symm i)).p.obj (obj i) =
-      Over.mk ((piece i).ι ≫ base.hom)
-
-/-- The empty piece of a test scheme, as an object of `Over S`. -/
-abbrev emptyPieceOver {S : Scheme.{u}} (T : Over S) : Over S :=
-  Over.mk ((⊥ : T.left.Opens).ι ≫ T.hom)
+      Scheme.openOver base (piece i)
 
 /-- The open of a coproduct object corresponding to an index, viewed as an object of
 `Over S`. -/
 def coproductTotal.pieceOver {S : Scheme.{u}} {I : Type v} [Finite I]
     {X : I → GroupoidsOver S} (a : coproductTotal X) (i : coproductIndex.{u} I) :
     Over S :=
-  Over.mk ((a.piece i).ι ≫ a.base.hom)
+  Scheme.openOver a.base (a.piece i)
 
 /-- The open-immersion of a coproduct piece into the test scheme. -/
 def coproductTotal.pieceHom {S : Scheme.{u}} {I : Type v} [Finite I]
     {X : I → GroupoidsOver S} (a : coproductTotal X) (i : coproductIndex.{u} I) :
     a.pieceOver i ⟶ a.base :=
-  Over.homMk (a.piece i).ι rfl
+  Scheme.openOverι a.base (a.piece i)
 
 end AlgebraicGeometry.GroupoidsOver
 

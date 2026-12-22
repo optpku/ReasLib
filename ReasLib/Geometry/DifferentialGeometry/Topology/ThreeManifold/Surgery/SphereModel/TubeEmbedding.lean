@@ -30,9 +30,8 @@ private abbrev CylModel := (𝓡 2).prod 𝓘(ℝ)
 
 private abbrev CylSpace := Sphere 2 × ℝ
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
-private local instance : Fact (Module.finrank ℝ NeckFour = 3 + 1) := ⟨by simp⟩
 
 private def neckCylBase : Sphere 2 :=
   ⟨EuclideanSpace.single (0 : Fin 3) 1, by
@@ -174,7 +173,7 @@ private def neckCylCoordFun (q : ↥neckCylDomain) : Fin 4 → ℝ :=
 
 private theorem contMDiff_neckCylCoordFun :
     ContMDiff ((𝓡 2).prod 𝓘(ℝ)) 𝓘(ℝ, Fin 4 → ℝ) ∞ neckCylCoordFun := by
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   refine Fin.lastCases ?_ ?_ i
   · simp only [neckCylCoordFun, snocR_last]
@@ -244,7 +243,7 @@ private theorem contMDiff_neckInitCoord :
         (fun i : Fin 3 => (z.1 : NeckFour).ofLp i.castSucc)) :=
     ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 3)).symm :
       (Fin 3 → ℝ) →L[ℝ] ThreeSpace).contMDiff.comp <|
-      contMDiff_pi_space.mpr fun i =>
+      contMDiff_pi_module_iff.mpr fun i =>
         ((EuclideanSpace.proj i.castSucc).contMDiff).comp
           (contMDiff_coe_sphere (n := 3) (E := NeckFour))
   refine hE.congr ?_
@@ -330,7 +329,7 @@ private theorem isSmoothEmbedding_neckCylMap :
   refine isSmoothEmbedding_of_injective_mfderiv contMDiff_neckCylMap neckCylMap_injective hinj ?_
   simp [Module.finrank_prod]
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 private def neckTubeInclusion (z : TubeDomain) : ↥neckCylDomain :=
   ⟨(z.1, (z.2 : ℝ) / 4), by

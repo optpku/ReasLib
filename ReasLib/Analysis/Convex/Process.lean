@@ -105,15 +105,6 @@ lemma ConvexProcess.smul_mem_graph {m n : ℕ}
     Set.mem_smul_set.2 ⟨x, hp, rfl⟩
   simpa [cp.map_smul_pos u r hr] using hx
 
-/-- The graph of a convex process is closed under positive scaling. -/
-private lemma ConvexProcess.graphSmulLaw {m n : ℕ}
-    (cp : ConvexProcess m n) :
-    ∀ ⦃r : ℝ⦄, 0 < r → ∀ ⦃p : (Fin m → ℝ) × (Fin n → ℝ)⦄,
-      p ∈ SetValuedOperator.graph cp.toSetValued → r • p ∈ SetValuedOperator.graph cp.toSetValued := by
-  -- Reorder the arguments so the lemma can be used directly as a `ConvexCone` field.
-  intro r hr p hp
-  exact ConvexProcess.smul_mem_graph cp hr hp
-
 /-- A graph cone yields the convex-process superadditivity axiom. -/
 private lemma ConvexProcess.add_subset_of_graphCone {m n : ℕ}
     (A : (Fin m → ℝ) → Set (Fin n → ℝ))
@@ -186,7 +177,7 @@ def ConvexProcess.graphCone {m n : ℕ}
     (cp : ConvexProcess m n) :
     ConvexCone ℝ ((Fin m → ℝ) × (Fin n → ℝ)) :=
   { carrier := SetValuedOperator.graph cp.toSetValued
-    smul_mem' := by exact ConvexProcess.graphSmulLaw cp
+    smul_mem' := @ConvexProcess.smul_mem_graph m n cp
     add_mem' := by exact ConvexProcess.graphAddLaw cp }
 
 /-- The carrier of the graph cone is the graph of the underlying mapping. -/
@@ -587,7 +578,7 @@ lemma ConvexProcess.zeroFiber_eq_singleton_of_bounded {m n : ℕ} (A : ConvexPro
   · intro hy
     by_cases hy0 : y = 0
     · -- The zero vector is the only possible bounded cone direction.
-      simpa [hy0]
+      simp [hy0]
     · have hy_norm_pos : 0 < ‖y‖ := by
         exact norm_pos_iff.2 hy0
       have hy_norm_ne : ‖y‖ ≠ 0 := ne_of_gt hy_norm_pos
@@ -666,7 +657,7 @@ private lemma ConvexProcess.fiber_eq_chosen_singleton {m n : ℕ}
   · intro hx
     -- Uniqueness in the fiber identifies every point with the chosen representative.
     have hx_eq : x = g u := (Classical.choose_spec (hex u)).2 x hx
-    simpa [hx_eq]
+    simp [hx_eq]
   · intro hx
     -- The chosen representative belongs to the fiber by construction.
     have hg_mem : g u ∈ A.toSetValued u := (Classical.choose_spec (hex u)).1
@@ -690,9 +681,9 @@ private lemma ConvexProcess.singletonMap_add {m n : ℕ} (A : ConvexProcess m n)
   intro u₁ u₂
   -- Superadditivity puts the sum of the chosen fiber points into the singleton fiber over `u₁+u₂`.
   have hg₁ : g u₁ ∈ A.toSetValued u₁ := by
-    simpa [hgset u₁] using (show g u₁ ∈ ({g u₁} : Set (Fin n → ℝ)) by simp)
+    simp [hgset u₁]
   have hg₂ : g u₂ ∈ A.toSetValued u₂ := by
-    simpa [hgset u₂] using (show g u₂ ∈ ({g u₂} : Set (Fin n → ℝ)) by simp)
+    simp [hgset u₂]
   have hsum : g u₁ + g u₂ ∈ A.toSetValued u₁ + A.toSetValued u₂ :=
     Set.mem_add.2 ⟨g u₁, hg₁, g u₂, hg₂, rfl⟩
   have hmem : g u₁ + g u₂ ∈ A.toSetValued (u₁ + u₂) := A.map_add_superset u₁ u₂ hsum
@@ -712,7 +703,7 @@ private lemma ConvexProcess.singletonMap_smul {m n : ℕ} (A : ConvexProcess m n
     intro r hr u
     -- Positive homogeneity of the process turns into equality because the target fiber is a singleton.
     have hg_mem : g u ∈ A.toSetValued u := by
-      simpa [hgset u] using (show g u ∈ ({g u} : Set (Fin n → ℝ)) by simp)
+      simp [hgset u]
     have hscaled : r • g u ∈ A.toSetValued (r • u) := by
       have hscaled_mem : r • g u ∈ r • A.toSetValued u := Set.mem_smul_set.2 ⟨g u, hg_mem, rfl⟩
       simpa [A.map_smul_pos u r hr] using hscaled_mem
@@ -736,7 +727,7 @@ private lemma ConvexProcess.singletonMap_smul {m n : ℕ} (A : ConvexProcess m n
       _ = (-r) • g (-u) := hsmul_pos hneg_r (-u)
       _ = r • g u := by rw [hneg u]; simp
   · -- At the zero scalar, the homogeneity statement is exactly `g 0 = 0`.
-    simpa [hzero]
+    simp [hzero]
   · exact hsmul_pos hr u
 
 /-- If `A` is a convex process from `ℝ^m` to `ℝ^n` such that `dom A = ℝ^m` and `A 0`

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OpenOver
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 public import ReasLib.Topology.Sheaves.Pullback.Composition
@@ -56,35 +57,6 @@ namespace SheafData
 
 variable {S : Scheme.{u}}
 
-/-- The object of the big Zariski slice represented by an open subset of a
-scheme over `S`. -/
-abbrev openOver (T : Over S) (U : T.left.Opens) : Over S :=
-  { left := U
-    right := ⟨⟨⟩⟩
-    hom := U.ι ≫ T.hom }
-
-/-- The source scheme of the object represented by an open subset is that open
-subscheme. -/
-theorem openOver_left (T : Over S) (U : T.left.Opens) :
-    (openOver T U).left = U := rfl
-
-/-- The structure morphism of the object represented by an open subset is the
-open immersion followed by the ambient structure morphism. -/
-theorem openOver_hom (T : Over S) (U : T.left.Opens) :
-    (openOver T U).hom = U.ι ≫ T.hom := rfl
-
-/-- The canonical morphism from an open subset, viewed over `S`, to its ambient
-scheme over `S`. -/
-def openOverHom (T : Over S) (U : T.left.Opens) : openOver T U ⟶ T :=
-  Over.homMk U.ι
-
-/-- The canonical morphism from an open subset to its ambient scheme is an
-open immersion. -/
-theorem openOverHom_isOpenImmersion (T : Over S) (U : T.left.Opens) :
-    IsOpenImmersion (openOverHom T U).left := by
-  change IsOpenImmersion U.ι
-  infer_instance
-
 /-- The morphism over `S` from the inverse image of an open subset to the open
 subset itself. -/
 def preimageOpenHom {T' T : Over S} (f : T' ⟶ T) (U : T.left.Opens) :
@@ -114,9 +86,9 @@ with the naive restriction of the ambient local sheaf. -/
 def openTransitionIso (D : SheafData S) (T : Over S) (U : T.left.Opens) :
     D.obj (openOver T U) ≅
       (U.ι.isOpenEmbedding.sheafPullback (Type u)).obj (D.obj T) :=
-  (@asIso _ _ _ _ (D.pullbackMap (openOverHom T U))
-    (@SheafData.isIso_of_isOpenImmersion S D _ _ (openOverHom T U)
-      (openOverHom_isOpenImmersion T U))).symm ≪≫
+  (@asIso _ _ _ _ (D.pullbackMap (openOverι T U))
+    (@SheafData.isIso_of_isOpenImmersion S D _ _ (openOverι T U)
+      (openOverι_isOpenImmersion T U))).symm ≪≫
       (U.ι.isOpenEmbedding.sheafPullbackIso (Type u)).app (D.obj T)
 
 /-- On the full open subset, the open-transition isomorphism identifies global

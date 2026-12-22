@@ -31,7 +31,7 @@ namespace CategoryTheory
 open BasedCategory
 open CategoryTheory.Limits
 open CategoricalPullback
-open Functor
+open _root_.CategoryTheory.Functor
 open scoped CategoricalPullback
 
 variable {C : Type u} [Category.{v} C]
@@ -40,9 +40,6 @@ variable {Y : BasedCategory.{vY, uY} C}
 variable {Z : BasedCategory.{vZ, uZ} C}
 
 namespace BasedCategory.PseudoPullback.Comparison
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace Implementation
 
@@ -69,7 +66,7 @@ private noncomputable def rightHom (P : F.toFunctor ⊡ G.toFunctor) :
 mathlib's proved lifting theorem and the fibredness parameter. -/
 private theorem rightHom_isIso (P : F.toFunctor ⊡ G.toFunctor) :
     IsIso (rightHom F G P) := by
-  letI : Y.p.IsCartesian (baseIso F G P).hom (rightHom F G P) :=
+  let : Y.p.IsCartesian (baseIso F G P).hom (rightHom F G P) :=
     IsPreFibered.pullbackMap.IsCartesian rfl (baseIso F G P).hom
   exact IsStronglyCartesian.isIso_of_base_isIso Y.p (baseIso F G P).hom (rightHom F G P)
 

@@ -12,13 +12,10 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Alge
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -312,72 +309,6 @@ private lemma mixedGram_transpose_mul_inv_mul
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensorInnerPointwise_0s_sum_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (a : ι → ℝ)
-    (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-    (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (∑ i ∈ A, a i • ψ i) T =
-      ∑ i ∈ A, a i *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ i) T := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp [TensorMetric.tensorInnerPointwise_0s_zero_left]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, TensorMetric.tensorInnerPointwise_0s_add_left,
-        TensorMetric.tensorInnerPointwise_0s_smul_left, ih, Finset.sum_insert hi]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma tensorInnerPointwise_0s_sum_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (a : ι → ℝ)
-    (S : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-    (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x S (∑ i ∈ A, a i • ψ i) =
-      ∑ i ∈ A, a i *
-        TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x S (ψ i) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp [TensorMetric.tensorInnerPointwise_0s_zero_right]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, TensorMetric.tensorInnerPointwise_0s_add_right,
-        TensorMetric.tensorInnerPointwise_0s_smul_right, ih, Finset.sum_insert hi]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma tensorInnerPointwise_0s_bisum
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (c d : ι → ℝ)
-    (ψ φ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
-        (∑ a ∈ A, c a • ψ a) (∑ b ∈ A, d b • φ b) =
-      ∑ a ∈ A, ∑ b ∈ A,
-        (c a * d b) *
-          TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ a) (φ b) := by
-  classical
-  rw [tensorInnerPointwise_0s_sum_smul_left]
-  refine Finset.sum_congr rfl ?_
-  intro a _
-  rw [tensorInnerPointwise_0s_sum_smul_right, Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro b _
-  ring
-
-omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma curryLeft_sum_smul {s : ℕ}
-    (P : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ)
-    {ι : Type*} (A : Finset ι) (c : ι → ℝ) (w : ι → E) :
-    P.curryLeft (∑ a ∈ A, c a • w a) =
-      ∑ a ∈ A, c a • P.curryLeft (w a) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp
-  | insert a A ha ih =>
-      rw [Finset.sum_insert ha, map_add, map_smul, ih, Finset.sum_insert ha]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
 private lemma tensorInnerPointwise_0s_succ_orthoFrame
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     (frame : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
@@ -410,7 +341,7 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
             P.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)) := by
     intro P i
     rw [hmodel_exp i]
-    exact curryLeft_sum_smul (E := E) P Finset.univ _ _
+    simp only [map_sum, map_smul]
   have hstep : ∀ i j : Fin (Module.finrank ℝ E),
       (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
@@ -425,8 +356,9 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
               (T.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame b))) := by
     intro i j
     rw [hcurry_exp S i, hcurry_exp T j]
-    rw [tensorInnerPointwise_0s_bisum (I := I) (M := M) g x s
-      (A := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
+    rw [TensorMetric.Internal.tensorInnerPointwise_0s_sum_sum (I := I) (M := M) g x s
+      (A := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
+      (B := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro a _
@@ -522,29 +454,6 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
   · intro ha
     exact absurd (Finset.mem_univ a) ha
 
-omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma linearIndependent_of_orthonormal
-    (g : SmoothRiemannianMetric I M) {y : M}
-    (frame : Fin (Module.finrank ℝ E) → TangentSpace I y)
-    (horth : ∀ a b, g.inner y (frame a) (frame b) = if a = b then 1 else 0) :
-    LinearIndependent ℝ frame := by
-  classical
-  rw [Fintype.linearIndependent_iff]
-  intro c hc b
-  have hpair : g.inner y (∑ a, c a • frame a) (frame b) = 0 := by
-    rw [hc]; simp
-  rw [map_sum, sum_apply] at hpair
-  rw [Finset.sum_eq_single b] at hpair
-  · rw [ContinuousLinearMap.map_smul, smul_apply, horth b b,
-      ite_eq_left rfl, smul_eq_mul, mul_one] at hpair
-    exact hpair
-  · intro a _ hab
-    rw [ContinuousLinearMap.map_smul, smul_apply, horth a b,
-      ite_eq_right (by simpa using hab), smul_zero]
-  · intro hb
-    exact absurd (Finset.mem_univ b) hb
-
 private noncomputable def smoothOrthoBasis
     (g : SmoothRiemannianMetric I M) (x : M) {y : M}
     (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x) :
@@ -552,7 +461,7 @@ private noncomputable def smoothOrthoBasis
   basisOfLinearIndependentOfCardEqFinrank
     (b := fun a : Fin (Module.finrank ℝ E) =>
       smoothOrthoFrame (I := I) g x a y)
-    (linearIndependent_of_orthonormal (I := I) (M := M) g
+    (SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g (x := y)
       (fun a => smoothOrthoFrame (I := I) g x a y)
       (fun a b => smoothOrthoFrame_orthonormal (I := I) g x hy a b))
     (by
@@ -1004,9 +913,9 @@ private lemma tensorMetricCompatDiff_succ_eq_sum
               (Tensor0SSpace.toModel (WC a x)) (Tensor0SSpace.toModel (TC b x))) := by
       intro a
       rw [hWcurried a, hTcurried a]
-      rw [tensorInnerPointwise_0s_sum_smul_left (I := I) (M := M) g x s
+      rw [TensorMetric.Internal.tensorInnerPointwise_0s_sum_left (I := I) (M := M) g x s
         (A := (Finset.univ : Finset (Fin n)))]
-      rw [tensorInnerPointwise_0s_sum_smul_right (I := I) (M := M) g x s
+      rw [TensorMetric.Internal.tensorInnerPointwise_0s_sum_right (I := I) (M := M) g x s
         (A := (Finset.univ : Finset (Fin n)))]
       rw [← Finset.sum_add_distrib]
     rw [Finset.sum_congr rfl (fun a _ => hexpand a)]

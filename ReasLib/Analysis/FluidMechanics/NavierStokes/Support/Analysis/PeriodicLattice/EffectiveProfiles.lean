@@ -65,7 +65,7 @@ namespace RecursiveArithmetic
 attribute [fun_prop] Primrec.int_toNat
 @[fun_prop] theorem int_mod : Primrec (fun p : ℤ × ℤ => p.1 % p.2) :=
   Primrec.int_emod
-@[fun_prop] theorem finVal {n : ℕ} : Primrec (fun i : Fin n => i.val) := Primrec.fin_val
+attribute [fun_prop] Primrec.fin_val
 @[fun_prop] theorem machineLookup : Primrec (fun p : Machine × ℕ × ℕ => p.1.lookup p.2.1 p.2.2) := by
   exact (Primrec.list_getD none).comp
     ((Primrec.list_getD []).comp (machineTable.comp Primrec.fst) (Primrec.fst.comp Primrec.snd))

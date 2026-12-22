@@ -46,7 +46,7 @@ theorem isFilteredModuloKernel_iff (M : I ⥤ C) :
             ∃ (z : I) (c : y ⟶ z), M.map (a ≫ c) = M.map (b ≫ c) := by
   constructor
   · intro h
-    letI : M.IsFilteredModuloKernel := h
+    let : M.IsFilteredModuloKernel := h
     refine ⟨?_, ?_, ?_⟩
     · show Nonempty I
       obtain ⟨⟨i⟩⟩ := (IsFiltered.nonempty : Nonempty (Quotient M.homRel))
@@ -118,7 +118,7 @@ theorem iff_of_faithful (M : I ⥤ C) [M.Faithful] :
     M.IsFilteredModuloKernel ↔ IsFiltered I := by
   constructor
   · intro h
-    letI : M.IsFilteredModuloKernel := h
+    let : M.IsFilteredModuloKernel := h
     refine
       { nonempty := nonempty M
         cocone_objs := ?_
@@ -130,7 +130,7 @@ theorem iff_of_faithful (M : I ⥤ C) [M.Faithful] :
       obtain ⟨z, c, hc⟩ := existsMapEq M a b
       exact ⟨z, c, M.map_injective hc⟩
   · intro h
-    letI : IsFiltered I := h
+    let : IsFiltered I := h
     exact ofIsFiltered M
 
 /-- Filteredness modulo the kernel is preserved by postcomposition. -/
@@ -147,13 +147,13 @@ theorem iff_comp_of_faithful (M : I ⥤ C) (F : C ⥤ D) [F.Faithful] :
     (M ⋙ F).IsFilteredModuloKernel ↔ M.IsFilteredModuloKernel := by
   constructor
   · intro h
-    letI : (M ⋙ F).IsFilteredModuloKernel := h
+    let : (M ⋙ F).IsFilteredModuloKernel := h
     refine ofConditions M (nonempty (M ⋙ F)) (existsCommonSuccessor (M ⋙ F)) ?_
     intro x y a b
     obtain ⟨z, c, hc⟩ := existsMapEq (M ⋙ F) a b
     exact ⟨z, c, F.map_injective hc⟩
   · intro h
-    letI : M.IsFilteredModuloKernel := h
+    let : M.IsFilteredModuloKernel := h
     exact map M F
 
 end IsFilteredModuloKernel

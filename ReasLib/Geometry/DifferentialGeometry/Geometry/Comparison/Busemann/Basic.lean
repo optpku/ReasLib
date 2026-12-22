@@ -46,7 +46,7 @@ def busemann (γ : Real → M) (x : M) : Real :=
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] in
-private theorem edist_real_triangle (x y z : M) :
+protected theorem Internal.edist_real_triangle (x y z : M) :
     (riemannianEDist I x z).toReal ≤
       (riemannianEDist I x y).toReal +
         (riemannianEDist I y z).toReal := by
@@ -93,7 +93,7 @@ theorem busemannApprox_antitone
     Antitone (fun n : ℕ => busemannApprox (I := I) γ n x) := by
   intro n m hnm
   have hnm_real : (n : Real) ≤ (m : Real) := by exact_mod_cast hnm
-  have htri := edist_real_triangle (I := I) (γ (m : Real)) (γ (n : Real)) x
+  have htri := Internal.edist_real_triangle (I := I) (γ (m : Real)) (γ (n : Real)) x
   have hdist :
       (riemannianEDist I (γ (m : Real)) (γ (n : Real))).toReal =
         (m : Real) - (n : Real) := by
@@ -122,7 +122,7 @@ theorem busemannApprox_lower_bound
           (riemannianEDist I (γ 0) (γ (n : Real))).toReal := hdist.symm
       _ ≤ (riemannianEDist I (γ 0) x).toReal +
           (riemannianEDist I x (γ (n : Real))).toReal :=
-        edist_real_triangle (I := I) (γ 0) x (γ (n : Real))
+        Internal.edist_real_triangle (I := I) (γ 0) x (γ (n : Real))
       _ = (riemannianEDist I (γ 0) x).toReal +
           (riemannianEDist I (γ (n : Real)) x).toReal := by
         rw [edist_real_comm (I := I) x (γ (n : Real))]
@@ -167,8 +167,8 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless
 theorem busemannApprox_dist_le (γ : Real → M) (n : ℕ) (x y : M) :
     |busemannApprox (I := I) γ n x - busemannApprox (I := I) γ n y| ≤
       (riemannianEDist I x y).toReal := by
-  have hxy := edist_real_triangle (I := I) (γ (n : Real)) y x
-  have hyx := edist_real_triangle (I := I) (γ (n : Real)) x y
+  have hxy := Internal.edist_real_triangle (I := I) (γ (n : Real)) y x
+  have hyx := Internal.edist_real_triangle (I := I) (γ (n : Real)) x y
   have hcomm := edist_real_comm (I := I) y x
   unfold busemannApprox
   rw [hcomm] at hxy

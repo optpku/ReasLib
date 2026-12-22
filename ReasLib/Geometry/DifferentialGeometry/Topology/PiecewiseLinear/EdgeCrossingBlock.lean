@@ -83,7 +83,7 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
   have hAform : ∀ (A : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3))
       (x z : EuclideanSpace ℝ (Fin 2)), A z = A x + A.linear (z - x) := by
     intro A x z
-    have h := A.linearMap_vsub z x
+    have h := A.linear_apply_vsub z x
     rw [vsub_eq_sub, vsub_eq_sub] at h
     rw [h]
     abel
@@ -248,8 +248,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
       v ∈ insert c ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))) :=
     fun hv => Finset.mem_insert_of_mem hv
   have hLe : Ap.linear (b - a) = Am.linear (b - a) := by
-    have h1 := Ap.linearMap_vsub b a
-    have h2 := Am.linearMap_vsub b a
+    have h1 := Ap.linear_apply_vsub b a
+    have h2 := Am.linear_apply_vsub b a
     rw [vsub_eq_sub, vsub_eq_sub] at h1 h2
     rw [h1, h2, hvσ hτp hAp b (hmemτ (Finset.mem_insert_of_mem (Finset.mem_singleton_self b))),
       hvσ hτp hAp a (hmemτ (Finset.mem_insert_self a {b})),

@@ -12,9 +12,11 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import Mathlib.CategoryTheory.FiberedCategory.Fibered
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.AssociatedModule.Standard
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
@@ -55,7 +57,7 @@ def etaleOverHomMap {X : GroupoidsOver S} {x : X.total}
   Over.homMk f.left (by
     change f.left ≫ (W'.hom ≫ (X.p.obj x).hom) = V'.hom ≫ (X.p.obj x).hom
     have hf : f.left ≫ W'.hom = V'.hom := by
-      simpa using f.w
+      simp
     rw [← Category.assoc, hf])
 
 /-- Compatibility of `etaleOverHom` with morphisms of étale neighborhoods. -/
@@ -139,7 +141,7 @@ def smallEtaleSchemeProjection {X : GroupoidsOver S} (x : X.total) :
         Over.forget (X.p.obj x).left where
   app := smallEtaleSchemeProjectionApp x
   naturality V' W' f := by
-    letI : X.p.IsHomLift (etaleOverHomMap (x := x) f)
+    let : X.p.IsHomLift (etaleOverHomMap (x := x) f)
         (smallEtaleToTotalMap (x := x) f) := by
       unfold smallEtaleToTotalMap
       infer_instance
@@ -150,6 +152,7 @@ def smallEtaleSchemeProjection {X : GroupoidsOver S} (x : X.total) :
       smallEtaleSchemeProjectionApp x V' ≫ f.left
     have h' := congrArg ((Over.forget S).map) h.w
     simp only [Functor.map_comp, eqToHom_map] at h'
-    convert h' using 1 <;> rfl
+    convert h' using 1
+    rfl
 
 end AlgebraicGeometry.GroupoidsOver

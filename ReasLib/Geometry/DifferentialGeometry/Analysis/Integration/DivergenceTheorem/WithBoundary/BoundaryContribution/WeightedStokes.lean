@@ -39,7 +39,7 @@ private theorem integrable_weighted_divergence
       (riemannianVolumeMeasure (I := J) (M := M) g) := by
   have hm : Integrable (fun x => f x * divergenceGWithBoundary g X x)
       (riemannianVolumeMeasure (I := J) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+    DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
       (hf.continuous.mul (divergence_g_with_boundary_contMDiff g X).continuous) hc.mul_right
   have hactc : HasCompactSupport (tangentSectionAction X f) := by
     apply HasCompactSupport.intro hc
@@ -49,8 +49,9 @@ private theorem integrable_weighted_divergence
     change mfderiv J 𝓘(Real) (fun _ : M => (0 : Real)) x (X x) = 0
     rw [mfderiv_const]
     rfl
-  exact hm.add (Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
-    (tangentSectionAction_contMDiff X hf).continuous hactc)
+  exact hm.add
+    (DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+      (tangentSectionAction_contMDiff X hf).continuous hactc)
 
 private theorem integrable_weighted_surface_flux
     (g : SmoothRiemannianMetric J M)
@@ -77,7 +78,7 @@ private theorem integral_weighted_divergence_eq_zero_of_interior_support
         ∂surfaceMeasure g := by
   have hm : Integrable (fun x => f x * divergenceGWithBoundary g X x)
       (riemannianVolumeMeasure (I := J) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
+    DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure g
       (hf.continuous.mul (divergence_g_with_boundary_contMDiff g X).continuous) hc.mul_right
   have hsum := integrable_weighted_divergence g X hf hc
   have ha := hsum.sub hm

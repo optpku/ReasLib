@@ -36,11 +36,11 @@ theorem deTurckRicciRHS_symm
       deTurckRicciRHS (I := I) g_bg g x w v := by
   simp only [deTurckRicciRHS, add_apply,
     smul_apply, smul_eq_mul, lieDerivMetricClm_apply]
-  rw [ricciTensor_symm (I := I) (smoothRiemannianMetricToInfty (I := I) g) x v w,
+  rw [ricciTensor_symm (I := I) g x v w,
     DeTurck.lieDerivMetric_isPointwiseSymm (I := I)
-      (smoothRiemannianMetricToInfty (I := I) g)
-      (DeTurck.deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
-        (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w]
+      g
+      (DeTurck.deTurckVF (I := I) g
+        g_bg) x v w]
 
 noncomputable def deTurckRHSSectionBackground (g_bg g : SmoothRiemannianMetric I M) :
     DifferentialGeometry.Integral.L2.SmoothCcTensor g_bg 0 2 :=

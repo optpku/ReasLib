@@ -23,11 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma abs_sub_le_abs_add_abs (a b : ℝ) : |a - b| ≤ |a| + |b| := by
-  calc |a - b| = |a + (-b)| := by ring_nf
-    _ ≤ |a| + |(-b)| := abs_add_le _ _
-    _ = |a| + |b| := by rw [abs_neg]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicciSecondOrderTerm_sub_abs_le
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {y : E}
@@ -58,7 +53,7 @@ theorem chartRicciSecondOrderTerm_sub_abs_le
           (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g₁ α i j j) y -
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartChristoffel (I := I) g₂ α i j j) y) := by ring
     rw [hjk]
-    refine (abs_sub_le_abs_add_abs _ _).trans ?_
+    refine (norm_sub_le (_ : ℝ) _).trans ?_
     have h1 := hCdiff j i k j
     have h2 := hCdiff k i j j
     calc |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartChristoffel (I := I) g₁ α i k j) y -
@@ -149,7 +144,7 @@ theorem chartRicciFirstOrderTerm_sub_abs_le
               chartChristoffel (I := I) g₂ α k m j y *
                 chartChristoffel (I := I) g₂ α i j m y) := by ring
       rw [hrearr]
-      refine (abs_sub_le_abs_add_abs _ _).trans ?_
+      refine (norm_sub_le (_ : ℝ) _).trans ?_
       have h1 := hprod j m j i k m
       have h2 := hprod k m j i j m
       calc |chartChristoffel (I := I) g₁ α j m j y *

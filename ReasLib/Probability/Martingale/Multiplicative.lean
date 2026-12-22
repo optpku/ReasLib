@@ -436,7 +436,7 @@ theorem multiplicativeProcess_memLp_two {Y : ℕ → Ω → ℝ}
       have hConst :
           MemLp (fun _ : Ω ↦ (1 : ℝ)) 2 μ := by
         exact (memLp_two_iff_integrable_sq stronglyMeasurable_const.aestronglyMeasurable).2 <| by
-          simpa using hConstSq
+          simp
       exact hConst
   | n + 1 => by
       have hXn : MemLp (multiplicativeProcess Y n) 2 μ := multiplicativeProcess_memLp_two hYind hY2 n

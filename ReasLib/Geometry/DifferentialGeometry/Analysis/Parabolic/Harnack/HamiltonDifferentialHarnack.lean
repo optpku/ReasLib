@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Harnack.LiYau
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
 
-
 noncomputable section
 
 open Set Filter Bundle Manifold MeasureTheory DifferentialGeometry
@@ -1221,7 +1220,7 @@ theorem hamilton_quantity_slab_bound_of_ricci_lower_bound
         2 * K * Real.exp (2 * K * s) * (n / 2) - eps < 0 := by
       have hGpos' : 0 < s * F s x₀ - Real.exp (2 * K * s) * (n / 2) - eps * s := by
         simpa [G] using hmpos
-      have hNge : 0 ≤ N s x₀ := metric_inner_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
+      have hNge : 0 ≤ N s x₀ := metric_inner_self_nonneg g x₀ (gradientFun (I := I) g (f s) x₀)
       have hcoef : 0 ≤ 1 - Real.exp (c2 * s) := by
         have hc2le : c2 * s ≤ 0 := by
           dsimp [c2]

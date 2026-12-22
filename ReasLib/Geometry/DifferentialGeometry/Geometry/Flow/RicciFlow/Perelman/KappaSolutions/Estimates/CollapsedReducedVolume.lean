@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -44,18 +43,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance collapsedReducedTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance collapsedReducedCharted : ChartedSpace H F.M := F.charted
-local instance collapsedReducedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance collapsedReducedC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance collapsedReducedT2 : T2Space F.M := F.t2
-local instance collapsedReducedTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
-local instance collapsedReducedSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
-
 
 theorem ancientKappaThree_collapsedBall_reducedVolume_upper
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

@@ -13,7 +13,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -58,7 +57,7 @@ private lemma chartPushedPartial_eq_fderiv_chartSmoothExt
     (v : SmoothScalar g) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedPartial (I := I) (M := M) g α j v y =
-      (fderiv ℝ (chartSmoothExt (I := I) (M := M) α
+      (fderiv ℝ (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1) := by
   classical
@@ -79,7 +78,7 @@ private lemma chartPushedPartial_eq_fderiv_chartSmoothExt
     unfold chartPushed
     rfl
   rw [h_chartPushed]
-  have h_chartSmoothExt : chartSmoothExt (I := I) (M := M) α
+  have h_chartSmoothExt : smoothExtensionScalar (I := I) (M := M) α
       (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x) z =
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm z)) *
@@ -100,7 +99,7 @@ private lemma chartPushedPartial_aeEq_fderiv_chartSmoothExt
     chartPushedPartial (I := I) (M := M) g α j v =ᵐ[
         (chartPulledWeightedMeasure (I := I) g α).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN => (fderiv ℝ (chartSmoothExt (I := I) (M := M) α
+      (fun y : EuclN => (fderiv ℝ (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1)) := by
   refine (MeasureTheory.ae_restrict_iff'
@@ -114,7 +113,7 @@ private lemma chartPushedPartial_aeEq_fderiv_chartSmoothExt_volume
     (v : SmoothScalar g) :
     chartPushedPartial (I := I) (M := M) g α j v =ᵐ[
         (volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN => (fderiv ℝ (chartSmoothExt (I := I) (M := M) α
+      (fun y : EuclN => (fderiv ℝ (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1)) := by
   refine (MeasureTheory.ae_restrict_iff'
@@ -348,9 +347,9 @@ private lemma lintegral_enorm_sqrt_grad_v_sq_eq
   have h_inner_nn : ∀ x, 0 ≤ g.inner x (gradFun (I := I) g v.toFun x)
       (gradFun (I := I) g v.toFun x) := by
     intro x
-    exact SmoothRiemannianMetric_inner_self_nonneg g x _
+    exact metric_inner_self_nonneg g x _
   rw [MeasureTheory.integral_eq_lintegral_of_nonneg_ae
-    (Filter.Eventually.of_forall (fun x => SmoothRiemannianMetric_inner_self_nonneg g x _))
+    (Filter.Eventually.of_forall (fun x => metric_inner_self_nonneg g x _))
     (v.continuous_inner_grad v).aestronglyMeasurable]
   rw [ENNReal.ofReal_toReal]
   · refine MeasureTheory.lintegral_congr ?_
@@ -467,15 +466,15 @@ theorem chartPushedPartial_h1_lipschitz
     (I := I) (M := M) g α j v
   rw [eLpNorm_congr_ae h_aeEq]
   have h_support : Function.support (fun y : EuclN => (fderiv ℝ
-        (chartSmoothExt (I := I) (M := M) α
+        (smoothExtensionScalar (I := I) (M := M) α
           (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1)) ⊆ kPouCompact (I := I) (M := M) α := by
     intro y hy
     have hy_ne : (fderiv ℝ
-        (chartSmoothExt (I := I) (M := M) α
+        (smoothExtensionScalar (I := I) (M := M) α
           (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
         (EuclideanSpace.single j 1) ≠ 0 := hy
-    have h_funeq : chartSmoothExt (I := I) (M := M) α
+    have h_funeq : smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x) =
         smoothChartExt (I := I) (M := M) g α v := by
       funext z
@@ -499,7 +498,7 @@ theorem chartPushedPartial_h1_lipschitz
       (subset_tsupport _ hy_ne)
   have h_density_le := eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
     (I := I) (M := M) g α (f := fun y : EuclN => (fderiv ℝ
-      (chartSmoothExt (I := I) (M := M) α
+      (smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
       (EuclideanSpace.single j 1)) h_support
   refine h_density_le.trans ?_
@@ -517,7 +516,7 @@ theorem chartPushedPartial_h1_lipschitz
     rw [two_mul]
   calc ENNReal.ofReal M_sqrt *
         eLpNorm (fun y : EuclN => (fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (smoothExtensionScalar (I := I) (M := M) α
               (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v.toFun x)) y)
             (EuclideanSpace.single j 1)) 2
           ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α))

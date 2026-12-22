@@ -135,7 +135,6 @@ theorem multilinearRiemannianMetric_inner_tensorOfInnerSL (k : ℕ) (x : B)
 
 end Bundle
 
-
 namespace Bundle
 
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
@@ -147,24 +146,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} [ContMDiffVectorBundle n F V IB]
   [IsContMDiffRiemannianBundle IB n F V]
-
-local instance multilinearDualModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearDualModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance multilinearBilinearModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearBilinearModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem contMDiff_multilinearRiemannianMetric_inner (k : ℕ) :
     ContMDiff IB

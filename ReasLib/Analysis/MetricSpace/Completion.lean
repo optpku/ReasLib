@@ -47,8 +47,7 @@ def FormalLimitRel (X : Type u) [MetricSpace X] (x y : FormalLimit X) : Prop :=
 /-- Reflexivity of the formal-limit relation. -/
 lemma FormalLimitRel.refl (X : Type u) [MetricSpace X] (x : FormalLimit X) :
     FormalLimitRel (X := X) x x := by
-  simpa [FormalLimitRel] using
-    (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (nhds 0))
+  simp [FormalLimitRel]
 
 /-- Symmetry of the formal-limit relation. -/
 lemma FormalLimitRel.symm (X : Type u) [MetricSpace X] (x y : FormalLimit X) :
@@ -329,7 +328,7 @@ lemma CompletionViaFormalLimits.toCompletion_surjective (X : Type u)
   have hEq :
       FormalLimit.toCompletion (X := X) x = z :=
     tendsto_nhds_unique hlimUnder hlimz
-  simpa [CompletionViaFormalLimits.toCompletion, hEq]
+  simp [CompletionViaFormalLimits.toCompletion, hEq]
 
 /-- The map to the uniform completion is injective. -/
 lemma CompletionViaFormalLimits.toCompletion_injective (X : Type u)
@@ -442,9 +441,9 @@ lemma CompletionViaFormalLimits.dist_self (X : Type u) [MetricSpace X] :
       exact FormalLimit.tendsto_dist (X := X) x x
     have h0 :
         Tendsto (fun n : ℕ => Dist.dist (x.1 n) (x.1 n)) atTop (nhds (0 : ℝ)) := by
-      simpa using (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (nhds 0))
+      simp
     exact tendsto_nhds_unique h1 h0
-  simpa [completionViaFormalLimitsDist, hlim]
+  simp [completionViaFormalLimitsDist, hlim]
 
 /-- The formal-limit distance is symmetric. -/
 lemma CompletionViaFormalLimits.dist_comm (X : Type u) [MetricSpace X] :
@@ -466,7 +465,7 @@ lemma CompletionViaFormalLimits.dist_comm (X : Type u) [MetricSpace X] :
         FormalLimit.dist (X := X) y x := by
     apply tendsto_nhds_unique h1
     simpa [_root_.dist_comm] using h2
-  simpa [completionViaFormalLimitsDist, hcomm]
+  simp [completionViaFormalLimitsDist, hcomm]
 
 /-- The formal-limit distance satisfies the triangle inequality. -/
 lemma CompletionViaFormalLimits.dist_triangle (X : Type u) [MetricSpace X] :
@@ -588,7 +587,7 @@ lemma CompletionViaFormalLimits.exists_representatives (X : Type u) [MetricSpace
   classical
   refine ⟨fun n => Quotient.out (u n), ?_⟩
   intro n
-  simpa using (Quotient.out_eq (u n)).symm
+  simp
 
 /-- Reindexing a Cauchy sequence by a strictly increasing map gives a Cauchy sequence. -/
 def FormalLimit.reindex (X : Type u) [MetricSpace X] (z : FormalLimit X)
@@ -705,7 +704,7 @@ lemma CompletionViaFormalLimits.exists_diagonal_index (X : Type u) [MetricSpace 
   have hk_step : ∀ n, k n ≤ k (n + 1) := by
     intro n
     have hle : k n ≤ max (k n) (max (N1 (n + 1)) (N2 (n + 1))) := le_max_left _ _
-    simpa [k] using hle
+    simp [k]
   have hkmono : Monotone k := monotone_nat_of_le_succ hk_step
   have hk_ge_N1 : ∀ n, N1 n ≤ k n := by
     intro n
@@ -715,7 +714,7 @@ lemma CompletionViaFormalLimits.exists_diagonal_index (X : Type u) [MetricSpace 
     | succ n =>
         have hle : N1 (n + 1) ≤ max (k n) (max (N1 (n + 1)) (N2 (n + 1))) := by
           exact le_trans (le_max_left _ _) (le_max_right _ _)
-        simpa [k] using hle
+        simp [k]
   have hk_ge_N2 : ∀ n, N2 n ≤ k n := by
     intro n
     cases n with
@@ -724,7 +723,7 @@ lemma CompletionViaFormalLimits.exists_diagonal_index (X : Type u) [MetricSpace 
     | succ n =>
         have hle : N2 (n + 1) ≤ max (k n) (max (N1 (n + 1)) (N2 (n + 1))) := by
           exact le_trans (le_max_right _ _) (le_max_right _ _)
-        simpa [k] using hle
+        simp [k]
   refine ⟨k, hkmono, ?_, ?_⟩
   · intro n j hj
     have hN1' : N1 n ≤ j := le_trans (hk_ge_N1 n) hj
@@ -778,7 +777,7 @@ lemma FormalLimit.cauchySeq_diagonal (X : Type u) [MetricSpace X]
         _ = (1 / 2 : ℝ) ^ (n + 1) := by
           have htwo : (1 / 2 : ℝ) * 2 = 1 := by
             norm_num
-          simp [htwo, mul_assoc, mul_left_comm, mul_comm]
+          simp [mul_comm]
     have hlt' :
         Dist.dist ((x n).1 (k n)) ((x (n + 1)).1 (k (n + 1))) < (1 / 2 : ℝ) ^ (n + 1) := by
       calc
@@ -957,9 +956,7 @@ lemma CompletionViaFormalLimits.dist_iota {X : Type u} [MetricSpace X] (x y : X)
     CauchySeq.tendsto_limUnder hcy
   have hconst :
       Tendsto (fun _ : ℕ => Dist.dist x y) atTop (nhds (Dist.dist x y)) := by
-    simpa using
-      (tendsto_const_nhds :
-        Tendsto (fun _ : ℕ => Dist.dist x y) atTop (nhds (Dist.dist x y)))
+    simp
   have hlim_eq : limUnder atTop (fun _ : ℕ => Dist.dist x y) = Dist.dist x y :=
     tendsto_nhds_unique hlim hconst
   have hdist_eq :

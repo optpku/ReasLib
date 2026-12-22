@@ -54,15 +54,59 @@ theorem weight_sum_pos
   exact Finset.sum_pos' (fun b _ => (hK b).le)
     ⟨a, Finset.mem_univ a, hK a⟩
 
+protected lemma Internal.abs_add4_le (a b c d : ℝ) :
+    |a + b + c + d| ≤ ((|a| + |b|) + |c|) + |d| := by
+  exact (abs_add_le _ _).trans
+    (add_le_add ((abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)) le_rfl)
+
 end Estimates
 
-namespace Sobolev
-namespace Tensor
+protected lemma Internal.sum_shift_le_range (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
+    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
+  classical
+  have hsub :
+      (Finset.range m).map ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩ ⊆
+        Finset.range (m + c) := by
+    intro j hj
+    rw [Finset.mem_map] at hj
+    obtain ⟨i, hi, rfl⟩ := hj
+    rw [Finset.mem_range] at hi ⊢
+    change i + c < m + c
+    omega
+  calc ∑ i ∈ Finset.range m, g (i + c)
+      = ∑ j ∈ (Finset.range m).map
+          ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩, g j := by
+        rw [Finset.sum_map]; rfl
+    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
+        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
 
-alias weight_sum_bound := Estimates.weight_sum_bound
-alias weight_sum_pos := Estimates.weight_sum_pos
+protected lemma Internal.jetL2_sum_lowShift
+    (a p q : ℕ) (Ktop : ℝ) (hKtop : 0 ≤ Ktop) (Kc : ℕ → ℝ) (hKc : ∀ i, 0 ≤ Kc i)
+    (f w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j)
+    (hper : ∀ i, i ≤ a →
+        f i ≤ Ktop * w (i + p) + Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) :
+    ∑ i ∈ Finset.range (a + 1), f i ≤
+      Ktop * (∑ j ∈ Finset.range (a + 1 + p), w j) +
+      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
+  refine le_trans (Finset.sum_le_sum (fun i hi =>
+    hper i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))) ?_
+  rw [Finset.sum_add_distrib]
+  have hB : (∑ i ∈ Finset.range (a + 1), Ktop * w (i + p)) ≤
+      Ktop * ∑ j ∈ Finset.range (a + 1 + p), w j := by
+    rw [← Finset.mul_sum]
+    exact mul_le_mul_of_nonneg_left (Internal.sum_shift_le_range w hw (a + 1) p) hKtop
+  have hA : (∑ i ∈ Finset.range (a + 1), Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) ≤
+      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_le_sum (fun i hi => ?_)
+    have hi' : i ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
+    refine mul_le_mul_of_nonneg_left ?_ (hKc i)
+    have hsub : Finset.range (i + q) ⊆ Finset.range (a + q) := by
+      intro y hy; rw [Finset.mem_range] at hy ⊢; omega
+    have hss : ∑ j ∈ Finset.range (i + q), w j ≤ ∑ j ∈ Finset.range (a + q), w j :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
+    exact add_le_add le_rfl hss
+  exact add_le_add hB hA
 
-end Tensor
-end Sobolev
 end Analysis
 end DifferentialGeometry

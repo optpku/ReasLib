@@ -397,8 +397,8 @@ private theorem radial_pairing_le
   have hweighted := neg_integral_mul_deriv_le_of_locally_absolutely_continuous
     ha₀ ha₀b hJ_ac hψ_ac hψzero hbdry
     hψ0 hderiv hLint hRint
-  rw [MeasureTheory.integral_ioiPow d QL,
-    MeasureTheory.integral_ioiPow d QR]
+  rw [MeasureTheory.Measure.integral_volumeIoiPow d QL,
+    MeasureTheory.Measure.integral_volumeIoiPow d QR]
   have hQLint : (∫ t in Ioi (0 : Real), t ^ d • QL t) =
       ∫ t in Ioo (0 : Real) b, J t * deriv ψ t := by
     calc

@@ -18,6 +18,7 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Analysis.Analytic.Polynomial
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Convex.Topology
+import ReasLib.Data.Finset.RealGaps
 
 /-!
 # Local monomial normalization on mixed orthants
@@ -625,39 +626,6 @@ private lemma MixedFeatureChart.existsFaceRecenteredRatioParent {η κ : Type*}
       mul_one]
     rfl
 
-/-- Substitution at a bounded ratio extracts the common
-monomial power even when the balancing monomial is zero. -/
-private lemma boundedRatioExpansionFactor {ι : Type*} [Fintype ι]
-    {point least : ι → ℝ} (hPoint : 0 ≤ point) (hLeastNonneg : 0 ≤ least)
-    {degree : ℕ} (degrees : Finset ℕ) (hDegrees : ∀ i ∈ degrees, i ≤ degree)
-    (exponent : ℕ → ι → ℝ) (hLeast : ∀ i ∈ degrees, least ≤ exponent i)
-    (lower : ℕ → ℝ) (leading : ℝ → ℝ) (ratio : ℝ) :
-    let scale := ∏ j, point j ^ least j
-    let diff (i : ℕ) := ∏ j, point j ^ (exponent i j - least j)
-    (scale * ratio) ^ degree * leading (scale * ratio) +
-        ∑ i ∈ degrees, (scale * ratio) ^ i * (∏ j, point j ^ exponent i j) ^
-          (degree - i) * lower i =
-      scale ^ degree * (ratio ^ degree * leading (scale * ratio) +
-        ∑ i ∈ degrees, ratio ^ i * diff i ^ (degree - i) * lower i) := by
-  intro scale diff
-  -- The difference exponents account for the entire lower coefficient, with no division.
-  rw [mul_add, Finset.mul_sum, mul_pow, mul_assoc]
-  congr 1
-  refine Finset.sum_congr rfl fun i hi ↦ ?_
-  have hFactor : (∏ j, point j ^ exponent i j) = scale * diff i := by
-    dsimp only [scale, diff]
-    rw [← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun j _ ↦ ?_
-    rw [← Real.rpow_add_of_nonneg (hPoint j) (hLeastNonneg j) (sub_nonneg.mpr (hLeast i hi j)),
-      add_sub_cancel]
-  rw [hFactor, mul_pow, mul_pow]
-  have hPower : scale ^ i * scale ^ (degree - i) = scale ^ degree := by
-    rw [← pow_add, Nat.add_sub_of_le (hDegrees i hi)]
-  calc
-    _ = (scale ^ i * scale ^ (degree - i)) *
-        (ratio ^ i * diff i ^ (degree - i) * lower i) := by ring
-    _ = _ := by rw [hPower]
-
 /-- The base features of a ratio point omit its signed
 ratio coordinate. -/
 private noncomputable def ratioBaseFeatures {ι κ β : Type*} [Fintype ι]
@@ -922,7 +890,7 @@ private lemma existsBoundedRatioPatchOfOrderInduction {η κ β : Type*}
     have hy := hMaps hx
     have hScalePow : M ^ (d + 1) = factor (monomialFeatureLift rows x) * ∏ i, x.1 i ^ weight i :=
       recenteredRatioScalePow keep slot positive center least rows (d + 1) hy.2
-    have hAlgebra := boundedRatioExpansionFactor hy.2 hLeast degrees
+    have hAlgebra := Real.regularExpansion_factor_monomial hy.2 hLeast degrees
       (fun i hi ↦ ((hDeg i hi).trans (Nat.lt_succ_self d)).le) exponent hOrdered
       (fun i ↦ lower i (ratioBaseFeatures powers y)) (fun t ↦ leading (ratioBaseFeatures powers y, t)) (y.2 none)
     calc
@@ -3707,22 +3675,6 @@ private lemma existsPhysicalChartCoverOfVerticalPatches {n k count : ℕ}
       Eq.mpr (congrArg covered (idx.symm_apply_apply key)) hi
     exact ⟨idx key, hCovered⟩
 
-/-- Finitely many positive height bounds admit a common
-positive bound, including when the indexing type is empty. -/
-private lemma existsCommonVerticalHeight {B : Type*} [Finite B] (τ : B → ℝ)
-    (hτ : ∀ b, 0 < τ b) : ∃ r : ℝ, 0 < r ∧ ∀ b, r ≤ τ b := by
-  -- Put a closed interval inside the intersection of the open height intervals.
-  have hNear (b : B) : Metric.ball (0 : ℝ) (τ b) ∈ 𝓝 0 := Metric.ball_mem_nhds _ (hτ b)
-  obtain ⟨r, hr, hBall⟩ := Metric.mem_nhds_iff.mp (Filter.iInter_mem.mpr hNear)
-  refine ⟨r / 2, half_pos hr, fun b ↦ ?_⟩
-  have hMid : dist (r / 2) 0 < r := by
-    rw [Real.dist_eq, sub_zero, abs_of_pos (half_pos hr)]
-    exact half_lt_self hr
-  have hIn := Set.mem_iInter.mp (hBall (Metric.mem_ball.mpr hMid)) b
-  have hDist := Metric.mem_ball.mp hIn
-  rw [Real.dist_eq, sub_zero, abs_of_pos (half_pos hr)] at hDist
-  exact hDist.le
-
 /-- A base-chart core admits a finite decoded vertical
 cover over a common positive height interval near the specified physical fiber. -/
 private lemma MixedFeatureChart.existsDecodedVerticalCoreFamily {E Y F I : Type*} {X : Type}
@@ -3782,7 +3734,7 @@ private lemma MixedFeatureChart.existsDecodedVerticalCoreFamily {E Y F I : Type*
         degrees hDegrees (hIndex b).1 (unit b) (hUnit b) (hCore b) (fun x hx ↦ (hBase b x hx).1)
         (hAttained b) (hDomain b) (hLift b) (hCoefficients b)
         (fun x hx h ↦ hVan b x hx (hFiber _ ⟨_, hDomain b x hx, rfl⟩ h))
-    obtain ⟨r, hr, hBound⟩ := existsCommonVerticalHeight τ hτ
+    obtain ⟨r, hr, hBound⟩ := Real.exists_pos_forall_le_of_finite τ hτ
     obtain ⟨size, ⟨number⟩⟩ := Finite.exists_equiv_fin (Σ b, A b)
     let charts (j : Fin size) := chart (number.symm j).1 (number.symm j).2
     let cores (j : Fin size) := post (number.symm j).1 (number.symm j).2

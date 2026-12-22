@@ -194,17 +194,6 @@ theorem reindexCoefficientInputSlots_sub
     reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
     sub_apply]
 
-omit [SigmaCompactSpace M] in
-theorem riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) (i : ℕ) (x : M) :
-    riemannianFiberNormSq g r (s + i) x
-        ((iteratedCovGrad g r s i (rsDomDomCongrSection g r s σ S)).toSection x) =
-      riemannianFiberNormSq g r (s + i) x ((iteratedCovGrad g r s i S).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
-    g r s σ S (rsDomDomCongrSection g r s σ S)
-    (fun y d => by rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
-
 theorem iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g r s) (i : ℕ) :
@@ -216,7 +205,7 @@ theorem iteratedCovGrad_rsDomDomCongrSection_norm_sq
     SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection g σ S i x
+  exact riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq g r s σ S i x
 
 theorem covariantJetNormSq_rsDomDomCongrSection
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
@@ -254,7 +243,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_permutedSlotExtension_le
           (permutedSlotExtension g r s k σ A)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ k * riemannianFiberNormSq g r (s + i) x
         ((iteratedCovGrad g r s i A).toSection x) := by
-  rw [permutedSlotExtension, riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection]
+  rw [permutedSlotExtension, riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq]
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtendIter_le g r s k A i x
 
 theorem covariantJetNormSq_permutedSlotExtension_le

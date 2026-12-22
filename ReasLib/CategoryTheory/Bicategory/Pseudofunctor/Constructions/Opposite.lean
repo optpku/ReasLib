@@ -25,7 +25,7 @@ universe w v u
 
 namespace CategoryTheory
 
-open Bicategory
+open _root_.CategoryTheory.Bicategory
 open scoped Pseudofunctor.StrongTrans
 
 namespace Pseudofunctor
@@ -36,9 +36,6 @@ variable {B : Type u} [Bicategory.{w, v} B]
 variable {C : Type uC} [Bicategory.{wC, vC} C]
 
 section OppositeImplementation
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 namespace Implementation
 

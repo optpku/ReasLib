@@ -448,7 +448,7 @@ theorem acyclic_of_isIso {X Y : C} (f : X ⟶ Y) [IsIso f]
   intro n
   by_cases h₀ : n = i₀
   · subst n
-    haveI : IsIso ((double f hi).sc i₀).g := by
+    have : IsIso ((double f hi).sc i₀).g := by
       change IsIso ((double f hi).d i₀ (c.next i₀))
       rw [c.next_eq' hi, double_d f hi hne]
       infer_instance
@@ -456,7 +456,7 @@ theorem acyclic_of_isIso {X Y : C} (f : X ⟶ Y) [IsIso f]
       (double_d_eq_zero₁ f hi _ _ hne)).2 inferInstance
   · by_cases h₁ : n = i₁
     · subst n
-      haveI : IsIso ((double f hi).sc i₁).f := by
+      have : IsIso ((double f hi).sc i₁).f := by
         change IsIso ((double f hi).d (c.prev i₁) i₁)
         rw [c.prev_eq' hi, double_d f hi hne]
         infer_instance

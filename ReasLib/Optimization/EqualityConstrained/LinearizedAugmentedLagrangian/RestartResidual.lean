@@ -11,7 +11,9 @@ module
 public import ReasLib.Probability.PMF.Uniform
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Restart
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticStoppedOutput
+import ReasLib.MeasureTheory.Integral.Prod
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticComplexity
+import ReasLib.Data.ENat.PrefixSum
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Tactic.FieldSimp
@@ -64,34 +66,6 @@ private noncomputable def selectedAttemptResidualSq
     (KKT.residual f c
       ((restart.attempt i).point (restart.outputIndex i ω + 1) ω)
       ((restart.attempt i).multiplier (restart.outputIndex i ω + 1) ω) ^ 2)
-
-omit [IsProbabilityMeasure ℙ] in
-/-- Countably many almost-everywhere measurable
-sections assemble into a product-space function. -/
-private lemma aemeasurableIndexedProduct
-    {E : Type*} [MeasurableSpace E] (μ : Measure ℕ)
-    (g : ℕ → Ω → E) (hg : ∀ k, AEMeasurable (g k) ℙ) :
-    AEMeasurable (fun output : ℕ × Ω ↦ g output.1 output.2) (μ.prod ℙ) := by
-  -- Replace every section by a measurable version before assembling them.
-  let g' : ℕ → Ω → E := fun k ↦ (hg k).mk (g k)
-  have hg'Measurable (k : ℕ) : Measurable (g' k) :=
-    (hg k).measurable_mk
-  have hglobalMeasurable :
-      Measurable (fun output : ℕ × Ω ↦ g' output.1 output.2) :=
-    measurable_from_prod_countable_right hg'Measurable
-  have hsections : ∀ᵐ ω ∂ℙ, ∀ k, g' k ω = g k ω := by
-    apply ae_all_iff.mpr
-    intro k
-    exact (hg k).ae_eq_mk.symm
-  have hlifted :
-      ∀ᵐ output ∂μ.prod ℙ, ∀ k, g' k output.2 = g k output.2 :=
-    (Measure.quasiMeasurePreserving_snd (μ := μ) (ν := ℙ)).ae hsections
-  have hglobalAE :
-      (fun output : ℕ × Ω ↦ g' output.1 output.2) =ᵐ[μ.prod ℙ]
-        fun output ↦ g output.1 output.2 := by
-    filter_upwards [hlifted] with output houtput
-    exact houtput output.1
-  exact hglobalMeasurable.aemeasurable.congr hglobalAE
 
 /-- The point and multiplier trajectories are the
 components of an attempt needed by the residual calculation. -/
@@ -531,35 +505,6 @@ private lemma restrictedTrajectoryResidualSq_reference
     unfold restrictedTrajectoryResidualSq
     rw [Set.indicator_of_notMem htrajectory, Set.indicator_of_notMem hproduct]
 
-/-- Mapping the right coordinate of a product measure
-commutes with integrating a measurable nonnegative function. -/
-private lemma lintegral_prod_map_right
-    {E : Type*} [MeasurableSpace E]
-    (μ : Measure ℕ) (g : Ω → E) (hg : AEMeasurable g ℙ)
-    (F : ℕ × E → ℝ≥0∞) (hF : Measurable F) :
-    (∫⁻ z, F z ∂μ.prod (ℙ.map g)) =
-      ∫⁻ z, F (z.1, g z.2) ∂μ.prod ℙ := by
-  -- Apply Tonelli on both sides and transport each measurable section by `g`.
-  have hsection (k : ℕ) :
-      AEMeasurable (fun y : E ↦ F (k, y)) (ℙ.map g) :=
-    (hF.comp (measurable_const.prodMk measurable_id)).aemeasurable
-  have hcomposedSection (k : ℕ) :
-      AEMeasurable (fun ω ↦ F (k, g ω)) ℙ :=
-    (hsection k).comp_aemeasurable hg
-  have hcomposed : AEMeasurable
-      (fun z : ℕ × Ω ↦ F (z.1, g z.2)) (μ.prod ℙ) :=
-    aemeasurableIndexedProduct μ (fun k ω ↦ F (k, g ω)) hcomposedSection
-  calc
-    (∫⁻ z, F z ∂μ.prod (ℙ.map g)) =
-        ∫⁻ k, ∫⁻ y, F (k, y) ∂ℙ.map g ∂μ :=
-      lintegral_prod F hF.aemeasurable
-    _ = ∫⁻ k, ∫⁻ ω, F (k, g ω) ∂ℙ ∂μ := by
-      apply lintegral_congr
-      intro k
-      exact lintegral_map' (hsection k) hg
-    _ = ∫⁻ z, F (z.1, g z.2) ∂μ.prod ℙ :=
-      (lintegral_prod _ hcomposed).symm
-
 /-- A fixed attempt's success-restricted selected
 residual has the same integral as the canonical uniform product output. -/
 private lemma successRestrictedSelectedResidual_eq
@@ -616,7 +561,8 @@ private lemma successRestrictedSelectedResidual_eq
     _ = ∫⁻ z, integrand z ∂μindex.prod (ℙ.map trajectory) :=
       hjointLaw.lintegral_comp hintegrand.aemeasurable
     _ = ∫⁻ z, integrand (z.1, trajectory z.2) ∂μindex.prod ℙ :=
-      lintegral_prod_map_right μindex trajectory htrajectory integrand hintegrand
+      MeasureTheory.Internal.lintegral_prod_map_right_ae
+        μindex trajectory htrajectory integrand hintegrand
     _ = ∫⁻ output,
         (Set.univ ×ˢ StochasticRun.Localization.survivalEvent
           (restart.attempt i) X K).indicator
@@ -716,15 +662,6 @@ private lemma successRestrictedSelectedResidual_le
     _ = ℙ (restart.successEvent i) * bound := by
       rw [restart.successEvent_eq_survivalEvent]
 
-/-- A finite extended natural has the same value
-under defaulted and proof-indexed removal of `⊤`. -/
-private lemma enatUntopD_eq_untop (a : ℕ∞) (d : ℕ) (ha : a ≠ ⊤) :
-    a.untopD d = a.untop ha := by
-  -- The finite case is definitional, while the top case contradicts `ha`.
-  cases a using ENat.recTopCoe with
-  | top => exact False.elim (ha rfl)
-  | coe k => rfl
-
 /-- The returned squared residual is the residual
 selected inside the stored first-accepted attempt. -/
 private lemma returnedResidualSq_eq_selectedAttempt
@@ -747,7 +684,7 @@ private lemma selectedAttempt_mem_successEvent
     (ω : Ω) (htermination : restart.firstAccepted ω ≠ ⊤) :
     ω ∈ restart.successEvent ((restart.firstAccepted ω).untopD 0) := by
   -- Replace the defaulted index by the finite index used by the owner theorem.
-  rw [enatUntopD_eq_untop _ 0 htermination]
+  rw [ENat.untopD_eq_untop _ 0 htermination]
   exact restart.firstAccepted_mem_successEvent ω htermination
 
 /-- The event that every attempt before `i` fails. -/
@@ -1468,6 +1405,5 @@ theorem isApproximatePair_of_iterationBound
     hreturned.1 hreturned.2.1 hresidual
 
 end LALM.SafeguardedRestart
-
 
 end

@@ -17,7 +17,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
 
@@ -42,7 +41,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
+protected lemma Internal.tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     om (fun _ : Fin 1 => a + b) = om (fun _ : Fin 1 => a) + om (fun _ : Fin 1 => b) := by
   let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
@@ -59,7 +58,7 @@ private lemma tensor0SOne_apply_add (x : M) (om : Tensor0SSpace 1 I x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
+protected lemma Internal.tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
     (c : ℝ) (a : TangentSpace I x) :
     om (fun _ : Fin 1 => c • a) = c • om (fun _ : Fin 1 => a) := by
   let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
@@ -74,21 +73,22 @@ private lemma tensor0SOne_apply_smul (x : M) (om : Tensor0SSpace 1 I x)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_neg (x : M) (om : Tensor0SSpace 1 I x)
+protected lemma Internal.tensor0SOne_apply_neg (x : M) (om : Tensor0SSpace 1 I x)
     (a : TangentSpace I x) :
     om (fun _ : Fin 1 => -a) = -om (fun _ : Fin 1 => a) := by
-  have h := tensor0SOne_apply_smul (I := I) x om (-1) a
+  have h := Internal.tensor0SOne_apply_smul (I := I) x om (-1) a
   simp only [neg_smul, one_smul] at h
   exact h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0SOne_apply_sub (x : M) (om : Tensor0SSpace 1 I x)
+protected lemma Internal.tensor0SOne_apply_sub (x : M) (om : Tensor0SSpace 1 I x)
     (a b : TangentSpace I x) :
     om (fun _ : Fin 1 => a - b) = om (fun _ : Fin 1 => a) - om (fun _ : Fin 1 => b) := by
   rw [show (fun _ : Fin 1 => a - b) = (fun _ : Fin 1 => a + (-b)) from by
     funext _; rw [sub_eq_add_neg]]
-  rw [tensor0SOne_apply_add (I := I) x om, tensor0SOne_apply_neg (I := I) x om, sub_eq_add_neg]
+  rw [Internal.tensor0SOne_apply_add (I := I) x om,
+    Internal.tensor0SOne_apply_neg (I := I) x om, sub_eq_add_neg]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 def connectionDifferencePairing (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
@@ -103,7 +103,7 @@ def connectionDifferencePairing (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               add_apply, map_add]
-            rw [tensor0SOne_apply_add (I := I) x om]
+            rw [Internal.tensor0SOne_apply_add (I := I) x om]
       map_update_smul' := by
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
@@ -112,7 +112,7 @@ def connectionDifferencePairing (g₁ g₀ : SmoothRiemannianMetric I M) (x : M)
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               smul_apply, map_smul]
-            rw [tensor0SOne_apply_smul (I := I) x om]
+            rw [Internal.tensor0SOne_apply_smul (I := I) x om]
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)
@@ -682,7 +682,8 @@ theorem connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference
             - connectionDifference (I := I) g₁ g₀ x (Y x)
                 ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
       from by funext k; rw [hvec]]
-  rw [tensor0SOne_apply_sub (I := I) x (om x), tensor0SOne_apply_sub (I := I) x (om x)]
+  rw [Internal.tensor0SOne_apply_sub (I := I) x (om x),
+    Internal.tensor0SOne_apply_sub (I := I) x (om x)]
   ring
 
 end Curvature

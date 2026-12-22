@@ -442,27 +442,6 @@ theorem exists_sqDeriv_field
     exact hfield 0 h0mem
   rwa [hfield0] at hraw
 
-omit [ConnectedSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [ConnectedSpace M] in
-theorem exists_variation_realising_field
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (γ : ℝ → M) (V : ℝ → E) (L : ℝ)
-    (hγ : ContMDiff (𝓘(ℝ, ℝ)) I ∞ γ)
-    (hVbundle : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun t : ℝ => (TotalSpace.mk' E (E := (TangentSpace I : M → Type _)) (γ t) (V t)))) :
-    ∃ f : ℝ → ℝ → M,
-      IsSmoothVariation (I := I) f ∧
-      (∀ t : ℝ, f 0 t = γ t) ∧
-      (∀ t ∈ Set.Icc (0 : ℝ) L,
-        (mfderiv (𝓘(ℝ, ℝ)) I (fun s : ℝ => f s t) 0 (1 : ℝ) : E) = V t) ∧
-      (V 0 = 0 → ∀ s : ℝ, f s 0 = γ 0) ∧
-      (V L = 0 → ∀ s : ℝ, f s L = γ L) :=
-  _root_.DifferentialGeometry.Geometry.Riemannian.Variation.exists_expVar_field g hEnorm γ V L hγ hVbundle
-
 end Construction
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

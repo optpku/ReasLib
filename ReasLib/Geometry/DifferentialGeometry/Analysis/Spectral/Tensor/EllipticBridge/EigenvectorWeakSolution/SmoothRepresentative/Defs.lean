@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorL2ChartComponentExt
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.PouComponentBound.PouCutoffComponentBridge
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -110,13 +107,6 @@ lemma chosenComp_ae_eq (α : M) (P : TensorCompIdx (E := E) r s) :
       (I := I) (M := M) g r s i α P)).2.2.2
 
 omit [CompleteSpace E] in
-private lemma chosenComp_hu (α : M) :
-    ∀ P : TensorCompIdx (E := E) r s,
-      ContDiffOn ℝ ∞ (chosenComp (I := I) (M := M) g r s i α P)
-        (chartTargetEuclid (I := I) (M := M) α) :=
-  fun P => chosenComp_contDiffOn (I := I) (M := M) g r s i α P
-
-omit [CompleteSpace E] in
 private lemma chosenComp_hsupp (α : M) :
     ∀ P : TensorCompIdx (E := E) r s,
       HasCompactSupport (chosenComp (I := I) (M := M) g r s i α P) ∧
@@ -128,7 +118,7 @@ private lemma chosenComp_hsupp (α : M) :
 def eigenvectorSmoothChart (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α)
 
 omit [CompleteSpace E] in
@@ -142,7 +132,7 @@ lemma tensorChartComponentRaw_eigenvectorSmoothChart_self
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α) P hy
 
 noncomputable def eigenvectorSmooth : SmoothCcTensor g r s :=
@@ -163,7 +153,7 @@ private lemma eigenvectorSmoothChart_toSection_eq_zero_off_source
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_hu (I := I) (M := M) g r s i α)
+    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
     (chosenComp_hsupp (I := I) (M := M) g r s i α) hx
 
 omit [CompleteSpace E] in

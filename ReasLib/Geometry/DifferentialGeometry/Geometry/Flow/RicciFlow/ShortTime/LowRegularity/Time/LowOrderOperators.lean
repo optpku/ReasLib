@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.L
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.ZeroState
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothInjectivity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.SecondOrderTameBounds
 
 noncomputable section
 
@@ -48,17 +49,6 @@ variable
 private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem ccBilin_smul
-    (g : SmoothRiemannianMetric I M) (c : ℝ)
-    (T : SmoothCcTensor g 0 2) (x : M)
-    (u v : TangentSpace I x) :
-    ccTensorBilin (I := I) g (c • T) x u v =
-      c * ccTensorBilin (I := I) g T x u v := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorModel_smul,
-    smul_apply, smul_eq_mul]
-
 private theorem ccToHs_neg
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g 0 2) :
@@ -67,7 +57,7 @@ private theorem ccToHs_neg
   rw [show -T = (-1 : ℝ) • T by simp, ccTensorToHs_smul]
   simp
 
-private theorem ccToHs_sub
+protected theorem Internal.ccToHsSub
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T U : SmoothCcTensor g 0 2) :
     ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
@@ -129,7 +119,7 @@ private theorem symmCore_lip
             (symmRep (I := I) (M := M) g σ y))‖ ≤
       ‖(x : TensorHs (I := I) (M := M) g 0 2 σ) -
         (y : TensorHs (I := I) (M := M) g 0 2 σ)‖
-  rw [← ccToHs_sub, ← ccTensor02Symm_sub, ← hx, ← hy, ← ccToHs_sub]
+  rw [← PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub, ← ccTensor02Symm_sub, ← hx, ← hy, ← PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]
   exact norm_ccTensorToHs_ccTensor02Symm_le
     (I := I) (M := M) g σ
       (symmRep (I := I) (M := M) g σ x -
@@ -512,7 +502,7 @@ theorem lowRadial_symm
         (lowRadial (I := I) (M := M) g ρ T) x u v =
       ccTensorBilin (I := I) g
         (lowRadial (I := I) (M := M) g ρ T) x v u := by
-  rw [lowRadial, ccBilin_smul, ccBilin_smul,
+  rw [lowRadial, Internal.bilin_smul, Internal.bilin_smul,
     smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm,
     ccTensorBilinSymm_symm (I := I) g T x u v]
 
@@ -549,7 +539,7 @@ theorem lowRadial_lip
     _ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ := by
-      rw [ccTensor02Symm_sub, ccToHs_sub]
+      rw [ccTensor02Symm_sub, PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]
     _ ≤
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
       exact norm_ccTensorToHs_ccTensor02Symm_le
@@ -557,7 +547,7 @@ theorem lowRadial_lip
     _ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-      rw [ccToHs_sub]
+      rw [PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]
 
 private abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
@@ -621,7 +611,7 @@ theorem lowRadial_h3_sub
     rw [show T3 - U3 =
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U)) by
-      simp only [T3, U3, ccTensor02Symm_sub, ccToHs_sub]]
+      simp only [T3, U3, ccTensor02Symm_sub, PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]]
     calc
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
@@ -630,7 +620,7 @@ theorem lowRadial_h3_sub
           (I := I) (M := M) g (3 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
-        rw [ccToHs_sub]
+        rw [PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]
   have hT3 :
       ‖T3‖ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ :=
     norm_ccTensorToHs_ccTensor02Symm_le
@@ -648,7 +638,7 @@ theorem lowRadial_h3_sub
         incl32 (I := I) (M := M) g U3 =
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (ccTensor02Symm (I := I) (M := M) g (T - U)) by
-      simp only [T3, U3, incl32_ccToHs, ccTensor02Symm_sub, ccToHs_sub]]
+      simp only [T3, U3, incl32_ccToHs, ccTensor02Symm_sub, PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]]
     calc
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
@@ -657,7 +647,7 @@ theorem lowRadial_h3_sub
           (I := I) (M := M) g (2 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-        rw [ccToHs_sub]
+        rw [PDE.RicciFlow.IntrinsicSpectral.Internal.ccToHsSub]
   have hmax :
       max ‖T3‖ ‖U3‖ ≤
         max
@@ -1294,7 +1284,7 @@ theorem lowRadialH3_norm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem zeroBound
+theorem RicciDeTurckPairing.gFibreOpBound_zero
     (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
     gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g
@@ -1350,7 +1340,7 @@ noncomputable def lowCoreActionCoefficients
     (lowRadial (I := I) (M := M) g ρ T)
     (lt_of_le_of_lt hδ_le (by norm_num))
     (hreal _ (lowRadial_norm (I := I) (M := M) g hρ T))
-    (zeroBound (I := I) (M := M) g hδ0)
+    (RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0)
 
 abbrev lowerScaleSecondOrderActionFourthToSecondOrderSpace (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
@@ -1688,7 +1678,7 @@ theorem lowCore_split
         deTurckSmoothRemainder (I := I) g g
           (0 : SmoothCcTensor g 0 2)
           (lt_of_le_of_lt hδ_le (by norm_num))
-          (zeroBound (I := I) (M := M) g hδ0) =
+          (RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0) =
       A.secondOrderAction (I := I) (M := M) S + A.firstOrderAction (I := I) (M := M) S := by
   obtain ⟨κ, D, hκ, hD, hdiag⟩ :=
     exists_ricciDeTurckRemainder_diagonal_secondOrder_bound (I := I) (M := M) hDim g
@@ -1711,7 +1701,7 @@ theorem lowCore_split
     (lowRadial_symm (I := I) (M := M) g ρ T)
     hδ_le hδ0
     (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-    (zeroBound (I := I) (M := M) g hδ0)
+    (RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0)
     R B hR hB hR2 hB2
   change deTurckSmoothRemainder (I := I) (M := M) g g S
         (lt_of_le_of_lt hδ_le (by norm_num))
@@ -1719,7 +1709,7 @@ theorem lowCore_split
       deTurckSmoothRemainder (I := I) (M := M) g g
         (0 : SmoothCcTensor g 0 2)
         (lt_of_le_of_lt hδ_le (by norm_num))
-        (zeroBound (I := I) (M := M) g hδ0) =
+        (RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0) =
       (lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal T).secondOrderAction
           (I := I) (M := M) S +
         (lowCoreActionCoefficients (I := I) (M := M) g hρ hδ0 hδ_le hreal T).firstOrderAction
@@ -1728,7 +1718,7 @@ theorem lowCore_split
       lowerScaleActionCoefficients (I := I) (M := M) g g S
         (lt_of_le_of_lt hδ_le (by norm_num))
         (hreal S (lowRadial_norm (I := I) (M := M) g hρ T))
-        (zeroBound (I := I) (M := M) g hδ0) by rfl]
+        (RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0) by rfl]
   exact hs.1
 
 end DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral

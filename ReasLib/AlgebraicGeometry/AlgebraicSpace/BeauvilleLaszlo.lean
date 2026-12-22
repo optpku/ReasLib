@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OverSelf
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
@@ -35,10 +36,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.BeauvilleLaszloGlueing
 
-/-- `X = Spec R` as an algebraic space over itself. -/
-def space (R : Type u) [CommRing R] : AlgebraicSpace (Spec (CommRingCat.of R)) :=
-  ofOver (Over.mk (𝟙 (Spec (CommRingCat.of R))))
-
 /-- `U = Spec R_f` as an algebraic space over `Spec R`. -/
 def away {R : Type u} [CommRing R] (f : R) : AlgebraicSpace (Spec (CommRingCat.of R)) :=
   ofOver (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f)))))
@@ -58,13 +55,13 @@ def awayExtension {R : Type u} (R' : Type u) [CommRing R] [CommRing R'] [Algebra
         Spec.map (CommRingCat.ofHom (algebraMap R R'))))
 
 /-- The structure morphism `U ⟶ X`. -/
-def awayι {R : Type u} [CommRing R] (f : R) : away f ⟶ space R :=
+def awayι {R : Type u} [CommRing R] (f : R) : away f ⟶ AlgebraicSpace.overSelf (Spec (.of R)) :=
   yoneda.map (Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap R (Localization.Away f))))
     (Category.comp_id _))
 
 /-- The structure morphism `X' ⟶ X`. -/
 def extensionι {R : Type u} (R' : Type u) [CommRing R] [CommRing R'] [Algebra R R'] :
-    extension R' ⟶ space R :=
+    extension R' ⟶ AlgebraicSpace.overSelf (Spec (.of R)) :=
   yoneda.map (Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap R R'))) (Category.comp_id _))
 
 /-- The structure morphism `U' ⟶ X'`. -/

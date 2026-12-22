@@ -8,7 +8,13 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.CategoryTheory.Sites.Grothendieck.Cartesian
-public import ReasLib.CategoryTheory.Sites.Simplicial.FaceDescent
+public import ReasLib.CategoryTheory.Sites.Simplicial.Operators
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.CategoryTheory.Adjunction.CompositionIso
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedMorphism
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 
 /-!
@@ -19,7 +25,7 @@ public import ReasLib.CategoryTheory.Sites.Topos.Composition
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open scoped Simplicial
-open CategoryTheory.SimplicialSites.Sheaf (vertexOp edgeOp)
+open CategoryTheory.SimplicialSites (vertexOp edgeOp)
 
 noncomputable section
 

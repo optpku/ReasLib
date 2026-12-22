@@ -67,10 +67,10 @@ theorem exists_windowed_scalar_comparison_or_spatial_neck
   have hscalar : 486 * K * (1 + 3 * K) * delta ≤ 1 := by
     have hh := mul_le_mul_of_nonneg_left hdA hA.le
     rwa [mul_inv_cancel₀ hA.ne'] at hh
-  have hbuffer : rho ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdR
-    have heq : modelRadius ((rho + 1)⁻¹ ^ 2) = rho + 1 := by
-      rw [modelRadius, Real.sqrt_sq (by positivity), inv_inv]
+  have hbuffer : rho ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdR
+    have heq : Real.invSqrt ((rho + 1)⁻¹ ^ 2) = rho + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (by positivity), inv_inv]
     rw [heq] at hh
     linarith
   have hqlo (y : W.model.M) (hy : C0⁻¹ ≤ W.model.S.scalar 0 y) :

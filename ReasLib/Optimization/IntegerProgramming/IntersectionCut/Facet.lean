@@ -114,7 +114,7 @@ private lemma normalizedDataOfNontrivialFacetWithPeriods
   classical
   have hP_nonempty : (corner_polyhedron hpn xbar rays).Nonempty := by
     -- A facet is a nonempty proper face, hence its ambient corner set is nonempty.
-    rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet.isFacet)).2.1 with
+    rcases (is_proper_face_iff.mp hfacet.isFacet.isProper).2.1 with
       ⟨s, hsface⟩
     exact ⟨s, hsface.1⟩
   have hγ_nonneg : ∀ j : Fin k, 0 ≤ γ j := by
@@ -266,7 +266,7 @@ private lemma normalizedFacet_eq_of_valid_le
   let Fa := face_set P a 1
   let Fb := face_set P b 1
   have hFa_nonempty : Fa.Nonempty :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face ha_facet)).2.1
+    (is_proper_face_iff.mp ha_facet.isProper).2.1
   have hFa_subset_Fb : Fa ⊆ Fb := by
     -- On a nonnegative facet point, coefficientwise domination and validity squeeze the second
     -- dot product to the same normalized value.

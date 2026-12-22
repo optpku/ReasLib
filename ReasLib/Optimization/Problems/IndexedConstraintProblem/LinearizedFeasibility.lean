@@ -199,7 +199,7 @@ theorem posTangentConeAt_subset_linearized
       rw [hi_tight.2]
       exact ((problem.mem_feasibleSet_iff x).1 hx).2 i hi_tight.1
     rw [problem.linearizedConstraintPairing_eq]
-    exact hmin.localize.hasFDerivWithinAt_nonneg hi_diff.hasFDerivAt.hasFDerivWithinAt hd
+    exact hmin.isLocalMinOn.hasFDerivWithinAt_nonneg hi_diff.hasFDerivAt.hasFDerivWithinAt hd
 
 /-- At a feasible point where every constraint is differentiable, every positive tangent
 direction of the feasible set is a linearized feasible direction. -/

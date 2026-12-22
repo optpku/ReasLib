@@ -13,12 +13,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
-private theorem smul_mem_closedBall_zero_one {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
-    {v : EuclideanSpace ℝ (Fin 2)} (hv : ‖v‖ ≤ 1) :
-    t • v ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
-  rw [mem_closedBall_zero_iff, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht0]
-  nlinarith [norm_nonneg v]
-
 theorem exists_radial_inner_torus_with_spine {Y : Set E3}
     (φ : Y ≃ₜ (Metric.closedBall (0 : Plane) 1 × Metric.sphere (0 : Plane) 1))
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :

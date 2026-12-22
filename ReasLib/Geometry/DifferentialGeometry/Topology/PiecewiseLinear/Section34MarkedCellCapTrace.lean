@@ -15,19 +15,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem IsPLHomeomorphOn.cap_trace_of_spoke_ribbon
     {G : (ℝ × ℝ) × ℝ → E} {B P : Set E}
-    (hG : IsPLHomeomorphOn G (spliceSquare ×ˢ Icc (0 : ℝ) 1) B)
+    (hG : IsPLHomeomorphOn G (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) B)
     (i : Fin 4) (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
     (hstrip : G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
       B ∩ P) :
     G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({a} : Set ℝ)) =
-      (G '' (spliceSquare ×ˢ ({a} : Set ℝ))) ∩ P := by
-  have hsub := segment_fourSpokeModelLeaf_subset_spliceSquare i
-  have hcap : G '' (spliceSquare ×ˢ ({a} : Set ℝ)) ⊆ B := by
+      (G '' (Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ))) ∩ P := by
+  have hsub := segment_zero_fourSpokeModelLeaf_subset i
+  have hcap : G '' (Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ)) ⊆ B := by
     rintro _ ⟨x, hx, rfl⟩
     exact hG.bijOn.mapsTo ⟨hx.1, hx.2.symm ▸ ha⟩
   have hprod : segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({a} : Set ℝ) =
       (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) ∩
-        (spliceSquare ×ˢ ({a} : Set ℝ)) := by
+        (Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ)) := by
     rw [prod_inter_prod, inter_eq_left.mpr hsub,
       inter_eq_right.mpr (singleton_subset_iff.mpr ha)]
   rw [hprod, hG.bijOn.injOn.image_inter (prod_mono hsub Subset.rfl)
@@ -37,9 +37,9 @@ theorem IsPLHomeomorphOn.cap_trace_of_spoke_ribbon
 
 theorem splice_cap_arms_match_of_page_traces
     {G G' : (ℝ × ℝ) × ℝ → E} {B B' : Set E} {P : Fin 4 → Set E}
-    (hG : IsPLHomeomorphOn G (spliceSquare ×ˢ Icc (0 : ℝ) 1) B)
-    (hG' : IsPLHomeomorphOn G' (spliceSquare ×ˢ Icc (0 : ℝ) 1) B')
-    (hcap : G '' (spliceSquare ×ˢ ({1} : Set ℝ)) = G' '' (spliceSquare ×ˢ ({0} : Set ℝ)))
+    (hG : IsPLHomeomorphOn G (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) B)
+    (hG' : IsPLHomeomorphOn G' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) B')
+    (hcap : G '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) = G' '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)))
     (hstrip : ∀ i,
       G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) = B ∩ P i)
     (hstrip' : ∀ i,

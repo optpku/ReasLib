@@ -23,7 +23,7 @@ theorem nonempty_homeomorph_boundary_sphere (hn : 5 ≤ n) {g : M → ℝ}
     (hg : ContMDiff (𝓡 n) 𝓘(ℝ, ℝ) ∞ g) (hne : (g ⁻¹' Iio 0).Nonempty)
     (hreg : ∀ x, g x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) g x)
     (hB : SimplyConnectedSpace (base g)) (hV : SimplyConnectedSpace (boundary g))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (base g))) :
+    (hacyclic : SingularPair.acyclic integralSingularCoefficients.{u} (TopCat.of (base g))) :
     Nonempty (boundary g ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) := by
   let G : M × ℝ → ℝ := fun p => g p.1 + p.2 ^ 2
   have hGprod := contMDiff_height (𝓡 n) hg
@@ -43,6 +43,6 @@ theorem nonempty_homeomorph_boundary_sphere (hn : 5 ≤ n) {g : M → ℝ}
   let := hB
   exact nonempty_homeomorph_boundary_of_acyclic_filling (by omega : 6 ≤ n + 1)
     hG (isCompact_filling hg.continuous) hGne hGregular
-    (simplyConnectedSpace_filling g) hV (acyclic_filling SingularPair.integerCoefficients g hacyclic)
+    (simplyConnectedSpace_filling g) hV (acyclic_filling integralSingularCoefficients g hacyclic)
 
 end DifferentialGeometry.Topology.RoundedDouble

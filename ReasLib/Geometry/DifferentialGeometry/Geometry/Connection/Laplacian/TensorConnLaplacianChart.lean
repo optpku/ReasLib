@@ -8,14 +8,11 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.Tenso
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -79,7 +76,7 @@ theorem rawTensorConnLap_eq_chart
   let _h_fib : FiberBundle (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) :=
     tensorRSBundleFiber r s
-  rw [rawTensorConnLap_frame_trace (I := I) g r s T.toFun y]
+  rw [rawTensorConnLap_def (I := I) g r s T.toFun y]
   refine Finset.sum_congr rfl ?_
   intro i _
   set Bi : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=

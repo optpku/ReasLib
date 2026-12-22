@@ -111,7 +111,7 @@ private theorem pointwise_weighted_cs_sq
     _ = (f_val ^ 2 * bilin_uu) * (Λ * normv ^ 2) := by ring
 
 /-- Squaring a bound of the form `c ≤ a^(1/2) * b^(1/2)` gives `c² ≤ a * b`. -/
-private theorem sq_le_of_le_rpow_half_mul {a b c : ℝ}
+theorem super_sq_le_of_le_rpow_half_mul {a b c : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (h : c ≤ a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2)) :
     c ^ (2 : ℕ) ≤ a * b := by
@@ -326,7 +326,7 @@ theorem bilinForm_weighted_cauchySchwarz
     have hsq : (∫ x, f x * bilinFormIntegrandOfCoeff A hu hv x ∂μ) ^ (2 : ℕ) ≤
         (∫ x, (|f x| * ‖matMulE (A.a x) (hu.weakGrad x)‖) ^ (2 : ℝ) ∂μ) *
         (∫ x, ‖hv.weakGrad x‖ ^ (2 : ℝ) ∂μ) := by
-      have := sq_le_of_le_rpow_half_mul
+      have := super_sq_le_of_le_rpow_half_mul
         (integral_nonneg (fun x => by positivity))
         (integral_nonneg (fun x => by positivity))
         (abs_nonneg _) hle_rpow

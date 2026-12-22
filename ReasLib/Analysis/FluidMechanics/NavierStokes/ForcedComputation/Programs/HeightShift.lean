@@ -13,7 +13,7 @@ supplies the different fixed particle heights in the assigned applications. -/
 namespace ShearFlows
 
 def Input.shiftHeight (d : Input) (c : ℚ) : Input :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   { d with
     chart := ⟨fun j => d.chart.lower j + if j = 2 then c else 0,
       fun j => d.chart.upper j + if j = 2 then c else 0⟩

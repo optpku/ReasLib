@@ -410,7 +410,7 @@ theorem rightAdjointUniq_ofBraidedClosedOf_unit
         Adjunction.id = ihomUnitIsoOf H s := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   apply Iso.ext
   ext K
   have huniq := Adjunction.homEquiv_symm_rightAdjointUniq_hom_app
@@ -732,7 +732,7 @@ theorem compOf_natural_target
       compOf H K L M₁ ≫ (ihomOf H K).map f := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   change (𝟙 ((ihom K).obj L) ⊗ₘ (ihom L).map f) ≫ comp K L M₂ =
     comp K L M₁ ≫ (ihom K).map f
   apply uncurry_injective
@@ -758,7 +758,7 @@ theorem compOf_natural_source
       compOf H K' L M ≫ (preOf H f).app M := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   change ((pre f).app L ⊗ₘ 𝟙 ((ihom L).obj M)) ≫ comp K L M =
     comp K' L M ≫ (pre f).app M
   apply uncurry_injective
@@ -783,7 +783,7 @@ theorem compOf_natural_middle
         compOf H K L' M := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   change (𝟙 ((ihom K).obj L) ⊗ₘ (pre g).app M) ≫ comp K L M =
     ((ihom K).map g ⊗ₘ 𝟙 ((ihom L').obj M)) ≫ comp K L' M
   apply uncurry_injective
@@ -1038,7 +1038,7 @@ theorem counitOf_natural_target
   by
     -- Local instance justification (defeq pin): pin the `Closed E` structure selected by the
     -- explicit owner `H` for the definitional counit computation in this proof.
-    letI : Closed E := @MonoidalClosed.closed C _ _ H E
+    let : Closed E := @MonoidalClosed.closed C _ _ H E
     rw [id_tensorHom]
     change E ◁ (ihom E).map f ≫ (ihom.ev E).app N₂ = (ihom.ev E).app N₁ ≫ f
     exact ihom.ev_naturality E f
@@ -1054,10 +1054,10 @@ theorem counitOf_natural_source
   by
     -- Local instance justification (defeq pin): pin the `Closed E₂` structure selected by the
     -- explicit owner `H` for the definitional counit computation in this proof.
-    letI : Closed E₂ := @MonoidalClosed.closed C _ _ H E₂
+    let : Closed E₂ := @MonoidalClosed.closed C _ _ H E₂
     -- Local instance justification (defeq pin): pin the `Closed E₁` structure selected by the
     -- explicit owner `H` for the definitional counit computation in this proof.
-    letI : Closed E₁ := @MonoidalClosed.closed C _ _ H E₁
+    let : Closed E₁ := @MonoidalClosed.closed C _ _ H E₁
     rw [tensorHom_id, id_tensorHom]
     change f ▷ (ihom E₂).obj N ≫ (ihom.ev E₂).app N =
       E₁ ◁ (pre f).app N ≫ (ihom.ev E₁).app N
@@ -1288,7 +1288,7 @@ theorem comparisonOf_natural_tensor
       ((preOf H ((preOf H fK).app L)).app M) := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   refine ⟨?_⟩
   have hbraidM :
       (β_ ((ihom K₂).obj M) K₁).hom ≫ K₁ ◁ (pre fK).app M =
@@ -1348,7 +1348,7 @@ theorem comparisonOf_natural_middle
       ((preOf H ((ihomOf H K).map fL)).app M) := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   refine ⟨?_⟩
   have hcomp :
       (((pre fL).app M ▷ (ihom K).obj L₁) ▷ K) ≫
@@ -1403,7 +1403,7 @@ theorem comparisonOf_natural_target
       ((ihomOf H ((ihomOf H K).obj L)).map fM) := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   refine ⟨?_⟩
   have hcomp :
       (((ihom L).map fM ▷ (ihom K).obj L) ▷ K) ≫
@@ -1643,7 +1643,7 @@ theorem compOf_natural
       (compOf H K₁ L₁ M₁ ≫ internalHomMapOf H fK fM) := by
   -- Local instance justification (defeq pin): pin the explicit `MonoidalClosed` owner `H` for
   -- the definitional reduction used by this proof.
-  letI : MonoidalClosed C := H
+  let : MonoidalClosed C := H
   refine ⟨?_⟩
   rw [Source.compOf_spec, Source.compOf_spec]
   simp only [Category.assoc]
@@ -1736,7 +1736,7 @@ instance isIso_internalHomMapOf
       (Opposite.op K₁, L₁) ⟶ (Opposite.op K₂, L₂)))
   -- Local instance justification (proof-local temporary data): install the product-morphism
   -- `IsIso` fact only to derive the internal-Hom map isomorphism in this proof.
-  letI : IsIso ((fK.op, fL) :
+  let : IsIso ((fK.op, fL) :
       (Opposite.op K₁, L₁) ⟶ (Opposite.op K₂, L₂)) :=
     (isIso_prod_iff (C := Cᵒᵖ) (D := C)).2 ⟨inferInstance, inferInstance⟩
   infer_instance

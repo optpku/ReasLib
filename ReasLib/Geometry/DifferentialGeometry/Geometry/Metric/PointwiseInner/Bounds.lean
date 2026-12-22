@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter Function
@@ -20,6 +19,45 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+theorem inner_add_left (g : SmoothRiemannianMetric I M) (x : M)
+    (a b w : TangentSpace I x) :
+    g.inner x (a + b) w = g.inner x a w + g.inner x b w := by
+  rw [ContinuousLinearMap.map_add (g.inner x) a b]
+  rfl
+
+theorem inner_smul_left (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
+    (a w : TangentSpace I x) :
+    g.inner x (c • a) w = c * g.inner x a w := by
+  rw [ContinuousLinearMap.map_smul (g.inner x) c a]
+  rfl
+
+theorem inner_add_right (g : SmoothRiemannianMetric I M) (x : M)
+    (v a b : TangentSpace I x) :
+    g.inner x v (a + b) = g.inner x v a + g.inner x v b :=
+  ContinuousLinearMap.map_add (g.inner x v) a b
+
+theorem inner_smul_right (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ)
+    (v a : TangentSpace I x) :
+    g.inner x v (c • a) = c * g.inner x v a := by
+  rw [ContinuousLinearMap.map_smul (g.inner x v) c a]
+  rfl
+
+theorem inner_neg_left (g : SmoothRiemannianMetric I M) (x : M)
+    (a w : TangentSpace I x) :
+    g.inner x (-a) w = -g.inner x a w := by
+  rw [ContinuousLinearMap.map_neg (g.inner x) a]
+  rfl
+
+theorem inner_neg_right (g : SmoothRiemannianMetric I M) (x : M)
+    (v a : TangentSpace I x) :
+    g.inner x v (-a) = -g.inner x v a :=
+  ContinuousLinearMap.map_neg (g.inner x v) a
+
+lemma inner_zero_left
+    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
+    g.inner x (0 : TangentSpace I x) y = 0 := by
+  rw [map_zero, zero_apply]
+
 lemma metric_inner_smul_self
     (g : SmoothRiemannianMetric I M) (x : M) (c : Real)
     (v : TangentSpace I x) :
@@ -27,6 +65,31 @@ lemma metric_inner_smul_self
   rw [(g.inner x).map_smul, smul_apply,
     (g.inner x v).map_smul, smul_eq_mul, smul_eq_mul]
   ring
+
+/-- Quadratic expansion of the metric on the sum of two tangent vectors. -/
+lemma inner_add_self (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
+    g.inner x (v + w) (v + w) =
+      g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
+  rw [inner_add_left, inner_add_right, inner_add_right, g.symm x w v]
+  ring
+
+/-- The metric on an affine line in the tangent space is a quadratic polynomial. -/
+lemma inner_smul_add_self (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ)
+    (v w : TangentSpace I x) :
+    g.inner x (t • v + w) (t • v + w) =
+      t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
+  rw [inner_add_self, metric_inner_smul_self, inner_smul_left]
+  ring
+
+lemma gNorm_smul
+    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
+    Real.sqrt (g.inner x (c • v) (c • v)) = |c| * Real.sqrt (g.inner x v v) := by
+  rw [metric_inner_smul_self, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
+
+lemma gNorm_neg
+    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
+    Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
+  rw [inner_neg_left, inner_neg_right, neg_neg]
 
 lemma metric_inner_cauchy_schwarz_sq
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
@@ -52,27 +115,7 @@ lemma metric_inner_cauchy_schwarz_sq
       · have heqz : g.inner x (t • v + w) (t • v + w) = 0 := by rw [hz]; simp
         rw [heqz]
       · exact (g.pos x _ hnz).le
-    have h_expand : g.inner x (t • v + w) (t • v + w) =
-        t * t * a + 2 * t * c + b := by
-      have h1 : g.inner x (t • v + w) (t • v + w) =
-          g.inner x (t • v) (t • v + w) + g.inner x w (t • v + w) := by
-        rw [map_add (g.inner x), add_apply]
-      have h2 : g.inner x (t • v) (t • v + w) =
-          g.inner x (t • v) (t • v) + g.inner x (t • v) w :=
-        map_add (g.inner x (t • v)) (t • v) w
-      have h3 : g.inner x w (t • v + w) =
-          g.inner x w (t • v) + g.inner x w w :=
-        map_add (g.inner x w) (t • v) w
-      have h4 : g.inner x (t • v) (t • v) = t * (t * a) := by
-        rw [map_smul (g.inner x), smul_apply,
-          map_smul (g.inner x v), smul_eq_mul, smul_eq_mul]
-      have h5 : g.inner x (t • v) w = t * c := by
-        rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-      have h6 : g.inner x w (t • v) = t * c := by
-        rw [map_smul (g.inner x w), smul_eq_mul, g.symm x w v]
-      rw [h1, h2, h3, h4, h5, h6]
-      ring
-    rw [h_expand] at hpos
+    rw [inner_smul_add_self] at hpos
     exact hpos
   rcases lt_or_eq_of_le ha_nn with ha_pos | ha_zero
   · have hroot := hquad (-c / a)
@@ -123,11 +166,7 @@ lemma gNorm_add_le
       Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
     (le_abs_self _).trans
       (abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M) g x v w)
-  have hexpand : g.inner x (v + w) (v + w) =
-      g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
-    rw [map_add (g.inner x), add_apply,
-      map_add (g.inner x v), map_add (g.inner x w), g.symm x w v]
-    ring
+  have hexpand := inner_add_self g x v w
   have hsum : 0 ≤ Real.sqrt (g.inner x v v) + Real.sqrt (g.inner x w w) :=
     add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   rw [show Real.sqrt (g.inner x v v) + Real.sqrt (g.inner x w w) =
@@ -136,6 +175,16 @@ lemma gNorm_add_le
   refine Real.sqrt_le_sqrt ?_
   rw [hexpand, add_sq, Real.sq_sqrt hv, Real.sq_sqrt hw]
   linarith
+
+theorem _root_.DifferentialGeometry.Analysis.Sobolev.sqrt_metric_inner_sub_le
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (u v : TangentSpace I x) :
+    Real.sqrt (g.inner x (u - v) (u - v)) ≤
+      Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v) := by
+  have hneg : g.inner x (-v) (-v) = g.inner x v v := by
+    simp only [map_neg, neg_apply, neg_neg]
+  have h := SmoothRiemannianMetric.gNorm_add_le (I := I) (M := M) g x u (-v)
+  rwa [← sub_eq_add_neg, hneg] at h
 
 noncomputable def metricInnerOpNorm
     (g : SmoothRiemannianMetric I M) (x : M) : ℝ :=

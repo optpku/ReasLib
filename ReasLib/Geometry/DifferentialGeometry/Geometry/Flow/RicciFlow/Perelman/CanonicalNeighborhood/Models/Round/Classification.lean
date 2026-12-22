@@ -72,9 +72,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-local instance roundClassC1 : IsManifold I3 1 F.M :=
-  IsManifold.of_le (I := I3) (M := F.M) (n := ∞) (by decide)
-
 private theorem connectedSpace_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I3) F) : ConnectedSpace F.M := by
   obtain ⟨_T, _hT, Dq, e, _hmetric⟩ := hround
@@ -200,7 +197,7 @@ theorem roundComponent_of_shrinkingSphericalSpaceFormFlow
         F.S.scalar t x * (F.S.base.metric t).inner z v v :=
       scaleMetric_inner (I := I3) (F.S.scalar t x) hQ (F.S.base.metric t) z v v
     have hnn : 0 ≤ (F.S.base.metric t).inner z v v :=
-      inner_self_nonneg (F.S.base.metric t) z v
+      metric_inner_self_nonneg (F.S.base.metric t) z v
     have hnonneg : 0 ≤ F.S.scalar t x * (F.S.base.metric t).inner z v v := mul_nonneg hQ.le hnn
     rw [hmap]
     simp only [mfderiv_id, ContinuousLinearMap.id_apply, id_eq]

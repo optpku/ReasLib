@@ -91,38 +91,6 @@ private lemma residual_difference_norm_sq_le_two_inner
 
 variable [CompleteSpace H]
 
-private lemma bounded_range_of_tendsto_toWeakSpace {x : ℕ → H} {y : H}
-    (hy : Tendsto (fun n ↦ toWeakSpace ℝ H (x n)) atTop (𝓝 (toWeakSpace ℝ H y))) :
-    Bornology.IsBounded (Set.range x) := by
-  let T : ℕ → H →L[ℝ] ℝ := fun n ↦ InnerProductSpace.toDual ℝ H (x n)
-  have hB_inj : Function.Injective ((topDualPairing ℝ H).flip) := by
-    intro z w hzw
-    by_contra hne
-    obtain ⟨f, hf⟩ := SeparatingDual.exists_separating_of_ne (R := ℝ) hne
-    exact hf (DFunLike.congr_fun hzw f)
-  have hpointwise : ∀ u : H, ∃ C : ℝ, ∀ n : ℕ, ‖T n u‖ ≤ C := by
-    intro u
-    have hu_tendsto : Tendsto (fun n ↦ inner ℝ u (x n)) atTop (𝓝 (inner ℝ u y)) := by
-      have hEval :=
-        (WeakBilin.tendsto_iff_forall_eval_tendsto ((topDualPairing ℝ H).flip) hB_inj).1 hy
-          (InnerProductSpace.toDual ℝ H u)
-      simpa [LinearMap.flip_apply, topDualPairing_apply, toWeakSpace] using! hEval
-    have hu_bounded : Bornology.IsBounded (Set.range fun n ↦ inner ℝ u (x n)) :=
-      Metric.isBounded_range_of_tendsto _ hu_tendsto
-    rcases isBounded_iff_forall_norm_le.mp hu_bounded with ⟨C, hC⟩
-    refine ⟨C, ?_⟩
-    intro n
-    have hCn : ‖inner ℝ u (x n)‖ ≤ C := hC _ (Set.mem_range_self n)
-    simpa [T, InnerProductSpace.toDual_apply_apply, real_inner_comm] using hCn
-  obtain ⟨C, hC⟩ := banach_steinhaus hpointwise
-  rw [isBounded_iff_forall_norm_le]
-  refine ⟨C, ?_⟩
-  rintro z ⟨n, rfl⟩
-  have hTn : ‖T n‖ ≤ C := hC n
-  change ‖InnerProductSpace.toDual ℝ H (x n)‖ ≤ C at hTn
-  rw [(InnerProductSpace.toDual ℝ H).norm_map] at hTn
-  exact hTn
-
 private lemma residual_difference_inner_tendsto_zero
     {D : Set H} {T : D → H} {xSeq : ℕ → D} {x : D} {u : H}
     (hx : Tendsto (fun n ↦ toWeakSpace ℝ H (xSeq n : H)) atTop
@@ -132,7 +100,7 @@ private lemma residual_difference_inner_tendsto_zero
       (fun n ↦ ⟪(xSeq n : H) - x, (((xSeq n : H) - T (xSeq n)) - ((x : H) - T x))⟫_ℝ)
       atTop (𝓝 0) := by
   have hbounded : Bornology.IsBounded (Set.range fun n ↦ (xSeq n : H)) :=
-    bounded_range_of_tendsto_toWeakSpace hx
+    WeakSpace.isBounded_range_of_tendsto hx
   rcases isBounded_iff_forall_norm_le.mp hbounded with ⟨C₀, hC₀⟩
   let C : ℝ := max C₀ 0 + ‖(x : H)‖
   have hC : ∀ n, ‖(xSeq n : H) - x‖ ≤ C := by

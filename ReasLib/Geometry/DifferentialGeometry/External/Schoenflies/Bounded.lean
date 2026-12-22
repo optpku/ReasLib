@@ -46,6 +46,15 @@ theorem beyondSquare_eq_compl (r : ℝ) : beyondSquare r = (closedSquare 0 r)ᶜ
   simp only [beyondSquare, closedSquare, mem_ofPred_eq, mem_compl_iff, supDist_zero, supNorm,
     max_le_iff, not_and_or, not_le]
 
+/-- Every closed square lies in a Euclidean ball with the same centre. -/
+theorem isBounded_closedSquare (c : Plane) (r : ℝ) :
+    Bornology.IsBounded (closedSquare c r) := by
+  refine (Metric.isBounded_closedBall (x := c) (r := Real.sqrt 2 * r)).subset fun z hz => ?_
+  have hsup : supNorm (z - c) ≤ r := hz
+  rw [Metric.mem_closedBall, dist_eq_norm]
+  exact le_trans (norm_le_sqrt_two_mul_supNorm _)
+    (mul_le_mul_of_nonneg_left hsup (Real.sqrt_nonneg 2))
+
 /-- A bounded set sits inside a closed square about the origin, of nonnegative radius. -/
 theorem exists_closedSquare_of_isBounded {s : Set Plane} (hs : Bornology.IsBounded s) :
     ∃ r : ℝ, 0 ≤ r ∧ s ⊆ closedSquare 0 r := by
@@ -75,6 +84,34 @@ finitely many vertices and finitely many compact edge arcs — is open for this 
 theorem isOpen_compl_of_finite_isCompact {ι : Type*} {S : ι → Set Plane} {t : Set ι}
     (ht : t.Finite) (hS : ∀ i ∈ t, IsCompact (S i)) : IsOpen (⋃ i ∈ t, S i)ᶜ :=
   (ht.isClosed_biUnion fun i hi => (hS i hi).isClosed).isOpen_compl
+
+/-- Points beyond a square form an unbounded set. -/
+theorem not_isBounded_beyondSquare (r : ℝ) :
+    ¬ Bornology.IsBounded (beyondSquare r) := by
+  intro hb
+  obtain ⟨s, -, hs⟩ := exists_closedSquare_of_isBounded hb
+  -- A point beyond both radii is in the outside but not in the square that was claimed to
+  -- contain it.
+  set t : ℝ := max (max r s) 0 + 1 with ht
+  have ht0 : 0 ≤ t := by
+    have := le_max_right (max r s) 0; simp only [ht]; linarith
+  have htr : r < t := by
+    have h1 := le_max_left r s
+    have h2 := le_max_left (max r s) 0
+    simp only [ht]; linarith
+  have hts : s < t := by
+    have h1 := le_max_right r s
+    have h2 := le_max_left (max r s) 0
+    simp only [ht]; linarith
+  -- `Plane.mk t 0` has first coordinate `t` definitionally, so `show` states the real goal.
+  have hmem : mk t 0 ∈ beyondSquare r :=
+    Or.inl (show r < |t| by rw [abs_of_nonneg ht0]; exact htr)
+  have hin := hs hmem
+  simp only [closedSquare, mem_ofPred_eq, supDist_zero,
+    supNorm, max_le_iff] at hin
+  have h1 : |t| ≤ s := hin.1
+  rw [abs_of_nonneg ht0] at h1
+  linarith
 
 end Plane
 

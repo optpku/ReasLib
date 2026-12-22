@@ -12,7 +12,6 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -52,6 +51,19 @@ omit [FiniteDimensional ℝ E] in
 @[simp] theorem cotangentToDual_apply {x : M}
     (α : Tensor0SSpace 1 I x) (X : TangentSpace I x) :
     cotangentToDual (I := I) α X = α (fun _ : Fin 1 => X) := by
+  rfl
+
+omit [FiniteDimensional ℝ E] in
+/-- Evaluate a one-form in model coordinates on the tangent vector given by its only slot. -/
+theorem toModel_one_eq_cotangentToDual (x : M) (om : Tensor0SSpace 1 I x) (m : Fin 1 → E) :
+    Tensor0SSpace.toModel om m =
+      cotangentToDual (I := I) om
+        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
+  rw [show m = (fun _ : Fin 1 => m 0) from by
+    funext k
+    fin_cases k
+    rfl]
+  rw [cotangentToDual_apply]
   rfl
 
 def cotangentToDualLinear {x : M} :

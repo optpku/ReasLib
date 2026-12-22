@@ -89,9 +89,6 @@ lemma relativeHomologyMap_eq_of_eq {X Y : TopCat.{u}} {A : Set X} {B : Set Y} {f
     (hf : Set.MapsTo f A B) (n : ℕ) : relativeHomologyMap R f hf n = relativeHomologyMap R g (h ▸ hf) n := by
   subst h; rfl
 
-lemma mapsTo_id_of_subset {X : TopCat.{u}} {A A' : Set X} (h : A ⊆ A') :
-    Set.MapsTo (𝟙 X) A A' := fun x hx => by simpa using h hx
-
 lemma mapsTo_comp {X Y W : TopCat.{u}} {A : Set X} {B : Set Y} {D : Set W} {f : X ⟶ Y}
     {g : Y ⟶ W} (hf : Set.MapsTo f A B) (hg : Set.MapsTo g B D) : Set.MapsTo (f ≫ g) A D :=
   fun x hx => by simpa using hg (hf hx)

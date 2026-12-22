@@ -32,12 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance slabChartBootstrapC1 : IsManifold I 1 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC1
-
-local instance slabChartBootstrapC2 : IsManifold I 2 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC2
-
 omit [CompleteSpace E] [T2Space M] in
 private theorem chartGramPi_jets_continuousOn
     (g : ℝ → SmoothRiemannianMetric I M) (p : M) {J : Set ℝ} {V : Set E}
@@ -192,7 +186,6 @@ private theorem solution_metricCLMSection_contMDiffOn_closed_of_innerProductSpac
     chartGramMatrix (S.base.metric p.1) x ((extChartAt I x).symm (extChartAt I x p.2)) i j
   rw [(extChartAt I x).left_inv (hsource hp.2)]
 
-
 end InnerProductModel
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -231,7 +224,6 @@ theorem solution_metricCLMSection_contMDiffOn_closed
     Phi.symm.surjective
   intro t ht
   exact (Diffeomorph.pullbackMetricCross_eq_localPullMetric (S.base.metric t) Phi.symm).symm
-
 
 theorem solution_chartGram_contDiffOn_closed
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

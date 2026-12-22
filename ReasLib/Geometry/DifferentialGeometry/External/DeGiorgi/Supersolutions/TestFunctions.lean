@@ -11,7 +11,6 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.Linfty
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Support.MeasureBounds
 
-
 /-!
 # Chapter 06: Supersolution Estimates
 
@@ -76,7 +75,6 @@ theorem one_le_C_weakHarnack0Forward
       _ ≤ CWeakHarnack0 d * (volume.real (Metric.ball (0 : E) 1) + 1) := by
           exact mul_le_mul hC hV (by positivity) (by positivity)
   exact Real.one_le_rpow hbase (moserChi_pos (d := d) hd).le
-
 
 -- Moser sequence lemmas (moserChi_pos, moserRadius_pos, moserExponentSeq_pos,
 -- etc.) are imported from `MoserIteration` and used directly below.
@@ -1107,7 +1105,6 @@ lemma superExactFwd_test_deriv_neg_pos
     0 < -(deriv (superExactShiftReg ε (p - 1)) t) := by
   exact superExact_test_deriv_neg_pos hε hp1 ht
 
-@[deprecated_arg hp _hp (since := "2026-12-15")]
 theorem superExactFwd_power_deriv_sq
     {ε p t : ℝ} (hε : 0 < ε) (_hp : 0 < p) (hp1 : p < 1) (ht : 0 < t) :
     (deriv (superExactShiftReg ε (p / 2)) t) ^ 2 =
@@ -1115,19 +1112,13 @@ theorem superExactFwd_power_deriv_sq
         (-(deriv (superExactShiftReg ε (p - 1)) t)) := by
   exact superExact_power_deriv_sq hε hp1 ht
 
-lemma superExactFwd_power_sq
-    {ε p t : ℝ} (hε : 0 < ε) (ht : 0 < t) :
-    (superExactShiftPow ε (p / 2) t) ^ 2 =
-      superExactShiftPow ε p t := by
-  exact superExact_power_sq hε ht
-
 omit [NeZero d] in
 lemma superExactFwd_power_sq_of_pos
     {u : E → ℝ} {ε p : ℝ} {x : E}
     (hε : 0 < ε) (hux : 0 < u x) :
     (superExactShiftPow ε (p / 2) (u x)) ^ 2 =
       superExactShiftPow ε p (u x) := by
-  exact superExactFwd_power_sq (ε := ε) (p := p) (t := u x) hε hux
+  exact superExact_power_sq (ε := ε) (q := p) (t := u x) hε hux
 
 lemma superExactInv_pow_abs_le_global
     {ε p t : ℝ} (hε : 0 < ε) (hp : 0 ≤ p) :
@@ -1174,9 +1165,6 @@ theorem superExactInv_shiftPow_integrableOn_ball
   exact superExactShiftPow_integrableOn_ball hε (by linarith) hu
 
 omit [NeZero d] in
-@[deprecated_arg hp _hp (since := "2026-12-15"),
-  deprecated_arg hu_pos _hu_pos (since := "2026-12-15"),
-  deprecated_arg hpInt _hpInt (since := "2026-12-15")]
 theorem superExactFwd_shiftPow_integrableOn_ball
     {u : E → ℝ} {ε p s : ℝ}
     (hε : 0 < ε) (_hp : 0 < p) (hp1 : p < 1) (_hs : 0 < s)
@@ -1261,7 +1249,6 @@ lemma superExactFwd_boundTerm_pointwise
   simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hle
 
 omit [NeZero d] in
-@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactInv_termB_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hs : 0 < s)
@@ -1306,7 +1293,6 @@ lemma superExactInv_boundTerm_pointwise
     (div_nonneg hpow_nonneg (by linarith : 0 ≤ 1 + p))
 
 omit [NeZero d] in
-@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactInv_boundTerm_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hs : 0 < s)
@@ -1332,7 +1318,6 @@ theorem superExactInv_boundTerm_bound_on_ball
       superExactInv_boundTerm_pointwise hε hp hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
-@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactFwd_boundTerm_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (hs : 0 < s)
@@ -1358,7 +1343,6 @@ theorem superExactFwd_boundTerm_bound_on_ball
     exact superExactFwd_boundTerm_pointwise hε hp hp1 hCη_nonneg hη_grad_bound (hu_pos x hx)
 
 omit [NeZero d] in
-@[deprecated_arg hη _hη (since := "2026-12-15")]
 theorem superExactFwd_termB_bound_on_ball
     {u η : E → ℝ} {ε p s Cη : ℝ}
     (hε : 0 < ε) (hp : 0 < p) (hp1 : p < 1) (hs : 0 < s)
@@ -1401,30 +1385,5 @@ lemma superExactPowerCutoffWitness_norm_sq_le
       2 * (‖fderiv ℝ η x‖ ^ 2 * (superExactShiftPow ε a (u x)) ^ 2) := by
   exact norm_sq_le_of_apply_eq_mul_add_fderiv
     (superExactPowerCutoffWitness_grad hε ha hu1 hη hη_bound hη_grad_bound hη_sub_ball x)
-
-/-- Squaring a bound of the form `c ≤ a^(1/2) * b^(1/2)` gives `c² ≤ a * b`. -/
-theorem super_sq_le_of_le_rpow_half_mul {a b c : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
-    (h : c ≤ a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2)) :
-    c ^ (2 : ℕ) ≤ a * b := by
-  have ha_sqrt : 0 ≤ a ^ ((1 : ℝ) / 2) := Real.rpow_nonneg ha _
-  have hb_sqrt : 0 ≤ b ^ ((1 : ℝ) / 2) := Real.rpow_nonneg hb _
-  have hrhs_nonneg : 0 ≤ a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2) :=
-    mul_nonneg ha_sqrt hb_sqrt
-  have hsq :
-      c ^ (2 : ℕ) ≤ (a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2)) ^ (2 : ℕ) :=
-    sq_le_sq' (by linarith) h
-  have ha2 : (a ^ ((1 : ℝ) / 2)) ^ (2 : ℕ) = a := by
-    rw [← Real.rpow_natCast (a ^ ((1 : ℝ) / 2)) 2]
-    rw [← Real.rpow_mul ha]
-    norm_num
-  have hb2 : (b ^ ((1 : ℝ) / 2)) ^ (2 : ℕ) = b := by
-    rw [← Real.rpow_natCast (b ^ ((1 : ℝ) / 2)) 2]
-    rw [← Real.rpow_mul hb]
-    norm_num
-  calc
-    c ^ (2 : ℕ) ≤ (a ^ ((1 : ℝ) / 2) * b ^ ((1 : ℝ) / 2)) ^ (2 : ℕ) := hsq
-    _ = a * b := by rw [mul_pow, ha2, hb2]
-
 
 end DeGiorgi

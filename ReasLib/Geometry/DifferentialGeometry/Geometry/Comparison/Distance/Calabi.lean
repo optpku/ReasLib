@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.CurveLength
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.NoConjugatePoints.MinimizingSegment
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
@@ -145,10 +146,10 @@ theorem CalabiTail.inner_normalized_tangent
     g.inner tail.splitPoint (tail.terminalLength⁻¹ • tail.endpointVector) (tail.terminalLength⁻¹ • tail.endpointVector) = 1 := by
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
-  rw [gInner_smul_self (I := I) g tail.splitPoint, hu_sq]
+  rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
   field_simp [tail.terminalLength_pos.ne']
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -678,7 +679,7 @@ theorem calabi_support_of_tail_of_frame
       g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq :=
       Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+        (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   have hgrad_norm :
@@ -686,7 +687,7 @@ theorem calabi_support_of_tail_of_frame
           (gradientFun (I := I) g rho x)
           (gradientFun (I := I) g rho x) = 1 := by
     rw [hgrad_rho, hgrad_br,
-      gInner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
+      SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x, hspeed, tail.endpointVector_norm,
       hu_sq]
     field_simp [tail.terminalLength_pos.ne']
   obtain ⟨U, hUopen, hxU, hbrU⟩ :=
@@ -1192,29 +1193,6 @@ omit [FiniteDimensional ℝ E]
   [I.Boundaryless]
   [T2Space M]
   [SigmaCompactSpace M] in
-theorem edistOf_le_arcLength
-    (g : SmoothRiemannianMetric I M) {γ : Real → M} {a b : Real}
-    (hab : a ≤ b)
-    (hγ : ContMDiffOn 𝓘(Real, Real) I 1 γ (Set.Icc a b)) :
-    riemannianEDistOf (I := I) g (γ a) (γ b) ≤
-      ENNReal.ofReal
-        (Geometry.Riemannian.Variation.arcLength (I := I) g γ a b) := by
-  let _ : RiemannianBundle (fun x : M => TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  change riemannianEDist I (γ a) (γ b) ≤ _
-  apply Geometry.Riemannian.Geodesic.riemannianEDist_le_arcLength
-    (I := I) g hab hγ
-  intro t ht
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E]
-  [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [T2Space M]
-  [SigmaCompactSpace M] in
 theorem edistOf_le_two_arcs
     (g : SmoothRiemannianMetric I M)
     {γ δ : Real → M} {a b c d : Real}
@@ -1242,8 +1220,8 @@ theorem edistOf_le_two_arcs
         ENNReal.ofReal
           (Geometry.Riemannian.Variation.arcLength (I := I) g δ c d) :=
       add_le_add
-        (edistOf_le_arcLength (I := I) g hab hγ)
-        (edistOf_le_arcLength (I := I) g hcd hδ)
+        (riemannianEDistOf_le_arcLength (I := I) g hab hγ)
+        (riemannianEDistOf_le_arcLength (I := I) g hcd hδ)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1268,7 +1246,7 @@ theorem calabi_tail_of
         expMapIntrinsic (I := I) g hEnorm (tail s₀).proj (tail s₀).snd = x ∧
         B.inv ((tail s₀).proj, x) = tail s₀ := by
   obtain ⟨v, hvx, hvmin⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    minExp_of_ne_top
       (I := I) g hEnorm O x hOx
   let velocity : Real → TangentBundle I M :=
     intrinsicVelocityLift (I := I) g hEnorm O v

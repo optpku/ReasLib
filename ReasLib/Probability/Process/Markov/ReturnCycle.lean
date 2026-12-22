@@ -739,6 +739,7 @@ private lemma tsum_firstReturnProbabilities_eq_one
     _ = μ {ω | iteratedEntranceTime X x 1 ω < ⊤} := by rw [hUnion]
     _ = 1 := hhit
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] in
 /-- If the measurable set `s` does not contain `x`, then reaching `s`
 at time `n + 1` before the return to `x` is equivalent to still being before the return at time
 `n + 1`. -/
@@ -1054,6 +1055,7 @@ variable {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
 variable [IsMarkovProcessRealization κ P X]
 variable {x y : E}
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] in
 /-- Avoiding the state during the first `M` positive times is the strict tail event of its
 first positive return time. -/
 private lemma noHitHorizon_zero_eq_firstReturnTail
@@ -1069,8 +1071,7 @@ private lemma noHitHorizon_zero_eq_firstReturnTail
     have hle' : iteratedEntranceTime X y 1 ω ≤ M := le_of_not_gt hle
     rcases (firstReturnTime_le_iff (X := X) y M ω).1 hle' with ⟨j, hj, hjEq⟩
     exact hω j hj.1 hj.2 (by simpa [zero_add] using hjEq)
-  · intro hω
-    intro m hm1 hmM hmEq
+  · intro hω m hm1 hmM hmEq
     have hle : iteratedEntranceTime X y 1 ω ≤ M :=
       (firstReturnTime_le_iff (X := X) y M ω).2 ⟨m, ⟨hm1, hmM⟩, by simpa [zero_add] using hmEq⟩
     exact not_lt_of_ge hle hω
@@ -1206,7 +1207,7 @@ private lemma stationaryNoHitWindowBound
     calc
       Finset.sum (Finset.range (M + 1)) (fun k ↦ μ (W k)) = μ U := hsum_union
       _ ≤ μ Set.univ := by
-        exact measure_mono (by intro ω hω; simp [U])
+        exact measure_mono (by intro ω hω; simp)
       _ = 1 := hμ_univ
   -- Proof comment: rewrite the finite window sum through the slice-mass formula and then use the
   -- standard reflection identity on `Finset.range (M + 1)` to normalize `M - k` back to `k`.
@@ -1278,9 +1279,9 @@ lemma posRecurrent_of_invariantMass_pos
   have hprod_top :
       ((π : Measure E) ({y} : Set E)) * expectedFirstReturnTime P X y = ⊤ := by
     rw [htop]
-    simp [hπy.ne', measure_ne_top _ _]
+    simp [hπy.ne']
   have : (⊤ : ℝ≥0∞) ≤ 1 := by
-    simpa [hprod_top] using hmul_le
+    simp [hprod_top] at hmul_le
   simp at this
 
 include κ in
@@ -1373,7 +1374,7 @@ private lemma weightedStartLaw_apply_stateEvent [Countable E] {π : Measure E}
             rw [hpreimage]
             rw [← Measure.map_apply (hReal.measurable_process n) (MeasurableSet.singleton y)]
             rw [hReal.transition_eq z n]
-          simpa [hz]
+          simp [hz]
 
 include κ P X in
 /-- The weighted start law evaluates a start-state event by keeping
@@ -1444,7 +1445,7 @@ private lemma weightedStartLaw_apply_startState_beforeReturn [Countable E] {π :
       intro ω hω
       exact hω.1
     exact le_antisymm
-      (le_trans (measure_mono hA_sub) (by simpa [hStateZero]))
+      (le_trans (measure_mono hA_sub) (by simp [hStateZero]))
       bot_le
   -- Proof comment: the event already forces `X 0 = x`, so every row except the `x`-row vanishes.
   calc
@@ -1531,7 +1532,7 @@ private lemma weightedStartLaw_inter_prefix_stepEvent_eq_mul [Countable E] {π :
     weightedStartLaw (P := P) (π := π) (A ∩ {ω | X (n + m) ω = y})
         = ∑' s : E, π ({s} : Set E) * (P s : Measure Ω) (A ∩ {ω | X (n + m) ω = y}) := by
             rw [weightedStartLaw, Measure.sum_apply _ (hA_measAmbient.inter hStep_meas)]
-            simpa [Measure.smul_apply, smul_eq_mul]
+            simp [Measure.smul_apply, smul_eq_mul]
     _ = ∑' s : E, π ({s} : Set E) *
           (((κ ^ m) z ({y} : Set E)) * (P s : Measure Ω) A) := by
             refine tsum_congr fun s ↦ ?_
@@ -1541,14 +1542,14 @@ private lemma weightedStartLaw_inter_prefix_stepEvent_eq_mul [Countable E] {π :
     _ = ∑' s : E, ((κ ^ m) z ({y} : Set E)) *
           (π ({s} : Set E) * (P s : Measure Ω) A) := by
             refine tsum_congr fun s ↦ ?_
-            simpa [mul_assoc, mul_left_comm, mul_comm]
+            simp [mul_left_comm, mul_comm]
     _ = ((κ ^ m) z ({y} : Set E)) *
           ∑' s : E, π ({s} : Set E) * (P s : Measure Ω) A := by
             rw [ENNReal.tsum_mul_left]
     _ = ((κ ^ m) z ({y} : Set E)) *
           weightedStartLaw (P := P) (π := π) A := by
             rw [weightedStartLaw, Measure.sum_apply _ hA_measAmbient]
-            simpa [Measure.smul_apply, smul_eq_mul]
+            simp [Measure.smul_apply, smul_eq_mul]
 
 include κ P X in
 /-- The weighted start law sees the one-step `x → y` contribution as
@@ -1971,7 +1972,7 @@ private lemma weightedStartLaw_remainderTail_eq [Countable E] {π : Measure E}
                     (X := X) x x y n,
                     offDiagFirstReturnRemainder_self_empty (X := X) x n]
                   simp
-                simpa [hZero]
+                simp [hZero]
               · calc
                   ite (z = x) 0
                       (weightedStartLaw (P := P) (π := π)
@@ -2054,7 +2055,7 @@ private lemma beforeReturnExcursionTail_eq [Countable E] {π : Measure E}
                   intro k hk
                   exact beforeReturnSelfStepSliceMass_eq_zero
                     (P := P) (X := X) x y ((Finset.mem_Icc.mp hk).1)
-                simpa [hSumZero]
+                simp [hSumZero]
               · calc
                   ite (z = x) 0
                       ((π ({x} : Set E) *
@@ -2214,7 +2215,7 @@ private lemma weightedStartLaw_offDiag_firstReturnDecomposition [Countable E] {�
           by_cases hzx : z = x
           · subst z
             simp
-          · rw [if_neg hzx, ih hzx, add_mul]
+          · rw [ite_eq_right hzx, ih hzx, add_mul]
             simp [hzx]
         -- Proof comment: after applying the induction hypothesis to each off-diagonal state,
         -- the remainder slices recombine into the new remainder term and the excursion slices
@@ -2252,7 +2253,7 @@ private lemma weightedStartLaw_offDiag_firstReturnDecomposition [Countable E] {�
                     Finset.sum (Finset.Icc 1 n)
                       (fun k ↦ (P x : Measure Ω)
                         {ω | X (k + 1) ω = y ∧ (k : ℕ∞) < iteratedEntranceTime X x 1 ω})) := by
-                          simpa [add_assoc, add_left_comm, add_comm]
+                          simp [add_left_comm]
         _ =
             weightedStartLaw (P := P) (π := π)
               (offDiagFirstReturnRemainder (X := X) x y (n + 1)) +
@@ -2528,7 +2529,7 @@ theorem invariantMeasures_unique_up_to_scale_of_irreducible_recurrent
     ∃ c : NNReal, 0 < c ∧ ν = (c : ℝ≥0∞) • μ := by
   classical
   -- Local instance justification (proof-local temporary data): singleton extensionality needs Countable E, derived from irreducibility of this realization.
-  letI : Countable E := hirr.countable (κ := κ)
+  let : Countable E := hirr.countable (κ := κ)
   obtain ⟨x, hμx_pos⟩ := existsPositiveSingletonMassOfNeZero
     (π := μ) hμ_ne
   have hx : IsRecurrentState P X x := hrec x

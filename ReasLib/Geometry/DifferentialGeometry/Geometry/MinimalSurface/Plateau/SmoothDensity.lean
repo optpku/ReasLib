@@ -16,7 +16,7 @@ noncomputable section
 open Set Filter MeasureTheory Manifold Bundle Metric
 open scoped ContDiff Topology NNReal ENNReal Manifold Bundle
 
-private theorem exists_compact_target_for_uniform_tail
+protected theorem DifferentialGeometry.Geometry.MinimalSurface.Internal.exists_compact_target_for_uniform_tail
     {X F : Type*} [PseudoMetricSpace F] [LocallyCompactSpace F]
     {S : Set F} (hS : IsCompact S) {U : Set F} (hU : IsOpen U) (hSU : S ⊆ U)
     {D : Set X} {v : X → F} {u : ℕ → X → F} (hv : MapsTo v D S)
@@ -36,7 +36,6 @@ private theorem exists_compact_target_for_uniform_tail
   intro j hj x hx
   exact mem_cthickening_of_dist_le (u j x) (v x) (min η ρ) S (hv hx)
     (by simpa only [dist_comm] using (hN j hj x hx).le)
-
 
 namespace DifferentialGeometry.Geometry
 
@@ -85,7 +84,7 @@ private theorem exists_embedded_disk_approximation [CompactSpace M]
     exact congrArg e (congrArg (fun f : freeLoop M => f θ) htrace)
   obtain ⟨w, B, hB, hws, hwtr, hwD, hwu, hwd⟩ :=
     exists_contDiff_diskTrace_tendstoUniformlyOn_fderiv hLip γe hγe htre
-  obtain ⟨K, N, hK, hKU, heK, hwK⟩ := exists_compact_target_for_uniform_tail
+  obtain ⟨K, N, hK, hKU, heK, hwK⟩ := DifferentialGeometry.Geometry.MinimalSurface.Internal.exists_compact_target_for_uniform_tail
     (isCompact_range he.continuous) hU heU (fun _ _ => mem_range_self _) hwu
   refine ⟨n, e, r, U, K, fun j => w (j + N), B, C * Lv, he, hU, hK, hKU, heK,
     hr, hleft, hLip, hB, fun j => hws (j + N), fun j => hwK _ (Nat.le_add_left _ _),

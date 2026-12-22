@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/LatticeArithmetic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Data.Nat.BoundedSum
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Machines
 
 namespace OAI
@@ -35,13 +36,10 @@ theorem period_pos {b : ℕ} (hb : 0 < b) (d : ℕ) : 0 < period b d :=
 theorem period_eq (b d : ℕ) : period b d = stackBase b d * stackBase b d * b := by
   simp only [period, stackBase, two_mul, pow_add, pow_one]
 
-theorem prepend_lt {b B a t : ℕ} (ha : a < b) (ht : t < B) : a + b * t < b * B := by
-  nlinarith
-
 theorem pack_lt {b d L R q : ℕ} (hL : L < stackBase b d)
     (hR : R < stackBase b d) (hq : q < b) : pack b d L R q < period b d := by
   rw [period_eq]
-  simpa only [pack, Nat.mul_assoc] using prepend_lt hL (prepend_lt hR hq)
+  simpa only [pack, Nat.mul_assoc] using Nat.radix_pair_lt hL (Nat.radix_pair_lt hR hq)
 
 theorem pack_left {b d L R q : ℕ} (hL : L < stackBase b d) :
     leftStack b d (pack b d L R q) = L := by
@@ -136,7 +134,7 @@ theorem next_stacks_lt {b d L R a : ℕ} (hb : 2 ≤ b) (hd : 0 < d)
   have hpow : b ^ d ≤ b ^ (d + 1) := Nat.pow_le_pow_right (by omega) (by omega)
   have hq : R / b < b ^ (d - 1) := quotient_power_lt hb₀ hd hR
   have hp : a + b * (R / b) < b ^ d := by
-    have hp := prepend_lt ha hq
+    have hp := Nat.radix_pair_lt ha hq
     have he : b * b ^ (d - 1) = b ^ d := by
       rw [← pow_succ']
       congr 1
@@ -146,11 +144,11 @@ theorem next_stacks_lt {b d L R a : ℕ} (hb : 2 ≤ b) (hd : 0 < d)
   · norm_num [nextLeft, nextRight, Fin.ext_iff]
     refine ⟨(Nat.div_le_self L b).trans_lt (hL.trans_le hpow), ?_⟩
     simpa only [pow_succ, Nat.mul_comm] using
-      (prepend_lt (Nat.mod_lt L hb₀) hp)
+      (Nat.radix_pair_lt (Nat.mod_lt L hb₀) hp)
   · norm_num [nextLeft, nextRight, Fin.ext_iff]
     exact ⟨hL.trans_le hpow, hp.trans_le hpow⟩
   · norm_num [nextLeft, nextRight, Fin.ext_iff]
-    exact ⟨by simpa only [stackBase, pow_succ, Nat.mul_comm] using prepend_lt ha hL,
+    exact ⟨by simpa only [stackBase, pow_succ, Nat.mul_comm] using Nat.radix_pair_lt ha hL,
       (Nat.div_le_self R b).trans_lt (hR.trans_le hpow)⟩
 
 structure Rule (b : ℕ) where

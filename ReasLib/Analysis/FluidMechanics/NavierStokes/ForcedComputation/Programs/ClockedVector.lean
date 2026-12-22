@@ -66,7 +66,7 @@ theorem val_bound {c : ClockedVector} (hc : c.Valid) (α : List (Fin 4))
     (fun k _ => ((c k).diffWord α).bound_nonneg M) (Finset.mem_univ j)
 
 def evaluate (c : ClockedVector) (hc : c.Valid) (α : List (Fin 4))
-    (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   fun j => ((c j).diffWord α).evaluate ((c j).valid_diffWord (hc j) α) a ε hε
 
 theorem evaluate_spec {c : ClockedVector} (hc : c.Valid) (α : List (Fin 4))

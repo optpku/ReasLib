@@ -263,7 +263,7 @@ lemma polyak_infDist_nonincreasing
   by_cases hk : x (k + 1) ∈ unconstrained_problem_solutions f
   case pos =>
     -- At an optimal iterate the Polyak recursion stays fixed.
-    simpa [h_method.iterate_succ_of_optimal k hk, infDist_zero_of_mem hk]
+    simp [h_method.iterate_succ_of_optimal k hk, infDist_zero_of_mem hk]
   case neg =>
     let _ := h_convex
     -- Compare with a minimizer whose distance is within ε of the infimum.
@@ -310,7 +310,7 @@ lemma polyak_infDist_le_initial
   induction k with
   | zero =>
       -- The invariant is exact at the initial iterate.
-      simpa
+      simp
   | succ k ih =>
       -- One Fejer-monotone step keeps the iterate inside the same distance region.
       exact le_trans

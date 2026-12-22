@@ -179,15 +179,6 @@ class HasPositiveIteratedFDerivLipschitzConstantOfDegree
   /-- Positivity of the canonical infimum `L_p(f)`. -/
   pos : 0 < (iteratedFDerivLipschitzConstantOfDegree f p : ℝ)
 
-/-- The optimal degree-`p` Lipschitz constant coerces to a strictly positive real number
-under the finiteness and positivity certificates. -/
-theorem HasPositiveIteratedFDerivLipschitzConstantOfDegree.lipschitzConstant_pos
-    {p : ℕ} {f : E → ℝ}
-    [HasIteratedFDerivLipschitzConstantOfDegree p f]
-    [hf : HasPositiveIteratedFDerivLipschitzConstantOfDegree p f] :
-    0 < (iteratedFDerivLipschitzConstantOfDegree f p : ℝ) :=
-  hf.pos
-
 /-- A real scalar field that is `C¹` at `x` is locally Lipschitz there, with a Lipschitz
 bound on a positive-radius closed ball centered at `x`. -/
 theorem ContDiffAt.locallyLipschitzAt {f : E → ℝ} {x : E} (hf : ContDiffAt ℝ 1 f x) :

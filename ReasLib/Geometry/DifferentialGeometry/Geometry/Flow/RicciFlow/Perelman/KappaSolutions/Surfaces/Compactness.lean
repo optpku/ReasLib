@@ -27,12 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ancientSurfaceCompactTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance ancientSurfaceCompactCharted : ChartedSpace H F.M := F.charted
-local instance ancientSurfaceCompactSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientSurfaceCompactT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 theorem exists_compact_backward_surface_limit
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

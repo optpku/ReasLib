@@ -53,7 +53,7 @@ variable [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] [T2Space M] [CompactSpace M]
   [I.Boundaryless] in
-private theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
+protected theorem Internal.smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
     (hc : c.SmoothOn (I := I) J) {t : ℝ} (ht : t ∈ J) :
     c.SmoothOn (I := I) {t} :=
   ⟨hc.1.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht)),
@@ -183,8 +183,8 @@ theorem exists_isSolutionOn_Icc_isRampOn_of_isRampOn_Ico
     refine ⟨fun x t ht => hclosed.immersed x t ⟨ht.1, ht.2.le⟩, ?_⟩
     intro x t ht
     rw [closed.angle_eq_of_map_eq c B.family.metric lambda t
-      (smoothOn_singleton closed hclosed.smooth ⟨ht.1, ht.2.le⟩)
-      (smoothOn_singleton c hc.smooth ht) (fun z => hagree z t ht) x]
+      (Internal.smoothOn_singleton closed hclosed.smooth ⟨ht.1, ht.2.le⟩)
+      (Internal.smoothOn_singleton c hc.smooth ht) (fun z => hagree z t ht) x]
     exact hramp.2 x t ht
   exact ⟨closed, hclosed,
     closed.isRampOn_Icc_of_isRampOn_Ico B lambda hlambda haT hTb hclosed hr, hagree⟩

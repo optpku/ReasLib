@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Limits
@@ -40,9 +41,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.CoordinateAxesQuotient
 
-/-- The base scheme `Spec k`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} := Spec (CommRingCat.of.{u} k)
-
 /-- The relation polynomial `xy` in `k[x, y]`. -/
 def relationPoly (k : Type u) [Field k] : MvPolynomial (ULift.{u} (Fin 2)) k :=
   X (ULift.up (0 : Fin 2)) * X (ULift.up (1 : Fin 2))
@@ -64,7 +62,7 @@ instance instAlgebra_coordinateRing (k : Type u) [Field k] : Algebra k (coordina
   inferInstanceAs (Algebra k (MvPolynomial (ULift.{u} (Fin 2)) k ⧸ relationIdeal k))
 
 /-- The union of the coordinate axes `U = Spec(k[x, y] / (xy))` as a scheme over `Spec k`. -/
-def cover (k : Type u) [Field k] : Over (base k) :=
+def cover (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k (coordinateRing k))))
 
 /-- The underlying scheme of the cover is the spectrum of the coordinate ring. -/
@@ -76,7 +74,7 @@ theorem cover_hom (k : Type u) [Field k] :
     (cover k).hom = Spec.map (CommRingCat.ofHom (algebraMap k (coordinateRing k))) := rfl
 
 /-- The closed immersion of the coordinate axes into `𝔸²_k`. -/
-def toAffinePlane (k : Type u) [Field k] : (cover k).left ⟶ 𝔸(ULift.{u} (Fin 2); base k) :=
+def toAffinePlane (k : Type u) [Field k] : (cover k).left ⟶ (Scheme.affineSpaceOfRing 2 k) :=
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (relationIdeal k))) ≫
     (AffineSpace.SpecIso (ULift.{u} (Fin 2)) (CommRingCat.of.{u} k)).inv
 
@@ -104,7 +102,7 @@ def puncturedOpen (k : Type u) [Field k] : (cover k).left.Opens :=
   (cover k).left.basicOpen (sumSection k)
 
 /-- The open `U \ {0_U}` as a scheme over `Spec k`. -/
-def puncturedOver (k : Type u) [Field k] : Over (base k) :=
+def puncturedOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk ((puncturedOpen k).ι ≫ (cover k).hom)
 
 /-- The structure morphism of `puncturedOver` is the composite of the open immersion with the
@@ -130,7 +128,7 @@ def diagonalHom (k : Type u) [Field k] : cover k ⟶ cover k ⨯ cover k :=
 
 /-- The `i`-th summand of the relation scheme: `U` on the diagonal index, and `U \ {0_U}`
 on the graph index. -/
-def relationComponent (k : Type u) [Field k] : Bool → Over (base k)
+def relationComponent (k : Type u) [Field k] : Bool → Over (Spec (.of k))
   | false => cover k
   | true => puncturedOver k
 
@@ -143,7 +141,7 @@ theorem relationComponent_true (k : Type u) [Field k] :
     relationComponent k true = puncturedOver k := rfl
 
 /-- The relation scheme `R = Δ ⨿ Δ'` as an object over `Spec k`. -/
-def relationOver (k : Type u) [Field k] : Over (base k) :=
+def relationOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   ∐ relationComponent k
 
 end AlgebraicGeometry.AlgebraicSpace.CoordinateAxesQuotient

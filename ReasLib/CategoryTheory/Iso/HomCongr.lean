@@ -33,13 +33,13 @@ theorem isIso_homCongr_iff
   · intro h
     -- Local instance justification (proof-local temporary data): `h` is the invertibility
     -- certificate for the transported morphism used by the implication proof.
-    letI : IsIso (eX.homCongr eY f) := h
+    let : IsIso (eX.homCongr eY f) := h
     rw [show f = eX.hom ≫ eX.homCongr eY f ≫ eY.inv by simp]
     infer_instance
   · intro h
     -- Local instance justification (proof-local temporary data): `h` is the invertibility
     -- certificate for the original morphism used by the reverse implication proof.
-    letI : IsIso f := h
+    let : IsIso f := h
     change IsIso (eX.inv ≫ f ≫ eY.hom)
     infer_instance
 

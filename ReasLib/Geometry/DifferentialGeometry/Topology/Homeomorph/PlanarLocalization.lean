@@ -52,7 +52,7 @@ theorem exists_supported_eqOn_closedBall_or_reflection (f : Plane ≃ₜ Plane) 
   have hKR : K ⊆ ball 0 R := fun x hx => hR (Or.inl hx)
   have hfKR : f '' K ⊆ ball 0 R := fun x hx => hR (Or.inr hx)
   have hfr : closure (inside (f '' J)) = f '' K := by
-    rw [← image_inside, ← f.image_closure, hregion]
+    rw [← Schoenflies.image_inside_homeomorph, ← f.image_closure, hregion]
   obtain ⟨h, hhK, hhfix⟩ := exists_image_closed_region_eqOn_compl hJ
     (isJordanCurve_image f hJ) isOpen_ball (convex_ball (0 : Plane) R).isPreconnected
     (hregion ▸ hKR) (hfr ▸ hfKR)

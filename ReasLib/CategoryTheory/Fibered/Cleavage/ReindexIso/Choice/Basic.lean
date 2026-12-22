@@ -26,7 +26,7 @@ universe vC vS uC uS
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{vC} C]
 variable {S : Type uS} [Category.{vS} S]
@@ -51,9 +51,9 @@ reindexing base object. -/
 theorem Reindex.uniqueAmbientIso.hom.isHomLift
     (chi₁ chi₂ : p.Cleavage) {U V : C} (f : V ⟶ U) (x : Fiber p U) :
     p.IsHomLift (𝟙 V) (Reindex.uniqueAmbientIso chi₁ chi₂ f x).hom := by
-  letI : p.IsStronglyCartesian f (chi₁.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (chi₁.cartesianHom f x) :=
     (chi₁.reindexLift f x).isStronglyCartesian
-  letI : p.IsStronglyCartesian f (chi₂.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (chi₂.cartesianHom f x) :=
     (chi₂.reindexLift f x).isStronglyCartesian
   exact IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p
     (g := Iso.refl V) (Category.id_comp f).symm
@@ -64,9 +64,9 @@ reindexing base object. -/
 theorem Reindex.uniqueAmbientIso.inv.isHomLift
     (chi₁ chi₂ : p.Cleavage) {U V : C} (f : V ⟶ U) (x : Fiber p U) :
     p.IsHomLift (𝟙 V) (Reindex.uniqueAmbientIso chi₁ chi₂ f x).inv := by
-  letI : p.IsStronglyCartesian f (chi₁.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (chi₁.cartesianHom f x) :=
     (chi₁.reindexLift f x).isStronglyCartesian
-  letI : p.IsStronglyCartesian f (chi₂.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (chi₂.cartesianHom f x) :=
     (chi₂.reindexLift f x).isStronglyCartesian
   exact IsStronglyCartesian.domainUniqueUpToIso_hom_isHomLift p
     (g := Iso.refl V) (Category.id_comp f).symm

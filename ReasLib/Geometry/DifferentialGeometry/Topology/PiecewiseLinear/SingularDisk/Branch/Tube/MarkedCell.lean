@@ -26,7 +26,7 @@ theorem exists_isPLHomeomorphOn_tubeCellSphere_of_marked {S D₀ D₁ : Set E} {
     (hy₁ : y₁ ∈ D₁) :
     ∃ g : E → (ℝ × ℝ) × ℝ, IsPLHomeomorphOn g S tubeCellSphere ∧
       (∀ i, ∀ t ∈ Icc (0 : ℝ) 1, g (γ i t) = tubeMeridianParam (fourSpokeModelLeaf i) t) ∧
-        g '' D₀ = spliceSquare ×ˢ ({0} : Set ℝ) ∧ g '' D₁ = spliceSquare ×ˢ ({1} : Set ℝ) := by
+        g '' D₀ = Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ) ∧ g '' D₁ = Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ) := by
   have hinv : ∀ i, ∀ t ∈ Icc (0 : ℝ) 1, Function.invFunOn (γ i) (Icc 0 1) (γ i t) = t :=
     fun i t ht => (hγ i).bijOn.invOn_invFunOn.1 ht
   obtain ⟨g₁, hg₁, -, -, hg₁t, hg₁T⟩ := exists_isPLHomeomorphOn_of_fourArcSphere hS
@@ -111,8 +111,8 @@ theorem exists_isPLHomeomorphOn_spliceCylinder_of_marked {c : E}
       (∀ i, G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
         coneSet c (T i)) ∧
       G '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) = coneSet c {y₀, y₁} ∧
-      G '' (spliceSquare ×ˢ ({0} : Set ℝ)) = D₀ ∧
-      G '' (spliceSquare ×ˢ ({1} : Set ℝ)) = D₁ ∧ G '' tubeCellSphere = K.space := by
+      G '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) = D₀ ∧
+      G '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) = D₁ ∧ G '' tubeCellSphere = K.space := by
   classical
   obtain ⟨g, hg, hgγ, hg₀, hg₁⟩ := exists_isPLHomeomorphOn_tubeCellSphere_of_marked hS hγ
     hγzero hγone hTS hTT hsep hq₀ hq₁ hD₀S hD₁S hdis hb₀ hb₁ hy₀ hy₁
@@ -143,7 +143,7 @@ theorem exists_isPLHomeomorphOn_spliceCylinder_of_marked {c : E}
     rw [← hγone 0, hgγ 0 1 ⟨zero_le_one, le_rfl⟩, tubeMeridianParam_one]
   have hy₀S : y₀ ∈ K.space := hγzero 0 ▸ hTS 0 ((hγ 0).bijOn.mapsTo ⟨le_rfl, zero_le_one⟩)
   have hy₁S : y₁ ∈ K.space := hγone 0 ▸ hTS 0 ((hγ 0).bijOn.mapsTo ⟨zero_le_one, le_rfl⟩)
-  have hface : ∀ {z : ℝ}, z = 0 ∨ z = 1 → spliceSquare ×ˢ ({z} : Set ℝ) ⊆ K₀.space :=
+  have hface : ∀ {z : ℝ}, z = 0 ∨ z = 1 → Set.symmetricUnitSquare ×ˢ ({z} : Set ℝ) ⊆ K₀.space :=
     fun hz => hsphere fun p hp => mem_tubeCellSphere_iff.mpr (Or.inl ⟨hp.1, by
       rcases hz with rfl | rfl
       · exact Or.inl hp.2

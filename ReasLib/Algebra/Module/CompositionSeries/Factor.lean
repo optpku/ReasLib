@@ -72,7 +72,7 @@ namespace Factor
 theorem annihilatorIsMaximal
     (s : CompositionSeries (Submodule R M)) (i : Fin s.length) :
     (Module.annihilator R (factor s i)).IsMaximal := by
-  letI := Factor.isSimple s i
+  let := Factor.isSimple s i
   exact IsSimpleModule.annihilator_isMaximal
 
 /-- The maximal-spectrum point canonically attached to a composition factor. -/
@@ -99,7 +99,7 @@ theorem annihilatorPoint_eq_iff
 theorem nonemptyLinearEquivQuotientAnnihilator
     (s : CompositionSeries (Submodule R M)) (i : Fin s.length) :
     Nonempty (factor s i ≃ₗ[R] R ⧸ Module.annihilator R (factor s i)) := by
-  letI := Factor.isSimple s i
+  let := Factor.isSimple s i
   obtain ⟨I, hI, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp (Factor.isSimple s i)
   have hEq : Module.annihilator R (factor s i) = I := by
     rw [e.annihilator_eq, I.annihilator_quotient]

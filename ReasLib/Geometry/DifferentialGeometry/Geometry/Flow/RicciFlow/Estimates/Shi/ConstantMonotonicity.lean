@@ -99,7 +99,6 @@ private theorem exp_window_mono (d : ℕ) (K : Real) {T T' : Real} (hTT : T ≤ 
     mul_nonneg hk (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg _))
   nlinarith
 
-
 private theorem shiInitialCutoffA_mono (d : ℕ) (K r₁ r₂ : Real) {T T' : Real} (hTT : T ≤ T') :
     shiInitialCutoffA d T K r₁ r₂ ≤ shiInitialCutoffA d T' K r₁ r₂ := by
   have hcoef : (0 : Real) ≤ shiCutoffDerivSqConst * (2 / (r₂ - r₁)) ^ 2 :=
@@ -179,17 +178,11 @@ theorem shiFixedCutoffError_mono (d : ℕ) {r₁ r₂ : Real} (hr : r₁ ≤ r�
   unfold shiFixedCutoffError
   exact max_le_max (shiInitialCutoffA_mono d 1 _ _ hTT) (by linarith)
 
-
-
-private theorem sq_le_sq_of_nonneg {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
-    A ^ 2 ≤ A' ^ 2 := by nlinarith
-
-
 private theorem shiShiftRatio_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A') :
     (1 + 5 * A ^ 2) / (1 + 4 * A ^ 2) ≤ (1 + 5 * A' ^ 2) / (1 + 4 * A' ^ 2) := by
   have hs : (0 : Real) < 1 + 4 * A ^ 2 := by positivity
   have hs' : (0 : Real) < 1 + 4 * A' ^ 2 := by positivity
-  have hsq := sq_le_sq_of_nonneg hA hAA
+  have hsq := pow_le_pow_left₀ hA hAA 2
   rw [div_le_div_iff₀ hs hs']
   nlinarith
 
@@ -197,7 +190,7 @@ private theorem shiShiftQuartic_mono {A A' : Real} (hA : 0 ≤ A) (hAA : A ≤ A
     (1 + 5 * A ^ 2) ^ 4 / (1 + 4 * A ^ 2) ≤ (1 + 5 * A' ^ 2) ^ 4 / (1 + 4 * A' ^ 2) := by
   have hs : (0 : Real) < 1 + 4 * A ^ 2 := by positivity
   have hs' : (0 : Real) < 1 + 4 * A' ^ 2 := by positivity
-  have hsq := sq_le_sq_of_nonneg hA hAA
+  have hsq := pow_le_pow_left₀ hA hAA 2
   have hkey : (1 + 5 * A ^ 2) * (1 + 4 * A' ^ 2) ≤ (1 + 5 * A' ^ 2) * (1 + 4 * A ^ 2) := by
     nlinarith
   have hcube : (1 + 5 * A ^ 2) ^ 3 ≤ (1 + 5 * A' ^ 2) ^ 3 :=
@@ -214,7 +207,7 @@ private theorem shiHigherLYCoeff_mono (d m : ℕ) {T T' A A' : Real}
     shiHigherLYCoeff d m T A ≤ shiHigherLYCoeff d m T' A' := by
   have hc := rmTowerCost_nonneg d (m + 1)
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
-  have hsq := sq_le_sq_of_nonneg hA hAA
+  have hsq := pow_le_pow_left₀ hA hAA 2
   have h : rmTowerCost d (m + 1) * ((m : Real) + 2) * (T + A ^ 2 / 2) ≤
       rmTowerCost d (m + 1) * ((m : Real) + 2) * (T' + A' ^ 2 / 2) :=
     mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hc (by linarith))
@@ -237,7 +230,7 @@ private theorem shiHigherFConst_mono (d m : ℕ) {T T' A A' : Real}
   have hLY0 := shiHigherLYCoeff_nonneg hT d m A
   have hLX := shiHigherLXConst_mono d m hA hAA
   have hLX0 := shiHigherLXConst_nonneg hA d m
-  have hsq := sq_le_sq_of_nonneg hA hAA
+  have hsq := pow_le_pow_left₀ hA hAA 2
   have hm : (0 : Real) ≤ (m : Real) := Nat.cast_nonneg m
   have h1 : (1 + 5 * A ^ 2) * shiHigherLYCoeff d m T A ≤
       (1 + 5 * A' ^ 2) * shiHigherLYCoeff d m T' A' :=
@@ -355,7 +348,6 @@ theorem shiAllOrdersBound_mono (d : ℕ) {T T' : Real} {eps eps' : ℕ → Real}
       refine le_trans (sqrt_max_one_le _) ?_
       exact max_le (le_trans hprev1 (le_max_left _ _)) (le_max_right _ _)
 
-
 theorem shiLocalClap_mono (d : ℕ) {T T' R : Real} (hR : 0 < R) (hTT : T ≤ T') :
     shiLocalClap d T R ≤ shiLocalClap d T' R := by
   have h4 : (0 : Real) ≤ 4 / R + 1 := by
@@ -412,7 +404,6 @@ theorem shiLocalUniformBound_mono (d m : ℕ) {T T' R : Real} (hR : 0 < R) (hT :
   exact shiAllOrdersBound_mono d hT hTT
     (fun j => shiLocalCutoffError_nonneg d T R _ _ _ j)
     (fun j => shiLocalCutoffError_mono d hR hTT hClap hCconn0 hCconn hHb0 hHb j) m
-
 
 theorem shiHigherBernsteinConst_mono_time (d m : ℕ) (Astar : Real) (hA : 0 ≤ Astar) :
     MonotoneOn (fun T => shiHigherBernsteinConst d m T Astar) (Set.Ici 0) := by

@@ -30,7 +30,7 @@ private local instance : T2Space cylinderPointedReference.M := cylinderPointedRe
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
 private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem interior_solution_of_closed_gram
     (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) Q)

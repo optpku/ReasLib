@@ -94,7 +94,7 @@ public theorem proximal_objective_coercive_of_proper_convex
     (hf_convex : is_convex_function f) (x : E) :
     IsCoerciveExtendedRealFunction (proximal_objective f x) := by
   -- Local instance justification (proof-local temporary data): ProperSpace E implies local compactness, which supplies FiniteDimensional ℝ E for the canonical intrinsic-interior and algebraic-subgradient APIs and the conversion to a continuous linear functional; no finite-dimensional hypothesis is added to the theorem.
-  letI : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
+  let : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
   rcases (intrinsicInterior_nonempty (effective_domain_convex_of_is_convex_function hf_convex)).2
       hf_proper.effective_domain_nonempty with ⟨u0, hu0ri⟩
   have hu0_eff : u0 ∈ effective_domain f := intrinsicInterior_subset hu0ri

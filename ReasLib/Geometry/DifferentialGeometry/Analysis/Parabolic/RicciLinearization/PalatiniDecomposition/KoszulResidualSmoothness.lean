@@ -142,22 +142,6 @@ private lemma palatiniInner_sharpKoszul_right (g₀ g₁ : SmoothRiemannianMetri
   exact DifferentialGeometry.Geometry.Operator.inner_metricSharp_right (I := I) g₁ x
     (linearizedKoszulCovec (I := I) g₀ S x a b) z
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma palatiniKoszulCc_unitModel_eq_g1_inner (g₀ g₁ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
-    (x : M) (a b c : TangentSpace I x) :
-    unitModel (I := I) (M := M) g₀ 3 (koszulCovecCc (I := I) g₀ P) x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x a,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      g₁.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x a b) c := by
-  rw [koszulCovecCc_unitModel (I := I) g₀ P x a b c]
-  rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm (I := I) g₀ g₁ P htie x a b c]
-  rfl
-
 def sharpGradKoszulPermutationOne : Equiv.Perm (Fin 6) :=
   ⟨fun i => (![3, 4, 0, 1, 5, 2] : Fin 6 → Fin 6) i,
    fun i => (![2, 3, 5, 0, 1, 4] : Fin 6 → Fin 6) i,
@@ -431,7 +415,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
     rw [map_smul, map_smul, smul_apply, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_right (I := I) (M := M) g₀ g₁ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
-    rw [palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x p
+    rw [koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p
       (smoothOrthoFrame (I := I) g₁ x e x) v1]
     rw [palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -454,7 +438,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
       (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x p v1)]
-    rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x p v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q v0
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -474,7 +458,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
     rw [map_smul, map_smul, smul_apply, smul_eq_mul]
     rw [palatiniInner_sharpKoszul_right (I := I) (M := M) g₀ g₁ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
-    rw [palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0
+    rw [koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0
       (smoothOrthoFrame (I := I) g₁ x e x) v1]
     rw [palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]
@@ -497,7 +481,7 @@ private lemma palatiniSGKWeights_unitModel_eq_kernel (g₀ g₁ : SmoothRiemanni
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [g₁.symm x (smoothOrthoFrame (I := I) g₁ x e x)
       (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x v0 v1)]
-    rw [← palatiniKoszulCc_unitModel_eq_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
+    rw [← koszulCovecCc_unitModel_eq_connectionDifference_g1_inner (I := I) (M := M) g₀ g₁ P htie x v0 v1
       (smoothOrthoFrame (I := I) g₁ x e x)]
     rw [← palatiniKRaw_unitModel_eq_linearizedKoszul (I := I) (M := M) g₀ S x q p
       (smoothOrthoFrame (I := I) g₁ x e x)]

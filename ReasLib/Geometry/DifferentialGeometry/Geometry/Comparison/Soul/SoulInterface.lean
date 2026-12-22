@@ -45,7 +45,7 @@ theorem exists_soul_diffeomorphism
       IsSmoothEmbedding 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ) I ∞ (Subtype.val : S → M) ∧
       DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
         (inducedSliceMetric g hS) g (Subtype.val : S → M) ∧
-      DifferentialGeometry.Geometry.PreservesGeodesics
+      DifferentialGeometry.Geometry.preservesGeodesics
         (inducedSliceMetric g hS) g (Subtype.val : S → M) ∧
       let a := normalBundlePrebundle g hEnorm hconv hB
       let _ := a.totalSpaceTopology

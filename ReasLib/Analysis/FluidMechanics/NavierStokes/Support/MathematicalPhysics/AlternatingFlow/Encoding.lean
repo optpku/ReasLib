@@ -17,7 +17,7 @@ noncomputable def code (b : ℕ) : List ℕ → ℝ
   | d :: ds => ((d : ℝ) + code b ds) / b
 
 noncomputable def tailMax (b : ℕ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   ((b : ℝ) - 2) / ((b : ℝ) - 1)
 
 lemma tailMax_nonneg (b : ℕ) (hb : 2 ≤ b) : 0 ≤ tailMax b := by

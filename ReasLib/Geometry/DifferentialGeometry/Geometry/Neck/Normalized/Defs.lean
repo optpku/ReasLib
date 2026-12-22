@@ -22,7 +22,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 abbrev NeckCylinder := Sphere 2 × ℝ
 abbrev NeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)

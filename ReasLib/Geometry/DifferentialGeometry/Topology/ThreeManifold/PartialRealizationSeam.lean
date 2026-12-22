@@ -14,11 +14,9 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-local instance seamClosedCellCharted : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
 
-local instance seamClosedCellIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 universe u
 

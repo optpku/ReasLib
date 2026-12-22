@@ -42,7 +42,7 @@ theorem curvatureVector_postcomposeDiffeomorph_of_mem [I.Boundaryless] [T2Space 
       mfderiv I 𝓘(ℝ, E) (Φ : Q → A) (c.lift x t) (c.curvatureVector g x t) := by
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x) x :=
-    Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((c.unitTangent_contMDiff g J hc hi t ht).contMDiffAt.of_le
         (by decide : (2 : WithTop ℕ∞) ≤ ∞))
   have hVT : (fun y => (c.postcomposeDiffeomorph Φ).unitTangent

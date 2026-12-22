@@ -189,7 +189,7 @@ private theorem step_eq_sum_searchDirections
       -- Append the current `α_j d_j` update to the previous partial sum.
       calc
         A.step (j + 1) = A.step j + A.α j • A.searchDirection j := by
-          rw [A.step_next_eq hContinue]
+          rw [A.stepUpdate j hContinue]
         _ = Finset.sum (Finset.range j) (fun k ↦ A.α k • A.searchDirection k) +
               A.α j • A.searchDirection j := by
           rw [ih']
@@ -359,7 +359,7 @@ public theorem weightedNorm_step_succ_lt
           (A.α j) ^ (2 : ℕ) *
             dotProduct (A.searchDirection j) (A.weightMatrix.mulVec (A.searchDirection j)) := by
     -- Expand the weighted norm square of `s_(j+1) = s_j + α_j d_j`.
-    rw [A.step_next_eq hContinue]
+    rw [A.stepUpdate j hContinue]
     simp [matrixQuadratic, Matrix.mulVec_add, Matrix.mulVec_smul, dotProduct_add,
       add_dotProduct, dotProduct_smul, smul_dotProduct, hCrossEq]
     ring

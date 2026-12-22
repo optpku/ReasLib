@@ -45,7 +45,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.DoubledAffineLine
 
 /-- The base scheme `S = Spec k`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} := AffineLineInvolution.base k
+abbrev base (k : Type u) [Field k] : Scheme.{u} := (Spec (.of k))
 
 /-- The coproduct of the two affine-line charts, as a scheme over `Spec k`. -/
 def chartCoproduct (k : Type u) [Field k] : Over (base k) :=

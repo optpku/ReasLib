@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope
+import all ReasLib.Optimization.IntegerProgramming.MatchingPolytope
 public import ReasLib.Combinatorics.SimpleGraph.IncidenceSums
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.Pi
@@ -232,15 +233,6 @@ lemma convex_perfectMatchingConstraintSet :
       _ = (G.cutEdgeFinset S).sum (a • x + b • y) := by
             simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Finset.mul_sum,
               Finset.sum_add_distrib]
-
-/-- Evaluating a finite weighted sum of edge vectors at one edge turns
-the vector identity into the corresponding scalar identity. -/
-private lemma weighted_sum_apply
-    {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → G.edgeSet → ℝ)
-    {x : G.edgeSet → ℝ} (hx : ∑ i, w i • z i = x) (e : G.edgeSet) :
-    ∑ i, w i * z i e = x e := by
-  -- Apply the vector identity at the chosen edge coordinate.
-  simpa [Pi.smul_apply, smul_eq_mul] using congrFun hx e
 
 /-- In a weighted average of numbers in `[0,1]` with total weight `1`,
 every positive-weight support term must already equal `1` if the average is `1`. -/
@@ -551,8 +543,7 @@ lemma convex_matchingConstraintSet :
               (Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v).sum x +
             b *
               (Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v).sum y := by
-            simp [Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, Finset.mul_sum,
-              mul_comm, mul_left_comm, mul_assoc]
+            simp [Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, Finset.mul_sum]
       _ ≤ a * 1 + b * 1 := by
             nlinarith [hxv, hyv, ha, hb]
       _ = 1 := by nlinarith [hab]
@@ -562,8 +553,7 @@ lemma convex_matchingConstraintSet :
     have hyU := hy_odd U hU
     calc
       (G.inducedEdgeCoordFinset U).sum (a • x + b • y) = a * (G.inducedEdgeCoordFinset U).sum x + b * (G.inducedEdgeCoordFinset U).sum y := by
-        simp [Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, Finset.mul_sum,
-          mul_comm, mul_left_comm, mul_assoc]
+        simp [Pi.smul_apply, smul_eq_mul, Finset.sum_add_distrib, Finset.mul_sum]
       _ ≤ a * (((U.ncard : ℝ) - 1) / 2) + b * (((U.ncard : ℝ) - 1) / 2) := by
             nlinarith [hxU, hyU, ha, hb]
       _ = ((U.ncard : ℝ) - 1) / 2 := by
@@ -690,7 +680,7 @@ lemma exists_matching_of_mem_constraints_of_integer
   have hM_edge_iff (e : G.edgeSet) : e.1 ∈ M.edgeSet ↔ (z e : ℝ) = 1 := by
     have hadj : G.Adj e.1.out.1 e.1.out.2 := by
       rw [← G.mem_edgeSet]
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
     rw [← e.1.out_eq, Subgraph.mem_edgeSet]
     constructor
     · rintro ⟨hG, hz⟩

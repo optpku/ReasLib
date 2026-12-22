@@ -434,7 +434,7 @@ private theorem aeEq_indicator_yields_tailEvent
   by_cases hxS : x ∈ S
   · have hxg : g x = 1 := by
       simpa [hxS] using hx
-    exact propext ⟨(fun _ ↦ by simpa [T, hxg]), fun _ ↦ hxS⟩
+    exact propext ⟨(fun _ ↦ by simp [T, hxg]), fun _ ↦ hxS⟩
   · have hxg : g x = 0 := by
       simpa [hxS] using hx
     have hxnotT : x ∉ T := by

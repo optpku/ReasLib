@@ -24,14 +24,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.exists_incomingSlab_terminalLimitMetric_of_metric
-    (P : OrientedThreeStage.{u}) (g : P.Metric) (a : ℝ) :
-    ∃ s : ℝ, a < s ∧ ∃ G : P.IncomingSlab a s,
-      Nonempty G.TerminalLimitMetric ∧ G.flow.base.metric a = g := by
-  obtain ⟨b, hab, S, hS⟩ := exists_closedSlab_of_metric P g a
-  exact ⟨b, hab, S.restrictIncoming le_rfl S.lt le_rfl,
-    ⟨DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.endpointTerminalLimitMetric P S⟩, hS⟩
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.exists_retainedCoreEvent_of_isEmpty_output_of_attaching_eq_refl
     {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N) [IsEmpty Q.Carrier]
     (h : ∀ b, X.attaching b = Diffeomorph.refl (𝓡 2) (Sphere 2) ∞)
@@ -42,7 +34,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.exists_retai
       E.incoming.flow.base.metric 0 = g ∧ E.transition.boundaryFrameReversing ∧
         E.toMetricCutCapEvent.hasCutCapCompletion := by
   obtain ⟨s, hs, G, hL, hmet⟩ :=
-    DifferentialGeometry.Topology.ClosedOrientedManifold.exists_incomingSlab_terminalLimitMetric_of_metric P g 0
+    exists_incomingSlab_terminalLimitMetric P g 0
   let E : RetainedCoreEvent P Q 0 s :=
     RetainedCoreEvent.ofEmptyOutput X G hL.some (DifferentialGeometry.Topology.ClosedOrientedManifold.metricOfIsEmpty Q)
   exact ⟨s, hs, E, hmet, X.boundaryFrameReversing_of_attaching_eq_refl h hout,
@@ -63,8 +55,7 @@ theorem hasExtinctRetainedCoreHistory_of_isEmpty_output_of_attaching_eq_refl
         (D.component q).Carrier) :
     HasExtinctRetainedCoreHistory M g := by
   obtain ⟨s, hs, G, hL, hmet⟩ :=
-    DifferentialGeometry.Topology.ClosedOrientedManifold.exists_incomingSlab_terminalLimitMetric_of_metric
-      (M.toClosedOrientedManifold) g 0
+    exists_incomingSlab_terminalLimitMetric M.toClosedOrientedManifold g 0
   let E : RetainedCoreEvent
       (M.toClosedOrientedManifold) Q 0 s :=
     RetainedCoreEvent.ofEmptyOutput X G hL.some (DifferentialGeometry.Topology.ClosedOrientedManifold.metricOfIsEmpty Q)
@@ -228,7 +219,6 @@ private theorem standardNeckCapBoundaryFrame_not_pos
           | succ m => exact Fin.elim0 m
   intro h
   exact standardNeckCapDictionaryFrame_det_not_pos hi hj (hfun ▸ h)
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 

@@ -16,45 +16,6 @@ namespace DifferentialGeometry
 namespace MetricKoszul
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [ContinuousDualEquiv E]
-noncomputable local instance sprayDualNormedGroup :
-    NormedAddCommGroup (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sprayDualNormedSpace :
-    NormedSpace Real (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance sprayBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sprayBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance sprayEndoNormedGroup :
-    NormedAddCommGroup (E →L[Real] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sprayEndoNormedSpace :
-    NormedSpace Real (E →L[Real] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance sprayVecBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sprayVecBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance sprayTriNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sprayTriNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
 
 noncomputable local instance sprayDualFiniteDim
     [FiniteDimensional Real E] : FiniteDimensional Real (E →L[Real] Real) :=

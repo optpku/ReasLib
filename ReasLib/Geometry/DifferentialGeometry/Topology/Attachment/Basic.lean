@@ -92,6 +92,24 @@ theorem continuous_adjunction_lift (i : A → B) (φ : A → X) {Y : Type t} [To
     Continuous (Quot.lift f hr : AdjunctionSpace i φ → Y) :=
   continuous_quot_lift hr hf
 
+theorem _root_.Relation.EqvGen.eq_of_unrelated {X : Type*} {r : X → X → Prop} {x y : X}
+    (hl : ∀ z, ¬ r x z) (hr : ∀ z, ¬ r z x) (h : Relation.EqvGen r x y) : x = y := by
+  have hm : ∀ {a b : X}, Relation.EqvGen r a b → (a = x ↔ b = x) := by
+    intro a b hab
+    induction hab with
+    | rel a b hab =>
+      constructor
+      · intro ha
+        subst a
+        exact (hl b hab).elim
+      · intro hb
+        subst b
+        exact (hr a hab).elim
+    | refl => exact Iff.rfl
+    | symm a b _ ih => exact ih.symm
+    | trans a b c _ _ ihab ihbc => exact ihab.trans ihbc
+  exact ((hm h).mp rfl).symm
+
 theorem adjunction_cell_eq_lower_iff {A : Type v} {B : Type w} {X : Type u}
     (i : A → B) (φ : A → X) (hφ : Function.Injective φ) (b : B) (x : X) :
     adjunctionCell i φ b = adjunctionLower φ x ↔ ∃ a, i a = b ∧ φ a = x := by

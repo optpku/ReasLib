@@ -34,7 +34,7 @@ class IsSurjection (f : MorphismOfTopoiIn J K) : Prop where
   faithful : f.inverseImage.Faithful
 
 /-- A morphism of topoi is localic when it is both an embedding and a surjection. -/
-class IsLocalic (f : MorphismOfTopoiIn J K) extends IsEmbedding f, IsSurjection f : Prop
+class IsLocalic (f : MorphismOfTopoiIn J K) : Prop extends IsEmbedding f, IsSurjection f
 
 /-- A morphism of topoi is connected when its inverse image is fully faithful. -/
 class IsConnected (f : MorphismOfTopoiIn J K) : Prop where

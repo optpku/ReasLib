@@ -13,6 +13,7 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Data.List.TFAE
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import ReasLib.Analysis.Normed.AveragedMap
+import all ReasLib.Analysis.InnerProductSpace.NormAlongLine
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -244,87 +245,6 @@ private lemma segment_combination_eq_sub_smul (a b : H) (α : ℝ) :
       rw [smul_sub]
       abel_nf
 
-/-- The reflected norm gap equals four times the firm
-inner-product defect. -/
-private lemma reflection_norm_gap_eq_four_mul (a b : H) :
-    ‖a‖ ^ 2 - ‖(2 : ℝ) • b - a‖ ^ 2 = 4 * (inner ℝ a b - ‖b‖ ^ 2) := by
-  have htwo : (2 : ℝ) • b = b + b := by
-    simpa using (two_smul ℝ b)
-  rw [htwo]
-  have hsub : ‖a‖ ^ 2 - ‖(b + b) - a‖ ^ 2 = 2 * inner ℝ (b + b) a - ‖b + b‖ ^ 2 := by
-    -- First isolate the reflected norm term using the standard `‖u - v‖²` identity.
-    nlinarith [norm_sub_sq_real (b + b) a]
-  have hnorm : ‖b + b‖ ^ 2 = 4 * ‖b‖ ^ 2 := by
-    -- Then expand the doubled point `b + b`.
-    rw [norm_add_sq_real, real_inner_self_eq_norm_sq]
-    ring
-  -- Assemble the two expansions and commute the inner product once.
-  rw [hsub, hnorm, inner_add_left, real_inner_comm b a]
-  ring
-
-/-- The difference of squares `‖x - α • y‖² - ‖x‖²` factors by `α`. -/
-private lemma norm_sub_smul_defect_eq_factorized (x y : H) (α : ℝ) :
-    ‖x - α • y‖ * ‖x - α • y‖ - ‖x‖ * ‖x‖ =
-      α * (α * (‖y‖ * ‖y‖) - 2 * inner ℝ x y) := by
-  -- Rewrite the norm defect using the standard real inner-product expansion.
-  calc
-    ‖x - α • y‖ * ‖x - α • y‖ - ‖x‖ * ‖x‖
-        = (‖x‖ * ‖x‖ - 2 * inner ℝ x (α • y) + ‖α • y‖ * ‖α • y‖) - ‖x‖ * ‖x‖ := by
-            rw [norm_sub_mul_self_real]
-    _ = -2 * inner ℝ x (α • y) + ‖α • y‖ * ‖α • y‖ := by ring
-    _ = -2 * (α * inner ℝ x y) + ‖α • y‖ * ‖α • y‖ := by
-          rw [real_inner_smul_right]
-    _ = -2 * (α * inner ℝ x y) + (|α| * ‖y‖) * (|α| * ‖y‖) := by
-          rw [norm_smul, Real.norm_eq_abs]
-    _ = -2 * (α * inner ℝ x y) + (α * α) * (‖y‖ * ‖y‖) := by
-          rw [show (|α| * ‖y‖) * (|α| * ‖y‖) = (|α| * |α|) * (‖y‖ * ‖y‖) by ring,
-            abs_mul_abs_self]
-    _ = α * (α * (‖y‖ * ‖y‖) - 2 * inner ℝ x y) := by ring
-
-/-- If `‖x‖ ≤ ‖x - α • y‖` for every `α ∈ [0,1]`, then `inner ℝ x y ≤ 0`. -/
-private lemma inner_nonpos_of_unit_interval_sub_smul_norm_lower_bound (x y : H)
-    (h : ∀ α : Set.Icc (0 : ℝ) 1, ‖x‖ ≤ ‖x - (α : ℝ) • y‖) :
-    inner ℝ x y ≤ 0 := by
-  by_contra hxy
-  have hxy_pos : 0 < inner ℝ x y := lt_of_not_ge hxy
-  let β : ℝ := inner ℝ x y / (‖y‖ * ‖y‖ + 1)
-  let α : ℝ := min 1 β
-  have hden : 0 < ‖y‖ * ‖y‖ + 1 := by
-    positivity
-  have hβ_pos : 0 < β := by
-    exact div_pos hxy_pos hden
-  have hα_pos : 0 < α := by
-    dsimp [α]
-    exact (lt_min_iff.mpr ⟨zero_lt_one, hβ_pos⟩)
-  have hα_mem : α ∈ Set.Icc (0 : ℝ) 1 := by
-    refine ⟨le_of_lt hα_pos, ?_⟩
-    dsimp [α]
-    exact min_le_left _ _
-  -- Evaluate the interval hypothesis at a small positive scalar.
-  have hα_norm : ‖x‖ ≤ ‖x - α • y‖ := h ⟨α, hα_mem⟩
-  have hα_sq : ‖x‖ * ‖x‖ ≤ ‖x - α • y‖ * ‖x - α • y‖ := by
-    nlinarith [hα_norm, norm_nonneg x, norm_nonneg (x - α • y)]
-  have hdef_nonneg : 0 ≤ ‖x - α • y‖ * ‖x - α • y‖ - ‖x‖ * ‖x‖ := by
-    nlinarith
-  -- The special choice of `α` makes the quadratic defect strictly negative.
-  have hβ_eq : β * (‖y‖ * ‖y‖ + 1) = inner ℝ x y := by
-    simp [β, hden.ne']
-  have hnorm_sq_nonneg : 0 ≤ ‖y‖ * ‖y‖ := by
-    positivity
-  have hβ_lt : β * (‖y‖ * ‖y‖) < inner ℝ x y := by
-    nlinarith [hβ_eq, hβ_pos]
-  have hα_le_β : α ≤ β := by
-    dsimp [α]
-    exact min_le_right _ _
-  have hα_lt : α * (‖y‖ * ‖y‖) < inner ℝ x y := by
-    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hα_le_β hnorm_sq_nonneg) hβ_lt
-  have hfactor_neg : α * (α * (‖y‖ * ‖y‖) - 2 * inner ℝ x y) < 0 := by
-    have : α * (‖y‖ * ‖y‖) - 2 * inner ℝ x y < 0 := by
-      nlinarith [hα_lt, hxy_pos]
-    exact mul_neg_of_pos_of_neg hα_pos this
-  rw [norm_sub_smul_defect_eq_factorized] at hdef_nonneg
-  linarith
-
 /-- Firm nonexpansiveness of the residual map `Id - T` is equivalent to the
 firm nonexpansiveness of `T` itself. -/
 theorem _root_.firmlyNonexpansiveOn_residualMap_iff (D : Set H) (T : D → H) :
@@ -382,7 +302,8 @@ theorem _root_.reflectedMap_nonexpansive_iff_firmlyNonexpansiveOn (D : Set H) (T
       rw [← hreflect]
       exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).2 hxy
     -- The quadratic identity turns the reflected norm gap into the firm inner-product inequality.
-    nlinarith [reflection_norm_gap_eq_four_mul a b, hsq]
+    nlinarith [InnerProductSpace.norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq a b,
+      hsq]
   · intro h x y
     let a : H := (x : H) - y
     let b : H := T x - T y
@@ -396,7 +317,8 @@ theorem _root_.reflectedMap_nonexpansive_iff_firmlyNonexpansiveOn (D : Set H) (T
         _ = (2 : ℝ) • (T x - T y) - ((x : H) - y) := by rw [smul_sub]
         _ = (2 : ℝ) • b - a := by dsimp [a, b]
     have hsq : ‖(2 : ℝ) • b - a‖ ^ 2 ≤ ‖a‖ ^ 2 := by
-      nlinarith [reflection_norm_gap_eq_four_mul a b, hxy]
+      nlinarith [InnerProductSpace.norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq a b,
+        hxy]
     -- Squared norm control gives the original nonexpansive estimate because norms are nonnegative.
     rw [hreflect]
     exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 hsq
@@ -541,7 +463,8 @@ private lemma segment_norm_lower_bound_iff_residual_cross_nonneg (D : Set H) (T 
       have hfactor_nonneg : 0 ≤ α * (α * (‖b - a‖ * ‖b - a‖) - 2 * inner ℝ b (b - a)) := by
         exact mul_nonneg hα_nonneg hterm_nonneg
       have hsq : ‖b‖ * ‖b‖ ≤ ‖b - α • (b - a)‖ * ‖b - α • (b - a)‖ := by
-        nlinarith [norm_sub_smul_defect_eq_factorized b (b - a) α, hfactor_nonneg]
+        nlinarith [InnerProductSpace.norm_sub_smul_mul_self_sub_norm_mul_self b (b - a) α,
+          hfactor_nonneg]
       have hsq' : ‖b‖ ^ 2 ≤ ‖b - α • (b - a)‖ ^ 2 := by
         simpa [sq] using hsq
       exact le_of_sq_le_sq hsq' (norm_nonneg _)
@@ -556,7 +479,7 @@ private lemma segment_norm_lower_bound_iff_residual_cross_nonneg (D : Set H) (T 
       have hβ := h x y (β : ℝ) β.2
       simpa [a, b, segment_combination_eq_sub_smul] using hβ
     have hnonpos : inner ℝ b (b - a) ≤ 0 :=
-      inner_nonpos_of_unit_interval_sub_smul_norm_lower_bound b (b - a) hsegment
+      InnerProductSpace.inner_nonpos_of_norm_le_sub_smul_unitInterval b (b - a) hsegment
     have hres : residualMap D T x - residualMap D T y = a - b := by
       change (((x : H) - T x) - (y - T y)) = a - b
       dsimp [a, b]
@@ -653,7 +576,7 @@ private lemma reflector_norm_le_iff_quadratic (T : H →L[ℝ] H) :
     have hreflect :
         ‖x‖ ^ (2 : ℕ) - ‖((2 : ℝ) • T - 1) x‖ ^ (2 : ℕ) =
           4 * (⟪x, T x⟫_ℝ - ‖T x‖ ^ (2 : ℕ)) := by
-      exact reflection_norm_gap_eq_four_mul x (T x)
+      exact InnerProductSpace.norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq x (T x)
     nlinarith
   · intro hquad
     -- Conversely, turn the quadratic inequality back into a pointwise reflector contraction.
@@ -662,7 +585,7 @@ private lemma reflector_norm_le_iff_quadratic (T : H →L[ℝ] H) :
     have hreflect :
         ‖x‖ ^ (2 : ℕ) - ‖((2 : ℝ) • T - 1) x‖ ^ (2 : ℕ) =
           4 * (⟪x, T x⟫_ℝ - ‖T x‖ ^ (2 : ℕ)) := by
-      exact reflection_norm_gap_eq_four_mul x (T x)
+      exact InnerProductSpace.norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq x (T x)
     have hsq :
         ‖((2 : ℝ) • T - 1) x‖ ^ (2 : ℕ) ≤ ‖x‖ ^ (2 : ℕ) := by
       nlinarith [hquad x, hreflect]

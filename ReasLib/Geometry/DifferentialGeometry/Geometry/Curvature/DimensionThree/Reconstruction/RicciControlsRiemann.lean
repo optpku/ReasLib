@@ -28,7 +28,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
 def ricciDiag3 (l1 l2 l3 : Real) (i j : Fin 3) : Real :=
   if i = j then
     if i = 0 then l1 else if i = 1 then l2 else l3
@@ -42,7 +41,6 @@ def standardRmDiag3 (l1 l2 l3 : Real)
     + delta3 j l * ricciDiag3 l1 l2 l3 i k
     - (1 / 2 : Real) * ricciEigenScalar3 l1 l2 l3 *
         (delta3 i k * delta3 j l - delta3 i l * delta3 j k)
-
 
 def standardRmNormSq3
     (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real) : Real :=
@@ -101,7 +99,7 @@ theorem ricciEigen3
       MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← (tangentMetricData (I := I) g x).realizes_inner
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -131,7 +129,7 @@ theorem ricciEigen3
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                     MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+                  rw [← (tangentMetricData (I := I) g x).realizes_inner
                     (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
@@ -185,7 +183,7 @@ theorem ricciEigen3_ordered
       MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← (tangentMetricData (I := I) g x).realizes_inner
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -217,8 +215,7 @@ theorem ricciEigen3_ordered
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                     MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq
-                    (tangentMetricData (I := I) g x) (ob i) (ob j)]
+                  rw [← (tangentMetricData (I := I) g x).realizes_inner (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
                   simpa [delta3] using hob
@@ -279,7 +276,7 @@ theorem ricciEigenBasis3
       MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← (tangentMetricData (I := I) g x).realizes_inner
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -309,7 +306,7 @@ theorem ricciEigenBasis3
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                     MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+                  rw [← (tangentMetricData (I := I) g x).realizes_inner
                     (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
@@ -344,7 +341,7 @@ theorem ricciEigenBasis3
                         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                       MetricFiberData.toCore_inner D (ob i) (ob j)
                     have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+                    rw [← (tangentMetricData (I := I) g x).realizes_inner
                       (ob i) (ob j)]
                     change D.inner (ob i) (ob j) = delta3 i j
                     rw [← hinner]
@@ -384,7 +381,7 @@ theorem ricciEigenBasis3
                         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                       MetricFiberData.toCore_inner D (ob i) (ob j)
                     have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+                    rw [← (tangentMetricData (I := I) g x).realizes_inner
                       (ob i) (ob j)]
                     change D.inner (ob i) (ob j) = delta3 i j
                     rw [← hinner]
@@ -424,7 +421,7 @@ theorem ricciEigenBasis3
                         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                       MetricFiberData.toCore_inner D (ob i) (ob j)
                     have hob := ob.inner_eq_ite i j
-                    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+                    rw [← (tangentMetricData (I := I) g x).realizes_inner
                       (ob i) (ob j)]
                     change D.inner (ob i) (ob j) = delta3 i j
                     rw [← hinner]
@@ -558,7 +555,6 @@ private theorem scalar_eq_of_trace_diag
       simp [standardScalar3, h00, h11, h22, ricciEigenScalar3]
     _ = scalar0 := hscalar0.symm
 
-
 omit [FiniteDimensional ℝ E] in
 theorem orthonormal_invBasis3
     (g : SmoothRiemannianMetric I M)
@@ -570,10 +566,8 @@ theorem orthonormal_invBasis3
 def sec12Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l2 - l3) / 2
 
-
 def sec13Ric3 (l1 l2 l3 : Real) : Real :=
   (l1 + l3 - l2) / 2
-
 
 def sec23Ric3 (l1 l2 l3 : Real) : Real :=
   (l2 + l3 - l1) / 2
@@ -590,6 +584,11 @@ theorem standardRmNormSq3_diag
     ricciDiag3 ricciEigenScalar3 delta3
   simp [Fin.sum_univ_three]
   ring
+
+theorem standardRmNormSq3_standardRmDiag3_roundSphere :
+    standardRmNormSq3 (standardRmDiag3 (1 / 3) (1 / 3) (1 / 3)) = 1 / 3 := by
+  rw [standardRmNormSq3_diag]
+  norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
 
 omit [FiniteDimensional ℝ E] in
 theorem standardRmComp_eq_diag
@@ -769,7 +768,6 @@ theorem normSqLeOfRicNonneg
     rcases hdiag0 with ⟨_hscalar0, hric⟩
     exact ⟨hscalar, hric⟩
   exact normSq0S_four_at_le (I := I) htrace_basis hdiag h1 h2 h3
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem ricciDiagAt_neg

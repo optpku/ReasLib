@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import Mathlib.Tactic.Group
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SingularDisk.BoundaryWord.EmbeddedDisk
+import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SingularDisk.BoundaryWord.Factorization
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear.BoundaryWordElimination
 
@@ -45,12 +46,6 @@ theorem notMem_or_notMem_of_caseThree {N : Subgroup G} [N.Normal] {σ τ ν φ :
     (h : σ * τ * ν * φ ∉ N) : σ * ν⁻¹ ∉ N ∨ σ * φ * ν * τ ∉ N := by
   by_cases h₁ : σ * ν⁻¹ ∈ N
   · exact Or.inr fun h₂ => h (boundaryWord_mem_of_caseThree_mem h₁ h₂)
-  · exact Or.inl h₁
-
-theorem notMem_or_notMem_of_caseFour {N : Subgroup G} [N.Normal] {σ τ ν φ : G}
-    (h : σ * τ * ν * φ ∉ N) : σ * ν ∉ N ∨ σ * τ⁻¹ * ν * φ⁻¹ ∉ N := by
-  by_cases h₁ : σ * ν ∈ N
-  · exact Or.inr fun h₂ => h (boundaryWord_mem_of_caseFour_mem h₁ h₂)
   · exact Or.inl h₁
 
 theorem exists_descends_and_notMem {α : Type*} {N : Subgroup G} {w : G} (descends : α → Prop)
@@ -99,7 +94,7 @@ theorem not_conjugacyClassMeets_or_of_caseFour {N : Subgroup G} [N.Normal] (σ �
       ¬conjugacyClassMeets (ConjClasses.mk (σ * τ⁻¹ * ν * φ⁻¹)) N := by
   have hmk : ∀ g : G, conjugacyClassMeets (ConjClasses.mk g) N ↔ g ∈ N := fun g =>
     NormalSystem.conjugacyClassMeets_mk_iff_mem g N
-  rcases notMem_or_notMem_of_caseFour (fun hm => h ((hmk _).mpr hm)) with h₁ | h₂
+  rcases not_mem_or_not_mem_of_four_path_factorization N (fun hm => h ((hmk _).mpr hm)) with h₁ | h₂
   · exact Or.inl fun hc => h₁ ((hmk _).mp hc)
   · exact Or.inr fun hc => h₂ ((hmk _).mp hc)
 

@@ -114,9 +114,9 @@ where Ψ′(x) is the conjugate of Ψ(η⁻¹x), η = `Modulus.normNegOne`. -/
 lemma exists_modKernel_neg_left : ∃ c, ‖c‖ = 1 ∧ ∀ a b 𝔪 Ψ P g h, conj (modKernel S T a b 𝔪 Ψ P g
   h) = c * modKernel S.neg T (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card n') 𝔪 (conj <| Ψ <|
   𝔪.normNegOne⁻¹ • ·) (map conj P) (.neg g) h := by
-  peel exists_theta_negSource S T
+  refine (exists_theta_negSource S T).imp fun _ ↦ .imp_right fun h ↦ ?_
   simp_intro ..
-  rw [← this, map_smul, ← pairWeil_negSource, map_integrated, map_name]; congr!; ext
+  rw [← h, map_smul, ← pairWeil_negSource, map_integrated, map_name]; congr!; ext
   all_goals simp [Std.realMap, isVacuum_realVac (ε := 1).4, map_eval, comp_def, negSource,
     ContinuousAddEquiv.mk',
     smul_comm (idem _), mul_smul_comm, apply_dite conj, apply_ite, holCoord_eq, neg_eq_iff_eq_neg,
@@ -233,4 +233,4 @@ lemma tsum_lineTerm [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] : ∀ β,
     ← smul_eq_mul_diagonal, -fromRows_map] <;> congr 1 <;> apply zeroTerm_congr
   repeat simp [hom, hypSum, homSource, homTarget, conjTranspose_J, ← W'.J⁻¹.mul_assoc,
     ← Matrix.mul_assoc _ (i _), -Matrix.mul_assoc] <;> simp [entrywise, A.card_eq,
-    X.card_eq] <;> ring
+    X.card_eq]; ring

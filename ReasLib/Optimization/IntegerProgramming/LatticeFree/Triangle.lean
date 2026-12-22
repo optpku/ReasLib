@@ -1033,7 +1033,7 @@ private lemma chosenHalfEdge_coefficientGcd_eq_one
     apply hpq_ne
     ext j
     have huj := congrFun hu j
-    simp [p, q, hu_zero] at huj
+    simp [hu_zero] at huj
     linarith
   have hmid_eq :
       midpoint ℝ p q = fun j ↦ p j + (u j : ℝ) := by
@@ -1047,7 +1047,7 @@ private lemma chosenHalfEdge_coefficientGcd_eq_one
     refine ⟨fun j ↦ zp j + u j, ?_⟩
     funext j
     have hpj : p j = (zp j : ℝ) := by
-      simpa [p, hp_eq] using congrFun hp_eq j
+      simp [p, hp_eq]
     rw [hmid_eq]
     change p j + (u j : ℝ) = ((zp j + u j : ℤ) : ℝ)
     rw [hpj, Int.cast_add]
@@ -1087,7 +1087,7 @@ private lemma chosenHalfEdge_coefficientGcd_eq_one
     refine ⟨fun j ↦ zp j + z j, ?_⟩
     funext j
     have hpj : p j = (zp j : ℝ) := by
-      simpa [p, hp_eq] using congrFun hp_eq j
+      simp [p, hp_eq]
     simp [y, hpj, Int.cast_add]
   have hden_pos : 0 < (2 * coefficientGcd u : ℝ) := by
     exact_mod_cast (show (0 : ℤ) < 2 * coefficientGcd u by omega)
@@ -1346,12 +1346,12 @@ by
         rw [hz1, hz1_eq]
         ext j
         simp [S, bSmall, b, AffineMap.homothety_eq_lineMap, AffineMap.lineMap_apply_module]
-        <;> ring
+       ; ring
       · change S (Int.cast ∘ cSmall) = v2
         rw [hz2, hz2_eq]
         ext j
         simp [S, cSmall, c', AffineMap.homothety_eq_lineMap, AffineMap.lineMap_apply_module]
-        <;> ring
+       ; ring
     have hqT : S (Int.cast ∘ p : (Fin 2 → ℝ)) ∈ T := by
       -- Membership in the small convex hull transports to membership in the original triangle.
       have himage : S (Int.cast ∘ p : (Fin 2 → ℝ)) ∈ S '' convexHull ℝ (Set.range smallVerts) :=
@@ -1436,7 +1436,8 @@ by
         have he : AffineMap.lineMap v1 v2 (1 / 2 : ℝ) = (Int.cast ∘ (z0 + u + w) : (Fin 2 → ℝ)) := by
           rw [hz1, hz2, hz1_eq, hz2_eq]
           ext j
-          simp [AffineMap.lineMap_apply_module, b, c', cSmall, bSmall] <;> ring
+          simp [AffineMap.lineMap_apply_module, b, c']
+          ring
         rw [he] at h
         exact h
       have hmid_int : (Int.cast ∘ (z0 + u + w) : (Fin 2 → ℝ)) ∈ ℤ^2 := by
@@ -1448,7 +1449,7 @@ by
       have hs_even : ∀ j : Fin 2, Even (s j) := by
         intro j
         have hj := congrFun (hqCast.trans hq_mid) j
-        simp only [Function.comp_apply, q, bSmall, cSmall, Pi.add_apply] at hj
+        simp only [Function.comp_apply, q, Pi.add_apply] at hj
         refine ⟨p j - z0 j - u j, ?_⟩
         have hj' : 2 * p j - z0 j = z0 j + u j + w j := by
           exact_mod_cast hj
@@ -1474,7 +1475,8 @@ by
           have he : AffineMap.lineMap v0 v2 (1 / 2 : ℝ) = (Int.cast ∘ cSmall : (Fin 2 → ℝ)) := by
             rw [hz0, hz2, hz2_eq]
             ext j
-            simp [AffineMap.lineMap_apply_module, b, c', cSmall, bSmall] <;> ring
+            simp [AffineMap.lineMap_apply_module, c', cSmall]
+            ring
           rw [he] at h
           exact h
         have hmid_int : (Int.cast ∘ cSmall : (Fin 2 → ℝ)) ∈ ℤ^2 := by
@@ -1483,7 +1485,7 @@ by
       have hw_even : ∀ j : Fin 2, Even (w j) := by
         intro j
         have hj := congrFun (hqCast.trans hq_mid) j
-        simp only [Function.comp_apply, q, bSmall, cSmall, Pi.add_apply] at hj
+        simp only [Function.comp_apply, q, cSmall, Pi.add_apply] at hj
         refine ⟨p j - z0 j, ?_⟩
         have hj' : 2 * p j - z0 j = z0 j + w j := by
           exact_mod_cast hj
@@ -1504,7 +1506,8 @@ by
           have he : AffineMap.lineMap v0 v1 (1 / 2 : ℝ) = (Int.cast ∘ bSmall : (Fin 2 → ℝ)) := by
             rw [hz0, hz1, hz1_eq]
             ext j
-            simp [AffineMap.lineMap_apply_module, b, c', cSmall, bSmall] <;> ring
+            simp [AffineMap.lineMap_apply_module, b, bSmall]
+            ring
           rw [he] at h
           exact h
         have hmid_int : (Int.cast ∘ bSmall : (Fin 2 → ℝ)) ∈ ℤ^2 := by
@@ -1513,7 +1516,7 @@ by
       have hu_even : ∀ j : Fin 2, Even (u j) := by
         intro j
         have hj := congrFun (hqCast.trans hq_mid) j
-        simp only [Function.comp_apply, q, bSmall, cSmall, Pi.add_apply] at hj
+        simp only [Function.comp_apply, q, bSmall, Pi.add_apply] at hj
         refine ⟨p j - z0 j, ?_⟩
         have hj' : 2 * p j - z0 j = z0 j + u j := by
           exact_mod_cast hj
@@ -1555,17 +1558,17 @@ by
           (Int.cast ∘ cSmall : (Fin 2 → ℝ)) := by
     -- On the half-edge triangle, the signed area is the determinant of the two primitive
     -- half-edge columns.
-    simp [PlanarTriangle.det, D, aSmall, bSmall, cSmall] <;> push_cast <;> ring
+    simp [PlanarTriangle.det, D, aSmall, bSmall, cSmall]
   have hDabs : |(D : ℝ)| = 1 := by
     simpa [hDreal] using hdet_abs
   have hDne : D ≠ 0 := by
     intro hDzero
     simp [hDzero] at hDabs
   have hDlower : (-1 : ℤ) ≤ D := by
-    have hAbsLe : |(D : ℝ)| ≤ 1 := by simpa [hDabs]
+    have hAbsLe : |(D : ℝ)| ≤ 1 := by simp [hDabs]
     exact_mod_cast (abs_le.mp hAbsLe).1
   have hDupper : D ≤ 1 := by
-    have hAbsLe : |(D : ℝ)| ≤ 1 := by simpa [hDabs]
+    have hAbsLe : |(D : ℝ)| ≤ 1 := by simp [hDabs]
     exact_mod_cast (abs_le.mp hAbsLe).2
   have hDcases : D = 1 ∨ D = -1 := by
     interval_cases D <;> simp_all
@@ -1575,12 +1578,14 @@ by
     ext i
     fin_cases i
     · rcases hDcases with hD | hD <;> simp [M, hD, Matrix.mulVec, dotProduct] <;> dsimp [D] at hD <;> linarith
-    · simp [M, Matrix.mulVec, dotProduct] <;> ring
+    · simp [M, Matrix.mulVec, dotProduct]
+      ring
   have hMw : M *ᵥ w = ![0, 1] := by
     -- The same matrix sends the second primitive half-edge to the second basis vector.
     ext i
     fin_cases i
-    · simp [M, Matrix.mulVec, dotProduct] <;> ring
+    · simp [M, Matrix.mulVec, dotProduct]
+      ring
     · rcases hDcases with hD | hD <;> simp [M, hD, Matrix.mulVec, dotProduct] <;> dsimp [D] at hD <;> linarith
   have hMdet_eq : M.det = D := by
     -- The normalization matrix has determinant `D`, hence determinant `±1`.

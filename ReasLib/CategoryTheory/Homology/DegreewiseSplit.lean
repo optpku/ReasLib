@@ -72,7 +72,7 @@ def IsSectionCorrection (σ σ' : S.Splitting) (h : S.X₃ ⟶ S.X₁) : Prop :=
 theorem retraction_eq_sub (σ σ' : S.Splitting) (h : S.X₃ ⟶ S.X₁)
     (hs : σ.IsSectionCorrection σ' h) :
     σ'.r = σ.r - S.g ≫ h := by
-  haveI := σ.mono_f
+  have := σ.mono_f
   apply (cancel_mono S.f).1
   rw [Preadditive.sub_comp, σ'.r_f, σ.r_f, hs]
   simp only [Preadditive.comp_add, Category.assoc]

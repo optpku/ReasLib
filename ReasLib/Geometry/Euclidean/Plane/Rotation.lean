@@ -197,6 +197,14 @@ theorem det_rotationMatrix (theta : Real.Angle) :
 @[expose] def frame (e : EuclideanSpace ℝ (Fin 2)) : Matrix (Fin 2) (Fin 2) ℝ :=
   fun i ↦ ![e i, perp e i]
 
+/-- The first column of the canonical oriented frame is its defining vector. -/
+theorem frame_apply_zero (u : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
+    frame u i 0 = u i := rfl
+
+/-- The second column of the canonical oriented frame is the positive perpendicular. -/
+theorem frame_apply_one (u : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
+    frame u i 1 = perp u i := rfl
+
 /-- Frame coordinates reconstruct the corresponding linear combination of `e` and `perp e`. -/
 theorem frame_mulVec (e : EuclideanSpace ℝ (Fin 2)) (a b : ℝ) :
     frame e *ᵥ ![a, b] =
@@ -259,7 +267,6 @@ theorem frame_eq_rotationMatrix_oangle (e : EuclideanSpace ℝ (Fin 2)) (he : �
   · fin_cases j
     · simpa [frame, rotationMatrix] using hone.symm
     · simpa [frame, rotationMatrix, perp_apply] using hzero.symm
-
 
 open scoped BigOperators
 

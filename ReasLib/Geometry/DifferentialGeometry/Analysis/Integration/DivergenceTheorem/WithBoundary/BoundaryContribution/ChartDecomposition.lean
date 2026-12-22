@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Compactness.LocallyFinite
 import Mathlib.Topology.Compactness.LocallyCompact
-
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
 
 noncomputable section
 
@@ -45,11 +45,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
-  I.isOpen_interior (M := M) (n := ∞)
-    (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 
 noncomputable def chartWeightedDivergenceIntegral
     (g : SmoothRiemannianMetric I M)
@@ -181,7 +176,7 @@ lemma chartLocalMeasure_chart_boundary_zero
     (chartAt H α).open_source.measurableSet
   have hB_bdy_meas : MeasurableSet (I.boundary M) := by
     rw [← I.compl_interior]
-    exact (isOpen_interior_M (I := I) (M := M)).measurableSet.compl
+    exact (Internal.isOpen_interior_M (I := I) (M := M)).measurableSet.compl
   have hB_meas : MeasurableSet B :=
     hB_chart_meas.inter hB_bdy_meas
   rw [chartLocalMeasure_def, MeasureTheory.Measure.map_apply_of_aemeasurable
@@ -196,7 +191,7 @@ lemma chartLocalMeasure_chart_boundary_zero
     have : BorelSpace E := ⟨rfl⟩
     have h_fb : ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
         (frontier (Set.range I)) = 0 :=
-      HasSmoothBoundary.range_frontier_basisAddHaar_volume_zero (I := I)
+      HasSmoothBoundary.range_frontier_basis_addHaar_zero (I := I)
     have h_eq :=
       (modelHaar (E := E)).isAddLeftInvariant_eq_smul
         ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
@@ -267,7 +262,7 @@ private lemma chartLocalMeasure_boundary_zero_of_total
   refine (MeasureTheory.measure_union_le _ _).trans ?_
   have hbdy_meas : MeasurableSet (I.boundary M) := by
     rw [← I.compl_interior]
-    exact (isOpen_interior_M (I := I) (M := M)).measurableSet.compl
+    exact (Internal.isOpen_interior_M (I := I) (M := M)).measurableSet.compl
   have hdiff_meas : MeasurableSet (I.boundary M \ (chartAt H α).source) :=
     hbdy_meas.diff (chartAt H α).open_source.measurableSet
   have hdiff_disj : Disjoint (I.boundary M \ (chartAt H α).source)

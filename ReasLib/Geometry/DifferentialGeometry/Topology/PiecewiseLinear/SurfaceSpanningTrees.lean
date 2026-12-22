@@ -50,10 +50,10 @@ theorem edgeGraph_connected_of_isConnected_space
     · exact Or.inr (mem_iUnion.mpr ⟨⟨z, hz⟩, hy⟩)
   have huP : (u : E) ∈ K.space ∩ P := by
     refine ⟨K.vertices_subset_space u.2, mem_iUnion.mpr ⟨⟨u, SimpleGraph.Reachable.rfl⟩, ?_⟩⟩
-    exact mem_closedStar_of_singleton_mem K u.2
+    exact mem_closedStar_self K u.2
   have hwQ : (w : E) ∈ K.space ∩ Q := by
     refine ⟨K.vertices_subset_space w.2, mem_iUnion.mpr ⟨⟨w, huw⟩, ?_⟩⟩
-    exact mem_closedStar_of_singleton_mem K w.2
+    exact mem_closedStar_self K w.2
   obtain ⟨y, -, hyP, hyQ⟩ := isPreconnected_closed_iff.mp hK.isPreconnected P Q hP hQ hcover
     ⟨_, huP⟩ ⟨_, hwQ⟩
   obtain ⟨z, hyz⟩ := mem_iUnion.mp hyP

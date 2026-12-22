@@ -38,12 +38,6 @@ class IsScheme {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace IsScheme
 
-/-- A scheme-like algebraic space is isomorphic to the algebraic space associated
-to a scheme over `S`. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [IsScheme X] :
-    ∃ (T : Over S), Nonempty (X ≅ ofOver T) :=
-  IsScheme.exists_scheme
-
 /-- An isomorphism with the algebraic space associated to a scheme over `S`
 witnesses that an algebraic space is a scheme. -/
 theorem of {S : Scheme.{u}} {X : AlgebraicSpace S} {T : Over S}

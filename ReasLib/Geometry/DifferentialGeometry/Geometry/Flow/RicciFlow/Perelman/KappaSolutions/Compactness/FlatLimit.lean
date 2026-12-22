@@ -33,24 +33,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (L : PointedFlowData.{u, uE, uH} (I := I) X.D) {phi : ℕ → ℕ}
   (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi)
 
-local instance seedFlatTopology : TopologicalSpace L.M := L.topology
-local instance seedFlatCharted : ChartedSpace H L.M := L.charted
-local instance seedFlatSmooth : IsManifold I ∞ L.M := L.smooth
-local instance seedFlatC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
-local instance seedFlatT2 : T2Space L.M := L.t2
-local instance seedFlatSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowSeq.limitTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-local instance seedFlatTermTopology (i : ℕ) :
-    TopologicalSpace (X.term i).M := (X.term i).topology
-local instance seedFlatTermCharted (i : ℕ) :
-    ChartedSpace H (X.term i).M := (X.term i).charted
-local instance seedFlatTermSmooth (i : ℕ) :
-    IsManifold I ∞ (X.term i).M := (X.term i).smooth
-local instance seedFlatTermC1 (i : ℕ) : IsManifold I 1 (X.term i).M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance seedFlatTermT2 (i : ℕ) : T2Space (X.term i).M := (X.term i).t2
-local instance seedFlatTermSigma (i : ℕ) :
-    SigmaCompactSpace (X.term i).M := (X.term i).sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowSeq.termTopology
 
 theorem pointed_klim_limit_base_scalar_zero
     {kappa : ℝ} (hsource : ∀ i, KLim (I := I) kappa (X.term i))

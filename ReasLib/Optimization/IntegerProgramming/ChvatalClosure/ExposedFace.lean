@@ -82,7 +82,7 @@ lemma pureInteger_eq_inter_of_activeConstraintFace
     let uLift : Fin (m + m) → ℝ := Fin.append v (fun _ : Fin m ↦ 0)
     have huLiftCast : ∀ i : Fin m, uLift (Fin.castAdd m i) = v i := by
       intro i
-      simpa [uLift] using (Fin.append_left v (fun _ : Fin m ↦ 0) i)
+      simp [uLift]
     have huLiftNat : ∀ i : Fin m, uLift (Fin.natAdd m i) = 0 := by
       intro i
       simpa [uLift] using (Fin.append_right v (fun _ : Fin m ↦ 0) i)

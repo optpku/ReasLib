@@ -120,11 +120,11 @@ theorem eval_map (f : A →ₐ[B] A') {I : Ideal B}
 
 /-- The induced map of weak-ideal completions is continuous. -/
 theorem continuous_map (f : A →ₐ[B] A') : Continuous (map f) := by
-  letI : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A ⧸ I.1.map (algebraMap B A)) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
       DiscreteTopology (A ⧸ I.1.map (algebraMap B A)) := fun _ => ⟨rfl⟩
-  letI : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal B // Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A' ⧸ I.1.map (algebraMap B A')) := fun _ => ⊥
   apply (weakIdealCompletion.continuous_iff B A' _).2
   intro I
@@ -145,8 +145,8 @@ theorem continuous_algebraMap [IsTopologicalRing B] :
     Continuous (algebraMap B (weakIdealCompletion B A)) := by
   apply (weakIdealCompletion.continuous_iff B A _).2
   intro I
-  letI : TopologicalSpace (A ⧸ I.1.map (algebraMap B A)) := ⊥
-  letI : DiscreteTopology (A ⧸ I.1.map (algebraMap B A)) := ⟨rfl⟩
+  let : TopologicalSpace (A ⧸ I.1.map (algebraMap B A)) := ⊥
+  let : DiscreteTopology (A ⧸ I.1.map (algebraMap B A)) := ⟨rfl⟩
   let f : B →+* A ⧸ I.1.map (algebraMap B A) :=
     (Ideal.Quotient.mk _).comp (algebraMap B A)
   change Continuous f
@@ -163,4 +163,3 @@ instance instIsWeaklyAdmissibleRing_weakIdealCompletion
   weakIdealCompletion.isWeaklyAdmissibleRing B A
 
 end TopologicalRing
-

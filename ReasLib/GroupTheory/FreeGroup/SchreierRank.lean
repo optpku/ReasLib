@@ -67,8 +67,8 @@ theorem FreeGroupBasis.exists_fintype_card_eq_rank {G : Type*} [Group G] [Group.
     rw [hh]
     rfl
   have hlo := linearIndependent_le_span_finset _ (FreeAbelianGroup.basis α).linearIndependent t ht
-  haveI : Finite α := Cardinal.lt_aleph0_iff_finite.mp (hlo.trans_lt Cardinal.natCast_lt_aleph0)
-  letI := Fintype.ofFinite α
+  have : Finite α := Cardinal.lt_aleph0_iff_finite.mp (hlo.trans_lt Cardinal.natCast_lt_aleph0)
+  let := Fintype.ofFinite α
   refine ⟨inferInstance, le_antisymm ?_ ?_⟩
   · have hcard : Fintype.card α ≤ t.card := by
       rw [Cardinal.mk_fintype] at hlo
@@ -93,10 +93,10 @@ theorem finiteIndex_subgroup_rank_sub_one_eq (H : Subgroup F) [H.FiniteIndex] :
   obtain ⟨hfinite, hrank⟩ := b.exists_fintype_card_eq_rank
   let H' := H.map b.repr.toMonoidHom
   have hindex : H'.index = H.index := Subgroup.index_map_equiv H b.repr
-  haveI : H'.FiniteIndex := Subgroup.finiteIndex_iff.mpr
+  have : H'.FiniteIndex := Subgroup.finiteIndex_iff.mpr
     (hindex ▸ (Subgroup.finiteIndex_iff.mp (inferInstance : H.FiniteIndex)))
   rcases isEmpty_or_nonempty (IsFreeGroup.Generators F) with hempty | hnonempty
-  · haveI : Subsingleton F := b.repr.injective.subsingleton
+  · have : Subsingleton F := b.repr.injective.subsingleton
     simp [Group.rank_eq_zero]
   · obtain ⟨bh⟩ := GraphCoveringTheory.schreier_basis_fintype_proved _ H'
     obtain ⟨_, hcard⟩ := (bh.map (b.repr.subgroupMap H).symm).exists_fintype_card_eq_rank

@@ -46,10 +46,7 @@ variable (α : F ⟶ F')
 variable [hα : IsFiberwiseMorphism J J' α]
 include hα
 
-/-- Every component of a fiberwise morphism of simplicial sites is cocontinuous. -/
-instance IsFiberwiseMorphism.instIsCocontinuous (n : SimplexCategoryᵒᵖ) :
-    ((α.app n).toFunctor).IsCocontinuous (J n).toGrothendieck (J' n).toGrothendieck :=
-  hα.isCocontinuous n
+attribute [instance] CategoryTheory.Grothendieck.IsFiberwiseMorphism.isCocontinuous
 
 variable [∀ n, HasSheafify (J n).toGrothendieck (Type w)]
 variable [∀ n, HasSheafify (J' n).toGrothendieck (Type w)]

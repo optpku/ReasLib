@@ -35,7 +35,7 @@ private theorem isNormalRing_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S
       IsDomain (Localization.AtPrime p.asIdeal) ∧
         IsIntegrallyClosed (Localization.AtPrime p.asIdeal) := by
     let q : Ideal R := p.asIdeal.comap e.toRingHom
-    haveI : q.IsPrime := inferInstance
+    have : q.IsPrime := inferInstance
     let h : Localization.AtPrime q ≃+* Localization.AtPrime p.asIdeal :=
       IsLocalization.ringEquivOfRingEquiv (M := q.primeCompl)
         (T := p.asIdeal.primeCompl) _ _ e (e.map_primeCompl_comap_eq p.asIdeal)
@@ -65,10 +65,10 @@ private theorem genericPointSpectrumCoproduct_isNormal (X : Scheme.{u}) :
   have hy : y ∈ genericPoints (Spec (X.residueField i.1)) := by
     rw [genericPoints_eq_singleton (α := Spec (X.residueField i.1))]
     exact Set.mem_singleton_iff.mpr (Subsingleton.elim _ _)
-  haveI : _root_.IsReduced (X.residueField i.1) := isReduced_of_noZeroDivisors
+  have : _root_.IsReduced (X.residueField i.1) := isReduced_of_noZeroDivisors
   have hf : IsField ((Spec (X.residueField i.1)).presheaf.stalk y) :=
     isField_stalk_of_closure_mem_irreducibleComponents _ y hy
-  haveI : IsOpenImmersion
+  have : IsOpenImmersion
       (Limits.Sigma.ι (fun η : genericPoints X ↦ Spec (X.residueField η.1)) i) := by
     change IsOpenImmersion
       ((sigmaOpenCover (fun η : genericPoints X ↦ Spec (X.residueField η.1))).f i)
@@ -77,14 +77,14 @@ private theorem genericPointSpectrumCoproduct_isNormal (X : Scheme.{u}) :
       (Limits.Sigma.ι (fun η : genericPoints X ↦ Spec (X.residueField η.1)) i y)) :=
     (asIso
       ((Limits.Sigma.ι (fun η : genericPoints X ↦ Spec (X.residueField η.1)) i).stalkMap y)).commRingCatIsoToRingEquiv.isField hf
-  letI := hg.toField
+  let := hg.toField
   infer_instance
 
 private theorem genericPointSpectrumCoproductTo_bijOn (X : Scheme.{u}) :
     Set.BijOn (genericPointSpectrumCoproductTo X)
       (genericPoints (genericPointSpectrumCoproduct X)) (genericPoints X) := by
   have hpoints : genericPoints (genericPointSpectrumCoproduct X) = Set.univ := by
-    letI : DiscreteTopology (genericPointSpectrumCoproduct X) :=
+    let : DiscreteTopology (genericPointSpectrumCoproduct X) :=
       (sigmaMk (fun η : genericPoints X ↦ Spec (X.residueField η.1))).discreteTopology
     apply Set.eq_univ_of_forall
     intro x

@@ -94,7 +94,7 @@ section of `f_* F` on `U` back to a global section of `F|_{X_ȳ}`. -/
 def etaleAbelianPushforwardSectionToGeometricFiberSections
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}) (U : Y.Etale)
     (x : (toSmallEtalePoint ybar).fiber.obj U) :
-    ((smallEtalePushforwardAb f).obj F).obj.obj (op U) ⟶
+    ((smallEtalePushforwardAb.{u, u} f).obj F).obj.obj (op U) ⟶
       (abelianPullbackAlong (pullback.snd ybar.hom f) F).obj.obj
         (op (globalEtale (pullback ybar.hom f))) :=
   ((((smallEtalePullback (pullback.snd ybar.hom f)).sheafAdjunctionContinuous

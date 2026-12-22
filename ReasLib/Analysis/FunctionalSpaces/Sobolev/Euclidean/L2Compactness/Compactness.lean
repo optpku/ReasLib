@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -48,14 +49,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance instMeasurableSpaceE_L2CompactnessCompactness : MeasurableSpace E := borel E
-local instance instBorelSpaceE_L2CompactnessCompactness : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_L2CompactnessCompactness : OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_L2CompactnessCompactness : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_L2CompactnessCompactness : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {K : Set E}
 variable {ψ : E → ℝ}
@@ -110,7 +105,7 @@ lemma uniformContinuous_ψ (hψc : Continuous ψ) (hψcs : HasCompactSupport ψ)
   -- If `ψ x` is `ε`-far from `0`, then `ψ x ≠ 0`, hence `x` belongs to the support and therefore
   -- to the topological support.
   have hx' : ¬ dist (ψ x) 0 < ε := by
-    simpa [Set.mem_compl_iff, Set.mem_setOf_eq] using hx
+    simpa [Set.mem_compl_iff, Set.mem_ofPred_eq] using hx
   have hxε : ε ≤ dist (ψ x) 0 := le_of_not_gt (by simpa [gt_iff_lt] using hx')
   have hx0 : ψ x ≠ 0 := by
     intro hψ0
@@ -136,8 +131,8 @@ private lemma integrable_norm_L2_restrict (hK : IsCompact K)
   -- On a finite measure space, `L² ⊆ L¹`.
   have hμ : (volume : Measure E) K < ∞ :=
     (hK.measure_lt_top (μ := (volume : Measure E)))
-  letI : Fact ((volume : Measure E) K < ∞) := ⟨hμ⟩
-  haveI : IsFiniteMeasure (volume.restrict K) := by
+  let : Fact ((volume : Measure E) K < ∞) := ⟨hμ⟩
+  have : IsFiniteMeasure (volume.restrict K) := by
     infer_instance
   have hu2 : MemLp (fun x : E => u x) (2 : ℝ≥0∞) (volume.restrict K) :=
     MeasureTheory.Lp.memLp u

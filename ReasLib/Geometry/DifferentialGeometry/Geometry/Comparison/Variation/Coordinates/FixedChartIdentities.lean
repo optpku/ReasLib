@@ -22,7 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function Filter Manifold Bundle
@@ -70,7 +69,7 @@ lemma hasDerivAt_chartCoord {P : ℝ → E} {P' : E} {s : ℝ} (hP : HasDerivAt 
 variable [InnerProductSpace ℝ E]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
+lemma TwoParameterDerivative.partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
     (h : DifferentiableAt ℝ G (u, t)) :
     fderiv ℝ (fun v : ℝ => G (u, v)) t (1 : ℝ) = fderiv ℝ G (u, t) (0, 1) := by
   have hcomp : (fun v : ℝ => G (u, v)) = G ∘ (fun v : ℝ => (u, v)) := rfl
@@ -82,7 +81,7 @@ private lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
   simp [ContinuousLinearMap.inr]
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
+lemma TwoParameterDerivative.partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
     (h : DifferentiableAt ℝ G (s, v)) :
     fderiv ℝ (fun u : ℝ => G (u, v)) s (1 : ℝ) = fderiv ℝ G (s, v) (1, 0) := by
   have hcomp : (fun u : ℝ => G (u, v)) = G ∘ (fun u : ℝ => (u, v)) := rfl
@@ -179,7 +178,7 @@ private lemma deriv_partialFderiv_snd (F : ℝ → ℝ → E) (s t : ℝ)
       =ᶠ[nhds s] (fun u : ℝ => fderiv ℝ G (u, t) (0, 1)) := by
     filter_upwards [eventually_diff_along_fst G s t hF] with u hu
     have hFv : (fun v : ℝ => F u v) = (fun v : ℝ => G (u, v)) := rfl
-    rw [hFv]; exact partial_snd_apply_one G u t hu
+    rw [hFv]; exact TwoParameterDerivative.partial_snd_apply_one G u t hu
   rw [hev.deriv_eq]
   exact deriv_jointFderiv_snd G s t hF
 
@@ -193,7 +192,7 @@ private lemma deriv_partialFderiv_fst (F : ℝ → ℝ → E) (s t : ℝ)
       =ᶠ[nhds t] (fun v : ℝ => fderiv ℝ G (s, v) (1, 0)) := by
     filter_upwards [eventually_diff_along_snd G s t hF] with v hv
     have hFu : (fun u : ℝ => F u v) = (fun u : ℝ => G (u, v)) := rfl
-    rw [hFu]; exact partial_fst_apply_one G s v hv
+    rw [hFu]; exact TwoParameterDerivative.partial_fst_apply_one G s v hv
   rw [hev.deriv_eq]
   exact deriv_jointFderiv_fst G s t hF
 
@@ -352,26 +351,6 @@ end FixedChartCurvatureHelpers
 
 namespace TwoParameterDerivative
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-lemma partial_snd_apply_one (G : ℝ × ℝ → E) (u t : ℝ)
-    (h : DifferentiableAt ℝ G (u, t)) :
-    fderiv ℝ (fun v : ℝ => G (u, v)) t (1 : ℝ) = fderiv ℝ G (u, t) (0, 1) := by
-  have hcomp : (fun v : ℝ => G (u, v)) = G ∘ (fun v : ℝ => (u, v)) := rfl
-  have hincl : HasFDerivAt (fun v : ℝ => (u, v)) (ContinuousLinearMap.inr ℝ ℝ ℝ) t :=
-    hasFDerivAt_prodMk_right u t
-  have hG : HasFDerivAt G (fderiv ℝ G (u, t)) (u, t) := h.hasFDerivAt
-  have hch := hG.comp t hincl
-  rw [hcomp, hch.fderiv]; simp [ContinuousLinearMap.inr]
-
-lemma partial_fst_apply_one (G : ℝ × ℝ → E) (s v : ℝ)
-    (h : DifferentiableAt ℝ G (s, v)) :
-    fderiv ℝ (fun u : ℝ => G (u, v)) s (1 : ℝ) = fderiv ℝ G (s, v) (1, 0) := by
-  have hcomp : (fun u : ℝ => G (u, v)) = G ∘ (fun u : ℝ => (u, v)) := rfl
-  have hincl : HasFDerivAt (fun u : ℝ => (u, v)) (ContinuousLinearMap.inl ℝ ℝ ℝ) s :=
-    hasFDerivAt_prodMk_left s v
-  have hG : HasFDerivAt G (fderiv ℝ G (s, v)) (s, v) := h.hasFDerivAt
-  have hch := hG.comp s hincl
-  rw [hcomp, hch.fderiv]; simp [ContinuousLinearMap.inl]
 
 lemma hasDerivAt_partial_snd (F : ℝ → ℝ → E) (s t : ℝ)
     (hF : ContDiffAt ℝ 2 (fun p : ℝ × ℝ => F p.1 p.2) (s, t)) :

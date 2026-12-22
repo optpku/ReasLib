@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.CovariantDivergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.MovingMetricDifferenceEnergy
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.CovariantDerivativeBounds
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq riemannianFiberNormSq_add_le)
@@ -92,7 +93,7 @@ theorem exists_ricciDeTurck_pairing_coefficient_decomposition
           DeTurckCoefficients.rhsSumSlope (I := I) g g_bg W 0
               (lt_of_le_of_lt hdelta_half (by norm_num : (1 / 2 : Real) < 1))
               hdelta (show (0 : Real) < 1 by norm_num)
-              (zero_metricPerturbation_bound (I := I) (M := M) g) x v w s =
+              (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) x v w s =
             unitModel (I := I) (M := M) g 2
               (ricciDeTurckLowOrderAction (I := I) (M := M) g
                   (metricPerturbationPathFromZero (I := I) (M := M) g W hdelta s)
@@ -271,20 +272,6 @@ private theorem edge_core_smul
     edge_lap_smul, iteratedCovGrad_smul, operatorFieldApplication_smul_right]
   module
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma edge_bound_mono
-    (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
-    {a b : Real} (hab : a ≤ b)
-    (ha : metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) a) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) b := by
-  intro x v w
-  exact (ha x v w).trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right hab (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _))
-
 theorem ricciDeTurckLowOrderAction_pairing_upper_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ C : Real, 0 ≤ C ∧
@@ -328,7 +315,7 @@ theorem ricciDeTurckLowOrderAction_pairing_upper_bound
         ccTensorBilinSymm (I := I) g P y v w := by
     intro y v w
     have hpath := metricPerturbationPath_inner_of_mem (I := I) (M := M)
-      g W 0 hWbound (zero_metricPerturbation_bound (I := I) (M := M) g)
+      g W 0 hWbound (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
       hsSmall y v w
     simpa only [gm, metricPerturbationPathFromZero, P, convexPerturbation, smul_zero,
       zero_add] using hpath
@@ -341,7 +328,7 @@ theorem ricciDeTurckLowOrderAction_pairing_upper_bound
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hsabs hdelta0
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    edge_bound_mono (I := I) (M := M) g P hrad
+    Internal.edge_bound_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hWfix : ccTensor02Symm (I := I) (M := M) g W = W :=
     ccTensor02Symm_eq_self (I := I) (M := M) g W hWsymm
@@ -378,35 +365,6 @@ theorem ricciDeTurckLowOrderAction_pairing_upper_bound
   change tensorL2Inner (I := I) (M := M) g 0 2 W.toFun
       (ricciDeTurckLowOrderAction (I := I) (M := M) g gm C0 C1 W).toFun ≤ _
   nlinarith only [hp, hs2]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-omit [CompactSpace M] in
-private theorem edge_l2_of_riemannianFiberNormSq
-    (g : SmoothRiemannianMetric I M) (ra sa rb sb : Nat)
-    (A : SmoothCcTensor g ra sa) (B : SmoothCcTensor g rb sb)
-    {c : Real} (hc : 0 ≤ c)
-    (hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g ra sa x
-          (A.toSection x) ≤
-        c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g rb sb x
-          (B.toSection x)) :
-    ‖A‖ ≤ c * ‖B‖ := by
-  have hint : Integrable
-      (fun x => c ^ 2 *
-        riemannianFiberNormSq (I := I) (M := M) g rb sb x
-          (B.toSection x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    (integrable_riemannianFiberNormSq_toSection
-      (I := I) (M := M) g rb sb B).const_mul (c ^ 2)
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g ra sa A _ hint hpt
-  rw [integral_const_mul,
-    ← tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g rb sb B,
-    DifferentialGeometry.Analysis.Sobolev.Tensor.tensorL2Norm_toFun_eq_norm]
-    at hsq
-  have hright : 0 ≤ c * ‖B‖ := mul_nonneg hc (norm_nonneg B)
-  nlinarith [norm_nonneg A]
 
 theorem ricciDeTurckTopOrderPairing_upper_bound
     (g : SmoothRiemannianMetric I M) :
@@ -462,7 +420,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
   let D : SmoothCcTensor g 0 3 :=
     iteratedCovGrad (I := I) g 0 2 1 W
   have hP : ‖P‖ ≤ Real.sqrt C0 * delta * ‖W‖ := by
-    apply edge_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 4 0 2 P W
+    apply Internal.l2_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 4 0 2 P W
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x
     calc
@@ -480,7 +438,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
         rw [mul_pow, Real.sq_sqrt hC0]
   have hP1 : ‖covGrad (I := I) (M := M) g 0 4 P‖ ≤
       Real.sqrt C1 * delta * ‖D‖ := by
-    apply edge_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 5 0 3
+    apply Internal.l2_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 5 0 3
       (covGrad (I := I) (M := M) g 0 4 P) D
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x

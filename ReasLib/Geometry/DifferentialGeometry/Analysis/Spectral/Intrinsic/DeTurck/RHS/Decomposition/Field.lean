@@ -38,7 +38,7 @@ variable
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem bilin_smul
+protected theorem Internal.bilin_smul
     (g : SmoothRiemannianMetric I M) (a : Real)
     (A : SmoothCcTensor g 0 2) (x : M)
     (v w : TangentSpace I x) :
@@ -90,7 +90,7 @@ private theorem perturb_eq_diff
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem cc22_ext_app
+protected theorem Internal.cc22_ext_app
     (g : SmoothRiemannianMetric I M) (C D : SmoothCcTensor g 2 2)
     (h : ∀ W : SmoothCcTensor g 0 2,
       operatorFieldApply (I := I) (M := M) g 2 2 C W =
@@ -160,7 +160,7 @@ private theorem halfRiem_decomposition
   classical
   have hP := perturb_eq_diff (I := I) (M := M) g g1 P htie hPsymm
   rw [hP]
-  refine cc22_ext_app (I := I) (M := M) g _ _ (fun W => ?_)
+  refine Internal.cc22_ext_app (I := I) (M := M) g _ _ (fun W => ?_)
   have hprim :=
     ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
       (I := I) (M := M) g g1 P htie hPsymm W
@@ -262,8 +262,8 @@ theorem rhsDecomposition_eq
         ccTensorBilin (I := I) g P x w v := by
     intro x v w
     dsimp only [P]
-    rw [bilin_smul (I := I) (M := M),
-      bilin_smul (I := I) (M := M), hTsymm x v w]
+    rw [PDE.RicciFlow.IntrinsicSpectral.Internal.bilin_smul (I := I) (M := M),
+      PDE.RicciFlow.IntrinsicSpectral.Internal.bilin_smul (I := I) (M := M), hTsymm x v w]
   have hlie :
       deTurckLieCovariantDerivativeTermField (I := I) (M := M) g g1 g_bg +
           deTurckLieEndoTermField (I := I) (M := M) g g1 g_bg =

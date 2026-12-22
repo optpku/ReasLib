@@ -225,7 +225,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
   have hSN := fun b => (hCaps b).2.2.1
   have hSwindow := fun b => (hCaps b).2.2.2
   have hSscale (b) : (S b).neck.scale = metricScalarAt D.terminal.metric
-      ((d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2)) :=
+      ((d (eBoundary b).val.1).offsetPoint (Bool.realSign_sq (eBoundary b).val.2)) :=
     presented_static_cap_scale_of_terminal_neck_heq (S b) D.slab D.terminal hG hL
       (dCap (eBoundary b)) (hSδ b) (hSk b) (hSN b)
   have hmarkWindow : transitionEnd < p.modelRadius + 1 → ∀ b (z : ThreeBall),
@@ -242,7 +242,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
     exact ((w (eBoundary b)).exists_window_preimage_cap
       (E := ThreeSpace) (H := ThreeSpace) (M := D.slab.terminalRegularOpen) (I := ThreeModel)
       (g := D.terminal.metric)
-      (x₀ := (d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2))
+      (x₀ := (d (eBoundary b).val.1).offsetPoint (Bool.realSign_sq (eBoundary b).val.2))
       (δ := p.recenterConstant * δ) (k := p.modelOrder + 4) (d := dCap (eBoundary b))
       (A := p.fixed.collarLength) (hA := p.fixed.collar_pos) (D := p.modelRadius)
       (m := p.modelOrder) (ε := p.modelAccuracy) hfit (B (eBoundary b).val z)).imp fun u hu =>

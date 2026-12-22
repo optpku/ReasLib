@@ -74,23 +74,13 @@ private theorem zeroData_a1
   simp only [zeroData, LowerScaleActionCoefficients.firstOrderAction, ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_zero_left, zero_add]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iter_zero
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
-    iteratedCovGrad (I := I) g r s j
-        (0 : SmoothCcTensor g r s) = 0 := by
-  have h := iteratedCovGrad_smul (I := I) (M := M) g r s j
-    (0 : ℝ) (0 : SmoothCcTensor g r s)
-  simpa only [zero_smul] using h
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem lowJet_zero
+protected theorem Internal.covariantJetNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
     covariantJetNormSq (I := I) (M := M) g m
         (0 : SmoothCcTensor g r s) = 0 := by
-  simp only [covariantJetNormSq, iter_zero (I := I) (M := M), norm_zero,
+  simp only [covariantJetNormSq, Integral.Connection.Internal.ipjb_iteratedCovGrad_zero (I := I) (M := M), norm_zero,
     ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
     Finset.sum_const_zero]
 
@@ -105,7 +95,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 3 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      Internal.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   have hLo : ∀ W : SmoothCcTensor g 0 2,
@@ -114,7 +104,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 2 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      Internal.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   obtain ⟨hHiNorm, hLoNorm, _⟩ := hpair

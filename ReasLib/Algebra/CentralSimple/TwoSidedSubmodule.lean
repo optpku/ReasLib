@@ -375,9 +375,10 @@ private lemma exists_nonzero_mem_range_mk_of_nonzeroTwoSided
   obtain ⟨x, hxW, hx0⟩ := (Submodule.ne_bot_iff _).mp hW'
   exact hP _ x hxW le_rfl hx0
 
-/-- in the commuted owner model `K ⊗[k] V`, a two-sided
-submodule is the base change of its contraction along `v ↦ 1 ⊗ v`. -/
-private lemma twoSidedSubmodule_eqBaseChangeComapOneTmulAux
+/-- For a `k`-vector space `V` and a central `k`-division algebra `K`,
+a two-sided `K`-submodule of `K ⊗[k] V` is the base change of its
+contraction along `v ↦ 1 ⊗ v`. -/
+theorem Subbimodule.eq_baseChange_comap
     (W : Submodule (K ⊗[k] Kᵐᵒᵖ) (K ⊗[k] V)) :
     let V' := ((Subbimodule.toSubmodule W).restrictScalars k).comap
       (TensorProduct.mk k K V 1)
@@ -504,7 +505,7 @@ theorem two_sided_submodule_eq_generated_by_inter_tmul_one
     -- Route correction: work in the commuted bimodule model, where the core descent theorem
     -- applies directly.
     simpa [W', W'', Submodule.baseChange_eq_span, Submodule.map_comap_eq, Set.inter_comm] using
-      twoSidedSubmodule_eqBaseChangeComapOneTmulAux (k := k) (K := K) (V := V) W''
+      Subbimodule.eq_baseChange_comap (k := k) (K := K) (V := V) W''
   have hback :
       ((Subbimodule.toSubmodule W'').restrictScalars k).map
         (TensorProduct.comm k K V).toLinearMap = W := by
@@ -524,17 +525,6 @@ theorem two_sided_submodule_eq_generated_by_inter_tmul_one
         (S.restrictScalars k).map (TensorProduct.comm k K V).toLinearMap)
       hcomm
   exact this.trans hback
-
-/-- For a `k`-vector space `V` and a central `k`-division algebra `K`,
-a two-sided `K`-submodule of `K ⊗[k] V` is the base change of its
-contraction along `v ↦ 1 ⊗ v`. -/
-theorem Subbimodule.eq_baseChange_comap
-    (W : Submodule (K ⊗[k] Kᵐᵒᵖ) (K ⊗[k] V)) :
-    let V' := ((Subbimodule.toSubmodule W).restrictScalars k).comap
-      (TensorProduct.mk k K V 1)
-    V'.baseChange K = Subbimodule.toSubmodule W := by
-  -- Keep the public theorem as a thin wrapper around the local owner-model helper.
-  exact twoSidedSubmodule_eqBaseChangeComapOneTmulAux (k := k) (K := K) (V := V) W
 
 /-- For a central `k`-division algebra `K`, a two-sided `K`-submodule of `K ⊗[k] V`
 is the left `K`-span of its intersection with

@@ -23,7 +23,7 @@ private abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
 private abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
@@ -157,14 +157,10 @@ private theorem capStereoEquiv_apply (v : CapE3) :
     (capStereoEquiv v : CapE3) =
       capBasis ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ := rfl
 
-private theorem capStereoEquiv_scale (v : CapE3) :
-    (capStereoEquiv v : CapE3) = capBasis ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ :=
-  capStereoEquiv_apply v
-
 private theorem capBasis_symm_capStereoEquiv (v : CapE3) :
     capBasis.symm (capStereoEquiv v) =
       ⟨capE4Embed (capScaleFactor • v), capE4Embed_mem _⟩ := by
-  rw [capStereoEquiv_scale]
+  rw [capStereoEquiv_apply]
   exact LinearIsometryEquiv.symm_apply_apply _ _
 
 private theorem capEmbed_scale_norm_sq (v : CapE3) :

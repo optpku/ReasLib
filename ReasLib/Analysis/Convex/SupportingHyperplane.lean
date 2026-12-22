@@ -675,7 +675,7 @@ private lemma disjoint_singleton_intrinsicInterior_of_mem_intrinsicFrontier {n :
   intro hxint
   have hx' := hx
   -- Rewrite `intrinsicFrontier` as `intrinsicClosure \ intrinsicInterior` to extract the contradiction.
-  rw [← intrinsicClosure_diff_intrinsicInterior (𝕜 := ℝ) (s := C)] at hx'
+  rw [← intrinsicClosure_sdiff_intrinsicInterior (𝕜 := ℝ) (s := C)] at hx'
   exact hx'.2 hxint
 
 /-- A nontrivial supporting hyperplane gives a point of `C` where the defining linear functional is
@@ -743,7 +743,7 @@ theorem Convex.mem_intrinsicFrontier_iff_exists_isMaxOn (n : Nat)
     refine ⟨hxC, ?_⟩
     have : x ∈ intrinsicClosure ℝ C \ _root_.intrinsicInterior ℝ C := ⟨hxcl, hxnot⟩
     -- Rewrite `intrinsicFrontier` as `intrinsicClosure \ intrinsicInterior`.
-    rw [← intrinsicClosure_diff_intrinsicInterior (𝕜 := ℝ) (s := C)]
+    rw [← intrinsicClosure_sdiff_intrinsicInterior (𝕜 := ℝ) (s := C)]
     exact this
 
 /-- If a properly separating hyperplane misses some point of the convex right set,
@@ -765,7 +765,7 @@ lemma inter_intrinsicInterior_eq_empty_of_properSeparation
   have hxGe : β ≤ x ⬝ᵥ b := hC₁ge x hxC₁
   have hxLe : x ⬝ᵥ b ≤ β := hC₂le x hxC₂
   have hxEq : x ⬝ᵥ b = β := le_antisymm hxLe hxGe
-  have hxH : x ∈ H := by simpa [hHdef, hxEq]
+  have hxH : x ∈ H := by simp [hHdef, hxEq]
   have hHsupport : Rockafellar.IsSupportingHyperplane n C₂ H := by
     refine ⟨b, β, hb0, hHdef, ?_, ?_⟩
     · intro y hyC₂

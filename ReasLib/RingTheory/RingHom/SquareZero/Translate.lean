@@ -159,8 +159,8 @@ theorem evalPoly_mem_ker (S : Solution (B := B) (N := N) π c) {j : MvPolynomial
     -- Local instance justification (proof-local temporary data): bundled `S.commRing` is not globally registered on the structure Solution.
     letI := S.commRing
     S.toB (evalPoly S j) = 0 := by
-  letI := S.commRing
-  letI := S.isSquareZero
+  let := S.commRing
+  let := S.isSquareZero
   calc
     S.toB (evalPoly S j) =
         MvPolynomial.eval₂Hom (S.toB.comp S.fromA')

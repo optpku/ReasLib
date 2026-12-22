@@ -26,11 +26,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance fullAmbientControlTopology : TopologicalSpace L.M := L.topology
-local instance fullAmbientControlCharted : ChartedSpace H L.M := L.charted
-local instance fullAmbientControlSmooth : IsManifold I ∞ L.M := L.smooth
-local instance fullAmbientControlT2 : T2Space L.M := L.t2
-local instance fullAmbientControlSigmaCompact : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
   [I.Boundaryless] in

@@ -50,13 +50,13 @@ def normalLaurent (γ : ℚ) (b i : Fin 2) : Laurent :=
 /-- At every complex point, the rational delay expression evaluates to the undamped delay symbol. -/
 theorem evaluate_delayLaurent (z : ℂ) :
     evaluateLaurent delayLaurent z = delaySymbol 1 z := by
-  simp [delayLaurent, delaySymbol, zpow_neg_one, sub_eq_add_neg]
+  simp [delayLaurent, delaySymbol, sub_eq_add_neg]
 
 /-- At every complex point, the rational multiplier expression with parameter `γ` evaluates to
 the undamped multiplier symbol. -/
 theorem evaluate_multiplierLaurent (γ : ℚ) (z : ℂ) :
     evaluateLaurent (multiplierLaurent γ) z = multiplierSymbol 1 γ z := by
-  simp [multiplierLaurent, multiplierSymbol, zpow_neg_one]
+  simp [multiplierLaurent, multiplierSymbol]
 
 /-- At every complex point, the Laurent expression for block `b` and coordinate `i` evaluates to
 the corresponding undamped point-row entry. -/
@@ -109,8 +109,7 @@ theorem evaluate_supplyLaurent (γ : ℚ) {z : ℂ} (hz : ‖z‖ = 1) (i j : Fi
   fin_cases i <;> fin_cases j <;>
     simp [supplyLaurent, evaluateLaurent_append, evaluateLaurent_scale,
       evaluate_rawLaurent _ hz, evaluateLaurent_star _ hz,
-      evaluateLaurent_multiply _ _ hz0, evaluate_delayLaurent, hnorm,
-      supplySymbol, hermitianPart, Matrix.conjTranspose_apply,
+      evaluateLaurent_multiply _ _ hz0, evaluate_delayLaurent, supplySymbol, hermitianPart, Matrix.conjTranspose_apply,
       residualCoordinateMatrix, paperWeights] <;> try ring
   simp only [Complex.star_def] at hnorm
   rw [← hnorm]
@@ -159,7 +158,7 @@ theorem coefficient_fastSecond (γ : ℚ) (p : Laurent) (j : ℤ) :
       epsilon * laurentCoefficient delayNorm j := by
   simp only [fastSecond, laurentRealPart, laurentCoefficient_scale, laurentCoefficient_append,
     laurentCoefficient_star, laurentCoefficient_multiply_cons, laurentCoefficient_multiply_nil]
-  simp only [Int.sub_zero, sub_neg_eq_add, one_mul, neg_one_mul, add_zero]
+  simp only [Int.sub_zero, sub_neg_eq_add, neg_one_mul, add_zero]
   ring
 
 /-- The cross coefficient at `j` uses adjacent coefficients of `p` and the reflected
@@ -171,7 +170,7 @@ theorem coefficient_fastCross (γ : ℚ) (p q : Laurent) (j : ℤ) :
         (γ - 1) * (laurentCoefficient p (-j - 1) - laurentCoefficient q (-j - 1))) / 2 := by
   simp only [fastCross, delayNorm, laurentCoefficient_scale, laurentCoefficient_append,
     laurentCoefficient_star, laurentCoefficient_multiply_cons, laurentCoefficient_multiply_nil]
-  simp only [Int.sub_zero, sub_neg_eq_add, neg_sub, neg_neg, one_mul, neg_one_mul, add_zero]
+  simp only [Int.sub_zero, sub_neg_eq_add, one_mul, neg_one_mul, add_zero]
   have hj : -(j + 1) = -j - 1 := by omega
   simp only [hj]
   ring
@@ -225,7 +224,7 @@ lemma evaluate_multiplierDelayFactor (γ : ℚ) {z : ℂ} (hz : ‖z‖ = 1) :
     Rat.cast_one, Rat.cast_neg, zpow_zero, zpow_one, zpow_neg_one, mul_one, add_zero,
     multiplierSymbol, delaySymbol, Complex.ofReal_one, one_mul, star_add, star_mul,
     star_sub, star_one, hstar]
-  simp only [Complex.star_def, Complex.conj_ofReal, Complex.ofReal_ratCast, map_ratCast]
+  simp only [Complex.star_def, Complex.ofReal_ratCast, map_ratCast]
   field_simp [hz0]
   ring
 
@@ -242,7 +241,7 @@ theorem evaluate_fastSecond (γ : ℚ) (p : Laurent) {z : ℂ} (hz : ‖z‖ = 1
     evaluateLaurent_multiply _ _ hz0, evaluate_multiplierDelayFactor _ hz, hp,
     evaluateLaurent_scale, evaluate_delayNorm hz, Rat.cast_neg, hnorm]
   simp [supplySymbol, hermitianPart, rawSupplySymbol, normalRow, pointRow,
-    Fin.sum_univ_two, residualCoordinateMatrix, paperWeights]
+    residualCoordinateMatrix, paperWeights]
   ring
 
 /-- On the unit circle, if `p` and `q` evaluate to the first and second lag multipliers

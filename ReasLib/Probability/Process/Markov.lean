@@ -109,6 +109,7 @@ future state depends only on the last observed state. -/
           μ[{ω | X t ω = i} | finiteHistoryEvent X times states] =
             μ[{ω | X t ω = i} | {ω | X (times (Fin.last n)) ω = states (Fin.last n)}]
 
+omit mΩ mE in
 /-- For a fixed past time `r ≤ s`, the family consisting of `∅` together
 with the singleton fibers `{ω | X r ω = j}` is a `π`-system. -/
 private lemma isPiSystem_insert_empty_singletonFibers (X : T → Ω → E) {s : T}
@@ -134,6 +135,7 @@ private lemma isPiSystem_insert_empty_singletonFibers (X : T → Ω → E) {s : 
         · intro hω
           exact False.elim hω
 
+omit mΩ mE in
 /-- Every element of the generated past singleton-fiber `π`-system is
 either empty or a finite intersection of singleton fibers over finitely many past times. -/
 private lemma mem_pastSingletonFiberPiSystem_elim (hE : Nonempty E) (X : T → Ω → E) (s : T) {D : Set Ω}
@@ -211,6 +213,7 @@ private lemma mem_pastSingletonFiberPiSystem_elim (hE : Nonempty E) (X : T → �
         simpa [Set.mem_iInter] using this
       simpa [hEq] using hmem
 
+omit mΩ mE in
 /-- A finite intersection of singleton fibers over past times is either
 `Set.univ` (for the empty intersection) or one finite-history event in increasing time order. -/
 private lemma pastSingletonFiberInter_eq_univ_or_finiteHistoryEvent (hE : Nonempty E) (X : T → Ω → E) {s : T}
@@ -259,6 +262,7 @@ private lemma pastSingletonFiberInter_eq_univ_or_finiteHistoryEvent (hE : Nonemp
           simpa [times, states, hk'] using hω' k
         simpa [Set.mem_iInter] using this
 
+omit [LinearOrder T] in
 /-- Integrating the `σ(X s)`-conditional expectation of a future event
 over a measurable subset of the fiber `{X s = j}` collapses to the fiberwise conditional
 probability times the mass of that subset. -/
@@ -365,6 +369,7 @@ lemma finiteHistory_conditionalProb_eq_present_of_measurableSet
     exact congrArg (fun ν : Measure E ↦ ν A) hMapEq
   simpa [νH, νF, H, F, Measure.map_apply hXu hA] using hApplyEq
 
+omit [LinearOrder T] in
 /-- The present-fiber set-integral identity specializes to singleton
 future events. -/
 private lemma condExp_singletonFutureEvent_eq_condProb_on_presentFiber
@@ -673,7 +678,7 @@ lemma hasNaturalMarkovProperty_of_hasFiniteHistoryMarkovProperty
           (MeasureTheory.condExp_zero :
             μ[(fun _ : Ω ↦ (0 : ℝ)) | MeasurableSpace.comap (X s) ‹MeasurableSpace E›] = 0)
       exact Filter.EventuallyEq.of_eq (hZeroLeft.trans hZeroRight.symm)
-    simpa [hAempty, Set.preimage_empty] using hZero
+    simp [hAempty, Set.preimage_empty]
   · refine ⟨hFin.1, ?_⟩
     intro s u hsu A hA
     by_cases hsu_eq : u = s

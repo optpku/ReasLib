@@ -42,11 +42,11 @@ variable (X : LocallyRingedSpace.{u})
 `𝒪_X ⟶ 𝒦_X`. -/
 @[stacks 01X4 "meromorphic function ring-sheaf map"]
 abbrev toMeromorphicFunctionRingSheafMap :
-    ringSheaf (Opens.grothendieckTopology X.toTopCat) X.𝒪 ⟶
+    CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X.toTopCat) X.𝒪 ⟶
       ((𝟭 (Opens X.toTopCat)).sheafPushforwardContinuous RingCat.{u}
         (Opens.grothendieckTopology X.toTopCat)
         (Opens.grothendieckTopology X.toTopCat)).obj
-          (ringSheaf (Opens.grothendieckTopology X.toTopCat) (meromorphicFunctionSheaf X)) :=
+          (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X.toTopCat) (meromorphicFunctionSheaf X)) :=
   ringedSiteStructureMap
     (C := Opens X.toTopCat)
     (J := Opens.grothendieckTopology X.toTopCat)

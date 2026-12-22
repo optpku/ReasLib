@@ -50,15 +50,10 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem sq_le_two_add (t u v c1 c2 : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (htri : t ≤ u + v) (h1 : u ^ 2 ≤ c1) (h2 : v ^ 2 ≤ c2) : t ^ 2 ≤ 2 * (c1 + c2) := by
-  have huv : 0 ≤ u + v := by linarith
-  nlinarith [mul_le_mul htri htri ht huv, sq_nonneg (u - v), h1, h2, hu, hv]
-
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private theorem deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
+protected theorem Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg =
       slotInsertEndoCc (I := I) (M := M) g₀ 1
@@ -338,10 +333,10 @@ theorem deTurckLieCovariantDerivativeInsertionField_metricPerturbationPath_jetL2
                   (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M)
                     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)))
               (Equiv.swap (0 : Fin 2) 1)) := by
-    rw [deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀
+    rw [Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg, iteratedCovGrad_add]
   rw [hgrad]
-  exact sq_le_two_add
+  exact Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (slotInsertEndoCc (I := I) (M := M) g₀ 1
           (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M)
@@ -414,9 +409,9 @@ theorem normSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertionField_le (g
                 (slotInsertEndoCc (I := I) (M := M) g₀ 1
                   (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) g₁ g_bg)))
               (Equiv.swap (0 : Fin 2) 1)) := by
-    rw [deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀ g₁ g_bg, iteratedCovGrad_add]
+    rw [Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀ g₁ g_bg, iteratedCovGrad_add]
   rw [hgrad]
-  refine le_trans (sq_le_two_add
+  refine le_trans (Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (slotInsertEndoCc (I := I) (M := M) g₀ 1
           (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) g₁ g_bg))
@@ -471,9 +466,9 @@ theorem normSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertion_background
               (Equiv.swap (0 : Fin 2) 1)
               (slotInsertEndoCc (I := I) (M := M) g₀ 1 W))
             (Equiv.swap (0 : Fin 2) 1) := by
-    rw [deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
+    rw [Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
       (I := I) (M := M) g₀ g₁ g_bg,
-      deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
+      Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum
         (I := I) (M := M) g₀ g₁ g_ref]
     dsimp only [W]
     simp only [slotInsertEndoCc_sub, rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
@@ -526,7 +521,7 @@ theorem normSq_iteratedCovGrad_deTurckLieCovariantDerivativeInsertion_background
   have hgrad := congrArg (iteratedCovGrad (I := I) g₀ 2 2 i) hdiff
   rw [iteratedCovGrad_add] at hgrad
   rw [hgrad]
-  refine le_trans (sq_le_two_add _ _ _ _ _ (norm_nonneg _) (norm_nonneg _)
+  refine le_trans (Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add _ _ _ _ _ (norm_nonneg _) (norm_nonneg _)
     (norm_nonneg _) (norm_add_le _ _) hL2A hL2B) (le_of_eq (by ring))
 
 theorem deTurckLieCovariantDerivativeInsertionField_metricPerturbationPath_jetL2_perOrder_topOrderSeparated
@@ -688,7 +683,7 @@ theorem deTurckLieCovariantDerivativeInsertionField_pointwise_perturbation_bound
                 (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M)
                   (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)))
             (Equiv.swap (0 : Fin 2) 1)).toSection x := by
-    rw [deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀
+    rw [Internal.deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg,
       SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
   rw [hsec]
@@ -743,7 +738,7 @@ theorem deTurckLieCoeffField_metricPerturbationPath_jetL2_perOrder_ballUniform
     rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg, iteratedCovGrad_add]
   rw [hgrad]
-  exact sq_le_two_add
+  exact Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i
         (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
@@ -815,7 +810,7 @@ private theorem normSq_iteratedCovGrad_deTurckLieCoeff_le (g₀ g₁ g_bg : Smoo
     rw [← deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField (I := I) (M := M) g₀ g₁ g_bg,
       iteratedCovGrad_add]
   rw [hgrad]
-  refine le_trans (sq_le_two_add
+  refine le_trans (Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add
     ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg)
       + iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieCovariantDerivativeInsertionField (I := I) g₀ g₁ g_bg)‖
     ‖iteratedCovGrad (I := I) g₀ 2 2 i (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ g₁ g_bg)‖

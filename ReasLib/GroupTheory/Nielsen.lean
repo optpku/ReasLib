@@ -74,6 +74,7 @@ def singular_nielsen_transforms_to (U V : List G) : Prop :=
       delete_elementary_nielsen_move W₁ W₂ ∧
       nielsen_transforms_to W₂ V
 
+omit [Group G] in
 private theorem list_entry_set_eq_range_get (U : List G) :
     {x | x ∈ U} = Set.range U.get := by
   ext x

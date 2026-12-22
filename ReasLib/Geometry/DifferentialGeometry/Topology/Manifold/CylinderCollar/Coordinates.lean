@@ -21,7 +21,7 @@ abbrev SphereCylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def cylinderExponentialChart (v : S2) : PartialDiffeomorph SphereCylinderModel (𝓡 3) SphereCylinder E3 ∞ :=
   (sphereProdRealDiffeomorphPunctured (n := 2) v).toPartialDiffeomorph.trans

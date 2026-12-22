@@ -37,7 +37,6 @@ optimal value from below on the base feasible set.
 
 @[expose] public section
 
-
 universe u
 
 noncomputable section
@@ -95,27 +94,6 @@ lemma dualProjectedSubgradientPerturbationValue_le_of_mem
   refine ⟨hxX, ?_, by simp⟩
   intro i
   exact_mod_cast hxg i
-
-/-- every coordinate of a multiplier-space vector is bounded by its
-Euclidean norm. -/
-lemma abs_coord_le_norm (u : Λ) (i : Fin m) :
-    |u i| ≤ ‖u‖ := by
-  have hsq :
-      ‖u i‖ ^ (2 : ℕ) ≤ ‖u‖ ^ (2 : ℕ) := by
-    have hnorm_sq :
-        ‖u‖ ^ (2 : ℕ) = ∑ j : Fin m, ‖u j‖ ^ (2 : ℕ) := by
-      simpa using (PiLp.norm_sq_eq_of_L2 (fun _ : Fin m ↦ ℝ) u)
-    have hterm :
-        ‖u i‖ ^ (2 : ℕ) ≤ ∑ j : Fin m, ‖u j‖ ^ (2 : ℕ) := by
-      exact Finset.single_le_sum
-        (fun j _ ↦ sq_nonneg ‖u j‖)
-        (Finset.mem_univ i)
-    calc
-      ‖u i‖ ^ (2 : ℕ) ≤ ∑ j : Fin m, ‖u j‖ ^ (2 : ℕ) := hterm
-      _ = ‖u‖ ^ (2 : ℕ) := by rw [← hnorm_sq]
-  -- Compare nonnegative norms through their squares.
-  rw [sq_le_sq, abs_of_nonneg (norm_nonneg (u i)), abs_of_nonneg (norm_nonneg u)] at hsq
-  simpa [Real.norm_eq_abs] using hsq
 
 /-- a linear functional on the multiplier space is determined by its
 values on the standard coordinate vectors, so the induced coefficient vector represents the
@@ -302,7 +280,7 @@ lemma zero_mem_intrinsicInterior_effectiveDomain
           hxBar (fun i ↦ Fin.elim0 i)
       exact lt_of_le_of_lt hfinite (by simp)
     -- Local instance justification (proof-local temporary data): positivity of the finite index type is needed only inside this interior proof branch.
-    · letI : NeZero m := ⟨hm⟩
+    · let : NeZero m := ⟨hm⟩
       let slackSet : Finset ℝ := (Finset.univ).image fun i : Fin m ↦ -g i xBar
       let ε : ℝ := slackSet.min' (Finset.univ_nonempty.image fun i : Fin m ↦ -g i xBar) / 2
       have hε_pos : 0 < ε := by
@@ -324,7 +302,8 @@ lemma zero_mem_intrinsicInterior_effectiveDomain
         simpa [Metric.mem_ball, dist_eq_norm] using hu
       have hu_coord : ∀ i : Fin m, -ε < u i := by
         intro i
-        have hcoord_le : |u i| ≤ ‖u‖ := abs_coord_le_norm u i
+        have hcoord_le : |u i| ≤ ‖u‖ := by
+          simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le u i
         have hcoord_lt : |u i| < ε := lt_of_le_of_lt hcoord_le hu_norm
         have hneg_abs_lt : -ε < -|u i| := by
           linarith
@@ -382,8 +361,8 @@ lemma multiplier_mem_feasible_of_mem_subdifferential_zero
         intro j
         by_cases hji : j = i
         · subst hji
-          simp [dualProjectedSubgradientBasisVector]
-        · simp [dualProjectedSubgradientBasisVector, hji]
+          simp
+        · simp [hji]
   have hsub :
       dualProjectedSubgradientPerturbationValue X f g (dualProjectedSubgradientBasisVector i) ≥
         dualProjectedSubgradientPerturbationValue X f g 0 +

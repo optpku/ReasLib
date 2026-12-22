@@ -58,10 +58,6 @@ structure Tower where
 
 namespace Tower
 
-/-- The base comparison of a sequential Postnikov tower is canonically an isomorphism. -/
-theorem toX_zero_isIso (T : Tower D) : IsIso (T.toX 0) :=
-  T.base
-
 /-- The base comparison identifies the auxiliary object `Y₀` with the row object `X₀`. -/
 def baseIso (T : Tower D) : T.Y 0 ≅ T.X 0 :=
   @asIso _ _ _ _ (T.toX 0) T.base

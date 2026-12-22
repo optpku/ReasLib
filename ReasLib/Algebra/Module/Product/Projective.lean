@@ -61,12 +61,12 @@ private theorem left_of_product (M : Type w) [AddCommMonoid M] [Module (R × S) 
     [Module.Projective (R × S) M] :
     Module.Projective R (leftSubmodule R S M) := by
   let L := leftSubmodule R S M
-  letI : Module.Projective (R × S) L :=
+  let : Module.Projective (R × S) L :=
     Module.Projective.of_split L.subtype (leftFactorProjection R S M)
       (leftFactorProjection_comp_subtype R S M)
   apply Module.Projective.of_lifting_property''
   intro f hf
-  letI : Module (R × S) (L →₀ R) := Module.compHom (L →₀ R) (RingHom.fst R S)
+  let : Module (R × S) (L →₀ R) := Module.compHom (L →₀ R) (RingHom.fst R S)
   let fProd : (L →₀ R) →ₗ[R × S] L :=
     { toFun := f
       map_add' := f.map_add
@@ -98,12 +98,12 @@ private theorem right_of_product (M : Type w) [AddCommMonoid M] [Module (R × S)
     [Module.Projective (R × S) M] :
     Module.Projective S (rightSubmodule R S M) := by
   let Q := rightSubmodule R S M
-  letI : Module.Projective (R × S) Q :=
+  let : Module.Projective (R × S) Q :=
     Module.Projective.of_split Q.subtype (rightFactorProjection R S M)
       (rightFactorProjection_comp_subtype R S M)
   apply Module.Projective.of_lifting_property''
   intro f hf
-  letI : Module (R × S) (Q →₀ S) := Module.compHom (Q →₀ S) (RingHom.snd R S)
+  let : Module (R × S) (Q →₀ S) := Module.compHom (Q →₀ S) (RingHom.snd R S)
   let fProd : (Q →₀ S) →ₗ[R × S] Q :=
     { toFun := f
       map_add' := f.map_add
@@ -230,14 +230,14 @@ theorem product_iff (M : Type w) [AddCommMonoid M] [Module (R × S) M] :
         Module.Projective S (Module.Product.rightSubmodule R S M) := by
   constructor
   · intro hM
-    letI : Module.Projective (R × S) M := hM
+    let : Module.Projective (R × S) M := hM
     exact ⟨left_of_product R S M, right_of_product R S M⟩
   · rintro ⟨hL, hQ⟩
-    letI : Module.Projective R (leftSubmodule R S M) := hL
-    letI : Module.Projective S (rightSubmodule R S M) := hQ
-    letI : Module.Projective (R × S) (leftSubmodule R S M) := product_left_of_left R S M
-    letI : Module.Projective (R × S) (rightSubmodule R S M) := product_right_of_right R S M
-    letI : Module.Projective (R × S)
+    let : Module.Projective R (leftSubmodule R S M) := hL
+    let : Module.Projective S (rightSubmodule R S M) := hQ
+    let : Module.Projective (R × S) (leftSubmodule R S M) := product_left_of_left R S M
+    let : Module.Projective (R × S) (rightSubmodule R S M) := product_right_of_right R S M
+    let : Module.Projective (R × S)
         (leftSubmodule R S M × rightSubmodule R S M) := inferInstance
     exact Module.Projective.of_equiv' (factorLinearEquiv R S M).symm
 

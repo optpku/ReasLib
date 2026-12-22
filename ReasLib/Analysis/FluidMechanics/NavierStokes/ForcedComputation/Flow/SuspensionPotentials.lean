@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/SuspensionPotentials.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.PartialDerivatives
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.ForceMean
 
 namespace OAI
@@ -14,9 +15,6 @@ noncomputable section
 namespace ForcedComputation
 open ShearFlows Set MeasureTheory Filter
 open scoped ContDiff Topology
-
-def scalarD (j : Fin 3) (H : Space → ℝ) (x : Space) : ℝ :=
-  fderiv ℝ H x (basis j)
 
 theorem scalarD_smooth (j : Fin 3) {H : Space → ℝ} (hH : ContDiff ℝ ∞ H) :
     ContDiff ℝ ∞ (scalarD j H) :=
@@ -30,7 +28,7 @@ theorem scalarD_comm (i j : Fin 3) {H : Space → ℝ} (hH : ContDiff ℝ ∞ H)
   exact hH.contDiffAt.isSymmSndFDerivAt (by simp) _ _
 
 def potentialSuspension (H G : Space → ℝ) (x : Space) : Space :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   ![scalarD 1 H x, -scalarD 0 H x, scalarD 0 G x]
 
 theorem potentialSuspension_smooth {H G : Space → ℝ}

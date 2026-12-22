@@ -99,6 +99,7 @@ private theorem reverseSlice_second_eq_inner_hessian
     _ = inner ℝ u (hessian f x u) := by
           simp
 
+omit [CompleteSpace E] in
 /-- Composing a `C³` ambient function with the reverse affine ray
 through `x` keeps `C³` regularity on every short closed reverse interval. -/
 private theorem contDiffOn_reverseSlice_Icc

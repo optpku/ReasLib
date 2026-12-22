@@ -17,7 +17,7 @@ open ShearFlows
 open scoped ContDiff BigOperators
 
 def triangularLift (a : Plane → Plane) (w : Plane → ℝ) (x : Space) : Space :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   planeInclusion (a (horizontalLinear x)) + w (horizontalLinear x) • basis 2
 
 theorem horizontalLinear_eq (x : Space) : horizontalLinear x = horizontal x := by

@@ -24,6 +24,14 @@ open scoped BigOperators
 
 namespace ENat
 
+/- From the NR-LALM restart estimates in https://github.com/optpku/ReasBook. -/
+/-- For a finite count the fallback value of `untopD` is immaterial. -/
+theorem untopD_eq_untop (a : ℕ∞) (d : ℕ) (ha : a ≠ ⊤) :
+    a.untopD d = a.untop ha := by
+  cases a using ENat.recTopCoe with
+  | top => exact False.elim (ha rfl)
+  | coe k => rfl
+
 /-- Sum of the natural costs at indices below a finite extended-natural count.
 An infinite count gives `⊤`, including when every cost is zero. -/
 @[expose] noncomputable def prefixSum (count : ℕ∞) (cost : ℕ → ℕ) : ℕ∞ :=

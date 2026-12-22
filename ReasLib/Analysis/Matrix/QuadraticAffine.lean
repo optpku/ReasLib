@@ -26,7 +26,6 @@ import Mathlib.Analysis.Matrix.Hermitian
 import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel
@@ -108,7 +107,7 @@ public lemma rewrittenQuadraticObjective_completeSquare
   have hcross₁ : dotProduct x (A *ᵥ xStar) = dotProduct (y - b) x := by
     calc
       dotProduct x (A *ᵥ xStar) = dotProduct x (y - b) := by
-        simpa [hxStar]
+        simp [hxStar]
       _ = dotProduct (y - b) x := by
         rw [dotProduct_comm]
   have hcross₂ : dotProduct xStar (A *ᵥ x) = dotProduct (y - b) x := by
@@ -116,7 +115,7 @@ public lemma rewrittenQuadraticObjective_completeSquare
   have hself : dotProduct xStar (A *ᵥ xStar) = dotProduct (y - b) xStar := by
     calc
       dotProduct xStar (A *ᵥ xStar) = dotProduct xStar (y - b) := by
-        simpa [hxStar]
+        simp [hxStar]
       _ = dotProduct (y - b) xStar := by
         rw [dotProduct_comm]
   have hexpand :
@@ -293,13 +292,13 @@ private theorem quadratic_affine_function_coordinate_hasFDerivAt
           ((dotProductContinuousBilin.precompR (ι → ℝ) x A.mulVecLin.toContinuousLinearMap) +
             (dotProductContinuousBilin.precompL (ι → ℝ) (ContinuousLinearMap.id ℝ (ι → ℝ)) (A *ᵥ x)))) x := by
     -- Scaling by `1 / 2` preserves the derivative and prepares the symmetry cancellation.
-    convert! hquadRaw.const_smul (1 / 2 : ℝ) using 1 <;> rfl
+    convert! hquadRaw.const_smul (1 / 2 : ℝ) using 1
   have hlin :
       HasFDerivAt (fun y : (ι → ℝ) ↦ dotProduct b y)
         (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)) x := by
     -- The linear term already is its own derivative.
     convert!
-      (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)).hasFDerivAt using 1 <;> rfl
+      (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ b)).hasFDerivAt using 1
   have hsum := (hquad.add hlin).add_const c
   have hsum' :
       HasFDerivAt
@@ -325,7 +324,7 @@ private theorem quadratic_affine_function_coordinate_hasFDerivAt
     ring
   rw [hderiv_eq] at hsum'
   -- The function side is exactly the coordinate quadratic-affine owner from Chapter 4.
-  convert! hsum' using 1 <;> rfl
+  convert! hsum' using 1
 
 -- Proof sketch: compose the coordinate derivative formula with `WithLp.ofLp`; the composite
 -- functional is precisely the Chapter 1 pairing owner `lpPairingDual`.
@@ -417,7 +416,7 @@ theorem quadratic_affine_function_on_lp_is_l_smooth_on_opNorm
       rfl
     calc
       ‖A.toLpLin p q (x - y)‖ ≤ ‖A.toLpLin p q‖ * ‖x - y‖ := by
-        convert! (A.toLpLin p q).toContinuousLinearMap.le_opNorm (x - y) using 1 <;> rfl
+        convert! (A.toLpLin p q).toContinuousLinearMap.le_opNorm (x - y) using 1
       _ = (Real.toNNReal ‖A‖[p,q] : ℝ) * ‖x - y‖ := by
         rw [hOp]
 -- Proof sketch: evaluate any smoothness inequality on a unit-ball maximizer of `A.toLpLin p q`;
@@ -432,7 +431,7 @@ private theorem quadratic_affine_function_on_lp_opNorm_le_of_is_l_smooth_on
     (hL : is_l_smooth_on (quadratic_affine_function_on_lp p A b c) Set.univ L) :
     Real.toNNReal ‖A‖[p,q] ≤ L := by
   -- Local instance justification (proof-local temporary data): norm attainment uses finite-dimensionality of the transported WithLp space.
-  letI : FiniteDimensional ℝ (WithLp p (ι → ℝ)) :=
+  let : FiniteDimensional ℝ (WithLp p (ι → ℝ)) :=
     (PiLp.continuousLinearEquiv p ℝ (fun _ : ι ↦ ℝ)).toLinearEquiv.symm.finiteDimensional
   obtain ⟨xStar, hxStar_unit, hxStar_value⟩ := LinearMap.exists_norm_le_one_eq_norm (A.toLpLin p q)
   rw [is_l_smooth_on_iff] at hL
@@ -564,7 +563,7 @@ theorem hasGradientAt_quadraticObjective
         InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) (Matrix.toEuclideanLin G x) +
           (InnerProductSpace.toDual ℝ (EuclideanSpace ℝ ι) b + 0) := by
     ext y
-    simp [InnerProductSpace.toDual_apply_apply, add_assoc, add_left_comm, add_comm]
+    simp [InnerProductSpace.toDual_apply_apply, add_comm]
   rw [hFun, hDeriv]
   exact hQuadratic.add (hLinear.add (hasFDerivAt_const c x))
 
@@ -615,8 +614,7 @@ theorem quadraticObjective_eq_at_reference_add_gradient_displacement
     simpa [hG.eq] using Matrix.dotProduct_transpose_mulVec G x s
   -- Expand `f (x + s)` directly and collapse the symmetric cross terms.
   rw [quadraticObjective_apply, quadraticObjective_apply, gradient_quadraticObjective G b c hG x]
-  simp [dotProduct_add, dotProduct_comm, add_assoc, add_left_comm, add_comm, mul_add, add_mul,
-    hcross]
+  simp [dotProduct_add, dotProduct_comm, add_assoc, add_left_comm, add_comm, mul_add, hcross]
   ring
 
 /-- The total inverse candidate for the affine quadratic with linear coefficient `b`

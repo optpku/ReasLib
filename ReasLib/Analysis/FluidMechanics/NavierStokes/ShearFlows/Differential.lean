@@ -88,8 +88,8 @@ theorem selectTwo_basis {j k l : Fin 3} (hj : l ≠ j) (hk : l ≠ k) :
 def sevenFields {n : ℕ} (p q : Fin n → Plane) (lam z : Fin n → ℝ) (z₀ : ℝ)
     (Am Ap : Fin n → Plane → ℝ) (Z gx gy : Fin n → ℝ → ℝ) :
     Fin 7 → Space → Space :=
-  letI := neZeroTwo
-  letI := neZeroThree
+  letI := Numerals.neZeroTwo
+  letI := Numerals.neZeroThree
   ![transverseSum (selectTwo 0 1) (fun i X => (z i - z₀) * Am i X) (fun _ => basis 2),
     transverseSum (selectTwo 0 2) (fun i X => (-lam i) * Z i (X 1) * gx i (X 0))
       (fun _ => basis 1),

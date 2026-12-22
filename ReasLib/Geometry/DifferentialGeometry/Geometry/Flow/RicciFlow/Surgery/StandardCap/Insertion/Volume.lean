@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Insertion.MetricVolume
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Insertion.MetricDomination
 
 set_option autoImplicit false
 
@@ -38,17 +39,6 @@ private local instance {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQu
 private local instance {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
 private local instance {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩
-
-private theorem cap_volume_scale_factor (Q : ℝ) (hQ : 0 < Q) :
-    ENNReal.ofReal (Real.sqrt Q⁻¹) ^ 3 = ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
-  rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _) 3]
-  congr 1
-  calc
-    (Real.sqrt Q⁻¹) ^ 3 = (Q⁻¹ ^ (1 / 2 : ℝ)) ^ (3 : ℕ) := by rw [Real.sqrt_eq_rpow]
-    _ = Q⁻¹ ^ ((1 / 2 : ℝ) * 3) :=
-      (Real.rpow_mul_natCast (inv_nonneg.mpr hQ.le) _ 3).symm
-    _ = Q ^ (-((1 / 2 : ℝ) * 3)) := (Real.rpow_neg_eq_inv_rpow Q _).symm
-    _ = Q ^ (-3 / 2 : ℝ) := by congr 1; ring
 
 private theorem cap_volume_coefficient_le {Q Qloc : ℝ}
     (hQ : 0 < Q) (hlocal : Q / 2 ≤ Qloc) :
@@ -93,7 +83,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
   intro δ hδ hle k E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d D m ε w
   obtain ⟨hAB, hv⟩ := hvolume δ hδ hle
   have hvol := hv k g x₀ d.oriented
-  rw [cap_volume_scale_factor _ d.scalar_pos] at hvol
+  rw [Internal.volume_scale_factor _ d.scalar_pos] at hvol
   rw [w.properties.outMetric_eq, w.properties.capMap_eq, w.properties.capInclusion_eq]
   have hfactor :
       ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *

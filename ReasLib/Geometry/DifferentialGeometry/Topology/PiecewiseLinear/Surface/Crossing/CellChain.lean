@@ -27,16 +27,16 @@ structure CrossingCellChain (R Γ : Geometry.SimplicialComplex ℝ E) (A B N : S
   centerInterior : ∀ k, (face k).centroid ℝ id ∈
     interior (derivedNeighborhoodCell R (face k)).space
   cellInside : ∀ k, (derivedNeighborhoodCell R (face k)).space ⊆ N
-  capMatch : ∀ k < count, cellMap k '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-    cellMap (k + 1) '' (spliceSquare ×ˢ ({0} : Set ℝ))
-  capClose : cellMap count '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-    cellMap 0 '' (spliceSquare ×ˢ ({0} : Set ℝ))
+  capMatch : ∀ k < count, cellMap k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+    cellMap (k + 1) '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ))
+  capClose : cellMap count '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+    cellMap 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ))
   adjacent : ∀ k < count, (derivedNeighborhoodCell R (face k)).space ∩
     (derivedNeighborhoodCell R (face (k + 1))).space =
-      cellMap k '' (spliceSquare ×ˢ ({1} : Set ℝ))
+      cellMap k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ))
   closing : (derivedNeighborhoodCell R (face count)).space ∩
     (derivedNeighborhoodCell R (face 0)).space =
-      cellMap 0 '' (spliceSquare ×ˢ ({0} : Set ℝ))
+      cellMap 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ))
   farDisjoint : ∀ j k, j + 1 < k → k ≤ count → (j ≠ 0 ∨ k ≠ count) →
     Disjoint (derivedNeighborhoodCell R (face j)).space (derivedNeighborhoodCell R (face k)).space
   cellCover : (⋃ k ≤ count, (derivedNeighborhoodCell R (face k)).space) =
@@ -94,8 +94,8 @@ theorem exists_crossing_cell_chain_of_chart_cover [FiniteDimensional ℝ E]
       G (0, 1 / 2) = (s k).centroid ℝ id ∧
       G '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) =
         (derivedNeighborhoodCell R (s k)).space ∩ Γ.space ∧
-      G '' (spliceSquare ×ˢ ({0} : Set ℝ)) = D₀ k ∧
-      G '' (spliceSquare ×ˢ ({1} : Set ℝ)) = D₁ k ∧
+      G '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) = D₀ k ∧
+      G '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) = D₁ k ∧
       G '' ((segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 0) ×ˢ Icc (0 : ℝ) 1) ∪
         (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 2) ×ˢ Icc (0 : ℝ) 1)) =
           (derivedNeighborhoodCell R (s k)).space ∩ A ∧

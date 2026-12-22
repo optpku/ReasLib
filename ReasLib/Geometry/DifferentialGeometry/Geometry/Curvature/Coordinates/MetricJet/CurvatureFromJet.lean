@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Algebra.BigOperators.BoundedSum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
@@ -12,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotange
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelBounds
 
 noncomputable section
 
@@ -35,14 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-open DifferentialGeometry.Integral.DivergenceTheorem in
-private theorem extChartAt_center_mem_interior (α : M) :
-    extChartAt I α α ∈ interior (extChartAt I α).target :=
-  extChartAt_target_subset_interior_of_boundaryless (I := I) α
-    ((extChartAt I α).map_source (mem_extChartAt_source α))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem chartRiemannCLM_centeredChartBasis_eq_jet
@@ -71,7 +65,8 @@ theorem chartRiemannCLM_centeredChartBasis_eq_jet
     Finsupp.smul_apply]
   simp only [smul_eq_mul, ite_mul, mul_ite, mul_one, mul_zero, one_mul, zero_mul,
     Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  exact chartRiemann_eq_jet (I := I) g α (extChartAt_center_mem_interior (I := I) α)
+  exact chartRiemann_eq_jet (I := I) g α
+    (Integral.DivergenceTheorem.Internal.extChartAt_center_mem_interior (I := I) α)
     hG hG1 hG2 k i j l'
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
@@ -114,22 +109,6 @@ theorem metricRm04StandardAt_centeredChartBasis_eq_jet
     ← DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber_center (I := I) α l']
   ring
 
-private theorem abs_fin_sum_le (n : ℕ) {f : Fin n → ℝ} {C : ℝ} (h : ∀ i, |f i| ≤ C) :
-    |∑ i, f i| ≤ (n : ℝ) * C := by
-  calc
-    |∑ i, f i| ≤ ∑ i, |f i| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _i : Fin n, C := Finset.sum_le_sum fun i _ => h i
-    _ = (n : ℝ) * C := by
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
-private theorem abs_sub_le_abs_add (a b : ℝ) : |a - b| ≤ |a| + |b| := by
-  simpa [sub_eq_add_neg] using abs_add_le a (-b)
-
-private theorem abs_add_sub_le (a b c : ℝ) : |a + b - c| ≤ |a| + |b| + |c| := by
-  have h1 : |a + b - c| ≤ |a + b| + |c| := abs_sub_le_abs_add (a + b) c
-  have h2 : |a + b| ≤ |a| + |b| := abs_add_le a b
-  linarith
-
 private theorem abs_jetChristoffel_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (b : Fin n → E) {p : Analysis.MatJet E n} {C1 K : ℝ}
     (h1 : ∀ (i l m : Fin n), |p.2.1 (b i) l m| ≤ C1)
@@ -143,13 +122,13 @@ private theorem abs_jetChristoffel_le {n : ℕ} {E : Type*} [NormedAddCommGroup 
       |∑ l : Fin n, (Matrix.of p.1)⁻¹ k l *
           (p.2.1 (b i) l j + p.2.1 (b j) l i - p.2.1 (b l) i j)| ≤
         (n : ℝ) * (K * (3 * C1)) :=
-    abs_fin_sum_le n (fun l => by
+    Fin.Internal.abs_sum_le_mul n (fun l => by
       rw [abs_mul]
       refine mul_le_mul (hK k l) ?_ (abs_nonneg _) hK0
       calc
         |p.2.1 (b i) l j + p.2.1 (b j) l i - p.2.1 (b l) i j|
             ≤ |p.2.1 (b i) l j| + |p.2.1 (b j) l i| + |p.2.1 (b l) i j| :=
-              abs_add_sub_le _ _ _
+              Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le _ _ _
         _ ≤ C1 + C1 + C1 := by linarith [h1 i l j, h1 j l i, h1 l i j]
         _ = 3 * C1 := by ring)
   calc
@@ -175,7 +154,7 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
   classical
   have htri1 : ∀ l : Fin n, |p.2.1 (b i) l j + p.2.1 (b j) l i - p.2.1 (b l) i j| ≤ 3 * C1 := by
     intro l
-    refine le_trans (abs_add_sub_le _ _ _) ?_
+    refine le_trans (Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le _ _ _) ?_
     have := h1 i l j
     have := h1 j l i
     have := h1 l i j
@@ -183,7 +162,7 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
   have htri2 : ∀ l : Fin n, |p.2.2 (b m) (b i) l j + p.2.2 (b m) (b j) l i
       - p.2.2 (b m) (b l) i j| ≤ 3 * C2 := by
     intro l
-    refine le_trans (abs_add_sub_le _ _ _) ?_
+    refine le_trans (Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le _ _ _) ?_
     have := h2 m i l j
     have := h2 m j l i
     have := h2 m l i j
@@ -193,8 +172,8 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
         (Matrix.of p.1)⁻¹ k a * (Matrix.of p.1)⁻¹ c l * p.2.1 (b m) a c| ≤
           (n : ℝ) *
             ((n : ℝ) * (K * (K * C1))) := fun l =>
-    abs_fin_sum_le n (fun a =>
-      abs_fin_sum_le n (fun c => by
+    Fin.Internal.abs_sum_le_mul n (fun a =>
+      Fin.Internal.abs_sum_le_mul n (fun c => by
         rw [abs_mul, abs_mul]
         refine le_trans (mul_le_mul (mul_le_mul (hK k a) (hK c l) (abs_nonneg _) hK0)
           (h1 m a c) (abs_nonneg _) (mul_nonneg hK0 hK0)) ?_
@@ -210,7 +189,7 @@ private theorem abs_jetChristoffelDeriv_le {n : ℕ} {E : Type*} [NormedAddCommG
       (n : ℝ) *
         ((n : ℝ) * ((n : ℝ) * (K * (K * C1))) * (3 * C1)
           + K * (3 * C2)) :=
-    abs_fin_sum_le n (fun l => by
+    Fin.Internal.abs_sum_le_mul n (fun l => by
       refine le_trans (abs_add_le _ _) (add_le_add ?_ ?_)
       · rw [abs_mul, abs_neg]
         refine le_trans (mul_le_mul (hfirst l) (htri1 l) (abs_nonneg _) ?_)
@@ -270,7 +249,7 @@ private theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
       (n : ℝ) *
         (2 * ((n : ℝ) * (K * (3 * C1)) *
           ((n : ℝ) * (K * (3 * C1))))) :=
-    abs_fin_sum_le n (fun m => by
+    Fin.Internal.abs_sum_le_mul n (fun m => by
       have hx : |Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m| ≤
           ((n : ℝ) * (K * (3 * C1))) *
             ((n : ℝ) * (K * (3 * C1))) := by
@@ -281,9 +260,11 @@ private theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
             ((n : ℝ) * (K * (3 * C1))) := by
         rw [abs_mul]
         exact mul_le_mul (hΓ k m l) (hΓ i j m) (abs_nonneg _) hGnn
-      linarith [abs_sub_le_abs_add
+      have hab := norm_sub_le
         (Analysis.jetChristoffel b p j m l * Analysis.jetChristoffel b p i k m)
-        (Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)])
+        (Analysis.jetChristoffel b p k m l * Analysis.jetChristoffel b p i j m)
+      simp only [Real.norm_eq_abs] at hab
+      linarith [hab])
   rw [Analysis.jetRiemann]
   calc
     |Analysis.jetChristoffelDeriv b p j i k l - Analysis.jetChristoffelDeriv b p k i j l
@@ -298,7 +279,7 @@ private theorem abs_jetRiemann_le {n : ℕ} {E : Type*} [NormedAddCommGroup E]
           + (n : ℝ) *
             (2 * ((n : ℝ) * (K * (3 * C1)) *
               ((n : ℝ) * (K * (3 * C1))))) :=
-          add_le_add (abs_sub_le_abs_add _ _) hS
+          add_le_add (norm_sub_le (_ : ℝ) _) hS
     _ ≤ ((n : ℝ) *
           ((n : ℝ) * ((n : ℝ) * (K * (K * C1))) * (3 * C1)
             + K * (3 * C2))
@@ -485,7 +466,7 @@ theorem abs_metricRm04StandardAt_centeredChartBasis_le_of_jetBounds
       (Module.finrank ℝ E : ℝ) *
         (C0 * Analysis.jetRiemannBound (Module.finrank ℝ E) C1 C2 K) := by
   have hmem : extChartAt I α α ∈ interior (extChartAt I α).target :=
-    extChartAt_center_mem_interior (I := I) α
+    Integral.DivergenceTheorem.Internal.extChartAt_center_mem_interior (I := I) α
   have hcdAt : ∀ w : E, w ∈ interior (extChartAt I α).target →
       ContDiffAt ℝ ∞ (chartGramPi (I := I) g α) w := by
     intro w hw

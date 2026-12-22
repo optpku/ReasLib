@@ -16,11 +16,6 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem normalize_pos_smul (z : E) {a : ℝ} (ha : 0 < a) :
-    ‖a • z‖⁻¹ • (a • z) = ‖z‖⁻¹ • z := by
-  rw [norm_smul, Real.norm_of_nonneg ha.le, mul_inv_rev, smul_smul,
-    mul_assoc, inv_mul_cancel₀ ha.ne', mul_one]
-
 theorem exists_affineCoordinate_closedBall (A : E ≃L[ℝ] F) (x : E) (y : F)
     {S : ℝ} (hS : 0 < S) :
     ∃ R > 0, MapsTo (fun z => y + A (z - x)) (closedBall x R) (closedBall y S) := by
@@ -125,7 +120,6 @@ theorem isolatedZero_affineCoordinate (A : E ≃L[ℝ] F) (x : E) (y : F)
     simp only [add_eq_left, A.map_eq_zero_iff, sub_eq_zero]
 
 variable {d : ℕ}
-
 
 theorem euclideanSphereDegree_linear_inverse
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1))) :

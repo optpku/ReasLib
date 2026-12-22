@@ -18,7 +18,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -42,11 +41,9 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in
-private lemma isOpen_interior_M : IsOpen (I.interior M) :=
+protected lemma Internal.isOpen_interior_M : IsOpen (I.interior M) :=
   I.isOpen_interior (M := M) (n := ∞)
     (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
-
-alias Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure := _root_.DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
 
 lemma tangentSectionAction_continuous_of_interior_support
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -184,7 +181,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     by_cases hx : x ∈ tsupport (divergenceGWithBoundary (I := I) g Y)
     · exact ((divergence_g_with_boundary_continuousOn_interior
         (I := I) g Y) x (hdiv_supp hx)).continuousAt
-          (isOpen_interior_M.mem_nhds (hdiv_supp hx))
+          (Internal.isOpen_interior_M.mem_nhds (hdiv_supp hx))
     · have hopen : IsOpen (tsupport (divergenceGWithBoundary (I := I) g Y))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have heq : divergenceGWithBoundary (I := I) g Y =ᶠ[𝓝 x]
@@ -194,7 +191,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
       exact continuousAt_const.congr heq.symm
   have hdiv_int : Integrable (divergenceGWithBoundary (I := I) g Y)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hdiv_cont (hasCompactSupport_divergence_g_with_boundary
         (I := I) g hprod)
   have hmul_int : Integrable
@@ -249,7 +246,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
   · exact hfc.mono' ((support_smoothSmul_subset_left (I := I) hf X).trans
       (subset_tsupport f))
   · exact (tsupport_smoothSmul_subset_left (I := I) hf X).trans hf_int
-  · exact Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+  · exact DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g (tangentSectionAction_continuous_of_interior_support
         (I := I) X hf hf_int) (hfc.mono' haction_support)
 
@@ -292,7 +289,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Internal.isOpen_interior_M.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -329,11 +326,11 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     exact h_eq_pointwise x
   have h_int_mul : Integrable (fun x : M => f x * divergenceGWithBoundary (I := I) g X x)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hMul_cont hMul_cs
   have h_int_act : Integrable (tangentSectionAction (I := I) X f)
       (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
+    DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
       (I := I) g hAct_cont hAct_cs
   have h_int_split :
       ∫ x, (f x * divergenceGWithBoundary (I := I) g X x +
@@ -362,7 +359,6 @@ private lemma tsupport_mul_subset_left (f h : M → ℝ) :
     by_contra hne'
     exact hne (subset_tsupport _ hne')
   exact hx (by rw [hf_zero, zero_mul])
-
 
 theorem integral_tangentSectionAction_mul_add_eq_neg_with_boundary
     [T2Space M] [SigmaCompactSpace M]

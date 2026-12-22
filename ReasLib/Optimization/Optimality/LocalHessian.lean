@@ -17,7 +17,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import ReasLib.Analysis.Calculus.Gradient.Hessian
 import ReasLib.Analysis.Calculus.Gradient.Optimality
 import ReasLib.Analysis.Calculus.LineMap
-import ReasLib.Optimization.LineSearch.Taylor
+import all ReasLib.Optimization.LineSearch.Taylor
 
 /-!
 # Local Hessian bounds for objective gaps and gradients
@@ -41,6 +41,7 @@ variable {Point : Type*} [NormedAddCommGroup Point] [InnerProductSpace ℝ Point
 
 variable (f : Point → ℝ) (xStar : Point) (ε : ℝ)
 
+omit [CompleteSpace Point] in
 /-- A point in `Metric.ball xStar ε` determines a whole
 segment from `xStar` that stays inside the same ball. -/
 private lemma segment_center_subset_ball
@@ -50,17 +51,6 @@ private lemma segment_center_subset_ball
   have hxStar : xStar ∈ Metric.ball xStar ε := Metric.mem_ball_self hε
   -- Convexity of the ball keeps the entire segment inside the neighborhood.
   exact (convex_ball xStar ε).segment_subset hxStar hx
-
-/-- The weight `1 - t` integrates to `1 / 2` on `[0, 1]`. -/
-private lemma integral_unitInterval_one_sub :
-    ∫ t in (0 : ℝ)..1, (1 - t) = (1 / 2 : ℝ) := by
-  have hconst : IntervalIntegrable (fun _ : ℝ ↦ (1 : ℝ)) MeasureTheory.volume 0 1 :=
-    continuous_const.intervalIntegrable 0 1
-  have hid : IntervalIntegrable (fun t : ℝ ↦ t) MeasureTheory.volume 0 1 :=
-    continuous_id.intervalIntegrable 0 1
-  -- Evaluate the affine weight integral by splitting it into the constant and identity parts.
-  rw [intervalIntegral.integral_sub hconst hid, intervalIntegral.integral_const, integral_id]
-  norm_num
 
 /-- The traced Hessian quadratic form along the unit segment is
 interval integrable. -/
@@ -298,7 +288,7 @@ theorem value_sub_ge_of_hessian_lower_bound
       ∫ t in (0 : ℝ)..1, (1 - t) * (m * ‖d‖ ^ 2) =
         (1 / 2 : ℝ) * m * ‖d‖ ^ 2 := by
     -- Pull out the constant quadratic factor and evaluate the scalar weight integral.
-    rw [intervalIntegral.integral_mul_const, integral_unitInterval_one_sub]
+    rw [intervalIntegral.integral_mul_const, LineSearch.unitIntervalIntegral_one_sub_eq_half]
     ring
   have hvalue_eq :
       f x - f xStar =
@@ -355,7 +345,7 @@ theorem value_sub_le_of_hessian_upper_bound
       ∫ t in (0 : ℝ)..1, (1 - t) * (M * ‖d‖ ^ 2) =
         (1 / 2 : ℝ) * M * ‖d‖ ^ 2 := by
     -- Pull out the constant quadratic factor and evaluate the scalar weight integral.
-    rw [intervalIntegral.integral_mul_const, integral_unitInterval_one_sub]
+    rw [intervalIntegral.integral_mul_const, LineSearch.unitIntervalIntegral_one_sub_eq_half]
     ring
   have hvalue_eq :
       f x - f xStar =

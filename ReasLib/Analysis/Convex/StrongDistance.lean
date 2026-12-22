@@ -37,7 +37,10 @@ bounded below everywhere by a fixed positive multiple of the coordinate `ℓ₁`
 @[mk_iff isStrongDistanceFunction_iff]
 class IsStrongDistanceFunction (h : EuclideanSpace ℝ (Fin m) → ℝ) : Prop where
   convexOn_univ : ConvexOn ℝ Set.univ h
+  /-- A strong distance function vanishes at the origin. -/
   map_zero : h 0 = 0
+  /-- A strong distance function dominates a positive multiple of the coordinate `ℓ₁` norm
+  uniformly on its domain. -/
   exists_pos_le_mul_l1Norm :
     ∃ δ : ℝ, 0 < δ ∧ ∀ c : EuclideanSpace ℝ (Fin m), δ * EuclideanSpace.l1Norm c ≤ h c
 
@@ -54,37 +57,25 @@ instance l1Norm : IsStrongDistanceFunction (EuclideanSpace.l1Norm :
   map_zero := by simp [EuclideanSpace.l1Norm_eq_sum_abs]
   exists_pos_le_mul_l1Norm := ⟨1, zero_lt_one, fun c ↦ by rw [one_mul]⟩
 
-/-- A strong distance function vanishes at the origin. -/
-theorem apply_zero (h : EuclideanSpace ℝ (Fin m) → ℝ) [hh : IsStrongDistanceFunction h] :
-    h 0 = 0 :=
-  hh.map_zero
-
-/-- A strong distance function dominates a positive multiple of the coordinate `ℓ₁` norm
-uniformly on its domain. -/
-theorem exists_pos_mul_l1Norm_le (h : EuclideanSpace ℝ (Fin m) → ℝ)
-    [hh : IsStrongDistanceFunction h] :
-    ∃ δ : ℝ, 0 < δ ∧ ∀ c : EuclideanSpace ℝ (Fin m), δ * EuclideanSpace.l1Norm c ≤ h c :=
-  hh.exists_pos_le_mul_l1Norm
-
 /-- A strong distance function vanishes exactly at the origin, by its uniform positive
 lower bound in terms of the coordinate `ℓ₁` norm. -/
 theorem apply_eq_zero_iff (h : EuclideanSpace ℝ (Fin m) → ℝ)
-    [IsStrongDistanceFunction h] {c : EuclideanSpace ℝ (Fin m)} : h c = 0 ↔ c = 0 := by
+    [hh : IsStrongDistanceFunction h] {c : EuclideanSpace ℝ (Fin m)} : h c = 0 ↔ c = 0 := by
   constructor
   · intro hc
-    obtain ⟨δ, hδ, hbound⟩ := exists_pos_mul_l1Norm_le h
+    obtain ⟨δ, hδ, hbound⟩ := hh.exists_pos_le_mul_l1Norm
     have hscaled : δ * EuclideanSpace.l1Norm c ≤ δ * 0 := by
       simpa only [hc, mul_zero] using hbound c
     have hnorm : ‖c‖ ≤ 0 :=
       (EuclideanSpace.norm_le_l1Seminorm c).trans (le_of_mul_le_mul_left hscaled hδ)
     exact norm_eq_zero.mp (le_antisymm hnorm (norm_nonneg c))
   · rintro rfl
-    exact apply_zero h
+    exact hh.map_zero
 
 /-- A strong distance function tends to `+∞` along the cocompact filter on real Euclidean space. -/
-theorem tendsto_atTop (h : EuclideanSpace ℝ (Fin m) → ℝ) [IsStrongDistanceFunction h] :
+theorem tendsto_atTop (h : EuclideanSpace ℝ (Fin m) → ℝ) [hh : IsStrongDistanceFunction h] :
     Tendsto h (cocompact (EuclideanSpace ℝ (Fin m))) Filter.atTop := by
-  obtain ⟨δ, hδ, hbound⟩ := exists_pos_mul_l1Norm_le h
+  obtain ⟨δ, hδ, hbound⟩ := hh.exists_pos_le_mul_l1Norm
   have hscaled :
       Tendsto (fun c : EuclideanSpace ℝ (Fin m) ↦ δ * EuclideanSpace.l1Norm c)
         (cocompact (EuclideanSpace ℝ (Fin m))) Filter.atTop :=
@@ -92,9 +83,9 @@ theorem tendsto_atTop (h : EuclideanSpace ℝ (Fin m) → ℝ) [IsStrongDistance
   exact Filter.tendsto_atTop_mono hbound hscaled
 
 /-- Multiplying a strong distance function by any real weight preserves its vanishing at zero. -/
-theorem mul_apply_zero (h : EuclideanSpace ℝ (Fin m) → ℝ) [IsStrongDistanceFunction h]
+theorem mul_apply_zero (h : EuclideanSpace ℝ (Fin m) → ℝ) [hh : IsStrongDistanceFunction h]
     (σ : ℝ) : (fun c : EuclideanSpace ℝ (Fin m) ↦ σ * h c) 0 = 0 := by
-  simp [apply_zero h]
+  simp [hh.map_zero]
 
 /-- Multiplying a strong distance function by a positive real weight preserves its divergence
 to `+∞` along the cocompact filter. -/

@@ -144,7 +144,7 @@ def pullbackOpenCover {S : Scheme.{u}} {F : AlgebraicSpace S} (𝒰 : ZariskiCov
   Scheme.Cover.mkOfCovers 𝒰.I₀
     (fun i ↦ ((𝒰.isOpenImmersion i).presheaf.rep.pullback a).left)
     (fun i ↦ ((𝒰.isOpenImmersion i).presheaf.rep.snd a).left) (by
-      letI := 𝒰.small
+      let := 𝒰.small
       let R := Sieve.overEquiv T (Presheaf.imageSieve 𝒰.coverSheafHom (yonedaEquiv a))
       have hs : R ∈ Scheme.fppfTopology T.left :=
         𝒰.covers.imageSieve_mem (yonedaEquiv a)

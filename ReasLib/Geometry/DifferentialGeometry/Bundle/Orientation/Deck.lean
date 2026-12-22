@@ -15,8 +15,7 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B F J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 attribute [local instance] orientationTopology
-local instance deckOrientationDiscrete : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
-
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 def orientationDeck (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n)
     (z : (orientationCore Z hdim).TotalSpace) : (orientationCore Z hdim).TotalSpace :=
@@ -36,7 +35,6 @@ theorem orientationDeck_ne_self (Z : VectorBundleCore ℝ B F J)
   have hh := congrArg (fun w : (orientationCore Z hdim).TotalSpace =>
     (w.snd : Orientation ℝ F (Fin n))) h
   exact Module.Ray.ne_neg_self z.snd hh.symm
-
 
 theorem orientationDeck_chart (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i : J) (z : (orientationCore Z hdim).TotalSpace) :

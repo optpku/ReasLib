@@ -47,13 +47,6 @@ theorem exists_isMorreyDisk_of_hasMinimalConformalSpanningDisk_of_areaDenseForWe
   exact ge_of_tendsto ht
     (Eventually.of_forall fun j => hmin (vj j) (hvj j).1 (hvj j).2)
 
-theorem exists_morrey_disk_of_minimalConformalSpanningDisk_of_areaDenseForWeakTraces
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M}
-    (h : HasMinimalConformalSpanningDisk g γ)
-    (hdensity : SmoothDisksAreAreaDenseForWeakTracesAt g γ) :
-    ∃ u : C(closedDisk, M), IsMorreyDisk g γ u :=
-  exists_isMorreyDisk_of_hasMinimalConformalSpanningDisk_of_areaDenseForWeakTraces h hdensity
-
 theorem hasMinimalConformalSpanningDisk_const (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (q : M) :
     HasMinimalConformalSpanningDisk g (ContinuousMap.const loopCircle q) :=
   HasMinimalConformalSpanningDisk.of_isMorreyDisk (isMorreyDisk_const g q)

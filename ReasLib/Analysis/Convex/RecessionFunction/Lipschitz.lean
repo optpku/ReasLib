@@ -137,7 +137,7 @@ lemma Function.recessionFunctionFiniteEverywhere_of_uniformContinuousOn_univ {n 
       exact (EReal.coe_le_coe_iff.2 (hdiff_bound x))
     have hne_top : Function.recessionFunction f y ≠ (⊤ : EReal) := by
       intro htop
-      have : (⊤ : EReal) ≤ ((N : ℝ) : EReal) := by simpa [htop] using hsup
+      have : (⊤ : EReal) ≤ ((N : ℝ) : EReal) := by simp [htop] at hsup
       have : ((N : ℝ) : EReal) = (⊤ : EReal) := top_le_iff.mp this
       exact (EReal.coe_ne_top (N : ℝ)) this
     exact ⟨(Function.recessionFunction f y).toReal,

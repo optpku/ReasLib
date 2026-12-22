@@ -20,34 +20,6 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Diverge
 open DifferentialGeometry.Tensor.Coordinates
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-private theorem continuousOn_of_uniform_time_sequences
-    {E F : Type*} [NormedAddCommGroup E] [LocallyCompactSpace E]
-    [NormedAddCommGroup F] {U : Set E} (hU : IsOpen U) {J : Set ℝ}
-    {f : ℝ → E → F}
-    (hspace : ∀ t ∈ J, ContinuousOn (f t) U)
-    (htime : ∀ t ∈ J, ∀ τ : ℕ → ℝ, (∀ n, τ n ∈ J) → Tendsto τ atTop (𝓝 t) →
-      ∀ K : Set E, IsCompact K → K ⊆ U →
-        TendstoUniformlyOn (fun n => f (τ n)) (f t) atTop K) :
-    ContinuousOn (fun q : ℝ × E => f q.1 q.2) (J ×ˢ U) := by
-  rintro ⟨t, y⟩ ⟨ht, hy⟩
-  rw [continuousWithinAt_iff_continuousAt_domRestrict _ (s := J ×ˢ U)
-    (x := (t, y)) ⟨ht, hy⟩]
-  apply tendsto_iff_seq_tendsto.mpr
-  intro q hq
-  have hval := continuous_subtype_val.continuousAt.tendsto.comp hq
-  have hτ : Tendsto (fun n => (q n).val.1) atTop (𝓝 t) :=
-    continuous_fst.continuousAt.tendsto.comp hval
-  have hyseq : Tendsto (fun n => (q n).val.2) atTop (𝓝 y) :=
-    continuous_snd.continuousAt.tendsto.comp hval
-  obtain ⟨K, hK, hyK, hKU⟩ := exists_compact_between isCompact_singleton hU
-    (singleton_subset_iff.mpr hy)
-  have hKnhds : K ∈ 𝓝 y := mem_of_superset
-    (isOpen_interior.mem_nhds (hyK (mem_singleton y))) interior_subset
-  have hunif := htime t ht (fun n => (q n).val.1)
-    (fun n => (q n).property.1) hτ K hK hKU
-  exact hunif.tendsto_comp ((hspace t ht y hy).mono hKU)
-    (tendsto_nhdsWithin_iff.mpr ⟨hyseq, hyseq.eventually hKnhds⟩)
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -79,7 +51,6 @@ private theorem mapCInfConvergence_scalarJetTrace
   exact mapCInfConvergence_chartJetOperator g g0 p
     (isOpen_extChartAt_target (I := I) p) (fun _ h => h) hgram
     scalarJetTrace scalarJetTrace_smooth
-
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_eq_scalarJetTrace
@@ -134,7 +105,7 @@ theorem solution_chartScalar_jets_continuousOn_carrier
   have hs (t : ℝ) : ContDiffOn ℝ ∞
       (scalarOnE (I := I) p (S.scalar t)) (extChartAt I p).target :=
     scalarOnE_contDiffOn (I := I) p (scalarSmoothOfSolution (I := I) S t)
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Internal.continuousOn_of_uniform_time_sequences hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r (scalarOnE (I := I) p (S.scalar t)) y)
   · intro t _ y hy
     exact ((hs t).contDiffAt (hW.mem_nhds hy)).continuousAt_iteratedFDeriv

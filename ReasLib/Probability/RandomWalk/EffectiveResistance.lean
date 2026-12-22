@@ -52,6 +52,7 @@ to infinity. -/
     (C : E → E → ℝ≥0∞) (P : E → ProbabilityMeasure Ω) (X : ℕ → Ω → E) (x : E) : ℝ≥0∞ :=
   (effectiveConductanceToInfinity C P X x)⁻¹
 
+omit [MeasurableSpace Ω] in
 private theorem escape_iff (X : ℕ → Ω → E) (x : E) (A : Set E) (ω : Ω) :
     hittingAfter X A 1 ω < hittingAfter X {x} 1 ω ↔
       ∃ n : ℕ, 0 < n ∧ X n ω ∈ A ∧ ∀ m : ℕ, 0 < m → m ≤ n → X m ω ≠ x := by
@@ -369,7 +370,7 @@ private theorem kernelPow_apply_eq_zero_of_singleton_zero
         -- `n`-step mass from `y` into `A` to a positive `(n + 1)`-step mass from `x`, so the
         -- induction hypothesis annihilates every row that contributes to the Chapman--Kolmogorov
         -- series.
-        simp [hxy, hy_zero]
+        simp [hy_zero]
 
 include realization in
 /-- Positive-time marginals assign zero mass to sets outside the
@@ -445,6 +446,7 @@ private theorem escapeToSetProbability_eq_inter_positiveTimeReachable
     _ ≤ μ ER + μ Bad := measure_union_le _ _
     _ = μ ER := by simp [hBad_zero]
 
+omit [IsRandomWalkWithWeights p C] in
 /-- `effectiveConductanceToInfinity` is the conductance factor times the
 infimum over complements of the inserted reachable-hull exhaustion stages. -/
 private theorem effectiveConductanceToInfinity_eq_iInf_reachableExhaustion :
@@ -676,7 +678,7 @@ private theorem finiteReturnWitness_uniformization
   by_cases hLempty : L = ∅
   · refine ⟨1, by simp, 1, by simp, ?_⟩
     intro y hy
-    simpa [hLempty] using hy
+    simp [hLempty] at hy
   · have hLne : L.Nonempty := Finset.nonempty_iff_ne_empty.mpr hLempty
     choose witnessTime hwitnessTime_pos hwitnessMass_pos using hL
     let time : E → ℕ := fun y ↦ if hy : y ∈ L then witnessTime y hy else 1
@@ -776,6 +778,7 @@ private theorem shiftedStayInFiniteReachableHull_measurable
   -- `K ∩ {x₁}ᶜ`, so the whole shifted event is a countable intersection of such slices.
   exact hXm (DiscreteMeasurableSpace.forall_measurableSet _)
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Enlarging the block index only strengthens the shifted finite-hull
 survival requirement. -/
 private theorem shiftedStayInFiniteReachableHull_antitone
@@ -790,6 +793,7 @@ private theorem shiftedStayInFiniteReachableHull_antitone
   -- horizon.
   exact hω m hm_pos (hm_le.trans hHorizon)
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Membership in the shifted survival event forces the state at the
 terminal time `1 + k * N` to lie in `K \\ {x₁}`. -/
 private theorem mem_shiftedStayInFiniteReachableHull_horizon
@@ -798,8 +802,9 @@ private theorem mem_shiftedStayInFiniteReachableHull_horizon
     X (1 + k * N) ω ∈ K ∧ X (1 + k * N) ω ≠ x₁ := by
   -- Proof comment: the horizon time itself is one of the positive times constrained by the
   -- shifted event definition.
-  exact hω (1 + k * N) (by simpa using Nat.succ_pos (k * N)) le_rfl
+  exact hω (1 + k * N) (by simp) le_rfl
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The event of staying forever in a finite hull while avoiding `x₁`
 is the decreasing intersection of the shifted survival events. -/
 private theorem stayInFiniteReachableHull_eq_iInter_shifted
@@ -810,8 +815,7 @@ private theorem stayInFiniteReachableHull_eq_iInter_shifted
   constructor
   · intro hω
     refine Set.mem_iInter.mpr ?_
-    intro k
-    intro m hm_pos hm_le
+    intro k m hm_pos hm_le
     -- Proof comment: a path that stays in `K` and avoids `x₁` at every positive time satisfies
     -- every bounded-horizon version of the same requirement.
     exact ⟨hω.1 m hm_pos, hω.2 m hm_pos⟩
@@ -1025,7 +1029,7 @@ private theorem shiftedStayInFiniteReachableHull_contracts_of_uniformReturn
         exact ⟨hω_horizon.2, hKfin.mem_toFinset.mpr hω_horizon.1⟩
       refine Set.mem_iUnion.2 ⟨X horizon ω, ?_⟩
       refine Set.mem_iUnion.2 ⟨hyL, ?_⟩
-      exact ⟨hω, by simp [Slice, horizon]⟩
+      exact ⟨hω, by simp [horizon]⟩
     · intro hω
       rcases Set.mem_iUnion.1 hω with ⟨y, hyω⟩
       rcases Set.mem_iUnion.1 hyω with ⟨hyL, hyω⟩
@@ -1088,8 +1092,7 @@ private theorem shiftedStayInFiniteReachableHull_contracts_of_uniformReturn
             rw [Nat.succ_mul, Nat.add_assoc]
       have htime_pos : 0 < horizon + m := by
         have hhor_pos : 0 < horizon := by
-          simpa [horizon, Nat.succ_eq_add_one, Nat.add_comm, Nat.add_left_comm,
-            Nat.add_assoc] using Nat.succ_pos (k * N)
+          simp [horizon, Nat.add_comm]
         exact lt_of_lt_of_le hhor_pos (Nat.le_add_right horizon m)
       have hωtime :
           X (horizon + m) ω ∈ K ∧ X (horizon + m) ω ≠ x₁ :=
@@ -1105,7 +1108,7 @@ private theorem shiftedStayInFiniteReachableHull_contracts_of_uniformReturn
       exact measure_inter_prefix_stateEvent_eq_mul_ennreal
         (p := p) (P := P) (X := X) (x := x₁) (y := y)
         (B := ({x₁} : Set E)ᶜ) (A := Slice y) (n := horizon) (m := m)
-        (by simpa using (measurableSet_singleton x₁).compl)
+        (by simp)
         (hSlice_hist y hyL) hSlice_sub
     have hcompl_le :
         (((discreteMatrixKernel p ^ m) y) ({x₁} : Set E)ᶜ) ≤ 1 - δ := by
@@ -1167,10 +1170,10 @@ private theorem stayInFiniteReachableHull_avoidStart_null
           by_contra hneq
           have hmem : X 1 ω ∈ hKfin.toFinset.erase x₁ := by
             exact Finset.mem_erase.mpr ⟨hneq, hKfin.mem_toFinset.mpr hX1K⟩
-          simpa [hLempty] using hmem
+          simp [hLempty] at hmem
         exact (hX1ne hX1eq).elim
       · simp
-    simpa [μ, Trap, hTrap_empty]
+    simp [Trap, hTrap_empty]
   · obtain ⟨N, hN, δ, hδ, huniform⟩ :=
       finiteReachableHull_uniformReturnData
         (p := p) (P := P) (X := X) (x₁ := x₁) (C := C) hKfin hx₁K hKsub

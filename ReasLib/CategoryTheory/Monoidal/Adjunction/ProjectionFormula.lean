@@ -583,7 +583,7 @@ invertible, so its natural isomorphism API needs no manually rebuilt instance. -
 @[stacks 0E8I "right projection formula natural transformation invertibility"]
 noncomputable instance projectionFormulaMateNatTrans_isIso [adj.ProjectionFormula] (X : C) :
     IsIso (adj.projectionFormulaMateNatTrans X) := by
-  haveI (Y : D) : IsIso ((adj.projectionFormulaMateNatTrans X).app Y) := by
+  have (Y : D) : IsIso ((adj.projectionFormulaMateNatTrans X).app Y) := by
     change IsIso (adj.projectionFormulaMate X Y)
     infer_instance
   exact NatIso.isIso_of_isIso_app _
@@ -908,7 +908,7 @@ invertible, so its natural isomorphism API needs no manually rebuilt instance. -
 @[stacks 0B53 "left projection formula natural transformation invertibility"]
 noncomputable instance leftProjectionFormulaMateNatTrans_isIso [adj.LeftProjectionFormula]
     (A : C) : IsIso (adj.leftProjectionFormulaMateNatTrans A) := by
-  haveI (X : D) : IsIso ((adj.leftProjectionFormulaMateNatTrans A).app X) := by
+  have (X : D) : IsIso ((adj.leftProjectionFormulaMateNatTrans A).app X) := by
     change IsIso (adj.leftProjectionFormulaMate X A)
     infer_instance
   exact NatIso.isIso_of_isIso_app _

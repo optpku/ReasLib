@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/RhoAlgorithms.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Algebra.Order.Ring.Abs
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.FlatBounds
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.EffectiveExp
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.RelativeForce
@@ -98,20 +99,6 @@ def rhoBound (n k : ℕ) : ℕ :=
   ∑ j ∈ Finset.range (rhoCoeffs n).length,
     ((rhoCoeffs n).getD j 0).natAbs * (j + k).factorial
 
-lemma primrec_sum_range_nat {α : Type*} [Primcodable α]
-    {f : α → ℕ → ℕ} (hf : Primrec₂ f) :
-    Primrec₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by
-  have hh : Primrec₂ (fun a n => Nat.rec (motive := fun _ => ℕ) 0
-      (fun j r => r + f a j) n) :=
-    Primrec.nat_rec (Primrec.const 0)
-      (Primrec.nat_add.comp (Primrec.snd.comp Primrec.snd)
-        (hf.comp Primrec.fst (Primrec.fst.comp Primrec.snd))).to₂
-  refine hh.of_eq ?_
-  intro a n
-  induction n with
-  | zero => simp
-  | succ n ih => simpa [Finset.sum_range_succ] using congrArg (fun r => r + f a n) ih
-
 lemma primrec_rhoBound : Primrec₂ rhoBound := by
   have hh : Primrec₂ (fun p : ℕ × ℕ => fun j =>
       ((rhoCoeffs p.1).getD j 0).natAbs * (j + p.2).factorial) :=
@@ -120,7 +107,7 @@ lemma primrec_rhoBound : Primrec₂ rhoBound := by
         (primrec_rhoCoeffs.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd))
       (Primrec.nat_factorial.comp (Primrec.nat_add.comp Primrec.snd
         (Primrec.snd.comp Primrec.fst)))
-  exact (primrec_sum_range_nat hh).comp Primrec.id
+  exact (Primrec₂.sum_range hh).comp Primrec.id
     (Primrec.list_length.comp (primrec_rhoCoeffs.comp Primrec.fst))
 
 lemma rhoBound_eq (n k : ℕ) : rhoBound n k = rhoWeight (rhoPolynomial n) k := by
@@ -159,18 +146,6 @@ lemma rhoPolyValue_cast (n : ℕ) (q : ℚ) :
     have hz : (rhoPolynomial n).coeff j = 0 := notMem_support_iff.mp hj
     simp [hz])).symm
 
-lemma rat_abs_le_num (q : ℚ) : |(q : ℝ)| ≤ q.num.natAbs := by
-  have hden : (1 : ℝ) ≤ q.den := by exact_mod_cast q.pos
-  have he : (q : ℝ) = (q.num : ℝ) / (q.den : ℝ) := by
-    exact_mod_cast (Rat.num_div_den q).symm
-  rw [he, abs_div, abs_of_pos (by positivity : (0 : ℝ) < q.den)]
-  have ha : ((q.num.natAbs : ℕ) : ℝ) = |(q.num : ℝ)| := by
-    simpa only [Int.cast_natCast, Int.cast_abs] using
-      congrArg (fun a : ℤ => (a : ℝ)) (Int.natCast_natAbs q.num)
-  rw [← ha]
-  exact (div_le_iff₀ (by positivity : (0 : ℝ) < q.den)).mpr
-    (le_mul_of_one_le_right (by positivity) hden)
-
 noncomputable def rhoApprox (n : ℕ) (q : ℚ) (p : ℕ) : ℚ :=
   if q ≤ 0 then 0 else
     rhoPolyValue n q⁻¹ * expApprox (-q⁻¹) (p + (rhoPolyValue n q⁻¹).num.natAbs)
@@ -197,7 +172,7 @@ lemma rhoApprox_spec (n : ℕ) (q : ℚ) (p : ℕ) :
     rw [hid, ← mul_sub, abs_mul]
     have he := expApprox_spec (-q⁻¹) (p + (rhoPolyValue n q⁻¹).num.natAbs)
     simp only [Rat.cast_neg, Rat.cast_inv] at he
-    exact (mul_le_mul (rat_abs_le_num _) he (abs_nonneg _) (by positivity)).trans
+    exact (mul_le_mul (Rat.abs_cast_le_natAbs_num _) he (abs_nonneg _) (by positivity)).trans
       (nat_mul_error_shift _ _)
 
 lemma rhoJet_lipschitz (n : ℕ) : LipschitzWith (rhoBound (n + 1) 0 : ℝ≥0) (rhoJet n) := by

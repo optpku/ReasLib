@@ -91,7 +91,7 @@ theorem eq_fract (f r : ℝ) :
   -- Rewrite the input as an integer translate of its fractional part and remove that translate by
   -- periodicity.
   have hr : r = (Int.floor r : ℝ) + Int.fract r := by
-    simpa [add_comm] using (Int.fract_add_floor r).symm
+    simp [add_comm]
   rw [hr]
   simpa [one_mul, add_comm, add_left_comm, add_assoc] using
     (periodic f).int_mul (Int.floor r) (Int.fract r)
@@ -224,7 +224,7 @@ theorem symmetry
     have hrewrite : (-Int.floor r : ℝ) + (-f - u) = -f - r := by
       dsimp [u]
       have hr' : r = Int.fract r + (Int.floor r : ℝ) := by
-        simpa [add_comm] using (Int.fract_add_floor r).symm
+        simp
       linarith
     calc
       discontinuousTwoSlope f (-f - r) = discontinuousTwoSlope f ((-Int.floor r : ℝ) + (-f - u)) := by
@@ -270,7 +270,7 @@ private theorem subadditive_on_Ico
           discontinuousTwoSlope f (u + v) = (u + v) / α := by
         simpa [α] using apply_left huv0 hsum1 hsum_break
       rw [huv_formula, hu_formula, hv_formula]
-      simpa [add_div]
+      simp [add_div]
     · -- Once the sum crosses the breakpoint, the right branch is dominated by the lower slope.
       have huv_formula :
           discontinuousTwoSlope f (u + v) = (u + v) / β := by
@@ -786,7 +786,7 @@ private theorem midpoint_right_anchor_values
     -- Additivity holds because `x`, `x`, and `x + x` all stay in the right-branch affine window.
     calc
       discontinuousTwoSlope f x + discontinuousTwoSlope f x = x / β + x / β := by
-        simpa [hπx_raw]
+        simp [hπx_raw]
       _ = (2 * x) / β := by
         field_simp [hβ_ne]
         ring
@@ -1889,7 +1889,7 @@ private theorem midpoint_eqOn_right_of_eqOn_core
       simpa [π, α] using hleft₁ (show α ∈ Set.Icc (0 : ℝ) (1 - f) by
         constructor
         · exact le_of_lt hα_pos
-        · simpa [α])
+        · simp [α])
     · -- Past the breakpoint, adding the first right-branch anchor `x = (2 - f) / 3` lands in the
       -- core window where equality is already known.
       have hu_gt : α < u := lt_of_le_of_ne hu.1 (Ne.symm hu_alpha)
@@ -1939,7 +1939,7 @@ private theorem midpoint_eqOn_right_of_eqOn_core
       simpa [π, α] using hleft₂ (show α ∈ Set.Icc (0 : ℝ) (1 - f) by
         constructor
         · exact le_of_lt hα_pos
-        · simpa [α])
+        · simp [α])
     · -- The same anchor-additivity transport works verbatim for the second midpoint component.
       have hu_gt : α < u := lt_of_le_of_ne hu.1 (Ne.symm hu_alpha)
       have hu_nonneg : 0 ≤ u := by

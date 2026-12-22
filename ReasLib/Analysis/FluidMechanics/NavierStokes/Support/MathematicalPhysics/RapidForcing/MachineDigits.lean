@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/RapidForcing/MachineDigits.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Data.Nat.BoundedSum
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.RapidForcing.Scales
 
 namespace OAI
@@ -10,11 +11,6 @@ namespace OAI
 open scoped BigOperators ENNReal Topology
 open Set MeasureTheory
 namespace RapidForcing
-
-lemma radix_pair_lt {S R q T : ℕ} (hq : q < S) (hT : T < R) :
-    q + S * T < S * R := by
-  have h := Nat.mul_le_mul_left S (Nat.succ_le_of_lt hT)
-  nlinarith
 
 lemma replace_digit_lt {A T p j z' : ℕ} (hA : 0 < A) (hT : T < A ^ p)
     (hj : j < p) (hz : z' < A) :
@@ -123,8 +119,8 @@ theorem nextDigit_lt (w : M.Input) {n k : ℕ}
         rw [← pow_succ']
         exact Nat.pow_le_pow_right d.one_le_A (by omega)
       exact lt_of_lt_of_le hmul hpow
-    have hinner := radix_pair_lt hhead htape
-    have houter := radix_pair_lt hq' hinner
+    have hinner := Nat.radix_pair_lt hhead htape
+    have houter := Nat.radix_pair_lt hq' hinner
     rw [d.capacity_eq]
     convert houter using 1 <;> ring
   · exact d.capacity_pos _

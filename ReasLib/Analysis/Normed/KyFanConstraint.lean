@@ -35,8 +35,6 @@ attains the maximum.
 
 @[expose] public section
 
-
-
 namespace ReasLibKyFanConstraint
 
 noncomputable section
@@ -48,8 +46,6 @@ open WithLp (ofLp)
 section
 
 variable {ι : Type*} [Fintype ι]
-
-
 
 variable (ι)
 
@@ -105,14 +101,6 @@ theorem eq_preimage_coordinateHyperplane_inter_box (k : ℕ) :
         exact EReal.coe_le_coe_iff.mp h1'
 
 end sum_of_k_largest_constraint_set
-
-/-- Compatibility alias for the capped-simplex hyperplane/box realization. -/
-theorem sum_of_k_largest_constraint_set_eq_preimage (k : ℕ) :
-    sum_of_k_largest_constraint_set ι k =
-      (ofLp ⁻¹'
-        (coordinateHyperplane (1 : ι → ℝ) k ∩
-          Box[(0 : ι → EReal), (1 : ι → EReal)]) : Set (EuclideanSpace ℝ ι)) :=
-  sum_of_k_largest_constraint_set.eq_preimage_coordinateHyperplane_inter_box (ι := ι) k
 
 -- Proof sketch: choose a subset of `ι` with cardinality `k` and take its indicator vector. The
 -- hypothesis `k ≤ Fintype.card ι` guarantees such a subset exists, and its indicator vector lies
@@ -277,7 +265,7 @@ private theorem ranked_coordinate_pairs_indices_nodup (x : (EuclideanSpace ℝ �
 private theorem ranked_coordinate_pairs_pos_lt (x : (EuclideanSpace ℝ ι)) (i : Fin (Fintype.card ι)) :
     i.1 < (ranked_coordinate_pairs x).length := by
   -- The ranked pair list has exactly one position for each coordinate.
-  simpa [ranked_coordinate_pairs_length] using i.2
+  simp [ranked_coordinate_pairs_length]
 
 /-- reinterpret a rank position as an index into the ranked pair list. -/
 private def ranked_coordinate_pairs_pos (x : (EuclideanSpace ℝ ι)) (i : Fin (Fintype.card ι)) :
@@ -775,7 +763,6 @@ theorem sum_of_k_largest_values_eq_support_function_constraint_set
     -- With the maximizing witness and the universal upper bound, the support function is exact.
     symm
     exact SupportFunction.support_function_eq_of_isGreatest_image _ _ hgreatest
-
 
 end
 

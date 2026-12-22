@@ -21,7 +21,6 @@ open scoped NNReal
 namespace DifferentialGeometry.Analysis
 
 open Classical in
-@[deprecated_arg hU _hU (since := "2026-12-15")]
 theorem _root_.LipschitzOnWith.piecewise_const_of_eq_on_frontier
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [PseudoMetricSpace F]
     {U K : Set E} {f : E → F} {c : F} {L : ℝ≥0}

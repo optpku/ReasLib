@@ -80,8 +80,8 @@ instance stageHom_isIso (K : CochainComplex A ℤ) (n : ℕ) :
         (a - 1) a (by omega)
       change (DerivedCategory.Q.obj (K.truncLE (a - 1))).IsLE (a - 1)
       infer_instance
-    letI := hg
-    haveI : IsIso ((t.truncGE a).map (DerivedCategory.Q.map (K.πTruncGE a))) := by
+    let := hg
+    have : IsIso ((t.truncGE a).map (DerivedCategory.Q.map (K.πTruncGE a))) := by
       rw [← K.g_shortComplexTruncLEX₃ToTruncGE (a - 1) a (by omega)]
       change IsIso ((t.truncGE a).map (DerivedCategory.Q.map
         ((K.shortComplexTruncLE (a - 1)).g ≫
@@ -104,7 +104,7 @@ instance stageHom_isIso (K : CochainComplex A ℤ) (n : ℕ) :
     rw [heq]
     exact inferInstanceAs (IsIso ((t.truncGE a).map (DerivedCategory.Q.map (K.πTruncGE a)) ≫
       inv ((t.truncGEπ a).app (DerivedCategory.Q.obj (K.truncGE a)))))
-  letI := hq (index (1 + n))
+  let := hq (index (1 + n))
   exact inferInstanceAs (IsIso (TruncGE.qHom K (index (1 + n)) ≫
     DerivedCategory.Q.map (indexIso K n).hom))
 
@@ -145,7 +145,7 @@ theorem stageHom_naturality (K : CochainComplex A ℤ) (n : ℕ) :
   have hq {a b : ℤ} (hab : a ≤ b) :
       (t.natTransTruncGEOfLE a b hab).app (DerivedCategory.Q.obj K) ≫ TruncGE.qHom K b =
         TruncGE.qHom K a ≫ DerivedCategory.Q.map (CochainComplex.truncGEMapOfLE K hab) := by
-    letI : (K.truncGE b).IsStrictlyGE a := (K.truncGE b).isStrictlyGE_of_ge a b hab
+    let : (K.truncGE b).IsStrictlyGE a := (K.truncGE b).isStrictlyGE_of_ge a b hab
     apply t.from_truncGE_obj_ext
     have hπ : K.πTruncGE a ≫ CochainComplex.truncGEMapOfLE K hab = K.πTruncGE b := by
       dsimp only [CochainComplex.truncGEMapOfLE]

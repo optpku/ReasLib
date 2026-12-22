@@ -69,10 +69,6 @@ theorem IsTopologicalSolidTorus.not_carriesFundamentalGroupOnto_of_subset_isPLCe
   rw [MonoidHom.comp_apply, Subsingleton.elim (FundamentalGroup.map iKD _ a) 1, map_one] at hcomp
   exact hcomp
 
-theorem IsAnnulusOn.ends_nonempty {M : Type*} [TopologicalSpace M] {A A₀ A₁ : Set M}
-    (hA : IsAnnulusOn A A₀ A₁) : A₀.Nonempty ∧ A₁.Nonempty :=
-  _root_.DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOn.boundaries_nonempty hA
-
 theorem IsAnnulusOn.image_of_continuousOn_injOn {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [T2Space Y] {A A₀ A₁ : Set X} {f : X → Y}
     (hA : IsAnnulusOn A A₀ A₁) (hf : ContinuousOn f A) (hinj : InjOn f A) :
@@ -187,7 +183,7 @@ theorem section34_piercing_ends_not_in_inner_cell
   have htor := (section34_tubes_are_topological_solid_tori hprep hpack e).2
   have hgen := section34_piercing_generators hprep hpack e
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hAa, -⟩ := hprep
-  obtain ⟨h₀, h₁⟩ := (hAa e).2.ends_nonempty
+  obtain ⟨h₀, h₁⟩ := (hAa e).2.boundaries_nonempty
   exact ⟨fun hsub => htor.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD hDT
       (h₀.image _) hsub hgen.1,
     fun hsub => htor.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD hDT

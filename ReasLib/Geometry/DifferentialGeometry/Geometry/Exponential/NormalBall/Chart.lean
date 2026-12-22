@@ -614,7 +614,7 @@ theorem koszul_vec_pair_le (g : SmoothRiemannianMetric I M) {p : M}
           ‖z - y‖ * ‖v‖ * ‖w‖ := by ring
 
 omit [FiniteDimensional ℝ E] in
-private theorem fderiv_eval3
+protected theorem _root_.DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.Internal.fderiv_eval3
     {G : E → E →L[Real] E →L[Real] Real} {q : E}
     (hG : DifferentiableAt Real (fderiv Real G) q)
     (d u v w : E) :
@@ -710,7 +710,7 @@ theorem koszul_vec_lip_on (g : SmoothRiemannianMetric I M) {p : M}
     have hFbound : ∀ q ∈ U, ‖fderiv Real F q‖ ≤ C := by
       intro q hq
       refine ContinuousLinearMap.opNorm_le_bound _ hC fun d ↦ ?_
-      rw [fderiv_eval3 (hdiffD q hq) d u a b]
+      rw [Internal.fderiv_eval3 (hdiffD q hq) d u a b]
       have hdu :
           iteratedFDeriv Real 2 G q (![d, u] : Fin 2 → E) =
             fderiv Real (fderiv Real G) q d u := by

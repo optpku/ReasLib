@@ -33,49 +33,38 @@ open scoped Gradient InnerProduct
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The Hessian operator at `x`, represented by `fderiv ℝ (gradient f) x`.
-It is the derivative of the gradient where the gradient is differentiable, and zero
-elsewhere by totalization of `fderiv`. -/
-abbrev hessianAt (f : E → ℝ) (x : E) : E →L[ℝ] E :=
-  fderiv ℝ (gradient f) x
-
-/-- The derivative-of-gradient view agrees with the continuous linear Hessian operator. -/
-theorem hessianAt_eq_hessian (f : E → ℝ) (x : E) :
-    hessianAt f x = hessian f x :=
-  (hessian_def f x).symm
-
-/-- The quadratic form associated to `hessianAt f x`. -/
+/-- The quadratic form associated to `hessian f x`. -/
 abbrev hessianQuadraticAt (f : E → ℝ) (x d : E) : ℝ :=
-  inner ℝ d (hessianAt f x d)
+  inner ℝ d (hessian f x d)
 
 /-- The direction-first Hessian quadratic value agrees with the real quadratic
 evaluation of the continuous linear Hessian operator. -/
 theorem hessianQuadraticAt_eq_reApplyInnerSelf (f : E → ℝ) (x d : E) :
     hessianQuadraticAt f x d = (hessian f x).reApplyInnerSelf d := by
   rw [ContinuousLinearMap.reApplyInnerSelf_apply, RCLike.re_to_real]
-  change inner ℝ d (hessianAt f x d) = inner ℝ (hessian f x d) d
-  rw [hessianAt_eq_hessian, real_inner_comm]
+  change inner ℝ d (hessian f x d) = inner ℝ (hessian f x d) d
+  rw [real_inner_comm]
 
 /-- The difference of two Hessian quadratic values in direction `y` is bounded by the
 operator-norm difference of the Hessians times `‖y‖²`. -/
 lemma abs_sub_hessianQuadraticAt_le
     (f : E → ℝ) (z₁ z₂ y : E) :
     |hessianQuadraticAt f z₁ y - hessianQuadraticAt f z₂ y| ≤
-      ‖hessianAt f z₁ - hessianAt f z₂‖ * ‖y‖ ^ (2 : ℕ) := by
+      ‖hessian f z₁ - hessian f z₂‖ * ‖y‖ ^ (2 : ℕ) := by
   -- Rewrite the difference as a single inner product against the Hessian difference.
   calc
     |hessianQuadraticAt f z₁ y - hessianQuadraticAt f z₂ y|
-        = |inner ℝ y ((hessianAt f z₁) y) - inner ℝ y ((hessianAt f z₂) y)| := by
+        = |inner ℝ y ((hessian f z₁) y) - inner ℝ y ((hessian f z₂) y)| := by
           simp [hessianQuadraticAt]
-    _ = |inner ℝ y ((hessianAt f z₁) y - (hessianAt f z₂) y)| := by
+    _ = |inner ℝ y ((hessian f z₁) y - (hessian f z₂) y)| := by
       rw [inner_sub_right]
-    _ = |inner ℝ y ((hessianAt f z₁ - hessianAt f z₂) y)| := by
+    _ = |inner ℝ y ((hessian f z₁ - hessian f z₂) y)| := by
       simp
-    _ ≤ ‖y‖ * ‖(hessianAt f z₁ - hessianAt f z₂) y‖ := by
+    _ ≤ ‖y‖ * ‖(hessian f z₁ - hessian f z₂) y‖ := by
       exact abs_real_inner_le_norm _ _
-    _ ≤ ‖y‖ * (‖hessianAt f z₁ - hessianAt f z₂‖ * ‖y‖) := by
+    _ ≤ ‖y‖ * (‖hessian f z₁ - hessian f z₂‖ * ‖y‖) := by
       exact mul_le_mul_of_nonneg_left (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
-    _ = ‖hessianAt f z₁ - hessianAt f z₂‖ * ‖y‖ ^ (2 : ℕ) := by
+    _ = ‖hessian f z₁ - hessian f z₂‖ * ‖y‖ ^ (2 : ℕ) := by
       ring
 
 /-- A point is indefinite when the Hessian quadratic form is strictly negative in
@@ -91,8 +80,8 @@ theorem IsIndefinitePoint.gradient_differentiableAt {f : E → ℝ} {x : E}
     (h : IsIndefinitePoint f x) :
     DifferentiableAt ℝ (gradient f) x := by
   by_contra hnot
-  have hhessian : hessianAt f x = 0 := by
-    simp [hessianAt, fderiv_zero_of_not_differentiableAt hnot]
+  have hhessian : hessian f x = 0 := by
+    simp [hessian_def, fderiv_zero_of_not_differentiableAt hnot]
   rcases h with ⟨d, hd⟩
   have hzero : hessianQuadraticAt f x d = 0 := by
     simp [hessianQuadraticAt, hhessian]
@@ -125,7 +114,7 @@ theorem IsNegativeCurvatureDirectionAt.isIndefinitePoint {f : E → ℝ} {x d : 
 
 /-- The quadratic form of a Hessian eigenvector is the eigenvalue times the squared norm. -/
 theorem hessianQuadraticAt_eq_mul_normSq_of_eigenvector
-    {f : E → ℝ} {x u : E} {μ : ℝ} (hu_eigen : hessianAt f x u = μ • u) :
+    {f : E → ℝ} {x u : E} {μ : ℝ} (hu_eigen : hessian f x u = μ • u) :
     hessianQuadraticAt f x u = μ * ‖u‖ ^ 2 := by
   calc
     hessianQuadraticAt f x u = inner ℝ u (μ • u) := by simp [hessianQuadraticAt, hu_eigen]
@@ -135,7 +124,7 @@ theorem hessianQuadraticAt_eq_mul_normSq_of_eigenvector
 /-- A negative Hessian eigenvector gives a negative curvature direction. -/
 theorem isNegativeCurvatureDirectionAt_of_negative_eigenvector
     {f : E → ℝ} {x u : E} {μ : ℝ}
-    (hμ : μ < 0) (hu_eigen : hessianAt f x u = μ • u) (hu_ne : u ≠ 0) :
+    (hμ : μ < 0) (hu_eigen : hessian f x u = μ • u) (hu_ne : u ≠ 0) :
     IsNegativeCurvatureDirectionAt f x u := by
   rw [isNegativeCurvatureDirectionAt_iff, hessianQuadraticAt_eq_mul_normSq_of_eigenvector hu_eigen]
   exact mul_neg_of_neg_of_pos hμ (pow_pos (norm_pos_iff.mpr hu_ne) 2)
@@ -143,7 +132,7 @@ theorem isNegativeCurvatureDirectionAt_of_negative_eigenvector
 /-- A negative Hessian eigenvalue makes the point indefinite in the quadratic-form sense. -/
 theorem isIndefinitePoint_of_hasNegativeEigenvalue
     {f : E → ℝ} {x : E} {μ : ℝ}
-    (hμ : μ < 0) (hμ_eigen : Module.End.HasEigenvalue (hessianAt f x).toLinearMap μ) :
+    (hμ : μ < 0) (hμ_eigen : Module.End.HasEigenvalue (hessian f x).toLinearMap μ) :
     IsIndefinitePoint f x := by
   rcases hμ_eigen.exists_hasEigenvector with ⟨u, hu⟩
   exact IsNegativeCurvatureDirectionAt.isIndefinitePoint

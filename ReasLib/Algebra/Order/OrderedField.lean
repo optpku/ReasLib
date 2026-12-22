@@ -63,7 +63,7 @@ public theorem orderedField_iff_isStrictOrderedRing [Field F] [LinearOrder F] :
       · exact (h.add_lt_add (z := c) hlt).le
       · simp [hEq]
     -- Local instance justification (proof-local temporary data): IsOrderedAddMonoid is constructed from the explicit OrderedFieldAxioms add_lt_add and is the `[IsOrderedAddMonoid R]` premise of `IsStrictOrderedRing.of_mul_pos`; keep it local.
-    letI : IsOrderedAddMonoid F :=
+    let : IsOrderedAddMonoid F :=
       { add_le_add_left := add_le_add_left
         add_le_add_right := by
           intro a b hab c
@@ -78,7 +78,7 @@ public theorem orderedField_iff_isStrictOrderedRing [Field F] [LinearOrder F] :
         have hpos : (0 : F) < (-1 : F) * (-1 : F) := h.mul_pos hneg hneg
         simpa using hpos
     -- Local instance justification (proof-local temporary data): ZeroLEOneClass derives from hzero_lt_one and is the `[ZeroLEOneClass R]` premise of `IsStrictOrderedRing.of_mul_pos`; keep it local.
-    letI : ZeroLEOneClass F := ⟨hzero_lt_one.le⟩
+    let : ZeroLEOneClass F := ⟨hzero_lt_one.le⟩
     refine IsStrictOrderedRing.of_mul_pos (R := F) (mul_pos := ?_)
     intro a b ha hb
     exact h.mul_pos ha hb

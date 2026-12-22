@@ -15,9 +15,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -140,52 +138,6 @@ theorem hsBlock_le_hsNorm_sq
         ∑ basisIdx : Fin j → Fin (Module.finrank ℝ E), F α IJ j basisIdx) α₀
   exact le_trans h_order (le_trans h_comp h_tsum)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem rawPull_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-        ∘ (extChartAt I α).symm
-        ∘ (toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have h_raw_smoothOn : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)
-      ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source (I := I) (M := M) g r s T α Idx Jdx
-  have h_raw_pull_contDiffOn :
-      ContDiffOn ℝ ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-    have h_extSymm : ContMDiffOn 𝓘(ℝ, E) I ∞
-        ((extChartAt I α).symm : E → M) (extChartAt I α).target :=
-      contMDiffOn_extChartAt_symm α
-    have h_comp_mdiff : ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-      refine h_raw_smoothOn.comp h_extSymm ?_
-      intro y hy
-      change (extChartAt I α).symm y ∈ (chartAt H α).source
-      rw [← extChartAt_source (I := I)]
-      exact (extChartAt I α).map_target hy
-    exact h_comp_mdiff.contDiffOn
-  have h_toEucl_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-    ContinuousLinearEquiv.contDiff _
-  have h_maps : Set.MapsTo ((toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α)
-      (extChartAt I α).target := by
-    intro y hy
-    rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_eq_preimage_symm
-      (I := I) (M := M)] at hy
-    exact hy
-  exact h_raw_pull_contDiffOn.comp h_toEucl_symm_smooth.contDiffOn h_maps
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem exists_global_smooth_eqOn_ball_of_rawPull
@@ -210,7 +162,7 @@ theorem exists_global_smooth_eqOn_ball_of_rawPull
       ∘ (extChartAt I α).symm
       ∘ (toEuclidean (E := E)).symm with hrp_def
   have hrp_on : ContDiffOn ℝ ∞ rp Ω :=
-    rawPull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
+    Tensor.Internal.tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
   obtain ⟨δ, η, hδ_pos, _hδ_sub, hη_smooth, hη_compact, _hη_range, hη_one, hη_support⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.exists_smooth_cutoff_with_neighborhood
       (d := Module.finrank ℝ E)
@@ -269,7 +221,7 @@ private theorem hsIntegrandReal_continuousOn
     exact hPOU_cont.comp_continuousOn'
       (DifferentialGeometry.Analysis.Sobolev.Chart.continuousOn_symm_toEuclideanSymm
         (I := I) (M := M) α)
-  have h_cdOn := rawPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
+  have h_cdOn := Tensor.Internal.tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
   have h_iter_contOn : ContinuousOn
       (fun z => iteratedFDeriv ℝ j
         (tensorChartComponentRaw (I := I) (M := M) g r s T α IJ.1 IJ.2
@@ -342,7 +294,7 @@ theorem eLpNorm_sq_iteratedFDeriv_le_hsBlock
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have h_open : IsOpen Ω :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_cdOn := rawPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
+  have h_cdOn := Tensor.Internal.tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α IJ.1 IJ.2
   have hcont : ContinuousOn (fun z => iteratedFDeriv ℝ j f z) Ω := by
     intro z hz
     have hcd : ContDiffAt ℝ ∞ f z := h_cdOn.contDiffAt (h_open.mem_nhds hz)

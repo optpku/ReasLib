@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/TorusSlowMain.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.PeriodicLoaderGeometry
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.SlowLoaded
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.SlowEffective
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.SlowTail
@@ -15,16 +16,14 @@ in Scalar Potentials and Slow Clocks for Forced Fluid Computation. -/
 namespace ForcedComputation
 open ShearFlows Recorder
 
-def torusSlowStart : Fin 2 → ℚ := ![1 / 4, 1 / 2]
-
 def torusSlowProgram (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) :
     Input × Input :=
-  (shiftedLoader torusSlowStart (initialPointQ I hI) (1 / 2),
+  (shiftedLoader periodicLoaderStart (initialPointQ I hI) (1 / 2),
     recorderInputAtHeight I.1 hI.1 (1 / 2))
 
 theorem torusSlowLoader_valid (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) : ValidInput (torusSlowProgram I hI).1 :=
-  shiftedLoader_valid _ _ _ (by intro j; fin_cases j <;> norm_num [torusSlowStart])
+  shiftedLoader_valid _ _ _ (by intro j; fin_cases j <;> norm_num [periodicLoaderStart])
     (initialPointQ_bounds I hI)
 
 theorem torusSlowBody_valid (I : Alternating.MachineInput)
@@ -33,7 +32,7 @@ theorem torusSlowBody_valid (I : Alternating.MachineInput)
 
 noncomputable def torusSlowVelocity (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) : Velocity :=
-  slowFromRest (loadedMachineVelocity torusSlowStart (1 / 2) I hI)
+  slowFromRest (loadedMachineVelocity periodicLoaderStart (1 / 2) I hI)
 
 noncomputable def torusSlowForce (ν : ℝ) (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) : Velocity := force ν (torusSlowVelocity I hI)
@@ -60,9 +59,9 @@ theorem torus_slow_effective_computation (I : Alternating.MachineInput)
     ∃ Ψ : ℝ → Space → Space, IsMaterialFlow 1 (torusSlowVelocity I hI) Ψ ∧
       (Alternating.Halts I ↔ ∃ t : ℝ, 0 ≤ t ∧
         1 / 2 < Ψ t ![1 / 4, 1 / 2, 1 / 2] 0 ∧ Ψ t ![1 / 4, 1 / 2, 1 / 2] 0 < 1) := by
-  obtain ⟨hp, Ψ, hΨ, hevent⟩ := slow_loaded_computation torusSlowStart (1 / 2)
-    (by intro j; fin_cases j <;> norm_num [torusSlowStart])
-    (by norm_num [torusSlowStart]) I hI ν hν
+  obtain ⟨hp, Ψ, hΨ, hevent⟩ := slow_loaded_computation periodicLoaderStart (1 / 2)
+    (by intro j; fin_cases j <;> norm_num [periodicLoaderStart])
+    (by norm_num [periodicLoaderStart]) I hI ν hν
   refine ⟨hp, ?_, ?_, ?_, Ψ, hΨ, ?_⟩
   · intro β n
     let loader := (torusSlowProgram I hI).1
@@ -86,7 +85,7 @@ theorem torus_slow_effective_computation (I : Alternating.MachineInput)
   · intro α a b y ha hb ε hε
     exact evaluateSlowForce_spec (torusSlowLoader_valid I hI)
       (torusSlowBody_valid I hI) α a ha b hb ε hε
-  · simpa only [torusSlowStart, atHeight, Matrix.cons_val_zero, Matrix.cons_val_one,
+  · simpa only [periodicLoaderStart, atHeight, Matrix.cons_val_zero, Matrix.cons_val_one,
       Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using hevent
 
 end ForcedComputation

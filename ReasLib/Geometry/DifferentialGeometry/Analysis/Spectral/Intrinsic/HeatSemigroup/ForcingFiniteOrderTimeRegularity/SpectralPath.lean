@@ -9,6 +9,8 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSem
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorCompIdx)
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
     DifferentialGeometry.PDE.RicciFlow
@@ -140,7 +142,7 @@ theorem smoothCcTensor_rawChartComponent_eigenSeries_tsum_eq_local
   have hround : (extChartAt I β).symm (toEuclidean.symm yx) = x := by
     rw [hyx_def, ContinuousLinearEquiv.symm_apply_apply]
     exact (extChartAt I β).left_inv (by rw [extChartAt_source (I := I)]; exact hx_source)
-  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : CompIdx E 0 2),
+  have hcomp_eq : ∀ (Z : SmoothCcTensor g 0 2) (Q : TensorCompIdx (E := E) 0 2),
       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponent
           (I := I) (M := M) g 0 2 Z β Q.1 Q.2 yx =
         ρ * tensorChartComponentRaw (I := I) (M := M) g 0 2 Z β Q.1 Q.2 x := by
@@ -148,7 +150,7 @@ theorem smoothCcTensor_rawChartComponent_eigenSeries_tsum_eq_local
     rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.tensorChartComponent_def,
       chartPushedRaw_apply_of_mem (I := I) (M := M) β _ hyx_mem, hround]
     rfl
-  have hraw_tendsto : ∀ Q : CompIdx E 0 2,
+  have hraw_tendsto : ∀ Q : TensorCompIdx (E := E) 0 2,
       Filter.Tendsto
         (fun n => tensorChartComponentRaw (I := I) (M := M) g 0 2 (F n) β Q.1 Q.2 x)
         Filter.atTop
@@ -164,7 +166,7 @@ theorem smoothCcTensor_rawChartComponent_eigenSeries_tsum_eq_local
   have htend_sec : Filter.Tendsto (fun n => ((F n).toSection x :
       Tensor0SBundle.TensorRSSpace 0 2 I x)) Filter.atTop (nhds (S.toSection x)) := by
     have hexpand : ∀ Z : SmoothCcTensor g 0 2, Z.toSection x =
-        ∑ Q : CompIdx E 0 2,
+        ∑ Q : TensorCompIdx (E := E) 0 2,
           tensorChartComponentRaw (I := I) (M := M) g 0 2 Z β Q.1 Q.2 x •
             chartBasisFiberSection (I := I) (M := M) 0 2 β Q x :=
       fun Z => toSection_eq_sum_chartBasisFiberSection (I := I) (M := M) g 0 2 Z β hx_source
@@ -482,7 +484,7 @@ theorem spectralPathFiniteOrder_section_jointContMDiffOn_local
   rw [hsub_eq]
   have hSum : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Tensor0SBundle.TensorRSModel 0 2 ℝ E)
       ((kk : ℕ) : WithTop ℕ∞)
-      (fun p : M × ℝ => ∑ Q : CompIdx E 0 2,
+      (fun p : M × ℝ => ∑ Q : TensorCompIdx (E := E) 0 2,
         tensorChartComponentRaw (I := I) (M := M) g 0 2 (T_rep p.2) α Q.1 Q.2 p.1 •
           tensorChartBasisElement (E := E) 0 2 Q.1 Q.2)
       ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) := by
@@ -515,7 +517,7 @@ theorem spectralPathFiniteOrder_section_jointContMDiffOn_local
       ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
           (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α)
         ⟨p.1, (T_rep p.2).toSection p.1⟩).2 =
-        ∑ Q : CompIdx E 0 2,
+        ∑ Q : TensorCompIdx (E := E) 0 2,
           tensorChartComponentRaw (I := I) (M := M) g 0 2 (T_rep p.2) α Q.1 Q.2 p.1 •
             tensorChartBasisElement (E := E) 0 2 Q.1 Q.2 := by
     intro p hpx
@@ -609,13 +611,13 @@ theorem spectralPathFiniteOrder_toFun_timeJet_eq_of_coeff_jets_local
     intro σ hσ
     obtain ⟨B, hB1, hB2⟩ := hmodemass j hj σ hσ
     exact ⟨B, hB1, fun i => hB2 i t ht⟩
-  set w : CompIdx E 0 2 → Tensor0SBundle.TensorRSModel 0 2 ℝ E := fun Q =>
+  set w : TensorCompIdx (E := E) 0 2 → Tensor0SBundle.TensorRSModel 0 2 ℝ E := fun Q =>
     Tensor0SBundle.TensorRSSpace.toModel
       (chartBasisFiberSection (I := I) (M := M) 0 2 α Q x) with hw_def
-  set A : (CompIdx E 0 2 → ℝ) →L[ℝ] Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
-    ∑ Q : CompIdx E 0 2, (ContinuousLinearMap.proj (R := ℝ)
-      (φ := fun _ : CompIdx E 0 2 => ℝ) Q).smulRight (w Q) with hA_def
-  have hAapply : ∀ c : CompIdx E 0 2 → ℝ, A c = ∑ Q : CompIdx E 0 2, c Q • w Q := by
+  set A : (TensorCompIdx (E := E) 0 2 → ℝ) →L[ℝ] Tensor0SBundle.TensorRSModel 0 2 ℝ E :=
+    ∑ Q : TensorCompIdx (E := E) 0 2, (ContinuousLinearMap.proj (R := ℝ)
+      (φ := fun _ : TensorCompIdx (E := E) 0 2 => ℝ) Q).smulRight (w Q) with hA_def
+  have hAapply : ∀ c : TensorCompIdx (E := E) 0 2 → ℝ, A c = ∑ Q : TensorCompIdx (E := E) 0 2, c Q • w Q := by
     intro c
     rw [hA_def, sum_apply]
     exact Finset.sum_congr rfl (fun Q _ => by
@@ -635,13 +637,13 @@ theorem spectralPathFiniteOrder_toFun_timeJet_eq_of_coeff_jets_local
     exact Finset.sum_congr rfl (fun Q _ => by
       rw [ContinuousLinearMap.map_smul
         (Tensor0SBundle.TensorRSSpace.toModelL (𝕜 := ℝ) (I := I) 0 2 x), ← h3, hw_def])
-  set rawγ : ℝ → CompIdx E 0 2 → ℝ := fun s Q =>
+  set rawγ : ℝ → TensorCompIdx (E := E) 0 2 → ℝ := fun s Q =>
     tensorChartComponentRaw (I := I) (M := M) g 0 2 (T_rep s) α Q.1 Q.2 x with hrawγ_def
   have hγpath : (fun s => (T_rep s).toFun x) = fun s => A (rawγ s) :=
     funext fun s => hexp (T_rep s)
-  have hQ1 : ∀ Q : CompIdx E 0 2, Q.1 = (![] : Fin 0 → Fin (Module.finrank ℝ E)) :=
+  have hQ1 : ∀ Q : TensorCompIdx (E := E) 0 2, Q.1 = (![] : Fin 0 → Fin (Module.finrank ℝ E)) :=
     fun Q => funext fun i0 => i0.elim0
-  have hraws : ∀ Q : CompIdx E 0 2, ContDiffWithinAt ℝ (j : ℕ)
+  have hraws : ∀ Q : TensorCompIdx (E := E) 0 2, ContDiffWithinAt ℝ (j : ℕ)
       (fun s => rawγ s Q) (Set.Icc (0 : ℝ) T) t := by
     intro Q
     have h := spectralPathFiniteOrder_rawChartComponent_fibre_contDiffWithinAt_local (I := I) (M := M)
@@ -664,11 +666,11 @@ theorem spectralPathFiniteOrder_toFun_timeJet_eq_of_coeff_jets_local
       = fun Q => iteratedDerivWithin j (fun s => rawγ s Q) (Set.Icc (0 : ℝ) T) t := by
     funext Q
     have hproj := clm_comm_iteratedDerivWithin_finiteOrder
-      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : CompIdx E 0 2 => ℝ) Q)
+      (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : TensorCompIdx (E := E) 0 2 => ℝ) Q)
       rawγ hT ht j hγvec
     simp only [ContinuousLinearMap.proj_apply] at hproj
     exact hproj.symm
-  have hstep3 : ∀ Q : CompIdx E 0 2,
+  have hstep3 : ∀ Q : TensorCompIdx (E := E) 0 2,
       iteratedDerivWithin j (fun s => rawγ s Q) (Set.Icc (0 : ℝ) T) t
         = ∑' i, iteratedDeriv j (φ i) t *
             tensorChartComponentRaw (I := I) (M := M) g 0 2
@@ -804,7 +806,7 @@ theorem spectralPathFiniteOrder_toFun_timeJet_eq_of_coeff_jets_local
       iteratedDerivWithin_mul_const_field,
       iteratedDerivWithin_eq_iteratedDeriv hUD
         ((hφ_smooth i).contDiffAt.of_le (by exact_mod_cast hj)) ht]
-  have hRt_exp : ∀ Q : CompIdx E 0 2,
+  have hRt_exp : ∀ Q : TensorCompIdx (E := E) 0 2,
       tensorChartComponentRaw (I := I) (M := M) g 0 2 Rt α Q.1 Q.2 x
         = ∑' i, iteratedDeriv j (φ i) t *
             tensorChartComponentRaw (I := I) (M := M) g 0 2

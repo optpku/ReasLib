@@ -12,37 +12,6 @@ import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality
 
-
-section
-
-open Set
-
-universe u
-
-namespace DifferentialGeometry.Topology
-
-theorem exists_compact_carrier_integral_singular_chain
-    {X : Type u} [TopologicalSpace X] (n : ℕ) (A : Set X)
-    (c : (integralSingularChains X).X n) (hc : c ∈ integralSingularChainsIn n A) :
-    ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ c ∈ integralSingularChainsIn n K := by
-  classical
-  let S := (integralSingularChainRepr n X c).support
-  refine ⟨⋃ σ ∈ S, range (integralSingularSimplexEquiv n X σ), ?_, ?_, ?_⟩
-  · exact S.isCompact_biUnion fun σ _ =>
-      isCompact_range (integralSingularSimplexEquiv n X σ).continuous
-  · intro x hx
-    rcases mem_iUnion₂.mp hx with ⟨σ, hσ, hx⟩
-    exact (integralSingularChainsIn_mem_iff n A c).mp hc σ
-      (Finsupp.mem_support_iff.mp hσ) hx
-  · apply (integralSingularChainsIn_mem_iff n _ c).mpr
-    intro σ hσ x hx
-    exact mem_iUnion₂.mpr ⟨σ, Finsupp.mem_support_iff.mpr hσ, hx⟩
-
-end DifferentialGeometry.Topology
-
-end
-
-
 section
 
 open Set
@@ -55,7 +24,8 @@ private theorem exists_compact_neighborhood_avoiding_integral_chain
     (c : (integralSingularChains X).X n) (hc : c ∈ integralSingularChainsIn n Kᶜ) :
     ∃ L : Set X, IsCompact L ∧ K ⊆ interior L ∧ L ⊆ U ∧
       c ∈ integralSingularChainsIn n Lᶜ := by
-  obtain ⟨F, hF, hFK, hcF⟩ := exists_compact_carrier_integral_singular_chain n Kᶜ c hc
+  obtain ⟨F, hF, hFK, hcF⟩ :=
+    exists_isCompact_support_of_mem_integralSingularChainsIn n hc
   have hKF : K ⊆ Fᶜ := by
     intro x hx hxF
     exact hFK hxF hx
@@ -69,7 +39,6 @@ private theorem exists_compact_neighborhood_avoiding_integral_chain
 end DifferentialGeometry.Topology
 
 end
-
 
 section
 
@@ -144,7 +113,6 @@ theorem exists_relative_homology_class_on_compact_neighborhood
 end DifferentialGeometry.Topology
 
 end
-
 
 section
 

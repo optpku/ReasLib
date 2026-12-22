@@ -24,6 +24,17 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
+omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M]
+    [IsManifold I ∞ M] in
+theorem mvfderiv_congr_eventually
+    {f g : M → 𝕜} {x : M} (v : TangentSpace I x)
+    (h : f =ᶠ[𝓝 x] g) :
+    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
+  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(𝕜, 𝕜)) h
+  have hx : f x = g x := h.eq_of_nhds
+  unfold mvfderiv
+  rw [hmf, hx]
+  rfl
 
 def coordDeriv0SAt {s : ℕ}
     (X : (x : M) -> TangentSpace I x) (x₀ : M)
@@ -32,7 +43,6 @@ def coordDeriv0SAt {s : ℕ}
   mvfderiv (I := I)
     (fun y : M => α y (fun a => coordinateFrameAt (I := I) x₀ (slots a) y))
     x₀ (X x₀)
-
 
 def modelDeriv0SAt {s : ℕ}
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))

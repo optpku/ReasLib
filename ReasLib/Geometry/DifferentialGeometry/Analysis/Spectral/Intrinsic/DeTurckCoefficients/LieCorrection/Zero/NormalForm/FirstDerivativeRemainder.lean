@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Basic
 
 noncomputable section
 
@@ -43,24 +44,6 @@ variable {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (hdige : ∀ m a b, dig m a b = -∑ p, ∑ q, ig a p * ig q b * dg m p q)
     (hgbe : ∀ a b l, gb a b l = dg a l b + dg b l a - dg l a b)
     (hdgbe : ∀ m a b l, dgb m a b l = ddg m a l b + ddg m b l a - ddg m l a b)
-
-include hfs hga0s in
-private lemma nf_D1R_h1 (i j : Fin n) :
-    (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine sum_congr_4 (fun a b c d => ?_)
-  rw [hga0s b i a, hfs a j]
-  try ring
-
-include hga0s in
-private lemma nf_D1R_h3 (i j : Fin n) :
-    (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine sum_congr_4 (fun a b c d => ?_)
-  rw [hga0s b j a]
-  try ring
 
 include higs hga1s in
 private lemma nf_D1R_h5' (i j : Fin n) :
@@ -775,10 +758,10 @@ theorem first_derivative_remainder_normal_form (i j : Fin n) :
       + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d)) := by
   rw [d1r_parts, d1rA_expand, d1rB_expand, d1rC_expand, d1rD_expand]
   linear_combination
-    - nf_D1R_h1 ig f ga0 ga1 hfs hga0s i j +
-    nf_D1R_h1 ig f ga0 gbg hfs hga0s i j -
-    nf_D1R_h3 ig f ga0 ga1 hga0s i j +
-    nf_D1R_h3 ig f ga0 gbg hga0s i j -
+    - Internal.backgroundConnection_four_right ig f ga0 ga1 hfs hga0s i j +
+    Internal.backgroundConnection_four_right ig f ga0 gbg hfs hga0s i j -
+    Internal.backgroundConnection_four_left ig f ga0 ga1 hga0s i j +
+    Internal.backgroundConnection_four_left ig f ga0 gbg hga0s i j -
     nf_D1R_h5 ig cg f ga0 ga1 higs hcgs hga1s hcol i j +
     nf_D1R_h5 ig cg f ga0 ga0 higs hcgs hga0s hcol i j -
     nf_D1R_h7 ig cg f ga0 ga1 higs hcgs hfs hga1s hcol i j +

@@ -51,6 +51,6 @@ homogeneous `𝒪_X`-modules with the terms of the pushed-forward de Rham comple
 abbrev restrictToBaseModules :
     X.Modules ⥤ Modules f.toLRSHom.toShHom :=
   SheafOfModules.RingedSite.restrictionAlong.{u, u, u, u}
-    (RingedSpace.DeRham.structureMap f.toLRSHom.toShHom)
+    (RingedSpace.Hom.inverseImageStructureSheafHomComm f.toLRSHom.toShHom)
 
 end AlgebraicGeometry.RingedSpace.DeRham.PuncturedLineBundle

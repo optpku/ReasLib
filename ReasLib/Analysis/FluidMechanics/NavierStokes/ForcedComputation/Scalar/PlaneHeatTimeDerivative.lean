@@ -79,14 +79,6 @@ theorem kernelSecond_integrable {t : ℝ} (ht : 0 < t) (j : Fin 2) :
 
 variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem timeIntegrand_integrable {t : ℝ} (ht : 0 < t) (f : Plane → F)
-    (hf : Continuous f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C) (x : Plane) :
-    Integrable (fun y => kernel t (x-y) • f y) := by
-  have hi := BoundedKernel.integrand_integrable Plane F volume (kernel t) f
-    (kernel_integrable ht) hf C hC x
-  convert! hi.comp_sub_left x using 1
-  simp only [sub_sub_self]
-
 theorem hasDerivAt_heatConvolution {t : ℝ} (ht : 0 < t) (f : Plane → F)
     (hf : Continuous f) (C : ℝ) (hC : ∀ x, ‖f x‖ ≤ C) (x : Plane) :
     HasDerivAt (fun s => heatConvolution F s f x)
@@ -105,7 +97,7 @@ theorem hasDerivAt_heatConvolution {t : ℝ} (ht : 0 < t) (f : Plane → F)
     (μ := volume) (s := Ioo a b)
     (F' := fun s y => (∑ j : Fin 2, kernelSecond s j (x-y)) • f y)
     (bound := fun y => (∑ j : Fin 2, timeSecondEnvelope a b j (x-y)) * C)
-    hI ?_ (timeIntegrand_integrable F ht f hf C hC x)
+    hI ?_ (integrand_integrable F ht f hf C hC x)
     (hc t).aestronglyMeasurable ?_ ?_ ?_).2
   · exact Eventually.of_forall fun s =>
       (((kernel_smooth s).continuous.comp (continuous_const.sub continuous_id)).smul hf).aestronglyMeasurable

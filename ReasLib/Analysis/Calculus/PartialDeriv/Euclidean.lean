@@ -16,6 +16,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Lp
 
 /-!
 # Partial derivatives and Jacobians in Euclidean space
@@ -262,7 +263,7 @@ private lemma coordinateDerivativeCandidate_apply
       ∑ j : Fin n, v j • g j x₀ := by
   intro f'fun f'
   ext i
-  simp [f', f'fun, mul_comm, mul_left_comm, mul_assoc]
+  simp [f', f'fun]
 
 /-- From interiority of `x₀` in `F` and `F ⊆ E`, there is a positive
 radius ball around `x₀` contained in both `F` and `E`. -/
@@ -315,7 +316,6 @@ private lemma hasDerivWithinAt_coordinateLine_zero
       0 := by
   exact (hasPartialDerivWithinAt_iff_hasLineDerivWithinAt.mp (hpartial j x hx)).2
 
-
 /-- Continuity of all coordinate partial-derivative fields at `x₀`
 within `F` gives a single radius on which all coordinates are simultaneously `ε`-close,
 and the same ball lies in both `F` and `E`. -/
@@ -347,9 +347,9 @@ private lemma exists_ball_uniform_partial_closeness
         (j := j)
         (hε := hε)
     choose δ hδpos hδbound using hδexist
-    let δmin : ℝ := Finset.univ.inf' (by simpa using hne) δ
+    let δmin : ℝ := Finset.univ.inf' (by simp) δ
     have hδminpos : 0 < δmin := by
-      refine (Finset.lt_inf'_iff (s := Finset.univ) (H := by simpa using hne)).2 ?_
+      refine (Finset.lt_inf'_iff (s := Finset.univ) (H := by simp)).2 ?_
       intro j hj
       exact hδpos j
     refine ⟨min r0 δmin, lt_min hr0pos hδminpos, ?_, ?_, ?_⟩
@@ -374,16 +374,6 @@ private lemma exists_ball_uniform_partial_closeness
     intro j
     exact False.elim (hIsEmpty.false j)
 
-/-- Every vector in `ℝⁿ` is the sum of its coordinate components
-along the standard basis vectors. -/
-private lemma sum_smul_euclidean_single_eq
-    {n : ℕ}
-    (h : EuclideanSpace ℝ (Fin n)) :
-    (∑ j : Fin n, h j • (EuclideanSpace.single j (1 : ℝ))) = h := by
-  simpa using
-    ((ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n))).apply_eq_sum_euclideanBasis
-      h).symm
-
 /-- There is a global constant controlling the sum of coordinate
 norms by the ambient Euclidean norm. -/
 private lemma exists_sum_coord_norm_le
@@ -399,7 +389,6 @@ private lemma exists_sum_coord_norm_le
     _ = (n : ℝ) * ‖h‖ := by simp [nsmul_eq_mul]
     _ ≤ ((n : ℝ) + 1) * ‖h‖ :=
       mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg h)
-
 
 /-- If `η = ε / (2 * C)` and coordinate norms satisfy
 `∑ j, ‖h j‖ ≤ C * ‖h‖`, then `η * (∑ j, ‖h j‖) ≤ ε * ‖h‖`. -/
@@ -469,12 +458,12 @@ private lemma coordinatePrefix_succ
     by_cases hjk : (j : ℕ) < k
     · have hjne : j ≠ kfin := by
         intro hEq
-        have : (k : ℕ) < k := by simpa [kfin, hEq] using hjk
+        have : (k : ℕ) < k := by simp [kfin, hEq] at hjk
         exact (Nat.lt_irrefl k) this
       simp [hjk, Nat.lt_trans hjk (Nat.lt_succ_self k), hjne]
     · by_cases hjeq : j = kfin
       · subst hjeq
-        simp [kfin, hk, hjk, Nat.lt_irrefl]
+        simp [kfin]
       · have hjneNat : (j : ℕ) ≠ k := by
           intro hEqNat
           apply hjeq
@@ -511,10 +500,7 @@ private lemma coordinatePrefix_succ
       (∑ j : Fin n, (if j = kfin then h j else 0) • (EuclideanSpace.single j (1 : ℝ)))
         = h kfin • (EuclideanSpace.single kfin (1 : ℝ)) := by
     classical
-    simpa using
-      (Fintype.sum_eq_single kfin
-        (fun j hj => by simp [hj])
-        (by simp))
+    simp
   calc
     coordinatePrefix x₀ h (k + 1)
         = x₀ +
@@ -544,7 +530,7 @@ private lemma coordinatePrefix_at_top
         = x₀ + ∑ j : Fin n, h j • (EuclideanSpace.single j (1 : ℝ)) := by
             simp [coordinatePrefix, Fin.is_lt]
     _ = x₀ + h := by
-          rw [sum_smul_euclidean_single_eq (n := n) h]
+          rw [EuclideanSpace.Internal.sum_smul_single (n := n) h]
 
 /-- One coordinate-segment increment has remainder controlled by
 the uniform bound on the corresponding partial field along that segment. -/
@@ -676,7 +662,6 @@ private lemma hasFDerivWithinAt_of_local_remainder_bound
   filter_upwards [inter_mem_nhdsWithin E (Metric.ball_mem_nhds x₀ hδpos)] with x hx
   exact hδ x hx.1 (Metric.mem_ball.mp hx.2)
 
-
 /-- Let `E ⊆ ℝⁿ`, let `f : ℝⁿ → ℝᵐ` be an ambient extension of a map on `E`,
 let `F ⊆ E`, and let `x₀` be an interior point of `F` (equivalently, there is `r > 0` with
 `Metric.ball x₀ r ⊆ F`). Assume that for each `j ∈ {1, …, n}` there is a
@@ -738,7 +723,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
         ∀ h : EuclideanSpace ℝ (Fin n),
           (∑ j : Fin n, h j • (EuclideanSpace.single j (1 : ℝ))) = h := by
       intro h
-      exact sum_smul_euclidean_single_eq (n := n) h
+      exact EuclideanSpace.Internal.sum_smul_single (n := n) h
     rcases exists_sum_coord_norm_le (n := n) with
       ⟨C, hCpos, hCbound⟩
     have hcoordBound :
@@ -767,7 +752,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
     have hnormLeCoord : ‖h‖ ≤ ∑ j : Fin n, ‖h j‖ := by
       calc
         ‖h‖ = ‖∑ j : Fin n, h j • (EuclideanSpace.single j (1 : ℝ))‖ := by
-              rw [sum_smul_euclidean_single_eq (n := n) h]
+              rw [EuclideanSpace.Internal.sum_smul_single (n := n) h]
         _ ≤ ∑ j : Fin n, ‖h j • (EuclideanSpace.single j (1 : ℝ))‖ :=
               norm_sum_le _ _
         _ = ∑ j : Fin n, ‖h j‖ := by
@@ -782,15 +767,15 @@ theorem hasFDerivWithinAt_of_continuous_partials
     have hxBall : x ∈ Metric.ball x₀ r := by
       refine Metric.mem_ball.mpr ?_
       have hdistEq : dist x x₀ = ‖h‖ := by
-        simpa [h, dist_eq_norm]
+        simp [h, dist_eq_norm]
       have hbound : ‖h‖ < r := lt_of_le_of_lt hnormLeCoord hcoordLt
       simpa [hdistEq] using hbound
     have hxF : x ∈ F := hballF hxBall
     have hxE' : x ∈ E := hballE hxBall
     have hxrepr : x₀ + h = x := by
-      simp [h, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      simp [h, sub_eq_add_neg]
     have hf'apply : f' h = ∑ j : Fin n, h j • g j x₀ := by
-      simpa [f'fun, f'] using coordinateDerivativeCandidate_apply (g := g) x₀ h
+      simp [f'fun, f']
     have hprefix0 : coordinatePrefix x₀ h 0 = x₀ :=
       coordinatePrefix_zero x₀ h
     have hprefixN : coordinatePrefix x₀ h n = x₀ + h :=
@@ -827,7 +812,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
               = ‖∑ j : Fin n,
                   (if (j : ℕ) < k then h j else 0) • (EuclideanSpace.single j (1 : ℝ))‖ := by
           simp [p, coordinatePrefix, dist_eq_norm, sub_eq_add_neg,
-            add_assoc, add_left_comm, add_comm]
+            add_left_comm, add_comm]
         have hlt :
             ‖∑ j : Fin n,
                 (if (j : ℕ) < k then h j else 0) • (EuclideanSpace.single j (1 : ℝ))‖ < r :=
@@ -853,7 +838,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
           rcases ht with ⟨u, hu, rfl⟩
           rw [segment_eq_image_lineMap]
           refine ⟨u, hu, ?_⟩
-          simpa [kfin, AffineMap.lineMap_apply, smul_smul]
+          simp [kfin, AffineMap.lineMap_apply, smul_smul]
         have hmemSegTranslate :
             p k + t • (EuclideanSpace.single kfin (1 : ℝ)) ∈
               segment ℝ (p k + (0 : EuclideanSpace ℝ (Fin n)))
@@ -913,12 +898,12 @@ theorem hasFDerivWithinAt_of_continuous_partials
           by_cases hjk : (j : ℕ) < k
           · have hjne : j ≠ kfin := by
               intro hEq
-              have : (k : ℕ) < k := by simpa [kfin, hEq] using hjk
+              have : (k : ℕ) < k := by simp [kfin, hEq] at hjk
               exact (Nat.lt_irrefl k) this
             simp [hjk, Nat.lt_trans hjk (Nat.lt_succ_self k), hjne]
           · by_cases hjeq : j = kfin
             · subst hjeq
-              simp [kfin, hk, hjk, Nat.lt_irrefl]
+              simp [kfin]
             · have hjneNat : (j : ℕ) ≠ k := by
                 intro hEqNat
                 apply hjeq
@@ -954,10 +939,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
             (∑ j : Fin n, (if j = kfin then h j else 0) • g j x₀)
               = h kfin • g kfin x₀ := by
           classical
-          simpa using
-            (Fintype.sum_eq_single kfin
-              (fun j hj => by simp [hj])
-              (by simp))
+          simp
         calc
           (∑ j : Fin n, (if (j : ℕ) < k + 1 then h j else 0) • g j x₀)
               = (∑ j : Fin n, (if (j : ℕ) < k then h j else 0) • g j x₀)
@@ -1056,7 +1038,7 @@ theorem hasFDerivWithinAt_of_continuous_partials
         _ = ε * ‖x - x₀‖ := by simp [h]
     exact htarget
   · intro v
-    simpa [f'fun, f'] using coordinateDerivativeCandidate_apply (g := g) x₀ v
+    simp [f'fun, f']
 
 /-- Let `x₀` be interior to both `F` and `U`, with `U ⊆ F`. Suppose each
 `g j` gives the `j`-th partial derivative of `f` within `F` at every point of `U`

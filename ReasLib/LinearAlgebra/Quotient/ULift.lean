@@ -39,7 +39,7 @@ theorem map_uliftModuleEquiv_smul_top (J : Ideal A) :
     Submodule.map (ULift.moduleEquiv : ULift.{u} M ≃ₗ[A] M).toLinearMap
         (J • (⊤ : Submodule A (ULift.{u} M))) =
       J • (⊤ : Submodule A M) := by
-  simpa [Submodule.map_smul'']
+  simp [Submodule.map_smul'']
 
 /-- Quotienting `ULift M` by `J • ⊤` is canonically equivalent, over `A ⧸ J`, to quotienting
 `M` by the same ideal multiple. -/

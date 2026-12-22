@@ -63,10 +63,10 @@ section Comparison
 local instance (Z : TopCat.{u}) :
     (Opens.grothendieckTopology Z).PreservesSheafification
       (CategoryTheory.forget AddCommGrpCat.{u}) := by
-  letI (U : Opens Z) : PreservesColimitsOfShape
+  let (U : Opens Z) : PreservesColimitsOfShape
       ((Opens.grothendieckTopology Z).Cover U)ᵒᵖ
       (CategoryTheory.forget AddCommGrpCat.{u}) := by
-    letI : FinallySmall.{u} ((Opens.grothendieckTopology Z).Cover U)ᵒᵖ :=
+    let : FinallySmall.{u} ((Opens.grothendieckTopology Z).Cover U)ᵒᵖ :=
       finallySmall_of_essentiallySmall _
     exact FinallySmall.preservesColimitsOfShape_of_isFiltered
       (((Opens.grothendieckTopology Z).Cover U)ᵒᵖ)

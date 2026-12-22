@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
@@ -33,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-private theorem covDerivOfField_succ_eval
+protected theorem Internal.covDerivOfField_succ_eval
     (gRef : SmoothRiemannianMetric I M)
     (A0 : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H)
       (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
@@ -104,9 +103,9 @@ theorem covDerivOfField_restrictOpen
             covDerivOfField (I := I) gRef A0M (a + 1) (x : M)
               (Fin.cons (X (x : M)) (fun q : Fin (a + 2) => V q (x : M))) := by
         have hleft :=
-          covDerivOfField_succ_eval (I := I) (gRef.restrictOpen (I := I) U) A0U a XU VU x
+          Internal.covDerivOfField_succ_eval (I := I) (gRef.restrictOpen (I := I) U) A0U a XU VU x
         have hright :=
-          covDerivOfField_succ_eval (I := I) gRef A0M a X V (x : M)
+          Internal.covDerivOfField_succ_eval (I := I) gRef A0M a X V (x : M)
         rw [hleft, hright]
         have hderiv :
             mvfderiv (I := I)

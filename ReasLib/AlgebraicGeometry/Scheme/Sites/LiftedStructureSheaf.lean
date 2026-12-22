@@ -90,8 +90,8 @@ instance ringUniverseLift_hasSheafCompose
     {C : Type uX} [Category.{vX} C] (J : GrothendieckTopology C) :
     J.HasSheafCompose (ringUniverseLift.{w, l}) where
   isSheaf P hP := by
-    letI : (CategoryTheory.forget RingCat.{w}).IsCorepresentable := ringForget_isCorepresentable
-    letI : (CategoryTheory.forget RingCat.{max w l}).IsCorepresentable := ringForget_isCorepresentable
+    let : (CategoryTheory.forget RingCat.{w}).IsCorepresentable := ringForget_isCorepresentable
+    let : (CategoryTheory.forget RingCat.{max w l}).IsCorepresentable := ringForget_isCorepresentable
     have hP' : Presieve.IsSheaf J (P ⋙ CategoryTheory.forget RingCat.{w}) :=
       (isSheaf_iff_isSheaf_of_type _ _).1
         (Presheaf.isSheaf_comp_of_isSheaf J P (CategoryTheory.forget RingCat.{w}) hP)
@@ -103,10 +103,10 @@ instance ringUniverseLift_hasSheafCompose
     intro X S hS
     obtain ⟨h⟩ := hQ S hS
     let F := S.arrows.diagram.op ⋙ (P ⋙ ringUniverseLift.{w, l})
-    haveI : Limits.HasLimit (F ⋙ CategoryTheory.forget RingCat.{max w l}) := ⟨_, h⟩
-    haveI : Small.{max w l} (F ⋙ CategoryTheory.forget RingCat.{max w l}).sections :=
+    have : Limits.HasLimit (F ⋙ CategoryTheory.forget RingCat.{max w l}) := ⟨_, h⟩
+    have : Small.{max w l} (F ⋙ CategoryTheory.forget RingCat.{max w l}).sections :=
       (Limits.Types.hasLimit_iff_small_sections _).1 inferInstance
-    letI : Limits.ReflectsLimit F (CategoryTheory.forget RingCat.{max w l}) :=
+    let : Limits.ReflectsLimit F (CategoryTheory.forget RingCat.{max w l}) :=
       Limits.reflectsLimit_of_reflectsIsomorphisms F (CategoryTheory.forget RingCat.{max w l})
     exact ⟨Limits.isLimitOfReflects (CategoryTheory.forget RingCat.{max w l}) h⟩
 

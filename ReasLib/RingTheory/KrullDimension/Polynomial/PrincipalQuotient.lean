@@ -43,7 +43,7 @@ theorem ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit
     (hu : ¬ IsUnit f) :
     ringKrullDim (MvPolynomial (Fin 2) k ⧸ Ideal.span {f}) = 1 := by
   have hdim : ringKrullDim (MvPolynomial (Fin 2) k) = 2 := by
-    simp [MvPolynomial.ringKrullDim_of_isNoetherianRing]
+    simp
   have hupper := ringKrullDim_quotient_succ_le_of_nonZeroDivisor
     (R := MvPolynomial (Fin 2) k) (mem_nonZeroDivisors_iff_ne_zero.mpr h0)
   rw [hdim] at hupper
@@ -59,7 +59,7 @@ theorem ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit
     rw [← e.height_map M, Polynomial.height_eq_height_add_one (M'.under (Polynomial k)) M',
       IsPrincipalIdealRing.height_eq_one_of_isMaximal _ (Polynomial.not_isField k)]
     rfl
-  letI : M.IsPrime := hM.isPrime
+  let : M.IsPrime := hM.isPrime
   have hfM : f ∈ M := hle (Ideal.subset_span (by simp))
   have hlower := Ideal.height_le_ringKrullDim_quotient_add_one hfM
   rw [hMheight] at hlower
@@ -73,7 +73,7 @@ theorem ringKrullDim_quotient_span_singleton_eq_one
     ringKrullDim (MvPolynomial (Fin 2) k ⧸ Ideal.span {f}) = 1 := by
   apply ringKrullDim_quotient_span_singleton_eq_one_of_ne_zero_not_isUnit
   · intro h
-    simpa [h] using hf
+    simp [h] at hf
   · intro h
     have := (isUnit_iff_totalDegree_of_isReduced.mp h).2
     omega

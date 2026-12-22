@@ -38,11 +38,7 @@ open Polynomial.Int
 
 namespace B60_63
 
-private lemma M_lo : M 60 = 59 := by norm_num [M]
-
 private lemma M_hi : M 63 = 62 := by norm_num [M]
-
-private lemma A_lo (α : ℝ) : A 60 α = 1 - 2 * α / 59 := by rw [A, M]; push_cast; ring
 
 private lemma A_hi (α : ℝ) : A 63 α = 1 - 2 * α / 62 := by rw [A, M]; push_cast; ring
 
@@ -250,7 +246,7 @@ public theorem finite_range_60_63 {n : ℕ} (h0 : 60 ≤ n) (h1 : n ≤ 63) {α 
   rw [show ((60 : ℕ) : ℝ) - 4 = 56 by norm_num] at hb
   rw [show (56 : ℝ) / 2 = ((28 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [B60_63.integral_lo α hα, B60_63.M_lo, B60_63.M_hi, B60_63.A_hi] at hb
+  rw [B60_63.integral_lo α hα, M_succ 59, B60_63.M_hi, B60_63.A_hi] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 59) + 1 / (4 * 59 * (3 + α))
       + (1 - 2 * α / 62) ^ 2 * 63 * 62 * (63 - 2) / (4 * (3 + α))

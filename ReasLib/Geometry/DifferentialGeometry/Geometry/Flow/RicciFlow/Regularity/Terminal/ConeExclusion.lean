@@ -60,9 +60,6 @@ private theorem scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric I3 M}
   rw [htrace]
   exact Finset.sum_nonneg fun i _ => ricci_nonnegative_of_secLower hsec hx (β i)
 
-local instance coneTerminalC1 : IsManifold I3 1 M :=
-  IsManifold.of_le (I := I3) (M := M) (n := ∞) (by decide)
-
 theorem solution_cone_terminal_exclusion
     {D : RealTimeInterval} (S : SolutionOn (I := I3) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hab : a < b) (hslab : Set.Icc a b ⊆ D.carrier)

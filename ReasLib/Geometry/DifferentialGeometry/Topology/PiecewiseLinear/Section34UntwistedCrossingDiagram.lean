@@ -14,15 +14,15 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem IsCylindricalDiagram.exists_untwisted_four_spoke_diagram
-    {g : (ℝ × ℝ) × ℝ → E} {S : Set E} (hg : IsCylindricalDiagram g spliceSquare S)
-    {u : ℝ × ℝ → ℝ × ℝ} (hu : IsPLHomeomorphOn u spliceSquare spliceSquare)
-    (hends : ∀ x ∈ spliceSquare, g (x, 0) = g (u x, 1))
+    {g : (ℝ × ℝ) × ℝ → E} {S : Set E} (hg : IsCylindricalDiagram g Set.symmetricUnitSquare S)
+    {u : ℝ × ℝ → ℝ × ℝ} (hu : IsPLHomeomorphOn u Set.symmetricUnitSquare Set.symmetricUnitSquare)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, g (x, 0) = g (u x, 1))
     (hspokes : ∀ i, u '' segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) =
       segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i))
     (hleaves : ∀ i, u (fourSpokeModelLeaf i) = fourSpokeModelLeaf i) :
-    ∃ f : (ℝ × ℝ) × ℝ → E, IsCylindricalDiagram f spliceSquare S ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = g (x, 0)) ∧
+    ∃ f : (ℝ × ℝ) × ℝ → E, IsCylindricalDiagram f Set.symmetricUnitSquare S ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = g (x, 0)) ∧
       (∀ i, f '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
         g '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1)) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, f (0, t) = g (0, t)) ∧

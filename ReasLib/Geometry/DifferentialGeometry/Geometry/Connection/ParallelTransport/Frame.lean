@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless]
 
-private theorem exists_parallel_frame_of_contMDiff
+theorem exists_parallel_frame
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     {N : ℕ} (hN : 2 ≤ N) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (N : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
     {ι : Type*} [DecidableEq ι] (v : ι → TangentSpace I (γ 0))
@@ -78,7 +78,7 @@ private theorem exists_parallel_frame_on_Icc_zero
     rw [hbase]
     exact hON0 i j
   obtain ⟨FG, hFG0, hFGdiff, hFGpar, hFGON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g Γ (N := 2) (by norm_num) hΓ
+    exists_parallel_frame (I := I) g Γ (N := 2) (by norm_num) hΓ
       (lt_of_lt_of_le zero_lt_one (le_max_right L 1)) w hONw
   let F : ι → ∀ t : ℝ, TangentSpace I (γ t) :=
     fun i t => show TangentSpace I (γ t) from (FG i t : E)
@@ -171,23 +171,6 @@ theorem exists_parallel_frame_on_Icc
       (show TangentSpace I (γ (t - a + a)) from (FΓ j (t - a) : E)) = _ at h
     rw [sub_add_cancel] at h
     exact h
-
-theorem exists_parallel_frame
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    {N : ℕ} (hN : 2 ≤ N) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (N : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
-    {ι : Type*} [DecidableEq ι] (v : ι → TangentSpace I (γ 0))
-    (hON0 : ∀ i j, g.inner (γ 0) (v i) (v j) = if i = j then (1 : ℝ) else 0) :
-    ∃ e : ι → ∀ t : ℝ, TangentSpace I (γ t),
-      (∀ i, e i 0 = v i) ∧
-      (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
-        DifferentiableAt ℝ (chartRepAt (I := I) γ (e i) t) t) ∧
-      (∀ i, ∀ t ∈ Set.Icc (0 : ℝ) L,
-        covDerivAlong (I := I) g γ (e i) t = 0) ∧
-      (∀ t ∈ Set.Icc (0 : ℝ) L, ∀ i j,
-        g.inner (γ t) (e i t) (e j t) = if i = j then 1 else 0) := by
-  exact exists_parallel_frame_on_Icc (I := I) (a := 0) (b := L) g γ
-    (hγ.of_le (by exact_mod_cast hN)).contMDiffOn isOpen_univ hL.le
-    (subset_univ _) v hON0
 
 open Variation Bundle in
 theorem exists_smooth_parallel_frame_on_Ioo

@@ -339,9 +339,9 @@ lemma singletonPatternFamily_exactCoordinate
       (Nat.mul_zero _)
   simp_rw [delivered_single]
   rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-  · simp [Pi.single_apply]
+  · simp
   · intro i _ hij
-    simp [Pi.single_apply, Ne.symm hij]
+    simp [Ne.symm hij]
 
 /-- `singleItemAssignment` realizes the demand vector exactly. -/
 lemma singleItemAssignment_exactDemand

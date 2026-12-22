@@ -7,9 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.CovChartMetricGramInv
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -19,7 +17,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -68,7 +65,7 @@ private lemma rsTriv_baseSet (r s : ℕ) (α : M) :
   rfl
 
 noncomputable def chartBasisFiberSection (r s : ℕ) (α : M)
-    (Q : CompIdx E r s) :
+    (Q : TensorCompIdx (E := E) r s) :
     (b : M) → TensorRSSpace r s I b :=
   fun b => (rsTriv (I := I) (M := M) r s α).symmL ℝ b
     (tensorChartBasisElement (E := E) r s Q.1 Q.2)
@@ -76,7 +73,7 @@ noncomputable def chartBasisFiberSection (r s : ℕ) (α : M)
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma continuousLinearMapAt_chartBasisFiberSection (r s : ℕ) (α : M)
-    (Q : CompIdx E r s) {b : M} (hb : b ∈ (chartAt H α).source) :
+    (Q : TensorCompIdx (E := E) r s) {b : M} (hb : b ∈ (chartAt H α).source) :
     (rsTriv (I := I) (M := M) r s α).continuousLinearMapAt ℝ b
         (chartBasisFiberSection (I := I) (M := M) r s α Q b) =
       tensorChartBasisElement (E := E) r s Q.1 Q.2 := by
@@ -89,7 +86,7 @@ private lemma continuousLinearMapAt_chartBasisFiberSection (r s : ℕ) (α : M)
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartBasisFiberSection_contMDiffOn (r s : ℕ) (α : M)
-    (Q : CompIdx E r s) :
+    (Q : TensorCompIdx (E := E) r s) :
     ContMDiffOn I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
       (fun b : M =>
         Bundle.TotalSpace.mk' (TensorRSModel r s ℝ E) b
@@ -120,7 +117,7 @@ noncomputable def chartBasisTensorSection
     (χ : M → ℝ)
     (_hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (_hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) :
+    (Q : TensorCompIdx (E := E) r s) :
     SmoothCcTensor g r s where
   toSection :=
     { toFun := fun b => χ b • chartBasisFiberSection (I := I) (M := M) r s α Q b
@@ -145,7 +142,7 @@ lemma chartBasisTensorSection_toSection_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) (b : M) :
+    (Q : TensorCompIdx (E := E) r s) (b : M) :
     (chartBasisTensorSection (I := I) (M := M) g r s α χ hχs hχt Q).toSection b =
       χ b • chartBasisFiberSection (I := I) (M := M) r s α Q b := rfl
 
@@ -155,7 +152,7 @@ private lemma tensorTrivProj_chartBasisTensorSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) {b : M} (hb : b ∈ (chartAt H α).source) :
+    (Q : TensorCompIdx (E := E) r s) {b : M} (hb : b ∈ (chartAt H α).source) :
     tensorTrivProj (I := I) (M := M) g r s
         (chartBasisTensorSection (I := I) (M := M) g r s α χ hχs hχt Q) α b =
       χ b • tensorChartBasisElement (E := E) r s Q.1 Q.2 := by
@@ -172,7 +169,7 @@ private lemma tensorChartComponentRaw_chartBasisTensorSection_on_source
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s)
+    (Q : TensorCompIdx (E := E) r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {b : M} (hb : b ∈ (chartAt H α).source) :
@@ -205,7 +202,7 @@ theorem chartBasisTensorSection_chartComp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s)
+    (Q : TensorCompIdx (E := E) r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
     (Jdx : Fin s → Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
@@ -224,7 +221,7 @@ theorem chartBasisTensorSection_chartComp
 
 noncomputable def gramInvWeight
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s) (Q : CompIdx E r s) (b : M) : ℝ :=
+    (P₀ : TensorCompIdx (E := E) r s) (Q : TensorCompIdx (E := E) r s) (b : M) : ℝ :=
   covChartMetricGramInv (I := I) (M := M) g r s α
     (toEuclidean (E := E) ((extChartAt I α) b)) Q P₀
 
@@ -257,7 +254,7 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompa
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma gramInvWeight_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ Q : CompIdx E r s) :
+    (P₀ Q : TensorCompIdx (E := E) r s) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (gramInvWeight (I := I) (M := M) g r s α P₀ Q)
       ((chartAt H α).source) := by
   have hentry : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
@@ -274,7 +271,7 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompa
 omit [NeZero (Module.finrank ℝ E)] in
 lemma gramInvWeight_mul_bump_contMDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ Q : CompIdx E r s)
+    (P₀ Q : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q b * χ b)
@@ -285,7 +282,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
     [SigmaCompactSpace M] in
 lemma gramInvWeight_mul_bump_tsupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ Q : CompIdx E r s)
+    (P₀ Q : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχt : tsupport χ ⊆ (chartAt H α).source) :
     tsupport (fun b : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q b * χ b)
       ⊆ (chartAt H α).source := by
@@ -304,12 +301,12 @@ lemma gramInvWeight_mul_bump_tsupport
 
 noncomputable def rotatedTestSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (χ : M → ℝ)
     (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source) :
     SmoothCcTensor g r s :=
-  ∑ Q : CompIdx E r s,
+  ∑ Q : TensorCompIdx (E := E) r s,
     chartBasisTensorSection (I := I) (M := M) g r s α
       (fun b : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q b * χ b)
       (gramInvWeight_mul_bump_contMDiffOn (I := I) (M := M) g r s α P₀ Q hχs)
@@ -318,7 +315,7 @@ noncomputable def rotatedTestSection
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorTrivProj_finsetSum
+protected lemma Internal.tensorTrivProj_finsetSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {ι : Type*} (t : Finset ι) (S : ι → SmoothCcTensor g r s) (b : M) :
     tensorTrivProj (I := I) (M := M) g r s (∑ i ∈ t, S i) α b =
@@ -347,7 +344,7 @@ private lemma tensorTrivProj_finsetSum
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorChartComponentRaw_finsetSum
+protected lemma Internal.tensorChartComponentRaw_finsetSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {ι : Type*} (t : Finset ι) (S : ι → SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -358,17 +355,17 @@ private lemma tensorChartComponentRaw_finsetSum
         α Idx Jdx b := by
   classical
   unfold tensorChartComponentRaw
-  rw [tensorTrivProj_finsetSum (I := I) (M := M) g r s α t S b]
+  rw [Internal.tensorTrivProj_finsetSum (I := I) (M := M) g r s α t S b]
   exact map_sum (tensorChartComponentProjection (E := E) r s Idx Jdx) _ _
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rotatedTestSection_chartComp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s)
+    (Q : TensorCompIdx (E := E) r s)
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     tensorChartComponentRaw (I := I) (M := M) g r s
@@ -378,10 +375,10 @@ theorem rotatedTestSection_chartComp
         chartPushedRaw I α χ y := by
   classical
   rw [rotatedTestSection,
-    tensorChartComponentRaw_finsetSum (I := I) (M := M) g r s α
+    Internal.tensorChartComponentRaw_finsetSum (I := I) (M := M) g r s α
       Finset.univ _ Q.1 Q.2 ((extChartAt I α).symm
         ((toEuclidean (E := E)).symm y))]
-  have hterm : ∀ Q' : CompIdx E r s,
+  have hterm : ∀ Q' : TensorCompIdx (E := E) r s,
       tensorChartComponentRaw (I := I) (M := M) g r s
           (chartBasisTensorSection (I := I) (M := M) g r s α
             (fun b : M => gramInvWeight (I := I) (M := M) g r s α P₀ Q' b * χ b)
@@ -401,7 +398,7 @@ theorem rotatedTestSection_chartComp
       Q' Q.1 Q.2 hy
   rw [Finset.sum_congr rfl (fun Q' _ => hterm Q')]
   rw [Finset.sum_eq_single Q]
-  · rw [show ((Q.1, Q.2) : CompIdx E r s) = Q from Prod.ext rfl rfl]
+  · rw [show ((Q.1, Q.2) : TensorCompIdx (E := E) r s) = Q from Prod.ext rfl rfl]
     rw [ite_eq_left rfl, mul_one]
     rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy]
     have hb_eq : (toEuclidean (E := E))
@@ -416,7 +413,7 @@ theorem rotatedTestSection_chartComp
       unfold gramInvWeight; rw [hb_eq]]
     rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α χ hy]
   · intro Q' _ hne
-    rw [show ((Q.1, Q.2) : CompIdx E r s) = Q from Prod.ext rfl rfl]
+    rw [show ((Q.1, Q.2) : TensorCompIdx (E := E) r s) = Q from Prod.ext rfl rfl]
     rw [ite_eq_right (fun h => hne h.symm), mul_zero]
   · intro hQ
     exact absurd (Finset.mem_univ Q) hQ
@@ -426,7 +423,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 theorem toSection_eq_sum_chartBasisFiberSection
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) (α : M)
     {b : M} (hb : b ∈ (chartAt H α).source) :
-    S.toSection b = ∑ Q : CompIdx E r s,
+    S.toSection b = ∑ Q : TensorCompIdx (E := E) r s,
       tensorChartComponentRaw (I := I) (M := M) g r s S α Q.1 Q.2 b •
         chartBasisFiberSection (I := I) (M := M) r s α Q b := by
   classical
@@ -458,7 +455,7 @@ theorem toSection_eq_sum_chartBasisFiberSection
         rw [rsTriv_symmL_sum (I := I) (M := M) r s α b]
         refine Finset.sum_congr rfl (fun Jdx _ => ?_)
         rw [ContinuousLinearMap.map_smul]
-    _ = ∑ Q : CompIdx E r s,
+    _ = ∑ Q : TensorCompIdx (E := E) r s,
           tensorChartComponentRaw (I := I) (M := M) g r s S α Q.1 Q.2 b •
             chartBasisFiberSection (I := I) (M := M) r s α Q b := by
         rw [Fintype.sum_prod_type'
@@ -475,8 +472,8 @@ theorem covChartMetricGram_mul_inv_collapse
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (P P₀ : CompIdx E r s) :
-    ∑ Q : CompIdx E r s, covChartMetricGram (I := I) (M := M) g r s α P Q y *
+    (P P₀ : TensorCompIdx (E := E) r s) :
+    ∑ Q : TensorCompIdx (E := E) r s, covChartMetricGram (I := I) (M := M) g r s α P Q y *
         covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ =
       (if P = P₀ then (1 : ℝ) else 0) := by
   classical
@@ -484,7 +481,7 @@ theorem covChartMetricGram_mul_inv_collapse
   have hentry :
       (covChartMetricGramMatrix (I := I) (M := M) g r s α y *
           covChartMetricGramInv (I := I) (M := M) g r s α y) P P₀ =
-        (1 : Matrix (CompIdx E r s) (CompIdx E r s) ℝ) P P₀ :=
+        (1 : Matrix (TensorCompIdx (E := E) r s) (TensorCompIdx (E := E) r s) ℝ) P P₀ :=
     congrFun (congrFun hmul P) P₀
   rw [Matrix.mul_apply, Matrix.one_apply] at hentry
   rw [← hentry]

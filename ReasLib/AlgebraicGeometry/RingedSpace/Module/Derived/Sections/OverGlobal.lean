@@ -54,11 +54,6 @@ abbrev functor (X : RingedSpace.{u}) (U : Opens X.carrier) :
     X.Modules ⥤ ModuleCat (globalSectionsRing X) :=
   moduleSectionsEvaluationFunctor X U ⋙ restrictionToGlobal X U
 
-/-- The ring map on sections induced by an inclusion `U ≤ V`. -/
-abbrev restrictionRingHom {U V : Opens X.carrier} (hUV : U ≤ V) :
-    sectionsRingOnOpen X V →+* sectionsRingOnOpen X U :=
-  (X.presheaf.map (homOfLE hUV).op).hom
-
 end AlgebraicGeometry.RingedSpace.Module.Derived.Sections.OverGlobal
 
 namespace AlgebraicGeometry.RingedSpace

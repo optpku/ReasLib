@@ -14,6 +14,7 @@ module
 public import ReasLib.Optimization.ConvexProgram.AffineFeasibility
 public import ReasLib.Analysis.Convex.TopExtension.Real
 
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Function.Pointwise
 import ReasLib.Analysis.Convex.InequalityAlternative
 import ReasLib.Analysis.Convex.MixedInequalityAlternative
@@ -380,7 +381,7 @@ lemma exists_positiveScaledSupport_on_affineFeasibleSet
             have hk_eq : k = eJ none := by
               apply_fun eJ at hk
               simpa using hk
-            have : l k = 0 := by simpa [hk_eq, t, ht_zero]
+            have : l k = 0 := by simp [hk_eq, t, ht_zero]
             exact False.elim (hk_nonzero this)
         | some i =>
             have hk_eq : k = eJ (some i) := by
@@ -400,7 +401,7 @@ lemma exists_positiveScaledSupport_on_affineFeasibleSet
           ((((∑ k : Fin (Fintype.card J), realTerm k : ℝ) : ℝ) : EReal))
               = ∑ k : Fin (Fintype.card J), (((realTerm k : ℝ) : EReal)) := by
                   exact
-                    ereal_coe_sum (Finset.univ : Finset (Fin (Fintype.card J))) realTerm
+                    EReal.coe_finsetSum (Finset.univ : Finset (Fin (Fintype.card J))) realTerm
           _ = ∑ k : Fin (Fintype.card J), ((l k : ℝ) : EReal) * fStrict k x0 := by
                 refine Finset.sum_congr rfl ?_
                 intro k hk
@@ -430,7 +431,7 @@ lemma exists_positiveScaledSupport_on_affineFeasibleSet
             have hk_eq : k = eJ none := by
               apply_fun eJ at hk
               simpa using hk
-            simpa [realTerm, hk_eq, t, ht_zero]
+            simp [realTerm, hk_eq, t, ht_zero]
         | some i =>
             have hk_eq : k = eJ (some i) := by
               apply_fun eJ at hk
@@ -486,7 +487,7 @@ lemma exists_positiveScaledSupport_on_affineFeasibleSet
         ((((∑ k : Fin (Fintype.card J), realTerm k : ℝ) : ℝ) : EReal))
             = ∑ k : Fin (Fintype.card J), (((realTerm k : ℝ) : EReal)) := by
                 exact
-                  ereal_coe_sum (Finset.univ : Finset (Fin (Fintype.card J))) realTerm
+                  EReal.coe_finsetSum (Finset.univ : Finset (Fin (Fintype.card J))) realTerm
         _ = ∑ k : Fin (Fintype.card J), ((l k : ℝ) : EReal) * fStrict k x := by
               refine Finset.sum_congr rfl ?_
               intro k hk
@@ -681,8 +682,7 @@ lemma not_exists_neg_support_with_affine_constraints
   have hxC : x ∈ P.constraintSet := by
     -- A negative value of the indicator-extended strict branch can only occur on `P.constraintSet`.
     by_contra hxC
-    simpa [nonaffineSupportExtension,
-      extendRealByTop, hxC] using hstrict_neg
+    simp [nonaffineSupportExtension, extendRealByTop, hxC] at hstrict_neg
   have hxSelected : x ∈ affineFeasibleSet P := by
     -- The affine and equality side conditions say exactly that `x` lies in the selected slice.
     exact ⟨hxC, hAffine, hEq⟩
@@ -940,7 +940,7 @@ lemma exists_affineSliceMargin_of_nonaffineSupport
               ∑ u : J, (((affineRealTerm u : ℝ) : EReal)) := hToJ
           _ = ((((∑ u : J, affineRealTerm u : ℝ) : ℝ) : EReal)) := by
                 symm
-                exact ereal_coe_sum (Finset.univ : Finset J) affineRealTerm
+                exact EReal.coe_finsetSum (Finset.univ : Finset J) affineRealTerm
       have hmarginE :
           (0 : EReal) ≤
             (((μ * nonaffineSupportExpression P v t alpha x : ℝ)) : EReal) +
@@ -994,18 +994,14 @@ lemma exists_affineSliceMargin_of_nonaffineSupport
                         affineRealTerm (Sum.inl i)) +
                         ∑ s : Sum (Fin (m - r)) (Fin (m - r)), affineRealTerm (Sum.inr s) :=
                   Fintype.sum_sum_type (f := affineRealTerm)
-                simpa [J] using hsum
+                simp [J]
         _ =
             (∑ i : {i : Fin r // i ∉ P.nonaffineInequalityIndices},
               beta i * affineInequalityRepresentative P i x) +
               ((∑ q : Fin (m - r), affineRealTerm (Sum.inr (Sum.inl q))) +
                 ∑ q : Fin (m - r), affineRealTerm (Sum.inr (Sum.inr q))) := by
                   congr 1
-                  simpa using
-                    (Fintype.sum_sum_type
-                      (f := fun s : Sum (Fin (m - r)) (Fin (m - r)) =>
-                        affineRealTerm (Sum.inr s))
-                      (α₁ := Fin (m - r)) (α₂ := Fin (m - r)))
+                  simp
         _ =
             (∑ i : {i : Fin r // i ∉ P.nonaffineInequalityIndices},
               beta i * affineInequalityRepresentative P i x) +
@@ -1175,7 +1171,7 @@ lemma exists_fullScaledSupport_of_affineSliceMargin
           ∑ i ∈ Finset.subtype (fun i : Fin r => i ∉ P.nonaffineInequalityIndices)
             (Finset.univ : Finset (Fin r)),
             alphaFull i.1 * P.inequalityConstraint i.1 x := by
-              simpa [A]
+              simp [A]
       _ =
           ∑ i ∈ Finset.univ.filter (fun i : Fin r => i ∉ P.nonaffineInequalityIndices),
             alphaFull i * P.inequalityConstraint i x := by

@@ -37,8 +37,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 theorem preparedDatum_closed_collar (d : normalizedDatum g x₀ δ k) (b : Bool)
     (hrec : δ'⁻¹ + 1 ≤ δ⁻¹)
-    (d' : normalizedDatum g (d.offsetPoint (cuttingSign_sq b)) δ' k')
-    (hmap : d'.map = d.recenteringMap (cuttingSign_sq b) hrec) (hside : d'.retainedSide = true)
+    (d' : normalizedDatum g (d.offsetPoint (Bool.realSign_sq b)) δ' k')
+    (hmap : d'.map = d.recenteringMap (Bool.realSign_sq b) hrec) (hside : d'.retainedSide = true)
     (hfit : δ'⁻¹ ≤ cuttingCollarWidth δ) (q : BoundaryS2 × Ico (0 : ℝ) δ'⁻¹) :
     d'.oriented.positiveRetainedMap q = d.map (cuttingCollarCylinderMap d.precision_pos b
       (q.1, ⟨q.2.val, q.2.property.1, q.2.property.2.trans_le hfit⟩)) := by
@@ -47,7 +47,7 @@ theorem preparedDatum_closed_collar (d : normalizedDatum g x₀ δ k) (b : Bool)
   apply congrArg d.map
   apply Subtype.ext
   rw [cuttingCollarCylinderMap_val]
-  change (q.1, cuttingSign b * (1 + q.2.val)) = (q.1, cuttingSign b + cuttingSign b * q.2.val)
+  change (q.1, Bool.realSign b * (1 + q.2.val)) = (q.1, Bool.realSign b + Bool.realSign b * q.2.val)
   exact Prod.ext rfl (by ring)
 end Correspondence
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -72,8 +72,8 @@ variable (hOriginal : ∀ i, f i = neckAmbientMap U (d₀ i))
 variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)

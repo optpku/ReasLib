@@ -15,6 +15,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Data.Finset.BlockPrefixes
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
+import all ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
@@ -502,17 +503,6 @@ private lemma integral_updateIntegrand_section_le
   · simp only [updateIntegrand, updateConditionalBound, ite_eq_right hs, integral_zero]
     positivity
 
-/-- Subtracting a constant inside a positive-size batch
-average is the same as subtracting it from the average. -/
-private lemma batchAverage_sub
-    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
-    (a : EuclideanSpace ℝ (Fin n)) :
-    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
-      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
-  have hbatch : (batch : ℝ) ≠ 0 := by positivity
-  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
-
 /-- On a corrected run, the nonrefresh integrand computes to
 the run's next raw squared error. -/
 private lemma updateIntegrand_eq_rawError
@@ -534,7 +524,7 @@ private lemma updateIntegrand_eq_rawError
   rw [← hkPredSucc,
     SPIDER.rawEstimate_of_update oracle run.point run.sample Q B b (k - 1) ω
       hnonrefreshPred,
-    batchAverage_sub]
+    SPIDER.batchAverage_sub]
   simp only [hkPredSucc]
   apply congrArg (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ 2)
   module
@@ -678,7 +668,7 @@ private lemma rawGradientErrorMeanSquare_refresh
     simp only [φ, state, freshBatch, preBatchState, hx, ite_eq_left,
       h.objectiveGradientExtension_eq hx]
     rw [SPIDER.rawEstimate_of_refresh oracle run.point run.sample Q B b k ω hrefresh,
-      batchAverage_sub]
+      SPIDER.batchAverage_sub]
   have hintegrable : Integrable (fun ω ↦
       ‖SPIDER.rawEstimate oracle run.point run.sample Q B b k ω -
         gradient f (run.point k ω)‖ ^ 2) P :=

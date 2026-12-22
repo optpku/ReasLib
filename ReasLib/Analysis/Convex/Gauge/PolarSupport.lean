@@ -490,7 +490,7 @@ theorem unitSublevel_polarGauge_eq_polarSet {n : ℕ} {k : (Fin n → ℝ) → E
     {xStar | polarGauge k xStar ≤ (1 : EReal)} =
         {xStar | SupportFunction.coordinate C xStar ≤ (1 : EReal)} := by
       ext xStar
-      rw [Set.mem_setOf_eq, Set.mem_setOf_eq,
+      rw [Set.mem_ofPred_eq, Set.mem_ofPred_eq,
         SupportFunction.coordinate_unitSublevel_eq_polarGauge hk xStar]
     _ = {xStar | ∀ x ∈ C, (x ⬝ᵥ xStar : ℝ) ≤ 1} :=
       SupportFunction.coordinate_sublevel_one_eq_polarSet

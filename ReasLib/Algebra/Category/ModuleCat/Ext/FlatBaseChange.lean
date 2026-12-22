@@ -109,7 +109,7 @@ theorem adjoint_naturality_right (f : R →+* S) (M : ModuleCat.{u} R)
     adjoint f M N' hf i
         (e.comp (Ext.mk₀ ((ModuleCat.restrictScalars f).map g)) (add_zero i)) =
       (adjoint f M N hf i e).comp (Ext.mk₀ g) (add_zero i) := by
-  letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
+  let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
     (ModuleCat.extendScalars_exact_of_flat f hf).1
   exact Adjunction.Ext.adjoint_naturality_right (ModuleCat.extendRestrictScalarsAdj f) e g
 
@@ -123,7 +123,7 @@ theorem adjoint_postcomp_unit (f : R →+* S) (M N : ModuleCat.{u} R)
           (Ext.mk₀ ((ModuleCat.extendRestrictScalarsAdj f).unit.app N))
           (add_zero i)) =
       map f M N hf i e := by
-  letI : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
+  let : PreservesFiniteLimits (ModuleCat.extendScalars.{u, u, u} f) :=
     (ModuleCat.extendScalars_exact_of_flat f hf).1
   exact Adjunction.Ext.adjoint_postcomp_unit (ModuleCat.extendRestrictScalarsAdj f) M N e
 

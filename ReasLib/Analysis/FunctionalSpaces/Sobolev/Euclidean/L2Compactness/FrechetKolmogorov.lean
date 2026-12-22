@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Approximation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Transfer
 import Mathlib.Topology.UniformSpace.Cauchy
@@ -56,14 +57,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance instMeasurableSpaceE_L2CompactnessFrechetKolmogorov : MeasurableSpace E := borel E
-local instance instBorelSpaceE_L2CompactnessFrechetKolmogorov : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_L2CompactnessFrechetKolmogorov :
-    OpensMeasurableSpace E := by infer_instance
-local instance instMeasurableAddE_L2CompactnessFrechetKolmogorov : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_L2CompactnessFrechetKolmogorov : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {K : Set E} {ψ : E → ℝ}
 
@@ -129,7 +124,7 @@ theorem totallyBounded_extendByZeroL2_image_of_forall_exists_translationIntegral
   rcases Set.mem_iUnion.1 hSu_cover with ⟨y, hy⟩
   rcases Set.mem_iUnion.1 hy with ⟨hyT, hyBall⟩
   have hyDist : dist (smoothL2 (E := E) (K := K) ψ hK hKm hψc hψcs u) y < ε / 2 := by
-    simpa [Metric.ball, Set.mem_setOf_eq] using hyBall
+    simpa [Metric.ball, Set.mem_ofPred_eq] using hyBall
   have hdist_smooth_ext :
       dist (extendByZeroL2 (E := E) (K := K) hKm u)
           (smoothL2 (E := E) (K := K) ψ hK hKm hψc hψcs u) ≤ ε / 2 := by
@@ -160,7 +155,7 @@ theorem totallyBounded_extendByZeroL2_image_of_forall_exists_translationIntegral
       lt_of_le_of_lt htri hlt
     simpa [add_halves ε] using htmp
   have hxBall : extendByZeroL2 (E := E) (K := K) hKm u ∈ Metric.ball y ε := by
-    simpa [Metric.ball, Set.mem_setOf_eq] using hxDist
+    simpa [Metric.ball, Set.mem_ofPred_eq] using hxDist
   exact Set.mem_iUnion.2 ⟨y, Set.mem_iUnion.2 ⟨hyT, hxBall⟩⟩
 
 theorem isCompact_closure_extendByZeroL2_image_of_forall_exists_translationIntegral_small

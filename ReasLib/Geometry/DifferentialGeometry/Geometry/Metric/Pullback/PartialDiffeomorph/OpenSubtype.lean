@@ -14,7 +14,6 @@ noncomputable section
 
 namespace DifferentialGeometry
 
-
 open Bundle
 open scoped Manifold ContDiff
 
@@ -52,7 +51,6 @@ theorem SmoothRiemannianMetric.restrictOpenInner_isVonNBounded
       {v : TangentSpace I x | g.restrictOpenInner (I := I) U x v v < 1} := by
   intro x
   exact g.isVonNBounded (x : M)
-
 
 variable [FiniteDimensional Real E]
 
@@ -132,7 +130,6 @@ theorem SmoothRiemannianMetric.restrictOpenInner_contMDiff
   filter_upwards with y
   rfl
 
-
 noncomputable def SmoothRiemannianMetric.restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     [T2Space U] :
@@ -159,7 +156,6 @@ theorem SmoothRiemannianMetric.restrictOpen_inner
     letI : IsManifold I ∞ U :=
       { U.instHasGroupoid (contDiffGroupoid ∞ I) with }
     (g.restrictOpen (I := I) U).inner x v w = g.inner (x : M) v w := rfl
-
 
 noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
     {U V : TopologicalSpace.Opens M} (g : SmoothRiemannianMetric I U) (hVU : V ≤ U)
@@ -234,31 +230,18 @@ noncomputable def SmoothRiemannianMetric.restrictOpenOfSubset
     filter_upwards with y
     rfl
 
-
 @[simp] theorem SmoothRiemannianMetric.restrictSubset_inner
     {U V : TopologicalSpace.Opens M} (g : SmoothRiemannianMetric I U) (hVU : V ≤ U)
     [T2Space V] (x : V) (v w : TangentSpace I x) :
     (g.restrictOpenOfSubset (I := I) hVU).inner x v w =
       g.inner (TopologicalSpace.Opens.inclusion hVU x) v w := rfl
 
-omit [FiniteDimensional Real E] in
-private theorem metric_eq_inner
-    {g g' : SmoothRiemannianMetric I M}
-    (h : ∀ (x : M) (v w : TangentSpace I x), g.inner x v w = g'.inner x v w) :
-    g = g' := by
-  obtain ⟨i₁, s₁, p₁, b₁, c₁⟩ := g
-  obtain ⟨i₂, s₂, p₂, b₂, c₂⟩ := g'
-  have hi : i₁ = i₂ :=
-    funext fun x => ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h x v w
-  subst hi
-  rfl
-
 @[simp] theorem SmoothRiemannianMetric.restrictOpen_flat
     (g : SmoothRiemannianMetric I M) {U V : TopologicalSpace.Opens M} (hVU : V ≤ U)
     [T2Space U] [T2Space V] :
     (g.restrictOpen (I := I) U).restrictOpenOfSubset (I := I) hVU =
       g.restrictOpen (I := I) V := by
-  apply metric_eq_inner
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rfl
 

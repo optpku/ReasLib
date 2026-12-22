@@ -100,7 +100,7 @@ theorem nonempty {n : ℕ} (h : ExtendsAtLength D n)
 @[stacks 0D81 "uniform length-zero Postnikov morphism extension"]
 theorem zero : ExtendsAtLength D 0 := by
   intro X X' P P' φ
-  haveI : IsIso P'.headToX := by
+  have : IsIso P'.headToX := by
     rcases P' with ⟨Y, toX, step⟩
     cases step
     infer_instance
@@ -125,7 +125,7 @@ set_option backward.isDefEq.respectTransparency false in
 @[stacks 0D81 "uniform length-one Postnikov morphism extension"]
 theorem one : ExtendsAtLength D 1 := by
   intro X X' P P' φ
-  haveI : IsIso P'.tail.headToX := by
+  have : IsIso P'.tail.headToX := by
     rcases P'.tail with ⟨Y, toX, step⟩
     cases step
     infer_instance

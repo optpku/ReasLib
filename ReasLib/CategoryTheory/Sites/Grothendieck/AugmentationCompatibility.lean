@@ -17,8 +17,6 @@ Degree-zero compatibility of augmented simplicial sites induces a canonical
 comparison of the total inverse-image functors.
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u v w

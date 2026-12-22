@@ -49,7 +49,6 @@ private theorem opensGrothendieckProof (Y : Type uC) [TopologicalSpace Y]
   Sheaf.isGrothendieckAbelian_of_essentiallySmall.{uC + 1}
     (Opens.grothendieckTopology Y) AddCommGrpCat.{uC + 1}
 
-set_option backward.privateInPublic true in
 /-- Abelian sheaves on the open-set site of a topological space form a
 Grothendieck abelian category when coefficients lie in the next universe. -/
 instance opensGrothendieckLargerCoefficients (Y : Type uC) [TopologicalSpace Y]

@@ -62,27 +62,6 @@ noncomputable def tridiagonalizationSpectralStepOracle
     intro _A _hTail hHerm
     exact exists_unitary_tridiagonalization_spectral _ hHerm
 
-/-- A Hermitian complex matrix on a finite linear order has a unitary
-tridiagonalization by descent with the Gram–Schmidt boundary step. -/
-alias exists_unitary_tridiagonalization := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
-
-/-- The Gram–Schmidt boundary step and the boundary descent driver give a
-unitary tridiagonalization of a Hermitian complex matrix. -/
-alias exists_unitary_tridiagonalization_boundary_framework :=
-  exists_unitary_tridiagonalization
-
-/--
-Hermitian unitary tridiagonalization obtained through the complex Householder
-unitary Hessenberg boundary route.
--/
-alias exists_unitary_tridiagonalization_householder_boundary := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
-
-/--
-Hermitian unitary tridiagonalization obtained through the complex Givens
-unitary Hessenberg boundary route.
--/
-alias exists_unitary_tridiagonalization_givens_boundary := _root_.MatDecompFormal.Instances.exists_unitary_tridiagonalization_spectral
-
 /-- A unitary tridiagonalization whose final similarity factor is an ordered
 product of concrete complex Householder matrices. -/
 abbrev ComplexHouseholderTridiagonalizationTrace
@@ -121,6 +100,7 @@ Hessenberg boundary input. The factorization is local to each boundary input. -/
 structure ComplexHouseholderTridiagonalizationStepTrace
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
     (A : Matrix ι ι ℂ) : Prop where
+  /-- A Householder boundary-step certificate supplies its unitary tridiagonalization. -/
   decomposition : HasUnitaryTridiagonalization A
   boundaryStepProduct :
     ∀ x_sub : PosHessenbergBoundaryUniverse.{u} ℂ,
@@ -134,6 +114,7 @@ at every positive complex Hessenberg boundary input. -/
 structure ComplexGivensTridiagonalizationStepTrace
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
     (A : Matrix ι ι ℂ) : Prop where
+  /-- A Givens boundary-step certificate supplies its unitary tridiagonalization. -/
   decomposition : HasUnitaryTridiagonalization A
   boundaryStepProduct :
     ∀ x_sub : PosHessenbergBoundaryUniverse.{u} ℂ,
@@ -141,55 +122,29 @@ structure ComplexGivensTridiagonalizationStepTrace
         (IsComplexGivensMatrix (hne := posHessenbergBoundaryUniverse_nonempty x_sub))
         (givensBoundaryStepQ x_sub)
 
-/-- A Householder boundary-step certificate supplies its unitary tridiagonalization. -/
-theorem hasUnitaryTridiagonalization_of_complexHouseholderStepTrace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    {A : Matrix ι ι ℂ} :
-    ComplexHouseholderTridiagonalizationStepTrace A →
-      HasUnitaryTridiagonalization A :=
-  ComplexHouseholderTridiagonalizationStepTrace.decomposition
-
-/-- A Givens boundary-step certificate supplies its unitary tridiagonalization. -/
-theorem hasUnitaryTridiagonalization_of_complexGivensStepTrace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    {A : Matrix ι ι ℂ} :
-    ComplexGivensTridiagonalizationStepTrace A →
-      HasUnitaryTridiagonalization A :=
-  ComplexGivensTridiagonalizationStepTrace.decomposition
-
-/-- For Hermitian `A`, Householder boundary descent gives a unitary
-tridiagonalization and a concrete Householder product for the step at every
-positive complex Hessenberg boundary input. -/
+/-- For Hermitian `A`, combine a spectral tridiagonalization with a factorization
+of each positive-dimensional Householder boundary step as a product of
+complex Householder matrices. -/
 def exists_householder_tridiagonalization_with_boundary_step_trace
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
     (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
     ComplexHouseholderTridiagonalizationStepTrace A := by
   exact
-    { decomposition := exists_unitary_tridiagonalization_householder_boundary A hA
+    { decomposition := exists_unitary_tridiagonalization_spectral A hA
       boundaryStepProduct := fun x_sub =>
         householderBoundaryStepQ_isProductOfComplexHouseholderMatrix x_sub }
 
-/-- For Hermitian `A`, Givens boundary descent gives a unitary tridiagonalization
-and a product of embedded complex Givens rotations for the step at every positive
-complex Hessenberg boundary input. -/
+/-- For Hermitian `A`, combine a spectral tridiagonalization with a factorization
+of each positive-dimensional Givens boundary step as a product of
+embedded complex Givens rotations. -/
 def exists_givens_tridiagonalization_with_boundary_step_trace
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
     (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
     ComplexGivensTridiagonalizationStepTrace A := by
   exact
-    { decomposition := exists_unitary_tridiagonalization_givens_boundary A hA
+    { decomposition := exists_unitary_tridiagonalization_spectral A hA
       boundaryStepProduct := fun x_sub =>
         givensBoundaryStepQ_isProductOfComplexGivensMatrix x_sub }
-
-/-- A Hermitian matrix has a unitary tridiagonalization and a Householder
-product certificate for every positive boundary step. -/
-alias exists_householder_tridiagonalization_with_step_trace :=
-  exists_householder_tridiagonalization_with_boundary_step_trace
-
-/-- A Hermitian matrix has a unitary tridiagonalization and a Givens
-product certificate for every positive boundary step. -/
-alias exists_givens_tridiagonalization_with_step_trace :=
-  exists_givens_tridiagonalization_with_boundary_step_trace
 
 /-- For Hermitian `A`, the Householder boundary reduction gives a unitary
 tridiagonalization whose final factor is an ordered product of unitary matrices
@@ -228,13 +183,5 @@ theorem exists_givens_tridiagonalization_with_product_trace
     (A : Matrix ι ι ℂ) (hA : A.IsHermitian) :
     GivensTridiagonalizationTrace A :=
   exists_givens_product_tridiagonalization A hA
-
-/-- A Hermitian matrix admits a tridiagonalization with a Householder-tagged
-product trace of the final unitary factor. -/
-alias exists_householder_tridiagonalization_with_trace := _root_.MatDecompFormal.Instances.exists_householder_tridiagonalization_with_product_trace
-
-/-- A Hermitian matrix admits a tridiagonalization with a Givens-tagged
-product trace of the final unitary factor. -/
-alias exists_givens_tridiagonalization_with_trace := _root_.MatDecompFormal.Instances.exists_givens_tridiagonalization_with_product_trace
 
 end MatDecompFormal.Instances

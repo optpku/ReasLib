@@ -17,7 +17,9 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterSmoothness
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.Closure
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.HalfRemainder
+import all ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.HalfRemainder
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
+import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet.Stability
 
 /-!
 # Center displacement along the DFP slow graph
@@ -73,45 +75,6 @@ private theorem halfCenterDisplacement_coordinates (ε p h : ℝ)
       field_simp [hD]
       ring
 
-/-- The slow-graph remainder assumptions force the two graph parameters to
-converge to their base values `2` and `1`. -/
-private theorem slowGraphParameters_tendsto (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    Tendsto p (𝓝 0) (𝓝 2) ∧ Tendsto h (𝓝 0) (𝓝 1) := by
-  let p₀ : ℝ → ℝ := fun ε ↦
-    2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h₀ : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  have hpowFive : Tendsto (fun ε : ℝ ↦ ε ^ 5) (𝓝 0) (𝓝 0) := by
-    have hcontinuous : ContinuousAt (fun ε : ℝ ↦ ε ^ 5) 0 := by
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num
-  have hp₀Tendsto : Tendsto p₀ (𝓝 0) (𝓝 2) := by
-    have hcontinuous : ContinuousAt p₀ 0 := by
-      dsimp only [p₀]
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num [p₀]
-  have hh₀Tendsto : Tendsto h₀ (𝓝 0) (𝓝 1) := by
-    have hcontinuous : ContinuousAt h₀ 0 := by
-      dsimp only [h₀]
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num [h₀]
-  have hpDiff : (fun ε ↦ p ε - p₀ ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [p₀] using hp
-  have hhDiff : (fun ε ↦ h ε - h₀ ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [h₀] using hh
-  constructor
-  · simpa only [sub_add_cancel, zero_add] using
-      (hpDiff.trans_tendsto hpowFive).add hp₀Tendsto
-  · simpa only [sub_add_cancel, zero_add] using
-      (hhDiff.trans_tendsto hpowFive).add hh₀Tendsto
-
 /-- Along a path converging to the base parameters, the exact first-leg center
 formula holds throughout a neighborhood of zero. -/
 private theorem halfCenterDisplacement_coordinates_eventuallyEq (p h : ℝ → ℝ)
@@ -138,85 +101,6 @@ private theorem halfCenterDisplacement_coordinates_eventuallyEq (p h : ℝ → �
   apply halfCenterDisplacement_coordinates ε (p ε) (h ε) hpε hhε
   simpa only [B] using hBε
 
-/-- The common rational coefficient in the first-leg center coordinates converges
-to `2` when the shape parameter converges to `2`. -/
-private theorem halfCenterCoefficient_tendsto (p : ℝ → ℝ)
-    (hp : Tendsto p (𝓝 0) (𝓝 2)) :
-    Tendsto
-      (fun ε : ℝ ↦ 2 * (p ε + 1) / (3 * (1 + 2 * ε ^ 3 + ε ^ 4)))
-      (𝓝 0) (𝓝 2) := by
-  have hB : Tendsto (fun ε : ℝ ↦ 1 + 2 * ε ^ 3 + ε ^ 4) (𝓝 0) (𝓝 1) := by
-    have hcontinuous : ContinuousAt (fun ε : ℝ ↦ 1 + 2 * ε ^ 3 + ε ^ 4) 0 := by
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num
-  have hnum : Tendsto (fun ε : ℝ ↦ 2 * (p ε + 1)) (𝓝 0) (𝓝 (2 * (2 + 1))) :=
-    tendsto_const_nhds.mul (hp.add tendsto_const_nhds)
-  have hden : Tendsto (fun ε : ℝ ↦ 3 * (1 + 2 * ε ^ 3 + ε ^ 4))
-      (𝓝 0) (𝓝 (3 * 1)) := tendsto_const_nhds.mul hB
-  have hdenNe : (3 : ℝ) * 1 ≠ 0 := by
-    norm_num
-  have hquotient := hnum.div hden hdenNe
-  norm_num at hquotient
-  have hpointwiseDivision :
-      (fun ε : ℝ ↦ 2 * (p ε + 1) / (3 * (1 + 2 * ε ^ 3 + ε ^ 4))) =
-        (fun ε : ℝ ↦ 2 * (p ε + 1)) /
-          (fun ε : ℝ ↦ 3 * (1 + 2 * ε ^ 3 + ε ^ 4)) := by
-    funext ε
-    rfl
-  rw [hpointwiseDivision]
-  exact hquotient
-
-/-- The polynomial slow-graph path is smooth to every finite order at zero. -/
-private theorem slowGraphJetPath_contDiffAt (k : ℕ∞ω) :
-    ContDiffAt ℝ k slowGraphJetPath 0 := by
-  have hpolynomial : ContDiffAt ℝ k
-      (fun ε : ℝ ↦
-        (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4, 1 + 8 * ε ^ 3)) 0 := by
-    fun_prop
-  have hpathEq : slowGraphJetPath =
-      (fun ε : ℝ ↦
-        (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4, 1 + 8 * ε ^ 3)) := by
-    funext ε
-    exact slowGraphJetPath_apply ε
-  simpa only [hpathEq] using hpolynomial
-
-/-- The polynomial slow-graph path starts at the base two-leg state `(0, 2, 1)`. -/
-private theorem slowGraphJetPath_zero :
-    slowGraphJetPath 0 = ((0, 2, 1) : ℝ × ℝ × ℝ) := by
-  rw [slowGraphJetPath_apply]
-  norm_num
-
-/-- Along a path agreeing with the slow graph through order five, the low
-coordinate of the normalized full-cycle center displacement equals
-`-(116 / 5) * ε ^ 6 + (38 / 5) * ε ^ 7` up to `O(ε ^ 8)`. -/
-theorem slowFullLowRemainder (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦
-      (observableMap (ε, p ε, h ε)).fullCenterDisplacement 0 -
-        (-(116 / 5) * ε ^ 6 + (38 / 5) * ε ^ 7)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 8) := by
-  exact slowFullLowRemainderViaStability p h hp hh
-
-/-- Along a path agreeing with the slow graph through order five, the high
-coordinate of the normalized full-cycle center displacement equals
-`-(508 / 5) * ε ^ 8` up to `O(ε ^ 9)`. -/
-theorem slowFullHighRemainder (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦
-      (observableMap (ε, p ε, h ε)).fullCenterDisplacement 1 -
-        (-(508 / 5) * ε ^ 8)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 9) := by
-  exact slowFullHighRemainderViaStability p h hp hh
-
 /-- Along any path agreeing with the slow graph through order five, the
 normalized first-leg center displacement is `O(ε ^ 3)`. -/
 theorem slowHalfBound (p h : ℝ → ℝ)
@@ -228,7 +112,7 @@ theorem slowHalfBound (p h : ℝ → ℝ)
     (fun ε : ℝ ↦
       (observableMap (ε, p ε, h ε)).halfCenterDisplacement) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 3) := by
-  obtain ⟨hpTendsto, hhTendsto⟩ := slowGraphParameters_tendsto p h hp hh
+  obtain ⟨hpTendsto, hhTendsto⟩ := Internal.slowGraphParameters_tendsto p h hp hh
   have hcoordinates :=
     halfCenterDisplacement_coordinates_eventuallyEq p h hpTendsto hhTendsto
   let c : ℝ → ℝ := fun ε ↦

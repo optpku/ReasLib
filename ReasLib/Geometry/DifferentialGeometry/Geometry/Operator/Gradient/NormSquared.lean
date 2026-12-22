@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -69,31 +68,8 @@ theorem normGradSqFun_eq_zero_iff
     rw [normGradSqFun_def, gradFun_eq_zero_of_mfderiv_eq_zero g f hzero]
     simp
 
-namespace BochnerInternal
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contMDiff_g_inner
-    (g : SmoothRiemannianMetric I M)
-    {v w : ∀ x : M, TangentSpace I x}
-    (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E
-        (E := (TangentSpace I : M → Type _)) x (v x)))
-    (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E
-        (E := (TangentSpace I : M → Type _)) x (w x))) :
-    ContMDiff I 𝓘(ℝ) ∞ (fun b : M => g.inner b (v b) (w b)) := by
-  let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
-    ⟨g.toRiemannianMetric⟩
-  have h := ContMDiff.inner_bundle (F := E) (B := M) (E := (TangentSpace I : M → Type _))
-    (b := fun x => x) (v := v) (w := w) hv hw
-  refine h.congr ?_
-  intro b
-  rfl
-
-end BochnerInternal
-
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem contMDiff_g_inner_of_smooth_sections
     (g : SmoothRiemannianMetric I M)
@@ -105,7 +81,13 @@ theorem contMDiff_g_inner_of_smooth_sections
   have hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => TotalSpace.mk' E
         (E := (TangentSpace I : M → Type _)) x (Y x)) := Y.contMDiff
-  exact BochnerInternal.contMDiff_g_inner (I := I) (M := M) g hX hY
+  let rb : Bundle.RiemannianBundle (TangentSpace I : M → Type _) :=
+    ⟨g.toRiemannianMetric⟩
+  have h := ContMDiff.inner_bundle (F := E) (B := M) (E := (TangentSpace I : M → Type _))
+    (b := fun x => x) (v := fun x => X x) (w := fun x => Y x) hX hY
+  refine h.congr ?_
+  intro b
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normGradSqFun_continuous [I.Boundaryless]

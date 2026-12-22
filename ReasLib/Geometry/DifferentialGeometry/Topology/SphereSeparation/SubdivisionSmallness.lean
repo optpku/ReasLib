@@ -97,7 +97,7 @@ noncomputable def barycentricResidual {n : ℕ} (hn : 0 < n)
   let e : coordinateSet ℝ (Fin (n + 1)) :=
     coordinateSingle (S := ℝ) (σ 0)
   let a : ℝ := ((n : ℝ) + 1)⁻¹
-  let q : ℝ := barycentricContractionFactor n
+  let q : ℝ := affineSubdivisionFactor n
   have hq : 0 < q := div_pos (Nat.cast_pos.2 hn) (by positivity)
   refine ⟨fun i ↦ (b i - a * e i) / q, ?_⟩
   constructor
@@ -123,7 +123,7 @@ noncomputable def barycentricResidual {n : ℕ} (hn : 0 < n)
     rw [← Finset.sum_mul, Finset.sum_sub_distrib, ← Finset.mul_sum]
     change ((∑ i, b.val i) - a * ∑ i, e.val i) * q⁻¹ = 1
     rw [b.property.2, e.property.2, mul_one]
-    dsimp only [q, a, barycentricContractionFactor]
+    dsimp only [q, a, affineSubdivisionFactor]
     field_simp
     ring
 
@@ -133,15 +133,15 @@ theorem barycentricPrefixBarycenter_eq_common_add_residual
     (nonemptyFaceBarycenter (barycentricPrefix σ k)
         (barycentricPrefix_nonempty σ k) : Fin (n + 1) → ℝ) =
       fun i ↦ ((n : ℝ) + 1)⁻¹ * coordinateSingle (σ 0) i +
-        barycentricContractionFactor n * barycentricResidual hn σ k i := by
+        affineSubdivisionFactor n * barycentricResidual hn σ k i := by
   funext i
   change _ = ((n : ℝ) + 1)⁻¹ * coordinateSingle (σ 0) i +
-    barycentricContractionFactor n *
+    affineSubdivisionFactor n *
       ((nonemptyFaceBarycenter (barycentricPrefix σ k)
         (barycentricPrefix_nonempty σ k) i -
           ((n : ℝ) + 1)⁻¹ * coordinateSingle (σ 0) i) /
-            barycentricContractionFactor n)
-  have hq : barycentricContractionFactor n ≠ 0 :=
+            affineSubdivisionFactor n)
+  have hq : affineSubdivisionFactor n ≠ 0 :=
     ne_of_gt (div_pos (Nat.cast_pos.2 hn) (by positivity))
   field_simp
   ring
@@ -154,7 +154,7 @@ theorem affineStandardSimplexMap_barycentricPrefixBarycenter
       (nonemptyFaceBarycenter (barycentricPrefix σ k)
         (barycentricPrefix_nonempty σ k)) : Fin (n + 1) → ℝ) =
       fun i ↦ ((n : ℝ) + 1)⁻¹ * v (σ 0) i +
-        barycentricContractionFactor n *
+        affineSubdivisionFactor n *
           affineStandardSimplexMap v (barycentricResidual hn σ k) i := by
   classical
   funext i
@@ -163,27 +163,27 @@ theorem affineStandardSimplexMap_barycentricPrefixBarycenter
       (nonemptyFaceBarycenter (barycentricPrefix σ k)
         (barycentricPrefix_nonempty σ k)).val j =
       ((n : ℝ) + 1)⁻¹ * coordinateSingle (σ 0) j +
-        barycentricContractionFactor n * barycentricResidual hn σ k j :=
+        affineSubdivisionFactor n * barycentricResidual hn σ k j :=
     congr_fun (barycentricPrefixBarycenter_eq_common_add_residual hn σ k) j
   simp_rw [hb]
   calc
     (∑ j, (((n : ℝ) + 1)⁻¹ * coordinateSingle (σ 0) j +
-        barycentricContractionFactor n * barycentricResidual hn σ k j) *
+        affineSubdivisionFactor n * barycentricResidual hn σ k j) *
           v j i) =
       ((n : ℝ) + 1)⁻¹ *
           ∑ j, coordinateSingle (σ 0) j * v j i +
-        barycentricContractionFactor n *
+        affineSubdivisionFactor n *
           ∑ j, barycentricResidual hn σ k j * v j i := by
             rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
             apply Finset.sum_congr rfl
             intro j _
             ring
     _ = ((n : ℝ) + 1)⁻¹ * v (σ 0) i +
-        barycentricContractionFactor n *
+        affineSubdivisionFactor n *
           affineStandardSimplexMap v (barycentricResidual hn σ k) i := by
       change ((n : ℝ) + 1)⁻¹ *
           affineStandardSimplexMap v (coordinateSingle (σ 0)) i +
-        barycentricContractionFactor n *
+        affineSubdivisionFactor n *
           affineStandardSimplexMap v (barycentricResidual hn σ k) i = _
       rw [affineStandardSimplexMap_vertex]
 
@@ -198,14 +198,14 @@ theorem dist_affineStandardSimplexMap_barycentricVertices_le
         (affineStandardSimplexMap v
           (nonemptyFaceBarycenter (barycentricPrefix σ l)
             (barycentricPrefix_nonempty σ l))) ≤
-      barycentricContractionFactor n *
+      affineSubdivisionFactor n *
         Metric.diam (Set.range (affineStandardSimplexMap v)) := by
   let f := affineStandardSimplexMap v
-  let q := barycentricContractionFactor n
+  let q := affineSubdivisionFactor n
   let a : ℝ := ((n : ℝ) + 1)⁻¹
   let zk := barycentricResidual hn σ k
   let zl := barycentricResidual hn σ l
-  have hq : 0 ≤ q := barycentricContractionFactor_nonneg n
+  have hq : 0 ≤ q := affineSubdivisionFactor_nonneg n
   have hk := affineStandardSimplexMap_barycentricPrefixBarycenter hn v σ k
   have hl := affineStandardSimplexMap_barycentricPrefixBarycenter hn v σ l
   have hdist : dist (f zk) (f zl) ≤ Metric.diam (Set.range f) :=
@@ -313,11 +313,11 @@ theorem diam_range_affineStandardSimplexMap_comp_barycentric_le
     (σ : Equiv.Perm (Fin (n + 1))) :
     Metric.diam (Set.range ((affineStandardSimplexMap v).comp
       (barycentricPermutationSimplexMap σ))) ≤
-        barycentricContractionFactor n *
+        affineSubdivisionFactor n *
           Metric.diam (Set.range (affineStandardSimplexMap v)) := by
-  let r := barycentricContractionFactor n *
+  let r := affineSubdivisionFactor n *
     Metric.diam (Set.range (affineStandardSimplexMap v))
-  have hr : 0 ≤ r := mul_nonneg (barycentricContractionFactor_nonneg n)
+  have hr : 0 ≤ r := mul_nonneg (affineSubdivisionFactor_nonneg n)
     Metric.diam_nonneg
   rw [show barycentricPermutationSimplexMap σ =
       affineStandardSimplexMap (fun k ↦
@@ -346,14 +346,14 @@ private theorem diam_univ_stdSimplex_le (ι : Type) [Fintype ι] :
 theorem diam_range_iteratedBarycentricSimplexMap_le
     (n k : ℕ) (w : BarycentricWord n k) :
     Metric.diam (Set.range (iteratedBarycentricSimplexMap n k w)) ≤
-      barycentricContractionFactor n ^ k := by
+      affineSubdivisionFactor n ^ k := by
   by_cases hn : n = 0
   · subst n
     rw [Metric.diam_subsingleton (s :=
       Set.range (iteratedBarycentricSimplexMap 0 k w)) (by
         intro x _ y _
         exact (coordinateEquiv ℝ (Fin 1)).symm.injective (Subsingleton.elim _ _))]
-    exact pow_nonneg (barycentricContractionFactor_nonneg 0) k
+    exact pow_nonneg (affineSubdivisionFactor_nonneg 0) k
   · have hnpos : 0 < n := Nat.pos_of_ne_zero hn
     induction k with
     | zero =>
@@ -369,24 +369,24 @@ theorem diam_range_iteratedBarycentricSimplexMap_le
         calc
           Metric.diam (Set.range ((affineStandardSimplexMap v).comp
               (barycentricPermutationSimplexMap (w (Fin.last k))))) ≤
-              barycentricContractionFactor n *
+              affineSubdivisionFactor n *
                 Metric.diam (Set.range (affineStandardSimplexMap v)) :=
             diam_range_affineStandardSimplexMap_comp_barycentric_le
               hnpos v _
-          _ ≤ barycentricContractionFactor n *
-                barycentricContractionFactor n ^ k := by
+          _ ≤ affineSubdivisionFactor n *
+                affineSubdivisionFactor n ^ k := by
             apply mul_le_mul_of_nonneg_left _
-              (barycentricContractionFactor_nonneg n)
+              (affineSubdivisionFactor_nonneg n)
             rw [← hv]
             exact ih w'
-          _ = barycentricContractionFactor n ^ (k + 1) := by
+          _ = affineSubdivisionFactor n ^ (k + 1) := by
             rw [pow_succ]
             ring
 
 theorem exists_pow_barycentricContractionFactor_lt
     (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ k : ℕ, barycentricContractionFactor n ^ k < ε :=
-  exists_pow_lt_of_lt_one hε (barycentricContractionFactor_lt_one n)
+    ∃ k : ℕ, affineSubdivisionFactor n ^ k < ε :=
+  exists_pow_lt_of_lt_one hε (affineSubdivisionFactor_lt_one n)
 
 theorem standardSimplex_openCover_lebesgueNumber
     {n : ℕ} {ι : Sort*} (U : ι → Set (coordinateSet ℝ (Fin (n + 1))))

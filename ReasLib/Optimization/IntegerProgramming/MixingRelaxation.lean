@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
+import all ReasLib.Analysis.Convex.ExtremeRay
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
@@ -61,7 +62,7 @@ lemma exercise_3_29_ray_succ_head_coordinate_effect
   have hsucc_ne_zero : ¬ (Fin.succ t0 : Fin (n + 1)) = 0 := by
     simp
   have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ t0 := by
-    simpa [eq_comm] using hsucc_ne_zero
+    simp [eq_comm]
   constructor
   · simp [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, hsucc_ne_zero, hzero_ne_succ]
   · simp [Pi.sub_apply, Pi.smul_apply, exercise_3_29_ray, hsucc_ne_zero, hzero_ne_succ]
@@ -80,7 +81,7 @@ lemma exercise_3_29_ray_succ_support_coordinate_effect
   have hsucc_ne_zero : ¬ (Fin.succ t0 : Fin (n + 1)) = 0 := by
     simp
   have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ t0 := by
-    simpa [eq_comm] using hsucc_ne_zero
+    simp [eq_comm]
   constructor
   · calc
       (x + ε • exercise_3_29_ray (Fin.succ t0)) 0 +
@@ -112,7 +113,7 @@ lemma exercise_3_29_ray_succ_offsupport_coordinate_effect
   have hsucc_ne_zero : ¬ (Fin.succ t0 : Fin (n + 1)) = 0 := by
     simp
   have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ t0 := by
-    simpa [eq_comm] using hsucc_ne_zero
+    simp [eq_comm]
   constructor
   · simp [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, ht, hsucc_ne_zero, hzero_ne_succ]
   · simp [Pi.sub_apply, Pi.smul_apply, exercise_3_29_ray, ht, hsucc_ne_zero, hzero_ne_succ]
@@ -257,7 +258,7 @@ private lemma eq_smul_ray_succ_of_unique_support
   · have hs : ¬ (Fin.succ t0 : Fin (n + 1)) = 0 := by
       simp
     have hs' : ¬ (0 : Fin (n + 1)) = Fin.succ t0 := by
-      simpa [eq_comm] using hs
+      simp [eq_comm]
     simp [exercise_3_29_ray, h0, hs, hs']
   · intro t
     by_cases ht : t = t0
@@ -300,23 +301,6 @@ private lemma ray_zero_mixed_effect
             simp [Pi.sub_apply, Pi.smul_apply, exercise_3_29_ray]
       _ = x 0 + x (Fin.succ t) := by
             ring
-
-/-- A positive weighted sum of two nonnegative reals can vanish only if
-both summands vanish. -/
-private lemma eq_zero_of_positive_weighted_sum_eq_zero
-    {μ₁ μ₂ a b : ℝ} (hμ₁ : 0 < μ₁) (hμ₂ : 0 < μ₂) (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hsum : μ₁ * a + μ₂ * b = 0) :
-    a = 0 ∧ b = 0 := by
-  -- Each summand is nonnegative, so equality to zero forces both summands to be zero.
-  have hμ₁a_nonneg : 0 ≤ μ₁ * a := mul_nonneg (le_of_lt hμ₁) ha
-  have hμ₂b_nonneg : 0 ≤ μ₂ * b := mul_nonneg (le_of_lt hμ₂) hb
-  have hμ₁a_zero : μ₁ * a = 0 := by
-    linarith
-  have hμ₂b_zero : μ₂ * b = 0 := by
-    linarith
-  constructor
-  · exact (mul_eq_zero.mp hμ₁a_zero).resolve_left hμ₁.ne'
-  · exact (mul_eq_zero.mp hμ₂b_zero).resolve_left hμ₂.ne'
 
 /-- For a feasible point, adding or subtracting a nonnegative step along the head direction
 preserves feasibility when the step is at most the head coordinate. -/
@@ -403,7 +387,7 @@ private lemma sum_succ_rays_mem_recessionCone
     PointedCone.smul_mem _ (hcoeff t) (ray_mem_recessionCone b (Fin.succ t))
 
 /-- Every finite sum of successor rays has head coordinate `0`. -/
-private lemma sum_succ_rays_head
+protected lemma Internal.sum_succ_rays_head
     {n : ℕ} (coeff : Fin n → ℝ) :
     (∑ t : Fin n, coeff t • exercise_3_29_ray (Fin.succ t)) 0 = 0 := by
   -- Only the distinguished head-positive ray `r⁰` contributes at coordinate `0`.
@@ -417,14 +401,14 @@ private lemma sum_succ_rays_head
           have hsucc_ne_zero : ¬ (Fin.succ t : Fin (n + 1)) = 0 := by
             simp
           have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ t := by
-            simpa [eq_comm] using hsucc_ne_zero
+            simp [eq_comm]
           simp [Pi.smul_apply, exercise_3_29_ray, hsucc_ne_zero, hzero_ne_succ]
     _ = 0 := by
           simp
 
 /-- A finite sum of successor rays reads off the coefficient at the
 matching successor coordinate. -/
-private lemma sum_succ_rays_apply_succ
+protected lemma Internal.sum_succ_rays_apply_succ
     {n : ℕ} (coeff : Fin n → ℝ) (t0 : Fin n) :
     (∑ t : Fin n, coeff t • exercise_3_29_ray (Fin.succ t)) (Fin.succ t0) = coeff t0 := by
   -- Only the matching successor ray survives at coordinate `Fin.succ t0`.
@@ -436,7 +420,7 @@ private lemma sum_succ_rays_apply_succ
           apply Finset.sum_congr rfl
           intro t ht
           by_cases htt : t = t0
-          · simp [Pi.smul_apply, exercise_3_29_ray, htt, eq_comm]
+          · simp [Pi.smul_apply, exercise_3_29_ray, htt]
           · have ht0t : t0 ≠ t := by
               simpa [eq_comm] using htt
             simp [Pi.smul_apply, exercise_3_29_ray, htt, ht0t]
@@ -456,7 +440,7 @@ private lemma sum_succ_rays_erase_apply_succ
       if t0 = t1 then 0 else coeff t0 := by
   -- Isolate the deleted-support `if`-normalization once, then reuse the clean
   -- coordinate formula downstream.
-  simpa using sum_succ_rays_apply_succ
+  simpa using Internal.sum_succ_rays_apply_succ
     (coeff := fun t : Fin n ↦ if t = t1 then 0 else coeff t) t0
 
 /-- Every vector expands in the distinguished directions with head coefficient `r₀`
@@ -489,7 +473,7 @@ lemma eq_ray_combination
                 have hsucc_ne_zero : ¬ (Fin.succ u : Fin (n + 1)) = 0 := by
                   simp
                 have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ u := by
-                  simpa [eq_comm] using hsucc_ne_zero
+                  simp [eq_comm]
                 simp [exercise_3_29_ray, hsucc_ne_zero, hzero_ne_succ]
               simp [Pi.smul_apply, hu_zero]
       _ = r 0 := by
@@ -520,7 +504,7 @@ lemma eq_ray_combination
               apply Finset.sum_congr rfl
               intro u hu
               by_cases hut : u = t
-              · simp [exercise_3_29_ray, hut, eq_comm]
+              · simp [exercise_3_29_ray, hut]
               · have htu : t ≠ u := by
                   simpa [eq_comm] using hut
                 simp [exercise_3_29_ray, hut, htu]
@@ -602,7 +586,7 @@ private lemma ray_zero_not_sameRay_of_head_zero
   rcases hsame.exists_nonneg_right hq_ne with ⟨a, ha, hray_eq⟩
   have hcoord := congrArg (fun p => p 0) hray_eq
   have : (1 : ℝ) = 0 := by
-    simpa [exercise_3_29_ray, hq0, Pi.smul_apply] using hcoord
+    simp [exercise_3_29_ray, hq0, Pi.smul_apply] at hcoord
   exact one_ne_zero this
 
 /-- A vector that vanishes on the support of `rᵗ¹` but is positive at a
@@ -616,12 +600,12 @@ private lemma ray_succ_not_sameRay_of_support_gap
   have hq_ne : q ≠ 0 := by
     intro hq_zero
     have : (0 : ℝ) < 0 := by
-      simpa [hq_zero] using hq_pos
+      simp [hq_zero] at hq_pos
     linarith
   rcases hsame.exists_nonneg_right hq_ne with ⟨a, ha, hray_eq⟩
   have hcoord := congrArg (fun p => p (Fin.succ t1)) hray_eq
   have : (1 : ℝ) = 0 := by
-    simpa [exercise_3_29_ray, hq_gap, Pi.smul_apply] using hcoord
+    simp [exercise_3_29_ray, hq_gap, Pi.smul_apply] at hcoord
   exact one_ne_zero this
 
 /-- If both the head coefficient and one successor coefficient are
@@ -642,11 +626,11 @@ private lemma proper_conic_combination_of_pos_head_and_tail
       (fun t : Fin n ↦ r 0 + r (Fin.succ t)) hr_props.2
   have hq0 : q 0 = 0 := by
     -- The canonical tail part has no head contribution.
-    simpa [q] using sum_succ_rays_head
+    simpa [q] using Internal.sum_succ_rays_head
       (coeff := fun t : Fin n ↦ r 0 + r (Fin.succ t))
   have hq_t0 : q (Fin.succ t0) = r 0 + r (Fin.succ t0) := by
     -- At the chosen support coordinate, the tail part reads off exactly the positive coefficient.
-    simpa [q] using sum_succ_rays_apply_succ
+    simpa [q] using Internal.sum_succ_rays_apply_succ
       (coeff := fun t : Fin n ↦ r 0 + r (Fin.succ t)) t0
   have hq_ne : q ≠ 0 := by
     -- A positive support coordinate prevents the tail part from vanishing.
@@ -654,7 +638,7 @@ private lemma proper_conic_combination_of_pos_head_and_tail
     have hq_pos : 0 < q (Fin.succ t0) := by
       simpa [hq_t0] using ht0
     have : (0 : ℝ) < 0 := by
-      simpa [hq_zero] using hq_pos
+      simp [hq_zero] at hq_pos
     linarith
   refine ⟨exercise_3_29_ray (0 : Fin (n + 1)), q,
     ray_mem_recessionCone b 0, hq_mem,
@@ -688,7 +672,7 @@ private lemma proper_conic_combination_of_two_pos_tail
       (fun t : Fin n ↦ if t = t1 then 0 else r (Fin.succ t)) hcoeff_nonneg
   have hq0 : q 0 = 0 := by
     -- Successor-ray combinations always have zero head coordinate.
-    simpa [q] using sum_succ_rays_head
+    simpa [q] using Internal.sum_succ_rays_head
       (coeff := fun t : Fin n ↦ if t = t1 then 0 else r (Fin.succ t))
   have hq_t1 : q (Fin.succ t1) = 0 := by
     -- The deleted support coordinate vanishes by construction.
@@ -706,7 +690,7 @@ private lemma proper_conic_combination_of_two_pos_tail
     have hq_pos : 0 < q (Fin.succ t2) := by
       simpa [hq_t2] using ht2_pos
     have : (0 : ℝ) < 0 := by
-      simpa [hq_zero] using hq_pos
+      simp [hq_zero] at hq_pos
     linarith
   refine ⟨exercise_3_29_ray (Fin.succ t1), q,
     ray_mem_recessionCone b (Fin.succ t1), hq_mem,
@@ -720,18 +704,18 @@ private lemma proper_conic_combination_of_two_pos_tail
   · have hsucc_ne_zero : ¬ (Fin.succ t1 : Fin (n + 1)) = 0 := by
       simp
     have hzero_ne_succ : ¬ (0 : Fin (n + 1)) = Fin.succ t1 := by
-      simpa [eq_comm] using hsucc_ne_zero
-    simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, h0, hq0, hsucc_ne_zero, hzero_ne_succ]
+      simp [eq_comm]
+    simp [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, h0, hq0, hsucc_ne_zero, hzero_ne_succ]
   · intro t
     by_cases htt : t = t1
     · subst t
-      simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, hq_t1]
+      simp [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, hq_t1]
     · have hq_t : q (Fin.succ t) = r (Fin.succ t) := by
           simpa [q, htt] using sum_succ_rays_erase_apply_succ
             (coeff := fun u : Fin n ↦ r (Fin.succ u)) t1 t
       have htt' : t1 ≠ t := by
         exact fun h => htt h.symm
-      simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, hq_t, htt, htt']
+      simp [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray, hq_t, htt]
 
 /-- Extreme-rayhood is invariant under replacing a nonzero generator by
 another nonzero vector on the same ray. -/
@@ -818,7 +802,7 @@ private lemma mem_extremePoints_iff_eq_basepoint {n : ℕ} (b : Fin n → ℝ)
         -- The base point has head coordinate `0`, so the head convex combination must vanish.
         have hcoord := congrArg (fun p => p 0) hline
         simpa [AffineMap.lineMap_apply_module] using hcoord
-      have hhead_vanish := eq_zero_of_positive_weighted_sum_eq_zero
+      have hhead_vanish := Real.eq_zero_of_positive_weighted_sum_eq_zero
         h_one_sub_a ha.1 hy0_nonneg hz0_nonneg hhead_zero
       have hy0 : y 0 = 0 := hhead_vanish.1
       have hytail : ∀ t : Fin n, y (Fin.succ t) = b t := by
@@ -838,7 +822,7 @@ private lemma mem_extremePoints_iff_eq_basepoint {n : ℕ} (b : Fin n → ℝ)
             (1 - a) * (y 0 + y (Fin.succ t) - b t) +
               a * (z 0 + z (Fin.succ t) - b t) = 0 := by
           linarith
-        have hy_slack_zero := (eq_zero_of_positive_weighted_sum_eq_zero
+        have hy_slack_zero := (Real.eq_zero_of_positive_weighted_sum_eq_zero
           h_one_sub_a ha.1 hy_slack_nonneg hz_slack_nonneg hslack_zero).1
         linarith
       ext i
@@ -870,7 +854,7 @@ lemma ray_isExtremeRay {n : ℕ} (b : Fin n → ℝ) (s : Fin (n + 1)) :
         have hsum' : μ₁ * u 0 + μ₂ * v 0 + (μ₁ * u (Fin.succ t) + μ₂ * v (Fin.succ t)) = 0 := by
           simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray] using hcoord.symm
         linarith
-      exact (eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
+      exact (Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
         (hu_props.2 t) (hv_props.2 t) hsum).1
     have hv_same : SameRay ℝ v (exercise_3_29_ray (0 : Fin (n + 1))) := by
       apply sameRay_ray_zero_of_mixed_eq_zero hv_mem hv_ne
@@ -880,7 +864,7 @@ lemma ray_isExtremeRay {n : ℕ} (b : Fin n → ℝ) (s : Fin (n + 1)) :
         have hsum' : μ₁ * u 0 + μ₂ * v 0 + (μ₁ * u (Fin.succ t) + μ₂ * v (Fin.succ t)) = 0 := by
           simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray] using hcoord.symm
         linarith
-      exact (eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
+      exact (Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
         (hu_props.2 t) (hv_props.2 t) hsum).2
     have huv_same : SameRay ℝ u v :=
       SameRay.trans hu_same hv_same.symm
@@ -891,7 +875,7 @@ lemma ray_isExtremeRay {n : ℕ} (b : Fin n → ℝ) (s : Fin (n + 1)) :
     have hsum_head : μ₁ * u 0 + μ₂ * v 0 = 0 := by
       simpa [Pi.add_apply, Pi.smul_apply, exercise_3_29_ray,
         Ne.symm (Fin.succ_ne_zero t0)] using huv_head.symm
-    have hhead_zero := eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
+    have hhead_zero := Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
       hu_props.1 hv_props.1 hsum_head
     have hu0 : u 0 = 0 := hhead_zero.1
     have hv0 : v 0 = 0 := hhead_zero.2
@@ -907,7 +891,7 @@ lemma ray_isExtremeRay {n : ℕ} (b : Fin n → ℝ) (s : Fin (n + 1)) :
         simpa [hu0] using hu_props.2 t
       have hv_tail_nonneg : 0 ≤ v (Fin.succ t) := by
         simpa [hv0] using hv_props.2 t
-      exact (eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
+      exact (Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
         hu_tail_nonneg hv_tail_nonneg hsum).1
     have hv_same : SameRay ℝ v (exercise_3_29_ray (Fin.succ t0)) := by
       apply sameRay_ray_succ_of_unique_support hv_mem hv_ne hv0
@@ -921,7 +905,7 @@ lemma ray_isExtremeRay {n : ℕ} (b : Fin n → ℝ) (s : Fin (n + 1)) :
         simpa [hu0] using hu_props.2 t
       have hv_tail_nonneg : 0 ≤ v (Fin.succ t) := by
         simpa [hv0] using hv_props.2 t
-      exact (eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
+      exact (Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂
         hu_tail_nonneg hv_tail_nonneg hsum).2
     have huv_same : SameRay ℝ u v :=
       SameRay.trans hu_same hv_same.symm

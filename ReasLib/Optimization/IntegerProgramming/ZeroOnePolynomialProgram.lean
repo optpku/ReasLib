@@ -96,16 +96,6 @@ theorem mem_objectiveValues_iff
       ∃ x : Fin n → ℝ, x ∈ P.feasibleSet ∧ P.objectiveValue x = r := by
   simp [objectiveValues, Set.mem_image]
 
-/-- Membership in `P.objectiveValues` is equivalent to the existence of a feasible binary vector
-attaining the value `r`. -/
-theorem mem_objectiveValues_iff_exists_feasible
-    {m n : ℕ}
-    {P : ZeroOnePolynomialProgram m n}
-    {r : ℝ} :
-    r ∈ P.objectiveValues ↔
-      ∃ x : Fin n → ℝ, x ∈ P.feasibleSet ∧ P.objectiveValue x = r := by
-  exact mem_objectiveValues_iff
-
 end ZeroOnePolynomialProgram
 
 end

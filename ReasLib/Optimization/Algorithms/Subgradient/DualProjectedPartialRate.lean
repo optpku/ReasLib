@@ -177,7 +177,7 @@ public lemma partialAverageMem
     partialAvg k ∈ X := by
   by_cases hzero : ∃ n ∈ Finset.Icc (k / 2) k, constraintSeq n = 0
   · have hcurrent :=
-      dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero
+      dual_projected_subgradient_partial_average_iterate_zero_constraint
         (X := X) (g := g) xSel γ lam0 (k := k) hzero
     -- On the zero-constraint branch the repaired suffix average is the current feasible iterate.
     exact hcurrent ▸ (xSeq k).property
@@ -218,6 +218,7 @@ public lemma partialAverageMem
       h_problem.feasible_convex.centerMass_mem
         hweights_nonneg hweights_pos (fun n hn ↦ (xSeq n).property)
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] [NeZero m] in
 /-- any feasible dual multiplier pairs with the constraint vector by at
 most the Euclidean norm of the positive constraint violation. -/
 private lemma dualFeasiblePairing_le_positiveConstraintViolation
@@ -333,7 +334,7 @@ public lemma partialAverageObjectiveGapLeRateBase
       positivity
     have hsqrt_ge_one : 1 ≤ Real.sqrt ((n : ℝ) + 1) := by
       nlinarith [Real.sq_sqrt (show 0 ≤ (n : ℝ) + 1 by positivity)]
-    exact (div_le_iff₀ hsqrt_pos).2 <| by simpa using hsqrt_ge_one
+    exact (div_le_iff₀ hsqrt_pos).2 <| by simp
   have hmult :
       ‖dual_projected_subgradient_multiplier_vector (lamSeq (k / 2))‖ ≤ M := by
     simpa using
@@ -355,7 +356,7 @@ public lemma partialAverageObjectiveGapLeRateBase
         exact constraintSeqEqZeroOfLeOfConstraintEqZero
           (X := X) (g := g) xSel γ lam0 hnk hconstraint
       have havg :=
-        dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero
+        dual_projected_subgradient_partial_average_iterate_zero_constraint
           (X := X) (g := g) xSel γ lam0 (k := k) ⟨n, hn, hconstraint⟩
       have hwindow :
           f (xSeq k : E) - fOpt + 0 * positive_constraint_violation gVec (xSeq k : E) ≤
@@ -475,7 +476,7 @@ public lemma partialAveragePenalizedGapLeRate
       positivity
     have hsqrt_ge_one : 1 ≤ Real.sqrt ((n : ℝ) + 1) := by
       nlinarith [Real.sq_sqrt (show 0 ≤ (n : ℝ) + 1 by positivity)]
-    exact (div_le_iff₀ hsqrt_pos).2 <| by simpa using hsqrt_ge_one
+    exact (div_le_iff₀ hsqrt_pos).2 <| by simp
   have hmult :
       ‖dual_projected_subgradient_multiplier_vector (lamSeq (k / 2))‖ ≤ M := by
     simpa using

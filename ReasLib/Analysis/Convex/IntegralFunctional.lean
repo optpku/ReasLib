@@ -52,125 +52,6 @@ variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [MeasurableSpace H] [BorelSpace H] [TopologicalSpace.SeparableSpace H]
 
-/-- For the epigraph projection of a point strictly below a finite function value, the normalized
-displacement gives an affine lower bound on the effective domain. -/
-private theorem affine_minorant_on_effectiveDomain_of_projection
-    {f : H → Set.Ioi (⊥ : EReal)} (hf : f ∈ Γ₀(H)) {x p : H} {ξ π : ℝ}
-    (hx : x ∈ effectiveDomain f) (hξ : ξ < (f x : EReal).toReal)
-    (hproj :
-      (p, π) =
-        @projectionPoint (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
-          (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (x, ξ)) :
-    let u : H := ((π - ξ)⁻¹) • (x - p)
-    ∀ y ∈ effectiveDomain f,
-      ((⟪y - p, u⟫_ℝ + (f p : EReal).toReal : ℝ) : EReal) ≤ (f y : EReal) := by
-  have hproj_data :
-      max (ξ : EReal) (f p : EReal) ≤ (π : EReal) ∧
-        ∀ y ∈ effectiveDomain f,
-          ⟪y - p, x - p⟫_ℝ + ((f y : EReal).toReal - π) * (ξ - π) ≤ 0 :=
-    (eq_epigraphProjection_iff hf).mp
-      hproj
-  rcases hproj_data with ⟨hmax, hvar⟩
-  have hp_mem_epigraph :
-      (p, π) ∈ realEpigraph f.asEReal := by
-    -- The projection point itself belongs to the epigraph.
-    simpa [hproj] using
-      @projectionPoint_mem (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
-        (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (x, ξ)
-  have hp : p ∈ effectiveDomain f :=
-    mem_effective_domain_of_mem_realEpigraph hp_mem_epigraph
-  have hξ_le_pi : ξ ≤ π := by
-    -- The projection height bound places `π` above `ξ`.
-    have hξ_le_pi' : (ξ : EReal) ≤ (π : EReal) := by
-      exact le_trans
-        (show (ξ : EReal) ≤ max (ξ : EReal) (f p : EReal) from le_max_left _ _)
-        hmax
-    exact_mod_cast hξ_le_pi'
-  have hfp_top : (f p : EReal) ≠ ⊤ :=
-    ne_of_lt (mem_effectiveDomain_iff.mp hp)
-  have hfp_bot : (f p : EReal) ≠ ⊥ := by
-    exact ne_of_gt (show (f p : EReal) > ⊥ from (f p).2)
-  have hfp_le_pi : (f p : EReal).toReal ≤ π := by
-    -- The projection height is a real upper bound for the finite value `f p`.
-    have hfp_le_pi' : (f p : EReal) ≤ (π : EReal) :=
-      mem_realEpigraph |>.mp hp_mem_epigraph
-    have hcast :
-        (((f p : EReal).toReal : ℝ) : EReal) ≤ (π : EReal) := by
-      simpa [EReal.coe_toReal hfp_top hfp_bot] using hfp_le_pi'
-    exact_mod_cast hcast
-  have hξ_lt_pi : ξ < π := by
-    -- Equality `π = ξ` would force the projection point back to `x`, contradicting `ξ < f x`.
-    by_cases hπξ : π = ξ
-    · have hvarx :
-          ⟪x - p, x - p⟫_ℝ + ((f x : EReal).toReal - π) * (ξ - π) ≤ 0 :=
-        hvar x hx
-      rw [hπξ, sub_self, mul_zero, add_zero] at hvarx
-      have hinner_nonneg : 0 ≤ ⟪x - p, x - p⟫_ℝ := by
-        simpa using (real_inner_self_nonneg : 0 ≤ ⟪x - p, x - p⟫_ℝ)
-      have hinner_eq_zero : ⟪x - p, x - p⟫_ℝ = 0 := by
-        nlinarith [hinner_nonneg, hvarx]
-      have hxp : x = p := by
-        have hsub : x - p = 0 := by
-          simpa using inner_self_eq_zero.mp hinner_eq_zero
-        exact sub_eq_zero.mp hsub
-      have hfp_le_xi : (f p : EReal) ≤ (ξ : EReal) := by
-        have hmax_to_xi : max (ξ : EReal) (f p : EReal) ≤ (ξ : EReal) := by
-          simpa [hπξ] using hmax
-        exact le_trans
-          (show (f p : EReal) ≤ max (ξ : EReal) (f p : EReal) from le_max_right _ _)
-          hmax_to_xi
-      have hfx_le_xi : (f x : EReal).toReal ≤ ξ := by
-        have hfx_top : (f x : EReal) ≠ ⊤ :=
-          ne_of_lt (mem_effectiveDomain_iff.mp hx)
-        have hfx_bot : (f x : EReal) ≠ ⊥ := by
-          exact ne_of_gt (show (f x : EReal) > ⊥ from (f x).2)
-        have hfx_le_xi' : (f x : EReal) ≤ (ξ : EReal) := by
-          simpa [hxp] using hfp_le_xi
-        have hcast :
-            (((f x : EReal).toReal : ℝ) : EReal) ≤ (ξ : EReal) := by
-          simpa [EReal.coe_toReal hfx_top hfx_bot] using hfx_le_xi'
-        exact_mod_cast hcast
-      linarith
-    · exact lt_of_le_of_ne hξ_le_pi (by
-        intro hξπ
-        exact hπξ hξπ.symm)
-  dsimp
-  intro y hy
-  have hvar' :
-      ⟪y - p, x - p⟫_ℝ + ((f y : EReal).toReal - π) * (ξ - π) ≤ 0 :=
-    hvar y hy
-  have hgap_pos : 0 < π - ξ := by
-    -- The projection height strictly exceeds the point chosen below the epigraph.
-    exact sub_pos.mpr hξ_lt_pi
-  have hinner_le :
-      ⟪y - p, x - p⟫_ℝ ≤
-        ((f y : EReal).toReal - π) * (π - ξ) := by
-    -- Rewrite the variational inequality using the positive gap `π - ξ`.
-    nlinarith
-  have hscaled :
-      ⟪y - p, (π - ξ)⁻¹ • (x - p)⟫_ℝ ≤
-        (f y : EReal).toReal - π := by
-    -- Divide by the positive gap to isolate the affine slope.
-    have hdiv : ⟪y - p, x - p⟫_ℝ / (π - ξ) ≤ (f y : EReal).toReal - π := by
-      refine (div_le_iff₀ hgap_pos).2 ?_
-      simpa [mul_comm, mul_left_comm, mul_assoc] using hinner_le
-    simpa [div_eq_mul_inv, real_inner_smul_right, mul_comm, mul_left_comm, mul_assoc] using hdiv
-  have hreal :
-      ⟪y - p, (π - ξ)⁻¹ • (x - p)⟫_ℝ + (f p : EReal).toReal ≤
-        (f y : EReal).toReal := by
-    -- Replace the intercept `π` by the smaller finite value `(f p).toReal`.
-    linarith
-  have hfy_top : (f y : EReal) ≠ ⊤ :=
-    ne_of_lt (mem_effectiveDomain_iff.mp hy)
-  have hfy_bot : (f y : EReal) ≠ ⊥ := by
-    exact ne_of_gt (show (f y : EReal) > ⊥ from (f y).2)
-  have hcast :
-      ((⟪y - p, (π - ξ)⁻¹ • (x - p)⟫_ℝ + (f p : EReal).toReal : ℝ) : EReal) ≤
-        (((f y : EReal).toReal : ℝ) : EReal) := by
-    exact_mod_cast hreal
-  -- Replace the finite right-hand side by the original `EReal` value of `f y`.
-  simpa [EReal.coe_toReal hfy_top hfy_bot] using hcast
-
 /-- A function in `Γ₀(H)` admits a continuous affine minorant that agrees with the function
 at a point of its effective domain. -/
 private theorem exists_affine_minorant_of_mem_gammaZero_local
@@ -197,9 +78,7 @@ private theorem exists_affine_minorant_of_mem_gammaZero_local
   have hp_mem_epigraph :
       (p, π) ∈ realEpigraph f.asEReal := by
     -- The projection point belongs to the epigraph by construction.
-    simpa [hproj] using
-      @projectionPoint_mem (H × ℝ) (WithLp.pseudoMetricSpaceToProd 2 H ℝ)
-        (realEpigraph f.asEReal) (isChebyshev_epigraph_of_mem_gammaZero hf) (x, ξ)
+    simp [hproj]
   have hp : p ∈ effectiveDomain f :=
     mem_effective_domain_of_mem_realEpigraph hp_mem_epigraph
   let u : H := ((π - ξ)⁻¹) • (x - p)
@@ -208,12 +87,11 @@ private theorem exists_affine_minorant_of_mem_gammaZero_local
   by_cases hy : y ∈ effectiveDomain f
   · -- On the effective domain, the projection gives the normalized affine support inequality.
     simpa [u] using
-      affine_minorant_on_effectiveDomain_of_projection hf hx hξ hproj y hy
+      affine_minorant_on_domain_of_epigraphProjection hf hx hξ hproj y hy
   · -- Off the effective domain, the right-hand side is `⊤`, so the lower support bound is trivial.
-    simpa [(not_mem_effective_domain_iff (f := f.asEReal)).mp hy] using
-      (le_top :
-        ((⟪y - p, u⟫_ℝ + (f p : EReal).toReal : ℝ) : EReal) ≤ (⊤ : EReal))
+    simp [(not_mem_effective_domain_iff (f := f.asEReal)).mp hy]
 
+omit [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- A `Γ₀` function satisfies the global Jensen inequality, with the
 off-domain cases absorbed by the value `⊤`. -/
 private theorem convex_ineq_of_mem_gammaZero
@@ -261,6 +139,7 @@ private theorem convex_ineq_of_mem_gammaZero
         rw [hmul_top]
         exact (EReal.top_add_of_ne_bot hright_ne_bot).symm
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- Lower semicontinuity of the `EReal` coercion makes the
 subtype-valued integrand measurable. -/
 private theorem measurable_of_mem_gammaZero
@@ -303,12 +182,13 @@ private theorem integrable_lower_bound_of_finite_or_nonneg
     exact Filter.Eventually.of_forall fun ω ↦ by
       simpa [θ] using hminorant (x ω)
   · have hzero_int : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ := by
-      simpa using (integrable_zero : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ)
+      simp
     refine ⟨fun _ ↦ 0, hzero_int, ?_⟩
     -- In the nonnegative branch, the zero function is a global lower bound.
     exact Filter.Eventually.of_forall fun ω ↦ by
       simpa [hzero] using hnonneg (x ω)
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- The induced integral functional has a nonempty effective domain when the measure is finite
 or the integrand attains its minimum of zero at the origin. -/
 private theorem integralFunctional_effectiveDomain_nonempty_of_finite_or_nonneg
@@ -343,13 +223,12 @@ private theorem integralFunctional_effectiveDomain_nonempty_of_finite_or_nonneg
           ∀ᵐ ω ∂μ, (φ (x ω) : EReal) < ⊤ := ⟨hx_int, hx_fin⟩
     -- The constant field stays inside the integral branch because both the value and the measure
     -- are finite.
-    simpa [pointwiseIntegralFunctional, hbranch] using
-      (EReal.coe_lt_top (∫ ω, EReal.toReal (φ (x ω)) ∂μ : ℝ))
+    simp [hbranch]
   · refine ⟨0, ?_⟩
     rw [mem_effectiveDomain_iff, integralFunctional_coe μ]
     have hx_int : Integrable (fun ω : Ω ↦ EReal.toReal (φ ((0 : Ω →₂[μ] H) ω))) μ := by
       have hφ0_real : EReal.toReal (φ 0 : EReal) = 0 := by
-        simpa [hzero]
+        simp [hzero]
       have hzero_ae :
           (fun ω : Ω ↦ EReal.toReal (φ ((0 : Ω →₂[μ] H) ω))) =ᵐ[μ] fun _ : Ω ↦ (0 : ℝ) := by
         filter_upwards [Lp.coeFn_zero H 2 μ] with ω hω
@@ -359,11 +238,11 @@ private theorem integralFunctional_effectiveDomain_nonempty_of_finite_or_nonneg
           rw [hzero_apply]
         simpa [hφ0_real] using hφ_apply
       have hzero_int : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ := by
-        simpa using (integrable_zero : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ)
+        simp
       exact hzero_int.congr hzero_ae.symm
     have hx_fin : ∀ᵐ ω ∂μ, (φ ((0 : Ω →₂[μ] H) ω) : EReal) < ⊤ := by
       have hφ0_lt_top : (φ 0 : EReal) < ⊤ := by
-        simpa [hzero] using (EReal.coe_lt_top (0 : ℝ))
+        simp [hzero]
       filter_upwards [Lp.coeFn_zero H 2 μ] with ω hω
       have hzero_apply : ((0 : Ω →₂[μ] H) ω) = 0 := by
         simpa using hω
@@ -376,7 +255,7 @@ private theorem integralFunctional_effectiveDomain_nonempty_of_finite_or_nonneg
     have hzero_integral :
         (∫ ω, EReal.toReal (φ ((0 : Ω →₂[μ] H) ω)) ∂μ : ℝ) = 0 := by
       have hφ0_real : EReal.toReal (φ 0 : EReal) = 0 := by
-        simpa [hzero]
+        simp [hzero]
       have hzero_ae :
           (fun ω : Ω ↦ EReal.toReal (φ ((0 : Ω →₂[μ] H) ω))) =ᵐ[μ] fun _ : Ω ↦ (0 : ℝ) := by
         filter_upwards [Lp.coeFn_zero H 2 μ] with ω hω
@@ -409,6 +288,7 @@ private theorem exists_real_affine_minorant_of_mem_gammaZero_local
     ring
   simpa [hrepack] using hminorant y
 
+omit [CompleteSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- On the effective domain, subtracting an integrable real lower
 bound produces an integrable nonnegative shifted integrand. -/
 private theorem shifted_integrand_integrable_nonneg_of_effectiveDomain
@@ -435,6 +315,7 @@ private theorem shifted_integrand_integrable_nonneg_of_effectiveDomain
     exact sub_nonneg.mpr hreal_le
   refine ⟨hx_domain.1.sub hρx_int, hshift_nonneg⟩
 
+omit [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- After shifting by a continuous affine minorant, pointwise
 lower semicontinuity yields the expected `EReal` liminf inequality along an a.e.-convergent
 subsequence. -/
@@ -484,7 +365,7 @@ private theorem shifted_toENNReal_eq_ofReal_shifted_toReal
           (((EReal.toReal (φ y) : ℝ) : EReal)) + (((-ρ y : ℝ) : EReal)) := by
             rw [EReal.coe_toReal hy_top hy_bot]
       _ = (((EReal.toReal (φ y) - ρ y : ℝ)) : EReal) := by
-            simpa [sub_eq_add_neg]
+            simp [sub_eq_add_neg]
   rw [hsum_eq]
   simpa using EReal.real_coe_toENNReal ((φ y : EReal).toReal - ρ y)
 
@@ -527,6 +408,7 @@ private theorem shifted_integrand_liminf_ae_of_subsequence
             (((-ρ (xs (ns k) ω) : ℝ) : EReal))).toENNReal)) Filter.atTop := by
               simpa [τ] using hmap
 
+omit [CompleteSpace H] [MeasurableSpace H] [BorelSpace H] [TopologicalSpace.SeparableSpace H] in
 /-- On a finite measure space, the integral of an affine function along an `L²` field equals
 the `L²` inner product with the constant field plus the integral of the constant term. -/
 private theorem integral_affine_correction_eq_inner_const_add
@@ -559,7 +441,7 @@ private theorem integral_affine_correction_eq_inner_const_add
           rw [integral_add (hx_int.inner_const u) hη]
     _ = ⟪x, (@Lp.const Ω H _ 2 μ _ hμ u)⟫_ℝ + η * (μ Set.univ).toReal := by
       rw [hinner, integral_const]
-      simpa [Measure.real, smul_eq_mul, mul_comm]
+      simp [Measure.real, smul_eq_mul, mul_comm]
 
 /-- On the effective domain, the integral functional splits into the
 nonnegative shifted integral plus the affine correction term. -/
@@ -594,7 +476,7 @@ private theorem integralFunctional_eq_shifted_integral_add_correction
     simpa using hx_domain
   rw [integralFunctional_coe μ, pointwiseIntegralFunctional]
   rw [ite_eq_left hx_branch]
-  simpa [hsplit]
+  simp [hsplit]
 
 /-- If the shifted nonnegative `ENNReal` integral is finite, then the
 limit field lies back in the effective domain of the integral functional. -/
@@ -658,8 +540,7 @@ private theorem effectiveDomain_of_shifted_lintegral_ne_top
       Integrable (fun ω ↦ EReal.toReal (φ (x ω))) μ ∧
         ∀ᵐ ω ∂μ, (φ (x ω) : EReal) < ⊤ := ⟨hφ_int, hφ_finite⟩
   rw [mem_effectiveDomain_iff, integralFunctional_coe μ, pointwiseIntegralFunctional]
-  simpa [hbranch] using
-    (EReal.coe_lt_top (∫ ω, EReal.toReal (φ (x ω)) ∂μ : ℝ))
+  simp [hbranch]
 
 /-- The integral functional of a `Γ₀` integrand is lower semicontinuous in `L²` when the measure
 is finite or the integrand attains its minimum of zero at the origin. -/
@@ -982,15 +863,15 @@ private theorem integralFunctional_lowerSemicontinuous_of_finite_or_nonneg
       simpa [hzero] using hnonneg y
     have hρxs_int : ∀ n : ℕ, Integrable (fun _ : Ω ↦ (0 : ℝ)) μ := by
       intro n
-      simpa using (integrable_zero : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ)
+      simp
     have hρx_int : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ := by
-      simpa using (integrable_zero : Integrable (fun _ : Ω ↦ (0 : ℝ)) μ)
+      simp
     have hcorr_tendsto :
         Filter.Tendsto (fun k : ℕ ↦ ∫ ω, (0 : ℝ) ∂μ) Filter.atTop
           (nhds (∫ ω, (0 : ℝ) ∂μ)) := by
-      simpa using tendsto_const_nhds
+      simp
     exact hfinish_of_shift hρ_cont hρ_le
-      (fun n ↦ by simpa using hρxs_int n) hρx_int hcorr_tendsto
+      (fun n ↦ by simp) hρx_int hcorr_tendsto
 
 /-- If `φ ∈ Γ₀(H)` on a separable real Hilbert space with its Borel measurable structure,
 then its integral functional belongs to `Γ₀(L²(μ; H))` whenever `μ` is finite or `φ` attains

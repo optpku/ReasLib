@@ -27,7 +27,7 @@ theorem continuous_twistedTubeChart : Continuous twistedTubeChart :=
 private theorem twistedTubeLift_bounds {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     -1 / 4 < (twistedTubeLift p).1.1 ∧ (twistedTubeLift p).1.1 < 1 / 4 ∧
       -3 / 4 < (twistedTubeLift p).1.2 ∧ (twistedTubeLift p).1.2 < 3 / 4 := by
-  have h := mem_spliceSquare.mp hp.1
+  have h := Set.mem_symmetricUnitSquare.mp hp.1
   dsimp [twistedTubeLift]
   constructor
   · linarith [h.1.1, h.2.2]
@@ -71,17 +71,10 @@ theorem twistedTubeChart_vertical (v t : ℝ) :
   refine ⟨1, ?_⟩
   ext <;> simp [halfTurnTranslation, twistedTubeLift] <;> ring
 
-private theorem mem_crossingFigure_iff {p : (ℝ × ℝ) × ℝ} :
-    p ∈ crossingFigure ↔ p ∈ spliceCylinder ∧ (p.1.1 = 0 ∨ p.1.2 = 0) := by
-  change ((p.1 ∈ spliceSquare ∧ p.1.1 = 0) ∨
-    (p.1 ∈ spliceSquare ∧ p.1.2 = 0)) ∧ p.2 ∈ Icc (0 : ℝ) 1 ↔
-      (p.1 ∈ spliceSquare ∧ p.2 ∈ Icc (0 : ℝ) 1) ∧ (p.1.1 = 0 ∨ p.1.2 = 0)
-  tauto
-
 theorem twistedTubeChart_mem_image_iff {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     twistedTubeChart p ∈ ⇑twistedStripCell '' twistedStripCell.domain ↔
       p ∈ crossingFigure := by
-  rw [mem_crossingFigure_iff, and_iff_right hp]
+  rw [Internal.mem_crossingFigure_iff, and_iff_right hp]
   constructor
   · rintro ⟨z, hz, hzv⟩
     let s := seamWitnessPlane.symm z
@@ -106,7 +99,7 @@ theorem twistedTubeChart_mem_image_iff {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spl
     · norm_num at hx hy
       exact Or.inr (by linarith)
   · intro haxis
-    have hsq := mem_spliceSquare.mp hp.1
+    have hsq := Set.mem_symmetricUnitSquare.mp hp.1
     rcases haxis with hu | hv
     · refine ⟨seamWitnessPlane (1 - p.1.2 / 16, 1 - p.2),
         mem_image_of_mem _ ⟨⟨by linarith [hsq.2.2], by linarith [hsq.2.1]⟩,
@@ -131,7 +124,7 @@ theorem twistedTubeChart_image_crossingFigure :
       ⇑twistedStripCell '' twistedStripCell.domain ∩ twistedTubeChart '' spliceCylinder := by
   apply Subset.antisymm
   · rintro _ ⟨p, hp, rfl⟩
-    have hcyl := (mem_crossingFigure_iff.mp hp).1
+    have hcyl := (Internal.mem_crossingFigure_iff.mp hp).1
     exact ⟨(twistedTubeChart_mem_image_iff hcyl).mpr hp, mem_image_of_mem _ hcyl⟩
   · rintro y ⟨hD, p, hp, rfl⟩
     exact mem_image_of_mem _ ((twistedTubeChart_mem_image_iff hp).mp hD)

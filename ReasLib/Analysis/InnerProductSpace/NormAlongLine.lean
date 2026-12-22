@@ -5,6 +5,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: ReasBook Team
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
@@ -48,6 +49,15 @@ open scoped InnerProductSpace
 namespace InnerProductSpace
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+
+/-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
+`4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2)`. -/
+public theorem norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq
+    (x y : H) :
+    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2) := by
+  rw [norm_sub_sq_real, real_inner_smul_left, real_inner_comm x y, norm_smul,
+    Real.norm_eq_abs, mul_pow, sq_abs]
+  ring
 
 /-- Expand the quadratic defect of `‖x - α • y‖` into a scalar expression controlled by
 `⟪x, y⟫_ℝ`. -/

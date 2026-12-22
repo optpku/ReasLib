@@ -30,7 +30,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private theorem chartGradientBilin_fderiv_toEuclidean
+protected theorem Internal.chartGradientBilin_fderiv_toEuclidean
     (g : SmoothRiemannianMetric I M) (α : M) (f : E → ℝ) (φ : V → ℝ) (y : E) :
     chartGradientBilin g α ((extChartAt I α).symm y)
       (fderiv ℝ f y) (fderiv ℝ (φ ∘ toEuclidean (E := E)) y) =
@@ -90,7 +90,7 @@ theorem integral_chartGaussianResidual_eq_toEuclidean
   apply integral_congr_ae
   apply Filter.Eventually.of_forall
   intro z
-  have hgrad := chartGradientBilin_fderiv_toEuclidean (g z.1) α
+  have hgrad := Internal.chartGradientBilin_fderiv_toEuclidean (g z.1) α
     (fun y => f (z.1, y)) (fun y => φ (z.1, y)) z.2
   simpa only [T, ContinuousLinearEquiv.prodCongr_apply, ContinuousLinearEquiv.refl_apply,
     densityOnEuclid, chartDensityOnEuclidean_toEuclidean, ContinuousLinearEquiv.symm_apply_apply,

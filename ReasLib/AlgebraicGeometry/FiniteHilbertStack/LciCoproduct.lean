@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OpenOver
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.CategoryTheory.FiberedCategory.Cocartesian
@@ -22,6 +23,7 @@ public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift
 public import ReasLib.CategoryTheory.Bicategory.Pseudofunctor.IndexedFunctor.StrongTrans.ToIndexed
 public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
 public import ReasLib.CategoryTheory.Bicategory.FullSubbicategory.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Coproduct
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Unramified
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.LocallyOfType
 public import ReasLib.RingTheory.CompleteIntersection.Local.RingHom
@@ -60,19 +62,6 @@ noncomputable section
 
 universe u
 
-namespace AlgebraicGeometry
-
-/-- The empty open subscheme of a scheme is an empty scheme. -/
-instance FiniteHilbertStack.emptyOpen_isEmpty {X : Scheme.{u}} : IsEmpty (⊥ : X.Opens).toScheme :=
-  inferInstanceAs (IsEmpty (∅ : Set X))
-
-/-- The empty open of a test scheme over `S` is an empty object of `Over S`. -/
-instance FiniteHilbertStack.emptyOpenOver_isEmpty {S : Scheme.{u}} (T : Over S) :
-    IsEmpty (Over.mk ((⊥ : T.left.Opens).ι ≫ T.hom)).left :=
-  inferInstanceAs (IsEmpty (⊥ : T.left.Opens).toScheme)
-
-end AlgebraicGeometry
-
 namespace AlgebraicGeometry.FiniteHilbertStack
 
 variable {S : Scheme.{u}}
@@ -81,26 +70,13 @@ variable {S : Scheme.{u}}
 abbrev lciCoproductIndex : Type :=
   {n : ℕ // 0 < n}
 
-/-- The empty piece of a test scheme, as an object of `Over S`. -/
-abbrev emptyPieceOver (T : Over S) : Over S :=
-  Over.mk ((⊥ : T.left.Opens).ι ≫ T.hom)
-
-/-- The empty piece of a test scheme is an empty scheme. -/
-instance emptyPieceOver.isEmpty (T : Over S) : IsEmpty (emptyPieceOver T).left :=
-  inferInstanceAs (IsEmpty (⊥ : T.left.Opens).toScheme)
-
 /-- The top open of a test scheme, as an object of `Over S`. -/
 abbrev topOpenOver (T : Over S) : Over S :=
-  Over.mk ((⊤ : T.left.Opens).ι ≫ T.hom)
+  Scheme.openOver T ⊤
 
 /-- The open immersion of the top open; its underlying scheme map is `Scheme.topIso`. -/
 def topOpenHom (T : Over S) : topOpenOver T ⟶ T :=
   Over.homMk (Scheme.topIso T.left).hom
-
-/-- The unique morphism in `Over S` out of an empty test scheme. -/
-def emptyOverHom (T U : Over S) [IsEmpty T.left] : T ⟶ U :=
-  Over.homMk (isInitialOfIsEmpty.to U.left)
-    (isInitialOfIsEmpty.hom_ext (isInitialOfIsEmpty.to U.left ≫ U.hom) T.hom)
 
 /-- The empty covering family of objects of `Over S`. -/
 def emptyCoverObjs : PEmpty.{u + 1} → Over S :=

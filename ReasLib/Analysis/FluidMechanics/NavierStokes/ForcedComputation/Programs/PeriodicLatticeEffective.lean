@@ -13,12 +13,12 @@ namespace OAI
 periodic lattice field. Only rational coordinate and output arithmetic is added. -/
 
 namespace PeriodicLattice.RapidTorus
-local instance {n : ℕ} {A : Type*} [Encodable A] : Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 noncomputable section
 open Quantitative TorusCalculus EffectiveFields CertifiedReal RecursiveArithmetic
 open scoped ContDiff
-local instance : DecidablePred Input.WellFormed := Classical.decPred _
-local instance : Primcodable ValidInput := Primcodable.subtype inputWellFormed
+attribute [local instance] OAI.PeriodicLattice.validInputDec
+attribute [local instance] OAI.PeriodicLattice.validInputCode
 
 noncomputable def transformedCertificate {F : Input → VectorField} (h : FieldCertificate F) :
     FieldCertificate (fun d => transformedField (F d)) where
@@ -37,25 +37,25 @@ noncomputable def transformedCertificate {F : Input → VectorField} (h : FieldC
         exact h.estimate d hd w n J hn t ht (shift q)
       _ = _ := by norm_num
 
-def rationalShift (p : RationalPoint) : RationalPoint :=
+def rationalShift (p : RationalSpaceTime) : RationalSpaceTime :=
   (p.1, fun i => p.2 i + if i = 1 then 1 / 4 else 0)
 
 @[fun_prop] theorem rationalShift_computable : Computable rationalShift := by
-  have hc (i : Fin 3) : Primrec (fun p : RationalPoint =>
+  have hc (i : Fin 3) : Primrec (fun p : RationalSpaceTime =>
       p.2 i + if i = 1 then (1 / 4 : ℚ) else 0) :=
     Primrec.rat_add_pair.comp ((Primrec.fin_app.comp Primrec.snd (Primrec.const i)).pair
       (Primrec.const (if i = 1 then (1 / 4 : ℚ) else 0)))
-  have hcoords : Primrec (fun p : RationalPoint => fun i : Fin 3 =>
+  have hcoords : Primrec (fun p : RationalSpaceTime => fun i : Fin 3 =>
       p.2 i + if i = 1 then (1 / 4 : ℚ) else 0) :=
     Primrec.fin_curry.mpr (Primrec.fin_curry₁.mpr hc).swap
   exact (Primrec.fst.pair hcoords).to_comp
 
-theorem rationalShift_vector (p : RationalPoint) :
+theorem rationalShift_vector (p : RationalSpaceTime) :
     rationalVector (rationalShift p).2 = rationalVector p.2 + shiftVector := by
   ext i
   fin_cases i <;> simp [rationalShift, rationalVector, shiftVector, PiLp.add_apply]
 
-theorem fieldValue_shifted {F : ScalarField} (p : RationalPoint) :
+theorem fieldValue_shifted {F : ScalarField} (p : RationalSpaceTime) :
     fieldValue (shiftedField F) p = fieldValue F (rationalShift p) := by
   simp only [fieldValue, shiftedField, shift, rationalShift_vector, mk_add]
   rfl
@@ -63,10 +63,10 @@ theorem fieldValue_shifted {F : ScalarField} (p : RationalPoint) :
 theorem componentsEffective_transformed {F : Input → VectorField} (hF : ComponentsEffective F) :
     ComponentsEffective (fun d => transformedField (F d)) := by
   intro j
-  have hshift : Effective (fun p : ValidInput × RationalPoint =>
+  have hshift : Effective (fun p : ValidInput × RationalSpaceTime =>
       fieldValue (fun t q => F p.1.1 t q j) (rationalShift p.2)) :=
     (hF j).comp (Computable.fst.pair (rationalShift_computable.comp Computable.snd))
-  have hscale := (constant (A := ValidInput × RationalPoint)
+  have hscale := (constant (A := ValidInput × RationalSpaceTime)
     (if j = 0 then -(1 / 2 : ℚ) else 1)).mul hshift
   apply hscale.congr
   intro p

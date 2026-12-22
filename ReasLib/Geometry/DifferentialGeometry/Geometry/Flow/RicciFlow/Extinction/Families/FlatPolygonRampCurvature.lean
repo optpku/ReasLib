@@ -315,32 +315,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-private theorem curve_velocity_comp (γ : ℝ → Q) (φ : ℝ → ℝ) (x : ℝ)
-    (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ (φ x)) (hφ : DifferentiableAt ℝ φ x) :
-    mfderiv 𝓘(ℝ, ℝ) I (fun s => γ (φ s)) x (1 : ℝ) =
-      deriv φ x • mfderiv 𝓘(ℝ, ℝ) I γ (φ x) (1 : ℝ) := by
-  have ha : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x := hφ.mdifferentiableAt
-  have hcomp : mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (φ s)) x (1 : ℝ) =
-      (mfderiv 𝓘(ℝ, ℝ) I γ (φ x)) ((mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x) (1 : ℝ)) :=
-    mfderiv_comp_apply (f := φ) (g := γ) (x := x) hγ ha (1 : ℝ)
-  have ha_one : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x) (1 : ℝ) = deriv φ x := by
-    have hclm : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) φ x =
-        ContinuousLinearMap.toSpanSingleton ℝ (deriv φ x) := by
-      exact hφ.hasDerivAt.hasFDerivAt.hasMFDerivAt.mfderiv
-    have h := congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hclm
-    rw [ContinuousLinearMap.toSpanSingleton_apply, one_smul] at h
-    exact h
-  rw [hcomp, ha_one]
-  let A := mfderiv 𝓘(ℝ, ℝ) I γ (φ x)
-  have hA : A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).symm (deriv φ x)) =
-      deriv φ x • A ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).symm 1) := by
-    rw [← A.map_smul]
-    congr 1
-    apply (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) (φ x)).injective
-    simp
-  with_unfolding_all exact hA
-
 omit [FiniteDimensional ℝ E] in
 private theorem initialRamp_speed_of_velocity
     (g : SmoothRiemannianMetric I Q) (c : Surgery.Topology.Circle → Q)
@@ -401,7 +375,7 @@ theorem initialRamp_Dx_unitTangent_of_reparam_geodesic
         a s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := by
     filter_upwards [hcev, hγev, hφ, hderiv] with s hcs hγs hφs hds
     have hm := congrArg (fun L : ℝ →L[ℝ] E => L 1) (hcs.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := I))
-    have hchain := curve_velocity_comp γ φ s (hγs.mdifferentiableAt (by norm_num)) hφs
+    have hchain := Internal.curveVelocity_comp γ φ s (hγs.mdifferentiableAt (by norm_num)) hφs
     have hchainE : (mfderiv 𝓘(ℝ, ℝ) I (fun z => γ (φ z)) s (1 : ℝ) : E) =
         deriv φ s • (mfderiv 𝓘(ℝ, ℝ) I γ (φ s) (1 : ℝ) : E) := hchain
     rw [hds] at hchainE
@@ -680,7 +654,6 @@ private theorem initialRamp_flatPolygon_totalCurvature_le_of_integrand
         exact intervalIntegral.integral_congr_uIoo (heq i hiN)]
       simpa only [Int.cast_natCast] using hpiece
     _ = (N : ℝ) * Real.pi := by simp
-
 
 theorem initialRamp_flatPolygon_totalCurvature_le [T2Space Q] [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (P : FlatteningProfile) {N : ℕ} (hN : 0 < N)

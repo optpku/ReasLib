@@ -407,35 +407,25 @@ theorem orientationFinrank_orientation (M : ClosedOrientedManifold.{u} 3) (x : M
     (orientationFinrank M).orientation x
       = Orientation.reindex ℝ csModel csIdx (M.orientation.orientation x) := rfl
 
-def oMrestrict : SmoothOrientation (𝓡 3) c.toBallChart.interior :=
+/-- The orientation of the original manifold restricted to the chart interior. -/
+def interiorOrientation : SmoothOrientation (𝓡 3) c.toBallChart.interior :=
   restrictSmoothOrientation (𝓡 3) c.toBallChart.interior
     (smoothOrientationOfManifoldOrientation (𝓡 3) (orientationFinrank M))
 
-theorem oMrestrict_apply (u : c.toBallChart.interior) :
-    (oMrestrict c).val u
+theorem interiorOrientation_apply (u : c.toBallChart.interior) :
+    (interiorOrientation c).val u
       = Orientation.reindex ℝ csModel csIdx (M.orientation.orientation u) := by
-  unfold oMrestrict restrictSmoothOrientation smoothOrientationOfManifoldOrientation
-    orientationFinrank reindexManifoldOrientation
-  rfl
-
-def oNrestrict : SmoothOrientation (𝓡 3) d.toBallChart.interior :=
-  restrictSmoothOrientation (𝓡 3) d.toBallChart.interior
-    (smoothOrientationOfManifoldOrientation (𝓡 3) (orientationFinrank N))
-
-theorem oNrestrict_apply (v : d.toBallChart.interior) :
-    (oNrestrict d).val v
-      = Orientation.reindex ℝ csModel csIdx (N.orientation.orientation v) := by
-  unfold oNrestrict restrictSmoothOrientation smoothOrientationOfManifoldOrientation
+  unfold interiorOrientation restrictSmoothOrientation smoothOrientationOfManifoldOrientation
     orientationFinrank reindexManifoldOrientation
   rfl
 
 def leftSmoothOrientation (hLq : AtlasLeft c d aD) : SmoothOrientation (𝓡 3) (qL c d aD hLq) :=
   pullbackSmoothOrientation (𝓡 3) (𝓡 3) (gL c d aD hLq)
-    (contMDiff_gL c d aD hLq) (bijective_mfderiv_gL c d aD hLq) (oMrestrict c)
+    (contMDiff_gL c d aD hLq) (bijective_mfderiv_gL c d aD hLq) (interiorOrientation c)
 
 def rightSmoothOrientation (hRq : AtlasRight c d aD) : SmoothOrientation (𝓡 3) (qR c d aD hRq) :=
   pullbackSmoothOrientation (𝓡 3) (𝓡 3) (gR c d aD hRq)
-    (contMDiff_gR c d aD hRq) (bijective_mfderiv_gR c d aD hRq) (oNrestrict d)
+    (contMDiff_gR c d aD hRq) (bijective_mfderiv_gR c d aD hRq) (interiorOrientation d)
 
 def seamChartFun : qS c d aD → csModel :=
   fun x => seamChartX c.toBallChart d.toBallChart aD.toHomeomorph x
@@ -883,7 +873,7 @@ theorem leftDifferential_symm_apply (hLq : AtlasLeft c d aD) (x : qL c d aD hLq)
 theorem leftSmoothOrientation_apply (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
     (leftSmoothOrientation c d aD hLq).val x =
       tangentOrientationEquiv (leftDifferentialEquiv c d aD hLq x).symm.toLinearEquiv
-        ((oMrestrict c).val (gL c d aD hLq x)) := rfl
+        ((interiorOrientation c).val (gL c d aD hLq x)) := rfl
 
 theorem leftSmoothOrientation_apply_map (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
     (leftSmoothOrientation c d aD hLq).val x =
@@ -891,7 +881,7 @@ theorem leftSmoothOrientation_apply_map (hLq : AtlasLeft c d aD) (x : qL c d aD 
         (leftDifferentialEquiv c d aD hLq x).symm.toLinearEquiv
         (Orientation.reindex ℝ csModel csIdx
           (M.orientation.orientation (gL c d aD hLq x))) := by
-  rw [leftSmoothOrientation_apply, oMrestrict_apply, tangentOrientationEquiv_self]
+  rw [leftSmoothOrientation_apply, interiorOrientation_apply, tangentOrientationEquiv_self]
 
 def rightDifferentialEquiv (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
     csModel ≃L[ℝ] csModel :=
@@ -912,7 +902,7 @@ theorem rightDifferential_symm_apply (hRq : AtlasRight c d aD) (x : qR c d aD hR
 theorem rightSmoothOrientation_apply (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
     (rightSmoothOrientation c d aD hRq).val x =
       tangentOrientationEquiv (rightDifferentialEquiv c d aD hRq x).symm.toLinearEquiv
-        ((oNrestrict d).val (gR c d aD hRq x)) := rfl
+        ((interiorOrientation d).val (gR c d aD hRq x)) := rfl
 
 theorem rightSmoothOrientation_apply_map (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
     (rightSmoothOrientation c d aD hRq).val x =
@@ -920,7 +910,7 @@ theorem rightSmoothOrientation_apply_map (hRq : AtlasRight c d aD) (x : qR c d a
         (rightDifferentialEquiv c d aD hRq x).symm.toLinearEquiv
         (Orientation.reindex ℝ csModel csIdx
           (N.orientation.orientation (gR c d aD hRq x))) := by
-  rw [rightSmoothOrientation_apply, oNrestrict_apply, tangentOrientationEquiv_self]
+  rw [rightSmoothOrientation_apply, interiorOrientation_apply, tangentOrientationEquiv_self]
 
 end Differentials
 

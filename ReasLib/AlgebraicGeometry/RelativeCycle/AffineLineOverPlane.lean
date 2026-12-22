@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.AlgebraicGeometry.Noetherian
 public import ReasLib.AlgebraicGeometry.AffineSpace.AdditiveGroup
@@ -35,61 +36,52 @@ universe u
 
 namespace AlgebraicGeometry.AffineLineOverPlane
 
-/-- The affine plane over a field, with coordinates `x` and `y`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 2); Spec (.of k))
-
 /-- The affine line over the affine plane, with fibre coordinate `t`. -/
 abbrev total (k : Type u) [Field k] : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 1); base k)
+  𝔸(ULift.{u} (Fin 1); Scheme.affineSpaceOfRing 2 k)
 
 /-- The canonical projection from the affine line to the affine plane. -/
-abbrev hom (k : Type u) [Field k] : total k ⟶ base k :=
-  total k ↘ base k
-
-/-- The affine plane over a field is locally Noetherian. -/
-instance instIsLocallyNoetherianBase (k : Type u) [Field k] :
-    IsLocallyNoetherian (base k) :=
-  LocallyOfFiniteType.isLocallyNoetherian (base k ↘ Spec (.of k))
+abbrev hom (k : Type u) [Field k] : total k ⟶ Scheme.affineSpaceOfRing 2 k :=
+  total k ↘ Scheme.affineSpaceOfRing 2 k
 
 /-- The origin `(0, 0)` of the affine plane, as the image of the closed point of
 `Spec k` under the zero section. -/
-def origin (k : Type u) [Field k] : base k :=
+def origin (k : Type u) [Field k] : Scheme.affineSpaceOfRing 2 k :=
   (AffineSpace.zeroLeft (ULift.{u} (Fin 2)) (Spec (.of k)) :
-      Spec (.of k) ⟶ base k)
+      Spec (.of k) ⟶ Scheme.affineSpaceOfRing 2 k)
     (IsLocalRing.closedPoint k)
 
 /-- The standard `x`-coordinate on the affine plane. -/
-def coordX (k : Type u) [Field k] : Γ(base k, ⊤) :=
+def coordX (k : Type u) [Field k] : Γ(Scheme.affineSpaceOfRing 2 k, ⊤) :=
   AffineSpace.coord (Spec (.of k)) (ULift.up (0 : Fin 2))
 
 /-- The standard `y`-coordinate on the affine plane. -/
-def coordY (k : Type u) [Field k] : Γ(base k, ⊤) :=
+def coordY (k : Type u) [Field k] : Γ(Scheme.affineSpaceOfRing 2 k, ⊤) :=
   AffineSpace.coord (Spec (.of k)) (ULift.up (1 : Fin 2))
 
 /-- The image `a ∈ κ(s)` of the coordinate `x`. -/
-def evalX (k : Type u) [Field k] (s : base k) : (base k).residueField s :=
-  (base k).Γevaluation s (coordX k)
+def evalX (k : Type u) [Field k] (s : Scheme.affineSpaceOfRing 2 k) : (Scheme.affineSpaceOfRing 2 k).residueField s :=
+  (Scheme.affineSpaceOfRing 2 k).Γevaluation s (coordX k)
 
 /-- The image `b ∈ κ(s)` of the coordinate `y`. -/
-def evalY (k : Type u) [Field k] (s : base k) : (base k).residueField s :=
-  (base k).Γevaluation s (coordY k)
+def evalY (k : Type u) [Field k] (s : Scheme.affineSpaceOfRing 2 k) : (Scheme.affineSpaceOfRing 2 k).residueField s :=
+  (Scheme.affineSpaceOfRing 2 k).Γevaluation s (coordY k)
 
 /-- The affine-plane comparison with `Spec(k[x, y])`. -/
 def baseSpecIso (k : Type u) [Field k] :
-    base k ≅ Spec (.of (MvPolynomial (ULift.{u} (Fin 2)) k)) :=
+    Scheme.affineSpaceOfRing 2 k ≅ Spec (.of (MvPolynomial (ULift.{u} (Fin 2)) k)) :=
   AffineSpace.SpecIso _ (.of k)
 
 /-- The total-space comparison with the polynomial ring in one variable over
 the global sections of the affine plane. -/
 def totalSpecIso (k : Type u) [Field k] :
-    total k ≅ Spec (.of (MvPolynomial (ULift.{u} (Fin 1)) Γ(base k, ⊤))) :=
-  AffineSpace.isoOfIsAffine _ (base k)
+    total k ≅ Spec (.of (MvPolynomial (ULift.{u} (Fin 1)) Γ(Scheme.affineSpaceOfRing 2 k, ⊤))) :=
+  AffineSpace.isoOfIsAffine _ (Scheme.affineSpaceOfRing 2 k)
 
 /-- The scheme-theoretic fibre is canonically the affine line over `Spec κ(s)`. -/
-def fiberIso (k : Type u) [Field k] (s : base k) :
-    𝔸(ULift.{u} (Fin 1); Spec ((base k).residueField s)) ≅ (hom k).fiber s :=
-  (AffineSpace.isPullback_map ((base k).fromSpecResidueField s)).isoPullback
+def fiberIso (k : Type u) [Field k] (s : Scheme.affineSpaceOfRing 2 k) :
+    𝔸(ULift.{u} (Fin 1); Spec ((Scheme.affineSpaceOfRing 2 k).residueField s)) ≅ (hom k).fiber s :=
+  (AffineSpace.isPullback_map ((Scheme.affineSpaceOfRing 2 k).fromSpecResidueField s)).isoPullback
 
 /-- The rational point of the affine line with the given coordinate. -/
 def affineLinePoint (K : Type u) [Field K] (c : K) :
@@ -99,14 +91,14 @@ def affineLinePoint (K : Type u) [Field K] (c : K) :
     (IsLocalRing.closedPoint K)
 
 /-- The `κ(s)`-rational point of the fibre with coordinate `t = a / b`. -/
-def pointP (k : Type u) [Field k] (s : base k) (h : evalY k s ≠ 0) :
+def pointP (k : Type u) [Field k] (s : Scheme.affineSpaceOfRing 2 k) (h : evalY k s ≠ 0) :
     (hom k).fiber s :=
   (fiberIso k s).hom
     (affineLinePoint _ (evalX k s * (Units.mk0 (evalY k s) h).val⁻¹))
 
 /-- The `κ(s)`-rational point of the fibre with coordinate
 `t = (a + b²) / b`. -/
-def pointQ (k : Type u) [Field k] (s : base k) (h : evalY k s ≠ 0) :
+def pointQ (k : Type u) [Field k] (s : Scheme.affineSpaceOfRing 2 k) (h : evalY k s ≠ 0) :
     (hom k).fiber s :=
   (fiberIso k s).hom
     (affineLinePoint _

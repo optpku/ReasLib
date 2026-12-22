@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 noncomputable section
 
@@ -26,19 +27,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
-
-private theorem sum_comm4 {Idx : Type*} [Fintype Idx] (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ b : Idx, ∑ i : Idx, ∑ j : Idx, F a b i j) =
-      ∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx, F a b i j := by
-  classical
-  calc (∑ a : Idx, ∑ b : Idx, ∑ i : Idx, ∑ j : Idx, F a b i j)
-      = ∑ a : Idx, ∑ i : Idx, ∑ b : Idx, ∑ j : Idx, F a b i j :=
-        Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ i : Idx, ∑ a : Idx, ∑ b : Idx, ∑ j : Idx, F a b i j := Finset.sum_comm
-    _ = ∑ i : Idx, ∑ a : Idx, ∑ j : Idx, ∑ b : Idx, F a b i j :=
-        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx, F a b i j :=
-        Finset.sum_congr rfl fun i _ => Finset.sum_comm
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private theorem traceInput_last {k : ℕ} {x : M} (a b : TangentSpace I x)
@@ -130,7 +118,6 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     refine Finset.sum_congr rfl fun b _ => ?_
     ring
   simp only [hL, hR]
-  exact sum_comm4 _
-
+  exact Internal.sum4Swap _
 
 end DifferentialGeometry.PDE.RicciFlow

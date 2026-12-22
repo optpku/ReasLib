@@ -14,7 +14,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Se
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
@@ -200,5 +199,21 @@ theorem metricRm04At_eq_riemannCurvature04At
      = riemannCurvature04At (I := I) g (LeviCivita (I := I) g) hcov₂ x
   unfold riemannCurvature04At
   rw [key]
+
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+theorem CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
+    (g : SmoothRiemannianMetric I M) (x : M) (X Y Z W : TangentSpace I x) :
+    metricRm04StandardAt (I := I) g x X Y Z W
+      = g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
+  rw [metricRm04StandardAt_apply,
+    show metricRm04At (I := I) g x
+        = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
+    riemannCurvature04At_apply_const]
+  have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
+    LeviCivita_isContMDiff g
+  rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
+      (metricCov_smooth (I := I) g) x X Y Z,
+    show riemannOp (cov := metricCov (I := I) g) x X Y Z
+        = riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
 
 end DifferentialGeometry

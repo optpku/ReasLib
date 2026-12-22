@@ -147,7 +147,7 @@ theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariant
     (x : M) (w : TangentSpace I x) :
     tensor0SCurry (I := I) (M := M) s x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-          (covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s T₀).toSection x)
+          (pointwiseTensorCurv (I := I) (M := M) g s T₀).toSection x)
           (unitZeroSec (I := I) (M := M) x)) w =
       covGradRoughLapTraceDiscrepancyCovariantTensor (I := I) (M := M) g s T₀ x w +
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
@@ -155,12 +155,12 @@ theorem covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariant
             (fun y : M => T₀.toSection y) x)
           (unitZeroSec (I := I) (M := M) x) -
         covGradRoughLapMovingFrameResidualCovariantTensor (I := I) (M := M) g s T₀ x w := by
-  have hdef : (covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s T₀).toSection x =
+  have hdef : (pointwiseTensorCurv (I := I) (M := M) g s T₀).toSection x =
       (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
           (covGrad (I := I) (M := M) g 0 s T₀)).toSection x -
         (covGrad (I := I) (M := M) g 0 s
           (rawTensorConnLapSmooth (I := I) g 0 s T₀)).toSection x := by
-    rw [covGradRoughLapCurvCovariantTensor, SmoothCcTensor.toSection_sub]; rfl
+    rw [pointwiseTensorCurv_def, SmoothCcTensor.toSection_sub]; rfl
   rw [hdef]
   rw [sub_apply, map_sub, sub_apply]
   rw [covGrad_rawConnLap_unit_eval_curry_covariantTensor (I := I) (M := M) g s T₀ x w]

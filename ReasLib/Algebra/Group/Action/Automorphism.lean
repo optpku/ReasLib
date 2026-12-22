@@ -78,11 +78,14 @@ noncomputable def autMulEquivGSetAut (G : Type u) (S : Type v) [Group G] [MulAct
   toFun := autToGSetAut
   invFun := gSetAutToAut
   left_inv f := by
-    ext x <;> rfl
+    ext x
+    rfl
   right_inv σ := by
-    ext x <;> rfl
+    ext x
+    rfl
   map_mul' f g := by
-    ext x <;> rfl
+    ext x
+    rfl
 
 /-- A permutation centralizing the action is `G`-equivariant. -/
 theorem gSetAut_apply_smul (σ : gSetAut G S) (g : G) (x : S) :
@@ -99,8 +102,7 @@ theorem mem_gSetAut_iff (σ : Equiv.Perm S) :
   constructor
   · intro h
     exact gSetAut_apply_smul ⟨σ, h⟩
-  · intro h
-    intro τ hτ
+  · intro h τ hτ
     rcases hτ with ⟨g, rfl⟩
     ext x
     exact (h g x).symm
@@ -141,4 +143,3 @@ theorem gSetAutMulEquiv_apply {T : Type w} [MulAction G T]
     (e : S ≃ T) (he : ∀ (g : G) (x : S), e (g • x) = g • e x)
     (σ : gSetAut G S) (x : T) :
     (gSetAutMulEquiv e he σ).1 x = e (σ.1 (e.symm x)) := rfl
-

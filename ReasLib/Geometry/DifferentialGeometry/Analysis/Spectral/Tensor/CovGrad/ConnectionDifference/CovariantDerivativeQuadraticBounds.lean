@@ -190,7 +190,7 @@ private theorem exists_norm_covGrad_connectionDifferenceSection_le_of_jetEnvelop
   exact Real.sqrt_le_sqrt hWsq
 
 omit [SigmaCompactSpace M] in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
+protected theorem Internal.covGrad_connectionDifferenceSection_flat_eval_eq_inner
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
@@ -325,7 +325,7 @@ theorem exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
   have hAA_nn : 0 ≤ g₀.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₀ x A
   set NA : ℝ := Real.sqrt (g₀.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
-  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₀ g₁ x v w u
+  have hbridge := Internal.covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₀ g₁ x v w u
   rw [← hA_def, ← hW_def] at hbridge
   have hprim := abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt (I := I) (M := M) g₀ x W A v u
     w

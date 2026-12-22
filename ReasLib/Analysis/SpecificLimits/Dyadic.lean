@@ -25,6 +25,13 @@ open Filter Topology
 
 namespace Real
 
+/- Contributed by Xuanzhi Ren. -/
+/-- The real logarithm of a natural power of two is the exponent times the logarithm of two. -/
+lemma log_natCast_two_pow (k : ℕ) :
+    Real.log ((2 ^ k : ℕ) : ℝ) = (k : ℝ) * Real.log 2 := by
+  rw [Nat.cast_pow]
+  exact Real.log_pow (2 : ℝ) k
+
 variable {r α : ℝ}
 
 theorem tendsto_div_two_pow_nhdsGT (hr : 0 < r) :

@@ -265,7 +265,7 @@ theorem wkpNormChartL2_const_smul
   rw [← ENNReal.rpow_mul]
   norm_num
 
-private theorem wkpNormChartL2_add_le_aux
+theorem wkpNormChartL2_add_le
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     {k : ℕ}
     {u v : M → ℝ}
@@ -646,17 +646,6 @@ private theorem wkpNormChartL2_add_le_aux
   rw [h_chartL2Sq_U_toReal, h_chartL2Sq_V_toReal, h_chartL2Sq_UV_toReal]
   rw [← ENNReal.ofReal_add (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)]
   exact ENNReal.ofReal_le_ofReal h_real_triangle
-
-theorem wkpNormChartL2_add_le
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    {k : ℕ}
-    {u v : M → ℝ}
-    (hu : MemWkpChart (n := n) (M := M) k 2 u)
-    (hv : MemWkpChart (n := n) (M := M) k 2 v) :
-    wkpNormChartL2 (n := n) (M := M) k (fun x => u x + v x) ≤
-      wkpNormChartL2 (n := n) (M := M) k u +
-        wkpNormChartL2 (n := n) (M := M) k v :=
-  wkpNormChartL2_add_le_aux (n := n) (M := M) hu hv
 
 def wkpInnerChartL2
     [T2Space M] [SigmaCompactSpace M]

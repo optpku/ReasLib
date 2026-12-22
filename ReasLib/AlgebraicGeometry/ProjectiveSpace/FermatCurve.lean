@@ -69,7 +69,7 @@ theorem coordsP_ne_zero (k : Type u) [Field k] : coordsP k ≠ 0 :=
   by
   intro h
   have := congrFun h (0 : Fin 3)
-  simpa [coordsP] using this
+  simp [coordsP] at this
 
 /-- Homogeneous coordinates of the point `q = [0 : 1 : 1]`. -/
 def coordsQ (k : Type u) [Field k] : Fin 3 → k :=
@@ -80,7 +80,7 @@ theorem coordsQ_ne_zero (k : Type u) [Field k] : coordsQ k ≠ 0 :=
   by
   intro h
   have := congrFun h (1 : Fin 3)
-  simpa [coordsQ] using this
+  simp [coordsQ] at this
 
 /-- The Fermat equation vanishes at `[1 : 0 : 1]`. -/
 theorem eval_equation_coordsP (k : Type u) [Field k] (d : ℕ) [NeZero d] :
@@ -172,8 +172,7 @@ private theorem quotientChartMap_surjective (k : Type u) [Field k] (d : ℕ) :
   refine ⟨HomogeneousLocalization.Away.mk (grading k 2) (isHomogeneous_X k (2 : Fin 3))
     m p.val p.property, ?_⟩
   apply HomogeneousLocalization.val_injective
-  simp only [quotientChartMap, HomogeneousLocalization.Away.map_mk,
-    HomogeneousLocalization.Away.val_mk]
+  simp only [quotientChartMap, HomogeneousLocalization.Away.val_mk]
   exact congrArg (fun b ↦ Localization.mk b
     (⟨quotientCoordinate k d 2 ^ m, m, rfl⟩ : Submonoid.powers (quotientCoordinate k d 2))) hp
 
@@ -266,13 +265,13 @@ private theorem affineEquation_ne_zero (k : Type u) [Field k] (d : ℕ) [NeZero 
     affineEquation k d ≠ 0 := by
   intro h
   have := congrArg (eval₂Hom (RingHom.id k) (fun _ : Fin 2 ↦ 0)) h
-  simpa [affineEquation_eq, NeZero.ne d] using this
+  simp [affineEquation_eq, NeZero.ne d] at this
 
 private theorem affineEquation_not_isUnit (k : Type u) [Field k] (d : ℕ) [NeZero d] :
     ¬ IsUnit (affineEquation k d) := by
   intro h
   have h' := h.map (eval₂Hom (RingHom.id k) (![1, 0] : Fin 2 → k))
-  simpa [affineEquation_eq, NeZero.ne d] using h'
+  simp [affineEquation_eq, NeZero.ne d] at h'
 
 private theorem quotient_maximal_height {k : Type u} [Field k]
     {f : MvPolynomial (Fin 2) k} (h0 : f ≠ 0) (hu : ¬ IsUnit f)
@@ -565,7 +564,7 @@ theorem locallyFinite_divisorCoeff (k : Type u) [Field k] (d : ℕ) [NeZero d] :
   by_contra h
   have hp : Z ≠ pointPPrimeDivisor k d := fun he ↦ h (by simp [he])
   have hq : Z ≠ pointQPrimeDivisor k d := fun he ↦ h (by simp [he])
-  simpa [divisorCoeff, hp, hq] using hZ
+  simp [divisorCoeff, hp, hq] at hZ
 
 /-- The Weil divisor `D = [p] - [q]` on the Fermat curve. -/
 def divisor (k : Type u) [Field k] (d : ℕ) [NeZero d] : WeilDivisor (scheme k d) :=

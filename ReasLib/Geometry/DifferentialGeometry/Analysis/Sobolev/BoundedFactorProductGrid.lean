@@ -131,12 +131,6 @@ lemma single_factor_mul_boundedFactorGrid_le
   rw [Finset.mem_range]
   omega
 
-noncomputable def gridCellCount (k : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range (k + 1), ((Finset.Nat.antidiagonalTuple n k).card : ℝ)
-
-lemma gridCellCount_nonneg (k : ℕ) : 0 ≤ gridCellCount k :=
-  Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
-
 private lemma prodCell_le_boundedFactorGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k n : ℕ)
     (hn : n < k + 1) (e : Fin n → ℕ)
     (he : e ∈ (Finset.Nat.antidiagonalTuple n k).filter (fun e => ∀ m, e m ≤ K)) :
@@ -156,7 +150,7 @@ private lemma prodCell_le_boundedFactorGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤
 
 lemma boundedFactorGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k₁ k₂ : ℕ) :
     boundedFactorGrid b K k₁ * boundedFactorGrid b K k₂ ≤
-      (gridCellCount k₁ * gridCellCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
+      (antidiagonalTupleGridCount k₁ * antidiagonalTupleGridCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
   classical
   have hpair : ∀ n₁ ∈ Finset.range (k₁ + 1),
       ∀ e₁ ∈ (Finset.Nat.antidiagonalTuple n₁ k₁).filter (fun e => ∀ m, e m ≤ K),
@@ -204,7 +198,7 @@ lemma boundedFactorGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k₁
         exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_mul])
     _ ≤ ∑ n₁ ∈ Finset.range (k₁ + 1),
           ∑ e₁ ∈ (Finset.Nat.antidiagonalTuple n₁ k₁).filter (fun e => ∀ m, e m ≤ K),
-            (gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
+            (antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
         refine Finset.sum_le_sum (fun n₁ hn₁ => Finset.sum_le_sum (fun e₁ he₁ => ?_))
         calc (∏ m : Fin n₁, b (e₁ m)) * boundedFactorGrid b K k₂
             = ∑ n₂ ∈ Finset.range (k₂ + 1),
@@ -217,7 +211,7 @@ lemma boundedFactorGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k₁
                   boundedFactorGrid b K (k₁ + k₂) := by
               refine Finset.sum_le_sum (fun n₂ hn₂ => Finset.sum_le_sum (fun e₂ he₂ => ?_))
               exact hpair n₁ hn₁ e₁ he₁ n₂ hn₂ e₂ he₂
-          _ ≤ gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂) := by
+          _ ≤ antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂) := by
               have hcard : ∀ n₂ : ℕ,
                   ((Finset.Nat.antidiagonalTuple n₂ k₂).filter
                     (fun e => ∀ m, e m ≤ K)).card ≤
@@ -241,32 +235,32 @@ lemma boundedFactorGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K k₁
                     refine Finset.sum_le_sum (fun n₂ _ => ?_)
                     exact mul_le_mul_of_nonneg_right
                       (by exact_mod_cast hcard n₂) hbfg_nn
-                _ = gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂) := by
-                    rw [gridCellCount, Finset.sum_mul]
+                _ = antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂) := by
+                    rw [antidiagonalTupleGridCount, Finset.sum_mul]
     _ = ∑ n₁ ∈ Finset.range (k₁ + 1),
           (((Finset.Nat.antidiagonalTuple n₁ k₁).filter (fun e => ∀ m, e m ≤ K)).card : ℝ) *
-            (gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
+            (antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
         exact Finset.sum_congr rfl (fun n₁ _ => by rw [Finset.sum_const, nsmul_eq_mul])
-    _ ≤ (gridCellCount k₁ * gridCellCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
+    _ ≤ (antidiagonalTupleGridCount k₁ * antidiagonalTupleGridCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
         have hbfg_nn : 0 ≤ boundedFactorGrid b K (k₁ + k₂) :=
           boundedFactorGrid_nonneg b hb K (k₁ + k₂)
-        have hterm_nn : 0 ≤ gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂) :=
-          mul_nonneg (gridCellCount_nonneg k₂) hbfg_nn
+        have hterm_nn : 0 ≤ antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂) :=
+          mul_nonneg (antidiagonalTupleGridCount_nonneg k₂) hbfg_nn
         calc ∑ n₁ ∈ Finset.range (k₁ + 1),
               (((Finset.Nat.antidiagonalTuple n₁ k₁).filter
                 (fun e => ∀ m, e m ≤ K)).card : ℝ) *
-                (gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂))
+                (antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂))
             ≤ ∑ n₁ ∈ Finset.range (k₁ + 1),
                 ((Finset.Nat.antidiagonalTuple n₁ k₁).card : ℝ) *
-                  (gridCellCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
+                  (antidiagonalTupleGridCount k₂ * boundedFactorGrid b K (k₁ + k₂)) := by
               refine Finset.sum_le_sum (fun n₁ _ => ?_)
               refine mul_le_mul_of_nonneg_right ?_ hterm_nn
               exact_mod_cast Finset.card_filter_le _ _
-          _ = (gridCellCount k₁ * gridCellCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
+          _ = (antidiagonalTupleGridCount k₁ * antidiagonalTupleGridCount k₂) * boundedFactorGrid b K (k₁ + k₂) := by
               rw [← Finset.sum_mul]
               rw [show (∑ n₁ ∈ Finset.range (k₁ + 1),
                   ((Finset.Nat.antidiagonalTuple n₁ k₁).card : ℝ)) =
-                gridCellCount k₁ from rfl]
+                antidiagonalTupleGridCount k₁ from rfl]
               ring
 
 noncomputable def boundedFactorGridWindow (b : ℕ → ℝ) (K W : ℕ) : ℝ :=
@@ -327,26 +321,19 @@ lemma single_factor_mul_boundedFactorGridWindow_le (b : ℕ → ℝ) (hb : ∀ j
         rw [Finset.mem_range] at hk ⊢
         omega
 
-noncomputable def windowPairCellCount (W₁ W₂ : ℕ) : ℝ :=
-  ∑ k₁ ∈ Finset.range W₁, ∑ k₂ ∈ Finset.range W₂, gridCellCount k₁ * gridCellCount k₂
-
-lemma windowPairCellCount_nonneg (W₁ W₂ : ℕ) : 0 ≤ windowPairCellCount W₁ W₂ :=
-  Finset.sum_nonneg (fun k₁ _ => Finset.sum_nonneg (fun k₂ _ =>
-    mul_nonneg (gridCellCount_nonneg k₁) (gridCellCount_nonneg k₂)))
-
 lemma boundedFactorGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (K W₁ W₂ : ℕ)
     (hW₁ : 1 ≤ W₁) (hW₂ : 1 ≤ W₂) :
     boundedFactorGridWindow b K W₁ * boundedFactorGridWindow b K W₂ ≤
-      windowPairCellCount W₁ W₂ * boundedFactorGridWindow b K (W₁ + W₂ - 1) := by
+      antidiagonalTuplePairCount W₁ W₂ * boundedFactorGridWindow b K (W₁ + W₂ - 1) := by
   have hcell : ∀ k₁ ∈ Finset.range W₁, ∀ k₂ ∈ Finset.range W₂,
       boundedFactorGrid b K k₁ * boundedFactorGrid b K k₂ ≤
-        (gridCellCount k₁ * gridCellCount k₂) *
+        (antidiagonalTupleGridCount k₁ * antidiagonalTupleGridCount k₂) *
           boundedFactorGridWindow b K (W₁ + W₂ - 1) := by
     intro k₁ hk₁ k₂ hk₂
     rw [Finset.mem_range] at hk₁ hk₂
     refine le_trans (boundedFactorGrid_mul_le b hb K k₁ k₂) ?_
     refine mul_le_mul_of_nonneg_left ?_
-      (mul_nonneg (gridCellCount_nonneg k₁) (gridCellCount_nonneg k₂))
+      (mul_nonneg (antidiagonalTupleGridCount_nonneg k₁) (antidiagonalTupleGridCount_nonneg k₂))
     exact boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
   calc boundedFactorGridWindow b K W₁ * boundedFactorGridWindow b K W₂
       = ∑ k₁ ∈ Finset.range W₁, ∑ k₂ ∈ Finset.range W₂,
@@ -354,13 +341,55 @@ lemma boundedFactorGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (
         rw [boundedFactorGridWindow, boundedFactorGridWindow, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun k₁ _ => by rw [Finset.mul_sum])
     _ ≤ ∑ k₁ ∈ Finset.range W₁, ∑ k₂ ∈ Finset.range W₂,
-          (gridCellCount k₁ * gridCellCount k₂) *
+          (antidiagonalTupleGridCount k₁ * antidiagonalTupleGridCount k₂) *
             boundedFactorGridWindow b K (W₁ + W₂ - 1) :=
         Finset.sum_le_sum (fun k₁ hk₁ => Finset.sum_le_sum (fun k₂ hk₂ =>
           hcell k₁ hk₁ k₂ hk₂))
-    _ = windowPairCellCount W₁ W₂ * boundedFactorGridWindow b K (W₁ + W₂ - 1) := by
-        rw [windowPairCellCount, Finset.sum_mul]
+    _ = antidiagonalTuplePairCount W₁ W₂ * boundedFactorGridWindow b K (W₁ + W₂ - 1) := by
+        rw [antidiagonalTuplePairCount, Finset.sum_mul]
         exact Finset.sum_congr rfl (fun k₁ _ => by rw [Finset.sum_mul])
+
+protected lemma Internal.boundedFactorGridWindow_one_three_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
+    (hB1 : b 1 ≤ B) :
+    boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
+  classical
+  have hB0 : 0 ≤ B := le_trans (hb 1) hB1
+  have hgrid0 : boundedFactorGrid b 1 0 = 1 :=
+    boundedFactorGrid_zero b 1
+  have hgrid1 : boundedFactorGrid b 1 1 = b 1 := by
+    rw [boundedFactorGrid]
+    rw [Finset.sum_range_succ, Finset.sum_range_one]
+    rw [show Finset.Nat.antidiagonalTuple 0 1 = ∅ from
+      Finset.Nat.antidiagonalTuple_zero_succ 0]
+    rw [show Finset.Nat.antidiagonalTuple 1 1 = {![1]} from
+      Finset.Nat.antidiagonalTuple_one 1]
+    rw [Finset.filter_empty, Finset.sum_empty]
+    rw [Finset.filter_singleton]
+    rw [ite_eq_left (by decide : ∀ m : Fin 1, (![1] : Fin 1 → ℕ) m ≤ 1)]
+    rw [Finset.sum_singleton]
+    rw [Fin.prod_univ_one]
+    norm_num
+  have hgrid2 : boundedFactorGrid b 1 2 = b 1 * b 1 := by
+    rw [boundedFactorGrid]
+    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
+    rw [show Finset.Nat.antidiagonalTuple 0 2 = ∅ from
+      Finset.Nat.antidiagonalTuple_zero_succ 1]
+    rw [show Finset.Nat.antidiagonalTuple 1 2 = {![2]} from
+      Finset.Nat.antidiagonalTuple_one 2]
+    rw [Finset.filter_empty, Finset.sum_empty]
+    rw [Finset.filter_singleton]
+    rw [ite_eq_right (by decide : ¬ ∀ m : Fin 1, (![2] : Fin 1 → ℕ) m ≤ 1)]
+    rw [Finset.sum_empty]
+    have h22 : (Finset.Nat.antidiagonalTuple 2 2).filter
+        (fun e : Fin 2 → ℕ => ∀ m, e m ≤ 1) = {![1, 1]} := by
+      decide
+    rw [h22, Finset.sum_singleton, Fin.prod_univ_two]
+    change (0 : ℝ) + 0 + b (![1, 1] 0) * b (![1, 1] 1) = b 1 * b 1
+    norm_num
+  rw [boundedFactorGridWindow, Finset.sum_range_succ, Finset.sum_range_succ,
+    Finset.sum_range_one, hgrid0, hgrid1, hgrid2]
+  rw [sq]
+  exact add_le_add (add_le_add le_rfl hB1) (mul_le_mul hB1 hB1 (hb 1) hB0)
 
 end Combinatorics
 end DifferentialGeometry

@@ -16,6 +16,7 @@ public import Mathlib.Analysis.Analytic.Order
 public import ReasLib.Analysis.Analytic.Parity
 public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 public import ReasLib.Optimization.DFP.Polar.Normalized.AngularScale
+import all ReasLib.Optimization.DFP.Polar.Normalized.Regularization
 
 /-!
 # Canceled polar stages at independent angular scales
@@ -31,6 +32,8 @@ open Filter
 open scoped Matrix Topology
 
 namespace DFP.Polar.General.Normalized
+
+open DFP.Polar.Normalized (stepV stepV_def)
 
 /-- The angle with independent scale and coefficient. -/
 def stageAngle (a t : ℝ) : ℝ :=
@@ -95,9 +98,9 @@ theorem invScaleMatrix_def (t : ℝ) :
   -- The inverse-scale matrix is defined by its diagonal entries.
   rfl
 
-/-- The normalization matrix and its inverse multiply to the
-identity at every nonzero scale. -/
-private lemma scaleMatrix_mul_invScaleMatrix (t : ℝ) (ht : t ≠ 0) :
+/-- Diagonal scaling followed by its inverse
+is the identity at every nonzero scale. -/
+theorem _root_.DFP.Polar.General.PhysicalRecurrence.scale_mul_invScale {t : ℝ} (ht : t ≠ 0) :
     scaleMatrix t * invScaleMatrix t = 1 := by
   -- Evaluate the four finite matrix entries and cancel the nonzero scale.
   ext i j
@@ -131,17 +134,6 @@ private lemma invScaleMatrix_transpose (t : ℝ) :
 theorem coordinates_apply (t : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ) :
     DFP.Polar.Normalized.AngularScale.coordinates t Z = (t ^ 2 * Z 0 0, t * Z 0 1, Z 1 1) := by
   -- Unfold the three normalized coordinates.
-  rfl
-
-/-- The normalized displacement vector `S_t⁻¹ v = (-Q, 1)`. -/
-def stepV (x : ℝ × ℝ × ℝ) : Fin 2 → ℝ :=
-  ![-DFP.Polar.Normalized.slope x, 1]
-
-/-- The coordinate formula defining the normalized displacement
-vector. -/
-theorem stepV_def (x : ℝ × ℝ × ℝ) :
-    stepV x = ![-DFP.Polar.Normalized.slope x, 1] := by
-  -- The normalized displacement vector is defined componentwise.
   rfl
 
 /-- The canceled normalized gradient-change vector `S_t w`. -/
@@ -307,8 +299,8 @@ theorem coordinates_eq_scaleMatrix_mul (t : ℝ)
   all_goals fin_cases j
   -- Expand the two diagonal scale factors and normalize the finite sums.
   all_goals simp [DFP.Polar.Normalized.AngularScale.coordinates, scaleMatrix, Matrix.mul_apply,
-    Matrix.of_apply, Matrix.vecMul, Matrix.mulVec, Fin.sum_univ_two,
-    Matrix.cons_dotProduct_cons, Matrix.dotProduct_cons, Matrix.cons_dotProduct,
+    Matrix.of_apply, Matrix.vecMul, Fin.sum_univ_two,
+    Matrix.cons_dotProduct,
     Matrix.vecHead, Matrix.vecTail, Function.comp_apply, hsymm]
   all_goals ring
 
@@ -323,13 +315,10 @@ theorem stepV_eq_invScaleMatrix_mulVec (t : ℝ)
   funext i
   fin_cases i
   · simp [DFP.Polar.Normalized.AngularScale.coordinates, DFP.Polar.Normalized.slope_def, invScaleMatrix,
-      Matrix.mulVec, Matrix.mul_apply,
-      Matrix.of_apply, Matrix.cons_dotProduct_cons, Matrix.dotProduct_cons,
-      Matrix.cons_dotProduct, Matrix.vecHead, Matrix.vecTail, Function.comp_apply,
-      Fin.sum_univ_two]
+      Matrix.mulVec, Matrix.of_apply, Matrix.dotProduct_cons,
+      Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
     field_simp [ht.ne']
-  · simp [DFP.Polar.Normalized.AngularScale.coordinates, invScaleMatrix, Matrix.mulVec, Matrix.mul_apply,
-      Fin.sum_univ_two]
+  · simp [DFP.Polar.Normalized.AngularScale.coordinates, invScaleMatrix, Matrix.mulVec]
 
 /-- At positive scale, normalized gradient change is scale
 transport of `stepWOf`. -/
@@ -364,7 +353,7 @@ theorem stepW_eq_scaleMatrix_mulVec (a : ℝ) (t : ℝ)
     rw [hterm]
     ring
   · simp [scaleMatrix, Matrix.mulVec, Matrix.of_apply, Matrix.dotProduct_cons,
-      Matrix.cons_dotProduct, Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
+      Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
 
 /-- At positive scale, the canceled rotation is the exact
 scaled rotation transport. -/
@@ -380,9 +369,8 @@ theorem rotation_eq_scaleMatrix_mul (a : ℝ) (t : ℝ) (ht : 0 < t) :
   fin_cases r
   all_goals fin_cases c
   all_goals simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.vecMul, dotProduct,
-      Matrix.of_apply, Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.sum_univ_two]
+      Matrix.of_apply, Fin.sum_univ_two]
   all_goals field_simp [ht.ne']
-  all_goals ring
 
 /-- Inverse scaling of the displacement and scaling of the
 gradient change preserve the secant scalar. -/
@@ -392,38 +380,12 @@ theorem stageSigma_eq_sigmaOf (a : ℝ) (t : ℝ)
       DFP.Polar.sigmaOf Z (stageAngle a t) ζ ζNext := by
   -- Move the two matrix actions next to each other inside the dot product.
   have hTS : invScaleMatrix t * scaleMatrix t = 1 :=
-    mul_eq_one_comm.mp (scaleMatrix_mul_invScaleMatrix t ht.ne')
+    mul_eq_one_comm.mp (PhysicalRecurrence.scale_mul_invScale ht.ne')
   rw [stageSigma_def, stepV_eq_invScaleMatrix_mulVec t Z ht,
     stepW_eq_scaleMatrix_mulVec a t Z ζ ζNext ht,
     Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec,
     invScaleMatrix_transpose, hTS, Matrix.vecMul_one,
     DFP.Polar.sigmaOf_def]
-
-/-- A scaled rotation congruence cancels mutually inverse
-symmetric coordinate changes. -/
-private lemma scaledRotationCongruence
-    (S T R B : Matrix (Fin 2) (Fin 2) ℝ)
-    (hST : S * T = 1) (hTS : T * S = 1)
-    (hS : S.transpose = S) (hT : T.transpose = T) :
-    (S * R.transpose * T) * (S * B * S) *
-        (S * R.transpose * T).transpose =
-      S * (R.transpose * B * R) * S := by
-  -- Cancel the inverse scale separately on the two sides of the bracket.
-  have hleft : (S * R.transpose * T) * S = S * R.transpose := by
-    simp only [Matrix.mul_assoc, hTS, Matrix.mul_one]
-  have hright : S * (S * R.transpose * T).transpose = R * S := by
-    rw [Matrix.transpose_mul, Matrix.transpose_mul, hT,
-      Matrix.transpose_transpose, hS, ← Matrix.mul_assoc, hST,
-      Matrix.one_mul]
-  calc
-    (S * R.transpose * T) * (S * B * S) *
-        (S * R.transpose * T).transpose =
-        ((S * R.transpose * T) * S) * B *
-          (S * (S * R.transpose * T).transpose) := by
-      simp only [Matrix.mul_assoc]
-    _ = (S * R.transpose) * B * (R * S) := by rw [hleft, hright]
-    _ = S * (R.transpose * B * R) * S := by
-      simp only [Matrix.mul_assoc]
 
 /-- At positive scale, one normalized stage is the exact scaled
 raw polar update. -/
@@ -449,7 +411,7 @@ theorem stageMatrix_eq_scaleMatrix_mul (a : ℝ) (t : ℝ)
           DFP.Polar.rotationMatrix (stageAngle a t) := by
     rw [DFP.Polar.matrixStep_def, DFP.InverseUpdate.factoredHessianStep_def,
       DFP.Polar.sigmaOf_def]
-  have hST := scaleMatrix_mul_invScaleMatrix t ht.ne'
+  have hST := PhysicalRecurrence.scale_mul_invScale ht.ne'
   have hTS : invScaleMatrix t * scaleMatrix t = 1 := mul_eq_one_comm.mp hST
   rw [stageMatrixBracketFormula, hnormalized, coordinates_eq_scaleMatrix_mul t Z hZ,
     stepV_eq_invScaleMatrix_mulVec t Z ht,
@@ -457,7 +419,7 @@ theorem stageMatrix_eq_scaleMatrix_mul (a : ℝ) (t : ℝ)
     DFP.InverseUpdate.factoredHessianStep_congr_symm _ _ _ _ _ hST hTS
       (scaleMatrix_transpose t) (invScaleMatrix_transpose t),
     rotation_eq_scaleMatrix_mul a t ht,
-    scaledRotationCongruence _ _ _ _ hST hTS
+    Normalized.Internal.scaledRotationCongruence _ _ _ _ hST hTS
       (scaleMatrix_transpose t) (invScaleMatrix_transpose t),
     hraw]
 
@@ -502,21 +464,6 @@ theorem stageMatrix_zero (a : ℝ) (x : ℝ × ℝ × ℝ) :
   all_goals fin_cases c
   all_goals simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two]
   all_goals ring
-
-/-- A two-entry vector is analytic when both scalar coordinates
-are analytic. -/
-private lemma analyticAtFin2Vec {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E]
-    {f : E → Fin 2 → ℝ} {z : E}
-    (h0 : AnalyticAt ℝ (fun y : E ↦ f y 0) z)
-    (h1 : AnalyticAt ℝ (fun y : E ↦ f y 1) z) :
-    AnalyticAt ℝ f z := by
-  -- Reduce the finite vector to its two coordinate germs.
-  rw [analyticAt_pi_iff]
-  intro j
-  fin_cases j
-  · simpa using h0
-  · simpa using h1
 
 /-- The coordinate update as a function of its normalized
 gradient change and rotation matrix. -/
@@ -589,7 +536,6 @@ private lemma stageFromFactorsAlong_analyticAt {E : Type*} [NormedAddCommGroup E
     Matrix.cons_val_one, Matrix.cons_val_fin_one]
   fun_prop
 
-
 /-- The canceled stage is analytic along independent analytic
 angle, scale, state and gradient-factor paths at zero scale. -/
 theorem stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -615,7 +561,7 @@ theorem stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     simp only [DFP.Polar.Normalized.slope_def]
     exact (analyticAt_snd.comp hCV).div (analyticAt_fst.comp hCV) hC
   have hW : AnalyticAt ℝ (fun y ↦ stepW (a y) (t y) (X y) (ζ y) (η y)) z := by
-    apply analyticAtFin2Vec
+    apply DFP.Polar.Normalized.analyticAtFin2Vec
     · simp only [stepW_def, Fin.isValue, Matrix.cons_val_zero]
       exact ((hη.sub hζ).mul hCot).sub ((hζ.mul (ht.pow 2)).mul hSlope)
     · simpa only [stepW_def, Fin.isValue, Matrix.cons_val_one,
@@ -661,7 +607,6 @@ removes its first scale derivative. -/
 theorem stage_neg (a t : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
     DFP.Polar.Normalized.AngularScale.stage a (-t) x ζ η = DFP.Polar.Normalized.AngularScale.stage a t x ζ η := by
   simp only [stage_apply, stageMatrix_def, stageSigma_def, stepW_neg, rotation_neg]
-
 
 /-- The feedback equals one at zero inverse index. -/
 theorem feedback_zero (φ : ℝ → ℝ) (γ : ℝ) : DFP.Polar.Normalized.AngularScale.feedback φ 0 γ = 1 := by
@@ -792,7 +737,6 @@ theorem evenStage_analyticAt (aE aO φ : ℝ → ℝ) (x : ℝ × ℝ × ℝ)
   exact stageAlong_analyticAt (haE.comp_of_eq hv rfl) ht hX analyticAt_const hfeedback
     ha0 rfl hC hσ
 
-
 /-- The full two-stage map is jointly analytic in its two
 independent parameters and state at a regular limiting cycle. -/
 theorem twoStep_analyticAt (aE aO φ : ℝ → ℝ) (x : ℝ × ℝ × ℝ)
@@ -841,7 +785,6 @@ theorem map_analyticAt (β : ℝ) (aE aO φ : ℝ → ℝ) (x : ℝ × ℝ × �
   have hV := analyticAt_snd.comp hCV
   exact ((hρ.pow 2).mul hA).prod ((hρ.mul hC').prod hV)
 
-
 /-- Analyticity and zero first derivative
 give a quadratic scale remainder for a vector-valued map. -/
 private theorem analytic_sub_value_isBigO_sq {F : Type*} [NormedAddCommGroup F]
@@ -875,7 +818,6 @@ theorem map_scale_sub_zero_isBigO_sq (β : ℝ) (aE aO φ : ℝ → ℝ)
   have hderiv : deriv (fun t : ℝ ↦ map β aE aO φ t 0 x) 0 = 0 :=
     Function.Even.deriv_zero (fun t ↦ map_neg β aE aO φ t 0 x)
   exact analytic_sub_value_isBigO_sq hslice hderiv
-
 
 /-- The exponential formula for the shared feedback. -/
 theorem feedback_def (φ : ℝ → ℝ) (v γ : ℝ) :

@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Norm
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.FamilySupremum
 import ReasLib.Analysis.Convex.Distance
 import ReasLib.Data.EReal.FiniteSum
@@ -91,9 +92,9 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
     have hsum_coe :
         ((∑ i, lam i * (dotProduct (a i) (xStar_i i) : ℝ) : ℝ) : EReal) =
           ∑ i, ((lam i : ℝ) : EReal) * ((dotProduct (a i) (xStar_i i) : ℝ) : EReal) := by
-      simpa using
-        (ereal_coe_sum (s := (Finset.univ : Finset (Fin m)))
-          (φ := fun i : Fin m => lam i * (dotProduct (a i) (xStar_i i) : ℝ)))
+      exact
+        (EReal.coe_finsetSum (s := (Finset.univ : Finset (Fin m)))
+          (f := fun i : Fin m => lam i * (dotProduct (a i) (xStar_i i) : ℝ)))
     calc
       ((∑ i, lam i * (dotProduct (a i) (xStar_i i) : ℝ) : ℝ) : EReal)
           = ∑ i, ((lam i : ℝ) : EReal) * ((dotProduct (a i) (xStar_i i) : ℝ) : EReal) := hsum_coe
@@ -215,9 +216,9 @@ theorem fenchelConjugate_sSup_norm_sub_points_eq_sInf {n m : ℕ} (a : Fin m →
           ((∑ i, lam i * (dotProduct (a i) (xStar_i' i) : ℝ) : ℝ) : EReal) =
             ∑ i, ((lam i : ℝ) : EReal) *
               ((dotProduct (a i) (xStar_i' i) : ℝ) : EReal) := by
-        simpa using
-          (ereal_coe_sum (s := (Finset.univ : Finset (Fin m)))
-            (φ := fun i : Fin m => lam i * (dotProduct (a i) (xStar_i' i) : ℝ)))
+        exact
+          (EReal.coe_finsetSum (s := (Finset.univ : Finset (Fin m)))
+            (f := fun i : Fin m => lam i * (dotProduct (a i) (xStar_i' i) : ℝ)))
       have hrS :
           ∑ i, ((lam i : ℝ) : EReal) * fenchelConjugate (f_i i) (xStar_i i) =
             ((∑ i, lam i * (dotProduct (a i) (xStar_i' i) : ℝ) : ℝ) : EReal) := by

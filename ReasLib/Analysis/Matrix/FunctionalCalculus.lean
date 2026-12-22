@@ -120,7 +120,7 @@ theorem realToCStarMatrixStarAlgHom_map_log_of_posDef {X : Matrix n n ℝ} (hX :
     realMatrixToCStarMatrixStarAlgHom (n := n) (CFC.log X) =
       CFC.log (realMatrixToCStarMatrixStarAlgHom (n := n) X) := by
   -- Local instance justification (defeq pin): StarAlgHom.map_cfc needs the real self-adjoint CStarMatrix calculus that inference fails to synthesize for its codomain.
-  letI : IsometricContinuousFunctionalCalculus ℝ (CStarMatrix n n ℂ) IsSelfAdjoint :=
+  let : IsometricContinuousFunctionalCalculus ℝ (CStarMatrix n n ℂ) IsSelfAdjoint :=
     IsSelfAdjoint.instIsometricContinuousFunctionalCalculus (A := CStarMatrix n n ℂ)
   let φ := realMatrixToCStarMatrixStarAlgHom (n := n)
   have hXsa : IsSelfAdjoint X := hX.isHermitian

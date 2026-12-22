@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Analysis.Calculus.ContDiff.Support
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
 
 noncomputable section
 
@@ -13,22 +14,6 @@ open Filter MeasureTheory Set
 open scoped ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
-    {τ : ℝ → ℝ} {ψ : E → ℝ} :
-    tsupport (fun p : ℝ × E => τ p.1 * ψ p.2) ⊆ tsupport τ ×ˢ tsupport ψ := by
-  apply closure_minimal
-  · intro p hp
-    simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hp
-    exact ⟨subset_tsupport τ hp.1, subset_tsupport ψ hp.2⟩
-  · exact (isClosed_tsupport τ).prod (isClosed_tsupport ψ)
-
-private theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
-    {τ : ℝ → ℝ} {ψ : E → ℝ}
-    (hτ : HasCompactSupport τ) (hψ : HasCompactSupport ψ) :
-    HasCompactSupport (fun p : ℝ × E => τ p.1 * ψ p.2) :=
-  (hτ.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
-    tsupport_tensor_mul_subset
 
 private theorem fderiv_tensor_mul_space {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -80,8 +65,8 @@ theorem integral_tensor_of_compact_source_support
     rw [hχone y (Metric.thickening_subset_cthickening δ K hy), one_mul]
   have h := htest (fun p => τ p.1 * (χ p.2 * ψ p.2))
     ((hτ.comp contDiff_fst).mul (hχψ.comp contDiff_snd))
-    (hasCompactSupport_tensor_mul hτc hχc.mul_right)
-    (tsupport_tensor_mul_subset.trans (prod_mono (subset_univ _) hχψs))
+    (Parabolic.Internal.hasCompactSupport_tensor_mul hτc hχc.mul_right)
+    (Parabolic.Internal.tsupport_tensor_mul_subset.trans (prod_mono (subset_univ _) hχψs))
   have hleft : (∫ p, S p * (τ p.1 * (χ p.2 * ψ p.2)) ∂ν) =
       ∫ p, τ p.1 * S p * ψ p.2 ∂ν := by
     apply integral_congr_ae

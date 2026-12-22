@@ -17,7 +17,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -26,7 +25,6 @@ open scoped Manifold Topology ContDiff ENNReal Matrix
 namespace DifferentialGeometry
 namespace Integral
 namespace Measure
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -642,7 +640,6 @@ lemma chartLocalMeasure_lintegral_U_eq_setLIntegral_image_of_measurableSet
   refine lintegral_congr fun y => ?_
   by_cases hmem : (extChartAt I x₀).symm y ∈ U <;> simp only [indicator, hmem, ↓reduceIte, one_mul, mul_zero, zero_mul]
 
-@[deprecated_arg hUopen _hUopen (since := "2026-12-15")]
 theorem chartLocalMeasure_lintegral_U_eq_setLIntegral_image
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     {U : Set M} (_hUopen : IsOpen U) (hUsub : U ⊆ (chartAt H x₀).source)
@@ -1089,15 +1086,6 @@ theorem riemannianMeasure_eq_of_pou_independent
   simp only [Pi.mul_apply]
   rw [image_eq_zero_of_notMem_tsupport (fun hxs ↦ hx (hρ α hxs)),
     ENNReal.ofReal_zero, zero_mul]
-
-theorem riemannianMeasure_independent_of_atlas
-    [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (ρ ρ' : SmoothPartitionOfUnity M I M univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
-    (hρ' : ρ'.IsSubordinate (fun α : M => (chartAt H α).source)) :
-    riemannianMeasure (I := I) g ρ = riemannianMeasure (I := I) g ρ' :=
-  riemannianMeasure_eq_of_pou_independent (I := I) g ρ ρ' hρ hρ'
 
 theorem riemannianMeasure_eq_riemannianVolumeMeasure
     [T2Space M] [SigmaCompactSpace M]

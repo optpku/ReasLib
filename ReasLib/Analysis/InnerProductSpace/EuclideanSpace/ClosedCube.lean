@@ -115,7 +115,7 @@ theorem isCompact_euclideanClosedCube (T : ℝ) :
           ‖x‖ ^ 2 ≤ (d : ℝ) * |T| ^ 2 := by
         calc
           ‖x‖ ^ 2 = ∑ i : Fin d, (x i) ^ 2 := by
-            simpa [EuclideanSpace.real_norm_sq_eq]
+            simp [EuclideanSpace.real_norm_sq_eq]
           _ ≤ ∑ i : Fin d, |T| ^ 2 := by
                 refine Finset.sum_le_sum fun i _ ↦ ?_
                 have hsq_i : (x i) ^ 2 ≤ |T| ^ 2 := by
@@ -221,7 +221,7 @@ theorem dist_clipToEuclideanClosedCube_le
             ∑ i : Fin d,
               ((((xT : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d)) i) -
                 (((yT : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d)) i)) ^ 2 := by
-              simpa [EuclideanSpace.real_norm_sq_eq]
+              simp [EuclideanSpace.real_norm_sq_eq]
       _ ≤ ∑ i : Fin d, (x i - y i) ^ 2 := by
             refine Finset.sum_le_sum ?_
             intro i _
@@ -232,7 +232,7 @@ theorem dist_clipToEuclideanClosedCube_le
               exact sq_le_sq.mpr (by simpa using hi)
             simpa [sq_abs] using hi_sq
       _ = ‖x - y‖ ^ 2 := by
-            simpa [EuclideanSpace.real_norm_sq_eq]
+            simp [EuclideanSpace.real_norm_sq_eq]
   have hnorm :
       ‖((xT : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d)) -
           ((yT : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d))‖ ≤

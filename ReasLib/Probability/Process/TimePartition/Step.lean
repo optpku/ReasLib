@@ -71,8 +71,8 @@ lemma coarseIccStep_eq_partitionPredecessorValue
       intro i hi
       have hs_mem : s ∈ Set.Icc 0 (P m (i + 1)) := by
         constructor
-        · simpa [hs0] using hsT.1
-        · simpa [hs0] using (bot_le : (0 : NNReal) ≤ P m (i + 1))
+        · simp [hs0]
+        · simp [hs0]
       simp [hs_mem]
     have hallTerm :
         ∀ i ∈ Finset.range (N - 1),
@@ -97,7 +97,7 @@ lemma coarseIccStep_eq_partitionPredecessorValue
             rw [Finset.sum_range_sub']
             ring
       _ = f (partitionPredecessorPoint P m s) := by
-            simpa [hpred] using congrArg f hpred.symm
+            simp [hpred]
   · obtain ⟨j, hj⟩ : ∃ j : ℕ, q = j + 1 := ⟨q - 1, (Nat.sub_add_cancel hq).symm⟩
     have hq_le_N : q ≤ N := by
       simpa [q, N] using TimePartition.boundIndex_monotone P m hsT.2
@@ -127,7 +127,7 @@ lemma coarseIccStep_eq_partitionPredecessorValue
         simp [Set.mem_Icc, not_le_of_gt hi_time]
       -- Proof comment: before the predecessor interval, the corresponding prefix indicators are
       -- already off.
-      simp [term, hnotmem]
+      simp [hnotmem]
     have hright :
         Finset.sum (Finset.Ico j (N - 1)) term =
           Finset.sum (Finset.Ico j (N - 1)) (fun i ↦ f (P m i) - f (P m (i + 1))) := by
@@ -167,7 +167,7 @@ lemma coarseIccStep_eq_partitionPredecessorValue
             rw [htail]
             ring
       _ = f (partitionPredecessorPoint P m s) := by
-            simpa [hpred] using congrArg f hpred.symm
+            simp [hpred]
 
 /-- Some coarse `Set.Icc`-staircase uniformly approximates the
 continuous weight `f` on `[0,T]`. -/

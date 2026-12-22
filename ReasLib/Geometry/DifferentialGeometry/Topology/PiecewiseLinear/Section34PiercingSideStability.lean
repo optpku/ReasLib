@@ -67,28 +67,6 @@ private theorem isCompact_cell_boundary {S B : Set M₁} (hS : IsPLCellOn 3 S B)
   rintro _ ⟨x, hx, rfl⟩
   exact hr.bijOn.mapsTo hx.1
 
-private theorem exists_pos_cthickening_inter_cthickening_subset {X : Type*}
-    [PseudoEMetricSpace X] {A B O : Set X} (hA : IsCompact A) (hB : IsClosed B)
-    (hO : IsOpen O) (hAB : A ∩ B ⊆ O) :
-    ∃ δ : ℝ, 0 < δ ∧ Metric.cthickening δ A ∩ Metric.cthickening δ B ⊆ O := by
-  have hd : Disjoint (A \ O) B := by
-    rw [Set.disjoint_left]
-    exact fun x hxA hxB => hxA.2 (hAB ⟨hxA.1, hxB⟩)
-  obtain ⟨r, hr, hdr⟩ := hd.exists_cthickenings (hA.diff hO) hB
-  have hAO : A ⊆ O ∪ (Metric.cthickening r B)ᶜ := by
-    intro x hxA
-    by_cases hxO : x ∈ O
-    · exact Or.inl hxO
-    · exact Or.inr (Set.disjoint_left.mp hdr
-        (Metric.self_subset_cthickening (A \ O) ⟨hxA, hxO⟩))
-  obtain ⟨s, hs, hAs⟩ := hA.exists_cthickening_subset_open
-    (hO.union Metric.isClosed_cthickening.isOpen_compl) hAO
-  refine ⟨min s r, lt_min hs hr, ?_⟩
-  intro x hx
-  rcases hAs (Metric.cthickening_mono (min_le_left s r) A hx.1) with hxO | hxB
-  · exact hxO
-  · exact (hxB (Metric.cthickening_mono (min_le_right s r) B hx.2)).elim
-
 theorem exists_section34_inner_end_stability_scales
     (hh : Topology.IsEmbedding (U.domRestrict h))
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀

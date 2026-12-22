@@ -19,7 +19,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem collapseMap_riemannianCurveLength_le_of_cylinder_lower {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)

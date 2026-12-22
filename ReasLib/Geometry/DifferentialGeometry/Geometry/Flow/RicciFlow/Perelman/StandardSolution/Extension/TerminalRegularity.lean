@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.IteratedDerivativ
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.Curvature
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.ClosedRegularity
 
 set_option autoImplicit false
 noncomputable section
@@ -23,21 +24,6 @@ open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 namespace DifferentialGeometry.PDE.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-
-private theorem pi_jet_continuous {E F A : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [Fintype A] (f : A → ℝ → E → F) (J : Set ℝ) (V : Set E) (hV : IsOpen V)
-    (hs : ∀ i, ∀ t ∈ J, ContDiffOn ℝ ∞ (f i t) V)
-    (hj : ∀ i, ∀ r : ℕ, ContinuousOn
-      (fun p : ℝ × E => iteratedFDeriv ℝ r (f i p.1) p.2) (J ×ˢ V)) (r : ℕ) :
-    ContinuousOn (fun p : ℝ × E => iteratedFDeriv ℝ r (fun x i => f i p.1 x) p.2) (J ×ˢ V) := by
-  let L : (A → E [×r]→L[ℝ] F) ≃ₗᵢ[ℝ] (E [×r]→L[ℝ] (A → F)) :=
-    ContinuousMultilinearMap.piₗᵢ _ _
-  have hh := L.continuous.comp_continuousOn (continuousOn_pi.mpr fun i => hj i r)
-  apply hh.congr
-  intro p hp
-  exact iteratedFDeriv_pi (fun i => (hs i p.1 hp.1 p.2 hp.2).contDiffAt (hV.mem_nhds hp.2))
-    (by exact_mod_cast le_top)
 
 private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
     (T : ℝ) (hT : 0 < T)
@@ -60,11 +46,11 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
     contDiffOn_pi.mpr (fun a => contDiffOn_pi.mpr (fun b => hs a b t ht))
   have hGjets (r : ℕ) : ContinuousOn
       (fun p : ℝ × E3 => iteratedFDeriv ℝ r (G p.1) p.2) (Icc 0 T ×ˢ V) := by
-    apply pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc 0 T) V isOpen_interior
+    apply Internal.pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc 0 T) V isOpen_interior
     · intro a t ht
       exact contDiffOn_pi.mpr (fun b => hs a b t ht)
     · intro a k
-      exact pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc 0 T) V
+      exact Internal.pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc 0 T) V
         isOpen_interior (hs a) (fun b k => hjets k x₀ a b) k
   let Ω : Set (MatJet E3 (Module.finrank ℝ E3)) := {p | (Matrix.of p.1).det ≠ 0}
   have hΩ : IsOpen Ω := isOpen_ne_fun

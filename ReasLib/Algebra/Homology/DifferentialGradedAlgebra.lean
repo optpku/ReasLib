@@ -13,6 +13,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.Abelian
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Ring.NegOnePow
 public import Mathlib.Tactic.CrossRefAttribute
+public import ReasLib.Algebra.Category.DifferentialGraded
 
 /-!
 # Differential Graded Algebras
@@ -303,18 +304,6 @@ instance {A B : ChainDGAlgebra.{u, v} R} :
 
 end ChainDGAlgebra
 
-namespace CochainDGAlgebra
-
-/-- Reassociates the left term in the cochain Leibniz rule. -/
-theorem leftLeibnizIndex (n m : ℤ) :
-    (n + 1) + m = n + m + 1 := by ring
-
-/-- Reassociates the right term in the cochain Leibniz rule. -/
-theorem rightLeibnizIndex (n m : ℤ) :
-    n + (m + 1) = n + m + 1 := by ring
-
-end CochainDGAlgebra
-
 /-- Definition 22.3.1 (2): a cochain differential graded algebra over `R`, with homogeneous
 multiplication and the cochain Leibniz rule. -/
 @[stacks 061V]
@@ -344,11 +333,11 @@ structure CochainDGAlgebra (R : Type u) [CommRing R] where
   leibniz (n m : ℤ) (a : toCochainComplex.X n) (b : toCochainComplex.X m) :
       toCochainComplex.d (n + m) (n + m + 1) (mul n m a b) =
         cast (congrArg (fun i : ℤ ↦ (toCochainComplex.X i : Type v))
-          (CochainDGAlgebra.leftLeibnizIndex n m))
+          (DifferentialGradedCategory.d_comp_right_index n m))
           (mul (n + 1) m (toCochainComplex.d n (n + 1) a) b) +
         n.negOnePow •
           cast (congrArg (fun i : ℤ ↦ (toCochainComplex.X i : Type v))
-            (CochainDGAlgebra.rightLeibnizIndex n m))
+            (DifferentialGradedCategory.d_comp_left_index n m))
             (mul n (m + 1) a (toCochainComplex.d m (m + 1) b))
 
 namespace CochainDGAlgebra
@@ -414,11 +403,11 @@ theorem leibniz_apply (A : CochainDGAlgebra.{u, v} R) (n m : ℤ)
     (a : A.X n) (b : A.X m) :
     A.d (n + m) (A.mul n m a b) =
       cast (congrArg (fun i : ℤ ↦ (A.X i : Type v))
-          (CochainDGAlgebra.leftLeibnizIndex n m))
+          (DifferentialGradedCategory.d_comp_right_index n m))
           (A.mul (n + 1) m (A.d n a) b) +
         n.negOnePow •
           cast (congrArg (fun i : ℤ ↦ (A.X i : Type v))
-              (CochainDGAlgebra.rightLeibnizIndex n m))
+              (DifferentialGradedCategory.d_comp_left_index n m))
             (A.mul n (m + 1) a (A.d m b)) := A.leibniz n m a b
 
 end CochainDGAlgebra

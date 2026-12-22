@@ -33,10 +33,6 @@ variable {C : Type u} [Category.{v} C]
 variable {J : GrothendieckTopology C}
 variable {G : Cᵒᵖ ⥤ Type (max w v)}
 
-/-- The universe lift used before taking a colimit over presheaf-target hypercoverings. -/
-abbrev universeLift.{s} : AddCommGrpCat.{s} ⥤ AddCommGrpCat.{s + 1} :=
-  AddCommGrpCat.uliftFunctor.{s + 1, s}
-
 /-- Postcomposition with the universe lift for functors of the coefficient sheaf. -/
 abbrev coefficientLift :
     (Sheaf J AddCommGrpCat.{max w v} ⥤ AddCommGrpCat.{max u v w}) ⥤
@@ -44,7 +40,7 @@ abbrev coefficientLift :
         AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)}) :=
   (Functor.whiskeringRight
     (Sheaf J AddCommGrpCat.{max w v}) AddCommGrpCat.{max u v w}
-    AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)}).obj universeLift.{max u v w}
+    AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)}).obj AddCommGrpCat.uliftFunctor.{max (u + 1) (v + 1) (w + 1), max u v w}
 
 section Cohomology
 

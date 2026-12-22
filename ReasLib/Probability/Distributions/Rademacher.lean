@@ -58,9 +58,7 @@ theorem isProbabilityMeasure_rademacherMeasure :
     simp [rademacherMeasure]
   rw [hmass, ENNReal.inv_two_add_inv_two]
 
-/-- The symmetric Rademacher measure has total mass one. -/
-instance instIsProbabilityMeasureRademacherMeasure : IsProbabilityMeasure rademacherMeasure :=
-  isProbabilityMeasure_rademacherMeasure
+attribute [instance] ProbabilityTheory.isProbabilityMeasure_rademacherMeasure
 
 open Classical in
 /-- The Rademacher mass of a set is the sum of the half-masses of the points `1` and `-1`

@@ -16,21 +16,21 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem exists_untwisted_diagram_of_cyclic_page_cells
     {G : ℕ → (ℝ × ℝ) × ℝ → E} {B : ℕ → Set E} {P : Fin 4 → Set E} {J : Set E}
     {m : ℕ} (hm : 2 ≤ m)
-    (hG : ∀ k ≤ m, IsPLHomeomorphOn (G k) (spliceSquare ×ˢ Icc (0 : ℝ) 1) (B k))
-    (hcap : ∀ k < m, G k '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-      G (k + 1) '' (spliceSquare ×ˢ ({0} : Set ℝ)))
-    (hadj : ∀ k < m, B k ∩ B (k + 1) = G k '' (spliceSquare ×ˢ ({1} : Set ℝ)))
-    (hadjc : B m ∩ B 0 = G 0 '' (spliceSquare ×ˢ ({0} : Set ℝ)))
+    (hG : ∀ k ≤ m, IsPLHomeomorphOn (G k) (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) (B k))
+    (hcap : ∀ k < m, G k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+      G (k + 1) '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)))
+    (hadj : ∀ k < m, B k ∩ B (k + 1) = G k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)))
+    (hadjc : B m ∩ B 0 = G 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)))
     (hfar : ∀ j k, j + 1 < k → k ≤ m → (j ≠ 0 ∨ k ≠ m) → Disjoint (B j) (B k))
-    (hclose : G m '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-      G 0 '' (spliceSquare ×ˢ ({0} : Set ℝ)))
+    (hclose : G m '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+      G 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)))
     (hpages : ∀ k ≤ m, ∀ i,
       G k '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) = B k ∩ P i)
     (hcore : ∀ k ≤ m, G k '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) = B k ∩ J) :
     ∃ f : (ℝ × ℝ) × ℝ → E,
-      IsCylindricalDiagram f spliceSquare (⋃ k ≤ m, B k) ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = G 0 (x, 0)) ∧
+      IsCylindricalDiagram f Set.symmetricUnitSquare (⋃ k ≤ m, B k) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = G 0 (x, 0)) ∧
       (∀ i, f '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
         (⋃ k ≤ m, B k) ∩ P i) ∧
       f '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) = (⋃ k ≤ m, B k) ∩ J := by

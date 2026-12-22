@@ -58,15 +58,15 @@ theorem of_continuous (φ : R →+* S) (I : Ideal R) (J : Ideal S)
          letI : TopologicalSpace S := J.adicTopology
          Continuous φ) :
     φ.AdicContinuous I J := by
-  letI : TopologicalSpace R := I.adicTopology
-  letI : TopologicalSpace S := J.adicTopology
+  let : TopologicalSpace R := I.adicTopology
+  let : TopologicalSpace S := J.adicTopology
   have h0c : ContinuousAt φ (0 : R) := h.continuousAt
   have h0' := h0c
   change Filter.Tendsto φ (𝓝 (0 : R)) (𝓝 (φ 0)) at h0'
   rw [map_zero φ] at h0'
   have hJmem : (J : Set S) ∈ 𝓝 (0 : S) := by
     rw [J.hasBasis_nhds_zero_adic.mem_iff]
-    exact ⟨1, trivial, by simpa⟩
+    exact ⟨1, trivial, by simp⟩
   have hpre : φ ⁻¹' (J : Set S) ∈ 𝓝 (0 : R) := h0' hJmem
   rcases I.hasBasis_nhds_zero_adic.mem_iff.mp hpre with ⟨n, -, hn⟩
   refine ⟨n, ?_⟩

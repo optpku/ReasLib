@@ -50,11 +50,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalBaseTimeTopology : TopologicalSpace F.M := F.topology
-local instance terminalBaseTimeCharted : ChartedSpace H F.M := F.charted
-local instance terminalBaseTimeSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalBaseTimeT2 : T2Space F.M := F.t2
-local instance terminalBaseTimeSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem lExpPosDom_terminal_eq_empty (x : F.M) :
     lExpPosDom F.S 0 x = ∅ :=

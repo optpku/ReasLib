@@ -8,8 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Bundle.Orientation.Transport
 import Mathlib.Topology.VectorBundle.Basic
 import Mathlib.Topology.Covering.Basic
 
-
-
 noncomputable section
 open Set Bundle
 open scoped Topology
@@ -21,7 +19,7 @@ variable {B F J : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpac
   [FiniteDimensional ℝ F]
 
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 omit [FiniteDimensional ℝ F] in
 theorem map_orientation_trans (A B : F ≃ₗ[ℝ] F) (o : Orientation ℝ F (Fin n)) :
@@ -33,7 +31,6 @@ theorem map_orientation_trans (A B : F ≃ₗ[ℝ] F) (o : Orientation ℝ F (Fi
 def orientationChange (Z : VectorBundleCore ℝ B F J) (i j : J) (x : B) :
     Orientation ℝ F (Fin n) ≃ Orientation ℝ F (Fin n) :=
   Orientation.map (Fin n) ((Z.localTriv i).coordChangeL ℝ (Z.localTriv j) x).toLinearEquiv
-
 
 def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n) :
     FiberBundleCore J B (Orientation ℝ F (Fin n)) where
@@ -71,11 +68,9 @@ def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ 
     intro x hx
     exact ContinuousLinearMap.ext (fun v => Z.localTriv_coordChange_eq i j hx v)
 
-
 theorem orientationCore_isCoveringMap (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) : IsCoveringMap (orientationCore Z hdim).proj :=
   FiberBundle.isCoveringMap
-
 
 theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i j : J) (o : Orientation ℝ F (Fin n)) :
@@ -92,10 +87,5 @@ theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     (fun x : ↥(Z.baseSet i ∩ Z.baseSet j) => (Z.localTriv i).coordChangeL ℝ (Z.localTriv j) x)
     hA).comp (continuous_id.prodMk (continuous_const (y := o))) using 1
   rfl
-
-theorem orientationChange_isLocallyConstant (Z : VectorBundleCore ℝ B F J)
-    (hdim : Module.finrank ℝ F = n) (i j : J) (o : Orientation ℝ F (Fin n)) :
-    IsLocallyConstant (fun x : ↥(Z.baseSet i ∩ Z.baseSet j) => orientationChange Z i j x o) :=
-  orientationChange_locallyConstant Z hdim i j o
 
 end DifferentialGeometry.VectorBundle

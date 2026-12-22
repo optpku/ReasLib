@@ -50,14 +50,6 @@ private theorem extend_solution_Icc
   exact ⟨u, hTu, hub, extended, hext, fun z t ht =>
     (heq z t ⟨ht.1, ht.2.trans hTu.le⟩).trans (hagree z t ht)⟩
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-  [I.Boundaryless] in
-private theorem smoothOn_singleton (c : ProductCurve M) {J : Set ℝ}
-    (hc : c.SmoothOn (I := I) J) {t : ℝ} (ht : t ∈ J) :
-    c.SmoothOn (I := I) {t} :=
-  ⟨hc.1.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht)),
-    hc.2.mono (Set.prod_mono Subset.rfl (singleton_subset_iff.mpr ht))⟩
-
 theorem exists_ramp_extension
     (B : RicciBackground (I := I) (M := M) D a b)
     (c : ProductCurve M) (lambda : ℝ) (hlambda : 0 < lambda)
@@ -73,8 +65,8 @@ theorem exists_ramp_extension
     refine ⟨fun x t ht => he.immersed x t ⟨ht.1, ht.2.trans hTu.le⟩, ?_⟩
     intro x t ht
     rw [e.angle_eq_of_map_eq c B.family.metric lambda t
-      (smoothOn_singleton e he.smooth ⟨ht.1, ht.2.trans hTu.le⟩)
-      (smoothOn_singleton c hc.smooth ht) (fun z => heq z t ht) x]
+      (Internal.smoothOn_singleton e he.smooth ⟨ht.1, ht.2.trans hTu.le⟩)
+      (Internal.smoothOn_singleton c hc.smooth ht) (fun z => heq z t ht) x]
     exact hramp.2 x t ht
   have hTsm : e.SmoothOn (I := I) (Icc T u) :=
     ⟨he.smooth.1.mono (Set.prod_mono Subset.rfl (Icc_subset_Icc haT.le le_rfl)),

@@ -56,7 +56,7 @@ universe u
 
 namespace AlgebraicGeometry.Curve.ClosedPoint
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 open Scheme.IdealSheafData
 open SheafOfModules
 
@@ -71,7 +71,7 @@ end
 /- The following declarations provide the reduced closed-point ideal and its
 open complement used by the punctured-curve Picard API. -/
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 open Scheme.IdealSheafData
 
 /-- The reduced ideal sheaf of a closed singleton. -/

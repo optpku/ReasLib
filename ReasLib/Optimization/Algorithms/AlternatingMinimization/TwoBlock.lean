@@ -289,8 +289,8 @@ theorem two_block_alternating_minimization_step
         (x2 (k + 1)) := by
   -- Read the two canonical `Fin 2` blockwise minimizing clauses at indices `0` and `1`.
   constructor
-  · simpa using! is_alternating_minimization_trajectory_step h k 0
-  · simpa using! is_alternating_minimization_trajectory_step h k 1
+  · simpa using! h.step_isMinOn k 0
+  · simpa using! h.step_isMinOn k 1
 
 /-- The two ordered blockwise minimization clauses yield an alternating-minimization trajectory
 on the dependent `Fin 2` view when the initial state lies in the effective domain of the objective. -/
@@ -413,11 +413,10 @@ theorem is_alternating_minimization_trajectory_two_block_iff
             (x2 (k + 1)) := by
   constructor
   · intro h
-    exact ⟨is_alternating_minimization_trajectory_zero h,
+    exact ⟨h.zero_mem_effective_domain,
       two_block_alternating_minimization_step h⟩
   · rintro ⟨hx0, hstep⟩
     exact is_alternating_minimization_trajectory_of_two_block_steps hx0 hstep
-
 
 section
 
@@ -534,7 +533,6 @@ instance twoBlockAlternatingMinimizationSpaceNormedSpace :
   | 1 => by
       simpa [two_block_alternating_minimization_space] using!
         (inferInstance : NormedSpace ℝ E2)
-
 
 end
 

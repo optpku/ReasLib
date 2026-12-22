@@ -83,14 +83,14 @@ theorem FiniteType.locallyQuasiFinite_iff_forall_quasiFiniteAt :
       RingHom.finiteType_holdsForLocalizationAway).left
   constructor
   · rintro ⟨hlft, hlqf⟩ x
-    haveI := hlqf
+    have := hlqf
     obtain ⟨V, U, hxU, e, hU⟩ := hft.mp hlft x
     exact ⟨⟨U, hxU, V, e, hU⟩, f.quasiFiniteAt x⟩
   · intro h
     have hlft : LocallyOfFiniteType f := hft.mpr fun x ↦ by
       obtain ⟨U, hxU, V, e, hU⟩ := (h x).1
       exact ⟨V, U, hxU, e, hU⟩
-    haveI := hlft
+    have := hlft
     refine ⟨hlft, locallyQuasiFinite_iff_isDiscrete_preimage_singleton.mpr ?_⟩
     intro s
     rw [isDiscrete_iff_discreteTopology, discreteTopology_iff_isOpen_singleton]
@@ -111,10 +111,6 @@ instance instQuasiFinite [FiniteType f] [LocallyQuasiFinite f] :
   toFiniteType := inferInstance
   toLocallyQuasiFinite := inferInstance
 
-/-- A quasi-finite morphism is of finite type. -/
-instance instFiniteTypeOfQuasiFinite [QuasiFinite f] :
-    FiniteType f := QuasiFinite.toFiniteType
-
 /-- A quasi-finite morphism is quasi-compact. -/
 instance instQuasiCompactOfQuasiFinite [QuasiFinite f] :
     QuasiCompact f := (QuasiFinite.toFiniteType (f := f)).toQuasiCompact
@@ -122,10 +118,6 @@ instance instQuasiCompactOfQuasiFinite [QuasiFinite f] :
 /-- A quasi-finite morphism is locally of finite type. -/
 instance instLocallyOfFiniteTypeOfQuasiFinite [QuasiFinite f] :
     LocallyOfFiniteType f := (QuasiFinite.toFiniteType (f := f)).toLocallyOfFiniteType
-
-/-- A quasi-finite morphism satisfies mathlib's local quasi-finiteness condition. -/
-instance instLocallyQuasiFiniteOfQuasiFinite [QuasiFinite f] :
-    LocallyQuasiFinite f := QuasiFinite.toLocallyQuasiFinite
 
 /-- Quasi-finite structures are proposition-valued. -/
 instance instSubsingletonQuasiFinite :
@@ -148,11 +140,11 @@ theorem quasiFinite_iff_finiteType_and_isOpen_singleton_asFiber :
       FiniteType f ∧ ∀ x : X, IsOpen ({f.asFiber x} : Set (f.fiber (f x))) := by
   constructor
   · intro hf
-    haveI := hf
+    have := hf
     exact ⟨hf.toFiniteType, fun x ↦
       Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber.mp (f.quasiFiniteAt x)⟩
   · rintro ⟨hft, h⟩
-    haveI := hft
+    have := hft
     have hlqf := (FiniteType.locallyQuasiFinite_iff_forall_quasiFiniteAt f).mpr fun x ↦ by
       obtain ⟨V, U, hxU, e, hU⟩ :=
         (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType) (f := f)
@@ -189,31 +181,16 @@ theorem quasiFinite_of_quasiCompact_of_locallyOfFiniteType_of_locallyQuasiFinite
 theorem quasiFiniteAt_of_quasiFinite [QuasiFinite f] (x : X) :
     f.QuasiFiniteAt x := f.quasiFiniteAt x
 
-/-- Every point of a quasi-finite morphism is a quasi-finite point. -/
-theorem QuasiFinite.quasiFiniteAt (hf : QuasiFinite f) (x : X) :
-    f.QuasiFiniteAt x :=
-  _root_.AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_quasiFinite f x
-
 /-- A quasi-finite morphism is quasi-compact and quasi-finite at every source point. -/
 theorem QuasiFinite.quasiCompact_and_forall_quasiFiniteAt (hf : QuasiFinite f) :
     QuasiCompact f ∧ ∀ x : X, f.QuasiFiniteAt x :=
-  ⟨hf.toFiniteType.toQuasiCompact, fun x ↦ hf.quasiFiniteAt f x⟩
-
-/-- A quasi-finite morphism is locally of finite type. -/
-theorem QuasiFinite.locallyOfFiniteType (hf : QuasiFinite f) :
-    LocallyOfFiniteType f :=
-  _root_.AlgebraicGeometry.Scheme.Hom.instLocallyOfFiniteTypeOfQuasiFinite f
-
-/-- A quasi-finite morphism is quasi-compact. -/
-theorem QuasiFinite.quasiCompact (hf : QuasiFinite f) :
-    QuasiCompact f :=
-  _root_.AlgebraicGeometry.Scheme.Hom.instQuasiCompactOfQuasiFinite f
+  ⟨hf.toFiniteType.toQuasiCompact, quasiFiniteAt_of_quasiFinite f⟩
 
 /-- A quasi-finite morphism has finite fibres over all target points. -/
 @[stacks 02NH]
 theorem QuasiFinite.finiteFibers (hf : QuasiFinite f) :
     ∀ s : S, Set.Finite ((fun x : X ↦ f x) ⁻¹' ({s} : Set S)) := by
-  haveI := hf
+  have := hf
   exact f.finite_preimage_singleton
 
 /-- Local finite type, quasi-compactness, and finite fibres imply quasi-finiteness. -/
@@ -222,7 +199,7 @@ theorem quasiFinite_of_locallyOfFiniteType_of_quasiCompact_of_finiteFibers
     (hlft : LocallyOfFiniteType f) (hqc : QuasiCompact f)
     (hfib : ∀ s : S, Set.Finite ((fun x : X ↦ f x) ⁻¹' ({s} : Set S))) :
     QuasiFinite f := by
-  haveI := hlft
+  have := hlft
   exact
     { toFiniteType := { toQuasiCompact := hqc, toLocallyOfFiniteType := hlft }
       toLocallyQuasiFinite := LocallyQuasiFinite.of_finite_preimage_singleton f hfib }

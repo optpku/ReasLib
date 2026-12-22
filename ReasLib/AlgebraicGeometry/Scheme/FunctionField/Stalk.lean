@@ -53,8 +53,7 @@ the image of an element of the corresponding stalk. -/
     f ∈ X.genericPointStalkInFunctionField Z ↔
       ∃ a : X.presheaf.stalk Z.isIrreducible.genericPoint,
         algebraMap (X.presheaf.stalk Z.isIrreducible.genericPoint) X.functionField a = f := by
-  simpa [genericPointStalkInFunctionField] using
-    X.mem_stalkInFunctionField_iff Z.isIrreducible.genericPoint f
+  simp [genericPointStalkInFunctionField]
 
 variable [X.IsSeparated]
 

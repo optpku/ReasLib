@@ -95,7 +95,7 @@ private theorem exists_contMDiffOn_frame_leftInverse
     exact LinearEquiv.piRing_symm_apply 𝕜 (s · x) c
   have hA : ContMDiffOn I 𝓘(𝕜, (ι → 𝕜) →L[𝕜] G) n A W := by
     exact (ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := G) ι).symm.toContinuousLinearMap
-      |>.contMDiff.comp_contMDiffOn (contMDiffOn_pi_space.mpr hs)
+      |>.contMDiff.comp_contMDiffOn (contMDiffOn_pi_module_iff.mpr hs)
   have hAx₀ : Function.Injective (A x₀) := by
     intro c d hcd
     apply hsx₀.fintypeLinearCombination_injective
@@ -122,7 +122,7 @@ private theorem exists_contMDiffOn_frame_coeff
     exists_contMDiffOn_frame_leftInverse s W hW hs x₀ hx₀ hsx₀
   let c : ι → M → 𝕜 := fun i x => B x (σ x) i
   have hc : ∀ i, ContMDiffOn I 𝓘(𝕜, 𝕜) n (c i) U := by
-    exact contMDiffOn_pi_space.mp (hB.clm_apply (hσ.mono hUW))
+    exact contMDiffOn_pi_module_iff.mp (hB.clm_apply (hσ.mono hUW))
   refine ⟨U, c, hU, hx₀U, hUW, hc, ?_⟩
   intro x hx
   obtain ⟨a, ha⟩ : ∃ a : ι → 𝕜, ∑ i, a i • s i x = σ x := by

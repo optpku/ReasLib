@@ -79,14 +79,14 @@ theorem absoluteSumCoefficients_nonempty {ι : Type*} (s : Finset ι) (c : ι �
   refine ⟨μ, ?_⟩
   refine ⟨?_, ?_, ?_⟩
   · intro i hi_pos
-    simp [μ, hi_pos, not_lt.mpr hi_pos.le]
+    simp [μ, hi_pos]
   · intro i hi_neg
     have hnot_pos : ¬ 0 < c i x := not_lt.mpr hi_neg.le
     simp [μ, hnot_pos, hi_neg]
   · intro i hi_zero
-    have hnot_pos : ¬ 0 < c i x := by simpa [hi_zero]
-    have hnot_neg : ¬ c i x < 0 := by simpa [hi_zero]
-    simp [μ, hnot_pos, hnot_neg, hi_zero]
+    have hnot_pos : ¬ 0 < c i x := by simp [hi_zero]
+    have hnot_neg : ¬ c i x < 0 := by simp [hi_zero]
+    simp [μ, hi_zero]
 
 variable {ι : Type*} (s : Finset ι) (c : ι → E → ℝ) (x : E)
 
@@ -108,9 +108,9 @@ theorem absoluteSumCoefficients_eq_pi :
     rcases hμ with ⟨hpos, hneg, hzero⟩
     intro i _
     by_cases hi_pos : 0 < c i x
-    · simpa [hi_pos, hpos i hi_pos]
+    · simp [hi_pos, hpos i hi_pos]
     · by_cases hi_neg : c i x < 0
-      · simpa [hi_pos, hi_neg, hneg i hi_neg]
+      · simp [hi_pos, hi_neg, hneg i hi_neg]
       · have hi_zero : c i x = 0 := by linarith
         simpa [hi_pos, hi_neg, hi_zero] using hzero i hi_zero
   · intro hμ
@@ -124,8 +124,8 @@ theorem absoluteSumCoefficients_eq_pi :
       simpa [hi_not_pos, hi_neg] using hi_mem
     · intro i hi_zero
       have hi_mem := hμ i (by simp)
-      have hi_not_pos : ¬ 0 < c i x := by simpa [hi_zero]
-      have hi_not_neg : ¬ c i x < 0 := by simpa [hi_zero]
+      have hi_not_pos : ¬ 0 < c i x := by simp [hi_zero]
+      have hi_not_neg : ¬ c i x < 0 := by simp [hi_zero]
       simpa [hi_not_pos, hi_not_neg, hi_zero] using hi_mem
 
 /-- The coefficient box is convex because each coordinate is
@@ -149,9 +149,9 @@ theorem isCompact_absoluteSumCoefficients :
   refine isCompact_univ_pi ?_
   intro i
   by_cases hi_pos : 0 < c i x
-  · simp [hi_pos, isCompact_singleton]
+  · simp [hi_pos]
   · by_cases hi_neg : c i x < 0
-    · simp [hi_pos, hi_neg, isCompact_singleton]
+    · simp [hi_pos, hi_neg]
     · simp [hi_pos, hi_neg, isCompact_Icc]
 
 end
@@ -635,8 +635,8 @@ theorem clarkeDifferential_absoluteSum
     -- The image map is affine-linear in the coefficient vector.
     apply (WeakDual.toStrongDual_inj _ _).mp
     ext d'
-    simp [S, targetWeak, Finset.sum_add_distrib, add_smul, smul_smul, smul_eq_mul,
-      Finset.mul_sum, mul_add, add_mul, mul_assoc, mul_comm, mul_left_comm]
+    simp [targetWeak, Finset.sum_add_distrib, add_smul, smul_eq_mul,
+      Finset.mul_sum, mul_assoc]
   have hS_compact : IsCompact S := by
     simpa [S] using
       (isCompact_absoluteSumCoefficients (s := s) (c := c) (x := x)).image htargetWeak_cont
@@ -658,17 +658,17 @@ theorem clarkeDifferential_absoluteSum
       have hμd : μd ∈ absoluteSumCoefficients s c x := by
         refine ⟨?_, ?_, ?_⟩
         · intro i hi_pos
-          simp [μd, hi_pos, not_lt.mpr hi_pos.le]
+          simp [μd, hi_pos]
         · intro i hi_neg
           have hi_not_pos : ¬ 0 < c i x := not_lt.mpr hi_neg.le
           simp [μd, hi_not_pos, hi_neg]
         · intro i hi_zero
-          have hi_not_pos : ¬ 0 < c i x := by simpa [hi_zero]
-          have hi_not_neg : ¬ c i x < 0 := by simpa [hi_zero]
+          have hi_not_pos : ¬ 0 < c i x := by simp [hi_zero]
+          have hi_not_neg : ¬ c i x < 0 := by simp [hi_zero]
           by_cases hgd : 0 ≤ g i d
-          · simp [μd, hi_not_pos, hi_not_neg, hi_zero, hgd]
+          · simp [μd, hi_zero, hgd]
           · have hgd_lt : g i d < 0 := lt_of_not_ge hgd
-            simp [μd, hi_not_pos, hi_not_neg, hi_zero, hgd, hgd_lt]
+            simp [μd, hi_zero, hgd]
       refine ⟨targetWeak μd, ⟨μd, hμd, rfl⟩, ?_⟩
       have hξ_support :
           ξ d ≤ clarkeDirectionalDerivReal (fun y ↦ Finset.sum s (fun i ↦ |c i y|)) x d := by
@@ -708,14 +708,14 @@ theorem clarkeDifferential_absoluteSum
                   refine Finset.sum_congr rfl ?_
                   intro i hi
                   by_cases hi_pos : 0 < c i x
-                  · simp [targetWeak, μd, hi_pos, g, smul_eq_mul]
+                  · simp [μd, hi_pos, g]
                   · by_cases hi_neg : c i x < 0
-                    · simp [targetWeak, μd, hi_pos, hi_neg, g, smul_eq_mul]
+                    · simp [μd, hi_pos, hi_neg, g]
                     · have hi_zero : c i x = 0 := by linarith
                       by_cases hgd : 0 ≤ g i d
-                      · simp [μd, hi_pos, hi_neg, hi_zero, hgd, abs_of_nonneg hgd]
+                      · simp [μd, hi_zero, hgd, abs_of_nonneg hgd]
                       · have hgd_lt : g i d < 0 := lt_of_not_ge hgd
-                        simp [μd, hi_pos, hi_neg, hi_zero, hgd, hgd_lt, abs_of_neg hgd_lt]
+                        simp [μd, hi_zero, hgd, abs_of_neg hgd_lt]
       calc
         (StrongDual.toWeakDual ξ) d = ξ d := by rfl
         _ ≤ clarkeDirectionalDerivReal (fun y ↦ Finset.sum s (fun i ↦ |c i y|)) x d := hξ_support
@@ -800,7 +800,7 @@ theorem clarkeDifferential_absoluteSum
                   exact mul_le_mul_of_nonneg_right hμabs (abs_nonneg _)
             _ = |g i d| := by ring
             _ = if 0 < c i x then g i d else if c i x < 0 then -(g i d) else |g i d| := by
-                  simp [hi_pos, hi_neg, hi_zero]
+                  simp [hi_zero]
     have hsum_real :
         (Finset.sum s.attach (fun i ↦ μ i * g i d) : ℝ) ≤
           clarkeDirectionalDerivReal (fun y ↦ Finset.sum s (fun i ↦ |c i y|)) x d := by

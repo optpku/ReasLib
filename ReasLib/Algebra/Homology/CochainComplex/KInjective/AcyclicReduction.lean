@@ -349,10 +349,11 @@ private lemma stageOf_acyclic {kappa : Cardinal.{z}}
     exact (step_shortExact S (stageOf S α)).acyclic_X₂ ih (quotientSub_acyclic S _)
   | isSuccLimit α hα ih =>
     -- Local instance justification (proof-local temporary data): The nonzero limit ordinal has a nonempty predecessor category, as required for this filtered colimit.
-    haveI : Nonempty α.ToType := Ordinal.nonempty_toType_iff.mpr
+    have : Nonempty α.ToType := Ordinal.nonempty_toType_iff.mpr
       (Ordinal.bot_eq_zero ▸ hα.ne_bot)
     exact acyclic_of_isColimit _ _ (isColimitOf S α hα) (fun j ↦ ih j j.toOrd.2)
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma cokernel_acyclic (K : Subobject M) (hM : M.Acyclic)
     (hK : (K : CochainComplex C ℤ).Acyclic) : (cokernel K.arrow).Acyclic := by
   have hq : QuasiIso K.arrow := by
@@ -362,11 +363,12 @@ private lemma cokernel_acyclic (K : Subobject M) (hM : M.Acyclic)
   exact (show (ShortComplex.mk _ _ (cokernel.condition K.arrow)).ShortExact from
     ⟨ShortComplex.exact_cokernel K.arrow⟩).acyclic_X₃ hq
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma cokernel_not_isZero (K : Subobject M) (hK : K ≠ ⊤) :
     ¬ IsZero (cokernel K.arrow) := by
   intro hz
   -- Local instance justification (proof-local temporary data): The assumed zero cokernel makes this particular subobject inclusion epic for the abelian mono-epi criterion.
-  haveI : Epi K.arrow := Abelian.epi_of_cokernel_π_eq_zero _ (hz.eq_of_tgt _ _)
+  have : Epi K.arrow := Abelian.epi_of_cokernel_π_eq_zero _ (hz.eq_of_tgt _ _)
   exact hK ((Subobject.isIso_arrow_iff_eq_top K).mp (isIso_of_mono_of_epi K.arrow))
 
 private lemma stageOf_lt_succ {kappa : Cardinal.{z}}
@@ -378,14 +380,14 @@ private lemma stageOf_lt_succ {kappa : Cardinal.{z}}
   let K := stageOf (M := M) S α
   have hK : K = step S K := heq.trans (stageOf_succ S α)
   -- Local instance justification (proof-local temporary data): The assumed equality of these stages makes this particular inclusion invertible for cancellation.
-  haveI : IsIso (Subobject.ofLE K (step S K) (le_step S K)) := by
+  have : IsIso (Subobject.ofLE K (step S K) (le_step S K)) := by
     rw [← Subobject.isoOfEq_hom K (step S K) hK]
     infer_instance
   have hz : Subobject.pullbackπ (cokernel.π K.arrow) (quotientSub S K) = 0 := by
     apply (cancel_epi (Subobject.ofLE K (step S K) (le_step S K))).mp
     simpa only [comp_zero] using step_zero S K
   -- Local instance justification (proof-local temporary data): The short-exact successor projection is epic, so its vanishing implies that its quotient target is a zero object.
-  haveI : Epi (Subobject.pullbackπ (cokernel.π K.arrow) (quotientSub S K)) :=
+  have : Epi (Subobject.pullbackπ (cokernel.π K.arrow) (quotientSub S K)) :=
     (step_shortExact S K).epi_g
   have hnonzero : ¬ IsZero (quotientSub S K : CochainComplex C ℤ) := by
     have h := And.intro (cokernel_not_isZero K hne)
@@ -427,7 +429,7 @@ def ofSupply {kappa : Cardinal.{z}} (S : SmallAcyclic.SubcomplexSupply C kappa)
     simp only [Category.assoc, step, (Subobject.isPullback
       (cokernel.π (stageOf S β).arrow) (quotientSub S (stageOf S β))).w,
       Subobject.isoOfEq_hom, Subobject.ofLE_arrow_assoc,
-      Subobject.ofLE_arrow, cokernel.condition, zero_comp]
+      cokernel.condition, zero_comp]
   shortExact β := by
     refine ShortComplex.shortExact_of_iso ?_
       (step_shortExact S (stageOf (M := M) S β))
@@ -435,7 +437,7 @@ def ofSupply {kappa : Cardinal.{z}} (S : SmallAcyclic.SubcomplexSupply C kappa)
       (Subobject.isoOfEq _ _ (stageOf_succ S β)).symm (Iso.refl _) ?_ ?_
     · apply (cancel_mono (stageOf S (Order.succ β)).arrow).mp
       simp only [Iso.refl_hom, Category.id_comp, Category.assoc, Iso.symm_hom,
-        Subobject.isoOfEq_inv, Subobject.ofLE_arrow, Subobject.ofLE_arrow_assoc]
+        Subobject.isoOfEq_inv, Subobject.ofLE_arrow]
     · simp only [Iso.refl_hom, Category.comp_id, πOf, Iso.symm_hom,
         ← Category.assoc, Iso.inv_hom_id, Category.id_comp]
   quotient_boundedBy β hβ := by

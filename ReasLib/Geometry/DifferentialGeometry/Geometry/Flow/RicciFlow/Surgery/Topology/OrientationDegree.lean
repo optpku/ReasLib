@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 import Mathlib.Geometry.Manifold.Diffeomorph
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -16,15 +17,6 @@ universe u
 variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N]
-
-private theorem orientation_map_comp_native
-    {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
-    [Module ℝ A] [Module ℝ B] [Module ℝ C]
-    (a : A ≃ₗ[ℝ] B) (b : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) b (Orientation.map (Fin 3) a o) =
-      Orientation.map (Fin 3) (a.trans b) o := by
-  induction o using Quotient.inductionOn with
-  | h o => rfl
 
 theorem orientedChartSimplex_map
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
@@ -71,7 +63,7 @@ theorem orientedChartSimplex_map
     let b := LinearEquiv.ofBijective
       (mfderiv ThreeModel ThreeModel chart (e x)).toLinearMap hbij
     exact (congrArg (Orientation.map (Fin 3) b) hepositive.symm).trans
-      ((orientation_map_comp_native a b (oM.orientation x)).trans
+      ((Internal.chart_transition_orientation_map_comp a b (oM.orientation x)).trans
         ((congrArg (fun f => Orientation.map (Fin 3) f (oM.orientation x)) hlinear).trans
           S.positive))
   let S' : OrientedChartSimplex oN (e x) :=
@@ -105,7 +97,7 @@ private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
       singularSimplexChain (f.comp s) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of M))
     (TopCat.toSSet.obj (TopCat.of N)) (TopCat.toSSet.map (TopCat.ofHom f))
-    integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
+    integralSingularCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
 
 omit [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
 private theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
@@ -152,13 +144,12 @@ private theorem local_simplex_class_natural
         (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : integralCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
+    apply congrArg (fun k : integralSingularCoefficients ⟶ (RelativeIntegralChains N ({e x}ᶜ)).cycles 3 =>
       k ≫ (RelativeIntegralChains N ({e x}ᶜ)).homologyπ 3)
     apply (cancel_mono ((RelativeIntegralChains N ({e x}ᶜ)).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
     exact local_simplex_chain_natural oM oN e x S S' hS
-  exact congrArg (fun k : integralCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
-
+  exact congrArg (fun k : integralSingularCoefficients ⟶ LocalIntegralHomology N (e x) 3 => k (ULift.up 1)) hc
 
 theorem localOrientationClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)
@@ -172,7 +163,6 @@ theorem localOrientationClass_natural_diffeomorph
   exact local_simplex_class_natural oM oN e x S S' hS
 
 variable [T2Space M] [CompactSpace M] [T2Space N] [CompactSpace N]
-
 
 theorem fundamentalClass_natural_diffeomorph
     (oM : TangentOrientationSection M) (oN : TangentOrientationSection N)

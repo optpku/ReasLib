@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev SelectedE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev SelectedIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ SelectedE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M]

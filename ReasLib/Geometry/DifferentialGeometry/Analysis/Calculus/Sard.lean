@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joseph Tooby-Smith, Codex
 Source: https://github.com/qinz1yang/differential-geometry
 -/
+import ReasLib.Analysis.Normed.Operator.Rank
 import ReasLib.Geometry.DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Rademacher
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.LipschitzChangeOfVariables
@@ -283,7 +284,6 @@ private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 
     exact hh.trans_lt ((ENNReal.div_le_div_right hdim _).trans_lt hratio)
   exact hlt.trans_le (by exact_mod_cast hn)
 
-
 private theorem jet_evaluation_smooth {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (k : ℕ) (v : Fin k → E) :
     ContDiffOn ℝ ∞ (fun x => iteratedFDeriv ℝ k f x v) U := by
@@ -298,28 +298,6 @@ private theorem holderOnWith_of_norm_sub_le_pow {f : E → F} {s : Set E} {C : �
   simpa only [edist_dist, dist_eq_norm, NNReal.coe_natCast, ENNReal.rpow_natCast,
     ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal,
     ENNReal.ofReal_pow (norm_nonneg _)] using ENNReal.ofReal_le_ofReal (h x hx y hy)
-
-private theorem isOpen_surjective [FiniteDimensional ℝ F] :
-    IsOpen {L : E →L[ℝ] F | Function.Surjective L} := by
-  rw [isOpen_iff_mem_nhds]
-  intro L hL
-  obtain ⟨R, hR⟩ :=
-    ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hL
-  have hLR : L.comp R = ContinuousLinearMap.id ℝ F := by
-    ext x
-    exact hR x
-  have hnh : Set.range (fun A : F ≃L[ℝ] F => (A : F →L[ℝ] F)) ∈ 𝓝 (L.comp R) := by
-    rw [hLR]
-    exact (ContinuousLinearEquiv.refl ℝ F).nhds
-  have hc : Continuous (fun S : E →L[ℝ] F => S.comp R) :=
-    continuous_id.clm_comp continuous_const
-  apply Filter.mem_of_superset (hc.continuousAt.preimage_mem_nhds hnh)
-  rintro S ⟨A, hA⟩
-  change (A : F →L[ℝ] F) = S.comp R at hA
-  have hs : Function.Surjective (S.comp R) := by
-    rw [← hA]
-    exact A.surjective
-  exact Function.Surjective.of_comp hs
 
 private theorem exists_scalar_jet_detector {f : E → F} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) {x : E} (hx : x ∈ U) {k : ℕ}
@@ -395,7 +373,6 @@ private theorem flat_taylor_bound {f : E → F} {x y : E} {k : ℕ} {B : ℝ}
   exact (mul_le_mul_of_nonneg_left hint (inv_nonneg.mpr (Nat.cast_nonneg _))).trans_eq
     (mul_assoc _ _ _).symm
 
-
 private theorem exists_holderOnWith_on_flat_set {f : E → F} {U K : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U)
     (hK : IsCompact K) (hc : Convex ℝ K) (hKU : K ⊆ U) (k : ℕ) :
@@ -449,7 +426,6 @@ private theorem volume_image_flat_set_eq_zero [FiniteDimensional ℝ E] {n : ℕ
       (Metric.closedBall_mem_nhds x (half_pos hr))) self_mem_nhdsWithin
   · exact holder_image_null hn rfl (hC.mono fun y hy => ⟨hy.1, hy.2.2⟩)
 
-
 omit [CompleteSpace F] in
 private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {f : E → F} {U : Set E} (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) :
@@ -458,7 +434,8 @@ private theorem critical_image_isSigmaCompact [FiniteDimensional ℝ E] [FiniteD
   have hd : Continuous (fun x : U => fderiv ℝ f x) :=
     (hf.continuousOn_fderiv_of_isOpen hU (by norm_num)).domRestrict
   have hc : IsClosed {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
-    (isOpen_surjective (E := E) (F := F)).isClosed_compl.preimage hd
+    (ContinuousLinearMap.Internal.isOpen_surjective_real
+      (E := E) (F := F)).isClosed_compl.preimage hd
   have hs : IsSigmaCompact {x : U | ¬ Function.Surjective (fderiv ℝ f x)} :=
     isSigmaCompact_univ.of_isClosed_subset hc (subset_univ _)
   have hi := hs.image_of_continuousOn hf.continuousOn.domRestrict.continuousOn
@@ -480,7 +457,6 @@ private theorem measurableSet_of_isSigmaCompact {X : Type*}
   obtain ⟨K, hK, hKS⟩ := hS
   rw [← hKS]
   exact MeasurableSet.iUnion fun i => (hK i).measurableSet
-
 
 private def splitEuclidean (d : ℕ) :
     EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] ℝ × EuclideanSpace ℝ (Fin d) :=
@@ -868,8 +844,6 @@ theorem ContDiffOn.sard
   intro hs
   exact hc ((DifferentialGeometry.Analysis.surjective_fderiv_equiv_comp_iff T
     ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp))).mp hs)
-
-
 
 theorem LocallyLipschitzOn.ae_forall_hasFDerivAt_equiv
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

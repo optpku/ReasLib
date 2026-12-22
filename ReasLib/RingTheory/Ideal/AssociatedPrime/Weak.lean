@@ -74,7 +74,7 @@ theorem eq_empty_of_subsingleton {R : Type u} {M : Type v}
     weaklyAssociatedPrimes R M = ∅ := by
   apply Set.eq_empty_iff_forall_notMem.mpr
   rintro 𝔭 ⟨m, hm⟩
-  simpa [Subsingleton.elim m 0, Ideal.torsionOf_zero, Ideal.minimalPrimes_top] using hm
+  simp [Subsingleton.elim m 0, Ideal.torsionOf_zero, Ideal.minimalPrimes_top] at hm
 
 /-- A nontrivial module has a weakly associated prime. -/
 theorem nonempty {R : Type u} {M : Type v}
@@ -93,11 +93,11 @@ theorem eq_empty_iff_subsingleton {R : Type u} {M : Type v}
   constructor
   · intro h
     by_contra hM
-    letI : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
+    let : Nontrivial M := not_subsingleton_iff_nontrivial.mp hM
     obtain ⟨𝔭, h𝔭⟩ := nonempty (R := R) (M := M)
-    simpa only [h, Set.notMem_empty] using h𝔭
+    simp only [h, Set.notMem_empty] at h𝔭
   · intro hM
-    letI := hM
+    let := hM
     exact eq_empty_of_subsingleton
 
 /-- Weakly associated primes commute with restriction of scalars along a quotient map. -/

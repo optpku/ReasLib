@@ -38,9 +38,6 @@ variable {Y : BasedCategory.{vY, uY} C}
 
 section PairImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 variable (F : A ⥤ᵇ X) (G : A ⥤ᵇ Y)

@@ -8,11 +8,10 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -39,33 +38,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma memWkp_finsetSum
-    {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {ι : Type*} (T : Finset ι)
-    (F : ι → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hF : ∀ i ∈ T, MemWkp (d := d) k p (F i) Ω) :
-    MemWkp (d := d) k p (fun y => ∑ i ∈ T, F i y) Ω := by
-  classical
-  induction T using Finset.induction with
-  | empty =>
-      simpa using MemWkp_zero_fun (d := d) (k := k) (p := p) hp hΩ
-  | insert a s ha ih =>
-      have hF_a : MemWkp (d := d) k p (F a) Ω :=
-        hF a (Finset.mem_insert_self a s)
-      have hF_s : ∀ i ∈ s, MemWkp (d := d) k p (F i) Ω :=
-        fun i hi => hF i (Finset.mem_insert_of_mem hi)
-      have h_sum_s : MemWkp (d := d) k p (fun y => ∑ i ∈ s, F i y) Ω := ih hF_s
-      have h_add : MemWkp (d := d) k p
-          (fun y => F a y + ∑ i ∈ s, F i y) Ω :=
-        MemWkp.add (d := d) hp hΩ hF_a h_sum_s
-      have h_eq : (fun y => ∑ i ∈ insert a s, F i y) =
-          fun y => F a y + ∑ i ∈ s, F i y := by
-        funext y
-        rw [Finset.sum_insert ha]
-      rw [h_eq]
-      exact h_add
 
 omit [CompleteSpace E] in
 private lemma chartTransitionTransportCLM_memWkp
@@ -120,7 +92,7 @@ private lemma chartTransitionTransportCLM_memWkp
   set KEα : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' Kc with hKEα_def
   have hKEα_compact : IsCompact KEα :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKc_compact hKc_in_α
+    kEuclid_compact (I := I) (M := M) α hKc_compact hKc_in_α
   have hKEα_in_Ωαβ : KEα ⊆ Ωαβ := hKc_image_in_Ωαβ
   have hcE_tsupp_Ωαβ : tsupport cE ⊆ Ωαβ := hcE_tsupp_subset.trans hKEα_in_Ωαβ
   set KEβ : Set EuclN := Φ.toFun '' KEα with hKEβ_def
@@ -241,14 +213,14 @@ theorem tensorL2ChartComponentCutoff_memWkp_of_pou
     tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
       (I := I) (M := M) g r s u α P₀
   refine (MemWkp_congr_ae (d := d) (by norm_num) hTα_open h_decomp).mpr ?_
-  refine memWkp_finsetSum (d := d) (by norm_num) hTα_open
+  refine Sobolev.Euclidean.MemWkp.finset_sum (d := d) (by norm_num) hTα_open
     (transportChartCenters (I := I) (M := M) α)
     (fun β y => ∑ Q : TensorCompIdx (E := E) r s,
       ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
           (tensorL2ChartComponent (I := I) (M := M) g r s u β Q) :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
     (fun β _ => ?_)
-  refine memWkp_finsetSum (d := d) (by norm_num) hTα_open
+  refine Sobolev.Euclidean.MemWkp.finset_sum (d := d) (by norm_num) hTα_open
     (Finset.univ : Finset (TensorCompIdx (E := E) r s))
     (fun Q y =>
       ((chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q

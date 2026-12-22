@@ -267,8 +267,7 @@ private lemma finEquitableBicoloringOfIsTotallyUnimodular
     have hOnesRow :
         Finset.sum Finset.univ (fun j : Fin n ↦ (B i j : ℝ)) =
           (((B *ᵥ fun _ ↦ (1 : ℤ)) i : ℤ) : ℝ) := by
-      simpa [Matrix.mulVec, dotProduct] using
-        (RingHom.map_mulVec (Int.castRingHom ℝ) B (fun _ ↦ (1 : ℤ)) i).symm
+      simp [Matrix.mulVec, dotProduct]
     calc
       ((B.map (Int.castRingHom ℝ)) *ᵥ xHalf) i
           = Finset.sum Finset.univ (fun j : Fin n ↦ (B i j : ℝ) * (1 / 2 : ℝ)) := by
@@ -517,7 +516,7 @@ private lemma ambientFinColumnColorability
       cases x
       cases y
       simp at h
-      simpa [h]⟩
+      simp [h]⟩
   let e : Fin ℓ ≃ ULift.{w} (Fin ℓ) :=
     { toFun := ULift.up
       invFun := ULift.down
@@ -727,7 +726,7 @@ private lemma supportRowSumsParity_ofFirstCramerSupport
     -- On the support, each Cramer coordinate is `1` or `-1`, so `1 - d_j` is `0` or `2`.
     intro s
     have hsMem : supportEmb s ∈ support := by
-      simpa [supportEmb] using Finset.orderEmbOfFin_mem support rfl s
+      simp [supportEmb]
     have hsNonzero : d (supportEmb s) ≠ 0 := by
       exact (Finset.mem_filter.1 hsMem).2
     have hsSign := hd (supportEmb s)
@@ -801,7 +800,7 @@ private lemma supportIndicatorMulVec_eq_columnBicoloringDifference
             · simp [hsRed]
             · have hsBlue : s ∈ blue := by
                 have hsMem : s ∈ red ∪ blue := by
-                  simpa [hCover]
+                  simp [hCover]
                 simpa [Finset.mem_union, hsRed] using hsMem
               simp [hsRed, hsBlue]
     _ = column_bicoloring_difference S red blue := by
@@ -841,7 +840,7 @@ private lemma supportColumnSignedIndicatorSystem
         simpa using htSupportSet
       exact ((hSupport t).1 htSupport) hdt
     · unfold x
-      exact dif_neg ht
+      exact dite_eq_right ht
   · intro t hdt
     -- On the support range, the ambient extension is the same `±1` indicator used on the support
     -- submatrix.
@@ -853,17 +852,17 @@ private lemma supportColumnSignedIndicatorSystem
     by_cases hRed : Classical.choose htRange ∈ red
     · left
       unfold x
-      rw [dif_pos htRange]
-      simpa [hRed]
+      rw [dite_eq_left htRange]
+      simp [hRed]
     · right
       unfold x
-      rw [dif_pos htRange]
-      simpa [hRed]
+      rw [dite_eq_left htRange]
+      simp [hRed]
   · have hxZero :
         ∀ t : Fin (k + 1), t ∉ Set.range supportEmb → x t = 0 := by
         intro t ht
         unfold x
-        exact dif_neg ht
+        exact dite_eq_right ht
     have hAmbient :
         C *ᵥ x =
           (C.submatrix id supportEmb) *ᵥ (fun s : Fin support.card ↦ x (supportEmb s)) := by
@@ -881,8 +880,8 @@ private lemma supportColumnSignedIndicatorSystem
         apply supportEmb.injective
         exact Classical.choose_spec hsRange
       unfold x
-      rw [dif_pos hsRange]
-      simp [hsChoose]
+      rw [dite_eq_left hsRange]
+      simp
     calc
       C *ᵥ x =
           (C.submatrix id supportEmb) *ᵥ (fun s : Fin support.card ↦ x (supportEmb s)) :=
@@ -994,7 +993,7 @@ private lemma supportColoringKernelWitness_of_evenDet
   let S : Matrix (Fin (k + 1)) (Fin support.card) ℤ := C.submatrix id supportEmb
   have hRange : Set.range supportEmb = support := by
     -- The canonical embedding enumerates exactly the chosen support finset.
-    simpa [supportEmb] using (support.range_orderEmbOfFin rfl)
+    simp [supportEmb]
   have hSupport : ∀ t : Fin (k + 1), t ∈ support ↔ d t ≠ 0 := by
     -- Membership in the support finset is exactly nonvanishing of the Cramer coordinate.
     intro t
@@ -1017,7 +1016,7 @@ private lemma supportColoringKernelWitness_of_evenDet
       · subst hi0
         simpa [d] using hdetEven
       · have hZero : (C *ᵥ d) i = 0 := by
-          simpa [d, Pi.single_eq_of_ne hi0] using hAt
+          simp [d, Pi.single_eq_of_ne hi0]
         rw [hZero]
         exact ⟨0, by simp⟩
     rcases hParity with ⟨a, ha⟩
@@ -1042,13 +1041,13 @@ private lemma supportColoringKernelWitness_of_evenDet
   have hxj : x j ≠ 0 := by
     -- A nonzero Cramer support index carries a `±1` entry in the ambient signed indicator.
     rcases hxNonzero j hjd with hOne | hNegOne
-    · simpa [hOne]
-    · simpa [hNegOne]
+    · simp [hOne]
+    · simp [hNegOne]
   refine ⟨x, ?_, hKernel⟩
   -- The ambient kernel vector is nontrivial because it is nonzero on some support index.
   intro hxZeroVec
   apply hxj
-  simpa [hxZeroVec]
+  simp [hxZeroVec]
 
 /-- In the odd determinant branch, a coloring of the nonzero first
 Cramer support yields a sign-valued solution of `C *ᵥ x = e₀`. -/
@@ -1073,7 +1072,7 @@ private lemma supportColoringUnitSystem_of_oddDet
   let S : Matrix (Fin (k + 1)) (Fin support.card) ℤ := C.submatrix id supportEmb
   have hRange : Set.range supportEmb = support := by
     -- The canonical embedding enumerates exactly the nonzero first-Cramer support.
-    simpa [supportEmb] using (support.range_orderEmbOfFin rfl)
+    simp [supportEmb]
   have hSupport : ∀ t : Fin (k + 1), t ∈ support ↔ d t ≠ 0 := by
     -- Support membership is the same as Cramer nonvanishing.
     intro t
@@ -1092,7 +1091,7 @@ private lemma supportColoringUnitSystem_of_oddDet
         supportRowSumsParity_ofFirstCramerSupport C hd i
     have hAt := congrFun (Matrix.mulVec_cramer C (Pi.single 0 (1 : ℤ))) i
     have hZero : (C *ᵥ d) i = 0 := by
-      simpa [d, Pi.single_eq_of_ne hi0] using hAt
+      simp [d, Pi.single_eq_of_ne hi0]
     rw [hZero] at hParity
     simpa using hParity
   have hTotalOddZero : Odd ((S *ᵥ fun _ ↦ (1 : ℤ)) 0) := by
@@ -1108,7 +1107,7 @@ private lemma supportColoringUnitSystem_of_oddDet
     rcases hCramerOdd with ⟨b, hb⟩
     refine ⟨a + b, ?_⟩
     have hCramerAtZero : (C *ᵥ d) 0 = C.det := by
-      simpa [d] using hAtZero
+      simp [d]
     rw [hCramerAtZero] at hb
     omega
   have hBalanceOffZero :

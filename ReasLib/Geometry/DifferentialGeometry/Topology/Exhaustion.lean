@@ -21,6 +21,12 @@ structure ExhaustsByOpen {M : Type*} [TopologicalSpace M]
 
 namespace ExhaustsByOpen
 
+theorem univ (M : Type*) [TopologicalSpace M] :
+    ExhaustsByOpen (fun _ : Nat => (Set.univ : Set M)) where
+  isOpen := fun _ => isOpen_univ
+  mono_step := fun _ => Set.subset_univ _
+  subset := fun _K _ => ⟨0, fun _ _ => Set.subset_univ _⟩
+
 theorem monotone {M : Type*} [TopologicalSpace M] {U : Nat -> Set M}
     (hU : ExhaustsByOpen U) :
     Monotone U := by

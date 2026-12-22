@@ -42,10 +42,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ProfiniteTranslation
 
-/-- The base scheme `Spec(k)`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} :=
-  Spec (CommRingCat.of k)
-
 /-- The coordinate ring of locally constant `k`-valued maps on a profinite group. -/
 abbrev coordRing (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Type u :=
   LocallyConstant G k
@@ -60,7 +56,7 @@ theorem algebraHom_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
     algebraHom k G = CommRingCat.ofHom (algebraMap k (coordRing k G)) := by rfl
 
 /-- The affine scheme `Y = Spec(LocallyConstant G k)` over `Spec(k)`. -/
-abbrev YOver (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Over (base k) :=
+abbrev YOver (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Over (Spec (.of k)) :=
   OverSpec.affine (algebraHom k G)
 
 /-- `YOver` is the affine object associated to `algebraHom`. -/
@@ -100,21 +96,21 @@ theorem translateLeft_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) (g : G) :
     translateLeft k G g = Spec.map (CommRingCat.ofHom (translateRingHom k G g)) := by rfl
 
 /-- The discrete coproduct `Γ = ∐_G Spec(k)` over `Spec(k)`. -/
-def ΓOver (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Over (base k) :=
-  ∐ fun _ : G ↦ Over.mk (𝟙 (base k))
+def ΓOver (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : Over (Spec (.of k)) :=
+  ∐ fun _ : G ↦ Over.mk (𝟙 (Spec (.of k)))
 
 /-- `ΓOver` is the coproduct of copies of `Spec(k)` indexed by `G`. -/
 theorem ΓOver_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    ΓOver k G = ∐ fun _ : G ↦ Over.mk (𝟙 (base k)) := by rfl
+    ΓOver k G = ∐ fun _ : G ↦ Over.mk (𝟙 (Spec (.of k))) := by rfl
 
 /-- The structure morphism of `Γ` over `Spec(k)`, as a morphism of over-objects. -/
 def ΓToBase (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    ΓOver k G ⟶ Over.mk (𝟙 (base k)) :=
-  Sigma.desc fun _ : G ↦ 𝟙 (Over.mk (𝟙 (base k)))
+    ΓOver k G ⟶ Over.mk (𝟙 (Spec (.of k))) :=
+  Sigma.desc fun _ : G ↦ 𝟙 (Over.mk (𝟙 (Spec (.of k))))
 
 /-- `ΓToBase` is the coproduct fold of identities. -/
 theorem ΓToBase_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    ΓToBase k G = Sigma.desc fun _ : G ↦ 𝟙 (Over.mk (𝟙 (base k))) := by rfl
+    ΓToBase k G = Sigma.desc fun _ : G ↦ 𝟙 (Over.mk (𝟙 (Spec (.of k)))) := by rfl
 
 /-- Evaluation of locally constant functions at the identity of `G`. -/
 def originRingHom (k : Type u) [Field k] (G : ProfiniteGrp.{u}) : coordRing k G →+* k :=
@@ -126,7 +122,7 @@ theorem originRingHom_eq (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
 
 /-- The scheme morphism `Spec(k) ⟶ Y` associated to the origin of `G`. -/
 def originLeft (k : Type u) [Field k] (G : ProfiniteGrp.{u}) :
-    base k ⟶ (YOver k G).left :=
+    (Spec (.of k)) ⟶ (YOver k G).left :=
   Spec.map (CommRingCat.ofHom (originRingHom k G))
 
 /-- `originLeft` is `Spec.map` of evaluation at `1`. -/

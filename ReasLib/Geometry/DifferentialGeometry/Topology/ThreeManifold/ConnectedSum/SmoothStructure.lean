@@ -54,7 +54,7 @@ theorem seamShellChart_target : seamShellChart.target = SeamShell := by
     exact ⟨⟨x, hx⟩, rfl⟩
 
 
-private local instance : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem contMDiffAt_unitVecFun_self (x : csModel) (hx : x ≠ 0) :
     ContMDiffAt 𝓘(ℝ, csModel) (𝓡 2) ∞ (fun y : csModel => unitVecFun y) x := by
@@ -447,16 +447,16 @@ theorem symm_mem_chart_target_of_leftChart_mem_range {f : OpenPartialHomeomorph 
     {x : csModel} (hx : x ∈ (leftChart c d a (by norm_num : 0 < (3 : ℕ)) f).source)
     (h : leftChart c d a (by norm_num : 0 < (3 : ℕ)) f x ∈ Set.range (seamMap c d a)) :
     f.symm x ∈ c.chart.target := by
-  have hs : x ∈ f.target := leftChartSource_subset_target c f hx
+  have hs : x ∈ f.target := interiorChartSource_subset_target c f hx
   have hu : f.symm x ∈ f.source ∩ (c.interior : Set M) :=
-    symm_mem_of_mem_leftChartSource c f x hx
+    symm_mem_of_mem_interiorChartSource c f x hx
   obtain ⟨z, hz⟩ := h
   set p : c.Punctured := c.interiorToPunctured ⟨f.symm x, hu.2⟩ with hp
   have hpv : (p : M) = f.symm x := rfl
   have h1 : leftChart c d a (by norm_num : 0 < (3 : ℕ)) f x = inl c d a p := by
     rw [leftChart_apply]
     exact congrArg (inl c d a) (Subtype.ext
-      ((leftCoord_val_of_mem c (by norm_num : 0 < (3 : ℕ)) f x hx).trans hpv.symm))
+      ((puncturedCoord_val_of_mem c (by norm_num : 0 < (3 : ℕ)) f x hx).trans hpv.symm))
   have h2 : seamMap c d a z = inl c d a p := hz ▸ h1
   have hmem : seamMap c d a z ∈ leftTarget c d a f := ⟨p, hu, h2.symm⟩
   have h3 : f (c.chart (z : csModel)) = x := by
@@ -499,22 +499,22 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
     rw [seamChartX_source] at hx2
     rw [OpenPartialHomeomorph.trans_source]
     simp only [Set.mem_inter_iff, Set.mem_preimage]
-    exact ⟨leftChartSource_subset_target c f hx1,
+    exact ⟨interiorChartSource_subset_target c f hx1,
       symm_mem_chart_target_of_leftChart_mem_range c d a hx1 hx2⟩
   · intro x hx
     rw [OpenPartialHomeomorph.trans_source] at hx
     simp only [Set.mem_inter_iff, Set.mem_preimage] at hx
     obtain ⟨hx1, hx2⟩ := hx
     set p : c.Punctured := c.interiorToPunctured
-      ⟨f.symm x, (symm_mem_of_mem_leftChartSource c f x hx1).2⟩ with hp
+      ⟨f.symm x, (symm_mem_of_mem_interiorChartSource c f x hx1).2⟩ with hp
     have hpv : (p : M) = f.symm x := rfl
-    have hpreg : p ∈ leftRegion c f :=
-      ⟨(symm_mem_of_mem_leftChartSource c f x hx1).1,
-        (symm_mem_of_mem_leftChartSource c f x hx1).2⟩
+    have hpreg : p ∈ puncturedRegion c f :=
+      ⟨(symm_mem_of_mem_interiorChartSource c f x hx1).1,
+        (symm_mem_of_mem_interiorChartSource c f x hx1).2⟩
     have h1 : leftChart c d a (by norm_num : 0 < (3 : ℕ)) f x = inl c d a p := by
       rw [leftChart_apply]
       exact congrArg (inl c d a) (Subtype.ext
-        ((leftCoord_val_of_mem c (by norm_num : 0 < (3 : ℕ)) f x hx1).trans hpv.symm))
+        ((puncturedCoord_val_of_mem c (by norm_num : 0 < (3 : ℕ)) f x hx1).trans hpv.symm))
     rw [seamChartX_source] at hx2
     obtain ⟨z, hz⟩ := hx2
     have h2 : seamMap c d a z = inl c d a p := hz ▸ h1
@@ -527,9 +527,9 @@ theorem contDiffOn_leftChart_trans_seamChart (f : OpenPartialHomeomorph M csMode
         exact (leftChart c d a (by norm_num : 0 < (3 : ℕ)) f).left_inv hx1
       rw [leftChart_symm_seamMap c d a hmem] at h4
       have ha : c.chart (z : csModel) ∈ f.source := chart_mem_of_seamMap_mem_leftTarget c d a hmem
-      have hb : f.symm x ∈ f.source := (symm_mem_of_mem_leftChartSource c f x hx1).1
+      have hb : f.symm x ∈ f.source := (symm_mem_of_mem_interiorChartSource c f x hx1).1
       rw [← f.left_inv ha, ← f.left_inv hb, h4,
-        f.right_inv (leftChartSource_subset_target c f hx1)]
+        f.right_inv (interiorChartSource_subset_target c f hx1)]
     change ((leftChart c d a (by norm_num : 0 < (3 : ℕ)) f).trans (seamChartX c d a)) x
       = (f.symm.trans ((c.chart.symm).toOpenPartialHomeomorph)) x
     rw [OpenPartialHomeomorph.trans_apply, OpenPartialHomeomorph.trans_apply, h1, hsz]
@@ -621,14 +621,14 @@ theorem exists_seamMap_rightChart {g : OpenPartialHomeomorph N csModel} {x : csM
       d.chart.toPartialEquiv.symm (g.symm x) = reflectMap a (z : csModel) := by
   obtain ⟨z, hz⟩ := hx2
   have hreg : g.symm x ∈ g.source ∩ (d.interior : Set N) :=
-    symm_mem_of_mem_rightChartSource d g x hx1
+    symm_mem_of_mem_interiorChartSource d g x hx1
   have hq : g.symm x ∉ d.chart '' Metric.ball (0 : csModel) 1 :=
     fun hm => hreg.2 (Set.image_mono Metric.ball_subset_closedBall hm)
   let q : d.Punctured := ⟨g.symm x, hq⟩
   have hqx : (rightChart c d a (by norm_num : 0 < (3 : ℕ)) g) x = inr c d a q := by
     rw [rightChart_apply]
     exact congrArg (inr c d a)
-      (Subtype.ext (rightCoord_val_of_mem d (by norm_num : 0 < (3 : ℕ)) g x hx1))
+      (Subtype.ext (puncturedCoord_val_of_mem d (by norm_num : 0 < (3 : ℕ)) g x hx1))
   have hmem : seamMap c d a z ∈ rightTarget c d a g := ⟨q, hreg, (hqx ▸ hz).symm⟩
   have hlt : ‖(z : csModel)‖ < 1 := norm_lt_one_of_seamMap_mem_rightTarget c d a hmem
   have hzsrc : reflectMap a (z : csModel) ∈ d.chart.source := by
@@ -691,7 +691,7 @@ theorem contDiffOn_rightChart_trans_seamChart (g : OpenPartialHomeomorph N csMod
       apply mem_chart_source_of_norm_le_two
       rw [norm_reflectMap (by linarith [z.2.2])]
       linarith [z.2.1]
-    refine ⟨⟨rightChartSource_subset_target d g hx1, ?_⟩, ?_⟩
+    refine ⟨⟨interiorChartSource_subset_target d g hx1, ?_⟩, ?_⟩
     · change g.symm x ∈ d.chart.target
       rw [hqv]
       exact d.chart.toPartialEquiv.map_source hzsrc

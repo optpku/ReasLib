@@ -35,7 +35,7 @@ universe u
 namespace AlgebraicGeometry.LocalizedChern.EnvelopeCaps
 
 variable {S : Scheme.{u}} [UniversallyCatenary S] (δ : S → ℤ) [IsDimensionFunction δ]
-  {X : Over S} [LocallyOfFiniteType X.hom] 
+  {X : Over S} [LocallyOfFiniteType X.hom]
   (E : RingedSpace.ModuleDerived X.left.toRingedSpace)
 
 variable {V : Over S} [LocallyOfFiniteType V.hom] (g : V ⟶ X)
@@ -44,7 +44,7 @@ variable {V : Over S} [LocallyOfFiniteType V.hom] (g : V ⟶ X)
 residue-field lifts, rather than an admitted existence theorem. -/
 theorem envelope_pullback {Y Z T : Scheme.{u}} (f : Y ⟶ Z)
     (hf : IsEnvelope f) (a : T ⟶ Z) : IsEnvelope (pullback.snd f a) := by
-  letI := hf.toIsProper
+  let := hf.toIsProper
   refine { toIsProper := inferInstance, toCompletelyDecomposedFamily := ?_ }
   constructor
   intro x

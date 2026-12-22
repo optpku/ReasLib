@@ -33,7 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [CompleteSpace E] [T2Space M] in
-private theorem trace_orthonormal (G : SmoothRiemannianMetric I M)
+protected theorem Internal.trace_orthonormal (G : SmoothRiemannianMetric I M)
     (T : Tensor0SField (I := I) (M := M) ∞ 6) (x : M)
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℝ (TangentSpace I x))
@@ -93,7 +93,7 @@ theorem exists_metricRm04_relowering :
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G x
   have hi : MetricInverseInBasis G x b (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) :=
     metricInverseInBasis_identity_of_orthonormal G b hb
-  erw [trace_orthonormal G _ x b hi w]
+  erw [Internal.trace_orthonormal G _ x b hi w]
   simp_rw [lower_product_eval]
   let R := connectionRiemannCurvatureField (metricCov g)
     (CovariantDerivative.tangentConstAt (I := I) x (w 0)) (CovariantDerivative.tangentConstAt (I := I) x (w 1))

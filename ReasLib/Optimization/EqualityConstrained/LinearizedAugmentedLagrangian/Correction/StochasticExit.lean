@@ -465,9 +465,9 @@ private lemma activePrefixSum_eq
     have hk : k < K := Finset.mem_range.mp hkRange
     have hactive := (activePrefixLength_spec run X K hK omega).2.2 k hk
     by_cases hkPrefix : k < activePrefixLength run X K omega
-    · rw [Set.indicator_of_mem (hactive.mp hkPrefix), if_pos hkPrefix]
+    · rw [Set.indicator_of_mem (hactive.mp hkPrefix), ite_eq_left hkPrefix]
     · rw [Set.indicator_of_notMem (fun hmem ↦ hkPrefix (hactive.mpr hmem)),
-        if_neg hkPrefix]
+        ite_eq_right hkPrefix]
   rw [hindicator]
   have hsubset :
       Finset.range (activePrefixLength run X K omega) ⊆ Finset.range K :=
@@ -481,7 +481,7 @@ private lemma activePrefixSum_eq
       (fun k _hkRange hkPrefix ↦ by
         have hkNotLt : ¬k < activePrefixLength run X K omega := by
           simpa only [Finset.mem_range] using hkPrefix
-        simp only [if_neg hkNotLt])
+        simp only [ite_eq_right hkNotLt])
   calc
     (∑ k ∈ Finset.range K,
         if k < activePrefixLength run X K omega then g k omega else 0) =
@@ -490,7 +490,7 @@ private lemma activePrefixSum_eq
     _ = ∑ k ∈ Finset.range (activePrefixLength run X K omega), g k omega := by
       apply Finset.sum_congr rfl
       intro k hk
-      simp only [if_pos (Finset.mem_range.mp hk)]
+      simp only [ite_eq_left (Finset.mem_range.mp hk)]
 
 /-- A bounded corrected multiplier lets the Lyapunov
 rank control the objective at the same iterate. -/
@@ -691,7 +691,7 @@ private lemma objectiveAtExit_le
     intro hexitTop
     have htop : (⊤ : ℕ∞) ≤ (K : ℕ∞) := by
       simpa only [hexitTop] using homega
-    exact ENat.coe_ne_top K (top_unique htop)
+    exact ENat.natCast_ne_top K (top_unique htop)
   have hhittingFinite :
       MeasureTheory.hittingAfter run.point Xᶜ 1 omega ≠ ⊤ := by
     intro hhittingTop
@@ -703,7 +703,7 @@ private lemma objectiveAtExit_le
       (MeasureTheory.hittingAfter_mem_set_of_ne_top
         (u := run.point) (s := Xᶜ) (n := 1) (ω := omega) hhittingFinite)
   lift exitTime run X omega to ℕ using hexitFinite with j hj
-  have hjUpper : j ≤ K := ENat.coe_le_coe.mp homega
+  have hjUpper : j ≤ K := ENat.natCast_le_natCast.mp homega
   have hexitLower : (1 : WithTop ℕ) ≤ exitTime run X omega := by
     rw [exitTime_def]
     exact MeasureTheory.le_hittingAfter
@@ -713,7 +713,7 @@ private lemma objectiveAtExit_le
   have hjLower : 1 ≤ j := by
     exact_mod_cast hjLowerTop
   have hjOutside : run.point j omega ∉ X := by
-    simpa [← ENat.some_eq_coe] using hexitPoint
+    simpa [← ENat.some_eq_natCast] using hexitPoint
   -- The predecessor of the first exit is the terminal surviving prefix.
   have hKone : 1 ≤ K := by omega
   have hactiveLength : activePrefixLength run X K omega = j := by
@@ -844,7 +844,7 @@ theorem survivalProbability_ge
   have hexitEvent :
       exitEvent = ⋃ j ∈ Finset.Icc 1 K, run.point j ⁻¹' Xᶜ := by
     ext omega
-    simp only [exitEvent, Set.mem_setOf_eq, exitTime_le_iff]
+    simp only [exitEvent, Set.mem_ofPred_eq, exitTime_le_iff]
     simp
   have hexitNullMeasurable : NullMeasurableSet exitEvent ℙ := by
     rw [hexitEvent]
@@ -853,7 +853,7 @@ theorem survivalProbability_ge
   have hsurvival : survivalEvent run X K = exitEventᶜ := by
     ext omega
     rw [mem_survivalEvent]
-    simp only [Set.mem_compl_iff, exitEvent, Set.mem_setOf_eq, exitTime_le_iff]
+    simp only [Set.mem_compl_iff, exitEvent, Set.mem_ofPred_eq, exitTime_le_iff]
     simp
   have hexit : ℙ exitEvent ≤ ENNReal.ofReal confidence :=
     exitProbability_le K hK confidence confidence_pos X hX initial_mem run h_region

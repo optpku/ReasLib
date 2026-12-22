@@ -11,6 +11,7 @@ Authors: Zichen Wang
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
+public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.PreBatchState
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStochasticLocalization
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.Continuity
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStepBounds
@@ -55,19 +56,13 @@ variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : Parameters h x₀ multiplier₀}
 variable {Q B b : ℕ+} {confidence : ℝ}
 
-/-- The numerical state fixed before a localized
-batch stores the current point, preceding point, multiplier, and preceding raw estimate. -/
-abbrev PreBatchData :=
-  EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) ×
-    EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n)
-
 /-- An active numerical state carries exactly the
 localization and multiplier bounds needed by the corrected transition. -/
 @[expose] def ActivePreBatchInvariant
     (h : EqualityConstrained.Regularity f c)
     (params : Parameters h x₀ multiplier₀)
     (X : Set (EuclideanSpace ℝ (Fin n)))
-    (s : PreBatchData (n := n) (m := m)) : Prop :=
+    (s : PreBatchState (n := n) (m := m)) : Prop :=
   s.1 ∈ X ∧ s.2.1 ∈ h.region ∧
     ‖s.2.2.1‖ ≤ params.multiplierBound ∧
       ‖s.2.2.1 + (params.rho : ℝ) • c s.1‖ ≤
@@ -79,7 +74,7 @@ abbrev ActivePreBatchState
     (h : EqualityConstrained.Regularity f c)
     (params : Parameters h x₀ multiplier₀)
     (X : Set (EuclideanSpace ℝ (Fin n))) :=
-  {s : PreBatchData (n := n) (m := m) // ActivePreBatchInvariant h params X s}
+  {s : PreBatchState (n := n) (m := m) // ActivePreBatchInvariant h params X s}
 
 /-- A localized state is either inactive or carries
 an active pre-batch state. -/
@@ -132,7 +127,7 @@ determine the next raw SPIDER estimate. -/
 @[expose] noncomputable def canonicalRawEstimateAt
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (Q B b : ℕ+) (k : ℕ)
-    (s : PreBatchData (n := n) (m := m)) (batch : ℕ → Ξ) :
+    (s : PreBatchState (n := n) (m := m)) (batch : ℕ → Ξ) :
     EuclideanSpace ℝ (Fin n) :=
   if k % Q = 0 then
     (B : ℝ)⁻¹ • ∑ i ∈ Finset.range B,
@@ -146,7 +141,7 @@ determine the next raw SPIDER estimate. -/
 the fresh large-batch average. -/
 theorem canonicalRawEstimateAt_of_refresh
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
-    (Q B b : ℕ+) (k : ℕ) (s : PreBatchData (n := n) (m := m))
+    (Q B b : ℕ+) (k : ℕ) (s : PreBatchState (n := n) (m := m))
     (batch : ℕ → Ξ) (hrefresh : k % Q = 0) :
     canonicalRawEstimateAt oracle Q B b k s batch =
       (B : ℝ)⁻¹ • ∑ i ∈ Finset.range B,
@@ -159,7 +154,7 @@ theorem canonicalRawEstimateAt_of_refresh
 transition adds the fresh difference-batch average to the stored raw estimate. -/
 theorem canonicalRawEstimateAt_of_update
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
-    (Q B b : ℕ+) (k : ℕ) (s : PreBatchData (n := n) (m := m))
+    (Q B b : ℕ+) (k : ℕ) (s : PreBatchState (n := n) (m := m))
     (batch : ℕ → Ξ) (hnonrefresh : k % Q ≠ 0) :
     canonicalRawEstimateAt oracle Q B b k s batch =
       s.2.2.2 + (b : ℝ)⁻¹ • ∑ i ∈ Finset.range b,
@@ -174,19 +169,19 @@ measurable in the numerical state and fresh batch. -/
 theorem measurable_canonicalRawEstimateAt
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (Q B b : ℕ+) (k : ℕ) :
-    Measurable (fun z : PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦
+    Measurable (fun z : PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦
       canonicalRawEstimateAt oracle Q B b k z.1 z.2) := by
   have hpoint : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.1) := by
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.1) := by
     fun_prop
   have hpreviousPoint : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.1) := by
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.1) := by
     fun_prop
   have hpreviousRaw : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.2.2) := by
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.2.2) := by
     fun_prop
   have hsample (i : ℕ) : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.2 i) :=
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.2 i) :=
     (measurable_pi_apply i).comp measurable_snd
   -- Split only the deterministic refresh schedule; each branch is a finite sum.
   by_cases hrefresh : k % Q = 0
@@ -208,7 +203,7 @@ pre-batch data. -/
     (h : EqualityConstrained.Regularity f c)
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (Q B b : ℕ+) (k : ℕ)
-    (z : PreBatchData (n := n) (m := m) × (ℕ → Ξ)) :
+    (z : PreBatchState (n := n) (m := m) × (ℕ → Ξ)) :
     EuclideanSpace ℝ (Fin n) :=
   SPIDER.clip h.gradientBound (canonicalRawEstimateAt oracle Q B b k z.1 z.2)
 
@@ -229,7 +224,7 @@ point, clipped estimate, and multiplier. -/
     (h : EqualityConstrained.Regularity f c)
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (Q B b : ℕ+) (k : ℕ)
-    (z : PreBatchData (n := n) (m := m) × (ℕ → Ξ)) :
+    (z : PreBatchState (n := n) (m := m) × (ℕ → Ξ)) :
     EuclideanSpace ℝ (Fin n) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) :=
   (z.1.1, canonicalClippedEstimateAt h oracle Q B b k z, z.1.2.2.1)
@@ -241,10 +236,10 @@ theorem measurable_canonicalModelInputAt
     (Q B b : ℕ+) (k : ℕ) :
     Measurable (canonicalModelInputAt h oracle Q B b k) := by
   have hpoint : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.1) := by
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.1) := by
     fun_prop
   have hmultiplier : Measurable (fun z :
-      PreBatchData (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.2.1) := by
+      PreBatchState (n := n) (m := m) × (ℕ → Ξ) ↦ z.1.2.2.1) := by
     fun_prop
   -- Assemble the three fields in the solver's expected product order.
   unfold canonicalModelInputAt
@@ -257,7 +252,7 @@ model determined by explicit pre-batch data. -/
     (h : EqualityConstrained.Regularity f c)
     (oracle : EqualityConstrained.StochasticOracle f h.region ν)
     (params : Parameters h x₀ multiplier₀) (Q B b : ℕ+) (k : ℕ) :
-    PreBatchData (n := n) (m := m) × (ℕ → Ξ) →
+    PreBatchState (n := n) (m := m) × (ℕ → Ξ) →
       EuclideanSpace ℝ (Fin n) :=
   (fun input : EuclideanSpace ℝ (Fin n) ×
       (EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin m)) ↦
@@ -269,7 +264,7 @@ fresh batch paired with its numerical state. -/
 @[expose] def activeNumericalInput
     {X : Set (EuclideanSpace ℝ (Fin n))}
     (z : ActivePreBatchState h params X × (ℕ → Ξ)) :
-    PreBatchData (n := n) (m := m) × (ℕ → Ξ) :=
+    PreBatchState (n := n) (m := m) × (ℕ → Ξ) :=
   (z.1.1, z.2)
 
 /-- Forgetting the active invariant is measurable. -/
@@ -514,7 +509,7 @@ pre-batch state in their state order. -/
     (current previous : EuclideanSpace ℝ (Fin n))
     (multiplier : EuclideanSpace ℝ (Fin m))
     (rawEstimate : EuclideanSpace ℝ (Fin n)) :
-    PreBatchData (n := n) (m := m) :=
+    PreBatchState (n := n) (m := m) :=
   (current, previous, multiplier, rawEstimate)
 
 /-- The assembled state's current-point projection. -/
@@ -583,7 +578,7 @@ state stores the corrected point, old point, new multiplier, and new raw estimat
     (params : Parameters h x₀ multiplier₀) (Q B b : ℕ+)
     {X : Set (EuclideanSpace ℝ (Fin n))} (k : ℕ)
     (z : ActivePreBatchState h params X × (ℕ → Ξ)) :
-    PreBatchData (n := n) (m := m) :=
+    PreBatchState (n := n) (m := m) :=
   preBatchDataOfComponents (n := n) (m := m)
     (canonicalActiveNextPointAt h oracle params Q B b (X := X) k z)
     z.1.1.1

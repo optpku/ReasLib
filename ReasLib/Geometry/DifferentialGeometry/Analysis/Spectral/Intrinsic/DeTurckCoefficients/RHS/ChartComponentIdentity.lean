@@ -107,21 +107,21 @@ theorem tensorChartComponentRaw_deTurckRHSSectionBackground_eq_chartRicciLie
   rw [deTurckRicciRHS, add_apply, add_apply,
     smul_apply, smul_apply, smul_eq_mul]
   have hRic :
-      ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g₁) b v₀ v₁ =
+      ricciTensor (I := I) g₁ b v₀ v₁ =
         chartRicciTensor (I := I) g₁ α (Jdx 0) (Jdx 1) (extChartAt I α b) := by
     have h := ricciTensor_chartBasisVec_alpha_eq (I := I) g₁ α (Jdx 0) (Jdx 1) hb
     rw [hv₀_def, hv₁_def]
     exact h
   have hLie :
       lieDerivMetricClm (I := I) g₁
-        (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g₁)
-          (smoothRiemannianMetricToInfty (I := I) g_bg)) b v₀ v₁ =
+        (deTurckVF (I := I) g₁
+          g_bg) b v₀ v₁ =
         chartLieDeTurckComp (I := I) g₁ g_bg α (Jdx 0) (Jdx 1) (extChartAt I α b) := by
     rw [lieDerivMetricClm_apply]
     have hmat := chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis (I := I)
-      (smoothRiemannianMetricToInfty (I := I) g₁)
-      (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g₁)
-        (smoothRiemannianMetricToInfty (I := I) g_bg))
+      g₁
+      (deTurckVF (I := I) g₁
+        g_bg)
       α (Jdx 0) (Jdx 1) b hb
     rw [hv₀_def, hv₁_def, ← hmat]
     exact chartLieDerivMetricMatrix_deTurckVF_eq_chartLieDeTurckComp (I := I) g₁ g_bg α

@@ -5,6 +5,8 @@ Authors: Xuanzhi Ren
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/- Project credit: https://github.com/optpku/ReasBook -/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Intervals
@@ -52,13 +54,28 @@ theorem partialSum_apply (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
   -- This is exactly the defining finite sum.
   rfl
 
+/-- The empty partial sum is zero. -/
+theorem partialSum_zero (W : ℕ → Ω → ℝ) :
+    partialSum W 0 = 0 := by
+  funext ω
+  simp [partialSum]
+
+/-- The next partial sum adds one increment, as a function on paths. -/
+theorem partialSum_succ (W : ℕ → Ω → ℝ) (n : ℕ) :
+    partialSum W (n + 1) = partialSum W n + W n := by
+  funext ω
+  simp [partialSum, Finset.sum_range_succ]
+
+/-- Split a partial sum at `m` into a prefix and a block of `n` later terms. -/
+theorem partialSum_range_add (W : ℕ → Ω → ℝ) (m n : ℕ) (ω : Ω) :
+    partialSum W (m + n) ω = partialSum W m ω + ∑ i ∈ Finset.range n, W (m + i) ω := by
+  exact Finset.sum_range_add (fun i ↦ W i ω) m n
+
 /-- The one-based partial sums satisfy the recursion `S_{n+1} = S_n + X_{n+1}`. -/
 theorem partialSum_shift_succ (X : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
     partialSum (fun k ↦ X (k + 1)) (n + 1) ω =
       partialSum (fun k ↦ X (k + 1)) n ω + X (n + 1) ω := by
-  -- Split the shifted range sum at its top endpoint to isolate the new increment.
-  rw [partialSum_apply, partialSum_apply]
-  simpa using (Finset.sum_range_succ (fun i : ℕ ↦ X (i + 1) ω) n)
+  exact congrFun (partialSum_succ (fun k ↦ X (k + 1)) n) ω
 
 -- Proof sketch: rewrite the shifted `0`-based sum over `Finset.range n` as the textbook sum over
 -- `Finset.Icc 1 n`.

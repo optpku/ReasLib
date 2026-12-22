@@ -13,10 +13,10 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
 public import Mathlib.CategoryTheory.Localization.Monoidal.Functor
 
 /-!
-# Tensor comparison for tensor-and-sheafification scalar extension
+# Commutativity of sections under scalar extension
 
-The sectionwise base-change maps descend through the existing module
-sheafification. The lifting comparison uses the two actual adjunctions.
+For a sheaf of commutative rings the underlying ring sheaf still has
+commutative multiplication on each object.
 -/
 
 @[expose] public section
@@ -31,34 +31,11 @@ namespace SheafOfModules.TensorScalarExtension.Commutative
 
 variable {C : Type c} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-variable {R R' : Sheaf J CommRingCat.{w}} (α : R ⟶ R')
+variable {R : Sheaf J CommRingCat.{w}}
 
-abbrev sourceRing := Sheaf.ringSheafOfComm R
-abbrev targetRing := Sheaf.ringSheafOfComm R'
-
-/-- The original ring map in the canonical underlying ring presentation. -/
-abbrev scalarMap : sourceRing (R := R) ⟶ targetRing (R' := R') :=
-  Sheaf.ringSheafOfCommMap α
-
-/-- Commutativity in the underlying ring-sheaf presentation uses the original operations. -/
-theorem source_mul_comm (U : Cᵒᵖ) (x y : (sourceRing (R := R)).obj.obj U) :
-    x * y = y * x := by
-  exact @mul_comm (R.obj.obj U) inferInstance x y
-
-/-- The target underlying ring sheaf retains commutativity. -/
-theorem target_mul_comm (U : Cᵒᵖ) (x y : (targetRing (R' := R')).obj.obj U) :
-    x * y = y * x := by
-  exact @mul_comm (R'.obj.obj U) inferInstance x y
-
-variable [HasWeakSheafify J AddCommGrpCat.{w}]
-variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-
-local instance sourcePresheafMonoidal :
-    MonoidalCategory (PresheafOfModules.{w} (sourceRing (R := R)).obj) :=
-  PresheafOfModulesOfCommRing.monoidalCategory (R := R.obj)
-
-local instance targetPresheafMonoidal :
-    MonoidalCategory (PresheafOfModules.{w} (targetRing (R' := R')).obj) :=
-  PresheafOfModulesOfCommRing.monoidalCategory (R := R'.obj)
+/-- Passing to the underlying ring sheaf preserves commutativity on sections. -/
+theorem section_mul_comm (U : Cᵒᵖ) (x y : (Sheaf.ringSheafOfComm R).obj.obj U) :
+    x * y = y * x :=
+  @mul_comm (R.obj.obj U) inferInstance x y
 
 end SheafOfModules.TensorScalarExtension.Commutative

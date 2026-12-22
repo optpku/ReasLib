@@ -72,8 +72,7 @@ theorem map₂App.naturality
     Category.assoc, Functor.map_comp]
   simp only [← Cat.Hom.toNatIso_inv, ← Cat.Hom.toNatIso_hom,
     ← Functor.map_comp_assoc, Iso.inv_hom_id_app]
-  simp only [Cat.Hom.id_toFunctor, Functor.id_obj, eqToHom_trans, eqToHom_refl,
-    Category.comp_id, Category.id_comp]
+  simp only [Cat.Hom.id_toFunctor, Functor.id_obj, eqToHom_trans, Category.comp_id]
   rw [← (Cat.Hom.toNatIso (G.mapId ⟨Opposite.op a.base⟩)).inv.naturality_assoc]
   simp only [Iso.inv_hom_id_app_assoc]
   simp only [Cat.Hom.id_map, Category.assoc]

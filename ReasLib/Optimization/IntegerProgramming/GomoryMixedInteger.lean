@@ -231,9 +231,9 @@ theorem gomory_mixed_integer_split_vector_split_dot_eq_sum
     (α : Fin n → ℝ)
     (β : ℝ)
     (x : Fin n → ℝ) :
-    split_dot (gomory_mixed_integer_split_vector I α β) x =
+    Int.realDotProduct (gomory_mixed_integer_split_vector I α β) x =
       ∑ j : Fin n, (gomory_mixed_integer_split_vector I α β j : ℝ) * x j := by
-  simpa using split_dot_eq_sum (gomory_mixed_integer_split_vector I α β) x
+  simpa using Int.realDotProduct_eq_sum (gomory_mixed_integer_split_vector I α β) x
 
 namespace ReasLib.Optimization.IntegerProgramming
 
@@ -255,7 +255,7 @@ lemma gomorySplitVector_dot_integral
     -- Otherwise we can use the existing split-integrality theorem for the supported split.
     obtain ⟨z, hz⟩ := split_dot_integral_of_integral_coordinates I s hx_int
     refine ⟨z, ?_⟩
-    change split_dot (gomory_mixed_integer_split_vector I α β) x = (z : ℝ) at hz
+    change Int.realDotProduct (gomory_mixed_integer_split_vector I α β) x = (z : ℝ) at hz
     simpa only [gomory_mixed_integer_split_vector_split_dot_eq_sum] using hz
 
 /-- For a right-hand side with positive fractional part, each Gomory mixed integer cut

@@ -73,25 +73,6 @@ namespace ObservedHistory
 
 variable {i : Fin H.eventCount} {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-include hle in
-private theorem exists_closed_stage_of_mem_Icc
-    {t : ℝ} (ht : t ∈ Icc (H.time first) (H.time i.succ)) :
-    ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.castSucc ≤ i.castSucc ∧
-      t ∈ Icc (H.time j.castSucc) (H.time j.succ) := by
-  by_cases hlast : H.time i.castSucc ≤ t
-  · exact ⟨i, hle, le_rfl, hlast, ht.2⟩
-  have hti : t < H.time i.castSucc := lt_of_not_ge hlast
-  let tH : Icc (0 : ℝ) H.horizon :=
-    ⟨t, (H.time_nonneg first).trans ht.1, ht.2.trans (H.time_le_horizon_at i.succ)⟩
-  let k := H.activeStage tH
-  have hk : k < i.castSucc := by
-    apply H.time_strictMono.lt_iff_lt.mp
-    exact (H.activeStage_time_le tH).trans_lt hti
-  have hkfirst : first ≤ k := H.le_activeStage tH first ht.1
-  let j : Fin H.eventCount := ⟨k.val, by have := i.isLt; change k.val < H.eventCount; omega⟩
-  have hn := H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)
-  exact ⟨j, hkfirst, hk.le, H.activeStage_time_le tH, hn.le⟩
-
 theorem riemannNorm_backwardSurvivorTerminal_le_of_scalar_bound_at_time
     (G : ℝ → SmoothRiemannianMetric ThreeModel (H.backwardSurvivorTerminalFace first i hle))
     (hslabs : ∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ i.castSucc),
@@ -131,7 +112,7 @@ theorem riemannNorm_backwardSurvivorTerminal_le_of_scalar_bound_at_time
     rw [← heq]
     exact hscalar
   intro t ht
-  obtain ⟨j, hf₀, hl, htj⟩ := exists_closed_stage_of_mem_Icc (hle := hj₀)
+  obtain ⟨j, hf₀, hl, htj⟩ := Internal.exists_closed_stage_of_mem_Icc (hle := hj₀)
     (show t ∈ Icc (H.time j₀.castSucc) (H.time i.succ) from ⟨hτ.1.trans ht.1, ht.2⟩)
   have hf := hfirst.trans hf₀
   have hj : j₀ ≤ j := Fin.castSucc_le_castSucc_iff.mp hf₀
@@ -222,7 +203,6 @@ theorem riemannNorm_backwardSurvivorTerminal_le_of_initial_scalar_bound
   · intro j hf hl t ht _
     exact hpinch j (he.symm.le.trans hf) hl t ht
   · exact htime
-
 
 private theorem normalized_hamiltonIvey_curvature_bound
     {C₀ q a₀ : ℝ} (hq : 0 < q) (haq : 1 ≤ a₀ * q) :
@@ -363,7 +343,6 @@ theorem curvature_bound_normalized_backwardSurvivor_chart_of_initial_scalar_boun
     (fun x j hf hl t ht _ => hpinch x j (he.symm.le.trans hf) hl t ht)
     htime L (by simpa only [sub_self, mul_zero] using hmetric)
   simpa only [sub_self, mul_zero] using hnormalized
-
 
 theorem curvature_bound_normalized_backwardSurvivor_chart_of_initial_fixedHamiltonIveyRegion
     {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -799,7 +778,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 variable {H : ObservedHistory.{u}}
 
-
 namespace ObservedHistory
 
 variable {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {s : ℝ}
@@ -989,7 +967,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
       (normalized_hamiltonIvey_curvature_bound hq haq)
   exact (Real.sqrt_le_iff.mp hn).2
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1080,7 +1057,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_scalar_boun
     exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀ + t) (by linarith)
       ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀ + t) (Ξ x).val.val).mp hregion)
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1149,7 +1125,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
       (normalized_hamiltonIvey_curvature_bound hq haq)
   exact (Real.sqrt_le_iff.mp hn).2
 
-
 theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scalar_bound_at_time_of_initial_fixedHamiltonIveyRegion
     {E XH X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace XH] {I : ModelWithCorners ℝ E XH}
@@ -1216,7 +1191,6 @@ theorem curvature_bound_normalized_backwardSurvivorIncoming_chart_of_final_scala
   apply (inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ a₀ (Ξ x).val.val).mpr
   exact fixedHamiltonIveyRegion_antitoneOn ha₀ (by linarith : 0 < a₀+t) (by linarith)
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion _ (a₀+t) (Ξ x).val.val).mp hregion)
-
 
 end ObservedHistory
 
@@ -1441,7 +1415,6 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
   · exact (hlate t ⟨(lt_of_not_ge hbefore).le,ht.2⟩ x).trans (le_max_right _ _)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
-
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u

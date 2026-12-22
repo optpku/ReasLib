@@ -271,7 +271,7 @@ theorem dualBaseChangeEquiv_eval
     (s : F') (ell : Module.Dual F L) (t : L) :
     dualBaseChangeEquiv hL e (s ⊗ₜ[F] ell) (e (1 ⊗ₜ[F] t)) =
       s * algebraMap F F' (ell t) := by
-  letI : Module.Finite F L := Module.finite_of_finrank_eq_succ hL
+  let : Module.Finite F L := Module.finite_of_finrank_eq_succ hL
   simp only [dualBaseChangeEquiv, LinearEquiv.trans_apply,
     LinearEquiv.dualMap_symm, LinearEquiv.dualMap_apply, LinearEquiv.symm_apply_apply]
   exact IsBaseChange.toDualBaseChange_tmul (TensorProduct.isBaseChange F L F') s ell t

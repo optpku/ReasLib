@@ -59,9 +59,9 @@ theorem chartInvGramMatrix_jointContMDiffOn
   have hA : ContMDiffOn (I.prod 𝓘(ℝ))
       𝓘(ℝ, (Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ)) ∞ A
       ((chartAt H α).source ×ˢ D.regular) := by
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro k
-    apply contMDiffOn_pi_space.mpr
+    apply contMDiffOn_pi_module_iff.mpr
     intro l
     exact (chartGramMatrix_joint_contMDiffOn g_fam D.regular
       (hG.metricCLMSection_contMDiffOn Subset.rfl) α k l).comp

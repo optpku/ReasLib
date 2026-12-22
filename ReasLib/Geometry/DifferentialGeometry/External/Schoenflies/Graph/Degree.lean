@@ -90,27 +90,25 @@ class Finite (G : Graph α β) : Prop where
   /-- A finite graph has finitely many edges. -/
   finite_edgeSet : E(G).Finite
 
-theorem finite_vertexSet (G : Graph α β) [G.Finite] : V(G).Finite := Finite.finite_vertexSet
+instance [G.Finite] : _root_.Finite V(G) :=
+  Set.finite_coe_iff.2 (Finite.finite_vertexSet (G := G))
 
-theorem finite_edgeSet (G : Graph α β) [G.Finite] : E(G).Finite := Finite.finite_edgeSet
-
-instance [G.Finite] : _root_.Finite V(G) := Set.finite_coe_iff.2 (finite_vertexSet G)
-
-instance [G.Finite] : _root_.Finite E(G) := Set.finite_coe_iff.2 (finite_edgeSet G)
+instance [G.Finite] : _root_.Finite E(G) :=
+  Set.finite_coe_iff.2 (Finite.finite_edgeSet (G := G))
 
 /-- A subgraph of a finite graph is finite. This is not an instance — `H` cannot be
 recovered from the goal — so install it with `haveI := Graph.Finite.of_le h`. -/
 theorem Finite.of_le (h : H ≤ G) [G.Finite] : H.Finite :=
-  ⟨(_root_.Graph.finite_vertexSet G).subset h.vertexSet_mono,
-   (_root_.Graph.finite_edgeSet G).subset h.edgeSet_mono⟩
+  ⟨(Finite.finite_vertexSet (G := G)).subset h.vertexSet_mono,
+   (Finite.finite_edgeSet (G := G)).subset h.edgeSet_mono⟩
 
 /-- The vertex set of a finite graph, as a `Finset`. -/
 noncomputable def vertexFinset (G : Graph α β) [G.Finite] : Finset α :=
-  (finite_vertexSet G).toFinset
+  (Finite.finite_vertexSet (G := G)).toFinset
 
 /-- The edge set of a finite graph, as a `Finset`. -/
 noncomputable def edgeFinset (G : Graph α β) [G.Finite] : Finset β :=
-  (finite_edgeSet G).toFinset
+  (Finite.finite_edgeSet (G := G)).toFinset
 
 @[simp]
 theorem mem_vertexFinset [G.Finite] : x ∈ G.vertexFinset ↔ x ∈ V(G) :=
@@ -145,7 +143,7 @@ theorem loopSet_eq_setOf (G : Graph α β) (x : α) : G.loopSet x = {e | G.IsLoo
   rfl
 
 theorem finite_incidenceSet [G.Finite] (x : α) : (G.incidenceSet x).Finite :=
-  (finite_edgeSet G).subset (G.incidenceSet_subset_edgeSet x)
+  (Finite.finite_edgeSet (G := G)).subset (G.incidenceSet_subset_edgeSet x)
 
 theorem finite_loopSet [G.Finite] (x : α) : (G.loopSet x).Finite :=
   (finite_incidenceSet x).subset (G.loopSet_subset_incidenceSet x)
@@ -233,23 +231,23 @@ theorem ncard_inc_add_ncard_isLoopAt (G : Graph α β) (he : e ∈ E(G)) :
     have hl : G.IsLoopAt e u := huv
     have h1 : {x | G.Inc e x} = {u} := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact ⟨fun h => (hl.eq_of_inc h).symm, fun h => h ▸ hl.inc⟩
     have h2 : {x | G.IsLoopAt e x} = {u} := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       exact ⟨fun h => (hl.eq_of_inc h.inc).symm, fun h => h ▸ hl⟩
     rw [h1, h2]
     simp
   · -- A non-loop: two distinct vertices, one end at each, and no loop anywhere.
     have h1 : {x | G.Inc e x} = {u, v} := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
       exact ⟨fun h => h.eq_or_eq_of_isLink huv,
         fun h => h.elim (fun hz => hz ▸ huv.inc_left) (fun hz => hz ▸ huv.inc_right)⟩
     have h2 : {x | G.IsLoopAt e x} = ∅ := by
       ext z
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       intro hz
       exact huv' ((hz.eq_of_inc huv.inc_left).symm.trans (hz.eq_of_inc huv.inc_right))
     rw [h1, h2, Set.ncard_pair huv']
@@ -266,7 +264,7 @@ private theorem ncard_setOf_eq_sum_ite {γ : Type*} (s : Finset γ) (p : γ → 
   rw [← Finset.card_filter p s, ← Set.ncard_coe_finset]
   congr 1
   ext z
-  simp only [Finset.coe_filter, Set.mem_setOf_eq]
+  simp only [Finset.coe_filter, Set.mem_ofPred_eq]
   exact ⟨fun h => ⟨hsub z h, h⟩, fun h => h.2⟩
 
 /-- **The handshake lemma.** The degrees of the vertices of a finite multigraph add up to

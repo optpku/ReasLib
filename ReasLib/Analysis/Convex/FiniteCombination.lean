@@ -9,7 +9,6 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.Analysis.Convex.Combination
-public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
@@ -144,7 +143,7 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 of a vector in the standard simplex. The scalar can be taken to be the total mass. -/
 lemma exists_pos_mul_stdSimplex_of_sum_pos {ι : Type*} [Fintype ι] (c : ι → ℝ)
     (hc : ∀ i, 0 ≤ c i) (hsum : 0 < ∑ i, c i) :
-    ∃ lam > 0, ∃ w ∈ stdSimplex ℝ ι, ∀ i, lam * w i = c i := by
+    ∃ lam > 0, ∃ w ∈ standardSimplex ℝ ι, ∀ i, lam * w i = c i := by
   let lam := ∑ i, c i
   have hlam : 0 < lam := hsum
   refine ⟨lam, hlam, fun i => c i / lam, ⟨fun i => div_nonneg (hc i) hlam.le, ?_⟩, ?_⟩
@@ -736,7 +735,7 @@ lemma exists_injective_combination_of_mem_convexHull_iUnion
     {x : E} (hx : x ∈ convexHull ℝ (⋃ i, Cᵢ i)) :
     ∃ k : Nat, ∃ idx : Fin k → I, ∃ p : Fin k → E, ∃ w : Fin k → Real,
       Function.Injective idx ∧ (∀ j, p j ∈ Cᵢ (idx j)) ∧
-        w ∈ stdSimplex ℝ (Fin k) ∧ x = ∑ j, w j • p j := by
+        w ∈ standardSimplex ℝ (Fin k) ∧ x = ∑ j, w j • p j := by
   classical
   rcases (mem_convexHull_iff_exists_fintype (R := Real) (s := ⋃ i, Cᵢ i) (x := x)).1 hx with
     ⟨ι, _inst, w0, z, hw0_nonneg, hw0_sum, hz, hsum⟩
@@ -890,7 +889,7 @@ lemma exists_injective_combination_of_mem_convexHull_iUnion
     intro j
     have hb : (e.symm j).1 ∈ t := (e.symm j).2
     exact hy_mem _ hb
-  have hw' : w ∈ stdSimplex ℝ (Fin k) := by
+  have hw' : w ∈ standardSimplex ℝ (Fin k) := by
     refine ⟨?_, ?_⟩
     · intro j
       exact hμ_nonneg _
@@ -944,7 +943,7 @@ lemma exists_index_min_ratio_barycentric {ι : Type*} [Fintype ι] {μ ν : ι �
   have hs : s.Nonempty := by
     have hex : ∃ i : ι, μ i ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       have : (∑ i : ι, μ i) = 0 := by simp [h]
       simp [hμ1] at this
     rcases hex with ⟨i, hi0⟩
@@ -1247,11 +1246,11 @@ lemma exists_zero_weight_of_not_affineIndependent
     {ι E : Type*} [Fintype ι] [AddCommGroup E] [Module ℝ E]
     {p : ι → E} {w : ι → Real}
     {x : E} (a : ι → Real)
-    (hw : w ∈ stdSimplex ℝ ι) (hwnz : ∀ i, w i ≠ 0)
+    (hw : w ∈ standardSimplex ℝ ι) (hwnz : ∀ i, w i ≠ 0)
     (hx : x = ∑ i, w i • p i)
     (hdep : ¬ AffineIndependent ℝ p) :
     ∃ (i0 : ι) (w1 : ι → Real),
-      w1 ∈ stdSimplex ℝ ι ∧
+      w1 ∈ standardSimplex ℝ ι ∧
         x = ∑ i, w1 i • p i ∧
         w1 i0 = 0 ∧
         (∑ i, w1 i * a i ≤ ∑ i, w i * a i) := by
@@ -1332,7 +1331,7 @@ lemma exists_zero_weight_of_not_affineIndependent
     calc
       ∑ i, w1 i = ∑ i, w i - t * ∑ i, μ' i := hsum_w1
       _ = 1 := by simp [hw_sum, hsumμ']
-  have hw1 : w1 ∈ stdSimplex ℝ ι := ⟨hw1_nonneg, hw1_sum⟩
+  have hw1 : w1 ∈ standardSimplex ℝ ι := ⟨hw1_nonneg, hw1_sum⟩
   have hx1 : x = ∑ i, w1 i • p i := by
     have hsum_p :
         ∑ i, w1 i • p i = ∑ i, w i • p i - t • ∑ i, μ' i • p i := by
@@ -1389,10 +1388,10 @@ lemma exists_zero_weight_of_not_affineIndependent
 smaller finite type, preserving the barycenter and the value of any real linear objective. -/
 lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module ℝ E] {k : Nat}
     {p : Fin k → E} {w : Fin k → Real} {x : E} {a : Fin k → Real}
-    (hw : w ∈ stdSimplex ℝ (Fin k)) (hx : x = ∑ i, w i • p i)
+    (hw : w ∈ standardSimplex ℝ (Fin k)) (hx : x = ∑ i, w i • p i)
     (hzero : ∃ i, w i = 0) :
     ∃ (k' : Nat) (e : Fin k' ↪ Fin k) (w' : Fin k' → Real),
-      w' ∈ stdSimplex ℝ (Fin k') ∧
+      w' ∈ standardSimplex ℝ (Fin k') ∧
         (∀ j, w' j ≠ 0) ∧
         x = ∑ j, w' j • p (e j) ∧
         (∑ j, w' j * a (e j) = ∑ i, w i * a i) ∧
@@ -1450,7 +1449,7 @@ lemma exists_embedding_drop_zero_weights {E : Type*} [AddCommMonoid E] [Module �
       _ = t.sum (fun i => w i) := by symm; exact hsum_subtype_w
       _ = ∑ i, w i := hsum_t
       _ = 1 := hw_sum
-  have hw' : w' ∈ stdSimplex ℝ (Fin k') := ⟨hw'_nonneg, hsum_w'⟩
+  have hw' : w' ∈ standardSimplex ℝ (Fin k') := ⟨hw'_nonneg, hsum_w'⟩
   have hsum_t_p :
       t.sum (fun i => w i • p i) = ∑ i, w i • p i := by
     have hsum_filter :=

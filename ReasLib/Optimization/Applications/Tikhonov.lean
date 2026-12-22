@@ -355,10 +355,7 @@ theorem normalEquation
         (((Kᵀ * K + α • (1 : Matrix n n ℝ))⁻¹ * Kᵀ).toEuclideanLin d)
         = ((Kᵀ * K + α • (1 : Matrix n n ℝ)) *
             ((Kᵀ * K + α • (1 : Matrix n n ℝ))⁻¹ * Kᵀ)).toEuclideanLin d := by
-              simpa using
-                Matrix.toEuclideanLin_mul_apply
-                  (Kᵀ * K + α • (1 : Matrix n n ℝ))
-                  (((Kᵀ * K + α • (1 : Matrix n n ℝ))⁻¹ * Kᵀ)) d
+              simp
     _ = (Kᵀ).toEuclideanLin d := by
           rw [Matrix.mul_nonsing_inv_cancel_left
             (Kᵀ * K + α • (1 : Matrix n n ℝ)) Kᵀ hA_det]
@@ -392,11 +389,7 @@ theorem dataNormalEquation
         = Matrix.toEuclideanLin
             (((K * Kᵀ + α • (1 : Matrix n n ℝ)) * K))
             (Tikhonov.reconstruction K α d) := by
-              simpa using
-                (Matrix.toEuclideanLin_mul_apply
-                  (K * Kᵀ + α • (1 : Matrix n n ℝ))
-                  K
-                  (Tikhonov.reconstruction K α d))
+              simp
     _ = Matrix.toEuclideanLin
           (K * (Kᵀ * K + α • (1 : Matrix n n ℝ)))
           (Tikhonov.reconstruction K α d) := by

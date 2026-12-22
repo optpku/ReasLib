@@ -20,40 +20,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma contDiff_kdi_partial
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i k : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y)
-        (EuclideanSpace.single k 1)) := by
-  have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-    hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_i : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i (1 : ℝ))).contDiff
-  have h_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    h_apply_i.comp h_fderiv_smooth
-  have h_fderiv_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1))) :=
-    h_partial.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_k : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single k 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single k (1 : ℝ))).contDiff
-  exact h_apply_k.comp h_fderiv_partial
-
-omit [NeZero d] in
-private lemma contDiff_partial_aux
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) := by
-  have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-    hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_i : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single i 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single i (1 : ℝ))).contDiff
-  exact h_apply_i.comp h_fderiv_smooth
-
-omit [NeZero d] in
 private lemma hasCompactSupport_partial_aux
     {u : E → ℝ} (hu_support : HasCompactSupport u) (i : Fin d) :
     HasCompactSupport
@@ -72,34 +38,6 @@ private lemma hasCompactSupport_kdi_partial
   exact h_partial_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single k 1)
 
 omit [NeZero d] in
-private lemma memLp_two_continuous_compact_support_restrict
-    {f : E → ℝ} (hf_cont : Continuous f) (hf_support : HasCompactSupport f)
-    (S : Set E) :
-    MemLp f 2 (volume.restrict S) :=
-  (hf_cont.memLp_of_hasCompactSupport hf_support).restrict S
-
-omit [NeZero d] in
-theorem hasWeakPartialDeriv_kdi_partial_of_smooth
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    {Ω : Set E} (hΩ : IsOpen Ω) (i k : Fin d) :
-    DeGiorgi.HasWeakPartialDeriv (d := d) k
-      (fun y : E =>
-        (fderiv ℝ (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single i 1)) y)
-          (EuclideanSpace.single k 1))
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1))
-      Ω := by
-  have h_partial : ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial_aux hu i
-  have h_partial_C1 : ContDiff ℝ 1
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    h_partial.of_le (by norm_cast)
-  exact DeGiorgi.HasWeakPartialDeriv.of_contDiff (d := d) hΩ
-    (i := k)
-    (f := fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1))
-    h_partial_C1
-
-omit [NeZero d] in
 theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {Ω'' : Set E}
@@ -116,7 +54,7 @@ theorem eLpNorm_kdi_partial_le_of_uniform_diffQuot
   set ψ : E → ℝ := fun y => (fderiv ℝ u y) (EuclideanSpace.single i 1) with hψ_def
   set gψ : E → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single k 1) with hgψ_def
-  have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := contDiff_partial_aux hu i
+  have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
   have hψ_cont : Continuous ψ := hψ_smooth.continuous
   have hψ_C1 : ContDiff ℝ 1 ψ := hψ_smooth.of_le (by norm_cast)
   have h_seq_pos : ∀ j : ℕ, 0 < |((1 : ℝ) / (j + 1))| := fun j => by
@@ -252,19 +190,19 @@ theorem hasWeakPartialDeriv_of_strong_L2_limit
     (fderiv ℝ (fun z : E => (fderiv ℝ (uSeq n) z) (EuclideanSpace.single i 1)) y)
       (EuclideanSpace.single k 1) with hgψ_def
   have hψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n) :=
-    fun n => contDiff_partial_aux (hu_seq_smooth n) i
+    fun n => Analysis.Sobolev.Euclidean.contDiff_partial_eta (hu_seq_smooth n) i
   have hψ_support : ∀ n, HasCompactSupport (ψ n) :=
     fun n => hasCompactSupport_partial_aux (hu_seq_support n) i
   have hψ_cont : ∀ n, Continuous (ψ n) := fun n => (hψ_smooth n).continuous
   have hgψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (gψ n) :=
-    fun n => contDiff_kdi_partial (hu_seq_smooth n) i k
+    fun n => NirenbergCrossBounds.Internal.contDiff_secondPartialDeriv (hu_seq_smooth n) i k
   have hgψ_support : ∀ n, HasCompactSupport (gψ n) :=
     fun n => hasCompactSupport_kdi_partial (hu_seq_support n) i k
   have hgψ_cont : ∀ n, Continuous (gψ n) := fun n => (hgψ_smooth n).continuous
   have hψ_l2 : ∀ n, MemLp (ψ n) 2 (volume.restrict Ω'') := fun n =>
-    memLp_two_continuous_compact_support_restrict (hψ_cont n) (hψ_support n) Ω''
+    Internal.memLp_two_restrict_of_continuous_compactSupport (hψ_cont n) (hψ_support n) Ω''
   have hgψ_l2 : ∀ n, MemLp (gψ n) 2 (volume.restrict Ω'') := fun n =>
-    memLp_two_continuous_compact_support_restrict (hgψ_cont n) (hgψ_support n) Ω''
+    Internal.memLp_two_restrict_of_continuous_compactSupport (hgψ_cont n) (hgψ_support n) Ω''
   have hψ_diff_lp : ∀ n, MemLp (fun x : E => ψ n x - w_i_func x) 2
       (volume.restrict Ω'') := fun n => (hψ_l2 n).sub hw_i_l2
   have hgψ_diff_lp : ∀ n, MemLp (fun x : E => gψ n x - g x) 2

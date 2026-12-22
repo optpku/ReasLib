@@ -377,10 +377,6 @@ theorem coefficientEstimates_of_feedback {p : Parameters} {D : Fin 2 → ℝ}
   · intro j
     exact (hodd j).2
 
-/-- The fixed source angle is positive. -/
-theorem baseAngle_pos : 0 < baseAngle :=
-  DFP.Polar.AngularGeometry.baseAngle_pos
-
 /-- (uniform actual estimates). The original feedback and
 radius products prove the cubic correction law with a uniform fourth-order error.
 All constants precede every subsequent choice of the starting index. -/
@@ -1190,7 +1186,6 @@ theorem polarHalfObjective :
   have hhalf : (0 : ℝ) < 1 / 2 := by norm_num
   have hhalfOne : (1 / 2 : ℝ) < 1 := by norm_num
   exact ⟨κ, hκ, C, hC, H, hH, haccuracy (1 / 2) hhalf hhalfOne⟩
-
 
 /-- Uniform bump smoothness and half-Hölder Hessian control hold with a common constant for every admissible parameter and support scale. -/
 theorem polarBumpRegularity :

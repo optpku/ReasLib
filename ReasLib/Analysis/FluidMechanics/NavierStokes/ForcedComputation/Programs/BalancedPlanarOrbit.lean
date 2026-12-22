@@ -21,12 +21,12 @@ def inputPosition (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
 
 theorem inputCode_rational (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) :
     inputCode I hI = fun j => (inputPosition I hI j : ℝ) := by
-  change shiftPoint (referenceShift I.1 hI.1)
+  change translatedPoint (referenceShift I.1 hI.1)
       (point (freshInput I).1 (freshInput_valid hI).1
         (finiteInitializedRecorder (freshInput I) (freshInput_valid hI))) = _
   rw [← initialPoint_spec (freshInput I) (freshInput_valid hI)]
   funext j
-  simp only [shiftPoint, inputPosition, Rat.cast_add]
+  simp only [translatedPoint, inputPosition, Rat.cast_add]
 
 theorem inputCode_bounds (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) :
     |inputCode I hI 0 - 1 / 4| ≤ 1 / 256 ∧
@@ -134,8 +134,8 @@ theorem body_halting_clearance (I : Alternating.MachineInput)
   refine ⟨n, ?_⟩
   have he' : Ψ 0 n (inputCode I hI) = bodyCode I.1 hI.1 C := he
   rw [he']
-  change (0 < shiftPoint _ _ 0 ∧ shiftPoint _ _ 0 < 1) ∧
-    1 / 16 ≤ shiftPoint _ _ 1 ∧ shiftPoint _ _ 1 ≤ 3 / 32
+  change (0 < translatedPoint _ _ 0 ∧ translatedPoint _ _ 0 < 1) ∧
+    1 / 16 ≤ translatedPoint _ _ 1 ∧ translatedPoint _ _ 1 ≤ 3 / 32
   refine ⟨?_, hy⟩
   change 0 < point (freshMachine I.1) (freshInput_valid hI).1 C 0 +
       (referenceShift I.1 hI.1 0 : ℝ) ∧

@@ -116,21 +116,21 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
   clear_value K2 K4
   refine ⟨fun j => 2 * (diagonalGridGrowthFactor (E := E) j *
       ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-        K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) +
+        K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) +
     2 * (diagonalGridGrowthFactor (E := E) j *
       ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-        c2 * K4 l * gridSumPairCount (m + 1) (l + 1)),
+        c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)),
     fun j => by
       have h1 : 0 ≤ ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-          K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1) :=
+          K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1) :=
         Finset.sum_nonneg fun m _ => Finset.sum_nonneg fun l _ =>
           mul_nonneg (mul_nonneg (hK2_nn m) (by
             have := hK4_nn l
-            linarith)) (gridSumPairCount_nonneg _ _)
+            linarith)) (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
       have h2 : 0 ≤ ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-          c2 * K4 l * gridSumPairCount (m + 1) (l + 1) :=
+          c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1) :=
         Finset.sum_nonneg fun m _ => Finset.sum_nonneg fun l _ =>
-          mul_nonneg (mul_nonneg hc2_nn (hK4_nn l)) (gridSumPairCount_nonneg _ _)
+          mul_nonneg (mul_nonneg hc2_nn (hK4_nn l)) (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
       have h3 := diagonalGridGrowthFactor_nonneg (E := E) j
       positivity, ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound j x
@@ -263,9 +263,9 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
   have hGgrid_nn : ∀ m, 0 ≤ Ggrid m := fun m => hGg_nn m
   have hGgrid_one : ∀ m, (1 : ℝ) ≤ Ggrid m := fun m => hGg_one m
   have hGgrid_pair : ∀ {m l : ℕ}, m + l ≤ j →
-      Ggrid m * Ggrid l ≤ gridSumPairCount (m + 1) (l + 1) * Ggrid j := by
+      Ggrid m * Ggrid l ≤ Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1) * Ggrid j := by
     intro m l hml
-    have h := gridSum_mul_gridSum_le b hb (m + 1) (l + 1) (j + 1) (by omega)
+    have h := Combinatorics.antidiagonalTupleGridWindow_mul_le_of_add_le b hb (m + 1) (l + 1) (j + 1) (by omega)
     exact h
   have hQ2jets := hQjets 2 c2 hc2_nn hc2
   have hQ4jets := hQjets 4 c4 hc4_nn hc4
@@ -420,7 +420,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
           (pureTrace g₀ g₁ 4))).toSection x) ≤
       (diagonalGridGrowthFactor (E := E) j *
         ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-          K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+          K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
       (I := I) (M := M) g₀ j 6 4 2
       (ccOperatorFieldComp (I := I) (M := M) g₀ 4 4 2
@@ -440,7 +440,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               ((iteratedCovGrad (I := I) g₀ 6 4 l
                 (pureTrace g₀ g₁ 4)).toSection x) ≤
         (∑ l ∈ Finset.range (j + 1 - m),
-          K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+          K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
       intro m hm
       have hm_le : m ≤ j := by
         rw [Finset.mem_range] at hm; omega
@@ -485,7 +485,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             refine Finset.sum_congr rfl fun l _ => ?_
             ring
         _ ≤ ∑ l ∈ Finset.range (j + 1 - m),
-              (K2 m * (2 * K4 l + 2 * c4)) * (gridSumPairCount (m + 1) (l + 1) * Ggrid j) := by
+              (K2 m * (2 * K4 l + 2 * c4)) * (Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1) * Ggrid j) := by
             refine Finset.sum_le_sum fun l hl => ?_
             refine mul_le_mul_of_nonneg_left ?_ ?_
             · refine hGgrid_pair ?_
@@ -495,7 +495,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               have := hK4_nn l
               positivity
         _ = (∑ l ∈ Finset.range (j + 1 - m),
-              K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+              K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
             rw [Finset.sum_mul]
             refine Finset.sum_congr rfl fun l _ => ?_
             ring
@@ -514,11 +514,11 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         ≤ diagonalGridGrowthFactor (E := E) j *
             ∑ m ∈ Finset.range (j + 1),
               (∑ l ∈ Finset.range (j + 1 - m),
-                K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j :=
+                K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j :=
           mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell) (diagonalGridGrowthFactor_nonneg (E := E) j)
       _ = (diagonalGridGrowthFactor (E := E) j *
             ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-              K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+              K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
           rw [← Finset.sum_mul]
           ring
   have hterm2 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
@@ -531,7 +531,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))).toSection x) ≤
       (diagonalGridGrowthFactor (E := E) j *
         ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-          c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+          c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
     refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
       (I := I) (M := M) g₀ j 6 4 2
       (pureTrace g₀ g₀ 2)
@@ -551,7 +551,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
                   (slotInsertEndoCc (I := I) (M := M) g₀ 5
                     (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)))).toSection x) ≤
         (∑ l ∈ Finset.range (j + 1 - m),
-          c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+          c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
       intro m hm
       have hm_le : m ≤ j := by
         rw [Finset.mem_range] at hm; omega
@@ -594,7 +594,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             refine Finset.sum_congr rfl fun l _ => ?_
             ring
         _ ≤ ∑ l ∈ Finset.range (j + 1 - m),
-              (c2 * K4 l) * (gridSumPairCount (m + 1) (l + 1) * Ggrid j) := by
+              (c2 * K4 l) * (Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1) * Ggrid j) := by
             refine Finset.sum_le_sum fun l hl => ?_
             refine mul_le_mul_of_nonneg_left ?_ ?_
             · refine hGgrid_pair ?_
@@ -603,7 +603,7 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
             · have := hK4_nn l
               positivity
         _ = (∑ l ∈ Finset.range (j + 1 - m),
-              c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+              c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
             rw [Finset.sum_mul]
             refine Finset.sum_congr rfl fun l _ => ?_
             ring
@@ -622,11 +622,11 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
         ≤ diagonalGridGrowthFactor (E := E) j *
             ∑ m ∈ Finset.range (j + 1),
               (∑ l ∈ Finset.range (j + 1 - m),
-                c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j :=
+                c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j :=
           mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell) (diagonalGridGrowthFactor_nonneg (E := E) j)
       _ = (diagonalGridGrowthFactor (E := E) j *
             ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-              c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j := by
+              c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j := by
           rw [← Finset.sum_mul]
           ring
   calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
@@ -647,17 +647,17 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_pairTraceOp_diff_grid
                 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))))).toSection x)
       ≤ 2 * ((diagonalGridGrowthFactor (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-            K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) * Ggrid j) +
+            K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j) +
         2 * ((diagonalGridGrowthFactor (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-            c2 * K4 l * gridSumPairCount (m + 1) (l + 1)) * Ggrid j) := by
+            c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) * Ggrid j) := by
         linarith [hterm1, hterm2]
     _ = (2 * (diagonalGridGrowthFactor (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-            K2 m * (2 * K4 l + 2 * c4) * gridSumPairCount (m + 1) (l + 1)) +
+            K2 m * (2 * K4 l + 2 * c4) * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1)) +
         2 * (diagonalGridGrowthFactor (E := E) j *
           ∑ m ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1 - m),
-            c2 * K4 l * gridSumPairCount (m + 1) (l + 1))) * Ggrid j := by
+            c2 * K4 l * Combinatorics.antidiagonalTuplePairCount (m + 1) (l + 1))) * Ggrid j := by
         ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

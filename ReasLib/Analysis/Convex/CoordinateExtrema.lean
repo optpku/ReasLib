@@ -68,7 +68,7 @@ theorem pi_norm_eq_sSup_abs {ι : Type*} [Fintype ι] (x : ι → ℝ) :
   | inl h =>
       have hrange : Set.range (fun j => |x j|) = ∅ := Set.range_eq_empty_iff.mpr h
       have huniv : (Finset.univ : Finset ι) = ∅ := Finset.univ_eq_empty_iff.mpr h
-      simp [Pi.norm_def, hrange, huniv]
+      simp [Pi.norm_def, hrange]
   | inr h =>
       let S := Set.range (fun j => |x j|)
       have hbdd : BddAbove S := (Set.finite_range _).bddAbove

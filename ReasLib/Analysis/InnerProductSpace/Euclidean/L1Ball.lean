@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import ReasLib.Analysis.Real.FiniteSum
 
 /-!
 # Coordinate ℓ₁ balls in Euclidean space
@@ -208,22 +209,6 @@ theorem l1_peeling_inequality (θ : EuclideanSpace ℝ (Fin d)) (τ R : ℝ)
   have h2 : ∑ j ∈ (largeCoords θ τ)ᶜ, ‖θ j‖ ≤ 2 * R := sum_small_coords_le θ τ R hθ
   linarith
 
-/-- √(a + b) ≤ √a + √b for non-negative a, b -/
-private lemma sqrt_add_le_peeling {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
-  have hsum_nonneg : 0 ≤ Real.sqrt a + Real.sqrt b := by
-    apply add_nonneg (Real.sqrt_nonneg a) (Real.sqrt_nonneg b)
-  rw [← Real.sqrt_sq hsum_nonneg]
-  apply Real.sqrt_le_sqrt
-  ring_nf
-  have h1 : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt ha
-  have h2 : (Real.sqrt b) ^ 2 = b := Real.sq_sqrt hb
-  have h3 : 0 ≤ 2 * Real.sqrt a * Real.sqrt b := by
-    apply mul_nonneg
-    apply mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg a)
-    exact Real.sqrt_nonneg b
-  linarith
-
 /-- For a vector in the ℓ₁-ball of radius `2 * R`, with `R ≥ 0` and `τ > 0`, the
 coordinate sum is bounded by `(√(2R) · τ^(-1/2) + 1) · ‖θ‖₂ + 2R`. -/
 theorem l1_peeling_inequality' (θ : EuclideanSpace ℝ (Fin d)) (τ R : ℝ)
@@ -233,10 +218,7 @@ theorem l1_peeling_inequality' (θ : EuclideanSpace ℝ (Fin d)) (τ R : ℝ)
   -- We have √(2R/τ + 1) ≤ √(2R/τ) + 1 = √(2R) · τ^(-1/2) + 1
   have hsplit : Real.sqrt (2 * R / τ + 1) ≤ Real.sqrt (2 * R / τ) + 1 := by
     have h1 : 0 ≤ 2 * R / τ := by positivity
-    have h2 : Real.sqrt (2 * R / τ + 1) ≤ Real.sqrt (2 * R / τ) + Real.sqrt 1 := by
-      exact sqrt_add_le_peeling h1 (by norm_num : (0:ℝ) ≤ 1)
-    simp at h2
-    exact h2
+    simpa only [Real.sqrt_one] using Real.sqrt_add_le_add_sqrt (2 * R / τ) 1 h1 zero_le_one
   have hrewrite : Real.sqrt (2 * R / τ) = Real.sqrt (2 * R) * τ ^ (-(1:ℝ)/2) := by
     rw [Real.sqrt_div' (2 * R) (le_of_lt hτ)]
     rw [div_eq_mul_inv]

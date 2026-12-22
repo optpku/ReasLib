@@ -38,7 +38,7 @@ theorem isAffineHom_of_isAffineHom_comp_of_affineDiagonal
     [IsAffineHom (g ≫ f)] [IsAffineHom (pullback.diagonal f)] : IsAffineHom g := by
   let P : MorphismProperty Scheme := @IsAffineHom
   -- Local instance justification (proof-local temporary data): instantiate affine right-cancellation with the affine-diagonal property.
-  letI : P.HasOfPostcompProperty P.diagonal :=
+  let : P.HasOfPostcompProperty P.diagonal :=
     MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr le_rfl
   exact MorphismProperty.of_postcomp (W' := P.diagonal) P g f
     (show IsAffineHom (pullback.diagonal f) from inferInstance)
@@ -50,7 +50,7 @@ theorem isAffineHom_of_isAffine_of_affineDiagonal
     {X Y : Scheme.{u}} (g : X ⟶ Y) [IsAffine X]
     [IsAffineHom (prod.lift (𝟙 Y) (𝟙 Y))] : IsAffineHom g := by
   -- Local instance justification (proof-local temporary data): transport the affine absolute diagonal across the product-pullback isomorphism.
-  letI : IsAffineHom (pullback.diagonal (terminal.from Y)) := by
+  let : IsAffineHom (pullback.diagonal (terminal.from Y)) := by
     have heq :
         prod.lift (𝟙 Y) (𝟙 Y) ≫ (prodIsoPullback Y Y).hom =
           pullback.diagonal (terminal.from Y) := by

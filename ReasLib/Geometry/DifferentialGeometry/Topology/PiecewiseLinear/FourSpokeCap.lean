@@ -251,7 +251,7 @@ theorem fourSpokeCap_sector_data_of_arcs
     intro i j hij h
     have hmem : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hmem
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hmem).symm
   have hwne : ∀ i j : Fin 4, i ≠ j → w i ≠ w j := by
     intro i j hij h
     have hmem : w i ∈ T i ∩ T j :=
@@ -627,7 +627,7 @@ theorem exists_fourSpokeCap_sector_data
     intro i j hij h
     have hmem : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hmem
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hmem).symm
   have hwne : ∀ i j : Fin 4, i ≠ j → w i ≠ w j := by
     intro i j hij h
     have hmem : w i ∈ T i ∩ T j :=
@@ -1211,7 +1211,6 @@ private theorem exists_isPLHomeomorphOn_iUnion_union
   intro i x hx
   exact (hFH (mem_iUnion.mpr ⟨i, hx⟩)).trans (hHf i hx)
 
-
 theorem exists_isPLHomeomorphOn_fourSpokeCap
     {D D' E E' A₁ A₂ B₁ B₂ A₁' A₂' B₁' B₂' : Set Plane} {c c' : Plane}
     {T T' : Fin 4 → Set Plane} {v v' w w' : Fin 4 → Plane}
@@ -1269,7 +1268,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
     intro i j hij h
     have hm : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hm
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hm).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hm).symm
   have hvE : ∀ i : Fin 4, v i ∉ E := by
     intro i hvi
     have hviint : v i ∈ interior D := hEint hvi
@@ -1648,7 +1647,7 @@ theorem exists_isPLHomeomorphOn_fourSpokeCap
     have hm : v' (π i) ∈ T' (π i) ∩ T' (π j) :=
       ⟨(harcₚ i).right_mem, by rw [h]; exact (harcₚ j).right_mem⟩
     rw [hTTₚ i j hij] at hm
-    exact ne_of_isArcBetween (harcₚ i) (mem_singleton_iff.mp hm).symm
+    exact Schoenflies.IsArcBetween.ne (harcₚ i) (mem_singleton_iff.mp hm).symm
   have havoid : ∀ i k, k ≠ i → k ≠ i + 1 → v k ∉ α i :=
     boundary_arc_avoids_opposite_endpoint hcut hv1 hv3 hα hα01 hα01i hα23 hα23i hvne
   have havoidₚ : ∀ i k, k ≠ i → k ≠ i + 1 → v' (π k) ∉ α' i :=

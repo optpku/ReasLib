@@ -256,92 +256,6 @@ theorem existsUniqueStepModelMinimizer
     (mul_eq_zero.mp hproximalZero).resolve_left hbeta.ne'
   exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hstepNormSq))
 
-/-- The derivative of the explicit-gradient model is
-represented by its first-order normal-equation vector. -/
-private lemma hasFDerivAtExplicitGradientModel
-    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
-    (g : EuclideanSpace ℝ (Fin n)) (rho beta : ℝ)
-    (x : EuclideanSpace ℝ (Fin n))
-    (multiplier : EuclideanSpace ℝ (Fin m))
-    (p : EuclideanSpace ℝ (Fin n)) :
-    HasFDerivAt (stepModelWithGradient c g rho beta x multiplier)
-      (innerSL ℝ (g + EqualityConstrained.constraintGradient c x
-        (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p)) p := by
-  have haffine : HasFDerivAt
-      (fun q ↦ c x + fderiv ℝ c x q) (fderiv ℝ c x) p := by
-    fun_prop
-  have hobjective : HasFDerivAt
-      (fun q ↦ ⟪g, q⟫_ℝ) (innerSL ℝ g) p := by
-    simpa only [coe_innerSL_apply] using (innerSL ℝ g).hasFDerivAt
-  have hmultiplier : HasFDerivAt
-      (fun q ↦ ⟪multiplier, c x + fderiv ℝ c x q⟫_ℝ)
-      (innerSL ℝ (EqualityConstrained.constraintGradient c x multiplier)) p := by
-    simpa only [Function.comp_def, innerSL_apply_apply,
-      EqualityConstrained.constraintGradient_def,
-      ContinuousLinearMap.innerSL_apply_comp] using
-        (innerSL ℝ multiplier).hasFDerivAt.comp p haffine
-  have hpenalty : HasFDerivAt
-      (fun q ↦ (rho / 2) * ‖c x + fderiv ℝ c x q‖ ^ 2)
-      ((rho / 2) • 2 • innerSL ℝ (EqualityConstrained.constraintGradient c x
-        (c x + fderiv ℝ c x p))) p := by
-    simpa only [EqualityConstrained.constraintGradient_def,
-      ContinuousLinearMap.innerSL_apply_comp] using
-        haffine.norm_sq.const_mul (rho / 2)
-  have hproximal : HasFDerivAt (fun q ↦ (beta / 2) * ‖q‖ ^ 2)
-      ((beta / 2) • 2 • innerSL ℝ p) p := by
-    simpa only [id_eq, ContinuousLinearMap.comp_id] using
-      (hasFDerivAt_id p).norm_sq.const_mul (beta / 2)
-  let modelDerivative : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
-    ((innerSL ℝ g +
-        innerSL ℝ (EqualityConstrained.constraintGradient c x multiplier)) +
-      ((rho / 2) • (2 • innerSL ℝ (EqualityConstrained.constraintGradient c x
-        (c x + fderiv ℝ c x p))))) + ((beta / 2) • (2 • innerSL ℝ p))
-  have hsum : HasFDerivAt
-      ((((fun q ↦ ⟪g, q⟫_ℝ) +
-          fun q ↦ ⟪multiplier, c x + fderiv ℝ c x q⟫_ℝ) +
-          fun q ↦ (rho / 2) * ‖c x + fderiv ℝ c x q‖ ^ 2) +
-        fun q ↦ (beta / 2) * ‖q‖ ^ 2) modelDerivative p := by
-    simpa only [modelDerivative] using
-      ((hobjective.add hmultiplier).add hpenalty).add hproximal
-  have hderivativeEq : modelDerivative =
-      innerSL ℝ (g + EqualityConstrained.constraintGradient c x
-        (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p) := by
-    ext v
-    simp only [map_add, map_smul, innerSL_apply_apply, add_apply, smul_apply,
-      EqualityConstrained.constraintGradient_def, modelDerivative]
-    ring
-  have hfunctions : stepModelWithGradient c g rho beta x multiplier =ᶠ[nhds p]
-      ((((fun q ↦ ⟪g, q⟫_ℝ) +
-          fun q ↦ ⟪multiplier, c x + fderiv ℝ c x q⟫_ℝ) +
-          fun q ↦ (rho / 2) * ‖c x + fderiv ℝ c x q‖ ^ 2) +
-        fun q ↦ (beta / 2) * ‖q‖ ^ 2) := by
-    filter_upwards with q
-    exact stepModelWithGradient_def c g rho beta x multiplier q
-  exact (hsum.congr_of_eventuallyEq hfunctions).congr_fderiv hderivativeEq
-
-/-- A minimizer of the explicit-gradient model
-satisfies its first-order normal equation. -/
-private lemma explicitGradientModelOptimality
-    (c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m))
-    (g : EuclideanSpace ℝ (Fin n)) (rho beta : ℝ)
-    (x : EuclideanSpace ℝ (Fin n))
-    (multiplier : EuclideanSpace ℝ (Fin m))
-    (p : EuclideanSpace ℝ (Fin n))
-    (hp : IsMinOn (stepModelWithGradient c g rho beta x multiplier) Set.univ p) :
-    g + EqualityConstrained.constraintGradient c x
-        (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p = 0 := by
-  have hderiv : innerSL ℝ (g + EqualityConstrained.constraintGradient c x
-      (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p) = 0 :=
-    (hp.isLocalMin Filter.univ_mem).hasFDerivAt_eq_zero
-      (hasFDerivAtExplicitGradientModel c g rho beta x multiplier p)
-  have hnormSq :
-      ‖g + EqualityConstrained.constraintGradient c x
-        (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p‖ ^ 2 = 0 := by
-    simpa only [innerSL_apply_apply, real_inner_self_eq_norm_sq, zero_apply] using
-      congrArg (fun A ↦ A (g + EqualityConstrained.constraintGradient c x
-        (multiplier + rho • (c x + fderiv ℝ c x p)) + beta • p)) hderiv
-  exact norm_eq_zero.mp (sq_eq_zero_iff.mp hnormSq)
-
 /-- Every minimizer of the explicit-gradient model is
 the canonical inverse-based model step. -/
 lemma modelStep_eq_of_minimizes
@@ -352,7 +266,7 @@ lemma modelStep_eq_of_minimizes
     (hp : IsMinOn (stepModelWithGradient c g rho beta x multiplier)
       Set.univ p) :
     modelStep c rho beta x g multiplier = p := by
-  have hoptimal := explicitGradientModelOptimality
+  have hoptimal := stepModelWithGradientOptimality
     c g rho beta x multiplier p hp
   have hsum :
       (g + EqualityConstrained.constraintGradient c x

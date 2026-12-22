@@ -60,7 +60,7 @@ theorem leftEmbed_mem (M : ModuleCat.{w} R) (hM : ModuleCat.isFG.{w} R M) :
   apply (Module.Product.finite_iff R S ((ModuleCat.Product.leftEmbed R S).obj M)).2
   refine ⟨(ModuleCat.isFG R).prop_of_iso
     (ModuleCat.Product.LeftEmbed.leftIso R S M).symm hM, ?_⟩
-  letI : Subsingleton
+  let : Subsingleton
       (ModuleCat.Product.right R S ((ModuleCat.Product.leftEmbed R S).obj M)) :=
     ModuleCat.Product.LeftEmbed.right_subsingleton R S M
   exact ModuleCat.isFG_of_subsingleton S
@@ -73,7 +73,7 @@ theorem rightEmbed_mem (M : ModuleCat.{w} S) (hM : ModuleCat.isFG.{w} S M) :
   apply (Module.Product.finite_iff R S ((ModuleCat.Product.rightEmbed R S).obj M)).2
   refine ⟨?_, (ModuleCat.isFG S).prop_of_iso
     (ModuleCat.Product.RightEmbed.rightIso R S M).symm hM⟩
-  letI : Subsingleton
+  let : Subsingleton
       (ModuleCat.Product.left R S ((ModuleCat.Product.rightEmbed R S).obj M)) :=
     ModuleCat.Product.RightEmbed.left_subsingleton R S M
   exact ModuleCat.isFG_of_subsingleton R

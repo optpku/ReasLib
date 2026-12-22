@@ -21,7 +21,6 @@ variable {E : Type u} [NormedAddCommGroup E]
 section Normed
 variable [NormedSpace ℝ E]
 
-
 theorem linearSphereMap_linearIsometryEquiv_apply (A : E ≃ₗᵢ[ℝ] E)
     (x : sphere (0 : E) 1) :
     (linearSphereMap A.toContinuousLinearEquiv x : E) = A x := by
@@ -37,12 +36,10 @@ variable [InnerProductSpace ℝ E]
 def unitSphereReflection (v : E) : C(sphere (0 : E) 1, sphere (0 : E) 1) :=
   linearSphereMap ((ℝ ∙ v)ᗮ.reflection.toContinuousLinearEquiv)
 
-
 @[simp]
 theorem unitSphereReflection_apply (v : E) (x : sphere (0 : E) 1) :
     (unitSphereReflection v x : E) = (ℝ ∙ v)ᗮ.reflection x :=
   linearSphereMap_linearIsometryEquiv_apply _ x
-
 
 @[simp]
 theorem unitSphereReflection_normal (v : sphere (0 : E) 1) :
@@ -50,7 +47,6 @@ theorem unitSphereReflection_normal (v : sphere (0 : E) 1) :
   apply Subtype.ext
   rw [unitSphereReflection_apply]
   exact reflection_orthogonalComplement_singleton_eq_neg (𝕜 := ℝ) (v : E)
-
 
 theorem unitSphereReflection_injective (v : E) : Function.Injective (unitSphereReflection v) := by
   intro x y h
@@ -81,12 +77,10 @@ private theorem reflection_maps_second (v : sphere (0 : E) 1) :
   intro h
   exact hx (unitSphereReflection_injective (v : E) (h.trans hv.symm))
 
-
 def poleOverlapReflection (v : sphere (0 : E) 1) :
     TopCat.of (poleIntersection v) ⟶ TopCat.of (poleIntersection v) :=
   relativeSubspaceMap (TopCat.ofHom (unitSphereReflection (v : E)))
     (fun _ hx => ⟨reflection_maps_second v hx.2, reflection_maps_first v hx.1⟩)
-
 
 theorem poleIntersectionHomotopyEquiv_inv_reflection (v : sphere (0 : E) 1) :
     TopCat.ofHom (poleIntersectionHomotopyEquiv v).invFun ≫ poleOverlapReflection v =
@@ -110,17 +104,6 @@ theorem poleOverlapReflection_reducedHomologyMap (v : sphere (0 : E) 1) (n : ℕ
   simp only [reducedSingularHomologyMap_comp] at h
   exact h.trans (Category.comp_id e.inv).symm
 
-private theorem reflection_poleCover (v : sphere (0 : E) 1) :
-    ∀ x : sphere (0 : E) 1,
-      x ∈ (poleComplement v : Set (sphere (0 : E) 1)) ∨
-      x ∈ (poleComplement (-v) : Set (sphere (0 : E) 1)) := by
-  intro x
-  have h : x ∈ (poleComplement v ⊔ poleComplement (-v)) := by
-    rw [poleComplement_sup]
-    trivial
-  exact h
-
-
 theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : ℕ) :
     reducedSingularHomologyMap R (TopCat.ofHom (unitSphereReflection (v : E))) (n + 1) ≫
         (sphereEquatorReducedHomologyIso R v n).hom =
@@ -130,7 +113,7 @@ theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : �
   have h := reducedConnectingMap_of_coverExchange R
     (TopCat.ofHom (unitSphereReflection (v : E)))
     (reflection_maps_first v) (reflection_maps_second v)
-    (poleComplement v).isOpen (poleComplement (-v)).isOpen (reflection_poleCover v) n
+    (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n
   rw [reducedMayerVietorisConnectingMap_eq_iso] at h
   change _ ≫ (_ ≫ _) = -(_ ≫ _)
   rw [← Category.assoc, h, Preadditive.neg_comp, Category.assoc]
@@ -141,7 +124,7 @@ theorem sphereEquatorReducedHomologyIso_reflection (v : sphere (0 : E) 1) (n : �
     (reducedMayerVietorisConnectingIso R (TopCat.of (sphere (0 : E) 1))
       (poleComplement v : Set (sphere (0 : E) 1))
       (poleComplement (-v) : Set (sphere (0 : E) 1))
-      (poleComplement v).isOpen (poleComplement (-v)).isOpen (reflection_poleCover v) n).hom ≫
+      (poleComplement v).isOpen (poleComplement (-v)).isOpen (poleComplement_cover v) n).hom ≫
       (f ≫ e.hom))
     (poleOverlapReflection_reducedHomologyMap R v n)
   simpa only [Category.id_comp] using! congrArg Neg.neg hh
@@ -151,7 +134,6 @@ theorem unitSphereReflection_reducedHomologyMap_succ (v : sphere (0 : E) 1) (n :
       -𝟙 _ := by
   apply (cancel_mono (sphereEquatorReducedHomologyIso R v n).hom).mp
   rw [sphereEquatorReducedHomologyIso_reflection, Preadditive.neg_comp, Category.id_comp]
-
 
 theorem euclideanSphereDegree_reflection_unit {d : ℕ} (v : EuclideanSphere d) :
     euclideanSphereDegree (unitSphereReflection (v : EuclideanSpace ℝ (Fin (d + 1)))) = -1 := by
@@ -175,7 +157,6 @@ theorem euclideanSphereDegree_reflection_unit {d : ℕ} (v : EuclideanSphere d) 
     change euclideanSphereTopReducedHomologyEquiv (d + 1)
       (-euclideanSphereTopGenerator (d + 1)) = -1
     rw [map_neg, euclideanSphereTopReducedHomologyEquiv_generator]
-
 
 theorem euclideanSphereDegree_reflection {d : ℕ}
     (v : EuclideanSpace ℝ (Fin (d + 1))) (hv : v ≠ 0) :
@@ -203,7 +184,6 @@ theorem euclideanSphereDegree_hyperplaneReflection {d : ℕ}
     euclideanSphereDegree (linearSphereMap L.reflection.toContinuousLinearEquiv)) hplane).trans
       (euclideanSphereDegree_reflection _ hv)
 
-
 @[simp]
 theorem unitSphereReflection_zero :
     unitSphereReflection (0 : E) = ContinuousMap.id (sphere (0 : E) 1) := by
@@ -212,7 +192,6 @@ theorem unitSphereReflection_zero :
   apply reflection_mem_subspace_eq_self
   rw [mem_orthogonal_singleton_iff_inner_left]
   simp
-
 
 theorem euclideanSphereDegree_reflection_zero (d : ℕ) :
     euclideanSphereDegree (unitSphereReflection (0 : EuclideanSpace ℝ (Fin (d + 1)))) = 1 := by

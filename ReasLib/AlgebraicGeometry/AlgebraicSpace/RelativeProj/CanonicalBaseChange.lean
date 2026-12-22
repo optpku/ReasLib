@@ -7,7 +7,10 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.BaseChangeComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import Mathlib.CategoryTheory.Yoneda
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.RelativeProj.BaseChange
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks
 
 /-!
@@ -37,11 +40,11 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem points_ext_qc {Y : AlgebraicSpace S} (T : Over S)
     {x y : Y.functorOfPoints.obj (op T)}
     (h : ∀ (V : T.left.Opens) [CompactSpace V.toScheme],
-      Y.functorOfPoints.map (op (openOverι T V)) x =
-        Y.functorOfPoints.map (op (openOverι T V)) y) : x = y := by
+      Y.functorOfPoints.map (op (Scheme.openOverι T V)) x =
+        Y.functorOfPoints.map (op (Scheme.openOverι T V)) y) : x = y := by
   have hcover :
-      Sieve.ofArrows (fun V : T.left.affineOpens ↦ openOver T (V : T.left.Opens))
-        (fun V ↦ openOverι T (V : T.left.Opens)) ∈ (Scheme.fppfTopology.over S) T := by
+      Sieve.ofArrows (fun V : T.left.affineOpens ↦ Scheme.openOver T (V : T.left.Opens))
+        (fun V ↦ Scheme.openOverι T (V : T.left.Opens)) ∈ (Scheme.fppfTopology.over S) T := by
     rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
     exact Precoverage.toGrothendieck_mono Scheme.zariskiPrecoverage_le_fppfPrecoverage _
       (T.left.openCoverOfIsOpenCover (fun V : T.left.affineOpens ↦ (V : T.left.Opens))

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Properties
@@ -30,16 +31,8 @@ noncomputable section
 
 namespace AlgebraicGeometry.NonflatProjectiveFiber
 
-/-- The affine line `A^1_C`. -/
-abbrev base : Scheme :=
-  SplitConicOverLine.base
-
-/-- The origin of `Spec (Polynomial ℂ)`. -/
-abbrev origin : base :=
-  SplitConicOverLine.origin
-
 /-- The basic open `D(T) ⊆ Spec (Polynomial ℂ)`. -/
-abbrev punctured : base.Opens :=
+abbrev punctured : (Scheme.polynomialLine ℂ).Opens :=
   PrimeSpectrum.basicOpen (Polynomial.X : Polynomial ℂ)
 
 /-- The total space `ℙ¹_{D(T)} ⨿ ℙ²_C`. -/
@@ -48,12 +41,12 @@ abbrev total : Scheme :=
 
 /-- The morphism sending `ℙ¹` over `D(T)` into the affine line along the open immersion, and
 sending `ℙ²_C` to the origin. -/
-def hom : total ⟶ base :=
+def hom : total ⟶ (Scheme.polynomialLine ℂ) :=
   coprod.desc (ProjectiveSpace.toBase 1 punctured.toScheme ≫ punctured.ι)
     (ProjectiveSpace.toSpec ℂ 2 ≫ SplitConicOverLine.originHom)
 
 /-- The scheme-theoretic special fibre of `hom` over the origin. -/
 abbrev specialFiber : Scheme :=
-  hom.fiber origin
+  hom.fiber SplitConicOverLine.origin
 
 end AlgebraicGeometry.NonflatProjectiveFiber

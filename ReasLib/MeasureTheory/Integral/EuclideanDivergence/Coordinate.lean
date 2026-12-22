@@ -14,6 +14,7 @@ public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.CoordinateSplit
 public import ReasLib.MeasureTheory.Measure.EuclideanDomain
 public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+import ReasLib.MeasureTheory.Integral.EuclideanDivergence
 
 /-!
 # Euclidean divergence
@@ -31,45 +32,6 @@ open VariationalRegularization (domainMeasure domainMeasure_def)
 open scoped ENNReal
 
 namespace MeasureTheory
-
-/-- Each coordinate summand in the raw divergence of
-a `C¹` field is continuous. -/
-private lemma rawDivergenceSummandContinuous
-    {d : ℕ}
-    {φ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d)}
-    (hφ_cont : ContDiff ℝ 1 φ)
-    (i : Fin d) :
-    Continuous
-      (fun x ↦
-        (fderiv ℝ φ x (EuclideanSpace.single i (1 : ℝ))) i) := by
-  have hderiv :
-      Continuous
-        (fun x : EuclideanSpace ℝ (Fin d) ↦
-          fderiv ℝ φ x (PiLp.single 2 i (1 : ℝ))) := by
-    have happly :
-        Continuous
-          (fun p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
-            (fderiv ℝ φ p.1) p.2) :=
-      hφ_cont.continuous_fderiv_apply (by norm_num)
-    -- Freeze the basis direction before projecting to a scalar coordinate.
-    have hfreeze :
-        Continuous
-          (fun x : EuclideanSpace ℝ (Fin d) ↦
-            (fun p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) ↦
-              (fderiv ℝ φ p.1) p.2)
-              (x, WithLp.toLp 2 (Pi.single i (1 : ℝ)))) :=
-      happly.comp (continuous_id.prodMk continuous_const)
-    simpa [PiLp.toLp_single] using hfreeze
-  have happly :
-      Continuous (fun y : EuclideanSpace ℝ (Fin d) ↦ y.ofLp i) :=
-    PiLp.continuous_apply (p := 2) (β := fun _ : Fin d => ℝ) i
-  have hcoord :
-      Continuous
-        (fun x : EuclideanSpace ℝ (Fin d) ↦
-          (fun y : EuclideanSpace ℝ (Fin d) ↦ y.ofLp i)
-            (fderiv ℝ φ x (PiLp.single 2 i (1 : ℝ)))) :=
-    happly.comp hderiv
-  simpa using hcoord
 
 /-- Each coordinate summand in the raw divergence of
 a compactly supported `C¹` field has compact support. -/
@@ -106,7 +68,7 @@ lemma rawDivergenceContinuous
         ∑ i : Fin d, (fderiv ℝ φ x (EuclideanSpace.single i (1 : ℝ))) i) := by
   -- Sum the coordinate continuity lemmas in the divergence spelling.
   exact continuous_finsetSum Finset.univ fun i _ ↦
-    rawDivergenceSummandContinuous hφ_cont i
+    EuclideanSpace.continuous_divergence_summand hφ_cont i
 
 /-- The raw divergence of a compactly supported `C¹`
 field has compact support. -/
@@ -282,7 +244,7 @@ lemma compactlySupported_divergence_eq_zero_volume
         calc
           R = ‖(eL.symm <| i.insertNth (b i) x) i‖ := by
             rw [Real.norm_eq_abs]
-            simpa [abs_of_nonneg hR_pos.le, eL, b]
+            simp [abs_of_nonneg hR_pos.le, eL, b]
           _ ≤ ‖eL.symm <| i.insertNth (b i) x‖ := PiLp.norm_apply_le _ i
       have hy_not_mem : eL.symm (i.insertNth (b i) x) ∉ tsupport φ := by
         intro hy_mem
@@ -307,7 +269,7 @@ lemma compactlySupported_divergence_eq_zero_volume
         calc
           R = ‖(eL.symm <| i.insertNth (a i) x) i‖ := by
             rw [Real.norm_eq_abs]
-            simpa [abs_of_nonneg hR_pos.le, eL, a]
+            simp [abs_of_nonneg hR_pos.le, eL, a]
           _ ≤ ‖eL.symm <| i.insertNth (a i) x‖ := PiLp.norm_apply_le _ i
       have hy_not_mem : eL.symm (i.insertNth (a i) x) ∉ tsupport φ := by
         intro hy_mem

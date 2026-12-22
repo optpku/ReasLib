@@ -322,7 +322,7 @@ theorem dualNorm_apply [FiniteDimensional ℝ E] (B : LinearMap.BilinForm ℝ E)
     · -- If the candidate extremal scalar vanishes, `0` in the image forces the supremum to be `0`.
       have hzero_mem : (0 : ℝ) ∈ S := by
         refine ⟨0, ?_, by simp⟩
-        simpa [B.primalSeminorm_apply]
+        simp [B.primalSeminorm_apply]
       have hsup_nonneg : 0 ≤ sSup S := le_csSup hS_bdd hzero_mem
       simpa [hz] using hsup_nonneg
     · have hz_ne : 0 ≠ g z := Ne.symm hz

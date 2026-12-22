@@ -34,7 +34,7 @@ variable {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 /-- The supplied atlas, as a chart in the presentation of the small étale site. -/
 def relativeSpectrumAtlasChart (X : AlgebraicSpace S) : smallEtaleSite X :=
-  smallEtaleSite.mk (atlasHom X)
+  smallEtaleSite.mk (AtlasInput.map X)
 
 /-- The represented kernel pair, as a chart over the algebraic space. -/
 def relativeSpectrumKernelChart (X : AlgebraicSpace S) : smallEtaleSite X :=

@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/EffectiveReals.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Data.Real.InvSucc
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Analysis.PeriodicLattice.RationalArithmetic
 
 open scoped Rat.ReducedPair
@@ -74,19 +75,13 @@ local instance validInputCode : Primcodable ValidInput := Primcodable.subtype Re
 namespace CertifiedReal
 open Encodable Filter Topology
 
-def error (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 def qerror (n : ℕ) : ℚ := 1 / ((n : ℚ) + 1)
 
-@[simp] theorem cast_qerror (n : ℕ) : (qerror n : ℝ) = error n := by simp [qerror, error]
-theorem error_pos (n : ℕ) : 0 < error n := by unfold error; positivity
-theorem error_le_one (n : ℕ) : error n ≤ 1 := by unfold error; exact (div_le_one (by positivity)).mpr (by linarith [Nat.cast_nonneg (α := ℝ) n])
-theorem error_tendsto : Tendsto error atTop (𝓝 0) := by
-  exact tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
-
+@[simp] theorem cast_qerror (n : ℕ) : (qerror n : ℝ) = Real.invSucc n := by simp [qerror, Real.invSucc]
 @[fun_prop] theorem qerror_primrec : Primrec qerror := by unfold qerror; fun_prop
 
 def Effective {A : Type*} [Primcodable A] (f : A → ℝ) : Prop :=
-  ∃ q : A × ℕ → ℚ, Computable q ∧ ∀ a n, |f a - (q (a,n) : ℝ)| ≤ error n
+  ∃ q : A × ℕ → ℚ, Computable q ∧ ∀ a n, |f a - (q (a,n) : ℝ)| ≤ Real.invSucc n
 
 section
 variable {A B : Type*} [Primcodable A] [Primcodable B]
@@ -110,7 +105,7 @@ theorem of_enclosures {f : A → ℝ} {q e : A × ℕ → ℚ}
     (small : ∀ a, Tendsto (fun n => (e (a,n) : ℝ)) atTop (𝓝 0)) : Effective f := by
   have existsSmall : ∀ an : A × ℕ, ∃ k, e (an.1,k) ≤ qerror an.2 := by
     intro an
-    have hh := (small an.1).eventually (gt_mem_nhds (error_pos an.2))
+    have hh := (small an.1).eventually (gt_mem_nhds (Real.invSucc_pos an.2))
     obtain ⟨k,hk⟩ := hh.exists
     exact ⟨k, by exact_mod_cast (show (e (an.1,k) : ℝ) ≤ (qerror an.2 : ℝ) by simpa using hk.le)⟩
   have hc : Computable (fun p : (A × ℕ) × ℕ => decide (e (p.1.1,p.2) ≤ qerror p.1.2)) :=
@@ -136,14 +131,15 @@ theorem Effective.congr {f g : A → ℝ} (hf : Effective f) (h : ∀ a, f a = g
   simpa only [funext h] using hf
 
 theorem rational {q : A → ℚ} (hq : Computable q) : Effective (fun a => (q a : ℝ)) :=
-  ⟨fun an => q an.1, hq.comp Computable.fst, fun a n => by simpa using (error_pos n).le⟩
+  ⟨fun an => q an.1, hq.comp Computable.fst, fun a n => by simpa using (Real.invSucc_pos n).le⟩
 
 omit [Primcodable A] in
 theorem Effective.approximants_tendsto {f : A → ℝ} {q : A × ℕ → ℚ}
-    (he : ∀ a n, |f a - (q (a,n) : ℝ)| ≤ error n) (a : A) :
+    (he : ∀ a n, |f a - (q (a,n) : ℝ)| ≤ Real.invSucc n) (a : A) :
     Tendsto (fun n => (q (a,n) : ℝ)) atTop (𝓝 (f a)) := by
   apply tendsto_iff_dist_tendsto_zero.mpr
-  apply squeeze_zero (fun _ => dist_nonneg) _ error_tendsto
+  have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  apply squeeze_zero (fun _ => dist_nonneg) _ hscale
   intro n
   simpa [Real.dist_eq, abs_sub_comm] using he a n
 end
@@ -171,7 +167,8 @@ theorem Effective.add {f g : A → ℝ} (hf : Effective f) (hg : Effective g) :
     simpa only [Rat.cast_add, Rat.cast_mul, Rat.cast_ofNat, cast_qerror, two_mul, sub_add_sub_comm] using
       abs_add_le (f a - (q (a,n) : ℝ)) (g a - (v (a,n) : ℝ)) |>.trans (add_le_add (bq a n) (bv a n))
   · intro a
-    simpa using error_tendsto.const_mul 2
+    have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+    simpa using hscale.const_mul 2
 
 theorem Effective.neg {f : A → ℝ} (hf : Effective f) : Effective (fun a => -f a) := by
   obtain ⟨q,hq,bq⟩ := hf
@@ -191,7 +188,7 @@ theorem Effective.mul {f g : A → ℝ} (hf : Effective f) (hg : Effective g) :
     (by fun_prop) (by fun_prop) ?_ ?_
   · intro a n
     simp only [Rat.cast_mul, Rat.cast_add, Rat.cast_abs, cast_qerror]
-    have bg : |g a| ≤ |(v (a,n) : ℝ)| + error n := by
+    have bg : |g a| ≤ |(v (a,n) : ℝ)| + Real.invSucc n := by
       have := abs_add_le (g a - (v (a,n) : ℝ)) (v (a,n) : ℝ)
       have := this.trans (add_le_add (bv a n) le_rfl)
       rw [sub_add_cancel] at this
@@ -201,14 +198,15 @@ theorem Effective.mul {f g : A → ℝ} (hf : Effective f) (hg : Effective g) :
         |(f a - q (a,n)) * g a + (q (a,n) : ℝ) * (g a - v (a,n))| := by congr 1; ring
       _ ≤ |f a - (q (a,n) : ℝ)| * |g a| + |(q (a,n) : ℝ)| * |g a - (v (a,n) : ℝ)| := by
         simpa only [abs_mul] using abs_add_le ((f a - q (a,n)) * g a) ((q (a,n) : ℝ) * (g a - v (a,n)))
-      _ ≤ error n * (|(v (a,n) : ℝ)| + error n) + |(q (a,n) : ℝ)| * error n := by
-        exact add_le_add (mul_le_mul (bq a n) bg (abs_nonneg _) (error_pos n).le)
+      _ ≤ Real.invSucc n * (|(v (a,n) : ℝ)| + Real.invSucc n) + |(q (a,n) : ℝ)| * Real.invSucc n := by
+        exact add_le_add (mul_le_mul (bq a n) bg (abs_nonneg _) (Real.invSucc_pos n).le)
           (mul_le_mul_of_nonneg_left (bv a n) (abs_nonneg _))
       _ = _ := by ring
   · intro a
     have hqa := Effective.approximants_tendsto bq a
     have hva := Effective.approximants_tendsto bv a
-    simpa using error_tendsto.mul ((hqa.abs.add hva.abs).add error_tendsto)
+    have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+    simpa using hscale.mul ((hqa.abs.add hva.abs).add hscale)
 
 end
 end CertifiedReal

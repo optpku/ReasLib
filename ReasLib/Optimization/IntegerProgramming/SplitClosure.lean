@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.LinearAlgebra.Matrix.IntRealDotProduct
 public import ReasLib.Optimization.MixedInteger
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.Data.Finset.BooleanAlgebra
@@ -85,32 +86,11 @@ theorem mem_mixed_integer_feasible_set_inter_nonnegative_iff
   · rintro ⟨hAx, hx_nonneg, hI⟩
     exact ⟨⟨hAx, hI⟩, hx_nonneg⟩
 
-/-- The scalar product `π x` of an integer vector `π` with a real vector `x`, viewed in `ℝ`. -/
-@[expose] def split_dot (π : Fin n → ℤ) (x : Fin n → ℝ) : ℝ :=
-  (fun j ↦ (π j : ℝ)) ⬝ᵥ x
-
-/-- `split_dot π x` is the finite sum `∑ j, π_j x_j` over the coordinates. -/
-theorem split_dot_eq_sum
-    (π : Fin n → ℤ)
-    (x : Fin n → ℝ) :
-    split_dot π x = ∑ j : Fin n, (π j : ℝ) * x j := by
-  -- Unfold the dot product once to expose the coordinate sum formula.
-  simp [split_dot, dotProduct]
-
-/-- The real dot product with an integer row `π` is linear along the affine ray
-`x + a • y`. -/
-lemma integerDot_add_smul
-    (π : Fin n → ℤ)
-    (x y : Fin n → ℝ)
-    (a : ℝ) :
-    split_dot π (x + a • y) = split_dot π x + a * split_dot π y := by
-  simp only [split_dot, dotProduct_add, dotProduct_smul, smul_eq_mul]
-
 /-- The open strip `π₀ < π x < π₀ + 1` associated with integral split data `(π, π₀)`. -/
 @[expose] def split_strip
     (π : Fin n → ℤ)
     (π0 : ℤ) : Set (Fin n → ℝ) :=
-  split_dot π ⁻¹' Set.Ioo (π0 : ℝ) ((π0 : ℝ) + 1)
+  Int.realDotProduct π ⁻¹' Set.Ioo (π0 : ℝ) ((π0 : ℝ) + 1)
 
 /-- Membership in `split_strip π π0` is exactly the strict double inequality
 `π₀ < π x < π₀ + 1`. -/
@@ -119,7 +99,7 @@ theorem mem_split_strip_iff
     {π0 : ℤ}
     {x : Fin n → ℝ} :
     x ∈ split_strip π π0 ↔
-      (π0 : ℝ) < split_dot π x ∧ split_dot π x < (π0 : ℝ) + 1 :=
+      (π0 : ℝ) < Int.realDotProduct π x ∧ Int.realDotProduct π x < (π0 : ℝ) + 1 :=
   Iff.rfl
 
 /-- The lower branch `{x ∈ P | π x ≤ π₀}` of the split disjunction attached to `(π, π₀)`. -/
@@ -127,7 +107,7 @@ theorem mem_split_strip_iff
     (P : Set (Fin n → ℝ))
     (π : Fin n → ℤ)
     (π0 : ℤ) : Set (Fin n → ℝ) :=
-  P ∩ {x : Fin n → ℝ | split_dot π x ≤ (π0 : ℝ)}
+  P ∩ {x : Fin n → ℝ | Int.realDotProduct π x ≤ (π0 : ℝ)}
 
 /-- Membership in `split_branch_lower P π π0` means belonging to `P` and satisfying `π x ≤ π₀`. -/
 theorem mem_split_branch_lower_iff
@@ -135,7 +115,7 @@ theorem mem_split_branch_lower_iff
     {π : Fin n → ℤ}
     {π0 : ℤ}
     {x : Fin n → ℝ} :
-    x ∈ split_branch_lower P π π0 ↔ x ∈ P ∧ split_dot π x ≤ (π0 : ℝ) :=
+    x ∈ split_branch_lower P π π0 ↔ x ∈ P ∧ Int.realDotProduct π x ≤ (π0 : ℝ) :=
   Iff.rfl
 
 /-- The upper branch `{x ∈ P | π₀ + 1 ≤ π x}` of the split disjunction attached to `(π, π₀)`. -/
@@ -143,7 +123,7 @@ theorem mem_split_branch_lower_iff
     (P : Set (Fin n → ℝ))
     (π : Fin n → ℤ)
     (π0 : ℤ) : Set (Fin n → ℝ) :=
-  P ∩ {x : Fin n → ℝ | (π0 : ℝ) + 1 ≤ split_dot π x}
+  P ∩ {x : Fin n → ℝ | (π0 : ℝ) + 1 ≤ Int.realDotProduct π x}
 
 /-- Membership in `split_branch_upper P π π0` means belonging to `P` and satisfying
 `π₀ + 1 ≤ π x`. -/
@@ -152,7 +132,7 @@ theorem mem_split_branch_upper_iff
     {π : Fin n → ℤ}
     {π0 : ℤ}
     {x : Fin n → ℝ} :
-    x ∈ split_branch_upper P π π0 ↔ x ∈ P ∧ (π0 : ℝ) + 1 ≤ split_dot π x :=
+    x ∈ split_branch_upper P π π0 ↔ x ∈ P ∧ (π0 : ℝ) + 1 ≤ Int.realDotProduct π x :=
   Iff.rfl
 
 /-- The split hull `P^(π, π₀)` is the convex hull of the lower and upper split branches. -/
@@ -235,8 +215,8 @@ theorem split_hull_zero_eq_convexHull
       · exact (mem_split_branch_lower_iff.mp hx).1
       · exact (mem_split_branch_upper_iff.mp hx).1
     · intro hxP
-      have hdot : split_dot (fun _ : Fin n ↦ 0) x = 0 := by
-        rw [split_dot_eq_sum]
+      have hdot : Int.realDotProduct (fun _ : Fin n ↦ 0) x = 0 := by
+        rw [Int.realDotProduct_eq_sum]
         simp
       by_cases hπ0 : 0 ≤ π0
       · left
@@ -263,7 +243,7 @@ theorem split_dot_eq_gcd_mul_ediv
     (_hπ : π ≠ 0)
     (x : Fin n → ℝ) :
     let g : ℕ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
-    split_dot π x = (g : ℝ) * split_dot (fun j : Fin n ↦ π j / g) x := by
+    Int.realDotProduct π x = (g : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / g) x := by
   set gN : ℕ := Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (π i))
   with hgN
   have hg_dvd : ∀ j : Fin n, (gN : ℤ) ∣ π j := by
@@ -273,8 +253,8 @@ theorem split_dot_eq_gcd_mul_ediv
   -- Rewrite each coefficient as the gcd times its normalized quotient, then factor the gcd out.
   simpa [hgN] using
     calc
-    split_dot π x = ∑ j : Fin n, (π j : ℝ) * x j := by
-      rw [split_dot_eq_sum]
+    Int.realDotProduct π x = ∑ j : Fin n, (π j : ℝ) * x j := by
+      rw [Int.realDotProduct_eq_sum]
     _ = ∑ j : Fin n, ((((gN : ℤ) * (π j / gN)) : ℤ) : ℝ) * x j := by
       apply Finset.sum_congr rfl
       intro j hj
@@ -290,8 +270,8 @@ theorem split_dot_eq_gcd_mul_ediv
       rw [mul_assoc]
     _ = (gN : ℝ) * ∑ j : Fin n, ((π j / gN : ℤ) : ℝ) * x j := by
       rw [Finset.mul_sum]
-    _ = (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / gN) x := by
-      rw [split_dot_eq_sum]
+    _ = (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / gN) x := by
+      rw [Int.realDotProduct_eq_sum]
 
 /-- Let `g` be the gcd of the absolute values of the coordinates of an integral split normal
 `π`. Dividing the normal and threshold by `g` using integer Euclidean division yields a
@@ -347,7 +327,7 @@ theorem split_hull_ediv_gcd_subset
       · -- Rescale the normalized inequality and compare the right endpoint via the floor window.
         have hscale := split_dot_eq_gcd_mul_ediv π hπ x
         have hscaled_lower :
-            (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x ≤
+            (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x ≤
               (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) := by
           have hg_nonneg : 0 ≤ (gN : ℝ) := by
             exact_mod_cast (Nat.zero_le gN)
@@ -356,12 +336,12 @@ theorem split_hull_ediv_gcd_subset
             (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) ≤ (π0 : ℝ) := by
           exact_mod_cast (Int.mul_ediv_bounds hg_pos π0).1
         have hscale' :
-            split_dot π x =
-              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+            Int.realDotProduct π x =
+              (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
           simpa [hgN] using hscale
         calc
-          split_dot π x =
-              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := hscale'
+          Int.realDotProduct π x =
+              (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x := hscale'
           _ ≤ (gN : ℝ) * ((π0 / (gN : ℤ) : ℤ) : ℝ) := hscaled_lower
           _ ≤ (π0 : ℝ) := hwindow_real_gN
     have hupper :
@@ -376,7 +356,7 @@ theorem split_hull_ediv_gcd_subset
         have hscale := split_dot_eq_gcd_mul_ediv π hπ x
         have hscaled_upper :
             (gN : ℝ) * (((π0 / (gN : ℤ) : ℤ) : ℝ) + 1) ≤
-              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+              (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
           have hg_nonneg : 0 ≤ (gN : ℝ) := by
             exact_mod_cast (Nat.zero_le gN)
           exact mul_le_mul_of_nonneg_left hxupper hg_nonneg
@@ -384,15 +364,15 @@ theorem split_hull_ediv_gcd_subset
             (π0 : ℝ) + 1 ≤ (gN : ℝ) * ((((π0 / (gN : ℤ) : ℤ) : ℝ) + 1)) := by
           exact_mod_cast (Int.mul_ediv_bounds hg_pos π0).2
         have hscale' :
-            split_dot π x =
-              (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
+            Int.realDotProduct π x =
+              (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x := by
           simpa [hgN] using hscale
         calc
           (π0 : ℝ) + 1 ≤ (gN : ℝ) * ((((π0 / (gN : ℤ) : ℤ) : ℝ) + 1)) :=
             hwindow_real_gN
-          _ ≤ (gN : ℝ) * split_dot (fun j : Fin n ↦ π j / (gN : ℤ)) x :=
+          _ ≤ (gN : ℝ) * Int.realDotProduct (fun j : Fin n ↦ π j / (gN : ℤ)) x :=
             hscaled_upper
-          _ = split_dot π x := by
+          _ = Int.realDotProduct π x := by
             simpa using hscale'.symm
     have hlower' :
         split_branch_lower
@@ -504,28 +484,6 @@ structure Split (I : Finset (Fin n)) where
   nonzero : π ≠ 0
   zero_on_continuous : ∀ j ∈ Iᶜ, π j = 0
 
-/-- The dot product with an integer normal commutes with affine interpolation. -/
-lemma split_dot_lineMap
-    (π : Fin n → ℤ)
-    (x y : Fin n → ℝ)
-    (t : ℝ) :
-    split_dot π ((1 - t) • x + t • y) =
-      (1 - t) * split_dot π x + t * split_dot π y := by
-  -- Expand the split functional coordinatewise and distribute across the affine combination.
-  rw [split_dot_eq_sum, split_dot_eq_sum, split_dot_eq_sum]
-  calc
-    ∑ j : Fin n, (π j : ℝ) * (((1 - t) • x + t • y) j)
-        = ∑ j : Fin n, ((1 - t) * ((π j : ℝ) * x j) + t * ((π j : ℝ) * y j)) := by
-            refine Finset.sum_congr rfl ?_
-            intro j hj
-            simp [Pi.add_apply, Pi.smul_apply]
-            ring
-    _ = (1 - t) * ∑ j : Fin n, (π j : ℝ) * x j +
-          t * ∑ j : Fin n, (π j : ℝ) * y j := by
-            rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
-    _ = (1 - t) * split_dot π x + t * split_dot π y := by
-          rw [split_dot_eq_sum, split_dot_eq_sum]
-
 namespace Split
 
 /-- The coefficients of a split are relatively prime on the integer-variable indices,
@@ -585,8 +543,8 @@ theorem coordinate_dot_eq
     (j : Fin n)
     (hj : j ∈ I)
     (x : Fin n → ℝ) :
-    split_dot (coordinate I j hj).π x = x j := by
-  rw [split_dot_eq_sum]
+    Int.realDotProduct (coordinate I j hj).π x = x j := by
+  rw [Int.realDotProduct_eq_sum]
   classical
   simp [coordinate, ofSupportedNormal]
 
@@ -627,9 +585,9 @@ theorem dot_lineMap {I : Finset (Fin n)}
     (s : Split I)
     (x y : Fin n → ℝ)
     (t : ℝ) :
-    split_dot s.π (AffineMap.lineMap x y t) =
-      (1 - t) * split_dot s.π x + t * split_dot s.π y := by
-  simpa only [AffineMap.lineMap_apply_module] using split_dot_lineMap s.π x y t
+    Int.realDotProduct s.π (AffineMap.lineMap x y t) =
+      (1 - t) * Int.realDotProduct s.π x + t * Int.realDotProduct s.π y := by
+  simpa only [AffineMap.lineMap_apply_module] using Int.realDotProduct_lineMap s.π x y t
 
 end Split
 
@@ -639,10 +597,10 @@ lemma splitDot_eq_sum_filterIntegerIndices
     (I : Finset (Fin n))
     (s : Split I)
     (x : Fin n → ℝ) :
-    split_dot s.π x = I.sum (fun j ↦ (s.π j : ℝ) * x j) := by
+    Int.realDotProduct s.π x = I.sum (fun j ↦ (s.π j : ℝ) * x j) := by
   -- Rewrite the dot product as the full finite sum, then show the complementary coordinates
   -- vanish because a split has zero coefficients on continuous variables.
-  rw [split_dot_eq_sum]
+  rw [Int.realDotProduct_eq_sum]
   calc
     ∑ j : Fin n, (s.π j : ℝ) * x j
         = I.sum (fun j ↦ (s.π j : ℝ) * x j) + Iᶜ.sum (fun j ↦ (s.π j : ℝ) * x j) := by
@@ -663,7 +621,7 @@ theorem split_dot_integral_of_integral_coordinates
     (s : Split I)
     {x : Fin n → ℝ}
     (hx : ∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ)) :
-    ∃ z : ℤ, split_dot s.π x = (z : ℝ) := by
+    ∃ z : ℤ, Int.realDotProduct s.π x = (z : ℝ) := by
   classical
   -- Sum the chosen witnesses over `I.attach` so each summand carries its membership proof.
   let zI : {j // j ∈ I} → ℤ := fun j ↦ Classical.choose (hx j.1 j.2)
@@ -759,7 +717,7 @@ lemma convex_split_polyhedron_lower_branch
   · -- The split-dot lower inequality is preserved by convex combinations.
     rw [hline, Split.dot_lineMap]
     have hsplit :
-        (1 - c) * split_dot s.π x + c * split_dot s.π y ≤
+        (1 - c) * Int.realDotProduct s.π x + c * Int.realDotProduct s.π y ≤
           (1 - c) * (s.π0 : ℝ) + c * (s.π0 : ℝ) := by
       exact add_le_add
         (mul_le_mul_of_nonneg_left hxlower (sub_nonneg.mpr (by linarith)))
@@ -790,7 +748,7 @@ lemma convex_split_polyhedron_upper_branch
     rw [hline, Split.dot_lineMap]
     have hsplit :
         (1 - c) * ((s.π0 : ℝ) + 1) + c * ((s.π0 : ℝ) + 1) ≤
-          (1 - c) * split_dot s.π x + c * split_dot s.π y := by
+          (1 - c) * Int.realDotProduct s.π x + c * Int.realDotProduct s.π y := by
       exact add_le_add
         (mul_le_mul_of_nonneg_left hxupper (sub_nonneg.mpr (by linarith)))
         (mul_le_mul_of_nonneg_left hyupper hc)
@@ -822,13 +780,13 @@ private theorem exists_branch_chord_of_mem_split_polyhedron
   have hxbar_not_lower : xbar ∉ L := by
     intro hx
     rcases (mem_split_strip_iff.mp hxbar_strip) with ⟨hgt, _⟩
-    have hlower : split_dot s.π xbar ≤ (s.π0 : ℝ) := by
+    have hlower : Int.realDotProduct s.π xbar ≤ (s.π0 : ℝ) := by
       simpa [L] using (mem_split_branch_lower_iff.mp hx).2
     linarith
   have hxbar_not_upper : xbar ∉ U := by
     intro hx
     rcases (mem_split_strip_iff.mp hxbar_strip) with ⟨_, hlt⟩
-    have hupper : (s.π0 : ℝ) + 1 ≤ split_dot s.π xbar := by
+    have hupper : (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π xbar := by
       simpa [U] using (mem_split_branch_upper_iff.mp hx).2
     linarith
   have hxbar_hull : xbar ∈ convexHull ℝ (L ∪ U) := by
@@ -939,7 +897,7 @@ private theorem upper_slack_bound_of_boundary_branch_pair
 
 /-- A point `xbar` of a split polyhedron in the open strip lies on a chord with feasible
 endpoints at split levels `π₀` and `π₀ + 1`. The weight on the upper endpoint is
-`split_dot s.π xbar - (s.π0 : ℝ)`. -/
+`Int.realDotProduct s.π xbar - (s.π0 : ℝ)`. -/
 lemma exists_boundary_chord_of_mem_split_polyhedron
     (A : Matrix (Fin m) (Fin n) ℝ)
     (b : Fin m → ℝ)
@@ -949,30 +907,30 @@ lemma exists_boundary_chord_of_mem_split_polyhedron
     (hxbar : xbar ∈ split_polyhedron A b s) :
     ∃ xlower xtilde : Fin n → ℝ,
       xlower ∈ split_branch_lower (primal_feasible_region A b) s.π s.π0 ∧
-      split_dot s.π xlower = (s.π0 : ℝ) ∧
+      Int.realDotProduct s.π xlower = (s.π0 : ℝ) ∧
       xtilde ∈ split_branch_upper (primal_feasible_region A b) s.π s.π0 ∧
-      split_dot s.π xtilde = (s.π0 : ℝ) + 1 ∧
+      Int.realDotProduct s.π xtilde = (s.π0 : ℝ) + 1 ∧
       xbar =
-        (1 - (split_dot s.π xbar - (s.π0 : ℝ))) • xlower +
-          (split_dot s.π xbar - (s.π0 : ℝ)) • xtilde := by
+        (1 - (Int.realDotProduct s.π xbar - (s.π0 : ℝ))) • xlower +
+          (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) • xtilde := by
   -- First extract a lower-to-upper chord from the split hull, then move its
   -- endpoints to the boundary levels `π₀` and `π₀ + 1` on the same line.
   rcases exists_branch_chord_of_mem_split_polyhedron A b s xbar hxbar_strip hxbar with
     ⟨xlower0, xupper0, t, hxlower0, hxupper0, ht, hxbar_line⟩
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let α : ℝ :=
-    ((s.π0 : ℝ) - split_dot s.π xlower0) /
-      (split_dot s.π xupper0 - split_dot s.π xlower0)
+    ((s.π0 : ℝ) - Int.realDotProduct s.π xlower0) /
+      (Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0)
   let β : ℝ :=
-    (((s.π0 : ℝ) + 1) - split_dot s.π xlower0) /
-      (split_dot s.π xupper0 - split_dot s.π xlower0)
+    (((s.π0 : ℝ) + 1) - Int.realDotProduct s.π xlower0) /
+      (Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0)
   let xlower : Fin n → ℝ := AffineMap.lineMap xlower0 xupper0 α
   let xtilde : Fin n → ℝ := AffineMap.lineMap xlower0 xupper0 β
   have hxlower0_poly : xlower0 ∈ primal_feasible_region A b := (mem_split_branch_lower_iff.mp hxlower0).1
   have hxupper0_poly : xupper0 ∈ primal_feasible_region A b := (mem_split_branch_upper_iff.mp hxupper0).1
-  have hxlower0_split : split_dot s.π xlower0 ≤ (s.π0 : ℝ) :=
+  have hxlower0_split : Int.realDotProduct s.π xlower0 ≤ (s.π0 : ℝ) :=
     (mem_split_branch_lower_iff.mp hxlower0).2
-  have hxupper0_split : (s.π0 : ℝ) + 1 ≤ split_dot s.π xupper0 :=
+  have hxupper0_split : (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π xupper0 :=
     (mem_split_branch_upper_iff.mp hxupper0).2
   have hδ_bounds : 0 < δ ∧ δ < 1 := by
     rcases mem_split_strip_iff.mp hxbar_strip with ⟨hleft, hright⟩
@@ -981,17 +939,17 @@ lemma exists_boundary_chord_of_mem_split_polyhedron
       linarith
     · dsimp [δ]
       linarith
-  have hden_pos : 0 < split_dot s.π xupper0 - split_dot s.π xlower0 := by
+  have hden_pos : 0 < Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0 := by
     linarith
-  have hden_ne : split_dot s.π xupper0 - split_dot s.π xlower0 ≠ 0 := ne_of_gt hden_pos
+  have hden_ne : Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0 ≠ 0 := ne_of_gt hden_pos
   have hα_nonneg : 0 ≤ α := by
     dsimp [α]
     exact div_nonneg (by linarith) hden_pos.le
   have hα_le_one : α ≤ 1 := by
     dsimp [α]
     have hnum_le :
-        (s.π0 : ℝ) - split_dot s.π xlower0 ≤
-          split_dot s.π xupper0 - split_dot s.π xlower0 := by
+        (s.π0 : ℝ) - Int.realDotProduct s.π xlower0 ≤
+          Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0 := by
       linarith
     exact (div_le_iff₀ hden_pos).2 (by simpa using hnum_le)
   have hβ_nonneg : 0 ≤ β := by
@@ -1000,8 +958,8 @@ lemma exists_boundary_chord_of_mem_split_polyhedron
   have hβ_le_one : β ≤ 1 := by
     dsimp [β]
     have hnum_le :
-        ((s.π0 : ℝ) + 1) - split_dot s.π xlower0 ≤
-          split_dot s.π xupper0 - split_dot s.π xlower0 := by
+        ((s.π0 : ℝ) + 1) - Int.realDotProduct s.π xlower0 ≤
+          Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0 := by
       linarith
     exact (div_le_iff₀ hden_pos).2 (by simpa using hnum_le)
   have hxlower_poly : xlower ∈ primal_feasible_region A b := by
@@ -1016,33 +974,33 @@ lemma exists_boundary_chord_of_mem_split_polyhedron
     simpa [AffineMap.lineMap_apply_module] using
       (convex_primal_feasible_region A b) hxlower0_poly hxupper0_poly
         (sub_nonneg.mpr hβ_le_one) hβ_nonneg (by linarith)
-  have hxlower_split_eq : split_dot s.π xlower = (s.π0 : ℝ) := by
+  have hxlower_split_eq : Int.realDotProduct s.π xlower = (s.π0 : ℝ) := by
     -- Evaluating the split functional along the chord fixes the lower boundary point at `π₀`.
     dsimp [xlower, α]
     rw [Split.dot_lineMap]
     field_simp [hden_ne]
     ring
-  have hxtilde_split_eq : split_dot s.π xtilde = (s.π0 : ℝ) + 1 := by
+  have hxtilde_split_eq : Int.realDotProduct s.π xtilde = (s.π0 : ℝ) + 1 := by
     -- The same one-dimensional normalization fixes the upper boundary point at `π₀ + 1`.
     dsimp [xtilde, β]
     rw [Split.dot_lineMap]
     field_simp [hden_ne]
     ring
   have hxbar_split_line :
-      split_dot s.π xbar =
-        (1 - t) * split_dot s.π xlower0 + t * split_dot s.π xupper0 := by
+      Int.realDotProduct s.π xbar =
+        (1 - t) * Int.realDotProduct s.π xlower0 + t * Int.realDotProduct s.π xupper0 := by
     simpa [hxbar_line] using Split.dot_lineMap s xlower0 xupper0 t
   have hδ_formula :
-      δ = t * (split_dot s.π xupper0 - split_dot s.π xlower0) +
-        (split_dot s.π xlower0 - (s.π0 : ℝ)) := by
+      δ = t * (Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0) +
+        (Int.realDotProduct s.π xlower0 - (s.π0 : ℝ)) := by
     dsimp [δ]
     rw [hxbar_split_line]
     ring
   have ht_formula : (1 - δ) * α + δ * β = t := by
     calc
       (1 - δ) * α + δ * β
-          = (((s.π0 : ℝ) - split_dot s.π xlower0) + δ) /
-              (split_dot s.π xupper0 - split_dot s.π xlower0) := by
+          = (((s.π0 : ℝ) - Int.realDotProduct s.π xlower0) + δ) /
+              (Int.realDotProduct s.π xupper0 - Int.realDotProduct s.π xlower0) := by
               dsimp [α, β]
               field_simp [hden_ne]
               ring
@@ -1083,8 +1041,8 @@ theorem mem_split_polyhedron_iff_exists_upper_point
     xbar ∈ split_polyhedron A b s ↔
       ∃ xtilde : Fin n → ℝ,
         xtilde ∈ split_branch_upper (primal_feasible_region A b) s.π s.π0 ∧
-          b - A *ᵥ xtilde ≤ (split_dot s.π xbar - (s.π0 : ℝ))⁻¹ • (b - A *ᵥ xbar) := by
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+          b - A *ᵥ xtilde ≤ (Int.realDotProduct s.π xbar - (s.π0 : ℝ))⁻¹ • (b - A *ᵥ xbar) := by
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   have hδ_pos : 0 < δ := by
     simpa [δ] using (mem_split_strip_iff.mp hxbar_strip).1
   have hδ_lt_one : δ < 1 := by
@@ -1113,15 +1071,15 @@ theorem mem_split_polyhedron_iff_exists_upper_point
       ring
     have hxbar_line : xbar = AffineMap.lineMap xlower xtilde δ := by
       simpa [AffineMap.lineMap_apply_module] using hxbar_repr
-    have hxtilde_split : (s.π0 : ℝ) + 1 ≤ split_dot s.π xtilde :=
+    have hxtilde_split : (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π xtilde :=
       (mem_split_branch_upper_iff.mp hxtilde).2
-    have hxbar_split_eq : split_dot s.π xbar = (s.π0 : ℝ) + δ := by
+    have hxbar_split_eq : Int.realDotProduct s.π xbar = (s.π0 : ℝ) + δ := by
       dsimp [δ]
       ring
     have hxbar_split_line :
-        split_dot s.π xbar = (1 - δ) * split_dot s.π xlower + δ * split_dot s.π xtilde := by
+        Int.realDotProduct s.π xbar = (1 - δ) * Int.realDotProduct s.π xlower + δ * Int.realDotProduct s.π xtilde := by
       simpa [hxbar_line] using Split.dot_lineMap s xlower xtilde δ
-    have hxlower_split : split_dot s.π xlower ≤ (s.π0 : ℝ) := by
+    have hxlower_split : Int.realDotProduct s.π xlower ≤ (s.π0 : ℝ) := by
       nlinarith [hxbar_split_line, hxtilde_split]
     have hslack_line :
         b - A *ᵥ xbar =
@@ -1320,20 +1278,11 @@ coming from a two-sided split of `P`. -/
       x ∈ P ∧ ∀ s : TwoSideSplit P, x ∈ split_hull P s.π s.π0 := by
   simp [two_side_split_closure]
 
-/-- Negating the split vector flips the sign of `split_dot`. -/
-lemma split_dot_neg
-    (π : Fin n → ℤ)
-    (x : Fin n → ℝ) :
-    split_dot (-π) x = -split_dot π x := by
-  -- Rewrite both dot products as finite sums and negate termwise.
-  rw [split_dot_eq_sum, split_dot_eq_sum]
-  simp
-
 private theorem split_branch_lower_neg_eq
     (P : Set (Fin n → ℝ)) (π : Fin n → ℤ) (π0 : ℤ) :
     split_branch_lower P (-π) (-π0 - 1) = split_branch_upper P π π0 := by
   ext x
-  rw [mem_split_branch_lower_iff, mem_split_branch_upper_iff, split_dot_neg]
+  rw [mem_split_branch_lower_iff, mem_split_branch_upper_iff, Int.realDotProduct_neg]
   push_cast
   constructor <;> rintro ⟨hx, h⟩ <;> exact ⟨hx, by linarith⟩
 
@@ -1341,7 +1290,7 @@ private theorem split_branch_upper_neg_eq
     (P : Set (Fin n → ℝ)) (π : Fin n → ℤ) (π0 : ℤ) :
     split_branch_upper P (-π) (-π0 - 1) = split_branch_lower P π π0 := by
   ext x
-  rw [mem_split_branch_upper_iff, mem_split_branch_lower_iff, split_dot_neg]
+  rw [mem_split_branch_upper_iff, mem_split_branch_lower_iff, Int.realDotProduct_neg]
   push_cast
   constructor <;> rintro ⟨hx, h⟩ <;> exact ⟨hx, by linarith⟩
 
@@ -1374,7 +1323,7 @@ lemma integral_split_value_mem_split_hull
     {π : Fin n → ℤ}
     {π0 m : ℤ}
     (hxP : x ∈ P)
-    (hxm : split_dot π x = (m : ℝ)) :
+    (hxm : Int.realDotProduct π x = (m : ℝ)) :
     x ∈ split_hull P π π0 := by
   -- The integer split value is either at most `π₀` or at least `π₀ + 1`, so `x` lies in one
   -- branch and hence in the convex hull of the branch union.
@@ -1383,13 +1332,13 @@ lemma integral_split_value_mem_split_hull
         split_branch_upper P π π0 := by
     by_cases hm : m ≤ π0
     · left
-      have hm' : split_dot π x ≤ (π0 : ℝ) := by
+      have hm' : Int.realDotProduct π x ≤ (π0 : ℝ) := by
         simpa [hxm] using hm
       exact (mem_split_branch_lower_iff).2 ⟨hxP, hm'⟩
     · right
       have hm' : π0 + 1 ≤ m := by
         omega
-      have hm'' : (π0 : ℝ) + 1 ≤ split_dot π x := by
+      have hm'' : (π0 : ℝ) + 1 ≤ Int.realDotProduct π x := by
         have hm''' : ((π0 + 1 : ℤ) : ℝ) ≤ (m : ℝ) := by
           exact_mod_cast hm'
         simpa [hxm] using hm'''
@@ -1482,14 +1431,6 @@ theorem IntegerCoordinateSet.mem_splitClosure_primal_feasible_region_iff
 
 open scoped IntegerVectorNotation
 
-/-- The split functional evaluates a translated ray affinely in its scalar parameter. -/
-lemma split_dot_apply_add_smul
-    (π : Fin n → ℤ)
-    (x r : Fin n → ℝ)
-    (a : ℝ) :
-    split_dot π (x + a • r) = split_dot π x + a * split_dot π r :=
-  _root_.integerDot_add_smul π x r a
-
 /-- The lower split branch of a convex set is convex. -/
 lemma convex_split_branch_lower
     (P : Set (Fin n → ℝ))
@@ -1503,11 +1444,11 @@ lemma convex_split_branch_lower
   refine (mem_split_branch_lower_iff).2 ⟨hP_convex hxP hyP ha hb hab, ?_⟩
   -- Rewrite the split functional on the affine combination and combine the branch inequalities.
   have hsplit :
-      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := by
-    rw [split_dot_apply_add_smul]
-    simp [split_dot, dotProduct_smul, smul_eq_mul]
+      Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := by
+    rw [Int.realDotProduct_add_smul]
+    simp [Int.realDotProduct, dotProduct_smul, smul_eq_mul]
   calc
-    split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := hsplit
+    Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := hsplit
     _ ≤ a * (π0 : ℝ) + b * (π0 : ℝ) := by
           gcongr
     _ = (π0 : ℝ) := by
@@ -1528,11 +1469,11 @@ lemma convex_split_branch_upper
   refine (mem_split_branch_upper_iff).2 ⟨hP_convex hxP hyP ha hb hab, ?_⟩
   -- Rewrite the split functional on the affine combination and combine the branch inequalities.
   have hsplit :
-      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := by
-    rw [split_dot_apply_add_smul]
-    simp [split_dot, dotProduct_smul, smul_eq_mul]
+      Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := by
+    rw [Int.realDotProduct_add_smul]
+    simp [Int.realDotProduct, dotProduct_smul, smul_eq_mul]
   calc
-    split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := hsplit
+    Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := hsplit
     _ ≥ a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) := by
           gcongr
     _ = (π0 : ℝ) + 1 := by
@@ -1545,11 +1486,11 @@ lemma split_dot_integral_of_mem_integerVectors
     (π : Fin n → ℤ)
     {x : Fin n → ℝ}
     (hx : x ∈ ℤ^n) :
-    ∃ k : ℤ, split_dot π x = (k : ℝ) := by
+    ∃ k : ℤ, Int.realDotProduct π x = (k : ℝ) := by
   -- Unpack the integer-vector witness and rewrite the split dot product as an integer sum.
   rcases mem_integerVectors_iff.mp hx with ⟨z, rfl⟩
   refine ⟨∑ j : Fin n, π j * z j, ?_⟩
-  rw [split_dot_eq_sum]
+  rw [Int.realDotProduct_eq_sum]
   simp [Int.cast_sum, Int.cast_mul]
 
 /-- The open split strip `π₀ < π x < π₀ + 1` contains no lattice point. -/
@@ -1606,7 +1547,7 @@ lemma subset_split_strip_of_disjoint_split_hull
     exact subset_convexHull ℝ _ (Or.inl hxLower)
   · -- Likewise, failing the upper-strip inequality would place `x` in the upper branch.
     by_contra hx_not_right
-    have hxUpperBound : (π0 : ℝ) + 1 ≤ split_dot π x := by
+    have hxUpperBound : (π0 : ℝ) + 1 ≤ Int.realDotProduct π x := by
       linarith
     have hxUpper : x ∈ split_branch_upper P π π0 := by
       exact (mem_split_branch_upper_iff).2 ⟨hxP, hxUpperBound⟩

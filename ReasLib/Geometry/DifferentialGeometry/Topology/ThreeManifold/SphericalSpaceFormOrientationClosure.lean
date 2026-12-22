@@ -22,7 +22,7 @@ universe u
 
 private abbrev W4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : W4) 1
-private local instance instFact : Fact (Module.finrank ℝ W4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 noncomputable def conjSphericalSpaceFormGroupSubgroup (G : SphericalSpaceFormGroup)
     (φ : W4 ≃ₗᵢ[ℝ] W4) : Subgroup (W4 ≃ₗᵢ[ℝ] W4) :=

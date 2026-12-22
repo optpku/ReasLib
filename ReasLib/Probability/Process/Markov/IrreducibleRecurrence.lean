@@ -118,7 +118,7 @@ theorem irreducibleMarkovChain_recurrent_or_transient
     IsRecurrentMarkovChain P X ∨ ∀ x : E, IsTransientState P X x := by
   classical
   -- Local instance justification (proof-local temporary data): countability is derived from this realization’s irreducibility for recurrence transport.
-  letI : Countable E := hirr.countable (κ := discreteMatrixKernel p)
+  let : Countable E := hirr.countable (κ := discreteMatrixKernel p)
   by_cases hE : IsEmpty E
   · left
     intro x
@@ -162,34 +162,12 @@ variable [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n
 include p P X
 
 omit [Nontrivial E] in
-/-- any one-step transition matrix realized by `X` is stochastic. -/
-private lemma stochasticMatrix_of_realization :
-    IsStochasticMatrix p := by
-  let hReal : IsMarkovProcessRealization
-      (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X := inferInstance
-  -- Local instance justification (defeq pin): the realization supplies a Markov kernel for this particular power at time one.
-  letI : IsMarkovKernel ((fun n : ℕ ↦ discreteMatrixKernel p ^ n) 1) :=
-    hReal.semigroup.isMarkovKernel 1
-  intro x
-  -- Proof comment: the time-`1` kernel of the realization is Markov, so its row at `x` has total
-  -- mass `1`; for the discrete matrix kernel that total mass is exactly `∑' y, p x y`.
-  calc
-    ∑' y : E, p x y = discreteMatrixKernel p x Set.univ := by
-      symm
-      rw [discreteMatrixKernel_univ]
-    _ = ((fun n : ℕ ↦ discreteMatrixKernel p ^ n) 1) x Set.univ := by
-      simp
-    _ = 1 := by
-      simpa using
-        (measure_univ :
-          ((fun n : ℕ ↦ discreteMatrixKernel p ^ n) 1) x Set.univ = 1)
-
 /-- an absorbing state's one-step row has zero off-diagonal entries. -/
 private lemma absorbingState_entry_eq_zero_offDiagonal
     {x y : E} (habs : IsAbsorbingState p x) (hy : y ≠ x) :
     p x y = 0 := by
   classical
-  have hp : IsStochasticMatrix p := stochasticMatrix_of_realization (p := p) (P := P) (X := X)
+  have hp : IsStochasticMatrix p := stochasticMatrix_of_markovProcessRealization (p := p) (P := P) (X := X)
   have hsplit :
       ∑' z : E, p x z = p x x + ∑' z : E, ite (z = x) 0 (p x z) :=
     ENNReal.tsum_eq_add_tsum_ite (f := fun z : E ↦ p x z) x
@@ -222,7 +200,7 @@ private lemma absorbingState_oneStepLaw_eq_dirac
     discreteMatrixKernel p x s = ∑' z : E, p x z * Measure.dirac z s := by
       rw [discreteMatrixKernel_apply, Measure.sum_apply _ hs]
       refine tsum_congr fun z ↦ ?_
-      simpa [smul_eq_mul] using (Measure.smul_apply (p x z) (Measure.dirac z) s)
+      simp [smul_eq_mul]
     _ = p x x * Measure.dirac x s + ∑' z : E, ite (z = x) 0 (p x z * Measure.dirac z s) := by
           exact ENNReal.tsum_eq_add_tsum_ite (f := fun z : E ↦ p x z * Measure.dirac z s) x
     _ = p x x * Measure.dirac x s + 0 := by

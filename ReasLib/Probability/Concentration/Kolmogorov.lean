@@ -17,6 +17,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.SpecificLimits.Dyadic
 
 /-!
 # Maximal inequalities for independent partial sums
@@ -180,6 +181,7 @@ private lemma measurable_absFirstHitPrefixPayload (k : ℕ) (t : ℝ) :
   exact Measurable.indicator (measurable_prefixVec k k)
     (measurableSet_absFirstHitPrefixSet k t)
 
+omit [MeasurableSpace Ω] in
 /-- The concrete one-sided first-hit payload factors through the first `k`
 coordinates. -/
 private lemma first_hit_payload_comp (X : ℕ → Ω → ℝ) {k : ℕ} (_hk : 1 ≤ k) (t c : ℝ) (ω : Ω) :
@@ -196,6 +198,7 @@ private lemma first_hit_payload_comp (X : ℕ → Ω → ℝ) {k : ℕ} (_hk : 1
     have hset : (fun i : Fin k ↦ X i ω) ∉ firstHitPrefixSet k t := mt hmem.mp hω
     simp [firstHitPrefixPayload, hset, hω]
 
+omit [MeasurableSpace Ω] in
 /-- The concrete absolute first-hit payload factors through the first `k`
 coordinates. -/
 private lemma abs_first_hit_payload_comp (X : ℕ → Ω → ℝ) {k : ℕ} (_hk : 1 ≤ k) (t : ℝ) (ω : Ω) :
@@ -284,18 +287,18 @@ private lemma first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasure P
     -- with the prefix tuple map.
     exact (measurable_firstHitPrefixPayload k t c).aemeasurable.comp_aemeasurable hPrefixTuple
   have hTail :
-      AEMeasurable (fun ω ↦ futureVecSum (n - k) (futureTuple ω)) P := by
+      AEMeasurable (fun ω ↦ (∑ i : Fin (n - k), futureTuple ω i)) P := by
     -- The tail block sum is likewise measurable on tuple space and therefore a.e.-measurable.
-    exact (measurable_futureVecSum (n - k)).aemeasurable.comp_aemeasurable hFutureTuple
+    exact (MeasureTheory.measurable_fin_sum_apply (n - k)).aemeasurable.comp_aemeasurable hFutureTuple
   have hIndep :
       IndepFun (fun ω ↦ firstHitPrefixPayload k t c (prefixTuple ω))
-        (fun ω ↦ futureVecSum (n - k) (futureTuple ω)) P := by
+        (fun ω ↦ (∑ i : Fin (n - k), futureTuple ω i)) P := by
     -- The raw tuple independence bridge applies directly to the concrete first-hit payload and
     -- future block sum.
     exact prefix_tuple_indep_future_tuple P X n k hk_le hX_indep hX_memLp
       (measurable_firstHitPrefixPayload k t c).aemeasurable
-      (measurable_futureVecSum (n - k)).aemeasurable
-  have hTailZero : ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P = 0 := by
+      (MeasureTheory.measurable_fin_sum_apply (n - k)).aemeasurable
+  have hTailZero : ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P = 0 := by
     have hnInt :
         Integrable (partialSum X n) P :=
       (partialSum_memLp_two P X (show n ≤ n by rfl) hX_memLp).integrable (by norm_num)
@@ -305,7 +308,7 @@ private lemma first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasure P
     -- Rewrite the future block sum as the terminal increment and use that both partial sums are
     -- centered.
     calc
-      ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P
+      ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P
         = ∫ ω, (partialSum X n ω - partialSum X k ω) ∂P := by
             refine integral_congr_ae ?_
             exact Filter.Eventually.of_forall (fun ω ↦ futureVecSum_eq_tail_increment X hk_le ω)
@@ -316,7 +319,7 @@ private lemma first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasure P
               partialSum_mean_zero P X hk_le hX_mean hX_memLp]
             ring
   have hRewrite :
-      (fun ω ↦ firstHitPrefixPayload k t c (prefixTuple ω) * futureVecSum (n - k) (futureTuple ω))
+      (fun ω ↦ firstHitPrefixPayload k t c (prefixTuple ω) * (∑ i : Fin (n - k), futureTuple ω i))
         =ᵐ[P]
       (fun ω ↦
         Set.indicator (firstHitEvent X t k) (fun ω ↦ partialSum X k ω + c) ω *
@@ -331,12 +334,12 @@ private lemma first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasure P
     ∫ ω,
       Set.indicator (firstHitEvent X t k) (fun ω ↦ partialSum X k ω + c) ω *
         (partialSum X n ω - partialSum X k ω) ∂P
-      = ∫ ω, firstHitPrefixPayload k t c (prefixTuple ω) * futureVecSum (n - k) (futureTuple ω) ∂P := by
+      = ∫ ω, firstHitPrefixPayload k t c (prefixTuple ω) * (∑ i : Fin (n - k), futureTuple ω i) ∂P := by
           symm
           exact integral_congr_ae hRewrite
     _ =
         (∫ ω, firstHitPrefixPayload k t c (prefixTuple ω) ∂P) *
-          ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P := by
+          ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P := by
             exact hIndep.integral_mul_eq_mul_integral hPayload.aestronglyMeasurable
               hTail.aestronglyMeasurable
     _ = 0 := by
@@ -372,17 +375,17 @@ private lemma abs_first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasu
     -- composing with the prefix tuple map.
     exact (measurable_absFirstHitPrefixPayload k t).aemeasurable.comp_aemeasurable hPrefixTuple
   have hTail :
-      AEMeasurable (fun ω ↦ futureVecSum (n - k) (futureTuple ω)) P := by
+      AEMeasurable (fun ω ↦ (∑ i : Fin (n - k), futureTuple ω i)) P := by
     -- The tail block sum is measurable on tuple space and therefore a.e.-measurable.
-    exact (measurable_futureVecSum (n - k)).aemeasurable.comp_aemeasurable hFutureTuple
+    exact (MeasureTheory.measurable_fin_sum_apply (n - k)).aemeasurable.comp_aemeasurable hFutureTuple
   have hIndep :
       IndepFun (fun ω ↦ absFirstHitPrefixPayload k t (prefixTuple ω))
-        (fun ω ↦ futureVecSum (n - k) (futureTuple ω)) P := by
+        (fun ω ↦ (∑ i : Fin (n - k), futureTuple ω i)) P := by
     -- Reuse the same raw tuple independence bridge for the absolute first-hit payload.
     exact prefix_tuple_indep_future_tuple P X n k hk_le hX_indep hX_memLp
       (measurable_absFirstHitPrefixPayload k t).aemeasurable
-      (measurable_futureVecSum (n - k)).aemeasurable
-  have hTailZero : ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P = 0 := by
+      (MeasureTheory.measurable_fin_sum_apply (n - k)).aemeasurable
+  have hTailZero : ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P = 0 := by
     have hnInt :
         Integrable (partialSum X n) P :=
       (partialSum_memLp_two P X (show n ≤ n by rfl) hX_memLp).integrable (by norm_num)
@@ -392,7 +395,7 @@ private lemma abs_first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasu
     -- Rewrite the future block sum as the terminal increment and use that both partial sums are
     -- centered.
     calc
-      ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P
+      ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P
         = ∫ ω, (partialSum X n ω - partialSum X k ω) ∂P := by
             refine integral_congr_ae ?_
             exact Filter.Eventually.of_forall (fun ω ↦ futureVecSum_eq_tail_increment X hk_le ω)
@@ -403,7 +406,7 @@ private lemma abs_first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasu
               partialSum_mean_zero P X hk_le hX_mean hX_memLp]
             ring
   have hRewrite :
-      (fun ω ↦ absFirstHitPrefixPayload k t (prefixTuple ω) * futureVecSum (n - k) (futureTuple ω))
+      (fun ω ↦ absFirstHitPrefixPayload k t (prefixTuple ω) * (∑ i : Fin (n - k), futureTuple ω i))
         =ᵐ[P]
       (fun ω ↦
         Set.indicator (absFirstHitEvent X t k) (fun ω ↦ partialSum X k ω) ω *
@@ -418,12 +421,12 @@ private lemma abs_first_hit_cross_term_zero (P : Measure Ω) [IsProbabilityMeasu
     ∫ ω,
       Set.indicator (absFirstHitEvent X t k) (fun ω ↦ partialSum X k ω) ω *
         (partialSum X n ω - partialSum X k ω) ∂P
-      = ∫ ω, absFirstHitPrefixPayload k t (prefixTuple ω) * futureVecSum (n - k) (futureTuple ω) ∂P := by
+      = ∫ ω, absFirstHitPrefixPayload k t (prefixTuple ω) * (∑ i : Fin (n - k), futureTuple ω i) ∂P := by
           symm
           exact integral_congr_ae hRewrite
     _ =
         (∫ ω, absFirstHitPrefixPayload k t (prefixTuple ω) ∂P) *
-          ∫ ω, futureVecSum (n - k) (futureTuple ω) ∂P := by
+          ∫ ω, (∑ i : Fin (n - k), futureTuple ω i) ∂P := by
             exact hIndep.integral_mul_eq_mul_integral hPayload.aestronglyMeasurable
               hTail.aestronglyMeasurable
     _ = 0 := by
@@ -1207,17 +1210,18 @@ lemma measurableSet_absFirstHitEvent (X : ℕ → Ω → ℝ) {n k : ℕ}
 /-- The tuple-space large future-increment event at level
 `2 * (t / 3)`. -/
 private def futureLargeIncrementSet (m : ℕ) (t : ℝ) : Set (Fin m → ℝ) :=
-  {z | 2 * (t / 3) ≤ |futureVecSum m z|}
+  {z | 2 * (t / 3) ≤ |∑ i : Fin m, z i|}
 
 /-- The tuple-space large future-increment event is measurable. -/
 private lemma measurableSet_futureLargeIncrementSet (m : ℕ) (t : ℝ) :
     MeasurableSet (futureLargeIncrementSet m t) := by
   -- this is the measurable threshold preimage of the future tuple sum.
   unfold futureLargeIncrementSet
-  have hAbs : Measurable (fun z ↦ |futureVecSum m z|) := by
-    simpa only [Real.norm_eq_abs] using (measurable_futureVecSum m).norm
+  have hAbs : Measurable (fun z : Fin m → ℝ ↦ |∑ i, z i|) := by
+    simpa only [Real.norm_eq_abs] using (MeasureTheory.measurable_fin_sum_apply m).norm
   exact measurableSet_le measurable_const hAbs
 
+omit [MeasurableSpace Ω] in
 /-- Evaluating the prefix tuple identifies the local first-hit event
 with the corresponding tuple-space preimage. -/
 private lemma preimage_absFirstHitPrefixSet_eq_absFirstHitEvent
@@ -1241,6 +1245,7 @@ private lemma preimage_absFirstHitPrefixSet_eq_absFirstHitEvent
       simpa [prefixVec_eq_partialSum X (le_trans hj'.2 (Nat.sub_le _ _)) ω] using hprev j hj
     · simpa [absFirstHitPrefixSet, prefixVec_eq_partialSum X (show k ≤ k by rfl) ω] using hkge
 
+omit [MeasurableSpace Ω] in
 /-- The future tuple identifies the tail-increment event with the
 corresponding tuple-space preimage. -/
 private lemma preimage_futureLargeIncrementSet_eq_tailIncrementEvent
@@ -1324,6 +1329,7 @@ private lemma measurable_futureToSuffix {n k : ℕ} (hk : k ≤ n) :
     (measurable_pi_apply (futureIndexEmbedding hk i) :
       Measurable fun z : futureIdx n k → ℝ ↦ z (futureIndexEmbedding hk i))
 
+omit [MeasurableSpace Ω] in
 /-- Reindexing the filtered past tuple recovers the raw prefix tuple. -/
 private lemma pastToPrefix_comp_pastCoord (X : ℕ → Ω → ℝ) {n k : ℕ} (hk : k ≤ n) (ω : Ω) :
     pastToPrefix hk (fun i : pastIdx n k ↦ X i ω) = fun i : Fin k ↦ X i ω := by
@@ -1331,6 +1337,7 @@ private lemma pastToPrefix_comp_pastCoord (X : ℕ → Ω → ℝ) {n k : ℕ} (
   funext i
   rfl
 
+omit [MeasurableSpace Ω] in
 /-- Reindexing the filtered future tuple recovers the raw suffix
 tuple. -/
 private lemma futureToSuffix_comp_futureCoord (X : ℕ → Ω → ℝ) {n k : ℕ} (hk : k ≤ n) (ω : Ω) :
@@ -1691,20 +1698,12 @@ private lemma partialSum_variance_le_sSup_mul
   rw [hsum_var]
   simpa [mul_comm] using hsum_le
 
-/-- The logarithm of a natural power of two, cast to the reals, is the exponent times the logarithm of two. -/
-private lemma dyadic_log_pow_eq
-    (k : ℕ) :
-    Real.log ((2 ^ k : ℕ) : ℝ) = (k : ℝ) * Real.log 2 := by
-  -- Proof comment: `Real.log_pow` applies directly once the dyadic natural power is cast to `ℝ`.
-  rw [Nat.cast_pow]
-  exact Real.log_pow (2 : ℝ) k
-
 /-- The logarithm at the upper endpoint of dyadic block `m` is `(m + 1) * log 2`. -/
 private lemma dyadic_log_eq
     (m : ℕ) :
     Real.log ((2 ^ (m + 1) : ℕ) : ℝ) = (m + 1 : ℝ) * Real.log 2 := by
   -- Proof comment: specialize the general dyadic logarithm identity to the shifted block index.
-  rw [dyadic_log_pow_eq]
+  rw [Real.log_natCast_two_pow]
   norm_num
 
 /-- At the upper dyadic endpoint, the squared normalization times `δ ^ 2` factors as
@@ -1816,7 +1815,7 @@ private lemma dyadic_scale_le_block_scale
       linarith
     have hlog_lower : (m : ℝ) * Real.log 2 ≤ Real.log (n + 1 : ℝ) := by
       -- Proof comment: the lower dyadic endpoint lies below `n + 1`, so its logarithm does too.
-      rw [← dyadic_log_pow_eq m]
+      rw [← Real.log_natCast_two_pow m]
       exact Real.log_le_log (by positivity) (by exact_mod_cast h_lower)
     rw [dyadic_log_eq]
     calc
@@ -1900,7 +1899,7 @@ theorem ae_limsup_partialSum_div_sqrt_log_eq_zero
     absHitEvent X (2 ^ (m + 1)) (δ * Ldyadic (2 ^ (m + 1)))
   have hV_nonneg : 0 ≤ V := by
     have hvar0_nonneg : 0 ≤ Var[X 0; P] := by
-      simpa using variance_nonneg (X 0) P
+      simp
     exact hvar0_nonneg.trans <| by
       simpa [V] using
         (le_csSup hX_var_bdd (Set.mem_range_self 0) : Var[X 0; P] ≤

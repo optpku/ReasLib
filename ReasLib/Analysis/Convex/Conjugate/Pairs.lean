@@ -77,7 +77,7 @@ private lemma generalizedFenchelPairs_exists_fst_ne_top_of_isMin (n : Nat) (p : 
   classical
   rcases p with ⟨⟨f, g⟩, hp⟩
   by_contra h
-  push_neg at h
+  push Not at h
   have hf_top : ∀ x : Fin n → Real, f x = (⊤ : EReal) := h
   have hg_ne_bot :
       ∀ y : Fin n → Real, g y ≠ (⊥ : EReal) :=
@@ -162,7 +162,7 @@ private lemma generalizedFenchelPairs_exists_snd_ne_top_of_isMin (n : Nat) (p : 
   classical
   rcases p with ⟨⟨f, g⟩, hp⟩
   by_contra h
-  push_neg at h
+  push Not at h
   have hg_top : ∀ y : Fin n → Real, g y = (⊤ : EReal) := h
   have hf_ne_bot :
       ∀ x : Fin n → Real, f x ≠ (⊥ : EReal) :=

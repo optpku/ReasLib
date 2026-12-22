@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Look up replacement imports or historical declaration locations in this checkout."""
+"""Look up replacement imports, changed public names or historical declaration locations."""
 import argparse
 import csv
 import os
@@ -31,9 +31,10 @@ def module_name(value):
 
 def source(name):
     path = Path(*name.split(".")).with_suffix(".lean")
-    if name.split(".")[0] == "Mathlib":
-        return ROOT / ".lake" / "packages" / "mathlib" / path
-    if name.startswith("Init."):
+    package = name.split(".")[0]
+    if package in {"Mathlib", "Batteries"}:
+        return ROOT / ".lake" / "packages" / package.lower() / path
+    if package in {"Init", "Lean", "Std"}:
         # Some tags refer to Lean itself. Look up the pinned source without starting Lean.
         elan = Path(os.environ.get("ELAN_HOME", Path.home() / ".elan"))
         version = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -118,6 +119,30 @@ def comment_references(name):
     return 1
 
 
+def declaration_changes():
+    """Include argument updates on declarations that kept their names."""
+    yield from rows("CanonicalDeclarations.tsv")
+    for row in rows("DeclarationArguments.tsv"):
+        yield dict(previous_name=row["name"], previous_module=row["module"],
+                   current_name=row["name"], current_module=row["module"],
+                   change="arguments", arguments=row["arguments"])
+
+
+def declaration(name, module=None):
+    """Resolve a fully qualified old name and report argument changes if recorded."""
+    found = False
+    for row in declaration_changes():
+        if row["previous_name"] != name or (module and module != row["previous_module"]):
+            continue
+        print(source(row["current_module"]), row["current_module"], row["current_name"],
+              row["change"], row["arguments"], row["previous_module"], sep="\t")
+        found = True
+    if found:
+        return 0
+    print(f"No public declaration change recorded for {name}", file=sys.stderr)
+    return 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("module", nargs="?", type=module_name, help="ReasLib or StacksCore module name or .lean path")
@@ -127,7 +152,10 @@ def main():
     mode.add_argument("--origins", action="store_true", help="show historical declarations and their current locations")
     mode.add_argument("--references", action="store_true", help="list Stacks links cited in a retired module's comments")
     mode.add_argument("--tag", metavar="TAG", help="show the location, Lean name and registration file for a StacksCore tag")
+    mode.add_argument("--declaration", metavar="NAME", help="look up a changed public Lean name, optionally in its old module")
     args = parser.parse_args()
+    if args.declaration is not None:
+        return declaration(args.declaration, args.module)
     if args.tag is not None:
         if args.module is not None:
             parser.error("--tag takes a tag alone")
@@ -135,7 +163,7 @@ def main():
             parser.error("expected a four-character Stacks tag such as 000C")
         return stacks_tag(args.tag.upper())
     if args.module is None:
-        parser.error("specify a module, a source path or --tag TAG")
+        parser.error("specify a module, a source path, --declaration NAME or --tag TAG")
     if args.module.split(".")[0] == "StacksCore":
         if not args.paths:
             parser.error("use --paths to find adapted StacksCore results. Names and signatures can change")
@@ -149,6 +177,12 @@ def main():
                 continue
             where = source(row["current_module"])
             print(f"{where}:{row['line']}", row["old_name"], row["current_name"], row["change"], sep="\t")
+            found = True
+        for row in declaration_changes():
+            if row["previous_module"] != args.module:
+                continue
+            where = source(row["current_module"])
+            print(where, row["previous_name"], row["current_name"], row["change"], sep="\t")
             found = True
         if not found and not print_prior_source(args.module):
             print("No declaration history recorded for this path. Omit --origins to look up imports.", file=sys.stderr)

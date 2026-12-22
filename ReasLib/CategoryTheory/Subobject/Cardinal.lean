@@ -59,7 +59,7 @@ subobject. -/
 theorem exists_obj_pullback_obj_eq_of_epi {X Y : C} (f : X ⟶ Y) [Epi f]
     (P : Subobject Y) :
     (Subobject.exists f).obj ((Subobject.pullback f).obj P) = P := by
-  haveI : Epi (pullbackπ f P) :=
+  have : Epi (pullbackπ f P) :=
     Abelian.epi_fst_of_isLimit P.arrow f (Subobject.isPullback f P).isLimit
   let F : StrongEpiMonoFactorisation (((Subobject.pullback f).obj P).arrow ≫ f) :=
     { I := (P : C)

@@ -13,6 +13,7 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.RingedSpace.Module.OpensRingedSite.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
+import all ReasLib.AlgebraicGeometry.Scheme.Module.FiniteLocallyFree.Affine
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalGeneration
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Quasicoherent.Pullback
 
@@ -32,37 +33,6 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
-
-/-- The affine chart map identifies its top-open global-functions isomorphism with the
-canonical global-functions isomorphism of an affine scheme. -/
-private lemma fromSpecGammaIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
-    let g := U.2.fromSpec
-    letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
-    let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
-      g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
-    (g.appIso ⊤).symm ≪≫ X.presheaf.mapIso (eqToIso hImage).symm.op =
-      Scheme.ΓSpecIso Γ(X, U) := by
-  dsimp only
-  let g := U.2.fromSpec
-  letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
-  let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
-    g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
-  apply Iso.ext
-  rw [← cancel_mono (Scheme.ΓSpecIso Γ(X, U)).inv]
-  simp only [Iso.trans_hom, Category.assoc, Iso.hom_inv_id]
-  let q := (Spec Γ(X, U)).presheaf.map (eqToHom U.2.fromSpec_preimage_self).op
-  letI : IsIso q := by
-    dsimp only [q]
-    infer_instance
-  rw [← cancel_mono q, Category.id_comp]
-  simp only [Category.assoc]
-  rw [← U.2.fromSpec_app_self]
-  simp only [Iso.symm_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.inv]
-  change (g.appIso ⊤).inv ≫ X.presheaf.map (eqToHom hImage.symm).op ≫
-    g.app U.1 = q
-  rw [g.naturality]
-  rw [Scheme.Hom.appIso_inv_app_assoc]
-  rw [← Functor.map_comp] <;> rfl
 
 /-- On an affine open, the global sections of a module sheaf agree with the global sections
 of its restriction to the associated affine scheme. -/

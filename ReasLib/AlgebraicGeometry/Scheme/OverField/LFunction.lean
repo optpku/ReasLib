@@ -82,7 +82,7 @@ private theorem finite_bounded_maximalIdeals_of_quotient
     simpa only [f, Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective,
       ← RingHom.ker_eq_comap_bot, Ideal.mk_ker, sup_eq_left.mpr (hI m),
       sup_eq_left.mpr (hI m')] using hmap
-  letI : Finite S := Finite.of_injective f hf
+  let : Finite S := Finite.of_injective f hf
   exact Set.toFinite S
 
 private theorem finite_bounded_maximalIdeals_of_integral_quotient
@@ -91,8 +91,8 @@ private theorem finite_bounded_maximalIdeals_of_integral_quotient
     [Algebra.IsIntegral k (A ⧸ I)]
     (S : Set {m : Ideal A // m.IsMaximal})
     (hI : ∀ m : S, I ≤ (m.1 : Ideal A)) : S.Finite := by
-  letI : Module.Finite k (A ⧸ I) := Algebra.IsIntegral.finite
-  letI : Finite (A ⧸ I) := Module.finite_of_finite k
+  let : Module.Finite k (A ⧸ I) := Algebra.IsIntegral.finite
+  let : Finite (A ⧸ I) := Module.finite_of_finite k
   exact finite_bounded_maximalIdeals_of_quotient A I S hI
 
 private def frobeniusIdeal (k A : Type*) [CommRing A] [Fintype k] (n : ℕ) : Ideal A :=
@@ -139,11 +139,11 @@ private theorem frobeniusIdeal_le_maximal_of_finite_residue
     (hpos : 0 < Module.finrank k (A ⧸ m))
     (hle : Module.finrank k (A ⧸ m) ≤ n) :
     frobeniusIdeal k A n ≤ m := by
-  letI : Module.Finite k (A ⧸ m) := hfinite
-  letI : Finite (A ⧸ m) := Module.finite_of_finite k
-  letI : Fintype (A ⧸ m) := Fintype.ofFinite _
-  letI : m.IsMaximal := hm
-  letI : Field (A ⧸ m) := Ideal.Quotient.field m
+  let : Module.Finite k (A ⧸ m) := hfinite
+  let : Finite (A ⧸ m) := Module.finite_of_finite k
+  let : Fintype (A ⧸ m) := Fintype.ofFinite _
+  let : m.IsMaximal := hm
+  let : Field (A ⧸ m) := Ideal.Quotient.field m
   let φ : A →ₐ[k] (A ⧸ m) := Ideal.Quotient.mkₐ k m
   apply Ideal.span_le.2
   rintro _ ⟨a, rfl⟩
@@ -160,7 +160,7 @@ private theorem finite_bounded_maximalIdeals_of_frobenius
     (hpos : ∀ m : S, 0 < Module.finrank k (A ⧸ (m.1 : Ideal A)))
     (hle : ∀ m : S, Module.finrank k (A ⧸ (m.1 : Ideal A)) ≤ n) :
     S.Finite := by
-  letI : Algebra.IsIntegral k (A ⧸ frobeniusIdeal k A n) :=
+  let : Algebra.IsIntegral k (A ⧸ frobeniusIdeal k A n) :=
     algebra_isIntegral_quotient_frobenius k A n
   apply finite_bounded_maximalIdeals_of_integral_quotient k A
     (frobeniusIdeal k A n) S
@@ -177,17 +177,18 @@ private theorem finite_maximalIdeals_finrankLE
       Module.finrank k (A ⧸ (m : Ideal A)) ≤ n} : Set _).Finite := by
   apply finite_bounded_maximalIdeals_of_frobenius k A n
   · intro m
-    letI : (m.1 : Ideal A).IsMaximal := m.1.2
-    letI : Field (A ⧸ (m.1 : Ideal A)) := Ideal.Quotient.field _
+    let : (m.1 : Ideal A).IsMaximal := m.1.2
+    let : Field (A ⧸ (m.1 : Ideal A)) := Ideal.Quotient.field _
     exact finite_of_finite_type_of_isJacobsonRing k (A ⧸ (m.1 : Ideal A))
   · intro m
-    letI : (m.1 : Ideal A).IsMaximal := m.1.2
-    letI : Field (A ⧸ (m.1 : Ideal A)) := Ideal.Quotient.field _
-    letI : Module.Finite k (A ⧸ (m.1 : Ideal A)) :=
+    let : (m.1 : Ideal A).IsMaximal := m.1.2
+    let : Field (A ⧸ (m.1 : Ideal A)) := Ideal.Quotient.field _
+    let : Module.Finite k (A ⧸ (m.1 : Ideal A)) :=
       finite_of_finite_type_of_isJacobsonRing k (A ⧸ (m.1 : Ideal A))
     exact Module.finrank_pos
   · exact fun m => m.2
 
+omit [Fintype k] in
 /-- Exact degree transport along an affine open immersion.  Over a finite
 field this can be proved from cardinalities of the canonical residue-field
 isomorphisms, without choosing embeddings in a common extension. -/
@@ -198,11 +199,11 @@ private theorem residueDegree_eq_finrank_quotient
     (y : Spec A) (hy : y.asIdeal.IsMaximal) :
     X.hom.residueDegree (f y) = Module.finrank k (A ⧸ y.asIdeal) := by
   classical
-  letI : y.asIdeal.IsMaximal := hy
-  letI : Field (A ⧸ y.asIdeal) := Ideal.Quotient.field _
-  letI : Module.Finite k (A ⧸ y.asIdeal) :=
+  let : y.asIdeal.IsMaximal := hy
+  let : Field (A ⧸ y.asIdeal) := Ideal.Quotient.field _
+  let : Module.Finite k (A ⧸ y.asIdeal) :=
     finite_of_finite_type_of_isJacobsonRing k (A ⧸ y.asIdeal)
-  letI : Finite (A ⧸ y.asIdeal) := Module.finite_of_finite k
+  let : Finite (A ⧸ y.asIdeal) := Module.finite_of_finite k
   let K₀ := (Spec (CommRingCat.of k)).residueField (X.hom (f y))
   let K₁ := X.left.residueField (f y)
   let e₀ : k ≃+* K₀ :=
@@ -212,12 +213,12 @@ private theorem residueDegree_eq_finrank_quotient
       (Ideal.bijective_algebraMap_quotient_residueField y.asIdeal)).trans
         (Spec.residueFieldIso A y).commRingCatIsoToRingEquiv.symm).trans
           (asIso (f.residueFieldMap y)).commRingCatIsoToRingEquiv.symm
-  letI : Finite K₀ := Finite.of_equiv k e₀.toEquiv
-  letI : Finite K₁ := Finite.of_equiv (A ⧸ y.asIdeal) e₁.toEquiv
-  letI : Fintype K₀ := Fintype.ofFinite _
-  letI : Fintype K₁ := Fintype.ofFinite _
-  letI : Fintype (A ⧸ y.asIdeal) := Fintype.ofFinite _
-  letI : Algebra K₀ K₁ := (X.hom.residueFieldMap (f y)).hom.toAlgebra
+  let : Finite K₀ := Finite.of_equiv k e₀.toEquiv
+  let : Finite K₁ := Finite.of_equiv (A ⧸ y.asIdeal) e₁.toEquiv
+  let : Fintype K₀ := Fintype.ofFinite _
+  let : Fintype K₁ := Fintype.ofFinite _
+  let : Fintype (A ⧸ y.asIdeal) := Fintype.ofFinite _
+  let : Algebra K₀ K₁ := (X.hom.residueFieldMap (f y)).hom.toAlgebra
   change Module.finrank K₀ K₁ = Module.finrank k (A ⧸ y.asIdeal)
   apply Nat.pow_right_injective (Nat.succ_le_of_lt (Fintype.one_lt_card (α := k)))
   calc
@@ -229,6 +230,7 @@ private theorem residueDegree_eq_finrank_quotient
     _ = Fintype.card k ^ Module.finrank k (A ⧸ y.asIdeal) :=
       Module.card_eq_pow_finrank (K := k) (V := A ⧸ y.asIdeal)
 
+omit [Fintype k] in
 /-- Bounded closed points lying in a single affine chart form a finite set.
 The injection remembers the actual prime ideal, rather than a choice of a
 residue-field embedding. -/
@@ -238,8 +240,8 @@ private theorem finite_closedPoints_in_affine_chart
     Finite {y : Spec A // IsClosed {f y} ∧ X.hom.residueDegree (f y) ≤ n} := by
   classical
   let φ := Spec.preimage (f ≫ X.hom)
-  letI : Algebra k A := φ.hom.toAlgebra
-  letI : Algebra.FiniteType k A := by
+  let : Algebra k A := φ.hom.toAlgebra
+  let : Algebra.FiniteType k A := by
     change φ.hom.FiniteType
     apply (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType) (φ := φ)).mp
     change LocallyOfFiniteType (Spec.map (Spec.preimage (f ≫ X.hom)))
@@ -248,7 +250,7 @@ private theorem finite_closedPoints_in_affine_chart
   let S : Set {m : Ideal A // m.IsMaximal} :=
     {m | Module.finrank k (A ⧸ (m : Ideal A)) ≤ n}
   have hS : S.Finite := finite_maximalIdeals_finrankLE k A n
-  letI : Finite S := hS
+  let : Finite S := hS
   have hm (y : {y : Spec A // IsClosed {f y} ∧ X.hom.residueDegree (f y) ≤ n}) :
       y.1.asIdeal.IsMaximal := by
     apply (PrimeSpectrum.isClosed_singleton_iff_isMaximal y.1).mp
@@ -270,14 +272,14 @@ instance finite_closedPoints_residueDegreeLE [Fintype k] (X : SchemeOverField k)
     [Scheme.Hom.FiniteType X.hom] (n : ℕ) :
     Finite {x : closedPoints X.left // X.hom.residueDegree x.1 ≤ n} := by
   classical
-  letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
   let 𝒰 := X.left.affineCover.finiteSubcover
   let A (i : 𝒰.I₀) := Γ(𝒰.X i, ⊤)
   let f (i : 𝒰.I₀) : Spec (A i) ⟶ X.left := (𝒰.X i).isoSpec.inv ≫ 𝒰.f i
   let T (i : 𝒰.I₀) :=
     {y : Spec (A i) // IsClosed {f i y} ∧ X.hom.residueDegree (f i y) ≤ n}
-  letI (i : 𝒰.I₀) : IsOpenImmersion (f i) := by dsimp [f]; infer_instance
-  letI (i : 𝒰.I₀) : Finite (T i) := finite_closedPoints_in_affine_chart X (A i) (f i) n
+  let (i : 𝒰.I₀) : IsOpenImmersion (f i) := by dsimp [f]; infer_instance
+  let (i : 𝒰.I₀) : Finite (T i) := finite_closedPoints_in_affine_chart X (A i) (f i) n
   let g : (Σ i : 𝒰.I₀, T i) →
       {x : closedPoints X.left // X.hom.residueDegree x.1 ≤ n} :=
     fun ⟨i, y⟩ => ⟨⟨f i y.1, y.2.1⟩, y.2.2⟩

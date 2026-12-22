@@ -39,4 +39,14 @@ instance hasDerivedCategory (A : Type uA) [Ring A] :
     HasDerivedCategory.{max (w + 1) uA} (ModuleCat.{w} A) :=
   HasDerivedCategory.standard (ModuleCat.{w} A)
 
+/-- The homotopy category of cochain complexes of modules in the universe
+of the coefficient ring. -/
+abbrev alignedHomotopyCategory (A : Type uA) [CommRing A] :=
+  HomotopyCategory (ModuleCat.{uA} A) (ComplexShape.up ℤ)
+
+/-- The derived category of modules in the universe of the coefficient ring.
+The aligned choice is used for relative diagrams and tensor products. -/
+abbrev alignedDerivedCategory (A : Type uA) [CommRing A] :=
+  DerivedCategory (ModuleCat.{uA} A)
+
 end ModuleCat

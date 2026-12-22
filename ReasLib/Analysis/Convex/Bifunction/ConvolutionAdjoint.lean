@@ -53,14 +53,13 @@ theorem effectiveDomain_neg_sliceConjugate {m n : ℕ}
       bifunctionDom F := by
   ext u
   simp only [effectiveDomain_eq, Set.mem_ofPred_eq, Set.mem_univ, true_and, bifunctionDom]
-  change -fenchelConjugate (F u) xStar < ⊤ ↔ _
   rw [neg_sliceConjugate_eq_iInf, iInf_lt_iff]
   apply exists_congr
   intro x
   cases h : F u x with
-  | bot => simp [h]
-  | top => simp [h]
-  | coe r => simp [h, ← EReal.coe_sub]
+  | bot => simp
+  | top => simp
+  | coe r => simp [← EReal.coe_sub]
 
 /-- For a jointly convex bifunction that avoids bottom, the negative of the slice
 Fenchel conjugate at a fixed dual decision vector is convex in the parameter. -/
@@ -179,7 +178,7 @@ theorem adjointCoord_infimalConvolution {m n : Nat}
             properConvex_neg_sliceConjugate_of_ne_bot F₂ hconv₂ xStar
               (by simpa [g₂] using hne₂)
         exact concaveConjugate_add_eq_supConvolution g₁ g₂ hf₁ hf₂ hri' uStar
-      · push_neg at hne₂
+      · push Not at hne₂
         rcases hri' with ⟨u₀, hu₁, hu₂⟩
         have himproper₂ :
             ImproperConvexFunctionOn (Set.univ : Set (Fin m → ℝ)) (fun u => -g₂ u) := by
@@ -216,7 +215,7 @@ theorem adjointCoord_infimalConvolution {m n : Nat}
           concaveConjugate_ne_top_of_value_ne_bot g₁ u₀ hg₁NeBot (uStar - v)
         rw [hrightBot]
         exact EReal.concaveAdd_bot_right_of_ne_top _ hleftNeTop
-    · push_neg at hne₁
+    · push Not at hne₁
       rcases hri' with ⟨u₀, hu₁, hu₂⟩
       have himproper₁ :
           ImproperConvexFunctionOn (Set.univ : Set (Fin m → ℝ)) (fun u => -g₁ u) := by

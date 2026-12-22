@@ -33,7 +33,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
 
-private theorem liminf_add_tendsto
+protected theorem Internal.liminf_add_tendsto
     {q r : ℕ → ℝ} {q₀ r₀ : ℝ}
     (hq : q₀ ≤ liminf q atTop)
     (hq_lo : IsBoundedUnder (· ≥ ·) atTop q)
@@ -48,7 +48,7 @@ private theorem liminf_add_tendsto
         exact le_liminf_add hq_lo hq_hi
           hr.isBoundedUnder_ge hr.isCoboundedUnder_ge
 
-private theorem sum_liminf_le
+protected theorem Internal.sum_liminf_le
     {ι : Type*} (s : Finset ι) (q : ι → ℕ → ℝ)
     (hlo : ∀ i ∈ s, IsBoundedUnder (· ≥ ·) atTop (q i))
     (hhi : ∀ i ∈ s, IsBoundedUnder (· ≤ ·) atTop (q i)) :
@@ -229,7 +229,7 @@ theorem lRegularizedAction_lim_compact
     filter_upwards [hA, hB] with n hn hpn
     rw [hsplit n] at hn
     linarith
-  have hsum := liminf_add_tendsto hkin hkin_lo hkin_hi hpot
+  have hsum := Internal.liminf_add_tendsto hkin hkin_lo hkin_hi hpot
   have hseq : (fun n ↦ kin n + pot n) =
       (fun n ↦ lRegularizedAction S T (alpha n) a b) := by
     funext n
@@ -600,7 +600,7 @@ theorem lRegularizedAction_fin_compact
       funext n
       simp only [Finset.sum_apply]
     rw [← hsumfun]
-    simpa using sum_liminf_le (Finset.univ : Finset (Fin m)) q hlo hhi
+    simpa using Internal.sum_liminf_le (Finset.univ : Finset (Fin m)) q hlo hhi
   calc
     (∑ i : Fin m, (
       (∫ r in (0 : Real)..partitionIntervalLength t i, (1 / 2 : Real) * inner Real

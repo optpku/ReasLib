@@ -8,6 +8,8 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Selectors
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming s → scale, K → width, ε → epsilon
+
 namespace Alternating.Memory
 open scoped BigOperators
 

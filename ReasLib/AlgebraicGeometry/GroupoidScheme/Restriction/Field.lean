@@ -50,7 +50,7 @@ abbrev fieldRestriction {S : Scheme.{u}} (G : GroupoidScheme S) {k k' : Type u}
 private lemma fieldExtensionFaithfullyFlat {k k' : Type u} [Field k] [Field k']
     (ι : k →+* k') : ι.FaithfullyFlat := by
   -- Local instance justification (noncanonical choice): this proof temporarily presents the explicit field homomorphism ι as its induced algebra structure.
-  letI : Algebra k k' := ι.toAlgebra
+  let : Algebra k k' := ι.toAlgebra
   rw [← ι.algebraMap_toAlgebra, RingHom.faithfullyFlat_algebraMap_iff]
   infer_instance
 
@@ -59,7 +59,7 @@ private lemma surjectiveOfSectionToSpecField {k : Type u} [Field k] {X : Scheme.
     (he : e ≫ f = 𝟙 _) : Surjective f := by
   let _ := he
   -- Local instance justification (proof-local temporary data): the section supplies this point solely for the proof of surjectivity onto the field spectrum.
-  letI : Nonempty X := ⟨e default⟩
+  let : Nonempty X := ⟨e default⟩
   simpa using (inferInstance : Surjective f)
 
 private lemma flatToSpecField {k : Type u} [Field k] {X : Scheme.{u}}

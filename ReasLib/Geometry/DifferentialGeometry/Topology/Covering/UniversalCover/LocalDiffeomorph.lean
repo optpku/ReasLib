@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.Covering.Smooth.Manifold
+import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 
 open Set Function Filter
 open scoped Topology ContDiff Manifold
@@ -28,46 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-  [ConnectedSpace M] in
-private theorem proj_deriv_id
-    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
-    HasMFDerivAt I I
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-      x' (ContinuousLinearMap.id ℝ E) := by
-  refine ⟨(proj_contMDiff (I := I) (M := M)).continuous.continuousAt, ?_⟩
-  have hEq :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-        =ᶠ[𝓝[range I] (extChartAt I x' x')] (id : E → E) := by
-    have hmem : (extChartAt I x').target ∈ 𝓝[range I] (extChartAt I x' x') :=
-      extChartAt_target_mem_nhdsWithin x'
-    refine Filter.eventuallyEq_of_mem hmem ?_
-    intro y hy
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm y)) = y
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x'
-        ((extChartAt I x').symm y)).symm
-    rw [hproj]
-    exact (extChartAt I x').right_inv hy
-  have hId : HasFDerivWithinAt (id : E → E) (ContinuousLinearMap.id ℝ E)
-      (range I) (extChartAt I x' x') :=
-    (hasFDerivAt_id _).hasFDerivWithinAt
-  have hx0 :
-      writtenInExtChartAt I I x'
-          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-          (extChartAt I x' x') =
-        (id : E → E) (extChartAt I x' x') := by
-    change extChartAt I (proj (X := M) x')
-        (proj (X := M) ((extChartAt I x').symm (extChartAt I x' x'))) =
-      extChartAt I x' x'
-    have hproj :=
-      (extChartAt_proj_eq (I := I) (M := M) x'
-        ((extChartAt I x').symm (extChartAt I x' x'))).symm
-    rw [hproj, extChartAt_to_inv]
-  exact hId.congr_of_eventuallyEq hEq hx0
-
 omit [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem proj_localDiffeo :
     IsLocalDiffeomorph I I ∞
@@ -76,7 +37,7 @@ theorem proj_localDiffeo :
   refine DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty isOpen_univ
     (proj_contMDiff (I := I) (M := M)).contMDiffOn ?_
   intro x _
-  have hderiv := (proj_deriv_id (I := I) (M := M) x).2
+  have hderiv := (hasMFDerivAt_proj (I := I) (M := M) x).2
   rw [ModelWithCorners.Boundaryless.range_eq_univ] at hderiv
   have hat :
       HasFDerivAt
@@ -88,6 +49,16 @@ theorem proj_localDiffeo :
   change (ContinuousLinearMap.id ℝ E).IsInvertible
   exact ContinuousLinearMap.isInvertible_equiv
     (f := ContinuousLinearEquiv.refl ℝ E)
+
+variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+  {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+
+omit [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
+/-- A smooth parametrization of the universal cover projects to a local diffeomorphism. -/
+theorem proj_comp_localDiffeo (e : N ≃ₘ⟮J, I⟯ UniversalCover M) :
+    IsLocalDiffeomorph J I ∞ (fun x : N => proj (e x)) :=
+  isLocalDiffeomorph_comp (proj_localDiffeo (I := I) (M := M)) e.isLocalDiffeomorph
 
 end UniversalCover
 end Topology

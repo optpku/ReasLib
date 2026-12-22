@@ -29,7 +29,7 @@ def exponent (wordLength n : ℕ) : ℕ :=
 def epsilon (b wordLength n : ℕ) : ℝ := ((b : ℝ) ^ exponent wordLength n)⁻¹
 
 def beta (b wordLength : ℕ) (n : ℕ) : ℝ :=
-  letI := fourAtLeastTwo
+  letI := Numerals.fourAtLeastTwo
   if n = 0 then 1 / 4 else epsilon b wordLength n
 
 @[simp] theorem width_succ (L n : ℕ) : width L (n + 1) = width L n + 2 := by

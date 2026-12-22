@@ -90,7 +90,7 @@ theorem exists_wholeCap_metric_domination (A : ℝ) (hA : 0 < A) :
     2 * (metric.restrictOpen (insertionBall δ⁻¹)).inner q u u
   linarith
 
-private theorem volume_scale_factor (Q : ℝ) (hQ : 0 < Q) :
+protected theorem Internal.volume_scale_factor (Q : ℝ) (hQ : 0 < Q) :
     ENNReal.ofReal (Real.sqrt Q⁻¹) ^ 3 = ENNReal.ofReal (Q ^ (-3 / 2 : ℝ)) := by
   rw [← ENNReal.ofReal_pow (Real.sqrt_nonneg _) 3]
   congr 1
@@ -135,7 +135,7 @@ theorem exists_wholeCap_metric_and_volume_bounds (A : ℝ) (hA : 0 < A) :
   intro k E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
   refine ⟨hd k g x₀ d, ?_⟩
   have hvol := hv k g x₀ d.oriented
-  rw [volume_scale_factor _ d.scalar_pos] at hvol
+  rw [Internal.volume_scale_factor _ d.scalar_pos] at hvol
   have hcoeff : ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) * 2 ≤
       ENNReal.ofReal ((2 : ℝ) ^ (3 / 2 : ℝ) * (metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) := by
     rw [ENNReal.ofReal_mul (Real.rpow_nonneg (by norm_num) _)]

@@ -21,7 +21,7 @@ open scoped NNReal
 abbrev EuclideanPlane := EuclideanSpace ℝ (Fin 2)
 
 def planeCoordinates : EuclideanPlane ≃L[ℝ] Plane :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)
 
 theorem planeCoordinates_norm_le (x : EuclideanPlane) :
@@ -100,24 +100,21 @@ theorem euclideanMap_second_bound {f : Plane → Plane} {K : ℝ≥0}
   simpa only [Function.comp_def, mul_one, NNReal.coe_mul, NNReal.coe_ofNat] using
     norm_fderiv_le_of_lipschitz ℝ h
 
-def euclideanVariationCoefficient (H : FieldExpr) : ℕ :=
-  2 * planarVariationCoefficient H
-
 theorem planar_euclidean_derivative_bounds {H : FieldExpr} (hH : H.Valid)
     (hT : SpatialExpression.NoTime H) (s : ℝ) (x : EuclideanPlane) :
     ‖fderiv ℝ (euclideanMap (planarSlice H s)) x‖ ≤
-        (euclideanVariationCoefficient H : ℝ) ∧
+        (doubledPlanarVariationCoefficient H : ℝ) ∧
       ‖fderiv ℝ (fderiv ℝ (euclideanMap (planarSlice H s))) x‖ ≤
-        (euclideanVariationCoefficient H : ℝ) := by
+        (doubledPlanarVariationCoefficient H : ℝ) := by
   have hf := (planarSlice_smooth hH s).differentiable (by simp)
   constructor
   · rw [euclideanMap_fderiv (hf _)]
     apply (euclideanLinear_norm_le _).trans
     have hb := (planar_derivative_bounds hH hT s (planeCoordinates x)).1
-    simp only [euclideanVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [doubledPlanarVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
     exact mul_le_mul_of_nonneg_left hb (by norm_num)
   · have hb := euclideanMap_second_bound hf (planarSlice_fderiv_lipschitz hH hT s) x
-    simp only [euclideanVariationCoefficient, planarVariationCoefficient,
+    simp only [doubledPlanarVariationCoefficient, planarVariationCoefficient,
       Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one, NNReal.coe_natCast] at *
     have hk : (0 : ℝ) ≤ suspensionLipschitzBound H := Nat.cast_nonneg _
     linarith

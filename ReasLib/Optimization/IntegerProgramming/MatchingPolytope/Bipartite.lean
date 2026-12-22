@@ -93,7 +93,7 @@ private lemma inducedEdgeSum_le_bipartitionSlice
     intro e he
     have hadj : G.Adj e.1.out.1 e.1.out.2 := by
       have he' : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-        simpa [e.1.out_eq] using e.prop
+        simp [e.1.out_eq]
       exact G.mem_edgeSet.mp he'
     have hEnds : e.1.out.1 ∈ U ∧ e.1.out.2 ∈ U := by
       rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet] at he
@@ -346,6 +346,7 @@ private abbrev integralSupportSubgraph (x : G.edgeSet → ℝ) : G.Subgraph wher
     refine ⟨hvw.symm, ?_⟩
     simpa [Sym2.eq_swap] using hxvw⟩
 
+omit [Fintype V] in
 /-- Adjacency in the support subgraph means the corresponding edge
 coordinate is `1`. -/
 private theorem integralSupportSubgraph_adj_iff (x : G.edgeSet → ℝ) {u v : V} :
@@ -353,6 +354,7 @@ private theorem integralSupportSubgraph_adj_iff (x : G.edgeSet → ℝ) {u v : V
       ∃ h : G.Adj u v, x ⟨s(u, v), G.mem_edgeSet.2 h⟩ = 1 := by
   rfl
 
+omit [Fintype V] in
 /-- An ambient edge lies in the support subgraph exactly when its
 coordinate is `1`. -/
 private lemma integralSupportSubgraph_mem_edgeSet_iff
@@ -360,7 +362,7 @@ private lemma integralSupportSubgraph_mem_edgeSet_iff
     e.1 ∈ (integralSupportSubgraph (G := G) x).edgeSet ↔ x e = 1 := by
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     rw [← G.mem_edgeSet]
-    simpa [e.1.out_eq] using e.2
+    simp [e.1.out_eq]
   rw [← e.1.out_eq, Subgraph.mem_edgeSet, integralSupportSubgraph_adj_iff]
   constructor
   · rintro ⟨hG, hx⟩
@@ -482,6 +484,7 @@ private lemma integerPoint_mem_matchingPolytope_of_nonneg_mulVec_le_one
     {x | ∃ M : G.Subgraph, M.IsMatching ∧ x = M.edgeIncidenceVector ℝ}
     ⟨M, hM, rfl⟩
 
+omit [Fintype V] in
 /-- Casting the integral incidence matrix to `ℝ` recovers the real
 incidence matrix. -/
 private lemma edgeIncMatrix_intCast :
@@ -516,7 +519,8 @@ private lemma reindexedEdgeIncMatrix_mulVec_apply
           refine Fintype.sum_equiv (Finite.equivFin G.edgeSet).symm _ _ ?_
           intro e
           rw [Equiv.apply_symm_apply]
-          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply] <;> rfl
+          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply]
+          rfl
     _ = ∑ e : G.edgeSet, (G.edgeIncMatrix ℝ) v e * graphEdgeCoordinateReindex (G := G) y e := by
           refine Finset.sum_congr rfl ?_
           intro e he

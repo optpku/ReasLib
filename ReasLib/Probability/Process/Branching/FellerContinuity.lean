@@ -292,7 +292,8 @@ theorem branchingDiffusion_kolmogorovOnIcc
                   branchingDiffusionKolmogorovOrderedPairBound hY hκ x T (s := s) (t := t) hst
           _ = ENNReal.ofNNReal C * ENNReal.ofReal (((t.1 : ℝ) - s.1) ^ 2) := by
               rw [ENNReal.ofReal_mul hcoeff_nonneg, ENNReal.coe_nnreal_eq]
-      convert hbranch using 1 <;> norm_num
+      convert hbranch using 1
+      norm_num
     · have hts : t.1 ≤ s.1 := le_of_not_ge hst
       have hswap :=
         branchingDiffusionKolmogorovOrderedPairBound hY hκ x T (s := t) (t := s) hts
@@ -316,7 +317,8 @@ theorem branchingDiffusion_kolmogorovOnIcc
               simpa [C] using hswap
           _ = ENNReal.ofNNReal C * ENNReal.ofReal (((s.1 : ℝ) - t.1) ^ 2) := by
               rw [ENNReal.ofReal_mul hcoeff_nonneg, ENNReal.coe_nnreal_eq]
-      convert hbranch using 1 <;> norm_num
+      convert hbranch using 1
+      norm_num
 
 /-- A Markov realization of Feller branching Laplace rows admits an `NNReal`-valued
 modification on the original sample space with almost surely continuous paths under `P x`. -/

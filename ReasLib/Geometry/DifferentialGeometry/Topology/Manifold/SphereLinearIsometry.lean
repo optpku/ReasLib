@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology
 private abbrev W4 := EuclideanSpace ℝ (Fin 4)
 private abbrev T3 := Metric.sphere (0 : W4) 1
 
-private local instance instSphereFact : Fact (Module.finrank ℝ W4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 noncomputable def sphereLinearIsometryDiffeomorph (A : W4 ≃ₗᵢ[ℝ] W4) :
     T3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ T3 where

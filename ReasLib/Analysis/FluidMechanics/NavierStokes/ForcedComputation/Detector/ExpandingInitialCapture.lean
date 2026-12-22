@@ -84,7 +84,7 @@ theorem initial_concentration_capture
       funext x
       exact abs_of_nonneg (hwn t (Ioo_subset_Icc_self htT) x)
     have hiabs := abs_integral_mul_le (hwi t (Ioo_subset_Icc_self htT))
-      (scalarLaplacian_smooth hφ).continuous.aestronglyMeasurable hlap
+      (VelocityDetector.scalarLaplacian_smooth hφ).continuous.aestronglyMeasurable hlap
     rw [heabs] at hiabs
     have hiabs' : |∫ x, w t x * scalarLaplacian φ x| ≤ L :=
       hiabs.trans (by simpa only [mul_one] using

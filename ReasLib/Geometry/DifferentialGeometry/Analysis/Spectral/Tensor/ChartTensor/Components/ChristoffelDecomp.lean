@@ -8,9 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTenso
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -23,7 +21,6 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -34,47 +31,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma tensorTrivProj_contMDiffOn_chart_source
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) :
-    ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (tensorTrivProj (I := I) (M := M) g r s S α)
-      ((chartAt H α).source) := by
-  classical
-  have hbase :
-      (trivializationAt (TensorRSModel r s ℝ E)
-          (fun x : M => TensorRSSpace r s I x) α).baseSet =
-        (chartAt H α).source := by
-    change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-        ((trivializationAt (Tensor0SModel s ℝ E)
-          (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-          (chartAt H α).source
-    change (trivializationAt E (TangentSpace I) α).baseSet ∩
-          (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-    rw [Set.inter_self]
-    rfl
-  have hsmooth_total :
-      ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-        (fun x : M =>
-          TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
-    S.toSection.contMDiff
-  have hrewrite := (Bundle.Trivialization.contMDiffOn_section_baseSet_iff
-    (e := trivializationAt (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) α)).mp hsmooth_total.contMDiffOn
-  rw [hbase] at hrewrite
-  refine ContMDiffOn.congr hrewrite ?_
-  intro x hx
-  have hx_base : x ∈ (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [hbase]; exact hx
-  unfold tensorTrivProj
-  change (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ x (S.toSection x) = _
-  rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx_base]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Riemannian.VolumeMeasure
 import ReasLib.Geometry.Manifold.Sobolev.ChartDataRiemannian
 import ReasLib.Geometry.Manifold.Sobolev.ChartMeasure
@@ -37,7 +38,7 @@ namespace Manifold
 namespace Sobolev
 
 open Set Filter Topology
-open scoped ENNReal MeasureTheory Manifold NNReal
+open scoped ENNReal MeasureTheory _root_.RellichKondrachov.Geometry.Manifold NNReal
 open MeasureTheory
 open _root_.Manifold _root_.Bundle
 
@@ -59,14 +60,8 @@ variable
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T3Space M]
 
-local instance instMeasurableSpaceM_SobolevChartMeasureRiemannian : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevChartMeasureRiemannian : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevChartMeasureRiemannian : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevChartMeasureRiemannian : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevChartMeasureRiemannian :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace RiemannianFiniteChartData
 
@@ -94,9 +89,9 @@ lemma chartMeasure_restrict_le_hausdorff (i : dR.d.ι) :
         (μH[(Module.finrank ℝ E : ℝ)] : Measure E).restrict (chartBall (dR := dR) (I := I) i) := by
   classical
   -- Work in the emetric space structure induced by the Riemannian metric, so `μM = μH[dim]`.
-  letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  letI : BorelSpace M := ⟨rfl⟩
-  haveI : IsRiemannianManifold I M := by infer_instance
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let : BorelSpace M := ⟨rfl⟩
+  have : IsRiemannianManifold I M := by infer_instance
   let μM : Measure M :=
     RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
   let μE : Measure E := (μH[(Module.finrank ℝ E : ℝ)] : Measure E)
@@ -214,9 +209,9 @@ lemma hausdorff_restrict_le_chartMeasure (i : dR.d.ι) :
           (chartBall (dR := dR) (I := I) i) := by
   classical
   -- Work in the emetric space structure induced by the Riemannian metric, so `μM = μH[dim]`.
-  letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  letI : BorelSpace M := ⟨rfl⟩
-  haveI : IsRiemannianManifold I M := by infer_instance
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let : BorelSpace M := ⟨rfl⟩
+  have : IsRiemannianManifold I M := by infer_instance
   let μM : Measure M :=
     RellichKondrachov.Geometry.Manifold.Riemannian.riemannianVolumeMeasure (I := I) (M := M)
   let μE : Measure E := (μH[(Module.finrank ℝ E : ℝ)] : Measure E)

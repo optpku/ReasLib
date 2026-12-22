@@ -99,7 +99,7 @@ lemma iInf_eq_iInf_saddleDom2_of_mem_saddleDom1
       · simpa using
           (iInf_le (fun w : {v // v ∈ saddleDom2 K} => K u w) ⟨v, hv⟩)
       · have hleTop : (iInf fun w : {v // v ∈ saddleDom2 K} => K u w) ≤ (⊤ : EReal) := le_top
-        simpa [hTopStrip u v hu hv] using hleTop
+        simp [hTopStrip u v hu hv]
 
 /-- Outside `dom₁ K`, the row infimum is exactly `-∞`. -/
 private lemma rowInf_eq_bot_of_not_mem_saddleDom1
@@ -133,7 +133,7 @@ lemma iSup_eq_iSup_saddleDom1_of_mem_saddleDom2
       · simpa using
           (le_iSup (fun w : {u // u ∈ saddleDom1 K} => K w v) ⟨u, hu⟩)
       · have hbotLe : (⊥ : EReal) ≤ iSup (fun w : {u // u ∈ saddleDom1 K} => K w v) := bot_le
-        simpa [hBotStrip u v hu hv] using hbotLe
+        simp [hBotStrip u v hu hv]
     · refine iSup_le ?_
       intro u
       exact le_iSup (fun w : Fin m → ℝ => K w v) u.1

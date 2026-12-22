@@ -266,12 +266,6 @@ theorem cover_map {α : Type*} (f : α → Piece) (l : List α) :
   | nil => simp
   | cons a l ih => rw [List.map_cons, cover_cons, ih]; simp
 
-theorem cover_flatMap' {α : Type*} (f : α → List Piece) (l : List α) :
-    cover (l.flatMap f) = ⋃ a ∈ l, cover (f a) := by
-  induction l with
-  | nil => simp
-  | cons a l ih => rw [List.flatMap_cons, cover_append, ih]; simp
-
 theorem mem_cover_iff {x : Plane} {l : List Piece} : x ∈ cover l ↔ ∃ P ∈ l, x ∈ P.seg := by
   simp only [cover, mem_iUnion, exists_prop]
 
@@ -424,7 +418,7 @@ theorem mem_meshSegments {N : ℕ} {fresh : List Plane} {P : Piece} :
 theorem cover_meshSegments {N : ℕ} (hN : 2 ≤ N) (fresh : List Plane) :
     cover (meshSegments N fresh) =
       (⋃ r ∈ meshRadii N, ringSet r) ∪ ⋃ z ∈ fresh, (spokePiece N z).seg := by
-  rw [meshSegments, cover_append, cover_flatMap', cover_map]
+  rw [meshSegments, cover_append, cover_flatMap_list, cover_map]
   congr 1
   exact iUnion₂_congr fun r hr => cover_ringPieces (meshRadii_pos hN hr).le
 
@@ -945,7 +939,7 @@ theorem meshGraph_face_small {N : ℕ} (hN : 2 ≤ N) {fresh : List Plane}
       have hmem : base ∈ Plane.beyondSquare 1 := by
         rw [Plane.beyondSquare_eq_compl]
         exact fun hc => absurd (mem_closedSquare_zero_one.1 hc) (not_le.2 h)
-      exact Graph.not_isBounded_beyondSquare 1
+      exact Schoenflies.Plane.not_isBounded_beyondSquare 1
         (hbdd.subset (Graph.beyondSquare_subset_face hsq hmem))
   have hdisj : ∀ x ∈ F, x ∉ cover (meshSegments N fresh) := by
     intro x hx

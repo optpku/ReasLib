@@ -36,15 +36,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 section Frame
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (b : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x b (identityInvMetric (Idx := Idx)) := by
-  intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (b : Module.Basis Idx Real (TangentSpace I x)) (W Z : TangentSpace I x) :
@@ -56,29 +47,6 @@ private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
     ∑ k, b.repr W k *
       Tensor0SSpace.eval q (fun a : Fin 2 => if a = 0 then b k else Z) at h
   exact h
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (b : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0)
-    (v : TangentSpace I x) (k : Idx) :
-    b.repr v k = g.inner x v (b k) := by
-  classical
-  have : Fintype Idx := Fintype.ofFinite Idx
-  have hval : g.inner x v (b k) =
-      Tensor0SSpace.eval (metricTensorField (I := I) g x)
-        (fun a : Fin 2 => if a = 0 then v else b k) := by
-    rw [metricTensorField_eval]; simp
-  rw [hval, tensor02_expand_eval (I := I) (metricTensorField (I := I) g x) b v (b k)]
-  have hbb : ∀ l : Idx,
-      Tensor0SSpace.eval (metricTensorField (I := I) g x)
-          (fun a : Fin 2 => if a = 0 then b l else b k) =
-        (if l = k then (1 : Real) else 0) := by
-    intro l
-    rw [metricTensorField_eval]
-    simpa using hON l k
-  simp only [hbb, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 end Frame
 
@@ -124,7 +92,7 @@ theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
           (lowerBilin (I := I) (metricTensorField (I := I) g x) A) := by
   classical
   obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv := onFrame_inv (I := I) g b hON
+  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g b hON
   have hq : normSq0S (I := I) g x 2 q =
       ∑ l : Fin (Module.finrank Real (TangentSpace I x)),
         ∑ k : Fin (Module.finrank Real (TangentSpace I x)),
@@ -147,7 +115,7 @@ theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
       Finset.sum_congr rfl fun l _ => ?_
     congr 1
     rw [comp_lowerBilin (I := I) b _ A i j l, metricTensorField_eval,
-      repr_inner (I := I) g b hON]
+      Tensor0SBundle.repr_eq_inner_of_orthonormal (I := I) g b hON]
     simp
   have hlow : normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) =
       ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
@@ -792,7 +760,7 @@ private theorem inner_le_sum_sq {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     ∑ k : Idx, (g₁.inner x v (b k)) ^ 2 ≤ Λ ^ 2 * ∑ k : Idx, (g₂.inner x v (b k)) ^ 2 := by
   classical
   have hrepr : ∀ k : Idx, b.repr v k = g₁.inner x v (b k) :=
-    fun k => repr_inner (I := I) g₁ b hON v k
+    fun k => Tensor0SBundle.repr_eq_inner_of_orthonormal (I := I) g₁ b hON v k
   have hpar : ∀ g : SmoothRiemannianMetric I M,
       g.inner x v v = ∑ k : Idx, g₁.inner x v (b k) * g.inner x v (b k) := by
     intro g
@@ -834,7 +802,7 @@ theorem lowerBilin_metric_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
         (lowerBilin (I := I) (metricTensorField (I := I) g₂ x) A) := by
   classical
   obtain ⟨b, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g₁ x
-  have hinv := onFrame_inv (I := I) g₁ b hON
+  have hinv := Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g₁ b hON
   have hexp : ∀ q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x,
       normSq0S (I := I) g₁ x 3 (lowerBilin (I := I) q A) =
         ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
@@ -942,18 +910,6 @@ private theorem connSpeed_arith
         200 * ((n ^ 6 + 1) * ((1 + Λ) ^ 2 * (B₁ + B₃) * (Hm + Ac))) := by ring
   rw [hexp]
   linarith
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem normSq0S_sub_le (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A B : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x) :
-    normSq0S (I := I) g x s (A - B) ≤
-      2 * normSq0S (I := I) g x s A + 2 * normSq0S (I := I) g x s B := by
-  have hAB : A - B = A + (-1 : Real) • B := by
-    rw [neg_one_smul, ← sub_eq_add_neg]
-  rw [hAB]
-  refine (normSq0S_add_le (I := I) g x s A _).trans ?_
-  rw [normSq0S_smul]
-  norm_num
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem connectionDifferenceDot_le_speed
@@ -1074,7 +1030,7 @@ theorem connSpeedLow_normSq_le
   rw [connSpeedLow_eq (I := I) g₁ g₂ frame hframe hu hx Adot hA
     (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k)
     (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₂ nablaRic₂ t x i j k) hΓ]
-  refine le_trans (normSq0S_sub_le (I := I) (g₁ t) x 3 _ _) ?_
+  refine le_trans (Tensor0SBundle.normSq0S_sub_le (I := I) (g₁ t) x 3 _ _) ?_
   have hT₁ : lowerBilin (I := I) (metricTensorField (I := I) (g₁ t) x)
       (bilinOfComp (I := I) (hframe.toBasisAt hx)
         (fun i j k => christoffelEvolutionRHSInFrame (M := M) gInv₁ nablaRic₁ t x i j k)) =

@@ -82,7 +82,7 @@ theorem uniform_nirenberg_estimate
   exact h_mul
 
 omit [NeZero d] in
-private lemma contDiff_secondPartialDeriv
+protected lemma Internal.contDiff_secondPartialDeriv
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (i k : Fin d) :
     ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ
@@ -108,7 +108,7 @@ private lemma contDiff_secondPartialDeriv
   exact h_apply_k_smooth.comp h_fderiv_smooth_partial
 
 omit [NeZero d] in
-private lemma hasWeakPartialDeriv_partialDeriv_of_contDiff
+theorem _root_.DifferentialGeometry.Analysis.Sobolev.H2WeakSolution.hasWeakPartialDeriv_kdi_partial_of_smooth
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
     {Ω : Set E} (hΩ : IsOpen Ω)
     (i k : Fin d) :
@@ -256,8 +256,8 @@ theorem local_smooth_solution
   have h_weak_partial :
       DeGiorgi.HasWeakPartialDeriv (d := d) k g
         (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single i 1)) Ω'' :=
-    hasWeakPartialDeriv_partialDeriv_of_contDiff (d := d) hu hΩ'' i k
-  have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) g := contDiff_secondPartialDeriv (d := d) hu i k
+    H2WeakSolution.hasWeakPartialDeriv_kdi_partial_of_smooth (d := d) hu hΩ'' i k
+  have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) g := Internal.contDiff_secondPartialDeriv (d := d) hu i k
   have hg_cont : Continuous g := hg_smooth.continuous
   have hg_memLp : MemLp g 2 (volume.restrict Ω'') :=
     memLp_two_continuous_compact_closure (d := d) hg_cont hΩ''
@@ -598,7 +598,7 @@ theorem local_smooth_solution
       rw [hq_def]
       refine continuous_finsetSum Finset.univ ?_
       intro j _
-      exact (contDiff_secondPartialDeriv (d := d) hu j k).continuous.pow 2
+      exact (Internal.contDiff_secondPartialDeriv (d := d) hu j k).continuous.pow 2
     have hq_meas : Measurable (fun x : E => ENNReal.ofReal (q x)) :=
       ENNReal.measurable_ofReal.comp hq_cont.measurable
     refine setLIntegral_mono_ae hq_meas.aemeasurable ?_

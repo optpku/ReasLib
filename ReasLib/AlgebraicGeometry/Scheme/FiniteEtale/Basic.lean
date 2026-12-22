@@ -52,18 +52,18 @@ instance finiteEtale_hasFiniteLimits (X : Scheme.{u}) :
     HasFiniteLimits (FiniteEtale X) := by
   -- Local instance justification (native limit prerequisites): finite étale
   -- morphisms are stable under post-cancellation in the slice construction.
-  letI : MorphismProperty.HasOfPostcompProperty
+  let : MorphismProperty.HasOfPostcompProperty
       finiteEtaleMorphism finiteEtaleMorphism :=
     { of_postcomp := by
         intro Y Z W f g hg hfg
-        letI : IsFinite g := hg.1
-        letI : IsFinite (f ≫ g) := hfg.1
+        let : IsFinite g := hg.1
+        let : IsFinite (f ≫ g) := hfg.1
         exact ⟨IsFinite.of_comp f g,
           MorphismProperty.of_postcomp (W := @Etale) f g hg.2 hfg.2⟩ }
   -- The terminal map and every pullback lift are the native scheme maps.
-  letI : HasTerminal (FiniteEtale X) :=
+  let : HasTerminal (FiniteEtale X) :=
     (MorphismProperty.Over.mkIdTerminal finiteEtaleMorphism X).hasTerminal
-  letI : HasPullbacks (FiniteEtale X) :=
+  let : HasPullbacks (FiniteEtale X) :=
     MorphismProperty.Over.hasPullbacks finiteEtaleMorphism X
   exact hasFiniteLimits_of_hasTerminal_and_pullbacks
 

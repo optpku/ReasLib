@@ -192,6 +192,7 @@ variable {C : Set E} {ω : E → EReal} {σ : ℝ}
 
 variable [FiniteDimensional ℝ E]
 
+omit [FiniteDimensional ℝ E] in
 /-- the lifted linear functional `x ↦ ((a x : ℝ) : EReal)` is convex. -/
 private theorem mirrorDescentLinearObjective_isConvexFunction
     (a : StrongDual ℝ E) :
@@ -204,6 +205,7 @@ private theorem mirrorDescentLinearObjective_isConvexFunction
     simp [smul_eq_mul, map_add]
   exact Function.toEReal_isConvexFunction hlinearConvex
 
+omit [FiniteDimensional ℝ E] in
 /-- the constrained linear owner objective has effective domain `C`
 because the lifted linear term is finite everywhere. -/
 private theorem mirrorDescentLinearObjective_effectiveDomain
@@ -214,6 +216,7 @@ private theorem mirrorDescentLinearObjective_effectiveDomain
   ext x
   simp [effective_domain]
 
+omit [FiniteDimensional ℝ E] in
 /-- the constrained linear owner objective is lower semicontinuous on `E`
 when `C` is closed. -/
 private theorem constrainedLinearObjective_lowerSemicontinuous
@@ -241,6 +244,7 @@ private theorem constrainedLinearObjective_lowerSemicontinuous
     (fun x ↦ ((a x : ℝ) : EReal)) C (fun _ _ ↦ by simp)]
   simpa [Pi.add_apply] using hsum_closed
 
+omit [FiniteDimensional ℝ E] in
 /-- at a feasible point, minimizing the constrained linear objective
 `constrained_problem_objective (fun z ↦ ((a z : ℝ) : EReal)) C + ω` on `Set.univ`
 is equivalent to minimizing `x ↦ ((a x : ℝ) : EReal) + ω x` on `C`. -/
@@ -317,6 +321,7 @@ theorem mirror_descent_problem_minimizer_mem_domains
     composite_minimizer_mem_domains hωψ hψ_proper hψ_convex
       (by simpa [hψ_eff] using hqual) hxStar_univ
 
+omit [FiniteDimensional ℝ E] in
 /-- the constrained linear owner objective is proper as soon as `C` is
 nonempty. -/
 private theorem mirrorDescentConstrainedLinearObjective_isProper
@@ -336,6 +341,7 @@ private theorem mirrorDescentConstrainedLinearObjective_isProper
     refine ⟨x0, ?_⟩
     simpa [hψ_eff] using hx0
 
+omit [FiniteDimensional ℝ E] in
 /-- a feasible point of `C` is automatically in the effective domain of
 the mirror-descent objective `x ↦ ((a x : ℝ) : EReal) + ω x`. -/
 private theorem mirrorDescentObjective_effectiveDomain_nonempty
@@ -348,6 +354,7 @@ private theorem mirrorDescentObjective_effectiveDomain_nonempty
   rw [mem_effective_domain] at hx0ω ⊢
   exact EReal.add_lt_top (EReal.coe_ne_top (a x0)) hx0ω.ne
 
+omit [FiniteDimensional ℝ E] in
 /-- global minimizers of the canonical constrained objective are exactly
 the feasible minimizers of the source-facing mirror-descent objective. -/
 private theorem isMinOn_mirrorDescentConstrainedProblemObjective_iff

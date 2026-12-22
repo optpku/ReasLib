@@ -14,7 +14,6 @@ import ReasLib.Geometry.DifferentialGeometry.Bundle.ContinuousLinearMapSection.P
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
 
-
 open Bundle
 
 structure VectorBundleHom
@@ -99,10 +98,7 @@ theorem proj_eq (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace F
     (f.toFun p).proj = f.baseMap p.proj := by
   obtain ⟨x, v⟩ := p; simp [f.fiber_compat]
 
-@[simp]
-theorem toFun_apply (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (x : B₁) (v : E₁ x) :
-    f.toFun ⟨x, v⟩ = ⟨f.baseMap x, f.fiberLinearMap x v⟩ :=
-  f.fiber_compat x v
+attribute [simp] VectorBundleHom.fiber_compat
 
 def id : VectorBundleHom 𝕜 F₁ E₁ F₁ E₁ where
   baseMap := _root_.id
@@ -205,10 +201,7 @@ theorem proj_eq (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace
     (e.toHomeomorph p).proj = e.baseMap p.proj := by
   obtain ⟨x, v⟩ := p; simp [e.fiber_compat]
 
-@[simp]
-theorem toHomeomorph_apply (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) (x : B₁) (v : E₁ x) :
-    e.toHomeomorph ⟨x, v⟩ = ⟨e.baseMap x, e.fiberLinearEquiv x v⟩ :=
-  e.fiber_compat x v
+attribute [simp] VectorBundleEquiv.fiber_compat
 
 def toVectorBundleHom (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) :
     VectorBundleHom 𝕜 F₁ E₁ F₂ E₂ where
@@ -240,7 +233,7 @@ def symm (e : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) :
         ⟨e.baseMap x, e.fiberLinearEquiv x ((hx ▸ e.fiberLinearEquiv x).symm v)⟩ := by
       intro x hx; subst hx; simp [LinearEquiv.apply_symm_apply]
     apply e.toHomeomorph.injective
-    rw [e.toHomeomorph.apply_symm_apply, e.toHomeomorph_apply]
+    rw [e.toHomeomorph.apply_symm_apply, e.fiber_compat]
     exact key _ _
 
 def trans (e₁₂ : VectorBundleEquiv 𝕜 F₁ E₁ F₂ E₂) (e₂₃ : VectorBundleEquiv 𝕜 F₂ E₂ F₃ E₃) :

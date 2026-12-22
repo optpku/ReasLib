@@ -52,17 +52,9 @@ class IsEtaleLocalAtSourceAndTarget (P : MorphismProperty Scheme.{u}) : Prop whe
 
 namespace IsEtaleLocalAtSourceAndTarget
 
-variable (P : MorphismProperty Scheme.{u})
+attribute [instance] AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget.respectsLeftEtale
 
-/-- An étale-local-on-source-and-target property respects étale precomposition. -/
-instance toRespectsLeftEtale [hP : IsEtaleLocalAtSourceAndTarget P] :
-    P.RespectsLeft (@Etale : MorphismProperty Scheme.{u}) :=
-  hP.respectsLeftEtale
-
-/-- An étale-local-on-source-and-target property is stable under étale base change. -/
-instance toStableUnderEtaleBaseChange [hP : IsEtaleLocalAtSourceAndTarget P] :
-    P.IsStableUnderBaseChangeAgainst (@Etale : MorphismProperty Scheme.{u}) :=
-  hP.stableUnderEtaleBaseChange
+attribute [instance] AlgebraicGeometry.IsEtaleLocalAtSourceAndTarget.stableUnderEtaleBaseChange
 
 end IsEtaleLocalAtSourceAndTarget
 

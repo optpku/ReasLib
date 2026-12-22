@@ -55,7 +55,7 @@ include pB pD in
 This derived relation is exported for statements about the right localization
 edge, but is not installed globally. -/
 theorem rightLiesOverSource : pC.LiesOver pA := by
-  letI : pD.LiesOver pA := targetLiesOverSource pA pB pD
+  let : pD.LiesOver pA := targetLiesOverSource pA pB pD
   exact Ideal.LiesOver.tower_bot pD pC pA
 
 include pB pD in
@@ -288,7 +288,7 @@ theorem sourceTarget_eq_left :
   change IsLocalRing.ResidueField.map
     (Localization.AtPrime.TensorProduct.Edge.sourceTarget
       (pA := pA) (pB := pB) (pD := pD)) = _
-  letI : IsLocalHom (Edge.leftTarget (pB := pB) (pD := pD)) :=
+  let : IsLocalHom (Edge.leftTarget (pB := pB) (pD := pD)) :=
     Localization.isLocalHom_localRingHom (I := pB) pD
       (Algebra.TensorProduct.includeLeft : B →ₐ[A] B ⊗[A] C).toRingHom
       (pD.over_def pB)
@@ -662,8 +662,8 @@ theorem sourceLeftTower :
     letI : Algebra (Localization.AtPrime pA) B' :=
       sourceLeft (pA := pA) (pB := pB)
     IsScalarTower (Localization.AtPrime pA) (Localization.AtPrime pB) B' := by
-  letI := Scalars.Edge.sourceLeft (pA := pA) (pB := pB)
-  letI := sourceLeft (B' := B') (pA := pA) (pB := pB)
+  let := Scalars.Edge.sourceLeft (pA := pA) (pB := pB)
+  let := sourceLeft (B' := B') (pA := pA) (pB := pB)
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 /-- The named source-right scalar structures form a tower on a right target. -/
@@ -673,8 +673,8 @@ theorem sourceRightTower :
     letI : Algebra (Localization.AtPrime pA) C' :=
       sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)
     IsScalarTower (Localization.AtPrime pA) (Localization.AtPrime pC) C' := by
-  letI := Scalars.Edge.sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-  letI := sourceRight (C' := C') (pA := pA) (pB := pB) (pC := pC) (pD := pD)
+  let := Scalars.Edge.sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)
+  let := sourceRight (C' := C') (pA := pA) (pB := pB) (pC := pC) (pD := pD)
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 /-- The named source-left and left-target scalar structures form a tower on a
@@ -687,9 +687,9 @@ theorem sourceLeftTargetTower :
     letI : Algebra (Localization.AtPrime pB) D' :=
       leftTarget (pB := pB) (pD := pD)
     IsScalarTower (Localization.AtPrime pA) (Localization.AtPrime pB) D' := by
-  letI := Scalars.Edge.sourceLeft (pA := pA) (pB := pB)
-  letI := sourceTarget (D' := D') (pA := pA) (pB := pB) (pD := pD)
-  letI := leftTarget (D' := D') (pB := pB) (pD := pD)
+  let := Scalars.Edge.sourceLeft (pA := pA) (pB := pB)
+  let := sourceTarget (D' := D') (pA := pA) (pB := pB) (pD := pD)
+  let := leftTarget (D' := D') (pB := pB) (pD := pD)
   apply IsScalarTower.of_algebraMap_eq'
   change (algebraMap (Localization.AtPrime pD) D').comp
       (Localization.AtPrime.TensorProduct.Edge.sourceTarget
@@ -707,9 +707,9 @@ theorem sourceRightTargetTower :
     letI : Algebra (Localization.AtPrime pC) D' :=
       rightTarget (pC := pC) (pD := pD)
     IsScalarTower (Localization.AtPrime pA) (Localization.AtPrime pC) D' := by
-  letI := Scalars.Edge.sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)
-  letI := sourceTarget (D' := D') (pA := pA) (pB := pB) (pD := pD)
-  letI := rightTarget (D' := D') (pC := pC) (pD := pD)
+  let := Scalars.Edge.sourceRight (pA := pA) (pB := pB) (pC := pC) (pD := pD)
+  let := sourceTarget (D' := D') (pA := pA) (pB := pB) (pD := pD)
+  let := rightTarget (D' := D') (pC := pC) (pD := pD)
   apply IsScalarTower.of_algebraMap_eq'
   change (algebraMap (Localization.AtPrime pD) D').comp
       (Localization.AtPrime.TensorProduct.Edge.sourceTarget
@@ -726,8 +726,8 @@ theorem leftTargetTower :
     letI : Algebra (Localization.AtPrime pB) D' :=
       leftTarget (pB := pB) (pD := pD)
     IsScalarTower (Localization.AtPrime pB) (Localization.AtPrime pD) D' := by
-  letI := Scalars.Edge.leftTarget (pB := pB) (pD := pD)
-  letI := leftTarget (D' := D') (pB := pB) (pD := pD)
+  let := Scalars.Edge.leftTarget (pB := pB) (pD := pD)
+  let := leftTarget (D' := D') (pB := pB) (pD := pD)
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 /-- The named right-target scalar structures form a tower from the right
@@ -738,8 +738,8 @@ theorem rightTargetTower :
     letI : Algebra (Localization.AtPrime pC) D' :=
       rightTarget (pC := pC) (pD := pD)
     IsScalarTower (Localization.AtPrime pC) (Localization.AtPrime pD) D' := by
-  letI := Scalars.Edge.rightTarget (pC := pC) (pD := pD)
-  letI := rightTarget (D' := D') (pC := pC) (pD := pD)
+  let := Scalars.Edge.rightTarget (pC := pC) (pD := pD)
+  let := rightTarget (D' := D') (pC := pC) (pD := pD)
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 end

@@ -31,7 +31,7 @@ def compiledExpandingForce (C : ℕ) (I : Alternating.MachineInput)
 
 def evaluateCompiledExpandingForce (C : ℕ) (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I) (a : ℕ → ℚ) (α : List (Fin 4))
-    (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let σ := programSigma C a
   let D := programGrowth I.1 (recorderBlank I.1)
   let K := programFactor I.1 (recorderBlank I.1) (initialWordLength I)

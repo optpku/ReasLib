@@ -31,7 +31,7 @@ universe uC vC uS vS
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 open Functor.Fiber
 
 variable {C : Type uC} [Category.{vC} C]

@@ -36,6 +36,10 @@ theorem mem_relBoundary {C : Set M} {x : M} :
 
 theorem relBoundary_subset {C : Set M} : relBoundary I C ⊆ C := sdiff_subset
 
+theorem sdiff_relBoundary {C : Set M} : C \ relBoundary I C = maxSliceLocus I C := by
+  rw [relBoundary, sdiff_sdiff_right_self,
+    inter_eq_self_of_subset_right (maxSliceLocus_subset (I := I) (C := C))]
+
 theorem not_mem_relBoundary_of_mem_maxSliceLocus {C : Set M} {x : M}
     (hx : x ∈ maxSliceLocus I C) : x ∉ relBoundary I C := fun h => h.2 hx
 
@@ -87,16 +91,8 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem branch_source_tube
+protected theorem Internal.branch_source_tube
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
@@ -138,7 +134,7 @@ private theorem branch_source_tube
   have hzv := e.toOpenPartialHomeomorph.injOn hz.1 hvsource (hez.trans hev.symm)
   exact hzv ▸ hz.2
 
-private theorem branch_minimizing_pair
+protected theorem Internal.branch_minimizing_pair
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∀ᶠ yz : M × M in 𝓝 (p, p),
@@ -147,14 +143,15 @@ private theorem branch_minimizing_pair
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed yz.1).hom.symm yz.2 ∈ (B.fixed yz.1).hom.source) ∧
       ∀ t ∈ Icc (0 : ℝ) 1,
         (B.fixed yz.1).hom (t • (B.fixed yz.1).hom.symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t := by
-  obtain ⟨A, hA, r, hr, hsource⟩ := branch_source_tube B
+  obtain ⟨A, hA, r, hr, hsource⟩ := Internal.branch_source_tube B
   have hdist : {yz : M × M | dist yz.1 yz.2 < r} ∈ 𝓝 (p, p) :=
     (isOpen_lt (continuous_fst.dist continuous_snd) continuous_const).mem_nhds (by simpa using hr)
   filter_upwards [continuous_fst.continuousAt hA, hdist] with yz hyA hyd
   have hseg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       (⟨yz.1, t • minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ : TangentBundle I M) ∈ B.hom.source := by
     apply hsource yz.1 hyA
-    rw [sqrt_gInner_smul_self (I := I) g yz.1 ht.1, minimizingVec_len, riemannian_toReal_eq_dist (I := I)]
+    rw [sqrt_gInner_smul_self (I := I) g yz.1 ht.1, minimizingVec_len,
+      riemannianEDist_toReal_eq_dist (I := I)]
     exact (mul_le_of_le_one_left dist_nonneg ht.2).trans_lt hyd
   have hvsource : (⟨yz.1, minimizingVec (I := I) g hEnorm yz.1 yz.2⟩ : TangentBundle I M) ∈ B.hom.source := by
     simpa only [one_smul] using hseg 1 ⟨zero_le_one, le_rfl⟩
@@ -179,7 +176,6 @@ private theorem branch_minimizing_pair
     change expMapIntrinsic (I := I) g hEnorm yz.1
       (t • minimizingVec (I := I) g hEnorm yz.1 yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t
     exact intrinsicGeodesic_smul (I := I) g hEnorm yz.1 (minimizingVec (I := I) g hEnorm yz.1 yz.2) t
-
 
 theorem IsTotallyConvex.minJoin
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -216,7 +212,7 @@ theorem exists_slice_succ
     (∀ t ∈ Icc (0 : ℝ) 1, t • (D yz.1).symm yz.2 ∈ (D yz.1).source) ∧
     ∀ t ∈ Icc (0 : ℝ) 1,
       D yz.1 (t • (D yz.1).symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t}
-  have hGood : Good ∈ 𝓝 (p, p) := branch_minimizing_pair B
+  have hGood : Good ∈ 𝓝 (p, p) := Internal.branch_minimizing_pair B
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hGood
   obtain ⟨O, hOW, hOopen, hpO⟩ := mem_nhds_iff.1 hW
   obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.1 (hQopen.inter hOopen) p ⟨hpQ, hpO⟩
@@ -274,7 +270,7 @@ theorem exists_slice_succ
     obtain ⟨y, hy, hDxy, hsymm⟩ := hparam x hx
     have hyGood : (q, y) ∈ Good := hPQ ⟨hqnear.1, hy.2.1⟩
     have hlen : Real.sqrt (A (Dq.symm y) (Dq.symm y)) = dist q y := by
-      rw [hyGood.2.1, hAeq, minimizingVec_len, riemannian_toReal_eq_dist (I := I)]
+      rw [hyGood.2.1, hAeq, minimizingVec_len, riemannianEDist_toReal_eq_dist (I := I)]
     rw [hDxy, ← hlen, Real.sq_sqrt (TensorMetric.modelInnerAt_nonneg (I := I) g q _), hsymm]
   have hDfa : Dq (f 0) = z := by
     rw [hf0]
@@ -362,7 +358,6 @@ theorem maxSlice_eq_near
   · rintro x ⟨hxU, hxN⟩
     exact ⟨hxU, hNC hxN⟩
 
-
 theorem maxSliceLocus_eq_near
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) {p : M} (hp : p ∈ maxSliceLocus I C) :
@@ -375,7 +370,6 @@ theorem maxSliceLocus_eq_near
   · rintro x hx
     rw [hEq] at hx
     exact ⟨hx.1, N, hx.2, hNC, hN⟩
-
 
 theorem isOpen_maxSliceLocus
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -426,7 +420,7 @@ theorem maxSliceLocus_pair
     ∀ t ∈ Icc (0 : ℝ) 1, t • (D yz.1).symm yz.2 ∈ (D yz.1).source ∧
       D yz.1 (t • (D yz.1).symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t}
   have hGood : Good ∈ 𝓝 (c, c) := by
-    filter_upwards [branch_minimizing_pair B] with yz hyz
+    filter_upwards [Internal.branch_minimizing_pair B] with yz hyz
     exact ⟨hyz.1, fun t ht => ⟨hyz.2.2.1 t ht, hyz.2.2.2 t ht⟩⟩
   obtain ⟨P, Q, hP, hcP, hQ, hcQ, hPQ⟩ := mem_nhds_prod_iff'.1 hGood
   filter_upwards [prod_mem_nhds (hQ.mem_nhds hcQ) (hP.mem_nhds hcP)] with pq hpq
@@ -471,8 +465,8 @@ theorem minJoin_intrinsicGeodesic_near
   have hγ : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm p v
   have hpair : Tendsto pair (𝓝 (s₀, s₀)) (𝓝 (γ s₀, γ s₀)) :=
     (hγ.comp continuous_snd).continuousAt.prodMk (hγ.comp continuous_fst).continuousAt
-  have hmin := hpair.eventually (branch_minimizing_pair B)
-  obtain ⟨A, hA, δ, hδ, hsource⟩ := branch_source_tube B
+  have hmin := hpair.eventually (Internal.branch_minimizing_pair B)
+  obtain ⟨A, hA, δ, hδ, hsource⟩ := Internal.branch_source_tube B
   have hbase : {st : ℝ × ℝ | γ st.2 ∈ A} ∈ 𝓝 (s₀, s₀) :=
     (hγ.comp continuous_snd).continuousAt hA
   have hcontsmall : Continuous fun st : ℝ × ℝ => |st.1 - st.2| * Real.sqrt (g.inner p v v) :=
@@ -487,7 +481,8 @@ theorem minJoin_intrinsicGeodesic_near
   have hwlen : Real.sqrt (g.inner q w w) = |st.1 - st.2| * Real.sqrt (g.inner p v v) := by
     have hspeed := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v st.2
     dsimp only [q, w]
-    rw [gInner_smul_self, hspeed, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hspeed,
+      Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
   have hwsource : (⟨q, w⟩ : TangentBundle I M) ∈ B.hom.source :=
     hsource q hbase w (by rwa [hwlen])
   have hwexp : expMapIntrinsic (I := I) g hEnorm q w = γ st.1 := by
@@ -535,7 +530,6 @@ theorem exists_isOpen_inter_eq_maxSliceLocus
   · intro x hx
     obtain ⟨U, hU, hxU, hUeq⟩ := maxSliceLocus_eq_near hEnorm hC hx
     exact ⟨maxSliceLocus_subset hx, U, ⟨hU, hUeq⟩, hxU⟩
-
 
 theorem isClosed_relBoundary
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)

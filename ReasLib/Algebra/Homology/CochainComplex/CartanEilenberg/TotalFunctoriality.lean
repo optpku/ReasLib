@@ -42,7 +42,7 @@ private theorem MappedTotal.hasCoproduct_of_finite_support
     HasCoproduct X := by
   classical
   let S := {i : ι // ¬ IsZero (X i)}
-  letI : Fintype S := hfin.fintype
+  let : Fintype S := hfin.fintype
   let Y : S → C := fun i => X i.1
   let c : Cofan X := Cofan.mk (∐ Y)
     (fun i => if h : ¬ IsZero (X i) then Sigma.ι Y ⟨i, h⟩ else 0)
@@ -56,7 +56,6 @@ private theorem MappedTotal.hasCoproduct_of_finite_support
     · simp only [dite_eq_left hi, Sigma.ι_comp_desc]
     · exact (not_not.mp hi).eq_of_src _ _
   · intro s m hm
-    change (m : (∐ Y) ⟶ s.pt) = Sigma.desc (fun i : S => s.inj i.1)
     apply Sigma.hom_ext (f := Y)
     rintro ⟨i, hi⟩
     rw [Sigma.ι_comp_desc]
@@ -72,7 +71,7 @@ Cartan--Eilenberg double complex. -/
 theorem MappedTotal.support_finite :
     HomologicalComplex₂.AntidiagonalSupport.Finite (I.mapBicomplex F) := by
   obtain ⟨a, ha⟩ := I.horizontalPlus
-  letI : CochainComplex.IsStrictlyGE I.bicomplex a := ha
+  let : CochainComplex.IsStrictlyGE I.bicomplex a := ha
   intro n
   refine (Set.finite_Icc a n).subset ?_
   intro p hp

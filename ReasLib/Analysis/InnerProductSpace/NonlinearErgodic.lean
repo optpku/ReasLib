@@ -84,6 +84,7 @@ section
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 variable {D : Set H}
 
+omit [CompleteSpace H] in
 /-- The shifted Cesàro average minus the original average is the final orbit point minus the
 initial point, scaled by the common weight. -/
 private lemma shifted_cesaroIterates_sub_eq_endpoint_difference
@@ -126,6 +127,7 @@ private lemma shifted_cesaroIterates_sub_eq_endpoint_difference
     _ = (1 / (n + 1 : ℝ)) • (((T^[n + 1]) x₀ : H) - (x₀ : H)) := by
           simp [u]
 
+omit [InnerProductSpace ℝ H] [CompleteSpace H] in
 /-- The difference of two pairwise squared-distance sums over consecutive blocks of a sequence
 telescopes to the terms involving the two endpoints. -/
 private lemma pairwise_shifted_sqdist_gap_eq_endpoint_sum

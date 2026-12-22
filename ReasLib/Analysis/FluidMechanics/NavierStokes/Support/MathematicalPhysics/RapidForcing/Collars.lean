@@ -43,19 +43,19 @@ lemma movingCurl_eq_zero_of_deriv_eq_zero (c : ℝ → Space) (δ σ : ℝ)
   simp [movingCurl, h]
 
 lemma movingCurl_left_collar (a v : Space) (δ : ℝ) {σ : ℝ} (hσ : σ < 1 / 4) :
-    movingCurl (fun s => a + θ s • v) δ σ = fun _ => 0 := by
+    movingCurl (fun s => a + OAI.transitionClock s • v) δ σ = fun _ => 0 := by
   apply movingCurl_eq_zero_of_deriv_eq_zero
-  have he : (fun s => a + θ s • v) =ᶠ[𝓝 σ] (fun _ => a) := by
+  have he : (fun s => a + OAI.transitionClock s • v) =ᶠ[𝓝 σ] (fun _ => a) := by
     filter_upwards [Iio_mem_nhds hσ] with s hs
-    rw [theta_zero (le_of_lt hs), zero_smul, add_zero]
+    rw [OAI.transitionClock.zero (le_of_lt hs), zero_smul, add_zero]
   rw [he.deriv_eq, deriv_const]
 
 lemma movingCurl_right_collar (a v : Space) (δ : ℝ) {σ : ℝ} (hσ : 3 / 4 < σ) :
-    movingCurl (fun s => a + θ s • v) δ σ = fun _ => 0 := by
+    movingCurl (fun s => a + OAI.transitionClock s • v) δ σ = fun _ => 0 := by
   apply movingCurl_eq_zero_of_deriv_eq_zero
-  have he : (fun s => a + θ s • v) =ᶠ[𝓝 σ] (fun _ => a + v) := by
+  have he : (fun s => a + OAI.transitionClock s • v) =ᶠ[𝓝 σ] (fun _ => a + v) := by
     filter_upwards [Ioi_mem_nhds hσ] with s hs
-    rw [theta_one (le_of_lt hs), one_smul]
+    rw [OAI.transitionClock.one (le_of_lt hs), one_smul]
   rw [he.deriv_eq, deriv_const]
 
 theorem addressedVelocity_initial_collar (M : Machine) (w : M.Input)

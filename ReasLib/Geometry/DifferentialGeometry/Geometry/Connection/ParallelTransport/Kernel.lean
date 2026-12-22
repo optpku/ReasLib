@@ -451,8 +451,8 @@ theorem orthogonal [I.Boundaryless]
         (Submodule.map e.toLinearMap (S (γ a))) := by
           apply Tensor0SBundle.MetricFiberData.map_orthogonal_of_inner_eq
           intro v w
-          rw [Tensor0SBundle.TangentMetricData.inner_eq,
-            Tensor0SBundle.TangentMetricData.inner_eq]
+          rw [Tensor0SBundle.TangentMetricData.realizes_inner,
+            Tensor0SBundle.TangentMetricData.realizes_inner]
           exact Riemannian.Variation.parallelTransportLinearEquivBetween_inner
             (I := I) g γ hγ hab v w
     _ = (Tensor0SBundle.tangentMetricData (I := I) g (γ b)).metric.orthogonal
@@ -556,7 +556,6 @@ theorem exists_smooth_parallel_contractionAnnihilator_range [I.Boundaryless]
 end LeviCivitaParallel
 
 end DifferentialGeometry.Geometry.Connection
-
 
 open Bundle Set
 open scoped Manifold ContDiff

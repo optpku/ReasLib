@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Solutions.FriedrichsCommutator
 
 noncomputable section
 
@@ -17,23 +18,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.BoundedSmoothSolutionSequence
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma exists_abs_bound_of_continuous_compactSupport
-    {h : E → ℝ} (h_cont : Continuous h) (h_cs : HasCompactSupport h) :
-    ∃ M : ℝ, 0 ≤ M ∧ ∀ x : E, |h x| ≤ M := by
-  rcases h_cont.bounded_above_of_compact_support h_cs with ⟨M, hM⟩
-  refine ⟨max M 0, le_max_right _ _, fun x => ?_⟩
-  exact (hM x).trans (le_max_left _ _)
-
-omit [NeZero d] in
-private lemma memLp_two_restrict_of_continuous_compactSupport
-    {h : E → ℝ} (h_cont : Continuous h) (h_cs : HasCompactSupport h)
-    (S : Set E) :
-    MemLp h 2 (volume.restrict S) := by
-  have hMemLp_volume : MemLp h 2 (volume : Measure E) :=
-    h_cont.memLp_of_hasCompactSupport (μ := (volume : Measure E)) h_cs
-  exact hMemLp_volume.restrict S
 
 omit [NeZero d] in
 private lemma exists_grad_component_bound
@@ -52,7 +36,7 @@ private lemma exists_grad_component_bound
     have h_cs : HasCompactSupport
         (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single j 1)) :=
       hu_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
-    exact exists_abs_bound_of_continuous_compactSupport h_cont h_cs
+    exact Analysis.Sobolev.NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport h_cont h_cs
   let N_fun : Fin d → ℝ := fun j => Classical.choose (h_each j)
   have hN_fun_nn : ∀ j, 0 ≤ N_fun j := fun j =>
     (Classical.choose_spec (h_each j)).1
@@ -81,13 +65,13 @@ theorem exists_const
   classical
   have hu_smooth := h_sws.1
   obtain ⟨M_u, hM_u_nn, hM_u_le⟩ :=
-    exists_abs_bound_of_continuous_compactSupport
-      (h_cont := hu_smooth.continuous) (h_cs := hu_cs)
+    Analysis.Sobolev.NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport
+      hu_smooth.continuous hu_cs
   obtain ⟨N_grad, hN_grad_nn, hN_grad_le⟩ :=
     exists_grad_component_bound (u := u) hu_smooth hu_cs
   obtain ⟨M_f, hM_f_nn, hM_f_le⟩ :=
-    exists_abs_bound_of_continuous_compactSupport
-      (h_cont := hf_cont) (h_cs := hf_cs)
+    Analysis.Sobolev.NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport
+      hf_cont hf_cs
   set D : ℝ := M_u ^ 2 + (Fintype.card (Fin d) : ℝ) * N_grad ^ 2 + M_f ^ 2
     with hD_def
   have hD_nn : 0 ≤ D := by
@@ -108,11 +92,11 @@ theorem exists_const
     u_seq_smooth := fun _ => hu_smooth
     is_smooth_weak_solution := fun _ => h_sws
     f_seq_l2_local := fun _ {S} _hS_cc =>
-      memLp_two_restrict_of_continuous_compactSupport hf_cont hf_cs S
+      Internal.memLp_two_restrict_of_continuous_compactSupport hf_cont hf_cs S
     u_seq_l2_local := fun _ {S} _hS_cc =>
-      memLp_two_restrict_of_continuous_compactSupport hu_cont hu_cs S
+      Internal.memLp_two_restrict_of_continuous_compactSupport hu_cont hu_cs S
     grad_seq_l2_local := fun _ {S} _hS_cc j =>
-      memLp_two_restrict_of_continuous_compactSupport
+      Internal.memLp_two_restrict_of_continuous_compactSupport
         (h_grad_cont j) (hu_grad_cs j) S
     dataBound := D
     data_bound_nn := hD_nn

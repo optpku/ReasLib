@@ -52,7 +52,7 @@ theorem descentConstraints_eq_empty_iff_exists_multiplier
           gradF = (∑ i : E, lam i • gradC i) + (∑ i : I, lam i • gradC i) := by
   have hset : descentDirections f xStar = {d : X | inner ℝ d gradF < 0} := by
     ext d
-    simpa only [Set.mem_setOf_eq, hf.gradient] using mem_descentDirections_iff f xStar d
+    simpa only [Set.mem_ofPred_eq, hf.gradient] using mem_descentDirections_iff f xStar d
   rw [hset]
   exact Farkas.mixed_direction_eq_empty_iff_exists_multiplier E I h_disj gradF gradC
 

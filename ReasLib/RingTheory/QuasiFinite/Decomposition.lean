@@ -124,7 +124,7 @@ theorem spec {R : Type u} [CommRing R] {p : PrimeSpectrum R}
       (∀ q : p.asIdeal.primesOver D.remainder,
         ¬ Algebra.QuasiFiniteAt R q.1) :=
   ⟨fun i ↦ D.factorFinite i, fun i ↦ ⟨D.factorPoint i⟩,
-    fun i ↦ inferInstance, D.remainderNotQuasiFinite⟩
+    fun _ ↦ inferInstance, D.remainderNotQuasiFinite⟩
 
 /-- The canonical residue-field map at a selected finite factor. -/
 @[stacks 00UL "residue field map of a quasi-finite factor"]

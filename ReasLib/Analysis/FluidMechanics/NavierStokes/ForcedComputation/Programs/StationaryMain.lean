@@ -41,7 +41,7 @@ theorem stationary_effective_computation (I : Alternating.MachineInput)
     stationary_velocity_evaluate I hI, stationary_force_evaluate I hI ν,
     stationary_velocity_bound I hI, stationary_force_bound I hI ν, ?_⟩
   obtain ⟨Φ, hΦ, hstartup, he⟩ := stationary_program_flows I hI
-  refine ⟨fun t x => Φ (accumulatedClock startupRamp t) x, hstartup, ?_⟩
+  refine ⟨fun t x => Φ (intervalIntegral.fromZero startupRamp t) x, hstartup, ?_⟩
   exact (he stationaryStartingPoint stationaryObserver).trans
     (stationary_suspension_observation I hI hΦ)
 

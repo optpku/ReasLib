@@ -433,7 +433,6 @@ theorem secLower_image_of_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
 
 end Isometry
 
-
 section Transport
 
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -480,7 +479,7 @@ private theorem scaleMetric_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
     hiso z hz v w]
 
 omit [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N] in
-private theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
+protected theorem Internal.center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
     ((c, 0) : Cylinder) ∈ (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
   ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps), inv_pos.mpr heps⟩
 
@@ -491,7 +490,7 @@ def SpatialNeck.pushforward {p : N} (nk : SpatialNeck h eps p) (e : PartialDiffe
     (hwin : ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map z ∈ e.source) :
     SpatialNeck g eps (e p) := by
   have hp : p ∈ e.source := by
-    have h0 := hwin _ (center_mem_neckWindow nk.eps_pos nk.center)
+    have h0 := hwin _ (Internal.center_mem_neckWindow nk.eps_pos nk.center)
     rwa [nk.center_eq] at h0
   have hQ : 0 < metricScalarAt g (e p) := by
     rw [metricScalarAt_eq_of_isometryOn e hiso hp]
@@ -773,7 +772,7 @@ def SpatialCanonicalAlternative.pushforward {x : N} {V : Set N}
   have hx : x ∈ e.source := by
     cases A with
     | neck data =>
-      have h0 := hneck data rfl _ (center_mem_neckWindow data.neck.eps_pos data.neck.center)
+      have h0 := hneck data rfl _ (Internal.center_mem_neckWindow data.neck.eps_pos data.neck.center)
       rwa [data.neck.center_eq] at h0
     | cap data _ => exact hV (subset_union_left.trans data.union_eq.ge
         (interior_subset data.center_inside))
@@ -804,7 +803,6 @@ def SpatialCanonicalAlternative.pushforward {x : N} {V : Set N}
     exact .round hwhole (data.pushforward e hiso hV)
 
 end Transport
-
 
 section WitnessTransport
 
@@ -909,7 +907,7 @@ theorem SpatialCanonicalAlternative.pushforward_eq_cap {x : N} {V : Set N}
   | positive whole data sec => cases heq
   | round whole data => cases heq
 
-private theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
+protected theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
     (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
     (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
   have hr : 0 < W.radius :=
@@ -1035,7 +1033,6 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforward {x : N}
 
 end WitnessTransport
 
-
 section Corollaries
 
 theorem SpatialCanonicalWitness.capTubeHasNeckChart_cast {p q : M} (hpq : p = q)
@@ -1155,6 +1152,5 @@ theorem SpatialCanonicalWitness.capTubeHasNeckChart.restrictOpen {x : M}
       hsource.symm ▸ hchart c d hc v nk hnk ⟨z, hz, rfl⟩)
 
 end Corollaries
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

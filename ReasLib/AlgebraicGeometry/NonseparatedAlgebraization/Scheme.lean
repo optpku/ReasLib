@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.Noetherian
@@ -38,35 +39,18 @@ universe u
 
 namespace AlgebraicGeometry.NonseparatedAlgebraization
 
-/-- The ideal `I = (t)` in `k⟦t⟧`. -/
-def adicIdeal (k : Type u) [Field k] : Ideal (PowerSeries k) :=
-  Ideal.span {PowerSeries.X}
-
-/-- The affine chart `Spec(A[x])` with `A = k⟦t⟧`. -/
-def affineLine (k : Type u) [Field k] : Scheme.{u} :=
-  Spec (.of (Polynomial (PowerSeries k)))
-
-/-- The global section of `affineLine k` corresponding to the coordinate `x`. -/
-def affineCoordinate (k : Type u) [Field k] : Γ(affineLine k, ⊤) :=
+/-- The global section of `Scheme.polynomialLine (PowerSeries k)` corresponding to the coordinate `x`. -/
+def affineCoordinate (k : Type u) [Field k] : Γ(Scheme.polynomialLine (PowerSeries k), ⊤) :=
   (ΓSpecIso (.of (Polynomial (PowerSeries k)))).inv Polynomial.X
 
-/-- The global section of `affineLine k` corresponding to the parameter `t`. -/
-def formalParameter (k : Type u) [Field k] : Γ(affineLine k, ⊤) :=
+/-- The global section of `Scheme.polynomialLine (PowerSeries k)` corresponding to the parameter `t`. -/
+def formalParameter (k : Type u) [Field k] : Γ(Scheme.polynomialLine (PowerSeries k), ⊤) :=
   (ΓSpecIso (.of (Polynomial (PowerSeries k)))).inv
     (Polynomial.C (PowerSeries.X : PowerSeries k))
 
 /-- The punctured open `D(x) ∪ D(t)`, the complement of the closed point `(x, t)`. -/
-def puncturedOpen (k : Type u) [Field k] : (affineLine k).Opens :=
-  (affineLine k).basicOpen (affineCoordinate k) ⊔
-    (affineLine k).basicOpen (formalParameter k)
-
-/-- The structure morphism of each affine chart, induced by `A → A[x]`. -/
-def affineLineToSpec (k : Type u) [Field k] :
-    affineLine k ⟶ Spec (.of (PowerSeries k)) :=
-  Spec.map (CommRingCat.ofHom Polynomial.C)
-
-/-- The algebraic space over `Spec(A)` presented by `Spec(A)` itself. -/
-def spaceB (k : Type u) [Field k] : AlgebraicSpace (Spec (.of (PowerSeries k))) :=
-  ofOver (Over.mk (𝟙 (Spec (.of (PowerSeries k)))))
+def puncturedOpen (k : Type u) [Field k] : (Scheme.polynomialLine (PowerSeries k)).Opens :=
+  (Scheme.polynomialLine (PowerSeries k)).basicOpen (affineCoordinate k) ⊔
+    (Scheme.polynomialLine (PowerSeries k)).basicOpen (formalParameter k)
 
 end AlgebraicGeometry.NonseparatedAlgebraization

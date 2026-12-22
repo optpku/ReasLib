@@ -270,7 +270,7 @@ lemma backwardResidualStep_pointwise
       rw [ContinuousLinearMap.map_add, stepMode_forwardImage_eq
         (K := K) (S := S) (h_length := h_length) (n := n) hm g]
     rw [himage]
-    simp [r, coeff, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+    simp [sub_eq_add_neg, add_assoc, add_comm]
   have hprev_norm :
       ‖r + (-coeff) • v‖ ^ 2 = ‖r‖ ^ 2 + coeff ^ 2 := by
     have horth' : inner ℝ r ((-coeff) • v) = 0 := by

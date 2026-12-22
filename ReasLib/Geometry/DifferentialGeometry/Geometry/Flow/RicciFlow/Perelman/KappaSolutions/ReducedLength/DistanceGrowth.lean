@@ -13,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -38,17 +37,17 @@ private def reducedCostGrowthMajor : ℝ :=
 
 private def reducedCostGrowthMinor : ℝ := Real.sqrt 3 * 4
 
-private theorem integral_rpow_neg_three_quarters :
+protected theorem Internal.integral_rpow_neg_three_quarters :
     (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
   norm_num
 
-private theorem integral_rpow_neg_one_quarter :
+protected theorem Internal.integral_rpow_neg_one_quarter :
     (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
   norm_num
 
-private theorem integral_rpow_one_quarter :
+protected theorem Internal.integral_rpow_one_quarter :
     (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
   rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
   norm_num
@@ -65,7 +64,7 @@ private theorem intervalIntegrable_rpow_one_quarter :
     IntervalIntegrable (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
   intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
 
-private theorem integral_reducedCostGrowth_sum :
+protected theorem Internal.integral_reducedCostGrowth_sum :
     (∫ s in (0 : ℝ)..1, ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ))) =
       (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
@@ -77,14 +76,14 @@ private theorem integral_reducedCostGrowth_sum :
     intervalIntegrable_rpow_one_quarter.const_mul _
   rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
-    integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
+    intervalIntegral.integral_const_mul, Internal.integral_rpow_neg_three_quarters,
+    Internal.integral_rpow_neg_one_quarter, Internal.integral_rpow_one_quarter]
 
-private theorem integral_reducedCostGrowth_tail {LM : ℝ} :
+protected theorem Internal.integral_reducedCostGrowth_tail {LM : ℝ} :
     (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
       Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
   rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    integral_rpow_neg_three_quarters]
+    Internal.integral_rpow_neg_three_quarters]
 
 private theorem integral_reducedCostGrowthIntegrand {Lm LM : ℝ} :
     (∫ s in (0 : ℝ)..1, reducedCostGrowthIntegrand Lm LM s) =
@@ -101,8 +100,8 @@ private theorem integral_reducedCostGrowthIntegrand {Lm LM : ℝ} :
     (intervalIntegrable_rpow_neg_three_quarters.const_mul _).mul_const _
   simp only [reducedCostGrowthIntegrand]
   rw [intervalIntegral.integral_add (hsum.mul_const (Real.sqrt (Lm + 1))) htail,
-    intervalIntegral.integral_mul_const, integral_reducedCostGrowth_tail,
-    integral_reducedCostGrowth_sum]
+    intervalIntegral.integral_mul_const, Internal.integral_reducedCostGrowth_tail,
+    Internal.integral_reducedCostGrowth_sum]
   rfl
 
 private theorem intervalIntegrable_reducedCostGrowthIntegrand {Lm LM : ℝ} :
@@ -205,11 +204,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance reducedCostGradientTopology : TopologicalSpace F.M := F.topology
-local instance reducedCostGradientCharted : ChartedSpace H F.M := F.charted
-local instance reducedCostGradientSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reducedCostGradientT2 : T2Space F.M := F.t2
-local instance reducedCostGradientSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def ReducedCostGradientBound
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
@@ -253,11 +252,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance reducedCostGrowthTopology : TopologicalSpace F.M := F.topology
-local instance reducedCostGrowthCharted : ChartedSpace H F.M := F.charted
-local instance reducedCostGrowthSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reducedCostGrowthT2 : T2Space F.M := F.t2
-local instance reducedCostGrowthSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+
+protected theorem Internal.ancient_reduced_length_nonneg
+    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p x : F.M)
+    {tau : ℝ} (htau : 0 < tau) : 0 ≤ redLength F.S 0 p x tau := by
+  obtain ⟨C, hC⟩ := hF.globalScalarBound
+  apply div_nonneg _ (by positivity)
+  apply lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
+  intro r hr w
+  simpa only [zero_sub] using (hC (-r) (neg_nonpos.mpr hr.1) w).1
 
 def ReducedCostDistanceGrowth
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=

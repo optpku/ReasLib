@@ -42,26 +42,6 @@ variable {c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
 variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 
-/-- A segment in the regularity region gives the
-quadratic upper Taylor estimate for the objective. -/
-private lemma objectiveChange_le
-    (h : EqualityConstrained.Regularity f c)
-    (x y : EuclideanSpace ℝ (Fin n))
-    (hsegment : segment ℝ x y ⊆ h.region) :
-    f y - f x ≤
-      ⟪gradient f x, y - x⟫_ℝ +
-        (h.gradientLipschitz : ℝ) / 2 * ‖y - x‖ ^ 2 := by
-  -- Bound the signed Taylor remainder by its norm and use segmentwise smoothness.
-  have hremainder := LALM.norm_sub_sub_fderiv_le f h.gradientLipschitz h.region x y
-    (fun _ hz ↦ h.differentiableAt_objective hz) h.lipschitzOn_objectiveFDeriv hsegment
-  have hsigned :
-      f y - f x - fderiv ℝ f x (y - x) ≤
-        ‖f y - f x - fderiv ℝ f x (y - x)‖ := by
-    simpa only [Real.norm_eq_abs] using
-      (le_abs_self (f y - f x - fderiv ℝ f x (y - x)))
-  rw [← inner_gradient_left] at hremainder hsigned
-  linarith
-
 /-- The two corrected admissible segments bound the
 objective change by the corrected objective part of the model constant. -/
 private lemma objectiveChangeAlongCorrectedStep_le
@@ -76,10 +56,10 @@ private lemma objectiveChangeAlongCorrectedStep_le
           (h.gradientLipschitz / 2) * displacementFactor h params.delta ^ 2) *
             ‖run.baseStep k‖ ^ 2 := by
   -- Apply Taylor's estimate separately to the base and correction segments.
-  have hbase := objectiveChange_le h (run.point k)
+  have hbase := EqualityConstrained.Regularity.objectiveChange_le h (run.point k)
     (trialPoint (run.point k) (run.baseStep k)) hadm.1
   rw [trialPoint_def, add_sub_cancel_left] at hbase
-  have hcorrection := objectiveChange_le h
+  have hcorrection := EqualityConstrained.Regularity.objectiveChange_le h
     (trialPoint (run.point k) (run.baseStep k))
     (nextPoint c (run.point k) (run.baseStep k)) hadm.2
   rw [nextPoint_def, add_sub_cancel_left] at hcorrection
@@ -436,7 +416,7 @@ theorem augmentedLagrangian_point_succ_le
 
 /-- A corrected multiplier update increases the
 augmented Lagrangian by its squared increment divided by the penalty. -/
-private lemma augmentedLagrangian_multiplier_succ_eq
+protected lemma Internal.augmentedLagrangian_multiplier_succ_eq
     (h : EqualityConstrained.Regularity f c)
     (params : Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) :
@@ -450,59 +430,6 @@ private lemma augmentedLagrangian_multiplier_succ_eq
     real_inner_self_eq_norm_sq, starRingEnd_apply, star_trivial]
   field_simp [run.rho_pos.ne']
   ring
-
-/-- The admissible parameter inequality bounds the
-multiplier-primal coefficient after division by the penalty. -/
-private lemma multiplierPrimalConstant_div_rho_le_beta_div_eight
-    (h : EqualityConstrained.Regularity f c)
-    (params : Parameters h x₀ multiplier₀) :
-    multiplierPrimalConstant h params.delta params.beta params.rho
-          params.multiplierBound / params.rho ≤
-      params.beta / 8 := by
-  -- Clear the positive proximal and penalty denominators in the parameter inequality.
-  have hscaled :
-      8 * multiplierPrimalConstant h params.delta params.beta params.rho
-          params.multiplierBound ≤ params.rho * params.beta :=
-    (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.1).1
-      params.multiplierPrimalConstant_le
-  apply (div_le_iff₀ params.toAdmissibleParameters.spec.1.2.2.1).2
-  nlinarith
-
-/-- A bounded multiplier gives the uniform lower
-bound for the augmented Lagrangian on the regularity region. -/
-private lemma augmentedLagrangian_lowerBound_of_norm_multiplier_le
-    (h : EqualityConstrained.Regularity f c) (rho : ℝ)
-    (x : EuclideanSpace ℝ (Fin n))
-    (multiplier : EuclideanSpace ℝ (Fin m)) (B : ℝ)
-    (hrho : 0 < rho) (hx : x ∈ h.region)
-    (hmultiplier : ‖multiplier‖ ≤ B) (hB : 0 ≤ B) :
-    h.objectiveLower - B ^ 2 / (2 * rho) ≤
-      ℒ[f, c; rho](x, multiplier) := by
-  -- Cauchy-Schwarz and Young's inequality complete the multiplier square.
-  have hinner : -(‖multiplier‖ * ‖c x‖) ≤ ⟪multiplier, c x⟫_ℝ :=
-    neg_le_of_abs_le (abs_real_inner_le_norm multiplier (c x))
-  have hyoung :
-      2 * ‖c x‖ * ‖multiplier‖ ≤
-        rho * ‖c x‖ ^ 2 + rho⁻¹ * ‖multiplier‖ ^ 2 :=
-    two_mul_le_add_mul_sq hrho
-  have hyoungDivided := div_le_div_of_nonneg_right hyoung (by norm_num : (0 : ℝ) ≤ 2)
-  have hyoungHalf :
-      ‖multiplier‖ * ‖c x‖ ≤
-        rho / 2 * ‖c x‖ ^ 2 + ‖multiplier‖ ^ 2 / (2 * rho) := by
-    calc
-      ‖multiplier‖ * ‖c x‖ = (2 * ‖c x‖ * ‖multiplier‖) / 2 := by ring
-      _ ≤ (rho * ‖c x‖ ^ 2 + rho⁻¹ * ‖multiplier‖ ^ 2) / 2 :=
-        hyoungDivided
-      _ = rho / 2 * ‖c x‖ ^ 2 + ‖multiplier‖ ^ 2 / (2 * rho) := by
-        field_simp [hrho.ne']
-  have hmultiplierSq : ‖multiplier‖ ^ 2 ≤ B ^ 2 :=
-    (sq_le_sq₀ (norm_nonneg multiplier) hB).2 hmultiplier
-  have hdiv :
-      ‖multiplier‖ ^ 2 / (2 * rho) ≤ B ^ 2 / (2 * rho) :=
-    (div_le_div_iff_of_pos_right (mul_pos (by norm_num) hrho)).2 hmultiplierSq
-  rw [augmentedLagrangian_def]
-  have hobjective := h.objectiveLower_le x hx
-  linarith
 
 /-- Every positive-index corrected Lyapunov step
 decreases by a quarter-beta base-step term. -/
@@ -534,7 +461,8 @@ theorem lyapunov_succ_le
       _ = (multiplierPrimalConstant h params.delta params.beta params.rho
             params.multiplierBound / params.rho) *
               (‖run.baseStep k‖ ^ 2 + ‖run.baseStep (k - 1)‖ ^ 2) := by ring
-  have hcoefficient := multiplierPrimalConstant_div_rho_le_beta_div_eight h params
+  have hcoefficient :=
+    StochasticRun.BoundedAdmissiblePath.multiplierPrimalConstant_div_rho_le_beta_div_eight h params
   have hcurrent :
       (multiplierPrimalConstant h params.delta params.beta params.rho
           params.multiplierBound / params.rho) * ‖run.baseStep k‖ ^ 2 ≤
@@ -542,7 +470,7 @@ theorem lyapunov_succ_le
     mul_le_mul_of_nonneg_right hcoefficient (sq_nonneg _)
   -- The preceding-step Lyapunov term cancels exactly after the multiplier update.
   rw [run.lyapunov_def, run.lyapunov_def,
-    augmentedLagrangian_multiplier_succ_eq h params run, Nat.add_sub_cancel]
+    Internal.augmentedLagrangian_multiplier_succ_eq h params run, Nat.add_sub_cancel]
   nlinarith
 
 /-- Every positive-index corrected Lyapunov value in
@@ -562,7 +490,7 @@ theorem lyapunovLowerBound_le_lyapunov
     (run.baseStep (k - 1)) hadm
   rw [← run.point_succ (k - 1), Nat.sub_add_cancel hk_pos] at hx
   have hmultiplier := run.norm_multiplier_le h params h_admissible hk
-  have hlower := augmentedLagrangian_lowerBound_of_norm_multiplier_le h params.rho
+  have hlower := augmentedLagrangian_lowerBound h params.rho
     (run.point k) (run.multiplier k) params.multiplierBound run.rho_pos hx
     hmultiplier (by positivity)
   have hconstantNonneg :

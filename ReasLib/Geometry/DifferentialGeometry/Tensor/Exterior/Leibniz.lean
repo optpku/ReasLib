@@ -12,7 +12,6 @@ import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 
 noncomputable section
 
-
 open ContinuousAlternatingMap
 open scoped Topology Manifold ContDiff Bundle
 open Filter
@@ -592,21 +591,6 @@ private lemma repα_eq (α : DifferentialForm IM M k) (x : M) :
   rw [(extChartAt IM x).left_inv (by simp)]
   exact localRepresentation_eq k x (α x)
 
-private lemma repβ_eq (β : DifferentialForm IM M l) (x : M) :
-    (fun y : EM => (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
-          (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, β ((extChartAt IM x).symm y)⟩).2)
-      ((extChartAt IM x) x) =
-        modelize l x (β x) := by
-  change (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
-        (Bundle.Trivial M ℝ)) x
-      ⟨(extChartAt IM x).symm ((extChartAt IM x) x),
-        β ((extChartAt IM x).symm ((extChartAt IM x) x))⟩).2 =
-      modelize l x (β x)
-  rw [(extChartAt IM x).left_inv (by simp)]
-  exact localRepresentation_eq l x (β x)
-
 theorem exteriorDerivative_wedge [BoundarylessManifold IM M]
     (α : DifferentialForm IM M k) (β : DifferentialForm IM M l) :
     reindex (finCongr (Nat.add_assoc k l 1)) (exteriorDerivative (α ∧ β)) =
@@ -705,7 +689,7 @@ theorem exteriorDerivative_wedge [BoundarylessManifold IM M]
     have hα : modelize k x (α x) = repα (c₀ x) := by
       simpa [c₀, repα] using (repα_eq α x).symm
     have hβ : modelize l x (β x) = repβ (c₀ x) := by
-      simpa [c₀, repβ] using (repβ_eq β x).symm
+      simpa [c₀, repβ] using (repα_eq β x).symm
     rw [show (eKL1 ⟨x, reindex (Fin.finAddFlipAssoc (m := k) (p := 1) (n := l))
         (exteriorDerivative α ∧ β) x + (-1 : ℝ) ^ k •
           (α ∧ exteriorDerivative β) x⟩).2 =

@@ -36,10 +36,13 @@ open scoped Asymptotics Topology
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Uniformly over both phases, the squared-step-to-decrease ratio differs from
-the prescribed phase ratio by at most a positive constant times the current
-cycle scale. -/
-private theorem phaseStepRatioUniformBoundOfData (p h : ℝ → ℝ)
+/-- For coordinates whose graph is locally forward invariant under the two-leg
+DFP state map and satisfies the prescribed fifth-order remainder bounds, the
+squared step norm divided by predicted decrease differs from the prescribed
+phase ratio by at most a positive constant times the current cycle scale.
+The bound is uniform over sufficiently small positive initial scales, all
+cycles, and both phases. -/
+theorem slowCurvePhaseStepRatioUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
         (fun ε ↦
@@ -161,44 +164,8 @@ theorem phaseStepRatioUniformBound (curve : DFP.TwoLeg.SlowCurve) :
           let q := -inner ℝ (orbit.endpointGradient k) s
           |‖s‖ ^ 2 / q - (TwoPhaseControls.phase (orbit.state j).ε i).tau| ≤
             Kratio * (orbit.state j).ε := by
-  exact DFP.TwoPhaseOrbit.phaseStepRatioUniformBoundOfData
+  exact DFP.TwoPhaseOrbit.slowCurvePhaseStepRatioUniformBound
     curve.shape curve.high curve.isInvariant
       curve.shapeRemainder curve.highRemainder
 
 end DFP.TwoLeg.SlowCurve
-
-namespace DFP.TwoPhaseOrbit
-
-/-- For coordinates whose graph is locally forward invariant under the two-leg
-DFP state map and satisfies the prescribed fifth-order remainder bounds, the
-squared step norm divided by predicted decrease differs from the prescribed
-phase ratio by at most a positive constant times the current cycle scale.
-The bound is uniform over sufficiently small positive initial scales, all
-cycles, and both phases. -/
-theorem slowCurvePhaseStepRatioUniformBound (p h : ℝ → ℝ)
-    (h_invariant :
-      (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
-        (fun ε ↦
-          let ε' := (DFP.TwoLeg.stateMap (ε, p ε, h ε)).1
-          (ε', p ε', h ε')))
-    (h_pJet :
-      (fun ε : ℝ ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (h_hJet : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5)) :
-    ∃ εbar ∈ Set.Ioo (0 : ℝ) (1 / 4), ∃ Kratio > 0,
-      ∀ ε₀ ∈ Set.Ioc 0 εbar,
-        let orbit := DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀
-        ∀ j : ℕ, ∀ i : Fin 2,
-          let k := 2 * j + i.val
-          let s := orbit.endpoint (k + 1) - orbit.endpoint k
-          let q := -inner ℝ (orbit.endpointGradient k) s
-          |‖s‖ ^ 2 / q - (TwoPhaseControls.phase (orbit.state j).ε i).tau| ≤
-            Kratio * (orbit.state j).ε := by
-  let curve :=
-    DFP.TwoLeg.SlowCurve.ofAsymptotics p h h_pJet h_hJet h_invariant
-  have hBound := DFP.TwoLeg.SlowCurve.phaseStepRatioUniformBound curve
-  simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
-    DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hBound
-
-end DFP.TwoPhaseOrbit

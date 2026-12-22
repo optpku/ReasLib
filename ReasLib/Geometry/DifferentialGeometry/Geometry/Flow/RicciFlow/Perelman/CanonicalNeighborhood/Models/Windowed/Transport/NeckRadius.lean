@@ -52,10 +52,10 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
     hd.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hdalpha : delta ≤ 2 * alpha :=
     hd.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hrad : R ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdsq
-    have heq : modelRadius ((R + 1)⁻¹ ^ 2) = R + 1 := by
-      rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hRone.le), inv_inv]
+  have hrad : R ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdsq
+    have heq : Real.invSqrt ((R + 1)⁻¹ ^ 2) = R + 1 := by
+      rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hRone.le), inv_inv]
     rw [heq] at hh
     linarith
   have horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ modelOrder delta := by
@@ -70,7 +70,7 @@ theorem exists_windowed_neck_transfer_threshold {alpha : ℝ}
       one_mul]
   have houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
       nk.map y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta) := by
+        W.model.basepoint (Real.invSqrt delta) := by
     intro y hy
     have hh := hR W.model.M ancientTimeInterval W.model.S W.model.basepoint 0 nk y hy
     rw [hmodel] at hh

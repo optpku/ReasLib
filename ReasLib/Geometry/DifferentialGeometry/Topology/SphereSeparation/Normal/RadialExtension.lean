@@ -554,7 +554,7 @@ theorem contMDiff_coordinateEmbeddedSphereAdjugateNormal
     exact (hadjAmbient i j).comp_contMDiff
       (contMDiff_radialExtensionDerivative he)
   have hx := contMDiff_sphereCoordinates
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   change ContMDiff
     (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))

@@ -50,8 +50,7 @@ theorem pointSpectrumCoproductTo_ι (X : Scheme.{u}) (E : Set X) (x : E) :
           Spec (X.residueField x.1)) x ≫
       pointSpectrumCoproductTo X E =
         X.fromSpecResidueField x.1 := by
-  simpa [pointSpectrumCoproductTo_def] using
-    (Limits.Sigma.ι_desc (fun x : E ↦ X.fromSpecResidueField x.1) x)
+  simp [pointSpectrumCoproductTo_def]
 
 end AlgebraicGeometry
 

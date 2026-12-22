@@ -154,7 +154,7 @@ lemma frobenius_norm_right_mul_rank_one_sq
             fun i : Fin n => E i j - (ρ⁻¹ * u j) * z i := by
         ext i
         rw [hproj]
-        simp [Matrix.col, Matrix.vecMulVec_apply, z, mul_comm, mul_left_comm, mul_assoc]
+        simp [Matrix.col, Matrix.vecMulVec_apply, z, mul_comm, mul_left_comm]
       rw [hcol]
       have hsq := frobenius_column_sub_sq E z j (ρ⁻¹ * u j)
       have hz :

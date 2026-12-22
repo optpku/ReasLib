@@ -24,7 +24,7 @@ open Set Filter Topology InnerProductSpace
 
 /-- The vector representation of the Fréchet subdifferential is a Riesz-map preimage.
 No inverse Riesz map, and hence no completeness, is needed. -/
-@[expose] def innerProductFrechetSubdifferentialAt {E : Type*}
+def innerProductFrechetSubdifferentialAt {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → ℝ) (x : E) : Set E :=
   (toDualMap ℝ E) ⁻¹' frechetSubdifferentialAt f x
 

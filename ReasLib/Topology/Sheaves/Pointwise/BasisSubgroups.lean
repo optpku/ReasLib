@@ -72,21 +72,18 @@ def locallyMem {A : X → AddCommGrpCat.{u}} (S : BasisSubgroups A) (U : Opens X
 
 end BasisSubgroups
 
-/-- The discrete two-point space. -/
-abbrev finTwo : TopCat.{0} := TopCat.discrete.obj (Fin 2)
-
 /-- Constant integer fibres on the discrete two-point space. -/
-def finTwoConstantInt : finTwo → AddCommGrpCat.{0} :=
+def finTwoConstantInt : (TopCat.discrete.obj (Fin 2)) → AddCommGrpCat.{0} :=
   fun _ ↦ AddCommGrpCat.of ℤ
 
 /-- The subgroup is trivial on the whole two-point space and full on every proper open. -/
-def finTwoSubgroup (U : Opens finTwo) : AddSubgroup (∀ x : U, finTwoConstantInt x) := by
+def finTwoSubgroup (U : Opens (TopCat.discrete.obj (Fin 2))) : AddSubgroup (∀ x : U, finTwoConstantInt x) := by
   classical
   exact if U = ⊤ then ⊥ else ⊤
 
 /-- Membership in the assigned subgroup requires the zero tuple precisely on the whole
 space. -/
-theorem mem_finTwoSubgroup (U : Opens finTwo) (s : ∀ x : U, finTwoConstantInt x) :
+theorem mem_finTwoSubgroup (U : Opens (TopCat.discrete.obj (Fin 2))) (s : ∀ x : U, finTwoConstantInt x) :
     s ∈ finTwoSubgroup U ↔ (U = ⊤ → s = 0) := by
   classical
   by_cases h : U = ⊤ <;> simp [finTwoSubgroup, h]

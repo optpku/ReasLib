@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.SpecInt
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.GlobalSections
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Presentation.Descent
@@ -77,16 +78,8 @@ end AlgebraicGeometry.AlgebraicSpace.Hom
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The terminal scheme `Spec ℤ` in universe `u`. -/
-abbrev specZ : Scheme.{u} :=
-  Spec (.of (ULift.{u} ℤ))
-
-/-- `specZ` is the spectrum of `ULift ℤ`. -/
-theorem specZ_eq : specZ.{u} = Spec (.of (ULift.{u} ℤ)) :=
-  rfl
-
 /-- A scheme as an object of `Sch / Spec ℤ`. -/
-abbrev overSpecZ (T : Scheme.{u}) : Over specZ :=
+abbrev overSpecZ (T : Scheme.{u}) : Over Scheme.specULiftZ :=
   Over.mk (specULiftZIsTerminal.from T)
 
 /-- The underlying scheme of `overSpecZ T` is `T`. -/
@@ -102,7 +95,7 @@ namespace GlobalSections
 
 /-- The morphism `U ⟶ T` in `Sch / Spec ℤ` obtained by restricting an algebraic-space morphism
 along the chosen atlas. -/
-def atlasOverHom {X : AlgebraicSpace specZ} {T : Scheme.{u}}
+def atlasOverHom {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}}
     (f : X ⟶ ofOver (overSpecZ T)) :
     (chosenPresentation X).U ⟶ overSpecZ T :=
   Yoneda.fullyFaithful.preimage
@@ -110,7 +103,7 @@ def atlasOverHom {X : AlgebraicSpace specZ} {T : Scheme.{u}}
       yoneda.obj (chosenPresentation X).U ⟶ yoneda.obj (overSpecZ T))
 
 /-- `atlasOverHom f` is the Yoneda preimage of the atlas composite. -/
-theorem atlasOverHom_map {X : AlgebraicSpace specZ} {T : Scheme.{u}}
+theorem atlasOverHom_map {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}}
     (f : X ⟶ ofOver (overSpecZ T)) :
     yoneda.map (atlasOverHom f) =
       ((chosenPresentation X).atlas ≫ f :
@@ -119,7 +112,7 @@ theorem atlasOverHom_map {X : AlgebraicSpace specZ} {T : Scheme.{u}}
     exact Yoneda.fullyFaithful.map_preimage _
 
 /-- The two presentation restrictions agree on the global-sections map of `atlasOverHom f`. -/
-theorem globalSectionsMap_equalizes {X : AlgebraicSpace specZ} {T : Scheme.{u}}
+theorem globalSectionsMap_equalizes {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}}
     (f : X ⟶ ofOver (overSpecZ T)) :
     (atlasOverHom f).left.appTop ≫ (chosenPresentation X).tAppTop =
       (atlasOverHom f).left.appTop ≫ (chosenPresentation X).sAppTop :=
@@ -135,20 +128,20 @@ theorem globalSectionsMap_equalizes {X : AlgebraicSpace specZ} {T : Scheme.{u}}
 
 /-- The map on global sections `f ↦ f^♯` associated to a morphism from an algebraic space to a
 scheme. -/
-def globalSectionsMap {X : AlgebraicSpace specZ} {T : Scheme.{u}}
+def globalSectionsMap {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}}
     (f : X ⟶ ofOver (overSpecZ T)) : Γ(T, ⊤) ⟶ globalSectionsRing X :=
   equalizer.lift (atlasOverHom f).left.appTop (globalSectionsMap_equalizes f)
 
 /-- `globalSectionsMap f` is the unique lift of `(atlasOverHom f).left.appTop` through the
 equalizer inclusion `Γ(X, 𝒪_X) ⟶ Γ(U, 𝒪_U)`. -/
-theorem globalSectionsMap_eq_appTop {X : AlgebraicSpace specZ} {T : Scheme.{u}}
+theorem globalSectionsMap_eq_appTop {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}}
     (f : X ⟶ ofOver (overSpecZ T)) :
     globalSectionsMap f ≫ globalSectionsRing_ι X = (atlasOverHom f).left.appTop :=
   by
     exact equalizer.lift_ι _ _
 
 /-- The morphism of schemes `U ⟶ T` classified by a ring map `Γ(T, ⊤) ⟶ Γ(X, 𝒪_X)`. -/
-def schemeHomMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+def schemeHomMk {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     (chosenPresentation X).U.left ⟶ (overSpecZ T).left :=
   (chosenPresentation X).U.left.toSpecΓ ≫
@@ -157,7 +150,7 @@ def schemeHomMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
 
 /-- The atlas morphism constructed from a ring map induces its composite with the
 equalizer inclusion on global sections. -/
-theorem schemeHomMk_appTop {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem schemeHomMk_appTop {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     (schemeHomMk φ).appTop = φ ≫ globalSectionsRing_ι X := by
   change ((chosenPresentation X).U.left.toSpecΓ ≫
@@ -168,26 +161,26 @@ theorem schemeHomMk_appTop {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine
     Scheme.toSpecΓ_isoSpec_inv, Scheme.Hom.id_appTop, Category.id_comp]
 
 /-- `schemeHomMk φ` is a morphism over `Spec ℤ`. -/
-theorem schemeHomMk_w {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem schemeHomMk_w {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     schemeHomMk φ ≫ (overSpecZ T).hom = (chosenPresentation X).U.hom :=
   by
     exact specULiftZIsTerminal.hom_ext _ _
 
 /-- The morphism in `Sch / Spec ℤ` classified by a ring map `Γ(T, ⊤) ⟶ Γ(X, 𝒪_X)`. -/
-def overHomMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+def overHomMk {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     (chosenPresentation X).U ⟶ overSpecZ T :=
   Over.homMk (schemeHomMk φ) (schemeHomMk_w φ)
 
 /-- The underlying scheme morphism of `overHomMk φ` is `schemeHomMk φ`. -/
-theorem overHomMk_left {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem overHomMk_left {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     (overHomMk φ).left = schemeHomMk φ :=
   rfl
 
 /-- The two relation projections become equal after composing with `ofOverMap (overHomMk φ)`. -/
-theorem homMk_equalizes {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem homMk_equalizes {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     ofOverMap (chosenPresentation X).R.t ≫ ofOverMap (overHomMk φ) =
       ofOverMap (chosenPresentation X).R.s ≫ ofOverMap (overHomMk φ) :=
@@ -196,7 +189,7 @@ theorem homMk_equalizes {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
       yoneda.map (chosenPresentation X).R.s ≫ yoneda.map (overHomMk φ)
     rw [← Functor.map_comp, ← Functor.map_comp]
     apply congrArg yoneda.map
-    apply (Over.forget specZ).map_injective
+    apply (Over.forget Scheme.specULiftZ).map_injective
     apply ext_of_isAffine (Y := T)
     change ((chosenPresentation X).R.t.left ≫ schemeHomMk φ).appTop =
       ((chosenPresentation X).R.s.left ≫ schemeHomMk φ).appTop
@@ -208,7 +201,7 @@ theorem homMk_equalizes {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
       (equalizer.condition (chosenPresentation X).tAppTop (chosenPresentation X).sAppTop)
 
 /-- The morphism of algebraic spaces `X ⟶ T` classified by a ring map on global sections. -/
-def homMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+def homMk {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) : X ⟶ ofOver (overSpecZ T) :=
   Presentation.homDesc (chosenPresentation X) (ofOverMap (overHomMk φ)) (homMk_equalizes φ)
 
@@ -232,11 +225,11 @@ private theorem hom_ext_of_atlas {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   exact ConcreteCategory.congr_hom (congr_app h (op W)) s
 
 /-- Reconstructing a morphism from its pullback on global sections recovers the morphism. -/
-theorem homMk_globalSectionsMap {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem homMk_globalSectionsMap {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (f : X ⟶ ofOver (overSpecZ T)) : homMk (globalSectionsMap f) = f :=
   by
     have h : overHomMk (globalSectionsMap f) = atlasOverHom f := by
-      apply (Over.forget specZ).map_injective
+      apply (Over.forget Scheme.specULiftZ).map_injective
       apply ext_of_isAffine (Y := T)
       change (schemeHomMk (globalSectionsMap f)).appTop = (atlasOverHom f).left.appTop
       exact (schemeHomMk_appTop _).trans (globalSectionsMap_eq_appTop f)
@@ -248,7 +241,7 @@ theorem homMk_globalSectionsMap {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsA
       _ = _ := atlasOverHom_map f
 
 /-- Pullback on global sections of the reconstructed morphism recovers the ring map. -/
-theorem globalSectionsMap_homMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem globalSectionsMap_homMk {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) : globalSectionsMap (homMk φ) = φ :=
   by
     have h : atlasOverHom (homMk φ) = overHomMk φ := by
@@ -264,7 +257,7 @@ theorem globalSectionsMap_homMk {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsA
 
 /-- Morphisms from an algebraic space over `Spec ℤ` to an affine scheme `T` are equivalent to
 ring maps `Γ(T, ⊤) ⟶ Γ(X, 𝒪_X)`, sending `f` to `f^♯` on global sections. -/
-def homEquivAffine {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T] :
+def homEquivAffine {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T] :
     (X ⟶ ofOver (overSpecZ T)) ≃ (Γ(T, ⊤) ⟶ globalSectionsRing X) where
   toFun := globalSectionsMap
   invFun := homMk
@@ -272,13 +265,13 @@ def homEquivAffine {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T] :
   right_inv := globalSectionsMap_homMk
 
 /-- `homEquivAffine` sends a morphism to its map on global sections. -/
-theorem homEquivAffine_apply {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem homEquivAffine_apply {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (f : X ⟶ ofOver (overSpecZ T)) :
     homEquivAffine f = globalSectionsMap f :=
   rfl
 
 /-- The inverse of `homEquivAffine` is `homMk`. -/
-theorem homEquivAffine_symm_apply {X : AlgebraicSpace specZ} {T : Scheme.{u}} [IsAffine T]
+theorem homEquivAffine_symm_apply {X : AlgebraicSpace Scheme.specULiftZ} {T : Scheme.{u}} [IsAffine T]
     (φ : Γ(T, ⊤) ⟶ globalSectionsRing X) :
     homEquivAffine.symm φ = homMk φ :=
   rfl

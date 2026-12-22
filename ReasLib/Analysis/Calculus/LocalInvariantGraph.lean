@@ -60,7 +60,7 @@ private theorem renormedNormCore {X : Type u} [NormedAddCommGroup X]
       (renormedNorm p) := by
   -- Local instance justification (renorming): the core fields must evaluate the newly defined
   -- norm, while `WithLp` intentionally supplies no norm instance for an arbitrary carrier.
-  letI : Norm (WithLp ∞ X) := renormedNorm p
+  let : Norm (WithLp ∞ X) := renormedNorm p
   rw [Seminorm.isEquivalent_iff] at hp
   obtain ⟨a, b, ha, hb, hp_bound⟩ := hp
   refine {
@@ -416,13 +416,13 @@ theorem existsOfEquivalentContractingSeminorm {X : Type u} [NormedAddCommGroup X
   let hcore := renormedNormCore p hp
   -- Local instance justification (renorming): `WithLp` deliberately has no arbitrary norm;
   -- this instance installs exactly the norm represented by `p`.
-  letI : Norm (WithLp ∞ X) := renormedNorm p
+  let : Norm (WithLp ∞ X) := renormedNorm p
   -- Local instance justification (renorming): the separated seminorm core supplies the metric
   -- structure needed to run the norm-contraction theorem on the type copy.
-  letI : NormedAddCommGroup (WithLp ∞ X) := NormedAddCommGroup.ofCore hcore
+  let : NormedAddCommGroup (WithLp ∞ X) := NormedAddCommGroup.ofCore hcore
   -- Local instance justification (renorming): the same core proves compatibility of the copied
   -- real module structure with the newly installed norm.
-  letI : NormedSpace ℝ (WithLp ∞ X) := NormedSpace.ofCore hcore
+  let : NormedSpace ℝ (WithLp ∞ X) := NormedSpace.ofCore hcore
   rw [Seminorm.isEquivalent_iff] at hp
   obtain ⟨a, b, ha, hb, hp_bound⟩ := hp
   have ha_real : (0 : ℝ) < a := NNReal.coe_pos.mpr ha

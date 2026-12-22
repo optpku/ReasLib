@@ -23,19 +23,11 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
+protected theorem Internal.collarEDist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
     riemannianEDistOf (I := I3) g x z ≤
       riemannianEDistOf (I := I3) g x y + riemannianEDistOf (I := I3) g y z := by
   let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
   exact Manifold.riemannianEDist_triangle
-
-omit [T2Space M] [SigmaCompactSpace M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem collarEDist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf (I := I3) g x y = riemannianEDistOf (I := I3) g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem exists_uniform_collar_section_diameter :
@@ -76,11 +68,11 @@ theorem exists_uniform_collar_band_diameter_of_axis :
   have hvV : riemannianEDistOf (I := I3) (g 0) (F vx) (F (vx.1, 0)) ≤ ENNReal.ofReal V :=
     haxis vx.1 vx.2 hvx.2
   have hwV : riemannianEDistOf (I := I3) (g 0) (F (wx.1, 0)) (F wx) ≤ ENNReal.ofReal V :=
-    (collarEDist_comm (g 0) (F (wx.1, 0)) (F wx)).trans_le (haxis wx.1 wx.2 hwx.2)
+    (Internal.collar_metric_edist_comm (g 0) (F (wx.1, 0)) (F wx)).trans_le (haxis wx.1 wx.2 hwx.2)
   have hsec := hsection C h g F U times order eps 0 cmp hmetric heps heps1 hzero hsource hlevel
     vx.1 wx.1
-  have htri := collarEDist_triangle (g 0) (F vx) (F (vx.1, 0)) (F wx)
-  have htri' := collarEDist_triangle (g 0) (F (vx.1, 0)) (F (wx.1, 0)) (F wx)
+  have htri := Internal.collarEDist_triangle (g 0) (F vx) (F (vx.1, 0)) (F wx)
+  have htri' := Internal.collarEDist_triangle (g 0) (F (vx.1, 0)) (F (wx.1, 0)) (F wx)
   have hstep : riemannianEDistOf (I := I3) (g 0) (F vx) (F (vx.1, 0)) +
       riemannianEDistOf (I := I3) (g 0) (F (vx.1, 0)) (F wx) ≤
       ENNReal.ofReal V + (ENNReal.ofReal D + ENNReal.ofReal V) :=

@@ -80,7 +80,7 @@ theorem wellFounded_induction_via_reduction
     (prove_on_base := base_case)
     (reach_from_non_base := by
       intro x h_non_minimal
-      push_neg at h_non_minimal
+      push Not at h_non_minimal
       exact reachability h_non_minimal)
 
 

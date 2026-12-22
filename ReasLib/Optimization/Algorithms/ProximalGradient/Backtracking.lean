@@ -71,7 +71,7 @@ theorem ProximalGradient.Backtracking.trial_succ_coe
     (proximal_gradient_backtracking_trial_stepsize s η (n + 1) : ℝ) =
       (η : ℝ) * (proximal_gradient_backtracking_trial_stepsize s η n : ℝ) := by
   -- Unfold the geometric trial family and rewrite `η^(n+1)` as `η * η^n`.
-  simp [proximal_gradient_backtracking_trial_stepsize_coe, pow_succ, mul_assoc, mul_left_comm,
+  simp [proximal_gradient_backtracking_trial_stepsize_coe, pow_succ, mul_left_comm,
     mul_comm]
 
 /-- The sufficient-decrease test used in backtracking procedure B1 accepts `L` at `x` exactly when the composite objective is decreased by the stated gradient-mapping bound. -/
@@ -141,23 +141,6 @@ instance is_backtracking_procedure_B1_index_accepts_fact
         hg_effective_domain_subset_interior_f_effective_domain x) :=
   ⟨h.accepts⟩
 
-/-- A valid B1 backtracking index has an accepted trial curvature `s η^i`. -/
-theorem is_backtracking_procedure_B1_index_accepts
-    {f g : E → EReal} [IsProperExtendedRealFunction g]
-    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]
-    {s : PosReal} {γ : ProximalGradientBacktrackingDecreaseFraction}
-    {η : ProximalGradientBacktrackingGrowthFactor}
-    {hg_effective_domain_subset_interior_f_effective_domain :
-      effective_domain g ⊆ interior (effective_domain f)}
-    {x : effective_domain g} {i : ℕ}
-    (hi : is_backtracking_procedure_B1_index
-      f g s γ η
-      hg_effective_domain_subset_interior_f_effective_domain x i) :
-    proximal_gradient_backtracking_accepts
-      f g γ (proximal_gradient_backtracking_trial_stepsize s η i)
-      hg_effective_domain_subset_interior_f_effective_domain x :=
-  hi.accepts
-
 /-- A valid B1 backtracking index is minimal among the accepted geometric trials based on `s`. -/
 theorem is_backtracking_procedure_B1_index_minimal
     {f g : E → EReal} [IsProperExtendedRealFunction g]
@@ -221,7 +204,7 @@ theorem ProximalGradient.B1.accepted_decrease_at_iterate
         ‖G[L k, f, g] (proximal_gradient_trajectory_iterate htraj k)‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
       (f + g) (x k) - (f + g) (x (k + 1)) := by
   rcases hbacktrack k with ⟨hxk, i, hi, hLk⟩
-  have haccepts := is_backtracking_procedure_B1_index_accepts hi
+  have haccepts := hi.accepts
   let xkEff : effective_domain g :=
     ⟨(proximal_gradient_trajectory_iterate htraj k : E), hxk⟩
   have hxInterior :
@@ -316,19 +299,6 @@ instance is_backtracking_procedure_B2_index_accepts_fact
         (proximal_gradient_backtracking_trial_stepsize LPrev η i) x) :=
   ⟨h.accepts⟩
 
--- Proof sketch: use the `accepts` field of `is_backtracking_procedure_B2_index`; it states that
--- the geometric trial `LPrev η^i` satisfies the B2 acceptance inequality at the current iterate.
-/-- A valid backtracking index has an accepted geometric trial curvature. -/
-theorem is_backtracking_procedure_B2_index_accepts
-    {f g : E → EReal} [IsProperExtendedRealFunction g]
-    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]
-    {LPrev : PosReal} {η : ProximalGradientBacktrackingGrowthFactor}
-    {x : interior (effective_domain f)} {i : ℕ}
-    (hi : is_backtracking_procedure_B2_index f g LPrev η x i) :
-    proximal_gradient_backtracking_B2_accepts f g
-      (proximal_gradient_backtracking_trial_stepsize LPrev η i) x :=
-  hi.accepts
-
 -- Proof sketch: use the `minimal` field of `is_backtracking_procedure_B2_index`; every earlier
 -- trial index `j < i` is required to fail the B2 acceptance test.
 /-- A valid backtracking index is minimal among the accepted geometric trials based on its
@@ -361,7 +331,7 @@ def uses_proximal_gradient_backtracking_B2_rule
         (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i
 
 -- Proof sketch: specialize `uses_proximal_gradient_backtracking_B2_rule` at the iteration `k`;
--- the chosen index is accepted by `is_backtracking_procedure_B2_index_accepts`, and the defining
+-- the chosen index is accepted by `is_backtracking_procedure_B2_index.accepts`, and the defining
 -- equality identifies the actual stepsize `L_k` with that accepted trial.
 /-- Under the geometric backtracking rule, each trajectory curvature satisfies the acceptance
 inequality at its corresponding iterate. -/
@@ -426,7 +396,7 @@ def uses_backtracking_procedure_B3_rule
         (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i
 
 -- Proof sketch: specialize `uses_backtracking_procedure_B3_rule` at the iteration `k`; the chosen
--- index `i` is accepted by `is_backtracking_procedure_B2_index_accepts` for the canonical
+-- index `i` is accepted by `is_backtracking_procedure_B2_index.accepts` for the canonical
 -- B2 acceptance test applied to `f.toEReal` at `interior_effective_domain_point_of_real f (y k)`.
 -- The bridge theorem
 -- `proximal_gradient_backtracking_B2_accepts_iff_fista_upper_model` then rewrites this canonical
@@ -453,7 +423,7 @@ theorem uses_backtracking_procedure_B3_rule_accepts
       (proximal_gradient_backtracking_trial_stepsize
         (proximal_gradient_backtracking_B2_previous_stepsize s L k) η i)
       (y k)).1
-      (is_backtracking_procedure_B2_index_accepts hi)
+      (hi.accepts)
 
 end
 

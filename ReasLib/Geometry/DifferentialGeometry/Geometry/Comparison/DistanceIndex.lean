@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTranspo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.Field.Smoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.RicciIntegral
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -493,7 +494,7 @@ theorem branchHess_intrinsicJacobi_eq_endpoint
   have hq : γL 1 = γ L := by simpa only [mul_one] using hγscale 1
   have huL_pos : 0 < g.inner p uL uL := by
     dsimp only [uL]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hroot : Real.sqrt (g.inner p uL uL) = L := by
     dsimp only [uL]
@@ -506,30 +507,6 @@ theorem branchHess_intrinsicJacobi_eq_endpoint
   rw [hroot, hq, hJoneScale, hDJscale] at hshape
   simpa only [map_smul, smul_apply, smul_eq_mul,
     mul_div_cancel_left₀ _ hL.ne'] using hshape
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem linIndep_ortho
-    {ι : Type*} [DecidableEq ι]
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (v : ι → TangentSpace I p)
-    (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0) :
-    LinearIndependent Real v := by
-  let b : TangentSpace I p →ₗ[ℝ] TangentSpace I p →ₗ[ℝ] ℝ :=
-    { toFun := fun x => (g.inner p x).toLinearMap
-      map_add' := by intros; ext; simp
-      map_smul' := by intros; ext; simp }
-  apply LinearMap.linearIndependent_of_isOrthoᵢ (B := b)
-  · intro i j hij
-    change g.inner p (v i) (v j) = 0
-    rw [hON i j, ite_eq_right hij]
-  · intro i
-    change g.inner p (v i) (v i) ≠ 0
-    simp [hON]
-
 
 theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (g : SmoothRiemannianMetric I M)
@@ -559,7 +536,7 @@ theorem branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     change 0 < g.inner (γ 1) (curveVelocity (I := I) γ 1) (curveVelocity (I := I) γ 1)
     exact (intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p u 1).symm ▸ hu
   have hsplit := Tensor.RSTensor.trace_eq_line_add (I := I) g Z F Hess
-    hZ hFperp (linIndep_ortho (I := I) g q F hFON) (Fintype.card_fin _)
+    hZ hFperp (SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g F hFON) (Fintype.card_fin _)
   have hradial : Hess (vec2 (I := I) Z Z) = 0 := by
     rw [hessTensorAt_apply]
     exact branchHess_radial (I := I) B hsrc hu
@@ -646,7 +623,7 @@ private theorem branchLap_le_weighted_ricci_of_minimizing
     rw [hgauss]
     simp only [map_smul, smul_apply, smul_eq_mul, huw, mul_zero]
   have huL : 0 < g.inner p (L • u) (L • u) := by
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have htrace := branchLap_eq_sum_hessian_of_orthonormal_perp_frame
     (I := I) g hEnorm p (L • u) B hsrc huL F' hFON' hFperp'

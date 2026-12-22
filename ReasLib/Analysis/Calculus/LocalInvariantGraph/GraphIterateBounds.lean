@@ -14,7 +14,7 @@ module
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricFiberLengthOneExtraction
 public import ReasLib.Analysis.Calculus.ContDiff.SupportBounds
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.OrderedPartitionBounds
-public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ArzelaAscoliRegularity
+public import ReasLib.Analysis.Calculus.ArzelaAscoli
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 /-!
@@ -71,40 +71,15 @@ theorem graphIterate_succ (d : MetricGraphTransformData X) (n : ℕ) :
     graphIterate d (n + 1) = d.transform (graphIterate d n) := by
   exact Function.iterate_succ_apply' _ _ _
 
-/-- The selected scalar inverse cancels the
-center coordinate of every graph in the Lipschitz cone. -/
-theorem inverseCenter_centerMap (d : MetricGraphTransformData X)
-    (ξ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
-    d.inverseCenter ξ (d.centerMap ξ u) = u := by
-  rw [d.inverseCenter_eq]
-  exact Function.leftInverse_invFun (d.centerMap_bijective ξ).1 u
-
-/-- The center coordinate cancels its selected
-scalar inverse everywhere. -/
-theorem centerMap_inverseCenter (d : MetricGraphTransformData X)
-    (ξ : SmallLipschitzGraph X d.radius d.slope) (v : ℝ) :
-    d.centerMap ξ (d.inverseCenter ξ v) = v := by
-  rw [d.inverseCenter_eq]
-  exact Function.rightInverse_invFun (d.centerMap_bijective ξ).2 v
-
-/-- The center projection of any graph in the
-cone is continuous, without a graph smoothness assumption. -/
-theorem centerMap_continuous (d : MetricGraphTransformData X)
-    (ξ : SmallLipschitzGraph X d.radius d.slope) : Continuous (d.centerMap ξ) := by
-  rw [d.centerMap_eq]
-  exact continuous_id.add
-    (continuous_fst.comp (d.hR_lipschitz.continuous.comp
-      (continuous_id.prodMk (SmallLipschitzGraph.lipschitzWith ξ).continuous)))
-
 /-- Only the scalar center projection is
 inverted in the graph transform. This is its canonical global homeomorphism. -/
 def centerHomeomorph (d : MetricGraphTransformData X)
     (ξ : SmallLipschitzGraph X d.radius d.slope) : ℝ ≃ₜ ℝ where
   toFun := d.centerMap ξ
   invFun := d.inverseCenter ξ
-  left_inv := inverseCenter_centerMap d ξ
-  right_inv := centerMap_inverseCenter d ξ
-  continuous_toFun := centerMap_continuous d ξ
+  left_inv := d.inverseCenter_centerMap ξ
+  right_inv := d.centerMap_inverseCenter ξ
+  continuous_toFun := LocalInvariantGraph.centerMap_continuous d ξ
   continuous_invFun := (d.inverseCenter_lipschitzWith ξ).continuous
 
 /-- The center homeomorphism is exactly the
@@ -178,7 +153,7 @@ for arbitrary input graphs, rather than only at a fixed point. -/
 theorem transform_equation (d : MetricGraphTransformData X)
     (ξ : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
     d.transform ξ (d.centerMap ξ u) = d.L (ξ u) + (d.R (u, ξ u)).2 := by
-  simp only [d.transform_apply, d.rawTransform_eq, inverseCenter_centerMap]
+  simp only [d.transform_apply, d.rawTransform_eq, d.inverseCenter_centerMap]
 
 /-- The equation relating consecutive
 iterates uses the preceding graph's scalar center projection. -/
@@ -532,46 +507,6 @@ theorem norm_nonlinearJetRemainder_le (d : MetricGraphTransformData X)
       exact mul_nonneg hD (pow_nonneg (zero_le_one.trans hB) r)
     _ = _ := by simp [mul_assoc]
 
-/-- An ordered partition has as many parts as
-points exactly when it is the partition into singletons. -/
-theorem orderedPartition_length_eq_iff_atomic {r : ℕ} (c : OrderedFinpartition r) :
-    c.length = r ↔ c = OrderedFinpartition.atomic r := by
-  constructor
-  · intro hlength
-    have hsum : ∑ j, c.partSize j = r := by
-      have h := c.sum_sigma_eq_sum (fun _ ↦ (1 : ℕ))
-      simpa using h
-    have hparts : ∀ j, c.partSize j = 1 := by
-      intro j
-      have hle : ∀ k, 1 ≤ c.partSize k := fun k ↦ c.partSize_pos k
-      by_contra hne
-      have hlt : 1 < c.partSize j := lt_of_le_of_ne (hle j) (Ne.symm hne)
-      have hgt : ∑ k, c.partSize k > ∑ _k : Fin c.length, (1 : ℕ) :=
-        Finset.sum_lt_sum (fun k _ ↦ hle k) ⟨j, Finset.mem_univ j, hlt⟩
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul,
-        mul_one, hlength, hsum] at hgt
-      exact (lt_irrefl r) hgt
-    rcases c with ⟨length, partSize, hpos, emb, hmono, hpmono, hdisj, hcover⟩
-    dsimp only at hlength hparts
-    subst length
-    obtain rfl : partSize = fun _ ↦ 1 := funext hparts
-    have horder : StrictMono (fun j : Fin r ↦
-        emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) := hpmono
-    have hidentity : ∀ j : Fin r,
-        emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ = j := by
-      have hfun := le_antisymm horder.le_id horder.id_le
-      exact congrFun hfun
-    have hemb : ∀ (j : Fin r) (k : Fin 1), emb j k = j := by
-      intro j k
-      have hk : k = ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ := Subsingleton.elim _ _
-      rw [hk]
-      exact hidentity j
-    simpa [OrderedFinpartition.ext_iff, OrderedFinpartition.atomic, funext_iff,
-      Fin.forall_fin_one] using hemb
-  · intro h
-    subst h
-    rfl
-
 /-- The middle scalar-composition branches
 involve only strictly lower derivatives of both the outer and inner curves. -/
 def scalarJetRemainder (ψ : ℝ → X) (Θ : ℝ → ℝ) (r : ℕ) (u : ℝ) : X :=
@@ -634,16 +569,6 @@ theorem scalarComposition_split (ψ : ℝ → X) (Θ : ℝ → ℝ) {r : ℕ}
       exact ⟨hblock.mp hb, hatom.mp ha⟩
   · intro _ _
     rfl
-
-/-- A continuous linear map commutes with
-every available scalar iterated derivative of an arbitrary smooth curve. -/
-theorem iteratedDeriv_linear {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (L : E →L[ℝ] F) (f : ℝ → E) {r : ℕ} {u : ℝ} (hf : ContDiffAt ℝ r f u) :
-    iteratedDeriv r (L ∘ f) u = L (iteratedDeriv r f u) := by
-  rw [iteratedDeriv_eq_iteratedFDeriv, iteratedDeriv_eq_iteratedFDeriv,
-    ContinuousLinearMap.iteratedFDeriv_comp_left L hf le_rfl]
-  rfl
 
 /-- The first jet of the graph pairing has
 norm at most one, uniformly on the Lipschitz cone. -/
@@ -1053,7 +978,7 @@ theorem graphIterate_uniformDerivativeBounds (d : MetricGraphTransformData X) (m
             exact add_le_add
               (((topCoefficient d ξ (m + 1) u).le_opNorm _).trans
                 (mul_le_mul_of_nonneg_right hcoef (norm_nonneg _))) hforce
-          simpa only [f, σ, ξ, u, centerMap_inverseCenter, graphIterate_succ] using hpoint
+          simpa only [f, σ, ξ, u, d.centerMap_inverseCenter, graphIterate_succ] using hpoint
         have htop := uniformBound_of_affineRecurrence f σ q C hq hqone hC hzero hstep
         refine ⟨max B (C / (1 - q)), hB.trans (le_max_left _ _), ?_⟩
         intro n r hr u
@@ -1101,7 +1026,7 @@ theorem graphLimit_contDiff_seven [ProperSpace X]
   obtain ⟨B, _, hsmooth, hbound⟩ := graphIterate_uniformC8 d hν hbunching
   apply contDiff_iff_contDiffAt.mpr
   intro u
-  have hlocal := contDiffOn_of_uniformDerivativeBounds 7 (u - 1) (u + 1)
+  have hlocal := ReasLib.contDiffOn_of_uniformDerivativeBounds 7 (u - 1) (u + 1)
     (fun n ↦ (graphIterate d n : ℝ → X)) (graphLimit d : ℝ → X) B hsmooth
     (fun n r hr x _ ↦ hbound n r hr x)
     (fun x _ ↦ (graphIterate_tendstoUniformly d).tendsto_at x)

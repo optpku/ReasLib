@@ -35,10 +35,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev TensorEigenIdx
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  TensorResolventEigenIndex (I := I) (M := M) g r s
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma inner_smoothToTensorH1Compl

@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Bundle.RightInverse
 import ReasLib.Geometry.DifferentialGeometry.Topology.Ehresmann.HorizontalLift
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Submersion.HorizontalLift
 
 set_option autoImplicit false
 
@@ -26,18 +27,6 @@ variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I ∞ M] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] in
-private theorem smooth_frame_section
-    (e : Trivialization E (Bundle.TotalSpace.proj : TangentBundle I M → M))
-    [MemTrivializationAtlas e] {U : Set M} (hU : U ⊆ e.baseSet)
-    {g : M → E} (hg : ContMDiffOn I 𝓘(ℝ, E) ∞ g U) :
-    ContMDiffOn I I.tangent ∞
-      (fun x ↦ (⟨x, e.symmL ℝ x (g x)⟩ : TangentBundle I M)) U := by
-  rw [e.contMDiffOn_iff (fun x hx ↦ e.mem_source.mpr (hU hx))]
-  refine ⟨contMDiffOn_id, hg.congr ?_⟩
-  intro x hx
-  rw [e.symmL_apply (hU hx), e.apply_mk_symm (hU hx)]
 
 theorem exists_local_smoothDerivativeLift_of_surjective
     (f : M → N) (hf : ContMDiff I J ∞ f)
@@ -64,7 +53,7 @@ theorem exists_local_smoothDerivativeLift_of_surjective
   have hA : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E') ∞ A U := by
     apply contMDiffOn_clm_apply_iff.mpr
     intro v
-    have hs := smooth_frame_section e (U := U) Set.inter_subset_left
+    have hs := Geometry.Submersion.Internal.smooth_frame_section e (U := U) Set.inter_subset_left
       (contMDiffOn_const (c := v))
     have hd := (hf.contMDiff_tangentMap (m := ∞) (by simp)).comp_contMDiffOn hs
     have hc := (e'.contMDiffOn (IB := J) (n := ∞)).comp hd
@@ -87,7 +76,7 @@ theorem exists_local_smoothDerivativeLift_of_surjective
     exact (contMDiff_snd.comp_contMDiffOn hc).congr (fun x hx ↦
       e'.continuousLinearMapAt_apply_of_mem ℝ (hVU hx).2 _)
   refine ⟨V, hV, (fun x ↦ e.symmL ℝ x (R x (z x))),
-    smooth_frame_section e (fun x hx ↦ (hVU hx).1) (hR.clm_apply hz), ?_, ?_⟩
+    Geometry.Submersion.Internal.smooth_frame_section e (fun x hx ↦ (hVU hx).1) (hR.clm_apply hz), ?_, ?_⟩
   · intro x hx
     have he'x := (hVU hx).2
     apply (e'.continuousLinearEquivAt ℝ (f x) he'x).injective

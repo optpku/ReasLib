@@ -53,7 +53,7 @@ theorem givens_boundary_step_unitary
     IsUnitaryMatrix (givensBoundaryStepQ x_sub) := by
   -- Local instance justification (proof-local temporary data):
   -- Positive boundary cardinality supplies the nonemptiness required to form the dependent sweep and tail list.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
   exact isUnitaryMatrix_conjTranspose
     (complexGivensSweepQ_unitary
       (qrGivensTailList x_sub.1.ι)
@@ -76,8 +76,8 @@ lemma givensBoundarySweep_column_zero
   classical
   -- Local instance justification (proof-local temporary data):
   -- Positive boundary cardinality supplies the nonemptiness required to form the dependent tail index.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
-  let k : QRTailIdx x_sub.1.ι := ⟨i, hi⟩
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let k : TailIdx x_sub.1.ι := ⟨i, hi⟩
   have hready :
       QRReady x_sub.1.ι
         (givensBoundarySweepH x_sub * givensBoundaryColumnMatrix x_sub) := by
@@ -127,7 +127,7 @@ theorem givensBoundaryStepQ_isProductOfComplexGivensMatrix
       (givensBoundaryStepQ x_sub) := by
   -- Local instance justification (proof-local temporary data):
   -- Positive boundary cardinality supplies the nonemptiness required to form the adjoint sweep factors.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
   refine
     ⟨complexGivensSweepAdjointSteps
       (qrGivensTailList x_sub.1.ι)
@@ -147,10 +147,6 @@ noncomputable def givensUnitaryBoundaryStepOracle :
   Q := givensBoundaryStepQ
   unitary_Q := givens_boundary_step_unitary
   ready := givens_boundary_step_ready
-
-/-- Every complex square matrix on a finite linearly ordered index type with decidable equality
-admits a unitary Hessenberg decomposition via the complex Givens boundary oracle. -/
-alias exists_unitary_hessenberg_reduction_givens := _root_.MatDecompFormal.Instances.exists_unitary_hessenberg_reduction_complex
 
 /--
 Certifies a unitary Hessenberg decomposition of `A` and, for every positive-dimensional
@@ -178,7 +174,7 @@ def exists_unitary_hessenberg_reduction_givens_with_boundary_step_trace
     (A : Matrix ι ι ℂ) :
     ComplexGivensHessenbergStepTrace A := by
   exact
-    { decomposition := exists_unitary_hessenberg_reduction_givens A
+    { decomposition := exists_unitary_hessenberg_reduction_complex A
       boundaryStepProduct := fun x_sub =>
         givensBoundaryStepQ_isProductOfComplexGivensMatrix x_sub }
 

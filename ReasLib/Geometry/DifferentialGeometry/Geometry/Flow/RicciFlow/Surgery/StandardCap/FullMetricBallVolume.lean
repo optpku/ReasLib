@@ -57,8 +57,8 @@ variable (hOriginal : ∀ i, f i = neckAmbientMap U (d₀ i))
 variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
@@ -78,7 +78,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
       riemannianVolumeMeasure (𝓡 3) CurvGE3 metric (Metric.closedBall (0 : CurvGE3) (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
@@ -93,7 +93,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
   dsimp only
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   apply ((w b).normalized_tip_ball_volume_ge heps hρ hρD).trans
   apply DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_le_of_injective_local_isometry
     (scaleMetric Q (d b).scalar_pos (w b).data.outMetric)
@@ -118,7 +118,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := CurvGRet) Δ),
       IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
       Icc 0 T ⊆ Δ.carrier → Ioo 0 T ⊆ Δ.regular →
@@ -139,7 +139,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   dsimp only
   intro Δ S hS hstart hcarrier hregular hRm t ht
   have hsmall : Real.exp (-(9 * K * T)) * ρ < D := by
@@ -223,7 +223,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     let ν := Real.exp (-(27 * K * T)) / 4 *
       (riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
         (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
@@ -291,7 +291,7 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
       riemannianVolumeMeasure (𝓡 3) CurvGE3 metric (Metric.closedBall p.val (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
@@ -306,7 +306,7 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
   dsimp only
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   apply (CanonicalStaticInsertionWitness.normalized_window_ball_volume_ge (w b) heps p hρ hmargin).trans
   apply DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_le_of_injective_local_isometry
     (scaleMetric Q (d b).scalar_pos (w b).data.outMetric)
@@ -341,8 +341,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -356,7 +356,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
         (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
       ∀ p : standardCapWindow D, ‖p.val‖ ≤ R₀ → ∀ r : ℝ, 0 < r → r ≤ 1 → ‖p.val‖ + r < D →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (scaleMetric Q (d b).scalar_pos gRet)
@@ -375,7 +375,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
   intro p hp r hr hr1 hmargin
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   apply (hνbound (w b) heps p hp r hr hr1 hmargin).trans
   apply DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_le_of_injective_local_isometry
     (scaleMetric Q (d b).scalar_pos (w b).data.outMetric)
@@ -415,8 +415,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -430,7 +430,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
         (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
       ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3)
         (M := finiteCapRetained transitionEnd_pos hδ f hf hdisj R) Δ),
         IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
@@ -494,8 +494,8 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -514,7 +514,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
         ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd ∧
           finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
             ((w b).window x) = q ∧
-          let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           ∀ r : ℝ, 0 < r → r ≤ 1 → r < D - transitionEnd →
             ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
               riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R)
@@ -537,7 +537,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
   dsimp only
   intro q hq
   obtain ⟨b, x, hx, himage⟩ := finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
-    I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
       k' d w (by linarith) q hq
   refine ⟨b, x, hx, himage, ?_⟩
   intro r hr hr1 hrD
@@ -572,8 +572,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -587,7 +587,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
         (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) ((finiteCapRetained transitionEnd_pos hδ f hf hdisj R)).isOpen)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
       ∀ p : standardCapWindow D, ‖p.val‖ ≤ R₀ → ∀ r : ℝ, 0 < r → Real.sqrt Q * r ≤ 1 → ‖p.val‖ + Real.sqrt Q * r < D →
         ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) gRet
@@ -610,7 +610,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
   intro p hp r hr hr1 hmargin
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr (d b).scalar_pos
   have hv := hvolume I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
     p hp (Real.sqrt Q * r) (mul_pos hsqrt hr) hr1 hmargin
@@ -639,8 +639,8 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -656,7 +656,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∀ (q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (r : ℝ), 0 < r →
         (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) * r ≤ δ) →
+          Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) * r ≤ δ) →
         (ENNReal.ofReal ν * ENNReal.ofReal r ^ 3 ≤
           riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) gRet
             (riemannianBallOf gRet q r)) ∨
@@ -681,7 +681,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
   dsimp only
   intro q r hr hscale
   have hscale2 (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}) :
-      Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) * (2 * r) ≤ δ₀ := by
+      Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) * (2 * r) ≤ δ₀ := by
     have h := (hscale b).trans (min_le_left (δ₀ / 2) 1)
     nlinarith
   rcases hcover I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
@@ -714,8 +714,8 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -753,7 +753,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R).isOpen)
   dsimp only
   let scales : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℝ :=
-    fun b => Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
+    fun b => Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)))
   obtain ⟨C, hC⟩ := (Set.finite_range scales).bddAbove
   have hCpos : 0 < max C 1 := zero_lt_one.trans_le (le_max_right C 1)
   let r₀ := δ / max C 1
@@ -802,8 +802,8 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ∀ {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ},
       ∀ (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹),
       ∀ (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
-      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b)),
+    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b)),
+      ∀ (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b)),
       ∀ (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true),
       ∀ {A D ε : ℝ} {hA : 0 < A} {m : ℕ},
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),

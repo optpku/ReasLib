@@ -17,7 +17,7 @@ namespace ForcedComputation.VelocityDetector
 open ShearFlows
 
 def centeredRepresentative (x : Plane) : Plane :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   fun j => x j - (⌊x j + 1 / 2⌋ : ℤ)
 
 def torusNorm (x : Plane) : ℝ := ‖planeCoordinates.symm (centeredRepresentative x)‖

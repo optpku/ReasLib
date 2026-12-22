@@ -464,7 +464,7 @@ private theorem intrinsicUhlenbeckIota_spec :
         (metricCompInFrame (I := I) S (fun a x => basisAt x a))
         (ricciCompInFrame (I := I) S (fun a x => basisAt x a)) := by
       intro τ x i j
-      exact metricCompInFrame_timeDeriv (I := I) S hS (fun a x => basisAt x a) τ x i j
+      exact metricCompInFrame_hasDerivWithinAt (I := I) S hS (fun a x => basisAt x a) τ x i j
     have hgram_cont : ∀ x : M, ∀ a b : Fin 3,
         ContinuousOn (fun s : ℝ =>
           movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota s x a b)
@@ -771,7 +771,6 @@ variable (hgram : ∀ t : ℝ, t ∈ Set.Icc 0 T → ∀ x : M, ∀ a b : Fin 3,
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota t x a b =
   movingFrameGramInFrame (metricCompInFrame (I := I) S (fun a x => basisAt x a)) iota 0 x a b)
 
-
 section Helpers
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
@@ -822,7 +821,7 @@ private theorem pulledRmComp_pullback
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) :
-    UhlenbeckPullbackRmComponents iota
+    UhlenbeckPullbackFourComponents iota
       (solutionRm04CompInFrame (I := I) S.base.rm04 (fun a x => basisAt x a))
       (pulledRmComp S basisAt iota) := by
   intro t x a b c d
@@ -962,7 +961,7 @@ private theorem fiberRegion_pulledRmComp_eq_rm
   intro a b c d
   let moving : Module.Basis (Fin 3) Real (TangentSpace I x) :=
     uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x
-  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = kd i j := by
+  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = delta3 i j := by
     intro i j
     dsimp [moving]
     exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
@@ -1006,18 +1005,18 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
   have hP : ∀ i j : Fin 3, P j i = moving.repr (basisAt x i) j := by
     intro i j
     rfl
-  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = kd i j := by
+  have hmovingOrth : ∀ i j : Fin 3, (S.base.metric t).inner x (moving i) (moving j) = delta3 i j := by
     intro i j
     dsimp [moving]
     exact uhlenbeckMovingBasis_orthonormalBasisAt (I := I) (M := M) hT S basisAt iota hiota0 hgram x
       (horth0 x) ht i j
   have hginv : ∀ i j : Fin 3,
       (∑ k : Fin 3, solutionInverseMetricComponents S basisAt t x i k *
-        (S.base.metric t).inner x (basisAt x k) (basisAt x j)) = kd i j := by
+        (S.base.metric t).inner x (basisAt x k) (basisAt x j)) = delta3 i j := by
     intro i j
     have h := solutionInverseMetricComponents_mul_metric (I := I) (M := M) S basisAt t x i j
-    simpa [metricCompInFrame, kd] using h
-  have hiotaP : ∀ u v : Fin 3, (∑ i : Fin 3, iota t x u i * P v i) = kd u v := by
+    simpa [metricCompInFrame, delta3] using h
+  have hiotaP : ∀ u v : Fin 3, (∑ i : Fin 3, iota t x u i * P v i) = delta3 u v := by
     intro u v
     calc
       (∑ i : Fin 3, iota t x u i * P v i)
@@ -1027,9 +1026,9 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
       _ = moving.repr (moving u) v := by
             congr 1
             rw [uhlenbeckMovingBasis_apply, uhlenbeckEndomorphism_apply_basis]
-      _ = kd u v := by
+      _ = delta3 u v := by
             rw [moving.repr_self u, Finsupp.single_apply]
-            simp [kd]
+            simp [delta3]
   let Rf : Fin 3 → Fin 3 → ℝ := fun i j => S.ricciAt t x (vec2 (I := I) (moving i) (moving j))
   have hBpull : uhlenbeckPullbackRmInFrame iota
         (uhlenbeckBTensorInFrame (solutionInverseMetricComponents S basisAt)
@@ -1041,7 +1040,7 @@ private theorem fiberRegion_pulledBTensor_eq_bTensorDown
     have hinv : (fun u v => ∑ i, P u i * Q i v) =
         (fun u v => if u = v then (1 : ℝ) else 0) := by
       funext u v
-      simpa only [Q, kd, mul_comm, eq_comm] using hiotaP v u
+      simpa only [Q, delta3, mul_comm, eq_comm] using hiotaP v u
     have hcomp := congrFun (pullbackComponents_comp P Q A) (slots4 a b c d)
     rw [hinv, pullbackComponents_id, pullbackComponents_slots4] at hcomp
     have hframe (i j k l : Fin 3) :
@@ -1223,7 +1222,7 @@ private theorem fiber_region_heat_reaction_on
   have hlap : UhlenbeckLaplacianPullbackComponents iota roughLapRm04 roughLapD := by
     intro t x a b c d
     rfl
-  have hB : UhlenbeckPullbackBComponents iota Borig Bpull := by
+  have hB : UhlenbeckPullbackFourComponents iota Borig Bpull := by
     intro t x a b c d
     rfl
   have hU : UhlenbeckCurvatureEvolutionInFrameOn (D := D)
@@ -1774,7 +1773,6 @@ private theorem radialTransportTensorExtension_regionProjMatrix_eq_conj
   rw [hconj, hmatrixY]
   rfl
 
-
 omit [IsManifold I 3 M] [SigmaCompactSpace M] [NeZero (Module.finrank Real E)]
   [T2Space (TangentBundle I M)] [I.Boundaryless] in
 private theorem fiberRegion_hasFlatSupportSectionsOn
@@ -2049,7 +2047,6 @@ private theorem fiberRegionPropagationOn_of_bundleMaximumPrinciple
 
 end TensorTransport
 
-
 end RadialTransportLinear
 
 omit [I.Boundaryless] in
@@ -2186,7 +2183,6 @@ private theorem curvatureOperatorRegionPropagationOn_of_initial_region_aux
 end DifferentialGeometry.PDE.RicciFlow
 
 end
-
 
 noncomputable section
 

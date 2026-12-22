@@ -283,7 +283,7 @@ theorem directional_le_gradientLimits_hull_support
       (f := f) hf hf_closed hx hu
   rcases hdir with hbot | hrealizer
   · -- If the directional derivative is `⊥`, the support domination is automatic.
-    simpa [hbot] using (bot_le : (⊥ : EReal) ≤ SupportFunction.coordinate A u)
+    simp [hbot]
   · rcases hrealizer with ⟨q, hqClosure, hqEq⟩
     have hqMemA : q ∈ A := by
       -- Passing from `closure S(x)` to `cl (conv S(x))` only uses `S(x) ⊆ conv S(x)`.

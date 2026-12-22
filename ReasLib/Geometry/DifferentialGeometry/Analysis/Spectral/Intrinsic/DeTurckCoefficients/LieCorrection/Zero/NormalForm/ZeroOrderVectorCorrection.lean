@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Basic
 
 noncomputable section
 
@@ -51,15 +52,6 @@ private lemma nf_V0_h1 (i j : Fin n) :
   rw [sum_swap_after_3, sum_swap_after_2, sum_swap_after_1, Finset.sum_comm, sum_swap_after_2]
   refine sum_congr_5 (fun a b c d e => ?_)
   rw [hdga1s i c b a, hcgs a j]
-  try ring
-
-include hcgs hdgbgs in
-private lemma nf_V0_h2 (i j : Fin n) :
-    (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ig b0 b1 * (ig b2 b3 * (dgbg i b2 b0 b4 * cg b4 j * f b1 b3))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, cg j a * dgbg i b c a * f d e * ig b d * ig c e) := by
-  rw [sum_swap_after_3, sum_swap_after_2, sum_swap_after_1, Finset.sum_comm, sum_swap_after_2]
-  refine sum_congr_5 (fun a b c d e => ?_)
-  rw [hdgbgs i c b a, hcgs a j]
   try ring
 
 include higs hcgs hga1s in
@@ -147,26 +139,9 @@ private lemma nf_V0_h19 (i j : Fin n) :
   try ring
 
 include hfs in
-private lemma nf_V0_h20 (i j : Fin n) :
-    (∑ b12, ∑ b13, ∑ b14, ig b13 b14 * dgbg i b13 b14 b12 * f b12 j) =
-      (∑ a, ∑ b, ∑ c, dgbg i a b c * f j c * ig a b) := by
-  rw [Finset.sum_comm, sum_swap_after_1]
-  refine sum_congr_3 (fun a b c => ?_)
-  rw [hfs c j]
-  try ring
-
-include hfs in
 private lemma nf_V0_h21 (i j : Fin n) :
     (∑ b12, ∑ b15, ∑ b16, ∑ b17, ga1 i b15 b12 * (ig b16 b17 * ga1 b16 b17 b15) * f b12 j) =
       (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga1 i b a * ga1 c d b * ig c d) := by
-  refine sum_congr_4 (fun a b c d => ?_)
-  rw [hfs a j]
-  try ring
-
-include hfs in
-private lemma nf_V0_h22 (i j : Fin n) :
-    (∑ b12, ∑ b15, ∑ b16, ∑ b17, ga1 i b15 b12 * (ig b16 b17 * gbg b16 b17 b15) * f b12 j) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga1 i b a * gbg c d b * ig c d) := by
   refine sum_congr_4 (fun a b c d => ?_)
   rw [hfs a j]
   try ring
@@ -185,22 +160,9 @@ private lemma nf_V0_h25 (i j : Fin n) :
   refine sum_congr_3 (fun a b c => ?_)
   ring
 
-private lemma nf_V0_h26 (i j : Fin n) :
-    (∑ b18, ∑ b19, ∑ b20, ig b19 b20 * dgbg j b19 b20 b18 * f i b18) =
-      (∑ a, ∑ b, ∑ c, dgbg j a b c * f i c * ig a b) := by
-  rw [Finset.sum_comm, sum_swap_after_1]
-  refine sum_congr_3 (fun a b c => ?_)
-  ring
-
 private lemma nf_V0_h27 (i j : Fin n) :
     (∑ b18, ∑ b21, ∑ b22, ∑ b23, ga1 j b21 b18 * (ig b22 b23 * ga1 b22 b23 b21) * f i b18) =
       (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga1 j b a * ga1 c d b * ig c d) := by
-  refine sum_congr_4 (fun a b c d => ?_)
-  ring
-
-private lemma nf_V0_h28 (i j : Fin n) :
-    (∑ b18, ∑ b21, ∑ b22, ∑ b23, ga1 j b21 b18 * (ig b22 b23 * gbg b22 b23 b21) * f i b18) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga1 j b a * gbg c d b * ig c d) := by
   refine sum_congr_4 (fun a b c d => ?_)
   ring
 
@@ -246,7 +208,7 @@ theorem zero_order_vector_correction_normal_form (i j : Fin n) :
       Finset.sum_add_distrib, Finset.sum_sub_distrib]
   linear_combination
     - nf_V0_h1 ig cg f dga1 hcgs hdga1s i j +
-    nf_V0_h2 ig cg f dgbg hcgs hdgbgs i j -
+    nf_V0_h1 ig cg f dgbg hcgs hdgbgs i j -
     nf_V0_h3 ig cg f ga1 higs hcgs hga1s i j +
     nf_V0_h4 ig cg f ga1 gbg higs hcgs hgbgs i j +
     nf_V0_h5 ig cg f ga1 higs hcgs hga1s i j -
@@ -254,7 +216,7 @@ theorem zero_order_vector_correction_normal_form (i j : Fin n) :
     nf_V0_h7 ig cg f ga1 higs hcgs hfs i j -
     nf_V0_h8 ig cg f ga1 gbg higs hcgs hfs i j -
     nf_V0_h1 ig cg f dga1 hcgs hdga1s j i +
-    nf_V0_h2 ig cg f dgbg hcgs hdgbgs j i -
+    nf_V0_h1 ig cg f dgbg hcgs hdgbgs j i -
     nf_V0_h3 ig cg f ga1 higs hcgs hga1s j i +
     nf_V0_h4 ig cg f ga1 gbg higs hcgs hgbgs j i +
     nf_V0_h5 ig cg f ga1 higs hcgs hga1s j i -
@@ -264,15 +226,15 @@ theorem zero_order_vector_correction_normal_form (i j : Fin n) :
     nf_V0_h17 f dig ga1 hfs i j -
     nf_V0_h17 f dig gbg hfs i j +
     nf_V0_h19 ig f dga1 hfs i j -
-    nf_V0_h20 ig f dgbg hfs i j +
+    nf_V0_h19 ig f dgbg hfs i j +
     nf_V0_h21 ig f ga1 hfs i j -
-    nf_V0_h22 ig f ga1 gbg hfs i j +
+    Internal.metricDerivative_four_right ig f ga1 gbg hfs i j +
     nf_V0_h23 f dig ga1 i j -
     nf_V0_h23 f dig gbg i j +
     nf_V0_h25 ig f dga1 i j -
-    nf_V0_h26 ig f dgbg i j +
+    nf_V0_h25 ig f dgbg i j +
     nf_V0_h27 ig f ga1 i j -
-    nf_V0_h28 ig f ga1 gbg i j
+    Internal.metricDerivative_four_left ig f ga1 gbg i j
 
 end
 

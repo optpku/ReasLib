@@ -53,7 +53,7 @@ theorem gradientRicciSoliton_potential_gradient_linear_growth
   have hinner_nonneg (x : M) :
       0 ≤ g.inner x (gradFun (I := I) g f x)
         (gradFun (I := I) g f x) :=
-    gInner_self_nonneg (I := I) g x (gradFun (I := I) g f x)
+    metric_inner_self_nonneg (I := I) g x (gradFun (I := I) g f x)
   have hq_identity (x : M) :
       q x = 1 + metricScalarAt (I := I) g x - lower +
         g.inner x (gradFun (I := I) g f x)
@@ -142,7 +142,7 @@ theorem gradientRicciSoliton_potential_gradient_linear_growth
         Real.sqrt (g.inner x (gradFun (I := I) g u x)
           (gradFun (I := I) g u x)) =
           |sigma / (2 * u x)| * s := by
-      rw [hgrad_u, gInner_smul_self (I := I) g x,
+      rw [hgrad_u, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x,
         Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
     rw [hnorm, abs_div, abs_of_pos (mul_pos (by norm_num) (hu_pos x))]
     have hcoeff : 0 ≤ |sigma| / (2 * u x) :=
@@ -216,7 +216,7 @@ theorem gradientRicciSoliton_exists_globalIntegralCurve_potential
   have hv : ContMDiff I (I.prod (modelWithCornersSelf Real E))
       (↑(⊤ : ℕ∞) : WithTop ℕ∞)
       (fun x : M => (⟨x, v x⟩ : TangentBundle I M)) :=
-    gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    Operator.gradFun_contMDiff_total (I := I) g f.contMDiff
   let p : M := Classical.choice inferInstance
   obtain ⟨A, hA, hgrowth⟩ :=
     gradientRicciSoliton_potential_gradient_linear_growth

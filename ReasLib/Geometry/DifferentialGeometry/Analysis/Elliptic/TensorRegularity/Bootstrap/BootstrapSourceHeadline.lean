@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
   RealInnerProductSpace ENNReal NNReal
@@ -24,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -52,10 +50,10 @@ omit [NeZero dimE] in
 private lemma exists_densityMul_sourcePairingCoeff_wkpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s) :
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {F : SmoothCcTensor g r s},
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α P) ⊆ K) →
       ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
       Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -66,15 +64,15 @@ private lemma exists_densityMul_sourcePairingCoeff_wkpNorm_le
             (fun y => densityOnEuclid (I := I) g α y *
               sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y) Ω'' ≤
           ENNReal.ofReal Kc *
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) m 2
                 (tensorComponentEuclid (I := I) (M := M) g r s F α P) Ω'' := by
   classical
-  set cF : CompIdx E r s × CompIdx E r s → EuclN → ℝ :=
+  set cF : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s → EuclN → ℝ :=
     fun a y => densityOnEuclid (I := I) g α y *
       gramInvEntry (I := I) (M := M) g r s α a.1 P₀ y *
       covChartMetricGram (I := I) (M := M) g r s α a.2 a.1 y with hcF_def
-  have hcF_cd : ∀ a ∈ (Finset.univ : Finset (CompIdx E r s × CompIdx E r s)),
+  have hcF_cd : ∀ a ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)),
       ContDiffOn ℝ ∞ (cF a) (chartTargetEuclid (I := I) (M := M) α) := by
     intro a _
     exact ((densityOnEuclid_contDiffOn (I := I) g α).mul
@@ -85,19 +83,19 @@ private lemma exists_densityMul_sourcePairingCoeff_wkpNorm_le
       Finset.univ cF hcF_cd
   refine ⟨Kc, hKc_nn, ?_⟩
   intro F hF_support hF_K Ω'' hΩ''_open hΩ''_target
-  set vF : CompIdx E r s × CompIdx E r s → EuclN → ℝ :=
+  set vF : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s → EuclN → ℝ :=
     fun a => tensorComponentEuclid (I := I) (M := M) g r s F α a.2 with hvF_def
-  have hvF_cd : ∀ a ∈ (Finset.univ : Finset (CompIdx E r s × CompIdx E r s)),
+  have hvF_cd : ∀ a ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)),
       ContDiff ℝ ∞ (vF a) := fun a _ =>
     tensorComponentEuclid_contDiff (I := I) (M := M) g r s F α a.2 hF_support
-  have hvF_compact : ∀ a ∈ (Finset.univ : Finset (CompIdx E r s × CompIdx E r s)),
+  have hvF_compact : ∀ a ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)),
       HasCompactSupport (vF a) := fun a _ =>
     tensorComponentEuclid_hasCompactSupport (I := I) (M := M) g r s F α a.2 hF_support
-  have hvF_K : ∀ a ∈ (Finset.univ : Finset (CompIdx E r s × CompIdx E r s)),
+  have hvF_K : ∀ a ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)),
       tsupport (vF a) ⊆ K := fun a _ => hF_K a.2
-  have hvF_bd : ∀ a ∈ (Finset.univ : Finset (CompIdx E r s × CompIdx E r s)),
+  have hvF_bd : ∀ a ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s)),
       iteratedWeakSobolevNorm (d := dimE) m 2 (vF a) Ω'' ≤
-        ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) m 2
+        ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) m 2
           (tensorComponentEuclid (I := I) (M := M) g r s F α P) Ω'' := by
     intro a _
     exact Finset.single_le_sum
@@ -114,9 +112,9 @@ private lemma exists_densityMul_sourcePairingCoeff_wkpNorm_le
     intro y _
     change densityOnEuclid (I := I) g α y *
         sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y =
-      ∑ a : CompIdx E r s × CompIdx E r s, cF a y * vF a y
-    have h_rhs : (∑ a : CompIdx E r s × CompIdx E r s, cF a y * vF a y) =
-        ∑ Q : CompIdx E r s, ∑ P : CompIdx E r s,
+      ∑ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s, cF a y * vF a y
+    have h_rhs : (∑ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s, cF a y * vF a y) =
+        ∑ Q : TensorCompIdx (E := E) r s, ∑ P : TensorCompIdx (E := E) r s,
           cF (Q, P) y * vF (Q, P) y :=
       Fintype.sum_prod_type _
     rw [h_rhs]
@@ -140,10 +138,10 @@ omit [NeZero dimE] in
 private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s) :
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {T : SmoothCcTensor g r s},
       tsupport T.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
       ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
       Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -154,11 +152,11 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
             (fun y => densityOnEuclid (I := I) g α y *
               covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y) Ω'' ≤
           ENNReal.ofReal Kc *
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
   classical
-  set Idx := CompIdx E r s × CompIdx E r s × Fin dimE × Fin dimE
+  set Idx := TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × Fin dimE
   set cT : Idx → EuclN → ℝ :=
     fun a y => densityOnEuclid (I := I) g α y *
       covChartMetricGram (I := I) (M := M) g r s α a.1 a.2.1 y *
@@ -171,7 +169,7 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
     refine (((densityOnEuclid_contDiffOn (I := I) g α).mul
       (covChartMetricGram_contDiffOn (I := I) (M := M) g r s α a.1 a.2.1)).mul
       (chartInvGramEuclid_contDiffOn (I := I) g α a.2.2.1 a.2.2.2)).mul ?_
-    exact euclidPartial_contDiffOn_target (I := I) (M := M) α a.2.2.2
+    exact euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α a.2.2.2
       (gramInvEntry_contDiffOn (I := I) (M := M) g r s α a.2.1 P₀)
   obtain ⟨Kc, hKc_nn, hKc⟩ :=
     exists_wkpNorm_chartCoeffSum_bddBy (I := I) (M := M) α hK hK_target m
@@ -181,7 +179,7 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
   set vT : Idx → EuclN → ℝ :=
     fun a => euclidPartial (E := E) a.2.2.1
       (tensorComponentEuclid (I := I) (M := M) g r s T α a.1) with hvT_def
-  have hT_comp_cd : ∀ P : CompIdx E r s,
+  have hT_comp_cd : ∀ P : TensorCompIdx (E := E) r s,
       ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P) :=
     fun P => tensorComponentEuclid_contDiff (I := I) (M := M) g r s T α P hT_support
   have hvT_cd : ∀ a ∈ (Finset.univ : Finset Idx), ContDiff ℝ ∞ (vT a) :=
@@ -192,7 +190,7 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
     fun a _ => (euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)
   have hvT_bd : ∀ a ∈ (Finset.univ : Finset Idx),
       iteratedWeakSobolevNorm (d := dimE) m 2 (vT a) Ω'' ≤
-        ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+        ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
     intro a _
     have h_mem_succ : MemWkp (d := dimE) (m + 1) 2
@@ -219,7 +217,7 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
         covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y =
       ∑ a : Idx, cT a y * vT a y
     have h_rhs : (∑ a : Idx, cT a y * vT a y) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           ∑ k : Fin dimE, ∑ l : Fin dimE,
             cT (P, Q, k, l) y * vT (P, Q, k, l) y :=
       (Fintype.sum_prod_type _).trans
@@ -247,10 +245,10 @@ omit [NeZero dimE] in
 private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s) :
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {T : SmoothCcTensor g r s},
       tsupport T.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
       ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
       Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -263,12 +261,12 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
               covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀ y)
             Ω'' ≤
           ENNReal.ofReal Kc *
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
   classical
-  set IdxA := CompIdx E r s × CompIdx E r s × Fin dimE × Fin dimE
-  set IdxBC := CompIdx E r s × CompIdx E r s × Fin dimE × Fin dimE × CompIdx E r s
+  set IdxA := TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × Fin dimE
+  set IdxBC := TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × Fin dimE × TensorCompIdx (E := E) r s
   set cA : IdxA → EuclN → ℝ :=
     fun a y => densityOnEuclid (I := I) g α y *
       covChartMetricGram (I := I) (M := M) g r s α a.1 a.2.1 y *
@@ -301,7 +299,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
       (chartInvGramEuclid_contDiffOn (I := I) g α a.2.2.1 a.2.2.2.1)).mul
       (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α a.2.2.1
         a.1.1 a.2.2.2.2.1 a.1.2 a.2.2.2.2.2)).mul ?_
-    exact (euclidPartial_contDiffOn_target (I := I) (M := M) α a.2.2.2.1
+    exact (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α a.2.2.2.1
       (gramInvEntry_contDiffOn (I := I) (M := M) g r s α a.2.1 P₀)).add
       (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M)
         g r s α P₀ a.2.2.2.1 a.2.1)
@@ -313,10 +311,10 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
       Finset.univ cBC hcBC_cd
   refine ⟨KcA + KcBC, by positivity, ?_⟩
   intro T hT_support hT_K Ω'' hΩ''_open hΩ''_target
-  have hT_comp_cd : ∀ P : CompIdx E r s,
+  have hT_comp_cd : ∀ P : TensorCompIdx (E := E) r s,
       ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P) :=
     fun P => tensorComponentEuclid_contDiff (I := I) (M := M) g r s T α P hT_support
-  have hT_comp_succ : ∀ P : CompIdx E r s, MemWkp (d := dimE) (m + 1) 2
+  have hT_comp_succ : ∀ P : TensorCompIdx (E := E) r s, MemWkp (d := dimE) (m + 1) 2
       (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' :=
     fun P => memWkp_of_smooth_compactSupport_anyOpen (d := dimE) hΩ''_open
       (by simpa using hT_comp_cd P)
@@ -333,7 +331,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
     fun a _ => (euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)
   have hvA_bd : ∀ a ∈ (Finset.univ : Finset IdxA),
       iteratedWeakSobolevNorm (d := dimE) m 2 (vA a) Ω'' ≤
-        ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+        ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
     intro a _
     refine (wkpNorm_euclidPartial_le (E := E) hΩ''_open
@@ -355,7 +353,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
       tsupport (vBC a) ⊆ K := fun a _ => hT_K a.2.2.2.2
   have hvBC_bd : ∀ a ∈ (Finset.univ : Finset IdxBC),
       iteratedWeakSobolevNorm (d := dimE) m 2 (vBC a) Ω'' ≤
-        ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+        ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
     intro a _
     refine (wkpNorm_mono_order (d := dimE) (Nat.le_succ m) (vBC a) Ω'').trans ?_
@@ -378,15 +376,15 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
         covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀ y =
       (∑ a : IdxA, cA a y * vA a y) + ∑ a : IdxBC, cBC a y * vBC a y
     have hA_rhs : (∑ a : IdxA, cA a y * vA a y) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           ∑ k : Fin dimE, ∑ l : Fin dimE,
             cA (P, Q, k, l) y * vA (P, Q, k, l) y :=
       (Fintype.sum_prod_type _).trans
         (Fintype.sum_congr _ _ fun _ => (Fintype.sum_prod_type _).trans
           (Fintype.sum_congr _ _ fun _ => Fintype.sum_prod_type _))
     have hBC_rhs : (∑ a : IdxBC, cBC a y * vBC a y) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
-          ∑ k : Fin dimE, ∑ l : Fin dimE, ∑ p : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
+          ∑ k : Fin dimE, ∑ l : Fin dimE, ∑ p : TensorCompIdx (E := E) r s,
             cBC (P, Q, k, l, p) y * vBC (P, Q, k, l, p) y :=
       (Fintype.sum_prod_type _).trans
         (Fintype.sum_congr _ _ fun _ => (Fintype.sum_prod_type _).trans
@@ -406,13 +404,13 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
             (euclidPartial (E := E) k
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) y *
               lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q y +
-            (∑ p : CompIdx E r s,
+            (∑ p : TensorCompIdx (E := E) r s,
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1
                 P.2 p.2 y *
                 tensorComponentEuclid (I := I) (M := M) g r s T α p y) *
               euclidPartial (E := E) l
                 (gramInvEntry (I := I) (M := M) g r s α Q P₀) y +
-            (∑ p : CompIdx E r s,
+            (∑ p : TensorCompIdx (E := E) r s,
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1
                 P.2 p.2 y *
                 tensorComponentEuclid (I := I) (M := M) g r s T α p y) *
@@ -427,7 +425,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
           densityOnEuclid (I := I) g α y *
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
             chartInvGramEuclid (I := I) g α k l y *
-            ((∑ p : CompIdx E r s,
+            ((∑ p : TensorCompIdx (E := E) r s,
               covDerivLowerOrderCoeff (I := I) (M := M) g r s α k P.1 p.1
                 P.2 p.2 y *
                 tensorComponentEuclid (I := I) (M := M) g r s T α p y) *
@@ -457,9 +455,9 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
   exact add_le_add hA_le hBC_le
 
 private noncomputable def weightedGradChartCoeff
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (P₀ : CompIdx E r s)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin dimE)
-    (a : CompIdx E r s × CompIdx E r s × Fin dimE × CompIdx E r s) :
+    (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s) :
     EuclN → ℝ :=
   fun y => densityOnEuclid (I := I) g α y *
     covChartMetricGram (I := I) (M := M) g r s α a.1 a.2.1 y *
@@ -471,9 +469,9 @@ private noncomputable def weightedGradChartCoeff
 omit [T2Space M] [CompactSpace M] in
 omit [NeZero dimE] in
 private lemma weightedGradChartCoeff_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (P₀ : CompIdx E r s)
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin dimE)
-    (a : CompIdx E r s × CompIdx E r s × Fin dimE × CompIdx E r s) :
+    (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (weightedGradChartCoeff (I := I) (M := M) g r s α P₀ l a)
       (chartTargetEuclid (I := I) (M := M) α) := by
   unfold weightedGradChartCoeff
@@ -488,19 +486,19 @@ private lemma weightedGradChartCoeff_contDiffOn
 omit [NeZero dimE] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private lemma weightedGradCoeff_eq_chartCoeffSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M) (P₀ : CompIdx E r s)
+    (T : SmoothCcTensor g r s) (α : M) (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin dimE) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     weightedGradCoeff (I := I) (M := M) g r s T α P₀ l y =
-      ∑ a : CompIdx E r s × CompIdx E r s × Fin dimE × CompIdx E r s,
+      ∑ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s,
         weightedGradChartCoeff (I := I) (M := M) g r s α P₀ l a y *
           tensorComponentEuclid (I := I) (M := M) g r s T α a.2.2.2 y := by
   classical
-  have h_rhs : (∑ a : CompIdx E r s × CompIdx E r s × Fin dimE × CompIdx E r s,
+  have h_rhs : (∑ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s,
       weightedGradChartCoeff (I := I) (M := M) g r s α P₀ l a y *
         tensorComponentEuclid (I := I) (M := M) g r s T α a.2.2.2 y) =
-      ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s, ∑ k : Fin dimE,
-        ∑ p : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s, ∑ k : Fin dimE,
+        ∑ p : TensorCompIdx (E := E) r s,
           weightedGradChartCoeff (I := I) (M := M) g r s α P₀ l (P, Q, k, p) y *
             tensorComponentEuclid (I := I) (M := M) g r s T α p y :=
     (Fintype.sum_prod_type _).trans
@@ -527,10 +525,10 @@ omit [NeZero dimE] in
 private lemma exists_gradientGroup_wkpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s) :
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ {T : SmoothCcTensor g r s},
       tsupport T.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
       ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
       Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -541,12 +539,12 @@ private lemma exists_gradientGroup_wkpNorm_le
             (fun y => ∑ l : Fin dimE, euclidPartial (E := E) l
               (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y) Ω'' ≤
           ENNReal.ofReal Kc *
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' := by
   classical
-  have hper : ∀ l : Fin dimE, ∃ Kl : ℝ, 0 ≤ Kl ∧ ∀ {v : (CompIdx E r s ×
-      CompIdx E r s × Fin dimE × CompIdx E r s) → EuclN → ℝ},
+  have hper : ∀ l : Fin dimE, ∃ Kl : ℝ, 0 ≤ Kl ∧ ∀ {v : (TensorCompIdx (E := E) r s ×
+      TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s) → EuclN → ℝ},
       (∀ a ∈ (Finset.univ : Finset _), ContDiff ℝ ∞ (v a)) →
       (∀ a ∈ (Finset.univ : Finset _), HasCompactSupport (v a)) →
       (∀ a ∈ (Finset.univ : Finset _), tsupport (v a) ⊆ K) →
@@ -570,28 +568,28 @@ private lemma exists_gradientGroup_wkpNorm_le
   choose Kl hKl_nn hKl using hper
   refine ⟨∑ l : Fin dimE, Kl l, Finset.sum_nonneg (fun l _ => hKl_nn l), ?_⟩
   intro T hT_support hT_K Ω'' hΩ''_open hΩ''_target
-  have hT_comp_cd : ∀ P : CompIdx E r s,
+  have hT_comp_cd : ∀ P : TensorCompIdx (E := E) r s,
       ContDiff ℝ ∞ (tensorComponentEuclid (I := I) (M := M) g r s T α P) :=
     fun P => tensorComponentEuclid_contDiff (I := I) (M := M) g r s T α P hT_support
-  have hT_comp_compact : ∀ P : CompIdx E r s,
+  have hT_comp_compact : ∀ P : TensorCompIdx (E := E) r s,
       HasCompactSupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) :=
     fun P => tensorComponentEuclid_hasCompactSupport (I := I) (M := M)
       g r s T α P hT_support
   set Wext : Fin dimE → EuclN → ℝ :=
-    fun l y => ∑ a : CompIdx E r s × CompIdx E r s × Fin dimE × CompIdx E r s,
+    fun l y => ∑ a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s × Fin dimE × TensorCompIdx (E := E) r s,
       weightedGradChartCoeff (I := I) (M := M) g r s α P₀ l a y *
         tensorComponentEuclid (I := I) (M := M) g r s T α a.2.2.2 y
     with hWext_def
-  have h_comp_cd : ∀ (l : Fin dimE) (a : CompIdx E r s × CompIdx E r s ×
-      Fin dimE × CompIdx E r s) (_ : a ∈ (Finset.univ : Finset _)),
+  have h_comp_cd : ∀ (l : Fin dimE) (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
+      Fin dimE × TensorCompIdx (E := E) r s) (_ : a ∈ (Finset.univ : Finset _)),
       ContDiff ℝ ∞ (fun y => tensorComponentEuclid (I := I) (M := M)
         g r s T α a.2.2.2 y) := fun l a _ => hT_comp_cd a.2.2.2
-  have h_comp_compact : ∀ (l : Fin dimE) (a : CompIdx E r s × CompIdx E r s ×
-      Fin dimE × CompIdx E r s) (_ : a ∈ (Finset.univ : Finset _)),
+  have h_comp_compact : ∀ (l : Fin dimE) (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
+      Fin dimE × TensorCompIdx (E := E) r s) (_ : a ∈ (Finset.univ : Finset _)),
       HasCompactSupport (fun y => tensorComponentEuclid (I := I) (M := M)
         g r s T α a.2.2.2 y) := fun l a _ => hT_comp_compact a.2.2.2
-  have h_comp_K : ∀ (l : Fin dimE) (a : CompIdx E r s × CompIdx E r s ×
-      Fin dimE × CompIdx E r s) (_ : a ∈ (Finset.univ : Finset _)),
+  have h_comp_K : ∀ (l : Fin dimE) (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
+      Fin dimE × TensorCompIdx (E := E) r s) (_ : a ∈ (Finset.univ : Finset _)),
       tsupport (fun y => tensorComponentEuclid (I := I) (M := M)
         g r s T α a.2.2.2 y) ⊆ K := fun l a _ => hT_K a.2.2.2
   have hWext_cd : ∀ l : Fin dimE, ContDiff ℝ ∞ (Wext l) := by
@@ -612,12 +610,12 @@ private lemma exists_gradientGroup_wkpNorm_le
     memWkp_of_smooth_compactSupport_anyOpen (d := dimE) hΩ''_open
       (by simpa using hWext_cd l) (hWext_compact l)
       (by norm_num : (1 : ℝ≥0∞) ≤ 2) (m + 1)
-  have h_comp_bd : ∀ (l : Fin dimE) (a : CompIdx E r s × CompIdx E r s ×
-      Fin dimE × CompIdx E r s) (_ : a ∈ (Finset.univ : Finset _)),
+  have h_comp_bd : ∀ (l : Fin dimE) (a : TensorCompIdx (E := E) r s × TensorCompIdx (E := E) r s ×
+      Fin dimE × TensorCompIdx (E := E) r s) (_ : a ∈ (Finset.univ : Finset _)),
       iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
         (fun y => tensorComponentEuclid (I := I) (M := M)
           g r s T α a.2.2.2 y) Ω'' ≤
-        ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+        ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' :=
     fun l a _ => Finset.single_le_sum
       (f := fun P => iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
@@ -626,7 +624,7 @@ private lemma exists_gradientGroup_wkpNorm_le
   have hWext_bd : ∀ l : Fin dimE,
       iteratedWeakSobolevNorm (d := dimE) (m + 1) 2 (Wext l) Ω'' ≤
         ENNReal.ofReal (Kl l) *
-          ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+          ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
             (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' :=
     fun l => (hKl l (h_comp_cd l) (h_comp_compact l) (h_comp_K l)
       hΩ''_open hΩ''_target (h_comp_bd l)).2
@@ -657,7 +655,7 @@ private lemma exists_gradientGroup_wkpNorm_le
   have h_partial_le : ∀ l ∈ (Finset.univ : Finset (Fin dimE)),
       iteratedWeakSobolevNorm (d := dimE) m 2 (euclidPartial (E := E) l (Wext l)) Ω'' ≤
         ENNReal.ofReal (Kl l) *
-          ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+          ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
             (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' :=
     fun l _ => (wkpNorm_euclidPartial_le (E := E) hΩ''_open (hWext_cd l)
       (hWext_mem l) l).trans (hWext_bd l)
@@ -671,7 +669,7 @@ private lemma exists_gradientGroup_wkpNorm_le
     hΩ''_open h_ae]
   refine (wkpNorm_sum_le_of_bounds (d := dimE) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ''_open Finset.univ _
     (fun l _ => h_partial_mem l) Kl (fun l _ => hKl_nn l)
-    (∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+    (∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
       (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'')
     h_partial_le).trans ?_
   rw [ENNReal.ofReal_sum_of_nonneg (fun l _ => hKl_nn l)]
@@ -681,13 +679,13 @@ omit [NeZero dimE] in
 theorem tensorComponentWeakRHS_wkpNorm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s) :
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s) :
     ∃ Kc : ℝ, 0 ≤ Kc ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-      (∀ Q : CompIdx E r s,
+      (∀ Q : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
       ∀ {Ω'' : Set EuclN}, IsOpen Ω'' →
       Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α →
@@ -695,10 +693,10 @@ theorem tensorComponentWeakRHS_wkpNorm_le
           (tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀)
           Ω'' ≤
         ENNReal.ofReal Kc *
-          ((∑ Q : CompIdx E r s,
+          ((∑ Q : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) m 2
                 (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
   classical
@@ -787,9 +785,9 @@ theorem tensorComponentWeakRHS_wkpNorm_le
       hΩ''_open hG1_mem hnG2_mem).trans ?_
     rw [hnG2_norm]
   refine h_tri.trans ?_
-  set SF : ℝ≥0∞ := ∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) m 2
+  set SF : ℝ≥0∞ := ∑ Q : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) m 2
     (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'' with hSF_def
-  set ST : ℝ≥0∞ := ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+  set ST : ℝ≥0∞ := ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
     (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' with hST_def
   have hsum : Kc1 + Kc2 + Kc3 + Kc4 ≥ 0 := by positivity
   have hG1_final : iteratedWeakSobolevNorm (d := dimE) m 2 G1 Ω'' ≤

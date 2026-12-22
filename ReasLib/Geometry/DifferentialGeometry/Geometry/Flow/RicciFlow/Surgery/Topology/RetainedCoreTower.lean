@@ -18,7 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-
 private theorem isManifold_opens {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M]
     (U : TopologicalSpace.Opens M) : IsManifold (𝓡∂ 3) ∞ (↥U) :=
@@ -200,7 +199,7 @@ end RetainedCoreObservationTower
 
 namespace ObservedHistory
 
-private theorem IsPrefixOf.restrict_prefix {H K : ObservedHistory.{u}}
+protected theorem IsPrefixOf.restrict_prefix {H K : ObservedHistory.{u}}
     (h : H.IsPrefixOf K) {t : Icc (0 : ℝ) K.horizon} (ht : H.horizon ≤ t.1) :
     H.IsPrefixOf (K.restrict t) := by
   refine ⟨ht, ?_⟩

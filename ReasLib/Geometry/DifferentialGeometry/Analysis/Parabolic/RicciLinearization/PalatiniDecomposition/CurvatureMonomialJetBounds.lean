@@ -310,10 +310,6 @@ lemma antidiagonalTupleGridWindow_mono (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b
   refine Finset.sum_le_sum fun e _ => ?_
   exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
 
-lemma le_antidiagonalTupleGrid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (q : ℕ) (hq : 1 ≤ q) :
-    b q ≤ Combinatorics.antidiagonalTupleGrid b q :=
-  _root_.DifferentialGeometry.Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb q hq
-
 private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
     (g₀ : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (σ : Equiv.Perm (Fin 4)) :
@@ -343,7 +339,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
             (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
               ((iteratedCovGrad (I := I) g₀ 0 2 l' S).toSection x)) (i + 2) := by
   classical
-  obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₀
+  obtain ⟨CP, hCP_nn, hCP⟩ := DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_antidiagonal_sum_bound (I := I) (M := M) g₀ hδ₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
   set CS : ℕ → ℝ := fun l => if l = 0 then fr ^ 2 * δ₀ ^ 2 else 1 with hCS_def
@@ -465,7 +461,7 @@ private theorem curvatureDecompositionMonomialCoeffField_pointwise_gridWindow
         nlinarith [mul_le_mul_of_nonneg_left hone hcs_nn]
       · have hsymm := riemannianFiberNormSq_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g₀ S l x
         have hsingle : b l ≤ Combinatorics.antidiagonalTupleGrid b l :=
-          le_antidiagonalTupleGrid b hb l hl1
+          Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb l hl1
         have hgw : Combinatorics.antidiagonalTupleGrid b l ≤
             Combinatorics.antidiagonalTupleGridWindow b (l + 2) :=
           Combinatorics.antidiagonalTupleGrid_le_window b hb (by omega)

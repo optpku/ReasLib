@@ -63,15 +63,6 @@ def SmoothConnectedSumRealizationsDiffeomorphic
     (c : OrientedBallChart M) (d : OrientedBallChart N) (a : BoundaryAttachment) : Prop :=
   _root_.DifferentialGeometry.Topology.SmoothConnectedSumDataUniqueness c d a
 
-theorem nonempty_orientedDiffeomorph_smoothConnectedSum_refl
-    {M : ClosedOrientedManifold.{u} 3} {N : ClosedOrientedManifold.{v} 3}
-    (c : OrientedBallChart M) (d : OrientedBallChart N) (a : BoundaryAttachment)
-    (s : SmoothConnectedSum c d a) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
-      s.toConnectedClosedOrientedManifold.toClosedOrientedManifold) :=
-  _root_.DifferentialGeometry.Topology.nonempty_orientedDiffeomorph_self_smoothConnectedSum c d a s
-
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_realizationsDiffeomorphic
     {M : ClosedOrientedManifold.{u} 3} {N : ClosedOrientedManifold.{v} 3}
     [hM : ConnectedSpace M.Carrier] [hN : ConnectedSpace N.Carrier]

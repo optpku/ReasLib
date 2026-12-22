@@ -93,7 +93,7 @@ lemma inv_norm_symm_mul_norm_le
   · have hbound : ‖z‖ ≤ ‖(A.symm : F →L[ℝ] E)‖ * ‖A z‖ := by
       calc
         ‖z‖ = ‖(A.symm : F →L[ℝ] E) (A z)‖ := by
-          simpa using congrArg norm (A.symm_apply_apply z)
+          simp
         _ ≤ ‖(A.symm : F →L[ℝ] E)‖ * ‖A z‖ := (A.symm : F →L[ℝ] E).le_opNorm (A z)
     have hdiv : ‖z‖ / ‖(A.symm : F →L[ℝ] E)‖ ≤ ‖A z‖ := by
       exact (div_le_iff₀ hsymm_pos).2 (by simpa [mul_comm] using hbound)

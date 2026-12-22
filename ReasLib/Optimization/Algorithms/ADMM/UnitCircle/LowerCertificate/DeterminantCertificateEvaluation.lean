@@ -39,7 +39,7 @@ polynomial agrees at every real input with the rational interval certificate. -/
 theorem startLaurent_eval_of_coefficients
     (h : ∀ i : Fin 513, startLeftCoefficient i = startRightCoefficient i)
     (x : ℝ) :
-    (realPolynomial startLaurent).eval x = Polynomial.Rat.evaluate Data.StartDeterminant x := by
+    (realPolynomial Determinant.startDeterminantLaurent).eval x = Polynomial.Rat.evaluate Data.StartDeterminant x := by
   rw [startLaurent_direct_eval, startDirectPolynomial, directChebExpansion]
   have hi : List.ofFn (fun j : Fin 513 ↦
       directChebCoefficient FirstKind512.tree.get 512 startChebWeight j) =
@@ -65,7 +65,7 @@ polynomial agrees at every real input with the rational interval certificate. -/
 theorem lowerLaurent_eval_of_coefficients
     (h : ∀ i : Fin 513, lowerLeftCoefficient i = lowerRightCoefficient i)
     (x : ℝ) :
-    (realPolynomial lowerLaurent).eval x = Polynomial.Rat.evaluate Data.LowerDeterminant x := by
+    (realPolynomial Determinant.lowerDeterminantLaurent).eval x = Polynomial.Rat.evaluate Data.LowerDeterminant x := by
   rw [lowerLaurent_direct_eval, lowerDirectPolynomial, directChebExpansion]
   have hi : List.ofFn (fun j : Fin 513 ↦
       directChebCoefficient FirstKind512.tree.get 512 lowerChebWeight j) =

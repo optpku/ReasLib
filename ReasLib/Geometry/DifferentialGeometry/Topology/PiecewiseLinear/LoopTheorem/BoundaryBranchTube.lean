@@ -234,7 +234,7 @@ theorem exists_plSeamTube_of_straightening (L : Geometry.SimplicialComplex ℝ E
   have hendiff : ∀ p ∈ spliceCylinder, ((sc p).2 = 0 ∨ (sc p).2 = τ) ↔ p ∈ spliceEndDisks := by
     intro p hp
     rw [hscapp]
-    change (τ * p.2 = 0 ∨ τ * p.2 = τ) ↔ p.1 ∈ spliceSquare ∧ p.2 ∈ ({0, 1} : Set ℝ)
+    change (τ * p.2 = 0 ∨ τ * p.2 = τ) ↔ p.1 ∈ Set.symmetricUnitSquare ∧ p.2 ∈ ({0, 1} : Set ℝ)
     rw [mem_insert_iff, mem_singleton_iff, mul_eq_zero, or_iff_right hτ.ne']
     have h1 : τ * p.2 = τ ↔ p.2 = 1 := by
       constructor

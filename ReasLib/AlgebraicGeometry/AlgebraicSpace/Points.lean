@@ -35,14 +35,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The morphism of algebraic spaces over `S` induced by a morphism of schemes over `S`. -/
-def ofOverMap {S : Scheme.{u}} {U V : Over S} (f : U ⟶ V) : ofOver U ⟶ ofOver V :=
-  (yoneda.map f : yoneda.obj U ⟶ yoneda.obj V)
-
-/-- `ofOverMap f` is the Yoneda image of a morphism of schemes over `S`. -/
-theorem ofOverMap_eq {S : Scheme.{u}} {U V : Over S} (f : U ⟶ V) :
-    ofOverMap f = yoneda.map f := rfl
-
 /-- The morphism of algebraic spaces over `S` induced by a morphism of schemes compatible with the
 given structure morphisms. -/
 def ofOverHomMk {S : Scheme.{u}} {XK XL : Scheme.{u}} {σK : XK ⟶ S} {σL : XL ⟶ S}
@@ -245,10 +237,10 @@ private theorem field_amalgam {K L M : Type u} [Field K] [Field L] [Field M]
       (j : Spec (.of Ω) ⟶ Spec (.of L)), i ≫ f = j ≫ g := by
   let φ : CommRingCat.of M ⟶ CommRingCat.of K := Spec.homEquiv f
   let ψ : CommRingCat.of M ⟶ CommRingCat.of L := Spec.homEquiv g
-  letI : Algebra M K := φ.hom.toAlgebra
-  letI : Algebra M L := ψ.hom.toAlgebra
+  let : Algebra M K := φ.hom.toAlgebra
+  let : Algebra M L := ψ.hom.toAlgebra
   let A := K ⊗[M] L
-  haveI : Nontrivial A :=
+  have : Nontrivial A :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain M K L
       (RingHom.injective _) (RingHom.injective _)
   obtain ⟨x⟩ : Nonempty (PrimeSpectrum A) := inferInstance
@@ -289,7 +281,7 @@ theorem Equivalent.trans {p q r : FieldValuedPoint X} :
   let g := e₂.left.schemeHom
   let hfam := field_amalgam f g
   let Ω : Type u := Classical.choose hfam
-  letI : Field Ω := Classical.choose (Classical.choose_spec hfam)
+  let : Field Ω := Classical.choose (Classical.choose_spec hfam)
   let hiData := Classical.choose_spec (Classical.choose_spec hfam)
   let i : Spec (.of Ω) ⟶ e₁.point.overObj.left := Classical.choose hiData
   let hjData := Classical.choose_spec hiData
@@ -333,11 +325,11 @@ theorem Equivalent.trans {p q r : FieldValuedPoint X} :
   have hcomp₁ :
       ofOverHomMk i hi ≫ ofOverHomMk e₁.right.schemeHom e₁.right.fac_structure =
         ofOverHomMk (i ≫ e₁.right.schemeHom) hif := by
-    convert ofOverHomMk_comp i e₁.right.schemeHom hi e₁.right.fac_structure using 1 <;> simp
+    convert ofOverHomMk_comp i e₁.right.schemeHom hi e₁.right.fac_structure using 1
   have hcomp₂ :
       ofOverHomMk j hj ≫ ofOverHomMk e₂.left.schemeHom e₂.left.fac_structure =
         ofOverHomMk (j ≫ e₂.left.schemeHom) hjg := by
-    convert ofOverHomMk_comp j e₂.left.schemeHom hj e₂.left.fac_structure using 1 <;> simp
+    convert ofOverHomMk_comp j e₂.left.schemeHom hj e₂.left.fac_structure using 1
   have hpath :
       ofOverHomMk i hi ≫ e₁.point.hom =
         ofOverHomMk j hj ≫ e₂.point.hom := by

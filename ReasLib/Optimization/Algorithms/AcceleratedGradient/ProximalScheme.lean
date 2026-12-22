@@ -91,10 +91,10 @@ lemma IsProximalAcceleratedTrajectory.proxEstimateBound {E : Type*} [NormedAddCo
       hy_all, hzk_min_all, hx_update_all⟩
   let α : ℕ → ℝ := fun i => ((i : ℝ) + 1) / 2
   have hAlpha :
-      (∀ k, accumulatedWeights α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
+      (∀ k, Finset.sumThrough α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
       (∀ k, weightCoefficient α k = 2 / ((k : ℝ) + 3)) ∧
       α 0 ∈ Set.Ioc (0 : ℝ) 1 ∧
-      (∀ k, (α (k + 1)) ^ 2 ≤ accumulatedWeights α (k + 1)) := by
+      (∀ k, (α (k + 1)) ^ 2 ≤ Finset.sumThrough α (k + 1)) := by
     simpa [α] using (half_succ_weight_schedule)
   have hτ_formula := hAlpha.2.1
   have hα0 := hAlpha.2.2.1
@@ -176,10 +176,10 @@ theorem proximalAcceleratedTrajectory_rate {E : Type*} [NormedAddCommGroup E] [N
       hy_all, hzk_min_all, hx_update_all⟩
   let α : ℕ → ℝ := fun i => ((i : ℝ) + 1) / 2
   have hAlpha :
-      (∀ k, accumulatedWeights α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
+      (∀ k, Finset.sumThrough α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
       (∀ k, weightCoefficient α k = 2 / ((k : ℝ) + 3)) ∧
       α 0 ∈ Set.Ioc (0 : ℝ) 1 ∧
-      (∀ k, (α (k + 1)) ^ 2 ≤ accumulatedWeights α (k + 1)) := by
+      (∀ k, (α (k + 1)) ^ 2 ≤ Finset.sumThrough α (k + 1)) := by
     simpa [α] using (half_succ_weight_schedule)
   have hA_formula := hAlpha.1
   have hα_pos : ∀ k, 0 < α k := by
@@ -193,13 +193,13 @@ theorem proximalAcceleratedTrajectory_rate {E : Type*} [NormedAddCommGroup E] [N
   · intro k
     have hRk := hRk_all k
     have hA_formula' :
-        accumulatedWeights (fun i => ((i : ℝ) + 1) / 2) k =
+        Finset.sumThrough (fun i => ((i : ℝ) + 1) / 2) k =
           ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4 := by
       simpa [α] using hA_formula k
     simpa [ProxEstimateBound, hA_formula'] using hRk
   · intro xstar hxstar hxstar_min k
     have hpsi_upper :
-        proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + accumulatedWeights α k * f xstar := by
+        proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + Finset.sumThrough α k * f xstar := by
       have hzk_min :
           IsMinOn
             (proxEstimateObjective Q f d L σ α xSeq k)
@@ -209,14 +209,14 @@ theorem proximalAcceleratedTrajectory_rate {E : Type*} [NormedAddCommGroup E] [N
         proxEstimateValue_le_scaled_prox_add (α := α) (xSeq := xSeq) (k := k)
           (hQ_convex := hQ_convex) (hf_convex := hf_convex) (hf_diff := hf_diff)
           (hα_pos := hα_pos) (hzk_min := hzk_min) xstar hxstar
-    have hA_pos : 0 < accumulatedWeights α k := by
+    have hA_pos : 0 < Finset.sumThrough α k := by
       have hα_nonneg : ∀ i ∈ Finset.range (k + 1), 0 ≤ α i := by
         intro i hi
         exact le_of_lt (hα_pos i)
       have hmem : 0 ∈ Finset.range (k + 1) := by
         simp
-      have hA_ge : α 0 ≤ accumulatedWeights α k := by
-        simpa [accumulatedWeights] using (Finset.single_le_sum hα_nonneg hmem)
+      have hA_ge : α 0 ≤ Finset.sumThrough α k := by
+        simpa [Finset.sumThrough] using (Finset.single_le_sum hα_nonneg hmem)
       exact lt_of_lt_of_le (hα_pos 0) hA_ge
     have hgap :=
       ProxEstimateBound.gap_le (α := α) (xSeq := xSeq) (ySeq := ySeq)
@@ -229,10 +229,10 @@ theorem proximalAcceleratedTrajectory_rate {E : Type*} [NormedAddCommGroup E] [N
     have hk2_ne : (k : ℝ) + 2 ≠ 0 := ne_of_gt hk2_pos
     have hσ_ne : (σ : ℝ) ≠ 0 := ne_of_gt hσ
     have hrewrite :
-        (L / σ) * d xstar / accumulatedWeights α k =
+        (L / σ) * d xstar / Finset.sumThrough α k =
           (4 * L * d xstar) / (σ * ((k : ℝ) + 1) * ((k : ℝ) + 2)) := by
       calc
-        (L / σ) * d xstar / accumulatedWeights α k =
+        (L / σ) * d xstar / Finset.sumThrough α k =
             (L / σ) * d xstar / (((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) := by
           simp [hA_formula k]
         _ = (4 * L * d xstar) / (σ * ((k : ℝ) + 1) * ((k : ℝ) + 2)) := by

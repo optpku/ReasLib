@@ -91,6 +91,11 @@ def HurewiczThreeSphereNullhomotopic (X : Type u) [TopologicalSpace X] : Prop :=
     freeSphereHomologyImage 2 (integralLiftedSphereGenerator.{u} 2) (ZerothHomotopy.mk f) = 0 →
       f.Nullhomotopic
 
+theorem hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator
+    (h : IsSphereHomologyGenerator 1 squareSphereFundamentalClass.{u}) :
+    HurewiczTwoMultiplicative X :=
+  fun x c hc a b => hurewicz_two_mul x h c hc a b
+
 theorem hurewiczTwoBijective_of_sphereHurewiczTwoCanonical
     (h : SphereHurewiczTwoCanonical X) : HurewiczTwoBijective X :=
   fun x => (h x).1

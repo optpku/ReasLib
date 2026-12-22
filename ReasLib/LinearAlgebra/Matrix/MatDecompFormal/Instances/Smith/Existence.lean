@@ -120,13 +120,6 @@ theorem exists_smith_normal_form_framework_oracle
     HasSmithNormalForm A := by
   exact exists_smith_normal_form_framework oracle (smith_descent_hooks R oracle) A
 
-/--
-Given a Gauss rank-reduction step oracle for all nonempty finite ordered axes
-over a commutative semiring, obtain Smith normal form by converting each Gauss
-step into a Smith step and applying Smith rectangular descent.
--/
-alias exists_smith_normal_form_framework_gauss_oracle := _root_.MatDecompFormal.Instances.exists_smith_normal_form_rank_oracle
-
 section Field
 
 variable {R : Type u} [Field R]
@@ -140,21 +133,12 @@ theorem exists_smith_normal_form_field
     [Fintype n] [DecidableEq n] [LinearOrder n]
     (A : Matrix m n R) :
     HasSmithNormalForm A := by
-  exact exists_smith_normal_form_framework_gauss_oracle
+  exact exists_smith_normal_form_rank_oracle
     (R := R)
     (fun {p q} [Fintype p] [DecidableEq p] [LinearOrder p] [Nonempty p]
       [Fintype q] [DecidableEq q] [LinearOrder q] [Nonempty q] =>
         gaussRankStepOracle R p q)
     A
-
-/-- Every matrix over a field with finite linearly ordered row and column index
-types has Smith normal form. -/
-theorem exists_smith_normal_form_field_alias
-    {m n : Type u} [Fintype m] [DecidableEq m] [LinearOrder m]
-    [Fintype n] [DecidableEq n] [LinearOrder n]
-    (A : Matrix m n R) :
-    HasSmithNormalForm A :=
-  exists_smith_normal_form_field A
 
 end Field
 

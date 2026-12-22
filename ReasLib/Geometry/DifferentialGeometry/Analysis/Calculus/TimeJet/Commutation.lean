@@ -178,7 +178,6 @@ theorem fderiv_iteratedDerivWithin_time_comm {G : ℝ → E → F} {sₜ : Set �
     refine iteratedDerivWithin_congr (fun t ht => ?_) ht₀
     exact fderiv_derivWithin_time_comm hsₜ hsacc hV ht hx hG
 
-@[deprecated_arg hsₜ _hsₜ (since := "2026-12-15")]
 theorem spatialFDeriv_contDiffOn {G : ℝ → E → F} {sₜ : Set ℝ} {V : Set E}
     (_hsₜ : UniqueDiffOn ℝ sₜ) (hV : IsOpen V)
     (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (sₜ ×ˢ V)) :

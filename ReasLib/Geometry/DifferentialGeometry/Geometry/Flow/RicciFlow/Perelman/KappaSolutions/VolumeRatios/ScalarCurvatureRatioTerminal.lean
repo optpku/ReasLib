@@ -33,14 +33,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientAscrTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance ancientAscrCharted : ChartedSpace H F.M := F.charted
-local instance ancientAscrSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientAscrT2 : T2Space F.M := F.t2
-local instance ancientAscrSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientAscrTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 theorem ancientKappaThree_terminal_ascr_eq_top {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

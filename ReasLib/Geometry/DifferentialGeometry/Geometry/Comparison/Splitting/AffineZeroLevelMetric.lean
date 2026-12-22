@@ -32,17 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [T2Space M] in
-private theorem immersionPullInner_pos
-    (g : SmoothRiemannianMetric J N) (f : M → N)
-    (hinj : ∀ x, Function.Injective (mfderiv I J f x))
-    (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
-    0 < localPullInner (I := I) (J := J) g f x v v := by
-  rw [localPullInner_apply]
-  apply g.pos (f x)
-  intro hz
-  exact hv (hinj x (hz.trans (map_zero _).symm))
-
 private def immersionPullbackMetric
     (g : SmoothRiemannianMetric J N) (f : M → N)
     (hf : ContMDiff I J ∞ f)
@@ -52,12 +41,12 @@ private def immersionPullbackMetric
   symm x v w := by
     rw [localPullInner_apply, localPullInner_apply]
     exact g.symm (f x) _ _
-  pos := immersionPullInner_pos (I := I) (J := J) g f hinj
+  pos := SmoothRiemannianMetric.Internal.localPullInner_pos (I := I) (J := J) g (f := f) hinj
   isVonNBounded x := by
     change Bornology.IsVonNBounded ℝ
       {v : E | localPullInner (I := I) (J := J) g f x v v < 1}
     exact posDef_isVonNBounded (E := E) (localPullInner (I := I) (J := J) g f x)
-      (immersionPullInner_pos (I := I) (J := J) g f hinj x)
+      (SmoothRiemannianMetric.Internal.localPullInner_pos (I := I) (J := J) g (f := f) hinj x)
   contMDiff := by
     apply contMDiff_continuousLinearMap_section_of_apply
       (V₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)

@@ -35,13 +35,13 @@ universe u
 namespace AlgebraicGeometry.FiniteHilbertStack
 
 /-- The pullback of the universal family along a classifying map `T ⟶ baseScheme d`. -/
-def specLeft {d : ℕ} [NeZero d] {U : Over specZ} (f : U.left ⟶ baseScheme d) :
+def specLeft {d : ℕ} [NeZero d] {U : Over Scheme.specULiftZ} (f : U.left ⟶ baseScheme d) :
     Scheme.{u} :=
   pullback (projection d) f
 
 /-- The finite locally free scheme over `U` classified by a map to `baseScheme d`. -/
-def specOver {d : ℕ} [NeZero d] {U : Over specZ} (f : U.left ⟶ baseScheme d) :
-    Over specZ :=
+def specOver {d : ℕ} [NeZero d] {U : Over Scheme.specULiftZ} (f : U.left ⟶ baseScheme d) :
+    Over Scheme.specULiftZ :=
   Over.mk (pullback.snd (projection d) f ≫ U.hom)
 
 end AlgebraicGeometry.FiniteHilbertStack

@@ -105,7 +105,7 @@ theorem supplySymbol_zeroFrequency {ℓ : ℕ} (c : LagWeights ℓ) (α γ : ℝ
     simp [supplySymbol, rawSupplySymbol, hermitianPart, residualCoordinateMatrix,
       normalRow, pointRow, delaySymbol, multiplierSymbol, lagMultiplier_at_one,
       zeroFrequencyMatrix, Matrix.conjTranspose_apply, Fin.sum_univ_two,
-      Complex.normSq_apply, Complex.ofReal_div] <;> ring
+      Complex.normSq_apply] <;> ring
 
 /-- The first-order radial matrix at the zero frequency. -/
 noncomputable def zeroFrequencyFirstOrder {ℓ : ℕ} (c : LagWeights ℓ) (γ : ℝ) :

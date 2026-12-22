@@ -55,13 +55,6 @@ attribute [simp] is_coordinatewise_minimum_iff
     alternating_minimization_block_objective F x x i (x i) = F x := by
   simp
 
-/-- A coordinate-wise minimum supplies effective-domain membership through an explicit theorem. -/
-theorem instEffectiveDomainOfIsCoordinatewiseMinimum
-    {F : ((i : Fin p) → Ei i) → EReal} {xStar : (i : Fin p) → Ei i}
-    [h : is_coordinatewise_minimum F xStar] :
-    xStar ∈ effective_domain F :=
-  h.mem_effective_domain
-
 /-- At a coordinate-wise minimum, every one-coordinate replacement has objective value at least
 `F xStar`. -/
 theorem is_coordinatewise_minimum.le_update

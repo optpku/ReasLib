@@ -27,18 +27,6 @@ private noncomputable def subtypePreimageHomeomorph {X : Type u} [TopologicalSpa
   continuous_invFun :=
     (continuous_subtype_val.subtype_mk (fun x : ↥(A ∩ B) => x.2.1)).subtype_mk _
 
-private theorem pathConnectedSpace_of_homeomorph {A B : Type u} [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ B) : PathConnectedSpace A ↔ PathConnectedSpace B := by
-  constructor
-  · intro h
-    have h3 := (pathConnectedSpace_iff_univ.mp h).image e.continuous
-    rw [Set.image_univ, e.surjective.range_eq] at h3
-    exact pathConnectedSpace_iff_univ.mpr h3
-  · intro h
-    have h3 := (pathConnectedSpace_iff_univ.mp h).image e.symm.continuous
-    rw [Set.image_univ, e.symm.surjective.range_eq] at h3
-    exact pathConnectedSpace_iff_univ.mpr h3
-
 private theorem simplyConnectedSpace_subtype_preimage_iff {X : Type u} [TopologicalSpace X]
     {A B : Set X} :
     SimplyConnectedSpace {x : ↥A // x.1 ∈ B} ↔ SimplyConnectedSpace ↥(A ∩ B) :=
@@ -47,7 +35,8 @@ private theorem simplyConnectedSpace_subtype_preimage_iff {X : Type u} [Topologi
 private theorem pathConnectedSpace_subtype_preimage_iff {X : Type u} [TopologicalSpace X]
     {A B : Set X} :
     PathConnectedSpace {x : ↥A // x.1 ∈ B} ↔ PathConnectedSpace ↥(A ∩ B) :=
-  pathConnectedSpace_of_homeomorph (subtypePreimageHomeomorph (A := A) (B := B))
+  let e := subtypePreimageHomeomorph (A := A) (B := B)
+  ⟨fun _ => e.pathConnectedSpace, fun _ => e.symm.pathConnectedSpace⟩
 
 theorem simplyConnectedSpace_inter_coverMembers_of_open_twoCover
     {X : Type u} [TopologicalSpace X] (W L R : Set X)

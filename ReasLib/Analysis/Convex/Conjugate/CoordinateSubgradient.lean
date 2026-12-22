@@ -342,24 +342,6 @@ private lemma closure_eq_at_of_closed
   exact congrArg (fun g : (Fin n → ℝ) → EReal ↦ g x)
     (convexFunctionClosure_eq_of_closedConvexFunction (f := f) hclosed hnotbot)
 
-/-- Helper for Corollary 23.5.1: Theorem 23.5 identifies the original and conjugate Euclidean
-subgradient conditions once closure agrees with the function at the base point. -/
-private lemma conjugate_subgradient_iff
-    {n : ℕ} (f : (Fin n → ℝ) → EReal)
-    (hclosed : ERealFunction.ClosedConvexFunction f)
-    (hproper : ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f)
-    (x xStar : Fin n → ℝ) :
-    IsEuclideanSubgradientAt (ERealConvex.fenchelConjugate f) xStar x ↔
-      IsEuclideanSubgradientAt f x xStar := by
-  -- Use the seven-way equivalence at the point of closure agreement.
-  have hTFAE :=
-    (euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
-      f hproper x xStar).2
-      (closure_eq_at_of_closed f hclosed hproper x)
-  -- In that list, condition 5 is the conjugate subgradient statement and condition 1 is the
-  -- original subgradient statement.
-  simpa using hTFAE.out 5 1
-
 /-- The subgradient relation of a closed proper convex function is inverted by conjugation. -/
 theorem euclidean_subgradient_fenchelConjugate_iff
     {n : ℕ} (f : (Fin n → ℝ) → EReal)
@@ -368,8 +350,14 @@ theorem euclidean_subgradient_fenchelConjugate_iff
     (x xStar : Fin n → ℝ) :
     IsEuclideanSubgradientAt (ERealConvex.fenchelConjugate f) xStar x ↔
       IsEuclideanSubgradientAt f x xStar := by
-  -- This corollary is exactly the `5 ↔ 1` slice of Theorem 23.5 after identifying `cl f` with `f`.
-  exact conjugate_subgradient_iff f hclosed hproper x xStar
+  -- Apply Theorem 23.5 at the point of closure agreement.
+  have hTFAE :=
+    (euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
+      f hproper x xStar).2
+      (closure_eq_at_of_closed f hclosed hproper x)
+  -- In that list, condition 5 is the conjugate subgradient statement and condition 1 is the
+  -- original subgradient statement.
+  simpa using hTFAE.out 5 1
 
 /-- One Euclidean subgradient witness already forces the closure to
 agree with `f` at the base point. -/

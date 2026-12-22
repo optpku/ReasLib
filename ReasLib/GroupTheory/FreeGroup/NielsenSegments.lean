@@ -285,8 +285,8 @@ theorem exists_nielsen_transform_to_n_reduced_of_finite [Finite X]
     (U : List (FreeGroup X)) :
     ∃ V, nielsen_transforms_to U V ∧ IsNReduced (Set.range V.get) := by
   classical
-  letI := Fintype.ofFinite X
-  letI := Fintype.ofFinite (X × Bool)
+  let := Fintype.ofFinite X
+  let := Fintype.ofFinite (X × Bool)
   let digit (x : X × Bool) := (Fintype.equivFin (X × Bool) x).val
   let base := Fintype.card (X × Bool) + 2
   let score := endScore base digit

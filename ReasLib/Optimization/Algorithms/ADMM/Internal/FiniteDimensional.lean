@@ -156,6 +156,7 @@ include admm admm_kkt in private lemma y_isBounded'  :
 include admm admm_kkt in private lemma y_isBounded  :  IsBounded (range y) :=
    (isBounded_iff_subset_ball 0).2  (y_isBounded' (admm := admm) (admm_kkt := admm_kkt))
 
+omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E₂] [FiniteDimensional ℝ F] in
 private lemma times_eq : (range (fun n => (x₁ n,  x₂ n, y n ) ))
 ⊆  (range x₁) ×ˢ  (range x₂) ×ˢ (range y) := by
    simp [range]
@@ -168,7 +169,7 @@ private lemma times_eq : (range (fun n => (x₁ n,  x₂ n, y n ) ))
    have h3 : y  n = x.2.2 := hn.symm ▸ rfl
    exact ⟨ ⟨ n , h1 ⟩, ⟨ n , h2 ⟩, ⟨ n , h3 ⟩⟩
 
-include admm admm_kkt in private lemma xy_isBounded 
+include admm admm_kkt in private lemma xy_isBounded
       (fullrank₁: Function.Injective admm.A₁) (fullrank₂: Function.Injective admm.A₂):
       IsBounded (range (fun n => (x₁ n,  x₂ n, y n ) )) := by
    apply IsBounded.subset
@@ -184,7 +185,7 @@ private structure Converge_Subseq  where
    hphi:StrictMono φ
    hconverge:Tendsto (fun n => (x₁ (φ n),  x₂ (φ n), y (φ n))) atTop (𝓝 (x₁'' , x₂'' , y''))
 
-private def Subseq 
+private def Subseq
       (fullrank₁: Function.Injective admm.A₁) (fullrank₂: Function.Injective admm.A₂): Converge_Subseq (admm := admm) := by
    let x := tendsto_subseq_of_bounded ((xy_isBounded (admm := admm) (admm_kkt := admm_kkt)) fullrank₁ fullrank₂)
       (inSet (fun n => (x₁ n,  x₂ n, y n )) )

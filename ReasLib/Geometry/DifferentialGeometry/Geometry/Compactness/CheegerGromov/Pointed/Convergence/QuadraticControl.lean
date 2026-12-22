@@ -30,11 +30,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedControlTopology : TopologicalSpace L.M := L.topology
-local instance pointedControlCharted : ChartedSpace H L.M := L.charted
-local instance pointedControlSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedControlT2 : T2Space L.M := L.t2
-local instance pointedControlSigmaCompact : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_pointed_quadratic_control

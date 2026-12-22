@@ -42,21 +42,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance cylinderBranchTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance cylinderBranchCharted : ChartedSpace H F.M := F.charted
-local instance cylinderBranchSmooth : IsManifold I ∞ F.M := F.smooth
-local instance cylinderBranchInhabited : Inhabited F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.splitSurfaceGeometryBaseInhabited F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance cylinderBranchT2 : T2Space F.M := F.t2
-local instance cylinderBranchLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance cylinderBranchSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 structure ShrinkingCylinderCover where
   extinctionTime : ℝ
@@ -80,8 +74,7 @@ def projection : Cylinder → F.M :=
   fun p => UniversalCover.proj (C.parametrization p)
 
 theorem projection_local : IsLocalDiffeomorph CI I ∞ C.projection :=
-  isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I) (M := F.M))
-    C.parametrization.isLocalDiffeomorph
+  UniversalCover.proj_comp_localDiffeo C.parametrization
 
 theorem projection_covering : IsCoveringMap C.projection :=
   (UniversalCover.proj_isCoveringMap (X := F.M)).comp_homeomorph
@@ -186,9 +179,9 @@ section Oriented
 
 variable (F : PointedFlowData.{u, 0, 0} (I := ThreeModel) ancientTimeInterval)
 
-local instance orientedCylinderTopology : TopologicalSpace F.M := F.topology
-local instance orientedCylinderCharted : ChartedSpace ThreeSpace F.M := F.charted
-local instance orientedCylinderSmooth : IsManifold ThreeModel ∞ F.M := F.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
 theorem ShrinkingCylinderCover.not_antipodalProductModel
     (C : ShrinkingCylinderCover F) (o : TangentOrientationSection F.M) :

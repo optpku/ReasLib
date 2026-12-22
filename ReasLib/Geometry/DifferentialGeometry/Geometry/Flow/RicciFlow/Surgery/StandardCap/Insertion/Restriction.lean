@@ -19,7 +19,7 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB

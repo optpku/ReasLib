@@ -51,18 +51,18 @@ private theorem locallyQuasiFinite_of_isPullback {P X Y Z : Scheme.{u}}
     {i : P ⟶ X} {f : P ⟶ Y} {f' : X ⟶ Z} {j : Y ⟶ Z}
     (sq : IsPullback i f f' j) [IsClosedImmersion j] [Surjective j]
     (hf : LocallyQuasiFinite f) : LocallyQuasiFinite f' := by
-  letI := hf
+  let := hf
   apply LocallyQuasiFinite.of_fiberToSpecResidueField
   intro y
   obtain ⟨y, rfl⟩ := j.surjective y
-  haveI := isIso_residueFieldMap_of_isClosedImmersion j y
-  haveI : LocallyQuasiFinite (f.fiberToSpecResidueField y) :=
+  have := isIso_residueFieldMap_of_isClosedImmersion j y
+  have : LocallyQuasiFinite (f.fiberToSpecResidueField y) :=
     inferInstanceAs (LocallyQuasiFinite (pullback.snd f (Y.fromSpecResidueField y)))
-  haveI : IsIso (Spec.map (j.residueFieldMap y)) :=
+  have : IsIso (Spec.map (j.residueFieldMap y)) :=
     inferInstanceAs (IsIso (Scheme.Spec.map (j.residueFieldMap y).op))
   let sqf := isPullback_fiberToSpecResidueField_of_isPullback sq y
-  haveI : IsIso sqf.cone.fst := sqf.isIso_fst_of_isIso
-  letI : MorphismProperty.RespectsIso @LocallyQuasiFinite.{u} :=
+  have : IsIso sqf.cone.fst := sqf.isIso_fst_of_isIso
+  let : MorphismProperty.RespectsIso @LocallyQuasiFinite.{u} :=
     MorphismProperty.respectsIso_of_isStableUnderComposition
       (fun _ _ g (_ : IsIso g) ↦ inferInstance)
   have hcomp : LocallyQuasiFinite
@@ -76,9 +76,9 @@ private theorem nonempty_fiberHomeomorph_of_isPullback {P X Y Z : Scheme.{u}}
     {i : P ⟶ X} {f : P ⟶ Y} {f' : X ⟶ Z} {j : Y ⟶ Z}
     (sq : IsPullback i f f' j) [IsClosedImmersion j] (y : Y) :
     Nonempty (f.fiber y ≃ₜ f'.fiber (j y)) := by
-  haveI := isIso_residueFieldMap_of_isClosedImmersion j y
+  have := isIso_residueFieldMap_of_isClosedImmersion j y
   let sqf := isPullback_fiberToSpecResidueField_of_isPullback sq y
-  haveI : IsIso sqf.cone.fst := sqf.isIso_fst_of_isIso
+  have : IsIso sqf.cone.fst := sqf.isIso_fst_of_isIso
   exact ⟨sqf.cone.fst.homeomorph⟩
 
 private theorem equidimensionalSpace_of_homeomorph {X Y : Type u}
@@ -103,8 +103,8 @@ simultaneously locally quasi-finite. -/
 theorem locallyQuasiFinite_iff_of_isPullback {T U : Thickening.{u}} (g : T ⟶ U)
     (sq : IsPullback T.hom g.left g.right U.hom) [IsFiniteOrderThickening U.hom] :
     LocallyQuasiFinite g.left ↔ LocallyQuasiFinite g.right := by
-  letI : IsClosedImmersion U.hom := U.prop.toIsClosedImmersion
-  letI : Surjective U.hom := U.prop.toSurjective
+  let : IsClosedImmersion U.hom := U.prop.toIsClosedImmersion
+  let : Surjective U.hom := U.prop.toSurjective
   constructor
   · intro h
     exact locallyQuasiFinite_of_isPullback sq h

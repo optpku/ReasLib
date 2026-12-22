@@ -25,7 +25,6 @@ open SheafOfModules.RingedSite
 
 noncomputable section
 
-set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4000000
 
 universe u
@@ -114,10 +113,9 @@ theorem immersionAffineConormalIdeal_le_comap
           f.appLE (i' ⁻¹ᵁ (U' : X'.Opens)) (i ⁻¹ᵁ (U : X.Opens)) efg =
         (f ≫ i').appLE (U' : X'.Opens) (i ⁻¹ᵁ (U : X.Opens)) efg := by
           symm
-          simpa using Scheme.Hom.comp_appLE f i' (U' : X'.Opens)
-            (i ⁻¹ᵁ (U : X.Opens)) efg
+          simp
       _ = (i ≫ g).appLE (U' : X'.Opens) (i ⁻¹ᵁ (U : X.Opens)) eig := by
-        simpa [sq.w]
+        simp [sq.w]
       _ = g.appLE (U' : X'.Opens) (U : X.Opens) e ≫
           i.appLE (U : X.Opens) (i ⁻¹ᵁ (U : X.Opens)) le_rfl := by
         simpa using (Scheme.Hom.appLE_comp_appLE i g (U' : X'.Opens)
@@ -126,7 +124,7 @@ theorem immersionAffineConormalIdeal_le_comap
   have hzero :
       (f.appLE (i' ⁻¹ᵁ (U' : X'.Opens)) (i ⁻¹ᵁ (U : X.Opens)) efg).hom
           ((i'.app (U' : X'.Opens)).hom x) = 0 := by
-    simpa [hx]
+    simp [hx]
   have hrewrite :
       (i.appLE (U : X.Opens) (i ⁻¹ᵁ (U : X.Opens)) le_rfl).hom
           ((g.appLE (U' : X'.Opens) (U : X.Opens) e).hom x) =

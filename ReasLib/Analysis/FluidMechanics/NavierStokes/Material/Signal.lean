@@ -7,6 +7,8 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Scales
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming ε → epsilon
+
 namespace Alternating.Memory
 open scoped BigOperators
 open Finset
@@ -31,13 +33,13 @@ noncomputable def signalAlong (b N : ℕ) (halt : ℕ → Bool) (n : ℕ) (u : �
 theorem signalIncrement_bounds {b : ℕ} (hb : 2 ≤ b) (N : ℕ) (halt : ℕ → Bool) (n : ℕ) :
     0 ≤ signalIncrement b N halt n ∧
       signalIncrement b N halt n ≤ epsilon b N n + epsilon b N (n + 1) := by
-  have he := (epsilon_strictAnti hb N (Nat.lt_succ_self n)).le
-  have he0 := epsilon_nonneg (by omega : 0 < b) N (n + 1)
+  have he := (AlternatingNS.Scales.ε_strictAnti b N hb (Nat.lt_succ_self n)).le
+  have he0 := AlternatingNS.Scales.ε_nonneg b N (n + 1) (by omega)
   cases hh : halt n <;> simp [signalIncrement, hh] <;> constructor <;> linarith
 
 theorem signalIncrement_le {b : ℕ} (hb : 2 ≤ b) (N : ℕ) (halt : ℕ → Bool) (n : ℕ) :
     signalIncrement b N halt n ≤ 2 * epsilon b N n := by
-  have he := (epsilon_strictAnti hb N (Nat.lt_succ_self n)).le
+  have he := (AlternatingNS.Scales.ε_strictAnti b N hb (Nat.lt_succ_self n)).le
   have h := (signalIncrement_bounds hb N halt n).2
   linarith
 
@@ -56,7 +58,7 @@ theorem signal_mem {b : ℕ} (hb : 4 ≤ b) (N : ℕ) (halt : ℕ → Bool) (n :
     signal b N halt n ∈ Set.Ioo (-1 : ℝ) 1 := by
   have h := signal_bounds (by omega : 2 ≤ b) N halt n
   have hs := epsilon_sum_range_le (by omega : 2 ≤ b) N n
-  have he := initial_epsilon_small hb N
+  have he := AlternatingNS.Scales.initial_memory_small b N hb
   constructor <;> linarith [h.1, h.2]
 
 theorem signalAlong_mem {b : ℕ} (hb : 4 ≤ b) (N : ℕ) (halt : ℕ → Bool) (n : ℕ)
@@ -78,10 +80,10 @@ theorem signalAlong_unhalted {b : ℕ} (hb : 0 < b) (N : ℕ) (halt : ℕ → Bo
     signalAlong b N halt n u < 0 := by
   have h0 : signal b N halt n < 0 := by
     rw [signal_unhalted b N halt n (fun j hj => hn j (by omega))]
-    exact neg_neg_of_pos (epsilon_pos hb N n)
+    exact neg_neg_of_pos (AlternatingNS.Scales.ε_pos b N n hb)
   have h1 : signal b N halt (n + 1) < 0 := by
     rw [signal_unhalted b N halt (n + 1) (fun j hj => hn j (by omega))]
-    exact neg_neg_of_pos (epsilon_pos hb N (n + 1))
+    exact neg_neg_of_pos (AlternatingNS.Scales.ε_pos b N (n + 1) hb)
   change (1 - u) * signal b N halt n + u * signal b N halt (n + 1) < 0
   rcases hu.1.eq_or_lt with h | h
   · rw [← h]; simpa using h0
@@ -115,7 +117,7 @@ theorem signal_hit_iff {b : ℕ} (hb : 0 < b) (N : ℕ) (halt : ℕ → Bool) :
     have hh' : halt n = true := Nat.find_spec hh
     refine ⟨n, 1, ⟨by norm_num, le_rfl⟩, ?_⟩
     rw [signalAlong_one, signal_first_halt b N halt n hn hh']
-    exact epsilon_pos hb N (n + 1)
+    exact AlternatingNS.Scales.ε_pos b N (n + 1) hb
 
 end Alternating.Memory
 

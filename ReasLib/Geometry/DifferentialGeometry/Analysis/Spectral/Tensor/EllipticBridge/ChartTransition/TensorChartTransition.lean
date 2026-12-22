@@ -12,9 +12,7 @@ import Mathlib.Topology.VectorBundle.Hom
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -450,7 +448,7 @@ private lemma exists_transitionCoeff_bound_on_pouTsupport_joint_PQ
     · exact le_trans (hC_T_le QQ hin b hb) (le_max_left _ _)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma exists_transitionCoeff_uniform_bound_on_pouTsupport
+theorem transitionCoeff_le_uniform_on_pouTsupport
     (r s : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧
       ∀ γ α : M, ∀ P₀ Q : TensorCompIdx (E := E) r s, ∀ b : M,
@@ -508,19 +506,6 @@ private lemma exists_transitionCoeff_uniform_bound_on_pouTsupport
     · subst heq
       exact le_trans (hK_γα_le P₀ Q b hb) (le_max_right _ _)
     · exact le_trans (hK_S_le δβ hin P₀ Q b hb) (le_max_left _ _)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem transitionCoeff_le_uniform_on_pouTsupport
-    (r s : ℕ) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ γ α : M, ∀ P₀ Q : TensorCompIdx (E := E) r s, ∀ b : M,
-        b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        |transitionCoeff (E := E) (I := I) (M := M) r s γ α P₀ Q b| ≤ K :=
-  exists_transitionCoeff_uniform_bound_on_pouTsupport
-    (E := E) (I := I) (M := M) r s
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -638,7 +623,7 @@ private lemma exists_fderiv_chartTransition_bound_on_pouTsupport_pair
     exact hy_max h_mem
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_fderiv_chartTransition_uniform_bound_on_pouTsupport :
+theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
     ∃ K_jacobian : ℝ, 0 ≤ K_jacobian ∧
       ∀ γ α : M, ∀ b : M,
         b ∈ tsupport (fun x : M =>
@@ -695,19 +680,6 @@ private lemma exists_fderiv_chartTransition_uniform_bound_on_pouTsupport :
     · subst heq
       exact le_trans (hK_γα_le b hb) (le_max_right _ _)
     · exact le_trans (hK_S_le δβ hin b hb) (le_max_left _ _)
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem chartTransition_fderiv_le_uniform_on_pouTsupport :
-    ∃ K_jacobian : ℝ, 0 ≤ K_jacobian ∧
-      ∀ γ α : M, ∀ b : M,
-        b ∈ tsupport (fun x : M =>
-            ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-          tsupport (fun x : M =>
-            ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        ‖fderiv ℝ (extChartAt I α ∘ (extChartAt I γ).symm)
-            (extChartAt I γ b)‖ ≤ K_jacobian :=
-  exists_fderiv_chartTransition_uniform_bound_on_pouTsupport
-    (E := E) (I := I) (M := M)
 
 end UniformBound
 

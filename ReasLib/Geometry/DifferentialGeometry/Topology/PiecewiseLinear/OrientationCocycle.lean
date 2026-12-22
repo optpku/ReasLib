@@ -13,7 +13,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-local instance (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) :
+local instance finite_faceStarComplex_faces
+    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) :
     Finite (faceStarComplex K s).faces := (faceStarComplex_faces_finite K s).to_subtype
 
 open Classical in

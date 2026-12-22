@@ -381,19 +381,12 @@ theorem normalizedPerturbation_eq (C : E) {G : ℝ} (hG : G ≠ 0)
   rw [perturbation_denormalize C hG, one_div, ← mul_assoc,
     inv_mul_cancel₀ (pow_ne_zero 2 hG), one_mul]
 
-/-- the existing generic bump is exactly the
-explicit-χ affine correction, with its support boundary preserved. -/
-theorem bump_eq_correction (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (k : ℕ) :
-    InterpolationSum.bump c ρ a k = ExplicitCutoff.correction (c k) (ρ k) (a k) := by
-  funext x
-  rw [InterpolationSum.bump_apply, ExplicitCutoff.correction_apply]
-
 /-- every derivative of a bump vanishes
 on and outside its closed support boundary. -/
 theorem bump_boundary_jet_zero (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E)
     (k n : ℕ) (hρ : 0 < ρ k) {x : E} (hx : ρ k ≤ ‖x - c k‖) :
     iteratedFDeriv ℝ n (InterpolationSum.bump c ρ a k) x = 0 := by
-  rw [bump_eq_correction]
+  rw [InterpolationSum.bump_eq_correction]
   exact InterpolationBounds.iteratedFDeriv_correction_eq_zero_of_radius_le_norm_sub
     n (c k) (ρ k) (a k) x hρ hx
 
@@ -622,7 +615,7 @@ theorem bump_center_jets (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E)
     InterpolationSum.bump c ρ a k (c k) = 0 ∧
       gradient (InterpolationSum.bump c ρ a k) (c k) = a k ∧
       hessian (InterpolationSum.bump c ρ a k) (c k) = 0 := by
-  rw [bump_eq_correction]
+  rw [InterpolationSum.bump_eq_correction]
   refine ⟨ExplicitCutoff.correction_apply_center _ _ _, ?_, ?_⟩
   · apply (InnerProductSpace.toDual ℝ E).injective
     rw [toDual_gradient, ExplicitCutoff.fderiv_correction_center _ _ _ hρ]
@@ -646,7 +639,6 @@ theorem perturbation_center_jets (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ →
     exact hlocal.gradient.fderiv_eq
   exact ⟨hlocal.self_of_nhds.trans hjet.1, hlocal.gradient_eq.trans hjet.2.1,
     hHessian.trans hjet.2.2⟩
-
 
 omit [CompleteSpace E] in
 /-- the physical full sum is exactly the
@@ -823,9 +815,8 @@ theorem finiteCorrectionSum_holder (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ �
     exact (InterpolationSum.contDiff_bump c ρ a k).of_le
       (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2)
   · intro k _ x y
-    rw [norm_hessianDifference_eq, bump_eq_correction]
+    rw [norm_hessianDifference_eq, InterpolationSum.bump_eq_correction]
     exact hbound _ _ _ x y (hρ k)
-
 
 /-- eventual raw
 orders suffice for C² and a global half-Hölder Hessian of the full
@@ -1010,14 +1001,14 @@ theorem exists_bump_hessian_bounds :
   intro c ρ a k hρ
   refine ⟨?_, ?_, ?_⟩
   · intro x
-    rw [norm_hessian_eq, bump_eq_correction]
+    rw [norm_hessian_eq, InterpolationSum.bump_eq_correction]
     calc
       _ ≤ Ksize * ‖a k‖ / ρ k := hsize _ _ _ x hρ
       _ = Ksize * (‖a k‖ / ρ k) := mul_div_assoc _ _ _
       _ ≤ K * (‖a k‖ / ρ k) :=
         mul_le_mul_of_nonneg_right hKsize' (div_nonneg (norm_nonneg _) hρ.le)
   · intro x y
-    rw [norm_hessianDifference_eq, bump_eq_correction]
+    rw [norm_hessianDifference_eq, InterpolationSum.bump_eq_correction]
     calc
       _ ≤ (Klip * ‖a k‖ / ρ k ^ 2) * ‖x - y‖ := hlip _ _ _ x y hρ
       _ = (Klip * (‖a k‖ / ρ k ^ 2)) * ‖x - y‖ := by rw [mul_div_assoc]
@@ -1025,7 +1016,7 @@ theorem exists_bump_hessian_bounds :
         (mul_le_mul_of_nonneg_right hKlip' (div_nonneg (norm_nonneg _) (sq_nonneg _)))
         (norm_nonneg _)
   · intro x y
-    rw [norm_hessianDifference_eq, bump_eq_correction]
+    rw [norm_hessianDifference_eq, InterpolationSum.bump_eq_correction]
     calc
       _ ≤ Kholder * ‖a k‖ * (ρ k) ^ (-3 / 2 : ℝ) * ‖x - y‖ ^ (1 / 2 : ℝ) :=
         hholder _ _ _ x y hρ
@@ -1070,7 +1061,6 @@ theorem bump_hessian_orders (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (
   · intro x y
     exact (hb.2.2 x y).trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left hscale.2.2 hK) (Real.rpow_nonneg (norm_nonneg _) _))
-
 
 omit [Nontrivial E] in
 /-- eventual cubic and quadratic bounds

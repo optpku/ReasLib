@@ -47,7 +47,7 @@ The four clauses go as follows.
   (`thm:general-crosscut`), so together they are `C ∪ D`.
 * `closure_eq` — a finite case check against `Schoenflies.initSub`, the base value of `≼_abs`
   that the blueprint fixes. The four `initSub_iff_*` lemmas below read it off, and then the only
-  topology needed is `closure (A ∖ {p, q}) = A` for an arc (`IsArcBetween.closure_diff`) and the
+  topology needed is `closure (A ∖ {p, q}) = A` for an arc (`IsArcBetween.closure_diff_eq`) and the
   closure of a crosscut side (`Schoenflies.crosscut_cell_partition`).
 
 ## The input is `InitialData`, not `AnchoredInitialData`
@@ -77,14 +77,14 @@ holding the anchored form.
   `Schoenflies.InitialData.isOpen_sourceRealization_cell_face`,
   `.isOpen_targetRealization_cell_face` — openness of the two 2-cells: the hypothesis
   `lem:cellulation-invariants`(viii) takes and `IsCellDecomposition` does not record.
-* `Schoenflies.infinite_initialCell` — the base case meets the recursion: `thm:finite-transfer`
+* `Schoenflies.instInfiniteInitialCell` — the base case meets the recursion: `thm:finite-transfer`
   needs `[Infinite γ]`, and `InitialCell` supplies it through its spare constructor `aux`.
 * `Schoenflies.modelCurve_union_inside` — `S ∪ Int(S) = Q`, the closed target domain.
 * `Schoenflies.InitialData.generatedPair_src_isAdmissible`, `.generatedPair_tgt_isAdmissible` —
   the *strong* form of
   `def:admissible-graph` on both sides, which the initial pair does satisfy
   (`rem:intermediate-disconnection` waives it only at intermediate stages).
-* `Schoenflies.IsArcBetween.closure_diff` — general; belongs in `Schoenflies/Subarc.lean`.
+* `Schoenflies.IsArcBetween.closure_diff_eq` — the closure identity from `Schoenflies/Subarc.lean`.
 -/
 
 open Metric Set Topology unitInterval
@@ -93,24 +93,6 @@ open scoped Graph
 namespace Schoenflies
 
 open Graph
-
-/-! ### An arc is the closure of its interior
-
-General, and stated nowhere on `main`: `Schoenflies/Subarc.lean` has the two endpoint lemmas and
-`IsArcBetween.isConnected_diff`, but not the closure identity itself. The integrator should hoist
-this next to `IsArcBetween.right_mem_closure_diff`. -/
-
-/-- **An arc is the closure of its interior.** The arc is compact, hence closed, so the closure
-of the interior is inside it; conversely the interior is inside its own closure and each of the
-two endpoints is a limit of it. -/
-theorem IsArcBetween.closure_diff {A : Set Plane} {p q : Plane} (h : IsArcBetween A p q) :
-    closure (A \ {p, q}) = A := by
-  refine Subset.antisymm (h.isArc.isClosed.closure_subset_iff.2 sdiff_subset) fun z hz => ?_
-  by_cases hzp : z = p
-  · exact hzp ▸ h.left_mem_closure_diff
-  by_cases hzq : z = q
-  · exact hzq ▸ h.right_mem_closure_diff
-  exact subset_closure ⟨hz, by rintro (rfl | rfl) <;> simp_all⟩
 
 /-! ### The cells of the initial structure, and `≼_abs`
 
@@ -213,9 +195,6 @@ theorem initSub_iff_chord {c : InitialCell} :
     · exact (initSub_ends InitialCell.chord_mem_edges).1
     · exact (initSub_ends InitialCell.chord_mem_edges).2
 
-/-- The subcells of a 2-cell are itself together with the cells of its boundary walk. -/
-alias initSub_iff_face := _root_.Schoenflies.initSub_face_iff
-
 /-! ### The combinatorial invariants at the base
 
 `Schoenflies.GeneratedStructure.combInvariants` propagates `lem:cellulation-invariants` (iii),
@@ -307,10 +286,10 @@ theorem nonempty_cellSet_chord : (H.cellSet .chord).Nonempty :=
 /-- **A closed 1-cell is the drawn edge**: an arc is the closure of its interior. -/
 theorem closure_cellSet_edge (i : Fin 6) :
     closure (H.cellSet (.edge i)) = H.outer i '' I :=
-  (H.isArcBetween_outer i).closure_diff
+  (H.isArcBetween_outer i).closure_diff_eq
 
 theorem closure_cellSet_chord : closure (H.cellSet .chord) = H.chordSet :=
-  H.isArcBetween_chordSet.closure_diff
+  H.isArcBetween_chordSet.closure_diff_eq
 
 /-- **A 0-cell never lies on an open 1-cell.** A vertex on a drawn outer edge is one of its two
 ends (`HexData.mem_outer_iff`), and the open edge is exactly the drawn edge without them. -/
@@ -463,7 +442,7 @@ theorem isCellDecomposition (H : HexData)
     (hcollars : HasArcCollars (inside H.outerArcs) H.chordSet) :
     H.realization.IsCellDecomposition (H.outerArcs ∪ inside H.outerArcs) := by
   obtain ⟨hsplit, hdisj12, hdisj1P, hdisj2P, -, -, hne1, hne2, hcl1, hcl2⟩ :=
-    crosscut_cell_partition forall_isSeparating_of_isJordanCurve hcross hcut hcollars
+    crosscut_cell_partition (@jordan_curve_theorem) hcross hcut hcollars
   -- the four facts about the two 2-cells, indexed by the label
   have hface : ∀ k : Bool, H.cellSet (.face k) ⊆ inside H.outerArcs := by
     intro k z hz
@@ -620,12 +599,12 @@ theorem isCellDecomposition (H : HexData)
         rcases hc with rfl | rfl | rfl
         · exact H.cellSet_chord_subset
         · rintro z rfl
-          exact ⟨0, zero_mem_I, H.chord_zero⟩
+          exact ⟨0, unitInterval.zero_mem, H.chord_zero⟩
         · rintro z rfl
-          exact ⟨1, one_mem_I, H.chord_one⟩
+          exact ⟨1, unitInterval.one_mem, H.chord_one⟩
     | face k =>
       have hset : {c | initSub c (.face k)} = insert (InitialCell.face k) (faceCells k) := by
-        ext c; exact initSub_iff_face
+        ext c; exact initSub_face_iff
       rw [hset, Set.biUnion_insert]
       change closure (H.cellSet (.face k))
         = H.cellSet (.face k) ∪ ⋃ x ∈ faceCells k, H.cellSet x
@@ -642,7 +621,7 @@ theorem isOpen_cellSet_face (H : HexData)
     (hcollars : HasArcCollars (inside H.outerArcs) H.chordSet) (k : Bool) :
     IsOpen (H.cellSet (.face k)) := by
   obtain ⟨-, -, -, -, hopen1, hopen2, -⟩ :=
-    crosscut_cell_partition forall_isSeparating_of_isJordanCurve hcross hcut hcollars
+    crosscut_cell_partition (@jordan_curve_theorem) hcross hcut hcollars
   cases k
   exacts [hopen1, hopen2]
 
@@ -883,14 +862,12 @@ injection `InitialCell ↪ γ` into an infinite naming type. That is several hun
 nothing the spare constructor does not, since the base of `GeneratedStructure` is a parameter and
 stage 0 uses only the `base` constructor — no inductive derivation has to be transported. -/
 
-instance : Infinite InitialCell :=
-  Infinite.of_injective InitialCell.aux fun _ _ h => by injection h
-
 /-- **The naming type of the initial structure is infinite**, so the base case really can be fed
 to `thm:finite-transfer`, whose `[Infinite γ]` is not decoration: an ear insertion consumes fresh
 cell names, and on a finite naming type `Schoenflies.EarStep` is false. The supply is
 `InitialCell.aux`, and no `aux` name is a cell of `initialStructure`. -/
-theorem infinite_initialCell : Infinite InitialCell := inferInstance
+instance : Infinite InitialCell :=
+  Infinite.of_injective InitialCell.aux fun _ _ h => by injection h
 
 /-! ### The interface, exercised
 

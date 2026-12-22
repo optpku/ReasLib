@@ -84,7 +84,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Topology
 
-local instance : Fact (finrank ℝ ℝ = 0 + 1) := ⟨by simp⟩
+local instance realSphereFinrankFact : Fact (finrank ℝ ℝ = 0 + 1) := ⟨by simp⟩
 
 private theorem real_sphere_outward_form_value
     (x : sphere (0 : ℝ) 1) (v : Fin 0 → TangentSpace (𝓡 0) x) :

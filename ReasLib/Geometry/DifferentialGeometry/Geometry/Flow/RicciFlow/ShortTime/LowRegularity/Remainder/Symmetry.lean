@@ -225,15 +225,6 @@ theorem bilin_smoothRem_symm (g₀ g_bg : SmoothRiemannianMetric I M)
   bilin_symm_of_ccTensor02Symm (I := I) (M := M) g₀
     (ccTensor02Symm_smoothRem (I := I) (M := M) g₀ g_bg T hδ_lt hδ hT) x v w
 
-theorem smoothN_eq_embed (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
-      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
-        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) := by
-  ext i
-  rfl
-
 theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (hσ : (0 : ℝ) ≤ (a : ℝ)) (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
@@ -241,7 +232,7 @@ theorem symmHs_smoothN (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     symmHs (I := I) (M := M) g₀ hσ
         (deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ) =
       deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ := by
-  rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg a T hδ_lt hδ]
+  rw [deTurckSmoothN_eq (I := I) (M := M) g₀ g_bg a T hδ_lt hδ]
   exact symmHs_smoothCc_eq_self (I := I) (M := M) g₀ hσ _
     (ccTensor02Symm_smoothRem (I := I) (M := M) g₀ g_bg T hδ_lt hδ hT)
 

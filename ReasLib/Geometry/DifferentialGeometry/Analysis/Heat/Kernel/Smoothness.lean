@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Kernel.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 set_option autoImplicit false
 noncomputable section

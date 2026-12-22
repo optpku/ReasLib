@@ -24,15 +24,23 @@ open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 noncomputable section
 universe u
 
+namespace AlgebraicGeometry.AlgebraicSpace
+
+/-- The scheme over `S` underlying an object of the small étale site of `U`. -/
+def schemeEtaleOverObj {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) : Over S :=
+  Over.mk (W.hom ≫ U.hom)
+
+/-- The morphism `ofOver (schemeEtaleOverObj U W) ⟶ ofOver U` induced by `W.hom`. -/
+def schemeEtaleOverHom {S : Scheme.{u}} (U : Over S) (W : U.left.Etale) :
+    schemeEtaleOverObj U W ⟶ U :=
+  Over.homMk W.hom rfl
+
+end AlgebraicGeometry.AlgebraicSpace
+
 namespace AlgebraicGeometry.AlgebraicSpace.PullbackFactory.SmallAtlas
 
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
     (U : Over S) (a : ofOver U ⟶ X) [AlgebraicSpace.Etale a]
-
-def schemeObject (W : U.left.Etale) : Over S := Over.mk (W.hom ≫ U.hom)
-
-def schemeArrow (W : U.left.Etale) : schemeObject U W ⟶ U :=
-  Over.homMk W.hom rfl
 
 theorem charts_essentiallySmall : EssentiallySmall.{u} U.left.AffineEtale := by infer_instance
 
@@ -48,13 +56,13 @@ variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 instance etale : AlgebraicSpace.Etale (map X) where
   of_etale φ hφ := by
     -- Local instance justification (proof-local temporary data): Lift etale composition stability to Over S inside the atlas covering proof, with the component morphisms unchanged.
-    letI : (MorphismProperty.over (@AlgebraicGeometry.Etale) :
+    let : (MorphismProperty.over (@AlgebraicGeometry.Etale) :
         MorphismProperty (Over S)).IsStableUnderComposition :=
       { comp_mem := fun {A B C} f g hf hg ↦ by
           -- Local instance justification (proof-local temporary data): Expose the supplied etale certificate hf for the first underlying scheme map in this composition proof.
-          letI : AlgebraicGeometry.Etale f.left := hf
+          let : AlgebraicGeometry.Etale f.left := hf
           -- Local instance justification (proof-local temporary data): Expose the supplied etale certificate hg for the second underlying scheme map in this composition proof.
-          letI : AlgebraicGeometry.Etale g.left := hg
+          let : AlgebraicGeometry.Etale g.left := hg
           change AlgebraicGeometry.Etale (f.left ≫ g.left)
           infer_instance }
     exact (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf.comp_mem

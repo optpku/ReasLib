@@ -34,15 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
-private theorem gradient_dist_of_minimizing_exp
+protected theorem Internal.gradient_dist_of_minimizing_exp
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : M) (v : TangentSpace I q) (hv : 0 < g.inner q v v)
     (hmin : Real.sqrt (g.inner q v v) =
@@ -55,11 +47,11 @@ private theorem gradient_dist_of_minimizing_exp
         curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1 := by
   obtain ⟨ρ, hρ, hcontact, hbound, hgrad⟩ :=
     smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm q v hv
-      (by simpa only [riemannian_toReal_eq_dist (I := I)] using hmin)
+      (by simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hmin)
   have heq := gradientFun_eq_of_differentiable_lower_support (I := I) g
     (hρ.mdifferentiableAt (by simp)) hd
     (hmin.symm.trans hcontact.symm)
-    (by simpa only [riemannian_toReal_eq_dist (I := I)] using hbound)
+    (by simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hbound)
   exact heq.symm.trans hgrad
 
 theorem gradient_intrinsic_ray_distance_support
@@ -83,7 +75,7 @@ theorem gradient_intrinsic_ray_distance_support
   let v : TangentSpace I (gamma s) := (-s) • curveVelocity (I := I) gamma s
   have hvsq : g.inner (gamma s) v v = s ^ 2 := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (gamma s), hspeed, mul_one, neg_sq]
   have hvpos : 0 < g.inner (gamma s) v v := hvsq.symm ▸ sq_pos_of_pos hs
   have hvlen : Real.sqrt (g.inner (gamma s) v v) = s := by
     rw [hvsq, Real.sqrt_sq hs.le]
@@ -103,7 +95,7 @@ theorem gradient_intrinsic_ray_distance_support
     change gamma ((-s) * 1 + s) = p
     rw [htime, hgamma0]
   have hvel : (curveVelocity (I := I) delta 1 : E) = (-s) • (u : E) := by
-    have h := curveVelocity_affine (I := I) gamma (-s) s 1
+    have h := Geometry.Riemannian.curveVelocity_comp_affine (I := I) gamma (-s) s 1
       (hgammaSmooth.contMDiffAt.mdifferentiableAt (by simp))
     rw [htime] at h
     have hz : (curveVelocity (I := I) gamma 0 : E) = (u : E) :=
@@ -117,7 +109,7 @@ theorem gradient_intrinsic_ray_distance_support
     rw [hvlen, hdelta1, dist_comm, hradial]
   have hdistSmooth : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => dist (gamma s) y) (delta 1) := by
     simpa only [hdelta1, dist_comm] using hd
-  have hgrad := gradient_dist_of_minimizing_exp (I := I) g hEnorm (gamma s) v
+  have hgrad := Internal.gradient_dist_of_minimizing_exp (I := I) g hEnorm (gamma s) v
     hvpos hmin hdistSmooth
   change (gradientFun (I := I) g (fun y => dist (gamma s) y) (delta 1) : E) =
     (Real.sqrt (g.inner (gamma s) v v))⁻¹ • (curveVelocity (I := I) delta 1 : E) at hgrad

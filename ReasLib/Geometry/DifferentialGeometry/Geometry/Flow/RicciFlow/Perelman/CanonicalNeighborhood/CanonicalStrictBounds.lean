@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Witness.RadialReserve
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
@@ -25,12 +24,10 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
   {eps C1 C2 : ℝ} {x : M} {t : ℝ}
 
-
 theorem CanonicalWitness.one_le_comparison_constant
     (W : CanonicalWitness S eps C1 C2 x t) : 1 ≤ C2 :=
   one_le_of_le_mul_right₀ W.Q_pos
     (W.scalar_bounds x (interior_subset W.center_inside)).2
-
 
 theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
     (W : CanonicalWitness S eps C1 C2 x t) (hy : y ∈ connectedComponent x)
@@ -55,7 +52,6 @@ theorem CanonicalWitness.alternative_eq_neck_or_cap_of_mul_scalar_lt {y : M}
   | cap data deep => exact Or.inr ⟨data, deep, rfl⟩
   | positive whole data hsec => exact (hproper whole).elim
   | round whole data => exact (hproper whole).elim
-
 
 theorem CanonicalWitness.strict_curvature_volume_reserves
     (W : CanonicalWitness S eps C1 C2 x t) :
@@ -101,19 +97,15 @@ private theorem sectional_area_nonneg (g : SmoothRiemannianMetric I3 M) (y : M)
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
     (𝕜 := ℝ) (F := TangentSpace I3 y) v w
   have hvw : Inner.inner ℝ v w = g.inner y v w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v w
+    (Tensor0SBundle.tangentMetricData (I := I3) g y).realizes_inner v w
   have hwv : Inner.inner ℝ w v = g.inner y v w := by
     calc
-      _ = g.inner y w v := Tensor0SBundle.TangentMetricData.inner_eq
-        (Tensor0SBundle.tangentMetricData (I := I3) g y) w v
+      _ = g.inner y w v := (Tensor0SBundle.tangentMetricData (I := I3) g y).realizes_inner w v
       _ = _ := g.symm y w v
   have hvv : Inner.inner ℝ v v = g.inner y v v :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) v v
+    (Tensor0SBundle.tangentMetricData (I := I3) g y).realizes_inner v v
   have hww : Inner.inner ℝ w w = g.inner y w w :=
-    Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I3) g y) w w
+    (Tensor0SBundle.tangentMetricData (I := I3) g y).realizes_inner w w
   rw [hvw, hwv, hvv, hww] at hcs
   apply sub_nonneg.mpr
   simpa [Real.norm_eq_abs, pow_two] using hcs
@@ -123,7 +115,6 @@ theorem SecLower.mono {g : SmoothRiemannianMetric I3 M} {a b : ℝ} {U : Set M}
     (h : SecLower g b U) (hab : a ≤ b) : SecLower g a U := by
   intro y hy v w
   exact (mul_le_mul_of_nonneg_right hab (sectional_area_nonneg g y v w)).trans (h y hy v w)
-
 
 def CanonicalAlternative.monoConstant {C C' : ℝ} {U : Set M}
     (A : CanonicalAlternative S eps C x t U) (hC : 0 < C) (hCC : C ≤ C')
@@ -142,7 +133,6 @@ omit [T2Space M] [SigmaCompactSpace M] in
     (hC : 0 < C) (hCC : C ≤ C') (hQ : 0 ≤ S.scalar t x) :
     (A.monoConstant hC hCC hQ).requiresVolume = A.requiresVolume := by
   cases A <;> rfl
-
 
 def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
     {C1' C2' : ℝ} (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
@@ -182,12 +172,10 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 W.Q_pos.le)
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
-
 @[simp] theorem CanonicalWitness.enlarge_constants_domain
     (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :
     (W.enlargeConstants h1 h2).domain = W.domain := rfl
-
 
 @[simp] theorem CanonicalWitness.enlarge_constants_requiresVolume
     (W : CanonicalWitness S eps C1 C2 x t) {C1' C2' : ℝ}
@@ -195,7 +183,6 @@ def CanonicalWitness.enlargeConstants (W : CanonicalWitness S eps C1 C2 x t)
     (W.enlargeConstants h1 h2).alternative.requiresVolume = W.alternative.requiresVolume := by
   exact CanonicalAlternative.mono_constant_requiresVolume W.alternative
     (zero_lt_one.trans_le W.one_le_comparison_constant) h2 W.Q_pos.le
-
 
 theorem CanonicalWitness.exists_strict_reserve_witness
     (W : CanonicalWitness S eps C1 C2 x t) :

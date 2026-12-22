@@ -35,7 +35,7 @@ private theorem derivWithin_comp_eq_mvfderiv
   rw [mfderivWithin_eq_fderivWithin] at h
   exact h
 
-private theorem mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt
+protected theorem Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt
     (γ : ℝ → M) {J : Set ℝ} {t : ℝ} (hJ : ¬UniqueDiffWithinAt ℝ J t) :
     mfderivWithin 𝓘(ℝ, ℝ) I γ J t = 0 := by
   by_cases hd : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ J t
@@ -67,7 +67,7 @@ theorem derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt
     (γ : ℝ → M) (Z : ∀ t : ℝ, V (γ t)) {J : Set ℝ} {t : ℝ}
     (hJ : ¬UniqueDiffWithinAt ℝ J t) :
     cov.derivAlongWithin γ Z J t = 0 := by
-  have hγ := mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ
+  have hγ := Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ
   simp only [derivAlongWithin, derivWithin_zero_of_not_uniqueDiffWithinAt hJ, hγ,
     zero_apply, map_zero, zero_add]
 
@@ -186,7 +186,7 @@ theorem derivAlongWithin_coord (cov : CovariantDerivative I F V)
   · exact derivAlongWithin_coord_of_uniqueDiffWithinAt cov e he hJ hZ
   · simp only [cov.derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt γ Z hJ,
       derivWithin_zero_of_not_uniqueDiffWithinAt hJ,
-      mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ, zero_apply, map_zero,
+      Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ, zero_apply, map_zero,
       zero_add]
 
 theorem derivAlongWithin_eq (cov : CovariantDerivative I F V)
@@ -222,7 +222,7 @@ theorem derivAlongWithin_section (cov : CovariantDerivative I F V)
     rw [derivWithin_comp_eq_mvfderiv hγ hσ' hJ,
       ← cov.covariant_derivative_coord e he hσ, e.symmL_continuousLinearMapAt he]
   · simp only [cov.derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt γ _ hJ,
-      mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ, zero_apply, map_zero]
+      Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) γ hJ, zero_apply, map_zero]
 
 theorem derivAlongWithin_singleton (cov : CovariantDerivative I F V)
     (γ : ℝ → M) (Z : ∀ t : ℝ, V (γ t)) (t : ℝ) :

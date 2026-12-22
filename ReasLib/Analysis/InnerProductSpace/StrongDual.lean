@@ -226,7 +226,7 @@ theorem exists_inner_right_eq
   letI : SeminormedAddCommGroup V := _root_.InnerProductSpace.Core.toSeminormedAddCommGroup (𝕜 := ℝ)
   fun F => by
     -- Local instance justification (defeq pin): The quotient pairing descends the pairing of c.
-    letI : InnerProductSpace ℝ V := _root_.InnerProductSpace.ofCore c
+    let : InnerProductSpace ℝ V := _root_.InnerProductSpace.ofCore c
     let Fq : SeparationQuotient V →L[ℝ] ℝ :=
       liftCLM F fun x y hxy ↦ (hxy.map <| map_continuous F).eq
     obtain ⟨f, hf, -⟩ := existsUnique_inner_right_eq Fq

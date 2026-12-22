@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Top
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InitialWindowBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Insertion.Restriction
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OpenEmbedding
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapWindowSurvival
 
 set_option autoImplicit false
 noncomputable section
@@ -20,29 +21,6 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHor
 open scoped Manifold ContDiff ENNReal NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u uE uH uM
-private theorem window_inclusion_isSmoothEmbedding {D D' : ℝ} (hDD : D ≤ D') :
-    IsSmoothEmbedding ThreeModel ThreeModel ∞
-      (TopologicalSpace.Opens.inclusion
-        (show standardCapWindow D ≤ standardCapWindow D' from
-          by
-          intro x hx
-          change ‖x‖ < D' + 1
-          change ‖x‖ < D + 1 at hx
-          linarith only [hx, hDD])) := by
-  let inc := TopologicalSpace.Opens.inclusion
-    (show standardCapWindow D ≤ standardCapWindow D' from
-      by
-          intro x hx
-          change ‖x‖ < D' + 1
-          change ‖x‖ < D + 1 at hx
-          linarith only [hx, hDD])
-  have hc : ContMDiff ThreeModel ThreeModel ∞ inc := contMDiff_inclusion _
-  have hl := DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv
-    inc hc (fun x => by rw [mfderiv_opens_incl]; exact fun v w h => h) rfl
-  apply Perelman.KappaSolutions.localDiffeomorph_isSmoothEmbedding_of_injective hl
-  intro x y h
-  exact Subtype.ext (congrArg (fun z : standardCapWindow D' => z.val) h)
-
 private theorem prepared_window_restriction_bounds
     {D Dbig : ℝ} (hD : 0 < D) (hmargin : D + 1 ≤ Dbig)
     {E : Type uE} {H : Type uH} {M : Type uM} {N : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -76,7 +54,7 @@ private theorem prepared_window_restriction_bounds
       q*h.inner (J x) (mfderiv ThreeModel ThreeModel J x v) (mfderiv ThreeModel ThreeModel J x z)) ∧
     ∀ x : standardCapWindow D, metricScalarAt h (J x) ≤ C₀*q := by
   intro hDD inc ws J
-  have hJ := hJbig.comp (window_inclusion_isSmoothEmbedding hDD) (by simp)
+  have hJ := hJbig.comp (Internal.window_inclusion_isSmoothEmbedding hDD) (by simp)
   have hpoint (x : standardCapWindow D) : ‖(inc x).val‖ < Dbig := x.property.trans_le hmargin
   refine ⟨hJ,?_,?_,fun x => hscalarbig (inc x) (hpoint x)⟩
   · intro x v
@@ -221,7 +199,6 @@ private theorem prepared_incoming_cap_geometry_of_scalar_bound
     (m := m) (ζ := ζ) wsmall hm hζ hupper H first last hle s G L hinit J hJ
     q q₀ a₀ hq hq₀ hq₀Q haq hmetric hscalar parameters records hfixed hlower hδ hderiv hfinal
     htime z x Atrace hz hanchor
-
 
 theorem exists_uniform_prepared_incoming_cap_geometry
     (D r eps : ℝ) (C : ℝ≥0)
@@ -670,7 +647,6 @@ private theorem prepared_incoming_cap_window_flow_with_uniform_curvature_derivat
     hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩
   rw [hSzero, hwsmall, StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
 
-
 theorem exists_uniform_prepared_incoming_cap_window_flow_with_uniform_curvature_derivative_bounds
     (N : ℕ) (D r eps : ℝ)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -945,7 +921,6 @@ private theorem prepared_incoming_cap_window_flow_of_scalar_bound
     hmetricS, hgram, halljets, hterminal, hcontrol, hcurv⟩
   rw [hSzero, hwsmall, StandardCap.CanonicalStaticInsertionWitness.restrictWindow_windowMetric]
 
-
 theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivative_bounds_of_radius_lower_bound
     (C : ℝ≥0) :
     ∃ C₀ : ℝ, 0 < C₀ ∧ (
@@ -1190,7 +1165,6 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_with_curvature_derivati
     exact_mod_cast (show (2 : ℝ) ≤ (⌈eps⁻¹⌉₊ : ℝ) from
       (by linarith : (2 : ℝ) ≤ eps⁻¹).trans (Nat.le_ceil _))
   exact hflow w hmargin (by omega)
-
 
 theorem exists_uniform_prepared_incoming_cap_curvature_derivative_bound
     (N : ℕ) (D r eps : ℝ) (C : ℝ≥0)

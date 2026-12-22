@@ -71,14 +71,6 @@ lemma Matrix.nnnorm_le_iff_topEigenvalue_le_of_posSemidef
   · intro htop
     exact NNReal.coe_le_coe.mpr (hnormEq.trans_le htop)
 
-/-- For a Hermitian positive semidefinite real square matrix of positive dimension, the
-nonnegative operator norm bound is equivalent to the top ordered eigenvalue bound. -/
-lemma hessianMatrix_nnnorm_le_iff_topEigenvalue_le
-    {A : Matrix (Fin n) (Fin n) ℝ} {L : NNReal} (hn : 0 < n) (hAherm : A.IsHermitian)
-    (hApos : A.PosSemidef) :
-    ‖A‖₊ ≤ L ↔ hAherm.eigenvalues₀ ⟨0, by simpa using hn⟩ ≤ (L : ℝ) := by
-  exact Matrix.nnnorm_le_iff_topEigenvalue_le_of_posSemidef hn hAherm hApos
-
 /-- The Euclidean operator norm of a positive semidefinite real matrix on a nonempty
 finite index type belongs to its real spectrum. -/
 theorem Matrix.l2_opNorm_mem_spectrum_of_nonneg

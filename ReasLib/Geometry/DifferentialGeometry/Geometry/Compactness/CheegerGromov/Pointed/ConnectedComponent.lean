@@ -22,8 +22,8 @@ namespace PointedRiemannianManifold
 
 variable (X : PointedRiemannianManifold I)
 
-local instance : TopologicalSpace X.M := X.topology
-local instance : ChartedSpace H X.M := X.charted
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
 
 def connectedComponent : PointedRiemannianManifold I :=
   X.restrictOpen (connectedComponentOpen (I := I) X.basepoint) mem_connectedComponent
@@ -54,8 +54,8 @@ namespace PointedRiemannianSeq
 
 variable (S : PointedRiemannianSeq I)
 
-local instance (i : ℕ) : TopologicalSpace (S.obj i).M := (S.obj i).topology
-local instance (i : ℕ) : ChartedSpace H (S.obj i).M := (S.obj i).charted
+attribute [local instance] PointedRiemannianSeq.objTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
 
 def connectedComponent : PointedRiemannianSeq I :=
   S.restrictOpen (fun i => connectedComponentOpen (I := I) (S.obj i).basepoint)

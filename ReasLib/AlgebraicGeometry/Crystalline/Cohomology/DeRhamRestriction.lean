@@ -35,7 +35,6 @@ private instance liftPreservesZero {C : Type uC} [Category.{vC} C]
     (sheafCompose J AddCommGrpCat.uliftFunctor.{u + 1, u}).PreservesZeroMorphisms where
   map_zero := by intros; ext U x; rfl
 
-set_option backward.privateInPublic true in
 private def liftComplex {C : Type uC} [Category.{vC} C]
     (J : GrothendieckTopology C)
     (K : CochainComplex (Sheaf J AddCommGrpCat.{u}) ℕ) :

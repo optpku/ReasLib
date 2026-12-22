@@ -123,7 +123,7 @@ theorem replace_psi_at_add
       continuousInfiniteSplitBalance (f := g) (x := y) (r₁ := r₁) (r₂ := r₂)
   have hxy' : (x, y') ∈ mixed_integer_relaxation_set f := by
     rw [mem_mixed_integer_relaxation_set_iff]
-    rcases mem_integerVectors_iff.mp hy_feasible.balance_mem_integerVectors with ⟨z, hz⟩
+    rcases mem_integerVectors_iff.mp hy_feasible.lattice_balance with ⟨z, hz⟩
     refine ⟨z, ?_⟩
     calc
       f + x.sum (fun r n ↦ (n : ℝ) • r) + y'.sum (fun r b ↦ (b : ℝ) • r) =
@@ -202,7 +202,7 @@ theorem replace_psi_at_smul
     rw [smul_smul, inv_mul_cancel₀ (ne_of_gt hc), one_smul]
   have hxy' : (x, y') ∈ mixed_integer_relaxation_set f := by
     rw [mem_mixed_integer_relaxation_set_iff]
-    rcases mem_integerVectors_iff.mp hy_feasible.balance_mem_integerVectors with ⟨z, hz⟩
+    rcases mem_integerVectors_iff.mp hy_feasible.lattice_balance with ⟨z, hz⟩
     refine ⟨z, ?_⟩
     calc
       f + x.sum (fun s n ↦ (n : ℝ) • s) + y'.sum (fun s b ↦ (b : ℝ) • s) =
@@ -671,7 +671,7 @@ theorem IsValidGomoryJohnsonPair.of_pure_valid_sublinear_le
   calc
     1 ≤ (nat_assignment_to_int_assignment x + Finsupp.single rbar (1 : ℤ)).sum
           (fun r n ↦ (n : ℝ) * π r) :=
-      pure_integer_valid_function_one_le_sum hπ hagg
+      hπ.one_le_sum hagg
     _ = x.sum (fun r n ↦ π r * (n : ℝ)) + π rbar := hagg_sum
     _ ≤ x.sum (fun r n ↦ π r * (n : ℝ)) +
           y.sum (fun r a ↦ ψ r * (a : ℝ)) := by

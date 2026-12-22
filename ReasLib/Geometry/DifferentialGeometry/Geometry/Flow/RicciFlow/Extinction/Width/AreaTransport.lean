@@ -115,7 +115,7 @@ theorem regularLoopTopologicalSpace_eq_induced_regularLoopTopology
           intro r
           exact congrArg (fun x => e.map (k.toContinuousLoop x)) (AddCircle.coe_add_period (1 : ℝ) r)
         simpa only [iteratedDeriv_one] using
-          DifferentialGeometry.Topology.periodic_iteratedDeriv h1 1
+          Function.Periodic.iteratedDeriv h1 1
       have hg : Continuous (fun p : RegularLoop 𝓘(ℝ, E) Q × ℝ => deriv (fun r : ℝ =>
           e.map (p.1.toContinuousLoop (r : Surgery.Topology.Circle))) p.2) := by
         refine DifferentialGeometry.Topology.continuous_of_continuousOn_Icc_of_add_one ?_ ?_

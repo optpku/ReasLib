@@ -146,7 +146,7 @@ theorem Metric.isDisconnectedSubset_of_two_points_of_discreteMetric {X : Type*} 
       isOpen_singleton_subtype_of_discreteMetric (hdisc := hdisc) (E := E) a
     simpa [V] using hVopen
   · have hVclosed : IsClosed V := by
-      simpa [V] using (isClosed_singleton : IsClosed ({a} : Set ↥E))
+      simp [V]
     simpa [W] using (isOpen_compl_iff).2 hVclosed
   · refine ⟨a, ?_⟩
     simp [V]
@@ -163,7 +163,7 @@ theorem Metric.isDisconnectedSubset_of_two_points_of_discreteMetric {X : Type*} 
     have hzW' : z ∉ V := by
       simpa [W] using hzW
     exact hzW' hzV
-  · simpa [W] using (Set.union_compl_self V)
+  · simp [W]
 
 /-- A map from a nonempty connected metric space to a metric space with the zero-or-one discrete distance is continuous if and only if all its values are equal. -/
 theorem Metric.continuous_iff_constant_of_connected_discrete {X Y : Type*} [MetricSpace X] [MetricSpace Y]

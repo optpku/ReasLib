@@ -17,7 +17,10 @@ public import ReasLib.CategoryTheory.Adjunction.LeftExact
 public import ReasLib.CategoryTheory.Sites.Topos.Composition
 public import ReasLib.CategoryTheory.Sites.Topos.Continuous
 public import ReasLib.CategoryTheory.Sites.Topos.Morphism
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.MorphismOfSites
 
 /-!

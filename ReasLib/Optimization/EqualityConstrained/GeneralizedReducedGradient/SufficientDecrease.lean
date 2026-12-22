@@ -989,11 +989,8 @@ lemma acceptedStepMulNorm_ge_min_initial_or_threshold
   intro k hk hnext
   by_cases hBacktrackZero : method.acceptedBacktrack k = 0
   · -- If the accepted depth is `0`, the accepted steplength is the initial steplength itself.
-    simpa [GRGSufficientDecreaseMethod.acceptedTrialStepSize,
-      generalizedReducedGradientTrialStepSize, hBacktrackZero] using
-      (min_le_left
-        (method.initialStepSize k * ‖method.reducedGradient k‖)
-        (η / 2))
+    simp [GRGSufficientDecreaseMethod.acceptedTrialStepSize,
+      generalizedReducedGradientTrialStepSize, hBacktrackZero]
   · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hBacktrackZero
     have hRejected :
         generalizedReducedGradientStageAcceptedCorrectionBySufficientDecrease

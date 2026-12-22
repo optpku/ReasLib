@@ -97,13 +97,6 @@ private theorem permutahedron_upper_rank_int_cast (n : ℕ) (S : Finset (Fin n))
   -- rings.
   simp [permutahedron_upper_rank_int, upperRank]
 
-/-- A greedy prefix of length at most `n` has that length as its cardinality. -/
-private theorem submodularGreedyPrefix_card {n r : ℕ} (hr : r ≤ n) :
-    (submodularGreedyPrefix n r).card = r := by
-  -- Count the indices below `r` by the standard filtered-`Fin` cardinality formula.
-  simpa [submodularGreedyPrefix, Nat.min_eq_right hr] using
-    (Fin.card_filter_val_lt (n := n) (m := r))
-
 /-- The upper rank is strictly subadditive on two disjoint nonempty sets. -/
 private theorem permutahedronUpperRank_strictUnion_of_disjoint
     {n : ℕ} {S T : Finset (Fin n)}
@@ -216,7 +209,7 @@ private theorem existsPerm_map_greedyPrefix_eq_of_chain
     (hinjective : Function.Injective T)
     (hchain : ∀ i j, T i ⊆ T j ∨ T j ⊆ T i) :
     ∃ τ π : Equiv.Perm (Fin n), ∀ k,
-      T (τ k) = (submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding := by
+      T (τ k) = (Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding := by
   classical
   let rankIndex : Fin n → Fin n := fun i ↦
     ⟨(T i).card - 1, nonemptyFinset_card_sub_one_lt (T i) (hnonempty i)⟩
@@ -256,26 +249,26 @@ private theorem existsPerm_map_greedyPrefix_eq_of_chain
         exact Finset.eq_of_subset_of_card_le hreverse hcard_le
       exact heq.symm.subset
   let prior : Fin n → Finset (Fin n) := fun k ↦
-    (submodularGreedyPrefix n k.1).biUnion C
+    (Finset.finPrefix (n := n) k.1).biUnion C
   have hprior_subset : ∀ k, prior k ⊆ C k := by
     intro k z hz
     rcases Finset.mem_biUnion.mp hz with ⟨i, hi, hiz⟩
     have hik : i ≤ k := by
-      rw [mem_submodularGreedyPrefix_iff] at hi
+      rw [Finset.mem_finPrefix] at hi
       omega
     exact hCmono hik hiz
   have hprior_card_le : ∀ k, (prior k).card ≤ k.1 := by
     intro k
     by_cases hk : k.1 = 0
-    · have hprefix_empty : submodularGreedyPrefix n k.1 = ∅ := by
+    · have hprefix_empty : Finset.finPrefix (n := n) k.1 = ∅ := by
         ext i
-        simp [mem_submodularGreedyPrefix_iff, hk]
+        simp [Finset.mem_finPrefix, hk]
       simp [prior, hprefix_empty]
     · have hprior_pred : prior k ⊆ C (finPredIndex k) := by
         intro z hz
         rcases Finset.mem_biUnion.mp hz with ⟨i, hi, hiz⟩
         have hipred : i ≤ finPredIndex k := by
-          rw [mem_submodularGreedyPrefix_iff] at hi
+          rw [Finset.mem_finPrefix] at hi
           change i.1 ≤ k.1 - 1
           omega
         exact hCmono hipred hiz
@@ -303,31 +296,31 @@ private theorem existsPerm_map_greedyPrefix_eq_of_chain
     · have hpi_prior : p i ∈ prior j := by
         apply Finset.mem_biUnion.mpr
         refine ⟨i, ?_, hp_mem i⟩
-        simpa [mem_submodularGreedyPrefix_iff] using hij_lt
+        simpa [Finset.mem_finPrefix] using hij_lt
       exact False.elim (hp_not_prior j (hij ▸ hpi_prior))
     · exact hij_eq
     · have hpj_prior : p j ∈ prior i := by
         apply Finset.mem_biUnion.mpr
         refine ⟨j, ?_, hp_mem j⟩
-        simpa [mem_submodularGreedyPrefix_iff] using hji_lt
+        simpa [Finset.mem_finPrefix] using hji_lt
       exact False.elim (hp_not_prior i (hij.symm ▸ hpj_prior))
   have hp_bijective : Function.Bijective p := Finite.injective_iff_bijective.mp hp_injective
   let π : Equiv.Perm (Fin n) := Equiv.ofBijective p hp_bijective
   have hprefix : ∀ k,
-      C k = (submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding := by
+      C k = (Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding := by
     intro k
     have hmap_subset :
-        (submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding ⊆ C k := by
+        (Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding ⊆ C k := by
       intro z hz
       rcases Finset.mem_map.mp hz with ⟨i, hi, rfl⟩
       have hik : i ≤ k := by
-        rw [mem_submodularGreedyPrefix_iff] at hi
+        rw [Finset.mem_finPrefix] at hi
         omega
       simpa [π] using hCmono hik (hp_mem i)
     have hcard_le :
-        (C k).card ≤ ((submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding).card := by
+        (C k).card ≤ ((Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding).card := by
       rw [Finset.card_map, hCcard k,
-        submodularGreedyPrefix_card (Nat.succ_le_of_lt k.2)]
+        Finset.card_finPrefix _ (Nat.succ_le_of_lt k.2)]
     exact (Finset.eq_of_subset_of_card_le hmap_subset hcard_le).symm
   refine ⟨τ.symm, π, ?_⟩
   intro k
@@ -339,16 +332,16 @@ private theorem tightGreedyPrefix_sum
     {n : ℕ} {x : Fin n → ℝ} {T : Fin n → Finset (Fin n)}
     (π : Equiv.Perm (Fin n))
     (hprefix : ∀ k,
-      T k = (submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding)
+      T k = (Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding)
     (hactive : ∀ k, (T k).sum x = upperRank n (T k)) :
     ∀ r, r ≤ n →
-      (submodularGreedyPrefix n r).sum (x ∘ π) =
-        upperRank n (submodularGreedyPrefix n r) := by
+      (Finset.finPrefix (n := n) r).sum (x ∘ π) =
+        upperRank n (Finset.finPrefix (n := n) r) := by
   classical
   intro r hr
   by_cases hr_zero : r = 0
   · subst r
-    simp [submodularGreedyPrefix, upperRank]
+    simp [Finset.finPrefix, upperRank]
   · have hr_pos : 0 < r := Nat.pos_of_ne_zero hr_zero
     have hk_lt : r - 1 < n := by
       omega
@@ -365,8 +358,8 @@ private theorem tightGreedyPrefix_sum
 descending coordinate. -/
 private theorem permutahedronUpperRank_greedyPrefix_succ_sub
     {n : ℕ} (k : Fin n) :
-    upperRank n (submodularGreedyPrefix n (k.1 + 1)) -
-        upperRank n (submodularGreedyPrefix n k.1) =
+    upperRank n (Finset.finPrefix (n := n) (k.1 + 1)) -
+        upperRank n (Finset.finPrefix (n := n) k.1) =
       (n - k.1 : ℕ) := by
   let m := n - (k.1 + 1)
   have hcurrent : n - (k.1 + 1) + 1 = m + 1 := by
@@ -379,8 +372,8 @@ private theorem permutahedronUpperRank_greedyPrefix_succ_sub
     omega
   -- Cardinality normalization reduces the rank increment to a triangular-number difference.
   rw [upperRank, upperRank,
-    submodularGreedyPrefix_card (Nat.succ_le_of_lt k.2),
-    submodularGreedyPrefix_card (Nat.le_of_lt k.2), hcurrent, hprevious,
+    Finset.card_finPrefix _ (Nat.succ_le_of_lt k.2),
+    Finset.card_finPrefix _ (Nat.le_of_lt k.2), hcurrent, hprevious,
     Nat.cast_choose_two]
   simp_rw [Nat.cast_choose_two]
   push_cast
@@ -394,7 +387,7 @@ private theorem mem_permutahedronVertices_of_tightPrefixChain
     {n : ℕ} {x : Fin n → ℝ} {T : Fin n → Finset (Fin n)}
     (π : Equiv.Perm (Fin n))
     (hprefix : ∀ k,
-      T k = (submodularGreedyPrefix n (k.1 + 1)).map π.toEmbedding)
+      T k = (Finset.finPrefix (n := n) (k.1 + 1)).map π.toEmbedding)
     (hactive : ∀ k, (T k).sum x = upperRank n (T k)) :
     x ∈ permutahedron_vertices n := by
   classical
@@ -403,11 +396,11 @@ private theorem mem_permutahedronVertices_of_tightPrefixChain
     intro k
     have hcurrent := hprefix_sum (k.1 + 1) (Nat.succ_le_of_lt k.2)
     have hprevious := hprefix_sum k.1 (Nat.le_of_lt k.2)
-    have hk_not_mem : k ∉ submodularGreedyPrefix n k.1 := by
-      simp [mem_submodularGreedyPrefix_iff]
+    have hk_not_mem : k ∉ Finset.finPrefix (n := n) k.1 := by
+      simp [Finset.mem_finPrefix]
     have hsum_succ :
-        (submodularGreedyPrefix n (k.1 + 1)).sum (x ∘ π) =
-          x (π k) + (submodularGreedyPrefix n k.1).sum (x ∘ π) := by
+        (Finset.finPrefix (n := n) (k.1 + 1)).sum (x ∘ π) =
+          x (π k) + (Finset.finPrefix (n := n) k.1).sum (x ∘ π) := by
       rw [SubmodularPolyhedron.prefix_succ_eq_insert k,
         Finset.sum_insert hk_not_mem]
       rfl
@@ -559,7 +552,7 @@ upper-rank polyhedron. -/
 private theorem permutahedron_upper_feasible_set_eq_top_face (n : ℕ) :
     permutahedron_upper_feasible_set n =
       face_set (submodularPolyhedron (upperRank n))
-        (subsetSumIndicator (Finset.univ : Finset (Fin n)))
+        (Finset.indicatorVector (Finset.univ : Finset (Fin n)))
         (Nat.choose (n + 1) 2 : ℝ) := by
   ext y
   rw [mem_face_set_iff, mem_submodularPolyhedron_iff]
@@ -567,11 +560,11 @@ private theorem permutahedron_upper_feasible_set_eq_top_face (n : ℕ) :
   · rintro ⟨hy_upper, hy_total⟩
     refine ⟨hy_upper, ?_⟩
     -- The total-sum equation is the active `Finset.univ` row of the face description.
-    simpa [dot_subsetSumIndicator_eq_sum] using hy_total
+    simpa [Finset.indicatorVector_dotProduct] using hy_total
   · rintro ⟨hy_upper, hy_total⟩
     refine ⟨hy_upper, ?_⟩
     -- Rewriting the active `Finset.univ` row recovers the original feasible-set equation.
-    simpa [dot_subsetSumIndicator_eq_sum] using hy_total
+    simpa [Finset.indicatorVector_dotProduct] using hy_total
 
 /-- The linear functional summing the coordinates indexed by `S`. -/
 private def subset_sum_linearMap {n : ℕ} (S : Finset (Fin n)) : (Fin n → ℝ) →ₗ[ℝ] ℝ :=
@@ -694,12 +687,12 @@ private theorem permutahedron_upper_feasible_set_isCompact (n : ℕ) :
 polyhedron. -/
 private theorem upper_rank_univ_is_valid_inequality (n : ℕ) :
     is_valid_inequality (submodularPolyhedron (upperRank n))
-      (subsetSumIndicator (Finset.univ : Finset (Fin n)))
+      (Finset.indicatorVector (Finset.univ : Finset (Fin n)))
       (Nat.choose (n + 1) 2 : ℝ) := by
   rw [is_valid_inequality_iff]
   intro y hy
   have hy_univ := (mem_submodularPolyhedron_iff.mp hy) (Finset.univ : Finset (Fin n))
-  simpa [upperRank_univ, dot_subsetSumIndicator_eq_sum] using hy_univ
+  simpa [upperRank_univ, Finset.indicatorVector_dotProduct] using hy_univ
 
 /-- An extreme point of the top equality face is already an extreme
 point of the ambient upper-rank polyhedron. -/
@@ -711,7 +704,7 @@ private theorem upper_face_extreme_point_is_ambient_extreme_point
   have hface_exposed :
       IsExposed ℝ (submodularPolyhedron (upperRank n))
         (face_set (submodularPolyhedron (upperRank n))
-          (subsetSumIndicator (Finset.univ : Finset (Fin n)))
+          (Finset.indicatorVector (Finset.univ : Finset (Fin n)))
           (Nat.choose (n + 1) 2 : ℝ)) := by
     -- The full-set equality row is a valid inequality, so its equality slice is an exposed face.
     exact isExposed_face_set_of_valid_inequality (upper_rank_univ_is_valid_inequality n)
@@ -735,11 +728,11 @@ private theorem extreme_point_of_upper_feasible_set_total_sum
     (hx : x ∈ (permutahedron_upper_feasible_set n).extremePoints ℝ) :
     ∑ i, x i = (Nat.choose (n + 1) 2 : ℝ) := by
   rw [permutahedron_upper_feasible_set_eq_top_face] at hx
-  have hx_tight : subsetSumIndicator (Finset.univ : Finset (Fin n)) ⬝ᵥ x =
+  have hx_tight : Finset.indicatorVector (Finset.univ : Finset (Fin n)) ⬝ᵥ x =
       (Nat.choose (n + 1) 2 : ℝ) :=
     (mem_face_set_iff.mp (extremePoints_subset hx)).2
   -- Expanding the full-set indicator turns the active face equation back into the total-sum form.
-  simpa [dot_subsetSumIndicator_eq_sum] using hx_tight
+  simpa [Finset.indicatorVector_dotProduct] using hx_tight
 
 /-- The extreme points of the upper-rank polyhedron on the total-sum equality face are
 permutation vertices and belong to the permutahedron. -/

@@ -20,11 +20,9 @@ namespace DifferentialGeometry.Homology
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   (X : TopCat.{u}) {ι : Type v} (U : ι → Set X)
 
-
 def smallChainAugmentation :
     ((smallSingularSimplices X U : SSet).chainComplex R).X 0 ⟶ R :=
   (SSet.chainComplexMap (smallSingularSimplices X U).ι R).f 0 ≫ singularAugmentation R X
-
 
 theorem d_smallChainAugmentation :
     ((smallSingularSimplices X U : SSet).chainComplex R).d 1 0 ≫
@@ -35,11 +33,9 @@ theorem d_smallChainAugmentation :
     ← (SSet.chainComplexMap (smallSingularSimplices X U).ι R).comm 1 0,
     Category.assoc, d_singularAugmentation, comp_zero]
 
-
 def augmentedSmallChainComplex : ChainComplex (ModuleCat.{u} k) ℕ :=
   ChainComplex.augment ((smallSingularSimplices X U : SSet).chainComplex R)
     (smallChainAugmentation R X U) (d_smallChainAugmentation R X U)
-
 
 def augmentedSmallChainMap :
     augmentedSmallChainComplex R X U ⟶ augmentedSingularChainComplex R X :=
@@ -47,10 +43,8 @@ def augmentedSmallChainMap :
     (d_singularAugmentation R X) (smallChainMap X U R) (𝟙 R)
     (Category.comp_id (smallChainAugmentation R X U)).symm
 
-
 @[simp]
 theorem augmentedSmallChainMap_f_zero : (augmentedSmallChainMap R X U).f 0 = 𝟙 R := rfl
-
 
 @[simp]
 theorem augmentedSmallChainMap_f_succ (n : ℕ) :
@@ -71,7 +65,6 @@ def augmentedSmallChainHomologyIso
       reducedSingularHomology R X n := by
   have := quasiIso_augmentedSmallChainMap R X U hopen hcover
   exact isoOfQuasiIsoAt (augmentedSmallChainMap R X U) (n + 1)
-
 
 @[simp]
 theorem augmentedSmallChainHomologyIso_hom
@@ -103,14 +96,12 @@ private theorem secondSubspace_augmentation :
   rw [← Functor.map_comp, secondSubspaceToSmall_ι]
   exact singularAugmentation_naturality R _
 
-
 def augmentedFirstSubspaceToSmall : augmentedSingularChainComplex R (TopCat.of s) ⟶
     augmentedSmallChainComplex R X (twoSetFamily X s t) :=
   DifferentialGeometry.ChainComplex.augmentMap (d_singularAugmentation R (TopCat.of s))
     (d_smallChainAugmentation R X (twoSetFamily X s t))
     (SSet.chainComplexMap (firstSubspaceToSmall X s t) R) (𝟙 R)
     (by simpa using! firstSubspace_augmentation R X s t)
-
 
 def augmentedSecondSubspaceToSmall : augmentedSingularChainComplex R (TopCat.of t) ⟶
     augmentedSmallChainComplex R X (twoSetFamily X s t) :=
@@ -119,22 +110,18 @@ def augmentedSecondSubspaceToSmall : augmentedSingularChainComplex R (TopCat.of 
     (SSet.chainComplexMap (secondSubspaceToSmall X s t) R) (𝟙 R)
     (by simpa using! secondSubspace_augmentation R X s t)
 
-
 @[simp]
 theorem augmentedFirstSubspaceToSmall_f_zero :
     (augmentedFirstSubspaceToSmall R X s t).f 0 = 𝟙 R := rfl
-
 
 @[simp]
 theorem augmentedSecondSubspaceToSmall_f_zero :
     (augmentedSecondSubspaceToSmall R X s t).f 0 = 𝟙 R := rfl
 
-
 @[simp]
 theorem augmentedFirstSubspaceToSmall_f_succ (n : ℕ) :
     (augmentedFirstSubspaceToSmall R X s t).f (n + 1) =
       (SSet.chainComplexMap (firstSubspaceToSmall X s t) R).f n := rfl
-
 
 @[simp]
 theorem augmentedSecondSubspaceToSmall_f_succ (n : ℕ) :
@@ -167,7 +154,6 @@ theorem augmentedSubspaceSmallSquare :
     exact (hn n).w
   · exact (PushoutCocone.isColimitMapCoconeEquiv _ _).symm (hn n).isColimit
 
-
 abbrev augmentedSubspaceSmallShortComplex : ShortComplex (ChainComplex (ModuleCat.{u} k) ℕ) :=
   DifferentialGeometry.ShortComplex.pushoutShortComplex (augmentedSubspaceSmallSquare R X s t)
 
@@ -187,7 +173,6 @@ theorem augmentedSubspaceSmallShortExact :
       unfold SSet.chainComplexMap
       infer_instance
   exact DifferentialGeometry.ShortComplex.pushoutShortExact (augmentedSubspaceSmallSquare R X s t)
-
 
 def augmentedSmallConnectingMap (n : ℕ) :
     (augmentedSmallChainComplex R X (twoSetFamily X s t)).homology (n + 2) ⟶
@@ -209,24 +194,9 @@ def augmentedSmallConnectingIso [ContractibleSpace s] [ContractibleSpace t] (n :
   (augmentedSubspaceSmallShortExact R X s t).δIso (n + 2) (n + 1) rfl
     (isZero_middle_homology R X s t (n + 1)) (isZero_middle_homology R X s t n)
 
-
 @[simp]
 theorem augmentedSmallConnectingIso_hom [ContractibleSpace s] [ContractibleSpace t] (n : ℕ) :
     (augmentedSmallConnectingIso R X s t n).hom = augmentedSmallConnectingMap R X s t n := rfl
-
-private theorem twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
-    ∀ b, IsOpen (twoSetFamily X s t b) := by
-  intro b
-  cases b
-  · exact ht
-  · exact hs
-
-private theorem twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
-    ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
-  intro x
-  rcases hcover x with h | h
-  · exact ⟨true, h⟩
-  · exact ⟨false, h⟩
 
 def reducedMayerVietorisConnectingIso [ContractibleSpace s] [ContractibleSpace t]
     (hs : IsOpen s) (ht : IsOpen t) (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) (n : ℕ) :

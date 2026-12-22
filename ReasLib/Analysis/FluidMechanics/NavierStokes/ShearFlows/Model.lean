@@ -3,7 +3,9 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 
 namespace OAI
 
@@ -13,20 +15,11 @@ open scoped BigOperators ContDiff Topology
 
 namespace ShearFlows
 
-theorem neZeroTwo : NeZero 2 := ⟨Nat.succ_ne_zero 1⟩
-
-theorem neZeroThree : NeZero 3 := ⟨Nat.succ_ne_zero 2⟩
-
 theorem neZeroFour : NeZero 4 := ⟨Nat.succ_ne_zero 3⟩
 
 theorem neZeroEight : NeZero 8 := ⟨Nat.succ_ne_zero 7⟩
 
-theorem twoAtLeastTwo : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
-
-theorem fourAtLeastTwo : Nat.AtLeastTwo 4 := ⟨by decide⟩
 theorem fiveAtLeastTwo : Nat.AtLeastTwo 5 := ⟨by decide⟩
-
-theorem eightAtLeastTwo : Nat.AtLeastTwo 8 := ⟨by decide⟩
 
 theorem sixteenAtLeastTwo : Nat.AtLeastTwo 16 := ⟨by decide⟩
 
@@ -34,7 +27,6 @@ theorem thirtyTwoAtLeastTwo : Nat.AtLeastTwo 32 := ⟨by decide⟩
 
 theorem oneTwentyEightAtLeastTwo : Nat.AtLeastTwo 128 := ⟨by decide⟩
 
-abbrev Plane := Fin 2 → ℝ
 abbrev Space := Fin 3 → ℝ
 abbrev SpaceTime := ℝ × Space
 abbrev Velocity := SpaceTime → Space

@@ -98,20 +98,20 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
     (hsplit : zA ≫ (integralSingularChainMap (singularSubspaceInclusion A)).f (n + 2) +
       zB ≫ (integralSingularChainMap (singularSubspaceInclusion B)).f (n + 2) = z)
     (a : integralSingularCoefficients ⟶
-      (integralSingularChains (subspaceIntersection A B)).X (n + 1))
-    (hac : a ≫ (integralSingularChains (subspaceIntersection A B)).d (n + 1) n = 0)
+      (integralSingularChains (Set.subspaceIntersection A B)).X (n + 1))
+    (hac : a ≫ (integralSingularChains (Set.subspaceIntersection A B)).d (n + 1) n = 0)
     (ha : a ≫ (integralSingularChainMap
-        (singularSubspaceInclusion (subspaceIntersection A B))).f (n + 1) =
+        (singularSubspaceInclusion (Set.subspaceIntersection A B))).f (n + 1) =
       zB ≫ (integralSingularChains B).d (n + 2) (n + 1)) :
     integralHomologyContractibleCoverEquiv n A B hA hB hcover
       (((integralSingularChains X).liftCycles z (n + 1) ((ComplexShape.down ℕ).next_eq' (by rfl)) hz ≫
         (integralSingularChains X).homologyπ (n + 2)) (ULift.up 1)) =
-      (((integralSingularChains (subspaceIntersection A B)).liftCycles a n
+      (((integralSingularChains (Set.subspaceIntersection A B)).liftCycles a n
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hac ≫
-        (integralSingularChains (subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
+        (integralSingularChains (Set.subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
   have hdecomp : (integralHomologyContractibleCoverEquiv (X := X) n A B hA hB hcover).toLinearMap =
       (integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-        (subspaceIntersection A B)).toLinearMap.comp
+        (Set.subspaceIntersection A B)).toLinearMap.comp
       (((integralRelativeOpenExcisionIso (X := X) (n + 2) A B hA hB hcover).symm.toLinearEquiv.toLinearMap).comp
         (integralAbsoluteToRelativeIsoOfContractible (X := X) n A).toLinearEquiv.toLinearMap) := by
     rw [integralHomologyContractibleCoverEquiv]
@@ -119,7 +119,7 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
   have hdecomp_fun :
       ⇑(integralHomologyContractibleCoverEquiv (X := X) n A B hA hB hcover) =
         ⇑((integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-          (subspaceIntersection A B)).toLinearMap.comp
+          (Set.subspaceIntersection A B)).toLinearMap.comp
         (((integralRelativeOpenExcisionIso (X := X) (n + 2) A B hA hB hcover).symm.toLinearEquiv.toLinearMap).comp
           (integralAbsoluteToRelativeIsoOfContractible (X := X) n A).toLinearEquiv.toLinearMap)) := by
     funext x
@@ -127,9 +127,9 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
   rw [hdecomp_fun, LinearMap.comp_apply, LinearMap.comp_apply]
   let πA : integralSingularChains X ⟶ integralRelativeChains A :=
     cokernel.π (integralSingularChainMap (singularSubspaceInclusion A))
-  let πI : integralSingularChains B ⟶ integralRelativeChains (subspaceIntersection A B) :=
-    cokernel.π (integralSingularChainMap (singularSubspaceInclusion (subspaceIntersection A B)))
-  let ι : integralRelativeChains (subspaceIntersection A B) ⟶ integralRelativeChains A :=
+  let πI : integralSingularChains B ⟶ integralRelativeChains (Set.subspaceIntersection A B) :=
+    cokernel.π (integralSingularChainMap (singularSubspaceInclusion (Set.subspaceIntersection A B)))
+  let ι : integralRelativeChains (Set.subspaceIntersection A B) ⟶ integralRelativeChains A :=
     integralRelativeChainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
   have hzA : (z ≫ πA.f (n + 2)) ≫ (integralRelativeChains A).d (n + 2) (n + 1) = 0 := by
     rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, hz, zero_comp]
@@ -143,14 +143,14 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
     exact h
   have hzI :
       (zB ≫ πI.f (n + 2)) ≫
-        (integralRelativeChains (subspaceIntersection A B)).d (n + 2) (n + 1) = 0 := by
+        (integralRelativeChains (Set.subspaceIntersection A B)).d (n + 2) (n + 1) = 0 := by
     have hcondI : (integralSingularChainMap
-        (singularSubspaceInclusion (subspaceIntersection A B))).f (n + 1) ≫ πI.f (n + 1) = 0 := by
-      have h : ((integralSingularChainMap (singularSubspaceInclusion (subspaceIntersection A B)) ≫
+        (singularSubspaceInclusion (Set.subspaceIntersection A B))).f (n + 1) ≫ πI.f (n + 1) = 0 := by
+      have h : ((integralSingularChainMap (singularSubspaceInclusion (Set.subspaceIntersection A B)) ≫
           cokernel.π (integralSingularChainMap
-            (singularSubspaceInclusion (subspaceIntersection A B)))).f (n + 1)) = 0 := by
+            (singularSubspaceInclusion (Set.subspaceIntersection A B)))).f (n + 1)) = 0 := by
         rw [cokernel.condition (integralSingularChainMap
-            (singularSubspaceInclusion (subspaceIntersection A B))), HomologicalComplex.zero_f]
+            (singularSubspaceInclusion (Set.subspaceIntersection A B))), HomologicalComplex.zero_f]
       rw [HomologicalComplex.comp_f] at h
       exact h
     rw [Category.assoc, HomologicalComplex.Hom.comm, ← Category.assoc, ← ha, Category.assoc, hcondI,
@@ -188,21 +188,21 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
       (((integralRelativeChains A).liftCycles (z ≫ πA.f (n + 2)) (n + 1)
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hzA ≫
         (integralRelativeChains A).homologyπ (n + 2)) (ULift.up 1)) =
-      (((integralRelativeChains (subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
+      (((integralRelativeChains (Set.subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hzI ≫
-        (integralRelativeChains (subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) := by
+        (integralRelativeChains (Set.subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) := by
     rw [← Iso.toLinearEquiv_symm]
     have hstep : (integralRelativeOpenExcisionIso (X := X) (n + 2) A B hA hB hcover).toLinearEquiv
-        (((integralRelativeChains (subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
+        (((integralRelativeChains (Set.subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
           ((ComplexShape.down ℕ).next_eq' (by rfl)) hzI ≫
-          (integralRelativeChains (subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
+          (integralRelativeChains (Set.subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
         (((integralRelativeChains A).liftCycles (z ≫ πA.f (n + 2)) (n + 1)
           ((ComplexShape.down ℕ).next_eq' (by rfl)) hzA ≫
           (integralRelativeChains A).homologyπ (n + 2)) (ULift.up 1)) := by
       change (HomologicalComplex.homologyMap ι (n + 2)).hom
-        (((integralRelativeChains (subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
+        (((integralRelativeChains (Set.subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
           ((ComplexShape.down ℕ).next_eq' (by rfl)) hzI ≫
-          (integralRelativeChains (subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
+          (integralRelativeChains (Set.subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
         (((integralRelativeChains A).liftCycles (z ≫ πA.f (n + 2)) (n + 1)
           ((ComplexShape.down ℕ).next_eq' (by rfl)) hzA ≫
           (integralRelativeChains A).homologyπ (n + 2)) (ULift.up 1))
@@ -216,29 +216,29 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply (n : ℕ) (A B :
           ((zB ≫ πI.f (n + 2)) ≫ ι.f (n + 2)) (z ≫ πA.f (n + 2)) hzι hzA hchain)
     rw [← hstep, LinearEquiv.symm_apply_apply]
   have hconn : (integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-      (subspaceIntersection A B)).toLinearMap = integralRelativeConnecting (n + 1)
-        (subspaceIntersection A B) := rfl
+      (Set.subspaceIntersection A B)).toLinearMap = integralRelativeConnecting (n + 1)
+        (Set.subspaceIntersection A B) := rfl
   have h3 : (integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-      (subspaceIntersection A B))
-      (((integralRelativeChains (subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
+      (Set.subspaceIntersection A B))
+      (((integralRelativeChains (Set.subspaceIntersection A B)).liftCycles (zB ≫ πI.f (n + 2)) (n + 1)
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hzI ≫
-        (integralRelativeChains (subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
-      (((integralSingularChains (subspaceIntersection A B)).liftCycles a n
+        (integralRelativeChains (Set.subspaceIntersection A B)).homologyπ (n + 2)) (ULift.up 1)) =
+      (((integralSingularChains (Set.subspaceIntersection A B)).liftCycles a n
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hac ≫
-        (integralSingularChains (subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
+        (integralSingularChains (Set.subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
     have hconn' : ⇑(integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-        (subspaceIntersection A B)) = ⇑(integralRelativeConnecting (n + 1)
-          (subspaceIntersection A B)) := by
+        (Set.subspaceIntersection A B)) = ⇑(integralRelativeConnecting (n + 1)
+          (Set.subspaceIntersection A B)) := by
       funext x
       exact DFunLike.congr_fun hconn x
     rw [hconn']
-    exact integralRelativeConnecting_liftCycles_apply n (subspaceIntersection A B) zB hzI a hac ha
-  let cn : integralRelativeHomology (n + 2) (subspaceIntersection A B) →
-      integralSingularHomology (n + 1) (subspaceIntersection A B) :=
+    exact integralRelativeConnecting_liftCycles_apply n (Set.subspaceIntersection A B) zB hzI a hac ha
+  let cn : integralRelativeHomology (n + 2) (Set.subspaceIntersection A B) →
+      integralSingularHomology (n + 1) (Set.subspaceIntersection A B) :=
     fun x => integralRelativeConnectingEquivOfContractible (X := B) (n + 1) (by omega)
-      (subspaceIntersection A B) x
+      (Set.subspaceIntersection A B) x
   let ex : integralRelativeHomology (n + 2) A →
-      integralRelativeHomology (n + 2) (subspaceIntersection A B) :=
+      integralRelativeHomology (n + 2) (Set.subspaceIntersection A B) :=
     fun x => (integralRelativeOpenExcisionIso (X := X) (n + 2) A B hA hB hcover).symm.toLinearEquiv x
   exact ((congrArg (fun x => cn (ex x)) h1).trans (congrArg cn h2)).trans h3
 
@@ -343,17 +343,17 @@ theorem integralHomologyContractibleCoverEquiv_liftCycles_apply_of_subdivision (
       zB ≫ (integralSingularChainMap (singularSubspaceInclusion B)).f (n + 2) =
         integralSingularSubdivisionIterateChain (n + 1) k z)
     (a : integralSingularCoefficients ⟶
-      (integralSingularChains (subspaceIntersection A B)).X (n + 1))
-    (hac : a ≫ (integralSingularChains (subspaceIntersection A B)).d (n + 1) n = 0)
+      (integralSingularChains (Set.subspaceIntersection A B)).X (n + 1))
+    (hac : a ≫ (integralSingularChains (Set.subspaceIntersection A B)).d (n + 1) n = 0)
     (ha : a ≫ (integralSingularChainMap
-        (singularSubspaceInclusion (subspaceIntersection A B))).f (n + 1) =
+        (singularSubspaceInclusion (Set.subspaceIntersection A B))).f (n + 1) =
       zB ≫ (integralSingularChains B).d (n + 2) (n + 1)) :
     integralHomologyContractibleCoverEquiv n A B hA hB hcover
       (((integralSingularChains X).liftCycles z (n + 1) ((ComplexShape.down ℕ).next_eq' (by rfl)) hz ≫
         (integralSingularChains X).homologyπ (n + 2)) (ULift.up 1)) =
-      (((integralSingularChains (subspaceIntersection A B)).liftCycles a n
+      (((integralSingularChains (Set.subspaceIntersection A B)).liftCycles a n
         ((ComplexShape.down ℕ).next_eq' (by rfl)) hac ≫
-        (integralSingularChains (subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
+        (integralSingularChains (Set.subspaceIntersection A B)).homologyπ (n + 1)) (ULift.up 1)) := by
   rw [← congrArg (fun f => f (ULift.up 1))
     (integralSingularSubdivisionIterate_liftCycles_homologyπ (n + 1) k z hz
       (integralSingularSubdivisionIterate_cycle (n + 1) k z hz))]

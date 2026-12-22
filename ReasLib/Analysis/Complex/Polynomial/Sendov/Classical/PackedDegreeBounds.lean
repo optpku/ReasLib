@@ -214,14 +214,6 @@ public theorem finite_range_40_41 {n : ℕ} (h0 : 40 ≤ n) (h1 : n ≤ 41) {α 
 
 namespace B24_26
 
-private lemma M_lo : M 24 = 23 := by norm_num [M]
-
-private lemma M_hi : M 26 = 25 := by norm_num [M]
-
-private lemma A_lo (α : ℝ) : A 24 α = 1 - 2 * α / 23 := by rw [A, M]; push_cast; ring
-
-private lemma A_hi (α : ℝ) : A 26 α = 1 - 2 * α / 25 := by rw [A, M]; push_cast; ring
-
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 24 α = (138 + 17 * α - 2 * α ^ 2) / (46 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
   rw [c, M]
@@ -352,7 +344,7 @@ public theorem finite_range_24_26 {n : ℕ} (h0 : 24 ≤ n) (h1 : n ≤ 26) {α 
   rw [show ((24 : ℕ) : ℝ) - 4 = 20 by norm_num] at hb
   rw [show (20 : ℝ) / 2 = ((10 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [B24_26.integral_lo α hα, B24_26.M_lo, B24_26.M_hi, B24_26.A_hi] at hb
+  rw [B24_26.integral_lo α hα, M_succ 23, M_succ 25, A_succ 25] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 23) + 1 / (4 * 23 * (3 + α))
       + (1 - 2 * α / 25) ^ 2 * 26 * 25 * (26 - 2) / (4 * (3 + α))

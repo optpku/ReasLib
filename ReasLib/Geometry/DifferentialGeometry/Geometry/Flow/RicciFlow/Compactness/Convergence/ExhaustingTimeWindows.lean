@@ -36,14 +36,6 @@ theorem exists_lt_apply_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (m :
     omega
   omega
 
-theorem le_apply_self_of_strictMono {f : ℕ → ℕ} (hf : StrictMono f) (n : ℕ) :
-    n ≤ f n := by
-  induction n with
-  | zero => exact Nat.zero_le _
-  | succ n ih =>
-    have hlt : f n < f (n + 1) := hf (Nat.lt_succ_self n)
-    omega
-
 theorem exists_strictMono_forall_shift_of_forall_exists_subseq
     (P : ℕ → (ℕ → ℕ) → Prop)
     (hsub : ∀ n (φ ψ : ℕ → ℕ), P n φ → StrictMono ψ → P n (φ ∘ ψ))
@@ -125,8 +117,6 @@ theorem exists_strictMono_forall_shift_of_forall_exists_subseq
   rw [htail]
   exact hsub n (F n).1 τ ((F n).2.2 n le_rfl) hτmono
 
-alias exists_diag_subseq_of_tail := _root_.DifferentialGeometry.CheegerGromovCompactness.exists_diag_subseq
-
 theorem exists_strictMono_forall_shift_ne :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n k : ℕ, φ (n + k) ≠ n := by
   refine exists_strictMono_forall_shift_of_forall_exists_subseq
@@ -137,7 +127,7 @@ theorem exists_strictMono_forall_shift_ne :
     refine ⟨fun k => n + 1 + k, strictMono_nat_of_lt_succ fun k => by omega, ?_⟩
     intro k
     change φ (n + 1 + k) ≠ n
-    have h := le_apply_self_of_strictMono hφ (n + 1 + k)
+    have h : n + 1 + k ≤ φ (n + 1 + k) := StrictMono.id_le hφ (n + 1 + k)
     omega
 
 def windowInterval (n : ℕ) : RealTimeInterval :=
@@ -186,11 +176,6 @@ theorem eventually_windowInterval_carrier_subset_closed
         (RealTimeInterval.closed (-(horizon i)) 0 (neg_nonpos.mpr (hpos i))).carrier := by
   filter_upwards [htendsto.eventually_ge_atTop (n : ℝ)] with i hi
   exact (windowInterval_carrier_subset_closed_iff (hpos i)).mpr hi
-
-theorem tendsto_mul_atTop_of_pos_le (theta : ℝ) (htheta : 0 < theta)
-    (t Q : ℕ → ℝ) (ht : ∀ i, theta ≤ t i) (hQ : Tendsto Q atTop atTop) :
-    Tendsto (fun i => t i * Q i) atTop atTop :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.tendsto_mul_atTop_of_pos_le_scalar theta htheta t Q ht hQ
 
 theorem iUnion_windowInterval_carrier :
     (⋃ n : ℕ, (windowInterval n).carrier) = Set.Iic 0 := by
@@ -313,7 +298,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 
 open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
   (windowInterval windowInterval_carrier windowInterval_carrier_subset_closed_iff
-    eventually_windowInterval_carrier_subset_closed tendsto_mul_atTop_of_pos_le)
+    eventually_windowInterval_carrier_subset_closed tendsto_mul_atTop_of_pos_le_scalar)
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 open scoped _root_.Manifold ContDiff
@@ -348,7 +333,7 @@ theorem eventually_windowInterval_carrier_subset_highCurvatureInterval {T theta 
         (highCurvatureInterval hT S x t htpos hpos i).carrier := by
   have hhorizon : Filter.Tendsto (fun i => t i * S.scalar (t i) (x i)) Filter.atTop
       Filter.atTop :=
-    tendsto_mul_atTop_of_pos_le theta htheta t (fun i => S.scalar (t i) (x i)) htle hscalar
+    tendsto_mul_atTop_of_pos_le_scalar theta htheta t (fun i => S.scalar (t i) (x i)) htle hscalar
   have hpos' : ∀ i, 0 ≤ t i * S.scalar (t i) (x i) :=
     fun i => (mul_pos (htpos i) (hpos i)).le
   have hclosed := eventually_windowInterval_carrier_subset_closed

@@ -94,8 +94,8 @@ theorem MetricComparisonOn.volume_ball_ge_of_image_parabolic_volume_bound
       have hy' := hsmall hy
       have he := (C.equivalence t httimes y hy' v).1
       rw [C.pullback_eq t y hy' (fun _ => v)] at he
-      exact le_sq_mul_of_one_sub_mul_le (inner_self_nonneg (G t) y v) heps10 he
-    have hcap := ball_subset_image_of_metric_lower_crossModel (G t) (g t) E p
+      exact le_sq_mul_of_one_sub_mul_le (metric_inner_self_nonneg (G t) y v) heps10 he
+    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (G t) (g t) E p
       (R := r / 4) (L := 10 / 9) (by positivity) (by norm_num) (hcpt _) (hsmall.trans hsrc)
       hlower
     have hrad : r / 4 / (10 / 9) = 9 * r / 40 := by ring

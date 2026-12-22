@@ -12,7 +12,6 @@ import Mathlib.Analysis.ODE.ExistUnique
 
 section
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter
@@ -637,55 +636,7 @@ end
 
 end
 
-
 section
-
-
-noncomputable section
-
-open Bundle Manifold Set Filter
-open scoped Manifold ContDiff Topology
-
-namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-
-section Manifold
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-variable [hBoundary : I.Boundaryless] [hT2 : T2Space M] [hCompact : CompactSpace M]
-    [hNonempty : Nonempty M] [SigmaCompactSpace M]
-variable {a b : ℝ}
-
-omit [CompleteSpace E] hNonempty in
-theorem rfs_csf_boundary_isotopy_of_velocityExtensionProducer
-    (h : LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b)
-    (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
-    (hemb : ∀ t ∈ Icc a b, Topology.IsEmbedding (γ t))
-    (t₀ : ℝ) (ht₀ : t₀ ∈ Icc a b) (hab : a < b) :
-    ∃ ε > 0, ∃ Φ : ℝ → Diffeomorph I I M M ∞,
-      ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I ∞ (fun p : M × ℝ => Φ p.2 p.1)
-        (univ ×ˢ (Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε))) ∧
-      (∀ p, Φ t₀ p = p) ∧
-      ∀ t ∈ Icc a b ∩ Ioo (t₀ - ε) (t₀ + ε), ∀ z, Φ t (γ t₀ z) = γ t z :=
-  let _ := hab
-  rfs_csf_boundary_isotopy_of_velocityExtension a b γ t₀ ht₀ (h γ hγ hi hemb)
-
-end Manifold
-
-end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
-
-end
-
-end
-
-
-section
-
 
 noncomputable section
 
@@ -704,7 +655,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [CompleteSpace E] hNonempty in
 theorem rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension
-    (hfront : HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b)
+    (hfront : LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b))
@@ -721,7 +672,7 @@ theorem rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension
 
 omit [CompleteSpace E] hNonempty in
 theorem rfs_csf_boundary_isotopy_of_hasBoundaryIsotopyVelocityExtension_subset
-    {α β : ℝ} (hfront : HasBoundaryIsotopyVelocityExtension (I := I) (M := M) a b)
+    {α β : ℝ} (hfront : LoopFamilyVelocityExtensionProducer (I := I) (M := M) a b)
     (γ : ℝ → DifferentialGeometry.Topology.freeLoop M)
     (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc α β))
     (hi : (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc α β))
@@ -780,9 +731,7 @@ end
 
 end
 
-
 section
-
 
 noncomputable section
 

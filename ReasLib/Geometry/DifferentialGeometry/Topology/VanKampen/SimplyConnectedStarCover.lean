@@ -32,29 +32,17 @@ private theorem simplyConnectedSpace_of_homeomorph {A B : Type u} [TopologicalSp
     SimplyConnectedSpace B :=
   (e.toHomotopyEquiv.simplyConnectedSpace_iff).mp hA
 
-private theorem pathConnectedSpace_of_homeomorph {A B : Type u} [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ B) (hA : PathConnectedSpace A) : PathConnectedSpace B := by
-  have h : IsPathConnected (Set.univ : Set A) := pathConnectedSpace_iff_univ.mp hA
-  have h2 : IsPathConnected (Set.univ : Set B) := by
-    have h3 := h.image e.continuous
-    rwa [Set.image_univ, e.surjective.range_eq] at h3
-  exact pathConnectedSpace_iff_univ.mpr h2
-
-private theorem simplyConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
+protected theorem Internal.simplyConnectedSpace_of_subtype_preimage
+    {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) (hA : SimplyConnectedSpace ↥A) :
     SimplyConnectedSpace {x : ↥B // x.1 ∈ A} :=
   simplyConnectedSpace_of_homeomorph (subtypePreimageHomeomorph hAB).symm hA
 
-private theorem pathConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
+protected theorem Internal.pathConnectedSpace_of_subtype_preimage {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) (hA : PathConnectedSpace ↥A) :
     PathConnectedSpace {x : ↥B // x.1 ∈ A} :=
-  pathConnectedSpace_of_homeomorph (subtypePreimageHomeomorph hAB).symm hA
-
-private theorem fin_castSucc_ne_last {n : ℕ} (i : Fin n) : i.castSucc ≠ Fin.last n := by
-  intro h
-  have hval := congrArg Fin.val h
-  simp at hval
-  omega
+  letI := hA
+  (subtypePreimageHomeomorph hAB).symm.pathConnectedSpace
 
 private theorem iUnion_fin_succ_eq {X : Type u} {n : ℕ} (V : Fin (n + 1) → Set X) :
     (⋃ i : Fin (n + 1), V i) =
@@ -102,7 +90,7 @@ theorem simplyConnectedSpace_of_open_cover_of_pairwise_disjoint
       have ihapp : SimplyConnectedSpace ↥(U ∪ ⋃ i : Fin n, W i) :=
         ih U W hU hWopen hWdisj hUsc hWsc hWscI
       have hdisjY : ∀ i : Fin n, Disjoint (W i) Y := fun i =>
-        hdisj (fin_castSucc_ne_last i)
+        hdisj (Fin.castSucc_ne_last i)
       rw [iUnion_fin_succ_eq V, ← Set.union_assoc]
       have hUo : IsOpen (U ∪ ⋃ i : Fin n, W i) :=
         hU.union (isOpen_iUnion fun i => hWopen i)
@@ -127,10 +115,10 @@ theorem simplyConnectedSpace_of_open_cover_of_pairwise_disjoint
       have hscA : SimplyConnectedSpace
           ↥(Subtype.val ⁻¹' (U ∪ ⋃ i : Fin n, W i) :
             Set ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y)) :=
-        simplyConnectedSpace_of_subtype_preimage Set.subset_union_left ihapp
+        Internal.simplyConnectedSpace_of_subtype_preimage Set.subset_union_left ihapp
       have hscY : SimplyConnectedSpace
           ↥(Subtype.val ⁻¹' Y : Set ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y)) :=
-        simplyConnectedSpace_of_subtype_preimage Set.subset_union_right (hVsc (Fin.last n))
+        Internal.simplyConnectedSpace_of_subtype_preimage Set.subset_union_right (hVsc (Fin.last n))
       have hpc : PathConnectedSpace
           ↥((Subtype.val ⁻¹' (U ∪ ⋃ i : Fin n, W i) :
               Set ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y)) ∩
@@ -141,7 +129,7 @@ theorem simplyConnectedSpace_of_open_cover_of_pairwise_disjoint
             (Subtype.val ⁻¹' (U ∩ Y) : Set ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y)) := by
           rw [← Set.preimage_inter, hinter]
         rw [hset]
-        exact pathConnectedSpace_of_subtype_preimage
+        exact Internal.pathConnectedSpace_of_subtype_preimage
           (A := U ∩ Y) (B := (U ∪ ⋃ i : Fin n, W i) ∪ Y)
           (Set.inter_subset_right.trans Set.subset_union_right) inferInstance
       exact simplyConnectedSpace_of_open_cover

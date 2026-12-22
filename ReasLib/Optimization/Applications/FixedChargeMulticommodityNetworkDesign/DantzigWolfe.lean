@@ -131,8 +131,8 @@ noncomputable def ArcBlockFeasible
   (∀ a q, q ∈ arcPatterns demand arcCapacity a → 0 ≤ Λ a q) ∧
     (∀ a, Finset.sum (arcPatterns demand arcCapacity a) (fun q ↦ Λ a q) = 1) ∧
       ∀ k v,
-        NetworkFlow.outgoing tail (arcBlockFlow demand arcCapacity Λ k) v -
-            NetworkFlow.incoming head (arcBlockFlow demand arcCapacity Λ k) v =
+        NetworkFlow.flowAt tail (arcBlockFlow demand arcCapacity Λ k) v -
+            NetworkFlow.flowAt head (arcBlockFlow demand arcCapacity Λ k) v =
           commodityBalanceRhs source sink k v
 
 /-- The cost contributed by one arc-pattern column on arc `a`. -/
@@ -164,8 +164,8 @@ theorem ArcBlockFeasible.of_constraints
     (h_convexity :
       ∀ a, Finset.sum (arcPatterns demand arcCapacity a) (fun q ↦ Λ a q) = 1)
     (h_flow_balance : ∀ k v,
-      NetworkFlow.outgoing tail (arcBlockFlow demand arcCapacity Λ k) v -
-          NetworkFlow.incoming head (arcBlockFlow demand arcCapacity Λ k) v =
+      NetworkFlow.flowAt tail (arcBlockFlow demand arcCapacity Λ k) v -
+          NetworkFlow.flowAt head (arcBlockFlow demand arcCapacity Λ k) v =
         commodityBalanceRhs source sink k v) :
     ArcBlockFeasible tail head source sink demand arcCapacity Λ := by
   -- Package the nonnegativity, convexity, and projected flow-balance data into the feasible set.
@@ -209,8 +209,8 @@ theorem ArcBlockFeasible.flow_balance
     (hfeasible : ArcBlockFeasible
       tail head source sink demand arcCapacity Λ) :
       ∀ k v,
-        NetworkFlow.outgoing tail (arcBlockFlow demand arcCapacity Λ k) v -
-            NetworkFlow.incoming head (arcBlockFlow demand arcCapacity Λ k) v =
+        NetworkFlow.flowAt tail (arcBlockFlow demand arcCapacity Λ k) v -
+            NetworkFlow.flowAt head (arcBlockFlow demand arcCapacity Λ k) v =
           commodityBalanceRhs source sink k v := by
   -- Project the commodity flow-balance equations out of the feasible-set conjunction.
   exact hfeasible.2.2

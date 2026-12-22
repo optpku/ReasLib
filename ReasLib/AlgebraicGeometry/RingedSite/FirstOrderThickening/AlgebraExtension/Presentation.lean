@@ -46,7 +46,7 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O_B O : Sheaf J CommRingCat.{w}}
 variable {fSharp : O_B ⟶ O}
-variable {G : SheafOfModules.{w} (ringSheaf J O)}
+variable {G : SheafOfModules.{w} (Sheaf.ringSheafOfComm O)}
 
 /-- Evaluation `O_B[E] ⟶ O` determined by an assignment of generators to `O`. -/
 abbrev eval (E : Sheaf J (Type w))
@@ -65,7 +65,7 @@ variable [HasSheafify J AddCommGrpCat.{w}]
 
 section Derived
 
-variable [HasDerivedCategory.{d} (SheafOfModules.{w} (ringSheaf J (Under.mk fSharp).right))]
+variable [HasDerivedCategory.{d} (SheafOfModules.{w} (Sheaf.ringSheafOfComm (Under.mk fSharp).right))]
 
 end Derived
 
@@ -88,7 +88,7 @@ variable [HasWeakSheafify J AddCommGrpCat.{u}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {O_B O : Sheaf J CommRingCat.{u}}
 variable {fSharp : O_B ⟶ O}
-variable {G : SheafOfModules (ringSheaf J O)}
+variable {G : SheafOfModules (Sheaf.ringSheafOfComm O)}
 
 end Classification
 

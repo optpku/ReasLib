@@ -14,6 +14,7 @@ module
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateSubgradient
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Data.EReal.IndependentSum
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import Mathlib.Tactic.Linarith
 
@@ -94,9 +95,9 @@ lemma fenchelConjugate_separableSum {n : ℕ}
     have hcoe :
         (((∑ i : Fin n, x i * xStar i : ℝ)) : EReal) =
           ∑ i : Fin n, (((x i * xStar i : ℝ) : EReal)) := by
-      simpa using
-        ereal_coe_sum
-          (s := (Finset.univ : Finset (Fin n))) (φ := fun i ↦ x i * xStar i)
+      exact
+        EReal.coe_finsetSum
+          (s := (Finset.univ : Finset (Fin n))) (f := fun i ↦ x i * xStar i)
     have hneg :
         -(∑ i : Fin n, fFamily i (x i)) = ∑ i : Fin n, -(fFamily i (x i)) :=
       EReal.neg_finset_sum (s := (Finset.univ : Finset (Fin n)))
@@ -226,8 +227,8 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
               exact (EReal.coe_toReal (hfi_ne_top i) (hfi_ne_bot i)).symm
         _ = ((((∑ i, (fFamily i (x i)).toReal) : ℝ)) : EReal) := by
               symm
-              exact ereal_coe_sum (s := Finset.univ)
-                (φ := fun i : Fin n ↦ (fFamily i (x i)).toReal)
+              exact EReal.coe_finsetSum (s := Finset.univ)
+                (f := fun i : Fin n ↦ (fFamily i (x i)).toReal)
     have hsum_star_real :
         (∑ i, fStar i) = ((((∑ i, (fStar i).toReal) : ℝ)) : EReal) := by
       calc
@@ -237,8 +238,8 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
           exact (EReal.coe_toReal (hfStar_ne_top i) (hfStar_ne_bot i)).symm
         _ = ((((∑ i, (fStar i).toReal) : ℝ)) : EReal) := by
           symm
-          exact ereal_coe_sum (s := Finset.univ)
-            (φ := fun i : Fin n ↦ (fStar i).toReal)
+          exact EReal.coe_finsetSum (s := Finset.univ)
+            (f := fun i : Fin n ↦ (fStar i).toReal)
     have hsum_eq_dot :
         (∑ i, (fFamily i (x i)).toReal) + (∑ i, (fStar i).toReal) =
           ∑ i, x i * xStar i := by
@@ -327,8 +328,8 @@ theorem euclideanSubgradient_separableSum_iff {n : ℕ}
         _ = ((dotProduct x xStar : ℝ) : EReal) := by
               rw [dotProduct]
               symm
-              exact ereal_coe_sum
-                (s := (Finset.univ : Finset (Fin n))) (φ := fun i ↦ x i * xStar i)
+              exact EReal.coe_finsetSum
+                (s := (Finset.univ : Finset (Fin n))) (f := fun i ↦ x i * xStar i)
     exact ((euclidean_subgradient_iff_fenchel_supremum_attainment_and_fenchelYoung
       (separableSum fFamily) hfProper x xStar).1.out 4 1).1 hfullFY
 

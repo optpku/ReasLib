@@ -56,27 +56,5 @@ instance instFinitePresentation
   toQuasiCompact := inferInstance
   toQuasiSeparated := inferInstance
 
-/-- A morphism of finite presentation is locally of finite presentation. -/
-instance instLocallyOfFinitePresentationOfFinitePresentation [h : FinitePresentation f] :
-    LocallyOfFinitePresentation f :=
-  h.toLocallyOfFinitePresentation
-
-/-- A morphism of finite presentation is quasi-compact. -/
-instance instQuasiCompactOfFinitePresentation [h : FinitePresentation f] :
-    QuasiCompact f :=
-  h.toQuasiCompact
-
-/-- A morphism of finite presentation is quasi-separated. -/
-instance instQuasiSeparatedOfFinitePresentation [h : FinitePresentation f] :
-    QuasiSeparated f :=
-  h.toQuasiSeparated
-
-/-- The image of a locally constructible set under a quasi-compact, locally finitely presented
-morphism of schemes is locally constructible. -/
-theorem chevalley [LocallyOfFinitePresentation f] [QuasiCompact f]
-    {s : Set X} (hs : Topology.IsLocallyConstructible s) :
-    Topology.IsLocallyConstructible (f '' s) := by
-  exact f.isLocallyConstructible_image hs
-
 end Scheme.Hom
 end AlgebraicGeometry

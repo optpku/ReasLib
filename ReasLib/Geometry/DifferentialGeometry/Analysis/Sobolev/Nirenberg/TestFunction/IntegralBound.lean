@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferenceQuotient.WeakDerivativeBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
 
 noncomputable section
 
@@ -18,26 +19,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma integral_indicator_mul
-    {u : E → ℝ} (k : Fin d) (h : ℝ) (η : E → ℝ) (c : ℝ) :
-    ∫ x, c * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        (diffQuot k h u x)^2 ∂(volume : Measure E) =
-      c * ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) := by
-  rw [show (fun x : E => c *
-        (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
-        (diffQuot k h u x)^2) =
-      fun x : E => c * (Set.indicator (tsupport η)
-        (fun y : E => (diffQuot k h u y)^2) x) from by
-      funext x
-      by_cases hx : x ∈ tsupport η
-      · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx]
-        ring
-      · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]
-        ring]
-  rw [integral_const_mul,
-    MeasureTheory.integral_indicator (isClosed_tsupport η).measurableSet]
 
 omit [NeZero d] in
 private lemma cutoff_derivative_sq_le
@@ -295,7 +276,7 @@ theorem integral_sq_nirenbergTestFunction_le
           (diffQuot k h u x)^2 +
         2 * (η x)^2 * (diffQuot k h g x)^2 ∂(volume : Measure E)) ≤ _
   rw [integral_add h_t1_int h_t2_int]
-  rw [integral_indicator_mul (d := d) k h η (8 * N^2) (u := u)]
+  rw [Analysis.Sobolev.NirenbergCrossBoundsNonSmooth.integral_const_indicator_eq (d := d) k h η (8 * N^2) (u := u)]
   rw [show (fun x : E => 2 * (η x)^2 * (diffQuot k h g x)^2) =
       fun x : E => 2 * ((η x)^2 * (diffQuot k h g x)^2) from by
       funext x

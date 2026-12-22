@@ -34,29 +34,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "V" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private theorem chartGradientBilin_fderiv_toEuclidean
-    (g : SmoothRiemannianMetric I M) (α : M) (f : E → ℝ) (φ : V → ℝ) (y : E) :
-    chartGradientBilin g α ((extChartAt I α).symm y)
-      (fderiv ℝ f y) (fderiv ℝ (φ ∘ toEuclidean (E := E)) y) =
-        ∑ i, ∑ j, invGramOnEuclid g α i j ((toEuclidean (E := E)) y) *
-          fderiv ℝ (f ∘ (toEuclidean (E := E)).symm) ((toEuclidean (E := E)) y)
-            (EuclideanSpace.single j 1) *
-          fderiv ℝ φ ((toEuclidean (E := E)) y) (EuclideanSpace.single i 1) := by
-  have hf (j : Fin (Module.finrank ℝ E)) :
-      fderiv ℝ (f ∘ (toEuclidean (E := E)).symm) ((toEuclidean (E := E)) y)
-          (EuclideanSpace.single j 1) = fderiv ℝ f y (chartModelBasis E j) := by
-    rw [(toEuclidean (E := E)).symm.comp_right_fderiv]
-    simp only [ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearEquiv.coe_coe, chartModelBasis_apply]
-  have hφ (i : Fin (Module.finrank ℝ E)) :
-      fderiv ℝ (φ ∘ toEuclidean (E := E)) y (chartModelBasis E i) =
-        fderiv ℝ φ ((toEuclidean (E := E)) y) (EuclideanSpace.single i 1) := by
-    rw [(toEuclidean (E := E)).comp_right_fderiv]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
-      chartModelBasis_apply, ContinuousLinearEquiv.apply_symm_apply]
-  rw [chartGradientBilin_apply]
-  simp only [hf, hφ, invGramOnEuclid, ContinuousLinearEquiv.symm_apply_apply]
-
 private theorem integrable_toEuclidean_chartGaussianResidual
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn (I := I) D g) (α : M)
@@ -236,7 +213,7 @@ theorem integrable_chartGaussianResidual_of_locallyLipschitzOn
         (hasFDerivAt_prodMk_right z.1 ((toEuclidean (E := E)) z.2))).fderiv
     simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] using
       congrArg (fun L : V →L[ℝ] ℝ => L (EuclideanSpace.single i 1)) heq
-  have hgrad := chartGradientBilin_fderiv_toEuclidean (g z.1) α
+  have hgrad := Internal.chartGradientBilin_fderiv_toEuclidean (g z.1) α
     (fun y => f (z.1, y)) (fun y : V => φ (z.1, y)) z.2
   simpa only [R, T, Function.comp_def, ContinuousLinearEquiv.prodCongr_apply,
     ContinuousLinearEquiv.refl_apply, densityOnEuclid, chartDensityOnEuclidean, chartInverseEuclidean,

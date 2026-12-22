@@ -34,19 +34,6 @@ open scoped ENNReal
 
 namespace ProbabilityTheory
 
-/-- The restricted Lebesgue measure on `[0,1]` has total mass `1`. -/
-private theorem unitIntervalVolume_univ :
-    (volume.restrict (Set.Icc (0 : ℝ) 1)) Set.univ = 1 := by
-  -- Proof comment: on the whole space, the restricted measure only sees the interval `[0,1]`,
-  -- whose Lebesgue volume is its length.
-  rw [Measure.restrict_apply_univ]
-  norm_num [Real.volume_Icc]
-
-/-- Lebesgue measure restricted to the closed unit interval is a probability measure. -/
-private theorem instIsProbabilityMeasureUnitIntervalVolume :
-    IsProbabilityMeasure (volume.restrict (Set.Icc (0 : ℝ) 1)) :=
-  ⟨unitIntervalVolume_univ⟩
-
 /-- The centered angular variable used to place the Box-Muller formula
 in the canonical polar chart. -/
 public noncomputable abbrev BoxMuller.centeredAngle (v : ℝ) : ℝ :=

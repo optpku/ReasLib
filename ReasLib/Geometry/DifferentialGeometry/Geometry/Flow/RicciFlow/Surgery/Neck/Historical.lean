@@ -22,6 +22,21 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
+theorem MetricCutCapEvent.normalizedMetric_eq_of_heq
+    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
+    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
+    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
+    (hE : HEq E F) {δ : ℝ} {k : ℕ}
+    {N : NormalizedNeck E.terminal.metric δ k} {N' : NormalizedNeck F.terminal.metric δ k}
+    (hN : HEq N N') : N.normalizedMetric = N'.normalizedMetric := by
+  cases hP
+  cases hQ
+  cases ha
+  cases hs
+  cases eq_of_heq hE
+  cases eq_of_heq hN
+  rfl
+
 structure AdaptedHistoricalNeck (D : OneStepIncoming.{u})
     (horn : NeckCylinder → ↥D.slab.terminalRegularOpen) (d h : ℝ) (k : ℕ) where
   d_pos : 0 < d
@@ -61,8 +76,6 @@ def historicalNeckRecognition (τ ε d : ℝ) (k : ℕ) (Λ : ℝ) : Prop :=
           Nonempty (AdaptedHistoricalNeck D (P.horn c e) d h k)
 
 variable {D : OneStepIncoming.{u}}
-
-
 
 def AdaptedHistoricalNeck.lowerOrder {d h : ℝ} {k j : ℕ}
     {horn : NeckCylinder → ↥D.slab.terminalRegularOpen}

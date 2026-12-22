@@ -18,6 +18,7 @@ import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 import Mathlib.Topology.MetricSpace.IsometricSMul
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import all ReasLib.MeasureTheory.Measure.UnitAddCircle
 
 /-!
 # Failure of strong mixing for irrational circle rotations
@@ -54,41 +55,6 @@ theorem measurableSet_quarterArc :
     (measurableSet_closedBall :
       MeasurableSet (Metric.closedBall (0 : UnitAddCircle) (1 / 8 : ℝ)))
 
-/-- The forward orbit of zero under an irrational rotation of the unit additive circle is dense. -/
-private theorem denseRange_nsmul_of_irrational
-    (r : ℝ) (hr : Irrational r) :
-    DenseRange (fun n : ℕ ↦ n • (r : UnitAddCircle)) := by
-  -- Convert the standard dense `ℤ`-orbit criterion to the natural-orbit version used below.
-  rw [← denseRange_zsmul_iff_nsmul, AddCircle.denseRange_zsmul_coe_iff]
-  simpa using hr
-
-/-- Every tail of the forward orbit of zero under an irrational rotation meets the open
-ball of radius `1 / 8` centered at the antipode. -/
-private theorem exists_ge_nsmul_mem_oppositeBall
-    (r : ℝ) (hr : Irrational r) (N : ℕ) :
-    ∃ n ≥ N, n • (r : UnitAddCircle) ∈
-      Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ) := by
-  let a : UnitAddCircle := (r : UnitAddCircle)
-  let U : Set UnitAddCircle :=
-    (fun t : UnitAddCircle ↦ N • a + t) ⁻¹' Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)
-  have hU_open : IsOpen U := by
-    -- Translate the opposite ball by the already-chosen initial orbit segment.
-    dsimp [U]
-    exact (Metric.isOpen_ball).preimage (continuous_const.add continuous_id)
-  have hU_nonempty : U.Nonempty := by
-    -- The translated center lands back in the target ball, so the translated ball is nonempty.
-    refine ⟨((1 / 2 : ℝ) : UnitAddCircle) - N • a, ?_⟩
-    change N • a + (((1 / 2 : ℝ) : UnitAddCircle) - N • a) ∈
-        Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)
-    rw [add_comm (N • a), sub_add_cancel]
-    exact Metric.mem_ball_self (by norm_num)
-  obtain ⟨m, hm⟩ :=
-    (denseRange_nsmul_of_irrational r hr).exists_mem_open hU_open hU_nonempty
-  refine ⟨N + m, Nat.le_add_right N m, ?_⟩
-  -- Repackage the translated hit as a large orbit time.
-  change N • a + m • a ∈ Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ) at hm
-  simpa [a, add_nsmul] using hm
-
 /-- Right translation by `t` pulls the closed quarter-arc back to the closed ball of
 radius `1 / 8` centered at `-t`. -/
 private theorem preimage_add_right_quarterArc
@@ -99,32 +65,6 @@ private theorem preimage_add_right_quarterArc
   have hRadius : 0 ≤ (1 / 8 : ℝ) := by norm_num
   simpa only [quarterArc, Metric.closedEBall_ofReal hRadius, zero_sub] using
     (Metric.preimage_add_right_closedEBall t (0 : UnitAddCircle) (ENNReal.ofReal (1 / 8)))
-
-/-- If `t` lies within distance `1 / 8` of the antipode, the closed balls of radius
-`1 / 8` centered at zero and at `-t` are disjoint. -/
-private theorem quarterArc_disjoint_closedBall_of_mem_oppositeBall
-    (t : UnitAddCircle)
-    (ht : t ∈ Metric.ball ((1 / 2 : ℝ) : UnitAddCircle) (1 / 8 : ℝ)) :
-    Disjoint (Metric.closedBall (0 : UnitAddCircle) (1 / 8 : ℝ))
-      (Metric.closedBall (-t) (1 / 8 : ℝ)) := by
-  have hhalf : dist (0 : UnitAddCircle) ((1 / 2 : ℝ) : UnitAddCircle) = 1 / 2 := by
-    -- The point `1 / 2` is exactly the antipode of `0` on the unit additive circle.
-    simpa [dist_eq_norm] using (AddCircle.norm_half_period_eq (p := (1 : ℝ)))
-  have hdist : (1 / 4 : ℝ) < dist (0 : UnitAddCircle) t := by
-    -- Anything within `1 / 8` of the antipode stays more than `1 / 4` away from `0`.
-    have htriangle :
-        dist (0 : UnitAddCircle) ((1 / 2 : ℝ) : UnitAddCircle) ≤
-          dist (0 : UnitAddCircle) t + dist t ((1 / 2 : ℝ) : UnitAddCircle) :=
-      dist_triangle _ _ _
-    have hball : dist t ((1 / 2 : ℝ) : UnitAddCircle) < 1 / 8 := ht
-    linarith
-  have hdist_neg : dist (0 : UnitAddCircle) (-t) = dist (0 : UnitAddCircle) t := by
-    -- Negation preserves the distance from `0` on the additive circle.
-    simp [dist_eq_norm]
-  -- Two closed balls of radius `1 / 8` cannot meet when their centers are more than `1 / 4` apart.
-  refine Metric.closedBall_disjoint_closedBall ?_
-  rw [hdist_neg]
-  linarith
 
 /-- The quarter-arc self-correlation at time `n` is zero if the translation amount at time `n`
 lies in the open ball of radius `1 / 8` about the antipode. -/
@@ -189,15 +129,5 @@ theorem quarterArc_selfCorrelation_not_tendsto_of_irrational
               quarterArc)) = 0 :=
       quarterArc_selfCorrelation_eq_zero_of_mem_oppositeBall r hn
     exact (hN n hnN).ne' hzero
-
-/-- Right translation by an irrational real number modulo one is not strongly mixing for
-standard volume on the unit additive circle. -/
-theorem not_stronglyMixing_add_right_of_irrational
-    (r : ℝ) (hr : Irrational r) :
-    ¬ IsStronglyMixing ((· + (r : UnitAddCircle))) volume := by
-  intro hmix
-  exact quarterArc_selfCorrelation_not_tendsto_of_irrational r hr <|
-    isStronglyMixing_tendsto_measure_inter_preimage_iterate hmix
-      measurableSet_quarterArc measurableSet_quarterArc
 
 end UnitAddCircle

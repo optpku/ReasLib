@@ -645,13 +645,6 @@ theorem polarPlanarIdentityInitialization (c₁ c₂ : ℝ)
     hproperties.origin hproperties.unique_minimizer hproperties.half_holder hproperties.cluster
   exact ⟨νStar, hνStar, κ, hκ, j₀, hj₀, source, hsource, P, m, M, d, hP, hdata, hellipse⟩
 
-/-- the original identity-block
-matrix extension sends the literal identity matrix to the literal identity. -/
-theorem orthogonal_matrix_one {ι κ : Type*} [DecidableEq ι] [DecidableEq κ] :
-    DFP.OrthogonalSum.matrix (κ := κ) (1 : Matrix ι ι ℝ) =
-      (1 : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ) := by
-  exact DFP.OrthogonalSum.matrix_one
-
 /-- isometric coordinate reindexing
 preserves the literal canonical identity matrix. -/
 theorem isometric_matrix_one {n : ℕ} {ι : Type*} [Fintype ι]
@@ -786,7 +779,7 @@ theorem extendNormalizedPlanar (n : ℕ) (hn : 2 ≤ n) {m M c₁ c₂ : ℝ}
     rw [DFP.InverseIteration.pullback_linearIsometryEquiv_inverseHessian]
     dsimp only [itSum]
     rw [DFP.InverseIteration.orthogonalSum_inverseHessian, d.initialInverseHessian_eq_one,
-      orthogonal_matrix_one, map_one]
+      DFP.OrthogonalSum.matrix_one, map_one]
     exact isometric_matrix_one Q
   have hNorm (k : ℕ) : ‖DFP.gradients it.objective it.point k‖ =
       ‖DFP.gradients d.iteration.objective d.iteration.point k‖ := by

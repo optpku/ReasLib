@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSu
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TimeJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Regularity.Terminal.MetricFields
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -23,7 +22,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.DivergenceTheorem
 
-
 theorem scalar_time_towers_eq {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (f g : ℕ → ℝ → ℝ)
     (hf : ∀ q t, t ∈ J → HasDerivWithinAt (f q) (f (q + 1) t) J t)
@@ -33,55 +31,11 @@ theorem scalar_time_towers_eq {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (fun q t ht => ((hf q t ht).derivWithin (hJ t ht)).symm)
     (fun q t ht => ((hg q t ht).derivWithin (hJ t ht)).symm) hzero
 
-
 section Charts
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
-theorem chartBasisVecFiber_restrictOpen (U : TopologicalSpace.Opens M) (p x : U)
-    (hx : (x : M) ∈ (chartAt H (p : M)).source) (i : Fin (Module.finrank ℝ E)) :
-    chartBasisVecFiber (I := I) p i x = chartBasisVecFiber (I := I) (p : M) i (x : M) := by
-  let : Nonempty U := ⟨p⟩
-  have hxU : x ∈ (chartAt H p).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  change (trivializationAt E (TangentSpace I (M := U)) p).symmL ℝ x (chartModelBasis E i) =
-    (trivializationAt E (TangentSpace I (M := M)) (p : M)).symmL ℝ (x : M) (chartModelBasis E i)
-  rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hxU,
-    TangentBundle.symmL_trivializationAt_eq_core (I := I) hx,
-    tangentCoordChange_opens (I := I) p x x hx]
-  rfl
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem extChartAt_opens_symm_coe (U : TopologicalSpace.Opens M) (p : U) {y : E}
-    (hy : y ∈ (extChartAt I p).target) :
-    (((extChartAt I p).symm y : U) : M) = (extChartAt I (p : M)).symm y := by
-  let : Nonempty U := ⟨p⟩
-  have hyTarget : I.symm y ∈ (chartAt H p).target := by
-    have hy' : (∃ z, I z = y) ∧ I.symm y ∈ (chartAt H p).target := by
-      simpa [extChartAt] using hy
-    exact hy'.2
-  change ((chartAt H p).symm (I.symm y) : U) = (chartAt H (p : M)).symm (I.symm y)
-  rw [TopologicalSpace.Opens.chartAt_eq] at hyTarget ⊢
-  exact OpenPartialHomeomorph.subtypeRestr_symm_apply _ _ hyTarget
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem extChartAt_opens_target_subset (U : TopologicalSpace.Opens M) (p : U) :
-    (extChartAt I p).target ⊆ (extChartAt I (p : M)).target := by
-  intro y hy
-  have hz := (extChartAt I p).map_target hy
-  have hzM : (((extChartAt I p).symm y : U) : M) ∈ (extChartAt I (p : M)).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)] at hz ⊢
-    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hz
-    exact hz
-  have hxy : extChartAt I (p : M) (((extChartAt I p).symm y : U) : M) = y :=
-    (extChartAt I p).right_inv hy
-  rw [← hxy]
-  exact (extChartAt I (p : M)).map_source hzM
-
 
 theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [T2Space U] (p : U) {y : E}
@@ -108,7 +62,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance openTimeC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 
 theorem ambient_time_jet_chart_eq_local
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U]

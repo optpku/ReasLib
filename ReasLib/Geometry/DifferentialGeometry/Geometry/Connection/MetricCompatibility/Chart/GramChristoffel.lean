@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -25,7 +24,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma sum_chartInvGramOnE_chartGramOnE_left
+protected lemma Internal.sum_chartInvGramOnE_chartGramOnE_left
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target)
     (m j : Fin (Module.finrank ℝ E)) :
@@ -73,10 +72,10 @@ private lemma sum_chartInvGramOnE_chartGramOnE_right
           chartGramOnE (I := I) g α l j y from
       Finset.sum_congr rfl (fun l _ => by
         rw [chartInvGramOnE_symm (I := I) g α l m y])]
-  exact sum_chartInvGramOnE_chartGramOnE_left (I := I) g α hy m j
+  exact Internal.sum_chartInvGramOnE_chartGramOnE_left (I := I) g α hy m j
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_chartGramOnE_swap_indices
+protected lemma Internal.partialDeriv_chartGramOnE_swap_indices
     (g : SmoothRiemannianMetric I M) (α : M)
     (k a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (chartGramOnE (I := I) g α a b) y =
@@ -241,11 +240,11 @@ theorem chartGramOnE_partialDeriv_eq_christoffel_sum_split
     · intro hi
       exact absurd (Finset.mem_univ i) hi]
   rw [hS k i j, hS k j i]
-  rw [partialDeriv_chartGramOnE_swap_indices (I := I) g α k j i y,
-      partialDeriv_chartGramOnE_swap_indices (I := I) g α i j k y,
-      partialDeriv_chartGramOnE_swap_indices (I := I) g α j k i y,
-      partialDeriv_chartGramOnE_swap_indices (I := I) g α j i k y,
-      partialDeriv_chartGramOnE_swap_indices (I := I) g α i k j y]
+  rw [Internal.partialDeriv_chartGramOnE_swap_indices (I := I) g α k j i y,
+      Internal.partialDeriv_chartGramOnE_swap_indices (I := I) g α i j k y,
+      Internal.partialDeriv_chartGramOnE_swap_indices (I := I) g α j k i y,
+      Internal.partialDeriv_chartGramOnE_swap_indices (I := I) g α j i k y,
+      Internal.partialDeriv_chartGramOnE_swap_indices (I := I) g α i k j y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in

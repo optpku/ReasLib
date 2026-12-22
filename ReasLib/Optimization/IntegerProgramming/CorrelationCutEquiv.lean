@@ -37,7 +37,7 @@ namespace ReasLib.Optimization.IntegerProgramming.CorrelationCut
 /-- The forward coordinates on ordered pairs read the diagonal at an edge to the last
 vertex, use the two diagonal entries minus twice the paired entry on internal pairs,
 and vanish when both endpoints are last. -/
-def forwardCoord {n : ℕ} (x : CorrelationPolytope.Space n) (u v : Fin (n + 1)) : ℝ :=
+def forwardCoord {n : ℕ} (x : RealSymmetricMatrixSpace.Space n) (u v : Fin (n + 1)) : ℝ :=
   if hu : u = Fin.last n then
     if hv : v = Fin.last n then
       0
@@ -50,7 +50,7 @@ def forwardCoord {n : ℕ} (x : CorrelationPolytope.Space n) (u v : Fin (n + 1))
       2 * x (u.castPred hu) (v.castPred hv)
 
 /-- The forward coordinate formula is symmetric in the two endpoints. -/
-theorem forwardCoord_symm {n : ℕ} (x : CorrelationPolytope.Space n) :
+theorem forwardCoord_symm {n : ℕ} (x : RealSymmetricMatrixSpace.Space n) :
     ∀ u v : Fin (n + 1),
       forwardCoord x u v = forwardCoord x v u := by
   intro u v
@@ -73,20 +73,20 @@ theorem forwardCoord_symm {n : ℕ} (x : CorrelationPolytope.Space n) :
       simp [forwardCoord, hu, hv, hsym, add_comm]
 
 /-- The forward map from correlation coordinates to cut coordinates. -/
-def forward (n : ℕ) (x : CorrelationPolytope.Space n) :
+def forward (n : ℕ) (x : RealSymmetricMatrixSpace.Space n) :
     complete_graph_edges (n + 1) → ℝ :=
   fun e ↦ Sym2.lift ⟨forwardCoord x, forwardCoord_symm x⟩ e.1
 
 /-- The forward map sends the edge from `i` to the last vertex to the
 diagonal entry `xᵢᵢ`. -/
-theorem forward_toLast (n : ℕ) (x : CorrelationPolytope.Space n) (i : Fin n) :
+theorem forward_toLast (n : ℕ) (x : RealSymmetricMatrixSpace.Space n) (i : Fin n) :
     forward n x (CompleteGraphEdge.toLast n i) = x i i := by
   -- Evaluating on the edge `(i.castSucc, last)` lands in the branch recording the diagonal entry.
   simp [forward, forwardCoord, CompleteGraphEdge.toLast]
 
 /-- The forward map sends the internal edge `{i,j}` to
 `xᵢᵢ + xⱼⱼ - 2 xᵢⱼ`. -/
-theorem forward_castSuccPair {n : ℕ} (x : CorrelationPolytope.Space n)
+theorem forward_castSuccPair {n : ℕ} (x : RealSymmetricMatrixSpace.Space n)
     (i j : Fin n) (hij : i ≠ j) :
     forward n x (CompleteGraphEdge.castSuccPair i j hij) = x i i + x j j - 2 * x i j := by
   -- On internal edges, both endpoints lie in the first `n` vertices, so the affine expression is
@@ -128,7 +128,7 @@ theorem inverseMatrix_mem (n : ℕ)
 /-- The inverse map from cut coordinates back to correlation coordinates.
 -/
 noncomputable def inverse (n : ℕ) (y : complete_graph_edges (n + 1) → ℝ) :
-    CorrelationPolytope.Space n :=
+    RealSymmetricMatrixSpace.Space n :=
   ⟨inverseMatrix n y, inverseMatrix_mem n y⟩
 
 /-- The inverse map recovers diagonal entries from edges to the last
@@ -151,7 +151,7 @@ theorem inverse_offdiag (n : ℕ) (y : complete_graph_edges (n + 1) → ℝ)
   simp [inverse, inverseMatrix, hij]
 
 /-- The forward map is additive. -/
-theorem forward_map_add (n : ℕ) (x z : CorrelationPolytope.Space n) :
+theorem forward_map_add (n : ℕ) (x z : RealSymmetricMatrixSpace.Space n) :
     forward n (x + z) = forward n x + forward n z := by
   -- Every edge coordinate is either diagonal-to-last or internal, so the pointwise formula is
   -- linear on each case.
@@ -166,7 +166,7 @@ theorem forward_map_add (n : ℕ) (x z : CorrelationPolytope.Space n) :
     ring_nf
 
 /-- The forward map commutes with scalar multiplication. -/
-theorem forward_map_smul (n : ℕ) (a : ℝ) (x : CorrelationPolytope.Space n) :
+theorem forward_map_smul (n : ℕ) (a : ℝ) (x : RealSymmetricMatrixSpace.Space n) :
     forward n (a • x) = a • forward n x := by
   -- The same edge-by-edge coordinate formulas are homogeneous.
   ext e
@@ -209,7 +209,7 @@ theorem rightInverse (n : ℕ) :
 /-- The explicit linear equivalence between correlation coordinates and cut
 coordinates. -/
 noncomputable def linearEquiv (n : ℕ) :
-    CorrelationPolytope.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ) where
+    RealSymmetricMatrixSpace.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ) where
   toFun := forward n
   invFun := inverse n
   left_inv := leftInverse n
@@ -219,7 +219,7 @@ noncomputable def linearEquiv (n : ℕ) :
 
 /-- The explicit linear equivalence sends the edge to the last vertex to
 the corresponding diagonal matrix entry. -/
-theorem linearEquiv_apply_toLast (n : ℕ) (x : CorrelationPolytope.Space n)
+theorem linearEquiv_apply_toLast (n : ℕ) (x : RealSymmetricMatrixSpace.Space n)
     (i : Fin n) :
     linearEquiv n x (CompleteGraphEdge.toLast n i) = x i i := by
   -- This is exactly the forward edge-to-last coordinate formula.
@@ -227,7 +227,7 @@ theorem linearEquiv_apply_toLast (n : ℕ) (x : CorrelationPolytope.Space n)
 
 /-- The explicit linear equivalence sends an internal edge to
 `xᵢᵢ + xⱼⱼ - 2 xᵢⱼ`. -/
-theorem linearEquiv_apply_castSuccPair {n : ℕ} (x : CorrelationPolytope.Space n)
+theorem linearEquiv_apply_castSuccPair {n : ℕ} (x : RealSymmetricMatrixSpace.Space n)
     (i j : Fin n) (hij : i ≠ j) :
     linearEquiv n x (CompleteGraphEdge.castSuccPair i j hij) = x i i + x j j - 2 * x i j := by
   -- This is exactly the forward internal-edge coordinate formula.
@@ -384,7 +384,7 @@ theorem image_polytope (n : ℕ) :
 /-- For every `n`, a real linear equivalence maps the correlation polytope on `Fin n`
 onto the cut polytope on `Fin (n + 1)`. -/
 theorem exists_linearEquiv (n : ℕ) :
-    ∃ e : CorrelationPolytope.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
+    ∃ e : RealSymmetricMatrixSpace.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
       e '' CorrelationPolytope.polytope n = CompleteGraphCut.polytope (n + 1) := by
   -- The explicit coordinate equivalence carries generators of one polytope exactly to generators
   -- of the other.
@@ -393,10 +393,10 @@ theorem exists_linearEquiv (n : ℕ) :
 /-- The linear equivalence taking the correlation polytope onto the cut polytope reads
 diagonal entries at last-vertex edges and gives `xᵢᵢ + xⱼⱼ - 2 xᵢⱼ` at internal edges. -/
 theorem exists_linearEquiv_apply (n : ℕ) :
-    ∃ e : CorrelationPolytope.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
+    ∃ e : RealSymmetricMatrixSpace.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
       e '' CorrelationPolytope.polytope n = CompleteGraphCut.polytope (n + 1) ∧
-      (∀ x : CorrelationPolytope.Space n, ∀ i : Fin n, e x (CompleteGraphEdge.toLast n i) = x i i) ∧
-      (∀ x : CorrelationPolytope.Space n, ∀ i j : Fin n, ∀ hij : i ≠ j,
+      (∀ x : RealSymmetricMatrixSpace.Space n, ∀ i : Fin n, e x (CompleteGraphEdge.toLast n i) = x i i) ∧
+      (∀ x : RealSymmetricMatrixSpace.Space n, ∀ i j : Fin n, ∀ hij : i ≠ j,
         e x (CompleteGraphEdge.castSuccPair i j hij) = x i i + x j j - 2 * x i j) := by
   -- Reuse the explicit equivalence together with its two coordinate formulas.
   refine ⟨linearEquiv n, ?_⟩
@@ -412,7 +412,7 @@ theorem exists_linearEquiv_apply (n : ℕ) :
 polytope recovers each diagonal entry from its last-vertex edge and each off-diagonal
 entry by the half-sum-minus-edge formula. -/
 theorem exists_linearEquiv_symm_apply (n : ℕ) :
-    ∃ e : CorrelationPolytope.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
+    ∃ e : RealSymmetricMatrixSpace.Space n ≃ₗ[ℝ] (complete_graph_edges (n + 1) → ℝ),
       e '' CorrelationPolytope.polytope n = CompleteGraphCut.polytope (n + 1) ∧
       (∀ y : complete_graph_edges (n + 1) → ℝ, ∀ i : Fin n,
         e.symm y i i = y (CompleteGraphEdge.toLast n i)) ∧

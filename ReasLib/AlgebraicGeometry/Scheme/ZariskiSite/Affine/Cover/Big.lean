@@ -86,7 +86,7 @@ def bigAffineZariskiCovering {U : S.bigAffineZariskiSite} (R : Presieve U) : Pro
 theorem bigAffineZariskiCovering_ofStandardCover {U : S.bigAffineZariskiSite}
     (𝒰 : BigAffineZariskiStandardCover S U) :
     bigAffineZariskiCovering S (BigAffineZariskiStandardCover.presieve S 𝒰) := by
-  letI : Finite 𝒰.index := 𝒰.finiteIndex
+  let : Finite 𝒰.index := 𝒰.finiteIndex
   refine ⟨Precoverage.ofArrows_mem_finite _ _, ?_, ?_⟩
   · change (Presieve.ofArrows (StandardZariskiCover.affineOverObj U 𝒰)
         (StandardZariskiCover.affineOverMap U 𝒰)).map (AffineOver.toScheme S) ∈ _
@@ -143,7 +143,7 @@ theorem bigAffineZariskiCovering_exists_standardCover
       Sieve.generate R = Sieve.generate (BigAffineZariskiStandardCover.presieve S 𝒰) := by
   classical
   let F := AffineOver.toScheme S
-  letI : Fintype R.uncurry := hR.1.fintype
+  let : Fintype R.uncurry := hR.1.fintype
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin R.uncurry
   let ι := ULift.{u} (Fin n)
   let a (i : ι) : R.uncurry := e.symm i.down
@@ -176,7 +176,7 @@ theorem bigAffineZariskiCovering_exists_standardCover
     obtain ⟨i, hi⟩ := (Scheme.ofArrows_mem_precoverage_iff _).mp hc0 |>.1 x
     apply TopologicalSpace.Opens.mem_iSup.mpr
     exact ⟨i, (hr i).le hi⟩
-  haveI : IsAffine U.obj.left := by
+  have : IsAffine U.obj.left := by
     change IsAffine U.left.obj
     infer_instance
   have hspan : Ideal.span (Set.range r) = ⊤ := by
@@ -194,7 +194,7 @@ theorem bigAffineZariskiCovering_exists_standardCover
     intro V g hg
     have hm : Presieve.ofArrows Y f g := hpres.symm ▸ hg
     obtain ⟨i⟩ := hm
-    haveI : IsOpenImmersion (F.map (BigAffineZariskiStandardCover.siteMap S 𝒰 i)) :=
+    have : IsOpenImmersion (F.map (BigAffineZariskiStandardCover.siteMap S 𝒰 i)) :=
       inferInstanceAs (IsOpenImmersion (𝒰.f i))
     apply mem_generate_of_range_subset S (f i)
       (BigAffineZariskiStandardCover.siteMap S 𝒰 i) (Presieve.ofArrows.mk i)
@@ -202,7 +202,7 @@ theorem bigAffineZariskiCovering_exists_standardCover
     exact ((hr i).trans (Scheme.Opens.range_ι (U.obj.left.basicOpen (r i))).symm).le
   · rw [Sieve.generate_le_iff]
     rintro V g ⟨i⟩
-    haveI : IsOpenImmersion (F.map (f i)) := hR.2.1.2 (Presieve.map.of (hf i))
+    have : IsOpenImmersion (F.map (f i)) := hR.2.1.2 (Presieve.map.of (hf i))
     apply mem_generate_of_range_subset S (BigAffineZariskiStandardCover.siteMap S 𝒰 i)
       (f i) (hf i)
     change Set.range (𝒰.f i) ⊆ Set.range (F.map (f i))
@@ -235,7 +235,7 @@ theorem bigAffineZariskiCovering_pullbacks :
   · rintro W g ⟨Z, h, hh⟩
     obtain ⟨r, hr⟩ := hR.2.2 h hh
     let F := AffineOver.toScheme S
-    haveI : IsOpenImmersion (F.map h) := hR.2.1.2 (Presieve.map.of hh)
+    have : IsOpenImmersion (F.map h) := hR.2.1.2 (Presieve.map.of hh)
     refine ⟨(F.map f).appTop r, ?_⟩
     have he : (F.map h).opensRange = U.obj.left.basicOpen r :=
       TopologicalSpace.Opens.ext hr
@@ -278,11 +278,11 @@ theorem bigAffineZariskiCovering_transitive :
         (fun V f hf ↦ (hTi f hf).2.1)
   · rintro V g ⟨W, b, a, ha, hb, rfl⟩
     let F := AffineOver.toScheme S
-    haveI : IsAffine (F.obj U) := by
+    have : IsAffine (F.obj U) := by
       change IsAffine U.left.obj
       infer_instance
-    haveI : IsOpenImmersion (F.map a) := hR.2.1.2 (Presieve.map.of ha)
-    haveI : IsOpenImmersion (F.map b) := (hTi a ha).2.1.2 (Presieve.map.of hb)
+    have : IsOpenImmersion (F.map a) := hR.2.1.2 (Presieve.map.of ha)
+    have : IsOpenImmersion (F.map b) := (hTi a ha).2.1.2 (Presieve.map.of hb)
     obtain ⟨r, hr⟩ := hR.2.2 a ha
     obtain ⟨s, hs⟩ := (hTi a ha).2.2 b hb
     have he : (F.map a).opensRange = U.obj.left.basicOpen r :=

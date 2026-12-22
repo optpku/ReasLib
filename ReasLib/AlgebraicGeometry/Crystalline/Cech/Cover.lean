@@ -124,8 +124,8 @@ def simplexOpen (n : ℕ) (σ : Fin (n + 1) → c.Λ) : X.Opens :=
 /-- Finite intersections of affine opens on a separated scheme remain affine. -/
 theorem isAffineIntersection (n : ℕ) (σ : Fin (n + 1) → c.Λ) :
     IsAffineOpen (c.simplexOpen n σ) := by
-  letI : IsSeparated x₀ := c.h_separated
-  haveI : X.IsSeparated := ⟨by
+  let : IsSeparated x₀ := c.h_separated
+  have : X.IsSeparated := ⟨by
     rw [← Limits.terminal.comp_from (x₀ ≫ I.subschemeι)]
     infer_instance⟩
   exact IsAffineOpen.iInf (fun i => (c.U (σ i)).2)
@@ -186,30 +186,10 @@ theorem simplexOpen_succ_le (n : ℕ) (σ : Fin (n + 2) → c.Λ) :
     c.simplexOpen (n + 1) σ ≤ c.simplexOpen n (fun i => σ i.succ) :=
   le_iInf (fun i => c.simplexOpen_le_member (n + 1) σ i.succ)
 
-/-- Restriction of sections along an inclusion of opens. -/
-def restriction {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →+* Γ(X, V) :=
-  (X.presheaf.map (homOfLE h).op).hom
-
-/-- Applying restriction recovers the presheaf restriction map. -/
-theorem restriction_apply {U V : X.Opens} (h : V ≤ U) :
-    restriction h = (X.presheaf.map (homOfLE h).op).hom :=
-  rfl
-
 /-- Each covering member is affine, equivalently `U_idx = Spec Γ(X, U_idx)`. -/
 def specIso (idx : c.Λ) :
     (c.U idx).1.toScheme ≅ Spec Γ(X, (c.U idx).1) :=
   (c.U idx).2.isoSpec
-
-/-- The chosen affine opens cover `X`. -/
-theorem coversTop_spec : ⨆ idx, (c.U idx).1 = ⊤ := c.coversTop
-
-include c in
-/-- The structure morphism `X ⟶ Spec(A / I)` is separated. -/
-theorem isSeparated_spec : IsSeparated x₀ := c.h_separated
-
-/-- Each chosen polynomial presentation is surjective. -/
-theorem presentation_surjective (idx : c.Λ) :
-    Function.Surjective (c.π idx) := c.hπ idx
 
 /-- Reindexing a simplex along a map of index tuples enlarges the intersection. -/
 public theorem simplexOpen_reindex_le {n m : ℕ} (f : Fin (n + 1) → Fin (m + 1))

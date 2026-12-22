@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Bochne
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -39,20 +38,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma contMDiff_phi_add_v
-    (φ v : C^∞⟮I, M; ℝ⟯) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => (φ : M → ℝ) y + (v : M → ℝ) y) :=
-  φ.contMDiff.add v.contMDiff
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma contMDiff_phi_sub_v
-    (φ v : C^∞⟮I, M; ℝ⟯) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y : M => (φ : M → ℝ) y - (v : M → ℝ) y) :=
-  φ.contMDiff.sub v.contMDiff
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -112,16 +97,6 @@ theorem bochner_polarised_pointwise_oneSubLap
     (contMDiff_phi_add_v (I := I) (M := M) φ v)
     (contMDiff_phi_sub_v (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
-
-omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma gradInnerSmoothBundle_toFun
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) (b : M) :
-    (gradInnerSmoothBundle (I := I) (M := M) g φ v).toFun b =
-      g.inner b
-        (gradFun (I := I) g (φ : M → ℝ) b)
-        (gradFun (I := I) g v.toFun b) :=
-  _root_.DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity.gradInnerSmoothBundle_apply g φ v b
 
 omit [T2Space M] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

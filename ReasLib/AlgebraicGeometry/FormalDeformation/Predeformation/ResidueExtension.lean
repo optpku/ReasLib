@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.SpecMap
 public import ReasLib.CategoryTheory.Fibered.ChosenCleavage.Basic.Core
 public import ReasLib.AlgebraicGeometry.FormalDeformation.ArtinianLocal.ResidueChange
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
@@ -39,17 +40,13 @@ variable (openImmersion : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion openI
 variable (kToS : Spec (CommRingCat.of k) ⟶ S) [LocallyOfFiniteType kToS]
 variable (X : GroupoidsOver S) (x0 : X.p.Fiber (Over.mk kToS))
 
-/-- The morphism `Spec(l) ⟶ Spec(k)` induced by a finite field extension `k → l`. -/
-def residueHom : Spec (CommRingCat.of l) ⟶ Spec (CommRingCat.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k l))
-
-/-- The structure morphism `Spec(l) ⟶ S` obtained by composing `residueHom` with `kToS`. -/
+/-- The structure morphism `Spec(l) ⟶ S` obtained by composing `Scheme.AffineBaseChange.specMap` with `kToS`. -/
 def lToS : Spec (CommRingCat.of l) ⟶ S :=
-  residueHom k l ≫ kToS
+  Scheme.AffineBaseChange.specMap k l ≫ kToS
 
-/-- The morphism `Over.mk lToS ⟶ Over.mk kToS` with left component `residueHom`. -/
+/-- The morphism `Over.mk lToS ⟶ Over.mk kToS` with left component `Scheme.AffineBaseChange.specMap`. -/
 def residueOverHom : Over.mk (lToS k l kToS) ⟶ Over.mk kToS :=
-  Over.homMk (residueHom k l) rfl
+  Over.homMk (Scheme.AffineBaseChange.specMap k l) rfl
 
 /-- The restriction `x_{l,0}` of `x0` to `Spec(l)`, selected by the cleavage of `𝒳`. -/
 def restrictResidue : X.p.Fiber (Over.mk (lToS k l kToS)) :=

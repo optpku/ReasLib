@@ -330,8 +330,7 @@ by
   · by_cases hr₂ : r = r₂
     · subst hr₂
       simp [rectangleDirection, Finset.sum_add_distrib, sum_columns_single, hr]
-    · simp [rectangleDirection, Finset.sum_add_distrib, sum_columns_single,
-        hr₁, hr₂]
+    · simp [rectangleDirection, hr₁, hr₂]
 
 /-- Every column sum of a rectangle direction is zero. -/
 theorem sum_rows_rectangleDirection
@@ -347,8 +346,7 @@ by
   · by_cases hc₂ : c = c₂
     · subst hc₂
       simp [rectangleDirection, Finset.sum_add_distrib, sum_rows_single, hc]
-    · simp [rectangleDirection, Finset.sum_add_distrib, sum_rows_single,
-        hc₁, hc₂]
+    · simp [rectangleDirection, hc₁, hc₂]
 
 /-- Every coordinate of a rectangle direction lies between `-2` and `2`.
 -/
@@ -361,43 +359,43 @@ by
   have h11_nonneg : 0 ≤ (Pi.single (r₁, c₁) (1 : ℝ) : (Fin n × Fin n) → ℝ) p := by
     by_cases hp : p = (r₁, c₁)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h11_le : (Pi.single (r₁, c₁) (1 : ℝ) : (Fin n × Fin n) → ℝ) p ≤ 1 := by
     by_cases hp : p = (r₁, c₁)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h22_nonneg : 0 ≤ (Pi.single (r₂, c₂) (1 : ℝ) : (Fin n × Fin n) → ℝ) p := by
     by_cases hp : p = (r₂, c₂)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h22_le : (Pi.single (r₂, c₂) (1 : ℝ) : (Fin n × Fin n) → ℝ) p ≤ 1 := by
     by_cases hp : p = (r₂, c₂)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h12_ge : -1 ≤ (Pi.single (r₁, c₂) (-1 : ℝ) : (Fin n × Fin n) → ℝ) p := by
     by_cases hp : p = (r₁, c₂)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h12_nonpos : (Pi.single (r₁, c₂) (-1 : ℝ) : (Fin n × Fin n) → ℝ) p ≤ 0 := by
     by_cases hp : p = (r₁, c₂)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h21_ge : -1 ≤ (Pi.single (r₂, c₁) (-1 : ℝ) : (Fin n × Fin n) → ℝ) p := by
     by_cases hp : p = (r₂, c₁)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   have h21_nonpos : (Pi.single (r₂, c₁) (-1 : ℝ) : (Fin n × Fin n) → ℝ) p ≤ 0 := by
     by_cases hp : p = (r₂, c₁)
     · subst hp
-      simp [Pi.single_apply]
-    · simp [Pi.single_apply, hp]
+      simp
+    · simp [hp]
   constructor
   · -- The lower bound comes from two nonnegative positive terms and two terms bounded below by `-1`.
     change -2 ≤

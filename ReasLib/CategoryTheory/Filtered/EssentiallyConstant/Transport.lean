@@ -98,7 +98,7 @@ theorem extendFinal {I : Type uI} {J : Type uJ} {C : Type uC}
   refine ⟨H.obj i, { section_ := σ.section_, id := ?_ }, ?_⟩
   · change σ.section_ ≫ (Functor.Final.extendCocone.obj c).ι.app (H.obj i) = 𝟙 c.pt
     rw [Functor.Final.extendCocone_obj_ι_app' c (𝟙 (H.obj i))]
-    simpa using σ.id
+    simp
   · intro j
     obtain ⟨k, ik, jk, h⟩ := hσ (Functor.Final.lift H j)
     refine ⟨H.obj k, H.map ik, Functor.Final.homToLift H j ≫ H.map jk, ?_⟩
@@ -178,7 +178,7 @@ theorem extendInitial {I : Type uI} {J : Type uJ} {C : Type uC}
   refine ⟨H.obj i, { retraction := σ.retraction, id := ?_ }, ?_⟩
   · change (Functor.Initial.extendCone.obj c).π.app (H.obj i) ≫ σ.retraction = 𝟙 c.pt
     rw [Functor.Initial.extendCone_obj_π_app' c (𝟙 (H.obj i))]
-    simpa using σ.id
+    simp
   · intro j
     obtain ⟨k, ki, kj, h⟩ := hσ (Functor.Initial.lift H j)
     refine ⟨H.obj k, H.map ki, H.map kj ≫ Functor.Initial.homToLift H j, ?_⟩
@@ -251,13 +251,13 @@ theorem whiskerFinal {I : Type uI} {J : Type uJ} {C : Type uC}
     obtain ⟨k, ik, jk, h⟩ := hσ (H.obj j)
     let b := Functor.Final.lift H k
     let g : k ⟶ H.obj b := Functor.Final.homToLift H k
-    haveI : IsFiltered (StructuredArrow i H) :=
+    have : IsFiltered (StructuredArrow i H) :=
       (Functor.final_iff_isFiltered_structuredArrow H).mp inferInstance i
     obtain ⟨s, u, v, _⟩ := IsFilteredOrEmpty.cocone_objs
       (StructuredArrow.mk f) (StructuredArrow.mk (ik ≫ g))
     have hi : f ≫ H.map u.right = ik ≫ g ≫ H.map v.right := by
       simpa only [StructuredArrow.mk_hom_eq_self, Category.assoc] using u.w.trans v.w.symm
-    haveI : IsFiltered (StructuredArrow (H.obj j) H) :=
+    have : IsFiltered (StructuredArrow (H.obj j) H) :=
       (Functor.final_iff_isFiltered_structuredArrow H).mp inferInstance (H.obj j)
     obtain ⟨t, p, q, _⟩ := IsFilteredOrEmpty.cocone_objs
       (StructuredArrow.mk (𝟙 (H.obj j))) (StructuredArrow.mk (jk ≫ g ≫ H.map v.right))
@@ -368,13 +368,13 @@ theorem whiskerInitial {I : Type uI} {J : Type uJ} {C : Type uC}
     obtain ⟨k, ki, kj, h⟩ := hσ (H.obj j)
     let b := Functor.Initial.lift H k
     let g : H.obj b ⟶ k := Functor.Initial.homToLift H k
-    haveI : IsCofiltered (CostructuredArrow H i) :=
+    have : IsCofiltered (CostructuredArrow H i) :=
       (Functor.initial_iff_isCofiltered_costructuredArrow H).mp inferInstance i
     obtain ⟨s, u, v, _⟩ := IsCofilteredOrEmpty.cone_objs
       (CostructuredArrow.mk f) (CostructuredArrow.mk (g ≫ ki))
     have hi : H.map u.left ≫ f = H.map v.left ≫ g ≫ ki := by
       simpa only [CostructuredArrow.mk_hom_eq_self, Category.assoc] using u.w.trans v.w.symm
-    haveI : IsCofiltered (CostructuredArrow H (H.obj j)) :=
+    have : IsCofiltered (CostructuredArrow H (H.obj j)) :=
       (Functor.initial_iff_isCofiltered_costructuredArrow H).mp inferInstance (H.obj j)
     obtain ⟨t, p, q, _⟩ := IsCofilteredOrEmpty.cone_objs
       (CostructuredArrow.mk (𝟙 (H.obj j))) (CostructuredArrow.mk (H.map v.left ≫ g ≫ kj))

@@ -108,11 +108,11 @@ lemma scaledFormula_value (η ξ : Space) (t : ℝ) (x : Space) :
   funext y
   have hy : WithLp.toLp 2 (fun i => ((Formula.var (spIndex i) : Formula 10).sub
       (Formula.mul (Formula.var 0).theta (Formula.var (etaIndex i)))).value (profilePack η ξ t y)) =
-      y - θ t • η := by
+      y - OAI.transitionClock t • η := by
     ext i
     fin_cases i <;> simp [value_sub, value, value_theta, profilePack_eq, spIndex, etaIndex]
   have hv : WithLp.toLp 2 (fun i => (Formula.mul (Formula.var 0).thetaDot
-      (Formula.var (xiIndex i)) : Formula 10).value (profilePack η ξ t y)) = deriv θ t • ξ := by
+      (Formula.var (xiIndex i)) : Formula 10).value (profilePack η ξ t y)) = deriv OAI.transitionClock t • ξ := by
     ext i
     fin_cases i <;> simp [value, value_thetaDot, profilePack_eq, xiIndex]
   have hcross := value_crossF (fun i => (Formula.mul (Formula.var 0).thetaDot (Formula.var (xiIndex i)) : Formula 10))
@@ -140,7 +140,7 @@ lemma norm_jet_affine_le {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   change ‖iteratedFDeriv ℝ k ((fun z => a.value (z+b)) ∘ L) x‖ ≤ _
   have hsm : ContDiff ℝ (⊤ : ℕ∞) (fun z => a.value (z+b)) :=
     a.contDiff.comp (contDiff_id.add contDiff_const)
-  rw [L.iteratedFDeriv_comp_right hsm _ (finite_order k),
+  rw [L.iteratedFDeriv_comp_right hsm _ (ENat.natCast_le_of_coe_top_le_withTop le_rfl k),
     iteratedFDeriv_comp_add_right]
   have hb := (iteratedFDeriv ℝ k a.value (L x+b)).norm_compContinuousLinearMap_le (fun _ : Fin k => L)
   simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at hb

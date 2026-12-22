@@ -70,12 +70,12 @@ theorem exists_uniform_terminal_cut_cap_events :
       let : ChartedSpace UniformE3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       ∃ hrec : ∀ b : B, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
-        ∃ d : ∀ b : B, normalizedDatum g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+        ∃ d : ∀ b : B, normalizedDatum g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           (c * precision b.val.1) (m + 4),
-        ∃ hmap : ∀ b : B, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        ∃ hmap : ∀ b : B, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
         ∃ hside : ∀ b : B, (d b).retainedSide = true,
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness (d b) A hA D m ε,
-          (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
           (∀ b : B, StaticInsertionAdditionalProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),

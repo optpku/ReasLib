@@ -73,6 +73,8 @@ structure GeneralizedEliminationRun (n m : ℕ) where
     ∀ {x : EuclideanSpace ℝ (Fin n)}, x ∈ feasibleSet → constraint x = 0
   elimination_constraint :
     ∀ k, 1 ≤ k → active k → (elimination k).constraint = constraint
+  /-- At each active stage the graph point is feasible and satisfies the differentiability,
+  nonsingularity and multiplier conditions. -/
   stage_spec :
     ∀ k, 1 ≤ k → active k →
       GeneralizedEliminationStageValid
@@ -179,25 +181,12 @@ abbrev stageExactLineSearch
     (run.direction k)
     (run.stepSize k)
 
-/-- At an active stage `k ≥ 1`, the stage graph, nonbasic coordinate, and multiplier satisfy
-the graph-point feasibility, differentiability, nonsingularity, and multiplier conditions. -/
-theorem stage_valid
-    (run : GeneralizedEliminationRun n m)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : run.active k) :
-    GeneralizedEliminationStageValid
-      run.objective
-      run.feasibleSet
-      (run.elimination k)
-      (run.reducedVariable k)
-      (run.multiplier k) :=
-  run.stage_spec k hk hactive
-
 /-- The ambient iterate at an active stage `k ≥ 1` belongs to the feasible set. -/
 theorem stage_mem_feasibleSet
     (run : GeneralizedEliminationRun n m)
     {k : ℕ} (hk : 1 ≤ k) (hactive : run.active k) :
     run.iterate k ∈ run.feasibleSet :=
-  (run.stage_valid hk hactive).mem_feasibleSet
+  (run.stage_spec k hk hactive).mem_feasibleSet
 
 /-- At an active stage `k ≥ 1`, the ambient constraint vanishes at the point reconstructed
 from `wB` and `wN` exactly when `wB` is the basic coordinate selected by the stage graph. -/
@@ -211,21 +200,13 @@ theorem constraint_eq_zero_iff_eq_elimination
     rw [← run.elimination_constraint k hk hactive]
     exact (run.elimination k).constraint_eq_zero_iff_eq_phiBar wB wN
 
-/-- Any feasible point of `run` satisfies the equality constraint equation `constraint x = 0`.
--/
-theorem constraint_eq_zero_of_mem_feasibleSet
-    (run : GeneralizedEliminationRun n m) {x : EuclideanSpace ℝ (Fin n)}
-    (hx : x ∈ run.feasibleSet) :
-    run.constraint x = 0 :=
-  run.feasibleSet_constraint_eq_zero hx
-
 /-- For every active stage `k ≥ 1`, the current iterate `x_k` satisfies the equality constraint
 equation. -/
 theorem constraint_iterate_eq_zero
     (run : GeneralizedEliminationRun n m)
     {k : ℕ} (hk : 1 ≤ k) (hactive : run.active k) :
     run.constraint (run.iterate k) = 0 :=
-  run.constraint_eq_zero_of_mem_feasibleSet (run.stage_mem_feasibleSet hk hactive)
+  run.feasibleSet_constraint_eq_zero (run.stage_mem_feasibleSet hk hactive)
 
 /-- At each active stage `k ≥ 1`, the recorded multiplier satisfies the stage
 generalized-elimination multiplier equation. -/
@@ -236,7 +217,7 @@ theorem multiplierEquation_of_active
       run.objective
       (run.reducedVariable k)
       (run.multiplier k) :=
-  (run.stage_valid hk hactive).multiplierEquation
+  (run.stage_spec k hk hactive).multiplierEquation
 
 /-- At an active stage `k ≥ 1`, the reduced gradient is the nonbasic stationarity
 residual `S_Nᵀ (∇f(x_k) - J_c(x_k)ᵀ λ_k)` for the fixed ambient constraint `c`. -/
@@ -254,7 +235,7 @@ theorem currentReducedGradient_eq_nonbasicResidual
                 (run.iterate k)).transpose :
               Matrix (Fin n) (Fin m) ℝ)
             (run.multiplier k)) := by
-  let hstage := run.stage_valid hk hactive
+  let hstage := run.stage_spec k hk hactive
   let hconstraint := run.elimination_constraint k hk hactive
   simpa only [iterate, hconstraint] using
     (run.elimination k).reducedGradient_eq_nonbasicStationarityResidual
@@ -348,7 +329,7 @@ theorem constraint_trialPoint_eq_zero_of_active_succ
     run.constraint
         (run.trialPoint k) =
       0 :=
-  run.constraint_eq_zero_of_mem_feasibleSet
+  run.feasibleSet_constraint_eq_zero
     (run.trialPoint_mem_feasibleSet_of_active_succ hk hactive)
 
 /-- For `k ≥ 1` with active successor, the recorded step size minimizes the current reduced

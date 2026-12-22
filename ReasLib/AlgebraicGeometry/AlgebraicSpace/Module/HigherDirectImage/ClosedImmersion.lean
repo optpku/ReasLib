@@ -26,7 +26,11 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.FiniteLocallyFree
 public import ReasLib.CategoryTheory.ObjectProperty.WeakSerre
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition.BoundedBelow
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Bounded.RightDerived.Naturality

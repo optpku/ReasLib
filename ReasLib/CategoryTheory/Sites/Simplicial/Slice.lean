@@ -16,8 +16,6 @@ public import ReasLib.CategoryTheory.Sites.Grothendieck.SimplicialTopos
 
 /-! # Simplicial slice sites and their total category -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u v

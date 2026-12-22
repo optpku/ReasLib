@@ -73,21 +73,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.horizon)
-    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.toHistory.activeStage_before_next t hval
-  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.toHistory.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
-private theorem normSq_le_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
+protected theorem Internal.normSq_le_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
     (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
     N ≤ (2 * C * M) ^ 2 := by
   have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
@@ -109,7 +95,7 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
         max (metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage v) v) z) 1 := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   have hlow := H.toHistory.activeStage_time_le v
-  have hnext := H.time_lt_succ_of_activeStage_eq v
+  have hnext := Internal.lt_time_succ_of_activeStage_eq H v
   have hup := v.2.2
   generalize H.toHistory.activeStage v = k at hlow hnext hv z ⊢
   cases k using Fin.lastCases with
@@ -131,7 +117,7 @@ theorem sqrt_rmNormSq_stageMetric_le_of_pinched {phi : ℝ → ℝ}
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hb
 
-private theorem trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
+protected theorem Internal.trace_normSq_eq_of_stage_eq {K : ObservedHistory.{u}}
     {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
     (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
     (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
@@ -186,7 +172,7 @@ theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
+    have hN := Internal.normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
     calc _ ≤ r ^ 4 * (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 :=
           mul_le_mul_of_nonneg_left hN (by positivity)
       _ = r ^ 4 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
@@ -200,7 +186,7 @@ theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
   have huv : u ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v huv hvt
-  rw [trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
+  rw [Internal.trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
@@ -238,7 +224,7 @@ theorem capWindowPoint_of_isEmpty_backwardPointTrace {p : CutoffParameters}
   have hjt : H.time j.succ ≤ t :=
     (H.time_strictMono.monotone hl).trans (H.toHistory.activeStage_time_le t)
   have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore hM hqcan
-    (H.toHistory.activeStage_time_le t) (fun i hi => H.time_lt_succ_of_activeStage_eq t i hi)
+    (H.toHistory.activeStage_time_le t) (fun i hi => Internal.lt_time_succ_of_activeStage_eq H t i hi)
     t.2.2 hslabs hcurrent hfinal j.succ le_rfl hl le_rfl
     (fun i hi => hi ▸ H.time_strictMono (Fin.castSucc_lt_succ (i := i))) hjt
   rw [max_eq_left hscalar, H.toHistory.stageMetric_initial, ← H.toHistory.event_output j, hz,

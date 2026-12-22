@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Algebra.Module.InfiniteCyclicCriterion
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.Relative.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.Simplex.Coordinates
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
@@ -11,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.EuclideanLocalTop
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyClasses
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeTetrahedralChainBridge
 
 noncomputable section
 
@@ -44,6 +46,16 @@ def integralSimplexChain {X : Type u} [TopologicalSpace X] (n : ℕ)
     (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
     integralSingularCoefficients ⟶ (integralSingularChains X).X n :=
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
+    ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
+      (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
+
+theorem integralSimplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
+    integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
+      integralSimplexChain n (f.comp σ) :=
+  SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of X))
+    (TopCat.toSSet.obj (TopCat.of Y)) (TopCat.toSSet.map (TopCat.ofHom f))
+    integralSingularCoefficients
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
       (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
@@ -207,33 +219,6 @@ theorem integralRelativeConnecting_euclideanStandardSimplexClass :
   integralRelativeConnecting_simplexLocalClass 0 standardTetrahedronSimplex
     (fun i q => standardTetrahedronSimplex_face_ne_zero i q)
 
-theorem isUnit_apply_iff_bijective_zsmul {A : Type*} [AddCommGroup A] [Module ℤ A]
-    (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) := by
-  constructor
-  · intro h
-    obtain ⟨u, hu⟩ := h
-    have hfun : (fun z : ℤ => z • c) = fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
-      funext z
-      apply e.injective
-      rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
-    rw [hfun]
-    constructor
-    · intro a b hab
-      have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
-      exact mul_right_cancel₀ (Units.ne_zero u) h2
-    · intro w
-      refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
-      change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
-      rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
-  · intro h
-    obtain ⟨k, hk⟩ := h.surjective (e.symm 1)
-    have hk' : k * e c = 1 := by
-      have h := congrArg e hk
-      rw [map_zsmul, LinearEquiv.apply_symm_apply, smul_eq_mul] at h
-      exact h
-    exact isUnit_iff_exists_inv.mpr ⟨k, by rw [mul_comm]; exact hk'⟩
-
 theorem bijective_zsmul_iff_of_linearEquiv {A B : Type*} [AddCommGroup A] [Module ℤ A]
     [AddCommGroup B] [Module ℤ B] (f : A ≃ₗ[ℤ] B) (c : A) :
     Function.Bijective (fun z : ℤ => z • f c) ↔
@@ -251,7 +236,7 @@ theorem euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass :
         (integralPuncturedSpaceSphereHomologyEquiv
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass)) := by
-  rw [← isUnit_apply_iff_bijective_zsmul
+  rw [← DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
     (integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
       (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass]
   have h : integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
@@ -354,7 +339,7 @@ theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_gener
           (liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass.{u}) :=
   (euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
-    (isUnit_apply_iff_bijective_zsmul
+    (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
       (integralSphereTopHomologyEquiv 1
         (liftedSphereSpace.{u} 1) (liftedSphereSpace_finrank 1))
       (integralPuncturedSpaceSphereHomologyEquiv
@@ -439,12 +424,6 @@ theorem euclideanStandardSimplexClass_generator_of_simplexBoundarySphereFilling
     (simplexBoundarySphereAlignment_of_filling h) hg
 
 variable {X : Type u} [TopologicalSpace X]
-
-theorem integralChainHom_apply_one (n : ℕ) (c : (integralSingularChains X).X n) :
-    integralChainHom n c (ULift.up (1 : ℤ)) = c := by
-  change (integralChainHom n c).hom (ULift.up (1 : ℤ)) = c
-  rw [integralChainHom_hom, LinearMap.comp_apply]
-  exact LinearMap.toSpanSingleton_apply_one ℤ _ c
 
 theorem integralChainHom_ext {n : ℕ}
     {M : integralSingularCoefficients ⟶ (integralSingularChains X).X n}

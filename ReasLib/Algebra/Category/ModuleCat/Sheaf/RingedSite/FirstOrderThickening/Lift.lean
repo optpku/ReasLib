@@ -39,10 +39,10 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}} {π : 𝒪' ⟶ 𝒪}
 variable [IsFirstOrderThickening π]
-variable [(SheafOfModules.restrictScalars (ringSheafMap π)).IsRightAdjoint]
+variable [(SheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap π)).IsRightAdjoint]
 variable (F' G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪')
-variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-    (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj G')
+variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj F' ⟶
+    (SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj G')
 
 /-- An 𝒪'-linear lift of an 𝒪-linear map φ : i^* ℱ' ⟶ i^* 𝒢' to a map ℱ' ⟶ 𝒢'. -/
 structure Lift where

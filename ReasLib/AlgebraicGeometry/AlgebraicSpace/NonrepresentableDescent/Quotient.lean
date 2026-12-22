@@ -40,10 +40,10 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent
 
 /-- The identity object `S` over `S`. -/
-@[expose] def baseAsOver (k : Type u) [Field k] : Over (base k) := Over.mk (𝟙 (base k))
+@[expose] def baseAsOver (k : Type u) [Field k] : Over (Scheme.polynomialLine k) := Over.mk (𝟙 (Scheme.polynomialLine k))
 
 /-- `baseAsOver` is the identity morphism of `S`, viewed in `Over S`. -/
-theorem baseAsOver_eq (k : Type u) [Field k] : baseAsOver k = Over.mk (𝟙 (base k)) := rfl
+theorem baseAsOver_eq (k : Type u) [Field k] : baseAsOver k = Over.mk (𝟙 (Scheme.polynomialLine k)) := rfl
 
 /-- The unique map `U ⟶ S` in `Over S`. -/
 private theorem coverToBase_w (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
@@ -62,29 +62,29 @@ theorem coverToBase_left (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
   rfl
 
 /-- Every object of `Over S` has a unique map to `S` over `S`. -/
-private theorem toBaseAsOver_w (k : Type u) [Field k] (T : Over (base k)) :
+private theorem toBaseAsOver_w (k : Type u) [Field k] (T : Over (Scheme.polynomialLine k)) :
     T.hom ≫ (baseAsOver k).hom = T.hom := by
   exact Category.comp_id _
 
 /-- The unique map from `T` to `S` over `S`. -/
-def toBaseAsOver (k : Type u) [Field k] (T : Over (base k)) : T ⟶ baseAsOver k :=
+def toBaseAsOver (k : Type u) [Field k] (T : Over (Scheme.polynomialLine k)) : T ⟶ baseAsOver k :=
   Over.homMk (T.hom : T.left ⟶ (baseAsOver k).left) (toBaseAsOver_w k T)
 
 /-- `toBaseAsOver` is classified by the structure morphism of `T`. -/
-theorem toBaseAsOver_left (k : Type u) [Field k] (T : Over (base k)) :
+theorem toBaseAsOver_left (k : Type u) [Field k] (T : Over (Scheme.polynomialLine k)) :
     (toBaseAsOver k T).left = T.hom := by
   unfold toBaseAsOver
   rfl
 
 /-- The origin of `S`, as an object of `Over S`. -/
-@[expose] def originBaseOver (k : Type u) [Field k] : Over (base k) := Over.mk (originBase k)
+@[expose] def originBaseOver (k : Type u) [Field k] : Over (Scheme.polynomialLine k) := Over.mk (originBase k)
 
 /-- `originBaseOver` is the origin morphism `Spec(k) ⟶ S`. -/
 theorem originBaseOver_eq (k : Type u) [Field k] :
     originBaseOver k = Over.mk (originBase k) := rfl
 
 /-- The origin of `U` as an object of `Over S`. -/
-@[expose] def originOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (base k) :=
+@[expose] def originOver (k k' : Type u) [Field k] [Field k'] [Algebra k k'] : Over (Scheme.polynomialLine k) :=
   Over.mk (originHom k k' ≫ (cover k k').hom)
 
 /-- `originOver` is the composite `Spec(k') ⟶ U ⟶ S`. -/

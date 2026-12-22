@@ -53,9 +53,9 @@ variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision
   b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
 variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map =
-  (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d
   b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
@@ -66,10 +66,10 @@ omit [SigmaCompactSpace M] in
 theorem finiteFullPreparedMetric_cap_scalar_lower_bound_of_local
     (Qmin : ℝ)
     (hlower : ∀ b : Boundary, ∀ x ∈ range (w b).data.capMap,
-      metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
+      metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) / 2 ≤
         metricScalarAt (w b).data.outMetric x)
     (hscale : ∀ b : Boundary,
-      Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) :
+      Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
     let : ChartedSpace E3 Q := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs

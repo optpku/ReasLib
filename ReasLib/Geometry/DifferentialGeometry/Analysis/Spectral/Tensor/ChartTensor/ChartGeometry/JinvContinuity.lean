@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Analysis.Normed.Operator.Bilinear
 
-
 noncomputable section
 
 open Bundle Set IsManifold ContinuousLinearMap
@@ -29,25 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [Module.Finite ℝ E] in
-lemma chartJ_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).continuousLinearMapAt ℝ b =
-      (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
-
-omit [Module.Finite ℝ E] in
-lemma chartJinv_self (b : M) :
-    (trivializationAt E (TangentSpace I) b).symmL ℝ b = (1 : E →L[ℝ] E) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H b) b
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
 
 omit [Module.Finite ℝ E] in
 theorem chartJinv_wrapped_continuousAt

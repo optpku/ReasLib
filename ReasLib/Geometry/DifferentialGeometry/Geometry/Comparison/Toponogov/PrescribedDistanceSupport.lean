@@ -27,9 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-
-alias curveVelocity_affine := _root_.DifferentialGeometry.Geometry.Riemannian.curveVelocity_comp_affine
-
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
@@ -74,7 +71,7 @@ private theorem prescribed_tail_velocity
   have hdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I gamma ((1 - s) * 1 + s) :=
     (intrinsicGeodesic_contMDiff (I := I) g hEnorm p v).contMDiffAt.mdifferentiableAt
       (by simp)
-  have hvel := curveVelocity_affine (I := I) gamma (1 - s) s 1 hdiff
+  have hvel := Geometry.Riemannian.curveVelocity_comp_affine (I := I) gamma (1 - s) s 1 hdiff
   have htime : (1 - s) * 1 + s = 1 := by ring
   rw [htime] at hvel
   change (curveVelocity (I := I) eta 1 : E) =

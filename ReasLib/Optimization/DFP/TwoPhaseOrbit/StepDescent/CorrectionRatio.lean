@@ -35,10 +35,12 @@ open scoped Asymptotics Topology
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Uniformly over both phases, the endpoint-correction contribution relative
-to predicted decrease is bounded by a positive constant times the current
-cycle scale whenever the boundary centers converge. -/
-private theorem phaseCorrectionRatioUniformBoundOfData (p h : ℝ → ℝ)
+/-- For locally invariant slow-curve coordinates with the prescribed fifth-order
+remainder bounds, the absolute ratio of the endpoint correction along the step
+to the predicted decrease is bounded by a positive constant times the current
+cycle scale. The bound is uniform over both phases and all sufficiently small
+positive initial scales whenever the cycle-boundary centers converge. -/
+theorem slowCurvePhaseCorrectionRatioUniformBound (p h : ℝ → ℝ)
     (h_invariant :
       (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
         (fun ε ↦
@@ -144,45 +146,8 @@ theorem phaseCorrectionRatioUniformBound (curve : DFP.TwoLeg.SlowCurve) :
               let q := -inner ℝ (orbit.endpointGradient k) s
               |inner ℝ (orbit.endpointCorrection Clim k) s / q| ≤
                 Kcorr * (orbit.state j).ε := by
-  exact DFP.TwoPhaseOrbit.phaseCorrectionRatioUniformBoundOfData
+  exact DFP.TwoPhaseOrbit.slowCurvePhaseCorrectionRatioUniformBound
     curve.shape curve.high curve.isInvariant
       curve.shapeRemainder curve.highRemainder
 
 end DFP.TwoLeg.SlowCurve
-
-namespace DFP.TwoPhaseOrbit
-
-/-- For locally invariant slow-curve coordinates with the prescribed fifth-order
-remainder bounds, the absolute ratio of the endpoint correction along the step
-to the predicted decrease is bounded by a positive constant times the current
-cycle scale. The bound is uniform over both phases and all sufficiently small
-positive initial scales whenever the cycle-boundary centers converge. -/
-theorem slowCurvePhaseCorrectionRatioUniformBound (p h : ℝ → ℝ)
-    (h_invariant :
-      (fun ε ↦ DFP.TwoLeg.stateMap (ε, p ε, h ε)) =ᶠ[𝓝 0]
-        (fun ε ↦
-          let ε' := (DFP.TwoLeg.stateMap (ε, p ε, h ε)).1
-          (ε', p ε', h ε')))
-    (h_pJet :
-      (fun ε : ℝ ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (h_hJet : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5)) :
-    ∃ εbar ∈ Set.Ioo (0 : ℝ) (1 / 4), ∃ Kcorr > 0,
-      ∀ ε₀ ∈ Set.Ioc 0 εbar,
-        let orbit := DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀
-        ∀ Clim : EuclideanSpace ℝ (Fin 2),
-          Tendsto (fun j : ℕ ↦ (orbit.state j).center) atTop (𝓝 Clim) →
-            ∀ j : ℕ, ∀ i : Fin 2,
-              let k := 2 * j + i.val
-              let s := orbit.endpoint (k + 1) - orbit.endpoint k
-              let q := -inner ℝ (orbit.endpointGradient k) s
-              |inner ℝ (orbit.endpointCorrection Clim k) s / q| ≤
-                Kcorr * (orbit.state j).ε := by
-  let curve :=
-    DFP.TwoLeg.SlowCurve.ofAsymptotics p h h_pJet h_hJet h_invariant
-  have hBound := DFP.TwoLeg.SlowCurve.phaseCorrectionRatioUniformBound curve
-  simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
-    DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hBound
-
-end DFP.TwoPhaseOrbit

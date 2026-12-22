@@ -110,7 +110,7 @@ lemma IsElementaryPartialQuadraticConvexFunction.properConvexFunctionOn {n : Nat
     L.convex (show (L : Set (Fin n → Real)).Nonempty from ⟨0, L.zero_mem⟩)
   refine ⟨convexFunctionOn_add_of_proper hq hind, ?_, ?_⟩
   · refine ⟨(0, 0), mem_epigraph_univ_iff.mpr ?_⟩
-    simp [extendedIndicator_of_mem L.zero_mem]
+    simp
   · intro x hx
     exact EReal.add_ne_bot_iff.mpr ⟨EReal.coe_ne_bot _, hind.2.2 x hx⟩
 

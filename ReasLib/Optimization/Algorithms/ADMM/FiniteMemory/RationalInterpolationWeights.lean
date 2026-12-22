@@ -72,7 +72,7 @@ ADMM certificate equals its exact lower-endpoint candidate, including the origin
 entries. -/
 theorem caseFour_reconstructMu_eq_literal (b : Block) (a d : Option (Fin 8)) :
     reconstructMu caseFour b a d =
-      RationalCertificates.CaseFour.Lower.MatrixBridge.literalMu b a d := by
+      RationalCertificates.CaseFour.InterpolationWeights.literalMu b a d := by
   revert b a d
   decide +kernel
 
@@ -94,12 +94,6 @@ theorem caseThree_reconstructMu_eq_literal (b : Block) (a d : Option (Fin 8)) :
       RationalCertificates.CaseThree.InterpolationWeights.literalMu b a d := by
   revert b a d
   decide +kernel
-
-/-- Reconstruction agrees with the interpolation table at the upper endpoint of CaseThree. -/
-theorem caseThree_reconstructMu_eq_upper_literal (b : Block) (a d : Option (Fin 8)) :
-    reconstructMu caseThree b a d =
-      RationalCertificates.CaseThree.Upper.MatrixBridge.literalMu b a d :=
-  caseThree_reconstructMu_eq_literal b a d
 
 /-- For the memory-eight rational ADMM certificate on `[187/100, 47/25]`, every
 reconstructed interpolation weight is nonnegative in ℚ, in both blocks and

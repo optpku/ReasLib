@@ -57,7 +57,7 @@ private theorem directional_derivative_eq_support_subdifferential_local
     (hx : x ∈ interior (finite_domain f)) :
     directional_derivative f x d = support_function (∂f(x)) (Module.Dual.eval ℝ E d) := by
   -- Local instance justification (proof-local temporary data): derive properness only for this support-function proof.
-  letI : IsProperExtendedRealFunction f :=
+  let : IsProperExtendedRealFunction f :=
     properExtendedRealFunctionOfConvexInteriorFiniteDomain (f := f) (x := x) hconvex hx
   have hx_effective : x ∈ interior (effective_domain f) :=
     interior_mono (fun _ hz ↦ hz.1) hx
@@ -195,8 +195,7 @@ lemma continuousLinearFunctionalOnStrongDual_eq_evalAtPoint
     Λ ψ = Λ (e φ) := by rw [hψ]
     _ = Λ₀ φ := rfl
     _ = φ ((Module.evalEquiv ℝ E).symm Λ₀) := by
-      simpa [Λ₀] using
-        (Module.apply_evalEquiv_symm_apply (R := ℝ) (M := E) φ Λ₀).symm
+      simp [Λ₀]
     _ = (e φ) ((Module.evalEquiv ℝ E).symm Λ₀) := by
       simp [e]
     _ = ψ ((Module.evalEquiv ℝ E).symm Λ₀) := by rw [hψ]
@@ -351,8 +350,7 @@ theorem subdifferentialAt_const_mul_eq_smul_subdifferentialAt
     (a : ℝ) (ha : 0 ≤ a) (hf : ConvexOn ℝ Set.univ f) :
     subdifferentialAt (fun y ↦ a * f y) x = a • subdifferentialAt f x := by
   have hderiv : deriv (fun t : ℝ ↦ a * t) (f x) = a := by
-    simpa [one_mul] using
-      (deriv_const_mul a (differentiableAt_id : DifferentiableAt ℝ (fun t : ℝ ↦ t) (f x)))
+    simp
   simpa [Function.comp, hderiv] using!
     (subdifferentialAt_comp_eq_smul_subdifferentialAt
       hf ((convexOn_id convex_univ).smul ha)
@@ -425,7 +423,7 @@ private lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
   classical
   let active : Type v := {i : ι // f i x = ⨆ j : ι, f j x}
   -- Local instance justification (proof-local temporary data): the finite active subtype needs a Fintype enumeration for the standard simplex and finite weighted sums below; this instance is confined to the proof and leaves the public Finite ι assumption unchanged.
-  letI : Fintype active := Fintype.ofFinite active
+  let : Fintype active := Fintype.ofFinite active
   let A : active → Set (StrongDual ℝ E) := fun i ↦ ∂ₛ (f i.1)(x)
   let C : Set (StrongDual ℝ E) :=
     {g | ∃ l : standardSimplex ℝ active, ∃ z : active → StrongDual ℝ E,
@@ -707,11 +705,6 @@ theorem iSup_eq_convexHull_active
     simpa [F, e, Set.preimage_image_eq _ e.injective] using hpre
 
 end subdifferential
-
-@[deprecated subdifferential.iSup_eq_convexHull_active (since := "2026-10-19")]
-alias subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential :=
-  subdifferential.iSup_eq_convexHull_active
-
 
 end
 

@@ -58,7 +58,7 @@ theorem scalarRightDerivativeExtension_of_mem_effectiveDomain (f : (Fin 1 → �
   have hRight : ¬ ∀ y ∈ D, y < x := fun h => (lt_irrefl x) (h x hx)
   have hLeft : ¬ ∀ y ∈ D, x < y := fun h => (lt_irrefl x) (h x hx)
   dsimp only [scalarRightDerivativeExtension]
-  rw [if_neg hRight, if_neg hLeft]
+  rw [ite_eq_right hRight, ite_eq_right hLeft]
 
 /-- The real profile of a proper convex function on one coordinate is convex on any
 positive-cutoff interval `(0, τ)` contained in its effective domain. -/
@@ -296,7 +296,8 @@ private theorem scalar_tendsto_leftEndpoint
   refine Filter.Eventually.of_forall fun s => congrArg f ?_
   ext i
   simp only [Pi.smul_apply, smul_eq_mul, g]
-  field_simp [ht.ne'] <;> ring
+  field_simp [ht.ne']
+  ring
 
 /-- Two closed proper convex scalar profiles finite on an open segment and vanishing at
 zero agree there if all of their oriented real increments on the segment agree. -/

@@ -55,7 +55,7 @@ lying in the interval `[0, 1]`. -/
 abbrev ResetWalkParameters := {p : ℕ → ℝ // IsResetWalkProbabilitySequence p}
 
 /-- A reset-walk parameter acts as its underlying sequence of upward-jump probabilities. -/
-@[expose] instance instCoeFunResetWalkParameters : CoeFun ResetWalkParameters (fun _ ↦ ℕ → ℝ) :=
+instance instCoeFunResetWalkParameters : CoeFun ResetWalkParameters (fun _ ↦ ℕ → ℝ) :=
   ⟨Subtype.val⟩
 
 /-- The stochastic transition matrix of the upward-jump/reset-to-zero chain determined by the
@@ -94,9 +94,9 @@ theorem resetWalkTransitionMatrix_isStochasticMatrix (p : ResetWalkParameters) :
             (if y = 0 then ENNReal.ofReal (1 - p x) else 0) := by
     intro y
     by_cases hysucc : y = x + 1
-    · simp [resetWalkTransitionMatrix, hysucc, hxsucc]
+    · simp [resetWalkTransitionMatrix, hysucc]
     · by_cases hy0 : y = 0
-      · simp [resetWalkTransitionMatrix, hysucc, hy0]
+      · simp [resetWalkTransitionMatrix, hy0]
       · simp [resetWalkTransitionMatrix, hysucc, hy0]
   -- Proof comment: the only nonzero entries in row `x` occur at `x + 1` and `0`.
   calc
@@ -109,7 +109,7 @@ theorem resetWalkTransitionMatrix_isStochasticMatrix (p : ResetWalkParameters) :
           ∑' y : ℕ, if y = 0 then ENNReal.ofReal (1 - p x) else 0 := by
           rw [ENNReal.tsum_add]
     _ = ENNReal.ofReal (p x) + ENNReal.ofReal (1 - p x) := by
-          simp [tsum_eq_single, hxsucc]
+          simp
     _ = ENNReal.ofReal (p x + (1 - p x)) := by
           simpa [add_assoc] using
             (ENNReal.ofReal_add hp_nonneg (sub_nonneg.mpr hp_le_one)).symm
@@ -249,7 +249,7 @@ lemma resetWalkPrefixProductENNReal_succ
               = ((a * b : NNReal) : ℝ≥0∞) := by
                   rfl
             _ = (a : ℝ≥0∞) * (b : ℝ≥0∞) := by
-                  simpa using (ENNReal.coe_mul a b)
+                  simp
             _ = (a : ℝ≥0∞) * ENNReal.ofReal (p n) := by
                   have hb : (b : ℝ≥0∞) = ENNReal.ofReal (p n) := by
                     exact ENNReal.coe_nnreal_eq b
@@ -282,7 +282,7 @@ lemma resetWalkTransitionMatrix_apply_succ
       exact hy (Nat.succ.inj (by simpa [Nat.succ_eq_add_one] using h.symm))
     have hyn : n ≠ y := by
       simpa [eq_comm] using hy
-    simp [resetWalkTransitionMatrix, hsucc, hy, hyn]
+    simp [resetWalkTransitionMatrix, hy, hyn]
 
 -- Proof sketch: evaluate the stationarity equation on singletons. The resulting recursion
 -- `μ {n + 1} = p_n μ {n}` forces the singleton masses to match the explicit prefix-product
@@ -311,7 +311,7 @@ theorem invariant_singletonMass_eq_resetWalkInvariantMass
               refine tsum_congr fun y ↦ ?_
               rw [resetWalkTransitionMatrix_apply_succ]
         _ = μ {n} * ENNReal.ofReal (p n) := by
-              simp [tsum_eq_single n]
+              simp
         _ = resetWalkInvariantMass p (μ {0}) n * ENNReal.ofReal (p n) := by
               rw [ih]
         _ = resetWalkInvariantMass p (μ {0}) (n + 1) := by
@@ -357,7 +357,7 @@ lemma resetWalkPrefixProduct_tendsto_tprod
     have hs_nonempty : s.Nonempty := by
       refine ⟨1, ?_⟩
       refine ⟨∅, ?_⟩
-      simp [s]
+      simp
     have hs_bddBelow : BddBelow s := ⟨0, by
       rintro _ ⟨t, rfl⟩
       exact zero_le⟩
@@ -486,7 +486,7 @@ theorem resetWalkInvariantMeasure_isInvariant
                   refine tsum_congr fun y ↦ ?_
                   rw [resetWalkTransitionMatrix_apply_succ]
         _ = resetWalkInvariantMeasure p c {n} * ENNReal.ofReal (p n) := by
-              simp [tsum_eq_single n]
+              simp
         _ = c * resetWalkPrefixProductENNReal p (n + 1) := by
               rw [resetWalkInvariantMeasure_apply_singleton, resetWalkInvariantMass_apply,
                 resetWalkPrefixProductENNReal_succ, mul_assoc]
@@ -508,8 +508,7 @@ lemma resetWalkInvariantMeasure_univ
           simp
     _ = c * resetWalkMassSeries p := by
           rw [lintegral_count]
-          simp [resetWalkInvariantMass, resetWalkMassSeries, ENNReal.tsum_mul_left, mul_comm,
-            mul_left_comm, mul_assoc]
+          simp [resetWalkInvariantMass, resetWalkMassSeries, ENNReal.tsum_mul_left]
 
 /-- Any invariant measure has total mass `μ {0} * resetWalkMassSeries p`
 because its singleton masses are forced by the prefix-product recursion. -/
@@ -603,7 +602,7 @@ theorem exists_nontrivial_resetWalkInvariantMeasure_iff_tprod_eq_zero
       exact zero_lt_one
     · -- The initial singleton mass is the finite mass `1`.
       rw [resetWalkInvariantMeasure_apply_singleton, resetWalkInvariantMass_apply]
-      simp [resetWalkPrefixProduct_zero, resetWalkPrefixProductENNReal] <;>
+      simp [resetWalkPrefixProduct_zero, resetWalkPrefixProductENNReal];
         exact ENNReal.coe_lt_top
 
 -- Proof sketch: under `0 < p_n ≤ 1`, the logarithmic criterion for infinite products identifies
@@ -657,7 +656,7 @@ theorem exists_resetWalkInvariantMeasure_iff_summable
       rcases (ENNReal.mul_lt_top_iff).mp hmass with hfinite | hμ0_zero | hseries_zero
       · exact hfinite.2
       · exact (hμ0_pos.ne' hμ0_zero).elim
-      · simpa [hseries_zero]
+      · simp [hseries_zero]
     have hsummableNN :
         Summable (fun n : ℕ ↦
           (show NNReal from
@@ -709,7 +708,7 @@ lemma resetWalkKernelPow_apply_zero_singleton
   | zero =>
       -- Proof comment: the time-zero kernel is the identity, so `{0}` has mass `1`.
       change (Kernel.id 0) ({0} : Set ℕ) = (1 : ℝ≥0∞)
-      simp [Kernel.id_apply, resetWalkPrefixProductENNReal]
+      simp [Kernel.id_apply]
   | succ n ih =>
       have hpow :
           resetWalkKernel p ^ (n + 1) = resetWalkKernel p ∘ₖ (resetWalkKernel p ^ n) := by
@@ -720,7 +719,7 @@ lemma resetWalkKernelPow_apply_zero_singleton
           = (resetWalkKernel p ∘ₘ ((resetWalkKernel p ^ n) 0)) ({n + 1} : Set ℕ) := by
               rw [hpow, Kernel.comp_apply]
         _ = ∑' y : ℕ, ((resetWalkKernel p ^ n) 0) {y} * resetWalkTransitionMatrix p y (n + 1) := by
-              simpa [resetWalkKernel, comp_discreteMatrixKernel_apply_singleton_eq_tsum]
+              simp [resetWalkKernel, comp_discreteMatrixKernel_apply_singleton_eq_tsum]
       -- Route correction: the singleton computation needs the standard `tsum_eq_single` collapse.
       have hcollapse :
           ∑' y : ℕ, ((resetWalkKernel p ^ n) 0) {y} * resetWalkTransitionMatrix p y (n + 1) =
@@ -733,7 +732,7 @@ lemma resetWalkKernelPow_apply_zero_singleton
                     refine tsum_congr fun y ↦ ?_
                     rw [resetWalkTransitionMatrix_apply_succ]
           _ = ((resetWalkKernel p ^ n) 0) {n} * ENNReal.ofReal (p n) := by
-                simp [tsum_eq_single n]
+                simp
       exact hcollapse.trans (by rw [ih, resetWalkPrefixProductENNReal_succ])
 
 /-- Each prefix product is bounded by the exponential of the negative cumulative defect. -/

@@ -7,7 +7,11 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Point.SchematicLocus
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.IsScheme
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import Mathlib.Topology.Sober
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Decent

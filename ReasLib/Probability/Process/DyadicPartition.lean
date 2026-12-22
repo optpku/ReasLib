@@ -125,10 +125,7 @@ theorem dyadicPartitionSequence_isAdmissible :
       (tendsto_natCast_atTop_atTop.atTop_mul_const
         (show 0 < ((2 : NNReal) ^ n)⁻¹ by positivity))
 
-/-- The dyadic time partitions give a canonical admissible partition sequence. -/
-instance instIsAdmissiblePartitionSequenceDyadicPartitionSequence :
-    IsAdmissiblePartitionSequence dyadicPartitionSequence :=
-  dyadicPartitionSequence_isAdmissible
+attribute [instance] TimePartition.dyadicPartitionSequence_isAdmissible
 
 /-- The first dyadic partition index that reaches time `0` is `0`. -/
 lemma dyadicPartitionBoundIndex_zero (n : ℕ) :
@@ -362,11 +359,12 @@ lemma edist_dyadicPoint_clippedNext_le_mesh
         (partitionNextPointUpTo dyadicPartitionSequence n k T) ≤
       partitionMesh dyadicPartitionSequence n := by
   let P := dyadicPartitionSequence
+  have hsucc : P n k < P n (k + 1) :=
+    dyadicPartitionSequence_isAdmissible.strictMono n (Nat.lt_succ_self k)
   have hleft : P n k ≤ partitionNextPointUpTo P n k T := by
     rw [partitionNextPointUpTo]
     refine le_min ?_ ?_
-    · exact le_of_lt ((instStrictMono_of_isAdmissiblePartitionSequence P n)
-        (Nat.lt_succ_self k))
+    · exact hsucc.le
     · exact ((lt_partitionBoundIndex_iff dyadicPartitionSequence n k T).mp hk).le
   have hright : partitionNextPointUpTo P n k T ≤ P n (k + 1) := by
     -- Proof comment: truncation by `min T` can only move the successor point to the left.
@@ -374,8 +372,6 @@ lemma edist_dyadicPoint_clippedNext_le_mesh
     exact min_le_left _ _
   have hdist :
       edist (P n k) (partitionNextPointUpTo P n k T) ≤ edist (P n k) (P n (k + 1)) := by
-    have hsucc : P n k < P n (k + 1) := by
-      exact (instStrictMono_of_isAdmissiblePartitionSequence P n) (Nat.lt_succ_self k)
     rw [edist_nndist, edist_nndist, NNReal.nndist_eq, NNReal.nndist_eq,
       tsub_eq_zero_of_le hleft, tsub_eq_zero_of_le (le_of_lt hsucc), max_eq_right, max_eq_right]
     · exact_mod_cast tsub_le_tsub_right hright _

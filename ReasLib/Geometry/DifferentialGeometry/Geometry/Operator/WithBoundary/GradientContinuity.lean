@@ -15,7 +15,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
@@ -38,8 +37,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 
-
-private lemma partialDerivWithin_scalarOnE_continuousOn_target
+protected lemma Internal.partialDerivWithin_scalarOnE_continuousOn_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -58,8 +56,7 @@ private lemma partialDerivWithin_scalarOnE_continuousOn_target
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial_target.continuousOn
 
-
-private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+protected lemma Internal.partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -71,7 +68,7 @@ private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (partialDerivWithin (E := E) (extChartAt I α).target j
         (scalarOnE (I := I) α f))
       (extChartAt I α).target :=
-    partialDerivWithin_scalarOnE_continuousOn_target (I := I) α hf j
+    Internal.partialDerivWithin_scalarOnE_continuousOn_target (I := I) α hf j
   have hchart : ContinuousOn (extChartAt I α : M → E) (chartAt H α).source := by
     have h1 : ContinuousOn (extChartAt I α : M → E) (extChartAt I α).source :=
       continuousOn_extChartAt (I := I) α
@@ -86,8 +83,7 @@ private lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     exact (extChartAt I α).map_source hxsrc
   exact hpartial.comp hchart hmaps
 
-
-private lemma gradChartCoeffWithin_continuousOn_source
+protected lemma Internal.gradChartCoeffWithin_continuousOn_source
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (i : Fin (Module.finrank ℝ E)) :
@@ -114,23 +110,8 @@ private lemma gradChartCoeffWithin_continuousOn_source
     intro y hy
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hy
-  · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+  · exact Internal.partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (I := I) α hf j
-
-
-private lemma chartGramMatrix_entry_continuousOn_source
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (chartAt H α).source := by
-  have h := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α i j
-  have hcont : ContinuousOn (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α y i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := h.continuousOn
-  refine hcont.mono ?_
-  intro y hy
-  rw [trivializationAt_baseSet_eq_chartAt_source]
-  exact hy
-
 
 private lemma g_inner_gradChartLocalWithin_expand
     (g : SmoothRiemannianMetric I M) (α : M) (f h : M → ℝ) (y : M) :
@@ -192,7 +173,6 @@ private lemma g_inner_gradChartLocalWithin_expand
     rw [map_smul]
     rfl
 
-
 private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
     (g : SmoothRiemannianMetric I M) (α : M)
     {f h : M → ℝ}
@@ -215,10 +195,9 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
-  · exact chartGramMatrix_entry_continuousOn_source (I := I) g α i j
-
+  · exact Internal.gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
+  · exact Internal.gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
+  · exact Tensor.Coordinates.chartGramMatrix_entry_continuousOn_source (I := I) g α i j
 
 theorem continuous_g_inner_gradFun_gradFun
     (g : SmoothRiemannianMetric I M)
@@ -287,7 +266,7 @@ private lemma gradChartCoeffWithin_family_continuousOn_goodSet
       (fun p : ℝ × M =>
         partialDerivWithin (E := E) (extChartAt I α).target j
           (scalarOnE (I := I) α f) (extChartAt I α p.2)) S :=
-    (partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+    (Internal.partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (I := I) α hf j).comp continuous_snd.continuousOn
         (fun p hp => hp.2.1)
   exact hinv'.mul hpartial

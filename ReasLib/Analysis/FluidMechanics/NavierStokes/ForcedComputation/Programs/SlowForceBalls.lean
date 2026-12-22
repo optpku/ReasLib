@@ -40,7 +40,7 @@ def viscousPhaseBalls (loader body : Input) (hl : ValidInput loader)
     (hb : ValidInput body) (b : ℕ → RationalSpaceTime) (β : List (Fin 3))
     (k N : ℕ) (j : Fin 3) : RatBall :=
   letI := ShearFlows.neZeroFour
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   let α := List.replicate k 0 ++ β.map Fin.succ
   let a := fun i : Fin 3 =>
     initializedVelocityBalls loader body hl hb b (α ++ [i.succ, i.succ]) N j

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -84,7 +84,7 @@ theorem continuous_positiveSideCollapseMap (d : normalizedDatum g x₀ δ k) {A 
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) : Continuous (d.positiveSideCollapseMap hA hAB) :=
   (continuous_collapseMap hA hAB).comp d.controlledChart.symm.contMDiff.continuous
 
-private theorem controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
+theorem controlledImage_controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
     (p q : d.controlledImage) :
     riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
       ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
@@ -104,7 +104,7 @@ theorem positiveSideCollapseMap_local_intrinsic_bound (d : normalizedDatum g x�
     d.controlledChart.symm.contMDiff.continuous.continuousAt.preimage_mem_nhds ht, ?_⟩
   intro x hx y hy
   have hb := hL (d.controlledChart.symm x) hx (d.controlledChart.symm y) hy
-  rw [controlledChart_symm_edist] at hb
+  rw [controlledImage_controlledChart_symm_edist] at hb
   simpa only [positiveSideCollapseMap, Function.comp_apply, ENNReal.coe_mul,
     ENNReal.ofReal, mul_assoc] using hb
 
@@ -214,7 +214,7 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
         (@PseudoEMetricSpace.toWeakPseudoEMetricSpace d.controlledImage mi) γ (Icc a b) := by
     apply @eVariationOn_eq_mul_of_edist _ _ mc mi ζ γ (Icc a b) α
     intro t u
-    exact controlledChart_symm_edist d (γ t) (γ u)
+    exact controlledImage_controlledChart_symm_edist d (γ t) (γ u)
   have ht : @eVariationOn ℝ _ (insertionBall δ⁻¹) mh.toUniformSpace.toTopologicalSpace
       (@PseudoEMetricSpace.toWeakPseudoEMetricSpace (insertionBall δ⁻¹) mh)
       (d.positiveSideCollapseMap hA hAB ∘ γ) (Icc a b) =

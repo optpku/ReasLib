@@ -13,7 +13,11 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 public import Mathlib.CategoryTheory.Limits.Final
 public import Mathlib.Algebra.Category.Ring.Limits
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf

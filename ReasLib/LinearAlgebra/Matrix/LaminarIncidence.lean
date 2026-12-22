@@ -113,6 +113,7 @@ private def depth_parity_blue
     (row : ι ↪ 𝒮) : Finset ι :=
   Finset.univ.filter fun i ↦ ¬ Even (strict_selected_supersets_card 𝒮 row Finset.univ i)
 
+omit [DecidableEq V] in
 /-- Distinct selected row indices have distinct underlying supports. -/
 private lemma selected_row_support_injective
     {ι : Type u}
@@ -126,6 +127,7 @@ private lemma selected_row_support_injective
   apply Subtype.ext
   exact hik
 
+omit [DecidableEq V] in
 /-- Among a nonempty finite set of indices with assigned supports, some index has
 maximum support cardinality. -/
 private lemma exists_card_maximal_member
@@ -150,6 +152,7 @@ private lemma exists_card_maximal_member
       exact Finset.le_max' _ _ hmem
     _ = (support m).card := hmc.symm
 
+omit [DecidableEq V] in
 /-- For an inclusion chain of distinct supports, every support remaining after erasing
 a maximum-cardinality index is a strict subset of the erased support. -/
 private lemma support_strictSubset_maximal_of_mem_erase
@@ -198,7 +201,7 @@ private lemma strict_selected_supersets_eq_empty_of_maximal
     subst hkm
     simpa using hkStrict.2 (by intro x hx; exact hx)
   · intro hk
-    simpa using hk
+    simp at hk
 
 /-- Erasing a chosen strict superset removes exactly that one index from
 the strict-superset filter. -/
@@ -278,7 +281,7 @@ private lemma strict_supersets_eq_empty_of_maximal
     subst hkm
     exact (hkStrict.2 subset_rfl).elim
   · intro hk
-    simpa using hk
+    simp at hk
 
 /-- If the support at `m` strictly contains the support at a remaining index `i`, the
 original strict-superset filter at `i` is obtained by inserting `m` into the filter after erasure. -/
@@ -404,7 +407,7 @@ private lemma common_point_chain_alternating_sum_zero_or_one
   · -- The empty chain contributes the empty sum, which is `0`.
     left
     have hEmpty : I = ∅ := Finset.not_nonempty_iff_eq_empty.1 hI
-    simp [hEmpty, weight]
+    simp [hEmpty]
 
 /-- For any support family, the red-minus-blue column sum for the depth-parity
 coloring is a sum over selected rows whose supports contain `j`. Each such row
@@ -502,7 +505,7 @@ private lemma selected_row_bicoloring_difference_eq_chain_alternating_sum
               fun k ↦ selected_row_support 𝒮 row i ⊂ selected_row_support 𝒮 row k).card := by
         simpa [selected_rows_containing] using hLocalEven
       rw [hEntry]
-      simp [hEven, hGlobalNotOdd, hTargetEven, hij]
+      simp [hEven, hTargetEven, hij]
     · -- Odd depth means the blue contribution survives with sign `-1`.
       have hGlobalOdd :
           Odd (strict_selected_supersets_card 𝒮 row Finset.univ i) :=
@@ -523,7 +526,7 @@ private lemma selected_row_bicoloring_difference_eq_chain_alternating_sum
               fun k ↦ selected_row_support 𝒮 row i ⊂ selected_row_support 𝒮 row k).card := by
         simpa [selected_rows_containing] using hLocalOdd
       rw [hEntry]
-      simp [hEven, hGlobalOdd, hTargetOdd, hij]
+      simp [hEven, hTargetOdd, hij]
   · -- Rows not containing `j` contribute zero on both sides.
     have hijRow : j ∉ (((row i : 𝒮) : Finset V)) := by
       simpa [selected_row_support] using hij
@@ -535,11 +538,11 @@ private lemma selected_row_bicoloring_difference_eq_chain_alternating_sum
     · have hGlobalNotOdd :
           ¬ Odd (strict_selected_supersets_card 𝒮 row Finset.univ i) :=
         Nat.not_odd_iff_even.2 hEven
-      simp [hEven, hGlobalNotOdd, hij]
+      simp [hEven, hij]
     · have hGlobalOdd :
           Odd (strict_selected_supersets_card 𝒮 row Finset.univ i) :=
         Nat.not_even_iff_odd.1 hEven
-      simp [hEven, hGlobalOdd, hij]
+      simp [hEven, hij]
 
 /-- Parity of strict selected-row depth yields an equitable row
 bicoloring for every selected row submatrix of a laminar family. -/

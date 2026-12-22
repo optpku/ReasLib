@@ -27,12 +27,11 @@ open DifferentialGeometry.Geometry.Connection (trivToE)
 
 open private inner_chartVector_sum from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo LWindow.mem_range_of_mem_Icc
-  contDiffAt_familySeed eq_of_mem_Ioo_of_mem_Icc from
+open private contDiffAt_familySeed eq_of_mem_Ioo_of_mem_Icc from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn
   hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift
-  stageRegularizedLagrangian_congr_nhds from
+  from
 ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
 open private lt_stageEndTime_of_mem_stageDomain from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
@@ -222,7 +221,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hinitc := hinit₀.truncate hcpos le_rfl hcdom
   obtain ⟨lo, hi, hlo, hhi, Wc, hcW, -, γc, hγc, heqc⟩ := hα₀.2.2.1 c ⟨hcpos, hcv⟩
   have hjc : lo ≤ first ∧ first ≤ hi :=
-    LWindow.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
   set a' : ℝ := max Wc.a c₀
   set b' : ℝ := min Wc.b ((c + v) / 2)
   have ha'c : a' < c := max_lt hcW.1 hc₀c
@@ -237,19 +236,19 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
       fun r hr => hγc r ⟨(le_max_left _ _).trans_lt hr.1, hr.2.trans_le (min_le_left _ _)⟩,
       fun r hr => ?_⟩
     have ht := hin r ⟨hs₁c₀.trans_le ((le_max_right _ _).trans hr.1.le), hr.2.trans_lt hcv⟩
-    exact heqc ⟨first, hjc⟩ (mem_regularizedStage_Icc Wc.nonneg
+    exact heqc ⟨first, hjc⟩ (Internal.mem_regularizedStage_Icc Wc.nonneg
       ⟨(le_max_left _ _).trans hr.1.le, hr.2.trans hcW.2.le⟩ ⟨ht.1.le, ht.2.le⟩)
   obtain ⟨V₁, hV₁, hZ₀V₁, -, hV₁dom, lo₁, hi₁, hlo₁, hhi₁, W₂, K₁, hK₁, hc₀K₁, hK₁W, β₁, hβ₁,
     hgeo₁, hrep₁⟩ := exists_contMDiffOn_window_family_historyLCurve hcpos hZ₀c ⟨hc₀pos, hc₀c⟩
   have ht₀ := hin c₀ ⟨hs₁c₀, hc₀c.trans hcv⟩
   have hj₁ : lo₁ ≤ first ∧ first ≤ hi₁ :=
-    LWindow.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
   let F₁ : ThreeSpace × ℝ → (H.stage first).Carrier := fun q => W₂.f ⟨first, hj₁⟩ (β₁ q)
   set O₁ : Set ℝ := K₁ ∩ Ioo (H.regularizedStageStart T W₂.a first)
     (H.regularizedStageEnd T W₂.b first) ∩ Ioo (max s₁ (v - ε)) c
   have hO₁ : IsOpen O₁ := (hK₁.inter isOpen_Ioo).inter isOpen_Ioo
   have hc₀O₁ : c₀ ∈ O₁ :=
-    ⟨⟨hc₀K₁, mem_regularizedStage_Ioo W₂.nonneg (hK₁W hc₀K₁) ht₀⟩, hms, hc₀c⟩
+    ⟨⟨hc₀K₁, Internal.mem_regularizedStage_Ioo W₂.nonneg (hK₁W hc₀K₁) ht₀⟩, hms, hc₀c⟩
   obtain ⟨δ₁, hδ₁, hball₁⟩ := Metric.isOpen_iff.1 hO₁ c₀ hc₀O₁
   set J₁ : Set ℝ := Ioo (c₀ - δ₁) (c₀ + δ₁)
   have hJ₁ : J₁ ⊆ O₁ := fun r hr => hball₁ (by
@@ -291,7 +290,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     intro r hr
     have ht := hin r (hJ₁in r hr)
     have hrc : r ∈ Icc (H.regularizedStageStart T 0 first) (H.regularizedStageEnd T c first) :=
-      mem_regularizedStage_Icc le_rfl ⟨(hs₁pos.trans (hJ₁in r hr).1).le, (hJ₁ hr).2.2.le⟩
+      Internal.mem_regularizedStage_Icc le_rfl ⟨(hs₁pos.trans (hJ₁in r hr).1).le, (hJ₁ hr).2.2.le⟩
         ⟨ht.1.le, ht.2.le⟩
     rw [← hF₁rep Z₀ hZ₀V₁ r hr]
     exact eqOn_historyLCurve hcpos _ hαc hinitc fZ hrc
@@ -447,7 +446,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
       have h2 : r ^ 2 ≤ v ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
       constructor <;> linarith
     rw [eqOn_historyLCurve hv ⟨Z, hV₂dom Z hZ⟩ (hmem Z hZ).1 (hmem Z hZ).2 fZ
-      (mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
+      (Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
     exact hAfirst Z hZ r hr
   have hΨsm' : ContDiffOn ℝ ∞ (fun q : ThreeSpace × ℝ => Ψ ((c₀, σ q.1), q.2))
       (V₂ ×ˢ Ioo (v - ε) (v + ε)) :=
@@ -518,7 +517,7 @@ private theorem historyLAction_truncate_eq (Z : H.historyLExpDomain hle T w p) {
   rw [intervalIntegral.integral_of_le hb, intervalIntegral.integral_of_le hb,
     MeasureTheory.integral_Ioc_eq_integral_Ioo, MeasureTheory.integral_Ioc_eq_integral_Ioo]
   refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioo fun t ht => ?_
-  refine stageRegularizedLagrangian_congr_nhds j.val T ?_
+  refine Internal.stageRegularizedLagrangian_congr_of_eventuallyEq j.val T ?_
   filter_upwards [isOpen_Ioo.mem_nhds ht] with r hr
   exact heq j (Ioo_subset_Icc_self hr)
 

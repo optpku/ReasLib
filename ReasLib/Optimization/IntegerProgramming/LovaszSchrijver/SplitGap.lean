@@ -412,10 +412,10 @@ private lemma second_complement_entries
   have hcoord1 := congr_fun huEq' 1
   have hcoord3 := congr_fun huEq' 3
   have hY12 : Y 1 2 = 0 := by
-    simp [Matrix.mulVec_sub, Matrix.mulVec_single_one, Matrix.col_apply, homogenized_point, hY10] at hcoord1
+    simp [Matrix.mulVec_sub, Matrix.col_apply, homogenized_point, hY10] at hcoord1
     nlinarith
   have hY32 : Y 3 2 = (((1 : ℚ) / 3 : ℚ) : ℝ) := by
-    simp [Matrix.mulVec_sub, Matrix.mulVec_single_one, Matrix.col_apply, homogenized_point, hY30] at hcoord3
+    simp [Matrix.mulVec_sub, Matrix.col_apply, homogenized_point, hY30] at hcoord3
     nlinarith
   exact ⟨hY12, hY32⟩
 
@@ -485,10 +485,10 @@ private lemma third_complement_entries
   have hcoord1 := congr_fun huEq' 1
   have hcoord2 := congr_fun huEq' 2
   have hY13 : Y 1 3 = 0 := by
-    simp [Matrix.mulVec_sub, Matrix.mulVec_single_one, Matrix.col_apply, homogenized_point, hY10] at hcoord1
+    simp [Matrix.mulVec_sub, Matrix.col_apply, homogenized_point, hY10] at hcoord1
     nlinarith
   have hY23 : Y 2 3 = (((1 : ℚ) / 3 : ℚ) : ℝ) := by
-    simp [Matrix.mulVec_sub, Matrix.mulVec_single_one, Matrix.col_apply, homogenized_point, hY20] at hcoord2
+    simp [Matrix.mulVec_sub, Matrix.col_apply, homogenized_point, hY20] at hcoord2
     nlinarith
   exact ⟨hY13, hY23⟩
 
@@ -547,7 +547,7 @@ private lemma first_column_tail_sum_ge
     simpa [hcolTop] using huEq
   have huFirstOne : u 0 = 1 := by
     have hcoord := congr_fun huEq' 1
-    simp [Matrix.mulVec_single_one, Matrix.col_apply, homogenized_point, hdiag0, hY10] at hcoord
+    simp [Matrix.col_apply, homogenized_point, hdiag0, hY10] at hcoord
     nlinarith
   have htail : 1 ≤ u 1 + u 2 :=
     tail_sum_ge_one_of_first_eq_one huP huFirstOne

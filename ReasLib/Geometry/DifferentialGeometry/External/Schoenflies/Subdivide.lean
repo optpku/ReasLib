@@ -79,6 +79,14 @@ theorem cover_flatMap (f : Piece → List Piece) (ps : List Piece) :
   | nil => simp
   | cons P ps ih => rw [List.flatMap_cons, cover_append, ih]; simp
 
+/-- The cover of a list of pieces concatenated over a list of indices is the union
+of the individual covers. -/
+theorem cover_flatMap_list {α : Type*} (f : α → List Piece) (l : List α) :
+    cover (l.flatMap f) = ⋃ a ∈ l, cover (f a) := by
+  induction l with
+  | nil => simp
+  | cons a l ih => rw [List.flatMap_cons, cover_append, ih]; simp
+
 /-! ### One cut -/
 
 open scoped Classical in

@@ -4,7 +4,9 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/EuclideanVariations.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.EuclideanDerivativeBounds
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.SecondVariationSharp
+import Mathlib.Analysis.ODE.Gronwall
+import ReasLib.Analysis.ODE.Gronwall.Variation
+import Batteries.Tactic.Alias
 
 namespace OAI
 
@@ -37,7 +39,7 @@ theorem euclidean_first_variation_vector {V : ℝ → EuclideanPlane → Euclide
     {K : ℝ} (hb : ∀ a x, ‖fderiv ℝ (V a) x‖ ≤ K)
     (a : ℝ) (x v : EuclideanPlane) {t : ℝ} (ht : 0 ≤ t) :
     ‖fderiv ℝ (Ψ a t) x v‖ ≤ ‖v‖ * Real.exp (K * t) := by
-  apply first_variation_bound_mul ht
+  apply ODE.first_variation_bound_mul ht
     (fun s _ => (hv.first a x v s).continuousAt.continuousWithinAt)
     (fun s _ => hv.first a x v s)
   · rw [hv.initial]
@@ -63,7 +65,7 @@ theorem euclidean_second_variation_vector {V : ℝ → EuclideanPlane → Euclid
     (a : ℝ) (x v w : EuclideanPlane) {t : ℝ} (ht : 0 ≤ t) :
     ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x v w‖ ≤
       (‖v‖ * ‖w‖) * (Real.exp (4 * K * t) - Real.exp (2 * K * t)) := by
-  apply second_variation_bound_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
+  apply ODE.second_variation_bound_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
     (fun s _ => (hv.second a x v w s).continuousAt.continuousWithinAt)
     (fun s _ => hv.second a x v w s)
   · rw [hv.initial]
@@ -132,7 +134,7 @@ theorem euclidean_second_variation_sharp_vector {V : ℝ → EuclideanPlane → 
     (a : ℝ) (x v w : EuclideanPlane) {t : ℝ} (ht : 0 ≤ t) :
     ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x v w‖ ≤
       (‖v‖ * ‖w‖) * K * t * Real.exp (3 * K * t) := by
-  apply second_variation_bound_sharp_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
+  apply ODE.second_variation_bound_sharp_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
     (fun s _ => (hv.second a x v w s).continuousAt.continuousWithinAt)
     (fun s _ => hv.second a x v w s)
   · rw [hv.initial]
@@ -172,7 +174,6 @@ theorem euclidean_second_variation_sharp_vector {V : ℝ → EuclideanPlane → 
               (‖v‖ * ‖w‖) * K * (Real.exp (K * s) * Real.exp (K * s)) := by ring
           _ = _ := by rw [he]
 
-
 theorem euclidean_second_variation_sharp_operator {V : ℝ → EuclideanPlane → EuclideanPlane}
     {Ψ : ℝ → ℝ → EuclideanPlane → EuclideanPlane} (hv : EuclideanVariations V Ψ)
     {K : ℝ} (hK : 0 < K)
@@ -190,7 +191,7 @@ theorem euclidean_second_variation_sharp_operator {V : ℝ → EuclideanPlane �
       euclidean_second_variation_sharp_vector hv hK hb₁ hb₂ a x v w ht
     _ = _ := by ring
 
-def euclideanFlowBound (H : FieldExpr) : ℕ := 2 * euclideanVariationCoefficient H
+def euclideanFlowBound (H : FieldExpr) : ℕ := 2 * doubledPlanarVariationCoefficient H
 
 theorem euclidean_quantitative_variations {H : FieldExpr} (hH : H.Valid)
     (hT : SpatialExpression.NoTime H) {Ψ : ℝ → ℝ → EuclideanPlane → EuclideanPlane}
@@ -200,9 +201,9 @@ theorem euclidean_quantitative_variations {H : FieldExpr} (hH : H.Valid)
       ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x‖ ≤
         Real.exp (2 * (euclideanFlowBound H : ℝ) * t) -
           Real.exp ((euclideanFlowBound H : ℝ) * t) := by
-  have hK : (0 : ℝ) < euclideanVariationCoefficient H := by
+  have hK : (0 : ℝ) < doubledPlanarVariationCoefficient H := by
     have hp := planarVariationCoefficient_pos H
-    unfold euclideanVariationCoefficient
+    unfold doubledPlanarVariationCoefficient
     exact_mod_cast Nat.mul_pos (by decide : 0 < 2) hp
   have hb₁ := fun s y => (planar_euclidean_derivative_bounds hH hT s y).1
   have hb₂ := fun s y => (planar_euclidean_derivative_bounds hH hT s y).2
@@ -213,8 +214,8 @@ theorem euclidean_quantitative_variations {H : FieldExpr} (hH : H.Valid)
     nlinarith
   · have h := euclidean_second_variation_operator hv hK hb₁ hb₂ a x ht
     simp only [euclideanFlowBound, Nat.cast_mul, Nat.cast_ofNat]
-    rw [show 2 * (2 * (euclideanVariationCoefficient H : ℝ)) * t =
-      4 * (euclideanVariationCoefficient H : ℝ) * t by ring]
+    rw [show 2 * (2 * (doubledPlanarVariationCoefficient H : ℝ)) * t =
+      4 * (doubledPlanarVariationCoefficient H : ℝ) * t by ring]
     exact h
 
 end ForcedComputation

@@ -71,12 +71,12 @@ public lemma Real.iteratedDeriv_exp_cutoff_zero_on_Iio :
         = iteratedDeriv k (fun _ : ℝ => (0 : ℝ)) x :=
     hEqOnIter hx
   have hconst : iteratedDeriv k (fun _ : ℝ => (0 : ℝ)) x = (if k = 0 then (0 : ℝ) else 0) := by
-    simpa using (iteratedDeriv_const (n := k) (c := (0 : ℝ)) (x := x))
+    simp
   by_cases hk : k = 0
   · subst hk
-    simpa [hxEq] using hconst
+    simp [hxEq]
   · simp [hk] at hconst
-    simpa [hxEq, hconst]
+    simp [hxEq]
 
 /-- If the exponential cutoff is infinitely differentiable, each of its iterated derivatives vanishes at zero. -/
 public lemma Real.iteratedDeriv_exp_cutoff_zero_at_zero

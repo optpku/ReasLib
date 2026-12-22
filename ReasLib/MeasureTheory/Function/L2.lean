@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang
+Authors: ReasBook Team, Yifan Bai, Wanli Ma, Zichen Wang, Xuanzhi Ren
 Integration reference: https://github.com/optpku/ReasBook
 Integration reference: https://github.com/qinz1yang/differential-geometry
 Project repository: https://github.com/optpku/ReasLib
@@ -75,6 +75,13 @@ theorem norm_eq_sqrt_integral_sq {α : Type*} [MeasurableSpace α] {μ : Measure
 theorem norm_sq_eq_integral_sq {Ω : Type*} {m0 : MeasurableSpace Ω} {μ : Measure[m0] Ω}
     (f : Lp ℝ 2 μ) : ‖f‖ ^ 2 = ∫ ω, (f ω) ^ 2 ∂μ := by
   simpa only [Real.norm_eq_abs, sq_abs] using norm_sq_eq_integral_norm_sq f
+
+/-- The squared norm of the canonical `L²` class of a real function equals its second moment. -/
+lemma toLp_norm_sq_eq_integral_sq {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} {f : Ω → ℝ} (hf : MemLp f 2 μ) :
+    ‖hf.toLp f‖ ^ 2 = ∫ ω, f ω ^ 2 ∂μ := by
+  rw [norm_sq_eq_integral_sq]
+  exact integral_congr_ae (hf.coeFn_toLp.pow_const 2)
 
 /-- The squared L² norm of the difference of two real-valued L² functions is the integral
 of the squared difference of any almost-everywhere representatives `F` and `G`. -/
@@ -175,7 +182,6 @@ theorem lpNorm_two_eq_sqrt_inner_memLpSubmodule (f : mem_lp_submodule 2 μ) :
     inner_memLp_two_eq_integral_mul, pow_two]
 
 end
-
 
 /-- A square-integrable function into a real inner product space cannot have the
 same strictly positive integrated squared coordinate along every vector of an

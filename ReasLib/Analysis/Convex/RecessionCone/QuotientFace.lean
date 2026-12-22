@@ -84,7 +84,8 @@ lemma linealityQuotientExtremePointFiber_isMinimalFace
       have hmirror' := hdiff_lineality hgF.1 (-1)
       simpa only [neg_one_smul, sub_eq_add_neg] using hmirror'
     have hrightP : g + (r - g) ∈ P := by
-      convert hrF.1 using 1 <;> abel
+      convert hrF.1 using 1
+      abel
     have hsegment : g ∈ openSegment ℝ (g - (r - g)) (g + (r - g)) :=
       mem_openSegment_sub_add g (r - g)
     have hright : g + (r - g) ∈ G :=
@@ -154,7 +155,7 @@ lemma linealityQuotientExtremeRayFiber_isExposed_finrank
   have hzeroR : (0 : Fin n → ℝ) ∈ R := by
     refine ⟨zero_mem_recessionCone, ?_⟩
     change π 0 ∈ Conic.ray ℝ d
-    simpa using (Conic.ray_zero_mem : (0 : _) ∈ Conic.ray ℝ d)
+    simp
   have huR : u ∈ R := by
     refine ⟨huK, ?_⟩
     change π u ∈ Conic.ray ℝ d
@@ -172,7 +173,7 @@ lemma linealityQuotientExtremeRayFiber_isExposed_finrank
     refine ⟨hzRec, ?_⟩
     change π z ∈ Conic.ray ℝ d
     have hzZero : π z = 0 := by simpa [LinearMap.mem_ker] using hzKer
-    simpa [hzZero] using (Conic.ray_zero_mem : (0 : _) ∈ Conic.ray ℝ d)
+    simp [hzZero]
   have hspanR : Submodule.span ℝ R = linealitySubmodule ℝ P ⊔ ℝ ∙ u := by
     apply le_antisymm
     · rw [Submodule.span_le]

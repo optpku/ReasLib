@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.Convex.Bifunction.CoordinateProgram
 public import ReasLib.Analysis.Convex.Bifunction.SliceDerivative
 public import ReasLib.Analysis.Convex.Bifunction.Subdifferential
 public import ReasLib.Analysis.Calculus.ERealDifferentiability
@@ -24,7 +25,7 @@ import Mathlib.Tactic
 # Differentiability of concave-convex bifunctions
 
 For an extended-real-valued kernel that is concave in its first argument and convex
-in its second, `Bifunction.packedKernel` concatenates the two coordinate blocks.
+in its second, `bifunctionGraphFunction` concatenates the two coordinate blocks.
 Directional difference quotients of the packed map agree with the mixed quotients
 of the kernel. Joint differentiability identifies the two blocks of the gradient
 of its real representative as the unique first-slice supergradient and
@@ -45,21 +46,16 @@ open scoped Topology Pointwise
 
 namespace Bifunction
 
-/-- A kernel on two coordinate blocks, viewed as a function of their concatenated coordinates. -/
-def packedKernel {m n : ℕ} (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal) :
-    (Fin (m + n) → ℝ) → EReal :=
-  fun z => K (fun i => z (Fin.castAdd n i)) (fun j => z (Fin.natAdd m j))
-
 /-- Packing recovers the kernel value on a concatenation of coordinates. -/
 @[simp] theorem packedKernel_append {m n : ℕ}
     (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal) (u : Fin m → ℝ) (v : Fin n → ℝ) :
-    packedKernel K (Fin.append u v) = K u v := by
-  simp [packedKernel]
+    bifunctionGraphFunction K (Fin.append u v) = K u v := by
+  simp [bifunctionGraphFunction]
 
 /-- The two coordinate blocks of the gradient of the real representative of the packed kernel. -/
 def packedGradientAt {m n : ℕ} (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal)
     (u : Fin m → ℝ) (v : Fin n → ℝ) : (Fin m → ℝ) × (Fin n → ℝ) :=
-  let g := euclideanGradientAt (fun z => (packedKernel K z).toReal) (Fin.append u v)
+  let g := euclideanGradientAt (fun z => (bifunctionGraphFunction K z).toReal) (Fin.append u v)
   (fun i => g (Fin.castAdd n i), fun j => g (Fin.natAdd m j))
 
 /-- A kernel has a linear directional derivative if one pair of coordinate vectors represents
@@ -75,7 +71,7 @@ lemma packedQuotient_secondSlice
     {m n : ℕ}
     {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
     (u : Fin m → ℝ) (v : Fin n → ℝ) (vDir : Fin n → ℝ) (t : ℝ) :
-    directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+    directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
         (Fin.append (0 : Fin m → ℝ) vDir) t =
       directionalDifferenceQuotientAt (K u) v vDir t := by
   -- The packed map `z ↦ K(z₁,z₂)` changes only in the `v` coordinates when the direction is
@@ -84,7 +80,7 @@ lemma packedQuotient_secondSlice
   have hvUpdate : v + t • vDir = (fun j : Fin n => v j + t * vDir j) := by
     funext j
     simp [Pi.add_apply, Pi.smul_apply]
-  simp [packedKernel, directionalDifferenceQuotientAt, hvUpdate, Pi.add_apply, Pi.smul_apply]
+  simp [bifunctionGraphFunction, directionalDifferenceQuotientAt, hvUpdate, Pi.add_apply, Pi.smul_apply]
 
 /-- The quotient along a concatenated direction is the mixed directional quotient of the
 kernel along its two component directions. -/
@@ -93,7 +89,7 @@ lemma packedQuotient_eq
     {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
     (u : Fin m → ℝ) (v : Fin n → ℝ)
     (uDir : Fin m → ℝ) (vDir : Fin n → ℝ) (t : ℝ) :
-    directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+    directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
         (Fin.append uDir vDir) t =
       directionalDifferenceQuotient K u v uDir vDir t := by
   have huUpdate : u + t • uDir = (fun i : Fin m => u i + t * uDir i) := by
@@ -104,7 +100,7 @@ lemma packedQuotient_eq
     simp [Pi.add_apply, Pi.smul_apply]
   -- The packed map and the saddle quotient evaluate the same translated point.
   simp [directionalDifferenceQuotientAt, directionalDifferenceQuotient,
-    packedKernel, huUpdate, hvUpdate, Pi.add_apply, Pi.smul_apply]
+    bifunctionGraphFunction, huUpdate, hvUpdate, Pi.add_apply, Pi.smul_apply]
 
 /-- At a finite base point, the reflected first-slice quotient is the negative of the packed
 quotient in the reflected first-block direction. -/
@@ -115,7 +111,7 @@ lemma reflectedFirstSlice_quotient_eq_neg_packed
     (hFinite : K u v ≠ (⊤ : EReal) ∧ K u v ≠ (⊥ : EReal))
     (uDir : Fin m → ℝ) (t : ℝ) :
     directionalDifferenceQuotientAt (fun x : Fin m → ℝ => -K (-x) v) (-u) uDir t =
-      -directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+      -directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
         (Fin.append (-uDir) (0 : Fin n → ℝ)) t := by
   have harg :
       -((-u) + t • uDir) = u + t • (-uDir) := by
@@ -139,19 +135,19 @@ lemma reflectedFirstSlice_quotient_eq_neg_packed
       directionalDifferenceQuotientAt (fun x : Fin m → ℝ => -K (-x) v) (-u) uDir t =
         (-(K (u + -(t • uDir)) v - K u v)) / (t : EReal) := by
     -- Unfold the reflected quotient after rewriting the translated argument explicitly.
-    simp [directionalDifferenceQuotientAt, harg, hnegNumerator, Pi.add_apply, Pi.smul_apply]
+    simp [directionalDifferenceQuotientAt, harg, hnegNumerator]
   have hPacked :
-      directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+      directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
           (Fin.append (-uDir) (0 : Fin n → ℝ)) t =
         (K (u + -(t • uDir)) v - K u v) / (t : EReal) := by
     -- The packed direction only perturbs the first block, with the second block fixed at `v`.
     have huUpdate : u + -(t • uDir) = (fun i : Fin m => u i + -(t * uDir i)) := by
       funext i
       simp [Pi.add_apply, Pi.smul_apply]
-    simp [directionalDifferenceQuotientAt, packedKernel, huUpdate, Pi.add_apply, Pi.smul_apply]
+    simp [directionalDifferenceQuotientAt, bifunctionGraphFunction, huUpdate, Pi.add_apply, Pi.smul_apply]
   -- Both quotients are the same numerator, up to the outer negation.
   rw [hReflected, hPacked]
-  simp [div_eq_mul_inv, EReal.neg_mul]
+  simp [div_eq_mul_inv]
 
 /-- The positive first-slice basis direction is reflected to the negative packed basis direction. -/
 lemma reflectedFirstBasis_quotient_eq_neg_packedNegBasis
@@ -162,7 +158,7 @@ lemma reflectedFirstBasis_quotient_eq_neg_packedNegBasis
     (i : Fin m) (t : ℝ) :
     directionalDifferenceQuotientAt (fun x : Fin m → ℝ => -K (-x) v) (-u)
         (Pi.single i (1 : ℝ)) t =
-      -directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+      -directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
         (-(Pi.single (Fin.castAdd n i) (1 : ℝ) : Fin (m + n) → ℝ)) t := by
   classical
   have hdir :
@@ -188,7 +184,7 @@ lemma reflectedFirstBasis_quotient_eq_neg_packedNegBasis
                 have hval := congrArg Fin.val h
                 simp [Fin.natAdd, Fin.castAdd] at hval
                 omega
-              simp [Pi.single_apply, Pi.neg_apply, hne]
+              simp [Pi.neg_apply, hne]
       _ = -(Pi.single (Fin.castAdd n i) (1 : ℝ) : Fin (m + n) → ℝ) := by
             simpa using
               (Fin.append_castAdd_natAdd
@@ -207,7 +203,7 @@ lemma reflectedNegFirstBasis_quotient_eq_neg_packedBasis
     (i : Fin m) (t : ℝ) :
     directionalDifferenceQuotientAt (fun x : Fin m → ℝ => -K (-x) v) (-u)
         (-(Pi.single i (1 : ℝ) : Fin m → ℝ)) t =
-      -directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+      -directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
         (Pi.single (Fin.castAdd n i) (1 : ℝ)) t := by
   classical
   have hdir :
@@ -231,7 +227,7 @@ lemma reflectedNegFirstBasis_quotient_eq_neg_packedBasis
                 have hval := congrArg Fin.val h
                 simp [Fin.natAdd, Fin.castAdd] at hval
                 omega
-              simp [Pi.single_apply, hne]
+              simp [hne]
       _ = (Pi.single (Fin.castAdd n i) (1 : ℝ) : Fin (m + n) → ℝ) := by
             simpa using
               (Fin.append_castAdd_natAdd
@@ -247,14 +243,14 @@ lemma reflectedFirstSlice_quotient_eventuallyEq
     {m n : ℕ}
     {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
     (u : Fin m → ℝ) (v : Fin n → ℝ) (uDir : Fin m → ℝ)
-    (hDiff : is_differentiable_at (packedKernel K) (Fin.append u v))
+    (hDiff : is_differentiable_at (bifunctionGraphFunction K) (Fin.append u v))
     (huDir_ne : uDir ≠ 0) :
     Filter.EventuallyEq
       (nhdsWithin (0 : ℝ) (Set.Ioi 0))
       (fun t =>
         directionalDifferenceQuotientAt (fun x : Fin m → ℝ => -K (-x) v) (-u) uDir t)
       (fun t =>
-        -directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v)
+        -directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v)
           (Fin.append (-uDir) (0 : Fin n → ℝ)) t) := by
   have hnear : ∀ᶠ t in 𝓝[>] (0 : ℝ), K (u + t • (-uDir)) v ≠ (⊤ : EReal) ∧
         K (u + t • (-uDir)) v ≠ (⊥ : EReal) := by
@@ -270,7 +266,7 @@ lemma reflectedFirstSlice_quotient_eventuallyEq
       ext i
       simp [Pi.add_apply, Pi.smul_apply, sub_eq_add_neg]
     rw [hupdate]
-    simpa [packedKernel, Pi.add_apply, Pi.smul_apply, sub_eq_add_neg] using ht'
+    simpa [bifunctionGraphFunction, Pi.add_apply, Pi.smul_apply, sub_eq_add_neg] using ht'
   filter_upwards [hnear] with t ht
   have harg : -((-u) + t • uDir) = u + t • (-uDir) := by
     simp [add_comm]
@@ -290,7 +286,7 @@ private lemma unique_of_linear_upperDerivative {k : ℕ}
   constructor
   · apply (ERealConvex.directional_subdiff_spec f hf x hx _).1.mpr
     intro d
-    simp [h d, dotProductEquiv_apply_apply, dotProduct_comm]
+    simp [h d, dotProductEquiv_apply_apply]
   · intro w hw
     have hle := (ERealConvex.directional_subdiff_spec f hf x hx _).1.mp hw
     apply (dotProductEquiv ℝ (Fin k)).injective
@@ -310,7 +306,7 @@ lemma uniquePartials_of_packedDifferentiable
     {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
     {u : Fin m → ℝ} {v : Fin n → ℝ}
     (hK : ((∀ b, ConvexFunction (fun a => -K a b)) ∧ (∀ a, ConvexFunction (K a))))
-    (hDiff : is_differentiable_at (packedKernel K) (Fin.append u v)) :
+    (hDiff : is_differentiable_at (bifunctionGraphFunction K) (Fin.append u v)) :
     let grad : (Fin m → ℝ) × (Fin n → ℝ) :=
       packedGradientAt K u v
     (grad.1 ∈ firstSupergradients K u v ∧
@@ -320,13 +316,13 @@ lemma uniquePartials_of_packedDifferentiable
         ∀ vStar : Fin n → ℝ, vStar ∈ secondSubgradients K u v →
           vStar = grad.2) := by
   dsimp only [packedGradientAt]
-  let g := euclideanGradientAt (fun z => (packedKernel K z).toReal) (Fin.append u v)
+  let g := euclideanGradientAt (fun z => (bifunctionGraphFunction K z).toReal) (Fin.append u v)
   let gu : Fin m → ℝ := fun i => g (Fin.castAdd n i)
   let gv : Fin n → ℝ := fun j => g (Fin.natAdd m j)
   have hbase : K u v ≠ ⊤ ∧ K u v ≠ ⊥ := by
     simpa using mem_finite_domain_iff.mp (interior_subset hDiff.1)
   have hpacked (d : Fin (m + n) → ℝ) :
-      Tendsto (directionalDifferenceQuotientAt (packedKernel K) (Fin.append u v) d)
+      Tendsto (directionalDifferenceQuotientAt (bifunctionGraphFunction K) (Fin.append u v) d)
         (𝓝[>] (0 : ℝ)) (𝓝 ((g ⬝ᵥ d : ℝ) : EReal)) := by
     have hline := hDiff.2.hasFDerivAt.hasLineDerivAt d
     rw [fderiv_apply_eq_dot_euclideanGradientAt] at hline

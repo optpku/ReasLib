@@ -22,7 +22,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import Mathlib.Topology.UniformSpace.Ascoli
-import ReasLib.Probability.Process.PathSpace.WeakConvergence
+public import ReasLib.Probability.Process.PathSpace.WeakConvergence
+import all ReasLib.Topology.ContinuousMap.ArzelaAscoli
 
 /-!
 # Tightness and weak compactness of continuous path laws
@@ -44,7 +45,8 @@ given law is equivalent to weak convergence to that law.
 
 public section
 
-open Filter MeasureTheory ProbabilityTheory Set ContinuousMap
+open Filter MeasureTheory ProbabilityTheory Set
+open ContinuousMap hiding compactIntervalOscillation compactIntervalOscillation_le_of_forall
 open scoped ENNReal NNReal Topology
 
 noncomputable section
@@ -167,99 +169,6 @@ private lemma BrownianPathSpace.exists_evalZero_bound (K : Set BrownianPathSpace
   change |ω 0| ≤ R
   simpa [Metric.mem_closedBall, dist_eq_norm, Real.norm_eq_abs] using hωImage
 
-/-- Every compact subset of `NNReal` is contained in some interval
-`[0, N]`. -/
-private lemma BrownianPathSpace.exists_nat_Icc_superset {K : Set NNReal} (hK : IsCompact K) :
-    ∃ N : ℕ, K ⊆ Set.Icc (0 : NNReal) N := by
-  -- Proof comment: compact subsets of the ordered space `NNReal` are bounded above, so one
-  -- ceiling bound gives a single compact interval containing the whole set.
-  rcases hK.bddAbove with ⟨b, hb⟩
-  refine ⟨Nat.ceil (b : ℝ), ?_⟩
-  intro x hx
-  refine ⟨x.2, ?_⟩
-  change (x : ℝ) ≤ Nat.ceil (b : ℝ)
-  exact le_trans (by exact_mod_cast hb hx) (Nat.le_ceil (b : ℝ))
-
-/-- Consecutive points in the linear subdivision differ by exactly one
-mesh step. -/
-private lemma BrownianPathSpace.dist_mul_succ (k : ℕ) (step : NNReal) :
-    dist ((k : NNReal) * step) ((((k + 1 : ℕ) : NNReal) * step)) = step := by
-  -- Proof comment: swap the endpoints so the absolute value sees a nonnegative difference, then
-  -- simplify the arithmetic of one extra mesh step.
-  rw [dist_comm, NNReal.dist_eq, abs_of_nonneg]
-  · simp [Nat.cast_add, add_mul, one_mul]
-  · change 0 ≤ ((((k + 1 : ℕ) : NNReal) * step : NNReal) : ℝ) -
-        ((((k : NNReal) * step : NNReal) : ℝ))
-    simp [Nat.cast_add, add_mul, one_mul]
-
-/-- Every `t ∈ [0, N]` admits a finite subdivision from `0` to `t`
-whose successive mesh sizes are all `< δ`. -/
-private lemma BrownianPathSpace.exists_subdivision (N : ℕ) (t δ : NNReal)
-    (ht : t ∈ Set.Icc (0 : NNReal) N) (hδ : 0 < δ) :
-    ∃ m : ℕ, ∃ u : ℕ → Set.Icc (0 : NNReal) N,
-      (u 0 : NNReal) = 0 ∧
-      (u m : NNReal) = t ∧
-      ∀ k < m, dist (u k : NNReal) (u (k + 1) : NNReal) < δ := by
-  let n : ℕ := Nat.ceil ((t : ℝ) / δ)
-  let m : ℕ := n + 1
-  let step : NNReal := t / m
-  have hm_ne : (m : NNReal) ≠ 0 := by
-    dsimp [m]
-    exact_mod_cast Nat.succ_ne_zero n
-  have hm_mul_step : (m : NNReal) * step = t := by
-    -- Proof comment: the chosen mesh is the exact linear subdivision step `t / m`.
-    simpa [step, mul_comm] using (div_mul_cancel₀ t hm_ne)
-  have hcover : (t : ℝ) ≤ n * δ := by
-    have hdiv : (t : ℝ) / δ ≤ n := Nat.le_ceil ((t : ℝ) / δ)
-    exact (div_le_iff₀ (show 0 < (δ : ℝ) by exact hδ)).mp hdiv
-  have hstep_lt : step < δ := by
-    -- Proof comment: using one more segment than `Nat.ceil (t / δ)` forces the subdivision mesh
-    -- to be strictly smaller than `δ`.
-    change (t : ℝ) / (m : ℝ) < (δ : ℝ)
-    have hm_pos : 0 < (m : ℝ) := by
-      dsimp [m]
-      positivity
-    have hδreal : 0 < (δ : ℝ) := hδ
-    refine (div_lt_iff₀ hm_pos).2 ?_
-    have hmul_lt : (n : ℝ) * δ < (n + 1 : ℝ) * δ := by
-      have hnlt : (n : ℝ) < n + 1 := by
-        exact_mod_cast Nat.lt_succ_self n
-      exact mul_lt_mul_of_pos_right hnlt hδreal
-    exact (lt_of_le_of_lt hcover hmul_lt).trans_eq (by
-      simp [m, mul_comm])
-  let u : ℕ → Set.Icc (0 : NNReal) N := fun k ↦
-    ⟨(min k m : NNReal) * step, by
-      refine ⟨by positivity, ?_⟩
-      calc
-        (min k m : NNReal) * step ≤ (m : NNReal) * step := by
-          gcongr
-          exact_mod_cast Nat.min_le_right k m
-        _ = t := hm_mul_step
-        _ ≤ N := ht.2⟩
-  refine ⟨m, u, ?_, ?_, ?_⟩
-  · -- Proof comment: the subdivision starts at the left endpoint `0`.
-    simp [u]
-  · -- Proof comment: the final subdivision point lands exactly at `t`.
-    simp [u, hm_mul_step]
-  · -- Proof comment: consecutive subdivision points differ by exactly one mesh step.
-    intro k hk
-    have hdist_lt :
-        dist ((min k m : NNReal) * step) ((min (k + 1) m : NNReal) * step) < δ := by
-      have hkmin : min k m = k := Nat.min_eq_left (Nat.le_of_lt hk)
-      have hk1min : min (k + 1) m = k + 1 := Nat.min_eq_left (Nat.succ_le_of_lt hk)
-      have hkmin' : (min k m : NNReal) = k := by
-        exact_mod_cast hkmin
-      have hk1min' : (min (k + 1) m : NNReal) = k + 1 := by
-        exact_mod_cast hk1min
-      have hdist_eq : dist ((k : NNReal) * step) ((k + 1 : NNReal) * step) = step := by
-        simpa [Nat.cast_add, add_mul, one_mul] using BrownianPathSpace.dist_mul_succ k step
-      have hdist_min :
-          dist ((min k m : NNReal) * step) ((min (k + 1) m : NNReal) * step) = step := by
-        simpa [hkmin', hk1min'] using hdist_eq
-      rw [hdist_min]
-      exact hstep_lt
-    simpa [u] using hdist_lt
-
 /-- Bounded time-zero evaluations plus uniform equicontinuity on
 `[0, N]` imply bounded evaluations at each fixed `t ∈ [0, N]`. -/
 private lemma BrownianPathSpace.bounded_eval_of_equicontinuous
@@ -280,7 +189,7 @@ private lemma BrownianPathSpace.bounded_eval_of_equicontinuous
   have hδLt : (δ : ℝ) < δ₀ := by
     change δ₀ / 2 < δ₀
     nlinarith
-  rcases BrownianPathSpace.exists_subdivision N t δ ht hδPos with ⟨m, u, hu0, hum, huStep⟩
+  rcases NNReal.exists_subdivisionChain_zero_to N t δ ht hδPos with ⟨m, u, hu0, hum, huStep⟩
   -- Proof comment: a single time-zero bound and the common mesh bound telescope along the
   -- subdivision chain to control every `ω t`.
   have hImageSubset : ((fun ω : BrownianPathSpace ↦ ω t) '' A) ⊆ Metric.closedBall (0 : ℝ) (R + m) := by
@@ -392,11 +301,11 @@ private lemma BrownianPathSpace.isCompact_closure_dyadicControlSet (K0 : NNReal)
   · intro K hK
     exact hK
   · intro K hK
-    rcases BrownianPathSpace.exists_nat_Icc_superset hK with ⟨N, hKN⟩
+    rcases NNReal.exists_nat_Icc_superset_of_isCompact hK with ⟨N, hKN⟩
     have hEqIcc := BrownianPathSpace.dyadicControlSet_equicontinuous K0 δ hδ N
     exact (hEqIcc.mono hKN).equicontinuousOn
   · intro K hK x hx
-    rcases BrownianPathSpace.exists_nat_Icc_superset hK with ⟨N, hKN⟩
+    rcases NNReal.exists_nat_Icc_superset_of_isCompact hK with ⟨N, hKN⟩
     have hEqIcc := BrownianPathSpace.dyadicControlSet_equicontinuous K0 δ hδ N
     have hBound :=
       BrownianPathSpace.bounded_eval_of_equicontinuous
@@ -504,7 +413,7 @@ private lemma BrownianPathSpace.exists_compact_compl_le {ι : Type u}
   have htight : IsTightMeasureSet (Set.range fun i ↦ (P i : Measure BrownianPathSpace)) := by
     rw [← hViews]
     -- Local instance justification (noncanonical choice): The reverse Prokhorov theorem uses a complete metric, so choose one inducing the original compact-open topology for this application.
-    letI := TopologicalSpace.upgradeIsCompletelyMetrizable BrownianPathSpace
+    let := TopologicalSpace.upgradeIsCompletelyMetrizable BrownianPathSpace
     exact MeasureTheory.isTightMeasureSet_of_isCompact_closure (S := Set.range P) hCompact
   obtain ⟨K, hKCompact, hKBound⟩ :=
     (MeasureTheory.isTightMeasureSet_iff_exists_isCompact_measure_compl_le.mp htight) ε hε
@@ -674,51 +583,5 @@ theorem BrownianPathSpace.isCompact_closure_range_iff {ι : Type u}
     exact isCompact_closure_path_measure_family_of_controls P hInit hOsc
 
 namespace BrownianPathSpace
-
-/-- A cluster point of a sequence of path laws equals any law whose tuple marginals are the weak
-limits of the corresponding sequence of marginals. -/
-private theorem eq_of_mapClusterPt_of_marginal_tendsto
-    (P : ProbabilityMeasure BrownianPathSpace) (Pn : ℕ → ProbabilityMeasure BrownianPathSpace)
-    (hfd :
-      ∀ n : ℕ, ∀ times : Fin (n + 1) → NNReal,
-        Tendsto (fun k ↦ marginal (Pn k) times) atTop
-          (𝓝 (marginal P times)))
-    {Q : ProbabilityMeasure BrownianPathSpace} (hQ : MapClusterPt Q atTop Pn) :
-    Q = P := by
-  obtain ⟨ψ, hψmono, hψtendsto⟩ :=
-    hQ.tendsto_subseq
-  -- Compare the finite-dimensional marginals along the convergent subsequence and use uniqueness
-  -- of limits in the finite-dimensional target space.
-  refine ext_probabilityMeasure ?_
-  intro n times
-  have hQmarg :
-      Tendsto
-        (fun k ↦ marginal (Pn (ψ k)) times)
-        atTop
-        (𝓝 (marginal Q times)) :=
-    tendsto_marginal hψtendsto n times
-  have hPmarg :
-      Tendsto
-        (fun k ↦ marginal (Pn (ψ k)) times)
-        atTop
-        (𝓝 (marginal P times)) :=
-    (hfd n times).comp hψmono.tendsto_atTop
-  exact tendsto_nhds_unique hQmarg hPmarg
-
--- Proof sketch: weak convergence on `C([0, ∞), ℝ)` implies weak convergence of every finite-time
--- projection by continuity of the projection map, and Prokhorov yields tightness. Conversely,
--- tightness gives relative compactness, and the finite-dimensional marginals identify each
--- subsequential weak limit with the prescribed law.
-/-- A sequence of probability laws on `C([0, ∞), ℝ)` converges weakly to `P` if and only if it
-is tight and each finite-dimensional marginal converges weakly to the corresponding marginal
-of `P`. -/
-theorem tendsto_iff_marginal_tendsto_and_isTight
-    (P : ProbabilityMeasure BrownianPathSpace) (Pn : ℕ → ProbabilityMeasure BrownianPathSpace) :
-    ((∀ n : ℕ, ∀ times : Fin (n + 1) → NNReal,
-        Tendsto (fun k ↦ marginal (Pn k) times) atTop
-          (𝓝 (marginal P times))) ∧
-      IsTightMeasureSet (Set.range fun n ↦ (Pn n : Measure BrownianPathSpace))) ↔
-        Tendsto Pn atTop (𝓝 P) :=
-  tendsto_iff_marginals_tendsto_and_tight P Pn
 
 end BrownianPathSpace

@@ -520,7 +520,7 @@ private lemma deTurckPrincipalCometricTerm_sub (g₀ g₁ : SmoothRiemannianMetr
 
 omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
-private lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
+protected lemma Internal.rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =
       oneMinusConnLapSmooth (I := I) g₀ 0 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
@@ -774,7 +774,7 @@ theorem deTurckPrincipalCometricTerm_realize_Hs_norm_succ_le [Nonempty M]
         have hih := ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)
           (by obtain ⟨p, hp⟩ := hSfam;
               exact ⟨p + 1, by rw [hp, oneMinusConnLapSmoothIter_succ]⟩)
-        have hcommΔ := rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
+        have hcommΔ := Internal.rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
         have hA3Δ := ccTensorToHs_add_two_mul_norm_eq_oneMinusIter (I := I) (M := M) g₀ i 1
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)
         have hprinc : ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((i : ℕ) : ℝ)

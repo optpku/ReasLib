@@ -46,7 +46,7 @@ lemma directionalDifferenceQuotientAt_monotoneOn {n : ℕ}
   have hl0 : 0 < l := by simpa using hl
   have hm0 : 0 < m := by simpa using hm
   by_cases hEq : l = m
-  · simpa [hEq]
+  · simp [hEq]
   · have hlt : l < m := lt_of_le_of_ne hlm hEq
     have hratio_nonneg : 0 ≤ l / m := by positivity
     have hratio_le_one : l / m ≤ 1 := (div_le_one hm0).2 hlm
@@ -230,7 +230,7 @@ lemma upperDirectionalDerivativeAt_posHom {n : ℕ}
     have hQc_nonempty :
         ((Set.Ioi (0 : ℝ)).image fun t : ℝ => directionalDifferenceQuotientAt f x (c • z) t).Nonempty := by
       refine ⟨directionalDifferenceQuotientAt f x (c • z) 1, ?_⟩
-      exact ⟨1, by simpa, rfl⟩
+      exact ⟨1, by simp, rfl⟩
     -- Compare the derivative with each quotient at the rescaled step `c * t`.
     change ((c : ℝ) : EReal) * D z ≤ upperDirectionalDerivativeAt f x (c • z)
     rw [upperDirectionalDerivativeAt_eq_sInf_of_monotoneOn f x (c • z) hmono_cz]
@@ -479,7 +479,7 @@ theorem upperDirectionalDerivativeAt_convex {n : ℕ}
       exact epigraph_mem_of_le_aux (S := (Set.univ : Set (Fin n → ℝ)))
         (x := (1 - b) • p.1 + b • q.1) (μ := (1 - b) * p.2 + b * q.2) (by simp) hmix
     convert hmem using 1
-    ext <;> simp [haeq, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+    ext <;> simp [haeq, smul_eq_mul, mul_comm]
   exact hconvEpigraph
 
 /-- At a finite base point of an epigraph-convex function, the upper directional derivative
@@ -496,7 +496,7 @@ theorem neg_upperDirectionalDerivativeAt_neg_le {n : ℕ}
   have hDneg_lt :
       D (-y) < ((-μ : ℝ) : EReal) := by
     by_cases htop : D (-y) = (⊤ : EReal)
-    · simpa [D, htop] using hμneg
+    · simp [D, htop] at hμneg
     · by_cases hbot : D (-y) = (⊥ : EReal)
       · simpa [D, hbot] using (EReal.bot_lt_coe (-μ))
       · have hμneg' :

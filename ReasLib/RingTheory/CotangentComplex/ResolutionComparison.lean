@@ -34,8 +34,6 @@ noncomputable section
 
 universe u q
 
-set_option backward.privateInPublic true
-
 namespace Algebra.CotangentComplex
 
 variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]

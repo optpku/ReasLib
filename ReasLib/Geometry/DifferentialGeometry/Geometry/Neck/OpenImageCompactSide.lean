@@ -20,12 +20,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology.SphereSeparation
 
-private theorem compactSide_cast
-    {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
-    (h ▸ d).compactSide = d.compactSide := by
-  cases h
-  rfl
-
 theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -71,7 +65,7 @@ theorem exists_spatial_neck_open_image_side_exclusion_tolerance :
     funext q
     exact (hmap _ (hzero q)).symm
   let e' : SphereSides (range (fun q : Sphere 2 => out.map (q,0))) := hs ▸ e
-  have he' : e'.compactSide = F '' d.compactSide := (compactSide_cast hs e).trans he
+  have he' : e'.compactSide = F '' d.compactSide := (Internal.compactSide_cast hs e).trans he
   apply hexclude eps heps U (g.restrictOpen U) ⟨p,hp⟩ out e'
   intro x hx
   obtain ⟨y,_,hy⟩ := he' ▸ hx

@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -105,13 +104,6 @@ theorem AllChartsInteriorSupport.mul_right
     funext x; ring
   rw [h_comm]
   exact AllChartsInteriorSupport.mul_left (n := n) (M := M) u hv
-
-theorem AllChartsInteriorSupport.mul
-    {u v : M → ℝ}
-    (hu : AllChartsInteriorSupport (n := n) (M := M) u)
-    :
-    AllChartsInteriorSupport (n := n) (M := M) (fun x => u x * v x) :=
-  AllChartsInteriorSupport.mul_left (n := n) (M := M) v hu
 
 theorem chartPushed_mul_norm_le_uMax_chartPushed
     (α : M) {u v : M → ℝ} {uMax : ℝ}
@@ -310,16 +302,6 @@ private lemma pou_mul_subset_chart_source_local
   exact h1.trans (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I_hs M β)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-private lemma contDiffOn_chartSmoothExt_local_formula
-    (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f) :
-    ContDiffOn ℝ ∞
-        (fun y : EuclideanSpace ℝ (Fin n) => f ((extChartAt I_hs α).symm y))
-        (extChartAt I_hs α).target := by
-  classical
-  exact DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE_contDiffOn
-    (I := I_hs) α hf
-
-omit [T2Space M] [SigmaCompactSpace M] in
 private lemma contDiffAt_chartSmoothExt_local_of_mem_interior_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f)
     {y : EuclideanSpace ℝ (Fin n)}
@@ -332,7 +314,7 @@ private lemma contDiffAt_chartSmoothExt_local_of_mem_interior_target
     apply DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
     exact chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α
   have hy_target : y ∈ (extChartAt I_hs α).target := hy.1
-  have hContDiffOn := contDiffOn_chartSmoothExt_local_formula (n := n) (M := M) α hf
+  have hContDiffOn := Internal.contDiffOn_chartSmoothExt_formula (n := n) (M := M) α hf
   have h_within : ContDiffWithinAt ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin n) => f ((extChartAt I_hs α).symm y))
       (extChartAt I_hs α).target y := hContDiffOn y hy_target

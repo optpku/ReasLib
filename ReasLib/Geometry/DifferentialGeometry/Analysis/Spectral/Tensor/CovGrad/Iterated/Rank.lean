@@ -1,6 +1,12 @@
 /-
 Integration reference: https://github.com/qinz1yang/differential-geometry
 Project repository: https://github.com/optpku/ReasLib
+
+The estimate for iterated covariant derivatives of a negated tensor comes from
+RiemannFirstOrderBounds.lean.
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
@@ -37,6 +43,20 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
+
+omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
+protected lemma Internal.riemannianFiberNormSq_iteratedCovGrad_neg
+    (g : SmoothRiemannianMetric I M) (r s i : ℕ)
+    (Φ : SmoothCcTensor g r s) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
+        ((iteratedCovGrad (I := I) g r s i (-Φ)).toSection x) =
+      riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
+        ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
+  rw [iteratedCovGrad_neg]
+  change riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
+      (-((iteratedCovGrad (I := I) g r s i Φ).toSection x)) = _
+  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg (I := I) (M := M) g r (s + i) x _
 
 def castCcTensorRank (g : SmoothRiemannianMetric I M) (r : ℕ) {a b : ℕ} (h : a = b)
     (W : SmoothCcTensor g r a) : SmoothCcTensor g r b :=

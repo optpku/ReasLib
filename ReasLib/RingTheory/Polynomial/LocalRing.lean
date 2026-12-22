@@ -148,7 +148,7 @@ theorem finrank_rangeSubmodule_eq_finrank_of_injective
           (RingHom.rangeSubmodule (𝕜 := 𝕜) (A := A) (B := B) f σ_f hf) =
         @Module.finrank 𝕜 A _ _ instAσ := by
     -- Local instance justification (proof-local temporary data): use the twisted module only for the linear-map construction.
-    letI : Module 𝕜 A := instAσ
+    let : Module 𝕜 A := instAσ
     let fL : A →ₗ[𝕜] B :=
       { toFun := f
         map_add' := by
@@ -408,13 +408,13 @@ lemma prop2_4_natDegree_eq
       simp [P₂m]
     exact (Ideal.span_singleton_eq_span_singleton).2 hassoc
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) :=
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) :=
     (Polynomial.Monic.finite_quotient (R := 𝕜) (g := P₁m) hP₁m_monic)
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) :=
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) :=
     (Polynomial.Monic.finite_quotient (R := 𝕜) (g := P₂m) hP₂m_monic)
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁} : Set (Polynomial 𝕜))) := by
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁} : Set (Polynomial 𝕜))) := by
     let e :
         (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) ≃ₐ[𝕜]
           (Polynomial 𝕜 ⧸ Ideal.span ({P₁} : Set (Polynomial 𝕜))) :=
@@ -425,7 +425,7 @@ lemma prop2_4_natDegree_eq
       (M := Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜)))
       (N := Polynomial 𝕜 ⧸ Ideal.span ({P₁} : Set (Polynomial 𝕜))) e.toLinearEquiv
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂} : Set (Polynomial 𝕜))) := by
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂} : Set (Polynomial 𝕜))) := by
     let e :
         (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) ≃ₐ[𝕜]
           (Polynomial 𝕜 ⧸ Ideal.span ({P₂} : Set (Polynomial 𝕜))) :=
@@ -867,8 +867,6 @@ lemma prop2_5_injective_quotientMap_pow
   have hEq :
       Ideal.Quotient.mk (Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) (fX p) =
         Ideal.Quotient.mk (Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) (fX q) := by
-    change Ideal.Quotient.mk (Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) (fX p) =
-      Ideal.Quotient.mk (Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) (fX q)
     exact hxy
   have hmem₂ :
       fX p - fX q ∈ (Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜)) : Ideal (Polynomial 𝕜)) :=
@@ -953,13 +951,13 @@ lemma prop2_5_exists_ringEquiv_of_isCoprime
       simp [P₂m]
     exact (Ideal.span_singleton_eq_span_singleton).2 hassoc
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) :=
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) :=
     (Polynomial.Monic.finite_quotient (R := 𝕜) (g := P₁m) hP₁m_monic)
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) :=
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) :=
     (Polynomial.Monic.finite_quotient (R := 𝕜) (g := P₂m) hP₂m_monic)
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁ ^ n} : Set (Polynomial 𝕜))) := by
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₁ ^ n} : Set (Polynomial 𝕜))) := by
     let e :
         (Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜))) ≃ₐ[𝕜]
           (Polynomial 𝕜 ⧸ Ideal.span ({P₁ ^ n} : Set (Polynomial 𝕜))) :=
@@ -970,7 +968,7 @@ lemma prop2_5_exists_ringEquiv_of_isCoprime
       (M := Polynomial 𝕜 ⧸ Ideal.span ({P₁m} : Set (Polynomial 𝕜)))
       (N := Polynomial 𝕜 ⧸ Ideal.span ({P₁ ^ n} : Set (Polynomial 𝕜))) e.toLinearEquiv
   -- Local instance justification (proof-local temporary data): transport finite-dimensionality across a quotient equivalence for this proof.
-  haveI : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) := by
+  have : FiniteDimensional 𝕜 (Polynomial 𝕜 ⧸ Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) := by
     let e :
         (Polynomial 𝕜 ⧸ Ideal.span ({P₂m} : Set (Polynomial 𝕜))) ≃ₐ[𝕜]
           (Polynomial 𝕜 ⧸ Ideal.span ({P₂ ^ n} : Set (Polynomial 𝕜))) :=

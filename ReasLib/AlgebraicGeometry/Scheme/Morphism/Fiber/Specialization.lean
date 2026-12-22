@@ -141,7 +141,7 @@ theorem pointImage_spec {R : Type u} [CommRing R] [IsDomain R]
     (f : X ⟶ Spec (CommRingCat.of R)) (z : f.genericFiber) :
     ((f.pointImage z).support : Set X) =
       closure (Set.range (PointClosure.ι z ≫ f.genericFiberι)) := by
-  letI := fiberι_quasiCompact_of_isAffine f
+  let := fiberι_quasiCompact_of_isAffine f
     (genericPoint (Spec (CommRingCat.of R)))
   simpa only [pointImage] using
     (Scheme.Hom.support_ker (PointClosure.ι z ≫ f.genericFiberι))

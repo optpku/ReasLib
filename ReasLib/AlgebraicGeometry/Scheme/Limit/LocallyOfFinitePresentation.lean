@@ -93,13 +93,13 @@ theorem baseChange_mem {T T' : Scheme.{u}} (f : T' ⟶ T) [IsAffineHom f]
     locallyFinitePresentationProperty T' ((Over.pullback f).obj W) := by
   -- Local instance justification (proof-local temporary data): unpack the supplied
   -- quasi-compactness hypothesis only for this base-change proof.
-  haveI : CompactSpace W.left.carrier := hW.1
+  have : CompactSpace W.left.carrier := hW.1
   -- Local instance justification (proof-local temporary data): unpack the supplied
   -- quasi-separatedness hypothesis only for this base-change proof.
-  haveI : QuasiSeparatedSpace W.left.carrier := hW.2.1
+  have : QuasiSeparatedSpace W.left.carrier := hW.2.1
   -- Local instance justification (proof-local temporary data): unpack the supplied local
   -- finite-presentation hypothesis only for this base-change proof.
-  haveI : LocallyOfFinitePresentation W.hom := hW.2.2
+  have : LocallyOfFinitePresentation W.hom := hW.2.2
   change CompactSpace (pullback W.hom f).carrier ∧
     QuasiSeparatedSpace (pullback W.hom f).carrier ∧
       LocallyOfFinitePresentation (pullback.snd W.hom f)
@@ -372,7 +372,7 @@ noncomputable def pseudofunctor
     { map_obj := fun {X Y} {M} hM f ↦ by
         -- Local instance justification (proof-local temporary data): install the supplied
         -- affine-transition proof at the arrow represented by this locally discrete morphism.
-        letI : IsAffineHom (D.map (homOfLE (leOfHom f.as))) := hD _
+        let : IsAffineHom (D.map (homOfLE (leOfHom f.as))) := hD _
         change locallyFinitePresentationProperty (D.obj (show OrderDual I from Y.as))
           ((Over.pullback (D.map (homOfLE (leOfHom f.as)))).obj M)
         exact baseChange_mem (D.map (homOfLE (leOfHom f.as))) M hM }

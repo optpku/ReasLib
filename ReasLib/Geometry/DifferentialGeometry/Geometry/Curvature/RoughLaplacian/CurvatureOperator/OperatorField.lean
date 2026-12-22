@@ -17,7 +17,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -485,13 +484,6 @@ theorem exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (g : SmoothRiemanni
       rw [operatorFieldApplication_toSection (I := I) (M := M) g (m + 1) (m + 1) _ W]
       rw [pureRGenuineEndoFib_eq_comp (I := I) (M := M) g m W x]
       rfl
-
-theorem exists_pureRGenuineDiffOp_base_operatorFieldApply (g : SmoothRiemannianMetric I M) :
-    ∃ Φ₀ : ∀ r : ℕ, SmoothCcTensor g (r + 0) (r + 0),
-      ∀ (r : ℕ) (W : SmoothCcTensor g 0 r),
-        pureRGenuineDiffOp (I := I) (M := M) g 0 r W =
-          operatorFieldApply (I := I) (M := M) g (r + 0) (r + 0) (Φ₀ r) W :=
-  exists_baseOperatorField_apply_eq_pureRGenuineDiffOp (I := I) (M := M) g
 
 theorem exists_proportional_pureRGenuineDiffOp_highOrder (g : SmoothRiemannianMetric I M) :
     ∃ kappaHigh : ℕ → ℕ → ℝ, (∀ p r, 0 ≤ kappaHigh p r) ∧

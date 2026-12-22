@@ -266,8 +266,8 @@ def addGrpObj : AddGrpObj (carrier R M) where
 /-- The internalized additive group is commutative. -/
 theorem isCommAddMonObj :
     @IsCommAddMonObj (Sheaf J (Type w)) _ _ _ (carrier R M) (addMonObj R M) := by
-  letI : BraidedCategory (Sheaf J (Type w)) := InternalRing.sheafBraidedCategory J
-  letI := addMonObj R M
+  let : BraidedCategory (Sheaf J (Type w)) := InternalRing.sheafBraidedCategory J
+  let := addMonObj R M
   refine ⟨?_⟩
   ext U x
   change x.2 + x.1 = x.1 + x.2

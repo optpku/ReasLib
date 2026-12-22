@@ -92,12 +92,12 @@ theorem mem_successEvent_iff_all_active
     have hterminal :
         attempt.activeAt ⟨K, Nat.lt_succ_iff.mpr (Nat.le_refl K)⟩ omega := by
       change attempt.activeAt (Fin.last K) omega at hsuccess
-      convert hsuccess using 1 <;> apply Fin.ext <;> rfl
+      convert hsuccess using 1; apply Fin.ext; rfl
     exact attempt.activeAt_of_le omega j K hj (Nat.le_refl K) hterminal
   · intro hall
     have hterminal := hall K (Nat.le_refl K)
     change attempt.activeAt (Fin.last K) omega
-    convert hterminal using 1 <;> apply Fin.ext <;> rfl
+    convert hterminal using 1; apply Fin.ext; rfl
 
 /-- A finite stopped base attempt succeeds exactly when every
 computed endpoint from iteration `1` through `K` remains in `X`. -/
@@ -111,10 +111,10 @@ theorem mem_successEvent_iff_points_mem
     have hall := (attempt.mem_successEvent_iff_all_active omega).mp hsuccess
     have hprevious : attempt.activeAt k.castSucc omega := by
       have h := hall k.1 (Nat.le_of_lt k.isLt)
-      convert h using 1 <;> apply Fin.ext <;> rfl
+      convert h using 1; apply Fin.ext; rfl
     have hnext : attempt.activeAt k.succ omega := by
       have h := hall (k.1 + 1) k.isLt
-      convert h using 1 <;> apply Fin.ext <;> rfl
+      convert h using 1; apply Fin.ext; rfl
     have hmembership := ((attempt.activeAt_succ_iff k omega).mp hnext).2
     rw [attempt.point_succ_of_active k omega hprevious]
     exact hmembership
@@ -149,7 +149,7 @@ theorem not_mem_successEvent_iff_exists_active_exit
       change ¬ attempt.activeAt (Fin.last K) omega at hfailure
       intro hterminal
       apply hfailure
-      convert hterminal using 1 <;> apply Fin.ext <;> rfl
+      convert hterminal using 1; apply Fin.ext; rfl
     have hexitBefore (j : ℕ) (hj : j ≤ K)
         (hinactive : ¬ attempt.activeAt ⟨j, Nat.lt_succ_iff.mpr hj⟩ omega) :
         ∃ k : Fin K, k.1 < j ∧ attempt.activeAt k.castSucc omega ∧
@@ -162,7 +162,7 @@ theorem not_mem_successEvent_iff_exists_active_exit
               attempt.activeAt ⟨j, Nat.lt_succ_of_lt hjlt⟩ omega
           · let k : Fin K := ⟨j, hjlt⟩
             refine ⟨k, Nat.lt_succ_self j, ?_, ?_⟩
-            · convert hprevious using 1 <;> apply Fin.ext <;> rfl
+            · convert hprevious using 1; apply Fin.ext; rfl
             · have hidx :
                   (⟨j + 1, Nat.lt_succ_iff.mpr hj⟩ : Fin (K + 1)) = k.succ := by
                 apply Fin.ext
@@ -320,7 +320,7 @@ theorem exists_inactiveEndpoint_of_not_mem_successEvent
   · subst K
     have hsuccess : omega ∈ attempt.successEvent := by
       change attempt.activeAt (Fin.last 0) omega
-      convert attempt.activeAt_zero omega using 1 <;> apply Fin.ext <;> rfl
+      convert attempt.activeAt_zero omega using 1; apply Fin.ext; rfl
     exact (hfailure hsuccess).elim
   · have hKpos : 1 ≤ K := Nat.one_le_iff_ne_zero.mpr hK
     have hterminal :

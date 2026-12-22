@@ -517,7 +517,7 @@ private theorem simplex_weighted_inner_le_supportFunction
     ∑ i : Fin m, theta.weights i * inner ℝ (a i) y ≤
       (support_function_primal (Set.range a) y).toReal := by
   have hweights_total : ∑ i : Fin m, theta.weights i = 1 := by
-    simpa [Finsupp.sum_fintype] using theta.total
+    simp
   have hcoord (i : Fin m) : inner ℝ (a i) y ≤ (support_function_primal (Set.range a) y).toReal := by
     -- Each row inner product is one element of the finite set whose supremum defines the support.
     rw [support_function_primal_range_toReal_eq_sSup_inner (a := a) (x := y)]

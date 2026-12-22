@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Basic
 import Mathlib.Data.Nat.Choose.Sum
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Resolvent.Diagonal
 
 noncomputable section
 
@@ -17,22 +18,6 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace HeatEquation
-
-private lemma one_add_pow_mul_resolvent_pow_cancel
-    (r lam x : ℝ) (k : ℕ) (h : r * (1 + lam) = 1) :
-    (1 + lam) ^ k * x * r ^ k = x := by
-  rw [mul_right_comm, ← mul_pow, mul_comm (1 + lam), h, one_pow, one_mul]
-
-private theorem map_eq_of_hilbertBasis_diagonal
-    {ι X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
-    (b : HilbertBasis ι ℝ X) (T : X →L[ℝ] X) (d : ι → ℝ) (u v : X)
-    (hbasis : ∀ i, T (b i) = d i • b i)
-    (hcoeff : ∀ i, (b.repr v) i * d i = (b.repr u) i) :
-    T v = u := by
-  have hmap : HasSum (fun i => (b.repr v) i • T (b i)) (T v) := by
-    simpa only [map_smul] using (b.hasSum_repr v).mapL T
-  simp_rw [hbasis, smul_smul, hcoeff] at hmap
-  exact hmap.unique (b.hasSum_repr u)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -118,14 +103,14 @@ theorem exists_resolventL2_pow_preimage_of_weighted_coeff_summable
     intro i
     have hv_repr : b.repr v = ⟨c, hc_mem⟩ := LinearIsometryEquiv.apply_symm_apply _ _
     exact congrArg (fun w => w i) hv_repr
-  refine ⟨v, map_eq_of_hilbertBasis_diagonal b
+  refine ⟨v, Spectral.Internal.map_eq_of_hilbertBasis_diagonal b
     (resolventL2 g ^ k) (fun i => i.1.val ^ k) u v
     (resolventL2_pow_apply_basis (I := I) (M := M) g k) ?_⟩
   intro i
   calc
     (b.repr v) i * i.1.val ^ k = c i * i.1.val ^ k :=
       congrArg (fun z => z * i.1.val ^ k) (hv_coeff i)
-    _ = (b.repr u) i := one_add_pow_mul_resolvent_pow_cancel i.1.val
+    _ = (b.repr u) i := Spectral.Internal.one_add_pow_mul_resolvent_pow_cancel i.1.val
       (EigenIdx.lambda (I := I) (M := M) i) ((b.repr u) i) k
       (resolventEigenvalue_mul_one_add_laplacianEigenvalue (I := I) (M := M) g i)
 
@@ -214,7 +199,7 @@ private lemma resolventL2_pow_oneMinusLapHeat_basis
   rw [smul_smul]
   have h_inv : i.1.val * (1 + lam) = 1 :=
     resolventEigenvalue_mul_one_add_laplacianEigenvalue (I := I) (M := M) g i
-  rw [one_add_pow_mul_resolvent_pow_cancel _ _ _ _ h_inv]
+  rw [Spectral.Internal.one_add_pow_mul_resolvent_pow_cancel _ _ _ _ h_inv]
   exact (heatSemigroup_apply_basis g ht.le i).symm
 
 theorem resolventL2_pow_oneMinusLapHeat_apply

@@ -638,7 +638,7 @@ theorem Skeleton.ae_tendsto
   case he₂Adapted =>
     intro n
     unfold e₂ e₂₁ e₂₂
-    simp [subsequence, shift]
+    simp
     simp_rw [←sum_add_distrib, ←smul_add]
     apply Finset.measurable_sum
     intro i hi

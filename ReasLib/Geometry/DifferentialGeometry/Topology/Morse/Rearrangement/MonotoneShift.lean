@@ -286,11 +286,6 @@ theorem chartHessianAt_sub {g h : E → ℝ} {x : E} (hg : ContDiffAt ℝ 2 g x)
   ext v
   simp [sub_eq_add_neg]
 
-theorem chartHessianAt_comp_of_fderiv_eq_zero {g : E → ℝ} {ρ : ℝ → ℝ} {x : E}
-    (hg : ContDiffAt ℝ 2 g x) (hρ : ContDiffAt ℝ 2 ρ (g x)) (h0 : fderiv ℝ g x = 0) :
-    DifferentialGeometry.Topology.Morse.chartHessianAt (ρ ∘ g) x = deriv ρ (g x) • DifferentialGeometry.Topology.Morse.chartHessianAt g x :=
-  DifferentialGeometry.Topology.Morse.chartHessianAt_scalar_comp_of_fderiv_eq_zero hg hρ h0
-
 end Hessian
 
 section Congr
@@ -385,7 +380,7 @@ theorem hessianAt_comp {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) {
     hessianAt I (ρ ∘ g) p = deriv ρ (g p) • hessianAt I g p := by
   rw [hessianAt_eq, hessianAt_eq, chartRep_comp]
   have h0 := (isCriticalPointAt_iff_chart hg (mem_extChartAt_source p)).1 hp
-  rw [chartHessianAt_comp_of_fderiv_eq_zero
+  rw [DifferentialGeometry.Topology.Morse.chartHessianAt_scalar_comp_of_fderiv_eq_zero
     ((contDiffAt_chartRep hg (mem_extChartAt_target p)).of_le two_le_infty)
     (hρ.contDiffAt.of_le two_le_infty) h0, chartRep_apply_self]
 

@@ -33,7 +33,7 @@ theorem strongLimitingSubdifferentialAt_eq_weakStarLimitingSubdifferentialAt_of_
     strongLimitingSubdifferentialAt f x = weakStarLimitingSubdifferentialAt f x := by
   apply Subset.antisymm (strongLimitingSubdifferentialAt_subset_weakStarLimitingSubdifferentialAt f x)
   rintro p ⟨u,hu,hfu,q,hq,hm⟩
-  letI : FiniteDimensional ℝ (WeakDual ℝ E) :=
+  let : FiniteDimensional ℝ (WeakDual ℝ E) :=
     FiniteDimensional.of_injective (WeakDual.toStrongDual.toLinearMap)
       WeakDual.toStrongDual.injective
   have hc : Continuous (WeakDual.toStrongDual (𝕜 := ℝ) (E := E)) :=

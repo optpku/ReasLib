@@ -182,15 +182,15 @@ theorem tower_source_of_le_comap (I : Ideal R) (J : Ideal S)
     letI : Module (R ⧸ I) (M ⧸ (J • (⊤ : Submodule S M))) :=
       Module.compHom _ (algebraMap (R ⧸ I) (S ⧸ J))
     IsScalarTower R (R ⧸ I) (M ⧸ (J • (⊤ : Submodule S M))) := by
-  letI : Algebra (R ⧸ I) (S ⧸ J) :=
+  let : Algebra (R ⧸ I) (S ⧸ J) :=
     Ideal.Quotient.algebraQuotientOfLEComap hIJ
   let quotientModule : Module (S ⧸ J) (M ⧸ (J • (⊤ : Submodule S M))) :=
     inferInstance
-  letI : Module (S ⧸ J) (M ⧸ (J • (⊤ : Submodule S M))) := quotientModule
-  letI : SMul (S ⧸ J) (M ⧸ (J • (⊤ : Submodule S M))) := quotientModule.toSMul
+  let : Module (S ⧸ J) (M ⧸ (J • (⊤ : Submodule S M))) := quotientModule
+  let : SMul (S ⧸ J) (M ⧸ (J • (⊤ : Submodule S M))) := quotientModule.toSMul
   let sourceModule : Module (R ⧸ I) (M ⧸ (J • (⊤ : Submodule S M))) :=
     Module.compHom _ (algebraMap (R ⧸ I) (S ⧸ J))
-  letI : Module (R ⧸ I) (M ⧸ (J • (⊤ : Submodule S M))) := sourceModule
+  let : Module (R ⧸ I) (M ⧸ (J • (⊤ : Submodule S M))) := sourceModule
   refine IsScalarTower.of_algebraMap_smul ?_
   intro r x
   refine Submodule.Quotient.induction_on (J • (⊤ : Submodule S M)) x ?_

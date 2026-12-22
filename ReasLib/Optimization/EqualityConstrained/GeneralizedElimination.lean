@@ -11,6 +11,7 @@ module
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.Filter.Extr
+import ReasLib.LinearAlgebra.Matrix.Euclidean.Adjoint
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Const
@@ -295,28 +296,6 @@ theorem eliminatedBasicJacobian_eq
         (EuclideanSpace.basisFun (Fin m) ℝ).toBasis (fderiv ℝ M.phiBar wN).toLinearMap :=
   rfl
 
-/-- Pairing against `Aᵀ g` is the same as pairing
-`g` against `A v`. -/
-private lemma inner_toEuclideanLin_transpose_apply
-    {p q : ℕ}
-    (A : Matrix (Fin p) (Fin q) ℝ)
-    (g : EuclideanSpace ℝ (Fin p))
-    (v : EuclideanSpace ℝ (Fin q)) :
-    inner ℝ (Matrix.toEuclideanLin A.transpose g) v =
-      inner ℝ g (Matrix.toEuclideanLin A v) := by
-  have hadj : LinearMap.adjoint (Matrix.toEuclideanLin A.transpose) = Matrix.toEuclideanLin A := by
-    simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using
-      (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := A.transpose)).symm
-  -- Move the transpose action across the inner product via the adjoint.
-  calc
-    inner ℝ (Matrix.toEuclideanLin A.transpose g) v =
-        inner ℝ g (LinearMap.adjoint (Matrix.toEuclideanLin A.transpose) v) := by
-            symm
-            simpa using
-              (LinearMap.adjoint_inner_right (Matrix.toEuclideanLin A.transpose) g v)
-    _ = inner ℝ g (Matrix.toEuclideanLin A v) := by
-          rw [hadj]
-
 /-- The eliminated basic Jacobian matrix acts by
 the derivative of `phiBar`. -/
 lemma eliminatedBasicJacobian_apply
@@ -568,8 +547,7 @@ lemma reducedGradient_eq_nonbasicGradient_add_basicContribution
                 inner ℝ
                   (Matrix.toEuclideanLin M.basicBlock.transpose (gradient f (M.graphPoint wN)))
                   (fderiv ℝ M.phiBar wN v) := by
-                    symm
-                    exact inner_toEuclideanLin_transpose_apply
+                    exact Matrix.inner_matrix_action_eq_inner_transpose_action
                       M.basicBlock
                       (gradient f (M.graphPoint wN))
                       (fderiv ℝ M.phiBar wN v)
@@ -582,14 +560,12 @@ lemma reducedGradient_eq_nonbasicGradient_add_basicContribution
                     (Matrix.toEuclideanLin M.basicBlock.transpose
                       (gradient f (M.graphPoint wN))))
                   v := by
-                    symm
-                    exact inner_toEuclideanLin_transpose_apply
+                    exact Matrix.inner_matrix_action_eq_inner_transpose_action
                       (M.eliminatedBasicJacobian wN)
                       (Matrix.toEuclideanLin M.basicBlock.transpose
                         (gradient f (M.graphPoint wN)))
                       v
-          · symm
-            exact inner_toEuclideanLin_transpose_apply
+          · exact Matrix.inner_matrix_action_eq_inner_transpose_action
               M.nonbasicBlock
               (gradient f (M.graphPoint wN))
               v

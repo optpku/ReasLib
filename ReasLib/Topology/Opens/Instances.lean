@@ -34,12 +34,6 @@ universe u
 
 namespace TopologicalSpace
 
-/-- Inverse image of open subsets preserves finite limits. -/
-instance Opens.map_preservesFiniteLimits {X Y : TopCat.{u}} (f : X ⟶ Y) :
-    PreservesFiniteLimits (Opens.map f) :=
-  inferInstanceAs
-    (PreservesFiniteLimits (OrderHom.ofClass f.frameHom).toFunctor)
-
 /-- The slice over an open has a terminal object, represented by the identity of that open. -/
 instance Opens.instHasTerminalOver
     (X : Type u) [TopologicalSpace X] (U : Opens X) :

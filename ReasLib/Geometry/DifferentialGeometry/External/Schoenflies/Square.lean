@@ -167,6 +167,9 @@ def closedSquare (c : Plane) (r : ℝ) : Set Plane := {x | supDist x c ≤ r}
 /-- The open axis-parallel square of radius `r` about `c`. -/
 def openSquare (c : Plane) (r : ℝ) : Set Plane := {x | supDist x c < r}
 
+theorem openSquare_subset_closedSquare (c : Plane) (r : ℝ) :
+    openSquare c r ⊆ closedSquare c r := fun x hx => show supDist x c ≤ r from le_of_lt hx
+
 theorem closedSquare_eq_inter (c : Plane) (r : ℝ) :
     closedSquare c r =
       ({x : Plane | c 0 - r ≤ x 0} ∩ {x : Plane | x 0 ≤ c 0 + r}) ∩

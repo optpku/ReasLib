@@ -407,6 +407,40 @@ theorem successor_rawEstimate_eq_of_active
   simpa only [z] using
     (activeTransition_rawEstimate h oracle params Q B b X k.1 z)
 
+/-- For every horizon, the base SPIDER schedule rounds the inner batch up so that
+the product of the base error-step weight and the moment recursion coefficient is
+at most one half. -/
+lemma baseScheduleErrorStepCoefficient_le_half
+    (h : EqualityConstrained.Regularity f c)
+    (oracle : EqualityConstrained.StochasticOracle f h.region ν)
+    (params : LALM.Parameters h x₀ multiplier₀) (K : ℕ) :
+    LALM.Base.errorStepConstant h params *
+        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 /
+          (SPIDER.roundedInnerBatchSize (LALM.Base.errorStepConstant h params)
+            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ)) ≤
+      (1 : ℝ) / 2 := by
+  let b := SPIDER.roundedInnerBatchSize (LALM.Base.errorStepConstant h params)
+    oracle.meanSquareLipschitz (SPIDER.refreshPeriod K)
+  have hbatch :=
+    (SPIDER.sufficientInnerBatchSize_iff (LALM.Base.errorStepConstant h params)
+      oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) b).mp
+      (SPIDER.roundedInnerBatchSize_isSufficient (LALM.Base.errorStepConstant h params)
+        oracle.meanSquareLipschitz (SPIDER.refreshPeriod K))
+  have hb : 0 < (b : ℝ) := by positivity
+  change LALM.Base.errorStepConstant h params *
+    ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 / (b : ℝ)) ≤ (1 : ℝ) / 2
+  have hdivided :
+      (2 * LALM.Base.errorStepConstant h params *
+        (SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2) / (b : ℝ) ≤ 1 :=
+    (div_le_iff₀ hb).2 (by simpa only [one_mul] using hbatch)
+  calc
+    LALM.Base.errorStepConstant h params *
+        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 / (b : ℝ)) =
+        ((2 * LALM.Base.errorStepConstant h params *
+          (SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2) / (b : ℝ)) / 2 := by
+      ring
+    _ ≤ (1 : ℝ) / 2 := div_le_div_of_nonneg_right hdivided (by norm_num)
+
 end StoppedAttemptAnalysis
 
 end LALM.FiniteStopped

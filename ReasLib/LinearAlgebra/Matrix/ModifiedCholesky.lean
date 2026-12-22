@@ -313,9 +313,9 @@ private theorem le_pivotIndex (C : Matrix (Fin n) (Fin n) ℝ) (j : Fin n) :
   -- The chosen pivot is an element of `tailIndices j`, so its index is at least `j`.
   unfold pivotIndex
   rcases harg : (tailIndices j).argmax fun i ↦ |C i i| with _ | q
-  · simp [harg]
+  · simp
   · have hmemArg : q ∈ (tailIndices j).argmax fun i ↦ |C i i| := by
-      simpa [harg]
+      simp [harg]
     have hmemTail : q ∈ tailIndices j := List.argmax_mem hmemArg
     simpa [tailIndices] using hmemTail
 
@@ -512,7 +512,7 @@ private theorem stepLApplyProcessed {β δ : ℝ} (j i s : Fin n) (state : State
     simp [Equiv.swap_apply_def, hi_ne_j, hi_ne_q]
   by_cases hs : s < j
   · simp [step, priorFactor, hi_ne_j, hs, hswap]
-  · simp [step, priorFactor, hi_ne_j, hs, hswap]
+  · simp [step, priorFactor, hi_ne_j, hs]
 
 /-- Once both indices lie strictly before the active
 pivot, later steps leave that working-matrix entry unchanged. -/
@@ -827,7 +827,7 @@ private theorem stepPreservesSymm {β δ : ℝ} (j : Fin n) (state : State n)
         have hnot : ¬ (j < k ∧ j < i) := by
           intro htail
           exact hjk htail.1
-        simp [step, hk, hi, hji, hjk, hnot, Cswap, σ, q]
+        simp [step, hk, hi, hji, hjk, Cswap, σ, q]
       calc
         (step β δ j state).C k i = Cswap k i := hstepki
         _ = Cswap i k := hCswapSymm.apply i k
@@ -837,7 +837,7 @@ private theorem stepPreservesSymm {β δ : ℝ} (j : Fin n) (state : State n)
         have hnot : ¬ (j < i ∧ j < k) := by
           intro htail
           exact hji htail.1
-        simp [step, hi, hk, hji, hjk, hnot, Cswap, σ, q]
+        simp [step, hi, hk, hji, hjk, Cswap, σ, q]
       have hstepki : (step β δ j state).C k i = Cswap k i := by
         simp [step, hk, hi, hjk, hji, Cswap, σ, q]
       calc
@@ -848,12 +848,12 @@ private theorem stepPreservesSymm {β δ : ℝ} (j : Fin n) (state : State n)
         have hnot : ¬ (j < i ∧ j < k) := by
           intro htail
           exact hji htail.1
-        simp [step, hi, hk, hji, hjk, hnot, Cswap, σ, q]
+        simp [step, hi, hk, hji, hjk, Cswap, σ, q]
       have hstepki : (step β δ j state).C k i = Cswap k i := by
         have hnot : ¬ (j < k ∧ j < i) := by
           intro htail
           exact hjk htail.1
-        simp [step, hk, hi, hjk, hji, hnot, Cswap, σ, q]
+        simp [step, hk, hi, hjk, hji, Cswap, σ, q]
       calc
         (step β δ j state).C k i = Cswap k i := hstepki
         _ = Cswap i k := hCswapSymm.apply i k
@@ -1416,10 +1416,10 @@ private theorem reindexedInputTailLowerQuotientAt (A : ModifiedCholeskyFactoriza
                 (Equiv.swap j (pivotIndex (A.stateAt k).C j)) x = x := by
               rw [Equiv.swap_apply_def, ite_eq_right (ne_of_lt hxj), ite_eq_right hxPivot]
             rw [hswapState]
-            simpa [CAt, dAt]
+            simp [CAt, dAt]
           calc
             A.CAt (k + 1) r j = (step A.β A.δ j (A.stateAt k)).C r j := by
-              simpa [j, CAt, stateAt, hklt]
+              simp [j, CAt, stateAt, hklt]
             _ =
                 (A.stateAt k).C (σ r) q -
                   Finset.sum (Finset.univ.filter (fun t : Fin n ↦ t < j))

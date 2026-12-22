@@ -719,7 +719,7 @@ private lemma splitPackedIndexSums_atVertical
           (∑ i : Fin k, g (Fin.castAdd (1 + (m - k)) i)) +
             g (Fin.natAdd k (Fin.castAdd (m - k) (0 : Fin 1))) +
               (∑ j : Fin (m - k), g (Fin.natAdd k (Fin.natAdd 1 j))) := by
-            simpa [add_assoc]
+            simp [add_assoc]
 
 /-- decoding a packed three-block linear sum (left points,
 vertical singleton, right directions) recovers the original first-coordinate linear sum,
@@ -888,7 +888,7 @@ private lemma originalObjective_le_pair_of_packedObjective_eq
       (∑ i : Fin (k + (1 + (m - k))),
         (Fin.append aFix bFix i) *
           (Fin.append αLeft (Fin.append (fun _ : Fin 1 => (1 : ℝ)) αRight) i)) ≤ μ := by
-    simpa [hpacked_eq]
+    simp [hpacked_eq]
   exact
     originalObjective_le_of_packedObjective_le
       (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
@@ -988,104 +988,6 @@ private lemma originalObjective_leEReal_of_packedObjective_eq_of_allPackedNonneg
       (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j)) : ℝ) : EReal) ≤ (μ : EReal)) := by
   exact
     (originalObjective_le_pair_of_packedObjective_eq_of_allPackedNonneg
-      (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
-      (μ := μ) hpacked_eq hpacked_nonneg).2
-
-/-- transporting a packed decoded objective equality and
-nonnegative vertical singleton coefficient yields the decoded original-objective bound in
-both `ℝ` and `EReal`. -/
-private lemma transport_originalCoeffs_of_packedDecode
-    {k m : ℕ}
-    (aFix : Fin k → ℝ)
-    (bFix : Fin (1 + (m - k)) → ℝ)
-    (αLeft : Fin k → ℝ)
-    (αRight : Fin (m - k) → ℝ)
-    {μ : ℝ}
-    (hpacked_eq :
-      (∑ i : Fin (k + (1 + (m - k))),
-        (Fin.append aFix bFix i) *
-          (Fin.append αLeft (Fin.append (fun _ : Fin 1 => (1 : ℝ)) αRight) i)) = μ)
-    (hvertical_nonneg : 0 ≤ bFix (Fin.castAdd (m - k) (0 : Fin 1))) :
-    ((∑ i : Fin k, aFix i * αLeft i) +
-      (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j) ≤ μ) ∧
-      (((((∑ i : Fin k, aFix i * αLeft i) +
-        (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j)) : ℝ) : EReal) ≤
-          (μ : EReal)) := by
-  exact
-    originalObjective_le_pair_of_packedObjective_eq
-      (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
-      (μ := μ) hpacked_eq hvertical_nonneg
-
-/-- transporting a packed decoded objective equality together
-with nonnegativity of all packed right-block coefficients yields the decoded original-objective
-bound in both `ℝ` and `EReal`. -/
-private lemma transport_originalCoeffs_of_packedDecode_of_allPackedNonneg
-    {k m : ℕ}
-    (aFix : Fin k → ℝ)
-    (bFix : Fin (1 + (m - k)) → ℝ)
-    (αLeft : Fin k → ℝ)
-    (αRight : Fin (m - k) → ℝ)
-    {μ : ℝ}
-    (hpacked_eq :
-      (∑ i : Fin (k + (1 + (m - k))),
-        (Fin.append aFix bFix i) *
-          (Fin.append αLeft (Fin.append (fun _ : Fin 1 => (1 : ℝ)) αRight) i)) = μ)
-    (hpacked_nonneg : ∀ i : Fin (1 + (m - k)), 0 ≤ bFix i) :
-    ((∑ i : Fin k, aFix i * αLeft i) +
-      (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j) ≤ μ) ∧
-      (((((∑ i : Fin k, aFix i * αLeft i) +
-        (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j)) : ℝ) : EReal) ≤
-          (μ : EReal)) := by
-  have hvertical_nonneg : 0 ≤ bFix (Fin.castAdd (m - k) (0 : Fin 1)) :=
-    verticalSingleton_nonneg_of_allPackedNonneg
-      (bFix := bFix) hpacked_nonneg
-  exact
-    transport_originalCoeffs_of_packedDecode
-      (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
-      (μ := μ) hpacked_eq hvertical_nonneg
-
-/-- transporting packed decoded objective data together
-with nonnegativity of all packed right-block coefficients yields the decoded original-objective
-bound in `ℝ`. -/
-private lemma transport_originalCoeffs_le_of_packedDecode_of_allPackedNonneg
-    {k m : ℕ}
-    (aFix : Fin k → ℝ)
-    (bFix : Fin (1 + (m - k)) → ℝ)
-    (αLeft : Fin k → ℝ)
-    (αRight : Fin (m - k) → ℝ)
-    {μ : ℝ}
-    (hpacked_eq :
-      (∑ i : Fin (k + (1 + (m - k))),
-        (Fin.append aFix bFix i) *
-          (Fin.append αLeft (Fin.append (fun _ : Fin 1 => (1 : ℝ)) αRight) i)) = μ)
-    (hpacked_nonneg : ∀ i : Fin (1 + (m - k)), 0 ≤ bFix i) :
-    ((∑ i : Fin k, aFix i * αLeft i) +
-      (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j) ≤ μ) := by
-  exact
-    (transport_originalCoeffs_of_packedDecode_of_allPackedNonneg
-      (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
-      (μ := μ) hpacked_eq hpacked_nonneg).1
-
-/-- transporting packed decoded objective data together
-with nonnegativity of all packed right-block coefficients yields the decoded original-objective
-bound after coercion to `EReal`. -/
-private lemma transport_originalCoeffs_leEReal_of_packedDecode_of_allPackedNonneg
-    {k m : ℕ}
-    (aFix : Fin k → ℝ)
-    (bFix : Fin (1 + (m - k)) → ℝ)
-    (αLeft : Fin k → ℝ)
-    (αRight : Fin (m - k) → ℝ)
-    {μ : ℝ}
-    (hpacked_eq :
-      (∑ i : Fin (k + (1 + (m - k))),
-        (Fin.append aFix bFix i) *
-          (Fin.append αLeft (Fin.append (fun _ : Fin 1 => (1 : ℝ)) αRight) i)) = μ)
-    (hpacked_nonneg : ∀ i : Fin (1 + (m - k)), 0 ≤ bFix i) :
-    (((((∑ i : Fin k, aFix i * αLeft i) +
-      (∑ j : Fin (m - k), bFix (Fin.natAdd 1 j) * αRight j)) : ℝ) : EReal) ≤
-        (μ : EReal)) := by
-  exact
-    (transport_originalCoeffs_of_packedDecode_of_allPackedNonneg
       (aFix := aFix) (bFix := bFix) (αLeft := αLeft) (αRight := αRight)
       (μ := μ) hpacked_eq hpacked_nonneg).2
 

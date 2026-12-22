@@ -17,6 +17,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.TraceAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RmTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.EvolutionEquation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -37,30 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {Idx : Type*} [Fintype Idx]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
-
-private theorem sum_swap_four
-    {R : Type*} [AddCommMonoid R]
-    (F : Idx -> Idx -> Idx -> Idx -> R) :
-    (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l) =
-      ∑ k : Idx, ∑ l : Idx, ∑ i : Idx, ∑ j : Idx, F i j k l := by
-  calc
-    (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l) =
-        ∑ i : Idx, ∑ k : Idx, ∑ j : Idx, ∑ l : Idx, F i j k l := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [Finset.sum_comm]
-    _ = ∑ k : Idx, ∑ i : Idx, ∑ j : Idx, ∑ l : Idx, F i j k l := by
-          rw [Finset.sum_comm]
-    _ = ∑ k : Idx, ∑ l : Idx, ∑ i : Idx, ∑ j : Idx, F i j k l := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          calc
-            (∑ i : Idx, ∑ j : Idx, ∑ l : Idx, F i j k l) =
-                ∑ i : Idx, ∑ l : Idx, ∑ j : Idx, F i j k l := by
-                  refine Finset.sum_congr rfl fun i _ => ?_
-                  rw [Finset.sum_comm]
-            _ = ∑ l : Idx, ∑ i : Idx, ∑ j : Idx, F i j k l := by
-                  rw [Finset.sum_comm]
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarHessianFromNabla2Ric_trace_eq_roughLapRic_trace
@@ -84,7 +62,7 @@ theorem scalarHessianFromNabla2Ric_trace_eq_roughLapRic_trace
           simp [Finset.mul_sum]
     _ = ∑ k : Idx, ∑ l : Idx, ∑ i : Idx, ∑ j : Idx,
           gInv t x i j * (gInv t x k l * nabla2Ric t x i j k l) :=
-          sum_swap_four
+          Internal.sum_swap_four
             (Idx := Idx)
             (fun i j k l =>
               gInv t x i j * (gInv t x k l * nabla2Ric t x i j k l))

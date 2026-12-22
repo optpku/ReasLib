@@ -16,8 +16,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem exists_paired_crossing_corner_exterior_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {C : Fin 2 → Set E} {X Y R : Set E}
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
+    (hends : ∀ k, ∀ p ∈ Set.symmetricUnitSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
     (hfirst : ∀ k, f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
       C k ∩ frontier X)
     (hsecond : ∀ k, f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) =

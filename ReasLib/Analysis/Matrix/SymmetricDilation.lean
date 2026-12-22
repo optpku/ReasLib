@@ -321,7 +321,7 @@ private lemma symmetric_eigenvalue_function_neg_eq_reverse_neg {k : ℕ}
               (((A : symmetricMatrices k) : Matrix (Fin k) (Fin k) ℝ))ᵀ =
                 ((A : symmetricMatrices k) : Matrix (Fin k) (Fin k) ℝ) :=
             mem_symmetricMatrices_iff.mp A.property
-          simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using congrArg Neg.neg hA⟩ =
+          simp⟩ =
       reverse_neg (symmetricMatrices.orderedEigenvalues A) := by
   obtain ⟨Q, hQ⟩ := exists_orthogonal_diagonalization_with_symmetric_eigenvalue_function A
   let z : Fin k → ℝ := reverse_neg (symmetricMatrices.orderedEigenvalues A)
@@ -413,7 +413,7 @@ private lemma block_sign_matrix_transpose_mul_self :
         (1 : Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℝ) := by
     -- The block-sign matrix is diagonal with diagonal entries `±1`.
     rw [block_sign_sumMatrix, Matrix.fromBlocks_transpose, Matrix.fromBlocks_multiply]
-    ext i j <;> cases i <;> cases j <;> simpa [Matrix.one_apply]
+    ext i j; cases i <;> cases j <;> simp [Matrix.one_apply]
   -- Reindexing preserves the orthogonality identity.
   simpa [block_sign_matrix] using
     congrArg (Matrix.reindex finSumFinEquiv finSumFinEquiv) hsum
@@ -433,7 +433,7 @@ lemma symmetric_dilation_spectrum_eq_reverse_neg
             ((A : symmetricMatrices (m + n)) :
               Matrix (Fin (m + n)) (Fin (m + n)) ℝ) :=
         mem_symmetricMatrices_iff.mp A.property
-      simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using congrArg Neg.neg hA⟩
+      simp⟩
   have hconj :
       symmetricMatrices.orderedEigenvalues negA = symmetricMatrices.orderedEigenvalues A := by
     -- The block-sign involution orthogonally conjugates the dilation to its negative.
@@ -635,7 +635,7 @@ private lemma transpose_mul_self_mem_symmetricMatrices
     Xᵀ * X ∈ symmetricMatrices n := by
   -- The transpose of `Xᵀ X` is definitionally itself.
   rw [mem_symmetricMatrices_iff]
-  simp [Matrix.transpose_mul, Matrix.mul_assoc]
+  simp [Matrix.transpose_mul]
 
 /-- The Gram matrix `Xᵀ X` packaged as a symmetric matrix. -/
 def transpose_mul_self_symmetricMatrix
@@ -658,13 +658,12 @@ lemma transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile
     rw [show LinearMap.adjoint (Matrix.toEuclideanLin X) = Matrix.toEuclideanLin (Xᵀ) by
       simpa using (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := X)).symm]
     ext v j
-    simpa [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, Matrix.transpose_mul, Matrix.mul_assoc] using
-      congrArg (fun M : Matrix (Fin n) (Fin n) ℝ ↦ (M *ᵥ v.ofLp) j) (rfl : Xᵀ * X = Xᵀ * X)
+    simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
   have hsq :
       (Matrix.toEuclideanLin X).singularValues i.1 ^ 2 =
         symmetricMatrices.orderedEigenvalues (transpose_mul_self_symmetricMatrix X) i := by
     have hGramHermitian : (Xᵀ * X).IsHermitian := by
-      simp [Matrix.IsHermitian, Matrix.transpose_mul, Matrix.mul_assoc]
+      simp [Matrix.IsHermitian, Matrix.transpose_mul]
     have hsq' :
         (Matrix.toEuclideanLin X).singularValues i.1 ^ 2 =
           ((Matrix.isSymmetric_toEuclideanLin_iff).2
@@ -1404,10 +1403,7 @@ private lemma symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal
           Matrix.diagonal (symmetricMatrices.orderedEigenvalues A) =
         Matrix.diagonal z := by
     -- Squaring the ordered diagonal acts pointwise on the diagonal entries.
-    simpa [z, pow_two] using
-      (Matrix.diagonal_mul_diagonal
-        (symmetricMatrices.orderedEigenvalues A)
-        (symmetricMatrices.orderedEigenvalues A))
+    simp [z, pow_two]
   -- Square the ordered dilation diagonalization first, then remove the orthogonal conjugation
   -- from the characteristic polynomial.
   calc
@@ -1597,7 +1593,7 @@ private lemma positive_middle_symmetric_dilation_rank_lower_bound
       have hEq : a = b := by
         apply Fin.ext
         simpa [e] using congrArg Fin.val hab'
-      simpa [hEq]
+      simp [hEq]
     · exfalso
       have heq : x (e a) = x (e b).rev := by
         simpa [f, e] using congrArg (fun t ↦ x t.1) hab
@@ -1612,7 +1608,7 @@ private lemma positive_middle_symmetric_dilation_rank_lower_bound
       have hEq : a = b := by
         apply Fin.ext
         simpa [e] using congrArg Fin.val hab'
-      simpa [hEq]
+      simp [hEq]
   have hrank_support :
       2 * (i.1 + 1) ≤ Fintype.card {j // x j ≠ 0} := by
     calc
@@ -1636,9 +1632,9 @@ private lemma positive_middle_symmetric_dilation_rank_lower_bound
             symmetric_rank_eq_diagonal_spectrum_rank
               (symmetric_dilation_symmetricMatrix X)
 
-/-- The middle strip of the ordered dilation spectrum is zero by the
-rank bound on the symmetric dilation. -/
-private lemma symmetric_dilation_middle_eq_zero_of_rank_bound
+/-- The middle coordinates of the ordered dilation spectrum vanish,
+matching the kernel block created by the size mismatch between `m` and `n`. -/
+lemma symmetric_dilation_middle_eq_zero
     (X : Matrix (Fin m) (Fin n) ℝ) (i : Fin (m + n))
     (hleft : min m n ≤ i.1) (hright : i.1 < m + n - min m n) :
     symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix X) i = 0 := by
@@ -1649,7 +1645,7 @@ private lemma symmetric_dilation_middle_eq_zero_of_rank_bound
     calc
       (symmetric_dilation X).rank = (symmetric_dilation X * (symmetric_dilation X)ᵀ).rank := by
         symm
-        simpa using Matrix.rank_self_mul_transpose (symmetric_dilation X)
+        simp
       _ = (symmetric_dilation X * symmetric_dilation X).rank := by
         rw [show (symmetric_dilation X)ᵀ = symmetric_dilation X by
           exact hsymm.eq]
@@ -1860,7 +1856,7 @@ private lemma squared_dilation_charpoly_eq_head_square_profile
             have hzero :
                 symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix X) ⟨j, hjmn⟩ =
                   0 := by
-              exact symmetric_dilation_middle_eq_zero_of_rank_bound (m := m) (n := n) X ⟨j, hjmn⟩
+              exact symmetric_dilation_middle_eq_zero (m := m) (n := n) X ⟨j, hjmn⟩
                 (by simpa [p] using hleft) (by simpa [p] using hright)
             have hz_zero : z ⟨j, hjmn⟩ = 0 := by
               simpa [z] using congrArg (fun t : ℝ ↦ t ^ (2 : ℕ)) hzero
@@ -1907,7 +1903,7 @@ private lemma squared_dilation_charpoly_eq_head_square_profile
             rw [hhead, hmiddle, htail]
     _ = Polynomial.X ^ (m + n - 2 * p) *
           (Matrix.charpoly (Matrix.diagonal (dilation_head_square_profile X))) ^ 2 := by
-            simp [pow_two, mul_assoc, mul_left_comm, mul_comm]
+            simp [pow_two, mul_assoc, mul_comm]
     _ = Matrix.charpoly (Matrix.diagonal (squared_dilation_head_square_profile X)) := by
             symm
             simpa [p] using squared_dilation_head_square_profile_charpoly (m := m) (n := n) X
@@ -2121,15 +2117,6 @@ lemma symmetric_dilation_head_eq_singular_value
     singular_value_function_nonneg X ⟨i.1, hi⟩
   -- Both sides are nonnegative, so equality of squares upgrades to equality.
   nlinarith
-
-/-- The middle coordinates of the ordered dilation spectrum vanish,
-matching the kernel block created by the size mismatch between `m` and `n`. -/
-lemma symmetric_dilation_middle_eq_zero
-    (X : Matrix (Fin m) (Fin n) ℝ) (i : Fin (m + n))
-    (hleft : min m n ≤ i.1) (hright : i.1 < m + n - min m n) :
-    symmetricMatrices.orderedEigenvalues (symmetric_dilation_symmetricMatrix X) i = 0 := by
-  -- The rank bound forces the middle coordinates to vanish.
-  exact symmetric_dilation_middle_eq_zero_of_rank_bound (m := m) (n := n) X i hleft hright
 
 /-- The negative tail of the ordered dilation spectrum is the reversed
 negative singular-value list. -/

@@ -42,14 +42,6 @@ class FormallyEtale (f : X ⟶ S) : Prop where
     ∀ {U : S.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V)
       (e : V ≤ f ⁻¹ᵁ U), (f.appLE U V e).hom.FormallyEtale
 
-namespace Scheme.Hom
-
-/-- Formal étaleness supplies formal étaleness of the induced map on affine coordinate
-rings. -/
-alias formallyEtale_appLE := FormallyEtale.formallyEtale_appLE
-
-end Scheme.Hom
-
 namespace FormallyEtale
 
 private lemma ringHom_stableUnderComposition :
@@ -125,7 +117,7 @@ instance instIsStableUnderBaseChange :
 /-- Every formally étale scheme morphism is formally unramified. -/
 instance toFormallyUnramified [FormallyEtale f] : FormallyUnramified f where
   formallyUnramified_appLE {_} hU {_} hV e := by
-    have := f.formallyEtale_appLE hU hV e
+    have := FormallyEtale.formallyEtale_appLE f hU hV e
     algebraize [(f.appLE _ _ e).hom]
     exact inferInstanceAs (Algebra.FormallyUnramified _ _)
 
@@ -156,7 +148,7 @@ private lemma exists_lift_on_open {X S T T' : Scheme.{u}} (f : X ⟶ S) [Formall
     (eb : W ≤ h ⁻¹ᵁ U) (ea : i ⁻¹ᵁ W ≤ g ⁻¹ᵁ V) :
     ∃ l : W.toScheme ⟶ X,
       (i ∣_ W) ≫ l = (i ⁻¹ᵁ W).ι ≫ g ∧ l ≫ f = W.ι ≫ h := by
-  have := f.formallyEtale_appLE hU hV e
+  have := FormallyEtale.formallyEtale_appLE f hU hV e
   algebraize [(f.appLE U V e).hom, (h.appLE U W eb).hom, (i.app W).hom,
     (h.appLE U W eb ≫ i.app W).hom]
   have hcomm : f.appLE U V e ≫ g.appLE V (i ⁻¹ᵁ W) ea =
@@ -372,7 +364,7 @@ theorem iff_existsUnique_lift :
         (sq : CommSq g i f h), Nonempty (Unique sq.LiftStruct) := by
   constructor
   · intro hf
-    letI : FormallyEtale f := hf
+    let : FormallyEtale f := hf
     intro T T' _ _ i _ hi g h sq
     exact existsUnique_lift f i hi g h sq
   · exact of_existsUnique_lift f

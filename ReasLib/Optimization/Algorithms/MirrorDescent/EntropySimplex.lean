@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Optimization.EntropyBregman
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import ReasLib.Data.Real.Positive
 public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
@@ -75,10 +76,11 @@ variable {n : ℕ}
 has coordinates given by softmax of the log coordinates shifted by the scaled subgradient. -/
 private lemma entropySimplexStep_eq_softmax
     (x g xNext : EuclideanSpace ℝ (Fin n)) (t : ℝ) (hx_pos : ∀ i, 0 < x i)
-    (hxNext : xNext ∈ toLp 2 '' stdSimplex ℝ (Fin n))
+    (hxNext : xNext ∈ toLp 2 '' standardSimplex ℝ (Fin n))
     (hmin : IsMinOn
       (ReasLib.Optimization.Algorithms.MirrorDescent.mirror_descent_update_objective
-        (fun z : EuclideanSpace ℝ (Fin n) ↦ (negative_entropy_function n z).toReal) x g t) (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xNext) :
+        (fun z : EuclideanSpace ℝ (Fin n) ↦ (negative_entropy_function n z).toReal) x g t)
+      (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xNext) :
     xNext.ofLp = softmax_point (fun i ↦ Real.log (x i) - t * g i) := by
   let yShift : Fin n → ℝ := fun i ↦ Real.log (x i) + 1 - t * g i
   let yBase : Fin n → ℝ := fun i ↦ Real.log (x i) - t * g i
@@ -91,7 +93,7 @@ private lemma entropySimplexStep_eq_softmax
       toLp 2 (fun i ↦ -yShift i) := by
     ext i
     simp [yShift]
-  have hobj (z : EuclideanSpace ℝ (Fin n)) (hz : z.ofLp ∈ stdSimplex ℝ (Fin n)) :
+  have hobj (z : EuclideanSpace ℝ (Fin n)) (hz : z.ofLp ∈ standardSimplex ℝ (Fin n)) :
       ReasLib.Optimization.Algorithms.MirrorDescent.mirror_descent_update_objective
           (fun z : EuclideanSpace ℝ (Fin n) ↦ (negative_entropy_function n z).toReal) x g t z =
         entropy_linear_objective yShift z.ofLp := by
@@ -104,11 +106,11 @@ private lemma entropySimplexStep_eq_softmax
     simp only [neg_mul, Finset.sum_neg_distrib]
     ring
   have hxNext_simplex := memDelta_iff_ofLp_mem_stdSimplex.mp hxNext
-  have hmin_linear : IsMinOn (entropy_linear_objective yShift) (stdSimplex ℝ (Fin n))
+  have hmin_linear : IsMinOn (entropy_linear_objective yShift) (standardSimplex ℝ (Fin n))
       xNext.ofLp := by
     rw [isMinOn_iff]
     intro z hz
-    have hz_image : toLp 2 z ∈ toLp 2 '' stdSimplex ℝ (Fin n) := ⟨z, hz, rfl⟩
+    have hz_image : toLp 2 z ∈ toLp 2 '' standardSimplex ℝ (Fin n) := ⟨z, hz, rfl⟩
     have hle := (isMinOn_iff.mp hmin) (toLp 2 z) hz_image
     rw [hobj xNext hxNext_simplex, hobj (toLp 2 z) (by simpa using hz)] at hle
     simpa using hle
@@ -127,7 +129,7 @@ lemma simplexPositiveStepsizePrefixSum_pos
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
@@ -151,7 +153,7 @@ lemma simplexMirrorDescentIterate_pos
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
@@ -184,17 +186,17 @@ lemma simplexMirrorDescentObjectiveComparison
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
     (hx0 : x 0 = (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)))
-    (k : ℕ) {u : EuclideanSpace ℝ (Fin n)} (hu : u ∈ toLp 2 '' stdSimplex ℝ (Fin n)) :
+    (k : ℕ) {u : EuclideanSpace ℝ (Fin n)} (hu : u ∈ toLp 2 '' standardSimplex ℝ (Fin n)) :
     t k * inner ℝ (g k) (x (k + 1) - u) ≤
       B[negative_entropy_function n] u (x k) - B[negative_entropy_function n] u (x (k + 1)) - B[negative_entropy_function n] (x (k + 1)) (x k) := by
-  have hxkNext_simplex : (x (k + 1)).ofLp ∈ stdSimplex ℝ (Fin n) :=
+  have hxkNext_simplex : (x (k + 1)).ofLp ∈ standardSimplex ℝ (Fin n) :=
     (memDelta_iff_ofLp_mem_stdSimplex (n := n)).mp (h_traj.mem_feasible_set (k + 1))
-  have hu_simplex : u.ofLp ∈ stdSimplex ℝ (Fin n) :=
+  have hu_simplex : u.ofLp ∈ standardSimplex ℝ (Fin n) :=
     (memDelta_iff_ofLp_mem_stdSimplex (n := n)).mp hu
   have hxk_pos := simplexMirrorDescentIterate_pos (n := n) hn h_traj hx0 k
   have hxkNext_pos := simplexMirrorDescentIterate_pos (n := n) hn h_traj hx0 (k + 1)
@@ -302,7 +304,7 @@ lemma simplexNegativeEntropyStepDisplacement_le_bregmanCorrection
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
@@ -311,8 +313,8 @@ lemma simplexNegativeEntropyStepDisplacement_le_bregmanCorrection
     t k * inner ℝ (g k) (x k - x (k + 1)) ≤
       B[negative_entropy_function n] (x (k + 1)) (x k) +
         ((t k) ^ (2 : ℕ) * ‖toLp ⊤ (fun i ↦ g k i)‖ ^ (2 : ℕ)) / 2 := by
-  have hxk_simplex : x k ∈ toLp 2 '' stdSimplex ℝ (Fin n) := h_traj.mem_feasible_set k
-  have hxkNext_simplex : x (k + 1) ∈ toLp 2 '' stdSimplex ℝ (Fin n) := h_traj.mem_feasible_set (k + 1)
+  have hxk_simplex : x k ∈ toLp 2 '' standardSimplex ℝ (Fin n) := h_traj.mem_feasible_set k
+  have hxkNext_simplex : x (k + 1) ∈ toLp 2 '' standardSimplex ℝ (Fin n) := h_traj.mem_feasible_set (k + 1)
   have hxk_pos := simplexMirrorDescentIterate_pos (n := n) hn h_traj hx0 k
   let a : ℝ := ‖toLp 1 (fun i ↦ x k i - x (k + 1) i)‖
   let b : ℝ := ‖toLp ⊤ (fun i ↦ g k i)‖
@@ -371,13 +373,13 @@ the running-best gap through iteration `N` is bounded by the initial Bregman dis
 the realized squared ℓ∞ correction, divided by the sum of stepsizes. -/
 lemma simplexNegativeEntropyBestGapLeWithNormCorrection
     (hn : 0 < n) {f : EuclideanSpace ℝ (Fin n) → EReal} {XStar : Set (EuclideanSpace ℝ (Fin n))} {fOpt : ℝ}
-    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
+    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
     {x g : ℕ → EuclideanSpace ℝ (Fin n)} {t : ℕ → ℝ}
     (h_traj :
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
@@ -390,7 +392,9 @@ lemma simplexNegativeEntropyBestGapLeWithNormCorrection
             Finset.sum (Finset.range (N + 1))
               (fun k ↦ (t k) ^ (2 : ℕ) * ‖toLp ⊤ (fun i ↦ g k i)‖ ^ (2 : ℕ))) /
         Finset.sum (Finset.range (N + 1)) (fun k ↦ t k) := by
-  have hxStar_data : xStar ∈ toLp 2 '' stdSimplex ℝ (Fin n) ∧ IsMinOn f (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xStar := by
+  have hxStar_data :
+      xStar ∈ toLp 2 '' standardSimplex ℝ (Fin n) ∧
+        IsMinOn f (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xStar := by
     simpa [h_problem.optimal_set_eq] using hxStar
   have hxStar_value :
       (f xStar).toReal = fOpt :=
@@ -481,7 +485,7 @@ lemma simplexNegativeEntropyBestGapLeWithNormCorrection
       exact Finset.sum_range_sub' (fun k ↦ B[negative_entropy_function n] xStar (x k)) (N + 1)
     have htail_nonneg :
         0 ≤ B[negative_entropy_function n] xStar (x (N + 1)) := by
-      have hxN_simplex : x (N + 1) ∈ toLp 2 '' stdSimplex ℝ (Fin n) := h_traj.mem_feasible_set (N + 1)
+      have hxN_simplex : x (N + 1) ∈ toLp 2 '' standardSimplex ℝ (Fin n) := h_traj.mem_feasible_set (N + 1)
       have hxN_pos := simplexMirrorDescentIterate_pos (n := n) hn h_traj hx0 (N + 1)
       have hhalf_le :
           (1 / 2 : ℝ) * ‖toLp 1 (fun i ↦ xStar i - x (N + 1) i)‖ ^ (2 : ℕ) ≤
@@ -588,13 +592,13 @@ running-best objective value gap is bounded by the fixed-iteration mirror-descen
 `Θ₀ = log n` and `σ = 1`. -/
 theorem simplex_negative_entropy_best_value_gap_le_fixed_iteration_objective
     (hn : 0 < n) {f : EuclideanSpace ℝ (Fin n) → EReal} {XStar : Set (EuclideanSpace ℝ (Fin n))} {fOpt LfInf : ℝ}
-    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
+    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
     {x g : ℕ → EuclideanSpace ℝ (Fin n)} {t : ℕ → ℝ}
     (h_traj :
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)
@@ -608,7 +612,9 @@ theorem simplex_negative_entropy_best_value_gap_le_fixed_iteration_objective
         (LfInf ^ 2 / 2)
         (fun k : Fin (N + 1) ↦ t k) := by
   rcases h_problem.optimal_set_nonempty with ⟨xStar, hxStar⟩
-  have hxStar_data : xStar ∈ toLp 2 '' stdSimplex ℝ (Fin n) ∧ IsMinOn f (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xStar := by
+  have hxStar_data :
+      xStar ∈ toLp 2 '' standardSimplex ℝ (Fin n) ∧
+        IsMinOn f (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) xStar := by
     simpa [h_problem.optimal_set_eq] using hxStar
   have hprefix :=
     simplexNegativeEntropyBestGapLeWithNormCorrection
@@ -716,13 +722,13 @@ sup-norm Lipschitz constant `L_{f,∞}`, the prescribed constant stepsizes give 
 running-best objective value gap bound `√(2 log n) L_{f,∞} / √(N + 1)` when `1 < n`. -/
 theorem simplex_negative_entropy_best_value_gap_le_non_euclidean_upper_bound
     {f : EuclideanSpace ℝ (Fin n) → EReal} {XStar : Set (EuclideanSpace ℝ (Fin n))} {fOpt : ℝ} {LfInf : PosReal}
-    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
+    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) XStar fOpt)
     {x g : ℕ → EuclideanSpace ℝ (Fin n)} {t : ℕ → ℝ}
     (h_traj :
       ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
         (fun y ↦ (f y).toReal)
         (fun y ↦ (negative_entropy_function n y).toReal)
-        (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+        (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
         x
         g
         t)

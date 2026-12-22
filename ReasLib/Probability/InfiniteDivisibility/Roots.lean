@@ -22,6 +22,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Complex.UnitDisk
 
 /-!
 # Exact roots of characteristic functions
@@ -75,23 +76,6 @@ origin. -/
 private lemma continuousAt_zero_of_isCFP {χ : ℝ → ℂ} (hχ : IsCFP χ) :
     ContinuousAt χ 0 :=
   hχ.continuous.continuousAt
-
-/-- On the closed unit disk, the squared distance to `1` is
-controlled by the real-part defect. -/
-private lemma sq_norm_sub_one_le_two_mul_one_sub_re {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    ‖z - 1‖ ^ 2 ≤ 2 * (1 - Complex.re z) := by
-  have hzsq : Complex.normSq z ≤ 1 := by
-    rw [Complex.normSq_eq_norm_sq]
-    nlinarith [hz, norm_nonneg z]
-  -- Proof comment: expand `‖z - 1‖²` through `normSq` and use `‖z‖² ≤ 1`.
-  calc
-    ‖z - 1‖ ^ 2 = Complex.normSq (z - 1) := by rw [← Complex.normSq_eq_norm_sq]
-    _ = Complex.normSq z + 1 - 2 * Complex.re z := by
-      rw [Complex.normSq_sub]
-      simp
-    _ ≤ 1 + 1 - 2 * Complex.re z := by
-      nlinarith
-    _ = 2 * (1 - Complex.re z) := by ring
 
 /-- On a small symmetric interval around `0`, exact characteristic-function roots of `φ`
 satisfy a uniform logarithmic-defect bound. -/
@@ -297,7 +281,7 @@ private lemma unitDiskRoot_tendstoOne_of_tendstoExpNatMulSub {z : ℕ → ℂ} {
     · filter_upwards with n
       exact sq_nonneg ‖z n - 1‖
     · filter_upwards with n
-      exact sq_norm_sub_one_le_two_mul_one_sub_re (hz n)
+      exact Complex.norm_sub_one_sq_le_two_mul_one_sub_re (hz n)
   have hnormSub : Tendsto (fun n : ℕ ↦ ‖z n - 1‖) atTop (𝓝 0) := by
     -- Proof comment: taking square roots converts the squared-norm estimate into norm
     -- convergence.

@@ -91,7 +91,7 @@ lemma loadingPotential_scaled : Scaled (fun _ : Machine × List ℕ => fun _ => 
       intro z n
       rw [abs_mul, abs_of_nonneg (he z).1, ← initialBlock_cast]
       exact (mul_le_mul_of_nonneg_right (he z).2 (abs_nonneg _)).trans (by
-        simpa [B] using abs_rat_cast_le_num (initialBlock z.1 z.2)))
+        simpa [B] using Rat.abs_cast_le_natAbs_num (initialBlock z.1 z.2)))
   have h₂ := (cutoff_coordinate_scaled (fun _ : Machine × List ℕ => fun _ => (1 : Fin 3))).smul
     (fun _ _ => zero_le_one) (fun z _ => 1 - Scales.ε z.1.base z.2.length 0)
     (fun _ => 1) (Computable.const 1) (by

@@ -11,7 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.ModelChange
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassNaturality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.NormalizedFlowLimit
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.MetricJetScaling
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurvatureOperator
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
@@ -92,7 +92,7 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     exact ⟨N, fun i hi => hN i hi (-1) ⟨le_rfl, le_rfl⟩⟩
   let GS := fun i => scaleMetric (2 : ℝ)⁻¹ (by norm_num) (G i (-1))
   have hscaled : MetricCInfConvergenceOnCompacts GS P.metric P.metric :=
-    (metricCInfConvOnCompacts_scale_all (2 : ℝ)⁻¹ (by norm_num)
+    (CheegerGromovCompactness.metricCInfConvOnCompacts_scale_all (2 : ℝ)⁻¹ (by norm_num)
       (fun i => G i (-1)) (L.S.base.metric (-1)) R hmetric').change_reference P.metric
   have hscaledG : ∀ K : Set P.M, IsCompact K → ∀ᶠ i in atTop,
       ∃ U : Set P.M, IsOpen U ∧ K ⊆ U ∧ U ⊆ Psi.source i ∧
@@ -166,7 +166,6 @@ private theorem exists_backward_slice_normalized_shrinker_of_euclidean_model
     rw [projIcc_of_mem (by norm_num : (1 : ℝ) ≤ 3) (show (2 : ℝ) ∈ Icc 1 3 by norm_num)]
     dsimp only [P, PointedFlowData.atTime] at h' ⊢
     simpa only [Function.comp_def, hscale, theta] using h'
-
 
 end EuclideanModel
 

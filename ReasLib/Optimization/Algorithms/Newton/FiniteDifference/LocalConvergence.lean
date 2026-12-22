@@ -101,16 +101,6 @@ theorem LocalConvergence.quadratic_of_residual
     HasQuadraticConvergenceTo x xStar :=
   hconv.quadratic_of_step_or_residual_control <| Or.inr hres
 
-/-- The run converges superlinearly when the signed steps tend to zero. -/
-theorem LocalConvergence.superlinear_of_steps_tendsto_zero
-    {F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)} {D : Set (EuclideanSpace ℝ (Fin n))} {x : ℕ → EuclideanSpace ℝ (Fin n)}
-    {hSeq : ℕ → ℝ}
-    {x0 xStar : EuclideanSpace ℝ (Fin n)}
-    (hconv : LocalConvergence F D x hSeq x0 xStar)
-    (hsteps : Tendsto hSeq atTop (𝓝 0)) :
-    HasSuperlinearConvergenceTo x xStar :=
-  hconv.superlinear_of_step_tendsto_zero hsteps
-
 /-- The run converges quadratically if at every stage the absolute step is bounded by
 a fixed positive multiple of the norm error. -/
 theorem LocalConvergence.quadratic_of_step_control
@@ -482,19 +472,6 @@ private lemma forwardSample_mem_ball_of_error_le
       _ < r := hεh_lt_r
   simpa [Metric.mem_ball, dist_eq_norm] using hbound
 
-/-- Applying the inverse of a unit matrix cancels the action of that matrix on a
-Euclidean vector. -/
-private theorem toEuclideanLin_inv_toEuclideanCLM_apply
-    (A : Matrix (Fin n) (Fin n) ℝ)
-    (hA : IsUnit A)
-    (v : EuclideanSpace ℝ (Fin n)) :
-    Matrix.toEuclideanLin (A⁻¹)
-      (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A) v) = v := by
-  change Matrix.toEuclideanLin A⁻¹ (Matrix.toEuclideanLin A v) = v
-  rw [Matrix.toEuclideanLin_mul_apply,
-    Matrix.nonsing_inv_mul A ((Matrix.isUnit_iff_isUnit_det A).mp hA)]
-  simp only [Matrix.toEuclideanLin, Matrix.toLpLin_one, LinearMap.id_apply]
-
 /-- The matrix difference between the derivative and a forward Jacobian acts as the
 difference of the corresponding continuous linear maps. -/
 private lemma finiteDifferenceJacobianCLMSub_apply
@@ -552,7 +529,7 @@ private lemma updateError_eq_inverseRemainder
     -- Cancel the inverse finite-difference Jacobian against its transported action once, before
     -- rewriting the source remainder terms.
     simpa [Afd, AfdCLM] using
-      toEuclideanLin_inv_toEuclideanCLM_apply (n := n) (A := Afd) hAfd (xk - xStar)
+      Matrix.toEuclideanLin_inv_toEuclideanCLM_apply Afd hAfd (xk - xStar)
   calc
     xk - Matrix.toEuclideanLin (Afd⁻¹) (F xk) - xStar
         = (xk - xStar) - Matrix.toEuclideanLin (Afd⁻¹) (F xk) := by

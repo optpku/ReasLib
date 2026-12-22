@@ -195,7 +195,7 @@ lemma exists_affineBasis_of_oracleRange
   have hsubset : Set.range b ⊆ Set.range solve := by
     simpa [hb] using hs
   -- Local instance justification (proof-local temporary data): finite subtype needed for cardinality.
-  letI : Fintype s := b.setFinite.fintype
+  let : Fintype s := b.setFinite.fintype
   have hcard : Fintype.card s = n + 1 := by
     -- The affine basis has exactly `finrank + 1` points, and `finrank ℝ (Fin n → ℝ) = n`.
     rw [b.card_eq_finrank_add_one, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
@@ -282,4 +282,3 @@ theorem zero_mem_interior_neg_vadd_of_mem_interior
     (0 : Fin n → ℝ) ∈ interior ((-xbar) +ᵥ P) := by
   rw [interior_vadd, Set.mem_vadd_set]
   exact ⟨xbar, hxbar, by simp [vadd_eq_add]⟩
-

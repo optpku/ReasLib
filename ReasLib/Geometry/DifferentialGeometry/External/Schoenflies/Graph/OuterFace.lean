@@ -39,19 +39,6 @@ namespace Graph
 
 variable {β : Type*} {G : Graph Plane β} {drawing : β → ℝ → Plane}
 
-/-- A closed axis-parallel square is bounded: it sits inside a Euclidean ball of radius
-`√2 · r`, by the norm comparison. -/
-theorem isBounded_closedSquare (r : ℝ) :
-    Bornology.IsBounded (Schoenflies.Plane.closedSquare 0 r) := by
-  refine (Metric.isBounded_closedBall (x := (0 : Plane)) (r := Real.sqrt 2 * r)).subset ?_
-  intro x hx
-  have hsup : Schoenflies.Plane.supNorm x ≤ r := by
-    simpa [Schoenflies.Plane.closedSquare] using hx
-  have : ‖x‖ ≤ Real.sqrt 2 * r := by
-    refine le_trans (Schoenflies.Plane.norm_le_sqrt_two_mul_supNorm x) ?_
-    exact mul_le_mul_of_nonneg_left hsup (Real.sqrt_nonneg 2)
-  simpa [Metric.mem_closedBall, dist_eq_norm] using this
-
 /-- A square containing the whole drawing. -/
 theorem IsDrawing.exists_closedSquare [G.Finite] (h : IsDrawing G drawing) :
     ∃ r : ℝ, 0 ≤ r ∧ pointSet G drawing ⊆ Schoenflies.Plane.closedSquare 0 r :=
@@ -73,34 +60,6 @@ theorem beyondSquare_subset_face {r : ℝ}
   (Schoenflies.Plane.isConnected_beyondSquare r).isPreconnected.subset_connectedComponentIn
     hbase (beyondSquare_subset_exterior hr)
 
-/-- The outside of a square is unbounded: it contains points of every size. -/
-theorem not_isBounded_beyondSquare (r : ℝ) :
-    ¬ Bornology.IsBounded (Schoenflies.Plane.beyondSquare r) := by
-  intro hb
-  obtain ⟨s, -, hs⟩ := Schoenflies.Plane.exists_closedSquare_of_isBounded hb
-  -- A point beyond both radii is in the outside but not in the square that was claimed to
-  -- contain it.
-  set t : ℝ := max (max r s) 0 + 1 with ht
-  have ht0 : 0 ≤ t := by
-    have := le_max_right (max r s) 0; simp only [ht]; linarith
-  have htr : r < t := by
-    have h1 := le_max_left r s
-    have h2 := le_max_left (max r s) 0
-    simp only [ht]; linarith
-  have hts : s < t := by
-    have h1 := le_max_right r s
-    have h2 := le_max_left (max r s) 0
-    simp only [ht]; linarith
-  -- `Plane.mk t 0` has first coordinate `t` definitionally, so `show` states the real goal.
-  have hmem : Schoenflies.Plane.mk t 0 ∈ Schoenflies.Plane.beyondSquare r :=
-    Or.inl (show r < |t| by rw [abs_of_nonneg ht0]; exact htr)
-  have hin := hs hmem
-  simp only [Schoenflies.Plane.closedSquare, mem_ofPred_eq, Schoenflies.Plane.supDist_zero,
-    Schoenflies.Plane.supNorm, max_le_iff] at hin
-  have h1 : |t| ≤ s := hin.1
-  rw [abs_of_nonneg ht0] at h1
-  linarith
-
 /-- Some face is unbounded. -/
 theorem exists_unbounded_face [G.Finite] (h : IsDrawing G drawing) :
     ∃ base ∈ exterior G drawing, ¬ Bornology.IsBounded (face G drawing base) := by
@@ -109,7 +68,7 @@ theorem exists_unbounded_face [G.Finite] (h : IsDrawing G drawing) :
     Or.inl (show r < |r + 1| by
       rw [abs_of_nonneg (by linarith : (0:ℝ) ≤ r + 1)]; linarith)
   refine ⟨Schoenflies.Plane.mk (r + 1) 0, beyondSquare_subset_exterior hr hmem, fun hb => ?_⟩
-  exact not_isBounded_beyondSquare r (hb.subset (beyondSquare_subset_face hr hmem))
+  exact Schoenflies.Plane.not_isBounded_beyondSquare r (hb.subset (beyondSquare_subset_face hr hmem))
 
 /-- Any two unbounded faces coincide: an unbounded face escapes every containing square, so it
 swallows the whole outside and is named by any point of it. -/
@@ -124,7 +83,7 @@ theorem unbounded_face_unique [G.Finite] (h : IsDrawing G drawing) {b c : Plane}
     intro z hz
     by_contra hcon
     push Not at hcon
-    refine hz ((isBounded_closedSquare r).subset fun w hw => ?_)
+    refine hz ((Schoenflies.Plane.isBounded_closedSquare 0 r).subset fun w hw => ?_)
     have hw' : w ∉ Schoenflies.Plane.beyondSquare r := hcon w hw
     rw [Schoenflies.Plane.beyondSquare_eq_compl] at hw'
     simpa using hw'

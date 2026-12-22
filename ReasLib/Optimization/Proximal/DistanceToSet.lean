@@ -400,8 +400,6 @@ theorem prox_infDist_eq_singleton_piecewise_metricProjection
     _ = {if lam < infDist x C then lineMap x (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x) (lam / infDist x C) else metricProjectionOfComplete C hC_nonempty hC_complete hC_convex x} := by
       rw [hu_piecewise]
 
-
-
 -- Local declaration justification (source-local notation): the source theorem statements use `P` as a compact projection abbreviation; keeping it local preserves readable proof terms without exporting syntax.
 local notation "P" => metricProjectionOfComplete C hC_nonempty hC_complete hC_convex
 
@@ -414,8 +412,8 @@ lemma two_point_quadratic_eq_completed_square
         (lam / (2 * (lam + 1))) * ‖x - c‖ ^ (2 : ℕ) := by
   let z : E := lineMap x c (lam / (lam + 1))
   have hlam_one_pos : 0 < lam + 1 := add_pos_of_nonneg_of_pos hlam zero_lt_one
-  have hyc := quadratic_translate_identity c z y
-  have hyx := quadratic_translate_identity x z y
+  have hyc := InnerProductSpace.half_norm_sub_sq_translate c z y
+  have hyx := InnerProductSpace.half_norm_sub_sq_translate x z y
   have hyc' :
       (lam / 2) * ‖y - c‖ ^ (2 : ℕ) =
         (lam / 2) * ‖z - c‖ ^ (2 : ℕ) +
@@ -485,7 +483,6 @@ lemma two_point_quadratic_eq_completed_square
     _ = ((lam + 1) / 2) * ‖y - lineMap x c (lam / (lam + 1))‖ ^ (2 : ℕ) +
           (lam / (2 * (lam + 1))) * ‖x - c‖ ^ (2 : ℕ) := by
             simp [z]
-
 
 /-- For a nonempty complete convex subset `C` of a real inner-product space and `λ ≥ 0`,
 the proximal mapping of `y ↦ (λ / 2) * infDist y C ^ 2` at `x` is the singleton containing

@@ -11,7 +11,6 @@ import Mathlib.Analysis.Normed.Operator.Extend
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
   RealInnerProductSpace InnerProductSpace
@@ -154,14 +153,6 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
       rw [hT_norm]
       exact h_norm_ge T⟩
 
-theorem exists_tensorPouSobolevHsNorm_zero_le_const_mul_norm
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∃ C₂ : ℝ, 0 ≤ C₂ ∧
-      ∀ T : SmoothCcTensor g r s,
-        (tensorPouSobolevHsNorm (I := I) (M := M) g 0 T).toReal ≤ C₂ * ‖T‖ :=
-  DifferentialGeometry.Analysis.Sobolev.Tensor.tensorPouSobolevHsNorm_zero_toReal_le_norm
-    (I := I) (M := M) g r s
-
 noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquivOfForward
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (C₁ : ℝ)
@@ -170,10 +161,10 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquivOfForwa
     TensorPouSobolevHilbert g r s 0 ≃L[ℝ] TensorL2 r s g :=
   TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
     (I := I) (M := M) g r s C₁
-    (exists_tensorPouSobolevHsNorm_zero_le_const_mul_norm
+    (Tensor.tensorPouSobolevHsNorm_zero_toReal_le_norm
       (I := I) (M := M) g r s).choose
     h_norm_le
-    (exists_tensorPouSobolevHsNorm_zero_le_const_mul_norm
+    (Tensor.tensorPouSobolevHsNorm_zero_toReal_le_norm
       (I := I) (M := M) g r s).choose_spec.2
 
 end IntrinsicSobolev

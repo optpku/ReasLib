@@ -90,6 +90,7 @@ zero over nonnegative constants `a`. -/
   sInf (Set.range fun a : ℝ≥0 ↦
     iSup fun f : F ↦ ∫⁻ x in {x | (a : ℝ) < |f.1 x|}, ENNReal.ofReal |f.1 x| ∂μ) = 0
 
+omit [MeasurableSpace Ω] in
 /-- Taking the extended nonnegative value of a real absolute value commutes with
 restriction by a set indicator. -/
 private lemma tailIndicatorOfReal_eq (s : Set Ω) (h : Ω → ℝ) :
@@ -126,7 +127,7 @@ private lemma strictTail_le_two_mul_max_abs_sub (a y : ℝ) :
     have hsub : 0 ≤ |y| - a := sub_nonneg.mpr ha_le
     rw [max_eq_left hsub]
     linarith
-  · simpa [hy] using (show (0 : ℝ) ≤ 2 * max (|y| - a) 0 by positivity)
+  · simp [hy]
 
 /-- Doubling a cutoff preserves almost-everywhere nonnegativity. -/
 private lemma doubleCutoff_aeNonneg (g : IntegrableNonnegativeCutoff μ) :
@@ -267,11 +268,7 @@ lemma constantCutoffExcessCriterion_iff_tailCriterion [IsFiniteMeasure μ]
                       exact ENNReal.ofReal_le_ofReal
                         (strictTail_le_two_mul_max_abs_sub (a : ℝ) ((f.1 : Ω → ℝ) x))
                 _ = (2 : ℝ≥0∞) * ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - (a : ℝ)) 0) := by
-                      simpa [hmax_nonneg] using
-                        (show ENNReal.ofReal (2 * max (|(f.1 : Ω → ℝ) x| - (a : ℝ)) 0) =
-                          (2 : ℝ≥0∞) * ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - (a : ℝ)) 0) by
-                            rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num,
-                              ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ 2 by norm_num)])
+                      simp
         _ = (2 : ℝ≥0∞) *
               ∫⁻ x, ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - (a : ℝ)) 0) ∂μ := by
               rw [MeasureTheory.lintegral_const_mul' 2 _ (by norm_num)]
@@ -386,11 +383,7 @@ lemma integrableCutoffTailCriterion_of_excessCriterion (F : Set (Lp ℝ 1 μ)) :
               _ ≤ ENNReal.ofReal (2 * max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) := by
                     exact ENNReal.ofReal_le_ofReal hreal
               _ = (2 : ℝ≥0∞) * ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) := by
-                    simpa [hmax_nonneg] using
-                      (show ENNReal.ofReal (2 * max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) =
-                        (2 : ℝ≥0∞) * ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) by
-                          rw [show (2 : ℝ≥0∞) = ENNReal.ofReal 2 by norm_num,
-                            ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ 2 by norm_num)])
+                    simp
       _ = (2 : ℝ≥0∞) * ∫⁻ x, ENNReal.ofReal (max (|(f.1 : Ω → ℝ) x| - g.toLp x) 0) ∂μ := by
             rw [MeasureTheory.lintegral_const_mul' 2 _ (by norm_num)]
       _ ≤ (2 : ℝ≥0∞) * iSup (fun f : F ↦
@@ -566,11 +559,9 @@ lemma uniformIntegrable_of_integrableCutoffTailCriterion (F : Set (Lp ℝ 1 μ))
       have hcoe :
           ↑((eLpNorm (gBound.toLp : Ω → ℝ) 1 μ).toNNReal + 1 : ℝ≥0) =
             eLpNorm (gBound.toLp : Ω → ℝ) 1 μ + 1 := by
-        simp [NNReal.coe_add, ENNReal.coe_toNNReal (MeasureTheory.Lp.eLpNorm_ne_top gBound.toLp)]
+        simp [ENNReal.coe_toNNReal (MeasureTheory.Lp.eLpNorm_ne_top gBound.toLp)]
       rw [hcoe]
-      simpa [add_comm] using
-        (le_rfl : ENNReal.ofReal 1 + eLpNorm (gBound.toLp : Ω → ℝ) 1 μ ≤
-          ENNReal.ofReal 1 + eLpNorm (gBound.toLp : Ω → ℝ) 1 μ)
+      simp [add_comm]
     calc
       eLpNorm ((f.1 : Ω → ℝ)) 1 μ
           ≤ eLpNorm (tailSet.indicator ((f.1 : Ω → ℝ))) 1 μ +
@@ -1087,6 +1078,7 @@ private lemma boundedWindowExcessTerm_lintegral_le (g : IntegrableNonnegativeCut
           simpa using lpAbsMeasure_apply_eq_ofReal_setIntegral_abs
             (μ := μ) f MeasurableSet.univ
 
+omit [MeasurableSpace Ω] in
 /-- Adding a fraction of the current bounded-window excess term shrinks
 the same excess by the factor `1 - a` on that window. -/
 private lemma oneStepWindowedExcessSuppression {s : Set Ω} (h g : Ω → ℝ) {a : ℝ}

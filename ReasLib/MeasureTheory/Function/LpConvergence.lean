@@ -509,8 +509,6 @@ variable {Ω : Type u} [MeasurableSpace Ω]
 measurable and the extended `Lᵖ(μ)` seminorm of `f n - g` tends to zero, there is a
 strictly increasing subsequence along which `f n` converges pointwise to `g`
 `μ`-almost everywhere. -/
-@[deprecated_arg hf _hf (since := "2026-12-15"),
-  deprecated_arg hg _hg (since := "2026-12-15")]
 public theorem exists_seq_tendsto_ae_of_tendsto_eLpNorm
     {E : Type v} [NormedAddCommGroup E] {μ : Measure Ω} {p : ℝ≥0∞}
     {f : ℕ → Ω → E} {g : Ω → E} (hp : p ≠ 0)

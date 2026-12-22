@@ -161,7 +161,7 @@ private theorem imageSubobjectToQuotient_eq_subobjectSubquotient {A : C} {X Y : 
   let π : A ⟶ cokernel X.arrow := cokernel.π X.arrow
   -- Local instance justification (defeq pin): the named quotient projection is used in the
   -- following calculation, while its epimorphism property should not be registered globally.
-  letI : Epi π := by
+  let : Epi π := by
     dsimp [π]
     infer_instance
   calc
@@ -239,18 +239,16 @@ private theorem kernelSubobject_toQuotient_eq_subobjectOfLE {A : C} {X Y : Subob
     · have hFactorsKernel : (kernelSubobject (cokernel.π X.arrow)).Factors
           ((kernelSubobject (Y.arrow ≫ cokernel.π X.arrow)).arrow ≫ Y.arrow) := by
         rw [kernelSubobject_factors_iff]
-        simpa [Category.assoc] using kernelSubobject_arrow_comp (Y.arrow ≫ cokernel.π X.arrow)
+        simp [Category.assoc]
       have hXkernel : X = kernelSubobject (cokernel.π X.arrow) := by
         exact subobject_eq_kernel_cokernel X
       simpa [hXkernel] using hFactorsKernel
     · apply (cancel_mono Y.arrow).1
-      simpa [Category.assoc, Subobject.ofLE_arrow] using
-        (Subobject.factorThru_arrow X
-          ((kernelSubobject (Y.arrow ≫ cokernel.π X.arrow)).arrow ≫ Y.arrow) _)
+      simp [Category.assoc, Subobject.ofLE_arrow]
   · rw [← Subobject.mk_arrow (kernelSubobject (Y.arrow ≫ cokernel.π X.arrow))]
     refine Subobject.mk_le_mk_of_comm
       (factorThruKernelSubobject (Y.arrow ≫ cokernel.π X.arrow) (Subobject.ofLE X Y hXY) ?_) ?_
-    · simpa [Category.assoc, Subobject.ofLE_arrow] using cokernel.condition X.arrow
+    · simp
     · rw [factorThruKernelSubobject_comp_arrow]
 
 /-- The canonical map `Y ⟶ Y / X` kills the subobject `X ⊆ Y`. -/
@@ -309,15 +307,12 @@ theorem subobjectToSubquotient_epi {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
             exact subobjectToSubquotient_comp_subobjectSubquotientInclusion hXY
   -- Local instance justification (proof-local temporary data): these epimorphism facts only
   -- support the final cancellation step and do not define canonical ambient instances.
-  letI : Epi (factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow)) := inferInstance
-  letI : Epi e.hom := inferInstance
-  haveI : Epi (factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow) ≫ e.hom) := inferInstance
+  let : Epi (factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow)) := inferInstance
+  let : Epi e.hom := inferInstance
+  have : Epi (factorThruImageSubobject (Y.arrow ≫ cokernel.π X.arrow) ≫ e.hom) := inferInstance
   simpa [hComp]
 
-/-- The canonical quotient map `Y ⟶ Y / X` is available to typeclass search. -/
-instance instEpiSubobjectToSubquotient {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
-    Epi (subobjectToSubquotient hXY) :=
-  subobjectToSubquotient_epi hXY
+attribute [instance] CategoryTheory.subobjectToSubquotient_epi
 
 /-- The canonical sequence `0 ⟶ X ⟶ Y ⟶ Y / X ⟶ 0` is short exact. -/
 theorem subobjectToSubquotient_shortExact {A : C} {X Y : Subobject A} (hXY : X ≤ Y) :
@@ -399,7 +394,7 @@ private theorem isSubquotient_of_epi_of_le {B T : C} {Q S : Subobject B}
   let g : (QS : C) ⟶ T := eQ.hom ≫ f
   -- Local instance justification (defeq pin): this transported epimorphism is needed only for
   -- the kernel comparison below and is not a canonical instance on arbitrary maps.
-  letI : Epi g := by
+  let : Epi g := by
     dsimp [g]
     infer_instance
 
@@ -418,17 +413,13 @@ private theorem isSubquotient_of_epi_of_le {B T : C} {Q S : Subobject B}
               QS.arrow := by
                 simp [Category.assoc]
       _ = eK.hom ≫ ((kernelSubobject f).arrow ≫ eQ.inv) ≫ QS.arrow := by
-            simpa [g, Category.assoc] using
-              congrArg (fun k => eK.hom ≫ k ≫ QS.arrow)
-                (kernelSubobjectIsoComp_inv_arrow (f := eQ.hom) (g := f))
+            simp [g, Category.assoc]
       _ = eK.hom ≫ (kernelSubobject f).arrow ≫ (eQ.inv ≫ QS.arrow) := by
             simp [Category.assoc]
       _ = eK.hom ≫ (kernelSubobject f).arrow ≫ Subobject.ofLE Q S hQS := by
             rw [Subobject.underlyingIso_arrow]
       _ = KS.arrow := by
-            simpa [eK, KS] using
-              (Subobject.underlyingIso_hom_comp_eq_mk
-                ((kernelSubobject f).arrow ≫ Subobject.ofLE Q S hQS))
+            simp [eK, KS]
       _ = Subobject.ofLE KS QS hKSQS ≫ QS.arrow := by
             rw [Subobject.ofLE_arrow]
   have hKernel : kernelSubobject g = Subobject.mk (Subobject.ofLE KS QS hKSQS) := hKernel'.symm

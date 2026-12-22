@@ -60,7 +60,7 @@ lemma read_named (M : A → Machine) (N n : A → ℕ) (D : A → ℝ)
     (fun z => (M z).base) hb hbase
   exact ⟨hC,hB,hA.sub ((Named.invNatPow (fun z => (M z).base) _ hb hK).mul hB)⟩
 
-lemma numerator_named (b K a l : A → ℕ) (r : A → Rule) (u v : A → ℝ)
+lemma numerator_named (b K a l : A → ℕ) (r : A → TapeInstruction) (u v : A → ℝ)
     (hb : Computable b) (hK : Computable K) (ha : Computable a) (hl : Computable l)
     (hr : Computable r) (hu : Named u) (hv : Named v) :
     Named (fun z => LocalRule.branchNumerator (b z) (K z) (a z) (l z) (r z) (u z) (v z)) := by

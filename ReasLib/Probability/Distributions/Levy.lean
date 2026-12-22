@@ -408,7 +408,7 @@ private lemma gaussianAbsTail_real {a : ℝ} (ha : 0 < a) :
   have hset : ({z : ℝ | a ≤ |z|} : Set ℝ) = Set.Iic (-a) ∪ Set.Ici a := by
     -- Proof comment: the event `a ≤ |z|` splits into the two outer Gaussian tails.
     ext z
-    simpa [le_abs']
+    simp [le_abs']
   have hdisj : Disjoint (Set.Iic (-a)) (Set.Ici a) := by
     refine Set.disjoint_left.2 ?_
     intro z hz1 hz2
@@ -530,9 +530,7 @@ lemma cdf_levyDistribution :
     have hsum :
         (ν ({0} : Set ℝ) + ν {z : ℝ | 1 / Real.sqrt x ≤ |z|}).toReal =
           (ν ({0} : Set ℝ)).toReal + (ν {z : ℝ | 1 / Real.sqrt x ≤ |z|}).toReal := by
-      simpa using
-        ENNReal.toReal_add (measure_ne_top ν ({0} : Set ℝ))
-          (measure_ne_top ν {z : ℝ | 1 / Real.sqrt x ≤ |z|})
+      simp
     change (ν ({0} : Set ℝ) + ν {z : ℝ | 1 / Real.sqrt x ≤ |z|}).toReal =
       2 * (1 - cdf (gaussianReal (0 : ℝ) 1) (1 / Real.sqrt x))
     rw [hsum]
@@ -824,7 +822,7 @@ private lemma map_coeNNRealReal_pow
       -- Proof comment: the convolution unit `δ₀` is preserved by the canonical inclusion.
       apply ProbabilityMeasure.toMeasure_injective
       change Measure.map ((↑) : NNReal → ℝ) (Measure.dirac (0 : NNReal)) = Measure.dirac (0 : ℝ)
-      simpa using (Measure.map_dirac' measurable_coe_nnreal_real (0 : NNReal))
+      simp
   | n + 1 => by
       -- Proof comment: rewrite the successor power as one more convolution and apply the
       -- pushforward-through-convolution bridge from `map_coeNNRealReal_conv`.
@@ -908,9 +906,7 @@ private lemma levyDistribution_ne_dirac (x : ℝ) :
       rw [ProbabilityTheory.cdf_eq_real, MeasureTheory.Measure.real_def]
       have hx_not_mem : x ∉ Set.Iic (x / 2) := by
         simp [not_le.mpr hx_half_lt]
-      simpa [hx_not_mem] using
-        (MeasureTheory.diracProba_toMeasure_apply'
-          x (A := Set.Iic (x / 2)) measurableSet_Iic)
+      simp [hx_not_mem]
     have hmu_cdf :
         cdf (levyDistribution : Measure ℝ) (x / 2) =
           2 * (1 - cdf (gaussianReal (0 : ℝ) 1) (1 / Real.sqrt (x / 2))) := by
@@ -961,10 +957,7 @@ private lemma sqrt_two_mul_nnrealSquareScale (n : ℕ+) (t : NNReal) :
         Real.sqrt (((n : ℝ) ^ (2 : ℕ)) * (2 * (t : ℝ))) := by
           simp [nnrealSquareScaleMap, pow_two, mul_assoc, mul_left_comm, mul_comm]
     _ = Real.sqrt ((n : ℝ) ^ (2 : ℕ)) * Real.sqrt (2 * (t : ℝ)) := by
-          simpa using
-            Real.sqrt_mul
-              (show 0 ≤ ((n : ℝ) ^ (2 : ℕ)) by positivity)
-              (show 0 ≤ 2 * (t : ℝ) by positivity)
+          simp
     _ = (n : ℝ) * Real.sqrt (2 * (t : ℝ)) := by
           rw [show ((n : ℝ) ^ (2 : ℕ)) = (n : ℝ) ^ 2 by rfl, Real.sqrt_sq_eq_abs,
             abs_of_nonneg hn]
@@ -1007,7 +1000,7 @@ private lemma levyLaplace_eq_positiveGaussianIntegral
           have hpdf : gaussianPDFReal (0 : ℝ) 1 |z| = gaussianPDFReal (0 : ℝ) 1 z := by
             simp [ProbabilityTheory.gaussianPDFReal_def, pow_two]
           have hinv : (|z|⁻¹) ^ (2 : ℕ) = (z⁻¹) ^ (2 : ℕ) := by
-            simpa using (sq_abs (z⁻¹))
+            simp
           change
             gaussianPDFReal (0 : ℝ) 1 z * Real.exp (-((t : ℝ) * (z⁻¹) ^ (2 : ℕ))) =
               gaussianPDFReal (0 : ℝ) 1 |z| * Real.exp (-((t : ℝ) * (|z|⁻¹) ^ (2 : ℕ)))
@@ -1190,7 +1183,6 @@ private lemma subReciprocalGaussian_integral_eq_fullGaussian {c : ℝ} (hc : 0 <
       ∫ x : ℝ, Real.exp (-((x ^ (2 : ℕ)) / 2))
           = ∫ x : ℝ, Real.exp (-((1 / 2 : ℝ) * x ^ (2 : ℕ))) := by
               refine integral_congr_ae <| Filter.Eventually.of_forall fun x ↦ ?_
-              congr 1
               ring
       _ = Real.sqrt (Real.pi / (1 / 2 : ℝ)) := by
             simpa using integral_gaussian (1 / 2 : ℝ)
@@ -1491,7 +1483,7 @@ lemma levyDistribution_isStableWithIndexHalf :
                 measurable_coe_nnreal_real]
             congr 1
             ext x
-            simp [coe_nnrealSquareScaleMap, mul_assoc, mul_left_comm, mul_comm]
+            simp [coe_nnrealSquareScaleMap, mul_comm]
     _ = ProbabilityMeasure.mapAEMeasurable levyDistribution
           (measurable_affineMap ((n : ℝ) ^ (2 : ℕ)) 0).aemeasurable := by
             rw [map_levyDistributionNNReal_coe]
@@ -1502,9 +1494,9 @@ lemma levyDistribution_isStableWithIndexHalf :
               have htwo : (1 / (1 / 2 : ℝ)) = 2 := by
                 norm_num
               rw [htwo]
-              simpa using (Real.rpow_natCast (n : ℝ) 2)
+              simp
             ext x
-            simp [hscale]
+            simp
 
 /-- The Lévy CDF is the cumulative distribution function of a strictly `1/2`-stable
 probability measure on `ℝ`. -/

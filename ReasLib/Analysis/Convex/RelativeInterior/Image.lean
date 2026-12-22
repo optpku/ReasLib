@@ -252,7 +252,7 @@ theorem ContinuousLinearMap.zero_mem_sri_sub_image_of_subset_closure_convexHull
       rcases Set.mem_sub.mp hw with ⟨y, hy, Lx, hx_im, hw_eq⟩
       rcases hx_im with ⟨x, hx, rfl⟩
       refine ⟨(x, y), ⟨hx, hy⟩, ?_⟩
-      simpa [Ψ, hw_eq]
+      simp [Ψ, hw_eq]
   have hS_subset_closureHull : S ⊆ closure (convexHull ℝ (B - L '' A)) := by
     intro w hw
     rcases Set.mem_sub.mp hw with ⟨y, hy, Lx, hx_im, hw_eq⟩

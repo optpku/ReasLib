@@ -98,7 +98,7 @@ public theorem Real.le_liminf_of_tendsto_of_le {u v : ℕ → ℝ} {L : ℝ}
   rw [Filter.liminf_eq]
   have h_bdd_above : BddAbove {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
     use (Filter.liminf (fun n => (v n : EReal)) Filter.atTop).toReal + 1
-    intro a ha; simp only [Set.mem_setOf_eq] at ha
+    intro a ha; simp only [Set.mem_ofPred_eq] at ha
     have h_a_le : (a : EReal) ≤ Filter.liminf (fun n => (v n : EReal)) Filter.atTop := by
       apply Filter.le_liminf_of_le
       · simp only [Filter.IsCoboundedUnder, Filter.IsCobounded]; use ⊤; intro b _; exact le_top
@@ -109,7 +109,7 @@ public theorem Real.le_liminf_of_tendsto_of_le {u v : ℕ → ℝ} {L : ℝ}
   have h_dense : ∀ ε > 0, L - ε ≤ sSup {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
     intro ε hε
     have h_L_eps_in : L - ε ∈ {a | ∀ᶠ n in Filter.atTop, a ≤ v n} := by
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       have h_ev : ∀ᶠ n in Filter.atTop, L - ε < u n :=
         hu.eventually (Ioi_mem_nhds (by linarith : L - ε < L))
       filter_upwards [h_ev] with n hn
@@ -402,7 +402,7 @@ public theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_lim
           (a := (⊤ : EReal)) h)
     · intro h
       refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
-      · simpa [h]
+      · simp [h]
       · exact le_top
   · constructor
     · intro h
@@ -412,7 +412,7 @@ public theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_lim
     · intro h
       refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
       · exact bot_le
-      · simpa [h]
+      · simp [h]
 
 namespace Net
 

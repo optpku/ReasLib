@@ -35,9 +35,6 @@ namespace Pseudofunctor
 variable {B : Type uB} [Bicategory.{wB, vB} B]
 variable {C : Type uC} [Bicategory.{wC, vC} C]
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- The naturality isomorphism for the left unit comparison of a pseudofunctor. -/
 private def idCompStrongTransNaturality
     (F : Pseudofunctor B C) {a b : B} (f : a ⟶ b) :

@@ -18,7 +18,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionD
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.OrderZero.Bound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredTensors
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleGridPartialSum
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
 
 open DifferentialGeometry.TensorMetric
@@ -210,7 +210,7 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
               (unitTensor (I := I) (M := M) x))) om) from by
       rw [cometricRaiseSlot0Field_toSection]]
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 2 x _ om]
-    rw [interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 3 x
+    rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 3 x
       (inverseMetricSharpFib (I := I) g₀ x om) _ w]
     rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
@@ -231,7 +231,8 @@ theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_repr (g₀ g₁ 
     change g₀.inner x
       (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))
       (inverseMetricSharpFib (I := I) g₀ x om) = _
-    rw [cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
+    rw [Spectral.CurvatureCoefficientDifferenceJetTower.cotangentToDual_eq_inner_sharp
+      (I := I) (M := M) g₀ x om
       (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (v 0) (v 1) (v 2))]
   rw [hL]
   rw [deTurckLieConnectionDifferenceDerivativeKernelRaisedCc]
@@ -423,14 +424,15 @@ lemma deTurckLieConnectionDifferenceDerivativeSlotInsert_perturbSharp_eq_raise_c
         slotInsertEndomorphism (I := I) (M := M) 1 0 x
           (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
     rw [slotInsertEndomorphism_apply_eval]
-    rw [toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x om
+    rw [Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om
       (Function.update w 0 (tangentLinearMapToModel
         (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
     rw [Function.update_self, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply]
     rw [show (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) =
         deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
-    rw [cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
+    rw [Spectral.CurvatureCoefficientDifferenceJetTower.cotangentToDual_eq_inner_sharp
+      (I := I) (M := M) g₀ x om
       (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)))]
     rw [inner_deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib]
@@ -446,7 +448,7 @@ lemma deTurckLieConnectionDifferenceDerivativeSlotInsert_perturbSharp_eq_raise_c
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)
             (unitTensor (I := I) (M := M) x))) om) from rfl]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 1 x
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 1 x
     (inverseMetricSharpFib (I := I) g₀ x om) _ w]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -610,15 +612,6 @@ lemma riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenc
   rw [hsec]
   exact riemannianFiberNormSq_add_le (I := I) (M := M) g r (s + j) x _ _
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_fixedField_riemannianFiberNormSq_jet_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (F : SmoothCcTensor g₀ r s) :
-    ∃ c : ℕ → ℝ, (∀ j, 0 ≤ c j) ∧ ∀ (j : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-        ((iteratedCovGrad (I := I) g₀ r s j F).toSection x) ≤ c j :=
-  _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.exists_backgroundJet_riemannianFiberNormSq_bound g₀ r s F
-
 omit [SigmaCompactSpace M] in
 theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -633,7 +626,7 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
             ((iteratedCovGrad (I := I) g₀ 1 2 j
               (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) ≤
-          CA j * antidiagonalTupleGridPartialSum
+          CA j * antidiagonalTupleGridWindow
             (fun j' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j') x
               ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x)) (j + 2) := by
   classical
@@ -648,8 +641,8 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
     ((iteratedCovGrad (I := I) g₀ 0 2 j' T).toSection x) with hb_def
   have hb : ∀ j', 0 ≤ b j' :=
     fun j' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j') x _
-  set G : ℝ := antidiagonalTupleGridPartialSum b (j + 2) with hG_def
-  have hG_nn : 0 ≤ G := antidiagonalTupleGridPartialSum_nonneg b hb (j + 2)
+  set G : ℝ := antidiagonalTupleGridWindow b (j + 2) with hG_def
+  have hG_nn : 0 ≤ G := antidiagonalTupleGridWindow_nonneg b hb (j + 2)
   have hcell : ∀ i ∈ Finset.range (j + 1), ∀ l ∈ Finset.range (j + 1 - i),
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x
           ((iteratedCovGrad (I := I) g₀ 1 2 i (raisedKoszul (I := I) g₀ g₁)).toSection x) *
@@ -668,7 +661,7 @@ theorem connectionDifferenceSection_covariant_antidiagonal_sum_bound
       Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb l (i + 1) (by omega)
     have hgrid_le_G : Combinatorics.antidiagonalTupleGrid b (l + (i + 1)) ≤ G := by
       rw [hG_def]
-      refine antidiagonalTupleGrid_le_partialSum b hb ?_
+      refine antidiagonalTupleGrid_le_window b hb ?_
       rw [Finset.mem_range] at hi hl
       omega
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + i) x

@@ -64,19 +64,6 @@ private def pairingPoint {V : Y.Etale} (v : (toSmallEtalePoint ybar).fiber.obj V
     (x : Fiber f ybar) : baseChangeScheme f V :=
   pairingSchemeHom f ybar v x (default : Spec (.of ybar.K))
 
-/-- The point recorded by `SpecToEquivOfField` is the image of the unique point
-of `Spec K`. -/
-private theorem specToEquivOfField_fst_eq_apply {K : Type u} [Field K] {S : Scheme.{u}}
-    (g : Spec (.of K) ⟶ S) :
-    (SpecToEquivOfField K S g).1 = g default :=
-  (Eq.trans
-      (Scheme.fromSpecResidueField_apply (SpecToEquivOfField K S g).1
-        (Spec.map (SpecToEquivOfField K S g).2 default)).symm
-      (Scheme.Hom.comp_apply (Spec.map (SpecToEquivOfField K S g).2)
-        (S.fromSpecResidueField (SpecToEquivOfField K S g).1) default).symm).trans
-    (congrArg (fun h : Spec (.of K) ⟶ S ↦ h default)
-      ((SpecToEquivOfField K S).left_inv g))
-
 include fQuasiFinite fLocallyFiniteType
 
 -- Restriction domains agree by unfolding the private open-shrinking definitions.

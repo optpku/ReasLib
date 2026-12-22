@@ -34,11 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma sum_sq_le_sq_sum_of_nonneg (V F I2 : ℝ)
-    (hV : 0 ≤ V) (hF : 0 ≤ F) (hI2 : 0 ≤ I2) :
-    V ^ 2 + F ^ 2 + I2 ^ 2 ≤ (V + F + I2) ^ 2 := by
-  nlinarith [mul_nonneg hV hF, mul_nonneg hV hI2, mul_nonneg hF hI2]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma V_eq_iteratedFDeriv_zero_norm

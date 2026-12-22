@@ -18,7 +18,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exp_two_conformalFactor_le_one (z : ℝ) :
     Real.exp (2 * conformalFactor z) ≤ 1 := by

@@ -13,9 +13,7 @@ open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise_nonneg)
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -163,12 +161,6 @@ private lemma tensorL2Norm_eq_norm_toCcTensor
     rw [← Real.sqrt_sq h_norm_nn, h_sq]
   rw [h_rhs]
 
-private lemma coe_nnnorm_eq_ofReal_norm_scalar {X : Type*} [SeminormedAddCommGroup X]
-    (x : X) :
-    (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
-    ← ofReal_norm x]
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma ofReal_tensorL2Norm_le_norm_ennreal
@@ -181,7 +173,7 @@ private lemma ofReal_tensorL2Norm_le_norm_ennreal
   have h_l2_le_h1 :
       ‖S.toCcTensor‖ ≤ ‖S‖ :=
     SmoothCcTensorH1.l2Norm_le_h1Norm (I := I) (M := M) S
-  rw [coe_nnnorm_eq_ofReal_norm_scalar S]
+  rw [coe_nnnorm_eq_ofReal_norm S]
   exact ENNReal.ofReal_le_ofReal h_l2_le_h1
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -219,20 +211,6 @@ theorem tensorChartComponentScalar_eLpNorm_le
       (ofReal_tensorL2Norm_le_norm_ennreal (I := I) (M := M) g r s S)
       (by exact zero_le)
   exact h_smoothCc'.trans h_rhs_le
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorChartComponentScalar_eLpNorm_le_forall
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ∃ C₀ : ℝ, 0 ≤ C₀ ∧
-      ∀ (S : SmoothCcTensorH1 g r s) (α : M)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        eLpNorm (tensorChartComponentScalar (I := I) (M := M)
-            g r s S.toCcTensor α Idx Jdx) 2
-          (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-          ENNReal.ofReal C₀ * (‖S‖₊ : ℝ≥0∞) :=
-  tensorChartComponentScalar_eLpNorm_le
-    (I := I) (M := M) g r s
 
 end ScalarUniform
 
@@ -322,26 +300,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    wkpNormChart (I := I) (M := M) 1 2
-        (tensorChartComponentScalar (I := I) (M := M)
-          g r s S α Idx Jdx) = 0 := by
-  have h_zero :=
-    chartAtlasPOU_eq_zero_of_notMem_activeFinset (I := I) (M := M) hα
-  have h_scalar_zero :
-      tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx = 0 :=
-    tensorChartComponentScalar_eq_zero_of_pou_zero
-      (I := I) (M := M) g r s α h_zero S Idx Jdx
-  rw [h_scalar_zero]
-  exact wkpNormChart_zero_fun (I := I) (M := M) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
 
 end ChartSobolev
 

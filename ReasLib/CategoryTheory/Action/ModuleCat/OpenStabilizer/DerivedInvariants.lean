@@ -58,7 +58,7 @@ def trivialFunctor : ModuleCat.{max u v} R ⥤ DiscreteModuleCat R G where
     intro x
     have h : (MulAction.stabilizer G x : Set G) = Set.univ := by
       ext g
-      simp [MulAction.mem_stabilizer_iff, Action.trivial]
+      simp [Action.trivial]
       rfl
     rw [h]
     exact isOpen_univ⟩

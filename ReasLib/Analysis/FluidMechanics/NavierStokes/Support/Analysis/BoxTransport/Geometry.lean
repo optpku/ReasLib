@@ -48,7 +48,7 @@ theorem globalFlow_zero : IsGlobalFlow (fun _ => (0 : Space)) (fun _ x => x) := 
       (fun s => (hder s).deriv) t 0
     exact hc.trans hγ
 
-theorem identity_routing {n : ℕ} (a h : Fin n → RationalSpace)
+theorem identity_routing {n : ℕ} (a h : Fin n → RationalVector3)
     (hh : ∀ i j, 0 < h i j) :
     ∃ U : Field, ∃ Φ : ℝ → Space → Space,
       AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a a h h Φ := by
@@ -59,7 +59,7 @@ theorem identity_routing {n : ℕ} (a h : Fin n → RationalSpace)
   ext j
   simp [prescribedAffine, ne_of_gt (hh i j)]
 
-theorem empty_routing (a b h k : Fin 0 → RationalSpace) :
+theorem empty_routing (a b h k : Fin 0 → RationalVector3) :
     ∃ U : Field, ∃ Φ : ℝ → Space → Space,
       AdmissibleField U ∧ IsGlobalFlow U Φ ∧ Delivers a b h k Φ := by
   refine ⟨fun _ => 0, fun _ x => x, admissible_zero, globalFlow_zero, ?_⟩
@@ -117,7 +117,7 @@ theorem realBox_disjoint_iff {c d h k : Space}
       linarith
   exact (Set.disjoint_left.mp hdis) hx hy
 
-theorem solidBox_disjoint_iff {a b h k : RationalSpace}
+theorem solidBox_disjoint_iff {a b h k : RationalVector3}
     (hh : ∀ j, 0 ≤ h j) (hk : ∀ j, 0 ≤ k j) :
     Disjoint (solidBox a h) (solidBox b k) ↔
       ∃ j, h j + k j < |a j - b j| := by
@@ -172,11 +172,11 @@ theorem padded_boxes_disjoint_of_clearance {c d h k : Space} {R η : ℝ}
   have := hk j
   linarith
 
-def coordinateGap (a b h k : RationalSpace) : ℚ :=
+def coordinateGap (a b h k : RationalVector3) : ℚ :=
   (Finset.univ : Finset (Fin 3)).sup' Finset.univ_nonempty
     (fun j => |a j - b j| - h j - k j)
 
-theorem coordinateGap_pos_iff (a b h k : RationalSpace) :
+theorem coordinateGap_pos_iff (a b h k : RationalVector3) :
     0 < coordinateGap a b h k ↔ ∃ j, h j + k j < |a j - b j| := by
   simp only [coordinateGap, Finset.lt_sup'_iff, Finset.mem_univ, true_and]
   constructor <;> rintro ⟨j, hj⟩ <;> exact ⟨j, by linarith⟩
@@ -197,7 +197,7 @@ theorem positive_finset_lower_bound {ι : Type*} [DecidableEq ι]
       · exact min_le_right _ _
       · exact (min_le_left _ _).trans (hgf j hj)
 
-theorem uniform_rational_gap {n : ℕ} (a h : Fin n → RationalSpace)
+theorem uniform_rational_gap {n : ℕ} (a h : Fin n → RationalVector3)
     (hh : ∀ i j, 0 ≤ h i j)
     (hdis : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j))) :
     ∃ g : ℚ, 0 < g ∧ ∀ i j, i ≠ j →
@@ -216,7 +216,7 @@ theorem uniform_rational_gap {n : ℕ} (a h : Fin n → RationalSpace)
   obtain ⟨l, hlmem, hl⟩ := (Finset.le_sup'_iff Finset.univ_nonempty).mp hb
   exact ⟨l, by dsimp at hl; linarith⟩
 
-theorem exists_expansion_factor {n : ℕ} (a b h k : Fin n → RationalSpace)
+theorem exists_expansion_factor {n : ℕ} (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 ≤ h i j) (hk : ∀ i j, 0 ≤ k i j)
     (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))
     (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))
@@ -262,7 +262,7 @@ theorem exists_expansion_factor {n : ℕ} (a b h k : Fin n → RationalSpace)
       Λ * g ≤ Λ * |b i l - b j l| := mul_le_mul_of_nonneg_left hgabs hΛ0
       _ = |Λ * b i l - Λ * b j l| := by rw [← mul_sub, abs_mul, abs_of_nonneg hΛ0]
 
-theorem exists_rational_padding {n : ℕ} (a b h k : Fin n → RationalSpace)
+theorem exists_rational_padding {n : ℕ} (a b h k : Fin n → RationalVector3)
     (hh : ∀ i j, 0 ≤ h i j) (hk : ∀ i j, 0 ≤ k i j)
     (ha : Pairwise fun i j => Disjoint (solidBox (a i) (h i)) (solidBox (a j) (h j)))
     (hb : Pairwise fun i j => Disjoint (solidBox (b i) (k i)) (solidBox (b j) (k j)))
@@ -304,7 +304,7 @@ theorem exists_rational_padding {n : ℕ} (a b h k : Fin n → RationalSpace)
       |(b i l : ℝ) - (b j l : ℝ)|
     exact_mod_cast hlt
 
-def parkingCenter (K R : ℚ) (i : ℕ) : RationalSpace :=
+def parkingCenter (K R : ℚ) (i : ℕ) : RationalVector3 :=
   ![K + 30 * R * ((i : ℚ) + 1), 0, 0]
 
 theorem parking_separated {K R : ℚ} (hR : 0 < R) {i j : ℕ} (hij : i ≠ j) :
@@ -320,7 +320,7 @@ theorem parking_separated {K R : ℚ} (hR : 0 < R) {i j : ℕ} (hij : i ≠ j) :
     nlinarith
 
 theorem parking_clearance {K R : ℚ} (hR : 0 < R)
-    (q : RationalSpace) (hq : |q 0| ≤ K) (i : ℕ) :
+    (q : RationalVector3) (hq : |q 0| ≤ K) (i : ℕ) :
     30 * R ≤ |parkingCenter K R i 0 - q 0| := by
   have hq' : q 0 ≤ K := (le_abs_self _).trans hq
   have hi : (0 : ℚ) ≤ (i : ℚ) := Nat.cast_nonneg i
@@ -328,7 +328,7 @@ theorem parking_clearance {K R : ℚ} (hR : 0 < R)
     30 * R ≤ parkingCenter K R i 0 - q 0 := by dsimp [parkingCenter]; nlinarith
     _ ≤ |parkingCenter K R i 0 - q 0| := le_abs_self _
 
-theorem exists_parking_offset {n : ℕ} (a b : Fin n → RationalSpace) (Λ : ℚ) :
+theorem exists_parking_offset {n : ℕ} (a b : Fin n → RationalVector3) (Λ : ℚ) :
     ∃ K : ℚ, 4 * Λ ≤ K ∧ (∀ i, |Λ * a i 0| ≤ K) ∧ (∀ i, |Λ * b i 0| ≤ K) := by
   let f : Option (Bool × Fin n) → ℚ
     | none => 4 * Λ
@@ -418,7 +418,7 @@ theorem diagonal_affine_image (c d h s : Space) (hs : ∀ j, 0 < s j) :
       field_simp
       ring
 
-theorem prescribedAffine_image (a b h k : RationalSpace)
+theorem prescribedAffine_image (a b h k : RationalVector3)
     (hh : ∀ j, 0 < h j) (hk : ∀ j, 0 < k j) :
     prescribedAffine a b h k '' solidBox a h = solidBox b k := by
   let s : Space := fun j => ((k j / h j : ℚ) : ℝ)

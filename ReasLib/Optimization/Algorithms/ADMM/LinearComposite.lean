@@ -187,7 +187,6 @@ variable [Fintype ι]
 variable [AddCommMonoid X] [Module ℝ X]
 variable [∀ i, NormedAddCommGroup (Y i)] [∀ i, NormedSpace ℝ (Y i)]
 
-
 -- Local declaration justification (source-local notation): retain the source API's concise name for the canonical PiLp product within each section.
 local notation "Z" => PiLp (2 : ENNReal) Y
 
@@ -529,21 +528,6 @@ instance
   inferInstance
 
 namespace ADMMFiniteSumLinearCompositeTrajectoryV1
-
-/-- Along an full-column-rank finite-sum linear-composite trajectory, the `x`-iterate is the displayed explicit
-full-column-rank update formula. -/
-theorem x_step_formula
-    {A : ∀ i, X →ₗ[ℝ] Y i}
-    {ρ : PosReal}
-    {g : ∀ i, Y i → EReal}
-    {x : ℕ → X}
-    {z y : ℕ → Z}
-    {x0 : X}
-    {z0 y0 : Z}
-    (h : IsADMMFiniteSumLinearCompositeTrajectoryV1FullColumnRank A ρ g x z y x0 z0 y0)
-    (k : ℕ) :
-    x (k + 1) = admm_finite_sum_linear_composite_v1_x_update A h.fullColumnRank ρ (z k) (y k) :=
-  h.x_step_eq k
 
 /-- Along an full-column-rank finite-sum linear-composite trajectory, the inherited canonical stacked ADMM `z`-step is exactly
 the aggregate separable proximal update from the textbook. -/

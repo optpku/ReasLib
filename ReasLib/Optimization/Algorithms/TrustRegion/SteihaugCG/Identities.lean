@@ -42,7 +42,7 @@ private lemma step_next_eq_ofLp
     (A : SteihaugCGAlgorithm n) {j : ℕ} (hContinue : A.continuingIteration j) :
     (A.step (j + 1)).ofLp = (A.step j).ofLp + A.α j • (A.searchDirection j).ofLp := by
   -- Pass to coordinate form once so later `mulVec` calculations stay in one spelling world.
-  simpa using congrArg WithLp.ofLp (A.step_next_eq hContinue)
+  simpa using congrArg WithLp.ofLp (A.stepUpdate j hContinue)
 
 /-- On an interior trial step, the gradient update in coordinates adds the scaled Hessian
 action on the search direction. -/
@@ -53,7 +53,7 @@ private lemma gradient_next_eq_ofLp
     (A.gradient (j + 1)).ofLp = (A.gradient j).ofLp +
       A.α j • A.hessianApprox.mulVec (A.searchDirection j).ofLp := by
   -- This is the owner recurrence from Step 3, rewritten on `ofLp` coordinates.
-  simpa using A.gradient_next_eq hContinue hInterior
+  simpa using A.gradientUpdate j hContinue hInterior
 
 /-- Along a continuing interior history, the gradient satisfies `g_j = g₀ + B s_j`. -/
 private lemma gradient_eq_initialGradient_add_hessian_mulVec_step
@@ -162,7 +162,7 @@ private lemma weightMatrix_mulVec_preconditionedGradient_eq_gradient
       have hInteriorK : A.weightedNorm (A.step (k + 1)) < A.Δ :=
         hInterior k (Nat.lt_succ_self k)
       -- Step `4` stores `v_(k+1) = W⁻¹ g_(k+1)`, so the same recovery works at the next index.
-      rw [A.preconditionedGradient_next_eq hContinueK hInteriorK]
+      rw [A.preconditionedGradientUpdate k hContinueK hInteriorK]
       simp [Matrix.mulVec_mulVec, A.weightMatrixMulInv, Matrix.one_mulVec]
 
 /-- If `W v_i = g_i` and `W v_k = g_k`, symmetry of the positive definite weight matrix
@@ -458,7 +458,7 @@ private lemma residualPairing_ne_zero_of_searchDirectionCurvature
         A.betaDenominatorNeZero i hContinueI hInteriorI hResidualI
       have hBetaZero : A.β i = 0 := by
         rw [A.betaUpdate i hContinueI hInteriorI hResidualI]
-        simp [SteihaugCGAlgorithm.residualPairing, hResidualZero, hDenomNe]
+        simp [hResidualZero]
       have hDirectionZero : (A.searchDirection (i + 1)).ofLp = 0 := by
         -- The successor search direction is `-v_(i+1) + β_i d_i`, and both terms now vanish.
         rw [A.searchDirection_next_eq hContinueI hInteriorI hResidualI, hBetaZero]
@@ -529,7 +529,7 @@ private lemma searchDirection_weightMatrix_eq_ratio_aux
         A.residualPairing_ne_zero_of_searchDirectionCurvature hContinue hInterior hResidual
           hCurvatureNeZero
       -- The diagonal case is just the identity factor `r_i / r_i = 1`.
-      simp [Nat.add_zero, hResidualNe]
+      simp [hResidualNe]
   | succ m ih =>
       have hResidualNeInitial :
           A.residualPairing i ≠ 0 := by
@@ -676,7 +676,7 @@ theorem quadraticModel_step_succ_eq_sub
           A.α i * ((A.searchDirection i).ofLp ⬝ᵥ A.hessianApprox.mulVec (A.step i).ofLp) +
           (1 / 2 : ℝ) * A.α i ^ (2 : ℕ) * matrixQuadratic A.hessianApprox (A.searchDirection i) := by
     -- Specialize the generic quadratic increment formula to the actual Steihaug step.
-    simpa [A.step_next_eq hContinue, matrixQuadratic] using
+    simpa [A.stepUpdate i hContinue, matrixQuadratic] using
       A.quadraticModel_increment_eq f (A.step i) (A.searchDirection i) (A.α i) hSymm
   have hInc' :
       A.quadraticModel f (A.step (i + 1)) - A.quadraticModel f (A.step i) =

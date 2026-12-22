@@ -17,18 +17,9 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-local instance coreCapOppositeSidesCharted : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
 
-local instance coreCapOppositeSidesIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
-
-private theorem sphereToClosedCell_norm
-    (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    ‖(sphereToClosedCell z).1‖ = 1 := by
-  have h : dist z.1 (0 : EuclideanSpace ℝ (Fin 3)) = 1 := z.2
-  rw [dist_eq_norm, sub_zero] at h
-  exact h
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 theorem image_inter_disjoint_of_core_cap_intersection
     {N A Z S : Type*} (coreInclusion : A → N) (cap : Z → N) (center : S → A)
@@ -58,10 +49,7 @@ theorem SphericalCapping.cap_interiorImage_disjoint_coreImage
     {z : ClosedCell 3 | ‖z.1‖ < 1}
     (K.core_cap_intersection b) (K.cap_embedding b).isEmbedding.injective
     (fun z => by rw [K.boundary_eq b ((K.attaching b).symm z), Diffeomorph.apply_symm_apply])
-    (fun z => by
-      simp only [Set.mem_ofPred_eq]
-      rw [sphereToClosedCell_norm]
-      norm_num)
+    (fun z => not_lt_of_ge (norm_eq_of_mem_sphere ((K.attaching b).symm z)).ge)
 
 theorem SphericalCapping.eq_sphereToClosedCell_of_cap_mem_coreImage
     {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

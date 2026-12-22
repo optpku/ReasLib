@@ -59,8 +59,7 @@ theorem autFiberMap_bijective (hp : Functor.IsCovering p) (e : E)
           symm
           exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.asIso.hom α.asIso.inv
         _ = id := by
-          simpa [mapOfCoveringsToFiberFun_id (p := p)] using
-            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.asIso.hom_inv_id
+          simp [mapOfCoveringsToFiberFun_id (p := p)]
     simpa [f, g] using congrFun hcomp x
   have hright : Function.RightInverse g f := by
     intro x
@@ -71,8 +70,7 @@ theorem autFiberMap_bijective (hp : Functor.IsCovering p) (e : E)
           symm
           exact mapOfCoveringsToFiberFun_comp (p := p) (p.obj e) α.asIso.inv α.asIso.hom
         _ = id := by
-          simpa [mapOfCoveringsToFiberFun_id (p := p)] using
-            congrArg (mapOfCoveringsToFiberFun (p := p) (p.obj e)) α.asIso.inv_hom_id
+          simp [mapOfCoveringsToFiberFun_id (p := p)]
     simpa [f, g] using congrFun hcomp x
   exact ⟨hleft.injective, hright.surjective⟩
 
@@ -99,7 +97,7 @@ theorem autFiberPerm_one (hp : Functor.IsCovering p) (e : E) :
   ext x
   -- The identity over-morphism restricts to the identity on the fiber.
   change mapOfCoveringsToFiberFun (p := p) (p.obj e) (𝟙 (Over.mk p.toCatHom)) x = x
-  simpa [mapOfCoveringsToFiberFun_id (p := p)]
+  simp [mapOfCoveringsToFiberFun_id (p := p)]
 
 /-- The permutation induced on the fiber is multiplicative in the covering automorphism. -/
 theorem autFiberPerm_mul (hp : Functor.IsCovering p) (e : E)

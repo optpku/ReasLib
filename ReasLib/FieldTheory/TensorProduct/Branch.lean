@@ -147,8 +147,8 @@ decomposition. -/
 @[stacks 09EM "finite decomposition of a reduced tensor product"]
 theorem reduced_isFiniteProduct [FiniteDimensional K K1] :
     RingProduct.isFiniteProduct (reduced K L K1) := by
-  letI : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
-  letI := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
+  let : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
+  let := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
   exact ⟨RingProduct.Decomposition.Finite.of
     (fun m : MaximalSpectrum (baseChange K L K1) => baseChange K L K1 ⧸ m.asIdeal)
     (IsArtinianRing.quotNilradicalEquivPi (baseChange K L K1)).toRingEquiv⟩
@@ -158,8 +158,8 @@ theorem reduced_isFiniteProduct [FiniteDimensional K K1] :
 theorem reduced_localization_isField [FiniteDimensional K K1]
     (p : Ideal (reduced K L K1)) [p.IsMaximal] :
     IsField (Localization.AtPrime p) := by
-  letI : IsArtinianRing (reduced K L K1) := IsArtinianRing.of_finite L _
-  letI : IsReduced (reduced K L K1) :=
+  let : IsArtinianRing (reduced K L K1) := IsArtinianRing.of_finite L _
+  let : IsReduced (reduced K L K1) :=
     (Ideal.isRadical_iff_quotient_reduced _).mp (Ideal.radical_isRadical _)
   exact IsArtinianRing.isField_of_isReduced_of_isLocalRing _
 
@@ -170,8 +170,8 @@ theorem reduced_finiteProductOfFields [FiniteDimensional K K1] :
     ∃ D : AlgProduct.Decomposition.Finite L (reduced K L K1),
       Nonempty D.index ∧
         ∀ i, IsField (D.factor i) ∧ FiniteDimensional L (D.factor i) := by
-  letI : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
-  letI := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
+  let : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
+  let := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
   refine ⟨AlgProduct.Decomposition.Finite.of
     (fun m : MaximalSpectrum (baseChange K L K1) => baseChange K L K1 ⧸ m.asIdeal)
     ((IsArtinianRing.quotNilradicalEquivPi (baseChange K L K1)).restrictScalars L),
@@ -182,7 +182,7 @@ theorem reduced_finiteProductOfFields [FiniteDimensional K K1] :
         IsField (baseChange K L K1 ⧸ m.asIdeal) ∧
           FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal)
     intro m
-    letI : m.asIdeal.IsMaximal := m.isMaximal
+    let : m.asIdeal.IsMaximal := m.isMaximal
     exact ⟨(Ideal.Quotient.field m.asIdeal).toIsField, inferInstance⟩
 
 /-- Remark 15.115.1 (7): if the finite factor is separable, the reduced tensor product has a
@@ -194,9 +194,9 @@ theorem reduced_finiteProductOfSeparableFields [FiniteDimensional K K1]
       Nonempty D.index ∧
         ∀ i, IsField (D.factor i) ∧ FiniteDimensional L (D.factor i) ∧
           Algebra.IsSeparable L (D.factor i) := by
-  letI : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
-  letI := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
-  letI : Algebra.FormallyUnramified K K1 :=
+  let : IsArtinianRing (baseChange K L K1) := IsArtinianRing.of_finite L _
+  let := Fintype.ofFinite (MaximalSpectrum (baseChange K L K1))
+  let : Algebra.FormallyUnramified K K1 :=
     Algebra.FormallyUnramified.of_isSeparable K K1
   refine ⟨AlgProduct.Decomposition.Finite.of
     (fun m : MaximalSpectrum (baseChange K L K1) => baseChange K L K1 ⧸ m.asIdeal)
@@ -209,9 +209,9 @@ theorem reduced_finiteProductOfSeparableFields [FiniteDimensional K K1]
           FiniteDimensional L (baseChange K L K1 ⧸ m.asIdeal) ∧
           Algebra.IsSeparable L (baseChange K L K1 ⧸ m.asIdeal)
     intro m
-    letI : m.asIdeal.IsMaximal := m.isMaximal
-    letI : Algebra L (baseChange K L K1 ⧸ m.asIdeal) := inferInstance
-    letI : Field (baseChange K L K1 ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
+    let : m.asIdeal.IsMaximal := m.isMaximal
+    let : Algebra L (baseChange K L K1 ⧸ m.asIdeal) := inferInstance
+    let : Field (baseChange K L K1 ⧸ m.asIdeal) := Ideal.Quotient.field m.asIdeal
     exact ⟨(Ideal.Quotient.field m.asIdeal).toIsField, inferInstance,
       Algebra.FormallyUnramified.isSeparable L (baseChange K L K1 ⧸ m.asIdeal)⟩
 
@@ -227,9 +227,9 @@ theorem quotient_bijective_of_finite_separable [FiniteDimensional K K1]
     [Algebra.IsSeparable K K1] :
     Function.Bijective
       (Ideal.Quotient.mkₐ L (nilradical (baseChange K L K1))) := by
-  letI : Algebra.FormallyUnramified K K1 :=
+  let : Algebra.FormallyUnramified K K1 :=
     Algebra.FormallyUnramified.of_isSeparable K K1
-  letI : IsReduced (baseChange K L K1) :=
+  let : IsReduced (baseChange K L K1) :=
     Algebra.FormallyUnramified.isReduced_of_field L (baseChange K L K1)
   exact (Ideal.Quotient.mk_bijective_iff_eq_bot _).2 (nilradical_eq_zero _)
 

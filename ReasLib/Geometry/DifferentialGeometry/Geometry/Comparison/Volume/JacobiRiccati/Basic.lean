@@ -30,19 +30,12 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem clm_sum_apply
+protected theorem Internal.clm_sum_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {κ : Type*} [Fintype κ]
   (B : F →L[ℝ] F →L[ℝ] ℝ) (v : κ → F) (w : F) :
     B (∑ i, v i) w = ∑ i, B (v i) w := by
   rw [map_sum, _root_.sum_apply]
-
-private theorem clm_smul_apply
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (B : F →L[ℝ] F →L[ℝ] ℝ) (c : ℝ) (v w : F) :
-    B (c • v) w = c * B v w := by
-  have h := congrArg (fun L : F →L[ℝ] ℝ => L w) (B.map_smul c v)
-  simpa only [_root_.smul_apply, smul_eq_mul] using h
 
 omit [FiniteDimensional ℝ E]
     [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -58,18 +51,18 @@ private theorem linIndep_of_ortho
   intro c hc j
   have hpair := congrArg (fun z : TangentSpace I x => g.inner x z (e j)) hc
   change g.inner x (∑ i, c i • e i) (e j) = g.inner x 0 (e j) at hpair
-  rw [clm_sum_apply, map_zero, _root_.zero_apply] at hpair
+  rw [Internal.clm_sum_apply, map_zero, _root_.zero_apply] at hpair
   rw [Finset.sum_eq_single j] at hpair
   · calc
       c j = c j * 1 := by rw [mul_one]
       _ = c j * g.inner x (e j) (e j) := by rw [hON j j, ite_eq_left rfl]
       _ = g.inner x (c j • e j) (e j) :=
-        (clm_smul_apply (g.inner x) (c j) (e j) (e j)).symm
+        (ContinuousLinearMap.map_smul₂ (g.inner x) (c j) (e j) (e j)).symm
       _ = 0 := hpair
   · intro i _ hij
     calc
       g.inner x (c i • e i) (e j) = c i * g.inner x (e i) (e j) :=
-        clm_smul_apply (g.inner x) (c i) (e i) (e j)
+        ContinuousLinearMap.map_smul₂ (g.inner x) (c i) (e i) (e j)
       _ = c i * (if i = j then 1 else 0) := by rw [hON i j]
       _ = c i * 0 := by rw [ite_eq_right (by simpa using hij)]
       _ = 0 := mul_zero _
@@ -194,9 +187,9 @@ theorem curvTrace_eq_ricci
   have hC : curveCurvGram (I := I) g γ V t = a * G := by
     ext i j
     simp only [curveCurvGram, G, curveGram, Matrix.of_apply, Matrix.mul_apply]
-    rw [huvel, hTexp i, clm_sum_apply]
+    rw [huvel, hTexp i, Internal.clm_sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [clm_smul_apply]
+    rw [ContinuousLinearMap.map_smul₂, smul_eq_mul]
   have hdet : IsUnit G.det :=
     isUnit_iff_ne_zero.mpr (ne_of_gt (curveGram_det_pos (I := I) g γ V t hLI))
   have hmatV : LinearMap.toMatrix bV bV T = aᵀ := by
@@ -234,18 +227,18 @@ theorem curvTrace_eq_ricci
     change g.inner (γ t)
         (∑ j, bE.repr z j • (bE j : TangentSpace I (γ t))) (e i) =
       g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-    rw [clm_sum_apply] at hpair
+    rw [Internal.clm_sum_apply] at hpair
     rw [Finset.sum_eq_single i] at hpair
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =
         g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-      rw [clm_smul_apply (B := g.inner (γ t)), hON i i,
+      rw [ContinuousLinearMap.map_smul₂ (g.inner (γ t)), smul_eq_mul, hON i i,
         ite_eq_left rfl, mul_one] at hpair
       exact hpair
     · intro j _ hji
       rw [hbE j]
       change g.inner (γ t) (bE.repr z j • e j) (e i) = 0
-      rw [clm_smul_apply (B := g.inner (γ t)), hON j i,
+      rw [ContinuousLinearMap.map_smul₂ (g.inner (γ t)), smul_eq_mul, hON j i,
         ite_eq_right (by simpa using hji), mul_zero]
     · intro hi
       exact absurd (Finset.mem_univ i) hi
@@ -440,18 +433,18 @@ private theorem shape_trace_model
     change g.inner (γ t)
         (∑ j, bE.repr z j • (bE j : TangentSpace I (γ t))) (e i) =
       g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-    rw [clm_sum_apply] at hpair
+    rw [Internal.clm_sum_apply] at hpair
     rw [Finset.sum_eq_single i] at hpair
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =
         g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-      rw [clm_smul_apply (B := g.inner (γ t)), hON i i,
+      rw [ContinuousLinearMap.map_smul₂ (g.inner (γ t)), smul_eq_mul, hON i i,
         ite_eq_left rfl, mul_one] at hpair
       exact hpair
     · intro j _ hji
       rw [hbE j]
       change g.inner (γ t) (bE.repr z j • e j) (e i) = 0
-      rw [clm_smul_apply (B := g.inner (γ t)), hON j i,
+      rw [ContinuousLinearMap.map_smul₂ (g.inner (γ t)), smul_eq_mul, hON j i,
         ite_eq_right (by simpa using hji), mul_zero]
     · intro hi
       exact absurd (Finset.mem_univ i) hi

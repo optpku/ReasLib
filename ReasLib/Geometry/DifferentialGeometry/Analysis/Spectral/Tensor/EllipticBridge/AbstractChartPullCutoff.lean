@@ -13,9 +13,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
@@ -25,7 +23,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -282,10 +279,6 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
   exact chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
     g r s α hK_M_compact hK_M_sub
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-alias chartTensorInner_tensorTrivProj_eq_tensorInner := _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
-
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
@@ -443,7 +436,7 @@ theorem tensorL2Inner_cutoff_chartKernelSupported_pull
     (⟪u, (Sg : TensorL2 r s g)⟫_ℝ : ℝ) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s u α P :
                   Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y *
@@ -452,7 +445,7 @@ theorem tensorL2Inner_cutoff_chartKernelSupported_pull
   classical
   have hsrc := hSg.trans (chartAtlasPOU_isSubordinate I M α)
   let χ := chartKernelCutoff (I := I) α
-  have hχ : ∀ P : CompIdx E r s, tensorComponentEuclid g r s Sg α P =
+  have hχ : ∀ P : TensorCompIdx (E := E) r s, tensorComponentEuclid g r s Sg α P =
       localizedTensorChartComponent g r s α χ P.1 P.2 Sg := by
     intro P
     apply congrArg (chartPushedRaw I α)

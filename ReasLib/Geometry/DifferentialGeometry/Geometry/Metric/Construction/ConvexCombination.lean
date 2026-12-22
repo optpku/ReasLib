@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -58,23 +59,6 @@ private lemma convexCombForm_pos (g₁ g₂ : SmoothRiemannianMetric I M) (χ : 
     rw [hb1]
     simpa using h2
 
-private lemma frameVec_contMDiffAt (x₀ : M) (i : Fin (Module.finrank ℝ E)) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    ContMDiffAt I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y : M => TotalSpace.mk' E y (frameVec (I := I) x₀ i y)) x := by
-  set e := trivializationAt E (TangentSpace I) x₀ with he
-  set b := Module.finBasis ℝ E with hb
-  have hfr : frameVec (I := I) x₀ i =ᶠ[𝓝 x] e.localFrame b i := by
-    filter_upwards [e.open_baseSet.mem_nhds hx] with y hy
-    change (e.symmL ℝ y) (b i) = e.localFrame b i y
-    rw [Bundle.Trivialization.localFrame, dite_eq_left hy]
-    rw [Bundle.Trivialization.basisAt, Module.Basis.map_apply,
-      Bundle.Trivialization.linearEquivAt_symm_apply]
-    exact e.symmL_apply hy (b i)
-  refine (contMDiffAt_localFrame_of_mem (I := I) (n := (∞ : WithTop ℕ∞)) (e := e) (b := b)
-    (i := i) hx).congr_of_eventuallyEq ?_
-  exact hfr.mono (fun y hy => congrArg (TotalSpace.mk' E y) hy)
-
 private lemma convexCombForm_coeff_contMDiffOn (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)
     (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
@@ -90,8 +74,8 @@ private lemma convexCombForm_coeff_contMDiffOn (g₁ g₂ : SmoothRiemannianMetr
     simp [smul_eq_mul]
   rw [hrw]
   intro x hx
-  have hfri := frameVec_contMDiffAt (I := I) x₀ i hx
-  have hfrj := frameVec_contMDiffAt (I := I) x₀ j hx
+  have hfri := frameVec_cmdiffAt (I := I) x₀ i hx
+  have hfrj := frameVec_cmdiffAt (I := I) x₀ j hx
   have hg1 :
       ContMDiffAt I 𝓘(ℝ, ℝ) ∞
         (fun y : M => g₁.inner y (frameVec (I := I) x₀ i y) (frameVec (I := I) x₀ j y)) x :=
@@ -134,7 +118,6 @@ noncomputable def SmoothRiemannianMetric.convexComb
         (fun x₀ i j => convexCombForm_coeff_contMDiffOn
           (I := I) g₁ g₂ χ hχ x₀ i j)).choose_spec x v w]
   exact convexCombForm_apply (I := I) g₁ g₂ χ x v w
-
 
 theorem convexComb_eq_left_on
     (g₁ g₂ : SmoothRiemannianMetric I M) (χ : M → ℝ)

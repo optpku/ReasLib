@@ -39,34 +39,18 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}} (X : GroupoidsOver S)
 
-/-- The full subcategory `𝒳_affine` of objects lying over affine schemes. -/
-abbrev affineSite := (affineObjects X).FullSubcategory
-
 /-- The restricted projection `𝒳_affine ⥤ Sch/S`. -/
-abbrev affineToOver : affineSite X ⥤ Over S :=
+abbrev affineToOver : Affine X ⥤ Over S :=
   affineInclusion X ⋙ X.p
 
-/-- The projection from affine objects to affine schemes over the base. -/
-def affineSiteToAffineOver : affineSite X ⥤ S.AffineOver where
-  obj x := Scheme.AffineOver.mk (X.p.obj x.obj).left x.property (X.p.obj x.obj).hom
-  map f := Scheme.AffineOver.homMk (X.p.map f.hom).left (Over.w (X.p.map f.hom))
-  map_id x := by
-    apply MorphismProperty.CostructuredArrow.Hom.ext
-    apply InducedCategory.hom_ext
-    exact congrArg (fun f ↦ f.left) (X.p.map_id x.obj)
-  map_comp f g := by
-    apply MorphismProperty.CostructuredArrow.Hom.ext
-    apply InducedCategory.hom_ext
-    exact congrArg (fun f ↦ f.left) (X.p.map_comp f.hom g.hom)
-
 /-- The affine projection sends an object to its underlying affine scheme over the base. -/
-theorem affineSiteToAffineOver_obj (x : affineSite X) :
-    (affineSiteToAffineOver X).obj x =
+theorem affineSiteToAffineOver_obj (x : Affine X) :
+    (affineProjection X).obj x =
       Scheme.AffineOver.mk (X.p.obj x.obj).left x.property (X.p.obj x.obj).hom := rfl
 
 /-- The affine projection sends a morphism to its underlying scheme morphism. -/
-theorem affineSiteToAffineOver_map {x y : affineSite X} (f : x ⟶ y) :
-    (Scheme.AffineOver.toScheme S).map ((affineSiteToAffineOver X).map f) =
+theorem affineSiteToAffineOver_map {x y : Affine X} (f : x ⟶ y) :
+    (Scheme.AffineOver.toScheme S).map ((affineProjection X).map f) =
       (X.p.map f.hom).left := rfl
 
 end AlgebraicGeometry.GroupoidsOver

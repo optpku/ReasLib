@@ -175,7 +175,7 @@ theorem coordContractDt_eq_metricVariationContract {s : Nat}
   refine Finset.sum_congr rfl fun I0 _ => ?_
   rw [Finset.mul_sum]
 
-private theorem sum_one_idx {Idx : Type*} [Fintype Idx]
+protected theorem Internal.sum_one_idx {Idx : Type*} [Fintype Idx]
     {A : Type*} [AddCommMonoid A]
     (F : (Fin 1 -> Idx) -> A) :
     (∑ I0 : Fin 1 -> Idx, F I0) =
@@ -312,10 +312,10 @@ theorem metricVariationContract_one {x : M}
           (∑ p : Idx, ∑ r : Idx, gInv i p * gInv j r * q p r) *
             a i * b j := by
     unfold metricVariationContract
-    rw [sum_one_idx]
+    rw [Internal.sum_one_idx]
     refine congrArg (fun z : Real => 2 * z) ?_
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [sum_one_idx]
+    rw [Internal.sum_one_idx]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp [tensor0SComponent, cotangentToDual_apply, a, b]
   have hsharpA :

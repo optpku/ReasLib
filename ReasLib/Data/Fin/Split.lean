@@ -32,6 +32,52 @@ public section
 
 open scoped BigOperators
 
+/-- There is a permutation sending the indices in `K` precisely to the ranks below `K.card`. -/
+lemma exists_block_order_permutation {n : ℕ} (K : Finset (Fin n)) :
+    ∃ σ : Equiv.Perm (Fin n), ∀ i : Fin n, i ∈ K ↔ (σ i : Nat) < K.card := by
+  classical
+  let splitIndex : Fin n ≃ ↥K ⊕ {i // i ∉ K} :=
+    (Equiv.sumCompl fun i : Fin n ↦ i ∈ K).symm
+  let blockIndex : ↥K ≃ Fin K.card := Finset.equivFin K
+  let complSubtype :
+      {i : Fin n // i ∉ K} ≃ ↥(Kᶜ) :=
+    { toFun := fun i ↦
+        match i with
+        | ⟨j, hj⟩ => ⟨j, by simpa [Finset.mem_compl] using hj⟩
+      invFun := fun i ↦
+        match i with
+        | ⟨j, hj⟩ => ⟨j, by simpa [Finset.mem_compl] using hj⟩
+      left_inv := by
+        intro i
+        cases i
+        rfl
+      right_inv := by
+        intro i
+        cases i
+        rfl }
+  let complIndexKc : ↥(Kᶜ) ≃ Fin (n - K.card) :=
+    Finset.equivFinOfCardEq (by simp [Finset.card_compl, Fintype.card_fin])
+  let complIndex : {i // i ∉ K} ≃ Fin (n - K.card) :=
+    complSubtype.trans complIndexKc
+  have hcard_sum : K.card + (n - K.card) = n := by
+    simpa [Fintype.card_fin] using Nat.add_sub_of_le (Finset.card_le_univ K)
+  let σ : Equiv.Perm (Fin n) :=
+    ((splitIndex.trans (Equiv.sumCongr blockIndex complIndex)).trans finSumFinEquiv).trans
+      (Fin.castOrderIso hcard_sum).toEquiv
+  refine ⟨σ, ?_⟩
+  intro i
+  constructor
+  · intro hi
+    -- The `K`-part of the split lands in the initial `K.card` segment after concatenation.
+    simp [σ, splitIndex, blockIndex, complSubtype, complIndexKc, complIndex, hi]
+  · intro hiσ
+    by_contra hiK
+    -- Outside `K`, the concatenated index is in the trailing block, so it cannot be `< K.card`.
+    have hσi :
+        (σ i : Nat) = K.card + ((complIndex ⟨i, hiK⟩ : Fin (n - K.card)) : Nat) := by
+      simp [σ, splitIndex, blockIndex, complSubtype, complIndexKc, complIndex, hiK]
+    omega
+
 namespace Fin
 
 universe u

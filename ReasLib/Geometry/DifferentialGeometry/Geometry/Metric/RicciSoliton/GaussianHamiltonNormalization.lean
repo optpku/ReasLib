@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
 
-
 noncomputable section
 
 open scoped Manifold ContDiff
@@ -44,7 +43,7 @@ theorem isGaussianGradientRicciSoliton_exists_diffeomorph_of_hamiltonNormalized
       positivity
     linarith [hvalue x]
   have hgrad : gradFun (I := I) g f (Psi.symm 0) = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hmin
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hmin
       (f.contMDiff.mdifferentiableAt (by simp))
   have hscalar : metricScalarAt (I := I) g (Psi.symm 0) = 0 :=
     isGaussianGradientRicciSoliton_scalarCurvature_eq_zero

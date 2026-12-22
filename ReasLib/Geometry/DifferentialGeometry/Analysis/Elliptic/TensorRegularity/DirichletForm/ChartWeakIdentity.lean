@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -20,7 +18,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -74,15 +71,6 @@ theorem tensorCovDerivPointwiseInner_integral_chart_pull
   refine setIntegral_congr_fun hctE_meas (fun y hy => ?_)
   rw [tensorCovDerivPointwiseInner_chart_eq (I := I) (M := M) g r s S T α hy]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem chartPushedRaw_bump_contDiffOn
-    (α : M) {χ : M → ℝ}
-    (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source) :
-    ContDiffOn ℝ ∞ (chartPushedRaw I α χ)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  exact contDiffOn_chartPushedRaw α hχs
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma euclidPartial_mul
     (l : Fin (Module.finrank ℝ E))
@@ -99,7 +87,7 @@ lemma euclidPartial_mul
 
 noncomputable def gramInvEntry
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Q P₀ : CompIdx E r s) :
+    (Q P₀ : TensorCompIdx (E := E) r s) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   fun y => covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀
 
@@ -107,7 +95,7 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompa
 omit [NeZero (Module.finrank ℝ E)] in
 lemma gramInvEntry_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Q P₀ : CompIdx E r s) :
+    (Q P₀ : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (gramInvEntry (I := I) (M := M) g r s α Q P₀)
       (chartTargetEuclid (I := I) (M := M) α) :=
   covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α Q P₀
@@ -116,10 +104,10 @@ omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPushedRaw_rotatedTestSection_eqOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) :
+    (Q : TensorCompIdx (E := E) r s) :
     Set.EqOn
       (chartPushedRaw I α
         (tensorChartComponentRaw (I := I) (M := M) g r s
@@ -136,13 +124,13 @@ lemma chartPushedRaw_rotatedTestSection_eqOn
 noncomputable def covPrincipalRotationRemainder
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (χ : M → ℝ)
     :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ :=
   fun y =>
-    ∑ P : CompIdx E r s,
-      ∑ Q : CompIdx E r s,
+    ∑ P : TensorCompIdx (E := E) r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
@@ -160,12 +148,12 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covPrincipalRotationRemainder_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ}
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
     covPrincipalRotationRemainder (I := I) (M := M) g r s S α P₀ χ y =
-      ∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
@@ -183,7 +171,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covPrincipalRotationRemainder_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source) :
     ContDiffOn ℝ ∞
       (covPrincipalRotationRemainder (I := I) (M := M) g r s S α P₀ χ)
@@ -191,8 +179,8 @@ theorem covPrincipalRotationRemainder_contDiffOn
   classical
   have hbump : ContDiffOn ℝ ∞ (chartPushedRaw I α χ)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_bump_contDiffOn (I := I) (M := M) α hχs
-  have hsummand : ∀ P Q : CompIdx E r s,
+    Sobolev.Chart.contDiffOn_chartPushedRaw (I := I) (M := M) α hχs
+  have hsummand : ∀ P Q : TensorCompIdx (E := E) r s,
       ContDiffOn ℝ ∞
         (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
@@ -263,8 +251,8 @@ theorem covPrincipalRotationRemainder_contDiffOn
     exact hgram.mul hklsum
   have hsum : ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
-        ∑ P : CompIdx E r s,
-          ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s,
+          ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ∑ k : Fin (Module.finrank ℝ E),
                 ∑ l : Fin (Module.finrank ℝ E),
@@ -284,10 +272,10 @@ omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma euclidPartial_chartPushedRaw_rotatedTestSection_eqOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (Q : CompIdx E r s) (l : Fin (Module.finrank ℝ E)) :
+    (Q : TensorCompIdx (E := E) r s) (l : Fin (Module.finrank ℝ E)) :
     Set.EqOn
       (euclidPartial (E := E) l
         (chartPushedRaw I α
@@ -309,7 +297,7 @@ lemma euclidPartial_chartPushedRaw_rotatedTestSection_eqOn
     gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀
   have hbump : ContDiffOn ℝ ∞ (chartPushedRaw I α χ)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    chartPushedRaw_bump_contDiffOn (I := I) (M := M) α hχs
+    Sobolev.Chart.contDiffOn_chartPushedRaw (I := I) (M := M) α hχs
   have heqOn := chartPushedRaw_rotatedTestSection_eqOn (I := I) (M := M)
     g r s α P₀ hχs hχt Q
   intro y hy
@@ -341,7 +329,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covPrincipalIntegrand_rotated_collapse
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
@@ -359,7 +347,7 @@ theorem covPrincipalIntegrand_rotated_collapse
         covPrincipalRotationRemainder (I := I) (M := M) g r s S α P₀ χ y := by
   classical
   rw [covPrincipalIntegrand_def, covPrincipalRotationRemainder_def]
-  have hleibniz : ∀ Q : CompIdx E r s, ∀ l : Fin (Module.finrank ℝ E),
+  have hleibniz : ∀ Q : TensorCompIdx (E := E) r s, ∀ l : Fin (Module.finrank ℝ E),
       euclidPartial (E := E) l
           (chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s
@@ -401,8 +389,8 @@ theorem covPrincipalIntegrand_rotated_collapse
                 (gramInvEntry (I := I) (M := M) g r s α Q P₀) y *
               chartPushedRaw I α χ y) with hremSum_def
   have hLHS :
-      (∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      (∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
@@ -417,12 +405,12 @@ theorem covPrincipalIntegrand_rotated_collapse
                         (rotatedTestSection (I := I) (M := M) g r s α P₀
                           χ hχs hχt)
                         α Q.1 Q.2)) y) =
-        (∑ P : CompIdx E r s,
-          ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s,
+          ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               gramInvEntry (I := I) (M := M) g r s α Q P₀ y * bumpSum P) +
-        ∑ P : CompIdx E r s,
-          ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s,
+          ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y * remSum P Q := by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl (fun P _ => ?_)
@@ -453,15 +441,15 @@ theorem covPrincipalIntegrand_rotated_collapse
     rw [hinner, mul_add]
     ring
   rw [hLHS]
-  have hcollapse : ∀ P : CompIdx E r s,
-      (∑ Q : CompIdx E r s,
+  have hcollapse : ∀ P : TensorCompIdx (E := E) r s,
+      (∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           gramInvEntry (I := I) (M := M) g r s α Q P₀ y * bumpSum P) =
         (if P = P₀ then (1 : ℝ) else 0) * bumpSum P := by
     intro P
     rw [← Finset.sum_mul]
     congr 1
-    have hrw : ∀ Q : CompIdx E r s,
+    have hrw : ∀ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
             gramInvEntry (I := I) (M := M) g r s α Q P₀ y =
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
@@ -469,8 +457,8 @@ theorem covPrincipalIntegrand_rotated_collapse
     rw [Finset.sum_congr rfl (fun Q _ => hrw Q)]
     exact covChartMetricGram_mul_inv_collapse (I := I) (M := M) g r s α hy P P₀
   have hbump_collapse :
-      (∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      (∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             gramInvEntry (I := I) (M := M) g r s α Q P₀ y * bumpSum P) =
         ∑ k : Fin (Module.finrank ℝ E),

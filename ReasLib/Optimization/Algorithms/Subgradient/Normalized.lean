@@ -191,20 +191,12 @@ theorem directionAt_eq (method : SubgradientMethod E) (k : ℕ) :
     method.directionAt k = normalizedSubgradientDirection (method.subgradient k) :=
   rfl
 
-/-- At every stage `k ≥ 1`, the chosen dual subgradient `g_k` lies in `∂ method.objective(x_k)`.
--/
-theorem subgradient_mem_at
-    (method : SubgradientMethod E) {k : ℕ} (hk : 1 ≤ k) :
-    method.subgradient k ∈ subdifferentialAt method.objective (method.iterate k) :=
-  method.subgradient_mem k hk
-
 /-- If `k ≥ 1`, the next iterate is obtained by moving along the normalized negative
 subgradient direction by the recorded positive stepsize `α_k`. -/
 theorem iterate_succ_eq_add_direction
     (method : SubgradientMethod E) {k : ℕ} (hk : 1 ≤ k) :
     method.iterate (k + 1) = method.iterate k + method.stepSize k • method.directionAt k := by
   simpa [directionAt] using method.iterate_succ k hk
-
 
 /-- The recorded stepsizes of `method` are geometric with first term `α0` and ratio `q`
 when `stepSize (k + 1) = α0 * q ^ k` for every natural `k`. -/

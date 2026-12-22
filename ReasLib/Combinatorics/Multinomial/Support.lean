@@ -45,7 +45,7 @@ private theorem tupleWordsMapsTo_card {m n : ℕ} (s : Finset (Fin n)) :
     ext u
     simp
   rw [hfilter]
-  simpa using (Fintype.card_piFinset_const s m)
+  simp
 
 /-- Tuple words with multiplicity support of size at most `r` are
 bounded by a fixed constant times `n ^ r`. -/
@@ -193,7 +193,7 @@ theorem two_mul_card_nonzero_profile_le
     -- nonnegative possibilities are `0` and `1`, both excluded.
     calc
       2 * s.card = Finset.sum s (fun _ : Fin n ↦ 2) := by
-        simp [two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+        simp [two_mul, Nat.mul_comm]
       _ ≤ Finset.sum s a := by
         refine Finset.sum_le_sum ?_
         intro i hi
@@ -237,15 +237,15 @@ theorem multinomial_pairProfile
       ∑ i : Fin n, pairProfile s i = ∑ i : Fin n, if i ∈ s then 2 else 0 := by
         rfl
       _ = Finset.sum s (fun _ : Fin n ↦ (2 : ℕ)) := by
-            simpa using (Finset.sum_ite_mem (s := s) (f := fun _ : Fin n ↦ (2 : ℕ)))
+            simp
       _ = 2 * k := by
-            simpa [Nat.mul_comm, (Finset.mem_powersetCard.mp hs).2]
+            simp [Nat.mul_comm, (Finset.mem_powersetCard.mp hs).2]
   have hprod_factorial : ∏ i : Fin n, Nat.factorial (pairProfile s i) = 2 ^ k := by
     -- Proof comment: on the support we get the constant factor `2! = 2`, and off the support we
     -- get `0! = 1`.
     have hconst_prod :
         Finset.prod s (fun _ : Fin n ↦ Nat.factorial 2) = Nat.factorial 2 ^ s.card :=
-      by simpa using (Finset.prod_const (s := s) (b := Nat.factorial 2))
+      by simp
     calc
       ∏ i : Fin n, Nat.factorial (pairProfile s i)
           = ∏ i : Fin n, if i ∈ s then Nat.factorial 2 else 1 := by
@@ -255,7 +255,7 @@ theorem multinomial_pairProfile
               · simp [pairProfile, hi_mem]
               · simp [pairProfile, hi_mem]
       _ = Finset.prod s (fun _ : Fin n ↦ Nat.factorial 2) := by
-            simpa using (Finset.prod_ite_mem (s := s) (f := fun _ : Fin n ↦ Nat.factorial 2))
+            simp
       _ = Nat.factorial 2 ^ s.card := hconst_prod
       _ = 2 ^ k := by
             rw [(Finset.mem_powersetCard.mp hs).2]
@@ -314,7 +314,7 @@ private theorem nonzero_profile_eq_two_of_even_sum_support_eq
     -- Proof comment: all remaining support entries are still at least `2`.
     calc
       2 * (s.erase i).card = Finset.sum (s.erase i) (fun _ : Fin n ↦ 2) := by
-        simp [two_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+        simp [two_mul, Nat.mul_comm]
       _ ≤ Finset.sum (s.erase i) a := by
         refine Finset.sum_le_sum ?_
         intro j hj
@@ -410,9 +410,9 @@ theorem pairProfile_mem_evenPairBlock
       ∑ i : Fin n, pairProfile s i = ∑ i : Fin n, if i ∈ s then 2 else 0 := by
         rfl
       _ = Finset.sum s (fun _ : Fin n ↦ (2 : ℕ)) := by
-            simpa using (Finset.sum_ite_mem (s := s) (f := fun _ : Fin n ↦ (2 : ℕ)))
+            simp
       _ = 2 * k := by
-            simpa [Nat.mul_comm, (Finset.mem_powersetCard.mp hs).2]
+            simp [Nat.mul_comm, (Finset.mem_powersetCard.mp hs).2]
   refine ⟨?_, hsupport⟩
   refine Finset.mem_filter.mpr ⟨?_, ?_⟩
   · refine Finset.mem_filter.mpr ⟨?_, ?_⟩

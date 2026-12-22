@@ -97,7 +97,7 @@ lemma edgeIncMatrix_submatrix_equitable_of_coloring
     · simp [red, blue, hi]
     · have hi' : c (row i) = false := by
         cases hci : c (row i) <;> simp_all
-      simp [red, blue, hi, hi']
+      simp [red, blue, hi]
   · intro e
     let support : Finset ι := Finset.univ.filter fun i ↦ B i e ≠ 0
     have hsupportCard : support.card ≤ 2 := by
@@ -187,7 +187,7 @@ lemma edgeIncMatrix_submatrix_equitable_of_coloring
         norm_num
     · obtain ⟨i, j, hij, hsupport⟩ := Finset.card_eq_two.mp htwo
       have hiSupport : i ∈ support := by simp [hsupport]
-      have hjSupport : j ∈ support := by simp [hsupport, hij]
+      have hjSupport : j ∈ support := by simp [hsupport]
       have hnonzeroI : B i e ≠ 0 := (Finset.mem_filter.mp hiSupport).2
       have hnonzeroJ : B j e ≠ 0 := (Finset.mem_filter.mp hjSupport).2
       have hentryI : B i e = 1 := by
@@ -214,7 +214,7 @@ lemma edgeIncMatrix_submatrix_equitable_of_coloring
       by_cases hci : c (row i) = true
       · have hcj : c (row j) = false := by
           cases hcj' : c (row j) with
-          | false => simp [hcj']
+          | false => simp
           | true =>
               exfalso
               exact hColorNe (by simp [hci, hcj'])
@@ -260,7 +260,7 @@ lemma edgeIncMatrix_submatrix_equitable_of_coloring
           | false =>
               exfalso
               exact hColorNe (by simp [hci', hcj'])
-          | true => simp [hcj']
+          | true => simp
         have hiBlue : i ∈ blue := by simp [blue, hci']
         have hjRed : j ∈ red := by simp [red, hcj]
         have hnotRedI : i ∉ red := by simp [red, hci']

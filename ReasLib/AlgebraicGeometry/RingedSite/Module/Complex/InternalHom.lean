@@ -67,7 +67,7 @@ private lemma acyclic_of_flat_tests
     rw [he] at hzero
     exact hzero
   -- Local instance justification (proof-local temporary data): This particular flat presentation supplies the epimorphism needed for cancellation and the zero-homology criterion.
-  haveI := P.epi_map
+  have := P.epi_map
   have hp' : H.homologyπ n = 0 := by
     apply (cancel_epi P.map).mp
     simpa using hp
@@ -189,7 +189,7 @@ private def asCochain {B : A} (X Y : CochainComplex A ℤ) {n : ℤ}
     (a : B ⟶ gradedObj X Y n) :
     _root_.CochainComplex.HomComplex.Cochain
       (((tensorRight B).mapHomologicalComplex (.up ℤ)).obj X) Y n :=
-  _root_.CochainComplex.HomComplex.Cochain.mk fun i j h ↦
+  _root_.CochainComplex.HomComplex.Cochain.mk fun i _ h ↦
     CategoryTheory.MonoidalClosed.uncurry (a ≫ Pi.π (family X Y n) i) ≫
       eqToHom (congrArg Y.X h)
 
@@ -211,7 +211,7 @@ private theorem asCochain_differential {B : A} (X Y : CochainComplex A ℤ) (n :
     (n + 1).negOnePow • CategoryTheory.MonoidalClosed.uncurry
       (a ≫ preDifferential X Y n i) = _
   congr 1
-  · simp only [postDifferential, Category.assoc]
+  · simp only [postDifferential]
     rw [← eqToHom_map (ihom (X.X i)) (congrArg Y.X (postDegree i n)),
       ← Functor.map_comp, ← Category.assoc,
       CategoryTheory.MonoidalClosed.uncurry_natural_right,
@@ -282,7 +282,7 @@ private lemma canonicalPrecomp_f_π {F G : CochainComplex A ℤ} (f : F ⟶ G)
         ((f.f i ▷ gradedObj G I n) ≫
           MonoidalClosed.uncurry (Pi.π (family G I n) i)) := by
   rw [canonicalPrecomp, curry_f_π]
-  simp only [HomologicalComplex.comp_f, Category.assoc]
+  simp only [HomologicalComplex.comp_f]
   change (i * n).negOnePow • MonoidalClosed.curry
     (GradedObject.Monoidal.ιTensorObj F.X (obj G I).X i n (i + n) rfl ≫
       GradedObject.Monoidal.tensorHom f.f (𝟙 (obj G I) : obj G I ⟶ obj G I).f (i + n) ≫
@@ -297,7 +297,7 @@ private lemma canonicalPrecomp_f_π {F G : CochainComplex A ℤ} (f : F ⟶ G)
   simp only [HomologicalComplex.id_f, MonoidalCategory.whiskerLeft_id, Category.id_comp,
     eqToHom_refl, Category.comp_id, Linear.comp_units_smul,
     curry_units_smul, smul_smul, Int.units_mul_self, one_smul,
-    MonoidalClosed.uncurry_eq, Category.assoc]
+    MonoidalClosed.uncurry_eq]
 
 private lemma homTestIso_naturality (B : A) {F G : CochainComplex A ℤ}
     (f : F ⟶ G) (I : CochainComplex A ℤ) :
@@ -318,9 +318,8 @@ private lemma homTestIso_naturality (B : A) {F G : CochainComplex A ℤ}
     MonoidalClosed.uncurry_natural_left, MonoidalClosed.uncurry_curry]
   rw [_root_.CochainComplex.HomComplex.Cochain.zero_cochain_comp_v]
   simp only [_root_.CochainComplex.HomComplex.Cochain.ofHom_v,
-    asCochain, _root_.CochainComplex.HomComplex.Cochain.mk_v,
-    eqToHom_refl, Category.comp_id, MonoidalClosed.uncurry_natural_left,
-    Functor.mapHomologicalComplex_map_f]
+    _root_.CochainComplex.HomComplex.Cochain.mk_v,
+    eqToHom_refl, Category.comp_id, Functor.mapHomologicalComplex_map_f]
   exact MonoidalCategory.whisker_exchange_assoc _ _ _
 
 private lemma canonicalPrecomp_quasiIso
@@ -330,9 +329,9 @@ private lemma canonicalPrecomp_quasiIso
   apply quasiIso_of_flat_tests cover
   intro B hB
   -- Local instance justification (proof-local temporary data): Exact tensoring uses the supplied flatness of this particular test object.
-  haveI := hB
+  have := hB
   -- Local instance justification (proof-local temporary data): The native homology-preservation theorem consumes the supplied quasi-isomorphism of this particular arrow.
-  haveI := hf
+  have := hf
   have ht : QuasiIso (((tensorRight B).mapHomologicalComplex (.up ℤ)).map f) :=
     HomologicalComplex.quasiIso_map_of_preservesHomology f (tensorRight B)
   exact (quasiIso_iff_of_arrow_mk_iso _ _

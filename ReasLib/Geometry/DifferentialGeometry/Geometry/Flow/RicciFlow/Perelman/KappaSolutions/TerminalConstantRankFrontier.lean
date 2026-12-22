@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Topology
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit.Basic
 
@@ -29,20 +30,14 @@ variable {H : Type uH} [TopologicalSpace H]
     (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
-local instance terminalConstantRankTopology : TopologicalSpace F.M := F.topology
-local instance terminalConstantRankCharted : ChartedSpace H F.M := F.charted
-local instance terminalConstantRankSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalConstantRankT2 : T2Space F.M := F.t2
-local instance terminalConstantRankSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalConstantRankInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance terminalConstantRankLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance terminalConstantRankSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def TerminalConstantRankParallelKernel
     (F : PointedFlowData.{0, 0, uH} (I := I) D) : Prop :=

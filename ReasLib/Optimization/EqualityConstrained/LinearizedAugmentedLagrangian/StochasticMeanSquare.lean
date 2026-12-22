@@ -53,17 +53,6 @@ variable {params : _root_.LALM.Parameters h x₀ multiplier₀} {Q B b : ℕ+}
 variable (run : Trajectory (coeff := _root_.LALM.Parameters.positivePenaltyParameters)
   h oracle ℙ x₀ multiplier₀ params Q B b)
 
-/-- Radial clipping is a measurable map on Euclidean
-space. -/
-private lemma measurableClip (G : ℝ≥0) :
-    Measurable (SPIDER.clip G :
-      EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) := by
-  unfold SPIDER.clip
-  apply Measurable.ite
-  · exact measurableSet_le continuous_norm.measurable measurable_const
-  · exact measurable_id
-  · exact (measurable_const.div continuous_norm.measurable).smul measurable_id
-
 /-- Every squared projected-gradient error in an
 admissible prefix is integrable. -/
 private lemma integrableGradientErrorSquare
@@ -72,7 +61,7 @@ private lemma integrableGradientErrorSquare
     {K k : ℕ} (h_admissible : run.IsAdmissiblePrefix K) (hk : k < K) :
     Integrable (fun ω ↦ ‖run.gradientError k ω‖ ^ 2) ℙ := by
   have hestimate : AEMeasurable (run.gradientEstimate k) ℙ := by
-    have hcomposed := (measurableClip h.gradientBound).comp_aemeasurable
+    have hcomposed := (SPIDER.measurable_clip h.gradientBound).comp_aemeasurable
       (run.aemeasurable_rawEstimate k)
     have hestimateEq :
         run.gradientEstimate k =
@@ -190,25 +179,6 @@ private lemma gradientErrorMeanSquare_nonneg
   rw [run.gradientErrorMeanSquare_def]
   exact integral_nonneg fun ω ↦ sq_nonneg ‖run.gradientError k ω‖
 
-/-- The coefficient transferring gradient error to
-primal steps is strictly positive. -/
-private lemma errorStepConstant_pos
-    (h : EqualityConstrained.Regularity f c)
-    (params : _root_.LALM.Parameters h x₀ multiplier₀) :
-    0 < Base.errorStepConstant h params := by
-  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
-  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
-  have hfirst : 0 < (2 : ℝ) / params.beta := by positivity
-  have hsecond :
-      0 ≤ ((4 : ℝ) / h.licqModulus ^ 2) / params.rho := by positivity
-  have hsum :
-      0 < (2 : ℝ) / params.beta +
-        ((4 : ℝ) / h.licqModulus ^ 2) / params.rho :=
-    add_pos_of_pos_of_nonneg hfirst hsecond
-  rw [Base.errorStepConstant_def, Base.lyapunovErrorConstant_def,
-    multiplierErrorConstant_def]
-  positivity
-
 /-- A sufficient inner batch makes the coupled
 SPIDER error-step coefficient at most one half. -/
 private lemma errorStepBatchCoefficient_le_half
@@ -257,7 +227,7 @@ theorem average_gradientErrorMeanSquare_le_of_isAdmissiblePrefix
   have hsteps :=
     run.sum_stepMeanSquare_le_of_isAdmissiblePrefix K hK h_admissible
   have habsorb := errorStepBatchCoefficient_le_half h oracle params Q b h_batch
-  have hDpos := errorStepConstant_pos h params
+  have hDpos := LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params
   have hDzero : Base.errorStepConstant h params ≠ 0 := hDpos.ne'
   have hD0nonneg := initialStepBound_nonneg run K hK h_admissible
   have herrorSumNonneg :
@@ -375,7 +345,7 @@ theorem average_stepMeanSquare_le_of_isAdmissiblePrefix
   have herrors :=
     run.average_gradientErrorMeanSquare_le_of_isAdmissiblePrefix K hK
       h_admissible h_batch
-  have hDpos := errorStepConstant_pos h params
+  have hDpos := LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params
   have hDzero : Base.errorStepConstant h params ≠ 0 := hDpos.ne'
   have hKreal : 0 < (K : ℝ) := by positivity
   have hKzero : (K : ℝ) ≠ 0 := hKreal.ne'

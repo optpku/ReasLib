@@ -38,8 +38,8 @@ theorem exists_actual_paired_seam_correction
     (hPg : ∀ k, (u ∘ g) '' ({a k} ×ˢ Icc (0 : ℝ) 1) = J k)
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
-    (hCP : ∀ k, C k ⊆ P) (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (hfends : ∀ k p, p ∈ spliceSquare → f k (p, 0) = f k (p, 1))
+    (hCP : ∀ k, C k ⊆ P) (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
+    (hfends : ∀ k p, p ∈ Set.symmetricUnitSquare → f k (p, 0) = f k (p, 1))
     (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = J k)
     (hA : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
       u '' C k ∩ As)

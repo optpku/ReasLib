@@ -31,6 +31,13 @@ def proj :
     DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X → X :=
   Sigma.fst
 
+/-- Any point is reached by projecting the class of a path from the base point. -/
+theorem proj_surjective [PathConnectedSpace X] :
+    Function.Surjective (proj (X := X)) := by
+  intro x
+  exact ⟨⟨x, _root_.Path.Homotopic.Quotient.mk
+    (PathConnectedSpace.somePath (default : X) x)⟩, rfl⟩
+
 def basicOpen
     (p : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover X)
     (U : Set X) :

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Algebra.Category.CommRingCat.Under.Algebra
 public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Adjunction
 public import Mathlib.Algebra.Homology.Embedding.Extend
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
@@ -49,10 +50,6 @@ namespace Algebra.CotangentComplex.Atiyah
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
-/-- The object of `Under (CommRingCat.of A)` associated to an `A`-algebra `B`. -/
-abbrev under : Under (CommRingCat.of A) :=
-  Under.mk (CommRingCat.ofHom (algebraMap A B))
-
 /-- Restriction of `M` along `P → Q → B` compared with restriction along `P → B`. -/
 def restrictModuleComp {P Q : Type u} [CommRing P] [CommRing Q]
     (b : P →+* Q) (τ : P →+* B) (τ' : Q →+* B)
@@ -63,7 +60,7 @@ def restrictModuleComp {P Q : Type u} [CommRing P] [CommRing Q]
 
 /-- The constant simplicial commutative ring on `B`. -/
 def constantSimplicialCommRing : SimplexCategoryᵒᵖ ⥤ CommRingCat.{u} :=
-  (Functor.const _).obj (under A B).right
+  (Functor.const _).obj (CommRingCat.Under.ofAlgebra A B).right
 
 /-- The comparison from a `P`-tensor of restrictions to the restriction of a `Q`-tensor. -/
 def restrictCotangentTensor {P Q : Type u} [CommRing P] [CommRing Q]
@@ -75,7 +72,7 @@ def restrictCotangentTensor {P Q : Type u} [CommRing P] [CommRing Q]
 
 /-- The constant simplicial `B`-module with value `M`. -/
 def simplicialConstant (M : ModuleCat.{u} B) :
-    SimplicialObject (ModuleCat.{u} (under A B).right) :=
+    SimplicialObject (ModuleCat.{u} (CommRingCat.Under.ofAlgebra A B).right) :=
   (Functor.const _).obj M
 
 /-- The cochain complex of `B`-modules obtained from the constant simplicial module `M`. -/

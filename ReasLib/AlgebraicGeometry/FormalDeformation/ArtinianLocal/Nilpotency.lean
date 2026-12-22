@@ -52,12 +52,11 @@ def nilpotencyIndex_pow_eq_bot (A : ArtinianLocalAlgCat Λ k) :
 theorem toTruncation_isLocalHom (A : ArtinianLocalAlgCat Λ k) (n : ℕ) :
     IsLocalHom (@Ideal.Quotient.mkₐ Λ (toComplete A).carrier _ _ (toComplete A).algebra
       (CompleteLocalAlgCat.maximalIdeal (toComplete A) ^ (n + 1)) inferInstance) := by
-  letI := A.isLocalRing
-  letI := (toComplete A).isLocalRing
+  let := A.isLocalRing
+  let := (toComplete A).isLocalRing
   have h := IsLocalHom.of_surjective
     (Ideal.Quotient.mk (CompleteLocalAlgCat.maximalIdeal (toComplete A) ^ (n + 1)))
     Ideal.Quotient.mk_surjective
   exact ⟨h.map_nonunit⟩
 
 end ArtinianLocalAlgCat
-

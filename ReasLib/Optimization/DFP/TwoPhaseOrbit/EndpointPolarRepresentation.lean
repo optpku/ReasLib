@@ -22,6 +22,7 @@ import ReasLib.Optimization.DFP.TwoPhaseControls.SlowCurve.Positivity
 import ReasLib.Geometry.Euclidean.Plane.FrameOrientedAngle
 import ReasLib.Geometry.Euclidean.Plane.OrientedAngleToReal
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
+import all ReasLib.Optimization.DFP.TwoPhaseOrbit.EndpointPolarAngleCompatibility
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
@@ -107,114 +108,6 @@ private theorem boundaryFrameColumnNorms (s : DFP.TwoPhaseOrbit.State)
   · rw [Matrix.norm_toLp_mulVec_eq_of_mem_specialOrthogonalGroup s.frame hs]
     simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]
 
-/-- The initial slow-curve low vector is the first standard basis vector. -/
-private theorem slowCurveInitialLowVector (p h : ℝ → ℝ) (ε₀ : ℝ) :
-    ((DFP.TwoPhaseOrbit.ofSlowCurve p h ε₀).state 0).lowVector =
-      EuclideanSpace.basisFun (Fin 2) ℝ 0 := by
-  rw [DFP.TwoPhaseOrbit.ofSlowCurve_zero]
-  ext i
-  rw [DFP.TwoPhaseOrbit.State.lowVector_apply,
-    DFP.TwoPhaseOrbit.State.initial_frame]
-  fin_cases i <;> simp [EuclideanSpace.basisFun_apply, Matrix.one_apply]
-
-/-- The angle from a valid state's low vector to its gradient is its normalized
-coordinate angle. -/
-private theorem lowVectorGradientAngle_toReal (s : DFP.TwoPhaseOrbit.State)
-    (hs : DFP.TwoPhaseOrbit.State.PhaseValidity s) :
-    (EuclideanPlane.orientation.oangle s.lowVector s.gradient).toReal =
-      (EuclideanPlane.orientation.oangle
-        (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2))
-        (!₂[(1 : ℝ), s.p * s.ε ^ 2] : EuclideanSpace ℝ (Fin 2))).toReal := by
-  -- Express both vectors in the same special-orthogonal frame.
-  have hlow : s.lowVector =
-      WithLp.toLp 2 (s.frame *ᵥ ![(1 : ℝ), 0]) := by
-    ext i
-    rw [DFP.TwoPhaseOrbit.State.lowVector_apply]
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
-  rw [hlow, DFP.TwoPhaseOrbit.State.gradient_def]
-  rw [EuclideanPlane.orientation.oangle_smul_right_of_pos _ _ hs.amplitude_pos]
-  rw [EuclideanPlane.oangle_specialOrthogonal_mulVec s.frame
-    hs.frame_specialOrthogonal 1 0 1 (s.p * s.ε ^ 2)]
-
-/-- Two successive oriented angles of magnitude below `π / 16` compose to a
-principal representative of magnitude below `π / 8`. -/
-private theorem oangleToReal_add_small
-    (u v w : EuclideanSpace ℝ (Fin 2))
-    (hu : u ≠ 0) (hv : v ≠ 0) (hw : w ≠ 0)
-    (ha : |(EuclideanPlane.orientation.oangle u v).toReal| < Real.pi / 16)
-    (hb : |(EuclideanPlane.orientation.oangle v w).toReal| < Real.pi / 16) :
-    |(EuclideanPlane.orientation.oangle u w).toReal| < Real.pi / 8 := by
-  -- Add the two representatives and keep their sum in the principal interval.
-  let a := (EuclideanPlane.orientation.oangle u v).toReal
-  let b := (EuclideanPlane.orientation.oangle v w).toReal
-  have habs : |a + b| < Real.pi / 8 := by
-    calc
-      |a + b| ≤ |a| + |b| := abs_add_le _ _
-      _ < Real.pi / 8 := by linarith [Real.pi_pos]
-  have hcoeA : (a : Real.Angle) =
-      EuclideanPlane.orientation.oangle u v := Real.Angle.coe_toReal _
-  have hcoeB : (b : Real.Angle) =
-      EuclideanPlane.orientation.oangle v w := Real.Angle.coe_toReal _
-  have hcoe : ((a + b : ℝ) : Real.Angle) =
-      EuclideanPlane.orientation.oangle u w := by
-    change (a : Real.Angle) + (b : Real.Angle) = _
-    rw [hcoeA, hcoeB]
-    exact EuclideanPlane.orientation.oangle_add hu hv hw
-  have hprincipal : a + b ∈ Set.Ioc (-Real.pi) Real.pi := by
-    have hpi : |a + b| < Real.pi := by
-      linarith [habs, Real.pi_pos]
-    have hbounds := abs_lt.mp hpi
-    exact ⟨hbounds.1, hbounds.2.le⟩
-  have hreal := congrArg Real.Angle.toReal hcoe
-  have hprincipalReal : (((a + b : ℝ) : Real.Angle).toReal) = a + b :=
-    Real.Angle.toReal_coe_eq_self_iff_mem_Ioc.mpr hprincipal
-  rw [hprincipalReal] at hreal
-  rw [← hreal]
-  exact habs
-
-/-- The normalized slow-curve gradient angle tends to zero with the scale. -/
-private theorem slowCurveNormalizedGradientAngleTendsto (p h : ℝ → ℝ)
-    (h_pJet :
-      (fun ε : ℝ ↦ p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε ↦ ε ^ 5))
-    (h_hJet : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-      (fun ε ↦ ε ^ 5)) :
-    Tendsto (fun ε : ℝ ↦
-      (EuclideanPlane.orientation.oangle
-        (EuclideanSpace.basisFun (Fin 2) ℝ 0)
-        (!₂[(1 : ℝ), p ε * ε ^ 2] : EuclideanSpace ℝ (Fin 2))).toReal)
-      (𝓝 0) (𝓝 0) := by
-  -- Reduce the coordinate angle to `arctan (p ε * ε²)`.
-  have hpath := DFP.TwoPhaseOrbit.slowGraphPath_tendsto p h h_pJet h_hJet
-  have hpTendsto : Tendsto p (𝓝 0) (𝓝 2) := by
-    have hprojection : ContinuousAt
-        (fun x : ℝ × ℝ × ℝ ↦ x.2.1) (0, 2, 1) := by
-      fun_prop
-    have ht := hprojection.tendsto.comp hpath
-    simpa only [Function.comp_def] using ht
-  have hsquare : Tendsto (fun ε : ℝ ↦ ε ^ 2) (𝓝 0) (𝓝 0) := by
-    have hcontinuous : ContinuousAt (fun ε : ℝ ↦ ε ^ 2) 0 := by
-      fun_prop
-    simpa using hcontinuous.tendsto
-  have hproduct : Tendsto (fun ε : ℝ ↦ p ε * ε ^ 2) (𝓝 0) (𝓝 0) := by
-    simpa only [mul_zero] using hpTendsto.mul hsquare
-  have harctan : Tendsto (fun ε : ℝ ↦ Real.arctan (p ε * ε ^ 2))
-      (𝓝 0) (𝓝 0) := by
-    have ht := Real.continuousAt_arctan.tendsto.comp hproduct
-    simpa only [Function.comp_def, Real.arctan_zero] using ht
-  refine harctan.congr' ?_
-  filter_upwards [] with ε
-  have hformula := EuclideanPlane.oangle_toReal_eq_arctan_sub_of_pos
-    1 0 1 (p ε * ε ^ 2) zero_lt_one zero_lt_one
-  have hbasis : EuclideanSpace.basisFun (Fin 2) ℝ 0 =
-      (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) := by
-    ext i
-    fin_cases i
-    · simp [EuclideanSpace.basisFun_apply]
-    · simp [EuclideanSpace.basisFun_apply]
-  rw [hbasis]
-  simpa using hformula.symm
-
 /-- A slow-graph iterate gives the scale bound and shape coordinate of the
 corresponding orbit state. -/
 private theorem ofSlowCurveScaleAndShape (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ)
@@ -256,7 +149,7 @@ private theorem lowVectorGradientAngleSmallOfShape (p : ℝ → ℝ)
     |(EuclideanPlane.orientation.oangle s.lowVector s.gradient).toReal| <
       Real.pi / 16 := by
   -- Rewrite the physical angle into the slow-graph coordinate chart.
-  rw [lowVectorGradientAngle_toReal s hs, hp]
+  rw [lowVector_gradientAngle_toReal_eq s hs, hp]
   have hbasis : (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) =
       EuclideanSpace.basisFun (Fin 2) ℝ 0 := by
     ext i
@@ -287,7 +180,7 @@ private theorem slowCurveLowGradientAngleSmall (p h : ℝ → ℝ)
             |(EuclideanPlane.orientation.oangle (orbit.state j).lowVector
               (orbit.state j).gradient).toReal| < Real.pi / 16 := by
   -- Restrict the coordinate-angle convergence to a small metric ball.
-  have hangle := slowCurveNormalizedGradientAngleTendsto p h h_pJet h_hJet
+  have hangle := slowCurveInitialGradientAngle_tendsto_zero p h h_pJet h_hJet
   have hball : Metric.ball (0 : ℝ) (Real.pi / 16) ∈ 𝓝 0 :=
     Metric.ball_mem_nhds 0 (by positivity)
   have hsmallEventually : ∀ᶠ ε in 𝓝 (0 : ℝ),
@@ -375,7 +268,7 @@ private theorem evenPhysicalCorrectionSmallOfLiftDifference
     exact hliftGradient
   have hgradientState : (orbit.state j).gradient ≠ 0 := by
     simpa only [DFP.TwoPhaseOrbit.endpointGradient_even] using hgradient
-  exact oangleToReal_add_small (orbit.state j).lowVector
+  exact oangle_toReal_add_small (orbit.state j).lowVector
     (orbit.state j).gradient (orbit.endpoint (2 * j) - C)
     hlow hgradientState hradial hlowGradient hphysical
 
@@ -865,9 +758,7 @@ theorem slowCurveEndpointPolarRepresentation (p h : ℝ → ℝ)
         (orbit.endpointPolarAngle Clim (2 * j + σ.val))
         (EuclideanSpace.basisFun (Fin 2) ℝ 0)‖ = 1 := by
       intro j
-      simpa using (EuclideanPlane.rotation
-        (orbit.endpointPolarAngle Clim (2 * j + σ.val))).norm_map
-        (EuclideanSpace.basisFun (Fin 2) ℝ 0)
+      simp
     have htransport := polarVectorRemainderOfRadialRemainder
       (l := atTop) (u := fun j : ℕ ↦
         EuclideanPlane.rotation (orbit.endpointPolarAngle Clim (2 * j + σ.val))
@@ -999,7 +890,8 @@ theorem slowCurveEndpointPolarRepresentation (p h : ℝ → ℝ)
           calc
             _ = |-(orbit.endpointPolarAngleLift Clim (2 * j) -
                 orbit.endpointPolarAngleLift Clim (2 * j + 1))| := by
-              congr 1 <;> ring
+              congr 1
+              ring
             _ = orbit.endpointPolarAngleLift Clim (2 * j) -
                 orbit.endpointPolarAngleLift Clim (2 * j + 1) := by
               rw [abs_neg, abs_of_nonneg hnonneg]
@@ -1025,7 +917,8 @@ theorem slowCurveEndpointPolarRepresentation (p h : ℝ → ℝ)
           calc
             _ = |-(orbit.endpointPolarAngleLift Clim (2 * j + 1) -
                 orbit.endpointPolarAngleLift Clim (2 * j + 2))| := by
-              congr 1 <;> ring
+              congr 1
+              ring
             _ = orbit.endpointPolarAngleLift Clim (2 * j + 1) -
                 orbit.endpointPolarAngleLift Clim (2 * j + 2) := by
               rw [abs_neg, abs_of_nonneg hnonneg]

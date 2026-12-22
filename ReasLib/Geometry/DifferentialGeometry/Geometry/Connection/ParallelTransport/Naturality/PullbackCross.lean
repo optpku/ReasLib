@@ -18,7 +18,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 
 open Bundle Filter Manifold Set
@@ -36,14 +35,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem chartRep_restrict
-    (gamma : ℝ → M) (X : ∀ y : M, TangentSpace I y) (t : ℝ) :
-    chartRepAt (I := I) gamma (fun r => X (gamma r)) t =
-      chartESectionRepr (I := I) (gamma t) X ∘ gamma := by
-  funext s
-  rfl
 
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -137,7 +128,7 @@ private theorem covAlong_restrict_at
   rw [LeviCivita_chart_apply (I := I) g a hgood hYmd v]
   rw [chartLeviCivita_apply (I := I) g a (fun x : M => Y x) hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
-  rw [chartRep_restrict (I := I) gamma (fun x : M => Y x) t]
+  rw [Internal.chartRepAt_restrict_eq_comp (I := I) gamma (fun x : M => Y x) t]
   rw [show (trivializationAt E (TangentSpace I) a).symmL ℝ a =
     trivFromE (I := I) a a from rfl]
   congr 1
@@ -164,7 +155,7 @@ private theorem covAlong_restrict_at
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem mfderiv_from_chart
+protected theorem Internal.mfderiv_from_chart
     [I.Boundaryless] [IsManifold I 1 M]
     (f : M → F) (a p : M) (hp : p ∈ (chartAt H a).source)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f p) (v : E) :
@@ -236,7 +227,7 @@ private theorem mfderiv_from_chart
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem triv_mfderiv_cross
+protected theorem Internal.triv_mfderiv_cross
     [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold J 1 N]
     (Phi : M ≃ₘ⟮I, J⟯ N) (a p : M) (b : N)
@@ -259,7 +250,7 @@ private theorem triv_mfderiv_cross
     (g := extChartAt J b) (f := (Phi : M → N)) (x := p)
     hext hPhi (trivFromE (I := I) a p v)
   rw [htriv]
-  have hfixed := mfderiv_from_chart (I := I)
+  have hfixed := Internal.mfderiv_from_chart (I := I)
     (f := fun y : M => extChartAt J b (Phi y)) a p hp
     (hext.comp p hPhi) v
   have hfirst :
@@ -279,7 +270,7 @@ private theorem triv_mfderiv_cross
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem chartRep_mapCross_ev
+protected theorem Internal.chartRep_mapCross_ev
     [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold J 1 N]
     (Phi : M ≃ₘ⟮I, J⟯ N) (gamma : ℝ → M)
@@ -316,12 +307,12 @@ private theorem chartRep_mapCross_ev
     exact (trivFromE_trivToE (I := I) (gamma t) hbase (V s)).symm
   rw [hV]
   simpa [writtenInExtChartAt, chartCurve, Function.comp_def] using
-    (triv_mfderiv_cross (I := I) (J := J) Phi (gamma t) (gamma s)
+    (Internal.triv_mfderiv_cross (I := I) (J := J) Phi (gamma t) (gamma s)
       (Phi (gamma t)) hs hPhis w)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ F]
     [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem deriv_fderiv_apply_zero
+protected theorem Internal.deriv_fderiv_apply_zero
     (psi : E → F) (u w : ℝ → E) (t : ℝ)
     (hpsi : ContDiffAt ℝ 2 psi (u t))
     (hu : DifferentiableAt ℝ u t) (hw : DifferentiableAt ℝ w t)
@@ -365,7 +356,7 @@ private theorem chartRep_mapCross_diff
     exact ((hpsi.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).comp t hu
   have hright : DifferentiableAt ℝ (fun s => fderiv ℝ psi (u s) (w s)) t :=
     hDpsi.clm_apply hV
-  have hev := chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t
+  have hev := Internal.chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t
     hgamma.continuousAt
   exact hright.congr_of_eventuallyEq (by simpa [a, psi, u, w] using hev)
 
@@ -416,13 +407,13 @@ private theorem covAlong_mapCross_zero
       chartRepAt (I := J) delta W t =ᶠ[nhds t]
         fun s => fderiv ℝ psi (u s) (w s) := by
     simpa [a, b, delta, W, psi, u, w] using
-      (chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t
+      (Internal.chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t
         hgamma.continuousAt)
   have hrepDeriv :
       deriv (chartRepAt (I := J) delta W t) t =
         fderiv ℝ psi (u t) (deriv w t) := by
     rw [hrepEv.deriv_eq]
-    exact deriv_fderiv_apply_zero psi u w t hpsi hu hV hw0
+    exact Internal.deriv_fderiv_apply_zero psi u w t hpsi hu hV hw0
   have hsourceChart :
       chartCovDerivAlong (I := I)
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
@@ -455,7 +446,7 @@ private theorem covAlong_mapCross_zero
               a gamma w t))) = _
     rw [hsourceChart]
     simpa [psi, u, a, b, chartCurve, writtenInExtChartAt, Function.comp_def] using
-      (triv_mfderiv_cross (I := I) (J := J) Phi a a b haSource hbSource (deriv w t))
+      (Internal.triv_mfderiv_cross (I := I) (J := J) Phi a a b haSource hbSource (deriv w t))
   have hrightCoord :
       trivToE (I := J) b b (covDerivAlong (I := J) g delta W t) =
         fderiv ℝ psi (u t) (deriv w t) := by

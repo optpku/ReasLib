@@ -39,7 +39,6 @@ variable {R : Type u} [CommRing R]
 abbrev homologyPiece (A : ChainDGAlgebra.{u, v} R) (n : ℕ) : Type v :=
   A.homology (n : ℤ)
 
-set_option backward.privateInPublic true in
 /-- An implementation-only choice of a cycle representing a canonical homology class. -/
 private def homologyCycleRepresentative (A : ChainDGAlgebra.{u, v} R) (n : ℕ) :
     A.homologyPiece n → A.cycles (n : ℤ) :=

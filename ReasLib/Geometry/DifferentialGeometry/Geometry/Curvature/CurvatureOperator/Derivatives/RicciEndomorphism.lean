@@ -21,9 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -45,58 +43,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma mvfderivApply_contMDiff
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {X : Π b : M, TangentSpace I b} (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X)) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => mvfderiv (I := I) f b (X b)) := by
-  classical
-  have htan : ContMDiff I.tangent (𝓘(ℝ, ℝ).tangent) ∞ (tangentMap I 𝓘(ℝ, ℝ) f) := by
-    have h₁ : ContMDiff I 𝓘(ℝ, ℝ) ((∞ : WithTop ℕ∞) + 1) f := by simpa using hf
-    exact h₁.contMDiff_tangentMap (le_refl _)
-  have hXsec : ContMDiff I I.tangent ∞
-      (fun b => (TotalSpace.mk' E b (X b) : TangentBundle I M)) := hX
-  have hcomp : ContMDiff I (𝓘(ℝ, ℝ).tangent) ∞
-      (fun b => tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))) :=
-    htan.comp hXsec
-  have hsnd : ContMDiff (𝓘(ℝ, ℝ).tangent) 𝓘(ℝ, ℝ) ∞
-      (fun p : TangentBundle 𝓘(ℝ, ℝ) ℝ => p.2) := contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)
-  have hresult : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b => (tangentMap I 𝓘(ℝ, ℝ) f (TotalSpace.mk' E b (X b))).2) :=
-    hsnd.comp hcomp
-  refine hresult.congr fun b => ?_
-  simp only [tangentMap_snd, directionalDeriv_eq]
-  with_unfolding_all rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma exists_globalSmoothScalar_eqOn_nhd
-    {f : M → ℝ} {U : Set M} {x : M} (hU : IsOpen U) (hxU : x ∈ U)
-    (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) :
-    ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] f := by
-  classical
-  obtain ⟨χ, -, hχ⟩ :=
-    (SmoothBumpFunction.nhds_basis_tsupport (I := I) x).mem_iff.mp (hU.mem_nhds hxU)
-  refine ⟨fun b => χ b * f b, ?_, ?_⟩
-  · have hχ_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun b => (χ : M → ℝ) b) :=
-      χ.contMDiff.of_le (by exact_mod_cast le_top)
-    have hU_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b => χ b * f b) U :=
-      (hχ_smooth.contMDiffOn).mul hf
-    have hcompl_part : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b => χ b * f b) (tsupport χ)ᶜ := by
-      apply (contMDiffOn_const (c := (0 : ℝ))).congr
-      intro b hb
-      rw [image_eq_zero_of_notMem_tsupport hb, zero_mul]
-    refine contMDiff_of_contMDiffOn_union_of_isOpen hU_part hcompl_part ?_ hU
-      (isOpen_compl_iff.mpr (isClosed_tsupport χ))
-    rw [Set.eq_univ_iff_forall]
-    intro b
-    by_cases hb : b ∈ tsupport χ
-    · exact Or.inl (hχ hb)
-    · exact Or.inr hb
-  · filter_upwards [χ.eventuallyEq_one] with b hb
-    rw [hb, Pi.one_apply, one_mul]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -500,7 +446,7 @@ private lemma nablaCurvSec_vanish_acted
     (V := fun z : M => TangentSpace I z) (n := (⊤ : ℕ∞)) (s := sLocal)
     (fun i => (hsLocal_on i).of_le (by exact_mod_cast le_top)) hbase_open hx_base
   have hfglob : ∀ i, ∃ F : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ F ∧ F =ᶠ[𝓝 x] cLocal i :=
-    fun i => exists_globalSmoothScalar_eqOn_nhd hbase_open hx_base (hcLocal_on i)
+    fun i => Internal.exists_global_smooth_eqOn_nhd_scalar hbase_open hx_base (hcLocal_on i)
   choose fglob hfglob_smooth hfglob_eq using hfglob
   set Ssec : Module.Basis.ofVectorSpaceIndex ℝ E → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     fun i => Sglob i with hSsec_def

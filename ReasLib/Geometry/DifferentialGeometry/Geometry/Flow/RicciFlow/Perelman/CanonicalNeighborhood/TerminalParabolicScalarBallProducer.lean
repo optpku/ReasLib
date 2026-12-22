@@ -415,9 +415,4 @@ theorem one_div_eighty_one_le_of_rmBallBoundAtSameTime {eps kappa sigma : ℝ} {
   have hsqrt : (1 : ℝ) / 9 ≤ Real.sqrt C := by nlinarith [Real.sqrt_nonneg C]
   nlinarith [hsqrt, Real.sq_sqrt hC.le]
 
-theorem standardRmNormSq3_roundSphere_scalar_one :
-    standardRmNormSq3 (standardRmDiag3 (1 / 3) (1 / 3) (1 / 3)) = 1 / 3 := by
-  rw [standardRmNormSq3_diag]
-  norm_num [rmSecNormSq3, sec12Ric3, sec13Ric3, sec23Ric3]
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -300,7 +300,7 @@ private theorem ray_norm_div_tendsto_norm
   -- Rewrite the ratio as the norm of the perturbation `(α⁻¹ • x) + y`.
   have hcoe :
       Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ (α : ℝ)) Filter.atTop Filter.atTop := by
-    simpa [Filter.Tendsto] using (Filter.map_val_Ioi_atTop (0 : ℝ))
+    simp [Filter.Tendsto]
   have hinv :
       Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ ((α : ℝ))⁻¹) Filter.atTop (nhds (0 : ℝ)) := by
     simpa only [Function.comp_def] using (tendsto_inv_atTop_zero.comp hcoe)
@@ -327,7 +327,7 @@ private theorem ray_norm_div_tendsto_norm
       ‖x + (α : ℝ) • y‖ / (α : ℝ)
           = ‖(α : ℝ) • (((α : ℝ)⁻¹) • x + y)‖ / (α : ℝ) := by
               congr 1
-              simpa [smul_add, smul_smul, hαne]
+              simp [smul_add, smul_smul, hαne]
       _ = (|(α : ℝ)| * ‖((α : ℝ)⁻¹) • x + y‖) / (α : ℝ) := by
             rw [norm_smul, Real.norm_eq_abs]
       _ = ‖((α : ℝ)⁻¹) • x + y‖ := by
@@ -360,7 +360,7 @@ private theorem ray_norm_tendsto_atTop_of_ne_zero
     exact le_of_lt hα
   have hcoe :
       Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ (α : ℝ)) Filter.atTop Filter.atTop := by
-    simpa [Filter.Tendsto] using (Filter.map_val_Ioi_atTop (0 : ℝ))
+    simp [Filter.Tendsto]
   refine Filter.tendsto_atTop.mpr ?_
   intro b
   have hαlarge : ∀ᶠ α : Set.Ioi (0 : ℝ) in Filter.atTop, b / c ≤ (α : ℝ) :=

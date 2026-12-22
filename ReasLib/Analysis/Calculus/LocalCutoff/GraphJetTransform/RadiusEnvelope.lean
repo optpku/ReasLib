@@ -68,9 +68,9 @@ private theorem normalizedRadiusRecurrence_iterate
           rw [sum_range_succ, pow_succ, ← hcarg]
           ring
 
-/-- Supporting fact: an expanding geometric orbit starting
-below `δ / c` has a first point in the annulus from `δ / c` to `δ`. -/
-private theorem exists_geometric_orbit_mem_annulus
+/-- An expanding geometric orbit starting below `δ / c` reaches the annulus
+from `δ / c` to `δ`. -/
+protected theorem Internal.exists_geometric_orbit_mem_annulus
     {c δ x : ℝ} (hc : 1 < c) (hδ : 0 < δ) (hx : 0 < x)
     (hsmall : x < δ / c) :
     ∃ n : ℕ, δ / c ≤ c ^ n * x ∧ c ^ n * x < δ := by
@@ -153,7 +153,7 @@ theorem radiusEnvelope_sublinear_of_recurrence
     intro x hx hxδ
     have hx_annulus : x < δ₀ / c := hxδ.trans_le (min_le_left _ _)
     obtain ⟨n, hn_lower, hn_upper⟩ :=
-      exists_geometric_orbit_mem_annulus hc_one_lt hδ₀ hx hx_annulus
+      Internal.exists_geometric_orbit_mem_annulus hc_one_lt hδ₀ hx hx_annulus
     have hNn : N ≤ n := by
       by_contra hnot
       have hnN : n < N := Nat.lt_of_not_ge hnot

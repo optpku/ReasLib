@@ -8,8 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Analysis.Calculus.Gradient.Basic
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import ReasLib.Analysis.Calculus.Gradient.Optimality
 public import Mathlib.Analysis.Convex.Basic
 
 /-!
@@ -28,14 +27,6 @@ public section
 universe u
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-
-/-- The gradient of a real-valued function on a real Hilbert space vanishes at a local
-minimizer. This holds for the totalized gradient without a differentiability hypothesis. -/
-theorem IsLocalMin.gradient_eq_zero (J : H → ℝ) {fStar : H}
-    (hmin : IsLocalMin J fStar) :
-    gradient J fStar = 0 := by
-  apply (InnerProductSpace.toDual ℝ H).injective
-  rw [toDual_gradient, hmin.fderiv_eq_zero, map_zero]
 
 /-- At a feasible local minimizer `fStar` of a real-valued function `J` on a convex set
 `C` in a real Hilbert space, the gradient has nonnegative inner product with every feasible

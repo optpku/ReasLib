@@ -87,7 +87,7 @@ theorem IsDrawing.exists_radial_vertex_square
   choose O hOnhds hOsub using hO
   let K := ⋃ d ∈ {d ∈ E(G) | ¬G.Inc d v}, e '' edgeArc drawing d
   have hKcompact : IsCompact K :=
-    ((finite_edgeSet (G := G)).subset (sep_subset _ _)).isCompact_biUnion
+    ((Finite.finite_edgeSet (G := G)).subset (sep_subset _ _)).isCompact_biUnion
       (fun d hd => (h.isCompact_edgeArc hd.1).image e.continuous)
   have hvK : v ∉ K := by
     intro hvK
@@ -163,7 +163,7 @@ theorem IsDrawing.exists_homeomorph_radial_vertex_neighborhoods
       rw [← heA v d]
       exact image_mono (hA v d).1
     · have hclosed : IsClosed (V(G) \ {v.1}) :=
-        ((finite_vertexSet (G := G)).subset sdiff_subset).isClosed
+        ((Finite.finite_vertexSet (G := G)).subset sdiff_subset).isClosed
       exact hclosed.isOpen_compl.mem_nhds (fun hmem => hmem.2 rfl)
   choose r hr hrR hN p hp hnoninc using hlocal
   have hsub (v : I) : Plane.closedSquare v.1 (r v) ⊆ Plane.closedSquare v.1 (R v) :=

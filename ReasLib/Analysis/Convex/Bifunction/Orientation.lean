@@ -103,36 +103,6 @@ lemma Bifunction.secondSection_convex_and_concave
     hVC.2 u hu_mem
   exact ⟨hConvSection, hConcSection⟩
 
-/-- Both orientations on the whole spaces give concavity and convexity of all first sections. -/
-lemma Bifunction.firstSections_concave_and_convex
-    {m n : ℕ}
-    {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
-    (hK : Bifunction.IsConcaveConvexOn Set.univ Set.univ K)
-    (hVC : Bifunction.IsConvexConcaveOn Set.univ Set.univ K) :
-    ∀ xStar : Fin n → ℝ,
-      ERealFunction.IsJensenConcaveOn (Set.univ : Set (Fin m → ℝ)) (fun u => K u xStar) ∧
-        ERealFunction.IsJensenConvexOn (Set.univ : Set (Fin m → ℝ)) (fun u => K u xStar) := by
-  -- Step 1: fix a dual vector and reduce to the one-section orientation lemma already proved.
-  intro xStar
-  exact
-    Bifunction.firstSection_concave_and_convex
-      (K := K) hK hVC xStar
-
-/-- Both orientations on the whole spaces give convexity and concavity of all second sections. -/
-lemma Bifunction.secondSections_convex_and_concave
-    {m n : ℕ}
-    {K : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
-    (hK : Bifunction.IsConcaveConvexOn Set.univ Set.univ K)
-    (hVC : Bifunction.IsConvexConcaveOn Set.univ Set.univ K) :
-    ∀ u : Fin m → ℝ,
-      ERealFunction.IsJensenConvexOn (Set.univ : Set (Fin n → ℝ)) (fun xStar => K u xStar) ∧
-        ERealFunction.IsJensenConcaveOn (Set.univ : Set (Fin n → ℝ)) (fun xStar => K u xStar) := by
-  -- Step 1: fix a primal vector and reduce to the one-section orientation lemma already proved.
-  intro u
-  exact
-    Bifunction.secondSection_convex_and_concave
-      (K := K) hK hVC u
-
 /-- A kernel with both orientations on the whole spaces has convex and concave sections in both coordinates. -/
 lemma Bifunction.sections_convex_and_concave
     {m n : ℕ}
@@ -145,14 +115,5 @@ lemma Bifunction.sections_convex_and_concave
       ∀ u : Fin m → ℝ,
         ERealFunction.IsJensenConvexOn (Set.univ : Set (Fin n → ℝ)) (fun xStar => K u xStar) ∧
           ERealFunction.IsJensenConcaveOn (Set.univ : Set (Fin n → ℝ)) (fun xStar => K u xStar) := by
-  constructor
-  · -- Step 1: use the uniform first-variable packaging lemma to obtain all frozen first
-    -- sections at once.
-    exact
-      Bifunction.firstSections_concave_and_convex
-        (K := K) hK hVC
-  · -- Step 2: use the uniform second-variable packaging lemma to obtain all frozen second
-    -- sections at once.
-    exact
-      Bifunction.secondSections_convex_and_concave
-        (K := K) hK hVC
+  exact ⟨Bifunction.firstSection_concave_and_convex (K := K) hK hVC,
+    Bifunction.secondSection_convex_and_concave (K := K) hK hVC⟩

@@ -192,7 +192,6 @@ variable {E : Type u} {V : Type v}
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-
 /-- A dual proximal-gradient trajectory with explicit iterates and the canonical FISTA momentum
 recursion. The dual update is based at the extrapolated sequence and the initial iterates are fixed. -/
 structure IsFastDualProximalGradientDualTrajectory
@@ -278,15 +277,6 @@ def ofSourceMomentum
     w_zero := hw_zero
     dual_step := hdual_step
     momentum_step := hsource_momentum }
-
-/-- A trajectory satisfies its literal FISTA momentum formula. -/
-theorem momentumStepSource
-    (htraj : IsFastDualProximalGradientDualTrajectory A σ G gradF L y0 y w) (k : ℕ) :
-    w (k + 1) =
-      y (k + 1) +
-        ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) •
-          (y (k + 1) - y k) :=
-  htraj.momentum_step k
 
 end IsFastDualProximalGradientDualTrajectory
 

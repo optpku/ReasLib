@@ -56,7 +56,7 @@ variable {O_B' O_B O : Sheaf J CommRingCat.{u}}
 variable {π : O_B' ⟶ O_B} [Sheaf.IsLocallySurjective π]
 variable {hπ : KernelIdeal.IsSquareZero π}
 variable {fSharp : O_B ⟶ O}
-variable {G : SheafOfModules (ringSheaf J O)}
+variable {G : SheafOfModules (Sheaf.ringSheafOfComm O)}
 
 /-- The base thickening `π` is first-order, via the square-zero witness of the equation. -/
 @[reducible]

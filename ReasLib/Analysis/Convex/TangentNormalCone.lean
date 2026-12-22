@@ -302,7 +302,7 @@ theorem posTangentConeAt_eq_polar_innerNormalConeAt {S : Set E} {xbar : E}
     have hCeqSet : ((C : ConvexCone ℝ E) : Set E) = (C0 : Set E) := by
       exact congrArg (fun D : ConvexCone ℝ E => (D : Set E)) hCeq
     have hC0set : (C0 : Set E) = closure (nonnegScaledSub S xbar) := by
-      simpa [C0, K] using (ConvexCone.coe_closure K)
+      simp [C0, K]
     rw [hC0set] at hCeqSet
     exact hCeqSet
   have hpos :

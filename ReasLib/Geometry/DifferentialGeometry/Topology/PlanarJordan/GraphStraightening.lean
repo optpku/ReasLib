@@ -22,22 +22,23 @@ theorem IsDrawing.exists_homeomorph_polygonal_edges_of_diam_lt
     {U : Set Plane} (hU : IsOpen U) (hGU : pointSet G drawing ⊆ U) :
     ∃ e : Plane ≃ₜ Plane, (∀ d ∈ E(G), IsPolygonal (e '' edgeArc drawing d)) ∧
       EqOn e id V(G) ∧ EqOn e id Uᶜ ∧ ∀ x, dist (e x) x < ε := by
-  let s := (finite_vertexSet (G := G)).toFinset.filter fun v => (G.incidenceSet v).Nonempty
+  have hV := Finite.finite_vertexSet (G := G)
+  let s := hV.toFinset.filter fun v => (G.incidenceSet v).Nonempty
   have hs : ∀ v ∈ s, (G.incidenceSet v).Nonempty :=
     fun _ hv => (Finset.mem_filter.mp hv).2
   have hsU : (s : Set Plane) ⊆ U := fun _ hv =>
-    hGU (Or.inl ((finite_vertexSet (G := G)).mem_toFinset.mp (Finset.mem_filter.mp hv).1))
+    hGU (Or.inl (hV.mem_toFinset.mp (Finset.mem_filter.mp hv).1))
   obtain ⟨r, p, e₀, hr, _, hp, _, _, _, heV, heU, he₀dist⟩ :=
     h.exists_homeomorph_radial_vertex_neighborhoods s hs hU hsU
       (continuous_const : Continuous fun _ : Plane => ε / 8) (fun _ => by positivity)
   let I := {d // d ∈ E(G)}
-  let _ : _root_.Finite I := (finite_edgeSet (G := G)).to_subtype
+  let _ : _root_.Finite I := (Finite.finite_edgeSet (G := G)).to_subtype
   have hlink (d : I) := (h.edge_param d.2).2.2
   have hleft (d : I) : drawing d 0 ∈ s := Finset.mem_filter.mpr
-    ⟨(finite_vertexSet (G := G)).mem_toFinset.mpr (hlink d).left_mem,
+    ⟨hV.mem_toFinset.mpr (hlink d).left_mem,
       ⟨d, (hlink d).inc_left⟩⟩
   have hright (d : I) : drawing d 1 ∈ s := Finset.mem_filter.mpr
-    ⟨(finite_vertexSet (G := G)).mem_toFinset.mpr (hlink d).right_mem,
+    ⟨hV.mem_toFinset.mpr (hlink d).right_mem,
       ⟨d, (hlink d).inc_right⟩⟩
   have hne (v : {v // v ∈ s}) (d : {d // G.Inc d v.1}) : v.1 ≠ p v d := by
     have hbd : Plane.supDist (p v d) v.1 = r v := by
@@ -92,22 +93,22 @@ theorem IsDrawing.exists_homeomorph_polygonal_edges_of_diam_lt
     have hx : e₀ (drawing d t) = drawing d t := e₀.injective (heV hxV)
     have htV : drawing d t ∈ V(G) := hx ▸ hxV
     rcases h.vertex_mem_edgeArc (hlink d) htV hxA with h0 | h1
-    · have heq := (h.edge_param d.2).2.1 htI zero_mem_I h0
+    · have heq := (h.edge_param d.2).2.1 htI unitInterval.zero_mem h0
       linarith [ht.1, ha d]
-    · have heq := (h.edge_param d.2).2.1 htI one_mem_I h1
+    · have heq := (h.edge_param d.2).2.1 htI unitInterval.one_mem h1
       linarith [ht.2, hb d]
   have hball (d : I) : f d '' Icc (a d) (b d) ⊆ Metric.ball (drawing d 0) (ε / 4) := by
     rintro x ⟨t, ht, rfl⟩
     have htI : t ∈ unitInterval := ⟨(ha d).le.trans ht.1, ht.2.trans (hb d).le⟩
     have hdist := Metric.dist_le_diam_of_mem (h.isCompact_edgeArc d.2).isBounded
-      (mem_image_of_mem (drawing d) htI) (mem_image_of_mem (drawing d) zero_mem_I)
+      (mem_image_of_mem (drawing d) htI) (mem_image_of_mem (drawing d) unitInterval.zero_mem)
     have hvertex := he₀dist (drawing d t)
     have hedge := hdiam d d.2
     change dist (e₀ (drawing d t)) (drawing d 0) < ε / 4
     linarith [dist_triangle (e₀ (drawing d t)) (drawing d t) (drawing d 0)]
   have hN (d : I) : (U \ V(G)) ∩ Metric.ball (drawing d 0) (ε / 4) ∈
       𝓝ˢ (f d '' Icc (a d) (b d)) :=
-    ((hU.sdiff (finite_vertexSet (G := G)).isClosed).inter Metric.isOpen_ball).mem_nhdsSet.mpr
+    ((hU.sdiff hV.isClosed).inter Metric.isOpen_ball).mem_nhdsSet.mpr
       (subset_inter (hcore d) (hball d))
   obtain ⟨D, e₁, hD, _, _, hpoly, hfix, hdist⟩ :=
     exists_homeomorph_polygonal_arc_family_of_polygonal_ends hf hi ha hab hb

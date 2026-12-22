@@ -17,11 +17,9 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
-local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 namespace SphericalTubeSystem
 
@@ -232,12 +230,6 @@ theorem cappedCutComponents_nonempty (C : ConnectedComponents M.Carrier) :
 theorem natCard_coreCutComponents_eq_cappedCutComponents (C : ConnectedComponents M.Carrier) :
     Nat.card (E.coreCutComponents C) = Nat.card (E.cappedCutComponents C) :=
   Nat.card_eq_of_bijective _ (E.coreToCapped_bijective C)
-
-theorem cappedCutComponents_finite (C : ConnectedComponents M.Carrier) :
-    (E.cappedCutComponents C).Finite := by
-  let _ : Finite (ConnectedComponents E.capped.Carrier) :=
-    DifferentialGeometry.Topology.ClosedOrientedManifold.finite_components E.capped
-  exact Set.toFinite _
 
 theorem ncard_associatedFactors_le_natCard_cappedCutComponents
     (C : ConnectedComponents M.Carrier) :

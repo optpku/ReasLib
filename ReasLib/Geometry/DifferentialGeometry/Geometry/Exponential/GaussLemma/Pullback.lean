@@ -482,15 +482,6 @@ private def gaussVariation (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
     ℝ → ℝ → M :=
   fun s t => expMap (I := I) g p (show TangentSpace I p from (t • (v + s • w)))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space (TangentBundle I M)] in
-private lemma velocityChartRep_differentiableAt_of_contMDiffAt2
-    (γ : ℝ → M) (t₀ : ℝ) (hγC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 γ t₀) :
-    DifferentiableAt ℝ
-      (chartRepAt (I := I) γ (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I γ u (1 : ℝ)) t₀) t₀ := by
-  unfold chartRepAt
-  exact MFDerivAlongCurve.velocity_coord_diff (I := I) γ t₀ hγC2
-
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [T2Space (TangentBundle I M)] in
 private lemma speedSq_hasDerivAt_zero_of_geodesic
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (t₀ : ℝ)
@@ -499,7 +490,7 @@ private lemma speedSq_hasDerivAt_zero_of_geodesic
     HasDerivAt (fun t : ℝ => g.inner (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))) 0 t₀ := by
   set V : ∀ u, TangentSpace I (γ u) := fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I γ u (1 : ℝ) with hV
-  have hVdiff := velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t₀ hγC2
+  have hVdiff := CovariantDerivativeAlong.differentiableAt_chartRepAt_curveVelocity (I := I) hγC2
   have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t₀) γ) t₀ := by
     have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 ((extChartAt I (γ t₀)) ∘ γ) t₀ :=
       (contMDiffAt_extChartAt (I := I) (x := γ t₀) (n := 2)).comp t₀ hγC2
@@ -682,7 +673,7 @@ private lemma radialSpeedSq_eq_inner_of_mem_expDomain
         (fun t : ℝ => (TotalSpace.mk' E (γ t) (V t) : TangentBundle I M)) (Set.Icc (0 : ℝ) 1) :=
       sectionAlongCurve_continuousOn_totalSpace (I := I) γ V
         (fun t ht => (hC2on t ht).continuousAt.continuousWithinAt)
-        (fun t ht => velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t (hC2on t ht))
+        (fun t ht => CovariantDerivativeAlong.differentiableAt_chartRepAt_curveVelocity (I := I) (hC2on t ht))
     have hinner : ContinuousOn (fun t : ℝ => g.inner (γ t) (V t) (V t)) (Set.Icc (0 : ℝ) 1) :=
       Variation.continuousOn_g_inner_along_curve (I := I) g hsec hsec
     exact (hinner 0 ⟨le_refl 0, by norm_num⟩)
@@ -805,7 +796,7 @@ private lemma longitVelocityChartRep_differentiableAt_of_contDiffAt2
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
-private lemma launchSpeedSq_s_hasDerivAt
+protected lemma Internal.launchSpeedSq_s_hasDerivAt
     (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
     HasDerivAt (fun s : ℝ => g.inner p (v + s • w) (v + s • w))
       (2 * g.inner p v w) 0 := by
@@ -990,7 +981,7 @@ private lemma gauss_phi_hasDerivAt
       (by simpa only [hclamp0, zero_smul, add_zero] using!
         hTube 0 t₀ ⟨ht₀.1.le, ht₀.2.le⟩)
   have hVdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ V t₀) t₀ :=
-    velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t₀ hγC2
+    CovariantDerivativeAlong.differentiableAt_chartRepAt_curveVelocity (I := I) hγC2
   have hWdiff : DifferentiableAt ℝ (chartRepAt (I := I) γ W t₀) t₀ := by
     have hslice_v_md : ∀ᶠ v' in nhds t₀,
         MDifferentiableAt 𝓘(ℝ, ℝ) I (fun u : ℝ => F u v') 0 := by
@@ -1033,7 +1024,7 @@ private lemma gauss_phi_hasDerivAt
     rw [hcomp]
     have hbase : HasDerivAt (fun r : ℝ => g.inner p (v + r • w) (v + r • w))
         (2 * g.inner p v w) (gaussClamp δ 0) := by
-      rw [gaussClamp_zero δ]; exact launchSpeedSq_s_hasDerivAt (I := I) g p v w
+      rw [gaussClamp_zero δ]; exact Internal.launchSpeedSq_s_hasDerivAt (I := I) g p v w
     have hchain := hbase.scomp 0 hclamp_deriv
     simpa using hchain
   have hσC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 σ 0 := by
@@ -1181,7 +1172,7 @@ private lemma gauss_phi_continuousOn
     rw [← contMDiffAt_iff_contDiffAt, modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
     exact hcomp
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) 1, DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t :=
-    fun t ht => velocityChartRep_differentiableAt_of_contMDiffAt2 (I := I) γ t (hγC2 t ht)
+    fun t ht => CovariantDerivativeAlong.differentiableAt_chartRepAt_curveVelocity (I := I) (hγC2 t ht)
   have hWdiff : ∀ t ∈ Set.Icc (0 : ℝ) 1, DifferentiableAt ℝ (chartRepAt (I := I) γ W t) t := by
     intro t ht
     have hslice_v_md : ∀ᶠ v' in nhds t,

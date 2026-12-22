@@ -416,11 +416,11 @@ public lemma symmetricSpectralLift_diagonal_eq
     (x : Fin n → ℝ) :
     symmetricSpectralLift f (Matrix.diagonal x) = f x := by
   have hdiag : (Matrix.diagonal x).IsSymm := by
-    simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using diagonal_mem_symmetricMatrices x
+    simp [Matrix.IsSymm]
   rw [symmetricSpectralLift_apply_of_isSymm f _ hdiag]
   let σ := Matrix.eigenvaluePermutation n
   let Xs : 𝕊 := ⟨Matrix.diagonal x, by
-    simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using hdiag⟩
+    simp [mem_symmetricMatrices_iff]⟩
   calc
     f (hdiag.isHermitian_of_real.eigenvalues)
         = f (symmetricEigenvalues Xs ∘ σ) := by
@@ -787,7 +787,7 @@ public lemma diagonal_basis_prox_is_diagonal
   have hambient :
       prox[symmetricSpectralLift f] (Matrix.diagonal d) = {(Y0 : Mₙ)} := by
     have hdiag : (Matrix.diagonal d).IsSymm := by
-      simpa [mem_symmetricMatrices_iff, Matrix.IsSymm] using diagonal_mem_symmetricMatrices d
+      simp [Matrix.IsSymm]
     rw [prox_symmetricSpectralLift_eq_subtype_image f hf_perm (Matrix.diagonal d) hdiag,
       hsubsingleton, Set.image_singleton]
   have hWeq : W = (Y0 : Mₙ) := by
@@ -874,7 +874,7 @@ by
       (fun y : EuclideanSpace ℝ (Fin n) ↦ f y.ofLp)
       hpullback.1 hpullback.2.1 hpullback.2.2 eigLp with ⟨x0, hvecsingleton⟩
   have hY0_mem : (Y0 : Mₙ) ∈ prox[symmetricSpectralLift f] X := by
-    simpa [hambient]
+    simp [hambient]
   have hdiag_mem :
       ((U : Mₙ)ᵀ * (Y0 : Mₙ) * (U : Mₙ)) ∈
         prox[symmetricSpectralLift f] (Matrix.diagonal eig) := by

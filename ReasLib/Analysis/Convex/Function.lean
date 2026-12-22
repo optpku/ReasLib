@@ -251,7 +251,7 @@ variable {H : Type u}
 
 /-- At a point in the effective domain with value above `⊥`, the real height `(f x).toReal`
 gives an epigraph point. -/
-private lemma mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot (f : H → EReal)
+protected lemma mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot (f : H → EReal)
     {x : H} (hx : x ∈ effective_domain f) (hbot : f x ≠ ⊥) :
     (x, (f x).toReal) ∈ realEpigraph f := by
   have htop : f x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
@@ -370,9 +370,9 @@ theorem convex_epigraph_iff_jensen_on_dom (f : H → EReal) :
         exact bot_le
       · -- Finite endpoint values give exact real epigraph heights.
         have hx_mem : (x, (f x).toReal) ∈ realEpigraph f :=
-          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hx hfx
+          ERealFunction.mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hx hfx
         have hy_mem : (y, (f y).toReal) ∈ realEpigraph f :=
-          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hy hfy
+          ERealFunction.mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot f hy hfy
         have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
         have hcombo_mem :
             (α • (x, (f x).toReal) + (1 - α) • (y, (f y).toReal)) ∈ realEpigraph f := by
@@ -893,7 +893,7 @@ lemma realEpigraph_iInf_of_finite {ι : Type v} [Finite ι] {f : ι → E → ER
         Finset.univ.inf (fun i : ι ↦ f i x) ≤ (y : EReal) ↔
           ∃ i, i ∈ (Finset.univ : Finset ι) ∧ f i x ≤ (y : EReal) :=
       Finset.inf_le_iff (EReal.coe_lt_top y)
-    simpa using h
+    simp
   ext p
   rcases p with ⟨x, y⟩
   constructor
@@ -1384,15 +1384,23 @@ private theorem weightedValue_eq_coe_toRealCombo
     _ = ((t * (f x).toReal + (1 - t) * (f y).toReal : ℝ) : EReal) := by
       rw [← EReal.coe_add]
 
+/-- An extended-real-valued function excluding bottom on its effective domain is convex if
+and only if its real-valued restriction is convex on that domain. -/
+theorem is_convex_function_iff_convexOn_toReal
+    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :
+    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal) := by
+  -- Rewrite both notions into convexity of the same epigraph set.
+  rw [is_convex_function_iff_convex_real_epigraph, convexOn_iff_convex_epigraph]
+  rw [realEpigraph_eq_toRealEpigraphOnEffectiveDomain (f := f) h_ne_bot]
+
 /-- A proper extended-real-valued function is convex if and only if its real-valued restriction
 is convex on its effective domain. -/
-private theorem isConvexFunction_iff_convexOnToRealOfProper
+theorem is_convex_function_iff_convexOn_toReal_of_proper (f : E → EReal)
     [IsProperExtendedRealFunction f] :
     is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal) := by
-  -- Properness supplies the domainwise `⊥` exclusion needed for the epigraph identification.
-  rw [is_convex_function_iff_convex_real_epigraph, convexOn_iff_convex_epigraph]
-  rw [realEpigraph_eq_toRealEpigraphOnEffectiveDomain (f := f)
-    (fun x _ ↦ IsProperExtendedRealFunction.ne_bot (f := f) x)]
+  -- Properness supplies the missing `⊥` exclusion required by the generic bridge.
+  simpa using is_convex_function_iff_convexOn_toReal (f := f)
+    (fun x _ ↦ IsProperExtendedRealFunction.ne_bot (f := f) x)
 
 /-- A proper extended-real-valued function is convex if and only if it satisfies the two-point
 Jensen inequality between effective-domain points with weights in `[0, 1]`. -/
@@ -1405,7 +1413,7 @@ theorem is_convex_function_iff_segment_ineq [IsProperExtendedRealFunction f] :
   · intro hf x hx y hy t ht
     have hconv :
         ConvexOn ℝ (effective_domain f) (fun z ↦ (f z).toReal) :=
-      (isConvexFunction_iff_convexOnToRealOfProper (f := f)).mp hf
+      (is_convex_function_iff_convexOn_toReal_of_proper f).mp hf
     have hsum : t + (1 - t) = 1 := by
       linarith
     have hz : t • x + (1 - t) • y ∈ effective_domain f :=
@@ -1430,7 +1438,7 @@ theorem is_convex_function_iff_segment_ineq [IsProperExtendedRealFunction f] :
   · intro hseg
     -- Route correction: the reverse implication is rebuilt through `ConvexOn` on the finite-valued
     -- restriction, then transported back via the properness bridge.
-    refine (isConvexFunction_iff_convexOnToRealOfProper (f := f)).mpr ?_
+    refine (is_convex_function_iff_convexOn_toReal_of_proper f).mpr ?_
     refine ⟨?_, ?_⟩
     · intro x hx y hy a b ha hb hab
       have hab' : 1 - a = b := by
@@ -1498,24 +1506,6 @@ theorem segment_ineq [IsProperExtendedRealFunction f] (hf : is_convex_function f
   (is_convex_function_iff_segment_ineq.mp hf) x hx y hy ht
 
 end is_convex_function
-
-/-- An extended-real-valued function excluding bottom on its effective domain is convex if
-and only if its real-valued restriction is convex on that domain. -/
-theorem is_convex_function_iff_convexOn_toReal
-    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :
-    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal) := by
-  -- Rewrite both notions into convexity of the same epigraph set.
-  rw [is_convex_function_iff_convex_real_epigraph, convexOn_iff_convex_epigraph]
-  rw [realEpigraph_eq_toRealEpigraphOnEffectiveDomain (f := f) h_ne_bot]
-
-/-- A proper extended-real-valued function is convex if and only if its real-valued restriction
-is convex on its effective domain. -/
-theorem is_convex_function_iff_convexOn_toReal_of_proper (f : E → EReal)
-    [IsProperExtendedRealFunction f] :
-    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal) := by
-  -- Properness supplies the missing `⊥` exclusion required by the generic bridge.
-  simpa using is_convex_function_iff_convexOn_toReal (f := f)
-    (fun x _ ↦ IsProperExtendedRealFunction.ne_bot (f := f) x)
 
 /-- If a convex extended-real-valued function never takes the value `-∞` on its effective domain,
 then its finite-valued restriction is convex on that domain. -/
@@ -1612,7 +1602,6 @@ theorem toEReal_isConvexFunction
   refine (is_convex_function_iff_convexOn_toReal hne_bot).2 ?_
   simpa [effective_domain, Function.toEReal] using hω
 
-
 end
 
 end Function
@@ -1666,7 +1655,6 @@ theorem ConvexOn.finset_nonneg_weighted_sum
         rw [Finset.sum_cons]
         exact (ConvexOn.smul hαu.1 hu.1).add (ihu hu.2 hαu.2)
   exact hsum t hf hα
-
 
 section
 
@@ -1865,7 +1853,7 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
   · have htop : ∑ i, w i * f (x i) = ⊤ :=
       weightedValueSum_eq_top_of_exists_notMemEffectiveDomain (f := f) h_ne_bot x w hbad
     -- A positive weight outside the effective domain makes the right-hand side equal to `⊤`.
-    simpa [htop] using (le_top : f (∑ i, w i • x i) ≤ ⊤)
+    simp [htop]
   · let s : Finset (Fin k) := Finset.univ.filter (fun i ↦ f (x i) < ⊤)
     have hzero : ∀ i, x i ∉ effective_domain f → w i = 0 := by
       intro i hi
@@ -1877,7 +1865,7 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
     have hsum : Finset.sum s w = 1 :=
       sum_weights_filter_effectiveDomain_eq_one (f := f) x w hzero_lt
     -- Local instance justification (proof-local temporary data): this theorem needs additive inverses only for the finite-sum convexity proof, while the public statement keeps the original monoid assumptions.
-    letI := Module.addCommMonoidToAddCommGroup (R := ℝ) (M := E)
+    let := Module.addCommMonoidToAddCommGroup (R := ℝ) (M := E)
     have hconv :
         ConvexOn ℝ (effective_domain f) (fun z ↦ (f z).toReal) :=
       convexOn_toReal_of_is_convex_function hf (fun z _ ↦ h_ne_bot z)
@@ -1914,12 +1902,12 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
           simpa [s] using
             (Finset.sum_filter_add_sum_filter_not Finset.univ
               (fun i ↦ f (x i) < ⊤) (fun i ↦ w i • x i)).symm
-        _ = Finset.sum s (fun i ↦ w i • x i) := by simpa [hpoint_top, not_lt]
+        _ = Finset.sum s (fun i ↦ w i • x i) := by simp [hpoint_top, not_lt]
     have hvalue_compl :
         Finset.sum (Finset.univ.filter (fun i ↦ ¬ f (x i) < ⊤)) (fun i ↦ w i * f (x i)) = 0 := by
       refine Finset.sum_eq_zero ?_
       intro i hi
-      simpa [hzero_lt i (Finset.mem_filter.mp hi).2]
+      simp [hzero_lt i (Finset.mem_filter.mp hi).2]
     have hvalue_top :
         Finset.sum (Finset.univ.filter (fun i ↦ f (x i) = ⊤)) (fun i ↦ w i * f (x i)) = 0 := by
       simpa [not_lt] using hvalue_compl
@@ -1933,7 +1921,7 @@ theorem convex_function_jensen_inequality {k : ℕ} (hf : is_convex_function f)
           simpa [s] using
             (Finset.sum_filter_add_sum_filter_not Finset.univ
               (fun i ↦ f (x i) < ⊤) (fun i ↦ w i * f (x i))).symm
-        _ = Finset.sum s (fun i ↦ w i * f (x i)) := by simpa [hvalue_top, not_lt]
+        _ = Finset.sum s (fun i ↦ w i * f (x i)) := by simp [hvalue_top, not_lt]
     have hleft :
         ((f (Finset.sum s (fun i ↦ w i • x i))).toReal : EReal) =
           f (Finset.sum s (fun i ↦ w i • x i)) := by
@@ -1977,15 +1965,6 @@ private lemma exists_real_ge_of_mem_effective_domain (g : X → EReal) {x : X}
   rw [mem_effective_domain] at hx
   rcases EReal.lt_iff_exists_real_btwn.mp hx with ⟨ξ, hξ, _⟩
   exact ⟨ξ, le_of_lt hξ⟩
-
-/-- A finite-above non-`⊥` value yields a canonical real epigraph
-point via `toReal`. -/
-private lemma mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot
-    (g : X → EReal) {x : X} (hx : x ∈ effective_domain g) (hbot : g x ≠ ⊥) :
-    (x, (g x).toReal) ∈ realEpigraph g := by
-  -- The `toReal` coordinate lands exactly at `g x` once both infinities are excluded.
-  have htop : g x ≠ ⊤ := mem_effective_domain_iff_ne_top.mp hx
-  simp [mem_realEpigraph, EReal.coe_toReal htop hbot]
 
 variable [AddCommGroup X] [Module ℝ X]
 
@@ -2059,9 +2038,9 @@ theorem convex_realEpigraph_iff_jensen_on_effective_domain (g : X → EReal) :
         rw [hcombo_bot, hgy, EReal.mul_bot_of_pos hβE, EReal.add_bot]
       · -- Once both endpoint values are finite real numbers, the usual `toReal` argument works.
         have hx_mem : (x, (g x).toReal) ∈ realEpigraph g :=
-          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hx hgx
+          ERealFunction.mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hx hgx
         have hy_mem : (y, (g y).toReal) ∈ realEpigraph g :=
-          mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hy hgy
+          ERealFunction.mem_realEpigraph_toReal_of_mem_effective_domain_of_ne_bot g hy hgy
         have hβ : 0 < 1 - α := sub_pos.mpr hα_lt_one
         have hcombo_mem :
             (α • (x, (g x).toReal) + (1 - α) • (y, (g y).toReal)) ∈ realEpigraph g := by

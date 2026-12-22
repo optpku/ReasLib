@@ -38,15 +38,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
   (G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalCylinderSourceTopology : TopologicalSpace F.M := F.topology
-local instance terminalCylinderSourceCharted : ChartedSpace H F.M := F.charted
-local instance terminalCylinderSourceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalCylinderLimitTopology : TopologicalSpace G.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology G
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance terminalCylinderLimitCharted : ChartedSpace H G.M := G.charted
-local instance terminalCylinderLimitSmooth : IsManifold I ∞ G.M := G.smooth
-local instance terminalCylinderLimitT2 : T2Space G.M := G.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 theorem exists_cylinder_of_terminalCurvatureNormalizedFlowSeq_limit
     {kappa : ℝ} (hK : KLim kappa F) (hG : IsAncientKappaSolution (I := I) kappa G)

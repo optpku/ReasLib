@@ -18,11 +18,11 @@ open ShearFlows Set
 
 /-- The determinant of the linear part is `ε * c`. -/
 def map (a b ε c : ℚ) (x : Plane) : Plane :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ![(a : ℝ) + (ε : ℝ) * x 1, (b : ℝ) - (c : ℝ) * x 0]
 
 def box (a b ε c : ℚ) (R : RationalBox 2) : RationalBox 2 :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ⟨![a + ε * R.lower 1, b - c * R.upper 0],
     ![a + ε * R.upper 1, b - c * R.lower 0]⟩
 

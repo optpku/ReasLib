@@ -34,14 +34,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 theorem tendsto_minimizing_vectors_of_unique
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) (u : TangentSpace I p) (v : M → TangentSpace I p)
@@ -115,7 +107,7 @@ theorem contMDiffAt_dist_of_unique_minimizing_exp
     have hfin : riemannianEDist I p y ≠ ⊤ := by
       rw [← IsRiemannianManifold.out (I := I)]
       exact edist_ne_top p y
-    simpa only [riemannian_toReal_eq_dist (I := I)] using
+    simpa only [riemannianEDist_toReal_eq_dist (I := I)] using
       minExp_of_ne_top (I := I) g hEnorm p y hfin
   choose v hv hlen using hmin
   have hvlim := tendsto_minimizing_vectors_of_unique (I := I) g hEnorm p q u v hv hlen huniq

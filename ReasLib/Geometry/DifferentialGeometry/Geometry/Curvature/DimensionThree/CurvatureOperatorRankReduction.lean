@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Tensor0SBundle
 
-private theorem diagonal_fin_three_rank_one_cases (d : Fin 3 → Real)
+protected theorem Internal.diagonal_fin_three_rank_one_cases (d : Fin 3 → Real)
     (h : (Matrix.diagonal d).rank = 1) :
     (d 0 ≠ 0 ∧ d 1 = 0 ∧ d 2 = 0) ∨
       (d 0 = 0 ∧ d 1 ≠ 0 ∧ d 2 = 0) ∨
@@ -296,7 +296,7 @@ theorem two_mul_normSq0S_metricRicciAt_eq_metricScalarAt_sq_of_metricCurvatureOp
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_fin_three_rank_one_cases d hdrank
+  have hcases := Internal.diagonal_fin_three_rank_one_cases d hdrank
   rw [normSq0S_metricRicciAt_eq_ricciEigenNormSq3_of_ricciDiag
     (I := I) (M := M) g x basis horth
       ((mu + nu) / 2) ((lambda + nu) / 2) ((lambda + mu) / 2) hdiag,
@@ -341,7 +341,7 @@ theorem exists_metricRicciAt_nullVector_of_metricCurvatureOperatorRankAt_eq_one
     rw [← metricCurvatureOperatorRankAt_eq_matrix_rank_of_orthonormal
       (I := I) (M := M) g x hdim basis horth]
     exact hrank
-  have hcases := diagonal_fin_three_rank_one_cases d hdrank
+  have hcases := Internal.diagonal_fin_three_rank_one_cases d hdrank
   rcases hcases with hnu | hmu | hlambda
   · refine ⟨basis 2, basis.ne_zero 2, ?_⟩
     have h := hdiag.2 2 2

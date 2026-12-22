@@ -144,10 +144,10 @@ theorem Finite.relabelEdges [G.Finite] (hf : InjOn f E(G)) :
     (G.relabelEdges f hf).Finite where
   finite_vertexSet := by
     rw [vertexSet_relabelEdges]
-    exact _root_.Graph.finite_vertexSet G
+    exact _root_.Graph.Finite.finite_vertexSet (G := G)
   finite_edgeSet := by
     rw [edgeSet_relabelEdges]
-    exact (_root_.Graph.finite_edgeSet G).image f
+    exact (_root_.Graph.Finite.finite_edgeSet (G := G)).image f
 
 /-- Relabelling preserves connectedness because every old walk pushes forward. -/
 theorem Connected.relabelEdges (h : G.Connected) (hf : InjOn f E(G)) :

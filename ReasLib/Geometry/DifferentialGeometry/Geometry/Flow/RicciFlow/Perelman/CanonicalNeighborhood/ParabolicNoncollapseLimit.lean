@@ -7,7 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ComparisonCurvatureBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.VolumeTransport
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
@@ -162,14 +162,14 @@ theorem ConvergesOn.isKappaNoncollapsed_of_isParabolicallyRmControlled
     exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hr).mpr (by linarith))
   have hcap : riemannianBallOf ((X.term (f i)).S.base.metric t) (G p) (r / 5) ⊆
       (G : P.M → (X.term (f i)).M) '' riemannianClosedBallOf (S.base.metric t) p (r / 4) := by
-    have hcap := ball_subset_image_of_metric_lower_crossModel (S.base.metric t)
+    have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (S.base.metric t)
       ((X.term (f i)).S.base.metric t) G p (R := r / 4) (L := 5 / 4) (by positivity)
       (by norm_num) (hcpt _) (hsmall.trans hsrc) (by
         intro y hy v
         have hy' := hsmall hy
         have he := (C.equivalence t httimes y hy' v).1
         rw [C.pullback_eq t y hy' (fun _ => v)] at he
-        have h0 := inner_self_nonneg (S.base.metric t) y v
+        have h0 := metric_inner_self_nonneg (S.base.metric t) y v
         change (1 - eps) * (S.base.metric t).inner y v v ≤ _ at he
         nlinarith)
     have hrad : r / 4 / (5 / 4) = r / 5 := by ring

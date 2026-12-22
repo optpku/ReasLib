@@ -105,25 +105,12 @@ theorem terminatedAt_iff
     (method : Run n m) (k : ℕ) :
     method.terminatedAt k ↔ ‖method.directionAt k‖ ≤ method.tolerance := Iff.rfl
 
-/-- The initial point of `method` is feasible for the equality constraints `Aᵀ x = b`. -/
-theorem initialPoint_mem_feasibleSet
-    (method : Run n m) :
-    method.initialPoint ∈
-      linearlyConstrainedFeasibleSet method.constraintMatrix method.constraintTarget :=
-  method.initialPoint_mem
-
-/-- The first iterate of `method` is the recorded feasible starting point `x₁`. -/
-theorem iterate_one_eq_initialPoint
-    (method : Run n m) :
-    method.iterate 1 = method.initialPoint :=
-  method.iterate_one
-
 /-- The initial iterate of `method` is feasible for the equality constraints `Aᵀ x = b`. -/
 theorem iterate_one_mem_feasibleSet
     (method : Run n m) :
     method.iterate 1 ∈
       linearlyConstrainedFeasibleSet method.constraintMatrix method.constraintTarget := by
-  simpa [method.iterate_one_eq_initialPoint] using method.initialPoint_mem_feasibleSet
+  simpa [method.iterate_one] using method.initialPoint_mem
 
 /-- A stage `k ≥ 1` is active exactly when the stopping criterion fails. -/
 theorem active_iff_not_terminatedAt

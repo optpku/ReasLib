@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.ChartMeasure
 import ReasLib.Geometry.Manifold.Sobolev.LocalizationH2
 
@@ -57,12 +58,8 @@ variable [IsManifold I n∞ M] [IsManifold I (1 : WithTop ℕ∞) M]
 variable [I.Boundaryless]
 variable [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceE_SobolevH2 : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevH2 : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevH2 : OpensMeasurableSpace E := by infer_instance
-
-local instance instMeasurableSpaceM_SobolevH2 : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevH2 : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace FiniteChartData
 

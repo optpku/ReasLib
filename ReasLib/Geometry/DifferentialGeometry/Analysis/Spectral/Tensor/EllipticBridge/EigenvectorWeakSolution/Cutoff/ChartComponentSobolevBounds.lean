@@ -11,9 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Iterated
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -147,7 +145,7 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
   set KEα : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' Kc with hKEα_def
   have hKEα_compact : IsCompact KEα :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKc_compact hKc_in_α
+    kEuclid_compact (I := I) (M := M) α hKc_compact hKc_in_α
   have hKEα_in_Ωαβ : KEα ⊆ Ωαβ := hKc_image_in_Ωαβ
   have hcE_tsupp_Ωαβ : tsupport cE ⊆ Ωαβ := hcE_tsupp_subset.trans hKEα_in_Ωαβ
   set KEβ : Set EuclN := Φ.toFun '' KEα with hKEβ_def

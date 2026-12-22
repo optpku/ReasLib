@@ -12,6 +12,7 @@ public import ReasLib.Probability.Process.Markov.IrreducibleRecurrence
 public import ReasLib.Probability.Process.Markov.Restart
 public import ReasLib.Probability.Process.Markov.ReturnCycle
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import all ReasLib.Probability.Process.Filtration
 
 /-!
 # The reflected nearest-neighbor walk on the natural numbers
@@ -78,6 +79,7 @@ private theorem figure17_2_timeOne_stateEvent
   -- corresponding discrete-matrix entry.
   simpa [Measure.map_apply, hReal.measurable_process 1] using! hTransition
 
+omit [IsMarkovProcessRealization (fun n => discreteMatrixKernel (transitionMatrix r) ^ n) P X] in
 /-- The positive-time hit event of a fixed state in the reflected walk is
 measurable. -/
 private theorem figure17_2_measurableSet_exists_positiveEq
@@ -102,17 +104,6 @@ private theorem figure17_2_measurableSet_exists_positiveEq
       simp [hn]
     rw [hset]
     simp
-
-/-- A state-membership event at time `j ≤ n` is measurable in the
-generated filtration at time `n` for the the reflected walk realization. -/
-private theorem figure17_2_measurableSet_mem_of_le_generatedFiltration
-    {j n : ℕ} (hjn : j ≤ n) (A : Set ℕ) :
-    MeasurableSet[generatedFiltrationSpace X n] {ω | X j ω ∈ A} := by
-  have hXj_meas : Measurable[generatedFiltrationSpace X n] (X j) := by
-    refine Measurable.of_comap_le ?_
-    exact le_iSup_of_le j <| le_iSup_of_le hjn le_rfl
-  -- Proof comment: on the discrete state space `ℕ`, every subset is measurable.
-  simpa [Set.preimage, Set.mem_ofPred_eq] using hXj_meas MeasurableSet.of_discrete
 
 /-- A positive `n`-step singleton mass followed by a positive one-step
 singleton mass yields a positive `(n + 1)`-step singleton mass. -/
@@ -277,6 +268,7 @@ private theorem figure17_2_measurableSet_tailNoHitLocal
   refine MeasurableSet.iInter fun M ↦ ?_
   exact measurableSet_noHitHorizon (κ := fun k : ℕ ↦ discreteMatrixKernel (transitionMatrix r) ^ k) (P := P) (X := X) y n M
 
+omit [MeasurableSpace Ω] in
 /-- The tail no-hit event is exactly the complement of the shifted
 future-hit event. -/
 private theorem figure17_2_tailNoHitLocal_compl_eq_futureHit
@@ -288,8 +280,7 @@ private theorem figure17_2_tailNoHitLocal_compl_eq_futureHit
     by_contra hhit
     apply hω
     refine Set.mem_iInter.2 ?_
-    intro M
-    intro m hm hmM
+    intro M m hm hmM
     exact fun hmEq ↦ hhit ⟨m, hm, hmEq⟩
   · rintro ⟨m, hm, hmEq⟩ hω
     exact (Set.mem_iInter.1 hω m) m hm le_rfl hmEq
@@ -332,7 +323,7 @@ private theorem figure17_2_noHitHorizon_step_decomposition
         exact hω 1 (by simp) (by omega)
       rcases Nat.exists_eq_succ_of_ne_zero hstep_ne_zero with ⟨z, hz⟩
       refine Set.mem_iUnion.2 ⟨z, ?_⟩
-      refine ⟨by simpa [A, hz], ?_⟩
+      refine ⟨by simp [A, hz], ?_⟩
       intro m hm hmM
       simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
         hω (m + 1) (by omega) (by omega)
@@ -378,7 +369,7 @@ private theorem figure17_2_noHitHorizon_step_decomposition
     intro z
     have hA_meas : MeasurableSet[generatedFiltrationSpace X 1] (A z) := by
       simpa [A] using
-        figure17_2_measurableSet_mem_of_le_generatedFiltration
+        measurableSet_mem_of_le_generatedFiltration
           (X := X) (j := 1) (n := 1) le_rfl ({z + 1} : Set ℕ)
     have hA_sub : A z ⊆ {ω | X 1 ω = z + 1} := by
       intro ω hω
@@ -527,7 +518,7 @@ private theorem figure17_2_noHitHorizon_step_succ
                 by_cases hz1 : z = n
                 · simp [hz1]
                 · by_cases hz2 : z = n + 2
-                  · simp [hz1, hz2]
+                  · simp [hz2]
                   · simp [hz1, hz2]
               have hcollapse :=
                 congrArg
@@ -556,7 +547,7 @@ private theorem figure17_2_noHitHorizon_step_succ
               by_cases hz1 : z = n
               · simp [hz1]
               · by_cases hz2 : z = n + 2
-                · simp [hz1, hz2]
+                · simp [hz2]
                 · simp [hz1, hz2, transitionMatrix]
             have hcollapse :=
               congrArg
@@ -567,6 +558,7 @@ private theorem figure17_2_noHitHorizon_step_succ
                 htail
             simpa [add_assoc] using hcollapse
 
+omit [IsMarkovProcessRealization (fun n => discreteMatrixKernel (transitionMatrix r) ^ n) P X] in
 /-- The positive-time return probability at `0` is the hit probability
 of `0` when the chain is started from `1`. -/
 private theorem figure17_2_returnProbability_zero_eq_hitProbability_one_zero
@@ -777,7 +769,7 @@ private theorem figure17_2_hitProbability_zero_step_one
           | zero =>
               exact False.elim (h0 (by simpa using hmEq))
           | succ l =>
-              exact ⟨l + 1, by simpa using Nat.succ_pos l,
+              exact ⟨l + 1, by simp,
                 by simpa [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hmEq⟩
         · exact Or.inr ⟨⟨h0, h2⟩, hω⟩
     · intro hω
@@ -786,7 +778,7 @@ private theorem figure17_2_hitProbability_zero_step_one
         · exact ⟨1, Nat.succ_pos _, hω⟩
         · rcases hω with ⟨hω2, hfuture⟩
           rcases hfuture with ⟨m, hm, hmEq⟩
-          exact ⟨1 + m, by simpa [Nat.add_comm] using Nat.succ_pos m,
+          exact ⟨1 + m, by simp [Nat.add_comm],
             by simpa [Nat.add_assoc] using hmEq⟩
       · exact hω.2
   have hB0_disj_B2future : Disjoint B0 (B2 ∩ futureHit) := by
@@ -805,7 +797,7 @@ private theorem figure17_2_hitProbability_zero_step_one
     have hB2_meas_generated :
         MeasurableSet[generatedFiltrationSpace X 1] B2 := by
       simpa [B2] using
-        figure17_2_measurableSet_mem_of_le_generatedFiltration
+        measurableSet_mem_of_le_generatedFiltration
           (X := X) (j := 1) (n := 1) le_rfl ({2} : Set ℕ)
     have hB2_sub : B2 ⊆ {ω | X 1 ω = 1 + 1} := by
       intro ω hω
@@ -920,7 +912,7 @@ private theorem figure17_2_hitProbability_zero_step_succ
             have : n + 1 = 0 := hl.symm.trans hzero
             omega
         | succ l =>
-            exact ⟨l + 1, by simpa using Nat.succ_pos l,
+            exact ⟨l + 1, by simp,
               by simpa [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hmEq⟩
       · by_cases hr : X 1 ω = n + 3
         · refine Or.inl (Or.inr ⟨hr, ?_⟩)
@@ -932,7 +924,7 @@ private theorem figure17_2_hitProbability_zero_step_succ
             have : n + 3 = 0 := hr.symm.trans hzero
             omega
         | succ l =>
-              exact ⟨l + 1, by simpa using Nat.succ_pos l,
+              exact ⟨l + 1, by simp,
                 by simpa [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hmEq⟩
         · exact Or.inr ⟨⟨hl, hr⟩, hω⟩
     · intro hω
@@ -940,11 +932,11 @@ private theorem figure17_2_hitProbability_zero_step_succ
       · rcases hω with hω | hω
         · rcases hω with ⟨_, hfuture⟩
           rcases hfuture with ⟨m, hm, hmEq⟩
-          exact ⟨1 + m, by simpa [Nat.add_comm] using Nat.succ_pos m,
+          exact ⟨1 + m, by simp [Nat.add_comm],
             by simpa [Nat.add_assoc] using hmEq⟩
         · rcases hω with ⟨_, hfuture⟩
           rcases hfuture with ⟨m, hm, hmEq⟩
-          exact ⟨1 + m, by simpa [Nat.add_comm] using Nat.succ_pos m,
+          exact ⟨1 + m, by simp [Nat.add_comm],
             by simpa [Nat.add_assoc] using hmEq⟩
       · exact hω.2
   have hleft_disj_bright : Disjoint (Bleft ∩ futureHit) (Bright ∩ futureHit) := by
@@ -964,7 +956,7 @@ private theorem figure17_2_hitProbability_zero_step_succ
     have hBleft_meas_generated :
         MeasurableSet[generatedFiltrationSpace X 1] Bleft := by
       simpa [Bleft] using
-        figure17_2_measurableSet_mem_of_le_generatedFiltration
+        measurableSet_mem_of_le_generatedFiltration
           (X := X) (j := 1) (n := 1) le_rfl ({n + 1} : Set ℕ)
     have hBleft_sub : Bleft ⊆ {ω | X 1 ω = n + 1} := by
       intro ω hω
@@ -978,7 +970,7 @@ private theorem figure17_2_hitProbability_zero_step_succ
     have hBright_meas_generated :
         MeasurableSet[generatedFiltrationSpace X 1] Bright := by
       simpa [Bright] using
-        figure17_2_measurableSet_mem_of_le_generatedFiltration
+        measurableSet_mem_of_le_generatedFiltration
           (X := X) (j := 1) (n := 1) le_rfl ({n + 3} : Set ℕ)
     have hBright_sub : Bright ⊆ {ω | X 1 ω = n + 2 + 1} := by
       intro ω hω
@@ -1152,7 +1144,7 @@ private theorem figure17_2InvariantMass_balance_one
     -- probability recovers the right-jump weight `r`.
     have hden0 : 1 - (r : ENNReal) ≠ 0 := ne_of_gt (tsub_pos_of_lt hr1)
     dsimp [q]
-    rw [div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel hden0 (by simp [hden0]), mul_one]
+    rw [div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel hden0 (by simp), mul_one]
   calc
     invariantWeights r 0 + invariantWeights r 2 * (1 - (r : ENNReal))
       = (1 - (r : ENNReal)) + q * (1 - (r : ENNReal)) := by
@@ -1174,7 +1166,7 @@ private theorem figure17_2InvariantMass_balance_succ_succ
   have hqmul : q * (1 - (r : ENNReal)) = (r : ENNReal) := by
     -- Proof comment: multiplying the geometric ratio by the left-jump weight recovers `r`.
     dsimp [q]
-    rw [div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel hden0 (by simp [hden0]), mul_one]
+    rw [div_eq_mul_inv, mul_assoc, ENNReal.inv_mul_cancel hden0 (by simp), mul_one]
   have hqsum : (r : ENNReal) + q * (r : ENNReal) = q := by
     calc
       (r : ENNReal) + q * (r : ENNReal)
@@ -1334,7 +1326,7 @@ private theorem figure17_2InvariantRawMeasure_isInvariant
                 by_cases hx : x = 1
                 · simp [hx]
                 · simp [hx]
-              simp only [ite_eq_left rfl]
+              simp only
               have hcollapse :=
                 congrArg
                   (fun t : ENNReal ↦ invariantWeights r 1 * (1 - (r : ENNReal)) + t)
@@ -1377,7 +1369,7 @@ private theorem figure17_2InvariantRawMeasure_isInvariant
                     by_cases hx2 : x = 2
                     · simp [hx2]
                     · by_cases hx0 : x = 0
-                      · simp [hx2, hx0]
+                      · simp [hx0]
                       · simp [hx2, hx0]
                   simp
                   have hcollapse :=
@@ -1424,7 +1416,7 @@ private theorem figure17_2InvariantRawMeasure_isInvariant
                     by_cases hx3 : x = n + 3
                     · simp [hx3]
                     · by_cases hx1 : x = n + 1
-                      · simp [hx3, hx1]
+                      · simp [hx1]
                       · simp [hx3, hx1]
                   simp
                   have hcollapse :=
@@ -1528,7 +1520,7 @@ private theorem figure17_2_invariantBalance_one_half
               by_cases hx2 : x = 2
               · simp [hx2]
               · by_cases hx0 : x = 0
-                · simp [hx2, hx0]
+                · simp [hx0]
                 · simp [hx2, hx0]
             simp
             have hcollapse :=
@@ -1576,7 +1568,7 @@ private theorem figure17_2_invariantBalance_succ_half
               by_cases hx3 : x = m + 3
               · simp [hx3]
               · by_cases hx1 : x = m + 1
-                · simp [hx3, hx1]
+                · simp [hx1]
                 · simp [hx3, hx1]
             simp
             have hcollapse :=
@@ -1619,7 +1611,7 @@ private theorem figure17_2_invariantBalance_zero_half
               by_cases hx : x = 1
               · simp [hx]
               · simp [hx]
-            simp only [ite_eq_left rfl]
+            simp only
             have hcollapse :=
               congrArg
                 (fun t : ENNReal ↦ (π : Measure ℕ) ({1} : Set ℕ) * (1 / 2 : ENNReal) + t)
@@ -1712,8 +1704,7 @@ private theorem figure17_2_invariantDistribution_singleton_eq_zero_of_eq_half
         ∑ x ∈ Finset.Icc 1 N, mass x ≤ 1 := by
       calc
         ∑ x ∈ Finset.Icc 1 N, mass x = (π : Measure ℕ) (Finset.Icc 1 N : Set ℕ) := by
-          simpa [mass] using
-            (sum_measure_singleton (μ := (π : Measure ℕ)) (s := Finset.Icc 1 N)).symm
+          simp [mass]
         _ ≤ (π : Measure ℕ) Set.univ := by
               exact measure_mono (by intro x hx; simp)
         _ = 1 := by simp
@@ -1834,8 +1825,8 @@ private theorem figure17_2_oneStepLaw_eq_dirac_of_eq_one
   | zero =>
       by_cases hy : y = 1
       · subst hy
-        simp [transitionMatrix, hr]
-      · simp [transitionMatrix, hr, hy]
+        simp [transitionMatrix]
+      · simp [transitionMatrix, hy]
   | succ n =>
       by_cases hy : y = n + 2
       · subst hy
@@ -1989,8 +1980,7 @@ private theorem figure17_2_noHitHorizon_real_lowerBound_of_half_lt
           constructor
           · intro _
             simp
-          · intro _
-            intro m hm1 hm0 hmEq
+          · intro _ m hm1 hm0 hmEq
             omega
         simp [Measure.real_def, hset]
       rw [hbase]
@@ -2000,9 +1990,7 @@ private theorem figure17_2_noHitHorizon_real_lowerBound_of_half_lt
       | zero =>
           -- Proof comment: the state `0` case only needs the trivial nonnegativity lower bound
           -- because `1 - q^0 = 0`.
-          simpa [q] using
-            (measureReal_nonneg (μ := (P 0 : Measure Ω))
-              (s := noHitHorizon X 0 0 (M + 1)))
+          simp [q]
       | succ k =>
           cases k with
           | zero =>

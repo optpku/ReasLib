@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/FormulaProfiles.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.Routing
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.SheetFlows.RationalFormula
@@ -15,33 +16,6 @@ noncomputable section
 open Set MeasureTheory
 open scoped BigOperators
 namespace Solenoidal
-
-def RationalParameter (x : ℝ) : Prop := ∃ q : ℚ, (q:ℝ) = x
-
-namespace RationalParameter
-
-theorem rat (q : ℚ) : RationalParameter (q:ℝ) := ⟨q,rfl⟩
-theorem ofNat (n : ℕ) : RationalParameter (n:ℝ) := ⟨n,by simp⟩
-theorem add {a b : ℝ} (ha : RationalParameter a) (hb : RationalParameter b) :
-    RationalParameter (a+b) := by
-  obtain ⟨a,rfl⟩ := ha; obtain ⟨b,rfl⟩ := hb
-  exact ⟨a+b,by simp⟩
-theorem sub {a b : ℝ} (ha : RationalParameter a) (hb : RationalParameter b) :
-    RationalParameter (a-b) := by
-  obtain ⟨a,rfl⟩ := ha; obtain ⟨b,rfl⟩ := hb
-  exact ⟨a-b,by simp⟩
-theorem mul {a b : ℝ} (ha : RationalParameter a) (hb : RationalParameter b) :
-    RationalParameter (a*b) := by
-  obtain ⟨a,rfl⟩ := ha; obtain ⟨b,rfl⟩ := hb
-  exact ⟨a*b,by simp⟩
-theorem div {a b : ℝ} (ha : RationalParameter a) (hb : RationalParameter b) :
-    RationalParameter (a/b) := by
-  obtain ⟨a,rfl⟩ := ha; obtain ⟨b,rfl⟩ := hb
-  exact ⟨a/b,by simp⟩
-theorem neg {a : ℝ} (ha : RationalParameter a) : RationalParameter (-a) := by
-  obtain ⟨a,rfl⟩ := ha
-  exact ⟨-a,by simp⟩
-end RationalParameter
 
 theorem Rectangle.center_rational (R : Rectangle) (j : Fin 2) :
     RationalParameter (R.center j) :=

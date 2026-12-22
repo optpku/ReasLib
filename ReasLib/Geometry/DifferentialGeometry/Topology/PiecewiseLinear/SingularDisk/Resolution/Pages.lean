@@ -62,7 +62,7 @@ theorem crossRayOf_subset_crossingArc (i : Fin 4) :
   fin_cases i
   exacts [Or.inr (Or.inr hp), Or.inl (Or.inr hp), Or.inr (Or.inl hp), Or.inl (Or.inl hp)]
 
-theorem crossRayOf_subset_spliceSquare (i : Fin 4) : crossRayOf i ⊆ spliceSquare := fun _ hp =>
+theorem crossRayOf_subset_spliceSquare (i : Fin 4) : crossRayOf i ⊆ Set.symmetricUnitSquare := fun _ hp =>
   (crossRayOf_subset_crossingArc i hp).elim (fun h => h.1) fun h => h.1
 
 theorem zero_mem_crossRayOf (i : Fin 4) : ((0 : ℝ), (0 : ℝ)) ∈ crossRayOf i := by
@@ -996,7 +996,7 @@ theorem crossSeamPage_wall (hchart : ContinuousOn chart spliceCylinder)
   have hψcyl := crossSheetOf_subset_spliceCylinder i hψS
   refine ⟨?_, hψcyl.2⟩
   by_contra hlat
-  have hsq := mem_spliceSquare.mp hψcyl.1
+  have hsq := Set.mem_symmetricUnitSquare.mp hψcyl.1
   have hnb : ¬(((Function.invFunOn chart spliceCylinder ∘ f) x).1.1 = -1 ∨
       ((Function.invFunOn chart spliceCylinder ∘ f) x).1.1 = 1 ∨
       ((Function.invFunOn chart spliceCylinder ∘ f) x).1.2 = -1 ∨

@@ -30,7 +30,7 @@ theorem exists_collared_filling_cylinder_of_cell_contacts
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
     (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k)
     (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
       u '' C k ∩ As)
@@ -42,7 +42,7 @@ theorem exists_collared_filling_cylinder_of_cell_contacts
         As \ interior (B),
         Bs \ interior (A)] l)
     (hJC : ∀ k, ![J₀, J₁] k ⊆ interior (u '' C k))
-    (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
+    (hends : ∀ k, ∀ p ∈ Set.symmetricUnitSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
     (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) (hdis : Disjoint (C 0) (C 1))
     {g : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}

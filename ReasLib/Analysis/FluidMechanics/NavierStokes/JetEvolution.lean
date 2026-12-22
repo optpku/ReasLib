@@ -100,7 +100,7 @@ theorem tendstoUniformly_of_norm_sub_bound {E H X ι : Type*}
   rw [dist_comm, dist_eq_norm, ← hsub]
   calc
     ‖A (F j - f) x‖ ≤ n * ‖F j - f‖ := hbound _ _
-    _ ≤ ((n : ℝ) + 1) * ‖F j - f‖ := by gcongr <;> linarith
+    _ ≤ ((n : ℝ) + 1) * ‖F j - f‖ := by gcongr; linarith
     _ < ((n : ℝ) + 1) * (ε / (n + 1)) :=
       mul_lt_mul_of_pos_left (by simpa only [dist_eq_norm] using hj) hn
     _ = ε := mul_div_cancel₀ ε (ne_of_gt hn)

@@ -116,14 +116,15 @@ the original continuous-time filtration. -/
 private def dyadicSampleFiltration (ℱ : Filtration NNReal mΩ) (T : NNReal) (n : ℕ) :
     Filtration ℕ mΩ :=
   { seq := fun k ↦ ℱ (clippedDyadicPoint T n k)
-    mono' := fun i j hij ↦ ℱ.mono ((clippedDyadicPoint_monotone T n) hij)
-    le' := fun k ↦ ℱ.le _ }
+    mono' := fun _ _ hij ↦ ℱ.mono ((clippedDyadicPoint_monotone T n) hij)
+    le' := fun _ ↦ ℱ.le _ }
 
 /-- The deterministic dyadic sample of `X` along the row of mesh
 `2^{-n}`. -/
 private def dyadicSampleProcess (X : NNReal → Ω → ℝ) (T : NNReal) (n : ℕ) : ℕ → Ω → ℝ :=
   fun k ω ↦ X (clippedDyadicPoint T n k) ω
 
+omit [IsFiniteMeasure μ] in
 /-- Deterministic dyadic sampling preserves the martingale or
 nonnegative-submartingale alternative needed for the discrete Doob inequality. -/
 private lemma dyadicSample_martingaleOrSubmartingale
@@ -161,6 +162,7 @@ private lemma dyadicSample_martingaleOrSubmartingale
       intro k ω
       simpa [dyadicSampleProcess] using hX_nonneg (clippedDyadicPoint T n k) ω
 
+omit mΩ in
 /-- Every dyadic sampled value contributing to the rowwise maximum is
 already one of the values entering the continuous running supremum on `[0, T]`. -/
 private lemma dyadicGridAbsMax_le_continuousRunningAbsSup
@@ -173,6 +175,7 @@ private lemma dyadicGridAbsMax_le_continuousRunningAbsSup
   rw [hk]
   exact abs_le_runningAbsSup X T ω (clippedDyadicPoint_mem_Icc T n k)
 
+omit [IsFiniteMeasure μ] in
 /-- Every dyadic row maximum is measurable. -/
 private lemma dyadicGridAbsMax_measurable
     (hX : Martingale X ℱ μ ∨ Submartingale X ℱ μ ∧ 0 ≤ X)
@@ -188,6 +191,7 @@ private lemma dyadicGridAbsMax_measurable
     · exact (hXn.stronglyMeasurable k).mono ((dyadicSampleFiltration ℱ T n).le k)
   exact measurable_absRunningMax fun k _ ↦ (hsample_sm k).measurable
 
+omit mΩ in
 /-- The dyadic running maxima increase under refinement of the dyadic
 grid. -/
 private lemma dyadicGridAbsMax_mono (X : NNReal → Ω → ℝ) (T : NNReal) (n : ℕ) (ω : Ω) :
@@ -195,7 +199,7 @@ private lemma dyadicGridAbsMax_mono (X : NNReal → Ω → ℝ) (T : NNReal) (n 
       absRunningMax (dyadicSampleProcess X T (n + 1)) (dyadicCutoff T (n + 1)) ω := by
   -- Each coarse sample reappears at the even index in the next row.
   have hcutoff_succ : dyadicCutoff T (n + 1) = 2 * dyadicCutoff T n := by
-    simp [dyadicCutoff, pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    simp [dyadicCutoff, pow_succ, Nat.mul_left_comm, Nat.mul_comm]
   rw [absRunningMax_apply (dyadicSampleProcess X T n)]
   refine Finset.sup'_le (H := Finset.nonempty_range_add_one) (f := fun k ↦
     |dyadicSampleProcess X T n k ω|) ?_
@@ -210,6 +214,7 @@ private lemma dyadicGridAbsMax_mono (X : NNReal → Ω → ℝ) (T : NNReal) (n 
       rw [clippedDyadicPoint_refine_even]
     _ ≤ _ := abs_le_absRunningMax (dyadicSampleProcess X T (n + 1)) ω hk'
 
+omit mΩ in
 /-- Right continuity at an interior witness time produces a dyadic row
 whose sampled maximum still crosses the same strict threshold. -/
 private lemma rightContinuousStrictThreshold_dyadicWitness
@@ -263,6 +268,7 @@ private lemma rightContinuousStrictThreshold_dyadicWitness
       simp [dyadicSampleProcess, hpoint]
     _ ≤ absRunningMax (dyadicSampleProcess X T n) (dyadicCutoff T n) ω := hsample_le
 
+omit mΩ in
 /-- Every strict-threshold event for the continuous running supremum
 is the increasing union of the dyadic strict-threshold events. -/
 private lemma strictThreshold_event_iUnion_dyadic
@@ -346,6 +352,7 @@ private lemma dyadicRow_doobLp_tail_bound
       MeasureTheory.doob_tail_bound (dyadicSample_martingaleOrSubmartingale hX T n)
         hp hthreshold (dyadicCutoff T n)
 
+omit mΩ in
 /-- Along each sample point, the dyadic row maxima form a monotone
 sequence. -/
 private lemma dyadicGridAbsMax_monotone
@@ -358,6 +365,7 @@ private lemma dyadicGridAbsMax_monotone
   | @step m hnm ih =>
       exact ih.trans (dyadicGridAbsMax_mono X T m ω)
 
+omit mΩ in
 /-- Every dyadic row maximum is nonnegative because it is a finite
 supremum of absolute values. -/
 private lemma dyadicGridAbsMax_nonneg

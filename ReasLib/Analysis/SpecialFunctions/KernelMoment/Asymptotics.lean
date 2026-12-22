@@ -29,15 +29,6 @@ open scoped Topology
 
 namespace KernelMoment
 
-private lemma rescaledMesh_tendsto {α : ℕ → ℝ} {c p : ℝ} (hc : 0 < c) (hp : 0 < p)
-    (hα : Tendsto α atTop (𝓝 0)) (hαpos : ∀ᶠ n in atTop, 0 < α n) :
-    Tendsto (fun n ↦ (α n / c) ^ (1 / p)) atTop (𝓝[>] 0) := by
-  have hdiv : Tendsto (fun n ↦ α n / c) atTop (𝓝 0) := by
-    simpa using hα.div_const c
-  exact tendsto_nhdsWithin_iff.2
-    ⟨hdiv.rpow_const_nhds_zero (one_div_pos.2 hp),
-      hαpos.mono fun n hn ↦ Real.rpow_pos_of_pos (div_pos hn hc) _⟩
-
 /-- For positive scale `c`, exponent `p`, and parameter `x`, the series at
 `x / c` is the quadrature at mesh `(x / c) ^ (1 / p)` multiplied by
 `c ^ ((s + 1) / p) * x ^ (-((s + 1) / p))`. -/
@@ -67,8 +58,9 @@ lemma normalized_series_tendsto {α : ℕ → ℝ} {p s c : ℝ} {j : ℕ}
     (hα : Tendsto α atTop (𝓝 0)) (hαpos : ∀ᶠ n in atTop, 0 < α n) :
     Tendsto (fun n ↦ (α n) ^ ((s + 1) / p) * series p j s (α n / c)) atTop
       (𝓝 (c ^ ((s + 1) / p) * KernelMoment.integral p j s)) := by
-  have ht := (quadrature_tendsto hs hd (rescaledMesh_tendsto hc hp hα hαpos)).const_mul
-    (c ^ ((s + 1) / p))
+  have ht := (quadrature_tendsto hs hd
+    (TikhonovEstimation.PowerRisk.rescaledStep_tendsto hc hp hα hαpos)).const_mul
+      (c ^ ((s + 1) / p))
   apply ht.congr'
   filter_upwards [hαpos] with n hn
   rw [series_eq_quadrature_rescaled hc hp hn]
@@ -91,7 +83,8 @@ lemma critical_series_tendsto {α : ℕ → ℝ} {c p : ℝ} {j : ℕ}
   let h : ℕ → ℝ := fun n ↦ (α n / c) ^ (1 / p)
   let l : Filter (ℕ × ℝ) := map (fun n ↦ (0, h n)) atTop
   have hh : Tendsto Prod.snd l (𝓝[>] 0) := by
-    simpa [l, h, Filter.tendsto_map'_iff, Function.comp_def] using! rescaledMesh_tendsto hc hp hα hαpos
+    simpa [l, h, Filter.tendsto_map'_iff, Function.comp_def] using!
+      TikhonovEstimation.PowerRisk.rescaledStep_tendsto hc hp hα hαpos
   have hb := (KernelMoment.quadratureSeriesLogGap_isBigO hj hh).comp_tendsto
     (tendsto_map : Tendsto (fun n ↦ (0, h n)) atTop l)
   have hlog := Real.tendsto_neg_log_of_pos hα hαpos

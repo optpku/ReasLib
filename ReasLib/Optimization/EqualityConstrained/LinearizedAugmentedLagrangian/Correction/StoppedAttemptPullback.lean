@@ -31,7 +31,7 @@ open scoped NNReal
 
 namespace LALM.Correction
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 universe u v w
 

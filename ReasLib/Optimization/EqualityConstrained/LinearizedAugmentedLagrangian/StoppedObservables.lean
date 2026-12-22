@@ -94,19 +94,19 @@ theorem measurable_stoppedAttemptFiniteObservable
     Measurable (stoppedAttemptFiniteObservable attempt) := by
   have hsample : Measurable
       (fun (omega : Ω) (k : Fin K) (i : ℕ) ↦ attempt.sample k.1 i omega) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro i
     exact attempt.measurable_sample k.1 i
   have hpoint : Measurable
       (fun (omega : Ω) (k : Fin (K + 1)) ↦ attempt.point k omega) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     exact StoppedAttemptAnalysis.measurable_point attempt k
   have hmultiplier : Measurable
       (fun (omega : Ω) (k : Fin (K + 1)) ↦ attempt.multiplier k omega) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     simpa only [LALM.FiniteStopped.StoppedAttempt.multiplier,
       Function.comp_def] using
@@ -116,7 +116,7 @@ theorem measurable_stoppedAttemptFiniteObservable
             (measurable_snd.comp (attempt.measurable_state k)))))
   have hbaseStep : Measurable
       (fun (omega : Ω) (k : Fin K) ↦ attempt.baseStep k omega) := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro k
     exact StoppedAttemptAnalysis.measurable_baseStep attempt k
   exact hsample.prodMk (hpoint.prodMk (hmultiplier.prodMk hbaseStep))

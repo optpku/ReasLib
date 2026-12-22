@@ -309,7 +309,8 @@ theorem scalar_subsolution_affine_bound
     linarith
   have hw_nonneg :
       forall t : Real, t ∈ Set.Icc 0 T -> forall x : M, 0 <= w t x :=
-    DifferentialGeometry.Analysis.Parabolic.strict_barrier_positive_region (I := I) G T X w
+    DifferentialGeometry.Analysis.Parabolic.strict_barrier_nonnegative_of_positive_time
+      (I := I) G T X w
       hw_cont hw0 hw_time hw_mdiff hw_grad hnegative
   intro t ht x
   have := hw_nonneg t ht x

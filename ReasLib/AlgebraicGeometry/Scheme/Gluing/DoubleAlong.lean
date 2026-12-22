@@ -8,6 +8,7 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.Data.Fin.Lift
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Gluing
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
@@ -38,25 +39,22 @@ variable {X : Scheme.{u}} (U : X.Opens)
 
 namespace Impl
 
-/-- The universe-lifted two-element index of the gluing presentation. -/
-abbrev ChartIndex : Type u := ULift.{u} (Fin 2)
-
 /-- The two copies of the ambient scheme in the gluing construction. -/
-abbrev glueU (_ : ChartIndex) : Scheme.{u} := X
+abbrev glueU (_ : Fin.Lift 2) : Scheme.{u} := X
 
 /-- The common open subscheme used as every off-diagonal overlap. -/
-abbrev glueV (i j : ChartIndex) (_ : i ≠ j) : Scheme.{u} := U.toScheme
+abbrev glueV (i j : Fin.Lift 2) (_ : i ≠ j) : Scheme.{u} := U.toScheme
 
 /-- The inclusion of an off-diagonal overlap into its source chart. -/
-abbrev glueF (i j : ChartIndex) (hij : i ≠ j) : glueV U i j hij ⟶ X := U.ι
+abbrev glueF (i j : Fin.Lift 2) (hij : i ≠ j) : glueV U i j hij ⟶ X := U.ι
 
 /-- The identity transition between the two presentations of the common overlap. -/
-abbrev glueT (i j : ChartIndex) (hij : i ≠ j) :
+abbrev glueT (i j : Fin.Lift 2) (hij : i ≠ j) :
     glueV U i j hij ⟶ glueV U j i hij.symm :=
   𝟙 _
 
 /-- The identity comparison on intersections of off-diagonal overlaps. -/
-noncomputable def glueT' (i j l : ChartIndex) (hij : i ≠ j) (hil : i ≠ l)
+noncomputable def glueT' (i j l : Fin.Lift 2) (hij : i ≠ j) (hil : i ≠ l)
     (hjl : j ≠ l) :
     pullback (glueF U i j hij) (glueF U i l hil) ⟶
       pullback (glueF U j l hjl) (glueF U j i hij.symm) :=

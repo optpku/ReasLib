@@ -39,24 +39,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
-    (g : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro m
-  change unitModel (I := I) (M := M) g 3
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g g) x m = 0
-  rw [show m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
-    funext i
-    exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent]
-  rw [PDE.DeTurck.connectionDifference_self]
-  simp
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem dom_h1_eq
     (g : SmoothRiemannianMetric I M) {s : ℕ}
@@ -79,7 +61,7 @@ private theorem dom_h1_eq
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem raise_sub
+theorem RicciDeTurckPairing.cometricRaiseSlot0Field_zero_sub
     (g : SmoothRiemannianMetric I M) (W W' : SmoothCcTensor g 0 2) :
     cometricRaiseSlot0Field (I := I) (M := M) g 0 (W - W') =
       cometricRaiseSlot0Field (I := I) (M := M) g 0 W -
@@ -222,7 +204,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
         (Equiv.refl _) R hR hP
   have hFixEq : Fix = -metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
     dsimp only [Fix]
-    rw [connLow_self_zero (I := I) g₀, zero_sub]
+    rw [Internal.connLow_self_zero (I := I) g₀, zero_sub]
   have hFix : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ F ^ 2 := by
     calc
@@ -326,7 +308,8 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
       WD = cometricRaiseSlot0Field (I := I) (M := M) g₀ 0 AD := by
     dsimp only [WD, AD]
     rw [deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
-      deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered, ← raise_sub]
+      deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise_lowered,
+      ← RicciDeTurckPairing.cometricRaiseSlot0Field_zero_sub]
   have hWD : (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 1 1 i WD‖ ^ 2) ≤
         2 * ((BO R) ^ 2 + (BAB R) ^ 2) := by

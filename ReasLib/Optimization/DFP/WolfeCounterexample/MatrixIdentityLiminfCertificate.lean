@@ -86,14 +86,6 @@ def MatrixIdentityLiminfStrongWolfeCertificate.matrixSequence
     ℕ → Matrix (Fin n) (Fin n) ℝ :=
   c.iteration.inverseHessian
 
-/-- The matrix certificate has a positive gradient-norm liminf. -/
-theorem MatrixIdentityLiminfStrongWolfeCertificate.gradientNorm_liminf_pos
-    {n : ℕ} {m M c₁ c₂ : ℝ}
-    (c : MatrixIdentityLiminfStrongWolfeCertificate n m M c₁ c₂) :
-    0 < liminf
-      (fun k ↦ ‖DFP.gradients c.iteration.objective c.iteration.point k‖) atTop :=
-  c.gradientNormLiminfPos
-
 /-- The matrix certificate has ordered positive Hessian bounds. -/
 theorem MatrixIdentityLiminfStrongWolfeCertificate.hessianBounds_pos_le
     {n : ℕ} {m M c₁ c₂ : ℝ}

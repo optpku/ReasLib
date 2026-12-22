@@ -169,7 +169,7 @@ private theorem continuous_fst {t : T} :
 private theorem isClosed_singleton_mk_zero [T1Space T] {t : T} (x : T) :
     IsClosed ({mk x 0} : Set (NotWLocal T t)) := by
   classical
-  letI : TopologicalSpace (T × Fin 2) := topology t
+  let : TopologicalSpace (T × Fin 2) := topology t
   rw [WithTopology.isClosed_iff]
   have heq : WithTopology.toTopology (topology t) ⁻¹' {mk x 0} = {(x, (0 : Fin 2))} := by
     ext p
@@ -230,7 +230,7 @@ theorem closedPoints_eq (t : T) (ht : ¬ IsCompact ({t}ᶜ : Set T)) :
   · constructor
     · intro hp
       have hz := (specializes_mk_one_zero (t := t) x).mem_closed hp (mem_singleton _)
-      simpa [mk] using hz
+      simp [mk] at hz
     · intro h
       exact ((by decide : (1 : Fin 2) ≠ 0) h).elim
 

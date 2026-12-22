@@ -16,10 +16,6 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Topology
 
-theorem loopCircle_coe_intCast (m : ℤ) : ((m : ℝ) : loopCircle) = 0 := by
-  rw [AddCircle.coe_eq_zero_iff]
-  exact ⟨m, by simp [zsmul_eq_mul]⟩
-
 theorem circleMap_arg_twoPi (t : ℝ) :
     (Complex.arg (Complex.exp ((2 * Real.pi * t : ℝ) * Complex.I)) / (2 * Real.pi) : loopCircle)
       = (t : loopCircle) := by
@@ -34,7 +30,7 @@ theorem circleMap_arg_twoPi (t : ℝ) :
       = t + (⌊(Real.pi - 2 * Real.pi * t) / (2 * Real.pi)⌋ : ℤ) := by
     rw [harg, mul_div_cancel_right₀ _ (by positivity : (2 : ℝ) * Real.pi ≠ 0)]
   rw [hval, add_comm]
-  rw [AddCircle.coe_add, loopCircle_coe_intCast, zero_add]
+  rw [AddCircle.coe_add, loopCircle_intCast_eq_zero, zero_add]
 
 theorem contDiffAt_arg_of_mem_slitPlane {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     ContDiffAt ℝ ∞ Complex.arg z := by

@@ -105,11 +105,11 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
   obtain ⟨s, hs, b, hb⟩ := AffineBasis.exists_affine_subbasis hspan
   classical
   -- Local instance justification (proof-local temporary data): the basis index set is contained in the finite vertex range, so its vertices can be enumerated for the centroid and finite sums.
-  haveI : Finite s := Set.finite_coe_iff.mpr ((Set.finite_range a).subset hs)
+  have : Finite s := Set.finite_coe_iff.mpr ((Set.finite_range a).subset hs)
   -- Local instance justification (proof-local temporary data): Fintype.ofFinite enumerates the extracted finite affine-basis index for the centroid and finite minimum used only in this proof.
-  letI : Fintype s := Fintype.ofFinite s
+  let : Fintype s := Fintype.ofFinite s
   -- Local instance justification (proof-local temporary data): the extracted affine basis has a nonempty index, required for the finite minimum and positive cardinality in this proof.
-  letI : Nonempty s := b.nonempty
+  let : Nonempty s := b.nonempty
   let y : E := Finset.univ.centroid ℝ b
   have hrange : Set.range b ⊆ Set.range a := by
     intro z hz
@@ -155,11 +155,11 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
     -- The common peeled mass cannot exceed the total simplex mass.
     calc
       β = ∑ p : s, m := by
-        simp [β, nsmul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+        simp [β, nsmul_eq_mul]
       _ ≤ ∑ p : s, v0 (σ p) := by
         exact Finset.sum_le_sum fun p _ ↦ hm_le p
       _ = Finset.sum t fun i ↦ v0 i := by
-        simpa [t, e] using (Finset.univ.sum_map e fun i : Fin l ↦ v0 i).symm
+        simp [t, e]
       _ ≤ ∑ i, v0 i := by
         exact Finset.sum_le_sum_of_subset_of_nonneg
           (by intro i hi; exact Finset.mem_univ i)
@@ -176,7 +176,7 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
       _ = ∑ p : s, (β * b.coord p y) • b p := by
         apply Finset.sum_congr rfl
         intro p hp
-        simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+        simp [smul_smul, mul_comm]
       _ = ∑ p : s, (β * (Fintype.card s : ℝ)⁻¹) • b p := by
         apply Finset.sum_congr rfl
         intro p hp
@@ -201,7 +201,7 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
       _ = ∑ p : s, m • a (σ p) := by
         apply Finset.sum_congr rfl
         intro p hp
-        simpa [hb, hσ p]
+        simp [hb, hσ p]
   let ρ : Fin l → ℝ := fun i ↦ v0 i - if i ∈ t then m else 0
   have hρ_nonneg : ∀ i, 0 ≤ ρ i := by
     -- Subtracting `m` only on the representative image preserves nonnegativity.
@@ -211,14 +211,14 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
         simpa [t, e] using hi
       rcases hi_range with ⟨p, rfl⟩
       simpa [ρ, hi] using (sub_nonneg.mpr (hm_le p))
-    · simpa [ρ, hi] using stdSimplex.zero_le v0 i
+    · simp [ρ, hi]
   have hindicator_sum : (∑ i, if i ∈ t then m else 0) = β := by
     -- The indicator of the representative image counts exactly `card s` copies of `m`.
     calc
       (∑ i, if i ∈ t then m else 0) = Finset.sum t fun _ : Fin l ↦ m := by
-        simpa using (Fintype.sum_ite_mem t fun _ : Fin l ↦ m)
+        simp
       _ = β := by
-        simp [β, t, e, Finset.card_map, nsmul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+        simp [β, t, e, Finset.card_map, nsmul_eq_mul]
   have hρ_sum : (∑ i, ρ i) = 1 - β := by
     -- The residual weights sum to the unpeeled simplex mass.
     calc
@@ -235,15 +235,15 @@ theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set
         intro i hi
         by_cases hti : i ∈ t
         · simp [ρ, hti, sub_smul]
-        · simp [ρ, hti, add_smul]
+        · simp [ρ, hti]
       _ = ∑ i, ρ i • a i + ∑ i, (if i ∈ t then m else 0) • a i := by
         rw [Finset.sum_add_distrib]
       _ = ∑ i, ρ i • a i + Finset.sum t (fun i ↦ m • a i) := by
         congr 1
-        simpa using (Fintype.sum_ite_mem t fun i : Fin l ↦ m • a i)
+        simp
       _ = ∑ i, ρ i • a i + ∑ p : s, m • a (σ p) := by
         congr 1
-        simpa [t, e] using (Finset.univ.sum_map e fun i : Fin l ↦ m • a i)
+        simp [t, e]
       _ = ∑ i, ρ i • a i + β • y := by
         rw [hcentroid]
   by_cases hβ1 : β = 1

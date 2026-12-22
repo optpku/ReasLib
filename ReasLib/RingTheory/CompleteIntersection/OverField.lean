@@ -78,7 +78,7 @@ instance instFinitePresentation [h : IsGlobalCompleteIntersection k S] :
     Algebra.FinitePresentation k S := by
   rcases h.presentation_or_subsingleton with hS | ⟨n, c, P, _, _⟩
   · show Algebra.FinitePresentation k S
-    letI := hS
+    let := hS
     exact Algebra.FinitePresentation.of_finiteType.mp
       (Algebra.FiniteType.of_surjective (Algebra.ofId k S)
         (Function.surjective_to_subsingleton _))
@@ -146,7 +146,7 @@ instance instFinitePresentation [h : IsLocalCompleteIntersection k S] :
   obtain ⟨s, hs, hloc⟩ := h.exists_basicOpen_cover
   apply Algebra.FinitePresentation.of_span_eq_top_target (s : Set S) hs
   intro g hg
-  letI := hloc g hg
+  let := hloc g hg
   infer_instance
 
 /-- Every global complete intersection is a local complete intersection. -/
@@ -155,7 +155,7 @@ instance instOfGlobal [IsGlobalCompleteIntersection k S] :
   classical
   refine ⟨⟨{1}, ?_, ?_⟩⟩
   · show Ideal.span (({1} : Finset S) : Set S) = ⊤
-    simpa using (Ideal.span_singleton_one : Ideal.span ({1} : Set S) = ⊤)
+    simp
   · show ∀ g ∈ ({1} : Finset S), IsGlobalCompleteIntersection k (Localization.Away g)
     intro g hg
     have hg1 : g = 1 := Finset.mem_singleton.mp hg

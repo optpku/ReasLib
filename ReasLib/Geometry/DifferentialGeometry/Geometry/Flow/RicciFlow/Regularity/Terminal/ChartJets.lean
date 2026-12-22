@@ -25,12 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-local instance terminalChartJetsC1 : IsManifold I 1 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC1
-
-local instance terminalChartJetsC2 : IsManifold I 2 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC2
-
 theorem solution_chartGram_jets_tendsto_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

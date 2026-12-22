@@ -5,8 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessSpatialBuffer
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 
 set_option autoImplicit false
 
@@ -19,10 +18,9 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-
 theorem modelRadius_sub_one_lt_captureRadius {eps : ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) :
-    modelRadius eps - 1 < modelRadius eps * Real.sqrt (1 - eps) := by
+    Real.invSqrt eps - 1 < Real.invSqrt eps * Real.sqrt (1 - eps) := by
   have hs : 0 < Real.sqrt eps := Real.sqrt_pos.mpr heps
   have hs1 : Real.sqrt eps < 1 := by
     simpa only [Real.sqrt_one] using Real.sqrt_lt_sqrt heps.le heps1
@@ -34,7 +32,7 @@ theorem modelRadius_sub_one_lt_captureRadius {eps : ℝ}
   have hmul := mul_lt_mul_of_pos_left hstrict (inv_pos.mpr hs)
   have hcancel : (Real.sqrt eps)⁻¹ * (1 - Real.sqrt eps) =
       (Real.sqrt eps)⁻¹ - 1 := by field_simp [hs.ne']
-  simpa only [hcancel, modelRadius] using hmul
+  simpa only [hcancel, Real.invSqrt] using hmul
 
 universe u
 
@@ -46,21 +44,20 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] {D : RealTimeInterval}
   {S : SolutionOn (I := I3) (M := M) D}
 
-
 theorem WindowedModelWitness.exists_source_capture_reserve
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :
     ∃ eta : ℝ, 0 < eta ∧
       riemannianClosedBallOf (I := I3)
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x
-        (modelRadius eps - 1 + eta) ⊆
+        (Real.invSqrt eps - 1 + eta) ⊆
           W.embedding '' riemannianClosedBallOf (I := I3)
-            (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
+            (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
-  let R := modelRadius eps
+  let R := Real.invSqrt eps
   let L := (Real.sqrt (1 - eps))⁻¹
   have hR : 0 < R := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hroot : 0 < Real.sqrt (1 - eps) := Real.sqrt_pos.mpr (by linarith [W.eps_lt_one])
@@ -94,7 +91,7 @@ theorem WindowedModelWitness.exists_source_capture_reserve
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hc (sq_nonneg L)
   refine ⟨eta, heta, ?_⟩
-  have hcapture := closedBall_subset_image_of_metric_lower_crossModel
+  have hcapture := PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     (W.model.S.base.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0)
     W.embedding W.model.basepoint hR hL hr
     (RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint R)

@@ -40,11 +40,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
   (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
-local instance classifiedShrinkerTopology : TopologicalSpace L.M := L.topology
-local instance classifiedShrinkerCharted : ChartedSpace H L.M := L.charted
-local instance classifiedShrinkerSmooth : IsManifold I ∞ L.M := L.smooth
-local instance classifiedShrinkerT2 : T2Space L.M := L.t2
-local instance classifiedShrinkerSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 local instance classifiedShrinkerInhabited : Inhabited L.M := ⟨L.basepoint⟩
 local instance classifiedShrinkerLocallyPathConnected : LocallyPathConnectedSpace L.M := by
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
@@ -86,17 +86,12 @@ theorem noncompact_backward_three_shrinker_classification
     simpa only [div_one] using hproduct
   have hlocal : IsLocalDiffeomorph CI I ∞
       (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
-    isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I) (M := L.M))
-      Psi.isLocalDiffeomorph
+    UniversalCover.proj_comp_localDiffeo Psi
   have hcover : IsCoveringMap (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
     (UniversalCover.proj_isCoveringMap (X := L.M)).comp_homeomorph Psi.toHomeomorph
   have hsurj : Function.Surjective (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
-    let _ : PathConnectedSpace L.M := PathConnectedSpace.of_locallyPathConnectedSpace
-    intro x
-    let u : UniversalCover L.M :=
-      ⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath (default : L.M) x)⟩
-    exact ⟨Psi.symm u, congrArg (UniversalCover.proj : UniversalCover L.M → L.M)
-      (Psi.apply_symm_apply u)⟩
+    let : PathConnectedSpace L.M := PathConnectedSpace.of_locallyPathConnectedSpace
+    exact (UniversalCover.proj_surjective (X := L.M)).comp Psi.surjective
   refine ⟨hlimitNoncompact, Psi, hproduct',
     cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres, ?_⟩
   let h : SmoothRiemannianMetric (𝓡 2) S := scaleMetric 2 (by norm_num) gS

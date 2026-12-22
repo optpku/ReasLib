@@ -135,7 +135,7 @@ lemma IsAppellHumbert.thetaSpace_two_eq_span [h : IsAppellHumbert L.hermitianFor
     ).span_eq_top_of_card_eq_finrank (b := ![⟨_, pow hf 2⟩, ⟨Q, this, Subtype.forall'.2 fun l
     ↦ L.eq_of_eq_off_lattice 0 (by simp [Q, add_mem_cancel_right, hf.2, ← exp_nsmul]; grind)⟩])
     (by simp [finrank_thetaSpace_nsmul])).map (thetaSpace ..).subtype)
-  simp_all [Submodule.map_span, image_pair, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
+  simp_all [Submodule.map_span, SetLike.ext_iff, Submodule.mem_span_pair, ← forall_and]
   intro; grind [h.exists_apply_ne_zero ‹_› 2 (by lia)]
 
 /-- For every period lattice Λ there is an odd theta function f with f′(0) = 1 for the hermitian

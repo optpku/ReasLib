@@ -65,7 +65,7 @@ theorem mono (hK : BoundedBy kappa K) (hkl : kappa ≤ lambda) : BoundedBy lambd
 theorem of_iso (hK : BoundedBy kappa K) (e : K ≅ L) : BoundedBy kappa L := by
   obtain ⟨n, hn⟩ := hK.1
   -- Local instance justification (proof-local temporary data): The support bound extracted from the existential is consumed by the native isStrictlyLE_of_iso theorem.
-  haveI := hn
+  have := hn
   exact ⟨⟨n, CochainComplex.isStrictlyLE_of_iso e n⟩,
     fun i ↦ (hK.2.1 i).of_iso e, hK.2.2.of_iso e⟩
 

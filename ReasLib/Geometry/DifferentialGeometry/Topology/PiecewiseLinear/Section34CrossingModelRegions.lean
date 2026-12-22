@@ -16,7 +16,7 @@ theorem IsPLHomeomorphInto.crossing_traces_of_image {M : Type*} [TopologicalSpac
     {P C : Set (EuclideanSpace ℝ (Fin 3))} {u : EuclideanSpace ℝ (Fin 3) → M}
     (hu : IsPLHomeomorphInto 3 u P) (hP : IsClosed P) (hCP : C ⊆ interior P)
     {f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
-    (hf : IsCylindricalDiagram f spliceSquare C) {A B : Set M}
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C) {A B : Set M}
     (hA : IsClosed A) (hB : IsClosed B)
     (hregA : closure (interior A) = A) (hregB : closure (interior B) = B)
     (hfirst : u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =

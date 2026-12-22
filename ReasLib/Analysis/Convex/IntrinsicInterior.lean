@@ -73,7 +73,7 @@ public theorem combo_intrinsicInterior_closure_mem_intrinsicInterior [FiniteDime
     simpa using hy
   rcases mem_intrinsicClosure.1 hy' with ⟨y', hy'cl, rfl⟩
   -- Local instance justification (proof-local temporary data): y' : affineSpan ℝ C (extracted above from intrinsic-closure membership) witnesses the affine span's nonemptiness, supplying the torsor instance that AffineSubspace.toNormedAddTorsor requires for the constVSub application below.
-  haveI : Nonempty (affineSpan ℝ C) := ⟨y'⟩
+  have : Nonempty (affineSpan ℝ C) := ⟨y'⟩
   let φ := AffineIsometryEquiv.constVSub ℝ y'
   let T := φ '' A
   have hTpre : Convex ℝ (φ.symm ⁻¹' A) := by

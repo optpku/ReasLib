@@ -53,19 +53,6 @@ variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 namespace Run
 
-/-- A corrected multiplier update increases the
-augmented Lagrangian by its squared increment divided by the penalty. -/
-private lemma augmentedLagrangian_multiplier_succ_eq
-    (h : EqualityConstrained.Regularity f c)
-    (params : Parameters h x₀ multiplier₀)
-    (run : Run f c params.rho params.beta x₀ multiplier₀) (k : ℕ) :
-    ℒ[f, c; params.rho](run.point (k + 1), run.multiplier (k + 1)) =
-      ℒ[f, c; params.rho](run.point (k + 1), run.multiplier k) +
-        ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 / params.rho := by
-  simpa only [← run.point_succ k, ← run.multiplier_succ k] using
-    augmentedLagrangian_nextMultiplier_eq h params (run.point k) (run.multiplier k)
-      (run.baseStep k)
-
 /-- The corrected lifted energy controls the square
 of the natural two-base-step trajectory length. -/
 private lemma liftedEnergyDescent
@@ -118,7 +105,7 @@ private lemma liftedEnergyDescent
   -- Expand the two lifted energies once and combine the correction terms.
   rw [run.liftedIterate_apply, run.liftedIterate_apply,
     liftedEnergy_liftedState, liftedEnergy_liftedState, Nat.add_sub_cancel,
-    augmentedLagrangian_multiplier_succ_eq h params run]
+    Internal.augmentedLagrangian_multiplier_succ_eq h params run]
   nlinarith [run.beta_pos]
 
 /-- All corrected lifted iterates lie in one compact

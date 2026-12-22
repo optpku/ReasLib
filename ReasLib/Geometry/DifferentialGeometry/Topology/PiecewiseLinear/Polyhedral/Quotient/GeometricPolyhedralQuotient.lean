@@ -15,7 +15,6 @@ open Set _root_.Geometry _root_.Topology
 
 noncomputable section
 
-
 variable {E F : Type*} [DecidableEq E] [DecidableEq F]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -77,11 +76,6 @@ theorem vertexEvaluation_mem_ambientVertexSubcomplex_iff
     exact hyx ▸ hy
   · intro h
     exact himage.subset (mem_image_of_mem _ h)
-
-omit [DecidableEq E] [FiniteDimensional ℝ E] in
-theorem isCompact_geometric_realization_of_finite (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) :
-    IsCompact K.space :=
-  isCompact_space_of_finite_faces K hK
 
 theorem exists_euclidean_complex_model {ι : Type*} [Finite ι]
     (K : SimplicialComplex ℝ (ι → ℝ)) (hK : K.faces.Finite) {d : ℕ}
@@ -211,7 +205,7 @@ theorem exists_geometric_polyhedral_quotient_full
       e (vertexPushforward tag x.val)
     rw [H.symm_apply_apply]
     exact congrArg (fun z => e z.val) (realizedPolyhedralQuotientMap_subdivision P A v x)
-  have hcompact : IsCompact K.space := isCompact_geometric_realization_of_finite K hK
+  have hcompact : IsCompact K.space := isCompact_space_of_finite_faces K hK
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp hcompact
   refine ⟨n, Q, q, hQ, hdim, IsQuotientMap.of_surjective_continuous hqs q.continuous, ?_, ?_, ?_⟩
   · intro x y
@@ -433,9 +427,9 @@ theorem exists_geometric_polyhedral_quotient_with_descent
   obtain ⟨n, Q, q, hQ, hdim, hq, hrel⟩ :=
     exists_geometric_polyhedral_quotient K D hK hDK f hf hinj hd
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_geometric_realization_of_finite K hK)
+    (isCompact_space_of_finite_faces K hK)
   have hS : IsCompact {x : K.space | x.val ∈ D.space} :=
-    ((isCompact_geometric_realization_of_finite D (hK.subset hDK)).isClosed.preimage
+    ((isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
       continuous_subtype_val).isCompact
   obtain ⟨G, hfactor, hemb⟩ := exists_descended_map_of_subspace_fibers q hq
     {x | x.val ∈ D.space} hS (fun x => f x.val) hrel F₀
@@ -470,9 +464,9 @@ theorem exists_geometric_polyhedral_quotient_full_with_descent
   obtain ⟨n, Q, q, hQ, hdim, hq, hrel, himages, hPL⟩ :=
     exists_geometric_polyhedral_quotient_full K D hK hDK f hf hinj hd
   let : CompactSpace K.space := isCompact_iff_compactSpace.mp
-    (isCompact_geometric_realization_of_finite K hK)
+    (isCompact_space_of_finite_faces K hK)
   have hS : IsCompact {x : K.space | x.val ∈ D.space} :=
-    ((isCompact_geometric_realization_of_finite D (hK.subset hDK)).isClosed.preimage
+    ((isCompact_space_of_finite_faces D (hK.subset hDK)).isClosed.preimage
       continuous_subtype_val).isCompact
   obtain ⟨G, hfactor, hemb⟩ := exists_descended_map_of_subspace_fibers q hq
     {x | x.val ∈ D.space} hS (fun x => f x.val) hrel F₀

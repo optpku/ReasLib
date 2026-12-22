@@ -76,22 +76,6 @@ structure CofinalSystem
 
 namespace CofinalSystem
 
-/-- The target of a selected cover belongs to the controlled family. -/
-theorem target_mem
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {B : Set C} {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
-    (hCov : CofinalSystem J B Cov) {U : C} (cover : FormalCoproduct.{w} (Over U))
-    (hcover : cover ∈ Cov U) : U ∈ B :=
-  hCov.targets_mem cover hcover
-
-/-- Each actual member of a selected cover belongs to the controlled family. -/
-theorem members_mem
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {B : Set C} {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
-    (hCov : CofinalSystem J B Cov) {U : C} {cover : FormalCoproduct.{w} (Over U)}
-    (hcover : cover ∈ Cov U) (i : cover.I) : (cover.obj i).left ∈ B :=
-  hCov.member_mem hcover i
-
 set_option backward.defeqAttrib.useBackward true in
 /-- A selected cover refines a covering family in any index universe. The refinement uses the
 existing heterogeneous fixed-target family morphism. -/
@@ -131,17 +115,6 @@ theorem exists_refinement
       cover ∈ Cov U ∧ Nonempty (cover ⟶ FormalCoproduct.mk ι family) := by
   obtain ⟨cover, hcover, ⟨f⟩⟩ := hCov.exists_family_refinement hU family hfamily
   exact ⟨cover, hcover, ⟨{ f := f.α, φ := f.f }⟩⟩
-
-/-- The family form of cofinality, retained for queries in the selected index universe. -/
-theorem cofinal
-    {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {B : Set C} {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
-    (hCov : CofinalSystem J B Cov)
-    {U : C} (hU : U ∈ B) {ι : Type w} (family : ι → Over U)
-    (hfamily : (J.over U).CoversTop family) :
-    ∃ cover : FormalCoproduct.{w} (Over U),
-      cover ∈ Cov U ∧ Nonempty (cover ⟶ FormalCoproduct.mk ι family) :=
-  hCov.exists_refinement hU family hfamily
 
 end CofinalSystem
 

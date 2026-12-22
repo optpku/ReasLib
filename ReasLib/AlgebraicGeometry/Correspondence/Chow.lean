@@ -48,11 +48,11 @@ instance point_locallyOfFiniteType (k : Type u) [Field k] :
     terminalIsTerminal.uniqueUpToIso Over.mkIdTerminal
   have h : e.hom.left = (⊤_ (SchemeOverField k)).hom := by
     simpa only [Category.comp_id] using! e.hom.w
-  haveI : IsIso e.hom.left := by
+  have : IsIso e.hom.left := by
     change IsIso ((Over.forget _).map e.hom)
     infer_instance
   rw [← h]
-  haveI : IsOpenImmersion e.hom.left := IsOpenImmersion.of_isIso e.hom.left
+  have : IsOpenImmersion e.hom.left := IsOpenImmersion.of_isIso e.hom.left
   exact locallyOfFiniteType_of_isOpenImmersion e.hom.left
 
 /-- The first product projection is proper when the second factor is proper over the field. -/
@@ -176,7 +176,7 @@ theorem pointProductSndIsPullback (X : SchemeOverField k) :
       (Limits.prod.snd : SchemeOverField.point k ⨯ X ⟶ X).left
       (𝟙 X : X ⟶ X).left
       (𝟙 X : X ⟶ X).left := by
-  haveI : IsIso (Limits.prod.snd : SchemeOverField.point k ⨯ X ⟶ X).left := by
+  have : IsIso (Limits.prod.snd : SchemeOverField.point k ⨯ X ⟶ X).left := by
     change IsIso ((Over.forget _).map (Limits.prod.leftUnitor X).hom)
     infer_instance
   exact IsPullback.of_horiz_isIso ⟨by simp⟩

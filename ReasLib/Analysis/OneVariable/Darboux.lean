@@ -3995,7 +3995,7 @@ theorem RiemannIntegrableOn.of_finite_discontinuities {a b : ℝ} {f : ℝ → �
           by_contra hnot
           have hx' : x ∈ hfinite.toFinset := (hfinite.mem_toFinset).2 ⟨hx, hnot⟩
           rw [hempty] at hx'
-          simpa using hx'
+          simp at hx'
         exact RiemannIntegrableOn.of_continuousAt_Ioo hbound hcont
     | succ n =>
         let D : Finset ℝ := hfinite.toFinset

@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSem
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.SmoothSectionMap
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.PDE.RicciFlow
@@ -312,7 +313,7 @@ theorem deTurckRHSField_realizePath_jointContMDiffOn
         (e ⟨q.2, deTurckRHSField (I := I) g_bg (gfam q.1) q.2⟩).2 :
           (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ))
       (Set.Icc (0 : ℝ) T ×ˢ (chartAt H x₀).source) p₀ :=
-    contMDiffWithinAt_pi_space.2 (fun σ => hcoord σ)
+    contMDiffWithinAt_pi_module_iff.2 (fun σ => hcoord σ)
   have hsymm : ContMDiff 𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ)
       𝓘(ℝ, Tensor0SBundle.Tensor0SModel 2 ℝ E) ∞
       (fun c : (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ => Bb.equivFun.symm c) :=

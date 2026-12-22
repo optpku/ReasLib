@@ -144,7 +144,7 @@ lemma sum_compl_castSuccFinset_snoc {n : ℕ} (S : Finset (Fin n)) (x : Fin n �
   have hsucc' :
       (Finset.univ \ (S.map Fin.castSuccEmb)).sum (Fin.snoc x r) + S.sum x =
         Finset.univ.sum x + r := by
-    simpa using hsucc
+    simp
   linarith
 
 /-- Appending a trailing `0` preserves the number of `1`-coordinates. -/
@@ -367,7 +367,7 @@ lemma card_eq_prefixFinset_card_add_one_of_last_mem {n : ℕ} {T : Finset (Fin (
     T.card = (insert (Fin.last n) ((prefixFinset T).map Fin.castSuccEmb)).card := by
       simp [hsplit]
     _ = ((prefixFinset T).map Fin.castSuccEmb).card + 1 := by
-      simp [last_not_mem_castSuccFinset]
+      simp
     _ = (prefixFinset T).card + 1 := by
       simp [Finset.card_map]
 
@@ -431,7 +431,7 @@ lemma sum_compl_insert_last_castSuccFinset_snoc {n : ℕ} (S : Finset (Fin n))
         Finset.univ.sum x + r := by
     have hpartition'' := hpartition
     rw [hinsert, Fin.sum_univ_castSucc] at hpartition''
-    simpa [add_comm, add_left_comm, add_assoc] using hpartition''
+    simp [add_comm, add_assoc]
   linarith
 
 /-- The normalized odd last-coordinate slice on the prefix variables. -/
@@ -634,7 +634,7 @@ by a `castSucc` subset is exactly the prefix inequality. -/
 private lemma odd_set_inequality_castSuccFinset_snoc_zero_iff {n : ℕ} (S : Finset (Fin n))
     (x : Fin n → ℝ) :
     odd_set_inequality (S.map Fin.castSuccEmb) (Fin.snoc x 0) ↔ odd_set_inequality S x := by
-  simpa [odd_set_inequality] using (odd_set_inequality_snoc_t_rewrites S x 0).1
+  simp [odd_set_inequality]
 
 /-- On the exact `snoc 1` boundary slice, the odd-set inequality indexed
 by an inserted-last subset is exactly the prefix inequality. -/

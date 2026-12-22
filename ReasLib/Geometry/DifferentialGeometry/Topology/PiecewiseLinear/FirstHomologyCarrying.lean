@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoSetSmallChains
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
+import ReasLib.Geometry.DifferentialGeometry.Topology.Simplex.NormedBall
 
 open Set CategoryTheory
 
@@ -103,6 +104,24 @@ theorem hurewiczOne_map (f : C(X, Y)) (x : X) (γ : FundamentalGroup X x) :
 end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem IsPLSphere.nonempty_integralSingularHomologyOne_equiv_int
+    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {G : Set E} (hG : IsPLSphere 1 G) :
+    Nonempty (integralSingularHomology 1 G ≃ₗ[ℤ] ℤ) := by
+  obtain ⟨f, hf⟩ := hG
+  let β : stdSimplexBoundary 2 ≃ₜ DifferentialGeometry.Simplex.boundary (Fin 3) :=
+    { toFun := fun z => ⟨⟨z.1, z.2.1⟩, z.2.2⟩
+      invFun := fun z => ⟨z.1.1, z.1.2, z.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      continuous_toFun := (continuous_subtype_val.subtype_mk fun z => z.2.1).subtype_mk _
+      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
+  let e := (hf.homeomorph.symm.trans β).trans
+    (DifferentialGeometry.Simplex.stdSimplexNormedBoundarySphereHomeomorph
+      (EuclideanSpace.equiv (Fin 2) ℝ).symm)
+  exact ⟨(integralSingularHomologyHomotopyEquiv 1 e.toHomotopyEquiv).trans
+    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))⟩
 
 section Carrying
 
@@ -307,7 +326,7 @@ theorem CarriesFirstHomologyOnto.of_mayerVietoris {P Z A B T : Set Y}
   rw [integralSingularChainsIn_eq_range] at hw₀Z'
   obtain ⟨w₀', hw₀'⟩ := hw₀Z'
   change (integralSingularChainMap (singularSubspaceInclusion Z)).f 1 w₀' = w₀ at hw₀'
-  have hw₀'A : w₀' ∈ integralSingularChainsIn 1 (subspaceIntersection A Z) := by
+  have hw₀'A : w₀' ∈ integralSingularChainsIn 1 (Set.subspaceIntersection A Z) := by
     rw [integralSingularChainsIn_subspace_iff, hw₀']
     exact integralSingularChainsIn_mono 1 (hPZA.trans inter_subset_right) hw₀
   have hw₀'c : (integralSingularChains Z).d 1 0 w₀' = 0 :=
@@ -316,9 +335,9 @@ theorem CarriesFirstHomologyOnto.of_mayerVietoris {P Z A B T : Set Y}
     apply integralSingularChainInclusion_injective 1 Z
     exact (integralSingularChainMap_boundary 1 (singularSubspaceInclusion Z) b₁').trans
       (hb₁d.trans hw₀'.symm)
-  have hAZ : IsOpen (subspaceIntersection A Z) := hA.preimage continuous_subtype_val
-  have hBZ : IsOpen (subspaceIntersection B Z) := hB.preimage continuous_subtype_val
-  have hcov : subspaceIntersection A Z ∪ subspaceIntersection B Z = univ := by
+  have hAZ : IsOpen (Set.subspaceIntersection A Z) := hA.preimage continuous_subtype_val
+  have hBZ : IsOpen (Set.subspaceIntersection B Z) := hB.preimage continuous_subtype_val
+  have hcov : Set.subspaceIntersection A Z ∪ Set.subspaceIntersection B Z = univ := by
     apply eq_univ_of_forall
     intro x
     exact hZAB x.property

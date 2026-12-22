@@ -10,6 +10,9 @@ Authors: Zichen Wang, ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
+/- Source: https://github.com/openai/math -/
+/- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/GappedSeparation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+
 module
 
 public import Mathlib.Data.Set.Pairwise.Basic
@@ -104,5 +107,11 @@ namespace Set
 /-- Two real sets are `δ`-separated if every cross-distance is at least `δ`. -/
 @[expose] def SeparatedBy (δ : ℝ) (I J : Set ℝ) : Prop :=
   ∀ ⦃x : ℝ⦄, x ∈ I → ∀ ⦃y : ℝ⦄, y ∈ J → δ ≤ |x - y|
+
+/-- A lower bound on cross-distances is symmetric in the two sets. -/
+theorem SeparatedBy.symm {δ : ℝ} {S T : Set ℝ} (h : SeparatedBy δ S T) :
+    SeparatedBy δ T S := by
+  intro x hx y hy
+  simpa only [abs_sub_comm] using h hy hx
 
 end Set

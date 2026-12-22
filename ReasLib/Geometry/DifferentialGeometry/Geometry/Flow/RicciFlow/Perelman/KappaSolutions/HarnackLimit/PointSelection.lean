@@ -30,14 +30,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance harnackSelectionTopology : TopologicalSpace F.M := F.topology
-local instance harnackSelectionCharted : ChartedSpace H F.M := F.charted
-local instance harnackSelectionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance harnackSelectionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance harnackSelectionSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance harnackSelectionT2 : T2Space F.M := F.t2
-local instance harnackSelectionTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ}
 
@@ -48,7 +46,6 @@ abbrev terminalCurvatureNormalizedFlowSeq (hK : KLim kappa F)
   term i := curvatureNormalizedFlow F hK.carrier_eq hK.regular_eq
     0 (F.S.scalar 0 (x i)) (hQ i)
     (by simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0)) (x i)
-
 
 theorem terminalCurvatureNormalizedFlowSeq_metric (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) :
@@ -71,7 +68,6 @@ theorem terminalCurvatureNormalizedFlowSeq_atZero_eq (hK : KLim kappa F)
     SolutionOn.family, parabolicSolution, parabolicFamily]
   simp only [parabolicTime_zero, Real.sq_sqrt (hQ i).le]
 
-
 theorem terminalCurvatureNormalizedFlowSeq_scalar (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (s : ℝ) (z : F.M) :
     ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).S.scalar s z =
@@ -79,7 +75,6 @@ theorem terminalCurvatureNormalizedFlowSeq_scalar (hK : KLim kappa F)
   change (curvatureNormalizedSolution F.S 0 (F.S.scalar 0 (x i)) (hQ i) _).scalar s z = _
   rw [curvatureNormalizedSolution_scalar]
   simp only [parabolicTime, zero_add]
-
 
 theorem terminalCurvatureNormalizedFlowSeq_scalar_base (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) :
@@ -89,7 +84,6 @@ theorem terminalCurvatureNormalizedFlowSeq_scalar_base (hK : KLim kappa F)
   rw [terminalCurvatureNormalizedFlowSeq_scalar, zero_div]
   exact inv_mul_cancel₀ (hQ i).ne'
 
-
 theorem terminalCurvatureNormalizedFlowSeq_dist (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) (y z : F.M) :
     (@riemannianEDistOf E _ _ H _ I F.M F.topology F.charted F.smooth
@@ -98,7 +92,6 @@ theorem terminalCurvatureNormalizedFlowSeq_dist (hK : KLim kappa F)
         (riemannianEDistOf (I := I) (F.S.base.metric 0) y z).toReal := by
   rw [terminalCurvatureNormalizedFlowSeq_metric, edistOf_scale,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
-
 
 theorem terminalCurvatureNormalizedFlowSeq_complete (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
@@ -115,12 +108,10 @@ theorem terminalCurvatureNormalizedFlowSeq_complete (hK : KLim kappa F)
     (hQ i) (by simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))
     s hcomplete).complete
 
-
 theorem terminalCurvatureNormalizedFlowSeq_connected (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) :
     @ConnectedSpace ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).M
       ((terminalCurvatureNormalizedFlowSeq F hK x hQ).term i).topology := hK.connected
-
 
 theorem terminalCurvatureNormalizedFlowSeq_noncollapsed (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ) :
@@ -130,7 +121,6 @@ theorem terminalCurvatureNormalizedFlowSeq_noncollapsed (hK : KLim kappa F)
     0 (F.S.scalar 0 (x i)) (hQ i)
     (by simpa only [hK.carrier_eq, Set.mem_Iic] using (le_rfl : (0 : ℝ) ≤ 0))
     kappa hK.noncollapsed
-
 
 theorem terminalCurvatureNormalizedFlowSeq_nonnegativeCurvatureOperator (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)

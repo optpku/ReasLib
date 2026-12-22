@@ -111,10 +111,13 @@ lemma Data.atPlaces_conj_mem_mirabolic {j} (k : D.columnLevel j) :
 
 lemma Data.mem_ramified_of_mem_ramifiedColumns {φ} (r : φ ∈ D.ramifiedColumns) :
   φ.1 ∈ l.ramified (D.nonInducedRep 0) := fun w ↦ by
-  obtain a | a := (D.isSplitLevel_piPlaces.4 _).1 (IsSplitLevel.natCast_mem _ w.2) <;> peel
-    exists_embedGL_scalar_eq_scalarFin (n := D.X 0) w ((D.exists_centralGen ⟨_,
-    a⟩).choose_spec.1.imp_right (by aesop)) <;> exact (D.exists_eq_sub_centralGen ⟨_, a⟩ r).imp' (↑)
-    (by simp_all [conjEmbedGL, ← (commute_scalarFin _).eq, centralGen])
+  obtain a | a := (D.isSplitLevel_piPlaces.4 _).1 (IsSplitLevel.natCast_mem _ w.2)
+  all_goals
+    refine (exists_embedGL_scalar_eq_scalarFin (n := D.X 0) w
+      ((D.exists_centralGen ⟨_, a⟩).choose_spec.1.imp_right (by aesop))).imp
+      fun _ ↦ .imp_right fun _ ↦ ?_
+    exact (D.exists_eq_sub_centralGen ⟨_, a⟩ r).imp' (↑)
+      (by simp_all [conjEmbedGL, ← (commute_scalarFin _).eq, centralGen])
 
 /-- The operator F = `IsSplitLevel.fourierOp` of the representation `Data.nonInducedRep` on smooth
 forms of stage 0 sends columns to columns. -/

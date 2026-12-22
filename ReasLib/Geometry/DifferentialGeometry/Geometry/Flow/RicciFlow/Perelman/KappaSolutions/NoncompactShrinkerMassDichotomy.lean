@@ -24,11 +24,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
-local instance massDichotomyTopology : TopologicalSpace L.M := L.topology
-local instance massDichotomyCharted : ChartedSpace H L.M := L.charted
-local instance massDichotomySmooth : IsManifold I ∞ L.M := L.smooth
-local instance massDichotomyT2 : T2Space L.M := L.t2
-local instance massDichotomySigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] in
 private theorem finrank_eq_three_of_isometryModels

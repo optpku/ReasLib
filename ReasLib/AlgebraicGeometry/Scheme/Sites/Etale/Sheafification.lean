@@ -123,7 +123,7 @@ instance forget_continuous (T : Scheme.{u}) :
   change F.IsContinuous (F.restrictedTopology (Scheme.etaleTopology.over T))
     (Scheme.etaleTopology.over T)
   -- The forgetful functor preserves finite limits, so it is representably flat.
-  letI : RepresentablyFlat F := flat_of_preservesFiniteLimits F
+  let : RepresentablyFlat F := flat_of_preservesFiniteLimits F
   exact Functor.isContinuous_iff_coverPreserving.mpr (F.coverPreserving_restrictedTopology _)
 
 /-- The genuine inclusion of étale covering sieves among fppf covering sieves. -/

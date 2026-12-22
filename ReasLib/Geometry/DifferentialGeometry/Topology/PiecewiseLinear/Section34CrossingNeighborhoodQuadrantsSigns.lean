@@ -59,7 +59,7 @@ private theorem signs_of_frontier_reading
       · exact interior_subset (hpos ⟨p, ⟨hp, h⟩, rfl⟩)
       · exact hX.frontier_subset ((hzero p hp).mpr h.symm)
 
-private theorem horizontal_spokes_iff {p : ℝ × ℝ} (hp : p ∈ spliceSquare) :
+private theorem horizontal_spokes_iff {p : ℝ × ℝ} (hp : p ∈ Set.symmetricUnitSquare) :
     p ∈ segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 0) ∪
       segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 2) ↔ p.2 = 0 := by
   constructor
@@ -76,7 +76,7 @@ private theorem horizontal_spokes_iff {p : ℝ × ℝ} (hp : p ∈ spliceSquare)
       · simp [fourSpokeModelLeaf]
       · simpa [fourSpokeModelLeaf]
 
-private theorem vertical_spokes_iff {p : ℝ × ℝ} (hp : p ∈ spliceSquare) :
+private theorem vertical_spokes_iff {p : ℝ × ℝ} (hp : p ∈ Set.symmetricUnitSquare) :
     p ∈ segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 1) ∪
       segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf 3) ↔ p.1 = 0 := by
   constructor
@@ -96,8 +96,8 @@ private theorem vertical_spokes_iff {p : ℝ × ℝ} (hp : p ∈ spliceSquare) :
 theorem IsCylindricalDiagram.crossing_neighborhood_sign_readings
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C X Y : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y)
     (hpages : ∀ i : Fin 4, f '' section34MarkedRibbon i = C ∩

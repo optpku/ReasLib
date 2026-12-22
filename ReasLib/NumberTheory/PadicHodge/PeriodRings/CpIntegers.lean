@@ -108,7 +108,7 @@ instance : IsIsometricSMul (Gp p) ℂ_[p] := ⟨(isometry_smul _ · |>.completio
 
 /-- The action of `Gp p` on `ℂ_p` is continuous. -/
 instance : ContinuousSMul (Gp p) ℂ_[p] := ⟨continuous_prod_of_dense_continuous_lipschitzWith' _ 1
-    denseRange_coe (isometry_smul _ · |>.lipschitz) (by
+    denseRange_coe (isometry_smul _ · |>.lipschitzWith) (by
   simpa using! (isLocallyConstant_smul · |>.comp coe' |>.continuous))⟩
 
 noncomputable instance completionAction : MulSemiringAction (Gp p) ℂ_[p] :=

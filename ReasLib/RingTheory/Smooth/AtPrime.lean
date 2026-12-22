@@ -48,11 +48,11 @@ theorem iff_exists_away (q : PrimeSpectrum S) :
   · rintro ⟨g, hg, hSmooth⟩
     refine ⟨g, hg, ?_⟩
     rw [← RingHom.smooth_algebraMap]
-    convert hSmooth using 1 <;> ext <;> rfl
+    convert hSmooth using 1
   · rintro ⟨g, hg, hSmooth⟩
     refine ⟨g, hg, ?_⟩
     rw [← RingHom.smooth_algebraMap] at hSmooth
-    convert hSmooth using 1 <;> ext <;> rfl
+    convert hSmooth using 1
 
 /-- For a finitely presented algebra, Stacks-style smoothness at a prime agrees with mathlib's
 canonical `IsSmoothAt` predicate. -/
@@ -64,7 +64,7 @@ theorem iff_isSmoothAt [FinitePresentation R S] (q : PrimeSpectrum S) :
     change q ∈ smoothLocus R S
     exact (basicOpen_subset_smoothLocus_iff_smooth.mpr hSmooth) (by simpa using hg)
   · intro hSmooth
-    letI : IsSmoothAt R q.asIdeal := hSmooth
+    let : IsSmoothAt R q.asIdeal := hSmooth
     exact IsSmoothAt.exists_notMem_smooth R q.asIdeal
 
 end SmoothAtPrime

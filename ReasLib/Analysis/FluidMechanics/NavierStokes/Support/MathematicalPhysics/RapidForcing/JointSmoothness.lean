@@ -43,7 +43,7 @@ noncomputable def stepVelocity (M : Machine) (w : M.Input) (n : ℕ) : Field Spa
       (t - 1 - (n : ℝ)) x
 
 noncomputable def loadingVelocity (M : Machine) (w : M.Input) : Field Space :=
-  movingCurl (fun s => θ s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0) 1
+  movingCurl (fun s => OAI.transitionClock s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0) 1
 
 lemma stepVelocity_smooth (M : Machine) (w : M.Input) (n : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry (stepVelocity M w n)) := by
@@ -52,7 +52,7 @@ lemma stepVelocity_smooth (M : Machine) (w : M.Input) (n : ℕ) :
   intro m _
   have hc : ContDiff ℝ (⊤ : ℕ∞) (addressPath M (M.scaleData w) n m) := by
     unfold addressPath
-    exact contDiff_const.add (theta_smooth.smul contDiff_const)
+    exact contDiff_const.add (OAI.transitionClock.smooth.smul contDiff_const)
   have hsh : ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × Space => (p.1 - 1 - (n : ℝ), p.2)) := by
     fun_prop
   simpa only [Function.comp_def, Function.uncurry] using
@@ -60,7 +60,7 @@ lemma stepVelocity_smooth (M : Machine) (w : M.Input) (n : ℕ) :
 
 lemma loadingVelocity_smooth (M : Machine) (w : M.Input) :
     ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry (loadingVelocity M w)) :=
-  movingCurl_joint_smooth (theta_smooth.smul contDiff_const) 1
+  movingCurl_joint_smooth (OAI.transitionClock.smooth.smul contDiff_const) 1
 
 lemma stepVelocity_left_collar (M : Machine) (w : M.Input) (n : ℕ) {t : ℝ}
     (ht : t < 1 + (n : ℝ) + 1 / 4) : stepVelocity M w n t = 0 := by
@@ -83,7 +83,7 @@ lemma loadingVelocity_right_collar (M : Machine) (w : M.Input) {t : ℝ}
   have h := movingCurl_right_collar 0
     (vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0) 1 ht
   funext x
-  change movingCurl (fun s => θ s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0)
+  change movingCurl (fun s => OAI.transitionClock s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0)
     1 t x = 0
   simpa only [zero_add] using congrFun h x
 

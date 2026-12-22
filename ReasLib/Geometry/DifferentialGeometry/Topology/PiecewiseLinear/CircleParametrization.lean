@@ -22,26 +22,10 @@ theorem vertex_mem_stdSimplexBoundary_two (i j : Fin 3) (hij : i ≠ j) :
   · simp
   · simp [hij]
 
-theorem exists_ne_mem_of_isPLSphere_one {S : Set E} (hS : IsPLSphere 1 S) :
-    ∃ p ∈ S, ∃ q ∈ S, p ≠ q := by
-  obtain ⟨f, hbij, -, -⟩ := hS
-  have h0 : (Pi.single (0 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    vertex_mem_stdSimplexBoundary_two 0 1 (by decide)
-  have h1 : (Pi.single (1 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    vertex_mem_stdSimplexBoundary_two 1 0 (by decide)
-  refine ⟨f _, hbij.mapsTo h0, f _, hbij.mapsTo h1, fun hcontra => ?_⟩
-  have := hbij.injOn h0 h1 hcontra
-  have hne : (Pi.single (0 : Fin 3) (1 : ℝ) : Fin 3 → ℝ) ≠
-      (Pi.single (1 : Fin 3) (1 : ℝ) : Fin 3 → ℝ) := by
-    intro h
-    have hc := congrFun h 0
-    simp at hc
-  exact hne this
-
 theorem nonempty_homeomorph_loopCircle_of_isPLSphere_one [FiniteDimensional ℝ E]
     {S : Set E} (hS : IsPLSphere 1 S) : Nonempty (loopCircle ≃ₜ S) := by
   classical
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hS
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hS
   obtain ⟨A, B, γ, δ, hγ, hδ, hγ0, hγ1, hδ0, hδ1, hunion, hinter⟩ :=
     exists_arc_decomposition_of_isPLSphere_one hS hp hq hpq
   have hAS : A ⊆ S := by rw [← hunion]; exact subset_union_left

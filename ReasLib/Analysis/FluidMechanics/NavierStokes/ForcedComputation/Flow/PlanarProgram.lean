@@ -148,7 +148,7 @@ def parkingFor (M : Alternating.Machine) (hM : M.WellFormed)
   parkingCenter (geometricBranches M hM).length (branchIndex M hM b)
 
 def Action.primitive {M : Alternating.Machine} {hM : M.WellFormed} (a : Action M hM) : Primitive :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   let r := instruction M hM a.owner
   let p := parkingFor M hM a.owner
   let ε := parkingScale (geometricBranches M hM).length
@@ -164,7 +164,7 @@ def Action.primitive {M : Alternating.Machine} {hM : M.WellFormed} (a : Action M
 
 def phaseRectangle (R S : RationalBox 2) (p : Fin 2 → ℚ)
     (P : RationalBox 2) : Phase → RationalBox 2 :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   fun
   | .extractHorizontal => translationTube R (horizontalCenter R (p 0))
   | .extractVertical => translationTube (recenter R (horizontalCenter R (p 0))) p

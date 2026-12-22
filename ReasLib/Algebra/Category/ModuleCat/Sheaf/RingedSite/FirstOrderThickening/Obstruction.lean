@@ -57,16 +57,16 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable [UnivLE.{max u v, max u v}]
 variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}} (π : 𝒪' ⟶ 𝒪)
 variable [IsFirstOrderThickening π]
-variable [(SheafOfModules.restrictScalars (ringSheafMap π)).IsRightAdjoint]
+variable [(SheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap π)).IsRightAdjoint]
 
 variable (F' G' : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪')
-variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj F' ⟶
-    (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj G')
+variable (φ : (SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj F' ⟶
+    (SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj G')
 
 /-- The 𝒪'-adjoint of φ, as the composite of the unit of ℱ' with i_* φ. -/
 def adjointHom :
     F' ⟶ (restrictionAlong π).obj
-      ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj G') :=
+      ((SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj G') :=
   extendRestrictUnit π F' ≫ (restrictionAlong π).map φ
 
 variable {π}

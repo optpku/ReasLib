@@ -253,7 +253,7 @@ theorem quotientMapByIdeal_kernel_cokernel_annihilated
     | _ y =>
         rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
         exact hRangeQuotient (Submodule.smul_mem_smul ha (Submodule.mem_top))
-  exact (Ideal.pow_le_pow_right (by simpa [two_mul] using Nat.le_add_right n n)).trans
+  exact (Ideal.pow_le_pow_right (by simp [two_mul])).trans
     hcokerQuotient
 
 end Annihilator

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.FinsetPrefix
 public import ReasLib.Optimization.IntegerProgramming.Knapsack
 import Mathlib.Algebra.BigOperators.Fin
 
@@ -32,19 +33,6 @@ open scoped BigOperators
 namespace OrderedKnapsackCover
 
 variable {n : ℕ}
-
-/-- The prefix cover consists of the indices in `Fin n` with natural value less than `t`. -/
-def «prefix»
-    (t : ℕ) : Finset (Fin n) :=
-  Finset.univ.filter fun i ↦ i < t
-
-/-- Membership in `OrderedKnapsackCover.prefix t` means that the index lies among the first `t`
-positions. -/
-@[simp] theorem mem_prefix_iff
-    {t : ℕ}
-    {j : Fin n} :
-    j ∈ OrderedKnapsackCover.prefix t ↔ j < t := by
-  simp [OrderedKnapsackCover.prefix]
 
 /-- The ordered cover weights `a₁, ..., a_t` are the restriction of `weights` along `Fin.castLE
 ht`. -/
@@ -77,7 +65,7 @@ ht`. -/
 theorem prefix_eq_map_castLE
     (t : ℕ)
     (ht : t ≤ n) :
-    OrderedKnapsackCover.prefix (n := n) t =
+    Finset.finPrefix (n := n) t =
       (Finset.univ : Finset (Fin t)).map
         ⟨fun i ↦ i.castLE ht, by
           intro a b hab
@@ -87,20 +75,20 @@ theorem prefix_eq_map_castLE
   constructor
   · intro hj
     rw [Finset.mem_map]
-    refine ⟨⟨j, mem_prefix_iff.mp hj⟩, by simp, ?_⟩
+    refine ⟨⟨j, Finset.mem_finPrefix.mp hj⟩, by simp, ?_⟩
     simp
   · intro hj
     rw [Finset.mem_map] at hj
     rcases hj with ⟨i, -, hij⟩
     subst hij
-    simp [OrderedKnapsackCover.prefix]
+    simp [Finset.finPrefix]
 
 /-- Summing the weights over the prefix cover gives the partial sum `μ_t`. -/
 theorem sum_prefix_eq_prefixSum
     (weights : Fin n → ℕ)
     (t : ℕ)
     (ht : t ≤ n) :
-    (OrderedKnapsackCover.prefix t).sum weights = prefixSum weights t ht t := by
+    (Finset.finPrefix t).sum weights = prefixSum weights t ht t := by
   let g : ℕ → ℕ := fun ℓ ↦
     if hℓ : ℓ < t then weights ⟨ℓ, Nat.lt_of_lt_of_le hℓ ht⟩ else 0
   -- Reindex the prefix cover by the canonical embedding `Fin t ↪ Fin n`.
@@ -188,7 +176,7 @@ def IsSetup
     (μ : ℕ → ℕ)
     (lam : ℕ) : Prop :=
   ∃ t, ∃ ht : t ≤ n,
-    C = OrderedKnapsackCover.prefix t ∧
+    C = Finset.finPrefix t ∧
       HasDescendingWeights weights ht ∧
       (∀ j, 0 < weights j) ∧
       (∀ j, weights j ≤ capacity) ∧
@@ -200,30 +188,21 @@ def IsSetup
 theorem prefix_mono
     {s t : ℕ}
     (hst : s ≤ t) :
-    OrderedKnapsackCover.prefix (n := n) s ⊆ OrderedKnapsackCover.prefix t := by
+    Finset.finPrefix (n := n) s ⊆ Finset.finPrefix t := by
   -- Membership is just the corresponding strict inequality on indices.
   intro i hi
-  exact mem_prefix_iff.mpr
-    (Nat.lt_of_lt_of_le (mem_prefix_iff.mp hi) hst)
-
-/-- The prefix cover `{i | i < t}` has exactly `t` elements when `t ≤ n`. -/
-theorem card_prefix
-    (t : ℕ)
-    (ht : t ≤ n) :
-    (OrderedKnapsackCover.prefix (n := n) t).card = t := by
-  -- Reindex the prefix cover by `Fin t`.
-  rw [prefix_eq_map_castLE (n := n) t ht]
-  simp
+  exact Finset.mem_finPrefix.mpr
+    (Nat.lt_of_lt_of_le (Finset.mem_finPrefix.mp hi) hst)
 
 /-- Filtering the prefix cover by `s ≤ i` removes the shorter prefix
-`OrderedKnapsackCover.prefix s`. -/
+`Finset.finPrefix s`. -/
 theorem prefix_filter_ge_eq_sdiff
     (t s : ℕ) :
-    (OrderedKnapsackCover.prefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) =
-      OrderedKnapsackCover.prefix t \ OrderedKnapsackCover.prefix s := by
-  -- On the prefix cover, `s ≤ i` is equivalent to `i ∉ OrderedKnapsackCover.prefix s`.
+    (Finset.finPrefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ)) =
+      Finset.finPrefix t \ Finset.finPrefix s := by
+  -- On the prefix cover, `s ≤ i` is equivalent to `i ∉ Finset.finPrefix s`.
   ext i
-  simp [mem_prefix_iff]
+  simp [Finset.mem_finPrefix]
 
 /-- The weights on the suffix `{i ∈ C | s ≤ i}` sum to `μ_t - μ_s`. -/
 theorem sum_prefix_suffix
@@ -232,34 +211,34 @@ theorem sum_prefix_suffix
     (ht : t ≤ n)
     (s : ℕ)
     (hst : s ≤ t) :
-    ((OrderedKnapsackCover.prefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))).sum weights =
+    ((Finset.finPrefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))).sum weights =
       prefixSum weights t ht t - prefixSum weights t ht s := by
   -- Rewrite the suffix as a set difference and compare the two prefix sums.
   rw [prefix_filter_ge_eq_sdiff]
-  have hsubset : OrderedKnapsackCover.prefix (n := n) s ⊆ OrderedKnapsackCover.prefix t :=
+  have hsubset : Finset.finPrefix (n := n) s ⊆ Finset.finPrefix t :=
     prefix_mono (n := n) hst
   have hsdiff :
-      (OrderedKnapsackCover.prefix t \ OrderedKnapsackCover.prefix s).sum weights +
-          (OrderedKnapsackCover.prefix s).sum weights =
-        (OrderedKnapsackCover.prefix t).sum weights := by
+      (Finset.finPrefix t \ Finset.finPrefix s).sum weights +
+          (Finset.finPrefix s).sum weights =
+        (Finset.finPrefix t).sum weights := by
     simpa [add_comm, add_left_comm, add_assoc] using
       (Finset.sum_sdiff hsubset (f := weights))
   have hs_sum :
-      (OrderedKnapsackCover.prefix s).sum weights = prefixSum weights t ht s := by
+      (Finset.finPrefix s).sum weights = prefixSum weights t ht s := by
     calc
-      (OrderedKnapsackCover.prefix s).sum weights = prefixSum weights s (Nat.le_trans hst ht) s := by
+      (Finset.finPrefix s).sum weights = prefixSum weights s (Nat.le_trans hst ht) s := by
         rw [sum_prefix_eq_prefixSum]
       _ = prefixSum weights t ht s := by
         rw [prefixSum_cutoff_eq weights (Nat.le_trans hst ht) ht hst]
   have hsdiff' :
-      (OrderedKnapsackCover.prefix t \ OrderedKnapsackCover.prefix s).sum weights +
+      (Finset.finPrefix t \ Finset.finPrefix s).sum weights +
           prefixSum weights t ht s =
         prefixSum weights t ht t := by
     calc
-      (OrderedKnapsackCover.prefix t \ OrderedKnapsackCover.prefix s).sum weights + prefixSum weights t ht s
-          = (OrderedKnapsackCover.prefix t \ OrderedKnapsackCover.prefix s).sum weights +
-              (OrderedKnapsackCover.prefix s).sum weights := by rw [← hs_sum]
-      _ = (OrderedKnapsackCover.prefix t).sum weights := hsdiff
+      (Finset.finPrefix t \ Finset.finPrefix s).sum weights + prefixSum weights t ht s
+          = (Finset.finPrefix t \ Finset.finPrefix s).sum weights +
+              (Finset.finPrefix s).sum weights := by rw [← hs_sum]
+      _ = (Finset.finPrefix t).sum weights := hsdiff
       _ = prefixSum weights t ht t := by rw [sum_prefix_eq_prefixSum]
   exact Nat.eq_sub_of_add_eq hsdiff'
 
@@ -268,11 +247,11 @@ theorem card_prefix_suffix
     (t s : ℕ)
     (ht : t ≤ n)
     (hst : s ≤ t) :
-    ((OrderedKnapsackCover.prefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))).card = t - s := by
+    ((Finset.finPrefix (n := n) t).filter (fun i : Fin n ↦ s ≤ (i : ℕ))).card = t - s := by
   -- Rewrite the suffix as a difference of the two prefix covers and compare cardinalities.
   rw [prefix_filter_ge_eq_sdiff]
   rw [Finset.card_sdiff_of_subset (prefix_mono (n := n) hst)]
-  rw [card_prefix (n := n) t ht, card_prefix (n := n) s (Nat.le_trans hst ht)]
+  rw [Finset.card_finPrefix (n := n) t ht, Finset.card_finPrefix (n := n) s (Nat.le_trans hst ht)]
 
 /-- Evaluating `prefixWeights weights ht` at `i` recovers the corresponding cover
 weight from the first `t` indices. -/
@@ -334,12 +313,12 @@ theorem excess_le_prefixWeight
     (weights : Fin n → ℕ)
     (capacity t : ℕ)
     (ht : t ≤ n)
-    (hC : IsMinimalKnapsackCover weights capacity («prefix» t))
+    (hC : IsMinimalKnapsackCover weights capacity (Finset.finPrefix t))
     (r : Fin t) :
     excess weights capacity t ht ≤ prefixWeights weights ht r := by
-  have hr : r.castLE ht ∈ OrderedKnapsackCover.prefix t := mem_prefix_iff.mpr r.isLt
+  have hr : r.castLE ht ∈ Finset.finPrefix t := Finset.mem_finPrefix.mpr r.isLt
   simpa only [excess_eq, prefixWeights_apply, sum_prefix_eq_prefixSum weights t ht] using
-    IsMinimalKnapsackCover.excess_le_weight weights capacity (OrderedKnapsackCover.prefix t)
+    IsMinimalKnapsackCover.excess_le_weight weights capacity (Finset.finPrefix t)
       hC (r.castLE ht) hr
 
 end OrderedKnapsackCover

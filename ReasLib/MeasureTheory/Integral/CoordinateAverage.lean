@@ -39,12 +39,12 @@ theorem measurePreserving_pi_select {ι : Type*} [Fintype ι]
   let select := fun z : (∀ j, X j) × (∀ j, X j) =>
     fun j => if p j then z.1 j else z.2 j
   have hselect : Measurable select := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj : p j
-    · simp only [select, if_pos hj]
+    · simp only [select, ite_eq_left hj]
       exact measurable_fst.eval
-    · simp only [select, if_neg hj]
+    · simp only [select, ite_eq_right hj]
       exact measurable_snd.eval
   refine ⟨hselect, ?_⟩
   symm
@@ -61,16 +61,16 @@ theorem measurePreserving_pi_select {ι : Type*} [Fintype ι]
       constructor
       · intro j
         by_cases hj : p j
-        · simpa only [if_pos hj] using h j
+        · simpa only [ite_eq_left hj] using h j
         · simp [hj]
       · intro j
         by_cases hj : p j
         · simp [hj]
-        · simpa only [if_neg hj] using h j
+        · simpa only [ite_eq_right hj] using h j
     · intro ⟨hx, hy⟩ j
       by_cases hj : p j
-      · simpa only [if_pos hj] using hx j
-      · simpa only [if_neg hj] using hy j
+      · simpa only [ite_eq_left hj] using hx j
+      · simpa only [ite_eq_right hj] using hy j
   rw [preimage_eq, Measure.prod_prod]
   have factor1 : (Measure.pi μ) (Set.univ.pi (fun j => if p j then s j else Set.univ)) =
       ∏ j : ι, (if p j then μ j (s j) else 1) := by
@@ -78,13 +78,13 @@ theorem measurePreserving_pi_select {ι : Type*} [Fintype ι]
     congr 1 with j
     by_cases hj : p j
     · simp [hj]
-    · simp only [if_neg hj, measure_univ]
+    · simp only [ite_eq_right hj, measure_univ]
   have factor2 : (Measure.pi μ) (Set.univ.pi (fun j => if p j then Set.univ else s j)) =
       ∏ j : ι, (if p j then 1 else μ j (s j)) := by
     rw [Measure.pi_pi]
     congr 1 with j
     by_cases hj : p j
-    · simp only [if_pos hj, measure_univ]
+    · simp only [ite_eq_left hj, measure_univ]
     · simp [hj]
   rw [factor1, factor2]
   rw [← Finset.prod_mul_distrib]
@@ -113,14 +113,14 @@ theorem measurePreserving_pi_update {ι : Type*} [Fintype ι] [DecidableEq ι]
       refine ⟨fun j => ?_, by simpa only [Function.update_self] using h i⟩
       by_cases hj : j = i
       · simp [hj]
-      · simpa only [hj, if_false] using (show x j ∈ s j by
+      · simpa only [hj, ite_false] using (show x j ∈ s j by
           simpa only [Function.update_of_ne hj] using h j)
     · intro ⟨hx, hy⟩ j
       by_cases hj : j = i
       · subst j
         simpa only [Function.update_self] using hy
       · rw [Function.update_of_ne hj]
-        simpa only [hj, if_false] using hx j
+        simpa only [hj, ite_false] using hx j
   rw [hpreimage, Measure.prod_prod, Measure.pi_pi]
   have hfactor (j : ι) :
       μ j (if j = i then Set.univ else s j) =
@@ -244,11 +244,11 @@ lemma condExpFirstK_measurable (k : Fin (n + 1)) (f : (Fin n → Ω) → ℝ)
     (fun j : Fin n => if j.val < k.val then p.1 j else p.2 j) with hφ_def
   -- φ is measurable
   have hφ_meas' : Measurable φ := by
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases h : j.val < k.val
-    · simp only [hφ_def, if_pos h]; exact measurable_fst.eval
-    · simp only [hφ_def, if_neg h]; exact measurable_snd.eval
+    · simp only [hφ_def, ite_eq_left h]; exact measurable_fst.eval
+    · simp only [hφ_def, ite_eq_right h]; exact measurable_snd.eval
   -- f ∘ φ is measurable
   have hcomp_meas : Measurable (f ∘ φ) := hf_meas.comp hφ_meas'
   -- StronglyMeasurable version for the integral result
@@ -359,7 +359,7 @@ theorem condExpFirstK_tower_of_integrable_slice (k : Fin n) (f : (Fin n → Ω) 
   have hG_meas : Measurable (fun p : Ω × (Fin n → Ω) => G p.1 p.2) := by
     simp only [G]
     apply hf_meas.comp
-    apply measurable_pi_lambda
+    apply Measurable.of_eval
     intro j
     by_cases hj_lt : j.val < k.val
     · -- j < k: returns x j (constant)
@@ -389,8 +389,8 @@ theorem condExpFirstK_tower_of_integrable_slice (k : Fin n) (f : (Fin n → Ω) 
         · simp only [hj_lt, ↓reduceIte]
         · simp only [hj_lt, ↓reduceIte]
           by_cases hj_eq : j = k
-          · rw [hj_eq, if_pos rfl, Function.update_self]
-          · simp only [if_neg hj_eq, Function.update_of_ne hj_eq]
+          · rw [hj_eq, ite_eq_left rfl, Function.update_self]
+          · simp only [ite_eq_right hj_eq, Function.update_of_ne hj_eq]
       rw [h_eq]
       -- slice_func is integrable on (Measure.pi μs) by hslice
       have hslice' : Integrable slice_func (Measure.pi μs) := hslice
@@ -847,7 +847,7 @@ lemma memLp_condExpExceptCoord (i : Fin n) (f : (Fin n → Ω) → ℝ) (hf : Me
       -- f = mk f on (Measure.pi μs)-a.e., so f ∘ update = (mk f) ∘ update on ((Measure.pi μs) × μ)-a.e.
       have hae_prod : (fun p : (Fin n → Ω) × Ω => f (Function.update p.1 i p.2)) =ᶠ[ae ((Measure.pi μs).prod (μs i))]
                       (fun p => hf.aestronglyMeasurable.mk f (Function.update p.1 i p.2)) := by
-        have := hmp.quasiMeasurePreserving.ae_eq hae
+        have := hmp.quasiMeasurePreserving.ae_eq_comp hae
         filter_upwards [this] with p hp
         exact hp
       -- By Fubini: for (Measure.pi μs)-a.e. x, the slice functions are μ-a.e. equal
@@ -923,4 +923,3 @@ lemma condExpExceptCoord_idempotent (i : Fin n) (f : (Fin n → Ω) → ℝ) :
   have hprob : (μs i).real Set.univ = 1 := by
     rw [Measure.real, IsProbabilityMeasure.measure_univ, ENNReal.toReal_one]
   rw [hprob, one_smul]
-

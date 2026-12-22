@@ -17,6 +17,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def closedStar (K : Geometry.SimplicialComplex ℝ E) (x : E) : Set E :=
   ⋃ s ∈ {s ∈ K.faces | x ∈ convexHull ℝ (s : Set E)}, convexHull ℝ (s : Set E)
 
+theorem mem_closedStar_self (K : Geometry.SimplicialComplex ℝ E) {v : E} (hv : {v} ∈ K.faces) :
+    v ∈ closedStar K v :=
+  mem_biUnion (x := ({v} : Finset E))
+    ⟨hv, subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v))⟩
+    (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v)))
+
 theorem closedStar_mem_nhdsWithin (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (x : E) :
     closedStar K x ∈ 𝓝[K.space] x := by
   set B : Set E := ⋃ s ∈ {s ∈ K.faces | x ∉ convexHull ℝ (s : Set E)}, convexHull ℝ (s : Set E)

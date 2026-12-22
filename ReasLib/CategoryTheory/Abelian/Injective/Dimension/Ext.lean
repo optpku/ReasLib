@@ -16,8 +16,8 @@ import Mathlib.Tactic.CrossRefAttribute
 /-!
 # Injective Dimension from Ext Vanishing
 
-This file packages fixed-target and uniform degreewise Ext-vanishing criteria
-for strict bounds on injective dimension.
+A uniform Ext-vanishing hypothesis gives a strict bound for every object
+by Mathlib’s fixed-target criterion.
 -/
 
 open CategoryTheory.Abelian
@@ -30,16 +30,6 @@ namespace CategoryTheory.HasInjectiveDimensionLT
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
   [EnoughProjectives C]
 
-/-- If every degree-`p` Ext group with fixed target `A` is subsingleton, then
-`A` has injective dimension strictly less than `p`.
-
-The `[EnoughProjectives C]` hypothesis is essential: it supplies the dimension-shifting
-step used by the canonical mathlib criterion `hasInjectiveDimensionLT_of_enoughProjectives`. -/
-theorem of_ext_vanishing
-    (A : C) (p : ℕ) (hExt : ∀ B : C, Subsingleton (Ext B A p)) :
-    HasInjectiveDimensionLT A p :=
-  hasInjectiveDimensionLT_of_enoughProjectives A p hExt
-
 /-- Lemma 13.27.8 (Stacks `0EWW`): uniform vanishing of degree-`p` Ext groups
 gives injective dimension strictly less than `p` for every target object.
 
@@ -48,6 +38,6 @@ As in the fixed-target form, enough projectives are required for dimension shift
 theorem of_uniform_ext
     (p : ℕ) (hExt : ∀ A B : C, Subsingleton (Ext B A p)) (A : C) :
     HasInjectiveDimensionLT A p :=
-  of_ext_vanishing A p (fun B ↦ hExt A B)
+  hasInjectiveDimensionLT_of_enoughProjectives A p (fun B ↦ hExt A B)
 
 end CategoryTheory.HasInjectiveDimensionLT

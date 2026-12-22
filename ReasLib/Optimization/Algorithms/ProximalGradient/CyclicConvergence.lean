@@ -78,7 +78,7 @@ lemma cbpg_cluster_point_mem_effective_domain
     intro z
     exact
       EReal.continuousAt_add
-        (.inr ((separableSum_proper g hproblem.block_g_proper).ne_bot z))
+        (.inr ((separableSum_proper g (hf_proper := hproblem.block_g_proper)).ne_bot z))
         (.inl (hproblem.f_ne_bot z))
   have hanti : Antitone (fun k ↦ F (outer k)) := by
     -- The one-step monotonicity owner upgrades to an antitone objective sequence.
@@ -417,8 +417,7 @@ lemma coordinate_residual_tendsto_zero_of_pilp_residual_tendsto_zero
         (fun n ↦ core.gradient_mapping Lmin i (outer (ψ n)))
         Filter.atTop
         (nhds 0) := by
-  intro outer core Lmin
-  intro i
+  intro outer core Lmin i
   have hsubseq :
       Filter.Tendsto
         (fun n ↦ (WithLp.toLp 2 (fun j ↦ core.gradient_mapping Lmin j (outer (ψ n))) :

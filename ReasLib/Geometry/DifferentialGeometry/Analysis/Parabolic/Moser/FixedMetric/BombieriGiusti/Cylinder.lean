@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Data.Real.InvSucc
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_smul_self)
@@ -21,48 +22,11 @@ open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-def bombieriGiustiInvScale (k : ℕ) : ℝ :=
-  1 / (k + 1 : ℝ)
-
-@[simp]
-theorem bombieriGiustiInvScale_zero :
-    bombieriGiustiInvScale 0 = 1 := by
-  norm_num [bombieriGiustiInvScale]
-
-theorem bombieriGiustiInvScale_pos (k : ℕ) :
-    0 < bombieriGiustiInvScale k := by
-  exact div_pos one_pos (by positivity)
-
-theorem bombieriGiustiInvScale_le_one (k : ℕ) :
-    bombieriGiustiInvScale k ≤ 1 := by
-  unfold bombieriGiustiInvScale
-  apply (div_le_one (by positivity)).2
-  norm_num
-
-theorem bombieriGiustiInvScale_succ_lt (k : ℕ) :
-    bombieriGiustiInvScale (k + 1) < bombieriGiustiInvScale k := by
-  unfold bombieriGiustiInvScale
-  apply one_div_lt_one_div_of_lt
-  · positivity
-  · norm_num
-
-theorem bombieriGiustiInvScale_sub_succ (k : ℕ) :
-    bombieriGiustiInvScale k - bombieriGiustiInvScale (k + 1) =
-      1 / ((k + 1 : ℝ) * (k + 2 : ℝ)) := by
-  unfold bombieriGiustiInvScale
-  field_simp
-  push_cast
-  ring
-
-theorem bombieriGiustiInvScale_strictAnti :
-    StrictAnti bombieriGiustiInvScale := by
-  exact strictAnti_nat_of_succ_lt bombieriGiustiInvScale_succ_lt
-
 def bombieriGiustiDescendingLevel (lower upper : ℝ) (k : ℕ) : ℝ :=
-  lower + (upper - lower) * bombieriGiustiInvScale k
+  lower + (upper - lower) * Real.invSucc k
 
 def bombieriGiustiIncreasingLevel (lower upper : ℝ) (k : ℕ) : ℝ :=
-  upper - (upper - lower) * bombieriGiustiInvScale k
+  upper - (upper - lower) * Real.invSucc k
 
 @[simp]
 theorem bombieriGiustiDescendingLevel_zero (lower upper : ℝ) :
@@ -81,7 +45,7 @@ theorem bombieriGiustiDescendingLevel_strictAnti
   intro k
   unfold bombieriGiustiDescendingLevel
   simpa only [add_comm] using add_lt_add_left
-    (mul_lt_mul_of_pos_left (bombieriGiustiInvScale_succ_lt k)
+    (mul_lt_mul_of_pos_left (Real.invSucc_succ_lt k)
       (sub_pos.mpr hlowerUpper)) lower
 
 theorem bombieriGiustiIncreasingLevel_strictMono
@@ -91,7 +55,7 @@ theorem bombieriGiustiIncreasingLevel_strictMono
   intro k
   unfold bombieriGiustiIncreasingLevel
   exact sub_lt_sub_left
-    (mul_lt_mul_of_pos_left (bombieriGiustiInvScale_succ_lt k)
+    (mul_lt_mul_of_pos_left (Real.invSucc_succ_lt k)
       (sub_pos.mpr hlowerUpper)) upper
 
 theorem bombieriGiustiDescendingLevel_gt
@@ -99,12 +63,12 @@ theorem bombieriGiustiDescendingLevel_gt
     lower < bombieriGiustiDescendingLevel lower upper k := by
   unfold bombieriGiustiDescendingLevel
   exact lt_add_of_pos_right lower
-    (mul_pos (sub_pos.mpr hlowerUpper) (bombieriGiustiInvScale_pos k))
+    (mul_pos (sub_pos.mpr hlowerUpper) (Real.invSucc_pos k))
 
 theorem bombieriGiustiDescendingLevel_le
     {lower upper : ℝ} (hlowerUpper : lower < upper) (k : ℕ) :
     bombieriGiustiDescendingLevel lower upper k ≤ upper := by
-  have hmul := mul_le_mul_of_nonneg_left (bombieriGiustiInvScale_le_one k)
+  have hmul := mul_le_mul_of_nonneg_left (Real.invSucc_le_one k)
     (sub_pos.mpr hlowerUpper).le
   unfold bombieriGiustiDescendingLevel
   linarith
@@ -112,7 +76,7 @@ theorem bombieriGiustiDescendingLevel_le
 theorem bombieriGiustiIncreasingLevel_ge
     {lower upper : ℝ} (hlowerUpper : lower < upper) (k : ℕ) :
     lower ≤ bombieriGiustiIncreasingLevel lower upper k := by
-  have hmul := mul_le_mul_of_nonneg_left (bombieriGiustiInvScale_le_one k)
+  have hmul := mul_le_mul_of_nonneg_left (Real.invSucc_le_one k)
     (sub_pos.mpr hlowerUpper).le
   unfold bombieriGiustiIncreasingLevel
   linarith
@@ -122,7 +86,7 @@ theorem bombieriGiustiIncreasingLevel_lt
     bombieriGiustiIncreasingLevel lower upper k < upper := by
   unfold bombieriGiustiIncreasingLevel
   exact sub_lt_self upper
-    (mul_pos (sub_pos.mpr hlowerUpper) (bombieriGiustiInvScale_pos k))
+    (mul_pos (sub_pos.mpr hlowerUpper) (Real.invSucc_pos k))
 
 theorem bombieriGiustiDescendingLevel_sub_succ
     (lower upper : ℝ) (k : ℕ) :
@@ -132,10 +96,10 @@ theorem bombieriGiustiDescendingLevel_sub_succ
   rw [show bombieriGiustiDescendingLevel lower upper k -
       bombieriGiustiDescendingLevel lower upper (k + 1) =
         (upper - lower) *
-          (bombieriGiustiInvScale k - bombieriGiustiInvScale (k + 1)) by
+          (Real.invSucc k - Real.invSucc (k + 1)) by
     unfold bombieriGiustiDescendingLevel
     ring,
-    bombieriGiustiInvScale_sub_succ]
+    Real.invSucc_sub_succ]
   ring
 
 theorem bombieriGiustiIncreasingLevel_succ_sub
@@ -146,10 +110,10 @@ theorem bombieriGiustiIncreasingLevel_succ_sub
   rw [show bombieriGiustiIncreasingLevel lower upper (k + 1) -
       bombieriGiustiIncreasingLevel lower upper k =
         (upper - lower) *
-          (bombieriGiustiInvScale k - bombieriGiustiInvScale (k + 1)) by
+          (Real.invSucc k - Real.invSucc (k + 1)) by
     unfold bombieriGiustiIncreasingLevel
     ring,
-    bombieriGiustiInvScale_sub_succ]
+    Real.invSucc_sub_succ]
   ring
 
 theorem bombieriGiustiDescendingLevel_sub_succ_inv

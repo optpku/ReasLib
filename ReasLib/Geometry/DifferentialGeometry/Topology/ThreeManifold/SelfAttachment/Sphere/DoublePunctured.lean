@@ -19,8 +19,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def stereographicSmallBallChart (P : S3) : BallChart 3 (𝓡 3) S3 :=
   (SphereUnitFilling.sphereBallChart P).scale (1 / 4) (by norm_num) (by norm_num)

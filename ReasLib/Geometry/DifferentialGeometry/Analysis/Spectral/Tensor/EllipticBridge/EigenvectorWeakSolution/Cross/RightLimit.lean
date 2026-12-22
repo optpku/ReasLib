@@ -19,9 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
@@ -55,14 +53,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -112,7 +102,7 @@ private lemma gradFun_eq_gramInv_sum
         mvfderiv (I := I) (ζ : M → ℝ) x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) := by
-    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, mvfderiv_apply_scalar]
+    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, Geometry.Operator.mvfderiv_apply_scalar]
     exact inner_gradFun (I := I) g (ζ : M → ℝ) x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))
@@ -598,7 +588,7 @@ theorem tensorCovDerivCrossRight_integral_eq_chartPull
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
                   (w : TensorL2 r s g) α P :
@@ -636,7 +626,7 @@ theorem tensorL2_eigenvectorSmoothApprox_tendsto
 def crossRightLimitComponent
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : CompIdx E r s) :
+    (α : M) (P : TensorCompIdx (E := E) r s) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   tensorL2ChartComponentCutoff (I := I) (M := M) g r s
     (TensorH1ComplToTensorL2 (I := I) (M := M) g r s
@@ -646,7 +636,7 @@ def crossRightLimitComponent
 theorem crossRightComponent_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : CompIdx E r s) :
+    (α : M) (P : TensorCompIdx (E := E) r s) :
     Filter.Tendsto
       (fun n => tensorL2ChartComponentCutoff (I := I) (M := M) g r s
         (((eigenvectorSmoothApprox (I := I) (M := M)

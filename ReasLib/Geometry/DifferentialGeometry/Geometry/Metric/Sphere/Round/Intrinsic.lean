@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatC
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle Manifold Set Metric Module
@@ -29,15 +28,6 @@ private instance sphereModel_neZero :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
   rw [finrank_euclideanSpace_fin]
   infer_instance
-
-omit [FiniteDimensional ℝ E] [NeZero n] in
-theorem dIncl_orth (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
-    ⟪(p : E), dIncl (n := n) p v⟫ = 0 := by
-  rw [real_inner_comm]
-  apply Submodule.inner_left_of_mem_orthogonal
-    (Submodule.mem_span_singleton_self (p : E))
-  rw [← range_mvfderiv_subtypeVal (n := n) p]
-  exact ⟨v, rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

@@ -966,7 +966,7 @@ lemma integral_sq_expMeasure {θ : ℝ} (hθ : 0 < θ) :
     integral_const_mul, Real.integral_rpow_mul_exp_neg_mul_Ioi (a := 3) (r := θ)
       (by norm_num) hθ]
   rw [hGammaThree, Real.rpow_ofNat (1 / θ) 3, one_div, inv_pow]
-  field_simp [hθ.ne'] <;> ring
+  field_simp [hθ.ne']
 
 /-- For positive rate `θ`, the identity function is square-integrable under `expMeasure θ`. -/
 lemma memLp_two_id_expMeasure {θ : ℝ} (hθ : 0 < θ) :
@@ -990,7 +990,8 @@ theorem expMeasure_mean_variance (θ : ℝ) (hθ : 0 < θ) :
     simpa [Pi.pow_apply] using
       (@variance_eq_sub ℝ _ (expMeasure θ) (isProbabilityMeasure_expMeasure hθ) id (memLp_two_id_expMeasure hθ))
   rw [hVariance, integral_sq_expMeasure hθ, integral_id_expMeasure hθ]
-  field_simp [hθ.ne'] <;> ring
+  field_simp [hθ.ne']
+  ring
 
 /-- Every singleton has zero mass under the exponential measure, which is given by a
 Lebesgue density for every real rate. -/
@@ -1027,7 +1028,7 @@ lemma expProd_gapBoundary_eq_zero
   change ((expMeasure a).prod (expMeasure b))
       {q : ℝ × ℝ | (p, q) ∈ {q : P × (ℝ × ℝ) | q.2.1 = g q.1}} = 0
   rw [hsection, Measure.prod_prod]
-  simp [expMeasure_singleton_eq_zero]
+  simp
 
 
 section

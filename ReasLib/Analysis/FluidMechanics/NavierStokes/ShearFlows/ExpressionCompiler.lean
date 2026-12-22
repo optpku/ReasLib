@@ -78,7 +78,7 @@ end PeriodicExpr
 namespace FieldExpr
 
 def planeMask (L : ℚ) (R : RationalBox 2) (r : ℚ) : FieldExpr :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   letI := neZeroFour
   .mul (.atom 1 (PeriodicExpr.mask L (R.lower 0-2*r) (R.lower 0-r)
     (R.upper 0+r) (R.upper 0+2*r) (R.centerQ 0)))
@@ -197,8 +197,8 @@ end FieldExpr
 namespace Input
 
 def branchExpr (d : Input) (i : Fin d.instructions.length) : Fin 7 → VelocityExpr :=
-  letI := neZeroTwo
-  letI := neZeroThree
+  letI := Numerals.neZeroTwo
+  letI := Numerals.neZeroThree
   ![(FieldExpr.mul (.const (d.privateHeight i-d.codingHeight)) (d.sourceExpr i)).along 2,
     (FieldExpr.mul (.mul (.const (-(d.instructions.get i).factor)) (d.heightExpr i))
       (d.horizontalExpr i 0)).along 1,

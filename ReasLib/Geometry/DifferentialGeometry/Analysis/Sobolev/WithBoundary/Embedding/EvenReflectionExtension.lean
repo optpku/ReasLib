@@ -355,11 +355,6 @@ lemma evenReflect_eq_self_of_upper {n : ℕ} [NeZero n]
     evenReflect n f y = f y :=
   evenReflect_eq_of_mem_closedHalfSpace f hy
 
-lemma continuous_evenReflect_of_continuous {n : ℕ} [NeZero n]
-    {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : Continuous f) :
-    Continuous (evenReflect n f) :=
-  continuous_evenReflect (n := n) hf
-
 theorem memLp_evenReflect_of_contDiff_hasCompactSupport
     {n : ℕ} [NeZero n]
     {f : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -1319,13 +1314,6 @@ lemma tendsto_evenReflectGrad_shiftDownFun_off_boundary
     simp_rw [h_eq_δ]
     exact tendsto_fderiv_apply_shiftDownE0 hf y i
 
-lemma volume_boundaryHyperplane_eq_zero {n : ℕ} [NeZero n] :
-    volume
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.boundaryHyperplane
-        (d := n) :
-        Set (EuclideanSpace ℝ (Fin n))) = 0 :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.volume_boundaryHyperplane_eq_zero
-
 lemma tendsto_evenReflectGrad_shiftDownFun_ae
     {n : ℕ} [NeZero n]
     {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -1339,7 +1327,7 @@ lemma tendsto_evenReflectGrad_shiftDownFun_ae
       (DifferentialGeometry.Analysis.Sobolev.Euclidean.boundaryHyperplane
         (d := n) :
         Set (EuclideanSpace ℝ (Fin n))) = 0 :=
-    volume_boundaryHyperplane_eq_zero
+    Euclidean.volume_boundaryHyperplane_eq_zero
   have h_outside :
       ∀ y ∈ (DifferentialGeometry.Analysis.Sobolev.Euclidean.boundaryHyperplane
         (d := n) : Set (EuclideanSpace ℝ (Fin n)))ᶜ,

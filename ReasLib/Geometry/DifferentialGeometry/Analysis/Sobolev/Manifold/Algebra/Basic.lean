@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.FirstOrderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Preliminaries
@@ -35,44 +36,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private lemma chartPushed_mul_eq_smoothExtension_mul_chartPushed
-    [T2Space M] [SigmaCompactSpace M]
-    (α : M) {b u v : M → ℝ}
-    (hb_one : ∀ x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
-      I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ), b x = 1)
-    {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-        (fun x => u x * v x) y =
-      smoothExtension (I := I) (M := M) α (fun x => b x * u x) y *
-        chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v y := by
-  classical
-  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
-  have hLHS :
-      chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-        (fun x => u x * v x) y =
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * (u x * v x) := rfl
-  have hRHS1 : smoothExtension (I := I) (M := M) α (fun x => b x * u x) y =
-      b x * u x := by
-    rw [smoothExtension_apply_of_mem_chartTargetEuclid (I := I) (M := M) α
-      (fun x => b x * u x) hy]
-  have hRHS2 : chartPushed (I := I) (M := M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v y =
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-        : C^∞⟮I, M; ℝ⟯) x * v x := rfl
-  rw [hLHS, hRHS1, hRHS2]
-  by_cases hρ : (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-    : C^∞⟮I, M; ℝ⟯) x = 0
-  · rw [hρ]; ring
-  · have hx_support : x ∈ tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU
-        I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-      subset_tsupport _ (Function.mem_support.mpr hρ)
-    have hb_x : b x = 1 := hb_one x hx_support
-    rw [hb_x]; ring
-
 private lemma per_chart_mul_smooth_bound
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞)) (α : M)
@@ -93,19 +56,19 @@ private lemma per_chart_mul_smooth_bound
               (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   obtain ⟨b, hb_smooth, _, hb_one_on_tsupp, hb_support⟩ :=
-    exists_chart_cutoff (I := I) (M := M) α
+    exists_chart_cutoff_M (I := I) (M := M) α
   have hbu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => b x * u x) := hb_smooth.mul hu
   have hbu_support : tsupport (fun x : M => b x * u x) ⊆ (chartAt H α).source := by
     have h_eq : (fun x : M => b x * u x) = (fun x : M => b x • u x) := by funext x; rfl
     rw [h_eq]
     refine (tsupport_smul_subset_left (f := b) (g := u)).trans hb_support
   obtain ⟨Cα, hCα_nn, hCα_bound⟩ :=
-    smoothExtension_first_order_bound (I := I) (M := M) α hbu_smooth hbu_support
-  set η : EuclN → ℝ := smoothExtension (I := I) (M := M) α (fun x : M => b x * u x)
+    smoothExtensionScalar_iteratedFDeriv_bound (I := I) (M := M) α hbu_smooth hbu_support 1
+  set η : EuclN → ℝ := smoothExtensionScalar (I := I) (M := M) α (fun x : M => b x * u x)
     with hη_def
   have hη_smooth : ContDiff ℝ ∞ η := by
     rw [hη_def]
-    exact contDiff_smoothExtension (I := I) (M := M) α hbu_smooth hbu_support
+    exact contDiff_smoothExtensionScalar (I := I) (M := M) α hbu_smooth hbu_support
   have hη_smooth_top : ContDiff ℝ (⊤ : ℕ∞) η := hη_smooth
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -130,7 +93,7 @@ private lemma per_chart_mul_smooth_bound
     refine Filter.Eventually.of_forall (fun y hy => ?_)
     rw [hη_def]
     exact chartPushed_mul_eq_smoothExtension_mul_chartPushed
-      (I := I) (M := M) α (b := b) (u := u) (v := v) hb_one_on_tsupp hy
+      (I := I) (M := M) α (b := b) (φ := u) (u := v) hb_one_on_tsupp hy
   have hv_chartPushed_mem :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 1 p
@@ -435,7 +398,7 @@ private lemma per_chart_bilinear_bound
     have h1 : chartPushed (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
         (fun x => u x * v x) y =
-      smoothExtension (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
         (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x * v x) y := by
       classical
@@ -444,7 +407,7 @@ private lemma per_chart_bilinear_bound
       ring
     have h2 := smoothPushed_mul_leftSmoothFactor_eq_smoothExtension_uv (I := I) (M := M)
       α (b := b) (u := u) (v := v) hb_one_on_tsupp
-    have h2' : smoothExtension (I := I) (M := M) α
+    have h2' : smoothExtensionScalar (I := I) (M := M) α
         (fun x => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x * v x) y = Pu y * Ev y := by
       have hh := congrFun h2 y
@@ -459,7 +422,7 @@ private lemma per_chart_bilinear_bound
     classical
     change chartPushed (I := I) (M := M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y =
-      smoothExtension (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * u x) y
     rw [smoothExtension_apply_of_mem_chartTargetEuclid (I := I) (M := M) α _ hy]
@@ -473,7 +436,7 @@ private lemma per_chart_bilinear_bound
     classical
     change chartPushed (I := I) (M := M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v y =
-      smoothExtension (I := I) (M := M) α
+      smoothExtensionScalar (I := I) (M := M) α
         (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
           : C^∞⟮I, M; ℝ⟯) x * v x) y
     rw [smoothExtension_apply_of_mem_chartTargetEuclid (I := I) (M := M) α _ hy]

@@ -10,7 +10,11 @@ module
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.TotalRightDerived.Homotopy.Naturality
 public import ReasLib.CategoryTheory.Functor.Derived.Composition.Right
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Functor.Derived.Exact
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
@@ -60,4 +64,3 @@ namespace AlgebraicGeometry.AlgebraicSpace.Modules
 variable {S : Scheme.{u}} {X Y V : AlgebraicSpace S}
 
 end AlgebraicGeometry.AlgebraicSpace.Modules
-

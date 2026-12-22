@@ -60,18 +60,6 @@ theorem image_lower_boundary_subset_interior_union
     hsource' hW hS (by rwa [hband]) (by rwa [hface]) (by rwa [hface]) (by rwa [hface])
   rwa [hface, hband] at h
 
-omit [T2Space Y] in
-private theorem frontier_union_of_mem_frontier_of_not_mem
-    {A B : Set Y} (hB : IsClosed B) {x : Y} (hx : x ∈ frontier A) (hxB : x ∉ B) :
-    x ∈ frontier (A ∪ B) := by
-  refine ⟨closure_mono subset_union_left hx.1, ?_⟩
-  intro hint
-  apply hx.2
-  apply mem_interior.mpr
-  refine ⟨interior (A ∪ B) ∩ Bᶜ, ?_, isOpen_interior.inter hB.isOpen_compl, hint, hxB⟩
-  intro y hy
-  exact (interior_subset hy.1).resolve_right hy.2
-
 theorem closed_cylinder_advance
     (A : OpenPartialHomeomorph (X × ℝ) Y) {a b : ℝ} (hab : a < b)
     (hsource : univ ×ˢ Icc a b ⊆ A.source) {W S : Set Y}
@@ -185,8 +173,9 @@ theorem closed_cylinder_advance
       · have hyW : y ∈ frontier W := hfront.symm ▸ Or.inr hyS
         have hyB : y ∉ B := fun hyB => disjoint_left.mp havoid hyS hyB
         simpa only [union_comm W B] using
-          frontier_union_of_mem_frontier_of_not_mem hBclosed hyW hyB
-      · exact frontier_union_of_mem_frontier_of_not_mem hWclosed
+          DifferentialGeometry.Topology.PiecewiseLinear.mem_frontier_union_of_notMem
+            hBclosed hyW hyB
+      · exact DifferentialGeometry.Topology.PiecewiseLinear.mem_frontier_union_of_notMem hWclosed
           (hBfront.symm ▸ Or.inr hyU) (hUout hyU)
   exact ⟨hinter, hreg, hnewfront⟩
 

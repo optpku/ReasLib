@@ -52,7 +52,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
 omit [DecidableEq Idx] in
-private theorem lowered_component_contraction
+protected theorem Internal.lowered_component_contraction
     (G g : SmoothRiemannianMetric I M)
     (frame : Idx → (x : M) → TangentSpace I x) {u : Set M}
     (hframe : IsLocalFrameOn I E 1 frame u) (hu : IsOpen u)
@@ -126,7 +126,7 @@ private theorem component_tower_le_lowered
         contrTail (A y) (B y) := by
     intro y hy
     funext k
-    exact lowered_component_contraction G g frame hf e.open_baseSet hy k
+    exact Internal.lowered_component_contraction G g frame hf e.open_baseSet hy k
   have hnorm : compL2 (iterCovComp (I := I) frame chr
       (fun y => contrTail (A y) (B y)) m x) =
       Real.sqrt (normSq0S G x (3 + m)

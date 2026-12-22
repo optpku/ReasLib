@@ -13,6 +13,7 @@ public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Homology.Bifunctor
 public import Mathlib.CategoryTheory.Limits.Shapes.Countable
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Tensor Products of Cochain Differential Graded Algebras
@@ -43,29 +44,24 @@ namespace Tensor
 
 variable (A : CochainDGAlgebra.{u, v} R) (B : CochainDGAlgebra.{u, w} R)
 
-/-- The ground-ring tensor product of two homogeneous terms in possibly different carrier
-universes. -/
-@[stacks 065W "homogeneous module tensor for the DGA tensor product"]
-abbrev baseTensor (M : ModuleCat.{v₁} R) (N : ModuleCat.{v₂} R) :
-    ModuleCat.{max v₁ v₂} R :=
-  ModuleCat.TensorProduct.obj R M N
+add_to_stacks 065W "homogeneous module tensor for the DGA tensor product" ModuleCat.TensorProduct.obj
 
 /-- Homogeneous DGA multiplication as a morphism out of a module tensor product. -/
 @[stacks 065W "homogeneous multiplication map for the DGA tensor product"]
 abbrev mulHom (C : CochainDGAlgebra.{u, v} R) (p q : ℤ) :
-    baseTensor (R := R) (C.X p) (C.X q) ⟶ C.X (p + q) :=
+    ModuleCat.TensorProduct.obj R (C.X p) (C.X q) ⟶ C.X (p + q) :=
   ModuleCat.TensorProduct.lift R (C.mul p q)
 
 /-- The four-factor shuffle which exchanges the two middle homogeneous factors and inserts the
 Koszul sign. -/
 @[stacks 065W "Koszul shuffle for the DGA tensor product"]
 def koszulShuffle (p q p' q' : ℤ) :
-    baseTensor (R := R)
-        (baseTensor (R := R) (A.X p) (B.X q))
-        (baseTensor (R := R) (A.X p') (B.X q')) ⟶
-      baseTensor (R := R)
-        (baseTensor (R := R) (A.X p) (A.X p'))
-        (baseTensor (R := R) (B.X q) (B.X q')) :=
+    ModuleCat.TensorProduct.obj R
+        (ModuleCat.TensorProduct.obj R (A.X p) (B.X q))
+        (ModuleCat.TensorProduct.obj R (A.X p') (B.X q')) ⟶
+      ModuleCat.TensorProduct.obj R
+        (ModuleCat.TensorProduct.obj R (A.X p) (A.X p'))
+        (ModuleCat.TensorProduct.obj R (B.X q) (B.X q')) :=
   ModuleCat.TensorProduct.koszulShuffle R
     (A.X p) (B.X q) (A.X p') (B.X q') q p'
 

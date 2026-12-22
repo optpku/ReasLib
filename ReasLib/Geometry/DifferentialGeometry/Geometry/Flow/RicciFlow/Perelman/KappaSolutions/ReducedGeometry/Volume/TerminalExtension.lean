@@ -25,15 +25,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalReductionTopology : TopologicalSpace F.M := F.topology
-local instance terminalReductionCharted : ChartedSpace H F.M := F.charted
-local instance terminalReductionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalReductionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance terminalReductionT2 : T2Space F.M := F.t2
-local instance terminalReductionTangentT2 : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
-local instance terminalReductionSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 omit [I.Boundaryless] in
 private theorem exists_terminal_rmNormSq_le

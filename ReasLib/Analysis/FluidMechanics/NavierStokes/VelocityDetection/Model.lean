@@ -4,6 +4,7 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import Mathlib
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 
 namespace OAI
 
@@ -17,10 +18,6 @@ abbrev Coord (n : ℕ) := Fin n → ℝ
 abbrev ScalarField (n : ℕ) := ℝ → Coord n → ℝ
 
 abbrev VectorField (n : ℕ) := ℝ → Coord n → Coord n
-
-theorem neZeroTwo : NeZero 2 := ⟨Nat.succ_ne_zero 1⟩
-
-theorem neZeroThree : NeZero 3 := ⟨Nat.succ_ne_zero 2⟩
 
 theorem neZeroFive : NeZero 5 := ⟨Nat.succ_ne_zero 4⟩
 

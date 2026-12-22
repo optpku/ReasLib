@@ -68,7 +68,7 @@ private theorem exists_circle_cap_bijective
   let _ := spherePuncture_contractible (-v)
   let A : Set (sphere (0 : E) 1) := {v}ᶜ
   let B : Set (sphere (0 : E) 1) := {-v}ᶜ
-  let I := subspaceIntersection A B
+  let I := Set.subspaceIntersection A B
   let V := (ℝ ∙ ((-v : sphere (0 : E) 1) : E))ᗮ
   let e : V ≃ₜ B := (spherePunctureHomeomorph (-v)).symm
   have he0 : e 0 = (⟨v, unitSphere_ne_antipode v⟩ : B) := by
@@ -194,7 +194,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology
 
-private theorem cap_bijective_at_sphere_generator
+theorem integralSphereTopHomologyEquiv_cap_bijective
     (n : ℕ) (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = n + 2) :
     Function.Bijective (fun α : integralSingularCohomology (n + 1) (Metric.sphere (0 : E) 1) =>
@@ -231,7 +231,7 @@ theorem integralSingularCohomologyCapProduct_sphere_bijective_iff
       ((integralSingularCohomologyCapProduct (n + 1) 0 α).toAddMonoidHom)
   have hb : Function.Bijective (fun α => B α ((integralSphereTopHomologyEquiv n E hd).symm 1)) :=
     integralConnectedZeroAugmentationEquiv.bijective.comp
-      (cap_bijective_at_sphere_generator n E hd)
+      (integralSphereTopHomologyEquiv_cap_bijective n E hd)
   have h := additive_pairing_bijective_iff_isUnit B
     (integralSphereTopHomologyEquiv n E hd).toAddEquiv hb c
   exact (Function.Bijective.of_comp_iff' integralConnectedZeroAugmentationEquiv.bijective
@@ -241,19 +241,6 @@ theorem integralSingularCohomologyCapProduct_sphere_bijective_iff
 end DifferentialGeometry.Topology
 
 end
-
-namespace DifferentialGeometry.Topology
-
-theorem integralSphereTopHomologyEquiv_cap_bijective
-    (n : ℕ) (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] (hd : Module.finrank ℝ E = n + 2) :
-    Function.Bijective (fun α : integralSingularCohomology (n + 1) (Metric.sphere (0 : E) 1) =>
-      integralSingularCohomologyCapProduct (n + 1) 0 α
-        ((integralSphereTopHomologyEquiv n E hd).symm 1)) :=
-  (integralSingularCohomologyCapProduct_sphere_bijective_iff n E hd _).mpr
-    (Or.inl ((integralSphereTopHomologyEquiv n E hd).apply_symm_apply 1))
-
-end DifferentialGeometry.Topology
 
 noncomputable section
 

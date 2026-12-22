@@ -45,8 +45,6 @@ section Radial
 variable [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [T2Space M] in
 omit [SigmaCompactSpace M] in
@@ -163,7 +161,6 @@ lemma radialCurve_contMDiffOn_Icc
   unfold radialCurve
   exact (DifferentialGeometry.Geometry.Riemannian.radialCurve_contMDiffAt2
     (I := I) g p x t hnorm).contMDiffWithinAt
-
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma radialC2OnBallIcc
@@ -629,7 +626,6 @@ theorem exists_ode_Ico
   exact ode_Ico_of_Ioo_zero (I := I) g p x w (K := K) (b := b)
     (hJacobian x w hx hw hb) hcurv h0
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 private lemma inner_sq_le_of_sqrt_le
@@ -652,7 +648,6 @@ private lemma inner_sq_le_of_sqrt_le
     _ = K ^ 2 * g.inner q v v := by
       rw [mul_pow, Real.sq_sqrt hv_nn]
 
-
 private def radialCurvTerm
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (t : Real) :
     TangentSpace I (radialCurve (I := I) g p x t) :=
@@ -662,7 +657,6 @@ private def radialCurvTerm
     (radialJacobiField (I := I) g p x w t)
     (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
     (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
-
 
 private def radialCurvTermFlat
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (t : Real) :
@@ -878,29 +872,6 @@ theorem radialCurvTermFlat_normSq_le_card
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem radialSlotProd_basis_le
-    {Idx : Type*} [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {q : M}
-    (basis : Module.Basis Idx Real (TangentSpace I q))
-    (hON : ∀ i j : Idx,
-      g.inner q (basis i) (basis j) = if i = j then (1 : Real) else 0)
-    (J V : TangentSpace I q) (i : Idx) :
-    ∏ a : Fin 4, Real.sqrt (g.inner q
-        ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-          J V V (basis i)) a)
-        ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
-          J V V (basis i)) a)) ≤
-      Real.sqrt (g.inner q J J) * (Real.sqrt (g.inner q V V)) ^ 2 := by
-  have hunit : Real.sqrt (g.inner q (basis i) (basis i)) = 1 := by
-    rw [hON i i]
-    simp
-  rw [Fin.prod_univ_four]
-  simp [DifferentialGeometry.Geometry.Curvature.vec4, hunit, pow_two]
-  ring_nf
-  exact le_rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 private theorem radialSlotBound_basis_le
     {Idx : Type*} [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {q : M}
@@ -917,7 +888,7 @@ private theorem radialSlotBound_basis_le
         ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
           J V V (basis i)) a))) ≤
       R * Jb * Vb ^ 2 := by
-  have hprod := radialSlotProd_basis_le (I := I) g basis hON J V i
+  have hprod := vec4_norm_prod_le_of_orthonormal (I := I) g basis hON J V i
   have hVsq :
       (Real.sqrt (g.inner q V V)) ^ 2 ≤ Vb ^ 2 := by
     have habs :
@@ -991,7 +962,6 @@ theorem radialCurvTermFlat_normSq_le_card_of_bounds
     radialSlotBound_basis_le (I := I) g basis hON R Jb Vb hRnn hJb hVb
       (radialJacobiField (I := I) g p x w t)
       (curveVelocity (I := I) (radialCurve (I := I) g p x) t) hJ hV i
-
 
 private theorem sqrt_le_sqrt_mul_of_sq_le {A C B : Real}
     (hC : 0 ≤ C) (hB : 0 ≤ B) (h : A ≤ C * B ^ 2) :
@@ -1921,7 +1891,6 @@ theorem exists_ode_global
   intro x w hx hw K R Vb b ρ hK hVb hb hxρ hlaunch hKbound hRm hJacobian0
   exact hODE x w hx hw hK hVb hb hxρ hlaunch hKbound
     (fun q _hq => hRm q) hJacobian0
-
 
 end Radial
 

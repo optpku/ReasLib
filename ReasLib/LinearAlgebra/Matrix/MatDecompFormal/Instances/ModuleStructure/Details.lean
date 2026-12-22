@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.RingTheory.Ideal.QuotSpan
 import Mathlib.RingTheory.Ideal.Quotient.Basic
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Smith.Details
 import ReasLib.LinearAlgebra.Matrix.SmithNormalForm.Rectangular
@@ -234,10 +235,6 @@ theorem columnSubmodule_eq_bot_of_not_col
 
 end SmithNormalFormData
 
-/-- The cyclic summand `R / (d)` used in the PID module decomposition. -/
-abbrev PIDCyclicSummand (R : Type v) [CommRing R] (d : R) :=
-  R ⧸ Ideal.span ({d} : Set R)
-
 /-- Free part of rank `freeRank` in the decomposition model. -/
 abbrev PIDModuleFreePart (R : Type v) [CommRing R] (freeRank : Nat) :=
   Fin freeRank → R
@@ -246,7 +243,7 @@ abbrev PIDModuleFreePart (R : Type v) [CommRing R] (freeRank : Nat) :=
 for each zero invariant factor. -/
 abbrev PIDModuleTorsionPart (R : Type v) [CommRing R]
     (torsionData : PIDInvariantFactorData.{u, v} R) :=
-  ∀ i : torsionData.ι, PIDCyclicSummand R (torsionData.invariantFactor i)
+  ∀ i : torsionData.ι, QuotSpan (torsionData.invariantFactor i)
 
 /--
 The free module `R^freeRank` times the finite product `∏ᵢ R/(dᵢ)` of cyclic
@@ -313,7 +310,7 @@ def invariantFactor
 abbrev cyclicSummand
     (_decomp : PIDModuleDecomposition R M freeRank torsionData)
     (i : torsionData.ι) :=
-  PIDCyclicSummand R (torsionData.invariantFactor i)
+  QuotSpan (torsionData.invariantFactor i)
 
 /-- The ordered invariant-factor divisibility chain carried by the decomposition. -/
 theorem invariantFactor_divides_next
@@ -480,15 +477,5 @@ theorem hasPIDModuleStructure_reindex
       have hEq := congrArg (Matrix.reindex er eg) data.equation
       simpa [Matrix.submatrix_mul_equiv, Matrix.mul_assoc] using hEq
   }⟩
-
-/-- Independent equivalences on relations and generators preserve PID presentation structure. -/
-theorem moduleStructure_reindex
-    [Semiring R] {rel' gen' : Type u}
-    [Fintype rel] [DecidableEq rel] [Fintype gen] [DecidableEq gen]
-    [Fintype rel'] [DecidableEq rel'] [Fintype gen'] [DecidableEq gen']
-    (er : rel ≃ rel') (eg : gen ≃ gen') {A : Matrix rel gen R}
-    (hA : HasPIDModuleStructure A) :
-    HasPIDModuleStructure (Matrix.reindex er eg A) :=
-  hasPIDModuleStructure_reindex er eg hA
 
 end MatDecompFormal.Instances

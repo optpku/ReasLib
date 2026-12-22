@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Compo
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 
@@ -27,22 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-noncomputable local instance instNormedAddCommGroupContinuousLinearMapRealIdChristoffelCkBound :
-    NormedAddCommGroup (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance instNormedSpaceRealContinuousLinearMapIdChristoffelCkBound :
-    NormedSpace ℝ (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance instNormedAddCommGroupContinuousLinearMapBilinearChristoffelCkBound :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance instNormedSpaceRealContinuousLinearMapBilinearChristoffelCkBound :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
 
 private theorem exists_iteratedFDeriv_norm_bound_on_compact
     {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

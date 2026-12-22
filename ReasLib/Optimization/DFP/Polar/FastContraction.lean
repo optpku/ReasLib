@@ -723,36 +723,6 @@ theorem exists_uniform_map_zero_contraction (L κ : ℝ) :
             (3 / 4 : ℝ) * fixedNorm u := by
   simpa only [fastError_map_zero] using exists_uniform_leadingCycle_contraction
 
-/-- the proved vanishing scale derivatives
-of a normalized stage give an actual cubic error from its leading stage. -/
-theorem cycleStage_sub_leading_isBigO (L κ : ℝ) (i : Fin 2)
-    (x₀ x : ℝ × ℝ × ℝ) :
-    (fun t : ℝ ↦ Normalized.cycleStage L κ i t x₀ x -
-      Normalized.leadingStage (Normalized.limitAngle i) x) =O[𝓝 0]
-        (fun t : ℝ ↦ t ^ 3) := by
-  have hfirst : iteratedDeriv 1 (fun t ↦ Normalized.cycleStage L κ i t x₀ x) 0 = 0 := by
-    rw [iteratedDeriv_eq_iteratedFDeriv,
-      Normalized.cycleStage_firstIteratedFDeriv_eq_zero]
-    rfl
-  have hsecond : iteratedDeriv 2 (fun t ↦ Normalized.cycleStage L κ i t x₀ x) 0 = 0 := by
-    rw [iteratedDeriv_eq_iteratedFDeriv,
-      Normalized.cycleStage_secondIteratedFDeriv_eq_zero]
-    rfl
-  obtain ⟨q, hq, hformula⟩ :=
-    (Normalized.cycleStage_analyticAt_zero L κ i x₀ x).exists_eq_sum_add_pow_mul 3
-  have hfactor (t : ℝ) :
-      Normalized.cycleStage L κ i t x₀ x -
-        Normalized.leadingStage (Normalized.limitAngle i) x = t ^ 3 • q t := by
-    have hvalue : Normalized.cycleStage L κ i t x₀ x =
-        Normalized.leadingStage (Normalized.limitAngle i) x + t ^ 3 • q t := by
-      simpa [Finset.sum_range_succ, hfirst, hsecond, iteratedDeriv_zero,
-        Normalized.cycleStage_zero] using hformula t
-    rw [hvalue]
-    abel
-  have hbound := (Asymptotics.isBigO_refl (fun t : ℝ ↦ t ^ 3) (𝓝 0)).smul
-    (hq.continuousAt.isBigO_one ℝ)
-  simpa only [hfactor, smul_eq_mul, mul_one] using hbound
-
 /-- The fast error is the coordinatewise displacement from the even-cycle state
 at the parameter encoded by the first coordinate of `x`. -/
 theorem polarFastErrorFormula (x : ℝ × ℝ × ℝ) :

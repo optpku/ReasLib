@@ -40,7 +40,7 @@ abbrev TendstoInMeasureAtEachHorizon (μ : Measure Ω) (H : NNReal → Ω → �
     (N : NNReal → Ω → ℝ) : Prop :=
   ∀ T : NNReal,
     TendstoInMeasure μ
-      (fun n ω ↦ partitionPathwiseItoApproximationUpTo (fun t ↦ H t ω) (X ω) P T n)
+      (fun n ω ↦ leftPartitionSum (fun t ↦ H t ω) (X ω) P T n)
       atTop (N T)
 
 /-- There is one strictly increasing subsequence of rows of the admissible partition sequence
@@ -53,7 +53,7 @@ abbrev HasAEPartitionSubsequence (μ : Measure Ω) (H : NNReal → Ω → ℝ)
     StrictMono φ ∧
       ∀ᵐ ω ∂μ, ∀ T : NNReal,
         Tendsto
-          (fun n ↦ partitionPathwiseItoApproximationUpTo (fun t ↦ H t ω) (X ω) P T (φ n))
+          (fun n ↦ leftPartitionSum (fun t ↦ H t ω) (X ω) P T (φ n))
           atTop (𝓝 (N T ω))
 
 end ProbabilityTheory.PathwiseIto

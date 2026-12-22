@@ -378,9 +378,9 @@ theorem finiteAlphabetSanovRate_hasMinimizerOnFiber {α : Type v} [MeasurableSpa
         finiteAlphabetSanovRate μ v x := by
   classical
   -- Local instance justification (proof-local temporary data): Weak compactness and entropy lower semicontinuity require a discrete alphabet topology.
-  letI : TopologicalSpace α := ⊥
+  let : TopologicalSpace α := ⊥
   -- Local instance justification (proof-local temporary data): The weak-topology results require a discreteness witness for the chosen alphabet topology.
-  letI : DiscreteTopology α := ⟨rfl⟩
+  let : DiscreteTopology α := ⟨rfl⟩
   obtain ⟨ν₀, hν₀x, hν₀ac⟩ :=
     exists_mem_finiteAlphabetMomentFiber_of_mem_supportHull (μ := μ) (v := v) hx
   have hFiberClosed : IsClosed (finiteAlphabetMomentFiber v x) := by
@@ -451,9 +451,9 @@ theorem lowerSemicontinuousOn_finiteAlphabetSanovRateReal_supportHull {α : Type
       (finiteAlphabetSupportHull μ v) := by
   classical
   -- Local instance justification (proof-local temporary data): Weak compactness and entropy lower semicontinuity require a discrete alphabet topology.
-  letI : TopologicalSpace α := ⊥
+  let : TopologicalSpace α := ⊥
   -- Local instance justification (proof-local temporary data): The weak-topology results require a discreteness witness for the chosen alphabet topology.
-  letI : DiscreteTopology α := ⟨rfl⟩
+  let : DiscreteTopology α := ⟨rfl⟩
   rw [lowerSemicontinuousOn_iff_preimage_Iic]
   intro b
   by_cases hb : b < 0

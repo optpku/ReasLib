@@ -37,23 +37,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem pouCutoffMul (α : M) (x : M) (v : ℝ) :
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v =
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
-        (((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-          M → ℝ) x * v) := by
-  classical
-  by_cases hρ : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
-  · rw [hρ, zero_mul, zero_mul]
-  · have hx_support : x ∈ tsupport
-        (fun y : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) :=
-      subset_tsupport _ hρ
-    have hχ : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-        M → ℝ) x = 1 :=
-      chartKernelCutoff_eqOn_one (I := I) (M := M) α hx_support
-    rw [hχ, one_mul]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secComp_coord
     (r s : ℕ) (S : RSTensorSection I M r s) (α : M)

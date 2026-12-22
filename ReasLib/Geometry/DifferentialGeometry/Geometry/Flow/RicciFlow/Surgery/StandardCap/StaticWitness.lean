@@ -27,7 +27,7 @@ private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
 private abbrev Retained (δ : ℝ) := S2 × Ico (0 : ℝ) δ⁻¹
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3) Cap := closedBallChartedSpace transitionEnd_pos
 private local instance : IsManifold (𝓡∂ 3) ∞ Cap := closedBall_isManifold transitionEnd_pos
 private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=

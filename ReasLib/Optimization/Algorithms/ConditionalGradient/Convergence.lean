@@ -107,12 +107,10 @@ lemma ereal_liminf_add_coe_real (u : ℕ → EReal) (c : ℝ) :
   let negcE : EReal := (((-c : ℝ) : EReal))
   have hc_pos :
       Filter.liminf (fun _ : ℕ ↦ cE) Filter.atTop = cE := by
-    simpa [cE] using (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ ↦ cE)
-      Filter.atTop (nhds cE)).liminf_eq
+    simp [cE]
   have hc_neg :
       Filter.liminf (fun _ : ℕ ↦ negcE) Filter.atTop = negcE := by
-    simpa [negcE] using (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ ↦ negcE)
-      Filter.atTop (nhds negcE)).liminf_eq
+    simp [negcE]
   have hc_add_neg : cE + negcE = 0 := by
     dsimp [cE, negcE]
     rw [← EReal.coe_neg, ← EReal.coe_add]
@@ -144,7 +142,7 @@ lemma ereal_liminf_add_coe_real (u : ℕ → EReal) (c : ℝ) :
         Filter.liminf (fun n ↦ u n + cE) Filter.atTop + negcE ≤ Filter.liminf u Filter.atTop :=
           hshift_back
         _ = (Filter.liminf u Filter.atTop + cE) + negcE := by
-              simpa [add_assoc, hc_add_neg]
+              simp [add_assoc, hc_add_neg]
     exact (EReal.addLECancellable_coe (-c)).add_le_add_iff_right.mp hcancel
   · -- The forward direction is the direct `EReal.le_liminf_add` inequality with the constant
     -- sequence.

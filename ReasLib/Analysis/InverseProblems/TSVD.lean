@@ -118,12 +118,10 @@ theorem tsvd_noiseError_norm_le
       Matrix.toEuclideanLin (V * (Matrix.diagonal coeff * Uᵀ)) η =
           Matrix.toEuclideanLin V
             (Matrix.toEuclideanLin (Matrix.diagonal coeff * Uᵀ) η) := by
-            simpa using
-              (Matrix.toEuclideanLin_mul_apply V (Matrix.diagonal coeff * Uᵀ) η).symm
+            simp
       _ = Matrix.toEuclideanLin V (Matrix.toEuclideanLin (Matrix.diagonal coeff) u) := by
             congr 1
-            simpa [u] using
-              (Matrix.toEuclideanLin_mul_apply (Matrix.diagonal coeff) Uᵀ η).symm
+            simp [u]
   have hdiag_sq :
       ‖Matrix.toEuclideanLin (Matrix.diagonal coeff) u‖ ^ 2 ≤
         (1 / Real.sqrt α) ^ 2 * ‖u‖ ^ 2 := by
@@ -209,16 +207,12 @@ theorem tsvd_gramian_truncationError_eq_diagonal
             calc
               Matrix.toEuclideanLin (V * Matrix.diagonal dWeight * Vᵀ) fTrue =
                   Matrix.toEuclideanLin (V * Matrix.diagonal dWeight) y := by
-                      simpa [y, Matrix.mul_assoc] using
-                        (Matrix.toEuclideanLin_mul_apply (V * Matrix.diagonal dWeight) Vᵀ fTrue).symm
+                      simp [y, Matrix.mul_assoc]
               _ = Matrix.toEuclideanLin V
                     (Matrix.toEuclideanLin
                       (Matrix.diagonal dWeight)
                       y) := by
-                        simpa [y, Matrix.mul_assoc] using
-                          (Matrix.toEuclideanLin_mul_apply V
-                            (Matrix.diagonal dWeight)
-                            y).symm
+                        simp [y]
   have hTrue :
       fTrue = Matrix.toEuclideanLin V y := by
     -- Recover `fTrue` from its `Vᵀ` coordinates using orthogonality.
@@ -244,12 +238,7 @@ theorem tsvd_gramian_truncationError_eq_diagonal
           (Matrix.toEuclideanLin
             (Matrix.diagonal dWeight)
             y - y) := by
-          simpa using
-            (Matrix.toEuclideanLin V).map_sub
-              (Matrix.toEuclideanLin
-                (Matrix.diagonal dWeight)
-                y)
-              y
+          simp
     _ = Matrix.toEuclideanLin V
           (Matrix.toEuclideanLin
             (Matrix.diagonal dBias)
@@ -431,7 +420,7 @@ theorem bias_add_noise_le_of_aPriori_cutoff
     -- Split `sourceNorm` into the exponents needed to match the right-hand side.
     calc
       sourceNorm = sourceNorm ^ (1 : ℝ) := by
-        simpa using (Real.rpow_one sourceNorm).symm
+        simp
       _ = Real.rpow sourceNorm ((1 / 3 : ℝ) + (2 / 3 : ℝ)) := by
         congr 1
         norm_num

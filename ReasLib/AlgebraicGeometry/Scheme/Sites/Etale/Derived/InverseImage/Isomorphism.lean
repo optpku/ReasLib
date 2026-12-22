@@ -82,7 +82,7 @@ theorem smallEtaleAmbient_hasLeftKanExtension
     [(smallEtalePullback p).op.HasLeftKanExtension F] :
     (smallEtalePullback p').op.HasLeftKanExtension F := by
   -- Local instance justification (proof-local temporary data): Use the explicitly constructed small-etale equivalence of this fixed e, whose inverse is pullback along e.inv.
-  letI : (smallEtalePullback e.hom).IsEquivalence :=
+  let : (smallEtalePullback e.hom).IsEquivalence :=
     (smallEtaleAmbientEquivalence e).isEquivalence_functor
   let comparison : smallEtalePullback p ⋙ smallEtalePullback e.hom ≅ smallEtalePullback p' :=
     smallEtalePullbackCompIso e.hom p ≪≫ eqToIso (congrArg smallEtalePullback hp)

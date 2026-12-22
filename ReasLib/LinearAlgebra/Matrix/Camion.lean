@@ -112,7 +112,7 @@ lemma zmod_two_cast_eq_indicator_of_zero_one_neg_one
   rcases hz with rfl | rfl | rfl
   · norm_num
   · norm_num
-  · simpa using (ZMod.neg_eq_self_mod_two (1 : ZMod 2))
+  · simp
 
 /-- A finite sum of `(0, ±1)` integers
 with even nonzero support is even. -/
@@ -232,7 +232,7 @@ lemma odd_half_entry_sum_not_of_equitable_row_bicoloring
       calc
         ∑ j, row_bicoloring_difference B red blue j
             = ∑ j, (red.sum (fun i ↦ B i j) - blue.sum (fun i ↦ B i j)) := by
-                simp [row_bicoloring_difference_apply]
+                simp
         _ = (∑ j, red.sum (fun i ↦ B i j)) - ∑ j, blue.sum (fun i ↦ B i j) := by
               rw [Finset.sum_sub_distrib]
         _ = red.sum (fun i ↦ ∑ j, B i j) - ∑ j, blue.sum (fun i ↦ B i j) := by
@@ -250,7 +250,7 @@ lemma odd_half_entry_sum_not_of_equitable_row_bicoloring
       Even (red.sum (fun i ↦ ∑ j, B i j)) := by
     -- The sum of even row-sums over the red rows is again even.
     refine Finset.induction_on red ?_ ?_
-    · simpa using (show Even (0 : ℤ) by simp)
+    · simp
     · intro i s hi hsEven
       simpa [Finset.sum_insert hi] using (hRowEven i).add hsEven
   have hTotalTwo :
@@ -676,7 +676,7 @@ private lemma extendDoubleDeletedSigning_sum_eq_core_plus_pivots
         extend_double_deleted_row_signing r₁ r₂ σ₁ σ₂ tA i.1 = tA i := by
       simpa [A] using
         (extend_double_deleted_row_signing_apply_mem σ₁ σ₂ tA hi₁ hi₂)
-    simp [f, Matrix.submatrix_apply, ht_mem]
+    simp [Matrix.submatrix_apply, ht_mem]
   calc
     (∑ i, f i) = Finset.sum (Finset.univ.erase r₁) f + f r₁ := hSplit₁
     _ = (Finset.sum A f + f r₂) + f r₁ := by rw [hSplit₂]
@@ -993,7 +993,7 @@ lemma full_signed_sum_eq_two_or_neg_two_of_zero_one_neg_one
     first
     | exact Or.inl rfl
     | exact Or.inr rfl
-    | exfalso; simpa using hBad
+    | exfalso; simp at hBad
 
 /-- If two `{0, 1, -1}` integers add up to `2`, then both are `1`. -/
 lemma summands_eq_one_of_zero_one_neg_one_add_eq_two
@@ -2651,8 +2651,8 @@ lemma det_dvd_adjugateCross_of_signEntries {k : ℕ}
     rw [deletedAdjugateRowCombination_vecMul C a b s t q]
     rw [Matrix.adjugate_mul]
     by_cases hb : b = t.succAbove q
-    · by_cases ha : a = t.succAbove q <;> simp [Matrix.one_apply, hb, ha]
-    · by_cases ha : a = t.succAbove q <;> simp [Matrix.one_apply, hb, ha]
+    · by_cases ha : a = t.succAbove q <;> simp [hb, ha]
+    · by_cases ha : a = t.succAbove q <;> simp [hb, ha]
   have hxDiv : ∀ q, C.det ∣ x q :=
     dvd_vec_of_dvd_vecMul_of_det_eq_one_or_negOne M x C.det hMdet hProductDiv
   obtain ⟨q, hq⟩ := Fin.exists_succAbove_eq hps
@@ -2781,7 +2781,7 @@ lemma even_support_of_sign_weighted_sum_even
             · rw [hSignOne]
               norm_num
             · rw [hSignNegOne]
-              simpa using (ZMod.neg_eq_self_mod_two (1 : ZMod 2))
+              simp
           by_cases hfi : f i = 0
           · simp [hfi]
           · have hfCast := zmod_two_cast_eq_indicator_of_zero_one_neg_one (hf i)
@@ -3065,7 +3065,7 @@ lemma signedScaledInverse_hasEvenSupportOddHalfSum
             · rw [hOne]
               norm_num
             · rw [hNegOne]
-              simpa using (ZMod.neg_eq_self_mod_two (((halfRowSum i : ℤ)) : ZMod 2))
+              simp
       _ = (((∑ i, S r i * halfRowSum i : ℤ)) : ZMod 2) := by simp
       _ = 1 := by rw [hSignedHalfSum]; norm_num
   have hOddHalf : HasOddHalfEntrySum C := by
@@ -3169,7 +3169,7 @@ lemma hasCamionObstruction_of_no_equitableRowBicoloring
   have hLeft' : S' * C' = (2 : ℤ) • 1 := by
     calc
       S' * C' = Matrix.reindexAlgEquiv ℤ ℤ liftEquiv (S * C) := by
-        simpa [S', C'] using (Matrix.reindexAlgEquiv_mul liftEquiv S C).symm
+        simp [S', C']
       _ = Matrix.reindexAlgEquiv ℤ ℤ liftEquiv ((2 : ℤ) • 1) := by rw [hLeft]
       _ = (2 : ℤ) • Matrix.reindexAlgEquiv ℤ ℤ liftEquiv 1 := by
         rw [_root_.map_smul]
@@ -3177,7 +3177,7 @@ lemma hasCamionObstruction_of_no_equitableRowBicoloring
   have hRight' : C' * S' = (2 : ℤ) • 1 := by
     calc
       C' * S' = Matrix.reindexAlgEquiv ℤ ℤ liftEquiv (C * S) := by
-        simpa [S', C'] using (Matrix.reindexAlgEquiv_mul liftEquiv C S).symm
+        simp [S', C']
       _ = Matrix.reindexAlgEquiv ℤ ℤ liftEquiv ((2 : ℤ) • 1) := by rw [hRight]
       _ = (2 : ℤ) • Matrix.reindexAlgEquiv ℤ ℤ liftEquiv 1 := by
         rw [_root_.map_smul]

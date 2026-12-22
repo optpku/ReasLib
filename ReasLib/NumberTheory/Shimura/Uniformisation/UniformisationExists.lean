@@ -97,7 +97,7 @@ lemma eq_pull_zero_section c (h : pull (f ▷ A').1 c = 0) : c = pull (A₁ ◁ 
   have ⟨r, hr⟩ := (H (y ▷ _) rfl).exists_eq_mul (H (x ▷ _) (by aesop)).1
   have H j a h := (hr j _ (lift (𝟙 (mk s)) a).1 h).trans congr($(hasConstFunctions_of_isPullback
     (.paste_horiz (.flip
-    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp [Limits.pullback.lift_fst])) * _)
+    (.of_hasPullback ..)) hp) r _ _ (lift (𝟙 _) z).1 (by simp)) * _)
   simp_all [← comp_left, -lift_left]; grind
 
 /-- Let A' be a base change of an abelian variety, f : A → A₁ flat, surjective, quasi-compact,

@@ -388,7 +388,7 @@ theorem exists_affineMinorant_touch_of_mem_intrinsicInterior {G : Set F}
       ∃ y : _root_.affineSpan ℝ G, y ∈ interior Carrier ∧ (y : F) = m := by
     simpa [Carrier] using hm
   -- Local instance justification (proof-local temporary data): the transported point mₛ supplies the affine span torsor nonemptiness needed by constVSub.
-  letI : Nonempty (_root_.affineSpan ℝ G) := ⟨mₛ⟩
+  let : Nonempty (_root_.affineSpan ℝ G) := ⟨mₛ⟩
   let e := AffineIsometryEquiv.constVSub ℝ mₛ
   let γ : (_root_.affineSpan ℝ G).direction →ᵃ[ℝ] F :=
     (_root_.affineSpan ℝ G).subtype.comp e.symm.toAffineEquiv.toAffineMap

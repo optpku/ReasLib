@@ -25,14 +25,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private lemma contDiffOn_extChartAt_comp
-    {f : E → M} {U s : Set E} (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U)
-    (hsU : s ⊆ U) (y₀ : M) (hs_chart : ∀ x ∈ s, f x ∈ (chartAt H y₀).source) :
-    ContDiffOn ℝ 1 (fun x : E => extChartAt I y₀ (f x)) s := by
-  exact contMDiffOn_iff_contDiffOn.mp
-    ((contMDiffOn_extChartAt (I := I) (x := y₀) (n := 1)).comp (hf.mono hsU) hs_chart)
-
 /-- Compute a partition-of-unity term once, using the same chart and density
 in the general upper bound and in the injective change-of-variables formula. -/
 private lemma pou_term_map
@@ -58,7 +50,7 @@ private lemma pou_term_map
     rw [extChartAt_source]
     exact hx.2
   have hcoord : ContDiffOn ℝ 1 fa V :=
-    contDiffOn_extChartAt_comp (I := I) hf inter_subset_left a (fun _ hx => hx.2)
+    Internal.contDiffOn_extChartAt_comp (I := I) hf inter_subset_left a (fun _ hx => hx.2)
   have hd (x : E) (hx : x ∈ Ka) : HasFDerivWithinAt fa (fderiv ℝ fa x) Ka x :=
     ((hcoord.contDiffAt (hV.mem_nhds hx.2)).differentiableAt one_ne_zero).hasFDerivAt.hasFDerivWithinAt
   have ht : fa '' Ka ⊆ (extChartAt I a).target := by

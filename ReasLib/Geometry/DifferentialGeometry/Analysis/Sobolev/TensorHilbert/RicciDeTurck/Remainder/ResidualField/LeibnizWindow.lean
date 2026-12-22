@@ -320,72 +320,6 @@ private lemma slotExtend_rsDomDomCongrSection (g : SmoothRiemannianMetric I M) (
   rw [hsec, rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma covGrad_slotExtend_toSection
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (Φ : SmoothCcTensor g r s) (x : M) :
-    (covGrad (I := I) (M := M) g (r + 1) (s + 1)
-        (slotExtend (I := I) (M := M) g r s Φ)).toSection x =
-      tensorRSDomDomCongr (I := I) (M := M) (r := r + 1) (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-        ((slotExtend (I := I) (M := M) g r (s + 1)
-          (covGrad (I := I) (M := M) g r s Φ)).toSection x) := by
-  classical
-  apply ContinuousLinearMap.ext
-  intro d
-  apply Tensor0SSpace.toModel_injective
-  apply Eq.trans ?_ (toModel_rsDomDomCongr_apply (I := I) (M := M)
-    (Equiv.swap (0 : Fin (s + 1 + 1)) 1)
-    ((slotExtend (I := I) (M := M) g r (s + 1)
-      (covGrad (I := I) (M := M) g r s Φ)).toSection x) d).symm
-  refine ContinuousMultilinearMap.ext (fun m => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g (r + 1) (s + 1)
-    (slotExtend (I := I) (M := M) g r s Φ) x d m]
-  rw [DifferentialGeometry.Analysis.Spectral.tensorCovDerivAt_slotExtend_eq
-    (I := I) (M := M) g r s Φ x (m 0)]
-  rw [show Matrix.vecTail m =
-      Fin.cons (m 1) (fun k : Fin s => m (Fin.succ (Fin.succ k))) from by
-    funext k
-    refine Fin.cases ?_ (fun i => ?_) k
-    · change m (Fin.succ 0) = _
-      rw [Fin.cons_zero]; rfl
-    · change m (Fin.succ (Fin.succ i)) = _
-      rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) r s x
-    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x from
-      tensorCovDerivAt (I := I) (M := M) g r s Φ x (m 0))
-    d (m 1) (fun k : Fin s => m (Fin.succ (Fin.succ k)))]
-  rw [slotExtend_toSection (I := I) (M := M) g r (s + 1) (covGrad (I := I) (M := M) g r s Φ) x]
-  rw [show (fun k => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) k)) =
-      Fin.cons (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))
-      from by
-    funext k
-    refine Fin.cases ?_ (fun i => ?_) k
-    · simp only [Fin.cons_zero]
-      rw [Equiv.swap_apply_left]
-    · rw [Fin.cons_succ]]
-  rw [slotExtendFib_apply_eval (I := I) (M := M) r (s + 1) x
-    (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
-      (covGrad (I := I) (M := M) g r s Φ).toSection x)
-    d (m 1) (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))]
-  have hdir : m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ (0 : Fin (s + 1)))) = m 0 := by
-    rw [show (Fin.succ (0 : Fin (s + 1)) : Fin (s + 1 + 1)) = 1 from rfl, Equiv.swap_apply_right]
-  have htail : (Matrix.vecTail (fun k : Fin (s + 1) =>
-        m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))) =
-      (fun k : Fin s => m (Fin.succ (Fin.succ k))) := by
-    funext k
-    change m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ (Fin.succ k))) =
-      m (Fin.succ (Fin.succ k))
-    rw [Equiv.swap_apply_of_ne_of_ne]
-    · exact (Fin.succ_ne_zero _)
-    · rw [show (1 : Fin (s + 1 + 1)) = Fin.succ (0 : Fin (s + 1)) from rfl]
-      exact fun h => Fin.succ_ne_zero _ (Fin.succ_injective _ h)
-  have hcov := covGrad_toSection_apply_eval (I := I) (M := M) g r s Φ x
-    ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x) d
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-    (fun k : Fin (s + 1) => m ((Equiv.swap (0 : Fin (s + 1 + 1)) 1) (Fin.succ k)))
-  rw [hdir, htail] at hcov
-  exact hcov.symm
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma covGrad_slotExtend (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) :
     covGrad (I := I) (M := M) g (r + 1) (s + 1) (slotExtend (I := I) (M := M) g r s Φ) =
@@ -396,7 +330,7 @@ private lemma covGrad_slotExtend (g : SmoothRiemannianMetric I M) (r s : ℕ)
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  rw [covGrad_slotExtend_toSection (I := I) (M := M) g r s Φ x,
+  rw [Spectral.covGrad_slotExtend_toSection_rsDomDomCongr (I := I) (M := M) g r s Φ x,
     rsDomDomCongrSection_toSection]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1043,17 +977,6 @@ private lemma ricciContractionRemainderFrameIndex_apply_last (i : ℕ) {n : ℕ}
   unfold ricciContractionRemainderFrameIndex
   rw [dite_eq_right h2, ite_eq_right h3]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_iteratedCovGrad_order_congr_local (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    {m m' : ℕ} (h : m = m') (S : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + m) x
-        ((iteratedCovGrad (I := I) g r s m S).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + m') x
-        ((iteratedCovGrad (I := I) g r s m' S).toSection x) := by
-  subst h
-  rfl
-
 private lemma doubleFrameSum_reindex {d m : ℕ} (A B : Fin d → ℝ) (C D : Fin m → Fin d → ℝ)
     (Z : Fin m → Fin m → ℝ) :
     (∑ bb : Fin d, ∑ aa : Fin d, (A aa * B bb) *
@@ -1424,7 +1347,7 @@ theorem riemannianFiberNormSq_secondMetricPairTraceOperator_leibnizDiagonal_ricc
           riemannianFiberNormSq_iteratedCovGrad_tensorSymmetrization_le (I := I) (M := M) g₀ P (2 + i) x
       _ = riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) :=
-          riemannianFiberNormSq_iteratedCovGrad_order_congr_local (I := I) (M := M) g₀ 0 2
+          riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 0 2
             (by omega : 2 + i = i + 2) P x
   calc (1 / (1 - δ₀)) ^ 2 * ((1 / (1 - δ₀)) ^ 2 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x

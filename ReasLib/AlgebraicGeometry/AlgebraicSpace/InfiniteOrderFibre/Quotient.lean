@@ -31,7 +31,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.InfiniteOrderFibre
 
 /-- The algebraic space represented by the field spectrum over the integral base. -/
-def Z (K : Type u) [Field K] [CharZero K] : AlgebraicSpace base.{u} :=
+def Z (K : Type u) [Field K] [CharZero K] : AlgebraicSpace Scheme.specULiftZ.{u} :=
   ofOver (specOver K)
 
 /-- The functor of points of the represented field spectrum is its Yoneda presheaf. -/
@@ -39,7 +39,7 @@ theorem Z_functorOfPoints (K : Type u) [Field K] [CharZero K] :
     (Z K).functorOfPoints = yoneda.obj (specOver K) := rfl
 
 /-- The algebraic space represented by the affine line over the integral base. -/
-def W (K : Type u) [Field K] [CharZero K] : AlgebraicSpace base.{u} :=
+def W (K : Type u) [Field K] [CharZero K] : AlgebraicSpace Scheme.specULiftZ.{u} :=
   ofOver (affineOver K)
 
 /-- The functor of points of the represented affine line is its Yoneda presheaf. -/

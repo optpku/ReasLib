@@ -319,7 +319,7 @@ theorem augmented_exact (U V : Opens X.carrier) (hUV : U ⊔ V = ⊤)
     (F : X.Modules) :
     (augmented U V hUV F).Exact := by
   let S := Opens.mayerVietorisSquare U V
-  haveI hmono : Mono (S.toBiprod (underlying F) 0) := by
+  have hmono : Mono (S.toBiprod (underlying F) 0) := by
     apply (AddCommGrpCat.mono_iff_injective _).2
     intro x y hxy
     apply Abelian.Ext.precomp_mk₀_injective_of_epi (underlying F) S.shortComplex.g
@@ -327,7 +327,7 @@ theorem augmented_exact (U V : Opens X.carrier) (hUV : U ⊔ V = ⊤)
       (Abelian.Ext.mk₀ S.shortComplex.g).comp y (zero_add 0)
     rw [← S.biprodAddEquiv_symm_biprodIsoProd_hom_toBiprod_apply,
       ← S.biprodAddEquiv_symm_biprodIsoProd_hom_toBiprod_apply, hxy]
-  haveI : Mono ((sequence U V hUV F 0).map' 0 1) := by
+  have : Mono ((sequence U V hUV F 0).map' 0 1) := by
     change Mono ((unionIso U V hUV F 0).inv ≫ S.toBiprod (underlying F) 0)
     infer_instance
   change ((sequence U V hUV F 0).precomp (0 : (0 : AddCommGrpCat.{u}) ⟶ _)).Exact

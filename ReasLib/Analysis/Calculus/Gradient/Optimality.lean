@@ -38,12 +38,8 @@ vanishing totalized gradient. -/
 theorem IsLocalMin.gradient_eq_zero
     {f : E → ℝ} {xStar : E} (hmin : IsLocalMin f xStar) :
     ∇ f xStar = 0 := by
-  by_cases hf : DifferentiableAt ℝ f xStar
-  · have hstationary : HasGradientAt f 0 xStar := by
-      rw [hasGradientAt_iff_hasFDerivAt]
-      simpa [IsLocalMin.fderiv_eq_zero hmin] using hf.hasFDerivAt
-    exact hstationary.gradient
-  · simpa using gradient_eq_zero_of_not_differentiableAt hf
+  apply (InnerProductSpace.toDual ℝ E).injective
+  rw [toDual_gradient, hmin.fderiv_eq_zero, map_zero]
 
 /-- A differentiable local minimizer carries the canonical zero-gradient witness. -/
 theorem IsLocalMin.hasGradientAt_zero_of_differentiableAt

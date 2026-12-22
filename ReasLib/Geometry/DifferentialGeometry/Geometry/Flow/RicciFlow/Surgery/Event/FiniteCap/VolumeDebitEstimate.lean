@@ -68,10 +68,10 @@ theorem MetricCutCapEvent.exists_compact_volume_debit_of_finiteFullPreparedMetri
         (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          normalizedDatum E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          normalizedDatum E.terminal.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
             (c * precision b.val.1) (k' b))
         (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (d b).retainedSide = true)
         (D : ℝ) (m : ℕ) (ε : ℝ)
@@ -89,7 +89,7 @@ theorem MetricCutCapEvent.exists_compact_volume_debit_of_finiteFullPreparedMetri
       ∀ S : ℝ, 0 < S → (∀ i, metricScalarAt E.terminal.metric (x₀ i) = S) →
       (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
         S / 2 ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
-          (cuttingSign_sq b.val.2))) →
+          (Bool.realSign_sq b.val.2))) →
       (∀ i, precision i ≤ Real.pi /
         (8 * (riemannianVolumeMeasure (𝓡 3) ThreeSpace metric
           {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →

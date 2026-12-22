@@ -742,8 +742,7 @@ lemma headCoord_liftHeightOne {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
 /-- The tail coordinates of the height-one lift recover the original vector. -/
 lemma tailCoords_liftHeightOne {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) :
     tailCoords (liftHeightOne x) = x := by
-  simpa [tailCoords, liftHeightOne, appendAffineEquiv_apply] using
-    (first_tail_append n ((EuclideanSpace.equiv (𝕜 := ℝ) (ι := Fin 1)).symm (fun _ => 1)) x).2
+  simp [tailCoords, liftHeightOne, appendAffineEquiv_apply]
 
 /-- A vector in `R^{n+1}` is determined by its first and tail coordinates. -/
 lemma eq_of_headCoord_tailCoords_eq (n : ℕ) (u v : EuclideanSpace ℝ (Fin (1 + n)))

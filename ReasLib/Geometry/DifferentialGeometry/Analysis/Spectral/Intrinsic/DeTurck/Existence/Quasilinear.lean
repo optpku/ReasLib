@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.MixedLipschitz
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Bundle MeasureTheory Set Filter
@@ -65,20 +64,6 @@ theorem deTurckSobolevNHa2Symm_lipschitzWith_lipConst (a : ℕ)
     LipschitzWith (deTurckLipConstSymm (I := I) (M := M) (g₀ := g₀) (g_bg := g_bg) a ha_super)
       (deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a) :=
   (deTurckSobolevNHa2Symm_lipschitzWith (I := I) (M := M) g₀ g_bg a ha_super).choose_spec
-
-theorem deTurckSobolevNHa2Symm_mixed_lipschitz_pointwise (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) :
-    ∃ C₁ C₂ : ℝ≥0, ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u -
-          deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u'‖ ≤
-        (C₁ : ℝ) * max ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-                       ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                          (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖
-          * ‖u - u'‖ +
-        (C₂ : ℝ) * ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-                      (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖ :=
-  deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise (I := I) (M := M) g₀ g_bg a ha_super
 
 end DifferentialGeometry.Analysis.Spectral
 

@@ -22,7 +22,11 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
@@ -31,7 +35,6 @@ public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Inverse
-public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Graded.Commutative
 
 /-!
 # Relative projective quadruples over algebraic spaces

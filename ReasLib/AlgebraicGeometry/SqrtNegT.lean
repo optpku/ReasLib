@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.RingTheory.AdjoinRoot
@@ -35,16 +36,12 @@ def definingPolynomial : Polynomial (Polynomial ℂ) :=
 abbrev coordinateRing : Type :=
   AdjoinRoot definingPolynomial
 
-/-- The affine-line base scheme `Spec (Polynomial ℂ)`. -/
-abbrev base : Scheme :=
-  Spec (CommRingCat.of (Polynomial ℂ))
-
 /-- The affine scheme with coordinate ring `coordinateRing`. -/
 abbrev totalSpace : Scheme :=
   Spec (CommRingCat.of coordinateRing)
 
 /-- The scheme morphism induced by the algebra map from `Polynomial ℂ` to `coordinateRing`. -/
-def toBase : totalSpace ⟶ base :=
+def toBase : totalSpace ⟶ (Scheme.polynomialLine ℂ) :=
   Spec.map (CommRingCat.ofHom (algebraMap (Polynomial ℂ) coordinateRing))
 
 end AlgebraicGeometry.SqrtNegT

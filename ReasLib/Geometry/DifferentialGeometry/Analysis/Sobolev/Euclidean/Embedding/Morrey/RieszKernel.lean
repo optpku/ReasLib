@@ -33,7 +33,6 @@ def meanLebesgueOnBall (B : Set E) (u : E → ℝ) : ℝ :=
   ⨍ z in B, u z ∂(volume : Measure E)
 
 omit [NeZero d] in
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem riesz_kernel_integrable_of_gt_neg_dim
     {α : ℝ} (hα : -(d : ℝ) < α) {R : ℝ} (_hR : 0 < R) :
     IntegrableOn (fun x : E => ‖x‖ ^ α) (Metric.ball (0 : E) R) volume := by
@@ -41,7 +40,6 @@ theorem riesz_kernel_integrable_of_gt_neg_dim
   exact ((locallyIntegrable_norm_rpow hp).integrableOn_isCompact
     (isCompact_closedBall 0 R)).mono_set Metric.ball_subset_closedBall
 
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem representation_formula_smooth_translated
     {x₀ : E} {R : ℝ} (_hR : 0 < R)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -67,7 +65,6 @@ lemma measurable_norm_sub_rpow (α : ℝ) (x : E) :
     AEStronglyMeasurable (fun y : E => ‖x - y‖ ^ α) (volume : Measure E) := by
   exact (show Measurable (fun y : E => ‖x - y‖ ^ α) by fun_prop).aestronglyMeasurable
 
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem riesz_kernel_memLp
     {p : ℝ} (hp : (d : ℝ) < p) {z : E} {R : ℝ} (_hR : 0 < R) (x : E) :
     MemLp (fun y : E => ‖x - y‖ ^ (1 - (d : ℝ)))

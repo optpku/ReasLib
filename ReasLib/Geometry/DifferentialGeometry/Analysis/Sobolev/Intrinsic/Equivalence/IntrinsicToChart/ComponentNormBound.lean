@@ -154,7 +154,7 @@ private lemma fderiv_chartSmoothExt_apply_eq_fderiv_scalarOnE
       (I := I) (M := M) α)
     (i : Fin (Module.finrank ℝ E)) :
     fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ)) =
       fderiv ℝ
         (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
@@ -169,7 +169,7 @@ private lemma fderiv_chartSmoothExt_apply_eq_fderiv_scalarOnE
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α ∈ 𝓝 y :=
     h_chartTarget_open.mem_nhds hy
-  have h_eqf : (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+  have h_eqf : (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
       (I := I) (M := M) α f) =ᶠ[𝓝 y]
       ((DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
         (I := I) α f) ∘
@@ -209,7 +209,7 @@ private lemma fderiv_chartSmoothExt_apply_eq_fderiv_scalarOnE
     ((toEuclidean (E := E)).symm).differentiable.differentiableAt
   have h_fderiv_eq :
       fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y =
         (fderiv ℝ
           (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
@@ -238,7 +238,7 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
     (i : Fin (Module.finrank ℝ E)) :
     let x := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
     (fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) y
         (EuclideanSpace.single i (1 : ℝ)))^2 ≤
       g.inner x
@@ -285,7 +285,7 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
       α hf_diff hxchart hx_int v_E).symm
   have h_combined :
       fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y
           (EuclideanSpace.single i (1 : ℝ)) =
         mfderiv I 𝓘(ℝ, ℝ) f x
@@ -297,7 +297,7 @@ private lemma sq_fderiv_chartSmoothExt_apply_le_g_inner_mul
   rw [h_combined, h_triv_symm_eq]
   rw [← DifferentialGeometry.Geometry.Operator.inner_gradFun
     (I := I) g f x (chartTargetUnitFiber (I := I) α i x)]
-  exact g_inner_cauchy_schwarz_sq (I := I) g x
+  exact SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x
     (DifferentialGeometry.Geometry.Operator.gradFun
       (I := I) g f x)
     (chartTargetUnitFiber (I := I) α i x)
@@ -363,7 +363,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
       ∀ (i : Fin (Module.finrank ℝ E)) (y : EuclN_E),
         |fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -391,7 +391,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g
             ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)))
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g ρ.contMDiff)
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g ρ.contMDiff)
       (fun _ => Real.sqrt_nonneg _)
   set K_grad := max (1 : ℝ) K_grad_ρ
   have hK_grad_nn : 0 ≤ K_grad := le_trans zero_le_one (le_max_left _ _)
@@ -457,7 +457,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
         rfl
       rw [h_step, (g.inner x a).map_add, (g.inner x b).map_add]
       rw [hsym]; ring
-    have h_CS_ab := abs_g_inner_le_sqrt_mul_sqrt (I := I) g x a b
+    have h_CS_ab := SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic (I := I) g x a b
     have h_apb_le_sum_sq :
         g.inner x (a + b) (a + b) ≤
           (Real.sqrt (g.inner x a a) + Real.sqrt (g.inner x b b))^2 := by
@@ -531,7 +531,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
     have h_sq_bound := sq_fderiv_chartSmoothExt_apply_le_g_inner_mul (I := I) (M := M) g
       α hf_smooth hf_support_chart hf_compact (y := y) hy_in i
     have h_lhs_nn : 0 ≤ |fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ))| := abs_nonneg _
     have h_grad_f_nn : 0 ≤ g.inner x
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g f x)
@@ -546,7 +546,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
       · exact (g.pos x _ hzero).le
     have h_abs_le_sqrt :
         |fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f) y
             (EuclideanSpace.single i (1 : ℝ))| ≤
           Real.sqrt
@@ -672,7 +672,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
               (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u z))) hy_in]
       exact add_nonneg (abs_nonneg _) (Real.sqrt_nonneg _)
   · have h_chartSmoothExt_smooth : ContDiff ℝ ∞
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) :=
       contDiff_chartSmoothExt_pou_mul_local_reverse (I := I) (M := M) α hu
     set K : Set EuclN_E := (toEuclidean (E := E)) ''
@@ -699,7 +699,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
     have hy_off_K : y ∉ K := fun hy_in_K => hy_in (hK_subset hy_in_K)
     have hK_compl_open : IsOpen Kᶜ := hK_compact.isClosed.isOpen_compl
     have h_nhds : Kᶜ ∈ 𝓝 y := hK_compl_open.mem_nhds hy_off_K
-    have h_eqz : (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+    have h_eqz : (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) =ᶠ[𝓝 y] (fun _ : EuclN_E => (0 : ℝ)) := by
       filter_upwards [h_nhds] with z hz
       classical
@@ -725,7 +725,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le
                 else (0 : ℝ)) = 0
         rw [ite_eq_right hz_target]
     have h_fderiv_zero : fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) y = 0 := by
       rw [h_eqz.fderiv_eq]
       exact fderiv_const_apply 0
@@ -747,7 +747,7 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le_indicator
     ∃ K : ℝ, 0 ≤ K ∧ ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
       ∀ (i : Fin (Module.finrank ℝ E)) (y : EuclN_E),
         |fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -825,15 +825,15 @@ private lemma abs_fderiv_chartSmoothExt_apply_pou_mul_le_indicator
         simp
       rw [h_inner_zero, zero_mul] at h_sq
       have h_sq_eq : (fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ)))^2 = 0 :=
         le_antisymm h_sq (sq_nonneg _)
       have h_zero : fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ)) = 0 :=
         pow_eq_zero_iff (two_ne_zero) |>.mp h_sq_eq
       change |fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) y (EuclideanSpace.single i (1 : ℝ))| ≤ 0
       rw [h_zero, abs_zero]
   · have h_full := hK_bound (u := u) hu i y
@@ -850,7 +850,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
     ∃ C : ℝ, 0 ≤ C ∧ ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
       ∀ i : Fin (Module.finrank ℝ E),
         eLpNorm (fun y : EuclN_E => fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α
               (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -892,7 +892,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
       (g.inner x
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
         (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x))) :=
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g hu).measurable
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g hu).measurable
     exact h_abs_meas.add h_grad_meas
   have hv_α_meas : Measurable v_α :=
     Measurable.indicator hv_meas (isClosed_tsupport _).measurableSet
@@ -904,7 +904,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
     change (Set.indicator Kα v) x = 0
     rw [Set.indicator_of_notMem hxc]
   have h_pt : ∀ y : EuclN_E, ‖fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α
           (fun z : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
           (EuclideanSpace.single i (1 : ℝ))‖ ≤
@@ -913,7 +913,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
     rw [Real.norm_eq_abs]
     exact hK_bound (u := u) hu i y
   have h_eLp_le : eLpNorm (fun y : EuclN_E => fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α
           (fun z : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
           (EuclideanSpace.single i (1 : ℝ))) p
@@ -926,13 +926,13 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
             (I := I) (M := M) α)) := by
     have h_ext_smooth : ContDiff ℝ ∞
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α
           (fun z : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) := by
       exact contDiff_chartSmoothExt_pou_mul_local_reverse (I := I) (M := M) α hu
     have h_fderiv_meas : Measurable (fun y : EuclN_E =>
         fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun z : M => ((ρ : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
           (EuclideanSpace.single i (1 : ℝ))) := by
@@ -996,7 +996,7 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I) g u x)))
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) :=
-      (continuous_sqrt_g_inner_gradFun_self (I := I) (M := M) g hu).aestronglyMeasurable
+      (Equivalence.continuous_g_norm_gradFun (I := I) (M := M) g hu).aestronglyMeasurable
     refine (eLpNorm_add_le hp_one).trans ?_
     have h_eLp_u_eq : eLpNorm (fun x : M => |u x|) p
         (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) =
@@ -1169,7 +1169,7 @@ private lemma wkpNorm_chartPushed_le_const_mul_per_α
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)) =
       eLpNorm
         (fun y : EuclN_E => fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -1183,7 +1183,7 @@ private lemma wkpNorm_chartPushed_le_const_mul_per_α
   have h_grad_each : ∀ i : Fin (Module.finrank ℝ E),
       eLpNorm
         (fun y : EuclN_E => fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -1229,7 +1229,7 @@ private lemma wkpNorm_chartPushed_le_const_mul_per_α
       (∑ i : Fin (Module.finrank ℝ E),
         eLpNorm
           (fun y : EuclN_E => fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α
               (fun z : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y

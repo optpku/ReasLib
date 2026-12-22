@@ -53,10 +53,10 @@ theorem IsPLSphere.exists_ordered_disk_caps_of_essential_family
       (IsPLBall.isPolyhedron ⟨r₁ j, hr₁ j⟩).isClosed
       (hCsph i.val i.property).nonempty (hCsph j.val j.property).isConnected
       (hCdisj i.property j.property (fun h => hij (Subtype.ext h)))
-    · obtain ⟨x, hx⟩ := hA.ends_nonempty.1
+    · obtain ⟨x, hx⟩ := hA.boundaries_nonempty.1
       exact ⟨x, ⟨hA₀D i hx, hA₀D j hx⟩,
         fun hxJ => disjoint_left.mp (hCend j.val j.property) hxJ (Or.inl hx)⟩
-    · obtain ⟨x, hx⟩ := hA.ends_nonempty.2
+    · obtain ⟨x, hx⟩ := hA.boundaries_nonempty.2
       exact ⟨x, ⟨hA₁D i hx, hA₁D j hx⟩,
         fun hxJ => disjoint_left.mp (hCend j.val j.property) hxJ (Or.inr hx)⟩
   have hinj : Function.Injective D₀ := by

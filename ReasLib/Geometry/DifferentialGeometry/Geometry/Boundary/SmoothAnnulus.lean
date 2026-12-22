@@ -137,7 +137,7 @@ private theorem cutoffChartRadiusSq_eventuallyEq
   filter_upwards [b.eventuallyEq_one_of_dist_lt hx hd] with y hy
   simp [cutoffChartRadiusSq, hy]
 
-private theorem fderiv_chartRadiusSq_apply_self (z z0 : E) :
+protected theorem Internal.fderiv_chartRadiusSq_apply_self (z z0 : E) :
     fderiv Real
         (fun w : E => ‖(toEuclidean (E := E)) (w - z0)‖ ^ 2) z (z - z0) =
       2 * ‖(toEuclidean (E := E)) (z - z0)‖ ^ 2 := by
@@ -209,7 +209,7 @@ private theorem chartRadiusSq_mfderiv_ne_zero
       (show (toEuclidean (E := E)) (z - z0) =
         (toEuclidean (E := E)) 0 by simpa using hL)
     exact (sub_ne_zero.mpr hz_ne) hsub
-  have happ := fderiv_chartRadiusSq_apply_self (E := E) z z0
+  have happ := Internal.fderiv_chartRadiusSq_apply_self (E := E) z z0
   have happmv : mvfderiv 𝓘(Real, E) q z v =
       2 * ‖(toEuclidean (E := E)) (z - z0)‖ ^ 2 := by
     dsimp [v]

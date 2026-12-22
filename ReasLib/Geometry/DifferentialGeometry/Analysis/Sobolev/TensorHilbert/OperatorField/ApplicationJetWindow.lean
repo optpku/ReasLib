@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.ApplicationJetL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalCometric.Extraction
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 open DifferentialGeometry.TensorMetric
@@ -51,84 +53,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left
-    (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) (B : ℝ) (hB : 0 ≤ B)
-    (hΦ : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g b c x (Φ.toSection x) ≤ B ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g a b c Φ W‖ ≤ B * ‖W‖ := by
-  classical
-  set F : M → ℝ := fun x => B ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g a b x (W.toSection x) with hF_def
-  have hF_int : MeasureTheory.Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g a b W).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g a c x
-          ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g a b c x
-      (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    exact mul_le_mul_of_nonneg_right (hΦ x)
-      (riemannianFiberNormSq_nonneg (I := I) (M := M) g a b x _)
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g a b c Φ W‖ ^ 2 ≤ B ^ 2 * ‖W‖ ^ 2 := by
-    have h1 := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g a c
-      (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) F hF_int hpt
-    rw [hF_def, MeasureTheory.integral_const_mul] at h1
-    have hbridge := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g a b W
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    exact h1
-  have hrhs_nn : 0 ≤ B * ‖W‖ := mul_nonneg hB (norm_nonneg _)
-  refine le_of_sq_le_sq ?_ hrhs_nn
-  rw [mul_pow]
-  exact hsq
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right
-    (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) (B : ℝ) (hB : 0 ≤ B)
-    (hW : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g a b x (W.toSection x) ≤ B ^ 2) :
-    ‖ccOperatorFieldComp (I := I) (M := M) g a b c Φ W‖ ≤ ‖Φ‖ * B := by
-  classical
-  set F : M → ℝ := fun x => B ^ 2 *
-    riemannianFiberNormSq (I := I) (M := M) g b c x (Φ.toSection x) with hF_def
-  have hF_int : MeasureTheory.Integrable F
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    rw [hF_def]
-    exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g b c Φ).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g a c x
-          ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x) ≤ F x := by
-    intro x
-    rw [operatorFieldComposition_toSection]
-    refine le_trans (riemannianFiberNormSq_compRS_le_mul (I := I) (M := M) g a b c x
-      (Φ.toSection x) (W.toSection x)) ?_
-    rw [hF_def]
-    calc riemannianFiberNormSq (I := I) (M := M) g b c x (Φ.toSection x) *
-            riemannianFiberNormSq (I := I) (M := M) g a b x (W.toSection x)
-        ≤ riemannianFiberNormSq (I := I) (M := M) g b c x (Φ.toSection x) * B ^ 2 :=
-          mul_le_mul_of_nonneg_left (hW x)
-            (riemannianFiberNormSq_nonneg (I := I) (M := M) g b c x _)
-      _ = B ^ 2 * riemannianFiberNormSq (I := I) (M := M) g b c x (Φ.toSection x) := by ring
-  have hsq : ‖ccOperatorFieldComp (I := I) (M := M) g a b c Φ W‖ ^ 2 ≤ ‖Φ‖ ^ 2 * B ^ 2 := by
-    have h1 := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g a c
-      (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W) F hF_int hpt
-    rw [hF_def, MeasureTheory.integral_const_mul] at h1
-    have hbridge := tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-      (I := I) (M := M) g b c Φ
-    rw [← hbridge, ← SmoothCcTensor.norm_def (I := I) (M := M)] at h1
-    nlinarith [h1]
-  have hrhs_nn : 0 ≤ ‖Φ‖ * B := mul_nonneg (norm_nonneg _) hB
-  refine le_of_sq_le_sq ?_ hrhs_nn
-  rw [mul_pow]
-  exact hsq
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) (B : ℝ) (hB : 0 ≤ B)
@@ -138,17 +62,6 @@ theorem operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_left
   rw [← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g r s Φ W]
   exact operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_left (I := I) (M := M) g 0 r s Φ W
     B hB hΦ
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (Φ : SmoothCcTensor g r s) (W : SmoothCcTensor g 0 r) (B : ℝ) (hB : 0 ≤ B)
-    (hW : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 r x (W.toSection x) ≤ B ^ 2) :
-    ‖operatorFieldApply (I := I) (M := M) g r s Φ W‖ ≤ ‖Φ‖ * B := by
-  rw [← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g r s Φ W]
-  exact operatorFieldCompose_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g 0 r s Φ
-    W B hB hW
 
 theorem exists_iteratedCovGrad_fiberNormSq_le_ccTensorToHs_sq
     (g : SmoothRiemannianMetric I M) (s q m : ℕ)
@@ -235,69 +148,6 @@ theorem deTurckPrincipalCometricCoeff_perOrder_l2_tame
     _ ≤ ((1 + C i) * (1 + H)) ^ 2 :=
       pow_le_pow_left₀ (add_nonneg zero_le_one (mul_nonneg (hC i) hH))
         (by nlinarith only [hC i, hH]) 2
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem operatorFieldApplication_jet_l2Sq_le
-    (g : SmoothRiemannianMetric I M) (b c j : ℕ)
-    (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g 0 b) (K : ℕ → ℝ)
-    (hK : ∀ i, i ≤ j → 0 ≤ K i)
-    (hΦ : ∀ i, i ≤ j → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-          ((iteratedCovGrad (I := I) g b c i Φ).toSection x) ≤ K i) :
-    ‖iteratedCovGrad (I := I) g 0 c j
-        (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ^ 2 ≤
-      diagonalGridGrowthFactor (E := E) j *
-        ∑ i ∈ Finset.range (j + 1), K i *
-          ∑ l ∈ Finset.range (j + 1 - i),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖ ^ 2 := by
-  classical
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  set F : M → ℝ := fun x => diagonalGridGrowthFactor (E := E) j *
-    ∑ i ∈ Finset.range (j + 1), K i *
-      ∑ l ∈ Finset.range (j + 1 - i),
-        riemannianFiberNormSq (I := I) (M := M) g 0 (b + l) x
-          ((iteratedCovGrad (I := I) g 0 b l W).toSection x) with hF_def
-  have hF_int : MeasureTheory.Integrable F μ := by
-    rw [hF_def]
-    exact (MeasureTheory.integrable_finsetSum (Finset.range (j + 1)) (fun i _ =>
-      (MeasureTheory.integrable_finsetSum (Finset.range (j + 1 - i)) (fun l _ =>
-        integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (b + l)
-          (iteratedCovGrad (I := I) g 0 b l W))).const_mul (K i))).const_mul _
-  have hpt : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (c + j) x
-          ((iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
-    intro x
-    refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g j 0 b c Φ W x) ?_
-    rw [hF_def]
-    refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) j)
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hij : i ≤ j := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    exact mul_le_mul (hΦ i hij x) le_rfl
-      (Finset.sum_nonneg (fun l _ =>
-        riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (b + l) x _)) (hK i hij)
-  have hnorm := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
-    (I := I) (M := M) g 0 (c + j)
-    (iteratedCovGrad (I := I) g 0 c j
-      (operatorFieldApply (I := I) (M := M) g b c Φ W)) F hF_int hpt
-  refine le_trans hnorm (le_of_eq ?_)
-  rw [hF_def, MeasureTheory.integral_const_mul,
-    MeasureTheory.integral_finsetSum (Finset.range (j + 1)) (fun i _ =>
-      (MeasureTheory.integrable_finsetSum (Finset.range (j + 1 - i)) (fun l _ =>
-        integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (b + l)
-          (iteratedCovGrad (I := I) g 0 b l W))).const_mul (K i))]
-  apply congrArg (fun z : ℝ => diagonalGridGrowthFactor (E := E) j * z)
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [MeasureTheory.integral_const_mul,
-    MeasureTheory.integral_finsetSum (Finset.range (j + 1 - i)) (fun l _ =>
-      integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g 0 (b + l)
-        (iteratedCovGrad (I := I) g 0 b l W))]
-  apply congrArg (fun z : ℝ => K i * z)
-  exact Finset.sum_congr rfl (fun l _ => by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-        (I := I) (M := M) g 0 (b + l)])
 
 end DifferentialGeometry.Analysis.Sobolev
 

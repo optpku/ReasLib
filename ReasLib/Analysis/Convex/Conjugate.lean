@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 Wanli Ma. All rights reserved.
+Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Wanli Ma
+Authors: Zichen Wang, Wanli Ma, Siyuan Shao, Weiran Shi, Yunxi Duan, Zaiwen Wen
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -166,6 +167,33 @@ public theorem fenchel_inequality (f : E → EReal) (x : E) (y : Module.Dual ℝ
     (EReal.sub_le_iff_le_add (.inl (hproper.ne_bot x)) (.inr hconj_ne_bot)).mp hx
   simpa [add_comm] using hyx
 
+/-- Scaling an extended-real-valued function by a strictly positive real scalar scales its
+Fenchel conjugate by the same scalar and rescales the dual argument by the reciprocal. -/
+theorem conjugate_function_pos_real_mul
+    (f : E → EReal) (α : ℝ) (hα : 0 < α) :
+    conjugate_function (fun x ↦ (α : EReal) * f x) =
+      fun y ↦ (α : EReal) * conjugate_function f ((1 / α) • y) := by
+  funext y
+  rw [conjugate_function_apply, conjugate_function_apply]
+  -- Rewrite each Fenchel integrand into a positive scalar times the original conjugate integrand.
+  have hIntegrand :
+      (fun x : E ↦ (y x : EReal) - (α : EReal) * f x) =
+        fun x : E ↦ (α : EReal) * (((((1 / α) • y) x : ℝ) : EReal) - f x) := by
+    funext x
+    calc
+      (y x : EReal) - (α : EReal) * f x
+          = (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal) - (α : EReal) * f x := by
+              apply congrArg (fun z : EReal ↦ z - (α : EReal) * f x)
+              symm
+              rw [← EReal.coe_mul]
+              congr 1
+              simp [LinearMap.smul_apply, smul_eq_mul, one_div, hα.ne']
+      _ = (α : EReal) * (((((1 / α) • y) x : ℝ) : EReal) - f x) := by
+            exact (EReal.mul_sub_of_nonneg_of_ne_top
+              (by exact_mod_cast hα.le) (EReal.coe_ne_top α)).symm
+  -- Pull the positive scalar through the supremum using the reusable order-isomorphism lemma.
+  rw [hIntegrand, erealPosMul_sSup_range α hα]
+
 end Dual
 
 @[expose] public section Primal
@@ -184,6 +212,17 @@ public theorem conjugate_function_primal_apply (f : E → EReal) (x : E) :
     conjugate_function_primal f x = conjugate_function f (toDualMap ℝ E x) :=
   rfl
 
+open scoped Pointwise in
+/-- On a real inner product space, scaling a function by a strictly positive real scalar
+scales its primal Fenchel conjugate and rescales the conjugate argument by the reciprocal. -/
+theorem conjugate_function_primal_pos_real_mul
+    (f : E → EReal) (α : ℝ) (hα : 0 < α) :
+    conjugate_function_primal ((α : EReal) • f) =
+      fun y ↦ (α : EReal) * conjugate_function_primal f ((1 / α) • y) := by
+  funext y
+  simpa [conjugate_function_primal_apply, Pi.smul_apply, smul_eq_mul] using!
+    congrFun (conjugate_function_pos_real_mul f α hα) (toDualMap ℝ E y)
+
 /-- On the real line, the Fenchel conjugate of an extended-real-valued function is the
 supremum of the affine summands formed by ordinary real multiplication. -/
 public theorem conjugate_function_primal_real_apply (f : ℝ → EReal) (x : ℝ) :
@@ -200,7 +239,6 @@ public theorem ERealFunction.conjugate_eq_conjugate_function_primal (f : E → E
     conjugate_function_apply, sSup_range]
   simp only [ContinuousLinearMap.coe_coe, InnerProductSpace.toDualMap_apply_apply,
     real_inner_comm u]
-
 
 namespace ERealFunction
 

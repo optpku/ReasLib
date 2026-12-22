@@ -47,19 +47,19 @@ class IsSTFlow (tail head : A → V) (s t : V) (x : A → ℝ) : Prop where
   nonneg (e : A) : 0 ≤ x e
   /-- Flow is conserved at every vertex other than `s` and `t`. -/
   conservation (v : V) (hs : v ≠ s) (ht : v ≠ t) :
-    incoming head x v = outgoing tail x v
+    flowAt head x v = flowAt tail x v
 
 /-- The value of an `s,t`-flow is the net flow leaving the source
 vertex `s`. -/
 @[expose]
 def stFlowValue (tail head : A → V) (s : V) (x : A → ℝ) : ℝ :=
-  outgoing tail x s - incoming head x s
+  flowAt tail x s - flowAt head x s
 
 /-- The net imbalance at a vertex is incoming flow minus
 outgoing flow. -/
 @[expose]
 def vertexBalance (tail head : A → V) (x : A → ℝ) (v : V) : ℝ :=
-  incoming head x v - outgoing tail x v
+  flowAt head x v - flowAt tail x v
 
 /-- The vertices incident to at least one arc. -/
 abbrev incidentVertexSupport (tail head : A → V) : Finset V :=
@@ -84,35 +84,35 @@ private lemma vertexBalance_eq_zero_of_not_incident {tail head : A → V} {x : A
     (hv : v ∉ incidentVertexSupport tail head) :
     vertexBalance tail head x v = 0 := by
   classical
-  have h_incoming : incomingArcs head v = ∅ := by
+  have h_incoming : arcsAt head v = ∅ := by
     ext e
     constructor
     · intro he
-      have hev : head e = v := mem_incomingArcs_iff.mp he
+      have hev : head e = v := mem_arcsAt_iff.mp he
       have hmem : v ∈ incidentVertexSupport tail head := by
         change v ∈ circuitVertices tail head Finset.univ
         apply (mem_circuitVertices_iff tail head Finset.univ v).2
         exact (mem_circuitVertexSet_iff tail head Finset.univ v).2 ⟨e, Finset.mem_univ _, Or.inr hev⟩
       exact (hv hmem).elim
     · simp
-  have h_outgoing : outgoingArcs tail v = ∅ := by
+  have h_outgoing : arcsAt tail v = ∅ := by
     ext e
     constructor
     · intro he
-      have hev : tail e = v := mem_outgoingArcs_iff.mp he
+      have hev : tail e = v := mem_arcsAt_iff.mp he
       have hmem : v ∈ incidentVertexSupport tail head := by
         change v ∈ circuitVertices tail head Finset.univ
         apply (mem_circuitVertices_iff tail head Finset.univ v).2
         exact (mem_circuitVertexSet_iff tail head Finset.univ v).2 ⟨e, Finset.mem_univ _, Or.inl hev⟩
       exact (hv hmem).elim
     · simp
-  simp [vertexBalance, incoming_def, outgoing_def, h_incoming, h_outgoing]
+  simp [vertexBalance, flowAt_def, h_incoming, h_outgoing]
 
 /-- Summing incoming flow over the incident support counts
 each arc exactly once, at its head. -/
 private lemma sum_incoming_over_incidentSupport
     {tail head : A → V} {x : A → ℝ} :
-    Finset.sum (incidentVertexSupport tail head) (incoming head x) = ∑ e, x e := by
+    Finset.sum (incidentVertexSupport tail head) (flowAt head x) = ∑ e, x e := by
   classical
   apply Finset.sum_fiberwise_of_maps_to (g := head) (s := Finset.univ) (f := x)
   intro e he
@@ -123,7 +123,7 @@ private lemma sum_incoming_over_incidentSupport
 each arc exactly once, at its tail. -/
 private lemma sum_outgoing_over_incidentSupport
     {tail head : A → V} {x : A → ℝ} :
-    Finset.sum (incidentVertexSupport tail head) (outgoing tail x) = ∑ e, x e := by
+    Finset.sum (incidentVertexSupport tail head) (flowAt tail x) = ∑ e, x e := by
   classical
   apply Finset.sum_fiberwise_of_maps_to (g := tail) (s := Finset.univ) (f := x)
   intro e he
@@ -137,7 +137,7 @@ private lemma sum_vertexBalance_over_incidentSupport
     Finset.sum (incidentVertexSupport tail head) (vertexBalance tail head x) = 0 := by
   -- Rewrite the total balance as incoming total minus outgoing total.
   change Finset.sum (incidentVertexSupport tail head)
-    (fun v ↦ incoming head x v - outgoing tail x v) = 0
+    (fun v ↦ flowAt head x v - flowAt tail x v) = 0
   rw [Finset.sum_sub_distrib,
     sum_incoming_over_incidentSupport,
     sum_outgoing_over_incidentSupport]
@@ -173,7 +173,7 @@ private lemma sum_vertexBalance_insert_terminals_eq_zero [DecidableEq V]
 entering `t`. -/
 theorem stFlowValue_eq_sinkBalance {tail head : A → V} {s t : V} {x : A → ℝ}
     (hx : IsSTFlow tail head s t x) :
-    stFlowValue tail head s x = incoming head x t - outgoing tail x t := by
+    stFlowValue tail head s x = flowAt head x t - flowAt tail x t := by
   classical
   let b : V → ℝ := vertexBalance tail head x
   let R : Finset V := insert s (insert t (incidentVertexSupport tail head))
@@ -202,7 +202,7 @@ theorem stFlowValue_eq_sinkBalance {tail head : A → V} {s t : V} {x : A → �
       stFlowValue tail head s x = -b s := h_source
       _ = 0 := by simp [hb_source]
       _ = b s := by simp [hb_source]
-      _ = incoming head x s - outgoing tail x s := by
+      _ = flowAt head x s - flowAt tail x s := by
             simp [b, vertexBalance]
   · have hs_mem : s ∈ R := by
       simp [R]
@@ -233,7 +233,7 @@ theorem stFlowValue_eq_sinkBalance {tail head : A → V} {s t : V} {x : A → �
     calc
       stFlowValue tail head s x = -b s := h_source
       _ = b t := hb_relation
-      _ = incoming head x t - outgoing tail x t := by
+      _ = flowAt head x t - flowAt tail x t := by
             simp [b, vertexBalance]
 
 /-- A feasible `s,t`-flow with respect to capacities `c` is an
@@ -254,16 +254,16 @@ theorem IsFeasibleSTFlow.capacity_nonneg {tail head : A → V} {s t : V} {c x : 
 theorem stFlowValue_le_totalOutgoingCapacity
     (tail head : A → V) (s t : V) (c x : A → ℝ)
     (hx : IsFeasibleSTFlow tail head s t c x) :
-    stFlowValue tail head s x ≤ (outgoingArcs tail s).sum c := by
-  rw [stFlowValue, outgoing_def, incoming_def]
+    stFlowValue tail head s x ≤ (arcsAt tail s).sum c := by
+  rw [stFlowValue, flowAt_def, flowAt_def]
   exact (sub_le_self _ (Finset.sum_nonneg fun e _ ↦ hx.nonneg e)).trans
     (Finset.sum_le_sum fun e _ ↦ hx.le_capacity e)
 
 /-- Under source and sink conservation as well, an `s,t`-flow is an ordinary circulation. -/
 theorem IsSTFlow.toIsCirculation {tail head : A → V} {s t : V} {x : A → ℝ}
     (hx : IsSTFlow tail head s t x)
-    (hs : incoming head x s = outgoing tail x s)
-    (ht : incoming head x t = outgoing tail x t) :
+    (hs : flowAt head x s = flowAt tail x s)
+    (ht : flowAt head x t = flowAt tail x t) :
     IsCirculation tail head x := by
   refine
     { flow_conservation := ?_
@@ -328,11 +328,11 @@ theorem sum_vertexBalance_eq_cut_difference
   classical
   let internal : Finset A := Finset.univ.filter fun a ↦ tail a ∈ X ∧ head a ∈ X
   have hIncoming :
-      Finset.sum X (incoming head weight) =
+      Finset.sum X (flowAt head weight) =
         Finset.sum (Finset.univ.filter fun a ↦ head a ∈ X) weight := by
     -- Reindex incoming flow by the head fibers over `X`.
     calc
-      Finset.sum X (incoming head weight) =
+      Finset.sum X (flowAt head weight) =
           Finset.sum X
             (fun v ↦ Finset.sum (Finset.univ.filter fun a ↦ head a = v) weight) := by
             rfl
@@ -340,11 +340,11 @@ theorem sum_vertexBalance_eq_cut_difference
             simpa using Finset.sum_fiberwise_eq_sum_filter
               (Finset.univ : Finset A) X head weight
   have hOutgoing :
-      Finset.sum X (outgoing tail weight) =
+      Finset.sum X (flowAt tail weight) =
         Finset.sum (Finset.univ.filter fun a ↦ tail a ∈ X) weight := by
     -- Reindex outgoing flow by the tail fibers over `X`.
     calc
-      Finset.sum X (outgoing tail weight) =
+      Finset.sum X (flowAt tail weight) =
           Finset.sum X
             (fun v ↦ Finset.sum (Finset.univ.filter fun a ↦ tail a = v) weight) := by
             rfl
@@ -368,7 +368,7 @@ theorem sum_vertexBalance_eq_cut_difference
       (p := fun a ↦ head a ∈ X) (f := weight)]
     simp [internal, outgoingCutArcs, Finset.filter_filter]
   -- Cancel the internal-arc contribution after rewriting both vertex sums.
-  change Finset.sum X (fun v ↦ incoming head weight v - outgoing tail weight v) = _
+  change Finset.sum X (fun v ↦ flowAt head weight v - flowAt tail weight v) = _
   rw [Finset.sum_sub_distrib, hIncoming, hOutgoing, hIncomingSplit, hOutgoingSplit]
   ring
 
@@ -380,12 +380,6 @@ class IsMaximumSTFlow
   /-- Every feasible comparison flow has value at most the value of `x`. -/
   le_st_flow_value (y : A → ℝ) (hy : IsFeasibleSTFlow tail head s t c y) :
     stFlowValue tail head s y ≤ stFlowValue tail head s x
-
-/-- A maximum `s,t`-flow is, in particular, feasible. -/
-theorem IsMaximumSTFlow.isFeasibleSTFlow {tail head : A → V} {s t : V} {c x : A → ℝ}
-    (hx : IsMaximumSTFlow tail head s t c x) :
-    IsFeasibleSTFlow tail head s t c x :=
-  hx.toIsFeasibleSTFlow
 
 /-- A feasible `s,t`-flow is an integral maximum flow when it is both maximum and integral. -/
 class IsIntegralMaximumSTFlow
@@ -401,13 +395,6 @@ instance IsIntegralMaximumSTFlow.instIsMaximumSTFlow
     [hx : IsIntegralMaximumSTFlow tail head s t c x] :
     IsMaximumSTFlow tail head s t c x :=
   hx.isMaximumSTFlow
-
-/-- Every arc value of an integral maximum flow is an integer. -/
-theorem IsIntegralMaximumSTFlow.isIntegral
-    {tail head : A → V} {s t : V} {c x : A → ℝ}
-    (hx : IsIntegralMaximumSTFlow tail head s t c x) :
-    IsIntegralSTFlow x :=
-  hx.isIntegralSTFlow
 
 /-- An `s,t`-cut side is minimum when its capacity is at most the capacity of every other
 `s,t`-cut side. -/

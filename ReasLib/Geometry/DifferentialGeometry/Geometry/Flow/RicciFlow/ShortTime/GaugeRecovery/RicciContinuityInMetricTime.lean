@@ -24,7 +24,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Smoo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.GaugeRecovery.RicciFlowPdeAtZero
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -239,7 +238,7 @@ theorem ricci_continuous_in_metric_time
     (fun i j => hC2 x x hx i j 0 (by decide)) (fun i j => hC2 x x hx i j 1 (by decide))
     (fun i j => hC2 x x hx i j 2 (by decide))
   simp_rw [fun s => ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) (g_DT s) x
-    (chartRiemannBasisIdentity_holds (I := I) (g_DT s) x) v w]
+    (chartRiemannBasisIdentity_LeviCivita (I := I) (g_DT s) x) v w]
   exact continuousOn_finsetSum _ fun i _ => continuousOn_finsetSum _ fun k _ =>
     continuousOn_const.mul (h.ricci i k)
 

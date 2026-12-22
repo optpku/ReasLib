@@ -37,7 +37,7 @@ abbrev closedCoefficients (q : X ⟶ S) {c : ℕ} (fs : Fin c → Γ(X, ⊤)) :=
   (TopCat.Sheaf.pullback RingCat.{u}
     (SheafOfModules.ClosedSubset.inclusion (ModuleCech.ofSectionsZeroLocus fs))).obj
       (TopCat.Sheaf.ringSheafOfComm.{u, u}
-        (RingedSpace.DeRham.coefficients q.toLRSHom.toShHom))
+        (RingedSpace.pullbackCoefficients q.toLRSHom.toShHom))
 
 /-- The restricted coefficient-ring map from `q⁻¹𝒪_S` to `𝒪_X` on the common zero locus. -/
 abbrev closedStructureMap (q : X ⟶ S) {c : ℕ} (fs : Fin c → Γ(X, ⊤)) :
@@ -47,7 +47,7 @@ abbrev closedStructureMap (q : X ⟶ S) {c : ℕ} (fs : Fin c → Γ(X, ⊤)) :
   (TopCat.Sheaf.pullback RingCat.{u}
     (SheafOfModules.ClosedSubset.inclusion (ModuleCech.ofSectionsZeroLocus fs))).map
       (TopCat.Sheaf.ringSheafOfCommMap.{u, u}
-        (RingedSpace.DeRham.structureMap q.toLRSHom.toShHom))
+        (RingedSpace.Hom.inverseImageStructureSheafHomComm q.toLRSHom.toShHom))
 
 /-- Restriction of `𝒪_Z`-modules to modules over the coefficient sheaf from `S`. -/
 abbrev coefficientRestriction (q : X ⟶ S) {c : ℕ} (fs : Fin c → Γ(X, ⊤)) :=

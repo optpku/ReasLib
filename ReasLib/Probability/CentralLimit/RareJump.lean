@@ -21,7 +21,7 @@ import Mathlib.Analysis.PSeries
 import Mathlib.MeasureTheory.Integral.Indicator
 import ReasLib.Probability.ConvergenceInDistribution
 import ReasLib.Probability.Process.PartialSum.Convergence
-import ReasLib.Probability.Process.PartialSum.Filtration
+import all ReasLib.Probability.Process.PartialSum.Filtration
 
 /-!
 # A Gaussian limit with rare jumps
@@ -50,14 +50,6 @@ noncomputable section
 namespace ProbabilityTheory
 
 variable {Ω : Type u} [MeasurableSpace Ω]
-
-/-- Partial sums commute with pointwise addition. -/
-private lemma partialSum_add
-    {Ω' : Type*} [MeasurableSpace Ω'] (Y Z : ℕ → Ω' → ℝ) (n : ℕ) (ω : Ω') :
-    partialSum (fun k ω' ↦ Y k ω' + Z k ω') n ω =
-      partialSum Y n ω + partialSum Z n ω := by
-  -- Proof comment: finite sums distribute over pointwise addition.
-  simp [partialSum, Finset.sum_add_distrib]
 
 /-- The normalized rare-jump partial sums vanish in measure because
 only finitely many nonzero jumps occur almost surely. -/
@@ -397,8 +389,7 @@ private theorem rareJumpPerturbedSupportEventProbLowerBound
         apply hω
         have habs_lt : |Y k ω| < 2 := lt_of_not_ge hω'
         simpa [C, abs_lt] using habs_lt
-      · intro hω
-        intro hCω
+      · intro hω hCω
         have habs_lt : |Y k ω| < 2 := by
           simpa [C, abs_lt] using hCω
         exact not_lt_of_ge hω habs_lt
@@ -460,6 +451,7 @@ private theorem rareJumpPerturbedSupportEventProbLowerBound
     exact hmul'
   simpa [B, C, D] using hB_prob
 
+omit [MeasurableSpace Ω] in
 /-- On the support event `{|Y_k| < 2} ∩ {|Z_k| = k + 1}`, the
 truncated square of the standardized perturbed entry is bounded below by `((k + 1)^2) / (4 n)`. -/
 private theorem rareJumpPerturbedSupportEventIndicatorLowerBound
@@ -510,7 +502,7 @@ private theorem rareJumpPerturbedSupportEventIndicatorLowerBound
       simpa [sq_abs] using habs_sq
     have hsqrt_sq : Real.sqrt (n : ℝ) ^ (2 : ℕ) = n := by
       have hn_nonneg : 0 ≤ (n : ℝ) := by positivity
-      simpa [pow_two] using Real.sq_sqrt hn_nonneg
+      simp [pow_two]
     have hn_ne : (n : ℝ) ≠ 0 := by
       exact_mod_cast (show 0 < n by omega).ne'
     rw [div_pow, hsqrt_sq]

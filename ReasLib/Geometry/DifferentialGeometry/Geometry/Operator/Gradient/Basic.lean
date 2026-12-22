@@ -88,15 +88,6 @@ lemma chartGramMatrix_mul_chartInvGramMatrix
   unfold chartInvGramMatrix
   exact Matrix.mul_nonsing_inv _ hdet_unit
 
-lemma chartGramMatrix_adjugate_entry_contMDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j)
-      (trivializationAt E (TangentSpace I) α).baseSet := by
-  exact Matrix.contMDiffOn_adjugate_entry (A := chartGramMatrix (I := I) g α)
-    (chartGramMatrix_entry_contMDiffOn (I := I) g α) i j
-
 lemma chartInvGramMatrix_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -473,7 +464,6 @@ theorem g_inner_gradFun_le_chartInvGramMatrix_l1Sum_mul_sum_sq_partials_of_mem_i
     _ = |chartInvGramMatrix (I := I) g α x i j| * |d j * d i| := by
       rw [mul_assoc, abs_mul]
     _ ≤ _ := mul_le_mul_of_nonneg_left (hprod i j) (abs_nonneg _)
-
 
 theorem grad_norm_sq_chart
     (g : SmoothRiemannianMetric I M) [I.Boundaryless]

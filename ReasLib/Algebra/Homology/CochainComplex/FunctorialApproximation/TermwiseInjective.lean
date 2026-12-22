@@ -150,7 +150,7 @@ private theorem injectiveComparison_mono (M : CochainComplex C ℤ) :
     Mono (injectiveComparison M) := by
   apply HomologicalComplex.mono_of_mono_f
   intro n
-  letI := HasFunctorialInjectives.mono_app (C := C) (M.X n)
+  let := HasFunctorialInjectives.mono_app (C := C) (M.X n)
   exact mono_of_mono_fac (biprod.lift_fst
     (HasFunctorialInjectives.ι.app (M.X n))
     (M.d n (n + 1) ≫ HasFunctorialInjectives.ι.app (M.X (n + 1))))
@@ -291,7 +291,7 @@ private theorem quasiIso_mappingCocone_lift {M J : CochainComplex C ℤ} (u : M 
       let S₀ := ShortComplex.mk u p (by simp [p])
       have he : (S₀.map (HomologicalComplex.eval C (.up ℤ) n)).Exact :=
         (ShortComplex.exact_cokernel u).map _
-      letI : Mono (S₀.map (HomologicalComplex.eval C (.up ℤ) n)).f := by
+      let : Mono (S₀.map (HomologicalComplex.eval C (.up ℤ) n)).f := by
         change Mono (u.f n)
         infer_instance
       obtain ⟨w, hw⟩ := he.lift' (z ≫ (mappingCocone.fst p).f n) hfst
@@ -317,9 +317,9 @@ private theorem quasiIso_mappingCocone_lift {M J : CochainComplex C ℤ} (u : M 
     simpa [mappingCocone] using h
   refine ⟨fun n ↦ ?_⟩
   rw [quasiIsoAt_iff_isIso_homologyMap]
-  letI : Mono (HomologicalComplex.homologyMap i n) :=
+  let : Mono (HomologicalComplex.homologyMap i n) :=
     (hS.homology_exact₁ (n - 1) n (by simp)).mono_g ((hT (n - 1)).eq_of_src _ _)
-  letI : Epi (HomologicalComplex.homologyMap i n) :=
+  let : Epi (HomologicalComplex.homologyMap i n) :=
     (hS.homology_exact₂ n).epi_f ((hT n).eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
@@ -426,10 +426,10 @@ noncomputable def ofFunctorialInjectives : WithInjectiveFactors C where
   toFunctor := approximationFunctor
   ι := approximationComparison
   mono_app M := by
-    letI := injectiveComparison_mono M
+    let := injectiveComparison_mono M
     exact mono_of_mono_fac (approximationComparison_fst M)
   quasiIso_app M := by
-    letI := injectiveComparison_mono M
+    let := injectiveComparison_mono M
     exact quasiIso_mappingCocone_lift (injectiveComparison M)
   factor := injectiveFactor
 

@@ -51,7 +51,7 @@ theorem hlocOn_of_chartNeumann {F : M → N} {U : Set M} (n : ℕ) (hn : 1 ≤ n
   have : IsManifold I ((n : ℕ∞) : WithTop ℕ∞) M := IsManifold.of_le hle
   have : IsManifold I ((n : ℕ∞) : WithTop ℕ∞) N := IsManifold.of_le hle
   exact Coordinates.contMDiffOn_isLocalDiffeomorphOn (by exact_mod_cast hn) hne hU hf
-    (fun y hy => Coordinates.isInvertible_of_norm_id_sub_lt (hneu y hy))
+    (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
 
 omit [CompleteSpace E] [MetricSpace M]
     [PseudoMetricSpace N] in
@@ -90,7 +90,7 @@ theorem hlocOn_of_chartNeumann_infty {F : M → N} {U : Set M} (hU : IsOpen U)
         fderiv ℝ (writtenInExtChartAt I I y F) (extChartAt I y y)‖ < 1) :
     IsLocalDiffeomorphOn I I (∞ : WithTop ℕ∞) F U :=
   Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
-    (fun y hy => Coordinates.isInvertible_of_norm_id_sub_lt (hneu y hy))
+    (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
 
 theorem hlocHinj_of_chartNeumann
     {E₀ : Type uE} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀]
@@ -113,7 +113,7 @@ theorem hlocHinj_of_chartNeumann
     IsLocalDiffeomorphOn I₀ I₀ (∞ : WithTop ℕ∞) F U ∧ Set.InjOn F U := by
   have hloc : IsLocalDiffeomorphOn I₀ I₀ (∞ : WithTop ℕ∞) F U :=
     Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty hU hf
-      (fun y hy => Coordinates.isInvertible_of_norm_id_sub_lt (hneu y hy))
+      (fun y hy => ContinuousLinearMap.invertible_of_id_sub (hneu y hy))
   have hdiff : ∀ z ∈ (extChartAt I₀ x₀) '' U,
       DifferentiableAt ℝ (writtenInExtChartAt I₀ I₀ x₀ F) z := by
     rintro z ⟨y, hy, rfl⟩
@@ -145,7 +145,6 @@ theorem hlocHinj_of_chartNeumann
     Coordinates.injOn_of_fderiv_near_id hconv hε hdiff hneu₀
   exact ⟨hloc, Coordinates.injOn_of_writtenInExtChart (I := I₀) (J := I₀)
     x₀ hUsub hinjChart⟩
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

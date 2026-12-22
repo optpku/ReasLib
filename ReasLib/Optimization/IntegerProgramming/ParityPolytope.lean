@@ -230,12 +230,6 @@ lemma odd_set_inequality_upper_bound_of_mem_box {n : ℕ} {x : Fin n → ℝ}
     exact Finset.sum_nonneg fun i hi ↦ hx0 i
   linarith
 
-/-- Every `0/1` vector lies in the unit box. -/
-lemma is_zero_one_vector_mem_box {n : ℕ} {x : Fin n → ℝ}
-    (hx : is_zero_one_vector x) :
-    x ∈ Set.Icc (0 : Fin n → ℝ) 1 :=
-  _root_.ReasLib.Optimization.IntegerProgramming.is_zero_one_vector.mem_unit_cube hx
-
 /-- Each odd-set inequality defines a convex halfspace. -/
 lemma convex_odd_set_halfspace {n : ℕ} (S : Finset (Fin n)) :
     Convex ℝ {x : Fin n → ℝ | odd_set_inequality S x} := by
@@ -273,7 +267,7 @@ lemma even_zero_one_vectors_subset_odd_set_polyhedron (n : ℕ) :
   rcases hx with ⟨hx_zero_one, hx_even⟩
   constructor
   · -- The box constraints are the standard `0/1` coordinate bounds.
-    exact is_zero_one_vector_mem_box hx_zero_one
+    exact is_zero_one_vector.mem_unit_cube hx_zero_one
   · -- The odd-set inequalities are the parity counting argument proved above.
     rw [Set.mem_iInter]
     intro S
@@ -287,7 +281,7 @@ lemma odd_zero_one_vectors_subset_even_set_polyhedron (n : ℕ) :
   rcases hx with ⟨hx_zero_one, hx_odd⟩
   constructor
   · -- The box constraints are again just the coordinatewise `0/1` bounds.
-    exact is_zero_one_vector_mem_box hx_zero_one
+    exact is_zero_one_vector.mem_unit_cube hx_zero_one
   · -- The parity-mismatch lemma closes every even-indexed inequality.
     rw [Set.mem_iInter]
     intro S

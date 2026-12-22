@@ -137,7 +137,7 @@ theorem not_specializes_of_mem_orbit {S : Scheme.{u}} (G : GroupoidScheme S)
   have hwv_ne : w ≠ v := by
     intro hwv
     have htarget : G.t.left r = G.t.left r' := by
-      simpa [ht, w, hwv]
+      simp [ht, w, hwv]
     have hrr'_eq : r = r' := by
       exact (G.t.left.isDiscrete_preimage_singleton (G.t.left r)).eq_of_specializes hrr'
         (by simp)

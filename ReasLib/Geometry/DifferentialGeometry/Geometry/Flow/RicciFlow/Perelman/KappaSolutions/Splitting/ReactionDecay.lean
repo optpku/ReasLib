@@ -273,15 +273,11 @@ variable {E : Type uE₁} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDime
 variable {H : Type uH₁} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {D : RealTimeInterval} (F : PointedFlowData.{u₁, uE₁, uH₁} (I := I) D)
 
-local instance reactionDefectEvolutionTopology : TopologicalSpace F.M := F.topology
-local instance reactionDefectEvolutionCharted : ChartedSpace H F.M := F.charted
-local instance reactionDefectEvolutionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reactionDefectEvolutionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance reactionDefectEvolutionC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance reactionDefectEvolutionT2 : T2Space F.M := F.t2
-local instance reactionDefectEvolutionSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 noncomputable def reactionDefectAtTime (t : ℝ) (x : F.M) : ℝ :=
   ricciReactionDefectAt (I := I) (F.S.base.metric t) x
@@ -369,18 +365,14 @@ variable {E : Type uE₂} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fini
 variable {H : Type uH₂} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {D : RealTimeInterval} (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionC2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reactionDefectCompressionSigma
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem nullPlaneReactionDefectVanishing_of_kLim_farPastComparison
     {kappa c B : ℝ} (hK : KLim (I := I) kappa F) (hc : 0 < c)

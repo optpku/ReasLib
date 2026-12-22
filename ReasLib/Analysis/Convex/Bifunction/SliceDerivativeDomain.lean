@@ -51,7 +51,7 @@ lemma epigraphClosureInf_eq_bot_of_dense_domain
   intro r
   have hrClosure :
       (x, r) ∈ closure (epigraph (S := (Set.univ : Set (Fin m → ℝ))) D) := by
-    simpa [hClosure]
+    simp [hClosure]
   have hrEpigraph :
       (x, r) ∈ epigraph (S := (Set.univ : Set (Fin m → ℝ))) (epigraphClosureInf D) := by
     rw [closure_epigraph_eq_epigraph_sInf (f := D)]
@@ -117,7 +117,7 @@ lemma dense_domain_directionalDerivative
       rfl
     have hri_dense : Dense (euclideanRelativeInterior m C) := by
       intro z
-      simpa [hcl_ri]
+      simp [hcl_ri]
     simpa [A] using
       (DenseRange.dense_image
         (f := fun z : EuclideanSpace ℝ (Fin m) => (z : Fin m → ℝ) - x)

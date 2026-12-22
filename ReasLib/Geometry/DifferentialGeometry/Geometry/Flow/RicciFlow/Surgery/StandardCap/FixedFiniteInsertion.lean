@@ -142,12 +142,12 @@ theorem exists_fixed_finite_insertion :
       let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       ∃ hrec : ∀ b : B, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
-        ∃ d : ∀ b : B, normalizedDatum g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+        ∃ d : ∀ b : B, normalizedDatum g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           (c * precision b.val.1) k,
-        ∃ hmap : ∀ b : B, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        ∃ hmap : ∀ b : B, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
         ∃ hside : ∀ b : B, (d b).retainedSide = true,
         ∃ w : ∀ b : B, CanonicalStaticInsertionWitness ((d b).lowerOrder hk) A hA 1 4 1,
-          (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          (∀ b : B, |metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
           (∀ b : B, FixedStaticInsertionProperties C (w b)) ∧
         ∃ gRet : SmoothRiemannianMetric (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
@@ -189,7 +189,7 @@ theorem exists_fixed_finite_insertion :
           let hF := isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
           let hJ := wideModelMap_isLocalDiffeomorph (inv_pos.mpr (d b).precision_pos)
           ∀ P : StaticRequest, precision b.val.1 ≤ δRequest P → max 8 P.order ≤ k →
-            P.IsSatisfied gRet (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
+            P.IsSatisfied gRet (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)))
               (d b).scalar_pos (insertionBall (c * precision b.val.1)⁻¹) (F ∘ J)
               (fun q => (hJ q).comp (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (hF (J q)))
               ((injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b).comp
@@ -219,14 +219,14 @@ theorem exists_fixed_finite_insertion :
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Q := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   have hp (b : B) := hrecenter E H I U g (x₀ b.val.1) (precision b.val.1) k (d₀ b.val.1)
-    (by omega) ((hle b.val.1).trans (min_le_left _ _)) (cuttingSign b.val.2) (cuttingSign_sq b.val.2)
+    (by omega) ((hle b.val.1).trans (min_le_left _ _)) (Bool.realSign b.val.2) (Bool.realSign_sq b.val.2)
   choose hrec d hmap hside hratio using hp
   have hlocalSmall (b : B) : c * precision b.val.1 ≤ δLocal := by
     have h : precision b.val.1 ≤ δLocal / c :=
       (hle b.val.1).trans ((min_le_right _ _).trans (min_le_left _ _))
     exact (mul_comm c (precision b.val.1)) ▸ (le_div_iff₀ hcpos).mp h
   have hi (b : B) := hfactory (c * precision b.val.1) (mul_pos hcpos (hδ b.val.1))
-    (hlocalSmall b) k hk g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b)
+    (hlocalSmall b) k hk g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (d b)
   choose w hw hrequests using hi
   let dl := fun b : B => (d b).lowerOrder hk
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc
@@ -256,7 +256,7 @@ theorem exists_fixed_finite_insertion :
       (finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
       (isLocalDiffeomorph_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
       (injective_finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b)
-      (hInner b) (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)))
+      (hInner b) (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)))
       (d b).scalar_pos (insertionBall (c * precision b.val.1)⁻¹)
       (wideModelMap (inv_pos.mpr (d b).precision_pos))
       (wideModelMap_isLocalDiffeomorph (inv_pos.mpr (d b).precision_pos))

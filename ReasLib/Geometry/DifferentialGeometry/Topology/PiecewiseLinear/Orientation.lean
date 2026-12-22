@@ -38,26 +38,27 @@ theorem mem_faceCofaces
   classical
   exact SimplicialComplex.mem_cofaces K.toPreAbstractSimplicialComplex
 
-def incidenceIndex (r : LinearOrder E) (s : Finset E) (v : E) : ℕ :=
+/-- The number of elements strictly below a point, used for ranks and incidence signs. -/
+def finiteOrderRank {X : Type*} (r : LinearOrder X) (V : Finset X) (x : X) : ℕ :=
   let _ := r
-  (s.filter fun w => w < v).card
+  (V.filter fun y => y < x).card
 
 def incidenceSign (r : LinearOrder E) (s : Finset E) (v : E) : ℤ :=
-  (-1 : ℤ) ^ incidenceIndex r s v
+  (-1 : ℤ) ^ finiteOrderRank r s v
 
 theorem incidenceIndex_erase_of_lt (r : LinearOrder E) {s : Finset E} {v w : E}
     (hv : v ∈ s) (hvw : v < w) :
-    incidenceIndex r (s.erase v) w + 1 = incidenceIndex r s w := by
+    finiteOrderRank r (s.erase v) w + 1 = finiteOrderRank r s w := by
   let _ := r
   classical
-  simp only [incidenceIndex, Finset.filter_erase]
+  simp only [finiteOrderRank, Finset.filter_erase]
   exact Finset.card_erase_add_one (Finset.mem_filter.mpr ⟨hv, hvw⟩)
 
 theorem incidenceIndex_erase_of_not_lt (r : LinearOrder E) {s : Finset E} {v w : E}
-    (hvw : ¬ v < w) : incidenceIndex r (s.erase v) w = incidenceIndex r s w := by
+    (hvw : ¬ v < w) : finiteOrderRank r (s.erase v) w = finiteOrderRank r s w := by
   let _ := r
   classical
-  simp [incidenceIndex, Finset.filter_erase, hvw]
+  simp [finiteOrderRank, Finset.filter_erase, hvw]
 
 theorem incidenceSign_pair (r : LinearOrder E) {s : Finset E} {v w : E}
     (hv : v ∈ s) (hw : w ∈ s) (hvw : v ≠ w) :
@@ -69,20 +70,20 @@ theorem incidenceSign_pair (r : LinearOrder E) {s : Finset E} {v w : E}
     have hiv := incidenceIndex_erase_of_not_lt r (s := s) (v := w) (w := v) (not_lt_of_ge h.le)
     simp only [incidenceSign, ← pow_add]
     rw [hiv]
-    have hp : incidenceIndex r s w = incidenceIndex r (s.erase v) w + 1 := hiw.symm
+    have hp : finiteOrderRank r s w = finiteOrderRank r (s.erase v) w + 1 := hiw.symm
     rw [hp]
-    have he : incidenceIndex r (s.erase v) w + 1 + incidenceIndex r s v =
-        (incidenceIndex r s v + incidenceIndex r (s.erase v) w) + 1 := by omega
+    have he : finiteOrderRank r (s.erase v) w + 1 + finiteOrderRank r s v =
+        (finiteOrderRank r s v + finiteOrderRank r (s.erase v) w) + 1 := by omega
     rw [he, pow_succ]
     ring
   · have hiv := incidenceIndex_erase_of_lt r hw h
     have hiw := incidenceIndex_erase_of_not_lt r (s := s) (v := v) (w := w) (not_lt_of_ge h.le)
     simp only [incidenceSign, ← pow_add]
     rw [hiw]
-    have hp : incidenceIndex r s v = incidenceIndex r (s.erase w) v + 1 := hiv.symm
+    have hp : finiteOrderRank r s v = finiteOrderRank r (s.erase w) v + 1 := hiv.symm
     rw [hp]
-    have he : incidenceIndex r (s.erase w) v + 1 + incidenceIndex r s w =
-        (incidenceIndex r s w + incidenceIndex r (s.erase w) v) + 1 := by omega
+    have he : finiteOrderRank r (s.erase w) v + 1 + finiteOrderRank r s w =
+        (finiteOrderRank r s w + finiteOrderRank r (s.erase w) v) + 1 := by omega
     rw [he, pow_succ]
     ring
 
@@ -467,10 +468,6 @@ theorem mem_complexVertexFinset
     x ∈ complexVertexFinset K ↔ {x} ∈ K.faces := by
   exact ((Set.toFinite K.faces).preimage Finset.singleton_injective.injOn).mem_toFinset
 
-def finiteOrderRank {X : Type*} (r : LinearOrder X) (V : Finset X) (x : X) : ℕ :=
-  let _ := r
-  (V.filter fun y => y < x).card
-
 theorem finiteOrderRank_mono {X : Type*} (r : LinearOrder X) (V : Finset X)
     {x y : X} (hxy : @LT.lt X r.toLT x y) :
     finiteOrderRank r V x ≤ finiteOrderRank r V y := by
@@ -747,8 +744,8 @@ theorem CoherentOrientation.incidenceIndex_mapVertexOrder
     {L : Geometry.SimplicialComplex ℝ F} {φ : E → F} {ψ : F → E}
     (o : CoherentOrientation n K) (h : IsGlueIso K L φ ψ)
     {s : Finset F} (hs : s ∈ L.faces) {y : F} (hy : y ∈ s) :
-    incidenceIndex (o.mapVertexOrder h) s y =
-      incidenceIndex o.vertexOrder (s.image ψ) (ψ y) := by
+    finiteOrderRank (o.mapVertexOrder h) s y =
+      finiteOrderRank o.vertexOrder (s.image ψ) (ψ y) := by
   have hvertex (w : F) (hw : w ∈ s) : {w} ∈ L.faces :=
     L.down_closed hs (Finset.singleton_subset_iff.mpr hw) (Finset.singleton_nonempty w)
   have hinj : Set.InjOn ψ (s : Set F) := by
@@ -989,16 +986,6 @@ theorem orientedBoundary_eq_sum_faceCofaces
     rw [← herase]
     exact Finset.erase_subset v s
 
-theorem incidenceIndex_eq_of_lt_iff
-    (r₁ r₂ : LinearOrder E) (s : Finset E) (v : E)
-    (h : ∀ w ∈ s, @LT.lt E r₁.toLT w v ↔ @LT.lt E r₂.toLT w v) :
-    incidenceIndex r₁ s v = incidenceIndex r₂ s v := by
-  unfold incidenceIndex
-  apply congrArg Finset.card
-  ext w
-  simp only [Finset.mem_filter]
-  exact and_congr_right fun hw => h w hw
-
 open Classical in
 theorem simplexBoundaryCoefficient_eq_of_lt_iff
     (r₁ r₂ : LinearOrder E) {s t : Finset E}
@@ -1020,8 +1007,8 @@ theorem simplexBoundaryCoefficient_eq_of_lt_iff
       exact ⟨fun hwv => hvt (hwv ▸ hwt), Or.inr hwt⟩
   have herase₁ : @Finset.erase E r₁.toDecidableEq s v = t := erase_eq _
   have herase₂ : @Finset.erase E r₂.toDecidableEq s v = t := erase_eq _
-  have hindex : incidenceIndex r₁ s v = incidenceIndex r₂ s v :=
-    incidenceIndex_eq_of_lt_iff r₁ r₂ s v (fun w hw => h w hw v hv)
+  have hindex : finiteOrderRank r₁ s v = finiteOrderRank r₂ s v :=
+    finiteOrderRank_eq_of_lt_iff r₁ r₂ s v (fun w hw => h w hw v hv)
   calc
     simplexBoundaryCoefficient r₁ s t =
         simplexBoundaryCoefficient r₁ s (@Finset.erase E r₁.toDecidableEq s v) := by
@@ -1296,7 +1283,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_centroid
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ m : Finset E} {d : Finset (Finset E)}
     (h : IsRelFace K L L τ (insert m d)) (hm : m ∉ d) :
-    incidenceIndex (o.relativeVertexOrder L)
+    finiteOrderRank (o.relativeVertexOrder L)
       (τ ∪ (insert m d).image (fun s => s.centroid ℝ id)) (m.centroid ℝ id) =
       (d.filter fun s => m.card < s.card).card := by
   let _ : LinearOrder E := o.relativeVertexOrder L
@@ -1348,7 +1335,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_centroid
       exact Finset.mem_filter.mpr ⟨Finset.mem_union_right _
         (Finset.mem_image_of_mem _ (Finset.mem_insert_of_mem hsd)),
         o.relativeVertexOrder_centroid_lt_centroid L hsK hsL hmK hmL hcard⟩
-  unfold incidenceIndex
+  unfold finiteOrderRank
   dsimp only
   calc
     _ = ((d.filter fun s => m.card < s.card).image
@@ -1368,9 +1355,9 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
     (o : CoherentOrientation n K) {L : Geometry.SimplicialComplex ℝ E}
     (hLK : L.faces ⊆ K.faces) {τ : Finset E} {d : Finset (Finset E)} {v : E}
     (h : IsRelFace K L L (insert v τ) d) :
-    incidenceIndex (o.relativeVertexOrder L)
+    finiteOrderRank (o.relativeVertexOrder L)
       (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v =
-      d.card + incidenceIndex o.vertexOrder (insert v τ) v := by
+      d.card + finiteOrderRank o.vertexOrder (insert v τ) v := by
   let _ : LinearOrder E := o.relativeVertexOrder L
   let _ : DecidableEq E := Classical.decEq E
   have hbaseL : insert v τ ∈ L.faces := by
@@ -1412,7 +1399,7 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
           o.relativeVertexOrder_centroid_lt_boundary hLK hsK hsL hvL⟩
   change ((insert v τ ∪ d.image (fun s => s.centroid ℝ id)).filter
       (fun x => @LT.lt E (o.relativeVertexOrder L).toLT x v)).card =
-    d.card + incidenceIndex o.vertexOrder (insert v τ) v
+    d.card + finiteOrderRank o.vertexOrder (insert v τ) v
   have hinj := (injOn_faces_of_mem_openSimplex K
     (centroid_mem_openSimplex_of_mem_faces K)).mono h.flag.coe_subset_faces
   have hdisjoint := (h.disjoint (c := fun s => s.centroid ℝ id) hLK
@@ -1427,8 +1414,8 @@ theorem CoherentOrientation.relativeIncidenceIndex_boundary
     _ = d.card + ((insert v τ).filter
         (fun x => let _ := o.vertexOrder; x < v)).card := by
       rw [Finset.card_image_of_injOn hinj, add_comm]
-    _ = d.card + incidenceIndex o.vertexOrder (insert v τ) v := by
-      unfold incidenceIndex
+    _ = d.card + finiteOrderRank o.vertexOrder (insert v τ) v := by
+      unfold finiteOrderRank
       dsimp only
       apply congrArg (fun k : ℕ => d.card + k)
       apply congrArg Finset.card
@@ -1535,7 +1522,7 @@ theorem CoherentOrientation.simplexBoundaryCoefficient_relative_boundary
           (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v) := by rw [herase]
     _ = incidenceSign r (insert v τ ∪ d.image (fun s => s.centroid ℝ id)) v :=
       simplexBoundaryCoefficient_erase r hvMem
-    _ = (-1 : ℤ) ^ (d.card + incidenceIndex o.vertexOrder (insert v τ) v) := by
+    _ = (-1 : ℤ) ^ (d.card + finiteOrderRank o.vertexOrder (insert v τ) v) := by
       rw [incidenceSign, o.relativeIncidenceIndex_boundary hLK h]
     _ = (-1 : ℤ) ^ d.card * incidenceSign o.vertexOrder (insert v τ) v := by
       rw [pow_add]
@@ -1947,7 +1934,7 @@ theorem simplexBoundaryCoefficient_eq_one_or_neg_one
   have herase : @Finset.erase E r.toDecidableEq s v = t := by
     rw [← hvs, Finset.erase_insert hvt]
   rw [← herase, simplexBoundaryCoefficient_erase r hv, incidenceSign]
-  exact neg_one_pow_eq_or ℤ (incidenceIndex r s v)
+  exact neg_one_pow_eq_or ℤ (finiteOrderRank r s v)
 
 open Classical in
 theorem finset_prod_eq_one_or_neg_one
@@ -3052,7 +3039,7 @@ theorem orientedBoundary_eq_one_or_neg_one_of_card_cofaces_eq_one
   rw [orientedBoundary_eq_of_cofaces_eq_singleton r K c hq]
   rw [← hqerase, simplexBoundaryCoefficient_erase r hvqmem]
   rcases hc q hqK hqcard with hcq | hcq <;>
-    rcases neg_one_pow_eq_or ℤ (incidenceIndex r q v) with hi | hi <;>
+    rcases neg_one_pow_eq_or ℤ (finiteOrderRank r q v) with hi | hi <;>
       simp only [incidenceSign, hcq, hi] <;> norm_num
 
 open Classical in
@@ -5880,25 +5867,6 @@ theorem adjacentPermutedFaceSwap_apply {n : ℕ}
     adjacentPermutedFaceSwap σ i j = σ (Equiv.swap i.castSucc i.succ j) := by
   rfl
 
-theorem adjacentFaceSwap_le_iff_of_ne {n : ℕ}
-    (i : Fin (n + 1)) (k a : Fin (n + 2)) (hk : k ≠ i.castSucc) :
-    Equiv.swap i.castSucc i.succ a ≤ k ↔ a ≤ k := by
-  rw [Equiv.swap_apply_def]
-  split_ifs with ha hia
-  · subst a
-    constructor
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-  · subst a
-    constructor
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-  · rfl
-
 open Classical in
 theorem permutedFacePrefix_adjacentPermutedFaceSwap_of_ne
     (r : LinearOrder E) (T : Finset E) {n : ℕ} (hT : T.card = n + 2)
@@ -5913,10 +5881,10 @@ theorem permutedFacePrefix_adjacentPermutedFaceSwap_of_ne
     simp only [Finset.mem_image, Finset.mem_Iic]
     constructor
     · rintro ⟨b, hb, rfl⟩
-      exact (adjacentFaceSwap_le_iff_of_ne i k b hk).2 hb
+      exact (SphereSeparation.adjacent_swap_le_iff_of_ne i k b hk).2 hb
     · intro ha
       refine ⟨Equiv.swap i.castSucc i.succ a, ?_, ?_⟩
-      · exact (adjacentFaceSwap_le_iff_of_ne i k _ hk).2 ha
+      · exact (SphereSeparation.adjacent_swap_le_iff_of_ne i k _ hk).2 ha
       · simp
   unfold permutedFacePrefix
   let f : Fin (n + 2) → E :=
@@ -6117,7 +6085,7 @@ open Classical in
 theorem orderIsoOfFin_symm_eq_incidenceIndex
     (r : LinearOrder E) (s : Finset E) {v : E} (hv : v ∈ s) :
     (((Finset.orderIsoOfFin s rfl).symm ⟨v, hv⟩ : Fin s.card) : ℕ) =
-      incidenceIndex r s v := by
+      finiteOrderRank r s v := by
   let _ := r
   let e := Finset.orderIsoOfFin s rfl
   let p : Fin s.card := e.symm ⟨v, hv⟩
@@ -6362,7 +6330,7 @@ open Classical in
 private theorem orderPositionOfCard_eq_incidenceIndex
     (r : LinearOrder E) (s : Finset E) {N : ℕ} (h : s.card = N)
     (v : E) (hv : v ∈ s) :
-    (orderPositionOfCard r s h v hv : ℕ) = incidenceIndex r s v := by
+    (orderPositionOfCard r s h v hv : ℕ) = finiteOrderRank r s v := by
   subst N
   exact orderIsoOfFin_symm_eq_incidenceIndex r s hv
 
@@ -6374,7 +6342,7 @@ private theorem sign_orderChangePermutationOfCard_erase
     Equiv.Perm.sign (orderChangePermutationOfCard r₁ r₂ s hs) =
       Equiv.Perm.sign (orderChangePermutationOfCard r₁ r₂
           (@Finset.erase E (Classical.decEq E) s v) ht) *
-        (-1 : ℤˣ) ^ (incidenceIndex r₁ s v + incidenceIndex r₂ s v) := by
+        (-1 : ℤˣ) ^ (finiteOrderRank r₁ s v + finiteOrderRank r₂ s v) := by
   let p₁ := orderPositionOfCard r₁ s hs v hv
   let p₂ := orderPositionOfCard r₂ s hs v hv
   let q₁ := Fin.cycleIcc p₁ (Fin.last n)
@@ -6417,9 +6385,9 @@ private theorem sign_orderChangePermutationOfCard_erase
           Equiv.Perm.sign σ := by ac_rfl
       _ = C * Equiv.Perm.sign σ := by rw [hfactor]
   change Equiv.Perm.sign σ = Equiv.Perm.sign τ * _
-  have hp₁ : (p₁ : ℕ) = incidenceIndex r₁ s v :=
+  have hp₁ : (p₁ : ℕ) = finiteOrderRank r₁ s v :=
     orderPositionOfCard_eq_incidenceIndex r₁ s hs v hv
-  have hp₂ : (p₂ : ℕ) = incidenceIndex r₂ s v :=
+  have hp₂ : (p₂ : ℕ) = finiteOrderRank r₂ s v :=
     orderPositionOfCard_eq_incidenceIndex r₂ s hs v hv
   rw [← hp₁, ← hp₂]
   change Equiv.Perm.sign σ = Equiv.Perm.sign τ * C
@@ -6588,7 +6556,7 @@ theorem barycentricOrientationIncidenceIndex_centroid
     (K : Geometry.SimplicialComplex ℝ E) (r : LinearOrder E)
     {m : Finset E} {d : Finset (Finset E)}
     (h : IsFlag K (insert m d)) (hm : m ∉ d) :
-    incidenceIndex (barycentricOrientationVertexOrder K r)
+    finiteOrderRank (barycentricOrientationVertexOrder K r)
       ((insert m d).image (fun s => s.centroid ℝ id)) (m.centroid ℝ id) =
       (d.filter fun s => m.card < s.card).card := by
   have hmFlag : m ∈ insert m d := Finset.mem_insert_self m d
@@ -6635,7 +6603,7 @@ theorem barycentricOrientationIncidenceIndex_centroid
         Finset.mem_image_of_mem _ (Finset.mem_insert_of_mem hsd),
         barycentricOrientationVertexOrder_centroid_lt_centroid
           K r hsK hmK hcard⟩
-  unfold incidenceIndex
+  unfold finiteOrderRank
   change (((insert m d).image (fun s => s.centroid ℝ id)).filter
     (fun x => @LT.lt E (barycentricOrientationVertexOrder K r).toLT
       x (m.centroid ℝ id))).card = _
@@ -7192,7 +7160,7 @@ theorem sign_cycleIcc_orderPosition_mul_simplexBoundaryCoefficient
       (-1 : ℤ) ^ (n + 1) := by
   intro q
   let p := orderPositionOfCard r s hs v hv
-  have hp : (p : ℕ) = incidenceIndex r s v :=
+  have hp : (p : ℕ) = finiteOrderRank r s v :=
     orderPositionOfCard_eq_incidenceIndex r s hs v hv
   have hpLe : (p : ℕ) ≤ n + 1 := Fin.le_last p
   have hqUnits : Equiv.Perm.sign q = (-1 : ℤˣ) ^ (n + 1 - (p : ℕ)) := by

@@ -158,7 +158,7 @@ theorem conjugate_eq_extendedIndicator_closureConvexHull
   have hconj : (conjugate_function_primal (SupportFunction.support_function_primal C)) = (conjugate_function_primal (SupportFunction.support_function_primal K)) :=
     congrArg conjugate_function_primal hσ
   have hK_closed : IsClosed K := by
-    simpa [K] using isClosed_closure
+    simp [K]
   have hK_convex : Convex ℝ K := by
     simpa [K] using (convex_convexHull ℝ C).closure
   ext y

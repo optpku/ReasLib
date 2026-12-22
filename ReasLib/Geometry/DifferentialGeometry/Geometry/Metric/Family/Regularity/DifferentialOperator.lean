@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Regularity.Gradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Family.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
 
 set_option autoImplicit false
 
@@ -75,45 +77,6 @@ theorem chartGramMatrix_continuousOn
     (Set.prod_mono (hJ.trans D.regular_subset) Set.Subset.rfl)
 
 omit [CompleteSpace E] in
-private theorem partialDeriv_contDiffOn
-    {f : E → Real} {V : Set E} (hV : IsOpen V)
-    (hf : ContDiffOn Real ∞ f V) (i : Fin (Module.finrank Real E)) :
-    ContDiffOn Real ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i f) V := by
-  have hfd : ContDiffOn Real ∞ (fderiv Real f) V :=
-    hf.fderiv_of_isOpen hV (by rw [ENat.coe_top_add_one])
-  exact hfd.clm_apply contDiffOn_const
-
-omit [CompleteSpace E] in
-private theorem scalarPartialOnE_continuousOn
-    (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
-    (J : Set Real) (i : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α ρ) p.2)
-      (J ×ˢ interior (extChartAt I α).target) := by
-  have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
-      (interior (extChartAt I α).target) :=
-    (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hpartial := partialDeriv_contDiffOn isOpen_interior hρE i
-  exact hpartial.continuousOn.comp continuousOn_snd fun p hp => hp.2
-
-omit [CompleteSpace E] in
-private theorem scalarSecondPartialOnE_continuousOn
-    (α : M) {ρ : M → Real} (hρ : ContMDiff I 𝓘(Real, Real) ∞ ρ)
-    (J : Set Real) (i j : Fin (Module.finrank Real E)) :
-    ContinuousOn
-      (fun p : Real × E =>
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α ρ)) p.2)
-      (J ×ˢ interior (extChartAt I α).target) := by
-  have hρE : ContDiffOn Real ∞ (scalarOnE (I := I) α ρ)
-      (interior (extChartAt I α).target) :=
-    (scalarOnE_contDiffOn (I := I) α hρ).mono interior_subset
-  have hfirst := partialDeriv_contDiffOn isOpen_interior hρE j
-  have hsecond := partialDeriv_contDiffOn isOpen_interior hfirst i
-  exact hsecond.continuousOn.comp continuousOn_snd fun p hp => hp.2
-
-omit [CompleteSpace E] in
 theorem gradient_continuousOn
     {D : RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
@@ -147,8 +110,8 @@ private theorem gradientNormSqOnE_continuousOn
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   exact ((chartInvGramOnE_continuousOn (I := I) hG hJreg α i j).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J i)
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J j)).mul
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J i)
 
 omit [CompleteSpace E] in
 private theorem leviCivitaLaplacianOnE_continuousOn
@@ -171,10 +134,10 @@ private theorem leviCivitaLaplacianOnE_continuousOn
   refine continuousOn_finsetSum _ fun i _ =>
     continuousOn_finsetSum _ fun j _ => ?_
   refine (chartInvGramOnE_continuousOn (I := I) hG hJreg α i j).mul ?_
-  refine (scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
+  refine (Internal.scalarSecondPartialOnE_continuousOn (I := I) α hρ J i j).sub ?_
   refine continuousOn_finsetSum _ fun k _ => ?_
   exact (chartChristoffelOnE_continuousOn (I := I) hG hJreg hJ α i j k).mul
-    (scalarPartialOnE_continuousOn (I := I) α hρ J k)
+    (Internal.scalarPartialOnE_continuousOn (I := I) α hρ J k)
 
 omit [CompleteSpace E] in
 theorem gradient_norm_sq_continuousOn [I.Boundaryless]

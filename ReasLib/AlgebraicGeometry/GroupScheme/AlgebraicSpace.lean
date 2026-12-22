@@ -49,14 +49,14 @@ private theorem realization_point_ext {U : Over S} {T : (Over S)ᵒᵖ}
 
 private theorem realization_one_app (G : GroupScheme S) {T : (Over S)ᵒᵖ}
     (p : T.unop ⟶ Over.mk (𝟙 S)) :
-    (ofOverMap η[G.X]).app T p = (1 : T.unop ⟶ G.X) := by
+    (AlgebraicSpace.ofOverMap η[G.X]).app T p = (1 : T.unop ⟶ G.X) := by
   change p ≫ η[G.X] = toUnit T.unop ≫ η[G.X]
   congr 1
   exact toUnit_unique _ _
 
 private theorem realization_inv_point (G : GroupScheme S) {T : (Over S)ᵒᵖ}
     (p : (AlgebraicSpace.ofOver G.X).functorOfPoints.obj T) :
-    ofOverPoint ((ofOverMap ι[G.X]).app T p) = (ofOverPoint p)⁻¹ := by
+    ofOverPoint ((AlgebraicSpace.ofOverMap ι[G.X]).app T p) = (ofOverPoint p)⁻¹ := by
   rw [realization_point_eq, realization_point_eq]
   rfl
 

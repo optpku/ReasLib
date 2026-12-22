@@ -28,13 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [CompactSpace M]
 
-local instance compactEntropyConvergenceOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
-local instance compactEntropyConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 private local instance compactEntropyOnePointFirstCountable :
     FirstCountableTopology (OnePoint ℕ) where

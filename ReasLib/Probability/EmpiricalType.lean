@@ -48,6 +48,7 @@ namespace ProbabilityTheory
 
 variable {S : Type u} [MeasurableSpace S]
 
+omit [MeasurableSpace S] in
 /-- After encoding a finite alphabet by `Fin (Fintype.card S)`, the
 multinomial count is the empirical count of the decoded symbol. -/
 private theorem multinomialCount_encoded_eq_empiricalCount [Fintype S] [DecidableEq S]
@@ -295,7 +296,7 @@ theorem empiricalDistributionProbability_eq_zero_of_not_absolutelyContinuous
             empiricalCount n x ((Fintype.equivFin S).symm i)) = 0 := by
     refine Finset.prod_eq_zero_iff.mpr ?_
     refine ⟨Fintype.equivFin S a, Finset.mem_univ _, ?_⟩
-    simpa [hEncodedZero, hCountNeZero]
+    simp [hEncodedZero, hCountNeZero]
   calc
     empiricalDistributionProbability μ n ν
       = (Nat.multinomial Finset.univ
@@ -428,7 +429,7 @@ private theorem singletonMassProduct_eq_expNegKlFactor
       ∀ a : S, ((ν : Measure S) {a}).toReal = (c a : ℝ) / n := by
     intro a
     rw [hcount a]
-    simpa using countRatio_toReal_eq (n := n) (c := c a) hn
+    simp
   have hexponent :
       -(n : ℝ) * (klDiv (ν : Measure S) (μ : Measure S)).toReal =
         ∑ a : S,
@@ -704,7 +705,7 @@ theorem empiricalDistributionProbability_bounds
         EReal.exp (-((n : EReal) * (klDiv (ν : Measure S) (μ : Measure S) : EReal))) = 0 := by
       rw [hkl_top, EReal.coe_ennreal_top, hMulTop, EReal.neg_top, EReal.exp_bot]
     constructor
-    · simpa [hprob_zero, hExpZero]
-    · simpa [hprob_zero, hExpZero]
+    · simp [hprob_zero, hExpZero]
+    · simp [hprob_zero, hExpZero]
 
 end ProbabilityTheory

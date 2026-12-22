@@ -53,9 +53,9 @@ theorem exists_pow_le_map
     (hmR : (maximalIdeal R).FG)
     (hfinite : Module.Finite (R ⧸ mR) (S ⧸ mRS)) :
     ∃ n : ℕ, 0 < n ∧ mS ^ n ≤ mRS := by
-  letI := hfinite
-  letI : Field (R ⧸ mR) := Ideal.Quotient.field mR
-  letI : IsArtinianRing (S ⧸ mRS) := IsArtinianRing.of_finite (R ⧸ mR) _
+  let := hfinite
+  let : Field (R ⧸ mR) := Ideal.Quotient.field mR
+  let : IsArtinianRing (S ⧸ mRS) := IsArtinianRing.of_finite (R ⧸ mR) _
   obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_le_of_isArtinianRing_quotient mRS
   exact ⟨n + 1, Nat.succ_pos n, (Ideal.pow_le_pow_right (Nat.le_succ n)).trans hn⟩
 

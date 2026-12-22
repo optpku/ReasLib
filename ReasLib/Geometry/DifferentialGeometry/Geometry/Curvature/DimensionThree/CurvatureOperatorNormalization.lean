@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.C
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+open DifferentialGeometry.Geometry.Curvature (delta3)
 
 set_option autoImplicit false
 
@@ -225,7 +226,7 @@ lemma curvatureOperatorReactionMatrix_eq_hamiltonIveyMatrixReaction
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Bsharp, Bt, rm, curvatureOperatorMatrixOfRicci, hamiltonIveyMatrixReaction, curvatureOperatorReaction3, Matrix.mul_apply,
-      Matrix.adjugate_apply, bivectorIndex3, kd, sc, Fin.sum_univ_three,
+      Matrix.adjugate_apply, bivectorIndex3, delta3, sc, Fin.sum_univ_three,
       Matrix.det_fin_three, Matrix.updateRow_apply,
       hR] <;> ring
 
@@ -249,7 +250,7 @@ theorem curvatureOperatorReaction3_apply_eq_negative_b_comp
   have hrep : R = rm Ric := by
     funext a b c d
     rw [standardRiemannFromRicci3D_of_algebraic_curvature_symmetries hR]
-    dsimp [standardRiemannFromRicciRhs3, rm, Ric, kd, delta3, sc, standardScalar3]
+    dsimp [standardRiemannFromRicciRhs3, rm, Ric, delta3, delta3, sc, standardScalar3]
     ring
   have hB (a b c d : Fin 3) : bComp delta3 R a b c d = Bt Ric a b c d := by
     rw [hrep]

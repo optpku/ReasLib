@@ -66,8 +66,11 @@ lemma crysCocycles.finrank_eq (h : IsPotCrys ρ) {J} (hJ : HasJumps (overZp ρ) 
     .symm ∘ eq_iff_sub_mem.2 ∘ (h₀ _).2⟩)).rank_eq, ← D.ker.range_subtype, ← range_prodMap,
     rank_comap_eq_add,
     rank_comap_eq_add, show ker (.prod ..) = ((toAlgHom _ ℚ_[p] _).toLinearMap.compLeft _).range by
-    ext; simp [u, range_comp, range_compLeft, ← forall_and]; peel 1 using ⟨fun ⟨h, x, e⟩ ↦
-    exists_padic_eq_of_frobEnd_fixed h e.symm, fun ⟨c, e⟩ ↦ e ▸ ⟨by simp, c, by simp⟩⟩,
+    ext; simp [u, range_comp, range_compLeft, ← forall_and]
+    apply forall_congr'
+    intro
+    exact ⟨fun ⟨h, x, e⟩ ↦ exists_padic_eq_of_frobEnd_fixed h e.symm,
+      fun ⟨c, e⟩ ↦ e ▸ ⟨by simp, c, by simp⟩⟩,
     ← map_comap_eq, inf_of_le_left (by rintro _ ⟨c, rfl⟩; simpa [u, Submodule.Quotient.eq, skolem,
     range_comp, forall_and] using! fun x ↦ fundamental_sequence_surjective _ _),
     ← (quotKerEquivRange _).rank_eq, show ker _ = (id.prodMap (funLeft _ _ ((↑) : {i // k i < 0} →

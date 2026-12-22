@@ -82,18 +82,6 @@ theorem cover_disaggregation_of_binary_cardinality_knapsack
       norm_num
     · exact False.elim (not_both_one_of_binary_cardinality_knapsack hy_binary hknapsack i hz1 hyi1)
 
-/-- Every coordinate satisfies the cardinality-knapsack disaggregation. -/
-theorem cover_disaggregation_of_binary_cardinality_knapsack_all
-    {ι : Type*} [Fintype ι]
-    {z : ℝ}
-    {y : ι → ℝ}
-    (hz_binary : z = 0 ∨ z = 1)
-    (hy_binary : is_zero_one_family y)
-    (hknapsack : (Fintype.card ι : ℝ) * z + ∑ k : ι, y k ≤ Fintype.card ι) :
-    ∀ i, z + y i ≤ 1 := by
-  intro i
-  exact cover_disaggregation_of_binary_cardinality_knapsack hz_binary hy_binary hknapsack i
-
 /-- If `z = 1 - x` and `x` is binary, the cardinality-knapsack constraint
 implies the assignment bound `y i ≤ x`. -/
 theorem assignment_le_of_binary_cardinality_knapsack
@@ -118,19 +106,6 @@ theorem assignment_le_of_binary_cardinality_knapsack
     cover_disaggregation_of_binary_cardinality_knapsack hz_binary hy_binary hknapsack i
   rw [hz_eq] at hdisagg
   linarith
-
-/-- Every coordinate obeys the assignment bound under `z = 1 - x`. -/
-theorem assignment_le_of_binary_cardinality_knapsack_all
-    {ι : Type*} [Fintype ι]
-    {x z : ℝ}
-    {y : ι → ℝ}
-    (hx_binary : x = 0 ∨ x = 1)
-    (hy_binary : is_zero_one_family y)
-    (hz_eq : z = 1 - x)
-    (hknapsack : (Fintype.card ι : ℝ) * z + ∑ k : ι, y k ≤ Fintype.card ι) :
-    ∀ i, y i ≤ x := by
-  intro i
-  exact assignment_le_of_binary_cardinality_knapsack hx_binary hy_binary hz_eq hknapsack i
 
 end ReasLib.Optimization.IntegerProgramming
 

@@ -144,7 +144,7 @@ lemma Theory.mulClass_congr_of_eq_on_zeros {S S' : AbFunctor C} [HasFlatValues S
     erw [comp_assoc_of_sq ((k C (𝟭 C) S).1 ..), (k ..).2.1, TotalH.map_id]; rfl
   have ⟨w, r⟩ := (isCohomEquiv_quotient_of_acyclic ((kerComplex_shortExact fun _ ↦
     Quot.mk_surjective).map_of_exact (abTensor.flip _)) (cohomology_eq_zero_of_locallyZero fun c t ↦
-    t.induction_on (by simp) (fun s p ↦ (Θ.zariski_descent (Θ.isLocallyEverything_ker_toZerosCoeff
+    t.inductionOn (fun s p ↦ (Θ.zariski_descent (Θ.isLocallyEverything_ker_toZerosCoeff
     J)).of_preimage_le (pointMap s) fun b f ↦ Or.rec (congr($(·) ⊗ₜ _).trans (by simp))
     fun q ↦ congr(_ ⊗ₜ $(relFreeAb.mem_of_mk_mem ⊥ (fun _ ↦ relFreeAb.mk_eq_zero q) _)).trans
     (by simp)) fun _ _ ↦ add_mem)).bijective_totalH.2.exists.1 (r ξ)

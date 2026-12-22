@@ -26,9 +26,6 @@ universe u v
 
 namespace CategoryTheory.Pro.SequentialHom
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 variable {C : Type u} [Category.{v} C] {X Y : ℕᵒᵖ ⥤ C}
 
 /-- The class in `colim_m Hom(X_m, Y_n)` represented by the level map at `n`. -/

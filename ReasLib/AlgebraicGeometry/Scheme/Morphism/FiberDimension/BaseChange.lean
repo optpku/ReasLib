@@ -46,11 +46,11 @@ private theorem ringKrullDim_fiberStalkAt_eq_natCast
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (x : X) :
     ringKrullDim (fiberStalkAt f x) =
       ((((ringKrullDim (fiberStalkAt f x)).unbotD 0).toNat : ℕ) : WithBot ℕ∞) := by
-  letI : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
+  let : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
     Scheme.Hom.instLocallyOfFiniteType_fiberToSpecResidueField f (f x)
-  letI : IsLocallyNoetherian (f.fiber (f x)) :=
+  let : IsLocallyNoetherian (f.fiber (f x)) :=
     LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
-  letI : FiniteRingKrullDim (fiberStalkAt f x) := inferInstance
+  let : FiniteRingKrullDim (fiberStalkAt f x) := inferInstance
   obtain ⟨d, hd⟩ := WithBot.ne_bot_iff_exists.mp
     (ringKrullDim_ne_bot (R := fiberStalkAt f x))
   have hdt : d ≠ ⊤ := by

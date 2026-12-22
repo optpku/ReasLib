@@ -29,7 +29,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
-private theorem rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
+protected theorem Internal.rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
     timeH1.rampDown L (z + w) =
       timeH1.rampDown L z + timeH1.rampDown L w := by
   apply timeH1.ext
@@ -49,88 +49,16 @@ private theorem rampDown_add {L : Real} (hL : 0 < L) (z w : E) :
 private def rampDownLM (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L where
   toFun := timeH1.rampDown L
-  map_add' := rampDown_add hL
+  map_add' := Internal.rampDown_add hL
   map_smul' := timeH1.rampDown_smul hL
 
 omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
-    ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] in
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-private theorem tendsto_cast {a b : Real} (h : a = b)
-    (v : Nat → timeH1 E b) (u : timeH1 E b)
-    (hv : Tendsto v atTop (nhds u)) :
-    Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
-  subst b
-  exact hv
-
-omit [NeZero (Module.finrank Real E)] in
-private theorem rampDown_tendsto {L : Real} (hL : 0 < L)
+protected theorem Internal.rampDown_tendsto {L : Real} (hL : 0 < L)
     {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
     Tendsto (fun n ↦ timeH1.rampDown L (z n)) atTop
       (nhds (timeH1.rampDown L z₀)) := by
   exact (LinearMap.continuous_of_finiteDimensional
     (rampDownLM L hL)).continuousAt.tendsto.comp hz
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem h1_uniform
-    {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    change Tendsto (norm ∘ fun n ↦ u - v n) atTop (nhds 0)
-    simpa only [norm_zero] using
-      continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] in
-private theorem eventually_mem_buf
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
@@ -163,12 +91,12 @@ theorem chart_head_act_lim
     (extChartAt I p).symm (u₀.toFun (s - a))
   have hL : 0 < c - a := sub_pos.mpr hac
   have hv : Tendsto v atTop (nhds u₀) := by
-    have hr := rampDown_tendsto (E := E) hL hz
+    have hr := Internal.rampDown_tendsto (E := E) hL hz
     have hr₀ : timeH1.rampDown (c - a) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampDown_smul hL (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u₀ hv
+  have hcoord := Internal.tendstoUniformly_of_timeH1 v u₀ hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -253,7 +181,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact hr
       change (vt n).toFun r = extChartAt I p (beta n (t 0 + r))
-      rw [toFun_cast htLen (v n), ht0]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen (v n), ht0]
       exact hrep n hr')
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -268,7 +196,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact hr
       change u₀t.toFun r = extChartAt I p (beta₀ (t 0 + r))
-      rw [toFun_cast htLen u₀, ht0]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen u₀, ht0]
       exact hrepLim hr')
     (fun _ ↦ K) (fun _ ↦ hKc) (fun _ ↦ hKchart)
     (fun i n r ↦ by
@@ -278,7 +206,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact r.property
       change (vt n).toFun r.1 ∈ K
-      rw [toFun_cast htLen (v n)]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen (v n)]
       exact hK n ⟨r.val, hr'⟩)
     (fun i r ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -287,13 +215,13 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact r.property
       change u₀t.toFun r.1 ∈ K
-      rw [toFun_cast htLen u₀]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen u₀]
       exact hK₀ ⟨r.val, hr'⟩)
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
       subst i
       change Tendsto vt atTop (nhds u₀t)
-      exact tendsto_cast htLen v u₀ hv)
+      exact Internal.timeH1_tendsto_cast htLen v u₀ hv)
     hcont huniform hreg
   have heq : EqOn beta₀ gamma (Icc a c) := by
     intro s hs
@@ -385,11 +313,11 @@ theorem lCost_lt_x_event
     simpa only [z, Function.comp_apply, sub_self] using hcq.sub hcst
   let v : Nat → timeH1 E c := fun n ↦ u₀ + timeH1.rampDown c (z n)
   have hv : Tendsto v atTop (nhds u₀) := by
-    have hr := rampDown_tendsto (E := E) hc hz
+    have hr := Internal.rampDown_tendsto (E := E) hc hz
     have hr₀ : timeH1.rampDown c (0 : E) = 0 := by
       simpa only [zero_smul] using timeH1.rampDown_smul hc (0 : Real) (0 : E)
     simpa only [v, hr₀, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u₀ hv
+  have hcoord := Internal.tendstoUniformly_of_timeH1 v u₀ hv
   have hu₀Range : IsCompact
       (range fun r : Icc (0 : Real) c ↦ u₀.toFun r.1) := by
     rw [← image_univ]
@@ -397,7 +325,7 @@ theorem lCost_lt_x_event
       (u₀.continuousOn_toFun.comp continuous_subtype_val.continuousOn
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) c, (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
+    Internal.eventually_mem_of_tendstoUniformly (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K hu₀Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hqSource.and hvK)
@@ -415,7 +343,7 @@ theorem lCost_lt_x_event
       (nhds (lRegularizedAction S T alpha 0 c)) := by
     let u₀' : timeH1 E (c - 0) := (sub_zero c).symm ▸ u₀
     have hu₀' : u₀'.toFun = u₀.toFun := by
-      exact toFun_cast (sub_zero c) u₀
+      exact Analysis.Parabolic.TimeSobolev.Internal.toFun_cast (sub_zero c) u₀
     have hrep₀' : EqOn u₀'.toFun
         (fun r ↦ extChartAt I x (alpha (0 + r)))
         (Icc (0 : Real) (c - 0)) := by
@@ -479,7 +407,7 @@ theorem lCost_lt_x_event
       intro r hr
       rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le (z' n) hr]
     let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
-    have hwfun : w.toFun = w₀.toFun := toFun_cast (sub_zero c) w₀
+    have hwfun : w.toFun = w₀.toFun := Analysis.Parabolic.TimeSobolev.Internal.toFun_cast (sub_zero c) w₀
     apply curve_c1_local I x (beta n) w
     · intro s hs
       rw [← extChartAt_source (I := I) x]

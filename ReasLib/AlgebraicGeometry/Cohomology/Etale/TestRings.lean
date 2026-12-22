@@ -53,7 +53,8 @@ lemma IsTest.pi {ι} {K : ι → _} [∀ i, CommRing (K i)] (h : ∀ i, IsTest (
 lemma IsTest.isComparableRing_of_associated (h : IsTest A) (g : ∀ y, ∃ x, Associated (f x) y) :
   IsComparableRing f := fun y z ↦ by
   obtain ⟨⟨x, _, ⟨⟩⟩, z, _, ⟨⟩⟩ := g y, g z
-  peel h.2 x z; simpa [← mul_assoc] using this.imp f.map_dvd f.map_dvd
+  refine (h.2 x z).imp fun _ ↦ .imp_right fun d ↦ ?_
+  simpa [← mul_assoc] using d.imp f.map_dvd f.map_dvd
 
 lemma IsComparableRing.id : IsComparableRing f → IsComparableRing (@_root_.id B) :=
   (· · · |>.imp' f (by grind [IsIdempotentElem]))

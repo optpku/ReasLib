@@ -91,7 +91,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannCoeff_metricFactorTelescope
   obtain ⟨CA, hCA_nn, hCA⟩ :=
     riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference_diagonalProductGrid_le
       (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 0 4
+  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ 0 4
     (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)
   refine ⟨fun i => CC i * ∑ j ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (i + 1),
       (2 * cbg l + (2 * CA l + C1 l) * CurvatureCoefficientDifferenceJetTower.tWindowMulConst l j),

@@ -58,7 +58,7 @@ theorem rawBundleConnLap_eq_sum_hessian_of_orthonormal
   let : InnerProductSpace ℝ (TangentSpace I x) :=
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg (v w : TangentSpace I x) : g.inner x v w = inner ℝ v w := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) v w]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner v w]
     exact (MetricFiberData.toCore_inner D v w).symm
   let f := fun i => smoothOrthoFrame g x i x
   have hf : Orthonormal ℝ f := by

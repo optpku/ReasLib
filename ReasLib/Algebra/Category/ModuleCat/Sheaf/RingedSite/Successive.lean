@@ -42,25 +42,25 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 variable {𝒪 𝒪₀ : Sheaf J CommRingCat.{u}} (π : 𝒪 ⟶ 𝒪₀)
 
 local instance :
-    (SheafOfModules.restrictScalars.{u} (ringSheafMap.{u, u, u} π)).IsRightAdjoint := by
-  letI : (SheafOfModules.pushforward.{u}
-      (ChangeOfRings.homOverId (ringSheafMap.{u, u, u} π))).IsRightAdjoint :=
+    (SheafOfModules.restrictScalars.{u} (Sheaf.ringSheafOfCommMap.{u, u, u} π)).IsRightAdjoint := by
+  let : (SheafOfModules.pushforward.{u}
+      (ChangeOfRings.homOverId (Sheaf.ringSheafOfCommMap.{u, u, u} π))).IsRightAdjoint :=
     SheafOfModules.SiteSized.pushforwardIsRightAdjoint (F := 𝟭 C)
-      (S := ringSheaf J 𝒪) (R := ringSheaf J 𝒪₀)
-      (ChangeOfRings.homOverId (ringSheafMap.{u, u, u} π))
-  exact ChangeOfRings.restrictScalarsIsRightAdjoint (ringSheafMap.{u, u, u} π)
+      (S := CategoryTheory.Sheaf.ringSheafOfComm (J := J) 𝒪) (R := CategoryTheory.Sheaf.ringSheafOfComm (J := J) 𝒪₀)
+      (ChangeOfRings.homOverId (Sheaf.ringSheafOfCommMap.{u, u, u} π))
+  exact ChangeOfRings.restrictScalarsIsRightAdjoint (Sheaf.ringSheafOfCommMap.{u, u, u} π)
 
 /-- Degreewise extension of scalars of a successive family along a ring-sheaf morphism. -/
 def extend (G : CategoryTheory.Successive (ringedSiteModuleCategory.{u, u, u, u} J 𝒪)) :
     CategoryTheory.Successive (ringedSiteModuleCategory.{u, u, u, u} J 𝒪₀) :=
-  G.map (ChangeOfRings.extendScalars (ringSheafMap.{u, u, u} π))
+  G.map (ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap.{u, u, u} π))
 
 /-- The canonical adjunct of a map from a module sheaf into a restricted complex term. -/
 def adjunct (G : CategoryTheory.Successive (ringedSiteModuleCategory.{u, u, u, u} J 𝒪))
     (K₀ : CochainComplex (ringedSiteModuleCategory.{u, u, u, u} J 𝒪₀) ℤ)
     (φ : ∀ n, G.X n ⟶ (restrictionAlong π).obj (K₀.X n)) (n : ℤ) :
-    (ChangeOfRings.extendScalars (ringSheafMap.{u, u, u} π)).obj (G.X n) ⟶ K₀.X n :=
-  (ChangeOfRings.extendRestrictHomEquiv (ringSheafMap.{u, u, u} π) (G.X n) (K₀.X n)).symm (φ n)
+    (ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap.{u, u, u} π)).obj (G.X n) ⟶ K₀.X n :=
+  (ChangeOfRings.extendRestrictHomEquiv (Sheaf.ringSheafOfCommMap.{u, u, u} π) (G.X n) (K₀.X n)).symm (φ n)
 
 /-- Scalar extension makes the successor maps square to zero and the adjuncts a chain map. -/
 structure IsChainMapAfterExtend

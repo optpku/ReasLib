@@ -46,7 +46,7 @@ theorem exists_unitSpeed_near_compact_regularSet
       (closure U) hUc hreg
   exact ⟨U, hU, hKU, V, hV, hsupp, fun x hx => hdf x (subset_closure hx)⟩
 
-private theorem exists_uniform_flow_time
+protected theorem Internal.exists_uniform_flow_time
     {E : Type*} [TopologicalSpace E]
     {F : E × ℝ → E} (hF : Continuous F) (hzero : ∀ x, F (x, 0) = x)
     {K U : Set E} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -106,7 +106,7 @@ theorem exists_transverseFlow_on_compact_regularSet
     have h := contMDiff_globalFlow_joint_of_compactSupport V hV hsupp
     exact (h.comp (contDiff_snd.contMDiff.prodMk contDiff_fst.contMDiff)).contDiff
   have hzero : ∀ x, F (x, 0) = x := curveAt_zero V hc
-  obtain ⟨ε, hε, hstay⟩ := exists_uniform_flow_time hF.continuous hzero hK hU hKU
+  obtain ⟨ε, hε, hstay⟩ := Internal.exists_uniform_flow_time hF.continuous hzero hK hU hKU
   refine ⟨ε, hε, F, hF, hzero, ?_, ?_⟩
   · intro x s t
     exact (curveAt_add V (hV.of_le (by norm_num)) hc x s t).symm
@@ -132,7 +132,7 @@ theorem exists_flowCollar_of_compact_regularLevel
     exists_open_between_and_isCompact_closure hK hregOpen hr
   obtain ⟨ε, hε, F, hF, hzero, hadd, hvalue⟩ :=
     exists_transverseFlow_on_compact_regularSet hf hWc (fun x hx => hcl hx)
-  obtain ⟨δ, hδ, hstay⟩ := exists_uniform_flow_time hF.continuous hzero hK hW hKW
+  obtain ⟨δ, hδ, hstay⟩ := Internal.exists_uniform_flow_time hF.continuous hzero hK hW hKW
   let r := min ε δ
   have hr : 0 < r := lt_min hε hδ
   have hrε : r ≤ ε := min_le_left _ _

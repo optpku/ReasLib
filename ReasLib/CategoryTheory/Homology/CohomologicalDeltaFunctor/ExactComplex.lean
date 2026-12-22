@@ -53,8 +53,8 @@ include hK
 complexes. -/
 theorem map_shortExact {S : ShortComplex A} (hS : S.ShortExact) :
     (S.map K).ShortExact := by
-  haveI : PreservesFiniteLimits K := hK.1
-  haveI : PreservesFiniteColimits K := hK.2
+  have : PreservesFiniteLimits K := hK.1
+  have : PreservesFiniteColimits K := hK.2
   exact hS.map_of_exact K
 
 /-- The connecting morphism in homology of the image of a short exact sequence. -/
@@ -67,7 +67,7 @@ noncomputable def connecting {S : ShortComplex A} (hS : S.ShortExact) (n : ℕ) 
 /-- The degree-zero image of the first map of a short exact sequence is monic. -/
 theorem mono_map_f_zero {S : ShortComplex A} (hS : S.ShortExact) :
     Mono ((degree K 0).obj.map S.f) := by
-  haveI : Mono (K.map S.f) := (map_shortExact K hK hS).mono_f
+  have : Mono (K.map S.f) := (map_shortExact K hK hS).mono_f
   exact HomologicalComplex.mono_homologyMap_of_mono_of_not_rel (K.map S.f) 0
     (fun i ↦ Nat.succ_ne_zero i)
 

@@ -148,67 +148,6 @@ private lemma mixedGram_transpose_mul_inv_mul
     Matrix.one_mul, Matrix.nonsing_inv_mul S hSdet]
 
 omit [CompleteSpace E] in
-private lemma tensorInnerPointwise_0s_sum_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (a : ι → ℝ)
-    (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-    (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    covariantTensorInnerPointwise (I := I) (M := M) s g x (∑ i ∈ A, a i • ψ i) T =
-      ∑ i ∈ A, a i *
-        covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ i) T := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp [tensorInnerPointwise_0s_zero_left]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, tensorInnerPointwise_0s_add_left,
-        tensorInnerPointwise_0s_smul_left, ih, Finset.sum_insert hi]
-
-omit [CompleteSpace E] in
-private lemma tensorInnerPointwise_0s_sum_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (a : ι → ℝ)
-    (S : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ)
-    (ψ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    covariantTensorInnerPointwise (I := I) (M := M) s g x S (∑ i ∈ A, a i • ψ i) =
-      ∑ i ∈ A, a i *
-        covariantTensorInnerPointwise (I := I) (M := M) s g x S (ψ i) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp [tensorInnerPointwise_0s_zero_right]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, tensorInnerPointwise_0s_add_right,
-        tensorInnerPointwise_0s_smul_right, ih, Finset.sum_insert hi]
-
-omit [CompleteSpace E] in
-private lemma tensorInnerPointwise_0s_bisum
-    (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
-    {ι : Type*} (A : Finset ι) (c d : ι → ℝ)
-    (ψ φ : ι → ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
-    covariantTensorInnerPointwise (I := I) (M := M) s g x
-        (∑ a ∈ A, c a • ψ a) (∑ b ∈ A, d b • φ b) =
-      ∑ a ∈ A, ∑ b ∈ A,
-        (c a * d b) *
-          covariantTensorInnerPointwise (I := I) (M := M) s g x (ψ a) (φ b) := by
-  classical
-  rw [tensorInnerPointwise_0s_sum_smul_left]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [tensorInnerPointwise_0s_sum_smul_right, Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  ring
-
-omit [Module.Finite ℝ E] [CompleteSpace E] in
-private lemma curryLeft_sum_smul {s : ℕ}
-    (P : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ)
-    {ι : Type*} (A : Finset ι) (c : ι → ℝ) (w : ι → E) :
-    P.curryLeft (∑ a ∈ A, c a • w a) =
-      ∑ a ∈ A, c a • P.curryLeft (w a) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp
-  | insert a A ha ih =>
-      rw [Finset.sum_insert ha, map_add, map_smul, ih, Finset.sum_insert ha]
-
-omit [CompleteSpace E] in
 private lemma tensorInnerPointwise_0s_succ_orthoFrame
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     (frame : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E)
@@ -238,7 +177,7 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
           mixedGram (I := I) (M := M) g x frame i a • P.curryLeft (frame a) := by
     intro P i
     rw [hmodel_exp i]
-    exact curryLeft_sum_smul (E := E) P Finset.univ _ _
+    simp only [map_sum, map_smul]
   have hstep : ∀ i j : Fin (Module.finrank ℝ E),
       (gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           covariantTensorInnerPointwise (I := I) (M := M) s g x
@@ -252,8 +191,9 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
               (S.curryLeft (frame a)) (T.curryLeft (frame b)) := by
     intro i j
     rw [hcurry_exp S i, hcurry_exp T j]
-    rw [tensorInnerPointwise_0s_bisum (I := I) (M := M) g x s
-      (A := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
+    rw [Internal.tensorInnerPointwise_0s_sum_sum (I := I) (M := M) g x s
+      (A := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
+      (B := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro a _

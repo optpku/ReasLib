@@ -117,19 +117,19 @@ private lemma inverseMetricSharpKoszul_eq_connectionDifference (g₀ g₁ : Smoo
   rw [inverseMetricSharpFib_inner (I := I) g₁ x _ z, cotangentToDualLinear_apply,
     koszulCovGradCovec_dual_apply (I := I) (M := M) g₀ g₁ X Y x z]
 
-private lemma vec2_upd_zero {F : Type*} (a b z : F) :
+protected lemma Internal.vec2_upd_zero {F : Type*} (a b z : F) :
     Function.update ![a, b] 0 z = ![z, b] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
-private lemma vec2_upd_one {F : Type*} (a b z : F) :
+protected lemma Internal.vec2_upd_one {F : Type*} (a b z : F) :
     Function.update ![a, b] 1 z = ![a, z] := by
   funext k
   fin_cases k <;> simp [Function.update]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0sCLM_ext_unit {s : ℕ} {x : M}
+protected lemma Internal.tensor0sCLM_ext_unit {s : ℕ} {x : M}
     {φ ψ : Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace s I x}
     (h : φ (unitZeroSec (I := I) (M := M) x) = ψ (unitZeroSec (I := I) (M := M) x)) :
     φ = ψ := by
@@ -139,7 +139,7 @@ private lemma tensor0sCLM_ext_unit {s : ℕ} {x : M}
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma coefficient_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
+protected lemma Internal.connectionDifferenceCoefficient_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (x : M) :
     (P.toSection x : Tensor0SBundle.TensorRSSpace 0 2 I x) =
       unitScalarRSLift (I := I) (M := M) x
@@ -152,7 +152,7 @@ private lemma coefficient_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M
           ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
               Tensor0SBundle.Tensor0SSpace 2 I x from P.toSection x)
             (unitZeroSec (I := I) (M := M) x))) := by
-    apply tensor0sCLM_ext_unit (I := I) (M := M)
+    apply Internal.tensor0sCLM_ext_unit (I := I) (M := M)
     rw [unitScalarRSLift_apply_unit]
   exact h
 
@@ -236,7 +236,7 @@ private lemma secondCovGrad_pair_antisym (g₀ : SmoothRiemannianMetric I M)
       unitScalarRSLift (I := I) (M := M) x
         ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
           P.toSection x) (unitZeroSec (I := I) (M := M) x)) from
-    coefficient_eq_unitScalarRSLift (I := I) (M := M) g₀ P x]
+    Internal.connectionDifferenceCoefficient_eq_unitScalarRSLift (I := I) (M := M) g₀ P x]
   rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g₀ 2 x (X x) (Y x)
     ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ] Tensor0SBundle.Tensor0SSpace 2 I x from
       P.toSection x) (unitZeroSec (I := I) (M := M) x))]
@@ -273,7 +273,7 @@ private lemma secondCovGrad_pair_antisym (g₀ : SmoothRiemannianMetric I M)
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,
     show (![c, d] : Fin 2 → TangentSpace I x) 1 = d from rfl,
-    vec2_upd_zero, vec2_upd_one]
+    Internal.vec2_upd_zero, Internal.vec2_upd_one]
   have hbase : ∀ u : TangentSpace I x,
       baseSlotCurv (I := I) g₀ Xb Yb x u =
         riemannOp (LeviCivita (I := I) g₀) x (X x) (Y x) u := by
@@ -411,13 +411,13 @@ private lemma tensor0S_toModel_secondSlot_orthoFrame_sum (g₁ : SmoothRiemannia
         (![e p, e p] : Fin 2 → E) 1
         (g₁.inner x omv (smoothOrthoFrame (I := I) g₁ x b x))
         (e (smoothOrthoFrame (I := I) g₁ x b x))
-    rw [hsm, vec2_upd_one, smul_eq_mul]
+    rw [hsm, Internal.vec2_upd_one, smul_eq_mul]
   have hfinal : (![e p, e omv] : Fin 2 → E) =
       Function.update (![e p, e p] : Fin 2 → E) 1
         (∑ b : Fin (Module.finrank ℝ E),
           g₁.inner x omv (smoothOrthoFrame (I := I) g₁ x b x) •
             e (smoothOrthoFrame (I := I) g₁ x b x)) := by
-    rw [vec2_upd_one, hexpE]
+    rw [Internal.vec2_upd_one, hexpE]
   rw [hfinal, hkey]
 
 omit [SigmaCompactSpace M] in
@@ -597,7 +597,7 @@ private lemma toModel_secondSlot_neg (x : M) (D : Tensor0SBundle.Tensor0SSpace 2
   let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
   have hbase : (![e p, e (-w)] : Fin 2 → E) =
       Function.update (![e p, e w] : Fin 2 → E) 1 ((-1 : ℝ) • e w) := by
-    rw [vec2_upd_one, map_neg, neg_one_smul]
+    rw [Internal.vec2_upd_one, map_neg, neg_one_smul]
   rw [hbase]
   have hsm := (Tensor0SBundle.Tensor0SSpace.toModel D).toMultilinearMap.map_update_smul
     (![e p, e w] : Fin 2 → E) 1 (-1 : ℝ) (e w)
@@ -605,7 +605,7 @@ private lemma toModel_secondSlot_neg (x : M) (D : Tensor0SBundle.Tensor0SSpace 2
       (Function.update (![e p, e w] : Fin 2 → E) 1 ((-1 : ℝ) • e w)) =
     (-1 : ℝ) • (Tensor0SBundle.Tensor0SSpace.toModel D)
       (Function.update (![e p, e w] : Fin 2 → E) 1 (e w)) from hsm]
-  rw [vec2_upd_one, smul_eq_mul]
+  rw [Internal.vec2_upd_one, smul_eq_mul]
   ring
 
 omit [CompactSpace M] [I.Boundaryless] in
@@ -1098,10 +1098,10 @@ private lemma metric_eq_self_add_zero_symm (g₀ : SmoothRiemannianMetric I M) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma zero_tensor_bilinear_symm (g₀ : SmoothRiemannianMetric I M) :
+theorem _root_.DifferentialGeometry.Analysis.Spectral.zero_metricPerturbation_symmetric (g : SmoothRiemannianMetric I M) :
     ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x v w =
-        smoothCcTensorBilinForm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2) x w v := by
+      smoothCcTensorBilinForm (I := I) g (0 : SmoothCcTensor g 0 2) x v w =
+        smoothCcTensorBilinForm (I := I) g (0 : SmoothCcTensor g 0 2) x w v := by
   intro x v w
   rw [ccTensorBilin_zero, ccTensorBilin_zero]
 
@@ -1590,7 +1590,7 @@ theorem ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
                 (smoothOrthoFrame (I := I) g₀ x a x) (v 0) (v 1) : E)] := by
     intro a
     have h := movingTraceRow_decomposition (I := I) (M := M) g₀ g₀ (0 : SmoothCcTensor g₀ 0 2)
-      (metric_eq_self_add_zero_symm (I := I) (M := M) g₀) (zero_tensor_bilinear_symm (I := I) (M := M) g₀) x
+      (metric_eq_self_add_zero_symm (I := I) (M := M) g₀) (Spectral.zero_metricPerturbation_symmetric (I := I) (M := M) g₀) x
       ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
               Tensor0SBundle.Tensor0SSpace 2 I x from
             W.toSection x) (unitTensor (I := I) (M := M) x)) (v 0) (v 1) a

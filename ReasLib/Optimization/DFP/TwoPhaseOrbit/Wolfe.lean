@@ -61,17 +61,6 @@ end DFP.TwoPhaseOrbit.State.ExactCycle
 
 namespace DFP.TwoPhaseOrbit
 
-/-- Orthogonal transport preserves the Euclidean inner product of two
-coordinate vectors. -/
-private theorem inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
-    (R : Matrix (Fin 2) (Fin 2) ℝ)
-    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
-    (u v : Fin 2 → ℝ) :
-    inner ℝ (WithLp.toLp 2 (R *ᵥ u)) (WithLp.toLp 2 (R *ᵥ v)) = u ⬝ᵥ v := by
-  rw [EuclideanSpace.inner_eq_star_dotProduct]
-  simpa [dotProduct_comm] using
-    Matrix.dotProduct_mulVec_eq_of_mem_specialOrthogonalGroup R hR v u
-
 /-- A selected exact phase transports its abstract weak-Wolfe and positive
 secant-curvature certificates to the corresponding physical endpoint step. -/
 private theorem endpointPhaseCurvatureCertificates
@@ -93,7 +82,7 @@ private theorem endpointPhaseCurvatureCertificates
     rw [endpointGradient_eq_exactStepTransport orbit j i h,
       endpointStep_eq_exactStepTransport orbit j i h]
     rw [DFP.AbstractSecantStep.slope_def]
-    exact inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
+    exact Matrix.inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
       ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
       (h.step i).gradient (h.step i).displacement
   have hnext :
@@ -104,7 +93,7 @@ private theorem endpointPhaseCurvatureCertificates
     rw [endpointGradient_succ_eq_exactStepTransport orbit j i h,
       endpointStep_eq_exactStepTransport orbit j i h]
     rw [DFP.AbstractSecantStep.nextSlope_def]
-    exact inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
+    exact Matrix.inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
       ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
       (h.step i).nextGradient (h.step i).displacement
   have hnextEq :

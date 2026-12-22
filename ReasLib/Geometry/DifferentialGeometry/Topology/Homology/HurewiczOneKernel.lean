@@ -23,23 +23,20 @@ theorem mem_stdSimplex_fin_three {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc
   · fin_cases i <;> assumption
   · simpa [Fin.sum_univ_three] using h
 
-theorem unitInterval_sub_nonneg (s : unitInterval) : 0 ≤ 1 - (s : ℝ) :=
-  _root_.unitInterval.one_sub_nonneg s
-
 def simplexEdgePoint0 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![0, 1 - (s : ℝ), (s : ℝ)],
-      mem_stdSimplex_fin_three le_rfl (unitInterval_sub_nonneg s) s.2.1 (by ring)⟩
+      mem_stdSimplex_fin_three le_rfl (unitInterval.one_sub_nonneg s) s.2.1 (by ring)⟩
 
 def simplexEdgePoint1 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![1 - (s : ℝ), 0, (s : ℝ)],
-      mem_stdSimplex_fin_three (unitInterval_sub_nonneg s) le_rfl s.2.1 (by ring)⟩
+      mem_stdSimplex_fin_three (unitInterval.one_sub_nonneg s) le_rfl s.2.1 (by ring)⟩
 
 def simplexEdgePoint2 (s : unitInterval) : Convexity.StdSimplex ℝ (Fin 3) :=
   (Convexity.StdSimplex.coordinateEquiv ℝ (Fin 3)).symm
     ⟨![1 - (s : ℝ), (s : ℝ), 0],
-      mem_stdSimplex_fin_three (unitInterval_sub_nonneg s) s.2.1 le_rfl (by ring)⟩
+      mem_stdSimplex_fin_three (unitInterval.one_sub_nonneg s) s.2.1 le_rfl (by ring)⟩
 
 theorem continuous_simplexEdgePoint0 : Continuous simplexEdgePoint0 := by
   apply (Convexity.StdSimplex.coordinateHomeomorph ℝ (Fin 3)).symm.continuous.comp
@@ -180,7 +177,7 @@ theorem simplexMap_succAbove_zero (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (0 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint0 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint0, Fin.succAbove]
@@ -189,7 +186,7 @@ theorem simplexMap_succAbove_one (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (1 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint1 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint1, Fin.succAbove]
@@ -198,7 +195,7 @@ theorem simplexMap_succAbove_two (s : unitInterval) :
     Convexity.StdSimplex.map (Fin.succAbove (2 : Fin 3)) (Convexity.StdSimplex.homeomorphI.symm s) =
       simplexEdgePoint2 s := by
   change Convexity.StdSimplex.map _ (Convexity.StdSimplex.duple 0 1
-    (unitInterval_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
+    (unitInterval.one_sub_nonneg s) s.property.1 (sub_add_cancel 1 _)) = _
   rw [Convexity.StdSimplex.map_duple]
   ext j
   fin_cases j <;> simp [simplexEdgePoint2, Fin.succAbove]

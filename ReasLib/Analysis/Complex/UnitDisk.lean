@@ -28,6 +28,17 @@ public section
 
 namespace Complex
 
+/- Contributed by Xuanzhi Ren. -/
+/-- On the closed unit disk, the squared distance to `1` is
+controlled by the real-part defect. -/
+lemma norm_sub_one_sq_le_two_mul_one_sub_re {z : ℂ} (hz : ‖z‖ ≤ 1) :
+    ‖z - 1‖ ^ 2 ≤ 2 * (1 - Complex.re z) := by
+  have hzsq : normSq z ≤ 1 :=
+    le_of_not_gt fun h ↦ (not_lt_of_ge hz) (one_lt_normSq_iff.mp h)
+  rw [← normSq_eq_norm_sq, normSq_sub]
+  simp only [map_one, mul_one]
+  linarith
+
 /-- `‖a - z‖ ≤ ‖1 - a z‖` for real `a` with `|a| ≤ 1` and complex `z` in the closed unit disk.
 The difference of squares is `(1-a²)(1-‖z‖²)`. For complex `a`, the cross terms
 contribute `(conj a - a)(z - conj z)`, which need not vanish. -/

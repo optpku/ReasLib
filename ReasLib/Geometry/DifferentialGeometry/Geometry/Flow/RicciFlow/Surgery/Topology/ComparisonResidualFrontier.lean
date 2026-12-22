@@ -83,24 +83,6 @@ theorem rfs_child_comparison_of_inputs
 
 end GeometricCutoffRecord
 
-namespace SmoothCutCapTransition
-
-variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
-
-theorem middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent :
-    E.middleSphereCuttingSeparation ↔ E.ComponentwisePuncturedCoreOfParent :=
-  Iff.rfl
-
-theorem child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation
-    (hcover : E.childCollaredStarCoverProducer) (hsep : E.middleSphereCuttingSeparation)
-    (c : ConnectedComponents Q.Carrier)
-    [SimplyConnectedSpace (P.component (E.childParent c)).toClosedOrientedManifold.Carrier] :
-    SimplyConnectedSpace (Q.component c).toClosedOrientedManifold.Carrier :=
-  E.child_simplyConnected_of_puncturedCoreProducer hcover
-    (E.componentwisePuncturedCoreOfParent_of_middleSphereCuttingSeparation hsep) c
-
-end SmoothCutCapTransition
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 open Lean in
@@ -109,8 +91,8 @@ run_cmd do
   for n in [``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.localTerminalDistanceControl_of_collapseDegreeLipschitzInput,
       ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.ComparisonSupport.rfs_collapse_degree_of_lipschitzInput_and_classGenerator,
       ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRecord.rfs_child_comparison_of_inputs,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.middleSphereCuttingSeparation_iff_componentwisePuncturedCoreOfParent,
-      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_collaredStarCoverProducer_and_middleSphereCuttingSeparation] do
+      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent,
+      ``DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.child_simplyConnected_of_puncturedCoreProducer] do
     let axs ← Lean.collectAxioms n
     unless axs.all (fun a => allowed.contains a) do
       throwError "unexpected dependencies for {n}: {axs}"

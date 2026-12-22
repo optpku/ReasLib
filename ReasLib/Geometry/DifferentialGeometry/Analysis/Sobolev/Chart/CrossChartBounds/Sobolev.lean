@@ -98,9 +98,9 @@ theorem crossChartJointK
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_M
     with hKEα_def
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
+    kEuclid_compact (I := I) (M := M) γ hKM_compact hKM_in_γ
   have hKEα_compact : IsCompact K_E_α :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
+    kEuclid_compact (I := I) (M := M) α hKM_compact hKM_in_α
   have hKEγ_subset_target : K_E_γ ⊆ chartTargetEuclid (I := I) (M := M) γ := by
     intro y hy
     rcases hy with ⟨x, hxK, hxy⟩

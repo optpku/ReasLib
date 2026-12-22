@@ -12,7 +12,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem isPLHomeomorphInto_of_isPLOn_compact_model {N : Type*} [TopologicalSpace N]
+theorem IsPLOn.isPLHomeomorphInto_of_isCompact {N : Type*} [TopologicalSpace N]
     [T2Space N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     {P : Set (EuclideanSpace ℝ (Fin 3))} {f : EuclideanSpace ℝ (Fin 3) → N}
     (hf : IsPLOn 3 3 f P) (hP : IsCompact P) (hinj : InjOn f P) :
@@ -129,7 +129,7 @@ theorem IsPLHomeomorphInto.mono_of_isPLCellOn {d : ℕ} {Z S B : Set M₁} {G : 
     intro x hx y hy hxy
     exact hu.injOn hx hy (hG.injOn (hmap hx) (hmap hy) hxy)
   have hGuemb : IsPLHomeomorphInto 3 (G ∘ u) P :=
-    isPLHomeomorphInto_of_isPLOn_compact_model hGu hPcompact hGuinj
+    IsPLOn.isPLHomeomorphInto_of_isCompact hGu hPcompact hGuinj
   have huleft : LeftInvOn (Function.invFunOn u P) u P := hu.injOn.leftInvOn_invFunOn
   have humap : MapsTo (Function.invFunOn u P) (u '' P) P :=
     hu.injOn.bijOn_image.surjOn.mapsTo_invFunOn

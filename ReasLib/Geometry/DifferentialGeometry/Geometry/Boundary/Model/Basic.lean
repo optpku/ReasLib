@@ -14,7 +14,6 @@ import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
-
 noncomputable section
 
 open Set Function Topology
@@ -179,9 +178,6 @@ section Compat
 
 variable (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
 
-theorem proj_inclH_apply (x : hI.boundaryH) :
-    hI.projE (I (hI.inclH x)) = hI.boundaryI x := hI.proj_inclH_compat x
-
 theorem projE_comp_I_comp_inclH :
     hI.projE ∘ I ∘ hI.inclH = hI.boundaryI := by
   funext x
@@ -196,9 +192,6 @@ variable (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
 theorem mem_range_I_inclH_iff (y : E) :
     y ∈ Set.range (I ∘ hI.inclH) ↔ ∃ x : hI.boundaryH, I (hI.inclH x) = y := by
   rfl
-
-theorem isClosed_range_I_inclH : IsClosed (Set.range (I ∘ hI.inclH)) :=
-  hI.inclH_isClosed_image
 
 omit hI in
 theorem isClosed_frontier_range :
@@ -241,13 +234,6 @@ section NullSetDerived
 
 variable (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
 variable [FiniteDimensional ℝ E]
-
-theorem range_frontier_basisAddHaar_volume_zero :
-    letI : MeasurableSpace E := borel E
-    haveI : BorelSpace E := ⟨rfl⟩
-    ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
-        (frontier (Set.range I)) = 0 := by
-  exact hI.range_frontier_basis_addHaar_zero
 
 theorem range_inclH_basisAddHaar_volume_zero :
     letI : MeasurableSpace E := borel E

@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
@@ -232,7 +231,7 @@ private theorem laplacianAt_time_contDiffAt_on
           chartDensityOnE (I := I) g α ((extChartAt I α) x) := by
       have hvw0 : ΔG (I := I) g ⟨u t, hslice t (D.regular_subset ht)⟩ x =
           chartVossWeylLaplacian (I := I) g α (u t) x :=
-        voss_weyl_laplacian_formula_pointwise (I := I) g α
+        voss_weyl_laplacian_formula_of_closed (I := I) g α
           (hslice t (D.regular_subset ht)) hxsrc
       rw [hvw0]
       simp only [chartVossWeylLaplacian, chartDensityOnE, chartDensity]
@@ -408,14 +407,12 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     (fun τ hτ x => hpos τ x)
     ha hab (by intro τ hτ; trivial) (by intro τ hτ; trivial) (by intro τ hτ; trivial) x
 
-alias metric_inner_nonneg := _root_.DifferentialGeometry.metric_inner_self_nonneg
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
 theorem metric_inner_add_inner_ge_neg_quarter
     (g : SmoothRiemannianMetric I M) (x : M) (p v : TangentSpace I x) :
     -(1 / 4) * g.inner x v v ≤ g.inner x p p + g.inner x p v := by
   let w : TangentSpace I x := p + ((1 / 2 : ℝ)) • v
-  have hnonneg : 0 ≤ g.inner x w w := metric_inner_nonneg g x w
+  have hnonneg : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w
   have hsq : g.inner x w w = g.inner x p p + g.inner x p v + (1 / 4) * g.inner x v v := by
     have hlin1 : g.inner x (p + ((1 / 2 : ℝ)) • v) = g.inner x p + ((1 / 2 : ℝ)) • g.inner x v := by
       rw [(g.inner x).map_add]
@@ -498,7 +495,7 @@ theorem heat_solution_harnack_of_nonnegative_ricci_on
     obtain ⟨v, hv_exp, hv_len⟩ :=
       hopf_rinow_expMapIntrinsic_surjective_minimizing (I := I) g hEnorm x y
     let uvec : TangentSpace I x := d⁻¹ • v
-    have hvv_nn : 0 ≤ g.inner x v v := metric_inner_nonneg g x v
+    have hvv_nn : 0 ≤ g.inner x v v := metric_inner_self_nonneg g x v
     have hvv_sq : g.inner x v v = d ^ 2 := by
       have := congrArg (· ^ 2) hv_len
       simpa [Real.sq_sqrt hvv_nn] using this

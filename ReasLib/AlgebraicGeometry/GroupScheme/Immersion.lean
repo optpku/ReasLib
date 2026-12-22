@@ -38,23 +38,6 @@ universe u
 
 namespace AlgebraicGeometry.GroupScheme
 
-/-- Field-extension base change identifies the preimage of a morphism's set-theoretic range with
-the range of the base-changed morphism. -/
-private theorem baseChange_preimage_range_eq_range
-    {k K : Type u} [Field k] [Field K] [Algebra k K]
-    {G' G : SchemeOverField k} (i : G' ⟶ G) :
-    (FieldExtension.Over.toSource k K G) ⁻¹' Set.range i.left =
-      Set.range (((FieldExtension.Over.functor k K).map i).left) := by
-  change (Limits.pullback.fst G.hom (FieldExtension.specMap k K)) ⁻¹' Set.range i.left =
-    Set.range
-      (Limits.pullback.map G'.hom (FieldExtension.specMap k K) G.hom
-        (FieldExtension.specMap k K) i.left (𝟙 _) (𝟙 _)
-        (by simpa using Over.w i) (by simp))
-  symm
-  simpa [Set.range_id, Set.inter_eq_left] using
-    (Scheme.Pullback.range_map G'.hom (FieldExtension.specMap k K) G.hom
-      (FieldExtension.specMap k K) i.left (𝟙 _) (𝟙 _) (by simp) (by simp))
-
 /-- The projection from a field-extension base change is a quotient map. -/
 private theorem baseChange_toSource_isQuotientMap
     {k K : Type u} [Field k] [Field K] [Algebra k K] (X : SchemeOverField k) :

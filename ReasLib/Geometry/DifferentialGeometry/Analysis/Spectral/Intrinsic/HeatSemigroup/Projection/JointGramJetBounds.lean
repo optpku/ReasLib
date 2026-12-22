@@ -22,7 +22,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSect
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
@@ -50,25 +49,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private lemma norm_iteratedFDeriv_clm_le
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
-    ‖iteratedFDeriv ℝ i (fun p => L p) x‖ ≤ (‖L‖ + 1) ^ i := by
-  have hD1 : (1 : ℝ) ≤ ‖L‖ + 1 := by have := norm_nonneg L; linarith
-  rcases Nat.lt_or_ge i 2 with hlt | hge
-  · interval_cases i
-    rw [norm_iteratedFDeriv_one, ContinuousLinearMap.fderiv]
-    simp only [pow_one]; linarith [norm_nonneg L]
-  · obtain ⟨j, rfl⟩ : ∃ jj, i = (jj + 1) + 1 := ⟨i - 2, by omega⟩
-    have hz : ‖iteratedFDeriv ℝ ((j + 1) + 1) (fun p => L p) x‖ = 0 := by
-      rw [← norm_iteratedFDeriv_fderiv]
-      have hfd : fderiv ℝ (fun p => L p) = fun _ : F => (L : F →L[ℝ] G) := by
-        funext y; exact ContinuousLinearMap.fderiv L
-      rw [hfd, iteratedFDeriv_const_of_ne (by omega) (L : F →L[ℝ] G)]
-      simp
-    rw [hz]; positivity
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma norm_iteratedFDerivWithin_compFst_le
@@ -100,7 +80,7 @@ lemma norm_iteratedFDerivWithin_compFst_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le (by exact_mod_cast le_top)) hq
       rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
+      exact Internal.norm_iteratedFDeriv_clm_le L i hi1 q)
   have hcomp : (f ∘ (fun p : ℝ × E => p.1)) = (fun p : ℝ × E => f p.1) := rfl
   rw [hcomp] at hbound
   exact hbound
@@ -131,7 +111,7 @@ lemma norm_iteratedFDerivWithin_compSnd_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_snd (𝕜 := ℝ)).contDiffAt.of_le (by exact_mod_cast le_top)) hq
       rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
+      exact Internal.norm_iteratedFDeriv_clm_le L i hi1 q)
   have hcomp : (spatial ∘ (fun p : ℝ × E => p.2)) = (fun p : ℝ × E => spatial p.2) := rfl
   rw [hcomp] at hbound
   exact hbound
@@ -167,7 +147,7 @@ lemma norm_iteratedFDerivWithin_compFst_le_ofOrder
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le (by exact_mod_cast le_top)) hq
       rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
+      exact Internal.norm_iteratedFDeriv_clm_le L i hi1 q)
   have hcomp : (f ∘ (fun p : ℝ × E => p.1)) = (fun p : ℝ × E => f p.1) := rfl
   rw [hcomp] at hbound
   exact hbound

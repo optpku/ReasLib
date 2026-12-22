@@ -44,11 +44,11 @@ theorem isPreconnected_inter_affine_lt_of_edgeGraph_preconnected
   · intro v
     exact (((starConvex_closedStar K).inter
       (((convex_Iio r).affine_preimage a).starConvex v.2)).isPathConnected
-      ⟨mem_closedStar_of_singleton_mem K v.1.2, v.2⟩).isConnected.isPreconnected
+      ⟨mem_closedStar_self K v.1.2, v.2⟩).isConnected.isPreconnected
   · intro u v
     have hadj {b c : V}
         (hbc : ((SimplicialComplex.edgeGraph K).induce V).Adj b c) : (C b ∩ C c).Nonempty := by
-      refine ⟨b.1, ⟨mem_closedStar_of_singleton_mem K b.1.2, b.2⟩, ?_, b.2⟩
+      refine ⟨b.1, ⟨mem_closedStar_self K b.1.2, b.2⟩, ?_, b.2⟩
       exact mem_biUnion
         ⟨hbc.2, subset_convexHull ℝ (({(b.1 : E), (c.1 : E)} : Finset E) : Set E) (by simp)⟩
         (subset_convexHull ℝ (({(b.1 : E), (c.1 : E)} : Finset E) : Set E) (by simp))

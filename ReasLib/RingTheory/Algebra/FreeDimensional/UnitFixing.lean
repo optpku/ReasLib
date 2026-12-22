@@ -22,8 +22,6 @@ by the condition that the linear automorphism sends the unit vector to itself.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 open AlgebraicGeometry Matrix
 noncomputable section
 universe u

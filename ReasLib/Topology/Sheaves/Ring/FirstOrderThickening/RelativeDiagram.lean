@@ -47,13 +47,13 @@ variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{
 /-- The underlying additive sheaf map of an `𝒪`-module morphism landing in a restriction of
 scalars. -/
 def toAdditive {O O' : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
-    (α : O ⟶ O') {M : SheafOfModules (ringSheaf (Opens.grothendieckTopology X) O)}
-    {N : SheafOfModules (ringSheaf (Opens.grothendieckTopology X) O')}
+    (α : O ⟶ O') {M : SheafOfModules (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O)}
+    {N : SheafOfModules (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O')}
     (φ : M ⟶ (restrictionAlong α).obj N) :
-    (SheafOfModules.toSheaf (ringSheaf (Opens.grothendieckTopology X) O)).obj M ⟶
-      (SheafOfModules.toSheaf (ringSheaf (Opens.grothendieckTopology X) O')).obj N :=
-  (SheafOfModules.toSheaf (ringSheaf (Opens.grothendieckTopology X) O)).map φ ≫
-    (SheafOfModules.restrictScalarsCompToSheaf (ringSheafMap α)).hom.app N
+    (SheafOfModules.toSheaf (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O)).obj M ⟶
+      (SheafOfModules.toSheaf (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O')).obj N :=
+  (SheafOfModules.toSheaf (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology X) O)).map φ ≫
+    (SheafOfModules.restrictScalarsCompToSheaf (Sheaf.ringSheafOfCommMap α)).hom.app N
 
 variable {OS' OS OX' OX : CategoryTheory.Sheaf (Opens.grothendieckTopology X) CommRingCat.{u}}
 

@@ -59,7 +59,7 @@ theorem residueField_projectiveDimension_ne_top
     [IsFiniteGlobalDimensionRing R] :
     projectiveDimension (ModuleCat.of R (IsLocalRing.ResidueField R)) ≠ ⊤ := by
   obtain ⟨n, hn⟩ := IsFiniteGlobalDimensionRing.exists_bound (R := R)
-  letI := hn
+  let := hn
   exact (projectiveDimension_ne_top_iff _).mpr
     ⟨n, HasGlobalDimensionLE.hasProjectiveDimensionLE _⟩
 

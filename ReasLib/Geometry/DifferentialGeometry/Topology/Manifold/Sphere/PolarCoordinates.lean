@@ -14,6 +14,11 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
+theorem norm_sphere_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (q : sphere (0 : E) 1 × ℝ) (hq : 0 < q.2) :
+    ‖q.2 • q.1.val‖ = q.2 := by
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hq, norm_eq_of_mem_sphere, mul_one]
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 

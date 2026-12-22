@@ -297,19 +297,6 @@ lemma chainComplexπ_cokerIso_hom :
 def homologyCokerIso (n : ℕ) : (pairInf A B).homology R n ≅ (pairSup A B).homology R n :=
   homologyMapIso (cokerIso A B R) n
 
-@[reassoc]
-lemma chainComplexMap_right_chainComplexπ {P P' : SSetPair.{u}} (φ : P ⟶ P') :
-    SSet.chainComplexMap φ.right R ≫ P'.chainComplexπ R =
-      P.chainComplexπ R ≫ SSetPair.chainComplexMap φ R :=
-  ((SSetPair.chainComplexFunctorπ (ModuleCat.{u} ℤ)).app R).naturality φ
-
-@[reassoc]
-lemma homologyMap_right_homologyπ {P P' : SSetPair.{u}} (φ : P ⟶ P') (n : ℕ) :
-    SSet.homologyMap φ.right R n ≫ P'.homologyπ R n =
-      P.homologyπ R n ≫ SSetPair.homologyMap φ R n := by
-  simp only [SSetPair.homologyπ, SSetPair.homologyMap, SSet.homologyMap, ← homologyMap_comp,
-    chainComplexMap_right_chainComplexπ]
-
 def excisionPairMap : pairInf A B ⟶ pairSup A B :=
   SSetPair.homMk (SSet.Subcomplex.homOfLE inf_le_left) (SSet.Subcomplex.homOfLE le_sup_right)
     rfl

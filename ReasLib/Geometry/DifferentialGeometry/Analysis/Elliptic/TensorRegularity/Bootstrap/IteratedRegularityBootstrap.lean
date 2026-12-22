@@ -24,7 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -675,7 +674,7 @@ private theorem smooth_cc_wkp2_wkpNorm_le
     rw [wkpNorm_zero, ← hs_eLp_sq]
   refine h_engine_le.trans ?_
   rw [ENNReal.ofReal_mul hC_nn,
-    (rpow_half_ofReal_eq_ofReal_sqrt hD_nn).symm]
+    (ENNReal.rpow_half_ofReal_eq_ofReal_sqrt hD_nn).symm]
   refine mul_le_mul_of_nonneg_left ?_ (zero_le)
   have hD_split : ENNReal.ofReal D =
       ENNReal.ofReal
@@ -725,16 +724,16 @@ private theorem tensorComponent_aPriori_succ
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (m : ℕ) (P₀ : CompIdx E r s)
+    (m : ℕ) (P₀ : TensorCompIdx (E := E) r s)
     {Ω'' : Set EuclN} (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
     (hK_Ω'' : K ⊆ Ω'') :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-      (∀ Q : CompIdx E r s,
+      (∀ Q : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
       (∀ v : SmoothCcTensor g r s,
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
@@ -910,32 +909,32 @@ theorem tensorComponent_aPriori_succ_sum
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (T F : SmoothCcTensor g r s),
       tsupport T.toFun ⊆ (chartAt H α).source →
       tsupport F.toFun ⊆ (chartAt H α).source →
-      (∀ P : CompIdx E r s,
+      (∀ P : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-      (∀ Q : CompIdx E r s,
+      (∀ Q : TensorCompIdx (E := E) r s,
         tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
       (∀ v : SmoothCcTensor g r s,
         ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
           tensorL2Inner (I := I) (M := M) g r s F.toFun v.toFun) →
-      (∑ P : CompIdx E r s,
+      (∑ P : TensorCompIdx (E := E) r s,
         iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') ≤
         ENNReal.ofReal C *
-          ((∑ Q : CompIdx E r s,
+          ((∑ Q : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) m 2
                 (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-            ∑ P : CompIdx E r s,
+            ∑ P : TensorCompIdx (E := E) r s,
               iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                 (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
   classical
-  have h_succ : ∀ P₀ : CompIdx E r s, ∃ C : ℝ, 0 ≤ C ∧
+  have h_succ : ∀ P₀ : TensorCompIdx (E := E) r s, ∃ C : ℝ, 0 ≤ C ∧
       ∀ (T F : SmoothCcTensor g r s),
         tsupport T.toFun ⊆ (chartAt H α).source →
         tsupport F.toFun ⊆ (chartAt H α).source →
-        (∀ P : CompIdx E r s,
+        (∀ P : TensorCompIdx (E := E) r s,
           tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-        (∀ Q : CompIdx E r s,
+        (∀ Q : TensorCompIdx (E := E) r s,
           tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
         (∀ v : SmoothCcTensor g r s,
           ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g r s T v x
@@ -952,22 +951,22 @@ theorem tensorComponent_aPriori_succ_sum
     fun P₀ => tensorComponent_aPriori_succ (I := I) (M := M) g r s α hK
       hK_target m P₀ hΩ''_open hΩ''_compact_closure hK_Ω''
   choose Cstep hCstep_nn hCstep using h_succ
-  have h_source : ∀ P₀ : CompIdx E r s, ∃ Kc : ℝ, 0 ≤ Kc ∧
+  have h_source : ∀ P₀ : TensorCompIdx (E := E) r s, ∃ Kc : ℝ, 0 ≤ Kc ∧
       ∀ (T F : SmoothCcTensor g r s),
         tsupport T.toFun ⊆ (chartAt H α).source →
         tsupport F.toFun ⊆ (chartAt H α).source →
-        (∀ P : CompIdx E r s,
+        (∀ P : TensorCompIdx (E := E) r s,
           tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P) ⊆ K) →
-        (∀ Q : CompIdx E r s,
+        (∀ Q : TensorCompIdx (E := E) r s,
           tsupport (tensorComponentEuclid (I := I) (M := M) g r s F α Q) ⊆ K) →
         iteratedWeakSobolevNorm (d := dimE) m 2
             (tensorComponentWeakRHS (I := I) (M := M)
               g r s T F α P₀) Ω'' ≤
           ENNReal.ofReal Kc *
-            ((∑ Q : CompIdx E r s,
+            ((∑ Q : TensorCompIdx (E := E) r s,
                 iteratedWeakSobolevNorm (d := dimE) m 2
                   (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') +
-              ∑ P : CompIdx E r s,
+              ∑ P : TensorCompIdx (E := E) r s,
                 iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
                   (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'') := by
     intro P₀
@@ -977,15 +976,15 @@ theorem tensorComponent_aPriori_succ_sum
     refine ⟨Kc, hKc_nn, fun T F hT_support hF_support hT_K hF_K => ?_⟩
     exact hKc T F hT_support hF_support hT_K hF_K hΩ''_open hΩ''_target
   choose Ksrc hKsrc_nn hKsrc using h_source
-  refine ⟨∑ P₀ : CompIdx E r s, (Cstep P₀) * (Ksrc P₀ + 1),
+  refine ⟨∑ P₀ : TensorCompIdx (E := E) r s, (Cstep P₀) * (Ksrc P₀ + 1),
     Finset.sum_nonneg (fun P₀ _ =>
       mul_nonneg (hCstep_nn P₀) (by linarith [hKsrc_nn P₀])), ?_⟩
   intro T F hT_support hF_support hT_K hF_K hweak
-  set SF : ℝ≥0∞ := ∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) m 2
+  set SF : ℝ≥0∞ := ∑ Q : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) m 2
     (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'' with hSF_def
-  set ST : ℝ≥0∞ := ∑ P : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+  set ST : ℝ≥0∞ := ∑ P : TensorCompIdx (E := E) r s, iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
     (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'' with hST_def
-  have h_per : ∀ P₀ : CompIdx E r s,
+  have h_per : ∀ P₀ : TensorCompIdx (E := E) r s,
       iteratedWeakSobolevNorm (d := dimE) (m + 2) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤
         ENNReal.ofReal ((Cstep P₀) * (Ksrc P₀ + 1)) * (SF + ST) := by
@@ -996,7 +995,7 @@ theorem tensorComponent_aPriori_succ_sum
     have h_u_le_ST : iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) Ω'' ≤ ST :=
       Finset.single_le_sum
-        (f := fun P : CompIdx E r s => iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
+        (f := fun P : TensorCompIdx (E := E) r s => iteratedWeakSobolevNorm (d := dimE) (m + 1) 2
           (tensorComponentEuclid (I := I) (M := M) g r s T α P) Ω'')
         (fun P _ => zero_le) (Finset.mem_univ P₀)
     refine h_step.trans ?_

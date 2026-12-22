@@ -173,16 +173,4 @@ theorem local_entropy_volume_of_doubling [I.Boundaryless]
 
 end WeakContext
 
-section StrongContext
-
-variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
-  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-alias local_entropy_volume_closed := _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.local_entropy_volume
-
-end StrongContext
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

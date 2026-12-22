@@ -69,18 +69,18 @@ theorem mem_bentArcNeg {p : ℝ × ℝ} :
     p ∈ bentArcNeg ↔ ((-1 ≤ p.1 ∧ p.1 ≤ 0) ∧ p.2 = 0) ∨ (p.1 = 0 ∧ (0 ≤ p.2 ∧ p.2 ≤ 1)) := by
   rw [bentArcNeg, Set.mem_union, mem_crossRayNegX, mem_crossRayPosY]
 
-theorem bentArcPos_subset_spliceSquare : bentArcPos ⊆ spliceSquare := by
+theorem bentArcPos_subset_spliceSquare : bentArcPos ⊆ Set.symmetricUnitSquare := by
   intro p hp
   rw [mem_bentArcPos] at hp
-  rw [mem_spliceSquare]
+  rw [Set.mem_symmetricUnitSquare]
   rcases hp with ⟨⟨h0, h1⟩, h2⟩ | ⟨h1, h0, h2⟩
   · exact ⟨⟨by linarith, h1⟩, by rw [h2]; norm_num⟩
   · exact ⟨by rw [h1]; norm_num, h0, by linarith⟩
 
-theorem bentArcNeg_subset_spliceSquare : bentArcNeg ⊆ spliceSquare := by
+theorem bentArcNeg_subset_spliceSquare : bentArcNeg ⊆ Set.symmetricUnitSquare := by
   intro p hp
   rw [mem_bentArcNeg] at hp
-  rw [mem_spliceSquare]
+  rw [Set.mem_symmetricUnitSquare]
   rcases hp with ⟨⟨h0, h1⟩, h2⟩ | ⟨h1, h0, h2⟩
   · exact ⟨⟨h0, by linarith⟩, by rw [h2]; norm_num⟩
   · exact ⟨by rw [h1]; norm_num, by linarith, h2⟩
@@ -140,9 +140,9 @@ theorem bentArcPos_inter_spliceSquareBoundary :
       · exact absurd h (by intro hx; rw [hx] at h2; linarith)
   · rintro (rfl | rfl)
     · exact ⟨mem_bentArcPos.mpr (Or.inl ⟨⟨by norm_num, le_rfl⟩, rfl⟩),
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
     · exact ⟨mem_bentArcPos.mpr (Or.inr ⟨rfl, le_rfl, by norm_num⟩),
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
 
 theorem bentArcNeg_inter_spliceSquareBoundary :
     bentArcNeg ∩ spliceSquareBoundary = {((-1 : ℝ), (0 : ℝ)), ((0 : ℝ), (1 : ℝ))} := by
@@ -163,9 +163,9 @@ theorem bentArcNeg_inter_spliceSquareBoundary :
       · exact Or.inr (Prod.ext h1 h)
   · rintro (rfl | rfl)
     · exact ⟨mem_bentArcNeg.mpr (Or.inl ⟨⟨le_rfl, by norm_num⟩, rfl⟩),
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inl rfl⟩⟩
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inl rfl⟩⟩
     · exact ⟨mem_bentArcNeg.mpr (Or.inr ⟨rfl, by norm_num, le_rfl⟩),
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
 
 theorem bentArcPos_inter_lateral_eq :
     bentArcPos ∩ spliceSquareBoundary = spliceArcPos ∩ spliceSquareBoundary := by
@@ -249,7 +249,7 @@ theorem sum_mem_Icc_of_mem_bentArcNeg {p : ℝ × ℝ} (hp : p ∈ bentArcNeg) :
 theorem mapsTo_crossSeamChordPos : MapsTo crossSeamChordPos bentArcPos spliceArcPos := by
   intro p hp
   obtain ⟨hlow, hhigh⟩ := sum_mem_Icc_of_mem_bentArcPos hp
-  refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · rw [crossSeamChordPos_fst]; linarith
   · rw [crossSeamChordPos_fst]; linarith
   · rw [crossSeamChordPos_snd]; linarith
@@ -259,7 +259,7 @@ theorem mapsTo_crossSeamChordPos : MapsTo crossSeamChordPos bentArcPos spliceArc
 theorem mapsTo_crossSeamChordNeg : MapsTo crossSeamChordNeg bentArcNeg spliceArcNeg := by
   intro p hp
   obtain ⟨hlow, hhigh⟩ := sum_mem_Icc_of_mem_bentArcNeg hp
-  refine ⟨mem_spliceSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
+  refine ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨?_, ?_⟩, ?_, ?_⟩, ?_⟩
   · rw [crossSeamChordNeg_fst]; linarith
   · rw [crossSeamChordNeg_fst]; linarith
   · rw [crossSeamChordNeg_snd]; linarith
@@ -290,7 +290,7 @@ theorem injOn_crossSeamChordNeg : InjOn crossSeamChordNeg bentArcNeg := by
 
 theorem surjOn_crossSeamChordPos : SurjOn crossSeamChordPos bentArcPos spliceArcPos := by
   rintro q ⟨hsq, hd⟩
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   by_cases hs : 0 ≤ q.1 + q.2
   · refine ⟨(q.1 + q.2, 0), mem_bentArcPos.mpr (Or.inl ⟨⟨hs, ?_⟩, rfl⟩), ?_⟩
     · linarith [hsq.1.2, hsq.2.2]
@@ -304,7 +304,7 @@ theorem surjOn_crossSeamChordPos : SurjOn crossSeamChordPos bentArcPos spliceArc
 
 theorem surjOn_crossSeamChordNeg : SurjOn crossSeamChordNeg bentArcNeg spliceArcNeg := by
   rintro q ⟨hsq, hd⟩
-  rw [mem_spliceSquare] at hsq
+  rw [Set.mem_symmetricUnitSquare] at hsq
   by_cases hs : 0 ≤ q.1 + q.2
   · refine ⟨(0, q.1 + q.2), mem_bentArcNeg.mpr (Or.inr ⟨rfl, hs, ?_⟩), ?_⟩
     · linarith [hsq.1.2, hsq.2.2]
@@ -446,11 +446,11 @@ theorem crossSeamResolveNeg_eqOn_lateral :
   · rw [h]; exact crossSeamChordNeg_apply_negX
   · rw [Set.mem_singleton_iff.mp h]; exact crossSeamChordNeg_apply_posY
 
-theorem convex_spliceSquare : Convex ℝ spliceSquare :=
+theorem convex_spliceSquare : Convex ℝ Set.symmetricUnitSquare :=
   (convex_Icc (-1 : ℝ) 1).prod (convex_Icc (-1 : ℝ) 1)
 
 theorem segment_crossSeamResolvePos_subset {p : (ℝ × ℝ) × ℝ} (hp : p ∈ bentSheetPos) :
-    segment ℝ p (crossSeamResolvePos p) ⊆ spliceSquare ×ˢ ({p.2} : Set ℝ) := by
+    segment ℝ p (crossSeamResolvePos p) ⊆ Set.symmetricUnitSquare ×ˢ ({p.2} : Set ℝ) := by
   refine (convex_spliceSquare.prod (convex_singleton p.2)).segment_subset ?_ ?_
   · exact ⟨bentArcPos_subset_spliceSquare hp.1, rfl⟩
   · refine ⟨?_, crossSeamResolvePos_snd p⟩
@@ -458,7 +458,7 @@ theorem segment_crossSeamResolvePos_subset {p : (ℝ × ℝ) × ℝ} (hp : p ∈
     exact Set.sep_subset _ _ (mapsTo_crossSeamChordPos hp.1)
 
 theorem segment_crossSeamResolveNeg_subset {p : (ℝ × ℝ) × ℝ} (hp : p ∈ bentSheetNeg) :
-    segment ℝ p (crossSeamResolveNeg p) ⊆ spliceSquare ×ˢ ({p.2} : Set ℝ) := by
+    segment ℝ p (crossSeamResolveNeg p) ⊆ Set.symmetricUnitSquare ×ˢ ({p.2} : Set ℝ) := by
   refine (convex_spliceSquare.prod (convex_singleton p.2)).segment_subset ?_ ?_
   · exact ⟨bentArcNeg_subset_spliceSquare hp.1, rfl⟩
   · refine ⟨?_, crossSeamResolveNeg_snd p⟩

@@ -90,7 +90,7 @@ theorem rankTwoUpdate_eq_broydenClassInverseUpdate
         + a • Matrix.vecMulVec s s
         + b • (Matrix.vecMulVec (H.mulVec y) s + Matrix.vecMulVec s (H.mulVec y))
         + c • Matrix.vecMulVec (H.mulVec y) (H.mulVec y) =
-      broydenClassInverseUpdate H s y φ := by
+      Broyden.inverseUpdate H s y φ := by
   have ha' :
       a = (dotProduct s y)⁻¹ + φ * dotProduct y (H.mulVec y) / (dotProduct s y) ^ (2 : ℕ) := by
     -- Solve the `s sᵀ` coefficient from the first scalar quasi-Newton relation.
@@ -125,15 +125,15 @@ theorem broydenClassDirection_dotProduct_right
 
 /-- Setting `φ = 0` in the Broyden class recovers the canonical DFP inverse update. -/
 theorem broydenClassInverseUpdate_zero (H : MatrixN) (s y : Point) :
-    broydenClassInverseUpdate H s y 0 = dfpInverseUpdate H s y := by
+    Broyden.inverseUpdate H s y 0 = dfpInverseUpdate H s y := by
   -- Substitute `φ = 0` into the defining convex combination.
-  simp [broydenClassInverseUpdate]
+  simp [Broyden.inverseUpdate]
 
 /-- Setting `φ = 1` in the Broyden class recovers the canonical BFGS inverse update. -/
 theorem broydenClassInverseUpdate_one (H : MatrixN) (s y : Point) :
-    broydenClassInverseUpdate H s y 1 = bfgsInverseUpdate H s y := by
+    Broyden.inverseUpdate H s y 1 = bfgsInverseUpdate H s y := by
   -- Substitute `φ = 1` into the defining convex combination.
-  simp [broydenClassInverseUpdate]
+  simp [Broyden.inverseUpdate]
 
 /-- Setting `φ = (sᵀ y) / ((s - H y)ᵀ y)` in `(5.2.4)` gives the source SR1
 specialization. -/
@@ -141,7 +141,7 @@ theorem broydenClassInverseUpdate_eq_sr1Specialization
     (H : MatrixN) (hH : Matrix.IsSymm H) (s y : Point) (hsy : dotProduct s y ≠ 0)
     (hyHy : 0 < dotProduct y (H.mulVec y))
     (hsr1 : dotProduct (s - H.toEuclideanLin y) y ≠ 0) :
-    broydenClassInverseUpdate H s y (broydenClassSR1Parameter H s y) = sr1Update H s y := by
+    Broyden.inverseUpdate H s y (broydenClassSR1Parameter H s y) = sr1Update H s y := by
   let p := dotProduct s y
   let q := dotProduct y (H.mulVec y)
   let r := dotProduct (s - H.toEuclideanLin y) y
@@ -185,13 +185,13 @@ theorem broydenClassInverseUpdate_eq_sr1Specialization
           + r⁻¹ • Matrix.vecMulVec s s
           + (-r⁻¹) • (Matrix.vecMulVec (H.mulVec y) s + Matrix.vecMulVec s (H.mulVec y))
           + r⁻¹ • Matrix.vecMulVec (H.mulVec y) (H.mulVec y) =
-        broydenClassInverseUpdate H s y (p / r) :=
+        Broyden.inverseUpdate H s y (p / r) :=
     rankTwoUpdate_eq_broydenClassInverseUpdate H hH s y r⁻¹ (-r⁻¹) r⁻¹ (p / r) hsy hyHy hb ha hc
   -- Route correction: identify SR1 with the generic rank-two ansatz and then invoke the Broyden
   -- rank-two characterization at the SR1 parameter.
   calc
-    broydenClassInverseUpdate H s y (broydenClassSR1Parameter H s y)
-        = broydenClassInverseUpdate H s y (p / r) := by
+    Broyden.inverseUpdate H s y (broydenClassSR1Parameter H s y)
+        = Broyden.inverseUpdate H s y (p / r) := by
             rw [hParam]
     _ = H
           + r⁻¹ • Matrix.vecMulVec s s
@@ -243,7 +243,7 @@ Broyden-class member for one of the two textbook sign branches. -/
 theorem broydenClassInverseUpdate_eq_hoshinoSpecialization
     (H : MatrixN) (hH : Matrix.IsSymm H) (s y : Point) (hsy : dotProduct s y ≠ 0)
     (hyHy : 0 < dotProduct y (H.mulVec y)) (σ : BroydenClassHoshinoBranch) :
-    broydenClassInverseUpdate H s y (broydenClassHoshinoParameter H s y σ) =
+    Broyden.inverseUpdate H s y (broydenClassHoshinoParameter H s y σ) =
       H
         + (dotProduct s y)⁻¹ • Matrix.vecMulVec s s
         - (dotProduct y (H.mulVec y))⁻¹ • Matrix.vecMulVec (H.mulVec y) (H.mulVec y)

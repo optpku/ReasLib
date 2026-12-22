@@ -35,22 +35,6 @@ namespace RealSymmetric2
 
 open scoped Matrix Topology
 
-/-- The first column of the canonical oriented frame is its defining vector. -/
-private lemma frame_apply_zero (e : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
-    EuclideanPlane.frame e i 0 = e i := by
-  -- Apply the frame to the first coordinate vector and read off coordinate `i`.
-  have h := congrArg (fun v : Fin 2 → ℝ ↦ v i)
-    (EuclideanPlane.frame_mulVec e 1 0)
-  simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
-
-/-- The second column of the canonical oriented frame is the positive perpendicular. -/
-private lemma frame_apply_one (e : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
-    EuclideanPlane.frame e i 1 = EuclideanPlane.perp e i := by
-  -- Apply the frame to the second coordinate vector and read off coordinate `i`.
-  have h := congrArg (fun v : Fin 2 → ℝ ↦ v i)
-    (EuclideanPlane.frame_mulVec e 0 1)
-  simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using h
-
 /-- The explicit high eigenvector is the positively oriented perpendicular of the fixed low
 eigenvector branch. -/
 theorem highVector_eq_perp_lowVector (a b d : ℝ) :
@@ -82,7 +66,7 @@ theorem analyticOnNhd_frame :
   · apply (hproj.comp (f := fun q : ℝ × ℝ × ℝ ↦ lowVector q.1 q.2.1 q.2.2)
       (analyticOnNhd_lowVector p hp)).congr
     filter_upwards [] with q
-    exact (frame_apply_zero _ i).symm
+    exact (EuclideanPlane.frame_apply_zero _ i).symm
   · have hhighProj : AnalyticAt ℝ (fun v : EuclideanSpace ℝ (Fin 2) ↦ v i)
         (highVector p.1 p.2.1 p.2.2) :=
       (EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 2) i).analyticAt _
@@ -98,7 +82,7 @@ theorem analyticOnNhd_frame :
             exact congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v i)
               (highVector_eq_perp_lowVector q.1 q.2.1 q.2.2)
       _ = EuclideanPlane.frame (lowVector q.1 q.2.1 q.2.2) i 1 :=
-        (frame_apply_one _ i).symm
+        (EuclideanPlane.frame_apply_one _ i).symm
 
 /-- On `lowChart`, the frame of the fixed low eigenvector branch is special orthogonal. -/
 theorem frame_mem_specialOrthogonalGroup (a b d : ℝ) (hchart : a < d) :
@@ -193,22 +177,22 @@ theorem frame_diag :
   rw [lowVector_diag]
   ext i j
   fin_cases i <;> fin_cases j
-  · simpa using frame_apply_zero (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 0
+  · simpa using EuclideanPlane.frame_apply_zero (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 0
   · calc
       EuclideanPlane.frame (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 0 1 =
           EuclideanPlane.perp (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 0 :=
-        frame_apply_one _ _
+        EuclideanPlane.frame_apply_one _ _
       _ = 0 := by rw [EuclideanPlane.perp_apply]; simp
       _ = (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by simp
   · calc
       EuclideanPlane.frame (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 1 0 =
-          (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 1 := frame_apply_zero _ _
+          (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 1 := EuclideanPlane.frame_apply_zero _ _
       _ = 0 := by simp
       _ = (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 0 := by simp
   · calc
       EuclideanPlane.frame (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 1 1 =
           EuclideanPlane.perp (!₂[(1 : ℝ), 0] : EuclideanSpace ℝ (Fin 2)) 1 :=
-        frame_apply_one _ _
+        EuclideanPlane.frame_apply_one _ _
       _ = 1 := by rw [EuclideanPlane.perp_apply]; simp
       _ = (1 : Matrix (Fin 2) (Fin 2) ℝ) 1 1 := by simp
 
@@ -234,11 +218,11 @@ private lemma matrixMulFrame_eq_frameMulDiagonal (a b d : ℝ) :
     calc
       (matrix a b d * EuclideanPlane.frame (lowVector a b d)) i 0 =
           (matrix a b d *ᵥ WithLp.ofLp (lowVector a b d)) i := by
-            simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, frame_apply_zero]
+            simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, EuclideanPlane.frame_apply_zero]
       _ = (low a b d • WithLp.ofLp (lowVector a b d)) i := hcoord
       _ = (EuclideanPlane.frame (lowVector a b d) *
           Matrix.diagonal ![low a b d, high a b d]) i 0 := by
-            rw [Matrix.mul_diagonal, frame_apply_zero]
+            rw [Matrix.mul_diagonal, EuclideanPlane.frame_apply_zero]
             simp only [Pi.smul_apply, smul_eq_mul]
             exact mul_comm _ _
   · have hcoord := congrArg (fun v : Fin 2 → ℝ ↦ v i) hhigh
@@ -247,12 +231,13 @@ private lemma matrixMulFrame_eq_frameMulDiagonal (a b d : ℝ) :
       (matrix a b d * EuclideanPlane.frame (lowVector a b d)) i 1 =
           (matrix a b d *ᵥ WithLp.ofLp
             (EuclideanPlane.perp (lowVector a b d))) i := by
-              simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct, frame_apply_one]
+              simp only [Matrix.mul_apply, Matrix.mulVec, dotProduct,
+                EuclideanPlane.frame_apply_one]
       _ = (high a b d • WithLp.ofLp
           (EuclideanPlane.perp (lowVector a b d))) i := hcoord
       _ = (EuclideanPlane.frame (lowVector a b d) *
           Matrix.diagonal ![low a b d, high a b d]) i 1 := by
-            rw [Matrix.mul_diagonal, frame_apply_one]
+            rw [Matrix.mul_diagonal, EuclideanPlane.frame_apply_one]
             simp only [Pi.smul_apply, smul_eq_mul]
             exact mul_comm _ _
 

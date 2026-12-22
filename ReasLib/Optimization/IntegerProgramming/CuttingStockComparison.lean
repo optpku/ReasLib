@@ -166,8 +166,7 @@ private theorem continuousMatrix_mulVec_apply_eq_zero
     (r : Fin ((p + m) + p)) :
     ((P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ y) r) = 0 := by
   -- Evaluate the zero function produced by the empty continuous block.
-  simpa [continuousMatrix_mulVec_eq_zero P y] using
-    congrArg (fun v : Fin ((p + m) + p) → ℝ ↦ v r) (continuousMatrix_mulVec_eq_zero P y)
+  simp [continuousMatrix_mulVec_eq_zero P y]
 
 /-- The dot product with the zero-dimensional continuous objective vector is zero. -/
 private theorem continuousObjective_dot_eq_zero
@@ -286,7 +285,7 @@ private theorem integerMatrix_mulVec_apply_demand
               (f := fun ij : Fin m × Fin p ↦
                 (if ij.1 = i then (-1 : ℝ) else 0) * (z ij.1 ij.2 : ℝ)))
     _ = -∑ j : Fin p, (z i j : ℝ) := by
-          simp [Finset.mul_sum]
+          simp
 
 /-- The roll upper-bound row matrix-vector product equals `y j`. -/
 private theorem integerMatrix_mulVec_apply_upper
@@ -355,9 +354,7 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
       have hcontinuous_row :
           (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
               (Fin.castAdd p (Fin.castAdd m j)) = 0 := by
-        simpa [toMixedPoint] using
-          continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-            (Fin.castAdd p (Fin.castAdd m j))
+        simp [toMixedPoint]
       have hrow_j :
           -(P.stockWidth : ℝ) * y j +
               ∑ i : Fin m, (P.itemWidth i : ℝ) * z i j ≤ 0 := by
@@ -372,9 +369,7 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
       have hcontinuous_row :
           (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
               (Fin.castAdd p (Fin.natAdd p i)) = 0 := by
-        simpa [toMixedPoint] using
-          continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-            (Fin.castAdd p (Fin.natAdd p i))
+        simp [toMixedPoint]
       have hrow_i :
           -∑ j : Fin p, (z i j : ℝ) ≤ -((P.demand i : ℕ) : ℝ) := by
         simpa [Pi.add_apply, hcontinuous_row, rhs_apply_demand, integerMatrix_mulVec_apply_demand]
@@ -385,9 +380,7 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
       have hcontinuous_row :
           (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
               (Fin.natAdd (p + m) j) = 0 := by
-        simpa [toMixedPoint] using
-          continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-            (Fin.natAdd (p + m) j)
+        simp [toMixedPoint]
       have hy_le_one_real : (y j : ℝ) ≤ 1 := by
         simpa [Pi.add_apply, hcontinuous_row, rhs_apply_upper, integerMatrix_mulVec_apply_upper]
           using hineq (Fin.natAdd (p + m) j)
@@ -403,9 +396,7 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
           have hcontinuous_row :
               (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
                   (Fin.castAdd p (Fin.castAdd m j)) = 0 := by
-            simpa [toMixedPoint] using
-              continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-                (Fin.castAdd p (Fin.castAdd m j))
+            simp [toMixedPoint]
           have hwidth_cast :
               ∑ i : Fin m, (P.itemWidth i : ℝ) * z i j ≤ P.stockWidth * y j := by
             exact_mod_cast feasible_width_bound hyz j
@@ -422,9 +413,7 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
           have hcontinuous_row :
               (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
                   (Fin.castAdd p (Fin.natAdd p i)) = 0 := by
-            simpa [toMixedPoint] using
-              continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-                (Fin.castAdd p (Fin.natAdd p i))
+            simp [toMixedPoint]
           have hdemand_cast :
               (P.demand i : ℝ) ≤ ∑ j : Fin p, (z i j : ℝ) := by
             exact_mod_cast feasible_demand_cover hyz i
@@ -437,25 +426,21 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
         have hcontinuous_row :
             (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ (toMixedPoint y z).2)
                 (Fin.natAdd (p + m) j) = 0 := by
-          simpa [toMixedPoint] using
-            continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint y z).2
-              (Fin.natAdd (p + m) j)
+          simp [toMixedPoint]
         have hy_le_one_real : (y j : ℝ) ≤ 1 := by
           rcases feasible_roll_binary hyz j with hy_zero | hy_one
-          · simpa [hy_zero]
-          · simpa [hy_one]
+          · simp [hy_zero]
+          · simp [hy_one]
         simpa [Pi.add_apply, hcontinuous_row, rhs_apply_upper, integerMatrix_mulVec_apply_upper]
           using hy_le_one_real
     · intro k
       -- Every integer-block coordinate is a nonnegative cast from the source `ℕ` data.
       refine Fin.addCases ?_ ?_ k
       · intro j
-        simpa [toMixedPoint] using
-          (show (0 : ℝ) ≤ (y j : ℝ) by exact_mod_cast Nat.zero_le (y j))
+        simp [toMixedPoint]
       · intro l
         let ij := (cutIndexEquiv m p).symm l
-        simpa [toMixedPoint, ij] using
-          (show (0 : ℝ) ≤ (z ij.1 ij.2 : ℝ) by exact_mod_cast Nat.zero_le (z ij.1 ij.2))
+        simp [toMixedPoint]
     · intro k
       -- The continuous block is empty.
       exact Fin.elim0 k
@@ -516,7 +501,7 @@ private theorem exists_sourcePoint_of_mem_toMixedIntegerLinearProgram_feasibleSe
                 symm
                 exact_mod_cast Int.toNat_of_nonneg hy_nonneg
           _ = (toMixedPoint y z).1 (Fin.castAdd (m * p) j) := by
-                simp [toMixedPoint, y, hy_int]
+                simp [toMixedPoint, y]
       · intro l
         let ij := (cutIndexEquiv m p).symm l
         have hcut : cutIndex ij.1 ij.2 = l := by
@@ -643,7 +628,7 @@ theorem objectiveValues_natCast_eq_toMixedIntegerLinearProgram_objectiveValues
             P.toMixedIntegerLinearProgram.objectiveValue (toMixedPoint y z) :=
               objectiveValue_eq_toMixedIntegerLinearProgram_objectiveValue P y z
         _ = P.toMixedIntegerLinearProgram.objectiveValue xy := by
-              simpa [hxy_eq]
+              simp [hxy_eq]
         _ = x := hobj
 
 end RollIndexed

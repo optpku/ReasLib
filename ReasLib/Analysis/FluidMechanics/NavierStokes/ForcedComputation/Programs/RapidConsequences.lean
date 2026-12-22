@@ -25,7 +25,7 @@ theorem spaceFinite : Module.Finite ℝ Space := inferInstance
 theorem spaceBorel : BorelSpace Space := inferInstance
 
 def SpaceTimeL2 (f : Field Space) : Prop :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   letI := spaceFinite
   letI := spaceBorel
   ∀ l α, MemLp (Function.uncurry (mixedD l α f)) 2

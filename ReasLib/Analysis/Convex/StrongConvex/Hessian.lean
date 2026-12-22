@@ -554,6 +554,7 @@ section
 
 variable {S : Set E}
 
+omit [CompleteSpace E] in
 /-- Subtracting a multiple of the squared norm preserves twice continuous differentiability
 on the domain. -/
 private lemma contDiffOn_sub_half_mul_norm_sq
@@ -567,6 +568,7 @@ private lemma contDiffOn_sub_half_mul_norm_sq
   refine hC2.sub ?_
   simpa [mul_comm] using hquad
 
+omit [CompleteSpace E] in
 /-- Along the affine line `t ↦ x + t • u`, the second derivative at zero of the
 quadratic `(m / 2) * ‖x + t • u‖^2` is `m * ‖u‖^2`. -/
 private lemma deriv2_half_mul_norm_sq_line
@@ -629,7 +631,7 @@ private lemma iteratedFDeriv_diag_sub_half_mul_norm_sq
         simpa only [q, iteratedDeriv_eq_iterate] using deriv2_half_mul_norm_sq_line m x u
   change iteratedFDeriv ℝ 2 (f - q) x ![u, u] = _
   rw [iteratedFDeriv_sub_apply (hC2.contDiffAt (hS_open.mem_nhds hx)) hq.contDiffAt,
-    ContinuousMultilinearMap.sub_apply, hqDiag]
+    sub_apply, hqDiag]
 
 /-- On an open convex set, a twice continuously differentiable function is strongly convex
 with modulus `m` if and only if its second derivative in each direction `u` is bounded below

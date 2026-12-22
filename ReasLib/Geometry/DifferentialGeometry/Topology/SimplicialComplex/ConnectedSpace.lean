@@ -32,14 +32,14 @@ theorem space_eq_iUnion_closedStar (K : Geometry.SimplicialComplex ℝ E) :
 
 theorem isConnected_closedStar (K : Geometry.SimplicialComplex ℝ E) {v : E}
     (hv : {v} ∈ K.faces) : IsConnected (closedStar K v) :=
-  ((starConvex_closedStar K).isPathConnected (mem_closedStar_of_singleton_mem K hv)).isConnected
+  ((starConvex_closedStar K).isPathConnected (mem_closedStar_self K hv)).isConnected
 
 open Classical in
 theorem closedStar_inter_closedStar_nonempty_of_edgeGraph_adj
     (K : Geometry.SimplicialComplex ℝ E) {u v : K.vertices}
     (huv : (SimplicialComplex.edgeGraph K).Adj u v) :
     (closedStar K u ∩ closedStar K v).Nonempty := by
-  refine ⟨u, mem_closedStar_of_singleton_mem K u.2, ?_⟩
+  refine ⟨u, mem_closedStar_self K u.2, ?_⟩
   exact mem_biUnion
     ⟨huv.2, subset_convexHull ℝ (({(u : E), (v : E)} : Finset E) : Set E) (by simp)⟩
     (subset_convexHull ℝ (({(u : E), (v : E)} : Finset E) : Set E) (by simp))

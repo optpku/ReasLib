@@ -64,7 +64,7 @@ theorem exists_isPLBall_sectors_of_fourSpokeDisk
     intro i j hij h
     have hmem : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hmem
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hmem).symm
   obtain ⟨hAball, hcrossA⟩ := isCrosscut_union_of_opposite_spokes hD (hT 0) (hT 2)
     (harc 0) (harc 2) (hTD 0) (hTD 2) (hTf 0) (hTf 2) (hTT 0 2 (by decide))
   have hcA : c ∈ T 0 ∪ T 2 := Or.inl (harc 0).left_mem
@@ -92,9 +92,9 @@ theorem exists_isPLBall_sectors_of_fourSpokeDisk
   have hv3D₂ : v 3 ∈ frontier (closure (inside (A₂ ∪ (T 0 ∪ T 2)))) := by
     rw [hfr₂]; exact Or.inl hv3
   obtain ⟨B₀, B₁, hcutB, -, -⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one
-    hD₁.isPLSphere_frontier hcD₁ hv1D₁ (ne_of_isArcBetween (harc 1))
+    hD₁.isPLSphere_frontier hcD₁ hv1D₁ (Schoenflies.IsArcBetween.ne (harc 1))
   obtain ⟨B₂, B₃, hcutB', -, -⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one
-    hD₂.isPLSphere_frontier hcD₂ hv3D₂ (ne_of_isArcBetween (harc 3))
+    hD₂.isPLSphere_frontier hcD₂ hv3D₂ (Schoenflies.IsArcBetween.ne (harc 3))
   have hB₀ : B₀ ⊆ A₁ ∪ (T 0 ∪ T 2) := by rw [← hfr₁]; exact hcutB.fst_subset
   have hB₁ : B₁ ⊆ A₁ ∪ (T 0 ∪ T 2) := by rw [← hfr₁]; exact hcutB.snd_subset
   have hB₂ : B₂ ⊆ A₂ ∪ (T 0 ∪ T 2) := by rw [← hfr₂]; exact hcutB'.fst_subset

@@ -46,19 +46,6 @@ theorem fixedGraph_comp_eq [CompleteSpace X]
   simpa only [Function.comp_apply] using
     d.fixedGraph_equation ζ hfixed u
 
-/-! ## The center map as identity plus remainder.
-
-`φ u = u + c u` with `c u := (d.R (u, ζ u)).1`.  The center-map derivative estimates
-(`epsilon`-Lipschitz remainder, `φ' u ≥ lower > 0`, nonvanishing) are the Stage-A helpers of
-`MetricTopSectionAnalyticBasics`, imported above; only the identity decomposition `φ = id + c`
-is stated here (it is unique to this file). -/
-
-/-- The center map differs from the identity by the center remainder: `φ = id + c`. -/
-theorem centerMap_eq_add_remainder
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope) :
-    d.centerMap ζ = fun u ↦ u + (d.R (u, (ζ : ℝ → X) u)).1 := d.centerMap_eq ζ
-
 /-! ## Iterated derivatives commute with left composition by a continuous linear map.
 
 The fixed-graph equation `ζ ∘ Φ = L ∘ ζ + g` (with `g u = (d.R (u, ζ u)).2`) is differentiated

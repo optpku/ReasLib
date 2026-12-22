@@ -167,23 +167,6 @@ theorem cylindricalChart.scalar_comparison_of_metricCloseOn
     4323 * ε
   simpa only [smul_eq_mul, div_eq_mul_inv, mul_comm] using h
 
-private theorem abs_ratio_sub_one_le_of_common_normalization
-    (R Q₀ Q₁ η : ℝ) (hQ₀ : 0 < Q₀) (hQ₁ : 0 < Q₁) (hη : η ≤ 1 / 2)
-    (h₀ : |R / Q₀ - 1| ≤ η) (h₁ : |R / Q₁ - 1| ≤ η) :
-    |Q₀ / Q₁ - 1| ≤ 4 * η := by
-  have hlow : 1 / 2 ≤ R / Q₀ := by
-    have h := (abs_le.mp h₀).1
-    linarith only [h, hη]
-  have hid : (R / Q₀) * (Q₀ / Q₁ - 1) = (R / Q₁ - 1) - (R / Q₀ - 1) := by
-    field_simp
-    ring
-  have hdiff : |(R / Q₀) * (Q₀ / Q₁ - 1)| ≤ 2 * η := by
-    rw [hid]
-    exact (abs_sub _ _).trans (by linarith only [h₀, h₁])
-  rw [abs_mul, abs_of_pos (lt_of_lt_of_le (by norm_num) hlow)] at hdiff
-  have hprod := mul_le_mul_of_nonneg_right hlow (abs_nonneg (Q₀ / Q₁ - 1))
-  linarith only [hdiff, hprod]
-
 theorem cylindricalChart.scale_ratio_of_metricCloseOn
     (C₀ C₁ : cylindricalChart J (M := M)) (g : SmoothRiemannianMetric J M)
     {U₀ : Set C₀.domain} {U₁ : Set C₁.domain}
@@ -192,8 +175,9 @@ theorem cylindricalChart.scale_ratio_of_metricCloseOn
     (y : M) (hy₀ : y ∈ C₀.region U₀) (hy₁ : y ∈ C₁.region U₁) :
     |C₀.scale / C₁.scale - 1| ≤ 17292 * ε := by
   have hsmall : ε ≤ 1 / 2 := by linarith only [hε]
-  have h := abs_ratio_sub_one_le_of_common_normalization (metricScalarAt g y)
-    C₀.scale C₁.scale (4323 * ε) C₀.scale_pos C₁.scale_pos (by linarith only [hε])
+  have h := DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.abs_ratio_sub_one_le_of_common_scale
+    (metricScalarAt g y) C₀.scale C₁.scale (4323 * ε) C₀.scale_pos C₁.scale_pos
+    (by linarith only [hε])
     (C₀.scalar_comparison_of_metricCloseOn g ε hsmall h₀ y hy₀)
     (C₁.scalar_comparison_of_metricCloseOn g ε hsmall h₁ y hy₁)
   convert h using 1

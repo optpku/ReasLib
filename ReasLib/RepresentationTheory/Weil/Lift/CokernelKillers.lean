@@ -105,7 +105,7 @@ lemma liftIdeal_le_of_p_pow_mem (H : p.cast ^ c ∈ S.liftIdeal (p ^ (c + 1)) l 
   S.liftIdeal (p ^ (c + 1)) l i ≤ S.liftIdeal 0 l i := by
   have := smul_le_of_le_smul_of_le_jacobson_bot (N :=
     S.liftIdeal 0 l i) (fg_span_singleton (p.cast ^ c)) (IsAdicComplete.le_jacobson_bot (span {↑p}))
-  simp_all [liftIdeal, span_mul_span', pow_succ', sup_comm]
+  simp_all [liftIdeal, span_mul_span, pow_succ', sup_comm]
 
 lemma constantAt_mem_locLetterPart c : S.constantAt i c ∈ S.trivLattice.locLetterPart l i :=
   letterProj_mem_of_valueFieldPoints (by

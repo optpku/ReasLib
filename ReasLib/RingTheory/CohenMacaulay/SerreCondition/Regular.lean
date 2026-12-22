@@ -37,7 +37,7 @@ theorem isRegularLocalRing_of_ringKrullDim_le
     SerreConditionR.isRegularLocalRing_localizationAtPrime
       (IsLocalRing.closedPoint A) hheight
   -- Local instance justification (proof-local temporary data): install this result temporarily for transport across the localization equivalence.
-  letI := hreg
+  let := hreg
   let e : A ≃ₐ[A] Localization.AtPrime (IsLocalRing.maximalIdeal A) :=
     IsLocalization.atUnits A (IsLocalRing.maximalIdeal A).primeCompl
       (fun x ↦ by simpa using! fun a ↦ a)

@@ -12,7 +12,6 @@ namespace DifferentialGeometry.Topology.Engulfing
 
 open Set _root_.Geometry
 
-
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def isSubcomplexSpace (K : SimplicialComplex ℝ E) (C : Set E) : Prop :=
@@ -42,7 +41,7 @@ omit [DecidableEq E] in
 theorem subset (h : isSubcomplexSpace K C) : C ⊆ K.space := by
   classical
   obtain ⟨R, hR, rfl⟩ := h
-  exact subcomplex_space_subset K R hR
+  exact PiecewiseLinear.space_mono_of_faces_subset hR
 
 omit [DecidableEq E] in
 theorem union (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :

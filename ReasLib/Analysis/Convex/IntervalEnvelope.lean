@@ -150,6 +150,14 @@ theorem oneSidedLimitExtensionEReal_ne_bot
   · exact hβlim hxβ
   · simp
 
+/-- The right endpoint `β = ⊤` never equals the coercion of a real
+number, so the corresponding liminf hypothesis is vacuous. -/
+private theorem liminf_gt_bot_of_eq_top_right
+    (g : ℝ → Set.Ioi (⊥ : EReal)) (x : ℝ) (hx : (⊤ : EReal) = (x : EReal)) :
+    ⊥ < Filter.liminf (fun y : ℝ ↦ (g y : EReal)) (nhdsWithin x (Set.Iio x)) := by
+  -- A real number never coerces to `⊤`.
+  exact False.elim (EReal.top_ne_coe x hx)
+
 /-- The one-sided-limit extension valued in `]-∞,+∞]` when the right liminf at a finite
 `α` and the left liminf at a finite `β` are both above `-∞`. -/
 noncomputable def oneSidedLimitExtension
@@ -198,7 +206,7 @@ private theorem liminf_eq_bliminf_of_eq_top_outside
       filter_upwards [ha] with x hx
       by_cases hp : p x
       · exact hx hp
-      · simpa [hout x hp] using (le_top : a ≤ (⊤ : EReal))
+      · simp [hout x hp]
     exact le_sSup hall
 
 /-- The real preimage of an `EReal` open interval is convex. -/
@@ -294,13 +302,13 @@ private theorem liminfAt_eq_right_liminf_of_open_interval_domain
     intro hx
     rw [hdom, mem_erealOpenInterval_iff] at hx
     have hxlt : ¬ α < (x : EReal) := by
-      simpa [hxa]
+      simp [hxa]
     exact hxlt hx.1
   have hx_closure : x ∈ closure (effectiveDomain g) := by
     -- The closure description shows that the endpoint lies in the closed interval.
     rw [hdom, closure_erealOpenInterval α β hαβ]
     constructor
-    · simpa [hxa]
+    · simp [hxa]
     · simpa [hxa] using hαβ.le
   have hs_left_empty : effectiveDomain g ∩ Set.Iio x = ∅ := by
     -- No effective-domain point can lie strictly to the left of the left endpoint.
@@ -370,7 +378,7 @@ private theorem liminfAt_eq_left_liminf_of_open_interval_domain
     intro hx
     rw [hdom, mem_erealOpenInterval_iff] at hx
     have hxlt : ¬ (x : EReal) < β := by
-      simpa [hxb]
+      simp [hxb]
     exact hxlt hx.2
   have hx_closure : x ∈ closure (effectiveDomain g) := by
     -- The closure formula again places the endpoint in the closed interval.
@@ -378,7 +386,7 @@ private theorem liminfAt_eq_left_liminf_of_open_interval_domain
     constructor
     · have hαx : α ≤ β := hαβ.le
       simpa [hxb] using hαx
-    · simpa [hxb]
+    · simp [hxb]
   have hs_right_empty : effectiveDomain g ∩ Set.Ioi x = ∅ := by
     -- No effective-domain point can lie strictly to the right of the right endpoint.
     ext y
@@ -448,11 +456,11 @@ theorem boundaryLiminfExtensionEReal_eq_oneSidedLimitExtensionEReal
       -- one-sided right liminf.
       have hxf : x ∈ frontier (effectiveDomain g) := by
         rw [hdom, frontier_erealOpenInterval α β hαβ]
-        exact Or.inl (by simpa [hxa])
+        exact Or.inl (by simp [hxa])
       have hxb : ¬ β = (x : EReal) := by
         intro hxb
         have hbad : α < α := by
-          simpa [hxa, hxb] using hαβ
+          simp [hxa, hxb] at hαβ
         exact lt_irrefl _ hbad
       have hxint : x ∉ erealOpenInterval α β := by
         simpa [hdom] using hxdom
@@ -462,12 +470,12 @@ theorem boundaryLiminfExtensionEReal_eq_oneSidedLimitExtensionEReal
         _ = Filter.liminf (fun y : ℝ ↦ (g y : EReal)) (nhdsWithin x (Set.Ioi x)) :=
           liminfAt_eq_right_liminf_of_open_interval_domain g α β hαβ hdom hxa
         _ = oneSidedLimitExtensionEReal g α β x := by
-          simp [oneSidedLimitExtensionEReal, hxint, hxa, hxb]
+          simp [oneSidedLimitExtensionEReal, hxa]
     · by_cases hxb : β = (x : EReal)
       · -- The right endpoint is the symmetric frontier case.
         have hxf : x ∈ frontier (effectiveDomain g) := by
           rw [hdom, frontier_erealOpenInterval α β hαβ]
-          exact Or.inr (by simpa [hxb])
+          exact Or.inr (by simp [hxb])
         have hxint : x ∉ erealOpenInterval α β := by
           simpa [hdom] using hxdom
         calc
@@ -476,7 +484,7 @@ theorem boundaryLiminfExtensionEReal_eq_oneSidedLimitExtensionEReal
           _ = Filter.liminf (fun y : ℝ ↦ (g y : EReal)) (nhdsWithin x (Set.Iio x)) :=
             liminfAt_eq_left_liminf_of_open_interval_domain g α β hαβ hdom hxb
           _ = oneSidedLimitExtensionEReal g α β x := by
-            simp [oneSidedLimitExtensionEReal, hxint, hxa, hxb]
+            simp [oneSidedLimitExtensionEReal, hxa, hxb]
       · -- Away from the closed interval, both extensions are on the `+∞` branch.
         have hxf : x ∉ frontier (effectiveDomain g) := by
           intro hxfront
@@ -666,7 +674,7 @@ private theorem eq_lineMap_on_Icc_of_convex_eq_at_interior
   by_cases htγ : t ≤ γ
   · have ht_le : ψ t ≤ ψ γ := by
       exact hdefect.left_le_of_le_right'' (y := γ) ht (by simp) htγ hγ.2
-        (by simpa [hψ_one, hψ_gamma])
+        (by simp [hψ_one, hψ_gamma])
     have ht_nonneg : 0 ≤ ψ t := hzero_nonneg ht
     have ht_zero : ψ t = 0 := by
       linarith [ht_nonneg, ht_le]
@@ -677,7 +685,7 @@ private theorem eq_lineMap_on_Icc_of_convex_eq_at_interior
       linarith
     have ht_le : ψ t ≤ ψ γ := by
       exact hdefect.right_le_of_le_left'' (y := γ) (by simp) ht hγ.1 hγt
-        (by simpa [hψ_zero, hψ_gamma])
+        (by simp [hψ_zero, hψ_gamma])
     have ht_nonneg : 0 ≤ ψ t := hzero_nonneg ht
     have ht_zero : ψ t = 0 := by
       linarith [ht_nonneg, ht_le]
@@ -716,8 +724,7 @@ private theorem mem_closedInterval_of_mem_effectiveDomain_extension
     have hx_top : (oneSidedLimitExtension g α β hαlim hβlim x : EReal) < ⊤ :=
       mem_effectiveDomain_iff.mp hx
     have hx_top' : (⊤ : EReal) < ⊤ := by
-      simpa [oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal, hx_not_mem, hxa, hxb] using
-        hx_top
+      simp [oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal, hx_not_mem, hxa, hxb] at hx_top
     exact lt_irrefl _ hx_top'
   · by_contra hβx
     have hx_not_mem : x ∉ erealOpenInterval α β := by
@@ -736,8 +743,7 @@ private theorem mem_closedInterval_of_mem_effectiveDomain_extension
     have hx_top : (oneSidedLimitExtension g α β hαlim hβlim x : EReal) < ⊤ :=
       mem_effectiveDomain_iff.mp hx
     have hx_top' : (⊤ : EReal) < ⊤ := by
-      simpa [oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal, hx_not_mem, hxa, hxb] using
-        hx_top
+      simp [oneSidedLimitExtension_coe, oneSidedLimitExtensionEReal, hx_not_mem, hxa, hxb] at hx_top
     exact lt_irrefl _ hx_top'
 
 /-- Interior points of a segment joining two effective-domain points
@@ -1015,7 +1021,7 @@ theorem oneSidedLimitExtension_strictlyConvex
               AffineMap.lineMap ((g quarter : EReal).toReal) ((g threeQuarter : EReal).toReal)
                 (1 / 2 : ℝ) := by
         rw [AffineMap.lineMap_apply_module, hhalf_real]
-        simpa [smul_eq_mul]
+        simp [smul_eq_mul]
       rw [hsum_mid_cast, hsum_mid_real]
     have hmid_top : (g midpoint : EReal) ≠ ⊤ := ne_of_lt (mem_effectiveDomain_iff.mp hmid_dom)
     have hmid_bot : (g midpoint : EReal) ≠ ⊥ := by

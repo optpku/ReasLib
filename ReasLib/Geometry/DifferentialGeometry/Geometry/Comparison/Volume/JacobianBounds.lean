@@ -99,57 +99,6 @@ section NormalChart
 variable [I.Boundaryless] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_add_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
-  rw [map_add (g.inner x), add_apply]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_add_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v y w : TangentSpace I x) :
-    g.inner x v (y + w) = g.inner x v y + g.inner x v w :=
-  ContinuousLinearMap.map_add (g.inner x v) y w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
-    g.inner x (c • v) y = c * g.inner x v y := by
-  rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) (c : ℝ)
-    (y : TangentSpace I x) :
-    g.inner x v (c • y) = c * g.inner x v y := by
-  rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_zero_left
-    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
-    g.inner x (0 : TangentSpace I x) y = 0 := by
-  rw [map_zero, zero_apply]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
-    [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma g_inner_smul_add_diag
-    (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ) (v w : TangentSpace I x) :
-    g.inner x (t • v + w) (t • v + w) =
-      t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x (t • v) w (t • v + w),
-    g_inner_add_right g x (t • v) (t • v) w,
-    g_inner_add_right g x w (t • v) w]
-  rw [g_inner_smul_left g x t v (t • v), g_inner_smul_right g x v t v,
-    g_inner_smul_left g x t v w, g_inner_smul_right g x w t v]
-  have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-  rw [hsymm]
-  ring
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 lemma radialEntry_le_of_length_bound

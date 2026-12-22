@@ -294,7 +294,7 @@ universe u v
 
 variable (H : ObservedHistory.{u})
 
-private theorem sum_stageInterval_split {A : Type v} [AddCommMonoid A]
+protected theorem Internal.sum_stageInterval_split {A : Type v} [AddCommMonoid A]
     {first last : Fin (H.eventCount + 1)} (i : Fin H.eventCount)
     (hf : first ≤ i.succ) (hl : i.castSucc ≤ last)
     (F : H.StageInterval first last → A) :
@@ -359,7 +359,6 @@ private theorem sum_stageInterval_self (j : Fin (H.eventCount + 1))
   exact Fintype.sum_eq_single (f := f) (⟨j, le_rfl, le_rfl⟩ : H.StageInterval j j) (by
     intro k hne
     exact False.elim (hne (Subsingleton.elim _ _)))
-
 
 theorem mem_regularizedC1ActionValues_self
     (j : Fin (H.eventCount + 1)) {T u v A : ℝ} (p q : (H.stage j).Carrier) :
@@ -543,7 +542,7 @@ private theorem split_values_forward
       exact hint (hi j)
     · intro k hik hkl
       exact hnodes k (hf.trans (i.castSucc_le_succ.trans hik)) hkl
-  · have hsplit := H.sum_stageInterval_split i (hf.trans i.castSucc_le_succ)
+  · have hsplit := Internal.sum_stageInterval_split H i (hf.trans i.castSucc_le_succ)
       (i.castSucc_le_succ.trans hl) (fun j => H.stageRegularizedAction j.val T (α j)
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T v j.val))
     rw [hsum] at hsplit
@@ -666,7 +665,7 @@ private theorem split_values_backward
         exact hz'
       · rw [hnew_eq ⟨k.succ, hfk.trans k.castSucc_le_succ, hkl⟩ (his.trans k.castSucc_le_succ)]
         exact hz''
-  · rw [H.sum_stageInterval_split i (hf.trans i.castSucc_le_succ) (i.castSucc_le_succ.trans hl)]
+  · rw [Internal.sum_stageInterval_split H i (hf.trans i.castSucc_le_succ) (i.castSucc_le_succ.trans hl)]
     rw [← hsum]
     apply congrArg₂ (· + ·)
     · convert hsumold using 1
@@ -725,7 +724,6 @@ theorem stageRegularizedAction_ge_of_scalar_lower_bound
   dsimp only [stageRegularizedLagrangian]
   nlinarith
 
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
@@ -771,7 +769,7 @@ private theorem sum_stageInterval_sub {R : Type*} [AddCommGroup R]
       have hh : first.val ≤ i.val + 1 := hfirst
       have hn : first.val ≠ i.val + 1 := fun h => hf (Fin.ext h)
       omega
-    rw [H.sum_stageInterval_split i hfirst i.castSucc_lt_succ.le]
+    rw [Internal.sum_stageInterval_split H i hfirst i.castSucc_lt_succ.le]
     have hleft := ih first hfi (fun j hj hji => hadj j hj (hji.trans i.castSucc_lt_succ.le))
     have hright := sum_stageInterval_singleton H i.succ (fun j => B j - A j)
     change (∑ j : H.StageInterval first i.castSucc, (B j.val - A j.val)) +
@@ -838,7 +836,6 @@ theorem regularizedC1ActionValues_bddBelow_of_scalar_lower
     BddBelow (H.regularizedC1ActionValues first last hle T u v p q) := by
   exact ⟨-(2 * B / 3) * (v ^ 3 - u ^ 3),
     fun _ hA => H.regularizedC1ActionValues_ge_of_scalar_lower first last hle T u v B hscalar p q hA⟩
-
 
 theorem regularizedC1Cost_le_of_competitor
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (T u v B : ℝ)
@@ -1104,7 +1101,6 @@ theorem regularizedC1Cost_dynamic_programming_at_event
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
-
 
 set_option autoImplicit false
 noncomputable section
@@ -1420,7 +1416,7 @@ theorem exists_lRegularizedAction_lt_sum_stage_on_carrier
         (∑ j : H.StageInterval first i.castSucc, lRegularizedAction S T (βold j)
           (H.regularizedStageStart T w j.val) (H.regularizedStageEnd T v j.val)) +
           lRegularizedAction S T (β jlast) u w := by
-      rw [H.sum_stageInterval_split i hle i.castSucc_lt_succ.le]
+      rw [Internal.sum_stageInterval_split H i hle i.castSucc_lt_succ.le]
       apply congrArg₂ (· + ·)
       · apply Finset.sum_congr rfl
         intro j _
@@ -2818,7 +2814,7 @@ private theorem riemannianEDistOf_le_sum_stage_energy_sqrt
         Real.sqrt (H.regularizedStageEnd T v j.val - H.regularizedStageStart T w j.val) *
         Real.sqrt (curveEnergy g (βold j) (H.regularizedStageStart T w j.val) (H.regularizedStageEnd T v j.val))) +
       Real.sqrt (w - u) * Real.sqrt (curveEnergy g (β jlast) u w) := by
-      rw [sum_stageInterval_split H i hle i.castSucc_le_succ]
+      rw [Internal.sum_stageInterval_split H i hle i.castSucc_le_succ]
       apply congrArg₂ (· + ·)
       · apply Finset.sum_congr rfl
         intro j _
@@ -3421,7 +3417,6 @@ end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
 end
 
-
 noncomputable section
 open Set Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -3637,7 +3632,6 @@ theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_leaves_closed_set_o
       first control last hfirst hcontrol f hf hinj hcross T v w C r B hw hwv hr.le hB
       S hS hupper hlower hcontrolled hmetric hRm K hK xRecent hxRecent hseparation
       α hα hint hscalar hrecent hnode hexit)
-
 
 theorem exists_uniform_time_sum_stageRegularizedAction_gt_of_point_outside_controlled_image
     (Lambda B E C r : ℝ) (hB : 0 ≤ B) (hE : 0 ≤ E) (hr : 0 < r) :

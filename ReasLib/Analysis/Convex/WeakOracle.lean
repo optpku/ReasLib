@@ -227,7 +227,7 @@ theorem normal_ne_zero
   intro hzero
   rcases certificate.normal_abs_eq_one with ⟨i, hi⟩
   have hfalse : (0 : ℚ) = 1 := by
-    simpa [hzero] using hi
+    simp [hzero] at hi
   norm_num at hfalse
 
 end WeakSeparationCertificate

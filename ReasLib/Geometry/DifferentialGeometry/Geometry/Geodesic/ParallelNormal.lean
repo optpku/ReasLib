@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 lemma velocity_contMDiff {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞ (fun t =>
       (⟨γ t, mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)⟩ : TangentBundle I M)) := by
@@ -45,7 +44,7 @@ theorem parallelTransportSection_velocity (g : SmoothRiemannianMetric I M)
   have hvel := velocity_contMDiff hγ
   have hh := parallel_field_eq_section g γ (hγ.of_le (by decide)) hL
     (fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) rfl
-    (fun t _ => DifferentialGeometry.Geometry.Riemannian.Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    (fun t _ => CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       (hvel.contMDiffAt.of_le (by decide)))
     (fun t ht => covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
       (hγ.contMDiffAt.of_le (by decide)) (hg t ht))
@@ -77,7 +76,7 @@ theorem exists_smooth_parallel_unit_normal_field (g : SmoothRiemannianMetric I M
   have hVpar := fun t ht => hpar t (hcc ht)
   have hVeq := parallel_field_eq_section g γ hγ2 hL V v hV0 hVdiff hVpar
   have hTdiff := fun t (_ : t ∈ Icc (0 : ℝ) L) =>
-    DifferentialGeometry.Geometry.Riemannian.Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+    CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((velocity_contMDiff hγ).contMDiffAt (x := t) |>.of_le (by decide))
   have hTpar := fun t (ht : t ∈ Icc (0 : ℝ) L) =>
     covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t

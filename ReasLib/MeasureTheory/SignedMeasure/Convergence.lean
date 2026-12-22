@@ -566,7 +566,7 @@ theorem weakIntegral_smul_diracDifference [MetricSpace E] (f : E →ᵇ ℝ) (C 
       JordanDecomposition.real_smul_posPart_neg _ C hneg,
       JordanDecomposition.real_smul_negPart_neg _ C hneg]
     simp [diracDifferenceJordanDecomposition, NNReal.smul_def, smul_eq_mul,
-      Real.coe_toNNReal _ hnonneg] <;> ring
+      Real.coe_toNNReal _ hnonneg]; ring
 
 end Dirac
 

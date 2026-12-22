@@ -156,13 +156,6 @@ theorem le_of_accepts
     m ≤ n :=
   h.acceptedIndex_isLeast.2 hn
 
-/-- The accepted index carried by `h` is the least accepted trial index. -/
-theorem isLeastAcceptedIndex
-    {acceptable : ℝ → E → Prop} {x d : E} {α : ℕ → ℝ} {m : ℕ}
-    (h : IsBacktrackingLineSearchStep acceptable x d α m) :
-    IsLeast {n : ℕ | acceptable (α n) (backtrackingTrialPoint x d α n)} m :=
-  h.acceptedIndex_isLeast
-
 end IsBacktrackingLineSearchStep
 
 /-- A successful backtracking step is characterized by a valid backtracking sequence,

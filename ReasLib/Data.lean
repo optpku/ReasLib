@@ -61,7 +61,6 @@ public import ReasLib.Data.List.OfFn
 public import ReasLib.Data.Matrix.BlockDiagonal
 public import ReasLib.Data.NNReal.Bounds
 public import ReasLib.Data.NNReal.FiniteSum
-public import ReasLib.Data.NNReal.SequenceBounds
 public import ReasLib.Data.Nat.BinarySubmask
 public import ReasLib.Data.Nat.BoundedSum
 public import ReasLib.Data.Nat.ChooseCache

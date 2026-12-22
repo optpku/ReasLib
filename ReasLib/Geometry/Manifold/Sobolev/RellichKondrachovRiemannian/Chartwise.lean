@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Rellich
 import ReasLib.Geometry.Manifold.Sobolev.RellichKondrachovRiemannian.Transport
 
@@ -28,7 +29,7 @@ namespace Manifold
 namespace Sobolev
 
 open Set Filter Topology
-open scoped BigOperators ENNReal MeasureTheory Manifold NNReal
+open scoped BigOperators ENNReal MeasureTheory _root_.RellichKondrachov.Geometry.Manifold NNReal
 open MeasureTheory
 open _root_.Manifold _root_.Bundle
 
@@ -50,16 +51,8 @@ variable
   [T3Space M]
   [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceM_SobolevRellichKondrachovRiemannian_Chartwise :
-    MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevRellichKondrachovRiemannian_Chartwise : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevRellichKondrachovRiemannian_Chartwise :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevRellichKondrachovRiemannian_Chartwise : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevRellichKondrachovRiemannian_Chartwise :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 -- On compact manifolds, the Riemannian volume measure is finite.
 attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instIsFiniteMeasure_riemannianVolumeMeasure
@@ -998,7 +991,6 @@ omit [T2Space M] in
     simp [eL2RangeChartVol, l2ExtendByZeroRangeEquivVolumeOnRhoSupportImage',
       MeasureTheory.Lp.extendByZeroRangeEquivOfRestrictChangeMeasureEquiv, eChart, eVol, uK,
       l2EquivVolumeOnRhoSupportImage']
-    all_goals rfl
   -- Right side: `projToVolumeTarget` is `chartTargetToVolumeTarget ∘ proj`, and the scalar component is
   -- exactly `l2ChartToVolumeOnRhoSupportImage` applied to the chartwise `L²` value `u`.
   have hR :
@@ -1214,7 +1206,6 @@ theorem isCompactOperator_h1ToChartL2Range (i : dR.d.ι) :
     simpa using congrArg ((eL2RangeChartVol (dR := dR) (I := I) (i := i) (F := ℝ)).symm) this
   -- Rewrite the goal using the identification and apply the established compactness.
   simpa [hEq] using hcompVol''
-
 
 end ChartwiseCompactness
 

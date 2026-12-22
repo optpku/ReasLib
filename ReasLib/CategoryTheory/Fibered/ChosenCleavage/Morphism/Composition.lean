@@ -27,7 +27,7 @@ universe u v uS vS
 
 namespace CategoryTheory
 
-open Bicategory Functor Opposite
+open Bicategory _root_.CategoryTheory.Functor Opposite
 open scoped CategoryTheory.Bicategory
 
 namespace FiberedCategoryOver

@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.H1Comp
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -74,7 +73,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       chartPushedPartialLpLin (I := I) (M := M) g α j v := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToH1Compl_local
+protected lemma Internal.denseRange_smoothToH1Compl
     (g : SmoothRiemannianMetric I M) :
     DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
   unfold smoothToH1Compl
@@ -84,7 +83,7 @@ private lemma denseRange_smoothToH1Compl_local
   exact UniformSpace.Completion.denseRange_coe
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma isUniformInducing_smoothToH1Compl_local
+protected lemma Internal.isUniformInducing_smoothToH1Compl
     (g : SmoothRiemannianMetric I M) :
     IsUniformInducing (smoothToH1Compl (I := I) (M := M) g) := by
   unfold smoothToH1Compl
@@ -117,8 +116,8 @@ lemma H1ComplPartialCLM_smoothToH1Compl
   exact ContinuousLinearMap.extend_eq
     (chartPushedPartialCLM (I := I) (M := M) g α j hLip)
     (e := smoothToH1Compl (I := I) (M := M) g)
-    (denseRange_smoothToH1Compl_local (I := I) (M := M) g)
-    (isUniformInducing_smoothToH1Compl_local (I := I) (M := M) g) v
+    (Internal.denseRange_smoothToH1Compl (I := I) (M := M) g)
+    (Internal.isUniformInducing_smoothToH1Compl (I := I) (M := M) g) v
 
 noncomputable def chartPushedWeakPartialLp
     (g : SmoothRiemannianMetric I M) (α : M)

@@ -24,7 +24,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev PM := ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def neckRetainedCollarHomeomorph (δ : ℝ) :
     neckRetainedCollar δ ≃ₜ Sphere 2 × Ico (0 : ℝ) δ⁻¹ where
@@ -116,7 +116,7 @@ open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

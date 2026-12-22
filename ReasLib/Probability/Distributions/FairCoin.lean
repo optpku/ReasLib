@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang
+Integration reference: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -54,6 +55,20 @@ instance instIsProbabilityMeasureSequenceMeasure :
   unfold sequenceMeasure
   infer_instance
 
+/-- `ENNReal.ofReal (1 / 2)` is the ENNReal half mass. -/
+private theorem ennrealHalf :
+    ENNReal.ofReal (1 / 2 : ℝ) = (1 / 2 : ℝ≥0∞) := by
+  rw [one_div, ENNReal.ofReal_inv_of_pos]
+  · norm_num
+  · norm_num
+
+/-- `ENNReal.ofReal (1 / 4)` is the ENNReal quarter mass. -/
+private theorem ennrealQuarter :
+    ENNReal.ofReal (1 / 4 : ℝ) = (1 / 4 : ℝ≥0∞) := by
+  rw [one_div, ENNReal.ofReal_inv_of_pos]
+  · norm_num
+  · norm_num
+
 /-- The fair-coin success probability `1 / 2` as an element of the unit interval. -/
 def fairProb : I :=
   ⟨(1 / 2 : ℝ), by
@@ -64,6 +79,18 @@ def fairProb : I :=
 theorem coe_fairProb : (fairProb : ℝ) = 1 / 2 := by
   unfold fairProb
   rfl
+
+/-- Dividing a quarter mass by the half-mass marginal gives a half. -/
+private theorem quarterMassDivHalf :
+    (1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞) = (1 / 2 : ℝ≥0∞) := by
+  have hreal :
+      ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)).toReal = ((1 / 2 : ℝ≥0∞)).toReal := by
+    simp only [ENNReal.toReal_div, ENNReal.toReal_ofNat, ENNReal.toReal_one]
+    norm_num
+  have hfinite : ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)) < ∞ := by
+    rw [div_eq_mul_inv]
+    exact ENNReal.mul_lt_top (by simp) (by simp)
+  exact (ENNReal.toReal_eq_toReal_iff' (ne_of_lt hfinite) (by simp)).mp hreal
 
 /-- The fair-coin outcome law on `Bool`, with `false = tails` and `true = heads`. -/
 @[expose]

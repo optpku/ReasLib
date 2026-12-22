@@ -145,14 +145,6 @@ theorem lRegularizedSpeed_ball [CompactSpace M]
       (le_max_right Cgrad Cric)
       (lRegularizedSpeedSq_nonneg (I := I) S (time : Real) alpha s))
 
-private theorem scale_ric_eq (n : Nat) {r : Real} (hr : 0 < r) :
-    r ^ 2 * ((n : Real) ^ 2 * Real.sqrt (1 / r ^ 4)) = (n : Real) ^ 2 := by
-  have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
-  rw [show r ^ 4 = (r ^ 2) ^ 2 by ring]
-  rw [show 1 / (r ^ 2) ^ 2 = (1 / r ^ 2) ^ 2 by field_simp]
-  rw [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr hr2)]
-  field_simp
-
 private theorem div_one_sub_le {x : Real} (hx : x ≤ 1 / 4) :
     1 / (1 - x) ≤ 4 / 3 := by
   apply (div_le_iff₀ (by linarith [hx])).2
@@ -305,7 +297,8 @@ private theorem lRegularizedSpeed_fixed
         field_simp [heps.ne']
         ring
   have hscaleK : B.radius ^ 2 * K = n ^ 2 := by
-    simpa only [K, n] using scale_ric_eq (Module.finrank Real F) B.radius_pos
+    simpa only [K, n] using
+      FlowMetricBall.radius_sq_mul_curvature_scale (Module.finrank Real F) B.radius_pos
   have hb3a : a * b ^ 2 * b = A * eps * Real.sqrt eps := by
     dsimp only [a, b]
     rw [mul_pow, Real.sq_sqrt heps.le]

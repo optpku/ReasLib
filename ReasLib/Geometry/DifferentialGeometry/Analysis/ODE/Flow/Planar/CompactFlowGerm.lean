@@ -94,7 +94,7 @@ theorem exists_compact_isotopy_realizing_exp_germ
         (NormedSpace.exp (t • X) • (1 : ℝ →L[ℝ] ℝ).smulRight X)) 1 =
         X (NormedSpace.exp (t • X) x) := by
       change ((NormedSpace.exp (t • X) • (1 : ℝ →L[ℝ] ℝ).smulRight X) 1) x = _
-      rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smulRight_apply,
+      rw [smul_apply, ContinuousLinearMap.smulRight_apply,
         one_apply_eq_self, one_smul]
       change (NormedSpace.exp (t • X) * X) x = (X * NormedSpace.exp (t • X)) x
       rw [((Commute.refl X).smul_left t).exp_left.eq]

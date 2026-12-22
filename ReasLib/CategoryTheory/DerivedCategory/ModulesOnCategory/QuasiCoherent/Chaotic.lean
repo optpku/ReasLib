@@ -47,7 +47,7 @@ abbrev chaoticSections (U : C) :
     ringedSiteModuleCategory.{u, v, max (max u v) w, max (max u v) w}
       (⊥ : GrothendieckTopology C) 𝒪 ⥤
       ModuleCat.{max (max u v) w} (𝒪.1.obj (op U)) :=
-  SheafOfModules.evaluation (ringSheaf (⊥ : GrothendieckTopology C) 𝒪) (op U)
+  SheafOfModules.evaluation (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪) (op U)
 
 section Derived
 

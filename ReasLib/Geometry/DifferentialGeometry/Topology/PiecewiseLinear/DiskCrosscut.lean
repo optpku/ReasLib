@@ -116,7 +116,7 @@ theorem exists_isPLBall_pair_with_boundary_arcs_of_isCrosscut
   have hpq : p ≠ q := by
     obtain ⟨f, _, hi, _, hf0, hf1⟩ := h.arc
     intro hpq
-    exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
       (hf0.trans (hpq.trans hf1.symm)))
   obtain ⟨B, C, hcut, hB, hC⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one
     hD.isPLSphere_frontier h.left_mem h.right_mem hpq

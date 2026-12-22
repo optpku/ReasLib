@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Real.InvSucc
 public import ReasLib.Probability.RandomMeasure.Poisson
 public import ReasLib.MeasureTheory.Lebesgue.NNReal
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -171,7 +172,7 @@ private lemma poissonLaplaceKernel_integrable_iff
   let m : NNReal → ℝ := fun x ↦ min (1 : ℝ) (x : ℝ)
   have hk_nonneg : ∀ x : NNReal, 0 ≤ k x := by
     intro x
-    exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by simpa using x.2))
+    exact sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by simp))
   have hm_nonneg : ∀ x : NNReal, 0 ≤ m x := by
     intro x
     exact le_min zero_le_one x.2
@@ -220,11 +221,6 @@ private lemma poissonLaplaceKernel_integrable_iff
     have hx : k x ≤ m x := PoissonPointProcess.one_sub_exp_neg_le_min (x : ℝ)
     simpa [k, m, Real.norm_of_nonneg (hk_nonneg x), Real.norm_of_nonneg (hm_nonneg x)] using hx
 
-/-- The small Laplace scales are the real reciprocals `s_n = (n + 1)⁻¹`. -/
-@[expose]
-def PoissonPointProcess.invSuccScale (n : ℕ) : ℝ :=
-  1 / ((n : ℝ) + 1)
-
 /-- The kernel `PoissonPointProcess.expNeg` is measurable on `ℝ≥0∞`. -/
 theorem PoissonPointProcess.measurable_expNeg : Measurable PoissonPointProcess.expNeg := by
   classical
@@ -254,55 +250,51 @@ theorem PoissonPointProcess.expNeg_le_one (t : ℝ≥0∞) : PoissonPointProcess
     have hle : Real.exp (-t.toReal) ≤ 1 := by
       refine Real.exp_le_one_iff.mpr ?_
       linarith
-    simpa [PoissonPointProcess.expNeg, ht] using hle
+    simp [PoissonPointProcess.expNeg, ht]
 
 /-- At reciprocal successor scales, the extended Laplace kernel tends to the
 finiteness indicator, with limit zero at infinity and one at every finite input. -/
 lemma PoissonPointProcess.tendsto_expNeg_invSucc_mul (y : ℝ≥0∞) :
-    Filter.Tendsto (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * y))
+    Filter.Tendsto (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * y))
       Filter.atTop (nhds (if y = ∞ then (0 : ℝ) else 1)) := by
   by_cases hy : y = ∞
   · -- positive scales keep `∞` fixed, so the sequence is constantly `0`.
     have hconst :
-        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * y)) =
+        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * y)) =
           fun _ ↦ (0 : ℝ) := by
       funext n
-      have hn : 0 < (n : ℝ) + 1 := by
-        positivity
-      have hs_pos : 0 < PoissonPointProcess.invSuccScale n := by
-        simpa [PoissonPointProcess.invSuccScale] using one_div_pos.mpr hn
-      have hs_pos' : 0 < ENNReal.ofReal (PoissonPointProcess.invSuccScale n) := ENNReal.ofReal_pos.mpr hs_pos
+      have hs_pos := Real.invSucc_pos n
+      have hs_pos' : 0 < ENNReal.ofReal (Real.invSucc n) := ENNReal.ofReal_pos.mpr hs_pos
       simp [hy, PoissonPointProcess.expNeg, ne_of_gt hs_pos']
     rw [hconst]
     simp [hy]
   · -- on finite inputs, rewrite to the ordinary exponential and use continuity.
-    have hs : Filter.Tendsto PoissonPointProcess.invSuccScale Filter.atTop (nhds 0) := by
-      change Filter.Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) Filter.atTop (nhds 0)
-      exact tendsto_one_div_add_atTop_nhds_zero_nat
+    have hs : Filter.Tendsto Real.invSucc Filter.atTop (nhds 0) :=
+      tendsto_one_div_add_atTop_nhds_zero_nat
     have hmul :
-        Filter.Tendsto (fun n : ℕ ↦ PoissonPointProcess.invSuccScale n * y.toReal) Filter.atTop
+        Filter.Tendsto (fun n : ℕ ↦ Real.invSucc n * y.toReal) Filter.atTop
           (nhds (0 * y.toReal)) := by
       exact hs.mul tendsto_const_nhds
     have hcont : Continuous (fun r : ℝ ↦ Real.exp (-r)) :=
       Real.continuous_exp.comp continuous_neg
     have hexp :
-        Filter.Tendsto (fun n : ℕ ↦ Real.exp (-(PoissonPointProcess.invSuccScale n * y.toReal))) Filter.atTop
+        Filter.Tendsto (fun n : ℕ ↦ Real.exp (-(Real.invSucc n * y.toReal))) Filter.atTop
           (nhds (Real.exp (-(0 * y.toReal)))) := by
       have hcontAt : ContinuousAt (fun r : ℝ ↦ Real.exp (-r)) (0 * y.toReal) :=
         hcont.continuousAt
       exact hcontAt.tendsto.comp hmul
     have hrewrite :
-        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * y)) =
-          (fun n : ℕ ↦ Real.exp (-(PoissonPointProcess.invSuccScale n * y.toReal))) := by
+        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * y)) =
+          (fun n : ℕ ↦ Real.exp (-(Real.invSucc n * y.toReal))) := by
       funext n
-      have hmul_ne_top : ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * y ≠ ∞ :=
-        ENNReal.mul_ne_top (by simp [PoissonPointProcess.invSuccScale]) hy
-      have hs_nonneg : 0 ≤ PoissonPointProcess.invSuccScale n := by
+      have hmul_ne_top : ENNReal.ofReal (Real.invSucc n) * y ≠ ∞ :=
+        ENNReal.mul_ne_top (by simp [Real.invSucc]) hy
+      have hs_nonneg : 0 ≤ Real.invSucc n := by
         have hn : 0 ≤ (n : ℝ) + 1 := by
           positivity
-        simpa [PoissonPointProcess.invSuccScale] using one_div_nonneg.mpr hn
+        simpa [Real.invSucc] using one_div_nonneg.mpr hn
       rw [PoissonPointProcess.expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
-      change Real.exp (-((ENNReal.ofReal (PoissonPointProcess.invSuccScale n)).toReal * y.toReal)) = _
+      change Real.exp (-((ENNReal.ofReal (Real.invSucc n)).toReal * y.toReal)) = _
       rw [ENNReal.toReal_ofReal hs_nonneg]
     rw [hrewrite]
     simpa [hy] using hexp
@@ -313,27 +305,27 @@ lemma PoissonPointProcess.tendsto_integral_expNeg_invSucc
     {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ] {Y : α → ℝ≥0∞}
     (hY : Measurable Y) :
     Filter.Tendsto
-      (fun n : ℕ ↦ ∫ a, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a) ∂μ)
+      (fun n : ℕ ↦ ∫ a, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a) ∂μ)
       Filter.atTop (nhds (μ {a | Y a < ∞}).toReal) := by
   let A : Set α := {a | Y a < ∞}
   let G : α → ℝ := Set.indicator A fun _ ↦ (1 : ℝ)
   have hF_meas :
       ∀ n, AEStronglyMeasurable
-        (fun a ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a)) μ := by
+        (fun a ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a)) μ := by
     intro n
     exact (PoissonPointProcess.measurable_expNeg.comp (measurable_const.mul hY)).aestronglyMeasurable
   have h_bound :
-      ∀ n, ∀ᵐ a ∂μ, ‖PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a)‖ ≤ (1 : ℝ) := by
+      ∀ n, ∀ᵐ a ∂μ, ‖PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a)‖ ≤ (1 : ℝ) := by
     intro n
     filter_upwards with a
-    have hnonneg : 0 ≤ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a) :=
+    have hnonneg : 0 ≤ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a) :=
       PoissonPointProcess.expNeg_nonneg _
-    have hle : PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a) ≤ 1 :=
+    have hle : PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a) ≤ 1 :=
       PoissonPointProcess.expNeg_le_one _
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have h_lim :
       ∀ᵐ a ∂μ, Filter.Tendsto
-        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y a))
+        (fun n : ℕ ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y a))
         Filter.atTop (nhds (G a)) := by
     filter_upwards with a
     by_cases ha : Y a = ∞
@@ -381,51 +373,50 @@ lemma PoissonPointProcess.tendsto_integral_one_sub_exp_neg_invSucc
     (ν : Measure NNReal)
     (hInt : Integrable (fun x : NNReal ↦ min (1 : ℝ) (x : ℝ)) ν) :
     Filter.Tendsto
-      (fun n : ℕ ↦ ∫ x : NNReal, (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν)
+      (fun n : ℕ ↦ ∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν)
       Filter.atTop (nhds 0) := by
-  have hs : Filter.Tendsto PoissonPointProcess.invSuccScale Filter.atTop (nhds 0) := by
-    change Filter.Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) Filter.atTop (nhds 0)
-    exact tendsto_one_div_add_atTop_nhds_zero_nat
+  have hs : Filter.Tendsto Real.invSucc Filter.atTop (nhds 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
   have h_meas :
       ∀ n, AEStronglyMeasurable
-        (fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ν := by
+        (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ν := by
     intro n
-    have h : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) := by
+    have h : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) := by
       fun_prop
     exact h.aestronglyMeasurable
   have h_bound :
       ∀ n, ∀ᵐ x : NNReal ∂ν,
-        ‖1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))‖ ≤ min (1 : ℝ) (x : ℝ) := by
+        ‖1 - Real.exp (-(Real.invSucc n * (x : ℝ)))‖ ≤ min (1 : ℝ) (x : ℝ) := by
     intro n
     filter_upwards with x
-    have hs1 : PoissonPointProcess.invSuccScale n ≤ 1 := by
+    have hs1 : Real.invSucc n ≤ 1 := by
       have hn : (0 : ℝ) ≤ n := by
         exact_mod_cast Nat.zero_le n
       have hn' : (1 : ℝ) ≤ (n : ℝ) + 1 := by
         linarith
-      simpa [PoissonPointProcess.invSuccScale] using inv_le_one_of_one_le₀ hn'
-    have hnonneg : 0 ≤ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) := by
-      have hs0 : 0 ≤ PoissonPointProcess.invSuccScale n := by
+      simpa [Real.invSucc] using inv_le_one_of_one_le₀ hn'
+    have hnonneg : 0 ≤ 1 - Real.exp (-(Real.invSucc n * (x : ℝ))) := by
+      have hs0 : 0 ≤ Real.invSucc n := by
         have hn : 0 ≤ (n : ℝ) + 1 := by
           positivity
-        simpa [PoissonPointProcess.invSuccScale] using one_div_nonneg.mpr hn
-      have harg_nonneg : 0 ≤ PoissonPointProcess.invSuccScale n * (x : ℝ) := by
+        simpa [Real.invSucc] using one_div_nonneg.mpr hn
+      have harg_nonneg : 0 ≤ Real.invSucc n * (x : ℝ) := by
         nlinarith [x.2, hs0]
-      have hle : Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) ≤ 1 := by
+      have hle : Real.exp (-(Real.invSucc n * (x : ℝ))) ≤ 1 := by
         refine Real.exp_le_one_iff.mpr ?_
         linarith
       exact sub_nonneg.mpr hle
-    have hle : 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) ≤ min (1 : ℝ) (x : ℝ) :=
-      PoissonPointProcess.one_sub_exp_neg_mul_le_min (PoissonPointProcess.invSuccScale n) hs1 x
+    have hle : 1 - Real.exp (-(Real.invSucc n * (x : ℝ))) ≤ min (1 : ℝ) (x : ℝ) :=
+      PoissonPointProcess.one_sub_exp_neg_mul_le_min (Real.invSucc n) hs1 x
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have h_lim :
       ∀ᵐ x : NNReal ∂ν,
         Filter.Tendsto
-          (fun n : ℕ ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) Filter.atTop
+          (fun n : ℕ ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) Filter.atTop
           (nhds 0) := by
     filter_upwards with x
     have hmul :
-        Filter.Tendsto (fun n : ℕ ↦ PoissonPointProcess.invSuccScale n * (x : ℝ)) Filter.atTop
+        Filter.Tendsto (fun n : ℕ ↦ Real.invSucc n * (x : ℝ)) Filter.atTop
           (nhds (0 * (x : ℝ))) := by
       exact hs.mul tendsto_const_nhds
     have hcont : Continuous (fun r : ℝ ↦ 1 - Real.exp (-r)) := by
@@ -458,7 +449,7 @@ lemma PoissonPointProcess.one_sub_exp_neg_mul_le_max_mul_min
         have hpos : 0 < Real.exp (-(s * (x : ℝ))) := Real.exp_pos _
         linarith
       _ ≤ max 1 s * min (1 : ℝ) (x : ℝ) := by
-        simpa [min_eq_left hx1'] using (le_max_left (1 : ℝ) s)
+        simp [min_eq_left hx1']
 
 /-- For `u > 0`, the scaled Poisson kernel dominates a positive
 multiple of `x ↦ min 1 x`. -/
@@ -634,7 +625,7 @@ private lemma stepIntegral_eq_fintypeSum
   rw [integral_finsetSum]
   · refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [integral_indicator_const (c i) (hA i), Measure.real_def]
-    simpa [smul_eq_mul, mul_comm]
+    simp [smul_eq_mul, mul_comm]
   · intro i _
     have hAi_lt_top : ν (A i) < ∞ := lt_top_iff_ne_top.mpr (hA_finite i)
     have hIntOn : IntegrableOn (fun _ : E ↦ c i) (A i) ν := by
@@ -996,7 +987,7 @@ private lemma tendsto_ennrealExpNeg_of_monotone_iSup
       funext n
       rw [PoissonPointProcess.expNeg, ite_eq_right (hu_finite n)]
     rw [ha_top, PoissonPointProcess.expNeg]
-    simp only [ite_eq_left rfl]
+    simp only
     simpa [hseq] using hExpZero
   · have htoReal :
         Filter.Tendsto (fun n : ℕ ↦ (u n).toReal) Filter.atTop (nhds a.toReal) :=
@@ -1124,7 +1115,7 @@ private lemma simpleFuncLaplaceTransformENNRealFiniteSupport
       simpa [Function.mem_support] using hsy
     have hsNN0 : sNN y = 0 := by
       rw [MeasureTheory.SimpleFunc.map_apply, hs0]
-      simp [sNN]
+      simp
     exact hy hsNN0
   have hsNN_eq : ∀ y, (sNN y : ℝ≥0∞) = s y := by
     intro y
@@ -1620,7 +1611,7 @@ theorem PoissonPointProcess.laplaceFunctional_nnreal
           rw [sub_zero, abs_of_nonneg (show 0 ≤ (y : ℝ) from y.2), NNReal.coe_le_coe]
         by_cases hy_le : y ≤ n
         · simp [gCut, truncationKernel, hy_le, hball.mpr hy_le]
-        · simp [gCut, truncationKernel, hy_le, fun h ↦ hy_le (hball.mp h)]
+        · simp [gCut, truncationKernel, hy_le]
       have hCell :
           ∫⁻ y,
               Set.indicator (Metric.closedBall (0 : NNReal) n) (fun _ ↦ (n : ℝ≥0∞)) y ∂ X ω =
@@ -1801,7 +1792,7 @@ by
   have hlaplaceEvent_nonneg : ∀ ω, 0 ≤ laplaceEvent ω := by
     intro ω
     by_cases hω : ω ∈ A
-    · simp [laplaceEvent, hω, Real.exp_pos]
+    · simp [laplaceEvent, hω]
       exact le_of_lt (Real.exp_pos _)
     · simp [laplaceEvent, hω]
   have hlaplaceEvent_meas : AEStronglyMeasurable laplaceEvent (P : Measure Ω) := by
@@ -1817,13 +1808,13 @@ by
     · have hle : Real.exp (-(Y ω).toReal) ≤ 1 := by
         have htoReal_nonneg : 0 ≤ (Y ω).toReal := ENNReal.toReal_nonneg
         exact Real.exp_le_one_iff.mpr (by linarith)
-      simp [laplaceEvent, hω, abs_of_nonneg (hlaplaceEvent_nonneg ω), hle]
+      simp [laplaceEvent, hω, hle]
     · simp [laplaceEvent, hω]
   have hsupport :
       Function.support laplaceEvent = A := by
     ext ω
     by_cases hω : ω ∈ A
-    · simp [laplaceEvent, hω, Real.exp_pos]
+    · simp [laplaceEvent, hω]
     · simp [laplaceEvent, hω]
   have hleft_pos :
       0 < ∫ ω, PoissonPointProcess.expNeg (Y ω) ∂(P : Measure Ω) ↔ 0 < (P : Measure Ω) A := by
@@ -1843,7 +1834,7 @@ by
   have hkernel_nonneg :
       0 ≤ᵐ[ν] fun x : NNReal ↦ 1 - Real.exp (-(x : ℝ)) :=
     Filter.Eventually.of_forall fun x ↦
-      sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by simpa using x.2))
+      sub_nonneg.mpr (Real.exp_le_one_iff.mpr (by simp))
   have hkernel_meas :
       AEStronglyMeasurable (fun x : NNReal ↦ 1 - Real.exp (-(x : ℝ))) ν := by
     have hmeas : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(x : ℝ))) := by
@@ -1880,73 +1871,73 @@ by
   tfae_have 3 → 2 := by
     intro hInt
     let scaledId : ℕ → NonnegativeMeasurableFunction NNReal := fun n ↦
-      ⟨fun x ↦ ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * x,
+      ⟨fun x ↦ ENNReal.ofReal (Real.invSucc n) * x,
         measurable_const.mul measurable_coe_nnreal_ennreal⟩
     let scaledExponent : ℕ → ℝ≥0∞ := fun n ↦
       ∫⁻ x, (1 : ℝ≥0∞) - ENNReal.ofReal (PoissonPointProcess.expNeg (scaledId n x)) ∂ν
-    have hs_nonneg : ∀ n, 0 ≤ PoissonPointProcess.invSuccScale n := by
+    have hs_nonneg : ∀ n, 0 ≤ Real.invSucc n := by
       intro n
       have hn : 0 ≤ (n : ℝ) + 1 := by positivity
-      simpa [PoissonPointProcess.invSuccScale] using one_div_nonneg.mpr hn
-    have hs_le_one : ∀ n, PoissonPointProcess.invSuccScale n ≤ 1 := by
+      simpa [Real.invSucc] using one_div_nonneg.mpr hn
+    have hs_le_one : ∀ n, Real.invSucc n ≤ 1 := by
       intro n
       have hn : (0 : ℝ) ≤ n := by exact_mod_cast Nat.zero_le n
       have hn' : (1 : ℝ) ≤ (n : ℝ) + 1 := by linarith
-      simpa [PoissonPointProcess.invSuccScale] using inv_le_one_of_one_le₀ hn'
+      simpa [Real.invSucc] using inv_le_one_of_one_le₀ hn'
     have hkernel_meas :
         ∀ n, AEStronglyMeasurable
-          (fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ν := by
+          (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ν := by
       intro n
-      have hmeas : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) := by
+      have hmeas : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) := by
         fun_prop
       exact hmeas.aestronglyMeasurable
     have hkernel_nonneg :
-        ∀ n, 0 ≤ᵐ[ν] fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) := by
+        ∀ n, 0 ≤ᵐ[ν] fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ))) := by
       intro n
       filter_upwards with x
-      have harg_nonneg : 0 ≤ PoissonPointProcess.invSuccScale n * (x : ℝ) := by
+      have harg_nonneg : 0 ≤ Real.invSucc n * (x : ℝ) := by
         nlinarith [hs_nonneg n, x.2]
-      have hle : Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) ≤ 1 := by
+      have hle : Real.exp (-(Real.invSucc n * (x : ℝ))) ≤ 1 := by
         refine Real.exp_le_one_iff.mpr ?_
         linarith
       exact sub_nonneg.mpr hle
     have hkernel_int :
-        ∀ n, Integrable (fun x : NNReal ↦ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ν := by
+        ∀ n, Integrable (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ν := by
       intro n
       refine Integrable.mono' hInt (hkernel_meas n) ?_
       filter_upwards with x
-      have hnonneg : 0 ≤ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) := by
-        have harg_nonneg : 0 ≤ PoissonPointProcess.invSuccScale n * (x : ℝ) := by
+      have hnonneg : 0 ≤ 1 - Real.exp (-(Real.invSucc n * (x : ℝ))) := by
+        have harg_nonneg : 0 ≤ Real.invSucc n * (x : ℝ) := by
           nlinarith [hs_nonneg n, x.2]
-        have hle : Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) ≤ 1 := by
+        have hle : Real.exp (-(Real.invSucc n * (x : ℝ))) ≤ 1 := by
           refine Real.exp_le_one_iff.mpr ?_
           linarith
         exact sub_nonneg.mpr hle
       have hle :
-          1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ))) ≤ min (1 : ℝ) (x : ℝ) :=
-        PoissonPointProcess.one_sub_exp_neg_mul_le_min (PoissonPointProcess.invSuccScale n) (hs_le_one n) x
+          1 - Real.exp (-(Real.invSucc n * (x : ℝ))) ≤ min (1 : ℝ) (x : ℝ) :=
+        PoissonPointProcess.one_sub_exp_neg_mul_le_min (Real.invSucc n) (hs_le_one n) x
       simpa [Real.norm_of_nonneg hnonneg] using hle
     have hscaledExponent_eq :
         ∀ n,
           scaledExponent n =
             ENNReal.ofReal
-              (∫ x : NNReal, (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν) := by
+              (∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν) := by
       intro n
       calc
         scaledExponent n
-            = ∫⁻ x, ENNReal.ofReal (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν := by
+            = ∫⁻ x, ENNReal.ofReal (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν := by
                 refine lintegral_congr_ae ?_
                 filter_upwards with x
                 simpa [scaledExponent, scaledId, ENNReal.ofReal_mul, hs_nonneg n] using
-                  PoissonPointProcess.laplaceKernel_scale_eq_ofReal (PoissonPointProcess.invSuccScale n) (hs_nonneg n) x
+                  PoissonPointProcess.laplaceKernel_scale_eq_ofReal (Real.invSucc n) (hs_nonneg n) x
         _ = ENNReal.ofReal
-              (∫ x : NNReal, (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν) := by
+              (∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν) := by
               symm
               exact MeasureTheory.ofReal_integral_eq_lintegral_ofReal
                 (hkernel_int n) (hkernel_nonneg n)
     have hLeft :
         Filter.Tendsto
-          (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω) ∂
+          (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂
             (P : Measure Ω))
           Filter.atTop (nhds ((P : Measure Ω) A).toReal) :=
       PoissonPointProcess.tendsto_integral_expNeg_invSucc (μ := (P : Measure Ω)) hY_meas
@@ -1956,10 +1947,10 @@ by
           (fun n : ℕ ↦ PoissonPointProcess.expNeg (scaledExponent n)) =
             (fun n : ℕ ↦
               Real.exp
-                (-(∫ x : NNReal, (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν))) := by
+                (-(∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν))) := by
         funext n
         have hIntegral_nonneg :
-            0 ≤ ∫ x : NNReal, (1 - Real.exp (-(PoissonPointProcess.invSuccScale n * (x : ℝ)))) ∂ν :=
+            0 ≤ ∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) ∂ν :=
           integral_nonneg_of_ae (hkernel_nonneg n)
         rw [hscaledExponent_eq n, PoissonPointProcess.expNeg]
         simp [hIntegral_nonneg]
@@ -1970,32 +1961,32 @@ by
         (PoissonPointProcess.tendsto_integral_one_sub_exp_neg_invSucc ν hInt)
     have hLaplaceScaled :
         ∀ n,
-          ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω) ∂(P : Measure Ω) =
+          ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂(P : Measure Ω) =
             PoissonPointProcess.expNeg (scaledExponent n) := by
       intro n
       -- apply the linear-kernel Laplace theorem at scale `s_n = (n + 1)⁻¹`.
       have hlintegral :
           (fun ω ↦ ∫⁻ x, scaledId n x ∂ X ω) =
-            (fun ω ↦ ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω) := by
+            (fun ω ↦ ENNReal.ofReal (Real.invSucc n) * Y ω) := by
         funext ω
         simpa [scaledId, Y, PoissonPointProcess.pointIntegral_def] using
-          (lintegral_const_mul' (μ := X ω) (ENNReal.ofReal (PoissonPointProcess.invSuccScale n))
+          (lintegral_const_mul' (μ := X ω) (ENNReal.ofReal (Real.invSucc n))
             (fun x : NNReal ↦ (x : ℝ≥0∞)) (by simp))
       have hraw :
           ∫ ω, PoissonPointProcess.expNeg (∫⁻ x, scaledId n x ∂ X ω) ∂(P : Measure Ω) =
             PoissonPointProcess.expNeg (scaledExponent n) := by
         simpa [scaledExponent] using
           PoissonPointProcess.linearLaplaceFunctional_nnreal
-            P ν X hPPP (PoissonPointProcess.invSuccScale n) (hs_nonneg n)
+            P ν X hPPP (Real.invSucc n) (hs_nonneg n)
       have hleftRewrite :
           (fun ω ↦ PoissonPointProcess.expNeg (∫⁻ x, scaledId n x ∂ X ω)) =
-            (fun ω ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω)) := by
+            (fun ω ↦ PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω)) := by
         funext ω
         simpa using congrArg PoissonPointProcess.expNeg (congrArg (fun f ↦ f ω) hlintegral)
       simpa [hleftRewrite] using hraw
     have hLeftOne :
         Filter.Tendsto
-          (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω) ∂
+          (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂
             (P : Measure Ω))
           Filter.atTop (nhds 1) := by
       simpa [hLaplaceScaled] using hRight
@@ -2094,10 +2085,9 @@ by
     filter_upwards [hAeFinite] with ω hω
     have hω_ne_top : Y ω ≠ ∞ := lt_top_iff_ne_top.mp hω
     have hmul_ne_top : ENNReal.ofReal (t : ℝ) * Y ω ≠ ∞ :=
-      ENNReal.mul_ne_top (by simp [t.2]) hω_ne_top
+      ENNReal.mul_ne_top (by simp) hω_ne_top
     rw [PoissonPointProcess.expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
-    simpa using
-      congrArg (fun r : ℝ ↦ Real.exp (-(r * (Y ω).toReal))) (ENNReal.toReal_ofReal t.2)
+    simp
   have hcentered :
       Integrable (fun x : NNReal ↦ Real.exp (-((t : ℝ) * (x : ℝ))) - 1) ν := by
     have hneg : Integrable (fun x : NNReal ↦ -(1 - Real.exp (-((t : ℝ) * (x : ℝ))))) ν :=
@@ -2154,89 +2144,89 @@ theorem deterministicIntegral_ae_lt_top
     refine (Measure.measurable_lintegral (measurable_coe_nnreal_ennreal.comp hg_meas)).comp ?_
     exact hX.1.measurable
   have hA_meas : MeasurableSet A := measurableSet_lt hY_meas measurable_const
-  have hs_nonneg : ∀ n, 0 ≤ invSuccScale n := by
+  have hs_nonneg : ∀ n, 0 ≤ Real.invSucc n := by
     intro n
     have hn : 0 ≤ (n : ℝ) + 1 := by
       positivity
-    simpa [invSuccScale] using one_div_nonneg.mpr hn
-  let scale (n : ℕ) : NNReal := ⟨invSuccScale n, hs_nonneg n⟩
+    simpa [Real.invSucc] using one_div_nonneg.mpr hn
+  let scale (n : ℕ) : NNReal := ⟨Real.invSucc n, hs_nonneg n⟩
   let scaledG (n : ℕ) (y : NNReal) : NNReal := scale n * g y
   have hscaledG_meas (n : ℕ) : Measurable (scaledG n) :=
     measurable_const.mul hg_meas
   have hscaledG_coe (n : ℕ) (y : NNReal) :
-      (scaledG n y : ℝ≥0∞) = ENNReal.ofReal (invSuccScale n) * (g y : ℝ≥0∞) := by
+      (scaledG n y : ℝ≥0∞) = ENNReal.ofReal (Real.invSucc n) * (g y : ℝ≥0∞) := by
     change ((scale n * g y : NNReal) : ℝ≥0∞) = _
     rw [ENNReal.coe_mul, ENNReal.coe_nnreal_eq (scale n)]
     rfl
   let scaledExponent : ℕ → ℝ≥0∞ := fun n ↦
     ∫⁻ y, (1 : ℝ≥0∞) - ENNReal.ofReal (expNeg (scaledG n y : ℝ≥0∞)) ∂nnrealLebesgue
-  have hs_le_one : ∀ n, invSuccScale n ≤ 1 := by
+  have hs_le_one : ∀ n, Real.invSucc n ≤ 1 := by
     intro n
     have hn : (0 : ℝ) ≤ n := by
       exact_mod_cast Nat.zero_le n
     have hn' : (1 : ℝ) ≤ (n : ℝ) + 1 := by
       linarith
-    simpa [invSuccScale] using inv_le_one_of_one_le₀ hn'
+    simpa [Real.invSucc] using inv_le_one_of_one_le₀ hn'
   have hkernel_meas :
       ∀ n, AEStronglyMeasurable
-        (fun y : NNReal ↦ 1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) nnrealLebesgue := by
+        (fun y : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) nnrealLebesgue := by
     intro n
-    have h : Measurable (fun y : NNReal ↦ 1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) := by
+    have h : Measurable (fun y : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) := by
       fun_prop
     exact h.aestronglyMeasurable
   have hkernel_nonneg :
       ∀ n,
-        0 ≤ᵐ[nnrealLebesgue] fun y : NNReal ↦ 1 - Real.exp (-(invSuccScale n * (g y : ℝ))) := by
+        0 ≤ᵐ[nnrealLebesgue] fun y : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (g y : ℝ))) := by
     intro n
     filter_upwards with y
-    have harg_nonneg : 0 ≤ invSuccScale n * (g y : ℝ) := by
+    have harg_nonneg : 0 ≤ Real.invSucc n * (g y : ℝ) := by
       nlinarith [hs_nonneg n, (g y).2]
-    have hle : Real.exp (-(invSuccScale n * (g y : ℝ))) ≤ 1 := by
+    have hle : Real.exp (-(Real.invSucc n * (g y : ℝ))) ≤ 1 := by
       refine Real.exp_le_one_iff.mpr ?_
       linarith
     exact sub_nonneg.mpr hle
   have hkernel_int :
       ∀ n,
-        Integrable (fun y : NNReal ↦ 1 - Real.exp (-(invSuccScale n * (g y : ℝ))))
+        Integrable (fun y : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (g y : ℝ))))
           nnrealLebesgue := by
     intro n
     -- Proof comment: each scaled kernel is dominated by the truncated first-moment integrand.
     refine Integrable.mono' hg_int (hkernel_meas n) ?_
     filter_upwards with y
-    have hnonneg : 0 ≤ 1 - Real.exp (-(invSuccScale n * (g y : ℝ))) := by
-      have harg_nonneg : 0 ≤ invSuccScale n * (g y : ℝ) := by
+    have hnonneg : 0 ≤ 1 - Real.exp (-(Real.invSucc n * (g y : ℝ))) := by
+      have harg_nonneg : 0 ≤ Real.invSucc n * (g y : ℝ) := by
         nlinarith [hs_nonneg n, (g y).2]
-      have hle : Real.exp (-(invSuccScale n * (g y : ℝ))) ≤ 1 := by
+      have hle : Real.exp (-(Real.invSucc n * (g y : ℝ))) ≤ 1 := by
         refine Real.exp_le_one_iff.mpr ?_
         linarith
       exact sub_nonneg.mpr hle
     have hle :
-        1 - Real.exp (-(invSuccScale n * (g y : ℝ))) ≤ min (1 : ℝ) (g y : ℝ) :=
-      one_sub_exp_neg_mul_le_min (invSuccScale n) (hs_le_one n) (g y)
+        1 - Real.exp (-(Real.invSucc n * (g y : ℝ))) ≤ min (1 : ℝ) (g y : ℝ) :=
+      one_sub_exp_neg_mul_le_min (Real.invSucc n) (hs_le_one n) (g y)
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have hscaledExponent_eq :
       ∀ n,
         scaledExponent n =
           ENNReal.ofReal
-            (∫ y : NNReal, (1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) ∂nnrealLebesgue) := by
+            (∫ y : NNReal, (1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) ∂nnrealLebesgue) := by
     intro n
     calc
       scaledExponent n
           =
-        ∫⁻ y, ENNReal.ofReal (1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) ∂nnrealLebesgue := by
+        ∫⁻ y, ENNReal.ofReal (1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) ∂nnrealLebesgue := by
               refine lintegral_congr_ae ?_
               filter_upwards with y
               simpa [scaledExponent, hscaledG_coe, ENNReal.ofReal_mul, hs_nonneg n] using
-                laplaceKernel_scale_eq_ofReal (invSuccScale n) (hs_nonneg n) (g y)
+                laplaceKernel_scale_eq_ofReal (Real.invSucc n) (hs_nonneg n) (g y)
       _ =
         ENNReal.ofReal
-          (∫ y : NNReal, (1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) ∂nnrealLebesgue) := by
+          (∫ y : NNReal, (1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) ∂nnrealLebesgue) := by
             symm
             exact MeasureTheory.ofReal_integral_eq_lintegral_ofReal (hkernel_int n)
               (hkernel_nonneg n)
   have hLeft :
       Filter.Tendsto
-        (fun n : ℕ ↦ ∫ ω, expNeg (ENNReal.ofReal (invSuccScale n) * Y ω) ∂
+        (fun n : ℕ ↦ ∫ ω, expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂
           (P : Measure Ω))
         Filter.atTop (nhds ((P : Measure Ω) A).toReal) :=
     tendsto_integral_expNeg_invSucc (μ := (P : Measure Ω)) hY_meas
@@ -2246,12 +2236,12 @@ theorem deterministicIntegral_ae_lt_top
         (fun n : ℕ ↦ expNeg (scaledExponent n)) =
           (fun n : ℕ ↦
             Real.exp
-              (-(∫ y : NNReal, (1 - Real.exp (-(invSuccScale n * (g y : ℝ))))
+              (-(∫ y : NNReal, (1 - Real.exp (-(Real.invSucc n * (g y : ℝ))))
                   ∂nnrealLebesgue))) := by
       funext n
       have hIntegral_nonneg :
           0 ≤
-            ∫ y : NNReal, (1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) ∂nnrealLebesgue :=
+            ∫ y : NNReal, (1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) ∂nnrealLebesgue :=
         integral_nonneg_of_ae (hkernel_nonneg n)
       have hscaled_ne_top : scaledExponent n ≠ ∞ := by
         rw [hscaledExponent_eq n]
@@ -2268,26 +2258,26 @@ theorem deterministicIntegral_ae_lt_top
         Integrable (fun x : NNReal ↦ min (1 : ℝ) (x : ℝ)) (Measure.map g nnrealLebesgue) :=
       (integrable_map_measure htrunc_meas.aestronglyMeasurable hg_meas.aemeasurable).2 hg_int
     have hkernel_map (n : ℕ) :
-        (∫ x : NNReal, (1 - Real.exp (-(invSuccScale n * (x : ℝ))))
+        (∫ x : NNReal, (1 - Real.exp (-(Real.invSucc n * (x : ℝ))))
           ∂(Measure.map g nnrealLebesgue)) =
-        ∫ y : NNReal, (1 - Real.exp (-(invSuccScale n * (g y : ℝ)))) ∂nnrealLebesgue := by
-      have hmeas : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(invSuccScale n * (x : ℝ)))) := by
+        ∫ y : NNReal, (1 - Real.exp (-(Real.invSucc n * (g y : ℝ)))) ∂nnrealLebesgue := by
+      have hmeas : Measurable (fun x : NNReal ↦ 1 - Real.exp (-(Real.invSucc n * (x : ℝ)))) := by
         fun_prop
       exact integral_map hg_meas.aemeasurable hmeas.aestronglyMeasurable
     simpa [Function.comp_def, hkernel_map] using hcont.continuousAt.tendsto.comp
       (tendsto_integral_one_sub_exp_neg_invSucc (Measure.map g nnrealLebesgue) htrunc_map)
   have hLaplaceScaled :
       ∀ n,
-        ∫ ω, expNeg (ENNReal.ofReal (invSuccScale n) * Y ω) ∂(P : Measure Ω) =
+        ∫ ω, expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂(P : Measure Ω) =
           expNeg (scaledExponent n) := by
     intro n
     -- Proof comment: specialize the PPP Laplace transform to the scaled deterministic integrand.
     have hlintegral :
         (fun ω ↦ ∫⁻ y, (scaledG n y : ℝ≥0∞) ∂ X ω) =
-          (fun ω ↦ ENNReal.ofReal (invSuccScale n) * Y ω) := by
+          (fun ω ↦ ENNReal.ofReal (Real.invSucc n) * Y ω) := by
       funext ω
       simpa only [hscaledG_coe, Y] using
-        (lintegral_const_mul' (μ := X ω) (ENNReal.ofReal (invSuccScale n))
+        (lintegral_const_mul' (μ := X ω) (ENNReal.ofReal (Real.invSucc n))
           (fun y : NNReal ↦ (g y : ℝ≥0∞)) ENNReal.ofReal_ne_top)
     have hraw :
         ∫ ω, expNeg (∫⁻ y, (scaledG n y : ℝ≥0∞) ∂ X ω) ∂(P : Measure Ω) =
@@ -2296,13 +2286,13 @@ theorem deterministicIntegral_ae_lt_top
         laplaceFunctional_nnreal P nnrealLebesgue X hX (hscaledG_meas n)
     have hleftRewrite :
         (fun ω ↦ expNeg (∫⁻ y, (scaledG n y : ℝ≥0∞) ∂ X ω)) =
-          (fun ω ↦ expNeg (ENNReal.ofReal (invSuccScale n) * Y ω)) := by
+          (fun ω ↦ expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω)) := by
       funext ω
       simpa using congrArg expNeg (congrArg (fun f ↦ f ω) hlintegral)
     simpa [hleftRewrite] using hraw
   have hLeftOne :
       Filter.Tendsto
-        (fun n : ℕ ↦ ∫ ω, expNeg (ENNReal.ofReal (invSuccScale n) * Y ω) ∂
+        (fun n : ℕ ↦ ∫ ω, expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω) ∂
           (P : Measure Ω))
         Filter.atTop (nhds 1) := by
     simpa [hLaplaceScaled] using hRight
@@ -2409,10 +2399,9 @@ theorem deterministicIntegral_laplaceFormula
     filter_upwards [hAeFinite] with ω hω
     have hω_ne_top : Y ω ≠ ∞ := lt_top_iff_ne_top.mp hω
     have hmul_ne_top : ENNReal.ofReal (t : ℝ) * Y ω ≠ ∞ :=
-      ENNReal.mul_ne_top (by simp [t.2]) hω_ne_top
+      ENNReal.mul_ne_top (by simp) hω_ne_top
     rw [expNeg, ite_eq_right hmul_ne_top, ENNReal.toReal_mul]
-    simpa using congrArg (fun r : ℝ ↦ Real.exp (-(r * (Y ω).toReal)))
-      (ENNReal.toReal_ofReal t.2)
+    simp
   calc
     ∫ ω, Real.exp (-((t : ℝ) * (∫⁻ y, (g y : ENNReal) ∂ X ω).toReal)) ∂(P : Measure Ω)
         = ∫ ω, expNeg (ENNReal.ofReal (t : ℝ) * Y ω) ∂(P : Measure Ω) := by

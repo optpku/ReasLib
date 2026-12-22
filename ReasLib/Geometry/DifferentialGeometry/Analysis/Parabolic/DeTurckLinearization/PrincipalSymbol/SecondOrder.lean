@@ -9,7 +9,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function
@@ -34,30 +33,6 @@ section Differentiability
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma chartGramOnE_differentiableAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α i j) y :=
-  _root_.DifferentialGeometry.Geometry.Connection.chartGramOnE_differentiableAt_int g α i j hy
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartInvGramOnE_differentiableAt_interior
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α a b)
-      (extChartAt I α).target := chartInvGramOnE_contDiffOn (I := I) g α a b
-  have hcd_int : ContDiffOn ℝ ∞ (chartInvGramOnE (I := I) g α a b)
-      (interior (extChartAt I α).target) := hcd.mono interior_subset
-  have hat : ContDiffAt ℝ ∞ (chartInvGramOnE (I := I) g α a b) y :=
-    hcd_int.contDiffAt (isOpen_interior.mem_nhds hy)
-  exact hat.differentiableAt (by simp)
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
 lemma chartLinearizedDeTurckVFPrincipal_differentiableAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (k : Fin (Module.finrank ℝ E)) {y : E}
@@ -70,24 +45,6 @@ lemma chartLinearizedDeTurckVFPrincipal_differentiableAt
     chartLinearizedDeTurckVFPrincipal_contDiffOn_interior (I := I) g α h k
   have hat : ContDiffAt ℝ ∞
       (fun y' => chartLinearizedDeTurckVFPrincipal (I := I) g α h k y') y :=
-    hcd.contDiffAt (isOpen_interior.mem_nhds hy)
-  exact hat.differentiableAt (by simp)
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartLinearizedChristoffelPrincipal_differentiableAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (h : ChartMetricPerturbation E) (a b k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y') y := by
-  have hcd : ContDiffOn ℝ ∞
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y')
-      (interior (extChartAt I α).target) :=
-    (chartLinearizedChristoffelPrincipal_contDiffOn (I := I) g α h a b k).mono
-      interior_subset
-  have hat : ContDiffAt ℝ ∞
-      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y') y :=
     hcd.contDiffAt (isOpen_interior.mem_nhds hy)
   exact hat.differentiableAt (by simp)
 
@@ -138,7 +95,8 @@ lemma partialDeriv_chartLinearizedDeTurckVFPrincipal
   set Γ : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → E → ℝ :=
     fun a b y' => chartLinearizedChristoffelPrincipal (I := I) g α h a b k y' with hΓ
   have hΓ_diff : ∀ a b : Fin (Module.finrank ℝ E), DifferentiableAt ℝ (Γ a b) y :=
-    fun a b => chartLinearizedChristoffelPrincipal_differentiableAt (I := I) g α h a b k hy
+    fun a b => RicciLinearization.chartLinearizedChristoffelPrincipal_differentiableAt
+      (I := I) g α h a b k hy
   have hG_diff : ∀ a b : Fin (Module.finrank ℝ E),
       DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y :=
     fun a b => chartInvGramOnE_differentiableAt_interior (I := I) g α a b hy

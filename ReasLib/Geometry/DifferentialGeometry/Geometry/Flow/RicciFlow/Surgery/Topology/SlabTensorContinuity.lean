@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 noncomputable section
 open Bundle Manifold Set
@@ -127,5 +128,78 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.c
   obtain ⟨K, hK⟩ := (hcompact.image_of_continuousOn (G.riemannNorm_continuousOn P)).bddAbove
   refine ⟨max K 0, le_max_right _ _, fun t ht x => ?_⟩
   exact (hK ⟨(t, x), ⟨ht, mem_univ x⟩, rfl⟩).trans (le_max_left _ _)
+
+end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+
+namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage
+
+open Filter
+open DifferentialGeometry.Topology.ClosedOrientedManifold
+
+universe u
+
+variable {P : OrientedThreeStage.{u}}
+
+namespace IncomingSlab
+
+open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
+
+variable {a s : ℝ} (G : P.IncomingSlab a s)
+
+theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.continuousOn_ricciAt
+    (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
+    ContinuousOn (fun t => G.flow.ricciAt t x (vec2 X Y)) (Ico a s) := by
+  have heval := tensor0SFamilyContinuousOnSet.eval_continuous
+    (I := ThreeModel) (M := P.Carrier) (s := 2) G.equation.ricciCont
+    (P := Ico a s) (τ := fun t => t.1) (b := fun _ => x)
+    continuous_subtype_val (fun t => t.2) continuous_const
+    (v := fun i _ => vec2 X Y i) (fun _ => continuous_const)
+  rw [continuousOn_iff_continuous_domRestrict]
+  exact heval
+
+end IncomingSlab
+
+private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.hasDerivWithinAt_of_continuousOn_Ico
+    {a s : ℝ} (has : a < s) {f F : ℝ → ℝ}
+    (hf : ContinuousOn f (Ico a s)) (hF : ContinuousOn F (Ico a s))
+    (hderiv : ∀ t ∈ Ioo a s, HasDerivWithinAt f (F t) (Ico a s) t) :
+    HasDerivWithinAt f (F a) (Ici a) a := by
+  have hd (t : ℝ) (ht : t ∈ Ioo a s) : HasDerivAt f (F t) t :=
+    (hderiv t ht).hasDerivAt (Ico_mem_nhds ht.1 ht.2)
+  have hdiff : DifferentiableOn ℝ f (Ioo a s) :=
+    fun t ht => (hd t ht).differentiableAt.differentiableWithinAt
+  have hFlim0 : Tendsto F (𝓝[Ioo a s] a) (𝓝 (F a)) :=
+    (hF.continuousWithinAt ⟨le_rfl, has⟩).mono_left
+      (nhdsWithin_mono a fun t ht => ⟨ht.1.le, ht.2⟩)
+  have hFlim : Tendsto F (𝓝[>] a) (𝓝 (F a)) := by
+    rwa [nhdsWithin_Ioo_eq_nhdsGT has] at hFlim0
+  refine hasDerivWithinAt_Ici_of_tendsto_deriv hdiff
+    ((hf.continuousWithinAt ⟨le_rfl, has⟩).mono fun t ht => ⟨ht.1.le, ht.2⟩)
+    (Ioo_mem_nhdsGT has) ?_
+  refine hFlim.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT has] with t ht
+  exact (hd t ht).deriv.symm
+
+namespace IncomingSlab
+
+open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
+
+variable {a s : ℝ} (G : P.IncomingSlab a s)
+
+theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.hasDerivWithinAt_inner_at_start
+    (x : P.Carrier) (X Y : TangentSpace ThreeModel x) :
+    HasDerivWithinAt (fun t => (G.flow.base.metric t).inner x X Y)
+      (-2 * G.flow.ricciAt a x (vec2 X Y)) (Ici a) a := by
+  refine hasDerivWithinAt_of_continuousOn_Ico
+    (f := fun t : ℝ => (G.flow.base.metric t).inner x X Y)
+    (F := fun t : ℝ => -2 * G.flow.ricciAt t x (vec2 X Y)) G.lt ?_ ?_ ?_
+  · have h : ContinuousOn (fun t : ℝ => (G.flow.base.metric t).inner x X Y) (Ico a s) :=
+      G.equation.smoothMetric.coeff_cont x X Y
+    exact h
+  · exact continuousOn_const.mul (G.continuousOn_ricciAt x X Y)
+  · intro t ht
+    exact G.equation.equation ⟨t, ht⟩ x X Y
+
+end IncomingSlab
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage

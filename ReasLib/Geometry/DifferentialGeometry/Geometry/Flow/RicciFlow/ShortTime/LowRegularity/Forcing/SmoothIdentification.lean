@@ -33,6 +33,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
+section
+
+variable [SigmaCompactSpace M]
+
+theorem IntrinsicSpectral.deTurckSmoothN_eq
+    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
+    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
+    (hδ : gFibreOpBound (I := I) (M := M) g₀
+      (ccTensorBilinSymm (I := I) g₀ T) δ) :
+    deTurckSmoothN (I := I) (M := M) g₀ g_bg a T hδ_lt hδ =
+      ccTensorToHs (I := I) (M := M) g₀ 2 (a : ℝ)
+        (deTurckSmoothRemainder (I := I) g₀ g_bg T hδ_lt hδ) :=
+  rfl
+
+end
+
 theorem symm_h2_of_state
     (g₀ : SmoothRiemannianMetric I M) {R : ℝ}
     (S : SmoothCcTensor g₀ 0 2)
@@ -111,7 +127,7 @@ theorem exists_zero_state_deTurck_remainder_spectral_bound
     (hcore : Continuous (deTurckRemainderOnSmoothCore (I := I) (M := M) g₀ g_bg hδ hreal)) :
     ∃ Cseed : ℕ → ℝ, (∀ n, 0 ≤ Cseed n) ∧
       ∀ (n : ℕ) (F : Finset
-          (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+          (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
             (I := I) (M := M) g₀ 0 2)),
         ∑ i ∈ F, tensorSobolevWeight (I := I) (M := M) i (n : ℝ) *
             ((deTurckRemainderOnLowerState (I := I) (M := M) g₀ g_bg hR hδ hreal

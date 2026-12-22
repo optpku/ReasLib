@@ -14,7 +14,11 @@ public import ReasLib.AlgebraicGeometry.Crystalline.Functoriality
 public import ReasLib.AlgebraicGeometry.Crystalline.DividedPowers
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.GlobalSections
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.CategoryTheory.Sites.SheafifiedRepresentable.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.Sheafification
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
@@ -34,7 +38,6 @@ when the source functor is a left adjoint.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
 set_option maxHeartbeats 2000000
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite

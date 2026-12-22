@@ -15,9 +15,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -35,20 +33,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private lemma pouTsupport_subset_goodSet (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      chartLeviCivitaGoodSet (I := I) α := by
-  intro b hb
-  have heq : chartLeviCivitaGoodSet (I := I) α = (chartAt H α).source := by
-    rw [DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_eq_extChartAt_source
-          (I := I) α]
-    exact extChartAt_source_eq_chartAt_source (I := I) α
-  rw [heq]
-  exact chartAtlasPOU_isSubordinate I M α hb
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem exists_chartGramMatrix_quadForm_lower_bound_on_pouTsupport
@@ -71,7 +55,7 @@ theorem exists_chartGramMatrix_quadForm_lower_bound_on_pouTsupport
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma gInner_self_eq_chartGram_quadForm
+protected lemma Internal.gInner_self_eq_chartGram_quadForm
     (g : SmoothRiemannianMetric I M) (α : M) {x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) (v : TangentSpace I x) :
     g.inner x v v =
@@ -104,7 +88,6 @@ private lemma gInner_self_eq_chartGram_quadForm
       = g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
           (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by rw [← hv]
     _ = _ := hgi
-
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -335,13 +318,13 @@ private lemma riemannOp_normSq_le_chartConstants
     exact h
   have hgvv_eq : g.inner x v v =
       ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * a i * a j := by
-    rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base v]
+    rw [Internal.gInner_self_eq_chartGram_quadForm (I := I) g α hx_base v]
   have hgww_eq : g.inner x w w =
       ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * b i * b j := by
-    rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base w]
+    rw [Internal.gInner_self_eq_chartGram_quadForm (I := I) g α hx_base w]
   have hguu_eq : g.inner x u u =
       ∑ i, ∑ j, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
-    rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx_base u]
+    rw [Internal.gInner_self_eq_chartGram_quadForm (I := I) g α hx_base u]
   have hQa_le : ∑ j, a j ^ 2 ≤ cg⁻¹ * g.inner x v v := by
     have hlow : cg * (∑ j, a j ^ 2) ≤ g.inner x v v := by rw [hgvv_eq]; exact hcgbound a
     rw [inv_mul_eq_div, le_div_iff₀' hcg]; exact hlow
@@ -423,7 +406,7 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     obtain ⟨C, hC0, hCbound⟩ :=
       exists_chartRiemannData_uniform_bound_pouTsupport (I := I) g α
     refine ⟨C, hC0, fun b hb i j k l => ?_⟩
-    exact hCbound ⟨hb, pouTsupport_subset_goodSet (I := I) α hb⟩ i j k l
+    exact hCbound ⟨hb, Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α hb⟩ i j k l
   have hCG_ex : ∀ α : M, ∃ C : ℝ, 0 ≤ C ∧
       ∀ b ∈ tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x),
         ∀ ξ : Fin n → ℝ,
@@ -474,7 +457,7 @@ theorem exists_uniform_riemannOp_LeviCivita_gNorm_bound
     apply subset_tsupport
     exact hα_pos
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) α :=
-    pouTsupport_subset_goodSet (I := I) α hx_tsupport
+    Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α hx_tsupport
   have hx_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   have hpt := riemannOp_normSq_le_chartConstants (I := I) g α hx_base hx_good

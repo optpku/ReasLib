@@ -197,6 +197,7 @@ structure BundleMethod (n : ℕ) where
   iterate_one : iterate 1 = initialPoint
   subgradient_one_mem : subgradient 1 ∈ innerProductSubdifferentialAt objective initialPoint
   linearizationError_one : linearizationError 1 (0 : Fin 1) = 1
+  /-- The weights and direction solve the constrained minimum-norm bundle subproblem. -/
   stepTwoSpec (k : ℕ) (hk : 1 ≤ k) :
     BundleMethod.IsWeightSolution
       subgradient
@@ -205,6 +206,8 @@ structure BundleMethod (n : ℕ) where
       k
       (bundleWeight k)
       (direction k)
+  /-- A continuing trial satisfies the trial-point equation and either sufficient descent
+  or the null-step inequality. -/
   trialStepSpec (k : ℕ) (hk : 1 ≤ k) (hcont : eta < ‖direction k‖) :
     BundleMethod.IsTrialStep
       objective
@@ -222,6 +225,7 @@ structure BundleMethod (n : ℕ) where
       (subgradient (k + 1))
       (direction k)
       m1
+  /-- A serious step accepts the trial point as the next iterate. -/
   iterate_succ_of_serious
       (k : ℕ)
       (hk : 1 ≤ k)
@@ -266,6 +270,7 @@ structure BundleMethod (n : ℕ) where
           (trialStepSize k)
           m2) :
     linearizationError (k + 1) (Fin.last k) = 1
+  /-- A null step keeps the current iterate. -/
   iterate_succ_of_null
       (k : ℕ)
       (hk : 1 ≤ k)
@@ -325,12 +330,6 @@ theorem iterateSequence_apply (method : BundleMethod n) (k : ℕ) :
     method.iterateSequence k = method.iterate k :=
   rfl
 
-/-- At the initial point `x₁`, the recorded vector `g₁` is a subgradient of
-`method.objective`. -/
-theorem subgradient_one_mem_at_initialPoint (method : BundleMethod n) :
-    method.subgradient 1 ∈ innerProductSubdifferentialAt method.objective method.initialPoint :=
-  method.subgradient_one_mem
-
 /-- `method.shiftedIterate k` is the iterate sequence reindexed from stage `1`, i.e.
 `x_(k + 1)`. -/
 def shiftedIterate (method : BundleMethod n) : ℕ → EuclideanSpace ℝ (Fin n) :=
@@ -349,19 +348,6 @@ def stopsAt (method : BundleMethod n) (k : ℕ) : Prop :=
 theorem stopsAt_iff (method : BundleMethod n) (k : ℕ) :
     method.stopsAt k ↔ ‖method.direction k‖ ≤ method.eta :=
   Iff.rfl
-
-/-- At a positive stage, the recorded weights and direction solve the constrained
-minimum-norm bundle subproblem. -/
-theorem weightSolutionAt
-    (method : BundleMethod n) {k : ℕ} (hk : 1 ≤ k) :
-    IsWeightSolution
-      method.subgradient
-      method.linearizationError
-      method.epsilon
-      k
-      (method.bundleWeight k)
-      (method.direction k) :=
-  method.stepTwoSpec k hk
 
 /-- At a positive stage, the recorded weights are nonnegative, sum to one, and meet the
 weighted linearization-error bound. -/
@@ -413,22 +399,6 @@ theorem direction_eq_directionFromWeights
       k
       (method.bundleWeight k)
       (method.direction k)).1 (method.stepTwoSpec k hk) |>.2.2
-
-/-- At a positive continuing stage, the recorded trial point satisfies the trial-point equation
-and either sufficient descent or the null-step inequality. -/
-theorem trialStepSpecAt
-    (method : BundleMethod n) {k : ℕ} (hk : 1 ≤ k)
-    (hcont : method.eta < ‖method.direction k‖) :
-    IsTrialStep
-      method.objective
-      (method.iterate k)
-      (method.trialPoint k)
-      (method.subgradient (k + 1))
-      (method.direction k)
-      (method.trialStepSize k)
-      method.m2
-      method.epsilon :=
-  method.trialStepSpec k hk hcont
 
 /-- If `k ≥ 1` and the stopping test fails, the recorded `g_(k + 1)` is a subgradient of
 `method.objective` at the trial point `y_k`. -/
@@ -529,38 +499,6 @@ theorem nullStepSpecAt
   rcases method.serious_or_nullStepAt hk hcont with hserious | hnullStep
   · exact False.elim (hnull hserious)
   · exact hnullStep
-
-/-- If `k ≥ 1`, the stopping test fails, and the serious-step test holds, then the next iterate
-is the recorded trial point `y_k`. -/
-theorem iterate_succ_eq_trialPoint_of_serious
-    (method : BundleMethod n) {k : ℕ} (hk : 1 ≤ k)
-    (hcont : method.eta < ‖method.direction k‖)
-    (hserious :
-      SatisfiesSufficientDescentStep
-        method.objective
-        (method.iterate k)
-        (method.trialPoint k)
-        (method.direction k)
-        (method.trialStepSize k)
-        method.m2) :
-    method.iterate (k + 1) = method.trialPoint k :=
-  method.iterate_succ_of_serious k hk hcont hserious
-
-/-- If `k ≥ 1`, the stopping test fails, and the serious-step test does not hold, then the next
-iterate stays at `x_k`. -/
-theorem iterate_succ_eq_self_of_null
-    (method : BundleMethod n) {k : ℕ} (hk : 1 ≤ k)
-    (hcont : method.eta < ‖method.direction k‖)
-    (hnull :
-      ¬ SatisfiesSufficientDescentStep
-        method.objective
-        (method.iterate k)
-        (method.trialPoint k)
-        (method.direction k)
-        (method.trialStepSize k)
-        method.m2) :
-    method.iterate (k + 1) = method.iterate k :=
-  method.iterate_succ_of_null k hk hcont hnull
 
 /-- If the stopping test holds at a positive stage `k`, every later iterate equals `x_k`. -/
 theorem iterate_eq_of_stop

@@ -51,17 +51,7 @@ variable [HasExt.{u} (Sheaf c.pt.smallEtaleTopology AddCommGrpCat.{u})]
 
 variable (p : ℕ)
 
-/-- The cone point is the value of the constant diagram at every index. -/
-instance conePoint_hasSheafify (i : I) :
-    HasSheafify (((Functor.const (OrderDual I)).obj c.pt).obj
-        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
-  inferInstanceAs (HasSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u})
-
-/-- Weak sheafification on the cone point, in constant-diagram form. -/
-instance conePoint_hasWeakSheafify (i : I) :
-    HasWeakSheafify (((Functor.const (OrderDual I)).obj c.pt).obj
-        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
-  inferInstanceAs (HasWeakSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u})
+attribute [instance] conePoint_hasSheafify conePoint_hasWeakSheafify
 
 /-- Ext groups on the cone point, in constant-diagram form. -/
 instance conePoint_hasExt (i : I) :

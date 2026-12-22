@@ -63,9 +63,9 @@ instance instPathConnectedSpaceUniversalCoverOrbit
     (H : Subgroup (FundamentalGroup B (p e))) :
     PathConnectedSpace (universalCoverOrbit hp e H) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp is needed to descend it along the quotient projection.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in instPathConnectedSpaceUniversalCoverOrbit.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   change PathConnectedSpace (Quotient (MulAction.orbitRel H E))
   exact Quotient.mk''_surjective.pathConnectedSpace continuous_quotient_mk'
 
@@ -88,7 +88,7 @@ private theorem universalCoverOrbitProjection_eq_of_orbitRel
       MulAction.orbitRel H E x y) :
     p x = p y := by
   -- Local instance justification (proof-local temporary data): The selected deck action determines the subgroup orbit relation in the rewrite.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hxy
   obtain ⟨γ, rfl⟩ := hxy
   exact apply_universalCoverDeck_smul hp e γ y
@@ -138,12 +138,12 @@ private theorem universalCoverOrbitQuotientMap_isPathConnectedCoveringMap
     (H : Subgroup (FundamentalGroup B (p e))) :
     IsPathConnectedCoveringMap (Quotient.mk'' : E → universalCoverOrbit hp e H) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitQuotientMap_isPathConnectedCoveringMap.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitQuotientMap_isPathConnectedCoveringMap.
-  letI : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
+  let : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
     universalCoverDeckContinuousConstSMul hp e
   -- Local instance justification (proof-local temporary data): Cancellation for the transported action supplies freeness at the point in universalCoverOrbitQuotientMap_isPathConnectedCoveringMap.
-  letI : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
+  let : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
   let q : E → universalCoverOrbit hp e H := Quotient.mk''
   have hcoverOn :
       IsCoveringMapOn q (q '' {x | MulAction.stabilizer H x = ⊥}) :=
@@ -232,7 +232,7 @@ private theorem universalCoverDeck_smul_mem_fiber
     letI := universalCoverDeckMulAction hp e
     p ((γ : FundamentalGroup B (p e)) • x.1) = z := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_smul_mem_fiber.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   have hproj := apply_universalCoverDeck_smul hp e γ.1 x.1
   exact hproj.trans x.2
 
@@ -262,7 +262,7 @@ private theorem universalCoverDeck_smul_mem_preimage
     letI := universalCoverDeckMulAction hp e
     p ((γ : FundamentalGroup B (p e)) • x.1) ∈ V := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_smul_mem_preimage.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   have hproj := apply_universalCoverDeck_smul hp e γ.1 x.1
   exact hproj ▸ x.2
 
@@ -378,7 +378,7 @@ private noncomputable def universalCoverOrbitProjection_fiberHomeomorph
     -- The quotient of a discrete fiber is discrete because the orbit of each representative is
     -- open in the source fiber.
     rw [← isQuotientMap_quotient_mk'.isOpen_preimage]
-    simpa using (isOpen_discrete (MulAction.orbit H x : Set (p ⁻¹' ({z} : Set B))))
+    simp
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverOrbitProjection_fiberHomeomorph.
   letI : DiscreteTopology ((universalCoverOrbitProjection hp e H) ⁻¹' ({z} : Set B)) :=
     universalCoverOrbitProjection_discreteTopology_fiber hp e H z
@@ -444,9 +444,9 @@ private theorem universalCoverDeck_chart_secondCoord_eq_basepoint
         ⟨(γ : FundamentalGroup B (p e)) • (T.symm (⟨z, hzV⟩, ξ)).1,
           universalCoverDeck_smul_mem_preimage hp e H V γ (T.symm (⟨z, hzV⟩, ξ))⟩).2 := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chart_secondCoord_eq_basepoint.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverDeck_chart_secondCoord_eq_basepoint.
-  letI : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
+  let : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
     universalCoverDeckContinuousConstSMul hp e
   let f : V → p ⁻¹' ({z} : Set B) := fun v' ↦
     -- Transport the deck translate through the fixed chart and retain only the fiber coordinate.
@@ -474,13 +474,13 @@ private theorem universalCoverDeck_chart_secondCoord_eq_basepoint
       continuous_snd.comp T.continuous
     simpa [f] using! hcoord.comp hsmul'
   -- Local instance justification (proof-local temporary data): The connected chart or its image supplies path connectedness for the discrete-coordinate argument.
-  haveI : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp hVPath
+  have : PathConnectedSpace V := isPathConnected_iff_pathConnectedSpace.mp hVPath
   have hRangePath : IsPathConnected (Set.range f) := by
     -- The image of a path-connected space under a continuous map is path connected.
     simpa [Set.image_univ] using
       (pathConnectedSpace_iff_univ.mp (by infer_instance : PathConnectedSpace V)).image hf
   -- Local instance justification (proof-local temporary data): The connected chart or its image supplies path connectedness for the discrete-coordinate argument.
-  haveI : PathConnectedSpace (Set.range f) :=
+  have : PathConnectedSpace (Set.range f) :=
     isPathConnected_iff_pathConnectedSpace.mp hRangePath
   have hRangeSubsingleton : Subsingleton (Set.range f) :=
     PreconnectedSpace.trivial_of_discrete
@@ -490,6 +490,7 @@ private theorem universalCoverDeck_chart_secondCoord_eq_basepoint
     hRangeSubsingleton.elim _ _
   exact congrArg Subtype.val hEq
 
+omit [LocallyPathConnectedSpace E] in
 /-- In a chosen chart `T : p⁻¹ V ≃ V × p⁻¹ {z}`, the preimage of
 the basepoint pair `(z, ξ)` still lies over `z`. -/
 private theorem universalCoverDeck_chart_symm_basepoint_mem_fiber
@@ -508,7 +509,7 @@ private theorem universalCoverDeck_chart_symm_basepoint_mem_fiber
     T.apply_symm_apply (⟨z, hzV⟩, ξ)
   calc
     p (T.symm (⟨z, hzV⟩, ξ)).1 = ((T (T.symm (⟨z, hzV⟩, ξ))).1 : B) := hproj.symm
-    _ = z := by simpa using congrArg (fun q : V × (p ⁻¹' ({z} : Set B)) ↦ (q.1 : B)) hpair
+    _ = z := by simp
 
 /-- Transporting the deck action through the basepoint slice of a
 chosen chart gives a concrete `H`-action on the reference fiber `p⁻¹ {z}`. -/
@@ -617,13 +618,14 @@ private theorem universalCoverDeck_chartFiberContinuousConstSMul
     letI := universalCoverDeck_chartFiberMulAction hp e H hV
     ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chartFiberContinuousConstSMul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeck_chartFiberContinuousConstSMul.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartFiberContinuousConstSMul.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   refine ⟨fun _ ↦ continuous_of_discreteTopology⟩
 
+omit [LocallyPathConnectedSpace E] in
 /-- Over a chosen chart, `H` acts trivially on the base coordinate and
 by the transported deck action on the fiber coordinate. -/
 private theorem universalCoverDeck_chartProduct_one_smul
@@ -636,6 +638,7 @@ private theorem universalCoverDeck_chartProduct_one_smul
   rcases x with ⟨v, ξ⟩
   simp
 
+omit [LocallyPathConnectedSpace E] in
 /-- Multiplication in the chart product action is computed only on the
 fiber coordinate. -/
 private theorem universalCoverDeck_chartProduct_mul_smul
@@ -688,14 +691,14 @@ private theorem universalCoverDeck_chartProductContinuousConstSMul
     letI := universalCoverDeck_chartProductMulAction hp e H hV
     ContinuousConstSMul H (V × (p ⁻¹' ({z} : Set B))) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chartProductContinuousConstSMul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartProductContinuousConstSMul.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverDeck_chartProductContinuousConstSMul.
-  letI : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
+  let : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
     universalCoverDeck_chartFiberContinuousConstSMul hp e H hV
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartProductContinuousConstSMul.
-  letI := universalCoverDeck_chartProductMulAction hp e H hV
+  let := universalCoverDeck_chartProductMulAction hp e H hV
   refine ⟨?_⟩
   intro γ
   -- The base coordinate is fixed, so continuity reduces to continuity of the transported fiber
@@ -783,11 +786,11 @@ private noncomputable def quotient_homeomorph_of_equivariant_homeomorph
     · intro hxy
       change Quotient.mk'' (s x) = Quotient.mk'' (s y)
       -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph.
-      letI := targetAct
+      let := targetAct
       rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
       have hxy' : ∃ γ : G, sourceSmul γ y = x := by
         -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph.
-        letI := sourceAct
+        let := sourceAct
         rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hxy
         simpa [sourceSmul] using hxy
       rcases hxy' with ⟨γ, hγ⟩
@@ -800,13 +803,13 @@ private noncomputable def quotient_homeomorph_of_equivariant_homeomorph
     · intro hxy
       have hxy' : ∃ γ : G, targetSmul γ (s y) = s x := by
         -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph.
-        letI := targetAct
+        let := targetAct
         rw [show q x = q y ↔ Quotient.mk'' (s x) = Quotient.mk'' (s y) by rfl] at hxy
         rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hxy
         simpa [targetSmul] using hxy
       rcases hxy' with ⟨γ, hγ⟩
       -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph.
-      letI := sourceAct
+      let := sourceAct
       rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
       refine ⟨γ, ?_⟩
       apply s.injective
@@ -865,11 +868,11 @@ private theorem quotient_homeomorph_of_equivariant_homeomorph_apply_mk
     · intro hxy
       change Quotient.mk'' (s x) = Quotient.mk'' (s y)
       -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph_apply_mk.
-      letI := targetAct
+      let := targetAct
       rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
       have hxy' : ∃ γ : G, sourceSmul γ y = x := by
         -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph_apply_mk.
-        letI := sourceAct
+        let := sourceAct
         rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hxy
         simpa [sourceSmul] using hxy
       rcases hxy' with ⟨γ, hγ⟩
@@ -882,13 +885,13 @@ private theorem quotient_homeomorph_of_equivariant_homeomorph_apply_mk
     · intro hxy
       have hxy' : ∃ γ : G, targetSmul γ (s y) = s x := by
         -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph_apply_mk.
-        letI := targetAct
+        let := targetAct
         rw [show q x = q y ↔ Quotient.mk'' (s x) = Quotient.mk'' (s y) by rfl] at hxy
         rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hxy
         simpa [targetSmul] using hxy
       rcases hxy' with ⟨γ, hγ⟩
       -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in quotient_homeomorph_of_equivariant_homeomorph_apply_mk.
-      letI := sourceAct
+      let := sourceAct
       rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
       refine ⟨γ, ?_⟩
       apply s.injective
@@ -926,13 +929,13 @@ private theorem universalCoverDeck_chartHomeomorph_equivariant
             exact γ • x
       T (sourceSmul γ x) = targetSmul γ (T x) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chartHomeomorph_equivariant.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeck_chartHomeomorph_equivariant.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartHomeomorph_equivariant.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartHomeomorph_equivariant.
-  letI := universalCoverDeck_chartProductMulAction hp e H hV
+  let := universalCoverDeck_chartProductMulAction hp e H hV
   let hzV : z ∈ V := hV.2.1
   let hVPath : IsPathConnected V := hV.2.2.2.1
   let T : p ⁻¹' V ≃ₜ V × (p ⁻¹' ({z} : Set B)) := Classical.choose hV.2.2.2.2.2
@@ -960,13 +963,13 @@ private theorem universalCoverDeck_chartHomeomorph_equivariant
   · let v : V := (T x).1
     let ξ : p ⁻¹' ({z} : Set B) := (T x).2
     have hx : T.symm (v, ξ) = x := by
-      simpa [v, ξ] using T.apply_symm_apply (T x)
+      simp [v, ξ]
     have hleft :
         (T xγ).2 =
           (T
             ⟨(γ : FundamentalGroup B (p e)) • (T.symm (v, ξ)).1,
               universalCoverDeck_smul_mem_preimage hp e H V γ (T.symm (v, ξ))⟩).2 := by
-      simpa [xγ, v, ξ, hx]
+      simp [xγ, v, ξ, hx]
     have hright :
         (γ • (T x)).2 =
           (T
@@ -1038,18 +1041,18 @@ private theorem universalCoverDeck_chartQuotientHomeomorph_apply_mk
     universalCoverDeck_chartQuotientHomeomorph hp e H hV (Quotient.mk'' y) =
       Quotient.mk'' (T y) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
+  let : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
     universalCoverDeck_chartFiberContinuousConstSMul hp e H hV
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI := universalCoverDeck_chartProductMulAction hp e H hV
+  let := universalCoverDeck_chartProductMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverDeck_chartQuotientHomeomorph_apply_mk.
-  letI : ContinuousConstSMul H (V × (p ⁻¹' ({z} : Set B))) :=
+  let : ContinuousConstSMul H (V × (p ⁻¹' ({z} : Set B))) :=
     universalCoverDeck_chartProductContinuousConstSMul hp e H hV
   let T : p ⁻¹' V ≃ₜ V × (p ⁻¹' ({z} : Set B)) := Classical.choose hV.2.2.2.2.2
   let hT : ∀ x, (T x).1.1 = p x := Classical.choose_spec hV.2.2.2.2.2
@@ -1071,14 +1074,14 @@ private theorem universalCoverOrbitProjection_preimageHomeomorph_apply_mk
     universalCoverOrbitProjection_preimageHomeomorph hp e H hV (Quotient.mk'' y) =
       ⟨Quotient.mk'' y.1, y.2⟩ := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitProjection_preimageHomeomorph_apply_mk.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitProjection_preimageHomeomorph_apply_mk.
-  letI := universalCoverDeckPreimageMulAction hp e H V
+  let := universalCoverDeckPreimageMulAction hp e H V
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitProjection_preimageHomeomorph_apply_mk.
-  letI : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
+  let : ContinuousConstSMul (FundamentalGroup B (p e)) E :=
     universalCoverDeckContinuousConstSMul hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitProjection_preimageHomeomorph_apply_mk.
-  letI : ContinuousConstSMul H E :=
+  let : ContinuousConstSMul H E :=
     { continuous_const_smul := fun γ ↦
         continuous_const_smul (γ : FundamentalGroup B (p e)) }
   let hVOpen : IsOpen V := hV.2.2.1
@@ -1139,16 +1142,16 @@ private theorem chart_product_orbitRel_iff_ker
       (u.1, Quotient.mk'' u.2)
     MulAction.orbitRel H (V × (p ⁻¹' ({z} : Set B))) x y ↔ Setoid.ker q x y := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in chart_product_orbitRel_iff_ker.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in chart_product_orbitRel_iff_ker.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in chart_product_orbitRel_iff_ker.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in chart_product_orbitRel_iff_ker.
-  letI : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
+  let : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
     universalCoverDeck_chartFiberContinuousConstSMul hp e H hV
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in chart_product_orbitRel_iff_ker.
-  letI := universalCoverDeck_chartProductMulAction hp e H hV
+  let := universalCoverDeck_chartProductMulAction hp e H hV
   let q : V × (p ⁻¹' ({z} : Set B)) → V × ((MulAction.orbitRel.Quotient H (p ⁻¹' ({z} : Set B)))) := fun u ↦
     (u.1, Quotient.mk'' u.2)
   constructor
@@ -1233,16 +1236,16 @@ private theorem chart_product_quotient_homeomorph_apply_mk
     chart_product_quotient_homeomorph hp e H hV (Quotient.mk'' u) =
       (u.1, Quotient.mk'' u.2) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in chart_product_quotient_homeomorph_apply_mk.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in chart_product_quotient_homeomorph_apply_mk.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hV.1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in chart_product_quotient_homeomorph_apply_mk.
-  letI := universalCoverDeck_chartFiberMulAction hp e H hV
+  let := universalCoverDeck_chartFiberMulAction hp e H hV
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in chart_product_quotient_homeomorph_apply_mk.
-  letI : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
+  let : ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) :=
     universalCoverDeck_chartFiberContinuousConstSMul hp e H hV
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in chart_product_quotient_homeomorph_apply_mk.
-  letI := universalCoverDeck_chartProductMulAction hp e H hV
+  let := universalCoverDeck_chartProductMulAction hp e H hV
   let qProd : C(V × (p ⁻¹' ({z} : Set B)), V × ((MulAction.orbitRel.Quotient H (p ⁻¹' ({z} : Set B))))) :=
     ⟨fun u ↦ (u.1, Quotient.mk'' u.2),
       continuous_fst.prodMk (continuous_quotient_mk'.comp continuous_snd)⟩
@@ -1284,7 +1287,7 @@ private noncomputable def universalCoverDeck_chartFiberSliceHomeomorph
           · apply Subtype.ext
             calc
               (((T xV).1 : V) : B) = p xV.1 := by simpa using hT xV
-              _ = z := by simpa [xV, hx]
+              _ = z := by simp [xV, hx]
           · rfl
         have hsymm : T.symm (⟨z, hzV⟩, (T xV).2) = xV := by
           rw [← hpair]
@@ -1295,12 +1298,12 @@ private noncomputable def universalCoverDeck_chartFiberSliceHomeomorph
         let x : p ⁻¹' V := T.symm (⟨z, hzV⟩, ξ)
         have hxFiber : p x.1 = z :=
           universalCoverDeck_chart_symm_basepoint_mem_fiber hzV T hT ξ
-        have hxEq : (⟨x.1, by simpa [hxFiber] using hzV⟩ : p ⁻¹' V) = x := by
+        have hxEq : (⟨x.1, by simp⟩ : p ⁻¹' V) = x := by
           apply Subtype.ext
           rfl
-        change (T ⟨x.1, by simpa [hxFiber] using hzV⟩).2 = ξ
+        change (T ⟨x.1, by simp⟩).2 = ξ
         rw [hxEq]
-        simpa [x] using congrArg Prod.snd (T.apply_symm_apply (⟨z, hzV⟩, ξ)) }
+        simp [x] }
   continuous_toFun := continuous_of_discreteTopology
   continuous_invFun := continuous_of_discreteTopology
 
@@ -1315,11 +1318,11 @@ private theorem universalCoverDeckFiberContinuousConstSMul
     letI := universalCoverDeckFiberMulAction hp e H z
     ContinuousConstSMul H (p ⁻¹' ({z} : Set B)) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckFiberContinuousConstSMul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeckFiberContinuousConstSMul.
-  letI := universalCoverDeckFiberMulAction hp e H z
+  let := universalCoverDeckFiberMulAction hp e H z
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeckFiberContinuousConstSMul.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := (hp.isPathConnectedCoveringMap.2 z).1
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := (hp.isPathConnectedCoveringMap.2 z).1
   refine ⟨fun _ ↦ continuous_of_discreteTopology⟩
 
 /-- The slice homeomorphism of a chosen trivializing chart conjugates
@@ -1343,7 +1346,7 @@ private theorem universalCoverDeck_chartFiberSliceHomeomorph_equivariant
         ⟨(γ : FundamentalGroup B (p e)) • (T.symm (⟨z, hzV⟩, s ξ)).1,
           universalCoverDeck_smul_mem_preimage hp e H V γ (T.symm (⟨z, hzV⟩, s ξ))⟩).2 := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_chartFiberSliceHomeomorph_equivariant.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let hFundV : IsFundamentalNeighborhood p z V :=
     ⟨hdisc, hzV, hVOpen, hVPath, hpreVOpen, T, hT⟩
   let s : (p ⁻¹' ({z} : Set B)) ≃ₜ (p ⁻¹' ({z} : Set B)) :=
@@ -1364,9 +1367,9 @@ private theorem universalCoverDeck_chartFiberSliceHomeomorph_equivariant
       universalCoverDeck_smul_mem_preimage hp e H V γ (T.symm (⟨z, hzV⟩, s ξ))⟩
   have hx : x₂ = x₁ := by
     apply Subtype.ext
-    simpa [x₁, x₂, hs]
+    simp [x₁, x₂, hs]
   have hTx : (T x₂).2 = (T x₁).2 := by
-    simpa [hx]
+    simp [hx]
   simpa [s, x₁, x₂, universalCoverDeck_chartFiberSliceHomeomorph,
     universalCoverDeckFiberMulAction] using! hTx.symm
 
@@ -1448,10 +1451,10 @@ private theorem universalCoverOrbitProjection_isFundamentalNeighborhood
     (hV : IsFundamentalNeighborhood p z V) :
     IsFundamentalNeighborhood (universalCoverOrbitProjection hp e H) z V := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitProjection_isFundamentalNeighborhood.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   rcases hV with ⟨hdisc, hzV, hVOpen, hVPath, hpreVOpen, T, hT⟩
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverOrbitProjection_isFundamentalNeighborhood.
-  letI : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hdisc
+  let : DiscreteTopology (p ⁻¹' ({z} : Set B)) := hdisc
   have hsecond :
       ∀ (γ : H) (ξ : p ⁻¹' ({z} : Set B)) (v : V),
         (T
@@ -1531,13 +1534,6 @@ theorem universalCoverOrbitProjection_isPathConnectedCoveringMap
   -- The descended quotient chart over the same `V` witnesses a fundamental neighborhood below.
   exact IsFundamentalNeighborhood.isPathConnectedEvenlyCovered
     (universalCoverOrbitProjection_isFundamentalNeighborhood hp e H hFundV)
-
-/-- The orbit quotient of a path-connected universal cover is path connected. -/
-theorem universalCoverOrbit_pathConnectedSpace
-    (hp : IsUniversalCoveringMap p) (e : E)
-    (H : Subgroup (FundamentalGroup B (p e))) :
-    PathConnectedSpace (universalCoverOrbit hp e H) :=
-  inferInstance
 
 
 end IsUniversalCoveringMap

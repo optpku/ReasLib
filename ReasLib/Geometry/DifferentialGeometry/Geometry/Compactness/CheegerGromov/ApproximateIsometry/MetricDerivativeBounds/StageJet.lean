@@ -44,20 +44,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-local instance dualNormedAddCommGroup : NormedAddCommGroup (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance dualNormedSpace : NormedSpace Real (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance bilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance bilinearNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 omit [NeZero (Module.finrank Real E)] in
 private theorem metricNorm_le_basis_comp
     (V : TopologicalSpace.Opens E) [T2Space V]
@@ -1128,7 +1114,7 @@ theorem HasStageJetConvergence.cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans hSr).le hy
+    _root_.Metric.closedBall_subset_closedBall (hRS.trans hSr).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
@@ -1699,7 +1685,7 @@ theorem HasStageJetConvergence.inv_norm_tail
     have hzy' : chiK.symm z = y := by
       simpa only [chiK, ck, Yk, Lphi] using hzy
     rw [hzy']
-    exact cball_subset_of_le hRS.le hy
+    exact _root_.Metric.closedBall_subset_closedBall hRS.le hy
   have hkMove : Nmove alpha ≤ k := by
     exact (hmoveLe alpha).trans (by dsimp only [N] at hk; omega)
   have hlMove : Nmove alpha ≤ l := by

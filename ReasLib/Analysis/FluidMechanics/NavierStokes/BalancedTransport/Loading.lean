@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/Loading.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.TransitionClock
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.Elementary
 
 namespace OAI
@@ -12,25 +13,7 @@ namespace BalancedTransport.Geometry
 open scoped Topology
 open Filter Set
 
-def loadingSwitch (t : ℝ) : ℝ := Real.smoothTransition (2 * t - 1 / 2)
-
-lemma loadingSwitch_contDiff : ContDiff ℝ (⊤ : ℕ∞) loadingSwitch := by
-  unfold loadingSwitch
-  fun_prop
-
-lemma loadingSwitch_nonneg (t : ℝ) : 0 ≤ loadingSwitch t :=
-  Real.smoothTransition.nonneg _
-
-lemma loadingSwitch_le_one (t : ℝ) : loadingSwitch t ≤ 1 :=
-  Real.smoothTransition.le_one _
-
-lemma loadingSwitch_zero {t : ℝ} (ht : t ≤ 1 / 4) : loadingSwitch t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (by linarith)
-
-lemma loadingSwitch_one {t : ℝ} (ht : 3 / 4 ≤ t) : loadingSwitch t = 1 :=
-  Real.smoothTransition.one_of_one_le (by linarith)
-
-def loadingCenter (z : Space) (t : ℝ) : Space := loadingSwitch t • (z - fixedLabel)
+def loadingCenter (z : Space) (t : ℝ) : Space := OAI.transitionClock t • (z - fixedLabel)
 
 def loadingVelocity (z : Space) (η : ℝ) : Velocity :=
   movingBoxVelocity fixedLabel fixedLabel (loadingCenter z) (fun _ => 1) η
@@ -39,7 +22,7 @@ def loadingPath (z : Space) : ℝ → Space :=
   affinePath (loadingCenter z) (fun _ => 1) fixedLabel
 
 lemma loadingCenter_contDiff (z : Space) : ContDiff ℝ (⊤ : ℕ∞) (loadingCenter z) :=
-  loadingSwitch_contDiff.smul contDiff_const
+  OAI.transitionClock.smooth.smul contDiff_const
 
 lemma loadingVelocity_jointSmooth (z : Space) (η : ℝ) :
     JointSmooth (loadingVelocity z η) :=
@@ -56,11 +39,11 @@ lemma loadingCenter_deriv_zero {z : Space} {t : ℝ} (ht : t < 1 / 4 ∨ 3 / 4 <
   rcases ht with ht | ht
   · have he : loadingCenter z =ᶠ[𝓝 t] fun _ => (0 : Space) := by
       filter_upwards [Iio_mem_nhds ht] with s hs
-      simp [loadingCenter, loadingSwitch_zero hs.le]
+      simp [loadingCenter, OAI.transitionClock.zero hs.le]
     rw [he.deriv_eq, deriv_const]
   · have he : loadingCenter z =ᶠ[𝓝 t] fun _ => z - fixedLabel := by
       filter_upwards [Ioi_mem_nhds ht] with s hs
-      simp [loadingCenter, loadingSwitch_one hs.le]
+      simp [loadingCenter, OAI.transitionClock.one hs.le]
     rw [he.deriv_eq, deriv_const]
 
 lemma loadingVelocity_zero {z : Space} {η t : ℝ} (ht : t < 1 / 4 ∨ 3 / 4 < t) :
@@ -73,26 +56,26 @@ lemma loadingPath_hasDerivAt (z : Space) {η : ℝ} (hη : 0 < η) (t : ℝ) :
     (by intros; norm_num) (by intros; simp) (by exact ⟨le_rfl, le_rfl⟩) t
 
 lemma loadingPath_eq (z : Space) (t : ℝ) (i : Fin 3) :
-    loadingPath z t i = (1 - loadingSwitch t) * fixedLabel i + loadingSwitch t * z i := by
+    loadingPath z t i = (1 - OAI.transitionClock t) * fixedLabel i + OAI.transitionClock t * z i := by
   dsimp [loadingPath, affinePath, loadingCenter]
   ring
 
 lemma loadingPath_start (z : Space) : loadingPath z 0 = fixedLabel := by
   ext i
-  rw [loadingPath_eq, loadingSwitch_zero (by norm_num)]
+  rw [loadingPath_eq, OAI.transitionClock.zero (by norm_num)]
   ring
 
 lemma loadingPath_end (z : Space) : loadingPath z 1 = z := by
   ext i
-  rw [loadingPath_eq, loadingSwitch_one (by norm_num)]
+  rw [loadingPath_eq, OAI.transitionClock.one (by norm_num)]
   ring
 
 lemma loadingPath_between (z : Space) (t : ℝ) (i : Fin 3) :
     min (fixedLabel i) (z i) ≤ loadingPath z t i ∧
       loadingPath z t i ≤ max (fixedLabel i) (z i) := by
   rw [loadingPath_eq]
-  have h₀ := loadingSwitch_nonneg t
-  have h₁ := loadingSwitch_le_one t
+  have h₀ := OAI.transitionClock.nonneg t
+  have h₁ := OAI.transitionClock.le_one t
   constructor
   · nlinarith [mul_nonneg (sub_nonneg.mpr (min_le_left (fixedLabel i) (z i)))
         (sub_nonneg.mpr h₁),

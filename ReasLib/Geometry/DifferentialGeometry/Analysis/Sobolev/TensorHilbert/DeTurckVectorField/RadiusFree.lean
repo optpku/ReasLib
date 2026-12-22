@@ -1752,8 +1752,8 @@ theorem deTurckVectorFieldCovector_iteratedCovGrad_norm_sq_topOrderSeparated
             Kwin n *
               ∑ k ∈ Finset.range (n + 2), K_rf k) * (1 + S') := by ring
 
-private lemma riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf
-    (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
+theorem deTurckVectorFieldCovector_antidiagonalTupleGridWindow_bound
+    (g₀ gb : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kwo : ℕ → ℝ, (∀ n, 0 ≤ Kwo n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
         (_htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -1762,18 +1762,18 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGrid
         (_hδ : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
         (n : ℕ) (x : M),
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (1 + n) x
-            ((iteratedCovGrad (I := I) g₀ 0 1 n (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg)).toSection x) ≤
+            ((iteratedCovGrad (I := I) g₀ 0 1 n (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ gb)).toSection x) ≤
           Kwo n * Combinatorics.antidiagonalTupleGridWindow
             (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (n + 2) := by
   classical
   obtain ⟨Klower, hKlower_nn, hfold⟩ :=
-    cometricCastG0_wXi_twoTerm_radiusFree (I := I) (M := M) g₀ g_bg hδ₀
+    cometricCastG0_wXi_twoTerm_radiusFree (I := I) (M := M) g₀ gb hδ₀
   refine ⟨fun n => diagonalGridGrowthFactor (E := E) n * Klower n,
     fun n => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) n) (hKlower_nn n), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ n x
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le g₀ n 0 3 1
-    (pureTrace g₀ g₁ 1) (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ g_bg) x) ?_
+    (pureTrace g₀ g₁ 1) (metricLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gb) x) ?_
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (hfold g₁ P htie hδ_le hδ0 hδ n x) (diagonalGridGrowthFactor_nonneg (E := E) n)
 
@@ -1798,7 +1798,7 @@ private lemma wCA_wOmega_twoTerm_radiusFree
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (i + 3) := by
   classical
   obtain ⟨Ccd, hCcd_nn, hcd⟩ := riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Kwo, hKwo_nn, hwo⟩ := riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ g_bg hδ₀
+  obtain ⟨Kwo, hKwo_nn, hwo⟩ := deTurckVectorFieldCovector_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ g_bg hδ₀
   refine ⟨fun i => ∑ n ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (i + 1),
       Ccd n * Kwo l * Combinatorics.antidiagonalTupleGridWindowMulConst (n + 1) (l + 1),
     fun i => Finset.sum_nonneg (fun n _ => Finset.sum_nonneg (fun l _ =>

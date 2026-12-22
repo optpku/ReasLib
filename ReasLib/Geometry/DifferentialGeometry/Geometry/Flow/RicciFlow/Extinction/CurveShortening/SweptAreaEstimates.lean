@@ -39,14 +39,6 @@ theorem CurveMap.sweptDensity_nonneg (c : CurveMap M)
   exact mul_nonneg (Real.sqrt_nonneg _) (c.speed_nonneg g x t)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem inner_congr_of_base_eq (g : SmoothRiemannianMetric I M) {a b : M}
-    {v w : TangentSpace I a} {v' w' : TangentSpace I b}
-    (hab : a = b) (hv : v = v') (hw : w = w') :
-    g.inner a v w = g.inner b v' w' := by
-  subst hab
-  rw [hv, hw]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem CurveMap.sweptDensity_congr {c d : CurveMap M}
     {g : ℝ → SmoothRiemannianMetric I M} {J : Set ℝ}
     (h : ∀ z t, t ∈ J → c z t = d z t) (t : ℝ) (ht : t ∈ J) :
@@ -73,13 +65,13 @@ theorem CurveMap.sweptDensity_congr {c d : CurveMap M}
         (c.velocity (I := I) J x t) =
       (g t).inner (d.lift x t) (d.velocity (I := I) J x t)
         (d.velocity (I := I) J x t) :=
-    inner_congr_of_base_eq (g t) hbase hvel hvel
+    SmoothRiemannianMetric.inner_congr_of_base_eq (g t) hbase hvel hvel
   have hnorm : c.normSq g (c.velocity (I := I) J) x t =
       d.normSq g (d.velocity (I := I) J) x t := by
     simpa only [CurveMap.normSq] using hinner
   have hinnerX : (g t).inner (c.lift x t) (c.X (I := I) x t) (c.X (I := I) x t) =
       (g t).inner (d.lift x t) (d.X (I := I) x t) (d.X (I := I) x t) :=
-    inner_congr_of_base_eq (g t) hbase hX hX
+    SmoothRiemannianMetric.inner_congr_of_base_eq (g t) hbase hX hX
   have hsp : c.speed g x t = d.speed g x t := by
     simpa only [CurveMap.speed] using congrArg Real.sqrt hinnerX
   rw [hnorm, hsp]
@@ -119,7 +111,6 @@ theorem CurveMap.continuousOn_sweptIntegrand
         (c.velocity (I := I) (Icc a b)) p.1 p.2)) (univ ×ˢ Icc a b) :=
     Real.continuous_sqrt.comp_continuousOn hnorm.continuousOn
   exact hsqrt.mul hspeed
-
 
 omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
 theorem continuousOn_sweptDensity (B : RicciBackground (I := I) (M := M) D a b)

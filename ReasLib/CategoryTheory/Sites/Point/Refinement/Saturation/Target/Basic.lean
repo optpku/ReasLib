@@ -61,16 +61,9 @@ noncomputable def of (system : DirectedPreorderSystem.{u, v, r} C)
   indexEssentiallySmall := inferInstance
   presheafFiberHasColimits := inferInstance
 
-/-- The target index carries its packaged essential-smallness instance. -/
-instance instIndexEssentiallySmall (T : Target.{u, v, q, r} C) :
-    EssentiallySmall.{q} T.system.indexᵒᵖ :=
-  T.indexEssentiallySmall
+attribute [instance] CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.OrderedRefinement.Saturation.Target.indexEssentiallySmall
 
-/-- The target presheaf fiber carries its packaged colimit instance. -/
-instance instFiberHasColimits (T : Target.{u, v, q, r} C) :
-    HasColimitsOfShape
-      (EssentiallySmallFiber.fiber T.system.diagram).Elementsᵒᵖ (Type q) :=
-  T.presheafFiberHasColimits
+attribute [instance] presheafFiberHasColimits
 
 /-- The inverse-system diagram carried by a saturation target. -/
 abbrev diagram (T : Target.{u, v, q, r} C) : T.system.indexᵒᵖ ⥤ C :=

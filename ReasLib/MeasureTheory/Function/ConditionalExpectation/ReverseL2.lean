@@ -372,10 +372,10 @@ lemma tendsto_eLpNorm_two_condExp_iInf_of_antitone {m : ℕ → MeasurableSpace 
   have hiInf_le : (⨅ n : ℕ, m n) ≤ mΩ := by
     exact (iInf_le (fun n : ℕ ↦ m n) 0).trans (hm_le 0)
   -- Local instance justification (proof-local temporary data): Mathlib needs hiInf_le as a Fact to project onto the infimum-stage lpMeas subspace.
-  letI : Fact ((⨅ n : ℕ, m n) ≤ mΩ) := ⟨hiInf_le⟩
+  let : Fact ((⨅ n : ℕ, m n) ≤ mΩ) := ⟨hiInf_le⟩
   let K : Submodule ℝ (Lp ℝ 2 μ) := @lpMeas Ω ℝ ℝ _ _ _ (⨅ n : ℕ, m n) mΩ 2 μ
   -- Local instance justification (defeq pin): Unfold K to synthesize projection onto the infimum-stage lpMeas using the Fact from hiInf_le.
-  letI : K.HasOrthogonalProjection := by
+  let : K.HasOrthogonalProjection := by
     dsimp [K]
     infer_instance
   let U : ℕ → Submodule ℝ (Lp ℝ 2 μ) :=

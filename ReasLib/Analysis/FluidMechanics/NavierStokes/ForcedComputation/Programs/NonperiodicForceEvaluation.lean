@@ -67,7 +67,7 @@ theorem coefficientPrecision_spec (c : NonperiodicVector) (α : List (Fin 4))
   linarith
 
 def evaluate (c : NonperiodicVector) (α : List (Fin 4))
-    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let M := NonperiodicExpr.nameRadius b
   let r := a (coefficientPrecision c α M ε)
   (code c r).evaluate α b (ε/2) (by positivity)

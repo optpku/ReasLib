@@ -32,18 +32,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedOppositeLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedOppositeLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedOppositeLimitSmooth : IsManifold I ∞ L.M := L.smooth
-
-local instance pointedOppositeTermTopology (k : ℕ) :
-    TopologicalSpace (X.obj (subseq k)).M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.pointedDistanceLimitTermTopology k
-
-local instance pointedOppositeTermCharted (k : ℕ) :
-    ChartedSpace H (X.obj (subseq k)).M := (X.obj (subseq k)).charted
-local instance pointedOppositeTermSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj (subseq k)).M := (X.obj (subseq k)).smooth
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in
@@ -283,7 +274,6 @@ theorem exists_pointed_line_of_asymptotically_isometric_curves_with_bounded_cent
   refine ⟨gamma, hgamma, ?_⟩
   intro s t
   rw [hrealizes, hgamma.dist_eq, Real.dist_eq]
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
     [I.Boundaryless] in

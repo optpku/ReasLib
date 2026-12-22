@@ -39,20 +39,11 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
     SolutionOn.family_metric]
   rfl
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier → ℝ}
-    {T : Set ℝ} (hT : T ∈ 𝓝[>] a) (y : P.Carrier)
-    (hf : ContinuousWithinAt f (T ×ˢ univ) (a, y)) :
-    Tendsto (fun t => f (t, y)) (𝓝[>] a) (𝓝 (f (a, y))) := by
-  have hpath : ContinuousWithinAt (fun t : ℝ => (t, y)) T a :=
-    (continuous_id.prodMk continuous_const).continuousWithinAt
-  exact (ContinuousWithinAt.comp (f := fun t : ℝ => (t, y)) hf hpath
-    fun t ht => ⟨ht, mem_univ y⟩).mono_of_mem_nhdsWithin hT
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.derivWithin_Ici_scalar_at_start_eq_scalarEvolutionRate (y : P.Carrier) :
     derivWithin (fun v => G.flow.scalar v y) (Ici a) a =
       scalarEvolutionRate (G.flow.base.metric a) y := by
   have hIoo : Ioo a s ∈ 𝓝[>] a := Ioo_mem_nhdsGT G.lt
-  have hL := tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
+  have hL := DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
     ((G.continuousWithinAt_derivWithin_Ici_scalar_at_start y).mono
       (prod_mono Ioi_subset_Ici_self subset_rfl))
   have hR : Tendsto (fun t => scalarEvolutionRate (G.flow.base.metric t) y) (𝓝[>] a)

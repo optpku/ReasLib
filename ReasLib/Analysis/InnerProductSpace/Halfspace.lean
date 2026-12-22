@@ -584,7 +584,7 @@ theorem isClosed_and_convex_setOf_dotProduct_le (n : Nat) (I : Type*) (b : I →
     IsClosed {x : Fin n → Real | ∀ i : I, x ⬝ᵥ b i ≤ β i} ∧
       Convex Real {x : Fin n → Real | ∀ i : I, x ⬝ᵥ b i ≤ β i} := by
   refine ⟨?_, convex_set_of_dotProduct_le n b β⟩
-  rw [← Set.iInter_setOf]
+  rw [← Set.iInter_ofPred]
   exact isClosed_iInter fun i => isClosed_setOf_dotProduct_le (b i) (β i)
 
 /-- A closed coordinate half-space is either side of the level set of a nonzero normal,
@@ -724,7 +724,7 @@ lemma halfSpaceTypes_pairwise_disjoint {n : Nat} {H : Set ((Fin n → Real) × R
       have : ¬ (μ ≥ x ⬝ᵥ b' - β') := by
         dsimp [μ]
         linarith
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     exact hout hin
   · rintro ⟨hV, hL⟩
     rcases hV with ⟨b, β, hb, hHb⟩
@@ -739,7 +739,7 @@ lemma halfSpaceTypes_pairwise_disjoint {n : Nat} {H : Set ((Fin n → Real) × R
       have : ¬ (μ ≤ x ⬝ᵥ b' - β') := by
         dsimp [μ]
         linarith
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     exact hout hin
   · rintro ⟨hU, hL⟩
     rcases hU with ⟨bU, βU, hHU⟩
@@ -761,7 +761,7 @@ lemma halfSpaceTypes_pairwise_disjoint {n : Nat} {H : Set ((Fin n → Real) × R
       dsimp [h] at hhμ'
       have hhμ'' := hhμ'
       simp at hhμ''
-      simp [Set.mem_setOf_eq]
+      simp
       exact hhμ''
     exact hout hin
 

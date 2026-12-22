@@ -313,84 +313,6 @@ lemma fderiv_rawPullR_single_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
   linarith [hform']
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma exists_iteratedFDeriv_norm_bound_on_compactR
-    {f : EuclN → ℝ} {s : Set EuclN} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s)
-    {K : Set EuclN} (hK : IsCompact K) (hKs : K ⊆ s) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ l ≤ N, ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ l f y‖ ≤ C := by
-  classical
-  have h_uniq : UniqueDiffOn ℝ s := hs.uniqueDiffOn
-  have h_per_order : ∀ l : ℕ, ∃ Cl : ℝ, 0 ≤ Cl ∧ ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ l f y‖ ≤ Cl := by
-    intro l
-    by_cases hKne : K.Nonempty
-    · have h_iter_contOn : ContinuousOn (fun y => iteratedFDerivWithin ℝ l f s y) s :=
-        hf.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) h_uniq
-      have h_iter_K : ContinuousOn (iteratedFDerivWithin ℝ l f s) K :=
-        h_iter_contOn.mono hKs
-      have h_norm_K : ContinuousOn (fun y => ‖iteratedFDerivWithin ℝ l f s y‖) K :=
-        continuous_norm.comp_continuousOn h_iter_K
-      obtain ⟨y₀, _, hy₀_max⟩ := hK.exists_isMaxOn hKne h_norm_K
-      refine ⟨‖iteratedFDerivWithin ℝ l f s y₀‖, norm_nonneg _, fun y hy => ?_⟩
-      have h₁ : ‖iteratedFDerivWithin ℝ l f s y‖ ≤
-          ‖iteratedFDerivWithin ℝ l f s y₀‖ := hy₀_max hy
-      rwa [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := f) l hs (hKs hy)] at h₁
-    · exact ⟨0, le_refl _, fun y hy => absurd ⟨y, hy⟩ hKne⟩
-  choose Cl hCl_nn hCl using h_per_order
-  refine ⟨(Finset.range (N + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos N)⟩ Cl, ?_, ?_⟩
-  · exact le_trans (hCl_nn 0)
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (Nat.succ_pos N)))
-  · intro l hl y hy
-    exact (hCl l y hy).trans
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (by omega)))
-
-omit [BoundarylessManifold I M] in
-lemma exists_lowerOrderCoeff_uniform_boundR
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (m : Fin (Module.finrank ℝ E))
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx' : Fin s → Fin (Module.finrank ℝ E))
-        (p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E))),
-        ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
-          ‖iteratedFDeriv ℝ l
-            (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx' p.2) y‖ ≤ C := by
-  classical
-  have hK_compact : IsCompact (chartCutoffSupport (I := I) (M := M) α) :=
-    chartCutoffSupport_isCompact (I := I) (M := M) α
-  have hK_sub : chartCutoffSupport (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-    chartCutoffSupport_subset_target (I := I) (M := M) α
-  have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
-    chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_per : ∀ (w : Fin (Module.finrank ℝ E) ×
-      (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E)) ×
-      ((Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E)))),
-      ∃ Cw : ℝ, 0 ≤ Cw ∧ ∀ l ≤ N, ∀ y ∈ chartCutoffSupport (I := I) (M := M) α,
-        ‖iteratedFDeriv ℝ l
-          (covDerivLowerOrderCoeff (I := I) (M := M) g r s α w.1 w.2.1
-            w.2.2.2.1 w.2.2.1 w.2.2.2.2) y‖ ≤ Cw :=
-    fun w => exists_iteratedFDeriv_norm_bound_on_compactR
-      (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α w.1 w.2.1
-        w.2.2.2.1 w.2.2.1 w.2.2.2.2)
-      h_open hK_compact hK_sub N
-  choose Cw hCw_nn hCw using h_per
-  refine ⟨(Finset.univ : Finset (Fin (Module.finrank ℝ E) ×
-      (Fin r → Fin (Module.finrank ℝ E)) ×
-      (Fin s → Fin (Module.finrank ℝ E)) ×
-      ((Fin r → Fin (Module.finrank ℝ E)) ×
-        (Fin s → Fin (Module.finrank ℝ E))))).sup'
-      ⟨⟨0, fun _ => 0, fun _ => 0, ⟨fun _ => 0, fun _ => 0⟩⟩, Finset.mem_univ _⟩ Cw, ?_, ?_⟩
-  · refine le_trans (hCw_nn ⟨0, fun _ => 0, fun _ => 0, ⟨fun _ => 0, fun _ => 0⟩⟩) ?_
-    exact Finset.le_sup' Cw (Finset.mem_univ _)
-  · intro m Idx Jdx' p l hl y hy
-    exact (hCw ⟨m, Idx, Jdx', p⟩ l hl y hy).trans
-      (Finset.le_sup' Cw (Finset.mem_univ ⟨m, Idx, Jdx', p⟩))
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma iteratedFDeriv_succ_norm_le_sum_euclidPartial
     {u : EuclN → ℝ} {O : Set EuclN} (hO : IsOpen O) (hu : ContDiffOn ℝ ∞ u O)
     (j : ℕ) {y : EuclN} (hy : y ∈ O) :
@@ -957,26 +879,6 @@ private lemma zeroContentR_sq_le_card_mul_hsZeroContentR
   rw [Finset.card_univ] at hcs
   exact hcs
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma pouPull_eq_zero_off_kernelR (α : M) (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
-    (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  by_contra hne
-  have hb_support : b ∈ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    subset_tsupport _ (by simpa [Function.mem_support] using hne)
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have h_round : (extChartAt I α) b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  apply hy_off
-  refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
-  rw [h_round]; simp
-
 omit [BoundarylessManifold I M] in
 private lemma reverse_pointwise_integrand_le
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) (α : M) :
@@ -1203,7 +1105,7 @@ private lemma reverse_pointwise_integrand_le
       _ = (NpT * ((2 * k + 1 : ℕ) : ℝ) * ((n : ℝ) ^ (2 * k)) *
             (Cpeel ^ 2 * ((2 * k + 1 : ℕ) : ℝ) * Npmax)) * (ρ * Z) := by ring
   · have hρ0 : ρ = 0 :=
-      pouPull_eq_zero_off_kernelR (I := I) (M := M) α y hy hyK
+      Chart.chartAtlasPOU_eq_zero_off_chartCutoffSupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
 
 omit [BoundarylessManifold I M] in

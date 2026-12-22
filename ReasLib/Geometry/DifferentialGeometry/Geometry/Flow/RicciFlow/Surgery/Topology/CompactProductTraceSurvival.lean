@@ -29,25 +29,6 @@ private local instance terminal_regular_sigmaCompact (H : ObservedHistory.{u}) (
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private theorem exists_stage_covering_time_before
-    (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1)) {t : ℝ} (ht : 0 ≤ t) :
-    ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ t ∧
-      ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → t < H.time j.succ := by
-  by_cases hlast : H.time last ≤ t
-  · refine ⟨last,le_rfl,hlast,?_⟩
-    intro j hj hnext
-    exact False.elim ((not_le_of_gt j.castSucc_lt_succ) (hnext.trans hj))
-  · let tH : Icc (0 : ℝ) H.horizon := ⟨t,ht,(not_le.mp hlast).le.trans (H.time_le_horizon_at last)⟩
-    have hle : H.activeStage tH ≤ last := by
-      apply H.time_strictMono.le_iff_le.mp
-      exact (H.activeStage_time_le tH).trans (not_le.mp hlast).le
-    refine ⟨H.activeStage tH,hle,H.activeStage_time_le tH,?_⟩
-    intro j hj hnext
-    have hn : (H.activeStage tH).val < H.eventCount := lt_of_le_of_lt hj j.isLt
-    exact (H.activeStage_before_next tH hn).trans_le
-      (H.time_strictMono.monotone (show (⟨(H.activeStage tH).val + 1,by omega⟩ : Fin (H.eventCount+1)) ≤ j.succ from
-        Nat.succ_le_succ hj))
-
 theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
     (heps : 0 < eps) (hepssmall : eps ≤ 1 / 1000)
@@ -183,7 +164,7 @@ theorem exists_eventually_backward_traces_on_compact_of_pointed_product_limit
   obtain ⟨V,Ψ,hΨ,hcapture,hjets⟩ := hchart
   have hnonneg : 0 ≤ s (subseq i) - θ / Q (subseq i) :=
     sub_nonneg.mpr (hlargei.2.2.trans (hsa (subseq i)))
-  obtain ⟨first,hle,hfirst,hcross⟩ := exists_stage_covering_time_before
+  obtain ⟨first,hle,hfirst,hcross⟩ := ObservedHistory.Internal.exists_stage_time_le_and_lt_succ
     (H (subseq i)) (last (subseq i)) hnonneg
   refine ⟨first,hle,hfirst,hnonneg,?_⟩
   intro y hy
@@ -374,7 +355,7 @@ theorem exists_common_backward_trace_window_of_pointed_product_limit
   obtain ⟨V,Ψ,hΨ,hcapture,hjets⟩ := hchart
   have hnonneg : 0 ≤ s (subseq i) - θ / Q (subseq i) :=
     sub_nonneg.mpr (hlargei.2.2.trans (hsa (subseq i)))
-  obtain ⟨first,hle,hfirst,hcross⟩ := exists_stage_covering_time_before
+  obtain ⟨first,hle,hfirst,hcross⟩ := ObservedHistory.Internal.exists_stage_time_le_and_lt_succ
     (H (subseq i)) (last (subseq i)) hnonneg
   refine ⟨first,hle,hfirst,hnonneg,?_⟩
   intro y hy

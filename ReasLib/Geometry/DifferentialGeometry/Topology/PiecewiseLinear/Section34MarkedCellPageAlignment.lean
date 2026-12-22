@@ -34,7 +34,7 @@ theorem exists_marked_cell_page_alignment
     (hP₁ : P 1 = W₁ ∩ X) (hP₃ : P 3 = W₁ \ interior X) :
     ∃ H : (ℝ × ℝ) × ℝ → E, IsPLHomeomorphOn H spliceCylinder C ∧
       (∀ t, H (0, t) = G (0, t)) ∧
-      (∀ T : Set ℝ, H '' (spliceSquare ×ˢ T) = G '' (spliceSquare ×ˢ T)) ∧
+      (∀ T : Set ℝ, H '' (Set.symmetricUnitSquare ×ˢ T) = G '' (Set.symmetricUnitSquare ×ˢ T)) ∧
       ∀ i, H '' section34MarkedRibbon i = C ∩ P i := by
   have hCW₀ : C ∩ S₀ = C ∩ W₀ := by
     have h := congrArg (fun A => C ∩ A) hNW₀

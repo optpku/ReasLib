@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Algebra.Category.Grp.ULiftIntModule
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Trace.Integer
 public import ReasLib.AlgebraicGeometry.Scheme.GeometricPoint.Map
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.InverseImageStalk
@@ -76,30 +77,17 @@ def stalkDesc (w : X → ℤ) (ybar : GeometricPoint Y)
   Sigma.desc fun x : GeometricPoint.Fiber f ybar ↦
     w x.point.image • 𝟙 ((toSmallEtalePoint ybar).sheafFiber.obj F)
 
-/-- Coefficient functor sending an abelian group to the associated
-`ULift ℤ`-module. -/
-def addCommGrpToModule :
-    AddCommGrpCat.{u} ⥤ ModuleCat.{u} (ULift.{u} ℤ) :=
-  (forget₂ (ModuleCat.{u} ℤ) AddCommGrpCat.{u}).inv ⋙
-    ModuleCat.restrictScalars (ULift.ringEquiv : ULift.{u} ℤ ≃+* ℤ).toRingHom
-
-/-- Lift an abelian étale sheaf to a sheaf of `ULift ℤ`-modules. -/
-def abelianToModule {S : Scheme.{u}}
-    [S.smallEtaleTopology.HasSheafCompose addCommGrpToModule]
-    (F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u}) :
-    Sheaf S.smallEtaleTopology (ModuleCat.{u} (ULift.{u} ℤ)) :=
-  (sheafCompose S.smallEtaleTopology addCommGrpToModule).obj F
-
 /-- The constant integer sheaf, viewed as a sheaf of `ULift ℤ`-modules. -/
 def constantIntegerModule (S : Scheme.{u})
     [HasWeakSheafify S.smallEtaleTopology AddCommGrpCat.{u}]
-    [S.smallEtaleTopology.HasSheafCompose addCommGrpToModule] :
+    [S.smallEtaleTopology.HasSheafCompose AddCommGrpCat.toULiftIntModule] :
     Sheaf S.smallEtaleTopology (ModuleCat.{u} (ULift.{u} ℤ)) :=
-  abelianToModule (constantIntegerSheaf S.smallEtaleTopology)
+  (sheafCompose S.smallEtaleTopology AddCommGrpCat.toULiftIntModule).obj
+    (constantIntegerSheaf S.smallEtaleTopology)
 
 /-- Integer coefficient object as a `ULift ℤ`-module. -/
 def integerModuleCoeff : ModuleCat.{u} (ULift.{u} ℤ) :=
-  addCommGrpToModule.obj integerCoeff
+  AddCommGrpCat.toULiftIntModule.obj integerCoeff
 
 /-- Comparison of the module lift of `underline ℤ` with the constant sheaf of
 the coefficient module. -/
@@ -107,13 +95,13 @@ def constantIntegerModuleIso
     (S : Scheme.{u})
     [HasWeakSheafify S.smallEtaleTopology AddCommGrpCat.{u}]
     [HasWeakSheafify S.smallEtaleTopology (ModuleCat.{u} (ULift.{u} ℤ))]
-    [S.smallEtaleTopology.HasSheafCompose addCommGrpToModule]
-    [S.smallEtaleTopology.PreservesSheafification addCommGrpToModule] :
+    [S.smallEtaleTopology.HasSheafCompose AddCommGrpCat.toULiftIntModule]
+    [S.smallEtaleTopology.PreservesSheafification AddCommGrpCat.toULiftIntModule] :
     constantIntegerModule S ≅
       (constantSheaf S.smallEtaleTopology
           (ModuleCat.{u} (ULift.{u} ℤ))).obj integerModuleCoeff :=
   (constantCommuteCompose S.smallEtaleTopology
-      addCommGrpToModule).app integerCoeff
+      AddCommGrpCat.toULiftIntModule).app integerCoeff
 
 end AlgebraicGeometry.Scheme.Etale.WeightingTrace
 

@@ -68,7 +68,7 @@ theorem leftEmbed_mem (M : ModuleCat.{w} R)
     ((ModuleCat.Product.leftEmbed R S).obj M)).2
   refine ⟨(ModuleCat.finiteProjective R).prop_of_iso
     (ModuleCat.Product.LeftEmbed.leftIso R S M).symm hM, ?_⟩
-  letI : Subsingleton
+  let : Subsingleton
       (ModuleCat.Product.right R S ((ModuleCat.Product.leftEmbed R S).obj M)) :=
     ModuleCat.Product.LeftEmbed.right_subsingleton R S M
   exact ModuleCat.finiteProjective_of_subsingleton S
@@ -84,7 +84,7 @@ theorem rightEmbed_mem (M : ModuleCat.{w} S)
     ((ModuleCat.Product.rightEmbed R S).obj M)).2
   refine ⟨?_, (ModuleCat.finiteProjective S).prop_of_iso
     (ModuleCat.Product.RightEmbed.rightIso R S M).symm hM⟩
-  letI : Subsingleton
+  let : Subsingleton
       (ModuleCat.Product.left R S ((ModuleCat.Product.rightEmbed R S).obj M)) :=
     ModuleCat.Product.RightEmbed.left_subsingleton R S M
   exact ModuleCat.finiteProjective_of_subsingleton R

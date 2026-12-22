@@ -195,7 +195,7 @@ lemma lerayHirsch_bijective_of_repr [Finite I] {φ} {θ : ∀ i, H (restrictAlon
 end
 
 open CategoryTheory Function QuotientAddGroup AddCommGrpCat ObjectProperty Abelian.Ext
-  CategoryOfElements Ideal CommAlgCat CartesianMonoidalCategory TotalH Comparison H Subtype
+  Ideal CommAlgCat CartesianMonoidalCategory TotalH Comparison H Subtype
 
 export CartesianMonoidalCategory (toUnit)
 
@@ -232,7 +232,7 @@ def sectionMap (q : X.sections) : pointFunctor C ⟶ X := X.sectionsEquivHom _ q
 
 /-- For a set-valued functor X on C, the projection (c, x) ↦ c from the category of elements of
 X, pairs with x ∈ X(c), to C. -/
-abbrev elementsProj (X : C ⥤ Type 1) := π X
+abbrev elementsProj (X : C ⥤ Type 1) := Functor.Elements.π X
 
 lemma Comparison.HasUnivPoints.on_elements {E'} {u : E' ⟶ _} (h : c.HasUnivPoints u) :
   HasUnivPoints (F := _root_.elementsProj X ⋙ F) ⟨Functor.Elements.precomp _ X, (_root_.elementsProj
@@ -393,7 +393,8 @@ lemma exists_locConst_eq_const {c} (s : locConstAlong g c) P : ∃ a ∉ P.1, �
 the locally constant functions Spec B → ℤ/ℓ. -/
 def Theory.locallyConstant : Theory (𝟭 (TestOver A)) := ⟨⟨locConstAlong ..,
   fun _ _ ↦ congr(⟨⟨$(by aesop), _⟩⟩), HasPartitions.hasZariskiDescent ⟨fun B e ↦ (fun
-  _ _ ↦ by peel B.exists_quotient (span {e}); aesop (add simp [IsIdemQuotient, killingMaps])) ∘
+  _ _ ↦ (B.exists_quotient (span {e})).imp fun _ h ↦ h.imp fun _ _ ↦ by
+    aesop (add simp [IsIdemQuotient, killingMaps])) ∘
   B.2.isRadical_span_idempotent, fun _ _ ↦ by apply
   hasPartitions_locConstCoeff.2⟩ (𝟙 _) (by simp) (·.2.2)⟩, fun B I ↦
   (B.exists_quotient I).elim fun _ ⟨π, _, k, u, z⟩ ↦ (surjective_and_dies_of_quotient_sieve
@@ -428,15 +429,17 @@ def Theory.onElements : Theory (_root_.elementsProj X ⋙ g) := ⟨.onElements _
   (((hasUnivPoints_reprBy_elements a).isBijective_subfunctor ..).2.comp (Θ.restrict_surjective _
   I n)).forall.2 (⟨Equiv.ofBijective _ ((hasUnivPoints_reprBy_elements a).isBijective n) ·,
   map_pull_eq_pull_map ..⟩), fun a I x h ↦
-  by peel Θ.dies_near _ I x (fun b f ↦ h (X.elementsMk b (X.map f _)) ⟨_, rfl⟩); tauto⟩
+  fun m M l ↦ (Θ.dies_near _ I x (fun b f ↦ h (X.elementsMk b (X.map f _)) ⟨_, rfl⟩)
+    m M l).imp fun _ ↦ .imp_right fun k _ f ↦ k _ f.1⟩
 
 /-- Let x in F(c), F the coefficient of Θ, be killed by every c → d with I_d = 0. Each maximal
 ideal of g(c) misses some a such that every c → d making a invertible kills x or has I_d the
 unit ideal. -/
 lemma Theory.isLocallyEverything_ker_toZerosCoeff : IsLocallyEverything (ringOf g) (zeroSection
   (kerComplex (I.toZerosCoeff Θ.F)).X₁ ⊔ I.topLocus.preimage (toUnit _)) := fun c x m M ↦
-  by_cases (by peel Θ.dies_near c _ _ ((eq_zero_iff _).1 x.2 · · <| I.2 _ ▸ ·) m M; aesop (add simp
-                 kerComplex)) (.imp (by tauto) ∘ I.exists_notMem_eq_top)
+  by_cases (fun l ↦ (Θ.dies_near c _ _ ((eq_zero_iff _).1 x.2 · · <| I.2 _ ▸ ·) m M l).imp
+    fun _ ↦ .imp_right fun k d f u ↦ Or.inl (by aesop (add simp kerComplex)))
+    (.imp (by tauto) ∘ I.exists_notMem_eq_top)
 
 /-- Let I.zerosCoeff Θ.F be the coefficient F of Θ modulo the sections at c killed by every map
 c → d with I_d = 0. For it, the locus where I_c = 0 (`IdealFamily.botLocus`) is cohomologically
@@ -493,8 +496,9 @@ lemma IdealFamily.isCohomEquiv_constToZeros (e : Θ.F = locConstAlong g) (hF :
     obtain ⟨r, rfl⟩ := (exists_le_maximal _ k).elim ((CharP.intCast_eq_zero_iff ..).1
       congr($(u.resolve_right k).1.1.1 ⟨·, ·.1.isPrime⟩))
     use (eq_zero_iff _).2 ⟨_, by simp [mul_smul]; rfl⟩), fun c t ↦ (hF (by
-    rintro _ ⟨⟨⟩⟩ m M; peel exists_locConst_eq_const ‹_› ⟨m, M.isPrime⟩; use (eq_zero_iff _).2
-      ⟨_, by erw [a, ZMod.coe_valMinAbs, ← this]; rfl⟩)).preimage _⟩
+    rintro _ ⟨⟨⟩⟩ m M
+    refine (exists_locConst_eq_const ‹_› ⟨m, M.isPrime⟩).imp fun _ ↦ .imp_right fun k d f u ↦ ?_
+    use (eq_zero_iff _).2 ⟨_, by erw [a, ZMod.coe_valMinAbs, ← k d f u]; rfl⟩)).preimage _⟩
 
 /-- For a coefficient M, pull-back along `oneLocConst` from total Ext(L, M) to total Ext(ℤ, M)
 is surjective, where L(c) is the group of locally constant functions Spec g(c) → ℤ/ℓ. -/

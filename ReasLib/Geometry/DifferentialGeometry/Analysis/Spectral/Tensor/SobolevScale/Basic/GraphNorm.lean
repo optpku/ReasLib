@@ -33,14 +33,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem tensorSobolevWeight_mul_one_add_lambda_sq
-    (τ : ℝ) (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    tensorSobolevWeight (I := I) (M := M) i τ *
-        (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ 2 =
-      tensorSobolevWeight (I := I) (M := M) i (τ + 2) := by
-  exact (tensorSobolevWeight_add_two i τ).symm
-
 def tensorHsAddTwoOfOneAddLambdaMul (τ : ℝ)
     (u z : TensorHs (I := I) (M := M) g r s τ)
     (hz : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
@@ -57,7 +49,7 @@ def tensorHsAddTwoOfOneAddLambdaMul (τ : ℝ)
           (z.coeff i) ^ 2) := by
       funext i
       rw [hz i, mul_pow, ← mul_assoc,
-        tensorSobolevWeight_mul_one_add_lambda_sq (I := I) (M := M) τ i]
+        ← TensorHeatEquation.tensorSobolevWeight_add_two i τ]
     rw [hmass]
     exact z.weighted_summable
 

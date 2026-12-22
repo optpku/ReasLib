@@ -24,6 +24,6 @@ open Set Filter Topology
 
 /-- The Fréchet subdifferential of a real function, represented by continuous linear functionals.
 Its local supporting inequality does not require convexity or completeness. -/
-@[expose] def frechetSubdifferentialAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def frechetSubdifferentialAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E → ℝ) (x : E) : Set (StrongDual ℝ E) :=
   {p | ∀ ε > 0, ∀ᶠ y in 𝓝 x, -ε * ‖y-x‖ ≤ f y-f x-p (y-x)}

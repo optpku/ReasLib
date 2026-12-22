@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ChartGramRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 
@@ -34,12 +34,6 @@ variable (S : SolutionOn (I := I) (M := M) D) {J : Set ℝ}
       (J ×ˢ (univ : Set M)))
 
 include hmetric
-
-omit [I.Boundaryless] [T2Space M] in
-theorem chartGramFamilySmoothWithinOn_of_jointContMDiffOn (α : M) :
-    chartGramFamilySmoothWithinOn (I := I) S.base.metric α J :=
-  chartGramFamilySmoothWithinOn_of_contMDiffOn S.base.metric α
-    (fun i j => chartGramMatrix_joint_contMDiffOn S.base.metric J hmetric α i j)
 
 theorem chartRicci_contDiffOn_of_jointContMDiffOn (α : M)
     (i j : Fin (Module.finrank ℝ E)) :

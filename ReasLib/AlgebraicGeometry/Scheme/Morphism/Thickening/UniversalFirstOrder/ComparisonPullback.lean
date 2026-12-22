@@ -91,12 +91,12 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The canonical map from `Z` to `Y ×_[Y'] Z'` is a thickening. -/
 instance comparisonPullbackHom_isThickening :
     IsThickening (comparisonPullbackHom T U i hi) := by
-  letI : IsThickening T.hom.left := T.prop
-  letI : IsThickening U.hom.left := U.prop
+  let : IsThickening T.hom.left := T.prop
+  let : IsThickening U.hom.left := U.prop
   let p := pullback.snd U.hom.left (ambientComparison T U i hi)
-  letI : IsClosedImmersion (comparisonPullbackHom T U i hi ≫ p) :=
+  let : IsClosedImmersion (comparisonPullbackHom T U i hi ≫ p) :=
     (comparisonPullbackHom_snd T U i hi).symm ▸ T.prop.toIsClosedImmersion
-  letI : IsClosedImmersion (comparisonPullbackHom T U i hi) :=
+  let : IsClosedImmersion (comparisonPullbackHom T U i hi) :=
     IsClosedImmersion.of_comp_isClosedImmersion _ p
   refine { surj := ?_ }
   intro x
@@ -177,7 +177,7 @@ chosen universal first-order thickenings of `Z` and `Y` over `X` is universal ov
 instance comparisonPullback_isUniversal [FormallyUnramified i]
     [FormallyUnramified U.left.hom] :
     IsUniversalFirstOrder (comparisonPullback T U i hi) := by
-  letI : IsThickening U.hom.left := U.prop
+  let : IsThickening U.hom.left := U.prop
   let p := pullback.snd U.hom.left (ambientComparison T U i hi)
   have hU : U.hom.left ≫ U.right.hom = U.left.hom := CategoryTheory.Over.w U.hom
   have hp_over : p ≫ T.right.hom =
@@ -187,7 +187,7 @@ instance comparisonPullback_isUniversal [FormallyUnramified i]
   refine ⟨?_, ?_⟩
   · show IsFirstOrderThickening ((CategoryTheory.Over.forget U.left.left).map
       (comparisonPullback T U i hi).hom)
-    letI : IsFirstOrderThickening (comparisonPullbackHom T U i hi ≫ p) :=
+    let : IsFirstOrderThickening (comparisonPullbackHom T U i hi ≫ p) :=
       (comparisonPullbackHom_snd T U i hi).symm ▸
         (IsUniversalFirstOrder.isFirstOrder (T := T))
     exact isFirstOrderThickening_of_comp_isClosedImmersion (comparisonPullbackHom T U i hi) p
@@ -196,7 +196,7 @@ instance comparisonPullback_isUniversal [FormallyUnramified i]
     have ha : a.left ≫ i = V.left.hom := CategoryTheory.Over.w a
     have hV_over : V.hom.left ≫ V.right.hom = V.left.hom := CategoryTheory.Over.w V.hom
     let V' := (Thickening.Over.map U.left.hom).obj V
-    letI : IsFirstOrderThickening ((CategoryTheory.Over.forget X).map V'.hom) := hV
+    let : IsFirstOrderThickening ((CategoryTheory.Over.forget X).map V'.hom) := hV
     let aX : V'.left ⟶ T.left := CategoryTheory.Over.homMk a.left (by
       change a.left ≫ T.left.hom = V.left.hom ≫ U.left.hom
       rw [← hi, ← Category.assoc, ha])

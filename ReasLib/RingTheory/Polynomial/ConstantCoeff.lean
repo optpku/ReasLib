@@ -95,7 +95,7 @@ theorem span_C_X_isMaximal (g : Polynomial K) (hg : Irreducible g) :
     (Ideal.span ({Polynomial.C g, Polynomial.X} :
       Set (Polynomial (Polynomial K)))).IsMaximal := by
   rw [← ker_mk_comp_constantCoeff g]
-  letI : Fact (Irreducible g) := ⟨hg⟩
+  let : Fact (Irreducible g) := ⟨hg⟩
   apply RingHom.ker_isMaximal_of_surjective
   exact AdjoinRoot.mk_surjective.comp fun f ↦
     ⟨Polynomial.C f, by simp⟩

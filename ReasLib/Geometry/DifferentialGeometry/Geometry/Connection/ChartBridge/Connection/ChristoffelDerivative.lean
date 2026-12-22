@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma chartChristoffelBracket_differentiableAt_int
+protected lemma Internal.chartChristoffelBracket_differentiableAt_int
     (g : SmoothRiemannianMetric I M) (α : M) (i j l : Fin (Module.finrank ℝ E))
     {y : E} (hy : y ∈ interior (extChartAt I α).target) :
     DifferentiableAt ℝ (chartChristoffelBracket (I := I) g α i j l) y := by
@@ -73,7 +73,7 @@ theorem partialDeriv_chartChristoffel_eq
         (fun z : E => chartInvGramOnE (I := I) g α k l z *
           chartChristoffelBracket (I := I) g α i j l z) y :=
     fun l => (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy).mul
-      (chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy)
+      (Internal.chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy)
   have hprod (l : Fin (Module.finrank ℝ E)) :
       (fderiv ℝ (fun z : E => chartInvGramOnE (I := I) g α k l z *
         chartChristoffelBracket (I := I) g α i j l z) y)
@@ -85,7 +85,7 @@ theorem partialDeriv_chartChristoffel_eq
           chartChristoffelBracketDeriv (I := I) g α m i j l y := by
     rw [fderiv_fun_mul
       (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy)
-      (chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy)]
+      (Internal.chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy)]
     simp only [add_apply, smul_apply, smul_eq_mul]
     change chartInvGramOnE (I := I) g α k l y *
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m

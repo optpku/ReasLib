@@ -17,7 +17,7 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B E J X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 attribute [local instance] orientationTopology
-local instance frameTransportDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 theorem isLocallyConstant_frame_orientation (Z : VectorBundleCore ℝ B E J)
     (hdim : Module.finrank ℝ E = n) (γ : X → B) (hγ : Continuous γ)

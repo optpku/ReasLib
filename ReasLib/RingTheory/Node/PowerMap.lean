@@ -92,7 +92,8 @@ def powerMap (n m : ℕ+) : Ring k →ₐ[k] Ring k :=
 theorem powerMap_apply_zero (n m : ℕ+) :
     powerMap k n m (coordinate k 0) = coordinate k 0 ^ (n : ℕ) := by
   change powerPolynomialMap k n m (X (0 : Fin 2)) = _
-  rw [powerPolynomialMap_X] <;> rfl
+  rw [powerPolynomialMap_X]
+  rfl
 
 /-- The nodal power map sends the second coordinate to its `m`-th power. -/
 theorem powerMap_apply_one (n m : ℕ+) :
@@ -119,8 +120,8 @@ theorem powerAlgebra_algebraMap (n m : ℕ+) :
 
 private theorem powerAlgebra_moduleFinite (n m : ℕ+) :
     @Module.Finite (Ring k) (Ring k) _ _ (powerAlgebra k n m).toModule := by
-  letI : Algebra (Ring k) (Ring k) := powerAlgebra k n m
-  letI : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
+  let : Algebra (Ring k) (Ring k) := powerAlgebra k n m
+  let : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
   let S := Algebra.adjoin (Ring k) (Set.range (coordinate k))
   have hx : IsIntegral (Ring k) (coordinate k 0) := by
     apply IsIntegral.of_pow n.pos
@@ -130,7 +131,7 @@ private theorem powerAlgebra_moduleFinite (n m : ℕ+) :
     apply IsIntegral.of_pow m.pos
     rw [← powerMap_apply_one k n m]
     exact isIntegral_algebraMap
-  haveI : Module.Finite (Ring k) S :=
+  have : Module.Finite (Ring k) S :=
     Algebra.finite_adjoin_of_finite_of_isIntegral (Set.finite_range _) (by
       rintro b ⟨i, rfl⟩
       fin_cases i
@@ -166,10 +167,10 @@ private theorem coordinateRing_isReduced : IsReduced (Ring k) := by
     ⟨hx.irreducible.isRelPrime_iff_not_dvd.mpr (by simp), hx.squarefree, hy.squarefree⟩
 
 private theorem fractionRing_isSemisimple : IsSemisimpleRing (FractionRing (Ring k)) := by
-  letI : IsReduced (Ring k) := coordinateRing_isReduced k
+  let : IsReduced (Ring k) := coordinateRing_isReduced k
   have hfinite := minimalPrimes.finite_of_isNoetherianRing (Ring k)
-  letI : Finite (minimalPrimes (Ring k)) := hfinite.to_subtype
-  letI (q : minimalPrimes (Ring k)) : q.val.IsPrime := q.property.isPrime
+  let : Finite (minimalPrimes (Ring k)) := hfinite.to_subtype
+  let (q : minimalPrimes (Ring k)) : q.val.IsPrime := q.property.isPrime
   exact (Localization.totalQuotientEquivFractionRingPi (Ring k) hfinite).symm.isSemisimpleRing
 
 /-- The generic fibre of the nodal power map as a tensor product with the source fraction ring. -/
@@ -237,7 +238,7 @@ noncomputable instance genericFiber_moduleFinite (n m : ℕ+) :
         _ _ _ _ 1 b q 1)
   let f := algebraMap (Ring k) (FractionRing (Ring k))
   have hb (b : Ring k) : genericFiberTargetMap k n m b ∈ P := by
-    letI : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
+    let : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
     have h : b ∈ (⊤ : @Submodule (Ring k) (Ring k) _ _ (powerAlgebra k n m).toModule) :=
       Submodule.mem_top
     rw [← hs] at h
@@ -258,7 +259,7 @@ noncomputable instance genericFiber_moduleFinite (n m : ℕ+) :
   apply top_unique
   intro z hz
   clear hz
-  letI : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
+  let : Module (Ring k) (Ring k) := (powerAlgebra k n m).toModule
   refine TensorProduct.inductionOn (motive := fun x : GenericFiber k n m => x ∈ P) z ?_ ?_
   · intro b q
     simpa only [hmul] using P.smul_mem q (hb b)
@@ -288,14 +289,7 @@ theorem localizedPowerMap_apply_algebraMap (n m : ℕ+) (a : Ring k) :
       algebraMap (Ring k)
         (Localization.Away (powerMap k n m (coordinate k 0 + coordinate k 1)))
         (powerMap k n m a) := by
-  simpa [localizedPowerMap, Localization.awayMap, IsLocalization.Away.map] using
-    (IsLocalization.map_eq
-      (g := (powerMap k n m).toRingHom)
-      (S := Localization.Away (coordinate k 0 + coordinate k 1))
-      (Q := Localization.Away (powerMap k n m (coordinate k 0 + coordinate k 1)))
-      (M := Submonoid.powers (coordinate k 0 + coordinate k 1))
-      (T := Submonoid.powers (powerMap k n m (coordinate k 0 + coordinate k 1)))
-      _ a)
+  simp [localizedPowerMap, Localization.awayMap, IsLocalization.Away.map]
 
 /-- The localization of the nodal power map is finite when both exponents are units. -/
 theorem localizedPowerMap_finite (n m : ℕ+)

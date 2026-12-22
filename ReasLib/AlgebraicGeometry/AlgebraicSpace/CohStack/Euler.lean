@@ -11,9 +11,11 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Fiber
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.Support
@@ -77,7 +79,7 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
 /-- The projection `X_T ⟶ X` of the fibre product along a test scheme over `B`. -/
-def fiberToTotal (f : X ⟶ B) (σ : SchemesOver B) : fiber f σ ⟶ X :=
+def fiberToTotal (f : X ⟶ B) (σ : SchemeOver B) : fiber f σ ⟶ X :=
   pullback.fst f σ.hom
 
 end AlgebraicGeometry.AlgebraicSpace.CohStack

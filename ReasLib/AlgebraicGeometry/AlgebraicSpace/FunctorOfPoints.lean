@@ -36,6 +36,11 @@ namespace AlgebraicGeometry
 
 namespace AlgebraicSpace
 
+/-- Functor-of-points pullbacks exist in the presheaf category on schemes over `S`. -/
+theorem ReasLibPullback.instHasPullbacksFunctorOfPoints {S : Scheme.{u}} :
+    Limits.HasPullbacks ((Over S)ᵒᵖ ⥤ Type u) :=
+  inferInstance
+
 /-- A functor of points on schemes over `S` is an algebraic space when it is an fppf sheaf
 with representable diagonal and a representable étale locally-surjective atlas. -/
 class IsAlgebraicSpace {S : Scheme.{u}} (F : (Over S)ᵒᵖ ⥤ Type u) : Prop where

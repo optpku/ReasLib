@@ -128,8 +128,6 @@ theorem sobolev_of_tendstoInLp {p : ℝ} (hp : 1 ≤ p) (hpd : p < (d : ℝ))
 
 /-- The main whole-space Sobolev inequality for functions approximated by
 smooth compactly supported functions. -/
-@[deprecated_arg hu_aesm _hu_aesm (since := "2026-12-16"),
-  deprecated_arg hG_comp_aesm _hG_comp_aesm (since := "2026-12-16")]
 theorem sobolev_of_approx {p : ℝ} (hp : 1 ≤ p) (hpd : p < (d : ℝ))
     {u : E → ℝ} {G : E → E}
     (_hu_aesm : AEStronglyMeasurable u volume)

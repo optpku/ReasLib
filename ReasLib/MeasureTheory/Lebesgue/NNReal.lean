@@ -97,8 +97,7 @@ theorem isLocallyFiniteMeasure_of_prod_nnrealLebesgue
         (ν.prod nnrealLebesgue) (Metric.closedBall x 1 ×ˢ Set.Ioc (0 : NNReal) 1) =
           ν (Metric.closedBall x 1) * (1 : ℝ≥0∞) :=
       by
-        simpa [nnrealLebesgue_Ioc_zero_left] using
-          (Measure.prod_prod ν nnrealLebesgue (Metric.closedBall x 1) (Set.Ioc (0 : NNReal) 1))
+        simp [nnrealLebesgue_Ioc_zero_left]
     simpa using
       hstrip'
   -- the unit-time strip has Lebesgue mass `1`, so finite product mass on a

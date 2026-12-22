@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.OrthonormalTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 import ReasLib.Geometry.Manifold.ContMDiff.Extension
 
-
 noncomputable section
 
 open Bundle
@@ -25,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M] [SigmaCompactSpace N] [T2Space N]
   [I.Boundaryless]
 
-private theorem laplacian_localPull_smooth
+theorem laplacian_localPull
     (g : SmoothRiemannianMetric I N) (Phi : M → N)
     (hPhi : IsLocalDiffeomorph I I ∞ Phi)
     (f : C^∞⟮I, N; ℝ⟯) (x : M) :
@@ -83,19 +82,9 @@ theorem laplacian_localPull_of_contMDiffOn
         (hF.contMDiffAt.comp x hPhi.contMDiff.contMDiffAt)
         (hfx.comp x hPhi.contMDiff.contMDiffAt) hcomp).symm
     _ = laplacian (Connection.LeviCivita g) g F (Phi x) :=
-      laplacian_localPull_smooth g Phi hPhi ⟨F, hF⟩ x
+      laplacian_localPull g Phi hPhi ⟨F, hF⟩ x
     _ = laplacian (Connection.LeviCivita g) g f (Phi x) :=
       laplacian_congr_of_eventuallyEq (Connection.LeviCivita g) g
         hF.contMDiffAt hfx hFf
-
-theorem laplacian_localPull
-    (g : SmoothRiemannianMetric I N) (Phi : M → N)
-    (hPhi : IsLocalDiffeomorph I I ∞ Phi)
-    (f : C^∞⟮I, N; ℝ⟯) (x : M) :
-    laplacian (Connection.LeviCivita (localPullMetric g Phi hPhi))
-        (localPullMetric g Phi hPhi) (f ∘ Phi) x =
-      laplacian (Connection.LeviCivita g) g f (Phi x) :=
-  laplacian_localPull_of_contMDiffOn g Phi hPhi isOpen_univ
-    f.contMDiff.contMDiffOn x (Set.mem_univ _)
 
 end DifferentialGeometry.Geometry.Operator

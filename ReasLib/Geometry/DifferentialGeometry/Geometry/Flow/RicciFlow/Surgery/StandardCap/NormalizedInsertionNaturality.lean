@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Neck.datumIsometry
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Retained (δ : ℝ) := Metric.sphere (0 : E3) 1 × Ico (0 : ℝ) δ⁻¹
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

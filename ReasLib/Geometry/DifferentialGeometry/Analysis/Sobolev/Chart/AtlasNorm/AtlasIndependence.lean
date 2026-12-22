@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.At
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.SobolevComposition
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -88,8 +87,6 @@ theorem wkpNormChartWithPartition_eq_zero_iff
         (chartPushed (I := I) (M := M) ρ α u)
         (chartTargetEuclid (I := I) (M := M) α))).mpr h
 
-alias ennreal_ofReal_one := _root_.ENNReal.ofReal_one
-
 omit [IsManifold I ∞ M] in
 lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
     ENNReal.ofReal C * (⊤ : ℝ≥0∞) = ⊤ := by
@@ -99,7 +96,7 @@ lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
 
 omit [IsManifold I ∞ M] in
 lemma ennreal_one_mul_eq (x : ℝ≥0∞) : ENNReal.ofReal 1 * x = x := by
-  rw [ennreal_ofReal_one, one_mul]
+  rw [ENNReal.ofReal_one, one_mul]
 omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_equiv_of_pou
     (k : ℕ) {p : ℝ≥0∞}
@@ -129,7 +126,6 @@ theorem wkpNormChartWithPartition_equiv_of_pou
   · intro h_top
     rw [h_top, ennreal_ofReal_mul_top_of_pos one_pos]
     exact le_top
-
 
 end Chart
 end Sobolev

@@ -59,10 +59,12 @@ structure LovaszBasisReductionAlgorithm (n : ℕ) where
     ∀ B : RationalBasis n, basis_reduction_condition_i (basisAt B (terminationIndex B))
   termination_condition_ii :
     ∀ B : RationalBasis n, basis_reduction_condition_ii (basisAt B (terminationIndex B))
+  /-- A single polynomial in the encoding size bounds the termination index for every input. -/
   polynomial_iteration_bound :
     ∃ p : Polynomial ℕ,
       ∀ B : RationalBasis n,
         terminationIndex B ≤ p.eval B.encodingSize
+  /-- A single polynomial in the encoding size bounds the bit-operation count for every input. -/
   polynomial_bit_bound :
     ∃ p : Polynomial ℕ,
       ∀ B : RationalBasis n,
@@ -85,26 +87,6 @@ theorem LovaszBasisReductionAlgorithm.terminates_on
     {n : ℕ} (A : LovaszBasisReductionAlgorithm n) (B : RationalBasis n) :
     ∃ t : ℕ, IsReducedBasis (A.basisAt B t) :=
   ⟨A.terminationIndex B, A.reducedBasisAtTermination B⟩
-
-/-- One polynomial in the input encoding size bounds the recorded termination index of the
-abstract run for every rational input of dimension `n`. -/
-theorem LovaszBasisReductionAlgorithm.iteration_count_polynomially_bounded
-    {n : ℕ} (A : LovaszBasisReductionAlgorithm n) :
-    ∃ p : Polynomial ℕ,
-      ∀ B : RationalBasis n,
-        A.terminationIndex B ≤ p.eval B.encodingSize := by
-  -- The required polynomial bound is already stored as part of the algorithm data.
-  simpa using A.polynomial_iteration_bound
-
-/-- One polynomial in the input encoding size bounds the recorded bit-operation count of the
-abstract run for every rational input of dimension `n`. -/
-theorem LovaszBasisReductionAlgorithm.bit_operation_count_polynomially_bounded
-    {n : ℕ} (A : LovaszBasisReductionAlgorithm n) :
-    ∃ p : Polynomial ℕ,
-      ∀ B : RationalBasis n,
-        A.bitOperationCount B ≤ p.eval B.encodingSize := by
-  -- The required bit-complexity bound is already stored as part of the algorithm data.
-  simpa using A.polynomial_bit_bound
 
 /-- An abstract Lovász reduction run is reduced at its recorded termination index on every input.
 The recorded termination index and bit-operation count each have a uniform polynomial bound

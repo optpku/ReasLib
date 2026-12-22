@@ -157,7 +157,6 @@ theorem maximalRegularitySolFieldHa1_timeModeCoeff_of_pos (hT : 0 < T)
     (summable_solModeCoeff_Ha1_of_nonneg (a := a) hT.le
       f) i
 
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolFieldHa1_timeModeCoeff (hT : 0 < T)
     (_hT1 : T ≤ 1)
     (f : timeL2 (DirichletHs g a) T)
@@ -341,7 +340,6 @@ theorem norm_maximalRegularityOpCLM_le
   rw [one_mul]
   exact maximalRegularityOp_norm_le_self hT f
 
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolFieldHa1_add (hT : 0 < T) (_hT1 : T ≤ 1)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularitySolFieldHa1 a hT (f + f') =
@@ -349,7 +347,6 @@ theorem maximalRegularitySolFieldHa1_add (hT : 0 < T) (_hT1 : T ≤ 1)
         maximalRegularitySolFieldHa1 a hT f' := by
   exact map_add (maximalRegularitySolFieldHa1CLM a hT) f f'
 
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolFieldHa1_sub (hT : 0 < T) (_hT1 : T ≤ 1)
     (f f' : timeL2 (DirichletHs g a) T) :
     maximalRegularitySolFieldHa1 a hT (f - f') =

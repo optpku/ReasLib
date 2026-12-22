@@ -11,6 +11,7 @@ public import ReasLib.Analysis.Convex.Conjugate.AdjointImage
 public import ReasLib.Analysis.Convex.FunctionClosure.PolyhedralSum
 public import ReasLib.Analysis.Convex.InfimalConvolution
 public import ReasLib.Analysis.Convex.Polyhedral.Function
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Analysis.Convex.Polyhedral.Epigraph
 import ReasLib.Analysis.Convex.Polyhedral.Function.Conjugate
@@ -20,6 +21,7 @@ import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Data.EReal.Supremum
 import ReasLib.Data.Fin.Split
 import Mathlib.Tactic.FinCases
+import ReasLib.Data.EReal.IndependentSum
 
 /-!
 # Fenchel conjugacy for sums and infimal convolutions
@@ -46,31 +48,6 @@ open scoped BigOperators Matrix
 namespace ERealConvex
 
 open EuclideanSpace
-
-private lemma neg_sum_of_ne_bot {ι : Type*} (s : Finset ι) (b : ι → EReal)
-    (hb : ∀ i ∈ s, b i ≠ ⊥) :
-    -(Finset.sum s b) = Finset.sum s (fun i => -b i) := by
-  classical
-  revert b hb
-  refine Finset.induction_on s ?base ?step
-  · intro b hb
-    simp
-  · intro a s ha hs b hb
-    have hb_a : b a ≠ ⊥ := hb a (by simp [ha])
-    have hb_s : ∀ i ∈ s, b i ≠ ⊥ := by
-      intro i hi
-      exact hb i (by simp [hi])
-    have hs_eq : -(Finset.sum s b) = Finset.sum s (fun i => -b i) := hs b hb_s
-    have hs_ne_bot : Finset.sum s b ≠ ⊥ := EReal.finset_sum_ne_bot s b hb_s
-    have hneg : -(b a + Finset.sum s b) = -b a - Finset.sum s b :=
-      EReal.neg_add (Or.inl hb_a) (Or.inr hs_ne_bot)
-    calc
-      -(Finset.sum (insert a s) b) = -b a - Finset.sum s b := by
-        simpa [Finset.sum_insert, ha] using hneg
-      _ = -b a + -(Finset.sum s b) := by simp [sub_eq_add_neg]
-      _ = -b a + Finset.sum s (fun i => -b i) := by rw [hs_eq]
-      _ = Finset.sum (insert a s) (fun i => -b i) := by
-        simp [Finset.sum_insert, ha]
 
 private lemma iSup_fin_sum {n m : Nat}
     (g : Fin m → (Fin n → ℝ) → EReal) :
@@ -117,8 +94,8 @@ private lemma conjugate_blockSum_apply {n m : ℕ}
   simp only [fenchelConjugate_eq_iSup]
   rw [← iSup_fin_sum]
   refine Equiv.iSup_congr (blockEquivFun (n := n) (m := m)).toEquiv fun z => ?_
-  rw [dotProduct_unblock, ereal_coe_sum, sub_eq_add_neg,
-    neg_sum_of_ne_bot _ _ (fun i _ => (hf i).2.2 _ (Set.mem_univ _))]
+  rw [dotProduct_unblock, EReal.coe_finsetSum, sub_eq_add_neg,
+    EReal.neg_finset_sum _ _ (fun i _ => (hf i).2.2 _ (Set.mem_univ _))]
   rw [← Finset.sum_add_distrib]
   rfl
 
@@ -892,7 +869,6 @@ theorem conjugate_add_le_infConv_and_top_split
   intro xStar htop
   exact infimal_convolution.exists_minimizer_of_eq_top htop
 
-
 /-- If the conjugate of the sum of `p` and `q` is bounded above by the infimal convolution of
 their conjugates, exact equality with a split at each point or value `⊤` is equivalent to
 the reverse inequality and split attainment wherever the convolution is different from `⊤`. -/
@@ -982,7 +958,7 @@ private theorem conjugate_infConv_ne_bot_of_common_domain
   rintro _ ⟨u, hu, rfl⟩
   have hdot : x ⬝ᵥ y = ∑ i, x ⬝ᵥ u i := by
     rw [← hu, dotProduct_sum]
-  rw [hdot, ← Finset.sum_sub_distrib, ereal_coe_sum]
+  rw [hdot, ← Finset.sum_sub_distrib, EReal.coe_finsetSum]
   refine Finset.sum_le_sum fun i _ => ?_
   rw [EReal.coe_sub, ha]
   exact le_sSup ⟨x, rfl⟩

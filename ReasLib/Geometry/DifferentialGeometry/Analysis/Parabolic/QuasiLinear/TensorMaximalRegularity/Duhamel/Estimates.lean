@@ -71,7 +71,7 @@ theorem norm_maximalRegularityDuhamelSolutionField_zero_le {a : ℝ} {T : ℝ}
   rw [norm_zero, mul_zero] at hhom
   have hreg : ‖maximalRegularitySolutionField (I := I) (M := M) a hT.le F‖ ≤
       (1 + T) * ‖F‖ :=
-    maximalRegularitySolutionField_norm_le (I := I) (M := M)
+    MaximalRegularity.maximalRegularityOp_norm_Ha2_le_of_nonneg (I := I) (M := M)
       (h_compact := h_compact) hT.le F
   have hhom0 : ‖maximalRegularityHomogeneousSolutionField (I := I) (M := M) a T
       (0 : TensorHs (I := I) (M := M) g₀ r s (a + 2))‖ = 0 :=

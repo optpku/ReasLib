@@ -65,7 +65,7 @@ def evaluate : Free R G M →ₗ[R] (M.V ⧸ coinvariantRelations R G M) :=
 /-- For a finite ring and finite coefficient module, the tensor stage is finite. -/
 instance finite_tensor [Finite R] [Finite M.V] : Finite (tensor R G M) := by
   -- Local instance justification (defeq pin): the explicit free-module carrier embeds into the finite function type.
-  letI : Finite (Free R G M) := Finite.of_injective
+  let : Finite (Free R G M) := Finite.of_injective
     (fun f : Free R G M ↦ (f : M.V → R)) DFunLike.coe_injective
   change Finite ((Free R G M) ⧸ relations R G M)
   exact Finite.of_surjective (relations R G M).mkQ (Submodule.mkQ_surjective _)

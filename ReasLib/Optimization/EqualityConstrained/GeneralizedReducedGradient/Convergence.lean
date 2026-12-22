@@ -197,8 +197,7 @@ lemma tendsto_shiftedReducedGradientNorm_zero_of_objectiveDropLower
   refine Tendsto.congr' ?_ hSqrt
   exact Filter.Eventually.of_forall fun i ↦ by
     rw [Function.comp]
-    simpa [pow_two] using
-      (Real.sqrt_sq_eq_abs ‖method.reducedGradient (i + 1)‖)
+    simp [pow_two]
 
 /-- If the shifted reduced-gradient norms fail to converge
 to `0`, then some positive lower bound occurs frequently along the shifted tail. -/

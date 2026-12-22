@@ -25,16 +25,13 @@ strong transformation and bilimit cone assembled from them live in the downstrea
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory
 
 universe wJ vJ uJ vCat uCat
 
 namespace CategoryTheory
 
-open Bicategory
+open _root_.CategoryTheory.Bicategory
 open scoped Pseudofunctor.StrongTrans
 
 namespace Bicategory.ConicalPseudoLimit

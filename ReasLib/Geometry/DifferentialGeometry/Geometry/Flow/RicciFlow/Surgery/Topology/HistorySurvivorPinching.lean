@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
-private theorem pinching_localPullMetric
+protected theorem Internal.pinching_localPullMetric
     {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     [TopologicalSpace N] [ChartedSpace ThreeSpace N]
@@ -32,7 +32,7 @@ private theorem pinching_localPullMetric
   rw [metricScalarAt_localPull, curvatureOperatorLowerBoundAt_localPullMetric_iff]
   exact hpinch (f x)
 
-private theorem pinching_restrictOpen
+protected theorem Internal.pinching_restrictOpen
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric ThreeModel M) (U : TopologicalSpace.Opens M)
@@ -43,7 +43,7 @@ private theorem pinching_restrictOpen
       (metricAlgebraicCurvatureTensorAt (g.restrictOpen U) x)
       (Phi (metricScalarAt (g.restrictOpen U) x)) := by
   rw [← DifferentialGeometry.localPullMetric_subtype_val]
-  exact pinching_localPullMetric g Subtype.val _ Phi hpinch
+  exact Internal.pinching_localPullMetric g Subtype.val _ Phi hpinch
 
 universe u
 variable (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -71,9 +71,9 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorFootprint
         (Phi (metricScalarAt (G t) x)) := by
   by_cases hlasttime : H.time i.castSucc ≤ t
   · rw [hlast t ⟨hlasttime, ht.2⟩]
-    apply pinching_restrictOpen
+    apply Internal.pinching_restrictOpen
     unfold backwardSurvivorTerminalFaceMetric
-    apply pinching_localPullMetric
+    apply Internal.pinching_localPullMetric
     exact (H.event i).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
       hPhi (hpinch i hle le_rfl) ⟨hlasttime, ht.2⟩
   · have hti : t < H.time i.castSucc := lt_of_not_ge hlasttime
@@ -97,10 +97,10 @@ theorem curvatureOperatorLowerBoundAt_backwardSurvivorFootprint
       refine ⟨H.activeStage_time_le tH, ?_⟩
       exact (H.activeStage_before_next tH (show k.val < H.eventCount from j.isLt)).le
     rw [hslabs j hf hl t htj]
-    apply pinching_restrictOpen
-    apply pinching_restrictOpen
+    apply Internal.pinching_restrictOpen
+    apply Internal.pinching_restrictOpen
     unfold backwardSurvivorSlabMetric
-    apply pinching_localPullMetric
+    apply Internal.pinching_localPullMetric
     exact (H.event j).terminal.extendedMetric_curvatureOperatorLowerBoundAt_of_phiAlmostNonnegative
       hPhi (hpinch j hf hk.le) htj
 

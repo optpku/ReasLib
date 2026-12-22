@@ -195,7 +195,7 @@ theorem exists_ballChart_inr (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hLg : ∀ (p : d.Punctured), (p : N) ∈ g.source → (p : N) ∈ d.interior →
         L (g (p : N)) = inr c d a.toHomeomorph p := by
       intro p hgs hgi
-      have hmem : p ∈ rightRegion d g := ⟨hgs, hgi⟩
+      have hmem : p ∈ puncturedRegion d g := ⟨hgs, hgi⟩
       have htarget : inr c d a.toHomeomorph p ∈ L.target := by
         rw [rightChart_target]
         exact ⟨p, hmem, rfl⟩
@@ -297,7 +297,7 @@ theorem exists_ballChart_inl (c : BallChart 3 (𝓡 3) M) (d : BallChart 3 (𝓡
     have hLg : ∀ (p : c.Punctured), (p : M) ∈ g.source → (p : M) ∈ c.interior →
         L (g (p : M)) = inl c d a.toHomeomorph p := by
       intro p hgs hgi
-      have hmem : p ∈ leftRegion c g := ⟨hgs, hgi⟩
+      have hmem : p ∈ puncturedRegion c g := ⟨hgs, hgi⟩
       have htarget : inl c d a.toHomeomorph p ∈ L.target := by
         rw [leftChart_target]
         exact ⟨p, hmem, rfl⟩

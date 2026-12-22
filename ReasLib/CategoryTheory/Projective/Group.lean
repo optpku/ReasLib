@@ -39,11 +39,11 @@ theorem grp_iff_lifts_surjective
   constructor
   · intro hP G H _ _ γ hγ π
     -- Local instance justification (proof-local temporary data): scoped categorical witness.
-    letI : Projective (GrpCat.of P) := hP
+    let : Projective (GrpCat.of P) := hP
     let γ' : GrpCat.of G ⟶ GrpCat.of H := GrpCat.ofHom γ
     let π' : GrpCat.of P ⟶ GrpCat.of H := GrpCat.ofHom π
     -- Local instance justification (proof-local temporary data): surjectivity supplies Epi.
-    haveI : Epi γ' := (GrpCat.epi_iff_surjective γ').2 hγ
+    have : Epi γ' := (GrpCat.epi_iff_surjective γ').2 hγ
     refine ⟨(factorThru π' γ').hom, ?_⟩
     ext x
     change γ ((factorThru π' γ').hom x) = π x

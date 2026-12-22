@@ -22,10 +22,8 @@ universe u
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-local instance cutCapBridgeClosedCellCharted : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
-local instance cutCapBridgeClosedCellIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private theorem closedCell_three_preconnectedSpace : PreconnectedSpace (ClosedCell 3) := by
   have hconv : Convex ℝ ({x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} : Set _) := by

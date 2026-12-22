@@ -98,7 +98,7 @@ theorem coefficient_error {c : VelocityExpr} (hc : c.Valid)
 theorem halfTolerance_pos (ε : ℚ) (hε : 0 < ε) : 0 < ε/2 := half_pos hε
 
 def evaluate (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let r := a (c.coefficientPrecision α ε)
   (code c r).evaluate (valid hc r) α b (ε/2) (halfTolerance_pos ε hε)
 

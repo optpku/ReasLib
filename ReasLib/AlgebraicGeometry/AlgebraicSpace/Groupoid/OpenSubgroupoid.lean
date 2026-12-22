@@ -20,8 +20,6 @@ a groupoid on the original object space and a canonical wide inclusion.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory AlgebraicGeometry Limits AlgebraicSpace
 
 noncomputable section

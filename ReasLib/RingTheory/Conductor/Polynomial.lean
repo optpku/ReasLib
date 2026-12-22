@@ -38,7 +38,7 @@ the element sends the target into the range of the map. -/
 theorem mem_iff (φ : Polynomial R →+* S) (b : S) :
     letI : Algebra R S := (φ.comp C).toAlgebra
     b ∈ conductor R (φ X) ↔ ∀ c : S, b * c ∈ φ.range := by
-  letI : Algebra R S := (φ.comp C).toAlgebra
+  let : Algebra R S := (φ.comp C).toAlgebra
   have hφ : ((aeval (φ X) : Polynomial R →ₐ[R] S)).toRingHom = φ := by
     apply Polynomial.ringHom_ext'
     · ext r
@@ -73,7 +73,7 @@ theorem exists_leadingCoeff_pow_mul_mem_conductor
       u * φ p ∈ conductor R (φ X)) :
     letI : Algebra R S := (φ.comp C).toAlgebra
     ∃ m : ℕ, u * φ (C p.leadingCoeff) ^ m ∈ conductor R (φ X) := by
-  letI : Algebra R S := (φ.comp C).toAlgebra
+  let : Algebra R S := (φ.comp C).toAlgebra
   let φ' : Polynomial R →ₐ[R] S := {
     φ with commutes' := fun _ ↦ rfl
   }

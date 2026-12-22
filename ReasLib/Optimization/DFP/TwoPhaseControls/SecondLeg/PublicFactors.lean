@@ -28,20 +28,6 @@ lemmas expose the small, stable interface needed by the transverse derivative es
 unfolding the full eigenframe construction in downstream proofs.
 -/
 
-/-- Supporting fact: the gradient-factor pair is analytic at the canceled base point. -/
-theorem gradientFactors_analyticAt_base :
-    AnalyticAt ℝ
-      (fun x : ℝ × ℝ × ℝ ↦ gradientFactors x.1 x.2.1 x.2.2)
-      (0, 2, 1) := by
-  have hFactors := factorsAnalytic
-  have hGradient : AnalyticAt ℝ
-      (fun x : ℝ × ℝ × ℝ ↦
-        (factors x.1 x.2.1 x.2.2).2.1) (0, 2, 1) := by
-    exact analyticAt_fst.comp (analyticAt_snd.comp hFactors)
-  apply hGradient.congr
-  filter_upwards [] with x
-  rfl
-
 /-- Supporting fact: analyticity of the gradient factors yields their base continuity. -/
 theorem gradientFactors_continuousAt_base :
     ContinuousAt

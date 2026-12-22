@@ -60,7 +60,7 @@ def pretopology [P.IsClosedUnderLimitsOfShape WalkingCospan] : Pretopology P.Ful
   has_isos {X Y} f := by
     refine ⟨PUnit.{max u v + 1}, (fun _ ↦ Y), (fun _ ↦ f), ?_, ?_⟩
     · exact (Presieve.ofArrows_pUnit (f := f)).symm
-    · haveI : IsIso f.hom := inferInstanceAs (IsIso (P.ι.map f))
+    · have : IsIso f.hom := inferInstanceAs (IsIso (P.ι.map f))
       apply (Sheaf.isLocallySurjective_iff_epi _).2
       constructor
       intro Z a b hab
@@ -82,7 +82,7 @@ def pretopology [P.IsClosedUnderLimitsOfShape WalkingCospan] : Pretopology P.Ful
         intro i
         rw [Sigma.ι_comp_desc, Sigma.ι_map_assoc, Sigma.ι_comp_desc]
         exact (hp i).isoPullback_hom_snd.symm
-      haveI := (Sheaf.isLocallySurjective_iff_epi _).1
+      have := (Sheaf.isLocallySurjective_iff_epi _).1
         (Sheaf.LocalSurjectivity.sigmaDesc_pullbackSnd f.hom
           (fun i ↦ (Z i).obj) (fun i ↦ (π i).hom) hπ)
       apply (Sheaf.isLocallySurjective_iff_epi _).2
@@ -108,9 +108,9 @@ def pretopology [P.IsClosedUnderLimitsOfShape WalkingCospan] : Pretopology P.Ful
         apply Presieve.bind_comp (π ij.1) (Presieve.ofArrows.mk ij.1)
         rw [hEq ij.1]
         exact Presieve.ofArrows.mk ij.2
-    · haveI : Epi (Sigma.desc (fun i ↦ (π i).hom)) :=
+    · have : Epi (Sigma.desc (fun i ↦ (π i).hom)) :=
         (Sheaf.isLocallySurjective_iff_epi _).1 hπ
-      letI : ∀ i, Epi (Sigma.desc (fun j ↦ (ρ i j).hom)) :=
+      let : ∀ i, Epi (Sigma.desc (fun j ↦ (ρ i j).hom)) :=
         fun i ↦ (Sheaf.isLocallySurjective_iff_epi _).1 (hρ i)
       apply (Sheaf.isLocallySurjective_iff_epi _).2
       constructor
@@ -272,7 +272,7 @@ private theorem reflect_mem {U : C} {S : Sieve U}
   let Z : I → C := fun i ↦ i.val.1
   let f : ∀ i : I, Z i ⟶ U := fun i ↦ i.val.2
   let q := Sigma.desc fun i : I ↦ J.sheafifiedRepresentableMap (f i)
-  haveI : Epi (Sigma.desc (fun i ↦ (π i).hom)) :=
+  have : Epi (Sigma.desc (fun i ↦ (π i).hom)) :=
     (Sheaf.isLocallySurjective_iff_epi _).1 hπ
   have hq : Epi q := by
     constructor
@@ -313,10 +313,10 @@ instance isDenseSubsite : (representableFunctor P hP).IsDenseSubsite J (topology
 theorem isSpecialCocontinuous : Functor.IsSpecialCocontinuous
     (representableFunctor P hP) J (topology P) := by
   let G := representableFunctor P hP
-  letI : G.IsDenseSubsite J (topology P) := isDenseSubsite P hP
-  letI := Functor.IsDenseSubsite.isCoverDense J (topology P) G
-  letI := Functor.IsDenseSubsite.isLocallyFull J (topology P) G
-  letI := Functor.IsDenseSubsite.isLocallyFaithful J (topology P) G
+  let : G.IsDenseSubsite J (topology P) := isDenseSubsite P hP
+  let := Functor.IsDenseSubsite.isCoverDense J (topology P) G
+  let := Functor.IsDenseSubsite.isLocallyFull J (topology P) G
+  let := Functor.IsDenseSubsite.isLocallyFaithful J (topology P) G
   exact
     { toIsContinuous := Functor.IsCoverDense.isContinuous J (topology P) G
         (Functor.IsDenseSubsite.coverPreserving J (topology P) G)
@@ -350,7 +350,7 @@ noncomputable abbrev adjunction : continuous P hP ⊣ cocontinuous P hP :=
 /-- The continuous sheaf pushforward of the dense-subsite presentation is an equivalence. -/
 noncomputable instance continuousIsEquivalence :
     (continuous P hP).IsEquivalence := by
-  letI := isSpecialCocontinuous P hP
+  let := isSpecialCocontinuous P hP
   infer_instance
 
 /-- The equivalence induced by the continuous sheaf pushforward. -/

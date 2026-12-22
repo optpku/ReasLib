@@ -28,7 +28,7 @@ noncomputable section
 namespace AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient
 
 /-- The structure morphism of the covering spectrum to the terminal rational scheme. -/
-def coverToBase : cover ⟶ Over.mk (𝟙 base) :=
+def coverToBase : cover ⟶ Over.mk (𝟙 (Spec (.of ℚ))) :=
   Over.homMk cover.hom (by exact Category.comp_id _)
 
 /-- The covering structure morphism is induced by the cover's underlying structure map. -/
@@ -44,7 +44,7 @@ theorem coverToBase_equalizes :
 
 /-- The structure morphism of a rational field extension to the terminal rational scheme. -/
 def specToBase (L : Type) [Field L] [Algebra ℚ L] :
-    Over.mk (FieldExtension.specMap ℚ L) ⟶ Over.mk (𝟙 base) :=
+    Over.mk (FieldExtension.specMap ℚ L) ⟶ Over.mk (𝟙 (Spec (.of ℚ))) :=
   Over.homMk (FieldExtension.specMap ℚ L) (by exact Category.comp_id _)
 
 /-- The field-spectrum structure morphism is induced by the rational algebra map. -/

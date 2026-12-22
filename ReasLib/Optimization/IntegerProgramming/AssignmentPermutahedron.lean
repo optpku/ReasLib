@@ -49,7 +49,6 @@ theorem assignmentProjection_permMatrix (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     Matrix.permMatrix_mulVec σ
   ext i
   rw [assignmentProjection_apply]
-  simpa [Matrix.mulVec, dotProduct, mul_comm] using
-    congrArg (fun v : Fin n → ℝ ↦ v i) hmul
+  simp
 
 end AssignmentPermutahedron

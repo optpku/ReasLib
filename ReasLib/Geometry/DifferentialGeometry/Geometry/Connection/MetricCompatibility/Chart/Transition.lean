@@ -32,7 +32,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [Module.Finite ℝ E] in
-private lemma fderivWithin_range_I_eq_fderiv' [I.Boundaryless]
+protected lemma Internal.fderivWithin_range_I_eq_fderiv' [I.Boundaryless]
     (f : E → E) (y : E) :
     fderivWithin ℝ f (Set.range I) y = fderiv ℝ f y := by
   have h : (Set.range I : Set E) = Set.univ :=
@@ -40,14 +40,14 @@ private lemma fderivWithin_range_I_eq_fderiv' [I.Boundaryless]
   rw [h, fderivWithin_univ]
 
 omit [Module.Finite ℝ E] in
-private lemma tangentCoordChange_eq_chartTransitionAt' [I.Boundaryless]
+lemma tangentCoordChange_eq_chartTransitionAt [I.Boundaryless]
     (α β : M) (p : M) :
     tangentCoordChange I α β p =
       chartTransitionAt (I := I) α β (extChartAt I α p) := by
   rw [tangentCoordChange_def]
   rw [chartTransitionAt_def]
   rw [chartTransitionMap_def]
-  exact fderivWithin_range_I_eq_fderiv' (I := I)
+  exact Internal.fderivWithin_range_I_eq_fderiv' (I := I)
     (extChartAt I β ∘ (extChartAt I α).symm) (extChartAt I α p)
 
 private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
@@ -103,10 +103,10 @@ private theorem chartGramOnE_eq_sum_chartTransition' [I.Boundaryless]
   congr 1
   congr 1
   · rw [transitionMatrix_apply]
-    rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
+    rw [tangentCoordChange_eq_chartTransitionAt (I := I) α β p]
     simp only [chartTransitionJacobianEntry_def, hx_eq]
   · rw [transitionMatrix_apply]
-    rw [tangentCoordChange_eq_chartTransitionAt' (I := I) α β p]
+    rw [tangentCoordChange_eq_chartTransitionAt (I := I) α β p]
     simp only [chartTransitionJacobianEntry_def, hx_eq]
 
 private def invGramPullback
@@ -1229,39 +1229,6 @@ theorem chartChristoffel_transform [I.Boundaryless]
         + (∑ c, K k c * dJ c) from by
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl ?_; intro c _; ring]
-
-lemma chartCoord_chartChristoffelContraction
-    (g : SmoothRiemannianMetric I M) (α : M) (v w y : E)
-    (l : Fin (Module.finrank ℝ E)) :
-    chartCoord (E := E) l
-        (chartChristoffelContraction (I := I) g α v w y) =
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j l y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
-  classical
-  rw [chartChristoffelContraction_def, chartCoord, map_sum, Finsupp.finsetSum_apply]
-  have hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 :=
-    fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l
-  calc
-    ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          ((∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) l
-      = ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) l) := by
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j l y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w := by
-        rw [Finset.sum_eq_single l]
-        · rw [hbasis l]; simp
-        · intro k _ hkl; rw [hbasis k, ite_eq_right hkl]; ring
-        · intro hl; exact absurd (Finset.mem_univ l) hl
 
 private lemma sum5_reorder {n : ℕ}
     (F : Fin n → Fin n → Fin n → Fin n → Fin n → ℝ) :

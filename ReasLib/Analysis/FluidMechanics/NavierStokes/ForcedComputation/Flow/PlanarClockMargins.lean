@@ -63,7 +63,7 @@ theorem shifted_vertical_band (M : Alternating.Machine) (δ : Fin 2 → ℚ)
     (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) {x : Plane}
     (hx : 1 / 4 - 3 * (bandScale M : ℝ) / 16 ≤ x 1 ∧
       x 1 ≤ 1 / 4 + 3 * (bandScale M : ℝ) / 16) :
-    3 / 16 ≤ shiftPoint δ x 1 ∧ shiftPoint δ x 1 ≤ 5 / 16 := by
+    3 / 16 ≤ translatedPoint δ x 1 ∧ translatedPoint δ x 1 ≤ 5 / 16 := by
   have hk := bandScale_le_real M
   obtain ⟨hdlo, hdhi⟩ := abs_le.mp hδ
   change 3 / 16 ≤ x 1 + (δ 1 : ℝ) ∧ x 1 + (δ 1 : ℝ) ≤ 5 / 16
@@ -73,7 +73,7 @@ theorem shifted_instruction_source_height (M : Alternating.Machine) (hM : M.Well
     (b : Branch (finiteMachine M hM)) (δ : Fin 2 → ℚ)
     (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) {x : Plane}
     (hx : x ∈ (instruction M hM b).source.carrier) :
-    3 / 16 ≤ shiftPoint δ x 1 ∧ shiftPoint δ x 1 ≤ 5 / 16 :=
+    3 / 16 ≤ translatedPoint δ x 1 ∧ translatedPoint δ x 1 ≤ 5 / 16 :=
   shifted_vertical_band M δ hδ (instruction_source_vertical M hM b hx)
 
 theorem shifted_instruction_target_nonterminal_height
@@ -81,7 +81,7 @@ theorem shifted_instruction_target_nonterminal_height
     (b : Branch (finiteMachine M hM)) (hn : recorderHalting M b.target = false)
     (δ : Fin 2 → ℚ) (hδ : |(δ 1 : ℝ)| ≤ 3 / 1024) {x : Plane}
     (hx : x ∈ (instruction M hM b).target.carrier) :
-    3 / 16 ≤ shiftPoint δ x 1 ∧ shiftPoint δ x 1 ≤ 5 / 16 :=
+    3 / 16 ≤ translatedPoint δ x 1 ∧ translatedPoint δ x 1 ≤ 5 / 16 :=
   shifted_vertical_band M δ hδ (instruction_target_nonterminal_vertical M hM b hn hx)
 
 end ForcedComputation.Recorder.Planar

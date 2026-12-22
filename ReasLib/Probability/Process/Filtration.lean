@@ -310,6 +310,16 @@ namespace ProbabilityTheory
 
 universe u v w
 
+/-- A state-membership event at time `j ≤ n` is measurable in the
+generated filtration at time `n`. -/
+private theorem measurableSet_mem_of_le_generatedFiltration
+    {Ω : Type*} {X : ℕ → Ω → ℕ} {j n : ℕ} (hjn : j ≤ n) (A : Set ℕ) :
+    MeasurableSet[generatedFiltrationSpace X n] {ω | X j ω ∈ A} := by
+  have hXj_meas : Measurable[generatedFiltrationSpace X n] (X j) := by
+    refine Measurable.of_comap_le ?_
+    exact le_iSup_of_le j <| le_iSup_of_le hjn le_rfl
+  simpa [Set.preimage, Set.mem_ofPred_eq] using hXj_meas MeasurableSet.of_discrete
+
 /-- Applying a measurable state map pointwise can only shrink the
 generated history filtration. -/
 lemma generatedFiltrationSpace_map_le {T : Type*} [Preorder T]

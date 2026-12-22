@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.PathIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.FirstOrderTermTameEnvelope
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlot
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
@@ -105,7 +106,7 @@ theorem deTurckMetricPrincipalDefectTotal_background_operatorFieldApplication_eq
   rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add,
     sub_apply, sub_apply, add_apply, add_apply]
   have hLie :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieSecondOrderPrincipalCoeff_apply_eq
+    Parabolic.TensorSpectral.deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq
       (I := I) g₀ g₀ W x v
   have hTHraw :=
     DifferentialGeometry.Analysis.Parabolic.TensorSpectral.traceHessianCoeff_apply_eq
@@ -453,145 +454,6 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_iteratedCovGradTwo_gradSlotAntisym_curvatureCoeff
-    (g₀ : SmoothRiemannianMetric I M) :
-    ∃ C : SmoothCcTensor g₀ 2 4,
-      ∀ S : SmoothCcTensor g₀ 0 2,
-        iteratedCovGrad (I := I) g₀ 0 2 2 S
-            - DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection (I := I)
-                g₀ (Equiv.swap (0 : Fin 4) 1) (iteratedCovGrad (I := I) g₀ 0 2 2 S) =
-          ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 4 C S := by
-  classical
-  refine ⟨⟨⟨fun y : M =>
-      (show Tensor0SBundle.TensorRSSpace 2 4 I y from
-        TensorRSSpace.ofCLM (curvatureOperatorOnTensorFib (I := I) (M := M) g₀ 2 y)),
-      slotFreeCurvOpFib_contMDiff (I := I) (M := M) g₀ 2⟩,
-    HasCompactSupport.of_compactSpace _⟩, ?_⟩
-  intro S
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_sub (I := I) g₀ 4 _ _ x, sub_apply,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_unitModel (I := I)
-      g₀ (Equiv.swap (0 : Fin 4) 1) (iteratedCovGrad (I := I) g₀ 0 2 2 S) x,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  let vt : Fin 4 → TangentSpace I x := fun i =>
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)
-  set Xs : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x (vt 0), smoothExtensionTangent_contMDiff (I := I) x (vt 0)⟩
-    with hXs_def
-  set Ys : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ⟨smoothExtensionTangent (I := I) x (vt 1), smoothExtensionTangent_contMDiff (I := I) x (vt 1)⟩
-    with hYs_def
-  have hXx : Xs x = vt 0 := smoothExtensionTangent_eq (I := I) x (vt 0)
-  have hYx : Ys x = vt 1 := smoothExtensionTangent_eq (I := I) x (vt 1)
-  set m : Fin 2 → TangentSpace I x := ![vt 2, vt 3] with hm_def
-  let mE : Fin 2 → E := fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)
-  have hv_eq : v = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((Fin.cons (Xs x) (Fin.cons (Ys x) m) : Fin 4 → TangentSpace I x) i) := by
-    rw [hXx, hYx, hm_def]
-    funext i
-    fin_cases i <;> simp [vt]
-  have hv_swap : (fun i => v ((Equiv.swap (0 : Fin 4) 1) i)) =
-      fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-        ((Fin.cons (Ys x) (Fin.cons (Xs x) m) : Fin 4 → TangentSpace I x) i) := by
-    rw [hXx, hYx, hm_def]
-    funext i
-    fin_cases i <;> simp [Equiv.swap_apply_def, vt]
-  have h1 : unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 S) x v =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x)) mE := by
-    conv_lhs => rw [hv_eq]
-    rw [unitModel]
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, iteratedCovGrad_zero]
-    rw [show unitTensor (I := I) (M := M) x = unitZeroSec (I := I) (M := M) x from rfl]
-    simpa only [mE, Tensor0SSpace.toModel_apply_tangent] using
-      tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval (I := I) (M := M) g₀ 2 S
-        Xs.contMDiff Ys.contMDiff x m
-  have h2 : unitModel (I := I) (M := M) g₀ 4 (iteratedCovGrad (I := I) g₀ 0 2 2 S) x
-        (fun i => v ((Equiv.swap (0 : Fin 4) 1) i)) =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
-            (fun y : M => S.toSection y) x)
-          (unitZeroSec (I := I) (M := M) x)) mE := by
-    rw [hv_swap]
-    rw [unitModel]
-    rw [iteratedCovGrad_succ, iteratedCovGrad_succ, iteratedCovGrad_zero]
-    rw [show unitTensor (I := I) (M := M) x = unitZeroSec (I := I) (M := M) x from rfl]
-    simpa only [mE, Tensor0SSpace.toModel_apply_tangent] using
-      tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval (I := I) (M := M) g₀ 2 S
-        Ys.contMDiff Xs.contMDiff x m
-  have h3 : tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
-        (fun y : M => S.toSection y) x -
-      tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
-        (fun y : M => S.toSection y) x =
-      riemannSec (tensorCov (I := I) g₀ 0 2) (fun b => Xs b) (fun b => Ys b)
-        (fun y : M => S.toSection y) x :=
-    tensorSecondCovDeriv_antisymm_eq_riemannSec (I := I) g₀ 0 2
-      (fun y : M => S.toSection y)
-      ((Xs.contMDiff x).mdifferentiableAt (by simp))
-      ((Ys.contMDiff x).mdifferentiableAt (by simp))
-  have h4 : Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) mE -
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          tensorSecondCovDeriv (I := I) g₀ 0 2 (fun b => Ys b) (fun b => Xs b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) mE =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          riemannSec (tensorCov (I := I) g₀ 0 2) (fun b => Xs b) (fun b => Ys b)
-            (fun y : M => S.toSection y) x) (unitZeroSec (I := I) (M := M) x)) mE := by
-    simp only [mE, Tensor0SSpace.toModel_apply_tangent]
-    have h3eval := congrArg
-      (fun L : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x =>
-        Tensor0SSpace.eval (L (unitZeroSec (I := I) (M := M) x)) m) h3
-    simpa only [sub_apply, Tensor0SSpace.eval_sub] using h3eval
-  have h5 := riemannSec_tensorCov_apply_eval (I := I) (M := M) g₀ 0 2 Xs Ys
-    S.toSection (unitZeroSec (I := I) (M := M)) x mE
-  have h6 : riemannSec
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀))
-      (fun b => Xs b) (fun b => Ys b) (fun b => unitZeroSec (I := I) (M := M) b) x = 0 :=
-    riemannSec_tensor0SCov_zero_eq_zero (I := I) g₀ Xs Ys
-      (fun b => unitZeroSec (I := I) (M := M) b) (contMDiff_unitZeroSection (I := I) (M := M)) x
-  have h7 := riemannSec_tensorCov_baseSlot_eval (I := I) (M := M) g₀ 2 Xs Ys
-    (fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from S.toSection b)
-      (unitZeroSec (I := I) (M := M) b))
-    (contMDiff_unitEvalSection (I := I) (M := M) g₀ 2 S) x m
-  have h8 : ∀ u : TangentSpace I x, baseSlotCurv (I := I) g₀ Xs Ys x u =
-      riemannOp (LeviCivita (I := I) g₀) x (vt 0) (vt 1) u := by
-    intro u
-    rw [show baseSlotCurv (I := I) g₀ Xs Ys x u =
-        riemannSec (LeviCivita (I := I) g₀) (fun b => Xs b) (fun b => Ys b)
-          (fun b => smoothExtensionTangent (I := I) x u b) x from rfl]
-    rw [riemannSec_eq_riemannOp_smooth (cov := LeviCivita (I := I) g₀) Xs.contMDiff Ys.contMDiff
-      (smoothExtensionTangent_contMDiff (I := I) x u)]
-    rw [smoothExtensionTangent_eq (I := I) x u, hXx, hYx]
-  have h9 := slotFreeCurvOpFib_apply_eval (I := I) (M := M) g₀ 2 x
-    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-      (unitZeroSec (I := I) (M := M) x)) (vt 0) (vt 1) m
-  have hv0 : v = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((Fin.cons (vt 0) (Fin.cons (vt 1) m) : Fin 4 → TangentSpace I x) i) := by
-    rw [hm_def]
-    funext i
-    fin_cases i <;> simp [vt]
-  rw [h1, h2, h4, h5, h6, map_zero]
-  simp only [mE, Tensor0SSpace.toModel_apply_tangent]
-  rw [Tensor0SSpace.eval_zero, sub_zero, h7]
-  rw [Finset.sum_congr rfl (fun k _ => by rw [h8 (m k)])]
-  rw [← h9]
-  conv_rhs => rw [unitModel, hv0, Tensor0SSpace.toModel_apply_tangent,
-    operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
-  rfl
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction_of_symm
     (g₀ : SmoothRiemannianMetric I M) :
     ∃ K₀ : SmoothCcTensor g₀ 2 2,
@@ -606,7 +468,7 @@ theorem exists_deTurckMetricPrincipalDefectTotal_background_curvatureContraction
           operatorFieldApply (I := I) (M := M) g₀ 2 2 K₀ (iteratedCovGrad (I := I) g₀ 0 2 0 S) := by
   classical
   obtain ⟨C24, hC24⟩ :=
-    exists_iteratedCovGradTwo_gradSlotAntisym_curvatureCoeff (I := I) (M := M) g₀
+    Parabolic.TensorSpectral.gradSlot_sub_eq_curv (I := I) (M := M) g₀
   refine ⟨(1/2 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 4 2
     (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀
       - pureTrace g₀ g₀ 2) C24, ?_⟩

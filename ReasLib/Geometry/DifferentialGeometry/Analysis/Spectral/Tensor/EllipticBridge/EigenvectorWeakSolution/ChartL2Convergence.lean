@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.PartitionOfUnityChartKernel
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -251,26 +248,6 @@ lemma chosenWeakPartialOrZero_tensorChartComponent_ae_eq
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma coeFn_finsetSum_lp
-    (α : M) {ι : Type*} (s : Finset ι)
-    (G : ι → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    (((∑ a ∈ s, G a) : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-        EuclN → ℝ)
-      =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => ∑ a ∈ s, ((G a : EuclN → ℝ) y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact Lp.coeFn_zero _ _ _
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha]
-      refine (Lp.coeFn_add (G a) (∑ b ∈ t, G b)).trans ?_
-      filter_upwards [ih] with y hy
-      rw [Pi.add_apply, hy, Finset.sum_insert ha]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma coeFn_finsetSum_toLp
     (α : M) {ι : Type*} (s : Finset ι)
     {f : ι → EuclN → ℝ}
@@ -278,15 +255,9 @@ lemma coeFn_finsetSum_toLp
     (((∑ a ∈ s, (hf a).toLp (f a)) :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
       =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => ∑ a ∈ s, f a y := by
-  classical
-  refine (coeFn_finsetSum_lp (I := I) (M := M) α s
-    (fun a => (hf a).toLp (f a))).trans ?_
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a t ha ih =>
-      filter_upwards [ih, MemLp.coeFn_toLp (hf a)] with y hy hya
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, hya, hy]
+      fun y => ∑ a ∈ s, f a y :=
+  MeasureTheory.Lp.coeFn_fun_finsetSum_of_aeEq s (fun a => (hf a).toLp (f a))
+    (fun a _ => (hf a).coeFn_toLp)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in

@@ -104,7 +104,7 @@ theorem torsionSubgroupMulEquivKernelPoints_apply (T : Over S) (n : ℕ)
 theorem multiplicationKernel_commutative (n : ℕ) :
     letI := multiplicationKernelGrpObj G n
     IsCommMonObj (multiplicationKernel G n) := by
-  letI := multiplicationKernelGrpObj G n
+  let := multiplicationKernelGrpObj G n
   rw [isCommMonObj_iff_isMulCommutative]
   intro T
   let e : (T ⟶ multiplicationKernel G n) ≃* torsionSubgroup G T n :=

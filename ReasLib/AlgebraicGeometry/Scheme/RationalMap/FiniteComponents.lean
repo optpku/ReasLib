@@ -163,7 +163,7 @@ private theorem compOfMapsGenericPoints_eq_on
   have hT : T ≤ (compOfMapsGenericPoints f g hf).domain := by
     intro x hx
     have h := congr($(hk.trans hi) (⟨x, hx⟩ : T))
-    simp only [Scheme.Hom.comp_apply, Opens.ι_apply] at h
+    simp only [Opens.ι_apply] at h
     exact h ▸ (k (⟨x, hx⟩ : T)).2
   have he : k = X.homOfLE hT := by
     apply (cancel_mono (compOfMapsGenericPoints f g hf).domain.ι).mp

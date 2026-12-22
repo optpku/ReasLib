@@ -10,9 +10,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -89,7 +87,7 @@ private lemma two_product_sum_le
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma u_contDiffOn_goodSet
+protected lemma Internal.u_contDiffOn_goodSet
     (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
@@ -102,18 +100,6 @@ private lemma u_contDiffOn_goodSet
       (T% (B.toFun : Π x : M, TangentSpace I x))
       (chartLeviCivitaGoodSet (I := I) α) := hB_total.contMDiffOn
   exact chartE_pullback_contDiffOn_goodSet (I := I) α hB_on
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma pouTsupport_subset_goodSet (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      chartLeviCivitaGoodSet (I := I) α := by
-  intro b hb
-  have h_eq :=
-    DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_eq_extChartAt_source
-    (I := I) α
-  rw [h_eq, extChartAt_source_eq_chartAt_source (I := I)]
-  exact (chartAtlasPOU_isSubordinate I M) α hb
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma u_and_fderiv_u_bound
@@ -137,7 +123,7 @@ private lemma u_and_fderiv_u_bound
   have hu_cd : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    u_contDiffOn_goodSet (I := I) α B
+    Internal.u_contDiffOn_goodSet (I := I) α B
   have hfd_cd : ContDiffOn ℝ ∞
       (fderiv ℝ (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm))
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) := by
@@ -156,7 +142,7 @@ private lemma u_and_fderiv_u_bound
   have hK_sub : K_set ⊆ (chartAt H α).source :=
     (chartAtlasPOU_isSubordinate I M) α
   have hK_sub_good : K_set ⊆ chartLeviCivitaGoodSet (I := I) α :=
-    pouTsupport_subset_goodSet (I := I) α
+    Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α
   have hmaps : Set.MapsTo (extChartAt I α) K_set
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
     fun b hb => ⟨b, hK_sub_good hb, rfl⟩
@@ -237,7 +223,7 @@ theorem intrinsic_piece_fderiv_bound
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞ u
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    u_contDiffOn_goodSet (I := I) α B
+    Internal.u_contDiffOn_goodSet (I := I) α B
   have hu_diff : DifferentiableAt ℝ u x := by
     have hne : (∞ : WithTop ℕ∞) ≠ 0 := by
       intro h

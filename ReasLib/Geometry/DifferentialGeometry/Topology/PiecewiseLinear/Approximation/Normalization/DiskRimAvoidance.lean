@@ -65,9 +65,9 @@ theorem piercing_disk_disjoint_first_rims
         hcarry).elim
     · exact hdis
   rw [image_union, disjoint_union_right]
-  exact ⟨hdis _ hann.isPreconnected_ends.1 hann.ends_nonempty.1
+  exact ⟨hdis _ hann.isPreconnected_ends.1 hann.boundaries_nonempty.1
       (image_mono subset_union_left) (image_mono ((hAa e).2.first_subset.trans hAB)) hgen.1,
-    hdis _ hann.isPreconnected_ends.2 hann.ends_nonempty.2
+    hdis _ hann.isPreconnected_ends.2 hann.boundaries_nonempty.2
       (image_mono subset_union_right) (image_mono ((hAa e).2.second_subset.trans hAB)) hgen.2.1⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

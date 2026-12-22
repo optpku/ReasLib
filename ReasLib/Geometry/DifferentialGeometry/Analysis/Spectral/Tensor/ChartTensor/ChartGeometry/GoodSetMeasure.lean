@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.MetricExtension
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology
@@ -19,6 +18,16 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
+
+open DifferentialGeometry.Integral.Measure in
+theorem chartAtlasPOU_tsupport_subset_goodSet
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+    (α : M) : tsupport (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
+      chartLeviCivitaGoodSet (I := I) α := by
+  rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I), extChartAt_source_eq_chartAt_source]
+  exact chartAtlasPOU_isSubordinate I M α
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

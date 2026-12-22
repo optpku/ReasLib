@@ -430,16 +430,9 @@ theorem exists_smooth_bounded_eventuallyEq_id {ε : ℝ} (hε : 0 < ε) :
 
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Analysis
-
-alias exists_smooth_bounded_eventuallyEq_id := DifferentialGeometry.exists_smooth_bounded_eventuallyEq_id
-
-end DifferentialGeometry.Analysis
-
 end
 
 section
-
 
 noncomputable section
 

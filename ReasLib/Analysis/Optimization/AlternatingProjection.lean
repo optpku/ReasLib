@@ -170,7 +170,7 @@ lemma alternating_projection_infDist_tendsto_zero :
     intro n
     cases n with
     | zero =>
-        simpa using sq_nonneg (dist (x0 : E) s)
+        simp
     | succ K =>
         simpa using
           alternating_projection_sum_sq_infDist_le

@@ -54,7 +54,7 @@ lemma concaveClosureInFirst_const
             exact le_rfl
           · exact
               le_iSup (fun w : {w : Fin m → ℝ // ‖w - u‖ < (1 : ℝ)} => c)
-                ⟨u, by simpa using hε⟩
+                ⟨u, by simp⟩
   · -- Conversely, every inner supremum contains the center point `u`, so the infimum stays
     -- above the constant value.
     refine le_iInf ?_
@@ -104,15 +104,15 @@ lemma isConcaveConvexOn_const
     -- Rewrite the weighted endpoint sum back to the constant value `c`.
     have hmulA :
         (a : EReal) * ((c : ℝ) : EReal) = ((a * c : ℝ) : EReal) := by
-      simpa using (EReal.coe_mul a c).symm
+      simp
     have hmulB :
         (b : EReal) * ((c : ℝ) : EReal) = ((b * c : ℝ) : EReal) := by
-      simpa using (EReal.coe_mul b c).symm
+      simp
     rw [hmulA, hmulB]
     have hadd :
         ((a * c : ℝ) : EReal) + ((b * c : ℝ) : EReal) =
           (((a * c) + (b * c) : ℝ) : EReal) := by
-      simpa using (EReal.coe_add (a * c) (b * c)).symm
+      simp
     rw [hadd]
     have hConst : a * c + b * c = c := by
       calc
@@ -125,15 +125,15 @@ lemma isConcaveConvexOn_const
     -- The same rewrite proves the convex inequality in the second variable.
     have hmulA :
         (a : EReal) * ((c : ℝ) : EReal) = ((a * c : ℝ) : EReal) := by
-      simpa using (EReal.coe_mul a c).symm
+      simp
     have hmulB :
         (b : EReal) * ((c : ℝ) : EReal) = ((b * c : ℝ) : EReal) := by
-      simpa using (EReal.coe_mul b c).symm
+      simp
     rw [hmulA, hmulB]
     have hadd :
         ((a * c : ℝ) : EReal) + ((b * c : ℝ) : EReal) =
           (((a * c) + (b * c) : ℝ) : EReal) := by
-      simpa using (EReal.coe_add (a * c) (b * c)).symm
+      simp
     rw [hadd]
     have hConst : a * c + b * c = c := by
       calc

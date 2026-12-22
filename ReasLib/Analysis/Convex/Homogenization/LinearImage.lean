@@ -223,13 +223,14 @@ lemma heightOneCone_kernel_lineality {n m : Nat} {C : Set (EuclideanSpace ℝ (F
   have hCbar_conv : Convex ℝ Cbar := hCconv.closure
   have hCbar_ne : Cbar.Nonempty := hCne.closure
   have hfirst0 : headCoord (0 : EuclideanSpace ℝ (Fin (1 + n))) = 0 := by simp [headCoord]
-  have htail0 : tailCoords (0 : EuclideanSpace ℝ (Fin (1 + n))) = 0 := by simp [tailCoords] <;> rfl
+  have htail0 : tailCoords (0 : EuclideanSpace ℝ (Fin (1 + n))) = 0 := by simp [tailCoords]; rfl
   have hfirst : headCoord v = 0 := by
     rw [← (A.heightLift_apply_coords v).1, hB0]
     simp [headCoord]
   have hA : A (tailCoords v) = 0 := by
     rw [← (A.heightLift_apply_coords v).2, hB0]
-    simp [tailCoords] <;> rfl
+    simp [tailCoords]
+    rfl
   have hclosureK :
       closure K = K ∪ {w | headCoord w = 0 ∧ tailCoords w ∈ Set.rayRecessionCone ℝ Cbar} :=
     closure_cone_eq_union_recession hCbar_ne hCbar_closed hCbar_conv
@@ -292,7 +293,7 @@ lemma heightOneCone_kernel_lineality {n m : Nat} {C : Set (EuclideanSpace ℝ (F
               = tailCoords x + t • (-tailCoords v) := htail_add
           _ = (headCoord x) • c + t • (-tailCoords v) := by simp [htail_eq]
           _ = (headCoord x) • (c + (t / headCoord x) • (-tailCoords v)) := by
-                simp [smul_add, smul_smul, hmul, add_comm]
+                simp [smul_add, smul_smul, hmul]
       have hfirst_add : headCoord (x + t • (-v)) = headCoord x := by
         have hfirst_smul : headCoord (-(t • v)) = t * headCoord (-v) := by
           simp [headCoord]

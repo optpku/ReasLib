@@ -42,11 +42,7 @@ open Polynomial.Int
 
 private lemma M_lo : M 16 = 15 := by norm_num [M]
 
-private lemma M_hi : M 18 = 17 := by norm_num [M]
-
 private lemma A_lo (α : ℝ) : A 16 α = 1 - 2 * α / 15 := by rw [A, M]; push_cast; ring
-
-private lemma A_hi (α : ℝ) : A 18 α = 1 - 2 * α / 17 := by rw [A, M]; push_cast; ring
 
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 16 α = (90 + 9 * α - 2 * α ^ 2) / (30 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
@@ -157,14 +153,15 @@ public theorem finite_range {n : ℕ} (h0 : 16 ≤ n) (h1 : n ≤ 18) {α : ℝ}
   -- feasibility caps α at M n / 2, which for a low batch is sharper than the ambient α ≤ 17
   have hUn : α ≤ 17 / 2 := by
     have hMle := M_mono h1
-    rw [M_hi] at hMle
+    rw [M_succ 17] at hMle
+    push_cast at hMle
     linarith
   have hb := R_le_batch (n₀ := 16) (n := n) (n₁ := 18) (by norm_num) h0 h1 hα
     (c_lo_nonneg hα hUn) hfeas
   rw [show ((16 : ℕ) : ℝ) - 4 = 12 by norm_num] at hb
   rw [show (12 : ℝ) / 2 = ((6 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [integral_lo α hα, M_lo, M_hi, A_hi] at hb
+  rw [integral_lo α hα, M_lo, M_succ 17, A_succ 17] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 15) + 1 / (4 * 15 * (3 + α))
       + (1 - 2 * α / 17) ^ 2 * 18 * 17 * (18 - 2) / (4 * (3 + α))
@@ -383,7 +380,6 @@ public theorem finite_range {n : ℕ} (h0 : 44 ≤ n) (h1 : n ≤ 45) {α : ℝ}
   linarith
 
 end B44_45
-
 
 namespace B48_49
 

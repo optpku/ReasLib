@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1
 import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.MeasureTheory.Group.Measure
@@ -89,12 +90,8 @@ section Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanTranslation : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanTranslation : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslation : OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_SobolevEuclideanTranslation : MeasurableAdd E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable (μ : Measure E) [μ.IsAddRightInvariant]
 
@@ -132,7 +129,7 @@ lemma translateL2_toL2 (a : E) (f : ↥(C1c (E := E))) :
         (fun x => (toL2 (μ := μ) (E := E) f : E → ℝ) (x + a)) =ᵐ[μ] fun x => f.1 (x + a) := by
       -- Move the a.e. equality through a measure-preserving map.
       simpa [Function.comp, Pi.add_apply] using!
-        (Measure.QuasiMeasurePreserving.ae_eq_comp
+        (MeasureTheory.QuasiMeasurePreserving.ae_eq_comp
           (MeasureTheory.measurePreserving_add_right μ a).quasiMeasurePreserving hf)
     exact (translateL2_ae_eq (μ := μ) (F := ℝ) a (toL2 (μ := μ) (E := E) f)).trans hf'
   have h₂ :
@@ -157,7 +154,7 @@ lemma translateL2_toL2Grad (a : E) (f : ↥(C1c (E := E))) :
         (fun x => (toL2Grad (μ := μ) (E := E) f : E → E) (x + a)) =ᵐ[μ]
           fun x => grad (E := E) f.1 (x + a) := by
       simpa [Function.comp, Pi.add_apply] using!
-        (Measure.QuasiMeasurePreserving.ae_eq_comp
+        (MeasureTheory.QuasiMeasurePreserving.ae_eq_comp
           (MeasureTheory.measurePreserving_add_right μ a).quasiMeasurePreserving hf)
     exact
       (translateL2_ae_eq (μ := μ) (F := E) a (toL2Grad (μ := μ) (E := E) f)).trans hf'

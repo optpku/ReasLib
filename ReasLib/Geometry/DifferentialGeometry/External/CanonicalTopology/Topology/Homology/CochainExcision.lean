@@ -280,7 +280,7 @@ theorem integralRelativeCochainMap_openExcision
       (integralRelativeCochainsDualIso A).inv ≫
         integralChainDualMap (integralRelativeChainMap (singularSubspaceInclusion B)
           (subspaceIntersection_mapsTo A B)) ≫
-        (integralRelativeCochainsDualIso (subspaceIntersection A B)).hom := by
+        (integralRelativeCochainsDualIso (Set.subspaceIntersection A B)).hom := by
     apply (cancel_epi (integralRelativeCochainsDualIso A).hom).mp
     rw [Iso.hom_inv_id_assoc]
     exact (integralRelativeCochainsDualIso_natural (singularSubspaceInclusion B)
@@ -324,7 +324,7 @@ theorem integralRelativeCohomologyMap_point_neighborhood_bijective
   have h := integralRelativeCohomologyMap_openExcision n ({x}ᶜ : Set X) U
     isClosed_singleton.isOpen_compl hU hcover
   have H : ∀ hf : MapsTo (singularSubspaceInclusion U)
-      (subspaceIntersection ({x}ᶜ : Set X) U) ({x}ᶜ : Set X),
+      (Set.subspaceIntersection ({x}ᶜ : Set X) U) ({x}ᶜ : Set X),
       Function.Bijective (integralRelativeCohomologyMap n (singularSubspaceInclusion U) hf) :=
     fun _ => h
   rw [subspaceIntersection_point_complement x U hx] at H
@@ -341,10 +341,10 @@ theorem integralRelativeCohomologyMap_bijective_of_isOpenEmbedding_of_isClosed_i
   let B : Set Y := range f
   let e : X ≃ₜ B := hf.isEmbedding.toHomeomorph
   let g : ContinuousMap X B := ⟨e, e.continuous⟩
-  have hg : MapsTo g Kᶜ (subspaceIntersection A B) := by
+  have hg : MapsTo g Kᶜ (Set.subspaceIntersection A B) := by
     intro x hx
     exact image_compl_subset hf.injective ⟨x, hx, rfl⟩
-  let es : ↥(Kᶜ) ≃ₜ subspaceIntersection A B := e.subtype (fun x => by
+  let es : ↥(Kᶜ) ≃ₜ Set.subspaceIntersection A B := e.subtype (fun x => by
     constructor
     · exact fun hx => hg hx
     · intro hx hxK

@@ -49,28 +49,28 @@ noncomputable def pair {S : Scheme.{u}} (U : Over S) : GroupoidScheme S where
   associativity := by
     intro T a b d h_ab h_bd h_ab_d h_a_bd
     apply prod.hom_ext
-    · simp [pairComposition, prod.lift_fst, pullback.lift_fst_assoc]
-    · simp [pairComposition, prod.lift_snd, pullback.lift_snd_assoc]
+    · simp [pairComposition]
+    · simp [pairComposition]
   right_identity := by
     intro T a h
     apply prod.hom_ext
-    · simp [pairComposition, prod.lift_fst, pullback.lift_fst_assoc]
-    · simp [pairComposition, prod.lift_snd, pullback.lift_snd_assoc]
+    · simp [pairComposition]
+    · simp [pairComposition]
   left_identity := by
     intro T a h
     apply prod.hom_ext
-    · simp [pairComposition, prod.lift_fst, pullback.lift_fst_assoc]
-    · simp [pairComposition, prod.lift_snd, pullback.lift_snd_assoc]
+    · simp [pairComposition]
+    · simp [pairComposition]
   inverse_comp := by
     intro T a h
     apply prod.hom_ext
-    · simp [pairComposition, prod.lift_fst, pullback.lift_fst_assoc]
-    · simp [pairComposition, prod.lift_snd, pullback.lift_snd_assoc]
+    · simp [pairComposition]
+    · simp [pairComposition]
   comp_inverse := by
     intro T a h
     apply prod.hom_ext
-    · simp [pairComposition, prod.lift_fst, pullback.lift_fst_assoc]
-    · simp [pairComposition, prod.lift_snd, pullback.lift_snd_assoc]
+    · simp [pairComposition]
+    · simp [pairComposition]
 
 /-- The object scheme of the pair groupoid is `U`. -/
 theorem pair_U {S : Scheme.{u}} (U : Over S) : (pair U).U = U := rfl
@@ -103,10 +103,10 @@ noncomputable def toPair {S : Scheme.{u}} (G : GroupoidScheme S) : Hom G (pair G
   arrow := G.toPreRelation.hom
   map_s := by
     change G.s ≫ 𝟙 G.U = prod.lift G.t G.s ≫ prod.snd
-    simp [prod.lift_snd]
+    simp
   map_t := by
     change G.t ≫ 𝟙 G.U = prod.lift G.t G.s ≫ prod.fst
-    simp [prod.lift_fst]
+    simp
   map_c := by
     have comm :
         (pullback.fst G.s G.t ≫ prod.lift G.t G.s) ≫ (prod.snd : G.U ⨯ G.U ⟶ G.U) =

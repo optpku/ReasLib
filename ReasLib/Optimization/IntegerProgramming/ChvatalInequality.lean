@@ -50,7 +50,7 @@ theorem isChvatalInequality_iff
     {I : Finset (Fin n)}
     (s : Split I) :
     IsChvatalInequality A b s ↔
-      ∀ x : Fin n → ℝ, A *ᵥ x ≤ b → split_dot s.π x < (s.π0 : ℝ) + 1 := by
+      ∀ x : Fin n → ℝ, A *ᵥ x ≤ b → Int.realDotProduct s.π x < (s.π0 : ℝ) + 1 := by
   constructor
   · intro hch x hx
     -- If `x` satisfied the opposite inequality, it would lie in the forbidden upper branch.
@@ -69,7 +69,7 @@ theorem isChvatalInequality_iff
     constructor
     · intro hx_upper
       rw [mem_split_branch_upper_iff] at hx_upper
-      have hx_lt : split_dot s.π x < (s.π0 : ℝ) + 1 := by
+      have hx_lt : Int.realDotProduct s.π x < (s.π0 : ℝ) + 1 := by
         exact hvalid x ((mem_primal_feasible_region_iff A b x).mp hx_upper.1)
       exact (not_lt_of_ge hx_upper.2 hx_lt).elim
     · intro hx_empty
@@ -84,10 +84,10 @@ theorem convexHull_mixed_integer_feasible_set_subset_chvatal_halfspace
     (s : Split I)
     (hch : IsChvatalInequality A b s) :
     convexHull ℝ (mixed_integer_feasible_set A b I) ⊆
-      {x : Fin n → ℝ | split_dot s.π x ≤ (s.π0 : ℝ)} := by
+      {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (s.π0 : ℝ)} := by
   refine convexHull_min ?_
     (by
-      simpa only [split_dot, dotProductBilin_apply_apply] using
+      simpa only [Int.realDotProduct, dotProductBilin_apply_apply] using
         convex_halfSpace_le
           (dotProductBilin ℝ ℝ (fun j ↦ (s.π j : ℝ))).isLinear (s.π0 : ℝ))
   intro x hx
@@ -99,7 +99,7 @@ theorem convexHull_mixed_integer_feasible_set_subset_chvatal_halfspace
   have hz_lt : z < s.π0 + 1 := by
     exact_mod_cast hz_lt_real
   have hz_le : z ≤ s.π0 := Int.lt_add_one_iff.mp hz_lt
-  -- Integrality of `split_dot s.π x` converts the strict branch exclusion
+  -- Integrality of `Int.realDotProduct s.π x` converts the strict branch exclusion
   -- into the desired inequality.
   have hz_le_real : (z : ℝ) ≤ (s.π0 : ℝ) := by
     exact_mod_cast hz_le
@@ -135,8 +135,8 @@ theorem chvatal_floor_cut_strict_subset_iff_nonintegral_max
     (b : Fin m → ℝ)
     (π : Fin n → ℤ)
     (δ : ℝ)
-    (hδ : IsGreatest (split_dot π '' {x : Fin n → ℝ | A *ᵥ x ≤ b}) δ) :
-    {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ split_dot π x ≤ (Int.floor δ : ℝ)} ⊂
+    (hδ : IsGreatest (Int.realDotProduct π '' {x : Fin n → ℝ | A *ᵥ x ≤ b}) δ) :
+    {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ Int.realDotProduct π x ≤ (Int.floor δ : ℝ)} ⊂
       {x : Fin n → ℝ | A *ᵥ x ≤ b} ↔
       δ ∉ Set.range (Int.cast : ℤ → ℝ) := by
   obtain ⟨xδ, hxδ_mem, hxδ_eq⟩ := hδ.1
@@ -145,12 +145,12 @@ theorem chvatal_floor_cut_strict_subset_iff_nonintegral_max
     rcases hδ_int with ⟨z, rfl⟩
     have hsubset_back :
         {x : Fin n → ℝ | A *ᵥ x ≤ b} ⊆
-          {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ split_dot π x ≤ (Int.floor (z : ℝ) : ℝ)} := by
+          {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ Int.realDotProduct π x ≤ (Int.floor (z : ℝ) : ℝ)} := by
       intro x hx
-      have hx_image : split_dot π x ∈ split_dot π '' {x : Fin n → ℝ | A *ᵥ x ≤ b} :=
+      have hx_image : Int.realDotProduct π x ∈ Int.realDotProduct π '' {x : Fin n → ℝ | A *ᵥ x ≤ b} :=
         ⟨x, hx, rfl⟩
       refine ⟨hx, ?_⟩
-      simpa using (show split_dot π x ≤ (z : ℝ) from hδ.2 hx_image)
+      simpa using (show Int.realDotProduct π x ≤ (z : ℝ) from hδ.2 hx_image)
     exact hstrict.2 hsubset_back
   · intro hδ_nonint
     refine ⟨?_, ?_⟩
@@ -159,7 +159,7 @@ theorem chvatal_floor_cut_strict_subset_iff_nonintegral_max
     · intro hsubset_back
       have hfloor_lt : (Int.floor δ : ℝ) < δ := by
         simpa using (Int.floor_lt_self_iff.2 hδ_nonint)
-      have hxδ_cut : xδ ∈ {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ split_dot π x ≤ (Int.floor δ : ℝ)} :=
+      have hxδ_cut : xδ ∈ {x : Fin n → ℝ | A *ᵥ x ≤ b ∧ Int.realDotProduct π x ≤ (Int.floor δ : ℝ)} :=
         hsubset_back hxδ_mem
       have : δ ≤ (Int.floor δ : ℝ) := by
         simpa [hxδ_eq] using hxδ_cut.2

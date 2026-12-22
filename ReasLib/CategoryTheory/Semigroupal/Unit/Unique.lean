@@ -37,11 +37,6 @@ structure UnitSeedIso (first second : UnitSeed C) where
   map_mul :
     tensorHom iso.hom iso.hom ≫ second.mul.hom = first.mul.hom ≫ iso.hom
 
-/-- The underlying isomorphism of a unit-seed isomorphism preserves multiplication. -/
-theorem UnitSeedIso.spec {first second : UnitSeed C} (comparison : UnitSeedIso first second) :
-    tensorHom comparison.iso.hom comparison.iso.hom ≫ second.mul.hom =
-      first.mul.hom ≫ comparison.iso.hom := comparison.map_mul
-
 /-- Constructing a unit-seed isomorphism preserves its isomorphism and multiplication square. -/
 theorem UnitSeedIso.mk_spec {first second : UnitSeed C} (comparison : first.obj ≅ second.obj)
     (compatibility : tensorHom comparison.hom comparison.hom ≫ second.mul.hom =

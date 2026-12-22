@@ -84,7 +84,7 @@ lemma edgeIncMatrix_transpose_mulVec_apply (G : SimpleGraph V) [Fintype V] [Deci
     exact G.mem_edgeSet.mp (by simpa [hw] using e.2)
   have hother : Sym2.Mem.other' hv = w := by
     have hs : s(v, Sym2.Mem.other' hv) = s(v, w) := by
-      simpa [hw] using Sym2.other_spec' hv
+      simp [hw]
     exact Sym2.congr_right.mp hs
   have hne : v ≠ w := G.ne_of_adj hvw
   -- Expanding the transpose-mulVec entry leaves exactly the two incident vertices of the edge.
@@ -138,7 +138,7 @@ lemma edgeIncMatrix_transpose_mulVec_eq_zero_iff_forall_adj (G : SimpleGraph V) 
       simpa [hx] using congrFun hx e
     have hother : Sym2.Mem.other' hu = v := by
       have hs : s(u, Sym2.Mem.other' hu) = s(u, v) := by
-        simpa [e] using Sym2.other_spec' hu
+        simp [e]
       exact Sym2.congr_right.mp hs
     -- Evaluating at the edge `{u, v}` turns the kernel equation into `x u + x v = 0`.
     rw [edgeIncMatrix_transpose_mulVec_apply (G := G) x e hu] at he
@@ -153,7 +153,7 @@ lemma edgeIncMatrix_transpose_mulVec_eq_zero_iff_forall_adj (G : SimpleGraph V) 
           simp [e']
         have hother : Sym2.Mem.other' hu = v := by
           have hs : s(u, Sym2.Mem.other' hu) = s(u, v) := by
-            simpa [e'] using Sym2.other_spec' hu
+            simp [e']
           exact Sym2.congr_right.mp hs
 
         rw [show (⟨s(u, v), by simpa using he⟩ : G.edgeSet) = e' by rfl]

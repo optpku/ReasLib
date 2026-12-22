@@ -220,8 +220,8 @@ private lemma objectiveSecondCoordinate_eq
 /-- The split vector `![1, 0]` reads off the first coordinate. -/
 private lemma splitDotFirstCoordinate_eq
     (x : Fin 2 → ℝ) :
-    split_dot (![(1 : ℤ), 0] : Fin 2 → ℤ) x = x 0 := by
-  norm_num [split_dot, dotProduct]
+    Int.realDotProduct (![(1 : ℤ), 0] : Fin 2 → ℤ) x = x 0 := by
+  norm_num [Int.realDotProduct, dotProduct]
 
 /-- The six-inequality region for the lower-branch gap construction. Its lower
 split branch forces the origin, and the cut retains `![1, T]` for `T ≥ 0`. -/

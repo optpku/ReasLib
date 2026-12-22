@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.Convex.Bifunction.Graph
 public import ReasLib.Analysis.Convex.FunctionClosure.Concave
 public import ReasLib.Analysis.Convex.ProperFunctionOn.Jensen
 public import ReasLib.Analysis.Convex.Polyhedral.Function
@@ -44,10 +45,6 @@ def ProperConvexBifunction {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) 
 def ProperConcaveBifunction {m n : ℕ} (G : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=
   ConcaveBifunction G ∧
     ERealFunction.ProperJensenConvex (fun z ↦ -bifunctionGraphFunction G z)
-
-/-- A convex bifunction is closed when its graph function is closed convex on `ℝ^(m + n)`. -/
-def ClosedConvexBifunction {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=
-  ConvexBifunction F ∧ ERealFunction.ClosedConvexFunction (bifunctionGraphFunction F)
 
 /-- A concave bifunction is closed when its graph function is closed concave on `ℝ^(m + n)`. -/
 def ClosedConcaveBifunction {m n : ℕ} (G : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=

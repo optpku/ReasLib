@@ -71,7 +71,7 @@ theorem IsGeneratedByIdempotents.pure {I : Ideal B}
   obtain ⟨s, hs, hxs⟩ := Submodule.mem_span_finite_of_mem_span hxI
   have h_idem : IsIdempotentElem (Ideal.span (s : Set B)) :=
     (isGeneratedByIdempotents_span (fun e he ↦ (hs he).1)).isIdempotentElem
-  letI : (Ideal.span (s : Set B)).Pure :=
+  let : (Ideal.span (s : Set B)).Pure :=
     Ideal.Pure.of_isIdempotentElem (Submodule.fg_span s.finite_toSet) h_idem
   obtain ⟨y, hy, hxy⟩ := Ideal.exists_eq_mul_of_pure hxs
   have hyI : y ∈ I := (Ideal.span_le.2 fun e he ↦ (hs he).2) hy
@@ -83,7 +83,7 @@ theorem IsGeneratedByIdempotents.pure {I : Ideal B}
 theorem exists_idempotent_generator_of_pure_fg
     (I : Ideal B) (h_pure : I.Pure) (h_fg : I.FG) :
     ∃ e : B, IsIdempotentElem e ∧ I = Ideal.span ({e} : Set B) := by
-  letI : I.Pure := h_pure
+  let : I.Pure := h_pure
   exact (Ideal.isIdempotentElem_iff_of_fg I h_fg).mp (Ideal.isIdempotentElem_of_pure I)
 
 end Ideal

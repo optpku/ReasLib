@@ -148,5 +148,5 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
       ← integral_smul_measure, ← Measure.restrict_pi_pi, ← Measure.restrict_smul, ← ht]
     simp [em.setIntegral_map, w, g_eq]; rfl
   use ⟨Q (Z ·), ?_⟩ <;> simp only [K, map_one, H, mul_mul_mul_comm _ _ t, ← prod_mul_distrib]
-  use fun k j i _ ↦ b i k j, by grw [← prod_le_prod' fun i _ ↦ c i]; simp [mul_assoc]
+  use fun k j i _ ↦ b i k j, by grw [← prod_le_prod fun i _ ↦ c i]; simp [mul_assoc]
   constructor <;> intro _ k i <;> cases (Z i).2 <;> simp only [Level.congGroup, g_eq] at * <;> tauto

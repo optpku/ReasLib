@@ -473,7 +473,7 @@ theorem not_isClosed_convexHull_line_union_singleton
       (line[ℝ, (![0, 0] : Fin 2 → ℝ), (![1, 0] : Fin 2 → ℝ)] : Set (Fin 2 → ℝ)) :=
     Set.ext fun _ => mem_horizontalLine_iff.symm
   have himage : IsClosed (e '' convexHull ℝ ((L : Set (Fin 2 → ℝ)) ∪ {p})) :=
-    e.toHomeomorphOfFiniteDimensional.isClosed_image.mpr hclosed
+    e.toContinuousAffineEquiv.toHomeomorph.isClosed_image.mpr hclosed
   change IsClosed (e.toAffineMap '' convexHull ℝ ((L : Set (Fin 2 → ℝ)) ∪ {p})) at himage
   rw [AffineMap.image_convexHull, Set.image_union, Set.image_singleton] at himage
   change IsClosed (convexHull ℝ ((e '' (L : Set (Fin 2 → ℝ))) ∪ {e p})) at himage
@@ -485,4 +485,3 @@ end HorizontalLine
 end
 
 end ReasLib.Analysis.Convex
-

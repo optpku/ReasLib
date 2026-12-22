@@ -61,7 +61,7 @@ attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
 theorem finiteLocallyFree_pushforward_isQuasicoherent [h : IsFiniteLocallyFree π] :
     π.pushforwardStructureModule.IsQuasicoherent := by
   obtain ⟨q, hq, _⟩ := h.pushforward_isFiniteLocallyFree.exists_data
-  letI := hq
+  let := hq
   exact q.quasiCoherentData.isQuasicoherent
 
 attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
@@ -70,15 +70,15 @@ attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
 relations. This proves the sheaf-level step without the admitted affine-section criterion. -/
 theorem finiteLocallyFree_pushforward_isFinitePresentation [h : IsFiniteLocallyFree π] :
     π.pushforwardStructureModule.IsFinitePresentation := by
-  letI : ∀ U : Y.Opens,
+  let : ∀ U : Y.Opens,
       HasWeakSheafify ((Opens.grothendieckTopology Y).over U)
         AddCommGrpCat.{u} := fun U ↦ inferInstance
-  letI : ∀ U : Y.Opens,
+  let : ∀ U : Y.Opens,
       ((Opens.grothendieckTopology Y).over U).WEqualsLocallyBijective
         AddCommGrpCat.{u} := fun U ↦ inferInstance
   obtain ⟨q, hq, hfinite⟩ := h.pushforward_isFiniteLocallyFree.exists_data
-  letI := hq
-  letI := hfinite
+  let := hq
+  let := hfinite
   refine ⟨q.quasiCoherentData, ⟨fun i ↦ ⟨hfinite.isFiniteType i, ⟨?_⟩⟩⟩⟩
   exact (inferInstance : Finite (ULift.{u} Empty))
 
@@ -94,7 +94,7 @@ private theorem freeEvaluationIso_freeSection
     (freeEvaluationIso R I U).hom ((freeSection (R := R) i).val U) =
       Pi.basisFun (R.obj.obj U) I i := by
   classical
-  letI : CategoryTheory.Limits.HasFiniteBiproducts (SheafOfModules.{u} R) :=
+  let : CategoryTheory.Limits.HasFiniteBiproducts (SheafOfModules.{u} R) :=
     CategoryTheory.Limits.HasFiniteBiproducts.of_hasFiniteProducts
   have h (j : I) :
       ιFree (R := R) i ≫ (CategoryTheory.Limits.biproductIso (fun _ : I ↦ unit R)).inv ≫
@@ -160,7 +160,7 @@ private theorem norm_map_of_basis {R S A B : Type*} [CommRing R] [CommRing S]
     (ha : ∀ t x, a (t • x) = r t • a x) (hb : ∀ i, a (b i) = c i) (x : A) :
     r (Algebra.norm R x) = Algebra.norm S (a x) := by
   classical
-  letI := Fintype.ofFinite I
+  let := Fintype.ofFinite I
   have hre (y : A) (i : I) : c.repr (a y) i = r (b.repr y i) := by
     have hy : a y = ∑ j, r (b.repr y j) • c j := by
       conv_lhs => rw [← b.sum_repr y]
@@ -246,8 +246,8 @@ theorem localApp_eq_det [IsFiniteLocallyFree π] (U : Y.Opens) (i : (cover π).I
     letI := Fintype.ofFinite ((cover π).generators i).I
     letI := Classical.decEq ((cover π).generators i).I
     localApp π U i b = Matrix.det (Algebra.leftMulMatrix (localBasis π U i) b) := by
-  letI := (cover_isFiniteType π).isFiniteType i
-  letI := Fintype.ofFinite ((cover π).generators i).I
+  let := (cover_isFiniteType π).isFiniteType i
+  let := Fintype.ofFinite ((cover π).generators i).I
   classical
   exact Algebra.norm_eq_matrix_det (localBasis π U i) b
 
@@ -275,8 +275,8 @@ theorem chartBasis_restrict [IsFiniteLocallyFree π] (i : (cover π).I)
     (h : W ≤ V) (j : ((cover π).generators i).I) :
     X.presheaf.map (homOfLE (π.preimage_mono h)).op (chartBasis π i V hV j) =
       chartBasis π i W hW j := by
-  letI : IsIso ((cover π).generators i).π := (cover_isLocallyFree π).isIso i
-  letI := (cover_isFiniteType π).isFiniteType i
+  let : IsIso ((cover π).generators i).π := (cover_isLocallyFree π).isIso i
+  let := (cover_isFiniteType π).isFiniteType i
   let a : Over.mk (homOfLE hW) ⟶ Over.mk (homOfLE hV) := Over.homMk (homOfLE h)
   unfold chartBasis
   exact map_generatingSections_basis ((cover π).generators i) a.op j
@@ -292,8 +292,8 @@ theorem chartBasis_repr_restrict [IsFiniteLocallyFree π] (i : (cover π).I)
         (X.presheaf.map (homOfLE (π.preimage_mono h)).op x) j =
       Y.presheaf.map (homOfLE h).op ((chartBasis π i V hV).repr x j) := by
   classical
-  letI := (cover_isFiniteType π).isFiniteType i
-  letI := Fintype.ofFinite ((cover π).generators i).I
+  let := (cover_isFiniteType π).isFiniteType i
+  let := Fintype.ofFinite ((cover π).generators i).I
   have hsmul (t : Γ(Y, V)) (y : Γ(X, π ⁻¹ᵁ V)) :
       X.presheaf.map (homOfLE (π.preimage_mono h)).op (t • y) =
         Y.presheaf.map (homOfLE h).op t •
@@ -312,8 +312,8 @@ theorem chartNorm_restrict [IsFiniteLocallyFree π] (i : (cover π).I)
     Y.presheaf.map (homOfLE h).op (Algebra.norm (Γ(Y, V)) x) =
       Algebra.norm (Γ(Y, W)) (X.presheaf.map (homOfLE (π.preimage_mono h)).op x) := by
   classical
-  letI := (cover_isFiniteType π).isFiniteType i
-  letI := Fintype.ofFinite ((cover π).generators i).I
+  let := (cover_isFiniteType π).isFiniteType i
+  let := Fintype.ofFinite ((cover π).generators i).I
   refine norm_map_of_basis (chartBasis π i V hV) (chartBasis π i W hW)
     (Y.presheaf.map (homOfLE h).op).hom
     (X.presheaf.map (homOfLE (π.preimage_mono h)).op).hom ?_

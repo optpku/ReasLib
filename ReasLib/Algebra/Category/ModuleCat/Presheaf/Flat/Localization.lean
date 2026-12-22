@@ -58,9 +58,9 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat]
 @[stacks 05NH "localized structure module", stacks 05NI "generator"]
 noncomputable abbrev localizedStructureModuleExtensionByZero
     (𝒪 : Sheaf J CommRingCat.{max u v}) (U : C)
-    [(SheafOfModules.Localization.restriction (ringSheaf J 𝒪) U).IsRightAdjoint] :
+    [(SheafOfModules.Localization.restriction (Sheaf.ringSheafOfComm 𝒪) U).IsRightAdjoint] :
     ringedSiteModuleCategory J 𝒪 :=
-  SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) U
 
 namespace LocalizedStructureModuleExtensionByZero
 

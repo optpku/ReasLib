@@ -43,6 +43,8 @@ continuous in the canonical mathlib sense `Filtration.IsRightContinuous` and if 
 set is already measurable in the initial `σ`-algebra `ℱ 0`. -/
 class UsualConditions (ℱ : Filtration NNReal mΩ) (μ : Measure Ω) : Prop extends
     ℱ.IsRightContinuous where
+  /-- Under the usual conditions, every ambient `μ`-null set is measurable in the initial
+  `σ`-algebra `ℱ 0`. -/
   complete_timeZero : ∀ s : Set Ω, μ s = 0 → MeasurableSet[ℱ 0] s
 
 /-- The usual conditions imply completeness of the initial trimmed
@@ -53,23 +55,6 @@ instance instIsCompleteTrimTimeZero
     Measure.IsComplete (μ.trim (ℱ.le 0)) :=
   Measure.IsComplete.mk fun s hs ↦
     h.complete_timeZero s (measure_eq_zero_of_trim_eq_zero (ℱ.le 0) hs)
-
-/-- The measure trimmed to the initial σ-algebra of a filtration satisfying the usual
-conditions is complete. -/
-theorem usualConditions_initialTrim_isComplete
-    (ℱ : Filtration NNReal mΩ) (μ : Measure Ω) [UsualConditions ℱ μ] :
-    Measure.IsComplete (μ.trim (ℱ.le 0)) := by
-  -- This theorem only re-exposes the completeness instance built from time-zero completeness.
-  infer_instance
-
-/-- Under the usual conditions, every ambient `μ`-null set is measurable in the initial
-`σ`-algebra `ℱ 0`. -/
-theorem usualConditions_timeZeroComplete
-    (ℱ : Filtration NNReal mΩ) (μ : Measure Ω) [UsualConditions ℱ μ] :
-    ∀ s : Set Ω, μ s = 0 → MeasurableSet[ℱ 0] s := by
-  -- This is exactly the `complete_timeZero` field carried by `UsualConditions`.
-  intro s hs
-  exact (inferInstance : UsualConditions ℱ μ).complete_timeZero s hs
 
 /-- If ambient `μ`-null sets are already measurable at time `0`,
 then filtration monotonicity makes them measurable at every later time. -/
@@ -86,13 +71,13 @@ theorem initialAmbientNullMeasurable_mono
 /-- Under the usual conditions, sets that are null for the initial trimmed measure are
 measurable in the filtration at every time. -/
 theorem measurableSet_of_initialTrimNull
-    (ℱ : Filtration NNReal mΩ) (μ : Measure Ω) [UsualConditions ℱ μ] (t : NNReal) {s : Set Ω}
+    (ℱ : Filtration NNReal mΩ) (μ : Measure Ω) [hℱ : UsualConditions ℱ μ] (t : NNReal) {s : Set Ω}
     (hs : (μ.trim (ℱ.le 0)) s = 0) :
     MeasurableSet[ℱ t] s := by
   -- First turn trimmed nullity into ambient nullity using the trim comparison map.
   have hsμ : μ s = 0 := measure_eq_zero_of_trim_eq_zero (ℱ.le 0) hs
   -- Then propagate time-zero measurability forward along the filtration.
-  exact initialAmbientNullMeasurable_mono ℱ μ (usualConditions_timeZeroComplete ℱ μ) t hsμ
+  exact initialAmbientNullMeasurable_mono ℱ μ hℱ.complete_timeZero t hsμ
 
 end Filtration
 

@@ -77,7 +77,7 @@ theorem parameter_before_finish (hf : IsLoop f) {p : Plane} (hp : p ∈ f '' I) 
     ∃ u ∈ I, u ≠ 1 ∧ f u = p := by
   obtain ⟨u, hu, rfl⟩ := hp
   rcases eq_or_ne u 1 with rfl | hu1
-  · exact ⟨0, zero_mem_I, one_ne_zero.symm, hf.closes⟩
+  · exact ⟨0, unitInterval.zero_mem, one_ne_zero.symm, hf.closes⟩
   · exact ⟨u, hu, hu1, rfl⟩
 
 /-- The start and the finish are the same point of the curve; recorded in the direction the
@@ -122,7 +122,7 @@ theorem back_at_finish (hf : IsLoop f) (ht : t ∈ I) (ht0 : 0 < t) {w : ℝ} (h
     (h : f w = f 1) : w = 1 := by
   by_contra hw1
   have : w = 0 :=
-    hf.injective_before_finish (back_subset_I ht hw) zero_mem_I hw1 one_ne_zero.symm
+    hf.injective_before_finish (back_subset_I ht hw) unitInterval.zero_mem hw1 one_ne_zero.symm
       (h.trans hf.finish_eq_start)
   exact absurd (this ▸ hw.1) (not_le.mpr ht0)
 
@@ -150,7 +150,7 @@ theorem middle_IsArcBetween (hf : IsLoop f) (hs : s ∈ I) (ht : t ∈ I) (ht1 :
 theorem front_IsArcBetween (hf : IsLoop f) (hs : s ∈ I) (hs1 : s ≠ 1) (hs0 : 0 < s) :
     IsArcBetween (f '' Icc 0 s) (f 0) (f s) := by
   rw [← uIcc_of_le hs0.le]
-  refine isArcBetween_subarc hf.continuousOn ?_ zero_mem_I hs (ne_of_lt hs0)
+  refine isArcBetween_subarc hf.continuousOn ?_ unitInterval.zero_mem hs (ne_of_lt hs0)
   rw [uIcc_of_le hs0.le]
   exact hf.injective_on_front hs hs1
 
@@ -158,7 +158,7 @@ theorem front_IsArcBetween (hf : IsLoop f) (hs : s ∈ I) (hs1 : s ≠ 1) (hs0 :
 theorem back_IsArcBetween (hf : IsLoop f) (ht : t ∈ I) (ht1 : t ≠ 1) (ht0 : 0 < t) :
     IsArcBetween (f '' Icc t 1) (f t) (f 1) := by
   rw [← uIcc_of_le ht.2]
-  refine isArcBetween_subarc hf.continuousOn ?_ ht one_mem_I ht1
+  refine isArcBetween_subarc hf.continuousOn ?_ ht unitInterval.one_mem ht1
   rw [uIcc_of_le ht.2]
   exact hf.injective_on_back ht ht0
 
@@ -257,7 +257,7 @@ theorem pieces_meet_at_ends (hf : IsLoop f) (hs : s ∈ I) (ht : t ∈ I) (hs1 :
       · -- The far end carries the same point as the start, and the start is short of the
         -- finish, so the middle parameter is the start — which forces `s` to be it.
         have : m = 0 :=
-          hf.injective_before_finish hmI zero_mem_I hm1 one_ne_zero.symm
+          hf.injective_before_finish hmI unitInterval.zero_mem hm1 one_ne_zero.symm
             (hbzm.symm.trans hf.finish_eq_start)
         have hs0 : s = 0 := le_antisymm (this ▸ hm.1) hs.1
         rw [hs0, ← this]

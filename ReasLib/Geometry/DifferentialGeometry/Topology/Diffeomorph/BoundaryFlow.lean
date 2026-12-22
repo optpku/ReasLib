@@ -17,6 +17,13 @@ import Mathlib.Tactic.Ring
 open Set Filter
 open scoped ContDiff Manifold Topology
 
+theorem DifferentialGeometry.Topology.Collar.frontier_prod_halfspace_self
+    {F : Type*} [NormedAddCommGroup F] :
+    frontier {z : ℝ × F | 0 ≤ z.1} = {z : ℝ × F | z.1 = 0} := by
+  change frontier (Prod.fst ⁻¹' Ici (0 : ℝ)) = Prod.fst ⁻¹' {(0 : ℝ)}
+  rw [← isOpenMap_fst.preimage_frontier_eq_frontier_preimage continuous_fst (Ici (0 : ℝ)),
+    frontier_Ici]
+
 namespace Diffeomorph
 
 private theorem contDiffOn_native_chart_pushforward

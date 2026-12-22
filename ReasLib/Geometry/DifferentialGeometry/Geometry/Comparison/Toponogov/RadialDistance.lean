@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import ReasLib.Topology.Order.LimitAtInfinity
 
 set_option autoImplicit false
 noncomputable section
@@ -29,15 +30,6 @@ theorem dist_le_sqrt_limitingRadialAngle
     (limitingRadialAngle_mem_Icc gamma (hs.1.trans_le hs.2) (ht.1.trans_le ht.2)).2 hangle
   simpa only [Real.sqrt_sq dist_nonneg] using Real.sqrt_le_sqrt hsq
 
-private theorem tendsto_mul_nhdsGT_zero {a : ℝ} (ha : 0 < a) :
-    Tendsto (fun s : ℝ => s * a) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) := by
-  refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-  · have h : Tendsto (fun s : ℝ => s * a) (𝓝 (0 : ℝ)) (𝓝 (0 * a)) :=
-      (continuous_id.mul_const a).continuousAt
-    simpa only [zero_mul] using h.mono_left nhdsWithin_le_nhds
-  · filter_upwards [self_mem_nhdsWithin] with s hs
-    exact mul_pos hs ha
-
 theorem tendsto_rescaled_radial_distance
     (hrad : IsRadialFamily z L gamma) {i j : ι}
     (hLi : 0 < L i) (hLj : 0 < L j)
@@ -48,7 +40,8 @@ theorem tendsto_rescaled_radial_distance
       (𝓝 (Real.sqrt (a ^ 2 + b ^ 2 - 2 * a * b * Real.cos (limitingRadialAngle L gamma i j)))) := by
   have harg : Tendsto (fun rho : ℝ => (rho * a, rho * b))
       (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ) ×ˢ 𝓝[>] (0 : ℝ)) :=
-    (tendsto_mul_nhdsGT_zero ha).prodMk (tendsto_mul_nhdsGT_zero hb)
+    (Real.Internal.tendsto_mul_right_nhdsGT_zero ha).prodMk
+      (Real.Internal.tendsto_mul_right_nhdsGT_zero hb)
   have hangle := (tendsto_limitingRadialAngle gamma hLi hLj hmono).comp harg
   have hmodel : Tendsto (fun rho : ℝ => Real.sqrt
       (a ^ 2 + b ^ 2 - 2 * a * b * Real.cos (radialComparisonAngle gamma i j (rho * a) (rho * b))))
@@ -58,8 +51,9 @@ theorem tendsto_rescaled_radial_distance
       (tendsto_const_nhds.sub ((Real.continuous_cos.continuousAt.tendsto.comp hangle).const_mul (2 * a * b)))
   apply hmodel.congr'
   filter_upwards [self_mem_nhdsWithin,
-    (tendsto_mul_nhdsGT_zero ha).eventually (Ioc_mem_nhdsGT hLi),
-    (tendsto_mul_nhdsGT_zero hb).eventually (Ioc_mem_nhdsGT hLj)] with rho hrho hsa htb
+    (Real.Internal.tendsto_mul_right_nhdsGT_zero ha).eventually (Ioc_mem_nhdsGT hLi),
+    (Real.Internal.tendsto_mul_right_nhdsGT_zero hb).eventually
+      (Ioc_mem_nhdsGT hLj)] with rho hrho hsa htb
   have hr : 0 < rho := hrho
   have hsides := radialComparisonAngle_sideInequalities hrad hsa htb
   have hc := cos_comparisonAngle hsa.1 htb.1 hsides.1 hsides.2
@@ -80,7 +74,8 @@ private theorem min_mul_div_le_of_comparisonAngle_le
     (hangle : comparisonAngle L L d ≤ comparisonAngle a b D) :
     min a b * (d / L) ≤ D := by
   have hcos := Real.cos_le_cos_of_nonneg_of_le_pi
-    (comparisonAngle_mem_Icc L L d).1 (comparisonAngle_mem_Icc a b D).2 hangle
+    (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc L L d).1
+      (Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc a b D).2 hangle
   rw [cos_comparisonAngle hL hL (by simpa using hd) hdL,
     cos_comparisonAngle ha hb hD hDab, comparisonCosine, comparisonCosine,
     div_le_div_iff₀ (by positivity : 0 < 2 * a * b) (by positivity : 0 < 2 * L * L)] at hcos

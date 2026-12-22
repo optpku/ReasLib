@@ -297,7 +297,7 @@ private lemma signed_numerator_div_natAbs
     have habs : |(q : ℝ)| = -(q : ℝ) := by
       simp [abs_of_neg hqreal_neg]
     have hnatAbs : (Int.natAbs q : ℝ) = -(q : ℝ) := by
-      simpa [habs] using (Nat.cast_natAbs (α := ℝ) q)
+      simp [habs]
     calc
       ((a * Int.sign q : ℤ) : ℝ) / (Int.natAbs q : ℝ)
           = (-(a : ℝ)) / (-(q : ℝ)) := by
@@ -309,7 +309,7 @@ private lemma signed_numerator_div_natAbs
     have habs : |(q : ℝ)| = (q : ℝ) := by
       simp [abs_of_pos hqreal_pos]
     have hnatAbs : (Int.natAbs q : ℝ) = (q : ℝ) := by
-      simpa [habs] using (Nat.cast_natAbs (α := ℝ) q)
+      simp [habs]
     simp [hsign, hnatAbs]
 
 /-- A real number is Diophantine if and only if it has some positive Diophantine exponent. -/
@@ -505,7 +505,7 @@ lemma exists_pos_rational_error_bound_of_denom_le
   calc
     (ε / 2) / (q : ℝ) ^ τ ≤ ε / 2 := hdiv_le
     _ ≤ dist x ((p : ℝ) / (q : ℝ)) := hdist
-    _ = |x - (p : ℝ) / (q : ℝ)| := by simpa [dist_eq]
+    _ = |x - (p : ℝ) / (q : ℝ)| := by simp [dist_eq]
 
 /-- For nonrational `x` and nonnegative exponent `τ`, failure of
 the fixed-exponent Diophantine lower bound implies `LiouvilleWith τ x`. -/

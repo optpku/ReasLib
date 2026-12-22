@@ -40,9 +40,6 @@ section MapImplementation
 
 variable {D : Type uD} [Bicategory.{wD, vD} D]
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /- Implementation boundary: applying a pseudofunctor to the structural arrow and comparison

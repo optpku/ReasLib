@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabProducer
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.ClosedIntervalDerivative
 
 noncomputable section
 open Bundle Set Filter Manifold
@@ -135,5 +136,21 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.MetricSmooth
   intro t _ x v w
   rw [SmoothRiemannianMetric.restrictOpen_inner,
     DifferentialGeometry.mfderiv_subtype_val_apply, DifferentialGeometry.mfderiv_subtype_val_apply]
+
+theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.hasDerivWithinAt_inner_Ici
+    {a s : ℝ} (G : P.IncomingSlab a s) {t : ℝ} (ht : t ∈ Ico a s)
+    (x : P.Carrier) (v w : TangentSpace ThreeModel x) :
+    HasDerivWithinAt (fun r => (G.flow.base.metric r).inner x v w)
+      (-2 * ricciTensor (G.flow.base.metric t) x v w) (Ici a) t := by
+  obtain ⟨c, htc, hcs⟩ := exists_between ht.2
+  have hac : a < c := ht.1.trans_lt htc
+  have h := metric_inner_hasDerivWithinAt_on_closed_interval G.flow G.equation hac
+    (fun r hr => ⟨hr.1, hr.2.trans_lt hcs⟩) (fun r hr => ⟨hr.1, hr.2.trans hcs⟩)
+    ⟨ht.1, htc.le⟩ x v w
+  have hmem : Icc a c ∈ 𝓝[Ici a] t :=
+    mem_of_superset (inter_mem_nhdsWithin (Ici a) (Iio_mem_nhds htc))
+      (fun r hr => ⟨hr.1, le_of_lt hr.2⟩)
+  simpa only [SolutionOn.ricciAt, SolutionFamily.ricciAt,
+    metricRicciAt_apply_eq_ricciTensor] using h.mono_of_mem_nhdsWithin hmem
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage

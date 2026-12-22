@@ -35,6 +35,22 @@ def chartCutoffSupport
     (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
+open DifferentialGeometry.Integral.Measure in
+lemma chartAtlasPOU_eq_zero_off_chartCutoffSupport
+    [T2Space M] [SigmaCompactSpace M] (α : M) (y : EuclN)
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
+    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
+    (chartAtlasPOU I M α : M → ℝ)
+      ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
+  obtain ⟨z, hz, rfl⟩ := hy
+  rw [ContinuousLinearEquiv.symm_apply_apply]
+  by_contra h
+  apply hy_off
+  have hs : (extChartAt I α).symm z ∈
+      tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
+    subset_tsupport _ h
+  exact ⟨z, ⟨_, hs, (extChartAt I α).right_inv hz⟩, rfl⟩
+
 lemma chartCutoffSupport_isCompact
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] (α : M) :
     IsCompact (chartCutoffSupport (I := I) (M := M) α) := by
@@ -101,7 +117,6 @@ lemma chartPushed_ae_zero_off [I.Boundaryless] [CompactSpace M] [T2Space M] [Sig
   · exact (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet.diff
       (chartCutoffSupport_isCompact (I := I) (M := M) α).measurableSet
   · exact fun y hy => chartPushed_eq_zero_off_chartCutoffSupport α u hy.1 hy.2
-
 
 end Chart
 end Sobolev

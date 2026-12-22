@@ -42,12 +42,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma firstOrderNormSq_eq_integral (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C : SmoothCcTensor g r s) :
-    ‖C‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (C.toSection x)
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_normSq_eq_integral (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (W : SmoothCcTensor g r s) :
+    ‖W‖ ^ 2 = ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (W.toSection x)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [SmoothCcTensor.norm_def (I := I) (M := M) C,
-    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s C]
+  rw [SmoothCcTensor.norm_def (I := I) (M := M) W,
+    tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g r s W]
 
 private lemma riemannianFiberNormSq_iteratedCovGrad_cometricCastG0_gridWindow_le
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -567,7 +567,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_all_orders_with
       _ hF_int hheadpt
     refine le_trans key ?_
     rw [MeasureTheory.integral_const_mul]
-    rw [← firstOrderNormSq_eq_integral (I := I) (M := M) g₀ 0 (2 + (i + 1))
+    rw [← Sobolev.lieFirstOrder_normSq_eq_integral (I := I) (M := M) g₀ 0 (2 + (i + 1))
       (iteratedCovGrad (I := I) g₀ 0 2 (i + 1) P)]
   · exact hleaf g₁ P hδ_le hδ htie hPball i
 

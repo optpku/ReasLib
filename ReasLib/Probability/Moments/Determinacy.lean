@@ -147,7 +147,7 @@ private theorem moment_even_eq_absMoment (η : Measure ℝ) (n : ℕ) :
   -- Proof comment: the even power of a real number is unchanged by inserting an absolute value.
   rw [moment, moment]
   congr with x
-  simpa [pow_mul] using congrArg (fun y : ℝ ↦ y ^ n) (sq_abs x)
+  simp [pow_mul]
 
 /-- The complex-valued integral of `x^n` is the complex cast of the
 `n`th raw moment. -/
@@ -160,7 +160,7 @@ private theorem complexIntegral_pow_eq_moment (η : Measure ℝ) (n : ℕ)
     refine Integrable.mono' hη_moment ?_ ?_
     · fun_prop
     · filter_upwards with x
-      simp [Real.norm_eq_abs, abs_pow]
+      simp [Real.norm_eq_abs]
   calc
     ∫ x, (x : ℂ) ^ n ∂η = ∫ x, ((x ^ n : ℝ) : ℂ) ∂η := by
       simp
@@ -406,7 +406,7 @@ private theorem lintegral_cosh_lt_top_of_sameMoments
       refine Finset.sum_congr rfl ?_
       intro k hk
       have habs : |x| ^ (2 * k) = x ^ (2 * k) := by
-        simpa [pow_mul] using congrArg (fun y : ℝ ↦ y ^ k) (sq_abs x)
+        simp [pow_mul]
       have hfac : (((2 * k).factorial : ℕ) : ℝ) ≠ 0 := by positivity
       rw [habs, mul_pow]
       field_simp [hfac]
@@ -483,7 +483,7 @@ private theorem lintegral_cosh_lt_top_of_sameMoments
         refine Finset.sum_congr rfl ?_
         intro k hk
         have habs : |x| ^ (2 * k) = x ^ (2 * k) := by
-          simpa [pow_mul] using congrArg (fun y : ℝ ↦ y ^ k) (sq_abs x)
+          simp [pow_mul]
         have hfac : (((2 * k).factorial : ℕ) : ℝ) ≠ 0 := by positivity
         rw [habs, mul_pow]
         field_simp [hfac]
@@ -601,10 +601,10 @@ private theorem charFun_eqOn_Ioo_of_sameMoments_and_integrableExpAbs
   by_cases hh0 : h = 0
   · -- Proof comment: both characteristic functions take the value `1` at the origin.
     have hμ_zero : charFun μ 0 = 1 := by
-      simpa using (MeasureTheory.charFun_zero μ)
+      simp
     have hν_zero : charFun ν 0 = 1 := by
-      simpa using (MeasureTheory.charFun_zero ν)
-    simpa [hh0] using hμ_zero.trans hν_zero.symm
+      simp
+    simp [hh0]
   have hμ_exp_h : Integrable (fun x : ℝ ↦ Real.exp |h * x|) μ :=
     integrableExpAbs_of_mem_Ioo μ ht hh hμ_exp
   have hν_exp_h : Integrable (fun x : ℝ ↦ Real.exp |h * x|) ν :=

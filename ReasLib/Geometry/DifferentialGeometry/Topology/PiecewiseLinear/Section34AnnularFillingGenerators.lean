@@ -84,7 +84,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
 
-
 theorem section34_annular_filling_carries_generators
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
@@ -113,7 +112,7 @@ theorem section34_annular_filling_carries_generators
   have himage : IsPathConnected (u '' R.space) :=
     hpath.image' (hu.continuousOn.mono hRP)
   have hgen := piercing_generators_of_essential_second hprep hpack e hi hess
-  have hne := hF.ends_nonempty.1
+  have hne := hF.boundaries_nonempty.1
   have hRS := hRT.trans
     ((section34_inner_tube_subset_interior_outer hprep hpack e).trans interior_subset)
   refine ⟨hgen.2.1.mono_of_isPathConnected hne hJR hRT himage,

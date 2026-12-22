@@ -1472,7 +1472,7 @@ theorem exists_partner_config [SigmaCompactSpace M] (h5 : 5 ≤ n)
 
 end Isolation
 
-theorem partner_target (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryless]
+theorem _root_.DifferentialGeometry.Topology.exists_index_one_partner (I : ModelWithCorners ℝ (Fin n → ℝ) H) [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [DecidableEq M] (h5 : 5 ≤ n)
     {f : M → ℝ} {a b : ℝ} (hf : MorseStrip I f a b) (hsi : isSelfIndexing I f a b)
     (hidx : ∀ x, f x ∈ Ioo a b → DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x → 0 < morseIndex I f x ∧ morseIndex I f x < n)

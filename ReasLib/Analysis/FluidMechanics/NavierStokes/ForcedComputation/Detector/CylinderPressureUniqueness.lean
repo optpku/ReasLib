@@ -18,7 +18,7 @@ open scoped ENNReal
 theorem cylinderMeasure_univ : cylinderMeasure univ = ∞ := by
   unfold cylinderMeasure
   rw [← univ_prod_univ, Measure.prod_prod,
-    (measure_univ : verticalPeriodMeasure univ = 1), mul_one]
+    (measure_univ : MeasureTheory.volumeUnitInterval univ = 1), mul_one]
   exact measure_univ_of_isAddLeftInvariant (volume : Measure Plane)
 
 theorem cylinder_classical_pressure_unique {ν : ℝ} {f u v : Velocity} {p : Pressure}

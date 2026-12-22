@@ -35,12 +35,6 @@ class IsGorenstein {S : Scheme.{u}} (X : AlgebraicSpace S) : Prop where
 
 namespace IsGorenstein
 
-/-- A Gorenstein algebraic space admits a representable étale locally-surjective
-atlas from a Gorenstein scheme. -/
-theorem spec {S : Scheme.{u}} (X : AlgebraicSpace S) [IsGorenstein X] :
-    existsSurjectiveEtale (Scheme.Gorenstein : ObjectProperty Scheme.{u}) X :=
-  IsGorenstein.exists_gorenstein_etaleCover
-
 /-- A representable étale locally-surjective atlas from a Gorenstein scheme
 witnesses that the algebraic space is Gorenstein. -/
 theorem of {S : Scheme.{u}} {X : AlgebraicSpace S}

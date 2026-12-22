@@ -57,7 +57,7 @@ open Geometry.Curvature CheegerGromovCompactness
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -272,7 +272,7 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman
 
 universe u
 
-private local instance sphereThreeDim : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem exists_common_cylindrical_reset
     {δ : ℕ → ℝ} (hδ : ∀ n, 0 < δ n) (hδlim : Tendsto δ atTop (𝓝 0))

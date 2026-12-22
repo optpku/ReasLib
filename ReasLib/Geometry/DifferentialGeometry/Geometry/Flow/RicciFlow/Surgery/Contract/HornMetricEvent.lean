@@ -409,9 +409,9 @@ theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit_with_recenter_dat
           riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
       ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
       ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-        ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
+        ((d b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * δ) (m + 4),
       ∃ hmap : ∀ b : Bidx, (dCap b).map =
-        (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        (d b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
         E.outputMetric = finiteFullPreparedMetric ThreeModel
@@ -419,7 +419,7 @@ theorem exists_uniform_horn_cut_metricCutCapEvent_volume_debit_with_recenter_dat
           D.slab.terminalRegularOpen D.terminal.metric R hRet c hc x₀ (fun _ => m + 6) d
           (fun _ => rfl) hrec dCap hmap hside w ∧
         (∀ b : Bidx, |metricScalarAt D.terminal.metric
-          ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          ((d b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤ c * δ) ∧
         (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
         ∀ q ∈ E.capRegion, Q / 4 ≤ metricScalarAt E.outputMetric q := by
@@ -656,9 +656,9 @@ abbrev TerminalCorePresentation.HasHornCutEvent {D : OneStepIncoming.{u}} {ε Λ
                 riemannianVolumeMeasure ThreeModel D.slab.terminalRegularOpen D.terminal.metric Kvol) ∧
             ∃ hrec : ∀ _ : Bidx, (c * δ)⁻¹ + 1 ≤ (δ)⁻¹,
             ∃ dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-              ((d b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * δ) (m + 4),
+              ((d b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * δ) (m + 4),
             ∃ hmap : ∀ b : Bidx, (dCap b).map =
-              (d b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+              (d b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
             ∃ hside : ∀ b : Bidx, (dCap b).retainedSide = true,
             ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (dCap b) A hA Dcap m accuracy,
               E.outputMetric = finiteFullPreparedMetric ThreeModel

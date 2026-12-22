@@ -69,13 +69,6 @@ class HasProperSupportOver {X S : Scheme.{u}} (f : X ⟶ S) (ℱ : X.Modules) : 
     ClosedSubset.IsProperOver f
       (⟨moduleSupport ℱ, isClosed_moduleSupport⟩ : TopologicalSpace.Closeds X)
 
-/-- Proper support gives properness of the reduced closed subscheme on the module support. -/
-theorem HasProperSupportOver.isProper
-    {X S : Scheme.{u}} {f : X ⟶ S} {ℱ : X.Modules} [h : HasProperSupportOver f ℱ] :
-    ClosedSubset.IsProperOver f
-      (⟨moduleSupport ℱ, h.isClosed_moduleSupport⟩ : TopologicalSpace.Closeds X) :=
-  h.isProper_moduleSupport
-
 /-- Having proper support is equivalent to closedness of the support together with properness of
 its reduced closed subscheme over the base. -/
 theorem hasProperSupportOver_iff
@@ -115,10 +108,10 @@ private theorem moduleSupport_subset_of_mono
     SheafOfModules.toSheaf.{u} X.ringCatSheaf ⋙
     ((sheafToPresheaf (Opens.grothendieckTopology X.toTopCat) AddCommGrpCat.{u}) ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)
-  haveI : PreservesFiniteLimits T := properSupport_stalk_preservesFiniteLimits X x
+  have : PreservesFiniteLimits T := properSupport_stalk_preservesFiniteLimits X x
   change ¬ IsZero (T.obj ℱ) at hx
   change ¬ IsZero (T.obj 𝒢)
-  haveI : Mono (T.map i) := Functor.map_mono T i
+  have : Mono (T.map i) := Functor.map_mono T i
   exact fun h ↦ hx (IsZero.of_mono (T.map i) h)
 
 end AlgebraicGeometry.Scheme.Modules

@@ -69,18 +69,4 @@ class IsAlternatingMinimizationCompositeStep
       Set.univ
       (xNext i)
 
-namespace IsAlternatingMinimizationCompositeStep
-
-variable {f : ((i : Fin p) → Ei i) → EReal}
-variable {g : (i : Fin p) → Ei i → EReal}
-variable {xk xNext : (i : Fin p) → Ei i}
-
-/-- A composite alternating-minimization step carries its inherited composite-model assumptions. -/
-theorem instIsAlternatingMinimizationCompositeModel
-    (h : IsAlternatingMinimizationCompositeStep f g xk xNext) :
-    IsAlternatingMinimizationCompositeModel f g :=
-  h.toIsAlternatingMinimizationCompositeModel
-
-end IsAlternatingMinimizationCompositeStep
-
 end

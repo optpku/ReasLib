@@ -122,7 +122,7 @@ instance (priority := 100) finite
     (f : R →+* S) (M : ModuleCat.{w} R) [Module.Finite R M] :
     Module.Finite S ((ModuleCat.extendScalars.{u, v, w} f).obj M) := by
   -- Local instance justification (defeq pin): extension of scalars is indexed by this homomorphism.
-  letI := f.toAlgebra
+  let := f.toAlgebra
   change Module.Finite S (S ⊗[R] M)
   infer_instance
 
@@ -133,7 +133,7 @@ instance (priority := 100) free
     (f : R →+* S) (M : ModuleCat.{w} R) [Module.Free R M] :
     Module.Free S ((ModuleCat.extendScalars.{u, v, w} f).obj M) := by
   -- Local instance justification (defeq pin): extension of scalars is indexed by this homomorphism.
-  letI := f.toAlgebra
+  let := f.toAlgebra
   change Module.Free S (S ⊗[R] M)
   infer_instance
 

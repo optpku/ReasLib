@@ -39,13 +39,9 @@ namespace AlgebraicGeometry.Scheme.CoherentFormalModules
 
 namespace FormalLineBundleCounterexample
 
-/-- The polynomial coefficient ring in the two affine coordinates. -/
-abbrev CoefficientRing (k : Type u) [CommRing k] :=
-  MvPolynomial (Fin 2) k
-
 /-- The formal power-series ring `k[x, y][[t]]`. -/
 abbrev PowerSeriesRing (k : Type u) [CommRing k] :=
-  PowerSeries (CoefficientRing k)
+  PowerSeries (MvPolynomial (Fin 2) k)
 
 /-- The first affine coordinate in `k[x, y][[t]]`. -/
 def x (k : Type u) [CommRing k] : PowerSeriesRing k :=
@@ -73,7 +69,7 @@ abbrev OverlapQuotient (k : Type u) [CommRing k] (n : ℕ) :=
 
 /-- The finite truncation of `1 + t/(xy) + ∑ aᵢ tⁱ/(xy)^φ(i)` in the overlap quotient. -/
 def transition (k : Type u) [Field k]
-    (coefficients : ℕ → CoefficientRing k) (exponents : ℕ → ℕ) (n : ℕ) :
+    (coefficients : ℕ → (MvPolynomial (Fin 2) k)) (exponents : ℕ → ℕ) (n : ℕ) :
     OverlapQuotient k n :=
   let parameter := algebraMap (PowerSeriesRing k) (OverlapQuotient k n) (t k)
   let inverse := Ideal.Quotient.mk (Localization.Away.powerIdeal (x k * y k) (t k) n)
@@ -86,7 +82,7 @@ def transition (k : Type u) [Field k]
 
 /-- The finite geometric series giving the inverse of the truncated overlap transition. -/
 def transitionInverse (k : Type u) [Field k]
-    (coefficients : ℕ → CoefficientRing k) (exponents : ℕ → ℕ) (n : ℕ) :
+    (coefficients : ℕ → (MvPolynomial (Fin 2) k)) (exponents : ℕ → ℕ) (n : ℕ) :
     OverlapQuotient k n :=
   ∑ index ∈ Finset.range n, (1 - transition k coefficients exponents n) ^ index
 

@@ -16,9 +16,6 @@ namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)] [NeZero n]
 
-theorem finite_deckGroup (D : RoundSphereQuotient E n) : Finite D.Γ :=
-  inferInstance
-
 theorem subsingleton_deckGroup_iff_injective_proj (D : RoundSphereQuotient E n) :
     Subsingleton D.Γ ↔ Function.Injective D.proj := by
   constructor

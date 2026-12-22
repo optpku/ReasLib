@@ -24,12 +24,6 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem isCompact_of_isTopologicalSolidTorus
-    {S : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsTopologicalSolidTorus S) : IsCompact S := by
-  obtain ⟨φ⟩ := hS
-  have : CompactSpace S := φ.symm.compactSpace
-  exact isCompact_iff_compactSpace.mpr inferInstance
-
 private theorem isConnected_of_isTopologicalSolidTorus
     {S : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsTopologicalSolidTorus S) : IsConnected S := by
   obtain ⟨φ⟩ := hS
@@ -62,10 +56,10 @@ theorem subset_interior_of_nested_tori
   have hRpoly : IsPolyhedron R.space := isPolyhedron_space R
   have hRcomp : IsCompact R.space := hRpoly.isCompact
   have hRclosed : IsClosed R.space := hRpoly.isClosed
-  have hS₁comp : IsCompact S₁ := isCompact_of_isTopologicalSolidTorus hS₁
+  have hS₁comp : IsCompact S₁ := IsTopologicalSolidTorus.isCompact hS₁
   have hS₁closed : IsClosed S₁ := hS₁comp.isClosed
   have hS₁conn : IsConnected S₁ := isConnected_of_isTopologicalSolidTorus hS₁
-  have hS₂comp : IsCompact S₂ := isCompact_of_isTopologicalSolidTorus hS₂
+  have hS₂comp : IsCompact S₂ := IsTopologicalSolidTorus.isCompact hS₂
   have hS₂closed : IsClosed S₂ := hS₂comp.isClosed
   have hdisj : Disjoint (interior R.space) R.spaceᶜ :=
     disjoint_compl_right.mono interior_subset subset_rfl
@@ -251,8 +245,8 @@ theorem not_nullhomotopic_inclusion_of_nested_tori
     ¬ (⟨Set.inclusion (h₁₂.trans interior_subset), continuous_inclusion _⟩ :
       C(S₁, S₂)).Nullhomotopic := by
   intro hnull
-  have hclosed₁ : IsClosed S₁ := (isCompact_of_isTopologicalSolidTorus hS₁).isClosed
-  have hclosed₂ : IsClosed S₂ := (isCompact_of_isTopologicalSolidTorus hS₂).isClosed
+  have hclosed₁ : IsClosed S₁ := (IsTopologicalSolidTorus.isCompact hS₁).isClosed
+  have hclosed₂ : IsClosed S₂ := (IsTopologicalSolidTorus.isCompact hS₂).isClosed
   let i₁₂ : C(S₁, S₂) :=
     ⟨Set.inclusion (h₁₂.trans interior_subset), continuous_inclusion _⟩
   obtain ⟨eShell, heShell⟩ :=

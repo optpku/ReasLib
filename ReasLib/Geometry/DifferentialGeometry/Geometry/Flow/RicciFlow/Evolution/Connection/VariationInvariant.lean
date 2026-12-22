@@ -36,8 +36,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
 
-
-
 def nablaRicci
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (s : Real) (y : M) :
@@ -59,11 +57,9 @@ theorem nablaRicTraceAt_nablaRicci
   intro A B C
   exact h A B C
 
-
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M] in
-private theorem exists_metricOrthonormalBasis
+protected theorem Internal.exists_metricOrthonormalBasis
     (g : SmoothRiemannianMetric I M) (y : M) :
     ∃ b : Module.Basis (Fin (Module.finrank Real (TangentSpace I y))) Real
         (TangentSpace I y),
@@ -81,8 +77,7 @@ private theorem exists_metricOrthonormalBasis
   have hinner : Inner.inner Real (ob i) (ob j) = Dat.inner (ob i) (ob j) :=
     MetricFiberData.toCore_inner Dat (ob i) (ob j)
   change g.inner y (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g y) (ob.toBasis i) (ob.toBasis j)]
+  rw [← (tangentMetricData (I := I) g y).realizes_inner (ob.toBasis i) (ob.toBasis j)]
   change Dat.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
   exact ob.inner_eq_ite i j
@@ -173,7 +168,7 @@ theorem nablaRicciNormBoundOn_nablaRicci
       (Real.sqrt ((Module.finrank Real E : Real) ^ 5)) (nablaRicci (I := I) S) := by
   classical
   intro s _ y
-  obtain ⟨b, hON⟩ := exists_metricOrthonormalBasis (I := I) (S.base.metric s) y
+  obtain ⟨b, hON⟩ := Internal.exists_metricOrthonormalBasis (I := I) (S.base.metric s) y
   have hinv := metricInverseInBasis_identity_of_orthonormal (I := I) (S.base.metric s) b hON
   have htrace := nablaRicTraceAt_nablaRicci (I := I) S s b
     (identityInvMetric
@@ -195,18 +190,16 @@ theorem nablaRicciNormBoundOn_nablaRicci
           Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y) :=
         Real.sqrt_mul (by positivity) _
 
-
-
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
+protected theorem Internal.vec3_update_zero {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 0 z = vec3 (I := I) z q r := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem vec3_update_two {y : M} (p q r z : TangentSpace I y) :
+protected theorem Internal.vec3_update_two {y : M} (p q r z : TangentSpace I y) :
     Function.update (vec3 (I := I) p q r) 2 z = vec3 (I := I) p q z := by
   funext a
   fin_cases a <;> simp [vec3, Function.update]
@@ -222,7 +215,7 @@ def koszulRicciCovector {y : M}
     have h1 := NRy.map_update_add (vec3 (I := I) u w a) 2 a b
     have h2 := NRy.map_update_add (vec3 (I := I) w u a) 2 a b
     have h3 := NRy.map_update_add (vec3 (I := I) a u w) 0 a b
-    simp only [vec3_update_two, vec3_update_zero] at h1 h2 h3
+    simp only [Internal.vec3_update_two, Internal.vec3_update_zero] at h1 h2 h3
     rw [h1, h2, h3]
     ring
   map_smul' := by
@@ -230,7 +223,7 @@ def koszulRicciCovector {y : M}
     have h1 := NRy.map_update_smul (vec3 (I := I) u w a) 2 c a
     have h2 := NRy.map_update_smul (vec3 (I := I) w u a) 2 c a
     have h3 := NRy.map_update_smul (vec3 (I := I) a u w) 0 c a
-    simp only [vec3_update_two, vec3_update_zero] at h1 h2 h3
+    simp only [Internal.vec3_update_two, Internal.vec3_update_zero] at h1 h2 h3
     rw [h1, h2, h3]
     simp only [RingHom.id_apply, smul_eq_mul]
     ring
@@ -261,8 +254,6 @@ theorem connectionVariationKoszulOn_connectionVariationSpeed
   exact inner_metricSharp (I := I) (S.base.metric s) y
     (koszulRicciCovector (I := I) (nablaRicci (I := I) S s y) u w) v
 
-
-
 def ConnectionDifferenceTimeDerivativeOn
     {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
@@ -286,7 +277,7 @@ private theorem connectionDifference_metric_zero_self
         (LeviCivita (I := I) (S.base.metric 0)) x u w = 0 := by
   simp only [← DifferentialGeometry.PDE.DeTurck.connectionDifference_eq_difference_leviCivita,
     DifferentialGeometry.PDE.DeTurck.connectionDifference_self,
-    Pi.zero_apply, ContinuousLinearMap.zero_apply]
+    Pi.zero_apply, zero_apply]
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I 1 M]
   [SigmaCompactSpace M] in

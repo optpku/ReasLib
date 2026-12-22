@@ -383,7 +383,6 @@ private theorem continuousOn_unit_strip_of_subdivision
       simpa only [Nat.cast_add, Nat.cast_one] using hc
   simpa only [div_self hNpos.ne'] using hchain N le_rfl
 
-
 private theorem continuousOn_flatPolygon_jets_of_grid
     {K F : Type*} [TopologicalSpace K] [TopologicalSpace F]
     {N : ℕ} (hN : 0 < N)
@@ -422,7 +421,7 @@ theorem continuous_flatPolygon_jets_of_shortSegment [I.Boundaryless]
         (fun t : ℝ => e.map (flatPolygon g P N (v k) (t : Surgery.Topology.Circle))) 1 := by
       intro t
       exact congrArg e.map (flatPolygon_add_one g P N (v k) t)
-    exact DifferentialGeometry.Topology.periodic_iteratedDeriv hp j t
+    exact Function.Periodic.iteratedDeriv hp j t
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Families
 

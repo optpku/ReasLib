@@ -89,8 +89,8 @@ include hy
   mem_sup_right (by grw [← le_iSup₂]; tauto)
 
 lemma E_mem_filtration (h : ε a = ε b) : ρ.E a b y ∈ ρ.filtration ε x s := by
-  induction s generalizing y; grind [filtration, mem_sInf]; apply mem_comap.1 (le_def.1 (sup_le _
-    (iSup₂_le _)) hy) <;> simp [le_def, ρ.apply_apply_eq_swap_add_bracket (single a b _),
+  induction s generalizing y; grind [filtration, mem_sInf]; apply mem_comap.1 (IsConcreteLE.le_iff.1 (sup_le _
+    (iSup₂_le _)) hy) <;> simp [IsConcreteLE.le_iff, ρ.apply_apply_eq_swap_add_bracket (single a b _),
     map_single_mul_single] <;> aesop
 
 omit hy

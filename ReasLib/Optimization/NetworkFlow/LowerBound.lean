@@ -166,11 +166,11 @@ theorem sourceCapacity_sub_sinkCapacity
 theorem incoming_node
     (tail head : A → V) (f : Arc tail head → ℝ) (v : V)
     (hv : v ∈ incidentVertexSupport tail head) :
-    NetworkFlow.incoming (LowerBound.head tail head) f (Vertex.node v) =
-      NetworkFlow.incoming head (fun a ↦ f (originalArc a)) v + f (sourceArc ⟨v, hv⟩) := by
+    NetworkFlow.flowAt (LowerBound.head tail head) f (Vertex.node v) =
+      NetworkFlow.flowAt head (fun a ↦ f (originalArc a)) v + f (sourceArc ⟨v, hv⟩) := by
   classical
   -- Split the auxiliary arc type; only original arcs and the unique source arc enter `node v`.
-  simpa [incoming_def, incomingArcs, Finset.sum_filter, Fintype.sum_sum_type, LowerBound.head,
+  simpa [flowAt_def, arcsAt, Finset.sum_filter, Fintype.sum_sum_type, LowerBound.head,
     originalArc, sourceArc, eq_comm] using
     (sumIteSubtypeValue (incidentVertexSupport tail head) v hv
       (fun w ↦ f (sourceArc w))).symm
@@ -179,11 +179,11 @@ theorem incoming_node
 theorem outgoing_node
     (tail head : A → V) (f : Arc tail head → ℝ) (v : V)
     (hv : v ∈ incidentVertexSupport tail head) :
-    NetworkFlow.outgoing (LowerBound.tail tail head) f (Vertex.node v) =
-      NetworkFlow.outgoing tail (fun a ↦ f (originalArc a)) v + f (sinkArc ⟨v, hv⟩) := by
+    NetworkFlow.flowAt (LowerBound.tail tail head) f (Vertex.node v) =
+      NetworkFlow.flowAt tail (fun a ↦ f (originalArc a)) v + f (sinkArc ⟨v, hv⟩) := by
   classical
   -- Split the auxiliary arc type; only original arcs and the unique sink arc leave `node v`.
-  simpa [outgoing_def, outgoingArcs, Finset.sum_filter, Fintype.sum_sum_type, LowerBound.tail,
+  simpa [flowAt_def, arcsAt, Finset.sum_filter, Fintype.sum_sum_type, LowerBound.tail,
     originalArc, sinkArc, eq_comm] using
     (sumIteSubtypeValue (incidentVertexSupport tail head) v hv
       (fun w ↦ f (sinkArc w))).symm
@@ -270,8 +270,7 @@ theorem cutCapacity_eq
             ∑ v ∈ (incidentVertexSupport tail head).attach,
               if Vertex.node v.1 ∈ S then sinkCapacity tail head lower v else 0) := by
       rw [cutCapacity, outgoingCutArcs, Finset.sum_filter, Finset.sum_filter]
-      simp [Fintype.sum_sum_type, LowerBound.tail, LowerBound.head, capacity, hsource, hsink,
-        ite_not]
+      simp [Fintype.sum_sum_type, LowerBound.tail, LowerBound.head, capacity, hsource, hsink]
       refine congrArg₂ (fun x y : ℝ ↦ x + y) ?_ ?_
       · refine Finset.sum_congr rfl ?_
         intro a ha

@@ -38,7 +38,7 @@ universe uC uD uS uT vC vD vS vT
 namespace CategoryTheory
 
 open Limits
-open scoped Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace Functor.Pushforward
 

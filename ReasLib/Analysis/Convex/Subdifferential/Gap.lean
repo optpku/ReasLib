@@ -46,7 +46,7 @@ lemma objectiveGap_le_subgradientNorm_mul_dist
     (mem_subdifferentialAt_iff f z ξ).1 hξ y
   have h_eval :
       ξ (y - z) = -ξ (z - y) := by
-    simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+    simp [sub_eq_add_neg]
   have h_opnorm :
       ξ (z - y) ≤ ‖ξ‖ * ‖z - y‖ := by
     exact le_trans (le_abs_self _) (by

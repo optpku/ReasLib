@@ -56,11 +56,11 @@ private theorem diskMapPartial_smul (U : ℂ → Q) (z : ℂ) (w : ℂ) (a : ℝ
   exact map_smul (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U z) a w
 
 omit [FiniteDimensional ℝ E] in
-private theorem inner_smul_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
-    (v : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
-    g.inner p (a • v) (a • v) = a ^ 2 * g.inner p v v := by
+theorem inner_smul_self_sq (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q) (p : Q)
+    (T : TangentSpace 𝓘(ℝ, E) p) (a : ℝ) :
+    g.inner p (a • T) (a • T) = a ^ 2 * g.inner p T T := by
   rw [map_smul (g.inner p), smul_apply, smul_eq_mul,
-    map_smul (g.inner p v), smul_eq_mul]
+    map_smul (g.inner p T), smul_eq_mul]
   ring
 
 omit [FiniteDimensional ℝ E] in
@@ -95,7 +95,7 @@ theorem SmoothDisk.boundarySpeed_eq_diskMapConformalCoefficient
       (2 * Real.pi : ℝ) • diskMapPartial (M := Q) U z (Complex.I * (z : ℂ)) :=
     diskMapPartial_smul (E := E) U z _ _
   rw [hpoint, hd ((2 * Real.pi : ℝ) • (Complex.I * (z : ℂ))), hsmul,
-    inner_smul_sq g (U z) (diskMapPartial (M := Q) U z (Complex.I * (z : ℂ))) (2 * Real.pi),
+    inner_smul_self_sq g (U z) (diskMapPartial (M := Q) U z (Complex.I * (z : ℂ))) (2 * Real.pi),
     hinner, hz]
   rw [Real.sqrt_mul (by positivity : (0 : ℝ) ≤ (2 * Real.pi) ^ 2),
     Real.sqrt_sq (by positivity : (0 : ℝ) ≤ 2 * Real.pi)]

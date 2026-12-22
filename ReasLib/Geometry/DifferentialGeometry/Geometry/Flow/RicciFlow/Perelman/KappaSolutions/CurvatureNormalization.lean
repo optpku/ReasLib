@@ -23,11 +23,9 @@ open scoped _root_.Manifold ContDiff BigOperators
 
 universe u uE uH
 
-
 theorem parabolicTime_nonpos {t0 Q s : ℝ} (ht0 : t0 ≤ 0) (hQ : 0 < Q)
     (hs : s ≤ 0) : parabolicTime t0 Q s ≤ 0 :=
   add_nonpos ht0 (div_nonpos_of_nonpos_of_nonneg hs hQ.le)
-
 
 theorem parabolicTime_neg {t0 Q s : ℝ} (ht0 : t0 ≤ 0) (hQ : 0 < Q)
     (hs : s < 0) : parabolicTime t0 Q s < 0 :=
@@ -40,19 +38,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-
 def curvatureNormalizedSolution (S : SolutionOn (I := I) (M := M) D)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
     SolutionOn (I := I) (M := M) ancientTimeInterval :=
   (parabolicSolution S t0 Q hQ ht0).timeRestrict ancientTimeInterval
-
 
 theorem curvatureNormalizedSolution_metric
     (S : SolutionOn (I := I) (M := M) D)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
     (curvatureNormalizedSolution S t0 Q hQ ht0).base.metric =
       rescaledMetric S t0 Q hQ := rfl
-
 
 theorem curvatureNormalizedSolution_edist
     (S : SolutionOn (I := I) (M := M) D)
@@ -66,14 +61,12 @@ theorem curvatureNormalizedSolution_edist
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M]
 
-
 theorem curvatureNormalizedSolution_scalar
     (S : SolutionOn (I := I) (M := M) D)
     (t0 Q : ℝ) (hQ : 0 < Q) (ht0 : t0 ∈ D.carrier) :
     (curvatureNormalizedSolution S t0 Q hQ ht0).scalar =
       fun s x => Q⁻¹ * S.scalar (parabolicTime t0 Q s) x :=
   parabolicSolution_scalar S t0 Q hQ ht0
-
 
 theorem curvatureNormalizedSolution_scalar_base
     (S : SolutionOn (I := I) (M := M) D)
@@ -86,7 +79,6 @@ theorem curvatureNormalizedSolution_scalar_base
   exact inv_mul_cancel₀ hQ.ne'
 
 variable [T2Space M]
-
 
 theorem isSolutionOn_curvatureNormalizedSolution
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -103,7 +95,6 @@ theorem isSolutionOn_curvatureNormalizedSolution
     change parabolicTime t0 Q s ∈ D.regular
     rw [hreg]
     exact parabolicTime_neg ht0le hQ hs
-
 
 theorem curvatureNormalizedSolution_rmNormSq
     (S : SolutionOn (I := I) (M := M) D)
@@ -179,13 +170,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance normalizationTopology : TopologicalSpace F.M := F.topology
-local instance normalizationCharted : ChartedSpace H F.M := F.charted
-local instance normalizationSmooth : IsManifold I ∞ F.M := F.smooth
-local instance normalizationC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance normalizationSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance normalizationT2 : T2Space F.M := F.t2
-local instance normalizationTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 def curvatureNormalizedFlow
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -202,7 +192,6 @@ def curvatureNormalizedFlow
   S := curvatureNormalizedSolution F.S t0 Q hQ ht0
   isSolution := isSolutionOn_curvatureNormalizedSolution
     F.S F.isSolution hcar hreg t0 Q hQ ht0
-
 
 theorem curvatureNormalizedFlow_scalar_base
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -226,7 +215,6 @@ theorem curvatureNormalizedFlow_nonnegativeCurvatureOperator
   rw [parabolicSolution_rm04]
   simpa only [Finset.mul_sum, Tensor0SSpace.smul_apply, smul_eq_mul, mul_assoc,
     mul_left_comm, mul_comm] using h
-
 
 theorem curvatureNormalizedFlow_scalarBounded
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -326,8 +314,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] normalizationTopology normalizationCharted normalizationSmooth
-  normalizationC1 normalizationSigmaCompact normalizationT2 normalizationTangentT2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 theorem isAncientKappaSolution_curvatureNormalizedFlow_of_scalar_ne_zero
     {kappa : ℝ} (hF : IsAncientKappaSolution (I := I) kappa F)

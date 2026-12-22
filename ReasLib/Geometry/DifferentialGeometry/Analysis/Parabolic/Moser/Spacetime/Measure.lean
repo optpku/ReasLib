@@ -287,7 +287,7 @@ theorem localizedSpacetimeRpowNorm_mono
         Set.univ ≤ 1) :
     localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u p a b ≤
       localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u q a b := by
-  exact DifferentialGeometry.Integral.integral_rpow_root_mono_of_measure_le_one
+  exact MeasureTheory.Holder.integral_rpow_root_mono_of_measure_le_one
     hp hpq (ae_of_all _ fun z => (hpos z.1 z.2).le)
       (integrable_localizedSpacetimeRpow_of_continuous_pos
         (I := I) (M := M) cutoff u hu hpos q a b) hmass
@@ -307,7 +307,7 @@ theorem localizedSpacetimeRpowNorm_le_interpolation
         localizedSpacetimeRpowNorm (I := I) (M := M) cutoff u r a b ^
           ((1 - theta) * r / q) := by
   unfold localizedSpacetimeRpowNorm localizedSpacetimeRpowMoment
-  exact DifferentialGeometry.Integral.integral_rpow_root_le_interpolation
+  exact MeasureTheory.Holder.integral_rpow_root_le_interpolation
     hp hq hr htheta htheta_one hq_eq
       (integrable_localizedSpacetimeRpow_of_continuous_pos
         (I := I) (M := M) cutoff u hu hpos p a b)

@@ -21,11 +21,10 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
+open private
+  ObservedHistory.activeStage_eq_of_time_mem
   ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
+  BackwardPointTrace.apply_point_eq_of_stage_eq from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Trace.Distortion
 
 namespace RetainedCoreHistory
@@ -542,7 +541,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hr.le
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   obtain ⟨x, hxn', hxeq⟩ :=
-    RetainedCoreHistory.exists_window_point_of_edist_le H records hcan hacc j b hsM hDstar
+    RetainedCoreHistory.Internal.exists_window_point_of_edist_le H records hcan hacc j b hsM hDstar
       hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
       (mul_nonneg (Real.exp_pos _).le hr.le) hwin'
   have hzxc : As.point j.succ le_rfl hlj = ((records j).static b).window xz := hzc.trans hxz.symm

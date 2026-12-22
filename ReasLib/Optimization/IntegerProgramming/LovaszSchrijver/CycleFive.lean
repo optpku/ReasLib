@@ -67,17 +67,6 @@ private noncomputable def cycleFiveThetaWitnessVectors : Option (Fin 5) → Eucl
             Matrix.pentagonVectors i 1] :
           Fin 3 → ℝ)
 
-/-- The normalized adjacent cosine value at multiplier `1`. -/
-private lemma cycleFiveCosMulOne :
-    Real.cos (4 * Real.pi / 5) = (-Real.sqrt 5 + -1) / 4 := by
-  simpa [neg_add_rev] using Real.cos_four_pi_div_five
-
-/-- The normalized adjacent cosine value at multiplier `4`. -/
-private lemma cycleFiveCosMulFour :
-    Real.cos (4 * Real.pi / 5 * 4) = (-Real.sqrt 5 + -1) / 4 := by
-  rw [show 4 * Real.pi / 5 * 4 = 16 * Real.pi / 5 by ring]
-  simpa [neg_add_rev] using Real.cos_sixteen_pi_div_five
-
 /-- Adjacent pentagon vectors have inner product
 `-(1 + Real.sqrt 5) / 4`. -/
 private lemma cycleFivePentagonAdjInner {i j : Fin 5} (h : (cycleGraph 5).Adj i j) :

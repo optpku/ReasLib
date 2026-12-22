@@ -63,7 +63,7 @@ private lemma nonnegativeOrthant_displacement_inner_nonpos_iff
       change 0 ≤ x j - EuclideanSpace.single i (x i) j
       by_cases hji : j = i
       · subst j
-        simp [PiLp.single_apply]
+        simp
       · simpa [PiLp.single_apply, hji] using hx j
     have hmul : 0 ≤ x i * y i := by
       apply neg_nonpos.mp
@@ -118,7 +118,7 @@ private lemma nonpositiveOrthant_displacement_inner_nonpos_iff
       change x j - EuclideanSpace.single i (x i) j ≤ 0
       by_cases hji : j = i
       · subst j
-        simp [PiLp.single_apply]
+        simp
       · simpa [PiLp.single_apply, hji] using hx j
     have hmul : 0 ≤ x i * y i := by
       apply neg_nonpos.mp

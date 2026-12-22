@@ -105,60 +105,6 @@ private theorem LipschitzOnWith.eLpNorm_comp_sub_le
   simpa only [ENNReal.ofReal_coe_nnreal] using
     eLpNorm_le_mul_eLpNorm_of_ae_le_mul hfg hbound p
 
-
-end
-
-
-section
-
-open Bundle Manifold
-open scoped Manifold Topology ContDiff
-
-namespace DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Geometry.Connection
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Tensor0SBundle
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-
-private theorem covGrad_scalar0_apply (g : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g 0 0) (x : M) (X : TangentSpace I x) :
-    Tensor0SSpace.eval
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (covGrad (I := I) (M := M) g 0 0 S).toSection x)
-          (unitZeroSec (I := I) (M := M) x))
-        (fun _ : Fin 1 => X) =
-      mvfderiv (I := I) (TensorRSField.scalar0 S.toSection) x X := by
-  rw [covGrad_toSection_apply_natural (I := I) (M := M) g 0 0 S x
-    (unitZeroSec (I := I) (M := M) x) (fun _ : Fin 1 => X)]
-  rw [tensorCovDerivAt_def,
-    tensorRSCovariantDerivative_zeroS_unit_eval,
-    Tensor0SNabla.tensor0SCovariantDerivative_apply_zero]
-  change Tensor0SNabla.tensor0Iso I M x
-      ((Tensor0SNabla.tensor0Iso I M x).symm
-        (mvfderiv (I := I)
-          (Tensor0SNabla.scalarFn I M (fun y => S.toSection y
-            (unitZeroSec (I := I) (M := M) y))) x X)) = _
-  rw [ContinuousLinearEquiv.apply_symm_apply]
-  congr 2
-  funext y
-  rw [Tensor0SNabla.scalarFn_eq_apply_zero]
-  simp only [TensorRSField.scalar0, Tensor0SField.toScalarField,
-    TensorRSField.rs0_apply]
-  change Tensor0SSpace.toModel (S.toSection y (unitZeroSec (I := I) y)) 0 =
-    Tensor0SSpace.toModel (S.toSection y
-      (Tensor0SField.one0 (I := I) (M := M) ∞ y)) Fin.elim0
-  congr 2
-  exact Subsingleton.elim _ _
-
-end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-
 end
 
 section
@@ -315,7 +261,7 @@ private theorem mvfderiv_scalar_compOn
   classical
   let v : M → (ι → ℝ) := fun y i => TensorRSField.scalar0 (u i).toSection y
   have hv : ContMDiff I 𝓘(ℝ, ι → ℝ) ∞ v :=
-    contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)
+    contMDiff_pi_module_iff.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)
   have hFx : DifferentiableAt ℝ F (v x) :=
     (hF.contDiffAt (hU.mem_nhds (hu x))).differentiableAt (by simp)
   have hchain := hFx.mdifferentiableAt.mvfderiv_comp_apply
@@ -362,7 +308,8 @@ private theorem covGrad_scalarCompOn_eval
       (fun _ : Fin 1 => X) =
       ∑ i, fderiv ℝ F (fun i => TensorRSField.scalar0 (u i).toSection x)
         ((mvfderiv I (TensorRSField.scalar0 (u i).toSection) x X) • Pi.single i 1) := by
-  rw [covGrad_scalar0_apply, DifferentialGeometry.Integral.L2.SmoothCcTensor.scalar0_scalarCompOn]
+  rw [Internal.covGrad_scalar0_apply,
+    DifferentialGeometry.Integral.L2.SmoothCcTensor.scalar0_scalarCompOn]
   exact mvfderiv_scalar_compOn (u := u) (F := F) hF hU hu x X
 
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -427,7 +374,7 @@ private noncomputable def scalarCompPartial
     C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x => fderiv ℝ F (fun j => TensorRSField.scalar0 (u j).toSection x) (Pi.single i 1),
     ((hF.fderiv_of_isOpen hU (by simp : (∞ : ℕ∞ω) + 1 ≤ ∞)).contMDiffOn.comp_contMDiff
-      (contMDiff_pi_space.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
+      (contMDiff_pi_module_iff.mpr (fun j => TensorRSField.scalar0_smooth (u j).toSection)) hu).clm_apply
         contMDiff_const⟩
 
 private theorem covGrad_scalarCompOn_eq_sum
@@ -463,7 +410,7 @@ private theorem covGrad_scalarCompOn_eq_sum
   rw [map_smul, smul_eq_mul]
   change _ = (scalarCompPartial u F hF hU hu i x) *
     ((covGrad g 0 0 (u i)).toSection x (unitZeroSec (I := I) x)).eval (fun _ => X)
-  rw [covGrad_scalar0_apply]
+  rw [Internal.covGrad_scalar0_apply]
   exact mul_comm _ _
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 end

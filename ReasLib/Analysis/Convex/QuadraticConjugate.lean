@@ -425,10 +425,7 @@ theorem strictly_convex_quadratic_conjugate_eq {n : ℕ}
       (erealSsupCoeRangeEq_iff_isMaxOn (φ := φ) (x := xStar)).2 hmax
   have hxStar : A *ᵥ xStar.ofLp = (y - b).ofLp := by
     let _ : Invertible A := hA.isUnit.invertible
-    simpa [xStar, Matrix.toLpLin_apply] using
-      (show A *ᵥ (Matrix.toEuclideanLin (A⁻¹) (y - b)).ofLp = (y - b).ofLp by
-        ext i
-        simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec])
+    simp [xStar, Matrix.toLpLin_apply]
   have hvalue : φ xStar = (1 / 2 : ℝ) * dotProduct (y - b).ofLp xStar.ofLp - c := by
     rw [hφ xStar]
     dsimp [ψ]

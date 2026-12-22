@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.SpecMap
 public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.OverField
 
@@ -29,13 +30,6 @@ universe u
 namespace AlgebraicGeometry
 
 namespace Scheme.AffineBaseChange
-
-/-- The affine scheme morphism `Spec B ⟶ Spec A` induced by a commutative-algebra map `A → B`.
--/
-abbrev specMap
-    (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
-    Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A) :=
-  Spec.map (CommRingCat.ofHom (algebraMap A B))
 
 /-- The affine base change of `f : X ⟶ Spec A` along the algebra map `A → B`. -/
 abbrev baseChange
@@ -102,7 +96,7 @@ theorem iteratedIso_hom_toSource
     (iteratedIso A B C f).hom ≫ toSource A C f =
       toSource B C (toBase A B f) ≫ toSource A B f := by
   simp [iteratedIso, toSource, pullback.congrHom_hom, Category.assoc,
-    pullback.map, pullback.lift_fst]
+    pullback.map]
 
 /-- The tower base-change isomorphism commutes with the projection to the final affine base. -/
 @[reassoc (attr := simp)]
@@ -113,7 +107,7 @@ theorem iteratedIso_hom_toBase
     (iteratedIso A B C f).hom ≫ toBase A C f =
       toBase B C (toBase A B f) := by
   simp [iteratedIso, toBase, pullback.congrHom_hom, Category.assoc,
-    pullback.map, pullback.lift_snd]
+    pullback.map]
 
 /-- The morphism between affine base changes induced by a compatible map `B → C`. -/
 noncomputable def map
@@ -154,14 +148,13 @@ theorem iteratedIso_hom_map
   · change ((iteratedIso A B C f).hom ≫
         map f (algebraMap B C) (IsScalarTower.algebraMap_eq A B C)) ≫
           toSource A B f = toSource B C (toBase A B f) ≫ toSource A B f
-    simpa [map, toSource, Category.assoc, pullback.map, pullback.lift_fst] using
-      iteratedIso_hom_toSource A B C f
+    simp [map, toSource, Category.assoc, pullback.map]
   · change ((iteratedIso A B C f).hom ≫
         map f (algebraMap B C) (IsScalarTower.algebraMap_eq A B C)) ≫
           toBase A B f = toSource B C (toBase A B f) ≫ toBase A B f
     calc
       _ = (iteratedIso A B C f).hom ≫ toBase A C f ≫ specMap B C := by
-        simp [map, toBase, Category.assoc, pullback.map, pullback.lift_snd]
+        simp [map, toBase, Category.assoc, pullback.map]
       _ = toBase B C (toBase A B f) ≫ specMap B C := by
         rw [← Category.assoc, iteratedIso_hom_toBase]
       _ = toSource B C (toBase A B f) ≫ toBase A B f := pullback.condition.symm
@@ -184,7 +177,7 @@ theorem map_toSource
     (f : X ⟶ Spec (CommRingCat.of A)) (g : B →+* C)
     (hg : algebraMap A C = g.comp (algebraMap A B)) :
     map f g hg ≫ toSource A B f = toSource A C f := by
-  simp [map, toSource, pullback.map, pullback.lift_fst]
+  simp [map, toSource, pullback.map]
 
 /-- An affine base-change comparison morphism commutes with the projection to the affine base. -/
 theorem map_toBase
@@ -194,7 +187,7 @@ theorem map_toBase
     (hg : algebraMap A C = g.comp (algebraMap A B)) :
     map f g hg ≫ toBase A B f =
       toBase A C f ≫ Spec.map (CommRingCat.ofHom g) := by
-  simp [map, toBase, pullback.map, pullback.lift_snd]
+  simp [map, toBase, pullback.map]
 
 /-- The `mapAlg` comparison commutes with the source projection. -/
 theorem mapAlg_toSource

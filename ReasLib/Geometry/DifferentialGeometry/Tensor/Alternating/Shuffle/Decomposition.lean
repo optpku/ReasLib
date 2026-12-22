@@ -694,10 +694,6 @@ theorem shuffleRightRestrictRepresentative_respects_leftRel
   rw [this]
   exact restrictComplementRight_sumCongr_mem τ_l τ_r hτ_fix
 
-noncomputable def liftPermSuccR (τ : Equiv.Perm (Fin n)) :
-    Equiv.Perm (Fin (n + 1)) :=
-  Equiv.permCongr (finSuccEquiv' 0).symm τ.optionCongr
-
 theorem shuffleRightExtendRepresentative_respects_leftRel
     (σ₁' σ₂' : Equiv.Perm (Fin (m + 1) ⊕ Fin n))
     (h_rel : QuotientGroup.leftRel
@@ -744,7 +740,7 @@ theorem shuffleRightExtendRepresentative_respects_leftRel
     simp only [Equiv.permCongr_apply, Equiv.apply_symm_apply,
       Equiv.optionCongr_apply, Equiv.symm_symm,
       Option.map_map, Function.comp_def]
-  refine ⟨(tl, liftPermSuccR tr), ?_⟩
+  refine ⟨(tl, liftPermSucc tr), ?_⟩
   simp only [Equiv.Perm.sumCongrHom_apply]
   ext x
   rw [Equiv.permCongr_apply]
@@ -760,7 +756,7 @@ theorem shuffleRightExtendRepresentative_respects_leftRel
       subst hb
       simp only [Equiv.sumCongr_apply, Sum.map_inr, Equiv.symm_symm,
         finSumSuccOptionEquiv_inr_zero, Equiv.optionCongr_apply, Option.map_none,
-        finSumSuccOptionEquiv_symm_none, liftPermSuccR,
+        finSumSuccOptionEquiv_symm_none, liftPermSucc,
         Equiv.permCongr_apply]
       simp
     · have hb : b = b'.succ := by
@@ -770,7 +766,7 @@ theorem shuffleRightExtendRepresentative_respects_leftRel
       subst hb
       simp only [Equiv.sumCongr_apply, Sum.map_inr, Equiv.symm_symm,
         finSumSuccOptionEquiv_inr_succ, Equiv.optionCongr_apply, Option.map_some,
-        finSumSuccOptionEquiv_symm_some_inr, liftPermSuccR,
+        finSumSuccOptionEquiv_symm_some_inr, liftPermSucc,
         Equiv.permCongr_apply]
       have h1 : (finSuccEquiv' (0 : Fin (n + 1))) b'.succ = some b' :=
         finSuccEquiv'_above (Fin.zero_le _)

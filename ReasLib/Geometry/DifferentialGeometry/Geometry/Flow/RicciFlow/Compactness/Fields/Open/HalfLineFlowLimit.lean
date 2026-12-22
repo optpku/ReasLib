@@ -493,7 +493,7 @@ theorem exists_complete_smooth_flow_limit_subsequence_of_halfLine_regularity
   have hsol : DifferentialGeometry.PDE.RicciFlow.IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } :
         DifferentialGeometry.PDE.RicciFlow.SolutionOn (I := I) (M := mc.limit.M) Y.D) :=
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity (I := I) co.gInf hsmooth hpde
+    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_reg (I := I) co.gInf hsmooth hpde
       hscalarCont hscalarTime hricciCont hrm04Cont
   exact exists_complete_smooth_flow_limit_subsequence_of_halfLine_metric_bounds (I := I) mc Φ₀ R
     bf hsrc htgt co hsol hzero hR cLow hcLow hbound hcovTail hcarrier

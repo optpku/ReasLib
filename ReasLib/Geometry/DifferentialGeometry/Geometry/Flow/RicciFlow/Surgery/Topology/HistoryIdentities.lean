@@ -25,7 +25,6 @@ private theorem stageDomain_of_le (j : Fin (H.eventCount + 1))
     simp only [stageDomain, Fin.lastCases_castSucc, Set.mem_Ico] at ha ⊢
     exact ⟨hleft, hright.trans_lt ha.2⟩
 
-
 theorem restrict_stageDomain_subset (a : Icc (0 : ℝ) H.horizon)
     (j : Fin ((H.restrict a).eventCount + 1)) :
     (H.restrict a).stageDomain j ⊆
@@ -41,7 +40,7 @@ theorem restrict_stageDomain_subset (a : Icc (0 : ℝ) H.horizon)
     intro τ hτ
     simp only [stageDomain, Fin.lastCases_last, Set.mem_Icc] at hτ
     exact H.stageDomain_of_le (H.activeStage a) (H.activeStage_mem a) hτ.1 hτ.2
-private theorem stageDomain_eq_of_data (K : ObservedHistory.{u})
+protected theorem Internal.stageDomain_eq_of_data (K : ObservedHistory.{u})
     (hc : H.eventCount = K.eventCount) (hh : H.horizon = K.horizon)
     (ht : ∀ j : Fin (H.eventCount + 1),
       H.time j = K.time (Fin.cast (congrArg (· + 1) hc) j))
@@ -86,7 +85,7 @@ theorem restrict_restrict (a : Icc (0 : ℝ) H.horizon)
     event_eq := fun i => MetricCutCapEvent.SamePresentation.refl _
     metric_heq := ?_ }
   intro j τ hτ
-  have hdom := T.stageDomain_eq_of_data U hc rfl htime j
+  have hdom := Internal.stageDomain_eq_of_data T U hc rfl htime j
   have hu : τ ∈ U.stageDomain (Fin.cast (congrArg (· + 1) hc) j) := by
     rw [← hdom]
     exact hτ

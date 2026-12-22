@@ -12,6 +12,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorField.LieBracket
 import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Scaling
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -81,32 +82,6 @@ theorem mdifferentiableAt_tangentConstAt_self
     ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
     (mem_baseSet_trivializationAt E (TangentSpace I) x)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem mdifferentiableAt_metric_inner
-    (g : SmoothRiemannianMetric I M)
-    {X Y : (p : M) -> TangentSpace I p} {x : M}
-    (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
-    MDiffAt (fun y : M => g.inner y (X y) (Y y)) x := by
-  have hg :
-      MDifferentiableAt I
-        (I.prod 𝓘(Real, E →L[Real] E →L[Real] Real))
-        (fun y : M =>
-          TotalSpace.mk' (E →L[Real] E →L[Real] Real)
-            (E := fun y : M =>
-              TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)
-            y (g.inner y)) x :=
-    g.contMDiff.mdifferentiableAt (by simp)
-  have htotal :
-      MDifferentiableAt I (I.prod 𝓘(Real, Real))
-        (fun y : M =>
-          TotalSpace.mk' Real (E := Bundle.Trivial M Real) y
-            (g.inner y (X y) (Y y))) x := by
-    exact MDifferentiableAt.clm_bundle_apply₂
-      (F₁ := E) (F₂ := E) hg hX hY
-  rw [mdifferentiableAt_totalSpace] at htotal
-  exact htotal.2
-
-
 def directionalDerivAlong
     (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M) : Real :=
   mvfderiv (I := I) f x (X x)
@@ -163,10 +138,10 @@ private theorem koszulScalar_add_first
     koszulScalar (I := I) g (X + X') Y Z x =
       koszulScalar (I := I) g X Y Z x +
         koszulScalar (I := I) g X' Y Z x := by
-  have hZX := mdifferentiableAt_metric_inner (I := I) g hZ hX
-  have hZX' := mdifferentiableAt_metric_inner (I := I) g hZ hX'
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
-  have hX'Y := mdifferentiableAt_metric_inner (I := I) g hX' hY
+  have hZX := Internal.mdifferentiableAt_metric_inner (I := I) g hZ hX
+  have hZX' := Internal.mdifferentiableAt_metric_inner (I := I) g hZ hX'
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hX'Y := Internal.mdifferentiableAt_metric_inner (I := I) g hX' hY
   unfold koszulScalar directionalDerivAlong
   rw [show (fun y : M => g.inner y (Z y) ((X + X') y)) =
       (fun y : M => g.inner y (Z y) (X y)) +
@@ -193,10 +168,10 @@ private theorem koszulScalar_add_second
     koszulScalar (I := I) g X (Y + Y') Z x =
       koszulScalar (I := I) g X Y Z x +
         koszulScalar (I := I) g X Y' Z x := by
-  have hYZ := mdifferentiableAt_metric_inner (I := I) g hY hZ
-  have hY'Z := mdifferentiableAt_metric_inner (I := I) g hY' hZ
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
-  have hXY' := mdifferentiableAt_metric_inner (I := I) g hX hY'
+  have hYZ := Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ
+  have hY'Z := Internal.mdifferentiableAt_metric_inner (I := I) g hY' hZ
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hXY' := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY'
   unfold koszulScalar
   rw [show (fun y : M => g.inner y ((Y + Y') y) (Z y)) =
       (fun y : M => g.inner y (Y y) (Z y)) +
@@ -216,21 +191,6 @@ private theorem koszulScalar_add_second
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
-private theorem mvfderiv_mul_at
-    {f h : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) (fun y : M => f y * h y) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x := by
-  change mvfderiv (I := I) (f • h) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x
-  rw [mvfderiv_smul hf hh]
-  simp [smul_eq_mul, mul_comm]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
 private theorem directionalDerivAlong_mul_fun
     (X : (p : M) -> TangentSpace I p) {f h : M -> Real} (x : M)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
@@ -239,7 +199,7 @@ private theorem directionalDerivAlong_mul_fun
       f x * directionalDerivAlong (I := I) X h x +
         directionalDerivAlong (I := I) X f x * h x := by
   unfold directionalDerivAlong
-  exact mvfderiv_mul_at (I := I) (v := X x) hf hh
+  exact Geometry.Operator.mvfderiv_mul (I := I) (v := X x) hf hh
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
@@ -261,8 +221,8 @@ private theorem koszulScalar_smul_first
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     koszulScalar (I := I) g (f • X) Y Z x =
       f x * koszulScalar (I := I) g X Y Z x := by
-  have hZX := mdifferentiableAt_metric_inner (I := I) g hZ hX
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hZX := Internal.mdifferentiableAt_metric_inner (I := I) g hZ hX
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
   unfold koszulScalar
   rw [directionalDerivAlong_smul_fun_left]
   rw [show (fun y : M => g.inner y (Z y) ((f • X) y)) =
@@ -272,8 +232,8 @@ private theorem koszulScalar_smul_first
       (fun y : M => f y * g.inner y (X y) (Y y)) by
         funext y; simp]
   unfold directionalDerivAlong
-  rw [mvfderiv_mul_at (I := I) (v := Y x) hf hZX]
-  rw [mvfderiv_mul_at (I := I) (v := Z x) hf hXY]
+  rw [Geometry.Operator.mvfderiv_mul (I := I) (v := Y x) hf hZX]
+  rw [Geometry.Operator.mvfderiv_mul (I := I) (v := Z x) hf hXY]
   rw [VectorField.mlieBracket_smul_right (I := I) (V := Z) (W := X) hf hX]
   rw [VectorField.mlieBracket_smul_left (I := I) (V := X) (W := Y) hf hX]
   have hdfY :
@@ -304,8 +264,8 @@ private theorem koszulScalar_smul_second
       f x * koszulScalar (I := I) g X Y Z x +
         (2 * directionalDerivAlong (I := I) X f x) *
           g.inner x (Y x) (Z x) := by
-  have hYZ := mdifferentiableAt_metric_inner (I := I) g hY hZ
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hYZ := Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
   unfold koszulScalar
   rw [show (fun y : M => g.inner y ((f • Y) y) (Z y)) =
       (fun y : M => f y * g.inner y (Y y) (Z y)) by
@@ -345,11 +305,11 @@ private theorem koszulScalar_add_third
     koszulScalar (I := I) g X Y (Z + Z') x =
       koszulScalar (I := I) g X Y Z x +
         koszulScalar (I := I) g X Y Z' x := by
-  have hYZ := mdifferentiableAt_metric_inner (I := I) g hY hZ
-  have hYZ' := mdifferentiableAt_metric_inner (I := I) g hY hZ'
-  have hZX := mdifferentiableAt_metric_inner (I := I) g hZ hX
-  have hZ'X := mdifferentiableAt_metric_inner (I := I) g hZ' hX
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hYZ := Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ
+  have hYZ' := Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ'
+  have hZX := Internal.mdifferentiableAt_metric_inner (I := I) g hZ hX
+  have hZ'X := Internal.mdifferentiableAt_metric_inner (I := I) g hZ' hX
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
   unfold koszulScalar
   rw [show (fun y : M => g.inner y (Y y) ((Z + Z') y)) =
       (fun y : M => g.inner y (Y y) (Z y)) +
@@ -375,9 +335,9 @@ private theorem koszulScalar_smul_third
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     koszulScalar (I := I) g X Y (f • Z) x =
       f x * koszulScalar (I := I) g X Y Z x := by
-  have hYZ := mdifferentiableAt_metric_inner (I := I) g hY hZ
-  have hZX := mdifferentiableAt_metric_inner (I := I) g hZ hX
-  have hXY := mdifferentiableAt_metric_inner (I := I) g hX hY
+  have hYZ := Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ
+  have hZX := Internal.mdifferentiableAt_metric_inner (I := I) g hZ hX
+  have hXY := Internal.mdifferentiableAt_metric_inner (I := I) g hX hY
   unfold koszulScalar
   rw [show (fun y : M => g.inner y (Y y) ((f • Z) y)) =
       (fun y : M => f y * g.inner y (Y y) (Z y)) by
@@ -448,7 +408,6 @@ def koszulCovectorField
     ((1 / 2 : Real) *
       koszulScalar (I := I) g X Y (tangentConstAt (I := I) x (B i)) x) •
         (B.coord i)
-
 
 def koszulNablaField
     (g : SmoothRiemannianMetric I M)
@@ -1063,7 +1022,6 @@ theorem leviCivitaConnectionOfMetric_inner_eq_koszulScalar_tangent
     (I := I) g X Y (tangentConstAt (I := I) x v) x hX hY hZ
   rw [tangentConstAt_self] at h
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_isMetricCompatible

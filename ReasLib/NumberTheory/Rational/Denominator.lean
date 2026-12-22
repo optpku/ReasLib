@@ -47,7 +47,7 @@ public lemma Rat.exists_intCast_natCast_mul_of_den_dvd
     exact_mod_cast q.den_nz
   have hk_real : (N : ℝ) / (q.den : ℝ) = (k : ℝ) := by
     calc
-      (N : ℝ) / (q.den : ℝ) = ((q.den * k : ℕ) : ℝ) / (q.den : ℝ) := by simpa [hk]
+      (N : ℝ) / (q.den : ℝ) = ((q.den * k : ℕ) : ℝ) / (q.den : ℝ) := by simp [hk]
       _ = ((q.den : ℝ) * (k : ℝ)) / (q.den : ℝ) := by norm_num
       _ = (k : ℝ) := by field_simp [hqden_ne]
   calc

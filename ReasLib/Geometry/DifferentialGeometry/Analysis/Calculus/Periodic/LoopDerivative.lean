@@ -7,14 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Regular
 import Mathlib.Analysis.Calculus.ParametricIntegral
 
-
-
-
-
-
-
-
-
 noncomputable section
 
 open Set Filter Function ContinuousMap MeasureTheory ContinuousLinearMap
@@ -34,7 +26,7 @@ theorem deriv_smoothPeriodic (φ : ContDiffBump (0 : ℝ)) (γ : freeLoop F)
   have hdf : Continuous (deriv f) := by
     simpa only [iteratedDeriv_one] using (contDiff_nat_iff_iteratedDeriv.mp hγ).1 1 le_rfl
   have hper : Periodic (deriv f) 1 := by
-    simpa only [iteratedDeriv_one] using periodic_iteratedDeriv (f := f) (n := 1) (by
+    simpa only [iteratedDeriv_one] using Function.Periodic.iteratedDeriv (f := f) (k := 1) (by
       intro t
       simp only [f, QuotientAddGroup.mk_add, AddCircle.coe_period, add_zero])
   let dγ : freeLoop F := periodicLoop (deriv f) hper hdf

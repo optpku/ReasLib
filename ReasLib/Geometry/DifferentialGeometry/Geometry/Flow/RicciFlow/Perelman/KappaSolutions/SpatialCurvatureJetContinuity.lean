@@ -28,11 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance terminalCurvatureC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance terminalCurvatureC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 private def chartTensorComponent {r : ℕ}
     (A : Tensor0SField (I := I) (M := M) (n := ∞) r) (p : M) :
     E → (Fin r → CoordinateIdx (𝕜 := ℝ) E) → ℝ :=
@@ -42,49 +37,6 @@ private def chartTensorComponent {r : ℕ}
 private def chartConstantFrame : CoordinateIdx (𝕜 := ℝ) E →
     (x : E) → TangentSpace 𝓘(ℝ, E) x :=
   fun i _ => chartModelBasis E i
-
-omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem chartRiemann_smooth (g : SmoothRiemannianMetric I M) (p : M)
-    {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
-    (i j k l : CoordinateIdx (𝕜 := ℝ) E) :
-    ContDiffOn ℝ ∞ (chartRiemannTensor (I := I) g p i j k l) W := by
-  have hG (u v w : CoordinateIdx (𝕜 := ℝ) E) :=
-    (chartChristoffel_contDiffOn_interior (I := I) g p u v w).mono
-      (interior_maximal hWt hW)
-  have hd (a u v w : CoordinateIdx (𝕜 := ℝ) E) :
-      ContDiffOn ℝ ∞ (partialDeriv (E := E) a (chartChristoffel (I := I) g p u v w)) W :=
-    ((hG u v w).fderiv_of_isOpen hW (m := ∞) (by simp)).clm_apply contDiffOn_const
-  exact ((hd j i k l).sub (hd k i j l)).add
-    (ContDiffOn.sum fun m _ => ((hG j m l).mul (hG i k m)).sub
-      ((hG k m l).mul (hG i j m)))
-
-omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem mapCInfConvergence_chartRiemann_of_gram
-    (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M) (p : M)
-    {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
-    (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
-      (fun n => chartGramOnE (I := I) (g n) p i j) (chartGramOnE (I := I) g₀ p i j))
-    (i j k l : CoordinateIdx (𝕜 := ℝ) E) :
-    MapCInfConvergenceOnCompacts W (fun n => chartRiemannTensor (I := I) (g n) p i j k l)
-      (chartRiemannTensor (I := I) g₀ p i j k l) := by
-  have h := mapCInfConvergence_chartJetOperator g g₀ p hW hWt hgram
-    (fun J => jetRiemann (chartModelBasis E) J i j k l)
-    (fun _ hJ => contDiffAt_jetRiemann (chartModelBasis E) hJ i j k l)
-  have heq (m : SmoothRiemannianMetric I M) (y : E) (hy : y ∈ W) :
-      chartRiemannTensor (I := I) m p i j k l y =
-        jetRiemann (chartModelBasis E) (jet2 (chartGramPi (I := I) m p) y) i j k l := by
-    have hc : ContDiffOn ℝ ∞ (chartGramPi (I := I) m p) W :=
-      contDiffOn_pi.mpr fun u => contDiffOn_pi.mpr fun v =>
-        (chartGramOnE_contDiffOn (I := I) m p u v).mono hWt
-    have hd := hc.fderiv_of_isOpen hW (m := ∞) (by simp)
-    exact chartRiemann_eq_jet m p ((interior_maximal hWt hW) hy)
-      ((hc.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp))
-      (Filter.eventually_of_mem (hW.mem_nhds hy) fun z hz =>
-        (hc.contDiffAt (hW.mem_nhds hz)).differentiableAt (by simp))
-      ((hd.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp)) i j k l
-  exact h.congr hW (fun n y hy => heq (g n) y hy) (fun y hy => heq g₀ y hy)
 
 omit [SigmaCompactSpace M] in
 private theorem chartRmComponent_eq (g : SmoothRiemannianMetric I M) (p : M)
@@ -109,7 +61,7 @@ private theorem chartRmComponent_smooth (g : SmoothRiemannianMetric I M) (p : M)
   have hc : ContDiffOn ℝ ∞ (fun y => ∑ l : CoordinateIdx (𝕜 := ℝ) E,
       chartRiemannTensor (I := I) g p (slots 2) (slots 0) (slots 1) l y *
         chartGramOnE (I := I) g p (slots 3) l y) W :=
-    ContDiffOn.sum fun l _ => (chartRiemann_smooth g p hW hWt _ _ _ l).mul
+    ContDiffOn.sum fun l _ => (Internal.chartRiemann_smooth g p hW hWt _ _ _ l).mul
       ((chartGramOnE_contDiffOn (I := I) g p (slots 3) l).mono hWt)
   exact hc.congr fun y hy => chartRmComponent_eq g p slots (hWt hy)
 
@@ -124,9 +76,9 @@ private theorem mapCInfConvergence_chartRmComponent_of_gram
       (fun n y => chartTensorComponent (metricRm04 (I := I) (g n)) p y slots)
       (fun y => chartTensorComponent (metricRm04 (I := I) g₀) p y slots) := by
   have hR (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    mapCInfConvergence_chartRiemann_of_gram g g₀ p hW hWt hgram (slots 2) (slots 0) (slots 1) l
+    Internal.mapCInfConv_chartRiemann_of_gram g g₀ p hW hWt hgram (slots 2) (slots 0) (slots 1) l
   have hRc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    chartRiemann_smooth m p hW hWt (slots 2) (slots 0) (slots 1) l
+    Internal.chartRiemann_smooth m p hW hWt (slots 2) (slots 0) (slots 1) l
   have hGc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
     (chartGramOnE_contDiffOn (I := I) m p (slots 3) l).mono hWt
   have hp (l : CoordinateIdx (𝕜 := ℝ) E) :=

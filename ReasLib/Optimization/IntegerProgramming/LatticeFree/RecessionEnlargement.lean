@@ -175,7 +175,7 @@ lemma existsStrictLatticeFreeEnlargement_of_recession_not_lineality
       (Module.finBasis ℝ ((Fin p → ℝ) ⧸ S)).equivFun.surjective.comp
         S.mkQ_surjective
   have hπKer : LinearMap.ker π = S := by
-    simpa [π] using quotient_coordinate_map_ker_eq_submodule (U := S)
+    simp [π]
   have hKL : K ⊆ L := by
     intro x hx
     exact ⟨x, hx, rfl⟩

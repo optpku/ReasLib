@@ -58,7 +58,9 @@ over S. -/
 lemma AddObj.smoothOfRelativeDimension_of_fibres {S κ g A} [IsAbelianScheme A] {η : κ →
   (Spec ⟨ℂ⟩ ⟶ S)} {y : ∀ i, .mk (η i) ⟶ A} (d : IsDenseFamily (y · |>.left)) (H : ∀ i n,
   SmoothOfRelativeDimension n (snd A.hom (η i)) → n = g) : SmoothOfRelativeDimension g A.hom := ⟨by
-  peel Smooth.exists_isStandardSmooth A.hom with x _ u V v m _ h
+  intro x
+  obtain ⟨U, u, V, v, m, l, h⟩ := Smooth.exists_isStandardSmooth A.hom x
+  refine ⟨U, u, V, v, m, l, ?_⟩
   obtain ⟨⟨ι, σ, a, b, ⟨P⟩⟩, i, _⟩ := h, d.exists_mem_open V.2 ⟨x, m⟩
   use ι, σ, a, b, P, H i _ ((pullbackAddObj _).of_chart _ (snd v.fromSpec _) ((range_snd ..).ge (by
     simpa [← Hom.comp_apply, lift_fst] : lift _ (𝟙 _) (y i).w _ ∈ _)).nonempty

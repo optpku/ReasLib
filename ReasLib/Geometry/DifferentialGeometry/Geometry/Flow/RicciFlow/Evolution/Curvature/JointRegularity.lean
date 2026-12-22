@@ -76,7 +76,7 @@ theorem rm04_contMDiffOn_regular_of_solution
   rw [show f = fun q => B.equivFun.symm (B.equivFun (f q)) from
     funext fun q => (B.equivFun.symm_apply_apply (f q)).symm]
   refine B.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt.comp_contMDiffWithinAt p ?_
-  refine contMDiffWithinAt_pi_space.mpr fun K => ?_
+  refine contMDiffWithinAt_pi_module_iff.mpr fun K => ?_
   change ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
     (fun q => B.repr (f q) K) (D.regular ×ˢ (Set.univ : Set M)) p
   simp only [B, continuousMultilinearMap_basis_repr]

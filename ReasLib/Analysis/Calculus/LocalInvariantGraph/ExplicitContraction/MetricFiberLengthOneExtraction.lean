@@ -40,21 +40,6 @@ universe u
 namespace LocalInvariantGraph
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- If the curve `f` is `C^m` at `u`, then the order-`m` iterated derivative
-of its postcomposition by the continuous linear map `L` is
-`iteratedDeriv m (L ∘ f) u = L (iteratedDeriv m f u)`. -/
-private theorem iteratedDeriv_clm_comp_left'
-    {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (L : Z →L[ℝ] Y) (f : ℝ → Z) {m : ℕ} {u : ℝ} (hf : ContDiffAt ℝ m f u) :
-    iteratedDeriv m (L ∘ f) u = L (iteratedDeriv m f u) := by
-  rw [iteratedDeriv_eq_iteratedFDeriv, iteratedDeriv_eq_iteratedFDeriv]
-  change (iteratedFDeriv ℝ m (L ∘ f) u) (fun _ ↦ 1) =
-    L ((iteratedFDeriv ℝ m f u) (fun _ ↦ 1))
-  rw [ContinuousLinearMap.iteratedFDeriv_comp_left (g := L) (f := f) (x := u) hf (le_refl _)]
-  rw [ContinuousLinearMap.compContinuousMultilinearMap_coe]
-  rfl
-
 /-- Any family of sets indexed by `Fin 1` is pairwise disjoint on the full index set,
 since there are no distinct indices. -/
 theorem finOne_pairwiseDisjoint
@@ -88,51 +73,6 @@ single part of size `m` with the identity embedding. -/
 /-- The sole part of `singleBlock m hm` has size `m`. -/
 @[simp] theorem singleBlock_partSize (m : ℕ) (hm : 0 < m) (j : Fin 1) :
     (singleBlock m hm).partSize j = m := rfl
-
-/-- An ordered finpartition of `Fin m` has length `m` if and only if it is the
-atomic partition, whose parts are all singletons. -/
-private theorem orderedFinpartition_length_eq_iff_atomic
-    {m : ℕ} (c : OrderedFinpartition m) :
-    c.length = m ↔ c = OrderedFinpartition.atomic m := by
-  constructor
-  · intro hlen
-    have hsum : ∑ j, c.partSize j = m := by
-      have h : ∑ (j : Fin c.length), ∑ _r : Fin (c.partSize j), (1 : ℕ) =
-          ∑ _i : Fin m, (1 : ℕ) := c.sum_sigma_eq_sum (fun _ ↦ (1 : ℕ))
-      simpa using h
-    have hall : ∀ j, c.partSize j = 1 := by
-      intro j
-      have hle : ∀ k, 1 ≤ c.partSize k := fun k => c.partSize_pos k
-      by_contra hne
-      have hlt : 1 < c.partSize j := lt_of_le_of_ne (hle j) (Ne.symm hne)
-      have hcard : (Finset.univ : Finset (Fin c.length)).card = m := by simp [hlen]
-      have hgt : ∑ k, c.partSize k > ∑ _k : Fin c.length, (1 : ℕ) := by
-        refine Finset.sum_lt_sum (fun k _ => hle k) ⟨j, Finset.mem_univ j, hlt⟩
-      simp only [Finset.sum_const, hcard, smul_eq_mul, mul_one] at hgt
-      omega
-    rcases c with ⟨length, partSize, hpos, emb, hmono, hpmono, hdisj, hcov⟩
-    dsimp only at hlen hall
-    subst length
-    obtain rfl : partSize = fun _ ↦ 1 := funext hall
-    have hg : StrictMono (fun j : Fin m =>
-        emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) := hpmono
-    have hid : ∀ j : Fin m,
-        emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ = j := by
-      have hfun : (fun j : Fin m =>
-          emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) = id :=
-        le_antisymm hg.le_id hg.id_le
-      intro j
-      exact congrFun hfun j
-    have hemb : ∀ (j : Fin m) (r : Fin 1), emb j r = j := by
-      intro j r
-      have hr : r = ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ := Subsingleton.elim _ _
-      rw [hr]
-      exact hid j
-    simpa [OrderedFinpartition.ext_iff, OrderedFinpartition.atomic, funext_iff,
-      Fin.forall_fin_one] using hemb
-  · intro h
-    subst h
-    simp [OrderedFinpartition.atomic]
 
 /-- For `0 < m`, an ordered finpartition of `Fin m` has length one if and only if
 it equals `singleBlock m hm`. -/
@@ -189,7 +129,7 @@ theorem iteratedDeriv_pair_eq_of_two_le
   have hfst : (iteratedDeriv m pairF u).1 = 0 := by
     have hcomp : iteratedDeriv m ((ContinuousLinearMap.fst ℝ ℝ X) ∘ pairF) u
         = (ContinuousLinearMap.fst ℝ ℝ X) (iteratedDeriv m pairF u) :=
-      iteratedDeriv_clm_comp_left' (ContinuousLinearMap.fst ℝ ℝ X) pairF hpair_cd
+      GraphIterateBounds.iteratedDeriv_linear (ContinuousLinearMap.fst ℝ ℝ X) pairF hpair_cd
     have hid : ((ContinuousLinearMap.fst ℝ ℝ X) ∘ pairF) = (id : ℝ → ℝ) := by
       funext y
       simp [hpairF]
@@ -205,7 +145,7 @@ theorem iteratedDeriv_pair_eq_of_two_le
   have hsnd : (iteratedDeriv m pairF u).2 = iteratedDeriv m (ζ : ℝ → X) u := by
     have hcomp : iteratedDeriv m ((ContinuousLinearMap.snd ℝ ℝ X) ∘ pairF) u
         = (ContinuousLinearMap.snd ℝ ℝ X) (iteratedDeriv m pairF u) :=
-      iteratedDeriv_clm_comp_left' (ContinuousLinearMap.snd ℝ ℝ X) pairF hpair_cd
+      GraphIterateBounds.iteratedDeriv_linear (ContinuousLinearMap.snd ℝ ℝ X) pairF hpair_cd
     have hζeq : ((ContinuousLinearMap.snd ℝ ℝ X) ∘ pairF) = (ζ : ℝ → X) := by
       funext y
       simp [hpairF]
@@ -288,7 +228,7 @@ theorem iteratedDeriv_fiber_remainder_length_one_split_of_contDiff
   have hset : S.erase (singleBlock m hm0)
       = Finset.univ.filter (fun c : OrderedFinpartition m ↦ c.length ≠ m ∧ c.length ≠ 1) := by
     ext c
-    simp only [hS, Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and]
+    simp only [hS, Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨hne, hlen⟩
       refine ⟨hlen, ?_⟩
@@ -384,7 +324,7 @@ theorem iteratedDeriv_center_remainder_atomic_split_of_contDiff
   apply Finset.sum_congr _ (fun _ _ ↦ rfl)
   ext c
   simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and,
-    ne_eq, orderedFinpartition_length_eq_iff_atomic]
+    ne_eq, GraphIterateBounds.orderedPartition_length_eq_iff_atomic]
 
 /-- For `m ≥ 2` and `ζ` of class `C^m` at `u`, the center-coordinate
 Faà di Bruno summand for the single-block ordered finpartition is
@@ -453,7 +393,7 @@ theorem iteratedDeriv_center_remainder_length_one_split_of_contDiff
   have hset : S.erase (singleBlock m hm0)
       = Finset.univ.filter (fun c : OrderedFinpartition m ↦ c.length ≠ m ∧ c.length ≠ 1) := by
     ext c
-    simp only [hS, Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and]
+    simp only [hS, Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨hne, hlen⟩
       refine ⟨hlen, ?_⟩
@@ -493,89 +433,6 @@ theorem iteratedDeriv_center_remainder_length_one_split
   have hprev : ContDiff ℝ m (ζ : ℝ → X) := hprev1.of_le hm_cast
   exact iteratedDeriv_center_remainder_length_one_split_of_contDiff d ζ hm hmν hprev u
 
-/-- If an ordered finpartition of `Fin m` has length different from one, every
-part has size strictly less than `m`. -/
-theorem orderedFinpartition_partSize_lt_of_length_ne_one
-    {m : ℕ} (c : OrderedFinpartition m) (hlen : c.length ≠ 1) (j : Fin c.length) :
-    c.partSize j < m := by
-  have hlength : 1 < c.length := by
-    have hjlt : j.val < c.length := j.isLt
-    omega
-  have hcard : 1 < Fintype.card (Fin c.length) := by
-    simpa using hlength
-  obtain ⟨k, hkj⟩ := Fintype.exists_ne_of_one_lt_card hcard j
-  have hsum : ∑ i, c.partSize i = m := by
-    have h : ∑ (i : Fin c.length), ∑ _r : Fin (c.partSize i), (1 : ℕ) =
-        ∑ _i : Fin m, (1 : ℕ) :=
-      c.sum_sigma_eq_sum (fun _ ↦ (1 : ℕ))
-    simpa using h
-  have hsum_erase :
-      (∑ i ∈ Finset.univ.erase j, c.partSize i) + c.partSize j = m := by
-    calc
-      (∑ i ∈ Finset.univ.erase j, c.partSize i) + c.partSize j =
-          ∑ i, c.partSize i := Finset.sum_erase_add _ _ (Finset.mem_univ j)
-      _ = m := hsum
-  have hk_mem : k ∈ Finset.univ.erase j := by
-    rw [Finset.mem_erase]
-    exact ⟨hkj, Finset.mem_univ k⟩
-  have hk_le : c.partSize k ≤ ∑ i ∈ Finset.univ.erase j, c.partSize i :=
-    Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) hk_mem
-  have hk_pos : 0 < c.partSize k := c.partSize_pos k
-  omega
-
-/-- For `m ≥ 2` and an outer map and inner curve both of class `C^m`, a
-Faà di Bruno summand of partition length neither `1` nor `m` is `C¹`. Excluding the atomic
-partition leaves one derivative on the outer jet, and excluding the single block leaves one
-derivative on every inner jet. -/
-private theorem orderedFinpartition_summand_contDiff_one
-    {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (g : Z → Y) (pairF : ℝ → Z) {m : ℕ} (hm : 2 ≤ m)
-    (hg : ContDiff ℝ m g) (hpair : ContDiff ℝ m pairF)
-    (c : OrderedFinpartition m) (hlenm : c.length ≠ m) (hlen1 : c.length ≠ 1) :
-    ContDiff ℝ 1 (fun u ↦ iteratedFDeriv ℝ c.length g (pairF u)
-      (fun j ↦ iteratedDeriv (c.partSize j) pairF u)) := by
-  have hlength_lt : c.length < m := lt_of_le_of_ne c.length_le hlenm
-  have houter_order_nat : 1 + c.length ≤ m := by
-    omega
-  have houter_order :
-      (1 : WithTop ℕ∞) + (c.length : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-    exact_mod_cast houter_order_nat
-  have houter : ContDiff ℝ 1 (iteratedFDeriv ℝ c.length g) :=
-    hg.iteratedFDeriv_right houter_order
-  have hone_nat : 1 ≤ m := by
-    omega
-  have hone : (1 : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-    exact_mod_cast hone_nat
-  have hpair_one : ContDiff ℝ 1 pairF := hpair.of_le hone
-  have hjet : ContDiff ℝ 1
-      (fun u ↦ iteratedFDeriv ℝ c.length g (pairF u)) :=
-    houter.comp hpair_one
-  have hvec : ContDiff ℝ 1
-      (fun u ↦ (fun j ↦ iteratedDeriv (c.partSize j) pairF u)) := by
-    rw [contDiff_pi]
-    intro j
-    have hpart_lt : c.partSize j < m :=
-      orderedFinpartition_partSize_lt_of_length_ne_one c hlen1 j
-    have hpart_order_nat : c.partSize j + 1 ≤ m := by
-      omega
-    have hpart_order :
-        ((c.partSize j + 1 : ℕ) : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-      exact_mod_cast hpart_order_nat
-    have hpair_succ : ContDiff ℝ (c.partSize j + 1 : ℕ) pairF :=
-      hpair.of_le hpart_order
-    exact (contDiff_nat_succ_iff_contDiff_one_iteratedDeriv.mp hpair_succ).2
-  have hevaluation : ContDiff ℝ 1
-      (fun p : (Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z) ↦ p.1 p.2) := by
-    have heval : AnalyticOnNhd ℝ
-        (fun p : (Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z) ↦ p.1 p.2)
-        (Set.univ : Set ((Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z))) :=
-      ContinuousLinearMap.analyticOnNhd_uncurry_of_multilinear
-        (ContinuousLinearMap.id ℝ (Z [×c.length]→L[ℝ] Y))
-        (s := Set.univ)
-    exact heval.contDiff
-  simpa only [Function.comp_def] using hevaluation.comp (hjet.prodMk hvec)
-
 /-- For `2 ≤ m ≤ d.nu` and `ζ` of class `C^m`, the center-coordinate Faà di
 Bruno sum over ordered finpartitions of length neither `1` nor `m` is `C¹`. -/
 theorem iteratedDeriv_center_remainder_length_one_residual_contDiff
@@ -598,10 +455,9 @@ theorem iteratedDeriv_center_remainder_length_one_residual_contDiff
   apply ContDiff.sum
   intro c hc
   rw [Finset.mem_filter] at hc
-  exact orderedFinpartition_summand_contDiff_one
+  exact Internal.orderedFinpartition_summand_contDiff_one
     (fun z : ℝ × X ↦ (d.R z).1) (fun y ↦ (y, (ζ : ℝ → X) y))
     hm hg hpair c hc.2.1 hc.2.2
-
 
 /-- For any `m ≤ d.nu` and `ζ` of class `C^m`, the center-coordinate Faà di
 Bruno sum over ordered finpartitions of length neither `1` nor `m` is continuous. The outer
@@ -669,7 +525,7 @@ theorem iteratedDeriv_fiber_remainder_length_one_residual_contDiff
   apply ContDiff.sum
   intro c hc
   rw [Finset.mem_filter] at hc
-  exact orderedFinpartition_summand_contDiff_one
+  exact Internal.orderedFinpartition_summand_contDiff_one
     (fun z : ℝ × X ↦ (d.R z).2) (fun y ↦ (y, (ζ : ℝ → X) y))
     hm hg hpair c hc.2.1 hc.2.2
 

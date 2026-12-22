@@ -317,7 +317,7 @@ def palatiniRicciContractionWeightBPerm : Equiv.Perm (Fin 6) :=
    by decide, by decide⟩
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniOrthoFrameBasis_at_center (g₀ : SmoothRiemannianMetric I M) (x : M) :
+protected theorem Internal.palatiniOrthoFrameBasis_at_center (g₀ : SmoothRiemannianMetric I M) (x : M) :
     ∃ bse : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
       ∀ i, bse i = smoothOrthoFrame (I := I) g₀ x i x := by
   classical
@@ -348,64 +348,6 @@ private theorem palatiniOrthoFrameBasis_at_center (g₀ : SmoothRiemannianMetric
   exact ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard,
     fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i⟩
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem palatiniOrthoFrame_expansion_at_center (g₀ : SmoothRiemannianMetric I M)
-    (x : M) (u : TangentSpace I x) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
-        smoothOrthoFrame (I := I) g₀ x i x := by
-  classical
-  obtain ⟨bse, hbse⟩ := palatiniOrthoFrameBasis_at_center (I := I) (M := M) g₀ x
-  have horth : ∀ a b : Fin (Module.finrank ℝ E),
-      g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
-        (smoothOrthoFrame (I := I) g₀ x b x) = if a = b then 1 else 0 :=
-    fun a b => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ x a b
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g₀.inner x u (smoothOrthoFrame (I := I) g₀ x j x) = bse.repr u j := by
-    intro j
-    rw [g₀.symm x u (smoothOrthoFrame (I := I) g₀ x j x)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g₀.inner x (smoothOrthoFrame (I := I) g₀ x j x)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
-          smoothOrthoFrame (I := I) g₀ x i x := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniCcTensorBilin_expand_left (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) (x : M) (u w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ S x u w =
-      ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x u (smoothOrthoFrame (I := I) g₀ x e x) *
-          smoothCcTensorBilinForm (I := I) g₀ S x (smoothOrthoFrame (I := I) g₀ x e x) w := by
-  conv_lhs => rw [palatiniOrthoFrame_expansion_at_center (I := I) (M := M) g₀ x u]
-  rw [map_sum (smoothCcTensorBilinForm (I := I) g₀ S x) _ Finset.univ,
-    sum_apply]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [map_smul (smoothCcTensorBilinForm (I := I) g₀ S x), smul_apply,
-    smul_eq_mul]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniCcTensorBilin_expand_right (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) (x : M) (u w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ S x u w =
-      ∑ e : Fin (Module.finrank ℝ E),
-        g₀.inner x w (smoothOrthoFrame (I := I) g₀ x e x) *
-          smoothCcTensorBilinForm (I := I) g₀ S x u (smoothOrthoFrame (I := I) g₀ x e x) := by
-  conv_lhs => rw [palatiniOrthoFrame_expansion_at_center (I := I) (M := M) g₀ x w]
-  rw [map_sum (smoothCcTensorBilinForm (I := I) g₀ S x u) _ Finset.univ]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [map_smul (smoothCcTensorBilinForm (I := I) g₀ S x u), smul_eq_mul]
-
 def palatiniRicciContractionWeightA (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 0 4 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
@@ -421,107 +363,6 @@ def palatiniRicciContractionWeightB (g₀ : SmoothRiemannianMetric I M)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
         (slotExtendIter (I := I) (M := M) g₀ 0 4 2
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S))
-
-set_option backward.isDefEq.respectTransparency false in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private lemma palatiniRicciContractionWeight_unitModel_gen (g₀ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 6)) (S : SmoothCcTensor g₀ 0 2) (x : M) (m : Fin 4 → E) :
-    unitModel (I := I) (M := M) g₀ 4
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
-          (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-            (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-                (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S))) x m =
-      ∑ e : Fin (Module.finrank ℝ E),
-        unitModel (I := I) (M := M) g₀ 2 S x
-            ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 0)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 1))] *
-          unitModel (I := I) (M := M) g₀ 4
-            (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀) x
-            ![((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 2)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 3)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 4)),
-              ((Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E)
-                (Fin.cons ((smoothOrthoFrame (I := I) g₀ x e x : TangentSpace I x) : E) m) :
-                  Fin 6 → E) (σ 5))] := by
-  classical
-  set R4 : SmoothCcTensor g₀ 0 4 := riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀ with hR4_def
-  set Sval : Tensor0SSpace 2 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from S.toSection x)
-      (unitTensor (I := I) (M := M) x) with hSval_def
-  set Y : Tensor0SSpace 6 I x :=
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-      (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S)).toSection x)
-      (unitTensor (I := I) (M := M) x) with hY_def
-  have hYval : ∀ w : Fin 6 → E,
-      Tensor0SSpace.toModel Y w =
-        Tensor0SSpace.toModel Sval ![(w (σ 0) : E), (w (σ 1) : E)] *
-          unitModel (I := I) (M := M) g₀ 4 R4 x
-            ![(w (σ 2) : E), (w (σ 3) : E), (w (σ 4) : E), (w (σ 5) : E)] := by
-    intro w
-    rw [hY_def]
-    rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S)).toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-          tensorRSDomDomCongr σ
-            ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-              (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x))
-          (unitTensor (I := I) (M := M) x)) from by
-      rw [rsDomDomCongrSection_toSection]]
-    rw [toModel_rsDomDomCongr_apply (I := I) (M := M) σ
-      ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-        (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x)
-      (unitTensor (I := I) (M := M) x)]
-    rw [ContinuousMultilinearMap.domDomCongr_apply]
-    rw [show ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 6 I x from
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S).toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-        ((show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 6 I x from
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4).toSection x) Sval) from by
-      rw [operatorFieldComposition_toSection]
-      rfl]
-    rw [DifferentialGeometry.Analysis.Spectral.slotExtendIter_zero_eval g₀ 2 4 R4 x Sval (fun i => w (σ i))]
-    refine congrArg₂ (· * ·) ?_ ?_
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-    · refine congrArg _ ?_
-      funext k
-      fin_cases k <;> rfl
-  rw [show unitModel (I := I) (M := M) g₀ 4
-      (ccOperatorFieldComp (I := I) (M := M) g₀ 0 6 4 (pureTrace g₀ g₀ 4)
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 0 6 σ
-          (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
-            (slotExtendIter (I := I) (M := M) g₀ 0 4 2 R4) S))) x =
-      Tensor0SSpace.toModel (cometricDoubleTraceFib (I := I) g₀ 4 x Y) from by
-    rw [unitModel, hY_def]
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [cometricDoubleTraceFib_toModel (I := I) g₀ 4 x Y]
-  rw [modelDoubleTrace_apply (E := E) 4 (cometricLmodel (I := I) g₀ x)]
-  rw [cometric_dualTrace_eq_orthoFrame_diag (I := I) g₀ x
-    (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
-    (Tensor0SSpace.toModel Y) m]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [hYval]
-  rfl
 
 set_option backward.isDefEq.respectTransparency false in
 omit [SigmaCompactSpace M] in
@@ -549,9 +390,9 @@ private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : Smooth
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [palatiniRicciContractionWeight_unitModel_gen (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 6) 3) S x
+    rw [Internal.ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ (Equiv.swap (1 : Fin 6) 3) S x
       ![(v0 : E), (v1 : E), (p : E), (q : E)]]
-    rw [palatiniCcTensorBilin_expand_left (I := I) (M := M) g₀ S x
+    rw [tensorBilinearPairing_expand_left (I := I) (M := M) g₀ S x
       (riemannOp (LeviCivita (I := I) g₀) x v0 p q) v1]
     refine Finset.sum_congr rfl fun e _ => ?_
     have h1 : unitModel (I := I) (M := M) g₀ 2 S x
@@ -633,9 +474,9 @@ private lemma palatiniRicciContractionWeights_unitModel_eq_kernel (g₀ : Smooth
             (ccOperatorFieldComp (I := I) (M := M) g₀ 0 2 6
               (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                 (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀)) S)) from rfl]
-    rw [palatiniRicciContractionWeight_unitModel_gen (I := I) (M := M) g₀ palatiniRicciContractionWeightBPerm S x
+    rw [Internal.ricciContractionWeight_unitModel_gen (I := I) (M := M) g₀ palatiniRicciContractionWeightBPerm S x
       ![(v0 : E), (v1 : E), (p : E), (q : E)]]
-    rw [palatiniCcTensorBilin_expand_right (I := I) (M := M) g₀ S x q
+    rw [tensorBilinearPairing_expand_right (I := I) (M := M) g₀ S x q
       (riemannOp (LeviCivita (I := I) g₀) x v0 p v1)]
     refine Finset.sum_congr rfl fun e _ => ?_
     have h1 : unitModel (I := I) (M := M) g₀ 2 S x
@@ -1008,78 +849,6 @@ private lemma connectionDifferenceQuadraticMonomial_chartBasis_eq (g₀ g₁ : S
   rw [map_smul, smul_apply, map_smul, smul_apply,
     smul_eq_mul, houter c]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatiniChartChristoffel_g0_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (α : M) (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => chartChristoffel (I := I) g₀ α i j k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-  classical
-  have hG := chartGramFamilyJointSmoothOn_const (I := I) g₀ α S
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => g₀) α hG i j k hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) g₀ α i j k r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  exact (hentryM.comp_contMDiffWithinAt p hmoveAt).congr (fun q _ => rfl) rfl
-
-omit [CompactSpace M] [BoundarylessManifold I M]
-  [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma metricPerturbationPath_chartGramMatrix_jointContMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α p.1 i j)
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
-  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' α
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst (fun p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, hs⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := hG i j hs hy
-  have hentryM : ContMDiffAt (𝓘(ℝ, ℝ × E)) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartGramOnE (I := I)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) α i j r.2) (p.2, extChartAt I α p.1) :=
-    hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ × E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') p := by
-    have hm := hmove p ⟨hx, hs⟩
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-    exact hm
-  refine (hentryM.comp_contMDiffWithinAt p hmoveAt).congr ?_ ?_
-  · intro q hq
-    have hqx : q.1 ∈ (extChartAt I α).source := by rw [extChartAt_source (I := I)]; exact hq.1
-    rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hqx]
-  · rw [Function.comp_apply, chartGramOnE_def, (extChartAt I α).left_inv hxsrc]
-
 omit [CompactSpace M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -1103,8 +872,9 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
               (extChartAt I α p.1) -
             chartChristoffel (I := I) g₀ α i j c (extChartAt I α p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := fun i j c =>
-    (metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α i j c).sub
-      (palatiniChartChristoffel_g0_jointContMDiffOn (I := I) g₀ α i j c)
+    (correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn
+      (I := I) g₀ T T' hδ hδ' α i j c).sub
+      (Internal.correctionField_chartChristoffel_g0_jointContMDiffOn (I := I) g₀ α i j c)
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
         (∑ c : Fin (Module.finrank ℝ E),
@@ -1131,12 +901,12 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
       refine (hΓd m k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd u c d).mul
-        (metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (Internal.correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
     · refine contMDiffOn_finsetSum (fun c _ => ?_)
       refine (hΓd u k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd m c d).mul
-        (metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (Internal.correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
   refine hcomb.congr (fun p hp => ?_)
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
@@ -1290,10 +1060,10 @@ private lemma connectionDifferenceQuadraticCommBiContraction_applyY_chartCoord_j
                   (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l p.1)])))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ') := by
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T'
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T'
       hδ hδ' α m n).mul ?_
     refine contMDiffOn_finsetSum (fun k _ => contMDiffOn_finsetSum (fun l _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T T'
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T T'
       hδ hδ' α k l).mul ?_
     exact (connectionDifferenceQuadraticCommKernel_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
       α m k (σc 0) (σc 1)).mul (hYpair n l)

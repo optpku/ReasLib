@@ -344,7 +344,7 @@ lemma subdifferential_nonempty_of_mem_interior
       intro v
       have hv0 : (v : V) = 0 := by
         have hmem : (v : V) ∈ (⊥ : Submodule ℝ V) := by
-          simpa [zeroPMap] using v.2
+          simp [zeroPMap]
         rw [Submodule.mem_bot] at hmem
         exact hmem
       simp [zeroPMap, hv0, hzero])
@@ -368,10 +368,9 @@ lemma subdifferential_nonempty_of_mem_interior
     intro p
     calc
       inner ℝ z p = L p := by
-        simpa [z] using
-          (InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := V) (x := p) (y := L))
+        simp [z]
       _ = ℓ p := by
-        simpa [L] using (LinearMap.mkContinuousOfExistsBound_apply (f := ℓ) ⟨C, hC⟩ p)
+        simp [L]
       _ ≤ d p := hℓle p
   refine ⟨z, ?_⟩
   -- The continuous Hahn-Banach witness now matches the directional-slope criterion already proved.

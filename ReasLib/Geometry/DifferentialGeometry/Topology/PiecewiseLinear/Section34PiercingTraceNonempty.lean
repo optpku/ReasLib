@@ -41,8 +41,8 @@ theorem section34_piercing_trace_nonempty_of_sides
   have hABd : Aa e ⊆ CpBd (ends e).1 := (hAa e).1 ▸ inter_subset_left
   have hACp := hABd.trans (hCp _).boundary_subset
   have hconn := (hAa e).2.isConnected.image _ ((hG _).continuousOn.mono hACp)
-  obtain ⟨x, hx⟩ := (hAa e).2.ends_nonempty.1.image (G (ends e).1)
-  obtain ⟨y, hy⟩ := (hAa e).2.ends_nonempty.2.image (G (ends e).1)
+  obtain ⟨x, hx⟩ := (hAa e).2.boundaries_nonempty.1.image (G (ends e).1)
+  obtain ⟨y, hy⟩ := (hAa e).2.boundaries_nonempty.2.image (G (ends e).1)
   have hmeet : (G (ends e).1 '' Aa e ∩ G (ends e).2 '' Cp (ends e).2).Nonempty :=
     ⟨x, image_mono (hAa e).2.first_subset hx, hside.1 hx⟩
   by_contra hnone

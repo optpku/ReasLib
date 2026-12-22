@@ -3,9 +3,25 @@ Integration reference: https://github.com/qinz1yang/differential-geometry
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Copyright (c) 2026 Joseph Tooby-Smith. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Joseph Tooby-Smith, Codex
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Module.ContinuousInverse
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # Lower semicontinuity of operator rank -/
 
@@ -52,5 +68,35 @@ theorem ContinuousAt.eventually_finrank_range_ge
     ∀ᶠ y in 𝓝 x,
       Module.finrank 𝕜 (A x).range ≤ Module.finrank 𝕜 (A y).range := by
   exact hA.tendsto.eventually_finrank_range_ge
+
+protected theorem ContinuousLinearMap.Internal.finrank_eq_real_dual
+    (E : Type*) [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
+    Module.finrank ℝ E = Module.finrank ℝ (E →L[ℝ] ℝ) :=
+  Subspace.dual_finrank_eq.symm.trans LinearMap.toContinuousLinearMap.finrank_eq
+
+protected theorem ContinuousLinearMap.Internal.isOpen_surjective_real
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] :
+    IsOpen {L : E →L[ℝ] F | Function.Surjective L} := by
+  rw [isOpen_iff_mem_nhds]
+  intro L hL
+  obtain ⟨R, hR⟩ :=
+    ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hL
+  have hLR : L.comp R = ContinuousLinearMap.id ℝ F := by
+    ext x
+    exact hR x
+  have hnh : Set.range (fun A : F ≃L[ℝ] F => (A : F →L[ℝ] F)) ∈ 𝓝 (L.comp R) := by
+    rw [hLR]
+    exact (ContinuousLinearEquiv.refl ℝ F).nhds
+  have hc : Continuous (fun S : E →L[ℝ] F => S.comp R) :=
+    continuous_id.clm_comp continuous_const
+  apply Filter.mem_of_superset (hc.continuousAt.preimage_mem_nhds hnh)
+  rintro S ⟨A, hA⟩
+  change (A : F →L[ℝ] F) = S.comp R at hA
+  have hs : Function.Surjective (S.comp R) := by
+    rw [← hA]
+    exact A.surjective
+  exact Function.Surjective.of_comp hs
 
 end

@@ -70,20 +70,20 @@ private theorem isStronglyCartesian_of_comp_discreteFibration
     [G.IsDiscreteFibration] {R : B} {a b : S} (f : R ⟶ F.obj b) (φ : a ⟶ b)
     [(F ⋙ G).IsStronglyCartesian (G.map f) φ] : F.IsStronglyCartesian f φ := by
   have hφ : F.IsHomLift f φ := isHomLift_of_comp_discreteFibration F G f φ inferInstance
-  letI : F.IsHomLift f φ := hφ
+  let : F.IsHomLift f φ := hφ
   have ha : F.obj a = R := IsHomLift.domain_eq F f φ
   cases ha
   refine { toIsHomLift := hφ, universal_property' := ?_ }
   intro a' g φ' hφ'
-  letI : (F ⋙ G).IsHomLift (G.map (g ≫ f)) φ' :=
+  let : (F ⋙ G).IsHomLift (G.map (g ≫ f)) φ' :=
     isHomLift_comp_of_lift F G hφ'
   let χ := IsStronglyCartesian.map (F ⋙ G) (G.map f) φ (G.map_comp g f) φ'
   refine ⟨χ, ⟨?_, ?_⟩, ?_⟩
   · exact isHomLift_of_comp_discreteFibration F G g χ inferInstance
   · exact IsStronglyCartesian.fac (F ⋙ G) (G.map f) φ (G.map_comp g f) φ'
   · intro ψ hψ
-    letI : F.IsHomLift g ψ := hψ.1
-    letI : (F ⋙ G).IsHomLift (G.map g) ψ := isHomLift_comp_of_lift F G hψ.1
+    let : F.IsHomLift g ψ := hψ.1
+    let : (F ⋙ G).IsHomLift (G.map g) ψ := isHomLift_comp_of_lift F G hψ.1
     exact IsStronglyCartesian.map_uniq (F ⋙ G) (G.map f) φ
       (G.map_comp g f) φ' ψ hψ.2
 
@@ -96,9 +96,9 @@ theorem IsFibered.of_comp_of_discreteFibration
   apply IsFibered.of_exists_isStronglyCartesian
   intro a R f
   let φ := IsPreFibered.pullbackMap (p := F ⋙ G) rfl (G.map f)
-  letI : (F ⋙ G).IsCartesian (G.map f) φ :=
+  let : (F ⋙ G).IsCartesian (G.map f) φ :=
     IsPreFibered.pullbackMap.IsCartesian (p := F ⋙ G) rfl (G.map f)
-  letI : (F ⋙ G).IsStronglyCartesian (G.map f) φ :=
+  let : (F ⋙ G).IsStronglyCartesian (G.map f) φ :=
     IsFibered.isStronglyCartesian_of_isCartesian (F ⋙ G) (G.map f) φ
   exact ⟨IsPreFibered.pullbackObj (p := F ⋙ G) rfl (G.map f), φ,
     isStronglyCartesian_of_comp_discreteFibration F G f φ⟩

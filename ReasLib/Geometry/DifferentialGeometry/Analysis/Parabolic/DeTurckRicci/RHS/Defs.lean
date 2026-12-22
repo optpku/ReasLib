@@ -29,10 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-noncomputable def smoothRiemannianMetricToInfty
-    (g : SmoothRiemannianMetric I M) :
-    SmoothRiemannianMetric I M := g
-
 private noncomputable def lieDerivMetricLinearMap
     (g : SmoothRiemannianMetric I M)
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
@@ -71,7 +67,7 @@ noncomputable def lieDerivMetricClm
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
   LinearMap.toContinuousLinearMap
-    (lieDerivMetricLinearMap (I := I) (smoothRiemannianMetricToInfty (I := I) g) W x)
+    (lieDerivMetricLinearMap (I := I) g W x)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem lieDerivMetricClm_apply
@@ -79,15 +75,15 @@ theorem lieDerivMetricClm_apply
     (W : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (x : M) (v w : TangentSpace I x) :
     lieDerivMetricClm (I := I) g W x v w
-      = lieDerivMetric (I := I) (smoothRiemannianMetricToInfty (I := I) g) W x v w := rfl
+      = lieDerivMetric (I := I) g W x v w := rfl
 
 noncomputable def deTurckRicciRHS
     (g_bg g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  (-2 : ℝ) • ricciTensor (I := I) (smoothRiemannianMetricToInfty (I := I) g) x +
+  (-2 : ℝ) • ricciTensor (I := I) g x +
     lieDerivMetricClm (I := I) g
-      (deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
-        (smoothRiemannianMetricToInfty (I := I) g_bg)) x
+      (deTurckVF (I := I) g
+        g_bg) x
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
@@ -101,7 +97,6 @@ theorem deTurckRicciRHS_apply
       smul_apply, smul_apply]
   rw [lieDerivMetricClm_apply]
   simp only [smul_eq_mul]
-  rfl
 
 end RicciFlow
 end PDE

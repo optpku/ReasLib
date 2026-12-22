@@ -14,7 +14,8 @@ public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 public import ReasLib.CategoryTheory.Homology.DoubleComplex.TotalComparison
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.RingTheory.Sequence.Koszul.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerModules
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic

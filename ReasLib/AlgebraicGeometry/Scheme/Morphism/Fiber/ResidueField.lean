@@ -9,6 +9,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.ResidueField
 
 /-!
@@ -36,12 +37,7 @@ noncomputable instance fiberResidueFieldAlgebra
     Algebra (S.residueField s) ((f.fiber s).residueField x) :=
   ResidueField.algebraOfSpec (f.fiberToSpecResidueField s) x
 
-/-- The structure morphism of a scheme-theoretic fibre is locally of finite type
-when the ambient morphism is. -/
-instance instLocallyOfFiniteType_fiberToSpecResidueField
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) :
-    LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-  inferInstanceAs (LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
+attribute [instance] instLocallyOfFiniteType_fiberToSpecResidueField
 
 end AlgebraicGeometry.Scheme.Hom
 

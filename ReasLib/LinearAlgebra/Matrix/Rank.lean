@@ -118,6 +118,32 @@ theorem Submodule.finrank_of_eq_mulVec_zero_set
 
 namespace Matrix
 
+/- Copyright (c) 2026 Zichen Wang, Zaiwen Wen. Released under Apache 2.0. -/
+/-- Full row rank over a field is detected by a nonzero maximal minor. -/
+theorem linearIndependent_iff_exists_minor {K : Type*} [Field K] {m n : ℕ}
+    (A : Matrix (Fin m) (Fin n) K) :
+    LinearIndependent K A ↔ ∃ e : Fin m ↪ Fin n, (A.submatrix id e).det ≠ 0 := by
+  classical
+  constructor
+  · intro hA
+    obtain ⟨κ, a, ha, hspan, hli⟩ := exists_linearIndependent' K A.col
+    let : Finite κ := Finite.of_injective a ha
+    let : Fintype κ := Fintype.ofFinite κ
+    have hcard : Fintype.card κ = m := by
+      rw [← finrank_span_eq_card hli, hspan, ← A.rank_eq_finrank_span_cols]
+      simpa using hA.rank_matrix
+    let e : Fin m ↪ Fin n :=
+      (Fintype.equivFinOfCardEq hcard).symm.toEmbedding.trans ⟨a, ha⟩
+    refine ⟨e, ?_⟩
+    have hcol : LinearIndependent K (A.submatrix id e).col := by
+      change LinearIndependent K ((A.col ∘ a) ∘ (Fintype.equivFinOfCardEq hcard).symm)
+      exact hli.comp _ (Equiv.injective _)
+    exact ((Matrix.isUnit_iff_isUnit_det _).mp
+      (Matrix.linearIndependent_col_iff_isUnit.mp hcol)).ne_zero
+  · rintro ⟨e, he⟩
+    apply LinearIndependent.of_comp (LinearMap.funLeft K K e)
+    exact Matrix.linearIndependent_rows_of_det_ne_zero he
+
 /-- A full-row-rank matrix contains an invertible square submatrix on
 some choice of columns. -/
 lemma exists_isUnit_column_submatrix_of_row_independent

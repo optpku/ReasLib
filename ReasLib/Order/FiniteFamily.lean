@@ -39,7 +39,7 @@ theorem exists_pos_le {ι : Type u} [Finite ι] {α : Type v} [LinearOrder α] [
     ∃ x, 0 < x ∧ x ≤ bound ∧ ∀ i, x ≤ threshold i := by
   classical
   by_cases hι : Nonempty ι
-  · letI : Fintype ι := Fintype.ofFinite ι
+  · let : Fintype ι := Fintype.ofFinite ι
     have hUniv : (Finset.univ : Finset ι).Nonempty := by
       obtain ⟨i⟩ := hι
       exact ⟨i, Finset.mem_univ i⟩

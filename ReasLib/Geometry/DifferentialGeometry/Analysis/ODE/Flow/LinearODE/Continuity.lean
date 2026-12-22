@@ -46,9 +46,6 @@ theorem linearODE_gronwall
     ((A₁ s).le_of_opNorm_le (hA s hs) _) (he s hs))
 
 omit [CompleteSpace G] in
-@[deprecated_arg hK_nn _hK_nn (since := "2026-12-15"),
-  deprecated_arg hZ₁_cont _hZ₁_cont (since := "2026-12-15"),
-  deprecated_arg hZ₂_cont _hZ₂_cont (since := "2026-12-15")]
 theorem linearODE_gronwall_forward
     {A₁ A₂ : ℝ → (G →L[ℝ] G)} {Z₁ Z₂ : ℝ → G} {h₀ β K η : ℝ}
     (_hK_nn : 0 ≤ K)
@@ -65,9 +62,6 @@ theorem linearODE_gronwall_forward
       le_rfl hA₁_bd hdiff_bd
 
 omit [CompleteSpace G] in
-@[deprecated_arg hK_nn _hK_nn (since := "2026-12-15"),
-  deprecated_arg hZ₁_cont _hZ₁_cont (since := "2026-12-15"),
-  deprecated_arg hZ₂_cont _hZ₂_cont (since := "2026-12-15")]
 theorem linearODE_gronwall_backward
     {A₁ A₂ : ℝ → (G →L[ℝ] G)} {Z₁ Z₂ : ℝ → G} {α h₀ K η : ℝ}
     (hαh₀ : α ≤ h₀) (_hK_nn : 0 ≤ K)

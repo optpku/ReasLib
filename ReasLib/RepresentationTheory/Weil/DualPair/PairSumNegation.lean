@@ -127,8 +127,9 @@ lemma Std.exists_theta_omega_map [RingHomInvPair σ σ] V g (hΓ : ∀ x, D.φ x
     (by aesop) (by simp_intro ..; erw [← Space.ω_ϱ, ← D.map_ϱ]; aesop)
     (D.map_vacElem ▸ (Space.dataInner_omega ..).trans
     V.dataInner_vacElem_vacElem), congr(√‖$(V₁.isThetaFunctional_rawTheta.2)‖)
-  peel h.eq_smul V₁.isThetaFunctional_rawTheta.1; simp_all [Space.theta_eq_rawTheta,
-    mul_mul_mul_comm ‹ℂ›, h.2, -ContinuousLinearMap.comp_apply]; tauto
+  refine (h.eq_smul V₁.isThetaFunctional_rawTheta.1).imp fun c _ ↦ ?_
+  simp_all [Space.theta_eq_rawTheta, mul_mul_mul_comm c, h.2, -ContinuousLinearMap.comp_apply]
+  tauto
 
 attribute [local simp] Function.comp_def blockEmb diagonal Space.vecAtPoint dotProduct funext_iff
   mem_ratVectors

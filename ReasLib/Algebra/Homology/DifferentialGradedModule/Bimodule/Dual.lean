@@ -54,54 +54,6 @@ private theorem castLinearMap_apply {M N N' : ModuleCat.{v} R} (h : N = N')
   cases h
   rfl
 
-private theorem castLinearMap_add {M N N' : ModuleCat.{v} R} (h : N = N')
-    (f g : M →ₗ[R] N) :
-    ModuleCat.castLinearMap h (f + g) =
-      ModuleCat.castLinearMap h f + ModuleCat.castLinearMap h g := by
-  cases h
-  rfl
-
-private theorem castLinearMap_smul {M N N' : ModuleCat.{v} R} (h : N = N')
-    (r : R) (f : M →ₗ[R] N) :
-    ModuleCat.castLinearMap h (r • f) = r • ModuleCat.castLinearMap h f := by
-  cases h
-  rfl
-
-private theorem cast_add (X : ℤ → ModuleCat.{v} R) {i j : ℤ} (h : i = j)
-    (x y : X i) :
-    cast (congrArg (fun n : ℤ ↦ (X n : Type v)) h) (x + y) =
-      cast (congrArg (fun n : ℤ ↦ (X n : Type v)) h) x +
-        cast (congrArg (fun n : ℤ ↦ (X n : Type v)) h) y := by
-  cases h
-  rfl
-
-private theorem cast_smul (X : ℤ → ModuleCat.{v} R) {i j : ℤ} (h : i = j)
-    (r : R) (x : X i) :
-    cast (congrArg (fun n : ℤ ↦ (X n : Type v)) h) (r • x) =
-      r • cast (congrArg (fun n : ℤ ↦ (X n : Type v)) h) x := by
-  cases h
-  rfl
-
-private theorem cast_mul_left (B : CochainDGAlgebra.{u, v} R) {i i' : ℤ}
-    (h : i = i') (j : ℤ) (b : B.X i) (c : B.X j) :
-    B.mul i' j (cast (congrArg (fun n : ℤ ↦ (B.X n : Type v)) h) b) c =
-      cast (congrArg (fun n : ℤ ↦ (B.X n : Type v)) (congrArg (· + j) h))
-        (B.mul i j b c) := by
-  cases h
-  rfl
-
-private theorem cast_mul_right (B : CochainDGAlgebra.{u, v} R) (i : ℤ) {j j' : ℤ}
-    (h : j = j') (b : B.X i) (c : B.X j) :
-    B.mul i j' b (cast (congrArg (fun n : ℤ ↦ (B.X n : Type v)) h) c) =
-      cast (congrArg (fun n : ℤ ↦ (B.X n : Type v)) (congrArg (i + ·) h))
-        (B.mul i j b c) := by
-  cases h
-  rfl
-
-end Dual
-
-namespace Dual
-
 /-- Degree reassociation for the evaluation formula
 `n tensor f ↦ (t ↦ n * f(t))`. -/
 theorem evaluationDegree (p s q : ℤ) :

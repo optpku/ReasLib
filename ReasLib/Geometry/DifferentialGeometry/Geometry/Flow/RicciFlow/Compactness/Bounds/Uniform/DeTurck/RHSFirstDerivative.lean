@@ -62,24 +62,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem centeredBasis
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
-      (∀ i, basis i = smoothOrthoFrame (I := I) g x i x) ∧
-      ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
-  refine ⟨smoothOrthoFrameBasis g x, smoothOrthoFrameBasis_apply g x, ?_⟩
-  intro i j
-  rw [smoothOrthoFrameBasis_apply, smoothOrthoFrameBasis_apply]
-  exact smoothOrthoFrame_orthonormal_at_center g x i j
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem cometricTrace_eq
     (g : SmoothRiemannianMetric I M) (p : ℕ) (x : M)
     (D : Tensor0SSpace (p + 2) I x) :
     cometricDoubleTraceFib (I := I) g p x D =
       metricTraceFirstTwo0STensor (I := I) g D := by
   classical
-  obtain ⟨basis, hbasis, horth⟩ := centeredBasis (I := I) g x
+  obtain ⟨basis, hbasis, horth⟩ :=
+    Geometry.Connection.Internal.exists_basis_smoothOrthoFrame_orthonormal (I := I) g x
   have hinv : MetricInverseInBasis (I := I) g x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
     intro i j
@@ -555,7 +545,8 @@ theorem uniformConnectionDifferenceZero
     dsimp [d]
     positivity
   intro x
-  obtain ⟨basis, _hbasis, horth⟩ := centeredBasis (I := I) g₀ x
+  obtain ⟨basis, _hbasis, horth⟩ :=
+    Geometry.Connection.Internal.exists_basis_smoothOrthoFrame_orthonormal (I := I) g₀ x
   have hinv : MetricInverseInBasis (I := I) g₀ x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
     intro i j
@@ -663,7 +654,8 @@ theorem uniformConnectionDifferenceOne
     dsimp [d]
     positivity
   intro x
-  obtain ⟨basis, _hbasis, horth⟩ := centeredBasis (I := I) g₀ x
+  obtain ⟨basis, _hbasis, horth⟩ :=
+    Geometry.Connection.Internal.exists_basis_smoothOrthoFrame_orthonormal (I := I) g₀ x
   have hinv : MetricInverseInBasis (I := I) g₀ x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
     intro i j
@@ -819,7 +811,8 @@ theorem uniformConnectionDifferenceTwo
     dsimp [d]
     positivity
   intro x
-  obtain ⟨basis, _hbasis, horth⟩ := centeredBasis (I := I) g₀ x
+  obtain ⟨basis, _hbasis, horth⟩ :=
+    Geometry.Connection.Internal.exists_basis_smoothOrthoFrame_orthonormal (I := I) g₀ x
   have hinv : MetricInverseInBasis (I := I) g₀ x basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ E))) := by
     intro i j
@@ -930,7 +923,7 @@ theorem uniformConnectionDifferenceTwo
     _ = connectionDifferenceTwoC (E := E) Λ := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
+protected theorem IntrinsicSpectral.Internal.connLow_self_zero
     (g : SmoothRiemannianMetric I M) :
     metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
@@ -955,7 +948,7 @@ private theorem wXi_base_eq
     metricLoweredConnectionDifference (I := I) (M := M) g₀ g₀ gBase =
       -metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
   simp only [metricLoweredConnectionDifference_eq_sub]
-  rw [connLow_self_zero (I := I) g₀, zero_sub]
+  rw [PDE.RicciFlow.IntrinsicSpectral.Internal.connLow_self_zero (I := I) g₀, zero_sub]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -1018,40 +1011,6 @@ private theorem wAlphaA_shift
       riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 0 1 i
         (deTurckVectorFieldCovector (I := I) (M := M) g₀ g₁ g_bg) x
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem riemannianFiberNormSq_neg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (-v) =
-      riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x (-v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise
-      (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_neg]
-  rw [← neg_one_smul ℝ
-    (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) v),
-    tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem riemannianFiberNormSq_iter_neg
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ)
-    (W : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((iteratedCovGrad (I := I) g r s j (-W)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((iteratedCovGrad (I := I) g r s j W).toSection x) := by
-  rw [iteratedCovGrad_neg]
-  rw [show
-    ((-(iteratedCovGrad (I := I) g r s j W)).toSection x) =
-        -((iteratedCovGrad (I := I) g r s j W).toSection x) from by
-      rw [SmoothCcTensor.toSection_neg]
-      rfl]
-  exact riemannianFiberNormSq_neg (I := I) g r (s + j) x _
-
 noncomputable def alphaOneC (Λ : ℝ) : ℝ :=
   Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 5 * connectionDifferenceTwoC (E := E) Λ)
 
@@ -1109,7 +1068,7 @@ private theorem uniformOmegaTwo_of
           ((iteratedCovGrad (I := I) g₀ 0 3 2
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase)).toSection x) := by
           exact congrArg (fun z : ℝ => d ^ 5 * z)
-            (riemannianFiberNormSq_iter_neg (I := I) g₀ 0 3 2
+            (Analysis.Spectral.Internal.riemannianFiberNormSq_iteratedCovGrad_neg (I := I) g₀ 0 3 2
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase) x)
     _ = d ^ 5 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 2) x

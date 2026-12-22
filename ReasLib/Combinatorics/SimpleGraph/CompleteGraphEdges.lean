@@ -37,6 +37,14 @@ pairs of distinct vertices.
 vertices. -/
 abbrev complete_graph_edges (n : ℕ) := {e : Sym2 (Fin n) // ¬ e.IsDiag}
 
+/- From the traveling salesman polytope by Ziyu Wang and Zaiwen Wen. -/
+/-- Two distinct vertices determine a non-diagonal edge. -/
+private theorem Sym2.mk_not_isDiag_of_ne {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    ¬ (s(i, j) : Sym2 (Fin n)).IsDiag := by
+  -- Distinct endpoints define a genuine complete-graph edge.
+  rw [Sym2.mk_isDiag_iff]
+  exact hij
+
 /-- A non-diagonal unordered pair
 is an edge of the complete graph. -/
 private theorem completeGraphEdgeProperty {n : ℕ} (e : complete_graph_edges n) :

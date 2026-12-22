@@ -98,7 +98,7 @@ lemma reflectedCorners_of_eq_top
       (hConv := hK.1 y)
       (hMid := midpoint_reflected u x)
       (hmNeBot := by simpa [gFirst] using huyFinite.1)
-      (hxBot := by simpa [gFirst, hxyTop])
+      (hxBot := by simp [gFirst, hxyTop])
   have hxRefyBot : K (2 • u - x) y = (⊥ : EReal) := by
     -- Negating the reflected first slice converts the top value back to `K = ⊥`.
     simpa [gFirst] using hxRefyTop
@@ -209,13 +209,13 @@ lemma finiteRectangle_of_axis_and_corner_finite
   have hε : 0 < ε := lt_min hεC hεD
   refine ⟨C, D, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- The direct bridge uses smaller symmetric balls around `u` and `v`.
-    simpa [C] using isOpen_ball
+    simp [C]
   · -- The center stays in the first shrunken ball.
     simpa [C, ε, Metric.mem_ball] using hε
   · -- Open metric balls are convex in these Euclidean coordinate spaces.
     simpa [C] using convex_ball u ε
   · -- The second shrunken ball is open for the same reason.
-    simpa [D] using isOpen_ball
+    simp [D]
   · -- Its center also lies in the ball.
     simpa [D, ε, Metric.mem_ball] using hε
   · -- The second ball is convex as well.
@@ -562,13 +562,13 @@ theorem finiteRectangle_of_mem_interior_finitenessDomain
   let D : Set (Fin n → ℝ) := Metric.ball v ε
   refine ⟨C, D, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- The first coordinate neighborhood is the open ball around `u`.
-    simpa [C] using isOpen_ball
+    simp [C]
   · -- The center belongs to its positive-radius ball.
     simpa [C, Metric.mem_ball] using hε
   · -- Balls are convex in Euclidean spaces.
     simpa [C] using convex_ball u ε
   · -- The second coordinate neighborhood is the matching ball around `v`.
-    simpa [D] using isOpen_ball
+    simp [D]
   · -- Its center also belongs to the ball.
     simpa [D, Metric.mem_ball] using hε
   · -- This ball is convex as well.

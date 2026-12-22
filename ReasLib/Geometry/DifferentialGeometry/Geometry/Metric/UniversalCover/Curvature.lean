@@ -535,9 +535,9 @@ theorem metricScalarAt_lifted (g : SmoothRiemannianMetric I M)
     simpa [b1, e, ex, eb, tangentSpaceModelContinuousLinearEquiv_apply] using
       ricciTensor_lifted_natural (I := I) (M := M) g x'
         (bb i) (bb i)
-        (chartRiemannBasisIdentity_holds (I := I)
+        (chartRiemannBasisIdentity_LeviCivita (I := I)
           (liftedMetric (I := I) g) x')
-        (chartRiemannBasisIdentity_holds (I := I) g (proj x'))
+        (chartRiemannBasisIdentity_LeviCivita (I := I) g (proj x'))
   simp only [identityInvMetric, diagonalInvMetric]
   rw [Finset.sum_eq_single i]
   · simp [hric]

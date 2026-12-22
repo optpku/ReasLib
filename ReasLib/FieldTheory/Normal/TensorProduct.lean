@@ -89,18 +89,18 @@ private theorem surjectiveOfTprodFormula {ι : Type*} [Fintype ι]
   have hKL : Algebra.IsAlgebraic K L := by
     by_contra hKL
     -- Local instance justification (proof-local temporary data): record the contrary transcendence hypothesis.
-    letI : Algebra.Transcendental K L :=
+    let : Algebra.Transcendental K L :=
       (Algebra.transcendental_iff_not_isAlgebraic).2 hKL
     -- Local instance justification (proof-local temporary data): derive infinitude of embeddings from transcendence.
-    letI : Infinite (Field.Emb K L) := Field.infinite_emb_of_transcendental K L
+    let : Infinite (Field.Emb K L) := Field.infinite_emb_of_transcendental K L
     exact Finite.false (Finite.of_fintype (Field.Emb K L))
   -- Local instance justification (proof-local temporary data): make the established algebraicity fact available to typeclass search.
-  letI : Algebra.IsAlgebraic K L := hKL
+  let : Algebra.IsAlgebraic K L := hKL
   -- Local instance justification (proof-local temporary data): compose algebraicity through the algebraic closure.
-  letI : Algebra.IsAlgebraic K (AlgebraicClosure L) :=
+  let : Algebra.IsAlgebraic K (AlgebraicClosure L) :=
     Algebra.IsAlgebraic.trans K L (AlgebraicClosure L)
   -- Local instance justification (proof-local temporary data): restrict algebraicity to the normal-closure subfield.
-  letI : Algebra.IsAlgebraic K N := Algebra.IsAlgebraic.of_injective ιN Subtype.val_injective
+  let : Algebra.IsAlgebraic K N := Algebra.IsAlgebraic.of_injective ιN Subtype.val_injective
   let eSub : Subalgebra K N ≃o IntermediateField K N := subalgebraEquivIntermediateField
   let R : IntermediateField K N := eSub φ.range
   have hRsub : R.toSubalgebra = φ.range := by

@@ -162,14 +162,6 @@ theorem IdentityInitializedStrongWolfeOperatorCertificate.gradientNorm_liminf_po
   IdentityInitializedOperatorCertificate.gradientNorm_liminf_pos_of_tendsto
     c.toIdentityInitializedOperatorCertificate hL hTendsto
 
-/-- The identity-initialized operator certificate exposes its exact initial
-inverse-Hessian identity as a direct semantic projection. -/
-theorem IdentityInitializedOperatorCertificate.initialInverseHessian_is_identity
-    {ι : Type u} [Fintype ι] {m M c₁ c₂ : ℝ}
-    (c : IdentityInitializedOperatorCertificate ι m M c₁ c₂) :
-    c.inverseHessian 0 = 1 :=
-  c.initialInverseHessian_eq_one
-
 /-- The strong identity-initialized certificate preserves the exact initial
 inverse-Hessian identity from its underlying operator certificate. -/
 theorem IdentityInitializedStrongWolfeOperatorCertificate.initialInverseHessian_is_identity

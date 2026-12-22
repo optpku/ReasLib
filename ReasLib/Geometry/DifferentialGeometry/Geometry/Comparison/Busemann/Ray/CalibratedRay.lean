@@ -121,11 +121,11 @@ private theorem normalized_minimizing_vector
     exact hlength
   have hd : 0 < dist x q := dist_pos.mpr hxq
   have hww : g.inner x w w = dist x q ^ 2 := by
-    rw [← hlength', Real.sq_sqrt (gInner_self_nonneg g x w)]
+    rw [← hlength', Real.sq_sqrt (metric_inner_self_nonneg g x w)]
   let v : TangentSpace I x := (dist x q)⁻¹ • w
   have hv : g.inner x v v = 1 := by
     dsimp only [v]
-    rw [gInner_smul_self, hww, ← mul_pow, inv_mul_cancel₀ hd.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self, hww, ← mul_pow, inv_mul_cancel₀ hd.ne', one_pow]
   refine ⟨v, hv, ?_⟩
   have hscale : dist x q • v = w := by
     dsimp only [v]

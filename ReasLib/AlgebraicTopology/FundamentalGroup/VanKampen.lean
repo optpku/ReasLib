@@ -725,7 +725,7 @@ private theorem stage_cover_member_path_source
       stage_cover_member_basepoint O x hx S i := by
   -- Evaluate the lifted path at `0` and use the source condition of the ambient stage path.
   ext
-  simpa [stage_cover_member_basepoint, stage_union_basepoint] using (γ y.1).source
+  simp [stage_union_basepoint]
 
 /-- The lifted stage path ends at the specified point of the literal
 stage member. -/
@@ -741,7 +741,7 @@ private theorem stage_cover_member_path_target
     (⟨γ y.1 1, hγ i y.1 y.2 1⟩ : stage_cover O S i) = y := by
   -- Evaluate the lifted path at `1` and use the target condition of the ambient stage path.
   ext
-  simpa using (γ y.1).target
+  simp
 
 /-- The normalized stage path family gives a path from the chosen
 basepoint to any point of a literal stage member. -/
@@ -965,7 +965,8 @@ private theorem stage_groupoid_to_stage_single_obj_map_id
         (stage_basepoint_path_iso O x hx S γ hγ i y).inv) :
       FundamentalGroup (stage_cover O S i) (stage_cover_member_basepoint O x hx S i)) = 1 := by
   -- The chosen basepoint isomorphism cancels its inverse on identity morphisms.
-  simp only [Category.id_comp, Iso.hom_inv_id] <;> rfl
+  simp only [Category.id_comp, Iso.hom_inv_id]
+  rfl
 
 /-- The reverse functor on a literal stage member converts
 composition in the groupoid to multiplication in the fundamental group. -/
@@ -1244,7 +1245,8 @@ private noncomputable def stage_union_groupoid_to_single_obj
         𝟙 y ≫
         (stage_union_basepoint_path_iso O x hx S γ y).inv) :
       FundamentalGroup (stageUnion O S) (stage_union_basepoint O x hx S)) = 1
-    simp only [Category.id_comp, Iso.hom_inv_id] <;> rfl
+    simp only [Category.id_comp, Iso.hom_inv_id]
+    rfl
   map_comp {X} {Y} {Z} f g := by
     apply End.ext
     change (stage_union_basepoint_path_iso O x hx S γ X).hom ≫
@@ -1928,7 +1930,8 @@ private theorem stage_groupoid_desc_to_group_hom_basepoint_factorization
         single_obj_ulift_functor G := by
   refine CategoryTheory.Functor.ext (fun _ ↦ rfl) ?_
   intro X Y g
-  simp only [Functor.comp_map, eqToHom_refl, Category.id_comp, Category.comp_id] <;> rfl
+  simp only [Functor.comp_map, eqToHom_refl, Category.id_comp, Category.comp_id]
+  rfl
 
 /-- If a descended stage groupoid functor agrees with a chosen stage leg
 on a literal cover member, then the induced group hom on stage loops agrees with that stage leg. -/
@@ -2154,14 +2157,7 @@ private theorem stage_restricted_fundamental_group_desc_fac
       ((fundamental_groupoid_cover_cocone (stage_cover O S)).ι.app i) ≫
           stage_restricted_groupoid_desc O x hx hpath S C =
         (stage_restricted_groupoid_cocone_of_group_cocone O x hx hpath S C).ι.app i := by
-    simpa [stage_restricted_groupoid_desc] using
-      (fundamental_groupoid_is_colimit_of_path_connected_open_cover
-          (stage_cover O S)
-          (stage_cover_isOpenCover O S)
-          (stage_cover_path_connected O S hpath)
-          (stage_cover_closed_under_nonempty_finite_intersections O S)).fac
-        (stage_restricted_groupoid_cocone_of_group_cocone O x hx hpath S C)
-        i
+    simp [stage_restricted_groupoid_desc]
   -- Then convert that functor-level factorization into the required group-level one.
   simpa [stage_restricted_fundamental_group_desc,
     stage_restricted_groupoid_cocone_of_group_cocone] using
@@ -2368,7 +2364,7 @@ private theorem stage_union_inclusion_based_hom_w
   change (((toTopCat (TopCat.of X)).map
       (homOfLE (finite_intersection_closed_union_mono O hST))).hom)
       (stage_union_basepoint O x hx S) = stage_union_basepoint O x hx T
-  simpa using stage_union_inclusion_basepoint O x hx hST
+  simp
 
 /-- Enlarging a finite stage gives the canonical morphism of based
 spaces between the corresponding stage unions. -/
@@ -2410,9 +2406,7 @@ private theorem stage_member_enlargement_based_obj_eq
       ⟨((show ↥(S : Finset ι) from i) : ι), hST i.2⟩
     based_open_cover_member O x hx (stage_cover_to_ambient_obj O S i) =
       based_open_cover_member O x hx (stage_cover_to_ambient_obj O T iT) := by
-  simpa [stage_cover_to_ambient_obj_eq O hST i] using
-    congrArg (based_open_cover_member O x hx)
-      (stage_cover_to_ambient_obj_eq O hST i)
+  simp [stage_cover_to_ambient_obj_eq O hST i]
 
 /-- The shared ambient group-diagram object underlying a literal stage
 member does not depend on whether that member is viewed inside `S` or inside a larger stage `T`.
@@ -2427,9 +2421,7 @@ private theorem stage_member_enlargement_obj_eq
       ⟨((show ↥(S : Finset ι) from i) : ι), hST i.2⟩
     (FundamentalGroup.openCoverDiagram O x hx).obj (stage_cover_to_ambient_obj O S i) =
       (FundamentalGroup.openCoverDiagram O x hx).obj (stage_cover_to_ambient_obj O T iT) := by
-  simpa [stage_cover_to_ambient_obj_eq O hST i] using
-    congrArg ((FundamentalGroup.openCoverDiagram O x hx).obj)
-      (stage_cover_to_ambient_obj_eq O hST i)
+  simp [stage_cover_to_ambient_obj_eq O hST i]
 
 /-- Enlarging a literal stage member gives the canonical based-space
 isomorphism obtained by passing through the shared ambient cover member. -/
@@ -2592,7 +2584,7 @@ private theorem stage_member_enlargement_ambient_leg_eq
     ⟨((show ↥(S : Finset ι) from i) : ι), hST i.2⟩
   -- Unfold both ambient stage legs and cancel the common ambient comparison through the shared
   -- cover member underlying `i`.
-  simp only [stage_group_cocone_of_ambient_cocone, Category.assoc]
+  simp only [stage_group_cocone_of_ambient_cocone]
   calc
     fundamentalGroupFunctor.map
           ((stage_cover_member_based_iso O x hx S i).hom ≫
@@ -2607,11 +2599,7 @@ private theorem stage_member_enlargement_ambient_leg_eq
     _ =
       fundamentalGroupFunctor.map (stage_cover_member_based_iso O x hx S i).hom ≫
           C.ι.app (stage_cover_to_ambient_obj O S i) := by
-            simpa [iT] using congrArg
-              (fun j ↦
-                fundamentalGroupFunctor.map (stage_cover_member_based_iso O x hx S i).hom ≫
-                  C.ι.app j)
-              (stage_cover_to_ambient_obj_eq O hST i)
+            simp [iT]
 
 /-- The descended finite-stage morphisms are compatible under stage
 enlargement. -/
@@ -2695,11 +2683,11 @@ private noncomputable def ambient_loop_in_stage
     source' := by
       -- Both endpoints are the same ambient point `x`; only the stage-membership proof changes.
       apply Subtype.ext
-      simpa [stage_union_basepoint] using γ.source
+      simp
     target' := by
       -- The target endpoint is handled identically.
       apply Subtype.ext
-      simpa [stage_union_basepoint] using γ.target }
+      simp }
 
 /-- After enlarging a finite stage, the lifted ambient loop becomes the
 same literal loop in the larger stage. -/
@@ -2862,7 +2850,7 @@ private theorem path_range_subset_of_homotopy_source
   -- Evaluate the homotopy on the left edge of the square to recover the source loop.
   intro y hy
   rcases hy with ⟨t, rfl⟩
-  exact hH ⟨(0, t), by simpa using H.map_zero_left t⟩
+  exact hH ⟨(0, t), by simp⟩
 
 /-- If a loop homotopy stays inside one finite stage, then the target
 loop already stays inside that stage. -/
@@ -2875,7 +2863,7 @@ private theorem path_range_subset_of_homotopy_target
   -- Evaluate the homotopy on the right edge of the square to recover the target loop.
   intro y hy
   rcases hy with ⟨t, rfl⟩
-  exact hH ⟨(1, t), by simpa using H.map_one_left t⟩
+  exact hH ⟨(1, t), by simp⟩
 
 /-- If two loops both stay inside one finite stage, then their
 concatenation stays inside that stage as well. -/
@@ -2919,11 +2907,11 @@ private noncomputable def ambient_loop_homotopy_in_stage
   · intro t
     -- On the left edge we recover the lifted source loop.
     apply Subtype.ext
-    simpa [ambient_loop_in_stage] using H.map_zero_left t
+    simp [ambient_loop_in_stage]
   · intro t
     -- On the right edge we recover the lifted target loop.
     apply Subtype.ext
-    simpa [ambient_loop_in_stage] using H.map_one_left t
+    simp [ambient_loop_in_stage]
   · intro t y hy
     -- Along the top and bottom edges the ambient homotopy stays at the common basepoint.
     apply Subtype.ext
@@ -3090,9 +3078,7 @@ private theorem ambient_desc_well_defined_of_stage_reduction
             change
               (stage_restricted_fundamental_group_desc O x hx hpath S
                     (stage_group_cocone_of_ambient_cocone O x hx C S)).hom 1 = 1
-            simpa using
-              (stage_restricted_fundamental_group_desc O x hx hpath S
-                (stage_group_cocone_of_ambient_cocone O x hx C S)).hom.map_one
+            simp
   · intro a b
     rcases a with ⟨a⟩
     rcases b with ⟨b⟩
@@ -3545,7 +3531,7 @@ private theorem ambient_desc_fac_of_stage_reduction
             (stage_group_cocone_of_ambient_cocone O x hx C S).ι.app iS =
           C.ι.app j := by
       -- The singleton-stage cocone leg is exactly the ambient cocone leg for `j`.
-      simp [stage_group_cocone_of_ambient_cocone, iS, Category.assoc]
+      simp [stage_group_cocone_of_ambient_cocone, iS]
     exact hrestrict.trans (hstage.trans htarget)
   calc
     (FundamentalGroup.openCoverCocone O x hx).ι.app j ≫
@@ -3646,8 +3632,7 @@ theorem FundamentalGroup.openCoverIsColimit_desc_fac
     (FundamentalGroup.openCoverCocone O x hx).ι.app i ≫
         (FundamentalGroup.openCoverIsColimit O hO x hx hpath hinter).desc S =
       S.ι.app i := by
-  simpa using
-    (FundamentalGroup.openCoverIsColimit O hO x hx hpath hinter).fac S i
+  simp
 
 /-- The inclusion `U ∩ V ↪ U` induces the canonical map on fundamental groups at the common
 basepoint `x`. -/
@@ -3756,8 +3741,7 @@ private theorem normal_closure_range_le_left_to_union_ker
           _ = (FundamentalGroup.map (inclusion' V).hom ⟨x, hxV⟩) 1 := by
                 rw [hright_eq_one]
           _ = 1 := by
-                simpa using
-                  (MonoidHom.map_one (FundamentalGroup.map (inclusion' V).hom ⟨x, hxV⟩)))
+                simp)
 
 /-- The three-piece van Kampen cover used for the decomposition
 `X = (U ∩ V) ∪ U ∪ V`. -/
@@ -4181,7 +4165,7 @@ private theorem union_cover_three_trivial_right_naturality
             (union_cover_three_basepoint_mem U V x hxU hxV)).map f).hom) = 1 :=
       monoid_hom_from_right_eq_one V x hxV _
     -- Any map sourced from `V` is trivial because `π₁(V,x)` is trivial.
-    simpa [union_cover_three_leg] using! hcomp
+    simp [union_cover_three_leg]
   · have hcomp :
       (union_cover_three_leg U V x hxU hxV φ (show TopologicalSpace.IsOpenCover.Index
           (union_cover_three U V) from (1 : Fin 3))).comp

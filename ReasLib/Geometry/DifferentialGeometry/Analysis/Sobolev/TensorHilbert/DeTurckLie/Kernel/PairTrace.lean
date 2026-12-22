@@ -129,7 +129,7 @@ private lemma deTurckLieConnectionDifferenceDerivativeSymCc_unitModel_apply (g�
     show (Equiv.swap (0 : Fin 4) 1) 3 = 3 from by decide]
 
 omit [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
+lemma _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_succ_cometricDoubleTraceField_eq_zero (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
     iteratedCovGrad (I := I) g₀ (s + 2) s (m + 1)
       (pureTrace g₀ g₀ s) = 0 := by
   induction m with
@@ -139,7 +139,7 @@ private lemma iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenc
   | succ m' ih =>
       rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
-private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -152,13 +152,13 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
         riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + j) x
             ((iteratedCovGrad (I := I) g₀ (s + 2) s j
               (pureTrace g₀ g₁ s)).toSection x) ≤
-          C j * antidiagonalTupleGridPartialSum
+          C j * antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x)) (j + 1) := by
   classical
   obtain ⟨S, hS_nn, hS⟩ := CurvatureCoefficientDifferenceJetTower.exists_riemannianFiberNormSq_iteratedCovGrad_sharpFlatEndoCc_tgrid
     (I := I) (M := M) g₀ hδ₀
-  obtain ⟨c0, hc0_nn, hc0⟩ := exists_fixedField_riemannianFiberNormSq_jet_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ (s + 2) s
+  obtain ⟨c0, hc0_nn, hc0⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ (s + 2) s
     (pureTrace g₀ g₀ s)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
@@ -214,7 +214,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
                 (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) = 0 := by
     intro i' _ hi'0
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi'0
-    rw [iteratedCovGrad_succ_cometricDT_zero_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ s m]
+    rw [Parabolic.TensorSpectral.iteratedCovGrad_succ_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ s m]
     rw [show ((0 : SmoothCcTensor g₀ (s + 2) (s + (m + 1))).toSection x) =
         (0 : TensorRSSpace (s + 2) (s + (m + 1)) I x) from by
       rw [SmoothCcTensor.toSection_zero]; rfl]
@@ -250,14 +250,14 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
           (slotInsertEndoCc (I := I) (M := M) g₀ (s + 1)
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x)) ≤
       (∑ l ∈ Finset.range (j + 1), fr ^ (s + 1) * S l) *
-        antidiagonalTupleGridPartialSum b (j + 1) := by
+        antidiagonalTupleGridWindow b (j + 1) := by
     rw [show j + 1 - 0 = j + 1 from rfl]
     rw [Finset.sum_mul]
     refine Finset.sum_le_sum fun l hl => ?_
     rw [Finset.mem_range] at hl
     refine le_trans (hsFlat l) ?_
     refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (by positivity) (hS_nn l))
-    exact antidiagonalTupleGrid_le_partialSum b hb (by omega)
+    exact antidiagonalTupleGrid_le_window b hb (by omega)
   have hriemannianFiberNormSq_nn : 0 ≤ riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + 0) x
       ((iteratedCovGrad (I := I) g₀ (s + 2) s 0
         (pureTrace g₀ g₀ s)).toSection x) :=
@@ -287,7 +287,7 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + j) x
             ((iteratedCovGrad (I := I) g₀ 6 2 j
               (cometricDoublePairTraceCoefficient g₀ g₁)).toSection x) ≤
-          C j * antidiagonalTupleGridPartialSum
+          C j * antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x)) (j + 1) := by
   classical
@@ -303,8 +303,8 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
     ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) with hb_def
   have hb : ∀ l, 0 ≤ b l :=
     fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _
-  set W : ℝ := antidiagonalTupleGridPartialSum b (j + 1) with hW_def
-  have hW_nn : 0 ≤ W := antidiagonalTupleGridPartialSum_nonneg b hb (j + 1)
+  set W : ℝ := antidiagonalTupleGridWindow b (j + 1) with hW_def
+  have hW_nn : 0 ≤ W := antidiagonalTupleGridWindow_nonneg b hb (j + 1)
   refine le_trans
     (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
     (I := I) (M := M) g₀ j 6 4 2
@@ -325,13 +325,13 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (2 + i') x
         ((iteratedCovGrad (I := I) g₀ 4 2 i'
           (pureTrace g₀ g₁ 2)).toSection x) ≤
-        C2 i' * antidiagonalTupleGridPartialSum b (i' + 1) :=
+        C2 i' * antidiagonalTupleGridWindow b (i' + 1) :=
       hC2 g₁ T htie hδ_le hδ0 hbound i' x
     have hA2 : (∑ l ∈ Finset.range (j + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
           ((iteratedCovGrad (I := I) g₀ 6 4 l
             (pureTrace g₀ g₁ 4)).toSection x)) ≤
-        ∑ l ∈ Finset.range (j + 1 - i'), C4 l * antidiagonalTupleGridPartialSum b (l + 1) :=
+        ∑ l ∈ Finset.range (j + 1 - i'), C4 l * antidiagonalTupleGridWindow b (l + 1) :=
       Finset.sum_le_sum fun l _ => hC4 g₁ T htie hδ_le hδ0 hbound l x
     have hsum_nn : 0 ≤ ∑ l ∈ Finset.range (j + 1 - i'),
         riemannianFiberNormSq (I := I) (M := M) g₀ 6 (4 + l) x
@@ -339,8 +339,8 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
             (pureTrace g₀ g₁ 4)).toSection x) :=
       Finset.sum_nonneg fun l _ =>
         riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 6 (4 + l) x _
-    have hA1_rhs_nn : 0 ≤ C2 i' * antidiagonalTupleGridPartialSum b (i' + 1) :=
-      mul_nonneg (hC2_nn i') (antidiagonalTupleGridPartialSum_nonneg b hb (i' + 1))
+    have hA1_rhs_nn : 0 ≤ C2 i' * antidiagonalTupleGridWindow b (i' + 1) :=
+      mul_nonneg (hC2_nn i') (antidiagonalTupleGridWindow_nonneg b hb (i' + 1))
     refine le_trans (mul_le_mul hA1 hA2 hsum_nn hA1_rhs_nn) ?_
     rw [Finset.mul_sum]
     rw [show (C2 i' * ∑ l ∈ Finset.range (j + 1 - i'),
@@ -350,16 +350,16 @@ theorem deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_anti
       rw [Finset.mul_sum, Finset.sum_mul]]
     refine Finset.sum_le_sum fun l hl => ?_
     rw [Finset.mem_range] at hl
-    have hpair : antidiagonalTupleGridPartialSum b (i' + 1) * antidiagonalTupleGridPartialSum b
+    have hpair : antidiagonalTupleGridWindow b (i' + 1) * antidiagonalTupleGridWindow b
       (l + 1) ≤
-        antidiagonalTuplePairCount (i' + 1) (l + 1) * antidiagonalTupleGridPartialSum b (j + 1) :=
-      antidiagonalTupleGridPartialSum_mul_le b hb (i' + 1) (l + 1) (j + 1) (by omega)
-    calc C2 i' * antidiagonalTupleGridPartialSum b (i' + 1) *
-           (C4 l * antidiagonalTupleGridPartialSum b (l + 1))
-        = (C2 i' * C4 l) * (antidiagonalTupleGridPartialSum b (i' + 1) *
-          antidiagonalTupleGridPartialSum b (l + 1)) := by ring
+        antidiagonalTuplePairCount (i' + 1) (l + 1) * antidiagonalTupleGridWindow b (j + 1) :=
+      antidiagonalTupleGridWindow_mul_le_of_add_le b hb (i' + 1) (l + 1) (j + 1) (by omega)
+    calc C2 i' * antidiagonalTupleGridWindow b (i' + 1) *
+           (C4 l * antidiagonalTupleGridWindow b (l + 1))
+        = (C2 i' * C4 l) * (antidiagonalTupleGridWindow b (i' + 1) *
+          antidiagonalTupleGridWindow b (l + 1)) := by ring
       _ ≤ (C2 i' * C4 l) * (antidiagonalTuplePairCount (i' + 1) (l + 1) *
-        antidiagonalTupleGridPartialSum b (j + 1)) := by
+        antidiagonalTupleGridWindow b (j + 1)) := by
           refine mul_le_mul_of_nonneg_left hpair ?_
           exact mul_nonneg (hC2_nn i') (hC4_nn l)
       _ = (C2 i' * (C4 l * antidiagonalTuplePairCount (i' + 1) (l + 1))) * W := by

@@ -24,7 +24,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {S : Type u₂} [Category.{v₂} S]
@@ -55,11 +55,11 @@ noncomputable abbrev Reindex.compAmbientIso
 theorem Reindex.compAmbientIso.hom.isHomLift
     {U V W : C} (f : V ⟶ U) (g : W ⟶ V) (x : Fiber p U) :
     p.IsHomLift (𝟙 W) (Reindex.compAmbientIso χ f g x).hom := by
-  letI : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
     (χ.reindexLift f x).isStronglyCartesian
-  letI : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
+  let : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
     (χ.reindexLift g (f⁎[χ] x)).isStronglyCartesian
-  letI : p.IsStronglyCartesian (g ≫ f) (χ.cartesianHom (g ≫ f) x) :=
+  let : p.IsStronglyCartesian (g ≫ f) (χ.cartesianHom (g ≫ f) x) :=
     (χ.reindexLift (g ≫ f) x).isStronglyCartesian
   exact IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p
     (g := Iso.refl W) (Category.id_comp (g ≫ f)).symm
@@ -70,7 +70,7 @@ theorem Reindex.compAmbientIso.hom.isHomLift
 theorem Reindex.compAmbientIso.inv.isHomLift
     {U V W : C} (f : V ⟶ U) (g : W ⟶ V) (x : Fiber p U) :
     p.IsHomLift (𝟙 W) (Reindex.compAmbientIso χ f g x).inv := by
-  letI := Reindex.compAmbientIso.hom.isHomLift χ f g x
+  let := Reindex.compAmbientIso.hom.isHomLift χ f g x
   exact IsHomLift.lift_id_inv p W (Reindex.compAmbientIso χ f g x)
 
 /-- The component at `x` of the composition comparison
@@ -95,11 +95,11 @@ theorem Reindex.compIsoApp.hom.fac
     (Reindex.compIsoApp χ f g x).hom.1 ≫
         χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x =
       χ.cartesianHom (g ≫ f) x := by
-  letI : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
     (χ.reindexLift f x).isStronglyCartesian
-  letI : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
+  let : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
     (χ.reindexLift g (f⁎[χ] x)).isStronglyCartesian
-  letI : p.IsStronglyCartesian (g ≫ f) (χ.cartesianHom (g ≫ f) x) :=
+  let : p.IsStronglyCartesian (g ≫ f) (χ.cartesianHom (g ≫ f) x) :=
     (χ.reindexLift (g ≫ f) x).isStronglyCartesian
   change IsStronglyCartesian.map p (g ≫ f)
       (χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x)
@@ -126,12 +126,12 @@ private theorem comp_hom_ext
     {z : Fiber p W} {φ ψ : z ⟶ g⁎[χ] (f⁎[χ] x)}
     (h : φ.1 ≫ χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x =
       ψ.1 ≫ χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x) : φ = ψ := by
-  letI : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
+  let : p.IsStronglyCartesian f (χ.cartesianHom f x) :=
     (χ.reindexLift f x).isStronglyCartesian
-  letI : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
+  let : p.IsStronglyCartesian g (χ.cartesianHom g (f⁎[χ] x)) :=
     (χ.reindexLift g (f⁎[χ] x)).isStronglyCartesian
-  letI := φ.2
-  letI := ψ.2
+  let := φ.2
+  let := ψ.2
   apply Fiber.hom_ext
   exact IsCartesian.ext p (g ≫ f)
     (χ.cartesianHom g (f⁎[χ] x) ≫ χ.cartesianHom f x) φ.1 ψ.1 h

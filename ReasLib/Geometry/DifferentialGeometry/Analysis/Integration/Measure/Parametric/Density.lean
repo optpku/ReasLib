@@ -110,7 +110,7 @@ theorem paramDensity_eq_abs_det_mul_chartDensity_of_mdifferentiableAt
   rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
 
 omit [Module.Finite ℝ E] in
-private lemma contDiffOn_extChartAt_comp
+protected lemma Internal.contDiffOn_extChartAt_comp
     {f : E → M} {U s : Set E} (hf : ContMDiffOn (modelWithCornersSelf ℝ E) I 1 f U)
     (hsU : s ⊆ U) (y₀ : M) (hs_chart : ∀ x ∈ s, f x ∈ (chartAt H y₀).source) :
     ContDiffOn ℝ 1 (fun x : E => extChartAt I y₀ (f x)) s := by
@@ -130,7 +130,7 @@ private lemma continuousOn_paramDensity_on_chart
       f x ∈ (trivializationAt E (TangentSpace I) y₀).baseSet) :
     ContinuousOn (paramDensity (I := I) g f) s := by
   have hcoord : ContDiffOn ℝ 1 (fun x : E => extChartAt I y₀ (f x)) s :=
-    contDiffOn_extChartAt_comp (I := I) hf hsU y₀ (fun x hx => by
+    Internal.contDiffOn_extChartAt_comp (I := I) hf hsU y₀ (fun x hx => by
       simpa only [trivializationAt_baseSet_eq_chartAt_source (I := I)] using hs_chart x hx)
   have hderiv : ContinuousOn
       (fun x : E => fderiv ℝ (fun z : E => extChartAt I y₀ (f z)) x) s :=

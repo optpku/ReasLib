@@ -192,10 +192,10 @@ lemma convexCombinationLowerBound_of_quadraticUpperModel
           abel_nf
         rw [hycancel]
       _ = -(t • x - t • y) := by
-        simpa [sub_eq_add_neg] using (neg_sub (t • x) (t • y)).symm
+        simp [sub_eq_add_neg]
       _ = -(t • (x - y)) := by rw [smul_sub]
       _ = (-t) • (x - y) := by
-        simpa using (neg_smul t (x - y)).symm
+        simp
   have hxtx : xt - x = -((1 - t) • (x - y)) := by
     calc
       xt - x = -(x - xt) := by abel_nf

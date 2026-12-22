@@ -103,7 +103,7 @@ theorem exists_boundaryEdgeSheet
     exact (hpzero x (hhull hσ x hxh)).mpr hxL
   have hlin : ∀ v, f (v - x) = ℓ (A' v) := by
     intro v
-    have h := A'.linearMap_vsub v x
+    have h := A'.linear_apply_vsub v x
     rw [vsub_eq_sub, vsub_eq_sub] at h
     rw [hf, h, map_sub, hAx, sub_zero]
   have hBv0 : ∀ v ∈ ({a, b} : Finset (EuclideanSpace ℝ (Fin 2))), ℓ (φ v) = 0 := by
@@ -277,7 +277,7 @@ theorem exists_wallProductBlock_of_boundary_crossing {BdM C : Set M} {ι : Type}
   have hAform : ∀ (A : EuclideanSpace ℝ (Fin 2) →ᵃ[ℝ] EuclideanSpace ℝ (Fin 3))
       (x z : EuclideanSpace ℝ (Fin 2)), A z = A x + A.linear (z - x) := by
     intro A x z
-    have h := A.linearMap_vsub z x
+    have h := A.linear_apply_vsub z x
     rw [vsub_eq_sub, vsub_eq_sub] at h
     rw [h]
     abel
@@ -371,7 +371,7 @@ theorem exists_wallProductBlock_of_boundary_crossing {BdM C : Set M} {ι : Type}
       EqOn (simplicialMap R φ) A' (convexHull ℝ (τ : Set (EuclideanSpace ℝ (Fin 2)))) →
       u ∈ τ → v ∈ τ → A'.linear (v - u) = φ v - φ u := by
     intro A' τ u v hτ hA' hu hv
-    have h := A'.linearMap_vsub v u
+    have h := A'.linear_apply_vsub v u
     rw [vsub_eq_sub, vsub_eq_sub, hvσ hτ hA' v hv, hvσ hτ hA' u hu] at h
     exact h
   have hz : A₂.linear (a₂ - x₂) ∉ LinearMap.range A₁.linear := by

@@ -89,7 +89,7 @@ theorem coreCollar_zero (b : (H.event i).transition.trace.tubes.Boundary) (y : S
   apply congrArg (fun z : neckBuffer (G.delta b.1) => ((G.neck b.1).chart z).1)
   apply Subtype.ext
   rw [cuttingCollarCylinderMap_val]
-  cases b.2 <;> simp [TubeSystem.boundaryLevel, cuttingSign]
+  cases b.2 <;> simp [TubeSystem.boundaryLevel, Bool.realSign]
 
 
 theorem coreCollar_isOpenEmbedding (b : (H.event i).transition.trace.tubes.Boundary) :
@@ -241,7 +241,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.GeometricCutoffRec
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)

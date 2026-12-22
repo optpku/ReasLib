@@ -45,8 +45,8 @@ variable [HasSheafify J AddCommGrpCat.{max u v}]
 variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}} (π : 𝒪' ⟶ 𝒪)
 variable [hπ : IsFirstOrderThickening π]
 variable [HasFunctorialInjectives (ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪)]
-variable [(SheafOfModules.restrictScalars (ringSheafMap π)).IsRightAdjoint]
-variable [SheafOfModules.Localization.HasLowerShriek.{max u v} (ringSheaf J 𝒪')]
+variable [(SheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap π)).IsRightAdjoint]
+variable [SheafOfModules.Localization.HasLowerShriek.{max u v} (Sheaf.ringSheafOfComm 𝒪')]
 
 -- Concrete public data may depend on private proof certificates. This compiler
 -- compatibility option keeps those certificates out of the reusable API.

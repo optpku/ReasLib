@@ -64,11 +64,9 @@ private lemma measurable_bernoulliAtom (b : Bool) :
     funext p
     cases b with
     | false =>
-        simpa [Bool.cond_false, one_sub_toNNReal_eq_toNNReal_symm] using
-          (bernoulliMeasure_apply (x := true) (y := false) p (measurableSet_singleton false))
+        simp [one_sub_toNNReal_eq_toNNReal_symm]
     | true =>
-        simpa [Bool.cond_true] using
-          (bernoulliMeasure_apply (x := true) (y := false) p (measurableSet_singleton true))
+        simp
   rw [hatom]
   cases b with
   | false =>
@@ -194,7 +192,7 @@ theorem condDistrib_ae_eq_bernoulliProduct
             fun x ↦ bernoulliMeasure true false x),
       condDistrib Y X P =ᵐ[volume] Kernel.bernoulliProduct n := by
   -- Local instance justification (defeq pin): HasLaw X volume P supplies the same IsFiniteMeasure P when the proof re-elaborates condDistrib.
-  letI : IsProbabilityMeasure P := hX_law.isProbabilityMeasure
+  let : IsProbabilityMeasure P := hX_law.isProbabilityMeasure
   intro hcond_indep hcond_marg
   classical
   let κ : Kernel ↑I (Fin n → Bool) := condDistrib Y X P

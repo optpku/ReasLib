@@ -44,8 +44,8 @@ theorem hessianQuadraticAt_pow_four_zero {E : Type*}
     rw [iteratedDeriv_mul_const_field]
     norm_num [iteratedDeriv_pow]
   have hdiag : (iteratedFDeriv ℝ 2 f 0) ![d, d] = 0 := by
-    simpa [f, mul_pow, hd] using (hline.symm.trans (by simpa [f, mul_pow] using hz))
-  rw [hessianQuadraticAt, hessianAt_eq_hessian, real_inner_comm, hessian_apply_inner]
+    simpa [f, mul_pow, hd] using (hline.symm.trans (by simp [f, mul_pow]))
+  rw [hessianQuadraticAt, real_inner_comm, hessian_apply_inner]
   exact hdiag
 
 end ReasLib

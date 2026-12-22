@@ -405,7 +405,7 @@ private theorem psi_h2_uniform
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem traceHessian_eq
+protected theorem Internal.traceHessian_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     traceHessianCoeff (I := I) (M := M) g₀ g₁ =
       reindexedPureTrace g₀ g₁ 2 traceHessianSlotPerm := by
@@ -569,7 +569,7 @@ theorem deTurckLieFirstOrder_h2_tame_bound
   intro g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
   refine lieFirstOrderCoefficient_le_of_pieces g₀ g₁ gB 2 hC (hBt R hR) hAF
     (hBc0 R hR) (hBc1 R hR) (hBp0 R hR) (hBp1 R hR) hA ?_ ?_ hFix ?_ (lieFirstOrderPiece_le_of_composition g₀ (m := 2) (C := C) happ g₁)
-  · rw [traceHessian_eq g₀ g₁]
+  · rw [Internal.traceHessian_eq g₀ g₁]
     exact htrace g₁ P htie hδ_le hδ_nonneg hbound traceHessianSlotPerm R hR hP2
   · exact hconn g₁ P htie hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
   · exact hpsi g₁ P htie hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
@@ -631,7 +631,7 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
   intro g₀ hEq hjet1 hjet2 hjet3 g₁ P htie δ hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
   refine lieFirstOrderCoefficient_le_of_pieces g₀ g₁ gBase 2 hC (hBt R hR) hF
     (hBc0 R hR) (hBc1 R hR) (hBp0 R hR) (hBp1 R hR) hA ?_ ?_ (hfix g₀ hEq hjet1 hjet2 hjet3) ?_ (hpiece g₀ hEq hjet1 hjet2 g₁)
-  · rw [traceHessian_eq g₀ g₁]
+  · rw [Internal.traceHessian_eq g₀ g₁]
     exact htrace g₀ hEq hjet1 hjet2 g₁ P htie hδ_le hδ_nonneg hbound traceHessianSlotPerm R hR hP2
   · exact hconn g₀ hEq hjet1 hjet2 g₁ P htie hδ_le hδ_nonneg hbound R A hR hA hP2 hP3
   · exact hpsi g₀ hEq hjet1 hjet2 hjet3 g₁ P htie hδ_le hδ_nonneg hbound R A hR hA hP2 hP3

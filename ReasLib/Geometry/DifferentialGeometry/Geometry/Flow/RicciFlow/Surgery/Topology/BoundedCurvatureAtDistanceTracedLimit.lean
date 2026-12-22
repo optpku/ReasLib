@@ -28,12 +28,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem endpoint_scalar_eq_limit {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
-    metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
-
 theorem ObservedHistory.exists_uniform_backwardPointTrace_of_forall (K : ObservedHistory.{u})
     (S : Set (K.stage (Fin.last K.eventCount)).Carrier) {c : ℝ} (hc : 0 ≤ c)
     (hS : ∀ y ∈ S, ∃ f : Fin (K.eventCount + 1), K.time f ≤ c ∧
@@ -158,7 +152,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ hgradient
-      (fun _ => Ctime) hfinal (fun i => (endpoint_scalar_eq_limit (A i) (x i)).le) hfailure
+      (fun _ => Ctime) hfinal (fun i => (Internal.endpoint_scalar_eq (A i) (x i)).le) hfailure
   have hbuf : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
@@ -267,7 +261,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
         change metricScalarAt (scaleMetric
           ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq_limit, inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, Internal.endpoint_scalar_eq, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,

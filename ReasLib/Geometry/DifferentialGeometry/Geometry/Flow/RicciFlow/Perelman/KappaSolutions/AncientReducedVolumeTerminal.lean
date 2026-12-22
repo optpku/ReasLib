@@ -137,20 +137,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientReducedVolumeTerminalTopology : TopologicalSpace F.M := F.topology
-local instance ancientReducedVolumeTerminalCharted : ChartedSpace H F.M := F.charted
-local instance ancientReducedVolumeTerminalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientReducedVolumeTerminalC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance ancientReducedVolumeTerminalT2 : T2Space F.M := F.t2
-local instance ancientReducedVolumeTerminalTangentT2 : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
-local instance ancientReducedVolumeTerminalSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
-theorem ancientTimeInterval_terminal_lInjDomain_eq_empty (x : F.M) (tau : ℝ) :
-    lInjDomain F.S 0 x tau = ∅ :=
-  lInjDomain_eq_empty_of_not_mem_regular F.S 0 x
-    not_ancientTimeInterval_zero_mem_regular tau
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_Ico_ancientTimeInterval_regular_not_Icc (tau : ℝ) (htau : 0 < tau) :
     Set.Ico ((0 : ℝ) - tau) 0 ⊆ ancientTimeInterval.regular ∧
@@ -160,7 +152,7 @@ theorem exists_Ico_ancientTimeInterval_regular_not_Icc (tau : ℝ) (htau : 0 < t
   · intro t ht
     simpa only [ancientTimeInterval_regular, Set.mem_Iio] using ht.2
   · exact not_Icc_subset_ancientTimeInterval_regular
-      not_ancientTimeInterval_zero_mem_regular htau.le
+      ancientTimeInterval_terminal_not_regular htau.le
   · simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using le_rfl
 
 theorem ancient_reducedVolume_antitone_of_baseTime_continuity

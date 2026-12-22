@@ -79,13 +79,13 @@ lemma PlanarTriangle.det_ne_zero_of_not_collinear
         simp [smul_eq_mul, hzero]
         linarith
       · simp [smul_eq_mul]
-        field_simp <;> try ring
+        field_simp; try ring
     · refine ⟨(w 0 - u 0) / (v 0 - u 0), ?_⟩
       funext k
       fin_cases k
       · simp [smul_eq_mul]
-        field_simp <;> try ring
+        field_simp; try ring
       · simp [smul_eq_mul]
-        field_simp <;> try ring
+        field_simp; try ring
         unfold PlanarTriangle.det at hdet
         nlinarith

@@ -40,7 +40,7 @@ universe u v uX vX uY vY uS vS
 
 namespace CategoryTheory
 
-open BasedCategory Bicategory ObjectProperty Functor IsHomLift
+open BasedCategory Bicategory ObjectProperty _root_.CategoryTheory.Functor IsHomLift
 open scoped Bicategory BasedFunctor
 
 variable {C : Type u} [Category.{v} C]
@@ -51,7 +51,6 @@ variable {X : BasedCategory.{vX, uX} C}
 variable {Y : BasedCategory.{vY, uY} C}
 variable {S : BasedCategory.{vS, uS} C}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Transport strong cartesianness to the displayed base arrow of a lift. -/
 private theorem stronglyCartesianAt
     {A : Type*} [Category A] (p : A ⥤ C) {a b : A} (φ : a ⟶ b)

@@ -26,7 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 section GronwallBoundEstimate
 
-@[deprecated_arg hx _hx (since := "2026-12-15")]
 theorem gronwallBound_zero_le {K ε x : ℝ} (hK : 0 < K) (hε : 0 ≤ ε) (_hx : 0 ≤ x) :
     gronwallBound 0 K ε x ≤ ε * x * exp (K * x) := by
   exact _root_.ODE.gronwallBound_zero_le_mul_exp hK.le hε x

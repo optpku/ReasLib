@@ -18,12 +18,10 @@ namespace DifferentialGeometry.Topology.Manifold
 
 private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-open private contMDiffOn_deriv_snd from ReasLib.Geometry.DifferentialGeometry.Topology.Diffeomorph.Collar
-
 private theorem cylinderAxialDerivative_continuousOn
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞) :
     ContinuousOn (fun q : SphereCylinder => deriv (fun t => (A (q.1, t)).2) q.2) A.source := by
-  exact (contMDiffOn_deriv_snd A.open_source
+  exact (_root_.Internal.contMDiffOn_deriv_snd A.open_source
     (contMDiff_snd.comp_contMDiffOn A.contMDiffOn_toFun)).continuousOn
 
 theorem exists_uniform_cylinder_width_of_positive_axial_derivative

@@ -56,14 +56,9 @@ namespace TwoStepSemiFreeCover
 abbrev complex {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) : ModuleCat.DGMod A :=
   C.sequence.X₂
 
-/-- The degree components of a two-step semi-free cover are epic. -/
-instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) (n : ℤ) : Epi (C.π.f n) :=
-  C.degreewiseEpi n
+attribute [instance] CochainComplex.TwoStepSemiFreeCover.degreewiseEpi
 
-/-- The maps on cycles induced by a two-step semi-free cover are epic. -/
-instance {M : ModuleCat.DGMod A} (C : TwoStepSemiFreeCover M) (n : ℤ) :
-    Epi (cyclesMap C.π n) :=
-  C.cyclesEpi n
+attribute [instance] CochainComplex.TwoStepSemiFreeCover.cyclesEpi
 
 end TwoStepSemiFreeCover
 

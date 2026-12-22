@@ -115,7 +115,7 @@ theorem flipAt_right_injective (x : Vertex N) :
   · have hcoord : flipAt x i i = flipAt x j i := by
       simpa using congrFun hij i
     have htoggle : !(x i) = x i := by
-      simpa [flipAt, Function.update_of_ne h] using hcoord
+      simp [flipAt, Function.update_of_ne h] at hcoord
     cases hxi : x i <;> simp [hxi] at htoggle
 
 /-- The Boolean cube graph, with an edge for each single-coordinate flip. -/
@@ -202,11 +202,13 @@ theorem lazyTransitionMatrix_symm (x y : Vertex N) :
 private def hypercubeAllCoords : List (Fin N) :=
   List.finRange N
 
+omit [NeZero N] in
 /-- Every coordinate belongs to `hypercubeAllCoords`. -/
 private theorem hypercubeAllCoords_mem (i : Fin N) :
     i ∈ hypercubeAllCoords (N := N) := by
   simp [hypercubeAllCoords]
 
+omit [NeZero N] in
 /-- The list of all coordinates has no repetitions. -/
 private theorem hypercubeAllCoords_nodup :
     (hypercubeAllCoords (N := N)).Nodup := by
@@ -217,6 +219,7 @@ private def hypercubeFlipList (x : Vertex N) : List (Fin N) → Vertex N
   | [] => x
   | i :: is => hypercubeFlipList (flipAt x i) is
 
+omit [NeZero N] in
 /-- Along a nodup coordinate list, `hypercubeFlipList` toggles
 exactly the listed coordinates. -/
 private theorem hypercubeFlipList_apply_of_nodup {l : List (Fin N)}
@@ -261,7 +264,7 @@ private theorem hypercubeFlipList_differingCoords_eq (x y : Vertex N) :
   rw [hflip]
   by_cases hxy : x j = y j
   · have hj : j ∉ hypercubeDifferingCoords (N := N) x y := by
-      simpa [mem_hypercubeDifferingCoords (N := N), hxy] using hxy
+      simp [mem_hypercubeDifferingCoords (N := N), hxy]
     simp [hj, hxy]
   · have hj : j ∈ hypercubeDifferingCoords (N := N) x y := by
       exact (mem_hypercubeDifferingCoords (N := N) x y j).2 hxy
@@ -339,12 +342,7 @@ theorem lazyTransitionMatrix_isStochastic :
   have hstay :
       ∑ y : Vertex N, (if y = x then ENNReal.ofReal (ε : ℝ) else 0) =
         ENNReal.ofReal (ε : ℝ) := by
-    simpa using
-      (Finset.sum_eq_single_of_mem
-        (f := fun y : Vertex N ↦ if y = x then ENNReal.ofReal (ε : ℝ) else 0)
-        x (Finset.mem_univ _) (by
-          intro y _ hy
-          simp [hy]))
+    simp
   have hflipEntries :
       ∑ y : Vertex N,
         ∑ i : Fin N,
@@ -353,13 +351,7 @@ theorem lazyTransitionMatrix_isStochastic :
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i hi
-    simpa using
-      (Finset.sum_eq_single_of_mem
-        (f := fun y : Vertex N ↦
-          if y = flipAt x i then ENNReal.ofReal ((1 - (ε : ℝ)) / N) else 0)
-        (flipAt x i) (Finset.mem_univ _) (by
-          intro y _ hy
-          simp [hy]))
+    simp
   have hflipMass :
       ∑ i : Fin N, ENNReal.ofReal ((1 - (ε : ℝ)) / N) =
         ENNReal.ofReal (1 - (ε : ℝ)) := by
@@ -367,10 +359,10 @@ theorem lazyTransitionMatrix_isStochastic :
         ∑ i : Fin N, ((1 - (ε : ℝ)) / N : ℝ) = 1 - (ε : ℝ) := by
       have hN : (N : ℝ) ≠ 0 := by
         exact_mod_cast (NeZero.ne N)
-      simp [Finset.sum_const, nsmul_eq_mul, hN]
+      simp [Finset.sum_const, nsmul_eq_mul]
       field_simp [hN]
     rw [← ENNReal.ofReal_sum_of_nonneg]
-    · simpa [hsumReal]
+    · simp [hsumReal]
     · intro i hi
       exact div_nonneg (sub_nonneg.mpr (le_of_lt ε.2.2)) (by positivity)
   rw [tsum_fintype]
@@ -614,11 +606,7 @@ theorem integral_lazyKernel
             (∑ i : Fin N,
               if y = flipAt x i then ((1 - (ε : ℝ)) / N) else 0) * f y := by
           congr 1
-          simpa using
-            (Finset.sum_eq_single_of_mem x (Finset.mem_univ x)
-              (by
-                intro y hy hyx
-                simp [hyx]))
+          simp
     _ = (ε : ℝ) * f x +
           ∑ y : Vertex N,
             ∑ i : Fin N,
@@ -637,12 +625,7 @@ theorem integral_lazyKernel
           congr 1
           refine Finset.sum_congr rfl ?_
           intro i hi
-          simpa using
-            (Finset.sum_eq_single_of_mem (flipAt x i)
-              (Finset.mem_univ (flipAt x i))
-              (by
-                intro y hy hyx
-                simp [hyx]))
+          simp
     _ = (ε : ℝ) * f x + ((1 - (ε : ℝ)) / N) * ∑ i : Fin N, f (flipAt x i) := by
           rw [← Finset.mul_sum]
 

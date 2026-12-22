@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Classical
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Potential.Span
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -353,8 +354,8 @@ theorem galerkinVelocity_lift_on
       ContinuousOn
         (fun s : Real => (galerkinLimVelocity hτ.le hlim s).coeff i)
         (Icc (0 : Real) tau) := by
-    exact (coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-      (σ := 0) i).continuous.comp_continuousOn
+    exact (tensorHsCoeffL (I := I) (M := M) (g := q) (r := 0) (s := 0)
+      (a := 0) i).continuous.comp_continuousOn
         (galerkinLimVelocity_cont hτ.le hlim)
   have hvelCoeff
       (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
@@ -456,9 +457,9 @@ theorem galerkinExt_deriv_on
     have hInt : IntervalIntegrable w volume 0 r :=
       hw.intervalIntegrable _ _
     have hmap := ContinuousLinearMap.intervalIntegral_comp_comm
-      (coeffCLM (I := I) (M := M)
+      (tensorHsCoeffL (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-        (σ := (m : Real)) i) hInt
+        (a := (m : Real)) i) hInt
     change (∫ s in (0 : Real)..r, (w s).coeff i) =
       (∫ s in (0 : Real)..r, w s).coeff i at hmap
     have hIntEq :

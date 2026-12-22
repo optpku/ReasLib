@@ -32,9 +32,6 @@ namespace AlgebraicGeometry.Scheme.RelativeProjAffineSectionRing
 
 variable {S : Scheme.{u}} (𝒜 : GradedAlgebraSheaf.{u, u} S.sheaf) [𝒜.IsCommutative]
 
-/-- The actual base ring of global functions. -/
-abbrev baseRing (S : Scheme.{u}) : CommRingCat.{u} := S.presheaf.obj (op ⊤)
-
 /-- The actual direct sum of homogeneous global sections. -/
 abbrev ring : Type u := RingedSpace.GradedAlgebraSections.ring 𝒜
 

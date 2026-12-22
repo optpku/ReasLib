@@ -320,11 +320,11 @@ theorem isGeneralizedJordanMatrix_blockDiag_lex
         simpa [jordanBlockDiagLex, Matrix.reindex_apply,
           Matrix.blockDiagonal'] using! hentry
       | inr bY =>
-        simpa [jordanBlockDiagLex, Matrix.reindex_apply, Matrix.blockDiagonal']
+        simp [jordanBlockDiagLex, Matrix.reindex_apply, Matrix.blockDiagonal']
     | inr bx =>
       cases bY with
       | inl bY =>
-        simpa [jordanBlockDiagLex, Matrix.reindex_apply, Matrix.blockDiagonal']
+        simp [jordanBlockDiagLex, Matrix.reindex_apply, Matrix.blockDiagonal']
       | inr bY =>
         have hentry :=
           congrFun (congrFun d₂.block_form ⟨bx.down, ix⟩) ⟨bY.down, iy⟩
@@ -494,7 +494,7 @@ theorem isGeneralizedJordanMatrix_blockDiagonal'
         congrFun (congrFun (d aX).block_form ⟨bX, ix⟩) ⟨bY, iy⟩
       simpa [Matrix.reindex_apply, Matrix.blockDiagonal', Equiv.sigmaAssoc,
         Equiv.sigmaCongrRight] using hentry
-    · simpa [Matrix.reindex_apply, Matrix.blockDiagonal',
+    · simp [Matrix.reindex_apply, Matrix.blockDiagonal',
         Equiv.sigmaAssoc, Equiv.sigmaCongrRight, hbase]
 
 /-- Dependent block-diagonal generalized Jordan witnesses combine on the sigma index. -/
@@ -535,7 +535,7 @@ theorem hasGeneralizedJordanMatrix_blockDiagonal'
             have hfun : A = fun a => P a * J a * (P a)⁻¹ := by
               funext a
               exact hEq a
-            simpa [hfun]
+            simp [hfun]
       _ = Pblk * Jblk * Matrix.blockDiagonal' (fun a => (P a)⁻¹) := by
             rw [hmul₂, hmul₁]
 

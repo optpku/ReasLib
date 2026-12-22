@@ -908,7 +908,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_levi_ci
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
         (Rm04 := Rm04 t) (hRm04 := hRm04 t))
-      delta3_symm
+      DifferentialGeometry.Geometry.Curvature.delta3_symm
   refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_curvature_trace (I := I) S Rm13 Rm04 gInv frame heatBasis roughLapRic
     ricciNormLap nablaRic scalarLap gradScalarNormSq hscalarHeat h_inv
     h_ricci h_lap hheatBasis hheat hdim hRicSymAt ?_ hRic13 ?_ hInv
@@ -1100,7 +1100,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_ricci_n
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
         (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
-      delta3_symm
+      DifferentialGeometry.Geometry.Curvature.delta3_symm
   refine exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_reaction_equation (I := I) S S.base.rm04 gInv frame heatBasis
     ricciNormLap nablaRic S.scalar scalarLap gradScalarNormSq
     hscalarHeat hRicHeat hheatBasis hheat hdim hRicSymAt ?_ ?_ ?_ hInv
@@ -1231,7 +1231,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
   have hInvSym : ∀ t x i j, gInv t x i j = gInv t x j i := by
     intro t x i j
     rw [hInv t x i j, hInv t x j i]
-    exact delta3_symm i j
+    exact DifferentialGeometry.Geometry.Curvature.delta3_symm i j
   have hcov : ∀ t,
       CovariantDerivative.ContMDiffCovariantDerivativeLocally
         (I := I) (E := E) (M := M)
@@ -1292,7 +1292,7 @@ theorem exists_eigenbasis_with_trace_free_ricci_norm_sq_heat_equation_of_metric_
       (DifferentialGeometry.Geometry.Connection.rm04InputSkewAt_of_leviCivita_realizes
         (I := I) (g := S.base.metric t)
         (Rm04 := S.base.rm04 t) (hRm04 := hRm04 t))
-      delta3_symm
+      DifferentialGeometry.Geometry.Curvature.delta3_symm
   have hRicSym : ∀ t x i j,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i := by

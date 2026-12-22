@@ -38,7 +38,7 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t)
     (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := W.model.M) (n := ∞) 2)
     (U : Set W.model.M)
-    (hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆ U)
+    (hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps) ⊆ U)
     (hA₀ : ∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace I3 y,
       A 0 s y v = (S.base.metric s).inner (W.embedding y)
         (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1)))
@@ -51,11 +51,11 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
     (hsourceMap : MapsTo (parabolicTime t (S.scalar t x)) (Icc (-modelDepth eps) 0) J)
     (hmodelSub : Icc (-modelDepth eps) 0 ⊆ L)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps) :
     ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a
           ((S.scalar t x * (S.scalar t x)⁻¹ ^ b) • A b (t + s / S.scalar t x) - B b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps := by
@@ -70,7 +70,7 @@ theorem WindowedModelWitness.strict_original_error_of_time_towers
       HasDerivWithinAt (fun r => B q r y) (B (q + 1) s y) (Icc (-modelDepth eps) 0) s :=
     (hB q s (hmodelSub hs) y).mono hmodelSub
   have hzero (s : ℝ) (_hs : s ∈ Icc (-modelDepth eps) 0) (y : W.model.M)
-      (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+      (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps))
       (v : Fin 2 → TangentSpace I3 y) :
       W.comparison.pullback s y v - (W.model.S.base.metric s).inner y (v 0) (v 1) =
         A' 0 s y v - B 0 s y v := by

@@ -142,8 +142,8 @@ theorem edgeArc_subset_pointSet {e : β} (he : e ∈ E(G)) :
 compact arcs. -/
 theorem IsDrawing.isCompact_pointSet [G.Finite] (h : IsDrawing G drawing) :
     IsCompact (pointSet G drawing) := by
-  refine (Graph.finite_vertexSet (G := G)).isCompact.union ?_
-  exact (Graph.finite_edgeSet (G := G)).isCompact_biUnion fun e he => h.isCompact_edgeArc he
+  refine (Graph.Finite.finite_vertexSet (G := G)).isCompact.union ?_
+  exact (Graph.Finite.finite_edgeSet (G := G)).isCompact_biUnion fun e he => h.isCompact_edgeArc he
 
 theorem IsDrawing.isClosed_pointSet [G.Finite] (h : IsDrawing G drawing) :
     IsClosed (pointSet G drawing) := h.isCompact_pointSet.isClosed

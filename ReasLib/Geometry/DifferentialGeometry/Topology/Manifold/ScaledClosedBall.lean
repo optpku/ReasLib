@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   closedCellChartedSpaceSucc 2
 private local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := closedCellIsManifold 2
@@ -166,7 +166,7 @@ theorem isSmoothEmbedding_closedBall_inclusion {L : ℝ} (hL : 0 < L) :
   change h.codChart (L⁻¹ • (L • ((h.domChart.extend (𝓡∂ 3)).symm z).val)) = h.equiv (z, 0)
   simpa only [smul_smul, inv_mul_cancel₀ hL.ne', one_smul] using hnormal
 
-private theorem contMDiff_into_boundary
+theorem contMDiff_intoIntrinsicBoundary
     {E H M F K N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -265,7 +265,7 @@ private theorem closedBallBoundaryInverse_smooth {L : ℝ} (hL : 0 < L) :
     ContMDiff (𝓡 2) (𝓡 2) ∞ (closedBallBoundaryInverse hL) := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
-  apply contMDiff_into_boundary (closedBallBoundaryInverse hL)
+  apply contMDiff_intoIntrinsicBoundary (closedBallBoundaryInverse hL)
   exact closedBallBoundaryInverseBall_smooth hL
 
 def closedBallBoundaryDiffeomorph {L : ℝ} (hL : 0 < L) :

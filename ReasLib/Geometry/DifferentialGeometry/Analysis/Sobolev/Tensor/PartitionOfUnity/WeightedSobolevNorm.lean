@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Dens
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -32,6 +30,43 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+protected lemma Internal.toEuclidean_symm_preimage_target (α : M) :
+    ((toEuclidean (E := E)).symm) ⁻¹' (extChartAt I α).target =
+      chartTargetEuclid (I := I) (M := M) α := by
+  ext y
+  refine ⟨fun hy => ?_, fun hy => ?_⟩
+  · refine ⟨(toEuclidean (E := E)).symm y, hy, ?_⟩
+    exact (toEuclidean (E := E)).apply_symm_apply y
+  · rcases hy with ⟨z, hz_target, hz_eq⟩
+    have h_eq : (toEuclidean (E := E)).symm y = z := by
+      rw [← hz_eq]; exact (toEuclidean (E := E)).symm_apply_apply z
+    rw [Set.mem_preimage, h_eq]; exact hz_target
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+protected lemma Internal.continuousOn_chartAtlasPOU_pullback (α : M) :
+    ContinuousOn
+      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
+        (chartAtlasPOU I M α : M → ℝ)
+          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+      (chartTargetEuclid (I := I) (M := M) α) := by
+  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
+    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
+  have hSymmCont : ContinuousOn ((extChartAt I α).symm)
+      (extChartAt I α).target :=
+    continuousOn_extChartAt_symm α
+  have h_toEucl_cont : Continuous
+      ((toEuclidean (E := E)).symm : _ → _) :=
+    (toEuclidean (E := E)).symm.continuous
+  have h_inner : ContinuousOn
+      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
+        (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    refine hSymmCont.comp h_toEucl_cont.continuousOn ?_
+    exact (Internal.toEuclidean_symm_preimage_target (I := I) α).symm.subset
+  exact hPOU_cont.comp_continuousOn' h_inner
 
 noncomputable def tensorPouSobolevHsNorm
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -344,7 +379,7 @@ private lemma tensorChartComponentRaw_comp_euclid_smul_eq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorChartComponentRawEuclidPull_contDiffOn
+protected lemma Internal.tensorChartComponentRawEuclidPull_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -427,7 +462,7 @@ theorem iteratedFDeriv_basisEval_smul_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := Internal.tensorChartComponentRawEuclidPull_contDiffOn
       (I := I) (M := M) g r s T α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -778,7 +813,7 @@ theorem tensorPouSobolevHsNorm_chartComponent_integral_lt_top
               ∘ (extChartAt I α).symm
               ∘ (toEuclidean (E := E)).symm)
             (chartTargetEuclid (I := I) (M := M) α) :=
-        tensorChartComponentRawEuclidPull_contDiffOn
+        Internal.tensorChartComponentRawEuclidPull_contDiffOn
           (I := I) (M := M) g r s T α Idx Jdx
       intro y hy
       have h_cd : ContDiffAt ℝ ∞
@@ -1049,7 +1084,7 @@ theorem iteratedFDeriv_basisEval_add_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T₁ α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := Internal.tensorChartComponentRawEuclidPull_contDiffOn
       (I := I) (M := M) g r s T₁ α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -1058,7 +1093,7 @@ theorem iteratedFDeriv_basisEval_add_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T₂ α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := Internal.tensorChartComponentRawEuclidPull_contDiffOn
       (I := I) (M := M) g r s T₂ α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α

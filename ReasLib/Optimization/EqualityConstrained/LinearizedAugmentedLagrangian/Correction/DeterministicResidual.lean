@@ -49,62 +49,6 @@ variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 namespace Run
 
-/-- A bounded admissible corrected base step controls
-the penalty-scaled constraint-gradient image of its nonlinear error. -/
-private lemma normStationarityError_le
-    (h : EqualityConstrained.Regularity f c)
-    (params : Parameters h x₀ multiplier₀)
-    (run : Run f c params.rho params.beta x₀ multiplier₀)
-    (k : ℕ) (hadm : IsAdmissible h (run.point k) (run.baseStep k))
-    (hstep : ‖run.baseStep k‖ ≤ params.delta) :
-    ‖(params.rho : ℝ) • EqualityConstrained.constraintGradient c (run.point k)
-        (error c (run.point k) (run.baseStep k))‖ ≤
-      params.rho * h.constraintGradientBound * errorFactor h params.delta *
-        params.delta * ‖run.baseStep k‖ := by
-  -- First pass through the operator norm and the corrected quadratic error estimate.
-  have hx := base_mem_region h (run.point k) (run.baseStep k) hadm
-  have hoperator := h.norm_constraintGradient_le (run.point k) hx
-  have herror := norm_error_le_factor h params.delta
-    (run.point k) (run.baseStep k) hadm hstep
-  have happlication :
-      ‖EqualityConstrained.constraintGradient c (run.point k)
-          (error c (run.point k) (run.baseStep k))‖ ≤
-        h.constraintGradientBound *
-          ‖error c (run.point k) (run.baseStep k)‖ :=
-    (EqualityConstrained.constraintGradient c (run.point k)).le_opNorm
-      (error c (run.point k) (run.baseStep k)) |>.trans
-        (mul_le_mul_of_nonneg_right hoperator (norm_nonneg _))
-  have herrorApplied :
-      ‖EqualityConstrained.constraintGradient c (run.point k)
-          (error c (run.point k) (run.baseStep k))‖ ≤
-        h.constraintGradientBound *
-          (errorFactor h params.delta * ‖run.baseStep k‖ ^ 2) :=
-    happlication.trans
-      (mul_le_mul_of_nonneg_left herror (NNReal.coe_nonneg h.constraintGradientBound))
-  have hstepProduct :
-      ‖run.baseStep k‖ * ‖run.baseStep k‖ ≤
-        params.delta * ‖run.baseStep k‖ :=
-    mul_le_mul_of_nonneg_right hstep (norm_nonneg _)
-  have hcoefficientNonneg :
-      0 ≤ (params.rho : ℝ) * h.constraintGradientBound *
-        errorFactor h params.delta := by
-    rw [errorFactor_def, errorConstant_def]
-    positivity
-  rw [norm_smul, Real.norm_eq_abs, abs_of_pos run.rho_pos]
-  calc
-    params.rho * ‖EqualityConstrained.constraintGradient c (run.point k)
-        (error c (run.point k) (run.baseStep k))‖ ≤
-        params.rho * (h.constraintGradientBound *
-          (errorFactor h params.delta * ‖run.baseStep k‖ ^ 2)) :=
-      mul_le_mul_of_nonneg_left herrorApplied run.rho_pos.le
-    _ = (params.rho * h.constraintGradientBound * errorFactor h params.delta) *
-        (‖run.baseStep k‖ * ‖run.baseStep k‖) := by ring
-    _ ≤ (params.rho * h.constraintGradientBound * errorFactor h params.delta) *
-        (params.delta * ‖run.baseStep k‖) :=
-      mul_le_mul_of_nonneg_left hstepProduct hcoefficientNonneg
-    _ = params.rho * h.constraintGradientBound * errorFactor h params.delta *
-        params.delta * ‖run.baseStep k‖ := by ring
-
 /-- Corrected perturbed stationarity and displacement
 bound stationarity at the next iterate by the corrected primal comparison constant. -/
 private lemma normStationarityPointSucc_le
@@ -123,7 +67,7 @@ private lemma normStationarityPointSucc_le
   have hstep := run.norm_baseStep_le h params h_admissible hk
   have hmultiplier :=
     run.norm_multiplier_le h params h_admissible (show k + 1 ≤ N by omega)
-  have herror := normStationarityError_le h params run k hadm hstep
+  have herror := Internal.normScaledConstraintGradientError_le h params run k hadm hstep
   -- Rearrange base-model stationarity into the three next-iterate error terms.
   have hperturbed := perturbedMultiplierIdentity f c params.rho params.beta
     (run.point k) (run.multiplier k) (run.baseStep k) (run.minimizes_baseStep k)

@@ -34,4 +34,24 @@ theorem mem_subtourFace_iff
       x ∈ travelingSalesmanPolytope n ∧ subtourValue S x = 2 :=
   Iff.rfl
 
+/-- The equality face is equivalently the equality set of the canonical valid
+inequality `(-completeGraphCutIncidenceVector S) ⬝ᵥ x ≤ -2`. -/
+theorem mem_subtourFace_iff_neg_cutIncidence
+    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) :
+    x ∈ subtourFace n S ↔
+      x ∈ travelingSalesmanPolytope n ∧ (-completeGraphCutIncidenceVector S) ⬝ᵥ x = -2 := by
+  rw [mem_subtourFace_iff, subtourValue_eq_dotProduct, neg_dotProduct, neg_inj]
+
+/-- A consecutive edge crosses an initial block exactly at its boundary. -/
+private lemma cutIncidenceVector_pathEdgeOfIndex_of_initialSegment
+    {n : ℕ} (S : Finset (Fin n)) (p : ℕ) (σ : Equiv.Perm (Fin n))
+    (hσ : ∀ t : Fin n, σ t ∈ S ↔ (t : ℕ) < p)
+    (k : Fin (n - 1)) :
+    completeGraphCutIncidenceVector S (path_edge_of_index σ k) =
+      if ((k : ℕ) < p) = ((k : ℕ) + 1 < p) then 0 else 1 := by
+  -- Rewrite both endpoint memberships using the initial-segment description.
+  unfold path_edge_of_index
+  rw [completeGraphCutIncidenceVector_apply_pair]
+  simp only [hσ]
+
 end TravelingSalesmanPolytope

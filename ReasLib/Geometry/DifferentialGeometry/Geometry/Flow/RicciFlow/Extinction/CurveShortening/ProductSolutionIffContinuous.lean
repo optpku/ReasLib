@@ -33,8 +33,14 @@ theorem product_solution_iff_of_continuousOn_height
     letI := A.smoothManifold
     c.IsSolutionOn g lambda J ↔
       c.map.IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ))
-        (fun t => quotientProductMetric A (g t) lambda hlambda) J :=
-  c.product_solution_iff_of_frontiers A g lambda hlambda hsu hJ hyc hU
+        (fun t => quotientProductMetric A (g t) lambda hlambda) J := by
+  let := A.charts
+  let := A.smoothManifold
+  have huniq : ∀ t ∈ J, UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
+    fun _ ht => uniqueMDiffWithinAt_of_mem_Ico_or_Icc hsu hJ ht
+  exact ⟨c.map_isSolutionOn_of_frontiers A g lambda hlambda hU huniq,
+    c.isSolutionOn_of_map_isSolutionOn_of_coverSmoothLift A g lambda hlambda
+      hyc hU huniq⟩
 
 end ProductCurve
 

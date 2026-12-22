@@ -23,11 +23,10 @@ universe u
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S² × Icc (-2 : ℝ) 2
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
+local instance closedCellThreeChartedSpace : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
-local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 def sphereToClosedCell (z : S²) : ClosedCell 3 :=
   ⟨z.1, le_of_eq (by simpa only [Metric.mem_sphere, dist_zero_right] using z.2)⟩
@@ -238,24 +237,19 @@ namespace CutCapTopology
 variable {M Q D N : Type*} [TopologicalSpace M] [TopologicalSpace Q]
     [TopologicalSpace D] [TopologicalSpace N] (E : CutCapTopology M Q D N)
 
-
 def retainedCore : Set E.tubes.core :=
   {x | ∃ q : Q, E.presentation (E.capping.coreInclusion x) = Sum.inl q}
 
-
 def cappedChild (c : ConnectedComponents Q) : ConnectedComponents N :=
   (E.presentation.symm.continuous.comp continuous_inl).connectedComponentsMap c
-
 
 def childCore [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core] [T2Space N]
     (c : ConnectedComponents Q) : ConnectedComponents E.tubes.core :=
   E.capping.componentEquiv.symm (E.cappedChild c)
 
-
 def childParent [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core] [T2Space N]
     (c : ConnectedComponents Q) : ConnectedComponents M :=
   continuous_subtype_val.connectedComponentsMap (E.childCore c)
-
 
 theorem childCore_unique [CompactSpace E.tubes.core] [LocallyConnectedSpace E.tubes.core]
     [T2Space N] (c : ConnectedComponents Q) :

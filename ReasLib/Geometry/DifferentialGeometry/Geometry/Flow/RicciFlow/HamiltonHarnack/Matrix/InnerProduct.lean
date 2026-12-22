@@ -368,16 +368,6 @@ def HamiltonHarnack.inner0SProductFixedHeatAt
           (tensor0SCurry (I := I) (M := M) q x nablaB (basis e)))
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor0SFieldProduct_apply_eq_product
-    {p q : Nat}
-    (A : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ p)
-    (B : Tensor0SField (E := E) (H := H) (I := I) (M := M) ∞ q)
-    (x : M) :
-    tensor0SFieldProduct ∞ A B x = (A x).product (B x) := by
-  ext v
-  rw [tensor0SField_product_apply, Tensor0SSpace.product_apply]
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem HamiltonHarnack.inner0S_product_contMDiff
     {p q : Nat}
     (g : SmoothRiemannianMetric I M)
@@ -392,7 +382,7 @@ theorem HamiltonHarnack.inner0S_product_contMDiff
         fun y : M => inner0S (I := I) g y (p + q) (T y)
           (tensor0SFieldProduct ∞ A B y) := by
     funext y
-    rw [tensor0SFieldProduct_apply_eq_product (I := I)]
+    rw [Tensor0SBundle.tensor0SField_product_eq (I := I)]
   rw [heq]
   exact inner0S_contMDiff (I := I) g T (tensor0SFieldProduct ∞ A B)
 

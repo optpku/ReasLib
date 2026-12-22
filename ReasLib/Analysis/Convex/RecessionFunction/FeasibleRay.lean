@@ -160,7 +160,7 @@ theorem affineSlope_nonneg_on_feasibleRay
         (m : EReal) ≤ h (x0 + t • y) := hxtLower
         _ = h x0 + ((t * a : ℝ) : EReal) := hxtEq
         _ = (((r + t * a : ℝ) : EReal)) := by
-          simp [hr, add_comm, add_left_comm, add_assoc]
+          simp [hr]
     exact EReal.coe_le_coe_iff.mp hreal
   -- A negative slope would eventually violate the fixed lower bound along the feasible ray.
   exact

@@ -98,6 +98,6 @@ theorem hasSVD_rightGram_charpoly_eq_diagonalGram
       rw [hconj]
     _ = (Sᴴ * S).charpoly := by
       have h := Matrix.charpoly_units_conj Vunit (Sᴴ * S)
-      simpa using h
+      simp
 
 end MatDecompFormal.Instances

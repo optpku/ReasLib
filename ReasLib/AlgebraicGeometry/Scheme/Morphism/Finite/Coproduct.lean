@@ -32,7 +32,7 @@ namespace AlgebraicGeometry
 /-- A morphism from a finite coproduct is finite if every component morphism is finite. -/
 @[stacks 0CYI]
 theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
-    (f : ∀ i, X i ⟶ Y) [Finite ι] (hf : ∀ i, IsFinite (f i)) :
+    (f : ∀ i, X i ⟶ Y) [Finite ι] [hf : ∀ i, IsFinite (f i)] :
     IsFinite (Sigma.desc f) := by
   apply (Finite.induction_empty_option
     (P := fun ι : Type u => ∀ (X : ι → Scheme.{u}) (f : ∀ i, X i ⟶ Y),
@@ -79,12 +79,12 @@ theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
             rw [Sigma.ι_comp_desc_assoc, Category.assoc, coprod.inr_desc, Sigma.ι_comp_desc,
               Category.comp_id] }
     -- Local instance justification (proof-local temporary data): register the finite head component.
-    letI : IsFinite (f none) := hf none
+    let : IsFinite (f none) := hf none
     -- Local instance justification (proof-local temporary data): register the finite tail coproduct.
-    letI : IsFinite (Sigma.desc fun i : α ↦ f (some i)) :=
+    let : IsFinite (Sigma.desc fun i : α ↦ f (some i)) :=
       IH tail (fun i ↦ f (some i)) (fun i ↦ hf (some i))
     -- Local instance justification (proof-local temporary data): register the decomposition isomorphism.
-    letI := e.isIso_hom
+    let := e.isIso_hom
     rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) e.hom]
     change IsFinite
       (coprod.desc (Sigma.ι X none) (Sigma.desc fun i ↦ Sigma.ι X (some i)) ≫ Sigma.desc f)
@@ -104,10 +104,6 @@ theorem finite_sigma_desc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
           symm
           rw [coprod.inr_desc, Sigma.ι_comp_desc]
 
-/-- The morphism from a finite coproduct induced by a family of finite morphisms is finite. -/
-instance instIsFiniteSigmaDesc {ι : Type u} {X : ι → Scheme.{u}} {Y : Scheme.{u}}
-    (f : ∀ i, X i ⟶ Y) [Finite ι] [∀ i, IsFinite (f i)] :
-    IsFinite (Sigma.desc f) :=
-  finite_sigma_desc f (fun i ↦ show IsFinite (f i) from inferInstance)
+attribute [instance] finite_sigma_desc
 
 end AlgebraicGeometry

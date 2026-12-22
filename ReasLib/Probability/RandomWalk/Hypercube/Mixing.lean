@@ -63,6 +63,7 @@ private theorem hypercubeWalshCoord_flip (b : Bool) :
   -- Proof comment: check the two Boolean values directly.
   cases b <;> norm_num
 
+omit [NeZero N] in
 /-- Flipping coordinate `i` multiplies the Walsh character by `-1`
 exactly when `i ∈ S`. -/
 private theorem hypercubeWalshChar_flipAt (S : Finset (Fin N))
@@ -86,7 +87,7 @@ private theorem hypercubeWalshChar_flipAt (S : Finset (Fin N))
             (-1 : ℝ) * (if x i then (-1 : ℝ) else 1) := by
         simpa [flipAt] using hypercubeWalshCoord_flip (x i)
       rw [hprod, hflipi]
-      simp [hi, mul_assoc]
+      simp [hi]
     · exact Finset.notMem_erase _ _
     · exact Finset.notMem_erase _ _
   · -- Proof comment: when `i ∉ S`, every factor of the Walsh product is untouched by the update.
@@ -103,6 +104,7 @@ private theorem hypercubeWalshChar_flipAt (S : Finset (Fin N))
     rw [hprod]
     simp [hi]
 
+omit [NeZero N] in
 /-- Summing the Walsh character over all one-coordinate flips yields
 the expected affine factor `(N - 2 * |S|)`. -/
 private theorem sum_hypercubeWalshChar_flipAt (S : Finset (Fin N))
@@ -112,8 +114,7 @@ private theorem sum_hypercubeWalshChar_flipAt (S : Finset (Fin N))
   have hindicator :
       ∑ i : Fin N, (if i ∈ S then (1 : ℝ) else 0) = S.card := by
     -- Proof comment: the indicator of `S` sums to the number of coordinates contained in `S`.
-    simpa [Finset.sum_const, nsmul_eq_mul] using
-      (Finset.sum_ite_mem (s := Finset.univ) (t := S) (f := fun _ : Fin N ↦ (1 : ℝ)))
+    simp [Finset.sum_const, nsmul_eq_mul]
   have hcoeff :
       ∑ i : Fin N, (if i ∈ S then (-1 : ℝ) else 1) = (N : ℝ) - 2 * S.card := by
     -- Proof comment: rewrite each sign as `1 - 2 * 1_S(i)` and sum the indicator.
@@ -167,6 +168,7 @@ private theorem hypercubeWalshChar_eigenvalue (S : Finset (Fin N))
     _ = (1 - 2 * (1 - (ε : ℝ)) * S.card / N) * hypercubeWalshChar (N := N) S x := by
           simp [χ]
 
+omit [NeZero N] in
 /-- Every Walsh character has absolute value `1`. -/
 private theorem hypercubeWalshChar_abs_eq_one (S : Finset (Fin N))
     (x : Vertex N) :
@@ -180,9 +182,10 @@ private theorem hypercubeWalshChar_abs_eq_one (S : Finset (Fin N))
       have hT' : |∏ j ∈ T, if x j then (-1 : ℝ) else 1| = 1 := by
         simpa [hypercubeWalshChar] using hT
       rw [hypercubeWalshChar, Finset.prod_insert, abs_mul, hT']
-      · cases hxi : x i <;> simp [hxi]
+      · cases hxi : x i <;> simp
       · exact hi
 
+omit [NeZero N] in
 /-- Adjoining a fresh coordinate factors the Walsh character by the
 corresponding sign at that coordinate. -/
 private theorem hypercubeWalshChar_insert {S : Finset (Fin N)} {i : Fin N}
@@ -200,6 +203,7 @@ private theorem hypercubeWalshCoord_mul_of_ne {b c : Bool} (hbc : b ≠ c) :
   -- Proof comment: check the two possible unequal Boolean pairs directly.
   cases b <;> cases c <;> simp at hbc ⊢
 
+omit [NeZero N] in
 /-- Summing `χ_S x χ_S y` over all coordinate subsets gives the Walsh
 kernel `|E|` on the diagonal and `0` off the diagonal. -/
 private theorem hypercubeWalshKernel_overPowerset (x y : Vertex N) :
@@ -280,7 +284,7 @@ private theorem hypercubeWalshKernel_overPowerset (x y : Vertex N) :
               intro S hS
               exact hpair S hS
       _ = 0 := by
-            simpa using add_neg_cancel (∑ S ∈ (Finset.univ.erase i).powerset, term S)
+            simp
       _ = if x = y then Fintype.card (Vertex N) else 0 := by simp [hxy]
 
 /-- The Walsh eigenvalue relation iterates over all kernel powers. -/
@@ -296,8 +300,7 @@ private theorem hypercubeWalshChar_iterate_eigenvalue (S : Finset (Fin N))
       rw [pow_zero]
       change ∫ y, hypercubeWalshChar (N := N) S y ∂(Kernel.id x) =
         (1 - 2 * (1 - (ε : ℝ)) * S.card / N) ^ 0 * hypercubeWalshChar (N := N) S x
-      simpa [Kernel.id_apply] using
-        (MeasureTheory.integral_dirac (f := hypercubeWalshChar (N := N) S) (a := x))
+      simp [Kernel.id_apply]
   | succ n ih =>
       rw [pow_succ']
       change (∫ y, hypercubeWalshChar (N := N) S y
@@ -342,7 +345,7 @@ private theorem hypercubeWalshEigenvalue_abs_le_convergenceFactor
     have hcard : S.card = 1 := by omega
     subst hN
     have hendpoints : (1 : ℝ) - 2 * (1 - (ε : ℝ)) = 2 * (ε : ℝ) - 1 := by ring
-    simpa [lazyConvergenceFactor, hcard, hendpoints]
+    simp [lazyConvergenceFactor, hcard, hendpoints]
   · have hNgt : 1 < N := by omega
     let a : ℝ := 1 - 2 * (1 - (ε : ℝ)) / N
     let b : ℝ := 2 * (ε : ℝ) - 1
@@ -548,7 +551,7 @@ private theorem hypercubeWalshSingletonSummand_nonempty_sum_bound
               (N := N) (ε := ε) S hnonempty) _
     _ = (((Finset.univ : Finset (Fin N)).powerset.filter Finset.Nonempty).card : ℝ) *
           lazyConvergenceFactor N ε ^ n := by
-          simp [Finset.sum_const, nsmul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+          simp [Finset.sum_const, nsmul_eq_mul]
     _ ≤ (Fintype.card (Vertex N) : ℝ) *
           lazyConvergenceFactor N ε ^ n := by
           have hcard_le :

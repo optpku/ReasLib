@@ -136,10 +136,9 @@ theorem kernel_fderiv_basis {t : ℝ} (ht : 0 < t) (x : Plane) (j : Fin 2) :
     simp [P₀, P₁, kernelDerivative, kernel, oneDimDerivative,
       ContinuousLinearMap.comp_apply] <;> ring
 
-private theorem integrable_coordinate_product (f g : ℝ → ℝ)
-    (hf : Integrable f) (hg : Integrable g) :
-    Integrable (fun x : Plane => f (x 0) * g (x 1)) := by
-  exact (volume_preserving_finTwoArrow ℝ).integrable_comp_of_integrable (hf.mul_prod hg)
+theorem product_integrable (f g : ℝ → ℝ) (hf : Integrable f) (hg : Integrable g) :
+    Integrable (fun y : Plane => f (y 0) * g (y 1)) :=
+  (volume_preserving_finTwoArrow ℝ).integrable_comp_of_integrable (hf.mul_prod hg)
 
 private theorem integral_coordinate_product (f g : ℝ → ℝ) :
     (∫ x : Plane, f (x 0) * g (x 1)) = (∫ x, f x) * ∫ x, g x := by
@@ -152,7 +151,7 @@ theorem kernel_nonneg (t : ℝ) (x : Plane) : 0 ≤ kernel t x :=
   mul_nonneg (oneDim_nonneg t _) (oneDim_nonneg t _)
 
 theorem kernel_integrable {t : ℝ} (ht : 0 < t) : Integrable (kernel t) :=
-  integrable_coordinate_product _ _ (oneDim_integrable ht) (oneDim_integrable ht)
+  product_integrable _ _ (oneDim_integrable ht) (oneDim_integrable ht)
 
 theorem kernel_integral {t : ℝ} (ht : 0 < t) : (∫ x : Plane, kernel t x) = 1 := by
   change (∫ x : Plane, oneDim t (x 0) * oneDim t (x 1)) = 1
@@ -174,12 +173,12 @@ theorem kernelDerivative_integrable {t : ℝ} (ht : 0 < t) (j : Fin 2) :
   · change Integrable (kernelDerivative t 0)
     rw [show kernelDerivative t 0 = (fun x : Plane =>
       oneDimDerivative t (x 0) * oneDim t (x 1)) from funext (kernelDerivative_zero t)]
-    exact integrable_coordinate_product _ _ (oneDimDerivative_integrable ht)
+    exact product_integrable _ _ (oneDimDerivative_integrable ht)
       (oneDim_integrable ht)
   · change Integrable (kernelDerivative t 1)
     rw [show kernelDerivative t 1 = (fun x : Plane =>
       oneDim t (x 0) * oneDimDerivative t (x 1)) from funext (kernelDerivative_one t)]
-    exact integrable_coordinate_product _ _ (oneDim_integrable ht)
+    exact product_integrable _ _ (oneDim_integrable ht)
       (oneDimDerivative_integrable ht)
 
 theorem kernelDerivative_abs_integral {t : ℝ} (ht : 0 < t) (j : Fin 2) :

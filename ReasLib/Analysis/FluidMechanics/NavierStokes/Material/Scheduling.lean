@@ -81,20 +81,20 @@ theorem shiftedSum_divergence {a : ℝ → ℝ} (ha : ∀ s ≤ 0, a s = 0)
   rw [hs]
   simp only [divergence_const_smul (hW _), hd, mul_zero, Finset.sum_const_zero]
 
-theorem clock_pulse_smooth : ContDiff ℝ (⊤ : ℕ∞) (deriv clock) :=
-  (contDiff_infty_iff_deriv.mp clock_smooth).2
+theorem clock_pulse_smooth : ContDiff ℝ (⊤ : ℕ∞) (deriv OAI.transitionClock) :=
+  (contDiff_infty_iff_deriv.mp OAI.transitionClock.smooth).2
 
-theorem clock_nonpos {t : ℝ} (ht : t ≤ 0) : clock t = 0 := clock_zero (by linarith)
+theorem clock_nonpos {t : ℝ} (ht : t ≤ 0) : OAI.transitionClock t = 0 := OAI.transitionClock.zero (by linarith)
 
-theorem clock_pulse_nonpos {t : ℝ} (ht : t ≤ 0) : deriv clock t = 0 := by
+theorem clock_pulse_nonpos {t : ℝ} (ht : t ≤ 0) : deriv OAI.transitionClock t = 0 := by
   simpa using clock_deriv_collar 0 (Or.inl (by linarith : t < 1 / 4))
 
-theorem clock_pulse_ge_one {t : ℝ} (ht : 1 ≤ t) : deriv clock t = 0 := by
+theorem clock_pulse_ge_one {t : ℝ} (ht : 1 ≤ t) : deriv OAI.transitionClock t = 0 := by
   simpa using clock_deriv_collar 0 (Or.inr (by linarith : 3 / 4 < t))
 
 theorem pulseSum_on_slot (W : ℕ → Space → Space) (n : ℕ) {t : ℝ}
     (ht : t ∈ Set.Icc (n : ℝ) (n + 1)) (x : Space) :
-    shiftedSum (deriv clock) W t x = deriv clock (t - n) • W n x := by
+    shiftedSum (deriv OAI.transitionClock) W t x = deriv OAI.transitionClock (t - n) • W n x := by
   apply finsum_eq_single
   intro j hj
   rcases lt_or_gt_of_ne hj with hj | hj
@@ -104,33 +104,33 @@ theorem pulseSum_on_slot (W : ℕ → Space → Space) (n : ℕ) {t : ℝ}
     rw [clock_pulse_nonpos (by linarith [ht.2]), zero_smul]
 
 def progressSum (d : ℕ → Space) (t : ℝ) : Space :=
-  ∑ᶠ n : ℕ, clock (t - n) • d n
+  ∑ᶠ n : ℕ, OAI.transitionClock (t - n) • d n
 
 theorem progressSum_eq_sum (d : ℕ → Space) (N : ℕ) {t : ℝ} (ht : t ≤ N) :
-    progressSum d t = ∑ n ∈ Finset.range N, clock (t - n) • d n :=
+    progressSum d t = ∑ n ∈ Finset.range N, OAI.transitionClock (t - n) • d n :=
   shiftedSum_eq_sum (fun _ => clock_nonpos) (fun n _ => d n) N ht 0
 
 theorem progressSum_on_slot (d : ℕ → Space) (n : ℕ) {t : ℝ}
     (ht : t ∈ Set.Icc (n : ℝ) (n + 1)) :
-    progressSum d t = (∑ j ∈ Finset.range n, d j) + clock (t - n) • d n := by
+    progressSum d t = (∑ j ∈ Finset.range n, d j) + OAI.transitionClock (t - n) • d n := by
   rw [progressSum_eq_sum d (n + 1) (by simpa using ht.2), Finset.sum_range_succ]
   congr 1
   apply Finset.sum_congr rfl
   intro j hj
   have hij : (j : ℝ) + 1 ≤ n := by exact_mod_cast Finset.mem_range.mp hj
-  rw [clock_one (by linarith [ht.1]), one_smul]
+  rw [OAI.transitionClock.one (by linarith [ht.1]), one_smul]
 
 theorem progressSum_hasDerivAt (d : ℕ → Space) (t : ℝ) :
     HasDerivAt (progressSum d)
-      (shiftedSum (deriv clock) (fun n _ => d n) t 0) t := by
+      (shiftedSum (deriv OAI.transitionClock) (fun n _ => d n) t 0) t := by
   obtain ⟨N, hN⟩ := exists_nat_gt t
   rw [shiftedSum_eq_sum (fun _ => clock_pulse_nonpos) _ N hN.le]
   have hder : HasDerivAt
-      (fun s : ℝ => ∑ n ∈ Finset.range N, clock (s - n) • d n)
-      (∑ n ∈ Finset.range N, deriv clock (t - n) • d n) t := by
+      (fun s : ℝ => ∑ n ∈ Finset.range N, OAI.transitionClock (s - n) • d n)
+      (∑ n ∈ Finset.range N, deriv OAI.transitionClock (t - n) • d n) t := by
     apply HasDerivAt.fun_sum
     intro n _hn
-    have hc := (clock_smooth.differentiable (by simp) (t - n)).hasDerivAt
+    have hc := (OAI.transitionClock.smooth.differentiable (by simp) (t - n)).hasDerivAt
     have hh := hc.comp t ((hasDerivAt_id t).sub_const (n : ℝ))
     simpa using hh.smul_const (d n)
   apply hder.congr_of_eventuallyEq

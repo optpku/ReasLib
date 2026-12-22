@@ -521,7 +521,7 @@ lemma remainingRows_ncard_le_facetCount
     constructor
     · intro hF
       have hfacet : is_facet (primal_feasible_region A b) F := hF
-      have hexposed := (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).1
+      have hexposed := (is_proper_face_iff.mp hfacet.isProper).1
       obtain ⟨hn, hdim⟩ :=
         (is_facet_iff_nonempty_finrank_direction_affineSpan_add_one_eq
           A b hP_nonempty F hexposed).1 hfacet

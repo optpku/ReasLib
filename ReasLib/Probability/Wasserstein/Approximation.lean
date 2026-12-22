@@ -168,6 +168,7 @@ private theorem existsCompactCore_smallTail
       · exact Filter.Eventually.of_forall fun _ ↦ dist_nonneg
     exact lt_of_le_of_lt hmono hQtail
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- A compact core admits a measurable finite-range representative map
 that fixes the tail at the anchor and approximates the identity within `δ` on the core. -/
 private theorem existsFiniteRangeRepresentativeMap
@@ -209,7 +210,7 @@ private theorem existsFiniteRangeRepresentativeMap
           simp [g, n, MeasureTheory.SimpleFunc.nearestPt]
         by_cases hnlt : n < l.length
         · have hnMemList : l[n] ∈ l := by
-            simpa using (List.getElem_mem (l := l) (i := n))
+            simp
           have hnMemFin : l[n] ∈ htfin.toFinset := by
             simpa [l] using (Finset.mem_toList.mp hnMemList : l[n] ∈ htfin.toFinset)
           have hnMemT : l[n] ∈ t := (Set.Finite.mem_toFinset htfin).1 hnMemFin
@@ -231,12 +232,10 @@ private theorem existsFiniteRangeRepresentativeMap
     -- because `x₀` itself is one of the representatives.
     have hx₀t : x₀ ∈ t := by simp [t]
     have hx₀MemList : x₀ ∈ l := by
-      simpa [l] using
-        (Finset.mem_toList.mpr ((Set.Finite.mem_toFinset htfin).2 hx₀t) :
-          x₀ ∈ htfin.toFinset.toList)
+      simp [l]
     have hx₀idx : l.idxOf x₀ < l.length := List.idxOf_lt_length_iff.2 hx₀MemList
     have hx₀e : e (l.idxOf x₀) = x₀ := by
-      simpa [e, hx₀idx] using (List.idxOf_get hx₀idx)
+      simp [e, hx₀idx]
     have hzero :
         edist (g x₀) x₀ ≤ 0 := by
       calc
@@ -248,7 +247,7 @@ private theorem existsFiniteRangeRepresentativeMap
     have hzero_eq : edist (g x₀) x₀ = 0 := le_antisymm hzero bot_le
     have hgx₀ : g x₀ = x₀ := by
       exact edist_eq_zero.1 hzero_eq
-    simpa [ρ, hx₀K, hgx₀]
+    simp [ρ, hx₀K, hgx₀]
   · intro x hxK
     -- Proof comment: compactness supplied a finite `δ`-net of `K`, and the nearest-point simple
     -- function is at least as close as the net point covering `x`.
@@ -261,7 +260,7 @@ private theorem existsFiniteRangeRepresentativeMap
           y ∈ htfin.toFinset.toList)
     have hk : l.idxOf y < l.length := List.idxOf_lt_length_iff.2 hyMemList
     have hye : e (l.idxOf y) = y := by
-      simpa [e, hk] using (List.idxOf_get hk)
+      simp [e, hk]
     have hnearestENN :
         edist (g x) x ≤ edist y x := by
       calc
@@ -343,7 +342,7 @@ private theorem existsFiniteRepresentativePartition_withTailCell
   · -- Proof comment: outside the compact core, the representative map is constantly `x₀`,
     -- so those points lie in the anchor fiber.
     intro x hxK
-    simpa [A, hρtail x hxK] using hρtail x hxK
+    simp [A, hρtail x hxK]
   · intro y x hxA hxK
     -- Proof comment: on the compact core, membership in a fiber identifies the representative
     -- with the value of `ρ`, so the cellwise error bound comes directly from the quantizer.
@@ -410,7 +409,7 @@ public theorem existsFiniteRangeRepresentativeWithSmallMeanError
     exact Filter.Eventually.of_forall fun x ↦ by
       calc
         ‖dist x (ρ x).1‖ = dist x (ρ x).1 := by
-          simpa [Real.norm_eq_abs] using abs_of_nonneg (dist_nonneg : 0 ≤ dist x (ρ x).1)
+          simp [Real.norm_eq_abs]
         _ ≤ η + dist x x₀ := hρdist_le x
   have hρdistIntQ :
       Integrable (fun x ↦ dist x (ρ x).1) (Q : Measure E) := by
@@ -418,7 +417,7 @@ public theorem existsFiniteRangeRepresentativeWithSmallMeanError
     exact Filter.Eventually.of_forall fun x ↦ by
       calc
         ‖dist x (ρ x).1‖ = dist x (ρ x).1 := by
-          simpa [Real.norm_eq_abs] using abs_of_nonneg (dist_nonneg : 0 ≤ dist x (ρ x).1)
+          simp [Real.norm_eq_abs]
         _ ≤ η + dist x x₀ := hρdist_le x
   have hinsideP :
       ∫ x in K, dist x (ρ x).1 ∂(P : Measure E) ≤ η := by
@@ -528,6 +527,7 @@ public theorem existsFiniteRangeRepresentativeWithSmallMeanError
       _ = ε := hηeq
   exact ⟨t, htfin, hx₀t, ρ, hρmeas, hρx₀, hmeanP, hmeanQ⟩
 
+omit [CompleteSpace E] in
 /-- A finite-range representative map preserves first-moment
 integrability of the distance to the chosen representative. -/
 private theorem integrable_dist_mapRepresentative_of_integrableDist
@@ -537,7 +537,7 @@ private theorem integrable_dist_mapRepresentative_of_integrableDist
     Integrable (fun x ↦ dist x (ρ x).1) (μ : Measure E) := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let C : ℝ := ∑ a : t, dist a.1 x₀
   have hC_nonneg : 0 ≤ C := by
     exact Finset.sum_nonneg fun _ _ ↦ dist_nonneg
@@ -752,7 +752,7 @@ private theorem liftedMapCoupling_cost_le
           ENNReal.ofReal (∫ x, dist x (ρ x).1 ∂(P : Measure E))) +
           ENNReal.ofReal (∫ x, dist x (ρ x).1 ∂(Q : Measure E)) := by
       rw [hErrFst, hCoreCost, hErrSnd]
-      simp [add_assoc, add_left_comm, add_comm]
+      simp [add_left_comm, add_comm]
     _ = ∫⁻ ab : t × t, ENNReal.ofReal (dist ab.1.1 ab.2.1) ∂(ν : Measure (t × t)) +
           ENNReal.ofReal
             (∫ x, dist x (ρ x).1 ∂(P : Measure E) +
@@ -782,7 +782,7 @@ public theorem wassersteinDistance_le_mapRepresentative_addError
             ∫ x, dist x (ρ x).1 ∂(Q : Measure E)) := by
   classical
   -- Local instance justification (proof-local temporary data): the finite enumeration of this subtype requires a Fintype built from htfin.
-  letI : Fintype t := htfin.fintype
+  let : Fintype t := htfin.fintype
   let Pρ : ProbabilityMeasure t := P.map ρ
   let Qρ : ProbabilityMeasure t := Q.map ρ
   let err :
@@ -882,7 +882,7 @@ public theorem mapRepresentativeDual_le_dual_addError
             ∫ x, dist x (ρ x).1 ∂(Q : Measure E)) := by
   classical
   -- Local instance justification (proof-local temporary data): finite-type integrability uses the Finite instance from htfin.
-  letI : Finite t := htfin.to_subtype
+  let : Finite t := htfin.to_subtype
   let finiteDualSet : Set ℝ :=
     {r : ℝ | ∃ g : t → ℝ,
       g ⟨x₀, hx₀t⟩ = 0 ∧

@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.CoordinateSubgradient
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.CoordinateFenchelYoung
 import ReasLib.Data.EReal.FiniteSum
 
@@ -123,7 +124,7 @@ theorem fenchelYoungEqualityAt_summands_of_attained_split
         exact (EReal.coe_toReal (hfi_ne_top i) (hfi_ne_bot i)).symm
       _ = ((((∑ i, (f i x).toReal) : ℝ)) : EReal) := by
         symm
-        exact ereal_coe_sum (s := Finset.univ) (φ := fun i : Fin m ↦ (f i x).toReal)
+        exact EReal.coe_finsetSum (s := Finset.univ) (f := fun i : Fin m ↦ (f i x).toReal)
   have hsum_conj_real :
       (∑ i, fenchelConjugate (f i) (parts i)) =
         ((((∑ i, (fenchelConjugate (f i) (parts i)).toReal) : ℝ)) : EReal) := by
@@ -135,8 +136,8 @@ theorem fenchelYoungEqualityAt_summands_of_attained_split
         exact (EReal.coe_toReal (hconj_ne_top i) (hconj_ne_bot i)).symm
       _ = ((((∑ i, (fenchelConjugate (f i) (parts i)).toReal) : ℝ)) : EReal) := by
         symm
-        exact ereal_coe_sum (s := Finset.univ)
-          (φ := fun i : Fin m ↦ (fenchelConjugate (f i) (parts i)).toReal)
+        exact EReal.coe_finsetSum (s := Finset.univ)
+          (f := fun i : Fin m ↦ (fenchelConjugate (f i) (parts i)).toReal)
   have hsum_eq_dot :
       (∑ i, (f i x).toReal) + (∑ i, (fenchelConjugate (f i) (parts i)).toReal) =
         ∑ i, dotProduct x (parts i) := by

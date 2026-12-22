@@ -21,6 +21,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Lp
 
 /-!
 # Counterexamples for extreme and exposed faces
@@ -543,19 +544,13 @@ private lemma circlePoint_mem_disk (n : ℕ) : circlePoint n ∈ disk := by
       nlinarith [hsqrt]
     simpa [circlePoint, toLp_apply] using hsum
 
-/-- Expand the squared norm in `ℝ³` as the sum of squares of coordinates. -/
-private lemma norm_sq_eq (v : EuclideanSpace ℝ (Fin 3)) :
-    ‖v‖ ^ 2 = (v 0) ^ 2 + (v 1) ^ 2 + (v 2) ^ 2 := by
-  -- `EuclideanSpace.norm_sq_eq` gives a sum over `Fin 3`, then we expand it.
-  simp [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three, Real.norm_eq_abs, sq_abs]
-
 /-- The disk `disk` is contained in the closed unit ball. -/
 private lemma disk_subset_unitBall :
     disk ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 := by
   intro v hv
   rcases hv with ⟨hv2, hxy⟩
   have hnormsq : ‖v‖ ^ 2 = (v 0) ^ 2 + (v 1) ^ 2 + (v 2) ^ 2 :=
-    norm_sq_eq v
+    EuclideanSpace.Internal.norm_sq_eq_sum_three v
   have hnormsq' : ‖v‖ ^ 2 ≤ 1 := by
     nlinarith [hnormsq, hv2, hxy]
   have hnorm : ‖v‖ ≤ 1 := by
@@ -569,7 +564,7 @@ private lemma disk_subset_closedBall_two :
   intro v hv
   rcases hv with ⟨hv2, hxy⟩
   have hnormsq : ‖v‖ ^ 2 = (v 0) ^ 2 + (v 1) ^ 2 + (v 2) ^ 2 :=
-    norm_sq_eq v
+    EuclideanSpace.Internal.norm_sq_eq_sum_three v
   have hnormsq' : ‖v‖ ^ 2 ≤ 4 := by
     -- use `v 2 = 0` and the disk inequality
     nlinarith [hnormsq, hv2, hxy]
@@ -584,7 +579,7 @@ private lemma segment_subset_closedBall_two :
   intro v hv
   rcases hv with ⟨hv0, hv1, hv2⟩
   have hnormsq : ‖v‖ ^ 2 = (v 0) ^ 2 + (v 1) ^ 2 + (v 2) ^ 2 :=
-    norm_sq_eq v
+    EuclideanSpace.Internal.norm_sq_eq_sum_three v
   have hnormsq' : ‖v‖ ^ 2 ≤ 4 := by
     -- bound each coordinate using `v 0 = 1`, `v 1 = 0`, and `|v 2| ≤ 1`
     have h2 : (v 2) ^ 2 ≤ 1 := by
@@ -723,7 +718,7 @@ private lemma norm_circlePoint (n : ℕ) : ‖circlePoint n‖ = 1 := by
         ‖circlePoint n‖ ^ 2 =
           (Real.sqrt (1 - (height n) ^ 2)) ^ 2 +
             (height n) ^ 2 + (0 : ℝ) ^ 2 := by
-      simpa [circlePoint] using norm_sq_eq (circlePoint n)
+      simpa [circlePoint] using EuclideanSpace.Internal.norm_sq_eq_sum_three (circlePoint n)
     nlinarith [hnormsq', hsqrt]
   have hnonneg : 0 ≤ ‖circlePoint n‖ := norm_nonneg _
   nlinarith

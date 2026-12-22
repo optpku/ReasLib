@@ -30,24 +30,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance nullPlaneSplittingTopology : TopologicalSpace F.M := F.topology
-local instance nullPlaneSplittingCharted : ChartedSpace H F.M := F.charted
-local instance nullPlaneSplittingSmooth : IsManifold I ∞ F.M := F.smooth
-local instance nullPlaneSplittingC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance nullPlaneSplittingT2 : T2Space F.M := F.t2
-local instance nullPlaneSplittingSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance nullPlaneSplittingInhabited : Inhabited F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.upstreamAncientSplittingInhabited F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance nullPlaneSplittingLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-local instance nullPlaneSplittingSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem exists_null_plane_of_universal_cover_product
     (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)

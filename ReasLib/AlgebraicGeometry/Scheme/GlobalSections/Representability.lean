@@ -8,8 +8,10 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Representability of global sections
@@ -36,17 +38,13 @@ sections of schemes. -/
 def functor : Scheme.{u}ᵒᵖ ⥤ Type u :=
   Scheme.Γ ⋙ CategoryTheory.forget CommRingCat
 
-/-- Example 26.15.2 (2): the integral affine line used as the representing
-scheme for global sections. -/
-@[stacks 01JH]
-abbrev affineLine : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 1); Spec (CommRingCat.of (ULift.{u} ℤ)))
+add_to_stacks 01JH AlgebraicGeometry.Scheme.affineSpaceOfRing
 
 /-- Morphisms to the integral affine line are equivalent to global
 sections. -/
 @[stacks 01JH]
 noncomputable def homEquiv (T : Scheme.{u}) :
-    (T ⟶ affineLine) ≃ Γ(T, ⊤) :=
+    (T ⟶ Scheme.affineSpaceOfRing 1 (ULift.{u} ℤ)) ≃ Γ(T, ⊤) :=
   ((Iso.refl T).homCongr
       (AffineSpace.SpecIso (ULift.{u} (Fin 1))
         (CommRingCat.of (ULift.{u} ℤ)))).trans <|
@@ -57,13 +55,13 @@ noncomputable def homEquiv (T : Scheme.{u}) :
 sections. -/
 @[stacks 01JH "objectwise global-sections representation"]
 noncomputable def componentIso (T : Scheme.{u}ᵒᵖ) :
-    (yoneda.obj affineLine).obj T ≅ functor.obj T :=
+    (yoneda.obj (Scheme.affineSpaceOfRing 1 (ULift.{u} ℤ))).obj T ≅ functor.obj T :=
   (homEquiv (unop T)).toIso
 
 /-- Example 26.15.2 (3): the universal global section is the unique affine
 coordinate. -/
 @[stacks 01JH]
-noncomputable def universalSection : Γ((affineLine : Scheme.{u}), ⊤) :=
+noncomputable def universalSection : Γ((Scheme.affineSpaceOfRing 1 (ULift.{u} ℤ) : Scheme.{u}), ⊤) :=
   AffineSpace.coord (Spec (CommRingCat.of (ULift.{u} ℤ)))
     (ULift.up (0 : Fin 1))
 

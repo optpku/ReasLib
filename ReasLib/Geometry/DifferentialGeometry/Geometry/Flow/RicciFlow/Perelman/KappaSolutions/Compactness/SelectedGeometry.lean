@@ -28,15 +28,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance klimSelectedLocalTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance klimSelectedLocalCharted : ChartedSpace H F.M := F.charted
-local instance klimSelectedLocalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedLocalC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance klimSelectedLocalT2 : T2Space F.M := F.t2
-local instance klimSelectedLocalSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 variable {kappa : ℝ}
 

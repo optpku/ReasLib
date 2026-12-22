@@ -94,7 +94,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Tensor0SBundle
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-private theorem rm04_eq_zero_of_image_finrank_eq_zero
+protected theorem Internal.rm04_eq_zero_of_image_finrank_eq_zero
     (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
     (hzero : Module.finrank ℝ (curvatureOperatorImageAt g x
       (metricAlgebraicCurvatureTensorAt g x)) = 0) : metricRm04At g x = 0 := by
@@ -148,11 +148,11 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
       (fun r hr => hcarrier (hr.2.trans ht))
       (fun r hr => hregular (hr.2.trans_le ht))
       (fun r hr => hR r (hr.2.trans ht)) y x
-    exact hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim
+    exact hy (Internal.rm04_eq_zero_of_image_finrank_eq_zero _ y hdim
       (Nat.eq_zero_of_le_zero (hle.trans_eq hzero)))
-  · exact hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hrank y))
+  · exact hy (Internal.rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hrank y))
   · have hflat (z : M) : normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) = 0 := by
-      have hz := rm04_eq_zero_of_image_finrank_eq_zero _ z hdim (hrank z)
+      have hz := Internal.rm04_eq_zero_of_image_finrank_eq_zero _ z hdim (hrank z)
       apply (normSq0S_eq_zero_iff _ z 4 _).mpr
       exact hz
     have hz := curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left S hS hts
@@ -160,7 +160,6 @@ theorem curvatureOperatorImageAt_finrank_pos_of_complete_ancient_nonflat
       (fun r hr => hregular (hr.2.trans_le hs))
       (hcomplete t ht) (hbound t s hts hs) hflat s ⟨hts.le, le_rfl⟩ y
     exact hy ((normSq0S_eq_zero_iff _ y 4 _).mp hz)
-
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_complete_ancient_nonflat_null_plane
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

@@ -2000,37 +2000,6 @@ private lemma gamma_eq_affine_endpoints {ℓ : ℕ} {c : RationalCase ℓ} (vali
   field_simp [gap_ne]
   ring
 
-/-- Scalar quadratic storage is linear in its matrix argument. -/
-private lemma quadraticStorage_affine {ℓ : ℕ} (a b : ℝ)
-    (P Q : Matrix (Fin (ℓ + 1) × Fin 2) (Fin (ℓ + 1) × Fin 2) ℝ)
-    (Z : (Fin (ℓ + 1) × Fin 2) → ℝ) :
-    ADMM.FiniteMemory.quadraticStorage (a • P + b • Q) Z =
-      a * ADMM.FiniteMemory.quadraticStorage P Z +
-        b * ADMM.FiniteMemory.quadraticStorage Q Z := by
-  -- Distribute each entry and then split both finite sums.
-  rw [ADMM.FiniteMemory.quadraticStorage_apply,
-    ADMM.FiniteMemory.quadraticStorage_apply,
-    ADMM.FiniteMemory.quadraticStorage_apply]
-  simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
-  calc
-    (∑ i, ∑ j, (a * P i j + b * Q i j) * inner ℝ (Z i) (Z j)) =
-        ∑ i, ∑ j,
-          (a * (P i j * inner ℝ (Z i) (Z j)) +
-            b * (Q i j * inner ℝ (Z i) (Z j))) := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      apply Finset.sum_congr rfl
-      intro j hj
-      ring
-    _ = ∑ i, ((a * ∑ j, P i j * inner ℝ (Z i) (Z j)) +
-          (b * ∑ j, Q i j * inner ℝ (Z i) (Z j))) := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
-    _ = a * (∑ i, ∑ j, P i j * inner ℝ (Z i) (Z j)) +
-        b * (∑ i, ∑ j, Q i j * inner ℝ (Z i) (Z j)) := by
-      rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
-
 /-- The interpolated storage matrix is its displayed affine endpoint combination. -/
 private lemma intervalStorage_eq_affine {ℓ : ℕ} (c : RationalCase ℓ) (gamma : ℝ) :
     intervalStorage c gamma =
@@ -2052,126 +2021,7 @@ private lemma intervalQuadraticStorage_affine {ℓ : ℕ} (c : RationalCase ℓ)
         theta * ADMM.FiniteMemory.quadraticStorage (endpointStorage c .upper) Z := by
   -- Identify the storage matrix with its affine endpoint combination, then use matrix linearity.
   dsimp
-  rw [intervalStorage_eq_affine, quadraticStorage_affine]
-
-/-- Graph normals are affine in the scalar parameter. -/
-private lemma graphNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
-    (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
-    (block : Block) (Z : (Fin (ℓ + 2) × Fin 2) → ℝ) (j : Fin (ℓ + 1)) :
-    ADMM.FiniteMemory.graphNormal gamma block Z j =
-      a * ADMM.FiniteMemory.graphNormal lower block Z j +
-        b * ADMM.FiniteMemory.graphNormal upper block Z j := by
-  -- The two block formulas are linear in `gamma`; constant coordinate terms use `a + b = 1`.
-  cases block with
-  | F =>
-      simp only [ADMM.FiniteMemory.graphNormal, smul_eq_mul]
-      rw [gamma_eq]
-      calc
-        Z (j.succ, 0) - (a * lower + b * upper) * Z (j.succ, 1) -
-            ADMM.FiniteMemory.graphPosition .F Z j =
-          (a + b) * Z (j.succ, 0) - (a * lower + b * upper) * Z (j.succ, 1) -
-            (a + b) * ADMM.FiniteMemory.graphPosition .F Z j := by
-              rw [coefficient_sum]
-              ring
-        _ = a * (Z (j.succ, 0) - lower * Z (j.succ, 1) -
-              ADMM.FiniteMemory.graphPosition .F Z j) +
-            b * (Z (j.succ, 0) - upper * Z (j.succ, 1) -
-              ADMM.FiniteMemory.graphPosition .F Z j) := by ring
-  | J =>
-      simp only [ADMM.FiniteMemory.graphNormal, smul_eq_mul]
-      rw [gamma_eq]
-      calc
-        (a * lower + b * upper) * Z (j.succ, 1) +
-            ADMM.FiniteMemory.residual Z j =
-          (a * lower + b * upper) * Z (j.succ, 1) +
-            (a + b) * ADMM.FiniteMemory.residual Z j := by
-              rw [coefficient_sum]
-              ring
-        _ = a * (lower * Z (j.succ, 1) + ADMM.FiniteMemory.residual Z j) +
-            b * (upper * Z (j.succ, 1) + ADMM.FiniteMemory.residual Z j) := by ring
-
-/-- The scalar supply is affine in the algorithmic parameter. -/
-private lemma supply_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : ℝ)
-    (lagMinus lagPlus : Block → Fin ℓ → NNReal)
-    (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
-    (Z : (Fin (ℓ + 2) × Fin 2) → ℝ) :
-    ADMM.FiniteMemory.supply gamma omega epsilon lagMinus lagPlus Z =
-      a * ADMM.FiniteMemory.supply lower omega epsilon lagMinus lagPlus Z +
-        b * ADMM.FiniteMemory.supply upper omega epsilon lagMinus lagPlus Z := by
-  -- Rewrite every normal by its affine formula, distribute coefficients through both finite sums,
-  -- and use `a + b = 1` for the residual term.
-  have normalAffine (block : Block) (j : Fin (ℓ + 1)) :
-      ADMM.FiniteMemory.graphNormal gamma block Z j =
-        a * ADMM.FiniteMemory.graphNormal lower block Z j +
-          b * ADMM.FiniteMemory.graphNormal upper block Z j :=
-    graphNormal_affine a b gamma lower upper coefficient_sum gamma_eq block Z j
-  have residualAffine :
-      epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2 =
-        a * (epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2) +
-          b * (epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2) := by
-    calc
-      epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2 =
-          (a + b) * (epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2) := by
-            rw [coefficient_sum]
-            ring
-      _ = a * (epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2) +
-          b * (epsilon * ‖ADMM.FiniteMemory.residual Z 0‖ ^ 2) := by ring
-  have lagAffine :
-      (∑ block : Block, ∑ d : Fin ℓ,
-        ((lagMinus block d : ℝ) *
-            inner ℝ (ADMM.FiniteMemory.graphNormal gamma block Z 0)
-              (ADMM.FiniteMemory.graphPosition block Z 0 -
-                ADMM.FiniteMemory.graphPosition block Z d.succ) +
-          (lagPlus block d : ℝ) *
-            inner ℝ (ADMM.FiniteMemory.graphNormal gamma block Z d.succ)
-              (ADMM.FiniteMemory.graphPosition block Z d.succ -
-                ADMM.FiniteMemory.graphPosition block Z 0))) =
-        a * (∑ block : Block, ∑ d : Fin ℓ,
-          ((lagMinus block d : ℝ) *
-              inner ℝ (ADMM.FiniteMemory.graphNormal lower block Z 0)
-                (ADMM.FiniteMemory.graphPosition block Z 0 -
-                  ADMM.FiniteMemory.graphPosition block Z d.succ) +
-            (lagPlus block d : ℝ) *
-              inner ℝ (ADMM.FiniteMemory.graphNormal lower block Z d.succ)
-                (ADMM.FiniteMemory.graphPosition block Z d.succ -
-                  ADMM.FiniteMemory.graphPosition block Z 0))) +
-        b * (∑ block : Block, ∑ d : Fin ℓ,
-          ((lagMinus block d : ℝ) *
-              inner ℝ (ADMM.FiniteMemory.graphNormal upper block Z 0)
-                (ADMM.FiniteMemory.graphPosition block Z 0 -
-                  ADMM.FiniteMemory.graphPosition block Z d.succ) +
-            (lagPlus block d : ℝ) *
-              inner ℝ (ADMM.FiniteMemory.graphNormal upper block Z d.succ)
-                (ADMM.FiniteMemory.graphPosition block Z d.succ -
-                  ADMM.FiniteMemory.graphPosition block Z 0))) := by
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro block hblock
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro d hd
-    rw [normalAffine block 0, normalAffine block d.succ]
-    simp only [RCLike.inner_apply, conj_trivial]
-    ring
-  rw [ADMM.FiniteMemory.supply_apply, ADMM.FiniteMemory.supply_apply,
-    ADMM.FiniteMemory.supply_apply]
-  rw [normalAffine .F 0, normalAffine .J 0, lagAffine]
-  simp only [RCLike.inner_apply, conj_trivial]
-  linear_combination residualAffine
-
-/-- Polarization commutes with affine combinations of scalar quadratic expressions. -/
-private lemma realMatrixOfQuadratic_affine {ι : Type u} [Fintype ι] [DecidableEq ι]
-    (a b : ℝ) (Q R : (ι → ℝ) → ℝ) :
-    Matrix.ofQuadraticEvaluation (fun Z ↦ a * Q Z + b * R Z) =
-      a • Matrix.ofQuadraticEvaluation Q +
-        b • Matrix.ofQuadraticEvaluation R := by
-  -- Expand one polarization entry; linearity is ordinary scalar ring arithmetic.
-  ext i j
-  rw [Matrix.ofQuadraticEvaluation_apply,
-    Matrix.add_apply, Matrix.smul_apply, Matrix.smul_apply,
-    Matrix.ofQuadraticEvaluation_apply,
-    Matrix.ofQuadraticEvaluation_apply]
-  ring
+  rw [intervalStorage_eq_affine, Internal.quadraticStorage_affine]
 
 /-- The scalar descent expression is the affine combination of its endpoint expressions. -/
 private lemma descentExpression_affine {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c)
@@ -2194,7 +2044,7 @@ private lemma descentExpression_affine {ℓ : ℕ} {c : RationalCase ℓ} (valid
     ADMM.FiniteMemory.descentExpression_apply]
   rw [intervalQuadraticStorage_affine c gamma,
     intervalQuadraticStorage_affine c gamma]
-  rw [supply_affine (1 - theta) theta gamma c.gammaLower c.gammaUpper
+  rw [Internal.supply_affine (1 - theta) theta gamma c.gammaLower c.gammaUpper
     c.omega c.epsilon (lagMinusNNReal valid) (lagPlusNNReal valid)
     coefficient_sum gamma_eq Z]
   ring
@@ -2226,104 +2076,8 @@ theorem intervalDescentMatrix_eq_affine {ℓ : ℕ} {c : RationalCase ℓ}
                 (endpointStorage c .upper) Z := by
     funext Z
     exact descentExpression_affine valid gamma Z
-  rw [expression_eq, realMatrixOfQuadratic_affine]
+  rw [expression_eq, Matrix.ofQuadraticEvaluation_linearCombination]
   rfl
-
-/-- Interpolation normals are affine in the scalar parameter. -/
-private lemma interpolationNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
-    (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
-    (block : Block) (i : Option (Fin ℓ)) (Z : (Fin (ℓ + 1) × Fin 2) → ℝ) :
-    ADMM.FiniteMemory.interpolationNormal gamma block i Z =
-      a * ADMM.FiniteMemory.interpolationNormal lower block i Z +
-        b * ADMM.FiniteMemory.interpolationNormal upper block i Z := by
-  -- The origin is zero; generated points use the same affine normal calculation as graph points.
-  cases i with
-  | none =>
-      simp [ADMM.FiniteMemory.interpolationNormal]
-  | some j =>
-      cases block with
-      | F =>
-          simp only [ADMM.FiniteMemory.interpolationNormal]
-          rw [gamma_eq]
-          calc
-            Z (j.succ, 0) - (a * lower + b * upper) * Z (j.succ, 1) -
-                ADMM.FiniteMemory.interpolationPosition .F (some j) Z =
-              (a + b) * Z (j.succ, 0) -
-                  (a * lower + b * upper) * Z (j.succ, 1) -
-                (a + b) * ADMM.FiniteMemory.interpolationPosition .F (some j) Z := by
-                  rw [coefficient_sum]
-                  ring
-            _ = a * (Z (j.succ, 0) - lower * Z (j.succ, 1) -
-                  ADMM.FiniteMemory.interpolationPosition .F (some j) Z) +
-                b * (Z (j.succ, 0) - upper * Z (j.succ, 1) -
-                  ADMM.FiniteMemory.interpolationPosition .F (some j) Z) := by ring
-      | J =>
-          simp only [ADMM.FiniteMemory.interpolationNormal]
-          rw [gamma_eq]
-          calc
-            (a * lower + b * upper) * Z (j.succ, 1) + Z (j.castSucc, 1) -
-                Z (j.succ, 1) =
-              (a * lower + b * upper) * Z (j.succ, 1) +
-                (a + b) * (Z (j.castSucc, 1) - Z (j.succ, 1)) := by
-                  rw [coefficient_sum]
-                  ring
-            _ = a * (lower * Z (j.succ, 1) + Z (j.castSucc, 1) - Z (j.succ, 1)) +
-                b * (upper * Z (j.succ, 1) + Z (j.castSucc, 1) - Z (j.succ, 1)) := by
-                  ring
-
-/-- Every directed gap matrix is affine in the scalar parameter. -/
-private lemma gapMatrix_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
-    (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
-    (block : Block) (i j : Option (Fin ℓ)) :
-    ADMM.FiniteMemory.gapMatrix gamma block i j =
-      a • ADMM.FiniteMemory.gapMatrix lower block i j +
-        b • ADMM.FiniteMemory.gapMatrix upper block i j := by
-  -- Rewrite the normal in the scalar gap expression, then use polarization linearity.
-  rw [ADMM.FiniteMemory.gapMatrix, ADMM.FiniteMemory.gapMatrix,
-    ADMM.FiniteMemory.gapMatrix]
-  have expression_eq :
-      (fun Z ↦ -ADMM.FiniteMemory.interpolationNormal gamma block j Z *
-        (ADMM.FiniteMemory.interpolationPosition block i Z -
-          ADMM.FiniteMemory.interpolationPosition block j Z)) =
-      fun Z ↦
-        a * (-ADMM.FiniteMemory.interpolationNormal lower block j Z *
-          (ADMM.FiniteMemory.interpolationPosition block i Z -
-            ADMM.FiniteMemory.interpolationPosition block j Z)) +
-        b * (-ADMM.FiniteMemory.interpolationNormal upper block j Z *
-          (ADMM.FiniteMemory.interpolationPosition block i Z -
-            ADMM.FiniteMemory.interpolationPosition block j Z)) := by
-    funext Z
-    rw [interpolationNormal_affine a b gamma lower upper coefficient_sum gamma_eq]
-    ring
-  rw [expression_eq, realMatrixOfQuadratic_affine]
-
-/-- The weighted sum of all directed gaps is affine in the scalar parameter. -/
-private lemma gapSum_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
-    (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
-    (mu : Block → Option (Fin ℓ) → Option (Fin ℓ) → NNReal) :
-    (∑ block : Block, ∑ i : Option (Fin ℓ), ∑ j : Option (Fin ℓ),
-      (mu block i j : ℝ) • ADMM.FiniteMemory.gapMatrix gamma block i j) =
-      a • (∑ block : Block, ∑ i : Option (Fin ℓ), ∑ j : Option (Fin ℓ),
-        (mu block i j : ℝ) • ADMM.FiniteMemory.gapMatrix lower block i j) +
-      b • (∑ block : Block, ∑ i : Option (Fin ℓ), ∑ j : Option (Fin ℓ),
-        (mu block i j : ℝ) • ADMM.FiniteMemory.gapMatrix upper block i j) := by
-  -- Compare entries, expand the affine gap identity, and distribute through the three sums.
-  ext p q
-  simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro block hblock
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro i hi
-  rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl
-  intro j hj
-  have gapEntry := congrFun
-    (congrFun (gapMatrix_affine a b gamma lower upper coefficient_sum gamma_eq block i j) p) q
-  simp only [Matrix.add_apply, Matrix.smul_apply] at gapEntry
-  rw [gapEntry]
-  ring
 
 /-- The canonical lower matrix is the affine interpolation of its endpoint matrices. -/
 theorem intervalLowerMatrix_eq_affine {ℓ : ℕ} {c : RationalCase ℓ}
@@ -2344,20 +2098,12 @@ theorem intervalLowerMatrix_eq_affine {ℓ : ℕ} {c : RationalCase ℓ}
   rw [ADMM.FiniteMemory.lowerMatrix, ADMM.FiniteMemory.lowerMatrix,
     ADMM.FiniteMemory.lowerMatrix]
   rw [intervalStorage_eq_affine,
-    gapSum_affine (1 - theta) theta gamma c.gammaLower c.gammaUpper
+    Internal.gapSum_affine (1 - theta) theta gamma c.gammaLower c.gammaUpper
       coefficient_sum gamma_eq (muNNReal valid)]
   ext p q
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   linear_combination
     (-c.zeta * ADMM.FiniteMemory.currentMatrix p q) * coefficient_sum
-
-/-- A nonnegative real linear combination of positive semidefinite matrices is positive
-semidefinite. -/
-private lemma realPosSemidef_add_nonneg_smul {ι : Type*} (A B : Matrix ι ι ℝ)
-    (a b : ℝ) (hA : A.PosSemidef) (hB : B.PosSemidef) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    (a • A + b • B).PosSemidef := by
-  -- Scale each endpoint certificate, then use additive closure of real PSD matrices.
-  exact (hA.smul ha).add (hB.smul hb)
 
 /-- The endpoint exact tests imply the descent test throughout the closed interval. -/
 theorem intervalDescent_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : Valid c)
@@ -2377,7 +2123,7 @@ theorem intervalDescent_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : V
   have one_sub_theta_nonneg : 0 ≤ 1 - theta := sub_nonneg.mpr theta_le_one
   -- Rewrite the interval matrix as its convex endpoint combination and use PSD closure.
   rw [intervalDescentMatrix_eq_affine valid gamma]
-  exact realPosSemidef_add_nonneg_smul _ _ _ _
+  exact Matrix.PosSemidef.nonneg_smul_add _ _ _ _
     (endpointDescent_posSemidef valid .lower)
     (endpointDescent_posSemidef valid .upper) one_sub_theta_nonneg theta_nonneg
 
@@ -2399,7 +2145,7 @@ theorem intervalLower_posSemidef {ℓ : ℕ} {c : RationalCase ℓ} (valid : Val
   have one_sub_theta_nonneg : 0 ≤ 1 - theta := sub_nonneg.mpr theta_le_one
   -- Rewrite affinely and combine the two endpoint lower-test certificates.
   rw [intervalLowerMatrix_eq_affine valid gamma]
-  exact realPosSemidef_add_nonneg_smul _ _ _ _
+  exact Matrix.PosSemidef.nonneg_smul_add _ _ _ _
     (endpointLower_posSemidef valid .lower)
     (endpointLower_posSemidef valid .upper) one_sub_theta_nonneg theta_nonneg
 

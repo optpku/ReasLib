@@ -41,18 +41,6 @@ private theorem eval_triple_sections
   fin_cases a <;> rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem cons_vec2 {x : M} (u v w : TangentSpace I x) :
-    Fin.cons u (vec2 v w) = vec3 u v w := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
-private theorem cons_vec3 {x : M} (u v w z : TangentSpace I x) :
-    Fin.cons u (vec3 v w z) = vec4 u v w z := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [T2Space M] in
 private theorem update_vec2_zero {x : M} (u v w : TangentSpace I x) :
     Function.update (vec2 u v) (0 : Fin 2) w = vec2 w v := by
   funext a
@@ -106,7 +94,7 @@ private theorem firstCovDeriv_concurrent_kernel_left
       mvfderiv (I := I) (fun y => A y (vec2 (Z y) (Y y))) x u -
         (A x (vec2 (metricCov g Z x u) v) +
           A x (vec2 (Z x) (metricCov g Y x u))) := by
-    simpa only [eval_pair_sections, cons_vec2, Fin.sum_univ_two,
+    simpa only [eval_pair_sections, Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3, Fin.sum_univ_two,
       Matrix.cons_val_zero, Matrix.cons_val_one, update_vec2_zero, update_vec2_one,
       hX, hY] using h
   rw [hdiff, hZ, (hker.self_of_nhds _).1] at heval
@@ -136,7 +124,7 @@ private theorem firstCovDeriv_concurrent_kernel_right
       mvfderiv (I := I) (fun y => A y (vec2 (Y y) (Z y))) x u -
         (A x (vec2 (metricCov g Y x u) (Z x)) +
           A x (vec2 v (metricCov g Z x u))) := by
-    simpa only [eval_pair_sections, cons_vec2, Fin.sum_univ_two,
+    simpa only [eval_pair_sections, Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3, Fin.sum_univ_two,
       Matrix.cons_val_zero, Matrix.cons_val_one, update_vec2_zero, update_vec2_one,
       hX, hY] using h
   rw [hdiff, hZ, (hker.self_of_nhds _).2] at heval
@@ -174,7 +162,7 @@ theorem secondCovDeriv_concurrent_kernel
         (DA x (vec3 (metricCov g Y x u) (Z x) (Z x)) +
           DA x (vec3 v (metricCov g Z x u) (Z x)) +
           DA x (vec3 v (Z x) (metricCov g Z x u))) := by
-    simpa [eval_triple_sections, cons_vec3, Fin.sum_univ_three,
+    simpa [eval_triple_sections, Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4, Fin.sum_univ_three,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       update_vec3_zero, update_vec3_one, update_vec3_two, hX, hY, add_assoc] using h
   rw [hdiff, hZ.self_of_nhds, hfirst_zero,

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.OrthogonalHessenberg.Strategy
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Tridiagonalization.Strategy
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Hessenberg.Boundary
 
@@ -164,7 +165,7 @@ theorem hasUnitaryTridiagonalizationBoundary_reindex_strictMono
         ((Matrix.reindex e e Q)ᴴ *
             Matrix.reindex e (Equiv.refl Unit) c) i () =
           (Qᴴ * c) (e.symm i) () := by
-      simpa [Matrix.conjTranspose_reindex, Matrix.reindex_apply] using hb_re.symm
+      simp [Matrix.reindex_apply]
     rw [hentry]
     exact hb
 
@@ -361,19 +362,12 @@ def TridiagonalizationBoundary_P (x : HessenbergBoundaryUniverse.{u} ℂ) : Prop
   x.A.IsHermitian →
     HasUnitaryTridiagonalizationBoundary x.A x.c
 
-/-- For any square matrix `Q` on the same indices, form the boundary pair with
-matrix `Qᴴ * x.A * Q` and protected column `Qᴴ * x.c`. -/
-noncomputable def tridiagonalizationBoundarySimilarityObject
-    (x : HessenbergBoundaryUniverse.{u} ℂ)
-    (Q : Matrix x.ι x.ι ℂ) : HessenbergBoundaryUniverse.{u} ℂ :=
-  hessenbergBoundarySimilarityObject x Q Qᴴ
-
 /-- Apply the oracle unitary to a positive-dimensional boundary pair, preserving its dimension. -/
 noncomputable def tridiagonalizationBoundaryStepObject
     (oracle : TridiagonalizationBoundaryStepOracle.{u})
     (x_sub : PosHessenbergBoundaryUniverse ℂ) :
     PosHessenbergBoundaryUniverse ℂ :=
-  ⟨tridiagonalizationBoundarySimilarityObject
+  ⟨unitaryHessenbergBoundarySimilarityObject
       (x_sub : HessenbergBoundaryUniverse.{u} ℂ) (oracle.Q x_sub),
     x_sub.2⟩
 
@@ -390,7 +384,7 @@ theorem tridiagonalizationBoundary_transport_unitarySimilarity
     (hQ : IsUnitaryMatrix Q)
     (hY :
       TridiagonalizationBoundary_P
-        (tridiagonalizationBoundarySimilarityObject x Q)) :
+        (unitaryHessenbergBoundarySimilarityObject x Q)) :
     TridiagonalizationBoundary_P x := by
   intro hHerm
   have hYHerm : (Qᴴ * x.A * Q).IsHermitian :=
@@ -417,25 +411,25 @@ theorem tridiagonalizationBoundary_lift_ready
     TridiagonalizationBoundaryLiftReady x_sub := by
   intro hReady hBoundary hTail hHerm
   -- Positive dimension supplies the least index used in the head-tail coordinates.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
-  let β := TridiagonalTailIdx x_sub.1.ι
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let β := TailIdx x_sub.1.ι
   let Aplain : Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ :=
-    tridiagonalHeadTailMatrix x_sub.1.ι x_sub.1.A
+    headTailMatrix x_sub.1.ι x_sub.1.A
   let cLex : Matrix (Unit ⊕ₗ β) Unit ℂ :=
     Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι)) (Equiv.refl Unit) x_sub.1.c
   by_cases hβ : Nonempty β
   · -- The block lift uses the least tail index to interpret support in the lower-left block.
-    letI : Nonempty β := hβ
+    let : Nonempty β := hβ
     have hTailHerm : Aplain.toBlocks₂₂.IsHermitian := by
-      simpa [Aplain, tridiagonalTailSlice_eq_lowerRightBlock] using
+      simpa [Aplain, tailSlice_eq_lowerRightBlock] using
         tridiagonalTailSlice_isHermitian x_sub.1.ι hHerm
     have hTailBoundary :
         HasUnitaryTridiagonalizationBoundary Aplain.toBlocks₂₂ Aplain.toBlocks₂₁ := by
       have hP := hTail hTailHerm
       simpa [hessenbergBoundarySliceSub,
-        hessenbergTailSlice_eq_boundaryLowerRightBlock,
-        hessenbergBoundaryLowerLeftColumn, hessenbergBoundaryHeadTailMatrix,
-        Aplain, TridiagonalTailIdx, HessenbergTailIdx] using! hP
+        tailSlice_eq_lowerRightBlock,
+        hessenbergBoundaryLowerLeftColumn, headTailMatrix,
+        Aplain, TailIdx] using! hP
     have hLexHerm :
         (Matrix.reindex (sumToLexEquiv Unit β) (sumToLexEquiv Unit β)
           (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂
@@ -449,7 +443,7 @@ theorem tridiagonalizationBoundary_lift_ready
             Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι))
               (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A := by
         rw [reindex_sumToLex_fromBlocks]
-        exact (hessenbergBoundaryHeadTailLex_fromBlocks x_sub.1.ι x_sub.1.A).symm
+        exact (headTailLex_fromBlocks x_sub.1.ι x_sub.1.A).symm
       rw [hLexEq]
       rw [Matrix.IsHermitian]
       simpa [Matrix.conjTranspose_reindex] using
@@ -484,7 +478,7 @@ theorem tridiagonalizationBoundary_lift_ready
             Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
             Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ) := by
       rw [reindex_sumToLex_fromBlocks]
-      exact hessenbergBoundaryHeadTailLex_fromBlocks x_sub.1.ι x_sub.1.A
+      exact headTailLex_fromBlocks x_sub.1.ι x_sub.1.A
     have hLexBoundary :
         HasUnitaryTridiagonalizationBoundary
           (Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι))
@@ -584,11 +578,11 @@ noncomputable def tridiagonalizationBoundaryProofDataOfStepOracle
       refine ⟨?_, ?_, liftReady y_sub⟩
       · intro hne
         simpa [y_sub, tridiagonalizationBoundaryStepObject,
-          tridiagonalizationBoundarySimilarityObject, hessenbergBoundarySimilarityObject] using
+          unitaryHessenbergBoundarySimilarityObject, hessenbergBoundarySimilarityObject] using
           oracle.ready_matrix x_sub hne
       · intro i hi
         simpa [y_sub, tridiagonalizationBoundaryStepObject,
-          tridiagonalizationBoundarySimilarityObject, hessenbergBoundarySimilarityObject] using
+          unitaryHessenbergBoundarySimilarityObject, hessenbergBoundarySimilarityObject] using
           oracle.ready_boundary x_sub i hi
     have hmono :
         hessenbergBoundaryμ
@@ -596,8 +590,8 @@ noncomputable def tridiagonalizationBoundaryProofDataOfStepOracle
           hessenbergBoundaryμ
             (x_sub : HessenbergBoundaryUniverse.{u} ℂ) := by
       simp [y_sub, tridiagonalizationBoundaryStepObject,
-        tridiagonalizationBoundarySimilarityObject, hessenbergBoundarySimilarityObject,
-        hessenbergBoundaryμ] <;> exact Nat.le_refl _
+        unitaryHessenbergBoundarySimilarityObject, hessenbergBoundarySimilarityObject,
+        hessenbergBoundaryμ]; exact Nat.le_refl _
     exact
       ⟨y_sub, hslice, rfl,
         lt_of_lt_of_le (hessenbergBoundarySliceProgress y_sub) hmono⟩

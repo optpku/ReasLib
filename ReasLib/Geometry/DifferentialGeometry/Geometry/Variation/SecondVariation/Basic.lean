@@ -46,30 +46,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-noncomputable local instance secondVariationEndoNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance secondVariationEndoNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance secondVariationBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance secondVariationBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance secondVariationTrilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance secondVariationTrilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-  ContinuousLinearMap.toNormedSpace
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

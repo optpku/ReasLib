@@ -22,6 +22,7 @@ import Mathlib.Logic.Equiv.List
 import Mathlib.Order.Zorn
 import ReasLib.GroupTheory.Coprod.TwoFactorFamily
 import ReasLib.GroupTheory.TwoGenerator
+import all ReasLib.GroupTheory.ConjugacyEmbedding
 
 /-!
 # Embeddings into simple groups
@@ -101,14 +102,10 @@ private theorem intoLimit_transition (S : ℕ → CountableGroup.{u})
   show (⟦⟨j, transition S step i j h x⟩⟧ : DirectLimit _ (transition S step)) = ⟦⟨i, x⟩⟧ from
     DirectLimit.mk_apply (f := transition S step) i j x h
 
-private theorem cyclicKernels_eq {G : Type u} [Group G] {x y : G}
-    (h : orderOf x = orderOf y) : (zpowersHom G x).ker = (zpowersHom G y).ker := by
-  rw [zpowersHom_ker_eq, zpowersHom_ker_eq, h]
-
 private noncomputable def cyclicEquiv {G : Type u} [Group G] {x y : G}
     (h : orderOf x = orderOf y) : zpowers x ≃* zpowers y :=
   (QuotientGroup.quotientKerEquivRange (zpowersHom G x)).symm.trans
-    ((QuotientGroup.quotientMulEquivOfEq (cyclicKernels_eq h)).trans
+    ((QuotientGroup.quotientMulEquivOfEq (powersKernel_eq h)).trans
       (QuotientGroup.quotientKerEquivRange (zpowersHom G y)))
 
 private theorem cyclicEquiv_generator {G : Type u} [Group G] {x y : G}
@@ -122,7 +119,7 @@ private theorem cyclicEquiv_generator {G : Type u} [Group G] {x y : G}
       ⟨x, mem_zpowers x⟩ = QuotientGroup.mk z :=
     (MulEquiv.symm_apply_eq _).2 (Subtype.ext (generator x).symm)
   change (QuotientGroup.quotientKerEquivRange (zpowersHom G y)
-    (QuotientGroup.quotientMulEquivOfEq (cyclicKernels_eq h)
+    (QuotientGroup.quotientMulEquivOfEq (powersKernel_eq h)
       ((QuotientGroup.quotientKerEquivRange (zpowersHom G x)).symm
         ⟨x, mem_zpowers x⟩)) : G) = y
   rw [hx, QuotientGroup.quotientMulEquivOfEq_mk]
@@ -130,16 +127,6 @@ private theorem cyclicEquiv_generator {G : Type u} [Group G] {x y : G}
 
 private theorem freeMonoidCountable (X : Type*) [Countable X] : Countable (FreeMonoid X) :=
   Countable.of_equiv (List X) FreeMonoid.ofList
-
-private theorem hnnCountable {G : Type u} [Group G] [Countable G]
-    {A B : Subgroup G} (e : A ≃* B) : Countable (HNNExtension G A B e) := by
-  have hsum : Countable (G ⊕ Multiplicative ℤ) :=
-    Countable.of_equiv (G ⊕ ℤ) (Equiv.refl (G ⊕ ℤ))
-  have h := @Function.Surjective.countable _ _
-    (@freeMonoidCountable (G ⊕ Multiplicative ℤ) hsum)
-    _ (Monoid.Coprod.mk_surjective (M := G) (N := Multiplicative ℤ))
-  exact @Function.Surjective.countable _ _ h _
-    (Con.mk'_surjective (c := HNNExtension.con G A B e))
 
 private noncomputable def adjoinTarget {G : Type u} [Group G] (x y : G) : G :=
   if orderOf x = orderOf y then y else x
@@ -155,7 +142,7 @@ private noncomputable def adjoin (P : CountableGroup.{u}) (x y : carrier P) :
     Σ Q, Embedding P Q :=
   let e := cyclicEquiv (adjoinTarget_order x y)
   ⟨@pack (HNNExtension (carrier P) (zpowers x) (zpowers (adjoinTarget x y)) e) _
-    (hnnCountable e), HNNExtension.of (φ := e), HNNExtension.of_injective e⟩
+    (countable_hnn e), HNNExtension.of (φ := e), HNNExtension.of_injective e⟩
 
 private theorem adjoin_conj (P : CountableGroup.{u}) {x y : carrier P}
     (h : orderOf x = orderOf y) :
@@ -594,7 +581,6 @@ private theorem extendFree_spec {ι : Type*} {G : Type*} [Group G]
 
 end
 
-
 private def weightedPerm {V K : Type*} [Group K] (p : Equiv.Perm V) (w : V → K) :
     Equiv.Perm (V × K) where
   toFun a := (p a.1, w a.1 * a.2)
@@ -648,7 +634,6 @@ private theorem amalgamWords_injective :
   have hab : e a (0, 1) = e b (0, 1) :=
     congrArg (fun w => ev w (0, 1)) h
   simpa [heval] using hab
-
 
 private abbrev rankTwoFactors : Fin 5 → Type u := fun _ => FreeGroup (ULift.{u} Bool)
 
@@ -771,7 +756,6 @@ private theorem avoidCyclicSubgroups {G F : Type*} [Group G] [Group F]
     exact (mul_ne_zero hn0 hm0) hz
   have h := Fintype.card_le_of_injective _ hpinj
   simp at h
-
 
 private theorem rankTwoFactors_disjoint :
     Pairwise fun i j : Fin 5 =>
@@ -1022,8 +1006,7 @@ public theorem exists_simple_embedding_rank_le_six (C : Type u) [Group C] [Count
     have hy : Y ∈ N := by
       have h := N.mul_mem hcross (N.inv_mem (hN.conj_mem _ hx Y))
       have he : (Y ^ 2 * X * Y⁻¹) * (Y * X * Y⁻¹)⁻¹ = Y := by
-        simp only [pow_two, mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left,
-          mul_inv_cancel_left, mul_inv_cancel, mul_one]
+        simp only [pow_two, mul_inv_rev, mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one]
       rwa [he] at h
     have ht : T ∈ N := by
       have h := hword 2

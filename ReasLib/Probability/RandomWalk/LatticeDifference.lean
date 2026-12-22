@@ -191,8 +191,8 @@ lemma differenceStepMatrix_reachesZero
       · intro hx
         exact neg_injective hx
       · intro hx
-        simpa [hx]
-    simpa [hpreimage_neg]
+        simp [hx]
+    simp [hpreimage_neg]
   have hterm_pos :
       0 <
         Kernel.translate ((μn n).map (fun x : LatticePoint d ↦ -x))
@@ -312,7 +312,7 @@ private lemma differenceReturnMass_toReal_eq_squareSum
       · intro hx
         exact neg_injective hx
       · intro hx
-        simpa [hx]
+        simp [hx]
     rw [hpreimage_neg]
   rw [differenceStepMatrix, latticeConvolutionStepMatrixKernel_eq]
   rw [differenceKernelPow_origin_eq_conv_originLaw (ν := ν0) n]
@@ -368,7 +368,7 @@ private lemma tsum_comp_neg
     ∑' z : LatticePoint d, f (-z) = ∑' z : LatticePoint d, f z := by
   -- Proof comment: negation is a bijection of the lattice, so reindexing by `z ↦ -z` preserves
   -- the sum.
-  simpa using ((Equiv.neg (LatticePoint d)).tsum_eq (f := f)).symm
+  simp
 
 /-- Splitting an origin return mass at times `m` and `k` gives a
 real-valued cross-sum over intermediate lattice points. -/

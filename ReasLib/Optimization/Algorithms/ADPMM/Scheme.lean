@@ -65,7 +65,7 @@ theorem adlpmm_linearization_bound_neg_id_le (ρ : PosReal) :
     adlpmm_linearization_bound ρ (-LinearMap.id : Y →ₗ[ℝ] Y) = ρ := by
   have hnorm : ‖(-LinearMap.id : Y →ₗ[ℝ] Y).toContinuousLinearMap‖ = 1 := by
     change ‖-(ContinuousLinearMap.id ℝ Y)‖ = 1
-    simpa using (ContinuousLinearMap.norm_id : ‖(ContinuousLinearMap.id ℝ Y)‖ = 1)
+    simp
   calc
     adlpmm_linearization_bound ρ (-LinearMap.id : Y →ₗ[ℝ] Y) =
         (ρ : ℝ) * ‖(-LinearMap.id : Y →ₗ[ℝ] Y).toContinuousLinearMap‖ ^ (2 : ℕ) := rfl

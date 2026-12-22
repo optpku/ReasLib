@@ -18,9 +18,6 @@ open scoped Topology Convolution ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem abs_log_le_self_add_inv {r : ℝ} (hr : 0 ≤ r) : |Real.log r| ≤ r + r⁻¹ :=
-  Real.abs_log_le_self_add_inv hr
-
 theorem locallyIntegrable_log_norm_complex :
     LocallyIntegrable (fun z : ℂ => Real.log ‖z‖) volume :=
   MeasureTheory.locallyIntegrable_log_norm

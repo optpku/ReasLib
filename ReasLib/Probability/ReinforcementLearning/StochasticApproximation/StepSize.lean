@@ -556,7 +556,7 @@ lemma anchors_of_inv_poly {ν : ℝ} (hν : ν ∈ Set.Ioo (2 / 3) 1) :
       have hineq := Real.rpow_le_rpow_of_nonpos (z := -ν) ?_ hineq (by linarith)
       simp [α, inv_poly, anc, T]
       apply LE.le.trans
-      apply le_of_eq_of_le (by simp <;> rfl) hineq
+      apply le_of_eq_of_le (by simp; rfl) hineq
       rw [←Real.rpow_mul, ←Real.rpow_mul_natCast, div_mul_eq_mul_div,
         mul_div_assoc, mul_rpow]
       simp

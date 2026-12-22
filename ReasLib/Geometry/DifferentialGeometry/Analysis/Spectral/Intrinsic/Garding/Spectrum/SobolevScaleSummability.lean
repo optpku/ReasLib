@@ -12,9 +12,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -116,7 +114,7 @@ theorem oneMinusConnLapSmooth_toL2_inner_eq_h1_two
           (covGrad (I := I) (M := M) g 0 2 v).toFun =
         - tensorL2Inner (I := I) (M := M) g 0 2
             (rawTensorConnLapSmooth (I := I) g 0 2 T).toFun v.toFun :=
-    tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two
+    green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
       (I := I) (M := M) g T v
   have h_lhs :
       ⟪((oneMinusConnLapSmooth (I := I) g 0 2 T : SmoothCcTensor g 0 2) :
@@ -167,7 +165,7 @@ theorem tensorParseval_l2Coeff_ofCompact_sq
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
     (u : TensorL2 r s g) :
-    ∑' i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r s,
+    ∑' i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s,
         (tensorL2Coeff (I := I) (M := M) h_compact u i) ^ 2 =
       ‖u‖ ^ 2 := by
   rw [tensorParseval_norm_sq (I := I) (M := M) h_compact u]
@@ -179,12 +177,12 @@ omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem summable_tensorSobolevWeight_of_even
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s → ℝ)
     {a : ℝ} {k : ℕ} (hak : a ≤ (2 * k : ℕ))
-    (h2k : Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M)
+    (h2k : Summable (fun i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M)
       g r s =>
       tensorSobolevWeight (I := I) (M := M) i (2 * k : ℕ) * (c i) ^ 2)) :
-    Summable (fun i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g r
+    Summable (fun i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g r
       s =>
       tensorSobolevWeight (I := I) (M := M) i a * (c i) ^ 2) := by
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_) h2k

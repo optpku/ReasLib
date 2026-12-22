@@ -507,7 +507,7 @@ theorem vChartAwayMaps_inverse :
       change IsLocalization.lift _ (vChartAwayT k).val = _
       rw [vChartAwayT, HomogeneousLocalization.Away.val_mk,
         Localization.mk_eq_mk', IsLocalization.lift_mk'_spec]
-      simp only [Subtype.coe_mk, map_pow]
+      simp only [map_pow]
       change D (u k) = D (v k) ^ 1 * vChartQuotientMap k (vChartT k)
       simp [D, u, v]
     | z n =>
@@ -516,7 +516,7 @@ theorem vChartAwayMaps_inverse :
       change IsLocalization.lift _ (vChartAwayZ k n).val = _
       rw [vChartAwayZ, HomogeneousLocalization.Away.val_mk,
         Localization.mk_eq_mk', IsLocalization.lift_mk'_spec]
-      simp only [Subtype.coe_mk, map_pow]
+      simp only [map_pow]
       change D (z k n) = D (v k) ^ (n + 1) * vChartQuotientMap k (vChartZ k n)
       simp [D, z, v]
   have hsurj : Function.Surjective (vChartAwayMap k) := by
@@ -710,7 +710,7 @@ theorem vChartRing_not_finiteType :
       MvPolynomial.aeval (fun _ : VChartVariable ↦ (0 : DualNumber k)) (X (VChartVariable.z n)) at he
     simpa [g] using he
   have he := congrArg TrivSqZeroExt.snd heps
-  simpa using he
+  simp at he
 
 /-- The structure morphism of the projective spectrum is quasi-compact. -/
 instance instQuasiCompactToSpec : QuasiCompact (toSpec k) := by
@@ -718,7 +718,7 @@ instance instQuasiCompactToSpec : QuasiCompact (toSpec k) := by
     (quotientU_mem_grading k) (by omega)).isCompact
   have hv := (Proj.isAffineOpen_basicOpen (grading k) (quotientV k)
     (quotientV_mem_grading k) (by omega)).isCompact
-  letI : CompactSpace (ProjectiveScheme k) := ⟨by
+  let : CompactSpace (ProjectiveScheme k) := ⟨by
     change IsCompact ((⊤ : (ProjectiveScheme k).Opens) : Set (ProjectiveScheme k))
     rw [← basicOpen_u_sup_basicOpen_v_eq_top k]
     exact hu.union hv⟩
@@ -727,7 +727,7 @@ instance instQuasiCompactToSpec : QuasiCompact (toSpec k) := by
 /-- The structure morphism is not of finite type, as witnessed by its affine `v`-chart. -/
 theorem toSpec_not_finiteType : ¬ Scheme.Hom.FiniteType (toSpec k) := by
   intro h
-  letI := h
+  let := h
   have hchart : LocallyOfFiniteType
       (Spec.map (CommRingCat.ofHom (algebraMap k (VChartRing k)))) := by
     have hc : LocallyOfFiniteType

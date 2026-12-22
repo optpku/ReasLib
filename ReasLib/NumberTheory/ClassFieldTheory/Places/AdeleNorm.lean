@@ -112,7 +112,7 @@ lemma SUnit.dirichlet_unit_theorem (hS : S.Finite) : Module.Finite ℤ (Additive
     (v.1.valuation K x.toMul.1).log) (by aesop)).toIntLinearMap
   have e : g.ker ≃ₗ[ℤ] _ := ((MulEquiv.subgroupCongr (H := g.ker.toAddSubgroup.toSubgroup') (by
     ext x; simp [funext_iff, g, ← @exp_inj ℤ]
-    peel with v; grind [x.2 v])).trans ((subgroupOfEquivOfLe (by tauto)).trans
+    refine forall_congr' fun v ↦ ?_; grind [x.2 v])).trans ((subgroupOfEquivOfLe (by tauto)).trans
     ((IsDedekindDomain.integer_empty (𝓞 K) K ▸ Set.unitEquivUnitsInteger ..).trans (Units.mapEquiv
     (botEquivOfInjective Subtype.val_injective).toMulEquiv)))).toAdditive.toIntLinearEquiv
   have := (isNoetherian_of_range_eq_ker (g.ker.subtype ∘ₗ e.symm.1) g (by simp)).finite

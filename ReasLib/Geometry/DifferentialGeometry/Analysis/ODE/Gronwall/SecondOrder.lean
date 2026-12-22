@@ -48,6 +48,17 @@ lemma gronwallBound_zero_mul_eps
   · simp only [gronwallBound_of_K_ne_0 hKne, zero_mul, zero_add]
     field_simp [hKne]
 
+protected lemma Internal.gronwallBound_quarter_estimates {A s : ℝ} (hs : 0 ≤ s)
+    (herr : gronwallBound 0 (max A 1) A 1 ≤ 1 / 4) :
+    s + gronwallBound 0 (max A 1) (A * s) 1 ≤ (5 / 4) * s ∧
+      (3 / 4) * s ≤ s - gronwallBound 0 (max A 1) (A * s) 1 := by
+  have hscale : gronwallBound 0 (max A 1) (A * s) 1 =
+      s * gronwallBound 0 (max A 1) A 1 := by
+    rw [mul_comm A s, gronwallBound_zero_mul_eps]
+  have hmul := mul_le_mul_of_nonneg_left herr hs
+  rw [hscale]
+  constructor <;> nlinarith
+
 lemma exists_gron_small
     {K D B₀ : ℝ} (hB₀ : 0 < B₀) (hK : 0 ≤ K) (hD : 0 ≤ D) :
     ∃ b B : ℝ, 0 < b ∧ 0 < B ∧

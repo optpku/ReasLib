@@ -20,7 +20,6 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -39,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 
 omit [Module.Finite ℝ E] in
-private lemma scalarOnE_mdifferentiableWithinAt_target
+protected lemma Internal.scalarOnE_mdifferentiableWithinAt_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {y : E} (hy : y ∈ (extChartAt I α).target) :
     MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ)
@@ -51,15 +50,6 @@ private lemma scalarOnE_mdifferentiableWithinAt_target
       (extChartAt I α).target y :=
     hcont.differentiableWithinAt (by simp)
   exact hdiff.mdifferentiableWithinAt
-
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma extChartAt_mapsTo_target_chart_source (α : M) :
-    Set.MapsTo (extChartAt I α : M → E) (chartAt H α).source
-      (extChartAt I α).target := by
-  intro x hx
-  have hx' : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source_eq_chartAt_source (I := I)]; exact hx
-  exact (extChartAt I α).map_source hx'
 
 private lemma mfderiv_extChartAt_chartBasisVecFiber
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source)
@@ -89,14 +79,14 @@ private lemma mfderiv_extChartAt_chartBasisVecFiber
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma mfderivWithin_extChartAt_chart_source
+protected lemma Internal.mfderivWithin_extChartAt_chart_source
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) :
     mfderivWithin I 𝓘(ℝ, E) (extChartAt I α : M → E) (chartAt H α).source x =
       mfderiv I 𝓘(ℝ, E) (extChartAt I α : M → E) x :=
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-private lemma mfderivWithin_chart_source_of_mdiff
+protected lemma Internal.mfderivWithin_chart_source_of_mdiff
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) (f : M → ℝ) :
     mfderivWithin I 𝓘(ℝ) f (chartAt H α).source x = mfderiv I 𝓘(ℝ) f x :=
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
@@ -120,17 +110,17 @@ private lemma mfderiv_factor_through_extChartAt
     mdifferentiableAt_extChartAt (I := I) (x := α) hx
   set y₀ : E := (extChartAt I α) x
   have hy₀_target : y₀ ∈ (extChartAt I α).target :=
-    extChartAt_mapsTo_target_chart_source (I := I) α hx
+    Internal.extChartAt_mapsTo_target (I := I) α hx
   have hf_mdiffWithin : MDifferentiableWithinAt I 𝓘(ℝ) f s x :=
     hf_mdiff_at.mdifferentiableWithinAt
   have hphi_mdiffWithin : MDifferentiableWithinAt I 𝓘(ℝ, E) (extChartAt I α) s x :=
     hphi_mdiff_at.mdifferentiableWithinAt
   have hsubset : s ⊆ (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
-    fun z hz => extChartAt_mapsTo_target_chart_source (I := I) α hz
+    fun z hz => Internal.extChartAt_mapsTo_target (I := I) α hz
   have hscalar_mdiffWithin :
       MDifferentiableWithinAt 𝓘(ℝ, E) 𝓘(ℝ) (scalarOnE (I := I) α f)
         (extChartAt I α).target y₀ :=
-    scalarOnE_mdifferentiableWithinAt_target (I := I) α hf hy₀_target
+    Internal.scalarOnE_mdifferentiableWithinAt_target (I := I) α hf hy₀_target
   have hcomp_eq : ∀ z ∈ s, f z = (scalarOnE (I := I) α f) ((extChartAt I α) z) := by
     intro z hz
     have hzsrc : z ∈ (extChartAt I α).source := by
@@ -150,7 +140,7 @@ private lemma mfderiv_factor_through_extChartAt
   have hmfderiv_phi :
       mfderivWithin I 𝓘(ℝ, E) (extChartAt I α : M → E) s x =
         mfderiv I 𝓘(ℝ, E) (extChartAt I α : M → E) x :=
-    mfderivWithin_extChartAt_chart_source (I := I) α hx
+    Internal.mfderivWithin_extChartAt_chart_source (I := I) α hx
   have hmfderiv_f_eq :
       mfderiv I 𝓘(ℝ) f x =
         mfderiv I 𝓘(ℝ) (Function.comp (scalarOnE (I := I) α f)
@@ -161,7 +151,7 @@ private lemma mfderiv_factor_through_extChartAt
             (extChartAt I α : M → E)) s x =
         mfderiv I 𝓘(ℝ) (Function.comp (scalarOnE (I := I) α f)
             (extChartAt I α : M → E)) x :=
-    mfderivWithin_chart_source_of_mdiff (I := I) α hx _
+    Internal.mfderivWithin_chart_source_of_mdiff (I := I) α hx _
   have hgoal_full :
       mfderiv I 𝓘(ℝ) f x =
         (mfderivWithin 𝓘(ℝ, E) 𝓘(ℝ) (scalarOnE (I := I) α f)
@@ -177,7 +167,7 @@ private lemma mfderiv_factor_through_extChartAt
   rw [hgoal_full, hscalar_mfd_eq_fd]
   rfl
 
-private lemma mfderiv_chartBasisVecFiber_within
+lemma _root_.DifferentialGeometry.Geometry.Operator.WithBoundary.mfderiv_chartBasisVecFiber_within_of_smooth
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
@@ -212,7 +202,7 @@ theorem tangentSectionAction_chartLocal_within
   refine Finset.sum_congr rfl ?_
   intro i _
   rw [map_smul]
-  rw [mfderiv_chartBasisVecFiber_within (I := I) α hf hx i]
+  rw [Geometry.Operator.WithBoundary.mfderiv_chartBasisVecFiber_within_of_smooth (I := I) α hf hx i]
   exact smul_eq_mul ..
 
 private lemma chartCoeffOnE_mul_chartDensityOnE_differentiableWithinAt

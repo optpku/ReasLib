@@ -711,7 +711,6 @@ lemma vfista_scaled_objective_gap_coefficient
     rw [condition_number_eq, PosReal.coe_toNNReal]
     exact hfrac_ge_one
   have ht_ge_one : (1 : ℝ) ≤ (Real.sqrt (condition_number (toNNReal Lf) σ)) := by
-    change (1 : ℝ) ≤ Real.sqrt (condition_number (toNNReal Lf) σ)
     exact Real.one_le_sqrt.mpr hκ_ge_one
   have ht_pos : 0 < (Real.sqrt (condition_number (toNNReal Lf) σ)) := lt_of_lt_of_le zero_lt_one ht_ge_one
   have ht_ne : (Real.sqrt (condition_number (toNNReal Lf) σ)) ≠ 0 := ht_pos.ne'
@@ -737,7 +736,6 @@ lemma vfista_scaled_strong_convexity_coefficient
     rw [condition_number_eq, PosReal.coe_toNNReal]
     exact hfrac_ge_one
   have ht_ge_one : (1 : ℝ) ≤ (Real.sqrt (condition_number (toNNReal Lf) σ)) := by
-    change (1 : ℝ) ≤ Real.sqrt (condition_number (toNNReal Lf) σ)
     exact Real.one_le_sqrt.mpr hκ_ge_one
   have ht_pos : 0 < (Real.sqrt (condition_number (toNNReal Lf) σ)) := lt_of_lt_of_le zero_lt_one ht_ge_one
   have ht_ne : (Real.sqrt (condition_number (toNNReal Lf) σ)) ≠ 0 := ht_pos.ne'
@@ -1279,13 +1277,13 @@ theorem vfista_objective_gap_le_geometric
     simp [hxStar_value]
   ·
     -- Local instance justification (proof-local temporary data): the curvature comparison requires nontriviality in this branch.
-    letI : Nontrivial E := not_subsingleton_iff_nontrivial.mp hsub
+    let : Nontrivial E := not_subsingleton_iff_nontrivial.mp hsub
     -- Local instance justification (proof-local temporary data): the explicit problem proof supplies properness for finite-value transport.
-    letI : IsProperExtendedRealFunction g := hproblem.g_proper
+    let : IsProperExtendedRealFunction g := hproblem.g_proper
     -- Local instance justification (proof-local temporary data): iterate feasibility uses lower semicontinuity to form the proximal step.
-    letI : Fact (LowerSemicontinuous g) := ⟨hproblem.g_closed⟩
+    let : Fact (LowerSemicontinuous g) := ⟨hproblem.g_closed⟩
     -- Local instance justification (proof-local temporary data): the energy and zero-factor cases use convexity of the regularizer in the proximal step.
-    letI : Fact (is_convex_function g) := ⟨hproblem.g_convex⟩
+    let : Fact (is_convex_function g) := ⟨hproblem.g_convex⟩
     by_cases hx0 : x0 ∈ effective_domain g
     · let vR : ℕ → ℝ := fun n ↦ ((f.toEReal + g) ((@vfista_x E _ _ _ f g hproblem.g_proper
       ⟨hproblem.g_closed⟩ ⟨hproblem.g_convex⟩ x0 Lf σ) n)).toReal - FOpt

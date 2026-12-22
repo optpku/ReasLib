@@ -22,11 +22,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData (I := I) ancientTimeInterval)
 
-local instance movingDistanceTopology : TopologicalSpace F.M := F.topology
-local instance movingDistanceCharted : ChartedSpace H F.M := F.charted
-local instance movingDistanceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance movingDistanceT2 : T2Space F.M := F.t2
-local instance movingDistanceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem IsAncientKappaSolution.absolutelyContinuousOnInterval_moving_distance
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

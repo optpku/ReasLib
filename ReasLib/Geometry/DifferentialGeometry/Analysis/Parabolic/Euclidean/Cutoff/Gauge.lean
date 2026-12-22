@@ -21,34 +21,26 @@ private abbrev Euc (n : Type*) := EuclideanSpace Real n
 variable {n F : Type*} [Fintype n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
-def parabolicCutoffSpatialJet1SupConst
+/-- Uniform bound for the product rule in a spatial or time derivative. -/
+def parabolicCutoffDerivativeSupConst
     (Mchi Mdchi Mu Mdu : NNReal) : NNReal :=
   Mchi * Mdu + Mdchi * Mu
 
-def parabolicCutoffSpatialJet1HolderConst
+/-- Hölder bound for the two terms of the same product rule. -/
+def parabolicCutoffDerivativeHolderConst
     (Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu : NNReal) : NNReal :=
   Mchi * Kdu + Mdu * Kchi + Mdchi * Ku + Mu * Kdchi
-
-def parabolicCutoffTimeDerivativeSupConst
-    (Mchi MdtimeChi Mu MdtimeU : NNReal) : NNReal :=
-  Mchi * MdtimeU + MdtimeChi * Mu
-
-def parabolicCutoffTimeDerivativeHolderConst
-    (Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU : NNReal) :
-    NNReal :=
-  Mchi * KdtimeU + MdtimeU * Kchi +
-    MdtimeChi * Ku + Mu * KdtimeChi
 
 def parabolicCutoffC2HolderGaugeConst
     (Kchi KdtimeChi Kdchi Kd2chi Ku KdtimeU Kdu Kd2u
       Mchi MdtimeChi Mdchi Md2chi Mu MdtimeU Mdu Md2u : NNReal) : NNReal :=
   Mchi * Mu +
-    parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu +
+    parabolicCutoffDerivativeSupConst Mchi Mdchi Mu Mdu +
     cutoffJet2SupConst Mchi Mdchi Md2chi Mu Mdu Md2u +
-    parabolicCutoffTimeDerivativeSupConst Mchi MdtimeChi Mu MdtimeU +
+    parabolicCutoffDerivativeSupConst Mchi MdtimeChi Mu MdtimeU +
     cutoffJet2HolderConst Kchi Kdchi Kd2chi Ku Kdu Kd2u
       Mchi Mdchi Md2chi Mu Mdu Md2u +
-    parabolicCutoffTimeDerivativeHolderConst
+    parabolicCutoffDerivativeHolderConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU
 
 theorem norm_parabolicCutoffSpatialJet1_le
@@ -63,7 +55,7 @@ theorem norm_parabolicCutoffSpatialJet1_le
     (huNorm : ‖u p.time p.space‖ ≤ Mu)
     (hduNorm : ‖du p‖ ≤ Mdu) :
     ‖parabolicCutoffSpatialJet1 chi dchi u du p‖ ≤
-      parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu := by
+      parabolicCutoffDerivativeSupConst Mchi Mdchi Mu Mdu := by
   rw [parabolicCutoffSpatialJet1_apply]
   refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
   · rw [norm_smul]
@@ -147,7 +139,7 @@ theorem norm_parabolicCutoffTimeDerivative_le
     (huNorm : ‖u p.time p.space‖ ≤ Mu)
     (hdtimeUNorm : ‖dtimeU p‖ ≤ MdtimeU) :
     ‖parabolicCutoffTimeDerivative chi dtimeChi u dtimeU p‖ ≤
-      parabolicCutoffTimeDerivativeSupConst Mchi MdtimeChi Mu MdtimeU := by
+      parabolicCutoffDerivativeSupConst Mchi MdtimeChi Mu MdtimeU := by
   unfold parabolicCutoffTimeDerivative
   refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
   · rw [norm_smul]
@@ -173,7 +165,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict
     (hdchiNorm : ∀ p, p ∈ Q → ‖dchi p‖ ≤ Mdchi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
     (hduNorm : ∀ p, p ∈ Q → ‖du p‖ ≤ Mdu) :
-    HolderWith (parabolicCutoffSpatialJet1HolderConst
+    HolderWith (parabolicCutoffDerivativeHolderConst
       Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu) alpha
       (Q.domRestrict (parabolicCutoffSpatialJet1 chi dchi u du)) := by
   let L := ContinuousLinearMap.smulRightL Real (Euc n) F
@@ -189,7 +181,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict
     · exact fun p ↦ huNorm p.1 p.2
   have hsum := holderWith_add hfirst hsecond
   intro p q
-  simpa only [parabolicCutoffSpatialJet1HolderConst,
+  simpa only [parabolicCutoffDerivativeHolderConst,
     parabolicCutoffSpatialJet1, Set.domRestrict_apply, Pi.add_apply,
     add_assoc, edist_dist, L, ContinuousLinearMap.smulRightL_apply_apply] using hsum p q
 
@@ -211,7 +203,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict_of_eq_zero_outside
     (hduNorm : ∀ p, p ∈ Q → p ∈ U → ‖du p‖ ≤ Mdu)
     (hchiZero : ∀ p, p ∈ Q → p ∉ U → chi p = 0)
     (hdchiZero : ∀ p, p ∈ Q → p ∉ U → dchi p = 0) :
-    HolderWith (parabolicCutoffSpatialJet1HolderConst
+    HolderWith (parabolicCutoffDerivativeHolderConst
       Kchi Kdchi Ku Kdu Mchi Mdchi Mu Mdu) alpha
       (Q.domRestrict (parabolicCutoffSpatialJet1 chi dchi u du)) := by
   let L := ContinuousLinearMap.smulRightL Real (Euc n) F
@@ -229,7 +221,7 @@ theorem parabolicCutoffSpatialJet1_holderWith_restrict_of_eq_zero_outside
     · exact hdchiZero
   have hsum := holderWith_add hfirst hsecond
   intro p q
-  simpa only [parabolicCutoffSpatialJet1HolderConst,
+  simpa only [parabolicCutoffDerivativeHolderConst,
     parabolicCutoffSpatialJet1, Set.domRestrict_apply, Pi.add_apply,
     add_assoc, edist_dist, L, ContinuousLinearMap.smulRightL_apply_apply] using hsum p q
 
@@ -404,7 +396,7 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict
     (hdtimeChiNorm : ∀ p, p ∈ Q → ‖dtimeChi p‖ ≤ MdtimeChi)
     (huNorm : ∀ p, p ∈ Q → ‖u p.time p.space‖ ≤ Mu)
     (hdtimeUNorm : ∀ p, p ∈ Q → ‖dtimeU p‖ ≤ MdtimeU) :
-    HolderWith (parabolicCutoffTimeDerivativeHolderConst
+    HolderWith (parabolicCutoffDerivativeHolderConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU) alpha
       (Q.domRestrict
         (parabolicCutoffTimeDerivative chi dtimeChi u dtimeU)) := by
@@ -418,7 +410,7 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict
       (fun p ↦ hdtimeChiNorm p.1 p.2) (fun p ↦ huNorm p.1 p.2)
   have hsum := holderWith_add hfirst hsecond
   intro p q
-  simpa only [parabolicCutoffTimeDerivativeHolderConst,
+  simpa only [parabolicCutoffDerivativeHolderConst,
     parabolicCutoffTimeDerivative, Set.domRestrict_apply, Pi.add_apply, add_assoc,
     edist_dist] using hsum p q
 
@@ -442,7 +434,7 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict_of_eq_zero_outside
       ‖dtimeU p‖ ≤ MdtimeU)
     (hchiZero : ∀ p, p ∈ Q → p ∉ U → chi p = 0)
     (hdtimeChiZero : ∀ p, p ∈ Q → p ∉ U → dtimeChi p = 0) :
-    HolderWith (parabolicCutoffTimeDerivativeHolderConst
+    HolderWith (parabolicCutoffDerivativeHolderConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU) alpha
       (Q.domRestrict
         (parabolicCutoffTimeDerivative chi dtimeChi u dtimeU)) := by
@@ -457,7 +449,7 @@ theorem parabolicCutoffTimeDerivative_holderWith_restrict_of_eq_zero_outside
         hdtimeChiNorm huNorm hdtimeChiZero
   have hsum := holderWith_add hfirst hsecond
   intro p q
-  simpa only [parabolicCutoffTimeDerivativeHolderConst,
+  simpa only [parabolicCutoffDerivativeHolderConst,
     parabolicCutoffTimeDerivative, Set.domRestrict_apply, Pi.add_apply, add_assoc,
     edist_dist] using hsum p q
 
@@ -514,7 +506,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
   let e := hessianCurryEquiv (Euc n) F
   let Cspatial : Nat → NNReal
     | 0 => Mchi * Mu
-    | 1 => parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu
+    | 1 => parabolicCutoffDerivativeSupConst Mchi Mdchi Mu Mdu
     | _ => cutoffJet2SupConst Mchi Mdchi Md2chi Mu Mdu Md2u
   have hspatial : ∀ j < 3, ∀ p ∈ Q,
       ‖parabolicSpatialJet j (parabolicCutoffValue chi u) p‖ ≤ Cspatial j := by
@@ -545,7 +537,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
         (hduNorm p hp) (hd2uNorm p hp)
   have htimeNorm : ∀ p ∈ Q,
       ‖parabolicTimeDerivative (parabolicCutoffValue chi u) p‖ ≤
-        parabolicCutoffTimeDerivativeSupConst
+        parabolicCutoffDerivativeSupConst
           Mchi MdtimeChi Mu MdtimeU := by
     intro p hp
     rw [parabolicTimeDerivative_cutoff chi dtimeChi u dtimeU p
@@ -581,7 +573,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
     chi dtimeChi u dtimeU hchi hdtimeChi hu hdtimeU
     hchiNorm hdtimeChiNorm huNorm hdtimeUNorm
   have htimeHolder : HolderWith
-      (parabolicCutoffTimeDerivativeHolderConst
+      (parabolicCutoffDerivativeHolderConst
         Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU) alpha
       (Q.domRestrict (parabolicTimeDerivative (parabolicCutoffValue chi u))) := by
     have hfun : Q.domRestrict
@@ -593,10 +585,10 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le
     rw [← hfun]
     exact htimeJet
   have hgauge := eParabolicC2HolderGaugeOn_le Cspatial
-    (parabolicCutoffTimeDerivativeSupConst Mchi MdtimeChi Mu MdtimeU)
+    (parabolicCutoffDerivativeSupConst Mchi MdtimeChi Mu MdtimeU)
     (cutoffJet2HolderConst Kchi Kdchi Kd2chi Ku Kdu Kd2u
       Mchi Mdchi Md2chi Mu Mdu Md2u)
-    (parabolicCutoffTimeDerivativeHolderConst
+    (parabolicCutoffDerivativeHolderConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU)
     hspatial htimeNorm hspatialHolder htimeHolder
   simpa only [parabolicCutoffC2HolderGaugeConst, Cspatial,
@@ -661,7 +653,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
   let e := hessianCurryEquiv (Euc n) F
   let Cspatial : Nat → NNReal
     | 0 => Mchi * Mu
-    | 1 => parabolicCutoffSpatialJet1SupConst Mchi Mdchi Mu Mdu
+    | 1 => parabolicCutoffDerivativeSupConst Mchi Mdchi Mu Mdu
     | _ => cutoffJet2SupConst Mchi Mdchi Md2chi Mu Mdu Md2u
   have hspatial : ∀ j < 3, ∀ p ∈ Q,
       ‖parabolicSpatialJet j (parabolicCutoffValue chi u) p‖ ≤ Cspatial j := by
@@ -710,7 +702,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
         exact (Cspatial 2).coe_nonneg
   have htimeNorm : ∀ p ∈ Q,
       ‖parabolicTimeDerivative (parabolicCutoffValue chi u) p‖ ≤
-        parabolicCutoffTimeDerivativeSupConst
+        parabolicCutoffDerivativeSupConst
           Mchi MdtimeChi Mu MdtimeU := by
     intro p hp
     rw [parabolicTimeDerivative_cutoff chi dtimeChi u dtimeU p
@@ -754,7 +746,7 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
       chi dtimeChi u dtimeU hchi hdtimeChi hu hdtimeU
       hchiNorm hdtimeChiNorm huNorm hdtimeUNorm hchiZero hdtimeChiZero
   have htimeHolder : HolderWith
-      (parabolicCutoffTimeDerivativeHolderConst
+      (parabolicCutoffDerivativeHolderConst
         Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU) alpha
       (Q.domRestrict (parabolicTimeDerivative (parabolicCutoffValue chi u))) := by
     have hfun : Q.domRestrict
@@ -766,10 +758,10 @@ theorem eParabolicC2HolderGaugeOn_parabolicCutoffValue_le_of_eq_zero_outside
     rw [← hfun]
     exact htimeJet
   have hgauge := eParabolicC2HolderGaugeOn_le Cspatial
-    (parabolicCutoffTimeDerivativeSupConst Mchi MdtimeChi Mu MdtimeU)
+    (parabolicCutoffDerivativeSupConst Mchi MdtimeChi Mu MdtimeU)
     (cutoffJet2HolderConst Kchi Kdchi Kd2chi Ku Kdu Kd2u
       Mchi Mdchi Md2chi Mu Mdu Md2u)
-    (parabolicCutoffTimeDerivativeHolderConst
+    (parabolicCutoffDerivativeHolderConst
       Kchi KdtimeChi Ku KdtimeU Mchi MdtimeChi Mu MdtimeU)
     hspatial htimeNorm hspatialHolder htimeHolder
   simpa only [parabolicCutoffC2HolderGaugeConst, Cspatial,

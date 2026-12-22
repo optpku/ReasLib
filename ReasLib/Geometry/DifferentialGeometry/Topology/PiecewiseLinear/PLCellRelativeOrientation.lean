@@ -21,13 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   [TopologicalSpace N] [ChartedSpace E3 N]
 
-theorem IsPLCellOn.isConnected_interior {C B : Set M} (hC : IsPLCellOn 3 C B) :
-    IsConnected (interior C) := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := hC
-  rw [← hu.image_interior]
-  exact ((show IsPLBall 3 P from ⟨r, hr⟩).isConnected_interior_of_finrank
-    (by simp)).image u (hu.continuousOn.mono interior_subset)
-
 theorem exists_relative_orientation_sign_of_cell
     {C B : Set M} (hC : IsPLCellOn 3 C B)
     {h f : M → N} (hh : ContinuousOn h C) (hhi : InjOn h C)

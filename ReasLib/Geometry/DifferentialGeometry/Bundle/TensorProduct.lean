@@ -98,13 +98,7 @@ variable [∀ x, TopologicalSpace (E₁ x)] [FiberBundle F₁ E₁] [VectorBundl
 variable [∀ x, TopologicalSpace (E₂ x)] [FiberBundle F₂ E₂]
     [VectorBundle 𝕜 F₂ E₂] [∀ (x : B), ContinuousAdd (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-@[reducible]
-noncomputable def totalSpaceTopology :
-    TopologicalSpace
-      (TotalSpace (F₁ ⊗[𝕜] F₂) (fun x ↦ E₁ x ⊗[𝕜] E₂ x)) :=
-  _root_.Bundle.TensorProduct.tensorTotalSpaceTop
-
-attribute [local instance] tensorTotalSpaceTop
+attribute [local instance] topologicalSpaceTotalSpace
 
 attribute [local instance] fiberBundle
 
@@ -114,7 +108,7 @@ noncomputable instance tensorBundleCore :
     tensorFiberTopologies
       (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)
   totalSpaceTop :=
-    totalSpaceTopology
+    topologicalSpaceTotalSpace
       (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)
   fiberBundleInst :=
     fiberBundle
@@ -126,23 +120,6 @@ noncomputable instance tensorBundleCore :
 
 variable (e₁ : Trivialization F₁ (π F₁ E₁)) (e₂ : Trivialization F₂ (π F₂ E₂))
 variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e₂]
-
-omit [∀ x, ContinuousAdd (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
-    [∀ x, ContinuousAdd (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-@[simp]
-theorem _root_.Bundle.Trivialization.baseSet_tensorProduct :
-    (e₁.tensorProduct (𝕜 := 𝕜) e₂).baseSet = e₁.baseSet ∩ e₂.baseSet :=
-  rfl
-
-omit [∀ x, ContinuousAdd (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
-    [∀ x, ContinuousAdd (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-theorem _root_.Bundle.Trivialization.tensorProduct_apply
-    (p : TotalSpace (F₁ ⊗[𝕜] F₂) (fun x ↦ E₁ x ⊗[𝕜] E₂ x)) :
-    e₁.tensorProduct (𝕜 := 𝕜) e₂ p =
-      ⟨p.1, TensorProduct.map
-        (e₁.continuousLinearMapAt 𝕜 p.1).toLinearMap
-        (e₂.continuousLinearMapAt 𝕜 p.1).toLinearMap p.2⟩ :=
-  rfl
 
 omit [∀ x, ContinuousAdd (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
     [∀ x, ContinuousAdd (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in

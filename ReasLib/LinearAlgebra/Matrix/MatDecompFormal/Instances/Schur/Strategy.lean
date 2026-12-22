@@ -27,10 +27,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Tail index obtained by removing the distinguished head element. -/
-abbrev SchurTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { a : ι // a ≠ headElem (α := ι) }
-
 /--
 The block-ready state for the Schur descent step: after head-tail reindexing,
 the lower-left block vanishes.
@@ -105,7 +101,7 @@ noncomputable def unitarySchurSimilarityTransform
 /-- Head-tail lower-right-block reduction for a Schur-ready matrix. -/
 noncomputable def schurHeadTailReduction
     (K ι : Type*) [Zero K] [Fintype ι] [LinearOrder ι] [Nonempty ι] :
-    ReductionMethod ι ι (SchurTailIdx ι) (SchurTailIdx ι) K :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) K :=
   SubmatrixMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
@@ -121,7 +117,7 @@ noncomputable def schur_strategy_core
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         SchurStepOracle K ι) :
     SquareStrategyCore K where
-  SliceIdx := fun {ι} fι dι oι nι => @SchurTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -138,14 +134,14 @@ noncomputable def schur_strategy_core
         reduction := schurHeadTailReduction K ι
         goal_is_sliceable := rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (SchurTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
-          have hlt : Fintype.card (SchurTailIdx ι) < Fintype.card ι := by
-            simpa [SchurTailIdx] using
+          have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+            simpa [TailIdx] using
               MatDecompFormal.Framework.headTail_card_lt (α := ι)
           simpa using hlt }
   μ_eq := by
@@ -164,7 +160,7 @@ noncomputable def unitary_schur_strategy_core
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         UnitarySchurStepOracle ι) :
     SquareStrategyCore ℂ where
-  SliceIdx := fun {ι} fι dι oι nι => @SchurTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -181,14 +177,14 @@ noncomputable def unitary_schur_strategy_core
         reduction := schurHeadTailReduction ℂ ι
         goal_is_sliceable := rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (SchurTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
-          have hlt : Fintype.card (SchurTailIdx ι) < Fintype.card ι := by
-            simpa [SchurTailIdx] using
+          have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+            simpa [TailIdx] using
               MatDecompFormal.Framework.headTail_card_lt (α := ι)
           simpa using hlt }
   μ_eq := by

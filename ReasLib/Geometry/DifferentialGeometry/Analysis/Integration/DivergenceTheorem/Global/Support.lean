@@ -138,7 +138,6 @@ lemma hasCompactSupport_tangentSectionAction
   hX.mono' ((support_tangentSectionAction_subset (I := I) X f).trans
     (subset_tsupport (X : ∀ x, TangentSpace I x)))
 
-@[deprecated_arg hf_cs _hf_cs (since := "2026-12-15")]
 theorem _root_.DifferentialGeometry.Integral.Measure.integrable_riemannianVolumeMeasure_and_integral_eq_chartLocalMeasure
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M)

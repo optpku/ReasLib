@@ -52,9 +52,9 @@ theorem localRingHom_bijective_of_awayMap_bijective
     Function.Bijective (Localization.localRingHom p q A.val.toRingHom rfl) := by
   let p : Ideal A := Ideal.comap A.val.toRingHom q
   -- This canonical instance is needed only while applying Mathlib's local theorem to `p`.
-  letI : p.IsPrime := Ideal.comap_isPrime A.val.toRingHom q
+  let : p.IsPrime := Ideal.comap_isPrime A.val.toRingHom q
   -- The local comparison is over the contracted prime, so this proof-local instance is canonical.
-  letI : q.LiesOver p := ⟨rfl⟩
+  let : q.LiesOver p := ⟨rfl⟩
   have hsat : A.saturation (q.primeCompl ⊓ A.toSubmonoid) (by simp) = ⊤ := by
     rw [← top_le_iff]
     intro x hx

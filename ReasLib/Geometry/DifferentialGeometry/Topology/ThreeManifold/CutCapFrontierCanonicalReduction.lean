@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor
+protected theorem Internal.forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
     ∀ {K : List (ConnectedClosedOrientedManifold.{u} 3)},
       (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
@@ -30,7 +30,7 @@ private theorem forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFacto
     simp only [List.length_cons, List.replicate_succ]
     exact List.Forall₂.cons
       (nonempty_orientedDiffeomorph_of_isSphereTwoTimesCircleFactor (h a (by simp)) hS)
-      (forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor hS
+      (Internal.forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS
         fun F hF => h F (by simp [hF]))
 
 namespace SphericalCutCapTransition
@@ -183,7 +183,7 @@ theorem cutCapSummandCountDetermined_of_sphericalGraphSumRealization_of_spherica
   obtain ⟨σ⟩ := finiteConnectedSum_congr
     (List.rel_append (List.forall₂_same.mpr fun A _ =>
       ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩)
-      (forall₂_replicate_of_forall_mem_of_isSphereTwoTimesCircleFactor hS hKfac))
+      (Internal.forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS hKfac))
   exact huniq C K.length (E.incidenceCycleRank C) (hdiff.map fun ρ => ρ.trans σ) (hex C)
 
 theorem cutCapCanonicalFrontiers_of_sphericalGraphSumRealization_of_sphericalSummandExponentUnique

@@ -33,8 +33,11 @@ If c is bijective along u, then c' is along v. -/
 lemma Comparison.IsBijective.transfer {Y B B'} {c : Comparison F G} {c' : Comparison F' G} {u :
   Y ⟶ _ ⋙ reprBy B} {v : Y ⟶ _ ⋙ reprBy B'} (k : c.IsBijective (freeAbMap u)) {γ} (hγ :
   Bijective γ) (h : ∀ A f x, c.coeffHom A (F.map (u A f).1 x) = c'.coeffHom A (F'.map (v A f).1
-  (γ x)) := by aesop) : c'.IsBijective (freeAbMap v) := by rwa [isBijective_reprBy_iff,
-  ← bijective_iff_of_comm_sq (fun _ ↦ hom_ext ?_) hγ bijective_id] at *; simp [homOfValue_app, h]
+  (γ x)) := by aesop) : c'.IsBijective (freeAbMap v) := by
+  rw [isBijective_reprBy_iff,
+    ← bijective_iff_of_comm_sq (fun _ ↦ hom_ext ?_) hγ bijective_id] at *
+  · exact k
+  simp [homOfValue_app, h]
 
 /-- For every perfect O^♭-algebra b, restriction along tilting identifies the cohomology of
 Hom(b, S^♭) on p-adic tests S, coefficients F(S^♭), with that of h_b: F(b) in degree 0. -/

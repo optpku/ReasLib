@@ -16,9 +16,11 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Localization
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
 public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
@@ -51,10 +53,7 @@ namespace AlgebraicGeometry.GroupoidsOver
 
 variable {S : Scheme.{u}}
 
-/-- Abelian-group-valued weak sheafification exists on the associated étale site. -/
-instance etaleTopology_hasWeakSheafify (X : GroupoidsOver S) :
-    HasWeakSheafify X.etaleTopology AddCommGrpCat.{u} :=
-  Sheafification.Etale.stackHasWeakSheafify X
+attribute [instance] AlgebraicGeometry.GroupoidsOver.Sheafification.Etale.stackHasWeakSheafify
 
 end AlgebraicGeometry.GroupoidsOver
 

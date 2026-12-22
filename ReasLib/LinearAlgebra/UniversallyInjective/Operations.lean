@@ -50,8 +50,7 @@ universally injective linear map. -/
 theorem universallyInjective_rTensor
     {f : M →ₗ[R] M'} (hf : UniversallyInjective.{u, v, w, max x y} f) :
     UniversallyInjective.{u, max v x, max w x, y} (f.rTensor N) := by
-  intro Q _ _
-  intro a b hab
+  intro Q _ _ a b hab
   apply (TensorProduct.assoc R M N Q).injective
   apply hf (N ⊗[R] Q) _ _
   have hab' := congrArg (TensorProduct.assoc R M' N Q) hab
@@ -77,8 +76,7 @@ theorem universallyInjective_of_comp
     {f : M →ₗ[R] M'} {g : M' →ₗ[R] M''}
     (hgf : UniversallyInjective.{u, v, y, z} (g.comp f)) :
     UniversallyInjective.{u, v, w, z} f := by
-  intro Q _ _
-  intro x y hxy
+  intro Q _ _ x y hxy
   apply hgf Q _ _
   rw [LinearMap.rTensor_comp]
   exact congrArg (g.rTensor Q) hxy

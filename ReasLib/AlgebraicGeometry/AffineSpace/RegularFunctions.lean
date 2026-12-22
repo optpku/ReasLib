@@ -200,20 +200,13 @@ theorem mem_regularFunctions_iff {Z : Set (σ → k)} {φ : Z → k} :
     φ ∈ regularFunctions Z ↔ IsRegular φ :=
   Iff.rfl
 
-/-- The identification of a scalar with a point of the affine line. -/
-def affineLinePoint (x : k) : Fin 1 → k := fun _ ↦ x
-
-/-- Evaluating `affineLinePoint x` at the unique index recovers `x`. -/
-theorem affineLinePoint_apply (x : k) (i : Fin 1) : affineLinePoint x i = x :=
-  rfl
-
 /-- Every function on a locally closed affine subset over a finite field is regular. -/
 theorem isRegular_of_finite {k : Type u} [Field k] [Finite k] {n : ℕ}
     {Z : Set (Fin n → k)} (hZ : IsZariskiLocallyClosed Z) (φ : Z → k) :
     IsRegular φ :=
   by
     classical
-    letI : Fintype k := Fintype.ofFinite k
+    let : Fintype k := Fintype.ofFinite k
     let e : (Fin n → k) → k := fun x ↦ if hx : x ∈ Z then φ ⟨x, hx⟩ else 0
     let p : MvPolynomial (Fin n) k := ∑ a : Fin n → k, C (e a) * indicator a
     apply isRegular_of_isPolynomial
@@ -234,8 +227,8 @@ theorem finiteDimensional_regularFunctions {k : Type u} [Field k] [Finite k]
     {n : ℕ} {Z : Set (Fin n → k)} (hZ : IsZariskiLocallyClosed Z) :
     FiniteDimensional k (regularFunctions Z) :=
   by
-    letI : Fintype k := Fintype.ofFinite k
-    letI : Finite Z := inferInstance
+    let : Fintype k := Fintype.ofFinite k
+    let : Finite Z := inferInstance
     exact FiniteDimensional.finiteDimensional_subalgebra (regularFunctions Z)
 
 end MvPolynomial

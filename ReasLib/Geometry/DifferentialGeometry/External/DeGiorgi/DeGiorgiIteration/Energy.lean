@@ -23,100 +23,6 @@ open scoped NNReal
 
 namespace DeGiorgi
 
-section WeightedPDE
-
-variable {d : ℕ} [NeZero d]
-
-local notation "E" => AmbientSpace d
-
-omit [NeZero d] in
-lemma deGiorgiCutoffTestGeneral_nonneg
-    {η u : E → ℝ} {k : ℝ}
-    (hη_nonneg : ∀ x, 0 ≤ η x) :
-    ∀ x, 0 ≤ deGiorgiCutoffTestGeneral η u k x := by
-  intro x
-  have hpp : 0 ≤ positivePartSub u k x := positivePartSub_nonneg
-  exact mul_nonneg (hη_nonneg x) (mul_nonneg (hη_nonneg x) hpp)
-
-noncomputable def deGiorgiFderivVec (η : E → ℝ) : E → E := gradient η
-
-omit [NeZero d] in
-lemma deGiorgiFderivVec_apply
-    {η : E → ℝ} {x : E} (i : Fin d) :
-    deGiorgiFderivVec η x i = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
-  exact gradient_apply_eq_fderiv_single η x i
-
-omit [NeZero d] in
-private lemma fderiv_apply_eq_inner_fderivVec
-    {η : E → ℝ} {x ξ : E} :
-    (fderiv ℝ η x) ξ = inner ℝ (deGiorgiFderivVec η x) ξ := by
-  exact inner_gradient_left.symm
-
-omit [NeZero d] in
-lemma deGiorgi_norm_fderivVec_eq_norm_fderiv
-    {η : E → ℝ} {x : E} :
-    ‖deGiorgiFderivVec η x‖ = ‖fderiv ℝ η x‖ := by
-  exact norm_gradient_eq_norm_fderiv η x
-
-theorem EllipticCoeff.aestronglyMeasurable_matMulE
-    {Ω : Set E}
-    (A : EllipticCoeff d Ω)
-    {G : E → E}
-    (hG : AEStronglyMeasurable G (volume.restrict Ω)) :
-    AEStronglyMeasurable (fun x => matMulE (A.a x) (G x)) (volume.restrict Ω) := by
-  refine AEStronglyMeasurable.of_eval_piLp (fun i => ?_)
-  simp only [matMulE_apply, Matrix.mulVec, dotProduct]
-  exact Finset.aestronglyMeasurable_fun_sum _ fun j _ =>
-    (A.measurable_apply i j).aestronglyMeasurable.mul
-      ((PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) j).comp_aestronglyMeasurable hG)
-
-noncomputable def deGiorgiCutoffTestWitnessWeighted
-    {Ω : Set E}
-    (hΩ : IsOpen Ω)
-    {u η : E → ℝ} {k C₀ C₁ : ℝ}
-    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
-    (hη_bound : ∀ x, |η x| ≤ C₀)
-    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁) :
-    MemW1pWitness 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
-  let hwη :=
-    hw_trunc.mulSmoothBounded hΩ hη
-      (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
-  exact
-    hwη.mulSmoothBounded hΩ hη
-      (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
-
-omit [NeZero d] in
-lemma deGiorgiCutoffTestWitnessWeighted_grad
-    {Ω : Set E}
-    (hΩ : IsOpen Ω)
-    {u η : E → ℝ} {k C₀ C₁ : ℝ}
-    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω)
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
-    (hη_bound : ∀ x, |η x| ≤ C₀)
-    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁)
-    (x : E) :
-    (deGiorgiCutoffTestWitnessWeighted hΩ hw_trunc hη hC₀ hC₁ hη_bound hη_grad_bound).weakGrad x =
-      η x ^ 2 • hw_trunc.weakGrad x +
-        (2 * η x * positivePartSub u k x) • deGiorgiFderivVec η x := by
-  ext i
-  simp [deGiorgiCutoffTestWitnessWeighted, MemW1pWitness.mulSmoothBounded,
-    deGiorgiFderivVec_apply]
-  ring
-
-open scoped ENNReal in
-/-- Gradient formula for any choice of truncation witness, including the
-threshold itself. -/
-theorem MemW1pWitness.weakGrad_ae_eq_posPartSub
-    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)] (hΩ : IsOpen Ω)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) {u : E → ℝ} {k : ℝ}
-    (hu : MemW1pWitness p u Ω) (hw : MemW1pWitness p (positivePartSub u k) Ω) :
-    hw.weakGrad =ᵐ[volume.restrict Ω] fun x => if k < u x then hu.weakGrad x else 0 := by
-  rw [← hu.posPartSub_weakGrad hΩ hp k]
-  exact hw.weakGrad_ae_eq_of_one_le hΩ hp hp _
-
 private lemma weighted_caccioppoli_pointwise_core
     {Λ η ζ Q M v : ℝ}
     (hΛ : 0 < Λ)
@@ -165,54 +71,149 @@ private lemma weighted_caccioppoli_pointwise_core
     nlinarith [hcoeff']
   exact hmain.trans hsum
 
-private theorem weighted_caccioppoli_absorb_core
+/-- Abstract absorption step for weighted Caccioppoli. -/
+theorem weighted_caccioppoli_absorb
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {Q M η ζ v : α → ℝ} {Λ : ℝ}
+    {E M η ζ v : α → ℝ} {Λ : ℝ}
     (hΛ : 0 < Λ)
     (hcore :
-      ∫ x, η x ^ 2 * Q x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ)
-    (hcoeff : ∀ᵐ x ∂μ, |M x| ^ 2 ≤ Λ * Q x)
-    (hleft_int : Integrable (fun x => η x ^ 2 * Q x) μ)
+      ∫ x, η x ^ 2 * E x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ)
+    (hcoeff : ∀ᵐ x ∂μ, |M x| ^ 2 ≤ Λ * E x)
+    (hleft_int : Integrable (fun x => η x ^ 2 * E x) μ)
     (hcross_int : Integrable (fun x => 2 * η x * |v x| * ζ x * |M x|) μ)
     (hbound_int : Integrable (fun x => ζ x ^ 2 * |v x| ^ 2) μ) :
-    ∫ x, η x ^ 2 * Q x ∂μ ≤ 4 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
+    ∫ x, η x ^ 2 * E x ∂μ ≤ 4 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
   have hupper_pt :
       ∀ᵐ x ∂μ,
         2 * η x * |v x| * ζ x * |M x| ≤
-          (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 := by
+          (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 := by
     filter_upwards [hcoeff] with x hx
     exact weighted_caccioppoli_pointwise_core hΛ hx
   have hupper_int :
-      Integrable (fun x => (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) μ := by
+      Integrable (fun x => (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) μ := by
     refine ((hleft_int.const_mul (1 / 2 : ℝ)).add
       (hbound_int.const_mul (2 * Λ))).congr ?_
     filter_upwards with x
-    change (1 / 2 : ℝ) * (η x ^ 2 * Q x) + 2 * Λ * (ζ x ^ 2 * |v x| ^ 2) =
-      (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2
+    change (1 / 2 : ℝ) * (η x ^ 2 * E x) + 2 * Λ * (ζ x ^ 2 * |v x| ^ 2) =
+      (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2
     ring
   have hcross_bound :
       ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ ≤
-        ∫ x, (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := by
+        ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := by
     refine integral_mono_ae hcross_int hupper_int ?_
     exact hupper_pt
   have hsplit :
-      ∫ x, (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ =
-        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * Q x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
+      ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ =
+        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
     have hrewrite :
-        (fun x => (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) =
-          (fun x => ((1 / 2 : ℝ) * (η x ^ 2 * Q x)) + ((2 * Λ) * (ζ x ^ 2 * |v x| ^ 2))) := by
+        (fun x => (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) =
+          (fun x => ((1 / 2 : ℝ) * (η x ^ 2 * E x)) + ((2 * Λ) * (ζ x ^ 2 * |v x| ^ 2))) := by
       funext x
       ring
     rw [hrewrite, integral_add (hleft_int.const_mul (1 / 2 : ℝ)) (hbound_int.const_mul (2 * Λ))]
     rw [integral_const_mul, integral_const_mul]
   have hmain :
-      ∫ x, η x ^ 2 * Q x ∂μ ≤
-        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * Q x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
+      ∫ x, η x ^ 2 * E x ∂μ ≤
+        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
     calc
-      ∫ x, η x ^ 2 * Q x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ := hcore
-      _ ≤ ∫ x, (1 / 2 : ℝ) * η x ^ 2 * Q x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := hcross_bound
-      _ = (1 / 2 : ℝ) * ∫ x, η x ^ 2 * Q x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := hsplit
+      ∫ x, η x ^ 2 * E x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ := hcore
+      _ ≤ ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := hcross_bound
+      _ = (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := hsplit
   linarith
+
+section WeightedPDE
+
+variable {d : ℕ} [NeZero d]
+
+local notation "E" => AmbientSpace d
+
+omit [NeZero d] in
+lemma deGiorgiCutoffTestGeneral_nonneg
+    {η u : E → ℝ} {k : ℝ}
+    (hη_nonneg : ∀ x, 0 ≤ η x) :
+    ∀ x, 0 ≤ deGiorgiCutoffTestGeneral η u k x := by
+  intro x
+  have hpp : 0 ≤ positivePartSub u k x := positivePartSub_nonneg
+  exact mul_nonneg (hη_nonneg x) (mul_nonneg (hη_nonneg x) hpp)
+
+noncomputable def deGiorgiFderivVec (η : E → ℝ) : E → E := gradient η
+
+omit [NeZero d] in
+lemma deGiorgiFderivVec_apply
+    {η : E → ℝ} {x : E} (i : Fin d) :
+    deGiorgiFderivVec η x i = (fderiv ℝ η x) (EuclideanSpace.single i 1) := by
+  exact gradient_apply_eq_fderiv_single η x i
+
+omit [NeZero d] in
+private lemma fderiv_apply_eq_inner_fderivVec
+    {η : E → ℝ} {x ξ : E} :
+    (fderiv ℝ η x) ξ = inner ℝ (deGiorgiFderivVec η x) ξ := by
+  exact inner_gradient_left.symm
+
+omit [NeZero d] in
+lemma deGiorgi_norm_fderivVec_eq_norm_fderiv
+    {η : E → ℝ} {x : E} :
+    ‖deGiorgiFderivVec η x‖ = ‖fderiv ℝ η x‖ := by
+  exact norm_gradient_eq_norm_fderiv η x
+
+theorem EllipticCoeff.aestronglyMeasurable_matMulE
+    {Ω : Set E}
+    (A : EllipticCoeff d Ω)
+    {G : E → E}
+    (hG : AEStronglyMeasurable G (volume.restrict Ω)) :
+    AEStronglyMeasurable (fun x => matMulE (A.a x) (G x)) (volume.restrict Ω) := by
+  refine AEStronglyMeasurable.of_eval_piLp (fun i => ?_)
+  simp only [matMulE_apply, Matrix.mulVec, dotProduct]
+  exact Finset.aestronglyMeasurable_fun_sum _ fun j _ =>
+    (A.measurable_comp i j).aestronglyMeasurable.mul
+      ((PiLp.continuous_apply 2 (fun _ : Fin d => ℝ) j).comp_aestronglyMeasurable hG)
+
+noncomputable def deGiorgiCutoffTestWitnessWeighted
+    {Ω : Set E}
+    (hΩ : IsOpen Ω)
+    {u η : E → ℝ} {k C₀ C₁ : ℝ}
+    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω)
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
+    (hη_bound : ∀ x, |η x| ≤ C₀)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁) :
+    MemW1pWitness 2 (deGiorgiCutoffTestGeneral η u k) Ω := by
+  let hwη :=
+    hw_trunc.mulSmoothBounded hΩ hη
+      (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
+  exact
+    hwη.mulSmoothBounded hΩ hη
+      (C₀ := C₀) (C₁ := C₁) hC₀ hC₁ hη_bound hη_grad_bound
+
+omit [NeZero d] in
+lemma deGiorgiCutoffTestWitnessWeighted_grad
+    {Ω : Set E}
+    (hΩ : IsOpen Ω)
+    {u η : E → ℝ} {k C₀ C₁ : ℝ}
+    (hw_trunc : MemW1pWitness 2 (positivePartSub u k) Ω)
+    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
+    (hC₀ : 0 ≤ C₀) (hC₁ : 0 ≤ C₁)
+    (hη_bound : ∀ x, |η x| ≤ C₀)
+    (hη_grad_bound : ∀ x, ‖fderiv ℝ η x‖ ≤ C₁)
+    (x : E) :
+    (deGiorgiCutoffTestWitnessWeighted hΩ hw_trunc hη hC₀ hC₁ hη_bound hη_grad_bound).weakGrad x =
+      η x ^ 2 • hw_trunc.weakGrad x +
+        (2 * η x * positivePartSub u k x) • deGiorgiFderivVec η x := by
+  ext i
+  simp [deGiorgiCutoffTestWitnessWeighted, MemW1pWitness.mulSmoothBounded,
+    deGiorgiFderivVec_apply]
+  ring
+
+open scoped ENNReal in
+/-- Gradient formula for any choice of truncation witness, including the
+threshold itself. -/
+theorem MemW1pWitness.weakGrad_ae_eq_posPartSub
+    {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)] (hΩ : IsOpen Ω)
+    {p : ℝ≥0∞} (hp : 1 ≤ p) {u : E → ℝ} {k : ℝ}
+    (hu : MemW1pWitness p u Ω) (hw : MemW1pWitness p (positivePartSub u k) Ω) :
+    hw.weakGrad =ᵐ[volume.restrict Ω] fun x => if k < u x then hu.weakGrad x else 0 := by
+  rw [← hu.posPartSub_weakGrad hΩ hp k]
+  exact hw.weakGrad_ae_eq_of_one_le hΩ hp hp _
 
 /-- PDE-facing weighted Caccioppoli inequality for the truncated subsolution
 test `η² (u-k)₊`. The analytic core of the argument is isolated here for
@@ -473,8 +474,8 @@ theorem caccioppoli_weighted_of_subsolution
           abs_of_nonneg (norm_nonneg _), mul_assoc, mul_left_comm, mul_comm]
           using hcrossAbs_int
       exact
-        weighted_caccioppoli_absorb_core
-          (μ := μ) (Q := Equad) (M := fluxNorm) (η := η)
+        weighted_caccioppoli_absorb
+          (μ := μ) (M := fluxNorm) (η := η)
           (ζ := gradEtaNorm) (v := positivePartSub u k) (Λ := A.Λ)
           A.Λ_pos hcore' hcoeff
           (by simpa [leftTerm] using hleft_int) hcross_int' hbound_int
@@ -796,104 +797,6 @@ theorem superlevel_measureReal_le_integral_posPart
     refine (le_div_iff₀ hε_pos).2 ?_
     simpa [mul_comm, mul_left_comm, mul_assoc] using hmain
   simpa [div_eq_mul_inv, f, ε, mul_comm, mul_left_comm, mul_assoc] using hdiv
-
-private lemma weighted_caccioppoli_pointwise
-    {Λ η ζ E M v : ℝ}
-    (hΛ : 0 < Λ)
-    (hcoeff : |M| ^ 2 ≤ Λ * E) :
-    2 * η * |v| * ζ * |M| ≤
-      (1 / 2 : ℝ) * η ^ 2 * E + 2 * Λ * ζ ^ 2 * |v| ^ 2 := by
-  let s := Real.sqrt (2 * Λ)
-  have hs_pos : 0 < s := by
-    dsimp [s]
-    apply Real.sqrt_pos.2
-    positivity
-  have hs_ne : s ≠ 0 := ne_of_gt hs_pos
-  have hs_sq : s ^ 2 = 2 * Λ := by
-    dsimp [s]
-    rw [Real.sq_sqrt]
-    positivity
-  have hyoung :
-      2 * (η * |M| / s) * (s * ζ * |v|) ≤
-        (η * |M| / s) ^ 2 + (s * ζ * |v|) ^ 2 := by
-    nlinarith [sq_nonneg ((η * |M| / s) - (s * ζ * |v|))]
-  have hcoeff' : η ^ 2 * |M| ^ 2 / (2 * Λ) ≤ (1 / 2 : ℝ) * η ^ 2 * E := by
-    have hmul :
-        (η ^ 2 / (2 * Λ)) * (|M| ^ 2) ≤ (η ^ 2 / (2 * Λ)) * (Λ * E) := by
-      refine mul_le_mul_of_nonneg_left hcoeff ?_
-      positivity
-    have hfac : (η ^ 2 / (2 * Λ)) * (Λ * E) = (1 / 2 : ℝ) * η ^ 2 * E := by
-      field_simp [hΛ.ne']
-    simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hmul.trans_eq hfac
-  have hmain :
-      2 * η * |v| * ζ * |M| ≤ η ^ 2 * |M| ^ 2 / (2 * Λ) + 2 * Λ * ζ ^ 2 * |v| ^ 2 := by
-    have hconv :
-        2 * (η * |M| / s) * (s * ζ * |v|) =
-          2 * η * |v| * ζ * |M| := by
-      field_simp [hs_ne]
-    have hsq1 :
-        (η * |M| / s) ^ 2 = η ^ 2 * |M| ^ 2 / (2 * Λ) := by
-      rw [div_pow, hs_sq]
-      field_simp [hΛ.ne']
-    have hsq2 :
-        (s * ζ * |v|) ^ 2 = 2 * Λ * ζ ^ 2 * |v| ^ 2 := by
-      rw [mul_pow, mul_pow, hs_sq]
-    rwa [hconv, hsq1, hsq2] at hyoung
-  have hsum :
-      η ^ 2 * |M| ^ 2 / (2 * Λ) + 2 * Λ * ζ ^ 2 * |v| ^ 2 ≤
-        (1 / 2 : ℝ) * η ^ 2 * E + 2 * Λ * ζ ^ 2 * |v| ^ 2 := by
-    nlinarith [hcoeff']
-  exact hmain.trans hsum
-
-/-- Abstract absorption step for weighted Caccioppoli. -/
-theorem weighted_caccioppoli_absorb
-    {α : Type*} [MeasurableSpace α] {μ : Measure α}
-    {E M η ζ v : α → ℝ} {Λ : ℝ}
-    (hΛ : 0 < Λ)
-    (hcore :
-      ∫ x, η x ^ 2 * E x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ)
-    (hcoeff : ∀ᵐ x ∂μ, |M x| ^ 2 ≤ Λ * E x)
-    (hleft_int : Integrable (fun x => η x ^ 2 * E x) μ)
-    (hcross_int : Integrable (fun x => 2 * η x * |v x| * ζ x * |M x|) μ)
-    (hbound_int : Integrable (fun x => ζ x ^ 2 * |v x| ^ 2) μ) :
-    ∫ x, η x ^ 2 * E x ∂μ ≤ 4 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
-  have hupper_pt :
-      ∀ᵐ x ∂μ,
-        2 * η x * |v x| * ζ x * |M x| ≤
-          (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 := by
-    filter_upwards [hcoeff] with x hx
-    exact weighted_caccioppoli_pointwise hΛ hx
-  have hupper_int :
-      Integrable (fun x => (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) μ := by
-    refine ((hleft_int.const_mul (1 / 2 : ℝ)).add
-      (hbound_int.const_mul (2 * Λ))).congr ?_
-    filter_upwards with x
-    change (1 / 2 : ℝ) * (η x ^ 2 * E x) + 2 * Λ * (ζ x ^ 2 * |v x| ^ 2) =
-      (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2
-    ring
-  have hcross_bound :
-      ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ ≤
-        ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := by
-    refine integral_mono_ae hcross_int hupper_int ?_
-    exact hupper_pt
-  have hsplit :
-      ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ =
-        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
-    have hrewrite :
-        (fun x => (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2) =
-          (fun x => ((1 / 2 : ℝ) * (η x ^ 2 * E x)) + ((2 * Λ) * (ζ x ^ 2 * |v x| ^ 2))) := by
-      funext x
-      ring
-    rw [hrewrite, integral_add (hleft_int.const_mul (1 / 2 : ℝ)) (hbound_int.const_mul (2 * Λ))]
-    rw [integral_const_mul, integral_const_mul]
-  have hmain :
-      ∫ x, η x ^ 2 * E x ∂μ ≤
-        (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := by
-    calc
-      ∫ x, η x ^ 2 * E x ∂μ ≤ ∫ x, 2 * η x * |v x| * ζ x * |M x| ∂μ := hcore
-      _ ≤ ∫ x, (1 / 2 : ℝ) * η x ^ 2 * E x + 2 * Λ * ζ x ^ 2 * |v x| ^ 2 ∂μ := hcross_bound
-      _ = (1 / 2 : ℝ) * ∫ x, η x ^ 2 * E x ∂μ + 2 * Λ * ∫ x, ζ x ^ 2 * |v x| ^ 2 ∂μ := hsplit
-  linarith
 
 /-- Localization step for weighted Caccioppoli on nested sets. -/
 theorem caccioppoli_localize_on_subset

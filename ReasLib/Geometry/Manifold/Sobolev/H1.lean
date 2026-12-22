@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.ChartMeasure
 import ReasLib.Geometry.Manifold.Sobolev.Localization
 
@@ -53,12 +54,8 @@ variable [IsManifold I n∞ M] [IsManifold I (1 : WithTop ℕ∞) M]
 variable [I.Boundaryless]
 variable [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceE_SobolevH1 : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevH1 : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevH1 : OpensMeasurableSpace E := by infer_instance
-
-local instance instMeasurableSpaceM_SobolevH1 : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevH1 : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace FiniteChartData
 
@@ -247,7 +244,7 @@ lemma h1GraphChart_fst (i : d.ι) (f : ↥(C1 (E := E) (H := H) (M := M) (I := I
         ⟨localize (d := d) f.1 i, localize_mem_C1c (d := d) (I := I) (f := f.1) f.2 i⟩ := by
   classical
   simp [h1GraphChart, RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.graph,
-    RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2Linear, localizeToC1c] <;> rfl
+    RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.toL2Linear, localizeToC1c]; rfl
 
 omit [T2Space M] in
 /-- The gradient `L²(E)` component of `h1GraphChart` is the `L²(E)` class

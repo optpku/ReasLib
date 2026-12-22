@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OpenOver
 public import Mathlib.CategoryTheory.Limits.EpiMono
 public import ReasLib.AlgebraicGeometry.Scheme.IdealSheafData.AssociatedCycle
 public import ReasLib.AlgebraicGeometry.Scheme.Divisor.LocallyPrincipal
@@ -44,14 +45,6 @@ noncomputable section
 universe u v w
 
 namespace AlgebraicGeometry.BivariantClass.ComponentRestriction
-
-/-- An open subscheme, regarded as a scheme over the same base. -/
-abbrev over {S : Scheme.{u}} (X : Over S) (U : X.left.Opens) : Over S :=
-  Over.mk (U.ι ≫ X.hom)
-
-/-- The inclusion of an open subscheme as a morphism over the base. -/
-def ι {S : Scheme.{u}} (X : Over S) (U : X.left.Opens) : over X U ⟶ X :=
-  Over.homMk U.ι
 
 /-- The pullback of an `S`-morphism, regarded as an `S`-scheme through its source. -/
 abbrev baseChange

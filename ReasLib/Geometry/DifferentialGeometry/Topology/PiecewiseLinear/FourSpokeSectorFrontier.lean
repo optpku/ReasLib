@@ -20,8 +20,8 @@ theorem isCutPair_spoke_arc_union {D A T₀ T₂ β₀ β₂ : Set Plane} {c z v
     IsCutPair (A ∪ (T₀ ∪ T₂)) c z (T₀ ∪ β₀) (T₂ ∪ β₂) := by
   have hb0A : β₀ ⊆ A := hbun ▸ subset_union_left
   have hb2A : β₂ ⊆ A := hbun ▸ subset_union_right
-  have hzv0 : v₀ ≠ z := ne_of_isArcBetween hb0
-  have hzv2 : z ≠ v₂ := ne_of_isArcBetween hb2
+  have hzv0 : v₀ ≠ z := Schoenflies.IsArcBetween.ne hb0
+  have hzv2 : z ≠ v₂ := Schoenflies.IsArcBetween.ne hb2
   have h0 : ∀ x ∈ T₀, x ∈ β₀ → x = v₀ :=
     fun x hx hx' => hTf0.subset ⟨hx, hA (hb0A hx')⟩
   have h2 : ∀ x ∈ T₂, x ∈ β₂ → x = v₂ :=
@@ -92,7 +92,7 @@ theorem fourSpokeSector_spec {D A₁ A₂ : Set Plane} {c : Plane} {T α : Fin 4
     intro i j hij h
     have hmem : v i ∈ T i ∩ T j := ⟨(harc i).right_mem, by rw [h]; exact (harc j).right_mem⟩
     rw [hTT i j hij] at hmem
-    exact ne_of_isArcBetween (harc i) (mem_singleton_iff.mp hmem).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) (mem_singleton_iff.mp hmem).symm
   have hA₁f : A₁ ⊆ frontier D := hcut.fst_subset
   have hA₂f : A₂ ⊆ frontier D := hcut.snd_subset
   obtain ⟨hAball, hcrossA⟩ := isCrosscut_union_of_opposite_spokes hD (hT 0) (hT 2)

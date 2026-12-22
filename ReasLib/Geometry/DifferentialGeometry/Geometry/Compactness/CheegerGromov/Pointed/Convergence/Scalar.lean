@@ -64,9 +64,7 @@ private local instance pointedScalarSourceSmooth (k : ℕ) :
     IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := metric_source_domain_smooth Phi k
 private local instance pointedScalarSourceT2 (k : ℕ) :
     T2Space (MetricSourceDomain (I := I) Phi k) := metric_source_domain_t2 Phi k
-private local instance pointedScalarSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-  metric_source_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Phi k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactSource
 
 private local instance pointedScalarTargetTopology (k : ℕ) :
     TopologicalSpace (MetricTargetDomain (I := I) Phi k) := metricTargetDomainTopology Phi k
@@ -76,9 +74,7 @@ private local instance pointedScalarTargetSmooth (k : ℕ) :
     IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) := metric_target_domain_smooth Phi k
 private local instance pointedScalarTargetT2 (k : ℕ) :
     T2Space (MetricTargetDomain (I := I) Phi k) := metric_target_domain_t2 Phi k
-private local instance pointedScalarTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Phi k) :=
-  metric_target_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Phi k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactTarget
 
 variable {Phi}
 
@@ -220,53 +216,40 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance pointedScalarManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
-
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedScalarLimitTopology : TopologicalSpace L.M := L.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
 local instance pointedScalarLimitCharted : ChartedSpace H L.M := L.charted
 local instance pointedScalarLimitSmooth : IsManifold I ∞ L.M := L.smooth
 local instance pointedScalarLimitT2 : T2Space L.M := L.t2
 local instance pointedScalarLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 
-local instance pointedScalarApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedScalarApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedScalarApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianSeq.objTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
 local instance pointedScalarApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
 local instance pointedScalarApproxSigma (k : ℕ) :
     SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
 
-local instance pointedScalarSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Phi k) := metricSourceDomainTopology Phi k
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricSourceDomainTopology
 local instance pointedScalarSourceCharted (k : ℕ) :
     ChartedSpace H (MetricSourceDomain (I := I) Phi k) := metricSourceDomainChartedSpace Phi k
 local instance pointedScalarSourceSmooth (k : ℕ) :
     IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) := metric_source_domain_smooth Phi k
 local instance pointedScalarSourceT2 (k : ℕ) :
     T2Space (MetricSourceDomain (I := I) Phi k) := metric_source_domain_t2 Phi k
-local instance pointedScalarSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-  metric_source_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Phi k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactSource
 
-local instance pointedScalarTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Phi k) := metricTargetDomainTopology Phi k
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricTargetDomainTopology
 local instance pointedScalarTargetCharted (k : ℕ) :
     ChartedSpace H (MetricTargetDomain (I := I) Phi k) := metricTargetDomainChartedSpace Phi k
 local instance pointedScalarTargetSmooth (k : ℕ) :
     IsManifold I ∞ (MetricTargetDomain (I := I) Phi k) := metric_target_domain_smooth Phi k
 local instance pointedScalarTargetT2 (k : ℕ) :
     T2Space (MetricTargetDomain (I := I) Phi k) := metric_target_domain_t2 Phi k
-local instance pointedScalarTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Phi k) :=
-  metric_target_domain_sigma_compact Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Phi k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactTarget
 
 variable {Phi}
 
@@ -393,7 +376,6 @@ theorem scalar_base_eq_in_canonicalMetricCompactness
     metricScalarAt (I := I) P.metric P.basepoint = c :=
   pointedScalar_base_eq_of_metricCG_canonical_domains C.compactness.convergence.metrics
     C.domain_eq_canonical (fun k => hbase (C.compactness.subseq k))
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

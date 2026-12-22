@@ -86,10 +86,10 @@ theorem pushforward_isRightAdjoint_of_essentiallySmall
   let R₀ := (d.inverse.sheafPushforwardContinuous RingCat.{w} K₀ K).obj R
   let ψ : R ⟶ (d.functor.sheafPushforwardContinuous RingCat.{w} K K₀).obj R₀ :=
     ((d.sheafCongr K K₀ RingCat.{w}).unitIso.app R).hom
-  letI : (F ⋙ d.functor).IsContinuous J K₀ :=
+  let : (F ⋙ d.functor).IsContinuous J K₀ :=
     Functor.isContinuous_comp F d.functor J K K₀
   let H := c.inverse ⋙ F ⋙ d.functor
-  letI : H.IsContinuous J₀ K₀ :=
+  let : H.IsContinuous J₀ K₀ :=
     Functor.isContinuous_comp c.inverse (F ⋙ d.functor) J₀ J K₀
   let φ₀ : S₀ ⟶ (H.sheafPushforwardContinuous RingCat.{w} J₀ K₀).obj R₀ :=
     (c.inverse.sheafPushforwardContinuous RingCat.{w} J₀ J).map
@@ -100,10 +100,10 @@ theorem pushforward_isRightAdjoint_of_essentiallySmall
       (E'.inverse ⋙ SheafOfModules.pushforward.{w} φ) ⋙ E.functor ≅
         SheafOfModules.pushforward.{w} φ₀ := by
     exact Iso.refl _
-  letI : (SheafOfModules.pushforward.{w} φ₀).IsRightAdjoint := inferInstance
-  letI : ((E'.inverse ⋙ SheafOfModules.pushforward.{w} φ) ⋙ E.functor).IsRightAdjoint :=
+  let : (SheafOfModules.pushforward.{w} φ₀).IsRightAdjoint := inferInstance
+  let : ((E'.inverse ⋙ SheafOfModules.pushforward.{w} φ) ⋙ E.functor).IsRightAdjoint :=
     Functor.isRightAdjoint_of_iso comparison.symm
-  letI : (E'.inverse ⋙ SheafOfModules.pushforward.{w} φ).IsRightAdjoint :=
+  let : (E'.inverse ⋙ SheafOfModules.pushforward.{w} φ).IsRightAdjoint :=
     (Functor.isRightAdjoint_comp_iff_left _ E.functor).mp inferInstance
   exact (Functor.isRightAdjoint_comp_iff_right E'.inverse _).mp inferInstance
 
@@ -112,9 +112,9 @@ theorem pushforward_isRightAdjoint_of_essentiallySmall
 private theorem essentiallySmall_of_univLE
     (C : Type u) [Category.{v} C] [UnivLE.{max u v, w}] :
     EssentiallySmall.{w} C := by
-  letI : Small.{w} C :=
+  let : Small.{w} C :=
     @Small.trans_univLE.{max u v, w, u} C (small_max.{v} C) inferInstance
-  letI : LocallySmall.{w} C :=
+  let : LocallySmall.{w} C :=
     ⟨fun U V ↦ @Small.trans_univLE.{max u v, w, v} (U ⟶ V)
       (small_max.{u} (U ⟶ V)) inferInstance⟩
   exact essentiallySmall_of_small_of_locallySmall C
@@ -129,8 +129,8 @@ theorem pushforward_isRightAdjoint_of_univLE
     {S : Sheaf J RingCat.{w}} {R : Sheaf K RingCat.{w}}
     (φ : S ⟶ (F.sheafPushforwardContinuous RingCat.{w} J K).obj R) :
     (SheafOfModules.pushforward.{w} φ).IsRightAdjoint := by
-  letI : EssentiallySmall.{w} C := essentiallySmall_of_univLE C
-  letI : EssentiallySmall.{w} D := essentiallySmall_of_univLE D
+  let : EssentiallySmall.{w} C := essentiallySmall_of_univLE C
+  let : EssentiallySmall.{w} D := essentiallySmall_of_univLE D
   exact pushforward_isRightAdjoint_of_essentiallySmall φ
 
 namespace ChangeOfRings
@@ -141,7 +141,7 @@ instance restrictScalars_isRightAdjoint_of_univLE
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     [UnivLE.{max u v, w}] {R S : Sheaf J RingCat.{w}} (α : R ⟶ S) :
     (SheafOfModules.restrictScalars.{w} α).IsRightAdjoint := by
-  letI : (SheafOfModules.pushforward.{w} (homOverId α)).IsRightAdjoint :=
+  let : (SheafOfModules.pushforward.{w} (homOverId α)).IsRightAdjoint :=
     pushforward_isRightAdjoint_of_univLE (homOverId α)
   exact Functor.isRightAdjoint_of_iso (pushforwardIso α)
 

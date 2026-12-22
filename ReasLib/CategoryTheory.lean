@@ -592,7 +592,7 @@ public import ReasLib.CategoryTheory.References
 public import ReasLib.CategoryTheory.RepresentablePresheaf.Elements.OverEquivalence
 public import ReasLib.CategoryTheory.RepresentablePresheaf.Pullback
 public import ReasLib.CategoryTheory.Semigroupal.Commutativity
-public import ReasLib.CategoryTheory.Semigroupal.Unit.Coherence
+public import ReasLib.CategoryTheory.Semigroupal.Unit
 public import ReasLib.CategoryTheory.Semigroupal.Unit.Unique
 public import ReasLib.CategoryTheory.SerreFunctor.Property
 public import ReasLib.CategoryTheory.SerreFunctor.HomDual
@@ -739,11 +739,12 @@ public import ReasLib.CategoryTheory.Sites.Point.Refinement.Directed.PresheafFib
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.TargetDiagram.Basic
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Telescope.Basic
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Refinement.Base
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.RefinementTower.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Refinement.Hom
+public import Mathlib.CategoryTheory.Functor.OfSequence
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Scheduled.Prefix.Adapters
 public import ReasLib.CategoryTheory.Limits.Shapes.Preorder.CoconeToIic.Basic
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Scheduled.OpenTower.Operations
-public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Tower.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Refinement.Saturation.Target.Basic
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.DirectLimit.Descent
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Sequential
 public import ReasLib.CategoryTheory.Sites.Point.Refinement.StageDiagram.Strong

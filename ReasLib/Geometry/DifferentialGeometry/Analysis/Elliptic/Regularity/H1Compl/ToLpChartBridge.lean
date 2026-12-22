@@ -47,8 +47,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hp_one _hp_one (since := "2026-12-15"),
-  deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem eLpNorm_chartPushed_chartPulledWeightedMeasure_restrict_le
     (g : SmoothRiemannianMetric I M) (α : M)
     {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (_hp_top : p ≠ ⊤) :

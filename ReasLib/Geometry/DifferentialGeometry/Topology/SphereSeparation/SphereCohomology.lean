@@ -301,7 +301,7 @@ noncomputable def singularChainComplexSumIso
         singularChainBiprodToSum_f_comp_toBiprodDegree, Category.comp_id])
 
 @[simp]
-private theorem dualCochainMap_zero
+theorem dualCochainMap_zero
     {C D : ChainComplex (ModuleCat ℤ) ℕ} :
     dualCochainMap (0 : C ⟶ D) = 0 := by
   apply HomologicalComplex.hom_ext
@@ -312,7 +312,7 @@ private theorem dualCochainMap_zero
   simp [dualCochainMap, dualDifferential]
   rfl
 
-private theorem dualCochainMap_add
+theorem dualCochainMap_add
     {C D : ChainComplex (ModuleCat ℤ) ℕ} (f g : C ⟶ D) :
     dualCochainMap (f + g) = dualCochainMap f + dualCochainMap g := by
   apply HomologicalComplex.hom_ext
@@ -377,7 +377,7 @@ noncomputable def singularCochainComplexPUnitIsoDualAlternatingConst :
       ChainComplex.alternatingConst.mapIso
         (coproductUniqueIso (fun _ : PUnit ↦ ModuleCat.of ℤ ℤ)))).symm
 
-private theorem dualAlternatingConst_d_one_two :
+theorem dualAlternatingConst_d_one_two :
     (dualCochainComplex
       (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).d 1 2 =
         𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ))) := by
@@ -436,7 +436,6 @@ private theorem dualAlternatingConst_exactAt_two :
         simp [show Even 2 by exact ⟨1, by norm_num⟩]]
     rfl)
 
-
 theorem isZero_singularCohomology_punit_two :
     IsZero (singularCohomology (TopCat.of PUnit) 2) := by
   have hexact : (singularCochainComplex (TopCat.of PUnit)).ExactAt 2 :=
@@ -465,8 +464,6 @@ noncomputable def sphereTwoSumPUnitCohomologyIsoSphereTwo :
       singularCohomology (TopCat.of SphereTwo) 2 := by
   letI : Inhabited SphereTwo := ⟨sphereTwoBasepoint⟩
   exact singularCohomologySumPUnitTwoIso (TopCat.of SphereTwo)
-
-
 
 noncomputable def sphereTwoCellularCochainComplex :
     CochainComplex (ModuleCat ℤ) ℕ :=

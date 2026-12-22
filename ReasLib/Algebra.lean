@@ -14,6 +14,9 @@ Released under Apache 2.0 license as described in LICENSES/Stacks.LICENSE.
 import Mathlib.Algebra.Category.CommAlgCat.Monoidal
 import Mathlib.Algebra.Category.ModuleCat.ProjectiveDimension
 import Mathlib.Algebra.Exact.Sequence
+import Mathlib.Algebra.Homology.DerivedCategory.Basic
+import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
+import Mathlib.Algebra.Module.Injective
 import Mathlib.Algebra.Module.Lattice
 import Mathlib.Algebra.Module.PID
 import Mathlib.Algebra.Polynomial.Module.TensorProduct
@@ -255,7 +258,6 @@ import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalCokernel
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.LocalSectionMul.Unit
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Localization.Monoidal
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.ModuleExtension.Trivial
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.PrincipalParts.Sheafification
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SectionLocalization
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SectionScalars
 import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections.BaseChange
@@ -484,7 +486,6 @@ import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.FilteredColimit
 import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Flat.BaseChange
 import ReasLib.Algebra.Homology.DerivedCategory.TensorProduct.Sequential
 import ReasLib.Algebra.Homology.DerivedCategory.TorAmplitude.Flat
-import ReasLib.Algebra.Homology.DerivedCategory.Triangulated
 import ReasLib.Algebra.Homology.DerivedCategory.TruncationFiltration
 import ReasLib.Algebra.Homology.DerivedCategory.TwoTerm.Determinant
 import ReasLib.Algebra.Homology.DerivedCategory.TwoTerm.ExtAnnihilation
@@ -493,7 +494,7 @@ import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.CycleMultiplication
 import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.HomologyAlgebra.Representative
 import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NatRestriction
 import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.NonnegativeModel
-import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars.Congr
+import ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars
 import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.DegreeZero
 import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.Dual
 import ReasLib.Algebra.Homology.DifferentialGradedModule.Bimodule.TensorProduct.Derived.Composition.GroundTensor
@@ -533,7 +534,6 @@ import ReasLib.Algebra.Homology.HomotopyCategory.KFlat.Relative
 import ReasLib.Algebra.Homology.HomotopyCategory.Perfect
 import ReasLib.Algebra.Homology.HomotopyCategory.QuasiIso.Bounded.Refinement
 import ReasLib.Algebra.Homology.HomotopyCategory.ShiftSequence
-import ReasLib.Algebra.Homology.HomotopyCategory.Triangulated
 import ReasLib.Algebra.Homology.HomotopyCofiber.Textbook
 import ReasLib.Algebra.Homology.LocalCohomology.EssentiallyConstant
 import ReasLib.Algebra.Homology.LocalCohomology.Support
@@ -576,7 +576,7 @@ import ReasLib.Algebra.Module.FiniteLength.Determinant.CoefficientField
 import ReasLib.Algebra.Module.FiniteLength.Determinant.Functor
 import ReasLib.Algebra.Module.FiniteLength.Determinant.Theory
 import ReasLib.Algebra.Module.FinitePresentation.BaseChange
-import ReasLib.Algebra.Module.FinitePresentation.Graded
+import ReasLib.Algebra.Module.FinitePresentation.PrimeLocalization
 import ReasLib.Algebra.Module.FinitePresentation.Localization
 import ReasLib.Algebra.Module.FinitePresentation.PrincipalPure
 import ReasLib.Algebra.Module.FinitePresentation.Relative.BaseChange
@@ -608,7 +608,6 @@ import ReasLib.Algebra.Module.IdealPower.TorsionIdeal
 import ReasLib.Algebra.Module.Injective.Baer
 import ReasLib.Algebra.Module.Injective.Indecomposable
 import ReasLib.Algebra.Module.Injective.KernelAnnihilator
-import ReasLib.Algebra.Module.Injective.Product
 import ReasLib.Algebra.Module.Injective.ResidueField
 import ReasLib.Algebra.Module.Int.AwayTwoThree
 import ReasLib.Algebra.Module.Int.FlatNotFree

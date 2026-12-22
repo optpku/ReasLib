@@ -67,7 +67,7 @@ theorem powMapLinear_apply {ι : Type v} (f : ι → R) (n m : ℕ)
 theorem powMapLinear_compatible {ι : Type v} [Finite ι] (f : ι → R) {n m : ℕ} (h : n ≤ m) :
     (powLinearForm f n).comp (powMapLinear f n m) = powLinearForm f m := by
   classical
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   apply LinearMap.ext
   intro x
   change Module.piEquiv ι R R (fun i ↦ f i ^ n) (powMapLinear f n m x) =
@@ -115,8 +115,8 @@ theorem powLinearForm_reindex {ι κ : Type v} [Finite ι] [Finite κ]
         (LinearEquiv.piCongrLeft' R (fun _ : ι ↦ R) e).toLinearMap =
       powLinearForm f n := by
   classical
-  letI := Fintype.ofFinite ι
-  letI := Fintype.ofFinite κ
+  let := Fintype.ofFinite ι
+  let := Fintype.ofFinite κ
   apply LinearMap.ext
   intro x
   change Module.piEquiv κ R R (fun j ↦ f (e.symm j) ^ n)
@@ -133,8 +133,8 @@ theorem powLinearForm_reindex_symm {ι κ : Type v} [Finite ι] [Finite κ]
         (LinearEquiv.piCongrLeft' R (fun _ : ι ↦ R) e).symm.toLinearMap =
       powLinearForm (fun j ↦ f (e.symm j)) n := by
   classical
-  letI := Fintype.ofFinite ι
-  letI := Fintype.ofFinite κ
+  let := Fintype.ofFinite ι
+  let := Fintype.ofFinite κ
   apply LinearMap.ext
   intro x
   change Module.piEquiv ι R R (fun i ↦ f i ^ n)

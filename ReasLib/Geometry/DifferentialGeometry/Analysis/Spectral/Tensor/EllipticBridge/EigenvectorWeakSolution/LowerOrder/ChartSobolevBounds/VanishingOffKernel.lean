@@ -251,7 +251,6 @@ lemma partialLpLimit_ae_zero_off (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (componentLpLimit_ae_zero_off_chartCutoffSupport g r s i α P)
 
 omit [CompleteSpace E] in
-@[deprecated_arg h_pou _h_pou (since := "2026-12-15")]
 lemma partialLpLimit_ae_zero_off_chartCutoffSupport
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)

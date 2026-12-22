@@ -125,7 +125,7 @@ theorem toIsAlternatingMinimizationConvexRateProblem
     intro x y
     -- On two coordinates, the `Fin 2` sup norm is exactly the product max norm.
     rw [Pi.norm_def, Prod.norm_def]
-    simp only [Pi.sub_apply, Prod.mk_sub_mk]
+    simp only [Pi.sub_apply]
     have hsup :
         Finset.univ.sup (fun b : Fin 2 ↦ ‖x b - y b‖₊) =
           max ‖x 0 - y 0‖₊ ‖x 1 - y 1‖₊ := by
@@ -153,7 +153,8 @@ theorem toIsAlternatingMinimizationConvexRateProblem
   refine
     { g_proper := by
         -- Build the aggregate `Fin 2` penalty from the two block penalties.
-        refine separableSum_proper (twoBlockAlternatingMinimizationPenalties g1 g2) ?_
+        refine separableSum_proper (twoBlockAlternatingMinimizationPenalties g1 g2)
+          (hf_proper := ?_)
         intro i
         fin_cases i
         · simpa [twoBlockAlternatingMinimizationPenalties] using! h.g1_proper

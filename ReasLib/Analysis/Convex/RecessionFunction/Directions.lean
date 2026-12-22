@@ -61,6 +61,6 @@ theorem neg_rayRecessionCone_inter_eq_constancySpace
     (-Set.rayRecessionCone ℝ S) ∩ Set.rayRecessionCone ℝ S = constancySpace f0_plus := by
   rw [hEq]
   ext y
-  simp only [Set.mem_inter_iff, Set.mem_neg, Set.mem_setOf_eq, mem_constancySpace_iff, and_comm]
+  simp only [Set.mem_inter_iff, Set.mem_neg, Set.mem_ofPred_eq, mem_constancySpace_iff, and_comm]
 
 end Function

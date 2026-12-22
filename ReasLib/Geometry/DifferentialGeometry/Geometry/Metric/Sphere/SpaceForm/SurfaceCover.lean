@@ -41,9 +41,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-local instance upstreamSurfaceCoverC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 theorem complete_surface_constant_scalar_round_cover
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2)
     (sigma : ℝ) (hsigma : 0 < sigma)

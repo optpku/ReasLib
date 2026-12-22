@@ -471,8 +471,6 @@ theorem isPLBall_two_closedRegion (J : PolygonalCircle) : IsPLBall 2 J.closedReg
     rwa [J.closedRegionMesh_support, hJC] at hF
   exact (isPLBall_two_of_isTriangle hC).of_isPLHomeomorphOn hpl.symm
 
-alias frontier_closedRegion := _root_.LeanEval.Topology.ClassificationOfSurfaces.Moise.PolygonalCircle.frontier_closedRegion
-
 theorem isPLSphere_one_frontier_of_isTriangle {C : Set Plane} (hC : IsTriangle C) :
     IsPLSphere 1 (frontier C) := by
   classical
@@ -1196,7 +1194,7 @@ theorem exists_isPLHomeomorphOn_straighten_to_triangle_of_isPLBall
   obtain ⟨J, hJ⟩ := exists_polygonalCircle_of_isPLBall_two hM
   exact exists_isPLHomeomorphOn_straighten_to_triangle M J hJ.symm hU hsubset T₀
 
-private theorem mem_planeComplex_cells (K : PlaneComplex) {s : Finset K.Vertex}
+theorem mem_planeComplex_cells (K : PlaneComplex) {s : Finset K.Vertex}
     (hs : s ∈ K.simplexes) (hcard : s.card = 3) : s ∈ K.cells :=
   Finset.mem_filter.mpr ⟨hs, hcard⟩
 

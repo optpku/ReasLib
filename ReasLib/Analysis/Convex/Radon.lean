@@ -38,7 +38,7 @@ private lemma not_affineIndependent_subtype_val_of_encard_eq [FiniteDimensional 
     ¬ AffineIndependent 𝕜 (Subtype.val : T → E) := by
   classical
   -- Local instance justification (proof-local temporary data): finite subtype data is needed only for this cardinality conversion.
-  letI : Fintype T := Set.Finite.fintype <| Set.finite_of_encard_eq_coe hT
+  let : Fintype T := Set.Finite.fintype <| Set.finite_of_encard_eq_coe hT
   have hcard_enat : (Fintype.card T : ℕ∞) = finrank 𝕜 E + 2 := by
     rw [Set.coe_fintypeCard]
     exact hT

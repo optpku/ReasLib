@@ -158,7 +158,7 @@ theorem crossChartAeJoint
   let K_E : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' K_α
   have hKE_compact : IsCompact K_E :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
+    kEuclid_compact (I := I) (M := M) α
       hK_compact hK_α_in_α
   have hKE_closed : IsClosed K_E := hKE_compact.isClosed
   obtain ⟨C, hC, hjoint⟩ := crossChartJointK (I := I) (M := M)

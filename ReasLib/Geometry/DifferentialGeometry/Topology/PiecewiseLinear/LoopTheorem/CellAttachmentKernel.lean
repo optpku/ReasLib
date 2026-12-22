@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.ContractibleProduct
 import ReasLib.Geometry.DifferentialGeometry.Topology.FundamentalGroup.Circle
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.ClosedCell
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
@@ -138,14 +139,14 @@ theorem ker_fundamentalGroupLeftToAmbient_eq_normalClosure_range
     (hcover : U ∪ V = Set.univ) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [SimplyConnectedSpace V]
     [PathConnectedSpace (↑(U ∩ V))] :
-    MonoidHom.ker (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom =
+    MonoidHom.ker (fundamentalGroupToAmbient U x₀ hx₀.1).hom =
       Subgroup.normalClosure
         (Set.range (fundamentalGroupInterToLeft U V x₀ hx₀).hom) := by
   exact ker_eq_normalClosure_range_of_isPushout_of_subsingleton
     (fundamentalGroupInterToLeft U V x₀ hx₀).hom
     (fundamentalGroupInterToRight U V x₀ hx₀).hom
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom
+    (fundamentalGroupToAmbient U x₀ hx₀.1).hom
+    (fundamentalGroupToAmbient V x₀ hx₀.2).hom
     (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀)
 
 theorem surjective_fundamentalGroupLeftToAmbient
@@ -154,12 +155,12 @@ theorem surjective_fundamentalGroupLeftToAmbient
     (hcover : U ∪ V = Set.univ) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [SimplyConnectedSpace V]
     [PathConnectedSpace (↑(U ∩ V))] :
-    Function.Surjective (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom := by
+    Function.Surjective (fundamentalGroupToAmbient U x₀ hx₀.1).hom := by
   exact surjective_of_isPushout_of_subsingleton
     (fundamentalGroupInterToLeft U V x₀ hx₀).hom
     (fundamentalGroupInterToRight U V x₀ hx₀).hom
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom
+    (fundamentalGroupToAmbient U x₀ hx₀.1).hom
+    (fundamentalGroupToAmbient V x₀ hx₀.2).hom
     (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀)
 
 theorem ker_fundamentalGroupLeftToAmbient_eq_normalClosure_singleton
@@ -170,10 +171,10 @@ theorem ker_fundamentalGroupLeftToAmbient_eq_normalClosure_singleton
     [PathConnectedSpace (↑(U ∩ V))]
     (z : FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀))
     (hz : ∀ a, a ∈ Subgroup.zpowers z) :
-    MonoidHom.ker (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom =
+    MonoidHom.ker (fundamentalGroupToAmbient U x₀ hx₀.1).hom =
       Subgroup.normalClosure
         ({(fundamentalGroupInterToLeft U V x₀ hx₀).hom z} :
-          Set (FundamentalGroup U (leftBasepoint U x₀ hx₀.1))) := by
+          Set (FundamentalGroup U (subsetBasepoint U x₀ hx₀.1))) := by
   rw [ker_fundamentalGroupLeftToAmbient_eq_normalClosure_range
     U V hU hV hcover x₀ hx₀]
   exact normalClosure_range_eq_normalClosure_singleton_of_zpowers
@@ -457,13 +458,6 @@ noncomputable def puncturedCellInteriorHomeomorphBoundaryRadius (n : ℕ) :
   continuous_toFun := continuous_puncturedCellInteriorToBoundaryRadius n
   continuous_invFun := continuous_boundaryRadiusToPuncturedCellInterior n
 
-noncomputable def prodHomotopyEquivLeftOfContractible
-    (A B : Type*) [TopologicalSpace A] [TopologicalSpace B] [ContractibleSpace B] :
-    A × B ≃ₕ A :=
-  ((ContinuousMap.HomotopyEquiv.refl A).prodCongr
-      (ContractibleSpace.hequiv_unit B).some).trans
-    (Homeomorph.prodUnique A Unit).toHomotopyEquiv
-
 noncomputable def puncturedCellInteriorTwoHomotopyEquivCircle :
     PuncturedCellInterior 2 ≃ₕ Circle := by
   let _ : ContractibleSpace cellRadiusInterval :=
@@ -650,19 +644,6 @@ noncomputable def attachedCellOverlapHomeomorphPuncturedCellInterior
     exact continuous_subtype_val.comp
       ((attachedCellInnerHomeomorphCellInterior e hboundary).symm.continuous.comp
         continuous_subtype_val)
-
-theorem pathConnectedSpace_of_homotopyEquiv
-    {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
-    [PathConnectedSpace A] (e : A ≃ₕ B) : PathConnectedSpace B := by
-  constructor
-  · exact ⟨e (Classical.choice (inferInstance : Nonempty A))⟩
-  · intro y₀ y₁
-    obtain ⟨H⟩ := e.right_inv
-    have h₀ : Joined y₀ (e (e.symm y₀)) := ⟨(H.evalAt y₀).symm⟩
-    have hmid : Joined (e (e.symm y₀)) (e (e.symm y₁)) :=
-      (PathConnectedSpace.joined (e.symm y₀) (e.symm y₁)).map e.continuous
-    have h₁ : Joined (e (e.symm y₁)) y₁ := ⟨H.evalAt y₁⟩
-    exact h₀.trans (hmid.trans h₁)
 
 noncomputable def attachedCellOverlapTwoHomotopyEquivCircle
     {Y : Type*} [TopologicalSpace Y] {X D : Set Y}
@@ -1073,7 +1054,7 @@ noncomputable def attachedTwoCellKernelGeneratorLoop
     (x₀ : AttachedCellUnion X D)
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     basedCircleLoop
-      (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) :=
+      (VanKampen.subsetBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1) :=
   fundamentalGroupBasedCircleRepresentative
     ((VanKampen.fundamentalGroupInterToLeft
       (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀).hom
@@ -1161,7 +1142,7 @@ theorem attachedTwoCellGeometricGeneratorLoop_mk_heq
         (VanKampen.overlapBasepoint
           (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀) z).toPath := by
     rw [hcircle, Path.Homotopic.Quotient.mk_map,
-      fundamentalGroupPathRepresentative_mk] <;> rfl
+      fundamentalGroupPathRepresentative_mk]; rfl
   have hbase := VanKampen.interToLeft_overlapBasepoint
     (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀
   have htransport :
@@ -1334,7 +1315,7 @@ theorem ker_fundamentalGroup_attachedCellOuterToUnion_eq_normalClosure
     (x₀ : AttachedCellUnion X D)
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     MonoidHom.ker
-        (VanKampen.fundamentalGroupLeftToAmbient
+        (VanKampen.fundamentalGroupToAmbient
           (attachedCellOuter (X := X) e) x₀ hx₀.1).hom =
       Subgroup.normalClosure
         ({(VanKampen.fundamentalGroupInterToLeft
@@ -1343,7 +1324,7 @@ theorem ker_fundamentalGroup_attachedCellOuterToUnion_eq_normalClosure
               (VanKampen.overlapBasepoint
                 (attachedCellOuter (X := X) e) (attachedCellInner X D) x₀ hx₀))} :
           Set (FundamentalGroup (attachedCellOuter (X := X) e)
-            (VanKampen.leftBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1))) := by
+            (VanKampen.subsetBasepoint (attachedCellOuter (X := X) e) x₀ hx₀.1))) := by
   let _ : PathConnectedSpace ↑(attachedCellOuter (X := X) e) :=
     pathConnectedSpace_attachedCellOuter e hX hD hboundary
   let _ : ContractibleSpace (attachedCellInner X D) :=
@@ -1371,7 +1352,7 @@ theorem surjective_fundamentalGroup_attachedCellOuterToUnion
     (x₀ : AttachedCellUnion X D)
     (hx₀ : x₀ ∈ attachedCellOuter (X := X) e ∩ attachedCellInner X D) :
     Function.Surjective
-      (VanKampen.fundamentalGroupLeftToAmbient
+      (VanKampen.fundamentalGroupToAmbient
         (attachedCellOuter (X := X) e) x₀ hx₀.1).hom := by
   let _ : PathConnectedSpace ↑(attachedCellOuter (X := X) e) :=
     pathConnectedSpace_attachedCellOuter e hX hD hboundary

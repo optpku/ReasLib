@@ -38,12 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] in
-lemma pointwiseTensorCurv_eq_covGradRoughLapCurv_covariantTensor
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    pointwiseTensorCurv (I := I) (M := M) g s S =
-      covGradRoughLapCurvCovariantTensor (I := I) (M := M) g s S := rfl
-
-omit [CompactSpace M] in
 lemma tensor0S_curry_pointwiseTensorCurv_eq_genuine_add_obstruction
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     (x : M) (w : TangentSpace I x) :
@@ -61,7 +55,6 @@ lemma tensor0S_curry_pointwiseTensorCurv_eq_genuine_add_obstruction
               (fun y : M => S.toSection y) x)
             (unitZeroSec (I := I) (M := M) x) -
           covGradRoughLapMovingFrameResidualCovariantTensor (I := I) (M := M) g s S x w) := by
-  rw [pointwiseTensorCurv_eq_covGradRoughLapCurv_covariantTensor (I := I) (M := M) g s S]
   rw [covGradRoughLapCurv_curry_eq_discrepancy_add_curv_sub_residual_covariantTensor
     (I := I) (M := M) g s S x w]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from

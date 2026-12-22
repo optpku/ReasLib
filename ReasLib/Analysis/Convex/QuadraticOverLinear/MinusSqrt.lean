@@ -227,7 +227,7 @@ private lemma segment_basepoint_coords
     · change (1 - t) * (x 0 + 1) + t * x 0 = x 0 + (1 - t)
       ring
     · have htail : Matrix.vecHead (Matrix.vecTail x) = x 1 := rfl
-      simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, htail]
+      simp [smul_eq_mul, htail]
       ring
 
 private lemma closure_eq_zero_on_axis
@@ -348,7 +348,7 @@ private lemma closure_eq_top_outside_quadrant
   have htopLim :
       Filter.Tendsto (fun _ : ℝ => (⊤ : EReal))
         (nhdsWithin (1 : ℝ) (Set.Iio (1 : ℝ))) (nhds (⊤ : EReal)) := by
-    simpa using tendsto_const_nhds
+    simp
   -- The closure-limit theorem and the eventual-`⊤` rewrite identify the boundary value as `+∞`.
   exact tendsto_nhds_unique (hlim.congr' hEventuallyEq) htopLim
 
@@ -394,7 +394,7 @@ private lemma closure_eq_top_on_verticalAxis
       simpa [quadrant] using hpos
     -- On the vertical-axis segment the second coordinate stays fixed and positive.
     rw [hVertical]
-    simp [openQuadrantExtension, hVerticalMem, interiorValue, hx.1, ht, hpos.1, hx.2]
+    simp [openQuadrantExtension, hVerticalMem, interiorValue, hx.1]
   -- The reciprocal quadratic-over-linear term diverges to `+∞` along this segment.
   exact tendsto_nhds_unique (hlim.congr' hEventuallyEq) hverticalLim
 
@@ -422,9 +422,9 @@ private lemma closure_eq_primal :
       have hxNeZero : x ≠ 0 := by
         intro hxZero
         rcases hneg with hx0 | hx1
-        · have : (0 : ℝ) < 0 := by simpa [hxZero] using hx0
+        · have : (0 : ℝ) < 0 := by simp [hxZero] at hx0
           linarith
-        · have : (0 : ℝ) < 0 := by simpa [hxZero] using hx1
+        · have : (0 : ℝ) < 0 := by simp [hxZero] at hx1
           linarith
       have hnotBranch : ¬ (0 < x 0 ∧ 0 ≤ x 1) := by
         intro hbranch
@@ -437,7 +437,7 @@ private lemma closure_eq_primal :
       · rw [closure_eq_top_on_verticalAxis hvert]
         have hxNeZero : x ≠ 0 := by
           intro hxZero
-          have : x 1 = 0 := by simpa [hxZero]
+          have : x 1 = 0 := by simp [hxZero]
           linarith
         have hnotBranch : ¬ (0 < x 0 ∧ 0 ≤ x 1) := by
           intro hbranch

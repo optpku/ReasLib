@@ -110,7 +110,7 @@ set_option quotPrecheck false in
 scoped[UniformizerRoot] notation3:max "root[" π "^(1/" n ")]" =>
   DVR.UniformizerRoot.root π n
 
-open scoped UniformizerRoot
+open scoped _root_.DVR.UniformizerRoot
 
 section DVR
 

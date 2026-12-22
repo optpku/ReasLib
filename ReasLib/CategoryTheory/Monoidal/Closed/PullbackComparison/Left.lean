@@ -114,13 +114,15 @@ noncomputable abbrev comparisonApp
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-private theorem comparisonApp_natural_source_aux
+/-- 08I3: Contravariant source naturality of the left-ordered comparison. -/
+@[reassoc, stacks 08I3 "left-ordered pullback internal-Hom source naturality"]
+theorem comparison_natural_source
     (H : MonoidalClosed C) (H' : MonoidalClosed D)
     (F : C ⥤ D) (T : TensorComparison F)
     {X₁ X₂ : C} (f : X₂ ⟶ X₁) (Y : C) :
-    F.map ((preOf H f).app Y) ≫ comparisonApp H H' F T X₂ Y =
+    F.map ((MonoidalClosed.preOf H f).app Y) ≫ comparisonApp H H' F T X₂ Y =
       comparisonApp H H' F T X₁ Y ≫
-        (preOf H' (F.map f)).app (F.obj Y) := by
+        (MonoidalClosed.preOf H' (F.map f)).app (F.obj Y) := by
   change F.map ((preOf H f).app Y) ≫ comparisonOf H H' F T X₂ Y =
     comparisonOf H H' F T X₁ Y ≫
       (preOf H' (F.map f)).app (F.obj Y)
@@ -170,13 +172,15 @@ private theorem comparisonApp_natural_source_aux
 
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
-private theorem comparisonApp_natural_target_aux
+/-- 08I3: Covariant target naturality of the left-ordered comparison. -/
+@[reassoc, stacks 08I3 "left-ordered pullback internal-Hom target naturality"]
+theorem comparison_natural_target
     (H : MonoidalClosed C) (H' : MonoidalClosed D)
     (F : C ⥤ D) (T : TensorComparison F)
     (X : C) {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) :
-    F.map ((ihomOf H X).map f) ≫ comparisonApp H H' F T X Y₂ =
+    F.map ((MonoidalClosed.ihomOf H X).map f) ≫ comparisonApp H H' F T X Y₂ =
       comparisonApp H H' F T X Y₁ ≫
-        (ihomOf H' (F.obj X)).map (F.map f) := by
+        (MonoidalClosed.ihomOf H' (F.obj X)).map (F.map f) := by
   change F.map ((ihomOf H X).map f) ≫ comparisonOf H H' F T X Y₂ =
     comparisonOf H H' F T X Y₁ ≫
       (ihomOf H' (F.obj X)).map (F.map f)
@@ -229,9 +233,9 @@ theorem comparisonApp_naturality
     comparisonApp H H' F T X₁.unop Y₁ ≫
       ((preOf H' (F.map fX.unop)).app (F.obj Y₁) ≫
         (ihomOf H' (F.obj X₂.unop)).map (F.map fY))
-  rw [comparisonApp_natural_target_aux]
+  rw [comparison_natural_target]
   let post := (ihomOf H' (F.obj X₂.unop)).map (F.map fY)
-  have hs := comparisonApp_natural_source_aux H H' F T fX.unop Y₁
+  have hs := comparison_natural_source H H' F T fX.unop Y₁
   calc
     _ = (F.map ((preOf H fX.unop).app Y₁) ≫
           comparisonApp H H' F T X₂.unop Y₁) ≫ post :=
@@ -372,56 +376,6 @@ theorem comparison_id (H : MonoidalClosed C) :
   change 𝟙 _ ≫ (adjunctionOf H X.unop).counit.app Y =
     ((adjunctionOf H X.unop).homEquiv _ Y).symm (𝟙 _)
   rw [Category.id_comp, Adjunction.homEquiv_symm_id]
-
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-/-- 08I3: Contravariant source naturality of the left-ordered comparison. -/
-@[reassoc, stacks 08I3 "left-ordered pullback internal-Hom source naturality"]
-theorem comparison_natural_source
-    (H : MonoidalClosed C) (H' : MonoidalClosed D)
-    (F : C ⥤ D) (T : TensorComparison F)
-    {X₁ X₂ : C} (f : X₂ ⟶ X₁) (Y : C) :
-    F.map ((MonoidalClosed.preOf H f).app Y) ≫ comparisonApp H H' F T X₂ Y =
-      comparisonApp H H' F T X₁ Y ≫
-        (MonoidalClosed.preOf H' (F.map f)).app (F.obj Y) := by
-  have h := comparisonApp_naturality H H' F T
-    (P := (Opposite.op X₁, Y)) (Q := (Opposite.op X₂, Y)) (f.op, 𝟙 Y)
-  dsimp [sourceFunctor, targetFunctor, Bifunctor.sourceFunctor,
-    Bifunctor.targetFunctor, Bifunctor.internalHomFunctor, Functor.uncurry,
-    Functor.prod] at h ⊢
-  simpa only [Functor.map_id, NatTrans.id_app, preOf_id_app, Category.id_comp,
-    Category.comp_id] using h
-
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
-/-- 08I3: Covariant target naturality of the left-ordered comparison. -/
-@[reassoc, stacks 08I3 "left-ordered pullback internal-Hom target naturality"]
-theorem comparison_natural_target
-    (H : MonoidalClosed C) (H' : MonoidalClosed D)
-    (F : C ⥤ D) (T : TensorComparison F)
-    (X : C) {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) :
-    F.map ((MonoidalClosed.ihomOf H X).map f) ≫ comparisonApp H H' F T X Y₂ =
-      comparisonApp H H' F T X Y₁ ≫
-        (MonoidalClosed.ihomOf H' (F.obj X)).map (F.map f) := by
-  have hsource :
-      (sourceFunctor H F).map
-          (((𝟙 (Opposite.op X), f)) :
-            (Opposite.op X, Y₁) ⟶ (Opposite.op X, Y₂)) =
-        F.map ((ihomOf H X).map f) := by
-    change F.map (internalHomMapOf H (𝟙 X) f) = _
-    rw [internalHomMapOf_post]
-  have htarget :
-      (targetFunctor H' F).map
-          (((𝟙 (Opposite.op X), f)) :
-            (Opposite.op X, Y₁) ⟶ (Opposite.op X, Y₂)) =
-        (ihomOf H' (F.obj X)).map (F.map f) := by
-    change internalHomMapOf H' (F.map (𝟙 X)) (F.map f) = _
-    rw [F.map_id, internalHomMapOf_post]
-  have h := comparisonApp_naturality H H' F T
-    (P := (Opposite.op X, Y₁)) (Q := (Opposite.op X, Y₂))
-    (𝟙 (Opposite.op X), f)
-  rw [hsource, htarget] at h
-  exact h
 
 end Left
 

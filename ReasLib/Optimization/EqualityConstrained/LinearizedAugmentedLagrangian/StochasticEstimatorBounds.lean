@@ -12,6 +12,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 import ReasLib.Data.Finset.BlockPrefixes
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
+import all ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
@@ -478,17 +479,6 @@ private lemma indepFun_preBatchState_freshBatch
   exact Filter.Eventually.of_forall fun ω ↦
     congrFun (preBatchStateFactor_comp_pastSampleTuple run k) ω
 
-/-- Subtracting a constant inside a positive-size batch
-average is the same as subtracting it from the average. -/
-private lemma batchAverage_sub
-    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
-    (a : EuclideanSpace ℝ (Fin n)) :
-    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
-      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
-  have hbatch : (batch : ℝ) ≠ 0 := by positivity
-  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
-
 /-- The mean square of the unprojected SPIDER estimation error. -/
 private noncomputable def rawGradientErrorMeanSquare
     (run : Trajectory (coeff := coeff) h oracle P x₀ multiplier₀ params Q B b) (k : ℕ) : ℝ :=
@@ -647,7 +637,7 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
       simp only [φ, state, freshBatch, preBatchState, hx, ite_eq_left,
         h.objectiveGradientExtension_eq hx]
       rw [SPIDER.rawEstimate_of_refresh oracle run.point run.sample Q B b k ω hrefresh,
-        batchAverage_sub]
+        SPIDER.batchAverage_sub]
     have hintegrable : Integrable (fun ω ↦
         ‖SPIDER.rawEstimate oracle run.point run.sample Q B b k ω -
           gradient f (run.point k ω)‖ ^ 2) P :=
@@ -842,7 +832,7 @@ private lemma rawGradientErrorMeanSquare_refreshOrUpdate
       rw [← hkPredSucc,
         SPIDER.rawEstimate_of_update oracle run.point run.sample Q B b (k - 1) ω
           hnonrefreshPred,
-        batchAverage_sub]
+        SPIDER.batchAverage_sub]
       simp only [hkPredSucc]
       apply congrArg (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ 2)
       module

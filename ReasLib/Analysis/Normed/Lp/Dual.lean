@@ -20,6 +20,7 @@ public import Mathlib.Tactic.GCongr
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
+import ReasLib.Data.Real.Sign
 
 /-!
 # Dual norms of finite ℓᵖ spaces
@@ -56,23 +57,6 @@ def lpPairingDual (p : ENNReal) (y : ι → ℝ) : Module.Dual ℝ (WithLp p (ι
 @[simp] theorem lpPairingDual_apply (y : ι → ℝ) (x : WithLp p (ι → ℝ)) :
     lpPairingDual p y x = dotProduct (ofLp x) y :=
   rfl
-
-/-- Multiplying a real number by its sign recovers its absolute
-value. -/
-private theorem real_sign_mul_eq_abs (t : ℝ) : Real.sign t * t = |t| := by
-  -- Split by the sign of `t` and rewrite the absolute value in each branch.
-  rcases lt_trichotomy t 0 with hneg | rfl | hpos
-  · simp [Real.sign_of_neg hneg, abs_of_neg hneg]
-  · simp
-  · simp [Real.sign_of_pos hpos, abs_of_pos hpos]
-
-/-- Every real sign has absolute value at most `1`. -/
-private theorem abs_sign_le_one (t : ℝ) : |Real.sign t| ≤ 1 := by
-  -- The sign function only takes the values `-1`, `0`, and `1`.
-  rcases lt_trichotomy t 0 with hneg | rfl | hpos
-  · simp [Real.sign_of_neg hneg]
-  · simp
-  · simp [Real.sign_of_pos hpos]
 
 /-- For a finite index type, a maximizing coordinate realizes the supremum of coordinate norms. -/
 theorem finite_sup_nnnorm_eq_of_maximizer
@@ -222,7 +206,7 @@ private theorem coordinateSignVector_norm_le_one (y : ι → ℝ) :
   have hnn : ‖toLp (⊤ : ENNReal) (fun i : ι ↦ Real.sign (y i))‖₊ ≤ (1 : NNReal) := by
     rw [PiLp.nnnorm_toLp, Pi.nnnorm_def]
     refine Finset.sup_le fun i hi ↦ ?_
-    exact_mod_cast abs_sign_le_one (y i)
+    exact_mod_cast Real.abs_sign_le_one (y i)
   exact_mod_cast hnn
 
 /-- In the `(∞, 1)` endpoint case, the coordinate pairing functional
@@ -270,7 +254,7 @@ private theorem dualNorm_lpPairingDual_top_eq_l1 (y : ι → ℝ) :
         rw [dotProduct]
         refine Finset.sum_congr rfl ?_
         intro i hi
-        exact real_sign_mul_eq_abs (y i)
+        exact real_sign_mul_self_eq_abs (y i)
       _ = ∑ i, |y i| := abs_of_nonneg hsum_nonneg
       _ = ‖toLp (1 : ENNReal) y‖ := by
         symm
@@ -342,7 +326,7 @@ private theorem dualNorm_lpPairingDual_eq_conjExponentLp_of_one_lt_toReal
               simp [x, abs_mul]
             _ ≤ 1 * (g i : ℝ) := by
               gcongr
-              exact abs_sign_le_one (y i)
+              exact Real.abs_sign_le_one (y i)
             _ = (g i : ℝ) := by
               ring
         exact Real.rpow_le_rpow (abs_nonneg _) hxle hpPos.le
@@ -387,7 +371,7 @@ private theorem dualNorm_lpPairingDual_eq_conjExponentLp_of_one_lt_toReal
         Real.sign (y i) * (g i : ℝ) * y i = (g i : ℝ) * (Real.sign (y i) * y i) := by
           ring
         _ = (g i : ℝ) * |y i| := by
-          rw [real_sign_mul_eq_abs]
+          rw [real_sign_mul_self_eq_abs]
     have hvalue : ‖T (toLp p x)‖ = ‖toLp (ENNReal.conjExponent p) y‖ := by
       have hsum_nonneg : 0 ≤ ∑ i, (g i : ℝ) * |y i| := by
         refine Finset.sum_nonneg fun i hi ↦ ?_
@@ -469,12 +453,11 @@ theorem unit_lp_pairing_sSup_eq_conjugate_lp_norm
     sSup ((fun x : ι → ℝ ↦ dotProduct x y) '' {x | ‖toLp p x‖ ≤ 1}) =
       ‖toLp q y‖ := by
   -- Local instance justification (proof-local temporary data): the explicit hpq supplies PiLp's required Fact (1 ≤ p) at this compatibility boundary; adding an instance binder would change the original public API.
-  letI : Fact (1 ≤ p) := ENNReal.HolderConjugate.factOneLeLeft hpq
+  let : Fact (1 ≤ p) := ENNReal.HolderConjugate.factOneLeLeft hpq
   rw [← (@ENNReal.HolderConjugate.conjExponent_eq p q hpq)]
   exact unit_lp_pairing_sSup_eq_conjExponent_lp_norm y
 
 end
-
 
 section
 
@@ -487,10 +470,10 @@ theorem support_function_lp_unit_ball_eq_conjugate_lp_norm
       (‖toLp q y‖ : EReal) := by
   let hp : 1 ≤ p := by
     -- Local instance justification (proof-local temporary data): the explicit HolderConjugate proof supplies the canonical relation required by the existing exponent API.
-    letI : ENNReal.HolderConjugate p q := hpq
+    let : ENNReal.HolderConjugate p q := hpq
     simpa using ENNReal.HolderConjugate.one_le p q
   -- Local instance justification (proof-local temporary data): the explicit HolderConjugate hypothesis yields the Fact required by the existing lp norm API.
-  letI : Fact (1 ≤ p) := ⟨hp⟩
+  let : Fact (1 ≤ p) := ⟨hp⟩
   rw [SupportFunction.support_function_apply]
   let S : Set (Fin n → ℝ) := {x : Fin n → ℝ | ‖toLp p x‖ ≤ 1}
   rw [show ({x : Fin n → ℝ | ‖toLp p x‖ ≤ 1} : Set (Fin n → ℝ)) = S by rfl]
@@ -503,7 +486,7 @@ theorem support_function_lp_unit_ball_eq_conjugate_lp_norm
   let T : Set ℝ := (fun x : Fin n → ℝ ↦ dotProduct x y) '' S
   have hq : ENNReal.conjExponent p = q := by
     -- Local instance justification (proof-local temporary data): the explicit HolderConjugate proof supplies the canonical relation required by the existing exponent API.
-    letI : ENNReal.HolderConjugate p q := hpq
+    let : ENNReal.HolderConjugate p q := hpq
     exact ENNReal.HolderConjugate.conjExponent_eq
   have hS_nonempty : S.Nonempty := by
     refine ⟨0, ?_⟩
@@ -537,7 +520,7 @@ theorem support_function_lp_unit_ball_eq_conjugate_lp_norm
       exact ⟨⟨x, hx⟩, rfl⟩
   rcases hS_nonempty with ⟨x0, hx0⟩
   -- Local instance justification (proof-local temporary data): compact supremum transport requires the nonempty subtype witness constructed above.
-  letI : Nonempty S := ⟨⟨x0, hx0⟩⟩
+  let : Nonempty S := ⟨⟨x0, hx0⟩⟩
   have hsup_coe_top :
       (⨆ x : S, ((f x : ℝ) : WithTop ℝ)) = ((⨆ x : S, f x : ℝ) : WithTop ℝ) := by
     symm
@@ -564,15 +547,12 @@ theorem support_function_lp_unit_ball_eq_conjugate_lp_norm
           exact_mod_cast unit_lp_pairing_sSup_eq_conjExponent_lp_norm (p := p) y
     _ = (‖toLp q y‖ : EReal) := by rw [hq]
 
-
 end
-
 
 section
 variable {ι : Type*} [Fintype ι]
 -- Local declaration justification (source-local notation): this endpoint theorem uses the finite-coordinate `WithLp 1` abbreviation in its binders.
 local notation "E" => WithLp 1 (ι → ℝ)
-
 
 /-- the `(∞, 1)` pairing functional has operator norm equal to the
 `ℓ₁` norm of its coefficient vector. -/
@@ -580,7 +560,7 @@ lemma lpPairingDual_top_norm_eq_l1 (x : E) :
     ‖LinearMap.toContinuousLinearMap (lpPairingDual (⊤ : ENNReal) (ofLp x))‖ = ‖x‖ := by
   -- Specialize the canonical conjugate-exponent dual-norm formula to `p = ∞`.
   -- Local instance justification (proof-local temporary data): the endpoint conjugate-exponent calculation needs the canonical `1 ≤ ⊤` fact only inside this proof.
-  letI : Fact (1 ≤ (⊤ : ENNReal)) := ⟨by simp⟩
+  let : Fact (1 ≤ (⊤ : ENNReal)) := ⟨by simp⟩
   have htop : ENNReal.conjExponent (⊤ : ENNReal) = 1 := by
     simp [ENNReal.conjExponent]
   have hconj : ‖toLp (ENNReal.conjExponent (⊤ : ENNReal)) (ofLp x)‖ = ‖x‖ := by
@@ -588,7 +568,6 @@ lemma lpPairingDual_top_norm_eq_l1 (x : E) :
   rw [← dualNorm_eq_toContinuousLinearMap_norm]
   exact (dualNorm_lpPairingDual_eq_conjExponent_lp_norm
       (p := (⊤ : ENNReal)) (y := ofLp x)).trans hconj
-
 
 /-- if a coefficient vector pairs with every `ℓ∞` vector by at most
 its `ℓ∞` norm, then its `ℓ₁` norm is at most `1`. -/
@@ -612,7 +591,6 @@ lemma l1Norm_le_one_of_dot_le_linf (x : WithLp 1 (ι → ℝ))
   -- Read the operator-norm bound back as an `ℓ₁` bound.
   rw [lpPairingDual_top_norm_eq_l1] at hop
   exact hop
-
 
 end
 

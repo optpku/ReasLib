@@ -22,7 +22,7 @@ theorem IsDrawing.exists_homeomorph_polygonal_edges_dist_lt_const
   obtain ⟨n, hn, hdiam⟩ := h.exists_subdivisionDrawing_diam_lt (show 0 < ε / 8 by positivity)
   let f := subdivisionDrawing G drawing n
   let H := curveGraph f V(G)
-  let _ : H.Finite := finite_curveGraph f (finite_vertexSet (G := G))
+  let _ : H.Finite := finite_curveGraph f (Finite.finite_vertexSet (G := G))
   have hH : IsDrawing H f := h.subdivision n
   have hpoint : pointSet H f = pointSet G drawing := pointSet_subdivisionDrawing hn
   obtain ⟨e, hpoly, hfixV, hfixU, hdist⟩ := hH.exists_homeomorph_polygonal_edges_of_diam_lt hε

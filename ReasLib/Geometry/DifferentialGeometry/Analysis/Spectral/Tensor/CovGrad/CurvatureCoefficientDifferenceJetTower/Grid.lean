@@ -9,7 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.Fibe
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.JetIntegral
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.UniformBound
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.UniformBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Data.Fin.Tuple.NatAntidiagonal
@@ -275,74 +275,6 @@ theorem curvDiffGrid_integral_ballUniform_window
                 ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤ K i := by
   exact DifferentialGeometry.Integral.Connection.grid_integral_ballUniform g₀ a ha_super hR le_rfl
 
-def tGridCount (j : ℕ) : ℝ :=
-  ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ)
-
-lemma tGridCount_nonneg (j : ℕ) : 0 ≤ tGridCount j :=
-  Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
-
-lemma antidiagonalTupleGrid_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j k : ℕ) :
-    Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k ≤
-      (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) := by
-  classical
-  have hpair : ∀ n ∈ Finset.range (j + 1), ∀ e ∈ Finset.Nat.antidiagonalTuple n j,
-      ∀ n' ∈ Finset.range (k + 1), ∀ e' ∈ Finset.Nat.antidiagonalTuple n' k,
-      (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) ≤
-        Combinatorics.antidiagonalTupleGrid b (j + k) := by
-    intro n hn e he n' hn' e' he'
-    have happend : (∏ m : Fin n, b (e m)) * (∏ m : Fin n', b (e' m)) =
-        ∏ m : Fin (n + n'), b (Fin.append e e' m) := by
-      rw [Fin.prod_univ_add]
-      congr 1
-      · exact Finset.prod_congr rfl (fun m _ => by rw [Fin.append_left])
-      · exact Finset.prod_congr rfl (fun m _ => by rw [Fin.append_right])
-    rw [happend]
-    have hmem : Fin.append e e' ∈ Finset.Nat.antidiagonalTuple (n + n') (j + k) := by
-      rw [Finset.Nat.mem_antidiagonalTuple] at he he' ⊢
-      rw [Fin.sum_univ_add]
-      have h1 : (∑ m : Fin n, Fin.append e e' (Fin.castAdd n' m)) = j := by
-        rw [← he]
-        exact Finset.sum_congr rfl (fun m _ => by rw [Fin.append_left])
-      have h2 : (∑ m : Fin n', Fin.append e e' (Fin.natAdd n m)) = k := by
-        rw [← he']
-        exact Finset.sum_congr rfl (fun m _ => by rw [Fin.append_right])
-      rw [h1, h2]
-    have hnn' : n + n' < j + k + 1 := by
-      rw [Finset.mem_range] at hn hn'
-      omega
-    exact DifferentialGeometry.Combinatorics.prodTerm_le_antidiagonalTupleGrid b hb (j + k) (n + n') hnn' _ hmem
-  calc Combinatorics.antidiagonalTupleGrid b j * Combinatorics.antidiagonalTupleGrid b k
-      = ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          ((∏ m : Fin n, b (e m)) * Combinatorics.antidiagonalTupleGrid b k) := by
-        rw [Combinatorics.antidiagonalTupleGrid, Finset.sum_mul]
-        exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_mul])
-    _ ≤ ∑ n ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n j,
-          (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) := by
-        refine Finset.sum_le_sum (fun n hn => Finset.sum_le_sum (fun e he => ?_))
-        calc (∏ m : Fin n, b (e m)) * Combinatorics.antidiagonalTupleGrid b k
-            = ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
-                ((∏ m : Fin n, b (e m)) * ∏ m : Fin n', b (e' m)) := by
-              rw [Combinatorics.antidiagonalTupleGrid, Finset.mul_sum]
-              exact Finset.sum_congr rfl (fun n' _ => by rw [Finset.mul_sum])
-          _ ≤ ∑ n' ∈ Finset.range (k + 1), ∑ e' ∈ Finset.Nat.antidiagonalTuple n' k,
-                Combinatorics.antidiagonalTupleGrid b (j + k) := by
-              refine Finset.sum_le_sum (fun n' hn' => Finset.sum_le_sum (fun e' he' => ?_))
-              exact hpair n hn e he n' hn' e' he'
-          _ = tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k) := by
-              rw [tGridCount, Finset.sum_mul]
-              exact Finset.sum_congr rfl (fun n' _ => by
-                rw [Finset.sum_const, nsmul_eq_mul])
-    _ = ∑ n ∈ Finset.range (j + 1), ((Finset.Nat.antidiagonalTuple n j).card : ℝ) *
-          (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) := by
-        exact Finset.sum_congr rfl (fun n _ => by rw [Finset.sum_const, nsmul_eq_mul])
-    _ = (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) := by
-        rw [show (tGridCount j * tGridCount k) * Combinatorics.antidiagonalTupleGrid b (j + k) =
-            tGridCount j * (tGridCount k * Combinatorics.antidiagonalTupleGrid b (j + k)) from by
-          ring]
-        rw [show tGridCount j = ∑ n ∈ Finset.range (j + 1),
-            ((Finset.Nat.antidiagonalTuple n j).card : ℝ) from rfl]
-        rw [Finset.sum_mul]
-
 def tWindow (b : ℕ → ℝ) (i : ℕ) : ℝ :=
   ∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k
 
@@ -367,10 +299,10 @@ lemma one_le_tWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (i : ℕ) : 1 ≤
   exact antidiagonalTupleGrid_le_tWindow b hb (by omega)
 
 def tWindowMulConst (j l : ℕ) : ℝ :=
-  ∑ k ∈ Finset.range (j + 3), tGridCount k * tGridCount l
+  ∑ k ∈ Finset.range (j + 3), Combinatorics.antidiagonalTupleGridCount k * Combinatorics.antidiagonalTupleGridCount l
 
 lemma tWindowMulConst_nonneg (j l : ℕ) : 0 ≤ tWindowMulConst j l :=
-  Finset.sum_nonneg (fun k _ => mul_nonneg (tGridCount_nonneg k) (tGridCount_nonneg l))
+  Finset.sum_nonneg (fun k _ => mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg k) (Combinatorics.antidiagonalTupleGridCount_nonneg l))
 
 lemma tWindow_mul_antidiagonalTupleGrid_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j l : ℕ) :
     tWindow b j * Combinatorics.antidiagonalTupleGrid b l ≤
@@ -379,11 +311,11 @@ lemma tWindow_mul_antidiagonalTupleGrid_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
       = ∑ k ∈ Finset.range (j + 3),
           Combinatorics.antidiagonalTupleGrid b k * Combinatorics.antidiagonalTupleGrid b l := by
         rw [tWindow, Finset.sum_mul]
-    _ ≤ ∑ k ∈ Finset.range (j + 3), (tGridCount k * tGridCount l) * tWindow b (j + l) := by
+    _ ≤ ∑ k ∈ Finset.range (j + 3), (Combinatorics.antidiagonalTupleGridCount k * Combinatorics.antidiagonalTupleGridCount l) * tWindow b (j + l) := by
         refine Finset.sum_le_sum (fun k hk => ?_)
-        refine le_trans (antidiagonalTupleGrid_mul_le b hb k l) ?_
+        refine le_trans (Combinatorics.antidiagonalTupleGrid_mul_le b hb k l) ?_
         refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (tGridCount_nonneg k) (tGridCount_nonneg l))
+          (mul_nonneg (Combinatorics.antidiagonalTupleGridCount_nonneg k) (Combinatorics.antidiagonalTupleGridCount_nonneg l))
         refine antidiagonalTupleGrid_le_tWindow b hb ?_
         rw [Finset.mem_range] at hk
         omega
@@ -415,20 +347,6 @@ lemma antidiagonalTupleGrid_eq_doubleSum (g₀ : SmoothRiemannianMetric I M)
           ∏ m : Fin n,
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) := rfl
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem exists_backgroundJet_riemannianFiberNormSq_bound (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (S : SmoothCcTensor g₀ r s) :
-    ∃ c : ℕ → ℝ, (∀ i, 0 ≤ c i) ∧ ∀ (i : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i S).toSection x) ≤ c i := by
-  have h : ∀ i : ℕ, ∃ c : ℝ, 0 ≤ c ∧ ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i S).toSection x) ≤ c := fun i =>
-    exists_bound_riemannianFiberNormSq_smoothCcTensor (I := I) (M := M) g₀ r (s + i)
-      (iteratedCovGrad (I := I) g₀ r s i S)
-  choose c hc0 hcb using h
-  exact ⟨c, hc0, hcb⟩
 
 end CurvatureCoefficientDifferenceJetTower
 

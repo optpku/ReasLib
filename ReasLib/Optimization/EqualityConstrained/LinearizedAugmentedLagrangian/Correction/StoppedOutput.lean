@@ -51,7 +51,7 @@ variable {params : Parameters h x₀ multiplier₀}
 
 namespace StoppedAttemptAnalysis
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 variable {Q B b : ℕ+} {confidence : ℝ} {K : ℕ}
 variable {X : Set (EuclideanSpace ℝ (Fin n))}

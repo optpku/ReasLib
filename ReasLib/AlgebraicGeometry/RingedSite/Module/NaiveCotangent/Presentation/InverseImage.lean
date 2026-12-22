@@ -41,16 +41,10 @@ variable [HasWeakSheafify K CommRingCat.{u}]
 variable [∀ P : Cᵒᵖ ⥤ CommRingCat.{u}, F.op.HasLeftKanExtension P]
 variable {O₁ O₂ : Sheaf J CommRingCat.{u}}
 
-/-- The inverse-image morphism of commutative ring sheaves. -/
-abbrev inverseImageMap (f : O₁ ⟶ O₂) :
-    (ringPullback (J := J) (K := K) F).obj O₁ ⟶
-      (ringPullback (J := J) (K := K) F).obj O₂ :=
-  (ringPullback (J := J) (K := K) F).map f
-
 /-- The pulled-back ring map, bundled as an algebra object over the pulled-back source. -/
 abbrev inverseImageUnder (f : O₁ ⟶ O₂) :
     Under ((ringPullback (J := J) (K := K) F).obj O₁) :=
-  Under.mk (inverseImageMap (J := J) (K := K) F f)
+  Under.mk (ringPullbackMap (J := J) (K := K) F f)
 
 namespace Presentation
 namespace InverseImage

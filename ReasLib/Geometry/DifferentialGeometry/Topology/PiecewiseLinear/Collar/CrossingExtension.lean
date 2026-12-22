@@ -19,8 +19,8 @@ theorem exists_filling_boundary_exterior_collar_preserving_corners
     (hR : IsCombinatorialManifoldWithBoundary 3 R) (hRP : R.space ⊆ interior P)
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))} {X Y O : Set (EuclideanSpace ℝ (Fin 3))}
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
+    (hends : ∀ k, ∀ p ∈ Set.symmetricUnitSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
     (hfirst : ∀ k, f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
       C k ∩ frontier X)
     (hsecond : ∀ k, f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) =

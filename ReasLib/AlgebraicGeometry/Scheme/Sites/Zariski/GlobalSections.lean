@@ -31,8 +31,6 @@ sections on the small Zariski site.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory CategoryTheory.Limits Opposite
 
 noncomputable section

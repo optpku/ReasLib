@@ -109,7 +109,8 @@ theorem slowFirstRemainder :
           (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4,
             1 + 8 * ε ^ 3)) 0 := by
       fun_prop
-    convert hc.tendsto using 1 <;> norm_num
+    convert hc.tendsto using 1
+    norm_num
   have hangleRaw := hslowPath.eventually
     firstEndpointAngleIncrement_toReal_eq_arctan_sub_eventually
   have hangle : ∀ᶠ ε in 𝓝 (0 : ℝ),
@@ -141,14 +142,17 @@ theorem slowFirstRemainder :
     dsimp [t1, r, v, q, p, B, den] at hBε hdenε ⊢
     field_simp [hBε, hdenε]
     have hBεNorm : 1 + ε ^ 3 * 2 + ε ^ 4 ≠ 0 := by
-      convert hBε using 1 <;> ring
+      convert hBε using 1
+      ring
     have hdenεNorm :
         5 - ε * 5 + ε ^ 2 * 5 - ε ^ 3 * 5 - ε ^ 6 * 132 + ε ^ 7 * 6 ≠ 0 := by
-      convert hdenε using 1 <;> ring
+      convert hdenε using 1
+      ring
     field_simp [hBεNorm, hdenεNorm]
     have hdenεHorner :
         ε * (ε * (ε * (ε ^ 3 * (ε * 6 - 132) - 5) + 5) - 5) + 5 ≠ 0 := by
-      convert hdenε using 1 <;> ring
+      convert hdenε using 1
+      ring
     field_simp [hdenεHorner]
     ring
   have hslopeO8 : (fun ε : ℝ ↦ s1 ε - t1 ε) =O[𝓝 0]
@@ -201,10 +205,12 @@ theorem slowFirstRemainder :
       (Filter.Eventually.of_forall fun _ ↦ rfl)
   have hpowTwoTendsto : Tendsto (fun ε : ℝ ↦ ε ^ 2) (𝓝 0) (𝓝 0) := by
     have hc : ContinuousAt (fun ε : ℝ ↦ ε ^ 2) 0 := by fun_prop
-    convert hc.tendsto using 1 <;> norm_num
+    convert hc.tendsto using 1
+    norm_num
   have hpowFiveTendsto : Tendsto (fun ε : ℝ ↦ ε ^ 5) (𝓝 0) (𝓝 0) := by
     have hc : ContinuousAt (fun ε : ℝ ↦ ε ^ 5) 0 := by fun_prop
-    convert hc.tendsto using 1 <;> norm_num
+    convert hc.tendsto using 1
+    norm_num
   have hs0Tendsto : Tendsto s0 (𝓝 0) (𝓝 0) :=
     hs0O.trans_tendsto hpowTwoTendsto
   have hs1Tendsto : Tendsto s1 (𝓝 0) (𝓝 0) :=

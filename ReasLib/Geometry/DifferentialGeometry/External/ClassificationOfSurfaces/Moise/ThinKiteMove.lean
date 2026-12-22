@@ -46,30 +46,6 @@ def axisKitePatch (lo hi : ℝ) : Set Plane :=
   convexHull ℝ (axisKitePosition lo hi '' (({0, 2, 3} : Finset (Fin 4)) : Set _)) ∪
     convexHull ℝ (axisKitePosition lo hi '' (({1, 2, 3} : Finset (Fin 4)) : Set _))
 
-private theorem affineIndependent_finset_of_range_kite {V : Type}
-    (position : V → Plane) {t : Finset V} (p : Fin 3 → V)
-    (hp : AffineIndependent ℝ (position ∘ p)) (hrange : Set.range p = (t : Set V)) :
-    AffineIndependent ℝ fun v : t => position v := by
-  classical
-  let eFun : Fin 3 → t := fun i => ⟨p i, by
-    change p i ∈ (t : Set V)
-    rw [← hrange]
-    exact Set.mem_range_self i⟩
-  have heBijective : Function.Bijective eFun := by
-    constructor
-    · intro i j hij
-      apply hp.injective
-      exact congrArg (fun v : t => position v) hij
-    · rintro ⟨v, hv⟩
-      have : v ∈ Set.range p := by rwa [hrange]
-      obtain ⟨i, rfl⟩ := this
-      exact ⟨i, rfl⟩
-  let e : Fin 3 ≃ t := Equiv.ofBijective eFun heBijective
-  apply (affineIndependent_equiv e).mp
-  convert hp using 1
-  funext i
-  rfl
-
 theorem axisKitePosition_injective {lo hi : ℝ} (hlo : lo < 0) (hhi : 0 < hi) :
     Function.Injective (axisKitePosition lo hi) := by
   intro i j hij
@@ -81,7 +57,7 @@ theorem axisKite_affineIndependent {lo hi : ℝ} (hlo : lo < 0) (hhi : 0 < hi)
     AffineIndependent ℝ fun v : t => axisKitePosition lo hi v := by
   simp only [axisKiteTriangles, Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl
-  · apply affineIndependent_finset_of_range_kite (axisKitePosition lo hi) ![0, 2, 3]
+  · apply Internal.affineIndependent_finset_of_range (axisKitePosition lo hi) ![0, 2, 3]
     · have h : AffineIndependent ℝ ![axisKitePosition lo hi 0,
           axisKitePosition lo hi 2, axisKitePosition lo hi 3] := by
         apply affineIndependent_plane_triple_of_det_ne_zero
@@ -91,7 +67,7 @@ theorem axisKite_affineIndependent {lo hi : ℝ} (hlo : lo < 0) (hhi : 0 < hi)
       convert h using 1; funext i; fin_cases i <;> rfl
     · ext v
       fin_cases v <;> simp
-  · apply affineIndependent_finset_of_range_kite (axisKitePosition lo hi) ![1, 2, 3]
+  · apply Internal.affineIndependent_finset_of_range (axisKitePosition lo hi) ![1, 2, 3]
     · have h : AffineIndependent ℝ ![axisKitePosition lo hi 1,
           axisKitePosition lo hi 2, axisKitePosition lo hi 3] := by
         apply affineIndependent_plane_triple_of_det_ne_zero

@@ -91,7 +91,7 @@ flows `y`, commodity-wise flow-balance equations, and shared arc-capacity inequa
     Set ((A → ℝ) × (K → A → ℝ)) :=
   { xy |
       (∀ k i,
-        NetworkFlow.outgoing P.tail (xy.2 k) i - NetworkFlow.incoming P.head (xy.2 k) i =
+        NetworkFlow.flowAt P.tail (xy.2 k) i - NetworkFlow.flowAt P.head (xy.2 k) i =
           P.commodityBalanceRhs k i) ∧
       (∀ a, ∑ k, xy.2 k a ≤ P.capacity a * xy.1 a) ∧
       (∀ k a, 0 ≤ xy.2 k a) ∧
@@ -113,7 +113,7 @@ theorem mem_feasibleSet_iff
     (xy : (A → ℝ) × (K → A → ℝ)) :
     xy ∈ P.feasibleSet ↔
       (∀ k i,
-        NetworkFlow.outgoing P.tail (xy.2 k) i - NetworkFlow.incoming P.head (xy.2 k) i =
+        NetworkFlow.flowAt P.tail (xy.2 k) i - NetworkFlow.flowAt P.head (xy.2 k) i =
           P.commodityBalanceRhs k i) ∧
       (∀ a, ∑ k, xy.2 k a ≤ P.capacity a * xy.1 a) ∧
       (∀ k a, 0 ≤ xy.2 k a) ∧

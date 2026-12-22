@@ -36,7 +36,7 @@ theorem LinearMap.exists_inverse_of_bijective
   constructor
   · intro x
     change e.symm (e x) = x
-    simpa using e.symm_apply_apply x
+    simp
   · intro y
     change e (e.symm y) = y
-    simpa using e.apply_symm_apply y
+    simp

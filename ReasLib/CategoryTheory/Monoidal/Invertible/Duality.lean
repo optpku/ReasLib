@@ -103,7 +103,6 @@ theorem coevaluation_evaluation {X Y : C} (right : X ⊗ Y ≅ 𝟙_ C)
           counitNatIso.hom.app ((tensorRight X).obj Z) =
         𝟙 ((tensorRight X).obj Z) := by
     simp [unitNatIso, counitNatIso, evaluationIso]
-    change _ = 𝟙 (Z ⊗ X)
     calc
       _ = 𝟙 (Z ⊗ X) ⊗≫ Z ◁
           (right.inv ▷ X ≫ (α_ X Y X).hom ≫ X ◁ evaluation right left) ⊗≫

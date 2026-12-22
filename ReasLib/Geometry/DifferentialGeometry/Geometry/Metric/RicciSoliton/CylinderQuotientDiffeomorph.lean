@@ -17,7 +17,7 @@ open Filter Topology
 
 namespace DifferentialGeometry.Geometry
 
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 noncomputable def cylinderAntipodalQuotientDiffeomorph :
     CylinderAntipodalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real),

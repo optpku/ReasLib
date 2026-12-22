@@ -43,11 +43,6 @@ the source smallness assumption. -/
 local instance sourceHasColimitsOfShape : HasColimitsOfShape Iᵒᵖᵒᵖ (Type q) :=
   hasColimitsOfShape_of_finallySmall _ _
 
-/-- Internal colimit availability for the target fiber diagram, derived canonically from
-the target smallness assumption. -/
-local instance targetHasColimitsOfShape : HasColimitsOfShape I'ᵒᵖᵒᵖ (Type q) :=
-  hasColimitsOfShape_of_finallySmall _ _
-
 /-- The diagram of `Type q` whose colimit computes the inverse-system fiber of `S` at `W`. -/
 noncomputable abbrev fiberDiagram (S : Iᵒᵖ ⥤ C) (W : C) :
     Iᵒᵖᵒᵖ ⥤ Type q :=
@@ -76,18 +71,6 @@ noncomputable def fiberApp
     (fiber.{q} S).obj W ⟶ (fiber.{q} T).obj W :=
   colim.map (diagramMap j T e W) ≫
     colimit.pre (fiberDiagram T W) (indexFunctor j)
-
-section Composition
-
-variable {I'' : Type w₂} [Category.{v₂} I'']
-variable [InitiallySmall.{q} I''ᵒᵖ]
-variable {T : I'ᵒᵖ ⥤ C} {U : I''ᵒᵖ ⥤ C}
-
-/-- Internal colimit availability for the final fiber diagram in a composite reindexing. -/
-local instance finalHasColimitsOfShape : HasColimitsOfShape I''ᵒᵖᵒᵖ (Type q) :=
-  hasColimitsOfShape_of_finallySmall _ _
-
-end Composition
 
 end Reindexing
 

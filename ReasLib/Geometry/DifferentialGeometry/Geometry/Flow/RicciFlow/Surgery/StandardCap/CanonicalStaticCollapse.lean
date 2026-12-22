@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 
 noncomputable section
 
@@ -20,28 +21,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergIteration
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma contDiff_partial
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (l : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single l 1)) := by
-  have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ u) :=
-    hu.fderiv_right (m := (⊤ : ℕ∞)) (by simp)
-  have h_apply_smooth : ContDiff ℝ (⊤ : ℕ∞)
-      (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single l 1)) :=
-    (ContinuousLinearMap.apply ℝ ℝ
-      (EuclideanSpace.single l (1 : ℝ))).contDiff
-  exact h_apply_smooth.comp h_fderiv_smooth
-
-omit [NeZero d] in
-private lemma contDiff_partial_partial
-    {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (l i : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞)
-      (fun y : E => (fderiv ℝ
-        (fun z : E => (fderiv ℝ u z) (EuclideanSpace.single l 1)) y)
-          (EuclideanSpace.single i 1)) :=
-  contDiff_partial (contDiff_partial hu l) i
 
 omit [NeZero d] in
 private lemma integral_partial_eq_zero_of_compactSupport
@@ -195,13 +174,13 @@ private lemma contDiff_principal_summand
     ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       B.a y i j * (fderiv ℝ u y) (EuclideanSpace.single i 1) *
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) := by
-  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
   have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial hu i
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
   have h_dψ : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-    contDiff_partial hψ j
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ j
   exact (h_a.mul h_du).mul h_dψ
 
 private lemma hasCompactSupport_principal_summand
@@ -253,13 +232,13 @@ private lemma principal_summand_partial_decomp
           (fderiv ℝ (fun y : E =>
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
             (EuclideanSpace.single l 1) := by
-  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
   have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial hu i
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
   have h_dψ : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-    contDiff_partial hψ j
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ j
   exact fderiv_triple_mul_apply h_a h_du h_dψ x l
 
 private lemma principal_summand_integral_zero
@@ -333,13 +312,13 @@ private lemma principal_summand_integral_zero
             (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) := by
     have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1)) :=
-      contDiff_partial (B.contDiff_a i j) l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta (B.smooth_a i j) l
     have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-      contDiff_partial hu i
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
     have h_dψ : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-      contDiff_partial hψ j
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ j
     exact (h_deTurckLieConnectionDifferenceDerivative.mul h_du).mul h_dψ
   have h_smooth_T2 : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         B.a x i j *
@@ -347,15 +326,15 @@ private lemma principal_summand_integral_zero
               (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
               (EuclideanSpace.single l 1) *
             (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) := by
-    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
     have h_dlu_du : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ (fun y : E =>
           (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
           (EuclideanSpace.single l 1)) :=
-      contDiff_partial (contDiff_partial hu i) l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta (Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i) l
     have h_dψ : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-      contDiff_partial hψ j
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ j
     exact (h_a.mul h_dlu_du).mul h_dψ
   have h_smooth_T3 : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         B.a x i j *
@@ -363,15 +342,15 @@ private lemma principal_summand_integral_zero
             (fderiv ℝ (fun y : E =>
               (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
               (EuclideanSpace.single l 1)) := by
-    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
     have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-      contDiff_partial hu i
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
     have h_dlψ_dψ : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ (fun y : E =>
           (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
           (EuclideanSpace.single l 1)) :=
-      contDiff_partial (contDiff_partial hψ j) l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta (Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ j) l
     exact (h_a.mul h_du).mul h_dlψ_dψ
   have h_support_T1 : HasCompactSupport (fun x : E =>
         (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
@@ -508,19 +487,19 @@ private lemma zeroth_summand_integral_zero
         (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) := by
     have h_dlc : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ B.c x) (EuclideanSpace.single l 1)) :=
-      contDiff_partial B.smooth_c l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta B.smooth_c l
     exact (h_dlc.mul hu).mul hψ
   have h_smooth_T2 : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         B.c x * (fderiv ℝ u x) (EuclideanSpace.single l 1) * ψ x) := by
     have h_dlu : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ u x) (EuclideanSpace.single l 1)) :=
-      contDiff_partial hu l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hu l
     exact (B.smooth_c.mul h_dlu).mul hψ
   have h_smooth_T3 : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         B.c x * u x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) := by
     have h_dlψ : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ ψ x) (EuclideanSpace.single l 1)) :=
-      contDiff_partial hψ l
+      Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ l
     exact (B.smooth_c.mul hu).mul h_dlψ
   have h_support_T1 : HasCompactSupport (fun x : E =>
         (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x * ψ x) :=
@@ -579,10 +558,10 @@ private lemma contDiff_perturbedSource
   unfold perturbedSource
   have h_dlf : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
       (fderiv ℝ f x) (EuclideanSpace.single l 1)) :=
-    contDiff_partial hf l
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hf l
   have h_dlc : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
       (fderiv ℝ B.c x) (EuclideanSpace.single l 1)) :=
-    contDiff_partial B.smooth_c l
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta B.smooth_c l
   have h_dlc_u : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
       (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x) :=
     h_dlc.mul hu
@@ -593,14 +572,14 @@ private lemma contDiff_perturbedSource
   intro j _
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    contDiff_partial (B.contDiff_a i j) l
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial hu i
-  exact contDiff_partial (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
+  exact Analysis.Sobolev.Euclidean.contDiff_partial_eta (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
 
 omit [NeZero d] in
-private lemma ibp_smooth_against_test
+protected lemma Internal.ibp_smooth_against_test
     {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {ψ : E → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -629,14 +608,14 @@ private lemma ibp_principal_correction
             (EuclideanSpace.single j 1) * ψ x := by
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    contDiff_partial (B.contDiff_a i j) l
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-    contDiff_partial hu i
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
   have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) := h_deTurckLieConnectionDifferenceDerivative.mul h_diu
-  exact ibp_smooth_against_test (l := j) hg_smooth hΩ hψ hψ_support hψ_tsub
+  exact Internal.ibp_smooth_against_test (l := j) hg_smooth hΩ hψ hψ_support hψ_tsub
 
 private lemma bilin_integrand_pieces_integrable
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -695,7 +674,7 @@ private lemma bilin_integrand_pieces_integrable
       exact h_dv_support.mul_left
     exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
-private lemma bilin_decomp
+protected lemma Internal.bilin_integral_decomposition
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u v : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hv : ContDiff ℝ (⊤ : ℕ∞) v)
     (hv_support : HasCompactSupport v) :
@@ -784,9 +763,9 @@ private theorem bilin_partial_eq_integral_perturbed
   classical
   obtain ⟨hu, hu_test⟩ := h_weak
   have hu_l : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ u y) (EuclideanSpace.single l 1)) := contDiff_partial hu l
+      (fderiv ℝ u y) (EuclideanSpace.single l 1)) := Analysis.Sobolev.Euclidean.contDiff_partial_eta hu l
   have hψ_l : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := contDiff_partial hψ l
+      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) := Analysis.Sobolev.Euclidean.contDiff_partial_eta hψ l
   have hψ_l_support : HasCompactSupport (fun y : E =>
       (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
     hψ_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
@@ -794,8 +773,8 @@ private theorem bilin_partial_eq_integral_perturbed
       (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆ Ω :=
     (tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single l 1)).trans
       hψ_tsub
-  have h_lhs := bilin_decomp B hu_l hψ hψ_support
-  have h_orig := bilin_decomp B hu hψ_l hψ_l_support
+  have h_lhs := Internal.bilin_integral_decomposition B hu_l hψ hψ_support
+  have h_orig := Internal.bilin_integral_decomposition B hu hψ_l hψ_l_support
   have h_orig_eq : B.bilin u (fun y : E =>
         (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) =
       ∫ x in Ω, f x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1) :=
@@ -803,7 +782,7 @@ private theorem bilin_partial_eq_integral_perturbed
       hψ_l hψ_l_support hψ_l_tsub
   have h_ibp_f : ∫ x in Ω, f x * (fderiv ℝ ψ x) (EuclideanSpace.single l 1) =
       -∫ x in Ω, (fderiv ℝ f x) (EuclideanSpace.single l 1) * ψ x :=
-    ibp_smooth_against_test hf hΩ hψ hψ_support hψ_tsub l
+    Internal.ibp_smooth_against_test hf hΩ hψ hψ_support hψ_tsub l
   have h_ibp_correction : ∀ i j : Fin d,
       ∫ x in Ω,
         (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1) *
@@ -988,10 +967,10 @@ private theorem bilin_partial_eq_integral_perturbed
   rw [h_S₁_eq_neg_correction]
   have h_dlf : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
       (fderiv ℝ f x) (EuclideanSpace.single l 1)) :=
-    contDiff_partial hf l
+    Analysis.Sobolev.Euclidean.contDiff_partial_eta hf l
   have h_dlc_u : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
       (fderiv ℝ B.c x) (EuclideanSpace.single l 1) * u x) :=
-    (contDiff_partial B.smooth_c l).mul hu
+    (Analysis.Sobolev.Euclidean.contDiff_partial_eta B.smooth_c l).mul hu
   have h_pert_ψ_int :
       Integrable (fun x : E => perturbedSource B u f l x * ψ x)
         (volume.restrict Ω) := by
@@ -1047,16 +1026,16 @@ private theorem bilin_partial_eq_integral_perturbed
       intro i j
       have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
           (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-        contDiff_partial (B.contDiff_a i j) l
+        Analysis.Sobolev.Euclidean.contDiff_partial_eta (B.smooth_a i j) l
       have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
           (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
-        contDiff_partial hu i
+        Analysis.Sobolev.Euclidean.contDiff_partial_eta hu i
       have h_pj : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
           (fderiv ℝ (fun y : E =>
             (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
               (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
             (EuclideanSpace.single j 1)) :=
-        contDiff_partial (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
+        Analysis.Sobolev.Euclidean.contDiff_partial_eta (h_deTurckLieConnectionDifferenceDerivative.mul h_diu) j
       exact h_pj.mul hψ
     have h_correction_int : ∀ i j : Fin d, Integrable (fun x : E =>
         (fderiv ℝ (fun y : E =>
@@ -1191,7 +1170,7 @@ theorem partial_smooth_weak_solution
     B.IsSmoothWeakSolution
       (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single l 1))
       (perturbedSource B u f l) := by
-  refine ⟨contDiff_partial h_weak.1 l, ?_⟩
+  refine ⟨Analysis.Sobolev.Euclidean.contDiff_partial_eta h_weak.1 l, ?_⟩
   intro ψ hψ hψ_support hψ_tsub
   exact bilin_partial_eq_integral_perturbed hΩ B h_weak hf hψ hψ_support hψ_tsub l
 

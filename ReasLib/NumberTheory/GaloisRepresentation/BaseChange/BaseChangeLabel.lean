@@ -87,7 +87,10 @@ lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) _ n → ℂ} (c :
     ⟨_, by aesop, q.out_eq⟩, by simp +contextual⟩, ?_⟩, ?_,
     isOpen_localCongruence.preimage_of_continuous, _, ⟨fun _ ↦ (·.1), R.2.2.ge⟩, coh, fun _ _ ↦
     ⟨show ∀ k ∈ _, ∀ δ, (_ : _ → ℂ) (k⁻¹ * δ * galoisGf σ k) = _ from ?_, fun P c ↦ by
-    peel 7 H P (by revert c; gcongr <;> simp +contextual); exact this.imp (fun C _ i e ↦ dite_congr
+    intro hP
+    refine (H P (by revert c; gcongr <;> simp +contextual) hP).imp fun _ ↦
+      .imp_right fun h γ a e r ↦ ?_
+    exact (h γ a e r).imp (fun C _ i e ↦ dite_congr
     (by simpa using congr($(C _ i e) ≠ 0))
       (fun _ ↦ congr(conj $(L _ ((fixed_eq_range_iff_ne_one (hq ▸ hμ.out)).2 hφ) _ _ rfl
       ((N ..).2.trans (by simp [o ▸ i ▸ e, reduceGL_map_locMap _ _ hR]; rfl)))).symm) (by simp)) (by

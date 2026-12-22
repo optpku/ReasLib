@@ -85,11 +85,11 @@ theorem integralLattice_index_eq_natAbs_det
       rfl
     simpa [hof, Matrix.det_transpose] using
       (Pi.basisFun_det_apply (R := ℤ) (ι := Fin n) A.col)
-  simpa [hfamily, hdet]
+  simp [hfamily, hdet]
 
-/-- if `Λ_A ≤ Λ_B` and `A` is nonsingular, then `B` is also
+/-- If `Λ_A ≤ Λ_B` and `A` is nonsingular, then `B` is also
 nonsingular because its lattice still has full rank `n`. -/
-theorem det_ne_zero_of_integralLattice_le_aux
+theorem det_ne_zero_of_integralLattice_le
     (A B : Matrix (Fin n) (Fin n) ℤ)
     (hA : A.det ≠ 0)
     (hAB : integralLattice A ≤ integralLattice B) :
@@ -140,14 +140,13 @@ theorem det_ne_zero_of_integralLattice_le_aux
         Module.finrank ℚ (Submodule.span ℚ (P : Set (Fin n → ℚ))) = n := by
       calc
         Module.finrank ℚ (Submodule.span ℚ (P : Set (Fin n → ℚ))) = Module.finrank ℤ P := by
-          simpa using (Submodule.finrank_span_eq_finrank (R := ℤ) (A := ℚ) P)
+          simp
         _ = n := hPfinrank
     have hspanEq :
         Submodule.span ℚ (P : Set (Fin n → ℚ)) =
           Submodule.span ℚ (Set.range (φ ∘ B.col)) := by
       rw [hP]
-      simpa using
-        (Submodule.span_span_of_tower (R := ℤ) (S := ℚ) (s := Set.range (φ ∘ B.col)))
+      simp
     rwa [hspanEq] at hspanP
   have hspanQ_top :
       Submodule.span ℚ (Set.range (φ ∘ B.col)) = ⊤ := by
@@ -158,7 +157,7 @@ theorem det_ne_zero_of_integralLattice_le_aux
     -- The mapped columns span all of `ℚ^n`, so the square family is independent.
     apply linearIndependent_of_top_le_span_of_card_eq_finrank (R := ℚ) (b := φ ∘ B.col)
     · exact hspanQ_top.ge
-    · simpa using (Module.finrank_fintype_fun_eq_card ℚ (Fin n)).symm
+    · simp
   have hfun : φ ∘ B.col = (B.map (Int.castRingHom ℚ)).col := by
     funext i j
     rfl
@@ -173,7 +172,7 @@ theorem det_ne_zero_of_integralLattice_le_aux
   -- If the determinant vanished over `ℤ`, it would also vanish after mapping to `ℚ`.
   intro hB
   apply hmap_det_ne_zero
-  exact ((Int.castRingHom ℚ).map_det B).symm.trans (by simpa [hB])
+  exact ((Int.castRingHom ℚ).map_det B).symm.trans (by simp [hB])
 
 /-- If two integral matrices generate lattices with `Λ_A ≤ Λ_B`, then
 `|det B|` divides `|det A|`. -/
@@ -186,7 +185,7 @@ theorem natAbs_det_dvd_of_integralLattice_le
     rw [hA, Int.natAbs_zero]
     exact dvd_zero _
   · have hB : B.det ≠ 0 :=
-      det_ne_zero_of_integralLattice_le_aux A B hA hAB
+      det_ne_zero_of_integralLattice_le A B hA hAB
     -- The inclusion of lattices gives a divisibility relation between subgroup indices.
     have hindex :
         (integralLattice B).toAddSubgroup.index ∣
@@ -195,15 +194,6 @@ theorem natAbs_det_dvd_of_integralLattice_le
     rw [integralLattice_index_eq_natAbs_det B hB,
       integralLattice_index_eq_natAbs_det A hA] at hindex
     exact hindex
-
-/-- If `A` is nonsingular and `Λ_A ≤ Λ_B`, then `B` is also nonsingular. -/
-theorem det_ne_zero_of_integralLattice_le
-    (A B : Matrix (Fin n) (Fin n) ℤ)
-    (hA : A.det ≠ 0)
-    (hAB : integralLattice A ≤ integralLattice B) :
-    B.det ≠ 0 := by
-  -- Route correction: use the full-rank auxiliary lemma instead of the circular divisibility route.
-  exact det_ne_zero_of_integralLattice_le_aux A B hA hAB
 
 /-- If `A` is a nonsingular integral matrix and `Λ_A ≤ Λ_B`, then there are
 `ℤ`-bases `u¹, ..., uⁿ` of `Λ_A` and `v¹, ..., vⁿ` of `Λ_B` and positive integers
@@ -264,7 +254,7 @@ theorem exists_bases_of_integralLattice_le
           Submodule.smithNormalFormCoeffs (N := N) bB hRank i •
             ((Submodule.smithNormalFormTopBasis (N := N) bB hRank i :
               integralLattice B) : Fin n → ℤ)
-      simpa using congrArg (fun x : integralLattice B => (x : Fin n → ℤ)) hdiag₀
+      simp
     -- Rewrite the Smith diagonal relation after transporting the lower basis back to `Λ_A`.
     calc
       (u₀ i : Fin n → ℤ) = a i • (v₀ i : Fin n → ℤ) := by

@@ -32,6 +32,7 @@ universe u
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
+omit [CompleteSpace E] in
 /-- An affine-approximation remainder that is little-o of the distance to `xbar` tends
 to zero after division by the secant length along any sequence converging to `xbar`. -/
 private lemma affine_remainder_ratio_tendsto_zero_along_level_set_sequence
@@ -44,6 +45,7 @@ private lemma affine_remainder_ratio_tendsto_zero_along_level_set_sequence
   -- into convergence of the normalized scalar remainder.
   simpa [Function.comp] using (hrem.comp_tendsto hy).tendsto_div_nhds_zero
 
+omit [CompleteSpace E] in
 /-- Along a sequence on the level set through `xbar`, the inner product of `g` with each
 normalized secant cancels the affine-approximation remainder divided by the secant length. -/
 private lemma level_set_secant_inner_add_remainder_eq_zero

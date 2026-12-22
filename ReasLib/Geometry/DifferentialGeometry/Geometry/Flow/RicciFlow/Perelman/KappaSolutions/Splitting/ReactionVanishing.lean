@@ -123,18 +123,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.terminalDefectC2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 noncomputable abbrev terminalSliceCurvatureKernelAt (t : ℝ) (x : F.M) :
     Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
@@ -240,26 +236,17 @@ variable {E : Type uE₂} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH₂} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D)
 
-local instance reactionDefectCompressionTopology : TopologicalSpace F.M := F.topology
-local instance reactionDefectCompressionCharted : ChartedSpace H F.M := F.charted
-local instance reactionDefectCompressionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reactionDefectCompressionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance reactionDefectCompressionC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance reactionDefectCompressionT2 : T2Space F.M := F.t2
-local instance reactionDefectCompressionSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-local instance reactionDefectCompressionInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance reactionDefectCompressionLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-local instance reactionDefectCompressionSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def NullPlaneReactionDefectVanishing (F : PointedFlowData.{u₂, uE₂, uH₂} (I := I) D) : Prop :=
   ∀ x : F.M, ∀ a b : TangentSpace I x,

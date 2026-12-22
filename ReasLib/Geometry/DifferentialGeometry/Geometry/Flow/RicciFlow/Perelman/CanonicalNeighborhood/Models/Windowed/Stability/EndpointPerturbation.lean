@@ -38,7 +38,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     {t₀ : ℝ} (ha : t₀ < t - (eps * S₀.scalar t x)⁻¹) (hslab : Icc t₀ t ⊆ D.carrier)
     (hreg : Ioo t₀ t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps)
     (R : SmoothRiemannianMetric I3 M)
@@ -55,7 +55,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
-            (modelRadius eps),
+            (Real.invSqrt eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   classical
@@ -66,10 +66,10 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     sub_lt_self _ (inv_pos.mpr (mul_pos W.eps_pos W.scalar_pos))
   have hcb : c < t := hclo.trans hback
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
-  have hR : 0 < modelRadius eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   let L := Icc (-2 * modelDepth eps - 1) 0
   let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-    (modelRadius eps + 1)
+    (Real.invSqrt eps + 1)
   have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
@@ -130,7 +130,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
       add_le_of_nonpos_right (div_nonpos_of_nonpos_of_nonneg hs.2 hQ₀.le)
     exact ⟨hclo.le.trans hl, hu⟩
   have hsmallU : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps) ⊆ U :=
+      (Real.invSqrt eps) ⊆ U :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU
     (fun s y hy v => hA₀ s y hy v) hB₀ (Icc c t) L (fun q s hs y => hA q s hs y) hB
@@ -171,14 +171,14 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     tendsto_const_nhds.sub ((tendsto_const_nhds.mul hscalar).inv₀
       (mul_ne_zero W.eps_pos.ne' W.scalar_pos.ne'))
   have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
-    W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
+    W.model.basepoint (show 0 ≤ Real.invSqrt eps + 1 by linarith) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalarModel hcone
   have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps) ⊆
-      riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1) := by
+      (Real.invSqrt eps) ⊆
+      riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps + 1) := by
     intro y hy
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
-        ENNReal.ofReal (modelRadius eps) := hy
+        ENNReal.ofReal (Real.invSqrt eps) := hy
     exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr (by linarith))
   have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
@@ -186,9 +186,9 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
       hscalarModel hcone
   let Valid (n : ℕ) : Prop := x' n ∈ W.embedding.target ∧ ∃ hc : 0 < C n, 0 < Q n ∧
     riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.base.metric 0)) (center n)
-      (modelRadius eps + 1) ⊆ W.embedding.source ∧
+      (Real.invSqrt eps + 1) ⊆ W.embedding.source ∧
     riemannianClosedBallOf (scaleMetric (C n) hc (W.model.S.base.metric 0)) (center n)
-      (modelRadius eps) ⊆ K ∧
+      (Real.invSqrt eps) ⊆ K ∧
     Icc (t - (eps * Q n)⁻¹) t ⊆ D.carrier ∧
     MapsTo (parabolicTime t (Q n)) (Icc (-modelDepth eps) 0) (Icc c t) ∧
     MapsTo (parabolicTime 0 (C n)) (Icc (-modelDepth eps) 0) L
@@ -202,7 +202,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
     refine ⟨hxt, hc, hQpos, hbuff, ?_, ?_, ?_, ?_⟩
     · intro y hy
       change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
-        ENNReal.ofReal (modelRadius eps + 1)
+        ENNReal.ofReal (Real.invSqrt eps + 1)
       exact (hcmp hy).le
     · intro r hr
       exact hslab ⟨((hac.trans hlo).trans_le hr.1).le, hr.2⟩
@@ -230,7 +230,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
             PreservesTangentOrientationAt oN' o W'.embedding y hf) ∧
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint
-            (modelRadius eps),
+            (Real.invSqrt eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps
   change ∀ᶠ n in atTop, Good n
@@ -252,7 +252,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
   have hpair (i j : ℕ) (hij : i + 2 * j ≤ modelOrder eps) :
       ∀ᶠ k in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (scaleMetric (C (φ k)) (hc k) (W.model.S.base.metric 0))
-            (center (φ k)) (modelRadius eps),
+            (center (φ k)) (Real.invSqrt eps),
           tensor02CovDerivNormWith i
             (rescaledTensorTimeTower (A' (φ k)) t (Q (φ k)) j s -
               rescaledTensorTimeTower B 0 (C (φ k)) j s)
@@ -265,7 +265,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
       simpa only [inv_one, one_pow, one_mul] using hCφ.mul ((hCφ.inv₀ one_ne_zero).pow j)
     have hh := eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturbation
       (fun s => W.model.S.base.metric s) (A j) (B j) (fun k => A' (φ k) j)
-      W.model.basepoint (modelRadius eps) hK
+      W.model.basepoint (Real.invSqrt eps) hK
       (fun y hy => by
         obtain ⟨V₁, hV₁, hp₁, ht₁, hAc⟩ := hAreg (⟨y, hKU hy⟩ : U)
         obtain ⟨V₂, hV₂, hp₂, _ht₂, hBc⟩ := hBreg (⟨y, hKU hy⟩ : U)
@@ -296,7 +296,7 @@ theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_endpoint
       (fun s hs => by simpa only [div_one] using hmodelSub hs)
       (fun s hs y hy => by
         have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-            (modelRadius eps) := by
+            (Real.invSqrt eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')
     simpa only [rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh

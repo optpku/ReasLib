@@ -32,7 +32,6 @@ noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
-
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
@@ -79,11 +78,11 @@ theorem shiftNullSymm_of_block
           A x v v = 0 ->
           ∃ a b c : Real,
             ShiftBlockReactRealizes (I := I) (M := M) G N delta t A v a b c) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G N U := by
+    TensorNullEigenvectorCondition (I := I) (M := M) G N U := by
   intro t ht A x hsym hbilin hA v hv
   rcases hreal t ht A x hsym hbilin hA v hv with ⟨a, b, c, hreact⟩
   rw [hreact]
-  exact shiftReactBlock3_nonneg delta a b c hdelta13
+  exact shiftReactBlock3_nonneg_of_lt delta a b c hdelta13
 
 def ShiftBlockReactRealizesScaled
     (G : Real -> SmoothRiemannianMetric I M)
@@ -109,12 +108,12 @@ theorem shiftNullSymm_of_block_scaled
           ∃ r a b c : Real,
             ShiftBlockReactRealizesScaled
               (I := I) (M := M) G N delta t A v r a b c) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G N U := by
+    TensorNullEigenvectorCondition (I := I) (M := M) G N U := by
   intro t ht A x hsym hbilin hA v hv
   rcases hreal t ht A x hsym hbilin hA v hv with ⟨r, a, b, c, hreact⟩
   rw [hreact]
   exact mul_nonneg (sq_nonneg r)
-    (shiftReactBlock3_nonneg delta a b c hdelta13)
+    (shiftReactBlock3_nonneg_of_lt delta a b c hdelta13)
 
 def pinchTensor
     (G : Real -> SmoothRiemannianMetric I M)
@@ -1289,7 +1288,7 @@ private theorem ricciQuadAt_comp_basis
           (fun _ : Fin 1 => basis j) by
     funext q
     fin_cases q <;> rfl]
-  rw [← DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons
+  rw [← DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons
     (I := I) (M := M) (s := 1) Ric
       (∑ k : Idx,
         basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k
@@ -1305,7 +1304,7 @@ private theorem ricciQuadAt_comp_basis
         (fun _ : Fin 1 => basis j) =
       DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt (I := I) basis gInv Ric i j
   rw [map_sum]
-  simp [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons,
+  simp [DifferentialGeometry.Tensor0SBundle.tensor0S_curry_apply_cons,
     finCons1_eq_vec2,
     ricciEnd_repr_basis (I := I) (M := M) basis gInv hinv Ric,
     DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
@@ -2089,7 +2088,7 @@ theorem ricciRoughTrace_coord
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
       CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
-    coordinate_second_ricci_covariant_derivative_of_realization (I := I) S t x
+    coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by
@@ -2163,7 +2162,7 @@ theorem ricciRoughPair
     simp [ricciNablaWeakMaximumPrinciple, ricciDerivsWeakMaximumPrinciple, nablaRicComp,
       CanonicalSpatialDerivs0S.ofSmoothConnection]
   have hnab2 :=
-    coordinate_second_ricci_covariant_derivative_of_realization (I := I) S t x
+    coordNab2Can (I := I) S t x
       (ricciNablaWeakMaximumPrinciple (I := I) S t)
       (ricciNabla2WeakMaximumPrinciple (I := I) S t)
       (by
@@ -3028,7 +3027,6 @@ theorem ricciCoordReact_eq_actual
           ∑ j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
             c i j * L i j
   exact sum_coord_react_cancel c L R Q
-
 
 theorem ricciCoordReact_eq_reaction3
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

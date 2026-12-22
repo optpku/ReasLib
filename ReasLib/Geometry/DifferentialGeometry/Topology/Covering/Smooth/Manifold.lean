@@ -356,6 +356,45 @@ theorem proj_contMDiff :
   intro z hz
   exact (hcongr z hz).symm
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
+  [SigmaCompactSpace M] [ConnectedSpace M] in
+theorem hasMFDerivAt_proj
+    (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
+    HasMFDerivAt I I
+      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+      x' (ContinuousLinearMap.id ℝ E) := by
+  refine ⟨(proj_contMDiff (I := I) (M := M)).continuous.continuousAt, ?_⟩
+  have hEq :
+      writtenInExtChartAt I I x'
+          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+        =ᶠ[𝓝[range I] (extChartAt I x' x')] (id : E → E) := by
+    have hmem : (extChartAt I x').target ∈ 𝓝[range I] (extChartAt I x' x') :=
+      extChartAt_target_mem_nhdsWithin x'
+    refine Filter.eventuallyEq_of_mem hmem ?_
+    intro y hy
+    change extChartAt I (proj (X := M) x')
+        (proj (X := M) ((extChartAt I x').symm y)) = y
+    have hproj :=
+      (extChartAt_proj_eq (I := I) (M := M) x' ((extChartAt I x').symm y)).symm
+    rw [hproj]
+    exact (extChartAt I x').right_inv hy
+  have hId : HasFDerivWithinAt (id : E → E) (ContinuousLinearMap.id ℝ E)
+      (range I) (extChartAt I x' x') :=
+    (hasFDerivAt_id _).hasFDerivWithinAt
+  have hx0 :
+      writtenInExtChartAt I I x'
+          (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
+          (extChartAt I x' x') = (id : E → E) (extChartAt I x' x') := by
+    change extChartAt I (proj (X := M) x')
+        (proj (X := M) ((extChartAt I x').symm (extChartAt I x' x'))) =
+        extChartAt I x' x'
+    have hproj :=
+      (extChartAt_proj_eq (I := I) (M := M) x'
+        ((extChartAt I x').symm (extChartAt I x' x'))).symm
+    rw [hproj]
+    rw [extChartAt_to_inv]
+  exact hId.congr_of_eventuallyEq hEq hx0
+
 instance instT2Space :
     T2Space
       (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) := by
@@ -453,7 +492,7 @@ theorem fibre_countable
           Path.Homotopic.Quotient.trans_refl] }
   have hPHQ_countable :
       Countable (Path.Homotopic.Quotient (default : M) (default : M)) := by
-    letI := h_pi1_countable
+    let := h_pi1_countable
     exact Countable.of_equiv (FundamentalGroup M default)
       ⟨FundamentalGroup.toPath, FundamentalGroup.fromPath, fun g => by cases g; rfl,
         fun _ => rfl⟩

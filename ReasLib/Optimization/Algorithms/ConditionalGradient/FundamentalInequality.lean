@@ -58,7 +58,7 @@ lemma conditional_gradient_objective_eq_coe_real_of_mem_effective_domain
   have hgx : (((g x).toReal : ℝ) : EReal) = g x :=
     EReal.coe_toReal (mem_effective_domain.mp hx).ne (hg_ne_bot x)
   rw [Pi.add_apply, ← hgx]
-  simpa using (EReal.coe_add (f x) (g x).toReal).symm
+  simp
 
 /-- At a point of the effective domain, the pointwise objective `f.toEReal + g` is the coercion of
 its real `toReal` value. -/
@@ -100,7 +100,7 @@ lemma generalized_conditional_gradient_argmin_mem_effective_domain
     have hp_sub_top :
         generalized_conditional_gradient_subproblem f g x p = ⊤ := by
       rw [generalized_conditional_gradient_subproblem_apply, hgp_top]
-      simpa [add_comm] using EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)
+      simp [add_comm]
     exact hp_sub_ne_top hp_sub_top
   -- Membership in the effective domain only asks for `g p < ⊤`.
   exact mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hgp_ne_top)
@@ -115,7 +115,7 @@ lemma conditional_gradient_segment_eq_convex_combo
     x + t • (p - x) = x + (t • p - t • x) := by
       rw [smul_sub]
     _ = (1 - t) • x + t • p := by
-      simp [sub_eq_add_neg, add_smul, add_comm, add_left_comm, add_assoc]
+      simp [sub_eq_add_neg, add_smul, add_comm, add_left_comm]
 
 /-- Conditional-gradient result: the quadratic remainder along the conditional-gradient segment
 normalizes to the textbook factor `t^2 ‖p - x‖^2`. -/
@@ -130,7 +130,7 @@ lemma conditional_gradient_segment_quadratic_rewrite
         rw [show x - (x + t • (p - x)) = -(t • (p - x)) by
           abel_nf]
         rw [show -(t • (p - x)) = t • (x - p) by
-          simp [sub_eq_add_neg, smul_sub, add_comm, add_left_comm, add_assoc]]
+          simp [sub_eq_add_neg]]
     _ = ((Lf : ℝ) / 2) * (‖t‖ * ‖p - x‖) ^ (2 : ℕ) := by
         rw [norm_smul, norm_sub_rev]
     _ = ((Lf : ℝ) / 2) * (t * ‖p - x‖) ^ (2 : ℕ) := by
@@ -146,7 +146,7 @@ lemma generalized_conditional_gradient_segment_convex_bound
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     g (x + t • (p - x)) ≤ ((1 - t : ℝ) : EReal) * g x + (t : EReal) * g p := by
   -- Local instance justification (proof-local temporary data): the convex segment API requires a properness witness derived only for this proof.
-  letI : IsProperExtendedRealFunction g :=
+  let : IsProperExtendedRealFunction g :=
     { ne_bot := hg_ne_bot
       effective_domain_nonempty := ⟨x, hx⟩ }
   -- Use the Chapter 2 segment inequality after rewriting the affine step as a convex combination.
@@ -375,12 +375,12 @@ lemma generalized_conditional_gradient_subproblem_toReal_le_of_mem_argmin
       generalized_conditional_gradient_subproblem f g x p =
         (((inner ℝ (∇ f x) p + (g p).toReal : ℝ)) : EReal) := by
     rw [generalized_conditional_gradient_subproblem_apply, ← hgp, real_inner_comm]
-    simpa using (EReal.coe_add (inner ℝ (∇ f x) p) (g p).toReal).symm
+    simp
   have hright :
       generalized_conditional_gradient_subproblem f g x x =
         (((inner ℝ (∇ f x) x + (g x).toReal : ℝ)) : EReal) := by
     rw [generalized_conditional_gradient_subproblem_apply, ← hgx, real_inner_comm]
-    simpa using (EReal.coe_add (inner ℝ (∇ f x) x) (g x).toReal).symm
+    simp
   rw [hleft, hright] at hmin
   exact_mod_cast hmin
 
@@ -548,7 +548,7 @@ theorem generalized_conditional_gradient_adaptive_trial_sufficient_decrease
         exact hdecrease_nonneg
     · have hp_ne : p ≠ x := by
         intro hpx
-        exact hdeg (Or.inl (by simpa [hpx]))
+        exact hdeg (Or.inl (by simp [hpx]))
       have hLf_ne : Lf ≠ 0 := by
         intro hLf
         exact hdeg (Or.inr hLf)
@@ -673,7 +673,7 @@ theorem generalized_conditional_gradient_adaptive_trial_sufficient_decrease
         (((Fx : ℝ) : EReal) - ((Ftrial : ℝ) : EReal)) := by
           rw [hFx, hFtrial]
     _ = (((Fx - Ftrial : ℝ)) : EReal) := by
-          simpa using (EReal.coe_sub Fx Ftrial).symm
+          simp
     _ ≥
         ((1 / 2 : ℝ) *
             min ((generalized_conditional_gradient_norm f g x).toReal)

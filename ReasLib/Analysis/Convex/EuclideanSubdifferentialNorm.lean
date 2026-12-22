@@ -68,8 +68,7 @@ lemma gradient_l2_norm_eq_inv_smul {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 
       _ = ‖fderiv ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x‖ := by
         congr 1
         ext y
-        simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using
-          (hdiff.hasGradientAt.fderiv_apply (y := y)).symm
+        simp
       _ ≤ 1 := by
         exact
           (norm_fderiv_le_of_lipschitz ℝ
@@ -78,9 +77,7 @@ lemma gradient_l2_norm_eq_inv_smul {x : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 
     calc
       inner ℝ (∇ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x) (‖x‖⁻¹ • x)
           = fderiv ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x (‖x‖⁻¹ • x) := by
-              simpa using
-                (inner_gradient_left (𝕜 := ℝ) (f := fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖)
-                  (x := x) (y := ‖x‖⁻¹ • x) hdiff)
+              simp
       _ = ‖x‖⁻¹ * fderiv ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ ‖y‖) x x := by
         rw [ContinuousLinearMap.map_smul]
         simp [smul_eq_mul]

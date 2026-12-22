@@ -9,7 +9,6 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -17,7 +16,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -31,46 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorMultilinear_sub (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) :
-    (ccTensorMultilinear (I := I) g (S - T) x : Tensor0SSpace 2 I x)
-      = (ccTensorMultilinear (I := I) g S x : Tensor0SSpace 2 I x)
-        - (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x) := by
-  unfold ccTensorMultilinear
-  rw [SmoothCcTensor.toSection_sub]
-  change ((S.toSection - T.toSection) x)
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ
-        (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-    = (S.toSection x)
-        (ContinuousMultilinearMap.constOfIsEmpty ℝ
-          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      - (T.toSection x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ
-            (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-  rw [ContMDiffSection.coe_sub, Pi.sub_apply]
-  rfl
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorModel_sub (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) :
-    ccTensorModel (I := I) g (S - T) x =
-      ccTensorModel (I := I) g S x - ccTensorModel (I := I) g T x := by
-  unfold ccTensorModel
-  rw [ccTensorMultilinear_sub, Tensor0SSpace.toModel_sub]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorBilin_sub (g : SmoothRiemannianMetric I M)
-    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g (S - T) x v w =
-      smoothCcTensorBilinForm (I := I) g S x v w - smoothCcTensorBilinForm (I := I) g T x v w := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply,
-    ccTensorModel_sub, sub_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

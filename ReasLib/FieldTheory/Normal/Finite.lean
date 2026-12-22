@@ -51,12 +51,12 @@ theorem existsFiniteNormalIntermediateFieldOfFiniteSet
   let E₀ : IntermediateField K L := IntermediateField.adjoin K s
   have hE₀fin : FiniteDimensional K E₀ := by
     -- Local instance justification (proof-local temporary data): enumerate the given finite set of generators.
-    letI : Fintype s := hs.fintype
+    let : Fintype s := hs.fintype
     simpa [E₀] using
       (IntermediateField.finiteDimensional_adjoin (K := K) (L := L) (S := s)
         (fun x hx ↦ IsAlgebraic.isIntegral (Algebra.IsAlgebraic.isAlgebraic x)))
   -- Local instance justification (proof-local temporary data): use finiteness of the adjoining field for its normal closure.
-  letI : FiniteDimensional K E₀ := hE₀fin
+  let : FiniteDimensional K E₀ := hE₀fin
   refine ⟨IntermediateField.normalClosure K E₀ L,
     normalClosure.is_finiteDimensional K E₀ L, ?_, normalClosure.normal K E₀ L⟩
   intro x hx
@@ -89,7 +89,7 @@ theorem existsFiniteIntermediateFieldNormalOverBase
   let N : IntermediateField M L := IntermediateField.adjoin M t
   have hNfinite : FiniteDimensional M N := by
     -- Local instance justification (proof-local temporary data): enumerate the finite generators of the enclosing field.
-    letI : Fintype t := htfinite.fintype
+    let : Fintype t := htfinite.fintype
     exact IntermediateField.finiteDimensional_adjoin
       (fun x _ ↦ IsAlgebraic.isIntegral (Algebra.IsAlgebraic.isAlgebraic x))
   refine ⟨N, hNfinite, ?_, ?_⟩
@@ -108,7 +108,7 @@ theorem existsFiniteIntermediateFieldNormalOverBase
     have hnormalRestrict : Normal K (N.restrictScalars K) := by
       rw [hNrestrict]
       -- Local instance justification (proof-local temporary data): apply normality of the finite normal container.
-      letI : Normal K E := hEnormal
+      let : Normal K E := hEnormal
       infer_instance
     exact (IntermediateField.restrictScalars_normal (F := K) (K := M) (E := N)).mp
       hnormalRestrict

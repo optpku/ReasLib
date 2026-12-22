@@ -33,7 +33,7 @@ private theorem norm_sq_complex_dual (L : ℂ →L[ℝ] ℝ) :
   simpa [Complex.coe_orthonormalBasisOneI, Fin.sum_univ_two] using
     Complex.orthonormalBasisOneI.norm_dual L
 
-private theorem ball_integral_eq_closedBall (f : ℂ → ℝ) :
+protected theorem Internal.ball_integral_eq_closedBall (f : ℂ → ℝ) :
     (∫ z in ball (0 : ℂ) 1, f z) = ∫ z in closedBall (0 : ℂ) 1, f z := by
   have hrestrict : (volume.restrict (closedBall (0 : ℂ) 1)).restrict (ball 0 1) =
       volume.restrict (closedBall (0 : ℂ) 1) :=
@@ -110,7 +110,7 @@ private theorem scalar_disk_moment_bound
     filter_upwards [ae_restrict_of_ae (s := closedBall (0 : ℂ) 1) hae] with z hz
     rwa [norm_sq_complex_dual]
   have hqp := hP hqLip hqcomp hqsupport
-  rw [ball_integral_eq_closedBall, ball_integral_eq_closedBall] at hqp
+  rw [Internal.ball_integral_eq_closedBall, Internal.ball_integral_eq_closedBall] at hqp
   have hqintegrable : IntegrableOn (fun z => q z ^ 2) (closedBall (0 : ℂ) 1) :=
     ((hqLip.continuous.pow 2).continuousOn.integrableOn_compact (isCompact_closedBall (0 : ℂ) 1))
   have hdintegrable : IntegrableOn (fun z => diskExtension d z ^ 2)

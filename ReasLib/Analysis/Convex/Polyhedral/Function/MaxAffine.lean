@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 public import ReasLib.Data.EReal.RealBounds
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
+import all ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
 import Mathlib.Tactic
 
 /-!
@@ -36,14 +37,6 @@ open Topology
 namespace PolyhedralConvexFunction
 
 local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => Set.ofPred (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
-
-private lemma coordinatePolyhedral_convex (n : ℕ) (C : Set (Fin n → ℝ))
-    (h : IsPolyhedralConvexSet n C) : Convex ℝ C := h.convex
-
-private lemma coordinatePolyhedral_inter {n : ℕ} {C D : Set (Fin n → ℝ)}
-    (hC : IsPolyhedralConvexSet n C) (hD : IsPolyhedralConvexSet n D) : IsPolyhedralConvexSet n (C ∩ D) := by
-  exact hC.inter hD
-
 
 /-- every value of the max-affine-plus-indicator expression
 is different from `⊥`. -/
@@ -189,7 +182,7 @@ private lemma constBot_isPolyhedralConvexFunction
     have hPolyUniv : IsPolyhedralConvexSet (n + 1) (Set.univ : Set (Fin (n + 1) → ℝ)) := by
       refine ⟨ι, inferInstance, b, β, ?_⟩
       ext x
-      simp [Set.mem_ofPred_eq, b, β]
+      simp [b, β]
     have hEpiUniv :
         epigraph (Set.univ : Set (Fin n → ℝ)) (fun _ : Fin n → ℝ => (⊥ : EReal)) =
           Set.univ := by
@@ -469,7 +462,7 @@ private lemma affineConstraintSet_polyhedral
       simpa [bAff, βAff, hik, Set.mem_ofPred_eq] using hineq
     · have htriv : dotProduct z (0 : Fin (n + 1) → ℝ) ≤ (0 : ℝ) := by
         simp
-      simp [bAff, βAff, hik, Set.mem_ofPred_eq] at htriv ⊢
+      simp [bAff, βAff, hik] at htriv ⊢
   · intro hz i hik
     have hzi : z ∈ dotSublevel (n + 1) (bAff i) (βAff i) :=
       Set.mem_iInter.1 hz i
@@ -499,7 +492,7 @@ private lemma liftedIndicatorConstraintSet_polyhedral
       simpa [bDom, βDom, hki, Set.mem_ofPred_eq] using hineq
     · have htriv : dotProduct z (0 : Fin (n + 1) → ℝ) ≤ (0 : ℝ) := by
         simp
-      simp [bDom, βDom, hki, Set.mem_ofPred_eq] at htriv ⊢
+      simp [bDom, βDom, hki] at htriv ⊢
   · intro hz i hki
     have hzi : z ∈ dotSublevel (n + 1) (bDom i) (βDom i) :=
       Set.mem_iInter.1 hz i
@@ -517,7 +510,7 @@ private lemma liftedConstraintIntersection_polyhedral
           ∀ i : Fin m, k ≤ (i : ℕ) →
             dotProduct z (Fin.cases (0 : ℝ) (b i)) ≤ β i}) := by
   exact
-    coordinatePolyhedral_inter
+    IsPolyhedralConvexSet.inter
       (affineConstraintSet_polyhedral (n := n) (k := k) (m := m)
         b β)
       (liftedIndicatorConstraintSet_polyhedral
@@ -605,26 +598,6 @@ private lemma polyhedral_nonbot_implies_representation_of_empty_transformedEpigr
   exact empty_transformedEpigraph_implies_representation
     (n := n) (f := f) hEmpty
 
-/-- any represented function satisfies the theorem's
-pointwise non-`⊥` side condition. -/
-private lemma representation_implies_pointwise_nonbot_sideCondition
-    {n : ℕ} {f : (Fin n → ℝ) → EReal}
-    (hrepr :
-      ∃ (k m : ℕ) (b : Fin m → Fin n → ℝ) (β : Fin m → ℝ),
-        k ≤ m ∧
-          f =
-            (fun x =>
-              ((sSup {r : ℝ |
-                  ∃ i : Fin m, (i : ℕ) < k ∧
-                    r = (∑ j, x j * b i j) - β i} : ℝ) : EReal) +
-                extendedIndicator
-                  (C := {y | ∀ i : Fin m, k ≤ (i : ℕ) →
-                    (∑ j, y j * b i j) ≤ β i})
-                  x)) :
-    ∀ x : Fin n → ℝ, f x ≠ (⊥ : EReal) := by
-  exact representable_pointwise_ne_bot
-    (n := n) (f := f) hrepr
-
 /-- membership in a transformed-image subset of Euclidean
 space can be transported to function coordinates via `WithLp.toLp`. -/
 private lemma mem_transformedImage_coordEuclid_transport
@@ -639,97 +612,6 @@ private lemma prodLinearEquivAppendCoord_symm_eq
     (prodLinearEquiv_append_coord (n := n)).symm z =
       (prodLinearEquiv_append (n := n)).symm (WithLp.toLp 2 z) := by
   rfl
-
-/-- the packed-coordinate embedding recovers each base
-coordinate at `Fin.castSucc`. -/
-private lemma prodLinearEquivAppendCoord_castSucc
-    {n : ℕ} (x0 : Fin n → ℝ) (μ0 : ℝ) (j0 : Fin n) :
-    x0 j0 = (prodLinearEquiv_append_coord (n := n) (x0, μ0)) (Fin.castSucc j0) := by
-  rw [prodLinearEquiv_append_coord_apply]
-  change x0 j0 = Fin.append x0 (fun _ : Fin 1 => μ0) (Fin.castAdd 1 j0)
-  simp
-
-/-- the last packed coordinate equals the appended scalar. -/
-private lemma prodLinearEquivAppendCoord_last
-    {n : ℕ} (x0 : Fin n → ℝ) (μ0 : ℝ) :
-    μ0 = (prodLinearEquiv_append_coord (n := n) (x0, μ0)) (Fin.last n) := by
-  rw [prodLinearEquiv_append_coord_apply]
-  have hlast : Fin.natAdd n (0 : Fin 1) = Fin.last n := by
-    simpa using (Fin.natAdd_last (n := n) (m := 0))
-  rw [← hlast]
-  change μ0 = Fin.append x0 (fun _ : Fin 1 => μ0) (Fin.natAdd n 0)
-  simp
-
-/-- dot product in packed coordinates splits as base
-dot product plus product of the appended scalar coordinates. -/
-private lemma dotProduct_prodLinearEquivAppendCoord
-    {n : ℕ} (p q : (Fin n → ℝ) × ℝ) :
-    dotProduct
-      (prodLinearEquiv_append_coord (n := n) p)
-      (prodLinearEquiv_append_coord (n := n) q) =
-      dotProduct p.1 q.1 + p.2 * q.2 := by
-  obtain ⟨x, μ⟩ := p
-  obtain ⟨y, ν⟩ := q
-  rw [prodLinearEquiv_append_coord_apply, prodLinearEquiv_append_coord_apply]
-  change dotProduct (Fin.append x (fun _ : Fin 1 => μ)) (Fin.append y (fun _ : Fin 1 => ν)) = _
-  rw [dotProduct_finAppend]
-  simp [dotProduct]
-
-/-- dot products against packed normals `(b_i, -1)` decode to
-the affine expression `dotProduct (b_i) x - μ` at pulled-back coordinates. -/
-private lemma dotPacked_point
-    {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ))) =
-      dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
-        ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
-  let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm y
-  have hy : prodLinearEquiv_append_coord (n := n) q = y := by
-    simp [q]
-  calc
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ)))
-        = dotProduct (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ))) y := by
-            simp [dotProduct_comm]
-    _ = dotProduct
-          (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ)))
-          (prodLinearEquiv_append_coord (n := n) q) := by
-            simp [hy]
-    _ = dotProduct (b i) q.1 + (-1 : ℝ) * q.2 := by
-          simpa using
-            dotProduct_prodLinearEquivAppendCoord
-              (n := n) (p := (b i, (-1 : ℝ))) (q := q)
-    _ = dotProduct (b i) q.1 - q.2 := by
-          ring
-    _ = dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
-          ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
-            simp [q]
-
-/-- dot products against packed normals `(b_i, 0)` decode to
-`dotProduct (b_i) x` at pulled-back coordinates. -/
-private lemma dotPacked_direction
-    {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) =
-      dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
-  let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm y
-  have hy : prodLinearEquiv_append_coord (n := n) q = y := by
-    simp [q]
-  calc
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ)))
-        = dotProduct (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) y := by
-            simp [dotProduct_comm]
-    _ = dotProduct
-          (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ)))
-          (prodLinearEquiv_append_coord (n := n) q) := by
-            simp [hy]
-    _ = dotProduct (b i) q.1 + (0 : ℝ) * q.2 := by
-          simpa using
-            dotProduct_prodLinearEquivAppendCoord
-              (n := n) (p := (b i, (0 : ℝ))) (q := q)
-    _ = dotProduct (b i) q.1 := by
-          ring
-    _ = dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
-          simp [q]
 
 /-- the transformed-epigraph image is upward closed in the
 last coordinate at fixed base point. -/
@@ -1011,10 +893,7 @@ private lemma lastCoordGuard_polyhedral
         dotProduct z (b i) =
           -((prodLinearEquiv_append_coord (n := n)).symm z).2 := by
       have hdotRaw :=
-        dotPacked_point
-          (n := n) (m := 1)
-          (b := fun _ : Fin 1 => (fun _ : Fin n => (0 : ℝ)))
-          i z
+        prodLinearEquiv_append_coord.dotProduct_neg_one (fun _ : Fin n => 0) z
       simpa [b, dotProduct] using hdotRaw
     have hle : dotProduct z (b i) ≤ β i := by
       have hneg : -((prodLinearEquiv_append_coord (n := n)).symm z).2 ≤ 0 :=
@@ -1028,10 +907,7 @@ private lemma lastCoordGuard_polyhedral
         dotProduct z (b 0) =
           -((prodLinearEquiv_append_coord (n := n)).symm z).2 := by
       have hdotRaw :=
-        dotPacked_point
-          (n := n) (m := 1)
-          (b := fun _ : Fin 1 => (fun _ : Fin n => (0 : ℝ)))
-          0 z
+        prodLinearEquiv_append_coord.dotProduct_neg_one (fun _ : Fin n => 0) z
       simpa [b, dotProduct] using hdotRaw
     have hle : -((prodLinearEquiv_append_coord (n := n)).symm z).2 ≤ 0 := by
       simpa [Set.mem_ofPred_eq, b, β, hdot] using hz0
@@ -1113,7 +989,7 @@ private lemma guardedSplitConstraintSet_polyhedral
             ∀ i : Fin m, k ≤ (i : ℕ) →
               dotProduct z
                 (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) ≤ β i}) :=
-    coordinatePolyhedral_inter hactive hdomain
+    hactive.inter hdomain
   by_cases hk0 : k = 0
   · have hguard :
       IsPolyhedralConvexSet (n + 1)
@@ -1132,28 +1008,9 @@ private lemma guardedSplitConstraintSet_polyhedral
                   (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) ≤ β i}) ∩
             {z : Fin (n + 1) → ℝ |
               0 ≤ ((prodLinearEquiv_append_coord (n := n)).symm z).2}) :=
-      coordinatePolyhedral_inter hsplit hguard
+      hsplit.inter hguard
     simpa [hk0] using hinter
   · simpa [hk0, Set.inter_univ] using hsplit
-
-/-- packed normals with last coordinate `-1` decode to
-the split affine expression after unpacking coordinates. -/
-private lemma dotPacked_point_finCases_normalForm
-    {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ))) =
-      dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
-        ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
-  simpa using dotPacked_point (n := n) (m := m) (b := b) i y
-
-/-- packed-direction normals with last coordinate `0` decode
-to the base-coordinate dot product after unpacking. -/
-private lemma dotPacked_direction_finCases_normalForm
-    {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) =
-      dotProduct (b i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
-  simpa using dotPacked_direction (n := n) (m := m) (b := b) i y
 
 /-- evaluating the packed normal `(b_i, -1)` at base
 coordinates recovers the coefficient function `b_i`. -/
@@ -1161,7 +1018,7 @@ private lemma packedNormal_point_eq_finCases
     {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m) (j : Fin n) :
     (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ))) (Fin.castSucc j) = b i j := by
   exact
-    (prodLinearEquivAppendCoord_castSucc
+    (helperForTheorem_19_2_prodLinearEquivAppendCoord_castSucc
       (n := n) (x0 := b i) (μ0 := (-1 : ℝ)) (j0 := j)).symm
 
 /-- evaluating the packed normal `(b_i, 0)` at base
@@ -1170,7 +1027,7 @@ private lemma packedNormal_direction_eq_finCases
     {n m : ℕ} {b : Fin m → Fin n → ℝ} (i : Fin m) (j : Fin n) :
     (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ))) (Fin.castSucc j) = b i j := by
   exact
-    (prodLinearEquivAppendCoord_castSucc
+    (helperForTheorem_19_2_prodLinearEquivAppendCoord_castSucc
       (n := n) (x0 := b i) (μ0 := (0 : ℝ)) (j0 := j)).symm
 
 /-- an epigraph upper bound on the represented value at `x`
@@ -1321,7 +1178,7 @@ private lemma counterexample_not_mem_finCases_split
       dotProduct z0 (Fin.cases (-1 : ℝ) (fun _ : Fin 1 => (0 : ℝ))) = (1 : ℝ) := by
     have h0 : z0 0 = (-1 : ℝ) := by
       simpa [z0, prodLinearEquiv_append_coord] using
-        (prodLinearEquivAppendCoord_castSucc
+        (helperForTheorem_19_2_prodLinearEquivAppendCoord_castSucc
           (n := 1) (x0 := fun _ : Fin 1 => (-1 : ℝ)) (μ0 := (0 : ℝ)) (j0 := (0 : Fin 1))).symm
     calc
       dotProduct z0 (Fin.cases (-1 : ℝ) (fun _ : Fin 1 => (0 : ℝ)))
@@ -1452,8 +1309,7 @@ private lemma representation_transformedImage_eq_constraints_with_lastCoord_guar
               (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ)))
               = dotProduct (b i) x - μ := by
                   simpa [x, μ] using
-                    (dotPacked_point
-                      (n := n) (m := m) (b := b) i z)
+                    prodLinearEquiv_append_coord.dotProduct_neg_one (b i) z
           _ = dotProduct x (b i) - μ := by rw [dotProduct_comm]
           _ = (∑ j, x j * b i j) - μ := by simp [dotProduct]
       linarith [hAffine, hdot]
@@ -1472,8 +1328,7 @@ private lemma representation_transformedImage_eq_constraints_with_lastCoord_guar
               (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ)))
               = dotProduct (b i) x := by
                   simpa [x] using
-                    (dotPacked_direction
-                      (n := n) (m := m) (b := b) i z)
+                    prodLinearEquiv_append_coord.dotProduct_zero (b i) z
           _ = dotProduct x (b i) := by rw [dotProduct_comm]
           _ = (∑ j, x j * b i j) := by simp [dotProduct]
       simpa [hdot] using hDomainIneq
@@ -1537,8 +1392,7 @@ private lemma representation_transformedImage_eq_constraints_with_lastCoord_guar
               (prodLinearEquiv_append_coord (n := n) (b i, (0 : ℝ)))
               = dotProduct (b i) x := by
                   simpa [x] using
-                    (dotPacked_direction
-                      (n := n) (m := m) (b := b) i z)
+                    prodLinearEquiv_append_coord.dotProduct_zero (b i) z
           _ = dotProduct x (b i) := by rw [dotProduct_comm]
           _ = (∑ j, x j * b i j) := by simp [dotProduct]
       simpa [hdot] using hPacked
@@ -1563,8 +1417,7 @@ private lemma representation_transformedImage_eq_constraints_with_lastCoord_guar
               (prodLinearEquiv_append_coord (n := n) (b i, (-1 : ℝ)))
               = dotProduct (b i) x - μ := by
                   simpa [x, μ] using
-                    (dotPacked_point
-                      (n := n) (m := m) (b := b) i z)
+                    prodLinearEquiv_append_coord.dotProduct_neg_one (b i) z
           _ = dotProduct x (b i) - μ := by rw [dotProduct_comm]
           _ = (∑ j, x j * b i j) - μ := by simp [dotProduct]
       linarith [hPacked, hdot]
@@ -1634,10 +1487,7 @@ private lemma convexFunctionOn_of_polyhedralTransformedEpigraph
     exact hpoly
   have hconvImage :
       Convex ℝ ((fun p => e p) '' epigraph (Set.univ : Set (Fin n → ℝ)) g) :=
-    coordinatePolyhedral_convex
-      (n := n + 1)
-      (C := ((fun p => e p) '' epigraph (Set.univ : Set (Fin n → ℝ)) g))
-      hpolyCoord
+    hpolyCoord.convex
   have hconvPreimage :
       Convex ℝ (((fun p => e p) ⁻¹'
         (((fun p => e p) '' epigraph (Set.univ : Set (Fin n → ℝ)) g)))) := by
@@ -1743,7 +1593,7 @@ private lemma rawHalfspaces_lastCoord_nonpos
               simp [q]
       _ = dotProduct x0 q.1 + (μ0 + t) * q.2 := by
             simpa [q] using
-              dotProduct_prodLinearEquivAppendCoord
+              dotProduct_prodLinearEquiv_append_coord
                 (n := n) (p := (x0, μ0 + t)) (q := q)
   have hdot_0_coord :
       dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ0)) (a i) =
@@ -1756,7 +1606,7 @@ private lemma rawHalfspaces_lastCoord_nonpos
               simp [q]
       _ = dotProduct x0 q.1 + μ0 * q.2 := by
             simpa [q] using
-              dotProduct_prodLinearEquivAppendCoord
+              dotProduct_prodLinearEquiv_append_coord
                 (n := n) (p := (x0, μ0)) (q := q)
   have hd_eq : d = dotProduct x0 q.1 + μ0 * q.2 := by
     simpa [d, prodLinearEquiv_append_coord] using hdot_0_coord
@@ -1764,7 +1614,7 @@ private lemma rawHalfspaces_lastCoord_nonpos
     have hqlast :
         q.2 = (prodLinearEquiv_append_coord (n := n) q) (Fin.last n) := by
       simpa using
-        prodLinearEquivAppendCoord_last
+        helperForTheorem_19_2_prodLinearEquivAppendCoord_last
           (n := n) (x0 := q.1) (μ0 := q.2)
     have hqa :
         (prodLinearEquiv_append_coord (n := n) q) (Fin.last n) = a i (Fin.last n) := by
@@ -1873,7 +1723,7 @@ private lemma nonempty_nonbot_forces_negative_lastCoeff_constraint
                   simp [q]
           _ = dotProduct x0 q.1 + μ * q.2 := by
                 simpa [q] using
-                  dotProduct_prodLinearEquivAppendCoord
+                  dotProduct_prodLinearEquiv_append_coord
                     (n := n) (p := (x0, μ)) (q := q)
       have hdotμ0 :
           dotProduct (prodLinearEquiv_append_coord (n := n) (x0, μ0)) (a i) =
@@ -1886,13 +1736,13 @@ private lemma nonempty_nonbot_forces_negative_lastCoeff_constraint
                   simp [q]
           _ = dotProduct x0 q.1 + μ0 * q.2 := by
                 simpa [q] using
-                  dotProduct_prodLinearEquivAppendCoord
+                  dotProduct_prodLinearEquiv_append_coord
                     (n := n) (p := (x0, μ0)) (q := q)
       have hq2_eq0 : q.2 = 0 := by
         have hqlast :
             q.2 = (prodLinearEquiv_append_coord (n := n) q) (Fin.last n) := by
           simpa using
-            prodLinearEquivAppendCoord_last
+            helperForTheorem_19_2_prodLinearEquivAppendCoord_last
               (n := n) (x0 := q.1) (μ0 := q.2)
         have hqa :
             (prodLinearEquiv_append_coord (n := n) q) (Fin.last n) = a i (Fin.last n) := by
@@ -2067,7 +1917,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
               (prodLinearEquiv_append_coord (n := n)
                   (b (Fin.castAdd l j), (-1 : ℝ))) (Fin.last n) = (-1 : ℝ) := by
             have hlastPacked :=
-              prodLinearEquivAppendCoord_last
+              helperForTheorem_19_2_prodLinearEquivAppendCoord_last
                 (n := n) (x0 := b (Fin.castAdd l j)) (μ0 := (-1 : ℝ))
             simpa using hlastPacked.symm
           have ht_ne : t ≠ 0 := ne_of_gt ht_pos
@@ -2088,7 +1938,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
                   (b (Fin.castAdd l j), (-1 : ℝ))) (Fin.castSucc u0) =
                 b (Fin.castAdd l j) u0 := by
             have hcastPacked :=
-              prodLinearEquivAppendCoord_castSucc
+              helperForTheorem_19_2_prodLinearEquivAppendCoord_castSucc
                 (n := n) (x0 := b (Fin.castAdd l j)) (μ0 := (-1 : ℝ)) (j0 := u0)
             simpa using hcastPacked.symm
           have hbcast :
@@ -2153,7 +2003,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
               (prodLinearEquiv_append_coord (n := n)
                   (b (Fin.natAdd k j), (0 : ℝ))) (Fin.last n) = (0 : ℝ) := by
             have hlastPacked :=
-              prodLinearEquivAppendCoord_last
+              helperForTheorem_19_2_prodLinearEquivAppendCoord_last
                 (n := n) (x0 := b (Fin.natAdd k j)) (μ0 := (0 : ℝ))
             simpa using hlastPacked.symm
           calc
@@ -2167,7 +2017,7 @@ private lemma rawHalfspaces_to_finBlockPackedRepresentationData
                   (b (Fin.natAdd k j), (0 : ℝ))) (Fin.castSucc u0) =
                 b (Fin.natAdd k j) u0 := by
             have hcastPacked :=
-              prodLinearEquivAppendCoord_castSucc
+              helperForTheorem_19_2_prodLinearEquivAppendCoord_castSucc
                 (n := n) (x0 := b (Fin.natAdd k j)) (μ0 := (0 : ℝ)) (j0 := u0)
             simpa using hcastPacked.symm
           have hbcast :
@@ -2531,16 +2381,7 @@ private lemma representation_implies_polyhedralConvexFunction_via_transformedIma
           {z : Fin (n + 1) → ℝ |
             ∀ i : Fin m, k ≤ (i : ℕ) →
               dotProduct z (Fin.cases (0 : ℝ) (b i)) ≤ β i}) :=
-    coordinatePolyhedral_convex
-      (n := n + 1)
-      (C :=
-        {z : Fin (n + 1) → ℝ |
-            ∀ i : Fin m, (i : ℕ) < k →
-              dotProduct z (Fin.cases (-1 : ℝ) (b i)) ≤ β i} ∩
-          {z : Fin (n + 1) → ℝ |
-            ∀ i : Fin m, k ≤ (i : ℕ) →
-              dotProduct z (Fin.cases (0 : ℝ) (b i)) ≤ β i})
-      hpolyLifted
+    hpolyLifted.convex
   have hnonbotG : ∀ x : Fin n → ℝ, g x ≠ (⊥ : EReal) := hpointwise_nonbot
   have hkData : k ≤ m := hk
   have hconvLiftedData :
@@ -2647,7 +2488,7 @@ theorem iff_maxAffine_add_extendedIndicator
         representation_implies_polyhedralConvexFunction_via_transformedImage
           (n := n) (f := f) hrepr
     · exact
-        representation_implies_pointwise_nonbot_sideCondition
+        representable_pointwise_ne_bot
           (n := n) (f := f) hrepr
 
 end PolyhedralConvexFunction

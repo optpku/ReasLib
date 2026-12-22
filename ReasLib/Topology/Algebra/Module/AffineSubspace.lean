@@ -124,7 +124,7 @@ theorem Submodule.isOpenMap_mkQ_restrict {E : Type*} [NormedAddCommGroup E]
     IsOpenMap ((D.mkQ.comp V.subtype).codRestrict (V.map D.mkQ)
       (fun v => ⟨(v : E), v.2, rfl⟩)) := by
   -- Local instance justification (proof-local temporary data): Closedness of this particular submodule gives the quotient its Hausdorff topology for the finite-dimensional open mapping theorem.
-  letI : IsClosed (D : Set E) := D.closed_of_finiteDimensional
+  let : IsClosed (D : Set E) := D.closed_of_finiteDimensional
   apply LinearMap.isOpenMap_of_finiteDimensional
   rintro ⟨y, hy⟩
   obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy

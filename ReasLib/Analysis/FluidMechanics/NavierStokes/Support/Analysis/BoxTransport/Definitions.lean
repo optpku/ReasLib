@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/Analysis/BoxTransport/Definitions.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
 
 namespace OAI
@@ -13,14 +14,10 @@ noncomputable section
 open scoped Topology
 open scoped BigOperators ContDiff
 
-open scoped BigOperators ContDiff
-
 namespace BoxTransport.Routing
 
 abbrev Space := Fin 3 → ℝ
-abbrev RationalSpace := Fin 3 → ℚ
 abbrev SpaceTime := ℝ × Space
-abbrev RationalSpaceTime := ℚ × RationalSpace
 abbrev Field := SpaceTime → Space
 
 abbrev Axis := Option (Fin 3)
@@ -31,17 +28,17 @@ def coordinateDirection : Axis → SpaceTime
   | none => (1, 0)
   | some j => (0, coordinateVector j)
 
-def realPoint (q : RationalSpace) : Space := fun j => (q j : ℝ)
+def realPoint (q : RationalVector3) : Space := fun j => (q j : ℝ)
 
 def realSpaceTime (q : RationalSpaceTime) : SpaceTime := (q.1, realPoint q.2)
 
 def realBox (c r : Space) : Set Space :=
   {x | ∀ j, |x j - c j| ≤ r j}
 
-def solidBox (a h : RationalSpace) : Set Space :=
+def solidBox (a h : RationalVector3) : Set Space :=
   realBox (realPoint a) (realPoint h)
 
-def prescribedAffine (a b h k : RationalSpace) (x : Space) : Space :=
+def prescribedAffine (a b h k : RationalVector3) (x : Space) : Space :=
   fun j => (b j : ℝ) + ((k j / h j : ℚ) : ℝ) * (x j - (a j : ℝ))
 
 noncomputable def mixedDerivative : List Axis → Field → Field
@@ -87,7 +84,7 @@ def IsGlobalFlow (U : Field) (Φ : ℝ → Space → Space) : Prop :=
     (∀ (x : Space) (γ : ℝ → Space), γ 0 = x →
       (∀ t, HasDerivAt γ (U (t, γ t)) t) → ∀ t, γ t = Φ t x)
 
-def Delivers {n : ℕ} (a b h k : Fin n → RationalSpace)
+def Delivers {n : ℕ} (a b h k : Fin n → RationalVector3)
     (Φ : ℝ → Space → Space) : Prop :=
   ∀ i, ∃ O : Set Space, IsOpen O ∧ solidBox (a i) (h i) ⊆ O ∧
     ∀ x ∈ O, Φ 1 x = prescribedAffine (a i) (b i) (h i) (k i) x

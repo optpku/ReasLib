@@ -907,7 +907,7 @@ theorem mem_bottomAt_or_exists_basin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a�
     have hunit : dfV I f D.V (D.flow (f x - a₁) x) = -1 := by
       refine D.unit _ (by rw [mem_preimage, hfy]; exact hcI) fun p hp hmem => ?_
       exact π_notMem_closedSmallBall hΩ p hp (D.smallBall_subset_closedSmallBall p hp hmem)
-    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt hf hunit).and self_mem_nhdsWithin).exists
+    obtain ⟨t, ht, ht0⟩ := ((eventually_f_flow_lt_of_dfV_eq_neg_one hf hunit).and self_mem_nhdsWithin).exists
     have ht0' : (0 : ℝ) < t := ht0
     refine ⟨f x - a₁ + t, by linarith [hx.1], ?_⟩
     rw [← flow_flow]
@@ -995,7 +995,7 @@ theorem armPt_negPart_coord {q : M} (d : MorseNormalChart I f q) (hk : d.k = 1) 
     negPart d.hk (d.armPt hk ε i) ⟨0, by omega⟩ =
       (if i = 0 then 1 else -1) * Real.sqrt (2 * ε) := by
   unfold MorseNormalChart.armPt
-  rw [ModelField.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
+  rw [Morse.CellAttachment.negPart_recombine, PiLp.smul_apply, PiLp.single_apply,
     ite_eq_left rfl, smul_eq_mul, mul_one]
 
 end MorseNormalChart

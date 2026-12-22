@@ -316,10 +316,10 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family
           cuttingSphereComponent hδ f hf hdisj (j, false) ∉ R)
         (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           (p.recenterConstant * δ) (p.modelOrder + 4))
         (_ : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (_ : ∀ b : Bidx, (d b).retainedSide = true)
         (eB : E.RetainedBoundaryIndex ≃ Bidx)
         (_ : ∀ b, HEq b.val (eB b).val)
@@ -329,7 +329,7 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family
         (_ : ∀ b, (S b).order = p.modelOrder + 4)
         (_ : ∀ b, HEq (S b).neck (d (eB b)).oriented.toNormalizedNeck)
         (_ : ∀ b : Bidx,
-          |metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          |metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt E.terminal.metric (x₀ b.val.1) - 1| ≤ p.recenterConstant * δ)
         (_ : ∀ c : ℝ, 0 < c →
           (∀ z, InFixedHamiltonIveyRegion E.terminal.metric c z) →
@@ -477,10 +477,10 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family_terminal
           cuttingSphereComponent hδ f hf hdisj (j, false) ∉ R)
         (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           (p.recenterConstant * δ) (p.modelOrder + 4))
         (_ : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (_ : ∀ b : Bidx, (d b).retainedSide = true)
         (eB : E.RetainedBoundaryIndex ≃ Bidx)
         (_ : ∀ b, HEq b.val (eB b).val)
@@ -490,7 +490,7 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family_terminal
         (_ : ∀ b, (S b).order = p.modelOrder + 4)
         (_ : ∀ b, HEq (S b).neck (d (eB b)).oriented.toNormalizedNeck)
         (_ : ∀ b : Bidx,
-          |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt L.metric (x₀ b.val.1) - 1| ≤ p.recenterConstant * δ)
         (_ : ∀ c : ℝ, 0 < c →
           (∀ z, InFixedHamiltonIveyRegion L.metric c z) →
@@ -529,7 +529,7 @@ section
 universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 section Static
 
@@ -679,10 +679,10 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family_stage
           cuttingSphereComponent hδ f hf hdisj (j, false) ∉ R)
         (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
           (p.recenterConstant * δ) (p.modelOrder + 4))
         (_ : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (_ : ∀ b : Bidx, (d b).retainedSide = true)
         (eB : E.RetainedBoundaryIndex ≃ Bidx)
         (_ : ∀ b, HEq b.val (eB b).val)
@@ -692,7 +692,7 @@ private theorem exists_preparedCutoffEventGeometry_of_static_family_stage
         (_ : ∀ b, (S b).order = p.modelOrder + 4)
         (_ : ∀ b, HEq (S b).neck (d (eB b)).oriented.toNormalizedNeck)
         (_ : ∀ b : Bidx,
-          |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+          |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
             metricScalarAt L.metric (x₀ b.val.1) - 1| ≤ p.recenterConstant * δ)
         (_ : ∀ c : ℝ, 0 < c →
           (∀ z, InFixedHamiltonIveyRegion L.metric c z) →
@@ -863,7 +863,7 @@ private theorem finite_presented_static_cap_inclusion_cap_stage
         (d₀ : ∀ i, normalizedDatum L.metric (x₀ i) (precision i) (order i))
         (k' : Bidx → ℕ)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx),
@@ -931,9 +931,9 @@ private def finitePresentedStaticCapsOfStage
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -1050,9 +1050,9 @@ private theorem hasCanonicalWindow_of_finite_metric
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -1062,7 +1062,7 @@ private theorem hasCanonicalWindow_of_finite_metric
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx)
           (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b),
           (∀ b, (S b).neck.scale = metricScalarAt L.metric
-            ((d₀ (e b).val.1).offsetPoint (cuttingSign_sq (e b).val.2))) →
+            ((d₀ (e b).val.1).offsetPoint (Bool.realSign_sq (e b).val.2))) →
           (∀ b z, (S b).window z =
             finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
@@ -1097,7 +1097,7 @@ private theorem hasCanonicalWindow_of_finite_metric
   exact hasCanonicalWindow_of_terminal_window
     (P := DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation M orientation) (Q := DifferentialGeometry.Topology.ClosedOrientedManifold.ofSmoothOrientation Ret oRet)
     (E := E) (fixed := fixed) (D := D) (accuracy := ε) (m := m) (b := b)
-    (x₀ := (d₀ (e b).val.1).offsetPoint (cuttingSign_sq (e b).val.2))
+    (x₀ := (d₀ (e b).val.1).offsetPoint (Bool.realSign_sq (e b).val.2))
     (δ := c * precision (e b).val.1) (k := k' (e b))
     (S b) G L hG hL (d (e b)) (w (e b)) (hscale b) hmetric (hcap b)
 
@@ -1139,9 +1139,9 @@ private theorem hasCanonicalWindow_of_finite_metric_stage
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -1151,7 +1151,7 @@ private theorem hasCanonicalWindow_of_finite_metric_stage
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx)
           (S : ∀ b : E.RetainedBoundaryIndex, E.PresentedStaticCap fixed D m ε b),
           (∀ b, (S b).neck.scale = metricScalarAt L.metric
-            ((d₀ (e b).val.1).offsetPoint (cuttingSign_sq (e b).val.2))) →
+            ((d₀ (e b).val.1).offsetPoint (Bool.realSign_sq (e b).val.2))) →
           (∀ b z, (S b).window z =
             finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three transitionEnd_pos
               hδ f hf hdisj hs R c hc (e b) ((w (e b)).window z)) →
@@ -1211,10 +1211,10 @@ private abbrev preparedHornCutoffEvent
             let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
             ∃ (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
               (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                 (p.recenterConstant * δ) (p.modelOrder + 4))
               (hmap : ∀ b, (dCap b).map =
-                (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
               (hside : ∀ b, (dCap b).retainedSide = true)
               (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                 p.fixed.collarLength p.fixed.collar_pos p.modelRadius
@@ -1238,7 +1238,7 @@ private abbrev preparedHornCutoffEvent
               (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
               (∀ b : Bidx,
                 |metricScalarAt D.terminal.metric
-                  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                     metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                   p.recenterConstant * δ) ∧
               HEq E.outputMetric
@@ -1257,7 +1257,7 @@ private abbrev preparedHornCutoffEvent
                   (dCap (eB b)).oriented.toNormalizedNeck) ∧
                 (∀ b, (S b).neck.scale =
                   metricScalarAt D.terminal.metric
-                    ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                    ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                 (∀ b (z : standardCapWindow p.modelRadius),
                   HEq ((S b).inclusion ((S b).witness.window z))
                     (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -1438,7 +1438,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
   have hSN := fun b => (hCaps b).2.2.1
   have hSwindow := fun b => (hCaps b).2.2.2
   have hSscale (b) : (S b).neck.scale = metricScalarAt D.terminal.metric
-      ((d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2)) :=
+      ((d (eBoundary b).val.1).offsetPoint (Bool.realSign_sq (eBoundary b).val.2)) :=
     presented_static_cap_scale_of_terminal_neck_heq (S b) D.slab D.terminal hG hL
       (dCap (eBoundary b)) (hSδ b) (hSk b) (hSN b)
   have hmarkWindow : transitionEnd < p.modelRadius + 1 → ∀ b (z : ThreeBall),
@@ -1454,7 +1454,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_and_
       (fun _ => p.modelOrder + 4) dCap w eBoundary hBoundaryLabel b (S b) z
     exact ((w (eBoundary b)).exists_window_preimage_cap
       (E := ThreeSpace) (H := ThreeSpace) (M := D.slab.terminalRegularOpen) (I := ThreeModel)
-      (g := D.terminal.metric) (x₀ := (d (eBoundary b).val.1).offsetPoint (cuttingSign_sq (eBoundary b).val.2))
+      (g := D.terminal.metric) (x₀ := (d (eBoundary b).val.1).offsetPoint (Bool.realSign_sq (eBoundary b).val.2))
       (δ := p.recenterConstant * δ) (k := p.modelOrder + 4) (d := dCap (eBoundary b))
       (A := p.fixed.collarLength) (hA := p.fixed.collar_pos) (D := p.modelRadius)
       (m := p.modelOrder) (ε := p.modelAccuracy) hfit (B (eBoundary b).val z)).imp fun u hu =>
@@ -1552,10 +1552,10 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_canonical_window
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (p.recenterConstant * δ) (p.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     p.fixed.collarLength p.fixed.collar_pos p.modelRadius
@@ -1579,7 +1579,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_canonical_window
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       p.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -1598,7 +1598,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_canonical_window
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow p.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -1684,10 +1684,10 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps_prec
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (p.recenterConstant * δ) (p.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     p.fixed.collarLength p.fixed.collar_pos p.modelRadius
@@ -1711,7 +1711,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps_prec
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       p.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -1730,7 +1730,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps_prec
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow p.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -1810,10 +1810,10 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps :
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (p.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (p.recenterConstant * δ) (p.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     p.fixed.collarLength p.fixed.collar_pos p.modelRadius
@@ -1837,7 +1837,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps :
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       p.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -1856,7 +1856,7 @@ private theorem exists_prepared_horn_cutoff_event_at_scale_with_finite_caps :
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow p.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -2485,10 +2485,10 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (parameters.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (parameters.recenterConstant * δ) (parameters.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
@@ -2512,7 +2512,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       parameters.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -2531,7 +2531,7 @@ private theorem exists_horn_cutoff_history_extension_with_static_caps_and_origin
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow parameters.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -2685,10 +2685,10 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (parameters.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (parameters.recenterConstant * δ) (parameters.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
@@ -2712,7 +2712,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       parameters.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -2731,7 +2731,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_canon
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow parameters.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -2868,10 +2868,10 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (parameters.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (parameters.recenterConstant * δ) (parameters.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
@@ -2895,7 +2895,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       parameters.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -2914,7 +2914,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow parameters.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three
@@ -3052,10 +3052,10 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                 let Bidx := {b : Fin n × Bool // cuttingSphereComponent hδ f hf hd b ∈ R}
                 ∃ (hrec : ∀ _ : Bidx, (parameters.recenterConstant * δ)⁻¹ + 1 ≤ δ⁻¹)
                   (dCap : ∀ b : Bidx, normalizedDatum D.terminal.metric
-                    ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+                    ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
                     (parameters.recenterConstant * δ) (parameters.modelOrder + 4))
                   (hmap : ∀ b, (dCap b).map =
-                    (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+                    (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
                   (hside : ∀ b, (dCap b).retainedSide = true)
                   (w : ∀ b, CanonicalStaticInsertionWitness (dCap b)
                     parameters.fixed.collarLength parameters.fixed.collar_pos parameters.modelRadius
@@ -3079,7 +3079,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                   (∀ j, metricScalarAt D.terminal.metric (x₀ j) = Q) ∧
                   (∀ b : Bidx,
                     |metricScalarAt D.terminal.metric
-                      ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+                      ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
                         metricScalarAt D.terminal.metric (x₀ b.val.1) - 1| ≤
                       parameters.recenterConstant * δ) ∧
                   HEq E.outputMetric
@@ -3098,7 +3098,7 @@ private theorem exists_uniform_horn_cutoff_history_extension_at_scale_with_stati
                       (dCap (eB b)).oriented.toNormalizedNeck) ∧
                     (∀ b, (S b).neck.scale =
                       metricScalarAt D.terminal.metric
-                        ((d₀ (eB b).val.1).offsetPoint (cuttingSign_sq (eB b).val.2))) ∧
+                        ((d₀ (eB b).val.1).offsetPoint (Bool.realSign_sq (eB b).val.2))) ∧
                     (∀ b (z : standardCapWindow parameters.modelRadius),
                       HEq ((S b).inclusion ((S b).witness.window z))
                         (finiteFullWitnessMap ThreeModel finrank_threeSpace_eq_three

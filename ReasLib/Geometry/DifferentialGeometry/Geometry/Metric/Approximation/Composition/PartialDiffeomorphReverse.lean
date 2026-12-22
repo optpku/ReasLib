@@ -23,7 +23,7 @@ namespace CheegerGromovCompactness
 open Bundle
 open scoped Manifold ContDiff
 
-private theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
+protected theorem Internal.add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
     (a - d) + (b - c) = (b - d) - (c - a) := by
   abel
 
@@ -419,7 +419,7 @@ theorem PartialDiffeomorphMetricApproximation.trans_reverse
           = (Pr - Tensor0SBundle.metricTensorField (I := I) h')
             - (P₂r - D₂.reverse.pullback) := by
         rw [hδ₀rdef, hδ₁rdef]
-        exact add_sub_add_sub_eq_sub_sub D₂.reverse.pullback Pr P₂r
+        exact Internal.add_sub_add_sub_eq_sub_sub D₂.reverse.pullback Pr P₂r
           (Tensor0SBundle.metricTensorField (I := I) h')
       apply (Tensor0SBundle.tensor0SSpaceFiberContinuousLinearEquiv
         (I := I) (2 + (a' + 1)) y).injective

@@ -151,6 +151,7 @@ theorem MeasureTheory.ae_birkhoffAverage_shift_sub_tendsto_zero
   rw [hrewrite ω]
   simpa using hω.sub (hconst ω)
 
+omit [IsProbabilityMeasure P] in
 /-- Membership in an almost invariant event is stable along all iterates on a full-measure set. -/
 private theorem orbitMembershipStable_ae_of_preimage_ae_eq
     (hτ : MeasurePreserving τ P P) {s : Set Ω} (hs : τ ⁻¹' s =ᵐ[P] s) :
@@ -175,6 +176,7 @@ limsup events of the corresponding threshold slices. -/
 private def strictUpperLimitEvent (τ : Ω → Ω) (g : Ω → ℝ) (ε : ℝ) : Set Ω :=
   ⋃ m : ℕ, limsup (α := Set Ω) (fun n : ℕ ↦ strictUpperSlice τ g ε m n) atTop
 
+omit [MeasurableSpace Ω] in
 /-- On an orbit with stable membership in the strict upper-limit event, membership is
 equivalent to positivity of a maximal orbit sum of the threshold-shifted observable
 restricted to that event. -/
@@ -265,7 +267,7 @@ private theorem strictUpperLimitEvent_supportedMaxOrbit_pointwise
             -- if the raw bad event never occurs along the orbit, the supported
             -- observable vanishes on every orbit point.
             simp [gε, birkhoffSum, horbit_not_mem]
-          simpa [maxBirkhoffSum_succ, ih, hsum_zero]
+          simp [maxBirkhoffSum_succ, ih, hsum_zero]
     have hmax_zero' :
         maxBirkhoffSum τ
             ((strictUpperLimitEvent τ g ε).indicator (fun ξ ↦ g ξ - ε)) n ω = 0 := by
@@ -273,6 +275,7 @@ private theorem strictUpperLimitEvent_supportedMaxOrbit_pointwise
     rw [hmax_zero'] at hn
     exact (lt_irrefl (0 : ℝ)) hn
 
+omit [IsProbabilityMeasure P] in
 /-- For an almost invariant strict upper-limit event, the union of the positive maximal-sum
 events of the threshold-shifted observable restricted to that event agrees with it
 almost everywhere. -/
@@ -304,6 +307,7 @@ private theorem strictUpperLimitEvent_supportedMaxOrbit_ae_eq
         ⟨n, hn⟩
       exact Set.mem_iUnion.2 ⟨n, hn⟩
 
+omit [IsProbabilityMeasure P] in
 /-- The strict upper-limit event of an integrable observable under a measure-preserving map
 is null measurable. -/
 private theorem strictUpperLimitEvent_nullMeasurable
@@ -337,7 +341,6 @@ private theorem strictUpperLimitEvent_nullMeasurable
         simpa only [Filter.EventuallyEqSet, Filter.EventuallyEq] using hs_ae n
     filter_upwards [hs_all] with ω hω
     exact propext <| by
-      change ω ∈ Filter.limsup t Filter.atTop ↔ ω ∈ Filter.limsup s Filter.atTop
       rw [mem_limsup_iff_frequently_mem, mem_limsup_iff_frequently_mem]
       exact frequently_congr (Filter.Eventually.of_forall fun n ↦ Iff.of_eq (hω n))
   refine (show NullMeasurableSet (Filter.limsup t Filter.atTop) P from
@@ -499,7 +502,7 @@ private theorem strictUpperLimitEvent_measure_zero
       ∫ ω in bad, (g ω - ε) ∂P = ∫ ω in bad, g ω ∂P - ∫ ω in bad, ε ∂P := by
         rw [integral_sub hg.integrableOn (integrable_const ε).integrableOn]
       _ = 0 - ∫ ω in bad, ε ∂P := by simp [hbad_g_zero]
-      _ = 0 - P.real bad * ε := by simp [setIntegral_const]
+      _ = 0 - P.real bad * ε := by simp
       _ = -ε * P.real bad := by ring
   have hineq : 0 ≤ -ε * P.real bad := by
     calc
@@ -516,6 +519,7 @@ private theorem strictUpperLimitEvent_measure_zero
   have hreal_zero : P.real bad = 0 := le_antisymm hreal_nonpos hreal_nonneg
   exact (measureReal_eq_zero_iff (μ := P) (s := bad)).1 hreal_zero
 
+omit [MeasurableSpace Ω] in
 /-- Outside the strict upper-limit event, every positive slack `1 / (m + 1)` gives an eventual
 upper bound on the Birkhoff averages of length `n + 1`. -/
 private theorem not_mem_strictUpperLimitEvent_iff

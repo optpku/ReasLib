@@ -11,7 +11,9 @@ public import ReasLib.Optimization.IntegerProgramming.StableSetCycleBounds
 public import ReasLib.Optimization.IntegerProgramming.StableSetPolytope
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.LinearAlgebra.Pi
+import ReasLib.Optimization.Constraints.ExposedFace
 public import Mathlib.GroupTheory.Perm.Fin
+import ReasLib.LinearAlgebra.Dual.Kernel
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
@@ -142,20 +144,6 @@ private lemma affineIndependentNoneOrSingle :
   rw [hvsub]
   exact (Pi.linearIndependent_single_one V ℝ).comp e he_injective
 
-/-- A nonzero linear functional on `ℝ^V` has codimension-one kernel. -/
-private lemma finrankKerEqCardSubOne {L : (V → ℝ) →ₗ[ℝ] ℝ}
-    (hL : L ≠ 0) :
-    Module.finrank ℝ (LinearMap.ker L) = Fintype.card V - 1 := by
-  classical
-  let f : Module.Dual ℝ (V → ℝ) := L
-  have hf : f ≠ 0 := by
-    simpa [f] using hL
-  have hker_add_one :
-      Module.finrank ℝ (LinearMap.ker L) + 1 = Fintype.card V := by
-    simpa [f, Module.finrank_fintype_fun_eq_card] using
-      Module.Dual.finrank_ker_add_one_of_ne_zero (f := f) hf
-  exact Nat.eq_sub_of_add_eq hker_add_one
-
 /-- The coefficient vector `c` defines the dot-product functional
 `x ↦ c ⬝ᵥ x`. -/
 private def stableSetDotProductLinearMap (c : V → ℝ) : (V → ℝ) →ₗ[ℝ] ℝ :=
@@ -173,46 +161,6 @@ private lemma stableSetDotProductLinearMap_eq_sum (c : V → ℝ) :
     stableSetDotProductLinearMap c = ∑ v, c v • LinearMap.proj v := by
   ext x
   simp [stableSetDotProductLinearMap_apply, dotProduct, LinearMap.sum_apply]
-
-/-- A nonempty valid equality slice is exposed. -/
-private lemma equalitySetIsExposed
-    {P : Set (V → ℝ)} {c x₀ : V → ℝ} {δ : ℝ}
-    (hvalid : ∀ ⦃x : V → ℝ⦄, x ∈ P → c ⬝ᵥ x ≤ δ)
-    (hx₀ : x₀ ∈ P)
-    (hx₀_eq : c ⬝ᵥ x₀ = δ) :
-    IsExposed ℝ P {x : V → ℝ | x ∈ P ∧ c ⬝ᵥ x = δ} := by
-  classical
-  have hvalid' : ∀ ⦃x : V → ℝ⦄, x ∈ P → stableSetDotProductLinearMap c x ≤ δ := by
-    intro x hx
-    simpa [stableSetDotProductLinearMap_apply] using hvalid hx
-  have hEq :
-      {x : V → ℝ | x ∈ P ∧ c ⬝ᵥ x = δ} =
-        (⟨stableSetDotProductLinearMap c,
-          (stableSetDotProductLinearMap c).continuous_of_finiteDimensional⟩ :
-          (V → ℝ) →L[ℝ] ℝ).toExposed P := by
-    ext x
-    constructor
-    · rintro ⟨hxP, hxEq⟩
-      refine ⟨hxP, fun y hyP ↦ ?_⟩
-      calc
-        stableSetDotProductLinearMap c y ≤ δ := hvalid' hyP
-        _ = stableSetDotProductLinearMap c x := by
-              simpa [stableSetDotProductLinearMap_apply] using hxEq.symm
-    · intro hx
-      refine ⟨hx.1, ?_⟩
-      have hx₀_le :
-          stableSetDotProductLinearMap c x₀ ≤ stableSetDotProductLinearMap c x :=
-        hx.2 x₀ hx₀
-      have hx_le :
-          stableSetDotProductLinearMap c x ≤ stableSetDotProductLinearMap c x₀ := by
-        simpa [stableSetDotProductLinearMap_apply, hx₀_eq] using hvalid' hx.1
-      -- The exposing functional is constant on the equality slice.
-      have hmap_eq :
-          stableSetDotProductLinearMap c x = stableSetDotProductLinearMap c x₀ :=
-        le_antisymm hx_le hx₀_le
-      simpa [stableSetDotProductLinearMap_apply, hx₀_eq] using hmap_eq
-  rw [hEq]
-  exact ContinuousLinearMap.toExposed.isExposed
 
 /-- The direction of a tight equality slice lies in the kernel of its
 defining linear functional. -/
@@ -258,6 +206,7 @@ private lemma coordinateNonneg_on_stableSetPolytope (v : V) {x : V → ℝ}
 private def cliqueLinearMap (K : Finset V) : (V → ℝ) →ₗ[ℝ] ℝ :=
   ∑ u ∈ K, LinearMap.proj u
 
+omit [Fintype V] in
 /-- `cliqueLinearMap K` evaluates as `K.sum x`. -/
 private lemma cliqueLinearMap_apply (K : Finset V) (x : V → ℝ) :
     cliqueLinearMap K x = K.sum x := by
@@ -265,28 +214,7 @@ private lemma cliqueLinearMap_apply (K : Finset V) (x : V → ℝ) :
   -- The clique functional is the coordinate sum over `K`.
   simp [cliqueLinearMap]
 
-/-- A stable set meets a clique in at most one vertex. -/
-private lemma clique_sum_stableSetIndicator_le_one
-    {K s : Finset V} (hK : G.IsClique K) (hs : G.IsIndepSet s) :
-    K.sum (fun v ↦ stableSetIndicator s v) ≤ 1 := by
-  classical
-  have hsum :
-      K.sum (fun v ↦ stableSetIndicator s v) = ((K.filter fun v ↦ v ∈ s).card : ℝ) := by
-    -- Summing the `0/1` coordinates counts the clique vertices that lie in `s`.
-    simp [stableSetIndicator, Finset.filter_mem_eq_inter]
-  have hcard : (K.filter fun v ↦ v ∈ s).card ≤ 1 := by
-    -- Two distinct vertices in the intersection would be both adjacent and nonadjacent.
-    refine Finset.card_le_one_iff.2 ?_
-    intro a b ha hb
-    by_contra hab
-    have haK : a ∈ K := (Finset.mem_filter.mp ha).1
-    have hbK : b ∈ K := (Finset.mem_filter.mp hb).1
-    have has : a ∈ s := (Finset.mem_filter.mp ha).2
-    have hbs : b ∈ s := (Finset.mem_filter.mp hb).2
-    exact (hs has hbs hab) (hK haK hbK hab)
-  rw [hsum]
-  exact_mod_cast hcard
-
+omit [Fintype V] in
 /-- Every vertex outside a maximal clique has a nonneighbor inside that
 clique. -/
 private lemma maximalCliqueExistsNonadjacentMem
@@ -487,14 +415,11 @@ theorem SimpleGraph.isFacetOf_coordinateZeroFace [Nonempty V] (v : V) :
     simpa [dotProduct, Pi.single_apply] using (neg_nonpos.mpr hxv)
   have hF_exposed : IsExposed ℝ (stableSetPolytope G) F := by
     -- The coordinate-zero slice is the equality case of the valid nonnegativity inequality.
-    have hEq :
-        F = {x : V → ℝ | x ∈ (stableSetPolytope G) ∧ (-Pi.single v (1 : ℝ) : V → ℝ) ⬝ᵥ x = 0} := by
+    have hEq : F = face_set (stableSetPolytope G) (-Pi.single v 1) 0 := by
       ext x
-      simp [F, SimpleGraph.coordinateZeroFace, dotProduct, Pi.single_apply]
-    have hzero_stab : (0 : V → ℝ) ∈ (stableSetPolytope G) :=
-      (SimpleGraph.mem_coordinateZeroFace_iff G v 0).1 hzero_mem |>.1
+      simp [F, SimpleGraph.coordinateZeroFace, mem_face_set_iff, dotProduct, Pi.single_apply]
     rw [hEq]
-    exact equalitySetIsExposed hvalid hzero_stab (by simp)
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (LinearMap.proj v) := by
     -- Differences of tight points preserve the vanishing `v`-coordinate.
@@ -529,7 +454,7 @@ theorem SimpleGraph.isFacetOf_coordinateZeroFace [Nonempty V] (v : V) :
             rw [SimpleGraph.mem_coordinateZeroFace_iff]
             refine ⟨?_, ?_⟩
             · simpa [stableSetIndicator_singleton] using hu
-            · simp [Pi.single_apply, u.2]
+            · simp [u.2]
           simpa [F, p] using huFace
     have hp_affine : AffineIndependent ℝ p := by
       simpa [p] using coordinateZeroFaceAffineIndependentFamily (V := V) v
@@ -537,7 +462,7 @@ theorem SimpleGraph.isFacetOf_coordinateZeroFace [Nonempty V] (v : V) :
         Module.finrank ℝ (affineSpan ℝ (Set.range p)).direction = Fintype.card V - 1 := by
       have hsubtype_card :
           Fintype.card U = Fintype.card V - 1 := by
-        simpa [U] using (Fintype.card_subtype_compl (p := fun u : V ↦ u = v))
+        simp [U]
       have hcard : Fintype.card (Option U) = Fintype.card V := by
         calc
           Fintype.card (Option U) = Fintype.card U + 1 := by simp
@@ -556,7 +481,8 @@ theorem SimpleGraph.isFacetOf_coordinateZeroFace [Nonempty V] (v : V) :
     simp at hEval
   have hface_dim_upper :
       Module.finrank ℝ (affineSpan ℝ F).direction ≤ Fintype.card V - 1 := by
-    simpa [finrankKerEqCardSubOne (V := V) hproj_ne] using Submodule.finrank_mono hdir_le
+    simpa [LinearMap.finrank_ker_eq_card_sub_one (V := V) hproj_ne] using
+      Submodule.finrank_mono hdir_le
   have hpoly_dim :
       Module.finrank ℝ (affineSpan ℝ (stableSetPolytope G)).direction = Fintype.card V := by
     rw [affineSpan_stableSetPolytope_eq_top (G := G), AffineSubspace.direction_top,
@@ -741,7 +667,7 @@ theorem SimpleGraph.finrank_supportedStableSetPolytope
         have huv : u ≠ v := by
           intro huv
           exact hu (huv ▸ hvS)
-        simp [Pi.single_apply, huv]
+        simp [huv]
     exact Submodule.subset_span hv_mem
   have h_span :
       Submodule.span ℝ P = Pi.spanSubset ℝ (↑S : Set V) :=
@@ -756,7 +682,7 @@ theorem SimpleGraph.finrank_supportedStableSetPolytope
     _ = Set.ncard (↑S : Set V) := by
           rw [Pi.dim_spanSubset]
     _ = S.card := by
-          simpa using (Set.ncard_coe_finset S)
+          simp
 
 /-- If a linear functional takes value `1` on a vector of `D`, then
 `D ∩ ker L` has codimension one inside `D`. -/
@@ -769,7 +695,7 @@ private theorem supportSubspace_finrank_inf_ker_add_one_of_eval_one
     -- Evaluating the restricted functional at the chosen witness prevents it from vanishing.
     intro hzero
     have hvalue := congrArg (fun f : D →ₗ[ℝ] ℝ ↦ f ⟨w, hwD⟩) hzero
-    simpa [LinearMap.domRestrict_apply, hw] using hvalue
+    simp [LinearMap.domRestrict_apply, hw] at hvalue
   have hdim :
       Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) + 1 =
         Module.finrank ℝ ↥D := by
@@ -782,9 +708,7 @@ private theorem supportSubspace_finrank_inf_ker_add_one_of_eval_one
         Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) := by
     -- The subtype embedding identifies the restricted kernel with the ambient kernel cut.
     rw [← hmap]
-    simpa using
-      (Submodule.finrank_map_subtype_eq (R := ℝ) (p := D)
-        (q := LinearMap.ker (L.domRestrict D)))
+    simp
   calc
     Module.finrank ℝ ↥(D ⊓ LinearMap.ker L) + 1
         = Module.finrank ℝ ↥(LinearMap.ker (L.domRestrict D)) + 1 := by
@@ -810,7 +734,7 @@ private theorem supportRestrictedZeroSum_finrank
     have huv : u ≠ v := by
       intro huv
       exact hu (huv ▸ hvS)
-    simp [Pi.single_apply, huv]
+    simp [huv]
   have hv_eval : L (Pi.single v (1 : ℝ)) = 1 := by
     -- The indicator of `S` evaluates to `1` on the basis vector anchored at a support vertex.
     calc
@@ -834,7 +758,7 @@ private theorem supportRestrictedZeroSum_finrank
       _ = Set.ncard (↑S : Set V) := by
             rw [Pi.dim_spanSubset]
       _ = S.card := by
-            simpa using (Set.ncard_coe_finset S)
+            simp
   -- Rearranging the codimension-one equality gives the desired support-size-minus-one formula.
   have hcard_pos : 1 ≤ S.card := by
     exact Finset.card_pos.mpr ⟨v, hvS⟩
@@ -893,7 +817,7 @@ private lemma supportedZeroSum_le_of_cyclicSteps
   classical
   have hmove : ∀ i, σ i ≠ i := by
     intro i
-    exact Equiv.Perm.mem_support.mp <| by simpa [hsupport]
+    exact Equiv.Perm.mem_support.mp <| by simp [hsupport]
   have horbit : ∀ n i,
       (Pi.single (f i) (1 : ℝ) - Pi.single (f ((σ ^ n) i)) 1 : V → ℝ) ∈ D := by
     intro n
@@ -940,7 +864,7 @@ private lemma supportedZeroSum_le_of_cyclicSteps
         intro i hi
         apply hv
         exact Finset.mem_map.mpr ⟨i, Finset.mem_univ i, hi⟩
-      simp [hxv, Pi.single_apply, hne]
+      simp [hxv, hne]
   rw [hxExpand]
   exact Submodule.sum_mem D fun i _ ↦ D.smul_mem (x (f i)) (hdiff i)
 
@@ -962,17 +886,18 @@ private theorem supportedStableSetEquality_isFacetOf
   let F : Set (V → ℝ) :=
     {x : V → ℝ | x ∈ (stableSetPolytope G) ∩ zero_outside S ∧ S.sum x = δ}
   obtain ⟨x₀, hx₀⟩ := hfaceNonempty
-  have hx₀Dot : stableSetIndicator S ⬝ᵥ x₀ = δ := by
-    simpa [stableSetIndicator_dotProduct] using hx₀.2
   have hvalidSupported :
       ∀ ⦃x : V → ℝ⦄, x ∈ (stableSetPolytope G) ∩ zero_outside S →
         stableSetIndicator S ⬝ᵥ x ≤ δ := by
     intro x hx
     simpa [stableSetIndicator_dotProduct] using hvalid hx.1
   have hExposed : IsExposed ℝ ((stableSetPolytope G) ∩ zero_outside S) F := by
-    -- Validity and the chosen tight point expose precisely the equality slice.
-    simpa [F, stableSetIndicator_dotProduct] using
-      equalitySetIsExposed hvalidSupported hx₀.1 hx₀Dot
+    have hEq :
+        F = face_set (stableSetPolytope G ∩ zero_outside S) (stableSetIndicator S) δ := by
+      ext x
+      simp only [F, Set.mem_ofPred_eq, mem_face_set_iff, stableSetIndicator_dotProduct]
+    rw [hEq]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalidSupported)
   have hupper :
       (affineSpan ℝ F).direction ≤
         Pi.spanSubset ℝ (↑S : Set V) ⊓
@@ -999,37 +924,6 @@ end SupportedFacetHelpers
 section FacetCombinatorialHelpers
 
 variable [Fintype V]
-
-/-- A zero cyclic offset identifies its two endpoints. -/
-private lemma cyclicOffset_eq_zero_iff {m : ℕ} [NeZero m] (i j : Fin m) :
-    Fin.cyclicOffset i j = 0 ↔ i = j := by
-  classical
-  -- Modular subtraction is zero exactly when the two residues agree.
-  rw [Fin.cyclicOffset_eq_sub_val]
-  constructor
-  · intro h
-    have hsub : j - i = 0 := Fin.ext h
-    exact (sub_eq_zero.mp hsub).symm
-  · rintro rfl
-    simp
-
-/-- Cyclic offset one is the successor relation generated by
-`finRotate`. -/
-private lemma cyclicOffset_eq_one_iff {m : ℕ} [NeZero m] (hm : 2 ≤ m) (i j : Fin m) :
-    Fin.cyclicOffset i j = 1 ↔ j = finRotate m i := by
-  classical
-  -- Translate the numerical offset to an equality in the additive group `Fin m`.
-  rw [Fin.cyclicOffset_eq_sub_val]
-  constructor
-  · intro h
-    have hone : (j - i : Fin m) = 1 := by
-      apply Fin.ext
-      simpa [Fin.val_one', Nat.mod_eq_of_lt hm] using h
-    have hadd := congrArg (fun z : Fin m ↦ z + i) hone
-    simpa [finRotate_apply, add_comm] using hadd
-  · rintro rfl
-    rw [finRotate_apply, add_comm, add_sub_cancel_right]
-    simp [Fin.val_one', Nat.mod_eq_of_lt hm]
 
 /-- The two directed offsets between distinct cyclic indices sum to
 the full cycle length. -/
@@ -1096,18 +990,18 @@ private lemma cyclicOffset_secondSuccessor_ge_two
     simpa [pow_succ', Equiv.Perm.mul_apply] using hpowNe 3 (by decide) (by omega)
   have hforwardZero : Fin.cyclicOffset i (σ (σ i)) ≠ 0 := by
     intro hzero
-    exact hsecondNe ((cyclicOffset_eq_zero_iff i (σ (σ i))).1 hzero |>.symm)
+    exact hsecondNe ((Fin.cyclicOffset_eq_zero_iff i (σ (σ i))).1 hzero |>.symm)
   have hforwardOne : Fin.cyclicOffset i (σ (σ i)) ≠ 1 := by
     intro hone
-    have hEq := (cyclicOffset_eq_one_iff (le_trans (by decide : 2 ≤ 5) hm)
+    have hEq := (Fin.cyclicOffset_eq_one_iff (le_trans (by decide : 2 ≤ 5) hm)
       i (σ (σ i))).1 hone
     exact hmove (σ.injective hEq)
   have hbackwardZero : Fin.cyclicOffset (σ (σ i)) i ≠ 0 := by
     intro hzero
-    exact hsecondNe ((cyclicOffset_eq_zero_iff (σ (σ i)) i).1 hzero)
+    exact hsecondNe ((Fin.cyclicOffset_eq_zero_iff (σ (σ i)) i).1 hzero)
   have hbackwardOne : Fin.cyclicOffset (σ (σ i)) i ≠ 1 := by
     intro hone
-    have hEq := (cyclicOffset_eq_one_iff (le_trans (by decide : 2 ≤ 5) hm)
+    have hEq := (Fin.cyclicOffset_eq_one_iff (le_trans (by decide : 2 ≤ 5) hm)
       (σ (σ i)) i).1 hone
     exact hthirdNe hEq.symm
   -- Excluding offsets zero and one leaves the required lower bounds.
@@ -1126,6 +1020,7 @@ private lemma cyclicSupport_sum_indicator_eq_card
   rw [CyclicSupport.vertexFinset, Finset.sum_map]
   simp [stableSetIndicator]
 
+omit [Fintype V] in
 /-- An indicator summed over any containing support has value equal to
 the cardinality of its own finite support. -/
 private lemma support_sum_indicator_eq_card
@@ -1143,7 +1038,7 @@ private lemma finRotate_pow_apply_val {m : ℕ} [NeZero m]
     (((finRotate m) ^ k) i).1 = (i.1 + k) % m := by
   classical
   induction k with
-  | zero => simpa [Nat.mod_eq_of_lt i.2]
+  | zero => simp [Nat.mod_eq_of_lt i.2]
   | succ k hk =>
       -- One more permutation power is one more addition in the cyclic index group.
       rw [pow_succ', Equiv.Perm.mul_apply, finRotate_apply, Fin.add_def, hk]
@@ -1165,6 +1060,7 @@ private lemma finRotate_pow_cyclicOffset {m : ℕ} [NeZero m]
   have hrecover : i + (j - i) = j := by abel
   exact congrArg Fin.val hrecover
 
+omit [Fintype V] in
 /-- Two powers below the length of a full cyclic rotation agree at one
 index only when their exponents agree. -/
 private lemma finRotate_pow_apply_injective_below_length
@@ -1227,6 +1123,7 @@ private def cycleIntervalSupport
   length := m
   verts := cycleIntervalVerts C i a m hbound
 
+omit [Fintype V] in
 /-- The zero-based chord interval satisfies the bound required by its
 cyclic-interval embedding. -/
 private lemma chordArcInterval_bound
@@ -1366,7 +1263,7 @@ private lemma cycleIntervalSupport_union_eq_vertexFinset
   rw [Finset.card_union_of_disjoint hdisjoint,
     cycleIntervalSupport_vertexFinset_card,
     cycleIntervalSupport_vertexFinset_card]
-  simpa [CycleSupport.vertexFinset, CyclicSupport.vertexFinset, hlength]
+  simp [CycleSupport.vertexFinset, CyclicSupport.vertexFinset, hlength]
 
 /-- Dividing the index of an even interval by two produces the index
 of its consecutive pair. -/
@@ -1517,6 +1414,7 @@ private lemma oddCycleSelectedIndices_card_le
   change A.card ≤ (C.length - 1) / 2
   omega
 
+omit [Fintype V] in
 /-- The even powers shorter than half an odd cycle act injectively on
 each cyclic label. -/
 private lemma oddCycleEvenOrbit_injective
@@ -1548,6 +1446,7 @@ private lemma oddCycleEvenOrbit_injective
   apply Fin.ext
   omega
 
+omit [Fintype V] in
 /-- Two points in the short even orbit cannot be cyclic successors. -/
 private lemma oddCycleEvenOrbit_not_successor
     (C : CycleSupport V) (q : ℕ) (hlength : C.length = 2 * q + 1)
@@ -1604,6 +1503,7 @@ private lemma oddCycleAlternatingSet_card
       exact C.verts.injective hab
     _ = q := Fintype.card_fin q
 
+omit [Fintype V] in
 /-- Every alternating odd-cycle set is contained in the cycle support.
 -/
 private lemma oddCycleAlternatingSet_subset_vertexFinset
@@ -1633,13 +1533,14 @@ private lemma oddCycleAlternatingSet_isIndepSet
   rcases Finset.mem_image.mp hv with ⟨b, -, rfl⟩
   intro hadj
   rcases hChordless.2 _ _ hadj with hab | hba
-  · have hnext := (cyclicOffset_eq_one_iff
+  · have hnext := (Fin.cyclicOffset_eq_one_iff
       (le_trans (by decide : 2 ≤ 3) C.length_ge_three) _ _).1 hab
     exact oddCycleEvenOrbit_not_successor C q hlength i a b hnext.symm
-  · have hnext := (cyclicOffset_eq_one_iff
+  · have hnext := (Fin.cyclicOffset_eq_one_iff
       (le_trans (by decide : 2 ≤ 3) C.length_ge_three) _ _).1 hba
     exact oddCycleEvenOrbit_not_successor C q hlength i b a hnext.symm
 
+omit [Fintype V] in
 /-- The last even power on an odd cycle is the predecessor of the
 starting index. -/
 private lemma oddCycleEvenOrbit_endpoint_eq_prev
@@ -1664,6 +1565,7 @@ private lemma oddCycleEvenOrbit_endpoint_eq_prev
   have happly := congrArg (fun τ : Equiv.Perm (Fin C.length) ↦ τ i) hpow
   simpa [σ, pow_succ', Equiv.Perm.mul_apply] using happly
 
+omit [Fintype V] in
 /-- Advancing a twice-shifted start through an even power agrees with
 advancing the exponent by one. -/
 private lemma finRotate_evenPower_shift
@@ -1781,7 +1683,7 @@ private lemma stableSetIndicator_sub_eq_single_sub_single
     · have hmem : v ∈ A ↔ v ∈ B := by
         have := Finset.ext_iff.mp hinsert v
         simpa [hva, hvb] using this
-      simp [stableSetIndicator, Pi.single_apply, hva, hvb, hmem]
+      simp [stableSetIndicator, hva, hvb, hmem]
 
 open scoped Classical in
 /-- Shifting an alternating set by two changes its indicator by the
@@ -2060,13 +1962,13 @@ private theorem oddCycleFacet_not_of_evenChord
       intro v hv
       have hva : v ≠ a := fun hva ↦ hv (hva ▸ haS)
       have hvb : v ≠ b := fun hvb ↦ hv (hvb ▸ hbS)
-      simp [w, Pi.single_apply, hva, hvb]
+      simp [w, hva, hvb]
     · change w ∈
         LinearMap.ker
           (stableSetDotProductLinearMap (stableSetIndicator C.vertexFinset))
       rw [LinearMap.mem_ker, stableSetDotProductLinearMap_apply,
         stableSetIndicator_dotProduct]
-      simp [w, haS, hbS, hab]
+      simp [w, haS, hbS]
   have hwDirection : w ∈ (affineSpan ℝ (SimpleGraph.oddCycleFace G C)).direction := by
     rw [hDirection]
     exact hwD
@@ -2074,7 +1976,7 @@ private theorem oddCycleFacet_not_of_evenChord
   have hwEval :
       stableSetDotProductLinearMap (stableSetIndicator T) w = 1 := by
     rw [stableSetDotProductLinearMap_apply, stableSetIndicator_dotProduct]
-    simp [w, haT, hbT, hab]
+    simp [w, haT, hbT]
   linarith
 
 open scoped Classical in
@@ -2110,16 +2012,16 @@ private lemma antiholeSelectedIndices_card_le_two
       exact hnotAdj ((hInd i j).2 ⟨hij, hlarge.1, hlarge.2⟩)
     rcases hsmall with hijSmall | hjiSmall
     · left
-      apply (cyclicOffset_eq_one_iff (m := H.length)
+      apply (Fin.cyclicOffset_eq_one_iff (m := H.length)
         (le_trans (by decide : 2 ≤ 5) H.length_ge_five) i j).1
       have hnonzero : Fin.cyclicOffset i j ≠ 0 := by
-        simpa [cyclicOffset_eq_zero_iff] using hij
+        simpa [Fin.cyclicOffset_eq_zero_iff] using hij
       omega
     · right
-      apply (cyclicOffset_eq_one_iff (m := H.length)
+      apply (Fin.cyclicOffset_eq_one_iff (m := H.length)
         (le_trans (by decide : 2 ≤ 5) H.length_ge_five) j i).1
       have hnonzero : Fin.cyclicOffset j i ≠ 0 := by
-        simpa [cyclicOffset_eq_zero_iff] using hij.symm
+        simpa [Fin.cyclicOffset_eq_zero_iff] using hij.symm
       omega
   rcases hconsecutive haA hbA hab with habNext | hbaNext
   · rcases hconsecutive haA hcA hac with hacNext | hcaNext
@@ -2157,6 +2059,7 @@ private noncomputable def antiholeTightPair
     (H : AntiholeSupport V) (i : Fin H.length) : Finset V :=
   {H.verts i, H.verts (finRotate H.length i)}
 
+omit [Fintype V] in
 /-- A consecutive labelled pair in an induced antihole is independent.
 -/
 private lemma antiholeTightPair_isIndepSet
@@ -2172,7 +2075,7 @@ private lemma antiholeTightPair_isIndepSet
     exact Equiv.Perm.mem_support.mp <| by
       simp [support_finRotate_of_le (le_trans (by decide : 2 ≤ 5) H.length_ge_five)]
   have hoffset : Fin.cyclicOffset i (finRotate H.length i) = 1 :=
-    (cyclicOffset_eq_one_iff
+    (Fin.cyclicOffset_eq_one_iff
       (le_trans (by decide : 2 ≤ 5) H.length_ge_five) i _).2 rfl
   have hnotAdj : ¬ G.Adj (H.verts i) (H.verts (finRotate H.length i)) := by
     rw [hInd]
@@ -2360,17 +2263,11 @@ theorem SimpleGraph.isFacetOf_cliqueFace_iff_maximal
       refine ⟨stableSetIndicator_mem_stableSetPolytope (G := G) (hW_indep _), ?_⟩
       simpa using hW_tight _
     have hF_exposed : IsExposed ℝ (stableSetPolytope G) F := by
-      obtain ⟨v0⟩ := ‹Nonempty V›
-      have hx0 : stableSetIndicator (W v0) ∈ (stableSetPolytope G) :=
-        stableSetIndicator_mem_stableSetPolytope (G := G) (hW_indep v0)
-      have hx0_eq : c ⬝ᵥ stableSetIndicator (W v0) = 1 := by
-        simpa [c, stableSetIndicator_dotProduct] using hW_tight v0
-      have hEq :
-          F = {x : V → ℝ | x ∈ (stableSetPolytope G) ∧ c ⬝ᵥ x = 1} := by
+      have hEq : F = face_set (stableSetPolytope G) c 1 := by
         ext x
-        simp [F, c, stableSetIndicator_dotProduct]
+        simp [F, c, mem_face_set_iff, stableSetIndicator_dotProduct]
       rw [hEq]
-      exact equalitySetIsExposed hvalid hx0 hx0_eq
+      exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
     have hface_dim_lower :
         Fintype.card V - 1 ≤ Module.finrank ℝ (affineSpan ℝ F).direction := by
       let p : V → V → ℝ := fun v ↦ stableSetIndicator (W v)
@@ -2413,16 +2310,15 @@ theorem SimpleGraph.isFacetOf_cliqueFace_iff_maximal
         have hKeq : K = ∅ := Finset.not_nonempty_iff_eq_empty.mp hKempty
         obtain ⟨v⟩ := ‹Nonempty V›
         have hsingle : G.IsClique (insert v (↑K : Set V)) := by
-          simpa [hKeq] using
-            (SimpleGraph.isClique_singleton (G := G) v)
-        exact hmax_insert.2 v (by simpa [hKeq]) hsingle
+          simp [hKeq]
+        exact hmax_insert.2 v (by simp [hKeq]) hsingle
       rcases hK_nonempty with ⟨v, hv⟩
       intro hzero
       have hvalue := congrArg (fun L : (V → ℝ) →ₗ[ℝ] ℝ ↦ L (Pi.single v 1)) hzero
       simp [c, stableSetDotProductLinearMap_apply, dotProduct, stableSetIndicator, hv] at hvalue
     have hface_dim_upper :
         Module.finrank ℝ (affineSpan ℝ F).direction ≤ Fintype.card V - 1 := by
-      simpa [finrankKerEqCardSubOne (V := V) hLinear_nonzero] using
+      simpa [LinearMap.finrank_ker_eq_card_sub_one (V := V) hLinear_nonzero] using
         Submodule.finrank_mono hdir_le
     have hpoly_dim :
         Module.finrank ℝ (affineSpan ℝ (stableSetPolytope G)).direction = Fintype.card V := by
@@ -2504,14 +2400,14 @@ theorem SimpleGraph.isFacetOf_oddCycleFace_iff_chordless
     have hdge : 2 ≤ d := by
       have hdneZero : d ≠ 0 := by
         intro hdzero
-        exact hij ((cyclicOffset_eq_zero_iff i j).1 hdzero)
+        exact hij ((Fin.cyclicOffset_eq_zero_iff i j).1 hdzero)
       have hdneOne : d ≠ 1 := by
         exact hdOne
       omega
     have hege : 2 ≤ e := by
       have heneZero : e ≠ 0 := by
         intro hezero
-        exact hij ((cyclicOffset_eq_zero_iff j i).1 hezero |>.symm)
+        exact hij ((Fin.cyclicOffset_eq_zero_iff j i).1 hezero |>.symm)
       have heneOne : e ≠ 1 := by
         exact heOne
       omega

@@ -11,7 +11,7 @@ public import ReasLib.LinearAlgebra.Matrix.Subdeterminant
 
 import ReasLib.Analysis.Convex.PolyhedralExtremeRay
 import ReasLib.Geometry.Convex.Cone.Caratheodory
-import ReasLib.Optimization.IntegerProgramming.KernelExtremeRay
+import all ReasLib.Optimization.IntegerProgramming.KernelExtremeRay
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
@@ -47,17 +47,6 @@ At a zero coordinate of `u`, these vectors must also vanish. -/
     (u : Fin m → ℝ) : Set (Fin m → ℝ) :=
   {w | w ᵥ* A_C = 0 ∧
     ∀ i : Fin m, (0 ≤ u i → 0 ≤ w i) ∧ (u i ≤ 0 → w i ≤ 0)}
-
-/-- Coercion to `ℝ` reflects nonzeroness of an integer vector. -/
-private theorem intCastVector_ne_zero
-    {z : Fin m → ℤ}
-    (hz : z ≠ 0) :
-    (fun i ↦ (z i : ℝ)) ≠ 0 := by
-  intro hcast
-  apply hz
-  ext i
-  have hi : (z i : ℝ) = 0 := by simpa using congrFun hcast i
-  exact_mod_cast hi
 
 /-- Transpose an integer matrix and multiply each resulting column by its prescribed sign. -/
 private def signedTransposeMatrix
@@ -195,7 +184,7 @@ theorem existsIntegralKernelSplitOfCoordinateExceeds
   have hgeneratorCast_ne :
       ∀ j : Fin q, (fun s ↦ (rayGenerator j s : ℝ)) ≠ 0 := by
     intro j
-    exact intCastVector_ne_zero (hgenerator_ne j)
+    exact LinearProgramming.intCastVector_ne_zero (hgenerator_ne j)
   have hrays_ne : ∀ j : Fin q, rays j ≠ 0 := by
     intro j
     exact extremeRay_ne_zero (hrays_extreme j)

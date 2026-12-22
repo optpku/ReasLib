@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeRealization
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
@@ -110,26 +111,15 @@ theorem etaleOverMap_eq {Y : Scheme.{u}} (V : Y.Etale) :
     etaleOverMap V = ofOverMap (Over.homMk V.hom (Category.comp_id V.hom)) :=
   rfl
 
-/-- A `T`-point of `ofOver U` determines the corresponding morphism `T ⟶ U` over the
-base. -/
-def ofOverPoint {Y : Scheme.{u}} {U : Over Y} {T : (Over Y)ᵒᵖ}
-    (p : (ofOver U).functorOfPoints.obj T) : T.unop ⟶ U :=
-  (yonedaEquiv.symm p).app (op T.unop) (𝟙 _)
-
-/-- `ofOverPoint` evaluates the Yoneda inverse of a `T`-point at the identity of `T`. -/
+/-- `SchemeRealization.ofOverPoint` evaluates the Yoneda inverse of a `T`-point at the identity of `T`. -/
 theorem ofOverPoint_eq {Y : Scheme.{u}} {U : Over Y} {T : (Over Y)ᵒᵖ}
     (p : (ofOver U).functorOfPoints.obj T) :
-    ofOverPoint p = (yonedaEquiv.symm p).app (op T.unop) (𝟙 _) :=
+    SchemeRealization.ofOverPoint p = (yonedaEquiv.symm p).app (op T.unop) (𝟙 _) :=
   rfl
 
-/-- The identity `T`-point of `ofOver T`. -/
-def ofOverIdPoint {Y : Scheme.{u}} (T : Over Y) :
-    (ofOver T).functorOfPoints.obj (op T) :=
-  yonedaEquiv (𝟙 (yoneda.obj T))
-
-/-- `ofOverIdPoint T` is the Yoneda class of the identity of `yoneda.obj T`. -/
+/-- `SchemeRealization.ofOverIdPoint T` is the Yoneda class of the identity of `yoneda.obj T`. -/
 theorem ofOverIdPoint_eq {Y : Scheme.{u}} (T : Over Y) :
-    ofOverIdPoint T = yonedaEquiv (𝟙 (yoneda.obj T)) :=
+    SchemeRealization.ofOverIdPoint T = yonedaEquiv (𝟙 (yoneda.obj T)) :=
   rfl
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)

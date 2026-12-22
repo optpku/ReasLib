@@ -19,11 +19,9 @@ open DifferentialGeometry.Topology
 theorem euclideanStandardSimplexClass_generator_iff_isUnit_of_linearEquiv
     (e : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) ≃ₗ[ℤ] ℤ) :
     Function.Bijective (fun z : ℤ => z • euclideanStandardSimplexClass.{u}) ↔
-      IsUnit (e euclideanStandardSimplexClass.{u}) := by
-  rw [isUnit_apply_iff_isUnit_apply_of_linearEquiv e
-    (integralEuclideanLocalTopZeroEquiv (liftedSphereSpace.{u} 1) 1
-      (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass.{u}]
-  exact (isUnit_apply_iff_bijective_zsmul _ _).symm
+      IsUnit (e euclideanStandardSimplexClass.{u}) :=
+  (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
+    e euclideanStandardSimplexClass.{u}).symm
 
 theorem euclideanStandardSimplexClass_generator_of_functional_eq_one
     (ψ : integralLocalHomology 3 (0 : liftedSphereSpace.{u} 1) →ₗ[ℤ] ℤ)
@@ -41,7 +39,8 @@ theorem euclideanStandardSimplexClass_generator_of_functional_eq_one
           rw [map_zsmul, smul_eq_mul]
       _ = ψ euclideanStandardSimplexClass.{u} := by rw [hgen]
       _ = 1 := h
-  exact (isUnit_apply_iff_bijective_zsmul e euclideanStandardSimplexClass.{u}).mp
+  exact (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
+    e euclideanStandardSimplexClass.{u}).mp
     (Int.isUnit_iff.mpr (Int.eq_one_or_neg_one_of_mul_eq_one hmul))
 
 theorem euclideanStandardSimplexBoundaryClass_isUnit_iff

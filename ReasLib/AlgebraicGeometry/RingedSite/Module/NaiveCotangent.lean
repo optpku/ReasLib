@@ -57,7 +57,7 @@ concentrated in degree zero. -/
 @[stacks 08TF "conormal augmentation target", stacks 08TS "augmentation target"]
 noncomputable abbrev differentialsComplex
     (phi : O₁ ⟶ O₂) (alpha : O₂ ⟶ O₃) :
-    CochainComplex (SheafOfModules (ringSheaf J O₃)) ℤ :=
+    CochainComplex (SheafOfModules (Sheaf.ringSheafOfComm O₃)) ℤ :=
   (HomologicalComplex.single _ (up ℤ) 0).obj
     (relativeDifferentials (phi ≫ alpha))
 
@@ -72,7 +72,7 @@ degree zero. -/
 @[stacks 08TJ "degree-zero target", stacks 08TW "degree-zero target"]
 noncomputable abbrev differentialsComplex
     (A : Sheaf J CommRingCat.{w}) (B : Under A) :
-    CochainComplex (SheafOfModules (ringSheaf J B.right)) ℤ :=
+    CochainComplex (SheafOfModules (Sheaf.ringSheafOfComm B.right)) ℤ :=
   (HomologicalComplex.single _ (up ℤ) 0).obj
     (relativeDifferentials B.hom)
 

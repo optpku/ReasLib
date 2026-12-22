@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/ExpNames.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Algebra.Order.Ring.Abs
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.EffectiveProfiles
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Names
 
@@ -30,12 +31,6 @@ lemma rat_sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℚ}
   | zero => simp
   | succ n ih => simp only [Finset.sum_range_succ, ih]
 
-lemma abs_rat_cast_le_num (q : ℚ) : |(q : ℝ)| ≤ q.num.natAbs := by
-  have h : (q.den : ℝ) ≥ 1 := by exact_mod_cast q.den_pos
-  rw [Rat.cast_def, abs_div, ← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast,
-    abs_of_nonneg (Nat.cast_nonneg _)]
-  exact div_le_self (Nat.cast_nonneg _) h
-
 lemma exp_named : Named (fun q : ℚ => Real.exp (q : ℝ)) := by
   let N (z : ℚ × ℕ) : ℕ := 2 * z.1.num.natAbs + z.2 + 1
   have hN : Computable N := (Primrec.nat_add.comp
@@ -57,7 +52,7 @@ lemma exp_named : Named (fun q : ℚ => Real.exp (q : ℝ)) := by
     have hl : ‖(q : ℂ)‖ / (N (q,n)).succ ≤ 1 / 2 := by
       rw [div_le_iff₀ (by positivity : (0 : ℝ) < (N (q,n)).succ)]
       rw [show (q : ℂ) = ((q : ℝ) : ℂ) by simp, Complex.norm_real, Real.norm_eq_abs]
-      have hh := abs_rat_cast_le_num q
+      have hh := Rat.abs_cast_le_natAbs_num q
       dsimp [N]; push_cast; linarith
     have h := Complex.exp_bound' hl
     have hc : (∑ i ∈ Finset.range (N (q,n)), (q : ℂ) ^ i / i.factorial) = (a (q,n) : ℂ) := by

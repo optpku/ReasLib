@@ -17,21 +17,21 @@ open DifferentialGeometry.Algebra.Group
 
 noncomputable def projectiveConnectedSumFactorEquiv :
     ∀ i, fundamentalGroupSourceFactor realProjectiveThreeBasepoint
-        realProjectiveThreeBasepoint i ≃* boolCoprodFamily TwoElementGroup TwoElementGroup i
+        realProjectiveThreeBasepoint i ≃* boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) i
   | false => fundamentalGroupRealProjectiveThreeEquivTwoElement.trans
-      (MulEquiv.ulift : ULift TwoElementGroup ≃* TwoElementGroup).symm
+      (MulEquiv.ulift : ULift (Multiplicative (ZMod 2)) ≃* (Multiplicative (ZMod 2))).symm
   | true => fundamentalGroupRealProjectiveThreeEquivTwoElement.trans
-      (MulEquiv.ulift : ULift TwoElementGroup ≃* TwoElementGroup).symm
+      (MulEquiv.ulift : ULift (Multiplicative (ZMod 2)) ≃* (Multiplicative (ZMod 2))).symm
 
 noncomputable def projectiveConnectedSumSourceEquivTwoElementCoprod :
     fundamentalGroupSourceFreeProduct realProjectiveThreeBasepoint
         realProjectiveThreeBasepoint ≃*
-      Monoid.Coprod TwoElementGroup TwoElementGroup :=
+      Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) :=
   (coprodIMulEquiv
     (fundamentalGroupSourceFactor realProjectiveThreeBasepoint realProjectiveThreeBasepoint)
-    (boolCoprodFamily TwoElementGroup TwoElementGroup)
+    (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
     projectiveConnectedSumFactorEquiv).trans
-      (coprodIBoolEquivCoprod TwoElementGroup TwoElementGroup)
+      (coprodIBoolEquivCoprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
 
 
 theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
@@ -41,11 +41,11 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
           (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint) (i := false) g) =
       Monoid.Coprod.inl (fundamentalGroupRealProjectiveThreeEquivTwoElement g) := by
-  change coprodIBoolEquivCoprod TwoElementGroup TwoElementGroup
+  change coprodIBoolEquivCoprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2))
       ((coprodIMulEquiv
         (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
           realProjectiveThreeBasepoint)
-        (boolCoprodFamily TwoElementGroup TwoElementGroup)
+        (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
         projectiveConnectedSumFactorEquiv)
           (Monoid.CoprodI.of
             (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
@@ -53,7 +53,7 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
   rw [show (coprodIMulEquiv
       (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
         realProjectiveThreeBasepoint)
-      (boolCoprodFamily TwoElementGroup TwoElementGroup)
+      (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
       projectiveConnectedSumFactorEquiv)
         (Monoid.CoprodI.of
           (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
@@ -62,17 +62,17 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_left
       change (↑(coprodIMulEquiv
         (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
           realProjectiveThreeBasepoint)
-        (boolCoprodFamily TwoElementGroup TwoElementGroup)
+        (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
         projectiveConnectedSumFactorEquiv) :
           fundamentalGroupSourceFreeProduct realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint →*
-          Monoid.CoprodI (boolCoprodFamily TwoElementGroup TwoElementGroup))
+          Monoid.CoprodI (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2))))
             (Monoid.CoprodI.of (i := false) g) = _
       simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] using DFunLike.congr_fun
         (coprodIMulEquiv_comp_of
           (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint)
-          (boolCoprodFamily TwoElementGroup TwoElementGroup)
+          (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
           projectiveConnectedSumFactorEquiv false) g]
   rfl
 
@@ -84,11 +84,11 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_right
           (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint) (i := true) g) =
       Monoid.Coprod.inr (fundamentalGroupRealProjectiveThreeEquivTwoElement g) := by
-  change coprodIBoolEquivCoprod TwoElementGroup TwoElementGroup
+  change coprodIBoolEquivCoprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2))
       ((coprodIMulEquiv
         (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
           realProjectiveThreeBasepoint)
-        (boolCoprodFamily TwoElementGroup TwoElementGroup)
+        (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
         projectiveConnectedSumFactorEquiv)
           (Monoid.CoprodI.of
             (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
@@ -96,7 +96,7 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_right
   rw [show (coprodIMulEquiv
       (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
         realProjectiveThreeBasepoint)
-      (boolCoprodFamily TwoElementGroup TwoElementGroup)
+      (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
       projectiveConnectedSumFactorEquiv)
         (Monoid.CoprodI.of
           (M := fundamentalGroupSourceFactor realProjectiveThreeBasepoint
@@ -105,17 +105,17 @@ theorem projectiveConnectedSumSourceEquivTwoElementCoprod_of_right
       change (↑(coprodIMulEquiv
         (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
           realProjectiveThreeBasepoint)
-        (boolCoprodFamily TwoElementGroup TwoElementGroup)
+        (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
         projectiveConnectedSumFactorEquiv) :
           fundamentalGroupSourceFreeProduct realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint →*
-          Monoid.CoprodI (boolCoprodFamily TwoElementGroup TwoElementGroup))
+          Monoid.CoprodI (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2))))
             (Monoid.CoprodI.of (i := true) g) = _
       simpa only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom] using DFunLike.congr_fun
         (coprodIMulEquiv_comp_of
           (fundamentalGroupSourceFactor realProjectiveThreeBasepoint
             realProjectiveThreeBasepoint)
-          (boolCoprodFamily TwoElementGroup TwoElementGroup)
+          (boolCoprodFamily (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)))
           projectiveConnectedSumFactorEquiv true) g]
   rfl
 
@@ -124,7 +124,7 @@ noncomputable def fundamentalGroupProjectiveConnectedSumEquiv
     (connectedSumEquiv :
       fundamentalGroupSourceFreeProduct realProjectiveThreeBasepoint
           realProjectiveThreeBasepoint ≃* FundamentalGroup X x₀) :
-    FundamentalGroup X x₀ ≃* Monoid.Coprod TwoElementGroup TwoElementGroup :=
+    FundamentalGroup X x₀ ≃* Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) :=
   connectedSumEquiv.symm.trans projectiveConnectedSumSourceEquivTwoElementCoprod
 
 
@@ -292,7 +292,7 @@ theorem ProjectiveConnectedSumPresentation.connectedSumFundamentalGroupEquiv_com
 noncomputable def ProjectiveConnectedSumPresentation.fundamentalGroupEquiv
     (p : ProjectiveConnectedSumPresentation) :
     FundamentalGroup p.result p.result.basepoint ≃*
-      Monoid.Coprod TwoElementGroup TwoElementGroup :=
+      Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) :=
   fundamentalGroupProjectiveConnectedSumEquiv p.result.basepoint
     p.connectedSumFundamentalGroupEquiv
 

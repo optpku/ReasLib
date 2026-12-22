@@ -43,8 +43,8 @@ theorem hamiltonian_startup_effective {H : FieldExpr} (hH : H.Valid)
     ∃ Φ : ℝ → Space → Space,
       IsMaterialFlow 1 (fun y => SpatialExpression.suspensionField H y.2) Φ ∧
       IsMaterialFlow 1 (hamiltonianStartupVelocity H)
-        (fun t x => Φ (accumulatedClock startupRamp t) x) ∧
-      ∀ x O, Reaches (fun t => Φ (accumulatedClock startupRamp t) x) O ↔
+        (fun t x => Φ (intervalIntegral.fromZero startupRamp t) x) ∧
+      ∀ x O, Reaches (fun t => Φ (intervalIntegral.fromZero startupRamp t) x) O ↔
         Reaches (fun t => Φ t x) O := by
   have hs := SpatialExpression.suspensionField_smooth hH
   have hp := SpatialExpression.suspensionField_periodic hH hP

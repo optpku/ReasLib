@@ -86,7 +86,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_path_joint
       (fun s => ricciDeTurckRemainderFirstOrderCoefficient (I := I) (M := M) g₀ g_bg T T' hδ hδ' s) := by
   have hR := linearizedRicciConnectionDifferenceOrder1Coeff_jointContMDiffOn_smallPerturbationSet
     (I := I) g₀ T T' hδ hδ'
-  have hL := deTurckLieFirstOrderCoeff_metricPerturbationPath_jointSmooth
+  have hL := deTurckLieFirstOrderCoeff_metricPerturbationPath_jointContMDiff
     (I := I) g₀ T T' hδ hδ' g_bg
   exact JointlySmoothCcTensorFamily.add g₀
     (JointlySmoothCcTensorFamily.smul g₀ (-2) hR) hL

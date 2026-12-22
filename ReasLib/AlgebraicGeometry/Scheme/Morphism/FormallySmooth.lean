@@ -34,16 +34,4 @@ class FormallySmooth (f : X ⟶ Y) : Prop where
     ∀ {U : Y.Opens} (_ : IsAffineOpen U) {V : X.Opens} (_ : IsAffineOpen V)
       (e : V ≤ f ⁻¹ᵁ U), (f.appLE U V e).hom.FormallySmooth
 
-namespace Scheme.Hom
-
-/-- Formal smoothness supplies formal smoothness of the induced map on compatible affine
-coordinate rings. -/
-alias formallySmooth_appLE := FormallySmooth.formallySmooth_appLE
-
-end Scheme.Hom
-
-namespace FormallySmooth
-
-end FormallySmooth
-
 end AlgebraicGeometry

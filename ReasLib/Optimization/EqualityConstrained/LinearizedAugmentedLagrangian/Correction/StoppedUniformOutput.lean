@@ -64,7 +64,7 @@ variable {params : Parameters h x₀ multiplier₀}
 
 namespace UniformOutput
 
-open Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 /-- Terminal corrected survival supplies the
 fixed-path residual comparison at every sampled index. -/

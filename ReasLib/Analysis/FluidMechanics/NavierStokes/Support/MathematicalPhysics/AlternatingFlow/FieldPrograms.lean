@@ -71,16 +71,16 @@ lemma norm_snd : ‖ContinuousLinearMap.snd ℝ ℝ Space‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x => by simpa using norm_snd_le x)
 
 lemma JetBound.named_wordJet {f : A → ℝ × Space → ℝ} (hf : JetBound f)
-    (hn : Named (fun z : A × RationalPoint => f z.1 (rationalPoint z.2))) :
-    Named (fun z : (A × List (Fin 4)) × RationalPoint => wordJet (f z.1.1) z.1.2 (rationalPoint z.2)) := by
+    (hn : Named (fun z : A × RationalSpaceTimeTuple => f z.1 (rationalPoint z.2))) :
+    Named (fun z : (A × List (Fin 4)) × RationalSpaceTimeTuple => wordJet (f z.1.1) z.1.2 (rationalPoint z.2)) := by
   obtain ⟨sf,B,hB,h⟩ := hf
   exact AlternatingNS.Effective.named_wordJet sf hn B hB h
 
 lemma JetBound.named_directional {f : A → ℝ × Space → ℝ} (hf : JetBound f)
-    (hn : Named (fun z : A × RationalPoint => f z.1 (rationalPoint z.2)))
+    (hn : Named (fun z : A × RationalSpaceTimeTuple => f z.1 (rationalPoint z.2)))
     (i : A → Fin 4) (hi : Computable i) :
-    Named (fun z : A × RationalPoint => fderiv ℝ (f z.1) (rationalPoint z.2) (direction (i z.1))) := by
-  have hw : Computable (fun z : A × RationalPoint => ((z.1,[i z.1]),z.2)) :=
+    Named (fun z : A × RationalSpaceTimeTuple => fderiv ℝ (f z.1) (rationalPoint z.2) (direction (i z.1))) := by
+  have hw : Computable (fun z : A × RationalSpaceTimeTuple => ((z.1,[i z.1]),z.2)) :=
     (Computable.fst.pair (Primrec.list_cons.to_comp.comp (hi.comp Computable.fst) (Computable.const []))).pair Computable.snd
   have hh := hf.named_wordJet hn |>.comp hw
   exact hh.congr (fun _ => rfl)

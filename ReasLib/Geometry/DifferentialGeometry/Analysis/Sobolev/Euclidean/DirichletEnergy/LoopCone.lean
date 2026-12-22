@@ -19,18 +19,6 @@ open scoped NNReal ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
-    (∫ θ in Icc (-Real.pi) Real.pi, g θ) =
-      (2 * Real.pi) * ∫ t in Icc (0 : ℝ) 1, g (2 * Real.pi * t - Real.pi) := by
-  have h := intervalIntegral.smul_integral_comp_mul_sub (a := 0) (b := 1)
-    g (2 * Real.pi) Real.pi
-  have hπ : 2 * Real.pi * 1 - Real.pi = Real.pi := by ring
-  simp only [mul_zero, zero_sub, hπ, smul_eq_mul] at h
-  rw [intervalIntegral.integral_of_le (by norm_num : (0 : ℝ) ≤ 1),
-    intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi),
-    ← integral_Icc_eq_integral_Ioc, ← integral_Icc_eq_integral_Ioc] at h
-  exact h.symm
-
 private theorem integral_unitDisk_eq_polar (f : ℂ → ℝ) :
     (∫ z in Metric.closedBall (0 : ℂ) 1, f z) =
       ∫ p in Icc (0 : ℝ) 1 ×ˢ Icc (-Real.pi) Real.pi, p.1 * f (Complex.polarCoord.symm p) := by
@@ -92,7 +80,7 @@ private theorem integral_unitDisk_eq_normalized_polar_of_bounded
     (fun p => 2 * Real.pi * p.2 - Real.pi) (by fun_prop)
   rw [Measure.volume_eq_prod] at ⊢ hraw hnorm
   rw [setIntegral_prod _ hraw, setIntegral_prod _ hnorm]
-  simp_rw [integral_const_mul, integral_Icc_comp_circle_parameter]
+  simp_rw [integral_const_mul, Internal.integral_Icc_comp_circle_parameter]
   rw [← integral_const_mul]
   congr 1
   funext ρ

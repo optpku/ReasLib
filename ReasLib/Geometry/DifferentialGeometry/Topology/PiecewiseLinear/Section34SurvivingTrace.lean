@@ -22,10 +22,10 @@ theorem IsAnnulusOn.image_inter_frontier_nonempty_of_eqOn_ends {M : Type*} [Topo
   have hconn := hA.isConnected.isPreconnected.image φ hφ
   rcases hconn.subset_or_subset isOpen_interior isOpen_interior
     (disjoint_compl_right.mono interior_subset interior_subset) hcover with hin | hout
-  · obtain ⟨x, hx⟩ := hA.ends_nonempty.2
+  · obtain ⟨x, hx⟩ := hA.boundaries_nonempty.2
     have hxφ : x ∈ φ '' A := ⟨x, hA.second_subset hx, hfix (Or.inr hx)⟩
     exact disjoint_left.mp hone hx (interior_subset (hin hxφ))
-  · obtain ⟨x, hx⟩ := hA.ends_nonempty.1
+  · obtain ⟨x, hx⟩ := hA.boundaries_nonempty.1
     have hxφ : x ∈ φ '' A := ⟨x, hA.first_subset hx, hfix (Or.inl hx)⟩
     exact interior_subset (hout hxφ) (hzero hx)
 

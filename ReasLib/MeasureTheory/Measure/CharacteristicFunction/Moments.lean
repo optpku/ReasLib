@@ -563,7 +563,7 @@ private lemma scaledSinEvenIntegral_eq_shiftedFwdDiff_reCharFun
         ((((-1 : ℝ) ^ m / t ^ (2 * m) : ℝ)) : ℂ) := by
     -- Proof comment: the prefactor is real because both the sign and the even mesh power are
     -- real scalars.
-    simp [ht]
+    simp
   calc
     ∫ x, scaledSinEven m t x ∂μ
       = Complex.re
@@ -598,8 +598,7 @@ private lemma shiftedBinomialPowSum (m r : ℕ) (hr : r ≤ 2 * m) :
           ((((-1 : ℤ) ^ (2 * m - k) * (2 * m).choose k : ℤ) : ℂ) * ((k : ℂ) - m) ^ r)) =
         (Nat.iterate (fwdDiff (1 : ℂ)) (2 * m) (fun z : ℂ ↦ z ^ r)) (-(m : ℂ)) := by
     -- Proof comment: evaluate the `2m`-fold forward difference at the centered point `-m`.
-    simpa [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, add_left_comm, add_assoc,
-      zsmul_eq_mul]
+    simp [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, zsmul_eq_mul]
   rw [hsum]
   by_cases hEq : r = 2 * m
   · -- Proof comment: in the top-degree case, the iterated forward difference is the factorial.
@@ -624,7 +623,7 @@ private lemma centeredFwdDiff_pow_scaled (m r : ℕ) {t : ℝ} :
           ∑ k ∈ Finset.range (2 * m + 1),
             ((((-1 : ℤ) ^ (2 * m - k) * (2 * m).choose k : ℤ) : ℂ) *
               (((( -(m : ℝ) * t) + k • t : ℝ) : ℂ) ^ r)) := by
-              simpa [fwdDiff_iter_eq_sum_shift, zsmul_eq_mul]
+              simp [fwdDiff_iter_eq_sum_shift, zsmul_eq_mul]
     _ =
           ∑ k ∈ Finset.range (2 * m + 1),
             ((((-1 : ℤ) ^ (2 * m - k) * (2 * m).choose k : ℤ) : ℂ) *
@@ -657,8 +656,7 @@ private lemma centeredFwdDiff_pow_scaled (m r : ℕ) {t : ℝ} :
               (-(m : ℂ))) := by
               congr 1
               symm
-              simpa [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, add_left_comm,
-                add_assoc, zsmul_eq_mul]
+              simp [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, zsmul_eq_mul]
 
 /-- Differentiating through `Complex.re` only changes the derivative by
 taking real parts. -/
@@ -787,7 +785,7 @@ private lemma oddReCharFunDeriv_div_tendsto_topDeriv
     -- at the origin.
     refine oddIteratedDeriv_zero_of_even ?_ (by simp)
     intro t
-    simpa [u] using reCharFun_neg (μ := μ) t
+    simp [u]
   have hOddZeroMul :
       iteratedDeriv (k * 2 + 1) u 0 = 0 := by
     simpa [Nat.mul_comm] using hOddZero
@@ -798,7 +796,7 @@ private lemma oddReCharFunDeriv_div_tendsto_topDeriv
     by_cases ht : t = 0
     · simp [ht]
     · rw [div_eq_mul_inv]
-      simp [hOddZeroMul, ht, sub_eq_add_neg, mul_comm, mul_assoc]
+      simp [hOddZeroMul, sub_eq_add_neg, mul_comm]
   -- Proof comment: `HasDerivAt.tendsto_slope_zero` is exactly the desired quotient limit once the
   -- odd derivative value at `0` is rewritten to `0`.
   have hSlope := hDerivRe.tendsto_slope_zero
@@ -999,9 +997,7 @@ private lemma centeredShiftedFwdDiff_eq_meshSum
           f (((k : ℝ) - m) * t)) := by
   -- Proof comment: specialize the Gregory-Newton forward-difference formula at the centered base
   -- point `-(m : ℝ) * t` and normalize the shifted nodes once.
-  simpa [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, add_left_comm, add_assoc,
-    zsmul_eq_mul, mul_add, add_mul, mul_assoc, mul_comm, mul_left_comm] using
-    (fwdDiff_iter_eq_sum_shift (h := t) (f := f) (n := 2 * m) (y := -(m : ℝ) * t))
+  simp [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, zsmul_eq_mul, mul_add, mul_comm]
 
 /-- The centered forward difference of the monomial `s ↦ s^r` factors
 out the full mesh power `t^r` on the real side as well. -/
@@ -1017,7 +1013,7 @@ private lemma centeredFwdDiff_pow_scaled_real (m r : ℕ) {t : ℝ} :
           ∑ k ∈ Finset.range (2 * m + 1),
             ((((-1 : ℤ) ^ (2 * m - k) * (2 * m).choose k : ℤ) : ℝ) *
               (((-(m : ℝ) * t) + k • t) ^ r)) := by
-              simpa [fwdDiff_iter_eq_sum_shift, zsmul_eq_mul]
+              simp [fwdDiff_iter_eq_sum_shift, zsmul_eq_mul]
     _ =
           ∑ k ∈ Finset.range (2 * m + 1),
             ((((-1 : ℤ) ^ (2 * m - k) * (2 * m).choose k : ℤ) : ℝ) *
@@ -1048,8 +1044,7 @@ private lemma centeredFwdDiff_pow_scaled_real (m r : ℕ) {t : ℝ} :
             ((Nat.iterate (fwdDiff (1 : ℝ)) (2 * m) (fun z : ℝ ↦ z ^ r)) (-(m : ℝ))) := by
               congr 1
               symm
-              simpa [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, add_left_comm,
-                add_assoc, zsmul_eq_mul]
+              simp [fwdDiff_iter_eq_sum_shift, sub_eq_add_neg, add_comm, zsmul_eq_mul]
 
 /-- Every centered mesh sum of a monomial of degree `< 2m` vanishes. -/
 private lemma centeredMeshPowerSum_eq_zero (m r : ℕ) (hr : r < 2 * m) {t : ℝ} :
@@ -1184,12 +1179,12 @@ private lemma reCharFunTaylorPolynomial_even
   rcases Nat.even_or_odd r with (hrEven | hrOdd)
   · obtain ⟨k, hk⟩ := hrEven
     subst hk
-    simp [pow_mul]
+    simp
   · have hOddZero :
         iteratedDeriv r (fun t ↦ Complex.re (charFun μ t)) 0 = 0 := by
         refine oddIteratedDeriv_zero_of_even ?_ hrOdd
         intro t
-        simpa using reCharFun_neg (μ := μ) t
+        simp
     simp [hOddZero]
 
 /-- The short-interval Taylor remainder of
@@ -1234,7 +1229,7 @@ private lemma reCharFunTaylorRemainderBound
       simp [u, MeasureTheory.charFun_zero]
     have hpow0 : (0 : ℝ) ^ (2 * m) = 0 := by
       exact zero_pow (Nat.mul_ne_zero (by decide : 2 ≠ 0) hm.ne')
-    simpa [u, P, hP0, hu0, hpow0]
+    simp [u, P, hP0, hpow0]
   · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm h0)
     rcases hData ha_pos ha_lt with ⟨hContOn, hDiffOn, hEqOn⟩
     have hTaylorDiff :
@@ -1334,11 +1329,11 @@ private lemma reCharFun_evenIteratedDeriv_zero_eq_lowerMoment
           _ = (-1 : ℝ) ^ k * Complex.re (iteratedDeriv (2 * k) (charFun μ) 0) := by
                 have hsignRe : Complex.re ((-1 : ℂ) ^ k) = (-1 : ℝ) ^ k := by
                   rcases Nat.even_or_odd k with (⟨r, rfl⟩ | ⟨r, rfl⟩)
-                  · simp [pow_mul]
+                  · simp
                   · simp [pow_add, pow_mul]
                 have hsignIm : Complex.im ((-1 : ℂ) ^ k) = 0 := by
                   rcases Nat.even_or_odd k with (⟨r, rfl⟩ | ⟨r, rfl⟩)
-                  · simp [pow_mul]
+                  · simp
                   · simp [pow_add, pow_mul]
                 rw [Complex.mul_re, hsignRe, hsignIm]
                 ring
@@ -1537,7 +1532,7 @@ private lemma integrableEvenPower_of_derivativeChain_of_lowerMoments
           rw [abs_of_neg hnode_neg]
           have huEven :
               u (-(((k : ℝ) - m) * t)) = u (((k : ℝ) - m) * t) := by
-            simpa [u] using reCharFun_neg (μ := μ) (((k : ℝ) - m) * t)
+            simp [u]
           have hPEven :
               P (-(((k : ℝ) - m) * t)) = P (((k : ℝ) - m) * t) := by
             simpa [u, P] using reCharFunTaylorPolynomial_even (μ := μ) m (((k : ℝ) - m) * t)
@@ -1566,10 +1561,7 @@ private lemma integrableEvenPower_of_derivativeChain_of_lowerMoments
       _ ≤ |(-1 : ℝ) ^ m / t ^ (2 * m)| *
             |∑ k ∈ Finset.range (2 * m + 1),
               coeff k * (u (((k : ℝ) - m) * t) - P (((k : ℝ) - m) * t))| := by
-            simpa [abs_mul] using
-              abs_mul ((-1 : ℝ) ^ m / t ^ (2 * m))
-                (∑ k ∈ Finset.range (2 * m + 1),
-                  coeff k * (u (((k : ℝ) - m) * t) - P (((k : ℝ) - m) * t)))
+            simp [abs_mul]
       _ ≤ |(-1 : ℝ) ^ m / t ^ (2 * m)| *
             ∑ k ∈ Finset.range (2 * m + 1),
               |coeff k * (u (((k : ℝ) - m) * t) - P (((k : ℝ) - m) * t))| := by
@@ -1716,7 +1708,7 @@ public theorem evenMoment_of_charFun_differentiable
   | zero =>
       constructor
       · -- Proof comment: the zeroth moment is the constant-one function on a probability space.
-        simpa using (integrable_const (1 : ℝ))
+        simp
       · -- Proof comment: `iteratedDeriv 0` is the function itself, and `charFun μ 0 = 1`.
         simp [MeasureTheory.charFun_zero]
   | succ n =>

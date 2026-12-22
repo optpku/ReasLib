@@ -40,7 +40,7 @@ theorem WindowedModelWitness.curvature_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     Real.sqrt (FlowMetricBall.rmNormSq S t (W.embedding y)) ≤
       sourceCurvatureBound 3 C2 * S.scalar t x := by
@@ -77,12 +77,12 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) (hv : K.alternative.requiresVolume) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal (Real.sqrt ((1 - delta) ^ 3) * C2⁻¹ /
         (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
       riemannianVolumeMeasure I3 M (S.base.metric t) (W.embedding '' K.domain.carrier) := by
   let gm := W.model.S.base.metric 0
-  let V := riemannianBallOf (I := I3) gm W.model.basepoint (modelRadius delta)
+  let V := riemannianBallOf (I := I3) gm W.model.basepoint (Real.invSqrt delta)
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
     simpa only [hbase, Real.sqrt_one, div_one] using K.radius_upper
@@ -90,9 +90,9 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain
     K.inside_ball.trans (riemannianBallOf_mono gm W.model.basepoint (by linarith))
   have hVopen : IsOpen V := isOpen_lt
     (continuous_riemannianEDist gm W.model.basepoint) continuous_const
-  have hVU : V ⊆ riemannianClosedBallOf (I := I3) gm W.model.basepoint (modelRadius delta) :=
+  have hVU : V ⊆ riemannianClosedBallOf (I := I3) gm W.model.basepoint (Real.invSqrt delta) :=
     fun _ hy => (show riemannianEDistOf gm W.model.basepoint _ <
-      ENNReal.ofReal (modelRadius delta) from hy).le
+      ENNReal.ofReal (Real.invSqrt delta) from hy).le
   have hVsrc : V ⊆ W.embedding.source :=
     hVU.trans ((riemannianClosedBallOf_mono gm W.model.basepoint
       (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball)
@@ -131,7 +131,7 @@ theorem WindowedModelWitness.volume_lower_bound_on_canonical_domain_of_le_half
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 2) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 2) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hv : K.alternative.requiresVolume) :
     ENNReal.ofReal ((4 * C2)⁻¹ / (S.scalar t x * Real.sqrt (S.scalar t x))) ≤
       riemannianVolumeMeasure I3 M (S.base.metric t) (W.embedding '' K.domain.carrier) := by

@@ -140,7 +140,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
           H = {p : (Fin n → Real) × Real | p.1 ⬝ᵥ bH + p.2 * tH ≤ βH} := by
     refine ⟨b, t, u, ?_, ?_⟩
     · by_contra hzero
-      push_neg at hzero
+      push Not at hzero
       rcases hzero with ⟨hb0, ht0⟩
       -- If `b = 0` and `t = 0`, then `l = 0`, so `H` is either empty or all of space.
       have hl0 : ∀ p : (Fin n → Real) × Real, l p = 0 := by
@@ -192,7 +192,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
         have : ((x0, μ0) : (Fin n → Real) × Real) ∉ {p : (Fin n → Real) × Real | p.1 ⬝ᵥ bV ≤ βV} := by
           simpa [H, hHV] using hx0_not_H
         have : ¬ x0 ⬝ᵥ bV ≤ βV := by
-          simpa [Set.mem_setOf_eq] using this
+          simpa [Set.mem_ofPred_eq] using this
         exact lt_of_not_ge this
       have hδpos : 0 < x0 ⬝ᵥ bV - βV := sub_pos.2 hx0_gt
       let s : Real := (|μ0 - g x0| + 1) / (x0 ⬝ᵥ bV - βV)
@@ -219,7 +219,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
         have hyH : ((y, r) : (Fin n → Real) × Real) ∈ H := hC_sub_H hyC
         have : ((y, r) : (Fin n → Real) × Real) ∈ {p : (Fin n → Real) × Real | p.1 ⬝ᵥ bV ≤ βV} := by
           simpa [H, hHV] using hyH
-        simpa [Set.mem_setOf_eq] using this
+        simpa [Set.mem_ofPred_eq] using this
       have hh_le : ∀ y : Fin n → Real, (h y : EReal) ≤ f y := by
         intro y
         by_cases hy_top : f y = ⊤
@@ -306,7 +306,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
             have : ((x0, μ0) : (Fin n → Real) × Real) ∉ {p : (Fin n → Real) × Real | p.2 ≥ p.1 ⬝ᵥ bU - βU} := by
               simpa [H, hHU] using hx0_not_H
             have : ¬ (μ0 ≥ x0 ⬝ᵥ bU - βU) := by
-              simpa [Set.mem_setOf_eq] using this
+              simpa [Set.mem_ofPred_eq] using this
             have : μ0 < x0 ⬝ᵥ bU - βU := lt_of_not_ge this
             have hx0 : h x0 = x0 ⬝ᵥ bU - βU := by
               rw [sub_eq_add_neg]
@@ -326,7 +326,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
               have : ((y, r) : (Fin n → Real) × Real) ∈ {p : (Fin n → Real) × Real | p.2 ≥ p.1 ⬝ᵥ bU - βU} := by
                 simpa [H, hHU] using hyH
               have hyr : r ≥ y ⬝ᵥ bU - βU := by
-                simpa [Set.mem_setOf_eq] using this
+                simpa [Set.mem_ofPred_eq] using this
               have : (h y : EReal) ≤ (r : EReal) := by
                 exact (EReal.coe_le_coe_iff.2 hyr)
               simpa [hr] using this
@@ -350,7 +350,7 @@ lemma exists_affineMap_strictly_above_below_point_ereal {n : Nat} {f : (Fin n �
           have : ((x1, μ) : (Fin n → Real) × Real) ∈ {p : (Fin n → Real) × Real | p.2 ≤ p.1 ⬝ᵥ bL - βL} := by
             simpa [H, hHL] using hx1H'
           have hle : μ ≤ x1 ⬝ᵥ bL - βL := by
-            simpa [Set.mem_setOf_eq] using this
+            simpa [Set.mem_ofPred_eq] using this
           have hge : x1 ⬝ᵥ bL - βL + 1 ≤ μ := by
             dsimp [μ]
             exact le_max_right _ _

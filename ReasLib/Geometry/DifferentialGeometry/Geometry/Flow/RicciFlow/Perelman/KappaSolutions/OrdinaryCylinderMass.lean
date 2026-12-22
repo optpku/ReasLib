@@ -23,16 +23,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
-    scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
-  rw [scalarOneShrinkingCylinderMetric_inner]
-  simp [roundThreeCylinderShrinkerMetric, roundTwoSphereShrinkerMetric,
-    roundSphereShrinkerMetric, SmoothRiemannianMetric.prod_inner,
-    scaleMetric_inner, euclideanMetric_inner, mul_comm]
-
 theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
     (P : PointedRiemannianManifold (𝓡 3)) (g : SmoothRiemannianMetric (𝓡 3) P.M)
     (f : C^∞⟮(𝓡 3), P.M; ℝ⟯)
@@ -41,7 +31,7 @@ theorem normalizedShrinkerMass_eq_of_ordinary_cylinder
     (hpotential : ∀ z : SpatialNeckCylinder, f (d z) = 1 + z.2 ^ 2 / 4) :
     normalizedShrinkerMass g f = ENNReal.ofReal (2 * Real.exp (-1)) := by
   rw [normalizedShrinkerMass_pullbackMetricCross (L := P) (by simp) g f d,
-    hmetric, scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker]
+    hmetric, Internal.scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker]
   convert normalizedShrinkerMass_roundThreeCylinderShrinker using 2
   funext z
   simpa only [roundThreeCylinderShrinkerPotential_apply] using hpotential z

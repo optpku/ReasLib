@@ -255,6 +255,22 @@ theorem revolutionOf_mono {X Y : Set (EuclideanSpace ℝ (Fin 3))} (h : X ⊆ Y)
   rintro p ⟨q, hq, hrest⟩
   exact ⟨q, h hq, hrest⟩
 
+theorem revolutionOf_inter (X Y : Set (EuclideanSpace ℝ (Fin 3))) :
+    revolutionOf X ∩ revolutionOf Y = revolutionOf (X ∩ Y) := by
+  ext p
+  constructor
+  · rintro ⟨⟨q, hqX, hq2, hq0, hq1, hqsq⟩, ⟨q', hq'Y, hq'2, hq'0, hq'1, hq'sq⟩⟩
+    have h0 : q 0 = q' 0 := (sq_eq_sq₀ hq0 hq'0).mp (hqsq.trans hq'sq.symm)
+    have hqq' : q = q' := by
+      refine PiLp.ext fun i => ?_
+      fin_cases i
+      · exact h0
+      · exact hq1.trans hq'1.symm
+      · exact hq2.trans hq'2.symm
+    exact ⟨q, ⟨hqX, hqq' ▸ hq'Y⟩, hq2, hq0, hq1, hqsq⟩
+  · rintro ⟨q, ⟨hqX, hqY⟩, hrest⟩
+    exact ⟨⟨q, hqX, hrest⟩, ⟨q, hqY, hrest⟩⟩
+
 structure IsPlanarCellChain (P : Fin 4 → EuclideanSpace ℝ (Fin 3))
     (D Dint : Fin 3 → Set (EuclideanSpace ℝ (Fin 3))) : Prop where
   halfPlane : ∀ j, ∀ p ∈ D j, p 2 = 0 ∧ 0 < p 0
@@ -320,7 +336,6 @@ theorem IsCanonicalConfiguration.image_circle_subset
     (hc.annulusImageSubset j)).trans interior_subset
 
 end Configuration
-
 
 section Inhabitant
 

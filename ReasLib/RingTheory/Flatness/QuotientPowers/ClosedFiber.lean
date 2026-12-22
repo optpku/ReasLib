@@ -94,7 +94,7 @@ private lemma localizedSourceIdeal_map_eq
     letI : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p q.asIdeal
     Ideal.map (algebraMap Rp Sq) J = K := by
   intro p Rp Sq J IS K
-  letI : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p q.asIdeal
+  let : Algebra Rp Sq := Localization.AtPrime.algebraOfLiesOver p q.asIdeal
   calc
     Ideal.map (algebraMap Rp Sq) J = Ideal.map (algebraMap R Sq) I := by
       dsimp [J]

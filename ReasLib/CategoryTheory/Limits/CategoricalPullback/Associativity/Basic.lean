@@ -61,9 +61,6 @@ implementation detail need not be forced transparent across module boundaries by
 
 section AssociativityImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- Rebracket an object of an iterated categorical pullback from left to right:

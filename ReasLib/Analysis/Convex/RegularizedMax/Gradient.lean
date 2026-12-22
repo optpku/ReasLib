@@ -851,7 +851,7 @@ theorem smoothedPrimalObjective_linearization_le_of_argmax
   have hpen := mul_nonneg hμ.le (hd₀ _ (hu y).1)
   rw [(smoothedPrimalObjective_hasFDerivAt_of_argmax A hφ hd hμ hσ hu hfy).fderiv,
     smoothedPrimalObjective_eq_of_mem_argmax A (hu y)]
-  simp only [add_apply, ContinuousLinearMap.flip_apply, map_sub, sub_apply]
+  simp only [add_apply, ContinuousLinearMap.flip_apply, map_sub]
   simp only [map_sub] at hsupport
   linarith
 

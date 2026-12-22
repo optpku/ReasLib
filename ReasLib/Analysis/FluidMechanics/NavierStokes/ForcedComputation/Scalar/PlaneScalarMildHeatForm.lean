@@ -17,78 +17,78 @@ open Set MeasureTheory ShearFlows
 open scoped Topology Interval BigOperators
 
 /-- A coefficient multiplied by a continuous unknown jet path. -/
-def productPath {T : ℝ} (k : ℕ) (b : C(Icc (0 : ℝ) T, Jet k))
-    (u : WeaklySingular.Path (Jet k) T) : WeaklySingular.Path (Jet k) T :=
-  WeaklySingular.coefficientOperator (Jet k) (coefficientCurve k b) u
+def productPath {T : ℝ} (k : ℕ) (b : C(Icc (0 : ℝ) T, PlaneJet k))
+    (u : WeaklySingular.Path (PlaneJet k) T) : WeaklySingular.Path (PlaneJet k) T :=
+  WeaklySingular.coefficientOperator (PlaneJet k) (coefficientCurve k b) u
 
-@[simp] theorem productPath_apply {T : ℝ} (k : ℕ) (b : C(Icc (0 : ℝ) T, Jet k))
-    (u : WeaklySingular.Path (Jet k) T) (t : Icc (0 : ℝ) T) :
+@[simp] theorem productPath_apply {T : ℝ} (k : ℕ) (b : C(Icc (0 : ℝ) T, PlaneJet k))
+    (u : WeaklySingular.Path (PlaneJet k) T) (t : Icc (0 : ℝ) T) :
     productPath k b u t = multiplication k (b t) (u t) := rfl
 
 theorem productPath_truncate {T : ℝ} (k n : ℕ) (hkn : k ≤ n)
-    (b : C(Icc (0 : ℝ) T, Jet n)) (c : C(Icc (0 : ℝ) T, Jet k))
+    (b : C(Icc (0 : ℝ) T, PlaneJet n)) (c : C(Icc (0 : ℝ) T, PlaneJet k))
     (hbc : ∀ t, BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b t) = c t)
-    (u : WeaklySingular.Path (Jet n) T) :
+    (u : WeaklySingular.Path (PlaneJet n) T) :
     truncatePath k n hkn T (productPath n b u) =
       productPath k c (truncatePath k n hkn T u) := by
-  apply (WeaklySingular.pathEquiv (Jet k) T).injective
+  apply (WeaklySingular.pathEquiv (PlaneJet k) T).injective
   apply ContinuousMap.ext
   intro t
   change BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (multiplication n (b t) (u t)) = _
   exact (multiplication_truncate k n hkn (b t) (u t)).trans
-    (congrArg (fun z : Jet k => multiplication k z
+    (congrArg (fun z : PlaneJet k => multiplication k z
       (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (u t))) (hbc t))
 
 /-- All three raw kernels define bounded source operators on the finite interval. -/
 def kernelSourceOperator {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k : ℕ) (i : Fin 3) :
-    WeaklySingular.Path (Jet k) T →L[ℝ] WeaklySingular.Path (Jet k) T :=
-  WeaklySingular.integralOperator (Jet k) hT (kernels hν k T i)
+    WeaklySingular.Path (PlaneJet k) T →L[ℝ] WeaklySingular.Path (PlaneJet k) T :=
+  WeaklySingular.integralOperator (PlaneJet k) hT (kernels hν k T i)
     (kernels_continuous hν k T i) (kernelConstants ν T i)
     (kernelConstants_nonneg ν T i) (kernels_bound hν k T i)
 
 @[simp] theorem kernelSourceOperator_apply {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (i : Fin 3) (u : WeaklySingular.Path (Jet k) T) (t : Icc (0 : ℝ) T) :
+    (k : ℕ) (i : Fin 3) (u : WeaklySingular.Path (PlaneJet k) T) (t : Icc (0 : ℝ) T) :
     kernelSourceOperator hT hν k i u t = ∫ s in 0..t.val,
-      rawKernels hν k i (t.val-s) (WeaklySingular.extendPath (Jet k) hT u s) := by
+      rawKernels hν k i (t.val-s) (WeaklySingular.extendPath (PlaneJet k) hT u s) := by
   change (∫ s in 0..t.val, kernels hν k T i (t.val-s)
-    (WeaklySingular.extendPath (Jet k) hT u s)) = _
+    (WeaklySingular.extendPath (PlaneJet k) hT u s)) = _
   apply intervalIntegral.integral_congr
   intro s hs
   rw [uIcc_of_le t.property.1] at hs
-  exact congrArg (fun L : Jet k →L[ℝ] Jet k => L
-    (WeaklySingular.extendPath (Jet k) hT u s))
+  exact congrArg (fun L : PlaneJet k →L[ℝ] PlaneJet k => L
+    (WeaklySingular.extendPath (PlaneJet k) hT u s))
     (kernels_eq_raw hν k ((sub_le_self _ hs.1).trans t.property.2) i)
 
 @[simp] theorem kernelSourceOperator_zero {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (u : WeaklySingular.Path (Jet k) T) :
+    (k : ℕ) (u : WeaklySingular.Path (PlaneJet k) T) :
     kernelSourceOperator hT hν k 0 u = heatSourcePath hT hν k u := rfl
 
 private theorem gradient_integrand_eq_heat {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (Jet (k+1)) T) (r s : ℝ) :
+    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (PlaneJet (k+1)) T) (r s : ℝ) :
     rawKernels hν k j.succ r
-      (WeaklySingular.extendPath (Jet k) hT (truncatePath k (k+1) (by omega) T u) s) =
+      (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k (k+1) (by omega) T u) s) =
       rawHeatKernel hν k r
-        (WeaklySingular.extendPath (Jet k) hT (directionalPath k (Pi.single j 1) T u) s) := by
+        (WeaklySingular.extendPath (PlaneJet k) hT (directionalPath k (Pi.single j 1) T u) s) := by
   change gradientKernel hν k j r
-      (WeaklySingular.extendPath (Jet k) hT (truncatePath k (k+1) (by omega) T u) s) = _
+      (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k (k+1) (by omega) T u) s) = _
   exact (congrArg (gradientKernel hν k j r) (extendPath_truncate k (k+1) (by omega) hT u s)).trans
     ((gradientKernel_eq_heatDerivative hν k j r _).trans
       (congrArg (rawHeatKernel hν k r) (extendPath_directional hT k (Pi.single j 1) u s).symm))
 
 private theorem gradient_integral_eq_heat {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (Jet (k+1)) T) (t : ℝ) :
+    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (PlaneJet (k+1)) T) (t : ℝ) :
     (∫ s in 0..t, rawKernels hν k j.succ (t-s)
-      (WeaklySingular.extendPath (Jet k) hT (truncatePath k (k+1) (by omega) T u) s)) =
+      (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k (k+1) (by omega) T u) s)) =
       ∫ s in 0..t, rawHeatKernel hν k (t-s)
-        (WeaklySingular.extendPath (Jet k) hT (directionalPath k (Pi.single j 1) T u) s) :=
+        (WeaklySingular.extendPath (PlaneJet k) hT (directionalPath k (Pi.single j 1) T u) s) :=
   intervalIntegral.integral_congr (fun s _ => gradient_integrand_eq_heat hT hν k j u (t-s) s)
 
 /-- A spatial-gradient source operator equals heat applied to the differentiated source. -/
 theorem gradientSource_eq_heatSource {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (Jet (k+1)) T) :
+    (k : ℕ) (j : Fin 2) (u : WeaklySingular.Path (PlaneJet (k+1)) T) :
     kernelSourceOperator hT hν k j.succ (truncatePath k (k+1) (by omega) T u) =
       heatSourcePath hT hν k (directionalPath k (Pi.single j 1) T u) := by
-  apply (WeaklySingular.pathEquiv (Jet k) T).injective
+  apply (WeaklySingular.pathEquiv (PlaneJet k) T).injective
   apply ContinuousMap.ext
   intro t
   exact (kernelSourceOperator_apply hT hν k j.succ _ t).trans
@@ -96,15 +96,15 @@ theorem gradientSource_eq_heatSource {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
       (heatSourcePath_apply hT hν k (directionalPath k (Pi.single j 1) T u) t).symm)
 
 theorem path_sum_apply {ι : Type*} [Fintype ι] {T : ℝ} (k : ℕ)
-    (u : ι → WeaklySingular.Path (Jet k) T) (t : Icc (0 : ℝ) T) :
+    (u : ι → WeaklySingular.Path (PlaneJet k) T) (t : Icc (0 : ℝ) T) :
     (∑ i, u i) t = ∑ i, u i t := by
-  let ev : WeaklySingular.Path (Jet k) T →L[ℝ] Jet k :=
+  let ev : WeaklySingular.Path (PlaneJet k) T →L[ℝ] PlaneJet k :=
     (ContinuousMap.evalCLM ℝ t).comp
-      (WeaklySingular.pathEquiv (Jet k) T).toContinuousLinearEquiv.toContinuousLinearMap
+      (WeaklySingular.pathEquiv (PlaneJet k) T).toContinuousLinearEquiv.toContinuousLinearMap
   exact map_sum ev u Finset.univ
 
-private theorem path_add_apply {T : ℝ} (k : ℕ)
-    (u v : WeaklySingular.Path (Jet k) T) (t : Icc (0 : ℝ) T) :
+theorem path_add_apply {T : ℝ} (k : ℕ)
+    (u v : WeaklySingular.Path (PlaneJet k) T) (t : Icc (0 : ℝ) T) :
     (u+v) t = u t+v t := rfl
 
 private theorem linear_source_sum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -117,7 +117,7 @@ namespace CompatibleData
 
 /-- The unique finite-jet solution used to represent the common scalar function. -/
 def solutionJet {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (D : CompatibleData T) (k : ℕ) :
-    WeaklySingular.Path (Jet k) T :=
+    WeaklySingular.Path (PlaneJet k) T :=
   mildSolution hT hν k (D.coefficient k) (D.affinePath hT hν k)
 
 theorem solutionJet_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
@@ -129,7 +129,7 @@ theorem solutionJet_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
 
 /-- The true source after moving the drift derivatives off the heat kernel. -/
 def effectiveSource {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (D : CompatibleData T) (k : ℕ) :
-    WeaklySingular.Path (Jet k) T :=
+    WeaklySingular.Path (PlaneJet k) T :=
   D.source k + productPath k (D.coefficient k 0) (D.solutionJet hT hν k) +
     ∑ j : Fin 2, directionalPath k (Pi.single j 1) T
       (productPath (k+1) (D.coefficient (k+1) j.succ) (D.solutionJet hT hν (k+1)))
@@ -139,13 +139,13 @@ private theorem solutionJet_eq_sources {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν
     D.solutionJet hT hν k = D.affinePath hT hν k +
       ∑ i : Fin 3, kernelSourceOperator hT hν k i
         (productPath k (D.coefficient k i) (D.solutionJet hT hν k)) := by
-  apply (WeaklySingular.pathEquiv (Jet k) T).injective
+  apply (WeaklySingular.pathEquiv (PlaneJet k) T).injective
   apply ContinuousMap.ext
   intro t
   change D.solutionJet hT hν k t = _
   rw [path_add_apply, path_sum_apply]
   have hu := mildSolution_spec hT hν k (D.coefficient k) (D.affinePath hT hν k) t
-  exact hu.trans (congrArg (fun z : Jet k => D.affinePath hT hν k t + z)
+  exact hu.trans (congrArg (fun z : PlaneJet k => D.affinePath hT hν k t + z)
     (Finset.sum_congr rfl (fun i _ =>
       (kernelSourceOperator_apply hT hν k i
         (productPath k (D.coefficient k i) (D.solutionJet hT hν k)) t).symm)))
@@ -171,12 +171,12 @@ theorem solutionJet_heat_form {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (k : ℕ) :
     D.solutionJet hT hν k = initialHeatPath hν k (D.initial (k+1)) +
       heatSourcePath hT hν k (D.effectiveSource hT hν k) := by
-  let H : WeaklySingular.Path (Jet k) T →L[ℝ] WeaklySingular.Path (Jet k) T :=
-    WeaklySingular.integralOperator (Jet k) hT (heatKernel hν k T)
+  let H : WeaklySingular.Path (PlaneJet k) T →L[ℝ] WeaklySingular.Path (PlaneJet k) T :=
+    WeaklySingular.integralOperator (PlaneJet k) hT (heatKernel hν k T)
       (heatKernel_continuous hν k T) (Real.sqrt (T+1)) (Real.sqrt_nonneg _)
       (heatKernel_bound hν k T)
   let p := productPath k (D.coefficient k 0) (D.solutionJet hT hν k)
-  let v : Fin 2 → WeaklySingular.Path (Jet k) T := fun j =>
+  let v : Fin 2 → WeaklySingular.Path (PlaneJet k) T := fun j =>
     directionalPath k (Pi.single j 1) T
       (productPath (k+1) (D.coefficient (k+1) j.succ) (D.solutionJet hT hν (k+1)))
   have hs : (∑ i : Fin 3, kernelSourceOperator hT hν k i

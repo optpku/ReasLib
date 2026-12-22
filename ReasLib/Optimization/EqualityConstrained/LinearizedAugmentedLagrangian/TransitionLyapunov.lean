@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.BaseStep
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLyapunov
+import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunLyapunov
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -337,58 +338,6 @@ theorem baseConstraintGradientMultiplierIncrement_eq_of_adjacentTransitions
   simp only [map_sub, sub_apply]
   linear_combination (norm := module) hcurrent - hprevious
 
-/-- The square of a sum of four scalar terms is bounded by the squared primal
-terms and the squared error terms with their respective weights. -/
-private theorem weightedFourTermSquare_le
-    (A B x y e₀ e₁ : ℝ) :
-    (A * x + B * y + e₀ + e₁) ^ 2 ≤
-      4 * (max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) +
-        (e₀ ^ 2 + e₁ ^ 2)) := by
-  let a := A * x
-  let d := B * y
-  have had : (a + d) ^ 2 ≤ 2 * (a ^ 2 + d ^ 2) := by
-    nlinarith [sq_nonneg (a - d)]
-  have he : (e₀ + e₁) ^ 2 ≤ 2 * (e₀ ^ 2 + e₁ ^ 2) := by
-    nlinarith [sq_nonneg (e₀ - e₁)]
-  have htwoNonneg : (0 : ℝ) ≤ 2 := by norm_num
-  have hfourNonneg : (0 : ℝ) ≤ 4 := by norm_num
-  have hfour :
-      (a + d + e₀ + e₁) ^ 2 ≤
-        4 * (a ^ 2 + d ^ 2 + e₀ ^ 2 + e₁ ^ 2) := by
-    calc
-      (a + d + e₀ + e₁) ^ 2 = ((a + d) + (e₀ + e₁)) ^ 2 := by ring
-      _ ≤ 2 * ((a + d) ^ 2 + (e₀ + e₁) ^ 2) := by
-        nlinarith [sq_nonneg ((a + d) - (e₀ + e₁))]
-      _ ≤ 2 * (2 * (a ^ 2 + d ^ 2) + 2 * (e₀ ^ 2 + e₁ ^ 2)) :=
-        mul_le_mul_of_nonneg_left (add_le_add had he) htwoNonneg
-      _ = 4 * (a ^ 2 + d ^ 2 + e₀ ^ 2 + e₁ ^ 2) := by ring
-  have ha : a ^ 2 ≤ max (A ^ 2) (B ^ 2) * x ^ 2 := by
-    dsimp only [a]
-    rw [mul_pow]
-    exact mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
-  have hd : d ^ 2 ≤ max (A ^ 2) (B ^ 2) * y ^ 2 := by
-    dsimp only [d]
-    rw [mul_pow]
-    exact mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
-  have hsquares :
-      a ^ 2 + d ^ 2 + e₀ ^ 2 + e₁ ^ 2 ≤
-        max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) +
-          (e₀ ^ 2 + e₁ ^ 2) := by
-    calc
-      a ^ 2 + d ^ 2 + e₀ ^ 2 + e₁ ^ 2 ≤
-          (max (A ^ 2) (B ^ 2) * x ^ 2 +
-            max (A ^ 2) (B ^ 2) * y ^ 2) + e₀ ^ 2 + e₁ ^ 2 :=
-        add_le_add (add_le_add (add_le_add ha hd) (le_refl _)) (le_refl _)
-      _ = max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) +
-          (e₀ ^ 2 + e₁ ^ 2) := by ring
-  calc
-    (A * x + B * y + e₀ + e₁) ^ 2 = (a + d + e₀ + e₁) ^ 2 := by
-      simp only [a, d]
-    _ ≤ 4 * (a ^ 2 + d ^ 2 + e₀ ^ 2 + e₁ ^ 2) := hfour
-    _ ≤ 4 * (max (A ^ 2) (B ^ 2) * (x ^ 2 + y ^ 2) +
-        (e₀ ^ 2 + e₁ ^ 2)) :=
-      mul_le_mul_of_nonneg_left hsquares hfourNonneg
-
 /-- The constraint-gradient lower bound converts a bound on its application to a
 multiplier increment into a bound on the squared norm of the increment. -/
 theorem normBaseMultiplierIncrementSquare_le_of_constraintGradientBound
@@ -438,7 +387,7 @@ theorem normBaseMultiplierIncrementSquare_le_of_constraintGradientBound
             params.multiplierBound * ‖previousStep‖ +
           ‖currentError‖ + ‖previousError‖) ^ 2 :=
     (sq_le_sq₀ hleftNonneg hrightNonneg).2 hscaled
-  have hfour := weightedFourTermSquare_le
+  have hfour := Real.sq_weighted_four_sum_le
     (LALM.primalConstant h params.delta params.beta params.rho)
     (LALM.primalComparisonConstant h params.delta params.beta params.rho
       params.multiplierBound)

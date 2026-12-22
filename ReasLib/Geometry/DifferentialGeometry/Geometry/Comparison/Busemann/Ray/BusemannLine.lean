@@ -20,19 +20,6 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Topology
 
-private theorem positive_ray_isometry {X : Type*} [MetricSpace X]
-    {γ : ℝ → X} (hγ : Isometry γ) : Isometry (fun t : ℝ≥0 => γ t) := by
-  apply Isometry.of_dist_eq
-  intro s t
-  exact hγ.dist_eq s t
-
-private theorem negative_ray_isometry {X : Type*} [MetricSpace X]
-    {γ : ℝ → X} (hγ : Isometry γ) : Isometry (fun t : ℝ≥0 => γ (-(t : ℝ))) := by
-  apply Isometry.of_dist_eq
-  intro s t
-  rw [hγ.dist_eq, dist_neg_neg]
-  rfl
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
@@ -80,9 +67,9 @@ theorem opposite_busemann_unique_corays
           busemann (fun s : ℝ≥0 => γ (-(s : ℝ))) p + t) := by
   have hd := opposite_busemann_mdifferentiable (I := I) g hEnorm hRic hγ
   exact ⟨existsUnique_calibrated_intrinsic_ray (I := I) g hEnorm
-      (fun t : ℝ≥0 => γ t) (positive_ray_isometry hγ) p (hd.1 p),
+      (fun t : ℝ≥0 => γ t) (Internal.positive_ray_isometry hγ) p (hd.1 p),
     existsUnique_calibrated_intrinsic_ray (I := I) g hEnorm
-      (fun t : ℝ≥0 => γ (-(t : ℝ))) (negative_ray_isometry hγ) p (hd.2 p)⟩
+      (fun t : ℝ≥0 => γ (-(t : ℝ))) (Internal.negative_ray_isometry hγ) p (hd.2 p)⟩
 
 theorem opposite_busemann_gradient_line
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -94,8 +81,8 @@ theorem opposite_busemann_gradient_line
       eta 0 = p ∧ ∀ t : ℝ, b (eta t) = b p + t := by
   let cp : ℝ≥0 → M := fun t => γ t
   let cn : ℝ≥0 → M := fun t => γ (-(t : ℝ))
-  have hp : Isometry cp := positive_ray_isometry hγ
-  have hn : Isometry cn := negative_ray_isometry hγ
+  have hp : Isometry cp := Internal.positive_ray_isometry hγ
+  have hn : Isometry cn := Internal.negative_ray_isometry hγ
   let u : TangentSpace I p := gradientFun (I := I) g (busemann cp) p
   let eta : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
   have hd := opposite_busemann_mdifferentiable (I := I) g hEnorm hRic hγ

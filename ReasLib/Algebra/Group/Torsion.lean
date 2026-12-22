@@ -70,7 +70,7 @@ theorem finiteOfTorsionCardinalLe (hexp : exponent A ∣ n)
     refine Cardinal.lt_aleph0_iff_finite.mp ?_
     exact lt_of_le_of_lt (hcard n dvd_rfl) Cardinal.natCast_lt_aleph0
   -- Local instance justification (proof-local temporary data): use finiteness of the `n`-torsion subgroup as the codomain of the embedding.
-  letI : Finite ↥A[n] := hfiniteTorsion
+  let : Finite ↥A[n] := hfiniteTorsion
   refine Finite.of_injective
       (fun x : A ↦ (⟨x, torsionBy.nsmul_iff.mpr
         ((exponent_dvd_iff_forall_nsmul_eq_zero.mp hexp) x)⟩ : A[n])) ?_
@@ -83,10 +83,10 @@ theorem isAddCyclicOfTorsionCardinalLe (hexp : exponent A ∣ n)
     (hcard : ∀ d : ℕ, d ∣ n → Cardinal.mk A[d] ≤ d) :
     IsAddCyclic A := by
   -- Local instance justification (proof-local temporary data): derive finiteness from the torsion-cardinality hypothesis.
-  letI : Finite A := finiteOfTorsionCardinalLe hexp hcard
+  let : Finite A := finiteOfTorsionCardinalLe hexp hcard
   classical
   -- Local instance justification (proof-local temporary data): choose a finite enumeration for the canonical cyclicity criterion.
-  letI : Fintype A := Fintype.ofFinite A
+  let : Fintype A := Fintype.ofFinite A
   exact isAddCyclic_of_card_nsmul_eq_zero_le fun d hd ↦ by
     simpa [Fintype.card_subtype, Nat.card_eq_fintype_card] using
       natCardNsmulEqZeroLeOfTorsionCardinalLe hexp hcard d hd
@@ -97,9 +97,9 @@ theorem natCardDvdOfTorsionCardinalLe (hexp : exponent A ∣ n)
     (hcard : ∀ d : ℕ, d ∣ n → Cardinal.mk A[d] ≤ d) :
     Nat.card A ∣ n := by
   -- Local instance justification (proof-local temporary data): derive finiteness before comparing the exponent with the cardinality.
-  letI : Finite A := finiteOfTorsionCardinalLe hexp hcard
+  let : Finite A := finiteOfTorsionCardinalLe hexp hcard
   -- Local instance justification (proof-local temporary data): invoke the cyclicity consequence of the same cardinality bound.
-  letI : IsAddCyclic A := isAddCyclicOfTorsionCardinalLe hexp hcard
+  let : IsAddCyclic A := isAddCyclicOfTorsionCardinalLe hexp hcard
   rw [← IsAddCyclic.exponent_eq_card]
   exact hexp
 

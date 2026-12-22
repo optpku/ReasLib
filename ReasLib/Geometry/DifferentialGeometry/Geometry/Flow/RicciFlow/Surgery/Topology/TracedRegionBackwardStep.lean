@@ -78,52 +78,6 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem time_lt_succ_of_activeStage_eq_castSucc (t : Icc (0 : ℝ) H.toHistory.horizon)
-    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.toHistory.activeStage_before_next t hval
-  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.toHistory.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
-private theorem le_two_mul_of_abs_inv_max_sub_le_of_time {M R Rt Δ : ℝ} {C : ℝ≥0}
-    (hM : 0 < M) (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
-    (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
-  rw [max_eq_left hRt] at hrec
-  have hlow := (abs_le.mp hrec).1
-  have hhalf : C * Δ ≤ (2 * M)⁻¹ := by
-    rw [inv_eq_one_div, le_div_iff₀ (by positivity : 0 < 2 * M)]
-    nlinarith
-  have htwo : M⁻¹ = 2 * (2 * M)⁻¹ := by field_simp
-  have hinv : (2 * M)⁻¹ ≤ (max M R)⁻¹ := by linarith
-  exact (le_max_right M R).trans
-    ((inv_le_inv₀ (by positivity : 0 < 2 * M) (hM.trans_le (le_max_left M R))).mp hinv)
-
-private theorem normSq_le_sq_of_sqrt_le_mul_max {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
-    (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
-    N ≤ (2 * C * M) ^ 2 := by
-  have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
-  have h1 : Real.sqrt N ≤ 2 * C * M := hsqrt.trans (by nlinarith)
-  calc N = Real.sqrt N ^ 2 := (Real.sq_sqrt hN).symm
-    _ ≤ (2 * C * M) ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
-
-private theorem trace_normSq_eq_of_stage_eq' {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (K.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (K.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (K.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (K.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
-
 theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
     {Ctime : ℝ≥0} {qcan M : ℝ} {u' u t : Icc (0 : ℝ) H.toHistory.horizon}
     (hu'u : u' ≤ u) (hut : u ≤ t)
@@ -155,7 +109,7 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
     · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono hut'
         (hcurrent i (hi.trans heq))
     · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono
-        (H.time_lt_succ_of_activeStage_eq_castSucc u i hi.symm).le
+        (Internal.lt_time_succ_of_activeStage_eq H u i hi.symm).le
         (hslabs i (hi.trans_lt hlt))
   have hfin : ∀ h : H.time (Fin.last H.eventCount) < H.horizon,
       H.toHistory.activeStage u = Fin.last H.eventCount →
@@ -165,13 +119,13 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
   have hrec :=
     (A.restrictLast hk1 hk2).inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore
       hM hqcan (H.toHistory.activeStage_time_le u)
-      (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc u i hi) u.2.2
+      (fun i hi => Internal.lt_time_succ_of_activeStage_eq H u i hi) u.2.2
       (fun i hi => hslabs i (hi.trans_le hk2)) hcur hfin
       (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvu) (H.toHistory.activeStage_time_le v)
-      (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc v i hi) hvu
+      (fun i hi => Internal.lt_time_succ_of_activeStage_eq H v i hi) hvu
   rw [BackwardPointTrace.restrictLast_point] at hrec
-  refine le_two_mul_of_abs_inv_max_sub_le_of_time hM hanchor hrec ?_
+  refine Internal.le_two_mul_of_abs_inv_max_sub_le hM hanchor hrec ?_
   have hv : (u' : ℝ) ≤ v := huv
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
@@ -257,7 +211,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hav)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_sq_of_sqrt_le_mul_max (normSq0S_nonneg _ _ _ _) hC hs
+    have hN := Internal.normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs
       (hscal v hav hvt) hM
     calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
       _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
@@ -270,7 +224,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
   have hav : a ≤ v := hIoc.1.le
   have hvt : v ≤ t := hIoc.2
   have hb := hall v hav hvt
-  rw [trace_normSq_eq_of_stage_eq' A hav' (H.toHistory.activeStage_mono hav)
+  rw [Internal.trace_normSq_eq_of_stage_eq A hav' (H.toHistory.activeStage_mono hav)
     (H.toHistory.activeStage_mono hvt) (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.toHistory.event i) (p := x)
     (A.crossing i hf hl)
@@ -517,7 +471,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
       le_antisymm (H.toHistory.activeStage_mono hvu)
         (hstage.symm.le.trans (H.toHistory.activeStage_mono huv))
     have hb := hall v huv hvt
-    rw [trace_normSq_eq_of_stage_eq' A hav (H.toHistory.activeStage_mono huv)
+    rw [Internal.trace_normSq_eq_of_stage_eq A hav (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_mono hu'u)
       (H.toHistory.activeStage_mono hut)] at hb
     exact hb
@@ -527,7 +481,7 @@ theorem exists_backwardPointTrace_scalar_le_two_mul_of_backward_step_of_no_event
   have hd := H.toHistory.stageMetric_inner_le_exp_of_normSq_le (H.toHistory.activeStage u)
     (A.point (H.toHistory.activeStage u) (H.toHistory.activeStage_mono hu'u)
       (H.toHistory.activeStage_mono hut)) hak
-    (fun i hi => H.time_lt_succ_of_activeStage_eq_castSucc u i hi) u.2.2 hbound hs hw ξ
+    (fun i hi => Internal.lt_time_succ_of_activeStage_eq H u i hi) u.2.2 hbound hs hw ξ
   rw [Real.sqrt_sq hK] at hd
   have habs : |s - w| ≤ (u : ℝ) - u' :=
     abs_le.mpr ⟨by linarith [hs.1, hw.2], by linarith [hs.2, hw.1]⟩

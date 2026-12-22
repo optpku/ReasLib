@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/PeriodicJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.JetCoordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceIntegrableCompatible
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.PeriodicSpace
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
@@ -16,9 +17,7 @@ open Set Function Filter MeasureTheory
 open scoped Topology ContDiff BigOperators BoundedContinuousFunction
 open scoped Topology ContDiff ZeroAtInfty BigOperators
 
-abbrev Index (n a : ℕ) := Σ k : Fin (a + 1), Fin k.val → Fin n
-
-abbrev Data (n a : ℕ) := Index n a → compatible n
+abbrev Data (n a : ℕ) := jetIndex n a → compatible n
 
 def gradient {n a : ℕ} (J : Data n a) (k : Fin a)
     (w : Fin k.val → Fin n) (X : Coord n) : Coord n →L[ℝ] ℝ :=
@@ -80,7 +79,7 @@ theorem gradient_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n
     (fun u v X => gradient_sub u v k w X) (fun u X => norm_gradient_le u k w X) hF
 
 theorem component_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n a}
-    (hF : Tendsto F atTop (𝓝 f)) (i : Index n a) :
+    (hF : Tendsto F atTop (𝓝 f)) (i : jetIndex n a) :
     TendstoUniformly (fun j X => realLift (F j i) X) (fun X => realLift (f i) X) atTop := by
   apply BoundedContinuousFunction.tendsto_iff_tendstoUniformly.mp
   exact (realLiftLI.continuous.tendsto (f i)).comp
@@ -101,17 +100,6 @@ def entry {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k ≤ a)
 
 def value {n a : ℕ} (J : compatibleJets n a) : Coord n → ℝ :=
   fun X => realLift (entry J 0 (Nat.zero_le a) Fin.elim0) X
-
-def wordPartial {n : ℕ} : {k : ℕ} → (Fin k → Fin n) → (Coord n → ℝ) → Coord n → ℝ
-  | 0, _, f => f
-  | _k + 1, w, f => SpatialCalculus.partialD (w 0) (wordPartial (Fin.tail w) f)
-
-@[simp] theorem wordPartial_nil {n : ℕ} (w : Fin 0 → Fin n) (f : Coord n → ℝ) :
-    wordPartial w f = f := rfl
-
-@[simp] theorem wordPartial_cons {n k : ℕ} (i : Fin n) (w : Fin k → Fin n)
-    (f : Coord n → ℝ) : wordPartial (Fin.cons i w) f =
-      SpatialCalculus.partialD i (wordPartial w f) := by simp [wordPartial]
 
 theorem entry_hasFDerivAt {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k < a)
     (w : Fin k → Fin n) (X : Coord n) :
@@ -141,14 +129,11 @@ theorem contDiff_entry {n a : ℕ} (J : compatibleJets n a) (r k : ℕ)
 theorem contDiff_value {n a : ℕ} (J : compatibleJets n a) : ContDiff ℝ a (value J) :=
   contDiff_entry J a 0 (by omega) Fin.elim0
 
-theorem compatible_ext {n : ℕ} {f g : compatible n}
-    (he : ∀ X, realLift f X = realLift g X) : f = g := ext_fun he
-
 theorem value_injective {n a : ℕ} : Function.Injective (@value n a) := by
   intro J K hjk
   apply Subtype.ext
   funext ⟨⟨k, hk⟩, w⟩
-  apply compatible_ext
+  apply PeriodicSpace.ext_fun
   intro X
   change realLift (entry J k (by omega) w) X = realLift (entry K k (by omega) w) X
   rw [congrFun (entry_eq_wordPartial J k (by omega) w) X,

@@ -35,9 +35,6 @@ variable {S : Type uS} [Category.{vS} S]
 
 section FiberObjectPresheafEvaluationImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- The raw map of the evaluation functor from the opposite category of elements of the

@@ -142,7 +142,8 @@ theorem map_affine_inv_pow_eq_self
                 fun x : ℝ ↦ a * x + d) = fun x : ℝ ↦ x := by
             funext x
             simp [Function.comp, div_eq_mul_inv]
-            field_simp [ha_ne, hn_ne] <;> ring
+            field_simp [ha_ne, hn_ne]
+            ring
           rw [hcomp]
           exact Measure.map_id (μ := (μ : Measure ℝ))
 

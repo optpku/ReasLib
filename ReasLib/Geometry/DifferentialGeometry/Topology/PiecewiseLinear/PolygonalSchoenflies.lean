@@ -20,19 +20,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem convex_openSimplex (s : Finset E) : Convex ℝ (openSimplex s) := by
-  rintro x ⟨u, hu, hu₁, hux⟩ y ⟨v, hv, hv₁, hvy⟩ a b ha hb hab
-  refine ⟨fun w => a * u w + b * v w, ?_, ?_, ?_⟩
-  · intro w hw
-    rcases ha.eq_or_lt with rfl | ha'
-    · have hb' : b = 1 := by simpa using hab
-      simpa [hb'] using hv w hw
-    · exact add_pos_of_pos_of_nonneg (mul_pos ha' (hu w hw)) (mul_nonneg hb (hv w hw).le)
-  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hu₁, hv₁]
-    simpa using hab
-  · simp_rw [add_smul, mul_smul]
-    rw [Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum, hux, hvy]
-
 theorem IsCompact.exists_isPolyhedron_superset [FiniteDimensional ℝ E] {C : Set E}
     (hC : IsCompact C) : ∃ Q : Set E, IsPolyhedron Q ∧ C ⊆ interior Q := by
   choose P hP hPU hPn using fun x : E =>
@@ -260,7 +247,7 @@ theorem boundaryComplex_space_eq_of_isPLBall_of_frontier
     hK.isCombinatorialManifoldWithBoundary
   have hsub : (boundaryComplex 2 K).space ⊆ frontier K.space :=
     boundaryComplex_space_subset_frontier_of_finrank (n := 1) (by simp) K hman
-  exact DifferentialGeometry.Topology.PlanarJordan.eq_of_isJordanCurve_of_subset
+  exact Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one (isPLSphere_boundaryComplex_space_of_isPLBall K hK))
     (isJordanCurve_of_isPLSphere_one hJ)
     (hsub.trans hfrontier.subset)
@@ -397,7 +384,7 @@ theorem exists_isPLHomeomorphOn_Icc_of_isArcBetween {A : Set (EuclideanSpace ℝ
   have hpq : p ≠ q := by
     intro hpq
     obtain ⟨f, -, hi, -, hf0, hf1⟩ := hA
-    exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
       (hf0.trans (hpq.trans hf1.symm)))
   obtain ⟨γ, hγ⟩ := exists_isPLHomeomorphOn_Icc_of_isPLBall_one hPL
   obtain ⟨s, hs, hγs⟩ := hγ.bijOn.surjOn hA.left_mem
@@ -499,7 +486,7 @@ theorem exists_isCutPair_of_isArcBetween_subset_isPLSphere
   have hpq : p ≠ q := by
     intro hpq
     obtain ⟨f, -, hi, -, hf0, hf1⟩ := hA
-    exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
       (hf0.trans (hpq.trans hf1.symm)))
   obtain ⟨B, C, hcut, hB, hC⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one hJ
     (hAJ hA.left_mem) (hAJ hA.right_mem) hpq
@@ -953,7 +940,7 @@ theorem isPLBall_or_exists_isCrosscut_of_triangulation
                 aesop
               rw [herase] at hxv
               exact hprJ.2 hxv
-        have hboundary := PlanarJordan.eq_of_isJordanCurve_of_subset
+        have hboundary := Schoenflies.IsJordanCurve.eq_of_subset
           (isJordanCurve_of_isPLSphere_one hS) hJordan hSJ
         rw [space_eq_convexHull_of_simplexBoundary_eq K hJordan hK hT hcard hboundary]
         exact isPLBall_convexHull_of_affineIndependent T (K.indep hT) hcard
@@ -1270,7 +1257,7 @@ theorem isPLBall_space_of_triangulation_closure_inside
       have hpq : p ≠ q := by
         obtain ⟨γ, -, hi, -, hγ0, hγ1⟩ := hcross.arc
         intro hpq
-        exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+        exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
           (hγ0.trans (hpq.trans hγ1.symm)))
       obtain ⟨A, B, hcut⟩ := Schoenflies.exists_isCutPair hcross.curve
         hcross.left_mem hcross.right_mem hpq

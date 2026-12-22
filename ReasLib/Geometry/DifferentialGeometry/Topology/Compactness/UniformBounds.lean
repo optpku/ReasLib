@@ -9,6 +9,17 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 open Set Filter Topology
 
+namespace DifferentialGeometry.Topology
+
+theorem exists_pos_le_forall_finset {α : Type*} (T : Finset α) (g : α → ℝ)
+    (hg : ∀ x ∈ T, 0 < g x) : ∃ ρ, 0 < ρ ∧ ∀ x ∈ T, ρ ≤ g x := by
+  rcases T.eq_empty_or_nonempty with rfl | hT
+  · exact ⟨1, one_pos, by simp⟩
+  obtain ⟨x, hx, hmin⟩ := T.exists_min_image g hT
+  exact ⟨g x, hg x hx, hmin⟩
+
+end DifferentialGeometry.Topology
+
 namespace DifferentialGeometry.Topology.Compactness
 
 theorem exists_pos_uniform_lower_bound

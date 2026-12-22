@@ -18,24 +18,21 @@ open scoped Topology Interval ContDiff
 
 /-- Differentiate a continuous jet path pointwise. -/
 def directionalPath (k : ℕ) (v : Plane) (T : ℝ) :
-    WeaklySingular.Path (Jet (k+1)) T →L[ℝ] WeaklySingular.Path (Jet k) T :=
-  (WeaklySingular.pathEquiv (Jet k) T).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-    (((BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v).compLeftContinuous ℝ
-      (Icc (0 : ℝ) T)).comp
-      (WeaklySingular.pathEquiv (Jet (k+1)) T).toContinuousLinearEquiv.toContinuousLinearMap)
+    WeaklySingular.Path (PlaneJet (k+1)) T →L[ℝ] WeaklySingular.Path (PlaneJet k) T :=
+  WeaklySingular.mapPath T (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v)
 
 @[simp] theorem directionalPath_apply (k : ℕ) (v : Plane) (T : ℝ)
-    (u : WeaklySingular.Path (Jet (k+1)) T) (t : Icc (0 : ℝ) T) :
+    (u : WeaklySingular.Path (PlaneJet (k+1)) T) (t : Icc (0 : ℝ) T) :
     directionalPath k v T u t = BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v (u t) := rfl
 
 theorem extendPath_directional {T : ℝ} (hT : 0 ≤ T) (k : ℕ) (v : Plane)
-    (u : WeaklySingular.Path (Jet (k+1)) T) (s : ℝ) :
-    WeaklySingular.extendPath (Jet k) hT (directionalPath k v T u) s =
+    (u : WeaklySingular.Path (PlaneJet (k+1)) T) (s : ℝ) :
+    WeaklySingular.extendPath (PlaneJet k) hT (directionalPath k v T u) s =
       BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v
-        (WeaklySingular.extendPath (Jet (k+1)) hT u s) := rfl
+        (WeaklySingular.extendPath (PlaneJet (k+1)) hT u s) := rfl
 
 theorem rawHeatKernel_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plane)
-    (r : ℝ) (J : Jet (k+1)) :
+    (r : ℝ) (J : PlaneJet (k+1)) :
     BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v (rawHeatKernel hν (k+1) r J) =
       rawHeatKernel hν k r (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v J) := by
   by_cases hr : 0 < r
@@ -46,7 +43,7 @@ theorem rawHeatKernel_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plane
       rawHeatKernel_nonpos hν k (not_lt.mp hr), zero_apply, map_zero]
 
 theorem gradientKernel_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plane)
-    (j : Fin 2) (r : ℝ) (J : Jet (k+1)) :
+    (j : Fin 2) (r : ℝ) (J : PlaneJet (k+1)) :
     BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v (gradientKernel hν (k+1) j r J) =
       gradientKernel hν k j r (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v J) := by
   by_cases hr : 0 < r
@@ -58,7 +55,7 @@ theorem gradientKernel_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plan
       gradientKernel_nonpos hν k j (not_lt.mp hr), zero_apply, map_zero]
 
 theorem rawKernels_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plane)
-    (i : Fin 3) (r : ℝ) (J : Jet (k+1)) :
+    (i : Fin 3) (r : ℝ) (J : PlaneJet (k+1)) :
     BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v (rawKernels hν (k+1) i r J) =
       rawKernels hν k i r (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v J) :=
   Fin.cases (rawHeatKernel_directional hν k v r J)
@@ -66,13 +63,13 @@ theorem rawKernels_directional {ν : ℝ} (hν : 0 < ν) (k : ℕ) (v : Plane)
 
 /-- Spatial differentiation passes through the actual singular time integral. -/
 theorem rawKernelIntegral_directional {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k : ℕ) (v : Plane) (u : WeaklySingular.Path (Jet (k+1)) T)
+    (k : ℕ) (v : Plane) (u : WeaklySingular.Path (PlaneJet (k+1)) T)
     (i : Fin 3) (t : Icc (0 : ℝ) T) :
     BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v
       (∫ s in 0..t.val, rawKernels hν (k+1) i (t.val-s)
-        (WeaklySingular.extendPath (Jet (k+1)) hT u s)) =
+        (WeaklySingular.extendPath (PlaneJet (k+1)) hT u s)) =
       ∫ s in 0..t.val, rawKernels hν k i (t.val-s)
-        (WeaklySingular.extendPath (Jet k) hT (directionalPath k v T u) s) := by
+        (WeaklySingular.extendPath (PlaneJet k) hT (directionalPath k v T u) s) := by
   apply map_integral_eq (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k v)
     (rawKernel_path_integrable hT hν (k+1) u i t)
   intro s
@@ -99,7 +96,7 @@ private theorem gradient_convolve_C1 {t : ℝ} (ht : 0 < t) {f : Plane → ℝ}
 
 /-- On finite jets, a Gaussian gradient acting on the input equals heat acting on its derivative. -/
 theorem gradientKernel_eq_heatDerivative {ν : ℝ} (hν : 0 < ν) (k : ℕ)
-    (j : Fin 2) (r : ℝ) (J : Jet (k+1)) :
+    (j : Fin 2) (r : ℝ) (J : PlaneJet (k+1)) :
     gradientKernel hν k j r (BoundedSpatialJets.truncateCLM Plane ℝ k (k+1) (by omega) J) =
       rawHeatKernel hν k r
         (BoundedSpatialJets.directionalDerivativeCLM Plane ℝ k (Pi.single j 1) J) := by

@@ -153,8 +153,8 @@ lemma FiniteMRP.inner_eq_sum (x : S → ℝ) :
 
 lemma FiniteMRP.nonexpansive_P :
   ∀ v, ‖MRP.P *ᵥ v‖ ≤ ‖v‖ := by
-  letI instSemi : SeminormedAddCommGroup (S → ℝ) := MRP.seminormedAddCommGroup
-  letI : InnerProductSpace ℝ (S → ℝ) := MRP.innerProductSpace
+  let instSemi : SeminormedAddCommGroup (S → ℝ) := MRP.seminormedAddCommGroup
+  let : InnerProductSpace ℝ (S → ℝ) := MRP.innerProductSpace
   have hP := (inferInstance : RowStochastic MRP.P)
   intro v
   apply le_of_sq_le_sq
@@ -185,8 +185,8 @@ lemma FiniteMRP.nonexpansive_P :
 
 lemma FiniteMRP.vecMul_DP_dotProduct_le_norm (v : S → ℝ) :
   v ᵥ* (MRP.D * MRP.P) ⬝ᵥ v ≤ v ᵥ* MRP.D ⬝ᵥ v := by
-  letI instSemi : SeminormedAddCommGroup (S → ℝ) := MRP.seminormedAddCommGroup
-  letI : InnerProductSpace ℝ (S → ℝ) := MRP.innerProductSpace
+  let instSemi : SeminormedAddCommGroup (S → ℝ) := MRP.seminormedAddCommGroup
+  let : InnerProductSpace ℝ (S → ℝ) := MRP.innerProductSpace
   rw [←MRP.innder_def, real_inner_self_eq_norm_sq]
   rw [←vecMul_vecMul, ←dotProduct_mulVec, ←MRP.innder_def]
   grw [real_inner_le_norm]

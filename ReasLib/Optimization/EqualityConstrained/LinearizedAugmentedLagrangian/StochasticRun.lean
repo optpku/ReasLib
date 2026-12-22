@@ -711,7 +711,7 @@ private lemma pullSample_iIndepFun
       (fun ki : ℕ × ℕ ↦ pullSample run φ ki.1 ki.2) P' := by
   have hMeasurable : AEMeasurable
       (fun (ω : Ω) (ki : ℕ × ℕ) ↦ run.sample ki.1 ki.2 ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro ki
     exact (run.hasLaw_sample ki.1 ki.2).aemeasurable
   exact run.independent_sample.comp_measurePreserving hφ hMeasurable
@@ -745,14 +745,14 @@ private lemma pullPreBatchState_indep_sample
         (fun ω ↦ if k = 0 then 0 else
           SPIDER.rawEstimate oracle run.point run.sample Q B b (k - 1) ω) P := by
       by_cases hk : k = 0
-      · simp only [hk, if_true]
+      · simp only [hk, ite_true]
         exact aemeasurable_const
-      · simp only [hk, if_false]
+      · simp only [hk, ite_false]
         exact run.aemeasurable_rawEstimate (k - 1)
     exact hpointCurrent.prodMk
       (hpointPrevious.prodMk (hmultiplier.prodMk hraw))
   have hV : AEMeasurable V P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro j
     exact (run.hasLaw_sample k j).aemeasurable
   have hIndep : ProbabilityTheory.IndepFun U V P := by
@@ -943,19 +943,19 @@ lemma aemeasurable_observable
     AEMeasurable run.observable P := by
   have hsample : AEMeasurable
       (fun ω k j ↦ run.sample k j ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro k
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     intro j
     exact (run.hasLaw_sample k j).aemeasurable
   have hpoint : AEMeasurable (fun ω k ↦ run.point k ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     exact run.aemeasurable_point
   have hmultiplier : AEMeasurable (fun ω k ↦ run.multiplier k ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     exact run.aemeasurable_multiplier
   have hstep : AEMeasurable (fun ω k ↦ run.step k ω) P := by
-    apply aemeasurable_pi_lambda
+    apply AEMeasurable.of_eval
     exact run.aemeasurable_step
   exact hsample.prodMk (hpoint.prodMk (hmultiplier.prodMk hstep))
 

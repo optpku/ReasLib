@@ -117,14 +117,14 @@ lemma face_set_smul_eq_of_ne_zero
     have hscaled : lam * (c ⬝ᵥ x) = lam * δ := by
       calc
         lam * (c ⬝ᵥ x) = (lam • c) ⬝ᵥ x := by
-          simpa [smul_eq_mul] using (smul_dotProduct lam c x).symm
+          simp [smul_eq_mul]
         _ = lam * δ := hxEq
     exact mul_left_cancel₀ hlam hscaled
   · rintro ⟨hxP, hxEq⟩
     refine ⟨hxP, ?_⟩
     calc
       (lam • c) ⬝ᵥ x = lam * (c ⬝ᵥ x) := by
-        simpa [smul_eq_mul] using (smul_dotProduct lam c x)
+        simp [smul_eq_mul]
       _ = lam * δ := by rw [hxEq]
 
 /-- The equality section of the lower inequality `δ ≤ γ ⬝ᵥ x` is the same as that of the
@@ -296,10 +296,10 @@ theorem Rockafellar.isSupportingHyperplane_iff {n : Nat} (C H : Set (Fin n → R
   · rintro ⟨b, β, hb, hle, ⟨x, hx, heq⟩, hH⟩
     exact ⟨b, β, hb, by simpa only [dotProduct_comm b] using hH,
       fun y hy => by simpa only [dotProduct_comm b] using hle hy,
-      x, hx, by simpa only [Set.mem_setOf_eq, dotProduct_comm b] using heq⟩
+      x, hx, by simpa only [Set.mem_ofPred_eq, dotProduct_comm b] using heq⟩
   · rintro ⟨b, β, hb, hH, hle, x, hx, heq⟩
     exact ⟨b, β, hb, (fun y hy => by simpa only [dotProduct_comm b] using hle y hy),
-      ⟨x, hx, by simpa only [Set.mem_setOf_eq, dotProduct_comm b] using heq⟩,
+      ⟨x, hx, by simpa only [Set.mem_ofPred_eq, dotProduct_comm b] using heq⟩,
       by simpa only [dotProduct_comm b] using hH⟩
 
 /-- A supporting hyperplane is nontrivial if it does not contain the whole supported set. -/

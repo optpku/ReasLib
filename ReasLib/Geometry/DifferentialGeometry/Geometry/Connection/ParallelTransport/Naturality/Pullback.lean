@@ -154,178 +154,6 @@ theorem covAlong_sec
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
     [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem mfderiv_from_chart_nat
-    [I.Boundaryless] [IsManifold I 1 M]
-    (f : M → F) (a p : M) (hp : p ∈ (chartAt H a).source)
-    (hf : MDifferentiableAt I (modelWithCornersSelf ℝ F) f p) (v : E) :
-    mfderiv I (modelWithCornersSelf ℝ F) f p (trivFromE (I := I) a p v) =
-      fderiv ℝ (writtenInExtChartAt I (modelWithCornersSelf ℝ F) a f)
-        (extChartAt I a p) v := by
-  let z : E := extChartAt I a p
-  have hsource : p ∈ (extChartAt I a).source := by
-    simpa [extChartAt_source] using hp
-  have hzTarget : z ∈ (extChartAt I a).target := by
-    simpa [z] using (extChartAt I a).map_source hsource
-  have hsymm : (extChartAt I a).symm z = p := by
-    simpa [z] using (extChartAt I a).left_inv hsource
-  have hrange : Set.range I ∈ nhds z := by
-    rw [ModelWithCorners.Boundaryless.range_eq_univ (I := I)]
-    exact univ_mem
-  have hsymmDiff :
-      MDifferentiableWithinAt (modelWithCornersSelf ℝ E) I (extChartAt I a).symm
-        (Set.range I) z := by
-    simpa [z] using mdifferentiableWithinAt_extChartAt_symm (I := I) hzTarget
-  have hfUniv :
-      MDifferentiableWithinAt I (modelWithCornersSelf ℝ F) f Set.univ
-        ((extChartAt I a).symm z) := by
-    rw [hsymm]
-    exact hf.mdifferentiableWithinAt
-  have hmaps :
-      Set.range I ⊆ (extChartAt I a).symm ⁻¹' (Set.univ : Set M) := by
-    intro y hy
-    simp
-  have huniq : UniqueMDiffWithinAt (modelWithCornersSelf ℝ E) (Set.range I) z := by
-    exact (I.uniqueDiffOn.uniqueDiffWithinAt
-      (by exact extChartAt_target_subset_range (I := I) a hzTarget)).uniqueMDiffWithinAt
-  have hchain :=
-    mfderivWithin_comp (I := modelWithCornersSelf ℝ E) (I' := I)
-      (I'' := modelWithCornersSelf ℝ F)
-      (x := z) (g := f) (f := (extChartAt I a).symm)
-      hfUniv hsymmDiff hmaps huniq
-  have hchainApply :
-      fderivWithin ℝ (writtenInExtChartAt I (modelWithCornersSelf ℝ F) a f)
-          (Set.range I) z v =
-        mfderiv I (modelWithCornersSelf ℝ F) f p
-          ((mfderivWithin (modelWithCornersSelf ℝ E) I (extChartAt I a).symm
-            (Set.range I) z) v) := by
-    have happ := congrArg (fun L => L v) hchain
-    rw [mfderivWithin_eq_fderivWithin, mfderivWithin_univ] at happ
-    rw [hsymm] at happ
-    have happF := congrArg (NormedSpace.fromTangentSpace _) happ
-    change fderivWithin ℝ (f ∘ (extChartAt I a).symm) (Set.range I) z v =
-      mfderiv I (modelWithCornersSelf ℝ F) f p
-        ((mfderivWithin (modelWithCornersSelf ℝ E) I (extChartAt I a).symm
-          (Set.range I) z) v) at happF
-    exact happF
-  have hfield :
-      trivFromE (I := I) a p v =
-        (mfderivWithin (modelWithCornersSelf ℝ E) I (extChartAt I a).symm
-          (Set.range I) z) v := by
-    have hlin := TangentBundle.symmL_trivializationAt
-      (𝕜 := ℝ) (I := I) (x₀ := a) (x := p) hp
-    have happ := congrArg (fun L => L v) hlin
-    change ((trivializationAt E (TangentSpace I) a).symmL ℝ p) v =
-      (mfderivWithin (modelWithCornersSelf ℝ E) I (extChartAt I a).symm
-        (Set.range I) z) v
-    exact happ
-  have hwithin :
-      fderivWithin ℝ (writtenInExtChartAt I (modelWithCornersSelf ℝ F) a f)
-          (Set.range I) z v =
-        fderiv ℝ (writtenInExtChartAt I (modelWithCornersSelf ℝ F) a f) z v := by
-    rw [fderivWithin_of_mem_nhds hrange]
-  rw [hfield]
-  exact hchainApply.symm.trans hwithin
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem triv_mfderiv_nat
-    [I.Boundaryless]
-    [IsManifold I 1 M] [IsManifold J 1 N]
-    (Phi : M ≃ₘ⟮I, J⟯ N) (a p : M) (b : N)
-    (hp : p ∈ (chartAt H a).source)
-    (hPhip : Phi p ∈ (chartAt G b).source) (v : E) :
-    trivToE (I := J) b (Phi p)
-        (mfderiv I J (Phi : M → N) p (trivFromE (I := I) a p v)) =
-      fderiv ℝ
-        (fun z : E => extChartAt J b (Phi ((extChartAt I a).symm z)))
-        (extChartAt I a p) v := by
-  have hPhi : MDifferentiableAt I J (Phi : M → N) p :=
-    Phi.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hext : MDifferentiableAt J (modelWithCornersSelf ℝ F) (extChartAt J b) (Phi p) :=
-    mdifferentiableAt_extChartAt (I := J) hPhip
-  have htriv :
-      trivToE (I := J) b (Phi p) =
-        mfderiv J (modelWithCornersSelf ℝ F) (extChartAt J b) (Phi p) :=
-    TangentBundle.continuousLinearMapAt_trivializationAt (I := J) hPhip
-  have hcomp := mfderiv_comp_apply (I := I) (I' := J)
-    (I'' := modelWithCornersSelf ℝ F)
-    (g := extChartAt J b) (f := (Phi : M → N)) (x := p)
-    hext hPhi (trivFromE (I := I) a p v)
-  rw [htriv]
-  have hfixed := mfderiv_from_chart_nat (I := I)
-    (f := fun y : M => extChartAt J b (Phi y)) a p hp
-    (hext.comp p hPhi) v
-  have hcomp' :
-      mfderiv J (modelWithCornersSelf ℝ F) (extChartAt J b) (Phi p)
-          (mfderiv I J (Phi : M → N) p (trivFromE (I := I) a p v)) =
-        mfderiv I (modelWithCornersSelf ℝ F) (fun y : M => extChartAt J b (Phi y)) p
-          (trivFromE (I := I) a p v) := by
-    simpa [Function.comp_def] using hcomp.symm
-  have hfixed' :
-      mfderiv I (modelWithCornersSelf ℝ F) (fun y : M => extChartAt J b (Phi y)) p
-          (trivFromE (I := I) a p v) =
-        fderiv ℝ (fun z : E => extChartAt J b (Phi ((extChartAt I a).symm z)))
-          (extChartAt I a p) v := by
-    simpa [writtenInExtChartAt, Function.comp_def, chartAt_self_eq] using hfixed
-  exact hcomp'.trans hfixed'
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem chartRep_map_ev
-    [I.Boundaryless]
-    [IsManifold I 1 M] [IsManifold J 1 N]
-    (Phi : M ≃ₘ⟮I, J⟯ N) (gamma : ℝ → M)
-    (V : ∀ s, TangentSpace I (gamma s)) (t : ℝ)
-    (hgamma : ContinuousAt gamma t) :
-    chartRepAt (I := J) (fun s => Phi (gamma s))
-        (fun s => mfderiv I J (Phi : M → N) (gamma s) (V s)) t =ᶠ[nhds t]
-      fun s =>
-        fderiv ℝ (writtenInExtChartAt I J (gamma t) (Phi : M → N))
-          (chartCurve (I := I) (gamma t) gamma s)
-          (chartRepAt (I := I) gamma V t s) := by
-  have hsrc : ∀ᶠ s in nhds t, gamma s ∈ (chartAt H (gamma t)).source := by
-    exact hgamma.preimage_mem_nhds
-      ((chartAt H (gamma t)).open_source.mem_nhds (mem_chart_source H (gamma t)))
-  have htarget :
-      ∀ᶠ s in nhds t, Phi (gamma s) ∈ (chartAt G (Phi (gamma t))).source := by
-    have hcont : ContinuousAt (fun s => Phi (gamma s)) t :=
-      Phi.continuous.continuousAt.comp hgamma
-    exact hcont.preimage_mem_nhds
-      ((chartAt G (Phi (gamma t))).open_source.mem_nhds
-        (mem_chart_source G (Phi (gamma t))))
-  filter_upwards [hsrc, htarget] with s hs hPhis
-  have hbase : gamma s ∈
-      (trivializationAt E (TangentSpace I) (gamma t)).baseSet := by
-    rw [TangentBundle.trivializationAt_baseSet]
-    exact hs
-  rw [chartRepAt_apply, chartRepAt_apply]
-  let w : E := trivToE (I := I) (gamma t) (gamma s) (V s)
-  change trivToE (I := J) (Phi (gamma t)) (Phi (gamma s))
-      (mfderiv I J (Phi : M → N) (gamma s) (V s)) =
-    fderiv ℝ (writtenInExtChartAt I J (gamma t) (Phi : M → N))
-      (chartCurve (I := I) (gamma t) gamma s) w
-  have hV : V s = trivFromE (I := I) (gamma t) (gamma s) w := by
-    exact (trivFromE_trivToE (I := I) (gamma t) hbase (V s)).symm
-  rw [hV]
-  simpa [writtenInExtChartAt, chartCurve, Function.comp_def] using
-    (triv_mfderiv_nat (I := I) (J := J) Phi (gamma t) (gamma s)
-      (Phi (gamma t)) hs hPhis w)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
-private theorem deriv_fderiv_zero
-    (psi : E → F) (u w : ℝ → E) (t : ℝ)
-    (hpsi : ContDiffAt ℝ 2 psi (u t))
-    (hu : DifferentiableAt ℝ u t) (hw : DifferentiableAt ℝ w t)
-    (hwt : w t = 0) :
-    deriv (fun s => fderiv ℝ psi (u s) (w s)) t =
-      fderiv ℝ psi (u t) (deriv w t) := by
-  have hDpsi : DifferentiableAt ℝ (fun s => fderiv ℝ psi (u s)) t := by
-    exact ((hpsi.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).comp t hu
-  rw [deriv_clm_apply hDpsi hw, hwt, map_zero, zero_add]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-    [FiniteDimensional ℝ F] [CompleteSpace F] [NeZero (Module.finrank ℝ F)] in
 theorem chartRep_map_diff
     [I.Boundaryless]
     [IsManifold I 1 M] [IsManifold J 1 N]
@@ -359,7 +187,7 @@ theorem chartRep_map_diff
     exact ((hpsi.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).comp t hu
   have hright : DifferentiableAt ℝ (fun s => fderiv ℝ psi (u s) (w s)) t :=
     hDpsi.clm_apply hV
-  have hev := chartRep_map_ev (I := I) (J := J) Phi gamma V t
+  have hev := Internal.chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t
     hgamma.continuousAt
   exact hright.congr_of_eventuallyEq (by simpa [a, psi, u, w] using hev)
 
@@ -412,12 +240,12 @@ private theorem covAlong_map_zero
       chartRepAt (I := J) delta W t =ᶠ[nhds t]
         fun s => fderiv ℝ psi (u s) (w s) := by
     simpa [a, b, delta, W, psi, u, w] using
-      (chartRep_map_ev (I := I) (J := J) Phi gamma V t hgamma.continuousAt)
+      (Internal.chartRep_mapCross_ev (I := I) (J := J) Phi gamma V t hgamma.continuousAt)
   have hrepDeriv :
       deriv (chartRepAt (I := J) delta W t) t =
         fderiv ℝ psi (u t) (deriv w t) := by
     rw [hrepEv.deriv_eq]
-    exact deriv_fderiv_zero psi u w t hpsi hu hV hw0
+    exact Internal.deriv_fderiv_apply_zero psi u w t hpsi hu hV hw0
   have hsourceChart :
       chartCovDerivAlong (I := I)
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
@@ -450,7 +278,7 @@ private theorem covAlong_map_zero
               a gamma w t))) = _
     rw [hsourceChart]
     simpa [psi, u, a, b, chartCurve, writtenInExtChartAt, Function.comp_def] using
-      (triv_mfderiv_nat (I := I) (J := J) Phi a a b haSource hbSource (deriv w t))
+      (Internal.triv_mfderiv_cross (I := I) (J := J) Phi a a b haSource hbSource (deriv w t))
   have hrightCoord :
       trivToE (I := J) b b (covDerivAlong (I := J) g delta W t) =
         fderiv ℝ psi (u t) (deriv w t) := by

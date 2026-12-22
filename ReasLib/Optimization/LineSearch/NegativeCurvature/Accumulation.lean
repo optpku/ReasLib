@@ -138,7 +138,7 @@ private theorem negativeCurvature_eigenvalues_tendsto_zero
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {f : E → ℝ} {x d : ℕ → E} {leastEigenvalueSeq : ℕ → ℝ}
     (hLeastEigenDirection :
-      ∀ k, hessianAt f (x k) (d k) = leastEigenvalueSeq k • d k)
+      ∀ k, hessian f (x k) (d k) = leastEigenvalueSeq k • d k)
     (hDirectionUnit : ∀ k, ‖d k‖ = 1)
     (hCurvature : Tendsto (fun k ↦ hessianQuadraticAt f (x k) (d k)) atTop (nhds 0)) :
     Tendsto leastEigenvalueSeq atTop (nhds 0) := by
@@ -170,7 +170,7 @@ theorem negativeCurvature_subseq_limit_hessian_psd
           Module.End.HasEigenvalue (Matrix.toEuclideanLin (ConvexAnalysis.hessian f (x k))) μ}
         (leastEigenvalueSeq k))
     (hLeastEigenDirection :
-      ∀ k, hessianAt f (x k) (d k) = leastEigenvalueSeq k • d k)
+      ∀ k, hessian f (x k) (d k) = leastEigenvalueSeq k • d k)
     (hDirectionUnit : ∀ k, ‖d k‖ = 1)
     {xStar : EuclideanSpace ℝ (Fin n)} {φ : ℕ → ℕ}
     (hφ : StrictMono φ) (hxStar : Tendsto (x ∘ φ) atTop (nhds xStar)) :
@@ -200,15 +200,15 @@ theorem negativeCurvature_subseq_limit_hessian_psd
   have hy_sq_pos : 0 < ‖y‖ ^ (2 : ℕ) := by
     exact pow_pos (norm_pos_iff.mpr hy) 2
   have hHessianCont :
-      ContinuousAt (fun z : EuclideanSpace ℝ (Fin n) ↦ hessianAt f z) xStar := by
-    -- `hessianAt` is `fderiv ℝ (gradient f)` at a `C²` point.
-    simpa [hessianAt] using
+      ContinuousAt (fun z : EuclideanSpace ℝ (Fin n) ↦ hessian f z) xStar := by
+    -- `hessian` is `fderiv ℝ (gradient f)` at a `C²` point.
+    simpa [hessian_def] using
       hC2.continuousAt_fderiv_gradient hD hxStar_mem
   have hQuadraticSubseq :
       Tendsto (fun k ↦ hessianQuadraticAt f (x (φ k)) y) atTop
         (nhds (hessianQuadraticAt f xStar y)) := by
     have hApply :
-        ContinuousAt (fun z : EuclideanSpace ℝ (Fin n) ↦ hessianAt f z y) xStar :=
+        ContinuousAt (fun z : EuclideanSpace ℝ (Fin n) ↦ hessian f z y) xStar :=
       hHessianCont.clm_apply continuousAt_const
     have hQuadCont :
         ContinuousAt (fun z : EuclideanSpace ℝ (Fin n) ↦ hessianQuadraticAt f z y) xStar := by
@@ -236,7 +236,7 @@ theorem negativeCurvature_subseq_limit_hessian_psd
         (f := f) (z := x (φ k)) (y := y) (lambda := leastEigenvalueSeq (φ k))
         hy
         (hC2.contDiffAt (hD.mem_nhds (hx_mem (φ k))))
-        (by simpa only [hessianMatrix_toEuclideanLin, hessianAt_eq_hessian] using
+        (by simpa only [hessianMatrix_toEuclideanLin] using
           hLeastEigenvalue (φ k))
     exact (le_div_iff₀ hy_sq_pos).2 (le_trans hRayleighLower (le_of_lt hk))
   have hEventuallyGt :
@@ -274,19 +274,19 @@ theorem negativeCurvature_subseq_limit_hessian_hasEigenvalue_zero
     (hDescentPair : ∀ k, IsDescentPairAt f (x k) (s k) (d k))
     (leastEigenvalueSeq : ℕ → ℝ)
     (hLeastEigenDirection :
-      ∀ k, hessianAt f (x k) (d k) = leastEigenvalueSeq k • d k)
+      ∀ k, hessian f (x k) (d k) = leastEigenvalueSeq k • d k)
     (hDirectionUnit : ∀ k, ‖d k‖ = 1)
     {xStar : E} {φ : ℕ → ℕ}
     (hφ : StrictMono φ) (hxStar : Tendsto (x ∘ φ) atTop (nhds xStar)) :
-    Module.End.HasEigenvalue (hessianAt f xStar).toLinearMap 0 := by
+    Module.End.HasEigenvalue (hessian f xStar).toLinearMap 0 := by
   have hxStar_level : xStar ∈ negativeCurvatureLevelSet D f x₀ :=
     negativeCurvature_subseq_limit_mem_levelSet D f x s d backtrackingExponent x₀ ρ γ
       hLevelSetCompact hx_mem hLineSearch hDescentPair hxStar
   have hxStar_mem : xStar ∈ D := hxStar_level.1
   have hHessianCont :
-      ContinuousAt (fun z : E ↦ hessianAt f z) xStar := by
+      ContinuousAt (fun z : E ↦ hessian f z) xStar := by
     -- The Hessian operator varies continuously on the `C²` domain.
-    simpa [hessianAt] using
+    simpa [hessian_def] using
       hC2.continuousAt_fderiv_gradient hD hxStar_mem
   have hLeastSubseq :
       Tendsto (fun k ↦ leastEigenvalueSeq (φ k)) atTop (nhds 0) :=
@@ -317,11 +317,11 @@ theorem negativeCurvature_subseq_limit_hessian_hasEigenvalue_zero
     exact hψTendsto
   have hLeft :
       Tendsto
-        (fun k ↦ hessianAt f (x (φ (ψ k))) (d (φ (ψ k))))
+        (fun k ↦ hessian f (x (φ (ψ k))) (d (φ (ψ k))))
         atTop
-        (nhds (hessianAt f xStar dBar)) := by
+        (nhds (hessian f xStar dBar)) := by
     have hHessianAlong :
-        Tendsto (fun k ↦ hessianAt f (x (φ (ψ k)))) atTop (nhds (hessianAt f xStar)) :=
+        Tendsto (fun k ↦ hessian f (x (φ (ψ k)))) atTop (nhds (hessian f xStar)) :=
       hHessianCont.tendsto.comp hxSubSub
     -- Apply the continuous evaluation map to the convergent operator and direction subsequences.
     exact
@@ -329,11 +329,11 @@ theorem negativeCurvature_subseq_limit_hessian_hasEigenvalue_zero
         (Filter.Tendsto.prodMk_nhds hHessianAlong hψTendsto)
   have hRight :
       Tendsto
-        (fun k ↦ hessianAt f (x (φ (ψ k))) (d (φ (ψ k))))
+        (fun k ↦ hessian f (x (φ (ψ k))) (d (φ (ψ k))))
         atTop
         (nhds 0) := by
     have hEigenEq :
-        (fun k ↦ hessianAt f (x (φ (ψ k))) (d (φ (ψ k)))) =ᶠ[atTop]
+        (fun k ↦ hessian f (x (φ (ψ k))) (d (φ (ψ k)))) =ᶠ[atTop]
           fun k ↦ leastEigenvalueSeq (φ (ψ k)) • d (φ (ψ k)) := by
       exact Filter.Eventually.of_forall fun k ↦ hLeastEigenDirection (φ (ψ k))
     have hSmul :
@@ -344,7 +344,7 @@ theorem negativeCurvature_subseq_limit_hessian_hasEigenvalue_zero
       (fun k ↦ leastEigenvalueSeq (φ (ψ k)) • d (φ (ψ k))) atTop
       (nhds ((0 : ℝ) • dBar))))
   have hZeroVector :
-      hessianAt f xStar dBar = 0 :=
+      hessian f xStar dBar = 0 :=
     tendsto_nhds_unique hLeft hRight
   have hdBar_ne : dBar ≠ 0 := by
     have hdBar_norm : ‖dBar‖ = 1 := by

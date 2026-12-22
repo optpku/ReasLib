@@ -32,7 +32,7 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
       Homeomorph.toOpenPartialHomeomorph_source, preimage_univ, inter_univ]
   have hmap (p : A) : (chart p : V → A) = Φ ∘ (ψ p).chart :=
     OpenPartialHomeomorph.coe_trans _ _
-  have hsrc (p : A) : closedCube n ⊆ (chart p).source := by
+  have hsrc (p : A) : EuclideanSpace.closedUnitCube n ⊆ (chart p).source := by
     rw [hsource p]
     exact (ψ p).closedCube_subset_source
   have hsm (p : A) : ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, E) ∞ (chart p) (chart p).source := by
@@ -105,7 +105,7 @@ def HomogeneousCoordinates.postcomposeDiffeomorph
     change Φ ((h.atPoint (Φ.symm p)).chart 0) = p
     rw [h.centered, Φ.apply_symm_apply]
   · intro p y hy v
-    have hyc : y ∈ closedCube n := fun i => (hy i).le
+    have hyc : y ∈ EuclideanSpace.closedUnitCube n := fun i => (hy i).le
     rw [hident p (hsrc p hyc) v v]
     exact h.ellipticity (Φ.symm p) y hy v
   · intro k

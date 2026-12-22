@@ -66,7 +66,7 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
     ∃ (U : TopologicalSpace.Opens W.model.M)
       (A B : ℕ → ℝ → Tensor0SField (I := I3) (M := W.model.M) (n := ∞) 2),
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-        (modelRadius eps + 1) ⊆ U ∧ (U : Set W.model.M) ⊆ W.embedding.source ∧
+        (Real.invSqrt eps + 1) ⊆ U ∧ (U : Set W.model.M) ⊆ W.embedding.source ∧
       (∀ s, ∀ y ∈ U, ∀ v : Fin 2 → TangentSpace I3 y,
         A 0 s y v = (S.base.metric s).inner (W.embedding y)
           (mfderiv I3 I3 W.embedding y (v 0)) (mfderiv I3 I3 W.embedding y (v 1))) ∧
@@ -81,7 +81,7 @@ theorem WindowedModelWitness.exists_common_raw_time_towers
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
-  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1)
+  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps + 1)
   have hK : IsCompact K := RiemannianMetricComplete.closedEBall_isCompact hcomplete _ _
   obtain ⟨chi, hchi, _hcompact, hchiOne, hsupp, _hrange⟩ :=
     DifferentialGeometry.Analysis.exists_mfd_bump (I := I3) hK W.embedding.open_source W.buffered_ball
@@ -117,18 +117,18 @@ theorem WindowedModelWitness.eventually_admissible_recentering
       ∃ _hQ : 0 < S.scalar q.2 q.1,
         riemannianClosedBallOf
           (scaleMetric (W.model.S.scalar 0 (W.embedding.symm q.1)) hc (W.model.S.base.metric 0))
-          (W.embedding.symm q.1) (modelRadius eps + 1) ⊆ W.embedding.source ∧
+          (W.embedding.symm q.1) (Real.invSqrt eps + 1) ⊆ W.embedding.source ∧
         riemannianClosedBallOf
           (scaleMetric (W.model.S.scalar 0 (W.embedding.symm q.1)) hc (W.model.S.base.metric 0))
-          (W.embedding.symm q.1) (modelRadius eps) ⊆
-            riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1) ∧
+          (W.embedding.symm q.1) (Real.invSqrt eps) ⊆
+            riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps + 1) ∧
         q.2 ∈ D.carrier ∧ Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
         MapsTo (parabolicTime q.2 (S.scalar q.2 q.1)) (Icc (-modelDepth eps) 0) (Icc c b) ∧
         MapsTo (parabolicTime 0 (W.model.S.scalar 0 (W.embedding.symm q.1))) (Icc (-modelDepth eps) 0)
           (Icc (-2 * modelDepth eps - 1) 0) := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hdepth : 0 < modelDepth eps := inv_pos.mpr W.eps_pos
-  have hR : 0 < modelRadius eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hback : t - (eps * S.scalar t x)⁻¹ < t :=
     sub_lt_self _ (inv_pos.mpr (mul_pos W.eps_pos W.scalar_pos))
   have htreg : t ∈ D.regular := hreg ⟨(hac.trans hclo).trans hback, htb⟩
@@ -173,15 +173,15 @@ theorem WindowedModelWitness.eventually_admissible_recentering
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
   have hBuff := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
-    W.model.basepoint (show 0 ≤ modelRadius eps + 1 by linarith) W.embedding.open_source
+    W.model.basepoint (show 0 ≤ Real.invSqrt eps + 1 by linarith) W.embedding.open_source
     W.buffered_ball (fun z => W.model.S.scalar 0 z) hscalar hcone
-  have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆
-      riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1) := by
+  have hOldSmall : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps) ⊆
+      riemannianBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps + 1) := by
     intro y hy
     have hyR : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤
-        ENNReal.ofReal (modelRadius eps) := hy
-    exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < modelRadius eps + 1)).mpr
-      (by linarith : modelRadius eps < modelRadius eps + 1))
+        ENNReal.ofReal (Real.invSqrt eps) := hy
+    exact hyR.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by linarith : 0 < Real.invSqrt eps + 1)).mpr
+      (by linarith : Real.invSqrt eps < Real.invSqrt eps + 1))
   have hCmp := eventually_scaled_closedBall_subset (W.model.S.base.metric 0) hcomplete
     W.model.basepoint hR.le (isOpen_lt (continuous_riemannianEDist (W.model.S.base.metric 0)
       W.model.basepoint) continuous_const) hOldSmall (fun z => W.model.S.scalar 0 z) hscalar hcone
@@ -194,7 +194,7 @@ theorem WindowedModelWitness.eventually_admissible_recentering
   obtain ⟨_hc', hcmp⟩ := hcball
   refine ⟨hqt, hc, hqpos, hbuff, ?_, ?_, ?_, ?_, ?_⟩
   · intro y hy
-    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤ ENNReal.ofReal (modelRadius eps + 1)
+    change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y ≤ ENNReal.ofReal (Real.invSqrt eps + 1)
     exact (hcmp hy).le
   · have hbackq := sub_lt_self q.2 (inv_pos.mpr (mul_pos W.eps_pos hqpos))
     exact hslab ⟨((hac.trans hlo).trans hbackq).le, hhi.le⟩

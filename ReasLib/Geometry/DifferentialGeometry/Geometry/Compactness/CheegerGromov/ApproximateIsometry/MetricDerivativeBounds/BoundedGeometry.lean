@@ -34,20 +34,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-local instance higherDualNormedAddCommGroup : NormedAddCommGroup (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance higherDualNormedSpace : NormedSpace Real (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance higherBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance higherBilinearNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem BoundedGeometryNormalChartData.cov_comp_tail
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
@@ -519,7 +505,7 @@ theorem BoundedGeometryNormalChartData.cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans hSr).le hy
+    _root_.Metric.closedBall_subset_closedBall (hRS.trans hSr).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := d.chart (Lphi.φ k)
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))
@@ -1408,7 +1394,7 @@ theorem BoundedGeometryNormalChartData.inv_norm_tail
     have hzy' : chiK.hom z = y := by
       simpa only [chiK, ck, Yk, Lphi] using hzy
     rw [hzy']
-    exact cball_subset_of_le hRS.le hy
+    exact _root_.Metric.closedBall_subset_closedBall hRS.le hy
   have hkMove : Nmove alpha ≤ k :=
     (hmoveLe alpha).trans (by dsimp only [N] at hk; omega)
   have hlMove : Nmove alpha ≤ l :=

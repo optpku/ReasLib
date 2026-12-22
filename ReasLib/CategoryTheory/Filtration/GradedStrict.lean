@@ -10,6 +10,7 @@ module
 public import ReasLib.CategoryTheory.ComposableArrows.Complex
 public import ReasLib.CategoryTheory.Abelian.DiagramLemmas.Four
 public import ReasLib.CategoryTheory.Filtration.Finite
+public import ReasLib.CategoryTheory.Filtration.Functors
 public import ReasLib.CategoryTheory.Filtration.GradedExact
 public import ReasLib.CategoryTheory.GradedObject.Homology
 import ReasLib.Tactic.StacksAttribute
@@ -429,10 +430,7 @@ end Criteria
 
 section Gr
 
-/-- Stacks: "this defines an additive functor `gr : Fil(𝒜) ⥤ Gr(𝒜)`". -/
-instance [Preadditive C] [HasCokernels C] : (grGraded (C := C)).Additive where
-  map_add := by intros; funext p; exact (gr p).map_add
-
+-- Filtration.Functors supplies the additive structure on the associated graded functor.
 variable [Abelian C]
 
 /-- Exactness in `Gr(𝒜)` of `gr` applied to a short complex is exactness of every `gr^p`. -/

@@ -45,7 +45,7 @@ private theorem lintegral_biUnion_finset_le_sum
         _ = Finset.sum (insert a t) (fun i => ∫⁻ x in U i, f x ∂ μ) := by
               simp [Finset.sum_insert, ha]
 
-private theorem volumeReal_ball_eq
+theorem crossover_volumeReal_ball_eq
     {d : ℕ} [NeZero d]
     (x : EuclideanSpace ℝ (Fin d)) {r : ℝ} (hr : 0 < r) :
     volume.real (Metric.ball x r) =
@@ -241,7 +241,7 @@ theorem exists_finite_inner_ball_cover_with_card
             (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)) := by
               refine Finset.sum_congr rfl ?_
               intro c hc
-              exact volumeReal_ball_eq c hquarter
+              exact crossover_volumeReal_ball_eq c hquarter
       _ = (t.card : ℝ) *
             ((ρ / 4) ^ d * volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)) := by
             simp [mul_left_comm]
@@ -254,7 +254,7 @@ theorem exists_finite_inner_ball_cover_with_card
       volume.real (Metric.ball x₀ (r + ρ / 4)) =
         ((4 * r / ρ + 1) ^ d) *
           ((ρ / 4) ^ d * volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)) := by
-    rw [volumeReal_ball_eq x₀ houter_pos, ← hfactor, mul_pow]
+    rw [crossover_volumeReal_ball_eq x₀ houter_pos, ← hfactor, mul_pow]
     ring
   have hunit_pos : 0 < volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1) := by
     exact ENNReal.toReal_pos

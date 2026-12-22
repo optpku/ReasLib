@@ -67,7 +67,6 @@ theorem Set.isPolyhedral_iff_exists_matrix (S : Set (EuclideanSpace ℝ (Fin n))
       (∀ i, -β i ≤ dotProduct (-(a i).ofLp) x.ofLp)
     apply forall_congr'
     intro i
-    change inner ℝ (a i) x ≤ β i ↔ -β i ≤ dotProduct (-(a i).ofLp) x.ofLp
     rw [EuclideanSpace.inner_eq_star_dotProduct, star_trivial,
       dotProduct_comm x.ofLp (a i).ofLp, neg_dotProduct, neg_le_neg_iff]
   · rintro ⟨m, A, b, rfl⟩

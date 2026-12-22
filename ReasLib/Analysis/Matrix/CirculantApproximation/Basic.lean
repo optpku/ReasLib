@@ -87,19 +87,4 @@ theorem isBestCirculantApproximation_iff
   · rintro ⟨h_mem, h_opt⟩
     exact ⟨h_mem, h_opt⟩
 
-/-- A best circulant approximation is circulant. -/
-theorem isBestCirculantApproximation_mem
-    {n : ℕ} {A C : Matrix (Fin n) (Fin n) ℂ}
-    (h : IsBestCirculantApproximation A C) :
-    C ∈ circulantMatrices n :=
-  h.mem_admissible
-
-/-- A best circulant approximation minimizes the Frobenius-distance objective on
-`circulantMatrices n`. -/
-theorem isBestCirculantApproximation_isMinOn
-    {n : ℕ} {A C : Matrix (Fin n) (Fin n) ℂ}
-    (h : IsBestCirculantApproximation A C) :
-    IsMinOn (circulantApproximationObjective A) (circulantMatrices n) C :=
-  h.optimal
-
 end Matrix

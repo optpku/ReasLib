@@ -27,11 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance reductionSourceTopology : TopologicalSpace F.M := F.topology
-local instance reductionSourceCharted : ChartedSpace H F.M := F.charted
-local instance reductionSourceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reductionSourceT2 : T2Space F.M := F.t2
-local instance reductionSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem ancientReducedVolume_rmNormSq_eq_zero_of_finrank_le_one
     (hE : Module.finrank ℝ E ≤ 1) (t : ℝ) (x : F.M) :

@@ -24,7 +24,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 
-private theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
+protected theorem Internal.exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) (C : Set U)
     [ChartedSpace (EuclideanHalfSpace 3) C] [IsManifold (𝓡∂ 3) ∞ C]
     (hcompact : IsCompact C) (hconnected : IsConnected C)
@@ -103,7 +103,6 @@ private theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
   · intro i y
     change (D.symm (sphere (label.symm (label i)) y)).val = _
     rw [label.symm_apply_apply, hval]
-
 
 namespace OrientedThreeStage.IncomingSlab
 
@@ -196,7 +195,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
       rw [← hboundary] at hzfront
       obtain ⟨w, hw, hwz⟩ := hzfront
       exact Subtype.ext hwz ▸ hw
-  obtain ⟨S, label, hSregion, hSsphere⟩ := exists_ambient_spherical_region
+  obtain ⟨S, label, hSregion, hSsphere⟩ := Internal.exists_ambient_spherical_region
     G.terminalRegularOpen C hcompact hconnected hinduced
       (by rw [hinterior]; exact hinteriorconnected) sphere hsphere hspheredisjoint hsphereboundary
   have hyambient : y.val ∈ interior S.region := by

@@ -34,28 +34,28 @@ namespace AlgebraicGeometry.Scheme.FiniteEtale
 /-- A monomorphism of finite étale covers is a monomorphism of schemes. -/
 theorem mono_left {X : Scheme.{u}} {Y Z : FiniteEtale X}
     (i : Y ⟶ Z) [Mono i] : Mono i.left := by
-  letI : MorphismProperty.HasOfPostcompProperty
+  let : MorphismProperty.HasOfPostcompProperty
       finiteEtaleMorphism finiteEtaleMorphism :=
     { of_postcomp := by
         intro Y Z W f g hg hfg
-        letI : IsFinite g := hg.1
-        letI : IsFinite (f ≫ g) := hfg.1
+        let : IsFinite g := hg.1
+        let : IsFinite (f ≫ g) := hfg.1
         exact ⟨IsFinite.of_comp f g,
           MorphismProperty.of_postcomp (W := @Etale) f g hg.2 hfg.2⟩ }
-  letI : finiteEtaleMorphism.IsStableUnderComposition :=
+  let : finiteEtaleMorphism.IsStableUnderComposition :=
     { comp_mem := by
         intro Y Z W f g hf hg
         exact ⟨MorphismProperty.comp_mem (@IsFinite) f g hf.1 hg.1,
           @Etale.etale_comp _ _ f _ g hf.2 hg.2⟩ }
-  letI : finiteEtaleMorphism.IsStableUnderBaseChange :=
+  let : finiteEtaleMorphism.IsStableUnderBaseChange :=
     MorphismProperty.IsStableUnderBaseChange.inf (P := @IsFinite) (Q := @Etale)
-  letI : CreatesLimitsOfShape WalkingCospan
+  let : CreatesLimitsOfShape WalkingCospan
       (MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X) :=
     MorphismProperty.Over.createsLimitsOfShape_walkingCospan finiteEtaleMorphism X
-  haveI : PreservesLimitsOfShape WalkingCospan
+  have : PreservesLimitsOfShape WalkingCospan
       (MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X) :=
     preservesLimitOfShape_of_createsLimitsOfShape_and_hasLimitsOfShape _
-  haveI : Mono ((MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X).map i) :=
+  have : Mono ((MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X).map i) :=
     Functor.map_mono _ i
   exact CategoryTheory.Over.mono_left_of_mono
     ((MorphismProperty.Over.forget finiteEtaleMorphism ⊤ X).map i)
@@ -64,8 +64,8 @@ theorem mono_left {X : Scheme.{u}} {Y Z : FiniteEtale X}
 The section inverses come from the native flat-monomorphism construction. -/
 instance mono_isOpenImmersion {X : Scheme.{u}} {Y Z : FiniteEtale X}
     (i : Y ⟶ Z) [Mono i] : IsOpenImmersion i.left := by
-  letI : Mono i.left := mono_left i
-  letI : Etale i.left :=
+  let : Mono i.left := mono_left i
+  let : Etale i.left :=
     MorphismProperty.of_postcomp (W := @Etale) (W' := @Etale)
       i.left Z.hom Z.prop.2 (by rw [MorphismProperty.Over.w i]; exact Y.prop.2)
   exact IsOpenImmersion.of_flat_of_mono i.left
@@ -76,12 +76,12 @@ include mono
 
 /-- The image of a monomorphism of finite étale covers is closed as well as open. -/
 theorem mono_isClosed_range : IsClosed (Set.range i.left) := by
-  letI : IsFinite Z.hom := Z.prop.1
-  letI hsep : IsSeparated Z.hom := IsSeparated.of_isAffineHom Z.hom
-  letI hfinite : IsFinite (i.left ≫ Z.hom) := by
+  let : IsFinite Z.hom := Z.prop.1
+  let hsep : IsSeparated Z.hom := IsSeparated.of_isAffineHom Z.hom
+  let hfinite : IsFinite (i.left ≫ Z.hom) := by
     rw [MorphismProperty.Over.w i]
     exact Y.prop.1
-  letI : IsFinite i.left := @IsFinite.of_comp Y.left Z.left X i.left Z.hom hfinite hsep
+  let : IsFinite i.left := @IsFinite.of_comp Y.left Z.left X i.left Z.hom hfinite hsep
   exact i.left.isClosedMap.isClosed_range
 
 /-- The open complement of the image of a finite étale monomorphism. -/
@@ -91,7 +91,7 @@ def monoComplementOpen : Z.left.Opens :=
 /-- The structural morphism of the complementary open subscheme is finite étale. -/
 theorem monoComplementOpen_finiteEtale :
     finiteEtaleMorphism ((monoComplementOpen i).ι ≫ Z.hom) := by
-  letI : IsClosedImmersion (monoComplementOpen i).ι := by
+  let : IsClosedImmersion (monoComplementOpen i).ι := by
     apply IsClosedImmersion.of_isPreimmersion
     rw [Scheme.Opens.range_ι]
     exact i.left.isOpenEmbedding.isOpen_range.isClosed_compl
@@ -156,16 +156,16 @@ theorem monoComplementCover_compatible {T : FiniteEtale X}
     rw [fst_eq_snd_of_mono_eq]
   · change pullback.fst (monoComplementOpen i).ι i.left ≫ g.left =
       pullback.snd (monoComplementOpen i).ι i.left ≫ f.left
-    letI : IsEmpty (pullback (C := Scheme) (monoComplementOpen i).ι i.left) :=
+    let : IsEmpty (pullback (C := Scheme) (monoComplementOpen i).ι i.left) :=
       empty_overlap _ (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm
     exact isInitialOfIsEmpty.hom_ext _ _
   · change pullback.fst i.left (monoComplementOpen i).ι ≫ f.left =
       pullback.snd i.left (monoComplementOpen i).ι ≫ g.left
-    letI : IsEmpty (pullback (C := Scheme) i.left (monoComplementOpen i).ι) :=
+    let : IsEmpty (pullback (C := Scheme) i.left (monoComplementOpen i).ι) :=
       empty_overlap _ (pullback.fst _ _) (pullback.snd _ _) pullback.condition
     exact isInitialOfIsEmpty.hom_ext _ _
   · change pullback.fst i.left i.left ≫ f.left = pullback.snd i.left i.left ≫ f.left
-    letI : Mono i.left := mono_left i
+    let : Mono i.left := mono_left i
     rw [fst_eq_snd_of_mono_eq]
 
 /-- Glue two maps out of the clopen summands using the native scheme open-cover descent. -/

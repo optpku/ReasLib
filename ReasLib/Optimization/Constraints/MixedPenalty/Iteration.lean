@@ -60,6 +60,7 @@ structure SimplePenaltyFunctionMethod (n m : ℕ) where
   reached_one : reached 1
   iterate_one : iterate 1 = initialPoint
   penaltyParameter_one : penaltyParameter 1 = initialPenaltyParameter
+  /-- The selected point globally minimizes the power penalty for the current parameter. -/
   subproblemSolution_spec (k : ℕ) (_ : 1 ≤ k) (_ : reached k) :
     IsMinOn
       (toMixedConstraintProblem.powerPenaltyObjective (penaltyParameter k) penaltyExponent)
@@ -82,17 +83,6 @@ section
 
 variable (method : SimplePenaltyFunctionMethod n m)
 
-/-- At each reached stage `k ≥ 1`, the recorded solution globally minimizes the power-penalty
-objective for the stage parameter and run exponent. -/
-theorem subproblemSolution_isMinimizer
-    {k : ℕ} (hk : 1 ≤ k) (hreached : method.reached k) :
-    IsMinOn
-      (method.toMixedConstraintProblem.powerPenaltyObjective
-        (method.penaltyParameter k) method.penaltyExponent)
-      Set.univ
-      (method.subproblemSolution k) :=
-  method.subproblemSolution_spec k hk hreached
-
 /-- At each reached stage `k ≥ 1`, the recorded solution globally minimizes the evaluation
 of the bundled power penalty with the stage parameter and run exponent. -/
 theorem subproblemSolution_isMinimizer_power
@@ -109,7 +99,7 @@ theorem subproblemSolution_isMinimizer_power
   rw [← method.toMixedConstraintProblem.powerPenaltyObjective_eq_power
     method.penaltyExponent method.penaltyExponentPos
     (method.penaltyParameter k) (method.penaltyParameterPos k hk hreached)]
-  exact method.subproblemSolution_isMinimizer hk hreached
+  exact method.subproblemSolution_spec k hk hreached
 
 end
 

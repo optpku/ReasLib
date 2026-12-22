@@ -80,7 +80,7 @@ private abbrev sliceCoefficients :=
 private abbrev coefficientMap :=
   ((sliceCoefficients 𝒪 U J 𝒪τ α).app (op (Over.mk (𝟙 U)))).hom
 
-private abbrev sliceRingSheaf := ringSheaf (J.over U) (𝒪τ.over U)
+private abbrev sliceRingSheaf := CategoryTheory.Sheaf.ringSheafOfComm (J := J.over U) (𝒪τ.over U)
 
 private instance fixedSheafification_additive :
     (moduleSheafification (𝒪τ.over U) :

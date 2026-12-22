@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver
 public import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
@@ -33,21 +34,17 @@ namespace AlgebraicGeometry.AlgebraicSpace.CohStack
 
 variable {S : Scheme.{u}} {X B : AlgebraicSpace S}
 
-/-- Schemes over an algebraic space `B`, as costructured arrows of `ofOverFunctor S`. -/
-abbrev SchemesOver (B : AlgebraicSpace S) :=
-  CostructuredArrow (ofOverFunctor S) B
-
 /-- The base change `X_T = T ×_B X` of `X` along a scheme `T` over `B`. -/
-def fiber (f : X ⟶ B) (σ : SchemesOver B) : AlgebraicSpace S :=
+def fiber (f : X ⟶ B) (σ : SchemeOver B) : AlgebraicSpace S :=
   pullback f σ.hom
 
 /-- The projection `X_T ⟶ T` of the fibre product, as a morphism of algebraic spaces. -/
-def fiberToBase (f : X ⟶ B) (σ : SchemesOver B) :
+def fiberToBase (f : X ⟶ B) (σ : SchemeOver B) :
     fiber f σ ⟶ (ofOverFunctor S).obj σ.left :=
   pullback.snd f σ.hom
 
 /-- The canonical map `X_T ⟶ X_{T'}` induced by a morphism of schemes over `B`. -/
-def fiberMap (f : X ⟶ B) {σ τ : SchemesOver B} (h : σ ⟶ τ) :
+def fiberMap (f : X ⟶ B) {σ τ : SchemeOver B} (h : σ ⟶ τ) :
     fiber f σ ⟶ fiber f τ :=
   pullback.map f σ.hom f τ.hom (𝟙 X) ((ofOverFunctor S).map h.left) (𝟙 B)
     ((Category.comp_id f).trans (Category.id_comp f).symm)
@@ -55,7 +52,7 @@ def fiberMap (f : X ⟶ B) {σ τ : SchemesOver B} (h : σ ⟶ τ) :
 
 /-- `fiberMap f (𝟙 σ)` is the identity on the fibre, by uniqueness of maps into
 a pullback together with `yoneda.map_id`. -/
-def fiberMap_id_eq (f : X ⟶ B) (σ : SchemesOver B) :
+def fiberMap_id_eq (f : X ⟶ B) (σ : SchemeOver B) :
     fiberMap f (𝟙 σ) = 𝟙 (fiber f σ) :=
   pullback.hom_ext
     (((pullback.lift_fst _ _ _).trans (Category.comp_id (pullback.fst f σ.hom))).trans
@@ -68,7 +65,7 @@ def fiberMap_id_eq (f : X ⟶ B) (σ : SchemesOver B) :
 
 /-- `fiberMap` is functorial on morphisms of schemes over `B`, by uniqueness of
 maps into a pullback together with `yoneda.map_comp`. -/
-def fiberMap_comp_eq (f : X ⟶ B) {σ τ ρ : SchemesOver B} (h : σ ⟶ τ) (k : τ ⟶ ρ) :
+def fiberMap_comp_eq (f : X ⟶ B) {σ τ ρ : SchemeOver B} (h : σ ⟶ τ) (k : τ ⟶ ρ) :
     fiberMap f (h ≫ k) = fiberMap f h ≫ fiberMap f k :=
   pullback.hom_ext
     (Eq.trans
@@ -105,27 +102,27 @@ def fiberMap_comp_eq (f : X ⟶ B) {σ τ ρ : SchemesOver B} (h : σ ⟶ τ) (k
 variable {Y : AlgebraicSpace S}
 
 /-- The comparison `X_T ⟶ Y_T` induced by `π : X ⟶ Y` over `B`. -/
-def fiberComparison (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemesOver B) :
+def fiberComparison (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemeOver B) :
     fiber (π ≫ y) σ ⟶ fiber y σ :=
   pullback.map (π ≫ y) σ.hom y σ.hom π
     (𝟙 ((ofOverFunctor S).obj σ.left)) (𝟙 B) (Category.comp_id (π ≫ y))
     ((Category.comp_id σ.hom).trans (Category.id_comp σ.hom).symm)
 
 /-- The fibre comparison commutes with the projections to `X` and `Y`. -/
-theorem fiberComparison_fst (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemesOver B) :
+theorem fiberComparison_fst (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemeOver B) :
     fiberComparison π y σ ≫ pullback.fst y σ.hom =
       pullback.fst (π ≫ y) σ.hom ≫ π :=
   pullback.lift_fst _ _ _
 
 /-- The fibre comparison commutes with the projections to the test scheme. -/
-theorem fiberComparison_snd (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemesOver B) :
+theorem fiberComparison_snd (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemeOver B) :
     fiberComparison π y σ ≫ pullback.snd y σ.hom =
       pullback.snd (π ≫ y) σ.hom ≫ 𝟙 ((ofOverFunctor S).obj σ.left) :=
   pullback.lift_snd _ _ _
 
 /-- The fibre comparison is the map of pullbacks induced by `π` and the identity
 on the test scheme. -/
-theorem fiberComparison_spec (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemesOver B) :
+theorem fiberComparison_spec (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemeOver B) :
     fiberComparison π y σ ≫ pullback.fst y σ.hom =
         pullback.fst (π ≫ y) σ.hom ≫ π ∧
       fiberComparison π y σ ≫ pullback.snd y σ.hom =
@@ -136,7 +133,7 @@ theorem fiberComparison_spec (π : X ⟶ Y) (y : Y ⟶ B) (σ : SchemesOver B) :
 
 /-- First-projection compatibility of the fibre comparison square. -/
 private theorem fiberComparison_comm_fst (π : X ⟶ Y) (y : Y ⟶ B)
-    {σ τ : SchemesOver B} (h : σ ⟶ τ) :
+    {σ τ : SchemeOver B} (h : σ ⟶ τ) :
     (fiberMap (π ≫ y) h ≫ fiberComparison π y τ) ≫ pullback.fst y τ.hom =
       (fiberComparison π y σ ≫ fiberMap y h) ≫ pullback.fst y τ.hom :=
   Eq.trans
@@ -156,7 +153,7 @@ private theorem fiberComparison_comm_fst (π : X ⟶ Y) (y : Y ⟶ B)
 
 /-- Second-projection compatibility of the fibre comparison square. -/
 private theorem fiberComparison_comm_snd (π : X ⟶ Y) (y : Y ⟶ B)
-    {σ τ : SchemesOver B} (h : σ ⟶ τ) :
+    {σ τ : SchemeOver B} (h : σ ⟶ τ) :
     (fiberMap (π ≫ y) h ≫ fiberComparison π y τ) ≫ pullback.snd y τ.hom =
       (fiberComparison π y σ ≫ fiberMap y h) ≫ pullback.snd y τ.hom :=
   Eq.trans
@@ -180,7 +177,7 @@ private theorem fiberComparison_comm_snd (π : X ⟶ Y) (y : Y ⟶ B)
 
 /-- The fibre comparison square commutes. -/
 theorem fiberComparison_comm (π : X ⟶ Y) (y : Y ⟶ B)
-    {σ τ : SchemesOver B} (h : σ ⟶ τ) :
+    {σ τ : SchemeOver B} (h : σ ⟶ τ) :
     fiberMap (π ≫ y) h ≫ fiberComparison π y τ =
       fiberComparison π y σ ≫ fiberMap y h :=
   pullback.hom_ext (fiberComparison_comm_fst π y h) (fiberComparison_comm_snd π y h)

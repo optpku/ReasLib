@@ -14,8 +14,6 @@ public import Mathlib.CategoryTheory.Sites.Whiskering
 
 /-! # Cartesian sheaves on simplicial étale sites -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u

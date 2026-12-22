@@ -58,7 +58,7 @@ theorem transitionMatrix_apply
         if j = (finRotate N).symm i then ENNReal.ofReal (1 - (r : ℝ)) else 0 := rfl
 
 /-- The canonical Markov-kernel view of the asymmetric torus walk on `Fin N`. -/
-@[expose] abbrev transitionKernel
+abbrev transitionKernel
     (N : ℕ) (r : Set.Ioo (0 : ℝ) 1) : Kernel (Fin N) (Fin N) :=
   discreteMatrixKernel (transitionMatrix N r)
 
@@ -93,7 +93,7 @@ theorem lazyTransitionMatrix_apply
         if j = i then ENNReal.ofReal (ε : ℝ) else 0 := rfl
 
 /-- The canonical Markov-kernel view of the lazy torus walk. -/
-@[expose] abbrev lazyTransitionKernel
+abbrev lazyTransitionKernel
     (N : ℕ) (r ε : Set.Ioo (0 : ℝ) 1) : Kernel (Fin N) (Fin N) :=
   discreteMatrixKernel (lazyTransitionMatrix N r ε)
 

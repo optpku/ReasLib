@@ -47,7 +47,7 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem operatorFieldComposition_permutation_eq_reindexCoefficient
+protected theorem Internal.operatorFieldComposition_permutation_eq_reindexCoefficient
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (Φ : SmoothCcTensor g d d) (ρ : Equiv.Perm (Fin d)) :
     ccOperatorFieldComp (I := I) (M := M) g d d d Φ
@@ -88,7 +88,7 @@ private theorem riemannianFiberNormSq_permutation_left
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem connectionDifferenceLowOrderOperator_decomposition
+protected theorem Internal.connectionDifferenceLowOrderOperator_decomposition
     (g gm : SmoothRiemannianMetric I M) :
     connectionDifferenceLowOrderOperator (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3
@@ -186,7 +186,7 @@ theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient
             (operatorFieldComposition_add_right (I := I) (M := M) g 3 3 3 E1 A Bp)
         _ = _ := by
           dsimp only [A, Bp, C]
-          rw [operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient, operatorFieldComposition_permutation_eq_reindexCoefficient]
+          rw [Internal.operatorFieldComposition_permutation_eq_reindexCoefficient, Internal.operatorFieldComposition_permutation_eq_reindexCoefficient, Internal.operatorFieldComposition_permutation_eq_reindexCoefficient]
     calc
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3 E1
           ((1 / 2 : ℝ) • (A + Bp - C)) =
@@ -238,7 +238,7 @@ theorem exists_uniform_riemannianFiberNormSq_ricciConnectionPrincipalCoefficient
   have hconn_id : connectionDifferenceLowOrderOperator (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3
         (permCoeff (I := I) (M := M) g connectionDifferenceLowOrderPermutation) Y := by
-    rw [connectionDifferenceLowOrderOperator_decomposition]
+    rw [Internal.connectionDifferenceLowOrderOperator_decomposition]
   have hconn : riemannianFiberNormSq (I := I) (M := M) g 3 3 x
       ((connectionDifferenceLowOrderOperator (I := I) (M := M) g gm).toSection x) ≤ 3 * F := by
     rw [hconn_id, riemannianFiberNormSq_permutation_left]

@@ -257,7 +257,7 @@ section Endpoints
 variable (h0 : g (f 0) = f' 0)
 include h0
 
-theorem param_zero : transferParam f f' g 0 = 0 := h.param_eq zero_mem_I h0.symm
+theorem param_zero : transferParam f f' g 0 = 0 := h.param_eq unitInterval.zero_mem h0.symm
 
 /-- With the starting points matched the transfer map increases. If it decreased, the whole
 interval would map below `transferParam f f' g 0 = 0`, which is impossible since transferred
@@ -265,26 +265,26 @@ parameters lie in `[0, 1]`. -/
 theorem strictMonoOn_param : StrictMonoOn (transferParam f f' g) I := by
   rcases h.strictMonoOn_or_strictAntiOn_param with hm | hm
   · exact hm
-  · exact absurd (hm zero_mem_I one_mem_I zero_lt_one)
-      (by rw [h.param_zero h0]; exact not_lt.2 (h.param_mem_I one_mem_I).1)
+  · exact absurd (hm unitInterval.zero_mem unitInterval.one_mem zero_lt_one)
+      (by rw [h.param_zero h0]; exact not_lt.2 (h.param_mem_I unitInterval.one_mem).1)
 
 theorem param_one : transferParam f f' g 1 = 1 := by
   -- The parameter `1` is attained somewhere, and the transfer map is largest at `1`.
-  obtain ⟨x, hx, hxv⟩ := h.surjOn_param one_mem_I
-  have hge := (h.strictMonoOn_param h0).monotoneOn hx one_mem_I hx.2
+  obtain ⟨x, hx, hxv⟩ := h.surjOn_param unitInterval.one_mem
+  have hge := (h.strictMonoOn_param h0).monotoneOn hx unitInterval.one_mem hx.2
   rw [hxv] at hge
-  exact le_antisymm (h.param_mem_I one_mem_I).2 hge
+  exact le_antisymm (h.param_mem_I unitInterval.one_mem).2 hge
 
 /-- **Initial subarcs correspond.** -/
 theorem image_initial (hu : u ∈ I) :
     g '' (f '' Icc 0 u) = f' '' Icc 0 (transferParam f f' g u) := by
-  have := h.image_image_uIcc zero_mem_I hu
+  have := h.image_image_uIcc unitInterval.zero_mem hu
   rwa [uIcc_of_le hu.1, h.param_zero h0, uIcc_of_le (h.param_mem_I hu).1] at this
 
 /-- **Terminal subarcs correspond.** -/
 theorem image_terminal (hu : u ∈ I) :
     g '' (f '' Icc u 1) = f' '' Icc (transferParam f f' g u) 1 := by
-  have := h.image_image_uIcc hu one_mem_I
+  have := h.image_image_uIcc hu unitInterval.one_mem
   rwa [uIcc_of_le hu.2, h.param_one h0, uIcc_of_le (h.param_mem_I hu).2] at this
 
 /-- An interior parameter transfers to an interior parameter. -/
@@ -292,9 +292,9 @@ theorem param_mem_Ioo (hu : u ∈ Ioo (0 : ℝ) 1) : transferParam f f' g u ∈ 
   have hm := h.strictMonoOn_param h0
   refine ⟨?_, ?_⟩
   · rw [← h.param_zero h0]
-    exact hm zero_mem_I (Ioo_subset_Icc_self hu) hu.1
+    exact hm unitInterval.zero_mem (Ioo_subset_Icc_self hu) hu.1
   · rw [← h.param_one h0]
-    exact hm (Ioo_subset_Icc_self hu) one_mem_I hu.2
+    exact hm (Ioo_subset_Icc_self hu) unitInterval.one_mem hu.2
 
 end Endpoints
 
@@ -307,21 +307,21 @@ theorem param_mem_Ioo_of_ends (hends : (transferParam f f' g 0 = 0 ∧ transferP
   have huI : u ∈ I := Ioo_subset_Icc_self hu
   rcases h.strictMonoOn_or_strictAntiOn_param with hm | hm
   · rcases hends with ⟨e0, e1⟩ | ⟨e0, e1⟩
-    · have hlo := hm zero_mem_I huI hu.1
-      have hhi := hm huI one_mem_I hu.2
+    · have hlo := hm unitInterval.zero_mem huI hu.1
+      have hhi := hm huI unitInterval.one_mem hu.2
       rw [e0] at hlo
       rw [e1] at hhi
       exact ⟨hlo, hhi⟩
     · -- Increasing yet sending `0` above `1`: impossible.
-      have := hm zero_mem_I one_mem_I zero_lt_one
+      have := hm unitInterval.zero_mem unitInterval.one_mem zero_lt_one
       rw [e0, e1] at this
       linarith
   · rcases hends with ⟨e0, e1⟩ | ⟨e0, e1⟩
-    · have := hm zero_mem_I one_mem_I zero_lt_one
+    · have := hm unitInterval.zero_mem unitInterval.one_mem zero_lt_one
       rw [e0, e1] at this
       linarith
-    · have hlo := hm huI one_mem_I hu.2
-      have hhi := hm zero_mem_I huI hu.1
+    · have hlo := hm huI unitInterval.one_mem hu.2
+      have hhi := hm unitInterval.zero_mem huI hu.1
       rw [e1] at hlo
       rw [e0] at hhi
       exact ⟨hlo, hhi⟩

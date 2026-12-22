@@ -33,7 +33,7 @@ formally etale if and only if it is etale. -/
 @[stacks 00UR "formally etale finite-presentation criterion"]
 theorem formallyEtale_iff_etale (f : R →+* S) (hf : f.FinitePresentation) :
     f.FormallyEtale ↔ f.Etale := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   change Algebra.FormallyEtale R S ↔ Algebra.Etale R S
   constructor
   · intro h

@@ -293,7 +293,6 @@ private lemma existsCompactGuardedLevelLift {ι κ ν : Type*} [Fintype ι] [Fin
       ⟨rfl, rfl, ha, hb, hGap, hx.2.1, hx.2.2.1, hx.2.2.2, ht.1⟩
   · intro x hx t ht hL hR hJ hLevel
     have hMem : (x, t) ∈ Prod.fst '' bounded := by
-      change (x, t) ∈ Prod.fst '' _
       rw [hProject]
       exact ⟨⟨hx, hL, hR, hJ⟩, ht, hLevel⟩
     obtain ⟨w, hw, hPoint⟩ := hMem
@@ -870,9 +869,9 @@ private lemma GeneralizedSemianalytic.MixedFeatureChart.existsPositiveFaceImage 
   have hRead : ContDiff ℝ 1 read := by
     refine (contDiff_pi.2 fun k ↦ ?_).prodMk (contDiff_pi.2 fun j ↦ ?_)
     · by_cases hk : killed k
-      · simp only [read, ite_eq_left hk]
+      · simp only [ite_eq_left hk]
         exact contDiff_const
-      · simp only [read, ite_eq_right hk]
+      · simp only [ite_eq_right hk]
         exact hProjection _
     · exact (hProjection _).sub contDiff_const
   have hMonomial (u) (r : Fin c.generalizedDim → ℝ) :

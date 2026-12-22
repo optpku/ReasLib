@@ -52,23 +52,6 @@ def ClosedOpenLocalPropagation (I : ModelWithCorners ℝ E H) (kappa c C : ℝ) 
                   (parabolicSolution (I := I) S t0 Q hQ ht0) vbar y) ≤
                 C * (L + (Phi (4 * Q * L) + Phi 0) / Q)
 
-theorem exists_goodPointBoundsOn_closedOpen_of_modelBound [I.Boundaryless]
-    (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
-    (hmod : ModelCurvatureBoundNearBase.{u, uE, uH} I kappa) :
-    ∃ CStar : ℝ, 0 ≤ CStar ∧
-      ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-        [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-        {T : ℝ} {hT : (0 : ℝ) < T}
-        (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)),
-        IsSolutionOn (I := I) S → ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 4 →
-          GoodPointBoundsOn.{u, uE, uH} (I := I) S eps kappa CStar := by
-  let : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; decide⟩
-  obtain ⟨CStar, hCStar, hbound⟩ := goodPointBoundsOn_of_modelBound hmod
-  refine ⟨CStar, hCStar, ?_⟩
-  intro M _ _ _ _ _ _ T hT S hS eps heps hepsle
-  let : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  exact fun x t hgood => hbound M S hS x t eps heps hepsle hgood
-
 theorem exists_closedOpenLocalPropagation_of_modelBound [I.Boundaryless]
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (hmod : ModelCurvatureBoundNearBase.{u, uE, uH} I kappa) :
@@ -110,7 +93,7 @@ theorem exists_closedOpenLocalPropagation [I.Boundaryless]
       ClosedOpenLocalPropagation.{u, uE, uH} I kappa
         (localPropagationRadius CStar) (4 * Real.sqrt 3) :=
   exists_closedOpenLocalPropagation_of_modelBound hdim
-    (modelCurvatureBoundNearBase hdim hkappa)
+    (KappaSolutions.ancientKappa_modelCurvatureBoundNearBase hdim hkappa)
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
 

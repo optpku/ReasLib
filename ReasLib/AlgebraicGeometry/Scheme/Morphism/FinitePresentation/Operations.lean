@@ -52,17 +52,11 @@ presentation. -/
 @[stacks 01TR]
 theorem FinitePresentation.comp
     {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : FinitePresentation f) (hg : FinitePresentation g) :
+    [hf : FinitePresentation f] [hg : FinitePresentation g] :
     FinitePresentation (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
-/-- Finite-presentation scheme morphisms are closed under composition. -/
-@[stacks 01TR, instance]
-instance finitePresentation_comp
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [FinitePresentation f] [FinitePresentation g] :
-    FinitePresentation (f ≫ g) :=
-  FinitePresentation.comp inferInstance inferInstance
+attribute [instance] FinitePresentation.comp
 
 /-- Finite-presentation scheme morphisms form a morphism property stable under base change. -/
 instance finitePresentation_isStableUnderBaseChange :
@@ -80,43 +74,22 @@ instance finitePresentation_isStableUnderBaseChange :
 presentation. -/
 theorem FinitePresentation.pullback_fst
     {X S S' : Scheme.{u}} (f : X ⟶ S) {g : S' ⟶ S}
-    (hg : FinitePresentation g) :
+    [hg : FinitePresentation g] :
     FinitePresentation (pullback.fst f g) :=
   MorphismProperty.of_isPullback (P := @FinitePresentation)
     (IsPullback.of_hasPullback f g).flip hg
 
-/-- Pulling a finite-presentation right morphism back along an arbitrary morphism gives a
-finite-presentation left projection. -/
-instance finitePresentation_pullback_fst
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [FinitePresentation g] :
-    FinitePresentation (pullback.fst f g) :=
-  FinitePresentation.pullback_fst f inferInstance
+attribute [instance] FinitePresentation.pullback_fst
 
 /-- A finite-presentation scheme morphism remains of finite presentation after base change. -/
+@[stacks 01TS]
 theorem FinitePresentation.pullback_snd
     {X S S' : Scheme.{u}} {f : X ⟶ S}
-    (hf : FinitePresentation f) (g : S' ⟶ S) :
+    [hf : FinitePresentation f] (g : S' ⟶ S) :
     FinitePresentation (pullback.snd f g) :=
   MorphismProperty.of_isPullback (P := @FinitePresentation)
     (IsPullback.of_hasPullback f g) hf
 
-/-- every base change of a finite-presentation scheme morphism is of finite
-presentation. -/
-@[stacks 01TS]
-theorem finitePresentation_pullback_snd
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    (hf : FinitePresentation f) :
-    FinitePresentation (pullback.snd f g) :=
-  hf.pullback_snd g
-
-/-- The pullback projection obtained by base changing a finite-presentation morphism is of finite
-presentation. -/
-@[stacks 01TS, instance]
-instance instFinitePresentationPullbackSnd
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    [FinitePresentation f] :
-    FinitePresentation (pullback.snd f g) :=
-  FinitePresentation.pullback_snd inferInstance g
+attribute [instance] FinitePresentation.pullback_snd
 
 end AlgebraicGeometry.Scheme.Hom

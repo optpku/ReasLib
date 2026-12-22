@@ -56,7 +56,7 @@ instance faithful_of_isDiscrete_source [IsDiscrete A] (G : A ⥤ B) : G.Faithful
 /-- A faithful functor into a thin category reflects thinness. -/
 theorem isThin_of_faithful (G : A ⥤ B) [G.Faithful] [Quiver.IsThin B] :
     Quiver.IsThin A :=
-  fun _ _ ↦ ⟨fun f g ↦ G.map_injective (Subsingleton.elim _ _)⟩
+  fun _ _ ↦ ⟨fun _ _ ↦ G.map_injective (Subsingleton.elim _ _)⟩
 
 end Functor
 

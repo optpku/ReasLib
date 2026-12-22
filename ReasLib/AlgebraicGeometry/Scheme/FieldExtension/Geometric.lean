@@ -34,6 +34,16 @@ namespace AlgebraicGeometry.SchemeOverField
 abbrev geometricBaseChange {k : Type u} [Field k] (X : SchemeOverField k) : Scheme.{u} :=
   FieldExtension.baseChange k (AlgebraicClosure k) X.hom
 
+/-- The underlying scheme of the geometric fibre is the usual pullback. -/
+theorem geometricBaseChange_eq {k : Type u} [Field k] (X : SchemeOverField k) :
+    geometricBaseChange X = FieldExtension.baseChange k (AlgebraicClosure k) X.hom :=
+  rfl
+
+/-- The same geometric fibre, with its structure morphism to the algebraic closure. -/
+abbrev geometricModel {k : Type u} [Field k] (X : SchemeOverField k) :
+    SchemeOverField (AlgebraicClosure k) :=
+  CategoryTheory.Over.mk (FieldExtension.toBase k (AlgebraicClosure k) X.hom)
+
 /-- The structure morphism from the geometric base change back to the original scheme. -/
 abbrev geometricToArithmeticHom {k : Type u} [Field k] (X : SchemeOverField k) :
     geometricBaseChange X ⟶ X.left :=

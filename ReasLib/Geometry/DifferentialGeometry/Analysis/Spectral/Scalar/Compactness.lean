@@ -14,7 +14,6 @@ import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Topology.Sequences
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter
@@ -136,7 +135,7 @@ private lemma eLpNorm_sqrt_g_inner_grad_le_norm_smoothScalar
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
         ((gradG (I := I) g ⟨s.toFun, s.smooth⟩ :
             Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x) :=
-      SmoothRiemannianMetric_inner_self_nonneg g x _
+      metric_inner_self_nonneg g x _
     rw [hf_def]
     rw [show Real.sqrt _ * Real.sqrt _ = (Real.sqrt _) ^ 2 from (sq _).symm]
     exact Real.sq_sqrt hnn
@@ -202,7 +201,6 @@ private lemma exists_smooth_close_to_H1 (g : SmoothRiemannianMetric I M)
   rw [show smoothToH1Compl (I := I) (M := M) g s = q from hs_eq]
   rw [dist_eq_norm] at hs_close
   exact hs_close
-
 
 theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     IsCompactOperator (H1ComplToLp (I := I) (M := M) g) := by

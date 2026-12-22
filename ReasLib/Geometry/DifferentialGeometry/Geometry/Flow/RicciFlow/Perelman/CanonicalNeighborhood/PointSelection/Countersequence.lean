@@ -38,23 +38,6 @@ structure ClosedModelHypotheses (S : SolutionOn (I := I3) (M := M) D)
   pinching : PhiAlmostNonnegative S D.carrier Phi
   noncollapse : ParabolicallyKappaNoncollapsedBelowScale S (modelNoncollapseFactor * kappa) sigma
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem closed_bad_point_selection
-    (S : SolutionOn (I := I3) (M := M) D) (o : TangentOrientationSection M)
-    {eps kappa T K depth : ℝ} (hdepth : 0 ≤ depth)
-    (hwindow : Set.Icc 0 T ⊆ D.carrier)
-    (hK : ∀ y s, s ∈ Set.Icc 0 T → S.scalar s y ≤ K)
-    {xhat : M} {that : ℝ} (hthat : 1 ≤ that) (hthatT : that ≤ T)
-    (hQhat : 0 < S.scalar that xhat) (hdepthQ : depth ≤ S.scalar that xhat / 4)
-    (hbad : ¬ OrientedWitness S o eps kappa xhat that) :
-    ∃ x t, ¬ OrientedWitness S o eps kappa x t ∧
-      S.scalar that xhat ≤ S.scalar t x ∧ t ∈ Set.Icc (1 / 2) that ∧
-      depth / S.scalar t x ≤ 1 / 4 ∧
-      Set.Icc (t - depth / S.scalar t x) t ⊆ D.carrier ∧
-      ∀ y s, s ∈ Set.Icc (t - depth / S.scalar t x) t →
-        2 * S.scalar t x ≤ S.scalar s y → OrientedWitness S o eps kappa y s := by
-  exact exists_closed_window_bad_point S o hdepth hwindow hK hthat hthatT hQhat hdepthQ hbad
-
 def ModelRadiusWorksClosed (eps kappa sigma : ℝ) (Phi : ℝ → ℝ) (r : ℝ) : Prop :=
   ∀ (M : Type u) [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
@@ -116,13 +99,6 @@ def WindowedModelWitness.ofTimeRestrict {S : SolutionOn (I := I3) (M := M) D}
   comparison := W.comparison
   source_capture := W.source_capture
 
-private theorem parabolicTime_window_start {tau A s eps Q : ℝ} (hA : 0 < A) (heps : 0 < eps)
-    (hQ : 0 < Q) :
-    parabolicTime tau A (s - (eps * (A⁻¹ * Q))⁻¹) = parabolicTime tau A s - (eps * Q)⁻¹ := by
-  dsimp only [parabolicTime]
-  field_simp [hA.ne', heps.ne', hQ.ne']
-  ring
-
 def WindowedModelWitness.parabolic {S : SolutionOn (I := I3) (M := M) D}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa S x (parabolicTime tau A s)) :
@@ -160,7 +136,7 @@ def WindowedModelWitness.parabolic {S : SolutionOn (I := I3) (M := M) D}
     apply W.window_mem
     have hmono : Monotone (parabolicTime tau A) := fun a b hab =>
       add_le_add_right (div_le_div_of_nonneg_right hab hA.le) tau
-    have hstart := parabolicTime_window_start (tau := tau) (s := s) hA W.eps_pos W.scalar_pos
+    have hstart := Internal.parabolicTime_modelWindow_start tau A s _ _ hA W.eps_pos W.scalar_pos
     rw [parabolicSolution_scalar] at hu
     exact ⟨hstart ▸ hmono hu.1, hmono hu.2⟩
   · let _ : TopologicalSpace W.model.M := W.model.topology
@@ -210,7 +186,7 @@ def WindowedModelWitness.ofParabolic {S : SolutionOn (I := I3) (M := M) D}
   · intro u hu
     have hmono : Monotone (parabolicBackward tau A) := fun a b hab =>
       mul_le_mul_of_nonneg_left (sub_le_sub_right hab tau) hA.le
-    have hstart := parabolicTime_window_start (tau := tau) (s := s) hA W.eps_pos hscalar
+    have hstart := Internal.parabolicTime_modelWindow_start tau A s _ _ hA W.eps_pos hscalar
     have hleft : parabolicBackward tau A
         (parabolicTime tau A s - (eps * S.scalar (parabolicTime tau A s) x)⁻¹) =
         s - (eps * (A⁻¹ * S.scalar (parabolicTime tau A s) x))⁻¹ := by
@@ -365,7 +341,7 @@ private theorem adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < 
         (le_div_iff₀ hsq).mpr hstep
     _ = (adapterRadius eps small n)⁻¹ ^ 2 := by rw [one_div, inv_pow]
 
-theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
+theorem selected_countersequence_of_radius_failure {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1) (hsmall : 0 < small) (hs : small ≤ eps)
     (failure : ∀ r : ℝ, 0 < r → r ≤ Real.sqrt eps →
       ¬ ModelRadiusWorksClosed.{u} eps kappa sigma Phi r) :
@@ -423,7 +399,7 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
       have h2 := hdnn n
       rw [le_div_iff₀ (by norm_num : (0:ℝ) < 4)]
       linarith
-    exact closed_bad_point_selection (CE n).S (CE n).orientation
+    exact exists_closed_window_bad_point (CE n).S (CE n).orientation
       (by linarith [hdnn n]) Set.Subset.rfl hK ((CE n).time_mem).1 ((CE n).time_mem).2
       (hQhatpos n) hdq (hbadsmall n)
   choose xsel tsel hbadsel hQle htmem hratio hwin hgood using hselect

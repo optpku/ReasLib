@@ -312,12 +312,12 @@ lemma martingale_stoppedProcess_of_countable_range
               τt ω = min (σ ω) (t : ENNReal) := rfl
               _ = min i (t : ENNReal) := by rw [hσ_eq]
               _ = i := min_eq_left hi_le_t
-          simp [stoppedValue, hτt_eq, hi_fin]
+          simp [stoppedValue, hτt_eq]
       have hRightAtom :
           stoppedValue X τs =ᵐ[μ.restrict slice] fun ω ↦ X i.untopA ω := by
         exact (ae_restrict_iff' hslice_ambient).2 <| Filter.Eventually.of_forall fun ω hω ↦ by
           have hτs_eq : τs ω = i := by simpa [slice] using hω
-          simp [stoppedValue, hτs_eq, hi_fin]
+          simp [stoppedValue, hτs_eq]
       have hIndicatorInput :
           slice.indicator (stoppedValue X τt) =ᵐ[μ]
             slice.indicator (fun ω ↦ X i.untopA ω) := by
@@ -457,6 +457,7 @@ open ContinuousOptionalStopping
 variable {Ω : Type u} [mΩ : MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
 variable {ℱ : Filtration NNReal mΩ} {M : NNReal → Ω → ℝ}
 
+omit mΩ in
 private lemma stoppedProcess_nnreal_zero (X : NNReal → Ω → ℝ) (σ : Ω → ENNReal) :
     stoppedProcess X σ 0 = X 0 := by
   funext ω
@@ -564,7 +565,7 @@ lemma integral_stoppedValue_eq_initial_of_bounded_martingale
     have hSeqEq : (fun n : ℕ ↦ μ[stoppedProcess X σ n]) = fun _ ↦ μ[X 0] := by
       funext n
       exact hIntegralEq n
-    simpa [hSeqEq] using (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ μ[X 0]) atTop (𝓝 μ[X 0]))
+    simp [hSeqEq]
   -- Proof comment: the integer-time expectations converge both to the terminal stopped
   -- expectation and to the constant initial expectation, so the two limits coincide.
   exact tendsto_nhds_unique hIntegralTendsto hConstTendsto
@@ -619,7 +620,7 @@ lemma isLocalMartingale_stoppedProcess
       exact hσ.min_const (n : NNReal)
     have hγ_le : ∀ ω, γ ω ≤ ((n : NNReal) : ENNReal) := by
       intro ω
-      simpa [γ] using (min_le_right (σ ω) (n : ENNReal))
+      simp [γ]
     have hMart := martingale_stoppedProcess_of_martingale_of_boundedStoppingTime
       (hαMart n).1 (continuous_stoppedProcess_of_continuous hX_cont) hγ ⟨(n : NNReal), hγ_le⟩
     have hDouble :

@@ -36,6 +36,13 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {Time : Type*}
 
+omit [FiniteDimensional Real E] [IsManifold I ∞ M] in
+theorem mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I x) :
+    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
+  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
+    NormedSpace.fromTangentSpace]
+  rfl
+
 private instance tangentSpace_finiteDimensional (x : M) :
     FiniteDimensional Real (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional Real E)
@@ -303,20 +310,6 @@ theorem gradientFun_comp
   rw [hmvcomp]
   exact LinearEquiv.map_smul (metricFlatEquiv (I := I) g x).symm
     (deriv φ (f x)) (mvfderiv (I := I) f x).toLinearMap
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mvfderiv_mul
-    {f h : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) (fun y : M => f y * h y) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x := by
-  change mvfderiv (I := I) (f • h) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x
-  have hprod := DFunLike.congr_fun (_root_.mvfderiv_mul hf hh) v
-  simpa [Pi.mul_apply, Pi.smul_apply, smul_eq_mul, mul_comm] using hprod
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_const_mul_apply

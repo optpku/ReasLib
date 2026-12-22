@@ -90,12 +90,12 @@ theorem threeOpenCoverContractible_compl_singleton_sphereThree (v : SphereThree)
 theorem not_exists_two_open_cover_contractible_sphereThree :
     ¬ ∃ A B : Set SphereThree, IsOpen A ∧ IsOpen B ∧ A ∪ B = univ ∧
       ContractibleSpace ↥A ∧ ContractibleSpace ↥B ∧
-      ContractibleSpace ↥(subspaceIntersection A B) := by
+      ContractibleSpace ↥(Set.subspaceIntersection A B) := by
   rintro ⟨A, B, hA, hB, hcover, hAc, hBc, hIc⟩
   refine not_subsingleton_integralSingularHomology_three_sphereThree ?_
-  have hI : Subsingleton (integralSingularHomology 2 ↥(subspaceIntersection A B)) :=
+  have hI : Subsingleton (integralSingularHomology 2 ↥(Set.subspaceIntersection A B)) :=
     @integralSingularHomology_subsingleton_of_contractible 2 (by norm_num)
-      ↥(subspaceIntersection A B) inferInstance hIc
+      ↥(Set.subspaceIntersection A B) inferInstance hIc
   exact ⟨fun a b =>
     (@integralHomologyContractibleCoverEquiv SphereThree _ 1 A B hAc hBc hA hB hcover).injective
       (hI.allEq _ _)⟩

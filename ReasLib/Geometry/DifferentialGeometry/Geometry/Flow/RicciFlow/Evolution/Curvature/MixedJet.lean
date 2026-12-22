@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem ricciEndAt_metricRicciAt_eq_ricciSharp
     (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
     ricciEndAt (I := I) g (metricRicciAt (I := I) g x) w = ricciSharp (I := I) g x w := by
-  refine SmoothRiemannianMetric.eq_of_inner_eq_gen g (fun z => ?_)
+  refine Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq g (fun z => ?_)
   rw [ricciEnd_inner (I := I) g (metricRicciAt (I := I) g x) w z,
     metricRicciAt_apply_eq_ricciTensor (I := I) g x w z,
     inner_ricciSharp (I := I) g x w z]

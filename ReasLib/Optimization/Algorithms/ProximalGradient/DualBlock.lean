@@ -89,23 +89,6 @@ instance is_dual_block_proximal_gradient_primal_trajectory.instCoeFun
     where
   coe h := h.step
 
-/-- A primal-representation trajectory starts from its prescribed initialization. -/
-theorem is_dual_block_proximal_gradient_primal_trajectory_zero
-    {f : E → EReal} {g : ι → E → EReal} {σ : PosReal} {block : ℕ → ι}
-    {y0 : ι → E} {x : ℕ → E} {y : ℕ → ι → E}
-    (h : is_dual_block_proximal_gradient_primal_trajectory f g σ block y0 x y) :
-    y 0 = y0 :=
-  h.1
-
-/-- At iteration `k`, a trajectory satisfies its aggregated argmax and selected-block update laws. -/
-theorem is_dual_block_proximal_gradient_primal_trajectory_step
-    {f : E → EReal} {g : ι → E → EReal} {σ : PosReal} {block : ℕ → ι}
-    {y0 : ι → E} {x : ℕ → E} {y : ℕ → ι → E}
-    (h : is_dual_block_proximal_gradient_primal_trajectory f g σ block y0 x y) (k : ℕ) :
-    x k ∈ dual_proximal_gradient_primal_x_argmax f LinearMap.id (∑ j, y k j) ∧
-      y (k + 1) ∈ dual_block_proximal_gradient_primal_y_step g σ (x k) (y k) (block k) :=
-  h.2 k
-
 end
 
 section

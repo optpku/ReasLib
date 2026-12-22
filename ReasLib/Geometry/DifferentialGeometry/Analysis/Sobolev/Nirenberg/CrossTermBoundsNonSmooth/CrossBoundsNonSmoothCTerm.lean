@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -21,53 +20,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-private lemma two_abs_mul_le_eps_sq_add_cterm (a b ε : ℝ) (hε : 0 < ε) :
-    2 * |a| * |b| ≤ ε * a^2 + (1/ε) * b^2 := by
-  have hsqrt_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
-  have hsqrt_ne : Real.sqrt ε ≠ 0 := ne_of_gt hsqrt_pos
-  set u : ℝ := Real.sqrt ε * |a|
-  set v : ℝ := |b| / Real.sqrt ε
-  have huv : 2 * u * v = 2 * |a| * |b| := by
-    change 2 * (Real.sqrt ε * |a|) * (|b| / Real.sqrt ε) = 2 * |a| * |b|
-    field_simp
-  have hu_sq : u^2 = ε * a^2 := by
-    change (Real.sqrt ε * |a|) ^ 2 = ε * a^2
-    rw [mul_pow, Real.sq_sqrt hε.le, sq_abs]
-  have hv_sq : v^2 = (1/ε) * b^2 := by
-    change (|b| / Real.sqrt ε) ^ 2 = (1/ε) * b^2
-    rw [div_pow, Real.sq_sqrt hε.le, sq_abs]
-    field_simp
-  calc 2 * |a| * |b| = 2 * u * v := huv.symm
-    _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
-    _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
-
-omit [NeZero d] in
-private lemma memLp_two_v_test
-    {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (k : Fin d) (h : ℝ) :
-    MemLp (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-        k h η u) 2 (volume : Measure E) := by
-  classical
-  set gFun : E → ℝ := fun y : E => (η y) ^ 2 *
-    DifferentialGeometry.Analysis.Sobolev.diffQuot k h u y with hgFun_def
-  have hη_sq_cont : Continuous (fun x : E => (η x) ^ 2) := hη.continuous.pow 2
-  have hη_sq_support : HasCompactSupport (fun x : E => (η x) ^ 2) := by
-    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
-      funext y; ring
-    rw [heq]; exact hη_support.mul_right
-  obtain ⟨Mη, hMη_nn, hMη⟩ :=
-    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
-  have h_dqu_l2 : MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u) 2
-      (volume : Measure E) := memLp_diffQuot_two k h hu_l2
-  have h_gFun_l2 : MemLp gFun 2 (volume : Measure E) :=
-    memLp_bounded_mul hη_sq_cont.aestronglyMeasurable hMη h_dqu_l2
-  have h_v_eq : DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
-      k h η u =
-      DifferentialGeometry.Analysis.Sobolev.diffQuot k (-h) gFun := rfl
-  rw [h_v_eq]
-  exact memLp_diffQuot_two k (-h) h_gFun_l2
 
 omit [NeZero d] in
 private lemma aestronglyMeasurable_v_test
@@ -88,7 +40,6 @@ private lemma aestronglyMeasurable_v_test
       (volume : Measure E) :=
     hη_sq_cont.aestronglyMeasurable.mul h_dqu_aesm
   exact aestronglyMeasurable_diffQuot (d := d) k (-h) h_g_aesm
-
 
 theorem c_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -162,7 +113,7 @@ theorem c_term_bound_nonsmooth_quantitative
   have h_v_test_aesm : AEStronglyMeasurable v_test (volume : Measure E) :=
     aestronglyMeasurable_v_test (d := d) hu_l2 hη k h
   have h_v_test_l2 : MemLp v_test 2 (volume : Measure E) :=
-    memLp_two_v_test (d := d) hu_l2 hη hη_support k h
+    Internal.memLp_two_test_of_diffQuot (d := d) hu_l2 hη hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport (fun hy => hx (h_v_test_in_Ω hy))
   have h_v_test_zero_outside_Ω' : ∀ x ∉ Ω', v_test x = 0 := fun x hx =>
@@ -221,7 +172,7 @@ theorem c_term_bound_nonsmooth_quantitative
   have h_pointwise_cu_v : ∀ x : E,
       |B.c x * u x * v_test x| ≤ (ε/2) * (v_test x) ^ 2 + (1/(2*ε)) * (B.c x * u x) ^ 2 := by
     intro x
-    have h_y := two_abs_mul_le_eps_sq_add_cterm (v_test x) (B.c x * u x) ε hε
+    have h_y := NirenbergCrossBounds.two_abs_mul_le_eps_sq_add (v_test x) (B.c x * u x) ε hε
     have h_abs_eq : |B.c x * u x * v_test x| = |v_test x| * |B.c x * u x| := by
       rw [show (B.c x * u x * v_test x) = v_test x * (B.c x * u x) from by ring,
         abs_mul]
@@ -454,7 +405,6 @@ theorem c_term_bound_nonsmooth_quantitative
         C * ∫ x in Ω', (u x) ^ 2 ∂(volume : Measure E) := by ring
     linarith
   linarith
-
 
 theorem c_term_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

@@ -82,10 +82,6 @@ theorem Hom.of_hom {π : A' →+* A} {σ : B' →+* A} [π.IsSquareZeroExtension
 theorem Hom.id_hom (π : A' →+* A) [π.IsSquareZeroExtension] :
     (Hom.id π).hom = RingHom.id A' := rfl
 
-/-- A morphism of square-zero extensions lies over `A`. -/
-theorem Hom.spec {π : A' →+* A} {σ : B' →+* A} [π.IsSquareZeroExtension]
-    [σ.IsSquareZeroExtension] (f : Hom π σ) : σ.comp f.hom = π := f.comm
-
 /-- The kernel of a square-zero extension `π : A' →+* A`, viewed as the
 `A`-module of infinitesimal thickenings. -/
 abbrev kernelModule (π : A' →+* A) [π.IsSquareZeroExtension] : Type u :=

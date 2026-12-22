@@ -15,7 +15,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 
@@ -23,7 +22,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 namespace MetricRealization
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -282,7 +280,6 @@ theorem chartPushedRaw_tensorChartComponentRaw_differentiableAt
     chartTargetEuclid_isOpen (I := I) (M := M) α
   exact (hcd.contDiffAt (hopen.mem_nhds hy')).differentiableAt (by simp)
 
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem toEuclidean_mem_chartTargetEuclid_of_mem_interior
@@ -475,27 +472,6 @@ theorem covDerivLowerOrderTerm_abs_le_riemannianFibreNorm
   rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← hNpairs_def]
   ring_nf
   rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem extChartAt_symm_image_isCompact_subset_chartSource
-    (α : M) {K : Set E} (hK : IsCompact K)
-    (hKsub : K ⊆ interior ((extChartAt I α).target : Set E)) :
-    IsCompact ((extChartAt I α).symm '' K) ∧
-      (extChartAt I α).symm '' K ⊆ (chartAt H α).source := by
-  classical
-  have hKtgt : K ⊆ (extChartAt I α).target := fun x hx => interior_subset (hKsub hx)
-  constructor
-  · have hcont : ContinuousOn (extChartAt I α).symm (extChartAt I α).target :=
-      continuousOn_extChartAt_symm α
-    exact hK.image_of_continuousOn (hcont.mono hKtgt)
-  · intro x hx
-    obtain ⟨y, hy_mem, hy_eq⟩ := hx
-    rw [← hy_eq]
-    have hsrc : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
-      (extChartAt I α).map_target (hKtgt hy_mem)
-    rwa [extChartAt_source] at hsrc
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem euclidPartial_congr_of_eqOn_isOpen

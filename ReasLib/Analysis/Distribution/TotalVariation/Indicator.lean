@@ -33,26 +33,6 @@ namespace VariationalRegularization
 
 namespace HasC2BoundaryIn
 
-/-- A `C¹` compactly supported ambient field whose
-topological support lies in `Ω` packages as an admissible test field once it
-satisfies the pointwise norm bound. -/
-private lemma contDiffFieldToAdmissibleTestField
-    {d : ℕ}
-    {Ω : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))}
-    (ψ : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
-    (hψ_cont : ContDiff ℝ 1 ψ)
-    (hψ_compact : HasCompactSupport ψ)
-    (hψ_subset : tsupport ψ ⊆ (Ω : Set (EuclideanSpace ℝ (Fin d))))
-    (hψ_norm : ∀ x ∈ (Ω : Set (EuclideanSpace ℝ (Fin d))), ‖ψ x‖ ≤ 1) :
-    ∃ v : AdmissibleTestField Ω, ∀ x, v.toTestFunction x = ψ x := by
-  -- Package the ambient `C¹` field into the admissible owner.
-  refine ⟨AdmissibleTestField.ofTestFunction
-      (TestFunction.mk ψ hψ_cont hψ_compact hψ_subset) ?_, ?_⟩
-  · intro x hx
-    simpa using hψ_norm x hx
-  · intro x
-    rfl
-
 end HasC2BoundaryIn
 
 /-- On the boundary, the inner product of an admissible field and a unit normal
@@ -252,7 +232,7 @@ theorem existsLocalizedSignedNormalAdmissible
           norm_num
     · simp [ψ, image_eq_zero_of_notMem_tsupport hxχ]
   obtain ⟨v, hv_eq⟩ :=
-    contDiffFieldToAdmissibleTestField ψ hψ_cont hψ_compact hψ_subset hψ_norm
+    AdmissibleTestField.exists_of_contDiff ψ hψ_cont hψ_compact hψ_subset hψ_norm
   refine ⟨χ, v, hχ_cont.continuous, hχ_compact, hχ_one, hχ_range, ?_⟩
   have hv_pairing :=
     h_boundary.boundary_pairing (f₀ := f₀) (hE_meas := hE_meas) (hE_finite := hE_finite) v
@@ -286,7 +266,7 @@ theorem existsLocalizedSignedNormalAdmissible
           calc
             inner ℝ (v.toTestFunction x) (h_boundary.outwardNormal x)
               = inner ℝ ((Real.sign f₀ * χ x) • h_boundary.outwardNormal x)
-                  (h_boundary.outwardNormal x) := by simpa [hvx]
+                  (h_boundary.outwardNormal x) := by simp [hvx]
             _ = Real.sign f₀ * χ x := by
               rw [real_inner_smul_left, real_inner_self_eq_norm_sq,
                 h_boundary.isOutwardNormal.norm_eq_one x hx]
@@ -357,7 +337,7 @@ private theorem frontierCutoffMeasure_le_surfaceIntegral_of_supportMeasure_ne_to
     -- On `K` the cutoff takes the nonzero value `1`, so `K` lies inside the topological support.
     intro x hx
     refine subset_tsupport χ ?_
-    simpa [Function.mem_support, hχ_one hx]
+    simp [Function.mem_support, hχ_one hx]
   have hK_subset_frontierSupport : K ⊆ frontier E ∩ tsupport χ := by
     intro x hx
     exact ⟨hK_subset hx, hK_subset_tsupport hx⟩

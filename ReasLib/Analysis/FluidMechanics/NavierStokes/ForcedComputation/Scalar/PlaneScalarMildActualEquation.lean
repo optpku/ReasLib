@@ -23,7 +23,7 @@ theorem solutionValue_equation {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
       driftCoefficients a i (t.val,x)) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) (x : Plane) :
     HasDerivWithinAt (fun s => D.solutionValue hT hν s x)
       (scalarGenerator ν (a t) (D.solutionValue hT hν t) x + h t x) (Icc (0 : ℝ) T) t := by
-  let L : Jet 0 →L[ℝ] ℝ :=
+  let L : PlaneJet 0 →L[ℝ] ℝ :=
     (BoundedContinuousFunction.evalCLM ℝ x).comp (BoundedSpatialJets.functionMap Plane ℝ 0)
   have hd := L.hasFDerivAt.comp_hasDerivWithinAt t
     (D.solutionJetValue_hasDerivWithinAt hT hν 0 ht)

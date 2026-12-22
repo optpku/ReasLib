@@ -17,15 +17,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem subset_of_section34Incident {K : Geometry.SimplicialComplex ℝ E3}
-    {e s : Finset E3} (he : e ∈ K.faces) (hs : s ∈ K.faces)
-    (h : Section34Incident e s) : e ⊆ s := by
-  classical
-  intro v hv
-  have hvK := K.down_closed he (Finset.singleton_subset_iff.mpr hv)
-    (Finset.singleton_nonempty v)
-  exact mem_of_mem_convexHull_of_singleton_mem K hvK hs (h hv)
-
 open Classical in
 theorem exists_subcomplex_compactDualFaceArc
     (M K : Geometry.SimplicialComplex ℝ E3) [Finite M.faces]
@@ -44,7 +35,7 @@ theorem exists_subcomplex_compactDualFaceArc
   have hsS : s.1 ∈ S.faces := ⟨hsM, subset_rfl⟩
   have hmax : ∀ r ∈ S.faces, r ⊆ s.1 :=
     fun r hr => ((mem_restrict_convexHull_faces_iff M hsM).mp hr).2
-  have hwsub : w.1 ⊆ s.1 := subset_of_section34Incident w.2.1 s.2.1 a.2
+  have hwsub : w.1 ⊆ s.1 := Section34Incident.subset w.2.1 s.2.1 a.2
   have hvS : {v} ∈ S.faces := by
     change {w.1.centroid ℝ id} ∈ S.faces
     rw [singleton_centroid_eq_compactVertexIndex w]
@@ -111,7 +102,7 @@ theorem exists_subcomplex_compactDualEdgeArc
   have htM : t.1 ∈ M.faces := hKM t.2.1
   have hSM : S.faces ⊆ M.faces := restrict_faces_subset _ _
   have htS : t.1 ∈ S.faces := ⟨htM, subset_rfl⟩
-  have het : e.1 ⊆ t.1 := subset_of_section34Incident e.2.1 t.2.1 i.2
+  have het : e.1 ⊆ t.1 := Section34Incident.subset e.2.1 t.2.1 i.2
   have heS : e.1 ∈ S.faces := (mem_restrict_convexHull_faces_iff M htM).mpr
     ⟨K.nonempty_of_mem_faces e.2.1, het⟩
   have hmax : ∀ r ∈ S.faces, r ⊆ t.1 :=
@@ -176,7 +167,7 @@ theorem compactDualCutCell_markedPoint_eq_singleton
   have hsM : s.1 ∈ M.faces := hKM s.2.1
   have hSM : S.faces ⊆ M.faces := restrict_faces_subset _ _
   have hsS : s.1 ∈ S.faces := ⟨hsM, subset_rfl⟩
-  have hes : e.1 ⊆ s.1 := subset_of_section34Incident e.2.1 s.2.1 p.2
+  have hes : e.1 ⊆ s.1 := Section34Incident.subset e.2.1 s.2.1 p.2
   have heS : e.1 ∈ S.faces := (mem_restrict_convexHull_faces_iff M hsM).mpr
     ⟨K.nonempty_of_mem_faces e.2.1, hes⟩
   change (splittingDisk M e.1 (hKM e.2.1)).space ∩ compactDualResidualCell M K s.1 = _

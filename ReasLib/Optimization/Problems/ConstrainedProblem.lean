@@ -18,7 +18,6 @@ import Mathlib.Tactic.Linarith
 
 import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -122,26 +121,6 @@ instance instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB
     [h : IsConstrainedConvexProblem f C XStar fOpt] :
     Fact (XStar.Nonempty ∧ IsGLB (f '' C) (fOpt : EReal)) where
   out := ⟨h.optimal_set_nonempty, h.optimal_value_isGLB⟩
-
-/-- At every feasible point of a constrained convex problem, the real objective value
-`(f y).toReal` is at least the optimal value `fOpt`. -/
-lemma feasible_objective_value_sub_fOpt_nonneg
-    {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
-    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E}
-    (hy : y ∈ C) :
-    0 ≤ (f y).toReal - fOpt := by
-  have hyImage : f y ∈ f '' C := by
-    exact ⟨y, hy, rfl⟩
-  have hlower : (fOpt : EReal) ≤ f y :=
-    h_problem.optimal_value_isGLB.left hyImage
-  have hyDom : y ∈ effective_domain f := by
-    exact interior_subset (h_problem.feasible_subset_interior_effective_domain hy)
-  have hyTop : f y ≠ ⊤ := ne_of_lt hyDom
-  have hyBot : f y ≠ ⊥ := h_problem.ne_bot y
-  have hreal : (fOpt : EReal) ≤ (((f y).toReal : ℝ) : EReal) := by
-    simpa [EReal.coe_toReal hyTop hyBot] using hlower
-  have hreal' : fOpt ≤ (f y).toReal := EReal.coe_le_coe_iff.mp hreal
-  linarith
 
 namespace IsConstrainedConvexProblem
 

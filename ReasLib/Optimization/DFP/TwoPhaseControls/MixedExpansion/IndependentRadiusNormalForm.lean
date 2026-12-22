@@ -216,7 +216,7 @@ theorem independentFirstStep_spec (z : DFP.AbstractSecantStep (Fin 2))
     unfold independentFirstResiduals
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp
       <;> field_simp [hh, hp, hG, hr, hB, hC, hβne, hγne]
       <;> ring
   · rw [z.nextGradient_eigenframe (h * p * r ^ 2) h G (G * (p * r)) 1 b 1
@@ -225,7 +225,7 @@ theorem independentFirstStep_spec (z : DFP.AbstractSecantStep (Fin 2))
     unfold independentFirstGradientResiduals
     ext i
     fin_cases i <;>
-      simp [dotProduct, Fin.sum_univ_two]
+      simp
       <;> field_simp [hh, hp, hG, hr, hB, hC, hβne]
       <;> ring
 
@@ -332,7 +332,7 @@ theorem independentSecondStep_spec (z : DFP.AbstractSecantStep (Fin 2))
     unfold independentSecondResiduals
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      simp
       <;> field_simp [hG, hr, hβne, hγne]
       <;> ring
   · rw [z.nextGradient_eigenframe (r ^ 2 * L) H (G * Q) (G * (r * U)) 1 (-2 * b) 1
@@ -341,7 +341,7 @@ theorem independentSecondStep_spec (z : DFP.AbstractSecantStep (Fin 2))
     unfold independentSecondGradientResiduals
     ext i
     fin_cases i <;>
-      simp [dotProduct, Fin.sum_univ_two]
+      simp
       <;> field_simp [hG, hr, hβne]
       <;> ring
 

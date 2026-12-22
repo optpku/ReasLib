@@ -44,7 +44,7 @@ lemma exists_near_max {E n} [Field E] [CMType E] [Fintype n] {s : n → _} [None
     (h : USign s) * b ∧ ‖diagChar (u w) b‖ ≤ (2 * B * η).exp / √y := ?_
   have hB := le_ciSup ⟨_, Set.forall_mem_range.2 hF.1.2.bounded.choose_spec⟩
   have h1 := (norm_pos_iff.2 (ne_iff.1 h0).choose_spec).trans_le (hB _)
-  peel exists_lt_of_lt_ciSup (half_lt_self h1)
+  refine (exists_lt_of_lt_ciSup (half_lt_self h1)).imp fun _ this ↦ ?_
   use by grind [norm_zero], by grind, fun g z ↦ le_firstMinimum_iff.2 ⟨?l, fun y hy _ ↦ ?_⟩
   simp [field]; bound
   by_contra! H

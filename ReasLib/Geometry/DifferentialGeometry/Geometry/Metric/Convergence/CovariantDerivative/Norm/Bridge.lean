@@ -121,7 +121,8 @@ private lemma iterCovGrad_unit_eq_iterCov
     rw [tensorCovDerivAt_def (I := I) (M := M) gBase 0 (2 + j) Tj x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0)),
       ContinuousLinearEquiv.symm_apply_apply]
-    rw [covDeriv_unit_eval_eq (I := I) (M := M) gBase (2 + j) (Tj.toSection) x (v 0)]
+    rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval
+      (I := I) (M := M) gBase (2 + j) (Tj.toSection) x (v 0)]
     rw [ih]
     rw [← hXx]
     rw [← nabla0SFun_eq_tensor0SCovariantDerivative (I := I) gBase (2 + j) X

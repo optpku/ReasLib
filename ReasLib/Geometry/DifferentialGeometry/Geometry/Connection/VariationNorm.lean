@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem sqrt_le_of_le_mul_sqrt {a B : Real} (ha : 0 ≤ a) (hB : 0 ≤ B)
+protected theorem Internal.sqrt_le_of_le_mul_sqrt {a B : Real} (ha : 0 ≤ a) (hB : 0 ≤ B)
     (h : a ≤ B * Real.sqrt a) : Real.sqrt a ≤ B := by
   rcases (Real.sqrt_nonneg a).eq_or_lt with h0 | h0
   · rw [← h0]
@@ -78,7 +78,7 @@ theorem norm_connection_variation_le_of_metric_comparison
   have hZg : Real.sqrt (g.inner y Zy Zy) ≤
       3 * Real.sqrt (normSq0S (I := I) g y 3 NRy) *
         Real.sqrt (g.inner y a a) * Real.sqrt (g.inner y b b) := by
-    refine sqrt_le_of_le_mul_sqrt
+    refine Internal.sqrt_le_of_le_mul_sqrt
       (DifferentialGeometry.metric_inner_self_nonneg
         (I := I) (M := M) g y Zy)
       (by positivity) ?_

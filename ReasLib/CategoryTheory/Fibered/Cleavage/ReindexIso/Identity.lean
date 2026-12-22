@@ -24,7 +24,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {S : Type u₂} [Category.{v₂} S]

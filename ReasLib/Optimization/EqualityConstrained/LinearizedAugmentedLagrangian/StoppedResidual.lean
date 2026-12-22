@@ -302,7 +302,7 @@ theorem measurable_canonicalPathwiseResidualEnergy
     have heq : {omega : Ω' | k < canonicalPrefixLength attempt omega} =
         {omega : Ω' | attempt.activeAt kFin omega} := by
       ext omega
-      simpa only [Set.mem_setOf_eq, kFin] using
+      simpa only [Set.mem_ofPred_eq, kFin] using
         (activeAt_iff_lt_canonicalPrefixLength attempt omega k hkK).symm
     rw [heq]
     exact hactive
@@ -355,7 +355,7 @@ theorem canonicalPathwiseResidualEnergy_le_of_prefixInvariant
         else 0) ≤ C * (a k + a (k - 1)) := by
     have hkPos : 1 ≤ k := (Finset.mem_Ico.mp hk).1
     by_cases hp : k < canonicalPrefixLength attempt omega
-    · rw [dif_pos hp]
+    · rw [dite_eq_left hp]
       have hregion := canonicalPointNat_succ_mem_region_of_prefixInvariant
         attempt invariant omega hp
       have hext :
@@ -377,7 +377,7 @@ theorem canonicalPathwiseResidualEnergy_le_of_prefixInvariant
               activeGradientErrorIntegrand attempt k omega +
               activeGradientErrorIntegrand attempt (k - 1) omega) := hres
         _ = C * (a k + a (k - 1)) := by ring
-    · rw [dif_neg hp]
+    · rw [dite_eq_right hp]
       exact mul_nonneg hC (add_nonneg (ha k) (ha (k - 1)))
   have hadjacent := Finset.sum_adjacent_le_two_range a K' hK ha
   unfold canonicalPathwiseResidualEnergy

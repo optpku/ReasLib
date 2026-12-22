@@ -185,7 +185,7 @@ theorem flow_cover_lifting_objective_values_bddAbove
     -- Each selector factor is either `0` or `1`, so the penalty never exceeds the full sum.
     refine Finset.sum_le_sum ?_
     intro i hi
-    cases hxi : x i <;> simp [hxi]
+    cases hxi : x i <;> simp
   -- Bound the feasible fill by `b - z` and the penalty by the total positive-part sum.
   rw [hv_eq, Finset.sum_add_distrib]
   linarith

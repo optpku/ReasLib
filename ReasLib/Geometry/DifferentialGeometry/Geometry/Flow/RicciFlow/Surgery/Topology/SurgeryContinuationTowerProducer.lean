@@ -164,8 +164,4 @@ theorem hasUniformCutoffRecords_empty (P : OrientedThreeStage.{u}) [IsEmpty P.Ca
   RetainedCoreObservationTower.hasUniformCutoffRecords_of_eventFree _
     (fun n => RetainedCoreObservationTower.empty_eventCount P g n)
 
-theorem hasSurgeryContinuationTower_of_isEmpty_eventFree (P : OrientedThreeStage.{u})
-    [IsEmpty P.Carrier] (g : P.Metric) : HasSurgeryContinuationTower P g :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hasSurgeryContinuationTower_of_isEmpty P g
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

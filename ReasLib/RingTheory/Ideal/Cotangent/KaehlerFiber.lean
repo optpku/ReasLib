@@ -134,11 +134,11 @@ theorem finrank_kaehlerFiber_eq_quotientCotangent
     Module.finrank (S ⧸ m) ((S ⧸ m) ⊗[S] Ω[S⁄k]) =
       Module.finrank (S ⧸ m) m.Cotangent := by
   let κm := m.ResidueField
-  letI : Algebra.FiniteType k κm :=
+  let : Algebra.FiniteType k κm :=
     Algebra.FiniteType.trans (R := k) (S := S) (A := κm) inferInstance inferInstance
-  letI : Module.Finite k κm :=
+  let : Module.Finite k κm :=
     finite_of_finite_type_of_isJacobsonRing k κm
-  letI : Algebra.IsSeparable k κm := inferInstance
+  let : Algebra.IsSeparable k κm := inferInstance
   let eFiber :
       κm ⊗[S ⧸ m] ((S ⧸ m) ⊗[S] Ω[S⁄k]) ≃ₗ[κm]
         κm ⊗[S] Ω[S⁄k] :=
@@ -170,8 +170,8 @@ theorem isRegularLocalRing_iff_finrank_kaehlerFiber_eq
     IsRegularLocalRing (Localization.AtPrime m) ↔
       Module.finrank (S ⧸ m) ((S ⧸ m) ⊗[S] Ω[S⁄k]) =
         ringKrullDim (Localization.AtPrime m) := by
-  letI : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
-  letI : IsNoetherianRing (Localization.AtPrime m) :=
+  let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
+  let : IsNoetherianRing (Localization.AtPrime m) :=
     IsLocalization.isNoetherianRing m.primeCompl _ inferInstance
   rw [IsRegularLocalRing.iff_finrank_cotangentSpace,
     ← finrank_kaehlerFiber_eq_localizationAtPrime (k := k) m]

@@ -42,7 +42,7 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem abs_add_sub_sub_sub_sub_le
+protected theorem Internal.abs_add_sub_sub_sub_sub_le
     (a b c d e f : ℝ) :
     |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
   calc
@@ -269,7 +269,7 @@ theorem edge_center_pairing_abs_of_carrier_bound
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun| := by
     rw [hinner]
-    exact abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
+    exact Internal.abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
   have hYp : Yp = operatorFieldApply (I := I) (M := M) g 4 2
       (lieDecomposition2 (I := I) (M := M) g T hdelta hdeltaZ s +
         (-2 * s : ℝ) • RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient

@@ -114,7 +114,7 @@ section AbelianDerived
 
 variable [PreservesFiniteLimits (bigAbelianInverseImage f)]
 variable [PreservesFiniteColimits (bigAbelianInverseImage f)]
-variable [(abelianPushforwardAlong f).Additive]
+variable [(AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} f).Additive]
 
 variable [HasDerivedCategory.{w} (Sheaf S.smallEtaleTopology AddCommGrpCat.{u})]
 variable [HasDerivedCategory.{w} (Sheaf T.smallEtaleTopology AddCommGrpCat.{u})]
@@ -135,7 +135,7 @@ variable [EnoughInjectives (Sheaf T.smallEtaleTopology AddCommGrpCat.{u})]
 variable [EnoughInjectives
     (Sheaf (T.overGrothendieckTopology @Etale) AddCommGrpCat.{u})]
 
-variable [(abelianPushforwardAlong f).toBoundedBelowDerived.HasRightDerivedFunctor
+variable [(AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} f).toBoundedBelowDerived.HasRightDerivedFunctor
     (HomotopyCategory.Plus.quasiIso (Sheaf T.smallEtaleTopology AddCommGrpCat.{u}))]
 
 end PlusDerived

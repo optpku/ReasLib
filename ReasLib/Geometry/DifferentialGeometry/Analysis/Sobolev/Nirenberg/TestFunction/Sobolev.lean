@@ -155,7 +155,7 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem diffQuot_indicator_eq_on_support
+protected theorem Internal.diffQuot_indicator_eq_on_support
     {Ω : Set E} {η u : E → ℝ} (k : Fin d) (h : ℝ)
     (hηs : cthickening |h| (tsupport η) ⊆ Ω) {x : E} (hx : η x ≠ 0) :
     diffQuot k h (Ω.indicator u) x = diffQuot k h u x := by
@@ -182,7 +182,6 @@ theorem memLp_cutoff_mul_diffQuot_local
   filter_upwards with x
   by_cases hx : η x = 0
   · simp [hx]
-  · rw [diffQuot_indicator_eq_on_support k _ hηs hx]
-
+  · rw [Internal.diffQuot_indicator_eq_on_support k _ hηs hx]
 
 end DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction

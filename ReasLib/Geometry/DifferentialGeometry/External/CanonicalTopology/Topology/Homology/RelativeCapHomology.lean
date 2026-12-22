@@ -35,13 +35,6 @@ private local instance capCocycle_module (n : ℕ) :
     Module ℤ (LinearMap.ker ((integralSingularCochains X).sc n).g.hom) :=
   (LinearMap.ker ((integralSingularCochains X).sc n).g.hom).module
 
-private theorem cap_cocycle_closed (k : ℕ)
-    (φ : LinearMap.ker ((integralSingularCochains X).sc k).g.hom) :
-    integralSingularCoboundary X k (k + 1) φ.val = 0 := by
-  have h := φ.property
-  change integralSingularCoboundary X k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
-  rwa [CochainComplex.next] at h
-
 private theorem relative_cap_cycle (A : Set X) (k m : ℕ)
     (φ : LinearMap.ker ((integralSingularCochains X).sc k).g.hom)
     (c : LinearMap.ker ((integralRelativeChains A).sc (k + m)).g.hom) :
@@ -55,7 +48,7 @@ private theorem relative_cap_cycle (A : Set X) (k m : ℕ)
     rfl
   | succ m =>
     rw [ChainComplex.next_nat_succ]
-    apply integralRelativeCapProduct_boundary_eq_zero A k m φ.val (cap_cocycle_closed k φ)
+    apply integralRelativeCapProduct_boundary_eq_zero A k m φ.val (Internal.integralSingularCocycle_closed k φ)
     have hc := c.property
     change (integralRelativeChains A).d (k + m + 1)
       ((ComplexShape.down ℕ).next (k + m + 1)) c.val = 0 at hc
@@ -98,7 +91,7 @@ private def relativeCapCycleClasses (A : Set X) (k m : ℕ) :
         integralRelativeHomology m A :=
   (integralRelativeCapCycleMap A k m).compr₂ₛₗ (moduleHomologyClass ((integralRelativeChains A).sc m))
 
-private theorem chain_homology_class_eq_zero_iff
+protected theorem Internal.chain_homology_class_eq_zero_iff
     (K : ChainComplex (ModuleCat.{u} ℤ) ℕ) (n : ℕ)
     (c : LinearMap.ker (K.sc n).g.hom) :
     moduleHomologyClass (K.sc n) c = 0 ↔ ∃ b : K.X (n + 1), K.d (n + 1) n b = c.val := by
@@ -141,7 +134,7 @@ private theorem relativeCapCycleClasses_boundary_right (A : Set X) (k m : ℕ)
   intro φ
   change moduleHomologyClass ((integralRelativeChains A).sc m)
     (integralRelativeCapCycleMap A k m φ (((integralRelativeChains A).sc (k + m)).moduleCatToCycles b)) = 0
-  apply (chain_homology_class_eq_zero_iff (integralRelativeChains A) m _).2
+  apply (Internal.chain_homology_class_eq_zero_iff (integralRelativeChains A) m _).2
   rw [integralRelativeCapCycleMap_apply]
   let b' := ((integralRelativeChains A).xPrevIso
     (i := k + m + 1) (j := k + m) rfl).hom b
@@ -151,7 +144,7 @@ private theorem relativeCapCycleClasses_boundary_right (A : Set X) (k m : ℕ)
     rw [(integralRelativeChains A).dTo_eq (i := k + m + 1) rfl]
     rfl
   obtain ⟨a, ha⟩ := relative_cap_boundary_is_boundary A k m φ.val
-    (cap_cocycle_closed k φ) b'
+    (Internal.integralSingularCocycle_closed k φ) b'
   exact ⟨a, ha.trans (congrArg (integralRelativeCapProduct A k m φ.val) hb)⟩
 
 private theorem relativeCapCycleClasses_boundary_left (A : Set X) (k m : ℕ)
@@ -174,7 +167,7 @@ private theorem relativeCapCycleClasses_boundary_left (A : Set X) (k m : ℕ)
     change moduleHomologyClass ((integralRelativeChains A).sc m)
       (integralRelativeCapCycleMap A (k + 1) m
         (((integralSingularCochains X).sc (k + 1)).moduleCatToCycles ψ) c) = 0
-    apply (chain_homology_class_eq_zero_iff (integralRelativeChains A) m _).2
+    apply (Internal.chain_homology_class_eq_zero_iff (integralRelativeChains A) m _).2
     rw [integralRelativeCapCycleMap_apply]
     let ψ' := ((integralSingularCochains X).xPrevIso (i := k) (j := k + 1) rfl).hom ψ
     have hψ : integralSingularCoboundary X k (k + 1) ψ' =
@@ -328,7 +321,7 @@ theorem integralRelativeCohomologyCapProduct_absoluteToRelative (A : Set X) (k m
   rw [hc]
   erw [integralRelativeCohomologyCapProduct_class, integralSingularCohomologyCapProduct_class]
   have hout := moduleHomologyClass_map R
-    (integralSingularCapCycleMap k m φ.val (cap_cocycle_closed k φ) c)
+    (integralSingularCapCycleMap k m φ.val (Internal.integralSingularCocycle_closed k φ) c)
   change integralAbsoluteToRelative m A _ = _ at hout
   erw [hout]
   congr 1

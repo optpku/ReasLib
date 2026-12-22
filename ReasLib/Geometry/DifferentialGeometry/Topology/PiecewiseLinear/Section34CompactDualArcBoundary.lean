@@ -14,14 +14,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem compact_subset_of_incident (K : Geometry.SimplicialComplex ℝ E3)
-    {s t : Finset E3} (hs : s ∈ K.faces) (ht : t ∈ K.faces)
-    (h : Section34Incident s t) : s ⊆ t := by
-  intro v hv
-  have hvK := K.down_closed hs (Finset.singleton_subset_iff.mpr hv)
-    (Finset.singleton_nonempty v)
-  exact mem_of_mem_convexHull_of_singleton_mem K hvK ht (h hv)
-
 open Classical in
 private theorem compact_edge_other_vertex (e : Finset E3) (hc : e.card = 2)
     {v : E3} (hv : v ∈ e) : ∃ u, v ≠ u ∧ e = {v, u} := by
@@ -42,7 +34,7 @@ private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3
         Section34Incident i.1.2.1 g.1 → Section34Incident g.1 i.1.1.1 → g = s ∨ g = f := by
   let t := i.1.1
   let e := i.1.2
-  have het : e.1 ⊆ t.1 := compact_subset_of_incident K e.2.1 t.2.1 i.2
+  have het : e.1 ⊆ t.1 := Section34Incident.subset e.2.1 t.2.1 i.2
   have hc : (t.1 \ e.1).card = 2 := by
     rw [Finset.card_sdiff_of_subset het, t.2.2, e.2.2.1]
   obtain ⟨u, v, huv, hrest⟩ := Finset.card_eq_two.mp hc
@@ -72,8 +64,8 @@ private theorem compact_triangles_at_edge (K : Geometry.SimplicialComplex ℝ E3
   refine ⟨s, f, hsf, hinc (Finset.subset_insert _ _), hinc (Finset.subset_insert _ _),
     hinc hsu, hinc hfv, ?_⟩
   intro g heg hgt
-  have heg' : e.1 ⊆ g.1 := compact_subset_of_incident K e.2.1 g.2.1 heg
-  have hgt' : g.1 ⊆ t.1 := compact_subset_of_incident K g.2.1 t.2.1 hgt
+  have heg' : e.1 ⊆ g.1 := Section34Incident.subset e.2.1 g.2.1 heg
+  have hgt' : g.1 ⊆ t.1 := Section34Incident.subset g.2.1 t.2.1 hgt
   have hgc : (g.1 \ e.1).card = 1 := by
     rw [Finset.card_sdiff_of_subset heg', g.2.2, e.2.2.1]
   obtain ⟨z, hz⟩ := Finset.card_eq_one.mp hgc
@@ -113,9 +105,9 @@ theorem compactDualCutBoundary_faceArc_eq_iUnion_markedPoint
   obtain ⟨u, hvu, heu⟩ := compact_edge_other_vertex e.1 e.2.2.1 (hwe hvw)
   obtain ⟨z, hvz, hfz⟩ := compact_edge_other_vertex f.1 f.2.2.1 (hwf hvw)
   have hus : u ∈ a.1.1.1 :=
-    compact_subset_of_incident K e.2.1 a.1.1.2.1 hes (by rw [heu]; simp)
+    Section34Incident.subset e.2.1 a.1.1.2.1 hes (by rw [heu]; simp)
   have hzs : z ∈ a.1.1.1 :=
-    compact_subset_of_incident K f.2.1 a.1.1.2.1 hfs (by rw [hfz]; simp)
+    Section34Incident.subset f.2.1 a.1.1.2.1 hfs (by rw [hfz]; simp)
   have huz : u ≠ z := by
     intro h
     apply hef

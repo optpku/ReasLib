@@ -39,25 +39,6 @@ omit [IsManifold I ∞ M] in
         (chartTransitionAt (I := I) α β x
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) a)) i := rfl
 
-omit [Module.Finite ℝ E] in
-private lemma fderivWithin_range_I_eq_fderiv [I.Boundaryless]
-    (f : E → E) (y : E) :
-    fderivWithin ℝ f (Set.range I) y = fderiv ℝ f y := by
-  have h : (Set.range I : Set E) = Set.univ :=
-    ModelWithCorners.Boundaryless.range_eq_univ (I := I)
-  rw [h, fderivWithin_univ]
-
-omit [Module.Finite ℝ E] in
-lemma tangentCoordChange_eq_chartTransitionAt [I.Boundaryless]
-    (α β : M) (p : M) :
-    tangentCoordChange I α β p =
-      chartTransitionAt (I := I) α β (extChartAt I α p) := by
-  rw [tangentCoordChange_def]
-  rw [chartTransitionAt_def]
-  rw [chartTransitionMap_def]
-  exact fderivWithin_range_I_eq_fderiv (I := I)
-    (extChartAt I β ∘ (extChartAt I α).symm) (extChartAt I α p)
-
 theorem chartGramOnE_eq_sum_chartTransition [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α β : M) (x : E)
     (hx : x ∈ (extChartAt I α) ''

@@ -76,6 +76,7 @@ closedness requirements. -/
     (FiniteDimensional ℝ K ∧ (ri D ∩ (L '' qri C)).Nonempty) ∨
     (FiniteDimensional ℝ H ∧ FiniteDimensional ℝ K ∧ (ri D ∩ (L '' ri C)).Nonempty)
 
+omit hCompleteK in
 /-- A closed linear subspace contains the origin in its strong relative interior. -/
 private theorem zero_mem_strongRelativeInterior_of_closed_submodule (V : Submodule ℝ K)
     (hV_closed : IsClosed (V : Set K)) :
@@ -84,8 +85,9 @@ private theorem zero_mem_strongRelativeInterior_of_closed_submodule (V : Submodu
   refine Set.mem_strongRelativeInterior_iff.mpr ⟨Submodule.zero_mem V, ?_⟩
   rw [Set.singleton_zero, sub_zero]
   rw [Set.cone_def, ConvexCone.coe_hull_submodule V, Submodule.span_eq V]
-  simpa [hV_closed.submodule_topologicalClosure_eq]
+  simp [hV_closed.submodule_topologicalClosure_eq]
 
+omit hCompleteH hCompleteK in
 /-- If `C` and `D` are submodule carriers, the Minkowski difference `D - L '' C` is
 the carrier of the sum of `D` and the image submodule. -/
 private theorem sub_eq_sup_of_submodule_image {C : Set H} {D : Set K} {L : H →L[ℝ] K}
@@ -116,6 +118,7 @@ private theorem sub_eq_sup_of_submodule_image {C : Set H} {D : Set K} {L : H →
       exact ⟨-c, Submodule.neg_mem _ hc, rfl⟩
     · simpa [sub_eq_add_neg] using huv
 
+omit hCompleteK in
 /-- Subtracting the convex-cone hull of a convex set from a strictly positive convex cone
 gives a subset of the convex-cone hull of the original Minkowski difference. -/
 private theorem sub_cone_subset_cone_sub_of_isCone {A D : Set K} (hA_convex : Convex ℝ A)
@@ -141,6 +144,7 @@ private theorem sub_cone_subset_cone_sub_of_isCone {A D : Set K} (hA_convex : Co
     _ = (a * a⁻¹) • d - a • u := by rw [smul_smul]
     _ = d - a • u := by simp [ha.ne']
 
+omit hCompleteK in
 /-- If `D` is a strictly positive convex cone and `D - cone A` is a closed linear subspace,
 then the origin belongs to the strong relative interior of `D - A` for nonempty convex
 sets `A` and `D`. -/

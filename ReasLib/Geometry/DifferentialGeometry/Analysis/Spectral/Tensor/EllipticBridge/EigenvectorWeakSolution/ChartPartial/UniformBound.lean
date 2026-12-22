@@ -12,9 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.Pushforward
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -53,12 +51,6 @@ lemma eLpNorm_add_add_sub_le
       eLpNorm a 2 ν + eLpNorm b 2 ν + eLpNorm c 2 ν := by
   exact (eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)).trans
     (add_le_add (eLpNorm_add_le (by norm_num)) le_rfl)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma euclidPartial_contDiff_of_contDiff
-    {u : EuclN → ℝ} (hu : ContDiff ℝ ∞ u) (k : Fin (Module.finrank ℝ E)) :
-    ContDiff ℝ ∞ (euclidPartial (E := E) k u) := by
-  exact (hu.fderiv_right (m := (∞ : WithTop ℕ∞)) (by simp)).clm_apply contDiff_const
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma localizedTensorChartComponent_contDiff
@@ -149,7 +141,7 @@ theorem exists_const_sum_eLpNorm_localized_partial_le
       ENNReal.ofReal_le_ofReal (norm_covGrad_toCcTensor_le g r s i.1)
   have hx : B (fun i => ∑ k, eLpNorm (X k i) 2 μ) := by
     refine ENNReal.HasPolynomialBound.sum _ (fun k _ => ?_) (fun _ => le_rfl)
-    have hd := euclidPartial_contDiff_of_contDiff (E := E) (contDiff_chartPushedRaw χ.contMDiff hs) k
+    have hd := euclidPartial_contDiff (E := E) (contDiff_chartPushedRaw χ.contMDiff hs) k
     obtain ⟨C, hC, h⟩ := eLpNorm_chartWeight_mul_raw_le_uniform g r s α
       (isClosed_tsupport _).isCompact hs hd.continuous.continuousOn (fun y hy => by
         rw [euclidPartial_def, fderiv_of_notMem_tsupport ℝ

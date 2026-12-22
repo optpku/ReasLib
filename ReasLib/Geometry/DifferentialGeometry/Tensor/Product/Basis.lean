@@ -114,7 +114,7 @@ theorem contMDiff_tensorProductSection_iff_coord
     rw [show g = fun x => Bb.equivFun.symm (Bb.equivFun (g x)) from
         funext fun x => (Bb.equivFun.symm_apply_apply (g x)).symm]
     exact (Bb.equivFun.symm.toContinuousLinearEquiv.toContinuousLinearMap.contMDiffAt).comp x₀
-      (contMDiffAt_pi_space.mpr fun p => hcoord p x₀)
+      (contMDiffAt_pi_module_iff.mpr fun p => hcoord p x₀)
 
 end smooth
 

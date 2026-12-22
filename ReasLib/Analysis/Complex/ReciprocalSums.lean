@@ -70,7 +70,7 @@ theorem norm_mul_sumEraseProd_sub_le_of_centroid {n : ℕ} (hn : 2 ≤ n) {a x y
     rw [hz0, mul_zero, mul_zero, sub_zero, norm_zero, mul_zero, norm_mul]
     have h2 := Multiset.norm_sumEraseProd_le_one_of_prod_eq_zero z hz1 hz0
     simp only [zero_pow (by decide : 2 ≠ 0), sub_zero, mul_one]
-    exact (mul_le_one₀ hqpnorm (norm_nonneg _) h2).trans hratio
+    exact (mul_le_of_le_one_left (norm_nonneg _) hqpnorm).trans (h2.trans hratio)
   · -- the main case: every `zⱼ` is nonzero, so denominators may be cleared
     have hzne : ∀ w ∈ z, w ≠ 0 := by
       intro w hw hw0

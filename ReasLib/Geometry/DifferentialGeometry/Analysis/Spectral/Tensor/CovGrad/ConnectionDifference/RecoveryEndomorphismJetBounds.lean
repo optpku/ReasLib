@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.JetTower
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_add_le riemannianFiberNormSq_nonneg riemannianFiberNormSq_zero)
@@ -93,14 +94,6 @@ private lemma covGrad_sharpFlatEndoCc_self_eq_zero (g₀ : SmoothRiemannianMetri
     covGrad (I := I) (M := M) g₀ 1 1 (sharpFlatEndoCc (I := I) g₀ g₀) = 0 := by
   rw [covGrad_sharpFlatEndoCc_eq_terms (I := I) g₀ g₀]
   rw [flatTermCc_self_eq_zero, flatTermCc_self_eq_zero, add_zero]
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_zero_tensor (g₀ : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    iteratedCovGrad (I := I) g₀ r s m (0 : SmoothCcTensor g₀ r s) = 0 := by
-  induction m with
-  | zero => rw [iteratedCovGrad_zero]
-  | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -273,7 +266,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_omRecoverEndoCc_le
               (sharpFlatEndoCc (I := I) g₀ g₀)).toSection x) = 0 := by
           rw [← riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs (I := I) (M := M) g₀ 1 1 m
             (sharpFlatEndoCc (I := I) g₀ g₀) x]
-          rw [covGrad_sharpFlatEndoCc_self_eq_zero, iteratedCovGrad_zero_tensor]
+          rw [covGrad_sharpFlatEndoCc_self_eq_zero, Sobolev.iteratedCovGrad_zero_section]
           rw [show ((0 : SmoothCcTensor g₀ 1 (1 + 1 + m)).toSection x) =
               (0 : TensorRSSpace 1 (1 + 1 + m) I x) from by
             rw [SmoothCcTensor.toSection_zero]; rfl]

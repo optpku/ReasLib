@@ -7,7 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Pullback
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.FreeRepresentable
 import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
 
 /-!
@@ -29,34 +29,19 @@ namespace PresheafOfModules.MixedUniversePullback
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{max u v}}
 
-/-- The free module presheaf on the lifted presheaf represented by an object. -/
-def freeRepresentable (R : Cᵒᵖ ⥤ RingCat.{max u v}) (X : C) :
-    PresheafOfModules.{max u v} R :=
-  (free R).obj (uliftYoneda.{u}.obj X)
-
-/-- Morphisms from a free representable module presheaf correspond to sections. -/
-def freeHomEquiv {M : PresheafOfModules.{max u v} R} {X : C} :
-    (freeRepresentable R X ⟶ M) ≃ M.obj (op X) :=
-  PresheafOfModules.freeHomEquiv.trans uliftYonedaEquiv.{u}
-
-/-- Evaluation on the lifted identity generator commutes with postcomposition. -/
-theorem freeHomEquiv_comp {M N : PresheafOfModules.{max u v} R} {X : C}
-    (m : freeRepresentable R X ⟶ M) (φ : M ⟶ N) :
-    freeHomEquiv (m ≫ φ) = φ.app _ (freeHomEquiv m) := rfl
-
 set_option backward.defeqAttrib.useBackward true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The morphism corresponding to a section takes the lifted identity generator to it. -/
-theorem freeHomEquiv_symm_app (M : PresheafOfModules.{max u v} R) (X : C)
+theorem freeRepresentableEquiv_symm_app (M : PresheafOfModules.{max u v} R) (X : C)
     (x : M.obj (op X)) :
-    (freeHomEquiv.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
-  exact freeHomEquiv.apply_symm_apply x
+    (freeRepresentableEquiv.symm x).app (op X) (ModuleCat.freeMk (ULift.up (𝟙 X))) = x := by
+  exact freeRepresentableEquiv.apply_symm_apply x
 
 private abbrev generator {M : PresheafOfModules.{max u v} R} (m : M.Elements) :=
   freeRepresentable R m.1.unop
 
 private abbrev generatorMap {M : PresheafOfModules.{max u v} R} (m : M.Elements) :
-    generator m ⟶ M := freeHomEquiv.symm m.2
+    generator m ⟶ M := freeRepresentableEquiv.symm m.2
 
 private abbrev generators (M : PresheafOfModules.{max u v} R) :=
   ∐ (generator (M := M))
@@ -74,7 +59,7 @@ private lemma evaluationMap_generatorSection {M : PresheafOfModules.{max u v} R}
   have h := ConcreteCategory.congr_hom
     ((evaluation R m.1 ⋙ forget _).congr_map
       (Sigma.ι_comp_desc (generatorMap (M := M)) m)) (ModuleCat.freeMk (ULift.up (𝟙 _)))
-  exact h.trans (freeHomEquiv_symm_app M m.1.unop m.2)
+  exact h.trans (freeRepresentableEquiv_symm_app M m.1.unop m.2)
 
 private instance evaluationMap_epi (M : PresheafOfModules.{max u v} R) :
     Epi (evaluationMap M) :=
@@ -111,12 +96,12 @@ variable {D : Type u} [Category.{v} D] {F : C ⥤ D}
 private def freeCorepresentable (X : C) :
     (pushforward φ ⋙ coyoneda.obj (op (freeRepresentable S X))).CorepresentableBy
       (freeRepresentable R (F.obj X)) where
-  homEquiv {M} := freeHomEquiv.trans
-    (freeHomEquiv (M := (pushforward φ).obj M)).symm
-  homEquiv_comp {M N} g f := freeHomEquiv.injective (by
+  homEquiv {M} := freeRepresentableEquiv.trans
+    (freeRepresentableEquiv (M := (pushforward φ).obj M)).symm
+  homEquiv_comp {M N} g f := freeRepresentableEquiv.injective (by
     dsimp
-    erw [Equiv.apply_symm_apply, freeHomEquiv_comp]
-    conv_rhs => erw [freeHomEquiv_comp]
+    erw [Equiv.apply_symm_apply, freeRepresentableEquiv_comp]
+    conv_rhs => erw [freeRepresentableEquiv_comp]
     erw [Equiv.apply_symm_apply]
     rfl)
 

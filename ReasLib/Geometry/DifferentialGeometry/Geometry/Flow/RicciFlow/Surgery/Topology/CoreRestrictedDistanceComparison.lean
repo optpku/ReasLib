@@ -147,7 +147,7 @@ theorem localRegionLengthComparison_of_regionEDistComparison
   obtain ⟨U, hU, hUsub, hU'⟩ := hlocal c s hs x hx
   refine ⟨U, hU, hUsub, ?_⟩
   intro a b γ hab hγ hγU hlen
-  refine riemannianCurveLength_comp_le_of_mapsTo
+  refine Geometry.riemannianCurveVariation_comp_le_of_mapsTo
     (((H.event i).incoming.flow.base.metric s).restrictOpen (regionOfComponent G c))
     ((H.stage i.succ).componentMetric (H.event i).outputMetric c)
     (fun u : ↥(regionOfComponent G c) => (Kc c).canonicalWholeParentMap ⟨u.1, u.2.1⟩)
@@ -218,7 +218,7 @@ theorem rfs_child_comparison_metric_of_regionLengthComparison
       intro a b γ hab hγ hγU hlen
       have hconst' : ∀ t ∈ Icc a b, (F ∘ γ) t = F z := fun t ht =>
         hconst ⟨(γ t).1, (γ t).2.1⟩ (hγU ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const (g := hc)
         (γ := F ∘ γ) (a := a) (b := b) (q := F z) hconst'
       rw [hzero]
       exact bot_le

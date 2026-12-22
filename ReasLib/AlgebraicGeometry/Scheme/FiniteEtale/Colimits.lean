@@ -48,9 +48,9 @@ variable {ι : Type u} [Finite ι] (Y : ι → FiniteEtale X)
 /-- The finite disjoint union, with its actual structural morphism. -/
 def coproduct : FiniteEtale X :=
   MorphismProperty.Over.mk _ (Sigma.desc (fun i ↦ (Y i).hom))
-    ⟨finite_sigma_desc _ (fun i ↦ (Y i).prop.1),
+    ⟨finite_sigma_desc _ (hf := fun i ↦ (Y i).prop.1),
       (by
-        letI : IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
+        let : IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
           @HasRingHomProperty.instIsZariskiLocalAtSource
             (@AlgebraicGeometry.Etale.{u}) (@RingHom.Etale)
             AlgebraicGeometry.Etale.instHasRingHomPropertyEtale

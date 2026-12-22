@@ -9,7 +9,7 @@ module
 
 public import Mathlib.Analysis.Convex.Caratheodory
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -99,7 +99,7 @@ private lemma reindex_convex_weights_to_fin {n : Nat} {S : Set (Fin n → Real)}
     (hzS : Set.range z ⊆ S) (hw_pos : ∀ i, 0 < w i) (hw_sum : ∑ i, w i = 1)
     (hw_x : ∑ i, w i • z i = x) :
     ∃ (x' : Fin (Fintype.card ι) → Fin n → Real) (w' : Fin (Fintype.card ι) → Real),
-      (∀ i, x' i ∈ S) ∧ w' ∈ stdSimplex ℝ (Fin (Fintype.card ι)) ∧
+      (∀ i, x' i ∈ S) ∧ w' ∈ standardSimplex ℝ (Fin (Fintype.card ι)) ∧
         x = ∑ j, w' j • x' j := by
   classical
   let m := Fintype.card ι
@@ -128,7 +128,7 @@ theorem caratheodory {n : Nat} {S : Set (Fin n → Real)} {x : Fin n → Real} :
     x ∈ convexHull ℝ S →
       ∃ m : Nat, m ≤ n + 1 ∧
         ∃ (x' : Fin m → Fin n → Real) (w : Fin m → Real),
-          (∀ i, x' i ∈ S) ∧ w ∈ stdSimplex ℝ (Fin m) ∧ x = ∑ i, w i • x' i := by
+          (∀ i, x' i ∈ S) ∧ w ∈ standardSimplex ℝ (Fin m) ∧ x = ∑ i, w i • x' i := by
   intro hx
   classical
   obtain ⟨ι, _inst, z, w, hzS, hz_aff, hw_pos, hw_sum, hw_x⟩ :=
@@ -154,7 +154,7 @@ lemma exists_affineIndependent_combination_of_mem_range
     ∃ m : Nat, m ≤ Module.finrank ℝ V + 1 ∧
       ∃ (idx' : Fin m → I) (p' : Fin m → V) (w : Fin m → Real),
         Function.Injective idx' ∧ (∀ j, p' j ∈ Cᵢ (idx' j)) ∧
-          AffineIndependent ℝ p' ∧ w ∈ stdSimplex ℝ (Fin m) ∧ x = ∑ j, w j • p' j := by
+          AffineIndependent ℝ p' ∧ w ∈ standardSimplex ℝ (Fin m) ∧ x = ∑ j, w j • p' j := by
   classical
   obtain ⟨ι, _inst, z, w, hz_range, hz_aff, hw_pos, hw_sum, hw_x⟩ :=
     eq_pos_convex_span_of_mem_convexHull hx
@@ -195,7 +195,7 @@ lemma exists_affineIndependent_combination_of_mem_range
     simpa [p', idx', idx0, hjOf] using this
   have h_aff' : AffineIndependent ℝ p' := by
     simpa [p'] using! (AffineIndependent.comp_embedding (f := e.symm.toEmbedding) hz_aff)
-  have hw' : w' ∈ stdSimplex ℝ (Fin m) := by
+  have hw' : w' ∈ standardSimplex ℝ (Fin m) := by
     refine ⟨?_, ?_⟩
     · intro j
       exact le_of_lt (hw_pos (e.symm j))
@@ -227,7 +227,7 @@ theorem exists_affineIndependent_combination_of_mem_iUnion
       ∃ m : Nat, m ≤ Module.finrank ℝ V + 1 ∧
         ∃ (idx : Fin m → I) (p : Fin m → V) (w : Fin m → Real),
           Function.Injective idx ∧ (∀ j, p j ∈ Cᵢ (idx j)) ∧
-            AffineIndependent ℝ p ∧ w ∈ stdSimplex ℝ (Fin m) ∧ x = ∑ j, w j • p j := by
+            AffineIndependent ℝ p ∧ w ∈ standardSimplex ℝ (Fin m) ∧ x = ∑ j, w j • p j := by
   intro hx
   obtain ⟨k, idx, p, w, hidx, hp, hw, hx_eq⟩ :=
     ReasLib.Analysis.Convex.exists_injective_combination_of_mem_convexHull_iUnion
@@ -241,11 +241,11 @@ affinely independent points selected from the original family. The new weights p
 the barycenter and do not increase the real linear objective determined by `a`. -/
 lemma exists_affineIndependent_combination_obj_le {n k : Nat}
     {p : Fin k → Fin n → Real} {w : Fin k → Real} {x : Fin n → Real} {a : Fin k → Real}
-    (hw : w ∈ stdSimplex ℝ (Fin k)) (hwnz : ∀ i, w i ≠ 0)
+    (hw : w ∈ standardSimplex ℝ (Fin k)) (hwnz : ∀ i, w i ≠ 0)
     (hx : x = ∑ i, w i • p i) :
     ∃ m : Nat, m ≤ n + 1 ∧
       ∃ (e : Fin m ↪ Fin k) (w' : Fin m → Real),
-        w' ∈ stdSimplex ℝ (Fin m) ∧
+        w' ∈ standardSimplex ℝ (Fin m) ∧
           (∀ j, w' j ≠ 0) ∧
           x = ∑ j, w' j • p (e j) ∧
           AffineIndependent ℝ (fun j => p (e j)) ∧
@@ -253,10 +253,10 @@ lemma exists_affineIndependent_combination_obj_le {n k : Nat}
   classical
   let P : Nat → Prop := fun k =>
     ∀ {p : Fin k → Fin n → Real} {w : Fin k → Real} {x : Fin n → Real} {a : Fin k → Real},
-      w ∈ stdSimplex ℝ (Fin k) → (∀ i, w i ≠ 0) → x = ∑ i, w i • p i →
+      w ∈ standardSimplex ℝ (Fin k) → (∀ i, w i ≠ 0) → x = ∑ i, w i • p i →
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (e : Fin m ↪ Fin k) (w' : Fin m → Real),
-            w' ∈ stdSimplex ℝ (Fin m) ∧
+            w' ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w' j ≠ 0) ∧
               x = ∑ j, w' j • p (e j) ∧
               AffineIndependent ℝ (fun j => p (e j)) ∧
@@ -280,7 +280,7 @@ lemma exists_affineIndependent_combination_obj_le {n k : Nat}
           rcases hw with ⟨_, hsum⟩
           simp at hsum
       | succ m =>
-          have hw' : w ∈ stdSimplex ℝ (Fin (m + 1)) := by simpa using hw
+          have hw' : w ∈ standardSimplex ℝ (Fin (m + 1)) := by simpa using hw
           have hx' : x = ∑ i, w i • p i := hx
           have hdep : ¬ AffineIndependent ℝ p := hAff
           rcases
@@ -314,10 +314,10 @@ lemma exists_affineIndependent_combination_obj_le {n k : Nat}
 indices and choose simplex weights with the same barycenter and no greater weighted cost. -/
 lemma exists_shorter_convexCombination_obj_le {n k : Nat}
     {p : Fin k → Fin n → Real} {w : Fin k → Real} {x : Fin n → Real} {a : Fin k → Real}
-    (hw : w ∈ stdSimplex ℝ (Fin k)) (hx : x = (∑ i, w i • p i)) :
+    (hw : w ∈ standardSimplex ℝ (Fin k)) (hx : x = (∑ i, w i • p i)) :
     ∃ m : Nat, m ≤ n + 1 ∧
       ∃ (e : Fin m ↪ Fin k) (w' : Fin m → Real),
-        w' ∈ stdSimplex ℝ (Fin m) ∧
+        w' ∈ standardSimplex ℝ (Fin m) ∧
           x = (∑ j, w' j • p (e j)) ∧
           (∑ j, w' j * a (e j) ≤ ∑ i, w i * a i) := by
   classical

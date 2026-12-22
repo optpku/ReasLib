@@ -200,7 +200,7 @@ theorem IsDrawing.exists_square_at [G.Finite] (h : IsDrawing G drawing) {v : Pla
   -- The other vertices.
   obtain ⟨r₁, hr₁, hvert⟩ :
       ∃ r > 0, ∀ w ∈ V(G), w ≠ v → w ∉ Plane.closedSquare v r := by
-    refine exists_pos_forall_of_finite (Graph.finite_vertexSet (G := G))
+    refine exists_pos_forall_of_finite (Graph.Finite.finite_vertexSet (G := G))
       (P := fun w r => w ≠ v → w ∉ Plane.closedSquare v r) ?_ ?_
     · exact fun w δ ε _ hδε hP hne hmem =>
         hP hne (Plane.closedSquare_mono_center v hδε hmem)
@@ -216,7 +216,7 @@ theorem IsDrawing.exists_square_at [G.Finite] (h : IsDrawing G drawing) {v : Pla
   obtain ⟨r₂, hr₂, hedge⟩ :
       ∃ r > 0, ∀ e ∈ E(G), ¬ G.Inc e v →
         Disjoint (Plane.closedSquare v r) (edgeArc drawing e) := by
-    refine exists_pos_forall_of_finite (Graph.finite_edgeSet (G := G))
+    refine exists_pos_forall_of_finite (Graph.Finite.finite_edgeSet (G := G))
       (P := fun e r => ¬ G.Inc e v → Disjoint (Plane.closedSquare v r) (edgeArc drawing e))
       ?_ ?_
     · exact fun e δ ε _ hδε hP hinc =>
@@ -259,7 +259,7 @@ theorem IsDrawing.exists_vertexSquares [G.Finite] (h : IsDrawing G drawing) :
         (∀ w ∈ V(G), w ≠ v → w ∉ Plane.closedSquare v r) ∧
         ∀ e ∈ E(G), ¬ G.Inc e v →
           Disjoint (Plane.closedSquare v r) (edgeArc drawing e) := by
-    refine exists_pos_forall_of_finite (Graph.finite_vertexSet (G := G))
+    refine exists_pos_forall_of_finite (Graph.Finite.finite_vertexSet (G := G))
       (P := fun v r => (∀ w ∈ V(G), w ≠ v → w ∉ Plane.closedSquare v r) ∧
         ∀ e ∈ E(G), ¬ G.Inc e v →
           Disjoint (Plane.closedSquare v r) (edgeArc drawing e)) ?_ ?_
@@ -339,7 +339,7 @@ theorem IsDrawing.exists_core (h : IsDrawing G drawing) {e : β} {v w : Plane} {
     rw [hf1]; exact Plane.mem_closedSquare_self w hr.le
   -- The last exit from the square at `v` …
   obtain ⟨a, haI, -, haD, hafter⟩ :=
-    exists_last_mem hcont (Plane.isClosed_closedSquare v r) zero_mem_I hv0
+    exists_last_mem hcont (Plane.isClosed_closedSquare v r) unitInterval.zero_mem hv0
   have hsub : Icc a 1 ⊆ I := fun t ht => ⟨le_trans haI.1 ht.1, ht.2⟩
   -- … and the first entry into the square at `w` after it.
   obtain ⟨b, hbmem, -, hbD, hbefore⟩ :=
@@ -354,8 +354,8 @@ theorem IsDrawing.exists_core (h : IsDrawing G drawing) {e : β} {v w : Plane} {
   -- The core does not reach back to `v`: just after `0` the arc is still inside the square.
   have hpv : f a ≠ v := by
     intro hEq
-    have ha0 : a = 0 := hinj haI zero_mem_I (by rw [hEq, hf0])
-    obtain ⟨δ, hδ, hclose⟩ := Metric.continuousWithinAt_iff.mp (hcont 0 zero_mem_I) r hr
+    have ha0 : a = 0 := hinj haI unitInterval.zero_mem (by rw [hEq, hf0])
+    obtain ⟨δ, hδ, hclose⟩ := Metric.continuousWithinAt_iff.mp (hcont 0 unitInterval.zero_mem) r hr
     have ht0 : 0 < min (δ / 2) 1 := lt_min (by linarith) one_pos
     have htI : min (δ / 2) 1 ∈ I := ⟨ht0.le, min_le_right _ _⟩
     have hdist : dist (min (δ / 2) 1) 0 < δ := by
@@ -367,9 +367,9 @@ theorem IsDrawing.exists_core (h : IsDrawing G drawing) {e : β} {v w : Plane} {
   -- Symmetrically, the core does not reach forward to `w`.
   have hqw : f b ≠ w := by
     intro hEq
-    have hb1 : b = 1 := hinj hbI one_mem_I (by rw [hEq, hf1])
+    have hb1 : b = 1 := hinj hbI unitInterval.one_mem (by rw [hEq, hf1])
     have halt1 : a < 1 := by rw [← hb1]; exact lt_of_le_of_ne hbmem.1 hne
-    obtain ⟨δ, hδ, hclose⟩ := Metric.continuousWithinAt_iff.mp (hcont 1 one_mem_I) r hr
+    obtain ⟨δ, hδ, hclose⟩ := Metric.continuousWithinAt_iff.mp (hcont 1 unitInterval.one_mem) r hr
     have hmax1 : max (1 - δ / 2) ((a + 1) / 2) < 1 := max_lt (by linarith) (by linarith)
     have hmaxa : a ≤ max (1 - δ / 2) ((a + 1) / 2) :=
       le_trans (by linarith) (le_max_right _ _)

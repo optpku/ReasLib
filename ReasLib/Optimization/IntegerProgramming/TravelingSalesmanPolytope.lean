@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Analysis.Convex.BinaryWeights
 public import ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
+import all ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
 public import ReasLib.Combinatorics.SimpleGraph.IncidentFinset
 public import ReasLib.Optimization.IntegerProgramming.HamiltonianPathPolytope
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -240,16 +241,9 @@ private theorem oldEdgeEmb_not_isDiag {m : ℕ} (e : complete_graph_edges m) :
 private def oldEdgeEmb {m : ℕ} (e : complete_graph_edges m) : complete_graph_edges (m + 1) :=
   ⟨Sym2.map Fin.castSucc (e : Sym2 (Fin m)), oldEdgeEmb_not_isDiag e⟩
 
-/-- The star edge joining an old vertex to the new last vertex. -/
-private theorem newVertexEdge_not_isDiag {m : ℕ} (i : Fin m) :
-    ¬ (s(Fin.castSucc i, Fin.last m) : Sym2 (Fin (m + 1))).IsDiag := by
-  -- The embedded old vertex is never equal to the new last vertex.
-  rw [Sym2.mk_isDiag_iff]
-  exact Fin.castSucc_ne_last i
-
 /-- The edge joining `i` to the new last vertex in `K_{m+1}`. -/
 private def newVertexEdge {m : ℕ} (i : Fin m) : complete_graph_edges (m + 1) :=
-  ⟨s(Fin.castSucc i, Fin.last m), newVertexEdge_not_isDiag i⟩
+  ⟨s(Fin.castSucc i, Fin.last m), CompleteGraphEdge.toLast_not_isDiag m i⟩
 
 /-- The old-edge embedding is injective. -/
 private theorem oldEdgeEmb_injective {m : ℕ} :
@@ -320,16 +314,9 @@ private theorem mem_travelingSalesmanDegreeConstraintSet_iff_degreeMap
     simpa [travelingSalesmanDegreeMap_apply, completeGraphIncidentEdgeFinset_eq] using
       congrArg (fun f : Fin n → ℝ ↦ f i) hx
 
-/-- The edge coordinate on two distinct vertices. -/
-private theorem edgeBetween_not_isDiag {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
-    ¬ (s(i, j) : Sym2 (Fin n)).IsDiag := by
-  -- Distinct endpoints define a genuine complete-graph edge.
-  rw [Sym2.mk_isDiag_iff]
-  exact hij
-
 /-- The complete-graph edge on two distinct vertices. -/
 private def edgeBetween {n : ℕ} (i j : Fin n) (hij : i ≠ j) : complete_graph_edges n :=
-  ⟨s(i, j), edgeBetween_not_isDiag hij⟩
+  ⟨s(i, j), Sym2.mk_not_isDiag_of_ne hij⟩
 
 /-- The concrete edge `{i,j}` is incident to `v` exactly when `v` is one
 of its endpoints. -/
@@ -1416,9 +1403,8 @@ private theorem hamiltonianTourIncidenceVector_incidentSum
               exact hends (hclosing_incident.mp hmem)
             norm_num [hends, hmem]
 
-/-- Every Hamiltonian-tour incidence vector satisfies the degree
-constraints. -/
-private theorem hamiltonianTourIncidenceVector_mem_degreeConstraintSet
+/-- For `n ≥ 3`, a Hamiltonian tour has incident-edge sum two at every vertex. -/
+theorem TravelingSalesmanPolytope.hamiltonianTourIncidenceVector_mem_degreeConstraintSet
     {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin n)) :
     hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n := by
   -- Package the local incident-sum computation into the public degree-slice membership condition.
@@ -1457,11 +1443,12 @@ private theorem travelingSalesmanPolytope_subset_degreeConstraintSet
   rw [travelingSalesmanPolytope_eq_convexHull]
   refine convexHull_min ?_ ?_
   · rintro _ ⟨σ, rfl⟩
-    exact hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
+    exact TravelingSalesmanPolytope.hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn σ
   · have hbase :
           hamiltonian_tour_incidence_vector (Equiv.refl (Fin n)) ∈
             travelingSalesmanDegreeConstraintSet n := by
-            exact hamiltonianTourIncidenceVector_mem_degreeConstraintSet hn (Equiv.refl (Fin n))
+            exact TravelingSalesmanPolytope.hamiltonianTourIncidenceVector_mem_degreeConstraintSet
+              hn (Equiv.refl (Fin n))
     have hconv :
         Convex ℝ (travelingSalesmanDegreeConstraintSet n) := by
         rw [travelingSalesmanDegreeConstraintSet_eq_affineTranslate (n := n) hbase]

@@ -19,50 +19,6 @@ noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry
-namespace PDE
-namespace RicciFlow
-
-
-
-universe u uE uH
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-variable [FiniteDimensional Real E] [CompleteSpace E]
-variable [NeZero (Module.finrank Real E)]
-variable {H : Type uH} [TopologicalSpace H]
-variable {I : ModelWithCorners Real E H}
-variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-variable [BoundarylessManifold I M]
-variable [IsManifold I 1 M]
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-theorem isSolutionOn_of_regularity
-    {D : RealTimeInterval}
-    (g : Real -> SmoothRiemannianMetric I M)
-    (hsmooth : MetricFamilySmoothOn (I := I) (M := M) D
-      ({ base := { metric := g } } : SolutionOn (I := I) (M := M) D).family.metric)
-    (hpde : ∀ t ∈ D.regular, ∀ (x : M) (v w : TangentSpace I x),
-      HasDerivAt (fun s : Real => (g s).inner x v w)
-        ((-2 : Real) * ricciTensor (I := I) (g t) x v w) t)
-    (hscalarCont : ContinuousOn
-      (fun q : Real × M => metricScalarAt (I := I) (g q.1) q.2)
-      (D.carrier ×ˢ (Set.univ : Set M)))
-    (hscalarTime : ∀ t ∈ D.carrier, ∀ x : M,
-      DifferentiableWithinAt Real (fun s : Real => metricScalarAt (I := I) (g s) x)
-        D.carrier t)
-    (hricciCont : tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
-      (fun t x => metricRicciAt (I := I) (g t) x))
-    (hrm04Cont : tensor0SFamilyContinuousOnSet (I := I) (M := M) 4 D.carrier
-      (fun t x => metricRm04At (I := I) (g t) x)) :
-    IsSolutionOn (I := I)
-      ({ base := { metric := g } } : SolutionOn (I := I) (M := M) D) :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_reg g hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
-
-end RicciFlow
-end PDE
-
 namespace CheegerGromovCompactness
 
 universe u uE uH

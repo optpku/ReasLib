@@ -114,7 +114,7 @@ theorem exists_comparable_spatial_neck_centers_of_noncompact_ancient_oriented_po
   have href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric Phi i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric Phi i
   obtain ⟨r, hr, hcapture⟩ := Phi.exists_eventually_image_compact_subset_ball
     C href hcomplete (K := {p}) isCompact_singleton
   let q := metricScalarAt (F.S.base.metric 0) p

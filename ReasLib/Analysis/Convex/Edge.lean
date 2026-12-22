@@ -55,10 +55,6 @@ def IsEdgeOf.of_convex_isExtreme {P F : Set E}
     (hdim : Module.finrank ℝ (affineSpan ℝ F).direction = 1) : IsEdgeOf P F :=
   ⟨hconvex, hextreme, hdim⟩
 
-/-- An edge is, in particular, an extreme subset. -/
-theorem IsEdgeOf.toIsExtreme {P F : Set E} (h : IsEdgeOf P F) : IsExtreme ℝ P F :=
-  h.isExtreme
-
 /-- An edge is a convex extreme subset whose affine-span direction has dimension one. -/
 theorem isEdgeOf_iff (P F : Set E) :
     IsEdgeOf P F ↔ Convex ℝ F ∧ IsExtreme ℝ P F ∧

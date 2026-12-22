@@ -56,7 +56,7 @@ time is at most `t`. If infinitely many levels have been reached, the path takes
 value `⊤`. -/
 @[expose] def pureBirthPath (T : ℕ → Ω → ℝ) (t : NNReal) : Ω → WithTop ℕ :=
   fun ω ↦
-    sSup {m | ∃ n : ℕ, m = (n + 1 : WithTop ℕ) ∧ arrivalTime T n ω ≤ (t : ℝ)}
+    sSup {m | ∃ n : ℕ, m = (n + 1 : WithTop ℕ) ∧ partialSum T n ω ≤ (t : ℝ)}
 
 /-- The total waiting time is the `ℝ≥0∞` sum of the interarrival times mapped by `ENNReal.ofReal`. -/
 @[expose] def pureBirthTotalTime (T : ℕ → Ω → ℝ) : Ω → ℝ≥0∞ :=
@@ -87,15 +87,15 @@ lemma integral_interarrival_sqRate
 of rates `(n + 1)^2`. -/
 lemma integrable_arrivalTime_sqRate
     (hT_law : ∀ n : ℕ, HasLaw (T n) (expMeasure ((n + 1 : ℝ) ^ 2)) P) :
-    ∀ n : ℕ, Integrable (arrivalTime T n) P
+    ∀ n : ℕ, Integrable (partialSum T n) P
   | 0 => by
       -- Proof comment: the zeroth arrival time is the constant zero function.
-      rw [arrivalTime_zero]
+      rw [partialSum_zero]
       exact integrable_zero Ω ℝ P
   | n + 1 => by
       -- Proof comment: split the next arrival time into the previous partial sum and the next
       -- waiting time.
-      simpa [arrivalTime_succ] using
+      simpa [partialSum_succ] using
         (integrable_arrivalTime_sqRate hT_law n).add
           (ProbabilityTheory.HasLaw.integrable_of_expMeasure (hT_law n))
 
@@ -103,18 +103,18 @@ lemma integrable_arrivalTime_sqRate
 level `n + 1` is the sum of the first `n` reciprocal squares. -/
 lemma integral_arrivalTime_sqRate
     (hT_law : ∀ n : ℕ, HasLaw (T n) (expMeasure ((n + 1 : ℝ) ^ 2)) P) :
-    ∀ n : ℕ, P[arrivalTime T n] =
+    ∀ n : ℕ, P[partialSum T n] =
       ∑ k ∈ Finset.range n, 1 / (((k + 1 : ℕ) : ℝ) ^ 2)
   | 0 => by
       -- Proof comment: the zeroth arrival time is the empty partial sum.
-      simp [arrivalTime]
+      simp [partialSum]
   | n + 1 => by
       -- Proof comment: use the additive recursion for arrival times and insert the explicit mean
       -- of the `(n + 1)`st exponential waiting time.
       calc
-        P[arrivalTime T (n + 1)]
-          = P[arrivalTime T n] + P[T n] := by
-              simpa [arrivalTime_succ] using
+        P[partialSum T (n + 1)]
+          = P[partialSum T n] + P[T n] := by
+              simpa [partialSum_succ] using
                 integral_add
                   (integrable_arrivalTime_sqRate (P := P) (T := T) hT_law n)
                   (ProbabilityTheory.HasLaw.integrable_of_expMeasure (hT_law n))
@@ -129,11 +129,11 @@ omit [MeasurableSpace Ω] [IsProbabilityMeasure P] in
 time equals the corresponding partial sum of the total waiting time. -/
 lemma ofReal_arrivalTime_eq_sum
     {ω : Ω} (hω_nonneg : ∀ n : ℕ, 0 ≤ T n ω) (n : ℕ) :
-    ENNReal.ofReal (arrivalTime T n ω) =
+    ENNReal.ofReal (partialSum T n ω) =
       ∑ i ∈ Finset.range n, ENNReal.ofReal (T i ω) := by
-  -- Proof comment: `arrivalTime` is already the finite partial sum, so `ofReal` distributes over
+  -- Proof comment: `partialSum` is already the finite partial sum, so `ofReal` distributes over
   -- the sum once the pathwise nonnegativity is available.
-  simpa [arrivalTime] using
+  simpa [partialSum] using
     (ENNReal.ofReal_sum_of_nonneg (s := Finset.range n) (f := fun i ↦ T i ω)
       (fun i _ ↦ hω_nonneg i))
 
@@ -142,7 +142,7 @@ omit [MeasurableSpace Ω] [IsProbabilityMeasure P] in
 of the finite arrival times mapped into `ℝ≥0∞`. -/
 lemma pureBirthTotalTime_eq_iSup_arrivalTime
     {ω : Ω} (hω_nonneg : ∀ n : ℕ, 0 ≤ T n ω) :
-    pureBirthTotalTime T ω = ⨆ n : ℕ, ENNReal.ofReal (arrivalTime T n ω) := by
+    pureBirthTotalTime T ω = ⨆ n : ℕ, ENNReal.ofReal (partialSum T n ω) := by
   -- Proof comment: rewrite the infinite `ℝ≥0∞` series as the supremum of its finite partial
   -- sums, then identify each partial sum with the corresponding arrival time.
   rw [pureBirthTotalTime, ENNReal.tsum_eq_iSup_nat]
@@ -186,10 +186,10 @@ omit [MeasurableSpace Ω] [IsProbabilityMeasure P] in
 `⊤` at time `t`. -/
 lemma pureBirthPath_eq_top_of_arrivalTime_le
     {t : NNReal} {ω : Ω}
-    (harr : ∀ n : ℕ, arrivalTime T n ω ≤ (t : ℝ)) :
+    (harr : ∀ n : ℕ, partialSum T n ω ≤ (t : ℝ)) :
     pureBirthPath T t ω = ⊤ := by
   let S : Set (WithTop ℕ) :=
-    {m | ∃ n : ℕ, m = (n + 1 : WithTop ℕ) ∧ arrivalTime T n ω ≤ (t : ℝ)}
+    {m | ∃ n : ℕ, m = (n + 1 : WithTop ℕ) ∧ partialSum T n ω ≤ (t : ℝ)}
   have hmem : ∀ n : ℕ, ((n + 1 : ℕ) : WithTop ℕ) ∈ S := by
     intro n
     exact ⟨n, rfl, harr n⟩
@@ -218,11 +218,11 @@ lemma pureBirthPath_eq_top_of_totalTime_lt_top
       (t := ⟨(pureBirthTotalTime T ω).toReal, ENNReal.toReal_nonneg⟩) ?_
   intro n
   have hle_enn :
-      ENNReal.ofReal (arrivalTime T n ω) ≤ pureBirthTotalTime T ω := by
+      ENNReal.ofReal (partialSum T n ω) ≤ pureBirthTotalTime T ω := by
     -- Proof comment: every finite arrival time is one term of the supremum describing the total
     -- waiting time.
     rw [pureBirthTotalTime_eq_iSup_arrivalTime (T := T) hω_nonneg]
-    exact le_iSup (fun m : ℕ ↦ ENNReal.ofReal (arrivalTime T m ω)) n
+    exact le_iSup (fun m : ℕ ↦ ENNReal.ofReal (partialSum T m ω)) n
   -- Proof comment: the finite `ℝ≥0∞` total time can be transported back to a real bound via
   -- `toReal`.
   exact (ENNReal.ofReal_le_iff_le_toReal hω_fin.ne).1 hle_enn
@@ -251,7 +251,7 @@ of level `n + 1` has mean `∑_{k=1}^n 1 / k^2`, and the pure-birth path almost 
 reaches the cemetery state at a finite time. -/
 theorem pureBirth_sqRate_mean_and_explosion
     (hT_law : ∀ n : ℕ, HasLaw (T n) (expMeasure ((n + 1 : ℝ) ^ 2)) P) :
-    (∀ n : ℕ, P[arrivalTime T n] =
+    (∀ n : ℕ, P[partialSum T n] =
       ∑ k ∈ Finset.range n, 1 / (((k + 1 : ℕ) : ℝ) ^ 2)) ∧
     ∀ᵐ ω ∂P, ∃ t : NNReal, pureBirthPath T t ω = ⊤ := by
   -- Proof comment: the first component is the arrival-time expectation recursion, and the second

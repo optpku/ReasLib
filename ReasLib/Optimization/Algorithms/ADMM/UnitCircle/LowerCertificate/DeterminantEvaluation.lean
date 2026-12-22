@@ -83,7 +83,7 @@ theorem startDeterminantExpression_re {z : ℂ} (hz : ‖z‖ = 1) :
       (evaluateLaurent Division.startCrossQuotient z)
   rw [hc]
   simp only [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.ratCast_re, Complex.ratCast_im, sub_zero, mul_zero, zero_mul, zero_sub]
+    Complex.ratCast_re, Complex.ratCast_im, sub_zero, mul_zero]
 
 /-- On the unit circle, the real part of the lower endpoint shifted determinant is
 the product of the shifted real diagonal evaluations minus the squared modulus
@@ -102,7 +102,7 @@ theorem lowerDeterminantExpression_re {z : ℂ} (hz : ‖z‖ = 1) :
       (evaluateLaurent Division.lowerCrossQuotient z)
   rw [hc]
   simp only [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-    Complex.ratCast_re, Complex.ratCast_im, sub_zero, mul_zero, zero_mul, zero_sub]
+    Complex.ratCast_re, Complex.ratCast_im, sub_zero, mul_zero]
 
 /-- On the unit circle, the shifted starting supply determinant is the starting
 quotient determinant times the square of the squared delay modulus. The identity

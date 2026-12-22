@@ -20,11 +20,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance tailSpeedTopology : TopologicalSpace F.M := F.topology
-local instance tailSpeedCharted : ChartedSpace H F.M := F.charted
-local instance tailSpeedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance tailSpeedT2 : T2Space F.M := F.t2
-local instance tailSpeedSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem lRegularizedSpeedSq_le_six_action_div_on_tail_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

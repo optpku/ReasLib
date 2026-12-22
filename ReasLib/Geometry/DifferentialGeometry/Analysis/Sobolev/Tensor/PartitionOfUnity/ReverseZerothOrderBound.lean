@@ -14,9 +14,7 @@ open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise tensorInnerPointwise_nonneg)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators NNReal
@@ -197,7 +195,7 @@ private lemma support_sqrt_pou_eq
     exact hb (le_antisymm hle hρ_nn)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma tsupport_tensorChartComponentSqrtPou_subset
+protected lemma Internal.tsupport_tensorChartComponentSqrtPou_subset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -217,7 +215,7 @@ private lemma tsupport_tensorChartComponentSqrtPou_subset
   rw [support_sqrt_pou_eq (I := I) (M := M) α]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma continuous_tensorChartComponentSqrtPou
+protected lemma Internal.continuous_tensorChartComponentSqrtPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -243,7 +241,7 @@ private lemma continuous_tensorChartComponentSqrtPou
   · have hsupp_sub :
         tsupport (tensorChartComponentSqrtPou (I := I) (M := M)
             g r s S α Idx Jdx) ⊆ (chartAt H α).source :=
-      (tsupport_tensorChartComponentSqrtPou_subset (I := I) (M := M)
+      (Internal.tsupport_tensorChartComponentSqrtPou_subset (I := I) (M := M)
         g r s S α Idx Jdx).trans
         (chartAtlasPOU_isSubordinate I M α)
     have hx_notin : x ∉ tsupport (tensorChartComponentSqrtPou (I := I) (M := M)
@@ -270,9 +268,8 @@ private lemma measurable_tensorChartComponentSqrtPou
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     Measurable
       (tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx) :=
-  (continuous_tensorChartComponentSqrtPou (I := I) (M := M)
+  (Internal.continuous_tensorChartComponentSqrtPou (I := I) (M := M)
     g r s S α Idx Jdx).measurable
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sq_eLpNorm_tensorChartComponentSqrtPou_le_const_mul_tensorL2Inner
@@ -392,7 +389,7 @@ theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
   exact h_eLpNorm_le
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private lemma hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
+protected lemma Internal.hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -494,7 +491,7 @@ private lemma eLpNorm_chartPushedRaw_sqrtPou_le_uniform
   have hw_meas : Measurable w :=
     measurable_tensorChartComponentSqrtPou (I := I) (M := M) g r s S α Idx Jdx
   have hw_support : tsupport w ⊆ Kα :=
-    tsupport_tensorChartComponentSqrtPou_subset (I := I) (M := M)
+    Internal.tsupport_tensorChartComponentSqrtPou_subset (I := I) (M := M)
       g r s S α Idx Jdx
   have h_bridge :=
     hC_bound (u := w) hw_meas hw_support
@@ -687,7 +684,7 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
         intro IJ
         rw [show (2 * 0 + 1) = 1 from rfl, Finset.sum_range_one]
         rw [Fintype.sum_subsingleton _ (default : Fin 0 → Fin (Module.finrank ℝ E))]
-        rw [hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
+        rw [Internal.hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
           (I := I) (M := M) g r s S α IJ.1 IJ.2 default]
         have h_le := sqrtPouChartConst_spec (I := I) (M := M) g r s α S IJ.1 IJ.2
         calc (eLpNorm

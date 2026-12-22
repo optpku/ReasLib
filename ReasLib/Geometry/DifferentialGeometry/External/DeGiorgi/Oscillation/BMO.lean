@@ -135,15 +135,6 @@ lemma john_nirenberg_iteration_decay_iterate
         _ = ENNReal.ofReal θ ^ (n + 1) * volume (E_lam lam) := by
             ring
 
-/-- `ENNReal.ofReal θ ^ n = ENNReal.ofReal (θ ^ n)` for `θ ≥ 0`. -/
-lemma john_nirenberg_iteration_ofReal_pow (θ : ℝ) (hθ : 0 ≤ θ) (n : ℕ) :
-    ENNReal.ofReal θ ^ n = ENNReal.ofReal (θ ^ n) := by
-  induction n with
-  | zero =>
-      simp
-  | succ n ih =>
-      rw [pow_succ, ih, pow_succ, ← ENNReal.ofReal_mul (pow_nonneg hθ n)]
-
 /-- Exponential domination for the discrete John-Nirenberg iteration. -/
 lemma john_nirenberg_iteration_rpow_bound (θ lam A : ℝ) (hθ_pos : 0 < θ) (hθ_lt : θ < 1)
     (k : ℕ) (hk : (↑k : ℝ) ≥ lam / A - 1) :
@@ -210,7 +201,7 @@ theorem john_nirenberg_iteration
     _ ≤ ENNReal.ofReal θ ^ n * volume B := by
         gcongr
     _ = ENNReal.ofReal (θ ^ n) * volume B := by
-        rw [john_nirenberg_iteration_ofReal_pow θ (le_of_lt hθ_pos) n]
+        rw [← ENNReal.ofReal_pow hθ_pos.le n]
     _ ≤ (ENNReal.ofReal (1 / θ) * ENNReal.ofReal (Real.exp (-lam * (-Real.log θ / A)))) * volume
       B := by
         gcongr
@@ -503,7 +494,6 @@ theorem vitali_covering_lemma
           linarith
         _ ≤ 5 * r j := by linarith
     exact hyj
-
 
 lemma volumeReal_ball_eq (x : E) {r : ℝ} (hr : 0 < r) :
     volume.real (Metric.ball x r) = r ^ d * volume.real (Metric.ball (0 : E) 1) := by

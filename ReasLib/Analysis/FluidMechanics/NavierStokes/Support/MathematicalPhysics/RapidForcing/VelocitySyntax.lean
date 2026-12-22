@@ -43,10 +43,10 @@ def thetaDot (a : Formula d) : Formula d :=
 lemma value_switch (a : Formula d) (x : Fin d → ℝ) :
     a.switch.value x = Real.smoothTransition (a.value x) := by
   simp [switch, value, switchExpr_value]
-lemma value_theta (a : Formula d) (x : Fin d → ℝ) : a.theta.value x = θ (a.value x) := by
-  simp [theta, value_switch, value_sub, value, θ]
+lemma value_theta (a : Formula d) (x : Fin d → ℝ) : a.theta.value x = OAI.transitionClock (a.value x) := by
+  simp [theta, value_switch, value_sub, value, OAI.transitionClock]
 lemma value_thetaDot (a : Formula d) (x : Fin d → ℝ) :
-    a.thetaDot.value x = deriv θ (a.value x) := by
+    a.thetaDot.value x = deriv OAI.transitionClock (a.value x) := by
   have hd : HasDerivAt (fun t : ℝ => 2 * t - 1 / 2) 2 (a.value x) := by
     simpa using ((hasDerivAt_id (a.value x)).const_mul 2).sub_const (1 / 2)
   have hH : ContDiff ℝ (⊤ : ℕ∞) Real.smoothTransition := Real.smoothTransition.contDiff
@@ -92,13 +92,13 @@ def moving (a v : Fin 3 → ℚ) (δ τ : ℚ) : Fin 3 → Formula 5 :=
   curlF (fun i => Formula.mul z (Formula.mul (Formula.const (1 / 2)) (crossF speed y i)))
 
 lemma deriv_affine_theta (a v : Space) (σ : ℝ) :
-    deriv (fun s => a + θ s • v) σ = deriv θ σ • v := by
-  exact (((theta_smooth.differentiable (by simp) σ).hasDerivAt).smul_const v |>.const_add a).deriv
+    deriv (fun s => a + OAI.transitionClock s • v) σ = deriv OAI.transitionClock σ • v := by
+  exact (((OAI.transitionClock.smooth.differentiable (by simp) σ).hasDerivAt).smul_const v |>.const_add a).deriv
 
 lemma vectorField_moving (a v : Fin 3 → ℚ) (δ τ : ℚ) (ν t : ℝ) (x : Space) :
     vectorField (moving a v δ τ) ν t x =
       movingCurl (fun s => WithLp.toLp 2 (fun i => (a i : ℝ)) +
-        θ s • WithLp.toLp 2 (fun i => (v i : ℝ))) δ (t - τ) x := by
+        OAI.transitionClock s • WithLp.toLp 2 (fun i => (v i : ℝ))) δ (t - τ) x := by
   unfold moving
   rw [vectorField_curlF]
   unfold movingCurl
@@ -107,20 +107,20 @@ lemma vectorField_moving (a v : Fin 3 → ℚ) (δ τ : ℚ) (ν t : ℝ) (x : S
   have hc : WithLp.toLp 2 (fun i => ((Formula.var (spaceIndex i) : Formula 5).sub
       (Formula.add (Formula.const (a i)) (Formula.mul ((Formula.var 0 : Formula 5).sub (Formula.const τ)).theta (Formula.const (v i))))).value
       (pack ν t y)) = y - (WithLp.toLp 2 (fun i => (a i : ℝ)) +
-        θ (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ))) := by
+        OAI.transitionClock (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ))) := by
     ext i
     fin_cases i <;> simp [value_sub, value, value_theta, pack, spaceIndex]
   have hc' : WithLp.toLp 2 (fun i => (Formula.mul (Formula.const δ⁻¹)
       ((Formula.var (spaceIndex i) : Formula 5).sub
         (Formula.add (Formula.const (a i)) (Formula.mul ((Formula.var 0 : Formula 5).sub (Formula.const τ)).theta (Formula.const (v i)))))).value
       (pack ν t y)) = (δ : ℝ)⁻¹ • (y - (WithLp.toLp 2 (fun i => (a i : ℝ)) +
-        θ (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ)))) := by
+        OAI.transitionClock (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ)))) := by
     rw [← hc]
     ext i
     simp [value]
   have hv : WithLp.toLp 2 (fun i => (Formula.mul ((Formula.var 0 : Formula 5).sub (Formula.const τ)).thetaDot
       (Formula.const (v i))).value (pack ν t y)) =
-      deriv θ (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ)) := by
+      deriv OAI.transitionClock (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ)) := by
     ext i
     simp [value, value_thetaDot, value_sub, pack]
   rw [deriv_affine_theta]
@@ -134,7 +134,7 @@ lemma vectorField_moving (a v : Fin 3 → ℚ) (δ τ : ℚ) (ν t : ℝ) (x : S
   simp only [value] at hc'
   rw [hc']
   simpa only [PiLp.smul_apply, smul_eq_mul, Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using congrArg (fun z : ℝ => ζ ((δ : ℝ)⁻¹ •
-      (y - (WithLp.toLp 2 (fun i => (a i : ℝ)) + θ (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ))))) *
+      (y - (WithLp.toLp 2 (fun i => (a i : ℝ)) + OAI.transitionClock (t - τ) • WithLp.toLp 2 (fun i => (v i : ℝ))))) *
       ((1 / 2 : ℝ) * z)) hi
 
 end Formula

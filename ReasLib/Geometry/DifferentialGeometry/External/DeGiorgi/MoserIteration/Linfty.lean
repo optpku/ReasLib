@@ -8,7 +8,6 @@ Upstream project: https://github.com/scottnarmstrong/DeGiorgi
 -- Modified 2026-04-28: updated internal import paths for project namespace
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.MoserIteration.Iteration
 
-
 /-!
 # Moser Linfty Closeout
 
@@ -34,7 +33,7 @@ theorem moserRadius_gt_half (n : ℕ) :
   have hpow_pos : 0 < (1 / 2 : ℝ) ^ n := by positivity
   nlinarith
 
-private theorem moserCloseoutExponent_tendsto_atTop
+theorem supersolutionCloseoutExponent_tendsto_atTop
     (hd : 2 < (d : ℝ)) :
     Filter.Tendsto (fun n : ℕ => 2 * moserChi d ^ n) Filter.atTop Filter.atTop := by
   exact Filter.Tendsto.const_mul_atTop (by norm_num : 0 < (2 : ℝ))
@@ -115,7 +114,7 @@ private theorem moser_closeout_superlevel_null
     exact (div_lt_one hc_pos).2 hc
   have hq_tendsto :
       Filter.Tendsto (fun n : ℕ => 2 * moserChi d ^ n) Filter.atTop Filter.atTop :=
-    moserCloseoutExponent_tendsto_atTop (d := d) hd
+    supersolutionCloseoutExponent_tendsto_atTop (d := d) hd
   have hratio_tendsto :
       Filter.Tendsto (fun n : ℕ => (K / c) ^ (2 * moserChi d ^ n)) Filter.atTop (nhds 0) := by
     have hratio_gt_neg_one : -1 < K / c := by

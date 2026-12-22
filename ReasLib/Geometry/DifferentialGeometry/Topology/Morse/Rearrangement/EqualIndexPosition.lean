@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Compactness.UniformBounds
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.Strip.Terminal
 import Mathlib.Topology.Algebra.Module.Cardinality
@@ -1002,18 +1003,6 @@ private theorem stageInv.step (hS : StageSetup D₀ crit₁ ε) {S' : Finset M} 
       exact hD6 q hq hqS q' hq' hq'₁ hlt x hxD t ht hmemD
 
 end GradientLikeStrip
-
-theorem exists_pos_le_forall_finset {α : Type*} (T : Finset α) (g : α → ℝ)
-    (hg : ∀ x ∈ T, 0 < g x) : ∃ ρ, 0 < ρ ∧ ∀ x ∈ T, ρ ≤ g x := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => exact ⟨1, one_pos, fun x hx => absurd hx (Finset.notMem_empty x)⟩
-  | insert y T _ ih =>
-    obtain ⟨ρ, hρ, hρT⟩ := ih fun x hx => hg x (Finset.mem_insert_of_mem hx)
-    refine ⟨min ρ (g y), lt_min hρ (hg y (Finset.mem_insert_self y T)), fun x hx => ?_⟩
-    rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact min_le_right _ _
-    · exact (min_le_left _ _).trans (hρT x hx)
 
 theorem exists_pos_forall_small_finset {α : Type*} (T : Finset α) (P : α → ℝ → Prop)
     (h : ∀ x ∈ T, ∃ δ₀, 0 < δ₀ ∧ ∀ δ, 0 < δ → δ ≤ δ₀ → P x δ) :

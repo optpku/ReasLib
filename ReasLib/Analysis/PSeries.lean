@@ -613,23 +613,6 @@ public section
 open Set Filter Real
 open scoped BigOperators
 
-/-- Telescoping sum for successive differences. -/
-private lemma Real.sum_range_sub_telescope (u : ℕ → ℝ) :
-    ∀ N, (Finset.sum (Finset.range N) fun n => u n - u (n + 1)) = u 0 - u N := by
-  intro N
-  induction N with
-  | zero =>
-      simp
-  | succ N ih =>
-      calc
-        Finset.sum (Finset.range N.succ) (fun n => u n - u (n + 1))
-            = Finset.sum (Finset.range N) (fun n => u n - u (n + 1)) +
-                (u N - u (N + 1)) := by
-              simpa using
-                (Finset.sum_range_succ (f := fun n => u n - u (n + 1)) N)
-        _ = (u 0 - u N) + (u N - u (N + 1)) := by simp [ih]
-        _ = u 0 - u (N + 1) := by ring
-
 /-- For `m ≥ 1`, the term `1 / m^2` dominates the telescoping difference
 `1 / m - 1 / (m + 1)`. -/
 private lemma Real.inv_sq_ge_sub_inv_succ {m : ℕ} (hm : 1 ≤ m) :

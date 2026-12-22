@@ -50,12 +50,6 @@ theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
     (hf : Scheme.Over.FormallyEtale f) : FormallyEtale f :=
   ⟨hf⟩
 
-/-- A formally étale morphism of algebraic spaces is formally étale as a
-transformation of functors of points. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [FormallyEtale f] : Scheme.Over.FormallyEtale f :=
-  FormallyEtale.ofFunctor
-
 set_option backward.isDefEq.respectTransparency false in
 /-- Yoneda expresses the sectionwise definition as unique lifts from affine schemes. -/
 private theorem iff_unique_lift_ofOver {S : Scheme.{u}} {X Y : AlgebraicSpace S}
@@ -115,11 +109,7 @@ instance id {S : Scheme.{u}} {X : AlgebraicSpace S} :
   · intro l hl
     simpa using hl.2
 
-/-- A formally étale morphism of algebraic spaces yields a formally étale
-transformation of functors of points. -/
-instance toSchemeOver {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [FormallyEtale f] : Scheme.Over.FormallyEtale f :=
-  spec
+attribute [instance] FormallyEtale.ofFunctor
 
 /-- The composite of formally étale morphisms of algebraic spaces is formally
 étale. -/
@@ -177,7 +167,7 @@ instance instIsStableUnderBaseChange {S : Scheme.{u}} :
     · intro m hm
       apply sq.hom_ext
       · have hmp : m ≫ p = c := hc_unique (m ≫ p) ⟨by
-          simpa only [← Category.assoc, hm.1], by
+          simp only [← Category.assoc, hm.1], by
           calc
             (m ≫ p) ≫ g = (m ≫ q) ≫ f := by rw [Category.assoc, sq.w, Category.assoc]
             _ = b ≫ f := by rw [hm.2]⟩

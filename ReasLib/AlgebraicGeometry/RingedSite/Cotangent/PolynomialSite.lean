@@ -41,6 +41,9 @@ noncomputable section
 
 universe u
 
+/-- The point category `*` as `Discrete PUnit`. -/
+abbrev RingedSite.pointSite : Type (u + 1) := Discrete PUnit.{u + 2}
+
 namespace RingedSite.Cotangent
 
 variable {A A' B B' : CommRingCat.{u}}
@@ -99,9 +102,6 @@ theorem constSheaf_obj (α : A ⟶ B) (R : CommRingCat.{u}) (X : (polynomialSite
 def constSheafMap (α : A ⟶ B) {R S : CommRingCat.{u}} (ψ : R ⟶ S) :
     constSheaf α R ⟶ constSheaf α S :=
   ObjectProperty.homMk ((Functor.const _).map ψ)
-
-/-- The point category `*` as `Discrete PUnit`. -/
-abbrev pointSite : Type (u + 1) := Discrete PUnit.{u + 2}
 
 /-- The constant sheaf of rings `R` on the point, with lifted coefficients. -/
 def pointRingSheaf (R : CommRingCat.{u}) :

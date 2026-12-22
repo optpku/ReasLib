@@ -78,7 +78,7 @@ private theorem exists_finite_connected_spatial_neck_cover_containing_of_scale_b
     apply Relation.ReflTransGen.mono
       (r := fun p q : S => edist (p : M) q < (4 * r : ℝ≥0))
       (fun p q hpq => ?_) a b
-      (DifferentialGeometry.Topology.reflTransGen_edist_lt_of_isPreconnected_isCover
+      (Metric.reflTransGen_edist_lt_of_isPreconnected_isCover
         hconn hSC hr hcover a b)
     have hp (q : S) : Real.sqrt (metricScalarAt g q) * ((4 * r : ℝ≥0) : ℝ) < 1 / 2 :=
       by simpa only [NNReal.coe_mul, NNReal.coe_ofNat] using hscale q (hSC q.property)
@@ -101,7 +101,7 @@ private theorem exists_finite_connected_spatial_neck_cover_containing_of_edist_e
         (fun p q : S =>
           (p : M) ∈ (neck q (hSC q.property)).map '' (univ ×ˢ Icc (-1 : ℝ) 1) ∧
           (q : M) ∈ (neck p (hSC p.property)).map '' (univ ×ˢ Icc (-1 : ℝ) 1)) a b := by
-  obtain ⟨s, hs, hsep⟩ := DifferentialGeometry.Topology.exists_pos_isSeparated_of_finite hA
+  obtain ⟨s, hs, hsep⟩ := Metric.exists_pos_isSeparated_of_finite hA
   have hc : Continuous (fun p : M => Real.sqrt (metricScalarAt g p)) :=
     Real.continuous_sqrt.comp (metricScalar_smooth g).continuous
   obtain ⟨B, hB⟩ := hC.bddAbove_image hc.continuousOn
@@ -382,7 +382,6 @@ theorem exists_spatial_neck_chain_with_shared_collars :
   · exact (hdisj j.castSucc k hk).mono_left hsub
   · exact (hdisj k j.castSucc hk).symm.mono_left hsub
 
-
 section
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -424,7 +423,6 @@ private theorem scalar_le_pow_two_of_neck_chain
           ring
   exact hb (Fin.last n)
 
-
 theorem exists_long_spatial_neck_chain_of_scalar_ratio
     {C : Set M} (hC : IsPreconnected C)
     (neck : ∀ p ∈ C, SpatialNeck g eps p) (heps : eps ≤ 1 / 20000)
@@ -450,7 +448,6 @@ theorem exists_long_spatial_neck_chain_of_scalar_ratio
     have hmul := mul_lt_mul_of_pos_right hpow hQ
     exact (not_lt_of_ge (hratio.trans hscale)) hmul
   exact ⟨n, hN, p, hp0, hpn, hinj, hmeet, hdisj⟩
-
 
 end
 

@@ -232,7 +232,7 @@ private lemma normImageNearRoot_bounds
     -- In the subsingleton branch, every point is `xStar`, so both estimates are trivial.
     have hyx : y = hF.xStar := hsub.elim y hF.xStar
     subst hyx
-    simpa [hF.map_xStar]
+    simp [hF.map_xStar]
   · let γ0 : ℝ := max hF.gamma 0
     let μ : ℝ := ‖(A.symm : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))‖
     let cLower : ℝ := 1 / (2 * μ)
@@ -294,7 +294,7 @@ private lemma normImageNearRoot_bounds
       calc
         ‖(A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) (y - hF.xStar)‖ =
             ‖F y - (F y - (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) (y - hF.xStar))‖ := by
-              simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+              simp [sub_eq_add_neg, add_comm]
         _ ≤ ‖F y‖ + ‖F y - (A : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) (y - hF.xStar)‖ := norm_sub_le _ _
         _ ≤ ‖F y‖ + (γ0 * ε) * ‖y - hF.xStar‖ := by
           gcongr

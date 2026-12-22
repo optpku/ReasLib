@@ -18,7 +18,7 @@ theorem exists_initial_arc_to_frontier {A U : Set Plane} {p q : Plane}
     ∃ B ⊆ A, ∃ r ∈ frontier U, IsArcBetween B p r ∧ B \ {r} ⊆ U := by
   obtain ⟨f, hf, hi, himage, hzero, hone⟩ := hA
   obtain ⟨t, ht, _, htU, hbefore⟩ := exists_first_mem hf hU.isClosed_compl
-    one_mem_I (show f 1 ∈ Uᶜ by simpa only [hone, mem_compl_iff] using hq)
+    unitInterval.one_mem (show f 1 ∈ Uᶜ by simpa only [hone, mem_compl_iff] using hq)
   have htpos : 0 < t := lt_of_le_of_ne ht.1 (by
     intro heq
     apply htU
@@ -39,7 +39,7 @@ theorem exists_initial_arc_to_frontier {A U : Set Plane} {p q : Plane}
   · rw [← himage]
     exact image_mono (Icc_subset_Icc le_rfl ht.2)
   · simpa only [uIcc_of_le htpos.le, hzero] using
-      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I ht htpos.ne
+      isArcBetween_subarc_of_injOn_I hf hi unitInterval.zero_mem ht htpos.ne
   · rintro x ⟨⟨s, hs, rfl⟩, hx⟩
     apply hinitial s
     refine ⟨hs.1, lt_of_le_of_ne hs.2 ?_⟩
@@ -69,7 +69,8 @@ theorem IsDrawing.exists_vertex_arcs {β : Type*} {G : Graph Plane β}
     have hvw : v ≠ w := by
       obtain ⟨f, _, hi, _, hf0, hf1⟩ := harc
       intro heq
-      exact zero_ne_one (hi zero_mem_I one_mem_I (hf0.trans (heq.trans hf1.symm)))
+      exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
+        (hf0.trans (heq.trans hf1.symm)))
     have hwU : w ∉ U := by
       intro hwU
       exact hvw (hvertices ⟨subset_closure hwU, hw.right_mem⟩).symm

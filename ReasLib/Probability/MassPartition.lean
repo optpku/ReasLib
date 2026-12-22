@@ -39,7 +39,7 @@ abbrev MassPartition : Type :=
   {x : ℕ → NNReal // Antitone x ∧ Summable x ∧ ∑' n, x n = 1}
 
 /-- A mass partition evaluates at each rank by its underlying sequence. -/
-@[expose] instance MassPartition.instCoeFun : CoeFun MassPartition (fun _ ↦ ℕ → NNReal) where
+instance MassPartition.instCoeFun : CoeFun MassPartition (fun _ ↦ ℕ → NNReal) where
   coe x := x.1
 
 /-- The mass partition with a single block of mass `1`. -/

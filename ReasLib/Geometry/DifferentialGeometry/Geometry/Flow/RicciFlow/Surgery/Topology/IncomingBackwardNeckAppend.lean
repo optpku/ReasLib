@@ -25,15 +25,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem event_heq_transport {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    (E : MetricCutCapEvent P Q a s) : HEq (E.transport hP hQ ha hs) E := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  rfl
-
 private theorem appendEvent_event_castSucc_heq
     (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
@@ -42,7 +33,7 @@ private theorem appendEvent_event_castSucc_heq
       H.initialMetric (Fin.last H.eventCount)) (j : Fin H.eventCount) :
     HEq ((H.appendEvent E.incoming.lt E hinit).event j.castSucc) (H.event j) := by
   rw [H.appendEvent_event_apply, H.extendEventFamily_castSucc]
-  exact event_heq_transport _ _ _ _ _
+  exact MetricCutCapEvent.heq_transport _ _ _ _ _
 
 private theorem appendEvent_event_last_heq
     (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {s : ℝ}
@@ -52,7 +43,7 @@ private theorem appendEvent_event_last_heq
       H.initialMetric (Fin.last H.eventCount)) :
     HEq ((H.appendEvent E.incoming.lt E hinit).event (Fin.last H.eventCount)) E := by
   rw [H.appendEvent_event_last]
-  exact event_heq_transport _ _ _ _ _
+  exact MetricCutCapEvent.heq_transport _ _ _ _ _
 
 private theorem exists_neck_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
@@ -76,21 +67,6 @@ private theorem castStageMap_smooth {P Q : OrientedThreeStage.{u}} (h : P = Q)
     IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ (castStageMap h f) := by
   cases h
   exact hf
-
-private theorem neck_normalizedMetric_eq
-    {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
-    (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
-    {E : MetricCutCapEvent P Q a s} {F : MetricCutCapEvent P' Q' a' s'}
-    (hE : HEq E F) {δ : ℝ} {k : ℕ}
-    {N : NormalizedNeck E.terminal.metric δ k} {N' : NormalizedNeck F.terminal.metric δ k}
-    (hN : HEq N N') : N.normalizedMetric = N'.normalizedMetric := by
-  cases hP
-  cases hQ
-  cases ha
-  cases hs
-  cases eq_of_heq hE
-  cases eq_of_heq hN
-  rfl
 
 private theorem neck_chart_transport
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
@@ -143,7 +119,6 @@ private theorem metric_transport
   cases hs
   cases eq_of_heq hE
   rfl
-
 
 namespace ObservedHistory
 
@@ -228,21 +203,7 @@ private theorem prospective_final_metric_inner
   rw [hd]
   rfl
 
-
 end ObservedHistory
-
-
-private theorem first_le_stage_of_time_lt
-    {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)} {a : ℝ}
-    (hstart : H.time first ≤ a) (j : Fin H.eventCount)
-    (ha : a < H.time j.succ) : first ≤ j.castSucc := by
-  by_contra hn
-  have hj : j.succ ≤ first := by
-    apply Fin.le_iff_val_le_val.mpr
-    have hh := Fin.lt_def.mp (lt_of_not_ge hn)
-    change j.val + 1 ≤ first.val
-    exact hh
-  exact (not_lt_of_ge ((H.time_strictMono.monotone hj).trans hstart)) ha
 
 variable {δ θ : ℝ} (hθ : 1 < θ)
 
@@ -278,7 +239,6 @@ private theorem solution_metric_smooth_on_neckBuffer
       (by norm_num : (-1 : ℝ) < 0) hg p
   exact ⟨U, hU, hp, hUb, univ, isOpen_univ, mem_univ t, A, hA,
     fun s hs x hx v w => hEq s hs.2 x hx v w⟩
-
 
 theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
     (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
@@ -352,7 +312,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
       (ha : J.time (Fin.last H.eventCount).succ - r^2 < J.time j.succ) :
       first ≤ j := by
     rcases Fin.eq_castSucc_or_eq_last j with ⟨j, rfl⟩ | rfl
-    · apply first_le_stage_of_time_lt hstart j
+    · apply H.first_le_stage_of_time_lt hstart j
       simpa only [htime, hrsq, htimeCastSucc] using ha
     · exact hle
   let Ψ : neckBuffer δ → H.backwardSurvivorDomain first (Fin.last H.eventCount) hle :=
@@ -417,7 +377,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_appendEvent
       (baseChart j₀.castSucc (hf j ha)) (baseChart j₀.succ (hf next hn))
       (fun x => H.backwardSurvivorMap_crossing first (Fin.last H.eventCount) hle j₀
         (hf j ha) (Fin.le_last j₀.succ) (Ψ x))
-  · exact neck_normalizedMetric_eq (hstage (Fin.last H.eventCount)).symm
+  · exact MetricCutCapEvent.normalizedMetric_eq_of_heq (hstage (Fin.last H.eventCount)).symm
       (H.extendStage_last Q E.outputMetric).symm
       (htimeOld (Fin.last H.eventCount)).symm htime.symm hevent.symm hneck.symm
   · intro j hj ha v hv htlo hthi x V W

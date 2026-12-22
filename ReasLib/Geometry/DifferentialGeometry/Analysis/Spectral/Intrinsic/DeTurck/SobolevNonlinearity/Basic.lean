@@ -59,7 +59,7 @@ abbrev deTurckSmoothN := @deTurckSmoothRemainderTensorHs
     (a : ℕ) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (deTurckSmoothRemainderTensorHs (I := I) (M := M) g₀ g_bg a T hδ_lt hδ).coeff i =
       tensorL2Coeff (I := I) (M := M)
@@ -1640,7 +1640,7 @@ theorem deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise
       change smoothCcTensorBilinForm (I := I) g₀ (_ • ccTensor02Symm (I := I) (M := M) g₀ Y) x v w =
           smoothCcTensorBilinForm (I := I) g₀ (_ • ccTensor02Symm (I := I) (M := M) g₀ Y) x w v
       rw [hccBilin_smul, hccBilin_smul,
-        bilinearForm_of_tensorSymmetrization_symm (I := I) (M := M) g₀ Y x v w]
+        smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M) g₀ Y x v w]
     set S := radialScaleSmooth (I := I) (M := M) g₀ a R₀
       (ccTensor02Symm (I := I) (M := M) g₀ T) with hS_def
     set S' := radialScaleSmooth (I := I) (M := M) g₀ a R₀
@@ -1876,8 +1876,6 @@ theorem deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise
   rw [Set.mem_ofPred_eq, hlhs_def, hrhs_def] at this
   simpa only [hJ_def] using this
 
-alias ccTensorBilinSymm_ccTensor02Symm_apply := _root_.DifferentialGeometry.Analysis.Spectral.symmetricBilinearForm_of_tensorSymmetrization_eq_self
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem gFibreOpBound_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) {δ : ℝ}
@@ -1885,7 +1883,7 @@ theorem gFibreOpBound_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T)) δ := by
   intro x v w
-  rw [ccTensorBilinSymm_ccTensor02Symm_apply (I := I) (M := M) g₀ T x v w]
+  rw [symmetricBilinearForm_of_tensorSymmetrization_eq_self (I := I) (M := M) g₀ T x v w]
   exact hδ x v w
 
 end DifferentialGeometry.Analysis.Spectral

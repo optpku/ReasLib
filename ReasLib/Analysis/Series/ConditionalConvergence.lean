@@ -130,7 +130,7 @@ private theorem constant_one_alternatingHarmonic_limits :
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp [a]
   · simpa [b] using Real.tendsto_alternatingHarmonic
-  · simpa [a, b] using (summable_zero : Summable (fun _ : ℕ => (0 : ℝ)))
+  · simp [a, b]
   · simpa [a, b] using
       constant_one_alternatingHarmonic_not_summable
 

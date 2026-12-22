@@ -55,7 +55,7 @@ and the inverse forgets the component subtype. -/
     let v : V := e₀.1.out.1
     let w : V := e₀.1.out.2
     have hvw : H.Adj v w := by
-      exact H.mem_edgeSet.mp (by simpa [v, w, e₀.1.out_eq] using e₀.2)
+      exact H.mem_edgeSet.mp (by simp [v, w, e₀.1.out_eq])
     have hv : v ∈ c.supp := by
       exact (ConnectedComponent.mem_supp_iff c v).2 (by simpa [e₀, v] using e.2)
     have hw : w ∈ c.supp := c.mem_supp_of_adj_mem_supp hv hvw
@@ -66,7 +66,7 @@ and the inverse forgets the component subtype. -/
     let v : c.supp := e.1.out.1
     let w : c.supp := e.1.out.2
     have hvw : c.toSimpleGraph.Adj v w := by
-      exact c.toSimpleGraph.mem_edgeSet.mp (by simpa [v, w, e.1.out_eq] using e.2)
+      exact c.toSimpleGraph.mem_edgeSet.mp (by simp [v, w, e.1.out_eq])
     let q : Sym2 V := s(v.1, w.1)
     refine ⟨⟨q, (c.toSimpleGraph_adj v.2 w.2).1 hvw⟩, ?_⟩
     have hout_mem : q.out.1 ∈ q := by
@@ -75,8 +75,8 @@ and the inverse forgets the component subtype. -/
       simpa [q] using (Sym2.mem_iff.mp hout_mem)
     have hq : q.out.1 ∈ c.supp := by
       rcases h_endpoint with hqv | hqw
-      · simpa [hqv] using v.2
-      · simpa [hqw] using w.2
+      · simp [hqv]
+      · simp [hqw]
     exact (ConnectedComponent.mem_supp_iff c q.out.1).1 hq
   refine ⟨toComponent, toAmbient, ?_, ?_⟩
   · intro e
@@ -197,9 +197,7 @@ lemma card_edges_add_bip_components_eq_vertices_iff
       Nat.card {c : H.ConnectedComponent // c.toSimpleGraph.IsBipartite} =
         ∑ c : H.ConnectedComponent, bipSum c := by
     rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-    simpa [bipSum] using
-      (Finset.card_filter (p := fun c : H.ConnectedComponent ↦ c.toSimpleGraph.IsBipartite)
-        Finset.univ)
+    simp [bipSum]
   have hcomp_le :
       ∀ c ∈ (Finset.univ : Finset H.ConnectedComponent),
         Nat.card ↥c.supp ≤ Nat.card c.toSimpleGraph.edgeSet + bipSum c := by

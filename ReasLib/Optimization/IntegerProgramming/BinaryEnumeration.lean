@@ -180,14 +180,5 @@ theorem prunedNodes_card
   rw [Nat.sub_eq_iff_eq_add hpos]
   exact hmain
 
-/-- Under count-pair symmetry pruning, When isomorphism pruning is used, the branch-and-bound tree is reduced to
-one node for each possible count pair `(a, b)` of fixed `1`-values and fixed `0`-values, so its
-size is `(n / 2 + 1) * (n / 2 + 3)`. -/
-theorem prunedTree_card
-    (n : ℕ) :
-    (prunedNodes n).card = (n / 2 + 1) * (n / 2 + 3) := by
-  simpa using prunedNodes_card n
-
-
 end
 end ReasLib.Optimization.IntegerProgramming.BinaryEnumeration

@@ -98,7 +98,6 @@ theorem essInf_rescale_halfBall
     Measure.essInf_comp_add_smul volume x₀ hR.ne' (Metric.ball x₀ (R * (1 / 2))) u
 
 omit [NeZero d] in
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 theorem memH01_indicator_ball_of_closedBall_subset
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {c : E} {r : ℝ} (_hr : 0 < r)
@@ -107,7 +106,6 @@ theorem memH01_indicator_ball_of_closedBall_subset
     MemH01 ((Metric.ball c r).indicator φ) Ω := by
   exact hφ0.indicator Metric.isOpen_ball.measurableSet (Metric.ball_subset_closedBall.trans hsub)
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 noncomputable def ballIndicatorWitnessOn
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {c : E} {r : ℝ} {φ : E → ℝ}
@@ -256,8 +254,6 @@ theorem IsSolution.sub_const (hΩ : IsOpen Ω) (h : IsSolution A u) (k : ℝ) :
 
 end Locality
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-16"),
-  deprecated_arg hr _hr (since := "2026-12-16")]
 theorem IsSubsolution.restrict_ball
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {c : E} {r : ℝ} (_hr : 0 < r)
@@ -267,8 +263,6 @@ theorem IsSubsolution.restrict_ball
     IsSubsolution (A.restrict (Metric.ball_subset_closedBall.trans hsub)) u := by
   exact hu.restrict Metric.isOpen_ball (Metric.ball_subset_closedBall.trans hsub)
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-16"),
-  deprecated_arg hr _hr (since := "2026-12-16")]
 theorem IsSupersolution.restrict_ball
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {c : E} {r : ℝ} (_hr : 0 < r)
@@ -278,8 +272,6 @@ theorem IsSupersolution.restrict_ball
     IsSupersolution (A.restrict (Metric.ball_subset_closedBall.trans hsub)) u := by
   exact hu.restrict Metric.isOpen_ball (Metric.ball_subset_closedBall.trans hsub)
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-16"),
-  deprecated_arg hr _hr (since := "2026-12-16")]
 theorem IsSolution.restrict_ball
     {Ω : Set E} (_hΩ : IsOpen Ω)
     {c : E} {r : ℝ} (_hr : 0 < r)
@@ -307,7 +299,6 @@ theorem IsSupersolution.sub_const_ball
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
   exact hsuper.sub_const Metric.isOpen_ball k
 
-@[deprecated_arg hr _hr (since := "2026-12-16")]
 theorem IsSolution.sub_const_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}
@@ -331,7 +322,6 @@ theorem IsSupersolution.neg_ball
     IsSubsolution A (fun x => -u x) := by
   exact hsuper.neg
 
-@[deprecated_arg hr _hr (since := "2026-12-16")]
 theorem IsSolution.neg_ball
     {c : E} {r : ℝ} (_hr : 0 < r)
     {A : EllipticCoeff d (Metric.ball c r)} {u : E → ℝ}

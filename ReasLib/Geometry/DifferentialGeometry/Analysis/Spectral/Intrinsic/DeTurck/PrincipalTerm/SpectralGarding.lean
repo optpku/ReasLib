@@ -33,28 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem deTurckPrincipalCometricTerm_spectralGarding_kernel [Nonempty M]
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
-    {δ : ℝ} (hδ_le : δ ≤ 1 / 3)
-    (hδ_fibre : ∀ (T₀ : SmoothCcTensor g₀ 0 2),
-      ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) T₀‖ ≤ R₀ →
-      metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T₀) δ) :
-    ∃ Clower : ℕ → ℝ, (∀ m, 0 ≤ Clower m) ∧
-      ∀ (m : ℕ) (T₀ : SmoothCcTensor g₀ 0 2)
-        (hball : ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) T₀‖ ≤ R₀),
-        ‖ccTensorToHs (I := I) (M := M) g₀ 2 (m : ℝ)
-            (deTurckPrincipalCometricTerm (I := I) (M := M) g₀
-              (tensorSectionRealizeMetric (I := I) g₀ T₀
-                (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1))
-                (hδ_fibre T₀ hball)) T₀)‖ ≤
-          deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) *
-              ‖ccTensorToHs (I := I) (M := M) g₀ 2 (m : ℝ)
-                (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ +
-            Clower m * ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((m : ℝ) + 1) T₀‖ :=
-  deTurckPrincipalCometricTerm_realize_Hs_norm_le (I := I) (M := M) g₀ a
-    ha_super hR₀ hδ_le hδ_fibre
-
 theorem exists_ccTensorToHs_deTurckPrincipalCometricTerm_principal_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -91,7 +69,7 @@ theorem exists_ccTensorToHs_deTurckPrincipalCometricTerm_principal_le
         hL2, tensorL2Coeff_eq_inner, inner_zero_right]
     rw [hzero, hzero, hzero]
     simp
-  · exact deTurckPrincipalCometricTerm_spectralGarding_kernel (I := I) (M := M) g₀ a
+  · exact deTurckPrincipalCometricTerm_realize_Hs_norm_le (I := I) (M := M) g₀ a
       ha_super hR₀ hδ_le hδ_fibre
 
 end Spectral

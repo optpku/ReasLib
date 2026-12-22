@@ -19,7 +19,7 @@ open private cylindricalConjugate cylindricalConjugate_apply from
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_supported_diffeomorph_matching_cylinder_annulus_ends
     (e : PartialEquiv (S2 × unitInterval) SphereCylinder) (hes : e.source = univ)

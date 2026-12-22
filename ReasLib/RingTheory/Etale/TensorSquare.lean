@@ -37,7 +37,7 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 theorem of_tensorSquareMul_flat [Algebra.FinitePresentation A B] [Module.Flat A B]
     (hflat : (Algebra.tensorSquareMultiplication A B).Flat) :
     Algebra.Etale A B := by
-  letI : Algebra.FormallyUnramified A B :=
+  let : Algebra.FormallyUnramified A B :=
     Algebra.FormallyUnramified.of_tensorSquareMul_flat hflat
   exact Algebra.Etale.of_formallyUnramified_of_flat
 

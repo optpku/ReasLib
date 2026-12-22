@@ -45,23 +45,16 @@ namespace ActualAffineRestriction
 
 variable (X : Scheme.{u})
 
--- Local instance justification (defeq pin): use the ringed-space homology witness carried by the imported derived-section unit.
-local instance : CategoryWithHomology X.Modules :=
-  RingedSpace.ringedSpaceModules_categoryWithHomology X.toRingedSpace
-
 -- Local instance justification (defeq pin): use the ringed-space localization model in all components of the derived-section unit.
 local instance : HasDerivedCategory X.Modules :=
   RingedSpace.ringedSpaceModules_hasDerivedCategory X.toRingedSpace
-
-def ringMap {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →+* Γ(X, V) :=
-  (X.presheaf.map (homOfLE h).op).hom
 
 abbrev evaluation (U : X.Opens) :=
   RingedSpace.moduleSectionsEvaluationFunctor X.toRingedSpace U
 
 /-- Actual restriction of sections, with its actual ring scalar map. -/
 def restriction {U V : X.Opens} (h : V ≤ U) :
-    evaluation X U ⟶ evaluation X V ⋙ ModuleCat.restrictScalars (ringMap X h) :=
+    evaluation X U ⟶ evaluation X V ⋙ ModuleCat.restrictScalars (X.toRingedSpace.restrictionRingHom h) :=
   Functor.whiskerLeft (SheafOfModules.forget X.ringCatSheaf)
     (PresheafOfModules.restriction X.ringCatSheaf.obj (homOfLE h).op)
 

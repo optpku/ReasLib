@@ -49,9 +49,7 @@ variable (M : I → Type v) [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
 variable (μ : ∀ i j, i ≤ j → M i →ₗ[R] M j)
 variable [DirectedSystem M (μ · · ·)]
 
-/-- Implementation pin only: Mathlib's concrete quotient is indexed by a `DecidableEq`, while the
-textbook construction is noncomputable and has no mathematical decidability assumption. -/
-local instance directLimit_decidableEq : DecidableEq I := Classical.decEq I
+attribute [local instance] Classical.decEq
 
 /-- Lemma 10.8.3: the categorical colimit of a directed system of modules is canonically
 isomorphic to its explicit disjoint-union quotient presentation. -/

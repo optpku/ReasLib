@@ -329,18 +329,3 @@ theorem exists_unit_speed_geodesic_germ_in_range
 end GermInRange
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry
-
-@[reducible] alias PreservesGeodesics := DifferentialGeometry.Geometry.preservesGeodesics
-end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.PreservesGeodesics
-
-alias is_geodesic_on := DifferentialGeometry.Geometry.preservesGeodesics.is_geodesic_on
-end DifferentialGeometry.Geometry.PreservesGeodesics
-
-namespace DifferentialGeometry.Geometry
-
-@[reducible] alias IsUnitSpeedGeodesicGermIn := DifferentialGeometry.Geometry.isUnitSpeedGeodesicGermIn
-end DifferentialGeometry.Geometry

@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
@@ -63,15 +64,8 @@ section Volume
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanRellich : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanRellich : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevEuclideanRellich : OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_SobolevEuclideanRellich : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_SobolevEuclideanRellich : MeasurableNeg E := by
-  infer_instance
-local instance instFactOneLeTwo_SobolevEuclideanRellich : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 /-! ### Supported `H¹` subspace -/
 

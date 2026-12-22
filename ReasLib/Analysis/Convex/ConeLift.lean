@@ -13,6 +13,7 @@ import Mathlib.Tactic.Linarith
 public import ReasLib.Analysis.Convex.FinitelyGeneratedCone
 import ReasLib.LinearAlgebra.Matrix.MulVecOrder
 public import ReasLib.Optimization.FourierMotzkin.Iteration
+import all ReasLib.Optimization.FourierMotzkin.Iteration
 
 /-!
 # A homogeneous lift for finitely generated cones
@@ -307,14 +308,6 @@ private lemma cast_fin_fn_eq_comp
   cases h
   rfl
 
-/-- When one more coefficient coordinate remains, its tail length is the
-previous tail length minus one. -/
-private lemma lifted_tail_succ_eq
-    {k t : ℕ} (ht : t < k) :
-    k - t = (k - (t + 1)) + 1 := by
-  -- This is the arithmetic normalization needed to decompose the stage-`t` witness by `Fin.snoc`.
-  omega
-
 /-- Rewriting the stage-`t` feasibility witness by decomposing the
 surviving coefficient block as a casted `Fin.snoc`. -/
 private lemma append_snoc_stage_feasibility_iff
@@ -331,7 +324,7 @@ private lemma append_snoc_stage_feasibility_iff
             (lifted_fourier_stage_dim_eq_tail R t (Nat.le_of_lt ht)).symm)
           (Fin.append x
             (cast
-              (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq ht).symm)
+              (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq ht).symm)
               (Fin.snoc z last))) ≤
       fourier_stage_rhs (liftedConeMatrix R) 0 t
     ↔
@@ -349,7 +342,7 @@ private lemma append_snoc_stage_feasibility_iff
             (lifted_fourier_stage_dim_eq_tail R t (Nat.le_of_lt ht)).symm)
           (Fin.append x
             (cast
-              (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq ht).symm)
+              (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq ht).symm)
               (Fin.snoc z last))) =
       cast
           (congrArg
@@ -359,7 +352,7 @@ private lemma append_snoc_stage_feasibility_iff
     let hEqTail :=
       lifted_fourier_stage_dim_eq_tail R t (Nat.le_of_lt ht)
     let htail : k - t = (k - (t + 1)) + 1 :=
-      lifted_tail_succ_eq ht
+      FourierMotzkin.tail_length_succ_eq ht
     let hsum : n + (k - t) = (n + (k - (t + 1))) + 1 := by
       simp [htail, Nat.add_assoc]
     let hDim := (lifted_fourier_stage_dim_tail_succ R ht).1
@@ -439,7 +432,7 @@ private lemma matrix_cone_iff_exists_stage_feasible
       · intro hx
         rcases (ih x htle).mp hx with ⟨w, hw⟩
         let w' : Fin ((k - (t + 1)) + 1) → ℝ :=
-          cast (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt)) w
+          cast (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt)) w
         let z : Fin (k - (t + 1)) → ℝ := fun i ↦ w' i.castSucc
         let last : ℝ := w' (Fin.last (k - (t + 1)))
         have hsnoc : Fin.snoc z last = w' := by
@@ -447,11 +440,11 @@ private lemma matrix_cone_iff_exists_stage_feasible
           exact Fin.snoc_init_self (α := fun _ ↦ ℝ) w'
         have hw_tail :
             cast
-              (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt).symm)
+              (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt).symm)
               (Fin.snoc z last) = w := by
           -- Casting the reconstructed `Fin.snoc` tuple back recovers the original witness `w`.
           simpa [w'] using congrArg
-            (cast (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt).symm))
+            (cast (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt).symm))
             hsnoc
         have hw_cast :
             fourier_stage_matrix (liftedConeMatrix R) t *ᵥ
@@ -461,7 +454,7 @@ private lemma matrix_cone_iff_exists_stage_feasible
                     (lifted_fourier_stage_dim_eq_tail R t htle).symm)
                   (Fin.append x
                     (cast
-                      (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt).symm)
+                      (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt).symm)
                       (Fin.snoc z last))) ≤
               fourier_stage_rhs (liftedConeMatrix R) 0 t := by
           -- Rewrite the old witness `w` into the casted `Fin.snoc` form needed for the step lemma.
@@ -511,7 +504,7 @@ private lemma matrix_cone_iff_exists_stage_feasible
                     (lifted_fourier_stage_dim_eq_tail R t htle).symm)
                   (Fin.append x
                     (cast
-                      (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt).symm)
+                      (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt).symm)
                       (Fin.snoc z last))) ≤
               fourier_stage_rhs (liftedConeMatrix R) 0 t := by
           -- Undo the adapter to recover the stage-`t` witness in the theorem statement.
@@ -519,7 +512,7 @@ private lemma matrix_cone_iff_exists_stage_feasible
         refine (ih x htle).mpr ?_
         refine ⟨
           cast
-            (congrArg (fun q ↦ Fin q → ℝ) (lifted_tail_succ_eq htlt).symm)
+            (congrArg (fun q ↦ Fin q → ℝ) (FourierMotzkin.tail_length_succ_eq htlt).symm)
             (Fin.snoc z last),
           ?_⟩
         simpa using hw_cast
@@ -554,7 +547,7 @@ lemma matrix_cone_iff_terminal_lifted_feasible
           have hi : Fin.cast hZero (Fin.castAdd (k - k) i) = i := by
             ext
             simp
-          simpa [Function.comp, hi]
+          simp [Function.comp, hi]
       | right i =>
           exfalso
           exact fin_sub_self_false i
@@ -613,7 +606,7 @@ lemma matrix_cone_iff_terminal_lifted_feasible
           have hi : Fin.cast hZero (Fin.castAdd (k - k) i) = i := by
             ext
             simp
-          simpa [Function.comp, hi]
+          simp [Function.comp, hi]
       | right i =>
           exfalso
           exact fin_sub_self_false i

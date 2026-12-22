@@ -159,15 +159,15 @@ theorem eulerFactor_eq_prod (f : P ⟶ P) (d : ℕ) (a b : ℤ)
       (Polynomial.expand R d (LinearMap.charpolyRev (ModuleCat.Hom.hom (f.f i))))
   have outside (a b : ℤ) (ha : P.IsStrictlyGE a) (hb : P.IsStrictlyLE b)
       (i : ℤ) (hi : i ∉ Finset.Icc a b) : term i = 1 := by
-    haveI : P.IsStrictlyGE a := ha
-    haveI : P.IsStrictlyLE b := hb
+    have : P.IsStrictlyGE a := ha
+    have : P.IsStrictlyLE b := hb
     have hz : Limits.IsZero (P.X i) := by
       by_cases hia : i < a
       · exact P.isZero_of_isStrictlyGE a i hia
       · have hbi : b < i := lt_of_not_ge fun hib ↦
           hi (Finset.mem_Icc.mpr ⟨le_of_not_gt hia, hib⟩)
         exact P.isZero_of_isStrictlyLE b i hbi
-    haveI : Subsingleton (P.X i) := ModuleCat.subsingleton_of_isZero hz
+    have : Subsingleton (P.X i) := ModuleCat.subsingleton_of_isZero hz
     dsimp only [term]
     split <;> simp [LinearMap.eulerFactor_of_subsingleton,
       LinearMap.charpolyRev_of_subsingleton]

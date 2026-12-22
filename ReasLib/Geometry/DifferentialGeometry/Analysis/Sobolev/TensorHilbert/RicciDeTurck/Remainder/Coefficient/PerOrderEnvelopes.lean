@@ -207,17 +207,6 @@ theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceC
   intro x
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem ricciFirstOrderKoszulCoeff_eq_ccOperatorFieldComp
-    (g₀ g₁ : SmoothRiemannianMetric I M) :
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciFirstOrderKoszulCoeff
-        (I := I) g₀ g₁ =
-      ccOperatorFieldComp (I := I) (M := M) g₀ 3 1 2 (raisedKoszul (I := I) g₀ g₁)
-        (pureTrace g₀ g₁ 1) :=
-  ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0
-    (I := I) (M := M) g₀ g₁
-
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
 /-- The lowered and raised Koszul tensors have the same norm. A single
 Sobolev estimate controls both pointwise orders used in products. -/

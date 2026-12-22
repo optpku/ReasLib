@@ -109,6 +109,7 @@ private def cycleNextIndex (C : CycleSupport V) (i : Fin C.length) : Fin C.lengt
 private def cyclePrevIndex (C : CycleSupport V) (i : Fin C.length) : Fin C.length :=
   (finRotate C.length).symm i
 
+omit [Fintype V] in
 /-- The predecessor index maps back to `i` under one cyclic successor
 step. -/
 private lemma cycleNextIndex_prev (C : CycleSupport V) (i : Fin C.length) :
@@ -117,6 +118,7 @@ private lemma cycleNextIndex_prev (C : CycleSupport V) (i : Fin C.length) :
   simpa [cycleNextIndex, cyclePrevIndex] using
     Equiv.apply_symm_apply (finRotate C.length) i
 
+omit [Fintype V] in
 /-- Applying the predecessor to the cyclic successor returns the original
 index. -/
 private lemma cyclePrevIndex_next (C : CycleSupport V) (i : Fin C.length) :
@@ -126,6 +128,7 @@ private lemma cyclePrevIndex_next (C : CycleSupport V) (i : Fin C.length) :
   simpa [cycleNextIndex, cyclePrevIndex] using
     Equiv.symm_apply_apply (finRotate C.length) i
 
+omit [Fintype V] in
 /-- The predecessor of a cycle index is never the index itself. -/
 private lemma cyclePrevIndex_ne (C : CycleSupport V) (i : Fin C.length) :
     cyclePrevIndex C i ≠ i := by
@@ -134,7 +137,7 @@ private lemma cyclePrevIndex_ne (C : CycleSupport V) (i : Fin C.length) :
   -- fix `i` either.
   have hmove : finRotate C.length i ≠ i := by
     have hsupport : i ∈ (finRotate C.length).support := by
-      simpa [support_finRotate_of_le (le_trans (by decide : 2 ≤ 3) C.length_ge_three)]
+      simp [support_finRotate_of_le (le_trans (by decide : 2 ≤ 3) C.length_ge_three)]
     exact Equiv.Perm.mem_support.mp hsupport
   intro hprev
   have hfixed : finRotate C.length i = i := by
@@ -155,6 +158,7 @@ private noncomputable def oddCycleEdgeMultiplier
     (C : CycleSupport V) : Sym2 V → ℝ :=
   fun e ↦ ∑ i : Fin C.length, if e = cycleEdge C i then (1 / 2 : ℝ) else 0
 
+omit [Fintype V] in
 /-- Every indexed cycle edge is an actual edge of `G` when `C` is
 contained in `G`. -/
 private lemma cycleEdge_mem_edgeSet
@@ -167,10 +171,11 @@ private lemma cycleEdge_mem_edgeSet
       cycleNextIndex C i =
         ⟨(i.1 + 1) % C.length,
           Nat.mod_lt _ (Nat.lt_of_lt_of_le (by decide) C.length_ge_three)⟩ := by
-    simpa [cycleNextIndex, Fin.add_def] using (finRotate_apply (n := C.length) i)
+    simp [cycleNextIndex, Fin.add_def]
   rw [cycleEdge, SimpleGraph.mem_edgeSet, hnext]
   exact hC i
 
+omit [Fintype V] in
 /-- The odd-cycle edge multipliers are coordinatewise nonnegative. -/
 private lemma oddCycleEdgeMultiplier_nonneg
     (C : CycleSupport V) :
@@ -181,9 +186,10 @@ private lemma oddCycleEdgeMultiplier_nonneg
   refine Finset.sum_nonneg ?_
   intro i hi
   by_cases h : e = cycleEdge C i
-  · simp [oddCycleEdgeMultiplier, h]
-  · simp [oddCycleEdgeMultiplier, h]
+  · simp [h]
+  · simp [h]
 
+omit [Fintype V] in
 /-- A nonzero odd-cycle edge multiplier can only occur on an actual edge
 of `G`. -/
 private lemma oddCycleEdgeMultiplier_support
@@ -225,6 +231,7 @@ private lemma oddCycleEdgeMultiplier_sum
           rw [Finset.sum_const, nsmul_eq_mul]
           simp [div_eq_mul_inv]
 
+omit [Fintype V] in
 /-- A cycle vertex belongs to exactly the two incident indexed cycle
 edges, written in the successor-facing `finRotate` normal form. -/
 private lemma mem_cycleEdge_iff
@@ -242,6 +249,7 @@ private lemma mem_cycleEdge_iff
     · exact Or.inl rfl
     · exact Or.inr (by rw [hmem])
 
+omit [Fintype V] in
 /-- Vertices outside the cycle support lie on no indexed cycle edge. -/
 private lemma not_mem_cycleEdge_of_not_vertex
     (C : CycleSupport V) {v : V}
@@ -454,6 +462,7 @@ private lemma webForwardBlockStartCount
       simpa [a, f] using h
   simpa using (Fintype.card_congr (Equiv.ofBijective f hf_bij)).symm
 
+omit [Fintype V] in
 /-- Summing the constant web multiplier `1 / (k + 1)` over the `n`
 labelled web blocks has floored total `⌊n / (k + 1)⌋`. -/
 private lemma webBlockMultiplier_floor
@@ -484,6 +493,7 @@ private lemma webBlockMultiplier_floor
   rw [hfloor]
   exact hcast
 
+omit [Fintype V] in
 /-- For an odd antihole support, summing the constant multiplier
 `2 / (|H| - 1)` over the `|H|` cyclic clique candidates has floored total `2`. -/
 private lemma antiholeCliqueMultiplier_floor
@@ -556,7 +566,7 @@ theorem SimpleGraph.isEdgeRelaxationChvatalInequality_oddCycle
     · exact ⟨1, by simp [stableSetIndicator, hv]⟩
     · exact ⟨0, by simp [stableSetIndicator, hv]⟩
   · -- The aggregated incidence vector is exactly the cycle-support indicator.
-    simpa [oddCycleEdgeMultiplier_coefficients]
+    simp [oddCycleEdgeMultiplier_coefficients]
   · -- The floored total multiplier is the odd-cycle right-hand side.
     exact (oddCycleEdgeMultiplier_floor C hodd).symm
 
@@ -567,6 +577,7 @@ private noncomputable def webForwardBlock
     (W : WebSupport V) (i : Fin W.length) : Finset V :=
   (Finset.univ.filter fun j : Fin W.length ↦ Fin.cyclicOffset i j ≤ W.width).map W.verts
 
+omit [Fintype V] in
 /-- A labelled vertex lies in the forward block from `i` exactly when
 its cyclic offset from `i` is at most `W.width`. -/
 private lemma mem_webForwardBlock_iff
@@ -576,6 +587,7 @@ private lemma mem_webForwardBlock_iff
   -- Unfold the filtered map and use injectivity of `W.verts` to recover the index condition.
   simp [webForwardBlock]
 
+omit [Fintype V] in
 /-- Two vertices lying in the same forward block have mutual cyclic
 distance at most `W.width` in one direction. -/
 private lemma cyclicOffset_le_of_common_webStart
@@ -602,6 +614,7 @@ private lemma cyclicOffset_le_of_common_webStart
       fin_omega
     simpa [Fin.cyclicOffset_eq_sub_val] using hjk
 
+omit [Fintype V] in
 /-- Each forward web block is a clique of `G` when `W` is contained in
 `G`. -/
 private lemma webForwardBlock_isClique
@@ -623,9 +636,10 @@ private lemma webForwardBlock_isClique
   have hne : j ≠ k := by
     intro hEq
     apply hab
-    simpa [hEq]
+    simp [hEq]
   exact hW j k hne hjk
 
+omit [Fintype V] in
 /-- Vertices outside `W.vertexFinset` do not belong to any forward web
 block. -/
 private lemma not_mem_webForwardBlock_of_not_vertex
@@ -644,6 +658,7 @@ private noncomputable def webForwardBlockMultiplier
     (W : WebSupport V) : Finset V → ℝ :=
   fun K ↦ ∑ i : Fin W.length, if K = webForwardBlock W i then (1 / (W.width + 1 : ℝ)) else 0
 
+omit [Fintype V] in
 /-- The web block multipliers are coordinatewise nonnegative. -/
 private lemma webForwardBlockMultiplier_nonneg
     (W : WebSupport V) :
@@ -659,7 +674,7 @@ private lemma webForwardBlockMultiplier_nonneg
   intro i hi
   by_cases hEq : K = webForwardBlock W i
   · simpa [hEq] using hconst_nonneg
-  · simp [webForwardBlockMultiplier, hEq]
+  · simp [hEq]
 
 /-- A nonzero web multiplier can only occur on a clique of `G`. -/
 private lemma webForwardBlockMultiplier_support
@@ -760,7 +775,7 @@ private lemma webForwardBlockMultiplier_coefficients
               (∑ i : Fin W.length,
                 (if K = webForwardBlock W i then (1 / (W.width + 1 : ℝ)) else 0) *
                   (if W.verts j ∈ K then 1 else 0)) := by
-                simp [webForwardBlockMultiplier, Finset.mul_sum]
+                simp [webForwardBlockMultiplier]
       _ = ∑ i : Fin W.length, ∑ K : Finset V,
             (if K = webForwardBlock W i then (1 / (W.width + 1 : ℝ)) else 0) *
               (if W.verts j ∈ K then 1 else 0) := by
@@ -786,7 +801,7 @@ private lemma webForwardBlockMultiplier_coefficients
               (∑ i : Fin W.length,
                 (if K = webForwardBlock W i then (1 / (W.width + 1 : ℝ)) else 0) *
                   (if v ∈ K then 1 else 0)) := by
-                simp [webForwardBlockMultiplier, Finset.mul_sum]
+                simp [webForwardBlockMultiplier]
       _ = ∑ i : Fin W.length, ∑ K : Finset V,
             (if K = webForwardBlock W i then (1 / (W.width + 1 : ℝ)) else 0) *
               (if v ∈ K then 1 else 0) := by
@@ -839,6 +854,7 @@ private noncomputable def antiholeAlternatingClique
     (H : AntiholeSupport V) (i : Fin H.length) : Finset V :=
   Finset.univ.image fun a : Fin ((H.length - 1) / 2) ↦ H.verts (i + antiholeShift H a)
 
+omit [Fintype V] in
 /-- A labelled vertex belongs to the alternating antihole clique
 starting at `i` exactly when it is reached by one of the chosen even offsets. -/
 private lemma mem_antiholeAlternatingClique_iff
@@ -854,6 +870,7 @@ private lemma mem_antiholeAlternatingClique_iff
   · rintro ⟨a, rfl⟩
     exact Finset.mem_image.mpr ⟨a, Finset.mem_univ a, rfl⟩
 
+omit [Fintype V] in
 /-- The positive even offsets used in the antihole certificate are
 pairwise distinct. -/
 private lemma antiholeShift_injective
@@ -876,6 +893,7 @@ private lemma cyclic_offset_add_left {m : ℕ} [NeZero m]
   rw [Fin.cyclicOffset_eq_sub_val, Fin.cyclicOffset_eq_sub_val]
   exact congrArg Fin.val (by abel : (i + k) - (i + j) = k - j)
 
+omit [Fintype V] in
 /-- Each alternating antihole clique is a clique of `G` under the
 contained-antihole hypothesis. -/
 private lemma antiholeAlternatingClique_isClique
@@ -919,6 +937,7 @@ private lemma antiholeAlternatingClique_isClique
     exact hback_shift
   exact hH (i + antiholeShift H a) (i + antiholeShift H b) hab_idx hforw hback
 
+omit [Fintype V] in
 /-- Vertices outside `H.vertexFinset` do not belong to any alternating
 antihole clique. -/
 private lemma not_mem_antiholeAlternatingClique_of_not_vertex
@@ -976,6 +995,7 @@ private noncomputable def antiholeAlternatingCliqueMultiplier
   fun K ↦ ∑ i : Fin H.length,
     if K = antiholeAlternatingClique H i then (2 / (H.length - 1 : ℝ)) else 0
 
+omit [Fintype V] in
 /-- The alternating-antihole clique multipliers are coordinatewise
 nonnegative. -/
 private lemma antiholeAlternatingCliqueMultiplier_nonneg
@@ -993,8 +1013,9 @@ private lemma antiholeAlternatingCliqueMultiplier_nonneg
   intro i hi
   by_cases hEq : K = antiholeAlternatingClique H i
   · simpa [hEq] using hconst_nonneg
-  · simp [antiholeAlternatingCliqueMultiplier, hEq]
+  · simp [hEq]
 
+omit [Fintype V] in
 /-- A nonzero alternating-antihole multiplier can only occur on a
 clique of `G`. -/
 private lemma antiholeAlternatingCliqueMultiplier_support
@@ -1107,7 +1128,7 @@ private lemma antiholeAlternatingCliqueMultiplier_coefficients
                 (if K = antiholeAlternatingClique H i
                   then (2 / (H.length - 1 : ℝ)) else 0) *
                   (if H.verts j ∈ K then 1 else 0)) := by
-                simp [antiholeAlternatingCliqueMultiplier, Finset.mul_sum]
+                simp [antiholeAlternatingCliqueMultiplier]
       _ = ∑ i : Fin H.length, ∑ K : Finset V,
             (if K = antiholeAlternatingClique H i
               then (2 / (H.length - 1 : ℝ)) else 0) *
@@ -1136,7 +1157,7 @@ private lemma antiholeAlternatingCliqueMultiplier_coefficients
                 (if K = antiholeAlternatingClique H i
                   then (2 / (H.length - 1 : ℝ)) else 0) *
                   (if v ∈ K then 1 else 0)) := by
-                simp [antiholeAlternatingCliqueMultiplier, Finset.mul_sum]
+                simp [antiholeAlternatingCliqueMultiplier]
       _ = ∑ i : Fin H.length, ∑ K : Finset V,
             (if K = antiholeAlternatingClique H i
               then (2 / (H.length - 1 : ℝ)) else 0) *

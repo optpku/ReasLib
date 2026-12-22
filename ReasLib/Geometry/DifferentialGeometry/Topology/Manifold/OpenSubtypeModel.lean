@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OpenSubtype
+import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
 
 noncomputable section
 
@@ -23,18 +24,13 @@ theorem extChartAt_opens_source (U : TopologicalSpace.Opens E) (a : U) :
     OpenPartialHomeomorph.subtypeRestr_source, chartAt_self_eq, OpenPartialHomeomorph.refl_source,
     Set.preimage_univ]
 
-theorem extChartAt_opens_target (U : TopologicalSpace.Opens E) (a : U) :
-    (extChartAt 𝓘(ℝ, E) a).target = (U : Set E) := by
-  simp [extChartAt, TopologicalSpace.Opens.chartAt_eq,
-    OpenPartialHomeomorph.subtypeRestr_def, chartAt_self_eq, mfld_simps]
-
 theorem extChartAt_opens_symm_apply (U : TopologicalSpace.Opens E) (a x : U) :
     (extChartAt 𝓘(ℝ, E) a).symm (x : E) = x :=
   (extChartAt 𝓘(ℝ, E) a).left_inv (by rw [extChartAt_opens_source]; trivial)
 
 theorem mem_interior_extChartAt_opens_target (U : TopologicalSpace.Opens E) (a x : U) :
     (x : E) ∈ interior (extChartAt 𝓘(ℝ, E) a).target := by
-  rw [extChartAt_opens_target, U.isOpen.interior_eq]
+  rw [interior_extChartAt_opens_target]
   exact x.property
 
 theorem continuousLinearMapAt_opens_model (U : TopologicalSpace.Opens E) (a x : U) :

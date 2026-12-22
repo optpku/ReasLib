@@ -28,19 +28,21 @@ private theorem boundaryInclusion_apply (x : Fin n → ℝ) :
   ext i
   refine Fin.cases ?_ (fun j => ?_) i <;> rfl
 
-private theorem linear_form_apply (L : (Fin n → ℝ) →L[ℝ] ℝ) (x : Fin n → ℝ) :
-    L x = ∑ i, x i * L (Pi.single i 1) := by
+theorem _root_.DifferentialGeometry.Topology.MorseExistence.clm_apply_eq_sum
+    (L : (Fin n → ℝ) →L[ℝ] ℝ) (v : Fin n → ℝ) :
+    L v = ∑ i, v i * L (Pi.single i 1) := by
   have hb (i : Fin n) : (fun j : Fin n => if i = j then (1 : ℝ) else 0) = Pi.single i 1 := by
     ext j
     simp [Pi.single_apply, eq_comm]
-  simpa only [hb, smul_eq_mul, ContinuousLinearMap.coe_coe] using L.toLinearMap.pi_apply_eq_sum_univ x
+  simpa only [hb, smul_eq_mul, ContinuousLinearMap.coe_coe] using
+    L.toLinearMap.pi_apply_eq_sum_univ v
 
 private theorem exists_coordinate_ne_zero (L : (Fin n → ℝ) →L[ℝ] ℝ) (hL : L ≠ 0) :
     ∃ i, L (Pi.single i 1) ≠ 0 := by
   by_contra! h
   apply hL
   ext x
-  rw [linear_form_apply]
+  rw [MorseExistence.clm_apply_eq_sum]
   simp [h]
 
 theorem exists_contDiff_boundary_tangent_vector_field
@@ -142,7 +144,7 @@ theorem exists_contDiff_boundary_tangent_vector_field
       simp [hp]
     · have hQne := (hQpos p (subset_tsupport ρ hp)).ne'
       change L p (V p) = -ρ p * dt p
-      rw [linear_form_apply]
+      rw [MorseExistence.clm_apply_eq_sum]
       calc
         _ = (-ρ p * dt p / Q p) * Q p := by
           rw [Finset.mul_sum]

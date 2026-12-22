@@ -11,7 +11,11 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.AdditiveForget
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
 

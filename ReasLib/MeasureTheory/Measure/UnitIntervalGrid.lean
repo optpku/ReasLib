@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Measure.UnitInterval
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
@@ -35,7 +36,7 @@ namespace MeasureTheory
 
 /-- The finite measure obtained by restricting Lebesgue measure to the unit interval. -/
 @[expose] def FiniteMeasure.unitIntervalVolume : FiniteMeasure ℝ :=
-  ⟨volume.restrict (Set.Icc (0 : ℝ) 1), inferInstance⟩
+  ⟨volumeUnitInterval, inferInstance⟩
 
 /-- The uniform empirical probability measure on the mesh
 `{k / (n + 1) | 0 ≤ k ≤ n + 1}`, with weight `1 / (n + 2)` at each point. -/
@@ -115,7 +116,8 @@ theorem FiniteMeasure.tendsto_unitIntervalDiracRiemann :
   -- Proof comment: weak convergence of finite measures is equivalent to convergence of all bounded
   -- continuous real-valued test integrals, and the previous helpers identify those integrals with
   -- the closed-grid Riemann sums.
-  simpa [FiniteMeasure.integral_unitIntervalDiracRiemann_eq_sum, FiniteMeasure.unitIntervalVolume] using
+  simpa [FiniteMeasure.integral_unitIntervalDiracRiemann_eq_sum, FiniteMeasure.unitIntervalVolume,
+    volumeUnitInterval] using
     ReasLib.OneVariable.tendsto_unitIntervalClosedGridRiemannSum f
 
 end MeasureTheory

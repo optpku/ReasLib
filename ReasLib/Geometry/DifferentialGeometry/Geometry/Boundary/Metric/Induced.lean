@@ -20,7 +20,6 @@ import Mathlib.Analysis.Calculus.ContDiff.Comp
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.LocallyConvex.Bounded
 
-
 noncomputable section
 
 open Set Function Topology Bundle Manifold MeasureTheory Bornology
@@ -81,11 +80,6 @@ private lemma projE_comp_Phi (I : ModelWithCorners ℝ E H)
   change hI.projE (Phi I e) = e
   rw [Phi_eq]
   simpa [Function.comp] using h1.trans h2
-
-private lemma infty_ne_zero_withTopENat : (∞ : WithTop ℕ∞) ≠ 0 := by
-  intro h
-  have h' : ((⊤ : ℕ∞) : WithTop ℕ∞) = ((0 : ℕ∞) : WithTop ℕ∞) := h
-  exact ENat.top_ne_zero (WithTop.coe_eq_coe.mp h')
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusion_contMDiff
@@ -172,7 +166,6 @@ private local instance (x : BoundaryManifold I M) :
     ContinuousAdd (TangentSpace hI.boundaryI x →L[ℝ] ℝ) :=
   (ContinuousLinearMap.isTopologicalAddGroup (𝕜₁ := ℝ) (𝕜₂ := ℝ)).toContinuousAdd
 
-
 noncomputable def boundaryInclusionMfderiv (x : BoundaryManifold I M) :
     TangentSpace hI.boundaryI x →L[ℝ] TangentSpace I (x : M) :=
   mfderiv hI.boundaryI I (boundaryInclusion I M) x
@@ -202,7 +195,7 @@ omit [FiniteDimensional ℝ E] in
 private lemma boundaryInclusion_mdifferentiableAt (x : BoundaryManifold I M) :
     MDifferentiableAt hI.boundaryI I (boundaryInclusion I M) x :=
   (boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt
-    infty_ne_zero_withTopENat
+    infty_ne_zero
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusionMfderiv_model_eq_fderiv (x : BoundaryManifold I M) :

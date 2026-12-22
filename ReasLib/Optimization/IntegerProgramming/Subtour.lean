@@ -8,15 +8,18 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SubtourFace
+import all ReasLib.Optimization.IntegerProgramming.SubtourFace
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Combinatorics.SimpleGraph.CutCoordinates
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.TravelingSalesmanPolytope
+public import ReasLib.Optimization.IntegerProgramming.SubtourFacets
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
 import ReasLib.LinearAlgebra.Dual.Kernel
 import ReasLib.LinearAlgebra.Matrix.Dual
 import ReasLib.LinearAlgebra.Submodule.Product
 import ReasLib.Optimization.IntegerProgramming.Permutahedron.SubsetSum
+import all ReasLib.Combinatorics.SimpleGraph.CompleteGraphEdges
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -289,18 +292,6 @@ lemma subtourCrossEdge_injective
     simp at hval
     omega
 
-/-- A consecutive edge crosses an initial block exactly at its boundary. -/
-private lemma cutIncidenceVector_pathEdgeOfIndex_of_initialSegment
-    {n : ℕ} (S : Finset (Fin n)) (p : ℕ) (σ : Equiv.Perm (Fin n))
-    (hσ : ∀ t : Fin n, σ t ∈ S ↔ (t : ℕ) < p)
-    (k : Fin (n - 1)) :
-    completeGraphCutIncidenceVector S (path_edge_of_index σ k) =
-      if ((k : ℕ) < p) = ((k : ℕ) + 1 < p) then 0 else 1 := by
-  -- Rewrite both endpoint memberships using the initial-segment description.
-  unfold path_edge_of_index
-  rw [completeGraphCutIncidenceVector_apply_pair]
-  simp only [hσ]
-
 /-- Every edge between the two blocks has cut value one. -/
 private lemma subtourCrossEdge_cutValue
     {n p : ℕ} (hp : p ≤ n) (S : Finset (Fin n)) (σ : Equiv.Perm (Fin n))
@@ -318,31 +309,18 @@ private lemma subtourCrossEdge_cutValue
     simp
   simp [hi, hj]
 
-/-- A block of size at least two has a first position. -/
-private lemma subtourFirstPosition_lt {m : ℕ} (hm : 2 ≤ m) : 0 < m := by
-  omega
-
-/-- A block of size at least two has a final position. -/
-private lemma subtourLastPosition_lt {m : ℕ} (hm : 2 ≤ m) : m - 1 < m := by
-  omega
-
-/-- Successor indices in `Fin (m - 1)` give positions in `Fin m`. -/
-private lemma subtourNonzeroPosition_lt
-    {m : ℕ} (hm : 2 ≤ m) (i : Fin (m - 1)) : i.1 + 1 < m := by
-  omega
-
 /-- The first position of a nontrivial block. -/
 private def subtourFirstPosition {m : ℕ} (hm : 2 ≤ m) : Fin m :=
-  ⟨0, subtourFirstPosition_lt hm⟩
+  ⟨0, lt_of_lt_of_le zero_lt_two hm⟩
 
 /-- The final position of a nontrivial block. -/
 private def subtourLastPosition {m : ℕ} (hm : 2 ≤ m) : Fin m :=
-  ⟨m - 1, subtourLastPosition_lt hm⟩
+  ⟨m - 1, Internal.subtourLastPosition_lt hm⟩
 
 /-- The nonzero block position indexed by `i : Fin (m - 1)`. -/
 private def subtourNonzeroPosition
     {m : ℕ} (hm : 2 ≤ m) (i : Fin (m - 1)) : Fin m :=
-  ⟨i.1 + 1, subtourNonzeroPosition_lt hm i⟩
+  ⟨i.1 + 1, Internal.subtourNonzeroPosition_lt hm i⟩
 
 /-- The first block position has value zero. -/
 @[simp] private lemma subtourFirstPosition_val
@@ -410,12 +388,6 @@ block. -/
   -- Compare the explicit values of the two positions.
   apply Fin.ext
   simp [Fin.val_rev]
-  omega
-
-/-- The upper shore-size bound leaves at least two vertices in the
-complement block. -/
-private lemma subtourRightBlock_two_le
-    {n p : ℕ} (hpLower : 2 ≤ p) (hpUpper : p ≤ n - 2) : 2 ≤ n - p := by
   omega
 
 /-- Swap the last position of a block with a prescribed nonzero
@@ -576,7 +548,7 @@ private lemma subtourBlockTour_boundaryEdge
     path_edge_of_index (subtourBlockTourPerm (by omega) σ ρ₁ ρ₂)
         ⟨p - 1, by omega⟩ =
       subtourCrossEdge (by omega) σ (ρ₁ (subtourLastPosition hpLower))
-        (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) := by
+        (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) := by
   -- Identify the two path endpoints through the block chart, then use endpoint extensionality.
   let τ := subtourBlockTourPerm (by omega) σ ρ₁ ρ₂
   apply Subtype.ext
@@ -588,7 +560,7 @@ private lemma subtourBlockTour_boundaryEdge
     simp
   have hright : (⟨p, by omega⟩ : Fin n) =
       subtourRightPosition (by omega)
-        (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper)) := by
+        (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper)) := by
     ext
     simp
   have hleftEval : τ ⟨p - 1, by omega⟩ =
@@ -597,40 +569,40 @@ private lemma subtourBlockTour_boundaryEdge
     exact subtourBlockTourPerm_apply_left (by omega) σ ρ₁ ρ₂ _
   have hrightEval : τ ⟨p, by omega⟩ =
       σ (subtourRightPosition (by omega)
-        (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper)))) := by
+        (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper)))) := by
     rw [hright]
     exact subtourBlockTourPerm_apply_right (by omega) σ ρ₁ ρ₂ _
   have hrightEval' : τ ⟨p - 1 + 1, by omega⟩ =
       σ (subtourRightPosition (by omega)
-        (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper)))) := by
+        (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper)))) := by
     have hpos : (⟨p - 1 + 1, by omega⟩ : Fin n) = ⟨p, by omega⟩ := by
       apply Fin.ext
       exact Nat.sub_add_cancel (by omega)
     rw [hpos, hrightEval]
   let boundary : Fin (n - 1) := ⟨p - 1, by omega⟩
-  have hleftNamed : τ (leftPosition boundary) =
+  have hleftNamed : τ (Fin.leftIndex boundary) =
       σ (subtourLeftPosition (by omega) (ρ₁ (subtourLastPosition hpLower))) := by
     calc
-      τ (leftPosition boundary) =
+      τ (Fin.leftIndex boundary) =
           τ (subtourLeftPosition (by omega) (subtourLastPosition hpLower)) := by
             apply congrArg τ
             apply Fin.ext
-            simp [boundary, leftPosition]
+            simp [boundary, Fin.leftIndex]
       _ = σ (subtourLeftPosition (by omega) (ρ₁ (subtourLastPosition hpLower))) :=
         subtourBlockTourPerm_apply_left (by omega) σ ρ₁ ρ₂ _
   have hrightNamed : τ (rightPosition boundary) =
       σ (subtourRightPosition (by omega)
-        (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper)))) := by
+        (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper)))) := by
     calc
       τ (rightPosition boundary) =
           τ (subtourRightPosition (by omega)
-            (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) := by
+            (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) := by
               apply congrArg τ
               apply Fin.ext
               simp [boundary, rightPosition]
               omega
       _ = σ (subtourRightPosition (by omega)
-          (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper)))) :=
+          (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper)))) :=
         subtourBlockTourPerm_apply_right (by omega) σ ρ₁ ρ₂ _
   rw [mem_pathEdgeOfIndex_iff]
   unfold subtourCrossEdge
@@ -645,7 +617,7 @@ private lemma subtourBlockTour_closingEdge
     (ρ₁ : Equiv.Perm (Fin p)) (ρ₂ : Equiv.Perm (Fin (m + 2 - p))) :
     hamiltonian_tour_closing_edge (subtourBlockTourPerm (by omega) σ ρ₁ ρ₂) =
       subtourCrossEdge (by omega) σ (ρ₁ (subtourFirstPosition hpLower))
-        (ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper))) := by
+        (ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper))) := by
   -- The first and last global positions are the first left and last right block positions.
   apply Subtype.ext
   change
@@ -653,14 +625,14 @@ private lemma subtourBlockTour_closingEdge
         subtourBlockTourPerm (by omega) σ ρ₁ ρ₂ (hamiltonian_tour_last_position m)) =
       s(σ (subtourLeftPosition (by omega) (ρ₁ (subtourFirstPosition hpLower))),
         σ (subtourRightPosition (by omega)
-          (ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper)))))
+          (ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper)))))
   have hfirst : (0 : Fin (m + 2)) =
       subtourLeftPosition (by omega) (subtourFirstPosition hpLower) := by
     ext
     simp
   have hlast : hamiltonian_tour_last_position m =
       subtourRightPosition (by omega)
-        (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper)) := by
+        (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper)) := by
     ext
     simp [hamiltonian_tour_last_position]
     omega
@@ -682,10 +654,10 @@ private lemma subtourCrossEdge_mem_blockTour_iff
         hamiltonian_tour_edge_finset (subtourBlockTourPerm (by omega) σ ρ₁ ρ₂) ↔
       subtourCrossEdge (by omega) σ i j =
           subtourCrossEdge (by omega) σ (ρ₁ (subtourLastPosition hpLower))
-            (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) ∨
+            (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) ∨
         subtourCrossEdge (by omega) σ i j =
           subtourCrossEdge (by omega) σ (ρ₁ (subtourFirstPosition hpLower))
-            (ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper))) := by
+            (ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper))) := by
   obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le (show 2 ≤ n by omega)
   rw [Nat.add_comm] at hm
   subst n
@@ -738,9 +710,9 @@ lemma subtourBlockTour_crossCoordinate
           (i, j) = (ρ₁ ⟨0, by omega⟩, ρ₂ ⟨n - p - 1, by omega⟩) then 1 else 0 := by
   change _ =
     if (i, j) = (ρ₁ (subtourLastPosition hpLower),
-          ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) ∨
+          ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) ∨
         (i, j) = (ρ₁ (subtourFirstPosition hpLower),
-          ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper))) then (1 : ℝ) else 0
+          ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper))) then (1 : ℝ) else 0
   -- Reduce tour membership to the two connector edges, then use injectivity of the cross chart.
   rw [hamiltonian_tour_incidence_vector, is_hamiltonian_tour_edge,
     subtourCrossEdge_mem_blockTour_iff hn hpLower hpUpper S σ hσ]
@@ -750,14 +722,14 @@ lemma subtourBlockTour_crossCoordinate
   have hconditions :
       (subtourCrossEdge (by omega) σ i j =
             subtourCrossEdge (by omega) σ (ρ₁ (subtourLastPosition hpLower))
-              (ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) ∨
+              (ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) ∨
           subtourCrossEdge (by omega) σ i j =
             subtourCrossEdge (by omega) σ (ρ₁ (subtourFirstPosition hpLower))
-              (ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper)))) ↔
+              (ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper)))) ↔
         ((i, j) = (ρ₁ (subtourLastPosition hpLower),
-              ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) ∨
+              ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) ∨
           (i, j) = (ρ₁ (subtourFirstPosition hpLower),
-              ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper)))) := by
+              ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper)))) := by
     constructor
     · rintro (h | h)
       · left
@@ -774,9 +746,9 @@ lemma subtourBlockTour_crossCoordinate
   rw [hconditions]
   by_cases h :
       (i, j) = (ρ₁ (subtourLastPosition hpLower),
-            ρ₂ (subtourFirstPosition (subtourRightBlock_two_le hpLower hpUpper))) ∨
+            ρ₂ (subtourFirstPosition (Internal.rightBlock_two_le hpLower hpUpper))) ∨
         (i, j) = (ρ₁ (subtourFirstPosition hpLower),
-            ρ₂ (subtourLastPosition (subtourRightBlock_two_le hpLower hpUpper)))
+            ρ₂ (subtourLastPosition (Internal.rightBlock_two_le hpLower hpUpper)))
   · simp
   · simp
 
@@ -952,21 +924,6 @@ lemma subtourBlockTour_rightCoordinate
 end Block
 
 open Block
-
-/-- The equality face is equivalently the equality set of the canonical valid
-inequality `(-completeGraphCutIncidenceVector S) ⬝ᵥ x ≤ -2`. -/
-theorem mem_subtourFace_iff_neg_cutIncidence
-    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) :
-    x ∈ subtourFace n S ↔
-      x ∈ travelingSalesmanPolytope n ∧ (-completeGraphCutIncidenceVector S) ⬝ᵥ x = -2 := by
-  rw [mem_subtourFace_iff, subtourValue_eq_dotProduct]
-  constructor
-  · rintro ⟨hx, hxeq⟩
-    exact ⟨hx, by rw [neg_dotProduct, hxeq]⟩
-  · rintro ⟨hx, hxeq⟩
-    have hxeq' : completeGraphCutIncidenceVector S ⬝ᵥ x = 2 := by
-      simpa [neg_dotProduct] using congrArg Neg.neg hxeq
-    exact ⟨hx, hxeq'⟩
 
 /-- The non-diagonal unordered edges containing vertex `v`, obtained by filtering all edge coordinates. -/
 private def completeGraphIncidentEdgeFinset {n : ℕ} (v : Fin n) :
@@ -1237,55 +1194,6 @@ theorem inducedEdgeSum_eq_card_sub_half_subtour
           completeGraphEdgeEquiv.symm.toEmbedding).sum x = 2 * (S.card : ℝ) := by
     simp [hdegree, mul_comm]
   linarith [sumIncidentEdgesOnSet_eq_twiceInducedEdges_add_subtour S x]
-
-/-- Summing the tour indicator over any edge finset counts exactly the
-tour edges lying in that finset. -/
-theorem edgeIndicatorSum_eq_card_inter_of_tour
-    {n : ℕ} (T : Finset (complete_graph_edges n))
-    (σ : Equiv.Perm (Fin n)) :
-    T.sum (hamiltonian_tour_incidence_vector σ) =
-      (((T ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) := by
-  -- Rewrite the `0/1` Hamiltonian-tour indicator as the cardinality of the matching intersection.
-  calc
-    T.sum (hamiltonian_tour_incidence_vector σ) =
-        T.sum (fun e ↦ if e ∈ hamiltonian_tour_edge_finset σ then (1 : ℝ) else 0) := by
-          refine Finset.sum_congr rfl ?_
-          intro e he
-          unfold hamiltonian_tour_incidence_vector is_hamiltonian_tour_edge
-          by_cases h : e ∈ hamiltonian_tour_edge_finset σ
-          · exact Eq.trans (ite_eq_left h) (Eq.symm (ite_eq_left h))
-          · exact Eq.trans (ite_eq_right h) (Eq.symm (ite_eq_right h))
-    _ = ((T.filter fun e ↦ e ∈ hamiltonian_tour_edge_finset σ).sum fun _ ↦ (1 : ℝ)) := by
-          rw [Finset.sum_filter]
-    _ = (((T.filter fun e ↦ e ∈ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) := by
-          simp
-    _ = (((T ∩ hamiltonian_tour_edge_finset σ).card : ℕ) : ℝ) := by
-          have hfilter :
-              T.filter (fun e ↦ e ∈ hamiltonian_tour_edge_finset σ) =
-                T ∩ hamiltonian_tour_edge_finset σ := by
-            ext e
-            simp [Finset.mem_inter]
-          rw [hfilter]
-
-/-- For `n ≥ 3`, a Hamiltonian tour has incident-edge sum two at every vertex. -/
-theorem hamiltonianTourIncidenceVector_mem_degreeConstraintSet
-    {n : ℕ} (hn : 3 ≤ n) (σ : Equiv.Perm (Fin n)) :
-    hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n := by
-  -- The affine hull of the tour polytope is the degree slice.
-  have hx_poly :
-      hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanPolytope n := by
-    rw [travelingSalesmanPolytope_eq_convexHull]
-    exact subset_convexHull ℝ _ (Set.mem_range_self σ)
-  have hx_aff :
-      hamiltonian_tour_incidence_vector σ ∈ affineSpan ℝ (travelingSalesmanPolytope n) := by
-    exact subset_affineSpan ℝ _ hx_poly
-  have hspan :
-      (affineSpan ℝ (travelingSalesmanPolytope n) : Set (complete_graph_edges n → ℝ)) =
-        travelingSalesmanDegreeConstraintSet n := by
-    simpa using affineSpan_travelingSalesmanPolytope_eq_degreeConstraintSet n hn
-  show hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanDegreeConstraintSet n
-  rw [← hspan]
-  exact hx_aff
 
 /-- On a Hamiltonian-tour vertex, the subtour value counts the tour
 edges crossing the cut `δ(S)`. -/
@@ -1608,32 +1516,10 @@ private theorem subtourInducedSumLinearMap_apply
   -- Expanding the finite sum of coordinate projections recovers the induced-edge sum.
   simp [subtourInducedSumLinearMap]
 
-/-- The cut functional `x ↦ (-χ^{δ(S)}) · x` as a strong-dual element. -/
-private noncomputable def subtourCutStrongDual
-    {n : ℕ} (S : Finset (Fin n)) :
-    StrongDual ℝ (complete_graph_edges n → ℝ) :=
-  ∑ e, (-completeGraphCutIncidenceVector S e) • ContinuousLinearMap.proj e
-
-/-- The strong-dual cut functional evaluates as the expected dot
-product with `-completeGraphCutIncidenceVector S`. -/
-private theorem subtourCutStrongDual_apply
-    {n : ℕ} (S : Finset (Fin n)) (x : complete_graph_edges n → ℝ) :
-    subtourCutStrongDual S x = (-completeGraphCutIncidenceVector S) ⬝ᵥ x := by
-  -- Expanding the strong-dual coordinate sum gives the canonical dot-product formula.
-  simp [subtourCutStrongDual, dotProduct]
-
-/-- The unordered pair of distinct vertices is non-diagonal. -/
-private theorem completeGraphEdge_not_isDiag
-    {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
-    ¬ (s(i, j) : Sym2 (Fin n)).IsDiag := by
-  -- Distinct endpoints define a genuine complete-graph edge coordinate.
-  rw [Sym2.mk_isDiag_iff]
-  exact hij
-
 /-- The complete-graph edge joining two distinct vertices. -/
 private def completeGraphEdgeBetween
     {n : ℕ} (i j : Fin n) (hij : i ≠ j) : complete_graph_edges n :=
-  ⟨s(i, j), completeGraphEdge_not_isDiag hij⟩
+  ⟨s(i, j), Sym2.mk_not_isDiag_of_ne hij⟩
 
 /-- Two concrete edges differ when neither direct nor swapped endpoint matching is possible. -/
 private theorem completeGraphEdgeBetween_ne
@@ -2181,44 +2067,6 @@ private theorem subtourFaceDirection_le_ambientDirection_inf_inducedKer
   intro v hv
   exact ⟨hdir_ambient hv, hdir_ker hv⟩
 
-/-- One can choose two distinct anchors in `S` and two distinct anchors
-outside `S` from the facet-range assumptions `2 ≤ |S| ≤ n - 2`. -/
-private theorem existsSubtourAnchorPairs
-    {n : ℕ}
-    (S : Finset (Fin n))
-    (hS_lower : 2 ≤ S.card)
-    (hS_upper : S.card ≤ n - 2) :
-    ∃ a b i j : Fin n,
-      a ∈ S ∧ b ∈ S ∧ a ≠ b ∧ i ∉ S ∧ j ∉ S ∧ i ≠ j := by
-  classical
-  let Sc : Finset (Fin n) := Sᶜ
-  have hS_nonempty : S.Nonempty := Finset.card_pos.mp (by omega)
-  obtain ⟨a, ha⟩ := hS_nonempty
-  have hS_erase_nonempty : (S.erase a).Nonempty := by
-    exact Finset.card_pos.mp (by rw [Finset.card_erase_of_mem ha]; omega)
-  obtain ⟨b, hb_erase⟩ := hS_erase_nonempty
-  have hb : b ∈ S := (Finset.mem_erase.mp hb_erase).2
-  have hab : a ≠ b := by
-    exact (Finset.mem_erase.mp hb_erase).1.symm
-  have hSc_card : Sc.card = n - S.card := by
-    rw [Finset.card_compl, Fintype.card_fin]
-  have hSc_lower : 2 ≤ Sc.card := by
-    rw [hSc_card]
-    omega
-  have hSc_nonempty : Sc.Nonempty := Finset.card_pos.mp (by omega)
-  obtain ⟨i, hiSc⟩ := hSc_nonempty
-  have hi : i ∉ S := by
-    simpa [Sc] using hiSc
-  have hSc_erase_nonempty : (Sc.erase i).Nonempty := by
-    exact Finset.card_pos.mp (by rw [Finset.card_erase_of_mem hiSc]; omega)
-  obtain ⟨j, hjSc_erase⟩ := hSc_erase_nonempty
-  have hjSc : j ∈ Sc := (Finset.mem_erase.mp hjSc_erase).2
-  have hj : j ∉ S := by
-    simpa [Sc] using hjSc
-  have hij : i ≠ j := by
-    exact (Finset.mem_erase.mp hjSc_erase).1.symm
-  exact ⟨a, b, i, j, ha, hb, hab, hi, hj, hij⟩
-
 /-- Every ambient TSP direction vector has zero incident-edge sum at
 every vertex. -/
 private theorem ambientDirection_zeroIncidentSum
@@ -2677,10 +2525,10 @@ private lemma subtourCrossRectangleDirection_mem_faceDirection
     (hσ : ∀ t : Fin n, σ t ∈ S ↔ (t : ℕ) < p)
     (z : Fin (p - 1) × Fin (n - p - 1)) :
     subtourCrossRectangleDirection (by omega) hpLower
-        (subtourRightBlock_two_le hpLower hpUpper) σ z ∈
+        (Internal.rightBlock_two_le hpLower hpUpper) σ z ∈
       (affineSpan ℝ (subtourFace n S)).direction := by
   let ρ₁ := subtourEndpointPerm hpLower z.1
-  let ρ₂ := subtourEndpointPerm (subtourRightBlock_two_le hpLower hpUpper) z.2
+  let ρ₂ := subtourEndpointPerm (Internal.rightBlock_two_le hpLower hpUpper) z.2
   let x := hamiltonian_tour_incidence_vector
     (subtourBlockTourPerm (by omega) σ ρ₁ ρ₂)
   let y := hamiltonian_tour_incidence_vector
@@ -2705,9 +2553,9 @@ private lemma subtourInternalRestriction_crossRectangle_eq_zero
     (z : Fin (p - 1) × Fin (n - p - 1)) :
     subtourInternalRestriction (p := p) (by omega) σ
         (subtourCrossRectangleDirection (by omega) hpLower
-          (subtourRightBlock_two_le hpLower hpUpper) σ z) = 0 := by
+          (Internal.rightBlock_two_le hpLower hpUpper) σ z) = 0 := by
   let ρ₁ := subtourEndpointPerm hpLower z.1
-  let ρ₂ := subtourEndpointPerm (subtourRightBlock_two_le hpLower hpUpper) z.2
+  let ρ₂ := subtourEndpointPerm (Internal.rightBlock_two_le hpLower hpUpper) z.2
   apply Prod.ext
   · funext e
     change
@@ -2739,12 +2587,12 @@ private lemma subtourCrossRectangleDirection_apply
     (hσ : ∀ t : Fin n, σ t ∈ S ↔ (t : ℕ) < p)
     (z k : Fin (p - 1) × Fin (n - p - 1)) :
     subtourCrossRectangleDirection (by omega) hpLower
-        (subtourRightBlock_two_le hpLower hpUpper) σ z
+        (Internal.rightBlock_two_le hpLower hpUpper) σ z
         (subtourCrossEdge (by omega) σ
           (subtourNonzeroPosition hpLower k.1)
-          (subtourNonzeroPosition (subtourRightBlock_two_le hpLower hpUpper) k.2)) =
+          (subtourNonzeroPosition (Internal.rightBlock_two_le hpLower hpUpper) k.2)) =
       if k = z then -1 else 0 := by
-  let hqLower := subtourRightBlock_two_le hpLower hpUpper
+  let hqLower := Internal.rightBlock_two_le hpLower hpUpper
   let ρ₁ := subtourEndpointPerm hpLower z.1
   let ρ₂ := subtourEndpointPerm hqLower z.2
   simp only [subtourCrossRectangleDirection, Pi.sub_apply]
@@ -2768,14 +2616,14 @@ private lemma subtourCrossRectangleDirection_linearIndependent
     LinearIndependent ℝ
       (fun z : Fin (p - 1) × Fin (n - p - 1) ↦
         subtourCrossRectangleDirection (by omega) hpLower
-          (subtourRightBlock_two_le hpLower hpUpper) σ z) := by
+          (Internal.rightBlock_two_le hpLower hpUpper) σ z) := by
   rw [Fintype.linearIndependent_iff]
   intro c hsum z
   have hcoord := congrArg
     (fun x : complete_graph_edges n → ℝ ↦
       x (subtourCrossEdge (by omega) σ
         (subtourNonzeroPosition hpLower z.1)
-        (subtourNonzeroPosition (subtourRightBlock_two_le hpLower hpUpper) z.2))) hsum
+        (subtourNonzeroPosition (Internal.rightBlock_two_le hpLower hpUpper) z.2))) hsum
   simp only [Finset.sum_apply, Pi.smul_apply, Pi.zero_apply] at hcoord
   simp_rw [subtourCrossRectangleDirection_apply hn hpLower hpUpper S σ hσ] at hcoord
   simpa using neg_eq_zero.mp (by simpa using hcoord)
@@ -2789,7 +2637,7 @@ private def subtourCrossRectangleFaceDirection
     (z : Fin (p - 1) × Fin (n - p - 1)) :
     (affineSpan ℝ (subtourFace n S)).direction :=
   ⟨subtourCrossRectangleDirection hp hpLower
-      (subtourRightBlock_two_le hpLower hpUpper) σ z,
+      (Internal.rightBlock_two_le hpLower hpUpper) σ z,
     subtourCrossRectangleDirection_mem_faceDirection hn hpLower hpUpper S σ hσ z⟩
 
 /-- A cross-rectangle face
@@ -2843,33 +2691,6 @@ private lemma subtourCrossRectangleKernelDirection_linearIndependent
   simpa [inclusion, Function.comp_def, subtourCrossRectangleKernelDirection,
     subtourCrossRectangleFaceDirection] using
       subtourCrossRectangleDirection_linearIndependent hn hpLower hpUpper S σ hσ
-
-/-- The two internal path
-dimensions and the cross-rectangle dimension add to the TSP facet dimension. -/
-private lemma subtourDimensionArithmetic
-    (p q : ℕ) (hp : 2 ≤ p) (hq : 2 ≤ q) :
-    (Nat.choose p 2 - 1 + (Nat.choose q 2 - 1)) +
-        (p - 1) * (q - 1) + 1 =
-      Nat.choose (p + q) 2 - (p + q) := by
-  have hpChoosePos : 0 < Nat.choose p 2 := Nat.choose_pos hp
-  have hqChoosePos : 0 < Nat.choose q 2 := Nat.choose_pos hq
-  have hpChooseSplit : Nat.choose p 2 - 1 + 1 = Nat.choose p 2 := by omega
-  have hqChooseSplit : Nat.choose q 2 - 1 + 1 = Nat.choose q 2 := by omega
-  have hpSplit : p - 1 + 1 = p := by omega
-  have hqSplit : q - 1 + 1 = q := by omega
-  have hprod :
-      p * q = (p - 1) * (q - 1) + (p - 1) + (q - 1) + 1 := by
-    calc
-      p * q = ((p - 1) + 1) * ((q - 1) + 1) := by rw [hpSplit, hqSplit]
-      _ = (p - 1) * (q - 1) + (p - 1) + (q - 1) + 1 := by ring
-  have hchoose :
-      Nat.choose (p + q) 2 = Nat.choose p 2 + p * q + Nat.choose q 2 := by
-    rw [Nat.add_choose_eq]
-    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-    norm_num [Finset.sum_range_succ]
-    ring
-  -- Expand the three positive predecessors and use Vandermonde's identity at rank two.
-  omega
 
 /-- The ambient affine dimension is at most one more than the tight subtour face dimension. -/
 private theorem subtourFaceDirection_finrank_lower
@@ -2966,7 +2787,7 @@ private theorem subtourFaceDirection_finrank_lower
         Nat.choose n 2 - n := by
     exact finrank_direction_affineSpan_travelingSalesmanPolytope n (by omega)
   have hsum : S.card + (n - S.card) = n := Nat.add_sub_of_le hp
-  have harithmetic := subtourDimensionArithmetic
+  have harithmetic := Internal.subtourDimensionArithmetic
     S.card (n - S.card) hS_lower hqLower
   rw [hsum] at harithmetic
   -- Rank-nullity combines both internal path spaces with the independent cross rectangles.
@@ -2979,17 +2800,18 @@ private theorem subtourFaceDirection_finrank_lower
           (affineSpan ℝ (subtourFace n S)).direction + 1 :=
       Nat.add_le_add_right hfaceLower 1
 
-/-- Every ambient tour-polytope direction with zero induced-edge sum is a direction
-of the tight subtour face. -/
-private theorem ambientDirectionInfInducedKer_le_subtourFaceDirection
+/-- A vector is a direction of the tight subtour face exactly when it is an
+ambient tour-polytope direction with zero sum on the edges induced by `S`. -/
+theorem mem_subtourFace_direction_iff
     {n : ℕ}
     (hn : 4 ≤ n)
     (S : Finset (Fin n))
     (hS_lower : 2 ≤ S.card)
-    (hS_upper : S.card ≤ n - 2) :
-    (affineSpan ℝ (travelingSalesmanPolytope n)).direction ⊓
-      LinearMap.ker (subtourInducedSumLinearMap S) ≤
-        (affineSpan ℝ (subtourFace n S)).direction := by
+    (hS_upper : S.card ≤ n - 2)
+    (v : complete_graph_edges n → ℝ) :
+    v ∈ (affineSpan ℝ (subtourFace n S)).direction ↔
+      v ∈ (affineSpan ℝ (travelingSalesmanPolytope n)).direction ∧
+        Finset.sum (inducedEdges S) v = 0 := by
   let D : Submodule ℝ (complete_graph_edges n → ℝ) :=
     (affineSpan ℝ (travelingSalesmanPolytope n)).direction
   let K : Submodule ℝ (complete_graph_edges n → ℝ) :=
@@ -3013,105 +2835,8 @@ private theorem ambientDirectionInfInducedKer_le_subtourFaceDirection
   have hKle : Module.finrank ℝ K ≤ Module.finrank ℝ F := by
     omega
   have hFK_eq : F = K := Submodule.eq_of_le_of_finrank_le hFK hKle
-  -- The rank equality upgrades the easy inclusion to equality, yielding the requested direction.
-  simp [F, K, D, hFK_eq]
-
-/-- For a shore `S` with `2 ≤ S.card ≤ n - 2` in the complete graph on `n ≥ 4` vertices,
-the equality face `∑_{e ∈ δ(S)} x e = 2` is a facet of the traveling salesman polytope. -/
-theorem subtourFace_isFacetOf
-    {n : ℕ}
-    (hn : 4 ≤ n)
-    (S : Finset (Fin n))
-    (hS_lower : 2 ≤ S.card)
-    (hS_upper : S.card ≤ n - 2) :
-    IsFacetOf (travelingSalesmanPolytope n) (subtourFace n S) := by
-  rw [isFacetOf_iff]
-  refine ⟨?_, ?_, ?_⟩
-  · rcases existsTightSubtourTour hn S hS_lower hS_upper with ⟨σ, hσ_face⟩
-    -- A block-ordered Hamiltonian tour is tight for the subtour inequality, so the face is nonempty.
-    exact ⟨hamiltonian_tour_incidence_vector σ, hσ_face⟩
-  · rcases existsTightSubtourTour hn S hS_lower hS_upper with ⟨σ, hσ_face⟩
-    let l : StrongDual ℝ (complete_graph_edges n → ℝ) := subtourCutStrongDual S
-    have hvalid_ineq :
-        is_valid_inequality (travelingSalesmanPolytope n) (-completeGraphCutIncidenceVector S) (-2) :=
-      subtour_isValidInequality hn S hS_lower hS_upper
-    have hvalid_raw := is_valid_inequality_iff.mp hvalid_ineq
-    have hvalid :
-        ∀ x ∈ travelingSalesmanPolytope n, l x ≤ -2 := by
-      intro x hx
-      -- The strong-dual cut functional is just the valid inequality written in exposed-face form.
-      simpa [l, subtourCutStrongDual_apply] using hvalid_raw hx
-    have hface_eq :
-        subtourFace n S =
-          {x | x ∈ travelingSalesmanPolytope n ∧ l x = -2} := by
-      ext x
-      -- Rewrite the equality face with the strong-dual cut functional.
-      simpa [l, subtourCutStrongDual_apply] using
-        (mem_subtourFace_iff_neg_cutIncidence S x)
-    have hxσ_poly : hamiltonian_tour_incidence_vector σ ∈ travelingSalesmanPolytope n :=
-      (mem_subtourFace_iff S _).1 hσ_face |>.1
-    have hxσ_eq : l (hamiltonian_tour_incidence_vector σ) = -2 := by
-      -- The tight witness attains the exposing functional at the required value `-2`.
-      simpa [l, subtourCutStrongDual_apply] using
-        (mem_subtourFace_iff_neg_cutIncidence S
-          (hamiltonian_tour_incidence_vector σ)).1 hσ_face |>.2
-    have heq := LinearMap.eq_set_eq_toExposed_of_mem (L := l.toLinearMap)
-      (fun {_} hx ↦ hvalid _ hx) hxσ_poly hxσ_eq
-    have hl :
-        (⟨l.toLinearMap, l.toLinearMap.continuous_of_finiteDimensional⟩ :
-          (complete_graph_edges n → ℝ) →L[ℝ] ℝ) = l := by
-      ext x
-      rfl
-    rw [hl] at heq
-    change {x | x ∈ travelingSalesmanPolytope n ∧ l x = -2} =
-      l.toExposed (travelingSalesmanPolytope n) at heq
-    rw [hface_eq, heq]
-    exact ContinuousLinearMap.toExposed.isExposed
-  · -- Finish with the codimension-one count on the normalized induced-edge equality slice.
-    have hface_eq :
-        subtourFace n S =
-          {x | x ∈ travelingSalesmanPolytope n ∧
-            Finset.sum (inducedEdges S) x = (S.card : ℝ) - 1} := by
-      ext x
-      simpa using mem_subtourFace_iff_inducedEdgeSum_eq_card_sub_one
-        (hn := hn) S x
-    have hdir_le :
-        (affineSpan ℝ (subtourFace n S)).direction ≤
-          (affineSpan ℝ (travelingSalesmanPolytope n)).direction ⊓
-            LinearMap.ker (subtourInducedSumLinearMap S) := by
-      -- The normalized induced-edge equation already forces the easy kernel-side inclusion.
-      exact subtourFaceDirection_le_ambientDirection_inf_inducedKer hn S hS_lower hS_upper
-    let D : Submodule ℝ (complete_graph_edges n → ℝ) :=
-      (affineSpan ℝ (travelingSalesmanPolytope n)).direction
-    obtain ⟨w, hwD, hw_eval⟩ :=
-      existsAmbientDirectionEvalOne_subtourInducedSum hn S hS_lower hS_upper
-    have hcodim :
-        Module.finrank ℝ ↥(D ⊓ LinearMap.ker (subtourInducedSumLinearMap S)) + 1 =
-          Module.finrank ℝ ↥D := by
-      -- The four-edge exchange witness makes the induced-edge functional nontrivial on the ambient
-      -- direction, so the ambient kernel cut has codimension one.
-      simpa [D] using
-        submodule_finrank_inf_ker_add_one_of_eval_one
-          D (subtourInducedSumLinearMap S) hwD hw_eval
-    have hreverse :
-        D ⊓ LinearMap.ker (subtourInducedSumLinearMap S) ≤
-          (affineSpan ℝ (subtourFace n S)).direction := by
-      -- Internal path differences and cross rectangles give the reverse inclusion.
-      simpa [D] using
-        ambientDirectionInfInducedKer_le_subtourFaceDirection hn S hS_lower hS_upper
-    have hdir_eq :
-        (affineSpan ℝ (subtourFace n S)).direction =
-          D ⊓ LinearMap.ker (subtourInducedSumLinearMap S) := by
-      -- The easy inclusion was already proved above, so the reverse inclusion gives equality.
-      exact le_antisymm hdir_le hreverse
-    -- With the direction equality in hand, the codimension-one kernel computation finishes the
-    -- facet dimension claim immediately.
-    calc
-      Module.finrank ℝ (affineSpan ℝ (subtourFace n S)).direction + 1
-          = Module.finrank ℝ ↥(D ⊓ LinearMap.ker (subtourInducedSumLinearMap S)) + 1 := by
-              rw [hdir_eq]
-      _ = Module.finrank ℝ ↥D := hcodim
-      _ = Module.finrank ℝ (affineSpan ℝ (travelingSalesmanPolytope n)).direction := by
-            rfl
+  change v ∈ F ↔ v ∈ D ∧ Finset.sum (inducedEdges S) v = 0
+  rw [hFK_eq]
+  simp only [K, Submodule.mem_inf, LinearMap.mem_ker, subtourInducedSumLinearMap_apply]
 
 end TravelingSalesmanPolytope

@@ -35,6 +35,21 @@ namespace AlgebraicGeometry.Scheme.Etale
 
 variable {I : Type u} [Preorder I]
 variable (D : OrderDual I ⥤ Scheme.{u})
+
+/-- The cone point is the value of the constant diagram at every index. -/
+theorem conePoint_hasSheafify (c : Cone D)
+    [HasSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u}] (i : I) :
+    HasSheafify (((Functor.const (OrderDual I)).obj c.pt).obj
+        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
+  inferInstanceAs (HasSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u})
+
+/-- Weak sheafification on the cone point, in constant-diagram form. -/
+theorem conePoint_hasWeakSheafify (c : Cone D)
+    [HasWeakSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u}] (i : I) :
+    HasWeakSheafify (((Functor.const (OrderDual I)).obj c.pt).obj
+        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
+  inferInstanceAs (HasWeakSheafify c.pt.smallEtaleTopology AddCommGrpCat.{u})
+
 variable [∀ i : I, HasSheafify (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v}]
 variable [∀ i : I, HasWeakSheafify (D.obj (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{v}]
 variable [∀ {S T : Scheme.{u}} (f : T ⟶ S)
@@ -73,12 +88,6 @@ def conePullback (i : I) :
     (D.obj (OrderDual.toDual i)).smallEtaleTopology c.pt.smallEtaleTopology
     (smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i)))
     (hAdj (c.π.app (OrderDual.toDual i)))
-
-/-- Continuity of small étale pullback along a cone projection. -/
-instance coneLeg_isContinuous (i : I) :
-    (smallEtalePullback (c.π.app (OrderDual.toDual i))).IsContinuous
-      (D.obj (OrderDual.toDual i)).smallEtaleTopology c.pt.smallEtaleTopology :=
-  smallEtalePullback_isContinuous (c.π.app (OrderDual.toDual i))
 
 /-- The small étale pushforward along a cone projection is a right adjoint. -/
 instance coneLeg_sheafPushforward_isRightAdjoint (i : I) :

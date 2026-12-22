@@ -20,7 +20,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 namespace TubeSystem
 
@@ -202,20 +202,16 @@ def PuncturedCoreCutChainProducer : Prop :=
       ∃ d : E.trace.tubes.PuncturedCoreCutChain (E.childCoreComponent c),
         SimplyConnectedSpace ↥(d.W 0)
 
-theorem middleSphereCuttingSeparation_of_cutChainProducer
-    (h : E.PuncturedCoreCutChainProducer) : E.middleSphereCuttingSeparation :=
+theorem componentwisePuncturedCoreOfParent_of_cutChainProducer
+    (h : E.PuncturedCoreCutChainProducer) : E.ComponentwisePuncturedCoreOfParent :=
   fun c hparent =>
     (h c hparent).elim fun d hbase =>
       E.trace.tubes.simplyConnectedSpace_puncturedCoreComponent_of_cutChain d hbase
 
-theorem componentwisePuncturedCoreOfParent_of_cutChainProducer
-    (h : E.PuncturedCoreCutChainProducer) : E.ComponentwisePuncturedCoreOfParent :=
-  E.middleSphereCuttingSeparation_of_cutChainProducer h
-
 theorem childCoreSimplyConnectedOfParent_of_cutChainProducer
     (h : E.PuncturedCoreCutChainProducer) : E.childCoreSimplyConnectedOfParent :=
-  E.childCoreSimplyConnectedOfParent_of_middleSphereCuttingSeparation
-    (E.middleSphereCuttingSeparation_of_cutChainProducer h)
+  E.componentwisePuncturedCoreOfParent_iff_childCoreSimplyConnectedOfParent.mp
+    (E.componentwisePuncturedCoreOfParent_of_cutChainProducer h)
 
 end SmoothCutCapTransition
 

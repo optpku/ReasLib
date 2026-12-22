@@ -96,8 +96,8 @@ theorem endpointStepLength_eq_exactStep (orbit : DFP.TwoPhaseOrbit)
     orbit.endpointStepLength h_exact (2 * j + i.val) =
       ((h_exact j).step i).stepLength := by
   fin_cases i
-  · simpa using endpointStepLength_even orbit h_exact j
-  · simpa using endpointStepLength_odd orbit h_exact j
+  · simp
+  · simp
 
 /-- The flattened endpoint metric at a structured phase index is the physical
 metric selected for that phase. -/

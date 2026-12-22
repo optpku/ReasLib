@@ -10,7 +10,10 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent
 public import Mathlib.RingTheory.FreeRing
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Relocalization
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Fppf.Comparison
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.LocallyOfFinitePresentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IdentityKanExtension
 
 /-! # Module sheafification on big algebraic-space sites -/
 
@@ -41,7 +44,7 @@ private theorem moduleSheafification_hasSheafCompose
           exact FreeRing.lift_of _ _
         right_inv := fun r ↦ FreeRing.lift_of _ _ })
       (fun α ↦ by ext g; rfl)
-  letI : PreservesLimitsOfSize.{w, max v w} (forget RingCat.{u}) :=
+  let : PreservesLimitsOfSize.{w, max v w} (forget RingCat.{u}) :=
     preservesLimits_of_natIso e
   constructor
   intro P hP

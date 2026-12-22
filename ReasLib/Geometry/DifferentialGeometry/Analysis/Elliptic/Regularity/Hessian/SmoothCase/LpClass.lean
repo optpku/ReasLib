@@ -140,7 +140,7 @@ theorem hessPairingMOnLapDom_aeEq_hessPairingChart_smoothCase_of_discharge
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
       =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) := by
   exact (hessPairingMOnLapDom_aeEq_pou_weighted_euclid_pairing_smoothCase g φ v).trans
     (Eventually.of_forall (pou_weighted_euclid_pairing_eq_hessPairingChart_pointwise_of_discharge
       g φ v h_discharge))

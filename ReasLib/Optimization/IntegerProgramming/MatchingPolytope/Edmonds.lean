@@ -105,11 +105,14 @@ private def doubleCoverAdj : (V ⊕ V) → (V ⊕ V) → Prop
   | Sum.inl u, Sum.inr v => u = v
   | Sum.inr u, Sum.inl v => u = v
 
+omit [Fintype V] in
 /-- The doubled-graph adjacency is symmetric. -/
-private lemma doubleCoverAdj_symm : Symmetric (doubleCoverAdj (G := G)) := by
+private lemma doubleCoverAdj_symm : Std.Symm (doubleCoverAdj (G := G)) := by
+  constructor
   intro a b hab
   cases a <;> cases b <;> simpa [doubleCoverAdj] using hab.symm
 
+omit [Fintype V] in
 /-- The doubled-graph adjacency has no loops. -/
 private lemma doubleCoverAdj_loopless : Std.Irrefl (doubleCoverAdj (G := G)) := by
   refine ⟨fun a ↦ ?_⟩
@@ -118,7 +121,7 @@ private lemma doubleCoverAdj_loopless : Std.Irrefl (doubleCoverAdj (G := G)) := 
 /-- Two copies of `G` joined by an edge between the two copies of each vertex. -/
 private def doubleCoverGraph : SimpleGraph (V ⊕ V) :=
   { Adj := doubleCoverAdj (G := G)
-    symm := ⟨fun _ _ h ↦ doubleCoverAdj_symm (G := G) h⟩
+    symm := doubleCoverAdj_symm (G := G)
     loopless := doubleCoverAdj_loopless (G := G) }
 
 /-- The source incidence mass at a vertex for an edge vector on `G`. -/
@@ -138,6 +141,7 @@ private lemma sourceIncidenceSum_matching_eq_indicator
   · rw [sourceIncidenceSum, ite_eq_right hv]
     exact Subgraph.edgeIncidenceSum_eq_zero_of_notMem_verts (G := G) (M := M) hv
 
+omit [Fintype V] in
 /-- The lower horizontal copy of a source edge is an edge of the doubled
 graph. -/
 private lemma mem_doubleCoverGraph_edgeSet_lower (e : G.edgeSet) :
@@ -145,12 +149,13 @@ private lemma mem_doubleCoverGraph_edgeSet_lower (e : G.edgeSet) :
   have hSource : G.Adj e.1.out.1 e.1.out.2 := by
     exact
       (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-        simpa [e.1.out_eq] using e.2
+        simp [e.1.out_eq]
   exact
     (SimpleGraph.mem_edgeSet (G := doubleCoverGraph G)
       (v := Sum.inl e.1.out.1) (w := Sum.inl e.1.out.2)).2 <| by
         simpa [doubleCoverGraph, doubleCoverAdj] using hSource
 
+omit [Fintype V] in
 /-- The upper horizontal copy of a source edge is an edge of the doubled
 graph. -/
 private lemma mem_doubleCoverGraph_edgeSet_upper (e : G.edgeSet) :
@@ -158,12 +163,13 @@ private lemma mem_doubleCoverGraph_edgeSet_upper (e : G.edgeSet) :
   have hSource : G.Adj e.1.out.1 e.1.out.2 := by
     exact
       (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-        simpa [e.1.out_eq] using e.2
+        simp [e.1.out_eq]
   exact
     (SimpleGraph.mem_edgeSet (G := doubleCoverGraph G)
       (v := Sum.inr e.1.out.1) (w := Sum.inr e.1.out.2)).2 <| by
         simpa [doubleCoverGraph, doubleCoverAdj] using hSource
 
+omit [Fintype V] in
 /-- The vertical edge joining a vertex to its copy is an edge of the
 doubled graph. -/
 private lemma mem_doubleCoverGraph_edgeSet_vertical (v : V) :
@@ -186,6 +192,7 @@ private def doubleCoverUpperEdge (e : G.edgeSet) : (doubleCoverGraph G).edgeSet 
 private def doubleCoverVerticalEdge (v : V) : (doubleCoverGraph G).edgeSet :=
   ⟨s(Sum.inl v, Sum.inr v), mem_doubleCoverGraph_edgeSet_vertical (G := G) v⟩
 
+omit [Fintype V] in
 /-- The lower-copy edge constructor is exactly `Sym2.map Sum.inl` on
 the underlying source edge. -/
 private lemma coe_doubleCoverLowerEdge_eq_map (e : G.edgeSet) :
@@ -201,6 +208,7 @@ private lemma coe_doubleCoverLowerEdge_eq_map (e : G.edgeSet) :
     _ = Sym2.map Sum.inl (e : Sym2 V) := by
           exact congrArg (fun z : Sym2 V ↦ Sym2.map Sum.inl z) e.1.out_eq
 
+omit [Fintype V] in
 /-- The upper-copy edge constructor is exactly `Sym2.map Sum.inr` on
 the underlying source edge. -/
 private lemma coe_doubleCoverUpperEdge_eq_map (e : G.edgeSet) :
@@ -216,6 +224,7 @@ private lemma coe_doubleCoverUpperEdge_eq_map (e : G.edgeSet) :
     _ = Sym2.map Sum.inr (e : Sym2 V) := by
           exact congrArg (fun z : Sym2 V ↦ Sym2.map Sum.inr z) e.1.out_eq
 
+omit [Fintype V] in
 /-- The named vertical doubled edge agrees with the raw mixed doubled
 edge built from a source vertex and its copy. -/
 private lemma doubleCoverVerticalEdge_eq_mk (v : V) :
@@ -225,6 +234,7 @@ private lemma doubleCoverVerticalEdge_eq_mk (v : V) :
   -- The named vertical edge is definitionally the raw mixed edge above `v`.
   rfl
 
+omit [Fintype V] in
 /-- The named lower doubled edge agrees with the raw horizontal doubled
 edge built from the same adjacent source endpoints. -/
 private lemma doubleCoverLowerEdge_eq_mk {u v : V} (h : G.Adj u v) :
@@ -250,6 +260,7 @@ private lemma doubleCoverLowerEdge_eq_mk {u v : V} (h : G.Adj u v) :
             (doubleCoverGraph G).edgeSet) : Sym2 (V ⊕ V)) := by
           rfl
 
+omit [Fintype V] in
 /-- The named upper doubled edge agrees with the raw horizontal doubled
 edge built from the same adjacent source endpoints. -/
 private lemma doubleCoverUpperEdge_eq_mk {u v : V} (h : G.Adj u v) :
@@ -275,6 +286,7 @@ private lemma doubleCoverUpperEdge_eq_mk {u v : V} (h : G.Adj u v) :
             (doubleCoverGraph G).edgeSet) : Sym2 (V ⊕ V)) := by
           rfl
 
+omit [Fintype V] in
 /-- Every edge of the doubled graph is either a lower copy, an upper
 copy, or the vertical edge above some source vertex. -/
 private lemma doubleCoverEdge_cases
@@ -365,6 +377,7 @@ private lemma doubleCoverEdge_cases
                       (doubleCoverUpperEdge_eq_mk (G := G)
                         (h := by simpa [doubleCoverGraph, doubleCoverAdj, h₁, h₂] using heAdj)).symm
 
+omit [Fintype V] in
 /-- If a doubled edge has lower-copy endpoints `u` and `v`, then
 `u` and `v` are adjacent in the source graph. -/
 private lemma sourceAdj_of_doubleCover_out_inl (e : (doubleCoverGraph G).edgeSet) {u v : V}
@@ -372,11 +385,12 @@ private lemma sourceAdj_of_doubleCover_out_inl (e : (doubleCoverGraph G).edgeSet
     G.Adj u v := by
   have hEdge : (doubleCoverGraph G).Adj e.1.out.1 e.1.out.2 :=
     (SimpleGraph.mem_edgeSet (G := doubleCoverGraph G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
   have hDouble : (doubleCoverGraph G).Adj (Sum.inl u) (Sum.inl v) := by
     simpa [hfst, hsnd] using hEdge
   simpa [doubleCoverGraph, doubleCoverAdj] using hDouble
 
+omit [Fintype V] in
 /-- If a doubled edge has upper-copy endpoints `u` and `v`, then
 `u` and `v` are adjacent in the source graph. -/
 private lemma sourceAdj_of_doubleCover_out_inr (e : (doubleCoverGraph G).edgeSet) {u v : V}
@@ -384,11 +398,12 @@ private lemma sourceAdj_of_doubleCover_out_inr (e : (doubleCoverGraph G).edgeSet
     G.Adj u v := by
   have hEdge : (doubleCoverGraph G).Adj e.1.out.1 e.1.out.2 :=
     (SimpleGraph.mem_edgeSet (G := doubleCoverGraph G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
   have hDouble : (doubleCoverGraph G).Adj (Sum.inr u) (Sum.inr v) := by
     simpa [hfst, hsnd] using hEdge
   simpa [doubleCoverGraph, doubleCoverAdj] using hDouble
 
+omit [Fintype V] in
 /-- A doubled edge whose `Sym2.out` pair lies in the lower copy
 comes from the corresponding source edge of `G`. -/
 private lemma sourceAdj_of_doubleCover_out_eq_inl (e : (doubleCoverGraph G).edgeSet) {u v : V}
@@ -399,6 +414,7 @@ private lemma sourceAdj_of_doubleCover_out_eq_inl (e : (doubleCoverGraph G).edge
       (by simpa using congrArg Prod.fst hout)
       (by simpa using congrArg Prod.snd hout)
 
+omit [Fintype V] in
 /-- A doubled edge whose `Sym2.out` pair lies in the upper copy
 comes from the corresponding source edge of `G`. -/
 private lemma sourceAdj_of_doubleCover_out_eq_inr (e : (doubleCoverGraph G).edgeSet) {u v : V}
@@ -432,7 +448,8 @@ private lemma doubleCoverLift_eq_of_out_eq_inl
       x ⟨s(u, v), (SimpleGraph.mem_edgeSet (G := G) (v := u) (w := v)).2 <|
           sourceAdj_of_doubleCover_out_eq_inl (G := G) e hout⟩ := by
   unfold doubleCoverLift
-  split <;> rename_i a b h <;> rw [hout] at h <;> cases h <;> rfl
+  split <;> rename_i a b h <;> rw [hout] at h <;> cases h
+  rfl
 
 /-- `doubleCoverLift` reads an upper-copy edge by the corresponding
 source coordinate when the `Sym2.out` pair is fixed. -/
@@ -443,7 +460,8 @@ private lemma doubleCoverLift_eq_of_out_eq_inr
       x ⟨s(u, v), (SimpleGraph.mem_edgeSet (G := G) (v := u) (w := v)).2 <|
           sourceAdj_of_doubleCover_out_eq_inr (G := G) e hout⟩ := by
   unfold doubleCoverLift
-  split <;> rename_i a b h <;> rw [hout] at h <;> cases h <;> rfl
+  split <;> rename_i a b h <;> rw [hout] at h <;> cases h
+  rfl
 
 /-- On a mixed edge whose `Sym2.out` pair starts in the lower copy,
 `doubleCoverLift` stores the residual slack at that lower vertex. -/
@@ -452,7 +470,8 @@ private lemma doubleCoverLift_eq_of_out_eq_mixed_left
     (hout : e.1.out = (Sum.inl u, Sum.inr v)) :
     doubleCoverLift (G := G) x e = 1 - sourceIncidenceSum (G := G) x u := by
   unfold doubleCoverLift
-  split <;> rename_i a b h <;> rw [hout] at h <;> cases h <;> rfl
+  split <;> rename_i a b h <;> rw [hout] at h <;> cases h
+  rfl
 
 /-- On a mixed edge whose `Sym2.out` pair starts in the upper copy,
 `doubleCoverLift` stores the residual slack at that lower endpoint. -/
@@ -461,7 +480,8 @@ private lemma doubleCoverLift_eq_of_out_eq_mixed_right
     (hout : e.1.out = (Sum.inr u, Sum.inl v)) :
     doubleCoverLift (G := G) x e = 1 - sourceIncidenceSum (G := G) x v := by
   unfold doubleCoverLift
-  split <;> rename_i a b h <;> rw [hout] at h <;> cases h <;> rfl
+  split <;> rename_i a b h <;> rw [hout] at h <;> cases h
+  rfl
 
 /-- If a `Sym2` value is written as `s(a, b)`, then its canonical
 `out` pair is either `(a, b)` or `(b, a)`. -/
@@ -542,7 +562,7 @@ private lemma doubleCoverLift_lowerEdge
     -- The canonical endpoints of `e` are adjacent in the source graph.
     exact
       (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-        simpa [e.1.out_eq] using e.2
+        simp [e.1.out_eq]
   have hsource :
       (⟨s(e.1.out.1, e.1.out.2), (SimpleGraph.mem_edgeSet (G := G)
         (v := e.1.out.1) (w := e.1.out.2)).2 hadj⟩ : G.edgeSet) = e := by
@@ -563,7 +583,7 @@ private lemma doubleCoverLift_upperEdge
     -- The canonical endpoints of `e` are adjacent in the source graph.
     exact
       (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 <| by
-        simpa [e.1.out_eq] using e.2
+        simp [e.1.out_eq]
   have hsource :
       (⟨s(e.1.out.1, e.1.out.2), (SimpleGraph.mem_edgeSet (G := G)
         (v := e.1.out.1) (w := e.1.out.2)).2 hadj⟩ : G.edgeSet) = e := by
@@ -637,7 +657,7 @@ private lemma mem_inducedEdgeFinset_doubleCoverLowerEdge_iff
   rw [mem_inducedEdgeFinset_endpoints_iff]
   rcases sym2Out_eq_pair_or_swap (doubleCoverLowerEdge (G := G) e).1
       (Sum.inl e.1.out.1) (Sum.inl e.1.out.2) rfl with hout | hout <;>
-    simp only [hout, Prod.fst, Prod.snd, and_comm]
+    simp only [hout, and_comm]
 
 /-- The upper horizontal doubled edge is induced by `Utilde` exactly
 when both upper-copy endpoints lie in `Utilde`. -/
@@ -648,7 +668,7 @@ private lemma mem_inducedEdgeFinset_doubleCoverUpperEdge_iff
   rw [mem_inducedEdgeFinset_endpoints_iff]
   rcases sym2Out_eq_pair_or_swap (doubleCoverUpperEdge (G := G) e).1
       (Sum.inr e.1.out.1) (Sum.inr e.1.out.2) rfl with hout | hout <;>
-    simp only [hout, Prod.fst, Prod.snd, and_comm]
+    simp only [hout, and_comm]
 
 /-- The vertical doubled edge is induced by `Utilde` exactly when
 `Utilde` contains both copies of `v`. -/
@@ -659,7 +679,7 @@ private lemma mem_inducedEdgeFinset_doubleCoverVerticalEdge_iff
   rw [mem_inducedEdgeFinset_endpoints_iff]
   rcases sym2Out_eq_pair_or_swap (doubleCoverVerticalEdge (G := G) v).1
       (Sum.inl v) (Sum.inr v) rfl with hout | hout <;>
-    simp only [hout, Prod.fst, Prod.snd, and_comm]
+    simp only [hout, and_comm]
 
 /-- The lower horizontal doubled edge lies in the cut of `Utilde`
 exactly when the two lower-copy endpoints lie on opposite sides of `Utilde`. -/
@@ -697,6 +717,7 @@ private lemma mem_cutEdgeFinset_doubleCoverVerticalEdge_iff
     rw [hout] <;> by_cases h₁ : Sum.inl v ∈ Utilde <;>
       by_cases h₂ : Sum.inr v ∈ Utilde <;> simp [h₁, h₂]
 
+omit [Fintype V] in
 /-- The lower-copy edge constructor on source edges is injective. -/
 private lemma doubleCoverLowerEdge_injective :
     Function.Injective (doubleCoverLowerEdge (G := G)) := by
@@ -718,6 +739,7 @@ private lemma doubleCoverLowerEdge_injective :
   -- `Sym2.map` reflects equality because `Sum.inl` is injective.
   exact Subtype.ext ((Sym2.map.injective hinl) hvals)
 
+omit [Fintype V] in
 /-- The upper-copy edge constructor on source edges is injective. -/
 private lemma doubleCoverUpperEdge_injective :
     Function.Injective (doubleCoverUpperEdge (G := G)) := by
@@ -739,6 +761,7 @@ private lemma doubleCoverUpperEdge_injective :
   -- `Sym2.map` reflects equality because `Sum.inr` is injective.
   exact Subtype.ext ((Sym2.map.injective hinr) hvals)
 
+omit [Fintype V] in
 /-- The vertical edge constructor on source vertices is injective. -/
 private lemma doubleCoverVerticalEdge_injective :
     Function.Injective (doubleCoverVerticalEdge (G := G)) := by
@@ -802,7 +825,7 @@ private lemma mem_incidenceFinset_doubleCoverVerticalEdge_left_iff
     · cases h
   · intro h
     subst h
-    simp [Sym2.mem_iff]
+    simp
 
 /-- A lower horizontal doubled edge is never incident to `Sum.inr v`.
 -/
@@ -854,7 +877,7 @@ private lemma mem_incidenceFinset_doubleCoverVerticalEdge_right_iff
     · exact (Sum.inr.inj h).symm
   · intro h
     subst h
-    simp [Sym2.mem_iff]
+    simp
 
 /-- The edges incident to `Sum.inl v` are exactly the lower horizontal
 copies of the source edges incident to `v`, together with the vertical edge at `v`. -/
@@ -1336,7 +1359,7 @@ private lemma doubleCoverHorizontalCutWeight_ge_sourceCutWeight
       · simpa [hcut, hcut', hlowerCut, hupperCut] using hx_nonneg e
     · by_cases hupperCut : doubleCoverUpperEdge (G := G) e ∈ (doubleCoverGraph G).cutEdgeFinset Utilde
       · simpa [hcut, hcut', hlowerCut, hupperCut] using hx_nonneg e
-      · simp [hcut, hcut', hlowerCut, hupperCut]
+      · simp [hcut, hlowerCut, hupperCut]
 
 /-- The doubled cut across `Utilde` dominates the source cut across the
 split-set `U := {v | (Sum.inl v ∈ Utilde) ≠ (Sum.inr v ∈ Utilde)}` together with the vertical
@@ -1631,6 +1654,7 @@ private lemma doubleCoverLift_mem_perfectPolytope_of_subset
     doubleCoverLift (G := G) x ∈ perfectMatchingPolytope (doubleCoverGraph G) := by
   exact hbridge (doubleCoverLift_mem_perfectMatchingConstraintSet (G := G) hx)
 
+omit [Fintype V] in
 /-- Lower-copy adjacency in a doubled subgraph projects to adjacency in
 the original graph. -/
 private lemma lowerCopySubgraphAdj_sub {M : (doubleCoverGraph G).Subgraph} {u v : V}
@@ -1646,6 +1670,7 @@ private def lowerCopySubgraph (M : (doubleCoverGraph G).Subgraph) : G.Subgraph :
     edge_vert := fun h ↦ ⟨_, h⟩
     symm := ⟨fun _ _ h ↦ h.symm⟩ }
 
+omit [Fintype V] in
 /-- Projecting a matching on the doubled graph to the lower copy keeps
 the matching property. -/
 private lemma lowerCopySubgraph_isMatching_of_isMatching
@@ -1662,6 +1687,7 @@ private lemma lowerCopySubgraph_isMatching_of_isMatching
   have hwq' : Sum.inl w = q := huniq _ hvw
   exact Sum.inl.inj (hwq.trans hwq'.symm)
 
+omit [Fintype V] in
 /-- Evaluating a doubled subgraph incidence vector on a lower horizontal
 edge is exactly the source incidence coordinate of the projected lower-copy subgraph. -/
 private lemma lowerCopySubgraph_edgeIncidenceVector_apply

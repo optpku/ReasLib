@@ -51,10 +51,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {S : PointedRiemannianSeq I} {L : PointedRiemannianManifold I} {subseq : ℕ → ℕ}
 
-local instance : TopologicalSpace L.M := L.topology
-local instance : ChartedSpace H L.M := L.charted
-local instance (i : ℕ) : TopologicalSpace (S.obj i).M := (S.obj i).topology
-local instance (i : ℕ) : ChartedSpace H (S.obj i).M := (S.obj i).charted
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] PointedRiemannianSeq.objTopology
 
 variable (U : ∀ i, TopologicalSpace.Opens (S.obj i).M)
   (hp : ∀ i, (S.obj i).basepoint ∈ U i)

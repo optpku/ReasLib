@@ -67,8 +67,8 @@ theorem baseChange {f : P →ₗ[R] N} {g : P →ₗ[R] Q}
     (hdom : g.Dominates f) (S : Type v) [CommSemiring S] [Algebra R S] :
     (g.baseChange S).Dominates (f.baseChange S) := by
   intro T _ _
-  letI : Module R T := Module.compHom T (algebraMap R S)
-  letI : IsScalarTower R S T := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
+  let : Module R T := Module.compHom T (algebraMap R S)
+  let : IsScalarTower R S T := IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   let eP : (S ⊗[R] P) ⊗[S] T ≃ₗ[R] P ⊗[R] T :=
     (TensorProduct.comm S (S ⊗[R] P) T).restrictScalars R ≪≫ₗ
       (TensorProduct.AlgebraTensorModule.cancelBaseChange R S S T P).restrictScalars R ≪≫ₗ

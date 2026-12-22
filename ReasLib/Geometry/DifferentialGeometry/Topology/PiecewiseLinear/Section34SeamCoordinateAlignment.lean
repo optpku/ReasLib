@@ -41,8 +41,8 @@ theorem exists_coherent_annulus_core_reparametrization
 
 theorem IsCylindricalDiagram.exists_crossing_ribbon_charts_with_prescribed_core
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     {σ : (Fin 3 → ℝ) → E}
     (hσ : IsPLHomeomorphOn σ (stdSimplexBoundary 2) (f '' section34MarkedAxis)) :
     ∃ ρ : Fin 4 → (Fin 3 → ℝ) × ℝ → E,
@@ -65,8 +65,8 @@ theorem IsCylindricalDiagram.exists_crossing_ribbon_charts_with_prescribed_core
 theorem IsCylindricalDiagram.exists_ribbon_charts_matching_cylindrical_core
     {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ x ∈ spliceSquare, f (x, 0) = f (x, 1))
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1))
     {g : A × ℝ → E} {P B : Set A} {S : Set E} (hg : IsCylindricalDiagram g P S)
     (hgends : ∀ x ∈ P, g (x, 0) = g (x, 1)) {γ : ℝ → A}
     (hγ : IsPLHomeomorphOn γ (Icc 0 1) B) (hBP : B ⊆ P)

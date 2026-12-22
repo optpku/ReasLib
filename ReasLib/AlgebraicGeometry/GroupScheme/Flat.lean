@@ -72,8 +72,8 @@ instance instFlatMulLeft {S : Scheme.{u}} (G : Over S) [GrpObj G] (T : Over S)
   have hmul_left : e'.hom ≫ (snd T G).left = (((ψ ⊗ₘ 𝟙 G) ≫ μ[G]).left) := by
     simpa [e'] using congrArg Over.Hom.left hmul
   rw [← hmul_left]
-  letI : IsIso e'.hom := e'.isIso_hom
-  letI : Flat (snd T G).left := by
+  let : IsIso e'.hom := e'.isIso_hom
+  let : Flat (snd T G).left := by
     change Flat (Limits.pullback.snd T.hom G.hom)
     infer_instance
   exact Flat.comp e'.hom (snd T G).left

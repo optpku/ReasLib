@@ -41,14 +41,14 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     (W : WindowedModelWitness eps kappa S x t)
     (hwindow : Icc (t - (eps * S.scalar t x)⁻¹) t ⊆ D.regular)
     (hstrict : ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+      ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
         tensor02CovDerivNormWith a (W.comparison.jet b s)
           (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps) :
     ∀ᶠ q : M × ℝ in 𝓝 (x, t),
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
       ∃ W' : WindowedModelWitness eps kappa S q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-          ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+          ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (Real.invSqrt eps),
             tensor02CovDerivNormWith a (W'.comparison.jet b s)
               (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps := by
   classical
@@ -58,7 +58,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
     ∃ W' : WindowedModelWitness eps kappa S q.1 q.2,
       ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (W'.model.S.base.metric 0) W'.model.basepoint (Real.invSqrt eps),
           tensor02CovDerivNormWith a (W'.comparison.jet b s)
             (W'.model.S.base.metric s) (W'.model.S.base.metric s) y < eps
   change ∀ᶠ q in 𝓝 (x, t), Good q
@@ -68,7 +68,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hcb : c < b := (hclo.trans hback).trans htb
   let J := Icc c b
   let L := Icc (-2 * modelDepth eps - 1) 0
-  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps + 1)
+  let K := riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps + 1)
   obtain ⟨U, A, B, hKU, hU, hA₀, hB₀, hA, hB⟩ :=
     W.exists_common_raw_time_towers hS hac hcb hslab hreg
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -86,7 +86,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
   have hmodelSub : Icc (-modelDepth eps) 0 ⊆ L := by
     intro s hs
     simpa only [hinv, hcone, parabolicTime, zero_add, div_one] using hModel₀ hs
-  have hsmallU : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) ⊆ U :=
+  have hsmallU : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps) ⊆ U :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans hKU
   have hOld := W.strict_original_error_of_time_towers A B U hsmallU hA₀ hB₀ J L
     hA hB hSource₀ hmodelSub hstrict
@@ -147,7 +147,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     exact hh
   have hpair (i j : ℕ) (hij : i + 2 * j ≤ modelOrder eps) :
       ∀ᶠ n in atTop, ∀ s ∈ Icc (-modelDepth eps) 0,
-        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.base.metric 0)) (center n) (modelRadius eps),
+        ∀ y ∈ riemannianClosedBallOf (scaleMetric (C n) (hc n) (W.model.S.base.metric 0)) (center n) (Real.invSqrt eps),
           tensor02CovDerivNormWith i
             (rescaledTensorTimeTower A (time n) (Q n) j s - rescaledTensorTimeTower B 0 (C n) j s)
             (rescaledMetric W.model.S 0 (C n) (hc n) s)
@@ -157,7 +157,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
     have hBeta : Tendsto (fun n => C n * (C n)⁻¹ ^ j) atTop (𝓝 (1 : ℝ)) := by
       simpa only [inv_one, one_pow, one_mul] using hClim.mul ((hClim.inv₀ one_ne_zero).pow j)
     have hh := eventually_strict_weighted_error_norm_on_scaled_ball
-      (fun s => W.model.S.base.metric s) (A j) (B j) W.model.basepoint (modelRadius eps) hK
+      (fun s => W.model.S.base.metric s) (A j) (B j) W.model.basepoint (Real.invSqrt eps) hK
       (fun y hy => by
         obtain ⟨V₁, hV₁, hp₁, ht₁, hAc⟩ := hAreg (⟨y, hKU hy⟩ : U)
         obtain ⟨V₂, hV₂, hp₂, _ht₂, hBc⟩ := hBreg (⟨y, hKU hy⟩ : U)
@@ -179,7 +179,7 @@ theorem WindowedModelWitness.eventually_strict_of_regular_window
       (fun s hs => hSource₀ hs)
       (fun s hs => by simpa only [div_one] using hmodelSub hs)
       (fun s hs y hy => by
-        have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps) := by
+        have hy' : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps) := by
           simpa only [hscaleOne] using hy
         simpa only [div_one, one_smul, hscaleOne] using hOld i j hij s hs y hy')
     simpa only [rescaledTensorTimeTower, rescaledMetric, parabolicTime, zero_add] using hh
@@ -210,7 +210,7 @@ theorem isOpen_setOf_regular_strict_model_witness (hS : IsSolutionOn S) (eps kap
       Icc (q.2 - (eps * S.scalar q.2 q.1)⁻¹) q.2 ⊆ D.regular ∧
       ∃ W : WindowedModelWitness eps kappa S q.1 q.2,
         ∀ a b, a + 2 * b ≤ modelOrder eps → ∀ s ∈ Icc (-modelDepth eps) 0,
-          ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps),
+          ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps),
             tensor02CovDerivNormWith a (W.comparison.jet b s)
               (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps} := by
   apply isOpen_iff_mem_nhds.mpr

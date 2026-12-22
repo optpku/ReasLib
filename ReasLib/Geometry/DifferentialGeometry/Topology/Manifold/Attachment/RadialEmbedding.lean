@@ -23,7 +23,7 @@ private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private def radialBall (L B : ℝ) : Opens E3 :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
 

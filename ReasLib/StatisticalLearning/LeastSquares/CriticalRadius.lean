@@ -83,7 +83,9 @@ positivity of its infimum, and the critical inequality at that infimum.
 the critical inequality. -/
 structure CriticalRadiusExists (n : ℕ) (σ : ℝ) (H : Set (X → ℝ)) (x : Fin n → X) : Prop where
   nonempty : (CriticalInequalitySet n σ H x).Nonempty
+  /-- An attained critical radius is positive. -/
   pos : 0 < criticalRadius n σ H x
+  /-- An attained critical radius satisfies the critical inequality. -/
   satisfies_CI : satisfiesCriticalInequality n σ (criticalRadius n σ H x) H x
 
 /-- If the infimum belongs to the critical inequality set, the set is nonempty and the
@@ -92,18 +94,6 @@ def CriticalRadiusExists.of_mem {n : ℕ} {σ : ℝ} {H : Set (X → ℝ)} {x : 
     (hmem : criticalRadius n σ H x ∈ CriticalInequalitySet n σ H x) :
     CriticalRadiusExists n σ H x :=
   ⟨⟨criticalRadius n σ H x, hmem⟩, hmem.1, hmem.2⟩
-
-/-- An attained critical radius is positive. -/
-lemma criticalRadius_pos_of_exists {n : ℕ} {σ : ℝ} {H : Set (X → ℝ)} {x : Fin n → X}
-    (h : CriticalRadiusExists n σ H x) :
-    0 < criticalRadius n σ H x :=
-  h.pos
-
-/-- An attained critical radius satisfies the critical inequality. -/
-lemma criticalRadius_satisfies_CI_of_exists {n : ℕ} {σ : ℝ} {H : Set (X → ℝ)} {x : Fin n → X}
-    (h : CriticalRadiusExists n σ H x) :
-    satisfiesCriticalInequality n σ (criticalRadius n σ H x) H x :=
-  h.satisfies_CI
 
 /-- The critical radius satisfies the attainment conditions exactly when it is the least
 element of the critical inequality set. -/

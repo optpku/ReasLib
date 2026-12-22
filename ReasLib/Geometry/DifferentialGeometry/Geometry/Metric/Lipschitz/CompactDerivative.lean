@@ -7,8 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
-
-
 noncomputable section
 
 open Bundle Manifold DifferentialGeometry Filter Set
@@ -57,8 +55,6 @@ theorem exists_metric_mfderiv_bound_on_compact
         conv_lhs => rw [hvec, map_smul, norm_smul, Real.norm_eq_abs, abs_of_pos hs]
       _ ≤ s * C := mul_le_mul_of_nonneg_left hwp hs.le
       _ = C * Real.sqrt (g.inner x v v) := mul_comm _ _
-
-alias exists_metric_mfderiv_bound_on_isCompact := exists_metric_mfderiv_bound_on_compact
 
 omit [CompactSpace M] in
 theorem exists_metric_mfderiv_bound_of_hasCompactSupport

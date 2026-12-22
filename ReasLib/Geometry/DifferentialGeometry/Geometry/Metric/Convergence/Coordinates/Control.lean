@@ -497,11 +497,11 @@ theorem ginv_compL2_le
       nlinarith [h3, hSpos]
     · rw [← hS0']
       positivity
-  have hsq : compL2Sq (ginvCompField (I := I) e₀ g basisE y) ≤
+  have hsq : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (ginvCompField (I := I) e₀ g basisE y) ≤
       (Real.sqrt (Fintype.card Idx) / c) ^ 2 := by
-    have hre : compL2Sq (ginvCompField (I := I) e₀ g basisE y) =
+    have hre : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (ginvCompField (I := I) e₀ g basisE y) =
         ∑ p : Idx × Idx, ((gramE (I := I) e₀ g basisE y)⁻¹ p.1 p.2) ^ 2 := by
-      simp only [compL2Sq]
+      simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
       exact Fintype.sum_equiv (piFinTwoEquiv (fun _ : Fin 2 => Idx))
         _ _ (fun m => rfl)
     rw [hre, div_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
@@ -521,7 +521,7 @@ theorem ginv_compL2_le
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ = (Fintype.card Idx : Real) / c ^ 2 := by ring
   calc compL2 (ginvCompField (I := I) e₀ g basisE y)
-      = Real.sqrt (compL2Sq (ginvCompField (I := I) e₀ g basisE y)) := rfl
+      = Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti (ginvCompField (I := I) e₀ g basisE y)) := rfl
     _ ≤ Real.sqrt ((Real.sqrt (Fintype.card Idx) / c) ^ 2) := Real.sqrt_le_sqrt hsq
     _ = Real.sqrt (Fintype.card Idx) / c := Real.sqrt_sq
         (div_nonneg (Real.sqrt_nonneg _) hc.le)
@@ -550,7 +550,7 @@ theorem compL2_tower_eq
   congr 1
   rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) gRef y (r + j)
     (hframe.toBasisAt hy) hinv (iterCov (I := I) gRef r T j y)]
-  simp only [compL2Sq]
+  simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [iterCovComp_eq_iterCov (I := I) gRef T frame hframe hu j hy n]
   congr 1

@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
 
-
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Pairwise
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -34,22 +33,6 @@ variable [InnerProductSpace Real E] [FiniteDimensional Real E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-
-noncomputable local instance sourceCoverModelModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sourceCoverModelModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance sourceCoverModelModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance sourceCoverModelModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem liveMetric0_close
     (inp : MetricCompactnessAssumptions (I := I) X)

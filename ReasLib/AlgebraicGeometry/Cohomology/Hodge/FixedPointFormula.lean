@@ -112,7 +112,9 @@ lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.relFr
   have e :=
     h X (𝟙 _) {z} ⟨fun | _, rfl => (map_map_structureMap ..).symm, by simp [constMap]; tauto⟩
   simp at *
-  use Finset.coe_singleton z ▸ e.1, e.2; peel h; erw [← this.2, ← e.2, ← map_comp]
+  use Finset.coe_singleton z ▸ e.1, e.2
+  intro W _ _ u s hs
+  erw [← (h W u s hs).2, ← e.2, ← map_comp]
   congr; exact freeAb.hom_ext (Y := _ ⋙ _)
 
 /-- If X has an atlas of dimension d and the k-points z, z' take the same value under every map

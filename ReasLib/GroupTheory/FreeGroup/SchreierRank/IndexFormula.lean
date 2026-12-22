@@ -127,14 +127,14 @@ lemma freeGroupoidGeneratorSet_card (G : Type u) [Groupoid G]
         Fintype.card (IsFreeGroupoid.Generators G) := by
   classical
   let G' := IsFreeGroupoid.Generators G
-  letI : RootedConnected (show Symmetrify G' from r) :=
+  let : RootedConnected (show Symmetrify G' from r) :=
     @IsFreeGroupoid.generators_connected G _ _ _ r
   let T := freeGroupoidTree G r
-  letI : Arborescence T := freeGroupoidTree_arborescence G r
+  let : Arborescence T := freeGroupoidTree_arborescence G r
   let S : Set (Quiver.Total G') :=
     wideSubquiverEquivSetTotal (wideSubquiverSymmetrify T)
-  letI : Fintype S := FiniteGraphFreeGroup.setSubtypeFintype S
-  letI : Fintype (Sᶜ : Set (Quiver.Total G')) :=
+  let : Fintype S := FiniteGraphFreeGroup.setSubtypeFintype S
+  let : Fintype (Sᶜ : Set (Quiver.Total G')) :=
     FiniteGraphFreeGroup.setSubtypeFintype Sᶜ
   have hS : Fintype.card S = Fintype.card G' - 1 := by
     simpa [S, T] using (FiniteGraphFreeGroup.symmetrified_tree_set_card T)
@@ -173,8 +173,8 @@ lemma generatorComplement_card (G : Type u) [Groupoid G]
   let G' := IsFreeGroupoid.Generators G
   let S : Set (Quiver.Total G') :=
     wideSubquiverEquivSetTotal (wideSubquiverSymmetrify T)
-  letI : Fintype S := FiniteGraphFreeGroup.setSubtypeFintype S
-  letI : Fintype (Sᶜ : Set (Quiver.Total G')) :=
+  let : Fintype S := FiniteGraphFreeGroup.setSubtypeFintype S
+  let : Fintype (Sᶜ : Set (Quiver.Total G')) :=
     FiniteGraphFreeGroup.setSubtypeFintype Sᶜ
   have hS : Fintype.card S = Fintype.card G' - 1 := by
     simpa [S] using (FiniteGraphFreeGroup.symmetrified_tree_set_card T)
@@ -208,12 +208,12 @@ theorem freeGroupoid_end_free_basis (G : Type u) [Groupoid G]
       (Quiver.symmetrifyQuiver (IsFreeGroupoid.Generators G))
       (show Symmetrify (IsFreeGroupoid.Generators G) from r)
       (@IsFreeGroupoid.generators_connected G _ _ _ r)
-  letI : Arborescence T := @Quiver.geodesicArborescence
+  let : Arborescence T := @Quiver.geodesicArborescence
     (Symmetrify (IsFreeGroupoid.Generators G)) _
     (show Symmetrify (IsFreeGroupoid.Generators G) from r)
     (@IsFreeGroupoid.generators_connected G _ _ _ r)
   let X := generatorComplement G T
-  letI : Fintype X :=
+  let : Fintype X :=
     FiniteGraphFreeGroup.setSubtypeFintype _
   have hroot : (show G from root T) = r := by
     rfl
@@ -241,36 +241,36 @@ theorem schreier_basis_fintype (α : Type u) [Fintype α]
     (H : Subgroup (FreeGroup α)) [H.FiniteIndex] :
     Nonempty (FreeGroupBasis
       (Fin (H.index * Fintype.card α + 1 - H.index)) H) := by
-  letI : Fintype (FreeGroup α ⧸ H) := H.fintypeQuotientOfFiniteIndex
-  letI : Nonempty (FreeGroup α ⧸ H) :=
+  let : Fintype (FreeGroup α ⧸ H) := H.fintypeQuotientOfFiniteIndex
+  let : Nonempty (FreeGroup α ⧸ H) :=
     ⟨((1 : FreeGroup α) : FreeGroup α ⧸ H)⟩
-  letI : MulAction.IsPretransitive (FreeGroup α) (FreeGroup α ⧸ H) :=
+  let : MulAction.IsPretransitive (FreeGroup α) (FreeGroup α ⧸ H) :=
     MulAction.isPretransitive_quotient (FreeGroup α) H
-  letI : IsConnected
+  let : IsConnected
       (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
     inferInstance
-  letI : IsFreeGroupoid
+  let : IsFreeGroupoid
       (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
     freeActionGroupoidIsFree α (FreeGroup α ⧸ H)
-  letI : Fintype (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
+  let : Fintype (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)) :=
     actionCategoryFintype (FreeGroup α) (FreeGroup α ⧸ H)
-  letI : Fintype
+  let : Fintype
       (IsFreeGroupoid.Generators
         (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H))) :=
     Fintype.ofEquiv (FreeGroup α ⧸ H)
       (ActionCategory.objEquiv (FreeGroup α) (FreeGroup α ⧸ H))
-  letI : ∀ a b : IsFreeGroupoid.Generators
+  let : ∀ a b : IsFreeGroupoid.Generators
       (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)), Fintype (a ⟶ b) :=
     fun a b => coverHomFintype α (FreeGroup α ⧸ H) a b
-  letI : Fintype (Quiver.Total (CoverVertex α (FreeGroup α ⧸ H))) :=
+  let : Fintype (Quiver.Total (CoverVertex α (FreeGroup α ⧸ H))) :=
     FiniteGraphFreeGroup.baseTotalFintype
-  letI : Fintype
+  let : Fintype
       (@Quiver.Total (CoverVertex α (FreeGroup α ⧸ H))
         (freeActionGroupoidIsFree α (FreeGroup α ⧸ H)).quiverGenerators) :=
     Fintype.ofEquiv
       ((FreeGroup α ⧸ H) × α)
       (freeActionGeneratorTotalEquiv α (FreeGroup α ⧸ H)).symm
-  letI : Fintype
+  let : Fintype
       (Quiver.Total
         (IsFreeGroupoid.Generators
           (ActionCategory (FreeGroup α) (FreeGroup α ⧸ H)))) :=
@@ -343,7 +343,7 @@ theorem schreier_index_formula_fintype (α : Type u) [Fintype α]
 theorem schreier_index_formula_nat (n : ℕ) (H : Subgroup (FreeGroup (Fin n)))
     [H.FiniteIndex] :
     Nonempty (H ≃* FreeGroup (Fin (H.index * n + 1 - H.index))) := by
-  letI : Fintype (Fin n) := Fin.fintype n
+  let : Fintype (Fin n) := Fin.fintype n
   have h := schreier_index_formula_fintype (Fin n) H
   rw [Fintype.card_fin] at h
   exact h
@@ -380,8 +380,8 @@ theorem schreier_index_formula_fintype_proved (α : Type u) [Fintype α]
 theorem schreier_index_formula_proved (n : ℕ)
     (H : Subgroup (FreeGroup (Fin n))) [H.FiniteIndex] (hn : 0 < n) :
     Nonempty (H ≃* FreeGroup (Fin (1 + H.index * (n - 1)))) := by
-  letI : Fintype (Fin n) := Fin.fintype n
-  letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  let : Fintype (Fin n) := Fin.fintype n
+  let : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   have h := schreier_index_formula_fintype_proved (Fin n) H
   rw [Fintype.card_fin] at h
   exact h

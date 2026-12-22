@@ -11,9 +11,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
@@ -57,18 +55,6 @@ lemma tensor0SCovariantDerivative_natCast_transport
       cast (congrArg (fun n => Tensor0SSpace n I x) h.symm)
         (tensor0SCovariantDerivative I M b cov W x v) := by
   subst h
-  rfl
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_natCast_transport
-    {a b : ℕ} (h : a = b) {x : M} (T : Tensor0SSpace b I x) :
-    Tensor0SSpace.toModel
-        (cast (congrArg (fun n => Tensor0SSpace n I x) h.symm) T) =
-      (Tensor0SSpace.toModel T).domDomCongr (finCongr h.symm) := by
-  cases h
-  refine ContinuousMultilinearMap.ext (fun u => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
   rfl
 
 omit [CompactSpace M] [I.Boundaryless] in

@@ -12,6 +12,7 @@ public import ReasLib.Optimization.ConvexProgram.Perturbation
 public import ReasLib.Optimization.ConvexProgram.SaddlePoint
 public import ReasLib.Optimization.ConvexProgram.AffineFeasibility
 
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.MixedInequalityAlternative
 import ReasLib.Data.EReal.FiniteSum
 import ReasLib.Optimization.ConvexProgram.SelectedSupport
@@ -254,9 +255,9 @@ lemma exists_multiplierLowerBound_of_affineFeasibleSet_support
         cases s with
         | inl q =>
             -- The equality block contributes both `g ≤ 0` and `-g ≤ 0`.
-            simpa [fAffine, hj, hEq0 q]
+            simp [fAffine, hj, hEq0 q]
         | inr q =>
-            simpa [fAffine, hj, hEq0 q]
+            simp [fAffine, hj, hEq0 q]
   have hnot_primal :
       ¬ ∃ x, x ∈ P.constraintSet ∧
           (∀ i : Fin 1, fStrict i x < (0 : EReal)) ∧
@@ -378,7 +379,7 @@ lemma exists_multiplierLowerBound_of_affineFeasibleSet_support
               ∑ u : J, (((affineRealTerm u : ℝ) : EReal)) := hToJ
           _ = ((((∑ u : J, affineRealTerm u : ℝ) : ℝ) : EReal)) := by
                 symm
-                exact ereal_coe_sum Finset.univ affineRealTerm
+                exact EReal.coe_finsetSum Finset.univ affineRealTerm
       have hmarginE :
           (0 : EReal) ≤
             (((μ * nonaffineSupportExpression P v t alpha x : ℝ)) : EReal) +
@@ -413,19 +414,13 @@ lemma exists_multiplierLowerBound_of_affineFeasibleSet_support
           (∑ u : J, affineRealTerm u) =
               (∑ i : A, affineRealTerm (Sum.inl i)) +
                 ∑ s : Sum (Fin (m - r)) (Fin (m - r)), affineRealTerm (Sum.inr s) := by
-                simpa [J] using
-                  (Fintype.sum_sum_type
-                    (f := affineRealTerm) (α := A) (β := Sum (Fin (m - r)) (Fin (m - r))))
+                simp [J]
           _ =
               (∑ i : A, beta i * affineInequalityRepresentative P i x) +
                 ((∑ j : Fin (m - r), affineRealTerm (Sum.inr (Sum.inl j))) +
                   ∑ j : Fin (m - r), affineRealTerm (Sum.inr (Sum.inr j))) := by
                     congr 1
-                    simpa using
-                      (Fintype.sum_sum_type
-                        (f := fun s : Sum (Fin (m - r)) (Fin (m - r)) =>
-                          affineRealTerm (Sum.inr s))
-                        (α := Fin (m - r)) (β := Fin (m - r)))
+                    simp
           _ =
               (∑ i : A, beta i * affineInequalityRepresentative P i x) +
                 (∑ j : Fin (m - r),
@@ -527,7 +522,7 @@ lemma exists_multiplierLowerBound_of_affineFeasibleSet_support
               ∑ i ∈ Finset.subtype (fun i : Fin r => i ∉ P.nonaffineInequalityIndices)
                 (Finset.univ : Finset (Fin r)),
                 alphaFull i.1 * P.inequalityConstraint i.1 x := by
-                  simpa [A]
+                  simp [A]
           _ =
               ∑ i ∈ Finset.univ.filter (fun i : Fin r => i ∉ P.nonaffineInequalityIndices),
                 alphaFull i * P.inequalityConstraint i x := by
@@ -757,7 +752,7 @@ private lemma strictNonaffine_of_strictInequalities
   -- Package the three blocks into membership in `P.feasibleSet`.
   have hxFeasible : x ∈ P.feasibleSet := by
     -- Unfold `feasibleSet` and close the conjunctive goal using `hxC`, `hineq`, and `heq`.
-    simp [BookOrdinaryConvexProgram.feasibleSet, hxC, hineq, heq]
+    simp [BookOrdinaryConvexProgram.feasibleSet, hxC, hineq]
   -- The nonaffine strictness is immediate since we are strict on every inequality index.
   have hstrictNonaffine :
       ∀ i ∈ P.nonaffineInequalityIndices, P.inequalityConstraint i x < 0 := by

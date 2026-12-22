@@ -106,9 +106,9 @@ lemma HalfspaceRep.supportFunction_le_iff {n : Nat} (C : Set (Fin n → Real))
   have hbdd : BddAbove ((fun x => dotProduct x r.xStar) '' C) := by
     convert hbd using 1
     ext t
-    simp only [Set.mem_image, Set.mem_setOf_eq]
+    simp only [Set.mem_image, Set.mem_ofPred_eq]
     exact exists_congr fun y => and_congr_right fun _ => by rw [dotProduct_comm y r.xStar, eq_comm]
-  simpa only [Set.subset_def, Set.mem_setOf_eq, dotProduct_comm r.xStar] using
+  simpa only [Set.subset_def, Set.mem_ofPred_eq, dotProduct_comm r.xStar] using
     (subset_halfspace_iff_supportFunction_le C r.xStar r.muStar hC hbdd).symm
 
 /-- A represented half-space contains a nonempty set with bounded dot products in its normal

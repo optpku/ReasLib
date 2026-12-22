@@ -23,7 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 namespace CurveMap
 
-
 def arcLength (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) (p q t : ℝ) : ℝ :=
   ∫ x in p..q, c.speed g x t
 
@@ -215,14 +214,14 @@ private theorem volume_lt_le_of_integral_le {f : ℝ → ℝ} {s t B C : ℝ}
     _ ≤ ENNReal.ofReal C / ENNReal.ofReal B := ENNReal.div_le_div_right (ENNReal.ofReal_le_ofReal hE) _
     _ = ENNReal.ofReal (C / B) := (ENNReal.ofReal_div_of_pos hB).symm
 
-private theorem zpow_neg_le_of_le {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) (n : ℕ) :
+theorem curveShorteningRegularityLambda_zpow_neg_anti {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) (n : ℕ) :
     y ^ (-(n : ℤ)) ≤ x ^ (-(n : ℤ)) := by
   rw [zpow_neg, zpow_neg]
   exact (inv_le_inv₀ (pow_pos (lt_of_lt_of_le hx hxy) n) (pow_pos hx n)).2
     (pow_le_pow_left₀ hx.le hxy n)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem productCurve_normSq_nonneg (c : ProductCurve M)
+protected theorem Internal.productCurve_normSq_nonneg (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (V : c.Field (I := I)) (x t : ℝ) :
     0 ≤ c.normSq g lambda V x t := by
   rw [ProductCurve.normSq, ProductCurve.inner]
@@ -233,7 +232,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] t2M in
 private theorem productCurve_curvature_sq (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
     c.curvature g lambda x t ^ 2 = c.curvatureSq g lambda x t :=
-  Real.sq_sqrt (productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
+  Real.sq_sqrt (Internal.productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M in
 private theorem curveMap_energy_nonneg (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
@@ -245,7 +244,7 @@ omit [CompleteSpace E] [SigmaCompactSpace M] t2M in
 theorem productCurve_energy_nonneg (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda t : ℝ) : 0 ≤ c.energy g lambda t :=
   intervalIntegral.integral_nonneg zero_le_one fun x _ =>
-    mul_nonneg (productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
+    mul_nonneg (Internal.productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
       (c.speed_nonneg g lambda x t)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] t2M in
@@ -292,7 +291,7 @@ theorem productCurve_arcTotalCurvature_le_sqrt (g : ℝ → SmoothRiemannianMetr
     have hint : IntervalIntegrable (fun x => c.curvatureSq g lambda x t * c.speed g lambda x t) volume 0 1 :=
       (hcur.mul hspd).intervalIntegrable 0 1
     have hle := intervalIntegral_le_integral_zero_one hper hint
-      (fun x => mul_nonneg (productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
+      (fun x => mul_nonneg (Internal.productCurve_normSq_nonneg c g lambda (c.curvatureVector g lambda) x t)
         (c.speed_nonneg g lambda x t)) hqp
     simpa only [ProductCurve.arcEnergy, ProductCurve.energy, ProductCurve.integral] using hle
 
@@ -312,7 +311,7 @@ theorem productCurve_curvature_le_of_window {c : ProductCurve M}
     (hbound : c.normSq g lambda (c.curvatureVector g lambda) x t ≤ A * (t - w) ^ (-(1 : ℤ))) :
     c.curvature g lambda x t ≤ Real.sqrt (2 * A / d) := by
   have hz : (t - w) ^ (-(1 : ℤ)) ≤ (d / 2) ^ (-(1 : ℤ)) :=
-    zpow_neg_le_of_le (by linarith) hlo 1
+    curveShorteningRegularityLambda_zpow_neg_anti (by linarith) hlo 1
   have h1 : A * (t - w) ^ (-(1 : ℤ)) ≤ A * (d / 2) ^ (-(1 : ℤ)) :=
     mul_le_mul_of_nonneg_left hz hA
   have h2 : (d / 2) ^ (-(1 : ℤ)) = 2 / d := zpow_neg_one_half_eq d (by linarith)
@@ -570,7 +569,7 @@ theorem rfs_csf_good_times (B : RicciBackground (I := I) (M := M) D a b)
       have hK := K.curve T hT hTb J hJ c hc hlen hcurvature tstar htstar
         (min K.radius (K.delta ^ 2 / threshold)) hrpos hrle hlength harc m x t htJ htd hle'
       refine hK.trans (mul_le_mul_of_nonneg_left ?_ (K.coefficient_pos m).le)
-      have hpow := zpow_neg_le_of_le (half_pos hd) (by linarith [hm.1] : K.delta *
+      have hpow := curveShorteningRegularityLambda_zpow_neg_anti (half_pos hd) (by linarith [hm.1] : K.delta *
         (min K.radius (K.delta ^ 2 / threshold)) ^ 2 / 2 ≤ t - tstar) (m + 1)
       simpa only [Nat.cast_add, Nat.cast_one] using hpow
   · intro lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurvature
@@ -621,7 +620,7 @@ theorem rfs_csf_good_times (B : RicciBackground (I := I) (M := M) D a b)
       have hK := K.product lambda hlambda hlambda_one T hT hTb J hJ c hc hlen hcurvature tstar htstar
         (min K.radius (K.delta ^ 2 / threshold)) hrpos hrle hlength harc m x t htJ htd hle'
       refine hK.trans (mul_le_mul_of_nonneg_left ?_ (K.coefficient_pos m).le)
-      have hpow := zpow_neg_le_of_le (half_pos hd) (by linarith [hm.1] : K.delta *
+      have hpow := curveShorteningRegularityLambda_zpow_neg_anti (half_pos hd) (by linarith [hm.1] : K.delta *
         (min K.radius (K.delta ^ 2 / threshold)) ^ 2 / 2 ≤ t - tstar) (m + 1)
       simpa only [Nat.cast_add, Nat.cast_one] using hpow
 

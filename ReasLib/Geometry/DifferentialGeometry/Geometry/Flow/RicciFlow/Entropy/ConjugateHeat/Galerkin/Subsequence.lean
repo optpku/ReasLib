@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Cros
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.TensorHsInterpolationLimit
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Energy
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -308,8 +309,8 @@ theorem galerkin_subseq_on
         (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| ≤
           Kpert * Real.sqrt B2 := by
     let v := scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2
-    have hcoeff := abs_coeff_le_norm (I := I) (M := M) i
-      (scalarGalerkinPert (I := I) (M := M) S T t v)
+    have hcoeff := DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsAbsCoeffLe (I := I) (M := M)
+      (scalarGalerkinPert (I := I) (M := M) S T t v) i
     have hcoeff' :
         |(scalarGalerkinPert (I := I) (M := M) S T t v).coeff i| ≤
           ‖scalarGalerkinPert (I := I) (M := M) S T t v‖ := by

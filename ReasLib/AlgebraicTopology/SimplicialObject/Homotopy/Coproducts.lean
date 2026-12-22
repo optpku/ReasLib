@@ -50,7 +50,6 @@ def sigmaMapComponent (H : ∀ t, Homotopy (a t) (b t)) {n : ℕ} (i : Fin (n + 
 
 namespace sigmaMapComponent
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem ι_sigmaIso_hom (F : T → SimplicialObject C)
     [FunctorCategory.HasPointwiseCoproduct F] (k : SimplexCategoryᵒᵖ) (t : T) :
     (Limits.Sigma.ι F t).app k ≫ (FunctorCategory.evaluation.sigmaIso F k).hom =
@@ -227,7 +226,7 @@ coproduct maps. -/
 theorem sigmaMap (hab : ∀ t, Homotopic (a t) (b t)) :
     Homotopic (Limits.Sigma.map a) (Limits.Sigma.map b) := by
   classical
-  letI := Fintype.ofFinite T
+  let := Fintype.ofFinite T
   have hupdate (f : ∀ t, X t ⟶ Y t) (t : T) {p q : X t ⟶ Y t}
       (hpq : Homotopic p q) :
       Homotopic (Limits.Sigma.map (Function.update f t p))

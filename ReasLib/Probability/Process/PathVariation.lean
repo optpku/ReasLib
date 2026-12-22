@@ -1869,13 +1869,6 @@ theorem HasSquareVariationAlong.zero_of_locallyBoundedVariationOn
   -- Proof comment: the preceding dyadic quadratic sums already converge to `0` as real numbers.
   simpa using DyadicVariation.tendsto_sum_two_zero hG T
 
-/-- A continuous real path of locally bounded variation on nonnegative times has zero
-dyadic square variation. -/
-theorem hasSquareVariationAlong_zero_of_locallyBoundedVariationOn
-    {G : ContinuousMap NNReal ℝ} (hG : LocallyBoundedVariationOn G Set.univ) :
-    HasSquareVariationAlong G 0 :=
-  HasSquareVariationAlong.zero_of_locallyBoundedVariationOn hG
-
 /-- Any real-valued dyadic first-variation realization equals the real value of the extended
 total variation on each initial interval `[0, T]`. -/
 theorem HasPVariationAlong.one_eq_eVariationOn_toReal

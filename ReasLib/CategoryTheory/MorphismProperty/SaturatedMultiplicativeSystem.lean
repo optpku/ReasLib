@@ -98,7 +98,7 @@ theorem saturation [W.IsSaturatedMultiplicativeSystem] {X₀ X₁ X₂ X₃ : C}
 /-- Every isomorphism belongs to a saturated multiplicative system. -/
 theorem isomorphisms_le [W.IsSaturatedMultiplicativeSystem] : isomorphisms C ≤ W := by
   intro X Y f hf
-  letI : IsIso f := hf
+  let : IsIso f := hf
   apply saturation W (inv f) f (inv f)
   · simpa using W.id_mem Y
   · simpa using W.id_mem X

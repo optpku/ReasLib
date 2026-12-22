@@ -14,6 +14,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
 import Mathlib.Analysis.InnerProductSpace.PiL2
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -536,19 +537,6 @@ private lemma mass_le_of_sqrt_split {A B C c d : ℝ}
     linarith [hyoung_mul]
   exact le_trans hAle hkey
 
-open scoped Classical in
-private lemma finiteEigenComboHs_eq_ccTensorToHs
-    (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
-    finiteEigenComboHs (I := I) (M := M) g₀ S c σ =
-      ccTensorToHs (I := I) (M := M) g₀ 2 σ
-        (finiteEigenCombo (I := I) (M := M) g₀ S c) := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [finiteEigenComboHs_coeff_eq, ccTensorToHs_coeff,
-    ← SmoothCcTensor.toL2_apply]
-
 private noncomputable def galerkinCoordFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2)) :
@@ -814,19 +802,6 @@ private lemma eigenIdxFinset_mem_iff_of_eigenvalue_eq (g₀ : SmoothRiemannianMe
     rw [hij]
   rw [hl]
 
-set_option backward.isDefEq.respectTransparency false in
-private lemma gscr_finiteEigenComboHs_eq_ccTensorToHs
-    (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ) (σ : ℝ) :
-    finiteEigenComboHs (I := I) (M := M) g₀ S c σ =
-      ccTensorToHs (I := I) (M := M) g₀ 2 σ
-        (finiteEigenCombo (I := I) (M := M) g₀ S c) := by
-  refine TensorHs.ext ?_
-  funext i
-  rw [finiteEigenComboHs_coeff_eq, ccTensorToHs_coeff,
-    ← SmoothCcTensor.toL2_apply]
-
 theorem de_turck_smooth_remainder_spectral_coercive_split_of_finite_support
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -1032,13 +1007,13 @@ theorem de_turck_sobolev_nonlinearity_difference_sobolev_split_per_scale
         v := by
     intro x v w
     rw [hT₀_ccTensor02Symm]
-    exact bilinearForm_of_tensorSymmetrization_symm (I := I) (M := M) g₀ (c • Tb) x v w
+    exact smoothCcTensorBilinForm_ccTensor02Symm_symm (I := I) (M := M) g₀ (c • Tb) x v w
   have hbridge : ∀ (τ : ℝ),
       finiteEigenComboHs (I := I) (M := M) g₀ S (U N t) τ =
         ccTensorToHs (I := I) (M := M) g₀ 2 τ Tb :=
     fun τ => by
       rw [hTb_def]
-      exact gscr_finiteEigenComboHs_eq_ccTensorToHs g₀ S (U N t) τ
+      exact finiteEigenComboHs_eq g₀ S (U N t) τ
   have hTb_coeff_off : ∀ i, i ∉ S →
       (ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) Tb).coeff i = 0 := by
     intro i hi
@@ -1243,7 +1218,7 @@ private lemma deTurckSobolevNHa2Symm_finiteEigenComboHs_eq
       deTurckSobolevNonlinearity (I := I) (M := M) g₀ g_bg a
         (ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2)
           (ccTensor02Symm (I := I) (M := M) g₀ (finiteEigenCombo (I := I) (M := M) g₀ S c))) := by
-  rw [gscr_finiteEigenComboHs_eq_ccTensorToHs g₀ S c ((a : ℝ) + 2),
+  rw [finiteEigenComboHs_eq g₀ S c ((a : ℝ) + 2),
     deTurckSobolevNHa2Symm_smoothEmbed_eq (I := I) (M := M) g₀ g_bg a ha_super
       (finiteEigenCombo (I := I) (M := M) g₀ S c),
     ← deTurckSobolevNHa2_smoothEmbed_eq (I := I) (M := M) g₀ g_bg a ha_super

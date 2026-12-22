@@ -43,14 +43,6 @@ set_option linter.style.longLine false
 -- The packed integer comparisons require deeper reduction than the default limit.
 set_option maxRecDepth 4000000
 
-private lemma M_lo : M 22 = 21 := by norm_num [M]
-
-private lemma M_hi : M 24 = 23 := by norm_num [M]
-
-private lemma A_lo (α : ℝ) : A 22 α = 1 - 2 * α / 21 := by rw [A, M]; push_cast; ring
-
-private lemma A_hi (α : ℝ) : A 24 α = 1 - 2 * α / 23 := by rw [A, M]; push_cast; ring
-
 /-- For nonnegative `α`, the coefficient `c 22 α` is given by the displayed rational function. -/
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 22 α = (126 + 15 * α - 2 * α ^ 2) / (42 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
@@ -181,7 +173,7 @@ public theorem finite_range {n : ℕ} (h0 : 22 ≤ n) (h1 : n ≤ 24) {α : ℝ}
   rw [show ((22 : ℕ) : ℝ) - 4 = 18 by norm_num] at hb
   rw [show (18 : ℝ) / 2 = ((9 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [integral_lo α hα, M_lo, M_hi, A_hi] at hb
+  rw [integral_lo α hα, M_succ 21, M_succ 23, A_succ 23] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 21) + 1 / (4 * 21 * (3 + α))
       + (1 - 2 * α / 23) ^ 2 * 24 * 23 * (24 - 2) / (4 * (3 + α))

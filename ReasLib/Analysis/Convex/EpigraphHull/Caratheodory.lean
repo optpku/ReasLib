@@ -8,8 +8,9 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.EpigraphHull
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import Mathlib.LinearAlgebra.AffineSpace.Independent
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Caratheodory
 import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Data.EReal.FiniteSum
@@ -62,7 +63,7 @@ private lemma reindex_finset_weights_preserving_cost
     (hsumx : s.sum (fun i => lam i • x' i) = x)
     (hz : z = s.sum (fun i => ((lam i : Real) : EReal) * f i (x' i))) :
     ∃ k : Nat, ∃ (idx : Fin k → ι) (p : Fin k → Fin n → Real) (w : Fin k → Real),
-      w ∈ stdSimplex ℝ (Fin k) ∧ (∀ j, w j ≠ 0) ∧ x = ∑ j, w j • p j ∧
+      w ∈ standardSimplex ℝ (Fin k) ∧ (∀ j, w j ≠ 0) ∧ x = ∑ j, w j • p j ∧
       z = ∑ j, ((w j : Real) : EReal) * f (idx j) (p j) := by
   classical
   let t : Finset ι := s.filter (fun i => lam i ≠ 0)
@@ -159,7 +160,7 @@ private lemma reindex_finset_weights_preserving_cost
       _ = t.sum (fun i => lam i) := by symm; exact hsum_subtype
       _ = s.sum (fun i => lam i) := hsum_t
       _ = 1 := hsum1
-  have hw : w ∈ stdSimplex ℝ (Fin k) := ⟨hw_nonneg, hsum_w⟩
+  have hw : w ∈ standardSimplex ℝ (Fin k) := ⟨hw_nonneg, hsum_w⟩
   have hx_sum : x = ∑ j, w j • p j := by
     have hsum_equiv :
         ∑ j, w j • p j = ∑ i : t, lam i.1 • x' i.1 := by
@@ -205,7 +206,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
         sInf { z : EReal |
           ∃ m : Nat, m ≤ n + 1 ∧
             ∃ (idx : Fin m → ι) (x' : Fin m → Fin n → Real) (w : Fin m → Real),
-              w ∈ stdSimplex ℝ (Fin m) ∧
+              w ∈ standardSimplex ℝ (Fin m) ∧
                 (∀ j, w j ≠ 0) ∧
                 x = ∑ j, w j • x' j ∧
                 AffineIndependent ℝ x' ∧
@@ -227,7 +228,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
       { z : EReal |
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (idx : Fin m → ι) (x' : Fin m → Fin n → Real) (w : Fin m → Real),
-            w ∈ stdSimplex ℝ (Fin m) ∧
+            w ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w j ≠ 0) ∧
               x = ∑ j, w j • x' j ∧
               AffineIndependent ℝ x' ∧
@@ -311,7 +312,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
           have hsum'' :
               s.sum (fun i => ((lam' i * μ'' i : Real) : EReal)) =
                 ((s.sum (fun i => lam' i * μ'' i) : ℝ) : EReal) := by
-            simpa using (ereal_coe_sum s (fun i => lam' i * μ'' i)).symm
+            exact (EReal.coe_finsetSum s (fun i => lam' i * μ'' i)).symm
           calc
             s.sum (fun i => ((lam' i : Real) : EReal) * (μ'' i : EReal))
                 = ((s.sum (fun i => lam' i * μ'' i) : ℝ) : EReal) := hsum'.trans hsum''
@@ -333,7 +334,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
           have hsum'' :
               (∑ i, ((w i * μ' i : Real) : EReal)) =
                 ((∑ i, w i * μ' i : Real) : EReal) := by
-            simpa using (ereal_coe_sum Finset.univ (fun i => w i * μ' i)).symm
+            exact (EReal.coe_finsetSum Finset.univ (fun i => w i * μ' i)).symm
           calc
             z = ∑ i, ((w i : Real) : EReal) * f (idx i) (x' i) := hz
             _ = ((∑ i, w i * μ' i : Real) : EReal) := by exact hsum'.trans hsum''
@@ -352,7 +353,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
         let x1 : Fin 1 → Fin n → Real := fun _ => x
         let w1 : Fin 1 → Real := fun _ => 1
         let z1 : EReal := ∑ j, ((w1 j : Real) : EReal) * f (idx1 j) (x1 j)
-        have hw1 : w1 ∈ stdSimplex ℝ (Fin 1) := by
+        have hw1 : w1 ∈ standardSimplex ℝ (Fin 1) := by
           refine ⟨?_, ?_⟩
           · intro j
             simp [w1]
@@ -410,8 +411,8 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
           have hsum'' :
               ∑ j, ((w' j * a (e j) : Real) : EReal) =
                 ((∑ j, w' j * a (e j) : Real) : EReal) := by
-            simpa using
-              (ereal_coe_sum Finset.univ (fun j => w' j * a (e j))).symm
+            exact
+              (EReal.coe_finsetSum Finset.univ (fun j => w' j * a (e j))).symm
           simpa [z1] using hsum'.trans hsum''
         have hz_coe : z = ((∑ i, w i * a i : Real) : EReal) := by
           have hsum' :
@@ -427,7 +428,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
           have hsum'' :
               ∑ i, ((w i * a i : Real) : EReal) =
                 ((∑ i, w i * a i : Real) : EReal) := by
-            simpa using (ereal_coe_sum Finset.univ (fun i => w i * a i)).symm
+            exact (EReal.coe_finsetSum Finset.univ (fun i => w i * a i)).symm
           calc
             z = ∑ i, ((w i : Real) : EReal) * f (idx i) (p i) := hz_sum'
             _ = ((∑ i, w i * a i : Real) : EReal) := by exact hsum'.trans hsum''
@@ -460,7 +461,7 @@ theorem convexHullFunctionFamily_eq_sInf_affineIndependent
     have hcosts : { z : EReal |
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-            w ∈ stdSimplex ℝ (Fin m) ∧
+            w ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w j ≠ 0) ∧
               x = ∑ j, w j • p j ∧
               AffineIndependent ℝ p ∧
@@ -513,7 +514,7 @@ lemma rightScalarMultiple_convexHullFamily_eq_sInf_scaled
       sInf { z : EReal |
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-            w ∈ stdSimplex ℝ (Fin m) ∧
+            w ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w j ≠ 0) ∧
               x = ∑ j, (lam * w j) • p j ∧
               AffineIndependent ℝ p ∧
@@ -530,7 +531,7 @@ lemma rightScalarMultiple_convexHullFamily_eq_sInf_scaled
     { z : EReal |
       ∃ m : Nat, m ≤ n + 1 ∧
         ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-          w ∈ stdSimplex ℝ (Fin m) ∧
+          w ∈ standardSimplex ℝ (Fin m) ∧
             (∀ j, w j ≠ 0) ∧
             lam⁻¹ • x = (∑ i, w i • p i) ∧
             AffineIndependent ℝ p ∧
@@ -551,7 +552,7 @@ lemma rightScalarMultiple_convexHullFamily_eq_sInf_scaled
     { z : EReal |
       ∃ m : Nat, m ≤ n + 1 ∧
         ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-          w ∈ stdSimplex ℝ (Fin m) ∧
+          w ∈ standardSimplex ℝ (Fin m) ∧
             (∀ j, w j ≠ 0) ∧
             x = ∑ j, (lam * w j) • p j ∧
             AffineIndependent ℝ p ∧
@@ -637,7 +638,7 @@ private lemma sInf_pos_rightScalarMultiple_eq_sInf_scaled
         ∃ lam : Real, 0 < lam ∧
           ∃ m : Nat, m ≤ n + 1 ∧
             ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-              w ∈ stdSimplex ℝ (Fin m) ∧
+              w ∈ standardSimplex ℝ (Fin m) ∧
                 (∀ j, w j ≠ 0) ∧
                 x = ∑ j, (lam * w j) • p j ∧
                 AffineIndependent ℝ p ∧
@@ -648,7 +649,7 @@ private lemma sInf_pos_rightScalarMultiple_eq_sInf_scaled
     { z : EReal |
       ∃ m : Nat, m ≤ n + 1 ∧
         ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-          w ∈ stdSimplex ℝ (Fin m) ∧
+          w ∈ standardSimplex ℝ (Fin m) ∧
             (∀ j, w j ≠ 0) ∧
             x = ∑ j, (lam.1 * w j) • p j ∧
             AffineIndependent ℝ p ∧
@@ -699,7 +700,7 @@ private lemma sInf_pos_rightScalarMultiple_eq_sInf_scaled
           ∃ lam : Real, 0 < lam ∧
             ∃ m : Nat, m ≤ n + 1 ∧
               ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-                w ∈ stdSimplex ℝ (Fin m) ∧
+                w ∈ standardSimplex ℝ (Fin m) ∧
                   (∀ j, w j ≠ 0) ∧
                   x = ∑ j, (lam * w j) • p j ∧
                   AffineIndependent ℝ p ∧
@@ -720,7 +721,7 @@ private lemma sInf_pos_rightScalarMultiple_eq_sInf_scaled
         ∃ lam : Real, 0 < lam ∧
           ∃ m : Nat, m ≤ n + 1 ∧
             ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-              w ∈ stdSimplex ℝ (Fin m) ∧
+              w ∈ standardSimplex ℝ (Fin m) ∧
                 (∀ j, w j ≠ 0) ∧
                 x = ∑ j, (lam * w j) • p j ∧
                 AffineIndependent ℝ p ∧
@@ -735,7 +736,7 @@ private lemma sInf_scaledConvexCosts_eq_sInf_positiveCosts
       ∃ lam : Real, 0 < lam ∧
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-            w ∈ stdSimplex ℝ (Fin m) ∧
+            w ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w j ≠ 0) ∧
               x = ∑ j, (lam * w j) • p j ∧
               AffineIndependent ℝ p ∧
@@ -753,7 +754,7 @@ private lemma sInf_scaledConvexCosts_eq_sInf_positiveCosts
       ∃ lam : Real, 0 < lam ∧
         ∃ m : Nat, m ≤ n + 1 ∧
           ∃ (idx : Fin m → ι) (p : Fin m → Fin n → Real) (w : Fin m → Real),
-            w ∈ stdSimplex ℝ (Fin m) ∧
+            w ∈ standardSimplex ℝ (Fin m) ∧
               (∀ j, w j ≠ 0) ∧
               x = ∑ j, (lam * w j) • p j ∧
               AffineIndependent ℝ p ∧
@@ -880,8 +881,8 @@ theorem posHomGen_convexHullFamily_eq_sInf_affineIndependent
 /-- Pad a convex combination by one zero-weight entry. -/
 private lemma pad_convexCombination_succ {n m : Nat}
     {x' : Fin m → Fin n → Real} {w : Fin m → Real}
-    (hw : w ∈ stdSimplex ℝ (Fin m)) (x0 : Fin n → Real) :
-    (Fin.cons (n := m) (α := fun _ => Real) 0 w) ∈ stdSimplex ℝ (Fin (m + 1)) ∧
+    (hw : w ∈ standardSimplex ℝ (Fin m)) (x0 : Fin n → Real) :
+    (Fin.cons (n := m) (α := fun _ => Real) 0 w) ∈ standardSimplex ℝ (Fin (m + 1)) ∧
       (∑ i, (Fin.cons (n := m) (α := fun _ => Real) 0 w) i • (Fin.cons (n := m) (α := fun _ => Fin n → Real) x0 x') i) =
         (∑ i, w i • x' i) := by
   rcases hw with ⟨hw_nonneg, hw_sum⟩
@@ -936,9 +937,9 @@ private lemma pad_objective_sum_succ {n m : Nat} {f : (Fin n → Real) → EReal
 /-- Pad a convex combination to length `n + 1`, preserving the weighted sum. -/
 private lemma pad_convexCombination_to_fin_add_one {n m : Nat} {f : (Fin n → Real) → EReal}
     (hm : m ≤ n + 1) {x' : Fin m → Fin n → Real} {w : Fin m → Real}
-    (hw : w ∈ stdSimplex ℝ (Fin m)) :
+    (hw : w ∈ standardSimplex ℝ (Fin m)) :
     ∃ x'' : Fin (n + 1) → Fin n → Real, ∃ w'' : Fin (n + 1) → Real,
-      w'' ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+      w'' ∈ standardSimplex ℝ (Fin (n + 1)) ∧
         (∑ i, w'' i • x'' i) = (∑ i, w i • x' i) ∧
         (∑ i, ((w'' i : Real) : EReal) * f (x'' i) =
           ∑ i, ((w i : Real) : EReal) * f (x' i)) := by
@@ -946,7 +947,7 @@ private lemma pad_convexCombination_to_fin_add_one {n m : Nat} {f : (Fin n → R
   let k : Nat := n + 1 - m
   let P (r : Nat) : Prop :=
     ∃ x'' : Fin r → Fin n → Real, ∃ w'' : Fin r → Real,
-        w'' ∈ stdSimplex ℝ (Fin r) ∧
+        w'' ∈ standardSimplex ℝ (Fin r) ∧
           (∑ i, w'' i • x'' i) = (∑ i, w i • x' i) ∧
           (∑ i, ((w'' i : Real) : EReal) * f (x'' i) =
             ∑ i, ((w i : Real) : EReal) * f (x' i))
@@ -1060,7 +1061,7 @@ private lemma replace_zero_weight_points_of_cost_ne_top {n m : Nat}
   have hsum'' :
       ∑ i, ((w i * a i : Real) : EReal) =
         ((∑ i, w i * a i : Real) : EReal) := by
-    simpa using (ereal_coe_sum Finset.univ (fun i => w i * a i)).symm
+    exact (EReal.coe_finsetSum Finset.univ (fun i => w i * a i)).symm
   refine ⟨x'', hx', hnot_top, ?_⟩
   calc
     z = ∑ i, ((w i : Real) : EReal) * f (x'' i) := hz'
@@ -1071,7 +1072,7 @@ values real when the function avoids `⊥`. -/
 private lemma toReal_objective_of_sum_ne_top_for_weights {n m : Nat}
     {f : (Fin n → Real) → EReal} (h_not_bot : ∀ x, f x ≠ (⊥ : EReal))
     {x' : Fin m → Fin n → Real} {w : Fin m → Real} {x : Fin n → Real} {z : EReal}
-    (hw : w ∈ stdSimplex ℝ (Fin m)) (hx : x = (∑ i, w i • x' i))
+    (hw : w ∈ standardSimplex ℝ (Fin m)) (hx : x = (∑ i, w i • x' i))
     (hz : z = ∑ i, ((w i : Real) : EReal) * f (x' i)) (hz_top : z ≠ ⊤) :
     ∃ x'' : Fin m → Fin n → Real,
       x = (∑ i, w i • x'' i) ∧
@@ -1114,7 +1115,7 @@ theorem convexHullFunction_eq_sInf_convexCombination_add_one {n : Nat}
       convexHullFunction f x =
         sInf { z : EReal |
           ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-            w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+            w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
               x = (∑ i, w i • x' i) ∧
               z = ∑ i, ((w i : Real) : EReal) * f (x' i) } := by
   classical
@@ -1130,13 +1131,13 @@ theorem convexHullFunction_eq_sInf_convexCombination_add_one {n : Nat}
     { z : EReal |
       ∃ m : Nat, m ≤ n + 1 ∧
         ∃ (x' : Fin m → Fin n → Real) (w : Fin m → Real),
-          w ∈ stdSimplex ℝ (Fin m) ∧
+          w ∈ standardSimplex ℝ (Fin m) ∧
             x = (∑ i, w i • x' i) ∧
             z = ∑ i, ((w i : Real) : EReal) * f (x' i) }
   let B2 : Set EReal :=
     { z : EReal |
       ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-        w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+        w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
           x = (∑ i, w i • x' i) ∧
           z = ∑ i, ((w i : Real) : EReal) * f (x' i) }
   have hconv :
@@ -1155,14 +1156,14 @@ theorem convexHullFunction_eq_sInf_convexCombination_add_one {n : Nat}
       ∀ {z}, z ∈ B0 → ∃ z1, z1 ∈ B1 ∧ z1 ≤ z := by
     intro z hz
     rcases hz with ⟨m, lam, x', h0, hsum1, hsumx, hz⟩
-    have hw : lam ∈ stdSimplex ℝ (Fin m) := ⟨h0, by simpa using hsum1⟩
+    have hw : lam ∈ standardSimplex ℝ (Fin m) := ⟨h0, by simpa using hsum1⟩
     have hxcomb : x = (∑ i, lam i • x' i) := by
       simpa using hsumx.symm
     by_cases hz_top : z = ⊤
     ·
       let x1 : Fin 1 → Fin n → Real := fun _ => x
       let w1 : Fin 1 → Real := fun _ => 1
-      have hw1 : w1 ∈ stdSimplex ℝ (Fin 1) := by
+      have hw1 : w1 ∈ standardSimplex ℝ (Fin 1) := by
         refine ⟨?_, ?_⟩
         · intro i
           simp [w1]
@@ -1207,7 +1208,7 @@ theorem convexHullFunction_eq_sInf_convexCombination_add_one {n : Nat}
         have hsum'' :
             ∑ j, ((w' j * a (e j) : Real) : EReal) =
               ((∑ j, w' j * a (e j) : Real) : EReal) := by
-          simpa using (ereal_coe_sum Finset.univ (fun j => w' j * a (e j))).symm
+          exact (EReal.coe_finsetSum Finset.univ (fun j => w' j * a (e j))).symm
         calc
           z1 = ∑ j, ((w' j : Real) : EReal) * f (x'' (e j)) := rfl
           _ = ((∑ j, w' j * a (e j) : Real) : EReal) := by exact hsum'.trans hsum''
@@ -1272,13 +1273,13 @@ lemma rightScalarMultiple_convexHull_eq_sInf_scaled
     rightScalarMultiple (convexHullFunction f) lam x =
       sInf { z : EReal |
         ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-          w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+          w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
             x = ∑ i, (lam * w i) • x' i ∧
             z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } := by
   classical
   let B : Set EReal :=
     {z | ∃ (p : Fin (n + 1) → Fin n → ℝ) (w : Fin (n + 1) → ℝ),
-      w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+      w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
         lam⁻¹ • x = ∑ i, w i • p i ∧ z = ∑ i, (w i : EReal) * f (p i)}
   have hmap : (lam : EReal) * sInf B = sInf ((fun z : EReal => (lam : EReal) * z) '' B) := by
     rw [sInf_image]
@@ -1321,7 +1322,7 @@ lemma sInf_pos_rightScalarMultiple_convexHull_eq_sInf_scaled
       sInf { z : EReal |
         ∃ lam : Real, 0 < lam ∧
           ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-            w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+            w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
               x = ∑ i, (lam * w i) • x' i ∧
               z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } := by
   classical
@@ -1329,7 +1330,7 @@ lemma sInf_pos_rightScalarMultiple_convexHull_eq_sInf_scaled
   let B : {lam : Real // 0 < lam} → Set EReal := fun lam =>
     { z : EReal |
       ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-        w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+        w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
           x = ∑ i, (lam.1 * w i) • x' i ∧
           z = ∑ i, ((lam.1 * w i : Real) : EReal) * f (x' i) }
   have hset :
@@ -1377,7 +1378,7 @@ lemma sInf_pos_rightScalarMultiple_convexHull_eq_sInf_scaled
         { z : EReal |
           ∃ lam : Real, 0 < lam ∧
             ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-              w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+              w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
                 x = ∑ i, (lam * w i) • x' i ∧
                 z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } := by
     ext z
@@ -1395,7 +1396,7 @@ lemma sInf_pos_rightScalarMultiple_convexHull_eq_sInf_scaled
     _ = sInf { z : EReal |
         ∃ lam : Real, 0 < lam ∧
           ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-            w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+            w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
               x = ∑ i, (lam * w i) • x' i ∧
               z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } := by
         exact congrArg sInf hBset
@@ -1407,7 +1408,7 @@ lemma sInf_scaledConvexCosts_eq_sInf_nonnegCosts
     sInf { z : EReal |
       ∃ lam : Real, 0 < lam ∧
         ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-          w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+          w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
             x = ∑ i, (lam * w i) • x' i ∧
             z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } =
       sInf { z : EReal |
@@ -1420,7 +1421,7 @@ lemma sInf_scaledConvexCosts_eq_sInf_nonnegCosts
     { z : EReal |
       ∃ lam : Real, 0 < lam ∧
         ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-          w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+          w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
             x = ∑ i, (lam * w i) • x' i ∧
             z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) }
   let S2 : Set EReal :=
@@ -1499,7 +1500,7 @@ theorem posHomGen_convexHull_eq_sInf_nonnegCosts
         sInf { z : EReal |
           ∃ lam : Real, 0 < lam ∧
             ∃ (x' : Fin (n + 1) → Fin n → Real) (w : Fin (n + 1) → Real),
-              w ∈ stdSimplex ℝ (Fin (n + 1)) ∧
+              w ∈ standardSimplex ℝ (Fin (n + 1)) ∧
                 x = ∑ i, (lam * w i) • x' i ∧
                 z = ∑ i, ((lam * w i : Real) : EReal) * f (x' i) } =
           sInf { z : EReal |
@@ -1687,12 +1688,12 @@ theorem exists_domainWitness_of_mem_posHomHull
   have hWitnessFinite :
       ∃ z ∈ S, z ≠ (⊤ : EReal) := by
     by_contra hNoFinite
-    push_neg at hNoFinite
+    push Not at hNoFinite
     have hsInf_top : sInf S = (⊤ : EReal) := by
       apply le_antisymm le_top
       exact le_sInf (by
         intro z hz
-        simpa [hNoFinite z hz])
+        simp [hNoFinite z hz])
     exact hk_ne_top (hk_repr.trans hsInf_top)
   rcases hWitnessFinite with ⟨z, hzS, hz_ne_top⟩
   rcases hzS with ⟨m, hm, idx, x', c, hcpos, hxsum, hAffInd, hzEq⟩
@@ -1732,7 +1733,7 @@ theorem dotProduct_eq_zero_of_mem_posHomHull
             simpa using (sum_dotProduct (s := (Finset.univ : Finset (Fin m)))
               (u := fun j : Fin m => c j • x' j) (v := y))
       _ = ∑ j : Fin m, c j * dotProduct (x' j) y := by
-            simp [dotProduct_smul, smul_eq_mul]
+            simp [smul_eq_mul]
   have hzeroTerms : ∀ j : Fin m, dotProduct (x' j) y = 0 := by
     intro j
     exact hZero (idx j) (x' j) (hxDom' j)

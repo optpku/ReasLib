@@ -41,8 +41,6 @@ variable {N : Type uN} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N] [T2Space N] [SigmaCompactSpace N]
 variable {D : RealTimeInterval}
 
-private lemma infty_ne_zero_nat : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [IsManifold I ∞ M] [IsManifold I ∞ N] [T2Space M] [T2Space N]
@@ -52,8 +50,8 @@ private theorem mfderiv_apply_symm_apply
     mfderiv I I (Phi : M → N) x
         (mfderiv I I (Phi.symm : N → M) (Phi x) Y) = Y := by
   rw [← mfderiv_symm_apply (I := I) Phi x Y]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero_nat]
-  exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero_nat x).apply_symm_apply Y
+  rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
+  exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero x).apply_symm_apply Y
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -64,8 +62,8 @@ private theorem mfderiv_symm_apply_apply
     mfderiv I I (Phi.symm : N → M) (Phi x)
         (mfderiv I I (Phi : M → N) x X) = X := by
   rw [← mfderiv_symm_apply (I := I) Phi x]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero_nat]
-  exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero_nat x).symm_apply_apply X
+  rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
+  exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero x).symm_apply_apply X
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -108,8 +106,8 @@ theorem lRegularizedAccel_pull
             (SP.scalar t) x) =
         gradientFun (I := I) g (S.scalar t) (Phi x) := by
     rw [hscalar, hgrad]
-    rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero_nat]
-    exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero_nat x).apply_symm_apply _
+    rw [← Phi.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
+    exact (Phi.mfderivToContinuousLinearEquiv infty_ne_zero x).apply_symm_apply _
   have hric :
       SP.ricciAt t x (vec2 (Yback Y) A) =
         S.ricciAt t (Phi x)
@@ -167,7 +165,7 @@ theorem isLRegularizedCurve_pull
     exact map_nsmul (mfderiv I I (Phi : M → N) x) 2 Z
   · intro s hs
     obtain ⟨ht, hmd, hvel, hacc⟩ := halpha.2.2 s hs
-    refine ⟨ht, (Phi.contMDiff.mdifferentiableAt infty_ne_zero_nat).comp s hmd, ?_, ?_⟩
+    refine ⟨ht, (Phi.contMDiff.mdifferentiableAt infty_ne_zero).comp s hmd, ?_, ?_⟩
     · have hmap := chartRep_map_diff (I := I) Phi alpha
         (fun r => lVelocity (I := I) alpha r) s hmd hvel
       have heq :
@@ -384,7 +382,6 @@ theorem IsLRegularizedGeodesicOn.comp_diffeomorph
       (fun r => lVelocity (I := I) alpha r) s = _ at hacc
     rw [hacc, lRegularizedAccel_pullback] at hnat
     simpa only [← lVelocity_comp_diffeomorph, Function.comp_def] using hnat.symm
-
 
 theorem isLRegularizedGeodesicOn_pullback_iff
     (S : SolutionOn (I := J) (M := N) D) (Φ : M ≃ₘ⟮I, J⟯ N)

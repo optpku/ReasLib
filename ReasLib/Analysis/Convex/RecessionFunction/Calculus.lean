@@ -56,6 +56,7 @@ section Linear
 variable {H : Type u} [TopologicalSpace H] [AddCommGroup H] [Module ℝ H] [SequentialSpace H]
   [IsTopologicalAddGroup H] [ContinuousSMul ℝ H]
 
+omit [Module ℝ H] [SequentialSpace H] [ContinuousSMul ℝ H] in
 /-- Translating the argument of a lower semicontinuous function and subtracting
 its finite value at the translation point preserves lower semicontinuity. -/
 private theorem translated_increment_lowerSemicontinuous
@@ -76,40 +77,6 @@ private theorem translated_increment_lowerSemicontinuous
   -- Rewrite subtraction by the finite value `f x` as addition of a constant real cast.
   have hadd := LowerSemicontinuous.ereal_add hcomp hconst
   simpa [sub_eq_add_neg, EReal.coe_toReal hx_top hx_bot] using hadd
-
-omit [TopologicalSpace H] [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
-/-- The translation recession cone of a convex set is convex. -/
-private theorem translationRecessionCone_convex {C : Set H}
-    (hC_convex : Convex ℝ C) :
-    Convex ℝ (Set.translationRecessionCone C) := by
-  -- Unfold the recession-cone condition and use convexity on translated points of `C`.
-  rw [convex_iff_add_mem]
-  intro x hx y hy a b ha hb hab
-  rw [Set.mem_translationRecessionCone_iff] at hx hy ⊢
-  intro z hz
-  rcases Set.mem_add.1 hz with ⟨w, hw, c, hc, rfl⟩
-  have hw' : w = a • x + b • y := by
-    simpa using hw
-  subst hw'
-  have hxz : x + c ∈ C := by
-    exact hx (Set.add_mem_add (by simp) hc)
-  have hyz : y + c ∈ C := by
-    exact hy (Set.add_mem_add (by simp) hc)
-  have hcombo : a • (x + c) + b • (y + c) ∈ C := by
-    exact (convex_iff_add_mem.1 hC_convex) hxz hyz ha hb hab
-  have hrewrite : a • (x + c) + b • (y + c) = a • x + b • y + c := by
-    calc
-      a • (x + c) + b • (y + c) = (a • x + a • c) + (b • y + b • c) := by
-        rw [smul_add, smul_add]
-      _ = (a • x + b • y) + (a • c + b • c) := by
-        abel
-      _ = (a • x + b • y) + (a + b) • c := by
-        rw [← add_smul]
-      _ = (a • x + b • y) + c := by
-        rw [hab, one_smul]
-      _ = a • x + b • y + c := by
-        rw [add_assoc]
-  exact hrewrite ▸ hcombo
 
 /-- The recession function of a member of `Γ₀(H)` also belongs to `Γ₀(H)`. -/
 -- Proof sketch: combine the epigraph description of the recession function with stability of lower
@@ -137,7 +104,7 @@ theorem recessionFunction_mem_gammaZero
     have hconv_epi_rec :
         Convex ℝ (realEpigraph (fun y : H ↦ (recession f hf.2.nonempty y : EReal))) := by
       rw [realEpigraph_recession_eq_translationRecessionCone]
-      exact translationRecessionCone_convex (convex_epigraph_asEReal_of_mem_gammaZero hf)
+      exact Set.recessionCone_convex (convex_epigraph_asEReal_of_mem_gammaZero hf)
     have hzero_mem :
         (0 : H) ∈ effectiveDomain (recession f hf.2.nonempty) := by
       rw [mem_effectiveDomain_iff]
@@ -160,7 +127,7 @@ private theorem ereal_coe_div_tendsto_zero_atTop
       Filter.atTop (nhds (0 : EReal)) := by
   -- The subtype coercion from `ℝ_{++}` to `ℝ` preserves the `atTop` filter.
   have hcoe : Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ (α : ℝ)) Filter.atTop Filter.atTop := by
-    simpa [Filter.Tendsto] using (map_val_Ioi_atTop (0 : ℝ))
+    simp [Filter.Tendsto]
   have hreal :
       Filter.Tendsto (fun α : Set.Ioi (0 : ℝ) ↦ c / (α : ℝ)) Filter.atTop (nhds (0 : ℝ)) := by
     -- The real-valued reciprocal tends to `0`, so multiplying by the constant `c` still tends to `0`.
@@ -175,6 +142,7 @@ private theorem ereal_coe_div_tendsto_zero_atTop
   rw [hEq]
   simpa using (EReal.tendsto_coe.2 hreal)
 
+omit [TopologicalSpace H] [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- The perturbed point based at `z` equals an affine combination of `z`
 and the ray point `x + β • y`. -/
 -- Proof sketch: expand both sides with `smul_add`, use bilinearity, and simplify the scalar
@@ -187,13 +155,14 @@ private theorem translated_increment_argument_eq
   calc
     z + (y + β⁻¹ • (x - z))
         = z + y + β⁻¹ • x - β⁻¹ • z := by
-            simp [sub_eq_add_neg, smul_add, add_assoc, add_left_comm, add_comm]
+            simp [sub_eq_add_neg, smul_add, add_assoc]
     _ = (1 - 1 / β) • z + (1 / β) • x + y := by
-          simp [sub_eq_add_neg, one_div, smul_add, add_smul, add_assoc, add_left_comm, add_comm]
+          simp [sub_eq_add_neg, one_div, add_smul, add_assoc, add_left_comm, add_comm]
     _ = (1 - 1 / β) • z + (1 / β) • (x + β • y) := by
           rw [smul_add]
           simp [smul_smul, one_div, inv_mul_cancel₀ hβ, add_assoc]
 
+omit [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- The increasing positive-step directional quotients converge to the supremum
 of their range. -/
 -- Proof sketch: apply monotone convergence on `EReal` and rewrite the resulting `iSup` as the
@@ -207,6 +176,7 @@ private theorem tendsto_directionalDifferenceQuotient_to_sSup
   have hmono := directionalDifferenceQuotient_monotone f hf.2 hx y
   simpa [sSup_range] using tendsto_atTop_iSup hmono
 
+omit [TopologicalSpace H] [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- The scaled ray value is the directional difference quotient plus the base
 value divided by the same positive step. -/
 -- Proof sketch: if the endpoint value is `⊤`, both sides are `⊤`; otherwise all terms are finite,
@@ -242,6 +212,7 @@ private theorem scaledRay_eq_quotient_add_base
     field_simp [hα_ne]
     ring
 
+omit [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- An increment from an effective-domain point is bounded by the recession
 value in its direction. -/
 -- Proof sketch: this is immediate from the defining supremum formula for the recession function.
@@ -274,7 +245,7 @@ private theorem integerRay_mem_domain_and_bound
   | zero =>
       constructor
       · simpa using hx
-      · simp [r]
+      · simp
   | succ k ih =>
       rcases ih with ⟨hk_dom, hk_bound⟩
       let zk : H := x + ((k : ℕ) : ℝ) • y
@@ -428,6 +399,7 @@ private theorem quotient_le_recession
         (integerQuotient_le_recession
           (f := f) (hf := hf) (hx := hx) (y := y) n))
 
+omit [TopologicalSpace H] [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- A directional difference quotient from an effective-domain point is infinite
 if its endpoint lies outside the effective domain. -/
 -- Proof sketch: outside the effective domain the endpoint value is exactly `⊤`, so the quotient
@@ -448,6 +420,7 @@ private theorem quotient_eq_top_of_endpoint_outside_domain
   rw [directionalDifferenceQuotient, hxy_top, EReal.top_sub hx_top,
     EReal.top_div_of_pos_ne_top hβ_pos hβ_ne_top]
 
+omit [SequentialSpace H] [IsTopologicalAddGroup H] [ContinuousSMul ℝ H] in
 /-- At finite endpoints, Jensen's inequality bounds the increment to the
 convex combination by the directional quotient plus a scaled base correction. -/
 -- Proof sketch: use Jensen convexity for the combination

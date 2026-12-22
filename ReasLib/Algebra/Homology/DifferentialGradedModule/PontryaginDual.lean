@@ -42,7 +42,8 @@ variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, v} R}
 
 /-- The target degree of the differential on the character dual. -/
-@[stacks 0FQD "degree transport for the Pontryagin-dual differential"]
+@[stacks 0FQD "degree transport for the Pontryagin-dual differential",
+  stacks 0FQD "degree transport for the right Pontryagin-dual differential"]
 theorem pontryaginDual_d_index (n : ℤ) : -(n + 1) + 1 = -n :=
   (congrArg (fun z : ℤ ↦ z + 1) (neg_add n 1)).trans (neg_add_cancel_right (-n) 1)
 

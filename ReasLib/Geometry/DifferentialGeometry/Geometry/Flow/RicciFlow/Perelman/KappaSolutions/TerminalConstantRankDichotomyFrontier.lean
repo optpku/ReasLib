@@ -27,20 +27,14 @@ variable {H : Type uH} [TopologicalSpace H]
     (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uH} (I := I) D)
 
-local instance terminalDichotomyTopology : TopologicalSpace F.M := F.topology
-local instance terminalDichotomyCharted : ChartedSpace H F.M := F.charted
-local instance terminalDichotomySmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalDichotomyT2 : T2Space F.M := F.t2
-local instance terminalDichotomySigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalDichotomyInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance terminalDichotomyLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance terminalDichotomySemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def TerminalConstantRankDichotomyFrontier
     (F : PointedFlowData.{0, 0, uH} (I := I) D) : Prop :=

@@ -12,9 +12,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
@@ -36,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -528,57 +525,6 @@ private lemma exists_nablaChartRiemannData_uniform_bound_pouTsupport
     _ ≤ C_fn (((p, q), (r, s)), l) := hbd_idx
     _ ≤ C := hidx_le
 
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-private lemma pouTsupport_subset_goodSet (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      chartLeviCivitaGoodSet (I := I) α := by
-  intro b hb
-  have heq : chartLeviCivitaGoodSet (I := I) α = (chartAt H α).source := by
-    rw [DifferentialGeometry.Geometry.Connection.chartLeviCivitaGoodSet_eq_extChartAt_source
-          (I := I) α]
-    exact extChartAt_source_eq_chartAt_source (I := I) α
-  rw [heq]
-  exact chartAtlasPOU_isSubordinate I M α hb
-
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma gInner_self_eq_chartGram_quadForm
-    (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet) (v : TangentSpace I x) :
-    g.inner x v v =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j *
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v i *
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v j := by
-  classical
-  set c : Fin (Module.finrank ℝ E) → ℝ :=
-    fun i => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v i with hc_def
-  have hv : v = ∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x := by
-    have h := (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).sum_repr v
-    rw [← h]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [hc_def, DifferentialGeometry.Tensor.Coordinates.chartBasisFamily_apply (I := I) α hx i]
-  have hdot := DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec (I := I) g α x c
-  have hgi : g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-        (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
-      = ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
-            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x i j * c i * c j := by
-    rw [← hdot]
-    simp only [dotProduct, Matrix.mulVec, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, Pi.star_apply, star_trivial]
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl (fun j _ => ?_)
-    ring
-  calc g.inner x v v
-      = g.inner x (∑ i, c i • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)
-          (∑ j, c j • DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x) := by rw [← hv]
-    _ = _ := hgi
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma chartCoord_sq_sum_le
@@ -595,9 +541,8 @@ private lemma chartCoord_sq_sum_le
   set ξ : Fin (Module.finrank ℝ E) → ℝ := fun p => (DifferentialGeometry.Tensor.Coordinates.chartBasisFamily (I := I) α hx).repr v p
     with hξ_def
   have hlow : cg * (∑ p, ξ p ^ 2) ≤ g.inner x v v := by
-    rw [gInner_self_eq_chartGram_quadForm (I := I) g α hx v]; exact hcgbound ξ
+    rw [Internal.gInner_self_eq_chartGram_quadForm (I := I) g α hx v]; exact hcgbound ξ
   rw [inv_mul_eq_div, le_div_iff₀' hcg]; exact hlow
-
 
 private lemma sum4_prod_factor {ι : Type*} [Fintype ι] (F G H K : ι → ℝ) :
     (∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, F p * G q * H r * K s) =
@@ -645,7 +590,6 @@ private lemma W_chartFrame_expand
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [Finset.sum_smul]
-
 
 private lemma diffCurv_arith_core
     {CR Sa Su T N G U : ℝ}
@@ -922,7 +866,7 @@ theorem exists_continuous_nablaCurvSec_frameSum_gNorm_envelope
       (fun y : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) :=
     subset_tsupport _ hα_pos
   have hx_good : x ∈ chartLeviCivitaGoodSet (I := I) α :=
-    pouTsupport_subset_goodSet (I := I) α hx_tsupport
+    Parabolic.TensorSpectral.chartAtlasPOU_tsupport_subset_goodSet (I := I) α hx_tsupport
   have hx_base : x ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hx_good
   have hBon : ∀ i : Fin (Module.finrank ℝ E),

@@ -103,7 +103,7 @@ theorem metricDifference_span
   have hbound : metricCauchySchwarzBound (I := I) q
       (ccTensorBilinSymm (I := I) q (P ((T : ℝ) - s))) (1 / 4 : ℝ) := by
     intro y v w
-    rw [metricDifference_bilin (I := I) (M := M)]
+    rw [metricDifference_symVal (I := I) (M := M)]
     have hnorm :
         DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm (I := I) 0
           (g_fam ((T : ℝ) - s)) q q y ≤ 1 / 4 := by
@@ -138,7 +138,7 @@ theorem cc_a2_span
           ∀ n : ℕ, ∃ Cmid : ℝ, 0 ≤ Cmid ∧
             ∀ s ∈ Set.Icc (0 : ℝ) h,
               ∀ (F : Finset
-                  (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+                  (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
                     (I := I) (M := M) (g_fam (T : ℝ)) 0 0))
                 (v : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
                 (hv : (Function.support v.coeff).Finite),

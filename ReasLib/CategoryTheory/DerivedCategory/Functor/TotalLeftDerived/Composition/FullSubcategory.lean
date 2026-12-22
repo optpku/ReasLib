@@ -66,14 +66,14 @@ theorem isIso_of_counit
     (HomotopyCategory.quasiIso C (up ℤ))).isIso_iff_of_hasLeftResolutions
       (DerivedCategory.Qh : HomotopyCategory C (up ℤ) ⥤ DerivedCategory C)]
   intro K
-  letI := hG K.obj K.property
-  letI := hF K.obj K.property
-  haveI : IsIso ((Functor.LeftDerived.Homotopy.Composition.counit F G).app K.obj) := by
+  let := hG K.obj K.property
+  let := hF K.obj K.property
+  have : IsIso ((Functor.LeftDerived.Homotopy.Composition.counit F G).app K.obj) := by
     change IsIso ((Functor.LeftDerived.Composition.iteratedCounit
       (LeftDerived.Homotopy.counit G) (LeftDerived.Homotopy.counit F)).app K.obj)
     rw [Functor.LeftDerived.Composition.iteratedCounit_app]
     infer_instance
-  letI := hH K.obj K.property
+  let := hH K.obj K.property
   exact IsIso.of_isIso_fac_right
     (Functor.LeftDerived.Homotopy.Composition.comparison_fac_app F G H hcomp K.obj)
 

@@ -42,7 +42,8 @@ theorem exists_static_protected_subcomplex
   have hHDs : (H ⊓ D).space = H.space ∩ D.space := subcomplex_inf_space K H D hHK hDK
   have hCHs : CH.space ⊆ H.space ∩ D.space := by
     rw [← hHDs]
-    exact subcomplex_space_subset (H ⊓ D) CH (simplicialNeighborhood_faces_subset _ _)
+    exact PiecewiseLinear.space_mono_of_faces_subset
+      (simplicialNeighborhood_faces_subset (H ⊓ D) (a ⁻¹' ball c r))
   have hCHB : a '' CH.space ⊆ B :=
     (image_simplicialNeighborhood_subset_ball (H ⊓ D) a c
       (fun s hs => hmesh s (hHK hs.1))).trans hball

@@ -94,7 +94,7 @@ theorem exists_contMDiff_curve_energy_eq_riemannianEDistOf_sq_div
         (mfderiv 𝓘(ℝ, ℝ) I α s 1) = (riemannianEDistOf g x y).toReal ^ 2 / b ^ 2 := by
       rw [intrinsicGeodesic_speedSq_eq]
       change g.inner x (b⁻¹ • v) (b⁻¹ • v) = _
-      rw [gInner_smul_self, hvv]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]
       simp only [div_eq_mul_inv, inv_pow, mul_comm]
     refine ⟨α, hα, h0, h1, ?_⟩
     have hi : curveEnergy g α 0 b =

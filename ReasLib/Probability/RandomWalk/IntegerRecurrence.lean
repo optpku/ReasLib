@@ -1434,7 +1434,8 @@ private lemma firstReturnBeforeExit_event_comp_prodMk
       (S := {z : ℤ | m ≤ Int.natAbs z}) (n := 0) (ω := ((0 : ℤ), ω)) hpath
   -- Proof comment: replace the auxiliary process by the direct partial-sum process at the fixed
   -- start `(0, ω)`, then unfold the direct process back to `randomWalkProcess`.
-  rw [iteratedEntranceTime_one, intervalExitTime, hreturn, hexit] <;> rfl
+  rw [iteratedEntranceTime_one, intervalExitTime, hreturn, hexit]
+  rfl
 
 /-- Pulling the product-start first-return event back along
 `ω ↦ (0, ω)` yields the direct increment-space event. -/
@@ -1530,7 +1531,6 @@ private lemma firstIncrementLeavesInterval_prob_le_meanAbs_div
         MeasureTheory.meas_nnnorm_ge_le_lintegral_div_of_monotone
           (ν : Measure ℤ) (fun z : ℤ ↦ (z : ℝ)) (fun x : NNReal ↦ x) (m : NNReal)
           (measurable_of_countable (fun z : ℤ ↦ (z : ℝ))) (fun ⦃a b⦄ hab ↦ hab) (by
-            change (0 : NNReal) < (m : NNReal)
             exact_mod_cast m.pos)
     calc
       (ν : Measure ℤ) {z : ℤ | (m : ℝ) ≤ |(z : ℝ)|}
@@ -1811,7 +1811,6 @@ private lemma greenFunction_zero_zero_eq_top_of_mean_zero
   let L : ℕ := K + 2 * M
   have hL_def : L = K + 2 * M := rfl
   have hKL : K ≤ m * L := by
-    change K ≤ (m : ℕ) * L
     have hK_le_L : K ≤ L := by
       rw [hL_def]
       omega

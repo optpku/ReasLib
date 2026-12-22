@@ -32,16 +32,6 @@ universe u
 
 namespace EtaleMayerVietoris
 
-/-- The morphism from the first open to `X` in the small etale site. -/
-abbrev leftToSpace (X : Scheme.{u}) (U : X.Opens) :
-    Scheme.Etale.mk U.ι ⟶ Scheme.Etale.mk (𝟙 X) :=
-  MorphismProperty.Over.homMk U.ι
-
-/-- The morphism from the second open to `X` in the small etale site. -/
-abbrev rightToSpace (X : Scheme.{u}) (V : X.Opens) :
-    Scheme.Etale.mk V.ι ⟶ Scheme.Etale.mk (𝟙 X) :=
-  MorphismProperty.Over.homMk V.ι
-
 variable {X : Scheme.{u}}
 variable [HasWeakSheafify X.smallEtaleTopology (Type u)]
 variable [HasSheafify X.smallEtaleTopology AddCommGrpCat.{u}]

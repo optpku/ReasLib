@@ -152,9 +152,11 @@ theorem combinatoriallyEquivalent_iff_exists_reindexings
         (∀ i : 𝒰.index, 𝒰.obj i = 𝒱.obj (α i)) ∧
           ∀ j : 𝒱.index, 𝒱.obj j = 𝒰.obj (β j) := Iff.rfl
 
-private theorem toPresieve_eq_of_combinatoriallyEquivalent
+/-- Combinatorially equivalent families generate the same presieve. -/
+@[stacks 00VU "presieve invariance under combinatorial equivalence"]
+theorem CombinatoriallyEquivalent.toPresieve_eq
     {𝒰 : Over.{w₁} U} {𝒱 : Over.{w₂} U}
-    (h : CombinatoriallyEquivalent 𝒰 𝒱) : 𝒰.toPresieve = 𝒱.toPresieve := by
+    (h : CombinatoriallyEquivalent 𝒰 𝒱) : toPresieve 𝒰 = toPresieve 𝒱 := by
   rcases h with ⟨α, β, hα, hβ⟩
   apply le_antisymm
   · rintro X k ⟨i⟩
@@ -213,7 +215,7 @@ theorem IsCovering.of_combinatoriallyEquivalent {K : Precoverage C}
     {𝒰 : Over.{w₁} U} {𝒱 : Over.{w₂} U}
     (h : CombinatoriallyEquivalent 𝒰 𝒱) (hc : IsCovering K 𝒰) : IsCovering K 𝒱 := by
   change 𝒱.toPresieve ∈ K U
-  rw [← toPresieve_eq_of_combinatoriallyEquivalent h]
+  rw [← h.toPresieve_eq]
   exact hc
 
 /-- Two covering fixed-target families admit a common covering refinement. -/
@@ -223,9 +225,9 @@ theorem existsCommonCoveringRefinement
     [J.IsStableUnderComposition] (𝒰 𝒱 : Over.{w} U)
     (h𝒰 : IsCovering J 𝒰) (h𝒱 : IsCovering J 𝒱) :
     ∃ 𝒲 : Over.{w} U, IsCovering J 𝒲 ∧ Refines 𝒲 𝒰 ∧ Refines 𝒲 𝒱 := by
-  letI (i : 𝒰.index) : 𝒱.toPresieve.HasPullbacks (𝒰.obj i).hom :=
+  let (i : 𝒰.index) : 𝒱.toPresieve.HasPullbacks (𝒰.obj i).hom :=
     Precoverage.hasPullbacks_of_mem (𝒰.obj i).hom h𝒱
-  letI hPullback (i : 𝒰.index) (j : 𝒱.index) :
+  let hPullback (i : 𝒰.index) (j : 𝒱.index) :
       Limits.HasPullback (𝒱.obj j).hom (𝒰.obj i).hom :=
     Presieve.hasPullback (R := 𝒱.toPresieve) (𝒰.obj i).hom (Presieve.ofArrows.mk j)
   let 𝒲 := 𝒰.bind (fun i ↦ 𝒱.baseChange (𝒰.obj i).hom)
@@ -242,13 +244,6 @@ theorem existsCommonCoveringRefinement
     exact CategoryTheory.Over.homMk
       (Limits.pullback.fst (𝒱.obj ij.2).hom (𝒰.obj ij.1).hom)
       Limits.pullback.condition
-
-/-- Combinatorially equivalent families generate the same presieve. -/
-@[stacks 00VU "presieve invariance under combinatorial equivalence"]
-theorem CombinatoriallyEquivalent.toPresieve_eq
-    {𝒰 : Over.{w₁} U} {𝒱 : Over.{w₂} U}
-    (h : CombinatoriallyEquivalent 𝒰 𝒱) : toPresieve 𝒰 = toPresieve 𝒱 :=
-  toPresieve_eq_of_combinatoriallyEquivalent h
 
 /-- Combinatorially equivalent families generate the same sieve. -/
 theorem CombinatoriallyEquivalent.toSieve_eq
@@ -295,13 +290,13 @@ theorem TautologicallyEquivalent.trans
   rcases h₂ with ⟨f₂, g₂, hf₂, hg₂⟩
   refine ⟨Hom.comp f₁ f₂, Hom.comp g₂ g₁, ?_, ?_⟩
   · intro i
-    letI := hf₁ i
-    letI := hf₂ (f₁.α i)
+    let := hf₁ i
+    let := hf₂ (f₁.α i)
     change IsIso (f₁.f i ≫ f₂.f (f₁.α i))
     infer_instance
   · intro j
-    letI := hg₂ j
-    letI := hg₁ (g₂.α j)
+    let := hg₂ j
+    let := hg₁ (g₂.α j)
     change IsIso (g₂.f j ≫ g₁.f (g₂.α j))
     infer_instance
 
@@ -365,7 +360,6 @@ theorem MutuallyRefines.toSieve_eq {𝒰 : Over.{w₁} U} {𝒱 : Over.{w₂} U}
 theorem MutuallyRefines.isEquivalence :
     _root_.Equivalence (MutuallyRefines : Over.{w} U → Over.{w} U → Prop) :=
   ⟨MutuallyRefines.refl, MutuallyRefines.symm, MutuallyRefines.trans⟩
-
 
 end SemiRepresentableFamily.Over
 end CategoryTheory

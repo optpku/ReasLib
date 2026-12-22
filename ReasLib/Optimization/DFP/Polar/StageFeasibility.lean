@@ -130,16 +130,6 @@ theorem regularState_oddState (A : ℝ) (hA : A ∈ TwoCycle.normalizationSet) :
     exact hfirst
   exact ⟨Set.mem_Ioi.mp hpos.1, Set.mem_Ioi.mp hpos.2.1, hdet⟩
 
-/-- scaling and inverse scaling are
-mutually inverse at every nonzero scale. -/
-theorem scaleMatrix_mul_invScaleMatrix (t : ℝ) (ht : t ≠ 0) :
-    scaleMatrix t * invScaleMatrix t = 1 := by
-  rw [scaleMatrix_def, invScaleMatrix_def]
-  ext i j
-  fin_cases i
-  all_goals fin_cases j
-  all_goals simp [Matrix.mul_apply, Fin.sum_univ_two, ht]
-
 /-- inverse scaling cancels scaling. -/
 theorem invScaleMatrix_mul_scaleMatrix (t : ℝ) (ht : t ≠ 0) :
     invScaleMatrix t * scaleMatrix t = 1 := by
@@ -153,14 +143,6 @@ theorem scaleMatrix_conjTranspose (t : ℝ) : (scaleMatrix t)ᴴ = scaleMatrix t
   fin_cases i
   all_goals fin_cases j
   all_goals simp
-
-/-- inverse normalization is symmetric. -/
-theorem invScaleMatrix_transpose (t : ℝ) : (invScaleMatrix t).transpose = invScaleMatrix t := by
-  rw [invScaleMatrix_def]
-  ext i j
-  fin_cases i
-  all_goals fin_cases j
-  all_goals rfl
 
 /-- nonzero scaling is an invertible
 matrix change of coordinates. -/
@@ -229,16 +211,6 @@ theorem normalizedRadiusFactor_eq_radiusRatioOf (i : Fin 2) (t : ℝ)
     normalizedRadiusFactor i t (coordinates t Z) = radiusRatioOf Z (stageAngle i t) := by
   rw [normalizedRadiusFactor_def, scale_sq_mul_slope_coordinates t Z ht, radiusRatioOf_def]
 
-/-- reciprocal scaling of the displacement
-and gradient change preserves the actual secant scalar. -/
-theorem stageSigma_eq_sigmaOf (i : Fin 2) (t : ℝ)
-    (Z : Matrix (Fin 2) (Fin 2) ℝ) (ζ η : ℝ) (ht : 0 < t) :
-    stageSigma i t (coordinates t Z) ζ η = sigmaOf Z (stageAngle i t) ζ η := by
-  rw [stageSigma_def, stepV_eq_invScaleMatrix_mulVec t Z ht,
-    stepW_eq_scaleMatrix_mulVec i t Z ζ η ht, Matrix.dotProduct_mulVec,
-    Matrix.vecMul_mulVec, invScaleMatrix_transpose,
-    invScaleMatrix_mul_scaleMatrix t ht.ne', Matrix.vecMul_one, sigmaOf_def]
-
 /-- the actual normalized even matrix
 is positive definite exactly when its physical even matrix is. -/
 theorem normalizedEvenState_posDef_iff (p : Parameters) (j : ℕ)
@@ -297,13 +269,6 @@ theorem slopeAlong_continuousAt {E : Type*} [TopologicalSpace E]
   simp only [slope_def]
   fun_prop (disch := assumption)
 
-/-- the normalized secant scalar in scalar
-coordinates, preserving the exact stage gradient change. -/
-theorem stageSigma_scalar (i : Fin 2) (t : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
-    stageSigma i t x ζ η =
-      -slope x * ((η - ζ) * cotFactor i t - ζ * t ^ 4 * slope x) + η := by
-  simp [stageSigma_def, stepV_def, stepW_def]
-
 /-- regular scale, slope, and multiplier
 germs give a continuous secant scalar at zero scale. -/
 theorem stageSigmaAlong_continuousAt {E : Type*} [TopologicalSpace E]
@@ -314,10 +279,6 @@ theorem stageSigmaAlong_continuousAt {E : Type*} [TopologicalSpace E]
   have hCot := (cotFactor_analyticAt i).continuousAt.comp_of_eq hτ hτ0
   simp only [stageSigma_scalar]
   fun_prop
-
-/-- unit multipliers give the positive
-limiting secant scalar one at every zero-scale state. -/
-alias stageSigma_zero_unit := _root_.DFP.Polar.Normalized.stageSigma_at_zero
 
 /-- the original normalized radius factor
 is continuous along regular state and scale germs at zero scale. -/
@@ -434,12 +395,12 @@ theorem cycleStageAlong_continuousAt {E : Type*} [TopologicalSpace E]
     simp [feedback_def]
   fin_cases i
   · have hσ : stageSigma 0 (τ z) (X z) 1 (feedback L κ (τ z) (X₀ z)) ≠ 0 := by
-      rw [hfb0, hτ0, stageSigma_zero_unit]
+      rw [hfb0, hτ0, Normalized.stageSigma_at_zero]
       exact one_ne_zero
     simpa only [cycleStage_apply, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero] using
       stageAlong_continuousAt 0 hτ hX continuousAt_const hfb hτ0 hC hσ
   · have hσ : stageSigma 1 (τ z) (X z) (feedback L κ (τ z) (X₀ z)) 1 ≠ 0 := by
-      rw [hfb0, hτ0, stageSigma_zero_unit]
+      rw [hfb0, hτ0, Normalized.stageSigma_at_zero]
       exact one_ne_zero
     simpa only [cycleStage_apply, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] using
@@ -501,7 +462,7 @@ theorem cycleSecant_at_zero (L κ : ℝ) (i : Fin 2) (x : ℝ × ℝ × ℝ) :
     fin_cases j
     all_goals rfl
   simp only [cycleSecant, hfb, hone]
-  exact stageSigma_zero_unit i _
+  exact Normalized.stageSigma_at_zero i _
 
 /-- the actual first cycle stage is
 jointly continuous in scale and boundary state on its regular zero-scale domain. -/

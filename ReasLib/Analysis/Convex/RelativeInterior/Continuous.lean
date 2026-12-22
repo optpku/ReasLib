@@ -180,7 +180,7 @@ theorem convexFunctionOn_continuousOn_of_relOpen_effectiveDomain {n : Nat}
       · simp [g, hC] at hle
     · intro hp
       refine ⟨by trivial, ?_⟩
-      have hgpf : g p.1 = f p.1 := if_pos hp.1
+      have hgpf : g p.1 = f p.1 := ite_eq_left hp.1
       simpa [hgpf] using hp.2
   have hg : ConvexFunction g := by
     unfold ConvexFunction ConvexFunctionOn

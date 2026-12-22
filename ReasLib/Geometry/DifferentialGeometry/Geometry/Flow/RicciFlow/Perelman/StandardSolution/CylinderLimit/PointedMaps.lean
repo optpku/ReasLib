@@ -20,7 +20,7 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private theorem copied_chart_subtype_deriv
     (Ψ : PartialDiffeomorph (𝓡 3) (𝓡 3) Q E3 ∞)
     (U : TopologicalSpace.Opens Q) (q : U) (hq : q.val ∈ Ψ.source) (u : E3) :

@@ -19,12 +19,10 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
+open scoped EuclideanSpace
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
-
 
 structure StaticCapScaffold where
   collarLength : ℝ
@@ -36,48 +34,9 @@ structure StaticCapScaffold where
   deep_lt_one : deepRadius < 1
   deep_lt_cap : deepRadius < standardCapL
 
-
   deep_tip_side : deepRadius < standardCapRadiusOfZ (-2 * collarLength)
 
 def standardCapClosedCore : Set ThreeSpace := Metric.closedBall 0 standardCapL
-
-private theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
-  by_cases hr : r ≤ 0
-  · simp [standardCapRho, expNegInvGlue, hr]
-  · simp only [standardCapRho, expNegInvGlue, ite_eq_right hr]
-    congr 1
-    ring
-
-private theorem standardCapEta_eq_smoothTransition (x : ℝ) :
-    standardCapEta x = Real.smoothTransition (1 - x) := by
-  simp only [standardCapEta, Real.smoothTransition, standardCapRho_eq_expNegInvGlue,
-    sub_sub_cancel]
-  rw [add_comm]
-
-private theorem standardCapAngle_eq (r : ℝ) :
-    standardCapAngle r = DifferentialGeometry.PDE.RicciFlow.StandardCap.angle r := by
-  have h1 : (∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)) =
-      (∫ u in (0 : ℝ)..r,
-        Real.smoothTransition
-          (DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd - u)) := by
-    apply intervalIntegral.integral_congr
-    intro u _
-    change standardCapEta (u - standardCapA0) =
-      Real.smoothTransition
-        (DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd - u)
-    rw [standardCapEta_eq_smoothTransition]
-    congr 1
-    simp only [standardCapA0,
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionStart,
-      DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd]
-    ring
-  simp only [standardCapAngle, DifferentialGeometry.PDE.RicciFlow.StandardCap.angle, one_div]
-  rw [h1]
-
-private theorem standardCapWarp_eq_warpingFunction (r : ℝ) :
-    standardCapWarp r = DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction r := by
-  simp only [standardCapWarp, DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction,
-    standardCapAngle_eq]
 
 theorem standardCapMetric_eq_metric :
     standardCapMetric = DifferentialGeometry.PDE.RicciFlow.StandardCap.metric := by
@@ -92,7 +51,7 @@ theorem standardCapMetric_eq_metric :
     · rw [DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_inner_of_ne_zero hx,
         standardCapInner, ite_eq_right hx]
       rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
-      simp only [standardCapWarp_eq_warpingFunction]
+      simp only [Internal.standardCapWarp_eq_warpingFunction]
       field_simp
   refine SmoothRiemannianMetric.ext_inner fun x v w => ?_
   exact (standardCapMetric_inner x v w).trans (hstd x v w).symm

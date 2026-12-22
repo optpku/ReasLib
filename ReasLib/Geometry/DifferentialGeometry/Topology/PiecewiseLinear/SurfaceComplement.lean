@@ -75,7 +75,7 @@ theorem IsCombinatorialManifold.exists_connectedComponentIn_pair_compl
     constructor
     · rintro ⟨hz, hnot⟩
       by_contra hzL
-      exact hnot ((Topology.closure_connectedComponentIn_inter L.spaceᶜ c).subset ⟨hz, hzL⟩)
+      exact hnot ((_root_.closure_connectedComponentIn_inter L.spaceᶜ c).subset ⟨hz, hzL⟩)
     · intro hz
       exact ⟨hsub hz, fun hzC => connectedComponentIn_subset L.spaceᶜ c hzC hz⟩
   exact ⟨a, ha, b, hb, hdis, hunion, hclunion, hinter,

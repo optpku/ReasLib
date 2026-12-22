@@ -66,7 +66,6 @@ theorem indicator_ae_eq_of_ae_zero_on_sdiff {Y : Type*} [Zero Y] {g : X → Y}
   apply indicator_ae_eq_of_restrict_compl_ae_eq_zero ht
   rwa [Measure.restrict_restrict ht.compl, inter_comm, ← sdiff_eq]
 
-@[deprecated_arg hs _hs (since := "2026-12-15")]
 theorem eLpNorm_restrict_eq_of_ae_zero_on_diff
     (_hs : MeasurableSet s) (ht : MeasurableSet t) (hts : t ⊆ s)
     (hf : ∀ᵐ x ∂μ.restrict (s \ t), f x = 0) :

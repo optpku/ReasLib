@@ -45,7 +45,7 @@ private theorem exists_root_with_residue (B : ArtinianLocalAlgCat Λ k)
     (hx : Polynomial.aeval x p = 0) (hx' : Polynomial.aeval x p.derivative ≠ 0) :
     ∃ b : B.carrier, Polynomial.aeval b p = 0 ∧
       B.residueFieldIso (residue _ b) = x := by
-  letI : HenselianLocalRing B.carrier :=
+  let : HenselianLocalRing B.carrier :=
     { toIsLocalRing := inferInstance
       is_henselian := fun f hf a₀ h₀ h' =>
         HenselianRing.is_henselian f hf a₀ h₀ (h'.map (residue B.carrier)) }

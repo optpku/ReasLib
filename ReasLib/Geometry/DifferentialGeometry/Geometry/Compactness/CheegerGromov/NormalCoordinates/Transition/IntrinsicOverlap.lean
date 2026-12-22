@@ -52,7 +52,7 @@ theorem IntrinsicBallChart.mem_target_and_norm_symm
   have hyFin : Manifold.riemannianEDist I p y ≠ (⊤ : ENNReal) :=
     ne_of_lt (hy.trans ENNReal.ofReal_lt_top)
   obtain ⟨v, hvExp, hvLen⟩ :=
-    hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top (I := I) g hEnorm p y hyFin
+    minExp_of_ne_top (I := I) g hEnorm p y hyFin
   let z : E := (normalFrame (I := I) g p).symm v
   have hzFrame : normalFrame (I := I) g p z = v :=
     (normalFrame (I := I) g p).apply_symm_apply v
@@ -224,7 +224,7 @@ section
 
 namespace DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 
-open Bundle Filter Topology
+open Bundle Filter _root_.Topology
 open scoped Manifold ContDiff ENNReal
 
 universe u uE uH
@@ -301,6 +301,5 @@ theorem exists_subseq_eventually_edist_lt_or_ge
     exact le_of_not_gt (of_decide_eq_false heq)
 
 end EMetric
-
 
 end

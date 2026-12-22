@@ -52,7 +52,7 @@ private theorem fullyFaithful_isCartesian
     simpa using (IsHomLift.fac' p (p.map φ) φ').symm
   · change ∀ ψ, p.IsHomLift (𝟙 (p.obj a)) ψ ∧ ψ ≫ φ = φ' → ψ = χ
     intro ψ hψ
-    letI := hψ.1
+    let := hψ.1
     apply hp.map_injective
     simpa [χ] using IsHomLift.fac' p (𝟙 (p.obj a)) ψ
 

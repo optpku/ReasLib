@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.SpecInt
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
@@ -35,10 +36,6 @@ universe u
 
 namespace AlgebraicGeometry.Polarized
 
-/-- The terminal scheme `Spec ℤ` in universe `u`. -/
-abbrev specZ : Scheme.{u} :=
-  Spec (.of (ULift.{u} ℤ))
-
 /-- Identity morphisms are sent to identity morphisms in `Sch / Spec ℤ`. -/
 theorem schemeToOverSpecZ_map_id (T : Scheme.{u}) :
     (Over.homMk (𝟙 T) (specULiftZIsTerminal.hom_ext _ _) :
@@ -62,7 +59,7 @@ theorem schemeToOverSpecZ_map_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶
     rfl
 
 /-- The functor sending a scheme to itself as an object of `Sch / Spec ℤ`. -/
-def schemeToOverSpecZ : Scheme.{u} ⥤ Over specZ.{u} where
+def schemeToOverSpecZ : Scheme.{u} ⥤ Over Scheme.specULiftZ.{u} where
   obj T := Over.mk (specULiftZIsTerminal.from T)
   map f := Over.homMk f (specULiftZIsTerminal.hom_ext _ _)
   map_id := schemeToOverSpecZ_map_id

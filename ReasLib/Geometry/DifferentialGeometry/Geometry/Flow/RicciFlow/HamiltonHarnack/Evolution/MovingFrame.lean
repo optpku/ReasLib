@@ -495,11 +495,11 @@ private theorem uhlenbeck_time_derivative_trace_expand
       (∑ c : Idx,
         (NPt c c a b -
           (∑ p : Idx,
-            ricciFlowConnectionVariationOrthonormal nablaRic c c p * P p a b) -
+            lowerRHS nablaRic c c p * P p a b) -
           (∑ p : Idx,
-            ricciFlowConnectionVariationOrthonormal nablaRic c a p * P c p b) -
+            lowerRHS nablaRic c a p * P c p b) -
           (∑ p : Idx,
-            ricciFlowConnectionVariationOrthonormal nablaRic c b p * P c a p))) +
+            lowerRHS nablaRic c b p * P c a p))) +
         2 * (∑ c : Idx, ∑ p : Idx, Ric c p * NP c p a b) +
         (∑ p : Idx, Ric a p * (∑ c : Idx, NP c c p b)) +
         ∑ p : Idx, Ric b p * (∑ c : Idx, NP c c a p) := by
@@ -536,7 +536,7 @@ private theorem uhlenbeck_time_derivative_trace_expand
         refine Finset.sum_congr rfl fun p _ => ?_
         rw [Finset.mul_sum]
   simp only [uhlenbeckTimeDerivativeOfCovariantDerivative,
-    covariantTensorRicciSlotAction, Fin.sum_univ_three, Function.update_apply]
+    DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray, Fin.sum_univ_three, Function.update_apply]
   simp only [↓reduceIte, Fin.isValue, one_ne_zero, Fin.reduceEq,
     zero_ne_one, Finset.sum_sub_distrib]
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
@@ -666,19 +666,19 @@ private theorem hamiltonDivPTimeDerivativeField_apply_orthonormal_expanded
         (hamiltonNablaPTimeDerivativeField (I := I) g x
               (vec4 (I := I) (basis c) (basis c) (basis a) (basis b)) -
           (∑ p : Fin n,
-            ricciFlowConnectionVariationOrthonormal
+            lowerRHS
                 (fun i j k => metricNablaRic (I := I) (M := M) g x
                   (vec3 (I := I) (basis i) (basis j) (basis k))) c c p *
               hamiltonPField (I := I) g x
                 (vec3 (I := I) (basis p) (basis a) (basis b))) -
           (∑ p : Fin n,
-            ricciFlowConnectionVariationOrthonormal
+            lowerRHS
                 (fun i j k => metricNablaRic (I := I) (M := M) g x
                   (vec3 (I := I) (basis i) (basis j) (basis k))) c a p *
               hamiltonPField (I := I) g x
                 (vec3 (I := I) (basis c) (basis p) (basis b))) -
           (∑ p : Fin n,
-            ricciFlowConnectionVariationOrthonormal
+            lowerRHS
                 (fun i j k => metricNablaRic (I := I) (M := M) g x
                   (vec3 (I := I) (basis i) (basis j) (basis k))) c b p *
               hamiltonPField (I := I) g x

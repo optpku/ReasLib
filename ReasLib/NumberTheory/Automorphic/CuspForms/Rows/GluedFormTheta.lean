@@ -337,7 +337,9 @@ lemma DividedSplitting.theta_pointForm e v g h :
       m, genIdele_apply_of_notMem fun ⟨i, e⟩ ↦ (disjoint_places_star _).le_bot ⟨m,
       places_levelModulus.ge ⟨inl i, e⟩⟩] using mem_Ô.1 (sum_mem (t := univ) fun c _ ↦
       mul_mem (star_mem_Ô (U.inv_val_eq_conjTranspose L.γ ▸ L.integral c a :)) (h c b)) w
-  split_ifs with _ H; absurd h; peel H
+  split_ifs with _ H; absurd h
+  intro i j
+  have := H i j
   simpa [matToVec, mul_assoc, mul_apply, mul_sum, mul_left_comm, inclMatrix, sq,
     reduction_levelModulus_eq_zero_iff.2, ← map_mul,
     reduction_levelModulus_eq_zero_iff, ← map_sum] using congr(V.genResidue * $this)

@@ -53,7 +53,7 @@ private def chartConstantFrame : CoordinateIdx (𝕜 := ℝ) E →
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     in
-private theorem chartRiemann_smooth (g : SmoothRiemannianMetric I M) (p : M)
+protected theorem Internal.chartRiemann_smooth (g : SmoothRiemannianMetric I M) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
     (i j k l : CoordinateIdx (𝕜 := ℝ) E) :
     ContDiffOn ℝ ∞ (chartRiemannTensor (I := I) g p i j k l) W := by
@@ -69,7 +69,7 @@ private theorem chartRiemann_smooth (g : SmoothRiemannianMetric I M) (p : M)
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     in
-private theorem mapCInfConv_chartRiemann_of_gram
+protected theorem Internal.mapCInfConv_chartRiemann_of_gram
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M) (p : M)
     {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
     (hgram : ∀ i j : CoordinateIdx (𝕜 := ℝ) E, MapCInfConvergenceOnCompacts W
@@ -117,7 +117,7 @@ private theorem chartRmComponent_smooth (g : SmoothRiemannianMetric I M) (p : M)
   have hc : ContDiffOn ℝ ∞ (fun y => ∑ l : CoordinateIdx (𝕜 := ℝ) E,
       chartRiemannTensor (I := I) g p (slots 2) (slots 0) (slots 1) l y *
         chartGramOnE (I := I) g p (slots 3) l y) W :=
-    ContDiffOn.sum fun l _ => (chartRiemann_smooth g p hW hWt _ _ _ l).mul
+    ContDiffOn.sum fun l _ => (Internal.chartRiemann_smooth g p hW hWt _ _ _ l).mul
       ((chartGramOnE_contDiffOn (I := I) g p (slots 3) l).mono hWt)
   exact hc.congr fun y hy => chartRmComponent_eq g p slots (hWt hy)
 
@@ -132,9 +132,9 @@ private theorem mapCInfConv_chartRmComponent_of_gram
       (fun n y => chartTensorComponent (metricRm04 (I := I) (g n)) p y slots)
       (fun y => chartTensorComponent (metricRm04 (I := I) g₀) p y slots) := by
   have hR (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    mapCInfConv_chartRiemann_of_gram g g₀ p hW hWt hgram (slots 2) (slots 0) (slots 1) l
+    Internal.mapCInfConv_chartRiemann_of_gram g g₀ p hW hWt hgram (slots 2) (slots 0) (slots 1) l
   have hRc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
-    chartRiemann_smooth m p hW hWt (slots 2) (slots 0) (slots 1) l
+    Internal.chartRiemann_smooth m p hW hWt (slots 2) (slots 0) (slots 1) l
   have hGc (m : SmoothRiemannianMetric I M) (l : CoordinateIdx (𝕜 := ℝ) E) :=
     (chartGramOnE_contDiffOn (I := I) m p (slots 3) l).mono hWt
   have hp (l : CoordinateIdx (𝕜 := ℝ) E) :=

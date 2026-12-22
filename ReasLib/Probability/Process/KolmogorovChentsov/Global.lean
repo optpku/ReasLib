@@ -453,6 +453,7 @@ private lemma patchedProcess_eq_familyVersion_baseIndex_offNull
   -- Proof comment: the patch definition only branches on membership in the master null set.
   simp [patchedProcess, hω]
 
+omit [IsProbabilityMeasure μ] in
 /-- Outside the master null set, the patched process agrees with any
 family member on that member's time interval. -/
 private lemma patchedProcess_eqOn_familyMember_offNull
@@ -488,6 +489,7 @@ private lemma patchedProcess_eqOn_familyMember_offNull
       hPatch hω (baseIndexOf (μ := μ) (X := X) t) i t <|
         le_min (hBaseIndexLe t) ht.2
 
+omit [IsProbabilityMeasure μ] in
 /-- Outside the master null set, the patched process is locally
 `γ`-Hölder at every time once an admissible finite-horizon witness exponent is chosen. -/
 private lemma locallyHolderWith_patchedProcess

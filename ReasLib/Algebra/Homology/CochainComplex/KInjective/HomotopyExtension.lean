@@ -60,7 +60,7 @@ def extendedHom (p q : ℤ) : S.X₂.X p ⟶ I.X q :=
 
 @[reassoc (attr := simp)]
 lemma f_extendedHom (p q : ℤ) : S.f.f p ≫ extendedHom hS f hK p q = hK.hom p q := by
-  haveI := mono_f hS p
+  have := mono_f hS p
   exact Injective.comp_factorThru _ _
 
 /-- The null-homotopic map determined by the extended components. -/
@@ -115,7 +115,7 @@ lemma f_extend_hom (hN : Homotopy (quotientMap hS f hK) 0) (p q : ℤ) :
   dsimp only [extend, homotopyQuotient, homotopyCorrection, Homotopy.trans,
     Homotopy.add, Homotopy.ofEq, Homotopy.refl, Homotopy.compLeft,
     Homotopy.nullHomotopy', Homotopy.nullHomotopy]
-  simp only [Pi.add_apply, Pi.zero_apply, zero_add, add_zero,
+  simp only [Pi.add_apply, zero_add, add_zero,
     Preadditive.comp_add, reassoc_of% hfg, Limits.zero_comp]
   split_ifs with h
   · exact f_extendedHom hS f hK p q

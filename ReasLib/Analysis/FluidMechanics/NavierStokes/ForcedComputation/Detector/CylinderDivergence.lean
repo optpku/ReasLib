@@ -18,7 +18,7 @@ open scoped ContDiff BigOperators
 theorem integral_scalarSpatialD_zero {g : Space → ℝ} (hg : ContDiff ℝ 1 g)
     {K : Set Plane} (hK : IsCompact K) (hs : ∀ x, horizontal x ∉ K → g x = 0)
     (hp : VerticallyPeriodic g) (j : Fin 3) :
-    (∫ y, scalarSpatialD j g (atHeight y.1 y.2) ∂cylinderMeasure) = 0 := by
+    (∫ y, scalarD j g (atHeight y.1 y.2) ∂cylinderMeasure) = 0 := by
   fin_cases j
   · exact integral_horizontal_scalarD_zero hg hK hs 0
   · exact integral_horizontal_scalarD_zero hg hK hs 1
@@ -34,9 +34,9 @@ theorem integral_divergence_zero {U : Space → Space} (hU : ContDiff ℝ 1 U)
     rw [hs x hx]
     rfl
   have hi (j : Fin 3) : Integrable
-      (fun y => scalarSpatialD j (fun x => U x j) (atHeight y.1 y.2)) cylinderMeasure :=
+      (fun y => scalarD j (fun x => U x j) (atHeight y.1 y.2)) cylinderMeasure :=
     scalarSpatialD_cylinder_integrable (hc j) hK (hz j) j
-  have he (x : Space) : divergence U x = ∑ j, scalarSpatialD j (fun x => U x j) x := by
+  have he (x : Space) : divergence U x = ∑ j, scalarD j (fun x => U x j) x := by
     apply Finset.sum_congr rfl
     intro j _
     exact (fderiv_coordinate (hU.differentiable (by norm_num)) x (basis j) j).symm

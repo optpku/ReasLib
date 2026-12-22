@@ -25,7 +25,7 @@ theorem exists_shrinking_open_chain_compl_of_polygonal_subarcs
       (∀ n m, n + 1 < m → Disjoint (O n) (O m)) ∧
       Tendsto O atTop (𝓝 (f 0)).smallSets := by
   obtain ⟨W, hWU, hW, h0W⟩ := mem_nhds_iff.mp hU
-  have hpre : f ⁻¹' W ∈ 𝓝[unitInterval] (0 : ℝ) := (hf 0 zero_mem_I) (hW.mem_nhds h0W)
+  have hpre : f ⁻¹' W ∈ 𝓝[unitInterval] (0 : ℝ) := (hf 0 unitInterval.zero_mem) (hW.mem_nhds h0W)
   obtain ⟨δ, hδ, hδW⟩ := Metric.mem_nhdsWithin_iff.mp hpre
   let c := min (r / 2) (δ / 2)
   have hc : 0 < c := lt_min (half_pos hr) (half_pos hδ)
@@ -70,7 +70,7 @@ theorem exists_shrinking_open_chain_compl_of_polygonal_subarcs
   let R (n : ℕ) := Metric.diam (f '' Icc 0 (s n)) + (1 / 2 : ℝ) ^ n
   have htail (n : ℕ) : Icc 0 (s n) ⊆ unitInterval := Icc_subset_Icc_right (hsI n).2
   have hRlim : Tendsto R atTop (𝓝 0) := by
-    have hd := (hf 0 zero_mem_I).tendsto_diam_image_Icc tendsto_const_nhds hslim
+    have hd := (hf 0 unitInterval.zero_mem).tendsto_diam_image_Icc tendsto_const_nhds hslim
       (Eventually.of_forall htail)
     have hp : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) atTop (𝓝 0) :=
       tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)

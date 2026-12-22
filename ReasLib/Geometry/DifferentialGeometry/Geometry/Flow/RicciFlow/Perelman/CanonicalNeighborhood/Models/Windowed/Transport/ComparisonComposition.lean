@@ -40,7 +40,7 @@ theorem WindowedModelWitness.exists_composed_comparison
     (Phi : PartialDiffeomorph J I3 L.M W.model.M ∞)
     (U : TopologicalSpace.Opens L.M) (hU : (U : Set L.M) ⊆ Phi.source)
     (himage : MapsTo Phi U (riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)))
+      W.model.basepoint (Real.invSqrt delta)))
     {A alpha : ℝ} (hA : 0 < A) (hdepth : A < modelDepth delta)
     {order : ℕ} (horder : order ≤ modelOrder delta)
     (halpha : 0 < alpha) (hsmall : alpha ≤ backgroundJetSmallness E order)
@@ -55,14 +55,14 @@ theorem WindowedModelWitness.exists_composed_comparison
     Icc_subset_Icc (neg_le_neg hdepth.le) le_rfl
   have hderiv (b : ℕ) {s : ℝ} (hs : s ∈ Icc (-A) 0) (y : W.model.M)
       (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+        W.model.basepoint (Real.invSqrt delta)) (v : Fin 2 → TangentSpace I3 y) :
       HasDerivWithinAt (fun r => W.comparison.jet b r y v)
         (W.comparison.jet (b + 1) s y v) (Icc (-A) 0) s :=
     (W.hasDerivWithinAt_comparison_jet hS hreg b
       ⟨lt_of_lt_of_le (neg_lt_neg hdepth) hs.1, hs.2⟩ y hy v).mono htimes
   let c : MetricComparisonOn W.model.S.base.metric
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
-      (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+      (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
       (Icc (-A) 0) (modelOrder delta) delta := {
     pullback := W.comparison.pullback
     pullback_eq := W.comparison.pullback_eq
@@ -73,7 +73,7 @@ theorem WindowedModelWitness.exists_composed_comparison
     equivalence := fun s hs => W.comparison.equivalence s (htimes hs)
     close := fun a b hab s hs => W.comparison.close a b hab s (htimes hs) }
   have hball : riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
+      W.model.basepoint (Real.invSqrt delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
   exact MetricComparisonOn.exists_trans_on_compact Phi W.embedding U hU hball himage
     C c horder W.eps_pos.le halpha hsmall (by

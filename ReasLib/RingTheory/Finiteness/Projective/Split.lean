@@ -33,8 +33,8 @@ variable {P : Type w} [AddCommMonoid P] [Module R P]
 theorem of_split (hM : Module.FiniteProjective R M)
     (i : P →ₗ[R] M) (r : M →ₗ[R] P) (hri : r.comp i = LinearMap.id) :
     Module.FiniteProjective R P := by
-  letI := hM.finite
-  letI := hM.projective
+  let := hM.finite
+  let := hM.projective
   have hleft : Function.LeftInverse r i := fun x ↦ DFunLike.congr_fun hri x
   exact ⟨Module.Finite.of_surjective r hleft.surjective,
     Module.Projective.of_split i r hri⟩

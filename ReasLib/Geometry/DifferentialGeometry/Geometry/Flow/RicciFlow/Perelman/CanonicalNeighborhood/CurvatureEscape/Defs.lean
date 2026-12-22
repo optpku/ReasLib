@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedSequence.Reindexing
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
 
 set_option autoImplicit false
 noncomputable section
@@ -172,7 +173,7 @@ def SubsequenceCurvatureEscape {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
       Filter.Tendsto (fun k : ℕ => (X.term (subseq k)).S.scalar 0 (points k))
         Filter.atTop Filter.atTop
 
-private theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+protected theorem Internal.scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (i : ℕ) {C : ℝ}
     (hC : PointedFlowRmNormSqBounded (X.term i) C) (y : (X.term i).M) :
     (X.term i).S.scalar 0 y ≤ (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (max C 0) := by
@@ -189,7 +190,7 @@ private theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ 
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
-private theorem exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+protected theorem Internal.exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (N : ℕ) :
     ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ C := by
   induction N with
@@ -202,26 +203,7 @@ private theorem exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → �
     rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | heq
     · exact le_trans (hC i hlt y) (le_max_left _ _)
     · subst i
-      exact le_trans (scalar_le_of_rmNormSqBounded X N hC' y) (le_max_right _ _)
-
-private theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
-    (hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤ d)
-    (hhi : d < R * (((k : ℝ) + 2) / ((k : ℝ) + 1))) :
-    |d - R| < R / ((k : ℝ) + 1) := by
-  have hk1 : (0 : ℝ) < (k : ℝ) + 1 := by positivity
-  have hk2 : ((k : ℝ) + 2) ≠ 0 := by positivity
-  have hkey1 : R - R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) = R / ((k : ℝ) + 2) := by
-    field_simp [hk2]
-    ring
-  have hkey2 : R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) - R = R / ((k : ℝ) + 1) := by
-    field_simp
-    ring
-  have h1 : R - d ≤ R / ((k : ℝ) + 2) := by linarith
-  have h2 : d - R < R / ((k : ℝ) + 1) := by linarith
-  have h3 : R / ((k : ℝ) + 2) < R / ((k : ℝ) + 1) :=
-    div_lt_div_of_pos_left hR (by positivity) (by linarith)
-  rw [abs_lt]
-  constructor <;> linarith
+      exact le_trans (Internal.scalar_le_of_rmNormSqBounded X N hC' y) (le_max_right _ _)
 
 theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
@@ -280,7 +262,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
       · have hlt : metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
             R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) := lt_of_not_ge hlo
         exact le_trans (hCb k i y hlt) (le_max_right ((k : ℝ) + 1) (Cb k))
-    obtain ⟨B, hB⟩ := exists_scalar_le_prefix X N
+    obtain ⟨B, hB⟩ := Internal.exists_scalar_le_prefix X N
     have hbdd : ∀ (i : ℕ) (y : (X.term i).M),
         metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y <
           R * (((k : ℝ) + 2) / ((k : ℝ) + 1)) →
@@ -320,7 +302,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
   have hpts_abs : ∀ k : ℕ,
       |metricDistance ((X.term (I k)).S.base.metric 0) (X.term (I k)).basepoint (pts k) - R| <
         R / ((k : ℝ) + 1) :=
-    fun k => abs_sub_lt_div_of_escapeRadii hR (hpts k).1 (hpts k).2.1
+    fun k => Analysis.Internal.abs_sub_lt_div_of_escape_radii hR (hpts k).1 (hpts k).2.1
   have hlim : Filter.Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) Filter.atTop (nhds 0) := by
     simpa [div_eq_mul_inv, one_div, mul_zero] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul R

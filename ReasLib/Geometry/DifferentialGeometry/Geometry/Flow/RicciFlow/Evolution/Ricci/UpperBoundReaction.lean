@@ -113,7 +113,7 @@ private theorem upper_bound_reaction_diagonal
   rw [hrecover]
   simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply]
   rw [hnorm, htrace, hreaction, hmetric, hdiag 0 0]
-  norm_num [ricciNorm3, ricciScal3, ricciPresReact, ricciSq3,
+  norm_num [DifferentialGeometry.Dim3Reaction.normSq, ricciScal3, ricciPresReact, DifferentialGeometry.Dim3Reaction.Rsq,
     standardRmOfRic3, ricciDiag3, delta3, Fin.sum_univ_three,
     show (2 : Fin 3) ≠ 0 by decide,
     show (0 : Fin 3) ≠ 2 by decide,

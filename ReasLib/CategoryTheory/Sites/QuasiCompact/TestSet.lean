@@ -34,7 +34,7 @@ universe u v
 
 namespace CategoryTheory.GrothendieckTopology.QuasiCompact.TestSet
 
-open Limits Sheaf SemiRepresentableFamily.Over
+open Limits _root_.CategoryTheory.GrothendieckTopology.Sheaf SemiRepresentableFamily.Over
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 variable [HasWeakSheafify J (Type (max u v))]

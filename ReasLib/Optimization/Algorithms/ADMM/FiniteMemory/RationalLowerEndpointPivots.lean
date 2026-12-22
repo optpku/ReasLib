@@ -122,7 +122,7 @@ theorem lowerMatrix_eq_candidate :
   simp_rw [caseFour_reconstructMu_eq_literal]
   rw [interpolation_gap_factored]
   have hMoment (b : Block) (d : Option (Fin 8)) (k : Fin 9 × Fin 2) :
-      interpolationMoment literalMu b d k = CaseFour.Upper.MatrixBridge.literalMoment b d k :=
+      interpolationMoment CaseFour.InterpolationWeights.literalMu b d k = CaseFour.Upper.MatrixBridge.literalMoment b d k :=
     caseFourUpper_interpolationMoment_eq_literal b d k
   simp_rw [hMoment]
   exact lowerEntry_eq_candidate i j

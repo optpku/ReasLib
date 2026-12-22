@@ -31,7 +31,7 @@ private local instance tailCharted : ChartedSpace H F.M := F.charted
 private local instance tailSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance tailT2 : T2Space F.M := F.t2
 private local instance tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance tailMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance tailBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_lintegral_exp_neg_mul_redLength_le

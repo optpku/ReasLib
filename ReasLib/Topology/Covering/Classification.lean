@@ -70,7 +70,7 @@ noncomputable def universalCoverOrbitCovering
     ConnectedCoveringSpace B :=
   ⟨Over.mk (TopCat.ofHom (universalCoverOrbitProjection hp e H)),
     ⟨universalCoverOrbitProjection_isPathConnectedCoveringMap hp e H,
-      universalCoverOrbit_pathConnectedSpace hp e H⟩⟩
+      instPathConnectedSpaceUniversalCoverOrbit hp e H⟩⟩
 
 /-- The canonical coset-to-orbit map based at `e` lands in the fiber
 of `E / K → B` over `p e`. -/
@@ -84,7 +84,7 @@ private theorem universalCoverOrbitPointMap_mem_fiber
         (CategoryTheory.OrbitCategory.orbitSpacePointMap
           (G := FundamentalGroup B (p e)) (X := E) (K := K) e q) = p e := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitPointMap_mem_fiber.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   refine Quotient.inductionOn' q ?_
   intro γ
   rw [CategoryTheory.OrbitCategory.orbitSpacePointMap_apply_mk, universalCoverOrbitProjection_mk]
@@ -117,9 +117,9 @@ private theorem universalCoverOrbitPointMap_injective
       (CategoryTheory.OrbitCategory.orbitSpacePointMap
         (G := FundamentalGroup B (p e)) (X := E) (K := K) e) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitPointMap_injective.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Cancellation for the transported action supplies freeness at the point in universalCoverOrbitPointMap_injective.
-  letI : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
+  let : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
   intro q₁ q₂ hq
   rcases Quotient.exists_rep q₁ with ⟨γ₁, rfl⟩
   rcases Quotient.exists_rep q₂ with ⟨γ₂, rfl⟩
@@ -152,9 +152,9 @@ private theorem universalCoverDeck_exists_smul_eq_of_mem_fiber
     letI := universalCoverDeckMulAction hp e
     ∃ γ : FundamentalGroup B (p e), γ • e = x.1 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_exists_smul_eq_of_mem_fiber.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   have hbot :
       ∀ y : p ⁻¹' {p e}, (FundamentalGroup.mapOfEq p y.2).range = ⊥ :=
     hp.mapOfEq_range_eq_bot (p e)
@@ -183,9 +183,9 @@ private theorem universalCoverOrbitFiberPointMap_surjective
     letI := universalCoverDeckMulAction hp e
     Function.Surjective (universalCoverOrbitFiberPointMap hp e K) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFiberPointMap_surjective.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   intro y
   obtain ⟨x, hx⟩ := Quotient.exists_rep y.1
   let x₀ : p ⁻¹' {p e} := ⟨x, by
@@ -202,15 +202,12 @@ private theorem universalCoverOrbitFiberPointMap_surjective
   apply Subtype.ext
   -- write the target orbit point using a representative `γ⁻¹ K`, so the
   -- inverse in `CategoryTheory.OrbitCategory.orbitSpacePointMap` lands on the chosen representative `x`.
-  change
-    (universalCoverOrbitFiberPointMap hp e K
-      ((γ⁻¹ : FundamentalGroup B (p e)) : FundamentalGroup B (p e) ⧸ K)).1 = y.1
   calc
     (universalCoverOrbitFiberPointMap hp e K
         ((γ⁻¹ : FundamentalGroup B (p e)) : FundamentalGroup B (p e) ⧸ K)).1 =
       Quotient.mk'' (γ • e) := by
         change Quotient.mk'' (((γ⁻¹ : FundamentalGroup B (p e))⁻¹) • e) = Quotient.mk'' (γ • e)
-        simpa
+        simp
     _ = Quotient.mk'' x := by rw [hγ]
     _ = y.1 := hx
 
@@ -222,9 +219,9 @@ private theorem universalCoverOrbitFiberPointMap_bijective
     letI := universalCoverDeckMulAction hp e
     Function.Bijective (universalCoverOrbitFiberPointMap hp e K) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFiberPointMap_bijective.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   refine ⟨?_, universalCoverOrbitFiberPointMap_surjective hp e K⟩
   intro q₁ q₂ hq
   apply universalCoverOrbitPointMap_injective (hp := hp) (e := e) (K := K)
@@ -242,9 +239,9 @@ private theorem universalCoverOrbitMap_comm
       TopCat.ofHom (universalCoverOrbitProjection hp e K) =
         TopCat.ofHom (universalCoverOrbitProjection hp e H) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitMap_comm.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitMap_comm.
-  letI := universalCoverDeckContinuousConstSMul hp e
+  let := universalCoverDeckContinuousConstSMul hp e
   ext q
   refine Quotient.inductionOn' q ?_
   intro x
@@ -289,9 +286,9 @@ private theorem universalCoverOrbitCoveringHom_id
     universalCoverOrbitCoveringHom hp e (𝟙 H) =
       𝟙 (universalCoverOrbitCovering hp e H) := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitCoveringHom_id.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitCoveringHom_id.
-  letI := universalCoverDeckContinuousConstSMul hp e
+  let := universalCoverDeckContinuousConstSMul hp e
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   -- The underlying orbit-space map is the identity on the quotient `E / H`.
@@ -311,9 +308,9 @@ private theorem universalCoverOrbitCoveringHom_comp
       universalCoverOrbitCoveringHom hp e α ≫
         universalCoverOrbitCoveringHom hp e β := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitCoveringHom_comp.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Continuity of the selected translates supplies the continuous action hypothesis in universalCoverOrbitCoveringHom_comp.
-  letI := universalCoverDeckContinuousConstSMul hp e
+  let := universalCoverDeckContinuousConstSMul hp e
   apply ObjectProperty.hom_ext
   apply Over.OverMorphism.ext
   -- Composition of quotient-covering morphisms is exactly composition of the orbit-space maps.
@@ -341,7 +338,7 @@ private theorem universalCoverOrbitFunctor_faithful
     { map_injective := ?_ }
   intro H K α β hab
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFunctor_faithful.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   have hbase :
       (Subgroup.orbitCategoryHomEvalOne H K α : FundamentalGroup B (p e) ⧸ K) =
         (Subgroup.orbitCategoryHomEvalOne H K β : FundamentalGroup B (p e) ⧸ K) := by
@@ -398,9 +395,9 @@ private theorem universalCoverOrbitCoveringHom_eq_of_eq_at_orbitPoint
   let x0 : (universalCoverOrbitProjection hp e H) ⁻¹' {b0} :=
     ⟨universalCoverOrbitPoint hp e H, rfl⟩
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitCoveringHom_eq_of_eq_at_orbitPoint.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH b0
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH b0
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitCoveringHom_eq_of_eq_at_orbitPoint.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK b0
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK b0
   apply ObjectProperty.hom_ext
   apply (IsPathConnectedCoveringMap.coveringSpaceHomToFiber_bijective hpH hpK b0).1
   apply MulActionHom.ext
@@ -445,11 +442,11 @@ private theorem universalCoverDeckFiberPerm_commutes_with_monodromy
         IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
           ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm δ) x := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckFiberPerm_commutes_with_monodromy.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeckFiberPerm_commutes_with_monodromy.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   have hcentral :=
     IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm_mem_gSetAut
       hp.isPathConnectedCoveringMap e
@@ -476,9 +473,9 @@ private theorem universalCoverDeckFiberPerm_apply_representative
         (universalCoverDeckFiberPoint hp e β) =
       universalCoverDeckFiberPoint hp e (δ * β) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckFiberPerm_apply_representative.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   apply Subtype.ext
   -- Both sides evaluate the same composite deck transformation at the basepoint `e`.
   change
@@ -513,14 +510,14 @@ private theorem universalCoverDeck_basepoint_fiberAut_eq_explicit
     (IsPathConnectedCoveringMap.coveringSpaceAutMulEquivFiberAut
       hp.isPathConnectedCoveringMap e) α = φ := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_basepoint_fiberAut_eq_explicit.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let h_regular := IsUniversalCoveringMap.isRegularCoveringMap hp e
   -- Local instance justification (proof-local temporary data): Normality of the indicated subgroup supplies the quotient-group structure used in universalCoverDeck_basepoint_fiberAut_eq_explicit.
-  letI : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
+  let : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_fiberAut_eq_explicit.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let α : Aut (Over.mk (TopCat.ofHom p)) :=
     (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹
   have hα : coveringSpaceAutMulEquivFundamentalGroup hp e α = γ⁻¹ := by
@@ -601,7 +598,7 @@ private theorem quotientStabilizerEquivOfIsPretransitive_symm_basepoint
   let e := quotientStabilizerEquivOfIsPretransitive (G := G) (S := S) s
   -- Injectivity lets us identify the preimage of the basepoint with the identity coset.
   apply e.injective
-  simpa [e] using quotientStabilizerEquivOfIsPretransitive_basepoint (G := G) (S := S) s
+  simp [e]
 
 /-- For a quotient permutation, evaluating the inverse at the identity
 coset is equivalent to checking that the forward permutation sends the translated identity coset
@@ -632,14 +629,9 @@ private theorem weylGroup_quotientGSet_apply_identity_of_bot
   -- In the literal `⊥` quotient model, the Weyl-group automorphism is just right translation.
   conv_lhs =>
     whnf
-    whnf
-    whnf
   rw [show g • (((1 : G) : G) : G ⧸ (⊥ : Subgroup G)) =
       (((g * 1 : G) : G) : G ⧸ (⊥ : Subgroup G)) by
     rfl]
-  -- One more weak-head normalization exposes the quotient representative `g`.
-  conv_lhs =>
-    whnf
   simp
   rfl
 
@@ -657,7 +649,7 @@ private theorem weylGroup_quotientAut_apply_identity_of_stabilizer_eq_bot
       ((((1 : G) : G) : G ⧸ MulAction.stabilizer G s)) =
         g • (((1 : G) : G) : G ⧸ MulAction.stabilizer G s) := by
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in weylGroup_quotientAut_apply_identity_of_stabilizer_eq_bot.
-  letI : (MulAction.stabilizer G s).Normal := hstab ▸ Subgroup.normal_bot
+  let : (MulAction.stabilizer G s).Normal := hstab ▸ Subgroup.normal_bot
   -- transport to the literal `⊥` quotient model instead of eliminating the
   -- dependent normality witness directly.
   change
@@ -669,8 +661,6 @@ private theorem weylGroup_quotientAut_apply_identity_of_stabilizer_eq_bot
         g • (((1 : G) : G) : G ⧸ MulAction.stabilizer G s)
   -- Weak-head normalization exposes the quotient representative `g` of the Weyl element.
   conv_lhs =>
-    whnf
-    whnf
     whnf
   rw [show g • (((1 : G) : G) : G ⧸ MulAction.stabilizer G s) =
       (((g * 1 : G) : G) : G ⧸ MulAction.stabilizer G s) by
@@ -692,7 +682,7 @@ private theorem weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot
             (QuotientGroup.quotientBot.symm g⁻¹)))
     φ.asIso.hom.hom s = g • s := by
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in weylGroup_aut_apply_basepoint_of_stabilizer_eq_bot.
-  letI : (MulAction.stabilizer G s).Normal := hstab ▸ Subgroup.normal_bot
+  let : (MulAction.stabilizer G s).Normal := hstab ▸ Subgroup.normal_bot
   let φ : Aut (Action.ofMulAction G S) :=
     weylGroup_stabilizer_mulEquiv_aut s
       ((Subgroup.weylGroupMulEquivQuotientOfNormal (MulAction.stabilizer G s)).symm
@@ -740,9 +730,9 @@ private theorem weyl_group_quotient_of_eq_bot_cast_eq
         ((QuotientGroup.quotientMulEquivOfEq (hKR.trans hR)).symm
           (QuotientGroup.quotientBot.symm g⁻¹))) := by
   -- Local instance justification (proof-local temporary data): Normality of the indicated subgroup supplies the quotient-group structure used in weyl_group_quotient_of_eq_bot_cast_eq.
-  letI : K.Normal := (hKR.trans hR) ▸ Subgroup.normal_bot
+  let : K.Normal := (hKR.trans hR) ▸ Subgroup.normal_bot
   -- Local instance justification (proof-local temporary data): Normality of the indicated subgroup supplies the quotient-group structure used in weyl_group_quotient_of_eq_bot_cast_eq.
-  letI : R.Normal := hR ▸ Subgroup.normal_bot
+  let : R.Normal := hR ▸ Subgroup.normal_bot
   -- Once both subgroup equalities are specialized to `rfl`, the transported quotient element is
   -- definitionally the direct quotient representative.
   cases hKR
@@ -761,9 +751,9 @@ private theorem universalCoverFiberMonodromy_stabilizer_eq_bot
     let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
     MulAction.stabilizer (FundamentalGroup B (p e)) x0 = ⊥ := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_stabilizer_eq_bot.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
   -- Compare the monodromy stabilizer with the image subgroup, then use universality.
   simpa [x0] using
@@ -792,16 +782,16 @@ private theorem universalCoverFiberAutEquiv_apply_basepoint
             (QuotientGroup.quotientBot.symm γ⁻¹)))
     φ.asIso.hom.hom x0 = γ • x0 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberAutEquiv_apply_basepoint.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberAutEquiv_apply_basepoint.
-  letI : MulAction.IsPretransitive (FundamentalGroup B (p e)) (p ⁻¹' ({p e} : Set B)) :=
+  let : MulAction.IsPretransitive (FundamentalGroup B (p e)) (p ⁻¹' ({p e} : Set B)) :=
     IsPathConnectedCoveringMap.fiberMonodromyMulAction_isPretransitive
       hp.isPathConnectedCoveringMap e
   let h_regular := IsUniversalCoveringMap.isRegularCoveringMap hp e
   -- Local instance justification (proof-local temporary data): Normality of the indicated subgroup supplies the quotient-group structure used in universalCoverFiberAutEquiv_apply_basepoint.
-  letI : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
+  let : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
   let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
   let φ : Aut (Action.ofMulAction (FundamentalGroup B (p e)) (p ⁻¹' ({p e} : Set B))) :=
     (IsPathConnectedCoveringMap.fiberAutMulEquivWeylGroup_fundamentalGroupRange
@@ -819,7 +809,7 @@ private theorem universalCoverFiberAutEquiv_apply_basepoint
       IsPathConnectedCoveringMap.fiberMonodromyMulAction_stabilizer_eq_fundamentalGroupRange
         hp.isPathConnectedCoveringMap e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberAutEquiv_apply_basepoint.
-  letI : (MulAction.stabilizer (FundamentalGroup B (p e)) x0).Normal := hstab ▸ Subgroup.normal_bot
+  let : (MulAction.stabilizer (FundamentalGroup B (p e)) x0).Normal := hstab ▸ Subgroup.normal_bot
   have hφ :
       φ =
         (weylGroup_stabilizer_mulEquiv_aut x0)
@@ -858,14 +848,14 @@ private theorem universalCoverDeck_basepoint_fiberPerm_eq_monodromy
       (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹
     IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e α x0 = γ • x0 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_basepoint_fiberPerm_eq_monodromy.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_fiberPerm_eq_monodromy.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let h_regular := IsUniversalCoveringMap.isRegularCoveringMap hp e
   -- Local instance justification (proof-local temporary data): Normality of the indicated subgroup supplies the quotient-group structure used in universalCoverDeck_basepoint_fiberPerm_eq_monodromy.
-  letI : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
+  let : (FundamentalGroup.map p e).range.Normal := h_regular.normal_fundamentalGroup_map_range
   let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
   let α : Aut (Over.mk (TopCat.ofHom p)) :=
     (coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹
@@ -922,14 +912,14 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_compare
         (hp'.toFundamentalGroupoidCoveringHom hp' α.asIso.hom)
         ξ0 := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_basepoint_groupoidFiber_compare.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_groupoidFiber_compare.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let hp' := hp.isPathConnectedCoveringMap
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_groupoidFiber_compare.
-  letI : MulAction (FundamentalGroupoid.mk (p e) ⟶ FundamentalGroupoid.mk (p e))
+  let : MulAction (FundamentalGroupoid.mk (p e) ⟶ FundamentalGroupoid.mk (p e))
       (hp'.fundamentalGroupoidMap.Fiber (FundamentalGroupoid.mk (p e))) :=
     CategoryTheory.Functor.IsCovering.fiberTranslationMulAction
       hp'.fundamentalGroupoidMap_isCovering (FundamentalGroupoid.mk (p e))
@@ -1002,14 +992,14 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
     γ • (⟨e, rfl⟩ : p ⁻¹' ({p e} : Set B)) =
       universalCoverDeckFiberPoint hp e γ⁻¹ := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_basepoint_groupoidFiber_eq.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_groupoidFiber_eq.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let hp' := hp.isPathConnectedCoveringMap
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverDeck_basepoint_groupoidFiber_eq.
-  letI : MulAction (FundamentalGroupoid.mk (p e) ⟶ FundamentalGroupoid.mk (p e))
+  let : MulAction (FundamentalGroupoid.mk (p e) ⟶ FundamentalGroupoid.mk (p e))
       (hp'.fundamentalGroupoidMap.Fiber (FundamentalGroupoid.mk (p e))) :=
     CategoryTheory.Functor.IsCovering.fiberTranslationMulAction
       hp'.fundamentalGroupoidMap_isCovering (FundamentalGroupoid.mk (p e))
@@ -1035,10 +1025,6 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
             hp'.fundamentalGroupoidMap_isCovering δ ξ0) =
         hp'.fiberTranslationMap δ x0 := by
     -- Transport the categorical fiber translation back to the ordinary fiber over `p e`.
-    change hp'.fundamentalGroupoidMapFiberEquiv (p e)
-        (CategoryTheory.Functor.IsCovering.fiberTranslationMap
-          hp'.fundamentalGroupoidMap_isCovering δ ξ0) =
-      hp'.fiberTranslationMap δ x0
     exact IsPathConnectedCoveringMap.fundamentalGroupoidMapFiberEquiv_fiberTranslation
       hp' (p e) γ ξ0
   let α : Aut (Over.mk (TopCat.ofHom p)) :=
@@ -1099,95 +1085,6 @@ private theorem universalCoverDeck_basepoint_groupoidFiber_eq
           exact congrArg (hp'.fundamentalGroupoidMapFiberEquiv (p e)) hsmul.symm
     _ = universalCoverDeckFiberPoint hp e γ⁻¹ := hdeck
 
-/-- Monodromy at the distinguished universal-cover fiber point agrees
-with the fiber permutation induced by the deck transformation corresponding to `γ⁻¹`. -/
-private theorem universalCoverFiberMonodromy_basepoint_eq_deckPerm
-    (hp : IsUniversalCoveringMap p) (e : E)
-    (γ : FundamentalGroup B (p e)) :
-    -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverFiberMonodromy_basepoint_eq_deckPerm.
-    letI := universalCoverDeckMulAction hp e
-    -- Local instance justification (proof-local temporary data): Path connectedness from hp is required to define monodromy on its fiber.
-    letI : PathConnectedSpace E :=
-      (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
-    -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_basepoint_eq_deckPerm.
-    letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
-    γ • (⟨e, rfl⟩ : p ⁻¹' ({p e} : Set B)) =
-      IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-        ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹)
-        (⟨e, rfl⟩ : p ⁻¹' ({p e} : Set B)) := by
-  -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
-  -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverFiberMonodromy_basepoint_eq_deckPerm.
-  letI := universalCoverDeckMulAction hp e
-  -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_basepoint_eq_deckPerm.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
-  let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
-  have hone : universalCoverDeckFiberPoint hp e (1 : FundamentalGroup B (p e)) = x0 := by
-    apply Subtype.ext
-    exact one_smul _ _
-  -- First identify both sides with the same represented deck translate `γ⁻¹ • e`.
-  calc
-    γ • x0 = universalCoverDeckFiberPoint hp e γ⁻¹ := by
-      simpa [x0] using universalCoverDeck_basepoint_groupoidFiber_eq hp e γ
-    _ =
-      IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-        ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹) x0 := by
-          calc
-            universalCoverDeckFiberPoint hp e γ⁻¹ =
-              IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-                ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹)
-                (universalCoverDeckFiberPoint hp e 1) := by
-                  symm
-                  simpa using
-                    universalCoverDeckFiberPerm_apply_representative hp e γ⁻¹ 1
-            _ =
-              IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-                ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹) x0 := by
-                  rw [hone]
-
-/-- Monodromy at the distinguished universal-cover fiber point agrees
-with the inverse-representative deck-translation convention used by the orbit-space point map. -/
-private theorem universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative
-    (hp : IsUniversalCoveringMap p) (e : E)
-    (γ : FundamentalGroup B (p e)) :
-    -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative.
-    letI := universalCoverDeckMulAction hp e
-    -- Local instance justification (proof-local temporary data): Path connectedness from hp is required to define monodromy on its fiber.
-    letI : PathConnectedSpace E :=
-      (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
-    -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative.
-    letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
-    γ • (⟨e, rfl⟩ : p ⁻¹' ({p e} : Set B)) =
-      universalCoverDeckFiberPoint hp e γ⁻¹ := by
-  -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
-  -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative.
-  letI := universalCoverDeckMulAction hp e
-  -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
-  let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
-  have hone : universalCoverDeckFiberPoint hp e (1 : FundamentalGroup B (p e)) = x0 := by
-    apply Subtype.ext
-    exact one_smul _ _
-  -- First identify monodromy at the basepoint with the corresponding deck permutation on the
-  -- fiber, then evaluate that permutation on the represented identity point.
-  calc
-    γ • x0 =
-      IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-        ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹) x0 := by
-          simpa [x0] using universalCoverFiberMonodromy_basepoint_eq_deckPerm hp e γ
-    _ = universalCoverDeckFiberPoint hp e γ⁻¹ := by
-          calc
-            IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-                ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹) x0 =
-              IsPathConnectedCoveringMap.coveringSpaceAutFiberPerm (p := p) e
-                ((coveringSpaceAutMulEquivFundamentalGroup hp e).symm γ⁻¹)
-                (universalCoverDeckFiberPoint hp e 1) := by
-                  rw [hone]
-            _ = universalCoverDeckFiberPoint hp e (γ⁻¹ * 1) :=
-                universalCoverDeckFiberPerm_apply_representative hp e γ⁻¹ 1
-            _ = universalCoverDeckFiberPoint hp e γ⁻¹ := by simp
-
 /-- The represented universal-cover fiber point for the identity loop
 is the distinguished basepoint of the fiber. -/
 private theorem universalCoverDeckFiberPoint_one
@@ -1197,9 +1094,9 @@ private theorem universalCoverDeckFiberPoint_one
     universalCoverDeckFiberPoint hp e (1 : FundamentalGroup B (p e)) =
       (⟨e, rfl⟩ : p ⁻¹' ({p e} : Set B)) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckFiberPoint_one.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   apply Subtype.ext
   -- At the identity element, the deck action fixes the chosen basepoint.
   exact one_smul _ _
@@ -1219,11 +1116,11 @@ private theorem universalCoverFiberMonodromy_representative_mul
     γ • universalCoverDeckFiberPoint hp e δ⁻¹ =
       universalCoverDeckFiberPoint hp e (δ⁻¹ * γ⁻¹) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverFiberMonodromy_representative_mul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverFiberMonodromy_representative_mul.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hp.isPathConnectedCoveringMap (p e)
   let x0 : p ⁻¹' ({p e} : Set B) := ⟨e, rfl⟩
   let permδ :
       Equiv.Perm (p ⁻¹' ({p e} : Set B)) :=
@@ -1246,7 +1143,7 @@ private theorem universalCoverFiberMonodromy_representative_mul
     _ = permδ (γ • x0) := by
           rw [universalCoverDeckFiberPoint_one hp e]
     _ = permδ (universalCoverDeckFiberPoint hp e γ⁻¹) := by
-          rw [universalCoverFiberMonodromy_basepoint_eq_inverse_orbit_representative hp e γ]
+          rw [universalCoverDeck_basepoint_groupoidFiber_eq hp e γ]
     _ = universalCoverDeckFiberPoint hp e (δ⁻¹ * γ⁻¹) := by
           simpa [permδ] using universalCoverDeckFiberPerm_apply_representative hp e δ⁻¹ γ⁻¹
 
@@ -1264,9 +1161,9 @@ private theorem orbitQuotientFiberMap_apply_representative
       universalCoverOrbitFiberPointMap hp e K ((β⁻¹ : FundamentalGroup B (p e)) :
         FundamentalGroup B (p e) ⧸ K) := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in orbitQuotientFiberMap_apply_representative.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Both sides are literally the orbit class of the represented deck translate.
   simp [IsPathConnectedCoveringMap.coveringSpaceHomToFiberFun, universalCoverOrbitFiberPointMap,
     universalCoverDeckFiberPoint, CategoryTheory.OrbitCategory.orbitSpacePointMap_apply_mk]
@@ -1287,12 +1184,12 @@ private theorem universalCoverOrbitFiberPointMap_equivariant
     universalCoverOrbitFiberPointMap hp e K (γ • q) =
       γ • universalCoverOrbitFiberPointMap hp e K q := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFiberPointMap_equivariant.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let hpK := universalCoverOrbitProjection_isPathConnectedCoveringMap hp e K
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitFiberPointMap_equivariant.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
   refine Quotient.inductionOn' q ?_
   intro δ
   have hcomm :=
@@ -1329,12 +1226,12 @@ private theorem universalCoverOrbitFiberPointMap_stabilizer_eq
         (universalCoverOrbitFiberPointMap hp e K q) =
       MulAction.stabilizer (FundamentalGroup B (p e)) q := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFiberPointMap_stabilizer_eq.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let hpK := universalCoverOrbitProjection_isPathConnectedCoveringMap hp e K
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitFiberPointMap_stabilizer_eq.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
   have hbij := universalCoverOrbitFiberPointMap_bijective hp e K
   ext γ
   constructor
@@ -1360,12 +1257,12 @@ theorem universalCoverOrbitProjection_range_eq_subgroup
       (universalCoverOrbitProjection hp e H)
       (x := universalCoverOrbitPoint hp e H) (y := p e) rfl).range = H := by
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitProjection_range_eq_subgroup.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let hpH := universalCoverOrbitProjection_isPathConnectedCoveringMap hp e H
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitProjection_range_eq_subgroup.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH (p e)
   let q0 : FundamentalGroup B (p e) ⧸ H := (1 : FundamentalGroup B (p e))
   let y0 : (universalCoverOrbitProjection hp e H) ⁻¹' ({p e} : Set B) :=
     ⟨universalCoverOrbitPoint hp e H, rfl⟩
@@ -1424,15 +1321,15 @@ private theorem universalCoverOrbitFunctor_full
     { map_surjective := ?_ }
   intro H K F
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverOrbitFunctor_full.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   let hpH := universalCoverOrbitProjection_isPathConnectedCoveringMap hp e H
   let hpK := universalCoverOrbitProjection_isPathConnectedCoveringMap hp e K
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitFunctor_full.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpH (p e)
   -- Local instance justification (proof-local temporary data): The specified action determines the smul notation and orbit setoid in universalCoverOrbitFunctor_full.
-  letI := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
+  let := IsPathConnectedCoveringMap.fiberMonodromyMulAction hpK (p e)
   let x0 : (universalCoverOrbitProjection hp e H) ⁻¹' ({p e} : Set B) :=
     ⟨universalCoverOrbitPoint hp e H, rfl⟩
   have hy_mem :
@@ -1555,7 +1452,7 @@ private theorem universalCoverOrbitFunctor_essSurj
       (p e) y₀ x₀').2 hsub
   have hIso : IsIso h := by
     -- Local instance justification (proof-local temporary data): hpX and local path connectedness of B from hp supply the target instance for coveringSpaceMorphism_isIso_iff_fundamentalGroup_range_eq.
-    letI : LocallyPathConnectedSpace X.obj.left :=
+    let : LocallyPathConnectedSpace X.obj.left :=
       @IsPathConnectedCoveringMap.locallyPathConnectedSpace_totalSpace B _ _ _ _
         (hp.locallyPathConnectedSpace_base) hpX
     refine

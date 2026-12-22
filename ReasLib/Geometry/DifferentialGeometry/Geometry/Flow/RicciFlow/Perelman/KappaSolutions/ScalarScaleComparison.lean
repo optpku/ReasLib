@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Estimates.ScalarPositivity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CompleteMetricExists
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -21,7 +20,6 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
 universe u uE uH
-
 
 section Spatial
 
@@ -50,15 +48,7 @@ private theorem mfderiv_real_comp {φ : ℝ → ℝ} {c : ℝ} {f : M → ℝ} {
     exact mul_comm _ _
   exact DFunLike.congr_fun hmf.mfderiv v
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
-private theorem metricInner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]; simp
-  · exact (g.pos x v hv).le
-
 variable (g : SmoothRiemannianMetric I M)
-
 
 private def invRootScalar (η : ℝ) : M → ℝ :=
   fun y => 2 / η * (Real.sqrt (metricScalarAt (I := I) g y))⁻¹
@@ -126,7 +116,7 @@ private theorem mfderiv_invRootScalar_sq_le {η : ℝ} (hη : 0 < η)
           hgrad x v
       _ = Real.sqrt (g.inner x v v) * (η * (metricScalarAt (I := I) g x *
             Real.sqrt (metricScalarAt (I := I) g x))) := by ring
-  have hgnn : 0 ≤ g.inner x v v := metricInner_self_nonneg (I := I) g x v
+  have hgnn : 0 ≤ g.inner x v v := metric_inner_self_nonneg (I := I) g x v
   have hstep := mul_self_le_mul_self (abs_nonneg
     (show ℝ from mfderiv I 𝓘(ℝ, ℝ) (invRootScalar (I := I) g η) x v)) habs
   rwa [abs_mul_abs_self, Real.mul_self_sqrt hgnn] at hstep
@@ -224,9 +214,7 @@ theorem scalarDifferential_eq_mfderiv_metricScalarAt
 
 end Spatial
 
-
 section Temporal
-
 
 theorem scalar_temporal_scale_comparison_of_le {R R' : ℝ → ℝ} {η c t : ℝ}
     (hη : 0 < η) (hct : c ≤ t) (hRt : 0 < R t) (hlen : t - c ≤ (2 * η * R t)⁻¹)
@@ -290,7 +278,6 @@ theorem scalar_temporal_scale_comparison_of_le {R R' : ℝ → ℝ} {η c t : �
       _ = 3 / 2 * R s := by rw [hti]; ring
   linarith
 
-
 theorem scalar_temporal_scale_comparison {R R' : ℝ → ℝ} {η t : ℝ}
     (hη : 0 < η) (hRt : 0 < R t)
     (hpos : ∀ s ∈ Icc (t - (2 * η * R t)⁻¹) t, 0 < R s)
@@ -305,7 +292,6 @@ theorem scalar_temporal_scale_comparison {R R' : ℝ → ℝ} {η t : ℝ}
 
 end Temporal
 
-
 section Flow
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -313,14 +299,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance scaleComparisonTopology : TopologicalSpace F.M := F.topology
-local instance scaleComparisonCharted : ChartedSpace H F.M := F.charted
-local instance scaleComparisonSmooth : IsManifold I ∞ F.M := F.smooth
-local instance scaleComparisonC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-local instance scaleComparisonSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance scaleComparisonT2 : T2Space F.M := F.t2
-local instance scaleComparisonTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ}
 
@@ -383,7 +367,6 @@ theorem ancientKappa_scalar_scale_comparison_of_scalar_pos
     ⟨fun x y hxy =>
         ancientKappa_spatial_scale_comparison F hF hη0 hpos hb ht x y hxy,
       fun x => ancientKappa_temporal_scale_comparison F hF hη0 hpos hb ht x⟩
-
 
 theorem ancientKappa_scalar_scale_comparison
     (hF : IsAncientKappaSolution kappa F)

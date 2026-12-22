@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, Xuanzhi Ren
 Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
@@ -33,6 +33,25 @@ no sequence of polynomials converges uniformly to the exponential on all of
 public section
 
 open scoped Topology
+
+/-- At nonnegative `δ`, the quadratic `1 - δ + δ² / 2` bounds `exp (-δ)` from above. -/
+private lemma Real.exp_neg_le_one_sub_add_sq_half {δ : ℝ} (hδ : 0 ≤ δ) :
+    Real.exp (-δ) ≤ 1 - δ + δ ^ 2 / 2 := by
+  have hquad : 1 + δ + δ ^ 2 / 2 ≤ Real.exp δ :=
+    Real.quadratic_le_exp_of_nonneg hδ
+  have hpoly_pos : 0 < 1 + δ + δ ^ 2 / 2 := by
+    nlinarith [hδ, sq_nonneg δ]
+  have hinv : Real.exp (-δ) ≤ (1 + δ + δ ^ 2 / 2)⁻¹ := by
+    rw [Real.exp_neg]
+    simpa [one_div] using (one_div_le_one_div_of_le hpoly_pos hquad)
+  have hrecip : (1 + δ + δ ^ 2 / 2)⁻¹ ≤ 1 - δ + δ ^ 2 / 2 := by
+    refine (inv_le_iff_one_le_mul₀ hpoly_pos).2 ?_
+    have hone : 1 ≤ (1 - δ + δ ^ 2 / 2) * (1 + δ + δ ^ 2 / 2) := by
+      ring_nf
+      nlinarith [sq_nonneg (δ ^ 2)]
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hone
+  -- Compare `exp (-δ)` to the reciprocal quadratic lower bound for `exp δ`.
+  exact le_trans hinv hrecip
 
 /-- For a positive real rate c, the ratio of a real polynomial to exp (c * x) tends to zero at positive infinity. -/
 public lemma Polynomial.tendsto_div_exp_mul_atTop
@@ -210,6 +229,5 @@ theorem Polynomial.failure_uniform_approximation_exp :
         exact_mod_cast hx
       exact le_of_lt (by simpa [g] using hx')
     have hTopLeOne : (⊤ : WithTop ℝ) ≤ (1 : WithTop ℝ) := by
-      simpa [hTop] using hLeOne
+      simp [hTop] at hLeOne
     exact (not_le_of_gt (show (1 : WithTop ℝ) < ⊤ by simp)) hTopLeOne
-

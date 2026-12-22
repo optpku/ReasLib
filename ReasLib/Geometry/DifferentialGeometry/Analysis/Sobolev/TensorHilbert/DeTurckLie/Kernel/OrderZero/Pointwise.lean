@@ -108,7 +108,7 @@ private theorem connectionDifferenceCovDerivOp_sqrt_le_of_bounds
     (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x Bb v0) with hQ3
   have t1 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1 - Q2) Q3
   have t2 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x (A1 - A2 + Q1) Q2
-  have t3 := sqrt_metric_inner_add_le (I := I) (M := M) g₀ x (A1 - A2) Q1
+  have t3 := SmoothRiemannianMetric.gNorm_add_le g₀ x (A1 - A2) Q1
   have t4 := sqrt_metric_inner_sub_le (I := I) (M := M) g₀ x A1 A2
   have hA1_le : Real.sqrt (g₀.inner x A1 A1) ≤ Cq * (κ * κ) := by
     have h := hquad v0 Bb Ba
@@ -296,11 +296,11 @@ private theorem deTurckLieConnectionDifferenceDerivCoeffField_component_sq_le
       rw [toModel_coframeS_two (I := I) (M := M) g₀ x e K _ _]
       rw [abs_mul]
       have hcs1 : |g₀.inner x (e (K 0)) (smoothOrthoFrame (I := I) g₁ x a' x)| ≤ κ := by
-        refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
+        refine le_trans (SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g₀ x _ _) ?_
         rw [hunit_sqrt (K 0), one_mul]
         exact hpinch a'
       have hcs2 : |g₀.inner x (e (K 1)) (smoothOrthoFrame (I := I) g₁ x b' x)| ≤ κ := by
-        refine le_trans (abs_metric_inner_le (I := I) (M := M) g₀ x _ _) ?_
+        refine le_trans (SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g₀ x _ _) ?_
         rw [hunit_sqrt (K 1), one_mul]
         exact hpinch b'
       exact mul_le_mul hcs1 hcs2 (abs_nonneg _) hκ_nn

@@ -7,7 +7,12 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.ClosedSubspace.Reduced.AtlasImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SmallSheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.CategoryTheory.Sites.Subsheaf
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Reduced
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
@@ -34,7 +39,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ReducedClosed.Immersion
 
-open ReducedClosed.AtlasImage
 
 variable {S : Scheme.{u}} (X : AlgebraicSpace S) 
     {T : Over S} (g : yoneda.obj T ⟶ X.functorOfPoints)
@@ -44,7 +48,7 @@ def testAtlas : Over S :=
   (AtlasInput.representableEtale X).rep.pullback g
 
 /-- The projection from the test atlas to the ambient atlas. -/
-def toInputAtlas : testAtlas X g ⟶ atlasScheme X :=
+def toInputAtlas : testAtlas X g ⟶ AtlasInput.scheme X :=
   (AtlasInput.representableEtale X).rep.fst' g
 
 /-- The projection from the test atlas to the test scheme. -/

@@ -126,10 +126,10 @@ theorem Qval_surjective : Function.Surjective Qval := by
   rw [Qval, he, ← Int.cast_natCast p, ← Int.cast_natCast n, ← Int.cast_sub, ← hpn]
   exact Rat.num_div_den q
 
-private theorem pr_plus {α} [Primcodable α] {f g : α → ℕ}
+theorem pr_add {α} [Primcodable α] {f g : α → ℕ}
     (hf : Primrec f) (hg : Primrec g) : Primrec fun a => f a + g a :=
   Primrec.nat_add.comp hf hg
-private theorem pr_times {α} [Primcodable α] {f g : α → ℕ}
+theorem pr_mul {α} [Primcodable α] {f g : α → ℕ}
     (hf : Primrec f) (hg : Primrec g) : Primrec fun a => f a * g a :=
   Primrec.nat_mul.comp hf hg
 
@@ -139,33 +139,33 @@ private theorem pr_times {α} [Primcodable α] {f g : α → ℕ}
  theorem primrec_qAdd : Primrec₂ qAdd := by
   unfold qAdd
   apply Primrec.pair
-  · exact pr_plus
-      (pr_times (Primrec.fst.comp Primrec.fst)
+  · exact pr_add
+      (pr_mul (Primrec.fst.comp Primrec.fst)
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))))
-      (pr_times (Primrec.fst.comp Primrec.snd)
+      (pr_mul (Primrec.fst.comp Primrec.snd)
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst))))
   apply Primrec.pair
-  · exact pr_plus
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
+  · exact pr_add
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))))
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst))))
   exact Primrec.nat_sub.comp
-    (pr_times (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)))
+    (pr_mul (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)))
       (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))) (Primrec.const 1)
 
  theorem primrec_qMul : Primrec₂ qMul := by
   unfold qMul
   apply Primrec.pair
-  · exact pr_plus (pr_times (Primrec.fst.comp Primrec.fst) (Primrec.fst.comp Primrec.snd))
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
+  · exact pr_add (pr_mul (Primrec.fst.comp Primrec.fst) (Primrec.fst.comp Primrec.snd))
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
         (Primrec.fst.comp (Primrec.snd.comp Primrec.snd)))
   apply Primrec.pair
-  · exact pr_plus
-      (pr_times (Primrec.fst.comp Primrec.fst) (Primrec.fst.comp (Primrec.snd.comp Primrec.snd)))
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.fst)) (Primrec.fst.comp Primrec.snd))
+  · exact pr_add
+      (pr_mul (Primrec.fst.comp Primrec.fst) (Primrec.fst.comp (Primrec.snd.comp Primrec.snd)))
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.fst)) (Primrec.fst.comp Primrec.snd))
   exact Primrec.nat_sub.comp
-    (pr_times (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)))
+    (pr_mul (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)))
       (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))) (Primrec.const 1)
 
  theorem primrec_qInv : Primrec qInv := by
@@ -193,15 +193,15 @@ private theorem pr_times {α} [Primcodable α] {f g : α → ℕ}
 
  theorem primrec_qLe : PrimrecRel qLe := by
   exact Primrec.nat_le.comp
-    (pr_plus
-      (pr_times (Primrec.fst.comp Primrec.fst)
+    (pr_add
+      (pr_mul (Primrec.fst.comp Primrec.fst)
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))))
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst)))))
-    (pr_plus
-      (pr_times (Primrec.fst.comp Primrec.snd)
+    (pr_add
+      (pr_mul (Primrec.fst.comp Primrec.snd)
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.fst))))
-      (pr_times (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
+      (pr_mul (Primrec.fst.comp (Primrec.snd.comp Primrec.fst))
         (Primrec.succ.comp (Primrec.snd.comp (Primrec.snd.comp Primrec.snd)))))
 
 def qAbs (q : QCode) : QCode := if qLe qZero q then q else qNeg q

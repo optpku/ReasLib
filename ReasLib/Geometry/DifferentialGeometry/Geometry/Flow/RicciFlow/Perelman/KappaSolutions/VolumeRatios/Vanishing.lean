@@ -36,15 +36,13 @@ section Terminal
 
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientAvrTerminalTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance ancientAvrTerminalCharted : ChartedSpace H F.M := F.charted
-local instance ancientAvrTerminalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientAvrTerminalT2 : T2Space F.M := F.t2
-local instance ancientAvrTerminalSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientAvrTerminalTangentT2 : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 theorem ancientKappaThree_terminal_avr_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -133,13 +131,11 @@ section AllTimes
 
 variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ancientAvrAllTimesTopology : TopologicalSpace F.M := F.topology
-local instance ancientAvrAllTimesCharted : ChartedSpace H F.M := F.charted
-local instance ancientAvrAllTimesSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientAvrAllTimesC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance ancientAvrAllTimesT2 : T2Space F.M := F.t2
-local instance ancientAvrAllTimesSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem ancientKappaThree_avr_eq_zero {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)

@@ -29,7 +29,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.DirectedAffine
 
-open AlgebraicSpace Atlas
+open AlgebraicSpace
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 variable {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)

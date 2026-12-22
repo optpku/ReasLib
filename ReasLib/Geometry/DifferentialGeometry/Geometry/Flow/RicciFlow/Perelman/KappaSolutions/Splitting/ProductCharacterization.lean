@@ -27,22 +27,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientSplittingReductionTopology : TopologicalSpace F.M := F.topology
-local instance ancientSplittingReductionCharted : ChartedSpace H F.M := F.charted
-local instance ancientSplittingReductionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientSplittingReductionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance ancientSplittingReductionT2 : T2Space F.M := F.t2
-local instance ancientSplittingReductionSigma : SigmaCompactSpace F.M := F.sigmaCompact
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.upstreamAncientSplittingInhabited
-local instance ancientSplittingReductionLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance ancientSplittingReductionSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem negativeTimeUniversalCoverSplitting_iff_ancient_fixed_universal_cover_product
     (hconnected : ConnectedSpace F.M)

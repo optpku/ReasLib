@@ -59,12 +59,6 @@ private theorem intLinear_of_add
   rw [int_smul_eq_zsmul hX, int_smul_eq_zsmul hY]
   exact (AddMonoidHom.mk' f hf).map_zsmul r x
 
-private theorem apply_cast {I : Type*} {F : I → Type v} {G : I → Type w}
-    (f : ∀ i, F i → G i) {i j : I} (h : i = j) (z : F i) :
-    f j (cast (congrArg F h) z) = cast (congrArg G h) (f i z) := by
-  subst j
-  rfl
-
 private theorem single_cast_inv {n : ℤ} (h : n = 0) (z : coefficient.{s}) :
     cast (congrArg (fun j : ℤ ↦ (complex.{s}.X j : Type s)) h)
       ((HomologicalComplex.singleObjXIsoOfEq (up ℤ) 0 coefficient.{s} n h).inv z) =

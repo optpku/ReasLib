@@ -92,7 +92,8 @@ private local instance instCompleteSpaceE_tame : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (deTurckLieFirstOrderCoeff deTurckLieCoeffField deTurckLieCoeffField_metricPerturbationPath_jointSmooth)
+  (deTurckLieFirstOrderCoeff deTurckLieCoeffField
+   deTurckLieCoeffField_metricPerturbationPath_jointContMDiff)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (reindexCoefficientInputSlots)
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
   (convexPerturbation metricPerturbationPath_inner_of_mem)
@@ -334,7 +335,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
     _root_.DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
   obtain ⟨Fsfw, hFsfw_nn, hsfw⟩ :=
     pAO_sharpFlat_jetSum_tame (I := I) (M := M) g₀ a ha_super hR hδ₀
-  obtain ⟨c0, hc0_nn, hc0⟩ := CurvatureCoefficientDifferenceJetTower.exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ (s + 2) s
+  obtain ⟨c0, hc0_nn, hc0⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ (s + 2) s
     (pureTrace g₀ g₀ s)
   obtain ⟨C2, hC2_nn, hC2⟩ := exists_operatorFieldComposition_l2_tame g₀ (s + 2) (s + 2) s
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
@@ -1509,7 +1510,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
     rfl
   refine ⟨?_, ?_, fun i s hs => henv T hδ_le hδ hδZ hball i s hs⟩
   · have hjA := lieCorrectionZero_path_joint (I := I) g₀ T 0 hδ hδZ g_bg
-    have hjC := deTurckLieCoeffField_metricPerturbationPath_jointSmooth (I := I) g₀ T 0 hδ hδZ g₀
+    have hjC := deTurckLieCoeffField_metricPerturbationPath_jointContMDiff (I := I) g₀ T 0 hδ hδZ g₀
     have hjD : JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ)
       (fun u => DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCovariantDerivativeTermField
           (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ u) g₀) := by
@@ -1763,51 +1764,6 @@ private theorem exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_
     nlinarith [mul_nonneg (hKda_nn i) hW, mul_nonneg (hKdf_nn i) hW,
       mul_nonneg (hKrs_nn i) hW]
 
-private theorem exists_lieDerivativeCorrection_curvatureDecomposition_data
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
-    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (hδ₀_half : δ₀ ≤ 1 / 2) :
-    ∃ Λlc : ℝ, 0 ≤ Λlc ∧ ∃ Klc : ℕ → ℝ, (∀ i, 0 ≤ Klc i) ∧
-      ∀ (T : SmoothCcTensor g₀ 0 2)
-        (_hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-          smoothCcTensorBilinForm (I := I) g₀ T x v w = smoothCcTensorBilinForm (I := I) g₀ T x w v)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀)
-        (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-        (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-          (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ),
-        (∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R) →
-        ∃ (C0lc : ℝ → SmoothCcTensor g₀ 2 2) (C2lc : ℝ → SmoothCcTensor g₀ 4 2),
-          JointlySmoothCcTensorFamily g₀ 2 2 (metricPerturbationPathDomain δ δ) C0lc ∧
-          JointlySmoothCcTensorFamily g₀ 4 2 (metricPerturbationPathDomain δ δ) C2lc ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1,
-            operatorFieldApply (I := I) (M := M) g₀ 2 2
-                (deTurckLieCoeffField (I := I) (M := M) g₀
-                    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
-                  + lieCorrectionZeroField (I := I) (M := M) g₀
-                    (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
-                (iteratedCovGrad (I := I) g₀ 0 2 0 T) =
-              operatorFieldApply (I := I) (M := M) g₀ 2 2 (C0lc s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 0 T) +
-                operatorFieldApply (I := I) (M := M) g₀ 4 2 (C2lc s)
-                  (iteratedCovGrad (I := I) g₀ 0 2 2 T)) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x ((C0lc s).toSection x) ≤
-              Λlc ^ 2) ∧
-          (∀ s ∈ Set.Icc (0 : ℝ) 1, ∀ x : M,
-            riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x ((C2lc s).toSection x) ≤
-              (max (10 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) 0) ^ 2) ∧
-          (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 2 2 i (C0lc s)‖ ^ 2 ≤
-              Klc i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) ∧
-          (∀ i : ℕ, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i (C2lc s)‖ ^ 2 ≤
-              Klc i * (1 + ∑ j ∈ Finset.range (i + 2),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2)) :=
-  exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data (I := I) (M := M) g₀ g_bg a ha_super
-    hR hδ₀
-    hδ₀_half
-
 private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_data
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -1868,7 +1824,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     exists_riemannPalatini_curvatureDecomposition_with_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
       hδ₀_half
   obtain ⟨Λlc, hΛlc_nn, Klc, hKlc_nn, hLC⟩ :=
-    exists_lieDerivativeCorrection_curvatureDecomposition_data (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
+    exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
       hδ₀_half
   refine ⟨Real.sqrt (3 * Λra ^ 2 + 2 * Λlc ^ 2), Real.sqrt_nonneg _,
     fun i => 2 * Kra i + 2 * Klc i,

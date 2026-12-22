@@ -78,7 +78,6 @@ lemmas of this module, and all three are statements about `Γ`, never about the 
   (`Schoenflies.exists_simple_poly_of_isPreconnected` in `Schoenflies/PolygonalCarrier.lean`
   produces a polygonal path inside the open connected `D`, and `D ∩ C = ∅` gives `hJC`).
 
-
 Neither is a restatement of a goal of this module, and both are true.
 -/
 
@@ -484,7 +483,7 @@ theorem isConnected_cover_diff_of_joins {l : List Piece} {C : Set Plane} {r₀ :
       S ⊆ cover l \ C ∧ IsPreconnected S ∧ z ∈ S ∧ r ∈ S) :
     IsConnected (cover (l ++ reps.flatMap J) \ C) := by
   have hEq : cover (l ++ reps.flatMap J) \ C = (cover l \ C) ∪ ⋃ r ∈ reps, cover (J r) := by
-    rw [cover_append, cover_flatMap']
+    rw [cover_append, cover_flatMap_list]
     ext z
     simp only [Set.mem_sdiff, mem_union, mem_iUnion, exists_prop]
     constructor

@@ -69,7 +69,7 @@ lemma Bifunction.projectedHull_of_productHull
     have hmem : (x0, y0) ∈ convexHull ℝ (closure (C' ×ˢ D')) := hHull ⟨hx0, hy0⟩
     by_contra hEmpty
     have : (x0, y0) ∈ (∅ : Set (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n))) := by
-      simpa [Set.not_nonempty_iff_eq_empty.mp hEmpty] using hmem
+      simp [Set.not_nonempty_iff_eq_empty.mp hEmpty] at hmem
     exact this.elim
   have hD'ne : D'.Nonempty := by
     rcases hCne with ⟨x0, hx0⟩
@@ -77,7 +77,7 @@ lemma Bifunction.projectedHull_of_productHull
     have hmem : (x0, y0) ∈ convexHull ℝ (closure (C' ×ˢ D')) := hHull ⟨hx0, hy0⟩
     by_contra hEmpty
     have : (x0, y0) ∈ (∅ : Set (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n))) := by
-      simpa [Set.not_nonempty_iff_eq_empty.mp hEmpty] using hmem
+      simp [Set.not_nonempty_iff_eq_empty.mp hEmpty] at hmem
     exact this.elim
   constructor
   · intro x hx
@@ -290,7 +290,7 @@ theorem Bifunction.family_bounds_of_concaveConvex
     refine ⟨?_, ?_⟩
     · refine ⟨0, 0, ?_⟩
       intro i x hx
-      exact (False.elim (by simpa using hx))
+      exact (False.elim (by simp at hx))
     · refine ⟨0, ?_⟩
       intro i
       simp
@@ -327,13 +327,13 @@ theorem Bifunction.family_bounds_of_concaveConvex
       have hmem : p0 ∈ convexHull ℝ (closure (C' ×ˢ D')) := hHull hp0CD
       by_contra hEmpty
       have : p0 ∈ (∅ : Set (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n))) := by
-        simpa [Set.not_nonempty_iff_eq_empty.mp hEmpty] using hmem
+        simp [Set.not_nonempty_iff_eq_empty.mp hEmpty] at hmem
       exact this.elim
     have hD'ne : D'.Nonempty := by
       have hmem : p0 ∈ convexHull ℝ (closure (C' ×ˢ D')) := hHull hp0CD
       by_contra hEmpty
       have : p0 ∈ (∅ : Set (EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin n))) := by
-        simpa [Set.not_nonempty_iff_eq_empty.mp hEmpty] using hmem
+        simp [Set.not_nonempty_iff_eq_empty.mp hEmpty] at hmem
       exact this.elim
     have hPointwise :
         ∀ x ∈ C', ∀ y ∈ D', Bornology.IsBounded (Set.range fun i : I => K i x y) := by

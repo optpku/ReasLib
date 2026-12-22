@@ -331,7 +331,7 @@ lemma local_additive_eq_zero_of_endpoint_zero
   have hsmall : |φ (x - r)| < |φ x| := hδ _ hxr_mem hxr_lt
   have : |φ x| < |φ x| := by
     rw [hsplit, hr_zero, zero_add] at hsmall
-    simpa using hsmall
+    simp at hsmall
   exact (lt_irrefl _ this).elim
 
 /-- bounded local additivity on `[0,m]` forces an affine formula with a

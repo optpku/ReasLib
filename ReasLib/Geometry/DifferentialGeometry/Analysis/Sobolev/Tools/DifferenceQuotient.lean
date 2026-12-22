@@ -470,8 +470,6 @@ lemma sq_diffQuot_le_integral_sq_partialDeriv
     ((memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr (hc.pow 2).integrableOn_Ioc)
 
 omit [NeZero d] in
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15"),
-  deprecated_arg hΩ' _hΩ' (since := "2026-12-15")]
 lemma sq_diffQuot_le_integral_indicator
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (i : Fin d) {h : ℝ} (hh : h ≠ 0)
     {Ω : Set E} (_hΩ : MeasurableSet Ω)
@@ -531,18 +529,18 @@ theorem eLpNorm_diffQuot_le_eLpNorm_partialDeriv
     (lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_partialDeriv hv i hh)
 
 omit [NeZero d] in
-private lemma diffQuot_bound_of_lipschitz
-    {φ : E → ℝ} (hφ_C1 : ContDiff ℝ 1 φ) (hφ_support : HasCompactSupport φ)
+theorem NirenbergEuclidean.diffQuot_bound_of_smooth_compactSupport
+    {f : E → ℝ} (hf : ContDiff ℝ 1 f) (hf_support : HasCompactSupport f)
     (i : Fin d) :
-    ∃ L : ℝ, 0 ≤ L ∧ ∀ h : ℝ, ∀ x : E, |diffQuot i h φ x| ≤ L := by
+    ∃ L : ℝ, 0 ≤ L ∧ ∀ h : ℝ, ∀ x : E, |diffQuot i h f x| ≤ L := by
   obtain ⟨L, hL_nn, hLip⟩ :=
-    lipschitz_of_contDiff_compactSupport (d := d) hφ_C1 hφ_support
+    lipschitz_of_contDiff_compactSupport (d := d) hf hf_support
   refine ⟨L, hL_nn, fun h x => ?_⟩
   by_cases hh : h = 0
   · rw [hh, diffQuot_zero_h]; simpa using hL_nn
-  · rw [diffQuot_apply_of_ne (d := d) i hh φ x]
+  · rw [diffQuot_apply_of_ne (d := d) i hh f x]
     have hLip_apply :
-        ‖φ (x + h • EuclideanSpace.single i 1) - φ x‖ ≤
+        ‖f (x + h • EuclideanSpace.single i 1) - f x‖ ≤
           L * ‖x + h • EuclideanSpace.single i 1 - x‖ := hLip _ _
     have hsimp : x + h • EuclideanSpace.single i 1 - x =
         h • EuclideanSpace.single i 1 := by
@@ -558,8 +556,8 @@ private lemma diffQuot_bound_of_lipschitz
     have habs_h : 0 < |h| := abs_pos.mpr hh
     rw [div_le_iff₀ habs_h]
     have h_lhs_norm :
-        |φ (x + h • EuclideanSpace.single i 1) - φ x| =
-          ‖φ (x + h • EuclideanSpace.single i 1) - φ x‖ :=
+        |f (x + h • EuclideanSpace.single i 1) - f x| =
+          ‖f (x + h • EuclideanSpace.single i 1) - f x‖ :=
       (Real.norm_eq_abs _).symm
     rw [h_lhs_norm]
     exact hLip_apply

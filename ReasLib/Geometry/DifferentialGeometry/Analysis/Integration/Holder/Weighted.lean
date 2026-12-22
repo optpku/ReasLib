@@ -13,15 +13,7 @@ open scoped ENNReal BigOperators MeasureTheory
 
 namespace DifferentialGeometry.Integral
 
-variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α}
-
-alias holder_integral_prod_rpow_le_prod_integral_rpow := MeasureTheory.Holder.holder_integral_prod_rpow_le_prod_integral_rpow
-alias holder_integral_mul_rpow_le := MeasureTheory.Holder.holder_integral_mul_rpow_le
-alias integral_rpow_le_interpolation := MeasureTheory.Holder.integral_rpow_le_interpolation
-alias integral_rpow_root_le_interpolation := MeasureTheory.Holder.integral_rpow_root_le_interpolation
-alias integrable_rpow_of_integrable_rpow := MeasureTheory.Holder.integrable_rpow_of_integrable_rpow
-alias integral_rpow_le_integral_rpow_mul_measure := MeasureTheory.Holder.integral_rpow_le_integral_rpow_mul_measure
-alias integral_rpow_root_mono_of_measure_le_one := MeasureTheory.Holder.integral_rpow_root_mono_of_measure_le_one
+variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
 private theorem critical_sobolev_rpow_factorization
     {d a : ℝ} (hd : 2 < d) :
@@ -59,7 +51,7 @@ theorem critical_sobolev_interpolation
   have hd2pos : 0 < d - 2 := by linarith
   have htheta : 0 ≤ (2 : ℝ) / d := div_nonneg (by norm_num) hdpos.le
   have htheta_one : (2 : ℝ) / d ≤ 1 := (div_le_one hdpos).2 (by linarith)
-  have hholder := holder_integral_mul_rpow_le
+  have hholder := MeasureTheory.Holder.holder_integral_mul_rpow_le
     h2 hq (ae_of_all μ fun x => sq_nonneg (u x))
     (ae_of_all μ fun x => Real.rpow_nonneg (abs_nonneg _) _)
     htheta htheta_one

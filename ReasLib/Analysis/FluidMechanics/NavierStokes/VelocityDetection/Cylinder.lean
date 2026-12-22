@@ -245,13 +245,11 @@ theorem difference_energy_inequality
     work e de ≤ 3 * B * energy e :=
   energyDomain.difference_energy_inequality (v := v) (U := U) hν hB he.toEnergyDomain hv hvp hU hq.toEnergyDomain hvb hDvb hDUb hvdiv hediv hpde
 
-theorem twoAtLeastTwo : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
-
 abbrev LpSpace {α : Type*} [MeasurableSpace α] (E : Type*) [NormedAddCommGroup E]
     (p : ENNReal) (μ : Measure α) : Type _ := Lp E p μ
 
 abbrev L2Space : Type :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   LpSpace ℝ 2 measure
 
 theorem energy_eq_L2 (e : Space → Vect) (E : Fin 3 → L2Space)

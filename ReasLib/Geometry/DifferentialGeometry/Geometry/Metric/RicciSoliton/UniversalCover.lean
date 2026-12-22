@@ -17,7 +17,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -27,17 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [LocallyPathConnectedSpace M]
   [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
   [Inhabited M]
-
-omit [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem liftedMetric_eq_localPullMetric
-    (g : SmoothRiemannianMetric I M) :
-    liftedMetric (I := I) g = localPullMetric g
-      (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
-      (proj_localDiffeo (I := I)) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [localPullMetric_inner, (hasMFDerivAt_proj (I := I) x).mfderiv]
-  rfl
 
 theorem normalizedGradientRicciSoliton_liftedMetric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}

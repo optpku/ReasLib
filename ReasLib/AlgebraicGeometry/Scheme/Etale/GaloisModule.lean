@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.SpecMap
 public import ReasLib.AlgebraicGeometry.Scheme.Etale.StalkGaloisAction
 public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.Definition
 public import Mathlib.FieldTheory.AbsoluteGaloisGroup
@@ -38,15 +39,11 @@ namespace GaloisCohomology
 variable (K Ksep : Type u) [Field K] [Field Ksep]
   [Algebra K Ksep] [IsSepClosure K Ksep]
 
-/-- The geometric point of a field determined by a chosen separable closure. -/
-def geometricPoint : Spec (.of Ksep) ⟶ Spec (.of K) :=
-  Spec.map (CommRingCat.ofHom (algebraMap K Ksep))
-
 /-- The scheme map of a Galois automorphism lies over the base field. -/
 theorem geometricPointIso_hom_comm (sigma : Gal(Ksep / K)) :
-    Spec.map (CommRingCat.ofHom sigma.toRingHom) ≫ geometricPoint K Ksep =
-      geometricPoint K Ksep := by
-  unfold geometricPoint
+    Spec.map (CommRingCat.ofHom sigma.toRingHom) ≫ Scheme.AffineBaseChange.specMap K Ksep =
+      Scheme.AffineBaseChange.specMap K Ksep := by
+  unfold Scheme.AffineBaseChange.specMap
   rw [← Spec.map_comp]
   congr 1
   ext x
@@ -54,8 +51,8 @@ theorem geometricPointIso_hom_comm (sigma : Gal(Ksep / K)) :
 
 /-- The scheme map of an inverse Galois automorphism lies over the base field. -/
 theorem geometricPointIso_inv_comm (sigma : Gal(Ksep / K)) :
-    Spec.map (CommRingCat.ofHom sigma⁻¹.toRingHom) ≫ geometricPoint K Ksep =
-      geometricPoint K Ksep :=
+    Spec.map (CommRingCat.ofHom sigma⁻¹.toRingHom) ≫ Scheme.AffineBaseChange.specMap K Ksep =
+      Scheme.AffineBaseChange.specMap K Ksep :=
   geometricPointIso_hom_comm K Ksep sigma⁻¹
 
 /-- The scheme maps of a Galois automorphism and its inverse compose to the identity over
@@ -63,11 +60,11 @@ the base field. -/
 theorem geometricPointIso_hom_inv_id (sigma : Gal(Ksep / K)) :
     (Over.homMk (Spec.map (CommRingCat.ofHom sigma.toRingHom))
         (geometricPointIso_hom_comm K Ksep sigma) :
-      Over.mk (geometricPoint K Ksep) ⟶ Over.mk (geometricPoint K Ksep)) ≫
+      Over.mk (Scheme.AffineBaseChange.specMap K Ksep) ⟶ Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) ≫
       (Over.homMk (Spec.map (CommRingCat.ofHom sigma⁻¹.toRingHom))
         (geometricPointIso_inv_comm K Ksep sigma) :
-        Over.mk (geometricPoint K Ksep) ⟶ Over.mk (geometricPoint K Ksep)) =
-      𝟙 (Over.mk (geometricPoint K Ksep)) := by
+        Over.mk (Scheme.AffineBaseChange.specMap K Ksep) ⟶ Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) =
+      𝟙 (Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) := by
   apply Over.OverMorphism.ext
   change Spec.map _ ≫ Spec.map _ = 𝟙 _
   rw [← Spec.map_comp, ← Spec.map_id]
@@ -80,11 +77,11 @@ identity over the base field. -/
 theorem geometricPointIso_inv_hom_id (sigma : Gal(Ksep / K)) :
     (Over.homMk (Spec.map (CommRingCat.ofHom sigma⁻¹.toRingHom))
         (geometricPointIso_inv_comm K Ksep sigma) :
-      Over.mk (geometricPoint K Ksep) ⟶ Over.mk (geometricPoint K Ksep)) ≫
+      Over.mk (Scheme.AffineBaseChange.specMap K Ksep) ⟶ Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) ≫
       (Over.homMk (Spec.map (CommRingCat.ofHom sigma.toRingHom))
         (geometricPointIso_hom_comm K Ksep sigma) :
-        Over.mk (geometricPoint K Ksep) ⟶ Over.mk (geometricPoint K Ksep)) =
-      𝟙 (Over.mk (geometricPoint K Ksep)) := by
+        Over.mk (Scheme.AffineBaseChange.specMap K Ksep) ⟶ Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) =
+      𝟙 (Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) := by
   apply Over.OverMorphism.ext
   change Spec.map _ ≫ Spec.map _ = 𝟙 _
   rw [← Spec.map_comp, ← Spec.map_id]
@@ -94,7 +91,7 @@ theorem geometricPointIso_inv_hom_id (sigma : Gal(Ksep / K)) :
 
 /-- A Galois automorphism induces an automorphism of the geometric point over the base field. -/
 def geometricPointIso (sigma : Gal(Ksep / K)) :
-    Over.mk (geometricPoint K Ksep) ≅ Over.mk (geometricPoint K Ksep) where
+    Over.mk (Scheme.AffineBaseChange.specMap K Ksep) ≅ Over.mk (Scheme.AffineBaseChange.specMap K Ksep) where
   hom := Over.homMk (Spec.map (CommRingCat.ofHom sigma.toRingHom))
     (geometricPointIso_hom_comm K Ksep sigma)
   inv := Over.homMk (Spec.map (CommRingCat.ofHom sigma⁻¹.toRingHom))
@@ -105,13 +102,13 @@ def geometricPointIso (sigma : Gal(Ksep / K)) :
 /-- The small étale site point determined by a chosen separable closure. -/
 abbrev etalePoint :=
   @Scheme.pointSmallEtale (Spec (.of K)) Ksep inferInstance
-    (IsSepClosure.sep_closed K) (geometricPoint K Ksep)
+    (IsSepClosure.sep_closed K) (Scheme.AffineBaseChange.specMap K Ksep)
 
 /-- The action of a Galois automorphism on the fiber functor of the small étale point. -/
 def etaleFiberAction (sigma : Gal(Ksep / K)) :
     (etalePoint K Ksep).fiber ⟶ (etalePoint K Ksep).fiber :=
   @Scheme.Etale.geometricPointFiberMap (Spec (.of K)) Ksep inferInstance
-    (IsSepClosure.sep_closed K) (geometricPoint K Ksep) (geometricPointIso K Ksep sigma)
+    (IsSepClosure.sep_closed K) (Scheme.AffineBaseChange.specMap K Ksep) (geometricPointIso K Ksep sigma)
 
 /-- The additive geometric fiber of a sheaf on the small étale site of a field. -/
 def etaleFiber
@@ -134,20 +131,24 @@ theorem etaleStalkAction_map_one
     ModuleCat.ofHom (etaleStalkAction K Ksep F 1).hom.toIntLinearMap =
       (1 : End (ModuleCat.of ℤ (etaleFiber K Ksep F))).asHom := by
   have h : (geometricPointIso K Ksep 1).hom =
-      𝟙 (Over.mk (geometricPoint K Ksep)) := by
+      𝟙 (Over.mk (Scheme.AffineBaseChange.specMap K Ksep)) := by
     apply Over.OverMorphism.ext
     change Spec.map (CommRingCat.ofHom (1 : Gal(Ksep / K)).toRingHom) = 𝟙 _
-    rw [← Spec.map_id] <;> rfl
+    rw [← Spec.map_id]
+    rfl
   have hp : (⟨etaleFiberAction K Ksep 1⟩ : etalePoint K Ksep ⟶ etalePoint K Ksep) =
       𝟙 (etalePoint K Ksep) := by
     apply GrothendieckTopology.Point.hom_ext
     change etaleFiberAction K Ksep 1 = 𝟙 _
     simp only [etaleFiberAction, Scheme.Etale.geometricPointFiberMap, h, op_id]
-    rw [coyoneda.map_id, Functor.whiskerLeft_id'] <;> rfl
+    rw [coyoneda.map_id, Functor.whiskerLeft_id']
+    rfl
   have ha : etaleStalkAction K Ksep F 1 = 𝟙 (etaleFiber K Ksep F) := by
     unfold etaleStalkAction
-    rw [hp, GrothendieckTopology.Point.Hom.sheafFiber_id] <;> rfl
-  rw [ha] <;> rfl
+    rw [hp, GrothendieckTopology.Point.Hom.sheafFiber_id]
+    rfl
+  rw [ha]
+  rfl
 
 /-- Composition of Galois automorphisms agrees with composition of their additive stalk maps. -/
 theorem etaleStalkAction_map_mul

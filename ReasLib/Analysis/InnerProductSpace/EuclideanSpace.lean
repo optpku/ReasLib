@@ -696,7 +696,7 @@ lemma Matrix.transpose_apply_weights
 
 /-- The Euclidean unit ball on real coordinates is cut out by the bound on
 the square root of the self-dot product. -/
-@[expose] def piEuclideanUnitBall (n : ℕ) : Set (Fin n → ℝ) :=
+def piEuclideanUnitBall (n : ℕ) : Set (Fin n → ℝ) :=
   {x | Real.sqrt (dotProduct x x) ≤ (1 : ℝ)}
 
 /-- Every vector can be written as its Euclidean norm times a unit-ball vector. -/
@@ -748,7 +748,7 @@ lemma piEuclideanUnitBall_absorbing {n : ℕ} :
 
 /-- The coordinate equivalence unwraps the L² product of Euclidean space and
 the real line to a pair of raw coordinates and a real number. -/
-@[expose] noncomputable def eH_transport_to_H2 (n : ℕ) :
+noncomputable def eH_transport_to_H2 (n : ℕ) :
     WithLp 2 (EuclideanSpace ℝ (Fin n) × ℝ) ≃L[ℝ] ((Fin n → ℝ) × ℝ) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ (EuclideanSpace ℝ (Fin n)) ℝ).trans
     (ContinuousLinearEquiv.prodCongr (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin n => ℝ))
@@ -765,7 +765,7 @@ lemma eH_transport_to_H2_symm_apply {n : ℕ} (x : Fin n → ℝ) (r : ℝ) :
     eH.symm (x, r) = WithLp.toLp 2 (WithLp.toLp 2 x, r) := by
   simp [eH_transport_to_H2, ContinuousLinearEquiv.symm_trans_apply,
     ContinuousLinearEquiv.prodCongr_symm, ContinuousLinearEquiv.prodCongr_apply,
-    PiLp.coe_symm_continuousLinearEquiv, WithLp.prodContinuousLinearEquiv_symm_apply]
+    WithLp.prodContinuousLinearEquiv_symm_apply]
 
 /-- After coordinate transport, reflecting the Euclidean factor negates the dot product
 while leaving the product of the real coordinates unchanged. -/

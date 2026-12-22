@@ -689,7 +689,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma contract_toModel_apply (s : ℕ) (x : M) (v : TangentSpace I x)
+protected lemma Internal.contract_toModel_apply (s : ℕ) (x : M) (v : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) (D : Tensor0SSpace 0 I x) (m : Fin s → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
@@ -712,23 +712,6 @@ private lemma contract_eval (s : ℕ) (x : M) (v : TangentSpace I x)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma D_eq_scalar_smul_unit (x : M) (D : Tensor0SSpace 0 I x) :
-    D = (tensor00Scalar (I := I) (M := M) x D) • (unitZeroSec (I := I) (M := M) x) := by
-  apply Tensor0SSpace.toModel_injective
-  change Tensor0SSpace.toModel D =
-    Tensor0SSpace.toModel ((tensor00Scalar (I := I) (M := M) x D) •
-      (unitZeroSec (I := I) (M := M) x))
-  rw [Tensor0SSpace.toModel_smul]
-  apply ContinuousMultilinearMap.ext
-  intro m
-  rw [smul_apply]
-  rw [unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.constOfIsEmpty_apply]
-  rw [tensor00Scalar_apply (I := I) (M := M) x D m, smul_eq_mul, mul_one]
-  congr 1
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace I x)
     (A : TensorRSSpace 0 (s + 1) I x) :
     contractCovariant 0 s x v A =
@@ -741,7 +724,7 @@ private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [contract_toModel_apply (I := I) (M := M) s x v A D m]
+  rw [Internal.contract_toModel_apply (I := I) (M := M) s x v A D m]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensor0SToTensorRS (I := I) (M := M) x
           (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
@@ -758,7 +741,7 @@ private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s+1) I x from A)
             (unitZeroSec (I := I) (M := M) x)) v)) m
   rw [Tensor0SSpace.toModel_smul, smul_apply]
-  conv_lhs => rw [D_eq_scalar_smul_unit (I := I) (M := M) x D]
+  conv_lhs => rw [Geometry.Curvature.tensor0S_zero_span (I := I) (M := M) x D]
   rw [ContinuousLinearMap.map_smul]
   change Tensor0SSpace.toModel
       (tensor00Scalar (I := I) (M := M) x D •
@@ -790,21 +773,8 @@ private lemma rs_zero_recover (s : ℕ) (x : M) (Φ : TensorRSSpace 0 s I x) :
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ)
           (unitZeroSec (I := I) (M := M) x)) from
     tensor0SAsRS_apply (I := I) (M := M) x _ D]
-  conv_lhs => rw [D_eq_scalar_smul_unit (I := I) (M := M) x D, ContinuousLinearMap.map_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SAsRS_add (s : ℕ) (x : M) (C D : Tensor0SSpace s I x) :
-    tensor0SToTensorRS (I := I) (M := M) x (C + D) =
-      tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D := by
-  apply ContinuousLinearMap.ext
-  intro u
-  change (tensor00Scalar (I := I) (M := M) x u) • (C + D) =
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from tensor0SToTensorRS (I := I) (M := M) x
-      C) u +
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from tensor0SToTensorRS (I := I) (M := M) x
-      D) u
-  rw [tensor0SAsRS_apply, tensor0SAsRS_apply, smul_add]
+  conv_lhs => rw [Geometry.Curvature.tensor0S_zero_span (I := I) (M := M) x D,
+    ContinuousLinearMap.map_smul]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -842,7 +812,7 @@ private lemma contract_covariant_leibniz
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s+1) I y from V.toSection y)
             (unitZeroSec (I := I) (M := M) y)) (X y))) x (W x))]
-  rw [← tensor0SAsRS_add]
+  rw [← TensorMetric.Internal.tensor0SToTensorRS_add]
   congr 1
   have hleib := tensor0S_curry_covApply_slot0_leibniz_fib (I := I) (M := M) g s V hW hX x
   rw [eq_sub_iff_add_eq] at hleib
@@ -861,7 +831,7 @@ private lemma contract_covGrad_eq_covDeriv
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [contract_toModel_apply (I := I) (M := M) s x v _ D m]
+  rw [Internal.contract_toModel_apply (I := I) (M := M) s x v _ D m]
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s T x D
     (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) m)]
   rw [Fin.cons_zero, Matrix.vecTail,

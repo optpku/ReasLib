@@ -79,7 +79,7 @@ private lemma piMarginalDensitiesFin_eq_withDensity_prodDensity {n : ℕ}
         _ = ((volume : Measure ℝ).prod (volume : Measure (Fin n → ℝ))).withDensity
               (fun z : ℝ × (Fin n → ℝ) => g 0 z.1 * ∏ i : Fin n, g i.succ (z.2 i)) := by
               -- Local instance justification (proof-local temporary data): the binary density formula needs SFinite for the weighted tail, inherited from its product measure.
-              haveI : SFinite
+              have : SFinite
                   (volume.withDensity (fun x : Fin n → ℝ ↦ ∏ i, g i.succ (x i))) := by
                 rw [← htail]
                 infer_instance

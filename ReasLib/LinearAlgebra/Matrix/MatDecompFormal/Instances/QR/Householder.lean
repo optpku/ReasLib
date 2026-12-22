@@ -309,7 +309,7 @@ noncomputable def qrHouseholderTransformStrong
 /-- Householder QR reduction on the leading column followed by descent to the trailing
 submatrix, with index cardinality as the decreasing measure. -/
 noncomputable def qrHouseholderStrategyCoreStrong : SquareStrategyCore ℝ where
-  SliceIdx := fun {ι} fι dι oι nι => @QRTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -327,14 +327,14 @@ noncomputable def qrHouseholderStrategyCoreStrong : SquareStrategyCore ℝ where
         goal_is_sliceable := by
           rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (QRTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       simp
     · intro A hA
-      have hlt : Fintype.card (QRTailIdx ι) < Fintype.card ι := by
-        simpa [QRTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι))
@@ -356,26 +356,26 @@ theorem householderQRReady_headTailSubmatrixLift
     (hP :
       HasHouseholderQR
         (A.submatrix
-          (fun i : QRTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
-          (fun j : QRTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j)))) :
+          (fun i : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
+          (fun j : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j)))) :
     HasHouseholderQR A := by
   classical
-  let e : ι ≃ Unit ⊕ₗ QRTailIdx ι := headTailLexEquiv (α := ι)
-  let Ablk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) ℝ :=
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℝ :=
     Matrix.reindex e e A
   have hSlice :
       A.submatrix
-          (fun i : QRTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
-          (fun j : QRTailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j)) =
+          (fun i : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
+          (fun j : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j)) =
         Ablk.toBlocks₂₂ := by
-    simpa [Ablk, e] using qr_headTailSlice_eq_tailBlock A
+    exact tailSlice_eq_lowerRightBlock _ A
   have hA21 : Ablk.toBlocks₂₁ = 0 := by
     exact hA
   rcases (show HasHouseholderQR Ablk.toBlocks₂₂ by rwa [hSlice] at hP) with
     ⟨Q', R', hQprod', hQorth', hR', hEq'⟩
-  let Qblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) ℝ :=
+  let Qblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℝ :=
     fromBlocks (1 : Matrix Unit Unit ℝ) 0 0 Q'
-  let Rblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) ℝ :=
+  let Rblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℝ :=
     fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 R'
   have hEqA :
       A =
@@ -398,7 +398,7 @@ theorem householderQRReady_headTailSubmatrixLift
         (isOrthogonalMatrix_blockDiag_one hQorth')
   · have hRblk : IsUpperTriangular Rblk := by
       rw [show Rblk = (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 R' :
-        Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) ℝ) by rfl]
+        Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℝ) by rfl]
       have hUpper := hR'
       dsimp [IsUpperTriangular, BlockTriangular] at hUpper ⊢
       intro i j hij
@@ -482,15 +482,5 @@ theorem exists_householder_qr_with_product_trace [LinearOrder ι] (A : Matrix ι
     HouseholderQRTrace A :=
   householderQRTrace_of_hasHouseholderQR
     (exists_qr_decomposition_householder A)
-
-/-- Every real square matrix on a finite ordered index type admits a Householder QR
-trace recording a product for its final orthogonal factor. -/
-theorem exists_householder_qr_with_trace [LinearOrder ι] (A : Matrix ι ι ℝ) :
-    HouseholderQRTrace A :=
-  exists_householder_qr_with_product_trace A
-
-/-- Every real square matrix on a finite ordered index type has a QR factorization,
-obtained by forgetting the product structure of the orthogonal factor. -/
-alias exists_qr_decomposition_householder_hasQR := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 end MatDecompFormal.Instances

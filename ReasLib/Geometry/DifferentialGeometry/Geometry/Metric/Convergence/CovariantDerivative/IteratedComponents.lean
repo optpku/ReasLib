@@ -423,7 +423,7 @@ theorem frameDirectionalDerivatives_smul {r : ℕ}
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
     [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiffOn_finsetSum {ι : Type*} {u : Set M} (t : Finset ι)
+protected theorem Internal.contMDiffOn_finsetSum {ι : Type*} {u : Set M} (t : Finset ι)
     (F : ι → M → Real)
     (hF : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (F i) u) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, F i y) u := by
@@ -471,8 +471,8 @@ theorem iterCovComp_contMDiffOn {r : ℕ} {u : Set M} (hu : IsOpen u)
     · intro z hz
       exact (contMDiffAt_mvfderiv_apply hu hz (ih (Fin.tail n))
         (hframe (n 0))).contMDiffWithinAt
-    · refine contMDiffOn_finsetSum _ _ fun s _ => ?_
-      refine contMDiffOn_finsetSum _ _ fun p _ => ?_
+    · refine PDE.RicciFlow.Internal.contMDiffOn_finsetSum _ _ fun s _ => ?_
+      refine PDE.RicciFlow.Internal.contMDiffOn_finsetSum _ _ fun p _ => ?_
       exact (hchr (n 0) (Fin.tail n s) p).mul (ih (Function.update (Fin.tail n) s p))
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
@@ -514,11 +514,11 @@ theorem iterCovCompU_contMDiffOn {r : ℕ} {u : Set M} (hu : IsOpen u)
     · intro z hz
       exact (contMDiffAt_mvfderiv_apply hu hz (ih (Fin.tail n))
         (hframe (n 0))).contMDiffWithinAt
-    · refine contMDiffOn_finsetSum _ _ fun j _ => ?_
-      refine contMDiffOn_finsetSum _ _ fun c _ => ?_
+    · refine PDE.RicciFlow.Internal.contMDiffOn_finsetSum _ _ fun j _ => ?_
+      refine PDE.RicciFlow.Internal.contMDiffOn_finsetSum _ _ fun c _ => ?_
       exact (hchr (n 0) (Fin.tail n (Fin.castSucc j)) c).mul
         (ih (Function.update (Fin.tail n) (Fin.castSucc j) c))
-    · refine contMDiffOn_finsetSum _ _ fun c _ => ?_
+    · refine PDE.RicciFlow.Internal.contMDiffOn_finsetSum _ _ fun c _ => ?_
       exact (hchr (n 0) c (Fin.tail n (Fin.last (r + a)))).mul
         (ih (Function.update (Fin.tail n) (Fin.last (r + a)) c))
 
@@ -743,7 +743,7 @@ theorem contMDiffOn_contrTail {p q : ℕ} {u : Set M}
       (fun y => ∑ c : Idx, A y (Fin.snoc (fun i : Fin p => m (Fin.castAdd q i)) c) *
         B y (Fin.snoc (fun j : Fin q => m (Fin.natAdd p j)) c)) from by funext y; rw
                                                                           [contrTail_apply]]
-  exact contMDiffOn_finsetSum Finset.univ _ (fun c _ => (hA _).mul (hB _))
+  exact PDE.RicciFlow.Internal.contMDiffOn_finsetSum Finset.univ _ (fun c _ => (hA _).mul (hB _))
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
@@ -965,7 +965,7 @@ theorem compL2_isoResidual_le {q : ℕ} {u : Set M} (hu : IsOpen u)
       rw [iterCovComp_zero, isoTop_zero]
       exact sub_self _
     rw [hzero]
-    simp [compL2, compL2Sq]
+    simp [compL2, DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
   | succ m ih =>
     intro p A hA x hx
     have hAU : ∀ k, ContMDiffOn I 𝓘(ℝ, ℝ) ∞

@@ -121,20 +121,6 @@ theorem exists_window_scalar_lower_bound (Dcap Dstar : ℝ) (hD : Dcap + 1 < Dst
   rw [← H.toHistory.event_output j]
   exact hbound (H.toHistory.event j) hDp hacc hm ((records j).static b) (hcan j b) x hx
 
-private theorem time_lt_succ_of_activeStage_eq_castSucc (t : Icc (0 : ℝ) H.toHistory.horizon)
-    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.toHistory.activeStage_before_next t hval
-  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.toHistory.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
 private theorem false_of_capWindowPoint_of_scalar_le {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     {Ctime : ℝ≥0} {qcan M Cw Dcap θcap : ℝ} (hqM : qcan ≤ M) (hCw : 1 ≤ Cw)
@@ -221,7 +207,7 @@ theorem not_capWindowPoint_of_scalar_le {p : CutoffParameters}
     (hcurrent : (H.toHistory.event i).incoming.DerivativeBoundBefore Ctime qcan t) :
     ¬ H.CapWindowPoint records (H.toHistory.activeStage t) y t Dcap θcap := fun hcw =>
   H.false_of_capWindowPoint_of_scalar_le records hqM hCw hwinScale hbig t y hyM
-    (fun j hj => H.time_lt_succ_of_activeStage_eq_castSucc t j hj) hslabs
+    (fun j hj => Internal.lt_time_succ_of_activeStage_eq H t j hj) hslabs
     (fun j hj => by
       have : j = i := Fin.castSucc_injective _ (hj.trans hi)
       subst this

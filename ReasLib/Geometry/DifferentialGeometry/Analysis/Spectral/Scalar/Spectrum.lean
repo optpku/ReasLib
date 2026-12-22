@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Resolvent.Eigenvalue
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 import ReasLib.Analysis.InnerProductSpace.CompactSpectrum
 import ReasLib.Analysis.InnerProductSpace.FirmlyNonexpansive
@@ -86,8 +87,6 @@ theorem resolventEigenspaces_iSup_orthogonal_eq_bot
   exact ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot
     hCompact hSymm
 
-def laplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
-
 theorem resolventL2_firmlyNonexpansive (g : SmoothRiemannianMetric I M) :
     SubtypeFirmness.FirmlyNonexpansive (resolventL2 g) := by
   rw [resolventL2_eq_adjoint_comp]
@@ -123,11 +122,8 @@ theorem laplacianEigenvalueOf_nonneg_of_resolventEigenvalue
     (hu : u ∈ resolventEigenspace (I := I) (M := M) g μ) (hu_ne : u ≠ 0)
     (hμ_pos : 0 < μ) :
     0 ≤ laplacianEigenvalueOf μ := by
-  unfold laplacianEigenvalueOf
-  have h_le_one : μ ≤ 1 :=
-    resolvent_eigenvalue_le_one (I := I) (M := M) g hu hu_ne
-  have h_num_nn : 0 ≤ 1 - μ := by linarith
-  exact div_nonneg h_num_nn hμ_pos.le
+  exact laplacianEigenvalueOf_nonneg_of_mem_Ioc
+    ⟨hμ_pos, resolvent_eigenvalue_le_one (I := I) (M := M) g hu hu_ne⟩
 
 theorem resolventEigenvector_lifts_to_laplacianDomain
     (g : SmoothRiemannianMetric I M) {μ : ℝ} (hμ : μ ≠ 0)

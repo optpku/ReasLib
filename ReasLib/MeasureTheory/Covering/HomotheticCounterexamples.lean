@@ -898,7 +898,7 @@ private lemma simplexShrunkSignCell_subset_sUnion_family
     rw [show (∑ i, u i) = ∑ i, ((if i ∈ S then z i else 0) + δ) by
       refine Finset.sum_congr rfl ?_
       intro i hi
-      by_cases hiS : i ∈ S <;> simp [u, hiS, add_comm, add_left_comm, add_assoc]]
+      by_cases hiS : i ∈ S <;> simp [u, hiS]]
     rw [Finset.sum_add_distrib, Finset.sum_ite_mem]
     simp [δ, Finset.card_univ]
   have hv_sum : (∑ i, v i) = (Finset.sum Sᶜ fun i ↦ -z i) + (5 : ℝ) * δ := by
@@ -906,7 +906,7 @@ private lemma simplexShrunkSignCell_subset_sUnion_family
     rw [show (∑ i, v i) = ∑ i, ((if i ∈ Sᶜ then -z i else 0) + δ) by
       refine Finset.sum_congr rfl ?_
       intro i hi
-      by_cases hiS : i ∈ S <;> simp [v, hiS, add_comm, add_left_comm, add_assoc]]
+      by_cases hiS : i ∈ S <;> simp [v, hiS]]
     rw [Finset.sum_add_distrib, Finset.sum_ite_mem]
     simp [δ, Finset.card_univ]
   have hu_sum_lt : ∑ i, u i < 1 := by
@@ -931,7 +931,7 @@ private lemma simplexShrunkSignCell_subset_sUnion_family
     -- the two auxiliary simplex points were chosen so that their difference is
     -- exactly the original sign-cell point.
     ext i
-    by_cases hi : i ∈ S <;> simp [u, v, hi, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+    by_cases hi : i ∈ S <;> simp [u, v, hi, add_comm, add_left_comm, add_assoc]
   refine mem_sUnion.2 ⟨({-v} : Set (Fin 5 → ℝ)) + standardOpenSimplexFive, ?_, ?_⟩
   · -- `-v` is an allowed translate center because `v` itself lies in the open
     -- simplex.
@@ -974,8 +974,7 @@ private lemma card_subtype_mem_eq_card
     (S : Finset (Fin 5)) :
     Fintype.card ({i : Fin 5 // i ∈ S}) = S.card := by
   -- the subtype is exactly the finite set `S` viewed as an attached finset.
-  simpa using
-    (Fintype.card_ofFinset (p := {i : Fin 5 | i ∈ S}) S fun i ↦ by simp)
+  simp
 
 /-- The subtype indexed by `i ∉ S` has cardinality `5 - S.card`. -/
 private lemma card_subtype_notMem_eq_card_compl
@@ -1038,7 +1037,7 @@ private lemma simplexShrunkSignCell_measurableSet
             ({z : Fin 5 → ℝ | (Finset.sum S fun i ↦ z i) ≤ 1 - simplexShrunkMargin} ∩
               {z : Fin 5 → ℝ | (Finset.sum Sᶜ fun i ↦ -z i) ≤ 1 - simplexShrunkMargin})) := by
     ext z
-    simp [simplexShrunkSignCell, and_assoc]
+    simp [simplexShrunkSignCell]
   rw [hcell]
   exact hpos.inter (hneg.inter (hsumPos.inter hsumNeg))
 
@@ -1289,7 +1288,7 @@ private lemma volumeReal_simplexShrunkSignCell
           rw [Measure.real_def, Measure.real_def, hmap_apply]
     _ = volume.real A * volume.real B := by
           rw [MeasureTheory.Measure.volume_eq_prod]
-          simpa using (MeasureTheory.measureReal_prod_prod (μ := volume) (ν := volume) A B)
+          simp
     _ =
         ((1 - ((S.card : ℝ) + 1) * simplexShrunkMargin) ^ S.card /
             (Nat.factorial S.card : ℝ)) *

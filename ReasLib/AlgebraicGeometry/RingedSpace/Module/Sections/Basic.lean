@@ -40,6 +40,11 @@ variable {X Y : RingedSpace.{u}}
 abbrev sectionsRingOnOpen (X : RingedSpace.{u}) (U : Opens X.carrier) : CommRingCat :=
   X.presheaf.obj (op U)
 
+/-- The ring map on sections induced by an inclusion `U ≤ V`. -/
+abbrev restrictionRingHom (X : RingedSpace.{u}) {U V : Opens X.carrier} (hUV : U ≤ V) :
+    sectionsRingOnOpen X V →+* sectionsRingOnOpen X U :=
+  (X.presheaf.map (homOfLE hUV).op).hom
+
 /-- The module-valued evaluation functor `Γ(U, -)` on `𝒪_X`-modules. -/
 abbrev moduleSectionsEvaluationFunctor
     (X : RingedSpace.{u}) (U : Opens X.carrier) :

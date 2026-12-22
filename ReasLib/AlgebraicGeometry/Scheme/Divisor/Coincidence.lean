@@ -106,10 +106,10 @@ theorem mem_support_coincidenceDivisor_closedPoints_iff
         change LocallyOfFiniteType (𝟙 (Spec (.of k)))
         infer_instance
     | succ n ih =>
-        letI := ih
+        let := ih
         change LocallyOfFiniteType (pullback.fst X.hom (tensorPower X n).hom ≫ X.hom)
         infer_instance
-  letI := hft (r + 1)
+  let := hft (r + 1)
   have hmem : z ∈ (coincidenceDivisor X r).support ↔
       ∃ i : Fin r, z ∈ (partialDiagonal X r i).support := by
     rw [support_coincidenceDivisor]

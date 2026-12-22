@@ -49,7 +49,7 @@ noncomputable def toCanonicalMiddle
   (FreeAlgebra.evaluation (FreeAlgebra.Presentation.obj A B) E
     (α ≫ FreeAlgebra.Presentation.generator A B)).right
 
-variable [HasDerivedCategory (SheafOfModules (ringSheaf J B.right))]
+variable [HasDerivedCategory (SheafOfModules (Sheaf.ringSheafOfComm B.right))]
 
 end Presentation
 

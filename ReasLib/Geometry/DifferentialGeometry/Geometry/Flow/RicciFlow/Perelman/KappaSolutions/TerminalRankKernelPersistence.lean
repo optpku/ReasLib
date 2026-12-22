@@ -32,14 +32,10 @@ variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
-local instance terminalRankPersistenceTopology : TopologicalSpace F.M := F.topology
-local instance terminalRankPersistenceCharted : ChartedSpace H F.M := F.charted
-local instance terminalRankPersistenceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalRankPersistenceC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankPersistenceC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankPersistenceT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 local instance terminalReductionTwoForm (x : F.M) :
     FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=

@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Scaling
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
 set_option autoImplicit false
@@ -28,7 +28,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem chartGram_scale
+protected theorem Internal.chartGram_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
       c • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x := by
@@ -43,7 +43,7 @@ private theorem chartInvGram_scale
   have hc₀ : c ≠ 0 := ne_of_gt hc
   change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x)⁻¹ =
     c⁻¹ • A⁻¹
-  rw [chartGram_scale (I := I) c hc g x₀ x]
+  rw [Internal.chartGram_scale (I := I) c hc g x₀ x]
   by_cases hA : IsUnit A.det
   · let : Invertible c := invertibleOfNonzero hc₀
     simpa only [invOf_eq_inv] using Matrix.inv_smul A c hA
@@ -73,15 +73,7 @@ private theorem partialDeriv_const_mul_ne
       fderiv_zero_of_not_differentiableAt hcu]
     simp
 
-private theorem chartGramOnE_scale
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
-    (x₀ : M) (i j : Fin (Module.finrank Real E)) :
-    chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ i j =
-      fun y => c * chartGramOnE (I := I) g x₀ i j y := by
-  funext y
-  simp [chartGramOnE, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
-
-private theorem chartChristoffel_scale
+protected theorem Internal.chartChristoffel_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x₀ : M) (i j k : Fin (Module.finrank Real E)) (y : E) :
     chartChristoffel (I := I) (scaleMetric (I := I) c hc g) x₀ i j k y =
@@ -93,9 +85,9 @@ private theorem chartChristoffel_scale
   apply Finset.sum_congr rfl
   intro l _hl
   rw [chartInvGram_scale (I := I) c hc g]
-  rw [chartGramOnE_scale (I := I) c hc g x₀ l j,
-    chartGramOnE_scale (I := I) c hc g x₀ l i,
-    chartGramOnE_scale (I := I) c hc g x₀ i j]
+  rw [chartGramOnE_scaleMetric (I := I) c hc g x₀ l j,
+    chartGramOnE_scaleMetric (I := I) c hc g x₀ l i,
+    chartGramOnE_scaleMetric (I := I) c hc g x₀ i j]
   rw [partialDeriv_const_mul_ne c hc₀,
     partialDeriv_const_mul_ne c hc₀,
     partialDeriv_const_mul_ne c hc₀]
@@ -110,7 +102,7 @@ private theorem chartChristoffelContraction_scale
       Geodesic.chartChristoffelContraction (I := I) g x₀ v w y := by
   classical
   unfold Geodesic.chartChristoffelContraction
-  simp_rw [chartChristoffel_scale (I := I) c hc g]
+  simp_rw [Internal.chartChristoffel_scaleMetric (I := I) c hc g]
 
 theorem covDerivAlong_scale
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
@@ -121,7 +113,6 @@ theorem covDerivAlong_scale
   congr 1
   rw [chartCovDerivAlong_def, chartCovDerivAlong_def]
   rw [chartChristoffelContraction_scale (I := I) c hc g]
-
 
 open DifferentialGeometry.Tensor.Coordinates
 

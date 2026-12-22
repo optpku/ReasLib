@@ -31,7 +31,8 @@ theorem exists_homeomorph_image_boundary_fan {ι : Type*} (s : Finset ι)
     have hpv : ∀ i ∈ s, p i ≠ v := by
       intro i hi hpi
       obtain ⟨f, _, hfi, _, hf0, hf1⟩ := hA i hi
-      exact zero_ne_one (hfi zero_mem_I one_mem_I (hf0.trans (hpi.symm.trans hf1.symm)))
+      exact zero_ne_one (hfi unitInterval.zero_mem unitInterval.one_mem
+        (hf0.trans (hpi.symm.trans hf1.symm)))
     have hpinj : InjOn p (s : Set ι) := by
       intro i hi j hj hpij
       by_contra hij
@@ -85,7 +86,7 @@ theorem exists_homeomorph_image_boundary_fan {ι : Type*} (s : Finset ι)
         · exact hx.2 (Or.inl he₀v)
         · exact hx.2 (Or.inr (he₀p j hj))
       have hmem : e₀ y ∈ e₀ '' inside C := ⟨y, hAI j hj ⟨hy, hyends⟩, rfl⟩
-      rwa [image_inside, he₀C] at hmem
+      rwa [Schoenflies.image_inside_homeomorph, he₀C] at hmem
     have hnewA : ∀ j ∈ s.erase i, (e₀ '' A j) \ {v, p j} ⊆ inside (R ∪ B i) := by
       intro j hj
       have hjs := (Finset.mem_erase.mp hj).2

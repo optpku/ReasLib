@@ -9,7 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CompactGlobalization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.SliceSequence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ancient.Curvature.RicciPinching
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientRoundEvolution
 
 set_option autoImplicit false
 noncomputable section
@@ -26,34 +26,24 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
-private theorem continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
-    {f : ℝ → P → ℝ}
-    (h : ContinuousOn (fun q : ℝ × P => f q.1 q.2) (Iic 0 ×ˢ univ)) (x : P) :
-    ContinuousOn (fun t => f t x) (Iic 0) := by
-  have hmap : Continuous (fun t : ℝ => (t, x)) := continuous_id.prodMk continuous_const
-  exact h.comp hmap.continuousOn (fun _ ht => ⟨ht, mem_univ x⟩)
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance roundBackwardTopology : TopologicalSpace F.M := F.topology
-local instance roundBackwardCharted : ChartedSpace H F.M := F.charted
-local instance roundBackwardSmooth : IsManifold I ∞ F.M := F.smooth
-local instance roundBackwardC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance roundBackwardT2 : T2Space F.M := F.t2
-local instance roundBackwardSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-local instance roundBackwardLimitTopology : TopologicalSpace L.M := L.topology
-local instance roundBackwardLimitCharted : ChartedSpace H L.M := L.charted
-local instance roundBackwardLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance roundBackwardLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
-local instance roundBackwardLimitT2 : T2Space L.M := L.t2
-local instance roundBackwardLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 theorem exists_backward_ricci_pinching_of_round_limit
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
@@ -129,7 +119,6 @@ theorem exists_backward_ricci_pinching_of_round_limit
   rw [metricRicciAt_apply_eq_ricciTensor]
   exact h
 
-
 theorem ancient_constant_sectional_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)
     (hcompactF : CompactSpace F.M)
@@ -155,12 +144,11 @@ theorem ancient_constant_sectional_of_round_backward_convergence
   exact ancient_constant_sectional_of_backward_pinching F.S F.isSolution hdim ha hc hcUpper
     (fun i x v => (hpinch i x).2 v)
 
-
 theorem ancient_scalar_monotone_of_spatially_constant
     (hconstant : ∀ t : ℝ, t ≤ 0 → ∃ R : ℝ, ∀ x : F.M, F.S.scalar t x = R)
     (x : F.M) : MonotoneOn (fun t => F.S.scalar t x) (Iic 0) := by
   have hcont : ContinuousOn (fun t => F.S.scalar t x) (Iic 0) :=
-    continuousOn_timeSlice (P := F.M) (f := F.S.scalar) F.isSolution.scalarCont x
+    Internal.ancient_continuousOn_timeSlice (P := F.M) (f := F.S.scalar) F.isSolution.scalarCont x
   apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Iic 0) hcont
     (f' := fun t => 2 * normSq0S (F.S.family.metric t) x 2 (F.S.ricci t x))
   · intro t ht
@@ -173,7 +161,6 @@ theorem ancient_scalar_monotone_of_spatially_constant
     exact h.mono interior_subset
   · intro t _ht
     exact mul_nonneg (by norm_num) (normSq0S_nonneg _ _ _ _)
-
 
 theorem ancient_positive_constant_sectional_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)

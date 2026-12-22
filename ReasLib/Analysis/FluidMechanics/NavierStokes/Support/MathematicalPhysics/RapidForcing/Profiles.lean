@@ -35,7 +35,7 @@ lemma initialDigit_lt (w : M.Input) : M.initialDigit w < (M.scaleData w).capacit
   rw [M.initialDigit_eq w, d.capacity_eq]
   have hq : M.initial.val < d.S := lt_trans M.initial.isLt (M.states_lt_S w)
   have hj : 0 < d.P 0 := d.P_pos _
-  have h := radix_pair_lt hq (radix_pair_lt hj hT')
+  have h := Nat.radix_pair_lt hq (Nat.radix_pair_lt hj hT')
   simpa only [zero_add, Nat.mul_assoc] using h
 
 lemma terminalDigit_le_one (d : ScaleData) (k : ℕ) : M.terminalDigit d k ≤ 1 := by
@@ -50,16 +50,6 @@ end Machine
 @[simp] lemma vec_all_zero : vec 0 0 0 = (0 : Space) := by
   ext i
   fin_cases i <;> rfl
-
-lemma theta_nonneg (t : ℝ) : 0 ≤ θ t := Real.smoothTransition.nonneg _
-lemma theta_le_one (t : ℝ) : θ t ≤ 1 := Real.smoothTransition.le_one _
-lemma theta_zero {t : ℝ} (h : t ≤ 1 / 4) : θ t = 0 := by
-  exact Real.smoothTransition.zero_of_nonpos (by linarith)
-lemma theta_one {t : ℝ} (h : 3 / 4 ≤ t) : θ t = 1 := by
-  exact Real.smoothTransition.one_of_one_le (by linarith)
-lemma theta_smooth : ContDiff ℝ (⊤ : ℕ∞) θ := by
-  unfold θ
-  fun_prop
 
 def supportBox (c : Space) (r : ℝ) : Set Space := {x | ∀ i : Fin 3, |x i - c i| ≤ r}
 

@@ -51,12 +51,7 @@ class IsFiniteLocallyFree (f : X ⟶ S) : Prop extends IsAffineHom f where
   pushforward_isFiniteLocallyFree :
     Scheme.Modules.IsFiniteLocallyFree f.pushforwardStructureModule
 
-/-- A finite locally free morphism supplies finite local freeness of its pushforward structure
-sheaf to typeclass search. -/
-instance IsFiniteLocallyFree.pushforwardStructureModule
-    (f : X ⟶ S) [h : IsFiniteLocallyFree f] :
-    Scheme.Modules.IsFiniteLocallyFree f.pushforwardStructureModule :=
-  h.pushforward_isFiniteLocallyFree
+attribute [instance] AlgebraicGeometry.IsFiniteLocallyFree.pushforward_isFiniteLocallyFree
 
 /-- A finite locally free morphism has rank `d` when its pushforward structure sheaf has constant
 finite local rank `d`. -/
@@ -65,12 +60,7 @@ class IsFiniteLocallyFreeOfRank (f : X ⟶ S) (d : ℕ) : Prop extends IsFiniteL
   pushforward_isFiniteLocallyFreeOfRank :
     Scheme.Modules.IsFiniteLocallyFreeOfRank d f.pushforwardStructureModule
 
-/-- A finite locally free morphism of rank `d` supplies fixed finite local rank of its pushforward
-structure sheaf to typeclass search. -/
-instance IsFiniteLocallyFreeOfRank.pushforwardStructureModule
-    (f : X ⟶ S) (d : ℕ) [h : IsFiniteLocallyFreeOfRank f d] :
-    Scheme.Modules.IsFiniteLocallyFreeOfRank d f.pushforwardStructureModule :=
-  h.pushforward_isFiniteLocallyFreeOfRank
+attribute [instance] AlgebraicGeometry.IsFiniteLocallyFreeOfRank.pushforward_isFiniteLocallyFreeOfRank
 
 end
 

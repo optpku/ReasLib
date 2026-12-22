@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.AlgebraicGeometry.Fiber
@@ -34,16 +35,12 @@ noncomputable section
 
 namespace AlgebraicGeometry.SplitConicOverLine
 
-/-- The affine line `A^1_C = Spec (Polynomial ℂ)`. -/
-abbrev base : Scheme :=
-  Spec (CommRingCat.of (Polynomial ℂ))
-
 /-- The closed-point morphism `Spec ℂ ⟶ Spec (Polynomial ℂ)` induced by evaluation at `0`. -/
-def originHom : Spec (CommRingCat.of ℂ) ⟶ base :=
+def originHom : Spec (CommRingCat.of ℂ) ⟶ (Scheme.polynomialLine ℂ) :=
   Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : ℂ)))
 
 /-- The origin `0` of `Spec (Polynomial ℂ)`, as the image of the closed point of `Spec ℂ`. -/
-def origin : base :=
+def origin : (Scheme.polynomialLine ℂ) :=
   originHom (IsLocalRing.closedPoint ℂ)
 
 /-- The homogeneous equation `T₁ * T₂ - T * T₀ ^ 2` in `ℙ²` over `Polynomial ℂ`. -/
@@ -54,14 +51,6 @@ def equation : MvPolynomial (Fin 3) (Polynomial ℂ) :=
 end AlgebraicGeometry.SplitConicOverLine
 
 namespace AlgebraicGeometry.DoubleLineOverLine
-
-/-- The affine line `A^1_C`, identified with `SplitConicOverLine.base`. -/
-abbrev base : Scheme :=
-  SplitConicOverLine.base
-
-/-- The origin of `Spec (Polynomial ℂ)`. -/
-abbrev origin : base :=
-  SplitConicOverLine.origin
 
 /-- The homogeneous equation `T₀ ^ 2 - T * T₁ * T₂` of a double line in `ℙ²`. -/
 def equation : MvPolynomial (Fin 3) (Polynomial ℂ) :=

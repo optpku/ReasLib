@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPushforward
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.ExactPrecomposition
@@ -44,13 +45,6 @@ abbrev abelianPullbackAlong {A B : Scheme.{u}} (morphism : A ⟶ B)
     (sheaf : Sheaf B.smallEtaleTopology AddCommGrpCat.{u}) :
     Sheaf A.smallEtaleTopology AddCommGrpCat.{u} :=
   (etaleAbelianSheafPullback morphism).obj sheaf
-
-/-- The continuous direct-image functor for abelian sheaves on small étale sites. -/
-abbrev abelianPushforwardAlong {A B : Scheme.{u}} (morphism : A ⟶ B) :
-    Sheaf A.smallEtaleTopology AddCommGrpCat.{u} ⥤
-      Sheaf B.smallEtaleTopology AddCommGrpCat.{u} :=
-  (smallEtalePullback morphism).sheafPushforwardContinuous AddCommGrpCat.{u}
-    B.smallEtaleTopology A.smallEtaleTopology
 
 /-- Inverse image of abelian small-étale sheaves along a composite is the composite
 of the inverse-image functors. -/
@@ -102,8 +96,8 @@ direct image of inverse image. -/
 def underivedBaseChange
     (f : X ⟶ Y) {X' Y' : Scheme.{u}} (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
     (h_cart : IsPullback g' f' f g) :
-    abelianPushforwardAlong f ⋙ etaleAbelianSheafPullback g ⟶
-      etaleAbelianSheafPullback g' ⋙ abelianPushforwardAlong f' :=
+    AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} f ⋙ etaleAbelianSheafPullback g ⟶
+      etaleAbelianSheafPullback g' ⋙ AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} f' :=
   DerivedBaseChange.map
     ((smallEtalePullback f).sheafAdjunctionContinuous AddCommGrpCat.{u}
       Y.smallEtaleTopology X.smallEtaleTopology)

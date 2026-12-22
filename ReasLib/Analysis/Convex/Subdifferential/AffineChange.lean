@@ -244,7 +244,7 @@ lemma zero_mem_ri_translatedDifference
       effectiveDomain Set.univ (translatedDifferenceFunctionAt f x0) =
         ((-x0) +ᵥ ·) '' effectiveDomain Set.univ f := by
     ext z
-    simp only [effectiveDomain_eq, Set.mem_setOf_eq, Set.mem_univ, true_and]
+    simp only [effectiveDomain_eq, Set.mem_ofPred_eq, Set.mem_univ, true_and]
     have htop : translatedDifferenceFunctionAt f x0 z < ⊤ ↔ f (x0 + z) < ⊤ := by
       simp only [lt_top_iff_ne_top, translatedDifferenceFunctionAt]
       constructor
@@ -471,7 +471,7 @@ private theorem convex_secantQuotient
         epigraph_mem_of_le_aux (S := (Set.univ : Set (Fin n → ℝ)))
           (x := (1 - b) • p.1 + b • q.1) (μ := (1 - b) * p.2 + b * q.2) (by simp) hmix
     convert hmem using 1
-    ext <;> simp [haeq, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+    ext <;> simp [haeq, smul_eq_mul, mul_comm]
   exact hconvEpigraph
 
 /-- A positive-step secant quotient has the same coordinate gradient as the potential at the translated point. -/

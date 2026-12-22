@@ -54,9 +54,9 @@ private theorem isZero_obj_iff_cohomologyIn (X : DerivedCategory A) :
           (P.isoModSerre.Q.mapDerivedCategory.obj X)) :=
       (Functor.MapDerivedCategory.homologyIso P.isoModSerre.Q X i).isZero_iff.2
         ((SerreClassLocalization.isZero_obj_iff P.isoModSerre.Q P _).2 (hX i))
-    haveI : (P.isoModSerre.Q.mapDerivedCategory.obj X).IsLE 0 :=
+    have : (P.isoModSerre.Q.mapDerivedCategory.obj X).IsLE 0 :=
       (DerivedCategory.isLE_iff _ _).2 (fun i _ ↦ h i)
-    haveI : (P.isoModSerre.Q.mapDerivedCategory.obj X).IsGE 1 :=
+    have : (P.isoModSerre.Q.mapDerivedCategory.obj X).IsGE 1 :=
       (DerivedCategory.isGE_iff _ _).2 (fun i _ ↦ h i)
     exact t.isZero _ 0 1
 

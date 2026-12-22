@@ -39,7 +39,7 @@ variable {I : Type w}
 /-- The commutator relation map attached to a family of generators. -/
 @[stacks 00DP "canonical symmetric commutator relation map"]
 noncomputable def commutatorMap (n : ℕ) (x : I → M) :
-    (SlotPair n × I × I) → ⨂[R]^(n - 2) M →ₗ[R] ⨂[R]^n M
+    (Fin.StrictUpperTriangle n × I × I) → ⨂[R]^(n - 2) M →ₗ[R] ⨂[R]^n M
   | ⟨p, i₁, i₂⟩ =>
       twoSlotMap n p (x i₁) (x i₂) - twoSlotMap n p (x i₂) (x i₁)
 
@@ -47,7 +47,7 @@ noncomputable def commutatorMap (n : ℕ) (x : I → M) :
 @[stacks 00DP "canonical symmetric relation source"]
 abbrev Source (R : Type u) (M : Type v) (n : ℕ) (I : Type w)
     [CommRing R] [AddCommGroup M] [Module R M] :=
-  (SlotPair n × I × I) →₀ ⨂[R]^(n - 2) M
+  (Fin.StrictUpperTriangle n × I × I) →₀ ⨂[R]^(n - 2) M
 
 /-- The family-level symmetric relation map. -/
 @[stacks 00DP]
@@ -58,7 +58,7 @@ noncomputable def relationMap (n : ℕ) (x : I → M) :
 /-- The symmetric relation map on one commutator summand. -/
 @[simp]
 theorem relationMap_single (n : ℕ) (x : I → M)
-    (p : SlotPair n) (i₁ i₂ : I) (z : ⨂[R]^(n - 2) M) :
+    (p : Fin.StrictUpperTriangle n) (i₁ i₂ : I) (z : ⨂[R]^(n - 2) M) :
     relationMap n x (Finsupp.single (p, i₁, i₂) z) =
       twoSlotMap n p (x i₁) (x i₂) z -
         twoSlotMap n p (x i₂) (x i₁) z := by

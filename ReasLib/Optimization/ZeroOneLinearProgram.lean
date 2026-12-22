@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.LinearAlgebra.Matrix.IntRealDotProduct
 public import ReasLib.Optimization.MixedZeroOne
 
 /-!
@@ -147,31 +148,16 @@ theorem mem_toMixedIntegerLinearProgram_feasibleSet_iff
     exact
       (toMixedIntegerLinearProgram c A b).mixedZeroOneFeasibleSet_subset_feasibleSet hmixed
 
-/-- The objective value of the `0`--`1` linear program with objective coefficients `c` at a
-vector `x` is the dot product `c ⬝ᵥ x` after coercing `c` to `ℝ`. -/
-def objectiveValue
-    (c : Fin n → ℤ)
-    (x : Fin n → ℝ) : ℝ :=
-  (fun j ↦ (c j : ℝ)) ⬝ᵥ x
-
-/-- Unfolding equation for `objectiveValue c x`. -/
-theorem objectiveValue_def
-    {c : Fin n → ℤ}
-    {x : Fin n → ℝ} :
-    objectiveValue c x = (fun j ↦ (c j : ℝ)) ⬝ᵥ x := by
-  -- This is the defining equation of the source objective wrapper.
-  rfl
-
 /-- The objective agrees with the mixed-integer program objective on the empty continuous block. -/
 theorem objectiveValue_eq_toMixedIntegerLinearProgram_objectiveValue
     {c : Fin n → ℤ}
     {A : Matrix (Fin m) (Fin n) ℤ}
     {b : Fin m → ℤ}
     {x : Fin n → ℝ} :
-    objectiveValue c x =
+    Int.realDotProduct c x =
       (toMixedIntegerLinearProgram c A b).objectiveValue (x, fun i ↦ Fin.elim0 i) := by
   -- Expand the Chapter 1 objective and collapse the empty continuous block.
-  rw [objectiveValue_def, (toMixedIntegerLinearProgram c A b).objectiveValue_def]
+  rw [Int.realDotProduct_def, (toMixedIntegerLinearProgram c A b).objectiveValue_def]
   simp only [toMixedIntegerLinearProgram, MixedIntegerLinearProgram.ofCoefficients,
     Int.coe_castRingHom, Matrix.map_apply, Matrix.zero_empty, left_eq_add]
   rw [dotProduct, Finset.univ_eq_empty, Finset.sum_empty]
@@ -183,7 +169,7 @@ def objectiveValues
     (A : Matrix (Fin m) (Fin n) ℤ)
     (b : Fin m → ℤ) :
     Set ℝ :=
-  objectiveValue c '' feasibleSet c A b
+  Int.realDotProduct c '' feasibleSet c A b
 
 /-- Membership in `objectiveValues c A b` means that some feasible binary vector attains the
 value. -/
@@ -193,7 +179,7 @@ theorem mem_objectiveValues_iff
     {b : Fin m → ℤ}
     {r : ℝ} :
     r ∈ objectiveValues c A b ↔
-      ∃ x : Fin n → ℝ, x ∈ feasibleSet c A b ∧ objectiveValue c x = r := by
+      ∃ x : Fin n → ℝ, x ∈ feasibleSet c A b ∧ Int.realDotProduct c x = r := by
   -- Membership in the source attained-value set is the witness form of image membership.
   rfl
 
@@ -233,7 +219,7 @@ theorem objectiveValues_eq_toMixedIntegerLinearProgram_objectiveValues
     · exact mem_toMixedIntegerLinearProgram_feasibleSet_iff.mpr hx
     · calc
         (toMixedIntegerLinearProgram c A b).objectiveValue (x, fun i ↦ Fin.elim0 i) =
-            objectiveValue c x := by
+            Int.realDotProduct c x := by
               symm
               exact objectiveValue_eq_toMixedIntegerLinearProgram_objectiveValue
       _ = r := hobj
@@ -246,7 +232,7 @@ theorem objectiveValues_eq_toMixedIntegerLinearProgram_objectiveValues
       mem_toMixedIntegerLinearProgram_feasibleSet_iff.mp hxy
     refine ⟨x, hsource, ?_⟩
     calc
-      objectiveValue c x =
+      Int.realDotProduct c x =
           (toMixedIntegerLinearProgram c A b).objectiveValue (x, fun i ↦ Fin.elim0 i) :=
         objectiveValue_eq_toMixedIntegerLinearProgram_objectiveValue
       _ = r := hobj

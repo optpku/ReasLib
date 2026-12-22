@@ -38,14 +38,6 @@ namespace B18_20
 
 open Polynomial.Int
 
-private lemma M_lo : M 18 = 17 := by norm_num [M]
-
-private lemma M_hi : M 20 = 19 := by norm_num [M]
-
-private lemma A_lo (α : ℝ) : A 18 α = 1 - 2 * α / 17 := by rw [A, M]; push_cast; ring
-
-private lemma A_hi (α : ℝ) : A 20 α = 1 - 2 * α / 19 := by rw [A, M]; push_cast; ring
-
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 18 α = (102 + 11 * α - 2 * α ^ 2) / (34 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
   rw [c, M]
@@ -163,7 +155,7 @@ public theorem finite_range {n : ℕ} (h0 : 18 ≤ n) (h1 : n ≤ 20) {α : ℝ}
   rw [show ((18 : ℕ) : ℝ) - 4 = 14 by norm_num] at hb
   rw [show (14 : ℝ) / 2 = ((7 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [integral_lo α hα, M_lo, M_hi, A_hi] at hb
+  rw [integral_lo α hα, M_succ 17, M_succ 19, A_succ 19] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 17) + 1 / (4 * 17 * (3 + α))
       + (1 - 2 * α / 19) ^ 2 * 20 * 19 * (20 - 2) / (4 * (3 + α))

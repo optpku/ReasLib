@@ -44,8 +44,8 @@ namespace Tensor
 structure. -/
 @[stacks 0GMW "weak equivalences for module sheafification"]
 abbrev weakEquivalences :
-    MorphismProperty (PresheafOfModules.{w} (ringSheaf J O).obj) :=
-  J.W.inverseImage (PresheafOfModules.toPresheaf (ringSheaf J O).obj)
+    MorphismProperty (PresheafOfModules.{w} (Sheaf.ringSheafOfComm O).obj) :=
+  J.W.inverseImage (PresheafOfModules.toPresheaf (Sheaf.ringSheafOfComm O).obj)
 
 end Tensor
 

@@ -42,6 +42,7 @@ variable (σ : PosReal) (f g1 g2 : E → EReal)
 
 namespace IsDualBlockProximalGradientProblem
 
+omit [FiniteDimensional ℝ E] in
 /-- The reduced primal term `F = f + g₁` is finite exactly where both
 `f` and `g₁` are finite. -/
 private lemma reducedEffectiveDomain_eq
@@ -61,6 +62,7 @@ private lemma mem_intrinsicInterior_reducedEffectiveDomain
   rw [reducedEffectiveDomain_eq (σ := σ) (f := f) (g1 := g1) (g2 := g2) h_problem]
   exact _root_.mem_intrinsicInterior_inter hx_f hx_g1
 
+omit [FiniteDimensional ℝ E] in
 /-- Adding the convex perturbation `g₁` preserves the `σ`-strong
 convexity of `f`. -/
 private lemma reducedStronglyConvex
@@ -159,7 +161,7 @@ private lemma conjugatePrimalDual_eq_biconjugateEval
       refine ⟨InnerProductSpace.toDualMap ℝ E z, ?_⟩
       -- On primal points, the two affine-minus-conjugate integrands are the same pairing.
       dsimp
-      simpa [real_inner_comm]
+      simp [real_inner_comm]
     · rintro ⟨y, rfl⟩
       let yc : StrongDual ℝ E := LinearMap.toContinuousLinearMap y
       rcases (InnerProductSpace.toDual ℝ E).surjective yc with ⟨z, hz⟩
@@ -170,7 +172,7 @@ private lemma conjugatePrimalDual_eq_biconjugateEval
         simpa [yc, InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hw
       -- Re-express the arbitrary dual vector through its primal representative.
       dsimp
-      simpa [hy, InnerProductSpace.toDualMap_apply_apply, real_inner_comm]
+      simp [hy, InnerProductSpace.toDualMap_apply_apply, real_inner_comm]
   simpa using congrArg sSup hrange
 
 /-- A proper closed convex function is recovered by conjugating its
@@ -241,14 +243,12 @@ private lemma conjugateSumOfPrimalConjugates_eq_reducedConjugate
         simpa [φc, InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hw
       -- Replace the dual vector by its primal representative and collapse both biconjugates.
       dsimp
-      simpa [hφ, hf_star_biconj x, hg1_star_biconj x, Pi.add_apply,
-        InnerProductSpace.toDualMap_apply_apply, real_inner_comm]
+      simp [hφ, hf_star_biconj x, hg1_star_biconj x, InnerProductSpace.toDualMap_apply_apply, real_inner_comm]
     · rintro ⟨x, rfl⟩
       refine ⟨InnerProductSpace.toDualMap ℝ E x, ?_⟩
       -- The forward Riesz image gives the matching dual integrand immediately.
       dsimp
-      simpa [hf_star_biconj x, hg1_star_biconj x, Pi.add_apply,
-        InnerProductSpace.toDualMap_apply_apply, real_inner_comm]
+      simp [hf_star_biconj x, hg1_star_biconj x, real_inner_comm]
   -- Compare the two conjugate supremums through the same range identification.
   rw [conjugate_function_apply, conjugate_function_primal_apply, conjugate_function_apply]
   simpa [Pi.add_apply, InnerProductSpace.toDualMap_apply_apply,
@@ -280,6 +280,7 @@ private lemma reducedConjugateFinite
   simpa [conjugate_function_strongDual, conjugate_function_primal_apply, conjugate_function] using
     hfin
 
+omit [FiniteDimensional ℝ E] in
 /-- Every first-block slice majorizes the reduced conjugate
 `(f + g₁)∗`. -/
 private lemma reducedConjugate_le_firstBlockSlice
@@ -367,6 +368,7 @@ private lemma reducedConjugate_le_firstBlockSlice
             hsum')
   simpa [InnerProductSpace.toDualMap_apply_apply] using hsub
 
+omit [FiniteDimensional ℝ E] in
 /-- The first-block slice parameterization is the infimal convolution
 `(f∗) □ (g₁∗)` after the change of variables `u = z + y`. -/
 private lemma firstBlockSlice_sInf_eq_infimalConvolution
@@ -381,10 +383,10 @@ private lemma firstBlockSlice_sInf_eq_infimalConvolution
     constructor
     · rintro ⟨z, rfl⟩
       refine ⟨z + y, ?_⟩
-      simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      simp [sub_eq_add_neg, add_comm]
     · rintro ⟨u, rfl⟩
       refine ⟨u - y, ?_⟩
-      simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      simp [sub_eq_add_neg, add_comm]
   -- Rewrite the `iInf` owner of `□` into the equivalent `sInf` over the translated slice range.
   calc
     sInf (Set.range fun z : E ↦ conjugate_function_primal f (z + y) + conjugate_function_primal g1 (-z))
@@ -605,7 +607,7 @@ private lemma blockDualObjective_le_reducedDualObjectiveSecond
                 exact hpair
         _ ≤ (f x + conjugate_function_primal f (y 0 + y 1)) + (g1 x + conjugate_function_primal g1 (-y 0)) := add_le_add hf hg
         _ = (f + g1) x + (conjugate_function_primal f (y 0 + y 1) + conjugate_function_primal g1 (-y 0)) := by
-              simp [add_assoc, add_left_comm, add_comm]
+              simp [add_assoc, add_left_comm]
     have hFx_ne_bot : (f + g1) x ≠ ⊥ := by
       simpa [Pi.add_apply, EReal.add_ne_bot_iff] using
         And.intro (h_problem.ne_bot x) ((h_problem.g_proper 0).ne_bot x)
@@ -664,6 +666,7 @@ private lemma blockDualObjective_le_reducedDualObjectiveSecond
   simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
     add_le_add_right hmain (-(conjugate_function_primal g2 (-y 1)))
 
+omit [FiniteDimensional ℝ E] in
 /-- On the literal two-block slice `![z, y]`, the block dual objective
 expands to the stable first/second-block normal form used in the reduced dual bridge. -/
 private lemma blockDualObjective_firstSecondSlice_apply
@@ -672,7 +675,7 @@ private lemma blockDualObjective_firstSecondSlice_apply
       -(conjugate_function_primal f (z + y)) - (conjugate_function_primal g1 (-z) + conjugate_function_primal g2 (-y)) := by
   -- Normalize the two-block vector literal once so later slice proofs can stay in this spelling.
   rw [dual_block_proximal_gradient_dual_objective_apply, Fin.sum_univ_two]
-  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  simp [sub_eq_add_neg]
 
 /-- For fixed `y`, the reduced dual objective is the supremum of the
 two-block dual objective over all first-block slices `z ↦ (z, y)`. -/
@@ -755,7 +758,7 @@ private lemma reducedDualObjective_eq_sSup_blockFirstSlice
               rw [hnegIntegrandRange]
         _ = Set.range posSlice := by
               ext t
-              simp [Set.mem_neg]
+              simp
     have hsupSlices :
         sSup (Set.range negSlice) = -(sInf (Set.range posSlice)) := by
       -- Convert the supremum of the negated slice family into the negated infimum of the
@@ -838,7 +841,7 @@ private lemma reducedDualProblemValue_eq_sSup_primal :
             (InnerProductSpace.toDualMap ℝ E y) =
           (dual_based_proximal_gradient_lagrange_dual_objective_primal (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)) y := by
       symm
-      simpa using (primalDualObjective_eq_dualOwner (f := f + g1) (g := g2) (LinearMap.id : E →ₗ[ℝ] E) y).symm
+      simp
     calc
       dual_based_proximal_gradient_lagrange_dual_objective (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)
           (InnerProductSpace.toDualMap ℝ E y) = (dual_based_proximal_gradient_lagrange_dual_objective_primal (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)) y := hobj
@@ -849,7 +852,7 @@ private lemma reducedDualProblemValue_eq_sSup_primal :
         (dual_based_proximal_gradient_lagrange_dual_objective_primal (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)) y =
           dual_based_proximal_gradient_lagrange_dual_objective (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)
             (InnerProductSpace.toDualMap ℝ E y) := by
-      simpa using primalDualObjective_eq_dualOwner (f := f + g1) (g := g2) (LinearMap.id : E →ₗ[ℝ] E) y
+      simp
     calc
       (dual_based_proximal_gradient_lagrange_dual_objective_primal (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)) y =
           dual_based_proximal_gradient_lagrange_dual_objective (f + g1) g2 (LinearMap.id : E →ₗ[ℝ] E)

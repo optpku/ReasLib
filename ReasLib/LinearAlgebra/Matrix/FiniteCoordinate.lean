@@ -35,7 +35,7 @@ def rowVectorTranspose {n : ℕ} (x : RowVector n) : ColumnVector n := Matrix.tr
 lemma columnVector_exists_as_transpose (n : ℕ) (y : ColumnVector n) :
     ∃ x : RowVector n, rowVectorTranspose x = y := by
   refine ⟨Matrix.transpose y, ?_⟩
-  simpa [rowVectorTranspose] using Matrix.transpose_transpose y
+  simp [rowVectorTranspose]
 
 /-- The standard basis row vector with coordinate `j` equal to one. -/
 def standardBasisRowVector (n : ℕ) (j : Fin n) : RowVector n :=

@@ -131,18 +131,6 @@ theorem isProjectedAscent_iff
               (ascentTarget f (x t) (u t) (α t)) :=
   Iff.rfl
 
-/-- The initial iterate of a projected subgradient-ascent sequence lies in the opening domain. -/
-theorem IsProjectedAscent.zero_mem
-    {c : Fin m → Fin n → ℝ}
-    {f : Fin n → ℝ}
-    {α : ℕ → ℝ}
-    {x : ℕ → Fin n → ℝ}
-    {u : ℕ → Fin m → Fin n → ℝ}
-    {v : ℕ → Fin m → ℝ}
-    (hseq : IsProjectedAscent c f α x u v) :
-    x 0 ∈ openingDomain :=
-  hseq.initial_mem
-
 /-- At each stage, the chosen dual multipliers are optimal for the current iterate. -/
 theorem IsProjectedAscent.isDualOptimal
     {c : Fin m → Fin n → ℝ}
@@ -195,7 +183,7 @@ theorem IsProjectedAscent.mem
     {v : ℕ → Fin m → ℝ}
     (hseq : IsProjectedAscent c f α x u v) :
     ∀ t : ℕ, x t ∈ openingDomain
-  | 0 => hseq.zero_mem
+  | 0 => hseq.initial_mem
   | t + 1 => hseq.succ_mem t
 
 /-- At every stage of a projected ascent trajectory, the dual slope `gᵗ_j = ∑_i uᵗ_ij - f_j`
@@ -242,7 +230,7 @@ theorem IsProjectedAscent.toProjectedTrajectory
       x
       (fun t ↦ -dualSlope f (u t)) := by
   -- Translate the ascent sequence to a trajectory for the negated objective.
-  refine ⟨hseq.zero_mem, ?_⟩
+  refine ⟨hseq.initial_mem, ?_⟩
   intro t
   refine ⟨?_, ?_⟩
   · -- The ascent subgradient becomes a subgradient of the negated objective after sign conversion.

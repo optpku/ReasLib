@@ -58,7 +58,6 @@ namespace Function
     (dim : Nat) : Nat :=
   dim - lineality g
 
-
 /-- If neither signed value is bottom, the value on a lineality direction is real. -/
 lemma exists_real_of_mem_linealitySpace {E : Type*} [Neg E]
     {f0_plus : E → EReal} {y : E} (hy : y ∈ Function.linealitySpace f0_plus)
@@ -785,12 +784,6 @@ theorem Set.rank_eq_rank_extendedIndicator_of_recessionCone_eq {n : Nat}
 
 namespace Function
 
-/-- The effective domain on the whole coordinate space consists of the points below top. -/
-private lemma effectiveDomain_univ_eq {n : Nat} (f : (Fin n → ℝ) → EReal) :
-    effectiveDomain Set.univ f = effective_domain f := by
-  ext x
-  simp [effectiveDomain_eq]
-
 /-- An increment from an effective-domain point is bounded by the recession value. -/
 private lemma increment_le_recession {E : Type*} [AddCommGroup E] {f : E → EReal}
     {x : E} (hx : x ∈ effective_domain f) (y : E) :
@@ -807,7 +800,7 @@ private lemma recession_properties {n : Nat} {f : (Fin n → ℝ) → EReal}
   let F : (Fin n → ℝ) → Set.Ioi (⊥ : EReal) :=
     fun x => ⟨f x, properConvexFunctionOn_univ_imp_bot_lt hf x⟩
   have hne : (effective_domain f).Nonempty := by
-    rw [← effectiveDomain_univ_eq]
+    rw [← effectiveDomain_univ_eq_effective_domain]
     exact properConvexFunctionOn_effectiveDomain_nonempty hf
   have hc : Convex ℝ (realEpigraph f) :=
     (convexFunctionOn_univ_iff_is_convex_function f).mp hf.1
@@ -868,7 +861,7 @@ theorem recessionRank_eq_zero_iff_partialAffine {n : Nat}
       · simp [hx, hg x hx]
       · simp [hx, htop x hx]
     have hne : (effective_domain f).Nonempty := by
-      rw [← effectiveDomain_univ_eq]
+      rw [← effectiveDomain_univ_eq_effective_domain]
       exact properConvexFunctionOn_effectiveDomain_nonempty hf
     have hrec {y : Fin n → ℝ} (hy : y ∈ S.direction) :
         recessionFunctionEReal f y = (g.linear y : EReal) := by
@@ -890,7 +883,8 @@ theorem recessionRank_eq_zero_iff_partialAffine {n : Nat}
       apply mem_linealitySpace_iff.mpr
       rw [hrec hy, hrec (S.direction.neg_mem hy), map_neg, EReal.coe_neg]
     apply Nat.sub_eq_zero_iff_le.mpr
-    rw [effectiveDomainAffineDim, effectiveDomain_univ_eq, hdom, AffineSubspace.affineSpan_coe]
+    rw [effectiveDomainAffineDim, effectiveDomain_univ_eq_effective_domain, hdom,
+      AffineSubspace.affineSpan_coe]
     exact Submodule.finrank_mono hspan
 
 /-- Signed recession values act by addition on function values under a two-sided
@@ -1038,7 +1032,8 @@ theorem Set.rank_eq_recessionRank_extendedIndicator {n : Nat}
       (effectiveDomainAffineDim Set.univ (extendedIndicator (e '' C)))
   have hdim : effectiveDomainAffineDim Set.univ (extendedIndicator (e '' C)) =
       Module.finrank ℝ (affineSpan ℝ C).direction := by
-    rw [effectiveDomainAffineDim, Function.effectiveDomain_univ_eq, effective_domain_extendedIndicator]
+    rw [effectiveDomainAffineDim, effectiveDomain_univ_eq_effective_domain,
+      effective_domain_extendedIndicator]
     change Module.finrank ℝ (affineSpan ℝ (e.toLinearMap.toAffineMap '' C)).direction = _
     rw [← AffineSubspace.map_span, AffineSubspace.map_direction]
     exact e.finrank_map_eq _

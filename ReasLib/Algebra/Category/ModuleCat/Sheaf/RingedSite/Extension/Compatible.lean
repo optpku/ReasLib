@@ -102,24 +102,20 @@ theorem vadd_hom (α : F.quot ⟶ G.kernel) (f : CompatibleMap F G φ ψ) :
 theorem toHom_comm₁₂ (f : CompatibleMap F G φ ψ) :
     (restrictionAlong π).map ψ ≫ G.ι = F.ι ≫ f.hom := f.comm_ι.symm
 
-/-- The quotient square of the associated short-complex morphism. -/
-theorem toHom_comm₂₃ (f : CompatibleMap F G φ ψ) :
-    f.hom ≫ G.p = F.p ≫ (restrictionAlong π).map φ := f.comm_p
-
 /-- The morphism of mixed-scalar short complexes with restricted endpoints φ and ψ. -/
 def toHom (f : CompatibleMap F G φ ψ) : shortComplex F ⟶ shortComplex G :=
   ShortComplex.homMk ((restrictionAlong π).map ψ) f.hom ((restrictionAlong π).map φ)
-    (toHom_comm₁₂ F G φ ψ f) (toHom_comm₂₃ F G φ ψ f)
+    (toHom_comm₁₂ F G φ ψ f) f.comm_p
 
 /-- Any two compatible maps differ by a unique 𝒪-module morphism ℱ ⟶ ℒ. -/
 theorem existsUnique_vsub [Sheaf.IsLocallySurjective π]
     (f g : CompatibleMap F G φ ψ) :
     ∃! α : F.quot ⟶ G.kernel, vadd F G φ ψ α g = f := by
-  letI : Presheaf.IsLocallySurjective J (ringSheafMap π).hom :=
+  let : Presheaf.IsLocallySurjective J (Sheaf.ringSheafOfCommMap π).hom :=
     ⟨fun s ↦ Presheaf.imageSieve_mem J π.hom s⟩
-  letI := F.shortExact.mono_f
-  letI := G.shortExact.mono_f
-  letI := F.shortExact.epi_g
+  let := F.shortExact.mono_f
+  let := G.shortExact.mono_f
+  let := F.shortExact.epi_g
   let d : F.middle ⟶ G.middle := f.hom - g.hom
   have hd_p : d ≫ G.p = 0 := by
     dsimp [d]
@@ -138,11 +134,11 @@ theorem existsUnique_vsub [Sheaf.IsLocallySurjective π]
   have hγ : F.p ≫ γ = β := F.shortExact.exact.g_desc β hβι
   let α : F.quot ⟶ G.kernel :=
     ⟨(PresheafOfModules.restrictHomEquivOfIsLocallySurjective
-      (ringSheafMap π).hom G.kernel.isSheaf).symm γ.val⟩
+      (Sheaf.ringSheafOfCommMap π).hom G.kernel.isSheaf).symm γ.val⟩
   have hα : (restrictionAlong π).map α = γ := by
     apply SheafOfModules.hom_ext
     exact (PresheafOfModules.restrictHomEquivOfIsLocallySurjective
-      (ringSheafMap π).hom G.kernel.isSheaf).apply_symm_apply γ.val
+      (Sheaf.ringSheafOfCommMap π).hom G.kernel.isSheaf).apply_symm_apply γ.val
   have hhom : (vadd F G φ ψ α g).hom = f.hom := by
     rw [vadd_hom, hα, ← Category.assoc, hγ, G.shortExact.exact.lift_f]
     dsimp [d]
@@ -170,7 +166,7 @@ theorem existsUnique_vsub [Sheaf.IsLocallySurjective π]
     apply (cancel_mono G.ι).1
     exact hterms
   apply SheafOfModules.hom_ext
-  exact (PresheafOfModules.restrictScalars (ringSheafMap π).hom).map_injective
+  exact (PresheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap π).hom).map_injective
     (congrArg SheafOfModules.Hom.val hmaps)
 
 end CompatibleMap
@@ -200,10 +196,10 @@ theorem compatibleMap_isEmpty_or_addTorsor (hπ : KernelIdeal.IsSquareZero π)
           | mk yh yi yp =>
             cases hxy
             rfl
-      letI : Presheaf.IsLocallySurjective J (ringSheafMap π).hom :=
+      let : Presheaf.IsLocallySurjective J (Sheaf.ringSheafOfCommMap π).hom :=
         ⟨fun s ↦ Presheaf.imageSieve_mem J π.hom s⟩
-      letI := G.shortExact.mono_f
-      letI := F.shortExact.epi_g
+      let := G.shortExact.mono_f
+      let := F.shortExact.epi_g
       have hd_p (f g : CompatibleMap F G φ ψ) : (f.hom - g.hom) ≫ G.p = 0 := by
         rw [Preadditive.sub_comp, f.comm_p, g.comm_p, sub_self]
       let β (f g : CompatibleMap F G φ ψ) :
@@ -219,14 +215,14 @@ theorem compatibleMap_isEmpty_or_addTorsor (hπ : KernelIdeal.IsSquareZero π)
         F.shortExact.exact.desc (β f g) (hβι f g)
       let δ (f g : CompatibleMap F G φ ψ) : F.quot ⟶ G.kernel :=
         ⟨(PresheafOfModules.restrictHomEquivOfIsLocallySurjective
-          (ringSheafMap π).hom G.kernel.isSheaf).symm (γ f g).val⟩
+          (Sheaf.ringSheafOfCommMap π).hom G.kernel.isSheaf).symm (γ f g).val⟩
       have hδ (f g : CompatibleMap F G φ ψ) :
           CompatibleMap.vadd F G φ ψ (δ f g) g = f := by
         apply hom_ext
         have hmap : (restrictionAlong π).map (δ f g) = γ f g := by
           apply SheafOfModules.hom_ext
           exact (PresheafOfModules.restrictHomEquivOfIsLocallySurjective
-            (ringSheafMap π).hom G.kernel.isSheaf).apply_symm_apply (γ f g).val
+            (Sheaf.ringSheafOfCommMap π).hom G.kernel.isSheaf).apply_symm_apply (γ f g).val
         rw [CompatibleMap.vadd_hom, hmap, ← Category.assoc,
           F.shortExact.exact.g_desc, G.shortExact.exact.lift_f]
         abel

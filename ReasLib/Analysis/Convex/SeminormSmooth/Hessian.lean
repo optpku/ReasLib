@@ -11,6 +11,7 @@ import ReasLib.Analysis.InnerProductSpace.Positive
 
 public import ReasLib.Analysis.Convex.SeminormSmooth
 public import ReasLib.Analysis.Convex.Hessian.Operator
+import all ReasLib.Analysis.Calculus.Gradient.Hessian
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.LinearAlgebra.SesquilinearForm.Basic
@@ -48,11 +49,6 @@ section
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {p : Seminorm ℝ E} {L : NNReal} {f : E → ℝ}
 
-/-- The affine line `s ↦ x + s • d` has derivative `d`. -/
-private theorem line_hasDerivAt (x d : E) (t : ℝ) :
-    HasDerivAt (fun s : ℝ ↦ x + s • d) d t := by
-  simpa only [id_eq, one_smul] using ((hasDerivAt_id t).smul_const d).const_add x
-
 /-- For a `C²` function, the derivative of the gradient paired with a fixed vector `u`
 along an affine line is the Hessian applied to the line direction and paired with `u`. -/
 private theorem scalarized_gradient_line_hasDerivAt
@@ -63,10 +59,12 @@ private theorem scalarized_gradient_line_hasDerivAt
     rw [hessian_def]
     exact (hf_C2.contDiffAt (x := x + t • d)).differentiableAt_gradient_of_two.hasFDerivAt
   have hline : HasDerivAt (fun s : ℝ ↦ ∇ f (x + s • d)) (hessian f (x + t • d) d) t :=
-    HasFDerivAt.comp_hasDerivAt (f := fun s : ℝ ↦ x + s • d) t hgrad (line_hasDerivAt x d t)
+    HasFDerivAt.comp_hasDerivAt (f := fun s : ℝ ↦ x + s • d) t hgrad
+      (affine_segment_hasDerivAt (x := x) (d := d) t)
   have hu : HasDerivAt (fun _ : ℝ ↦ u) 0 t := hasDerivAt_const t u
   simpa only [inner_zero_right, zero_add] using hline.inner ℝ hu
 
+omit [CompleteSpace E] in
 /-- A positive operator whose quadratic form is bounded by `L * (p v)^2` has
 mixed pairings bounded in absolute value by `L * p d * p u`. -/
 private theorem mixed_pairing_le_of_isPositive_and_quadratic_form_bound

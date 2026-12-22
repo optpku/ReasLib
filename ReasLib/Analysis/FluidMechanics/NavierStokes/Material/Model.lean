@@ -3,6 +3,8 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/Material/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.RationalTriple
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 import Mathlib
 
 namespace OAI
@@ -12,9 +14,7 @@ namespace Alternating
 open scoped BigOperators
 open MeasureTheory
 
-abbrev Instruction := ℕ × ℕ × Fin 3
-
-abbrev Machine := ℕ × ℕ × Finset ℕ × List (List (Option Instruction))
+abbrev Machine := ℕ × ℕ × Finset ℕ × List (List (Option TapeInstruction))
 
 abbrev MachineInput := Machine × List ℕ
 
@@ -24,14 +24,14 @@ def Machine.symbolCount (M : Machine) : ℕ := M.2.1 + 1
 
 def Machine.haltingStates (M : Machine) : Finset ℕ := M.2.2.1
 
-def Machine.table (M : Machine) : List (List (Option Instruction)) := M.2.2.2
+def Machine.table (M : Machine) : List (List (Option TapeInstruction)) := M.2.2.2
 
 def Machine.WellFormed (M : Machine) : Prop :=
   M.table.length = M.stateCount ∧
   (∀ q ∈ M.haltingStates, q < M.stateCount) ∧
   ∀ row ∈ M.table,
     row.length = M.symbolCount ∧
-    ∀ i : Instruction, some i ∈ row →
+    ∀ i : TapeInstruction, some i ∈ row →
       i.1 < M.stateCount ∧ i.2.1 < M.symbolCount
 
 def ValidInput (I : MachineInput) : Prop :=
@@ -48,7 +48,7 @@ structure Configuration where
 def Machine.isHalting (M : Machine) (q : ℕ) : Bool :=
   decide (q = M.stateCount ∨ q ∈ M.haltingStates)
 
-def Machine.instruction (M : Machine) (q a : ℕ) : Option Instruction :=
+def Machine.instruction (M : Machine) (q a : ℕ) : Option TapeInstruction :=
   ((M.table[q]?).bind fun row => row[a]?).join
 
 def Machine.step (M : Machine) (c : Configuration) : Configuration :=
@@ -74,13 +74,9 @@ def Halts (I : MachineInput) : Prop :=
 abbrev Space := EuclideanSpace ℝ (Fin 3)
 abbrev Field := ℝ → Space → Space
 abbrev Pressure := ℝ → Space → ℝ
-abbrev MultiIndex := Fin 3 → ℕ
-
 noncomputable section
 
 def basisVector (i : Fin 3) : Space := EuclideanSpace.single i 1
-
-def multiOrder (α : MultiIndex) : ℕ := ∑ i, α i
 
 def spatialD {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (i : Fin 3) (g : Space → E) : Space → E :=
@@ -132,10 +128,10 @@ def ClassicalRegularity (u : Field) (p : Pressure) : Prop :=
   (∀ x : Space, DifferentiableOn ℝ (fun t => u t x) (Set.Ici 0)) ∧
   ∀ T : ℝ, 0 ≤ T →
     ContinuousOn (Function.uncurry (timeDerivative u)) (Set.Icc 0 T ×ˢ Set.univ) ∧
-    (∀ α : MultiIndex, multiOrder α ≤ 2 →
+    (∀ α : MultiIndex, OAI.MultiIndex.order α ≤ 2 →
       ContinuousOn (fun tx : ℝ × Space => spatialPartial α (u tx.1) tx.2)
         (Set.Icc 0 T ×ˢ Set.univ)) ∧
-    (∀ α : MultiIndex, multiOrder α ≤ 1 →
+    (∀ α : MultiIndex, OAI.MultiIndex.order α ≤ 1 →
       ContinuousOn (fun tx : ℝ × Space => spatialPartial α (p tx.1) tx.2)
         (Set.Icc 0 T ×ˢ Set.univ))
 
@@ -152,7 +148,7 @@ abbrev SpatialL2 (E : Type*) [NormedAddCommGroup E] :=
 
 def ContinuousInSobolev {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (k : ℕ) (g : ℝ → Space → E) (T : ℝ) : Prop :=
-  ∀ α : MultiIndex, multiOrder α ≤ k →
+  ∀ α : MultiIndex, OAI.MultiIndex.order α ≤ k →
     ∃ G : ℝ → SpatialL2 E,
       ContinuousOn G (Set.Icc 0 T) ∧
       ∀ t ∈ Set.Icc (0 : ℝ) T,
@@ -189,11 +185,6 @@ def GlobalMaterialFlow (u : Field) (X : ℝ → Space → Space) : Prop :=
 def observedParticle : Space := -basisVector 0
 
 abbrev Program := Nat.Partrec.Code
-abbrev RationalPoint := ℚ × ℚ × ℚ
-
-def rationalPoint (q : RationalPoint) : Space :=
-  (EuclideanSpace.equiv (Fin 3) ℝ).symm ![(q.1 : ℝ), (q.2.1 : ℝ), (q.2.2 : ℝ)]
-
 def error (k : ℕ) : ℝ := (2 : ℝ)⁻¹ ^ k
 
 def ComputableReal (x : ℝ) : Prop :=
@@ -204,9 +195,9 @@ abbrev FieldProgram := Program × Program × Program
 
 def EvaluatesField (c : FieldProgram) (u : Field) : Prop :=
   (∀ (l : ℕ) (α : MultiIndex) (t : ℚ), 0 ≤ t →
-    ∀ (x : RationalPoint) (k : ℕ), ∃ q : RationalPoint,
+    ∀ (x : RationalTriple) (k : ℕ), ∃ q : RationalTriple,
       Encodable.encode q ∈ c.1.eval (Encodable.encode (l, α, t, x, k)) ∧
-      ‖mixedPartial u l α (t : ℝ) (rationalPoint x) - rationalPoint q‖ ≤ error k) ∧
+      ‖mixedPartial u l α (t : ℝ) (RationalTriple.toEuclidean x) - RationalTriple.toEuclidean q‖ ≤ error k) ∧
   (∀ (l : ℕ) (α : MultiIndex) (k : ℕ), ∃ m : ℕ,
     m ∈ c.2.1.eval (Encodable.encode (l, α, k)) ∧
     ∀ (t s : ℝ), 0 ≤ t → 0 ≤ s → ∀ x y : Space,

@@ -59,15 +59,13 @@ theorem comp_compose {S : Scheme.{u}} (G : GroupoidScheme S) {T T' : Over S}
     apply pullback.hom_ext
     · calc
         m ≫ pullback.lift a b h ≫ pullback.fst G.s G.t = m ≫ a := by
-          simpa [Category.assoc] using
-            congrArg (fun k ↦ m ≫ k) (pullback.lift_fst a b h)
+          simp
         _ = pullback.lift (m ≫ a) (m ≫ b) h' ≫ pullback.fst G.s G.t := by
           symm
           exact pullback.lift_fst (m ≫ a) (m ≫ b) h'
     · calc
         m ≫ pullback.lift a b h ≫ pullback.snd G.s G.t = m ≫ b := by
-          simpa [Category.assoc] using
-            congrArg (fun k ↦ m ≫ k) (pullback.lift_snd a b h)
+          simp
         _ = pullback.lift (m ≫ a) (m ≫ b) h' ≫ pullback.snd G.s G.t := by
           symm
           exact pullback.lift_snd (m ≫ a) (m ≫ b) h'

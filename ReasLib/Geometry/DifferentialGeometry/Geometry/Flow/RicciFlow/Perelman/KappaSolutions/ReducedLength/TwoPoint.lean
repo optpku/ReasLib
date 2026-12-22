@@ -33,23 +33,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData (I := I) ancientTimeInterval)
 
-local instance geometricDistanceTopology : TopologicalSpace F.M := F.topology
-local instance geometricDistanceCharted : ChartedSpace H F.M := F.charted
-local instance geometricDistanceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance geometricDistanceT2 : T2Space F.M := F.t2
-local instance geometricDistanceSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
-omit [I.Boundaryless] in
-private theorem ancient_reduced_length_nonneg
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) : 0 ≤ redLength F.S 0 p q tau := by
-  obtain ⟨C, hC⟩ := hF.globalScalarBound
-  apply div_nonneg _ (by positivity)
-  apply lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
-  intro s hs z
-  simpa only [zero_sub] using (hC (-s) (by
-    rw [ancientTimeInterval_carrier]
-    exact neg_nonpos.mpr hs.1) z).1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 private theorem physicalSpeed_of_ancient_minimizer
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -67,7 +55,7 @@ private theorem physicalSpeed_of_ancient_minimizer
   have hspeed := lSpeedSq_squareRootReparametrization_le_of_ancient_action_eq_lCost F hF
     alpha halpha p q hs hst hstart hend (fun r hr => hgeo r ⟨hr.1, hr.2.le⟩)
     (by simpa only [hstart] using hcost)
-  have hL := ancient_reduced_length_nonneg F hF p q (hs.trans_le hst)
+  have hL := Internal.ancient_reduced_length_nonneg F hF p q (hs.trans_le hst)
   have h := Real.sqrt_le_sqrt hspeed
   rw [Real.sqrt_div (by positivity), Real.sqrt_mul (by positivity),
     Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 3)] at h
@@ -152,7 +140,6 @@ private theorem exists_reduced_minimizing_curves_with_endpoint_controls
         (continuous_redLength_of_ancient F hF p hs.1)
         (fun z => exists_lRegularized_minimizer_of_ancient F hF p z hs.1)
 
-
 theorem ancientKappa_reducedCost_two_point_between
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (p q₁ q₂ : F.M) {tau : ℝ} (htau : 0 < tau) :
@@ -173,8 +160,8 @@ theorem ancientKappa_reducedCost_two_point_between
   let _ : ConnectedSpace F.M := hF.connected
   let L₁ := redLength F.S 0 p q₁ tau
   let L₂ := redLength F.S 0 p q₂ tau
-  have hL₁ : 0 ≤ L₁ := ancient_reduced_length_nonneg F hF p q₁ htau
-  have hL₂ : 0 ≤ L₂ := ancient_reduced_length_nonneg F hF p q₂ htau
+  have hL₁ : 0 ≤ L₁ := Internal.ancient_reduced_length_nonneg F hF p q₁ htau
+  have hL₂ : 0 ≤ L₂ := Internal.ancient_reduced_length_nonneg F hF p q₂ htau
   obtain ⟨gamma₁, gamma₂, h0₁, h0₂, ht₁, ht₂, hcont, hsmooth, hspeed₁, hspeed₂, hRic⟩ :=
     exists_reduced_minimizing_curves_with_endpoint_controls F hF p q₁ q₂ htau
   let d := fun s : ℝ => (riemannianEDistOf (F.S.base.metric (-s)) (gamma₁ s) (gamma₂ s)).toReal
@@ -269,10 +256,3 @@ theorem ancientKappaThree_reducedCost_two_point
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 end
-
-namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
-
-alias ancient_reducedCost_two_point_between := ancientKappa_reducedCost_two_point_between
-alias ancient_reducedCost_two_point := ancientKappa_reducedCost_two_point
-
-end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

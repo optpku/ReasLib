@@ -107,7 +107,7 @@ theorem WindowedModelWitness.exists_toRestrictOpen_orientation
     {U : TopologicalSpace.Opens M} [SigmaCompactSpace U] [PreconnectedSpace U]
     {x : U} {eps kappa t : ℝ} (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M))
+      (Real.invSqrt eps + 1) ⊆ (U : Set M))
     (o : TangentOrientationSection M) (oN : TangentOrientationSection W.model.M)
     (hO : ∀ y ∈ W.embedding.source, ∃ hf : Function.Bijective (mfderiv I3 I3 W.embedding y),
       PreservesTangentOrientationAt oN o W.embedding y hf)

@@ -112,7 +112,7 @@ theorem comparison_hom_inv_id (F : X.Presheaf C) (x : X) :
 theorem comparison_inv_hom_id (F : X.Presheaf C) (x : X) :
     comparisonInv F x ≫ comparison F x = 𝟙 _ := by
   classical
-  letI : IsIso (comparison F x) :=
+  let : IsIso (comparison F x) :=
     Adjunction.isIso_map_unit_of_isLeftAdjoint_comp
       (sheafificationAdjunction (Opens.grothendieckTopology X) C)
       (skyscraperSheafForgetAdjunction x)

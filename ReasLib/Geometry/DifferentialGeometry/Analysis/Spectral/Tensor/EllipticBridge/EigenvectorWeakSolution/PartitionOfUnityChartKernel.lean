@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -207,6 +204,56 @@ lemma cutoffComponentEuclid_eq_zero_off_cutoffChartKernelEuclid
     exact image_eq_zero_of_notMem_tsupport hb_notin
   · exact cutoffComponentEuclid_apply_of_notMem (I := I) (M := M) g r s S α
       Idx Jdx htar
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+lemma chartPushedRaw_pou_eq_zero_off_chartCutoffSupport
+    (α : M) {y : EuclN} (hy : y ∉ chartCutoffSupport (I := I) (M := M) α) :
+    chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 := by
+  classical
+  by_cases htar : y ∈ chartTargetEuclid (I := I) (M := M) α
+  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ htar]
+    have hb := notMem_pouTsupport_of_notMem_chartCutoffSupport
+      (I := I) (M := M) α htar hy
+    have hb_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∉
+        Function.support
+          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
+      fun hc => hb (subset_tsupport _ hc)
+    by_contra hc
+    exact hb_support hc
+  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ htar]
+
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+lemma euclidPartial_chartPushedRaw_pou_eq_zero_off_chartCutoffSupport
+    (α : M) (j : Fin (Module.finrank ℝ E)) {y : EuclN}
+    (hy : y ∉ chartCutoffSupport (I := I) (M := M) α) :
+    euclidPartial (E := E) j
+        (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
+      0 := by
+  classical
+  have hsupp : Function.support
+      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
+      chartCutoffSupport (I := I) (M := M) α := by
+    intro z hz
+    by_contra hzk
+    exact hz (chartPushedRaw_pou_eq_zero_off_chartCutoffSupport (I := I) (M := M) α hzk)
+  have htsupp : tsupport
+      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
+      chartCutoffSupport (I := I) (M := M) α :=
+    closure_minimal hsupp
+      (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
+  have hy_compl : y ∈ (tsupport
+      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
+    fun hc => hy (htsupp hc)
+  have hopen : IsOpen (tsupport
+      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
+    (isClosed_tsupport _).isOpen_compl
+  have hevt :
+      chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
+        =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := by
+    refine Filter.eventually_of_mem (hopen.mem_nhds hy_compl) (fun z hz => ?_)
+    exact image_eq_zero_of_notMem_tsupport hz
+  rw [euclidPartial_def, hevt.fderiv_eq]
+  simp
 
 end TensorSpectral
 end Parabolic

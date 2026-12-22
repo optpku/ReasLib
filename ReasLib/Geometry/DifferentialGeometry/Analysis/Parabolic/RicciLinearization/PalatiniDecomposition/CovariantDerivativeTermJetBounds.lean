@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearizati
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermAlgebra
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.EndomorphismTermBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CurvatureMonomialJetBounds
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Sobolev
@@ -53,13 +54,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma lrSingle_b_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (q : ℕ) (hq : 1 ≤ q) :
-    b q ≤ Combinatorics.antidiagonalTupleGrid b q := by
-  have h := Combinatorics.single_factor_mul_antidiagonalTupleGrid_le b hb 0 q hq
-  rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
-  rwa [zero_add] at h
-
-private lemma lrBFGW_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
+protected lemma Internal.lrBFGW_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (hbb : ∀ j, b j ≤ b' j) (K w : ℕ) :
     Combinatorics.boundedFactorGridWindow b K w ≤
       Combinatorics.boundedFactorGridWindow b' K w := by
@@ -94,7 +89,7 @@ private lemma lrTcell_bfgw (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {Λ0 : ℝ}
   · subst hn0
     nlinarith [hΛ0, hone, h0, hb 0]
   · have hsingle : b n ≤ Combinatorics.antidiagonalTupleGrid b n :=
-      lrSingle_b_le_grid b hb n hn1
+      Combinatorics.single_le_antidiagonalTupleGridPartialSum b hb n hn1
     have hgw : Combinatorics.antidiagonalTupleGrid b n ≤
         Combinatorics.boundedFactorGridWindow b K W :=
       Combinatorics.antidiagonalTupleGrid_le_boundedFactorGridWindow b hb hnK (by omega)
@@ -115,9 +110,9 @@ private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemann
             (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
               ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) K (w + 2) := by
   classical
-  obtain ⟨cW1, hcW1_nn, hcW1⟩ := exists_iteratedCovGrad_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 2 4
+  obtain ⟨cW1, hcW1_nn, hcW1⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ 2 4
     (riemannLoweredContractionA (I := I) (M := M) g₀)
-  obtain ⟨cW2, hcW2_nn, hcW2⟩ := exists_iteratedCovGrad_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 2 4
+  obtain ⟨cW2, hcW2_nn, hcW2⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ 2 4
     (riemannLoweredContractionB (I := I) (M := M) g₀)
   refine ⟨fun w => 2 * (diagonalGridGrowthFactor (E := E) w * ∑ i' ∈ Finset.range (w + 1),
       cW1 i' * (((w + 1 - i' : ℕ) : ℝ) * (Λ0 + 1)))
@@ -208,7 +203,8 @@ private theorem riemannCurvatureCoefficientFieldGridWindow (g₀ : SmoothRiemann
                 (riemannLoweredContractionB (I := I) (M := M) g₀)
                 T)).toSection x) := by
     rw [riemannCurvatureCoefficientField]
-    exact palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w _ _ x
+    exact riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w _ _ x
   refine le_trans hsplit ?_
   have h1 := hpart (riemannLoweredContractionA (I := I) (M := M) g₀) cW1 hcW1_nn hcW1
   have h2 := hpart (riemannLoweredContractionB (I := I) (M := M) g₀) cW2 hcW2_nn hcW2
@@ -385,7 +381,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
     ∑ u' ∈ Finset.range (w + 1), (fr ^ 2 * CA u') *
       ∑ w' ∈ Finset.range (w + 1 - u'),
         CΩ w' * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ) *
-          Combinatorics.windowPairCellCount (u' + 2) (w' + 2)) with hCQ_def
+          Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2)) with hCQ_def
   have hCQ_nn : ∀ w, 0 ≤ CQ w := by
     intro w
     rw [hCQ_def]
@@ -394,7 +390,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         (mul_nonneg (by positivity) (hCA_nn u'))
         (Finset.sum_nonneg fun w' _ => mul_nonneg (hCΩ_nn w')
           (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
-            (Combinatorics.windowPairCellCount_nonneg _ _))))
+            (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))))
   refine ⟨fun w => 94 * CQ w, fun w => by have := hCQ_nn w; linarith, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound w K hwK x
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
@@ -431,7 +427,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
               ((iteratedCovGrad (I := I) g₀ 0 3 w' S).toSection x) ≤
         ((fr ^ 2 * CA u') * ∑ w' ∈ Finset.range (w + 1 - u'),
           CΩ w' * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ) *
-            Combinatorics.windowPairCellCount (u' + 2) (w' + 2))) * W := by
+            Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2))) * W := by
       intro u' hu'
       rw [Finset.mem_range] at hu'
       have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + u') x
@@ -464,10 +460,10 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
       rw [Finset.mul_sum]
       rw [show ((fr ^ 2 * CA u') * ∑ w' ∈ Finset.range (w + 1 - u'),
           CΩ w' * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ) *
-            Combinatorics.windowPairCellCount (u' + 2) (w' + 2))) * W =
+            Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2))) * W =
           ∑ w' ∈ Finset.range (w + 1 - u'),
             ((fr ^ 2 * CA u') * (CΩ w' * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ) *
-              Combinatorics.windowPairCellCount (u' + 2) (w' + 2)))) * W from by
+              Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2)))) * W from by
         rw [Finset.mul_sum, Finset.sum_mul]]
       refine Finset.sum_le_sum fun w' hw' => ?_
       rw [Finset.mem_range] at hw'
@@ -479,7 +475,7 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         lrWindow_le_bFGW b hb (by omega) (le_refl _) (by omega)
       have hmul : Combinatorics.boundedFactorGridWindow b K (u' + 2) *
           Combinatorics.boundedFactorGridWindow b K (w' + 2) ≤
-          Combinatorics.windowPairCellCount (u' + 2) (w' + 2) *
+          Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2) *
             Combinatorics.boundedFactorGridWindow b K (u' + 2 + (w' + 2) - 1) :=
         Combinatorics.boundedFactorGridWindow_mul_le b hb K (u' + 2) (w' + 2)
           (by omega) (by omega)
@@ -490,8 +486,8 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         Combinatorics.boundedFactorGridWindow_nonneg b hb K _
       have hbf_nn2 : (0 : ℝ) ≤ Combinatorics.boundedFactorGridWindow b K (w' + 2) :=
         Combinatorics.boundedFactorGridWindow_nonneg b hb K _
-      have hcnt_nn : (0 : ℝ) ≤ Combinatorics.windowPairCellCount (u' + 2) (w' + 2) :=
-        Combinatorics.windowPairCellCount_nonneg _ _
+      have hcnt_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2) :=
+        Combinatorics.antidiagonalTuplePairCount_nonneg _ _
       have hwin1_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (u' + 2) :=
         Combinatorics.antidiagonalTupleGridWindow_nonneg b hb _
       have hwin2_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTupleGridWindow b (w' + 2) :=
@@ -512,19 +508,19 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
               (Combinatorics.boundedFactorGridWindow b K (u' + 2) *
                 Combinatorics.boundedFactorGridWindow b K (w' + 2)) := by ring
         _ ≤ ((fr ^ 2 * CA u') * CΩ w') * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ)) *
-              (Combinatorics.windowPairCellCount (u' + 2) (w' + 2) *
+              (Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2) *
                 Combinatorics.boundedFactorGridWindow b K (u' + 2 + (w' + 2) - 1)) := by
             refine mul_le_mul_of_nonneg_left hmul ?_
             exact mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (hCA_nn u'))
               (hCΩ_nn w')) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
         _ ≤ ((fr ^ 2 * CA u') * CΩ w') * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ)) *
-              (Combinatorics.windowPairCellCount (u' + 2) (w' + 2) * W) := by
+              (Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2) * W) := by
             refine mul_le_mul_of_nonneg_left ?_
               (mul_nonneg (mul_nonneg (mul_nonneg (by positivity) (hCA_nn u'))
                 (hCΩ_nn w')) (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
             exact mul_le_mul_of_nonneg_left hmono hcnt_nn
         _ = ((fr ^ 2 * CA u') * (CΩ w' * (((u' + 2 : ℕ) : ℝ) * ((w' + 2 : ℕ) : ℝ) *
-              Combinatorics.windowPairCellCount (u' + 2) (w' + 2)))) * W := by ring
+              Combinatorics.antidiagonalTuplePairCount (u' + 2) (w' + 2)))) * W := by ring
     refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
       (diagonalGridGrowthFactor_nonneg (E := E) w)) ?_
     rw [← Finset.sum_mul, ← mul_assoc, hCQ_def]
@@ -591,11 +587,16 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
         ((iteratedCovGrad (I := I) g₀ 0 4 w
           (F1 + F2 + F3 + F4 + F5 + F6)).toSection x) ≤ 94 * (CQ w * W) := by
     intro F1 F2 F3 F4 F5 F6 h1 h2 h3 h4 h5 h6
-    have ha1 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4 + F5) F6 x
-    have ha2 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4) F5 x
-    have ha3 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3) F4 x
-    have ha4 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w (F1 + F2) F3 x
-    have ha5 := palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (I := I) (M := M) g₀ 0 4 w F1 F2 x
+    have ha1 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4 + F5) F6 x
+    have ha2 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3 + F4) F5 x
+    have ha3 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w (F1 + F2 + F3) F4 x
+    have ha4 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w (F1 + F2) F3 x
+    have ha5 := riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w F1 F2 x
     have hnn : (0 : ℝ) ≤ CQ w * W := mul_nonneg (hCQ_nn w) hW_nn
     nlinarith only [ha1, ha2, ha3, ha4, ha5, h1, h2, h3, h4, h5, h6,
       riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (4 + w) x
@@ -622,17 +623,6 @@ private theorem connectionDifferenceQuadraticCurvatureTermGridWindow (g₀ : Smo
     (hddcQ _ _ hQA')
   refine le_trans h6 (le_of_eq ?_)
   ring
-
-private lemma lrGridWindow_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
-    (hbb : ∀ j, b j ≤ b' j) (w : ℕ) :
-    Combinatorics.antidiagonalTupleGridWindow b w ≤
-      Combinatorics.antidiagonalTupleGridWindow b' w := by
-  rw [Combinatorics.antidiagonalTupleGridWindow, Combinatorics.antidiagonalTupleGridWindow]
-  refine Finset.sum_le_sum fun k _ => ?_
-  rw [Combinatorics.antidiagonalTupleGrid, Combinatorics.antidiagonalTupleGrid]
-  refine Finset.sum_le_sum fun n _ => ?_
-  refine Finset.sum_le_sum fun e _ => ?_
-  exact Finset.prod_le_prod₀ (fun m _ => hb (e m)) (fun m _ => hbb (e m))
 
 private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetric I M) (Λ0 : ℝ)
     (hΛ0 : 0 ≤ Λ0)
@@ -708,7 +698,8 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
               (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g₀
                 (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))).toSection x) := by
     rw [deTurckLieCovariantDerivativeRemainderTensor]
-    exact palatiniRiemannianFiberNormSq_iteratedCovGrad_sub_le (I := I) (M := M) g₀ 0 4 w _ _ x
+    exact riemannianFiberNormSq_iteratedCovGrad_sub_le_deTurckLieConnectionDifferenceDerivative
+      (I := I) (M := M) g₀ 0 4 w _ _ x
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + w) x
       ((iteratedCovGrad (I := I) g₀ 0 4 w
         ((-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ T)).toSection x) ≤
@@ -742,7 +733,7 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
     refine le_trans hbase ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCQ_nn w)
     rw [hW_def]
-    exact lrBFGW_mono_of_le _ b
+    exact Internal.lrBFGW_mono_of_le _ b
       (fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _)
       (fun l' => hPT l') K (w + 3)
   linarith [hsub, hA, hB]
@@ -775,20 +766,20 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
               ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x)) (i + 1) (i + 3) := by
   classical
-  obtain ⟨CP, hCP_nn, hCP⟩ := palatiniPairTraceOp_tgrid (I := I) (M := M) g₀ hδ₀
+  obtain ⟨CP, hCP_nn, hCP⟩ := DifferentialGeometry.Analysis.Sobolev.deTurckLieConnectionDifferenceDerivativePairTraceOperator_covariant_antidiagonal_sum_bound (I := I) (M := M) g₀ hδ₀
   obtain ⟨CR, hCR_nn, hCR⟩ := riemannCurvatureRemainderGridWindow (I := I) (M := M) g₀ Λ0 hΛ0 hδ₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
   refine ⟨fun i => diagonalGridGrowthFactor (E := E) i *
       ∑ u ∈ Finset.range (i + 1), (((u + 1 : ℕ) : ℝ) * CP u) *
         ∑ w ∈ Finset.range (i + 1 - u),
-          (fr * (fr * CR w)) * Combinatorics.windowPairCellCount (u + 1) (w + 3),
+          (fr * (fr * CR w)) * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3),
     fun i => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
       (Finset.sum_nonneg fun u _ => mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hCP_nn u))
         (Finset.sum_nonneg fun w _ => mul_nonneg
           (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCR_nn w)))
-          (Combinatorics.windowPairCellCount_nonneg _ _))), ?_⟩
+          (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro T hTsymm hT0 δ hδ_le hδ0 hδ hδZ s hs i x
   set b : ℕ → ℝ := fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
     ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) with hb_def
@@ -937,7 +928,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
                 (slotExtendIter (I := I) (M := M) g₀ 0 4 2
                   (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s)))).toSection x) ≤
       ((((u + 1 : ℕ) : ℝ) * CP u) * ∑ w ∈ Finset.range (i + 1 - u),
-        (fr * (fr * CR w)) * Combinatorics.windowPairCellCount (u + 1) (w + 3)) * W := by
+        (fr * (fr * CR w)) * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) * W := by
     intro u hu
     rw [Finset.mem_range] at hu
     have hA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
@@ -954,7 +945,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             ((iteratedCovGrad (I := I) g₀ 0 2 l
               (convexPerturbation (I := I) g₀ T 0 s)).toSection x)) (u + 1) ≤
           Combinatorics.antidiagonalTupleGridWindow b (u + 1) :=
-        lrGridWindow_mono_of_le _ b
+        antidiagonalTupleGridWindow_mono _ b
           (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _)
           (fun l => hPT l x) (u + 1)
       have hmono2 : Combinatorics.antidiagonalTupleGridWindow b (u + 1) ≤
@@ -997,16 +988,16 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
     refine le_trans (mul_le_mul hA1 hA2 hsum_nn hA1_rhs_nn) ?_
     rw [Finset.mul_sum]
     rw [show ((((u + 1 : ℕ) : ℝ) * CP u) * ∑ w ∈ Finset.range (i + 1 - u),
-        (fr * (fr * CR w)) * Combinatorics.windowPairCellCount (u + 1) (w + 3)) * W =
+        (fr * (fr * CR w)) * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) * W =
         ∑ w ∈ Finset.range (i + 1 - u),
           ((((u + 1 : ℕ) : ℝ) * CP u) * ((fr * (fr * CR w)) *
-            Combinatorics.windowPairCellCount (u + 1) (w + 3))) * W from by
+            Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3))) * W from by
       rw [Finset.mul_sum, Finset.sum_mul]]
     refine Finset.sum_le_sum fun w hw => ?_
     rw [Finset.mem_range] at hw
     have hpair : Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
         Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3) ≤
-        Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+        Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1 + (w + 3) - 1) :=
       Combinatorics.boundedFactorGridWindow_mul_le b hb (i + 1) (u + 1) (w + 3)
         (by omega) (by omega)
@@ -1014,8 +1005,8 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
         W := by
       rw [hW_def]
       exact Combinatorics.boundedFactorGridWindow_mono b hb (le_refl _) (by omega)
-    have hcnt_nn : (0 : ℝ) ≤ Combinatorics.windowPairCellCount (u + 1) (w + 3) :=
-      Combinatorics.windowPairCellCount_nonneg _ _
+    have hcnt_nn : (0 : ℝ) ≤ Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) :=
+      Combinatorics.antidiagonalTuplePairCount_nonneg _ _
     calc (((u + 1 : ℕ) : ℝ) * CP u) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
           ((fr * (fr * CR w)) * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
@@ -1023,19 +1014,19 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
             (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
               Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
       _ ≤ ((((u + 1 : ℕ) : ℝ) * CP u) * (fr * (fr * CR w))) *
-            (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+            (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
               Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1 + (w + 3) - 1)) := by
           refine mul_le_mul_of_nonneg_left hpair ?_
           exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hCP_nn u))
             (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCR_nn w)))
       _ ≤ ((((u + 1 : ℕ) : ℝ) * CP u) * (fr * (fr * CR w))) *
-            (Combinatorics.windowPairCellCount (u + 1) (w + 3) * W) := by
+            (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) * W) := by
           refine mul_le_mul_of_nonneg_left ?_
             (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hCP_nn u))
               (mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCR_nn w))))
           exact mul_le_mul_of_nonneg_left hmono hcnt_nn
       _ = ((((u + 1 : ℕ) : ℝ) * CP u) * ((fr * (fr * CR w)) *
-            Combinatorics.windowPairCellCount (u + 1) (w + 3))) * W := by ring
+            Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3))) * W := by ring
   refine le_trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum hcell)
     (diagonalGridGrowthFactor_nonneg (E := E) i)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]

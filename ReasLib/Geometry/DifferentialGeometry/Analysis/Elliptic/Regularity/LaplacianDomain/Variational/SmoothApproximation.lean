@@ -17,7 +17,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -458,8 +457,8 @@ private lemma integrable_density_pull_mul_test
   · rw [MeasureTheory.integrable_indicator_iff h_chartTarget_meas]
     rfl
 
-private theorem smooth_variational_identity
-    {g : SmoothRiemannianMetric I M} (α : M) (v : SmoothScalar g)
+theorem laplacianDomain_variational_identity_smooth_case
+    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -657,29 +656,6 @@ private lemma tendsto_inner_integral
     Filter.Tendsto.prodMk_nhds tendsto_const_nhds h_g_tendsto
   have h_comp := h_pair_tendsto.comp h_input_tendsto
   exact h_comp.congr' (Filter.Eventually.of_forall fun _ ↦ rfl)
-
-theorem laplacianDomain_variational_identity_smooth_case
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        weightedInvGramOnEuclid (I := I) g α i j y *
-          chartPushedPartial (I := I) (M := M) g α i v y *
-          (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y *
-        chartPushed (I := I) (M := M) (chartAtlasPOU I M) α v.toFun y * ψ y
-      ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y *
-        ((pouScalar (I := I) (M := M) α v).oneSubLapClassical.toFun)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-        ψ y
-      ∂(volume : Measure EuclN) :=
-  smooth_variational_identity (I := I) (M := M) α v hψ hψ_cs hψ_support
 
 end LaplacianDomainVariationalLimit
 end Laplacian

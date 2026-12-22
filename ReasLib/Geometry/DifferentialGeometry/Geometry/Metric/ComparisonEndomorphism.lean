@@ -132,6 +132,18 @@ lemma inner_sharp_mixed (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   rw [g₀.symm x _ v, ← inner_metricComparisonEndomorphism g₀ g₁,
     g₁.symm, inverseMetricSharpFib_inner, cotangentToDualLinear_apply]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
+    [T2Space M] [SigmaCompactSpace M] in
+lemma _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.cotangentToDual_eq_inner_sharp
+    (g₀ : SmoothRiemannianMetric I M) (x : M)
+    (om : Tensor0SSpace 1 I x) (ww : TangentSpace I x) :
+    cotangentToDual (I := I) (x := x) om ww =
+      g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) := by
+  rw [g₀.symm x ww (inverseMetricSharpFib (I := I) g₀ x om)]
+  rw [inner_sharp_mixed g₀ g₀ x om ww]
+  rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x ww = ww from by
+    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
+
 def metricComparisonDifferenceEndomorphism (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   metricComparisonEndomorphism g₀ g₁ x - ContinuousLinearMap.id ℝ (TangentSpace I x)

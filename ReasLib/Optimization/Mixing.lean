@@ -111,7 +111,7 @@ open scoped BigOperators MixingNotation
 variable {n : ℕ}
 
 /-- The expected-cost objective on a mixing-set point, with purchase coefficients `c * p` and production coefficient `h`. -/
-@[expose] def makeOrBuyObjective
+def makeOrBuyObjective
     (h c : ℝ) (p : Fin n → ℝ) : MixedRealPoint n 1 → ℝ :=
   mixed_linear_objective (fun i ↦ c * p i) (fun _ ↦ h)
 
@@ -132,7 +132,7 @@ theorem makeOrBuyObjective_def
   simp [add_comm]
 
 /-- The set of attainable make-or-buy objective values on the mixing set `MIX[b]`. -/
-@[expose] def makeOrBuyObjectiveValues
+def makeOrBuyObjectiveValues
     (h c : ℝ) (b p : Fin n → ℝ) : Set ℝ :=
   makeOrBuyObjective h c p '' MIX[b]
 

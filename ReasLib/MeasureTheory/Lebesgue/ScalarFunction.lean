@@ -363,8 +363,7 @@ private lemma IsLebesgueMeasurableFunction.reverse_coordinates_zero_iff_true_imp
         MeasureTheory.NullMeasurableSet Ω
           (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) := by
   constructor
-  · intro h
-    intro hTrue
+  · intro h hTrue
     have hcoord :
         ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j) :=
       (IsLebesgueMeasurableFunction.coordinates_zero_iff_true
@@ -372,8 +371,7 @@ private lemma IsLebesgueMeasurableFunction.reverse_coordinates_zero_iff_true_imp
     have hf : IsLebesgueMeasurableFunction n 0 Ω f := h hcoord
     exact (IsLebesgueMeasurableFunction.iff_nullMeasurableSet_zero
       (n := n) (Ω := Ω) (f := f)).1 hf
-  · intro h
-    intro hcoord
+  · intro h hcoord
     have hTrue : True :=
       (IsLebesgueMeasurableFunction.coordinates_zero_iff_true
         (n := n) (Ω := Ω) (f := f)).1 hcoord
@@ -480,24 +478,6 @@ private lemma IsLebesgueMeasurableFunction.reverse_coordinates_zero_iff_false
   · intro hFalse
     exact False.elim hFalse
 
-/-- In codimension `0`, a reverse coordinate implication
-combined with the vacuous coordinate hypothesis contradicts non-null-measurability
-of `Ω`. -/
-private lemma IsLebesgueMeasurableFunction.false_of_reverse_coordinates_zero
-    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
-    {f : Ω → EuclideanSpace ℝ (Fin 0)}
-    (hΩ :
-      ¬ MeasureTheory.NullMeasurableSet Ω
-          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))
-    (hcoord :
-      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))
-    (hReverse :
-      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →
-        IsLebesgueMeasurableFunction n 0 Ω f) :
-    False := by
-  have hMeas : IsLebesgueMeasurableFunction n 0 Ω f := hReverse hcoord
-  exact hΩ hMeas.1
-
 /-- In codimension `0`, the reverse coordinate implication
 is equivalent to domain null measurability. -/
 lemma IsLebesgueMeasurableFunction.reverse_coordinates_zero_iff
@@ -594,8 +574,7 @@ lemma IsLebesgueMeasurableFunction.not_coordinates_iff_zero_iff
       ¬ MeasureTheory.NullMeasurableSet Ω
         (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) := by
   constructor
-  · intro hNotIff
-    intro hΩ
+  · intro hNotIff hΩ
     apply hNotIff
     exact (IsLebesgueMeasurableFunction.coordinates_iff_zero_iff_nullMeasurableSet
       (n := n) (Ω := Ω) (f := f)).2 hΩ
@@ -745,8 +724,7 @@ private lemma IsLebesgueMeasurableFunction.zero_iff_coordinates_imp_nullMeasurab
         MeasureTheory.NullMeasurableSet Ω
           (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) := by
   constructor
-  · intro hf
-    intro _hcoord
+  · intro hf _hcoord
     exact hf.1
   · intro hNullFromCoord
     have hΩ :
@@ -771,8 +749,7 @@ private lemma IsLebesgueMeasurableFunction.coordinates_imp_nullMeasurableSet_zer
   · intro hReverseSubgoal
     exact hReverseSubgoal
       (IsLebesgueMeasurableFunction.coordinates_zero (n := n) (Ω := Ω) (f := f))
-  · intro hΩ
-    intro _hcoord
+  · intro hΩ _hcoord
     exact hΩ
 
 /-- For a map into `ℝ^0`, the implication from coordinate measurability to domain

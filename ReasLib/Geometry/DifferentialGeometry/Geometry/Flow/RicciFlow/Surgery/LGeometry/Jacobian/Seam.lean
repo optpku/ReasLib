@@ -20,8 +20,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private mem_regularizedStage_Icc from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private LWindowChain.exists_contMDiff_eqOn from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -146,7 +144,7 @@ theorem exists_tendsto_seam_historyReducedJacobianAlong
     rw [hr'.2]
     have hrW := hKW hr'.1
     exact historyLCurve_eq_of_family Z₀ hlo hhi W hK hβc (hrep Z₀.1 hZ₀V) j hr'.1 hrW
-      (by linarith [hr.2, hv'.2, hδw]) (mem_regularizedStage_Icc W.nonneg ⟨hrW.1.le, hrW.2.le⟩ ht)
+      (by linarith [hr.2, hv'.2, hδw]) (Internal.mem_regularizedStage_Icc W.nonneg ⟨hrW.1.le, hrW.2.le⟩ ht)
   have hU : IsOpen {s : ℝ | T - s ^ 2 ∈ W.D.regular} := W.D.regular_isOpen.preimage (by fun_prop)
   have hLcont : ContinuousOn (lRegularizedLagrangian W.S T γ)
       {s : ℝ | T - s ^ 2 ∈ W.D.regular} := by

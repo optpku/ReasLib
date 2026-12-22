@@ -47,7 +47,8 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
   choose! F hF o h' Q q e' using fun {i} ↦ exists_theta_lift_heckePoly (hμ i) e rfl ⟨f,
     hf⟩ h.1 t.le_refl
   choose H σ s using
-    (sphericalCompat_of_odd (by grind) w hF ⟨@o ·, by peel h.2 using q this.1 this⟩ |>.symm)
+    (sphericalCompat_of_odd (by grind) w hF ⟨@o ·, h.2.mono fun _ hx p ↦
+      (hx p).imp fun _ hP ↦ q hP.1 hP⟩ |>.symm)
   let ρ i := twistByChar ((hμ i).toAlgebraic t t).avatar (σ i)
   have c i : Attached (P * R i) (ρ i) := (s i).imp (fun _ ↦ .of_coeHom_comp (.smul (by fun_prop) (by
     fun_prop))) (.imp (·.twist _) (.imp_right (· · · |>.mp <| N.mono fun y ⟨⟨_, p⟩, a⟩ ↦ by simp [R,

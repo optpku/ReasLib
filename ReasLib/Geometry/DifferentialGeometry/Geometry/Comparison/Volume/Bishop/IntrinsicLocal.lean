@@ -43,77 +43,6 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)]
-  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-private theorem linIndep_ortho
-    {ι : Type*} [DecidableEq ι]
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (v : ι → TangentSpace I p)
-    (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0) :
-    LinearIndependent Real v := by
-  classical
-  rw [linearIndependent_iff']
-  intro s c hc j hj
-  have hpair := congrArg (fun z : E => g.inner p z (v j)) hc
-  change g.inner p (∑ i ∈ s, c i • v i) (v j) =
-    g.inner p 0 (v j) at hpair
-  rw [map_sum, sum_apply, map_zero,
-    zero_apply] at hpair
-  have hsummand : ∀ i ∈ s,
-      g.inner p (c i • v i) (v j) =
-        c i * (if i = j then 1 else 0) := by
-    intro i _
-    rw [ContinuousLinearMap.map_smul, smul_apply,
-      smul_eq_mul, hON i j]
-  rw [Finset.sum_congr rfl hsummand] at hpair
-  rw [Finset.sum_eq_single_of_mem j hj] at hpair
-  · simpa only [ite_eq_left, mul_one] using hpair
-  · intro i _ hij
-    rw [ite_eq_right (by simpa using hij), mul_zero]
-
-omit [T2Space (TangentBundle I M)] in
-private theorem intrinsicJacobi_li_on
-    {ι : Type*}
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (u : TangentSpace I p) (v : ι → TangentSpace I p)
-    (hv : LinearIndependent Real v) {t : Real} (ht : t ≠ 0)
-    (hno : ¬ IsConjVec (I := I) g hEnorm p (t • (u : E))) :
-    LinearIndependent Real fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i) t := by
-  let L : E →L[Real] E :=
-    mfderiv 𝓘(Real, E) I
-      (fun z : E => expMapIntrinsic (I := I) g hEnorm p
-        (show TangentSpace I p from z))
-      (t • (u : E))
-  have hLinj : Function.Injective L := by
-    unfold IsConjVec at hno
-    exact Classical.not_not.mp hno
-  let a : Realˣ := Units.mk0 t ht
-  let as : ι → Realˣ := fun _ => a
-  have hscaled : LinearIndependent Real fun i => t • v i := by
-    have has : as • v = fun i => t • v i := by
-      funext i
-      rfl
-    rw [← has]
-    exact hv.units_smul as
-  have hmapped : LinearIndependent Real fun i => L (t • (v i : E)) :=
-    hscaled.map' L.toLinearMap (LinearMap.ker_eq_bot.mpr hLinj)
-  have hfield :
-      (fun i => intrinsicJacobi (I := I) g hEnorm p u (v i) t) =
-        fun i => L (t • (v i : E)) := by
-    funext i
-    unfold intrinsicJacobi
-    dsimp only [L]
-    apply eq_of_heq
-    exact heq_of_eq
-      (intrinsic_jacobi_at (I := I) g hEnorm p (u : E) (v i : E) t)
-  rw [hfield]
-  exact hmapped
-
 theorem exists_intrMean_at_on
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -171,7 +100,7 @@ theorem exists_intrMean_at_on
       rw [g.symm p u (v i)]
       exact hperp' i
     have hv : LinearIndependent Real v :=
-      linIndep_ortho (I := I) g p v hON
+      SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g v hON
     refine ⟨v, hv, hperp, ?_⟩
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
     let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
@@ -230,7 +159,8 @@ theorem exists_intrMean_at_on
         LinearIndependent Real fun i => V i t := by
       intro t ht
       simpa only [γ, V] using
-        intrinsicJacobi_li_on (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+        Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
+          (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
     have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
         jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
       intro t ht i j

@@ -7,7 +7,11 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Bilinear
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Tensor.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
@@ -35,10 +39,6 @@ namespace AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.SmallProjectiveFun
 variable {S : Scheme.{u}} {X : AlgebraicSpace S} 
 
 def testObject (T : Over S) (g : ofOver T ⟶ X) : Over X := Over.mk g
-
-/-- The Yoneda inverse of an actual scheme-valued base point. -/
-def homOfPoint {T : Over S} (x : X.functorOfPoints.obj (op T)) : ofOver T ⟶ X :=
-  yonedaEquiv.symm x
 
 def overArrow {T U : Over S} (a : U ⟶ T) (g : ofOver T ⟶ X) :
     testObject U (ofOverMap a ≫ g) ⟶ testObject T g :=

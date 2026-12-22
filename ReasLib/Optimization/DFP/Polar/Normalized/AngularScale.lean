@@ -143,30 +143,6 @@ private theorem factoredHessianStep_transport
   simp only [← Matrix.mul_assoc, hTS, hST, Matrix.one_mul]
   rw [Matrix.add_mul, Matrix.smul_mul]
 
-private lemma scaledRotationCongruence
-    (S T R B : Matrix (Fin 2) (Fin 2) ℝ)
-    (hST : S * T = 1) (hTS : T * S = 1)
-    (hS : S.transpose = S) (hT : T.transpose = T) :
-    (S * R.transpose * T) * (S * B * S) *
-        (S * R.transpose * T).transpose =
-      S * (R.transpose * B * R) * S := by
-  -- Cancel the inverse scale separately on the two sides of the bracket.
-  have hleft : (S * R.transpose * T) * S = S * R.transpose := by
-    simp only [Matrix.mul_assoc, hTS, Matrix.mul_one]
-  have hright : S * (S * R.transpose * T).transpose = R * S := by
-    rw [Matrix.transpose_mul, Matrix.transpose_mul, hT,
-      Matrix.transpose_transpose, hS, ← Matrix.mul_assoc, hST,
-      Matrix.one_mul]
-  calc
-    (S * R.transpose * T) * (S * B * S) *
-        (S * R.transpose * T).transpose =
-        ((S * R.transpose * T) * S) * B *
-          (S * (S * R.transpose * T).transpose) := by
-      simp only [Matrix.mul_assoc]
-    _ = (S * R.transpose) * B * (R * S) := by rw [hleft, hright]
-    _ = S * (R.transpose * B * R) * S := by
-      simp only [Matrix.mul_assoc]
-
 /-- At positive angular scale, the canceled unit-angle stage gives the exact normalized
 raw update of a symmetric matrix. -/
 theorem coordinates_matrixStep (τ : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ) (ζ η : ℝ)
@@ -221,7 +197,7 @@ theorem coordinates_matrixStep (τ : ℝ) (Z : Matrix (Fin 2) (Fin 2) ℝ) (ζ �
     simp only [S, T, Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.transpose_apply]
     fin_cases i <;> fin_cases j <;> simp <;> field_simp [hτ.ne']
   simp only [stage, one_mul, hmatrix, hv, hw, hrot, factoredHessianStep_transport
-    S T Z _ _ hST hTS hS hT, scaledRotationCongruence S T _ _ hST hTS hS hT]
+    S T Z _ _ hST hTS hS hT, Internal.scaledRotationCongruence S T _ _ hST hTS hS hT]
   have hraw : DFP.Polar.matrixStep Z τ ζ η =
       (DFP.Polar.rotationMatrix τ).transpose *
         DFP.InverseUpdate.factoredHessianStep Z (DFP.Polar.stepVOf Z)
@@ -317,7 +293,7 @@ private theorem unitStageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [No
     Matrix.add_apply, Matrix.vecMulVec_apply, Matrix.one_apply, Matrix.of_apply,
     smul_eq_mul, RealSymmetric2.matrix_eq, Fin.isValue, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Fin.zero_ne_one, (by decide : (1 : Fin 2) ≠ 0),
-    if_true, if_false]
+    ite_true, ite_false]
   fun_prop (disch := exact hσ_ne)
 
 /-- The canceled unit-angle stage is jointly analytic in scale, state, and both multipliers

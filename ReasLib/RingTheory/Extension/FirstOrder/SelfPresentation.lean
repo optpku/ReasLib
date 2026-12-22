@@ -671,12 +671,19 @@ private lemma factored_lift_unique
   change φInf₁ = φInf₂
   exact hφInf
 
-private theorem existsUniversal_of_selfPresentation
+end Algebra.Extension.FirstOrder.SelfPresentation
+
+namespace Algebra.Extension.FirstOrder
+
+open SelfPresentation in
+/-- Every formally unramified algebra admits a universal first-order
+thickening.  The self-presentation used to construct it is hidden from the
+consumer-facing statement. -/
+@[stacks 04EB "existence of a universal first-order thickening"]
+theorem existsUniversal
     (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
     [Algebra.FormallyUnramified R S] :
-    ∃ P : Extension.{max u v} R S, FirstOrder.IsUniversal.{z} P := by
-  -- Route correction: first stabilize the Stacks construction of the quotient extension cut out by
-  -- a section of the cotangent complex; the remaining blocker is the owner-form lifting argument.
+    ∃ P : Extension.{max u v} R S, IsUniversal.{z} P := by
   obtain ⟨l, hl⟩ := cotangentComplex_has_section (R := R) (S := S)
   let P : Extension.{max u v} R S := SectionQuotient.extension ((Generators.self R S).toExtension) l
   have hsq : P.ker ^ 2 = ⊥ := by
@@ -728,19 +735,5 @@ private theorem existsUniversal_of_selfPresentation
   intro g' hg'
   exact (factored_lift_unique
     (R := R) (S := S) (A := A) I f l hl hI g g' hg hg').symm
-
-end Algebra.Extension.FirstOrder.SelfPresentation
-
-namespace Algebra.Extension.FirstOrder
-
-/-- Every formally unramified algebra admits a universal first-order
-thickening.  The self-presentation used to construct it is hidden from the
-consumer-facing statement. -/
-@[stacks 04EB "existence of a universal first-order thickening"]
-theorem existsUniversal
-    (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
-    [Algebra.FormallyUnramified R S] :
-    ∃ P : Extension.{max u v} R S, IsUniversal.{z} P :=
-  SelfPresentation.existsUniversal_of_selfPresentation R S
 
 end Algebra.Extension.FirstOrder

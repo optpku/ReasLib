@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Chart
@@ -405,7 +406,7 @@ private lemma contDiff_chartSmoothExt_local
     (hf_support : tsupport f ⊆ (chartAt H α).source)
     (hf_compact : IsCompact (tsupport f)) :
     ContDiff ℝ ∞
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) := by
   classical
   rw [contDiff_iff_contDiffAt]
@@ -456,7 +457,7 @@ private lemma contDiff_chartSmoothExt_local
       exact (toEuclidean (E := E)).symm_apply_apply w
     have htarget_at_z : (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target := by
       rw [hsymm_eq]; exact hw_target
-    change DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+    change DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f z =
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm z))
     change (if (toEuclidean (E := E)).symm z ∈ (extChartAt I α).target then
@@ -494,33 +495,6 @@ private lemma contDiff_chartSmoothExt_local
     filter_upwards [hK_compl_open.mem_nhds hy_off_K] with z hz
     exact chartSmoothExt_eq_zero_off_image_tsupport_local
       (I := I) (M := M) α (f := f) hz
-
-private lemma contDiff_chartSmoothExt_pou_mul_local
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
-    ContDiff ℝ ∞
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
-        (I := I) (M := M) α
-        (fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) y * u y)) := by
-  classical
-  set f : M → ℝ := fun y : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-    : C^∞⟮I, M; ℝ⟯) y * u y with hf_def
-  have hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f :=
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.mul hu
-  have hf_support : tsupport f ⊆ (chartAt H α).source := by
-    have h1 : tsupport f ⊆ tsupport
-        ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) := by
-      have h_eq : f = (fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y • u y) := by funext y; rfl
-      rw [h_eq]
-      exact tsupport_smul_subset_left
-        (f := fun y : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) y) (g := u)
-    exact h1.trans
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
-  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport _).isCompact
-  exact contDiff_chartSmoothExt_local (I := I) (M := M) α hf_smooth hf_support hf_compact
 
 private lemma gNormGrad_pou_mul_le_sqrt_partial_sum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -699,7 +673,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
   have h_step1 := hCbridge_bound h_gNormGrad_meas h_gNormGrad_support
   refine h_step1.trans ?_
   have h_chartSmoothExt_smooth : ContDiff ℝ ∞
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) :=
     contDiff_chartSmoothExt_local (I := I) (M := M) α hf_smooth hf_support_chart hf_compact
   have h_pt_bound : ∀ y : EuclN_E,
@@ -707,7 +681,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         (gNormGrad (I := I) (M := M) g f) y ≤
         Real.sqrt M_g_α * Real.sqrt B *
           ‖fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f) y‖ := by
     intro y
     by_cases hy_in : y ∈
@@ -783,7 +757,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
                 ((toEuclidean (E := E)).symm y))^2) ≤
             Real.sqrt B *
               ‖fderiv ℝ
-                (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+                (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
                   (I := I) (M := M) α f) y‖ := by
           have h_sqrt_le := Real.sqrt_le_sqrt h_sq_le
           rw [Real.sqrt_mul hB_nn] at h_sqrt_le
@@ -802,12 +776,12 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
             ≤ Real.sqrt M_g_α *
               (Real.sqrt B *
                 ‖fderiv ℝ
-                  (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+                  (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
                     (I := I) (M := M) α f) y‖) :=
               mul_le_mul_of_nonneg_left h_sqrt_partial_le h_sqrt_M_nn
           _ = Real.sqrt M_g_α * Real.sqrt B *
               ‖fderiv ℝ
-                (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+                (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
                   (I := I) (M := M) α f) y‖ := by ring
       · have hz_off_f : z ∉ tsupport f := fun hin => hz_pou (hf_support hin)
         rw [gNormGrad_eq_zero_of_notMem_tsupport (I := I) (M := M) g hf_smooth hz_off_f]
@@ -825,7 +799,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E => Real.sqrt M_g_α * Real.sqrt B *
           ‖fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -855,20 +829,20 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
   have h_csqrt_nn : 0 ≤ Csqrt := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have h_eq_fun : (fun y : EuclN_E => Real.sqrt M_g_α * Real.sqrt B *
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y‖) =
       (fun y : EuclN_E => Csqrt *
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y‖) := by
     funext y
     show Real.sqrt M_g_α * Real.sqrt B *
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y‖ =
       Csqrt *
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y‖
     rw [show Csqrt = Real.sqrt M_g_α * Real.sqrt B from rfl]
   rw [h_eq_fun] at h_eLpNorm_le
@@ -876,7 +850,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E => Csqrt *
           ‖fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -885,7 +859,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       eLpNorm
         (fun y : EuclN_E =>
           ‖fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f) y‖) p
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -897,7 +871,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       (c := Csqrt)
       (f := fun y : EuclN_E =>
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f) y‖)
     exact h
   rw [h_eLp_const] at h_eLpNorm_le
@@ -905,7 +879,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) (α := α)
   have h_support_smooth_ext : tsupport
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) ⊆
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α := by
@@ -921,7 +895,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         hf_compact.image_of_continuousOn h_cont
       exact h1.image (toEuclidean (E := E)).continuous
     have h_sub_image : tsupport
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) ⊆
         (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) := by
       apply closure_minimal _ hK_compact.isClosed
@@ -938,7 +912,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       exact hf_support_chart hx
     exact ⟨extChartAt I α x, (extChartAt I α).map_source hxsource, rfl⟩
   have h_compact_smooth_ext : HasCompactSupport
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) := by
     have hK_compact : IsCompact ((toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) := by
@@ -952,7 +926,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
         hf_compact.image_of_continuousOn h_cont
       exact h1.image (toEuclidean (E := E)).continuous
     have h_sub_image : tsupport
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) ⊆
         (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) := by
       apply closure_minimal _ hK_compact.isClosed
@@ -1529,86 +1503,7 @@ private lemma gNormGrad_le_gNormG_aeEq_smooth_of_HasWeakRiemannianGradLp
         rw [this]; rfl
       rw [this]
     · exact (g.pos x v hv0).le
-  have hquad : ∀ t : ℝ, 0 ≤ t * t * (g.inner x v v) + 2 * t * (g.inner x v w) +
-      (g.inner x w w) := by
-    intro t
-    have hpos : 0 ≤ g.inner x (t • v + w) (t • v + w) := by
-      rcases eq_or_ne (t • v + w) 0 with hz | hnz
-      · rw [hz]
-        have : g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x) = 0 := by
-          have := (g.inner x).map_zero
-          rw [this]; rfl
-        rw [this]
-      · exact (g.pos x _ hnz).le
-    have h_expand :
-        g.inner x (t • v + w) (t • v + w) =
-          t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-      have h1 : g.inner x (t • v + w) (t • v + w) =
-          g.inner x (t • v) (t • v + w) + g.inner x w (t • v + w) := by
-        have h := (g.inner x).map_add (t • v) w
-        have h_eq : (g.inner x ((t • v) + w)) = (g.inner x (t • v)) + g.inner x w := by
-          exact h
-        rw [show g.inner x (t • v + w) (t • v + w) =
-          ((g.inner x ((t • v) + w)) (t • v + w)) from rfl, h_eq]
-        rfl
-      have h2 : g.inner x (t • v) (t • v + w) =
-          g.inner x (t • v) (t • v) + g.inner x (t • v) w :=
-        (g.inner x (t • v)).map_add (t • v) w
-      have h3 : g.inner x w (t • v + w) =
-          g.inner x w (t • v) + g.inner x w w :=
-        (g.inner x w).map_add (t • v) w
-      have h_smul_l : g.inner x (t • v) (t • v) = t * g.inner x v (t • v) := by
-        have h := (g.inner x).map_smul t v
-        rw [show g.inner x (t • v) (t • v) = (g.inner x (t • v)) (t • v) from rfl,
-          show (g.inner x (t • v)) = t • g.inner x v from h]
-        simp [smul_eq_mul]
-      have h_smul_r : g.inner x v (t • v) = t * g.inner x v v := by
-        have h := (g.inner x v).map_smul t v
-        rw [h]; simp [smul_eq_mul]
-      have h_smul_lw : g.inner x (t • v) w = t * g.inner x v w := by
-        have h := (g.inner x).map_smul t v
-        rw [show g.inner x (t • v) w = (g.inner x (t • v)) w from rfl,
-          show (g.inner x (t • v)) = t • g.inner x v from h]
-        simp [smul_eq_mul]
-      have h_smul_wlv : g.inner x w (t • v) = t * g.inner x w v := by
-        have h := (g.inner x w).map_smul t v
-        rw [h]; simp [smul_eq_mul]
-      have h_symm : g.inner x w v = g.inner x v w := g.symm x w v
-      rw [h1, h2, h3, h_smul_l, h_smul_r, h_smul_lw, h_smul_wlv, h_symm]
-      ring
-    rw [h_expand] at hpos
-    exact hpos
-  have hCS_sq : (g.inner x v w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
-    rcases lt_or_eq_of_le h_vv_nn with h_vv_pos | h_vv_zero
-    · have h_vv_ne : g.inner x v v ≠ 0 := ne_of_gt h_vv_pos
-      have h := hquad (-(g.inner x v w) / g.inner x v v)
-      have hsimp : -(g.inner x v w) / g.inner x v v *
-          (-(g.inner x v w) / g.inner x v v) * g.inner x v v +
-          2 * (-(g.inner x v w) / g.inner x v v) * g.inner x v w +
-          g.inner x w w =
-          g.inner x w w - (g.inner x v w) ^ 2 / g.inner x v v := by
-        field_simp; ring
-      rw [hsimp] at h
-      have hcsa : (g.inner x v w) ^ 2 / g.inner x v v ≤ g.inner x w w := by linarith
-      have h1 : (g.inner x v w) ^ 2 = g.inner x v v * ((g.inner x v w) ^ 2 / g.inner x v v) :=
-        by field_simp
-      rw [h1]
-      exact mul_le_mul_of_nonneg_left hcsa h_vv_nn
-    · have h_vv_eq : g.inner x v v = 0 := h_vv_zero.symm
-      have hv_zero : v = 0 := by
-        by_contra hne
-        have hpos : 0 < g.inner x v v := g.pos x v hne
-        rw [h_vv_eq] at hpos
-        exact lt_irrefl 0 hpos
-      have h_vw_zero : g.inner x v w = 0 := by
-        rw [hv_zero]
-        have : g.inner x (0 : TangentSpace I x) w = 0 := by
-          have h := (g.inner x).map_zero
-          rw [show g.inner x (0 : TangentSpace I x) w = (g.inner x 0) w from rfl, h]
-          rfl
-        exact this
-      rw [h_vw_zero, h_vv_eq]
-      simp
+  have hCS_sq := SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g x v w
   have hkey : (g.inner x w w) ^ 2 ≤ g.inner x v v * g.inner x w w := by
     rw [← h_inner_eq] at hCS_sq ⊢
     exact hCS_sq

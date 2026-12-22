@@ -648,9 +648,7 @@ private lemma differenceKernel_reachesZeroFromNat :
             (κ ^ (n + 2)) (n + 2 : ℤ) ({0} : Set ℤ) := by
         change (((κ ^ n * κ) * κ) (n + 2 : ℤ)) ({0} : Set ℤ) =
           (κ ^ (n + 2)) (n + 2 : ℤ) ({0} : Set ℤ)
-        simpa [pow_succ] using
-          congrArg (fun ξ : Kernel ℤ ℤ ↦ ξ (n + 2 : ℤ) ({0} : Set ℤ))
-            (mul_assoc (κ ^ n) κ κ)
+        simp [pow_succ]
       have hgoal : 0 < (κ ^ (n + 2)) (n + 2 : ℤ) ({0} : Set ℤ) := by
         rw [← happ]
         exact hcomp
@@ -690,9 +688,7 @@ private lemma differenceKernel_reachesZeroFromNegNat :
             (κ ^ (n + 2)) (-((n + 2 : ℕ) : ℤ)) ({0} : Set ℤ) := by
         change (((κ ^ n * κ) * κ) (-((n + 2 : ℕ) : ℤ))) ({0} : Set ℤ) =
           (κ ^ (n + 2)) (-((n + 2 : ℕ) : ℤ)) ({0} : Set ℤ)
-        simpa [pow_succ] using
-          congrArg (fun ξ : Kernel ℤ ℤ ↦ ξ (-((n + 2 : ℕ) : ℤ)) ({0} : Set ℤ))
-            (mul_assoc (κ ^ n) κ κ)
+        simp [pow_succ]
       have hgoal :
           0 < (κ ^ (n + 2)) (-((n + 2 : ℕ) : ℤ)) ({0} : Set ℤ) := by
         rw [← happ]

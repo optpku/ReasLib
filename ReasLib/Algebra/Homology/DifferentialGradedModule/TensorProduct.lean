@@ -18,6 +18,7 @@ public import ReasLib.Algebra.Category.ModuleCat.TensorProduct
 public import ReasLib.Algebra.Homology.DifferentialGradedAlgebra
 public import ReasLib.Algebra.Category.ModuleCat.Transport
 public import ReasLib.Algebra.Category.DifferentialGraded
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Relative tensor products of differential graded modules
@@ -58,24 +59,12 @@ private theorem apply_cast {I : Type*} {F : I → Type v} {G : I → Type w}
   subst j
   rfl
 
-/-- The ground-ring tensor product of two homogeneous module terms. -/
-@[stacks 09LL "ground-ring tensor of homogeneous DG module terms"]
-abbrev baseTensor (M : ModuleCat.{v} R) (N : ModuleCat.{w} R) :
-    ModuleCat.{max v w} R :=
-  ModuleCat.TensorProduct.obj R M N
+add_to_stacks 09LL "ground-ring tensor of homogeneous DG module terms" ModuleCat.TensorProduct.obj
 
 /-- Reindex the left-action term of a homogeneous balancing relation. -/
 theorem balanceRightDegree (p i q n : ℤ) (h : (p + i) + q = n) :
     p + (i + q) = n := by
   simpa only [add_assoc] using h
-
-/-- Reindex the first summand in the differential of a pure tensor. -/
-theorem differentialLeftDegree (p q : ℤ) : (p + 1) + q = (p + q) + 1 :=
-  _root_.DifferentialGradedCategory.d_comp_right_index p q
-
-/-- Reindex the second summand in the differential of a pure tensor. -/
-theorem differentialRightDegree (p q : ℤ) : p + (q + 1) = (p + q) + 1 :=
-  _root_.DifferentialGradedCategory.d_comp_left_index p q
 
 /-- Reindex the first Leibniz summand for a degree-`k` pairing. -/
 theorem gradedDifferentialLeftDegree (p q k : ℤ) :

@@ -135,10 +135,3 @@ theorem sum_one_zeroSet_eq_eulerChar_of_subsingleton_model [CompactSpace M]
   exact_mod_cast hc
 
 end DifferentialGeometry.VectorField
-
-namespace DifferentialGeometry.Geometry
-
-alias discrete_topology_of_finrank_eq_zero := DifferentialGeometry.discrete_topology_of_finrank_eq_zero
-alias subsingleton_of_preconnected_of_finrank_eq_zero := DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero
-
-end DifferentialGeometry.Geometry

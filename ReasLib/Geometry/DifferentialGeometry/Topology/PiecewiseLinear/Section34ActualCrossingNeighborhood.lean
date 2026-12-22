@@ -42,8 +42,8 @@ theorem exists_section34_actual_crossing_neighborhood_in_model
     {O : Set M₂} (hO : IsOpen O) (hJO : Pg e i ⊆ O) :
     ∃ (C : Set (EuclideanSpace ℝ (Fin 3)))
       (f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)),
-      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
+      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f Set.symmetricUnitSquare C ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
       u '' (f '' section34MarkedAxis) = Pg e i ∧
       u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧
@@ -190,8 +190,8 @@ theorem exists_section34_actual_crossing_neighborhood
     ∃ (P C : Set (EuclideanSpace ℝ (Fin 3))) (u : EuclideanSpace ℝ (Fin 3) → M₂)
       (f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)),
       IsPLBall 3 P ∧ IsPLHomeomorphInto 3 u P ∧ u '' P = G (ends e).1 '' Cc (ends e).1 ∧
-      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
+      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f Set.symmetricUnitSquare C ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
       u '' (f '' section34MarkedAxis) = Pg e i ∧
       u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧

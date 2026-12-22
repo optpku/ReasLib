@@ -17,7 +17,7 @@ namespace EffectiveProfile.Formula
 
 def readReal (c : Program) (n : ℕ) : Part ℚ :=
   (c.eval n).bind (fun k => Part.ofOption (Encodable.decode k))
-def readPoint (c : Program) (n : ℕ) : Part RationalPoint :=
+def readPoint (c : Program) (n : ℕ) : Part RationalSpaceTimeTuple :=
   (c.eval n).bind (fun k => Part.ofOption (Encodable.decode k))
 
 lemma readReal_mem {c : Program} {x : ℝ} (hc : NamesReal c x) (n : ℕ) :
@@ -25,14 +25,14 @@ lemma readReal_mem {c : Program} {x : ℝ} (hc : NamesReal c x) (n : ℕ) :
   obtain ⟨q, hq, he⟩ := hc n
   exact ⟨q, Part.mem_bind_iff.mpr ⟨Encodable.encode q, hq, by simp⟩, he⟩
 lemma readPoint_mem {c : Program} {t : ℝ} {x : Space} (hc : NamesPoint c t x) (n : ℕ) :
-    ∃ q : RationalPoint, q ∈ readPoint c n ∧ |(q.1 : ℝ) - t| ≤ accuracy n ∧
-      ‖rationalVector q.2 - x‖ ≤ accuracy n := by
+    ∃ q : RationalSpaceTimeTuple, q ∈ readPoint c n ∧ |(q.1 : ℝ) - t| ≤ accuracy n ∧
+      ‖RationalTriple.toEuclidean q.2 - x‖ ≤ accuracy n := by
   obtain ⟨q, hq, he⟩ := hc n
   exact ⟨q, Part.mem_bind_iff.mpr ⟨Encodable.encode q, hq, by simp⟩, he⟩
 
 lemma readPoint_spec {c : Program} {t : ℝ} {x : Space} (hc : NamesPoint c t x)
-    {n : ℕ} {q : RationalPoint} (hq : q ∈ readPoint c n) :
-    |(q.1 : ℝ) - t| ≤ accuracy n ∧ ‖rationalVector q.2 - x‖ ≤ accuracy n := by
+    {n : ℕ} {q : RationalSpaceTimeTuple} (hq : q ∈ readPoint c n) :
+    |(q.1 : ℝ) - t| ≤ accuracy n ∧ ‖RationalTriple.toEuclidean q.2 - x‖ ≤ accuracy n := by
   obtain ⟨q', hq', he⟩ := readPoint_mem hc n
   exact Part.mem_unique hq hq' ▸ he
 
@@ -51,19 +51,19 @@ lemma coordinateName_spec {visc input : Program} {ν t : ℝ} {x : Space}
   · exact Part.mem_bind_iff.mpr ⟨v, hv, Part.mem_bind_iff.mpr ⟨q, hq, Part.mem_some _⟩⟩
   · apply (pi_norm_le_iff_of_nonneg (by unfold accuracy; positivity : 0 ≤ accuracy n)).mpr
     intro i
-    have hx' (j : Fin 3) : |rationalVector q.2 j - x j| ≤ accuracy n :=
-      (PiLp.norm_apply_le (rationalVector q.2 - x) j).trans hex
+    have hx' (j : Fin 3) : |RationalTriple.toEuclidean q.2 j - x j| ≤ accuracy n :=
+      (PiLp.norm_apply_le (RationalTriple.toEuclidean q.2 - x) j).trans hex
     fin_cases i
     · simpa [pack, Real.norm_eq_abs] using het
-    · simpa [pack, Real.norm_eq_abs, rationalVector, vec] using hx' 0
-    · simpa [pack, Real.norm_eq_abs, rationalVector, vec] using hx' 1
-    · simpa [pack, Real.norm_eq_abs, rationalVector, vec] using hx' 2
+    · simpa [pack, Real.norm_eq_abs, RationalTriple.toEuclidean] using hx' 0
+    · simpa [pack, Real.norm_eq_abs, RationalTriple.toEuclidean] using hx' 1
+    · simpa [pack, Real.norm_eq_abs, RationalTriple.toEuclidean] using hx' 2
     · simpa [pack, Real.norm_eq_abs] using hev
 
-def timeWindow (q : RationalPoint) : ℕ := ⌈q.1⌉₊ + 2
+def timeWindow (q : RationalSpaceTimeTuple) : ℕ := ⌈q.1⌉₊ + 2
 
 lemma timeWindow_spec {c : Program} {t : ℝ} {x : Space} (hc : NamesPoint c t x)
-    {q : RationalPoint} (hq : q ∈ readPoint c 0) : t < (timeWindow q : ℝ) + 1 := by
+    {q : RationalSpaceTimeTuple} (hq : q ∈ readPoint c 0) : t < (timeWindow q : ℝ) + 1 := by
   have he := (readPoint_spec hc hq).1
   have hr : (q.1 : ℝ) ≤ (⌈q.1⌉₊ : ℕ) := by exact_mod_cast (Nat.le_ceil q.1)
   have ht := (abs_le.mp he).1
@@ -72,7 +72,7 @@ lemma timeWindow_spec {c : Program} {t : ℝ} {x : Space} (hc : NamesPoint c t x
   linarith
 
 def evaluateForce (M : Machine) (w : M.Input) (visc input : Program)
-    (l : ℕ) (α : MultiIndex) (ε : ℚ) : Part RationalVector := do
+    (l : ℕ) (α : MultiIndex) (ε : ℚ) : Part RationalTriple := do
   let q ← readPoint input 0
   let a := fun i => (forceFormula M w (timeWindow q) i).mixed l α
   let name := coordinateName visc input
@@ -84,8 +84,8 @@ def evaluateForce (M : Machine) (w : M.Input) (visc input : Program)
 lemma evaluateForce_spec (M : Machine) (w : M.Input) {visc input : Program}
     {ν t : ℝ} {x : Space} (hν : NamesReal visc ν) (hp : NamesPoint input t x)
     (ht : 0 ≤ t) (l : ℕ) (α : MultiIndex) (ε : ℚ) (hε : 0 < ε)
-    {r : RationalVector} (hr : r ∈ evaluateForce M w visc input l α ε) :
-    ‖rationalVector r - mixedD l α (addressedForce ν M w) t x‖ ≤ (ε : ℝ) := by
+    {r : RationalTriple} (hr : r ∈ evaluateForce M w visc input l α ε) :
+    ‖RationalTriple.toEuclidean r - mixedD l α (addressedForce ν M w) t x‖ ≤ (ε : ℝ) := by
   obtain ⟨q, hq, hrest⟩ := Part.mem_bind_iff.mp hr
   obtain ⟨b₀, h₀, hrest⟩ := Part.mem_bind_iff.mp hrest
   obtain ⟨b₁, h₁, hrest⟩ := Part.mem_bind_iff.mp hrest
@@ -100,7 +100,7 @@ lemma evaluateForce_spec (M : Machine) (w : M.Input) {visc input : Program}
     obtain ⟨hb, he⟩ := (a i).evalName_spec hn _ hε' hb
     exact hb.abs_center_sub.trans (by exact_mod_cast he)
   rw [mixed_forceFormula_correct M w (timeWindow q) l α ν t ht (timeWindow_spec hp hq)]
-  have hcoord (i : Fin 3) : |(rationalVector (b₀.center, b₁.center, b₂.center) -
+  have hcoord (i : Fin 3) : |(RationalTriple.toEuclidean (b₀.center, b₁.center, b₂.center) -
       vectorField a ν t x) i| ≤ (ε : ℝ) / 3 := by
     fin_cases i
     · exact spec 0 b₀ h₀

@@ -1542,21 +1542,21 @@ theorem dotProduct_valueSet_eq_signedSimplex {m : ℕ} (t : Fin (Nat.succ m) →
 /-- Joining the positive and negative simplices gives the octahedron. -/
 lemma convexHull_neg_stdSimplex_union_eq_octahedron {r : ℕ} (hr : 0 < r) :
     convexHull ℝ
-        (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
-          stdSimplex ℝ (Fin r)) =
+        (((fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r)) ∪
+          standardSimplex ℝ (Fin r)) =
       octahedron r := by
   let V : Set (Fin r → ℝ) := Set.range (fun i : Fin r ↦ Pi.single i (1 : ℝ))
-  have hsimplex : convexHull ℝ V = stdSimplex ℝ (Fin r) := by
-    exact convexHull_rangle_single_eq_stdSimplex ℝ (Fin r)
+  have hsimplex : convexHull ℝ V = standardSimplex ℝ (Fin r) := by
+    exact convexHull_range_single_eq_standardSimplex ℝ (Fin r)
   have hneg :
       convexHull ℝ ((fun z : Fin r → ℝ ↦ -z) '' V) =
-        (fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r) := by
+        (fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r) := by
     -- Transport the simplex hull through negation once, before joining the two sides.
     simpa only [← Set.image_neg_eq_neg, hsimplex] using (convexHull_neg (𝕜 := ℝ) V)
   calc
     convexHull ℝ
-          (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
-            stdSimplex ℝ (Fin r)) =
+          (((fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r)) ∪
+            standardSimplex ℝ (Fin r)) =
         convexHull ℝ
           (convexHull ℝ ((fun z : Fin r → ℝ ↦ -z) '' V) ∪ convexHull ℝ V) := by
             rw [hneg, hsimplex]

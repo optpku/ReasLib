@@ -25,12 +25,10 @@ theorem mem_openUnitPlane {x : Plane} :
 theorem openUnitPlane_open : IsOpen openUnitPlane :=
   isOpen_set_pi finite_univ (fun _ _ => isOpen_Ioo)
 
-theorem threeAtLeastTwo : Nat.AtLeastTwo 3 := ⟨Nat.le_succ 2⟩
-
 def injectionSupport : Set Plane :=
   letI := ShearFlows.sixteenAtLeastTwo
   letI := ShearFlows.fiveAtLeastTwo
-  letI := threeAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
   Icc (fun _ => (3 / 16 : ℝ)) (fun _ => (5 / 16 : ℝ))
 
 theorem injectionSupport_inside : injectionSupport ⊆ openUnitPlane := by

@@ -38,11 +38,9 @@ namespace FromFunctor
 
 variable (F : C ⥤ Grpd.{w, w})
 
-set_option backward.privateInPublic true in
 @[expose] private def arrowCarrier (T : C) : Type w :=
   Σ x : F.obj T, Σ y : F.obj T, (x ⟶ y)
 
-set_option backward.privateInPublic true in
 @[expose] private def arrowMap {T T' : C} (transition : T ⟶ T') :
     arrowCarrier F T → arrowCarrier F T' :=
   fun arrow ↦ ⟨(F.map transition).obj arrow.1, (F.map transition).obj arrow.2.1,

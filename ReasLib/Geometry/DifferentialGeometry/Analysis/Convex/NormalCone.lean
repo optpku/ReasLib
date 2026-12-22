@@ -59,11 +59,6 @@ theorem eq_of_sub_mem_normalCone {C : Set E} {z p q : E}
     (hp : z - p ∈ normalCone C p) (hq : z - q ∈ normalCone C q) : p = q :=
   InnerProductSpace.eq_of_projection_inequalities (hp.2 q hq.1) (hq.2 p hp.1)
 
-theorem existsUnique_norm_sub_eq_infDist {C : Set E}
-    (hne : C.Nonempty) (hcomplete : IsComplete C) (hconvex : Convex ℝ C) (z : E) :
-    ∃! p, p ∈ C ∧ ‖z - p‖ = Metric.infDist z C :=
-  InnerProductSpace.existsUnique_nearestPoint hne hcomplete hconvex z
-
 theorem inner_sub_le_infDist_of_mem_normalCone {C : Set E} {p ν : E}
     (hν : ν ∈ normalCone C p) (hνnorm : ‖ν‖ ≤ 1) (y : E) :
     inner ℝ ν (y - p) ≤ Metric.infDist y C := by
@@ -82,7 +77,7 @@ theorem exists_unit_mem_normalCone_of_notMem {C : Set E}
     ∃ p ∈ C, ‖z - p‖ = Metric.infDist z C ∧
       ‖‖z - p‖⁻¹ • (z - p)‖ = 1 ∧ ‖z - p‖⁻¹ • (z - p) ∈ normalCone C p ∧
       ∀ y : E, inner ℝ (‖z - p‖⁻¹ • (z - p)) (y - p) ≤ Metric.infDist y C := by
-  obtain ⟨p, ⟨hp, hmin⟩, _⟩ := existsUnique_norm_sub_eq_infDist hne hcomplete hconvex z
+  obtain ⟨p, ⟨hp, hmin⟩, _⟩ := InnerProductSpace.existsUnique_nearestPoint hne hcomplete hconvex z
   have hne : z - p ≠ 0 := fun h => hz (sub_eq_zero.mp h ▸ hp)
   have hnorm : ‖‖z - p‖⁻¹ • (z - p)‖ = 1 := by
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),

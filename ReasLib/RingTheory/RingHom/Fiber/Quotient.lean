@@ -204,8 +204,8 @@ theorem maximalSourceScalarTower (M : Type w) [AddCommGroup M] [Module S M] :
   let J := m.map (algebraMap R S)
   let Abar := S ⧸ J
   let Q := M ⧸ (J • (⊤ : Submodule S M))
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   refine IsScalarTower.of_algebraMap_smul ?_
   intro s x
   refine Submodule.Quotient.induction_on (J • (⊤ : Submodule S M)) x ?_
@@ -236,9 +236,9 @@ theorem maximalQuotientScalarTower (M : Type w) [AddCommGroup M] [Module S M] :
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
   let e := maximalQuotientAlgEquiv (R := R) (S := S) m
-  letI : Algebra Abar (m.Fiber S) := maximalQuotientAlgebra (R := R) (S := S) m
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra Abar (m.Fiber S) := maximalQuotientAlgebra (R := R) (S := S) m
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   refine IsScalarTower.of_algebraMap_smul ?_
   intro a x
   change e.symm (e a) • x = a • x
@@ -261,13 +261,13 @@ theorem quotientScalarTower (M : Type w) [AddCommGroup M] [Module S M] :
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
   let e := maximalQuotientAlgEquiv (R := R) (S := S) m
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   have hmap : algebraMap Abar (m.Fiber S) = e.toRingEquiv.toRingHom := by
     apply Ideal.Quotient.ringHom_ext
     rw [quotientAlgebra_comp_quotientMap]
     ext s
-    simpa using (e.commutes s).symm
+    simp
   refine IsScalarTower.of_algebraMap_smul ?_
   intro a x
   change e.symm (algebraMap Abar (m.Fiber S) a) • x = a • x
@@ -319,8 +319,8 @@ theorem maximalTensorModuleEquiv_apply_tmul (M : Type w) [AddCommGroup M] [Modul
         (Submodule.Quotient.mk x : M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))) := by
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   let e := maximalTensorModuleEquiv (R := R) (S := S) m M
   have hOne : e ((1 : m.Fiber S) ⊗ₜ[S] x) =
       (Submodule.Quotient.mk x : Q) := by
@@ -343,8 +343,8 @@ theorem maximalTensorModuleEquiv_symm_apply_mk (M : Type w) [AddCommGroup M] [Mo
         (1 : m.Fiber S) ⊗ₜ[S] x := by
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   let e := maximalTensorModuleEquiv (R := R) (S := S) m M
   apply e.injective
   rw [e.apply_symm_apply]
@@ -368,9 +368,9 @@ theorem maximalModule_smul_algebraMap (M : Type w) [AddCommGroup M] [Module S M]
       M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))) = s • x := by
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
-  letI : IsScalarTower S (m.Fiber S) Q :=
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : IsScalarTower S (m.Fiber S) Q :=
     maximalSourceScalarTower (R := R) (S := S) m M
   exact IsScalarTower.algebraMap_smul (m.Fiber S) s x
 
@@ -391,8 +391,8 @@ theorem maximalTensorModuleEquiv_smul_algebraMap (M : Type w) [AddCommGroup M] [
   let J := m.map (algebraMap R S)
   let Abar := S ⧸ J
   let Q := M ⧸ (J • (⊤ : Submodule S M))
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
   let e := maximalTensorModuleEquiv (R := R) (S := S) m M
   rw [map_smul, maximalModule_smul_algebraMap]
   refine Submodule.Quotient.induction_on (J • (⊤ : Submodule S M)) (e x) ?_
@@ -412,19 +412,19 @@ theorem flat_quotient_of_flat_tensor (M : Type w) [AddCommGroup M] [Module S M]
   let Abar := S ⧸ m.map (algebraMap R S)
   let Q := M ⧸ (m.map (algebraMap R S) • (⊤ : Submodule S M))
   let eRing := maximalQuotientAlgEquiv (R := R) (S := S) m
-  letI : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
-  letI : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
-  letI : IsScalarTower Abar (m.Fiber S) Q :=
+  let : Algebra (m.Fiber S) Abar := maximalAlgebra (R := R) (S := S) m
+  let : Module (m.Fiber S) Q := maximalModule (R := R) (S := S) m M
+  let : IsScalarTower Abar (m.Fiber S) Q :=
     quotientScalarTower (R := R) (S := S) m M
   let eModule := maximalTensorModuleEquiv (R := R) (S := S) m M
-  letI : Module.Flat (m.Fiber S) ((m.Fiber S) ⊗[S] M) := hflat
-  letI : Module.Flat (m.Fiber S) Q := Module.Flat.of_linearEquiv eModule.symm
+  let : Module.Flat (m.Fiber S) ((m.Fiber S) ⊗[S] M) := hflat
+  let : Module.Flat (m.Fiber S) Q := Module.Flat.of_linearEquiv eModule.symm
   have hmap : algebraMap Abar (m.Fiber S) = eRing.toRingEquiv.toRingHom := by
     apply Ideal.Quotient.ringHom_ext
     rw [quotientAlgebra_comp_quotientMap]
     ext s
-    simpa using (eRing.commutes s).symm
-  letI : Module.Flat Abar (m.Fiber S) := RingHom.flat_algebraMap_iff.mp <|
+    simp
+  let : Module.Flat Abar (m.Fiber S) := RingHom.flat_algebraMap_iff.mp <|
     RingHom.Flat.of_bijective (by
       rw [hmap]
       exact eRing.bijective)
@@ -480,9 +480,9 @@ proper quotient of a local target ring. -/
 theorem isLocalRing_of_isMaximal_of_map_ne_top [IsLocalRing S]
     (hmap : m.map (algebraMap R S) ≠ ⊤) :
     IsLocalRing (m.Fiber S) := by
-  letI : Nontrivial (S ⧸ m.map (algebraMap R S)) :=
+  let : Nontrivial (S ⧸ m.map (algebraMap R S)) :=
     Ideal.Quotient.nontrivial_iff.mpr hmap
-  letI : Nontrivial (m.Fiber S) :=
+  let : Nontrivial (m.Fiber S) :=
     (maximalQuotientAlgEquiv (R := R) (S := S) m).symm.toEquiv.nontrivial
   exact IsLocalRing.of_surjective' (algebraMap S (m.Fiber S))
     (algebraMap_surjective_of_isMaximal (R := R) (S := S) m)
@@ -499,11 +499,7 @@ theorem isLocalRing_of_isLocalHom :
   apply isLocalRing_of_isMaximal_of_map_ne_top
   exact (IsLocalRing.map_maximalIdeal_lt_top (algebraMap R S)).ne
 
-/-- The closed fiber of a local homomorphism of local rings is canonically a
-local ring. -/
-noncomputable instance closedFiberIsLocalRing :
-    IsLocalRing ((IsLocalRing.maximalIdeal R).Fiber S) :=
-  isLocalRing_of_isLocalHom (R := R) (S := S)
+attribute [instance] Ideal.Fiber.isLocalRing_of_isLocalHom
 
 end
 
@@ -555,10 +551,7 @@ theorem isNoetherianRing [IsNoetherianRing S] :
   exact IsLocalization.isNoetherianRing
     (quotientDenominators (R := R) (S := S) p) (p.Fiber S) inferInstance
 
-/-- A residue-field fiber over a Noetherian target ring is Noetherian. -/
-noncomputable instance fiberIsNoetherianRing [IsNoetherianRing S] :
-    IsNoetherianRing (p.Fiber S) :=
-  isNoetherianRing (R := R) (S := S) p
+attribute [instance] Ideal.Fiber.isNoetherianRing
 
 /-- The quotient-localization presentation agrees with its target algebra map
 on an element of `S / pS`. -/

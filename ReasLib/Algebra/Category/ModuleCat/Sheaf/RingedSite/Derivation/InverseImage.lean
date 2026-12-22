@@ -42,7 +42,7 @@ variable [HasWeakSheafify K CommRingCat.{max u v}]
 variable [∀ P : Cᵒᵖ ⥤ CommRingCat.{max u v}, F.op.HasLeftKanExtension P]
 variable {O₁ O₂ : Sheaf J CommRingCat.{max u v}}
 variable {M : SheafOfModules
-  (ringSheaf K ((RingedSite.InverseImage.ringPullback
+  (Sheaf.ringSheafOfComm ((RingedSite.InverseImage.ringPullback
     (J := J) (K := K) F).obj O₂))}
 
 /-- A module over a commutative ring, regarded as a module over its opposite
@@ -72,7 +72,7 @@ set_option backward.isDefEq.respectTransparency false in
 on their trivial square-zero extensions. -/
 @[no_expose] def squareZeroMap
     (R : Sheaf K CommRingCat.{max u v})
-    (N : SheafOfModules (ringSheaf K R)) {U V : Dᵒᵖ} (rho : U ⟶ V) :
+    (N : SheafOfModules (Sheaf.ringSheafOfComm R)) {U V : Dᵒᵖ} (rho : U ⟶ V) :
     squareZeroRing (R.obj.obj U) (N.val.obj U) ⟶
       squareZeroRing (R.obj.obj V) (N.val.obj V) :=
   -- Local instance justification (instance diamond): the square-zero extension uses the right action canonically induced by the commutative left action.
@@ -113,15 +113,15 @@ on their trivial square-zero extensions. -/
         · change R.obj.map rho (x.1 * y.1) = _
           exact map_mul _ _ _
         · change N.val.map rho (x.1 • y.2 + y.1 • x.2) =
-            (ringSheaf K R).obj.map rho x.1 • N.val.map rho y.2 +
-              (ringSheaf K R).obj.map rho y.1 • N.val.map rho x.2
+            (Sheaf.ringSheafOfComm R).obj.map rho x.1 • N.val.map rho y.2 +
+              (Sheaf.ringSheafOfComm R).obj.map rho y.1 • N.val.map rho x.2
           rw [map_add, N.val.map_smul, N.val.map_smul] }
 
 /-- The presheaf of trivial square-zero extensions of a commutative ring sheaf
 by one of its module sheaves. -/
 @[no_expose] def squareZeroPresheaf
     (R : Sheaf K CommRingCat.{max u v})
-    (N : SheafOfModules (ringSheaf K R)) :
+    (N : SheafOfModules (Sheaf.ringSheafOfComm R)) :
     Dᵒᵖ ⥤ CommRingCat.{max u v} where
   obj U := squareZeroRing (R.obj.obj U) (N.val.obj U)
   map rho := squareZeroMap R N rho
@@ -131,7 +131,8 @@ by one of its module sheaves. -/
     apply Prod.ext
     · simp
     · change N.val.map (𝟙 U) x.2 = x.2
-      rw [N.val.map_id] <;> rfl
+      rw [N.val.map_id]
+      rfl
   map_comp rho sigma := by
     ext x
     change (R.obj.map (rho ≫ sigma) x.1, N.val.map (rho ≫ sigma) x.2) =
@@ -145,7 +146,7 @@ by one of its module sheaves. -/
 sheaf satisfies the sheaf condition. -/
 private theorem squareZeroPresheaf_isSheaf
     (R : Sheaf K CommRingCat.{max u v})
-    (N : SheafOfModules (ringSheaf K R)) :
+    (N : SheafOfModules (Sheaf.ringSheafOfComm R)) :
     Presheaf.IsSheaf K (squareZeroPresheaf R N) := by
   apply (Presheaf.isSheaf_iff_isSheaf_forget K
     (P' := squareZeroPresheaf R N)
@@ -168,7 +169,7 @@ private theorem squareZeroPresheaf_isSheaf
 one of its module sheaves. -/
 @[no_expose] def squareZeroSheaf
     (R : Sheaf K CommRingCat.{max u v})
-    (N : SheafOfModules (ringSheaf K R)) :
+    (N : SheafOfModules (Sheaf.ringSheafOfComm R)) :
     Sheaf K CommRingCat.{max u v} :=
   ⟨squareZeroPresheaf R N, squareZeroPresheaf_isSheaf R N⟩
 
@@ -176,7 +177,7 @@ one of its module sheaves. -/
 sheaf. -/
 @[no_expose] def squareZeroSheafSnd
     (R : Sheaf K CommRingCat.{max u v})
-    (N : SheafOfModules (ringSheaf K R)) {U : Dᵒᵖ}
+    (N : SheafOfModules (Sheaf.ringSheafOfComm R)) {U : Dᵒᵖ}
     (x : (squareZeroSheaf R N).obj.obj U) : N.val.obj U :=
   x.2
 
@@ -356,9 +357,7 @@ pushforward of the corresponding square-zero extension. -/
                   (J := J) (K := K) F).obj O₂)).obj.map rho
                 ((RingedSite.InverseImage.ringUnit
                   (J := J) (K := K) F O₂).hom.app U x)
-          simpa using congrArg (fun f ↦ f x)
-            ((RingedSite.InverseImage.ringUnit
-              (J := J) (K := K) F O₂).hom.naturality rho)
+          simp
         · change derivation.d (O₂.obj.map rho x) =
             M.val.map (F.op.map rho) (derivation.d x)
           exact derivation.d_map rho x }
@@ -453,7 +452,7 @@ theorem pullbackSection_mul (phi : O₁ ⟶ O₂)
     pullbackSection (J := J) (K := K) F phi derivation (x * y) =
       x • pullbackSection (J := J) (K := K) F phi derivation y +
         y • pullbackSection (J := J) (K := K) F phi derivation x := by
-  letI : Module
+  let : Module
       (((RingedSite.InverseImage.ringPullback
         (J := J) (K := K) F).obj O₂).obj.obj U)
       (M.val.obj U) := (M.val.obj U).isModule

@@ -24,11 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
-local instance surfaceRmAlgebraManifoldTwo : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance surfaceRmAlgebraManifoldThree : IsManifold I 3 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2) (x : M) :
     normSq0S (I := I) g x 4 (metricRm04At (I := I) g x) =
@@ -103,7 +98,6 @@ theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
         normSq0S (I := I) g x 4 Rm := by simp only [Rm, metricRm04_apply]
     _ = 4 * K ^ 2 := hnorm
     _ = metricScalarAt (I := I) g x ^ 2 := by rw [hK]; ring
-
 
 theorem sqrt_metricRm_normSq_eq_abs_scalar_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2) (x : M) :

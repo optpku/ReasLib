@@ -11,8 +11,7 @@ namespace OAI
 
 namespace PeriodicLattice
 
-local instance finiteFunctionEncodingPlanar {n : ℕ} {A : Type*} [Encodable A] :
-    Encodable (Fin n → A) := Encodable.finArrow
+attribute [local instance] OAI.PeriodicLattice.finiteFunctionEncodingBasic
 
 noncomputable section
 
@@ -24,7 +23,7 @@ open scoped ContDiff
 abbrev Point := ℝ × ℝ
 
 def slot (b L n : ℕ) (F H : ℤ → ℝ) (y : ℝ) : Point :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   (beta b L n - beta b L (n + 1) +
       2 * beta b L (n + 1) * selector (epsilon b L n) H y,
     epsilon b L (n + 1) * selector (epsilon b L n) F y)

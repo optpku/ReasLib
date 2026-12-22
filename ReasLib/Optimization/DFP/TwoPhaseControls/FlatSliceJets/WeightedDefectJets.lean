@@ -88,13 +88,6 @@ private theorem signedPath_zero (P₃ H₃ P₄ H₄ : ℝ) :
     signedPath P₃ H₃ P₄ H₄ 0 = 0 := by
   simp [signedPath]
 
-private theorem eqModPow_mono {n m : ℕ} {f g : ℝ → ℝ}
-    (h : EqModPow m f g) (hnm : n ≤ m) : EqModPow n f g := by
-  obtain rfl | hlt := hnm.eq_or_lt
-  · exact h
-  · unfold EqModPow at h ⊢
-    exact h.trans (Asymptotics.isLittleO_pow_pow hlt).isBigO
-
 private theorem eqModPow_mul_id {n : ℕ} {f g : ℝ → ℝ}
     (h : EqModPow n f g) :
     EqModPow (n + 1) (fun ε => ε * f ε) (fun ε => ε * g ε) := by
@@ -153,7 +146,7 @@ private theorem weightedSignedScale_identityGerm (P₃ H₃ P₄ H₄ : ℝ) :
         EqModPow 5 (radiusPath P₃ H₃ P₄ H₄)
           (fun ε : ℝ => 1 + A * ε ^ 3 + B * ε ^ 4) := by
       simpa only [A, B] using hr5
-    exact (eqModPow_mono hr5' (by norm_num)).trans hr3poly
+    exact (EqModPow.mono hr5' (by norm_num)).trans hr3poly
   have hsquare :
       EqModPow 3 (radiusPath P₃ H₃ P₄ H₄)
         (fun ε : ℝ => ((1 : ℝ) : ℝ) ^ 2) := by
@@ -239,14 +232,6 @@ private theorem highPath_analyticAt (P₃ H₃ P₄ H₄ : ℝ) :
   exact analyticAt_snd.comp (analyticAt_snd.comp
     (statePath_analyticAt P₃ H₃ P₄ H₄))
 
-private theorem eqModPow_congr_right {n : ℕ} {f g k : ℝ → ℝ}
-    (h : EqModPow n f g) (hg : ∀ ε, k ε = g ε) : EqModPow n f k := by
-  unfold EqModPow at h ⊢
-  refine h.congr' (Filter.Eventually.of_forall fun ε => ?_)
-    (Filter.Eventually.of_forall fun _ => rfl)
-  change f ε - g ε = f ε - k ε
-  rw [hg ε]
-
 private theorem weightedShapeGerm (P₃ H₃ P₄ H₄ : ℝ) :
     EqModPow 5 (shapePath P₃ H₃ P₄ H₄)
       (fun ε : ℝ =>
@@ -328,7 +313,7 @@ private theorem shapeDefectGerm (P₃ H₃ P₄ H₄ : ℝ) :
           ((6 * H₄ - 10 * P₄ - 18) / 9) * ε ^ 4) := by
   have h := (weightedShapeGerm P₃ H₃ P₄ H₄).sub
     (nextShapeGerm P₃ H₃ P₄ H₄)
-  apply eqModPow_congr_right h
+  refine EqModPow.congr h (fun _ => rfl) ?_
   intro ε
   ring
 
@@ -341,13 +326,13 @@ private theorem highDefectGerm (P₃ H₃ P₄ H₄ : ℝ) :
       (fun ε : ℝ => (8 - H₃) * ε ^ 3 - H₄ * ε ^ 4) := by
   have h := (weightedHighGerm P₃ H₃ P₄ H₄).sub
     (nextHighGerm P₃ H₃ P₄ H₄)
-  apply eqModPow_congr_right h
+  refine EqModPow.congr h (fun _ => rfl) ?_
   intro ε
   ring
 
 /-- The shape graph-invariance defect jet, with its scalar and mixed expansions
 discharged by scale stationarity. -/
-theorem weightedTransversePDefectJet_via_scaleStationarity
+theorem weightedTransversePDefectJet
     (P₃ H₃ P₄ H₄ : ℝ) :
     FiniteTaylorJet.ofFunction ℝ 4
         (fun ε : ℝ =>
@@ -378,7 +363,7 @@ theorem weightedTransversePDefectJet_via_scaleStationarity
 
 /-- The high-coordinate graph-invariance defect jet, with its scalar and mixed
 expansions discharged by scale stationarity. -/
-theorem weightedTransverseHDefectJet_via_scaleStationarity
+theorem weightedTransverseHDefectJet
     (P₃ H₃ P₄ H₄ : ℝ) :
     FiniteTaylorJet.ofFunction ℝ 4
         (fun ε : ℝ =>

@@ -246,3 +246,33 @@ lemma Fin.cyclicOffset_eq_sub_val {m : ℕ} [NeZero m] (i j : Fin m) :
     calc
       j.1 + m - i.1 = m + j.1 - i.1 := by omega
       _ = (j - i).1 := hsub.symm
+
+/- Cyclic offset characterizations from the stable-set bounds by Ziyu Wang and Zaiwen Wen. -/
+/-- The forward cyclic offset vanishes exactly when its endpoints coincide. -/
+lemma Fin.cyclicOffset_eq_zero_iff {m : ℕ} [NeZero m] (i j : Fin m) :
+    Fin.cyclicOffset i j = 0 ↔ i = j := by
+  -- In the additive group `Fin m`, subtraction vanishes exactly on the diagonal.
+  rw [Fin.cyclicOffset_eq_sub_val]
+  constructor
+  · intro h
+    have hsub : j - i = 0 := Fin.ext h
+    exact (sub_eq_zero.mp hsub).symm
+  · rintro rfl
+    simp
+
+/-- On a cycle of length at least two, forward offset one identifies the successor. -/
+lemma Fin.cyclicOffset_eq_one_iff {m : ℕ} [NeZero m]
+    (hm : 2 ≤ m) (i j : Fin m) :
+    Fin.cyclicOffset i j = 1 ↔ j = finRotate m i := by
+  -- Translate the numerical offset into addition by one in `Fin m`.
+  rw [Fin.cyclicOffset_eq_sub_val]
+  constructor
+  · intro h
+    have hone : (j - i : Fin m) = 1 := by
+      apply Fin.ext
+      simpa [Fin.val_one', Nat.mod_eq_of_lt hm] using h
+    have hadd := congrArg (fun z : Fin m ↦ z + i) hone
+    simpa [finRotate_apply, add_comm] using hadd
+  · rintro rfl
+    rw [finRotate_apply, add_comm, add_sub_cancel_right]
+    simp [Nat.mod_eq_of_lt hm]

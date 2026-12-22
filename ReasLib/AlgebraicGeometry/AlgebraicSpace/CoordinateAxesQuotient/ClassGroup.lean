@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Mathlib.AlgebraicGeometry.Noetherian
@@ -51,11 +52,11 @@ def originIdealSheaf (k : Type u) [Field k] : (affineLine k).left.IdealSheafData
 /-- The affine-line coordinate is a prime element of the global section ring. -/
 private theorem prime_affineLineCoord (k : Type u) [Field k] :
     Prime (affineLineCoord k) := by
-  letI : IsAffine (affineLine k).left :=
-    inferInstanceAs (IsAffine 𝔸(ULift.{u} (Fin 1); base k))
+  let : IsAffine (affineLine k).left :=
+    inferInstanceAs (IsAffine (Scheme.affineSpaceOfRing 1 k))
   let P := MvPolynomial (ULift.{u} (Fin 1)) k
   let j := AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)
-  letI : IsIso j.inv.appTop := inferInstanceAs (IsIso (j.inv.app ⊤))
+  let : IsIso j.inv.appTop := inferInstanceAs (IsIso (j.inv.app ⊤))
   let e : Γ((affineLine k).left, ⊤) ≃+* P :=
     ((asIso j.inv.appTop) ≪≫ Scheme.ΓSpecIso (CommRingCat.of P)).commRingCatIsoToRingEquiv
   have he : e (affineLineCoord k) = MvPolynomial.X (ULift.up (0 : Fin 1)) := by
@@ -74,29 +75,29 @@ private theorem prime_affineLineCoord (k : Type u) [Field k] :
 /-- The closed subscheme cut out by the origin ideal is integral. -/
 private theorem isIntegral_originIdealSheaf_subscheme (k : Type u) [Field k] :
     AlgebraicGeometry.IsIntegral (originIdealSheaf k).subscheme := by
-  letI : IsAffine (affineLine k).left :=
-    inferInstanceAs (IsAffine 𝔸(ULift.{u} (Fin 1); base k))
-  haveI : (originIdeal k).IsPrime := Ideal.isPrime_span_singleton_of_prime (prime_affineLineCoord k)
+  let : IsAffine (affineLine k).left :=
+    inferInstanceAs (IsAffine (Scheme.affineSpaceOfRing 1 k))
+  have : (originIdeal k).IsPrime := Ideal.isPrime_span_singleton_of_prime (prime_affineLineCoord k)
   let U : (affineLine k).left.affineOpens := ⟨⊤, isAffineOpen_top _⟩
   have hI : (originIdealSheaf k).ideal U = originIdeal k := by
     simp [originIdealSheaf, U]
-  haveI : ((originIdealSheaf k).ideal U).IsPrime := hI.symm ▸ inferInstance
-  letI : IsDomain (Γ((affineLine k).left, ⊤) ⧸ (originIdealSheaf k).ideal U) := inferInstance
+  have : ((originIdealSheaf k).ideal U).IsPrime := hI.symm ▸ inferInstance
+  let : IsDomain (Γ((affineLine k).left, ⊤) ⧸ (originIdealSheaf k).ideal U) := inferInstance
   have q : Γ((originIdealSheaf k).subscheme, ⊤) ≅
       CommRingCat.of (Γ((affineLine k).left, ⊤) ⧸ (originIdealSheaf k).ideal U) := by
     simpa [U] using (originIdealSheaf k).subschemeObjIso U
-  letI : IsDomain Γ((originIdealSheaf k).subscheme, ⊤) :=
+  let : IsDomain Γ((originIdealSheaf k).subscheme, ⊤) :=
     q.commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
-  letI : IsAffine (originIdealSheaf k).subscheme :=
+  let : IsAffine (originIdealSheaf k).subscheme :=
     isAffine_of_isAffineHom (originIdealSheaf k).subschemeι
-  letI : Nonempty (originIdealSheaf k).subscheme :=
+  let : Nonempty (originIdealSheaf k).subscheme :=
     Nonempty.map (originIdealSheaf k).subscheme.isoSpec.inv inferInstance
   exact isIntegral_of_isAffine_of_isDomain _
 
 /-- The support of the origin ideal sheaf is irreducible. -/
 private theorem isIrreducible_originIdealSheaf_support (k : Type u) [Field k] :
     IsIrreducible ((originIdealSheaf k).support : Set (affineLine k).left) := by
-  letI := isIntegral_originIdealSheaf_subscheme k
+  let := isIntegral_originIdealSheaf_subscheme k
   rw [← (originIdealSheaf k).range_subschemeι, ← Set.image_univ]
   exact (IrreducibleSpace.isIrreducible_univ _).image _
     (originIdealSheaf k).subschemeι.continuous.continuousOn
@@ -108,16 +109,16 @@ private theorem coheight_originIdealSheaf_support (k : Type u) [Field k] :
           isIrreducible_originIdealSheaf_support k,
           (originIdealSheaf k).support.isClosed⟩ :
         TopologicalSpace.IrreducibleCloseds (affineLine k).left) = 1 := by
-  letI : IsAffine (affineLine k).left :=
-    inferInstanceAs (IsAffine 𝔸(ULift.{u} (Fin 1); base k))
+  let : IsAffine (affineLine k).left :=
+    inferInstanceAs (IsAffine (Scheme.affineSpaceOfRing 1 k))
   let j := AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)
-  letI : IsIso j.inv.appTop := inferInstanceAs (IsIso (j.inv.app ⊤))
+  let : IsIso j.inv.appTop := inferInstanceAs (IsIso (j.inv.app ⊤))
   let e := ((asIso j.inv.appTop) ≪≫ Scheme.ΓSpecIso
     (CommRingCat.of (MvPolynomial (ULift.{u} (Fin 1)) k))).commRingCatIsoToRingEquiv
-  letI : IsNoetherianRing Γ((affineLine k).left, ⊤) :=
+  let : IsNoetherianRing Γ((affineLine k).left, ⊤) :=
     isNoetherianRing_of_ringEquiv (MvPolynomial (ULift.{u} (Fin 1)) k) e.symm
   have ht := prime_affineLineCoord k
-  letI : (originIdeal k).IsPrime := Ideal.isPrime_span_singleton_of_prime ht
+  let : (originIdeal k).IsPrime := Ideal.isPrime_span_singleton_of_prime ht
   let p : Spec Γ((affineLine k).left, ⊤) := ⟨originIdeal k, inferInstance⟩
   have hp : Order.coheight p = 1 := by
     rw [← idealHeight_eq_coheight]
@@ -254,7 +255,7 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
     simp [e, relationPoly]
   let r : coordinateRing k →+* P := Ideal.Quotient.lift (relationIdeal k) e he
   let j := AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)
-  let s : 𝔸(ULift.{u} (Fin 1); base k) ⟶ Spec (CommRingCat.of (coordinateRing k)) :=
+  let s : (Scheme.affineSpaceOfRing 1 k) ⟶ Spec (CommRingCat.of (coordinateRing k)) :=
     j.hom ≫ Spec.map (CommRingCat.ofHom r)
   have hrC : CommRingCat.ofHom (algebraMap k (coordinateRing k)) ≫
       CommRingCat.ofHom r = CommRingCat.ofHom (MvPolynomial.C : k →+* P) := by
@@ -264,16 +265,16 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
     exact MvPolynomial.eval₂Hom_C _ _ _
   have hs : s ≫ (sumOver k).left = 𝟙 (affineLine k).left := by
     change s ≫ AffineSpace.homOfVector (cover k).hom
-      (fun _ : ULift.{u} (Fin 1) ↦ sumSection k) = 𝟙 𝔸(ULift.{u} (Fin 1); base k)
+      (fun _ : ULift.{u} (Fin 1) ↦ sumSection k) = 𝟙 (Scheme.affineSpaceOfRing 1 k)
     apply AffineSpace.hom_ext
     · simp only [Category.assoc, Category.id_comp]
-      refine (congrArg (fun f : (cover k).left ⟶ base k ↦ s ≫ f)
+      refine (congrArg (fun f : (cover k).left ⟶ (Spec (.of k)) ↦ s ≫ f)
         (AffineSpace.homOfVector_over (cover k).hom
           (fun _ : ULift.{u} (Fin 1) ↦ sumSection k))).trans ?_
       change (j.hom ≫ Spec.map (CommRingCat.ofHom r)) ≫
         Spec.map (CommRingCat.ofHom (algebraMap k (coordinateRing k))) = _
       rw [Category.assoc, ← Spec.map_comp, hrC]
-      have hj : j.inv ≫ (𝔸(ULift.{u} (Fin 1); base k) ↘ base k) =
+      have hj : j.inv ≫ ((Scheme.affineSpaceOfRing 1 k) ↘ (Spec (.of k))) =
           Spec.map (CommRingCat.ofHom (MvPolynomial.C : k →+* P)) :=
         AffineSpace.SpecIso_inv_over (CommRingCat.of k)
       rw [← hj, ← Category.assoc, j.hom_inv_id, Category.id_comp]
@@ -291,7 +292,7 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
       let toSections := (Scheme.ΓSpecIso (CommRingCat.of (coordinateRing k))).inv
       have hrX0 : r (x 0) = MvPolynomial.X (ULift.up (0 : Fin 1)) := by
         change e (MvPolynomial.X (ULift.up (0 : Fin 2))) = _
-        simp only [e, MvPolynomial.eval₂Hom_X', ite_eq_left (rfl : (0 : Fin 2) = 0), ite_true]
+        simp only [e, MvPolynomial.eval₂Hom_X', ite_true]
       have hrX1 : r (x 1) = 0 := by
         change e (MvPolynomial.X (ULift.up (1 : Fin 2))) = 0
         simp only [e, MvPolynomial.eval₂Hom_X', ite_eq_right (show (1 : Fin 2) ≠ 0 by decide)]
@@ -315,7 +316,7 @@ theorem primeDivisor_exists_above (k : Type u) [Field k]
         (toSections (x 0 + x 1))) = affineLineCoord k
       rw [happ, hrSum, ← hjcoord]
       change (j.hom ≫ j.inv).appTop (affineLineCoord k) = affineLineCoord k
-      rw [j.hom_inv_id, Scheme.Hom.id_appTop] <;>
+      rw [j.hom_inv_id, Scheme.Hom.id_appTop];
         exact CommRingCat.id_apply Γ((affineLine k).left, ⊤) (affineLineCoord k)
   refine ⟨s W.genericPoint, ?_⟩
   exact congrArg (fun f : (affineLine k).left ⟶ (affineLine k).left ↦ f W.genericPoint) hs

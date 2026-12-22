@@ -445,7 +445,7 @@ lemma integerVectors_add_nat_smul_of_integral
   refine (mem_integerVectors_iff (x := fun i : Fin k ↦ x i + (m : ℝ) * (z i : ℝ))).2 ?_
   refine ⟨fun i ↦ a i + (m : ℤ) * z i, ?_⟩
   ext i
-  simp [ha, mul_comm, mul_left_comm, mul_assoc, add_comm, add_left_comm, add_assoc]
+  simp [ha, mul_comm]
 
 /-- Filtering a finite family to its nonempty mixed-integer components
 does not change the union. -/

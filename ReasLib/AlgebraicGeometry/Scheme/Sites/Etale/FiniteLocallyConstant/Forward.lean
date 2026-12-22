@@ -72,14 +72,14 @@ variable [∀ U : X.Etale, HasWeakSheafify (X.smallEtaleTopology.over U) (Type (
 set_option backward.isDefEq.respectTransparency false in
 /-- The small étale topology inherits native subcanonicity from the big pro-étale topology. -/
 instance smallEtaleTopology_subcanonical : X.smallEtaleTopology.Subcanonical := by
-  letI : Scheme.etaleTopology.Subcanonical :=
+  let : Scheme.etaleTopology.Subcanonical :=
     GrothendieckTopology.Subcanonical.of_le Scheme.etaleTopology_le_proetaleTopology
-  letI : (Scheme.Etale.forget X).IsContinuous X.smallEtaleTopology
+  let : (Scheme.Etale.forget X).IsContinuous X.smallEtaleTopology
       (Scheme.etaleTopology.over X) := by
     let F := MorphismProperty.Over.forget (T := Scheme.{u}) @AlgebraicGeometry.Etale ⊤ X
     change F.IsContinuous (F.restrictedTopology (Scheme.etaleTopology.over X))
       (Scheme.etaleTopology.over X)
-    letI : RepresentablyFlat F := flat_of_preservesFiniteLimits F
+    let : RepresentablyFlat F := flat_of_preservesFiniteLimits F
     exact Functor.isContinuous_iff_coverPreserving.mpr (F.coverPreserving_restrictedTopology _)
   exact GrothendieckTopology.subcanonical_of_full_of_faithful
     (Scheme.Etale.forget X) X.smallEtaleTopology (Scheme.etaleTopology.over X)
@@ -139,7 +139,7 @@ noncomputable def forgetFiniteLocallyConstantAddCommGrp :
     ((Sheaf.finiteLocallyConstantAddCommGrp X.smallEtaleTopology).ι ⋙
       sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}))
     fun F ↦ by
-      letI := F.property
+      let := F.property
       exact finiteAddCommSheaf_underlyingFinite F.obj
 
 /-- Forgetful functor from finite-type locally constant module sheaves over a finite ring
@@ -153,7 +153,7 @@ noncomputable def forgetFiniteTypeLocallyConstantModule (Λ : Type (u + 1)) [Rin
     ((Sheaf.finiteTypeLocallyConstantModule X.smallEtaleTopology Λ).ι ⋙
       sheafCompose X.smallEtaleTopology (CategoryTheory.forget (ModuleCat.{u + 1} Λ)))
     fun F ↦ by
-      letI : Sheaf.IsFiniteTypeLocallyConstantModule F.obj := F.property
+      let : Sheaf.IsFiniteTypeLocallyConstantModule F.obj := F.property
       exact Sheaf.IsFiniteTypeLocallyConstantModule.underlying_isFiniteLocallyConstant F.obj
 
 end AlgebraicGeometry.Scheme

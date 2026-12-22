@@ -529,7 +529,7 @@ theorem exists_of_adjoint_comp_self_eigenbasis
     have hy_in_ker : (y : H₂) ∈ K.adjoint.ker := by
       simpa [LinearMap.mem_ker] using hy_adjoint_zero
     have hy_in_ker_orth : (y : H₂) ∈ K.adjoint.kerᗮ := by
-      simpa [K.adjoint.orthogonal_ker, ContinuousLinearMap.adjoint_adjoint] using y.2
+      simp [K.adjoint.orthogonal_ker, ContinuousLinearMap.adjoint_adjoint]
     have hy_zero : (y : H₂) = 0 := by
       have hy_inf : (y : H₂) ∈ K.adjoint.ker ⊓ K.adjoint.kerᗮ := ⟨hy_in_ker, hy_in_ker_orth⟩
       have : (y : H₂) ∈ (⊥ : Submodule 𝕜 H₂) := by
@@ -548,8 +548,7 @@ theorem exists_of_adjoint_comp_self_eigenbasis
   have hrightBasisTop_apply :
       ∀ j : ι, rightBasisTop j = rightFamilyTop j := by
     intro j
-    simpa [rightBasisTop] using
-      congrArg (fun f : ι → K.kerᗮ => f j) (HilbertBasis.coe_mk hright_orthonormal hright_dense)
+    simp [rightBasisTop]
   let S : SingularSystem K := {
     length := ⊤
     leftBasis := leftBasisTop
@@ -572,7 +571,7 @@ theorem exists_of_adjoint_comp_self_eigenbasis
     have hidx :
         ContinuousLinearMap.SingularSystem.natIndex S rfl n = (⟨n, ENat.natCast_lt_top n⟩ : ι) := by
       apply Subtype.ext
-      simpa using (ContinuousLinearMap.SingularSystem.coe_natIndex S rfl n)
+      simp
     calc
       S.rightBasis (ContinuousLinearMap.SingularSystem.natIndex S rfl n)
           = rightBasisTop (ContinuousLinearMap.SingularSystem.natIndex S rfl n) := by

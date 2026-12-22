@@ -125,7 +125,7 @@ private theorem ker_constantCoeff_eq_idealOfVars (k : Type u) [Field k] :
 /-- The origin ideal is maximal, so it is the prime at which we localize. -/
 instance originIdeal.instIsMaximal (k : Type u) [Field k] :
     (originIdeal k).IsMaximal := by
-  haveI hmax : (idealOfVars (Fin 3) k).IsMaximal := by
+  have hmax : (idealOfVars (Fin 3) k).IsMaximal := by
     rw [← ker_constantCoeff_eq_idealOfVars]
     exact RingHom.ker_isMaximal_of_surjective constantCoeff (fun r ↦ ⟨C r, by simp⟩)
   have hrel : relationIdeal k ≤ idealOfVars (Fin 3) k := by
@@ -182,7 +182,7 @@ private theorem span_X_zero_X_one_isPrime (k : Type u) [Field k] :
 instance embeddedIdeal.instIsPrime (k : Type u) [Field k] :
     (embeddedIdeal k).IsPrime := by
   let I : Ideal (MvPolynomial (Fin 3) k) := Ideal.span {X 0, X 1}
-  haveI : I.IsPrime := span_X_zero_X_one_isPrime k
+  have : I.IsPrime := span_X_zero_X_one_isPrime k
   have hrel : relationIdeal k ≤ I := by
     rw [relationIdeal, Ideal.span_le]
     rintro p (rfl | rfl)
@@ -273,7 +273,7 @@ private theorem X_two_notMem_span_X_zero_X_one (k : Type u) [Field k] :
   intro h
   obtain ⟨a, b, h⟩ := Ideal.mem_span_pair.mp h
   have h' := congrArg (eval (fun i : Fin 3 ↦ if i = 2 then (1 : k) else 0)) h
-  simpa using h'
+  simp at h'
 
 private theorem mul_X_two_mem_relationIdeal_iff (k : Type u) [Field k]
     (p : MvPolynomial (Fin 3) k) :
@@ -372,7 +372,7 @@ private theorem map_lt_map_atPrime {R : Type u} [CommRing R]
 private theorem exists_prime_lt_embeddedIdeal (k : Type u) [Field k] :
     ∃ p : Ideal (CoordinateRing k), p.IsPrime ∧ p < embeddedIdeal k := by
   let I : Ideal (MvPolynomial (Fin 3) k) := Ideal.span {X 0}
-  haveI : I.IsPrime := (Ideal.span_singleton_prime (X_ne_zero (0 : Fin 3))).mpr X_prime
+  have : I.IsPrime := (Ideal.span_singleton_prime (X_ne_zero (0 : Fin 3))).mpr X_prime
   have hrel : relationIdeal k ≤ I := by
     rw [relationIdeal, Ideal.span_le]
     rintro p (rfl | rfl)
@@ -381,7 +381,7 @@ private theorem exists_prime_lt_embeddedIdeal (k : Type u) [Field k] :
     · change X 0 * X 1 ∈ I
       exact Ideal.mul_mem_right _ I (Ideal.subset_span (by simp))
   let p := I.map (Ideal.Quotient.mk (relationIdeal k))
-  haveI : p.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hrel
+  have : p.IsPrime := Ideal.isPrime_map_quotientMk_of_isPrime hrel
   have hple : p ≤ embeddedIdeal k := by
     rw [show p = Ideal.span {coordX k} by simp [p, I, Ideal.map_span, coordX]]
     exact Ideal.span_mono (by simp)
@@ -400,18 +400,18 @@ private theorem exists_prime_lt_embeddedIdeal (k : Type u) [Field k] :
 theorem ringKrullDim_atPrime_ge_one (k : Type u) [Field k] :
     1 ≤ ringKrullDim (Localization.AtPrime (embeddedPrime k)) := by
   obtain ⟨p, hp, hplt⟩ := exists_prime_lt_embeddedIdeal k
-  haveI : p.IsPrime := hp
+  have : p.IsPrime := hp
   have hle : embeddedIdeal k ≤ originIdeal k := by
     exact Ideal.span_mono (by
       intro a ha
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ha ⊢
       tauto)
   let q := p.map (algebraMap (CoordinateRing k) (LocalRing k))
-  haveI : q.IsPrime :=
+  have : q.IsPrime :=
     Ideal.isPrime_map_of_isLocalizationAtPrime (originIdeal k) (hplt.le.trans hle)
   have hqlt : q < embeddedPrime k := map_lt_map_atPrime (originIdeal k) hplt hle
   let f := algebraMap (LocalRing k) (Localization.AtPrime (embeddedPrime k))
-  haveI : (q.map f).IsPrime :=
+  have : (q.map f).IsPrime :=
     Ideal.isPrime_map_of_isLocalizationAtPrime (embeddedPrime k) hqlt.le
   have hlt : q.map f < (embeddedPrime k).map f :=
     map_lt_map_atPrime (embeddedPrime k) hqlt le_rfl

@@ -11,7 +11,7 @@ import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Tridiagonalization
 
 This file packages the proof-side hooks for the strict square descent template.
 The lift hook is exactly the proof stored in
-`TridiagonalizationDescentReady`; concrete Householder/Givens files should
+`TridiagonalizationLiftReady`; concrete Householder/Givens files should
 construct the corresponding step oracle.
 -/
 
@@ -41,7 +41,7 @@ noncomputable def tridiagonalization_transport_hook
       (hPB (isHermitian_unitarySimilarity hHermA))
 
 /-- Lift hook for the tridiagonalization descent: promotes the tail induction hypothesis to the
-full matrix once `TridiagonalizationDescentReady` is satisfied. -/
+full matrix once `TridiagonalizationLiftReady` is satisfied. -/
 noncomputable def tridiagonalization_lift_hook
     (oracle :
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],

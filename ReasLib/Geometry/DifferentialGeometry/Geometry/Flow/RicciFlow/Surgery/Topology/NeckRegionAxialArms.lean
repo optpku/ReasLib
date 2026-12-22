@@ -31,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
+protected theorem Internal.exists_minimizingArm_of_edist_ne_top (g : SmoothRiemannianMetric I3 M)
     (hg : RiemannianMetricComplete g) {x y : M} (hxy : x ≠ y)
     (hfin : riemannianEDistOf g x y ≠ ⊤) :
     ∃ a : MinimizingArm g x, a.length = metricDistance g x y ∧ a.point a.length = y := by
@@ -204,7 +204,7 @@ theorem SpatialNeck.exists_axial_minimizingArms {g : SmoothRiemannianMetric I3 M
       exact hne j (congrArg Prod.snd h3).symm
     have hfin := (hbd 0 (hgt j) hzero (habs j).le).1
     rw [nk.center_eq] at hfin
-    exact exists_minimizingArm_of_edist_ne_top g hg hxy hfin
+    exact Internal.exists_minimizingArm_of_edist_ne_top g hg hxy hfin
   choose arms hlen hend using harm
   refine ⟨arms, fun j => (arms j).length, fun j => ⟨(arms j).length_pos, le_rfl⟩, ?_, ?_⟩
   · intro j

@@ -41,7 +41,7 @@ structure is_facet {n : ℕ} (P F : Set (Fin n → ℝ)) : Prop where
 /-- A face `F` that is maximal under inclusion among the proper faces of `P` is a facet of `P`. -/
 def is_facet.ofMaximal {n : ℕ} {P F : Set (Fin n → ℝ)}
     (h : Maximal (is_proper_face P) F) : is_facet P F :=
-  ⟨h.prop, fun G hG hFG ↦ (h.eq_of_subset hG hFG).symm⟩
+  ⟨h.prop, fun _ hG hFG ↦ (h.eq_of_subset hG hFG).symm⟩
 
 /-- `F` is a facet of `P` exactly when it is proper and every proper face containing it equals it. -/
 theorem is_facet_iff {n : ℕ} {P F : Set (Fin n → ℝ)} :
@@ -53,11 +53,6 @@ theorem is_facet_iff {n : ℕ} {P F : Set (Fin n → ℝ)} :
     exact ⟨hF.isProper, hF.maximal⟩
   · rintro ⟨hF, hmax⟩
     exact ⟨hF, hmax⟩
-
-/-- A facet is, in particular, a proper face. -/
-theorem is_facet_to_is_proper_face {n : ℕ} {P F : Set (Fin n → ℝ)}
-    (hF : is_facet P F) : is_proper_face P F :=
-  hF.isProper
 
 /-- Every proper face containing a facet equals that facet. -/
 theorem is_facet_maximal {n : ℕ} {P F G : Set (Fin n → ℝ)}
@@ -141,18 +136,6 @@ theorem facet_defining_inequality_iff {n : ℕ} {P : Set (Fin n → ℝ)} {c : F
   · rintro ⟨hvalid, hfacet⟩
     exact ⟨hvalid, hfacet⟩
 
-/-- A facet-defining inequality is valid on the ambient set. -/
-theorem facet_defining_inequality_valid {n : ℕ} {P : Set (Fin n → ℝ)}
-    {c : Fin n → ℝ} {δ : ℝ} (h : facet_defining_inequality P c δ) :
-    is_valid_inequality P c δ :=
-  h.valid
-
-/-- The equality set of a facet-defining inequality is a facet. -/
-theorem facet_defining_inequality_is_facet {n : ℕ} {P : Set (Fin n → ℝ)}
-    {c : Fin n → ℝ} {δ : ℝ} (h : facet_defining_inequality P c δ) :
-    is_facet P (face_set P c δ) :=
-  h.facet
-
 section
 
 variable {k : ℕ}
@@ -191,7 +174,7 @@ theorem isNontrivialFacetDefiningGeInequality_iff_isNontrivialValidGeInequality
     isNontrivialValidGeInequality_iff_is_valid_inequality_neg]
   constructor
   · rintro ⟨hfacet, hnontrivial⟩
-    exact ⟨hfacet, facet_defining_inequality_valid hfacet, hnontrivial⟩
+    exact ⟨hfacet, hfacet.valid, hnontrivial⟩
   · rintro ⟨hfacet, hvalid, hnontrivial⟩
     exact ⟨hfacet, hnontrivial⟩
 
@@ -234,7 +217,7 @@ theorem isValidInequalityNeg
     {δ : ℝ}
     (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
     is_valid_inequality P (-γ) (-δ) :=
-  facet_defining_inequality_valid h.facetDefiningNeg
+  h.facetDefiningNeg.valid
 
 /-- The equality section of a nontrivial facet-defining lower inequality is a facet of `P`. -/
 theorem isFacet
@@ -243,7 +226,7 @@ theorem isFacet
     {δ : ℝ}
     (h : IsNontrivialFacetDefiningGeInequality P γ δ) :
     is_facet P (face_set P γ δ) := by
-  simpa [face_set_neg_eq] using facet_defining_inequality_is_facet h.facetDefiningNeg
+  simpa [face_set_neg_eq] using h.facetDefiningNeg.facet
 
 end IsNontrivialFacetDefiningGeInequality
 

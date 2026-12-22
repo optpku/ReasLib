@@ -15,7 +15,6 @@ import Mathlib.Topology.Maps.Proper.Basic
 
 section
 
-
 noncomputable section
 
 open Bundle Manifold Set Filter Function
@@ -78,16 +77,11 @@ theorem exists_local_velocityExtension {γ : ℝ → DifferentialGeometry.Topolo
   · rintro y ⟨hyV, -⟩
     rw [hleft y hyV]
 
-theorem coe_add_intCast_period (x : ℝ) (k : ℤ) :
-    ((x + (k : ℝ) : ℝ) : DifferentialGeometry.Topology.loopCircle) = (x : DifferentialGeometry.Topology.loopCircle) := by
-  rw [show x + (k : ℝ) = x + k • (1 : ℝ) by simp [zsmul_eq_mul]]
-  rw [AddCircle.coe_add, AddCircle.coe_zsmul, AddCircle.coe_period (1 : ℝ), smul_zero, add_zero]
-
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem graphLift_add_intCast {γ : ℝ → DifferentialGeometry.Topology.freeLoop E} (t x : ℝ) (k : ℤ) :
     graphLift γ (t, x + (k : ℝ)) = graphLift γ (t, x) := by
   simp only [graphLift, Prod.mk.injEq, true_and]
-  rw [coe_add_intCast_period]
+  rw [DifferentialGeometry.Topology.loopCircle_coe_add_intCast]
 
 omit [FiniteDimensional ℝ E] in
 theorem velocityLift_add_intCast {γ : ℝ → DifferentialGeometry.Topology.freeLoop E} (t x : ℝ) (k : ℤ) :
@@ -95,21 +89,12 @@ theorem velocityLift_add_intCast {γ : ℝ → DifferentialGeometry.Topology.fre
   have hfun : (fun s : ℝ => γ s ((x + (k : ℝ) : ℝ) : DifferentialGeometry.Topology.loopCircle)) =
       (fun s : ℝ => γ s (x : DifferentialGeometry.Topology.loopCircle)) := by
     funext s
-    rw [coe_add_intCast_period]
+    rw [DifferentialGeometry.Topology.loopCircle_coe_add_intCast]
   simp only [velocityLift, hfun]
-
-theorem exists_lift_mem_Ico (z : DifferentialGeometry.Topology.loopCircle) :
-    ∃ x : ℝ, x ∈ Ico (0 : ℝ) 1 ∧ (x : DifferentialGeometry.Topology.loopCircle) = z := by
-  have hp : (0 : ℝ) < 1 := by norm_num
-  refine ⟨((QuotientAddGroup.equivIcoMod hp 0 z : Set.Ico (0:ℝ) (0 + 1)) : ℝ), ?_, ?_⟩
-  · simpa using (QuotientAddGroup.equivIcoMod hp 0 z).2
-  · have h := (QuotientAddGroup.equivIcoMod hp 0).symm_apply_apply z
-    rw [QuotientAddGroup.equivIcoMod_symm_apply] at h
-    exact h
 
 theorem exists_lift_mem_Icc (z : DifferentialGeometry.Topology.loopCircle) :
     ∃ x : ℝ, x ∈ Icc (0 : ℝ) 1 ∧ (x : DifferentialGeometry.Topology.loopCircle) = z := by
-  obtain ⟨x, hx, hxz⟩ := exists_lift_mem_Ico z
+  obtain ⟨x, hx, hxz⟩ := DifferentialGeometry.Topology.exists_lift_mem_Ico z
   exact ⟨x, ⟨hx.1, hx.2.le⟩, hxz⟩
 
 omit [FiniteDimensional ℝ E] in

@@ -109,10 +109,10 @@ theorem prod
     (hB : Algebra.FiniteType.QuasiFinite A B)
     (hC : Algebra.FiniteType.QuasiFinite A C) :
     Algebra.FiniteType.QuasiFinite A (B × C) := by
-  letI : Algebra.FiniteType A B := hB.1
-  letI : Algebra.FiniteType A C := hC.1
-  letI : Algebra.QuasiFinite A B := hB.2
-  letI : Algebra.QuasiFinite A C := hC.2
+  let : Algebra.FiniteType A B := hB.1
+  let : Algebra.FiniteType A C := hC.1
+  let : Algebra.QuasiFinite A B := hB.2
+  let : Algebra.QuasiFinite A C := hC.2
   refine ⟨inferInstance, ⟨fun P hP ↦ ?_⟩⟩
   exact Module.Finite.equiv
     (_root_.TensorProduct.prodRight A P.ResidueField P.ResidueField B C).symm

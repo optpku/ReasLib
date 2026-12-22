@@ -39,9 +39,9 @@ def integralHomologyOneContractibleCoverEquiv [PathConnectedSpace X] (A B : Set 
     [ContractibleSpace A] [ContractibleSpace B]
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ) :
     integralSingularHomology 1 X ≃ₗ[ℤ]
-      LinearMap.ker (integralSingularHomologyMap 0 (singularSubspaceInclusion (subspaceIntersection A B))) :=
+      LinearMap.ker (integralSingularHomologyMap 0 (singularSubspaceInclusion (Set.subspaceIntersection A B))) :=
   ((integralAbsoluteToRelativeOneIsoOfContractible A).toLinearEquiv.trans
     (integralRelativeOpenExcisionIso 1 A B hA hB hcover).symm.toLinearEquiv).trans
-      (integralRelativeConnectingZeroKernelEquiv (subspaceIntersection A B))
+      (integralRelativeConnectingZeroKernelEquiv (Set.subspaceIntersection A B))
 
 end DifferentialGeometry.Topology

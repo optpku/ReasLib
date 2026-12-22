@@ -23,14 +23,6 @@ namespace CheegerGromovCompactness
 open Bundle
 open scoped Manifold ContDiff
 
-private theorem add_sub_add_sub_eq_sub_sub {A : Type*} [AddCommGroup A] (a b c d : A) :
-    (a - d) + (b - c) = (b - d) - (c - a) := by
-  abel
-
-private theorem sub_eq_sub_add_sub {A : Type*} [AddCommGroup A] (a b c : A) :
-    a - c = (b - c) + (a - b) := by
-  abel
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -457,7 +449,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
           = (Pr - Tensor0SBundle.metricTensorField (I := I) h')
             - (P₂r - D₂.reverse.pullback) := by
         rw [hδ₀rdef, hδ₁rdef]
-        exact add_sub_add_sub_eq_sub_sub _ _ _ _
+        exact Internal.add_sub_add_sub_eq_sub_sub _ _ _ _
       apply Tensor0SBundle.tensor0SSpace_ext (I := I) (2 + (a' + 1)) y
       intro slots
       change Tensor0SBundle.Tensor0SSpace.eval
@@ -492,7 +484,7 @@ noncomputable def PartialDiffeomorphMetricApproximationBounds.transReverse
         = δ₀r y + δ₁r y := by
       simp only [hδ₀rdef, hδ₁rdef, ContMDiffSection.coe_sub, Pi.sub_apply]
       rw [← h3]
-      exact sub_eq_sub_add_sub _ _ _
+      exact Internal.sub_eq_sub_add_sub _ _ _
     unfold metricTensorErrorNorm
     rw [hval]
     obtain ⟨basis, hON⟩ :=

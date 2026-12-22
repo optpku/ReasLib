@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.DirectedPair
 public import ReasLib.Optimization.NetworkFlow.Circulation
 public import Mathlib.LinearAlgebra.Matrix.Defs
 import ReasLib.Optimization.Farkas
@@ -46,38 +47,25 @@ namespace AsymmetricTravelingSalesmanProblem.MTZRelaxation
 
 open NetworkFlow
 
-/-- The directed arc set of the loopless complete digraph on `Fin n`. -/
-abbrev Arc (n : ℕ) := {ij : Fin n × Fin n // ij.1 ≠ ij.2}
-
 /-- The `x`-coordinate space indexed by the directed arcs of the loopless complete digraph on
 `Fin n`. -/
-abbrev ArcCoords (n : ℕ) := Arc n → ℝ
+abbrev ArcCoords (n : ℕ) := Fin.DirectedPair n → ℝ
 
 /-- The MTZ potential coordinates indexed by the vertices of `Fin n`. -/
 abbrev PotentialCoords (n : ℕ) := Fin n → ℝ
 
-/-- The tail of a directed arc. -/
-@[expose]
-def Arc.tail {n : ℕ} (a : Arc n) : Fin n :=
-  a.1.1
-
-/-- The head of a directed arc. -/
-@[expose]
-def Arc.head {n : ℕ} (a : Arc n) : Fin n :=
-  a.1.2
-
 /-- The arcs whose tail and head both lie in the vertex subset `S`. -/
 @[expose]
-def internalArcs {n : ℕ} (S : Finset (Fin n)) : Finset (Arc n) :=
-  Finset.univ.filter fun a ↦ Arc.tail a ∈ S ∧ Arc.head a ∈ S
+def internalArcs {n : ℕ} (S : Finset (Fin n)) : Finset (Fin.DirectedPair n) :=
+  Finset.univ.filter fun a ↦ Fin.DirectedPair.tail a ∈ S ∧ Fin.DirectedPair.head a ∈ S
 
 /-- The common degree and nonnegativity constraints used by the subtour and MTZ formulations of
 the asymmetric traveling salesman problem. -/
 @[expose]
 def degreeConstraints {n : ℕ} (x : ArcCoords n) : Prop :=
-  (∀ v : Fin n, outgoing Arc.tail x v = 1) ∧
-    (∀ v : Fin n, incoming Arc.head x v = 1) ∧
-      ∀ a : Arc n, 0 ≤ x a
+  (∀ v : Fin n, flowAt Fin.DirectedPair.tail x v = 1) ∧
+    (∀ v : Fin n, flowAt Fin.DirectedPair.head x v = 1) ∧
+      ∀ a : Fin.DirectedPair n, 0 ≤ x a
 
 /-- The subtour-elimination polyhedron: arc-vectors satisfying the degree constraints and every
 proper nonempty subtour inequality `x(A(S)) ≤ |S| - 1`. -/
@@ -107,8 +95,8 @@ def mtzPolyhedron {n : ℕ} (root : Fin n) : Set (ArcCoords n × PotentialCoords
   {xu | degreeConstraints xu.1 ∧
     xu.2 root = 0 ∧
       (∀ v : Fin n, v ≠ root → 1 ≤ xu.2 v ∧ xu.2 v ≤ (n - 1 : ℝ)) ∧
-        ∀ a : Arc n, Arc.tail a ≠ root → Arc.head a ≠ root →
-          xu.2 (Arc.tail a) - xu.2 (Arc.head a) + (n : ℝ) * xu.1 a ≤ (n - 1 : ℝ)}
+        ∀ a : Fin.DirectedPair n, Fin.DirectedPair.tail a ≠ root → Fin.DirectedPair.head a ≠ root →
+          xu.2 (Fin.DirectedPair.tail a) - xu.2 (Fin.DirectedPair.head a) + (n : ℝ) * xu.1 a ≤ (n - 1 : ℝ)}
 
 /-- Membership in `mtzPolyhedron root` is exactly the conjunction of the degree constraints,
 the root normalization, the vertex-potential bounds, and the MTZ arc inequalities. -/
@@ -120,8 +108,8 @@ theorem mem_mtzPolyhedron_iff
       degreeConstraints xu.1 ∧
         xu.2 root = 0 ∧
           (∀ v : Fin n, v ≠ root → 1 ≤ xu.2 v ∧ xu.2 v ≤ (n - 1 : ℝ)) ∧
-            (∀ a : Arc n, Arc.tail a ≠ root → Arc.head a ≠ root →
-              xu.2 (Arc.tail a) - xu.2 (Arc.head a) + (n : ℝ) * xu.1 a ≤ (n - 1 : ℝ)) := by
+            (∀ a : Fin.DirectedPair n, Fin.DirectedPair.tail a ≠ root → Fin.DirectedPair.head a ≠ root →
+              xu.2 (Fin.DirectedPair.tail a) - xu.2 (Fin.DirectedPair.head a) + (n : ℝ) * xu.1 a ≤ (n - 1 : ℝ)) := by
   -- This is just the defining expansion of `mtzPolyhedron`.
   rfl
 
@@ -169,43 +157,25 @@ theorem restrictNonrootPotential_extendNonrootPotential
 @[expose]
 def rootToNonrootArc
     {n : ℕ} (root : Fin n) (v : NonrootVertex root) :
-    Arc n :=
+    Fin.DirectedPair n :=
   ⟨(root, v.1), fun h ↦ v.2 h.symm⟩
 
 /-- The canonical arc from a nonroot vertex to `root`. -/
 @[expose]
 def nonrootToRootArc
     {n : ℕ} (root : Fin n) (v : NonrootVertex root) :
-    Arc n :=
+    Fin.DirectedPair n :=
   ⟨(v.1, root), v.2⟩
-
-/-- If an arc leaves `root`, then its head is nonroot. -/
-theorem Arc.head_ne_root_of_tail_eq_root
-    {n : ℕ} {root : Fin n} {a : Arc n}
-    (htail : Arc.tail a = root) :
-    Arc.head a ≠ root := by
-  -- A loopless arc cannot have both endpoints equal to `root`.
-  intro hhead
-  exact a.2 (htail.trans hhead.symm)
-
-/-- If an arc enters `root`, then its tail is nonroot. -/
-theorem Arc.tail_ne_root_of_head_eq_root
-    {n : ℕ} {root : Fin n} {a : Arc n}
-    (hhead : Arc.head a = root) :
-    Arc.tail a ≠ root := by
-  -- A loopless arc cannot have both endpoints equal to `root`.
-  intro htail
-  exact a.2 (htail.trans hhead.symm)
 
 /-- The omitted-root incidence matrix whose rows are arcs and whose
 columns are the nonroot vertices. -/
 @[expose]
 def augmentedMtzMatrix
     {n : ℕ} (root : Fin n) :
-    Matrix (Arc n) (NonrootVertex root) ℝ :=
+    Matrix (Fin.DirectedPair n) (NonrootVertex root) ℝ :=
   fun a v ↦
-    (if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-      (if Arc.head a = v.1 then (1 : ℝ) else 0)
+    (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+      (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0)
 
 /-- The right-hand side of the omitted-root MTZ system. Root-outgoing rows
 encode `1 ≤ z`, root-incoming rows encode `z ≤ n - 1`, and the remaining rows encode the usual MTZ
@@ -213,40 +183,40 @@ arc inequalities. -/
 @[expose]
 def augmentedMtzRhs
     {n : ℕ} (root : Fin n) (x : ArcCoords n) :
-    Arc n → ℝ :=
+    Fin.DirectedPair n → ℝ :=
   fun a ↦
-    if Arc.tail a = root then
+    if Fin.DirectedPair.tail a = root then
       (-1 : ℝ)
     else
-      (n - 1 : ℝ) - if Arc.head a = root then 0 else (n : ℝ) * x a
+      (n - 1 : ℝ) - if Fin.DirectedPair.head a = root then 0 else (n : ℝ) * x a
 
 /-- Summing the tail-indicator column recovers the omitted-root extension
 at the tail endpoint. -/
 private theorem sum_tailIndicator_mul_eq_extendNonrootPotential
     {n : ℕ} {root : Fin n}
-    (z : NonrootVertex root → ℝ) (a : Arc n) :
-    ∑ v : NonrootVertex root, (if Arc.tail a = v.1 then (1 : ℝ) else 0) * z v =
-      extendNonrootPotential root z (Arc.tail a) := by
+    (z : NonrootVertex root → ℝ) (a : Fin.DirectedPair n) :
+    ∑ v : NonrootVertex root, (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) * z v =
+      extendNonrootPotential root z (Fin.DirectedPair.tail a) := by
   classical
-  by_cases htail : Arc.tail a = root
+  by_cases htail : Fin.DirectedPair.tail a = root
   · -- If the tail is `root`, every indicator term vanishes and so does the extension.
-    have hzero : ∀ v : NonrootVertex root, Arc.tail a ≠ v.1 := by
+    have hzero : ∀ v : NonrootVertex root, Fin.DirectedPair.tail a ≠ v.1 := by
       intro v
       simpa [htail, eq_comm] using v.2
     have hsum :
-        ∑ v : NonrootVertex root, (if Arc.tail a = v.1 then (1 : ℝ) else 0) * z v = 0 := by
+        ∑ v : NonrootVertex root, (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) * z v = 0 := by
       refine Finset.sum_eq_zero ?_
       intro v hv
       simp [hzero v]
     simpa [extendNonrootPotential, htail] using hsum
   · -- If the tail is nonroot, only the matching subtype contributes to the sum.
-    let vtail : NonrootVertex root := ⟨Arc.tail a, htail⟩
+    let vtail : NonrootVertex root := ⟨Fin.DirectedPair.tail a, htail⟩
     have hsingle :
-        ∑ v : NonrootVertex root, (if Arc.tail a = v.1 then (1 : ℝ) else 0) * z v = z vtail := by
+        ∑ v : NonrootVertex root, (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) * z v = z vtail := by
       rw [Finset.sum_eq_single vtail]
       · simp [vtail]
       · intro v hv hne
-        have hneq : Arc.tail a ≠ v.1 := by
+        have hneq : Fin.DirectedPair.tail a ≠ v.1 := by
           intro hval
           apply hne
           exact Subtype.ext (by simpa [vtail] using hval.symm)
@@ -259,29 +229,29 @@ private theorem sum_tailIndicator_mul_eq_extendNonrootPotential
 at the head endpoint. -/
 private theorem sum_headIndicator_mul_eq_extendNonrootPotential
     {n : ℕ} {root : Fin n}
-    (z : NonrootVertex root → ℝ) (a : Arc n) :
-    ∑ v : NonrootVertex root, (if Arc.head a = v.1 then (1 : ℝ) else 0) * z v =
-      extendNonrootPotential root z (Arc.head a) := by
+    (z : NonrootVertex root → ℝ) (a : Fin.DirectedPair n) :
+    ∑ v : NonrootVertex root, (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) * z v =
+      extendNonrootPotential root z (Fin.DirectedPair.head a) := by
   classical
-  by_cases hhead : Arc.head a = root
+  by_cases hhead : Fin.DirectedPair.head a = root
   · -- If the head is `root`, every indicator term vanishes and so does the extension.
-    have hzero : ∀ v : NonrootVertex root, Arc.head a ≠ v.1 := by
+    have hzero : ∀ v : NonrootVertex root, Fin.DirectedPair.head a ≠ v.1 := by
       intro v
       simpa [hhead, eq_comm] using v.2
     have hsum :
-        ∑ v : NonrootVertex root, (if Arc.head a = v.1 then (1 : ℝ) else 0) * z v = 0 := by
+        ∑ v : NonrootVertex root, (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) * z v = 0 := by
       refine Finset.sum_eq_zero ?_
       intro v hv
       simp [hzero v]
     simpa [extendNonrootPotential, hhead] using hsum
   · -- If the head is nonroot, only the matching subtype contributes to the sum.
-    let vhead : NonrootVertex root := ⟨Arc.head a, hhead⟩
+    let vhead : NonrootVertex root := ⟨Fin.DirectedPair.head a, hhead⟩
     have hsingle :
-        ∑ v : NonrootVertex root, (if Arc.head a = v.1 then (1 : ℝ) else 0) * z v = z vhead := by
+        ∑ v : NonrootVertex root, (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) * z v = z vhead := by
       rw [Finset.sum_eq_single vhead]
       · simp [vhead]
       · intro v hv hne
-        have hneq : Arc.head a ≠ v.1 := by
+        have hneq : Fin.DirectedPair.head a ≠ v.1 := by
           intro hval
           apply hne
           exact Subtype.ext (by simpa [vhead] using hval.symm)
@@ -294,28 +264,28 @@ private theorem sum_headIndicator_mul_eq_extendNonrootPotential
 difference of the extended potentials at the tail and head endpoints. -/
 theorem augmentedMtzMatrix_mulVec_apply
     {n : ℕ} {root : Fin n}
-    (z : NonrootVertex root → ℝ) (a : Arc n) :
+    (z : NonrootVertex root → ℝ) (a : Fin.DirectedPair n) :
     (augmentedMtzMatrix root *ᵥ z) a =
-      extendNonrootPotential root z (Arc.tail a) -
-        extendNonrootPotential root z (Arc.head a) := by
+      extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+        extendNonrootPotential root z (Fin.DirectedPair.head a) := by
   -- Expand the row action and separate the tail and head indicator sums.
   calc
     (augmentedMtzMatrix root *ᵥ z) a
         = ∑ v : NonrootVertex root,
-            ((if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-                (if Arc.head a = v.1 then (1 : ℝ) else 0)) * z v := by
+            ((if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+                (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0)) * z v := by
             simp [augmentedMtzMatrix, Matrix.mulVec, dotProduct]
     _ = ∑ v : NonrootVertex root,
-          ((if Arc.tail a = v.1 then (1 : ℝ) else 0) * z v -
-            (if Arc.head a = v.1 then (1 : ℝ) else 0) * z v) := by
+          ((if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) * z v -
+            (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) * z v) := by
             refine Finset.sum_congr rfl ?_
             intro v hv
             rw [sub_mul]
-    _ = ∑ v : NonrootVertex root, (if Arc.tail a = v.1 then (1 : ℝ) else 0) * z v -
-          ∑ v : NonrootVertex root, (if Arc.head a = v.1 then (1 : ℝ) else 0) * z v := by
+    _ = ∑ v : NonrootVertex root, (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) * z v -
+          ∑ v : NonrootVertex root, (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) * z v := by
             rw [Finset.sum_sub_distrib]
-    _ = extendNonrootPotential root z (Arc.tail a) -
-          extendNonrootPotential root z (Arc.head a) := by
+    _ = extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+          extendNonrootPotential root z (Fin.DirectedPair.head a) := by
             rw [sum_tailIndicator_mul_eq_extendNonrootPotential,
               sum_headIndicator_mul_eq_extendNonrootPotential]
 
@@ -327,9 +297,9 @@ theorem existsNonrootPotential_iff_augmentedMtzSystem
     {x : ArcCoords n} :
     (∃ z : NonrootVertex root → ℝ,
       (∀ v : NonrootVertex root, 1 ≤ z v ∧ z v ≤ (n - 1 : ℝ)) ∧
-        (∀ a : Arc n, Arc.tail a ≠ root → Arc.head a ≠ root →
-          extendNonrootPotential root z (Arc.tail a) -
-              extendNonrootPotential root z (Arc.head a) +
+        (∀ a : Fin.DirectedPair n, Fin.DirectedPair.tail a ≠ root → Fin.DirectedPair.head a ≠ root →
+          extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+              extendNonrootPotential root z (Fin.DirectedPair.head a) +
                 (n : ℝ) * x a ≤
             (n - 1 : ℝ))) ↔
       ∃ z : NonrootVertex root → ℝ, augmentedMtzMatrix root *ᵥ z ≤ augmentedMtzRhs root x := by
@@ -338,24 +308,24 @@ theorem existsNonrootPotential_iff_augmentedMtzSystem
     refine ⟨z, ?_⟩
     intro a
     -- Match each row with the corresponding MTZ bound or arc inequality.
-    by_cases htail : Arc.tail a = root
-    · have hhead : Arc.head a ≠ root := Arc.head_ne_root_of_tail_eq_root htail
-      let vhead : NonrootVertex root := ⟨Arc.head a, hhead⟩
+    by_cases htail : Fin.DirectedPair.tail a = root
+    · have hhead : Fin.DirectedPair.head a ≠ root := Fin.DirectedPair.head_ne_of_tail_eq htail
+      let vhead : NonrootVertex root := ⟨Fin.DirectedPair.head a, hhead⟩
       have hbound : 1 ≤ z vhead := (hz_bounds vhead).1
       have hrow : -z vhead ≤ (-1 : ℝ) := by
         linarith
       simpa [augmentedMtzRhs, htail, augmentedMtzMatrix_mulVec_apply,
         extendNonrootPotential_apply_root, extendNonrootPotential_apply_of_ne, vhead, hhead] using
         hrow
-    · by_cases hhead : Arc.head a = root
-      · let vtail : NonrootVertex root := ⟨Arc.tail a, htail⟩
+    · by_cases hhead : Fin.DirectedPair.head a = root
+      · let vtail : NonrootVertex root := ⟨Fin.DirectedPair.tail a, htail⟩
         have hbound : z vtail ≤ (n - 1 : ℝ) := (hz_bounds vtail).2
         simpa [augmentedMtzRhs, htail, hhead, augmentedMtzMatrix_mulVec_apply,
           extendNonrootPotential_apply_root, extendNonrootPotential_apply_of_ne, vtail] using
           hbound
       · have harc :
-          extendNonrootPotential root z (Arc.tail a) -
-              extendNonrootPotential root z (Arc.head a) ≤
+          extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+              extendNonrootPotential root z (Fin.DirectedPair.head a) ≤
             (n - 1 : ℝ) - (n : ℝ) * x a := by
           linarith [hz_arcs a htail hhead]
         simpa [augmentedMtzRhs, htail, hhead, augmentedMtzMatrix_mulVec_apply] using harc
@@ -369,13 +339,13 @@ theorem existsNonrootPotential_iff_augmentedMtzSystem
         hz_system (nonrootToRootArc root v)
       have hlower' : 1 ≤ z v := by
         have hrow :
-            extendNonrootPotential root z (Arc.tail (rootToNonrootArc root v)) -
-                extendNonrootPotential root z (Arc.head (rootToNonrootArc root v)) ≤
+            extendNonrootPotential root z (Fin.DirectedPair.tail (rootToNonrootArc root v)) -
+                extendNonrootPotential root z (Fin.DirectedPair.head (rootToNonrootArc root v)) ≤
               augmentedMtzRhs root x (rootToNonrootArc root v) := by
           simpa [augmentedMtzMatrix_mulVec_apply] using hlower
-        have htail_arc : Arc.tail (rootToNonrootArc root v) = root := by
+        have htail_arc : Fin.DirectedPair.tail (rootToNonrootArc root v) = root := by
           rfl
-        have hhead_arc : Arc.head (rootToNonrootArc root v) = v.1 := by
+        have hhead_arc : Fin.DirectedPair.head (rootToNonrootArc root v) = v.1 := by
           rfl
         rw [htail_arc, hhead_arc] at hrow
         rw [extendNonrootPotential_apply_root] at hrow
@@ -391,13 +361,13 @@ theorem existsNonrootPotential_iff_augmentedMtzSystem
         linarith
       have hupper' : z v ≤ (n - 1 : ℝ) := by
         have hrow :
-            extendNonrootPotential root z (Arc.tail (nonrootToRootArc root v)) -
-                extendNonrootPotential root z (Arc.head (nonrootToRootArc root v)) ≤
+            extendNonrootPotential root z (Fin.DirectedPair.tail (nonrootToRootArc root v)) -
+                extendNonrootPotential root z (Fin.DirectedPair.head (nonrootToRootArc root v)) ≤
               augmentedMtzRhs root x (nonrootToRootArc root v) := by
           simpa [augmentedMtzMatrix_mulVec_apply] using hupper
-        have htail_arc : Arc.tail (nonrootToRootArc root v) = v.1 := by
+        have htail_arc : Fin.DirectedPair.tail (nonrootToRootArc root v) = v.1 := by
           rfl
-        have hhead_arc : Arc.head (nonrootToRootArc root v) = root := by
+        have hhead_arc : Fin.DirectedPair.head (nonrootToRootArc root v) = root := by
           rfl
         rw [htail_arc, hhead_arc] at hrow
         have htail_eval : extendNonrootPotential root z v.1 = z v := by
@@ -415,8 +385,8 @@ theorem existsNonrootPotential_iff_augmentedMtzSystem
       -- A nonroot-to-nonroot row is exactly the standard MTZ arc inequality.
       have hrow := hz_system a
       have hrow' :
-          extendNonrootPotential root z (Arc.tail a) -
-              extendNonrootPotential root z (Arc.head a) ≤
+          extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+              extendNonrootPotential root z (Fin.DirectedPair.head a) ≤
             (n - 1 : ℝ) - (n : ℝ) * x a := by
         simpa [augmentedMtzRhs, htail, hhead, augmentedMtzMatrix_mulVec_apply] using hrow
       linarith
@@ -431,9 +401,9 @@ theorem mem_image_fst_mtzPolyhedron_iff_existsNonrootPotential
       degreeConstraints x ∧
         ∃ z : NonrootVertex root → ℝ,
           (∀ v : NonrootVertex root, 1 ≤ z v ∧ z v ≤ (n - 1 : ℝ)) ∧
-            (∀ a : Arc n, Arc.tail a ≠ root → Arc.head a ≠ root →
-              extendNonrootPotential root z (Arc.tail a) -
-                  extendNonrootPotential root z (Arc.head a) +
+            (∀ a : Fin.DirectedPair n, Fin.DirectedPair.tail a ≠ root → Fin.DirectedPair.head a ≠ root →
+              extendNonrootPotential root z (Fin.DirectedPair.tail a) -
+                  extendNonrootPotential root z (Fin.DirectedPair.head a) +
                     (n : ℝ) * x a ≤
                 (n - 1 : ℝ)) := by
   rw [mem_image_fst_iff]
@@ -469,7 +439,7 @@ theorem mem_image_fst_mtzPolyhedron_iff_finAugmentedArcSystem
     {n : ℕ}
     {root : Fin n}
     {x : ArcCoords n}
-    (eArc : Arc n ≃ Fin (Fintype.card (Arc n)))
+    (eArc : Fin.DirectedPair n ≃ Fin (Fintype.card (Fin.DirectedPair n)))
     (ePot : NonrootVertex root ≃ Fin (Fintype.card (NonrootVertex root))) :
     x ∈ Prod.fst '' mtzPolyhedron root ↔
       degreeConstraints x ∧
@@ -487,57 +457,57 @@ flow at that vertex. -/
 private theorem sum_mul_tailIndicator_eq_outgoingFlow
     {n : ℕ} {root : Fin n}
     (u : ArcCoords n) (v : NonrootVertex root) :
-    ∑ a : Arc n, u a * (if Arc.tail a = v.1 then (1 : ℝ) else 0) =
-      outgoing Arc.tail u v.1 := by
-  -- Expanding `outgoing` turns the indicator-weighted total into the filtered outgoing sum.
-  rw [NetworkFlow.outgoing_def, NetworkFlow.outgoingArcs, Finset.sum_filter]
+    ∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) =
+      flowAt Fin.DirectedPair.tail u v.1 := by
+  -- Expanding `flowAt` turns the indicator-weighted total into the filtered outgoing sum.
+  rw [NetworkFlow.flowAt_def, NetworkFlow.arcsAt, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro a _
-  by_cases ha : Arc.tail a = v.1 <;> simp [ha]
+  by_cases ha : Fin.DirectedPair.tail a = v.1 <;> simp [ha]
 
 /-- Summing a head-indicator against an arc vector recovers the incoming
 flow at that vertex. -/
 private theorem sum_mul_headIndicator_eq_incomingFlow
     {n : ℕ} {root : Fin n}
     (u : ArcCoords n) (v : NonrootVertex root) :
-    ∑ a : Arc n, u a * (if Arc.head a = v.1 then (1 : ℝ) else 0) =
-      incoming Arc.head u v.1 := by
-  -- Expanding `incoming` turns the indicator-weighted total into the filtered incoming sum.
-  rw [NetworkFlow.incoming_def, NetworkFlow.incomingArcs, Finset.sum_filter]
+    ∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) =
+      flowAt Fin.DirectedPair.head u v.1 := by
+  -- Expanding `flowAt` turns the indicator-weighted total into the filtered incoming sum.
+  rw [NetworkFlow.flowAt_def, NetworkFlow.arcsAt, Finset.sum_filter]
   apply Finset.sum_congr rfl
   intro a _
-  by_cases ha : Arc.head a = v.1 <;> simp [ha]
+  by_cases ha : Fin.DirectedPair.head a = v.1 <;> simp [ha]
 
 /-- A vector left-annihilates the augmented MTZ matrix exactly when it satisfies flow
 conservation at every nonroot vertex. -/
 theorem vecMul_augmentedMtzMatrix_eq_zero_iff
     {n : ℕ} {root : Fin n} {u : ArcCoords n} :
     u ᵥ* augmentedMtzMatrix root = 0 ↔
-      ∀ v : NonrootVertex root, incoming Arc.head u v.1 = outgoing Arc.tail u v.1 := by
+      ∀ v : NonrootVertex root, flowAt Fin.DirectedPair.head u v.1 = flowAt Fin.DirectedPair.tail u v.1 := by
   constructor
   · intro hu v
     -- Read the zero column equation as outgoing minus incoming flow at the chosen nonroot vertex.
     have hv : (u ᵥ* augmentedMtzMatrix root) v = 0 := congrFun hu v
     have hcolumn :
         (u ᵥ* augmentedMtzMatrix root) v =
-          outgoing Arc.tail u v.1 - incoming Arc.head u v.1 := by
+          flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.head u v.1 := by
       calc
         (u ᵥ* augmentedMtzMatrix root) v
-            = ∑ a : Arc n,
+            = ∑ a : Fin.DirectedPair n,
                 u a *
-                  (((if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-                      (if Arc.head a = v.1 then (1 : ℝ) else 0))) := by
+                  (((if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+                      (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0))) := by
                 simp [Matrix.vecMul, dotProduct, augmentedMtzMatrix]
-        _ = ∑ a : Arc n,
-              (u a * (if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-                u a * (if Arc.head a = v.1 then (1 : ℝ) else 0)) := by
+        _ = ∑ a : Fin.DirectedPair n,
+              (u a * (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+                u a * (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0)) := by
               refine Finset.sum_congr rfl ?_
               intro a ha
               ring
-        _ = (∑ a : Arc n, u a * (if Arc.tail a = v.1 then (1 : ℝ) else 0)) -
-              ∑ a : Arc n, u a * (if Arc.head a = v.1 then (1 : ℝ) else 0) := by
+        _ = (∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0)) -
+              ∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) := by
               rw [Finset.sum_sub_distrib]
-        _ = outgoing Arc.tail u v.1 - incoming Arc.head u v.1 := by
+        _ = flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.head u v.1 := by
               rw [sum_mul_tailIndicator_eq_outgoingFlow, sum_mul_headIndicator_eq_incomingFlow]
     rw [hcolumn] at hv
     linarith
@@ -546,29 +516,29 @@ theorem vecMul_augmentedMtzMatrix_eq_zero_iff
     -- Conversely, the nonroot balance equations rewrite each column evaluation to zero.
     have hcolumn :
         (u ᵥ* augmentedMtzMatrix root) v =
-          outgoing Arc.tail u v.1 - incoming Arc.head u v.1 := by
+          flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.head u v.1 := by
       calc
         (u ᵥ* augmentedMtzMatrix root) v
-            = ∑ a : Arc n,
+            = ∑ a : Fin.DirectedPair n,
                 u a *
-                  (((if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-                      (if Arc.head a = v.1 then (1 : ℝ) else 0))) := by
+                  (((if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+                      (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0))) := by
                 simp [Matrix.vecMul, dotProduct, augmentedMtzMatrix]
-        _ = ∑ a : Arc n,
-              (u a * (if Arc.tail a = v.1 then (1 : ℝ) else 0) -
-                u a * (if Arc.head a = v.1 then (1 : ℝ) else 0)) := by
+        _ = ∑ a : Fin.DirectedPair n,
+              (u a * (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0) -
+                u a * (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0)) := by
               refine Finset.sum_congr rfl ?_
               intro a ha
               ring
-        _ = (∑ a : Arc n, u a * (if Arc.tail a = v.1 then (1 : ℝ) else 0)) -
-              ∑ a : Arc n, u a * (if Arc.head a = v.1 then (1 : ℝ) else 0) := by
+        _ = (∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.tail a = v.1 then (1 : ℝ) else 0)) -
+              ∑ a : Fin.DirectedPair n, u a * (if Fin.DirectedPair.head a = v.1 then (1 : ℝ) else 0) := by
               rw [Finset.sum_sub_distrib]
-        _ = outgoing Arc.tail u v.1 - incoming Arc.head u v.1 := by
+        _ = flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.head u v.1 := by
               rw [sum_mul_tailIndicator_eq_outgoingFlow, sum_mul_headIndicator_eq_incomingFlow]
     rw [hcolumn]
     calc
-      outgoing Arc.tail u v.1 - incoming Arc.head u v.1
-          = outgoing Arc.tail u v.1 - outgoing Arc.tail u v.1 := by
+      flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.head u v.1
+          = flowAt Fin.DirectedPair.tail u v.1 - flowAt Fin.DirectedPair.tail u v.1 := by
               rw [hbal v]
       _ = 0 := by ring
 
@@ -577,7 +547,7 @@ circulation on the complete loopless digraph. -/
 theorem mem_circulationCone_of_vecMul_augmentedMtzMatrix_eq_zero
     {n : ℕ} {root : Fin n} {u : ArcCoords n}
     (hu_nonneg : 0 ≤ u) (hu_ann : u ᵥ* augmentedMtzMatrix root = 0) :
-    u ∈ circulationCone Arc.tail Arc.head := by
+    u ∈ circulationCone Fin.DirectedPair.tail Fin.DirectedPair.head := by
   -- The annihilation equations give nonroot balance, and the root balance follows by total-flow
   -- conservation.
   rw [NetworkFlow.mem_circulationCone_iff, NetworkFlow.isCirculation_iff]
@@ -585,7 +555,7 @@ theorem mem_circulationCone_of_vecMul_augmentedMtzMatrix_eq_zero
   · intro v
     by_cases hv : v = root
     · simpa only [hv] using
-        balance_at_root_of_balance_off_root (root := root) Arc.tail Arc.head u
+        balance_at_root_of_balance_off_root (root := root) Fin.DirectedPair.tail Fin.DirectedPair.head u
           ((vecMul_augmentedMtzMatrix_eq_zero_iff).1 hu_ann)
     · exact (vecMul_augmentedMtzMatrix_eq_zero_iff).1 hu_ann ⟨v, hv⟩
   · intro a
@@ -594,58 +564,58 @@ theorem mem_circulationCone_of_vecMul_augmentedMtzMatrix_eq_zero
 /-- If `root` lies on a simple circuit, exactly one circuit arc leaves
 `root`. -/
 private theorem simpleCircuit_outgoingRootArc_card_one
-    {n : ℕ} {root : Fin n} {C : Finset (Arc n)}
-    (hC : IsSimpleCircuit Arc.tail Arc.head C)
-    (hroot : root ∈ circuitVertexSet Arc.tail Arc.head C) :
-    outgoingArcCount Arc.tail C root = 1 := by
+    {n : ℕ} {root : Fin n} {C : Finset (Fin.DirectedPair n)}
+    (hC : IsSimpleCircuit Fin.DirectedPair.tail Fin.DirectedPair.head C)
+    (hroot : root ∈ circuitVertexSet Fin.DirectedPair.tail Fin.DirectedPair.head C) :
+    arcCountAt Fin.DirectedPair.tail C root = 1 := by
   -- This is the outgoing half of the one-in-one-out condition at `root`.
   exact (hC.one_in_one_out root hroot).2
 
 /-- If `root` lies on a simple circuit, exactly one circuit arc enters
 `root`. -/
 private theorem simpleCircuit_incomingRootArc_card_one
-    {n : ℕ} {root : Fin n} {C : Finset (Arc n)}
-    (hC : IsSimpleCircuit Arc.tail Arc.head C)
-    (hroot : root ∈ circuitVertexSet Arc.tail Arc.head C) :
-    incomingArcCount Arc.head C root = 1 := by
+    {n : ℕ} {root : Fin n} {C : Finset (Fin.DirectedPair n)}
+    (hC : IsSimpleCircuit Fin.DirectedPair.tail Fin.DirectedPair.head C)
+    (hroot : root ∈ circuitVertexSet Fin.DirectedPair.tail Fin.DirectedPair.head C) :
+    arcCountAt Fin.DirectedPair.head C root = 1 := by
   -- This is the incoming half of the one-in-one-out condition at `root`.
   exact (hC.one_in_one_out root hroot).1
 
 /-- A root-free simple circuit satisfies the augmented MTZ right-hand-side
 inequality at every subtour-feasible point. -/
 private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootFree
-    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Arc n)}
+    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Fin.DirectedPair n)}
     (hx : x ∈ subtourPolyhedron n)
-    (hC : IsSimpleCircuit Arc.tail Arc.head C)
-    (hroot : root ∉ circuitVertexSet Arc.tail Arc.head C) :
+    (hC : IsSimpleCircuit Fin.DirectedPair.tail Fin.DirectedPair.head C)
+    (hroot : root ∉ circuitVertexSet Fin.DirectedPair.tail Fin.DirectedPair.head C) :
     0 ≤ circuitCharacteristicVector C ⬝ᵥ augmentedMtzRhs root x := by
   classical
-  let S : Finset (Fin n) := circuitVertices Arc.tail Arc.head C
-  have hx_nonneg : ∀ a : Arc n, 0 ≤ x a := (mem_subtourPolyhedron_iff.mp hx).1.2.2
+  let S : Finset (Fin n) := circuitVertices Fin.DirectedPair.tail Fin.DirectedPair.head C
+  have hx_nonneg : ∀ a : Fin.DirectedPair n, 0 ≤ x a := (mem_subtourPolyhedron_iff.mp hx).1.2.2
   have hsubtour :=
     (mem_subtourPolyhedron_iff.mp hx).2
   have hS_nonempty : S.Nonempty := by
     -- A simple circuit has an arc, so its vertex set is nonempty.
     rcases hC.nonempty with ⟨a, ha⟩
-    refine ⟨Arc.tail a, ?_⟩
-    exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.tail a)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.tail a)).2 ⟨a, ha, Or.inl rfl⟩)
+    refine ⟨Fin.DirectedPair.tail a, ?_⟩
+    exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2 ⟨a, ha, Or.inl rfl⟩)
   have hroot_not_mem_S : root ∉ S := by
     -- The root-free hypothesis transfers from the set-valued to the finset-valued vertex set.
     intro hmem
-    exact hroot ((mem_circuitVertices_iff Arc.tail Arc.head C root).1 hmem)
+    exact hroot ((mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C root).1 hmem)
   have hS_card_lt : S.card < n := by
     -- Missing the root forces the circuit vertex set to be a proper subset of `Fin n`.
     simpa [S] using Finset.card_lt_univ_of_notMem hroot_not_mem_S
   have hC_subset_internal : C ⊆ internalArcs S := by
     intro a ha
     -- Every circuit arc has both endpoints in the circuit vertex set.
-    have htail_mem : Arc.tail a ∈ S := by
-      exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.tail a)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.tail a)).2 ⟨a, ha, Or.inl rfl⟩)
-    have hhead_mem : Arc.head a ∈ S := by
-      exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.head a)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.head a)).2 ⟨a, ha, Or.inr rfl⟩)
+    have htail_mem : Fin.DirectedPair.tail a ∈ S := by
+      exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2 ⟨a, ha, Or.inl rfl⟩)
+    have hhead_mem : Fin.DirectedPair.head a ∈ S := by
+      exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head a)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head a)).2 ⟨a, ha, Or.inr rfl⟩)
     simp [internalArcs, S, htail_mem, hhead_mem]
   have hsum_le_internal :
       Finset.sum C x ≤ Finset.sum (internalArcs S) x := by
@@ -670,13 +640,13 @@ private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootFree
           = Finset.sum C (fun a ↦ ((n - 1 : ℝ) - (n : ℝ) * x a)) := by
               refine Finset.sum_congr rfl ?_
               intro a ha
-              have htail_ne : Arc.tail a ≠ root := by
+              have htail_ne : Fin.DirectedPair.tail a ≠ root := by
                 intro htail
-                exact hroot ((mem_circuitVertexSet_iff Arc.tail Arc.head C root).2
+                exact hroot ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C root).2
                   ⟨a, ha, Or.inl htail⟩)
-              have hhead_ne : Arc.head a ≠ root := by
+              have hhead_ne : Fin.DirectedPair.head a ≠ root := by
                 intro hhead
-                exact hroot ((mem_circuitVertexSet_iff Arc.tail Arc.head C root).2
+                exact hroot ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C root).2
                   ⟨a, ha, Or.inr hhead⟩)
               simp [augmentedMtzRhs, htail_ne, hhead_ne]
       _ = Finset.sum C (fun _a ↦ (n - 1 : ℝ)) - Finset.sum C (fun a ↦ (n : ℝ) * x a) := by
@@ -705,41 +675,41 @@ private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootFree
 /-- A simple circuit through `root` also satisfies the augmented MTZ
 right-hand-side inequality at every subtour-feasible point. -/
 private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootThrough
-    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Arc n)}
+    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Fin.DirectedPair n)}
     (hx : x ∈ subtourPolyhedron n)
-    (hC : IsSimpleCircuit Arc.tail Arc.head C)
-    (hroot : root ∈ circuitVertexSet Arc.tail Arc.head C) :
+    (hC : IsSimpleCircuit Fin.DirectedPair.tail Fin.DirectedPair.head C)
+    (hroot : root ∈ circuitVertexSet Fin.DirectedPair.tail Fin.DirectedPair.head C) :
     0 ≤ circuitCharacteristicVector C ⬝ᵥ augmentedMtzRhs root x := by
   classical
   obtain ⟨outArc, hout_spec, hout_unique⟩ :=
     NetworkFlow.IsSimpleCircuit.existsUnique_outgoingArc hC root hroot
   obtain ⟨inArc, hin_spec, hin_unique⟩ :=
     NetworkFlow.IsSimpleCircuit.existsUnique_incomingArc hC root hroot
-  let S : Finset (Fin n) := circuitVertices Arc.tail Arc.head C
+  let S : Finset (Fin n) := circuitVertices Fin.DirectedPair.tail Fin.DirectedPair.head C
   let T : Finset (Fin n) := S.erase root
-  let R : Finset (Arc n) := (C.erase outArc).erase inArc
+  let R : Finset (Fin.DirectedPair n) := (C.erase outArc).erase inArc
   have hout_mem : outArc ∈ C := hout_spec.1
-  have hout_tail : Arc.tail outArc = root := hout_spec.2
+  have hout_tail : Fin.DirectedPair.tail outArc = root := hout_spec.2
   have hin_mem : inArc ∈ C := hin_spec.1
-  have hin_head : Arc.head inArc = root := hin_spec.2
+  have hin_head : Fin.DirectedPair.head inArc = root := hin_spec.2
   have hroot_mem_S : root ∈ S := by
     -- Transfer the root-incidence hypothesis from the set-valued to the finset-valued vertex set.
-    exact (mem_circuitVertices_iff Arc.tail Arc.head C root).2 hroot
-  have hout_head_ne : Arc.head outArc ≠ root := Arc.head_ne_root_of_tail_eq_root hout_tail
-  have hin_tail_ne : Arc.tail inArc ≠ root := Arc.tail_ne_root_of_head_eq_root hin_head
+    exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C root).2 hroot
+  have hout_head_ne : Fin.DirectedPair.head outArc ≠ root := Fin.DirectedPair.head_ne_of_tail_eq hout_tail
+  have hin_tail_ne : Fin.DirectedPair.tail inArc ≠ root := Fin.DirectedPair.tail_ne_of_head_eq hin_head
   have hout_ne_in : outArc ≠ inArc := by
     -- The unique outgoing and incoming root arcs cannot coincide in a loopless digraph.
     intro hEq
-    have hhead_out : Arc.head outArc = root := by simpa [hEq] using hin_head
+    have hhead_out : Fin.DirectedPair.head outArc = root := by simpa [hEq] using hin_head
     exact hout_head_ne hhead_out
   have hin_mem_erase_out : inArc ∈ C.erase outArc := by
     exact Finset.mem_erase.mpr ⟨fun hEq ↦ hout_ne_in hEq.symm, hin_mem⟩
   have hT_nonempty : T.Nonempty := by
     -- The head of the root-outgoing circuit arc is a nonroot vertex on the circuit.
-    refine ⟨Arc.head outArc, ?_⟩
-    have hhead_mem_S : Arc.head outArc ∈ S := by
-      exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.head outArc)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.head outArc)).2
+    refine ⟨Fin.DirectedPair.head outArc, ?_⟩
+    have hhead_mem_S : Fin.DirectedPair.head outArc ∈ S := by
+      exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head outArc)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head outArc)).2
           ⟨outArc, hout_mem, Or.inr rfl⟩)
     exact Finset.mem_erase.mpr ⟨hout_head_ne, hhead_mem_S⟩
   have hT_card_lt : T.card < n := by
@@ -747,14 +717,14 @@ private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootThrough
     have hroot_not_mem_T : root ∉ T := by
       simp [T]
     simpa using Finset.card_lt_univ_of_notMem (s := T) hroot_not_mem_T
-  have hx_nonneg : ∀ a : Arc n, 0 ≤ x a := (mem_subtourPolyhedron_iff.mp hx).1.2.2
+  have hx_nonneg : ∀ a : Fin.DirectedPair n, 0 ≤ x a := (mem_subtourPolyhedron_iff.mp hx).1.2.2
   have hsubtour := (mem_subtourPolyhedron_iff.mp hx).2
-  have hR_memC : ∀ a : Arc n, a ∈ R → a ∈ C := by
+  have hR_memC : ∀ a : Fin.DirectedPair n, a ∈ R → a ∈ C := by
     intro a haR
     have haR_out : a ∈ C.erase outArc := (Finset.mem_erase.mp haR).2
     exact (Finset.mem_erase.mp haR_out).2
   have hR_endpoints_nonroot :
-      ∀ a : Arc n, a ∈ R → Arc.tail a ≠ root ∧ Arc.head a ≠ root := by
+      ∀ a : Fin.DirectedPair n, a ∈ R → Fin.DirectedPair.tail a ≠ root ∧ Fin.DirectedPair.head a ≠ root := by
     intro a haR
     have ha_ne_in : a ≠ inArc := (Finset.mem_erase.mp haR).1
     have haR_out : a ∈ C.erase outArc := (Finset.mem_erase.mp haR).2
@@ -770,12 +740,12 @@ private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootThrough
   have hR_subset_internal : R ⊆ internalArcs T := by
     intro a haR
     have haC : a ∈ C := hR_memC a haR
-    have htail_mem_S : Arc.tail a ∈ S := by
-      exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.tail a)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.tail a)).2 ⟨a, haC, Or.inl rfl⟩)
-    have hhead_mem_S : Arc.head a ∈ S := by
-      exact (mem_circuitVertices_iff Arc.tail Arc.head C (Arc.head a)).2
-        ((mem_circuitVertexSet_iff Arc.tail Arc.head C (Arc.head a)).2 ⟨a, haC, Or.inr rfl⟩)
+    have htail_mem_S : Fin.DirectedPair.tail a ∈ S := by
+      exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.tail a)).2 ⟨a, haC, Or.inl rfl⟩)
+    have hhead_mem_S : Fin.DirectedPair.head a ∈ S := by
+      exact (mem_circuitVertices_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head a)).2
+        ((mem_circuitVertexSet_iff Fin.DirectedPair.tail Fin.DirectedPair.head C (Fin.DirectedPair.head a)).2 ⟨a, haC, Or.inr rfl⟩)
     rcases hR_endpoints_nonroot a haR with ⟨htail_ne, hhead_ne⟩
     -- After removing the root, the remainder arcs are exactly internal to `T`.
     simp [internalArcs, T, htail_mem_S, hhead_mem_S, htail_ne, hhead_ne]
@@ -874,13 +844,13 @@ private theorem simpleCircuit_augmentedMtzRhs_nonneg_rootThrough
 /-- Every simple circuit evaluates nonnegatively on the augmented MTZ
 right-hand side of a subtour-feasible point. -/
 private theorem simpleCircuit_augmentedMtzRhs_nonneg_of_memSubtour
-    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Arc n)}
+    {n : ℕ} {root : Fin n} {x : ArcCoords n} {C : Finset (Fin.DirectedPair n)}
     (hx : x ∈ subtourPolyhedron n)
-    (hC : IsSimpleCircuit Arc.tail Arc.head C) :
+    (hC : IsSimpleCircuit Fin.DirectedPair.tail Fin.DirectedPair.head C) :
     0 ≤ circuitCharacteristicVector C ⬝ᵥ augmentedMtzRhs root x := by
   -- Split on whether the distinguished root lies on the circuit, then use the matching circuit
   -- estimate proved above.
-  by_cases hroot : root ∈ circuitVertexSet Arc.tail Arc.head C
+  by_cases hroot : root ∈ circuitVertexSet Fin.DirectedPair.tail Fin.DirectedPair.head C
   · exact simpleCircuit_augmentedMtzRhs_nonneg_rootThrough hx hC hroot
   · exact simpleCircuit_augmentedMtzRhs_nonneg_rootFree hx hC hroot
 

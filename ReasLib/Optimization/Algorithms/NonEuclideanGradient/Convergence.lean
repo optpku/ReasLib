@@ -444,7 +444,7 @@ theorem step_strict_decrease_iff_fderiv_ne_zero
     have hsame :=
       iterate_succ_eq_self_of_fderiv_eq_zero (L := L) k hkzero
     -- Vanishing derivative forces a fixed point, contradicting strict decrease.
-    simpa [hsame] using hlt
+    simp [hsame] at hlt
   · intro hkzero
     have hMpos :
         0 < M :=

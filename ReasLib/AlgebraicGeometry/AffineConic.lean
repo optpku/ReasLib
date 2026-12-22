@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.MvPolynomial.Basic
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.AlgebraicGeometry.AffineScheme
@@ -29,15 +30,6 @@ noncomputable section
 open AlgebraicGeometry CategoryTheory
 
 namespace AlgebraicGeometry.AffineConicOverLine
-
-/-- The polynomial ring `Polynomial ℂ`, corresponding to the coordinate ring of
-`S = Spec(ℂ[t])`. -/
-abbrev BaseRing : Type :=
-  Polynomial ℂ
-
-/-- The affine line `S = Spec(Polynomial ℂ)`. -/
-abbrev base : Scheme :=
-  Spec (CommRingCat.of BaseRing)
 
 /-- The hypersurface polynomial `A + B * x ^ 2 + C * y ^ 2` in
 `MvPolynomial (Fin 2) (Polynomial ℂ)`, with `MvPolynomial.X 0` corresponding to
@@ -69,7 +61,7 @@ def structureRingHom (A B C : Polynomial ℂ) :
   (Ideal.Quotient.mk (equationIdeal A B C)).comp MvPolynomial.C
 
 /-- The morphism `π : X ⟶ S` induced by `structureRingHom A B C`. -/
-def toBase (A B C : Polynomial ℂ) : total A B C ⟶ base :=
+def toBase (A B C : Polynomial ℂ) : total A B C ⟶ Scheme.polynomialLine ℂ :=
   Spec.map (CommRingCat.ofHom (structureRingHom A B C))
 
 end AlgebraicGeometry.AffineConicOverLine

@@ -68,9 +68,9 @@ theorem rightDualIso.isCompatible {X Y₁ Y₂ : C}
     (p₁ : ExactPairing X Y₁) (p₂ : ExactPairing X Y₂) :
     RightDualIso p₁ p₂ (rightDualIso p₁ p₂) := by
   -- Local instance justification (noncanonical choice): the theorem compares the two explicitly supplied pairings `p₁` and `p₂`.
-  letI : ExactPairing X Y₁ := p₁
+  let : ExactPairing X Y₁ := p₁
   -- Local instance justification (noncanonical choice): the theorem compares the two explicitly supplied pairings `p₁` and `p₂`.
-  letI : ExactPairing X Y₂ := p₂
+  let : ExactPairing X Y₂ := p₂
   constructor
   · change η_ X Y₁ ≫ X ◁ (rightDualIso p₁ p₂).hom = η_ X Y₂
     rw [rightDualIso]
@@ -90,7 +90,7 @@ theorem rightDualIso.eq_of_compatible {X Y₁ Y₂ : C}
     (hi : RightDualIso p₁ p₂ i) :
     i = rightDualIso p₁ p₂ := by
   -- Local instance justification (noncanonical choice): the mate computation must use the explicitly supplied pairing `p₂`.
-  letI : ExactPairing X Y₂ := p₂
+  let : ExactPairing X Y₂ := p₂
   ext
   apply (cancel_mono (λ_ Y₂).inv).1
   have h_i := @tensorRightHomEquiv_whiskerRight_comp_evaluation
@@ -146,9 +146,9 @@ theorem leftDualIso.isCompatible {X₁ X₂ Y : C}
     (p₁ : ExactPairing X₁ Y) (p₂ : ExactPairing X₂ Y) :
     LeftDualIso p₁ p₂ (leftDualIso p₁ p₂) := by
   -- Local instance justification (noncanonical choice): the theorem compares the two explicitly supplied pairings `p₁` and `p₂`.
-  letI : ExactPairing X₁ Y := p₁
+  let : ExactPairing X₁ Y := p₁
   -- Local instance justification (noncanonical choice): the theorem compares the two explicitly supplied pairings `p₁` and `p₂`.
-  letI : ExactPairing X₂ Y := p₂
+  let : ExactPairing X₂ Y := p₂
   constructor
   · change η_ X₁ Y ≫ (leftDualIso p₁ p₂).hom ▷ Y = η_ X₂ Y
     rw [leftDualIso]
@@ -168,7 +168,7 @@ theorem leftDualIso.eq_of_compatible {X₁ X₂ Y : C}
     (hi : LeftDualIso p₁ p₂ i) :
     i = leftDualIso p₁ p₂ := by
   -- Local instance justification (noncanonical choice): the mate computation must use the explicitly supplied pairing `p₂`.
-  letI : ExactPairing X₂ Y := p₂
+  let : ExactPairing X₂ Y := p₂
   ext
   apply (cancel_mono (ρ_ X₂).inv).1
   have h_i := @tensorLeftHomEquiv_whiskerLeft_comp_evaluation
@@ -360,4 +360,3 @@ end ExactPairing
 end
 
 end CategoryTheory
-

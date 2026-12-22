@@ -238,7 +238,7 @@ theorem clarkeDifferential_abs_neg (x : ℝ) (hx : x < 0) :
     rw [mem_clarkeDifferential_real_iff]
     intro d
     have hE : ((-d : ℝ) : EReal) ≤ ((-d : ℝ) : EReal) := le_rfl
-    simpa [clarkeDirectionalDeriv_abs_neg x d hx] using hE
+    simp [clarkeDirectionalDeriv_abs_neg x d hx]
 
 /-- At `x = 0`, the Clarke differential of `x ↦ |x|`
 is the image of the interval `[-1, 1]` under the canonical scalar-to-dual embedding. -/

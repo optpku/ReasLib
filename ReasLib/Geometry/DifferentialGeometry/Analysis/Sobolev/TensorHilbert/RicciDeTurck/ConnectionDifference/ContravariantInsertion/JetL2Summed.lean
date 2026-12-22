@@ -40,69 +40,6 @@ open DifferentialGeometry.PDE.DeTurck.RicciLinearization
   (metricPerturbationPath convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
     Icc_subset_metricPerturbationPathDomain)
 
-private lemma connectionDifferenceResidualGridSum_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
-    ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
-      (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-  calc ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
-      ≤ ∑ _k ∈ Finset.range j, Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        refine Finset.sum_le_sum (fun k hk => ?_)
-        rw [Finset.mem_range] at hk
-        rw [Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
-          (show k + 1 ≤ j from by omega)]
-        refine le_trans (Combinatorics.single_factor_mul_boundedFactorGrid_le b hb
-          (k + 1) (j - k) (by omega) (by omega)) ?_
-        rw [show (k + 1) + (j - k) = j + 1 from by omega]
-        exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
-    _ = (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-
-private lemma sum_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
-    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
-  classical
-  have hsub :
-      (Finset.range m).map ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩ ⊆
-        Finset.range (m + c) := by
-    intro j hj
-    rw [Finset.mem_map] at hj
-    obtain ⟨i, hi, rfl⟩ := hj
-    rw [Finset.mem_range] at hi ⊢
-    change i + c < m + c
-    omega
-  calc ∑ i ∈ Finset.range m, g (i + c)
-      = ∑ j ∈ (Finset.range m).map
-          ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩, g j := by
-        rw [Finset.sum_map]; rfl
-    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
-
-private lemma jetL2_sum_lowShift
-    (a p q : ℕ) (Ktop : ℝ) (hKtop : 0 ≤ Ktop) (Kc : ℕ → ℝ) (hKc : ∀ i, 0 ≤ Kc i)
-    (f w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j)
-    (hper : ∀ i, i ≤ a →
-        f i ≤ Ktop * w (i + p) + Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) :
-    ∑ i ∈ Finset.range (a + 1), f i ≤
-      Ktop * (∑ j ∈ Finset.range (a + 1 + p), w j) +
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-  refine le_trans (Finset.sum_le_sum (fun i hi =>
-    hper i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))) ?_
-  rw [Finset.sum_add_distrib]
-  have hB : (∑ i ∈ Finset.range (a + 1), Ktop * w (i + p)) ≤
-      Ktop * ∑ j ∈ Finset.range (a + 1 + p), w j := by
-    rw [← Finset.mul_sum]
-    exact mul_le_mul_of_nonneg_left (sum_shift_le w hw (a + 1) p) hKtop
-  have hA : (∑ i ∈ Finset.range (a + 1), Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) ≤
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hi' : i ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    refine mul_le_mul_of_nonneg_left ?_ (hKc i)
-    have hsub : Finset.range (i + q) ⊆ Finset.range (a + q) := by
-      intro x hx; rw [Finset.mem_range] at hx ⊢; omega
-    have hss : ∑ j ∈ Finset.range (i + q), w j ≤ ∑ j ∈ Finset.range (a + q), w j :=
-      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-    linarith
-  linarith [hA, hB]
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -211,7 +148,7 @@ theorem connectionDifferenceContravariantInsertionField_perOrder_l2_topOrderSepa
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3)) := by
         refine le_trans hrem ?_
         refine mul_le_mul_of_nonneg_left ?_ (hKc0_nn i)
-        refine le_trans (connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
+        refine le_trans (Spectral.CurvatureCoefficientDifferenceJetTower.connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x))
           (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _) i) ?_
@@ -431,7 +368,7 @@ theorem connectionDifferenceContravariantInsertionField_metricPerturbationPath_s
   refine ⟨Ktop, hKtop_nn, ∑ i ∈ Finset.range (a + 1), Kc i,
     Finset.sum_nonneg (fun i _ => hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
-  exact jetL2_sum_lowShift a 1 2 Ktop hKtop_nn Kc hKc_nn
+  exact Internal.jetL2_sum_lowShift a 1 2 Ktop hKtop_nn Kc hKc_nn
     (fun i => ‖iteratedCovGrad (I := I) g₀ 3 4 i
       (connectionDifferenceContravariantInsertionField (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s))‖ ^ 2)
     (fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 +

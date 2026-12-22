@@ -57,7 +57,7 @@ private theorem integerPath_frequently_ge_of_hitsEveryNat
     rw [hpick t]
     have hMle : M ≤ ((offset : ℕ) : ℤ) := by
       by_cases hM : 0 ≤ M
-      · simpa [offset, Int.ofNat_natAbs_of_nonneg hM] using hM
+      · simp [offset, Int.ofNat_natAbs_of_nonneg hM]
       · exact le_trans (le_of_not_ge hM) (by simp [offset])
     exact le_trans hMle (by exact_mod_cast Nat.le_add_right offset t)
   exact Set.Infinite.mono hsubset (Set.infinite_range_of_injective hinj)
@@ -87,7 +87,7 @@ private theorem integerPath_frequently_le_of_hitsEveryNeg
       by_cases hM : 0 ≤ M
       · exact le_trans (by simp [offset]) hM
       · have hMle : M ≤ 0 := le_of_not_ge hM
-        simpa [offset, Int.ofNat_natAbs_of_nonpos hMle] using le_rfl
+        simp [offset, Int.ofNat_natAbs_of_nonpos hMle]
     have hmono : -((((offset + t : ℕ) : ℤ))) ≤ -(((offset : ℕ) : ℤ)) := by
       omega
     exact le_trans hmono hbase
@@ -211,9 +211,9 @@ private theorem integerPath_smallPositiveValues_finite
       intro n hn
       rcases hn with ⟨hpos, hlt⟩
       have : False := by omega
-      simpa using this
+      simp at this
     -- Proof comment: when `b ≤ 1`, there are no positive integers strictly below `b`.
-    exact Set.Finite.subset (by simpa using (Set.finite_empty : (∅ : Set ℕ).Finite)) hsubset
+    exact Set.Finite.subset (by simp) hsubset
   · let s : Finset ℤ := Finset.Icc 1 (b - 1)
     have hs : {n : ℕ | 0 < Y n ∧ Y n < b} ⊆ ⋃ z ∈ s, {n : ℕ | Y n = z} := by
       intro n hn
@@ -240,9 +240,9 @@ private theorem integerPath_negativeBand_finite
       intro n hn
       rcases hn with ⟨hgt, hneg⟩
       have : False := by omega
-      simpa using this
+      simp at this
     -- Proof comment: when `b ≥ 0`, no negative integer lies strictly above `b`.
-    exact Set.Finite.subset (by simpa using (Set.finite_empty : (∅ : Set ℕ).Finite)) hsubset
+    exact Set.Finite.subset (by simp) hsubset
   · let s : Finset ℤ := Finset.Icc (b + 1) (-1)
     have hs : {n : ℕ | b < Y n ∧ Y n < 0} ⊆ ⋃ z ∈ s, {n : ℕ | Y n = z} := by
       intro n hn

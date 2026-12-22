@@ -42,9 +42,9 @@ pullback. -/
 @[stacks 01D1 "localized coefficient sheaf map",
   stacks 0EMD "localized coefficient sheaf map"]
 noncomputable abbrev structureMap :
-    ringSheaf J O ⟶
+    Sheaf.ringSheafOfComm O ⟶
       ((𝟭 C).sheafPushforwardContinuous RingCat.{max u v} J J).obj
-        (ringSheaf J S.localizationSheaf) :=
+        (Sheaf.ringSheafOfComm S.localizationSheaf) :=
   ringedSiteStructureMap S.toLocalizationSheaf
 
 variable [(SheafOfModules.pushforward (structureMap S)).IsRightAdjoint]
@@ -68,7 +68,7 @@ noncomputable def adjunction :
     functor S ⊣ restrictionAlong S.toLocalizationSheaf :=
   (SheafOfModules.pullbackPushforwardAdjunction (structureMap S)).ofNatIsoRight
     (SheafOfModules.ChangeOfRings.pushforwardIso
-      (ringSheafMap S.toLocalizationSheaf))
+      (Sheaf.ringSheafOfCommMap S.toLocalizationSheaf))
 
 /-- Restriction of scalars along the localization morphism is canonically a right adjoint. -/
 noncomputable instance restrictionIsRightAdjoint :
@@ -102,9 +102,9 @@ the categorical form of `S⁻¹O ⊗_O F`. -/
   stacks 0EMD "localized modules as extension of scalars"]
 noncomputable def extensionIso :
     functor S ≅ SheafOfModules.ChangeOfRings.extendScalars
-      (ringSheafMap S.toLocalizationSheaf) :=
+      (Sheaf.ringSheafOfCommMap S.toLocalizationSheaf) :=
   SheafOfModules.ChangeOfRings.extendScalarsIso
-    (ringSheafMap S.toLocalizationSheaf) (adjunction S)
+    (Sheaf.ringSheafOfCommMap S.toLocalizationSheaf) (adjunction S)
 
 /-- The forward pointwise comparison from sheaf localization to extension of scalars. -/
 @[stacks 01D1 "localized module comparison to extension of scalars",
@@ -112,7 +112,7 @@ noncomputable def extensionIso :
 noncomputable def extensionHom (F : ringedSiteModuleCategory J O) :
     obj S F ⟶
       (SheafOfModules.ChangeOfRings.extendScalars
-        (ringSheafMap S.toLocalizationSheaf)).obj F :=
+        (Sheaf.ringSheafOfCommMap S.toLocalizationSheaf)).obj F :=
   (extensionIso S).hom.app F
 
 /-- The inverse pointwise comparison from extension of scalars to sheaf localization. -/
@@ -120,7 +120,7 @@ noncomputable def extensionHom (F : ringedSiteModuleCategory J O) :
   stacks 0EMD "inverse localized module comparison to extension of scalars"]
 noncomputable def extensionInv (F : ringedSiteModuleCategory J O) :
     (SheafOfModules.ChangeOfRings.extendScalars
-        (ringSheafMap S.toLocalizationSheaf)).obj F ⟶ obj S F :=
+        (Sheaf.ringSheafOfCommMap S.toLocalizationSheaf)).obj F ⟶ obj S F :=
   (extensionIso S).inv.app F
 
 -- These constructions use only the canonical localization map, the selected adjoint supplied by

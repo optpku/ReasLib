@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Finset.SumThrough
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
 public import ReasLib.Optimization.Problems.ConstrainedProblem
 public import Mathlib.Analysis.Convex.Combination
@@ -33,38 +34,15 @@ universe u
 
 noncomputable section
 
-/-- The partial sums `T_k = ∑_{n=0}^k t_n` of the projected-subgradient stepsizes. -/
-def projected_subgradient_stepsize_prefix_sum (t : ℕ → ℝ) (k : ℕ) : ℝ :=
-  Finset.sum (Finset.range (k + 1)) fun n ↦ t n
-
 namespace ProjectedSubgradientErgodicNotation
 
 /-- Scoped notation for the projected-subgradient stepsize prefix sums `T_k = ∑_{n=0}^k t_n`. -/
 scoped notation "T[" t "](" k ")" =>
-  projected_subgradient_stepsize_prefix_sum t k
+  Finset.sumThrough t k
 
 end ProjectedSubgradientErgodicNotation
 
 open scoped ProjectedSubgradientErgodicNotation
-
-section
-
-variable (t : ℕ → ℝ)
-
-/-- The initial stepsize prefix sum is `T_0 = t_0`. -/
-@[simp] theorem projected_subgradient_stepsize_prefix_sum_zero :
-    T[t](0) = t 0 := by
-  simp [projected_subgradient_stepsize_prefix_sum]
-
--- Proof sketch: split the sum over `Finset.range (k + 2)` into the prefix
--- `Finset.range (k + 1)` and the last term `k + 1`.
-/-- The stepsize prefix sums satisfy `T_{k+1} = T_k + t_{k+1}`. -/
-theorem projected_subgradient_stepsize_prefix_sum_succ (k : ℕ) :
-    T[t](k + 1) = T[t](k) + t (k + 1) := by
-  simpa [projected_subgradient_stepsize_prefix_sum, Nat.add_assoc] using
-    Finset.sum_range_succ (fun n ↦ t n) (k + 1)
-
-end
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable {f : E → EReal} {C XStar : Set E} {fOpt : ℝ}
@@ -77,7 +55,7 @@ used in the ergodic projected-subgradient rate. -/
 def projected_subgradient_stepsize_average_iterate
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
     (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) (k : ℕ) : E :=
-  (projected_subgradient_stepsize_prefix_sum t k)⁻¹ •
+  (Finset.sumThrough t k)⁻¹ •
     Finset.sum (Finset.range (k + 1)) fun n ↦
       t n •
         projected_subgradient_method_iterate C h_problem.feasible_nonempty
@@ -112,7 +90,7 @@ theorem projected_subgradient_stepsize_average_iterate_zero
         h_problem.feasible_convex g t x0 0) := by
   -- The average at `k = 0` is the one-term normalized weighted sum.
   rw [projected_subgradient_stepsize_average_iterate_eq_sum]
-  rw [projected_subgradient_stepsize_prefix_sum_zero]
+  rw [Finset.sumThrough_zero]
   simp [ht0]
 
 /-- The stepsize-weighted average is the finite center of mass of the ambient projected iterates,
@@ -123,7 +101,7 @@ lemma projected_subgradient_stepsize_average_iterate_eq_centerMass
       projected_subgradient_method_iterate C h_problem.feasible_nonempty h_problem.feasible_closed
         h_problem.feasible_convex g t x0 n)) := by
   -- This is just the owner definition of `Finset.centerMass`.
-  simpa [Finset.centerMass, projected_subgradient_stepsize_prefix_sum] using
+  simpa [Finset.centerMass, Finset.sumThrough] using
     projected_subgradient_stepsize_average_iterate_eq_sum
       (h_problem := h_problem) (g := g) (t := t) (x0 := x0) k
 
@@ -143,10 +121,10 @@ theorem projected_subgradient_stepsize_average_iterate_succ
   rw [projected_subgradient_stepsize_average_iterate_eq_centerMass
     (h_problem := h_problem) (g := g) (t := t) (x0 := x0) (k := k)]
   -- Split `range (k + 2)` into the old prefix and the new index `k + 1`.
-  simpa [projected_subgradient_stepsize_prefix_sum, Finset.sum_range_succ,
+  simpa [Finset.sumThrough, Finset.sum_range_succ,
     Finset.range_add_one, add_comm, add_left_comm, add_assoc] using
     (Finset.centerMass_insert (i := k + 1) (t := Finset.range (k + 1))
       (w := fun n ↦ t n)
       (z := fun n ↦ projected_subgradient_method_iterate C h_problem.feasible_nonempty
         h_problem.feasible_closed h_problem.feasible_convex g t x0 n)
-      (by simp) (by simpa [projected_subgradient_stepsize_prefix_sum] using hTk))
+      (by simp) (by simpa [Finset.sumThrough] using hTk))

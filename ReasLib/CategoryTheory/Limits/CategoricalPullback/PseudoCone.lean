@@ -25,9 +25,6 @@ bilimit criteria and selected pullback models belong to higher modules.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory
 
 universe v u

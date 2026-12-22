@@ -265,20 +265,6 @@ private theorem aa_pair_point
     abs_nonneg (tensorInnerPointwise (I := I) (M := M) g 0 2 x
       (TensorRSSpace.toModel S) (TensorRSSpace.toModel U))]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma aa_bound_mono
-    (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
-    {a b : Real} (hab : a ≤ b)
-    (ha : metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) a) :
-    metricCauchySchwarzBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g W) b := by
-  intro x u v
-  exact (ha x u v).trans (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right hab (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _))
-
 theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannianMetric I M)
     {eta : Real} (heta : 0 < eta) :
     ∃ delta0 : Real, 0 < delta0 ∧ delta0 < 1 / 2 ∧
@@ -346,7 +332,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
         ccTensorBilinSymm (I := I) g P y u v := by
     intro y u v
     have hpath := metricPerturbationPath_inner_of_mem (I := I) (M := M)
-      g W 0 hWbound (zero_metricPerturbation_bound (I := I) (M := M) g)
+      g W 0 hWbound (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g)
       hsSmall y u v
     simpa only [gm, metricPerturbationPathFromZero, P, convexPerturbation, smul_zero,
       zero_add] using hpath
@@ -363,7 +349,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     nlinarith [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    aa_bound_mono (I := I) (M := M) g P hrad
+    Internal.edge_bound_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y

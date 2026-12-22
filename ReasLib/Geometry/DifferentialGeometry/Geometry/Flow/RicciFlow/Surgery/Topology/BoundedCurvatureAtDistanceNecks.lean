@@ -31,7 +31,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps C1 C2 alpha : ℝ} {x : M}
@@ -105,7 +104,6 @@ open DifferentialGeometry.Topology.ClosedOrientedManifold
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
 variable {P : OrientedThreeStage.{u}} {a b : ℝ}
 
 private local instance (A : P.ClosedSlab a b) :
@@ -171,7 +169,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
@@ -181,7 +178,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private theorem eventually_scalar_le_on_inner_ball_of_pointed_convergence
+protected theorem Internal.eventually_scalar_le_on_inner_ball_of_pointed_convergence
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel}
     {L : PointedRiemannianManifold.{u, 0, 0} ThreeModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps X L f) (M : MetricConvergenceData F)
@@ -311,7 +308,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
             metricScalarAt (L (f n)).metric y / Q (f n) ≤ B := by
     intro R hR hRrho
     obtain ⟨B, hB⟩ :=
-      eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
+      Internal.eventually_scalar_le_on_inner_ball_of_pointed_convergence F M hcanonical hcompact hR hRrho
     refine ⟨B, hB.mono fun n hn y hy => ?_⟩
     rw [← hXscalar]
     exact hn y hy

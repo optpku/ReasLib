@@ -608,8 +608,7 @@ lemma properConvexFunctionOn_of_nonneg_closedConvex_zero {n : ℕ} {f : (Fin n �
     have : f (0 : Fin n → ℝ) ≤ (0 : EReal) := by simp [hf0]
     simpa [mem_epigraph_univ_iff] using this
   have hbot : ∀ x ∈ (Set.univ : Set (Fin n → ℝ)), f x ≠ (⊥ : EReal) := by
-    intro x _
-    intro hbot
+    intro x _ hbot
     have h0le : (0 : EReal) ≤ (⊥ : EReal) := by simpa [hbot] using (hf_nonneg x)
     have hbotlt : (⊥ : EReal) < (0 : EReal) := by
       simp

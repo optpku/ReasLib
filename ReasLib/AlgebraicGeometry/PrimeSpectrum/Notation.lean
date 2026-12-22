@@ -10,6 +10,7 @@ module
 
 public import Mathlib.RingTheory.Spectrum.Prime.Topology
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Textbook notation for prime spectra
@@ -29,16 +30,7 @@ scoped[PrimeSpectrum] notation "D(" f ")" => basicOpen f
 /-- Textbook notation for the zero locus in `Spec(R)` of a set of elements. -/
 scoped[PrimeSpectrum] notation "V(" T ")" => zeroLocus T
 
-/-- Membership in `V(T)` means that the prime ideal contains `T`. -/
-@[stacks 00DZ]
-theorem mem_V (T : Set R) (p : PrimeSpectrum R) :
-    p ∈ V(T) ↔ T ⊆ p.asIdeal :=
-  PrimeSpectrum.mem_zeroLocus p T
-
-/-- Membership in `D(f)` means that the prime ideal does not contain `f`. -/
-@[stacks 00DZ]
-theorem mem_D (f : R) (p : PrimeSpectrum R) :
-    p ∈ D(f) ↔ f ∉ p.asIdeal :=
-  PrimeSpectrum.mem_basicOpen f p
+add_to_stacks 00DZ PrimeSpectrum.mem_zeroLocus
+add_to_stacks 00DZ PrimeSpectrum.mem_basicOpen
 
 end PrimeSpectrum

@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLength.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -32,14 +31,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance collapsedBallTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance collapsedBallCharted : ChartedSpace H F.M := F.charted
-local instance collapsedBallSmooth : IsManifold I ∞ F.M := F.smooth
-local instance collapsedBallC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance collapsedBallT2 : T2Space F.M := F.t2
-local instance collapsedBallSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -67,7 +64,6 @@ private theorem curvature_controlled_point_scalar_le
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   nlinarith [mul_le_mul_of_nonneg_right hscalarUpper (sq_nonneg r)]
 
-
 theorem ancientKappaThree_controlledBall_scalar_bound
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
     (p : F.M) {r : ℝ} (hr : 0 < r)
@@ -79,7 +75,6 @@ theorem ancientKappaThree_controlledBall_scalar_bound
   refine ⟨(hC t ht x).1, ?_⟩
   exact ((ancientKappaThree_toKLim F hF hdim).scalar_le_terminal ht x).trans
     (curvature_controlled_point_scalar_le F hdim hr x (hcontrol x hx))
-
 
 theorem ancientKappaThree_controlledBall_backward_volume
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -125,7 +120,6 @@ theorem ancientKappaThree_controlledBall_backward_volume
     (F.S.base.metric (-(theta * r ^ 2))) hopen (Real.exp_pos (9 * theta)) hmetric
   rw [hQ] at hvolume
   exact (measure_mono hballs).trans hvolume
-
 
 theorem ancientKappaThree_controlledBall_pole_reducedCost
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

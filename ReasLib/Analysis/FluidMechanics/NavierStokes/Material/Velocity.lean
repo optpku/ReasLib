@@ -37,7 +37,7 @@ theorem velocitySlot_support (I : MachineInput) (n : ℕ) :
   | succ n => exact slotVelocity_support I.1 I.2.length n
 
 def constructedVelocity (I : MachineInput) : Field :=
-  shiftedSum (deriv clock) (velocitySlot I)
+  shiftedSum (deriv OAI.transitionClock) (velocitySlot I)
 
 theorem constructedVelocity_contDiff (I : MachineInput) :
     ContDiff ℝ (⊤ : ℕ∞) (Function.uncurry (constructedVelocity I)) :=
@@ -74,7 +74,7 @@ def constructedTrajectory (I : MachineInput) (hI : ValidInput I) (t : ℝ) : Spa
 
 theorem constructedTrajectory_on_slot (I : MachineInput) (hI : ValidInput I) (n : ℕ) {t : ℝ}
     (ht : t ∈ Set.Icc (n : ℝ) (n + 1)) :
-    constructedTrajectory I hI t = trajectoryNode I hI n + clock (t - n) • trajectoryDelta I hI n := by
+    constructedTrajectory I hI t = trajectoryNode I hI n + OAI.transitionClock (t - n) • trajectoryDelta I hI n := by
   rw [constructedTrajectory, progressSum_on_slot _ n ht]
   have htelescope : ∑ j ∈ Finset.range n, trajectoryDelta I hI j =
       trajectoryNode I hI n - observedParticle := Finset.sum_range_sub (trajectoryNode I hI) n
@@ -120,9 +120,9 @@ theorem constructedTrajectory_hasDerivAt (I : MachineInput) (hI : ValidInput I) 
   rw [pulseSum_on_slot _ n hn] at hder
   change HasDerivAt (constructedTrajectory I hI) _ t at hder
   change HasDerivAt (constructedTrajectory I hI)
-    (shiftedSum (deriv clock) (velocitySlot I) t (constructedTrajectory I hI t)) t
+    (shiftedSum (deriv OAI.transitionClock) (velocitySlot I) t (constructedTrajectory I hI t)) t
   rw [pulseSum_on_slot _ n hn, constructedTrajectory_on_slot I hI n hn,
-    velocitySlot_on_trajectory I hI n (clock_mem (t - n))]
+    velocitySlot_on_trajectory I hI n (OAI.transitionClock.mem (t - n))]
   exact hder
 
 theorem constructedTrajectory_solves (I : MachineInput) (hI : ValidInput I) :
@@ -141,11 +141,11 @@ theorem constructedTrajectory_reaches_iff (I : MachineInput) (hI : ValidInput I)
     cases n with
     | zero =>
       rw [trajectory_loading] at hp
-      have hneg := loadingPoint_negative I hI (clock_mem (t - (0 : ℕ)))
+      have hneg := loadingPoint_negative I hI (OAI.transitionClock.mem (t - (0 : ℕ)))
       linarith
     | succ n =>
       rw [trajectory_interpolation, slotPoint_coord_zero] at hp
-      exact (actualSignal_hit_iff I).1 ⟨n, clock (t - (n + 1 : ℕ)), clock_mem _, hp⟩
+      exact (actualSignal_hit_iff I).1 ⟨n, OAI.transitionClock (t - (n + 1 : ℕ)), OAI.transitionClock.mem _, hp⟩
   · intro hh
     let n := Nat.find hh
     have hbefore : ∀ j < n, I.1.isHalting (configurationAt I j).state = false := by
@@ -157,7 +157,7 @@ theorem constructedTrajectory_reaches_iff (I : MachineInput) (hI : ValidInput I)
     change snapshot I hI (n + 1) 0 > 0
     simp only [snapshot, memoryPoint_zero]
     rw [signal_first_halt _ _ _ n hbefore hhalt]
-    exact epsilon_pos (by have := alphabetBase_ge_four I.1; omega) _ _
+    exact AlternatingNS.Scales.ε_pos _ _ _ (by have := alphabetBase_ge_four I.1; omega)
 
 theorem explicit_velocity_simulation (I : MachineInput) (hI : ValidInput I) :
     SmoothUpToZero (constructedVelocity I) ∧

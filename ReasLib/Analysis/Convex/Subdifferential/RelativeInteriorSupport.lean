@@ -85,7 +85,7 @@ theorem upperDirectionalDerivativeAt_eq_support_of_mem_ri {n : ℕ}
           exact EReal.coe_lt_top _
         simp [hqfin, C, effectiveDomain_eq, lt_top_iff_ne_top, hz]
     rw [effectiveDomain_eq]
-    simp only [Set.mem_setOf_eq, Set.mem_univ, true_and]
+    simp only [Set.mem_ofPred_eq, Set.mem_univ, true_and]
     change upperDirectionalDerivativeAt f x y < ⊤ ↔ _
     rw [(hquot y).2.2, sInf_lt_iff]
     constructor

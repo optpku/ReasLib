@@ -161,7 +161,7 @@ private lemma totalPopulation_pos
     intro j
     exact le_of_lt (ContinuousLocationWeights.weights_pos weights j)
   exact lt_of_lt_of_le (ContinuousLocationWeights.weights_pos weights j0) <|
-    Finset.single_le_sum (fun j _ ↦ hnonneg j) (by simp [hnonneg])
+    Finset.single_le_sum (fun j _ ↦ hnonneg j) (by simp)
 
 /-- The tuple with coordinates `√m_j • x` has Hilbert product norm `√P * ‖x‖` for total weight `P`. -/
 private lemma norm_weightedConst
@@ -170,7 +170,7 @@ private lemma norm_weightedConst
       Real.sqrt (continuousLocationTotalPopulation weights) * ‖x‖ := by
   -- Compute the ambient `PiLp` norm coordinatewise and factor out the common `‖x‖²` term.
   rw [PiLp.norm_eq_of_L2]
-  simp only [PiLp.toLp_apply]
+  simp only
   have hsum :
       ∑ j : ι, ‖Real.sqrt (weights j : ℝ) • x‖ ^ 2 =
         continuousLocationTotalPopulation weights * ‖x‖ ^ 2 := by
@@ -209,7 +209,7 @@ lemma pairing_le_sqrt_total_mul_norm_mul_seminorm
         inner ℝ (dualTupleScale E weights u)
           (WithLp.toLp 2 (fun j : ι ↦ Real.sqrt (weights j : ℝ) • x)) := by
     rw [PiLp.inner_apply]
-    simp only [PiLp.toLp_apply]
+    simp only
     refine Finset.sum_congr rfl ?_
     intro j hj
     have hsqrt_mul := Real.mul_self_sqrt (ContinuousLocationWeights.weights_pos weights j).le
@@ -278,11 +278,11 @@ private lemma constant_unit_witness
           = ∑ j, (weights j : ℝ) * (((Real.sqrt P)⁻¹ : ℝ) * inner ℝ e e) := by
               refine Finset.sum_congr rfl ?_
               intro j hj
-              simp [uStar, real_inner_smul_left, mul_assoc]
+              simp [uStar, real_inner_smul_left]
       _ = (∑ j, (weights j : ℝ)) * (((Real.sqrt P)⁻¹ : ℝ) * inner ℝ e e) := by
           rw [Finset.sum_mul]
       _ = P * (((Real.sqrt P)⁻¹ : ℝ) * 1) := by
-          simpa [P, continuousLocationTotalPopulation_def, real_inner_self_eq_norm_sq, he]
+          simp [P, continuousLocationTotalPopulation_def, he]
       _ = Real.sqrt P := by
           rw [mul_one, ← div_eq_mul_inv, div_eq_iff hsqrt_pos.ne']
           exact (Real.mul_self_sqrt hP_pos.le).symm
@@ -314,7 +314,7 @@ theorem primalDualOperatorNorm_eq_sqrt_totalPopulation
         rcases hy with ⟨⟨x, u⟩, hxu, rfl⟩
         change smoothingMapPiLp E weights x u = 0
         rw [smoothingMapPiLp_apply]
-        simp [huniv]
+        simp
       · intro hy
         rw [Set.mem_singleton_iff] at hy
         subst hy
@@ -324,7 +324,7 @@ theorem primalDualOperatorNorm_eq_sqrt_totalPopulation
           rw [smoothingMapPiLp_apply]
           simp
     have hP0 : continuousLocationTotalPopulation weights = 0 := by
-      simp [continuousLocationTotalPopulation_def, huniv]
+      simp [continuousLocationTotalPopulation_def]
     rw [himage, csSup_singleton, hP0]
     simp
   · have indices := not_isEmpty_iff.mp hι
@@ -385,7 +385,7 @@ theorem primalDualOperatorNorm_eq_sqrt_totalPopulation
     have hwitness_mem :
         Real.sqrt (continuousLocationTotalPopulation weights) ∈ S := by
       refine ⟨(e, WithLp.toLp 2 uStar), ?_, ?_⟩
-      refine ⟨by simpa [he_norm], huStar_ball⟩
+      refine ⟨by simp [he_norm], huStar_ball⟩
       simpa using hvalue
     have hS_bdd : BddAbove S := ⟨Real.sqrt (continuousLocationTotalPopulation weights), hUpper⟩
     have hsSup :
@@ -409,7 +409,7 @@ theorem sSup_pairing_unitSpheres_eq_sqrt_totalPopulation
       Finset.eq_empty_iff_forall_notMem.mpr fun j ↦ (hι.false j).elim
     have hdual_empty : {u | continuousLocationDualTupleNorm E weights u = 1} = (∅ : Set (ι → E)) := by
       ext u
-      simp [continuousLocationDualTupleNorm_def, huniv]
+      simp [continuousLocationDualTupleNorm_def]
     rw [hdual_empty]
     have hprod_empty :
         Set.prod (sphere (0 : E) 1) (∅ : Set (ι → E)) = (∅ : Set (E × (ι → E))) := by
@@ -424,7 +424,7 @@ theorem sSup_pairing_unitSpheres_eq_sqrt_totalPopulation
           Set.prod (sphere (0 : E) 1) (∅ : Set (ι → E))) = (∅ : Set ℝ) := by
       rw [hprod_empty, Set.image_empty]
     have hP0 : continuousLocationTotalPopulation weights = 0 := by
-      simp [continuousLocationTotalPopulation_def, huniv]
+      simp [continuousLocationTotalPopulation_def]
     rw [himage, Real.sSup_empty, hP0]
     simp
   · have indices := not_isEmpty_iff.mp hι

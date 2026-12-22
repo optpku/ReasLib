@@ -17,6 +17,8 @@ public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.InformationTheory.EncodingSize
+import all ReasLib.LinearAlgebra.Matrix.Fredholm
+import all ReasLib.InformationTheory.MatrixInverseEncoding
 
 /-!
 # Small rational solutions of linear systems
@@ -38,31 +40,6 @@ for the unique solution of a nonsingular square system.
 
 open scoped BigOperators Matrix
 
-private lemma existsDotProductRepresentation
-    {ι R : Type*} [Fintype ι] [CommSemiring R]
-    (f : (ι → R) →ₗ[R] R) :
-    ∃ u : ι → R, ∀ x : ι → R, u ⬝ᵥ x = f x := by
-  classical
-  -- Read off the functional on the standard coordinate vectors.
-  refine ⟨fun i ↦ f (fun j ↦ if i = j then 1 else 0), ?_⟩
-  intro x
-  rw [LinearMap.pi_apply_eq_sum_univ]
-  simp only [dotProduct, smul_eq_mul, mul_comm]
-
-private lemma memRangeMulVecLin_iff
-    {m n R : Type*} [Fintype n] [CommSemiring R]
-    (A : Matrix m n R) (b : m → R) :
-    b ∈ LinearMap.range A.mulVecLin ↔ ∃ x : n → R, A *ᵥ x = b := by
-  constructor
-  · rintro ⟨x, hx⟩
-    have hmul : A *ᵥ x = b := by
-      simpa only [Matrix.mulVecLin_apply] using hx
-    exact ⟨x, hmul⟩
-  · rintro ⟨x, hx⟩
-    have hmul : A.mulVecLin x = b := by
-      simpa only [Matrix.mulVecLin_apply] using hx
-    exact ⟨x, hmul⟩
-
 private lemma existsRationalSolutionOfRealSolution
     {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) (b : Fin m → ℚ)
     (hreal : ∃ xbar : Fin n → ℝ,
@@ -73,9 +50,9 @@ private lemma existsRationalSolutionOfRealSolution
   by_contra hrat
   have hbNotMem : b ∉ LinearMap.range A.mulVecLin := by
     intro hb
-    exact hrat ((memRangeMulVecLin_iff A b).mp hb)
+    exact hrat ((Matrix.memRangeMulVecLin_iff A b).mp hb)
   obtain ⟨f, hfb, hRangeKer⟩ := Submodule.exists_le_ker_of_notMem hbNotMem
-  obtain ⟨u, hu⟩ := existsDotProductRepresentation f
+  obtain ⟨u, hu⟩ := Matrix.existsDotProductRepresentation f
   have huA : u ᵥ* A = 0 := by
     apply dotProduct_eq_zero
     intro x
@@ -91,7 +68,7 @@ private lemma existsRationalSolutionOfRealSolution
     ((u ⬝ᵥ b : ℚ) : ℝ) =
         (fun i ↦ (u i : ℝ)) ⬝ᵥ (fun i ↦ (b i : ℝ)) := by
           change (Rat.castHom ℝ) (u ⬝ᵥ b) = _
-          convert RingHom.map_dotProduct (Rat.castHom ℝ) u b using 1 <;> rfl
+          convert RingHom.map_dotProduct (Rat.castHom ℝ) u b using 1; rfl
     _ = (fun i ↦ (u i : ℝ)) ⬝ᵥ ((A.map (Rat.castHom ℝ)).mulVec xbar) :=
       congrArg (fun y ↦ (fun i ↦ (u i : ℝ)) ⬝ᵥ y) hxbar.symm
     _ = ((fun i ↦ (u i : ℝ)) ᵥ* (A.map (Rat.castHom ℝ))) ⬝ᵥ xbar :=
@@ -104,7 +81,7 @@ private lemma existsRationalSolutionOfRealSolution
           ((fun i ↦ (u i : ℝ)) ᵥ* (A.map (Rat.castHom ℝ))) j =
               (((u ᵥ* A) j : ℚ) : ℝ) := by
             change _ = (Rat.castHom ℝ) ((u ᵥ* A) j)
-            convert (RingHom.map_vecMul (Rat.castHom ℝ) A u j).symm using 1 <;> rfl
+            convert (RingHom.map_vecMul (Rat.castHom ℝ) A u j).symm using 1; rfl
           _ = 0 := by
             rw [congrFun huA j]
             norm_num
@@ -143,7 +120,7 @@ private lemma existsInvertibleColumnSubmatrix
     ∃ cols : Fin r ↪ c, IsUnit (N.submatrix id cols).det := by
   classical
   -- Local instance justification (proof-local temporary data): matrix rank needs an enumeration of `c`.
-  letI : Fintype c := Fintype.ofFinite c
+  let : Fintype c := Fintype.ofFinite c
   -- Select a basis from the column span, whose dimension is the full row rank `r`.
   let colSpace : Submodule K (Fin r → K) := Submodule.span K (Set.range N.col)
   have hrank : N.rank = r := by simpa using hrows.rank_matrix
@@ -271,14 +248,6 @@ private lemma existsRationalBasicSolution
   rw [mulVec_extend_eq_submatrix_mulVec]
   simpa [C, D, z] using hCz
 
-private lemma natSizeMul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := by
-  -- Compare the product with the product of the defining power-of-two bounds.
-  refine Nat.size_le.2 ?_
-  calc
-    a * b < 2 ^ Nat.size a * 2 ^ Nat.size b :=
-      Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self a) (Nat.lt_size_self b)
-    _ = 2 ^ (Nat.size a + Nat.size b) := by rw [pow_add]
-
 private lemma natSizePow_le (a k : ℕ) : Nat.size (a ^ k) ≤ k * Nat.size a + 1 := by
   -- Induct on the exponent and use the product-size estimate at each successor.
   induction k with
@@ -286,160 +255,10 @@ private lemma natSizePow_le (a k : ℕ) : Nat.size (a ^ k) ≤ k * Nat.size a + 
   | succ k ih =>
       rw [pow_succ]
       calc
-        Nat.size (a ^ k * a) ≤ Nat.size (a ^ k) + Nat.size a := natSizeMul_le _ _
+        Nat.size (a ^ k * a) ≤ Nat.size (a ^ k) + Nat.size a := Nat.size_mul_le _ _
         _ ≤ (k * Nat.size a + 1) + Nat.size a := Nat.add_le_add_right ih _
         _ = (k + 1) * Nat.size a + 1 := by
           simp [Nat.add_mul, Nat.add_assoc, Nat.add_comm]
-
-private lemma rationalEncodingSize_le_of_eq_divInt
-    (q : ℚ) (a b : ℤ) (hb : b ≠ 0) (hq : q = Rat.divInt a b) :
-    EncodingSize.rational q ≤ Nat.size a.natAbs + Nat.size b.natAbs + 1 := by
-  -- Reduction can only decrease the absolute numerator and positive denominator.
-  by_cases ha : a = 0
-  · subst a
-    have hq0 : q = 0 := hq.trans ((Rat.divInt_eq_zero hb).mpr rfl)
-    have hbAbsPos : 0 < b.natAbs := Int.natAbs_pos.mpr hb
-    have hbSize : 1 ≤ Nat.size b.natAbs := Nat.size_pos.mpr hbAbsPos
-    rw [hq0]
-    norm_num [EncodingSize.rational_eq]
-    omega
-  · have hnumDvd : q.num ∣ a := by
-      rw [hq]
-      exact Rat.num_dvd a hb
-    have hdenDvd : (q.den : ℤ) ∣ b := by
-      rw [hq]
-      exact Rat.den_dvd a b
-    have hnum : Nat.size q.num.natAbs ≤ Nat.size a.natAbs :=
-      Nat.size_le_size (Int.natAbs_le_of_dvd_ne_zero hnumDvd ha)
-    have hdenAbs : q.den ≤ b.natAbs := by
-      simpa using Int.natAbs_le_of_dvd_ne_zero hdenDvd hb
-    have hden : Nat.size q.den ≤ Nat.size b.natAbs := Nat.size_le_size hdenAbs
-    simp only [EncodingSize.rational_eq]
-    omega
-
-private lemma natSizeFinsetProd_le_sum_add_one
-    {α : Type*} (s : Finset α) (f : α → ℕ) :
-    Nat.size (∏ i ∈ s, f i) ≤ (∑ i ∈ s, Nat.size (f i)) + 1 := by
-  -- The extra bit handles the empty product; nonempty products use the multiplicative estimate.
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert a s ha ih =>
-      simp only [Finset.prod_insert ha, Finset.sum_insert ha]
-      have hsum : Nat.size (f a) + Nat.size (∏ i ∈ s, f i) ≤
-          Nat.size (f a) + ∑ i ∈ s, Nat.size (f i) + 1 := by
-        omega
-      exact (natSizeMul_le (f a) (∏ i ∈ s, f i)).trans hsum
-
-private lemma matrixDenSize_le {k : ℕ} (M : Matrix (Fin k) (Fin k) ℚ) :
-    Nat.size M.den ≤ EncodingSize.rationalMatrix M + 1 := by
-  -- The matrix lcm divides the product of all entry denominators.
-  classical
-  have hDvd : M.den ∣ ∏ p : Fin k × Fin k, (M p.1 p.2).den := by
-    unfold Matrix.den
-    exact Finset.lcm_dvd fun p hp ↦ Finset.dvd_prod_of_mem (fun q ↦ (M q.1 q.2).den) hp
-  have hProdPos : 0 < ∏ p : Fin k × Fin k, (M p.1 p.2).den :=
-    Finset.prod_pos fun p _ ↦ (M p.1 p.2).den_pos
-  have hDenLe : M.den ≤ ∏ p : Fin k × Fin k, (M p.1 p.2).den :=
-    Nat.le_of_dvd hProdPos hDvd
-  have hDenTerms :
-      (∑ p : Fin k × Fin k, Nat.size (M p.1 p.2).den) ≤
-        EncodingSize.rationalMatrix M := by
-    rw [EncodingSize.rationalMatrix]
-    simp only [EncodingSize.rationalVector_eq_sum, EncodingSize.rational_eq]
-    calc
-      (∑ p : Fin k × Fin k, Nat.size (M p.1 p.2).den) =
-          ∑ i : Fin k, ∑ j : Fin k, Nat.size (M i j).den := by
-        rw [Fintype.sum_prod_type]
-      _ ≤ ∑ i : Fin k, ∑ j : Fin k,
-          (Nat.size (M i j).num.natAbs + Nat.size (M i j).den + 1) := by
-        have hterm : ∀ i j, Nat.size (M i j).den ≤
-            Nat.size (M i j).num.natAbs + Nat.size (M i j).den + 1 := by
-          intro i j
-          omega
-        exact Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun j _ ↦ hterm i j
-  calc
-    Nat.size M.den ≤ Nat.size (∏ p : Fin k × Fin k, (M p.1 p.2).den) :=
-      Nat.size_le_size hDenLe
-    _ ≤ (∑ p : Fin k × Fin k, Nat.size (M p.1 p.2).den) + 1 :=
-      natSizeFinsetProd_le_sum_add_one Finset.univ
-        (fun p : Fin k × Fin k ↦ (M p.1 p.2).den)
-    _ ≤ EncodingSize.rationalMatrix M + 1 := Nat.add_le_add_right hDenTerms 1
-
-private lemma matrixNumEntryEncodingSize_le
-    {k : ℕ} (M : Matrix (Fin k) (Fin k) ℚ) (i j : Fin k) :
-    EncodingSize.integer (M.num i j) ≤ 2 * (EncodingSize.rationalMatrix M + 1) := by
-  -- Express this numerator as the reduced numerator times the denominator quotient.
-  obtain ⟨c, hc⟩ := (M.den_dvd_iff.mp (dvd_refl M.den) i j)
-  have hcoordinate : M.num i j = (c : ℤ) * (M i j).num := by
-    apply Rat.intCast_injective
-    have hdenCast : (M.den : ℚ) ≠ 0 := by exact_mod_cast M.den_ne_zero
-    calc
-      ((M.num i j : ℤ) : ℚ) = (M.den : ℚ) * M i j := by
-        simpa [mul_comm] using (div_eq_iff hdenCast).mp (M.num_div_den i j)
-      _ = ((c : ℤ) * (M i j).num : ℤ) := by
-        rw [hc, Nat.cast_mul, mul_comm ((M i j).den : ℚ) (c : ℚ), mul_assoc,
-          Rat.den_mul_eq_num]
-        norm_cast
-  have hcLe : c ≤ M.den := by
-    rw [hc]
-    exact Nat.le_mul_of_pos_left c (M i j).den_pos
-  have hcSize : Nat.size c ≤ EncodingSize.rationalMatrix M + 1 :=
-    (Nat.size_le_size hcLe).trans (matrixDenSize_le M)
-  have hentry : EncodingSize.rational (M i j) ≤ EncodingSize.rationalMatrix M := by
-    simp only [EncodingSize.rationalMatrix, EncodingSize.rationalVector_eq_sum]
-    exact le_trans
-      (Finset.single_le_sum (f := fun t : Fin k ↦ EncodingSize.rational (M i t))
-        (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ j))
-      (Finset.single_le_sum
-        (f := fun s : Fin k ↦ ∑ t : Fin k, EncodingSize.rational (M s t))
-        (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i))
-  have hproduct : Nat.size (c * (M i j).num.natAbs) ≤
-      Nat.size c + Nat.size (M i j).num.natAbs := natSizeMul_le _ _
-  -- Expand the integer encoding and combine the common-denominator and local-numerator budgets.
-  simp only [EncodingSize.integer_eq, hcoordinate, Int.natAbs_mul, Int.natAbs_natCast]
-  simp only [EncodingSize.rational_eq] at hentry
-  omega
-
-private lemma integerDetSize_le
-    {k B : ℕ} (Z : Matrix (Fin k) (Fin k) ℤ)
-    (hentry : ∀ i j, EncodingSize.integer (Z i j) ≤ B) :
-    Nat.size Z.det.natAbs ≤ k * k + B * k + 1 := by
-  -- Bound all entries by `2^B`, apply the Leibniz determinant estimate, then take binary size.
-  have hentryAbs : ∀ i j, (Z i j).natAbs ≤ 2 ^ B := by
-    intro i j
-    have hsize : Nat.size (Z i j).natAbs ≤ B := by
-      have hij := hentry i j
-      simp only [EncodingSize.integer_eq] at hij
-      omega
-    have htwoPositive : 0 < 2 := by omega
-    exact (Nat.lt_size_self (Z i j).natAbs).le.trans
-      (Nat.pow_le_pow_right htwoPositive hsize)
-  have hentryAbsInt : ∀ i j,
-      (AbsoluteValue.abs (Z i j) : ℤ) ≤ ((2 ^ B : ℕ) : ℤ) := by
-    intro i j
-    change |Z i j| ≤ ((2 ^ B : ℕ) : ℤ)
-    rw [Int.abs_eq_natAbs]
-    exact_mod_cast hentryAbs i j
-  have hdetInt := Matrix.det_le (A := Z)
-    (abv := (AbsoluteValue.abs : AbsoluteValue ℤ ℤ))
-    (x := ((2 ^ B : ℕ) : ℤ)) hentryAbsInt
-  have hdet : Z.det.natAbs ≤ Nat.factorial k * (2 ^ B) ^ k := by
-    have hdetCast : ((Z.det.natAbs : ℕ) : ℤ) ≤
-        ((Nat.factorial k * (2 ^ B) ^ k : ℕ) : ℤ) := by
-      simpa [Fintype.card_fin, nsmul_eq_mul, Int.natCast_natAbs] using hdetInt
-    exact_mod_cast hdetCast
-  have hdetBound : Z.det.natAbs ≤ 2 ^ (k * k + B * k) := by
-    calc
-      Z.det.natAbs ≤ Nat.factorial k * (2 ^ B) ^ k := hdet
-      _ ≤ k ^ k * (2 ^ B) ^ k := Nat.mul_le_mul_right _ (Nat.factorial_le_pow k)
-      _ ≤ (2 ^ k) ^ k * (2 ^ B) ^ k := by
-        exact Nat.mul_le_mul_right _
-          (Nat.pow_le_pow_left (show k ≤ 2 ^ k from Nat.lt_two_pow_self.le) k)
-      _ = 2 ^ (k * k + B * k) := by rw [← pow_mul, ← pow_mul, ← pow_add]
-  refine Nat.size_le.2 (hdetBound.trans_lt ?_)
-  have htwoAtLeastTwo : 1 < 2 := by omega
-  exact Nat.pow_lt_pow_right htwoAtLeastTwo (Nat.lt_succ_self _)
 
 private lemma rationalDet_eq_divInt {k : ℕ} (M : Matrix (Fin k) (Fin k) ℚ) :
     M.det = Rat.divInt M.num.det ((M.den ^ k : ℕ) : ℤ) := by
@@ -466,15 +285,15 @@ private lemma rationalDetEncodingSize_le {k : ℕ} (M : Matrix (Fin k) (Fin k) �
   -- Bound the displayed integral numerator and denominator in the preceding representation.
   let L := EncodingSize.rationalMatrix M
   have hnum : Nat.size M.num.det.natAbs ≤ k * k + 2 * (L + 1) * k + 1 := by
-    apply integerDetSize_le M.num
+    apply integerMatrixDeterminantSize_le M.num
     intro i j
-    exact matrixNumEntryEncodingSize_le M i j
+    exact rationalMatrixNumeratorEntrySize_le M i j
   have hden : Nat.size (M.den ^ k) ≤ k * (L + 1) + 1 := by
     exact (natSizePow_le M.den k).trans
-      (Nat.add_le_add_right (Nat.mul_le_mul_left k (matrixDenSize_le M)) 1)
+      (Nat.add_le_add_right (Nat.mul_le_mul_left k (rationalMatrixDenominatorSize_le M)) 1)
   have hdenNonzero : ((M.den ^ k : ℕ) : ℤ) ≠ 0 := by
     exact_mod_cast pow_ne_zero k M.den_ne_zero
-  have hrepr := rationalEncodingSize_le_of_eq_divInt M.det M.num.det
+  have hrepr := rationalEncodingSize_le_divInt M.det M.num.det
     ((M.den ^ k : ℕ) : ℤ) hdenNonzero (rationalDet_eq_divInt M)
   simp only [Int.natAbs_natCast] at hrepr
   calc
@@ -498,12 +317,12 @@ private lemma rationalDivEncodingSize_le (a b : ℚ) (hb : b ≠ 0) :
         rw [Rat.num_divInt_den, Rat.num_divInt_den]
       _ = Rat.divInt (a.num * (b.den : ℤ)) ((a.den : ℤ) * b.num) :=
         Rat.divInt_div_divInt _ _ _ _
-  have hrepr := rationalEncodingSize_le_of_eq_divInt (a / b)
+  have hrepr := rationalEncodingSize_le_divInt (a / b)
     (a.num * (b.den : ℤ)) ((a.den : ℤ) * b.num) hdenNonzero hquotient
   have hnumProduct : Nat.size (a.num.natAbs * b.den) ≤
-      Nat.size a.num.natAbs + Nat.size b.den := natSizeMul_le _ _
+      Nat.size a.num.natAbs + Nat.size b.den := Nat.size_mul_le _ _
   have hdenProduct : Nat.size (a.den * b.num.natAbs) ≤
-      Nat.size a.den + Nat.size b.num.natAbs := natSizeMul_le _ _
+      Nat.size a.den + Nat.size b.num.natAbs := Nat.size_mul_le _ _
   calc
     EncodingSize.rational (a / b) ≤
         Nat.size (a.num.natAbs * b.den) +

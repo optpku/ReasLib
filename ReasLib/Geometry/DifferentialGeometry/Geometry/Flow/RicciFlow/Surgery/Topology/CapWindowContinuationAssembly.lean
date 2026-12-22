@@ -147,16 +147,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
 
 end OrientedThreeStage.IncomingSlab
 
-theorem le_mul_of_half_standard_scalar_lower {τQ c₀ T RS RQ : ℝ} (hτQ : 0 ≤ τQ) (hc₀ : 0 < c₀)
-    (hT1 : T < 1) (hQ : c₀ / (1 - T) ≤ RQ) (hS : 1 / 2 * RQ ≤ RS)
-    (hT : 2 * τQ / (c₀ + 2 * τQ) ≤ T) : τQ ≤ T * RS := by
-  have hden : 0 < c₀ + 2 * τQ := by linarith
-  have h1T : 0 < 1 - T := by linarith
-  have hT0 : 0 ≤ T := le_trans (by positivity) hT
-  have hTc : 2 * τQ ≤ T * (c₀ + 2 * τQ) := by rwa [div_le_iff₀ hden] at hT
-  have hQ' : c₀ ≤ RQ * (1 - T) := by rwa [div_le_iff₀ h1T] at hQ
-  nlinarith [mul_le_mul_of_nonneg_left hS hT0, mul_le_mul_of_nonneg_left hQ' hT0]
-
 namespace RetainedCoreHistory
 
 theorem IsCanonicalCutoffRecordFamily.birth_scale_bounds

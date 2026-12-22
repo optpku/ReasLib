@@ -13,9 +13,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function NormedSpace
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
@@ -106,15 +104,6 @@ private lemma coordMatrixOnEuclid_contDiffOn
   chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
     (I := I) (M := M) g α i k
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma mvfderiv_apply_scalar
-    (f : M → ℝ) {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply,
-    ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled
     [I.Boundaryless]
@@ -182,7 +171,7 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial_of_mdiff
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
     rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
     exact hy_pre
-  rw [mvfderiv_apply_scalar (I := I) f (x := b)
+  rw [Geometry.Operator.mvfderiv_apply_scalar (I := I) f (x := b)
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
   rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt
     (I := I) α hf hb_chart hb_int m]

@@ -207,6 +207,7 @@ theorem generatorDiskMap_mono (n : ℤ) (s : GeneratorSubobjectCode C) :
       exact generatorDiskMap_degree_succ C n s
     · exact (HomologicalComplex.isZero_double_X _ _ i hi hi').mono _
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma disk_acyclic (A : C) (n : ℤ) : (disk C A n).Acyclic := by
   intro i
   by_cases hi : i = n
@@ -339,7 +340,7 @@ theorem attachmentSource_preservesColimit
         exact attachment_mono C k
     }
   -- Local instance justification (proof-local temporary data): The explicit transfinite monomorphism tower supplies the mapwise monomorphism evidence required by the native coyoneda colimit theorem.
-  letI (j j' : (iterationCardinal C).ord.ToType) (φ : j ⟶ j') :
+  let (j j' : (iterationCardinal C).ord.ToType) (φ : j ⟶ j') :
       Mono (hf'.F.map φ) := hf'.mem_map φ
   obtain ⟨k, hk⟩ := (MorphismProperty.ofHoms_iff (attachment C) i).1 hi
   obtain ⟨hA, _hB, _hi⟩ := (Arrow.mk_eq_mk_iff i (attachment C k)).1 hk
@@ -441,10 +442,10 @@ private lemma quasiIso_colimit {D : Type w} [Category.{w} D]
     rw [ShortComplex.quasiIso_iff]
     have hj' (j : D) : IsIso ((ShortComplex.homologyMap ψ).app j) := by
       -- Local instance justification (proof-local temporary data): The component quasi-isomorphism is required by the evaluation and homology comparison at this fixed diagram object.
-      haveI := hj j
+      have := hj j
       let e := (degreeDiagram C F i).mapHomologyIso ((evaluation D C).obj j)
       -- Local instance justification (proof-local temporary data): This comparison composite is invertible at the fixed component, allowing cancellation of e.hom.
-      haveI : IsIso (e.hom ≫ (ShortComplex.homologyMap ψ).app j) := by
+      have : IsIso (e.hom ≫ (ShortComplex.homologyMap ψ).app j) := by
         change IsIso (((degreeDiagram C F i).mapHomologyIso ((evaluation D C).obj j)).hom ≫
           ((evaluation D C).obj j).map (ShortComplex.homologyMap ψ))
         rw [← ShortComplex.mapHomologyIso_hom_naturality ψ ((evaluation D C).obj j)]
@@ -452,9 +453,9 @@ private lemma quasiIso_colimit {D : Type w} [Category.{w} D]
       exact IsIso.of_isIso_comp_left e.hom _
     exact NatIso.isIso_of_isIso_app _
   -- Local instance justification (proof-local temporary data): Preservation of homology by the colimit consumes the just-proved quasi-isomorphism of the diagram short complexes.
-  haveI := hψ
+  have := hψ
   -- Local instance justification (proof-local temporary data): The fixed colimit comparison is a quasi-isomorphism, which is transported to f by the displayed arrow isomorphism.
-  haveI : ShortComplex.QuasiIso ((colim (J := D)).mapShortComplex.map ψ) :=
+  have : ShortComplex.QuasiIso ((colim (J := D)).mapShortComplex.map ψ) :=
     ShortComplex.quasiIso_map_of_preservesLeftHomology _ ψ
   apply (quasiIsoAt_iff f i).mpr
   apply ShortComplex.quasiIso_of_arrow_mk_iso
@@ -474,6 +475,7 @@ private lemma quasiIso_colimit {D : Type w} [Category.{w} D]
   ext
   all_goals exact he _
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma quasiIso_of_acyclic_cokernel {A B : CochainComplex C ℤ}
     (f : A ⟶ B) [Mono f] (h : (cokernel f).Acyclic) : QuasiIso f := by
   let S := ShortComplex.mk f (cokernel.π f) (cokernel.condition f)
@@ -482,14 +484,15 @@ private lemma quasiIso_of_acyclic_cokernel {A B : CochainComplex C ℤ}
   intro i
   rw [quasiIsoAt_iff_isIso_homologyMap]
   -- Local instance justification (proof-local temporary data): Exactness and vanishing of the adjacent cokernel homology make this particular homology map monomorphic.
-  haveI : Mono (HomologicalComplex.homologyMap f i) :=
+  have : Mono (HomologicalComplex.homologyMap f i) :=
     (hS.homology_exact₁ (i - 1) i (by change i - 1 + 1 = i; omega)).mono_g
       ((h (i - 1)).isZero_homology.eq_of_src _ _)
   -- Local instance justification (proof-local temporary data): Vanishing of the cokernel-side homology makes this particular homology map epic.
-  haveI : Epi (HomologicalComplex.homologyMap f i) :=
+  have : Epi (HomologicalComplex.homologyMap f i) :=
     (hS.homology_exact₂ i).epi_f ((h i).isZero_homology.eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma quasiIso_pushout {A B A' B' : CochainComplex C ℤ}
     {f : A ⟶ B} {g : A ⟶ A'} {g' : B ⟶ B'} {f' : A' ⟶ B'}
     (sq : IsPushout f g g' f') [Mono f] (hf : QuasiIso f) : QuasiIso f' := by
@@ -497,10 +500,10 @@ private lemma quasiIso_pushout {A B A' B' : CochainComplex C ℤ}
     ⟨ShortComplex.exact_cokernel f⟩
   have hQ := hS.acyclic_X₃ hf
   -- Local instance justification (proof-local temporary data): The given monomorphism remains monomorphic under this particular pushout.
-  haveI : Mono f' := (MorphismProperty.monomorphisms _).of_isPushout sq.flip
+  have : Mono f' := (MorphismProperty.monomorphisms _).of_isPushout sq.flip
     (inferInstanceAs (Mono f))
   -- Local instance justification (proof-local temporary data): The canonical cokernel comparison for this pushout is invertible and transports acyclicity to its cokernel.
-  haveI := isIso_cokernel_map_of_isPushout sq
+  have := isIso_cokernel_map_of_isPushout sq
   apply quasiIso_of_acyclic_cokernel C f'
   intro i
   exact (hQ i).of_iso (asIso (cokernel.map _ _ _ _ sq.w))
@@ -516,16 +519,16 @@ theorem augmentation_quasiIso (K : CochainComplex C ℤ) : QuasiIso ((augmentati
   let W : MorphismProperty (CochainComplex C ℤ) :=
     HomologicalComplex.quasiIso C (.up ℤ) ⊓ MorphismProperty.monomorphisms _
   -- Local instance justification (proof-local temporary data): The proof-local intersection W of quasi-isomorphisms and monomorphisms needs cobase-change closure for the transfinite-composition theorem.
-  haveI : W.IsStableUnderCobaseChange := ⟨fun sq hf ↦ by
+  have : W.IsStableUnderCobaseChange := ⟨fun sq hf ↦ by
     -- Local instance justification (proof-local temporary data): Membership of this particular arrow in W supplies the Mono premise consumed by quasiIso_pushout.
-    haveI := hf.2
+    have := hf.2
     exact ⟨quasiIso_pushout C sq.flip hf.1,
       (MorphismProperty.monomorphisms _).of_isPushout sq hf.2⟩⟩
   -- Local instance justification (proof-local temporary data): Exact coproducts give the quasi-isomorphism closure certificate needed to assemble coproduct closure of this W.
-  haveI : (HomologicalComplex.quasiIso C (.up ℤ)).IsStableUnderCoproducts.{w} := {
+  have : (HomologicalComplex.quasiIso C (.up ℤ)).IsStableUnderCoproducts.{w} := {
     isStableUnderCoproductsOfShape J := quasiIso_colimit_stable C (Discrete J) }
   -- Local instance justification (proof-local temporary data): The displayed proof-local intersection W needs its combined coproduct-closure certificate for the small-object argument.
-  haveI : W.IsStableUnderCoproducts.{w} := {
+  have : W.IsStableUnderCoproducts.{w} := {
     isStableUnderCoproductsOfShape J := by
       constructor
       intro F G cF cG hcF hcG φ hφ f hf
@@ -534,10 +537,10 @@ theorem augmentation_quasiIso (K : CochainComplex C ℤ) : QuasiIso ((augmentati
           (W := MorphismProperty.monomorphisms _) F G cF cG hcF hcG φ
           (fun j ↦ (hφ j).2) f hf⟩ }
   -- Local instance justification (proof-local temporary data): Exact filtered colimits give the quasi-isomorphism closure certificate needed to assemble filtered-colimit closure of W.
-  haveI : (HomologicalComplex.quasiIso C (.up ℤ)).IsStableUnderFilteredColimits.{w, w} := {
+  have : (HomologicalComplex.quasiIso C (.up ℤ)).IsStableUnderFilteredColimits.{w, w} := {
     isStableUnderColimitsOfShape J := quasiIso_colimit_stable C J }
   -- Local instance justification (proof-local temporary data): This proof-local intersection W is closed under the filtered colimits used in the attachment tower.
-  haveI : W.IsStableUnderFilteredColimits.{w, w} := {
+  have : W.IsStableUnderFilteredColimits.{w, w} := {
     isStableUnderColimitsOfShape J := by
       intro instCategory instFiltered
       constructor
@@ -547,9 +550,9 @@ theorem augmentation_quasiIso (K : CochainComplex C ℤ) : QuasiIso ((augmentati
           (W := MorphismProperty.monomorphisms _) F G cF cG hcF hcG φ
           (fun j ↦ (hφ j).2) f hf⟩ }
   -- Local instance justification (proof-local temporary data): The native transfinite-composition theorem consumes multiplicativity of this particular intersection W.
-  haveI : W.IsMultiplicative := by dsimp [W]; infer_instance
+  have : W.IsMultiplicative := by dsimp [W]; infer_instance
   -- Local instance justification (proof-local temporary data): The derived closure certificate for W at this fixed iteration ordinal is consumed by the transfinite attachment argument.
-  haveI : W.IsStableUnderTransfiniteCompositionOfShape (iterationCardinal C).ord.ToType :=
+  have : W.IsStableUnderTransfiniteCompositionOfShape (iterationCardinal C).ord.ToType :=
     inferInstance
   have hgen : generatingMaps C ≤ W := by
     rw [generatingMaps, MorphismProperty.ofHoms_le_iff]
@@ -585,7 +588,7 @@ lemma generatorExtension_fac (I : CochainComplex C ℤ)
     (f : (generatorSubobject C s : C) ⟶ I.X n) :
     (generatorSubobject C s).arrow ≫ generatorExtension C I hp n s f = f := by
   -- Local instance justification (defeq pin): The factorization law must compute with exactly the lifting witness and square selected by generatorExtension.
-  letI : HasLiftingProperty (generatorDiskMap C n s)
+  let : HasLiftingProperty (generatorDiskMap C n s)
       (0 : I ⟶ HomologicalComplex.zero) :=
     hp (attachment C (.inr (n, s))) (by
       change MorphismProperty.ofHoms (attachment C) _

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Components
 import Mathlib.Tactic
 
 noncomputable section
@@ -11,10 +12,6 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open scoped BigOperators
-
-
-def delta3 (i j : Fin 3) : Real :=
-  if i = j then 1 else 0
 
 
 def standardRicci3 (R : Fin 3 -> Fin 3 -> Fin 3 -> Fin 3 -> Real)

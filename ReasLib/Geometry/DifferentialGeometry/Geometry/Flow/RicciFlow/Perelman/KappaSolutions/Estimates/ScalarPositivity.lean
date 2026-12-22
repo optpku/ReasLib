@@ -33,15 +33,12 @@ variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-local instance scalarPositiveTopology : TopologicalSpace F.M := F.topology
-local instance scalarPositiveCharted : ChartedSpace H F.M := F.charted
-local instance scalarPositiveSmooth : IsManifold I ∞ F.M := F.smooth
-local instance scalarPositiveC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞)
-    (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-local instance scalarPositiveSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance scalarPositiveT2 : T2Space F.M := F.t2
-local instance scalarPositiveTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : Real}
 
@@ -102,7 +99,7 @@ theorem ancientKappa_rmNormSq_eq_zero_of_scalar_eq_zero
     (hF : IsAncientKappaSolution kappa F)
     {t : Real} (ht : t ≤ 0) (x : F.M) (hx : F.S.scalar t x = 0) :
     F.rmNormSq (I := I) t x = 0 := by
-  have hbound := ancientKappa_rmNormLeScalar_finrank F hF t
+  have hbound := hF.rmNorm_le_scalar t
     (by simpa only [hF.carrier_eq, Set.mem_Iic] using ht) x
   rw [hx, mul_zero] at hbound
   have hzero : Real.sqrt (F.rmNormSq (I := I) t x) = 0 :=

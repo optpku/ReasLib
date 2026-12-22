@@ -39,11 +39,11 @@ namespace AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution
 
 /-- The structure morphism `Spec (PowerSeries k) ⟶ Spec k`. -/
 def formalDiskHom (k : Type u) [Field k] :
-    Spec (CommRingCat.of (PowerSeries k)) ⟶ base k :=
+    Spec (CommRingCat.of (PowerSeries k)) ⟶ (Spec (.of k)) :=
   Spec.map (CommRingCat.ofHom (PowerSeries.C : k →+* PowerSeries k))
 
 /-- The formal disk `Y = Spec (PowerSeries k)` as a scheme over `Spec k`. -/
-def formalDisk (k : Type u) [Field k] : Over (base k) :=
+def formalDisk (k : Type u) [Field k] : Over (Spec (.of k)) :=
   Over.mk (formalDiskHom k)
 
 /-- The global coordinate section of `Spec (PowerSeries k)`, the image of

@@ -11,6 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.Optimization.Duality.FenchelCoordinate.Qualification
 public import ReasLib.Optimization.Duality.FenchelCoordinate
 public import ReasLib.Analysis.Convex.Conjugate.MixedSum
 public import ReasLib.Analysis.Convex.Conjugate.Concave.Biconjugate
@@ -45,16 +46,6 @@ public section
 open scoped BigOperators Topology Pointwise
 
 namespace ERealConvex
-
-open Classical in
-/-- The Fenchel primal objective is `f - g` on the intersection of the effective domains of
-`f` and `-g`, and is positive infinity elsewhere. -/
-@[expose] noncomputable def fenchelPrimalObjective {n : ℕ}
-    (f g : (Fin n → ℝ) → EReal) (x : Fin n → ℝ) : EReal :=
-  if x ∈ effectiveDomain Set.univ f ∩ effectiveDomain Set.univ (fun y => -g y) then
-    f x - g x
-  else
-    ⊤
 
 /-- For proper convex `f` and `-g`, the sum `f + (-g)` already takes value `⊤` off
 the common effective domain. -/
@@ -384,7 +375,7 @@ private lemma fenchel_duality_of_polyhedral_concave {n : ℕ}
     have hInf0 :
         infimal_convolution (fenchelConjugate h) (fenchelConjugate f) 0 =
           infimalConvolutionFamily (fun i : Fin 2 => fenchelConjugate (fTwo i)) 0 := by
-      simpa [hInfConvFamilyEq] using rfl
+      simp [hInfConvFamilyEq]
     have : fenchelConjugate h (xStarFam 0) + fenchelConjugate f (xStarFam 1) =
         fenchelConjugate h (-xStar) + fenchelConjugate f xStar := by
       simp [xStar, hx0]
@@ -540,7 +531,7 @@ private lemma fenchel_duality_of_polyhedral_convex {n : ℕ}
     have hInf0 :
         infimal_convolution (fenchelConjugate f) (fenchelConjugate h) 0 =
           infimalConvolutionFamily (fun i : Fin 2 => fenchelConjugate (fTwo i)) 0 := by
-      simpa [hInfConvFamilyEq] using rfl
+      simp [hInfConvFamilyEq]
     have : fenchelConjugate f (xStarFam 0) + fenchelConjugate h (xStarFam 1) =
         fenchelConjugate f (-u) + fenchelConjugate h u := by
       simp [u, hx0]
@@ -685,7 +676,7 @@ private lemma fenchel_duality_of_polyhedral_pair {n : ℕ}
     have hInf0 :
         infimal_convolution (fenchelConjugate h) (fenchelConjugate f) 0 =
           infimalConvolutionFamily (fun i : Fin 2 => fenchelConjugate (fTwo i)) 0 := by
-      simpa [hInfConvFamilyEq] using rfl
+      simp [hInfConvFamilyEq]
     have : fenchelConjugate h (xStarFam 0) + fenchelConjugate f (xStarFam 1) =
         fenchelConjugate h (-xStar) + fenchelConjugate f xStar := by
       simp [xStar, hx0]

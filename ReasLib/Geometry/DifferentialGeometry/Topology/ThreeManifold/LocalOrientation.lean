@@ -24,6 +24,7 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Group.Bounded
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -34,12 +35,10 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-
 variable (X : Type u) [TopologicalSpace X]
 
 def subspaceInclusion (A : Set X) : TopCat.of A ⟶ TopCat.of X :=
   TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
-
 
 def subspaceChainInclusion (A : Set X) : IntegralChains A ⟶ IntegralChains X :=
   integralChainsFunctor.map (subspaceInclusion X A)
@@ -47,34 +46,29 @@ def subspaceChainInclusion (A : Set X) : IntegralChains A ⟶ IntegralChains X :
 abbrev RelativeIntegralChains (A : Set X) : ChainComplex (ModuleCat.{u} ℤ) ℕ :=
   cokernel (subspaceChainInclusion X A)
 
-
 abbrev RelativeIntegralHomology (A : Set X) (n : ℕ) : ModuleCat.{u} ℤ :=
   (RelativeIntegralChains X A).homology n
-
 
 def absoluteToRelative (A : Set X) (n : ℕ) :
     IntegralHomology X n ⟶ RelativeIntegralHomology X A n :=
   HomologicalComplex.homologyMap (cokernel.π (subspaceChainInclusion X A)) n
-
 
 abbrev LocalIntegralHomology (x : X) (n : ℕ) :=
   RelativeIntegralHomology X ({x}ᶜ) n
 
 variable {X} {Y : Type u} [TopologicalSpace Y]
 
-
 theorem integralHomologyMap_eq_of_homotopic {f g : C(X, Y)}
     (H : ContinuousMap.Homotopic f g) :
     integralHomologyMap 3 f = integralHomologyMap 3 g := by
   exact TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor
     (C := ModuleCat.{u} ℤ) (f := TopCat.ofHom f) (g := TopCat.ofHom g)
-    (Classical.choice H) integralCoefficients 3
+    (Classical.choice H) integralSingularCoefficients 3
 
 def pairSubspaceMap (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) : TopCat.of A ⟶ TopCat.of B :=
   TopCat.ofHom ⟨fun x => ⟨f x, hf x.property⟩,
     (f.continuous.comp continuous_subtype_val).subtype_mk _⟩
-
 
 theorem pair_chain_square (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) :
@@ -85,19 +79,16 @@ theorem pair_chain_square (f : C(X, Y)) (A : Set X) (B : Set Y)
   rw [← Functor.map_comp, ← Functor.map_comp]
   rfl
 
-
 def relativeIntegralChainMap (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) : RelativeIntegralChains X A ⟶ RelativeIntegralChains Y B :=
   cokernel.map (subspaceChainInclusion X A) (subspaceChainInclusion Y B)
     (integralChainsFunctor.map (pairSubspaceMap f A B hf))
     (integralChainsFunctor.map (TopCat.ofHom f)) (pair_chain_square f A B hf)
 
-
 def relativeIntegralHomologyMap (n : ℕ) (f : C(X, Y)) (A : Set X) (B : Set Y)
     (hf : Set.MapsTo f A B) :
     RelativeIntegralHomology X A n ⟶ RelativeIntegralHomology Y B n :=
   HomologicalComplex.homologyMap (relativeIntegralChainMap f A B hf) n
-
 
 theorem absoluteToRelative_naturality (n : ℕ) (f : C(X, Y))
     (A : Set X) (B : Set Y) (hf : Set.MapsTo f A B) :
@@ -117,49 +108,21 @@ theorem absoluteToRelative_naturality (n : ℕ) (f : C(X, Y))
         HomologicalComplex.homologyMap φ n) (cokernel.π_desc _ _ _)
     _ = _ := HomologicalComplex.homologyMap_comp _ _ n
 
-
 theorem absoluteToRelative_injective_of_subsingleton (A : Set X) (n : ℕ)
     (h : Subsingleton (IntegralHomology A n)) :
     Function.Injective (absoluteToRelative X A n) :=
   DifferentialGeometry.Topology.integralAbsoluteToRelative_injective_of_subsingleton n A h
-
 
 theorem absoluteToRelative_compl_singleton_injective_of_subsingleton (x : X)
     (h : Subsingleton (IntegralHomology ({x}ᶜ : Set X) 3)) :
     Function.Injective (absoluteToRelative X ({x}ᶜ) 3) :=
   absoluteToRelative_injective_of_subsingleton ({x}ᶜ) 3 h
 
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
 
-private theorem orientation_map_comp_simplex
-    {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
-    [Module ℝ A] [Module ℝ B] [Module ℝ C]
-    (a : A ≃ₗ[ℝ] B) (b : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) b (Orientation.map (Fin 3) a o) =
-      Orientation.map (Fin 3) (a.trans b) o := by
-  induction o using Quotient.inductionOn with
-  | h o => rfl
-
-
-private theorem exists_orientation_adjustment (o : Orientation ℝ ThreeSpace (Fin 3)) :
-    ∃ L : ThreeSpace ≃L[ℝ] ThreeSpace,
-      Orientation.map (Fin 3) L.toLinearEquiv o = standardThreeOrientation := by
-  let b₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
-  let b := b₀.adjustToOrientation o
-  let L := (b.equiv b₀ (Equiv.refl (Fin 3))).toContinuousLinearEquiv
-  refine ⟨L, ?_⟩
-  have hb : b.orientation = o := b₀.orientation_adjustToOrientation o
-  have he : b.map L.toLinearEquiv = b₀ := by
-    change b.map (b.equiv b₀ (Equiv.refl (Fin 3))) = b₀
-    simp
-  rw [← hb, ← Module.Basis.orientation_map, he]
-  rfl
-
-
-private theorem exists_tetrahedron_radius (U : Set ThreeSpace) (hU : IsOpen U)
-    (y : ThreeSpace) (hy : y ∈ U) :
+protected theorem Internal.exists_tetrahedron_radius {U : Set ThreeSpace} (hU : IsOpen U)
+    {y : ThreeSpace} (hy : y ∈ U) :
     ∃ r : ℝ, 0 < r ∧ ∀ q : Convexity.StdSimplex ℝ (Fin 4),
       y + r • positiveTetrahedron q ∈ U := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU y hy
@@ -192,7 +155,7 @@ theorem exists_orientedChartSimplex (o : TangentOrientationSection M) (x : M) :
     Dnative.trans (NormedSpace.fromTangentSpace (extChartAt ThreeModel x x))
   have hD₀ : D.toContinuousLinearMap =
       mfderiv ThreeModel ThreeModel e₀ x := hD
-  obtain ⟨L, hL⟩ := exists_orientation_adjustment
+  obtain ⟨L, hL⟩ := exists_map_eq_standardThreeOrientation
     (Orientation.map (Fin 3) D.toLinearEquiv (o.orientation x))
   let e : OpenPartialHomeomorph M ThreeSpace :=
     e₀.trans L.toHomeomorph.toOpenPartialHomeomorph
@@ -222,10 +185,9 @@ theorem exists_orientedChartSimplex (o : TangentOrientationSection M) (x : M) :
       (LinearEquiv.ofBijective (mfderiv ThreeModel ThreeModel e x).toLinearMap hbij)
         (o.orientation x) = standardThreeOrientation := by
     exact (congrArg (fun f => Orientation.map (Fin 3) f (o.orientation x)) hlinear).trans
-      ((orientation_map_comp_simplex D.toLinearEquiv L.toLinearEquiv
+      ((Internal.chart_transition_orientation_map_comp D.toLinearEquiv L.toLinearEquiv
         (o.orientation x)).symm.trans hL)
-  obtain ⟨r, hr, hins⟩ := exists_tetrahedron_radius e.target e.open_target
-    (e x) (e.map_source hx)
+  obtain ⟨r, hr, hins⟩ := Internal.exists_tetrahedron_radius e.open_target (e.map_source hx)
   exact ⟨{
     chart := e
     center_mem := hx
@@ -238,7 +200,7 @@ theorem exists_orientedChartSimplex (o : TangentOrientationSection M) (x : M) :
 
 def OrientedChartSimplex.relativeChain {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) :
-    integralCoefficients ⟶ (RelativeIntegralChains M ({x}ᶜ)).X 3 :=
+    integralSingularCoefficients ⟶ (RelativeIntegralChains M ({x}ᶜ)).X 3 :=
   singularSimplexChain S.simplex ≫ (cokernel.π (subspaceChainInclusion M ({x}ᶜ))).f 3
 
 private def orientedSimplexFace (i : Fin 4) :
@@ -280,7 +242,7 @@ private theorem orientedSimplex_face_chain (S : OrientedChartSimplex o x) (i : F
         singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of ({x}ᶜ : Set M)))
     (TopCat.toSSet.obj (TopCat.of M))
-    (TopCat.toSSet.map (subspaceInclusion M ({x}ᶜ))) integralCoefficients
+    (TopCat.toSSet.map (subspaceInclusion M ({x}ᶜ))) integralSingularCoefficients
     ((TopCat.toSSetObjEquiv (TopCat.of ({x}ᶜ : Set M)) (.op ⦋2⦌)).symm
       (orientedSimplex_puncturedFace S i))
 
@@ -288,9 +250,8 @@ private theorem orientedSimplex_chain_boundary (S : OrientedChartSimplex o x) :
     singularSimplexChain S.simplex ≫ (IntegralChains M).d 3 2 =
       ∑ i : Fin 4, (-1 : ℤ) ^ i.val •
         singularSimplexChain (S.simplex.comp (orientedSimplexFace i)) := by
-  exact (TopCat.toSSet.obj (TopCat.of M)).ιChainComplex_d (R := integralCoefficients)
+  exact (TopCat.toSSet.obj (TopCat.of M)).ιChainComplex_d (R := integralSingularCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋3⦌)).symm S.simplex)
-
 
 theorem OrientedChartSimplex.relativeChain_boundary {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) :
@@ -305,7 +266,6 @@ theorem OrientedChartSimplex.relativeChain_boundary {o : TangentOrientationSecti
   change (singularSimplexChain S.simplex ≫ quotientMap.f 3) ≫ _ = 0
   rw [Category.assoc, quotientMap.comm 3 2, ← Category.assoc, orientedSimplex_chain_boundary]
   simp only [Preadditive.sum_comp, Linear.smul_comp, hf, smul_zero, Finset.sum_const_zero]
-
 
 def OrientedChartSimplex.localClass {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) : LocalIntegralHomology M x 3 :=
@@ -409,12 +369,12 @@ private theorem relativePrism_singular_boundary {X : Type u} [TopologicalSpace X
     singularSimplexChain s ≫ (IntegralChains X).d (n + 1) n =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ i.val •
         singularSimplexChain (s.comp (relativePrismFace n i)) := by
-  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := integralCoefficients)
+  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := integralSingularCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n + 1⦌)).symm s)
 
 private def relativePrismChain {X : Type u} [TopologicalSpace X]
     {f g : C(Convexity.StdSimplex ℝ (Fin 4), X)} (H : f.Homotopy g) :
-    integralCoefficients ⟶ (IntegralChains X).X 4 :=
+    integralSingularCoefficients ⟶ (IntegralChains X).X 4 :=
   ∑ k : Fin 4, (-1 : ℤ) ^ k.val •
     singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismCells k)))
 
@@ -471,7 +431,7 @@ private theorem relativePrism_side_zero {X : Type u} [TopologicalSpace X] (x : X
         singularSimplexChain (H.toContinuousMap.comp (relativePrismAffine (relativePrismSides k))) :=
     SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of ({x}ᶜ : Set X)))
       (TopCat.toSSet.obj (TopCat.of X))
-      (TopCat.toSSet.map (subspaceInclusion X ({x}ᶜ))) integralCoefficients
+      (TopCat.toSSet.map (subspaceInclusion X ({x}ᶜ))) integralSingularCoefficients
       ((TopCat.toSSetObjEquiv (TopCat.of ({x}ᶜ : Set X)) (.op ⦋3⦌)).symm
         (relativePrism_puncturedSide x H hside k))
   have hzero : (subspaceChainInclusion X ({x}ᶜ)).f 3 ≫
@@ -488,9 +448,9 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
     S.localClass = T.localClass := by
   let K := RelativeIntegralChains M ({x}ᶜ)
   let quotientMap := cokernel.π (subspaceChainInclusion M ({x}ᶜ))
-  let W : integralCoefficients ⟶ K.X 4 := -(relativePrismChain H ≫ quotientMap.f 4)
+  let W : integralSingularCoefficients ⟶ K.X 4 := -(relativePrismChain H ≫ quotientMap.f 4)
   have hb : S.relativeChain - T.relativeChain = W ≫ K.d 4 3 := by
-    have h := congrArg (fun φ : integralCoefficients ⟶ (IntegralChains M).X 3 =>
+    have h := congrArg (fun φ : integralSingularCoefficients ⟶ (IntegralChains M).X 3 =>
       φ ≫ quotientMap.f 3) (relativePrismChain_boundary H)
     have hside' (k : Fin 12) :
         singularSimplexChain (H.toContinuousMap.comp
@@ -503,7 +463,7 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
     rw [Preadditive.neg_comp, Category.assoc, hd, ← Category.assoc, h]
     change S.relativeChain - T.relativeChain = -(T.relativeChain - S.relativeChain)
     abel
-  let z (R : OrientedChartSimplex o x) : integralCoefficients ⟶ K.cycles 3 :=
+  let z (R : OrientedChartSimplex o x) : integralSingularCoefficients ⟶ K.cycles 3 :=
     K.liftCycles R.relativeChain 2 ((ComplexShape.down ℕ).next_eq' (by rfl))
       R.relativeChain_boundary
   have hz : z S - z T =
@@ -518,51 +478,8 @@ theorem OrientedChartSimplex.localClass_eq_of_simplexFamily
       ((ComplexShape.down ℕ).next_eq' (by rfl)) W hb
   have he : z S ≫ K.homologyπ 3 = z T ≫ K.homologyπ 3 := by
     simpa only [Preadditive.sub_comp, sub_eq_zero] using hzero
-  exact congrArg (fun φ : integralCoefficients ⟶ LocalIntegralHomology M x 3 =>
+  exact congrArg (fun φ : integralSingularCoefficients ⟶ LocalIntegralHomology M x 3 =>
     φ (ULift.up 1)) he
-
-private def tetrahedronContract (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
-    (q : Convexity.StdSimplex ℝ (Fin 4)) : Convexity.StdSimplex ℝ (Fin 4) :=
-  { weights := Finsupp.equivFunOnFinite.symm (fun j => a * q.weights j + (1 - a) / 4)
-    nonneg := by
-      intro j
-      exact add_nonneg (mul_nonneg ha.1 (q.weights_nonneg j))
-        (div_nonneg (sub_nonneg.mpr ha.2) (by norm_num))
-    total := by
-      rw [Finsupp.sum_fintype _ _ (by simp)]
-      simp only [Finsupp.coe_equivFunOnFinite_symm,
-        Finset.sum_add_distrib, ← Finset.mul_sum, q.total_of_fintype,
-        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      ring }
-
-private theorem positiveTetrahedron_contract (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
-    (q : Convexity.StdSimplex ℝ (Fin 4)) :
-    positiveTetrahedron (tetrahedronContract a ha q) = a • positiveTetrahedron q := by
-  ext i
-  rw [positiveTetrahedron_coordinate]
-  change (a * q.weights i.succ + (1 - a) / 4) - (a * q.weights 0 + (1 - a) / 4) =
-    a * positiveTetrahedron q i
-  rw [positiveTetrahedron_coordinate]
-  ring
-
-private theorem positive_simplex_smaller_radius
-    {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
-    (S : OrientedChartSimplex o x) {r : ℝ} (hr : 0 ≤ r) (hrS : r ≤ S.radius)
-    (q : Convexity.StdSimplex ℝ (Fin 4)) :
-    S.chart x + r • positiveTetrahedron q ∈ S.chart.target := by
-  let a := r / S.radius
-  have ha : a ∈ Icc (0 : ℝ) 1 :=
-    ⟨div_nonneg hr S.radius_pos.le, (div_le_one S.radius_pos).mpr hrS⟩
-  have he : S.radius • positiveTetrahedron (tetrahedronContract a ha q) =
-      r • positiveTetrahedron q := by
-    rw [positiveTetrahedron_contract, smul_smul]
-    congr 1
-    dsimp [a]
-    field_simp [ne_of_gt S.radius_pos]
-  have h := S.simplex_inside (tetrahedronContract a ha q)
-  rw [he] at h
-  exact h
 
 theorem OrientedChartSimplex.exists_sameChart_simplexFamily
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
@@ -592,11 +509,11 @@ theorem OrientedChartSimplex.exists_sameChart_simplexFamily
       S.chart x + r t • positiveTetrahedron q ∈ S.chart.target := by
     by_cases hST : S.radius ≤ T.radius
     · have hrT : r t ≤ T.radius := by simpa only [max_eq_right hST] using hrUpper t
-      have h := positive_simplex_smaller_radius T (hrPos t).le hrT q
+      have h := Internal.chartSimplex_mem_of_ratio T (hrPos t).le hrT q
       simpa only [← hchart] using h
     · have hrS : r t ≤ S.radius := by
         simpa only [max_eq_left (le_of_not_ge hST)] using hrUpper t
-      exact positive_simplex_smaller_radius S (hrPos t).le hrS q
+      exact Internal.chartSimplex_mem_of_ratio S (hrPos t).le hrS q
   let H : S.simplex.Homotopy T.simplex := {
     toFun := fun p => S.chart.symm (S.chart x + r p.1 • positiveTetrahedron p.2)
     continuous_toFun := S.chart.continuousOn_symm.comp_continuous
@@ -624,7 +541,6 @@ theorem OrientedChartSimplex.exists_sameChart_simplexFamily
     simpa only [add_sub_cancel_left, sub_self] using h
   exact hq ((smul_eq_zero.mp hs).resolve_left (ne_of_gt (hrPos t)))
 
-
 theorem OrientedChartSimplex.localClass_eq_of_sameChart
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
@@ -648,11 +564,9 @@ def localOrientationClass (o : TangentOrientationSection M) (x : M) :
     LocalIntegralHomology M x 3 :=
   Classical.choose (exists_unique_localOrientationClass o x)
 
-
 theorem localOrientationClass_spec (o : TangentOrientationSection M) (x : M)
     (S : OrientedChartSimplex o x) : S.localClass = localOrientationClass o x :=
   (Classical.choose_spec (exists_unique_localOrientationClass o x)).1 S
-
 
 omit [IsManifold ThreeModel ∞ M] in
 noncomputable def localIntegralHomologyEquivInt (x : M) :
@@ -678,36 +592,9 @@ noncomputable def localIntegralHomologyEquivInt (x : M) :
   exact DifferentialGeometry.Topology.integralManifoldLocalTopEquiv
     (E := ULift.{u} ThreeSpace) 1 hfin M x
 
-
 section ZsmulGenerator
 
 variable {A : Type*} [AddCommGroup A] [Module ℤ A]
-
-theorem isUnit_apply_iff_bijective_zsmul (e : A ≃ₗ[ℤ] ℤ) (c : A) :
-    IsUnit (e c) ↔ Function.Bijective (fun z : ℤ => z • c) := by
-  constructor
-  · intro h
-    obtain ⟨u, hu⟩ := h
-    have hfun : (fun z : ℤ => z • c) = fun z : ℤ => e.symm ((z : ℤ) * (u : ℤ)) := by
-      funext z
-      apply e.injective
-      rw [map_zsmul, hu, smul_eq_mul, LinearEquiv.apply_symm_apply]
-    rw [hfun]
-    constructor
-    · intro a b hab
-      have h2 : (a : ℤ) * (u : ℤ) = (b : ℤ) * (u : ℤ) := e.symm.injective hab
-      exact mul_right_cancel₀ (Units.ne_zero u) h2
-    · intro w
-      refine ⟨e w * ((u⁻¹ : ℤˣ) : ℤ), ?_⟩
-      change e.symm ((e w * ((u⁻¹ : ℤˣ) : ℤ)) * (u : ℤ)) = w
-      rw [mul_assoc, Units.inv_mul, mul_one, e.symm_apply_apply]
-  · intro h
-    obtain ⟨k, hk⟩ := h.surjective (e.symm 1)
-    have hk' : k * e c = 1 := by
-      have h := congrArg e hk
-      rw [map_zsmul, LinearEquiv.apply_symm_apply, smul_eq_mul] at h
-      exact h
-    exact isUnit_iff_exists_inv.mpr ⟨k, by rw [mul_comm]; exact hk'⟩
 
 theorem isUnit_apply_iff_exists_surjective_functional (e : A ≃ₗ[ℤ] ℤ) (c : A) :
     IsUnit (e c) ↔ ∃ φ : A →ₗ[ℤ] ℤ, Function.Surjective φ ∧ φ c = 1 := by
@@ -760,16 +647,14 @@ end ZsmulGenerator
 theorem localOrientationClass_generator_of_isUnit (o : TangentOrientationSection M) (x : M)
     (h : IsUnit (localIntegralHomologyEquivInt (M := M) x (localOrientationClass o x))) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) :=
-  (isUnit_apply_iff_bijective_zsmul (localIntegralHomologyEquivInt (M := M) x)
-    (localOrientationClass o x)).mp h
-
+  (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
+    (localIntegralHomologyEquivInt (M := M) x) (localOrientationClass o x)).mp h
 
 theorem localOrientationClass_generator_iff_isUnit (o : TangentOrientationSection M) (x : M) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) ↔
       IsUnit (localIntegralHomologyEquivInt (M := M) x (localOrientationClass o x)) :=
-  (isUnit_apply_iff_bijective_zsmul (localIntegralHomologyEquivInt (M := M) x)
-    (localOrientationClass o x)).symm
-
+  (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
+    (localIntegralHomologyEquivInt (M := M) x) (localOrientationClass o x)).symm
 
 theorem localOrientationClass_generator_iff_exists_surjective_functional
     (o : TangentOrientationSection M) (x : M) :
@@ -779,7 +664,6 @@ theorem localOrientationClass_generator_iff_exists_surjective_functional
   (localOrientationClass_generator_iff_isUnit o x).trans
     (isUnit_apply_iff_exists_surjective_functional _ _)
 
-
 theorem localOrientationClass_generator_iff_forall_exists_zsmul
     (o : TangentOrientationSection M) (x : M) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) ↔
@@ -787,14 +671,12 @@ theorem localOrientationClass_generator_iff_forall_exists_zsmul
   (localOrientationClass_generator_iff_isUnit o x).trans
     (isUnit_apply_iff_forall_exists_zsmul _ _)
 
-
 theorem localOrientationClass_generator_of_exists_surjective_functional
     (o : TangentOrientationSection M) (x : M)
     (φ : LocalIntegralHomology M x 3 →ₗ[ℤ] ℤ) (hφ : Function.Surjective φ)
     (h : φ (localOrientationClass o x) = 1) :
     Function.Bijective (fun z : ℤ => z • localOrientationClass o x) :=
   (localOrientationClass_generator_iff_exists_surjective_functional o x).mpr ⟨φ, hφ, h⟩
-
 
 section
 
@@ -956,7 +838,7 @@ theorem euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass :
         (integralPuncturedSpaceSphereHomologyEquiv
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass)) := by
-  rw [← isUnit_apply_iff_bijective_zsmul
+  rw [← DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
     (integralEuclideanLocalTopZeroEquiv (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 1
       (liftedSphereSpace_finrank 1)) euclideanStandardSimplexClass]
   have h : integralEuclideanLocalTopZeroEquiv (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 1
@@ -1432,6 +1314,5 @@ theorem localOrientationClass_generator_of_euclideanStandardSimplex
   exact (hstepS.trans (hstepT'.trans (hstepT.trans (hstepV.trans hstepU)))).mp hfinal
 
 end
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

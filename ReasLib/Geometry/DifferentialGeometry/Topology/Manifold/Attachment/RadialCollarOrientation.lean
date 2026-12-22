@@ -21,7 +21,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev Collar (B : ℝ) := S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def radialCollarOrientationMap (L B : ℝ) (q : Collar B) : E3 := (L + q.2.val) • q.1.val
 

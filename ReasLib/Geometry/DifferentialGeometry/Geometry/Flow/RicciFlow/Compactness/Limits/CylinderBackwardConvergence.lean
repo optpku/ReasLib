@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
     (hh : 0 < h) (ha : 0 < a) (hab : a + 2 * h ≤ b) :

@@ -248,8 +248,6 @@ theorem hamiltonBlockExactEvolution_eq_gram_reaction_add_sigma_square
   rw [hamiltonBlock_exact_evolution_eq_j_add_sigma_square,
     hamiltonBlockJ_eq_gram_reaction Y X U W hY hU]
 
-alias hamiltonBlock_exact_evolution_nonneg_of_gram := _root_.DifferentialGeometry.PDE.RicciFlow.hamiltonBlockPSD_reaction_nonneg_of_gram
-
 theorem hamiltonBlock_exact_evolution_nonneg_of_psd
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
@@ -266,7 +264,7 @@ theorem hamiltonBlock_exact_evolution_nonneg_of_psd
     (hamiltonBlockPSD_iff_exists_gram_factorization
       (K := K) (P := P) (M := M) hKPair hKSkew hPSkew hMSymm).mp hPSD
   rw [hK, hP, hM]
-  exact hamiltonBlock_exact_evolution_nonneg_of_gram Y X U W hY hU
+  exact hamiltonBlockPSD_reaction_nonneg_of_gram Y X U W hY hU
 
 theorem hamiltonBlockSigma_eq_zero_of_psd_quadratic_eq_zero
     (K : Idx -> Idx -> Idx -> Idx -> Real)
@@ -352,13 +350,6 @@ theorem hamiltonShiftedBlockPSD_of_origin
   change 0 ≤ hamiltonShiftedBlockQuadratic clock K P M Ric U W
   exact hamiltonShiftedBlockQuadratic_nonneg_of_origin clock K P M Ric U W
     (hPSD U W) (hRic W)
-
-theorem hamiltonBlockQuadratic_nonneg_of_all_shifted
-    {q c t : Real}
-    (hshift : ∀ α : Real, α < t → 0 ≤ q + c / (2 * (t - α)))
-    (hc : 0 ≤ c) :
-    0 ≤ q := by
-  exact hamilton_ancient_matrix_limit hshift hc
 
 theorem hamiltonBlockQuadratic_nonneg_of_shifted_family
     (t : Real)

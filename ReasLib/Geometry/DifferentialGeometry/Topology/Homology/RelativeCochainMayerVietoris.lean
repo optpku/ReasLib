@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainExcision
 import Mathlib.Algebra.Homology.HomologicalComplexBiprod
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set Module
@@ -75,7 +74,7 @@ private theorem relative_cochain_inclusion_injective (n : ℕ) (A : Set X) :
     (integralRelativeCochainSequence_shortExact A) n
   exact (ModuleCat.mono_iff_injective _).1 h.mono_f
 
-private theorem relative_cochain_inclusion_pullback (n : ℕ) (A : Set X)
+theorem integralSingularCochainPullback_relativeInclusion_eq_zero (n : ℕ) (A : Set X)
     (φ : (integralRelativeCochains A).X n) :
     integralSingularCochainPullback n (singularSubspaceInclusion A)
       ((integralRelativeCochainInclusion A).f n φ) = 0 := by
@@ -91,7 +90,7 @@ theorem exists_relative_cochain_inter_decomposition (n : ℕ) (A B : Set X)
         (show A ∩ B ⊆ B from inter_subset_right)).f n β = φ := by
   obtain ⟨α, β, hα, hβ, hφ⟩ := exists_cochain_decomposition n A B
     ((integralRelativeCochainInclusion (A ∩ B)).f n φ)
-    (relative_cochain_inclusion_pullback n (A ∩ B) φ)
+    (integralSingularCochainPullback_relativeInclusion_eq_zero n (A ∩ B) φ)
   have ha : α ∈ LinearMap.range ((integralRelativeCochainInclusion A).f n).hom := by
     rw [integralRelativeCochainInclusion_range]
     exact hα
@@ -187,7 +186,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set Module
@@ -201,7 +199,7 @@ variable {X : Type u} [TopologicalSpace X]
 private theorem exists_cochain_relative_extension (n : ℕ) (A B : Set X)
     (φ : integralSingularCochain n B)
     (hφ : integralSingularCochainPullback n
-      (singularSubspaceInclusion (subspaceIntersection A B)) φ = 0) :
+      (singularSubspaceInclusion (Set.subspaceIntersection A B)) φ = 0) :
     ∃ ψ : integralSingularCochain n X,
       integralSingularCochainPullback n (singularSubspaceInclusion A) ψ = 0 ∧
       integralSingularCochainPullback n (singularSubspaceInclusion B) ψ = φ := by
@@ -220,7 +218,7 @@ private theorem exists_cochain_relative_extension (n : ℕ) (A B : Set X)
     intro σ hA
     rw [hψ]
     split_ifs with hB
-    · apply (cochain_pullback_eq_zero_iff n (subspaceIntersection A B) φ).1 hφ
+    · apply (cochain_pullback_eq_zero_iff n (Set.subspaceIntersection A B) φ).1 hφ
       rintro _ ⟨t, rfl⟩
       change integralSingularSimplexEquiv n X σ t ∈ A
       exact hA ⟨t, rfl⟩
@@ -243,20 +241,20 @@ theorem integralRelativeCochainMap_subspace_surjective (n : ℕ) (A B : Set X) :
       (subspaceIntersection_mapsTo A B)).f n) := by
   intro φ
   have hφ : integralSingularCochainPullback n
-      (singularSubspaceInclusion (subspaceIntersection A B))
-      ((integralRelativeCochainInclusion (subspaceIntersection A B)).f n φ) = 0 := by
-    exact congrArg (fun f : integralRelativeCochains (subspaceIntersection A B) ⟶
-      integralSingularCochains (subspaceIntersection A B) => f.f n φ)
-      (integralRelativeCochainInclusion_comp (subspaceIntersection A B))
+      (singularSubspaceInclusion (Set.subspaceIntersection A B))
+      ((integralRelativeCochainInclusion (Set.subspaceIntersection A B)).f n φ) = 0 := by
+    exact congrArg (fun f : integralRelativeCochains (Set.subspaceIntersection A B) ⟶
+      integralSingularCochains (Set.subspaceIntersection A B) => f.f n φ)
+      (integralRelativeCochainInclusion_comp (Set.subspaceIntersection A B))
   obtain ⟨ψ, hA, hB⟩ := exists_cochain_relative_extension n A B
-    ((integralRelativeCochainInclusion (subspaceIntersection A B)).f n φ) hφ
+    ((integralRelativeCochainInclusion (Set.subspaceIntersection A B)).f n φ) hφ
   have hψ : ψ ∈ LinearMap.range ((integralRelativeCochainInclusion A).f n).hom := by
     rw [integralRelativeCochainInclusion_range]
     exact hA
   obtain ⟨α, rfl⟩ := hψ
   refine ⟨α, ?_⟩
   have hexact := (HomologicalComplex.shortExact_iff_degreewise_shortExact _).1
-    (integralRelativeCochainSequence_shortExact (subspaceIntersection A B)) n
+    (integralRelativeCochainSequence_shortExact (Set.subspaceIntersection A B)) n
   apply (ModuleCat.mono_iff_injective _).1 hexact.mono_f
   have hmap := integralRelativeCochainMap_inclusion (singularSubspaceInclusion B)
     (subspaceIntersection_mapsTo A B)
@@ -266,7 +264,6 @@ theorem integralRelativeCochainMap_subspace_surjective (n : ℕ) (A B : Set X) :
 end DifferentialGeometry.Topology
 
 end
-
 
 noncomputable section
 
@@ -281,14 +278,14 @@ theorem integralRelativeCochainMap_union_excision
     (hA : IsOpen A) (hB : IsOpen B) :
     let i : C(B, ↥(A ∪ B)) :=
       ⟨fun x => ⟨x.val, Or.inr x.property⟩, continuous_subtype_val.subtype_mk _⟩
-    let hf : MapsTo i (subspaceIntersection A B) (subspaceIntersection A (A ∪ B)) :=
+    let hf : MapsTo i (Set.subspaceIntersection A B) (Set.subspaceIntersection A (A ∪ B)) :=
       fun _ hx => hx
     QuasiIso (integralRelativeCochainMap i hf) := by
   intro i hf
   have hi : _root_.Topology.IsOpenEmbedding i :=
     .inclusion subset_union_right (hB.preimage continuous_subtype_val)
-  have himage : i '' (subspaceIntersection A B)ᶜ =
-      (subspaceIntersection A (A ∪ B))ᶜ := by
+  have himage : i '' (Set.subspaceIntersection A B)ᶜ =
+      (Set.subspaceIntersection A (A ∪ B))ᶜ := by
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -296,7 +293,7 @@ theorem integralRelativeCochainMap_union_excision
     · intro hx
       have hxB : x.val ∈ B := x.property.resolve_left hx
       exact ⟨⟨x.val, hxB⟩, hx, Subtype.ext rfl⟩
-  have hclosed : IsClosed (i '' (subspaceIntersection A B)ᶜ) := by
+  have hclosed : IsClosed (i '' (Set.subspaceIntersection A B)ᶜ) := by
     rw [himage]
     exact (hA.preimage continuous_subtype_val).isClosed_compl
   rw [quasiIso_iff]
@@ -304,9 +301,9 @@ theorem integralRelativeCochainMap_union_excision
   rw [quasiIsoAt_iff_isIso_homologyMap]
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   have h := integralRelativeCohomologyMap_bijective_of_isOpenEmbedding_of_isClosed_image
-    n i hi (subspaceIntersection A B)ᶜ hclosed
-  have H : ∀ hf' : MapsTo i ((subspaceIntersection A B)ᶜ)ᶜ
-      (i '' (subspaceIntersection A B)ᶜ)ᶜ,
+    n i hi (Set.subspaceIntersection A B)ᶜ hclosed
+  have H : ∀ hf' : MapsTo i ((Set.subspaceIntersection A B)ᶜ)ᶜ
+      (i '' (Set.subspaceIntersection A B)ᶜ)ᶜ,
       Function.Bijective (integralRelativeCohomologyMap n i hf') := fun _ => h
   rw [himage, compl_compl, compl_compl] at H
   exact H hf
@@ -314,7 +311,6 @@ theorem integralRelativeCochainMap_union_excision
 end DifferentialGeometry.Topology
 
 end
-
 
 noncomputable section
 
@@ -446,7 +442,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set
@@ -537,7 +532,6 @@ end DifferentialGeometry.Topology
 
 end
 
-
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Set
@@ -552,14 +546,14 @@ private def twoSetCochainProjection (A B : Set X) :
     integralTwoSetRelativeCochains A B ⟶ integralRelativeCochains A := pullback.fst _ _
 
 private def relativeCochainRestriction (A B : Set X) :
-    integralRelativeCochains A ⟶ integralRelativeCochains (subspaceIntersection A B) :=
+    integralRelativeCochains A ⟶ integralRelativeCochains (Set.subspaceIntersection A B) :=
   integralRelativeCochainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)
 
 private theorem twoSet_projection_restriction_zero (A B : Set X) :
     twoSetCochainProjection A B ≫ relativeCochainRestriction A B = 0 := by
-  let : Mono (integralRelativeCochainInclusion (subspaceIntersection A B)) :=
-    (integralRelativeCochainSequence_shortExact (subspaceIntersection A B)).mono_f
-  apply (cancel_mono (integralRelativeCochainInclusion (subspaceIntersection A B))).mp
+  let : Mono (integralRelativeCochainInclusion (Set.subspaceIntersection A B)) :=
+    (integralRelativeCochainSequence_shortExact (Set.subspaceIntersection A B)).mono_f
+  apply (cancel_mono (integralRelativeCochainInclusion (Set.subspaceIntersection A B))).mp
   unfold twoSetCochainProjection relativeCochainRestriction integralTwoSetRelativeCochains
   rw [Category.assoc, integralRelativeCochainMap_inclusion, ← Category.assoc, pullback.condition,
     Category.assoc, integralRelativeCochainInclusion_comp, comp_zero, zero_comp]
@@ -572,7 +566,7 @@ private def twoSetProjectionKernelIsLimit (A B : Set X) :
   let ιB := integralRelativeCochainInclusion B
   have hker (s : KernelFork r) :
       (s.ι ≫ ιA) ≫ integralSingularCochainMap (singularSubspaceInclusion B) = 0 := by
-    have h := KernelFork.condition s =≫ integralRelativeCochainInclusion (subspaceIntersection A B)
+    have h := KernelFork.condition s =≫ integralRelativeCochainInclusion (Set.subspaceIntersection A B)
     change (s.ι ≫ relativeCochainRestriction A B) ≫ _ = _ at h
     unfold relativeCochainRestriction at h
     rw [Category.assoc, integralRelativeCochainMap_inclusion, ← Category.assoc, zero_comp] at h
@@ -607,9 +601,9 @@ private theorem relative_union_inclusion_absolute (A B : Set X) :
 
 private theorem relative_union_inclusion_restriction_zero (A B : Set X) :
     relativeUnionCochainInclusion A B ≫ relativeCochainRestriction A (A ∪ B) = 0 := by
-  let : Mono (integralRelativeCochainInclusion (subspaceIntersection A (A ∪ B))) :=
-    (integralRelativeCochainSequence_shortExact (subspaceIntersection A (A ∪ B))).mono_f
-  apply (cancel_mono (integralRelativeCochainInclusion (subspaceIntersection A (A ∪ B)))).mp
+  let : Mono (integralRelativeCochainInclusion (Set.subspaceIntersection A (A ∪ B))) :=
+    (integralRelativeCochainSequence_shortExact (Set.subspaceIntersection A (A ∪ B))).mono_f
+  apply (cancel_mono (integralRelativeCochainInclusion (Set.subspaceIntersection A (A ∪ B)))).mp
   unfold relativeCochainRestriction
   rw [Category.assoc, integralRelativeCochainMap_inclusion, ← Category.assoc,
     relative_union_inclusion_absolute, integralRelativeCochainInclusion_comp, zero_comp]
@@ -623,7 +617,7 @@ private def relativeUnionCochainKernelIsLimit (A B : Set X) :
   have hker (s : KernelFork r) :
       (s.ι ≫ ιA) ≫ integralSingularCochainMap (singularSubspaceInclusion (A ∪ B)) = 0 := by
     have h := KernelFork.condition s =≫
-      integralRelativeCochainInclusion (subspaceIntersection A (A ∪ B))
+      integralRelativeCochainInclusion (Set.subspaceIntersection A (A ∪ B))
     change (s.ι ≫ relativeCochainRestriction A (A ∪ B)) ≫ _ = _ at h
     unfold relativeCochainRestriction at h
     rw [Category.assoc, integralRelativeCochainMap_inclusion, ← Category.assoc, zero_comp] at h
@@ -665,8 +659,8 @@ private def relativeUnionRestrictionComparison (A B : Set X) :
   τ₁ := integralRelativeCochainUnionComparison A B
   τ₂ := 𝟙 _
   τ₃ := integralRelativeCochainMap (subspaceUnionInclusion A B)
-    (show MapsTo (subspaceUnionInclusion A B) (subspaceIntersection A B)
-      (subspaceIntersection A (A ∪ B)) from fun _ hx => hx)
+    (show MapsTo (subspaceUnionInclusion A B) (Set.subspaceIntersection A B)
+      (Set.subspaceIntersection A (A ∪ B)) from fun _ hx => hx)
   comm₁₂ := by
     change integralRelativeCochainUnionComparison A B ≫ twoSetCochainProjection A B =
       relativeUnionCochainInclusion A B ≫ 𝟙 _

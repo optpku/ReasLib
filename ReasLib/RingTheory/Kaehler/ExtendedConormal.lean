@@ -107,17 +107,6 @@ def kerCotangentToTensor_extend (Λ : Type u) (A : Type v) (k : Type w)
 
 namespace ExtendedConormal
 
-/-- For a surjective algebra map in a compatible tower, the base-change map
-from the tensor product of Kähler differentials to the differentials of the
-target algebra is surjective. -/
-theorem mapBaseChange_surjective
-    (Λ : Type u) [CommRing Λ] (A : Type v) (k : Type w)
-    [CommRing A] [CommRing k]
-    [Algebra Λ A] [Algebra A k] [Algebra Λ k] [IsScalarTower Λ A k]
-    (h : Function.Surjective (algebraMap A k)) :
-    Function.Surjective (mapBaseChange Λ A k) :=
-  KaehlerDifferential.mapBaseChange_surjective Λ A k h
-
 end ExtendedConormal
 
 end KaehlerDifferential

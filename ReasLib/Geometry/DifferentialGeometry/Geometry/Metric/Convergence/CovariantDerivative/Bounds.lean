@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Covaria
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.Components
 
-
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -37,8 +36,7 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 omit [CompleteSpace E] [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M] in
 private theorem componentRS_eq_gen
@@ -1993,8 +1991,8 @@ theorem coord_eq_inner_id
     (a : Idx) (V : TangentSpace I x) :
     basis.coord a V = h.inner x (basis a) V := by
   have hcoord :=
-    DifferentialGeometry.Geometry.Connection.coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) h basis (Tensor0SBundle.identityInvMetric (Idx := Idx))
+    Tensor0SBundle.coord_eq_sum_inverseMetric_mul_inner
+      (I := I) h x basis (Tensor0SBundle.identityInvMetric (Idx := Idx))
       hinv a V
   simpa [Tensor0SBundle.identityInvMetric, Tensor0SBundle.diagonalInvMetric]
     using hcoord

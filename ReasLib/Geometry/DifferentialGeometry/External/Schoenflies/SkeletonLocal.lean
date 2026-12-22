@@ -555,10 +555,10 @@ theorem IsDrawing.exists_cover [G.Finite] (h : IsDrawing G drawing)
   -- An edge arc carries two distinct points, so its chain has not collapsed.
   have h01 : drawing e 0 ≠ drawing e 1 := by
     intro hcontra
-    have := (h.edge_param he).2.1 zero_mem_I one_mem_I hcontra
+    have := (h.edge_param he).2.1 unitInterval.zero_mem unitInterval.one_mem hcontra
     norm_num at this
-  have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, zero_mem_I, rfl⟩
-  have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, one_mem_I, rfl⟩
+  have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, unitInterval.zero_mem, rfl⟩
+  have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, unitInterval.one_mem, rfl⟩
   rw [hvs e he] at hm0 hm1
   rw [cover_segsOf_eq hm0 hm1 h01, ← hvs e he]
 
@@ -585,10 +585,10 @@ theorem IsDrawing.exists_segmentCover [G.Finite] (h : IsDrawing G drawing)
     refine exists_congr fun e => and_congr_right fun he => ?_
     have h01 : drawing e 0 ≠ drawing e 1 := by
       intro hcontra
-      have := (h.edge_param he).2.1 zero_mem_I one_mem_I hcontra
+      have := (h.edge_param he).2.1 unitInterval.zero_mem unitInterval.one_mem hcontra
       norm_num at this
-    have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, zero_mem_I, rfl⟩
-    have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, one_mem_I, rfl⟩
+    have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, unitInterval.zero_mem, rfl⟩
+    have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, unitInterval.one_mem, rfl⟩
     rw [hvs e he] at hm0 hm1
     rw [cover_segsOf_eq hm0 hm1 h01, ← hvs e he]
   have hvertices : V(G) ⊆ ⋃ e ∈ E(G), edgeArc drawing e := by
@@ -606,10 +606,10 @@ theorem IsDrawing.exists_segmentCover [G.Finite] (h : IsDrawing G drawing)
       rwa [Finset.mem_toList, mem_edgeFinset] at heList
     have h01 : drawing e 0 ≠ drawing e 1 := by
       intro hcontra
-      have := (h.edge_param he).2.1 zero_mem_I one_mem_I hcontra
+      have := (h.edge_param he).2.1 unitInterval.zero_mem unitInterval.one_mem hcontra
       norm_num at this
-    have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, zero_mem_I, rfl⟩
-    have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, one_mem_I, rfl⟩
+    have hm0 : drawing e 0 ∈ edgeArc drawing e := ⟨0, unitInterval.zero_mem, rfl⟩
+    have hm1 : drawing e 1 ∈ edgeArc drawing e := ⟨1, unitInterval.one_mem, rfl⟩
     rw [hvs e he] at hm0 hm1
     refine ⟨e, he, fun z hz => ?_⟩
     rw [hvs e he, ← cover_segsOf_eq hm0 hm1 h01]
@@ -622,14 +622,14 @@ theorem IsDrawing.exists_isLocalRadius [G.Finite] (h : IsDrawing G drawing)
     (hpoly : ∀ e ∈ E(G), IsPolygonal (edgeArc drawing e)) (hx : x ∈ pointSet G drawing) :
     ∃ r, IsLocalRadius (pointSet G drawing) x r := by
   obtain ⟨ps, hps⟩ := h.exists_cover hpoly
-  exact Schoenflies.exists_isLocalRadius (Graph.finite_vertexSet G) hps hx
+  exact Schoenflies.exists_isLocalRadius (Graph.Finite.finite_vertexSet (G := G)) hps hx
 
 /-- The local branches of a finite polygonal plane graph at a point are finitely many. -/
 theorem IsDrawing.finite_localDirs [G.Finite] (h : IsDrawing G drawing)
     (hpoly : ∀ e ∈ E(G), IsPolygonal (edgeArc drawing e)) (x : Plane) :
     (localDirs (pointSet G drawing) x).Finite := by
   obtain ⟨ps, hps⟩ := h.exists_cover hpoly
-  exact Schoenflies.localDirs_finite (Graph.finite_vertexSet G) hps x
+  exact Schoenflies.localDirs_finite (Graph.Finite.finite_vertexSet (G := G)) hps x
 
 /-- **The access arc.** A point of the exterior inside a local disk about `x` is joined to `x`
 by a straight segment lying, except for `x` itself, in that point's own face.

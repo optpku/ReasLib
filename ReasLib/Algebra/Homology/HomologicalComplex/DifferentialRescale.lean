@@ -479,7 +479,7 @@ instance isEquivalence (s : ι → (CatCenter C)ˣ) :
 
 end Units
 
-open Units
+open _root_.CategoryTheory.HomologicalComplex.Rescale.Units
 
 section Gauge
 

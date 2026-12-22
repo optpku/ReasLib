@@ -227,7 +227,7 @@ theorem RicciDeTurckLowOrder.covariantDerivativeRemainderAlongPath_eq
         (cometricDoublePairTraceCoefficient g (metricPerturbationPath g T 0 hδT hδZ s))
         (permutedSlotExtension g 0 4 2 pairTracePermutation
           (deTurckLieCovariantDerivativeRemainderTensor g T hδT hδZ s)) :=
-  lieCov_residual g T hδ hδT hδZ hT hs
+  lrTerm_sub_family_eq_pairTrace g T hδ hδT hδZ hT hs
 
 /-- The same contraction bound applies to the first and second jet of
 the covariant derivative remainder. -/

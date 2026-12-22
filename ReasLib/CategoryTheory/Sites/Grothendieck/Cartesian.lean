@@ -34,15 +34,9 @@ include h_fiberwise
 variable [∀ n, HasWeakSheafify (J n).toGrothendieck (Type w)]
 variable [HasWeakSheafify (topology F J) (Type w)]
 
-/-- Fiber inclusion `ι F (op n)` is continuous for the fiberwise total topology. -/
-instance ι_isContinuous (n : SimplexCategory) :
-    (ι F (op n)).IsContinuous (J (op n)).toGrothendieck (topology F J) :=
-  h_fiberwise.component_continuous n
+attribute [instance] CategoryTheory.Grothendieck.HasSheafTransitions.component_continuous
 
-/-- Fiber inclusion `ι F (op n)` is cocontinuous for the fiberwise total topology. -/
-instance ι_isCocontinuous (n : SimplexCategory) :
-    (ι F (op n)).IsCocontinuous (J (op n)).toGrothendieck (topology F J) :=
-  h_fiberwise.component_cocontinuous n
+attribute [instance] CategoryTheory.Grothendieck.HasSheafTransitions.component_cocontinuous
 
 namespace Sheaf
 

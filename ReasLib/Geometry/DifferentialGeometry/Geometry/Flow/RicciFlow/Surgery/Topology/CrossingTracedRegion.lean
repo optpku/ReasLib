@@ -32,7 +32,7 @@ private theorem capWindowPoint_of_stage_eq
   cases hy
   exact h
 
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
+protected theorem Internal.derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
     {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
     (h : G.DerivativeBoundBefore Ctime q t₀) :
     G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
@@ -71,7 +71,7 @@ theorem derivativeBound_inputs_extendAt (H : RetainedCoreHistory.{u})
     fun h _ => extendHorizon_finalSlab_derivativeBoundBefore (H := H) (hHT := hend ▸ hat.le)
       hder le_rfl h⟩
   rw [hlast]
-  exact fun j hj => derivativeBoundBefore_double hq (hslab j hj)
+  exact fun j hj => Internal.derivativeBoundBefore_double hq (hslab j hj)
 
 theorem exists_eventually_isTracedRegion_extendAt_of_scalar_le_along_traces
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric} {Ctime : ℝ≥0} {phi : ℝ → ℝ}

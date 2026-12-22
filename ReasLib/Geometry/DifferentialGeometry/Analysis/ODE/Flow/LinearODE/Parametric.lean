@@ -8,7 +8,6 @@ import ReasLib.Analysis.Calculus.FDeriv.Prod
 import ReasLib.Analysis.Calculus.FDeriv.CompactFiber
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Inhomogeneous
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -23,22 +22,6 @@ section VariationalSolution
 
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
-
-noncomputable local instance parametricLinearODEEndoNormedAddCommGroup :
-    NormedAddCommGroup (G →L[ℝ] G) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance parametricLinearODEEndoNormedSpace :
-    NormedSpace ℝ (G →L[ℝ] G) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance parametricLinearODEDerivativeNormedAddCommGroup :
-    NormedAddCommGroup (F →L[ℝ] G →L[ℝ] G) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance parametricLinearODEDerivativeNormedSpace :
-    NormedSpace ℝ (F →L[ℝ] G →L[ℝ] G) :=
-  ContinuousLinearMap.toNormedSpace
 
 noncomputable def variationalForcing
     (A : F → ℝ → (G →L[ℝ] G)) (a b' h₀ : ℝ) (Z₀ : F → G)
@@ -277,7 +260,6 @@ theorem variationalW_clm_apply
       = variationalSolution A a b' h₀ Z₀ x v t := rfl
 
 omit [NormedSpace ℝ F] in
-@[deprecated_arg hK_nn _hK_nn (since := "2026-12-15")]
 theorem linearODESolution_dist_le
     {A : F → ℝ → (G →L[ℝ] G)} {a b' h₀ : ℝ} {Z₀ : F → G}
     (h₀_mem : h₀ ∈ Set.Ioo a b')
@@ -300,8 +282,6 @@ theorem linearODESolution_dist_le
     (by rw [linearODESolution_initial, linearODESolution_initial]) hA₁_bd hdiff_bd
 
 omit [CompleteSpace G] in
-@[deprecated_arg hr₀_nn _hr₀_nn (since := "2026-12-15"),
-  deprecated_arg hR_cont _hR_cont (since := "2026-12-15")]
 theorem norm_le_gronwallBound_on_Icc
     {R R' : ℝ → G} {α β h₀ t r₀ K η : ℝ}
     (hh₀_mem : h₀ ∈ Set.Icc α β) (ht_mem : t ∈ Set.Icc α β)
@@ -314,8 +294,6 @@ theorem norm_le_gronwallBound_on_Icc
   exact norm_le_gronwallBound_of_hasDerivAt_Icc hh₀_mem ht_mem hK_nn hη_nn
     hR_deriv hR_initial hR_bd
 
-@[deprecated_arg ha_lt_α _ha_lt_α (since := "2026-12-15"),
-  deprecated_arg hβ_lt_b' _hβ_lt_b' (since := "2026-12-15")]
 theorem linearODESolution_local_lipschitz_on_Icc
     {A : F → ℝ → (G →L[ℝ] G)} {Z₀ : F → G}
     {a b' : ℝ} {h₀ : ℝ} (h₀_mem : h₀ ∈ Set.Ioo a b')
@@ -368,7 +346,6 @@ theorem linearODESolution_local_lipschitz_on_Icc
     exact ((A (x + h) t - A x t).le_of_opNorm_le hdiff _).trans
       (mul_le_mul_of_nonneg_left (hZ_bd _ hm _ ht) (mul_nonneg hP_nn (norm_nonneg _)))
 
-@[deprecated_arg hDZ₀_cont _hDZ₀_cont (since := "2026-12-15")]
 theorem linearODESolution_hasFDerivAt_param
     {A : F → ℝ → (G →L[ℝ] G)} {Z₀ : F → G}
     {a b' : ℝ} {h₀ : ℝ} (h₀_mem : h₀ ∈ Set.Ioo a b')

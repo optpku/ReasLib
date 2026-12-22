@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Defs
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
@@ -77,8 +78,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
 variable [T2Space M] [CompactSpace M] [Nonempty M]
 
-local instance entropyPairingMeasurable : MeasurableSpace M := borel M
-local instance entropyPairingBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 theorem surfaceEntropy_poisson_rhs_integral_zero
     (g : SmoothRiemannianMetric I M) :

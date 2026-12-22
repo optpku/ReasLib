@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 open Set
 
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
@@ -26,7 +25,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [CompleteSpace E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
+protected theorem Internal.toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
     ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
   subst b
   rfl
@@ -69,7 +68,7 @@ theorem exists_strict_chartH1_partition
       (Icc (0 : Real) (partitionIntervalLength s i)) := by
     have hu : (u' i).toFun = (u (q i)).toFun := by
       dsimp only [u']
-      exact toFun_cast (hlen i) (u (q i))
+      exact Internal.toFun_cast (hlen i) (u (q i))
     rw [hu]
     simpa only [p', (hseg i).1, hlen i] using hrep (q i)
   exact ⟨k, s, q, p', u', hs, hq, hfirst, hlast, hseg,

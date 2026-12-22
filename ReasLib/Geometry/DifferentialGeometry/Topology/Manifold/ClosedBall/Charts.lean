@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Data.Bool.RealSign
 import ReasLib.Geometry.DifferentialGeometry.Topology.Attachment.Defs
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
 import Mathlib.Analysis.InnerProductSpace.Calculus
@@ -97,13 +98,6 @@ noncomputable def closedCellTail (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))
 theorem closedCellTail_apply (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) (j : Fin n) :
     closedCellTail n x j = x (Fin.succ j) := rfl
 
-noncomputable def closedCellModelTail (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))) :
-    EuclideanSpace ℝ (Fin n) :=
-  WithLp.toLp 2 fun j : Fin n => y (Fin.succ j)
-
-theorem closedCellModelTail_apply (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))) (j : Fin n) :
-    closedCellModelTail n y j = y (Fin.succ j) := rfl
-
 theorem closedCellTail_norm_sq (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) :
     ‖closedCellTail n x‖ ^ 2 = ∑ j : Fin n, (x (Fin.succ j)) ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
@@ -138,17 +132,6 @@ theorem closedCellCons_eq_cons (n : ℕ) (t : ℝ) (v : EuclideanSpace ℝ (Fin 
   cases j using Fin.cases with
   | zero => simp [closedCellCons]
   | succ j' => simp [closedCellCons]
-
-def closedCellSign (σ : Bool) : ℝ := if σ then 1 else -1
-
-theorem closedCellSign_ne_zero (σ : Bool) : closedCellSign σ ≠ 0 := by
-  cases σ <;> norm_num [closedCellSign]
-
-theorem closedCellSign_sq (σ : Bool) : closedCellSign σ ^ 2 = 1 := by
-  cases σ <;> norm_num [closedCellSign, pow_two]
-
-theorem closedCellSign_mul_self (σ : Bool) : closedCellSign σ * closedCellSign σ = 1 := by
-  cases σ <;> norm_num [closedCellSign]
 
 noncomputable def closedCellShiftSucc (n : ℕ) (c : ℝ) (x : EuclideanSpace ℝ (Fin (n + 1))) :
     EuclideanSpace ℝ (Fin (n + 1)) :=
@@ -243,20 +226,6 @@ theorem closedCellSplit_norm_sq (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1)))
   have htail : ‖closedCellTail n x‖ ^ 2 = ∑ j : Fin n, (x (Fin.succ j)) ^ 2 := by
     simpa [closedCellTail] using (EuclideanSpace.real_norm_sq_eq (closedCellTail n x))
   rw [htail]
-
-theorem closedCellSign_mul_abs {σ : Bool} {a : ℝ} (h : 0 < closedCellSign σ * a) :
-    closedCellSign σ * |a| = a := by
-  cases σ with
-  | true =>
-      have ha : 0 < a := by simpa [closedCellSign] using h
-      have hsign : closedCellSign true = (1 : ℝ) := rfl
-      rw [hsign, abs_of_pos ha, one_mul]
-  | false =>
-      have hneg : 0 < -a := by simpa [closedCellSign] using h
-      have ha : a < 0 := by linarith
-      have hsign : closedCellSign false = (-1 : ℝ) := rfl
-      rw [hsign, abs_of_neg ha]
-      ring
 
 noncomputable def closedCellInteriorChart (n : ℕ) :
     OpenPartialHomeomorph (ClosedCell (n + 1)) (EuclideanHalfSpace (n + 1)) where
@@ -403,13 +372,13 @@ theorem closedCellBoundaryInvValue_norm_le_one {n : ℕ} (e : Fin (n + 1) ≃ Fi
 noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool) :
     OpenPartialHomeomorph (ClosedCell (n + 1)) (EuclideanHalfSpace (n + 1)) := by
   let e : Fin (n + 1) ≃ Fin (n + 1) := Equiv.swap i (0)
-  let s : ℝ := closedCellSign σ
+  let s : ℝ := Bool.realSign σ
   have hs : s ^ 2 = 1 := by
     dsimp [s]
-    exact closedCellSign_sq σ
+    exact Bool.realSign_sq σ
   have hss : s * s = 1 := by
     dsimp [s]
-    exact closedCellSign_mul_self σ
+    exact Bool.realSign_mul_self σ
   refine
     { source := {x : ClosedCell (n + 1) |
         0 < s * (closedCellPermute e x.1) (0)}
@@ -531,7 +500,7 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
         (closedCellPermute e x.1) (0) := by
       rw [hmain]
       rw [Real.sqrt_sq_eq_abs]
-      exact closedCellSign_mul_abs hx
+      exact Bool.realSign_mul_abs hx
     rw [hsqrt]
     change (closedCellPermute e.symm (closedCellCons n ((closedCellPermute e x.1) (0))
         (closedCellTail n (closedCellPermute e x.1)))) = x.1
@@ -668,15 +637,6 @@ noncomputable def closedCellBoundaryChart (n : ℕ) (i : Fin (n + 1)) (σ : Bool
       ((isOpen_Iio (a := (1 : ℝ))).preimage hcont1).inter
         ((isOpen_Ioi (a := (0 : ℝ))).preimage hcont2)
 
-
-
-theorem closedCellSign_mul_pos {a : ℝ} (ha : a ≠ 0) :
-    0 < (if 0 < a then (1 : ℝ) else -1) * a := by
-  by_cases hapos : 0 < a
-  · simp [hapos]
-  · have hneg : a < 0 := lt_of_le_of_ne (le_of_not_gt hapos) ha
-    simp [hapos, hneg]
-
 theorem exists_closedCell_coord_ne_zero {m : ℕ} (x : EuclideanSpace ℝ (Fin (m + 1)))
     (hx : 1 ≤ ‖x‖) : ∃ i : Fin (m + 1), x i ≠ 0 := by
   by_contra h
@@ -693,23 +653,16 @@ theorem closedCellPermute_swap_apply {m : ℕ} (i : Fin (m + 1)) (x : EuclideanS
   change x.1 ((Equiv.swap i (0 : Fin (m + 1))).symm (0 : Fin (m + 1))) = x.1 i
   simp [Equiv.symm_swap, Equiv.swap_apply_right]
 
-theorem closedCellSign_decide {a : ℝ} :
-    closedCellSign (0 < a) = if 0 < a then (1 : ℝ) else -1 := by
-  by_cases h : 0 < a
-  · simp [h, closedCellSign]
-  · simp [h, closedCellSign]
-
 theorem mem_closedCellInteriorChart_source (n : ℕ) (x : ClosedCell (n + 1)) (hx : ‖x.1‖ < 1) :
     x ∈ (closedCellInteriorChart n).source := hx
 
 theorem mem_closedCellBoundaryChart_source {m : ℕ} (x : ClosedCell (m + 1)) {i : Fin (m + 1)}
     (hi : x.1 i ≠ 0) :
     x ∈ (closedCellBoundaryChart m i (0 < x.1 i)).source := by
-  change 0 < closedCellSign (0 < x.1 i) * (closedCellPermute (Equiv.swap i (0 : Fin (m + 1)))
+  change 0 < Bool.realSign (0 < x.1 i) * (closedCellPermute (Equiv.swap i (0 : Fin (m + 1)))
     x.1) (0 : Fin (m + 1))
   rw [closedCellPermute_swap_apply]
-  rw [closedCellSign_decide]
-  exact closedCellSign_mul_pos hi
+  exact Bool.realSign_mul_pos hi
 
 noncomputable def closedCellChartAt {m : ℕ} (x : ClosedCell (m + 1)) :
     OpenPartialHomeomorph (ClosedCell (m + 1)) (EuclideanHalfSpace (m + 1)) :=
@@ -904,14 +857,14 @@ theorem closedCellBoundaryInvValue_contDiffOn {m : ℕ} (e : Fin (m + 1) ≃ Fin
 noncomputable def closedCellBoundaryInteriorTransition {m : ℕ} (i : Fin (m + 1)) (σ : Bool)
     (y : EuclideanSpace ℝ (Fin (m + 1))) : EuclideanSpace ℝ (Fin (m + 1)) :=
   closedCellShiftSucc m 1 (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-    (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
+    (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
       (closedCellTail m y)))
 
 theorem closedCellBoundaryInteriorTransition_contDiffOn {m : ℕ} (i : Fin (m + 1)) (σ : Bool) :
     ContDiffOn ℝ (⊤ : ℕ∞) (closedCellBoundaryInteriorTransition i σ)
       {y : EuclideanSpace ℝ (Fin (m + 1)) | 0 < 1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2} := by
   have hiv := closedCellBoundaryInvValue_contDiffOn (m := m)
-    (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign σ)
+    (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign σ)
   unfold closedCellBoundaryInteriorTransition
   simpa only [Function.comp_def, closedCellBoundaryInvValue] using
     (closedCellShiftSucc_contDiff (m := m) 1).comp_contDiffOn hiv
@@ -922,7 +875,7 @@ noncomputable def closedCellBoundaryBoundaryTransition {m : ℕ} (i : Fin (m + 1
   closedCellCons m (y (0 : Fin (m + 1)))
     (closedCellTail m (closedCellPermute (Equiv.swap i' (0 : Fin (m + 1)))
       (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-        (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
+        (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
           (closedCellTail m y)))))
 
 theorem closedCellBoundaryBoundaryTransition_contDiffOn {m : ℕ} (i : Fin (m + 1)) (σ : Bool)
@@ -932,9 +885,9 @@ theorem closedCellBoundaryBoundaryTransition_contDiffOn {m : ℕ} (i : Fin (m + 
   let s : Set (EuclideanSpace ℝ (Fin (m + 1))) :=
     {y | 0 < 1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2}
   have hiv : ContDiffOn ℝ (⊤ : ℕ∞)
-      (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign σ)) s :=
+      (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign σ)) s :=
     closedCellBoundaryInvValue_contDiffOn (m := m)
-      (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign σ)
+      (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign σ)
   have hperm := (closedCellPermute_contDiff (m := m)
     (Equiv.swap i' (0 : Fin (m + 1)))).comp_contDiffOn hiv
   have htail := (closedCellTail_contDiff (m := m)).comp_contDiffOn hperm
@@ -1045,31 +998,31 @@ theorem closedCellBoundaryInterior_transition_reduce {m : ℕ} (i : Fin (m + 1))
     closedCellBoundaryInteriorTransition i σ y
   have hsymm : (closedCellBoundaryChart m i σ).symm z =
       (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-        (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+        (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
           closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
+            (Bool.realSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
     change closedCellProject (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1)))
-      (closedCellSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-        (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (Bool.realSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
+        (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
           closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩
+            (Bool.realSign_sq σ) z.1 hz1.2 z.2⟩
     exact closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one
-      (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)
+      (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign_sq σ) z.1 hz1.2 z.2)
   rw [hsymm]
   change I ((closedCellInteriorChart m) (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1)), _⟩ : ClosedCell (m + 1))) = closedCellBoundaryInteriorTransition i σ y
   change (closedCellInteriorChartValue m (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1)), _⟩ : ClosedCell (m + 1))).1 = closedCellBoundaryInteriorTransition i σ y
   rw [closedCellInteriorChartValue_coe]
   change closedCellShiftSucc m 1 (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1))) = closedCellBoundaryInteriorTransition i σ y
   change closedCellShiftSucc m 1 (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
         (closedCellTail m y))) = closedCellBoundaryInteriorTransition i σ y
   rfl
 
@@ -1115,38 +1068,38 @@ theorem closedCellBoundaryBoundary_transition_reduce {m : ℕ} (i : Fin (m + 1))
     closedCellBoundaryBoundaryTransition i σ i' y
   have hsymm : (closedCellBoundaryChart m i σ).symm z =
       (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-        (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+        (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
           closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
+            (Bool.realSign_sq σ) z.1 hz1.2 z.2⟩ : ClosedCell (m + 1)) := by
     change closedCellProject (closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1)))
-      (closedCellSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-        (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (Bool.realSign σ) z.1) = ⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
+        (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
           (closedCellTail m z.1)),
           closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
-            (closedCellSign_sq σ) z.1 hz1.2 z.2⟩
+            (Bool.realSign_sq σ) z.1 hz1.2 z.2⟩
     exact closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one
-      (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2 z.2)
+      (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign_sq σ) z.1 hz1.2 z.2)
   rw [hsymm]
   change I ((closedCellBoundaryChart m i' σ') (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1)), _⟩ : ClosedCell (m + 1))) = closedCellBoundaryBoundaryTransition i σ i' y
   change (closedCellBoundaryChartValue m (Equiv.swap i' (0 : Fin (m + 1)))
     (⟨closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1)), _⟩ : ClosedCell (m + 1))).1 = closedCellBoundaryBoundaryTransition i σ i' y
   rw [closedCellBoundaryChartValue_coe]
   have hnorm : ‖closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-      (closedCellCons m (closedCellSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
+      (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - z.1 (0 : Fin (m + 1)) - ‖closedCellTail m z.1‖ ^ 2))
         (closedCellTail m z.1))‖ ^ 2 = 1 - z.1 (0 : Fin (m + 1)) := by
     simpa [closedCellBoundaryInvValue] using (closedCellBoundaryInvValue_norm_sq
-      (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign_sq σ) z.1 hz1.2)
+      (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign_sq σ) z.1 hz1.2)
   rw [hnorm]
   rw [show 1 - (1 - z.1 (0 : Fin (m + 1))) = z.1 (0 : Fin (m + 1)) by ring]
   change closedCellCons m (y (0 : Fin (m + 1)))
       (closedCellTail m (closedCellPermute (Equiv.swap i' (0 : Fin (m + 1)))
         (closedCellPermute (Equiv.swap i (0 : Fin (m + 1))).symm
-          (closedCellCons m (closedCellSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
+          (closedCellCons m (Bool.realSign σ * Real.sqrt (1 - y (0 : Fin (m + 1)) - ‖closedCellTail m y‖ ^ 2))
             (closedCellTail m y))))) = closedCellBoundaryBoundaryTransition i σ i' y
   rfl
 
@@ -1375,12 +1328,12 @@ theorem closedCellInteriorChart_symm_val {m : ℕ} (y : EuclideanHalfSpace (m + 
 theorem closedCellBoundaryChart_symm_val {m : ℕ} (i : Fin (m + 1)) (σ : Bool)
     (y : EuclideanHalfSpace (m + 1)) (hy : y ∈ (closedCellBoundaryChart m i σ).target) :
     ((closedCellBoundaryChart m i σ).symm y : EuclideanSpace ℝ (Fin (m + 1))) =
-      closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1))) (closedCellSign σ) y.1 := by
+      closedCellBoundaryInvValue m (Equiv.swap i (0 : Fin (m + 1))) (Bool.realSign σ) y.1 := by
   dsimp [closedCellBoundaryChart]
   rw [closedCellProject_of_mem (closedCellBoundaryInvValue_norm_le_one (Equiv.swap i (0 : Fin (m + 1)))
     (by
-      dsimp [closedCellSign]
-      exact closedCellSign_sq σ) y.1 hy.2 y.2)]
+      dsimp [Bool.realSign]
+      exact Bool.realSign_sq σ) y.1 hy.2 y.2)]
 
 theorem modelWithCornersEuclideanHalfSpace_symm_range {m : ℕ}
     (z : EuclideanSpace ℝ (Fin (m + 1)))
@@ -1487,7 +1440,7 @@ theorem closedCellBoundaryChart_symm_smooth {m : ℕ} (i : Fin (m + 1)) (σ : Bo
   let I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) (EuclideanHalfSpace (m + 1)) :=
     modelWithCornersEuclideanHalfSpace (m + 1)
   let e : Fin (m + 1) ≃ Fin (m + 1) := Equiv.swap i (0 : Fin (m + 1))
-  let s : ℝ := closedCellSign σ
+  let s : ℝ := Bool.realSign σ
   have hargAll : ContDiff ℝ (⊤ : ℕ∞) (fun z : EuclideanSpace ℝ (Fin (m + 1)) =>
       1 - z (0 : Fin (m + 1)) - ‖closedCellTail m z‖ ^ 2) :=
     closedCell_boundary_radicand_contDiff

@@ -62,19 +62,11 @@ theorem ext {S T : DirectedInverseSystem.{u, v, r, q} C}
       cases h_diagram
       rfl
 
-/-- The index of a directed inverse system is nonempty. -/
-instance indexNonempty (T : DirectedInverseSystem.{u, v, r, q} C) : Nonempty T.index :=
-  T.nonempty
+attribute [instance] CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.DirectedInverseSystem.nonempty
 
-/-- The index of a directed inverse system is directed. -/
-instance indexDirected (T : DirectedInverseSystem.{u, v, r, q} C) :
-    IsDirected T.index (· ≤ ·) :=
-  T.directed
+attribute [instance] CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.DirectedInverseSystem.directed
 
-/-- The index of a directed inverse system is essentially small in its fiber universe. -/
-instance indexEssentiallySmall (T : DirectedInverseSystem.{u, v, r, q} C) :
-    EssentiallySmall.{q} T.indexᵒᵖ :=
-  T.fiberEssentiallySmall
+attribute [instance] CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.DirectedInverseSystem.fiberEssentiallySmall
 
 /-- The object fiber of a directed inverse system. -/
 noncomputable def fiber [LocallySmall.{q} C] (T : DirectedInverseSystem.{u, v, r, q} C) :
@@ -111,22 +103,22 @@ theorem toPresheafFiber_naturality [LocallySmall.{q} C]
     (η : F ⟶ G) (X : C) (x : T.fiber.obj X) :
     T.toPresheafFiber X x F ≫ T.presheafFiber.map η =
       η.app (op X) ≫ T.toPresheafFiber X x G := by
-  letI : IsDirectedOrder T.index := T.directed
-  letI : Nonempty T.index := T.nonempty
-  letI : IsFiltered T.index := inferInstance
-  letI : IsCofiltered T.indexᵒᵖ := inferInstance
-  letI : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
-  letI : InitiallySmall.{q}
+  let : IsDirectedOrder T.index := T.directed
+  let : Nonempty T.index := T.nonempty
+  let : IsFiltered T.index := inferInstance
+  let : IsCofiltered T.indexᵒᵖ := inferInstance
+  let : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
+  let : InitiallySmall.{q}
       (CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elements :=
     inferInstance
-  letI : IsCofiltered
+  let : IsCofiltered
       (CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elements :=
     inferInstance
-  letI : HasColimitsOfShape
+  let : HasColimitsOfShape
       ((CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elementsᵒᵖ)
       (Type q) :=
     hasColimitsOfShape_of_finallySmall _ _
-  letI : HasColimitsOfShape T.fiber.Elementsᵒᵖ (Type q) := by
+  let : HasColimitsOfShape T.fiber.Elementsᵒᵖ (Type q) := by
     change HasColimitsOfShape
       ((CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elementsᵒᵖ)
       (Type q)
@@ -141,11 +133,11 @@ theorem toPresheafFiber_naturality [LocallySmall.{q} C]
 theorem fiberIsCofiltered [LocallySmall.{q} C]
     (T : DirectedInverseSystem.{u, v, r, q} C) :
     IsCofiltered T.fiber.Elements := by
-  letI : IsDirectedOrder T.index := T.directed
-  letI : Nonempty T.index := T.nonempty
-  letI : IsFiltered T.index := inferInstance
-  letI : IsCofiltered T.indexᵒᵖ := inferInstance
-  letI : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
+  let : IsDirectedOrder T.index := T.directed
+  let : Nonempty T.index := T.nonempty
+  let : IsFiltered T.index := inferInstance
+  let : IsCofiltered T.indexᵒᵖ := inferInstance
+  let : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
   change IsCofiltered
     (CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elements
   infer_instance
@@ -155,11 +147,11 @@ universe. -/
 theorem fiberInitiallySmall [LocallySmall.{q} C]
     (T : DirectedInverseSystem.{u, v, r, q} C) :
     InitiallySmall.{q} T.fiber.Elements := by
-  letI : IsDirectedOrder T.index := T.directed
-  letI : Nonempty T.index := T.nonempty
-  letI : IsFiltered T.index := inferInstance
-  letI : IsCofiltered T.indexᵒᵖ := inferInstance
-  letI : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
+  let : IsDirectedOrder T.index := T.directed
+  let : Nonempty T.index := T.nonempty
+  let : IsFiltered T.index := inferInstance
+  let : IsCofiltered T.indexᵒᵖ := inferInstance
+  let : InitiallySmall.{q} T.indexᵒᵖ := initiallySmall_of_essentiallySmall _
   change InitiallySmall.{q}
     (CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.fiber T.diagram).Elements
   infer_instance
@@ -236,10 +228,7 @@ theorem ext {S T : DirectedPreorderSystem.{u, v, r} C}
       cases h_diagram
       rfl
 
-/-- The directedness instance carried by a `DirectedPreorderSystem`. -/
-instance indexDirected (D : DirectedPreorderSystem.{u, v, r} C) :
-    IsDirected D.index (· ≤ ·) :=
-  D.directed
+attribute [instance] CategoryTheory.GrothendieckTopology.Point.ofIsCofiltered.DirectedPreorderSystem.directed
 
 /-- Add nonemptiness and essential smallness to obtain the canonical directed inverse-system
 owner used by the fiber and point APIs. -/

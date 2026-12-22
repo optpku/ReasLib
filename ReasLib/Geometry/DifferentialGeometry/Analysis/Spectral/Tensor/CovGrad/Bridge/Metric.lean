@@ -15,9 +15,7 @@ open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise gramMatrix
   tensorInnerPointwise_0s_eq_sum)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators Matrix
@@ -48,7 +46,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorRSSpace_toModel_apply
+protected lemma Internal.tensorRSSpace_toModel_apply
     (r s : ℕ) (x : M) (T : TensorRSSpace r s I x)
     (Dm : Tensor0SModel r ℝ E) :
     (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E from
@@ -59,7 +57,7 @@ private lemma tensorRSSpace_toModel_apply
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
-private lemma covGrad_toModel_apply
+protected lemma Internal.covGrad_toModel_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (x : M)
     (Dm : Tensor0SModel r ℝ E) (v : Fin (s + 1) → E) :
@@ -71,11 +69,11 @@ private lemma covGrad_toModel_apply
   change (show Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel (s + 1) ℝ E from
       TensorRSSpace.toModel
         ((covGrad (I := I) (M := M) g r s S).toSection x)) Dm v = _
-  rw [tensorRSSpace_toModel_apply (I := I) r (s + 1) x
+  rw [Internal.tensorRSSpace_toModel_apply (I := I) r (s + 1) x
         ((covGrad (I := I) (M := M) g r s S).toSection x) Dm]
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g r s S x
         (Tensor0SSpace.ofModel Dm) v]
-  rw [tensorRSSpace_toModel_apply (I := I) r s x
+  rw [Internal.tensorRSSpace_toModel_apply (I := I) r s x
         (tensorCovDerivAt (I := I) (M := M) g r s S x (v 0)) Dm]
 
 private def diffSlot (r s : ℕ) : Fin (r + (s + 1)) :=
@@ -148,7 +146,7 @@ private lemma lower_covGrad_insertNth_basis
     change (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r (Fin.succ a))) =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (i (Fin.natAdd r a))
     rw [← diffSlot_succAbove_natAdd r s a, hI', Fin.insertNth_apply_succAbove]
-  rw [covGrad_toModel_apply (I := I) (M := M) g r s S x
+  rw [Internal.covGrad_toModel_apply (I := I) (M := M) g r s S x
         (separableFormAt (I := I) (M := M) g x r
           (fun a : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.castAdd (s + 1) a))))
         (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]

@@ -69,7 +69,7 @@ compactly supported continuous real-valued test integrals. -/
     TopologicalSpace.induced (vagueIntegral f) inferInstance
 
 /-- Boundedly finite measures carry the vague topology induced by real test integrals. -/
-@[expose] noncomputable instance instTopologicalSpace : TopologicalSpace (BoundedlyFiniteMeasure E) :=
+noncomputable instance instTopologicalSpace : TopologicalSpace (BoundedlyFiniteMeasure E) :=
   vagueTopology E
 
 end BoundedlyFiniteMeasure
@@ -164,6 +164,7 @@ theorem BoundedlyFiniteMeasure.vagueIntegralMeasurableSpace_le_borel :
   -- Proof comment: each generator is Borel measurable because its coordinate map is continuous.
   exact (BoundedlyFiniteMeasure.continuous_vagueIntegral f).borel_measurable.comap_le
 
+omit [LocallyCompactSpace E] in
 /-- Restricting a boundedly finite measure to the compact support of a
 nonnegative test function is measurable for the random-measure sigma-algebra `𝕄`. -/
 private theorem BoundedlyFiniteMeasure.measurable_restrict_tsupport (f : C_c(E, NNReal)) :
@@ -190,7 +191,7 @@ theorem BoundedlyFiniteMeasure.nonnegativeVagueIntegral_eq_toReal_lintegral (f :
       (∫⁻ x, (f x : ENNReal) ∂(μ : Measure E)).toReal := by
   have hnonneg : 0 ≤ᵐ[(μ : Measure E)] f.toReal := by
     exact Filter.Eventually.of_forall fun x ↦ by
-      simpa using NNReal.coe_nonneg (f x)
+      simp
   have hofReal :
       ENNReal.ofReal (BoundedlyFiniteMeasure.nonnegativeVagueIntegral f μ) =
         ∫⁻ x, (f x : ENNReal) ∂(μ : Measure E) := by
@@ -236,6 +237,7 @@ theorem BoundedlyFiniteMeasure.nonnegativeVagueIntegralMeasurableSpace_le_random
   -- Proof comment: each generator is measurable after restricting to the bounded support of `f`.
   exact (measurable_nonnegativeVagueIntegral f).comap_le
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Every compact set admits a nonnegative compactly supported continuous
 cutoff that is identically `1` on that set and bounded above by `1`. -/
 private theorem BoundedlyFiniteMeasure.existsCompactlySupportedNonnegative_eqOneOnCompact [T2Space E] {K : Set E}
@@ -281,7 +283,7 @@ private theorem BoundedlyFiniteMeasure.tendsto_nonnegativeVagueIntegral_cutoffAp
       Filter.Tendsto (fun n ↦ ∫⁻ x, hK.isClosed.apprSeq n x ∂ν) Filter.atTop
         (𝓝 ((μ : Measure E) K)) := by
     -- Local instance justification (proof-local temporary data): the approximation or integral bound uses finiteness of this restricted measure.
-    letI : IsFiniteMeasure ν := hν_finite
+    let : IsFiniteMeasure ν := hν_finite
     simpa [hνK] using
       (HasOuterApproxClosed.tendsto_lintegral_apprSeq (hF := hK.isClosed) ν)
   have hterm :
@@ -299,7 +301,7 @@ private theorem BoundedlyFiniteMeasure.tendsto_nonnegativeVagueIntegral_cutoffAp
     have hlt_top :
         ∫⁻ x, ((φ n x : NNReal) : ENNReal) ∂ν < ∞ := by
       -- Local instance justification (proof-local temporary data): the approximation or integral bound uses finiteness of this restricted measure.
-      letI : IsFiniteMeasure ν := hν_finite
+      let : IsFiniteMeasure ν := hν_finite
       simpa [φ] using ((φ n).toBoundedContinuousFunction.lintegral_lt_top_of_nnreal ν)
     have hrestrict :
         ∫⁻ x, ((φ n x : NNReal) : ENNReal) ∂(μ : Measure E) =
@@ -401,7 +403,7 @@ theorem BoundedlyFiniteMeasure.measurable_restrict_compact [T2Space E] {K : Set 
   -- Proof comment: closed-set evaluations of the restricted measure reduce to compact
   -- evaluations of the original measure on intersections `s ∩ K`.
   -- Local instance justification (proof-local temporary data): the closed-set measurability criterion needs finiteness on the chosen compact set.
-  letI : ∀ μ : BoundedlyFiniteMeasure E, IsFiniteMeasure ((μ : Measure E).restrict K) := fun μ ↦ by
+  let : ∀ μ : BoundedlyFiniteMeasure E, IsFiniteMeasure ((μ : Measure E).restrict K) := fun μ ↦ by
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
     exact μ.lt_top_of_isBounded hK.measurableSet hK.isBounded
@@ -566,6 +568,7 @@ inclusion. -/
   unfold BoundedlyFiniteMeasure.compactPieceFiniteMeasure
   rfl
 
+omit [LocallyCompactSpace E] in
 /-- Compact pieces of the finite-measure space are second countable. -/
 private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable [T2Space E] {K0 : Set E}
     (hK0 : IsCompact K0) :
@@ -573,16 +576,16 @@ private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable 
   -- Compactness gives separability of the subtype. Weak metrizability and the
   -- compact cover by mass sublevels then give second countability.
   -- Local instance justification (proof-local temporary data): the chosen compact subset supplies compactness of its subtype.
-  letI : CompactSpace ↥K0 := isCompact_iff_compactSpace.mp hK0
+  let : CompactSpace ↥K0 := isCompact_iff_compactSpace.mp hK0
   -- Local instance justification (defeq pin): the metric for the canonical weak metrizability result preserves the subtype topology.
-  letI : MetricSpace ↥K0 := MetricSpace.ofT0PseudoMetricSpace ↥K0
+  let : MetricSpace ↥K0 := MetricSpace.ofT0PseudoMetricSpace ↥K0
   -- Local instance justification (proof-local temporary data): compactness makes this metric subtype separable for weak metrizability.
-  letI : TopologicalSpace.SeparableSpace ↥K0 := by infer_instance
+  let : TopologicalSpace.SeparableSpace ↥K0 := by infer_instance
   -- Local instance justification (defeq pin): the pseudometric supplied by weak metrizability preserves the topology of the mass sublevels.
-  letI : PseudoMetricSpace (FiniteMeasure (↥K0)) :=
+  let : PseudoMetricSpace (FiniteMeasure (↥K0)) :=
     TopologicalSpace.pseudoMetrizableSpacePseudoMetric (FiniteMeasure (↥K0))
   -- Local instance justification (proof-local temporary data): the exhaustion by compact mass sublevels supplies sigma compactness for second countability.
-  letI : SigmaCompactSpace (FiniteMeasure (↥K0)) := by
+  let : SigmaCompactSpace (FiniteMeasure (↥K0)) := by
     let C : ℕ → Set (FiniteMeasure (↥K0)) :=
       fun m ↦ {ν : FiniteMeasure (↥K0) | FiniteMeasure.mass ν ≤ (m : NNReal)}
     rw [SigmaCompactSpace_iff_exists_compact_covering]
@@ -598,6 +601,7 @@ private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable 
         exact Set.mem_iUnion.2 ⟨m, by simpa [C] using hm⟩
   infer_instance
 
+omit [LocallyCompactSpace E] [PolishSpace E] in
 /-- Weak-dual coordinates on compact finite-measure pieces are measurable
 for the inherited Giry sigma-algebra. -/
 private theorem BoundedlyFiniteMeasure.compactPieceWeakDualCoordinateMeasurable [T2Space E] {K0 : Set E}
@@ -613,6 +617,7 @@ private theorem BoundedlyFiniteMeasure.compactPieceWeakDualCoordinateMeasurable 
       (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)).comp
       measurable_subtype_coe)
 
+omit [LocallyCompactSpace E] [PolishSpace E] in
 /-- The compact-piece weak topology is induced by the full weak-dual
 coordinate map. -/
 private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureTopology_eq_inducedWeakDualCoordinates {K0 : Set E} :
@@ -639,6 +644,7 @@ private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasureTopology_eq_indu
           rw [induced_compose]
           rfl
 
+omit [LocallyCompactSpace E] in
 /-- After supplying second countability on a compact piece, the Borel
 sigma-algebra of `FiniteMeasure ↥K0` is generated by finite weak-dual cylinders, hence contained
 in the inherited Giry sigma-algebra. -/
@@ -648,7 +654,7 @@ private theorem BoundedlyFiniteMeasure.compactPieceFiniteMeasure_borel_le_measur
   -- Proof comment: second countability upgrades the induced weak-dual coordinate topology to a
   -- Borel `generateFrom`, and each cylinder is measurable because all scalar coordinates are.
   -- Local instance justification (proof-local temporary data): second countability of this compact factor is used in the Borel subbasis identity.
-  letI : SecondCountableTopology (FiniteMeasure (↥K0)) :=
+  let : SecondCountableTopology (FiniteMeasure (↥K0)) :=
     BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable (E := E) hK0
   have hborel_coords :
       borel (FiniteMeasure (↥K0)) =
@@ -833,9 +839,9 @@ theorem BoundedlyFiniteMeasure.borel_vagueTopology_eq_vagueIntegralMeasurableSpa
           _ = ∫ x in K n, f x ∂(μ : Measure E) := hrestrict.symm
           _ = ∫ x, g x ∂(coordK μ n) := hsubtype.symm
       -- Local instance justification (proof-local temporary data): continuity of the coordinate integral uses compactness of this exhaustion subtype.
-      haveI : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
+      have : CompactSpace ↥(K n) := isCompact_iff_compactSpace.mp (K.isCompact n)
       -- Local instance justification (defeq pin): coordinate continuity is evaluated for the topology induced by the exhaustion map.
-      letI : TopologicalSpace (BoundedlyFiniteMeasure E) :=
+      let : TopologicalSpace (BoundedlyFiniteMeasure E) :=
         TopologicalSpace.induced coordK inferInstance
       have hcoord : Continuous fun μ : BoundedlyFiniteMeasure E ↦ coordK μ n :=
         (continuous_apply n).comp (continuous_induced_dom : Continuous coordK)
@@ -848,10 +854,10 @@ theorem BoundedlyFiniteMeasure.borel_vagueTopology_eq_vagueIntegralMeasurableSpa
         borel ((n : ℕ) → FiniteMeasure ↥(K n)) ≤
           (inferInstance : MeasurableSpace ((n : ℕ) → FiniteMeasure ↥(K n))) := by
       -- Local instance justification (proof-local temporary data): each compact factor supplies the countable basis required for the product.
-      letI : ∀ n, SecondCountableTopology (FiniteMeasure ↥(K n)) :=
+      let : ∀ n, SecondCountableTopology (FiniteMeasure ↥(K n)) :=
         fun n ↦ BoundedlyFiniteMeasure.compactPieceFiniteMeasureSecondCountable (E := E) (K.isCompact n)
       -- Local instance justification (proof-local temporary data): each compact factor supplies Borel measurability of opens for the product.
-      letI : ∀ n, OpensMeasurableSpace (FiniteMeasure ↥(K n)) :=
+      let : ∀ n, OpensMeasurableSpace (FiniteMeasure ↥(K n)) :=
         fun n ↦ ⟨BoundedlyFiniteMeasure.compactPieceFiniteMeasure_borel_le_measurableSpace (E := E) (K.isCompact n)⟩
       exact OpensMeasurableSpace.borel_le
     have hcoord_meas :

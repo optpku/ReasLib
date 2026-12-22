@@ -35,20 +35,20 @@ theorem etale_le_fppf : Scheme.etaleTopology.{u} ≤ Scheme.fppfTopology :=
 /-- An algebraic space's supplied fppf sheaf is also an étale sheaf. -/
 theorem etaleSheaf {S : Scheme.{u}} (X : AlgebraicSpace S) :
     Presheaf.IsSheaf (Scheme.etaleTopology.over S) X.functorOfPoints :=
-  Presheaf.IsSheaf.of_le (fun U R h ↦ etale_le_fppf _ h) X.isSheaf
+  Presheaf.IsSheaf.of_le (fun _ _ h ↦ etale_le_fppf _ h) X.isSheaf
 
 /-- A map out of an algebraic space is determined on its given atlas. -/
 theorem atlas_cancel {S : Scheme.{u}} (X Y : AlgebraicSpace S) (f g : X ⟶ Y)
-    (h : atlasMap X ≫ f = atlasMap X ≫ g) : f = g := by
+    (h : AtlasInput.map X ≫ f = AtlasInput.map X ≫ g) : f = g := by
   -- Local instance justification (proof-local temporary data): imageSieve_mem must use local surjectivity of this supplied atlas map.
-  letI : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (atlasMap X) :=
-    atlasMap_surjective X
+  let : Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (AtlasInput.map X) :=
+    AtlasInput.locallySurjective X
   change (f : X.functorOfPoints ⟶ Y.functorOfPoints) = g
   apply NatTrans.ext
   funext U
   ext x
   apply (((isSheaf_iff_isSheaf_of_type _ _).1 (etaleSheaf Y)).isSeparated _
-    (Presheaf.imageSieve_mem (Scheme.etaleTopology.over S) (atlasMap X) x)).ext
+    (Presheaf.imageSieve_mem (Scheme.etaleTopology.over S) (AtlasInput.map X) x)).ext
   rintro V k ⟨s, hs⟩
   have hf := ConcreteCategory.congr_hom (f.naturality k.op) x
   have hg := ConcreteCategory.congr_hom (g.naturality k.op) x
@@ -58,7 +58,7 @@ theorem atlas_cancel {S : Scheme.{u}} (X Y : AlgebraicSpace S) (f g : X ⟶ Y)
 
 /-- The small set of atlas sections records every morphism. -/
 def atlasEvaluation {S : Scheme.{u}} (X Y : AlgebraicSpace S) (f : X ⟶ Y) :
-    Y.functorOfPoints.obj (op (atlasOver X)) := yonedaEquiv (atlasMap X ≫ f)
+    Y.functorOfPoints.obj (op (AtlasInput.scheme X)) := yonedaEquiv (AtlasInput.map X ≫ f)
 
 /-- Atlas evaluation is injective, with a complete proof. -/
 theorem atlasEvaluation_injective {S : Scheme.{u}} (X Y : AlgebraicSpace S) :

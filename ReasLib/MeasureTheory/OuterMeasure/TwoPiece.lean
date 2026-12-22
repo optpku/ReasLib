@@ -70,7 +70,7 @@ lemma MeasureTheory.OuterMeasure.iUnion_twoPieceFamily_ne_tsum
   have hEq' : m T = m (T ∩ E) + m (T \ E) := by
     calc
       m T = m (⋃ n : ℕ, Set.twoPieceFamily E T n) := by
-        simpa [hUnion]
+        simp [hUnion]
       _ = ∑' n : ℕ, m (Set.twoPieceFamily E T n) := hEq
       _ = m (T ∩ E) + m (T \ E) := hTsum
   exact (ne_of_lt hStrict) hEq'

@@ -21,12 +21,12 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-private theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     K.stage 0 = H.stage 0 := by
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-private theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+protected theorem Internal.prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     HEq (K.initialMetric 0) (H.initialMetric 0) := by
   have hh := h.presentation.initialMetric_heq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero, ObservedHistory.restrict_stage_zero] using hh
@@ -47,10 +47,9 @@ private theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefi
         (riemannianVolumeMeasure ThreeModel q.1.Carrier q.2 univ).toReal / v)
   have hpair : (⟨K.stage 0, K.initialMetric 0⟩ : Sigma fun P : OrientedThreeStage.{u} => P.Metric) =
       ⟨H.stage 0, H.initialMetric 0⟩ :=
-    Sigma.ext (prefix_initial_stage h) (prefix_initial_metric h)
+    Sigma.ext (prefix_initial_stage h) (Internal.prefix_initial_metric h)
   change f ⟨K.stage 0, K.initialMetric 0⟩ = f ⟨H.stage 0, H.initialMetric 0⟩
   exact congrArg f hpair
-
 
 theorem RetainedCoreHistory.exists_closedSlab_extension_to_horizon_of_volume_debit
     (H : RetainedCoreHistory.{u})
@@ -161,12 +160,12 @@ theorem RetainedCoreHistory.exists_extension_to_horizon_of_volume_debit
     H.exists_closedSlab_extension_to_horizon_of_volume_debit S hH hC hv hprefix hhorizon
       hend hscalar hdebit hproduce
   · let A' := A.ofStageZero (prefix_initial_stage (hprefix J hJ))
-      (prefix_initial_metric (hprefix J hJ))
+      (Internal.prefix_initial_metric (hprefix J hJ))
     refine ⟨J, A', hJB, ⟨hprefix J hJ, ?_⟩,
       J, hJ, ObservedHistory.IsPrefixOf.refl _, rfl⟩
     exact (A.map_of_stageZero_heq _ _).symm
   · let K := J.extendHorizon B hB G hG
-    let A' := A.ofStageZero (prefix_initial_stage hp) (prefix_initial_metric hp)
+    let A' := A.ofStageZero (prefix_initial_stage hp) (Internal.prefix_initial_metric hp)
     exact ⟨K, A', rfl, ⟨hp, (A.map_of_stageZero_heq _ _).symm⟩,
       J, hJ, J.extendHorizon_isPrefixOf_of_time_eq_horizon B hB G hG (hend J hJ), rfl⟩
 

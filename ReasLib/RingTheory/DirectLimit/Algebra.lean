@@ -61,6 +61,17 @@ noncomputable def mapAlgebra
       (Ring.DirectLimit S (fun i j h ↦ σ i j h)) :=
   (Ring.DirectLimit.map g fun _ _ h ↦ hcomm h).toAlgebra
 
+/-- A family of algebra maps compatible with both transition systems induces
+a ring homomorphism between their direct limits. This map is common to
+Kähler differentials and both constructions of the cotangent complex. -/
+noncomputable abbrev mapOfAlgebras [∀ i, Algebra (R i) (S i)]
+    (hcomm : ∀ ⦃i j : I⦄ (h : i ≤ j),
+      (algebraMap (R j) (S j)).comp (ρ i j h) =
+        (σ i j h).comp (algebraMap (R i) (S i))) :
+    Ring.DirectLimit R (fun i j h ↦ ρ i j h) →+*
+      Ring.DirectLimit S (fun i j h ↦ σ i j h) :=
+  Ring.DirectLimit.map (fun i ↦ algebraMap (R i) (S i)) fun _ _ h ↦ hcomm h
+
 end Algebra
 
 end Ring.DirectLimit

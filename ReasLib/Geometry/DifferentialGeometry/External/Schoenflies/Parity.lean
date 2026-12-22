@@ -95,8 +95,6 @@ namespace Plane
 
 theorem add_apply (x y : Plane) (i : Fin 2) : (x + y) i = x i + y i := rfl
 
-theorem smul_apply (r : ℝ) (x : Plane) (i : Fin 2) : (r • x) i = r * x i := rfl
-
 end Plane
 
 /-- The coordinate rewriting used throughout: every claim about `hgt` and `fwd` of an affine

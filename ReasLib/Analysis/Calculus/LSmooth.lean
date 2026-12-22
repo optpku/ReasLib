@@ -252,8 +252,8 @@ theorem lipschitzWith_deriv_of_is_l_smooth_on_real
   have hfderiv_sub :
       fderiv ℝ f x - fderiv ℝ f y =
         ContinuousLinearMap.toSpanSingleton ℝ (deriv f x - deriv f y) := by
-    ext z
-    simp [sub_eq_add_neg, smul_sub]
+    ext
+    simp [sub_eq_add_neg]
   have hspan :
       ‖ContinuousLinearMap.toSpanSingleton ℝ (deriv f x - deriv f y)‖ ≤
         (L : ℝ) * ‖x - y‖ := by
@@ -276,8 +276,8 @@ theorem is_l_smooth_on_of_lipschitzWith_deriv_real
     have hfderiv_sub :
         fderiv ℝ f x - fderiv ℝ f y =
           ContinuousLinearMap.toSpanSingleton ℝ (deriv f x - deriv f y) := by
-      ext z
-      simp [sub_eq_add_neg, smul_sub]
+      ext
+      simp [sub_eq_add_neg]
     have hspan :
         ‖ContinuousLinearMap.toSpanSingleton ℝ (deriv f x - deriv f y)‖ ≤
           (L : ℝ) * ‖x - y‖ := by
@@ -398,7 +398,7 @@ theorem is_l_smooth_on.const_mul_sub_const
             exact hh.2 x hx y hy
       _ = (((Real.toNNReal c) * L : NNReal) : ℝ) * ‖x - y‖ := by
             have hcoeff : c * (L : ℝ) = (((Real.toNNReal c) * L : NNReal) : ℝ) := by
-              simpa [Real.toNNReal_of_nonneg hc]
+              simp [Real.toNNReal_of_nonneg hc]
             calc
               c * ((L : ℝ) * ‖x - y‖) = (c * (L : ℝ)) * ‖x - y‖ := by ring
               _ = (((Real.toNNReal c) * L : NNReal) : ℝ) * ‖x - y‖ := by rw [hcoeff]

@@ -31,8 +31,6 @@ set_option maxHeartbeats 6400000
 
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.Descent
 
-private theorem finThreeMkTwo (h : 2 < 3) : (⟨2, h⟩ : Fin 3) = 2 := rfl
-
 /-- Each diagonal pivot in the upper-endpoint descent table is the corresponding matrix
 diagonal entry minus the sum of squared lower entries weighted by earlier pivots. -/
 theorem pivotRecurrence (i : Fin 3 × Fin 2) :
@@ -62,12 +60,6 @@ theorem positivePivots : PositivePivots (1 / 10000000) candidateK := by
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseOne.Upper.Descent
 
 namespace ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseTwo.Upper.Descent
-
-private theorem finSevenMkTwo (h : 2 < 7) : (⟨2, h⟩ : Fin 7) = 2 := rfl
-private theorem finSevenMkThree (h : 3 < 7) : (⟨3, h⟩ : Fin 7) = 3 := rfl
-private theorem finSevenMkFour (h : 4 < 7) : (⟨4, h⟩ : Fin 7) = 4 := rfl
-private theorem finSevenMkFive (h : 5 < 7) : (⟨5, h⟩ : Fin 7) = 5 := rfl
-private theorem finSevenMkSix (h : 6 < 7) : (⟨6, h⟩ : Fin 7) = 6 := rfl
 
 /-- Each diagonal pivot in the memory-six upper-endpoint descent table is the corresponding
 matrix diagonal entry minus the sum of squared lower entries weighted by earlier pivots. -/

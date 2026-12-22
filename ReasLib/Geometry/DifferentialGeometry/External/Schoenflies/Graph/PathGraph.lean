@@ -86,34 +86,6 @@ variable {α β : Type*} {G H P : Graph α β} {u v w x y c : α} {e : β} {W W�
 
 Mathlib's `Graph.deleteVerts` takes a set; a single deleted vertex is `{c}`. -/
 
-/-- Pushing the visited set down an inclusion: a subgraph's edges have ends the big graph's
-edges have too. This is the direction the freshness clause of a path travels in, and the
-whole content of `Graph.IsPath.anti`. -/
-alias coveredVertices_anti := _root_.Graph.coveredVertices_mono_of_le
-
-alias walkVertices_anti := _root_.Graph.walkVertices_mono_of_le
-
-/-- **A walk that never visits `c` survives the deletion of `c`.** Every deletion argument in
-the ear layer reduces to this. -/
-theorem IsWalk.avoiding (h : G.IsWalk u W v) (hc : c ∉ G.walkVertices u W) :
-    (G.deleteVerts {c}).IsWalk u W v := by
-  induction h with
-  | @nil x hx =>
-    refine .nil ?_
-    rw [vertexSet_deleteVerts]
-    exact ⟨hx, by rintro (rfl : x = c); exact hc mem_walkVertices_self⟩
-  | @cons u w v e W hl _ ih =>
-    have hw : w ∈ G.walkVertices u (e :: W) :=
-      mem_walkVertices_cons_of_mem hl mem_walkVertices_self
-    have hcw : c ∉ G.walkVertices w W := fun h ↦ hc (mem_walkVertices_cons_of_mem hl h)
-    refine .cons ?_ (ih hcw)
-    rw [deleteVerts_isLink]
-    refine ⟨hl, ?_, ?_⟩
-    · rintro (rfl : u ∈ ({c} : Set α))
-      exact hc mem_walkVertices_self
-    · rintro (rfl : w ∈ ({c} : Set α))
-      exact hc hw
-
 /-- Reversal does not change which vertices a walk visits — but it does change the source, so
 this is not `Graph.walkVertices_reverse`, which keeps it. -/
 theorem IsWalk.reverse_walkVertices (h : G.IsWalk u W v) :
@@ -144,7 +116,7 @@ deleted: cut the path at the vertex, and the far half never returns to the sourc
 theorem IsPath.reaches_target_of_ne_source (h : G.IsPath u W v)
     (hx : x ∈ G.walkVertices u W) (hxu : x ≠ u) : (G.deleteVerts {u}).Reaches x v := by
   obtain ⟨-, W₂, -, -, h₂, hback⟩ := h.split hx
-  exact ⟨W₂, h₂.isWalk.avoiding (hback.resolve_left hxu)⟩
+  exact ⟨W₂, h₂.isWalk.deleteVerts_singleton (hback.resolve_left hxu)⟩
 
 /-- The mirror image, run on the reversed path. -/
 theorem IsPath.reaches_source_of_ne_target (h : G.IsPath u W v)
@@ -165,7 +137,7 @@ theorem IsPath.reaches_an_end (h : G.IsPath u W v) (hx : x ∈ G.walkVertices u 
     · exact Or.inr (h₂.reaches_target_of_ne_source hx₂ hxc)
   · -- The deletion misses the path entirely, so the near half survives whole.
     obtain ⟨W₁, W₂, rfl, h₁, -, -⟩ := h.split hx
-    refine Or.inl ⟨W₁.reverse, h₁.reverse.isWalk.avoiding ?_⟩
+    refine Or.inl ⟨W₁.reverse, h₁.reverse.isWalk.deleteVerts_singleton ?_⟩
     rw [h₁.isWalk.reverse_walkVertices]
     exact fun hmem ↦ hc (walkVertices_mono (List.subset_append_left _ _) hmem)
 

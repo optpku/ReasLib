@@ -146,10 +146,10 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
       isArcBetween_subarc_of_injOn_I hf hi haI hbI hab.ne
   have hlA : IsArcBetween (f '' Icc 0 a) (f 0) (f a) := by
     simpa only [uIcc_of_le ha.le] using
-      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I haI ha.ne
+      isArcBetween_subarc_of_injOn_I hf hi unitInterval.zero_mem haI ha.ne
   have hrA : IsArcBetween (f '' Icc b 1) (f b) (f 1) := by
     simpa only [uIcc_of_le hb.le] using
-      isArcBetween_subarc_of_injOn_I hf hi hbI one_mem_I hb.ne
+      isArcBetween_subarc_of_injOn_I hf hi hbI unitInterval.one_mem hb.ne
   let T := (f '' Icc 0 a) ∪ (f '' Icc b 1)
   have hlB := isPLBall_one_of_isArcBetween_of_isPolygonal hlA hl
   have hrB := isPLBall_one_of_isArcBetween_of_isPolygonal hrA hr
@@ -169,9 +169,9 @@ theorem exists_homeomorph_polygonal_arc_of_polygonal_ends
     exact Or.inr ⟨t, ⟨(lt_of_not_ge hta).le, (lt_of_not_ge hbt).le⟩, rfl⟩
   have hCZ : f '' Icc a b ⊆ ({f 0, f 1} : Set Plane)ᶜ := by
     rintro x ⟨t, ht, rfl⟩ (h0 | h1)
-    · have heq := hi (hCI ht) zero_mem_I h0
+    · have heq := hi (hCI ht) unitInterval.zero_mem h0
       linarith [ht.1]
-    · have heq := hi (hCI ht) one_mem_I h1
+    · have heq := hi (hCI ht) unitInterval.one_mem h1
       linarith [ht.2]
   have hZclosed : IsClosed ({f 0, f 1} : Set Plane) := ((finite_singleton (f 1)).insert (f
       0)).isClosed

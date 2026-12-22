@@ -10,6 +10,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.L
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.RadiusFreeDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.EndomorphismInsertion.TopOrderSeparation
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.KernelRadiusFreeBounds
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
@@ -87,22 +89,6 @@ private noncomputable def raiseLast
     (operatorFieldApply (I := I) (M := M) g 3 3
       (fullSlot3 (I := I) (M := M) g gm)
       (domDomCongrSection (I := I) g (finRotate 3) S))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem raised_inner
-    (g gm : SmoothRiemannianMetric I M) (x : M)
-    (v w : TangentSpace I x) :
-    gm.inner x (metricComparisonEndomorphismField (I := I) (M := M) g gm x v) w =
-      g.inner x v w := by
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_apply]
-  rw [inverseMetricSharpFib_inner (I := I) gm x
-    (g0FlatCLM (I := I) g x v) w]
-  rw [show cotangentToDualLinear (I := I) (x := x)
-      (g0FlatCLM (I := I) g x v) w =
-        cotangentToDual (I := I) (x := x)
-          (g0FlatCLM (I := I) g x v) w from rfl]
-  rw [cotangentToDual_g0FlatCLM]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -287,8 +273,8 @@ private theorem moving_pair
     (PDE.DeTurck.connectionDifference (I := I) gT g x a b -
       PDE.DeTurck.connectionDifference (I := I) gU g x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
-  rw [map_sub, raised_inner (I := I) (M := M),
-    raised_inner (I := I) (M := M)]
+  rw [map_sub, RicciDeTurckLowOrder.Internal.raised_inner (I := I) (M := M),
+    RicciDeTurckLowOrder.Internal.raised_inner (I := I) (M := M)]
   rw [g.symm x c (PDE.DeTurck.connectionDifference (I := I) gT g x a b),
     g.symm x c (PDE.DeTurck.connectionDifference (I := I) gU g x a b)]
   have hlowT := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent
@@ -302,7 +288,7 @@ private theorem moving_pair
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private theorem app_sub_right
+protected theorem Internal.app_sub_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W V : SmoothCcTensor g 0 r) :
     operatorFieldApply (I := I) (M := M) g r s Φ (W - V) =
@@ -366,9 +352,9 @@ private theorem correction_cross
   have hW : WT - WU = -WC := by
     simp only [WT, WU, WC, metricLoweredConnectionDifference_eq_sub]
     module
-  have hA := app_sub_right (I := I) (M := M) g 3 3
+  have hA := Internal.app_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermA) WT WU
-  have hB := app_sub_right (I := I) (M := M) g 3 3
+  have hB := Internal.app_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermB) WT WU
   have hAn := operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
     (-1 : ℝ) (correctionPhi (I := I) (M := M) g U correctionPermA) WC
@@ -507,7 +493,7 @@ private theorem raise_cross
   rw [gU.symm x
     (PDE.DeTurck.connectionDifference (I := I) gU gT x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
-  rw [raised_inner (I := I) (M := M)]
+  rw [RicciDeTurckLowOrder.Internal.raised_inner (I := I) (M := M)]
   rw [g.symm x c (PDE.DeTurck.connectionDifference (I := I) gU gT x a b)]
   have hc := PDE.DeTurck.connectionDifference_cocycle
     (I := I) gT gU g x a b
@@ -880,7 +866,7 @@ private theorem dom_sub
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem raise_sub
+protected theorem Internal.cometricRaiseSlot0Field_sub
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : SmoothCcTensor g 0 (s + 2)) :
     cometricRaiseSlot0Field (I := I) (M := M) g s (A - B) =
@@ -922,7 +908,7 @@ private theorem connSec_sub_eq
             metricLoweredConnectionDifferenceCoefficient (I := I) g gU)) := by
   rw [connSec_eq_raise (I := I) (M := M) g gT,
     connSec_eq_raise (I := I) (M := M) g gU,
-    ← raise_sub (I := I) (M := M) g,
+    ← Internal.cometricRaiseSlot0Field_sub (I := I) (M := M) g,
     ← dom_sub (I := I) (M := M) g]
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1012,94 +998,6 @@ private theorem connIns_sub_eq
       (I := I) (M := M) g gU,
     ← reindexCoefficientInputSlots_sub g,
     ← slotExtend_sub, ← slotExtend_sub]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem sharp_eq_slot0
-    (g gm : SmoothRiemannianMetric I M) :
-    sharpFlatEndoCc (I := I) g gm =
-      slotInsertEndoCc (I := I) (M := M) g 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g gm) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply tensorRSSpace_ext 1 1 x
-  intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (slotInsertEndoCc (I := I) (M := M) g 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g gm)).toSection x) om =
-      slotInsertEndomorphism (I := I) (M := M) 1 0 x
-        (metricComparisonEndomorphism (I := I) g gm x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
-    (metricComparisonEndomorphism (I := I) g gm x) om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g gm).toSection x) om =
-      g0FlatCLM (I := I) g x
-        (inverseMetricSharpFib (I := I) gm x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I) om
-      (metricComparisonEndomorphism (I := I) g gm x w) =
-      gm.inner x (inverseMetricSharpFib (I := I) gm x om)
-        (metricComparisonEndomorphism (I := I) g gm x w) from by
-    rw [← cotangentToDualLinear_apply]
-    exact (inverseMetricSharpFib_inner (I := I) gm x om
-      (metricComparisonEndomorphism (I := I) g gm x w)).symm]
-  rw [show metricComparisonEndomorphism (I := I) g gm x w =
-      inverseMetricSharpFib (I := I) gm x
-        (g0FlatCLM (I := I) g x w) by
-    rw [metricComparisonEndomorphism_apply]]
-  rw [gm.symm x (inverseMetricSharpFib (I := I) gm x om)
-    (inverseMetricSharpFib (I := I) gm x
-      (g0FlatCLM (I := I) g x w))]
-  rw [inverseMetricSharpFib_inner (I := I) gm x
-    (g0FlatCLM (I := I) g x w)
-    (inverseMetricSharpFib (I := I) gm x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  rw [g.symm x w (inverseMetricSharpFib (I := I) gm x om)]
-
-theorem sharp_h2_low
-    (g : SmoothRiemannianMetric I M)
-    {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (gm : SmoothRiemannianMetric I M)
-        (P : SmoothCcTensor g 0 2)
-        (_hP : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g P x u v =
-            ccTensorBilin (I := I) g P x v u)
-        (_htie : ∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g P) δ),
-      covariantJetNormSq (I := I) (M := M) g 2
-          (sharpFlatEndoCc (I := I) g gm) ≤
-        K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
-  classical
-  let Λ₀ : ℝ := (Module.finrank ℝ E : ℝ) * δ₀
-  have hΛ₀0 : 0 ≤ Λ₀ :=
-    mul_nonneg (Nat.cast_nonneg _) hδ₀0
-  obtain ⟨Λ, Flow, hΛ, hFlow0, hFlow⟩ :=
-    sharpFlatEndoCc_lowOrder_jetL2_radiusFree
-      (I := I) (M := M) g
-        (2 * Module.finrank ℝ E + 10) hδ₀ hΛ₀0
-  refine ⟨Flow 2, hFlow0 2, ?_⟩
-  intro gm P hP htie δ hδ_le hδ0 hδ
-  have hsymm : ccTensor02Symm (I := I) (M := M) g P = P :=
-    ccTensor02Symm_eq_self (I := I) (M := M) g P hP
-  have hsup : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 2 x
-          (P.toSection x) ≤ Λ₀ ^ 2 := by
-    intro x
-    rw [← hsymm]
-    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
-      (I := I) (M := M) g hδ₀0 P hδ_le hδ0 hδ x
-  simpa only [covariantJetNormSq, Nat.reduceAdd] using
-    (hFlow gm P htie hδ_le hδ0 hδ hsup).2 2 (by omega)
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem endo_slot_l2
@@ -1205,7 +1103,7 @@ private theorem full_slot_h2
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)
     _ = fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
         (sharpFlatEndoCc (I := I) g gm) := by
-      rw [sharp_eq_slot0 (I := I) (M := M) g gm]
+      rw [Internal.sharpFlatEndoCc_eq_slotInsertEndoCc (I := I) (M := M) g gm]
     _ ≤ fr ^ 2 * (K₀ *
         (1 + covariantJetNormSq (I := I) (M := M) g 2 P)) :=
       mul_le_mul_of_nonneg_left
@@ -1712,22 +1610,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
       simp only [K]
       ring
 
-private theorem sq_add_sq_le_add_sq
-    {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    x ^ 2 + y ^ 2 ≤ (x + y) ^ 2 := by
-  calc
-    x ^ 2 + y ^ 2 ≤ x ^ 2 + y ^ 2 + 2 * x * y :=
-      le_add_of_nonneg_right (mul_nonneg (mul_nonneg (by norm_num) hx) hy)
-    _ = (x + y) ^ 2 := by ring
-
-private theorem add_sq_le_two_sq_add_sq (x y : ℝ) :
-    (x + y) ^ 2 ≤ 2 * x ^ 2 + 2 * y ^ 2 := by
-  calc
-    (x + y) ^ 2 ≤ (x + y) ^ 2 + (x - y) ^ 2 :=
-      le_add_of_nonneg_right (sq_nonneg (x - y))
-    _ = 2 * x ^ 2 + 2 * y ^ 2 := by ring
-
-private theorem one_add_sq_le_sq_one_add {x : ℝ} (hx : 0 ≤ x) :
+protected theorem Internal.one_add_sq_le_sq_one_add {x : ℝ} (hx : 0 ≤ x) :
     1 + x ^ 2 ≤ (1 + x) ^ 2 := by
   calc
     1 + x ^ 2 ≤ 1 + x ^ 2 + 2 * x :=
@@ -1948,7 +1831,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
     _ = (B0 R * D2) ^ 2 + (B1 R * A * D2) ^ 2 := by
       rw [add_mul, mul_pow, mul_pow, mul_pow, hB0sq, hB1sq]
     _ ≤ (B0 R * D2 + B1 R * A * D2) ^ 2 :=
-      sq_add_sq_le_add_sq ha0 hb0
+      Analysis.sq_add_sq_le_sq_add_of_nonneg ha0 hb0
 
 theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -2166,9 +2049,9 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
             (B1 R * A * D2) ^ 2 ≤
           (B0 R * D3 + B1 R * D2) ^ 2 +
             (B1 R * A * D2) ^ 2 :=
-          add_le_add (sq_add_sq_le_add_sq ha0 hb0) (le_refl _)
+          add_le_add (Analysis.sq_add_sq_le_sq_add_of_nonneg ha0 hb0) (le_refl _)
         _ ≤ (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 :=
-          sq_add_sq_le_add_sq (add_nonneg ha0 hb0) hc0
+          Analysis.sq_add_sq_le_sq_add_of_nonneg (add_nonneg ha0 hb0) hc0
 
 theorem connSec_pair_h1
     (hDim : Module.finrank ℝ E = 3)
@@ -2492,7 +2375,7 @@ private theorem ricciKer_zero
   rw [linearizedRicciConnectionDifferenceOrder1KernelField, connIns_zero]
   simpa only [sub_self] using ricciOrderOneKernel_sub g 0 0
 
-private theorem twice_sq_sum_le_double_sum_sq
+protected theorem Internal.twice_sq_sum_le_double_sum_sq
     {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
   nlinarith [mul_nonneg hx hy]
@@ -2703,24 +2586,6 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
   dsimp only [B0, B1, XD, YT]
   linarith only [show 0 ≤ H * Cp * Y0 * N by positivity]
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem lieTrace_eq
-    (g gm : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 4)) :
-    deTurckLieTraceCoeff (I := I) (M := M) g gm σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-        (pureTrace g gm 2) σ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection,
-    pureTrace_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib,
-    ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem liePiece_sub
@@ -2862,16 +2727,6 @@ theorem liePiece_pair
     _ = (C * (Tb * Qd + Td * Qt)) ^ 2 := by
       simp only [C, Z1, Z2]
       ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connBackground_eq
-    (g gm : SmoothRiemannianMetric I M) :
-    deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gm g =
-      connectionDifferenceSection (I := I) gm g := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rfl
 
 private noncomputable def psiLeft
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 1 2 :=
@@ -3524,7 +3379,7 @@ private theorem one_add_sq_mul_sq_le_add_mul_sq
     (1 + A ^ 2) * D ^ 2 ≤ (D + A * D) ^ 2 := by
   calc
     (1 + A ^ 2) * D ^ 2 ≤ (1 + A) ^ 2 * D ^ 2 :=
-      mul_le_mul_of_nonneg_right (one_add_sq_le_sq_one_add hA) (sq_nonneg D)
+      mul_le_mul_of_nonneg_right (Internal.one_add_sq_le_sq_one_add hA) (sq_nonneg D)
     _ = (D + A * D) ^ 2 := by ring
 
 theorem mcd_pair_h2
@@ -3690,7 +3545,7 @@ theorem mcd_pair_h2
         ring
       _ ≤ Z ^ 2 := by
         dsimp only [Z]
-        exact sq_add_sq_le_add_sq
+        exact Analysis.sq_add_sq_le_sq_add_of_nonneg
           (mul_nonneg hH hS) (mul_nonneg hH hY)
   rw [mcd_sub_eq (I := I) (M := M) g gT gU T U hTtie hUtie]
   change covariantJetNormSq (I := I) (M := M) g 2 (WD + CD) ≤ _
@@ -3702,7 +3557,7 @@ theorem mcd_pair_h2
     _ ≤ 2 * (X ^ 2 + Z ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hWD hCD) (by norm_num)
     _ ≤ (2 * (X + Z)) ^ 2 :=
-      twice_sq_sum_le_double_sum_sq hX hZ
+      Internal.twice_sq_sum_le_double_sum_sq hX hZ
     _ = (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
       simp only [B0, B1, Z, S, Y, X]
       ring
@@ -3768,7 +3623,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
   have hBsq : (B R) ^ 2 = Q R := by
     simpa only [B] using Real.sq_sqrt (hQ R hR)
   have hscalar : 1 + A ^ 2 ≤ (1 + A) ^ 2 :=
-    one_add_sq_le_sq_one_add hA
+    Internal.one_add_sq_le_sq_one_add hA
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
@@ -3898,7 +3753,7 @@ theorem mcd_pair_h1
     calc
       (W0 R * D2 + W1 R * A * D2) ^ 2 ≤
           2 * (W0 R * D2) ^ 2 + 2 * (W1 R * A * D2) ^ 2 :=
-        add_sq_le_two_sq_add_sq _ _
+        Analysis.Parabolic.TensorSpectral.Internal.sq_add_le_two_mul_sq_add_sq _ _
       _ = 2 * (W0 R) ^ 2 * D2 ^ 2 +
           2 * (W1 R) ^ 2 * (A ^ 2 * D2 ^ 2) := by ring
   have hs0 : Real.sqrt (Q0 R) ^ 2 = Q0 R :=
@@ -4003,7 +3858,7 @@ private theorem fullSlot1_h2
           (metricComparisonEndomorphismField (I := I) (M := M) g gm)
     _ = fr ^ 1 * covariantJetNormSq (I := I) (M := M) g 2
         (sharpFlatEndoCc (I := I) g gm) := by
-      rw [sharp_eq_slot0 (I := I) (M := M) g gm]
+      rw [Internal.sharpFlatEndoCc_eq_slotInsertEndoCc (I := I) (M := M) g gm]
     _ ≤ fr ^ 1 * (K₀ *
         (1 + covariantJetNormSq (I := I) (M := M) g 2 P)) :=
       mul_le_mul_of_nonneg_left
@@ -4208,7 +4063,7 @@ theorem fullSlot_pair_h1
     rw [h, hBsq]
   rw [hexp]
   have hA2 : 1 + A ^ 2 ≤ (1 + A) ^ 2 :=
-    one_add_sq_le_sq_one_add hA
+    Internal.one_add_sq_le_sq_one_add hA
   have hstep : Z * ((1 + R ^ 2) * ((1 + A ^ 2) * D2 ^ 2)) ≤
       Z * ((1 + R ^ 2) * ((1 + A) ^ 2 * D2 ^ 2)) := by
     refine mul_le_mul_of_nonneg_left
@@ -4230,7 +4085,7 @@ theorem fullSlot_pair_h1
 end RicciDeTurckLowOrder
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem raiseDom_h2
+protected theorem Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
     (g : SmoothRiemannianMetric I M)
     (ρ : Equiv.Perm (Fin 3)) (S : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -4259,7 +4114,8 @@ private theorem psiLeft_h2
         (psiLeft (I := I) (M := M) g gm) =
       covariantJetNormSq (I := I) (M := M) g 2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g) := by
-  exact raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+  exact Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
+    (I := I) (M := M) g lieFirstOrderRhoSlot0 _
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
@@ -4277,8 +4133,9 @@ private theorem psiLeft_sub_h2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g -
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g)) by
     simp only [psiLeft]
-    rw [dom_sub, raise_sub]]
-  exact raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+    rw [dom_sub, Internal.cometricRaiseSlot0Field_sub]]
+  exact Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
+    (I := I) (M := M) g lieFirstOrderRhoSlot0 _
 
 private theorem psi_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -4559,7 +4416,7 @@ private theorem psi_pair_h2
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 :=
-      twice_sq_sum_le_double_sum_sq hZ1 hZ2
+      Internal.twice_sq_sum_le_double_sum_sq hZ1 hZ2
     _ = (B0 * D3 + B1 * N + B1 * A * N) ^ 2 := by
       simp only [B0, B1, Z1, Z2, XD]
       ring
@@ -4732,7 +4589,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           (deTurckLieTraceCoeff (I := I) (M := M) g gU σ) ≤
         Tb ^ 2 := by
     intro σ
-    rw [lieTrace_eq (I := I) (M := M) g gU σ,
+    rw [Integral.Connection.dltcEqPure (I := I) (M := M) g gU σ,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
@@ -4747,8 +4604,8 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2
             (pureTrace g gT 2 -
               pureTrace g gU 2) σ := by
-      rw [lieTrace_eq (I := I) (M := M) g gT σ,
-        lieTrace_eq (I := I) (M := M) g gU σ,
+      rw [Integral.Connection.dltcEqPure (I := I) (M := M) g gT σ,
+        Integral.Connection.dltcEqPure (I := I) (M := M) g gU σ,
         reindexCoefficientInputSlots_sub g (r := 4) (s := 2)]
     rw [heq, covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     simpa only [N] using
@@ -4771,7 +4628,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
       _ = Hw ^ 2 * (1 + A ^ 2) := by rw [hHwsq]
       _ ≤ Hw ^ 2 * (1 + A) ^ 2 := by
         exact mul_le_mul_of_nonneg_left
-          (one_add_sq_le_sq_one_add hA) (sq_nonneg Hw)
+          (Internal.one_add_sq_le_sq_one_add hA) (sq_nonneg Hw)
       _ = (Hw * (1 + A)) ^ 2 := by ring
   have hCD :
       covariantJetNormSq (I := I) (M := M) g 2 (CT - CU) ≤ XC ^ 2 := by
@@ -4846,7 +4703,7 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
               (deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gU g)) ≤
         YC ^ 2 := by
     intro σ r
-    simpa only [CT, CU, connBackground_eq (I := I) (M := M)] using
+    simpa only [CT, CU, Integral.Connection.bgCcEqConn (I := I) (M := M)] using
       hConnPiece σ r
   let D : (Bool → SmoothCcTensor g 3 2) →+ SmoothCcTensor g 3 2 :=
     Pi.evalAddMonoidHom (fun _ : Bool => SmoothCcTensor g 3 2) true -
@@ -4990,7 +4847,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_pairing_h2_bound
         2 * ((2 * XR) ^ 2 + XL ^ 2) ≤
             2 * (2 * XR + XL) ^ 2 :=
           mul_le_mul_of_nonneg_left
-            (sq_add_sq_le_add_sq (mul_nonneg (by norm_num) hXR) hXL) (by norm_num)
+            (Analysis.sq_add_sq_le_sq_add_of_nonneg (mul_nonneg (by norm_num) hXR) hXL) (by norm_num)
         _ ≤ 4 * (2 * XR + XL) ^ 2 :=
           mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
         _ = (2 * (2 * XR + XL)) ^ 2 := by ring

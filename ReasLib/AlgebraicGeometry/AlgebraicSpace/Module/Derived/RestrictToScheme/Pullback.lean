@@ -14,7 +14,11 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings.Equivalence
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.SchemeComparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Grothendieck
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.CohomologyIn
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
 public import ReasLib.CategoryTheory.DerivedCategory.Monoidal.Tensor.Right.Bifunctor
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Derived.Quasicoherent.Pullback

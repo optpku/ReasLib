@@ -27,14 +27,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance harnackLocalTopology : TopologicalSpace F.M := F.topology
-local instance harnackLocalCharted : ChartedSpace H F.M := F.charted
-local instance harnackLocalSmooth : IsManifold I ∞ F.M := F.smooth
-local instance harnackLocalC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance harnackLocalSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance harnackLocalT2 : T2Space F.M := F.t2
-local instance harnackLocalTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ}
 
@@ -76,14 +74,6 @@ end KLim
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem harnackLocal_edist_comm (g : SmoothRiemannianMetric I F.M) (x y : F.M) :
-    riemannianEDistOf (I := I) g x y = riemannianEDistOf (I := I) g y x := by
-  let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩
-  change Manifold.riemannianEDist I x y = Manifold.riemannianEDist I y x
-  exact Manifold.riemannianEDist_comm (I := I) (x := x) (y := y)
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem harnackLocal_edist_triangle
     (g : SmoothRiemannianMetric I F.M) (x y z : F.M) :
     riemannianEDistOf (I := I) g x z ≤
@@ -92,7 +82,6 @@ private theorem harnackLocal_edist_triangle
   change Manifold.riemannianEDist I x z ≤
     Manifold.riemannianEDist I x y + Manifold.riemannianEDist I y z
   exact Manifold.riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z)
-
 
 theorem terminalCurvatureNormalizedFlowSeq_edist_zero_le (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) (i : ℕ)
@@ -176,7 +165,7 @@ theorem terminalCurvatureNormalizedFlowSeq_buffered_rmNormSq_bound (hK : KLim ka
       r * Real.sqrt (F.S.scalar 0 (x i))
     change riemannianEDistOf (I := I) g (x i) z <
       ENNReal.ofReal (r * Real.sqrt (F.S.scalar 0 (x i))) at hzlt
-    exact (congrArg ENNReal.toReal (harnackLocal_edist_comm F g z (x i))).trans_lt
+    exact (congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g z (x i))).trans_lt
       (ENNReal.toReal_lt_of_lt_ofReal hzlt)
   exact terminalCurvatureNormalizedFlowSeq_rmNormSq_bound
     F hK hdim x hQ i r hlocal hs z hzreal
@@ -235,7 +224,6 @@ theorem terminalCurvatureNormalizedFlowSeq_closedBall_isCompact (hK : KLim kappa
     ⟨(terminalCurvatureNormalizedFlowSeq_complete F hK x hQ).complete_on i s hs⟩
   exact hcomplete.closedEBall_isCompact p R
 
-
 def terminalHalfScaleVolData (hK : KLim kappa F)
     (x : ℕ → F.M) (hQ : ∀ i, 0 < F.S.scalar 0 (x i)) :
     FlowNoncollapsingScale (I := I) (terminalCurvatureNormalizedFlowSeq F hK x hQ) where
@@ -274,7 +262,7 @@ theorem terminalHalfScaleVolData_curvature (hK : KLim kappa F)
       change (riemannianEDistOf (I := I) g z (x i)).toReal <
         r * Real.sqrt (F.S.scalar 0 (x i))
       change riemannianEDistOf (I := I) g (x i) z < ENNReal.ofReal (1 / 2) at hz0
-      exact (congrArg ENNReal.toReal (harnackLocal_edist_comm F g z (x i))).trans_lt
+      exact (congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g z (x i))).trans_lt
         ((ENNReal.toReal_lt_of_lt_ofReal hz0).trans hlarge)
     have hRm := terminalCurvatureNormalizedFlowSeq_rmNormSq_bound
       F hK hdim x hQ i r hlocal hs.2 z hzreal

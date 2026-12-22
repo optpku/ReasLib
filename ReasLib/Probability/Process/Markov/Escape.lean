@@ -249,7 +249,7 @@ theorem escapeToSingletonProbability_eq_integral_firstHit {a z : E} (haz : a ≠
   have havg := realizationPathKernel_iterateTail_real_eq_kernelAverage
     (p := p) (P := P) (X := X) hB a 1
   dsimp only [B] at havg
-  simp only [Function.iterate_one, pow_one,
+  simp only [pow_one,
     realizationPathKernel_real_hitBeforePathEvent_eq_F_A (p := p) (P := P) (X := X) haz] at havg
   rw [escapeToSingletonProbability_eq_tailEvent_mass (p := p), ← havg, Measure.real_def]
   exact (ENNReal.ofReal_toReal (measure_ne_top _ _)).symm

@@ -30,6 +30,15 @@ the size of its coefficient matrix plus the size of its right-hand side.
 
 @[expose] public section
 
+/-- The binary size of a product is at most the sum of the sizes of its factors. -/
+lemma Nat.size_mul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := by
+  -- Compare the product with the product of the defining power-of-two bounds.
+  refine Nat.size_le.2 ?_
+  calc
+    a * b < 2 ^ Nat.size a * 2 ^ Nat.size b :=
+      Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self a) (Nat.lt_size_self b)
+    _ = 2 ^ (Nat.size a + Nat.size b) := by rw [pow_add]
+
 namespace EncodingSize
 
 /-- The encoding size of an integer `z` is `Nat.size z.natAbs + 1`, i.e. the

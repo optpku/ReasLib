@@ -35,22 +35,6 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-private lemma connectionDifferenceResidualGridSum_le_boundedFactorGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
-    ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
-      (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-  calc ∑ k ∈ Finset.range j, b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1)
-      ≤ ∑ _k ∈ Finset.range j, Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        refine Finset.sum_le_sum (fun k hk => ?_)
-        rw [Finset.mem_range] at hk
-        rw [Combinatorics.antidiagonalTupleGrid_eq_boundedFactorGrid b
-          (show k + 1 ≤ j from by omega)]
-        refine le_trans (Combinatorics.single_factor_mul_boundedFactorGrid_le b hb
-          (k + 1) (j - k) (by omega) (by omega)) ?_
-        rw [show (k + 1) + (j - k) = j + 1 from by omega]
-        exact Combinatorics.boundedFactorGrid_le_boundedFactorGridWindow b hb (by omega)
-    _ = (j : ℝ) * Combinatorics.boundedFactorGridWindow b j (j + 2) := by
-        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -122,7 +106,7 @@ theorem covGradConnectionDifferenceSection_perOrder_riemannianFiberNormSq_topOrd
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 1) (i + 3)) := by
     refine le_trans hrem ?_
     refine mul_le_mul_of_nonneg_left ?_ (hKc0_nn (i + 1))
-    exact connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
+    exact Spectral.CurvatureCoefficientDifferenceJetTower.connectionDifferenceResidualGridSum_le_boundedFactorGridWindow
       (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x))
       (fun l => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l) x _) (i + 1)

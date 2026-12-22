@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CylinderSolution.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.PartialDerivatives
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.CylinderMeasure
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Model
 
@@ -18,18 +19,15 @@ open ShearFlows Set
 
 def cylinderPullback (f : Space → ℝ) (y : Plane × ℝ) : ℝ := f (atHeight y.1 y.2)
 
-def scalarSpatialD (j : Fin 3) (f : Space → ℝ) (x : Space) : ℝ :=
-  fderiv ℝ f x (basis j)
-
 def CylinderCInH2 (f : ℝ → Space → ℝ) (S : Set ℝ) : Prop :=
   CylinderContinuousL2 (fun t => cylinderPullback (f t)) S ∧
-  (∀ j, CylinderContinuousL2 (fun t => cylinderPullback (scalarSpatialD j (f t))) S) ∧
+  (∀ j, CylinderContinuousL2 (fun t => cylinderPullback (scalarD j (f t))) S) ∧
   (∀ j k, CylinderContinuousL2
-    (fun t => cylinderPullback (scalarSpatialD j (scalarSpatialD k (f t)))) S)
+    (fun t => cylinderPullback (scalarD j (scalarD k (f t)))) S)
 
 def CylinderCInH1 (f : ℝ → Space → ℝ) (S : Set ℝ) : Prop :=
   CylinderContinuousL2 (fun t => cylinderPullback (f t)) S ∧
-  (∀ j, CylinderContinuousL2 (fun t => cylinderPullback (scalarSpatialD j (f t))) S)
+  (∀ j, CylinderContinuousL2 (fun t => cylinderPullback (scalarD j (f t))) S)
 
 def VerticallyPeriodic {A : Type*} (f : Space → A) : Prop :=
   ∀ (x : Space) (n : ℤ), f (x + (n : ℝ) • basis 2) = f x

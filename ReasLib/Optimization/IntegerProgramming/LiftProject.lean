@@ -193,7 +193,7 @@ theorem coordinate_lift_project_hull_idempotent
           exact coordinate_lift_project_hull_convexHull_eq_of_coordinate_bounds U i hU_bounds
     _ = convexHull ℝ U := by rw [hU_boundary]
     _ = coordinate_lift_project_hull A i := by
-          simpa [hcoord] using hcoord.symm
+          simp [hcoord]
 
 /-- If `0 ≤ x j ≤ 1` holds on `P`, then the coordinate hull `P_j` agrees with the split
 polyhedron for the coordinate split `(e^j, 0)`. -/

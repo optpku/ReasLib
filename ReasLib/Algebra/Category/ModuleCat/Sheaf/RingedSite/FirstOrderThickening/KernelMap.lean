@@ -43,12 +43,12 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 /-- The underlying additive sheaf map of an 𝒪-module morphism landing in a restriction of
 scalars. -/
 def toAdditive {O O' : Sheaf J CommRingCat.{w}} (α : O ⟶ O')
-    {M : SheafOfModules (ringSheaf J O)} {N : SheafOfModules (ringSheaf J O')}
+    {M : SheafOfModules (Sheaf.ringSheafOfComm O)} {N : SheafOfModules (Sheaf.ringSheafOfComm O')}
     (φ : M ⟶ (restrictionAlong α).obj N) :
-    (SheafOfModules.toSheaf (ringSheaf J O)).obj M ⟶
-      (SheafOfModules.toSheaf (ringSheaf J O')).obj N :=
-  (SheafOfModules.toSheaf (ringSheaf J O)).map φ ≫
-    (SheafOfModules.restrictScalarsCompToSheaf (ringSheafMap α)).hom.app N
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm O)).obj M ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm O')).obj N :=
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm O)).map φ ≫
+    (SheafOfModules.restrictScalarsCompToSheaf (Sheaf.ringSheafOfCommMap α)).hom.app N
 
 variable {OB' OB O' O : Sheaf J CommRingCat.{w}}
 

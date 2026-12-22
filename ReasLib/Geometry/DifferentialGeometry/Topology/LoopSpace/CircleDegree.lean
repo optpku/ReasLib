@@ -15,14 +15,6 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem loopCircle_intCast_eq_zero (n : ℤ) : (((n : ℝ)) : loopCircle) = 0 := by
-  refine (AddCircle.coe_eq_zero_iff (p := (1 : ℝ))).mpr ⟨n, ?_⟩
-  simp
-
-theorem loopCircle_coe_add_intCast (t : ℝ) (n : ℤ) :
-    ((t + (n : ℝ) : ℝ) : loopCircle) = ((t : ℝ) : loopCircle) := by
-  rw [AddCircle.coe_add, loopCircle_intCast_eq_zero, add_zero]
-
 def intShiftCircleMap (f : ℝ → ℝ) (hc : Continuous f) (n : ℤ)
     (hp : ∀ t, f (t + 1) = f t + (n : ℝ)) : C(loopCircle, loopCircle) :=
   periodicLoop (fun t => ((f t : ℝ) : loopCircle))

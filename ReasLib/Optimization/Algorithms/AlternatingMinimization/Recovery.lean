@@ -237,7 +237,7 @@ theorem alternatingMinimizationRecoverLimitArgminAlongPrefixState.{u} : ∀ {p :
           intro m
           -- Each exact block update beats every recovered moving-base strict competitor.
           have hstep :=
-            (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj (ψ' (τ m)) i))
+            (isMinOn_iff.mp (htraj.step_isMinOn (ψ' (τ m)) i))
               (ziSeq m) (by simp)
           simpa [alternating_minimization_prefix_state_new_eq_partial_state,
             alternating_minimization_partial_state_eq_update_prefix_state,
@@ -250,7 +250,7 @@ theorem alternatingMinimizationRecoverLimitArgminAlongPrefixState.{u} : ∀ {p :
           F (Function.update xBar i zi) = ⊤ := by
         -- Outside the effective domain, the fixed-base competitor value is exactly `⊤`.
         exact top_unique <| not_lt.mp (by simpa using hzi_dom)
-      simpa [hzi_top] using (le_top : F (Function.update xBar i (y i)) ≤ ⊤)
+      simp [hzi_top]
   exact ⟨φ, hφ, y i, hyArgmin, hcoord', hdom'⟩
 
 /-- Under strict fixed-base competitor recovery along nearby stage-`i` bases, the stage-`i+1` limit coordinate belongs to the fixed-base block argmin. -/
@@ -369,7 +369,7 @@ theorem alternating_minimization_limit_block_argmin_of_strictRecovery.{u} :
   · have hzi_top : F (Function.update xBar i zi) = ⊤ := by
       -- Outside the effective domain, the fixed-base competitor value is exactly `⊤`.
       exact top_unique <| not_lt.mp (by simpa using hzi_dom)
-    simpa [hzi_top] using (le_top : F (Function.update xBar i (y i)) ≤ ⊤)
+    simp [hzi_top]
 
 /-- Under bounded initial sublevels and strict competitor recovery, a convergent
 stage successor has its limiting coordinate in the fixed-base block argmin. -/
@@ -418,7 +418,7 @@ theorem AlternatingMinimization.ClusterPoint.mem_effective_domain_of_initial_sub
   intro p Ei _ F x hclosed htraj xBar hxBar
   rcases MapClusterPt.tendsto_subseq hxBar with ⟨ψ, -, hψtendsto⟩
   have hx0_dom : x 0 ∈ effective_domain F :=
-    is_alternating_minimization_trajectory_zero htraj
+    htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
@@ -682,7 +682,7 @@ theorem alternating_minimization_prefix_state_limit_update_argmin_and_value.{u} 
       F x hclosed hcont htraj hψ i hxBar hiter hstage hnext hrecover
 
 /-- If a stage-`n` cluster point admits strict competitor recovery, a refined stage-`n+1` subsequence converges to the same point and its `n`th coordinate is a fixed-base block argmin. -/
-theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point_of_strictRecovery.{u} :
+theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point.{u} :
     ∀ {p : ℕ} {Ei : Fin p → Type u}
       [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]
       (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),
@@ -776,57 +776,6 @@ theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point
     -- inseparability.
     simpa [hyCluster.nhds_eq] using hnext'
   exact ⟨ψ', hψ', hiter', hnext_xBar, by simpa [i] using hxBarArgmin⟩
-
-/-- With subsingleton block argmins and bounded initial sublevels, strict competitor
-recovery refines a convergent prefix stage to a subsequence converging through the
-next stage to the same cluster point, while fixing the active coordinate. -/
-theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point.{u} :
-    ∀ {p : ℕ} {Ei : Fin p → Type u}
-      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]
-      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),
-      LowerSemicontinuous F →
-        ContinuousOn F (effective_domain F) →
-          (∀ xBar ∈ effective_domain F, ∀ (i : Fin p),
-            (alternating_minimization_argmin F xBar i).Subsingleton) →
-            (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →
-              is_alternating_minimization_trajectory F x →
-                ∀ {xBar : (i : Fin p) → Ei i},
-                  MapClusterPt xBar Filter.atTop x →
-                    ∀ {ψ : ℕ → ℕ},
-                      StrictMono ψ →
-                        ∀ {n : ℕ} (hn : n < p),
-                          Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →
-                            Filter.Tendsto
-                                (fun m => alternating_minimization_prefix_state x (ψ m) n)
-                                Filter.atTop (nhds xBar) →
-                              (∀ ⦃zi : Ei ⟨n, hn⟩⦄,
-                                  Function.update xBar ⟨n, hn⟩ zi ∈ effective_domain F →
-                                    F (Function.update xBar ⟨n, hn⟩ zi) < F xBar →
-                                      ∀ s ∈ nhds zi,
-                                        {xBase |
-                                            ∃ zi' ∈ s,
-                                              Function.update xBase ⟨n, hn⟩ zi' ∈
-                                                effective_domain F ∧
-                                                F (Function.update xBase ⟨n, hn⟩ zi') <
-                                                  F xBar} ∈
-                                          nhds xBar) →
-                                ∃ ψ' : ℕ → ℕ,
-                                  StrictMono ψ' ∧
-                                    Filter.Tendsto (fun m => x (ψ' m)) Filter.atTop (nhds xBar) ∧
-                                      Filter.Tendsto
-                                          (fun m =>
-                                            alternating_minimization_prefix_state x (ψ' m)
-                                              (n + 1))
-                                          Filter.atTop (nhds xBar) ∧
-                                        xBar ⟨n, hn⟩ ∈
-                                          alternating_minimization_argmin F xBar ⟨n, hn⟩ := by
-  intro p Ei _ _ F x hclosed hcont hunique hlevels htraj xBar hxBar ψ hψ n hn hiter hstage
-    hrecover
-  -- Route correction: the stage-succ packaging now reuses the proved strict-recovery theorem
-  -- rather than rebuilding the fixed-competitor branch from the weaker premise-free surface.
-  simpa using
-    alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point_of_strictRecovery
-      F x hclosed hcont hunique hlevels htraj hxBar hψ hn hiter hstage hrecover
 
 /-- For every prefix stage, a subsequence converges to a cluster point and all earlier coordinates are fixed-base block argmins. -/
 theorem alternating_minimization_prefix_state_stage_induction_invariant.{u} :
@@ -986,6 +935,5 @@ theorem alternating_minimization_convergence_to_coordinatewise_minima
   · intro xBar hxBar
     exact alternating_minimization_cluster_points_coordinatewise_minima
       F x hclosed hcont hunique hlevel hrecover htraj xBar hxBar
-
 
 end

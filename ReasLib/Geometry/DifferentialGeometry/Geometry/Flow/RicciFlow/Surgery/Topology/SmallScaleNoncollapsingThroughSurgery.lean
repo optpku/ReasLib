@@ -94,20 +94,6 @@ theorem noncollapsedAtRegularTimesBefore_of_cases {κ₁ κH κ₀ cBG M η r₀
     exact mul_le_mul_right hvol _
   · exact hmono κH ((min_le_left _ _).trans (min_le_right _ _)) (hhigh t p r ht hreg hM hball)
 
-private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.horizon)
-    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.toHistory.activeStage_before_next t hval
-  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.toHistory.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
-
 private theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
@@ -278,7 +264,7 @@ private theorem exists_eventSlab_bounds_of_castSucc_lt {Ctime Cgrad : ℝ≥0} {
       (H.toHistory.event i).incoming.SpatiallyCanonicalBefore ε C1 C2 qs t₁ := by
   have hle := H.toHistory.activeStage_time_le t
   rw [hi] at hle
-  refine ⟨H.time i.succ, ⟨lt_of_le_of_ne hle (hreg _), H.time_lt_succ_of_activeStage_eq t i hi⟩,
+  refine ⟨H.time i.succ, ⟨lt_of_le_of_ne hle (hreg _), Internal.lt_time_succ_of_activeStage_eq H t i hi⟩,
     fun j hj => hder j ((hi ▸ hj).trans hik), hder i hik, hgrad i hik, hspat i hik⟩
 
 private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
@@ -435,34 +421,6 @@ private theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
 
 namespace ObservedHistory
 
-private theorem ball_volume_lower_bound_of_closedSlab_stage_zero
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
-    (A : InitialIdentification P g H) {τ ρ κ : ℝ}
-    (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
-        (φ : P.Carrier ≃ₘ⟮ThreeModel, ThreeModel⟯ Q.Carrier),
-        (∀ x : P.Carrier, ∀ v w : TangentSpace ThreeModel x,
-          (G.flow.base.metric 0).inner (φ x)
-            (mfderiv ThreeModel ThreeModel φ x v)
-            (mfderiv ThreeModel ThreeModel φ x w) = g.inner x v w) →
-        ∀ t ∈ Icc (0 : ℝ) b, t ≤ τ → ∀ x : Q.Carrier,
-          ∀ r : ℝ, 0 < r → r ≤ ρ →
-            ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-              riemannianVolumeMeasure ThreeModel Q.Carrier (G.flow.base.metric t)
-                (riemannianBallOf (G.flow.base.metric t) x r))
-    (k : Fin (H.eventCount + 1)) (hk : k = 0) {a b : ℝ} (ha : a = H.time k)
-    (G : (H.stage k).ClosedSlab a b) (hG : G.flow.base.metric a = H.initialMetric k)
-    (t : ℝ) (ht : t ∈ Icc a b) (htτ : t ≤ τ) (x : (H.stage k).Carrier)
-    (r : ℝ) (hr : 0 < r) (hrρ : r ≤ ρ) :
-    ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel (H.stage k).Carrier (G.flow.base.metric t)
-        (riemannianBallOf (G.flow.base.metric t) x r) := by
-  subst hk
-  rw [H.time_zero] at ha
-  subst ha
-  refine hbound G A.map (fun y v w => ?_) t ht htτ x r hr hrρ
-  rw [hG]
-  exact A.metric_eq y v w
-
 end ObservedHistory
 
 private theorem exists_initial_layer_noncollapsed_of_initialIdentification
@@ -508,7 +466,7 @@ private theorem exists_initial_layer_noncollapsed_of_initialIdentification
     exact ht0
   set s := min r ρ with hs
   have hs0 : 0 < s := lt_min hr hρ
-  have hv := ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
+  have hv := ObservedHistory.Internal.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
     (H.toHistory.activeStage t) hk rfl (H.toHistory.closedPrefixAt t hlt)
     (H.toHistory.closedPrefixAt_initial t hlt) t ⟨(H.toHistory.activeStage_time_le t), le_rfl⟩
     (htη.trans (min_le_left _ _)) p s hs0 (min_le_right _ _)

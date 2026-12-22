@@ -25,7 +25,7 @@ lemma Named.inv_of_lower {A : Type*} [Primcodable A] {f : A → ℝ}
   let c : A × ℕ → ℚ := fun z => max (b z.1) (a z)
   have hc : Computable c := rat_max.to_comp.comp (hb.comp Computable.fst) ha
   apply Named.of_certificate _ (fun z => (c z)⁻¹)
-    (fun z => (b z.1)⁻¹ ^ 2 * tolerance z.2)
+    (fun z => (b z.1)⁻¹ ^ 2 * dyadicTolerance z.2)
     (Primrec.rat_inv.to_comp.comp hc)
     (Primrec.rat_mul.to_comp.comp
       (Primrec.rat_pow.to_comp.comp (Primrec.rat_inv.to_comp.comp (hb.comp Computable.fst))
@@ -34,11 +34,11 @@ lemma Named.inv_of_lower {A : Type*} [Primcodable A] {f : A → ℝ}
     have hb₀ : (0 : ℝ) < b x := by exact_mod_cast hpos x
     have hc₀ : (b x : ℝ) ≤ c (x,n) := by exact_mod_cast (le_max_left (b x) (a (x,n)))
     have ha₀ : (a (x,n) : ℝ) ≤ c (x,n) := by exact_mod_cast (le_max_right (b x) (a (x,n)))
-    have hce : |f x - (c (x,n) : ℝ)| ≤ tolerance n := by
+    have hce : |f x - (c (x,n) : ℝ)| ≤ dyadicTolerance n := by
       rw [abs_le]
       have h := abs_le.mp (he x n)
       refine ⟨?_, by linarith⟩
-      have hmax : (c (x,n) : ℝ) ≤ f x + (tolerance n : ℝ) := by
+      have hmax : (c (x,n) : ℝ) ≤ f x + (dyadicTolerance n : ℝ) := by
         dsimp only [c]; push_cast
         apply max_le
         · exact (hlower x).trans (le_add_of_nonneg_right (tolerance_pos n).le)
@@ -50,12 +50,12 @@ lemma Named.inv_of_lower {A : Type*} [Primcodable A] {f : A → ℝ}
     rw [inv_sub_inv hfx.ne' hcx.ne', abs_div, abs_mul,
       abs_of_pos hfx, abs_of_pos hcx, abs_sub_comm]
     calc
-      _ ≤ (tolerance n : ℝ) / ((b x : ℝ) * (b x : ℝ)) :=
+      _ ≤ (dyadicTolerance n : ℝ) / ((b x : ℝ) * (b x : ℝ)) :=
         div_le_div₀ (tolerance_pos n).le hce (mul_pos hb₀ hb₀)
           (mul_le_mul (hlower x) hc₀ hb₀.le hfx.le)
       _ = _ := by ring
   · intro x
-    convert tolerance_tendsto.const_mul ((b x : ℝ)⁻¹ ^ 2) using 1 <;>
+    convert tendsto_dyadicTolerance.const_mul ((b x : ℝ)⁻¹ ^ 2) using 1 <;>
       simp only [Rat.cast_mul, Rat.cast_pow, Rat.cast_inv, inv_pow, mul_zero]
 
 lemma Named.sum_range {A : Type*} [Primcodable A] {f : A × ℕ → ℝ}
@@ -66,17 +66,17 @@ lemma Named.sum_range {A : Type*} [Primcodable A] {f : A × ℕ → ℝ}
     ha.comp (((Computable.fst.comp Computable.fst).pair Computable.snd).pair
       (Computable.snd.comp Computable.fst))
   apply Named.of_certificate _ (fun z => ∑ i ∈ Finset.range (N z.1), a ((z.1,i),z.2))
-    (fun z => (N z.1 : ℚ) * tolerance z.2)
+    (fun z => (N z.1 : ℚ) * dyadicTolerance z.2)
     ((rat_sum_range hs).comp Computable.id (hN.comp Computable.fst))
     (Primrec.rat_mul.to_comp.comp (Primrec.rat_nat.to_comp.comp (hN.comp Computable.fst))
       (tolerance_primrec.to_comp.comp Computable.snd))
   · intro x n; push_cast; rw [← Finset.sum_sub_distrib]
     apply (Finset.abs_sum_le_sum_abs _ _).trans
     calc
-      _ ≤ ∑ i ∈ Finset.range (N x), (tolerance n : ℝ) := Finset.sum_le_sum (fun i _ => he (x,i) n)
+      _ ≤ ∑ i ∈ Finset.range (N x), (dyadicTolerance n : ℝ) := Finset.sum_le_sum (fun i _ => he (x,i) n)
       _ = _ := by simp
   · intro x; push_cast
-    simpa only [inv_pow, mul_zero] using tolerance_tendsto.const_mul (N x : ℝ)
+    simpa only [inv_pow, mul_zero] using tendsto_dyadicTolerance.const_mul (N x : ℝ)
 
 lemma rho_named : Named (fun q : ℚ => expNegInvGlue (q : ℝ)) := by
   have hn := exp_named.comp (Primrec.rat_neg.comp Primrec.rat_inv |>.to_comp)

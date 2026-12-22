@@ -116,7 +116,7 @@ theorem canonicalPointNat_eq_point
     (k : ℕ) (hk : k ≤ K) (omega : Ω) :
     canonicalPointNat attempt k omega =
       attempt.point ⟨k, Nat.lt_succ_iff.mpr hk⟩ omega := by
-  rw [canonicalPointNat, dif_pos hk]
+  rw [canonicalPointNat, dite_eq_left hk]
 
 /-- Bounded natural indices reduce the multiplier
 adapter to the original finite stopped multiplier. -/
@@ -125,7 +125,7 @@ theorem canonicalMultiplierNat_eq_multiplier
     (k : ℕ) (hk : k ≤ K) (omega : Ω) :
     canonicalMultiplierNat attempt k omega =
       attempt.multiplier ⟨k, Nat.lt_succ_iff.mpr hk⟩ omega := by
-  rw [canonicalMultiplierNat, dif_pos hk]
+  rw [canonicalMultiplierNat, dite_eq_left hk]
 
 /-- The natural previous-step adapter at a positive
 index is the corresponding finite stopped base step. -/
@@ -135,9 +135,9 @@ theorem canonicalPreviousStep_succ_eq_baseStep
     canonicalPreviousStep attempt (k.1 + 1) omega =
       attempt.baseStep k omega := by
   unfold canonicalPreviousStep
-  rw [dif_neg (Nat.succ_ne_zero k.1)]
+  rw [dite_eq_right (Nat.succ_ne_zero k.1)]
   have hindex : k.1 + 1 - 1 = k.1 := by omega
-  rw [hindex, dif_pos k.isLt]
+  rw [hindex, dite_eq_left k.isLt]
 
 /-- An active finite transition stores the canonical
 successor point in the natural-index adapter, including a first-exit endpoint. -/
@@ -202,7 +202,7 @@ theorem activeBaseStepIntegrand_eq_baseStepAt_of_active
     activeBaseStepIntegrand attempt k.1 omega =
       ‖baseStepAt h oracle params Q B b k.1
         (attempt.state k.castSucc omega, attempt.batch k.1 omega)‖ ^ 2 := by
-  rw [activeBaseStepIntegrand, dif_pos k.isLt]
+  rw [activeBaseStepIntegrand, dite_eq_left k.isLt]
   rw [StoppedAttempt.baseStep_eq_activeModelStep attempt k omega hactive]
 
 /-- The clipped-error square at an active transition is
@@ -216,12 +216,12 @@ theorem activeGradientErrorIntegrand_eq_transitionError_of_active
           (attempt.state k.castSucc omega, attempt.batch k.1 omega) -
         h.objectiveGradientExtension (attempt.point k.castSucc omega)‖ ^ 2 := by
   unfold activeGradientErrorIntegrand
-  simp only [dif_pos k.isLt]
+  simp only [dite_eq_left k.isLt]
   have hfin : (⟨k.1, Nat.lt_succ_of_lt k.isLt⟩ : Fin (K + 1)) = k.castSucc := by
     apply Fin.ext
     rfl
   rw [hfin]
-  rw [if_pos hactive]
+  rw [ite_eq_left hactive]
 
 /-- An active successor's canonical Lyapunov value can
 be read directly from the finite stopped state and base step. -/
@@ -587,7 +587,7 @@ theorem activeBaseStepIntegrand_eq_zero_of_canonicalPrefix_le
     exact Nat.not_lt_of_ge hkPrefix
   have hfrozen :=
     StoppedAttempt.frozen_successor_of_inactive attempt kFin omega hnotActive
-  rw [activeBaseStepIntegrand, dif_pos hkK]
+  rw [activeBaseStepIntegrand, dite_eq_left hkK]
   change ‖attempt.baseStep kFin omega‖ ^ 2 = 0
   rw [hfrozen.2.2, norm_zero]
   norm_num
@@ -604,7 +604,7 @@ theorem activeGradientErrorIntegrand_eq_zero_of_canonicalPrefix_le
       ¬ attempt.activeAt ⟨k, Nat.lt_succ_of_lt hkK⟩ omega := by
     rw [activeAt_iff_lt_canonicalPrefixLength attempt omega k hkK]
     exact Nat.not_lt_of_ge hkPrefix
-  rw [activeGradientErrorIntegrand, dif_pos hkK, if_neg hnotActive]
+  rw [activeGradientErrorIntegrand, dite_eq_left hkK, ite_eq_right hnotActive]
 
 /-- The actual index-zero base-step square is bounded
 by the localization radius recorded in the canonical prefix invariant. -/
@@ -619,7 +619,7 @@ theorem canonicalInitialBaseStepIntegrand_le
     invariant.step_bound omega kZero (by
       dsimp only [kZero]
       omega)
-  rw [activeBaseStepIntegrand, dif_pos (by omega : 0 < K)]
+  rw [activeBaseStepIntegrand, dite_eq_left (by omega : 0 < K)]
   change ‖attempt.baseStep kZero omega‖ ^ 2 ≤ (params.delta : ℝ) ^ 2
   exact (sq_le_sq₀ (norm_nonneg _) (NNReal.coe_nonneg _)).2 hstep
 
@@ -835,7 +835,7 @@ theorem measurable_canonicalPointNat
   · have heq : canonicalPointNat attempt k =
         fun _ : Ω ↦ (0 : EuclideanSpace ℝ (Fin n)) := by
       funext omega
-      simp only [canonicalPointNat, dif_neg hk]
+      simp only [canonicalPointNat, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 
@@ -860,7 +860,7 @@ theorem measurable_canonicalMultiplierNat
   · have heq : canonicalMultiplierNat attempt k =
         fun _ : Ω ↦ (0 : EuclideanSpace ℝ (Fin m)) := by
       funext omega
-      simp only [canonicalMultiplierNat, dif_neg hk]
+      simp only [canonicalMultiplierNat, dite_eq_right hk]
     rw [heq]
     exact measurable_const
 

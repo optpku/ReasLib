@@ -267,10 +267,6 @@ theorem of_boundedlyFinite_intensity
 
 end IsBoundedlyFiniteRandomMeasure
 
-@[inherit_doc IsBoundedlyFiniteRandomMeasure.weightedSeries_iff_ae_lt_top]
-alias isBoundedlyFiniteRandomMeasure_weightedRandomMeasureSeries_iff_ae_lt_top_on_bounded :=
-  IsBoundedlyFiniteRandomMeasure.weightedSeries_iff_ae_lt_top
-
 end BoundedlyFinite
 
 end ProbabilityTheory

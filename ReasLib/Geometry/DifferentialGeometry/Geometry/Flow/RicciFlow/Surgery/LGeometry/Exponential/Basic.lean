@@ -22,7 +22,7 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman
 universe u
 variable {H : ObservedHistory.{u}}
 
-private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
+protected theorem Internal.mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Icc a b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
     r ∈ Icc (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
   have hr0 : 0 ≤ r := ha.trans hr.1
@@ -38,7 +38,7 @@ private theorem mem_regularizedStage_Icc {T a b r : ℝ} (ha : 0 ≤ a) (hr : r 
     · have := max_le (show T - b ^ 2 ≤ T - r ^ 2 by linarith) ht.1
       nlinarith
 
-private theorem mem_regularizedStage_Ioo {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Ioo a b)
+protected theorem Internal.mem_regularizedStage_Ioo {T a b r : ℝ} (ha : 0 ≤ a) (hr : r ∈ Ioo a b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j)) :
     r ∈ Ioo (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
   have hr0 : 0 < r := ha.trans_lt hr.1
@@ -62,7 +62,7 @@ namespace LWindow
 
 variable {lo hi lo₁ hi₁ lo₂ hi₂ : Fin (H.eventCount + 1)} {T : ℝ}
 
-private theorem mem_range_of_mem_Icc (W : H.LWindow lo hi T) {r : ℝ} (hr : r ∈ Ioo W.a W.b)
+protected theorem Internal.mem_range_of_mem_Icc (W : H.LWindow lo hi T) {r : ℝ} (hr : r ∈ Ioo W.a W.b)
     {j : Fin (H.eventCount + 1)} (ht : T - r ^ 2 ∈ Icc (H.time j) (H.stageEndTime j)) :
     lo ≤ j ∧ j ≤ hi := by
   have ha := W.nonneg
@@ -251,9 +251,9 @@ private theorem transferIsometricAt_of_not_mem {t : ℝ}
     ⟨lt_of_le_of_ne hjt.1 fun h => hB ⟨j.val, h⟩,
       lt_of_le_of_ne hjt.2 (ne_stageEndTime hhor hB j.val)⟩
   rw [← hr2] at hjs hjt
-  have hj₂ := mem_range_of_mem_Icc W₂ hr₂ hjt
-  have hm₁ := W₁.metric j r (mem_regularizedStage_Ioo W₁.nonneg hr₁ hjs)
-  have hm₂ := W₂.metric ⟨j.val, hj₂⟩ r (mem_regularizedStage_Ioo W₂.nonneg hr₂ hjs)
+  have hj₂ := Internal.mem_range_of_mem_Icc W₂ hr₂ hjt
+  have hm₁ := W₁.metric j r (Internal.mem_regularizedStage_Ioo W₁.nonneg hr₁ hjs)
+  have hm₂ := W₂.metric ⟨j.val, hj₂⟩ r (Internal.mem_regularizedStage_Ioo W₂.nonneg hr₂ hjs)
   rw [hr2] at hm₁ hm₂
   exact inner_transferMap W₁ W₂ hk₁ hk₂ j.property hj₂ hm₁ hm₂ y v w
 
@@ -544,9 +544,9 @@ private theorem agree_base (hv : 0 < v) (hT : T ∈ H.stageDomain last)
     have : r ^ 2 < W.b ^ 2 := pow_lt_pow_left₀ hrW hr0 two_ne_zero
     linarith [hjt.2]
   have e₁ := heq₁ ⟨j.val, hlo W₁ hr₁, j.property.2⟩
-    (mem_regularizedStage_Icc le_rfl ⟨hr0, hr₁.le⟩ hjt)
+    (Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr₁.le⟩ hjt)
   have e₂ := heq₂ ⟨j.val, hlo W₂ hr₂, j.property.2⟩
-    (mem_regularizedStage_Icc le_rfl ⟨hr0, hr₂.le⟩ hjt)
+    (Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr₂.le⟩ hjt)
   simp only [Function.comp_apply] at e₁ e₂
   exact e₁.symm.trans ((hηeq r ⟨hr0, hrη.trans_le (min_le_left _ _)⟩ j.val ⟨hlo W₁ hr₁,
     j.property.2⟩ ⟨hlo W₂ hr₂, j.property.2⟩).trans e₂)
@@ -576,8 +576,8 @@ private theorem agree_step (hv : 0 < v) (hα : H.IsHistoryLGeodesicOn hle T v α
   have hkd : T - s ^ 2 ∈ H.stageDomain k := H.activeStage_mem _
   have hkt : H.time k ≤ T - s ^ 2 := H.time_le_of_mem_stageDomain hkd
   have hke : T - s ^ 2 < H.stageEndTime k := lt_stageEndTime_of_mem_stageDomain hkd hth
-  have hk₁ := LWindow.mem_range_of_mem_Icc W₁ hs₁ ⟨hkt, hke.le⟩
-  have hk₂ := LWindow.mem_range_of_mem_Icc W₂ hs₂ ⟨hkt, hke.le⟩
+  have hk₁ := LWindow.Internal.mem_range_of_mem_Icc W₁ hs₁ ⟨hkt, hke.le⟩
+  have hk₂ := LWindow.Internal.mem_range_of_mem_Icc W₂ hs₂ ⟨hkt, hke.le⟩
   have hev : ∀ᶠ r in 𝓝 s, T - r ^ 2 < H.stageEndTime k ∧ 0 < r ∧ r < v ∧
       r ∈ Ioo W₁.a W₁.b ∧ r ∈ Ioo W₂.a W₂.b := by
     have hc : ContinuousAt (fun r : ℝ => T - r ^ 2) s := by fun_prop
@@ -600,9 +600,9 @@ private theorem agree_step (hv : 0 < v) (hα : H.IsHistoryLGeodesicOn hle T v α
     have hr2 : r ^ 2 < s ^ 2 := pow_lt_pow_left₀ hr.2 h2.le two_ne_zero
     have ht : T - r ^ 2 ∈ Icc (H.time k) (H.stageEndTime k) := ⟨by linarith, h1.le⟩
     have hkf : first ≤ k ∧ k ≤ last := ⟨hlo₁.trans hk₁.1, hk₁.2.trans hhi₁⟩
-    have e := hagree ⟨k, hkf⟩ r (mem_regularizedStage_Icc le_rfl ⟨h2.le, h3.le⟩ ht) hr.2
-    have e₁ := heq₁ ⟨k, hk₁⟩ (mem_regularizedStage_Icc W₁.nonneg (Ioo_subset_Icc_self h4) ht)
-    have e₂ := heq₂ ⟨k, hk₂⟩ (mem_regularizedStage_Icc W₂.nonneg (Ioo_subset_Icc_self h5) ht)
+    have e := hagree ⟨k, hkf⟩ r (Internal.mem_regularizedStage_Icc le_rfl ⟨h2.le, h3.le⟩ ht) hr.2
+    have e₁ := heq₁ ⟨k, hk₁⟩ (Internal.mem_regularizedStage_Icc W₁.nonneg (Ioo_subset_Icc_self h4) ht)
+    have e₂ := heq₂ ⟨k, hk₂⟩ (Internal.mem_regularizedStage_Icc W₂.nonneg (Ioo_subset_Icc_self h5) ht)
     exact e₁.trans (e.trans e₂.symm)
   obtain ⟨η, hη, hηeq⟩ := LWindow.exists_eq_of_eq_left hγ₁ hγ₂ hs₁ hs₂ hk₁ hk₂ hε hleft
   refine ⟨min η ε, lt_min hη hε, fun j r hr hrs => ?_⟩
@@ -612,10 +612,10 @@ private theorem agree_step (hv : 0 < v) (hα : H.IsHistoryLGeodesicOn hle T v α
   have hrη : r < s + η := hrs.trans_le (by linarith [min_le_left η ε])
   obtain ⟨-, -, -, h4, h5⟩ := hball r (by linarith) hrε
   have ht := hpiece j r hr
-  have hj₁ := LWindow.mem_range_of_mem_Icc W₁ h4 ht
-  have hj₂ := LWindow.mem_range_of_mem_Icc W₂ h5 ht
-  have e₁ := heq₁ ⟨j.val, hj₁⟩ (mem_regularizedStage_Icc W₁.nonneg (Ioo_subset_Icc_self h4) ht)
-  have e₂ := heq₂ ⟨j.val, hj₂⟩ (mem_regularizedStage_Icc W₂.nonneg (Ioo_subset_Icc_self h5) ht)
+  have hj₁ := LWindow.Internal.mem_range_of_mem_Icc W₁ h4 ht
+  have hj₂ := LWindow.Internal.mem_range_of_mem_Icc W₂ h5 ht
+  have e₁ := heq₁ ⟨j.val, hj₁⟩ (Internal.mem_regularizedStage_Icc W₁.nonneg (Ioo_subset_Icc_self h4) ht)
+  have e₂ := heq₂ ⟨j.val, hj₂⟩ (Internal.mem_regularizedStage_Icc W₂.nonneg (Ioo_subset_Icc_self h5) ht)
   exact e₁.symm.trans ((hηeq r ⟨by linarith, hrη⟩ j.val hj₁ hj₂).trans e₂)
 
 theorem IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector (hv : 0 < v)
@@ -680,7 +680,7 @@ theorem IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector (hv : 0 < v)
       nhdsWithin_le_nhds (lt_mem_nhds hv), self_mem_nhdsWithin] with r' h1 h2 h3
     have hlow := H.time_le_of_mem_stageDomain hα.1
     have h3' : r' ^ 2 < r ^ 2 := pow_lt_pow_left₀ h3 h2.le two_ne_zero
-    exact hAc ⟨jv, hj1, hj2⟩ r' (mem_regularizedStage_Icc le_rfl ⟨h2.le, h3.le⟩
+    exact hAc ⟨jv, hj1, hj2⟩ r' (Internal.mem_regularizedStage_Icc le_rfl ⟨h2.le, h3.le⟩
       ⟨by linarith, h1.le⟩) h3
   exact tendsto_nhds_unique_of_eventuallyEq hα.2.2.2 hβ.2.2.2 hev
 
@@ -704,7 +704,7 @@ theorem historyLExp_eq {first last : Fin (H.eventCount + 1)} {hle : first ≤ la
     H.historyLExp hle T v p Z = α ⟨first, le_rfl, hle⟩ v := by
   have h := Classical.choose_spec Z.property
   have hv' : v ∈ Icc (H.regularizedStageStart T 0 first) (H.regularizedStageEnd T v first) :=
-    mem_regularizedStage_Icc le_rfl ⟨hv.le, le_rfl⟩
+    Internal.mem_regularizedStage_Icc le_rfl ⟨hv.le, le_rfl⟩
       ⟨H.time_le_of_mem_stageDomain hα.1, H.le_stageEndTime_of_mem_stageDomain hα.1⟩
   exact IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector hv h.1 hα h.2 hZ
     ⟨first, le_rfl, hle⟩ hv'
@@ -714,7 +714,7 @@ section Regular
 variable {first last : Fin (H.eventCount + 1)} (hle : first ≤ last) {T B v : ℝ}
   {α : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier}
 
-private theorem bounds_of_regularizedCost_eq
+protected theorem Internal.bounds_of_regularizedCost_eq
     (hmin : H.regularizedExtendedAction first last T B 0 v α =
       H.regularizedCost first last hle T B 0 v (α ⟨last, hle, le_rfl⟩ 0)
         (α ⟨first, le_rfl, hle⟩ v))
@@ -728,7 +728,7 @@ private theorem bounds_of_regularizedCost_eq
   obtain ⟨A, -, -, hupper, hlower, -⟩ := hne
   exact ⟨hupper, hlower⟩
 
-private theorem node_of_regularCrossing
+protected theorem Internal.node_of_regularCrossing
     (hcross : ∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
       (H.event i).RegularCrossing
         (α ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ (Real.sqrt (T - H.time i.succ)))
@@ -759,8 +759,8 @@ include hfloor hα hcross hmin hfin
 
 theorem isHistoryLGeodesicOn_of_regularizedCost_eq (hv : 0 < v) :
     H.IsHistoryLGeodesicOn hle T v α := by
-  have hnode := node_of_regularCrossing hcross
-  obtain ⟨hupper, hlower⟩ := bounds_of_regularizedCost_eq hle hmin hfin
+  have hnode := Internal.node_of_regularCrossing hcross
+  obtain ⟨hupper, hlower⟩ := Internal.bounds_of_regularizedCost_eq hle hmin hfin
   have hT : T ≤ H.stageEndTime last := by simpa using hupper.2
   have hlowt := H.time_le_of_mem_stageDomain hlower
   refine ⟨hlower, hcross, fun s hs => ?_, ?_⟩
@@ -833,8 +833,8 @@ theorem exists_hasHistoryLInitialVector_of_regularizedCost_eq (hv : 0 < v)
     (hT : T ∈ Ioo (H.time last) (H.stageEndTime last)) :
     ∃ Z : TangentSpace ThreeModel (α ⟨last, hle, le_rfl⟩ 0),
       H.HasHistoryLInitialVector T α (α ⟨last, hle, le_rfl⟩ 0) Z := by
-  have hnode := node_of_regularCrossing hcross
-  obtain ⟨-, hlower⟩ := bounds_of_regularizedCost_eq hle hmin hfin
+  have hnode := Internal.node_of_regularCrossing hcross
+  obtain ⟨-, hlower⟩ := Internal.bounds_of_regularizedCost_eq hle hmin hfin
   have hd : 0 < (T - H.time last) / 2 := by linarith [hT.1]
   set b := min v (Real.sqrt ((T - H.time last) / 2)) with hbdef
   have hb : 0 < b := lt_min hv (Real.sqrt_pos.2 hd)

@@ -43,7 +43,7 @@ open scoped BigOperators
 
 /-- The three vertices of a planar triangle form an affine basis of the real coordinate plane. -/
 abbrev triangleAffineBasis (t : Affine.Triangle ℝ (Fin 2 → ℝ)) : AffineBasis (Fin 3) ℝ (Fin 2 → ℝ) :=
-  ⟨t.points, t.independent, Affine.Simplex.span_eq_top t (Module.finrank_fin_fun ℝ)⟩
+  ⟨t.points, t.independent, Affine.Simplex.affineSpan_eq_top t (Module.finrank_fin_fun ℝ)⟩
 
 /-- `has_triangle_vertices T t` means that the planar triangle `t` realizes the set `T` as its
 convex hull. -/
@@ -79,7 +79,7 @@ lemma triangleAffineSpan_eq_top_of_has_triangle_vertices
   -- triangle.
   have hrank : Module.finrank ℝ (Fin 2 → ℝ) = 2 := Module.finrank_fin_fun ℝ
   have hspan : affineSpan ℝ (Set.range t.points) = ⊤ :=
-    Affine.Simplex.span_eq_top t hrank
+    Affine.Simplex.affineSpan_eq_top t hrank
   have hsubset : Set.range t.points ⊆ t.closedInterior := by
     intro x hx
     rcases hx with ⟨i, rfl⟩
@@ -95,7 +95,7 @@ lemma triangleOppositeFacet_isFacetOf
     IsFacetOf T (triangle_opposite_facet t i) := by
   have hrank : Module.finrank ℝ (Fin 2 → ℝ) = 2 := Module.finrank_fin_fun ℝ
   let b : AffineBasis (Fin 3) ℝ (Fin 2 → ℝ) :=
-    ⟨t.points, t.independent, Affine.Simplex.span_eq_top t hrank⟩
+    ⟨t.points, t.independent, Affine.Simplex.affineSpan_eq_top t hrank⟩
   let l : StrongDual ℝ (Fin 2 → ℝ) :=
     ⟨-(b.coord i).linear, (-(b.coord i).linear).continuous_of_finiteDimensional⟩
   let x0 : Fin 2 → ℝ := t.points (Fin.succAbove i 0)
@@ -456,7 +456,7 @@ lemma triangleOppositeFacet_intrinsicInterior_eq_faceInterior
     rw [hS_eq]
     exact affineSpan_mono ℝ hvertices_subset
   -- Local instance justification (proof-local temporary data): The edge endpoint supplies the affine-span torsor witness needed to restrict the simplex.
-  letI : Nonempty S := Nonempty.map (AffineSubspace.inclusion hpoints) inferInstance
+  let : Nonempty S := Nonempty.map (AffineSubspace.inclusion hpoints) inferInstance
   let sr : Affine.Simplex ℝ S 1 := s.restrict S hpoints
   have hclosed : sr.closedInterior = S.subtype ⁻¹' s.closedInterior := by
     simpa [sr] using s.closedInterior_restrict hpoints
@@ -478,7 +478,7 @@ lemma triangleOppositeFacet_intrinsicInterior_eq_faceInterior
         simpa [S] using hedge_dim
       omega
     have hspanv : affineSpan ℝ (Set.range sv.points) = ⊤ := by
-      exact Affine.Simplex.span_eq_top sv hSdim
+      exact Affine.Simplex.affineSpan_eq_top sv hSdim
     let b : AffineBasis (Fin 2) ℝ S.direction := ⟨sv.points, sv.independent, hspanv⟩
     have hbInterior :
         interior (convexHull ℝ (Set.range sv.points)) =

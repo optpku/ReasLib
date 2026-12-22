@@ -366,7 +366,7 @@ open DifferentialGeometry.Topology.Handle
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (StandardCap.InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace StandardCap.transitionEnd_pos hB

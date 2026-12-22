@@ -32,8 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N]
 
-private theorem infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 noncomputable def localPullInner
     (g : SmoothRiemannianMetric J N) (f : M → N) (x : M) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] Real :=
@@ -60,7 +58,7 @@ private theorem localPullInner_symm
   exact g.symm (f x) _ _
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-private theorem localPullInner_pos
+protected theorem SmoothRiemannianMetric.Internal.localPullInner_pos
     (g : SmoothRiemannianMetric J N) {f : M → N}
     (hinj : ∀ x, Function.Injective (mfderiv I J f x))
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
@@ -83,7 +81,7 @@ private theorem localPullInner_bdd
   intro x
   exact Geometry.posDef_isVonNBounded (E := E)
     (localPullInner (I := I) (J := J) g f x)
-    (localPullInner_pos (I := I) (J := J) g hinj x)
+    (SmoothRiemannianMetric.Internal.localPullInner_pos (I := I) (J := J) g hinj x)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
 private theorem push_smooth
@@ -173,7 +171,7 @@ noncomputable def SmoothRiemannianMetric.pullbackOfImmersion
     SmoothRiemannianMetric I M where
   inner x := localPullInner (I := I) (J := J) g f x
   symm x v w := localPullInner_symm (I := I) (J := J) g f x v w
-  pos x v hv := localPullInner_pos (I := I) (J := J) g hinj x v hv
+  pos x v hv := SmoothRiemannianMetric.Internal.localPullInner_pos (I := I) (J := J) g hinj x v hv
   isVonNBounded := localPullInner_bdd (I := I) (J := J) g hinj
   contMDiff := contMDiff_localPullInner (I := I) (J := J) g f hf
 

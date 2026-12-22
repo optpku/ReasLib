@@ -156,7 +156,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
             (chartTargetEuclid (I := I) (M := M) α)) 2 μE =
         eLpNorm
           (fun y : EuclN E => fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (smoothExtensionScalar (I := I) (M := M) α
               (fun z : M => ((chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
               (EuclideanSpace.single k (1 : ℝ))) 2 μE :=
@@ -165,7 +165,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
   have h_env_apply :
       eLpNorm
           (fun y : EuclN E => fderiv ℝ
-            (chartSmoothExt (I := I) (M := M) α
+            (smoothExtensionScalar (I := I) (M := M) α
               (fun z : M => ((chartAtlasPOU I M α
                 : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
               (EuclideanSpace.single k (1 : ℝ))) 2 μE ≤
@@ -219,7 +219,7 @@ theorem exists_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentS
               (chartTargetEuclid (I := I) (M := M) α)) 2 μE
         = eLpNorm
             (fun y : EuclN E => fderiv ℝ
-              (chartSmoothExt (I := I) (M := M) α
+              (smoothExtensionScalar (I := I) (M := M) α
                 (fun z : M => ((chartAtlasPOU I M α
                   : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
                 (EuclideanSpace.single k (1 : ℝ))) 2 μE := h_bridge

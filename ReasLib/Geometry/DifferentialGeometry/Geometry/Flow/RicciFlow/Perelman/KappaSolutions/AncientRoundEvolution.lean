@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ancient.Curvature.RicciPinching
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceMetricEvolution
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -33,7 +32,6 @@ private theorem ancient_eq_terminal_of_deriv_zero {f : ℝ → ℝ}
   have ha := antitoneOn_of_deriv_nonpos (convex_Iic 0) hcont hdiff
     (fun s hs => by rw [hzero s hs])
   exact le_antisymm (hm ht (by simp) ht) (ha ht (by simp) ht)
-
 
 theorem ancient_positive_quadratic_ode_profile {f : ℝ → ℝ}
     (hcont : ContinuousOn f (Iic 0)) (hpos : ∀ t ≤ 0, 0 < f t)
@@ -66,7 +64,7 @@ theorem ancient_positive_quadratic_ode_profile {f : ℝ → ℝ}
   field_simp [htpos.ne', hf0.ne'] at hm ⊢
   nlinarith
 
-private theorem ancient_continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
+protected theorem Internal.ancient_continuousOn_timeSlice {P : Type*} [TopologicalSpace P]
     {f : ℝ → P → ℝ}
     (h : ContinuousOn (fun q : ℝ × P => f q.1 q.2) (Iic 0 ×ˢ univ)) (x : P) :
     ContinuousOn (fun t => f t x) (Iic 0) := by
@@ -99,7 +97,6 @@ private theorem einstein3_ricci_reaction
   rw [hRic, normSq0S_smul, hmetric]
   ring
 
-
 theorem ancient_einstein3_scalar_hasDerivAt
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3) {t : ℝ} (ht : t < 0)
@@ -123,7 +120,6 @@ theorem ancient_einstein3_scalar_hasDerivAt
   simp only [hf, laplacianAt, laplacian_const, zero_add] at he
   simpa only [hR x] using he.hasDerivAt (ancientTimeInterval.regular_mem_nhds ht)
 
-
 theorem ancient_einstein3_scalar_profile
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)
     (hdim : Module.finrank ℝ E = 3)
@@ -135,7 +131,7 @@ theorem ancient_einstein3_scalar_profile
     let T := 3 / (2 * S.scalar 0 x₀)
     0 < T ∧ ∀ t ≤ 0, ∀ x : M, S.scalar t x = 3 / (2 * (T - t)) := by
   have hcont : ContinuousOn (fun t => S.scalar t x₀) (Iic 0) :=
-    ancient_continuousOn_timeSlice hS.scalarCont x₀
+    Internal.ancient_continuousOn_timeSlice hS.scalarCont x₀
   obtain ⟨hT, hprofile⟩ := ancient_positive_quadratic_ode_profile hcont
     (fun t ht => hpositive t ht x₀)
     (fun t ht => ancient_einstein3_scalar_hasDerivAt S hS hdim ht
@@ -143,7 +139,6 @@ theorem ancient_einstein3_scalar_profile
   refine ⟨hT, fun t ht x => ?_⟩
   obtain ⟨R, hR⟩ := hconstant t ht
   exact ((hR x).trans (hR x₀).symm).trans (hprofile t ht)
-
 
 theorem ancient_einstein3_roundScaling
     (S : SolutionOn (I := I) (M := M) ancientTimeInterval) (hS : IsSolutionOn S)

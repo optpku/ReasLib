@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSem
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

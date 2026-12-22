@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Resolvent.Eigenvalue
 import ReasLib.Analysis.InnerProductSpace.Adjoint
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Rellich.Resolvent
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
@@ -176,16 +177,6 @@ theorem tensorResolvent_eigenvalue_mem_unit_interval
   rintro rfl
   rw [tensorResolventEigenspace_zero_eq_bot, Submodule.mem_bot] at hu
   exact hu_ne hu
-
-def tensorLaplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
-
-theorem tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue
-    {μ : ℝ} (hμ : μ ∈ Set.Ioc (0 : ℝ) 1) :
-    0 ≤ tensorLaplacianEigenvalueOf μ := by
-  unfold tensorLaplacianEigenvalueOf
-  obtain ⟨hμ_pos, hμ_le_one⟩ := hμ
-  have h_num_nn : 0 ≤ 1 - μ := by linarith
-  exact div_nonneg h_num_nn hμ_pos.le
 
 end TensorSpectral
 end Parabolic

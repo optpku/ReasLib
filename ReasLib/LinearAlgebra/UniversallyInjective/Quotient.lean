@@ -69,7 +69,7 @@ theorem universallyInjective_iff_injective_mod_finite_ideal [Module.Flat R M']
     have hExact : Function.Exact f π := f.exact_map_mkQ_range
     -- Local instance justification (proof-local temporary data): the cokernel flatness
     -- established here is used only to apply the exact-sequence tensor criterion below.
-    letI : Module.Flat R C := Module.Flat.iff_rTensor_injective.mpr fun {I} hI ↦ by
+    let : Module.Flat R C := Module.Flat.iff_rTensor_injective.mpr fun {I} hI ↦ by
       rw [← LinearMap.lTensor_inj_iff_rTensor_inj]
       exact lTensor_injective_of_exact_of_exact_of_rTensor_injective
         (f₁ := f) (f₂ := π) (g₁ := I.subtype) (g₂ := Submodule.mkQ I)
@@ -99,7 +99,7 @@ theorem universallyInjective_of_injective_mod_maximalIdeal
     UniversallyInjective.{u, v, w, z} f := by
   -- Local instance justification (proof-local temporary data): finite flat modules over a
   -- local ring are free, and this proof uses a basis only within this argument.
-  letI : Module.Free A M := Module.free_of_flat_of_isLocalRing
+  let : Module.Free A M := Module.free_of_flat_of_isLocalRing
   have hfTensor : Function.Injective (f.lTensor (ResidueField A)) := by
     exact (quotientMapByIdeal_injective_iff_lTensor_injective (maximalIdeal A) f).mp hf
   let b := Module.Free.chooseBasis A M
@@ -129,7 +129,7 @@ theorem universallyInjective_of_injective_mod_maximalIdeal
   have hExact : Function.Exact f π := f.exact_map_mkQ_range
   -- Local instance justification (proof-local temporary data): the cokernel flatness
   -- established here is used only to conclude tensor-stable injectivity below.
-  letI : Module.Flat A C := Module.Flat.of_forall_exists_factorization fun {l r x} hxr ↦ by
+  let : Module.Flat A C := Module.Flat.of_forall_exists_factorization fun {l r x} hxr ↦ by
     obtain ⟨xN, hxN⟩ := Module.projective_lifting_property π x hπ
     have hxNr : π (xN r) = 0 := by
       rw [← LinearMap.comp_apply, hxN, hxr]

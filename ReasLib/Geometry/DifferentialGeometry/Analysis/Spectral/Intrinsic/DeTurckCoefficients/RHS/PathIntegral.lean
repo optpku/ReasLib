@@ -158,7 +158,7 @@ theorem unitModel_deTurckRHSAtMetricPerturbation_sub_eq_integral
     ← ricciTensor_realized_sub_eq_integral_linearizedRicci g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b,
     ← lieDerivMetricClm_realized_sub_eq_integral_linearizedDeTurckLie g₀ g_bg T T'
       hδ_lt hδ hδ'_lt hδ' x a b]
-  simp only [lieDerivMetricClm_apply, a, b, smoothRiemannianMetricToInfty]
+  simp only [lieDerivMetricClm_apply, a, b]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

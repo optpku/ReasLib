@@ -117,7 +117,7 @@ private theorem bilin_limit_error_le
   rw [Finset.sum_sub_distrib, htrL, zero_sub] at h
   exact h.trans (by linarith)
 
-private theorem bilin_eq_zero_of_nonpos_of_trace_zero
+protected theorem Internal.bilin_eq_zero_of_nonpos_of_trace_zero
     {V : Type*} [AddCommGroup V] [Module ℝ V] {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℝ V) (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (hs : ∀ v w, B v w = B w v) (hn : ∀ v, B v v ≤ 0)
@@ -166,7 +166,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem laplacian_eq_sum_hessian (g : SmoothRiemannianMetric I M)
+protected theorem Internal.laplacian_eq_sum_hessian (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hf : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ f U) {x : M} (hx : x ∈ U)
     (b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x))
@@ -289,7 +289,7 @@ theorem exists_lineDistanceSupport_opposite_hessian_limits
         g hEnorm p u hu hiso s R hR
       have h := lineDistanceSupport_laplacian_ge (I := I) g hEnorm hRic p u hu hiso s R hR
       dsimp only at h
-      rw [laplacian_eq_sum_hessian g hU hf hx b hON] at h
+      rw [Internal.laplacian_eq_sum_hessian g hU hf hx b hON] at h
       exact h
     have hm : 0 ≤ ∑ i, Lm (b i) (b i) := by
       apply le_of_tendsto_of_tendsto hlowm hcm
@@ -299,7 +299,7 @@ theorem exists_lineDistanceSupport_opposite_hessian_limits
       have h := reverse_lineDistanceSupport_laplacian_ge (I := I)
         g hEnorm hRic p u hu hiso s R hR
       dsimp only at h
-      rw [laplacian_eq_sum_hessian g hU hf hx b hON] at h
+      rw [Internal.laplacian_eq_sum_hessian g hU hf hx b hON] at h
       exact h
     have hs : (∑ i, Lp (b i) (b i)) + (∑ i, Lm (b i) (b i)) ≤ 0 := by
       rw [← Finset.sum_add_distrib]
@@ -310,7 +310,7 @@ theorem exists_lineDistanceSupport_opposite_hessian_limits
     exists_orthonormal_basis (I := I) g (eta s)
   obtain ⟨b, hON⟩ := hb
   have hzero : Lp + Lm = 0 := by
-    apply bilin_eq_zero_of_nonpos_of_trace_zero b (Lp + Lm)
+    apply Internal.bilin_eq_zero_of_nonpos_of_trace_zero b (Lp + Lm)
     · intro v w
       change Lp v w + Lm v w = Lp w v + Lm w v
       rw [hsp v w, hsm v w]
@@ -361,7 +361,7 @@ theorem exists_lineDistanceSupport_hessian_limit_rate
         g hEnorm p u hu hiso s R S hR hRS v) hp (htr b hON)
     have h := lineDistanceSupport_laplacian_ge (I := I) g hEnorm hRic p u hu hiso s R hR
     dsimp only at h
-    rw [laplacian_eq_sum_hessian g hU hf hx b hON] at h
+    rw [Internal.laplacian_eq_sum_hessian g hU hf hx b hON] at h
     exact h
   · intro R hR i j
     obtain ⟨U, hU, hx, hf⟩ := exists_open_smooth_reverse_lineDistanceSupport (I := I)
@@ -380,7 +380,7 @@ theorem exists_lineDistanceSupport_hessian_limit_rate
     have h := reverse_lineDistanceSupport_laplacian_ge (I := I)
       g hEnorm hRic p u hu hiso s R hR
     dsimp only at h
-    rw [laplacian_eq_sum_hessian g hU hf hx b hON] at h
+    rw [Internal.laplacian_eq_sum_hessian g hU hf hx b hON] at h
     exact h
 
 theorem exists_lineDistanceSupport_hessian_limits_locally_uniform

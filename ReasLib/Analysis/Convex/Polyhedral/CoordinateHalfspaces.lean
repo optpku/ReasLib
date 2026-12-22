@@ -43,7 +43,7 @@ theorem isPolyhedralConvexSet_iff_exists_finite_halfspaces
   constructor
   · intro hpoly
     rcases hpoly with ⟨ι, hfin, b, β, hC⟩
-    letI : Fintype ι := hfin
+    let : Fintype ι := hfin
     refine ⟨Fintype.card ι,
       fun j => b ((Fintype.equivFin ι).symm j),
       fun j => β ((Fintype.equivFin ι).symm j), ?_⟩
@@ -65,23 +65,13 @@ theorem isPolyhedralConvexSet_iff_exists_finite_halfspaces
   · rintro ⟨m, b, β, hC⟩
     exact ⟨Fin m, inferInstance, b, β, hC⟩
 
-/-- an equality is equivalent to two weak inequalities. -/
-private lemma dot_eq_iff_le_and_neg_le
-    {n : ℕ} {x a : Fin n → ℝ} {α : ℝ} :
-    x ⬝ᵥ a = α ↔ (x ⬝ᵥ a ≤ α) ∧ (x ⬝ᵥ (-a) ≤ -α) := by
-  constructor
-  · intro h
-    refine ⟨le_of_eq h, ?_⟩
-    have hneg : x ⬝ᵥ (-a) = -α := by
-      simp [dotProduct_neg, h]
-    exact le_of_eq hneg
-  · intro h
-    have hle : x ⬝ᵥ a ≤ α := h.1
-    have hneg : x ⬝ᵥ (-a) ≤ -α := h.2
-    have hneg' : -(x ⬝ᵥ a) ≤ -α := by
-      simpa [dotProduct_neg] using hneg
-    have hge : α ≤ x ⬝ᵥ a := (neg_le_neg_iff).1 hneg'
-    exact le_antisymm hle hge
+/-- The empty set in real coordinate space is polyhedral. -/
+theorem isPolyhedralConvexSet_empty {n : ℕ} :
+    IsPolyhedralConvexSet n (∅ : Set (Fin n → ℝ)) := by
+  refine (isPolyhedralConvexSet_iff_exists_finite_halfspaces n _).2
+    ⟨1, fun _ => 0, fun _ => -1, ?_⟩
+  ext x
+  simp
 
 /-- rewrite the mixed system as a finite intersection of half-spaces. -/
 private lemma mixedSystem_eq_iInter_halfspaces

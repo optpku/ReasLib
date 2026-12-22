@@ -895,13 +895,6 @@ theorem CellStructure.OuterEdgesFormCycle.outerIncidenceAtMostTwoEverywhere
 
 namespace CellStructure.SubdivData
 
-/-- Every abstract walk admits the orientation-aware edge substitution prescribed by a
-subdivision. -/
-theorem exists_substWalk_of_isWalk {S : CellStructure γ} (d : S.SubdivData)
-    {u v : γ} {W : List γ} (hW : S.skel.IsWalk u W v) :
-  ∃ W', d.SubstWalk u W W' :=
-  _root_.Schoenflies.CellStructure.SubdivData.exists_substWalk d hW
-
 /-- If the subdivided edge occurs in the input, both replacement edges occur in the output. -/
 theorem SubstWalk.newEdges_mem_output_of_mem_input {S : CellStructure γ}
     {d : S.SubdivData} {u : γ} {W W' : List γ}
@@ -950,7 +943,7 @@ theorem outerEdgesFormCycle {S : CellStructure γ} (d : S.SubdivData)
     have hclosedOuter : S.outerGraph.IsWalk v (e :: D) v :=
       .cons hc.isLink.symm hc.isPath.isWalk
     have hclosed : S.skel.IsWalk v (e :: D) v := hclosedOuter.mono S.outerGraph_le
-    obtain ⟨W', hsub⟩ := d.exists_substWalk_of_isWalk hclosed
+    obtain ⟨W', hsub⟩ := d.exists_substWalk hclosed
     obtain ⟨e', u', D', hW', hc'⟩ :=
       SubstWalk.exists_isCycleThrough hsub hclosed (hc.mono S.outerGraph_le)
     have houtput : ∀ f ∈ W', f ∈ E(d.outer) := by
@@ -1748,7 +1741,7 @@ noncomputable def targetCommonSubdivisionData [Infinite γ]
     rw [Graph.traceGraph_vertexSet] at hx
     exact hx.2
   let w := Classical.choice (GeneratedPair.exists_subdivideTargetSetData P
-    (Graph.finite_vertexSet K) hvertices)
+    (Graph.Finite.finite_vertexSet (G := K)) hvertices)
   exact {
     graph := K
     pair := w.pair

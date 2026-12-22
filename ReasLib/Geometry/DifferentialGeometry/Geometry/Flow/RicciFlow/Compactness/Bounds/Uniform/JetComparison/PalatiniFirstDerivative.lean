@@ -14,7 +14,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Integral.Connection
@@ -125,7 +124,6 @@ def palatiniOneC (Λ : ℝ) : ℝ :=
   2 * (3 / 2 * Λ ^ 5 * Λ + 9 / 2 * Λ ^ 6 * Λ * Λ + 3 * Λ ^ 7 * Λ ^ 3) +
     4 * (3 / 2 * Λ ^ 3 * Λ) * (3 / 2 * Λ ^ 4 * (Λ + Λ * Λ ^ 2))
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma palatini_aux_p
@@ -204,25 +202,6 @@ private lemma palatini_P1
     L P ≤ C₁ * L D * L X * L (AYZs x) := by
   rw [hL P, hL D, hL X, hL (AYZs x)]
   simpa [hP, hD, hX] using h
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma palatini_R1
-    (gBase g₀ : SmoothRiemannianMetric I M) {x : M}
-    (L : TangentSpace I x → ℝ) (D Y : TangentSpace I x)
-    (Ds Ys AXZs : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (R : TangentSpace I x) (C₁ : ℝ)
-    (hL : ∀ v, L v = Real.sqrt (gBase.inner x v v))
-    (hR : R = covDerivConnectionDifference (I := I) gBase g₀ Ds Ys AXZs x)
-    (hD : Ds x = D) (hY : Ys x = Y)
-    (h : Real.sqrt (gBase.inner x (covDerivConnectionDifference (I := I) gBase g₀ Ds Ys AXZs x)
-          (covDerivConnectionDifference (I := I) gBase g₀ Ds Ys AXZs x)) ≤
-        C₁ * Real.sqrt (gBase.inner x (Ds x) (Ds x)) *
-          Real.sqrt (gBase.inner x (Ys x) (Ys x)) *
-          Real.sqrt (gBase.inner x (AXZs x) (AXZs x))) :
-    L R ≤ C₁ * L D * L Y * L (AXZs x) := by
-  rw [hL R, hL D, hL Y, hL (AXZs x)]
-  simpa [hR, hD, hY] using h
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -464,7 +443,7 @@ theorem uniformPalatini1_le
     have h := hC₁ x (Ds x) (Ys x) (AXZs x)
     rw [← heq] at h
     have hR1 : L R ≤ C₁ * L D * L Y * L (AXZs x) :=
-      palatini_R1 gBase g₀ L D Y Ds Ys AXZs R C₁
+      palatini_P1 gBase g₀ L D Y Ds Ys AXZs R C₁
         (fun _ => rfl) rfl (by simp [Ds]) (by simp [Ys]) h
     exact palatini_aux_r C₀ C₁ (L R) (L (AXZs x)) (L D) (L Y) (L X) (L Z)
       hC₁0 (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) hR1 hAXZ

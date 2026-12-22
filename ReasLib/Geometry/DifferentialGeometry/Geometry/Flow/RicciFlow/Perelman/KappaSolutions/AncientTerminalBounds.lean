@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ancient.Curvature.ScalarNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 
 set_option autoImplicit false
@@ -69,24 +70,6 @@ theorem ancientTimeInterval_slab_not_regular_of_carrier
   exact terminalTime_not_mem_regular D hcarrier (hslab ⟨by linarith, le_rfl⟩)
 
 omit [I.Boundaryless] in
-theorem ancientKappa_rmNormLeScalar_finrank {kappa : ℝ}
-    (hF : IsAncientKappaSolution kappa F) :
-    PointedFlowRmNormLeScalar (I := I) F ((Module.finrank ℝ E : ℝ) ^ 2) := by
-  intro t ht x
-  have hoperator :
-      metricAlgebraicCurvatureTensorAt (I := I) (F.S.base.metric t) x ∈
-        algebraicCurvatureOperatorNonnegativeCone (I := I) (M := F.M) := by
-    apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
-    intro n c v w
-    have h := hF.nonnegativeCurvatureOperator t ht x n c v w
-    simpa only [algebraicCurvatureOperatorQuadraticEval, metricAlgebraicCurvatureTensorAt,
-      tensor04StandardAt, SolutionFamily.rm04, metricRm04_apply] using h
-  have hbound := DifferentialGeometry.Geometry.Curvature.sqrt_metricRm_normSq_le_finrank_sq_mul_scalar (I := I)
-    (F.S.base.metric t) x hoperator
-  simpa only [PointedFlowData.rmNormSq, SolutionOn.family, SolutionFamily.rm04,
-    metricRm04_apply, SolutionOn.scalar, SolutionFamily.scalar] using hbound
-
-omit [I.Boundaryless] in
 theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) :
     ∃ K : ℝ, ∀ t ∈ D.carrier, ∀ x : F.M,
@@ -94,7 +77,7 @@ theorem ancientKappa_rmNormSqBounded_finrank {kappa : ℝ}
   obtain ⟨C, hC⟩ := hF.globalScalarBound
   refine ⟨((Module.finrank ℝ E : ℝ) ^ 2 * C) ^ 2, ?_⟩
   intro t ht x
-  have hle := ancientKappa_rmNormLeScalar_finrank (I := I) F hF t ht x
+  have hle := hF.rmNorm_le_scalar t ht x
   have hscalar : F.S.scalar t x ≤ C := (hC t ht x).2
   have hsqrt : Real.sqrt (F.rmNormSq (I := I) t x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * C :=

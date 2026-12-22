@@ -131,7 +131,7 @@ theorem perturbation_reflection (r : ℝ) :
     pi2CounterexamplePerturbation r +
       pi2CounterexamplePerturbation (-9 / 10 - r) = 0 := by
   let u : ℝ := Int.fract r
-  have hu0 : 0 ≤ u := by simpa [u] using Int.fract_nonneg r
+  have hu0 : 0 ≤ u := by simp [u]
   have hu1 : u < 1 := by simpa [u] using Int.fract_lt_one r
   have hfirst : pi2CounterexamplePerturbation r = pi2CounterexamplePerturbation u := by
     simpa [u] using perturbation_eq_fract r
@@ -390,11 +390,12 @@ theorem _root_.pi2CounterexampleComponent_symmetry (sigma r : ℝ) :
   have hsource' :
       example_6_23_pi2 (3 / 10) (9 / 10) r +
           example_6_23_pi2 (3 / 10) (9 / 10) (-9 / 10 - r) = 1 := by
-    convert hsource using 1 <;> ring
+    convert hsource using 1
+    ring
   have hperturb' :
       pi2CounterexamplePerturbation r +
           pi2CounterexamplePerturbation (-9 / 10 - r) = 0 := by
-    convert hperturb using 1 <;> ring
+    convert hperturb using 1
   -- Regroup source and perturbation terms, then use their complementary symmetry identities.
   dsimp [pi2CounterexampleComponent]
   calc
@@ -673,7 +674,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num [div_eq_mul_inv] <;> ring
+    norm_num [div_eq_mul_inv]
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedDescendingCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -688,7 +690,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedCentralCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -704,7 +707,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedCentralCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -718,7 +722,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedCentralCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -732,7 +737,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedCentralCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -746,7 +752,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedCentralCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -762,7 +769,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
   · norm_num [componentCellLower, componentCellUpper] at hx
     have hsource := example_6_23_pi2_eq_on_closedRightCell
       (t := (3 : ℝ) / 10) (f := (9 : ℝ) / 10) (u := x)
@@ -776,7 +784,8 @@ theorem component_eq_affineOnCell (sigma : ℝ) :
     simp only [componentCellSlope, componentCellIntercept]
     dsimp [pi2CounterexampleComponent]
     rw [hsource, hperturb]
-    norm_num <;> ring
+    norm_num
+    ring
 
 /-- The signed component has an explicit eight-cell piecewise-linear witness on `[0,1]`. -/
 noncomputable abbrev component_piecewiseOnUnitInterval (sigma : ℝ) :

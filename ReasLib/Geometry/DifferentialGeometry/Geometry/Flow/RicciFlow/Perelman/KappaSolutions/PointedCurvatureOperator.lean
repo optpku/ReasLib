@@ -27,21 +27,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedOperatorLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedOperatorLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedOperatorLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedOperatorLimitT2 : T2Space L.M := L.t2
-local instance pointedOperatorLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-local instance pointedOperatorApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedOperatorApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedOperatorApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedOperatorApproxT2 (k : ℕ) : T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedOperatorApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianSeq.objTopology
 
 theorem pointedCurvatureOperatorQuadraticEval_tendsto_of_canonical_metric_convergence
     (hconv : ∀ K : Set L.M, IsCompact K →

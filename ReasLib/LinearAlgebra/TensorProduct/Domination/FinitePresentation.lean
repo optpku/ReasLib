@@ -215,9 +215,9 @@ theorem exists_later_stage_rTensor_eq_zero
     { diag := P.diag ⋙ E
       ι := (E.mapCocone P.cocone).ι
       isColimit := isColimitOfPreserves E P.isColimit }
-  letI : Module RU L := (E.obj (ModuleCat.of.{max u v} R L)).isModule
-  letI : Module RU Q := (E.obj (ModuleCat.of.{max u v} R Q)).isModule
-  letI : Module RU (P.diag.obj j) := (PU.diag.obj j).isModule
+  let : Module RU L := (E.obj (ModuleCat.of.{max u v} R L)).isModule
+  let : Module RU Q := (E.obj (ModuleCat.of.{max u v} R Q)).isModule
+  let : Module RU (P.diag.obj j) := (PU.diag.obj j).isModule
   let ej := TensorProduct.baseRingSemilinearEquiv e
     (M := P.diag.obj j) (N := L) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
   let eQ := TensorProduct.baseRingSemilinearEquiv e
@@ -236,7 +236,7 @@ theorem exists_later_stage_rTensor_eq_zero
     exact (hstructure a).trans ((congrArg eQ ha).trans eQ.map_zero)
   obtain ⟨j', t, ht⟩ :=
     exists_later_stage_rTensor_eq_zero_sameUniverse (L := L) PU haU
-  letI : Module RU (P.diag.obj j') := (PU.diag.obj j').isModule
+  let : Module RU (P.diag.obj j') := (PU.diag.obj j').isModule
   let ej' := TensorProduct.baseRingSemilinearEquiv e
     (M := P.diag.obj j') (N := L) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl)
   have htransition (x : P.diag.obj j ⊗[R] L) :
@@ -273,14 +273,14 @@ private theorem dominates_iff_forall_finitePresentation_sameUniverse
     let addB : AddCommMonoid B := inferInstance
     let addC : AddCommMonoid C := inferInstance
     let addQ : AddCommMonoid Q := inferInstance
-    letI : AddCommGroup A := Module.addCommMonoidToAddCommGroup S (M := A)
-    letI : AddCommGroup B := Module.addCommMonoidToAddCommGroup S (M := B)
-    letI : AddCommGroup C := Module.addCommMonoidToAddCommGroup S (M := C)
-    letI : AddCommGroup Q := Module.addCommMonoidToAddCommGroup S (M := Q)
-    letI : AddCommMonoid A := addA
-    letI : AddCommMonoid B := addB
-    letI : AddCommMonoid C := addC
-    letI : AddCommMonoid Q := addQ
+    let : AddCommGroup A := Module.addCommMonoidToAddCommGroup S (M := A)
+    let : AddCommGroup B := Module.addCommMonoidToAddCommGroup S (M := B)
+    let : AddCommGroup C := Module.addCommMonoidToAddCommGroup S (M := C)
+    let : AddCommGroup Q := Module.addCommMonoidToAddCommGroup S (M := Q)
+    let : AddCommMonoid A := addA
+    let : AddCommMonoid B := addB
+    let : AddCommMonoid C := addC
+    let : AddCommMonoid Q := addQ
     obtain ⟨J, _, _, P, hP⟩ :=
       finitePresentation_stage_presentation_sameUniverse (S := S) (Q := Q)
     intro y hy
@@ -322,7 +322,7 @@ private theorem dominates_iff_forall_finitePresentation_sameUniverse
             ((P.diag.map e).hom.lTensor B) ((f.rTensor (P.diag.obj j)) yj) := by
           simpa [yj'] using happ.symm
         _ = 0 := he
-    letI : Module.FinitePresentation S (P.diag.obj j') := hP j'
+    let : Module.FinitePresentation S (P.diag.obj j') := hP j'
     have hgyj' : (g.rTensor (P.diag.obj j')) yj' = 0 := by
       have hyj'_mem : yj' ∈ ker (f.rTensor (P.diag.obj j')) := by
         simpa [LinearMap.mem_ker] using hfyj'
@@ -367,7 +367,7 @@ private def overULiftRing
   toFun := f
   map_add' := f.map_add
   map_smul' r a := by
-    simpa [ULift.smul_def] using f.map_smul r.down a
+    simp [ULift.smul_def]
 
 private def uliftMap
     {S : Type u} {A : Type v} {B : Type w}
@@ -419,9 +419,9 @@ theorem Dominates.iff_forall_finitePresentation
           [Module.FinitePresentation RU Q],
           ker (fU.rTensor Q) ≤ ker (gU.rTensor Q) := by
       intro Q _ _ _
-      letI : AddCommGroup Q := Module.addCommMonoidToAddCommGroup RU (M := Q)
-      letI : Module R Q := Module.compHom Q e.toRingHom
-      letI : Module.FinitePresentation R Q :=
+      let : AddCommGroup Q := Module.addCommMonoidToAddCommGroup RU (M := Q)
+      let : Module R Q := Module.compHom Q e.toRingHom
+      let : Module.FinitePresentation R Q :=
         Module.FinitePresentation.compHom_of_ringEquiv e
       let eM := TensorProduct.baseRingSemilinearEquiv e
         (M := M) (N := Q) (fun _ _ => rfl) (fun _ _ => rfl)

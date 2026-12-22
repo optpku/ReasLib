@@ -72,7 +72,6 @@ def dual_based_proximal_gradient_lagrange_dual_objective
     dual_based_proximal_gradient_lagrange_dual_objective f g A y =
       -conjugate_function f (A.dualMap y) - conjugate_function g (-y) := rfl
 
-
 /-- The dual proximal-gradient `F` term evaluates the conjugate of `f` at the dual pullback `A.dualMap y`. -/
 def dual_based_proximal_gradient_dual_F_term
     (f : E → EReal) (A : E →ₗ[ℝ] Y) : Module.Dual ℝ Y → EReal :=
@@ -755,16 +754,6 @@ structure is_dual_based_proximal_gradient_dual_trajectory
   zero_eq : y 0 = y0
   trajectory : is_proximal_gradient_trajectory F G y (fun _ ↦ (L : Set.Ioi (0 : ℝ)))
 
-/-- A dual proximal-gradient trajectory starts from the prescribed initial point `y^0 = y0`. -/
-theorem is_dual_based_proximal_gradient_dual_trajectory_zero
-    {F G : V → EReal} [InnerProductSpace ℝ V] [CompleteSpace V]
-    {A : E →L[ℝ] V} {σ : Set.Ioi (0 : ℝ)}
-    {L : DualBasedProximalGradientDualStepsizeParameter A σ}
-    {y : ℕ → V} {y0 : V}
-    (h : is_dual_based_proximal_gradient_dual_trajectory F G L y y0) :
-    y 0 = y0 :=
-  h.zero_eq
-
 /-- At every iteration, a dual proximal-gradient trajectory lies in the interior of the
 effective domain of `F` and satisfies the constant-parameter proximal-gradient update. -/
 theorem is_dual_based_proximal_gradient_dual_trajectory_step
@@ -938,7 +927,7 @@ lemma gradient_shiftedConjugate
         fderiv ℝ fStarReal (A.adjoint v + b) =
           (InnerProductSpace.toDual ℝ E)
             (∇ (fun x : E ↦ (((conjugate_function_primal f) x).toReal)) (A.adjoint v + b)) := by
-      simpa [fStarReal] using hFDerivAt.fderiv
+      simp [fStarReal]
     ext y
     calc
       ((fderiv ℝ fStarReal (A.adjoint v + b)).comp AadjMap) y
@@ -1152,15 +1141,6 @@ variable {E : Type u} {V : Type v}
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- The gradient of the shifted adjoint pullback of a proper lower-semicontinuous function
-that is strongly convex on its effective domain is the linear image of its conjugate gradient
-at the shifted point. -/
-alias shiftedGradientConjugatePullback_eq := DualProximalGradient.gradient_shiftedConjugate
-
-/-- For a proper convex function `g` and positive `L`, the proximal set of
-`z ↦ (1 / L) * g∗(-z)` is the negated image of the scaled-conjugate proximal set at `-w`. -/
-alias proxNegatedConjugate_eq_negImageScaledConjugateProx := DualProximalGradient.prox_negConjugate
-
 /-- For a proper lower-semicontinuous convex function `g` and positive `L`, membership in the
 negated reciprocal-scaled conjugate proximal set is equivalent to membership in the primal
 `y`-step at `x` and `v`. -/
@@ -1199,11 +1179,6 @@ theorem DualProximalGradient.mem_primalYStep_iff
   rw [mem_dual_proximal_gradient_primal_y_step_iff]
   exact DualProximalGradient.mem_shiftedDualStep_iff
     σ f g A b hf_proper hf_closed hf_strong hg_proper hg_closed hg_convex y v L
-
-/-- The shifted dual proximal-gradient update belongs to the named primal `y`-step exactly
-when it uses the conjugate-gradient primal point, for proper closed functions with strongly
-convex `f`, convex `g`, and positive stepsize parameter `L`. -/
-alias dual_based_proximal_gradient_dual_step_iff_mem_dual_proximal_gradient_primal_y_step := DualProximalGradient.mem_primalYStep_iff
 
 /-- The admissible primal points in step (a) of the dual proximal-gradient method: `x` belongs to
 this set exactly when it maximizes the affine-minus-`f` objective

@@ -19,10 +19,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private bounds_of_action_eq_cost absolutelyContinuous_truncate from
+open private absolutelyContinuous_truncate from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open private mem_regularizedStage_Ioo from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private mem_Ioo_of_mem_stageDomain from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -42,7 +40,7 @@ private theorem historyLAction_eq_sum_chain
     H.historyLAction hκl T v p Zv = ∑ k ∈ Finset.range ch.n,
       lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1)) := by
   obtain ⟨hac, hmin, hfin⟩ := historyLCurve_minimizer hw Z₀ hZmin
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := Internal.bounds_of_regularizedCost_eq hle hmin hfin
   have hminv : Zv.1 ∈ H.historyMinDomain hκl T B₀ v p := by
     rw [hZv]; exact mem_historyMinDomain_of_le hfloor hκl hv hvw hvd hZmin
   have e1 := regularizedExtendedAction_historyLCurve_eq_historyLAction hfloor hv Zv hminv
@@ -106,7 +104,7 @@ theorem exists_hasDerivAt_historyReducedJacobianAlong
   have hstage : ch.stage (k + 1) = κ := by rw [hkdef, Nat.sub_add_cancel hn, ch.stage_n]
   have hvpiece : v ∈ Ioo (H.regularizedStageStart T (ch.W k).a (ch.bottom hk).val)
       (H.regularizedStageEnd T (ch.W k).b (ch.bottom hk).val) := by
-    refine mem_regularizedStage_Ioo (ch.W _).nonneg hvW ?_
+    refine Internal.mem_regularizedStage_Ioo (ch.W _).nonneg hvW ?_
     change T - v ^ 2 ∈ Ioo (H.time (ch.stage (k + 1))) (H.stageEndTime (ch.stage (k + 1)))
     rw [hstage]
     exact hvk

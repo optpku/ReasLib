@@ -68,7 +68,7 @@ instance pointedAlgebraicStructure :
         cases x
         rfl))
       (fun f => Under.UnderMorphism.ext rfl))
-  letI : F.IsEquivalence := e.isEquivalence_functor
+  let : F.IsEquivalence := e.isEquivalence_functor
   refine
     { toHasLimitsOfSize := Adjunction.has_limits_of_equivalence F
       toPreservesLimitsOfSize :=
@@ -78,10 +78,10 @@ instance pointedAlgebraicStructure :
       toReflectsIsomorphisms :=
         inferInstanceAs (F ⋙ Under.forget _).ReflectsIsomorphisms }
   · intro J _ _
-    letI : IsConnected J := IsFiltered.isConnected J
+    let : IsConnected J := IsFiltered.isConnected J
     exact Adjunction.hasColimitsOfShape_of_equivalence F
   · intro J _ _
-    letI : IsConnected J := IsFiltered.isConnected J
+    let : IsConnected J := IsFiltered.isConnected J
     exact inferInstanceAs (Limits.PreservesColimitsOfShape J (F ⋙ Under.forget _))
 /- The explicit equivalence with the coslice under the one-point type identifies the forgetful
 functors. The coslice forgetful functor creates limits and connected colimits, and filtered
@@ -153,7 +153,7 @@ instance commRingCatAlgebraicStructure :
 functor to sets is a type of algebraic structures. -/
 instance moduleCatAlgebraicStructure (R : Type u) [Ring R] :
     IsAlgebraicStructure (ModuleCat.{v} R) (forget (ModuleCat.{v} R)) := by
-  letI : Limits.PreservesColimitsOfSize.{v, v}
+  let : Limits.PreservesColimitsOfSize.{v, v}
       (forget₂ (ModuleCat.{v} R) AddCommGrpCat) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{v, u, v, v} (R := R)
   refine { toPreservesFilteredColimitsOfSize := ?_ }
@@ -173,4 +173,3 @@ theorem moduleCatAlgebraicStructureOfCommRing (R : Type u) [CommRing R] :
 `ModuleCat.FilteredColimits`. Show that the forgetful functor preserves both constructions, use
 `LieHom.ext` and an inverse linear map to reflect isomorphisms, then apply
 `IsAlgebraicStructure.mk`. -/
-

@@ -232,15 +232,6 @@ end RicciTrace
 
 section TraceNorm
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
-private theorem onFrame_inv {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis (identityInvMetric (Idx := Idx)) := by
-  intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem normSq_ricciTraceRep (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     normSq0S (I := I) g₁ x 4

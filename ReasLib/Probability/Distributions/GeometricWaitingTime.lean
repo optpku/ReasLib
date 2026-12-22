@@ -136,8 +136,7 @@ theorem rowFirstSuccessWaitingTime_eq_rowSequenceWaitingTime {Ω : Type u}
 success at time `n`. -/
 @[simp] theorem rowSequenceWaitingTime_eq_coe_iff {ω : ℕ → Bool} {n : ℕ} :
     rowSequenceWaitingTime ω = (n : ℕ∞) ↔ ω n = true ∧ ∀ k < n, ω k = false := by
-  simpa [rowSequenceWaitingTime, rowProcess] using
-    (rowFirstSuccessWaitingTime_eq_coe_iff (X := fun _ n ω ↦ ω n) (m := 0) (ω := ω) (n := n))
+  simp [rowSequenceWaitingTime]
 
 /-- The event that the first `n` entries in a Bernoulli sequence are all
 `false`. -/
@@ -332,8 +331,7 @@ theorem bernoulliSequenceMeasure_rowSequenceWaitingTime_top {p : NNReal} (hp_pos
   have hfinite :
       ∃ n, (bernoulliSequenceMeasure p hp_lt_one) (rowFailurePrefixEvent n) ≠ ⊤ := by
     refine ⟨0, ?_⟩
-    simpa [rowFailurePrefixEvent] using
-      (show (bernoulliSequenceMeasure p hp_lt_one) Set.univ ≠ ⊤ by simp)
+    simp [rowFailurePrefixEvent]
   have hlt : (1 - p : NNReal) < 1 := by
     have hlt_real : (((1 - p : NNReal) : ℝ) < 1) := by
       rw [NNReal.coe_sub hp_lt_one.le]

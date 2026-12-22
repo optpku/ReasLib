@@ -69,7 +69,7 @@ theorem iUnion {ι : Type*} [Finite ι] {E : ι → Set X}
   have h : ∀ s : Set ι, s.Finite → IsFiniteUnionOfLocallyClosed (⋃ i ∈ s, E i) := by
     intro s hs
     induction s, hs using Set.Finite.induction_on with
-    | empty => simpa using (empty (X := X))
+    | empty => simp
     | @insert i s hi hs ih =>
       simpa only [Set.biUnion_insert] using (hE i).union ih
   simpa only [Set.biUnion_univ] using h Set.univ finite_univ
@@ -85,7 +85,7 @@ closed subsets. -/
 theorem biUnion {ι : Type*} {E : ι → Set X} {s : Set ι} (hs : s.Finite)
     (hE : ∀ i ∈ s, IsFiniteUnionOfLocallyClosed (E i)) :
     IsFiniteUnionOfLocallyClosed (⋃ i ∈ s, E i) := by
-  haveI := hs.to_subtype
+  have := hs.to_subtype
   simpa only [Set.iUnion_subtype] using iUnion (fun i : s => hE i i.property)
 
 /-- A union over a finite subset of locally closed subsets is a finite union of locally closed
@@ -117,7 +117,7 @@ while the core predicate itself remains free of noncanonical `Fintype` choices. 
 theorem exists_eq_iUnion {E : Set X} (hE : IsFiniteUnionOfLocallyClosed E) :
     ∃ n : ℕ, ∃ S : Fin n → Set X, (∀ i, IsLocallyClosed (S i)) ∧ E = ⋃ i, S i := by
   rcases hE with ⟨S, hS, hS', rfl⟩
-  haveI := hS.to_subtype
+  have := hS.to_subtype
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin S
   refine ⟨n, fun i => (e.symm i).val, fun i => hS' _ (e.symm i).property, ?_⟩
   rw [Set.sUnion_eq_iUnion]
@@ -139,7 +139,7 @@ theorem iInter {ι : Type*} [Finite ι] {E : ι → Set X}
   have h : ∀ s : Set ι, s.Finite → IsFiniteUnionOfLocallyClosed (⋂ i ∈ s, E i) := by
     intro s hs
     induction s, hs using Set.Finite.induction_on with
-    | empty => simpa using (univ (X := X))
+    | empty => simp
     | @insert i s hi hs ih =>
       simpa only [Set.biInter_insert] using (hE i).inter ih
   simpa only [Set.biInter_univ] using h Set.univ finite_univ
@@ -149,7 +149,7 @@ closed subsets. -/
 theorem biInter {ι : Type*} {E : ι → Set X} {s : Set ι} (hs : s.Finite)
     (hE : ∀ i ∈ s, IsFiniteUnionOfLocallyClosed (E i)) :
     IsFiniteUnionOfLocallyClosed (⋂ i ∈ s, E i) := by
-  haveI := hs.to_subtype
+  have := hs.to_subtype
   simpa only [Set.iInter_subtype] using iInter (fun i : s => hE i i.property)
 
 /-- The intersection of a finite family of finite unions of locally closed subsets is again a

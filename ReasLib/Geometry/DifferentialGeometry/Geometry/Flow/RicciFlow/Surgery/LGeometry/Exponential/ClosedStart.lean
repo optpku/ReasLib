@@ -22,13 +22,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
-open private mem_regularizedStage_Ioo mem_regularizedStage_Icc LWindow.mem_range_of_mem_Icc
-  eq_of_mem_Ioo_of_mem_Icc contDiffAt_familySeed exists_mem_Ioo_not_mem_range exists_stage_nhds
-  hasPrefixFamily_end IsHistoryLGeodesicPrefix HasPrefixFamily from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private
+  eq_of_mem_Ioo_of_mem_Icc
+  contDiffAt_familySeed
+  exists_mem_Ioo_not_mem_range
+  exists_stage_nhds
+  hasPrefixFamily_end
+  IsHistoryLGeodesicPrefix
+  HasPrefixFamily from
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private lt_stageEndTime_of_mem_stageDomain from
 ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
-open private exists_mem_stageDomain le_of_mem_stageDomain from
+open private exists_mem_stageDomain from
 ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 
 universe u
@@ -67,7 +72,8 @@ private theorem regularizedStageEnd_le_self {T v : ℝ} (hv : 0 ≤ v) (j : Fin 
         Real.sqrt_le_sqrt (by linarith [le_max_left (T - v ^ 2) (H.time j)])
     _ = v := Real.sqrt_sq hv
 
-private theorem stageRegularizedLagrangian_congr_nhds (j : Fin (H.eventCount + 1)) (T : ℝ)
+protected theorem Internal.stageRegularizedLagrangian_congr_of_eventuallyEq
+    (j : Fin (H.eventCount + 1)) (T : ℝ)
     {α β : ℝ → (H.stage j).Carrier} {r : ℝ} (h : α =ᶠ[𝓝 r] β) :
     H.stageRegularizedLagrangian j T α r = H.stageRegularizedLagrangian j T β r := by
   have hvel : lVelocity (I := ThreeModel) α r = lVelocity (I := ThreeModel) β r := by
@@ -236,16 +242,16 @@ private theorem pieceAction_local_of_window {lo hi : Fin (H.eventCount + 1)} (hl
     (fun r hr => W.mem_carrier (Ioo_subset_Icc_self (hKW hr.1))) (fun Z hZ r hr => ?_) hr hsub
   have ht := (mem_Ioo_of_mem_regularizedStage_Ioo (H := H) hr.2).1
   have hjW : lo ≤ j.val ∧ j.val ≤ hi :=
-    LWindow.mem_range_of_mem_Icc W (hKW hr.1) ⟨ht.1.le, ht.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc W (hKW hr.1) ⟨ht.1.le, ht.2.le⟩
   have hrW : r ∈ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val) :=
-    mem_regularizedStage_Ioo W.nonneg (hKW hr.1) ht
+    Internal.mem_regularizedStage_Ioo W.nonneg (hKW hr.1) ht
   have hO : IsOpen (K ∩ Ioo (H.regularizedStageStart T W.a j.val)
       (H.regularizedStageEnd T W.b j.val)) := hK.inter isOpen_Ioo
   have hev : H.historyLCurve hle T v p ⟨Z, hVdom Z hZ⟩ j =ᶠ[𝓝 r]
       W.f ⟨j.val, hjW⟩ ∘ fun s => β (Z, s) := by
     filter_upwards [hO.mem_nhds ⟨hr.1, hrW⟩] with s hs
     exact hrep Z hZ ⟨j.val, hjW⟩ s hs
-  rw [stageRegularizedLagrangian_congr_nhds j.val T hev]
+  rw [Internal.stageRegularizedLagrangian_congr_of_eventuallyEq j.val T hev]
   exact H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j.val W.S (W.f ⟨j.val, hjW⟩)
     (W.localDiffeomorph _) T (hgeo Z hZ r hr.1).2.1 (W.metric ⟨j.val, hjW⟩ r hrW)
 
@@ -332,7 +338,7 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hc₁a : W₀.a < c₁ := by rw [ha₀]; exact hc₁.1
   have hk₀ : lo₀ ≤ k₀ ∧ k₀ ≤ last :=
-    LWindow.mem_range_of_mem_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
   have hdown : T - c₁ ^ 2 ∈ H.stageDomain k₀ := H.mem_stageDomain_of_mem_Ioo hkc
   have hfk₀ : first ≤ k₀ := first_le_of_mem_stageDomain hc₁.1.le hc₁v.le hlower hdown
   let e := (W₀.localDiffeomorph ⟨last, W₀.le, le_rfl⟩).mfderivToContinuousLinearEquiv
@@ -401,7 +407,7 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
     have h2 : r ^ 2 < c₁ ^ 2 := pow_lt_pow_left₀ hrc hr0.le two_ne_zero
     linarith [hkc.1, ht.2]
   have hrB : r ∈ Ioo (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T c₁ j.val) :=
-    mem_regularizedStage_Ioo le_rfl ⟨hr0, hrc⟩ ht
+    Internal.mem_regularizedStage_Ioo le_rfl ⟨hr0, hrc⟩ ht
   set Zd' : H.historyLExpDomain hle T v p := ⟨Z, hVdom Z hZ⟩
   have hαZ := (isHistoryLGeodesicOn_historyLCurve Zd').truncate hfk₀ hk₀.2 hc₁.1 hc₁v.le hdown
   have hinitZ := (hasHistoryLInitialVector_historyLCurve Zd').truncate hc₁.1 hfk₀ hdown
@@ -412,8 +418,8 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
     filter_upwards [isOpen_Ioo.mem_nhds hrB] with s hs
     exact (heq (Ioo_subset_Icc_self hs)).symm
   have hrW : r ∈ Ioo (H.regularizedStageStart T W₀.a j.val) (H.regularizedStageEnd T W₀.b j.val) :=
-    mem_regularizedStage_Ioo W₀.nonneg ⟨by rw [ha₀]; exact hr0, hrc.trans hc₁b⟩ ht
-  rw [stageRegularizedLagrangian_congr_nhds j.val T hev]
+    Internal.mem_regularizedStage_Ioo W₀.nonneg ⟨by rw [ha₀]; exact hr0, hrc.trans hc₁b⟩ ht
+  rw [Internal.stageRegularizedLagrangian_congr_of_eventuallyEq j.val T hev]
   exact H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j.val W₀.S
     (W₀.f ⟨j.val, hk₀.1.trans hk₀j, j.property.2⟩) (W₀.localDiffeomorph _) T
     ((hcurveZ Z hZ).2.2 r hr.1.1).2.1 (W₀.metric ⟨j.val, hk₀.1.trans hk₀j, j.property.2⟩ r hrW)
@@ -465,7 +471,7 @@ private theorem actionGoodNear_end_of_mem_historyLExpOpenDomain (hv : 0 < v) {Z�
   change jv = first at hjk
   subst hjk
   have hrW : r ∈ Ioo (H.regularizedStageStart T Wv.a jv) (H.regularizedStageEnd T Wv.b jv) :=
-    mem_regularizedStage_Ioo Wv.nonneg (hηW hr.1) ht
+    Internal.mem_regularizedStage_Ioo Wv.nonneg (hηW hr.1) ht
   set Zd' : H.historyLExpDomain hle T v p := ⟨Z, hVdom Z hZ⟩
   have hev : H.historyLCurve hle T v p Zd' ⟨jv, hj1, hj2⟩ =ᶠ[𝓝 r]
       Wv.f ⟨jv, hk⟩ ∘ fun s => β (Z, s) := by
@@ -475,7 +481,7 @@ private theorem actionGoodNear_end_of_mem_historyLExpOpenDomain (hv : 0 < v) {Z�
     rw [eqOn_historyLCurve hv Zd' (hmem Z hZ).1 (hmem Z hZ).2 ⟨jv, hj1, hj2⟩
       (Ioo_subset_Icc_self hs.2)]
     exact hAβ Z hZ s ⟨hs.1.1, hs.1.2.le⟩
-  rw [stageRegularizedLagrangian_congr_nhds jv T hev]
+  rw [Internal.stageRegularizedLagrangian_congr_of_eventuallyEq jv T hev]
   exact H.stageRegularizedLagrangian_comp_eq_of_localPullMetric jv Wv.S (Wv.f ⟨jv, hk⟩)
     (Wv.localDiffeomorph _) T (hgeo Z hZ r hr.1).2.1 (Wv.metric ⟨jv, hk⟩ r hrW)
 
@@ -531,11 +537,11 @@ private theorem isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heq⟩ :=
     hα.2.2.1 s ⟨hs₁.trans hs.1, hs.2.trans_le hs₂v⟩
   have ht := hin s hs
-  have hj : lo ≤ first ∧ first ≤ hi := LWindow.mem_range_of_mem_Icc W hsW ⟨ht.1.le, ht.2.le⟩
+  have hj : lo ≤ first ∧ first ≤ hi := LWindow.Internal.mem_range_of_mem_Icc W hsW ⟨ht.1.le, ht.2.le⟩
   set O : Set ℝ := Ioo s₁ s₂ ∩
     Ioo (H.regularizedStageStart T W.a first) (H.regularizedStageEnd T W.b first)
   have hO : IsOpen O := isOpen_Ioo.inter isOpen_Ioo
-  have hsO : s ∈ O := ⟨hs, mem_regularizedStage_Ioo W.nonneg hsW ht⟩
+  have hsO : s ∈ O := ⟨hs, Internal.mem_regularizedStage_Ioo W.nonneg hsW ht⟩
   have hOW : O ⊆ Ioo W.a W.b := fun r hr => by
     have h := (mem_Ioo_of_mem_regularizedStage_Ioo (H := H) hr.2).2
     have hr0 : 0 < r := (Real.sqrt_nonneg _).trans_lt hr.2.1
@@ -574,9 +580,9 @@ private theorem hasHistoryLInitialVector_of_eq_of_le {c : ℝ}
   have hH : T - b' ^ 2 ≤ H.horizon :=
     hbT.trans ((H.le_stageEndTime_of_mem_stageDomain hT).trans (H.stageEndTime_le_horizon _))
   obtain ⟨lo', hlo'⟩ := exists_mem_stageDomain (H := H) h0 hH
-  have h1 : lo ≤ lo' := le_of_mem_stageDomain W.lower hlo' hlowb
-  have h2 : first ≤ lo' := le_of_mem_stageDomain hcdom hlo' hbv
-  have h3 : lo' ≤ last := le_of_mem_stageDomain hlo' hT hbT
+  have h1 : lo ≤ lo' := Internal.le_of_mem_stageDomain W.lower hlo' hlowb
+  have h2 : first ≤ lo' := Internal.le_of_mem_stageDomain hcdom hlo' hbv
+  have h3 : lo' ≤ last := Internal.le_of_mem_stageDomain hlo' hT hbT
   refine ⟨lo', h2, W.restrict h1 le_rfl h3 le_rfl hab hb'b W.upper hlo', x, Zx, ha, hx, hZ,
     ?_, fun j r hr => ?_⟩
   · obtain ⟨γ, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hb
@@ -627,7 +633,7 @@ private theorem exists_stage_window_lift {k : Fin (H.eventCount + 1)} {D : RealT
   rw [hrange] at hinv
   refine hcomp.of_comp_localPullMetric (W.localDiffeomorph _) (fun s hs => ?_)
     (fun s hs _ => W.regular s (Ioo_subset_Icc_self hs)) (fun s hs => ?_) (fun s hs => ?_)
-  · rw [W.metric ⟨k, le_rfl, le_rfl⟩ s (mem_regularizedStage_Ioo W.nonneg hs (hin s hs)),
+  · rw [W.metric ⟨k, le_rfl, le_rfl⟩ s (Internal.mem_regularizedStage_Ioo W.nonneg hs (hin s hs)),
       hSm _ (hin s hs)]
   · filter_upwards [isOpen_Ioo.mem_nhds hs] with r hr
     exact (hinv.continuousAt (isOpen_univ.mem_nhds (mem_univ _))).comp (hδ' r hr).2.1.continuousAt
@@ -658,7 +664,7 @@ private theorem actionGoodNear_of_window_of_le {c : ℝ} (hc : 0 < c) (hcv : c �
   have ht := W.mem_Icc_of_mem_piece j' (Ioo_subset_Icc_self hr.2)
   have hr0 : 0 ≤ r := W.nonneg.trans (hKW hr.1.1).1.le
   have hrc : r ∈ Icc (H.regularizedStageStart T 0 j'.val) (H.regularizedStageEnd T c j'.val) :=
-    mem_regularizedStage_Icc le_rfl ⟨hr0, hr.1.2.le⟩ ht
+    Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr.1.2.le⟩ ht
   set Zd : H.historyLExpDomain hle T v p := ⟨Z, hVdom Z hZ⟩
   have htr := eqOn_historyLCurve hc ⟨Z, hVdomc Z hZ⟩
     ((isHistoryLGeodesicOn_historyLCurve Zd).truncate le_rfl hle hc hcv hcdom)
@@ -759,7 +765,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   have hinitc := hinit₀.truncate hcpos le_rfl hcdom
   obtain ⟨lo, hi, hlo, hhi, Wc, hcW, -, γc, hγc, heqc⟩ := hα₀.2.2.1 c ⟨hcpos, hcv⟩
   have hjc : lo ≤ first ∧ first ≤ hi :=
-    LWindow.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
   set a' : ℝ := max Wc.a c₀
   set b' : ℝ := min Wc.b ((c + v) / 2)
   have ha'c : a' < c := max_lt hcW.1 hc₀c
@@ -774,19 +780,19 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
       fun r hr => hγc r ⟨(le_max_left _ _).trans_lt hr.1, hr.2.trans_le (min_le_left _ _)⟩,
       fun r hr => ?_⟩
     have ht := hin r ⟨hs₁c₀.trans_le ((le_max_right _ _).trans hr.1.le), hr.2.trans_lt hcv⟩
-    exact heqc ⟨first, hjc⟩ (mem_regularizedStage_Icc Wc.nonneg
+    exact heqc ⟨first, hjc⟩ (Internal.mem_regularizedStage_Icc Wc.nonneg
       ⟨(le_max_left _ _).trans hr.1.le, hr.2.trans hcW.2.le⟩ ⟨ht.1.le, ht.2.le⟩)
   obtain ⟨V₁, hV₁, hZ₀V₁, -, hV₁dom, lo₁, hi₁, hlo₁, hhi₁, W₂, K₁, hK₁, hc₀K₁, hK₁W, β₁, hβ₁,
     hgeo₁, hrep₁⟩ := exists_contMDiffOn_window_family_historyLCurve hcpos hZ₀c ⟨hc₀pos, hc₀c⟩
   have ht₀ := hin c₀ ⟨hs₁c₀, hc₀c.trans hcv⟩
   have hj₁ : lo₁ ≤ first ∧ first ≤ hi₁ :=
-    LWindow.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
   let F₁ : ThreeSpace × ℝ → (H.stage first).Carrier := fun q => W₂.f ⟨first, hj₁⟩ (β₁ q)
   set O₁ : Set ℝ := K₁ ∩ Ioo (H.regularizedStageStart T W₂.a first)
     (H.regularizedStageEnd T W₂.b first) ∩ Ioo (max s₁ (v - ε)) c
   have hO₁ : IsOpen O₁ := (hK₁.inter isOpen_Ioo).inter isOpen_Ioo
   have hc₀O₁ : c₀ ∈ O₁ :=
-    ⟨⟨hc₀K₁, mem_regularizedStage_Ioo W₂.nonneg (hK₁W hc₀K₁) ht₀⟩, hms, hc₀c⟩
+    ⟨⟨hc₀K₁, Internal.mem_regularizedStage_Ioo W₂.nonneg (hK₁W hc₀K₁) ht₀⟩, hms, hc₀c⟩
   obtain ⟨δ₁, hδ₁, hball₁⟩ := Metric.isOpen_iff.1 hO₁ c₀ hc₀O₁
   set J₁ : Set ℝ := Ioo (c₀ - δ₁) (c₀ + δ₁)
   have hJ₁ : J₁ ⊆ O₁ := fun r hr => hball₁ (by
@@ -828,7 +834,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
     intro r hr
     have ht := hin r (hJ₁in r hr)
     have hrc : r ∈ Icc (H.regularizedStageStart T 0 first) (H.regularizedStageEnd T c first) :=
-      mem_regularizedStage_Icc le_rfl ⟨(hs₁pos.trans (hJ₁in r hr).1).le, (hJ₁ hr).2.2.le⟩
+      Internal.mem_regularizedStage_Icc le_rfl ⟨(hs₁pos.trans (hJ₁in r hr).1).le, (hJ₁ hr).2.2.le⟩
         ⟨ht.1.le, ht.2.le⟩
     rw [← hF₁rep Z₀ hZ₀V₁ r hr]
     exact eqOn_historyLCurve hcpos _ hαc hinitc fZ hrc
@@ -984,7 +990,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
       have h2 : r ^ 2 ≤ v ^ 2 := pow_le_pow_left₀ hr0 hr.2 2
       constructor <;> linarith
     rw [eqOn_historyLCurve hv ⟨Z, hV₂dom Z hZ⟩ (hmem Z hZ).1 (hmem Z hZ).2 fZ
-      (mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
+      (Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ht)]
     exact hAfirst Z hZ r hr
   have hΨsm' : ContDiffOn ℝ ∞ (fun q : ThreeSpace × ℝ => Ψ ((c₀, σ q.1), q.2))
       (V₂ ×ˢ Ioo (v - ε) (v + ε)) :=
@@ -1053,7 +1059,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
         filter_upwards [isOpen_Ioo.mem_nhds
           (⟨hr.1.1, hrv⟩ : r ∈ Ioo (max s₁ (v - ε)) v)] with r' hr'
         exact hhist Z hZ.2 r' ⟨hr'.1, hr'.2.le⟩
-      rw [stageRegularizedLagrangian_congr_nhds first T hev]
+      rw [Internal.stageRegularizedLagrangian_congr_of_eventuallyEq first T hev]
       simp only [stageRegularizedLagrangian, lRegularizedLagrangian, SolutionOn.scalar,
         SolutionFamily.scalar, hSm _ hrin]
   have hgoodMid : ∀ s₀ ∈ Ioo 0 c, H.ActionGoodNear hle T v p Z₀ s₀ := by

@@ -203,8 +203,6 @@ theorem linearizedConstraintPairing_eq_inner_gradient
             exact problem.linearizedConstraintPairing_eq_euclideanConstraint xStar d i
     _ = inner ℝ (WithLp.toLp 2 d)
           (gradient (problem.euclideanConstraint i) (WithLp.toLp 2 xStar)) := by
-            simpa using
-              (inner_gradient_right (𝕜 := ℝ) (f := problem.euclideanConstraint i)
-                (x := WithLp.toLp 2 d) (y := WithLp.toLp 2 xStar)).symm
+            simp
 
 end ReasLib.IndexedConstraintProblem

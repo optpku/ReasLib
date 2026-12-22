@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Topology.Covering.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Cross
@@ -331,29 +332,12 @@ theorem solitonModelCoveringDeckQuotientPotential_eq_target
       solitonModelCoveringDeckQuotientHomeomorph_apply,
       solitonModelCovering_potential hπ]
 
-private noncomputable def identityTrivialization :
-    Trivialization Unit (id : M → M) :=
-  { toOpenPartialHomeomorph := (Homeomorph.prodUnique M Unit).symm.toOpenPartialHomeomorph
-    baseSet := Set.univ
-    open_baseSet := isOpen_univ
-    source_eq := by simp
-    target_eq := by simp
-    proj_toFun := by intro p hp; rfl }
-
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem identity_isCoveringMap :
-    IsCoveringMap (id : M → M) := by
-  refine IsCoveringMap.mk (f := (id : M → M)) (fun _ : M => Unit)
-    (fun _ => identityTrivialization (M := M)) ?_
-  intro x
-  exact Set.mem_univ x
-
 theorem solitonModelCovering_refl
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f) :
     solitonModelCovering (I := I) g f g f (id : M → M) := by
   refine ⟨h, h, (Diffeomorph.refl I M ∞).isLocalDiffeomorph,
-    Function.surjective_id, identity_isCoveringMap, ?_, ?_⟩
+    Function.surjective_id, (Homeomorph.refl M).isCoveringMap, ?_, ?_⟩
   · intro x v w
     rw [mfderiv_id]
     simp

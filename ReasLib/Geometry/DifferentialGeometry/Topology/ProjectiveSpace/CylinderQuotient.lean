@@ -284,6 +284,27 @@ theorem cylinderDiagonalGroupGenerator_smul
       cylinderDiagonalDiffeomorph x :=
   rfl
 
+theorem mem_orbit_cylinderDiagonalGroup_iff
+    {a b : Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real} :
+    a ∈ MulAction.orbit cylinderDiagonalGroup b ↔
+      a = b ∨ a = cylinderDiagonalDiffeomorph b := by
+  constructor
+  · rintro ⟨g, rfl⟩
+    rcases cylinderDiagonalGroup_eq_one_or_generator g with h | h
+    · left
+      change g.1 b = b
+      rw [h]
+      rfl
+    · right
+      change g.1 b = cylinderDiagonalDiffeomorph b
+      rw [h]
+      rfl
+  · rintro (ha | h)
+    · rw [ha]
+      exact MulAction.mem_orbit_self b
+    · rw [h]
+      exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
+
 instance cylinderAntipodalGroupContinuousConstSMul :
     ContinuousConstSMul cylinderAntipodalGroup
       (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) where

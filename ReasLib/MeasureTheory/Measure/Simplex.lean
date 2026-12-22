@@ -11,6 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.MeasureTheory.Function.FiniteCoordinateSum
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -49,7 +50,7 @@ theorem measurableSet_positiveSimplex (m : ℕ) (a : ℝ) :
   have hsum : MeasurableSet {z : Fin m → ℝ | ∑ i, z i ≤ a} := by
     -- Proof comment: the prefix-sum map is measurable, so its closed sublevel sets are
     -- measurable as well.
-    exact (Finset.measurable_sum _ fun i _ ↦ measurable_pi_apply i) measurableSet_Iic
+    exact (MeasureTheory.measurable_fin_sum_apply m) measurableSet_Iic
   -- Proof comment: the simplex sublevel set is the intersection of the nonnegativity region and
   -- the sum sublevel.
   simpa [Set.ofPred_and] using hnonneg.inter hsum
@@ -536,7 +537,7 @@ theorem volumeReal_positiveSimplex_fintype
             ∑ i : ι, E z i = ∑ i : ι, z (e.symm i) := by
                 refine Finset.sum_congr rfl ?_
                 intro i hi
-                simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
+                simp [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
             _ = ∑ j : Fin (Fintype.card ι), z j := by
                 simpa using (e.sum_comp fun i : ι ↦ z (e.symm i)).symm
         simpa [hsum] using hz_sum
@@ -551,7 +552,7 @@ theorem volumeReal_positiveSimplex_fintype
             ∑ i : ι, E z i = ∑ i : ι, z (e.symm i) := by
                 refine Finset.sum_congr rfl ?_
                 intro i hi
-                simpa [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
+                simp [E, e, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply_eq_cast]
             _ = ∑ j : Fin (Fintype.card ι), z j := by
                 simpa using (e.sum_comp fun i : ι ↦ z (e.symm i)).symm
         simpa [hsum] using hz_sum

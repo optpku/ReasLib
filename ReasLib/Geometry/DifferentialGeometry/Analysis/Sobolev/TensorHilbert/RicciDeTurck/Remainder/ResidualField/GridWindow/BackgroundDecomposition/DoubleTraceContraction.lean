@@ -349,11 +349,11 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator
   refine ⟨fun u => diagonalGridGrowthFactor (E := E) u *
       ∑ u₁ ∈ Finset.range (u + 1), C2 u₁ *
         ∑ u₂ ∈ Finset.range (u + 1 - u₁),
-          C4 u₂ * Combinatorics.windowPairCellCount (u₁ + 1) (u₂ + 1),
+          C4 u₂ * Combinatorics.antidiagonalTuplePairCount (u₁ + 1) (u₂ + 1),
     fun u => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) u)
       (Finset.sum_nonneg fun u₁ _ => mul_nonneg (hC2_nn u₁)
         (Finset.sum_nonneg fun u₂ _ => mul_nonneg (hC4_nn u₂)
-          (Combinatorics.windowPairCellCount_nonneg _ _))), ?_⟩
+          (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound u K huK x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
@@ -392,7 +392,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator
     _ ≤ (diagonalGridGrowthFactor (E := E) u *
           ∑ u₁ ∈ Finset.range (u + 1), C2 u₁ *
             ∑ u₂ ∈ Finset.range (u + 1 - u₁),
-              C4 u₂ * Combinatorics.windowPairCellCount (u₁ + 1) (u₂ + 1)) *
+              C4 u₂ * Combinatorics.antidiagonalTuplePairCount (u₁ + 1) (u₂ + 1)) *
           Combinatorics.boundedFactorGridWindow b K (u + 1) := by
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) u)
@@ -407,19 +407,19 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_movingMetricPairTraceOperator
                 (Combinatorics.boundedFactorGridWindow b K (u₁ + 1) *
                   Combinatorics.boundedFactorGridWindow b K (u₂ + 1)) := by ring
           _ ≤ (C2 u₁ * C4 u₂) *
-                (Combinatorics.windowPairCellCount (u₁ + 1) (u₂ + 1) *
+                (Combinatorics.antidiagonalTuplePairCount (u₁ + 1) (u₂ + 1) *
                   Combinatorics.boundedFactorGridWindow b K ((u₁ + 1) + (u₂ + 1) - 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hC2_nn u₁) (hC4_nn u₂))
               exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn K (u₁ + 1) (u₂ + 1)
                 (by omega) (by omega)
           _ ≤ (C2 u₁ * C4 u₂) *
-                (Combinatorics.windowPairCellCount (u₁ + 1) (u₂ + 1) *
+                (Combinatorics.antidiagonalTuplePairCount (u₁ + 1) (u₂ + 1) *
                   Combinatorics.boundedFactorGridWindow b K (u + 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hC2_nn u₁) (hC4_nn u₂))
               refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
               exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = C2 u₁ * (C4 u₂ * Combinatorics.windowPairCellCount (u₁ + 1) (u₂ + 1)) *
+          _ = C2 u₁ * (C4 u₂ * Combinatorics.antidiagonalTuplePairCount (u₁ + 1) (u₂ + 1)) *
                 Combinatorics.boundedFactorGridWindow b K (u + 1) := by ring
 
 end bgrConversion

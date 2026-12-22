@@ -36,34 +36,17 @@ section
 variable {𝕜 : Type*} [Semiring 𝕜]
 variable {E : Type*} [AddCommMonoid E] [Module 𝕜 E]
 
-/-- The inverse-Hessian form of the quasi-Newton equation for an endomorphism `H` and
-secant data `y s` is `H y = s`. -/
+/-- The secant equation maps the displacement to the gradient difference for a Hessian
+approximation. For its inverse, exchange the two vectors. -/
 @[expose] def satisfiesQuasiNewtonEquation (H : E →ₗ[𝕜] E) (y s : E) : Prop :=
   H y = s
 
-/-- The Hessian-approximation form of the quasi-Newton equation for an endomorphism `B`
-and secant data `s y` is `B s = y`. -/
-@[expose] def satisfiesQuasiNewtonEquationHessianForm
-    (B : E →ₗ[𝕜] E) (s y : E) : Prop :=
-  B s = y
-
-/-- A left inverse `B` of `H` converts the inverse-Hessian quasi-Newton equation for `H`
-to the Hessian-form equation for `B`. -/
-theorem QuasiNewton.hessianSecant_of_mul_eq_one
-    {H B : E →ₗ[𝕜] E} (hBH : B * H = 1) {y s : E}
-    (hQN : satisfiesQuasiNewtonEquation H y s) :
-    satisfiesQuasiNewtonEquationHessianForm B s y := by
-  rw [satisfiesQuasiNewtonEquation] at hQN
-  rw [satisfiesQuasiNewtonEquationHessianForm, ← hQN]
-  simpa only [Module.End.mul_apply, Module.End.one_apply] using LinearMap.congr_fun hBH y
-
-/-- A left inverse `H` of `B` converts the Hessian-form quasi-Newton equation for `B`
-to the inverse-Hessian equation for `H`. -/
+/-- A left inverse satisfies the secant equation with the two vectors exchanged. -/
 theorem satisfiesQuasiNewtonEquation_of_mul_eq_one
     {H B : E →ₗ[𝕜] E} (hHB : H * B = 1) {s y : E}
-    (hQN : satisfiesQuasiNewtonEquationHessianForm B s y) :
+    (hQN : satisfiesQuasiNewtonEquation B s y) :
     satisfiesQuasiNewtonEquation H y s := by
-  rw [satisfiesQuasiNewtonEquationHessianForm] at hQN
+  rw [satisfiesQuasiNewtonEquation] at hQN
   rw [satisfiesQuasiNewtonEquation, ← hQN]
   simpa only [Module.End.mul_apply, Module.End.one_apply] using LinearMap.congr_fun hHB s
 
@@ -92,9 +75,9 @@ theorem QuasiNewton.curvature_of_norm_sub_le
 quadratic form value `⟪s, B s⟫_ℝ`, so their positivity conditions are equivalent. -/
 theorem QuasiNewton.curvature_iff_inner_apply_pos
     {B : E →ₗ[ℝ] E} {s y : E}
-    (hQN : satisfiesQuasiNewtonEquationHessianForm B s y) :
+    (hQN : satisfiesQuasiNewtonEquation B s y) :
     satisfiesCurvatureCondition s y ↔ 0 < ⟪s, B s⟫_ℝ := by
-  rw [satisfiesQuasiNewtonEquationHessianForm] at hQN
+  rw [satisfiesQuasiNewtonEquation] at hQN
   rw [satisfiesCurvatureCondition, ← hQN]
 
 end
@@ -103,20 +86,12 @@ section
 
 variable {n : ℕ}
 
-/-- The inverse-Hessian secant equation for `H.toEuclideanLin` is equivalent to the
+/-- The secant equation for `H.toEuclideanLin` is equivalent to the
 matrix-vector equation `H.mulVec y.ofLp = s.ofLp`. -/
 theorem satisfiesQuasiNewtonEquation_toEuclideanLin_iff
     {H : Matrix (Fin n) (Fin n) ℝ} {y s : EuclideanSpace ℝ (Fin n)} :
     satisfiesQuasiNewtonEquation H.toEuclideanLin y s ↔ H.mulVec y.ofLp = s.ofLp := by
   rw [satisfiesQuasiNewtonEquation, Matrix.toEuclideanLin, Matrix.toLpLin_apply]
-  exact (WithLp.ofLp_injective 2).eq_iff.symm
-
-/-- The Hessian-form secant equation for `B.toEuclideanLin` is equivalent to the
-matrix-vector equation `B.mulVec s.ofLp = y.ofLp`. -/
-theorem satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff
-    {B : Matrix (Fin n) (Fin n) ℝ} {s y : EuclideanSpace ℝ (Fin n)} :
-    satisfiesQuasiNewtonEquationHessianForm B.toEuclideanLin s y ↔ B.mulVec s.ofLp = y.ofLp := by
-  rw [satisfiesQuasiNewtonEquationHessianForm, Matrix.toEuclideanLin, Matrix.toLpLin_apply]
   exact (WithLp.ofLp_injective 2).eq_iff.symm
 
 /-- The curvature condition for real Euclidean vectors is strict positivity of their dot product. -/
@@ -130,11 +105,11 @@ theorem satisfiesCurvatureCondition_iff_dotProduct_pos
 equivalent to positivity of the matrix quadratic form `dotProduct s (B.mulVec s)`. -/
 theorem QuasiNewton.curvature_iff_dotProduct_mulVec_pos
     {B : Matrix (Fin n) (Fin n) ℝ} {s y : EuclideanSpace ℝ (Fin n)}
-    (hQN : satisfiesQuasiNewtonEquationHessianForm B.toEuclideanLin s y) :
+    (hQN : satisfiesQuasiNewtonEquation B.toEuclideanLin s y) :
     satisfiesCurvatureCondition s y ↔ 0 < dotProduct s (B.mulVec s) := by
   rw [satisfiesCurvatureCondition_iff_dotProduct_pos]
   have hmul : B.mulVec s.ofLp = y.ofLp :=
-    satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mp hQN
+    satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp hQN
   change 0 < dotProduct s.ofLp y.ofLp ↔ 0 < dotProduct s.ofLp (B.mulVec s.ofLp)
   rw [hmul]
 

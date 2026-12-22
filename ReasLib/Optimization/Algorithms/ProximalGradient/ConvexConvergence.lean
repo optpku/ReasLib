@@ -119,6 +119,7 @@ abbrev SourceConvergenceStepsizeRule
       @uses_proximal_gradient_backtracking_B2_rule E _ _ _ f g
         hproblem.g_proper hproblem.g_lowerSemicontinuousFact hproblem.g_convexFact x L htraj s η
 
+omit [ProperSpace E] in
 /-- Enlarging the smoothness constant preserves `is_l_smooth_on` on the same set. -/
 private lemma isLSmoothOn_mono
     {h : E → ℝ} {S : Set E} {L₁ L₂ : NNReal}
@@ -132,6 +133,7 @@ private lemma isLSmoothOn_mono
   intro x hx y hy
   exact le_trans (hh.2 x hx y hy) (by gcongr)
 
+omit [ProperSpace E] in
 /-- The sum of the two summands in a convex composite smooth problem is lower semicontinuous. -/
 private lemma compositeModelObjectiveLowerSemicontinuous
     {Lf : NNReal}

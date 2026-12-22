@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Optimization.IntegerProgramming.SplitClosure
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import ReasLib.Optimization.LinearProgramming
 public import ReasLib.Analysis.Convex.Polyhedral
 public import Mathlib.Data.Set.Card
@@ -318,16 +319,16 @@ private def cayleySelectorSplit (r : ℕ) [NeZero r] :
 
 /-- The selector split value is the ordinary coordinate sum. -/
 private lemma cayleySelectorSplit_dot (r : ℕ) [NeZero r] (x : Fin r → ℝ) :
-    split_dot (cayleySelectorSplit r).π x = ∑ i : Fin r, x i := by
+    Int.realDotProduct (cayleySelectorSplit r).π x = ∑ i : Fin r, x i := by
   -- Every integral selector coefficient is `1`.
-  simp [split_dot_eq_sum, cayleySelectorSplit, cayleySplitCoeffs]
+  simp [Int.realDotProduct_eq_sum, cayleySelectorSplit, cayleySplitCoeffs]
 
 /-- The lower selector branch is the translated negative simplex. -/
 private lemma cayleySplitPrecursor_lowerBranch {r : ℕ} [NeZero r] :
     split_branch_lower (cayleySplitPrecursor r) (cayleySelectorSplit r).π
         (cayleySelectorSplit r).π0 =
       shiftedHalfAffineEquiv (cayleyAnchor r) ''
-        ((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) := by
+        ((fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r)) := by
   ext y
   constructor
   · intro hy
@@ -350,7 +351,7 @@ private lemma cayleySplitPrecursor_lowerBranch {r : ℕ} [NeZero r] :
         _ = 2 * ((∑ i : Fin r, cayleyAnchor r i) - ∑ i : Fin r, y i) := by
           rw [Finset.sum_sub_distrib]
         _ = 1 := by rw [sum_cayleyAnchor, hsum]; norm_num
-    have hz : z ∈ stdSimplex ℝ (Fin r) := ⟨hz_nonneg, hz_sum⟩
+    have hz : z ∈ standardSimplex ℝ (Fin r) := ⟨hz_nonneg, hz_sum⟩
     -- The precursor inequalities reconstruct the negative simplex coordinatewise.
     refine ⟨-z, ⟨z, hz, rfl⟩, ?_⟩
     ext i
@@ -371,7 +372,7 @@ private lemma cayleySplitPrecursor_lowerBranch {r : ℕ} [NeZero r] :
       refine ⟨by rw [hsum]; norm_num, ?_⟩
       intro i
       constructor
-      · have hzi : z i ≤ 1 := stdSimplex.le_one (⟨z, hz⟩ : stdSimplex ℝ (Fin r)) i
+      · have hzi : z i ≤ 1 := standardSimplex.le_one (⟨z, hz⟩ : standardSimplex ℝ (Fin r)) i
         rw [hsum, shiftedHalfAffineEquiv_apply]
         simp only [Pi.add_apply, Pi.smul_apply, Pi.neg_apply]
         dsimp
@@ -387,7 +388,7 @@ private lemma cayleySplitPrecursor_lowerBranch {r : ℕ} [NeZero r] :
 private lemma cayleySplitPrecursor_upperBranch {r : ℕ} [NeZero r] :
     split_branch_upper (cayleySplitPrecursor r) (cayleySelectorSplit r).π
         (cayleySelectorSplit r).π0 =
-      shiftedHalfAffineEquiv (cayleyAnchor r) '' stdSimplex ℝ (Fin r) := by
+      shiftedHalfAffineEquiv (cayleyAnchor r) '' standardSimplex ℝ (Fin r) := by
   ext y
   constructor
   · intro hy
@@ -410,7 +411,7 @@ private lemma cayleySplitPrecursor_upperBranch {r : ℕ} [NeZero r] :
         _ = 2 * ((∑ i : Fin r, y i) - ∑ i : Fin r, cayleyAnchor r i) := by
           rw [Finset.sum_sub_distrib]
         _ = 1 := by rw [sum_cayleyAnchor, hsum]; norm_num
-    have hz : z ∈ stdSimplex ℝ (Fin r) := ⟨hz_nonneg, hz_sum⟩
+    have hz : z ∈ standardSimplex ℝ (Fin r) := ⟨hz_nonneg, hz_sum⟩
     -- The precursor inequalities reconstruct the positive simplex coordinatewise.
     refine ⟨z, hz, ?_⟩
     ext i
@@ -433,7 +434,7 @@ private lemma cayleySplitPrecursor_upperBranch {r : ℕ} [NeZero r] :
         simp only [Pi.add_apply, Pi.smul_apply]
         dsimp
         linarith
-      · have hzi : z i ≤ 1 := stdSimplex.le_one (⟨z, hz⟩ : stdSimplex ℝ (Fin r)) i
+      · have hzi : z i ≤ 1 := standardSimplex.le_one (⟨z, hz⟩ : standardSimplex ℝ (Fin r)) i
         rw [hsum, shiftedHalfAffineEquiv_apply]
         simp only [Pi.add_apply, Pi.smul_apply]
         dsimp
@@ -455,12 +456,12 @@ private lemma cayleySplitPrecursor_hull {r : ℕ} [NeZero r] :
   calc
     convexHull ℝ
         (shiftedHalfAffineEquiv (cayleyAnchor r) ''
-          (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
-            stdSimplex ℝ (Fin r))) =
+          (((fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r)) ∪
+            standardSimplex ℝ (Fin r))) =
       shiftedHalfAffineEquiv (cayleyAnchor r) ''
         convexHull ℝ
-          (((fun z : Fin r → ℝ ↦ -z) '' stdSimplex ℝ (Fin r)) ∪
-            stdSimplex ℝ (Fin r)) :=
+          (((fun z : Fin r → ℝ ↦ -z) '' standardSimplex ℝ (Fin r)) ∪
+            standardSimplex ℝ (Fin r)) :=
         (AffineMap.image_convexHull
           (shiftedHalfAffineEquiv (cayleyAnchor r)).toAffineMap _).symm
     _ = shiftedHalfAffineEquiv (cayleyAnchor r) '' octahedron r := by

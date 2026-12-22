@@ -54,7 +54,6 @@ lemma pouFinset_for_compactSet
     (chartAtlasPOU I M).locallyFinite.closure
   exact hLF.finite_nonempty_inter_compact hK
 
-@[deprecated_arg hf_cont _hf_cont (since := "2026-12-15")]
 theorem integral_riemannianVolumeMeasure_eq_chartLocal_of_support_in_chart
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (α₀ : M)

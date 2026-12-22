@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Equation.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -42,7 +41,8 @@ private theorem chart_gram_basis (g : SmoothRiemannianMetric I M) (p x : M)
   (chartGramBilin_eq_innerJinv g p x _ _).trans
     (chartGramMatrix_eq_innerJinv g p x i j).symm
 
-private theorem chart_gram_differentiable (g : SmoothRiemannianMetric I M) (p : M)
+protected theorem Internal.chartGramBilin_coordinates_differentiableAt
+    (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ interior (extChartAt I p).target) :
     DifferentiableAt ℝ (fun u => chartGramBilin g p ((extChartAt I p).symm u)) y := by
   classical
@@ -62,13 +62,12 @@ private theorem chart_gram_derivative_basis (g : SmoothRiemannianMetric I M) (p 
   have hscalar : (fun u => chartGramBilin g p ((extChartAt I p).symm u)
       (chartModelBasis E j) (chartModelBasis E k)) = chartGramOnE g p j k :=
     funext (fun u => chart_gram_basis g p ((extChartAt I p).symm u) j k)
-  have heval := (((chart_gram_differentiable g p hy).hasFDerivAt.clm_apply
+  have heval := (((Internal.chartGramBilin_coordinates_differentiableAt g p hy).hasFDerivAt.clm_apply
     (hasFDerivAt_const (𝕜 := ℝ) (chartModelBasis E j) y)).clm_apply
       (hasFDerivAt_const (𝕜 := ℝ) (chartModelBasis E k) y)).fderiv
   rw [hscalar] at heval
   have h := DFunLike.congr_fun heval (chartModelBasis E i)
   simpa [partialDeriv] using h.symm
-
 
 theorem chartChristoffel_lowered_eq (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ interior (extChartAt I p).target)
@@ -78,9 +77,9 @@ theorem chartChristoffel_lowered_eq (g : SmoothRiemannianMetric I M) (p : M)
         (1 / 2 : ℝ) * (partialDeriv i (chartGramOnE g p j k) y +
           partialDeriv j (chartGramOnE g p i k) y -
           partialDeriv k (chartGramOnE g p i j) y) := by
-  have hi := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p j k i hy
-  have hj := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p i k j hy
-  have hk := partialDeriv_chartGramOnE_eq_chartChristoffel_sum g p i j k hy
+  have hi := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p j k i hy
+  have hj := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p i k j hy
+  have hk := Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split g p i j k hy
   simp_rw [chartChristoffel_symm g p j i] at hj
   simp_rw [chartChristoffel_symm g p k i, chartChristoffel_symm g p k j] at hk
   linarith
@@ -127,7 +126,6 @@ private theorem chartConnectionBilin_apply (g : SmoothRiemannianMetric I M)
       simp only [chartCoordCLM_apply, chartCoord, Module.Basis.equivFun_apply]
       ring
 
-
 theorem chartChristoffelContraction_flat_eq_koszul
     (g : SmoothRiemannianMetric I M) (p : M) {y : E}
     (hy : y ∈ interior (extChartAt I p).target) (v w : E) :
@@ -161,7 +159,6 @@ theorem chartChristoffelContraction_flat_eq_koszul
   have heval := DFunLike.congr_fun (DFunLike.congr_fun hlin v) w
   simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
     MetricKoszul.koszul_cov_clm_apply, chartConnectionBilin_apply, B, D] using heval
-
 
 theorem chartGramBilin_injective_on_source (g : SmoothRiemannianMetric I M) (p : M)
     {x : M} (hx : x ∈ (chartAt H p).source) :

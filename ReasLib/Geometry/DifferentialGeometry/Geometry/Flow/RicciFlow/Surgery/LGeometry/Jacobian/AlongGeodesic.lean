@@ -19,11 +19,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private bounds_of_action_eq_cost le_of_mem_stageDomain from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open private exists_mem_Ioo_not_mem_range eq_of_mem_Ioo_of_mem_Icc mem_regularizedStage_Ioo
-  not_mem_range_of_mem_Ioo from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private exists_mem_Ioo_not_mem_range eq_of_mem_Ioo_of_mem_Icc not_mem_range_of_mem_Ioo from
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private mem_Ioo_of_mem_stageDomain from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
@@ -44,7 +41,7 @@ theorem historyLCurve_minimizer (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w
   have hmin : H.regularizedExtendedAction first last T B₀ 0 w α =
       H.regularizedCost first last hle T B₀ 0 w (α ⟨last, hle, le_rfl⟩ 0)
         (α ⟨first, le_rfl, hle⟩ w) := by rw [hp]; exact hmin₀
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := Internal.bounds_of_regularizedCost_eq hle hmin hfin
   have heq := eqOn_historyLCurve hw Z₀ hgeo hinit
   have hb := fun j : H.StageInterval first last =>
     H.regularizedStage_bounds le_rfl hw.le hupper hlower j
@@ -81,7 +78,7 @@ theorem historyStage_eq {v : ℝ} {k : Fin (H.eventCount + 1)} (hk : T - v ^ 2 �
     ⟨(H.time_nonneg k).trans (H.time_le_of_mem_stageDomain hk),
       (H.le_stageEndTime_of_mem_stageDomain hk).trans (H.stageEndTime_le_horizon k)⟩
   have h := mem_stageDomain_historyStage hI
-  exact le_antisymm (le_of_mem_stageDomain h hk le_rfl) (le_of_mem_stageDomain hk h le_rfl)
+  exact le_antisymm (Internal.le_of_mem_stageDomain h hk le_rfl) (Internal.le_of_mem_stageDomain hk h le_rfl)
 
 theorem mem_Icc_of_historyLExpDomain (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)
     (hvw : v ≤ w) : T - v ^ 2 ∈ Icc 0 H.horizon := by
@@ -100,7 +97,7 @@ theorem stageDomain_last_of_historyLExpDomain (Z₀ : H.historyLExpDomain hle T 
 
 theorem historyStage_le_last (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)
     (hvw : v ≤ w) : H.historyStage T v ≤ last :=
-  le_of_mem_stageDomain (mem_stageDomain_historyStage (mem_Icc_of_historyLExpDomain Z₀ hv hvw))
+  Internal.le_of_mem_stageDomain (mem_stageDomain_historyStage (mem_Icc_of_historyLExpDomain Z₀ hv hvw))
     (stageDomain_last_of_historyLExpDomain Z₀) (by nlinarith)
 
 theorem le_historyStage (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)
@@ -195,7 +192,7 @@ theorem exists_family_chain_linearIndependent {B₀ : ℝ}
   have hstage : ch.stage (ch.n - 1 + 1) = κ := by rw [Nat.sub_add_cancel hn, ch.stage_n]
   have hvpiece : v ∈ Ioo (H.regularizedStageStart T (ch.W (ch.n - 1)).a (ch.bottom hk).val)
       (H.regularizedStageEnd T (ch.W (ch.n - 1)).b (ch.bottom hk).val) := by
-    refine mem_regularizedStage_Ioo (ch.W _).nonneg hvW ?_
+    refine Internal.mem_regularizedStage_Ioo (ch.W _).nonneg hvW ?_
     change T - v ^ 2 ∈ Ioo (H.time (ch.stage (ch.n - 1 + 1)))
       (H.stageEndTime (ch.stage (ch.n - 1 + 1)))
     rw [hstage]

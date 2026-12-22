@@ -9,7 +9,6 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -18,6 +17,16 @@ open scoped Manifold Topology ContDiff ENNReal
 namespace DifferentialGeometry
 namespace Integral
 namespace Measure
+
+theorem finite_chart_cover {H : Type*} [TopologicalSpace H]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [CompactSpace M] :
+    ∃ s : Finset M, (⋃ x ∈ s, (chartAt H x).source) = (Set.univ : Set M) := by
+  classical
+  obtain ⟨s, hs⟩ := IsCompact.elim_finite_subcover (isCompact_univ (X := M))
+    (fun x : M => (chartAt H x).source) (fun x => (chartAt H x).open_source)
+    (by rw [iUnion_source_chartAt])
+  refine ⟨s, Set.eq_univ_of_univ_subset ?_⟩
+  simpa only using hs
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]

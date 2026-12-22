@@ -44,7 +44,7 @@ theorem isAnnihilatedByPower_iff (I : Ideal R) (f : R →+* S) :
     IsAnnihilatedByPower I f ↔
       letI := f.toAlgebra
       Module.IsAnnihilatedByPower I (S ⧸ (Algebra.linearMap R S).range) := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   constructor
   · rintro ⟨n, hn⟩
     refine ⟨n, ?_⟩

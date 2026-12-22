@@ -203,11 +203,11 @@ lemma polynomialInstance_correct (polynomialCode : Hilbert10.PolynomialCode) :
     ArithmeticExpression.compile_outputSlot_lt hSources
   have hPositive : 0 < compilation.nextSlot := lt_of_le_of_lt (Nat.zero_le _) hOutput
   have hGates : polynomialGates polynomialCode ≠ [] := by
-    simp [polynomialGates, expression, compilation]
+    simp [polynomialGates]
   have hRange : ∀ gate ∈ polynomialGates polynomialCode,
       gate.InRange compilation.nextSlot := by
     intro gate hGate
-    simp only [polynomialGates, expression, compilation, List.mem_append,
+    simp only [polynomialGates, List.mem_append,
       List.mem_singleton] at hGate
     rcases hGate with hGate | rfl
     · exact ArithmeticExpression.compile_gates_inRange hSources gate hGate
@@ -359,7 +359,7 @@ lemma naturalPolynomialInstance_eq_blockInstance (polynomialCode : Hilbert10.Pol
           (List.range sourceCount).map StraightLineGate.nonneg ++ compilation.gates ++
             [.const compilation.outputSlot 0]) := by
   rw [naturalPolynomialInstance]
-  simp only [fixedInputInstance, blockInstance, compileBlock, inputConstraints_eq_compile]
+  simp only [fixedInputInstance, blockInstance, inputConstraints_eq_compile]
   congr 1
 
 /-- Casting `Int.toNat` back to integers recovers a finite prefix whose
@@ -529,7 +529,7 @@ lemma naturalPolynomialInstance_correct (polynomialCode : Hilbert10.PolynomialCo
         exact Int.natCast_nonneg _
       · simpa [sourceAssignment, hValuesLength] using List.mem_range.1 hIndex
     refine ⟨assignment, hLength, ?_⟩
-    simp only [gates, blockHolds]
+    simp only [gates]
     constructor
     · exact hInputInteger
     · apply (blockHolds_append _ _ _).2

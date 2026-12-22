@@ -29,9 +29,6 @@ open CategoryTheory CategoryTheory.Limits
 
 noncomputable section
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
-
 universe u
 
 namespace RingedSite.Hom.DerivedExistence

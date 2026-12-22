@@ -106,9 +106,7 @@ lemma l2_le_lInfty
   have hIntConst :
       IntervalIntegrable (fun _ : ℝ => periodicLInftyNorm f ^ (2 : ℕ))
         MeasureTheory.volume 0 1 := by
-    simpa using (intervalIntegrable_const :
-      IntervalIntegrable (fun _ : ℝ => periodicLInftyNorm f ^ (2 : ℕ))
-        MeasureTheory.volume 0 1)
+    simp
   have hIntegralLe :
       (∫ x in (0 : ℝ)..1, Complex.normSq (f.1 x)) ≤
         (∫ x in (0 : ℝ)..1, periodicLInftyNorm f ^ (2 : ℕ)) := by
@@ -119,8 +117,7 @@ lemma l2_le_lInfty
     exact normSq_le_lInfty_sq f x hx
   have hIntegralConst :
       (∫ x in (0 : ℝ)..1, periodicLInftyNorm f ^ (2 : ℕ)) = periodicLInftyNorm f ^ (2 : ℕ) := by
-    simpa using (intervalIntegral.integral_const (a := (0 : ℝ)) (b := 1)
-      (c := periodicLInftyNorm f ^ (2 : ℕ)))
+    simp
   have hReLe :
       (periodicInnerProduct f f).re ≤ periodicLInftyNorm f ^ (2 : ℕ) := by
     rw [periodicInnerProduct_re_eq_intervalIntegral_normSq f]
@@ -231,10 +228,12 @@ private lemma exists_blend_parameters
       t ^ (2 : ℕ) + (1 - t) ^ (2 : ℕ) / N =
           (s ^ (2 : ℕ) + N) / ((N : ℝ) * ((N : ℝ) + 1)) := by
         dsimp only [t]
-        field_simp [hNne, hN1ne] <;> ring
+        field_simp [hNne, hN1ne]
+        ring
       _ = r := by
         rw [hs_sq]
-        field_simp [hNne, hN1ne] <;> ring
+        field_simp [hNne, hN1ne]
+        ring
   exact ⟨N, hNge1, t, ht_nonneg, ht_le_one, hEq⟩
 
 /-- The normalized average of the first `N` positive Fourier modes is orthogonal
@@ -290,7 +289,7 @@ lemma averageModes_profile (N : ℕ) (hN : 1 ≤ N) :
           = ‖(((1 / (N : ℝ)) : ℂ) * (sumModes N).1 x)‖ := by
               simp [g, averageModes, smulPeriodicFunction]
       _ = ‖((1 / (N : ℝ)) : ℂ)‖ * ‖(sumModes N).1 x‖ := by
-            simpa using norm_mul (((1 / (N : ℝ)) : ℂ)) ((sumModes N).1 x)
+            simp
       _ = (1 / (N : ℝ)) * ‖(sumModes N).1 x‖ := by
             rw [hNormInv]
       _ ≤ (1 / (N : ℝ)) * (N : ℝ) :=
@@ -399,7 +398,7 @@ private lemma exists_blend_profile
             norm_add_le _ _
       _ = ‖(t : ℂ)‖ * ‖(mode 0).1 x‖ +
             ‖((1 - t : ℝ) : ℂ)‖ * ‖g.1 x‖ := by
-              simp [norm_mul]
+              simp
       _ = t * 1 + (1 - t) * ‖g.1 x‖ := by
             rw [Complex.norm_of_nonneg ht0, Complex.norm_of_nonneg hOneMinusNonneg, norm_mode_apply]
       _ ≤ t * 1 + (1 - t) * 1 := by
@@ -473,7 +472,7 @@ private lemma exists_norms_of_lt
           = ‖(B : ℂ) * u.1 x‖ := by
               simp [f, smulPeriodicFunction]
       _ = ‖(B : ℂ)‖ * ‖u.1 x‖ := by
-            simpa using norm_mul (B : ℂ) (u.1 x)
+            simp
       _ = B * ‖u.1 x‖ := by
             rw [Complex.norm_of_nonneg hB.le]
       _ ≤ B * 1 := by
@@ -485,10 +484,10 @@ private lemma exists_norms_of_lt
           = ‖(B : ℂ) * u.1 (0 : ℝ)‖ := by
               simp [f, smulPeriodicFunction]
       _ = ‖(B : ℂ)‖ * ‖u.1 (0 : ℝ)‖ := by
-            simpa using norm_mul (B : ℂ) (u.1 (0 : ℝ))
+            simp
       _ = B * ‖u.1 (0 : ℝ)‖ := by
             rw [Complex.norm_of_nonneg hB.le]
-      _ = B := by simpa [huZero]
+      _ = B := by simp [huZero]
   have hInftyLower : B ≤ periodicLInftyNorm f := by
     simpa only [hFNormZero] using norm_le_lInfty f 0 zero_mem_unitInterval
   have hInftyEqB : periodicLInftyNorm f = B :=

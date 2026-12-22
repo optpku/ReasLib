@@ -38,12 +38,8 @@ def weight (i : Fin 2) : ℕ :=
 
 variable (k : Type u) [Field k]
 
-/-- The polynomial ring `k[x, y]`, with variables indexed by `Fin 2`. -/
-abbrev PolynomialRing :=
-  MvPolynomial (Fin 2) k
-
 /-- The weighted homogeneous grading on `k[x, y]` of type `(2, 3)`. -/
-abbrev grading : ℕ → Submodule k (PolynomialRing k) :=
+abbrev grading : ℕ → Submodule k (MvPolynomial (Fin 2) k) :=
   weightedHomogeneousSubmodule k weight
 
 /-- The canonical graded-algebra structure on the type-`(2, 3)` weighted polynomial grading. -/
@@ -51,7 +47,7 @@ noncomputable instance instGradedAlgebra : GradedAlgebra (grading k) :=
   weightedGradedAlgebra k weight
 
 /-- The integer-indexed grading of `k[x, y]` obtained by extending the natural grading by `⊥`. -/
-abbrev integerGrading : ℤ → Submodule k (PolynomialRing k) :=
+abbrev integerGrading : ℤ → Submodule k (MvPolynomial (Fin 2) k) :=
   DirectSum.Decomposition.natToIntGrading (grading k)
 
 end MvPolynomial.Weights23

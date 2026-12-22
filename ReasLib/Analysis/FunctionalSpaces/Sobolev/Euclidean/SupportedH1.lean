@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1
 import ReasLib.MeasureTheory.Function.LpSpace.Restrict
 
@@ -46,11 +47,8 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanSupportedH1 : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanSupportedH1 : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevEuclideanSupportedH1 : OpensMeasurableSpace E := by
-  infer_instance
-local instance instFactOneLeTwo_SobolevEuclideanSupportedH1 : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable (μ : Measure E) [IsFiniteMeasureOnCompacts μ] {K : Set E} (hKm : MeasurableSet K)
 

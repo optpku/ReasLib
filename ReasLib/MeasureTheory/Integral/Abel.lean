@@ -169,5 +169,5 @@ lemma MeasureTheory.tendsto_integral_exp_mul_dilate (F : ℝ → ℝ) (L : ℝ)
           = (∫ x in Set.Ioi (0 : ℝ), Real.exp (-x)) * L := by
               simpa using (MeasureTheory.integral_mul_const (μ := MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ)))
                 (r := L) (f := fun x : ℝ => Real.exp (-x)))
-      _ = L := by simpa [hExpOne]
+      _ = L := by simp [hExpOne]
   simpa [hIntL] using hDom

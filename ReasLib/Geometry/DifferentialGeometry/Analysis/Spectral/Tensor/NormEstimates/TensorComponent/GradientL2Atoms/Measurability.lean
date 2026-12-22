@@ -18,9 +18,7 @@ import Mathlib.MeasureTheory.Integral.IntegrableOn
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -34,7 +32,6 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
-
 
 section AtomMeasurability
 
@@ -57,7 +54,7 @@ private lemma pouTsupport_measurableSet_meas (α : M) :
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
-private lemma scalarOnE_raw_eq_raw_on_pouTsupport_meas
+protected lemma Internal.scalarOnE_raw_eq_raw_on_pouTsupport_meas
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -120,7 +117,7 @@ private lemma scalarOnE_raw_continuousOn_pouTsupport
       (I := I) (M := M) g r s α S Idx Jdx
   refine h_raw_on.congr ?_
   intro b hb
-  exact scalarOnE_raw_eq_raw_on_pouTsupport_meas
+  exact Internal.scalarOnE_raw_eq_raw_on_pouTsupport_meas
     (I := I) (M := M) g r s α S Idx Jdx hb
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in

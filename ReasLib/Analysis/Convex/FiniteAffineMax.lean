@@ -74,13 +74,6 @@ theorem exists_mem_eq_finset_sup_affine (hbranches : branches.Nonempty)
     rw [← hsup]
     exact Finset.le_sup' (fun k ↦ affineBranch k x) hj
 
-/-- Every point of the domain has an affine branch attaining the finite supremum. -/
-theorem exists_mem_eq_finset_sup_affine_on (hbranches : branches.Nonempty)
-    (hmax : ∀ x ∈ domain, z x = branches.sup' hbranches (fun i ↦ affineBranch i x)) :
-    ∀ x ∈ domain, ∃ i ∈ branches, z x = affineBranch i x ∧ ∀ j ∈ branches, affineBranch j x ≤ affineBranch i x := by
-  intro x hx
-  exact exists_mem_eq_finset_sup_affine hbranches hmax hx
-
 /-- A finite supremum of affine real-valued maps is convex on a convex domain. -/
 theorem convexOn_of_eq_finset_sup_affine (hbranches : branches.Nonempty)
     (hmax : ∀ x ∈ domain, z x = branches.sup' hbranches (fun i ↦ affineBranch i x))

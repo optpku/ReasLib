@@ -57,7 +57,8 @@ theorem compactFourthDerivativeBound (f : ℝ × E → ℝ) (𝒦 : Set E)
     filter_upwards [(hf x hx).eventually hfinite,
       hnorm.eventually (Iio_mem_nhds hbound)] with p hp hpnorm
     exact ⟨hp, hpnorm.le⟩
-  obtain ⟨δ, hδ, hbound⟩ := FiniteTaylorJet.compactFiberNormRadius (X := ℝ)
+  obtain ⟨δ, hδ, hbound⟩ :=
+    IsCompact.exists_pos_forall_of_eventually_nhds_zero (X := ℝ)
     (P := fun t x ↦ ContDiffAt ℝ 4 f (t, x) ∧
       ‖iteratedFDeriv ℝ 4 f (t, x)‖ ≤ |B₀| + 1) h𝒦 hlocal
   exact ⟨|B₀| + 1, hB, δ, hδ, hbound⟩
@@ -115,7 +116,7 @@ theorem iteratedDeriv_rescale_zero (n : ℕ) (f : ℝ → ℝ) (c : ℝ)
     (hf : ContDiffAt ℝ n f 0) :
     iteratedDeriv n (fun s : ℝ ↦ f (s * c)) 0 = c ^ n * iteratedDeriv n f 0 := by
   have hreg : ContDiffAt ℝ n f ((0 : ℝ) + (0 : ℝ) • c) := by simpa using hf
-  have h := FiniteTaylorJet.iteratedDeriv_comp_add_smul (x := (0 : ℝ))
+  have h := ReasLib.iteratedDeriv_comp_add_smul (x := (0 : ℝ))
     (h := c) (t := (0 : ℝ)) hreg
   rw [iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod] at h
   simpa only [zero_smul, add_zero, zero_add, zero_mul, smul_eq_mul, Finset.prod_const,
@@ -138,9 +139,9 @@ theorem norm_iteratedDeriv_scaleDifference_le (n : ℕ) (f : ℝ × E → ℝ)
   have hy' : ContDiffAt ℝ n f (((0 : ℝ), y) + s • ((t, 0) : ℝ × E)) := by
     simpa only [Prod.smul_mk, smul_zero, smul_eq_mul, Prod.mk_add_mk,
       zero_add, add_zero] using hy
-  have hdx := FiniteTaylorJet.iteratedDeriv_comp_add_smul
+  have hdx := ReasLib.iteratedDeriv_comp_add_smul
     (x := ((0 : ℝ), x)) (h := ((t, 0) : ℝ × E)) (t := s) hx'
-  have hdy := FiniteTaylorJet.iteratedDeriv_comp_add_smul
+  have hdy := ReasLib.iteratedDeriv_comp_add_smul
     (x := ((0 : ℝ), y)) (h := ((t, 0) : ℝ × E)) (t := s) hy'
   simp only [Prod.smul_mk, smul_zero, smul_eq_mul, Prod.mk_add_mk,
     zero_add, add_zero] at hdx hdy

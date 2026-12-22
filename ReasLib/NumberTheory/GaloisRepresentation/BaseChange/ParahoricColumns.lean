@@ -158,7 +158,8 @@ lemma exists_line_orbit_sums {ρ : Rep ℂ (GL _ F)} [IsSmoothRep ρ.ρ] {x} {φ
     m) (φ ∘ (ρ · x) ∘ permGL ∘ Equiv.swap m) I)
   have G k {I} i (h : ∀ a ∈ I, ∀ r ≠ a, κ k i r = 0) : ρ k (Y I) = Y (I.image fun _ ↦ i) :=
     (map_sum ..).trans (sum_equiv (κ k).toLin.toLinearEquiv (by
-    simp_intro c [entrywise]; peel with a
+    simp_intro c [entrywise]
+    refine forall_congr' fun a ↦ ?_
     grind [sum_eq_single a, (κ k).det_ne_zero, det_eq_zero_of_row_eq_zero i]) fun c _ ↦ by
     obtain ⟨p, rfl⟩ | h := em (∃ p, π p = c) <;> simp [X, *]
     exact .symm (dite_eq_right (h ∘ .imp' (k⁻¹ * ·) (by simp_all [← M]))))

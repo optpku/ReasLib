@@ -81,16 +81,16 @@ instance isScalarTowerRestrictSubgroup (H : Subgroup G) [Module Λ P]
 /-- Finite generation over a finite group algebra persists on restriction to a subgroup algebra. -/
 instance finiteRestrictSubgroup (H : Subgroup G) [Finite G]
     [Module.Finite (Λ[G]) P] : Module.Finite (Λ[H]) P := by
-  letI : Module Λ P := Module.compHom P (singleOneRingHom (R := Λ) (M := G))
-  letI : IsScalarTower Λ (Λ[G]) P := ⟨fun a x p ↦ by
+  let : Module Λ P := Module.compHom P (singleOneRingHom (R := Λ) (M := G))
+  let : IsScalarTower Λ (Λ[G]) P := ⟨fun a x p ↦ by
     change (a • x) • p = (single (1 : G) a : Λ[G]) • (x • p)
     rw [← mul_smul]
     congr 1
     ext g
-    simp [coeff_single_one_mul]⟩
-  letI : Module.Finite Λ (Λ[G]) :=
+    simp⟩
+  let : Module.Finite Λ (Λ[G]) :=
     Module.Finite.equiv (MonoidAlgebra.basis G Λ).equivFun.symm
-  haveI : Module.Finite Λ P := Module.Finite.trans (Λ[G]) P
+  have : Module.Finite Λ P := Module.Finite.trans (Λ[G]) P
   exact Module.Finite.of_restrictScalars_finite Λ (Λ[H]) P
 
 /-- Finite projectivity over a finite group algebra persists on restriction to a subgroup algebra. -/
@@ -98,9 +98,9 @@ instance projectiveRestrictSubgroup (H : Subgroup G) [Finite G]
     [Module.Finite (Λ[G]) P] [Module.Projective (Λ[G]) P] :
     Module.Projective (Λ[H]) P := by
   classical
-  letI : Fintype G := Fintype.ofFinite G
-  letI : Fintype H := Fintype.ofFinite H
-  letI : Fintype (G ⧸ H) := Fintype.ofFinite (G ⧸ H)
+  let : Fintype G := Fintype.ofFinite G
+  let : Fintype H := Fintype.ofFinite H
+  let : Fintype (G ⧸ H) := Fintype.ofFinite (G ⧸ H)
   let eG : (Σ _ : G ⧸ H, H) ≃ G :=
     { toFun := fun z ↦ z.2.val * z.1.out⁻¹
       invFun := fun g ↦ ⟨((g⁻¹ : G) : G ⧸ H), ⟨g * ((g⁻¹ : G) : G ⧸ H).out, by
@@ -109,9 +109,7 @@ instance projectiveRestrictSubgroup (H : Subgroup G) [Finite G]
       left_inv := by
         rintro ⟨q, h⟩
         have hq : (((h.val * q.out⁻¹)⁻¹ : G) : G ⧸ H) = q := by
-          simpa [mul_inv_rev] using
-            (QuotientGroup.mk_mul_of_mem q.out (H.inv_mem h.property)).trans
-              (QuotientGroup.out_eq' q)
+          simp [mul_inv_rev]
         apply Sigma.ext hq
         apply heq_of_eq
         apply Subtype.ext
@@ -143,14 +141,14 @@ instance projectiveRestrictSubgroup (H : Subgroup G) [Finite G]
           change (eΛ ((mapDomainRingHom Λ H.subtype (single h r)) * x) q).coeff k =
             (single h r * eΛ x q).coeff k
           simp [heΛ, mapDomainRingHom_apply, mul_assoc] }
-  letI : Module.Free (Λ[H]) (Λ[G]) := Module.Free.of_equiv e.symm
-  letI : IsScalarTower (Λ[H]) (Λ[G]) (Λ[G]) :=
+  let : Module.Free (Λ[H]) (Λ[G]) := Module.Free.of_equiv e.symm
+  let : IsScalarTower (Λ[H]) (Λ[G]) (Λ[G]) :=
     ⟨fun a x y ↦ mul_assoc (mapDomainRingHom Λ H.subtype a) x y⟩
-  letI : IsScalarTower (Λ[H]) (Λ[G]) P :=
+  let : IsScalarTower (Λ[H]) (Λ[G]) P :=
     ⟨fun a x p ↦ mul_smul (mapDomainRingHom Λ H.subtype a) x p⟩
   obtain ⟨n, f, g, _, _, hfg⟩ :=
     Module.Finite.exists_comp_eq_id_of_projective (Λ[G]) P
-  letI : Module.Projective (Λ[H]) (Fin n → Λ[G]) := Module.Projective.of_free
+  let : Module.Projective (Λ[H]) (Fin n → Λ[G]) := Module.Projective.of_free
   exact Module.Projective.of_split (g.restrictScalars (Λ[H]))
     (f.restrictScalars (Λ[H])) (by
       ext p

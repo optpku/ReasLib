@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.InnerProductSpace.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import ReasLib.Analysis.Optimization.Bregman
 public import ReasLib.Optimization.Algorithms.MirrorDescent.RealIteration
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
@@ -48,13 +49,13 @@ Euclidean standard simplex. -/
 instance half_squared_norm_isBregmanPotentialOn_simplex :
     IsBregmanPotentialOn
       (Function.toEReal (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ (2 : ℕ) / 2))
-      (toLp 2 '' stdSimplex ℝ (Fin n)) 1 :=
+      (toLp 2 '' standardSimplex ℝ (Fin n)) 1 :=
   halfSquaredNorm_isBregmanPotentialOn _ (EuclideanSpace.stdSimplex_convex (Fin n))
 
 /-- For positive dimension, the half-squared-norm Bregman distance from a Euclidean
 standard simplex point to the uniform point is at most `1`. -/
 theorem half_squared_norm_bregman_le_one_of_mem_simplex
-    (hn : 0 < n) {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' stdSimplex ℝ (Fin n)) :
+    (hn : 0 < n) {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ toLp 2 '' standardSimplex ℝ (Fin n)) :
     bregmanDistance (Function.toEReal (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ (2 : ℕ) / 2))
       x (uniform_simplex_point hn) ≤ 1 := by
   -- The quadratic formula reduces the bound to the squared diameter of the simplex.
@@ -70,12 +71,13 @@ and uniform initialization, suppose `h_bound.L_f` bounds the subgradient norms a
 the first `N + 1` steps are `√2 / (L_f √(N + 1))`. The running-best objective gap
 through iteration `N` is at most `√2 L_f / √(N + 1)`. -/
 theorem euclidean_simplex_mirror_descent_best_value_gap_le
-    (h_bound : SubgradientNormBoundOn f (toLp 2 '' stdSimplex ℝ (Fin n)))
+    (h_bound : SubgradientNormBoundOn f (toLp 2 '' standardSimplex ℝ (Fin n)))
     (hn : 0 < n)
     {x g : ℕ → EuclideanSpace ℝ (Fin n)} {t : ℕ → ℝ}
-    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' stdSimplex ℝ (Fin n)) XStar fOpt)
-    (h_traj : _root_.is_mirror_descent_trajectory (fun y ↦ (f y).toReal)
-      (fun z ↦ ‖z‖ ^ (2 : ℕ) / 2) (toLp 2 '' stdSimplex ℝ (Fin n)) x g t)
+    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' standardSimplex ℝ (Fin n)) XStar fOpt)
+    (h_traj : ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
+      (fun y ↦ (f y).toReal)
+      (fun z ↦ ‖z‖ ^ (2 : ℕ) / 2) (toLp 2 '' standardSimplex ℝ (Fin n)) x g t)
     {xStar : EuclideanSpace ℝ (Fin n)} (hxStar : xStar ∈ XStar)
     (hx0 : x 0 = (uniform_simplex_point hn : EuclideanSpace ℝ (Fin n)))
     {N : ℕ}
@@ -110,12 +112,12 @@ theorem euclidean_simplex_mirror_descent_best_value_gap_le
 uniform point form a mirror-descent trajectory for the half-squared norm when the
 selected directions are Euclidean subgradients and all stepsizes are positive. -/
 theorem projected_subgradient_method_is_mirror_descent_trajectory
-    (g : ℕ → (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) →
+    (g : ℕ → (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n))) →
       EuclideanSpace ℝ (Fin n))
     (t : ℕ → ℝ) (hn : 0 < n)
-    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' stdSimplex ℝ (Fin n)) XStar fOpt)
+    (h_problem : IsConstrainedConvexProblem f (toLp 2 '' standardSimplex ℝ (Fin n)) XStar fOpt)
     (h_subgrad :
-      let C := (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+      let C := (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
       ∀ k,
         g k (projected_subgradient_method C h_problem.feasible_nonempty
           h_problem.feasible_closed h_problem.feasible_convex g t (uniform_simplex_point hn) k) ∈
@@ -123,8 +125,9 @@ theorem projected_subgradient_method_is_mirror_descent_trajectory
             (projected_subgradient_method_iterate C h_problem.feasible_nonempty
               h_problem.feasible_closed h_problem.feasible_convex g t (uniform_simplex_point hn) k))
     (h_stepsize_pos : ∀ k, 0 < t k) :
-    let C := (toLp 2 '' stdSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
-    _root_.is_mirror_descent_trajectory (fun y ↦ (f y).toReal)
+    let C := (toLp 2 '' standardSimplex ℝ (Fin n) : Set (EuclideanSpace ℝ (Fin n)))
+    ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
+      (fun y ↦ (f y).toReal)
       (fun z ↦ ‖z‖ ^ (2 : ℕ) / 2) C
       (projected_subgradient_method_iterate C h_problem.feasible_nonempty
         h_problem.feasible_closed h_problem.feasible_convex g t (uniform_simplex_point hn))

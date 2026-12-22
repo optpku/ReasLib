@@ -10,6 +10,7 @@ module
 public import ReasLib.Optimization.IntegerProgramming.IntersectionCut
 public import ReasLib.Optimization.IntegerProgramming.LatticeFree.CenteredFacet
 public import ReasLib.Optimization.MixedInteger.Flattening
+import ReasLib.Optimization.IntegerProgramming.SplitRay
 import Mathlib.Basic.ENNReal.Operations
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -39,42 +40,6 @@ noncomputable section
 variable {p : ℕ}
 
 namespace IntersectionCut
-
-/-- The ENNReal image of `Set.Icc 0 a` has supremum `ENNReal.ofReal a`
-when `a` is nonnegative. -/
-private lemma sSup_ofReal_image_Icc
-    {a : ℝ}
-    (ha : 0 ≤ a) :
-    sSup (ENNReal.ofReal '' Set.Icc (0 : ℝ) a) = ENNReal.ofReal a := by
-  -- The endpoint `a` lies in the image, and every other image point is bounded above by it.
-  apply le_antisymm
-  · refine sSup_le ?_
-    rintro _ ⟨t, ht, rfl⟩
-    exact ENNReal.ofReal_le_ofReal ht.2
-  · exact le_sSup ⟨a, ⟨ha, le_rfl⟩, rfl⟩
-
-/-- The ENNReal image of `Set.Ici 0` is unbounded, so its supremum is
-`⊤`. -/
-private lemma sSup_ofReal_image_Ici :
-    sSup (ENNReal.ofReal '' Set.Ici (0 : ℝ)) = (⊤ : ENNReal) := by
-  -- Every finite ENNReal value is dominated by the image point at `toReal + 1`.
-  rw [sSup_eq_top]
-  intro b hb
-  have hbtop : b ≠ ⊤ := lt_top_iff_ne_top.mp hb
-  have hbReal_nonneg : 0 ≤ b.toReal := ENNReal.toReal_nonneg
-  have hbReal_pos : 0 < b.toReal + 1 := by
-    linarith
-  refine ⟨ENNReal.ofReal (b.toReal + 1), ?_, ?_⟩
-  · refine ⟨b.toReal + 1, ?_, rfl⟩
-    exact add_nonneg hbReal_nonneg zero_le_one
-  · have hb_eq : b = ENNReal.ofReal b.toReal := by
-      symm
-      exact ENNReal.ofReal_toReal hbtop
-    have hlt : ENNReal.ofReal b.toReal < ENNReal.ofReal (b.toReal + 1) := by
-      exact (ENNReal.ofReal_lt_ofReal_iff hbReal_pos).2 (by linarith)
-    calc
-      b = ENNReal.ofReal b.toReal := hb_eq
-      _ < ENNReal.ofReal (b.toReal + 1) := hlt
 
 /-- Admissible ray parameters for the cylinder over a centered facet
 presentation are exactly the nonnegative parameters satisfying all centered facet inequalities on
@@ -166,7 +131,7 @@ lemma centeredCylinderRayParameters_eq
   rw [mem_centeredCylinderRayParameters_iff hpresentation xfree rays j a]
   by_cases hs : 0 < s
   · -- In the positive-slope branch, the active facet attaining the supremum supplies the endpoint.
-    rw [if_pos hs, Set.mem_Icc]
+    rw [ite_eq_left hs, Set.mem_Icc]
     constructor
     · rintro ⟨ha_nonneg, ha_memK⟩
       refine ⟨ha_nonneg, ?_⟩
@@ -195,7 +160,7 @@ lemma centeredCylinderRayParameters_eq
       exact hmul_sup.trans has_le_one
   · -- If the maximal slope is nonpositive, every nonnegative parameter remains admissible.
     have hs_nonpos : s ≤ 0 := le_of_not_gt hs
-    rw [if_neg hs, Set.mem_Ici]
+    rw [ite_eq_right hs, Set.mem_Ici]
     constructor
     · intro h
       exact h.1
@@ -257,8 +222,9 @@ theorem coeff_eq_sup_facet_normal_dotProduct
           j =
         (ENNReal.ofReal s)⁻¹ := by
       rw [IntersectionCut.ray_intersection_parameter_def, hparams]
-      rw [if_pos hs]
-      simpa [one_div, ENNReal.ofReal_inv_of_pos hs] using sSup_ofReal_image_Icc hendpoint_nonneg
+      rw [ite_eq_left hs]
+      simpa [one_div, ENNReal.ofReal_inv_of_pos hs] using
+        ENNReal.sSup_ofReal_image_Icc_zero hendpoint_nonneg
     calc
       ((IntersectionCut.ray_intersection_parameter
             (Fin.appendEquiv p (n - p) '' (K ×ˢ (Set.univ : Set (Fin (n - p) → ℝ))))
@@ -285,8 +251,8 @@ theorem coeff_eq_sup_facet_normal_dotProduct
           j =
         ⊤ := by
       rw [IntersectionCut.ray_intersection_parameter_def, hparams]
-      rw [if_neg hs]
-      simpa using sSup_ofReal_image_Ici
+      rw [ite_eq_right hs]
+      simpa using ENNReal.sSup_ofReal_image_Ici_zero
     calc
       ((IntersectionCut.ray_intersection_parameter
             (Fin.appendEquiv p (n - p) '' (K ×ˢ (Set.univ : Set (Fin (n - p) → ℝ))))

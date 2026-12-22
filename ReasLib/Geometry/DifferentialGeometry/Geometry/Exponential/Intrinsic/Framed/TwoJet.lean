@@ -493,7 +493,7 @@ private theorem neg_one_smul_add_self_eq_neg_two_smul
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [T2Space (TangentBundle I M)] in
-private theorem intrJetResidual_two_zero_internal
+theorem intrJetResidual_two_zero_eq_curvature
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun y : M => TangentSpace I y)]
     (g : SmoothRiemannianMetric I M)
@@ -1209,7 +1209,7 @@ theorem intrinsicLaunchJet_two_zero
   change X = -(1 / 3 : ℝ) • R
   have hsix : (6 : ℝ) • X = (-2 : ℝ) • R :=
     (intrJetResidual_two_zero_eq_six (I := I) g hEnorm p a b).symm.trans
-      (intrJetResidual_two_zero_internal (I := I) g hEnorm p a b)
+      (intrJetResidual_two_zero_eq_curvature (I := I) g hEnorm p a b)
   linear_combination (norm := module) (1 / 6 : ℝ) • hsix
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

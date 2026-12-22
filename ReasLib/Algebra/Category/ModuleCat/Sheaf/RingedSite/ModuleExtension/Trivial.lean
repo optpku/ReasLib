@@ -56,7 +56,7 @@ noncomputable def restrictEndpointIso (π : 𝒪' ⟶ 𝒪) [IsFirstOrderThicken
   (restrictionAlongCompIso σ π).symm.app M ≪≫
     (eqToIso (congrArg (fun t ↦ (restrictionAlong t).obj M) hσ)) ≪≫
     (SheafOfModules.Restriction.idComponentIso'
-      (ringSheafMap (𝟙 𝒪))
+      (Sheaf.ringSheafOfCommMap (𝟙 𝒪))
       ((sheafCompose J
           (forget₂ CommRingCat.{max u v} RingCat.{max u v})).map_id 𝒪)
       M).symm

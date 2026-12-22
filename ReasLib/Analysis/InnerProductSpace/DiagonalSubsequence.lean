@@ -348,7 +348,7 @@ lemma dense_f_forall (x : ℕ → H)
       _ ≤ ‖y - f k‖ * ‖x (phi_diag x hx f p)‖ := by apply abs_real_inner_le_norm
       _ ≤  (ε / (3 * M + 1)) * M := by
         apply mul_le_mul ?_ (hM p) (norm_nonneg (x (phi_diag x hx f p))) (by linarith)
-        · simp only [ball, dist_eq_norm, ← norm_sub_rev, Set.mem_setOf_eq] at hfk_in_ball ⊢
+        · simp only [ball, dist_eq_norm, ← norm_sub_rev, Set.mem_ofPred_eq] at hfk_in_ball ⊢
           calc
             _ = ‖y - f k‖ := by rw [norm_sub_rev]
             _ ≤ ε / (3 * M + 1) := by linarith [hfk_in_ball]

@@ -192,7 +192,7 @@ public lemma Real.factorial_mul_sum_inv_factorial_isNatCast
                 symm
                 exact Nat.cast_div hdiv hfac_ne
     _ = ((∑ i ∈ Finset.range (n + 1), n.factorial / i.factorial : ℕ) : ℝ) := by
-          simpa using (Nat.cast_sum (Finset.range (n + 1)) (fun i => n.factorial / i.factorial)).symm
+          simp
 
 /-- For n at least three, multiplying the reciprocal-factorial tail by n! gives a number strictly between zero and one. -/
 public lemma Real.factorial_mul_tsum_tail_pos_and_lt_one

@@ -114,11 +114,6 @@ theorem kerMapOfHoms_apply {R' R S' S : Type u}
     (f' : R' →+* S') (f : R →+* S) (hcomm : πS.comp f' = f.comp πR) (x : KernelModule πR) :
     val (kerMapOfHoms f' f hcomm x) = f' (val x) := rfl
 
-/-- Compatibility alias for the externally reserved `SquareZero.Fiber` consumer.
-New solution interfaces and migrated consumers use `algebraMap` directly. -/
-@[deprecated "Use algebraMap A B." (since := "2026-10-22")]
-abbrev structureMap : A →+* B := algebraMap A B
-
 /-- The algebra-map specialization of the canonical square kernel map. -/
 abbrev kerMapOf {Bprime : Type u} [CommRing Bprime] (fromA' : A' →+* Bprime)
     (toB : Bprime →+* B)
@@ -193,4 +188,3 @@ end Solution
 
 end SquareZeroExtension
 end RingHom
-

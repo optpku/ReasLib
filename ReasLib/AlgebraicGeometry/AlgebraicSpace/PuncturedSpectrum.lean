@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OverSelf
 public import Mathlib.RingTheory.LocalRing.Defs
 public import ReasLib.AlgebraicGeometry.PuncturedSpectrum
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
@@ -31,10 +32,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The scheme `Spec(A)` as an algebraic space over itself. -/
-def specSpace (A : Type u) [CommRing A] : AlgebraicSpace (Spec (CommRingCat.of A)) :=
-  ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A))))
-
 /-- The punctured spectrum `U = Spec(A) \ {𝔪}` as an algebraic space over
 `Spec(A)`. -/
 def puncturedSpace (A : Type u) [CommRing A] [IsLocalRing A] :
@@ -43,7 +40,7 @@ def puncturedSpace (A : Type u) [CommRing A] [IsLocalRing A] :
 
 /-- The open immersion `U ⟶ Spec(A)` of algebraic spaces over `Spec(A)`. -/
 def puncturedι (A : Type u) [CommRing A] [IsLocalRing A] :
-    puncturedSpace A ⟶ specSpace A :=
+    puncturedSpace A ⟶ AlgebraicSpace.overSelf (Spec (.of A)) :=
   ofOverMap
     (Over.homMk (PuncturedSpectrum.puncturedOpen A).ι
       (Category.comp_id (PuncturedSpectrum.puncturedOpen A).ι))

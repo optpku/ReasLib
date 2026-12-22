@@ -75,7 +75,8 @@ theorem exists_history_factorization_of_update
       obtain ⟨Φn, hΦn⟩ := ih
       refine ⟨fun ξ ↦ step n (Φn (fun j ↦ ξ j.castSucc)) (ξ (Fin.last n)), ?_⟩
       intro ω
-      rw [h_step, hΦn] <;> rfl
+      rw [h_step, hΦn]
+      rfl
 
 section
 

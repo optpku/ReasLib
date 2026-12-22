@@ -25,11 +25,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance scalarPositivityTwoFormFiniteDimensional
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
 
 omit [T2Space M] in
 theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
@@ -54,7 +50,6 @@ theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone
   have hp := curvatureOperatorPairingAt_pullback_musical hdim g x A ι hmetric u u
   rw [twoFormMetricData_inner_curvatureOperatorEndomorphismAt, ← hu]
   exact hp ▸ hpos.inner_nonneg_left u
-
 
 theorem metricScalarAt_pos_of_curvatureOperator_rank_one
     (g : SmoothRiemannianMetric I M) (x : M)

@@ -282,7 +282,7 @@ abbrev degreewise
   letI : ∀ j : ℕ+ᵒᵈ, SetLike.GradedSMul 𝒜 (𝒢' j) :=
     fun j ↦ gradedSMul (OrderDual.ofDual j)
   GradedModule.degreewise 𝒜 F 𝒢'
-    (fun {i j} f e {x} hx ↦
+    (fun {i j} f e {_} hx ↦
       h𝒢
         (show OrderDual.ofDual j ≤ OrderDual.ofDual i from leOfHom f)
         e hx)
@@ -312,11 +312,11 @@ abbrev coneMap
   letI : ∀ j : ℕ+ᵒᵈ, SetLike.GradedSMul 𝒜 (𝒢' j) :=
     fun j ↦ gradedSMul (OrderDual.ofDual j)
   degreewiseConeMap 𝒜 F s 𝓜 𝒢'
-    (fun {i j} f e {x} hx ↦
+    (fun {i j} f e {_} hx ↦
       h𝒢
         (show OrderDual.ofDual j ≤ OrderDual.ofDual i from leOfHom f)
         e hx)
-    (fun j e {x} hx ↦ h𝓜 (OrderDual.ofDual j) e hx)
+    (fun j e {_} hx ↦ h𝓜 (OrderDual.ofDual j) e hx)
     d (OrderDual.toDual n)
 
 /-- The canonical map from the degree-`d` piece of a positive inverse-system
@@ -343,11 +343,11 @@ noncomputable def limitMap
   letI : ∀ j : ℕ+ᵒᵈ, SetLike.GradedSMul 𝒜 (𝒢' j) :=
     fun j ↦ gradedSMul (OrderDual.ofDual j)
   degreewiseLimitMap 𝒜 F s 𝓜 𝒢'
-    (fun {i j} f e {x} hx ↦
+    (fun {i j} f e {_} hx ↦
       h𝒢
         (show OrderDual.ofDual j ≤ OrderDual.ofDual i from leOfHom f)
         e hx)
-    (fun j e {x} hx ↦ h𝓜 (OrderDual.ofDual j) e hx)
+    (fun j e {_} hx ↦ h𝓜 (OrderDual.ofDual j) e hx)
     d
 
 /-- Projecting `PNat.limitMap` to a positive stage recovers the corresponding
@@ -372,7 +372,7 @@ theorem limitMap_π
       coneMap 𝒜 F s 𝓜 𝒢 h𝒢 h𝓜 d n := by
   let 𝒢' : ∀ j : ℕ+ᵒᵈ, ℤ → Submodule ℤ (F.obj j) :=
     fun j ↦ 𝒢 (OrderDual.ofDual j)
-  letI : ∀ j : ℕ+ᵒᵈ, SetLike.GradedSMul 𝒜 (𝒢' j) :=
+  let : ∀ j : ℕ+ᵒᵈ, SetLike.GradedSMul 𝒜 (𝒢' j) :=
     fun j ↦ gradedSMul (OrderDual.ofDual j)
   exact degreewiseLimitMap_π 𝒜 F s 𝓜 𝒢'
     (fun {i j} f e {x} hx ↦

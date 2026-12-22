@@ -77,7 +77,7 @@ theorem adjoinStage_isSeparable
       change Algebra.IsSeparable F
         ↥(IntermediateField.adjoin (adjoinStage F α i.castSucc) ({α i} : Set K))
       -- Local instance justification (proof-local temporary data): compose the separable simple-adjoin extension with the preceding separable generator stage.
-      letI : Algebra.IsSeparable (adjoinStage F α i.castSucc)
+      let : Algebra.IsSeparable (adjoinStage F α i.castSucc)
           ↥(IntermediateField.adjoin (adjoinStage F α i.castSucc) ({α i} : Set K)) := hnext
       exact Algebra.IsSeparable.trans F (adjoinStage F α i.castSucc)
         ↥(IntermediateField.adjoin (adjoinStage F α i.castSucc) ({α i} : Set K))

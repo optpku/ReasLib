@@ -43,11 +43,11 @@ theorem deTurckRicciRHS_isPointwiseSymm
   simp only [deTurckRicciRHS, add_apply,
     smul_apply, smul_eq_mul, lieDerivMetricClm_apply]
   rw [DifferentialGeometry.Geometry.Curvature.ricciTensor_symm (I := I)
-        (smoothRiemannianMetricToInfty (I := I) g) x v w,
+        g x v w,
     DeTurck.lieDerivMetric_isPointwiseSymm (I := I)
-      (smoothRiemannianMetricToInfty (I := I) g)
-      (DeTurck.deTurckVF (I := I) (smoothRiemannianMetricToInfty (I := I) g)
-        (smoothRiemannianMetricToInfty (I := I) g_bg)) x v w]
+      g
+      (DeTurck.deTurckVF (I := I) g
+        g_bg) x v w]
 
 noncomputable def deTurckRicciRHSChartSecondOrderPart
     (g₀ : SmoothRiemannianMetric I M) :

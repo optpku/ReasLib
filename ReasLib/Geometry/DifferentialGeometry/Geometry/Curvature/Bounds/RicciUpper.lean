@@ -49,8 +49,7 @@ private theorem metricRicciAt_le_half_scalar_of_unit
       Inner.inner Real u u = D.inner u u :=
         MetricFiberData.toCore_inner D u u
       _ = g.inner x u u :=
-        TangentMetricData.inner_eq
-          (tangentMetricData (I := I) g x) u u
+        (tangentMetricData (I := I) g x).realizes_inner u u
       _ = 1 := hu
   have huON : Orthonormal Real ((↑) : ({u} : Set (TangentSpace I x)) →
       TangentSpace I x) := by
@@ -69,7 +68,7 @@ private theorem metricRicciAt_le_half_scalar_of_unit
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner]
     change D.inner (basis i) (basis j) = _
     rw [← MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
@@ -312,7 +311,7 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner]
     change D.inner (orthBasis i) (orthBasis j) = if i = j then (1 : Real) else 0
     rw [← MetricFiberData.toCore_inner D]
     exact orthBasis.inner_eq_ite i j

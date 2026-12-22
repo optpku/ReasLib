@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Sca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Hessian.Scalar
 import Mathlib.Analysis.Convex.Deriv
 
-
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
@@ -23,7 +22,6 @@ open scoped ContDiff Manifold Topology
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
-
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
@@ -66,7 +64,7 @@ theorem deriv_comp_eq_inner_grad_velocity
       exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) t).apply_symm_apply 1,
       fderiv_apply_one_eq_deriv]
   rw [hd, mvfderiv_comp_apply t hfmd hγmd e, he]
-  exact (gradFun_metricDual (I := I) g f (γ t)
+  exact (Operator.inner_gradFun (I := I) g f (γ t)
     ((mfderiv 𝓘(ℝ, ℝ) I γ t : ℝ →L[ℝ] TangentSpace I (γ t)) 1)).symm
 
 omit [InnerProductSpace ℝ E] in
@@ -91,7 +89,6 @@ theorem deriv2_comp_geo_at
     (hf.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (hγ.contMDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl 2))
     (BoundarylessManifold.isInteriorPoint (I := I)) hgeo).symm
-
 
 omit [InnerProductSpace ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in

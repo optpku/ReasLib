@@ -180,7 +180,7 @@ theorem normalizedGradientRicciSoliton_scalar_lower_bound_by_reciprocal_potentia
       change 2 * n ≤ f x₀
       exact (hFlarge.trans hx₀F).le
     have hgradΦ : gradFun (I := I) g Φ x₀ = 0 :=
-      Operator.gradientFun_eq_zero_at_spatial_min (I := I) g hx₀local
+      Operator.gradientFun_eq_zero_of_isLocalMin (I := I) g hx₀local
         ((Φ.contMDiff x₀).mdifferentiableAt (by simp))
     have hlapΦ : 0 ≤ ΔG (I := I) g Φ x₀ := by
       have hmetric : IsMetricCompatible (I := I)

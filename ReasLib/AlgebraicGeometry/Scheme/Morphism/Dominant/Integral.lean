@@ -169,9 +169,9 @@ theorem stalkMap_injective_iff_map_genericPoint_eq
     X.isBasis_affineOpens.exists_subset_of_mem_open
       hxV (f ⁻¹ᵁ V).isOpen
   -- Local instance justification (proof-local temporary data): the exhibited point `x` supplies the nonemptiness of `U` required by the affine generic-point criterion.
-  letI : Nonempty U := ⟨⟨x, hxU⟩⟩
+  let : Nonempty U := ⟨⟨x, hxU⟩⟩
   -- Local instance justification (proof-local temporary data): the exhibited point `f x` supplies the nonemptiness of `V` required by the affine generic-point criterion.
-  letI : Nonempty V := ⟨⟨f x, hxV⟩⟩
+  let : Nonempty V := ⟨⟨f x, hxV⟩⟩
   constructor
   · intro hstalk
     exact (appLE_injective_iff_map_genericPoint_eq f U hU V hV hUV).mp
@@ -211,9 +211,9 @@ theorem isDominant_tfae_of_isIntegral
   tfae_have 2 → 4 := by
     intro hgeneric U V e
     -- Local instance justification (proof-local temporary data): the stored nonempty-affine witness in `U` supplies the temporary instance required by the affine generic-point criterion.
-    letI : Nonempty (U.1 : X.Opens) := U.2.to_subtype
+    let : Nonempty (U.1 : X.Opens) := U.2.to_subtype
     -- Local instance justification (proof-local temporary data): the stored nonempty-affine witness in `V` supplies the temporary instance required by the affine generic-point criterion.
-    letI : Nonempty (V.1 : Y.Opens) := V.2.to_subtype
+    let : Nonempty (V.1 : Y.Opens) := V.2.to_subtype
     exact (appLE_injective_iff_map_genericPoint_eq f (U.1 : X.Opens) U.1.2
       (V.1 : Y.Opens) V.1.2 e).mpr hgeneric
   tfae_have 4 → 3 := by
@@ -232,9 +232,9 @@ theorem isDominant_tfae_of_isIntegral
   tfae_have 3 → 2 := by
     rintro ⟨U, V, e, hinjective⟩
     -- Local instance justification (proof-local temporary data): the stored nonempty-affine witness in `U` supplies the temporary instance required by the affine generic-point criterion.
-    letI : Nonempty (U.1 : X.Opens) := U.2.to_subtype
+    let : Nonempty (U.1 : X.Opens) := U.2.to_subtype
     -- Local instance justification (proof-local temporary data): the stored nonempty-affine witness in `V` supplies the temporary instance required by the affine generic-point criterion.
-    letI : Nonempty (V.1 : Y.Opens) := V.2.to_subtype
+    let : Nonempty (V.1 : Y.Opens) := V.2.to_subtype
     exact (appLE_injective_iff_map_genericPoint_eq f (U.1 : X.Opens) U.1.2
       (V.1 : Y.Opens) V.1.2 e).mp hinjective
   tfae_have 2 → 6 := by

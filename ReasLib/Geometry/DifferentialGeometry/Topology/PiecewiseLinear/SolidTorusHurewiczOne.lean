@@ -45,7 +45,7 @@ private noncomputable def circleModelHomeomorphQ4 : Circle ≃ₜ CircleModelQ4 
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
 
-private theorem int_add_endomorphism_injective_of_surjective (f : ℤ →+ ℤ)
+protected theorem Internal.int_add_endomorphism_injective_of_surjective (f : ℤ →+ ℤ)
     (hs : Function.Surjective f) : Function.Injective f := by
   have hf (z : ℤ) : f z = z * f 1 := by
     conv_lhs => rw [show z = z • (1 : ℤ) by simp]
@@ -98,7 +98,7 @@ theorem IsTopologicalSolidTorus.hurewiczOne_injective {S : Set E3}
     intro z
     obtain ⟨w, hw⟩ := hfM (Multiplicative.ofAdd z)
     exact ⟨w.toAdd, congrArg Multiplicative.toAdd hw⟩
-  have hfi := int_add_endomorphism_injective_of_surjective f hf
+  have hfi := Internal.int_add_endomorphism_injective_of_surjective f hf
   have hfMi : Function.Injective fM := by
     intro a b hab
     apply Multiplicative.toAdd.injective

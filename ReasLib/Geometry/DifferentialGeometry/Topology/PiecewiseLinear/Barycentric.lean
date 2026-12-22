@@ -62,6 +62,20 @@ theorem mem_of_mem_convexHull_of_affineIndependent {s t : Finset E}
 def openSimplex (s : Finset E) : Set E :=
   {x | ∃ w : E → ℝ, (∀ v ∈ s, 0 < w v) ∧ ∑ v ∈ s, w v = 1 ∧ ∑ v ∈ s, w v • v = x}
 
+theorem convex_openSimplex {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (s : Finset E) : Convex ℝ (openSimplex s) := by
+  rintro x ⟨u, hu, hu₁, hux⟩ y ⟨v, hv, hv₁, hvy⟩ a b ha hb hab
+  refine ⟨fun w => a * u w + b * v w, ?_, ?_, ?_⟩
+  · intro w hw
+    rcases ha.eq_or_lt with rfl | ha'
+    · have hb' : b = 1 := by simpa using hab
+      simpa [hb'] using hv w hw
+    · exact add_pos_of_pos_of_nonneg (mul_pos ha' (hu w hw)) (mul_nonneg hb (hv w hw).le)
+  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hu₁, hv₁]
+    simpa using hab
+  · simp_rw [add_smul, mul_smul]
+    rw [Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.smul_sum, hux, hvy]
+
 theorem openSimplex_subset_convexHull (s : Finset E) :
     openSimplex s ⊆ convexHull ℝ (s : Set E) := by
   rintro x ⟨w, hw₀, hw₁, hwx⟩

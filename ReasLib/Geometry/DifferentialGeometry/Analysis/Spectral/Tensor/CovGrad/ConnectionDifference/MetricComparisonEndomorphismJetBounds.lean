@@ -72,7 +72,8 @@ def metricComparisonEndomorphismField (g₀ g₁ : SmoothRiemannianMetric I M) :
             (I := I) g₁ b (g₀.inner b (Y b)).toLinearMap)) := by
       apply metricSharp_contMDiff_total (I := I) g₁
       intro γ j
-      exact metricFlat_chartComponent_contMDiffOn (I := I) g₀ Y γ j
+      exact DifferentialGeometry.Tensor.Coordinates.inner_chartBasisVec_contMDiffOn
+        g₀ Y γ j Y.contMDiff.contMDiffOn
     refine hsharpY.congr (fun x => ?_)
     rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM_eq_metricSharp]
 
@@ -273,24 +274,6 @@ private lemma master_isolation' (g₀ g₁ : SmoothRiemannianMetric I M) (w : �
   rw [slotInsertIter_recovery_comp_eq_id (I := I) (M := M) g₀ g₁ w x]
   rw [ContinuousLinearMap.id_comp]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma cotangentToDual_slotInsertEndoFib (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (om : Tensor0SSpace 1 I x)
-    (w : TangentSpace I x) :
-    cotangentToDual (I := I)
-        (slotInsertEndomorphism (I := I) (M := M) 1 0 x Λ om) w =
-      cotangentToDual (I := I) om (Λ w) := by
-  rw [cotangentToDual_apply, cotangentToDual_apply]
-  change Tensor0SSpace.eval (slotInsertEndomorphism (I := I) (M := M) 1 0 x Λ om)
-      (fun _ : Fin 1 => w) = Tensor0SSpace.eval om (fun _ : Fin 1 => Λ w)
-  rw [slotInsertEndomorphism_apply_natural]
-  congr 1
-  funext k
-  fin_cases k
-  simp
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 /-- On covectors, lowering after raising is precomposition by the
@@ -309,7 +292,7 @@ theorem sharpFlatEndoCc_eq_slotInsert (g₀ g₁ : SmoothRiemannianMetric I M) :
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
   change cotangentToDual (g0FlatCLM g₀ x (inverseMetricSharpFib g₁ x om)) w =
     cotangentToDual (slotInsertEndomorphism 1 0 x (metricComparisonEndomorphism g₀ g₁ x) om) w
-  rw [cotangentToDual_g0FlatCLM, cotangentToDual_slotInsertEndoFib, inner_sharp_mixed]
+  rw [cotangentToDual_g0FlatCLM, cotangent_slot_apply, inner_sharp_mixed]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -332,7 +315,7 @@ private lemma slotInsertEndoCc_gInvDiffRaised_eq_cometricRaise
   simp only [slotInsertEndoCc_toSection]
   rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₁ g₀ x) =
       metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (metricComparisonDifferenceEndomorphism (I := I) g₁ g₀ x) om w]
   rw [← cotangentToDualLinear_apply, ← inverseMetricSharpFib_inner]
   rw [g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)

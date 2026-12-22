@@ -206,7 +206,7 @@ namespace VelocityDetection.Effective
 open Turing
 
 def ComputableReal (x : ℝ) : Prop :=
-  ∃ q : ℕ → ℚ, Computable q ∧ ∀ k, |x-(q k:ℝ)| ≤ (accuracy k:ℝ)
+  ∃ q : ℕ → ℚ, Computable q ∧ ∀ k, |x-(q k:ℝ)| ≤ (dyadicTolerance k:ℝ)
 
 end VelocityDetection.Effective
 end

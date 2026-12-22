@@ -230,7 +230,7 @@ theorem coe_truncateStoppingTimeToNat_eq_min {Ω : Type u} (τ : Ω → ℕ∞) 
     (fun ω ↦ (truncateStoppingTimeToNat τ n ω : ℕ∞)) = fun ω ↦ min (n : ℕ∞) (τ ω) := by
   funext ω
   by_cases h : τ ω ≤ n
-  · rw [truncateStoppingTimeToNat, dif_pos h, min_eq_right h]
+  · rw [truncateStoppingTimeToNat, dite_eq_left h, min_eq_right h]
     exact WithTop.coe_untop (τ ω) _
   · simp [truncateStoppingTimeToNat, h, min_eq_left (le_of_not_ge h)]
 
@@ -460,7 +460,7 @@ private lemma stoppedValue_min_const_min_eq_stoppedProcess
             rw [min_eq_left (le_trans (min_le_left _ _) hst')]
   -- Proof comment: after reducing the nested minimum to the canonical `s ∧ σ`, both sides are
   -- the same stopped value.
-  simpa [hmin]
+  simp [hmin]
 
 private lemma stoppedValue_stoppedProcess_const_eq_stoppedValue
     {X : NNReal → Ω → E} {ρ : Ω → ENNReal} {T : NNReal}

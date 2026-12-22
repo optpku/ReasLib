@@ -23,16 +23,13 @@ pullback square.  The cone and stability consequences are layered separately.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor
 
-open IsStronglyCartesian IsHomLift IsPreFibered
+open IsStronglyCartesian _root_.CategoryTheory.Functor.IsHomLift _root_.CategoryTheory.Functor.IsPreFibered
 
 variable {C : Type u₁} [Category.{v₁} C]
 variable {E : Type u₂} [Category.{v₂} E]

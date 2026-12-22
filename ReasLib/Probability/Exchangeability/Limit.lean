@@ -199,7 +199,7 @@ private theorem measurable_tailApproxSummand
   have htuple :
       Measurable[tailStage (X := X) l]
         (fun ω ↦ fun i : Fin k ↦ X (ρ (Fin.castLE hkn i)) ω) := by
-    letI : MeasurableSpace Ω := tailStage (X := X) l
+    let : MeasurableSpace Ω := tailStage (X := X) l
     exact Measurable.of_eval hcoord
   have hcore :
       Measurable[tailStage (X := X) l]
@@ -219,6 +219,7 @@ private theorem measurable_tailApproxSummand
   change Measurable[tailStage (X := X) l] (fun ω ↦ ψ (permutePrefix n ρ (Xseq ω)))
   rwa [hEq]
 
+omit [MeasurableSpace Ω] in
 /-- The tail truncation is measurable for the fixed tail stage. -/
 private theorem tailApprox_measurable
     (hφ_meas : Measurable φ) (l n : ℕ) :

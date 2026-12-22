@@ -133,8 +133,6 @@ theorem SphericalCutCapTransition.poincareControlled_of_discardedComponentsRound
     (componentwiseConnectedSumStandardFactor_of_componentwiseStandardFactor E.discarded
       (componentwiseStandardFactor_of_discardedComponentsRoundOrSphereProduct E.discarded h))
 
-alias RetainedCoreObservationTower.hasPoincareStandardDiscarded_of_componentwiseDiscardedGeometry := _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.RetainedCoreObservationTower.hasPoincareStandardDiscarded_of_discardedSideGeometry
-
 theorem ClosedOrientedManifold.disjoint_componentSet_of_ne (D : ClosedOrientedManifold.{u} 3)
     {C C' : ConnectedComponents D.Carrier} (h : C ≠ C') :
     Disjoint (D.componentSet C) (D.componentSet C') := by

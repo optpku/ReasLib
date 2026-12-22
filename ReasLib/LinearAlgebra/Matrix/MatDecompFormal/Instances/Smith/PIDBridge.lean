@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.Data.Fin.Lift
 import Mathlib.LinearAlgebra.Matrix.Basis
 import ReasLib.LinearAlgebra.Basis.SmithNormalForm
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
@@ -143,27 +144,19 @@ variable {M : Type v} [AddCommGroup M] [Module R M]
 variable {ι : Type u} [Fintype ι] [DecidableEq ι]
 variable {N : Submodule R M} {rank : ℕ}
 
-/-- Lift finite Smith-rank indices into the same universe as the ambient basis index. -/
-abbrev PIDSmithRankIdx (rank : ℕ) : Type u :=
-  ULift.{u, 0} (Fin rank)
-
-/-- The canonical equivalence from `Fin rank` to its universe lift. -/
-def pidSmithRankEquiv (rank : ℕ) : Fin rank ≃ ULift.{u, 0} (Fin rank) :=
-  Equiv.ulift.symm
-
 /-- Smith bases for a submodule inclusion and adjacent divisibility of their
 coefficients give rectangular Smith pivot data, with the column index lifted. -/
 noncomputable def smithNormalFormData_of_basisSmithNormalForm
     (snf : Module.Basis.SmithNormalForm N ι rank)
     (hchain : ∀ k : Fin rank, (hnext : (k : Nat) + 1 < rank) →
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩) :
-    SmithNormalFormData (R := R) (m := ι) (n := PIDSmithRankIdx rank)
-      (fun i (j : PIDSmithRankIdx rank) =>
+    SmithNormalFormData (R := R) (m := ι) (n := Fin.Lift rank)
+      (fun i (j : Fin.Lift rank) =>
         LinearMap.toMatrix snf.bN snf.bM N.subtype i j.down) where
-  r := PIDSmithRankIdx rank
+  r := Fin.Lift rank
   fintype_r := inferInstance
   order :=
-    (finCongr (by simp [PIDSmithRankIdx])).trans (pidSmithRankEquiv rank)
+    (finCongr (by simp [Fin.Lift])).trans (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)
   row := fun k => snf.f k.down
   col := fun k => k
   diag := fun k => snf.a k.down
@@ -181,8 +174,7 @@ noncomputable def smithNormalFormData_of_basisSmithNormalForm
     have hrepr :
         (snf.bM.repr ((snf.bN k.down : N) : M)) (snf.f k.down) =
           snf.a k.down := by
-      simpa using
-        congrArg (fun x : M => snf.bM.repr x (snf.f k.down)) (snf.snf k.down)
+      simp
     exact hrepr
   entry_zero := by
     intro i j h
@@ -195,11 +187,11 @@ noncomputable def smithNormalFormData_of_basisSmithNormalForm
     simp [hne]
   divides_chain := by
     intro k hnext
-    let e : Fin (Fintype.card (PIDSmithRankIdx rank)) ≃ Fin rank :=
-      finCongr (by simp [PIDSmithRankIdx])
+    let e : Fin (Fintype.card (Fin.Lift rank)) ≃ Fin rank :=
+      finCongr (by simp [Fin.Lift])
     have hnext' : (e k : Nat) + 1 < rank := by
-      simpa [e, finCongr, PIDSmithRankIdx] using hnext
-    simpa [e, finCongr, PIDSmithRankIdx, pidSmithRankEquiv] using! hchain (e k) hnext'
+      simpa [e, finCongr, Fin.Lift] using hnext
+    simpa [e, finCongr, Fin.Lift] using! hchain (e k) hnext'
 
 /--
 The inclusion matrix in Smith bases, with column indices lifted to the ambient
@@ -209,8 +201,8 @@ theorem isSmithNormalForm_of_basisSmithNormalForm
     (snf : Module.Basis.SmithNormalForm N ι rank)
     (hchain : ∀ k : Fin rank, (hnext : (k : Nat) + 1 < rank) →
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩) :
-    IsSmithNormalForm (R := R) (m := ι) (n := PIDSmithRankIdx rank)
-      (fun i (j : PIDSmithRankIdx rank) =>
+    IsSmithNormalForm (R := R) (m := ι) (n := Fin.Lift rank)
+      (fun i (j : Fin.Lift rank) =>
         LinearMap.toMatrix snf.bN snf.bM N.subtype i j.down) :=
   ⟨smithNormalFormData_of_basisSmithNormalForm snf hchain⟩
 
@@ -224,15 +216,15 @@ theorem isSmithNormalForm_of_basisSmithNormalForm_reindex
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩) :
     IsSmithNormalForm
       (LinearMap.toMatrix
-        (snf.bN.reindex (pidSmithRankEquiv rank)) snf.bM N.subtype) := by
+        (snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)) snf.bM N.subtype) := by
   classical
   have hmat :
       LinearMap.toMatrix
-          (snf.bN.reindex (pidSmithRankEquiv rank)) snf.bM N.subtype =
-        (fun i (j : PIDSmithRankIdx rank) =>
+          (snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)) snf.bM N.subtype =
+        (fun i (j : Fin.Lift rank) =>
           LinearMap.toMatrix snf.bN snf.bM N.subtype i j.down) := by
     ext i j
-    simp [LinearMap.toMatrix_apply, Module.Basis.reindex_apply, pidSmithRankEquiv]
+    simp [LinearMap.toMatrix_apply, Module.Basis.reindex_apply]
   rw [hmat]
   exact isSmithNormalForm_of_basisSmithNormalForm snf hchain
 
@@ -246,9 +238,9 @@ theorem hasSmithNormalForm_subtype_matrix_of_basisSmithNormalForm
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩) :
   HasSmithNormalForm
       (LinearMap.toMatrix
-        (snf.bN.reindex (pidSmithRankEquiv rank)) b N.subtype) := by
+        (snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)) b N.subtype) := by
   classical
-  let bN := snf.bN.reindex (pidSmithRankEquiv rank)
+  let bN := snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)
   let A := LinearMap.toMatrix bN b N.subtype
   let D := LinearMap.toMatrix bN snf.bM N.subtype
   refine ⟨snf.bM.toMatrix b, 1, D,
@@ -502,11 +494,11 @@ noncomputable def projectionSplitEquivDataOfRangeRestrictPid
     (M := n → R)
     (P := LinearMap.range (Matrix.toLin' A))
     (r := r)
-    (k := PIDSmithRankIdx kb.1)
+    (k := Fin.Lift kb.1)
     (f := (Matrix.toLin' A).rangeRestrict)
     (br := br)
     (hf := LinearMap.range_rangeRestrict (Matrix.toLin' A))
-    (bk := kb.2.reindex (pidSmithRankEquiv kb.1))
+    (bk := kb.2.reindex (Equiv.ulift.symm : Fin kb.1 ≃ Fin.Lift kb.1))
 
 private noncomputable def indexEquivOfProdBasis
     {R : Type u} [CommRing R] [InvariantBasisNumber R]
@@ -746,11 +738,11 @@ theorem hasSmithNormalForm_of_basisSmithNormalForm_and_projectionSplit
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩)
     (split :
       ProjectionSplitEquivData R (Matrix.toLin' A).rangeRestrict
-        (snf.bN.reindex (pidSmithRankEquiv rank)))
+        (snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)))
     (colEquiv : n ≃ ULift.{u, 0} (Fin rank) ⊕ split.kerIdx) :
     HasSmithNormalForm A := by
   classical
-  let br := snf.bN.reindex (pidSmithRankEquiv rank)
+  let br := snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)
   have hIncl :
       HasSmithNormalForm
         (LinearMap.toMatrix br (Pi.basisFun R m)
@@ -781,7 +773,7 @@ theorem hasSmithNormalForm_of_basisSmithNormalForm
       snf.a k ∣ snf.a ⟨(k : Nat) + 1, hnext⟩) :
     HasSmithNormalForm A := by
   classical
-  let br := snf.bN.reindex (pidSmithRankEquiv rank)
+  let br := snf.bN.reindex (Equiv.ulift.symm : Fin rank ≃ Fin.Lift rank)
   let split := projectionSplitEquivDataOfRangeRestrictPid (R := R) (A := A) br
   let colEquiv := colEquivOfProjectionSplitEquivData (R := R) (A := A) br split
   exact hasSmithNormalForm_of_basisSmithNormalForm_and_projectionSplit
@@ -964,9 +956,10 @@ theorem exists_smith_descent_step_of_hasSmithNormalForm
           rw [← hEq]
     simpa [hrewrite] using hready
 
-/-- Smith bases of the range inclusion and a splitting of the range
-restriction give attainable Smith normal form over a principal ideal domain. -/
-private theorem exists_smith_normal_form_pid_bridge_direct
+/-- Every rectangular matrix on finite, linearly ordered axes over a PID
+admits invertible left and right factors taking it to Smith normal form, with
+successive pivots ordered by divisibility. -/
+theorem exists_smith_normal_form
     {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
     {m n : Type u} [Fintype m] [DecidableEq m] [LinearOrder m]
     [Fintype n] [DecidableEq n] [LinearOrder n]
@@ -990,7 +983,7 @@ noncomputable def smithStepOracle_pid
   classical
   let step (A : Matrix m n R) :=
     exists_smith_descent_step_of_hasSmithNormalForm
-      (exists_smith_normal_form_pid_bridge_direct (R := R) A)
+      (exists_smith_normal_form (R := R) A)
   exact
     { P := fun A => Classical.choose (step A)
       Q := fun A => Classical.choose (Classical.choose_spec (step A))
@@ -1003,22 +996,6 @@ noncomputable def smithStepOracle_pid
       descentReady := by
         intro A
         exact (Classical.choose_spec (Classical.choose_spec (step A))).2.2 }
-
-/-- Every rectangular matrix on finite, linearly ordered axes over a PID
-admits invertible left and right factors taking it to Smith normal form, with
-successive pivots ordered by divisibility. -/
-theorem exists_smith_normal_form
-    {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
-    {m n : Type u} [Fintype m] [DecidableEq m] [LinearOrder m]
-    [Fintype n] [DecidableEq n] [LinearOrder n]
-    (A : Matrix m n R) :
-    HasSmithNormalForm A := by
-  exact exists_smith_normal_form_framework_oracle
-    (R := R)
-    (fun {p q} [Fintype p] [DecidableEq p] [LinearOrder p] [Nonempty p]
-      [Fintype q] [DecidableEq q] [LinearOrder q] [Nonempty q] =>
-        smithStepOracle_pid (R := R) p q)
-    A
 
 end FrameworkRoute
 

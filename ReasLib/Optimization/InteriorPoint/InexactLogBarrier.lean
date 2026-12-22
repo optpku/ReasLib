@@ -210,32 +210,6 @@ theorem initialState_isStageState
   · exact method.initialNewtonMatrix_nonsingular
   · exact method.initialDirection_eq
 
-/-- The log-barrier Newton matrix at the initial iterate and penalty parameter is nonsingular. -/
-theorem initialNewtonMatrix_nonsingularAt
-    (method : InexactLogBarrier n m) :
-    LogBarrier.NewtonMatrixNonsingular
-      method.constraint
-      method.objectiveHessian
-      method.constraintHessian
-      method.initialState.penaltyParameter
-      method.initialState.iterate := by
-  -- Project the stored nonsingularity assumption from the method data.
-  simpa using method.initialNewtonMatrix_nonsingular
-
-/-- The recorded initial direction equals the log-barrier Newton direction at the initial state. -/
-theorem initialDirection_eq_formula
-    (method : InexactLogBarrier n m) :
-    method.initialState.direction =
-      LogBarrier.direction
-        method.objective
-        method.constraint
-        method.objectiveHessian
-        method.constraintHessian
-        method.initialState.penaltyParameter
-        method.initialState.iterate := by
-  -- Project the stored initial direction formula from the method data.
-  simpa using method.initialDirection_eq
-
 /-- The steplength rule requires a nonzero direction and either the full-step or the
 boundary-step case of the log-barrier line search. -/
 @[expose] def StepSizeSpec

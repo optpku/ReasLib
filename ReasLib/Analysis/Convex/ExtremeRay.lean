@@ -41,6 +41,25 @@ convex set is a ray translated to an extreme point.
 
 public section
 
+/-- If a weighted sum of two nonnegative reals is zero and both weights are positive,
+both reals vanish. -/
+private lemma Real.eq_zero_of_positive_weighted_sum_eq_zero
+    {μ₁ μ₂ a b : ℝ}
+    (hμ₁ : 0 < μ₁)
+    (hμ₂ : 0 < μ₂)
+    (ha : 0 ≤ a)
+    (hb : 0 ≤ b)
+    (hsum : μ₁ * a + μ₂ * b = 0) :
+    a = 0 ∧ b = 0 := by
+  -- Each weighted term is nonnegative, so their sum can vanish only termwise.
+  have hμ₁a_nonneg : 0 ≤ μ₁ * a := mul_nonneg (le_of_lt hμ₁) ha
+  have hμ₂b_nonneg : 0 ≤ μ₂ * b := mul_nonneg (le_of_lt hμ₂) hb
+  obtain ⟨hμ₁a_zero, hμ₂b_zero⟩ :=
+    (add_eq_zero_iff_of_nonneg hμ₁a_nonneg hμ₂b_nonneg).mp hsum
+  constructor
+  · exact (mul_eq_zero.mp hμ₁a_zero).resolve_left hμ₁.ne'
+  · exact (mul_eq_zero.mp hμ₂b_zero).resolve_left hμ₂.ne'
+
 universe u
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
@@ -577,7 +596,7 @@ lemma eq_singleton_add_ray_of_extremePoint
       let z : E := xbar + (-μ) • r
       have hz_mem : z ∈ F := by
         have hr_rec : r ∈ recessionCone ℝ F := by
-          simpa [hF_recession] using Conic.ray_self_mem (R := ℝ) r
+          simp [hF_recession]
         -- Moving forward from the extreme point stays inside `F`.
         exact (mem_recessionCone_iff.mp hr_rec) hxbar_mem (-μ) (neg_nonneg.mpr hμ_lt.le)
       have hx_ne : x ≠ xbar := by

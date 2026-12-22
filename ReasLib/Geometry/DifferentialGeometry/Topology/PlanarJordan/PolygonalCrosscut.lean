@@ -23,7 +23,8 @@ theorem exists_homeomorph_polygonal_crosscut
   have hpq : p ≠ q := by
     obtain ⟨f, _, hi, _, hf0, hf1⟩ := hP
     intro hpq
-    exact zero_ne_one (hi zero_mem_I one_mem_I (hf0.trans (hpq.trans hf1.symm)))
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
+      (hf0.trans (hpq.trans hf1.symm)))
   obtain ⟨Q, hQ⟩ := hD.exists_isCrosscut hp hq hpq
   obtain ⟨f⟩ := exists_arcHomeo hP hQ.arc
   have hinside : inside (frontier D) = interior D := hD.interior_eq_inside_frontier.symm

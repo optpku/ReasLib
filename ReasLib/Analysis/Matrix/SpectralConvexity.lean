@@ -161,7 +161,7 @@ its diagonal vector. -/
 lemma norm_diagonal_eq_norm (x : Fin n → ℝ) :
     ‖(Matrix.diagonal x : Mₙ)‖ = ‖WithLp.toLp (p := (2 : ENNReal)) x‖ := by
   -- Use the Frobenius-diagonal norm bridge directly instead of recomputing the entrywise sum.
-  simpa using Matrix.frobenius_norm_diagonal x
+  simp
 
 -- Proof sketch: diagonalize `X` in an ordered eigenbasis, use Frobenius-norm invariance under the
 -- corresponding orthogonal conjugation, and then collapse the diagonal case to the `ℓ₂` norm of
@@ -180,7 +180,7 @@ lemma norm_symmetricEigenvalues_eq (X : 𝕊) :
   -- After diagonalization, the matrix norm is the Euclidean norm of the diagonal.
   calc
     ‖WithLp.toLp (p := (2 : ENNReal)) (symmetricEigenvalues X)‖ = ‖D‖ := by
-      simpa [D] using (norm_diagonal_eq_norm (symmetricEigenvalues X)).symm
+      simp [D]
     _ = ‖X‖ := hnorm.symm
 
 -- Proof sketch: combine the dot-product description of the partial sum with Cauchy--Schwarz, then
@@ -294,7 +294,7 @@ lemma spectralPartialSum_le_add_sqrt_mul_norm
     -- Rewrite `X` as `Z + (X - Z)` and use linearity of the trace.
     have hdecomp : (X : Mₙ) = (Z : Mₙ) + ((X - Z : 𝕊) : Mₙ) := by
       ext i j
-      simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+      simp [sub_eq_add_neg, add_comm, add_left_comm]
     rw [hdecomp, Matrix.add_mul, Matrix.trace_add]
   have hinc :
       Matrix.trace ((((X - Z : 𝕊) : Mₙ) * (Y : Mₙ))) ≤ Real.sqrt k * ‖X - Z‖ := by

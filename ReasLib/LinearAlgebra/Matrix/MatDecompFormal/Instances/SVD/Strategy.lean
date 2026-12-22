@@ -27,14 +27,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Row tail index obtained by removing the distinguished head row. -/
-abbrev SVDTailRowIdx (m : Type*) [Fintype m] [LinearOrder m] [Nonempty m] :=
-  { i : m // i ≠ headElem (α := m) }
-
-/-- Column tail index obtained by removing the distinguished head column. -/
-abbrev SVDTailColIdx (n : Type*) [Fintype n] [LinearOrder n] [Nonempty n] :=
-  { j : n // j ≠ headElem (α := n) }
-
 /--
 For nonempty row and column index types, a matrix is block-ready if the two
 off-diagonal head blocks vanish after head-tail reindexing and the top-left
@@ -70,12 +62,12 @@ theorem svdBlockReady_iff
       simpa only [Matrix.toBlocks₁₂, Matrix.of_apply, Matrix.reindex_apply,
         Matrix.submatrix_apply, headTailEquiv_symm_apply_inl,
         headTailEquiv_symm_apply_inr, Matrix.zero_apply] using
-        congrArg (fun B : Matrix Unit (SVDTailColIdx n) ℂ => B () ⟨j, hj⟩) h₁₂
+        congrArg (fun B : Matrix Unit (TailIdx n) ℂ => B () ⟨j, hj⟩) h₁₂
     · intro i hi
       simpa only [Matrix.toBlocks₂₁, Matrix.of_apply, Matrix.reindex_apply,
         Matrix.submatrix_apply, headTailEquiv_symm_apply_inl,
         headTailEquiv_symm_apply_inr, Matrix.zero_apply] using
-        congrArg (fun B : Matrix (SVDTailRowIdx m) Unit ℂ => B ⟨i, hi⟩ ()) h₂₁
+        congrArg (fun B : Matrix (TailIdx m) Unit ℂ => B ⟨i, hi⟩ ()) h₂₁
   · rintro ⟨σ, hσ, hhead, hrow, hcol⟩
     refine ⟨σ, hσ, ?_, ?_, ?_⟩
     · apply Matrix.ext
@@ -173,7 +165,7 @@ noncomputable def svdTwoSidedUnitaryTransform
 noncomputable def svdHeadTailReduction
     (m n : Type*) [Fintype m] [LinearOrder m] [Nonempty m]
     [Fintype n] [LinearOrder n] [Nonempty n] :
-    ReductionMethod m n (SVDTailRowIdx m) (SVDTailColIdx n) ℂ :=
+    ReductionMethod m n (TailIdx m) (TailIdx n) ℂ :=
   SubmatrixMethod
     (headTailEquiv (α := m))
     (headTailEquiv (α := n))
@@ -189,8 +181,8 @@ noncomputable def svd_strategy_core
         [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
         SVDSimilarityOracle m n) :
     RectStrategyCore ℂ where
-  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @SVDTailRowIdx m fm om nm
-  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @SVDTailColIdx n fn on nn
+  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @TailIdx m fm om nm
+  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @TailIdx n fn on nn
   rowSliceFintype := by
     intro m n fm dm om nm fn dn on nn
     infer_instance
@@ -217,24 +209,24 @@ noncomputable def svd_strategy_core
         goal_is_sliceable := rfl
         μ := fun _ => min (Fintype.card m) (Fintype.card n)
         μ_slice := fun _ =>
-          min (Fintype.card (SVDTailRowIdx m)) (Fintype.card (SVDTailColIdx n))
+          min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n))
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
           have hrow :
-              Fintype.card (SVDTailRowIdx m) < Fintype.card m :=
+              Fintype.card (TailIdx m) < Fintype.card m :=
             Framework.headTail_card_lt (α := m)
           have hcol :
-              Fintype.card (SVDTailColIdx n) < Fintype.card n :=
+              Fintype.card (TailIdx n) < Fintype.card n :=
             Framework.headTail_card_lt (α := n)
           have hmin_row :
-              min (Fintype.card (SVDTailRowIdx m)) (Fintype.card (SVDTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card m :=
             lt_of_le_of_lt (Nat.min_le_left _ _) hrow
           have hmin_col :
-              min (Fintype.card (SVDTailRowIdx m)) (Fintype.card (SVDTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card n :=
             lt_of_le_of_lt (Nat.min_le_right _ _) hcol
           exact lt_min hmin_row hmin_col }

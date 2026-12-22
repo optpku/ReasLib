@@ -47,19 +47,19 @@ abbrev underlyingModuleMap {A B : S.QcAlgebraUnder} (f : A ⟶ B) :
     underlyingModule S A ⟶ underlyingModule S B := by
   let alpha := ((forget S).map f).right
   let raw :
-      SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (sheaf S A)) ⟶
+      SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (sheaf S A)) ⟶
         (restrictionAlong ((forget S).map f).right).obj
-          (SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (sheaf S B))) := by
+          (SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (sheaf S B))) := by
     let rawPush :=
       SheafOfModules.unitToPushforwardObjUnit
         (SheafOfModules.ChangeOfRings.homOverId
-          (ringSheafMap (J := Opens.grothendieckTopology S) alpha))
+          (Sheaf.ringSheafOfCommMap (J := Opens.grothendieckTopology S) alpha))
     exact rawPush ≫
       (SheafOfModules.ChangeOfRings.pushforwardIso
-        (ringSheafMap (J := Opens.grothendieckTopology S) alpha)).hom.app
-        (SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (sheaf S B)))
+        (Sheaf.ringSheafOfCommMap (J := Opens.grothendieckTopology S) alpha)).hom.app
+        (SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (sheaf S B)))
   have hcomp : A.obj.hom ≫ ((forget S).map f).right = B.obj.hom := by
-    simpa using (((forget S).map f).w).symm
+    simp
   let raw :
       underlyingModule S A ⟶
         (restrictionAlong (A.obj.hom ≫ ((forget S).map f).right)).obj

@@ -89,7 +89,7 @@ class IsExactLineSearchStepOnNonnegativeRay (f : E → ℝ) (x d : E) (αk : ℝ
 since it strictly improves on the profile value at zero. -/
 theorem IsExactLineSearchStep.toIsExactLineSearchStepOnNonnegativeRay
     {f : E → ℝ} {x d : E} {αk : ℝ}
-    (h : IsExactLineSearchStep f x d αk) :
+    [h : IsExactLineSearchStep f x d αk] :
     IsExactLineSearchStepOnNonnegativeRay f x d αk := by
   refine ⟨le_of_lt h.toIsLineSearchStep.step_pos, ?_⟩
   refine isMinOn_iff.mpr ?_
@@ -99,11 +99,7 @@ theorem IsExactLineSearchStep.toIsExactLineSearchStepOnNonnegativeRay
   · exact (isMinOn_iff.mp h.isMinOn) α hα'
   · exact le_of_lt h.toIsLineSearchStep.strictDescent
 
-/-- A positive-ray exact step with strict descent from zero is exact on the nonnegative ray. -/
-instance isExactLineSearchStepOnNonnegativeRayOfIsExactLineSearchStep
-    {f : E → ℝ} {x d : E} {αk : ℝ} [h : IsExactLineSearchStep f x d αk] :
-    IsExactLineSearchStepOnNonnegativeRay f x d αk :=
-  h.toIsExactLineSearchStepOnNonnegativeRay
+attribute [instance] IsExactLineSearchStep.toIsExactLineSearchStepOnNonnegativeRay
 
 /-- A step is exact on the nonnegative ray if and only if its parameter is nonnegative
 and its profile value is at most the value at every nonnegative parameter. -/
@@ -153,13 +149,6 @@ from `α = 0`. -/
 class IsInexactLineSearchStep [Add E] [SMul ℝ E] (acceptable : ℝ → Prop) (f : E → ℝ)
     (x d : E) (α : ℝ) : Prop extends IsLineSearchStep f x d α where
   acceptedDescent : acceptable (LineSearch.profile f x d 0 - LineSearch.profile f x d α)
-
-/-- Every inexact line-search step is, in particular, a line-search step. -/
-theorem IsInexactLineSearchStep.isLineSearchStep [Add E] [SMul ℝ E]
-    {acceptable : ℝ → Prop} {f : E → ℝ} {x d : E} {α : ℝ}
-    (hInexact : IsInexactLineSearchStep acceptable f x d α) :
-    IsLineSearchStep f x d α :=
-  hInexact.toIsLineSearchStep
 
 /-- An inexact line-search step is exactly a line-search step for which the acceptance test
 holds on the difference between the profile value at zero and the value at the step. -/

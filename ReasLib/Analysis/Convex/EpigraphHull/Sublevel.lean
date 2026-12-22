@@ -94,7 +94,7 @@ lemma ERealConvex.exists_epigraphHull_height_lt_one_add {n : ℕ} {ι : Sort _}
     simpa [hdef] using hlt'
   have hexists : ∃ a ∈ A, a < ((1 + ε : ℝ) : EReal) := by
     by_contra hcontra
-    push_neg at hcontra
+    push Not at hcontra
     have hle' : ((1 + ε : ℝ) : EReal) ≤ sInf A := by
       refine le_sInf ?_
       intro a ha

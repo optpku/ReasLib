@@ -287,15 +287,12 @@ private theorem augmentedCellSideOfSplit
     exact Finset.card_pos.mpr ⟨0, by simpa [s] using zero_mem_augmentedBreakpoints (hpiece := hpiece) (f := f)⟩
   have hleft_mem :
       e (consecutiveLeft hs_pos i) ∈ s := by
-    simpa [s, e, augmentedBreakpointOrderEmb] using
-      Finset.orderEmbOfFin_mem s rfl (consecutiveLeft hs_pos i)
+    simp [s, e, augmentedBreakpointOrderEmb]
   have hright_mem :
       e (consecutiveRight hs_pos i) ∈ s := by
-    simpa [s, e, augmentedBreakpointOrderEmb] using
-      Finset.orderEmbOfFin_mem s rfl (consecutiveRight hs_pos i)
+    simp [s, e, augmentedBreakpointOrderEmb]
   constructor
-  · intro hi
-    intro x hx
+  · intro hi x hx
     have hx_left := (mem_augmentedBreakpoints_unitInterval hf₀ hf₁ (hpiece := hpiece) hleft_mem).1
     have hright_le :
         e (consecutiveRight hs_pos i) ≤ 1 - f := by
@@ -305,8 +302,7 @@ private theorem augmentedCellSideOfSplit
         omega
       exact by simpa [e, hsplit] using e.monotone hindex
     exact ⟨hx_left.trans hx.1, hx.2.trans hright_le⟩
-  · intro hi
-    intro x hx
+  · intro hi x hx
     have hleft_ge :
         1 - f ≤ e (consecutiveLeft hs_pos i) := by
       have hindex : split ≤ consecutiveLeft hs_pos i := by
@@ -661,22 +657,6 @@ private theorem periodicEqOn_translateUnit
     _ = sigma * (x - 1) + d := hbase hx_base
     _ = sigma * x + (d - sigma) := by ring
 
-/-- Affine data on a unit translate descends back to the base interval
-for `1`-periodic functions. -/
-private theorem periodicEqOn_untranslateUnit
-    {φ : ℝ → ℝ} (hperiodic : Function.Periodic φ 1)
-    {a b sigma d : ℝ}
-    (hshift : Set.EqOn φ (fun x ↦ sigma * x + d) (Set.Icc (a + 1) (b + 1))) :
-    Set.EqOn φ (fun x ↦ sigma * x + (sigma + d)) (Set.Icc a b) := by
-  intro x hx
-  have hx_shift : x + 1 ∈ Set.Icc (a + 1) (b + 1) := by
-    constructor <;> linarith [hx.1, hx.2]
-  -- Compare the base point with its unit translate and then rewrite the translated affine model.
-  calc
-    φ x = φ (x + 1) := by simpa using (hperiodic x).symm
-    _ = sigma * (x + 1) + d := hshift hx_shift
-    _ = sigma * x + (sigma + d) := by ring
-
 /-- Matching affine formulas with a common slope on `[0, ε]`,
 `[a, b - ε]`, and `[a, b]` force additivity on the left transport rectangle. -/
 private theorem affineAdditivityOnLeftRectangle
@@ -1003,11 +983,11 @@ private theorem midpointComponentsAffineOnRightSlopeInterval
   refine ⟨sigma₁, sigma₁ + d₁', sigma₂, sigma₂ + d₂', ?_, ?_⟩
   · -- Pull the shifted affine model back by one period to recover an intercept form on `[a, b]`.
     intro x hx
-    have hbase := periodicEqOn_untranslateUnit hπ₁_periodic hd₁' hx
+    have hbase := Function.Periodic.eqOn_affine_of_unitTranslate hπ₁_periodic hd₁' hx
     simpa [add_assoc, add_left_comm, add_comm] using hbase
   · -- Apply the same untranslation to the second midpoint component.
     intro x hx
-    have hbase := periodicEqOn_untranslateUnit hπ₂_periodic hd₂' hx
+    have hbase := Function.Periodic.eqOn_affine_of_unitTranslate hπ₂_periodic hd₂' hx
     simpa [add_assoc, add_left_comm, add_comm] using hbase
 
 /-- If the right anchor interval already has fixed midpoint-component
@@ -1129,11 +1109,11 @@ private theorem midpointComponentsAffineOnRightSlopeFamily
   refine ⟨tau₁ + d₁', tau₂ + d₂', ?_, ?_⟩
   · -- Pull the shifted affine model back by one period before replacing the anonymous slope.
     intro x hx
-    have hbase := periodicEqOn_untranslateUnit hπ₁_periodic hd₁' hx
+    have hbase := Function.Periodic.eqOn_affine_of_unitTranslate hπ₁_periodic hd₁' hx
     simpa [htau₁_eq, add_assoc, add_left_comm, add_comm] using hbase
   · -- Apply the same untranslation and slope identification to the second component.
     intro x hx
-    have hbase := periodicEqOn_untranslateUnit hπ₂_periodic hd₂' hx
+    have hbase := Function.Periodic.eqOn_affine_of_unitTranslate hπ₂_periodic hd₂' hx
     simpa [htau₂_eq, add_assoc, add_left_comm, add_comm] using hbase
 
 /-- An affine formula on a nonempty closed interval turns endpoint
@@ -1150,24 +1130,6 @@ private theorem affineIncrement_eq_smul_sub
   have hleft := hφ ha
   have hright := hφ hb
   linarith
-
-/-- Two affine formulas with the same slope agree on an interval as soon
-as they agree at one anchor point in that interval. -/
-private theorem eqOn_of_sharedAffineSlope_and_pointValue
-    {φ ψ : ℝ → ℝ} {a b anchor sigma dφ dψ : ℝ}
-    (hanchor : anchor ∈ Set.Icc a b)
-    (hφ : Set.EqOn φ (fun x ↦ sigma * x + dφ) (Set.Icc a b))
-    (hψ : Set.EqOn ψ (fun x ↦ sigma * x + dψ) (Set.Icc a b))
-    (hvalue : φ anchor = ψ anchor) :
-    Set.EqOn φ ψ (Set.Icc a b) := by
-  have hd : dφ = dψ := by
-    -- Matching the two affine formulas at the anchor point identifies the intercept.
-    have hφ_anchor := hφ hanchor
-    have hψ_anchor := hψ hanchor
-    linarith
-  intro x hx
-  -- Once the intercepts match, both affine descriptions coincide on the whole interval.
-  rw [hφ hx, hψ hx, hd]
 
 /-- Consecutive increments along an ordered family telescope over any
 shifted finite range. -/
@@ -1201,7 +1163,7 @@ private theorem prefixIncrementTelescopesToIndex
       φ (e split) - φ (e ⟨0, hn⟩) := by
   -- This is the shifted telescoping identity with starting index `0`.
   simpa using
-    shiftedConsecutiveIncrements_telescope hn φ e 0 (split : ℕ) (by simpa using split.is_lt)
+    shiftedConsecutiveIncrements_telescope hn φ e 0 (split : ℕ) (by simp)
 
 /-- Suffix sums of consecutive increments telescope from a chosen split
 index to the final ordered breakpoint. -/
@@ -1367,7 +1329,7 @@ private theorem abstractTwoSlope_have_oppositeSigns
       omega⟩
   have hpos : 0 < slopeLeft ∨ 0 < slopeRight := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hprefix_nonpos :
         ∀ k : Fin split,
           π (e (consecutiveRight hs_pos (prefixCell k))) -
@@ -1418,7 +1380,7 @@ private theorem abstractTwoSlope_have_oppositeSigns
     linarith
   have hneg : slopeLeft < 0 ∨ slopeRight < 0 := by
     by_contra hnone
-    push_neg at hnone
+    push Not at hnone
     have hsuffix_nonneg :
         ∀ k : Fin (s.card - 1 - (split : ℕ)),
           0 ≤
@@ -1577,7 +1539,7 @@ private theorem firstAugmentedCellAnchorFamily
   have hs_card_gt_one : 1 < s.card := by
     have hsplit_pos_nat : 0 < (split : ℕ) := hsplitBounds.1
     have hsplit_lt_card : (split : ℕ) < s.card := by
-      simpa [s] using split.is_lt
+      simp [s]
     omega
   let first : Fin s.card := ⟨0, hs_pos⟩
   let i0 : Fin (s.card - 1) := ⟨0, by omega⟩
@@ -1615,7 +1577,7 @@ private theorem firstAugmentedCellAnchorFamily
       (0 : ℝ) ∈ Set.Icc
         ((augmentedBreakpointOrderEmb hpiece f) (consecutiveLeft hs_pos i0))
         ((augmentedBreakpointOrderEmb hpiece f) (consecutiveRight hs_pos i0)) := by
-    simpa [hleft_eq, b, le_of_lt hb_pos]
+    simp [hleft_eq, b, le_of_lt hb_pos]
   have hintercept_zero : hpiece.intercept j = 0 := by
     -- Evaluating the raw affine formula at `0` removes the intercept on the first cell.
     have hzero_formula := hcell0 hzero_mem_cell
@@ -1698,7 +1660,7 @@ private theorem lastAugmentedCellAnchorFamily
   have hs_card_gt_one : 1 < s.card := by
     have hsplit_pos_nat : 0 < (split : ℕ) := hsplitBounds.1
     have hsplit_lt_card : (split : ℕ) < s.card := by
-      simpa [s] using split.is_lt
+      simp [s]
     omega
   let last : Fin s.card := ⟨s.card - 1, Nat.sub_lt hs_pos (Nat.succ_pos 0)⟩
   let ilast : Fin (s.card - 1) := ⟨s.card - 2, by omega⟩
@@ -1738,7 +1700,7 @@ private theorem lastAugmentedCellAnchorFamily
       (1 : ℝ) ∈ Set.Icc
         ((augmentedBreakpointOrderEmb hpiece f) (consecutiveLeft hs_pos ilast))
         ((augmentedBreakpointOrderEmb hpiece f) (consecutiveRight hs_pos ilast)) := by
-    simpa [a, hright_eq, le_of_lt ha_lt_one]
+    simp [a, hright_eq, le_of_lt ha_lt_one]
   have hintercept_right : hpiece.intercept j = -hpiece.slope j := by
     -- Evaluating the raw affine formula at `1` fixes the right-anchor intercept.
     have hone_formula := hcellLast hone_mem_cell
@@ -2820,9 +2782,9 @@ private theorem midpointComponents_eqOn_unitInterval_of_twoSlope
             symm
             exact hright.2.2
   have hstart₁ : π (e ⟨0, hs_pos⟩) = π₁ (e ⟨0, hs_pos⟩) := by
-    simpa [hfirst, hπ_zero, hπ₁_zero]
+    simp [hfirst, hπ_zero, hπ₁_zero]
   have hstart₂ : π (e ⟨0, hs_pos⟩) = π₂ (e ⟨0, hs_pos⟩) := by
-    simpa [hfirst, hπ_zero, hπ₂_zero]
+    simp [hfirst, hπ_zero, hπ₂_zero]
   have horderedEq₁ : ∀ k : Fin s.card, π (e k) = π₁ (e k) :=
     eqAtOrderedPoints_of_matchingIncrements hs_pos hstart₁ hmatching₁
   have horderedEq₂ : ∀ k : Fin s.card, π (e k) = π₂ (e k) :=
@@ -2890,9 +2852,9 @@ private theorem midpointComponents_eqOn_unitInterval_of_twoSlope
         simpa [ownerCell, hownerFirst] using hπ₂_cell_raw
       refine ⟨?_, ?_⟩
       · -- Agreement at the left breakpoint and a shared affine slope force equality on the cell.
-        exact eqOn_of_sharedAffineSlope_and_pointValue ha_mem hrawCell hπ₁_cell hanchor₁
+        exact Real.eqOn_Icc_of_same_affine_slope ha_mem hrawCell hπ₁_cell hanchor₁
       · -- The same left-breakpoint argument applies to the second midpoint component.
-        exact eqOn_of_sharedAffineSlope_and_pointValue ha_mem hrawCell hπ₂_cell hanchor₂
+        exact Real.eqOn_Icc_of_same_affine_slope ha_mem hrawCell hπ₂_cell hanchor₂
     · let ε : ℝ := min ((1 - aLast) / 2) ((b - a) / 2)
       have hε_pos : 0 < ε := by
         dsimp [ε]
@@ -2936,9 +2898,9 @@ private theorem midpointComponents_eqOn_unitInterval_of_twoSlope
         simpa [ownerCell, hownerLast] using hπ₂_cell_raw
       refine ⟨?_, ?_⟩
       · -- The breakpoint value already matches, so the common right-family slope glues the cell.
-        exact eqOn_of_sharedAffineSlope_and_pointValue ha_mem hrawCell hπ₁_cell hanchor₁
+        exact Real.eqOn_Icc_of_same_affine_slope ha_mem hrawCell hπ₁_cell hanchor₁
       · -- Apply the same shared-slope argument to the second midpoint component.
-        exact eqOn_of_sharedAffineSlope_and_pointValue ha_mem hrawCell hπ₂_cell hanchor₂
+        exact Real.eqOn_Icc_of_same_affine_slope ha_mem hrawCell hπ₂_cell hanchor₂
   constructor
   · intro x hx
     rcases point_mem_some_augmentedCell hf₀ hf₁ hpwl hx with ⟨i, hx_cell⟩

@@ -70,9 +70,9 @@ theorem posSemidef_fromBlocks_zero_zero_iff
       · simp
       · exact hD.1
     -- Local instance justification (noncanonical choice): the quadratic-form sums need a Fintype enumeration of the left block because the public statement assumes only finiteness.
-    letI := Fintype.ofFinite m
+    let := Fintype.ofFinite m
     -- Local instance justification (noncanonical choice): the quadratic-form sums need a Fintype enumeration of the right block because the public statement assumes only finiteness.
-    letI := Fintype.ofFinite n
+    let := Fintype.ofFinite n
     refine posSemidef_iff_dotProduct_mulVec.mpr ⟨hHerm, ?_⟩
     intro z
     rw [dotProduct_mulVec_fromBlocks_zero_zero]
@@ -112,9 +112,9 @@ theorem posDef_fromBlocks_zero_zero_iff
       · simp
       · exact hD.1
     -- Local instance justification (noncanonical choice): the quadratic-form sums need a Fintype enumeration of the left block because the public statement assumes only finiteness.
-    letI := Fintype.ofFinite m
+    let := Fintype.ofFinite m
     -- Local instance justification (noncanonical choice): the quadratic-form sums need a Fintype enumeration of the right block because the public statement assumes only finiteness.
-    letI := Fintype.ofFinite n
+    let := Fintype.ofFinite n
     refine posDef_iff_dotProduct_mulVec.mpr ⟨hHerm, ?_⟩
     intro z hz
     have hleft : z ∘ Sum.inl ≠ 0 ∨ z ∘ Sum.inr ≠ 0 := by

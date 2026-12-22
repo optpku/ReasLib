@@ -48,20 +48,17 @@ abbrev relationIndex : Type := Option offDiagonal
 /-- The relation index is `u`-small, so the coproduct of relation summands exists in `Scheme`. -/
 instance instSmallRelationIndex : Small.{u} relationIndex := inferInstance
 
-/-- The base scheme `S = Spec(k)`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} := Spec (CommRingCat.of k)
-
 /-- The structure morphism of the infinite product, induced by the constant algebra map. -/
 def productAlgebraMap (k : Type u) [Field k] :
     CommRingCat.of k ⟶ CommRingCat.of (productRing k) :=
   CommRingCat.ofHom (algebraMap k (productRing k))
 
 /-- The scheme `U = Spec(ℕ → k)` over `S = Spec(k)`. -/
-def cover (k : Type u) [Field k] : Over (base k) :=
+def cover (k : Type u) [Field k] : Over (Spec (.of k)) :=
   OverSpec.affine (productAlgebraMap k)
 
 /-- The open-and-closed immersion `f_n : S ⟶ U` induced by the projection `pr_n : A → k`. -/
-def immersion (k : Type u) [Field k] (n : ℕ) : base k ⟶ (cover k).left :=
+def immersion (k : Type u) [Field k] (n : ℕ) : (Spec (.of k)) ⟶ (cover k).left :=
   Spec.map (CommRingCat.ofHom (Pi.evalRingHom (fun _ : ℕ ↦ k) n))
 
 /-- Each projection `pr_n` defines a closed immersion `f_n : S ⟶ U`. -/
@@ -71,12 +68,12 @@ instance instIsClosedImmersion_immersion (k : Type u) [Field k] (n : ℕ) :
 
 /-- The `i`-th summand of the relation scheme: the cover on the diagonal index, and a copy of
 `S` on each off-diagonal index. -/
-def relationComponent (k : Type u) [Field k] : relationIndex → Over (base k)
+def relationComponent (k : Type u) [Field k] : relationIndex → Over (Spec (.of k))
   | none => cover k
-  | some _ => Over.mk (𝟙 (base k))
+  | some _ => Over.mk (𝟙 (Spec (.of k)))
 
 /-- The relation scheme `R = U ⨿ ∐_{n ≠ m} S` as an object over `S`. -/
-def relationOver (k : Type u) [Field k] : Over (base k) :=
+def relationOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
   ∐ relationComponent k
 
 /-- The open point `u_n ∈ |U|` corresponding to the immersion `f_n`. -/

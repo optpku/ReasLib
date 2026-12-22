@@ -218,7 +218,7 @@ private lemma expMeasureDensityKernel_eq_indicator (θ : ℝ) (z : ℂ) (x : ℝ
   · -- Proof comment: off the support `Ici 0`, the exponential density vanishes identically.
     calc
       (exponentialPDFReal θ x : ℂ) * Complex.exp (z * x) = 0 := by
-          simp [exponentialPDFReal, gammaPDFReal, hx, Real.Gamma_one]
+          simp [exponentialPDFReal, gammaPDFReal, hx]
       _ = Set.indicator (Set.Ici (0 : ℝ))
             (fun y : ℝ ↦ (θ : ℂ) * Complex.exp ((z - θ) * y)) x := by
             simp [hx]

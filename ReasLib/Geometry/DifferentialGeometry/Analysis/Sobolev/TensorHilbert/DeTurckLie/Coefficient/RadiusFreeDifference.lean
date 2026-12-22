@@ -81,7 +81,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
         (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
             riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x) +
-          Kc_a i * antidiagonalTupleGridPartialSum
+          Kc_a i * antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3) :=
     fun x => hfield g₁ P htie hδ_le hδ0 hδ i x
@@ -106,11 +106,11 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
       funext x; rw [Combinatorics.antidiagonalTupleGrid]
     rw [hExpand]; exact hK_rf P hsup k
   have hwin_int : MeasureTheory.Integrable
-      (fun x => antidiagonalTupleGridPartialSum
+      (fun x => antidiagonalTupleGridWindow
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3))
       (riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [show (fun x => antidiagonalTupleGridPartialSum
+    rw [show (fun x => antidiagonalTupleGridWindow
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)) =
       (fun x => ∑ k ∈ Finset.range (i + 3),
@@ -129,7 +129,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
     (fun x => (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)
-      + Kc_a i * antidiagonalTupleGridPartialSum
+      + Kc_a i * antidiagonalTupleGridWindow
           (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3))
     ((htop_int.const_mul (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i)).add
@@ -143,12 +143,12 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
         ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)
         ∂(riemannianVolumeMeasure (I := I) (M := M) g₀) := by
     rw [SmoothCcTensor.norm_def, tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
-  have hwin_bd : (∫ x, antidiagonalTupleGridPartialSum
+  have hwin_bd : (∫ x, antidiagonalTupleGridWindow
       (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
         ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ≤
       (∑ k ∈ Finset.range (i + 3), K_rf k) * (1 + S') := by
-    rw [show (fun x => antidiagonalTupleGridPartialSum
+    rw [show (fun x => antidiagonalTupleGridWindow
         (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)) =
       (fun x => ∑ k ∈ Finset.range (i + 3),
@@ -168,13 +168,13 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_tame_bound
           (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P).toSection x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
-        + Kc_a i * (∫ x, antidiagonalTupleGridPartialSum
+        + Kc_a i * (∫ x, antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) := hbridge
     _ = (Ktop_a * diagonalGridGrowthFactor (E := E) i * diagonalGridGrowthFactor (E := E) i) *
           ‖iteratedCovGrad (I := I) g₀ 0 2 (i + 2) P‖ ^ 2
-        + Kc_a i * (∫ x, antidiagonalTupleGridPartialSum
+        + Kc_a i * (∫ x, antidiagonalTupleGridWindow
             (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
               ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x)) (i + 3)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) := by rw [hnormsq]
@@ -263,7 +263,7 @@ theorem deTurckLieCoeffField_perOrder_l2_radiusFree
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w := by
     intro y v w
     rw [hP_def,
-      DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_ccTensor02Symm_apply
+      DifferentialGeometry.Analysis.Spectral.symmetricBilinearForm_of_tensorSymmetrization_eq_self
         (I := I) (M := M) g₀ T y v w]
     exact htie y v w
   have hδ' : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ := by

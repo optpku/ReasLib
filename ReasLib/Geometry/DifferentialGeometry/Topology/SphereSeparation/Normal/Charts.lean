@@ -18,12 +18,10 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 variable {N : Type*} [TopologicalSpace N]
 
-
 theorem isCompact_range_sphereTwo_of_continuous
     {e : SphereTwo → N} (he : Continuous e) :
     IsCompact (Set.range e) :=
   isCompact_range he
-
 
 theorem isCompact_range_sphereTwo_of_isSmoothEmbedding
     [ChartedSpace EuclideanThree N] {e : SphereTwo → N}
@@ -173,15 +171,12 @@ namespace EmbeddedSphereNormalChart
 variable [ChartedSpace EuclideanThree N] {e : SphereTwo → N}
   {x : SphereTwo}
 
-
 noncomputable def normalCoordinate
     (c : EmbeddedSphereNormalChart e x) (y : N) : ℝ :=
   (c.normalForm.equiv.symm (c.normalForm.codChart y)).2
 
-
 noncomputable def positiveHalf (c : EmbeddedSphereNormalChart e x) : Set N :=
   c.neighborhood ∩ {y | 0 < c.normalCoordinate y}
-
 
 noncomputable def negativeHalf (c : EmbeddedSphereNormalChart e x) : Set N :=
   c.neighborhood ∩ {y | c.normalCoordinate y < 0}
@@ -226,7 +221,6 @@ theorem normalCoordinate_eq_zero_iff
       (c.normalForm.codChart (e m))).2 = 0
     rw [hnormal', c.normalForm.equiv.symm_apply_apply]
 
-
 theorem isOpen_positiveHalf (c : EmbeddedSphereNormalChart e x) :
     IsOpen c.positiveHalf := by
   let P : Set EuclideanThree :=
@@ -250,7 +244,6 @@ theorem isOpen_positiveHalf (c : EmbeddedSphereNormalChart e x) :
       exact ⟨hy, hpos⟩
   rw [heq]
   exact c.isOpen_neighborhood.inter hopen
-
 
 theorem isOpen_negativeHalf (c : EmbeddedSphereNormalChart e x) :
     IsOpen c.negativeHalf := by
@@ -276,7 +269,6 @@ theorem isOpen_negativeHalf (c : EmbeddedSphereNormalChart e x) :
   rw [heq]
   exact c.isOpen_neighborhood.inter hopen
 
-
 theorem disjoint_positiveHalf_negativeHalf
     (c : EmbeddedSphereNormalChart e x) :
     Disjoint c.positiveHalf c.negativeHalf := by
@@ -286,7 +278,6 @@ theorem disjoint_positiveHalf_negativeHalf
   change c.normalCoordinate y < 0 at hyNeg
   exact (not_lt_of_ge hyPos.le) hyNeg
 
-
 theorem positiveHalf_subset_compl_range
     (c : EmbeddedSphereNormalChart e x) :
     c.positiveHalf ⊆ (Set.range e)ᶜ := by
@@ -294,7 +285,6 @@ theorem positiveHalf_subset_compl_range
   change 0 < c.normalCoordinate y at hyPos
   rw [(c.normalCoordinate_eq_zero_iff hy).2 hyRange] at hyPos
   exact lt_irrefl 0 hyPos
-
 
 theorem negativeHalf_subset_compl_range
     (c : EmbeddedSphereNormalChart e x) :
@@ -344,7 +334,7 @@ theorem subset_positiveHalf_or_subset_negativeHalf
   rw [← c.neighborhood_diff_range_eq_halves]
   exact hCsub
 
-private theorem isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
+protected theorem Internal.isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
     (c : EmbeddedSphereNormalChart e x) (ε : ℝ) (hε : 0 < ε)
     (hballTarget : Metric.ball (c.normalForm.codChart (e x)) ε ⊆
       c.normalForm.codChart.target)
@@ -420,7 +410,7 @@ private theorem isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
     (h.codChart.continuousOn_symm.mono
       (inter_subset_left.trans hballTarget))
 
-private theorem isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
+protected theorem Internal.isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
     (c : EmbeddedSphereNormalChart e x) (ε : ℝ) (hε : 0 < ε)
     (hballTarget : Metric.ball (c.normalForm.codChart (e x)) ε ⊆
       c.normalForm.codChart.target)
@@ -550,11 +540,11 @@ theorem exists_embeddedSphereNormalChart_connected_halves
         ⟨hOsubset hy.1, hy.2⟩
   }
   refine ⟨c, ?_, ?_⟩
-  · apply EmbeddedSphereNormalChart.isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
+  · apply EmbeddedSphereNormalChart.Internal.isConnected_positiveHalf_of_neighborhood_eq_chart_symm_ball
       c ε hε
     · simpa [c, ball, h] using hballTarget
     · rfl
-  · apply EmbeddedSphereNormalChart.isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
+  · apply EmbeddedSphereNormalChart.Internal.isConnected_negativeHalf_of_neighborhood_eq_chart_symm_ball
       c ε hε
     · simpa [c, ball, h] using hballTarget
     · rfl

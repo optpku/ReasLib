@@ -78,7 +78,7 @@ Once this module is moved above `Schoenflies/FaceCyclesProof.lean`, the hypothes
   arbitrary cut points: `Schoenflies.CrosscutSplitsRegion`, proved.
 * `Graph.IsDrawing.hasFaceCycles_union'` — one ear of `lem:face-cycles`.
 * `Graph.face_cycles'` — **`lem:face-cycles`**.
-* `Graph.IsFaceCycle.eq_inside_of_isBounded'` — "in particular, every bounded face is the
+* `Graph.IsFaceCycle.eq_inside_of_isBounded` — "in particular, every bounded face is the
   interior of its boundary cycle".
 -/
 open Bornology Metric Set
@@ -98,7 +98,7 @@ theorem isSeparating_of_isJordanCurve {S : Set Plane} (hJ : IsJordanCurve S)
 theorem IsArcBetween.ne {A : Set Plane} {p q : Plane} (h : IsArcBetween A p q) : p ≠ q := by
   obtain ⟨f, -, hinj, -, hf0, hf1⟩ := h
   intro he
-  have h01 : (0 : ℝ) = 1 := hinj zero_mem_I one_mem_I (by rw [hf0, hf1, he])
+  have h01 : (0 : ℝ) = 1 := hinj unitInterval.zero_mem unitInterval.one_mem (by rw [hf0, hf1, he])
   norm_num at h01
 
 /-- **A polyline is a chain from its first point to its last**, with its degenerate steps
@@ -451,12 +451,5 @@ theorem face_cycles' [G.Finite] (h : IsDrawing G drawing)
     (hpoly : ∀ g ∈ E(G), IsPolygonal (edgeArc drawing g)) (hG : G.IsTwoConnected) :
     HasFaceCycles G drawing :=
   face_cycles crosscutSplitsRegion h hpoly hG
-
-/-- **Every bounded face is the interior of its boundary cycle.** -/
-theorem IsFaceCycle.eq_inside_of_isBounded' {z : Plane} {e : β} {u v : Plane} {D : List β}
-    (hf : IsFaceCycle G drawing z e u v D)
-    (hbdd : Bornology.IsBounded (face G drawing z)) :
-    face G drawing z = Schoenflies.inside (edgesCover drawing (e :: D)) :=
-  hf.eq_inside_of_isBounded hbdd
 
 end Graph

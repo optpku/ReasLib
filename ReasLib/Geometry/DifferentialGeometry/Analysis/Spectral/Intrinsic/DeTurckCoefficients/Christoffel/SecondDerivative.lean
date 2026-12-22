@@ -31,7 +31,6 @@ variable
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffelBracketSecondDeriv_abs_le
     (g : SmoothRiemannianMetric I M) (α : M) (y : E) {Q : ℝ}
@@ -90,7 +89,7 @@ theorem chartChristoffelBracketSecondDeriv_sub_abs_le
       add_le_add (add_le_add h₁ h₂) h₃
     _ = 3 * DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by ring
 
-private lemma abs_prod_sub_lip
+protected lemma Internal.abs_prod_sub_lip
     {a₁ a₂ b₁ b₂ A B Cₐ Cb J : ℝ}
     (hA_nn : 0 ≤ A) (hCa_nn : 0 ≤ Cₐ) (hJ_nn : 0 ≤ J)
     (ha₂ : |a₂| ≤ A) (hb₁ : |b₁| ≤ B)
@@ -107,7 +106,7 @@ private lemma abs_prod_sub_lip
     _ = (Cₐ * B + A * Cb) * J := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma invD_diffAt
+protected lemma Internal.invD_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (m a b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
@@ -118,16 +117,7 @@ private lemma invD_diffAt
   exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma inv_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y := by
-  have h := (chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset
-  exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma gramD1_diffAt
+protected lemma Internal.gramD1_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (m a b : Fin (Module.finrank ℝ E)) {y : E}
     (hy : y ∈ interior (extChartAt I α).target) :
@@ -151,16 +141,6 @@ private lemma gramD2_diffAt
   exact (h2.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma bracket_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffelBracket (I := I) g α i j l) y := by
-  exact ((gramD1_diffAt (I := I) g α i l j hy).add
-    (gramD1_diffAt (I := I) g α j l i hy)).sub
-      (gramD1_diffAt (I := I) g α l i j hy)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma bracketD_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (m i j l : Fin (Module.finrank ℝ E)) {y : E}
@@ -169,7 +149,6 @@ private lemma bracketD_diffAt
   exact ((gramD2_diffAt (I := I) g α m i l j hy).add
     (gramD2_diffAt (I := I) g α m j l i hy)).sub
       (gramD2_diffAt (I := I) g α m l i j hy)
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partial_chartChristoffelBracketDeriv
@@ -236,9 +215,10 @@ theorem partial2_christ_eq
         chartInvGramOnE (I := I) g α k l z *
           chartChristoffelBracketDeriv (I := I) g α m i j l z) y := by
     intro l
-    exact ((invD_diffAt (I := I) g α m k l hy).mul
-      (bracket_diffAt (I := I) g α i j l hy)).add
-        ((inv_diffAt (I := I) g α k l hy).mul
+    exact ((Internal.invD_diffAt (I := I) g α m k l hy).mul
+      (Geometry.Connection.Internal.chartChristoffelBracket_differentiableAt_int
+        (I := I) g α i j l hy)).add
+        ((DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy).mul
           (bracketD_diffAt (I := I) g α m i j l hy))
   rw [partialDeriv_const_mul (i := d) (1 / 2 : ℝ) _
     (DifferentiableAt.fun_sum fun l _ => hSummand l)]
@@ -250,9 +230,10 @@ theorem partial2_christ_eq
         chartChristoffelBracketDeriv (I := I) g α m i j l z)
     (fun l _ => hSummand l)]
   refine Finset.sum_congr rfl fun l _ => ?_
-  have hInvD := invD_diffAt (I := I) g α m k l hy
-  have hBracket := bracket_diffAt (I := I) g α i j l hy
-  have hInv := inv_diffAt (I := I) g α k l hy
+  have hInvD := Internal.invD_diffAt (I := I) g α m k l hy
+  have hBracket :=
+    Geometry.Connection.Internal.chartChristoffelBracket_differentiableAt_int (I := I) g α i j l hy
+  have hInv := DifferentialGeometry.PDE.DeTurck.DeTurckLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy
   have hBracketD := bracketD_diffAt (I := I) g α m i j l hy
   rw [partialDeriv_add (i := d)
       (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l) z *
@@ -447,19 +428,19 @@ theorem christD2_sub_le
             (mul_le_mul_of_nonneg_left hP₃_le (by norm_num))
         have hA : |A₁ - A₂| ≤ (CT * (3 * Q₁) + T * 3) * J₃ := by
           dsimp only [A₁, A₂]
-          exact abs_prod_sub_lip hT_nn hCT_nn hJ₃_nn
+          exact Internal.abs_prod_sub_lip hT_nn hCT_nn hJ₃_nn
             (hT₂ d m k l) hP (hInvD2₃ d m k l) hBr
         have hB : |B₁ - B₂| ≤ (CD * (3 * Q₂) + D * 3) * J₃ := by
           dsimp only [B₁, B₂]
-          exact abs_prod_sub_lip hD_nn hCD_nn hJ₃_nn
+          exact Internal.abs_prod_sub_lip hD_nn hCD_nn hJ₃_nn
             (hD₂ m k l) hRd (hInvD₃ m k l) hBrd
         have hC : |C₁ - C₂| ≤ (CD * (3 * Q₂) + D * 3) * J₃ := by
           dsimp only [C₁, C₂]
-          exact abs_prod_sub_lip hD_nn hCD_nn hJ₃_nn
+          exact Internal.abs_prod_sub_lip hD_nn hCD_nn hJ₃_nn
             (hD₂ d k l) hRm (hInvD₃ d k l) hBrm
         have hL : |L₁ - L₂| ≤ (Cinv * (3 * Q₃) + M_b * 3) * J₃ := by
           dsimp only [L₁, L₂]
-          exact abs_prod_sub_lip hMb_nn hCinv_nn hJ₃_nn
+          exact Internal.abs_prod_sub_lip hMb_nn hCinv_nn hJ₃_nn
             (hMb₂ k l) hU (hInv₃ k l) hBr2
         rw [show (A₁ + B₁ + C₁ + L₁) - (A₂ + B₂ + C₂ + L₂) =
           (A₁ - A₂) + (B₁ - B₂) + (C₁ - C₂) + (L₁ - L₂) by ring]

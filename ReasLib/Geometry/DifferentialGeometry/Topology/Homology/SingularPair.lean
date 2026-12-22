@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Homology.QuasiIso
@@ -19,14 +20,25 @@ universe u
 
 namespace DifferentialGeometry.Topology.SingularPair
 
-abbrev integerCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
-
 example : Abelian (ModuleCat.{u} ℤ) := inferInstance
 example : HasCoproducts.{u} (ModuleCat.{u} ℤ) := inferInstance
 example : CategoryWithHomology (ModuleCat.{u} ℤ) := inferInstance
 instance : TopCat.toSSet.{u}.PreservesMonomorphisms := inferInstance
 
 variable (R : ModuleCat.{u} ℤ)
+
+@[reassoc]
+lemma chainComplexMap_right_chainComplexπ {P P' : SSetPair.{u}} (φ : P ⟶ P') :
+    SSet.chainComplexMap φ.right R ≫ P'.chainComplexπ R =
+      P.chainComplexπ R ≫ SSetPair.chainComplexMap φ R :=
+  ((SSetPair.chainComplexFunctorπ (ModuleCat.{u} ℤ)).app R).naturality φ
+
+@[reassoc]
+lemma homologyMap_right_homologyπ {P P' : SSetPair.{u}} (φ : P ⟶ P') (n : ℕ) :
+    SSet.homologyMap φ.right R n ≫ P'.homologyπ R n =
+      P.homologyπ R n ≫ SSetPair.homologyMap φ R n := by
+  simp only [SSetPair.homologyπ, SSetPair.homologyMap, SSet.homologyMap, ← homologyMap_comp,
+    chainComplexMap_right_chainComplexπ]
 
 abbrev singularChainFunctor : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} ℤ) ℕ :=
   (singularChainComplexFunctor (ModuleCat.{u} ℤ)).obj R
@@ -97,6 +109,9 @@ theorem les_exact₃ (X : TopCat.{u}) (A : Set X) (n : ℕ) :
     (ShortComplex.mk (relπ R X A (n + 1)) (δ R X A n)
       ((pair X A).comp_homologyδ R (n + 1) n rfl :)).Exact :=
   (pair X A).homology_exact₃ R (n + 1) n rfl
+
+lemma mapsTo_id_of_subset {X : TopCat.{u}} {A A' : Set X} (h : A ⊆ A') :
+    Set.MapsTo (𝟙 X) A A' := h
 
 def pairMap {X Y : TopCat.{u}} {A : Set X} {B : Set Y} (f : X ⟶ Y) (hf : Set.MapsTo f A B) :
     pair X A ⟶ pair Y B :=

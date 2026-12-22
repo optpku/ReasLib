@@ -43,22 +43,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem normSq0S_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
-    (A : Tensor0SSpace s I x) :
-    0 <= normSq0S (I := I) g x s A := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  have hinv : MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric
-        (Idx := Fin (Module.finrank Real (TangentSpace I x)))) := by
-    intro i j
-    constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis hinv A]
-  exact Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem normSqRS_nonneg
     (g : SmoothRiemannianMetric I M) (x : M) (r s : Nat)
     (A : TensorRSSpace r s I x) :
@@ -75,10 +59,6 @@ private theorem normSqRS_nonneg
   unfold componentL2SqRS
   exact Finset.sum_nonneg fun _ _ =>
     Finset.sum_nonneg fun _ _ => sq_nonneg _
-
-private theorem add_sq_le (a b : Real) :
-    (a + b) ^ 2 <= 2 * a ^ 2 + 2 * b ^ 2 := by
-  nlinarith [sq_nonneg (a - b)]
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
@@ -143,9 +123,9 @@ private theorem cross_point_le
       _ <= A ^ 2 := hsquare
       _ = Kc := rfl
   have hdu0 : 0 <= normSq0S (I := I) q x 1 du :=
-    normSq0S_nonneg (I := I) q x 1 du
+    Tensor0SBundle.normSq0S_nonneg (I := I) q x 1 du
   have hB0 : 0 <= normSq0S (I := I) q x 2 B :=
-    normSq0S_nonneg (I := I) q x 2 B
+    Tensor0SBundle.normSq0S_nonneg (I := I) q x 2 B
   have hout0 :
       Real.sqrt (normSq0S (I := I) q x 2 B) <=
         Real.sqrt (normSqRS (I := I) (g := q) (x := x) 1 2 Dt) *
@@ -186,9 +166,9 @@ private theorem cross_point_le
     rw [hEqAdd]
     abel
   have hHq0 : 0 <= normSq0S (I := I) q x 2 HessQ :=
-    normSq0S_nonneg (I := I) q x 2 HessQ
+    Tensor0SBundle.normSq0S_nonneg (I := I) q x 2 HessQ
   have hHkq0 : 0 <= normSq0S (I := I) q x 2 HessK :=
-    normSq0S_nonneg (I := I) q x 2 HessK
+    Tensor0SBundle.normSq0S_nonneg (I := I) q x 2 HessK
   have htri :
       Real.sqrt (normSq0S (I := I) q x 2 HessK) <=
         Real.sqrt (normSq0S (I := I) q x 2 HessQ) +
@@ -215,7 +195,7 @@ private theorem cross_point_le
         calc
           _ <= 2 * (Real.sqrt (normSq0S (I := I) q x 2 HessQ)) ^ 2 +
               2 * (Real.sqrt (normSq0S (I := I) q x 2 B)) ^ 2 :=
-            add_sq_le _ _
+            Parabolic.TensorSpectral.Internal.sq_add_le_two_mul_sq_add_sq _ _
           _ = _ := by rw [Real.sq_sqrt hHq0, Real.sq_sqrt hB0]
   have hcompH := normSq0S_upper_le_of_equiv
     (I := I) q k x 2 hEq.1 (hEq.2 x (Set.mem_univ x)) HessK

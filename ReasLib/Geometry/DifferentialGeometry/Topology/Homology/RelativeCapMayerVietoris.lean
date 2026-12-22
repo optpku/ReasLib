@@ -64,24 +64,24 @@ variable {X : Type u} [TopologicalSpace X]
 
 private theorem moduleHomologyClass_eq_of_openExcision
     (n : ℕ) (A W : Set X) (hA : IsOpen A) (hW : IsOpen W) (hcover : A ∪ W = univ)
-    (w : LinearMap.ker ((integralRelativeChains (subspaceIntersection A W)).sc n).g.hom)
+    (w : LinearMap.ker ((integralRelativeChains (Set.subspaceIntersection A W)).sc n).g.hom)
     (z : LinearMap.ker ((integralRelativeChains A).sc n).g.hom)
     (hw : (integralRelativeChainMap (singularSubspaceInclusion W)
       (subspaceIntersection_mapsTo A W)).f n w.val = z.val)
-    (ω : integralRelativeHomology n (subspaceIntersection A W))
+    (ω : integralRelativeHomology n (Set.subspaceIntersection A W))
     (hω : integralRelativeHomologyMap n (singularSubspaceInclusion W)
       (subspaceIntersection_mapsTo A W) ω =
         moduleHomologyClass ((integralRelativeChains A).sc n) z) :
-    moduleHomologyClass ((integralRelativeChains (subspaceIntersection A W)).sc n) w = ω := by
+    moduleHomologyClass ((integralRelativeChains (Set.subspaceIntersection A W)).sc n) w = ω := by
   have hmap : integralRelativeHomologyMap n (singularSubspaceInclusion W)
       (subspaceIntersection_mapsTo A W)
-      (moduleHomologyClass ((integralRelativeChains (subspaceIntersection A W)).sc n) w) =
+      (moduleHomologyClass ((integralRelativeChains (Set.subspaceIntersection A W)).sc n) w) =
         moduleHomologyClass ((integralRelativeChains A).sc n) z := by
     let f := integralRelativeChainMap (singularSubspaceInclusion W) (subspaceIntersection_mapsTo A W)
     let φ := (HomologicalComplex.shortComplexFunctor (ModuleCat.{u} ℤ)
       (ComplexShape.down ℕ) n).map f
     change ShortComplex.homologyMap φ
-      (moduleHomologyClass ((integralRelativeChains (subspaceIntersection A W)).sc n) w) = _
+      (moduleHomologyClass ((integralRelativeChains (Set.subspaceIntersection A W)).sc n) w) = _
     rw [moduleHomologyClass_map]
     congr 1
     exact Subtype.ext hw
@@ -130,11 +130,11 @@ private theorem integralRelativeCapProductToAbsolute_subspace_representative
     (hca : c - (integralSingularChainMap (singularSubspaceInclusion W)).f (k + m) a ∈
       integralSingularChainsIn (k + m) A) :
     (integralSingularChainMap (singularSubspaceInclusion W)).f m
-        (integralRelativeCapProductToAbsolute (subspaceIntersection A W) k m
+        (integralRelativeCapProductToAbsolute (Set.subspaceIntersection A W) k m
           ((integralRelativeCochainMap (singularSubspaceInclusion W)
-            (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+            (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
               fun _ hx => hx)).f k φ)
-          ((integralRelativeChainSequence (subspaceIntersection A W)).g.f (k + m) a)) =
+          ((integralRelativeChainSequence (Set.subspaceIntersection A W)).g.f (k + m) a)) =
       integralSingularCapProduct k m ((integralRelativeCochainInclusion A).f k φ) c := by
   let η := (integralRelativeCochainInclusion A).f k φ
   have hη : integralSingularCochainPullback k (singularSubspaceInclusion A) η = 0 :=
@@ -144,11 +144,11 @@ private theorem integralRelativeCapProductToAbsolute_subspace_representative
   rw [map_sub] at hrem
   have hφ := congrArg (fun f : integralRelativeCochains A ⟶ integralSingularCochains W => f.f k φ)
     (integralRelativeCochainMap_inclusion (singularSubspaceInclusion W)
-      (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+      (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
         fun _ hx => hx))
-  change (integralRelativeCochainInclusion (subspaceIntersection A W)).f k
+  change (integralRelativeCochainInclusion (Set.subspaceIntersection A W)).f k
       ((integralRelativeCochainMap (singularSubspaceInclusion W)
-        (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+        (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
           fun _ hx => hx)).f k φ) =
     integralSingularCochainPullback k (singularSubspaceInclusion W) η at hφ
   have hn := LinearMap.congr_fun
@@ -188,21 +188,21 @@ private theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris_representa
     (hz : (integralRelativeChainSequence (A ∩ B)).g.f (k + m + 1) c = z.val)
     (a : (integralSingularChains ↥(U ∩ V)).X ((k + 1) + m))
     (w : LinearMap.ker
-      ((integralRelativeChains (subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)).g.hom)
-    (hw : (integralRelativeChainSequence (subspaceIntersection (A ∪ B) (U ∩ V))).g.f
+      ((integralRelativeChains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)).g.hom)
+    (hw : (integralRelativeChainSequence (Set.subspaceIntersection (A ∪ B) (U ∩ V))).g.f
       ((k + 1) + m) a = w.val)
     (hca : ((integralSingularChains X).XIsoOfEq
         (show k + m + 1 = (k + 1) + m by omega)).hom c -
       (integralSingularChainMap (singularSubspaceInclusion (U ∩ V))).f ((k + 1) + m) a ∈
         integralSingularChainsIn ((k + 1) + m) (A ∪ B)) :
-    integralRelativeCohomologyCapToAbsolute (subspaceIntersection (A ∪ B) (U ∩ V))
+    integralRelativeCohomologyCapToAbsolute (Set.subspaceIntersection (A ∪ B) (U ∩ V))
         (k + 1) m
         (integralRelativeCohomologyMap (k + 1) (singularSubspaceInclusion (U ∩ V))
           (show MapsTo (singularSubspaceInclusion (U ∩ V))
-            (subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
+            (Set.subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
           (moduleHomologyClass ((integralRelativeCochains (A ∪ B)).sc (k + 1)) β))
         (moduleHomologyClass
-          ((integralRelativeChains (subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w) =
+          ((integralRelativeChains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w) =
       (-1 : ℤ) ^ (k + 1) •
         Homology.singularMayerVietorisConnectingMap integralSingularCoefficients
           (TopCat.of X) U V hU hV hUV m
@@ -230,16 +230,16 @@ private theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris_representa
   erw [hrclass, hδ]
   let f := integralRelativeCochainMap (singularSubspaceInclusion (U ∩ V))
     (show MapsTo (singularSubspaceInclusion (U ∩ V))
-      (subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
+      (Set.subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
   let P := (HomologicalComplex.shortComplexFunctor (ModuleCat ℤ)
     (ComplexShape.up ℕ) (k + 1)).map f
   let βW := moduleCycleMap P β
   have hβclass : integralRelativeCohomologyMap (k + 1) (singularSubspaceInclusion (U ∩ V))
       (show MapsTo (singularSubspaceInclusion (U ∩ V))
-        (subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
+        (Set.subspaceIntersection (A ∪ B) (U ∩ V)) (A ∪ B) from fun _ hx => hx)
       (moduleHomologyClass ((integralRelativeCochains (A ∪ B)).sc (k + 1)) β) =
     moduleHomologyClass
-      ((integralRelativeCochains (subspaceIntersection (A ∪ B) (U ∩ V))).sc (k + 1)) βW :=
+      ((integralRelativeCochains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc (k + 1)) βW :=
     moduleHomologyClass_map P β
   rw [hβclass, integralRelativeCohomologyCapToAbsolute_class]
   erw [← map_zsmul]
@@ -248,7 +248,7 @@ private theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris_representa
   apply integralSingularChainInclusion_injective m (U ∩ V)
   rw [integralRelativeCapToAbsoluteCycleMap_apply]
   change (integralSingularChainMap (singularSubspaceInclusion (U ∩ V))).f m
-      (integralRelativeCapProductToAbsolute (subspaceIntersection (A ∪ B) (U ∩ V))
+      (integralRelativeCapProductToAbsolute (Set.subspaceIntersection (A ∪ B) (U ∩ V))
         (k + 1) m (f.f (k + 1) β.val) w.val) =
     (integralSingularChainMap (singularSubspaceInclusion (U ∩ V))).f m
       ((-1 : ℤ) ^ (k + 1) • s.val)
@@ -295,7 +295,7 @@ private theorem exists_relative_cap_mayerVietoris_representatives
     (hU : IsOpen U) (hV : IsOpen V) (hA : IsOpen A) (hB : IsOpen B)
     (hUA : U ∪ A = univ) (hVB : V ∪ B = univ)
     (γ : integralRelativeHomology (k + m + 1) (A ∩ B))
-    (ω : integralRelativeHomology ((k + 1) + m) (subspaceIntersection (A ∪ B) (U ∩ V)))
+    (ω : integralRelativeHomology ((k + 1) + m) (Set.subspaceIntersection (A ∪ B) (U ∩ V)))
     (hω : integralRelativeHomologyMap ((k + 1) + m) (singularSubspaceInclusion (U ∩ V))
       (subspaceIntersection_mapsTo (A ∪ B) (U ∩ V)) ω =
         eqToHom (congrArg (fun i => integralRelativeHomology i (A ∪ B))
@@ -306,21 +306,21 @@ private theorem exists_relative_cap_mayerVietoris_representatives
       (z : LinearMap.ker ((integralRelativeChains (A ∩ B)).sc (k + m + 1)).g.hom)
       (a : (integralSingularChains ↥(U ∩ V)).X ((k + 1) + m))
       (w : LinearMap.ker
-        ((integralRelativeChains (subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)).g.hom),
+        ((integralRelativeChains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)).g.hom),
       c ∈ integralSingularSmallChains (k + m + 1) (twoSetCover U A) ∧
       c ∈ integralSingularSmallChains (k + m + 1) (twoSetCover V B) ∧
       (integralSingularChains X).d (k + m + 1) (k + m) c ∈
         integralSingularChainsIn (k + m) (A ∩ B) ∧
       (integralRelativeChainSequence (A ∩ B)).g.f (k + m + 1) c = z.val ∧
       moduleHomologyClass ((integralRelativeChains (A ∩ B)).sc (k + m + 1)) z = γ ∧
-      (integralRelativeChainSequence (subspaceIntersection (A ∪ B) (U ∩ V))).g.f
+      (integralRelativeChainSequence (Set.subspaceIntersection (A ∪ B) (U ∩ V))).g.f
         ((k + 1) + m) a = w.val ∧
       ((integralSingularChains X).XIsoOfEq
           (show k + m + 1 = (k + 1) + m by omega)).hom c -
         (integralSingularChainMap (singularSubspaceInclusion (U ∩ V))).f ((k + 1) + m) a ∈
           integralSingularChainsIn ((k + 1) + m) (A ∪ B) ∧
       moduleHomologyClass
-        ((integralRelativeChains (subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w = ω := by
+        ((integralRelativeChains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w = ω := by
   let T : Fin 3 → Bool → Set X := ![twoSetCover U A, twoSetCover V B,
     twoSetCover (U ∩ V) (A ∪ B)]
   have hT : ∀ j i, IsOpen (T j i) := by
@@ -345,7 +345,7 @@ private theorem exists_relative_cap_mayerVietoris_representatives
     ((k + 1) + m) (U ∩ V) (A ∪ B) (((integralSingularChains X).XIsoOfEq hdeg).hom c)
     (integralSingularSmallChains_cast hdeg (twoSetCover (U ∩ V) (A ∪ B)) c (hc 2)) zB hzB.symm
   have hwclass : moduleHomologyClass
-      ((integralRelativeChains (subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w = ω := by
+      ((integralRelativeChains (Set.subspaceIntersection (A ∪ B) (U ∩ V))).sc ((k + 1) + m)) w = ω := by
     apply moduleHomologyClass_eq_of_openExcision ((k + 1) + m) (A ∪ B) (U ∩ V)
       (hA.union hB) (hU.inter hV) hcover w zB hwmap ω
     rw [hzBclass, hzclass]
@@ -362,14 +362,14 @@ theorem integralRelativeCohomologyCapToAbsolute_mayerVietoris
     (hUA : U ∪ A = univ) (hVB : V ∪ B = univ)
     (α : integralRelativeCohomology k (A ∩ B))
     (γ : integralRelativeHomology (k + m + 1) (A ∩ B))
-    (ω : integralRelativeHomology ((k + 1) + m) (subspaceIntersection (A ∪ B) (U ∩ V)))
+    (ω : integralRelativeHomology ((k + 1) + m) (Set.subspaceIntersection (A ∪ B) (U ∩ V)))
     (hω : integralRelativeHomologyMap ((k + 1) + m) (singularSubspaceInclusion (U ∩ V))
       (subspaceIntersection_mapsTo (A ∪ B) (U ∩ V)) ω =
         eqToHom (congrArg (fun i => integralRelativeHomology i (A ∪ B))
           (show k + m + 1 = (k + 1) + m by omega))
           (integralRelativeHomologyMap (k + m + 1) (ContinuousMap.id X)
             (show A ∩ B ⊆ A ∪ B from inter_subset_left.trans subset_union_left) γ)) :
-    integralRelativeCohomologyCapToAbsolute (subspaceIntersection (A ∪ B) (U ∩ V))
+    integralRelativeCohomologyCapToAbsolute (Set.subspaceIntersection (A ∪ B) (U ∩ V))
         (k + 1) m
         (integralRelativeCohomologyMap (k + 1) (singularSubspaceInclusion (U ∩ V))
           (subspaceIntersection_mapsTo (A ∪ B) (U ∩ V))
@@ -409,14 +409,14 @@ private theorem cap_mayerVietoris_set_transport
     (hUA : U ∪ A = univ) (hVB : V ∪ B = univ)
     (α : integralRelativeCohomology k C)
     (γ : integralRelativeHomology (k + m + 1) C)
-    (ω : integralRelativeHomology ((k + 1) + m) (subspaceIntersection D (U ∩ V)))
+    (ω : integralRelativeHomology ((k + 1) + m) (Set.subspaceIntersection D (U ∩ V)))
     (hω : integralRelativeHomologyMap ((k + 1) + m) (singularSubspaceInclusion (U ∩ V))
       (subspaceIntersection_mapsTo D (U ∩ V)) ω =
         eqToHom (congrArg (fun i => integralRelativeHomology i D)
           (show k + m + 1 = (k + 1) + m by omega))
           (integralRelativeHomologyMap (k + m + 1) (ContinuousMap.id X)
             (show C ⊆ D from by rw [hC, hD]; exact inter_subset_left.trans subset_union_left) γ)) :
-    integralRelativeCohomologyCapToAbsolute (subspaceIntersection D (U ∩ V))
+    integralRelativeCohomologyCapToAbsolute (Set.subspaceIntersection D (U ∩ V))
         (k + 1) m
         (integralRelativeCohomologyMap (k + 1) (singularSubspaceInclusion (U ∩ V))
           (subspaceIntersection_mapsTo D (U ∩ V))
@@ -439,7 +439,7 @@ theorem integralCohomologyWithSupportCapToAbsolute_mayerVietoris
     (α : integralRelativeCohomology k (K ∪ L)ᶜ)
     (γ : integralRelativeHomology (k + m + 1) (K ∪ L)ᶜ)
     (ω : integralRelativeHomology ((k + 1) + m)
-      (subspaceIntersection (K ∩ L)ᶜ (U ∩ V)))
+      (Set.subspaceIntersection (K ∩ L)ᶜ (U ∩ V)))
     (hω : integralRelativeHomologyMap ((k + 1) + m) (singularSubspaceInclusion (U ∩ V))
       (subspaceIntersection_mapsTo (K ∩ L)ᶜ (U ∩ V)) ω =
         eqToHom (congrArg (fun i => integralRelativeHomology i (K ∩ L)ᶜ)
@@ -447,7 +447,7 @@ theorem integralCohomologyWithSupportCapToAbsolute_mayerVietoris
           (integralRelativeHomologyMap (k + m + 1) (ContinuousMap.id X)
             (show (K ∪ L)ᶜ ⊆ (K ∩ L)ᶜ from compl_subset_compl.mpr
               (inter_subset_left.trans subset_union_left)) γ)) :
-    integralRelativeCohomologyCapToAbsolute (subspaceIntersection (K ∩ L)ᶜ (U ∩ V))
+    integralRelativeCohomologyCapToAbsolute (Set.subspaceIntersection (K ∩ L)ᶜ (U ∩ V))
         (k + 1) m
         (integralRelativeCohomologyMap (k + 1) (singularSubspaceInclusion (U ∩ V))
           (subspaceIntersection_mapsTo (K ∩ L)ᶜ (U ∩ V))

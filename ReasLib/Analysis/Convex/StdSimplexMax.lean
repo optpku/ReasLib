@@ -68,7 +68,7 @@ lemma sup'_eq_sSup_stdSimplex_weighted_sum
             rw [Finset.sum_mul]
       _ = Finset.univ.sup' Finset.univ_nonempty f := by
             have htotal : ∑ i, u.weights i = 1 := by
-              simpa [Finsupp.sum_fintype] using u.total
+              simp
             simp [htotal]
   apply le_antisymm
   · rw [Finset.sup'_le_iff]
@@ -95,7 +95,7 @@ lemma sup'_eq_sSup_stdSimplex_weighted_sum
             rw [Finset.sum_mul]
       _ = Finset.univ.sup' Finset.univ_nonempty f := by
             have htotal : ∑ i, u.weights i = 1 := by
-              simpa [Finsupp.sum_fintype] using u.total
+              simp
             simp [htotal]
 
 /-- Any linear functional value on the standard simplex is bounded above by the

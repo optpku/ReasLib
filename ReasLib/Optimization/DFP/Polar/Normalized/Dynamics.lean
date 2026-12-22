@@ -58,9 +58,9 @@ theorem invScaleMatrix_def (t : ℝ) :
   -- The inverse-scale matrix is defined by its diagonal entries.
   rfl
 
-/-- The normalization matrix and its inverse multiply to the identity at every
-   nonzero scale. -/
-private lemma scaleMatrix_mul_invScaleMatrix (t : ℝ) (ht : t ≠ 0) :
+/-- scaling and inverse scaling are
+mutually inverse at every nonzero scale. -/
+theorem _root_.DFP.Polar.StageFeasibility.scaleMatrix_mul_invScaleMatrix (t : ℝ) (ht : t ≠ 0) :
     scaleMatrix t * invScaleMatrix t = 1 := by
   -- Evaluate the four finite matrix entries and cancel the nonzero scale.
   ext i j
@@ -81,8 +81,8 @@ private lemma scaleMatrix_transpose (t : ℝ) :
   all_goals fin_cases j
   all_goals rfl
 
-/-- The diagonal inverse-normalization matrix is symmetric. -/
-private lemma invScaleMatrix_transpose (t : ℝ) :
+/-- inverse normalization is symmetric. -/
+theorem _root_.DFP.Polar.StageFeasibility.invScaleMatrix_transpose (t : ℝ) :
     (invScaleMatrix t).transpose = invScaleMatrix t := by
   -- The inverse-scale matrix has the same diagonal form.
   ext i j
@@ -275,7 +275,7 @@ private theorem dfpBracket_transport
           S * T - σ⁻¹ • (S * A * T) := by rw [hST]
       _ = S * (1 - σ⁻¹ • A) * T := by
         simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
-          Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul, smul_smul, one_smul]
+          Matrix.smul_mul, Matrix.mul_one]
   have hfactor' (A : Matrix (Fin 2) (Fin 2) ℝ) :
       1 - σ⁻¹ • (T * A * S) =
         T * (1 - σ⁻¹ • A) * S := by
@@ -284,11 +284,10 @@ private theorem dfpBracket_transport
           T * S - σ⁻¹ • (T * A * S) := by rw [hTS]
       _ = T * (1 - σ⁻¹ • A) * S := by
         simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul,
-          Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul, smul_smul, one_smul]
+          Matrix.smul_mul, Matrix.mul_one]
   rw [dfpBracket, dfpBracket, hwv, hvw, hww, hfactor, hfactor']
-  simp only [Matrix.mul_assoc, Matrix.mul_add, smul_add,
-    Matrix.mul_smul, Matrix.smul_mul]
-  simp only [← Matrix.mul_assoc, hTS, hST, Matrix.one_mul, Matrix.mul_one]
+  simp only [Matrix.mul_assoc, Matrix.mul_add, Matrix.mul_smul]
+  simp only [← Matrix.mul_assoc, hTS, hST, Matrix.one_mul]
   rw [Matrix.add_mul, Matrix.smul_mul]
 
 /-- A normalized stage matrix is Hermitian. -/
@@ -410,8 +409,8 @@ theorem coordinates_eq_scaleMatrix_mul (t : ℝ)
   fin_cases i <;> fin_cases j
   -- Expand the two diagonal scale factors and normalize the finite sums.
   all_goals simp [coordinates, scaleMatrix, Matrix.mul_apply,
-    Matrix.of_apply, Matrix.vecMul, Matrix.mulVec, Fin.sum_univ_two,
-    Matrix.cons_dotProduct_cons, Matrix.dotProduct_cons, Matrix.cons_dotProduct,
+    Matrix.of_apply, Matrix.vecMul, Fin.sum_univ_two,
+    Matrix.cons_dotProduct,
     Matrix.vecHead, Matrix.vecTail, Function.comp_apply, hsymm] <;> ring
 
 /-- At positive scale, normalized displacement is inverse-scale transport of `stepVOf`. -/
@@ -424,13 +423,10 @@ theorem stepV_eq_invScaleMatrix_mulVec (t : ℝ)
   funext i
   fin_cases i
   · simp [coordinates, DFP.Polar.Normalized.slope, invScaleMatrix,
-      Matrix.mulVec, Matrix.mul_apply,
-      Matrix.of_apply, Matrix.cons_dotProduct_cons, Matrix.dotProduct_cons,
-      Matrix.cons_dotProduct, Matrix.vecHead, Matrix.vecTail, Function.comp_apply,
-      Fin.sum_univ_two]
+      Matrix.mulVec, Matrix.of_apply, Matrix.dotProduct_cons,
+      Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
     field_simp [ht.ne']
-  · simp [coordinates, invScaleMatrix, Matrix.mulVec, Matrix.mul_apply,
-      Fin.sum_univ_two]
+  · simp [coordinates, invScaleMatrix, Matrix.mulVec]
 
 /-- At positive scale, normalized gradient change is scale transport of `stepWOf`. -/
 theorem stepW_eq_scaleMatrix_mulVec (i : Fin 2) (t : ℝ)
@@ -463,7 +459,7 @@ theorem stepW_eq_scaleMatrix_mulVec (i : Fin 2) (t : ℝ)
     rw [hterm]
     ring
   · simp [scaleMatrix, Matrix.mulVec, Matrix.of_apply, Matrix.dotProduct_cons,
-      Matrix.cons_dotProduct, Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
+      Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
 
 /-- At positive scale, the canceled rotation is the exact scaled rotation transport. -/
 theorem rotation_eq_scaleMatrix_mul (i : Fin 2) (t : ℝ) (ht : 0 < t) :
@@ -478,26 +474,26 @@ theorem rotation_eq_scaleMatrix_mul (i : Fin 2) (t : ℝ) (ht : 0 < t) :
   fin_cases r <;> fin_cases c <;>
     simp [scaleMatrix, invScaleMatrix, Matrix.mul_apply, Matrix.vecMul_apply_eq_sum,
       Matrix.transpose_apply, Matrix.of_apply, Fin.sum_univ_two] <;>
-    field_simp [ht.ne'] <;> ring
+    field_simp [ht.ne']
 
-/-- Inverse scaling of the displacement and scaling of the gradient change
-   preserve the secant scalar. -/
-private lemma stageSigma_eq_sigmaOf (i : Fin 2) (t : ℝ)
-    (Z : Matrix (Fin 2) (Fin 2) ℝ) (ζ ζNext : ℝ) (ht : 0 < t) :
-    stageSigma i t (coordinates t Z) ζ ζNext =
-      DFP.Polar.sigmaOf Z (stageAngle i t) ζ ζNext := by
+/-- reciprocal scaling of the displacement
+and gradient change preserves the actual secant scalar. -/
+theorem _root_.DFP.Polar.StageFeasibility.stageSigma_eq_sigmaOf (i : Fin 2) (t : ℝ)
+    (Z : Matrix (Fin 2) (Fin 2) ℝ) (ζ η : ℝ) (ht : 0 < t) :
+    stageSigma i t (coordinates t Z) ζ η =
+      DFP.Polar.sigmaOf Z (stageAngle i t) ζ η := by
   -- Move the two matrix actions next to each other inside the dot product.
   have hTS : invScaleMatrix t * scaleMatrix t = 1 :=
-    mul_eq_one_comm.mp (scaleMatrix_mul_invScaleMatrix t ht.ne')
+    mul_eq_one_comm.mp (StageFeasibility.scaleMatrix_mul_invScaleMatrix t ht.ne')
   rw [stageSigma_def, stepV_eq_invScaleMatrix_mulVec t Z ht,
-    stepW_eq_scaleMatrix_mulVec i t Z ζ ζNext ht,
+    stepW_eq_scaleMatrix_mulVec i t Z ζ η ht,
     Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec,
-    invScaleMatrix_transpose, hTS, Matrix.vecMul_one,
+    StageFeasibility.invScaleMatrix_transpose, hTS, Matrix.vecMul_one,
     DFP.Polar.sigmaOf_def]
 
 /-- A scaled rotation congruence cancels mutually inverse symmetric coordinate
    changes. -/
-private lemma scaledRotationCongruence
+protected lemma Internal.scaledRotationCongruence
     (S T R B : Matrix (Fin 2) (Fin 2) ℝ)
     (hST : S * T = 1) (hTS : T * S = 1)
     (hS : S.transpose = S) (hT : T.transpose = T) :
@@ -530,18 +526,18 @@ theorem stageMatrix_eq_scaleMatrix_mul (i : Fin 2) (t : ℝ)
         DFP.Polar.matrixStep Z (stageAngle i t) ζ ζNext * scaleMatrix t := by
   -- Identify the normalized matrix, vectors, and secant scalar before
   -- transporting the complete factored bracket.
-  have hST := scaleMatrix_mul_invScaleMatrix t ht.ne'
+  have hST := StageFeasibility.scaleMatrix_mul_invScaleMatrix t ht.ne'
   have hTS : invScaleMatrix t * scaleMatrix t = 1 := mul_eq_one_comm.mp hST
   rw [stageMatrixBracketFormula, coordinates_eq_scaleMatrix_mul t Z hZ,
     stepV_eq_invScaleMatrix_mulVec t Z ht,
     stepW_eq_scaleMatrix_mulVec i t Z ζ ζNext ht,
-    stageSigma_eq_sigmaOf i t Z ζ ζNext ht,
+    StageFeasibility.stageSigma_eq_sigmaOf i t Z ζ ζNext ht,
     dfpBracket_transport _ _ _ _ _ _ hST hTS
-      (scaleMatrix_transpose t) (invScaleMatrix_transpose t),
+      (scaleMatrix_transpose t) (StageFeasibility.invScaleMatrix_transpose t),
     rotation_eq_scaleMatrix_mul i t ht]
   -- Rotation conjugation cancels the inverse scales left after bracket transport.
-  rw [scaledRotationCongruence _ _ _ _ hST hTS
-    (scaleMatrix_transpose t) (invScaleMatrix_transpose t),
+  rw [Internal.scaledRotationCongruence _ _ _ _ hST hTS
+    (scaleMatrix_transpose t) (StageFeasibility.invScaleMatrix_transpose t),
     matrixStepBracketFormula]
 
 /-- A tangential unit gradient change removes the old tangential and
@@ -618,3 +614,17 @@ theorem cycleStage_zero (L κ : ℝ) (i : Fin 2)
     Prod.mk.eta]
 
 end DFP.Polar.Normalized
+
+namespace DFP.Polar.StageFeasibility
+
+open Normalized
+
+/-- The normalized secant scalar is the dot product of the normalized step
+and gradient change. -/
+theorem stageSigma_scalar (i : Fin 2) (t : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
+    stageSigma i t x ζ η =
+      -slope x * ((η - ζ) * cotFactor i t - ζ * t ^ 4 * slope x) + η := by
+  -- Evaluate the two entries of the normalized dot product.
+  simp [stageSigma_def, stepV_def, stepW_def]
+
+end DFP.Polar.StageFeasibility

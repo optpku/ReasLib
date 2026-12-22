@@ -35,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [IsManifold I 1 M]
 variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 
-private theorem sum_swap_four_local
+protected theorem Internal.sum_swap_four
     {Idx : Type*} [Fintype Idx] {R : Type*} [AddCommMonoid R]
     (F : Idx -> Idx -> Idx -> Idx -> R) :
     (∑ i : Idx, ∑ j : Idx, ∑ a : Idx, ∑ b : Idx, F i j a b) =
@@ -59,7 +59,7 @@ private theorem sum_swap_four_local
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem connSmoothInf
+theorem connSmoothInf
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     CovariantDerivative.ContMDiffCovariantDerivativeLocally
@@ -69,7 +69,7 @@ private theorem connSmoothInf
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem isMetricCompatibleSolution
+theorem metricCompatSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I)
@@ -324,7 +324,7 @@ theorem scalarLaplacianTraceInFrame_coord_eq_laplacianAt
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov (∞ : WithTop ℕ∞) :=
     connSmoothInf (I := I) S (t : Real)
   have hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g :=
-    isMetricCompatibleSolution (I := I) S (t : Real)
+    metricCompatSolution (I := I) S (t : Real)
   have hinv :
       Tensor0SBundle.MetricInverseInBasis (I := I) (M := M) g x₀ basis gInv := by
     simpa [hg_def, hbasis_def, hgInv_def] using coordInvReal (I := I) S x₀ (t : Real)
@@ -434,7 +434,7 @@ theorem scalarLaplacianTraceInFrame_coord_eq_laplacianAt
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Finset.mul_sum]
   rw [hLHS4, hRHS4]
-  rw [sum_swap_four_local (Idx := CoordinateIdx (𝕜 := Real) E)
+  rw [Internal.sum_swap_four (Idx := CoordinateIdx (𝕜 := Real) E)
     (fun i j a b => gInv i j * (gInv a b * N a b i j))]
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_

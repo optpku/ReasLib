@@ -107,7 +107,7 @@ theorem non_euclidean_gradient_exact_line_search_sufficient_decrease
       f (x k - ((1 / (L k : ℝ)) * ‖fderiv ℝ f (x k)‖) • xDagger k) ≤
         f (x k - ((1 / (Lf : ℝ)) * ‖fderiv ℝ f (x k)‖) • xDagger k) := by
     -- Minimality lets us compare the chosen step with the feasible candidate `1 / L_f`.
-    exact hmin (1 / (Lf : ℝ)) (by simpa using hcandidate_nonneg)
+    exact hmin (1 / (Lf : ℝ)) (by simp)
   have hstepk :
       x (k + 1) =
         x k - ((1 / (L k : ℝ)) * ‖fderiv ℝ f (x k)‖) • xDagger k := by

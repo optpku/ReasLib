@@ -313,7 +313,7 @@ lemma boxOuterMeasure_singleton
     {n : ℕ} (hn : 0 < n) (x : Fin n → ℝ) :
     boxOuterMeasure n ({x} : Set (Fin n → ℝ)) = 0 := by
   have hIcc : ({x} : Set (Fin n → ℝ)) = Set.Icc x x := by
-    simpa using (Set.Icc_self x).symm
+    simp
   calc
     boxOuterMeasure n ({x} : Set (Fin n → ℝ))
         = boxOuterMeasure n (Set.Icc x x) := by rw [hIcc]
@@ -451,25 +451,6 @@ private lemma BoxOuterMeasure.zeroDim_Ioo_eq_product_implies_zero_eq_one (a b : 
     (0 : ENNReal) = 1 := by
   exact (BoxOuterMeasure.zeroDim_Ioo_eq_product_iff_zero_eq_one (a := a) (b := b)).mp hEq
 
-/-- In dimension `0`, any proof of the open-interval product equality forces the quantitative gap
-`rhs - lhs` to be simultaneously `0` and `1`, hence impossible. -/
-private lemma BoxOuterMeasure.zeroDim_Ioo_eq_product_implies_false_via_sub
-    (a b : Fin 0 → ℝ)
-    (hEq : (boxOuterMeasure 0) (Set.Ioo a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) :
-    False := by
-  have hSubZero :
-      ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) - (boxOuterMeasure 0) (Set.Ioo a b) = 0 := by
-    rw [← hEq, tsub_self]
-  have hSubOne :
-      ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) - (boxOuterMeasure 0) (Set.Ioo a b) = 1 :=
-    BoxOuterMeasure.zeroDim_product_sub_Ioo_eq_one (a := a) (b := b)
-  have hZeroEqOne : (0 : ENNReal) = 1 := by
-    calc
-      (0 : ENNReal) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) - (boxOuterMeasure 0) (Set.Ioo a b) :=
-        hSubZero.symm
-      _ = 1 := hSubOne
-  exact zero_ne_one hZeroEqOne
-
 /-- In dimension `0`, the open-interval product equality is refutable. -/
 private lemma BoxOuterMeasure.zeroDim_not_Ioo_eq_product (a b : Fin 0 → ℝ) :
     ¬ ((boxOuterMeasure 0) (Set.Ioo a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) := by
@@ -573,14 +554,6 @@ private lemma BoxOuterMeasure.zeroDim_not_Ioo_eq_product_of_no_witness
   intro hEq
   exact hNoWitness ⟨h, hEq⟩
 
-/-- Any proof of the fully quantified function-order open-interval formula immediately yields a
-contradiction in the box-cover construction. -/
-private lemma BoxOuterMeasure.forall_Ioo_eq_product_implies_false
-    (hAll : ∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →
-      boxOuterMeasure n (Set.Ioo a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
-    False := by
-  exact BoxOuterMeasure.not_forall_Ioo_eq_product hAll
-
 /-- In dimension `0`, any proof of the open-interval product equality forces the contradiction `(1
 : ENNReal) = 0`. -/
 private lemma BoxOuterMeasure.zeroDim_Ioo_eq_product_implies_one_eq_zero
@@ -590,14 +563,6 @@ private lemma BoxOuterMeasure.zeroDim_Ioo_eq_product_implies_one_eq_zero
   rw [← BoxOuterMeasure.zeroDim_product_eq_one (a := a) (b := b)]
   rw [hEq.symm]
   exact boxOuterMeasure_zero_Ioo (a := a) (b := b)
-
-/-- The fully quantified function-order open-interval product formula is false in the box-cover
-construction. -/
-private lemma BoxOuterMeasure.not_forall_Ioo_formula :
-    ¬ (∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →
-      boxOuterMeasure n (Set.Ioo a b) = ENNReal.ofReal (∏ i, (b i - a i))) := by
-  intro hAll
-  exact BoxOuterMeasure.forall_Ioo_eq_product_implies_false hAll
 
 /-- If the ambient dimension is identified with `0`, the function-order open-interval equality is
 impossible under the coordinatewise order hypothesis. -/

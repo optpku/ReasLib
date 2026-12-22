@@ -61,9 +61,9 @@ theorem baseChange (hP : IsUniversal.{y} P) :
     -- Proof-local instance justification (explicit-map choice): the `R`-action on this test
     -- algebra must be the composite through `T`. The endpoint rings alone do not determine that
     -- choice, so registering it globally would create an instance diamond.
-    letI : Algebra R A :=
+    let : Algebra R A :=
       ((algebraMap T A).comp (algebraMap R T)).toAlgebra
-    letI : IsScalarTower R T A := IsScalarTower.of_algebraMap_eq fun _ => rfl
+    let : IsScalarTower R T A := IsScalarTower.of_algebraMap_eq fun _ => rfl
     let fR : S →ₐ[R] A ⧸ I :=
       (f.restrictScalars R).comp Algebra.TensorProduct.includeRight
     obtain ⟨gR, hgR, huniqR⟩ := hP.existsUniqueLiftAt I hI fR

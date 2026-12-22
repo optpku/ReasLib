@@ -57,7 +57,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma residualMetricCcTensor_unitModel_apply (g₀ g : SmoothRiemannianMetric I M) (x : M)
+lemma metricCcTensor_unitModel_apply (g₀ g : SmoothRiemannianMetric I M) (x : M)
     (m : Fin 2 → E) :
     unitModel (I := I) (M := M) g₀ 2 (metricCcTensor (I := I) (M := M) g₀ g) x m =
       g.inner x (m 0) (m 1) := by
@@ -74,7 +74,6 @@ private lemma residualMetricCcTensor_unitModel_apply (g₀ g : SmoothRiemannianM
       ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
   rw [hbase]
   rfl
-
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -98,8 +97,8 @@ private theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiem
     rw [unitModel_sub (I := I) (M := M) g₀ 2
       (metricCcTensor (I := I) (M := M) g₀ g₁) (metricCcTensor (I := I) (M := M) g₀ g₀) x]
     rw [sub_apply]
-    rw [residualMetricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₁ x m,
-      residualMetricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₀ x m]
+    rw [metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₁ x m,
+      metricCcTensor_unitModel_apply (I := I) (M := M) g₀ g₀ x m]
     rw [show unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x m =
         unitModel (I := I) (M := M) g₀ 2 (ccTensor02Symm (I := I) (M := M) g₀ P) x ![m 0, m 1]
           from by
@@ -115,7 +114,7 @@ private theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiem
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private theorem ccTensor22_ext_of_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
+protected theorem Internal.ccTensor22_ext_of_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
     (C D : SmoothCcTensor g₀ 2 2)
     (h : ∀ W : SmoothCcTensor g₀ 0 2,
       operatorFieldApply (I := I) (M := M) g₀ 2 2 C W = operatorFieldApply (I := I) (M := M) g₀ 2 2
@@ -159,7 +158,7 @@ private theorem ccTensor22_ext_of_operatorFieldApply (g₀ : SmoothRiemannianMet
   exact h2
 
 omit [SigmaCompactSpace M] in
-private theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContraction
+theorem _root_.DifferentialGeometry.Analysis.Spectral.half_ricciOrderZeroRiemannCoeff_difference_eq_residualFieldSum_add_kernelContraction
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -176,7 +175,7 @@ private theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelCo
   classical
   have hP := residualPerturbation_eq_metricDifference (I := I) (M := M) g₀ g₁ P htie hPsymm
   rw [hP]
-  refine ccTensor22_ext_of_operatorFieldApply (I := I) (M := M) g₀ _ _ (fun W => ?_)
+  refine Internal.ccTensor22_ext_of_operatorFieldApply (I := I) (M := M) g₀ _ _ (fun W => ?_)
   have hprim :=
     ricci_curvature_coefficient_difference_apply_eq_residual_add_hessian
       (I := I) (M := M) g₀ g₁ P htie hPsymm W
@@ -235,7 +234,7 @@ theorem linearizedRicciConnectionDifferenceOrder0RiemannHalfBackgroundDiffCombIn
               (iteratedCovGrad (I := I) g₀ 0 2 2 P)
               (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
               (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1) := by
-  rw [halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContraction
+  rw [Spectral.half_ricciOrderZeroRiemannCoeff_difference_eq_residualFieldSum_add_kernelContraction
     (I := I) (M := M) g₀ g₁ P htie hPsymm]
   rw [ccInputSlotSymm_add (I := I) (M := M) g₀, ccInputSlotSymm_add (I := I) (M := M) g₀,
     ccInputSlotSymm_add (I := I) (M := M) g₀]

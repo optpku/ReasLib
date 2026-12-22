@@ -39,7 +39,7 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 abbrev forget :
     ringedSiteModuleCategory.{u, v, max w z, w} J O ⥤
       PresheafOfModules.{max w z} (ringPresheafOfComm O.obj) :=
-  SheafOfModules.forget (ringSheaf J O)
+  SheafOfModules.forget (Sheaf.ringSheafOfComm O)
 
 /-- Evaluation of a module sheaf at `U`, obtained from presheaf evaluation after forgetting the
 sheaf condition. -/

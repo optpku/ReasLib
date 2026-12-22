@@ -23,7 +23,7 @@ import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.Normed.Lp.PiLp
 import ReasLib.Analysis.Metric.ExternalCovering
 import ReasLib.Analysis.InnerProductSpace.Euclidean.L1Ball
-import ReasLib.Analysis.InnerProductSpace.Packing
+import ReasLib.Analysis.InnerProductSpace.Euclidean.Packing
 
 /-!
 # Covering bounds for Euclidean and coordinate ℓ₁ balls
@@ -105,7 +105,7 @@ theorem coveringNumber_euclideanBall_le [Nonempty ι] {R eps : ℝ} (hR : 0 ≤ 
           (euclideanBall_totallyBounded R))) : ℝ) ≤
     (1 + 2 * R / eps) ^ Fintype.card ι := by
   obtain ⟨t, _, hcover, hcard⟩ :=
-    InnerProductSpace.exists_finset_cover_card_le hR heps
+    Metric.exists_finset_cover_card_le_of_subset_closedBall hR heps
       (show (euclideanBall R : Set (EuclideanSpace ℝ ι)) ⊆ Metric.closedBall 0 R from
         Subset.rfl)
   have hnet : IsENet t eps (euclideanBall R) := by

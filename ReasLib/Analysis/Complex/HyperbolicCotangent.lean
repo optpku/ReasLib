@@ -23,45 +23,6 @@ sine gives uniform bounds off the imaginary axis.
 open Real Filter Topology
 namespace Complex
 
-lemma sinh_zero_iff (ζ : ℂ) : sinh ζ = 0 ↔ (∃ k : ℤ, ζ = k * π * I) := by
-  rw [← mul_left_inj' I_ne_zero, ← Complex.sin_mul_I, zero_mul, Complex.sin_eq_zero_iff]
-  constructor
-  · rintro ⟨k, hk⟩; use -k; apply (mul_left_inj' I_ne_zero).mp; rw [hk]; ring_nf; simp; ring
-  · rintro ⟨k, hk⟩; use -k; rw [hk]; ring_nf; simp; ring
-
-lemma cosh_zero_iff (ζ : ℂ) : Complex.cosh ζ = 0 ↔ (∃ k : ℤ, ζ = ((k : ℂ) + 1 / 2) * π * I) := by
-  rw [← Complex.cos_mul_I, Complex.cos_eq_zero_iff]
-  constructor
-  · rintro ⟨k, hk⟩
-    use -k - 1
-    apply (mul_left_inj' I_ne_zero).mp
-    rw [hk]
-    field_simp [I_sq]
-    simp; ring
-  · rintro ⟨k, hk⟩
-    use -k - 1
-    rw [hk]
-    field_simp [I_sq]
-    simp; ring
-
-lemma sinh_ne_zero_of_re_ne_zero {z : ℂ} (hz : z.re ≠ 0) : Complex.sinh z ≠ 0 := by
-  rw [ne_eq, sinh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz
-  simpa using congr_arg Complex.re hk
-
-lemma sinh_ne_zero_of_im {z : ℂ} (hz : ∀ k : ℤ, z.im ≠ (k : ℝ) * π) : Complex.sinh z ≠ 0 := by
-  rw [ne_eq, sinh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz k
-  simpa using congr_arg Complex.im hk
-
-lemma cosh_ne_zero_of_re_ne_zero {z : ℂ} (hz : z.re ≠ 0) : Complex.cosh z ≠ 0 := by
-  rw [ne_eq, cosh_zero_iff]
-  rintro ⟨k, hk⟩
-  apply hz
-  simpa using congr_arg Complex.re hk
-
 @[fun_prop]
 theorem analyticAt_tanh (z : ℂ) (hz : Complex.cosh z ≠ 0) : AnalyticAt ℂ Complex.tanh z := by
   simpa [Complex.tanh_eq_sinh_div_cosh] using!
@@ -101,9 +62,6 @@ theorem coth_eq (z : ℂ) : coth z = cosh z / sinh z := by
 theorem logDeriv_sinh : logDeriv sinh = coth := by
   ext1 z
   rw [logDeriv_apply, deriv_sinh, coth_eq]
-
-theorem tanh_add_int_mul_pi_I (z : ℂ) (m : ℤ) : tanh (z + π * I * m) = tanh z := by
-  simpa [zsmul_eq_mul, mul_comm (m : ℂ)] using tanh_periodic.zsmul m z
 
 lemma coth_add_pi_mul_I (z : ℂ) : coth (z + π * I) = coth z := by
   simp [coth]

@@ -88,7 +88,7 @@ private lemma UniformLimitsDeriv.dist_le_base_error_add_integral_error
   calc
     dist (f n x) (l + ∫ t in x0..x, gExt t)
         = ‖(f n x0 - l) + ∫ t in x0..x, (deriv (f n) t - gExt t)‖ := by
-          simpa [dist_eq_norm, hrewrite]
+          simp [dist_eq_norm, hrewrite]
     _ ≤ ‖f n x0 - l‖ + ‖∫ t in x0..x, (deriv (f n) t - gExt t)‖ := norm_add_le _ _
     _ = dist (f n x0) l + ‖∫ t in x0..x, (deriv (f n) t - gExt t)‖ := by
           simp [dist_eq_norm]

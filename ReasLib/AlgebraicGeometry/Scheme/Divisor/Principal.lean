@@ -84,7 +84,7 @@ private theorem ord_eq_zero_of_isUnit_stalk (x : X) (a : X.presheaf.stalk x)
     (ha : IsUnit a) :
     X.ord (algebraMap (X.presheaf.stalk x) X.functionField a) x = 0 := by
   by_cases hx : Order.coheight x = 1
-  · letI : Ring.KrullDimLE 1 (X.presheaf.stalk x) :=
+  · let : Ring.KrullDimLE 1 (X.presheaf.stalk x) :=
       krullDimLE_of_coheight_le hx.le
     rw [ord_eq_ordHom_of_coheight_eq_one hx]
     change Multiplicative.toAdd

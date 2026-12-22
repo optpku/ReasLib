@@ -13,9 +13,6 @@ public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
 public import Mathlib.Algebra.Category.Ring.Adjunctions
 public import Mathlib.RingTheory.FreeRing
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
-
 /-! # Module functors of a spaces-étale augmentation -/
 
 @[expose] public section
@@ -58,9 +55,9 @@ private instance coefficientRingForgetReflectsLimits :
   reflectsLimitsOfShape := { reflectsLimit := fun {F} ↦
     { reflects := fun {s} hs ↦ by
         -- Local instance justification (proof-local temporary data): the given cone supplies its own set-valued limit, rather than a bound on arbitrary large diagrams.
-        letI : Limits.HasLimit (F ⋙ forget RingCat.{u}) := ⟨_, hs⟩
+        let : Limits.HasLimit (F ⋙ forget RingCat.{u}) := ⟨_, hs⟩
         -- Local instance justification (proof-local temporary data): the limiting section type is small because it is isomorphic to this cone's small carrier.
-        letI : Small.{u} (F ⋙ forget RingCat.{u}).sections :=
+        let : Small.{u} (F ⋙ forget RingCat.{u}).sections :=
           (Limits.Types.hasLimit_iff_small_sections _).mp inferInstance
         exact (Limits.reflectsLimit_of_reflectsIsomorphisms F
           (forget RingCat.{u})).reflects hs } }
@@ -69,7 +66,7 @@ private instance coefficientRingForgetReflectsLimits :
 private instance coefficientCommForgetPreservesLimits :
     Limits.PreservesLimitsOfSize.{u + 1, u + 1} (forget₂ CommRingCat.{u} RingCat.{u}) := by
   -- Local instance justification (defeq pin): the composite underlying-set functor is the commutative-ring forgetful right adjoint, which preserves arbitrary existing limits.
-  letI : Limits.PreservesLimitsOfSize.{u + 1, u + 1}
+  let : Limits.PreservesLimitsOfSize.{u + 1, u + 1}
       (forget₂ CommRingCat.{u} RingCat.{u} ⋙ forget RingCat.{u}) :=
     inferInstanceAs (Limits.PreservesLimitsOfSize.{u + 1, u + 1} (forget CommRingCat.{u}))
   exact Limits.preservesLimits_of_reflects_of_preserves _ (forget RingCat.{u})

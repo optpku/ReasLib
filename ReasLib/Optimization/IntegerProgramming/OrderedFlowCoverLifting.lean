@@ -361,7 +361,7 @@ private theorem selectorObjective_le_falsePrefixProfile
       refine Finset.sum_le_sum ?_
       intro i hi
       by_cases hir : i.1 < r <;> cases hxi : x i <;>
-        simp [Function.comp, hir, hxi, ha_nonneg (coverOrder i)]
+        simp [Function.comp, hir, ha_nonneg (coverOrder i)]
     calc
       selectorCapacity (a ∘ coverOrder) x
           ≤ ∑ i : Fin C.card,
@@ -430,7 +430,7 @@ private theorem selectorObjective_le_falsePrefixProfile
             max (a (coverOrder i) - lam) 0 = a (coverOrder i) - lam := by
           rw [max_eq_left]
           linarith
-        cases hxi : x i <;> simp [Function.comp, hir, hxi, hmax]
+        cases hxi : x i <;> simp [Function.comp, hir, hmax]
       · have hir' : r ≤ i.1 := Nat.le_of_not_gt hir
         have htail :
             weight C a coverOrder (i.1 + 1) ≤ lam := by
@@ -442,7 +442,7 @@ private theorem selectorObjective_le_falsePrefixProfile
           have hle : a (coverOrder i) ≤ lam := by
             simpa [lam, weight_succ C a coverOrder i.isLt] using htail
           linarith
-        cases hxi : x i <;> simp [Function.comp, hir, hxi, hmax]
+        cases hxi : x i <;> simp [Function.comp, hir, hmax]
     calc
       selectorPenalty lam (a ∘ coverOrder) x
           = ∑ i : Fin C.card,
@@ -1155,10 +1155,10 @@ theorem flow_cover_lifting_function_eq_affine_on_final_interval
           rw [max_eq_left]
           linarith
         cases hxi : x i
-        · simp [hik, hxi, hpenalty_eq]
+        · simp [hik, hpenalty_eq]
         · have hnonneg : 0 ≤ a (coverOrder i) - lam := by
             linarith
-          simp [hik, hxi, hpenalty_eq, hnonneg]
+          simp [hik, hnonneg]
       · have hir : r ≤ i.1 := Nat.le_of_not_gt hik
         have htail :
             weight C a coverOrder (i.1 + 1) ≤ lam := by

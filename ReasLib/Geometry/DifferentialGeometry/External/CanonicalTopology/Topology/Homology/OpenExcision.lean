@@ -43,7 +43,7 @@ theorem integralRelativeChainMap_openExcision (A B : Set X)
 map, in every degree of the original integral singular homology. -/
 def integralRelativeOpenExcisionIso (n : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ) :
-    integralRelativeHomology n (subspaceIntersection A B) ≅ integralRelativeHomology n A := by
+    integralRelativeHomology n (Set.subspaceIntersection A B) ≅ integralRelativeHomology n A := by
   letI := integralRelativeChainMap_openExcision A B hA hB hcover
   exact asIso (HomologicalComplex.homologyMap
     (integralRelativeChainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B)) n)

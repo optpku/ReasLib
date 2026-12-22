@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Integral.Prod
+import ReasLib.MeasureTheory.Measure.Haar.Spherical
 
 noncomputable section
 
@@ -87,30 +88,11 @@ theorem integrable_ioiPow_iff (d : ℕ) (F : ℝ → G) :
   · measurability
   · simp
 
-theorem integral_ioiPow (d : ℕ) (F : ℝ → G) :
-    (∫ r : Ioi (0 : ℝ), F r.1 ∂Measure.volumeIoiPow d) =
-      ∫ r in Ioi (0 : ℝ), r ^ d • F r := by
-  rw [Measure.volumeIoiPow,
-    integral_withDensity_eq_integral_toReal_smul
-      ((measurable_subtype_coe.pow_const d).ennreal_ofReal)
-      (by filter_upwards with r; exact ENNReal.ofReal_lt_top)]
-  calc
-    (∫ r : Ioi (0 : ℝ),
-        (ENNReal.ofReal (r.1 ^ d)).toReal • F r.1
-          ∂Measure.comap Subtype.val volume) =
-        ∫ r : Ioi (0 : ℝ), r.1 ^ d • F r.1
-          ∂Measure.comap Subtype.val volume := by
-      apply integral_congr_ae
-      filter_upwards with r
-      rw [ENNReal.toReal_ofReal (pow_nonneg r.2.le d)]
-    _ = ∫ r in Ioi (0 : ℝ), r ^ d • F r :=
-      integral_subtype_comap measurableSet_Ioi (fun r : ℝ => r ^ d • F r)
-
 theorem integral_ioiPow_set (d : ℕ) (S : Set ℝ) (hS : MeasurableSet S)
     (hS0 : S ⊆ Ioi (0 : ℝ)) (F : ℝ → G) :
     (∫ r : Ioi (0 : ℝ), S.indicator F r.1 ∂Measure.volumeIoiPow d) =
       ∫ r in S, r ^ d • F r := by
-  rw [integral_ioiPow d (S.indicator F)]
+  rw [Measure.integral_volumeIoiPow d (S.indicator F)]
   calc
     (∫ r in Ioi (0 : ℝ), r ^ d • S.indicator F r) =
         ∫ r in S, r ^ d • S.indicator F r := by

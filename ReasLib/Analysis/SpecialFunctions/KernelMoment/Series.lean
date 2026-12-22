@@ -32,6 +32,19 @@ noncomputable section
 open Filter
 open scoped Topology
 
+/-- For positive `c` and `p`, the mesh `(α n / c)^(1/p)` tends to zero from
+above when the eventually positive parameter sequence `α` tends to zero. -/
+lemma TikhonovEstimation.PowerRisk.rescaledStep_tendsto
+    {α : ℕ → ℝ} {c p : ℝ} (hc : 0 < c) (hp : 0 < p)
+    (hα : Tendsto α atTop (𝓝 0)) (hαpos : ∀ᶠ n in atTop, 0 < α n) :
+    Tendsto (fun n ↦ (α n / c) ^ (1 / p)) atTop (𝓝[>] 0) := by
+  apply tendsto_nhdsWithin_iff.2
+  constructor
+  · have hdiv : Tendsto (fun n ↦ α n / c) atTop (𝓝 0) := by simpa using hα.div_const c
+    have ht := hdiv.rpow_const (p := 1 / p) (Or.inr (one_div_pos.2 hp).le)
+    simpa only [Real.zero_rpow (ne_of_gt (one_div_pos.2 hp))] using ht
+  · exact hαpos.mono fun n hn ↦ Real.rpow_pos_of_pos (div_pos hn hc) _
+
 namespace KernelMoment
 
 /-- The totalized successor-index sum with numerator exponent `s`, denominator

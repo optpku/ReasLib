@@ -54,6 +54,15 @@ the perfect matchings of `G`. -/
 
 variable {V : Type u} (G : SimpleGraph V)
 
+/-- Evaluating a finite weighted sum of edge vectors at one edge turns
+the vector identity into the corresponding scalar identity. -/
+private lemma weighted_sum_apply
+    {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → G.edgeSet → ℝ)
+    {x : G.edgeSet → ℝ} (hx : ∑ i, w i • z i = x) (e : G.edgeSet) :
+    ∑ i, w i * z i e = x e := by
+  -- Apply the vector identity at the chosen edge coordinate.
+  simpa [Pi.smul_apply, smul_eq_mul] using congrFun hx e
+
 /-- The incidence vector of a matching is a vertex of the matching polytope. -/
 theorem Subgraph.edgeIncidenceVector_mem_extremePoints
     [Finite V]

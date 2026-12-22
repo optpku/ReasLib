@@ -94,13 +94,6 @@ theorem mdifferentiableAt_snd_self (w : ℝ × F) :
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact mdifferentiableAt_snd
 
-omit [NormedSpace ℝ F] in
-theorem frontier_prod_halfspace_self :
-    frontier {z : ℝ × F | 0 ≤ z.1} = {z : ℝ × F | z.1 = 0} := by
-  change frontier (Prod.fst ⁻¹' Ici (0 : ℝ)) = Prod.fst ⁻¹' {(0 : ℝ)}
-  rw [← isOpenMap_fst.preimage_frontier_eq_frontier_preimage continuous_fst (Ici (0 : ℝ)),
-    frontier_Ici]
-
 end ChartLemmas
 
 section CollarData

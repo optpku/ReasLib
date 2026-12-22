@@ -24,33 +24,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-omit [I.Boundaryless] in
-private theorem zero_norm_bound (g gRef : SmoothRiemannianMetric I M) (Λ : ℝ) (hΛ : 1 ≤ Λ)
-    (he : MetricUniformEquivalentOn univ gRef g Λ) (x : M) :
-    metricCovDerivNorm 0 g gRef x ≤ Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E) := by
-  classical
-  have hsymm := metricUniformEquivalentOn_symm he
-  have hc := sqrt_normSq0S_le_of_metric_equiv (g := g) (h := gRef) x 2 hΛ
-    (fun v => hsymm.2 x (mem_univ x) v) (metricTensor0S g x)
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis g x
-  have hinv : MetricInverseInBasis g x basis
-      (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) := by
-    have hh := metricInverseInBasis_of_orthonormal g basis hON
-    intro i j
-    simpa only [identityInvMetric, diagonalInvMetric] using hh i j
-  have hcard := normSq0S_metricTensor0S_eq_card g basis
-    (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv
-  rw [Fintype.card_fin, show Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E from rfl] at hcard
-  have hz : metricCovDerivNorm 0 g gRef x = Real.sqrt (normSq0S gRef x 2 (metricTensor0S g x)) := by
-    change Real.sqrt (normSq0S gRef x 2 (metricTensorField g x)) = _
-    have heq : metricTensorField g x = metricTensor0S g x := by
-      ext v
-      rw [metricTensorField_apply, metricTensor0S_apply]
-    rw [heq]
-  rw [hz]
-  simpa only [hcard] using hc
-
-private theorem time_constant_mono (C B s T A : ℝ) (hsT : s ≤ T) :
+protected theorem Internal.time_constant_mono (C B s T A : ℝ) (hsT : s ≤ T) :
     metricCovOrderEvolutionConstant C B s A ≤ metricCovOrderEvolutionConstant C B T A := by
   unfold metricCovOrderEvolutionConstant metricCovOrderEvolutionAlpha metricCovOrderEvolutionBeta
   apply Real.sqrt_le_sqrt
@@ -94,7 +68,7 @@ private theorem exists_shorter_spatial_bounds (T Λ : ℝ) (hΛ : 1 ≤ Λ)
       by_cases hN : N = 0
       · subst N
         exact ⟨Real.sqrt (Λ ^ 2) * Real.sqrt (Module.finrank ℝ E), by positivity,
-          fun D θ _ _ _ S hS t ht x => zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
+          fun D θ _ _ _ S hS t ht x => Internal.zero_norm_bound _ _ Λ hΛ (hS.2.2.1 t ht) x⟩
       · let Cg := fun r => if hr : r < N then (ih r hr).choose else 0
         have hCg (r : ℕ) (hr : r < N) : 0 ≤ Cg r ∧
             ∀ (D : RealTimeInterval) (θ : ℝ), 0 ≤ θ → θ ≤ T → Ioo 0 θ ⊆ D.regular →
@@ -113,41 +87,10 @@ private theorem exists_shorter_spatial_bounds (T Λ : ℝ) (hΛ : 1 ≤ Λ)
             intro y _
             obtain ⟨r, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN
             rw [covNorm_self_succ (S.base.metric 0) r y]) t ht x (mem_univ x)
-        exact hh.trans (time_constant_mono cf.slope cf.offset θ T 0 hθT)
+        exact hh.trans (Internal.time_constant_mono cf.slope cf.offset θ T 0 hθT)
   choose C hC hbound using hb
   exact ⟨C, hC, fun D θ hθ hθT hreg S hS hgram hequiv hShi N t ht x =>
     hbound N D θ hθ hθT hreg S ⟨hS, hgram, hequiv, hShi⟩ t ht x⟩
-
-omit [CompleteSpace E] [I.Boundaryless] in
-private theorem reference_ricci_zero_bound {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (gRef : SmoothRiemannianMetric I M)
-    (t Λ κ : ℝ) (hΛ : 1 ≤ Λ)
-    (he : MetricUniformEquivalentOn univ gRef (S.base.metric t) Λ)
-    (x : M)
-    (hRic : Real.sqrt (normSq0S (S.base.metric t) x 2
-      (ricCovTower (S.base.metric t) (S.base.metric t) 0 x)) ≤ κ) :
-    Real.sqrt (normSq0S gRef x 2
-      (nablaRicReal (fun _ s => S.base.metric s) gRef 0 0 t x)) ≤ Λ * κ := by
-  have hh := sqrt_normSq0S_le_of_metric_equiv (g := S.base.metric t) (h := gRef) x 2 hΛ
-    (fun v => (metricUniformEquivalentOn_symm he).2 x (mem_univ x) v)
-    (nablaRicReal (fun _ s => S.base.metric s) gRef 0 0 t x)
-  rw [Real.sqrt_sq (le_trans (by norm_num : (0 : ℝ) ≤ 1) hΛ)] at hh
-  exact hh.trans (mul_le_mul_of_nonneg_left hRic (le_trans (by norm_num) hΛ))
-
-private theorem reference_metric_interior_evolution {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (gRef : SmoothRiemannianMetric I M) (a : ℕ) {s : ℝ} (hs : s ∈ D.regular)
-    (x : M) (v : Fin (a + 2) → TangentSpace I x) :
-    HasDerivAt (fun r => metricCovDeriv (S.base.metric r) gRef a x v)
-      (((-2 : ℝ) • nablaRicReal (fun _ t => S.base.metric t) gRef a 0 s x) v) s := by
-  have hwin : ∀ _i : ℕ, Icc s s ⊆ D.regular := by
-    intro _ r hr
-    have he : r = s := le_antisymm hr.2 hr.1
-    exact he ▸ hs
-  exact hevComp_of_solutions (I := I) (N := a) (gRef := gRef)
-    (fun _ => D) (fun _ => S) (fun _ => hS) (fun _ _ => rfl) hwin
-    (fun _ => solutionTowerSwap_regularity gRef S hS a (fun {t} ht => D.regular_isOpen.mem_nhds ht))
-    0 x s ⟨le_rfl, le_rfl⟩ v
 
 theorem exists_uniform_shorter_initial_metric_time_bounds
     (T Λ : ℝ) (hΛ : 1 ≤ Λ) (κ : ℕ → ℝ) (hκ : ∀ N, 0 ≤ κ N) :
@@ -184,7 +127,7 @@ theorem exists_uniform_shorter_initial_metric_time_bounds
     nablaRicReal (fun _ u => S.base.metric u) (S.base.metric 0) N 0 r y
   have hev : ∀ y ∈ (univ : Set M), ∀ r ∈ Ioo 0 θ, ∀ v : Fin (N + 2) → TangentSpace I y,
       HasDerivAt (fun u => metricCovDeriv (S.base.metric u) (S.base.metric 0) N y v) (Ev r y v) r :=
-    fun y _ r hr v => reference_metric_interior_evolution S hS (S.base.metric 0) N (hreg hr) y v
+    fun y _ r hr v => Internal.reference_metric_interior_evolution S hS (S.base.metric 0) N (hreg hr) y v
   have hEv : ∀ y ∈ (univ : Set M), ∀ r ∈ Ioo 0 θ,
       Real.sqrt (normSq0S (S.base.metric 0) y (N + 2) (Ev r y)) ≤ L N := by
     intro y _ r hr
@@ -194,7 +137,7 @@ theorem exists_uniform_shorter_initial_metric_time_bounds
     by_cases hN : N = 0
     · subst N
       simp only [L, ite_eq_left rfl]
-      have hh := reference_ricci_zero_bound S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
+      have hh := Internal.reference_ricci_zero_bound S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
         (hShi 0 0 le_rfl 0 r hrc y (mem_univ y))
       nlinarith
     · have hc := ricCoeffs_nonneg (Module.finrank ℝ E) N Λ C (κ N) hΛ (hκ N)

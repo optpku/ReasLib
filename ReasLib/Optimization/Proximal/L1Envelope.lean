@@ -10,6 +10,7 @@ module
 public import ReasLib.Optimization.Proximal.L1
 public import ReasLib.Optimization.Proximal.SeparableEnvelope
 public import ReasLib.Optimization.Proximal.NormHuber
+import Mathlib.Data.EReal.BigOperators
 
 /-!
 # The Moreau envelope of the ℓ¹ norm
@@ -41,7 +42,7 @@ theorem moreau_envelope_l1_sum_eq_sum_coordinate_moreau
   have hl1 :
       (fun y : EuclideanSpace ℝ ι ↦ (EuclideanSpace.l1Norm y : EReal)) = PiLp.separableSum (fun _ : ι ↦ absolute_value_penalty 1) := by
     funext y
-    simpa using (separableSum_absolute_value_penalty_eq_l1_norm_penalty 1 y).symm
+    simp
   rw [hl1]
   exact moreau_envelope_separableSum_eq_sum
     (fun _ : ι ↦ absolute_value_penalty 1)
@@ -68,8 +69,7 @@ theorem moreau_envelope_l1_sum_toReal_eq_sum_huber
     simpa using moreau_envelope_l1_sum_eq_sum_huber μ x
   have hsum :
       (∑ i, (huber_function μ (x i) : EReal)) = (((∑ i, huber_function μ (x i) : ℝ) : EReal)) := by
-    simpa using (ereal_coe_sum Finset.univ (fun i : ι ↦ huber_function μ (x i))).symm
-  rw [hx, hsum]
-  simp
+    exact (EReal.coe_finsetSum Finset.univ (fun i : ι ↦ huber_function μ (x i))).symm
+  rw [hx, hsum, EReal.toReal_coe]
 
 end

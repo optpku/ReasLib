@@ -62,6 +62,6 @@ def fibreBranchPoint (t : Over.mk point ⟶ Over.mk (Sigma.desc p)) :
 
 /-- Étale coproduct structure maps use native locality at the source. -/
 theorem etale_sigmaDesc [∀ i, Etale (p i)] : Etale (Sigma.desc p) :=
-  IsZariskiLocalAtSource.sigmaDesc (P := @Etale) (fun i ↦ inferInstance)
+  IsZariskiLocalAtSource.sigmaDesc (P := @Etale) (fun _ ↦ inferInstance)
 
 end AlgebraicGeometry.Scheme.FieldValuedPoint

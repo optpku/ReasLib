@@ -242,57 +242,25 @@ variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq)
 
-local instance pointedNCLimitTopology : TopologicalSpace L.M := L.topology
-local instance pointedNCLimitCharted : ChartedSpace H L.M := L.charted
-local instance pointedNCLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedNCLimitOne : IsManifold I 1 L.M :=
-  IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
-local instance pointedNCLimitT2 : T2Space L.M := L.t2
-local instance pointedNCLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-local instance pointedNCApproxTopology (k : ℕ) :
-    TopologicalSpace (X.obj k).M := (X.obj k).topology
-local instance pointedNCApproxCharted (k : ℕ) :
-    ChartedSpace H (X.obj k).M := (X.obj k).charted
-local instance pointedNCApproxSmooth (k : ℕ) :
-    IsManifold I ∞ (X.obj k).M := (X.obj k).smooth
-local instance pointedNCApproxOne (k : ℕ) :
-    IsManifold I 1 (X.obj k).M :=
-  IsManifold.of_le (I := I) (M := (X.obj k).M) (n := ∞) (by decide)
-local instance pointedNCApproxT2 (k : ℕ) :
-    T2Space (X.obj k).M := (X.obj k).t2
-local instance pointedNCApproxSigma (k : ℕ) :
-    SigmaCompactSpace (X.obj k).M := (X.obj k).sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianSeq.objTopology
 
-local instance pointedNCSourceTopology (k : ℕ) :
-    TopologicalSpace (MetricSourceDomain (I := I) Φ k) := metricSourceDomainTopology Φ k
-local instance pointedNCSourceCharted (k : ℕ) :
-    ChartedSpace H (MetricSourceDomain (I := I) Φ k) := metricSourceDomainChartedSpace Φ k
-local instance pointedNCSourceSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := metric_source_domain_smooth Φ k
-local instance pointedNCSourceOne (k : ℕ) :
-    IsManifold I 1 (MetricSourceDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricSourceDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedNCSourceT2 (k : ℕ) :
-    T2Space (MetricSourceDomain (I := I) Φ k) := metric_source_domain_t2 Φ k
-local instance pointedNCSourceSigma (k : ℕ) :
-    SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
-  metric_source_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_source Φ k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricSourceDomainTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricSourceDomainChartedSpace
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_source_domain_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_source_domain_t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactSource
 
-local instance pointedNCTargetTopology (k : ℕ) :
-    TopologicalSpace (MetricTargetDomain (I := I) Φ k) := metricTargetDomainTopology Φ k
-local instance pointedNCTargetCharted (k : ℕ) :
-    ChartedSpace H (MetricTargetDomain (I := I) Φ k) := metricTargetDomainChartedSpace Φ k
-local instance pointedNCTargetSmooth (k : ℕ) :
-    IsManifold I ∞ (MetricTargetDomain (I := I) Φ k) := metric_target_domain_smooth Φ k
-local instance pointedNCTargetOne (k : ℕ) :
-    IsManifold I 1 (MetricTargetDomain (I := I) Φ k) :=
-  IsManifold.of_le (I := I) (M := MetricTargetDomain (I := I) Φ k) (n := ∞) (by decide)
-local instance pointedNCTargetT2 (k : ℕ) :
-    T2Space (MetricTargetDomain (I := I) Φ k) := metric_target_domain_t2 Φ k
-local instance pointedNCTargetSigma (k : ℕ) :
-    SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
-  metric_target_domain_sigma_compact Φ k (PointedRiemannianConvergenceMaps.isSigmaCompact_target Φ k)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricTargetDomainTopology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metricTargetDomainChartedSpace
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_target_domain_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.metric_target_domain_t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps.sigmaCompactTarget
 
 variable {Φ}
 
@@ -370,30 +338,6 @@ theorem exists_pointed_compact_rmNorm_lt
     (hlim.trans_le (hK x hx)) hjet
   rw [hpull] at hnorm
   exact hnorm.trans_lt hj
-private theorem pointedNC_quadratic_comparison
-    {a b epsilon : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hepsilon : 0 < epsilon)
-    (herror : |b - a| ≤ epsilon / (1 + epsilon) * a) :
-    b ≤ (1 + epsilon) ^ 2 * a ∧ a ≤ (1 + epsilon) ^ 2 * b := by
-  have hL : 0 < 1 + epsilon := by linarith
-  have hcoef : epsilon / (1 + epsilon) ≤ epsilon :=
-    div_le_self hepsilon.le (by linarith)
-  have hsq : 1 + epsilon ≤ (1 + epsilon) ^ 2 := by nlinarith
-  have hupper : b ≤ (1 + epsilon) * a := by
-    have hmul := mul_le_mul_of_nonneg_right hcoef ha
-    have habs := (abs_le.mp herror).2
-    nlinarith
-  have hdivision : a / (1 + epsilon) = a - epsilon / (1 + epsilon) * a := by
-    field_simp [ne_of_gt hL]
-    ring
-  have hlower : a ≤ (1 + epsilon) * b := by
-    have hdiv : a / (1 + epsilon) ≤ b := by
-      rw [hdivision]
-      have habs := (abs_le.mp herror).1
-      linarith
-    simpa only [mul_comm] using (div_le_iff₀ hL).1 hdiv
-  exact ⟨hupper.trans (mul_le_mul_of_nonneg_right hsq ha),
-    hlower.trans (mul_le_mul_of_nonneg_right hsq hb)⟩
-
 theorem exists_pointed_inverse_capture_at
     (C : MetricConvergenceData Φ)
     (hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric)
@@ -424,7 +368,7 @@ theorem exists_pointed_inverse_capture_at
         (X.obj (subseq k)).metric.inner (F x)
           (mfderiv I I (F : L.M → (X.obj (subseq k)).M) x v)
           (mfderiv I I (F : L.M → (X.obj (subseq k)).M) x v) :=
-    pointedNC_quadratic_comparison
+    Internal.quadratic_comparison_of_relative_error
       (DifferentialGeometry.metric_inner_self_nonneg L.metric x v)
       (DifferentialGeometry.metric_inner_self_nonneg
         (X.obj (subseq k)).metric (F x) _) hepsilon ((hk0 k hk).2 x hx v)

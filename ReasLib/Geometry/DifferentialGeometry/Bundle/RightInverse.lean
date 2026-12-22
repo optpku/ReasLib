@@ -36,7 +36,7 @@ theorem contMDiffOn_clm_apply_iff [FiniteDimensional ℝ F]
   let e₂ := (e₁.arrowCongr (1 : G ≃L[ℝ] G)).trans
     (ContinuousLinearEquiv.piRing (Fin d))
   have he : ContMDiffOn I 𝓘(ℝ, Fin d → G) n (fun x ↦ e₂ (A x)) U :=
-    contMDiffOn_pi_space.mpr (fun i ↦ h (e₁.symm (Pi.single i 1)))
+    contMDiffOn_pi_module_iff.mpr (fun i ↦ h (e₁.symm (Pi.single i 1)))
   exact (e₂.symm.contDiff.contMDiff.comp_contMDiffOn he).congr (fun x _ ↦ by simp)
 
 theorem exists_contMDiffOn_rightInverse

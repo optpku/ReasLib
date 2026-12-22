@@ -492,18 +492,6 @@ theorem ricciDeTurck_low_order_path_action_h2_bound
       dsimp only [D]
       ring
 
-private lemma two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand :
-      eta⁻¹ * (eta * x - y) ^ 2 =
-        eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
-
 theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     (g : SmoothRiemannianMetric I M)
     (T Y : SmoothCcTensor g 0 2)
@@ -581,7 +569,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
       nlinarith
     calc
       2 * z * (D * x) ≤ e * z ^ 2 + e⁻¹ * (D * x) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
@@ -595,7 +583,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_polynomial_bound
     calc
       2 * z * (D * x * y ^ 2) ≤
           e * z ^ 2 + e⁻¹ * (D * x * y ^ 2) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 4 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
@@ -705,7 +693,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
       nlinarith
     calc
       2 * z * (D * x) ≤ e * z ^ 2 + e⁻¹ * (D * x) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
@@ -721,7 +709,7 @@ theorem fourth_order_energy_pairing_bound_of_h2_action_bound
     calc
       2 * z * ((D + C) * x * y) ≤
           e * z ^ 2 + e⁻¹ * ((D + C) * x * y) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * (D + C) ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hcore (inv_nonneg.mpr he.le))
@@ -844,7 +832,7 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
       nlinarith
     calc
       2 * z * (D * x) ≤ e * z ^ 2 + e⁻¹ * (D * x) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
@@ -863,7 +851,7 @@ theorem fourth_order_energy_pairing_bound_of_affine_h2_action_bound
     calc
       2 * z * ((D * x + C) * y) ≤
           e * z ^ 2 + e⁻¹ * ((D * x + C) * y) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * (2 * (D ^ 2 + C ^ 2)) * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hcore (inv_nonneg.mpr he.le))
@@ -981,7 +969,7 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
       nlinarith
     calc
       2 * z * (D * x) ≤ e * z ^ 2 + e⁻¹ * (D * x) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
@@ -994,14 +982,14 @@ theorem fourth_order_energy_pairing_bound_of_linear_quadratic_h2_action_bound
       nlinarith
     calc
       2 * z * (D * x * y) ≤ e * z ^ 2 + e⁻¹ * (D * x * y) ^ 2 :=
-        two_mul_le_eps he
+        two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + e⁻¹ * D ^ 2 * y ^ 2 := by
         simpa only [mul_assoc] using add_le_add le_rfl
           (mul_le_mul_of_nonneg_left hprod (inv_nonneg.mpr he.le))
   have hthird : 2 * z * (E * y) ≤
       e * z ^ 2 + e⁻¹ * E ^ 2 * y ^ 2 := by
     simpa only [mul_pow, mul_assoc] using
-      two_mul_le_eps (x := z) (y := E * y) he
+      two_mul_le_add_mul_sq (a := z) (b := E * y) he
   have hfourth : 2 * z * (C * y ^ 2) ≤
       2 * C * R * z ^ 2 := by
     have hy2 : y ^ 2 ≤ R * z := hinterp.trans

@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCap.Defs
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystem.SphereModel
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPersistence
 
 set_option autoImplicit false
 noncomputable section
@@ -268,14 +269,6 @@ private theorem isEmbedding_neckCoreInclusion : Topology.IsEmbedding neckCoreInc
     isCompact_iff_compactSpace.mp isClosed_core.isCompact
   exact (continuous_neckCoreInclusion.isClosedEmbedding injective_neckCoreInclusion).isEmbedding
 
-private theorem norm_le_one_of_mem_closedBall (v : ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
-  have h := v.2
-  rwa [Metric.mem_closedBall, dist_eq_norm, sub_zero] at h
-
-private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
-  rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
-  exact h
-
 private def capRadius : ℝ := Real.sqrt (5 / 3)
 
 private def capW (v : ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
@@ -298,7 +291,7 @@ private theorem norm_capW_sq (v : ThreeBall) :
 
 private theorem norm_capW_sq_le (v : ThreeBall) : ‖capW v‖ ^ 2 ≤ 5 / 3 := by
   rw [norm_capW_sq]
-  nlinarith [norm_nonneg (v : ThreeSpace), norm_le_one_of_mem_closedBall v]
+  nlinarith [norm_nonneg (v : ThreeSpace), ThreeBall.norm_le_one v]
 
 private theorem capDen_pos (v : ThreeBall) : 0 < capDen v := by
   rw [capDen]
@@ -570,7 +563,7 @@ private theorem exists_standardNeckCapFun_eq (side : Bool) {z : Sphere 3}
     norm_num
   set v : ThreeBall :=
     ⟨capRadius⁻¹ • (((1 + r) / 2 : ℝ) • neckInitCoord z),
-      mem_threeBall_of_norm_le (by
+      Internal.mem_threeBall_of_norm_le (by
         rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr (le_of_lt capRadius_pos))]
         have hinv : capRadius⁻¹ * capRadius = 1 :=
           inv_mul_cancel₀ (ne_of_gt capRadius_pos)
@@ -643,10 +636,6 @@ private theorem norm_sphereToThreeBall (y : Sphere 2) :
   have h := y.2
   rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
 
-private theorem norm_coe_sphereTwo (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
-  have h := y.2
-  rwa [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
-
 private theorem ofLp_smul_apply (c : ℝ) (x : NeckE3) (j : Fin 3) :
     (c • x).ofLp j = c * x.ofLp j := rfl
 
@@ -656,7 +645,7 @@ private theorem capW_sphereToThreeBall (y : Sphere 2) :
 private theorem norm_capW_sphereToThreeBall (y : Sphere 2) :
     ‖capW (sphereToThreeBall y)‖ ^ 2 = 5 / 3 := by
   rw [capW_sphereToThreeBall, norm_smul, mul_pow,
-    Real.norm_of_nonneg (le_of_lt capRadius_pos), capRadius_sq, norm_coe_sphereTwo]
+    Real.norm_of_nonneg (le_of_lt capRadius_pos), capRadius_sq, norm_eq_of_mem_sphere y]
   ring
 
 private theorem capC_sphereToThreeBall (y : Sphere 2) :

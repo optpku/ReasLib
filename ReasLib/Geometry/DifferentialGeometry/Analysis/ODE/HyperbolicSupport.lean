@@ -13,23 +13,12 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 
 open Set Filter
 open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
-
-private theorem second_deriv_nonneg_of_isLocalMin {f : ℝ → ℝ} {x : ℝ}
-    (hmin : IsLocalMin f x) (hc : ContinuousAt f x) : 0 ≤ deriv (deriv f) x := by
-  by_contra h
-  have hneg : deriv (deriv f) x < 0 := lt_of_not_ge h
-  have hmax : IsLocalMax f x := isLocalMax_of_deriv_deriv_neg hneg hmin.deriv_eq_zero hc
-  have heq : f =ᶠ[𝓝 x] fun _ => f x := by
-    filter_upwards [hmax, hmin] with y h1 h2
-    exact le_antisymm h1 h2
-  have hzero : deriv (deriv f) x = 0 := by
-    simpa only [deriv_const', deriv_const] using heq.deriv.deriv_eq
-  exact (ne_of_lt hneg) hzero
 
 theorem le_of_second_deriv_upper_support {f h : ℝ → ℝ} {a b c : ℝ}
     (hc : 0 < c) (hf : ContinuousOn f (Icc a b))
@@ -83,7 +72,7 @@ theorem le_of_second_deriv_upper_support {f h : ℝ → ℝ} {a b c : ℝ}
   have hφ_second : deriv (deriv φ) m = deriv (deriv ψ) m - c * h m := by
     rw [hφ_deriv.deriv_eq]
     simpa only [Pi.sub_apply, hode m ⟨ham, hmb⟩] using! (hψSecond.hasDerivAt.sub hhSecond.hasDerivAt).deriv
-  have hnonneg := second_deriv_nonneg_of_isLocalMin hφmin
+  have hnonneg := DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin hφmin
     (hψC.continuousAt.sub hhC.continuousAt)
   rw [hφ_second] at hnonneg
   dsimp only [ε, G] at hsecond hGm

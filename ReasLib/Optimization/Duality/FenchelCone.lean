@@ -487,7 +487,7 @@ theorem mem_coneDualFeasibleSet_positive_iff {n : ℕ} {xStar : Fin n → ℝ} :
   change -xStar ∈ (PointedCone.dual (-dotProductBilin ℝ ℝ)
     (ConvexCone.positive ℝ (Fin n → ℝ) : Set (Fin n → ℝ)) : Set (Fin n → ℝ)) ↔ _
   rw [hcarrier, PointedCone.negDotProduct_dual_nonnegOrthant]
-  simpa only [Set.mem_ofPred_eq, neg_nonpos]
+  simp only [Set.mem_ofPred_eq, neg_nonpos]
 
 /-- The extended indicator of the nonnegative orthant is a polyhedral convex function. -/
 lemma isPolyhedralConstraintCone_positive {n : ℕ} :

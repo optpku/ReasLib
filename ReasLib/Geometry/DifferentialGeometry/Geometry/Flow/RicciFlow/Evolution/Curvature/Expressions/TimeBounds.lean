@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.CovariantTimeDerivative.Norm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Expressions.CanonicalResidual
 
 set_option autoImplicit false
 noncomputable section
@@ -31,24 +32,6 @@ theorem curvatureTimeBound_nonneg (d k : ℕ) (C : ℝ) (hC : 0 ≤ C) :
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
-    (basis : Module.Basis ι ℝ (TangentSpace I x))
-    (T : ℝ → Tensor0SSpace s I x) (Tdot : Tensor0SSpace s I x) (J : Set ℝ) (t : ℝ)
-    (h : ∀ m : Fin s → ι, HasDerivWithinAt (fun r => component0S basis (T r) m)
-      (component0S basis Tdot m) J t) : HasDerivWithinAt T Tdot J t := by
-  classical
-  let _ := Fintype.ofFinite ι
-  let b := tensor0SBasis (I := I) basis s
-  have hh := HasDerivWithinAt.sum (u := Finset.univ) (fun m _ => (h m).smul_const (b m))
-  have he : (∑ m, fun r => component0S basis (T r) m • b m) = T := by
-    funext r
-    rw [Finset.sum_apply]
-    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I) basis s).sum_repr (T r)
-  have he' : (∑ m, component0S basis Tdot m • b m) = Tdot := by
-    simpa only [b, ← tensor0SBasis_repr] using (tensor0SBasis (I := I) basis s).sum_repr Tdot
-  rw [he, he'] at hh
-  exact hh
 
 omit [FiniteDimensional ℝ E] in
 private theorem trace_component_bound {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -101,7 +84,7 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
   let L := metricTrace0S2TensorInBasis basis (identityInvMetric (Idx := Idx))
     (nablaKRm04Field S (t : ℝ) (k + 2) x)
   let U := covariantTimeDerivWithin S.base.metric T D.carrier (t : ℝ)
-  have hderiv := tensor_deriv_of_basis basis T (L + R x) D.carrier (t : ℝ) hdt
+  have hderiv := Internal.tensor_deriv_of_basis basis T (L + R x) D.carrier (t : ℝ) hdt
   have hJ : UniqueDiffWithinAt ℝ D.carrier (t : ℝ) := uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2)
   have hU : U = (L + R x) + ricciTimeCorrection g (T (t : ℝ)) := by
     have he : derivWithin T D.carrier (t : ℝ) = L + R x := hderiv.derivWithin hJ

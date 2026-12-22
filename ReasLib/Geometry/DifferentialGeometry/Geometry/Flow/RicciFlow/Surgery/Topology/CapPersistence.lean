@@ -140,15 +140,7 @@ theorem capRetained_iff_coreBoundarySphere_mem_retainedCore (E : CutCapTopology 
 
 end CutCapTopology
 
-private theorem norm_eq_one_of_mem_sphere (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
-  have h : dist (y : ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
-  rwa [dist_eq_norm, sub_zero] at h
-
-private theorem norm_le_one_of_mem_closedBall (v : ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
-  have h : dist (v : ThreeSpace) 0 ≤ 1 := Metric.mem_closedBall.mp v.2
-  rwa [dist_eq_norm, sub_zero] at h
-
-private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
+protected theorem Internal.mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : v ∈ ThreeBall := by
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
@@ -224,16 +216,16 @@ private theorem isOpen_core_upper : IsOpen {z : cylinderTubeSystem.core | 1 ≤ 
 
 private def lowerPoint (z : TubeDomain) : ThreeBall :=
   ⟨(-(z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
-    mem_threeBall_of_norm_le (by
-      rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
+    Internal.mem_threeBall_of_norm_le (by
+      rw [norm_smul, norm_eq_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
       rw [abs_div, abs_neg, abs_two]
       linarith)⟩
 
 private def upperPoint (z : TubeDomain) : ThreeBall :=
   ⟨((z.2 : ℝ) / 2) • (z.1 : ThreeSpace),
-    mem_threeBall_of_norm_le (by
-      rw [norm_smul, norm_eq_one_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
+    Internal.mem_threeBall_of_norm_le (by
+      rw [norm_smul, norm_eq_of_mem_sphere z.1, mul_one, Real.norm_eq_abs]
       have := radius_abs_le_two z
       rw [abs_div, abs_two]
       linarith)⟩
@@ -272,7 +264,6 @@ private theorem continuous_coreInclusionMap : Continuous coreInclusionMap := by
     filter_upwards [isOpen_core_upper.mem_nhds hmem] with w hw
     exact (coreInclusionMap_upper ((eq_not_lower_of_core (z := w)).mp hw)).symm
 
-
 private theorem isCompact_core : IsCompact cylinderTubeSystem.core := by
   have hclosed : IsClosed cylinderTubeSystem.core := by
     have hset : cylinderTubeSystem.core =
@@ -296,8 +287,8 @@ private theorem coreInclusionMap_injective_lower (a b : cylinderTubeSystem.core)
     exact congrArg Subtype.val (Sum.inl_injective hab')
   have hnorm : ‖(-(a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace)‖ =
       ‖(-(b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace)‖ := congrArg norm hv
-  rw [norm_smul, norm_smul, norm_eq_one_of_mem_sphere a.1.1,
-    norm_eq_one_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
+  rw [norm_smul, norm_smul, norm_eq_of_mem_sphere a.1.1,
+    norm_eq_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
     Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < -(a.1.2 : ℝ) / 2),
     abs_of_pos (by linarith : (0 : ℝ) < -(b.1.2 : ℝ) / 2)] at hnorm
   have ht : (a.1.2 : ℝ) = (b.1.2 : ℝ) := by linarith
@@ -323,8 +314,8 @@ private theorem coreInclusionMap_injective_upper (a b : cylinderTubeSystem.core)
     exact congrArg Subtype.val (Sum.inr_injective hab')
   have hnorm : ‖((a.1.2 : ℝ) / 2) • (a.1.1 : ThreeSpace)‖ =
       ‖((b.1.2 : ℝ) / 2) • (b.1.1 : ThreeSpace)‖ := congrArg norm hv
-  rw [norm_smul, norm_smul, norm_eq_one_of_mem_sphere a.1.1,
-    norm_eq_one_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
+  rw [norm_smul, norm_smul, norm_eq_of_mem_sphere a.1.1,
+    norm_eq_of_mem_sphere b.1.1, mul_one, mul_one, Real.norm_eq_abs,
     Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < (a.1.2 : ℝ) / 2),
     abs_of_pos (by linarith : (0 : ℝ) < (b.1.2 : ℝ) / 2)] at hnorm
   have ht : (a.1.2 : ℝ) = (b.1.2 : ℝ) := by linarith
@@ -358,10 +349,10 @@ private theorem isEmbedding_coreInclusionMap : Topology.IsEmbedding coreInclusio
 
 private def halfPoint (y : ThreeBall) : ThreeBall :=
   ⟨(1/2 : ℝ) • (y : ThreeSpace),
-    mem_threeBall_of_norm_le (by
+    Internal.mem_threeBall_of_norm_le (by
       rw [norm_smul]
       norm_num
-      linarith [norm_le_one_of_mem_closedBall y])⟩
+      linarith [ThreeBall.norm_le_one y])⟩
 
 private theorem continuous_halfPoint : Continuous halfPoint :=
   Continuous.subtype_mk (f := fun y : ThreeBall => (1/2 : ℝ) • (y : ThreeSpace)) (by fun_prop) _
@@ -398,7 +389,7 @@ private theorem isEmbedding_capMap (side : Bool) : Topology.IsEmbedding (capMap 
 
 private theorem halfPoint_inl_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inl v ∈ Set.range (capMap false) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
+  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), Internal.mem_threeBall_of_norm_le (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -409,7 +400,7 @@ private theorem halfPoint_inl_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace
 
 private theorem halfPoint_inr_mem_range (v : ThreeBall) (hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2) :
     Sum.inr v ∈ Set.range (capMap true) := by
-  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), mem_threeBall_of_norm_le (by
+  refine ⟨⟨(2 : ℝ) • (v : ThreeSpace), Internal.mem_threeBall_of_norm_le (by
     rw [norm_smul]
     norm_num
     linarith)⟩, ?_⟩
@@ -425,7 +416,7 @@ private theorem half_le_norm_of_mem_range_coreInclusionMap {v : ThreeBall}
   · rw [coreInclusionMap_lower h] at hz
     have hval : lowerPoint z.1 = v := Sum.inl_injective hz
     have hnorm : ‖(v : ThreeSpace)‖ = -(z.1.2 : ℝ) / 2 := by
-      rw [← hval, lowerPoint, norm_smul, norm_eq_one_of_mem_sphere z.1.1, mul_one,
+      rw [← hval, lowerPoint, norm_smul, norm_eq_of_mem_sphere z.1.1, mul_one,
         Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < -(z.1.2 : ℝ) / 2)]
     rw [hnorm]
     linarith
@@ -443,7 +434,7 @@ private theorem normalizedSpherePoint_coe (v : ThreeSpace) (h : ‖v‖ ≠ 0) :
 
 private theorem mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inl (⟨v, mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
+    Sum.inl (⟨v, Internal.mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (-2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -509,7 +500,7 @@ private theorem coreInclusionMap_boundary_true (y : Sphere 2) :
 
 private theorem mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace)
     (hv : 1 / 2 ≤ ‖v‖) (hv1 : ‖v‖ ≤ 1) :
-    Sum.inr (⟨v, mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
+    Sum.inr (⟨v, Internal.mem_threeBall_of_norm_le hv1⟩ : ThreeBall) ∈
       Set.range coreInclusionMap := by
   have hpos : ‖v‖ ≠ 0 := by linarith
   have htmem : (2 * ‖v‖) ∈ Set.Icc (-2 : ℝ) 2 := ⟨by linarith, by linarith⟩
@@ -547,21 +538,21 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
     · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
       · exact Or.inr (Set.mem_iUnion.mpr ⟨(PUnit.unit, false),
           halfPoint_inl_mem_range v hv⟩)
-      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
+      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := ThreeBall.norm_le_one v
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), Internal.mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
     · by_cases hv : ‖(v : ThreeSpace)‖ ≤ 1 / 2
       · exact Or.inr (Set.mem_iUnion.mpr ⟨(PUnit.unit, true),
           halfPoint_inr_mem_range v hv⟩)
-      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := norm_le_one_of_mem_closedBall v
+      · have hle1 : ‖(v : ThreeSpace)‖ ≤ 1 := ThreeBall.norm_le_one v
         have hv' : 1 / 2 ≤ ‖(v : ThreeSpace)‖ := by linarith
         refine Or.inl ?_
         have hmem := mem_range_coreInclusionMap_inr_of_half_le_norm (v : ThreeSpace) hv' hle1
-        have hval : (⟨(v : ThreeSpace), mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
+        have hval : (⟨(v : ThreeSpace), Internal.mem_threeBall_of_norm_le hle1⟩ : ThreeBall) = v :=
           Subtype.ext rfl
         rwa [hval] at hmem
   core_cap_intersection := by
@@ -578,12 +569,12 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
         have hle : ‖(halfPoint y : ThreeSpace)‖ ≤ 1 / 2 := by
           rw [halfPoint, norm_smul]
           norm_num
-          linarith [norm_le_one_of_mem_closedBall y]
+          linarith [ThreeBall.norm_le_one y]
         have hnorm : ‖(halfPoint y : ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
         have hy1 : ‖(y : ThreeSpace)‖ = 1 := by
           rw [halfPoint, norm_smul] at hnorm
           norm_num at hnorm
-          linarith [norm_le_one_of_mem_closedBall y]
+          linarith [ThreeBall.norm_le_one y]
         refine ⟨⟨y, Metric.mem_sphere.mpr ?_⟩, ?_⟩
         · rw [dist_eq_norm, sub_zero]
           exact hy1
@@ -598,7 +589,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
           refine halfPoint_inl_mem_range _ ?_
           rw [halfPoint, norm_smul]
           norm_num
-          linarith [norm_le_one_of_mem_closedBall (sphereToThreeBall y)]
+          linarith [ThreeBall.norm_le_one (sphereToThreeBall y)]
     · ext x
       constructor
       · rintro ⟨hcore, hcap⟩
@@ -617,7 +608,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
             · exact absurd h1 h
             · exact h2
           have hnorm : ‖(halfPoint y : ThreeSpace)‖ = (z.1.2 : ℝ) / 2 := by
-            rw [← hval, upperPoint, norm_smul, norm_eq_one_of_mem_sphere z.1.1, mul_one,
+            rw [← hval, upperPoint, norm_smul, norm_eq_of_mem_sphere z.1.1, mul_one,
               Real.norm_eq_abs, abs_of_pos (by linarith : (0 : ℝ) < (z.1.2 : ℝ) / 2)]
           have hhalf : 1 / 2 ≤ ‖(halfPoint y : ThreeSpace)‖ := by
             rw [hnorm]
@@ -625,12 +616,12 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
           have hle : ‖(halfPoint y : ThreeSpace)‖ ≤ 1 / 2 := by
             rw [halfPoint, norm_smul]
             norm_num
-            linarith [norm_le_one_of_mem_closedBall y]
+            linarith [ThreeBall.norm_le_one y]
           have heq : ‖(halfPoint y : ThreeSpace)‖ = 1 / 2 := le_antisymm hle hhalf
           have hy1 : ‖(y : ThreeSpace)‖ = 1 := by
             rw [halfPoint, norm_smul] at heq
             norm_num at heq
-            linarith [norm_le_one_of_mem_closedBall y]
+            linarith [ThreeBall.norm_le_one y]
           refine ⟨⟨y, Metric.mem_sphere.mpr ?_⟩, ?_⟩
           · rw [dist_eq_norm, sub_zero]
             exact hy1
@@ -645,7 +636,7 @@ def twoBallCapping : Capping cylinderTubeSystem (ThreeBall ⊕ ThreeBall) where
           refine halfPoint_inr_mem_range _ ?_
           rw [halfPoint, norm_smul]
           norm_num
-          linarith [norm_le_one_of_mem_closedBall (sphereToThreeBall y)]
+          linarith [ThreeBall.norm_le_one (sphereToThreeBall y)]
   cap_disjoint := by
     rintro ⟨⟨⟩, s⟩ ⟨⟨⟩, s'⟩ hne
     cases s <;> cases s'

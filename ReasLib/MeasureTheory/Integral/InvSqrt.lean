@@ -9,6 +9,7 @@ Source: lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/HeatKernelsI
 
 module
 
+public import ReasLib.Analysis.SpecialFunctions.Pow.InvSqrt
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -26,7 +27,7 @@ theorem integrableOn_inv_sqrt {T : ℝ} (hT : 0 ≤ T) :
       (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 2)))
   apply hi.congr
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
-  rw [Real.rpow_neg hs.1.le, Real.sqrt_eq_rpow]
+  exact (Real.invSqrt_eq_rpow hs.1.le).symm
 
 theorem integral_inv_sqrt {T : ℝ} (hT : 0 ≤ T) :
     (∫ s in Ioc (0 : ℝ) T, (Real.sqrt s)⁻¹) = 2 * Real.sqrt T := by
@@ -34,8 +35,7 @@ theorem integral_inv_sqrt {T : ℝ} (hT : 0 ≤ T) :
     (∫ s in Ioc (0 : ℝ) T, (Real.sqrt s)⁻¹) = ∫ s in Ioc (0 : ℝ) T, s ^ (-(1 / 2) : ℝ) := by
       apply setIntegral_congr_fun measurableSet_Ioc
       intro s hs
-      change (Real.sqrt s)⁻¹ = s ^ (-(1 / 2) : ℝ)
-      rw [Real.rpow_neg hs.1.le, Real.sqrt_eq_rpow]
+      exact Real.invSqrt_eq_rpow hs.1.le
     _ = ∫ s in (0 : ℝ)..T, s ^ (-(1 / 2) : ℝ) :=
       (intervalIntegral.integral_of_le hT).symm
     _ = 2 * Real.sqrt T := by

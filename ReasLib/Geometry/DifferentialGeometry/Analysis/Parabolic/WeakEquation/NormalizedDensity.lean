@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem contMDiffOn_of_normalized_exponential
+protected theorem Internal.contMDiffOn_of_normalized_exponential
     {k : WithTop ℕ∞} (n : ℝ) (ell : M × ℝ → ℝ)
     {J : Set ℝ} (hJ : J ⊆ Set.Ioi 0)
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) k
@@ -114,7 +114,7 @@ theorem chart_weighted_weak_equation_of_normalized_exponential_residual_eq_zero
       ∑ i, ∫ q in S, chartVossWeylIntegrand (g q.1) α (u q.1) i q.2 *
         fderiv ℝ φ q (0, chartModelBasis E i) ∂μ := by
   intro u f S hzero
-  have hell := DifferentialGeometry.Analysis.contMDiffOn_of_normalized_exponential
+  have hell := DifferentialGeometry.Analysis.Internal.contMDiffOn_of_normalized_exponential
     n ell hJpos hu
   have hspace (q : ℝ × E) (hq : q ∈ S) :
       DifferentiableAt ℝ (fun y => f (q.1, y)) q.2 := by

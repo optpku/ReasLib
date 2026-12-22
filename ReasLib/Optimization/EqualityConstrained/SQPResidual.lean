@@ -41,6 +41,7 @@ variable [NormedAddCommGroup Point] [InnerProductSpace ℝ Point] [FiniteDimensi
 variable [NormedAddCommGroup Multiplier] [InnerProductSpace ℝ Multiplier]
 variable [FiniteDimensional ℝ Multiplier]
 
+omit [FiniteDimensional ℝ Point] in
 /-- The Jacobians `A (x k)` inherit a common lower norm bound from the injective limit
 map `A xStar` for sufficiently large `k`. -/
 private lemma eventually_uniform_jacobian_norm_lower_bound

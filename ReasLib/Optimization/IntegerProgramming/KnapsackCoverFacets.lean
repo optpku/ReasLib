@@ -74,7 +74,7 @@ private theorem subcoverInequality_validOnRestrictedPolytope
     (hD_cover : IsKnapsackCover weights capacity D) :
     is_valid_inequality
       (cover_restricted_polytope weights capacity C)
-      (cover_indicator D)
+      (Finset.indicatorVector D)
       (cover_inequality_rhs D) := by
   apply is_valid_inequality_iff.mpr
   intro x hx
@@ -125,12 +125,12 @@ theorem coverErasePoint_memFace
     omitPoint C j ∈
       face_set
         (cover_restricted_polytope weights capacity C)
-        (cover_indicator C)
+        (Finset.indicatorVector C)
         (cover_inequality_rhs C) := by
   -- The omit-one point is feasible and attains the cover inequality at equality.
   refine (mem_face_set_iff).2 ?_
   exact ⟨omitPoint_mem_coverRestrictedPolytope weights capacity C hC_min hj,
-    by simpa [coverIndicator_dot_eq_sum] using omitPoint_coverSum_eq_rhs C hj⟩
+    by simpa [Finset.indicatorVector_dotProduct] using omitPoint_coverSum_eq_rhs C hj⟩
 
 /-- On the restricted polytope, a normal vector that is constant on
 `C` evaluates as that constant times the cover sum. -/
@@ -192,7 +192,7 @@ theorem containingFace_constantOnCover
     (hcontain :
       face_set
           (cover_restricted_polytope weights capacity C)
-          (cover_indicator C)
+          (Finset.indicatorVector C)
           (cover_inequality_rhs C) ⊆
         face_set
           (cover_restricted_polytope weights capacity C)
@@ -212,7 +212,7 @@ theorem containingFace_constantOnCover
         omitPoint C j ∈
           face_set
             (cover_restricted_polytope weights capacity C)
-            (cover_indicator C)
+            (Finset.indicatorVector C)
             (cover_inequality_rhs C) :=
       coverErasePoint_memFace weights capacity C hC_min hj
     have hjContain :
@@ -268,7 +268,7 @@ private theorem containingFace_subset_coverFace_of_constantOnCover
         ε ⊆
       face_set
         (cover_restricted_polytope weights capacity C)
-        (cover_indicator C)
+        (Finset.indicatorVector C)
         (cover_inequality_rhs C) := by
   intro x hx
   rcases (mem_face_set_iff.mp hx) with ⟨hxP, hxEq⟩
@@ -284,7 +284,7 @@ private theorem containingFace_subset_coverFace_of_constantOnCover
         t * C.sum x = d ⬝ᵥ x := by simpa using hdot.symm
         _ = t * cover_inequality_rhs C := hxEq'
     nlinarith [hmul, ht]
-  exact (mem_face_set_iff).2 ⟨hxP, by simpa [coverIndicator_dot_eq_sum] using hsum_eq⟩
+  exact (mem_face_set_iff).2 ⟨hxP, by simpa [Finset.indicatorVector_dotProduct] using hsum_eq⟩
 
 /-- If deleting `i` still leaves a cover, then every point on the
 cover face has `i`th coordinate equal to `1`. -/
@@ -297,7 +297,7 @@ theorem coverFace_coordinate_eq_one_of_eraseCover
       x ∈
         face_set
           (cover_restricted_polytope weights capacity C)
-          (cover_indicator C)
+          (Finset.indicatorVector C)
           (cover_inequality_rhs C)) :
     x i = 1 := by
   rcases (mem_face_set_iff.mp hx) with ⟨hxP, hxEq⟩
@@ -306,7 +306,7 @@ theorem coverFace_coordinate_eq_one_of_eraseCover
       weights capacity C (C.erase i) (Finset.erase_subset i C) hEraseCover
   have hsub :
       (C.erase i).sum x ≤ cover_inequality_rhs (C.erase i) := by
-    simpa [coverIndicator_dot_eq_sum] using is_valid_inequality_iff.mp hsubvalid hxP
+    simpa [Finset.indicatorVector_dotProduct] using is_valid_inequality_iff.mp hsubvalid hxP
   have hcoord :
       x i ≤ 1 := by
     have hcoordValid := coordinateUpper_validOnRestrictedPolytope weights capacity C i
@@ -317,7 +317,7 @@ theorem coverFace_coordinate_eq_one_of_eraseCover
       (C.erase i).sum x + x i = C.sum x := by
         simpa using C.sum_erase_add x hi
       _ = cover_inequality_rhs C := by
-        simpa [coverIndicator_dot_eq_sum] using hxEq
+        simpa [Finset.indicatorVector_dotProduct] using hxEq
   have hcard :
       (((C.erase i).card : ℝ)) = (C.card : ℝ) - 1 := by
     simpa using (Finset.cast_card_erase_of_mem (R := ℝ) hi)
@@ -338,11 +338,11 @@ theorem cover_inequality_facet_defining_iff_minimal_cover
     (hC_cover : IsKnapsackCover weights capacity C) :
     facet_defining_inequality
       (cover_restricted_polytope weights capacity C)
-      (cover_indicator C)
+      (Finset.indicatorVector C)
       (cover_inequality_rhs C) ↔
       IsMinimalKnapsackCover weights capacity C := by
   let P := cover_restricted_polytope weights capacity C
-  let F := face_set P (cover_indicator C) (cover_inequality_rhs C)
+  let F := face_set P (Finset.indicatorVector C) (cover_inequality_rhs C)
   have hzeroPoly :
       (0 : Fin n → ℝ) ∈
         zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ) := by
@@ -412,17 +412,17 @@ theorem cover_inequality_facet_defining_iff_minimal_cover
           (((C.erase i).card : ℝ)) = (C.card : ℝ) - 1 := by
         simpa using (Finset.cast_card_erase_of_mem (R := ℝ) hi)
       have hEq :
-          cover_indicator C ⬝ᵥ Pi.single i (1 : ℝ) = cover_inequality_rhs C :=
+          Finset.indicatorVector C ⬝ᵥ Pi.single i (1 : ℝ) = cover_inequality_rhs C :=
         (mem_face_set_iff.mp hsingleF).2
       rw [cover_inequality_rhs_eq, ← hcard] at hEq
       have hEq' : (1 : ℝ) = ((C.erase i).card : ℝ) := by
-        simpa [cover_indicator, dotProduct, Pi.single_apply, hi] using hEq
+        simpa [Finset.indicatorVector, dotProduct, Pi.single_apply, hi] using hEq
       linarith
     exact hsingleNotF (by simpa [hcoordEq] using hsingleFace)
   · intro hC_min
     have hC_cover_min : IsKnapsackCover weights capacity C := hC_min.toIsKnapsackCover
     have hvalid :
-        is_valid_inequality P (cover_indicator C) (cover_inequality_rhs C) := by
+        is_valid_inequality P (Finset.indicatorVector C) (cover_inequality_rhs C) := by
       simpa [P] using
         subcoverInequality_validOnRestrictedPolytope
           weights capacity C C (by intro j hj; exact hj) hC_cover_min
@@ -451,10 +451,10 @@ theorem cover_inequality_facet_defining_iff_minimal_cover
         · intro hPsup
           have hzeroFace : (0 : Fin n → ℝ) ∈ F := hPsup hzeroP
           have hzeroEq :
-              cover_indicator C ⬝ᵥ (0 : Fin n → ℝ) = cover_inequality_rhs C :=
+              Finset.indicatorVector C ⬝ᵥ (0 : Fin n → ℝ) = cover_inequality_rhs C :=
             (mem_face_set_iff.mp hzeroFace).2
           have hzeroEq' : (0 : ℝ) = cover_inequality_rhs C := by
-            simpa [coverIndicator_dot_eq_sum] using hzeroEq
+            simpa [Finset.indicatorVector_dotProduct] using hzeroEq
           exact (ne_of_gt hRhs_pos) hzeroEq'.symm
     refine (facet_defining_inequality_iff).2 ?_
     refine ⟨hvalid, (is_facet_iff).2 ?_⟩

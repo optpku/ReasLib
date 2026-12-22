@@ -178,7 +178,7 @@ theorem supportFunction_stdSimplex {ι : Type*} [Fintype ι] :
       have hempty : (Finset.univ : Finset ι) = ∅ := Finset.univ_eq_empty_iff.mpr h
       have hsimplex : standardSimplex ℝ ι = ∅ := by
         ext y
-        simp [standardSimplex, hempty]
+        simp [standardSimplex]
       have hrange : Set.range x = ∅ := Set.range_eq_empty_iff.mpr h
       simp [hsimplex, hrange, supportFunction_apply]
   | inr h =>
@@ -306,7 +306,7 @@ theorem supportFunction_l1Ball {ι : Type*} [Fintype ι] :
       rw [supportFunction_apply, hrange, Real.sSup_empty]
       have hvalues : {r : ℝ | ∃ y : ι → ℝ, (∑ j, |y j|) ≤ 1 ∧ r = dotProduct x y} = {0} := by
         ext r
-        simp [dotProduct, hempty]
+        simp [dotProduct]
       change sSup {r : ℝ | ∃ y : ι → ℝ, (∑ j, |y j|) ≤ 1 ∧ r = dotProduct x y} = 0
       rw [hvalues, csSup_singleton]
   | inr h =>

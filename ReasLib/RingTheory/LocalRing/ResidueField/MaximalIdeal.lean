@@ -86,11 +86,11 @@ theorem nontrivial_tensor_iff
   constructor
   · intro h
     -- Local instance justification (proof-local temporary data): install the hypothesis only while transporting nontriviality across the displayed equivalence.
-    letI : Nontrivial (M ⊗[R] I.ResidueField) := h
+    let : Nontrivial (M ⊗[R] I.ResidueField) := h
     exact e.toEquiv.nontrivial
   · intro h
     -- Local instance justification (proof-local temporary data): install the hypothesis only while transporting nontriviality across the inverse equivalence.
-    letI : Nontrivial (M ⧸ I • (⊤ : Submodule R M)) := h
+    let : Nontrivial (M ⧸ I • (⊤ : Submodule R M)) := h
     exact e.symm.toEquiv.nontrivial
 
 end Ideal.ResidueField

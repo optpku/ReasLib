@@ -44,15 +44,7 @@ variable (p' : S' ⥤ C)
 
 section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace RelativeInertia.Implementation
-
-/-- The inverse of a relative-inertia automorphism also maps to the identity. -/
-private theorem map_inv_eq_id (X : RelativeInertia F) :
-    F.map X.aut.asIso.inv = 𝟙 (F.obj X.obj) := by
-  exact congrArg (fun e : Aut (F.obj X.obj) ↦ e.asIso.inv) X.mapAut_eq_one
 
 /-- The identity component of the comparison lies over the base identity. -/
 private theorem Comparison.hom_snd_isHomLift (comm : F ⋙ p' = p)

@@ -25,8 +25,6 @@ universe u
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 noncomputable section
 
 namespace AlgebraicGeometry.Scheme

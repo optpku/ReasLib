@@ -70,7 +70,7 @@ run_cmd Lean.Elab.Command.liftTermElabM do
     ``exists_section34_component_stability_scales_of_connected_buffers,
     ``exists_positive_finite_crossing_circle_family,
     ``exists_positive_finite_piercing_circle_family,
-    ``IsPLCellOn.isConnected_interior_three,
+    ``IsPLCellOn.isConnected_interior,
     ``IsPLCellOn.frontier_inter_interior_nonempty,
     ``compact_connected_sides_of_component_pair,
     ``exists_compact_connected_buffers_of_bicollar,

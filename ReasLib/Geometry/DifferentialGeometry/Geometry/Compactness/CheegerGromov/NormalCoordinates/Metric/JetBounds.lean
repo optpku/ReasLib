@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Boun
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -32,14 +31,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
-
-local instance formNormedAdd :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance formNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -116,7 +107,6 @@ theorem intrinsic_metric_jet_abs_le
         push_cast
         ring
       rw [hsum]
-
 
 section
 
@@ -206,7 +196,6 @@ theorem intrinsic_metric_jet_le_of_local_order
   intro k hk
   simpa only [IntrinsicJacobiJetAtom.eval, intrinsicLaunchJet] using
     hjets.1 k hk 1 (by constructor <;> norm_num)
-
 
 theorem intrinsic_frame_metric_iterated_fderiv_norm_le_local_order
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))

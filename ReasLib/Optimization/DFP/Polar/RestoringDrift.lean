@@ -37,25 +37,20 @@ open scoped ContDiff
 
 namespace DFP.Polar.TwoCycle
 
-/-- the fixed polar angle is positive. -/
-private lemma baseAngle_pos : 0 < baseAngle := by
-  rw [baseAngle_def]
-  positivity
-
 /-- the rational cycle normalization is analytic
 at the reference parameter. -/
 theorem cycleK_analyticAt_baseAngle : AnalyticAt ℝ cycleK baseAngle := by
   have hleft : 2 * baseAngle - baseAngle ≠ 0 := by
-    linarith [baseAngle_pos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hright : baseAngle + baseAngle ≠ 0 := by
-    linarith [baseAngle_pos]
+    linarith [AngularGeometry.baseAngle_pos]
   rw [funext cycleK_def]
   have hnum : AnalyticAt ℝ (fun ν : ℝ ↦ 2 * ν - baseAngle) baseAngle := by
     fun_prop
   have hden : AnalyticAt ℝ
       (fun ν : ℝ ↦ ν * (2 * baseAngle - ν) * (baseAngle + ν)) baseAngle := by
     fun_prop
-  exact hnum.div hden (mul_ne_zero (mul_ne_zero baseAngle_pos.ne' hleft) hright)
+  exact hnum.div hden (mul_ne_zero (mul_ne_zero AngularGeometry.baseAngle_pos.ne' hleft) hright)
 
 /-- the selected inverse cycle parameter is
 analytic at `K₀`, with the same local inverse as the rational family. -/
@@ -114,7 +109,7 @@ theorem restoringDrift_eq_stageSum (νStar A : ℝ) (hA : A ≠ 0) :
         2 * ((4 * baseAngle / (9 * νStar)) * (cycleK νStar / A) ^ 2) /
           baseAngle * A * (baseAngle + inverseParameter A) - 4 / 3 * A := by
   unfold restoringDrift
-  field_simp [hA, baseAngle_pos.ne']
+  field_simp [hA, AngularGeometry.baseAngle_pos.ne']
   all_goals ring
 
 /-- the feedback makes its selected limiting
@@ -126,9 +121,9 @@ theorem restoringDrift_cycleK (ν : ℝ) (hν : ν ∈ parameterSet) :
   have hνpos : 0 < ν := by
     rw [parameterSet_def] at hν
     have hbound := hν.1
-    linarith [baseAngle_pos]
+    linarith [AngularGeometry.baseAngle_pos]
   rw [restoringDrift, inverseParameter_invOn.1 hν]
-  field_simp [baseAngle_pos.ne', hνpos.ne', hpos.1.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne', hνpos.ne', hpos.1.ne']
   all_goals ring
 
 /-- the reference restoring coefficient vanishes
@@ -144,7 +139,7 @@ theorem hasDerivAt_restoringDrift_kZero :
     HasDerivAt (restoringDrift baseAngle) (-16 / 9) kZero := by
   have hk : kZero ≠ 0 := by
     rw [kZero_eq]
-    have ha := baseAngle_pos
+    have ha := AngularGeometry.baseAngle_pos
     positivity
   have hd := ((hasDerivAt_inverseParameter_kZero.fun_div
     (hasDerivAt_id kZero) hk).const_mul
@@ -155,7 +150,7 @@ theorem hasDerivAt_restoringDrift_kZero :
         ((4 * baseAngle ^ 3 / 3 * kZero - inverseParameter kZero * 1) / kZero ^ 2) -
           4 / 3 * 1 = -16 / 9 := by
     rw [inverseParameter_kZero, ← kZero_def, kZero_eq]
-    field_simp [baseAngle_pos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
     all_goals ring
   have hfun :
       ((fun y : ℝ ↦
@@ -193,7 +188,7 @@ theorem restoringDrift_deriv_eventually :
     ∀ᶠ p : ℝ × ℝ in 𝓝 (baseAngle, kZero),
       ContDiffAt ℝ ω inverseParameter p.2 ∧ p.2 ∈ normalizationSet ∧
         0 < p.2 ∧ deriv (restoringDrift p.1) p.2 ≤ -1 := by
-  have ha := baseAngle_pos
+  have ha := AngularGeometry.baseAngle_pos
   have hnonzeroOrder : (ω : ℕ∞ω) ≠ 0 := by simp
   have hkpos : 0 < kZero := by
     rw [kZero_eq]
@@ -353,15 +348,6 @@ theorem preRotation_firstDiagonal (x : ℝ × ℝ × ℝ) (w : Fin 2 → ℝ) (�
     Matrix.cons_val_fin_one, smul_eq_mul, ↓reduceIte]
   simp only [Fin.zero_ne_one, honeZero, ↓reduceIte]
   field_simp [hC, hσ]
-  all_goals ring
-
-/-- the canceled sine factor takes its limiting
-angular coefficient at zero scale. -/
-theorem sinFactor_at_zero (i : Fin 2) : sinFactor i 0 = limitAngle i := by
-  fin_cases i
-  all_goals norm_num [sinFactor_def, stageAngle_def, stageAngleFactor_def,
-    angleFactor_def, unitRoot_def, limitAngle_zero, limitAngle_one,
-    stageWeight_zero, stageWeight_one]
   all_goals ring
 
 /-- the canceled cotangent at zero scale is the
@@ -758,14 +744,6 @@ theorem oddState_stage_first_cubic (L κ A : ℝ) (hA : A ∈ normalizationSet) 
 end DFP.Polar.TwoCycle
 
 namespace DFP.Polar.Normalized
-
-/-- the positive cubic-root branch is analytic
-at zero scale. -/
-theorem unitRoot_analyticAt_zero : AnalyticAt ℝ unitRoot 0 := by
-  have hpoly : AnalyticAt ℝ (fun t : ℝ ↦ 1 + t ^ 3) 0 := by fun_prop
-  have hpositive : 0 < (1 : ℝ) + 0 ^ 3 := by norm_num
-  rw [funext unitRoot_def]
-  exact ((hpoly.log hpositive).div_const).rexp'
 
 /-- cubing the positive root recovers the
 source's cubic scale polynomial. -/
@@ -1174,7 +1152,7 @@ theorem evenState_analyticAt (A : ℝ) (hA : A ∈ normalizationSet)
   have hparameter := inverseParameter_mapsTo hA
   rw [parameterSet_def] at hparameter
   have hdenom : 2 * inverseParameter A - baseAngle ≠ 0 := by
-    have ha := baseAngle_pos
+    have ha := AngularGeometry.baseAngle_pos
     linarith [hparameter.1]
   have hW : AnalyticAt ℝ cycleW (inverseParameter A) := by
     rw [funext cycleW_def]
@@ -1371,4 +1349,3 @@ theorem restoringSlowDrift :
     hproperties.2.2.2, hbound A hA⟩
 
 end DFP.Polar.TwoCycle
-

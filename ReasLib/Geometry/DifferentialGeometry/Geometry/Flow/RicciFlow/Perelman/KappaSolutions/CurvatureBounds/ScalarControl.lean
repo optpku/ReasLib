@@ -27,13 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance klimCurvatureTopology : TopologicalSpace F.M := F.topology
-local instance klimCurvatureCharted : ChartedSpace H F.M := F.charted
-local instance klimCurvatureSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimCurvatureC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance klimCurvatureT2 : T2Space F.M := F.t2
-local instance klimCurvatureSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem pointedFlow_rmNormLeScalar_of_nonnegativeOperator
     (hdim : Module.finrank ℝ E = 3)

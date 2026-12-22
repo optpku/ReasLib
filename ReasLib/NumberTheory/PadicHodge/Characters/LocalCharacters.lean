@@ -83,7 +83,7 @@ every geometric Frobenius. -/
 lemma AvatarCompatAt.sphericalClause_of_unramified {θ} (H : AvatarCompatAt w θ) (h :
   CharUnramifiedAt θ.1.1 w) : SphericalClause ((scalar (Fin 1)).comp (avatar θ)) Eq
   ({-θ.1.2.toAdd ·}) w (X - C (ιℓ (heckeCoeff θ.1.1 ∅ w))) := by
-  peel 2 H
-  choose a b x e _ p using this
+  intro A hA
+  choose a b x e _ p using H hA
   simpa [isGoodAt_iff, *, heckeCoeff, h.apply_locIdele_eq_zpow (x ..)] using
     And.intro (p · 0 bot_le <| inv_mem ·) (p · 1)

@@ -119,7 +119,4 @@ noncomputable def householderOrthogonalBoundaryStepOracle :
   orthogonal_Q := householder_real_boundary_step_orthogonal
   ready := householder_real_boundary_step_ready
 
-/-- Real orthogonal Hessenberg reduction via Householder reflections. -/
-alias exists_orthogonal_hessenberg_reduction_householder := _root_.MatDecompFormal.Instances.exists_orthogonal_hessenberg_reduction
-
 end MatDecompFormal.Instances

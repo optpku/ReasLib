@@ -348,55 +348,6 @@ theorem tensorPouSobolevNorm_ne_top
   exact tensorPouSobolevNorm_inner_integral_lt_top
     (I := I) (M := M) g r s T α IJ.1 IJ.2 j
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma tensorChartComponentRaw_euclidPull_contDiffOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-        ∘ (extChartAt I α).symm
-        ∘ (toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  classical
-  have h_raw_smoothOn : ContMDiffOn I (𝓘(ℝ, ℝ)) ∞
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx)
-      ((chartAt H α).source) :=
-    tensorChartComponentRaw_contMDiffOn_chart_source
-      (I := I) (M := M) g r s T α Idx Jdx
-  have h_raw_pull_contDiffOn :
-      ContDiffOn ℝ ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-    have h_extSymm : ContMDiffOn 𝓘(ℝ, E) I ∞
-        ((extChartAt I α).symm : E → M) (extChartAt I α).target :=
-      contMDiffOn_extChartAt_symm α
-    have h_comp_mdiff : ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, ℝ)) ∞
-        (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
-          ∘ (extChartAt I α).symm)
-        (extChartAt I α).target := by
-      refine h_raw_smoothOn.comp h_extSymm ?_
-      intro y hy
-      change (extChartAt I α).symm y ∈ (chartAt H α).source
-      rw [← extChartAt_source (I := I)]
-      exact (extChartAt I α).map_target hy
-    exact h_comp_mdiff.contDiffOn
-  have h_toEucl_symm_smooth : ContDiff ℝ ∞ ((toEuclidean (E := E)).symm) :=
-    ContinuousLinearEquiv.contDiff _
-  have h_maps : Set.MapsTo ((toEuclidean (E := E)).symm)
-      (chartTargetEuclid (I := I) (M := M) α)
-      (extChartAt I α).target := by
-    intro y hy
-    rcases hy with ⟨z, hz_target, hz_eq⟩
-    have h_eq : (toEuclidean (E := E)).symm y = z := by
-      rw [← hz_eq]; exact (toEuclidean (E := E)).symm_apply_apply z
-    rw [h_eq]; exact hz_target
-  exact h_raw_pull_contDiffOn.comp
-    h_toEucl_symm_smooth.contDiffOn h_maps
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorPouSobolevHsNorm_ne_top
     (g : SmoothRiemannianMetric I M) {r s : ℕ}

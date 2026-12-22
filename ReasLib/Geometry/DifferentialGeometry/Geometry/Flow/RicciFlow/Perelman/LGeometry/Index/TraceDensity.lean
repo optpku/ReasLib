@@ -33,42 +33,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-omit [FiniteDimensional Real E] [InnerProductSpace Real E]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem basis_eq_gON
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (e : Fin (Module.finrank Real E) → TangentSpace I x)
-    (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
-    ∃ basis : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x),
-      ∀ i, basis i = e i := by
-  classical
-  let cd : InnerProductSpace.Core Real (TangentSpace I x) :=
-    g.toRiemannianMetric.toCore x
-  have hc : ContinuousAt (fun v : TangentSpace I x ↦ cd.inner v v) 0 :=
-    g.toRiemannianMetric.continuousAt x
-  have hbnd : Bornology.IsVonNBounded Real
-      {v : TangentSpace I x | RCLike.re (cd.inner v v) < 1} :=
-    g.toRiemannianMetric.isVonNBounded x
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    cd.toNormedAddCommGroupOfTopology hc hbnd
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    InnerProductSpace.ofCoreOfTopology cd hc hbnd
-  have : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, NeZero.pos _⟩⟩
-  have hon : Orthonormal Real e := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    change g.inner x (e i) (e j) = _
-    exact hON i j
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  let basis : Module.Basis (Fin (Module.finrank Real E)) Real
-      (TangentSpace I x) := basisOfOrthonormalOfCardEqFinrank hon hcard
-  refine ⟨basis, fun i ↦ ?_⟩
-  exact congrFun (coe_basisOfOrthonormalOfCardEqFinrank hon hcard) i
-
 omit [InnerProductSpace Real E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 private theorem sum_diag_eq_trace
@@ -78,7 +42,7 @@ private theorem sum_diag_eq_trace
     (B : Tensor0SSpace 2 I x) :
     ∑ i, B (vec2 (e i) (e i)) = metricTracePair0SAt (I := I) g B := by
   classical
-  obtain ⟨basis, hbasis⟩ := basis_eq_gON (I := I) g x e hON
+  obtain ⟨basis, hbasis⟩ := Geometry.Riemannian.exists_basis_of_orthonormal (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j
@@ -98,7 +62,7 @@ private theorem sum_ricciSharp_sq
         (ricciSharp (I := I) g x (e i)) =
       normSq0S (I := I) g x 2 (metricRicci (I := I) (M := M) g x) := by
   classical
-  obtain ⟨basis, hbasis⟩ := basis_eq_gON (I := I) g x e hON
+  obtain ⟨basis, hbasis⟩ := Geometry.Riemannian.exists_basis_of_orthonormal (I := I) g x e hON
   have hONbasis : ∀ i j,
       g.inner x (basis i) (basis j) = if i = j then 1 else 0 := by
     intro i j

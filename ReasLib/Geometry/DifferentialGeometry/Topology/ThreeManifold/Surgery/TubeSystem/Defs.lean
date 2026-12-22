@@ -20,13 +20,14 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 abbrev ThreeBall := Metric.closedBall (0 : ThreeSpace) 1
 
+protected theorem ThreeBall.norm_le_one (v : ThreeBall) : ‖(v : ThreeSpace)‖ ≤ 1 := by
+  have h := v.2
+  rwa [Metric.mem_closedBall, dist_eq_norm, sub_zero] at h
 
 def sphereToThreeBall : C(Sphere 2, ThreeBall) :=
   ⟨fun x => ⟨x.1, le_of_eq x.2⟩, continuous_subtype_val.subtype_mk _⟩
 
-
 abbrev TubeDomain := Sphere 2 × Icc (-2 : ℝ) 2
-
 
 structure TubeSystem (M : Type*) [TopologicalSpace M] where
 
@@ -43,20 +44,15 @@ namespace TubeSystem
 
 variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
 
-
 def removedBand (a : T.Index) : Set M :=
   T.tube a '' {z : TubeDomain | (-1 : ℝ) < z.2.1 ∧ z.2.1 < 1}
 
-
 def core : Set M := (⋃ a, T.removedBand a)ᶜ
-
 
 abbrev Boundary := T.Index × Bool
 
-
 def boundaryLevel (b : Bool) : Icc (-2 : ℝ) 2 :=
   if b then ⟨1, by norm_num⟩ else ⟨-1, by norm_num⟩
-
 
 def boundarySphere (b : T.Boundary) : C(Sphere 2, M) :=
   (T.tube b.1).comp ⟨fun y => (y, boundaryLevel b.2), continuous_id.prodMk continuous_const⟩
@@ -76,7 +72,6 @@ theorem boundarySphere_mem_core (b : T.Boundary) (y : Sphere 2) :
   rcases b with ⟨b, side⟩
   cases side <;> simp [boundaryLevel] at hcoord <;> rcases hz with ⟨hlo, hhi⟩ <;> linarith
 
-
 def coreBoundarySphere (b : T.Boundary) : C(Sphere 2, T.core) :=
   ⟨fun y => ⟨T.boundarySphere b y, T.boundarySphere_mem_core b y⟩,
     (T.boundarySphere b).continuous.subtype_mk _⟩
@@ -85,6 +80,5 @@ theorem core_eq_univ_of_isEmpty [IsEmpty T.Index] : T.core = univ := by
   simp [core]
 
 end TubeSystem
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

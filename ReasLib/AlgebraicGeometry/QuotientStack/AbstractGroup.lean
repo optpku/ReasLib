@@ -10,7 +10,9 @@ module
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Sites.Continuous
 public import ReasLib.AlgebraicGeometry.ConstantGroup
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.CategoryTheory.Bicategory.InducedBicategory.LocalProperties
 public import ReasLib.CategoryTheory.Fibered.CategoryOver.HomPresheaf.Naturality
 public import ReasLib.CategoryTheory.Sites.LocallyBijective.SheafLift

@@ -19,7 +19,7 @@ theorem exists_isPLSphere_image_eqOn_compl_of_isJordanCurve {C U : Set Plane}
     (hC : IsJordanCurve C) (hU : IsOpen U) (hCU : C ⊆ U) :
     ∃ e : Plane ≃ₜ Plane, IsPLSphere 1 (e '' C) ∧ EqOn e id Uᶜ := by
   obtain ⟨γ, hγ, hγC⟩ := hC
-  have hp : γ 0 ∈ C := hγC ▸ mem_image_of_mem γ zero_mem_I
+  have hp : γ 0 ∈ C := hγC ▸ mem_image_of_mem γ unitInterval.zero_mem
   have hq : γ (1 / 2) ∈ C := hγC ▸ mem_image_of_mem γ (by norm_num)
   have hpq : γ 0 ≠ γ (1 / 2) := by
     intro heq
@@ -93,7 +93,7 @@ theorem exists_image_closed_region_eqOn_compl {C D U : Set Plane}
     ((hfront D hD).trans hDU)
   have him (e : Plane ≃ₜ Plane) (J : Set Plane) :
       e '' closure (inside J) = closure (inside (e '' J)) := by
-    rw [e.image_closure, image_inside]
+    rw [e.image_closure, Schoenflies.image_inside_homeomorph]
   have hpres (e : Plane ≃ₜ Plane) (hfix : EqOn e id Uᶜ) : e '' U = U := by
     have h := e.image_compl Uᶜ
     simpa only [hfix.image_eq, image_id, compl_compl] using h

@@ -78,7 +78,7 @@ private lemma uhlenbeckCurvatureOperatorReaction_eq_reactionState
   have hA : Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x) =
       curvatureOperatorMatrixOfRicci R := by
     ext p q
-    simp only [PiLp.toLp_apply, Matrix.frobeniusEuclidean_symm_apply, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
+    simp only [Matrix.frobeniusEuclidean_symm_apply, uhlenbeckCurvatureOperatorMatrix, curvatureOperatorMatrixOfRicci]
     rw [hrm (bivectorIndex3 p).1 (bivectorIndex3 p).2 (bivectorIndex3 q).2 (bivectorIndex3 q).1]
   have hrhs : (hamiltonIveyMatrixReaction
       (Matrix.frobeniusEuclidean.symm (uhlenbeckCurvatureOperatorMatrix pulledRm t x))) i j =

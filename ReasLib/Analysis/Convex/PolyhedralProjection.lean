@@ -9,6 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
+import all ReasLib.Analysis.Convex.ExtremeRay
 public import ReasLib.Analysis.Convex.ProjectionCone
 import ReasLib.Geometry.Convex.Cone.Hull
 import ReasLib.Optimization.Farkas
@@ -252,25 +253,6 @@ private def chosenB : Matrix (Fin 2) (Fin 0) ℝ := 0
 /-- The common upper bound of one for both scalar inequalities. -/
 private def chosenb : Fin 2 → ℝ := fun _ ↦ 1
 
-/-- If a weighted sum of two nonnegative reals is zero and both weights are positive,
-both reals vanish. -/
-private lemma positiveWeightedSumEqZeroOfNonneg
-    {μ₁ μ₂ a b : ℝ}
-    (hμ₁ : 0 < μ₁)
-    (hμ₂ : 0 < μ₂)
-    (ha : 0 ≤ a)
-    (hb : 0 ≤ b)
-    (hsum : μ₁ * a + μ₂ * b = 0) :
-    a = 0 ∧ b = 0 := by
-  -- Each weighted term is nonnegative, so their sum can vanish only termwise.
-  have hμ₁a_nonneg : 0 ≤ μ₁ * a := mul_nonneg (le_of_lt hμ₁) ha
-  have hμ₂b_nonneg : 0 ≤ μ₂ * b := mul_nonneg (le_of_lt hμ₂) hb
-  obtain ⟨hμ₁a_zero, hμ₂b_zero⟩ :=
-    (add_eq_zero_iff_of_nonneg hμ₁a_nonneg hμ₂b_nonneg).mp hsum
-  constructor
-  · exact (mul_eq_zero.mp hμ₁a_zero).resolve_left hμ₁.ne'
-  · exact (mul_eq_zero.mp hμ₂b_zero).resolve_left hμ₂.ne'
-
 /-- With `B = 0` on `Fin 2 × Fin 0`, the projection cone is exactly the
 coordinatewise nonnegative orthant. -/
 private lemma memZeroProjectionConeFin2_iff
@@ -374,7 +356,7 @@ private lemma coordinateRayIsExtremeOfZeroProjectionCone
       simpa [firstCoordinateRay, secondCoordinateRay, Pi.add_apply, Pi.smul_apply,
         Pi.single] using hcoord.symm
     have huv_second_zero :=
-      positiveWeightedSumEqZeroOfNonneg hμ₁ hμ₂ (hu_nonneg 1) (hv_nonneg 1) hsum
+      Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂ (hu_nonneg 1) (hv_nonneg 1) hsum
     have hu_same : SameRay ℝ u firstCoordinateRay :=
       sameRayFirstCoordinateRayOfZeroProjectionCone hu huv_second_zero.1 hu_ne
     have hv_same : SameRay ℝ v firstCoordinateRay :=
@@ -399,7 +381,7 @@ private lemma coordinateRayIsExtremeOfZeroProjectionCone
       simpa [firstCoordinateRay, secondCoordinateRay, Pi.add_apply, Pi.smul_apply,
         Pi.single] using hcoord.symm
     have huv_first_zero :=
-      positiveWeightedSumEqZeroOfNonneg hμ₁ hμ₂ (hu_nonneg 0) (hv_nonneg 0) hsum
+      Real.eq_zero_of_positive_weighted_sum_eq_zero hμ₁ hμ₂ (hu_nonneg 0) (hv_nonneg 0) hsum
     have hu_same : SameRay ℝ u secondCoordinateRay :=
       sameRaySecondCoordinateRayOfZeroProjectionCone hu huv_first_zero.1 hu_ne
     have hv_same : SameRay ℝ v secondCoordinateRay :=

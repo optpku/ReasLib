@@ -54,11 +54,9 @@ lemma Submodule.mem_of_dotProduct_eq_zero_on_elementary_orthogonal
     · intro w hw
       exact hx w hw
     · simp [dotProduct]
-    · intro u v hu hv
-      intro hu0 hv0
-      simpa [add_dotProduct, hu0, hv0]
-    · intro a w hw
-      intro hw0
+    · intro u v hu hv hu0 hv0
+      simp [add_dotProduct, hu0, hv0]
+    · intro a w hw hw0
       simp [smul_dotProduct, hw0, smul_eq_mul]
   rw [← orthogonalComplement_orthogonalComplement L]
   intro y hy
@@ -141,7 +139,7 @@ private lemma nontrivialCoordCount_update_univ_lt
   have hcardLe : s'.card ≤ s.card := Finset.card_le_card hs'subset
   have hcardNe : s'.card ≠ s.card := by
     intro hEqCard
-    have hsEq : s' = s := Finset.eq_of_subset_of_card_le hs'subset (by simpa [hEqCard])
+    have hsEq : s' = s := Finset.eq_of_subset_of_card_le hs'subset (by simp [hEqCard])
     exact hjnotmem (hsEq ▸ hjmem)
   simpa [nontrivialCoordCount, s, s'] using
     Nat.lt_of_le_of_ne hcardLe hcardNe
@@ -166,7 +164,7 @@ private lemma nontrivialCoordCount_update_singleton_lt
     · have : Set.Subsingleton ({α} : Set ℝ) := Set.subsingleton_singleton
       have hUpdateSub :
           Set.Subsingleton (Function.update I j ({α} : Set ℝ) k) := by
-        simpa [Function.update, hkj] using this
+        simp [Function.update, hkj]
       exact False.elim (hk'.1 hUpdateSub)
     · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa [Function.update, hkj] using hk'⟩
   have hjmem : j ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hj⟩
@@ -175,12 +173,12 @@ private lemma nontrivialCoordCount_update_singleton_lt
     have hj'' := (Finset.mem_filter.mp hj').2
     have hUpdateSub :
         Set.Subsingleton (Function.update I j ({α} : Set ℝ) j) := by
-      simpa using (Set.subsingleton_singleton : Set.Subsingleton ({α} : Set ℝ))
+      simp
     exact hj''.1 hUpdateSub
   have hcardLe : s'.card ≤ s.card := Finset.card_le_card hs'subset
   have hcardNe : s'.card ≠ s.card := by
     intro hEqCard
-    have hsEq : s' = s := Finset.eq_of_subset_of_card_le hs'subset (by simpa [hEqCard])
+    have hsEq : s' = s := Finset.eq_of_subset_of_card_le hs'subset (by simp [hEqCard])
     exact hjnotmem (hsEq ▸ hjmem)
   simpa [nontrivialCoordCount, s, s'] using
     Nat.lt_of_le_of_ne hcardLe hcardNe
@@ -234,8 +232,7 @@ lemma Set.exists_mem_pi_dotProduct_eq_zero_of_not_pos
     calc
       dotProduct zStar z
           = t * dotProduct zStar z0 + (1 - t) * dotProduct zStar z1 := by
-              simp [z, dotProduct_add, dotProduct_smul, smul_eq_mul, mul_comm, mul_left_comm,
-                mul_assoc]
+              simp [z, dotProduct_add, dotProduct_smul, smul_eq_mul, mul_comm]
       _ = t * dotProduct zStar z0 - t * dotProduct zStar z1 + dotProduct zStar z1 := by
             ring
       _ = 0 := by
@@ -269,8 +266,7 @@ lemma Set.ordConnected_intervalBoxZeroProjection
     rcases hα0 with ⟨x0, hx0j, hx0I, hx0Zero⟩
     rcases hα1 with ⟨x1, hx1j, hx1I, hx1Zero⟩
     refine ⟨a • x0 + b • x1, ?_, ?_, ?_⟩
-    · simp [hx0j, hx1j, smul_eq_mul, left_distrib, right_distrib, sub_eq_add_neg, add_comm,
-        add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
+    · simp [hx0j, hx1j, smul_eq_mul, mul_comm]
     · intro k hk
       exact (hI_interval k).convex (hx0I k hk) (hx1I k hk) ha hb hab
     · simp [dotProduct_add, dotProduct_smul, hx0Zero, hx1Zero, smul_eq_mul]
@@ -400,7 +396,7 @@ private lemma exists_mem_pi_of_no_elementary_separator_base
   refine ⟨z, hzL, ?_⟩
   intro j
   by_cases hjUniv : I j = Set.univ
-  · simpa [hjUniv]
+  · simp [hjUniv]
   · have huj : u j = 0 := huU j hjUniv
     have hzEq : z j = a j := by
       have hCoord : z j + u j = a j := by
@@ -607,7 +603,7 @@ private lemma exists_mem_pi_of_no_elementary_separator_aux
               by_cases hji : j = j0
               · subst hji
                 simp [z', hzj0]
-              · simp [z', Function.update, hji]
+              · simp [z', hji]
             have hPos := hPosSing z' hz'I
             simpa [hDotEq] using hPos
           exact hNoElemSepUniv zStar hzStarOrth hzStarElem hPosUniv
@@ -624,12 +620,12 @@ private lemma exists_mem_pi_of_no_elementary_separator_aux
             intro j
             by_cases hj : j = j0
             · subst hj
-              simpa [Ising, hzj0Alpha]
+              simp [Ising, hzj0Alpha]
             · simpa [Ising, Function.update, hj] using hzRestI j hj
           have hyRepEq : yRep = (-(yRep j0)) • eNorm t := by
             ext k
             dsimp [eNorm, t]
-            simp [Pi.smul_apply, smul_eq_mul]
+            simp
             field_simp [hyRepj0]
           have hyRepZero : dotProduct yRep z = 0 := by
             have hEqDot :
@@ -646,7 +642,7 @@ private lemma exists_mem_pi_of_no_elementary_separator_aux
               _ = c * dotProduct yRep z := by simp [smul_dotProduct, smul_eq_mul]
               _ = 0 := by simp [hyRepZero]
           have hPos := hPosSing z hzI
-          have : (0 : ℝ) < 0 := by simpa [hzStarZero] using hPos
+          have : (0 : ℝ) < 0 := by simp [hzStarZero] at hPos
           exact (lt_irrefl (0 : ℝ)) this
       rcases ih L Ising hCountSingLe hIsing_interval hIsing_nonempty hNoElemSepSing with
         ⟨z, hzL, hzIsing⟩

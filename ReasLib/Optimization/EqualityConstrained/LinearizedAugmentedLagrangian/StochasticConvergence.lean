@@ -13,7 +13,7 @@ public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagran
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.UniformOutput
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLyapunov
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.ComparisonConstants
-import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticMeanSquare
+import all ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticMeanSquare
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticResidual
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StochasticLocalization
 import Mathlib.Algebra.BigOperators.Intervals
@@ -23,6 +23,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Data.Finset.AdjacentSums
 
 /-!
 # Convergence of the stochastic linearized augmented Lagrangian method
@@ -74,64 +75,6 @@ private lemma residualMeanSquare_congr
       (fun point dual ↦ ENNReal.ofReal (KKT.residual f c point dual ^ 2))
       hmultiplier)
 
-/-- Every stochastic gradient-error mean square is
-nonnegative. -/
-private lemma gradientErrorMeanSquare_nonneg
-    (run : Trajectory (coeff := LALM.Parameters.positivePenaltyParameters)
-      h oracle ℙ x₀ multiplier₀ params Q B b) (k : ℕ) :
-    0 ≤ run.gradientErrorMeanSquare k := by
-  rw [run.gradientErrorMeanSquare_def]
-  exact integral_nonneg fun ω ↦ sq_nonneg ‖run.gradientError k ω‖
-
-/-- Adjacent pairs of a nonnegative sequence are
-bounded by twice its full prefix sum. -/
-private lemma sumAdjacent_le_two_range (a : ℕ → ℝ) (K : ℕ) (hK : 2 ≤ K)
-    (ha : ∀ k, 0 ≤ a k) :
-    (∑ k ∈ Finset.Icc 1 (K - 1), (a k + a (k - 1))) ≤
-      2 * ∑ k ∈ Finset.range K, a k := by
-  have hinterval : Finset.Icc 1 (K - 1) = Finset.Ico 1 K := by
-    ext k
-    simp only [Finset.mem_Icc, Finset.mem_Ico]
-    omega
-  have hshift :
-      (∑ k ∈ Finset.Icc 1 (K - 1), a (k - 1)) =
-        ∑ k ∈ Finset.range (K - 1), a k := by
-    rw [hinterval, Finset.sum_Ico_eq_sum_range]
-    apply Finset.sum_congr rfl
-    intro k hk
-    congr 1
-    omega
-  have hrangeIndex : K - 1 ≤ K := by omega
-  have hrange :
-      (∑ k ∈ Finset.range (K - 1), a k) ≤ ∑ k ∈ Finset.range K, a k := by
-    exact Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.range_mono hrangeIndex) (fun k _ _ ↦ ha k)
-  have honeLeK : 1 ≤ K := by omega
-  have hrangeSplit :
-      (∑ k ∈ Finset.range K, a k) =
-        a 0 + ∑ k ∈ Finset.Icc 1 (K - 1), a k := by
-    rw [hinterval, Finset.sum_range_eq_add_Ico a honeLeK]
-  rw [Finset.sum_add_distrib, hshift]
-  rw [hrangeSplit]
-  linarith [ha 0]
-
-/-- The stochastic residual comparison constant is
-nonnegative for the admissible positive algorithm parameters. -/
-private lemma stochasticResidualConstant_nonneg
-    (h : EqualityConstrained.Regularity f c)
-    (params : LALM.Parameters h x₀ multiplier₀) :
-    0 ≤ LALM.stochasticResidualConstant h params.delta params.beta params.rho
-      params.multiplierBound := by
-  rw [LALM.stochasticResidualConstant_def]
-  have hmultiplierError : 0 ≤ LALM.multiplierErrorConstant h := by
-    rw [LALM.multiplierErrorConstant_def]
-    positivity
-  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
-  have hsecond :
-      0 ≤ 2 + LALM.multiplierErrorConstant h / (params.rho : ℝ) ^ 2 := by
-    positivity
-  exact hsecond.trans (le_max_right _ _)
-
 /-- One fixed-index stochastic residual mean square
 is controlled by the neighboring step and gradient-error mean squares. -/
 private lemma fixedResidualMeanSquare_le
@@ -164,7 +107,9 @@ private lemma fixedResidualMeanSquare_le
   have hmoments : Integrable moments ℙ := by
     exact ((hstepK.add hstepPrev).add herrorK).add herrorPrev
   have hright : Integrable (fun ω ↦ C * moments ω) ℙ := hmoments.const_mul C
-  have hC : 0 ≤ C := stochasticResidualConstant_nonneg h params
+  have hC : 0 ≤ C :=
+    LALM.stochasticResidualConstant_nonneg h params.delta params.beta params.rho
+      params.multiplierBound
   have hmomentsNonneg (ω : Ω) : 0 ≤ moments ω := by
     dsimp only [moments]
     positivity
@@ -292,14 +237,16 @@ theorem residualMeanSquare_le
     run'.stepMeanSquare k + run'.gradientErrorMeanSquare k
   have ha (k : ℕ) : 0 ≤ a k := by
     exact add_nonneg (run'.stepMeanSquare_nonneg k)
-      (gradientErrorMeanSquare_nonneg run' k)
+      (Trajectory.gradientErrorMeanSquare_nonneg run' k)
   have htotalRange :
       (∑ k ∈ Finset.range K, a k) ≤
         stepAverage + errorAverage := by
     rw [Finset.sum_add_distrib]
     exact add_le_add hstepTotal herrorTotal
-  have hadjacent := sumAdjacent_le_two_range a K hK ha
-  have hC := stochasticResidualConstant_nonneg h params
+  have hadjacent := Finset.sum_adjacent_le_two_mul_sum_range a K hK ha
+  have hC :=
+    LALM.stochasticResidualConstant_nonneg h params.delta params.beta params.rho
+      params.multiplierBound
   have hrealSum :
       (∑ k ∈ Finset.Icc 1 (K - 1),
         LALM.stochasticResidualConstant h params.delta params.beta params.rho
@@ -347,8 +294,8 @@ theorem residualMeanSquare_le
       (add_nonneg
         (add_nonneg (run'.stepMeanSquare_nonneg k)
           (run'.stepMeanSquare_nonneg (k - 1)))
-        (gradientErrorMeanSquare_nonneg run' k))
-      (gradientErrorMeanSquare_nonneg run' (k - 1))
+        (Trajectory.gradientErrorMeanSquare_nonneg run' k))
+      (Trajectory.gradientErrorMeanSquare_nonneg run' (k - 1))
   have hfixedSum :
       (∑ k ∈ Finset.Icc 1 (K - 1),
         KKT.Stochastic.residualMeanSquare ℙ f c

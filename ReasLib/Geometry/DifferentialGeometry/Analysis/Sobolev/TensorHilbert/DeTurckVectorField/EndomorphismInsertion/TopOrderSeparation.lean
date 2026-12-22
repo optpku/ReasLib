@@ -74,7 +74,7 @@ theorem connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise (g₀ g₁
           (connectionDifferenceDeTurckVectorFieldSection (I := I) (M := M) g₀ g₁ g_ref)).toSection x) om =
       slotInsertEndomorphism (I := I) (M := M) 1 0 x
         (connectionDifferenceDeTurckVectorFieldSection (I := I) (M := M) g₀ g₁ g_ref x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (connectionDifferenceDeTurckVectorFieldSection (I := I) (M := M) g₀ g₁ g_ref x) om w]
   rw [deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference_unitModel_apply (I := I) (M := M) g₀ g₁ g_ref x
     (inverseMetricSharpFib (I := I) g₀ x om) w]
@@ -88,7 +88,6 @@ theorem connectionDifferenceDeTurckVectorFieldInsert_eq_cometricRaise (g₀ g₁
   rw [g₀.symm x (inverseMetricSharpFib (I := I) g₀ x om)
     (connectionDifferenceDeTurckVectorFieldSection (I := I) (M := M) g₀ g₁ g_ref x w)]
   rfl
-
 
 private theorem wAlphaB_jetL2_perOrder
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -230,11 +229,6 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_path_fiber_norm_
   exact deTurckVectorFieldCovariantDerivativeEndomorphismInsert_metricPerturbationPath_order0_ballUniform
     g₀ g_bg a ha_super hR hδ₀
 
-private theorem sq_le_two_add (t u v c1 c2 : ℝ) (ht : 0 ≤ t) (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (htri : t ≤ u + v) (h1 : u ^ 2 ≤ c1) (h2 : v ^ 2 ≤ c2) : t ^ 2 ≤ 2 * (c1 + c2) := by
-  have huv : 0 ≤ u + v := by linarith
-  nlinarith only [mul_le_mul htri htri ht huv, sq_nonneg (u - v), h1, h2, hu, hv]
-
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization
   (convexPerturbation convexPerturbation_gFibreOpBound metricPerturbationPath_inner_of_mem
     Icc_subset_metricPerturbationPathDomain) in
@@ -302,7 +296,7 @@ theorem connectionDifferenceDeTurckVectorFieldInsertDiff_metricPerturbationPath_
             (deTurckVectorFieldCovariantDerivativeLoweredConnectionDifference (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)‖ := by
       rw [← hiso0, ← hisobg]
       exact norm_sub_le _ _
-    exact sq_le_two_add _ _ _ (F0 i) (Fbg i) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
+    exact Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.tame_sq_le_two_add _ _ _ (F0 i) (Fbg i) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
       htri' hB0 hBbg
   · have hem : IsEmpty M := not_nonempty_iff.mp hMne
     have hz : ‖iteratedCovGrad (I := I) g₀ 1 1 i

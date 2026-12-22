@@ -31,17 +31,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M]
 
-def hasPositiveSectionalCurvature
+def HasPositiveSectionalCurvature
     (g : SmoothRiemannianMetric I M) : Prop :=
   ∀ x : M, ∀ W T : TangentSpace I x,
     LinearIndependent ℝ ![W, T] →
       0 < metricRm04StandardAt (I := I) (M := M) g x W T T W
 
 omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem hasPositiveSectionalCurvature.toNonnegative
+theorem HasPositiveSectionalCurvature.toNonnegative
     {g : SmoothRiemannianMetric I M}
-    (hsec : hasPositiveSectionalCurvature (I := I) g) :
-    hasNonnegativeSectionalCurvature (I := I) g := by
+    (hsec : HasPositiveSectionalCurvature (I := I) g) :
+    HasNonnegativeSectionalCurvature (I := I) g := by
   rw [hasNonnegativeSectionalCurvature_iff (I := I) g]
   intro x W T
   by_cases hlin : LinearIndependent ℝ ![W, T]
@@ -75,7 +75,7 @@ theorem gram_determinant_pos (g : SmoothRiemannianMetric I M) (x : M)
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 theorem positive_sectional_iff_quotient (g : SmoothRiemannianMetric I M) :
-    hasPositiveSectionalCurvature g ↔
+    HasPositiveSectionalCurvature g ↔
       ∀ x : M, ∀ v w : TangentSpace I x, LinearIndependent ℝ ![v, w] →
         0 < metricRm04StandardAt g x v w w v /
           (g.inner x v v * g.inner x w w - g.inner x v w ^ 2) := by
@@ -108,7 +108,7 @@ theorem tangent_pair_linearIndependent_of_orthonormal (g : SmoothRiemannianMetri
 omit [SigmaCompactSpace M] in
 theorem riemann_contraction_pos_of_orthonormal
     (g : SmoothRiemannianMetric I M)
-    (hsec : hasPositiveSectionalCurvature (I := I) g)
+    (hsec : HasPositiveSectionalCurvature (I := I) g)
     (x : M) (v w : TangentSpace I x) (hv : g.inner x v v = 1)
     (hw : g.inner x w w = 1) (hvw : g.inner x v w = 0) :
     0 < g.inner x (riemannOp (LeviCivita (I := I) g) x v w w) v := by
@@ -117,27 +117,3 @@ theorem riemann_contraction_pos_of_orthonormal
   exact hpos
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry
-
-@[reducible]
-alias HasPositiveSectionalCurvature := DifferentialGeometry.Geometry.hasPositiveSectionalCurvature
-end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.HasPositiveSectionalCurvature
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [CompleteSpace E]
-variable {H : Type*} [TopologicalSpace H]
-variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-  [BoundarylessManifold I M]
-
-omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-theorem toNonnegative {g : DifferentialGeometry.SmoothRiemannianMetric I M}
-    (hsec : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) g) :
-    DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature (I := I) g :=
-  DifferentialGeometry.Geometry.hasPositiveSectionalCurvature.toNonnegative hsec
-
-end DifferentialGeometry.Geometry.HasPositiveSectionalCurvature

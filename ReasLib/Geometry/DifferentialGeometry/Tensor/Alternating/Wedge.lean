@@ -23,7 +23,6 @@ import ReasLib.Geometry.DifferentialGeometry.Tensor.Alternating.Shuffle.Placemen
 
 noncomputable section
 
-
 namespace ContinuousAlternatingMap
 
 section wedge
@@ -83,9 +82,9 @@ theorem factorial_nsmul_wedge_product_eq_alternatization
       LinearMap.compMultilinearMap_apply, MultilinearMap.domCoprod_apply, hφ]; rfl
   rw [h_factor, ContinuousAlternatingMap.alternatization_domDomCongr,
     LinearMap.compMultilinearMap_alternatization,
-    MultilinearMap.domCoprod_alternization_eq, Fintype.card_fin, Fintype.card_fin]
+    MultilinearMap.domCoprod_alternatization_eq, Fintype.card_fin, Fintype.card_fin]
   simp only [AlternatingMap.domDomCongr_apply, LinearMap.compAlternatingMap_apply,
-    AlternatingMap.smul_apply, map_nsmul]
+    _root_.smul_apply, map_nsmul]
   change _ = _ • φ ((g.toAlternatingMap.domCoprod h.toAlternatingMap) (v ∘ ⇑finSumFinEquiv))
   rw [show φ ((g.toAlternatingMap.domCoprod h.toAlternatingMap) (v ∘ ⇑finSumFinEquiv)) =
     (uncurrySum (f.compContinuousAlternatingMap₂ g h)) (v ∘ ⇑finSumFinEquiv) from
@@ -475,16 +474,6 @@ private theorem derivShuffleLeft_expanded_summand_eq
     have hjz : (-1 : ℤ) ^ (derivShuffleRank k σ).val = -1 := hj.neg_one_pow
     simp [hqu, hqz, hju, hjz]
 
-private lemma card_filter_comp_perm_local {n : ℕ} (e : Equiv.Perm (Fin n))
-    (P : Fin n → Prop) [DecidablePred P] :
-    (Finset.univ.filter (P ∘ ⇑e)).card = (Finset.univ.filter P).card := by
-  have : Finset.univ.filter (P ∘ ⇑e) = (Finset.univ.filter P).map e.symm.toEmbedding := by
-    ext i
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map,
-      Equiv.toEmbedding_apply, Function.comp_apply]
-    exact ⟨fun h => ⟨e i, h, by simp⟩, fun ⟨j, hj, hji⟩ => by simpa [← hji]⟩
-  rw [this, Finset.card_map]
-
 private lemma derivShuffleRank_of_coset
     (k : Fin (m + n + 1)) (σ₁ σ₂ : Equiv.Perm (Fin m ⊕ Fin n))
     (h : (Quotient.mk'' (derivShuffleLeftInsertRepresentative k σ₁) :
@@ -522,7 +511,7 @@ private lemma derivShuffleRank_of_coset
     ext i
     simp [hmap]
   rw [hfilter]
-  exact (card_filter_comp_perm_local τl (fun i : Fin m =>
+  exact (Internal.card_filter_comp_perm τl (fun i : Fin m =>
     (finSumFinEquiv (σ₁ (Sum.inl i))).val < k.val)).symm
 
 private lemma preimage_k_injective (τ' : Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n))

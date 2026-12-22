@@ -6,6 +6,7 @@ Project repository: https://github.com/optpku/ReasLib
 import ReasLib.Analysis.InnerProductSpace.HilbertBasis
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.RankZero
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 /-! # The covariant tensor eigenbasis in scalar L² -/
 

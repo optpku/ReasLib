@@ -102,16 +102,11 @@ def derivativeEnvelope (t R : ℝ) (y : Plane) : ℝ :=
     (envelopeMoment t R (y 0) * envelopeCore t (y 1) +
       envelopeCore t (y 0) * envelopeMoment t R (y 1))
 
-private theorem integrable_product (f g : ℝ → ℝ) (hf : Integrable f) (hg : Integrable g) :
-    Integrable (fun y : Plane => f (y 0) * g (y 1)) := by
-  have hp := hf.mul_prod hg
-  exact (volume_preserving_finTwoArrow ℝ).integrable_comp_of_integrable hp
-
 theorem derivativeEnvelope_integrable {t : ℝ} (ht : 0 < t) (R : ℝ) :
     Integrable (derivativeEnvelope t R) := by
-  exact ((integrable_product (envelopeMoment t R) (envelopeCore t)
+  exact ((OAI.ForcedComputation.PlaneHeat.product_integrable (envelopeMoment t R) (envelopeCore t)
     (envelopeMoment_integrable ht R) (envelopeCore_integrable ht)).add
-      (integrable_product (envelopeCore t) (envelopeMoment t R)
+      (OAI.ForcedComputation.PlaneHeat.product_integrable (envelopeCore t) (envelopeMoment t R)
         (envelopeCore_integrable ht) (envelopeMoment_integrable ht R))).const_mul _
 
 theorem kernel_fderiv_shift_le {t : ℝ} (ht : 0 < t) {R : ℝ} (hR : 0 ≤ R)

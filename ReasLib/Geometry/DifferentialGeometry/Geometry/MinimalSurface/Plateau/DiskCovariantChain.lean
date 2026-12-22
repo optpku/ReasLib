@@ -6,8 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCovariantCoordinates
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -21,10 +19,6 @@ open DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
-
-
 
 theorem covDerivAlong_diskMapPartial
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}
@@ -58,7 +52,7 @@ theorem covDerivAlong_diskMapPartial
     (fun r => diskMapPartial U (c r) (v r)) t
   have hself (X : TangentSpace 𝓘(ℝ, E) (U (c t))) :
       (trivializationAt E (TangentSpace 𝓘(ℝ, E)) (U (c t))).continuousLinearMapAt ℝ (U (c t)) X = X :=
-    (trivToE_basepoint (U (c t)) X).trans
+    (trivToE_self_apply_tangentSpaceModel (U (c t)) X).trans
       (tangentSpaceModelContinuousLinearEquiv_apply (U (c t)) X)
   erw [hself] at hcov
   have hsecond := diskMapCovariantPartial_chart g hs hU hz (deriv c t) (v t)
@@ -79,9 +73,6 @@ theorem covDerivAlong_diskMapPartial
       fderiv ℝ F (c t) (deriv c t) := hcurve.deriv
   erw [hchart]
   exact add_right_comm _ _ _
-
-
-
 
 theorem covDerivAlong_diskMapVelocity
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

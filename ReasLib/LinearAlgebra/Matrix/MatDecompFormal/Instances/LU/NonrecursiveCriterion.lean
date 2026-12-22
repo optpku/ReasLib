@@ -54,7 +54,7 @@ noncomputable def luTailOrderIsoOfOrderIso
     [Fintype ι] [LinearOrder ι] [Nonempty ι]
     [Fintype κ] [LinearOrder κ] [Nonempty κ]
     (e : ι ≃o κ) :
-    LUTailIdx ι ≃o LUTailIdx κ where
+    TailIdx ι ≃o TailIdx κ where
   toEquiv :=
     { toFun := fun x =>
         ⟨e x.1, by
@@ -87,9 +87,9 @@ lemma luPivotReady_reindex_orderIso_iff
     [Fintype κ] [LinearOrder κ] [Nonempty κ]
     [Zero R]
     (e : ι ≃o κ) (A : Matrix ι ι R) :
-    LUPivotReady κ (Matrix.reindex e.toEquiv e.toEquiv A) ↔
-      LUPivotReady ι A := by
-  simp [LUPivotReady, PLUPivotReady, Matrix.reindex_apply]
+    headPivotReady κ (Matrix.reindex e.toEquiv e.toEquiv A) ↔
+      headPivotReady ι A := by
+  simp [headPivotReady, Matrix.reindex_apply]
 
 /-- The Schur slice of a reindexed matrix is the original slice reindexed by the induced tail order isomorphism. -/
 lemma luSchurSlice_reindex_orderIso
@@ -97,12 +97,12 @@ lemma luSchurSlice_reindex_orderIso
     [Fintype κ] [LinearOrder κ] [Nonempty κ]
     [DivisionRing R]
     (e : ι ≃o κ) (A : Matrix ι ι R) :
-    luSchurSlice κ (Matrix.reindex e.toEquiv e.toEquiv A) =
+    headSchurSlice κ (Matrix.reindex e.toEquiv e.toEquiv A) =
       Matrix.reindex (luTailOrderIsoOfOrderIso e).toEquiv
-        (luTailOrderIsoOfOrderIso e).toEquiv (luSchurSlice ι A) := by
+        (luTailOrderIsoOfOrderIso e).toEquiv (headSchurSlice ι A) := by
   ext i j
-  simp [luSchurSlice, pluSchurSlice, pluHeadTailPlain,
-    pluPivotLowerFactor, pluHeadInv, luTailOrderIsoOfOrderIso,
+  simp [headSchurSlice, headTailMatrix,
+    headLowerFactor, headPivotInv, luTailOrderIsoOfOrderIso,
     Matrix.reindex_apply, Matrix.toBlocks₂₂, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂,
     Matrix.mul_apply]
 
@@ -149,8 +149,8 @@ decreasing_by
   classical
   have hcard : 1 < Fintype.card α := Nat.lt_of_not_ge hbase
   have hα : Nonempty α := Fintype.card_pos_iff.mp (Nat.zero_lt_of_lt hcard)
-  have hlt : Fintype.card (@LUTailIdx α _ _ hα) < Fintype.card α := by
-    simpa [LUTailIdx, PLUTailIdx] using
+  have hlt : Fintype.card (@TailIdx α _ _ hα) < Fintype.card α := by
+    simpa only [TailIdx] using
       (Fintype.card_subtype_lt
         (p := fun a : α => a ≠ @headElem α _ _ hα)
         (x := @headElem α _ _ hα)
@@ -201,22 +201,22 @@ nonvanishing of the order-one leading principal minor. -/
 lemma luPivotReady_iff_leadingPrincipalMinor_one_ne_zero
     {n : Nat}
     (A : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
-    LUPivotReady (Fin (n + 1)) A ↔
+    headPivotReady (Fin (n + 1)) A ↔
       Matrix.leadingPrincipalMinor A 1 (Nat.succ_le_succ (Nat.zero_le n)) ≠ 0 := by
   rw [Matrix.leadingPrincipalMinor_one_eq_head_det]
   rw [Matrix.det_eq_elem_of_subsingleton _ ()]
-  simp [LUPivotReady, PLUPivotReady, Matrix.toBlocks₁₁, Matrix.reindex_apply]
+  simp [headPivotReady, Matrix.toBlocks₁₁, Matrix.reindex_apply]
 
 /-- Reindex the project tail subtype for `Fin (n + 1)` back to `Fin n`. -/
 noncomputable def luFinTailEquiv (n : Nat) :
-    LUTailIdx (Fin (n + 1)) ≃ Fin n :=
+    TailIdx (Fin (n + 1)) ≃ Fin n :=
   (Equiv.subtypeEquivRight
       (fun x : Fin (n + 1) => by simp [headElem_fin_succ])).trans
     ((finSuccAboveOrderIso (0 : Fin (n + 1))).symm.toEquiv)
 
 /-- The LU tail of `Fin (n + 1)` identifies in order with the subtype of nonzero indices. -/
 noncomputable def luFinTailCastOrderIso (n : Nat) :
-    LUTailIdx (Fin (n + 1)) ≃o { x : Fin (n + 1) // x ≠ 0 } where
+    TailIdx (Fin (n + 1)) ≃o { x : Fin (n + 1) // x ≠ 0 } where
   toEquiv := Equiv.subtypeEquivRight
     (fun x : Fin (n + 1) => by simp [headElem_fin_succ])
   map_rel_iff' := by
@@ -225,12 +225,12 @@ noncomputable def luFinTailCastOrderIso (n : Nat) :
 
 /-- The project tail subtype for `Fin (n + 1)` is order-isomorphic to `Fin n`. -/
 noncomputable def luFinTailOrderIso (n : Nat) :
-    LUTailIdx (Fin (n + 1)) ≃o Fin n :=
+    TailIdx (Fin (n + 1)) ≃o Fin n :=
   (luFinTailCastOrderIso n).trans
     (finSuccAboveOrderIso (0 : Fin (n + 1))).symm
 
 /--
-The project `luSchurSlice` on `Fin (n + 1)` agrees, after the canonical tail
+The project `headSchurSlice` on `Fin (n + 1)` agrees, after the canonical tail
 reindexing, with the head-tail Schur complement used in the leading-minor
 formula.
 -/
@@ -240,13 +240,13 @@ theorem reindex_luSchurSlice_fin_eq_headTailSchurComplement
     [Invertible
       (Matrix.reindex (Fin.headTailEquiv n) (Fin.headTailEquiv n) A).toBlocks₁₁] :
     Matrix.reindex (luFinTailEquiv n) (luFinTailEquiv n)
-        (luSchurSlice (Fin (n + 1)) A) =
+        (headSchurSlice (Fin (n + 1)) A) =
       Matrix.headTailSchurComplement
         (Matrix.reindex (Fin.headTailEquiv n) (Fin.headTailEquiv n) A) := by
   rw [Matrix.headTailSchurComplement, Matrix.invOf_eq_nonsing_inv]
   ext i j
-  simp [luFinTailEquiv, luSchurSlice, pluSchurSlice, pluHeadTailPlain,
-    pluPivotLowerFactor, pluHeadInv,
+  simp [luFinTailEquiv, headSchurSlice, headTailMatrix,
+    headLowerFactor, headPivotInv,
     Matrix.toBlocks₂₂, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂, Matrix.toBlocks₁₁,
     Matrix.reindex_apply, Matrix.mul_apply, finSuccAboveOrderIso_apply, Ring.inverse_eq_inv]
 
@@ -290,7 +290,7 @@ theorem luRecursivePivotReady_of_nonzeroProperLeadingPrincipalMinors
         have hSchurReady : LURecursivePivotReady S :=
           ih S hSchurMinors
         have hTailReady :
-            LURecursivePivotReady (luSchurSlice (Fin (n + 1)) A) := by
+            LURecursivePivotReady (headSchurSlice (Fin (n + 1)) A) := by
           have hReindexedReady :
               LURecursivePivotReady
                 (Matrix.reindex (luFinTailOrderIso n).symm.toEquiv
@@ -302,14 +302,14 @@ theorem luRecursivePivotReady_of_nonzeroProperLeadingPrincipalMinors
           have hSchurEqOrder :
               Matrix.reindex (luFinTailOrderIso n).toEquiv
                   (luFinTailOrderIso n).toEquiv
-                  (luSchurSlice (Fin (n + 1)) A) =
+                  (headSchurSlice (Fin (n + 1)) A) =
                 S := by
             exact @reindex_luSchurSlice_fin_eq_headTailSchurComplement R _ n A headInvertible
           have hTailMatrix :
               Matrix.reindex (luFinTailOrderIso n).symm.toEquiv
                 (luFinTailOrderIso n).symm.toEquiv
                   S =
-                luSchurSlice (Fin (n + 1)) A := by
+                headSchurSlice (Fin (n + 1)) A := by
             exact Framework.reindex_symm_eq_of_reindex_eq
               (e := (luFinTailOrderIso n).toEquiv) hSchurEqOrder
           rwa [hTailMatrix] at hReindexedReady
@@ -326,13 +326,13 @@ noncomputable def LUSchurStep [DivisionRing R]
     (x y : SquareUniverse R) : Prop :=
   ∃ hcard : 1 < Fintype.card x.ι,
     y = SquareUniverse.ofMatrix
-      (@luSchurSlice R x.ι _ _
+      (@headSchurSlice R x.ι _ _
         (Fintype.card_pos_iff.mp (Nat.zero_lt_of_lt hcard)) _ _ x.A)
 
 /-- The current matrix has a nonzero LU head pivot whenever it is nontrivial. -/
 def LUSchurPivotNonzero [Zero R] (x : SquareUniverse R) : Prop :=
   ∀ hcard : 1 < Fintype.card x.ι,
-    @LUPivotReady R x.ι _ _
+    @headPivotReady R x.ι _ _
       (Fintype.card_pos_iff.mp (Nat.zero_lt_of_lt hcard)) _ x.A
 
 /--
@@ -371,7 +371,7 @@ theorem luRecursivePivotReady_of_nonzeroLUSchurPivotsFrom
     constructor
     · exact h x Relation.ReflTransGen.refl hcard
     · let y : SquareUniverse R :=
-        SquareUniverse.ofMatrix (@luSchurSlice R x.ι _ _ hι _ _ x.A)
+        SquareUniverse.ofMatrix (@headSchurSlice R x.ι _ _ hι _ _ x.A)
       have hxy : LUSchurStep (R := R) x y := by
         exact ⟨hcard, rfl⟩
       have hy : HasNonzeroLUSchurPivotsFrom y := by
@@ -384,13 +384,13 @@ decreasing_by
   classical
   have hcard : 1 < Fintype.card x.ι := Nat.lt_of_not_ge hbase
   have hι : Nonempty x.ι := Fintype.card_pos_iff.mp (Nat.zero_lt_of_lt hcard)
-  have hlt : Fintype.card (@LUTailIdx x.ι _ _ hι) < Fintype.card x.ι := by
-    simpa [LUTailIdx, PLUTailIdx] using
+  have hlt : Fintype.card (@TailIdx x.ι _ _ hι) < Fintype.card x.ι := by
+    simpa only [TailIdx] using
       (Fintype.card_subtype_lt
         (p := fun a : x.ι => a ≠ @headElem x.ι _ _ hι)
         (x := @headElem x.ι _ _ hι)
         (by simp))
-  change Fintype.card (@LUTailIdx x.ι _ _ hι) < Fintype.card x.ι
+  change Fintype.card (@TailIdx x.ι _ _ hι) < Fintype.card x.ι
   exact hlt
 
 /-- A matrix with nonzero head pivots throughout Schur descent is recursively LU pivot-ready. -/

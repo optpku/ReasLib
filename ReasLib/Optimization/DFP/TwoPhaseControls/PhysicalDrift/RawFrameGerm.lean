@@ -403,7 +403,7 @@ theorem mixedRawProjectionDomain_and_secondGradient_uniformTube
     filter_upwards [secondGradientLow_eventually_pos θ] with z hz
     exact Or.inr hz
   obtain ⟨δGradient, hδGradient, hGradient⟩ :=
-    FiniteTaylorJet.compactFiberNormRadius
+    IsCompact.exists_pos_forall_of_eventually_nhds_zero
       (X := ℝ) (Y := ℝ × ℝ × ℝ)
       (P := fun r θ ↦ r = 0 ∨
         0 < (independentRadiusSecondGradient (θ, r)).1)

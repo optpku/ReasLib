@@ -56,7 +56,7 @@ def orderIsoOfMaximal (I : Ideal R) :
       simp [e]
     right_inv := fun K ↦ by
       apply Subtype.ext
-      simpa [e] using congrArg Subtype.val (e.right_inv ⟨K.1, K.2.1⟩)
+      simp [e]
     map_rel_iff' := fun {J J'} ↦ e.map_rel_iff }
 
 /-- The forward maximal-ideal correspondence is contraction along the

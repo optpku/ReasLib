@@ -40,7 +40,7 @@ namespace AlgebraicGeometry.RationalFunctionRegularityCounterexample
 private theorem variety_spec (k A : Type u) [Field k] [CommRing A] [Algebra k A]
     [IsDomain A] [Algebra.FiniteType k A] :
     Variety (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap k A)))) := by
-  haveI : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
+  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k A))) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2
       (RingHom.finiteType_algebraMap.mpr inferInstance)
   refine { toIsIntegral := ?_, toIsSeparated := ?_, toFiniteType := ?_ }
@@ -58,14 +58,14 @@ private theorem isGeometricallyReduced_of_geometricallyReduced_spec
     Algebra.IsGeometricallyReduced k A := by
   rw [Algebra.isGeometricallyReduced_field_iff]
   let f := Spec.map (CommRingCat.ofHom (algebraMap k A))
-  haveI : ∀ x : FieldExtension.baseChange k (AlgebraicClosure k) f,
+  have : ∀ x : FieldExtension.baseChange k (AlgebraicClosure k) f,
       _root_.IsReduced ((FieldExtension.baseChange k (AlgebraicClosure k) f).presheaf.stalk x) :=
     fun x ↦ h _ (AlgebraicClosure k) x rfl
-  haveI : IsReduced (FieldExtension.baseChange k (AlgebraicClosure k) f) :=
+  have : IsReduced (FieldExtension.baseChange k (AlgebraicClosure k) f) :=
     isReduced_of_isReduced_stalk _
-  haveI : IsReduced (Spec (CommRingCat.of (A ⊗[k] AlgebraicClosure k))) :=
+  have : IsReduced (Spec (CommRingCat.of (A ⊗[k] AlgebraicClosure k))) :=
     isReduced_of_isOpenImmersion (pullbackSpecIso k A (AlgebraicClosure k)).inv
-  haveI : _root_.IsReduced (A ⊗[k] AlgebraicClosure k) :=
+  have : _root_.IsReduced (A ⊗[k] AlgebraicClosure k) :=
     (affine_isReduced_iff (CommRingCat.of (A ⊗[k] AlgebraicClosure k))).1 inferInstance
   exact isReduced_of_injective
     (Algebra.TensorProduct.comm k (AlgebraicClosure k) A).toRingHom
@@ -78,15 +78,15 @@ private theorem normalRing_of_iso_spec (B : Type u) [CommRing B] (Y : Scheme.{u}
       IsDomain (Localization.AtPrime p.asIdeal) ∧
         IsIntegrallyClosed (Localization.AtPrime p.asIdeal) := by
     let R := Y.presheaf.stalk (e.inv p)
-    letI : IsNormalRing R := h (e.inv p)
+    let : IsNormalRing R := h (e.inv p)
     let m := IsLocalRing.maximalIdeal R
     let e0 : R ≃ₐ[R] Localization.AtPrime m :=
       IsLocalization.atUnits R m.primeCompl (fun x ↦ by simpa [m] using! fun a ↦ a)
-    haveI : IsDomain (Localization.AtPrime m) :=
+    have : IsDomain (Localization.AtPrime m) :=
       IsNormalRing.isDomain_localizationAtPrime ⟨m, inferInstance⟩
-    haveI : IsIntegrallyClosed (Localization.AtPrime m) :=
+    have : IsIntegrallyClosed (Localization.AtPrime m) :=
       IsNormalRing.isIntegrallyClosed_localizationAtPrime ⟨m, inferInstance⟩
-    haveI : IsIso (e.inv.stalkMap p) :=
+    have : IsIso (e.inv.stalkMap p) :=
       ((IsOpenImmersion.iff_isIso_stalkMap (f := e.inv)).mp
         (IsOpenImmersion.of_isIso e.inv)).2 p
     let e1 : R ≃+* Localization.AtPrime p.asIdeal :=
@@ -161,26 +161,20 @@ theorem overBase_variety (p : ℕ) [Fact p.Prime] :
     Variety (overBase p) :=
   variety_spec (BaseField p) (CoordinateRing p)
 
-/-- The variety structure on the hypersurface `x ^ p = t`. -/
-instance instVarietyOverBase (p : ℕ) [Fact p.Prime] :
-    Variety (overBase p) :=
-  overBase_variety p
+attribute [instance] AlgebraicGeometry.RationalFunctionRegularityCounterexample.InseparablePoint.overBase_variety
 
 /-- The affine scheme `Spec(𝔽_p(t)[x] / (x ^ p - t))` is regular. -/
 theorem scheme_regular (p : ℕ) [Fact p.Prime] :
     Scheme.Regular (scheme p) := by
   change Scheme.Regular (Spec (CommRingCat.of (CoordinateRing p)))
-  letI : Fact (Irreducible (polynomial p)) := ⟨polynomial_irreducible p⟩
-  letI : Field (CoordinateRing p) := inferInstanceAs (Field (AdjoinRoot (polynomial p)))
+  let : Fact (Irreducible (polynomial p)) := ⟨polynomial_irreducible p⟩
+  let : Field (CoordinateRing p) := inferInstanceAs (Field (AdjoinRoot (polynomial p)))
   refine ⟨fun x ↦ ⟨⟨⊤, isAffineOpen_top (Spec (CommRingCat.of (CoordinateRing p)))⟩,
     trivial, ?_⟩⟩
   exact IsRegularRing.of_ringEquiv
     (Scheme.ΓSpecIso (CommRingCat.of (CoordinateRing p))).symm.commRingCatIsoToRingEquiv
 
-/-- The canonical regular scheme structure on `Spec(𝔽_p(t)[x] / (x ^ p - t))`. -/
-instance instRegularScheme (p : ℕ) [Fact p.Prime] :
-    Scheme.Regular (scheme p) :=
-  scheme_regular p
+attribute [instance] AlgebraicGeometry.RationalFunctionRegularityCounterexample.InseparablePoint.scheme_regular
 
 /-- The algebra `𝔽_p(t)[x] / (x ^ p - t)` is not geometrically reduced over
 `𝔽_p(t)`. -/
@@ -190,10 +184,10 @@ theorem coordinateRing_not_isGeometricallyReduced (p : ℕ) [Fact p.Prime] :
   let K := BaseField p
   let L := AlgebraicClosure K
   let A := AdjoinRoot (polynomial p)
-  letI : Fact (Irreducible (polynomial p)) := ⟨polynomial_irreducible p⟩
-  haveI : _root_.IsReduced (L ⊗[K] A) :=
+  let : Fact (Irreducible (polynomial p)) := ⟨polynomial_irreducible p⟩
+  have : _root_.IsReduced (L ⊗[K] A) :=
     (Algebra.isGeometricallyReduced_field_iff K A).1 h
-  haveI : CharP (L ⊗[K] A) p :=
+  have : CharP (L ⊗[K] A) p :=
     charP_of_injective_algebraMap (algebraMap K (L ⊗[K] A)).injective p
   obtain ⟨a, ha⟩ := IsAlgClosed.exists_pow_nat_eq
     (algebraMap K L (RatFunc.X : K)) (Fact.out : p.Prime).pos
@@ -329,7 +323,7 @@ instance instIsDomainCoordinateRing (p : ℕ) [Fact p.Prime] [Fact (2 < p)] :
 /-- If `2 < p`, the cusp hypersurface is a variety over `𝔽_p(t)`. -/
 theorem overBase_variety (p : ℕ) [Fact p.Prime] (hp : 2 < p) :
     Variety (overBase p) := by
-  letI : IsDomain (CoordinateRing p) := coordinateRing_isDomain p hp
+  let : IsDomain (CoordinateRing p) := coordinateRing_isDomain p hp
   exact variety_spec (BaseField p) (CoordinateRing p)
 
 /-- The variety structure on the cusp hypersurface in characteristic greater

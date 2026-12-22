@@ -35,14 +35,6 @@ open Topology
 
 local notation "dotSublevel" => (fun (n : ℕ) (b : Fin n → ℝ) (β : ℝ) => Set.ofPred (fun x : Fin n → ℝ => x ⬝ᵥ b ≤ β))
 
-/-- the empty set is polyhedral convex. -/
-private lemma polyhedral_empty
-    (n : ℕ) :
-    IsPolyhedralConvexSet n (∅ : Set (Fin n → ℝ)) := by
-  refine ⟨Unit, inferInstance, (fun _ => (0 : Fin n → ℝ)), (fun _ => (-1 : ℝ)), ?_⟩
-  ext x
-  simp
-
 /-- a nonempty convex set in `Fin n → ℝ` has a relative interior point. -/
 private lemma exists_mem_relativeInterior
     {n : ℕ} {F : Set (Fin n → ℝ)}
@@ -136,9 +128,9 @@ private lemma isFace_of_tight_bound
     have hzdot :
         z ⬝ᵥ b = a * (x ⬝ᵥ b) + b' * (y ⬝ᵥ b) := by
       calc
-        z ⬝ᵥ b = (a • x + b' • y) ⬝ᵥ b := by simpa [hzrepr]
+        z ⬝ᵥ b = (a • x + b' • y) ⬝ᵥ b := by simp [hzrepr]
         _ = (a • x) ⬝ᵥ b + (b' • y) ⬝ᵥ b := by
-          simpa using (add_dotProduct (a • x) (b' • y) b)
+          simp
         _ = a * (x ⬝ᵥ b) + b' * (y ⬝ᵥ b) := by
           simp [smul_dotProduct]
     have hcomb :
@@ -155,7 +147,7 @@ private lemma isFace_of_tight_bound
       have hbeta : β = a * β + b' * β := by
         calc
           β = 1 * β := by simp
-          _ = (a + b') * β := by simpa [hab]
+          _ = (a + b') * β := by simp [hab]
           _ = a * β + b' * β := by ring
       have hle2' : a * β + b' * β ≤ a * (x ⬝ᵥ b) + b' * β := by
         calc
@@ -276,9 +268,9 @@ private lemma mem_relativeInterior_active
                           simp [map_add, map_smul]
                     _ = c • (e u - e v) + e w := by
                           simp [map_sub]
-                simpa [hmap]
+                simp
           _ = (c • (e u - e v)) ⬝ᵥ b i + (e w) ⬝ᵥ b i := by
-                simpa using (add_dotProduct (c • (e u - e v)) (e w) (b i))
+                simp
           _ = c * ((e u - e v) ⬝ᵥ b i) + (e w) ⬝ᵥ b i := by
                 simp [smul_dotProduct]
           _ = c * ((e u) ⬝ᵥ b i - (e v) ⬝ᵥ b i) + (e w) ⬝ᵥ b i := by
@@ -320,7 +312,7 @@ private lemma mem_relativeInterior_active
       refine Set.mem_iInter.2 ?_
       intro i
       by_cases h : z ⬝ᵥ b i = β i
-      · simp [U, h]
+      · simp [h]
       ·
         have hzle : z ⬝ᵥ b i ≤ β i := by
           have hzC' : z ∈ ⋂ i, dotSublevel n (b i) (β i) := by
@@ -461,7 +453,7 @@ theorem polyhedralConvexSet_face
         IsPolyhedralConvexSet n F := by
   intro hpoly hface hconvF
   by_cases hFempty : F = ∅
-  · simpa [hFempty] using polyhedral_empty n
+  · simpa [hFempty] using isPolyhedralConvexSet_empty (n := n)
   ·
     have hFne : F.Nonempty := Set.nonempty_iff_ne_empty.2 hFempty
     rcases
@@ -517,7 +509,7 @@ lemma finite_faces_of_iInter
     let S : Set (Finset ι) := (fun z => activeFinset z) '' F
     have hSfinite : S.Finite := by
       have hfin_univ : (Set.univ : Set (Finset ι)).Finite := by
-        simpa using (Set.finite_univ : (Set.univ : Set (Finset ι)).Finite)
+        simp
       exact hfin_univ.subset (by intro t ht; exact Set.mem_univ t)
     rcases hSfinite.exists_finset_coe with ⟨s, hs⟩
     refine ⟨s, ?_⟩

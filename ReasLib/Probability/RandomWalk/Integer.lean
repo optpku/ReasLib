@@ -121,8 +121,7 @@ theorem conductanceTransitionMatrix_eq (x y : ℤ) :
   rw [conductanceTransitionMatrix_apply, unitConductance_rowSum, Kernel.translate_apply_singleton,
     PMF.toMeasure_apply_singleton _ _ (measurableSet_singleton _), stepPMF, PMF.map_apply,
     tsum_fintype, Fintype.sum_bool]
-  simp only [PMF.ofFintype_apply, Bool.false_eq_true, ite_false, ite_true, Bool.cond_false,
-    Bool.cond_true]
+  simp only [PMF.ofFintype_apply, Bool.false_eq_true, ite_false, ite_true]
   have hpos : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) halfBias {1} =
       (↑(toNNReal halfBias) : ℝ≥0∞) := stepBernoulliMass halfBias true
   have hneg : ProbabilityTheory.bernoulliMeasure (1 : ℤ) (-1) halfBias {-1} =
@@ -165,7 +164,7 @@ theorem stepKernel_apply_singleton (p : I) (x y : ℤ) :
     rw [hy_sub]
     -- Proof comment: on the right-jump branch the singleton mass is the Bernoulli success
     -- probability.
-    simp [stepPMF, PMF.map_apply, PMF.bernoulli_apply, hy1]
+    simp [stepPMF, PMF.map_apply, hy1]
     simpa [unitInterval.toNNReal] using! (ENNReal.ofReal_eq_coe_nnreal hp_nonneg).symm
   · by_cases hy_left : y = x - 1
     · have hy_sub : y - x = -1 := by
@@ -174,9 +173,9 @@ theorem stepKernel_apply_singleton (p : I) (x y : ℤ) :
         omega
       rw [hy_sub]
       -- Proof comment: on the left-jump branch the complementary Bernoulli mass is `1 - p`.
-      simp [stepPMF, PMF.map_apply, PMF.bernoulli_apply, hy_left]
-      rw [if_neg hbranch]
-      rw [ENNReal.ofReal_eq_coe_nnreal (sub_nonneg.mpr p.2.2)] <;>
+      simp [stepPMF, PMF.map_apply, hy_left]
+      rw [ite_eq_right hbranch]
+      rw [ENNReal.ofReal_eq_coe_nnreal (sub_nonneg.mpr p.2.2)];
         exact congrArg (fun q : NNReal => (q : ℝ≥0∞))
           (Subtype.ext (unitInterval.coe_symm_eq p))
     · have hy_sub_one : y - x ≠ 1 := by

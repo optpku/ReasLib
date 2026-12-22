@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 noncomputable section
 

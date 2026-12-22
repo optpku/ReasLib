@@ -11,7 +11,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
@@ -38,7 +37,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
+protected lemma Internal.ae_eq_of_ae_eq_restrict_of_eqOn_compl
     {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {f h : X → ℝ} {s : Set X} (hs : MeasurableSet s)
     (h_restrict : f =ᵐ[μ.restrict s] h)
@@ -55,7 +54,6 @@ private lemma ae_eq_of_ae_eq_restrict_of_eqOn_compl
   rw [MeasureTheory.Measure.restrict_apply₀'] at h_restrict
   · rwa [h_inter]
   · exact hs.nullMeasurableSet
-
 
 def transportCoeffManifold
     (r s : ℕ) (β α : M)
@@ -611,7 +609,7 @@ private lemma transportFun_aux_ae_eq
     have hΦ : chartTransitionEuclid (I := I) (M := M) α β y = D.Φ.toFun y :=
       (D.hΦ_eq y hy_mem).symm
     rw [hΦ, hy_eq]
-  refine ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩαβ_meas h_restrict ?_
+  refine Internal.ae_eq_of_ae_eq_restrict_of_eqOn_compl hΩαβ_meas h_restrict ?_
   intro y hy
   have hcoeff : transportCoeffPushed (I := I) (M := M) r s β α P₀ Q y = 0 := by
     by_contra hne

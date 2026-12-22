@@ -40,7 +40,7 @@ theorem self_isMittagLeffler [Module.FinitePresentation R M] :
         (ModuleCat.of.{max u v} R (ULift.{max u v} M)) :
         ColimitPresentation PUnit.{max u v + 1}
           (ModuleCat.of.{max u v} R (ULift.{max u v} M))).diag) := by
-  letI : Module.FinitePresentation R (ULift.{max u v} M) :=
+  let : Module.FinitePresentation R (ULift.{max u v} M) :=
     Module.FinitePresentation.of_equiv ULift.moduleEquiv.symm
   constructor
   · intro i

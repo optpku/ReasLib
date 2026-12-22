@@ -29,7 +29,6 @@ It is four on the plane and six in dimension three. -/
 noncomputable def CPoincVal (d : ℕ) : ℝ := 2 * lineMapIntegralFactor d
 
 omit [NeZero d] in
-@[deprecated_arg hd _hd (since := "2026-12-15")]
 theorem C_poinc_val_pos (_hd : 0 < d) : 0 < CPoincVal d := by
   exact mul_pos (by norm_num) (zero_lt_one.trans_le (one_le_lineMapIntegralFactor d))
 
@@ -142,7 +141,6 @@ theorem sphere_radial_integral_ball
   simpa only [setIntegral_univ, finrank_euclideanSpace_fin, zero_add] using
     (volume.integral_sphere_smul_ball hF).2.symm
 
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem polar_identity_ball
     {R : ℝ} (_hR : 0 < R) {f : E → ℝ}
     (hf : IntegrableOn (fun z => f z * ‖z‖ ^ (1 - (d : ℝ))) (Metric.ball (0 : E) R) volume) :
@@ -162,7 +160,6 @@ theorem norm_sub_le_integral_fderiv_along_segment
       ‖fderiv ℝ u (x + t • (‖x - y‖⁻¹ • (y - x)))‖ := by
   exact (hu.of_le (m := 1) (by simp)).norm_sub_le_integral_fderiv_segment x y
 
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem star_shaped_polar_identity
     {R : ℝ} (_hR : 0 < R) {x : E} (hx : x ∈ Metric.ball (0 : E) R)
     {f : E → ℝ} (hf : IntegrableOn (fun y => f y * ‖y - x‖ ^ (1 - (d : ℝ)))
@@ -206,7 +203,6 @@ theorem riesz_kernel_L1_bound
   simpa only [finrank_euclideanSpace_fin, Measure.real] using
     volume.integral_riesz_le (Metric.ball_subset_ball_two_mul_of_mem hx) (by positivity)
 
-@[deprecated_arg hR _hR (since := "2026-12-15")]
 theorem representation_formula_smooth
     {R : ℝ} (_hR : 0 < R)
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (x : E) (hx : x ∈ Metric.ball (0 : E) R) :
@@ -219,7 +215,6 @@ theorem representation_formula_smooth
 
 -- Weighted power-mean inequality: (∫ f·w dμ)^p ≤ (∫ w dμ)^{p-1} · ∫ f^p · w dμ
 -- for nonneg f, w and p > 1. Proved via Hölder's inequality at the lintegral level.
-@[deprecated_arg hs _hs (since := "2026-12-15")]
 theorem weighted_power_mean_setIntegral
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {s : Set α} (_hs : MeasurableSet s)

@@ -299,7 +299,7 @@ theorem monomialAction_zero (rs : List R)
         DirectSum.of (Ideal.AssociatedGraded.piece (Ideal.ofList rs) M) n (Submodule.Quotient.mk z))
       apply Subtype.ext
       simp [monomialWeight]
-  | add x y hx hy => simpa only [map_add, hx, hy]
+  | add x y hx hy => simp only [map_add, hx, hy]
 
 /-- Composing monomial operators adds their exponent vectors. -/
 theorem monomialAction_add (rs : List R) (e f : Fin rs.length →₀ ℕ)

@@ -20,7 +20,11 @@ public import Mathlib.RingTheory.FreeRing
 public import Mathlib.CategoryTheory.Sites.Point.Map
 public import ReasLib.Algebra.Category.CommRing.Sheaf.Internal
 public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
@@ -52,7 +56,6 @@ set_option backward.privateInPublic true
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 open SheafOfModules.RingedSite
-
 
 noncomputable section
 

@@ -241,15 +241,9 @@ lemma exists_exact_facet_multiplier_of_extended_formulation
       (-Matrix.fromCols Aeq Beq)
   let rhs : ((σ ⊕ ρ) ⊕ ρ) → ℝ := Sum.elim (Sum.elim bineq beq) (-beq)
   let c : Fin n ⊕ κ → ℝ := Sum.elim (A i) 0
-  have hvalidFacet : is_valid_inequality P (A i) (b i) :=
-    facet_defining_inequality_valid (hfacets i)
+  have hvalidFacet : is_valid_inequality P (A i) (b i) := (hfacets i).valid
   rw [is_valid_inequality_iff] at hvalidFacet
-  have hface_nonempty : (face_set P (A i) (b i)).Nonempty := by
-    have hproper :
-        is_proper_face P (face_set P (A i) (b i)) := by
-      exact is_facet_to_is_proper_face (facet_defining_inequality_is_facet (hfacets i))
-    exact (is_proper_face_iff.mp hproper).2.1
-  rcases hface_nonempty with ⟨x₀, hx₀_face⟩
+  obtain ⟨x₀, hx₀_face⟩ := (is_proper_face_iff.mp (hfacets i).facet.isProper).2.1
   have hx₀P : x₀ ∈ P := (mem_face_set_iff.mp hx₀_face).1
   have hx₀_eq : A i ⬝ᵥ x₀ = b i := (mem_face_set_iff.mp hx₀_face).2
   rw [hEF] at hx₀P

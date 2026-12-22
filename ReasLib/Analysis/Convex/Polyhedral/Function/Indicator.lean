@@ -163,11 +163,11 @@ lemma IsPolyhedralConvexFunction.of_extendedIndicator
       by_cases hki : k ≤ (i : ℕ)
       · have hyi : (∑ j, y j * b i j) ≤ β i := hy i hki
         change y ⬝ᵥ b' i ≤ β' i
-        simpa only [b', β', if_pos hki, dotProduct] using hyi
+        simpa only [b', β', ite_eq_left hki, dotProduct] using hyi
       · simp [b', β', hki]
     · intro hy i hki
       have hmem : y ∈ {y : Fin n → ℝ | y ⬝ᵥ b' i ≤ β' i} :=
         Set.mem_iInter.mp hy i
       change y ⬝ᵥ b' i ≤ β' i at hmem
-      simpa only [b', β', if_pos hki, dotProduct] using hmem
+      simpa only [b', β', ite_eq_left hki, dotProduct] using hmem
   simpa [hCD] using hDpoly

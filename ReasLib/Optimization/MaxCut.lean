@@ -453,7 +453,7 @@ public lemma goemansWilliamsonLiftedDecomposition_apply
     simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.mul_apply,
       Matrix.conjTranspose_apply, star_trivial, smul_eq_mul] <;>
     simp only [a, E, Z, ite_mul, mul_ite, one_mul, mul_one, zero_mul, mul_zero,
-      Finset.sum_const_zero, Fintype.sum_ite_eq, Fintype.sum_ite_eq', add_zero] <;>
+      Finset.sum_const_zero, Fintype.sum_ite_eq, add_zero];
     ring
 
 /-- the lifted witness reconstructed from a Goemans-Williamson matrix

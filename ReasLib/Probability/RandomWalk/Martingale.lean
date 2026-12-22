@@ -96,7 +96,7 @@ theorem squareIntegrable_martingale
           (fun n ↦ Int.cast_continuous.comp_stronglyMeasurable (hX_meas n).stronglyMeasurable))
         P := by
   -- Local instance justification (proof-local temporary data): The first increment's Rademacher law supplies the probability instance used by the fair-sign and partial-sum martingale lemmas.
-  letI : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
+  let : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
   let Δ : ℕ → Ω → ℤ := fun n ω ↦ X (n + 1) ω - X n ω
   let stepReal : ℕ → Ω → ℝ := fun n ω ↦ (Δ n ω : ℝ)
   have hΔ_meas (n : ℕ) : Measurable (Δ n) := (hX_meas (n + 1)).sub (hX_meas n)
@@ -144,7 +144,7 @@ theorem submartingale_sq
         (fun n ↦ Int.cast_continuous.comp_stronglyMeasurable (hX_meas n).stronglyMeasurable))
       P := by
   -- Local instance justification (proof-local temporary data): The first increment's Rademacher law supplies the probability instance for the convex absolute-power transform.
-  letI : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
+  let : IsProbabilityMeasure P := (hX_law 0).isProbabilityMeasure
   obtain ⟨hX_sq, hX_martingale⟩ :=
     squareIntegrable_martingale hX_zero hX_meas hX_indep hX_law
   have hpow_int (n : ℕ) : Integrable (fun ω ↦ |(X n ω : ℝ)| ^ (2 : ℝ)) P := by

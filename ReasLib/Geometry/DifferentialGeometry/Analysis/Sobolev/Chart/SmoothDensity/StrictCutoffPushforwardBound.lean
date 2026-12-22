@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Dens
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -240,9 +239,9 @@ private theorem cross_chart_strictCutoff_pushedRaw_joint
   set K_E_γ : Set EuclN :=
     (fun x : M => (toEuclidean (E := E)) (extChartAt I γ x)) '' K_M with hKEγ_def
   have hKEα_compact : IsCompact K_E_α :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α hKM_compact hKM_in_α
+    kEuclid_compact (I := I) (M := M) α hKM_compact hKM_in_α
   have hKEγ_compact : IsCompact K_E_γ :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) γ hKM_compact hKM_in_γ
+    kEuclid_compact (I := I) (M := M) γ hKM_compact hKM_in_γ
   have hKEα_subset_target : K_E_α ⊆ Ωα_target := by
     intro y hy
     rcases hy with ⟨x, hxK, hxy⟩

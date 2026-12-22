@@ -35,7 +35,7 @@ public theorem isTransitive_iff_exists_orbit_eq_univ :
   constructor
   · rintro ⟨hS, hG⟩
     -- Local instance justification (proof-local temporary data): use the supplied pretransitivity proof for Mathlib's instance-based orbit lemma.
-    letI : IsPretransitive G S := hG
+    let : IsPretransitive G S := hG
     obtain ⟨s⟩ := hS
     exact ⟨s, orbit_eq_univ G s⟩
   · rintro ⟨s, hs⟩

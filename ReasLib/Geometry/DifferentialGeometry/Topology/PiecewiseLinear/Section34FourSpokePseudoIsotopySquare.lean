@@ -12,24 +12,24 @@ open Set
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem exists_PL_splice_square_pseudoisotopy_of_preserves_spokes
-    {u : ℝ × ℝ → ℝ × ℝ} (hu : IsPLHomeomorphOn u spliceSquare spliceSquare)
+    {u : ℝ × ℝ → ℝ × ℝ} (hu : IsPLHomeomorphOn u Set.symmetricUnitSquare Set.symmetricUnitSquare)
     (huT : ∀ i, u '' segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) =
       segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i))
     (huv : ∀ i, u (fourSpokeModelLeaf i) = fourSpokeModelLeaf i) :
     ∃ Φ : (ℝ × ℝ) × ℝ → (ℝ × ℝ) × ℝ,
-      IsPLHomeomorphOn Φ (spliceSquare ×ˢ Icc (0 : ℝ) 1)
-        (spliceSquare ×ˢ Icc (0 : ℝ) 1) ∧
-      (∀ x ∈ spliceSquare, Φ (x, 0) = (x, 0)) ∧
-      (∀ x ∈ spliceSquare, Φ (x, 1) = (u x, 1)) ∧
+      IsPLHomeomorphOn Φ (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1)
+        (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, Φ (x, 0) = (x, 0)) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, Φ (x, 1) = (u x, 1)) ∧
       (∀ i, Φ '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
         segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Φ (0, t) = (0, t)) ∧
       ∀ i, ∀ t ∈ Icc (0 : ℝ) 1,
         Φ (fourSpokeModelLeaf i, t) = (fourSpokeModelLeaf i, t) := by
   let e := fourSpokePlaneEquiv
-  have he : IsPLHomeomorphOn e spliceSquare fourSpokeSquare :=
+  have he : IsPLHomeomorphOn e Set.symmetricUnitSquare fourSpokeSquare :=
     isPLHomeomorphOn_fourSpokePlaneEquiv isPLBall_spliceSquare.isPolyhedron
-  have hei : IsPLHomeomorphOn e.symm fourSpokeSquare spliceSquare := by
+  have hei : IsPLHomeomorphOn e.symm fourSpokeSquare Set.symmetricUnitSquare := by
     apply he.symm.congr
     intro x hx
     have h := congrArg e.symm (he.bijOn.invOn_invFunOn.2 hx)
@@ -60,8 +60,8 @@ theorem exists_PL_splice_square_pseudoisotopy_of_preserves_spokes
   have hI : IsPLHomeomorphOn (id : ℝ → ℝ) (Icc 0 1) (Icc 0 1) :=
     isHPolytope_Icc.isPolyhedron.isPLHomeomorphOn_id
   let Φ := Prod.map e.symm id ∘ Ψ ∘ Prod.map e id
-  have hΦ : IsPLHomeomorphOn Φ (spliceSquare ×ˢ Icc (0 : ℝ) 1)
-      (spliceSquare ×ˢ Icc (0 : ℝ) 1) :=
+  have hΦ : IsPLHomeomorphOn Φ (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1)
+      (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) :=
     ((he.prodMap hI).trans hΨ).trans (hei.prodMap hI)
   refine ⟨Φ, hΦ, ?_, ?_, ?_, ?_, ?_⟩
   · intro x hx

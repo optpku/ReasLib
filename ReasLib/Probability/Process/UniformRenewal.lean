@@ -142,8 +142,8 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) :
     ∀ᵐ ω ∂P,
-      StrictMono (fun n ↦ arrivalTime X n ω) ∧
-        Tendsto (fun n ↦ arrivalTime X n ω) atTop atTop := by
+      StrictMono (fun n ↦ partialSum X n ω) ∧
+        Tendsto (fun n ↦ partialSum X n ω) atTop atTop := by
   let F : ℝ → ℝ := Set.indicator (Set.Ioi (1 / 2 : ℝ)) (fun _ ↦ (1 : ℝ))
   let Y : ℕ → Ω → ℝ := fun n ω ↦ F (X n ω)
   have hF_meas : Measurable F := by
@@ -196,14 +196,14 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval
   refine ⟨?_, ?_⟩
   · -- Proof comment: strictly positive interarrivals force strict growth of the arrival times.
     refine strictMono_nat_of_lt_succ fun n ↦ ?_
-    rw [arrivalTime_succ]
+    rw [partialSum_succ]
     exact lt_add_of_pos_right _ (hX_pos_ω n)
   · -- Route correction: instead of estimating the raw uniform sums directly, compare them with the
     -- count of interarrivals larger than `1 / 2`, whose strong-law limit is the positive constant
     -- `1 / 2`. Since `1_{x > 1 / 2} ≤ 2x` on `[0,1]`, this still yields a linear lower bound on
     -- the arrival times and hence divergence to `∞`.
     have hYsum_le_double_arrival :
-        ∀ n, (∑ i ∈ Finset.range n, Y i ω) ≤ 2 * arrivalTime X n ω := by
+        ∀ n, (∑ i ∈ Finset.range n, Y i ω) ≤ 2 * partialSum X n ω := by
       -- Proof comment: each large-gap indicator is bounded by twice the corresponding interarrival.
       intro n
       calc
@@ -221,8 +221,8 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval
             have hlarge' : ¬ (2 : ℝ)⁻¹ < X i ω := by
               simpa using hlarge
             simpa [Y, F, hlarge'] using hbound
-        _ = 2 * arrivalTime X n ω := by
-          simp [arrivalTime, Finset.mul_sum]
+        _ = 2 * partialSum X n ω := by
+          simp [partialSum, Finset.mul_sum]
     have hhalf_pos : 0 < P[Y 0] / 2 := by
       linarith
     have hhalf_lt : P[Y 0] / 2 < P[Y 0] := by
@@ -248,9 +248,9 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval
       -- Proof comment: a positive multiple of `n` still tends to `∞`.
       exact Filter.Tendsto.const_mul_atTop' hquarter_pos tendsto_natCast_atTop_atTop
     have harrival_lower :
-        (fun n : ℕ ↦ (P[Y 0] / 4) * (n : ℝ)) ≤ᶠ[atTop] fun n ↦ arrivalTime X n ω := by
+        (fun n : ℕ ↦ (P[Y 0] / 4) * (n : ℝ)) ≤ᶠ[atTop] fun n ↦ partialSum X n ω := by
       filter_upwards [hlinear_le_sumY] with n hn
-      have hdouble_le : (P[Y 0] / 2) * (n : ℝ) ≤ 2 * arrivalTime X n ω := by
+      have hdouble_le : (P[Y 0] / 2) * (n : ℝ) ≤ 2 * partialSum X n ω := by
         exact le_trans hn (hYsum_le_double_arrival n)
       linarith
     -- Proof comment: eventual domination by a divergent linear function forces the arrival times
@@ -263,7 +263,7 @@ private theorem ae_arrivalTime_strictMono_of_iid_unitInterval
     (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) :
-    ∀ᵐ ω ∂P, StrictMono (fun n ↦ arrivalTime X n ω) := by
+    ∀ᵐ ω ∂P, StrictMono (fun n ↦ partialSum X n ω) := by
   filter_upwards
     [ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval P X hX_iid hX0_law]
     with ω hω
@@ -275,7 +275,7 @@ private theorem ae_arrivalTime_tendsto_of_iid_unitInterval
     (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) :
-    ∀ᵐ ω ∂P, Tendsto (fun n ↦ arrivalTime X n ω) atTop atTop := by
+    ∀ᵐ ω ∂P, Tendsto (fun n ↦ partialSum X n ω) atTop atTop := by
   filter_upwards
     [ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval P X hX_iid hX0_law]
     with ω hω
@@ -289,7 +289,7 @@ private theorem ae_renewalCount_eq_tsum_arrivalIndicators
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) (t : NNReal) :
     ∀ᵐ ω ∂P,
       (renewalCount X t ω : ℝ) =
-        ∑' n : ℕ, if arrivalTime X (n + 1) ω ≤ t then (1 : ℝ) else 0 := by
+        ∑' n : ℕ, if partialSum X (n + 1) ω ≤ t then (1 : ℝ) else 0 := by
   filter_upwards
     [ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval P X hX_iid hX0_law]
     with ω hω
@@ -301,15 +301,15 @@ private theorem arrivalTime_aemeasurable_of_iid_unitInterval
     (P : Measure Ω) (X : ℕ → Ω → ℝ)
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) (n : ℕ) :
-    AEMeasurable (fun ω ↦ arrivalTime X n ω) P := by
+    AEMeasurable (fun ω ↦ partialSum X n ω) P := by
   induction n with
   | zero =>
       -- Proof comment: the zeroth arrival time is the constant zero function.
-      simp [arrivalTime_zero]
+      simp [partialSum_zero]
   | succ n ih =>
       -- Proof comment: `T_(n+1) = T_n + X_n`, so a.e.-measurability is preserved by addition.
-      change AEMeasurable (arrivalTime X (n + 1)) P
-      rw [arrivalTime_succ]
+      change AEMeasurable (partialSum X (n + 1)) P
+      rw [partialSum_succ]
       exact ih.add (interarrival_hasLaw_of_iid_unitInterval P X hX_iid hX0_law n).aemeasurable
 
 /-- The `(n + 1)`st arrival time has the same law as the sum of the
@@ -318,7 +318,7 @@ private theorem arrivalTime_hasLaw_of_iid_unitInterval_prefixSum
     (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) (n : ℕ) :
-    HasLaw (fun ω ↦ arrivalTime X (n + 1) ω)
+    HasLaw (fun ω ↦ partialSum X (n + 1) ω)
       (Measure.map (fun z : Fin (n + 1) → ℝ ↦ ∑ i, z i)
         (Measure.pi (fun _ : Fin (n + 1) ↦ volume.restrict (Set.Icc (0 : ℝ) 1)))) P := by
   let prefixSum : (Fin (n + 1) → ℝ) → ℝ := fun z ↦ ∑ i, z i
@@ -338,7 +338,7 @@ private theorem arrivalTime_hasLaw_of_iid_unitInterval_prefixSum
   -- Proof comment: compose the finite-prefix product-law with the measurable coordinate-sum map.
   convert hPrefixSumLaw.fun_comp hPrefixLaw using 1
   funext ω
-  simpa [prefixSum, arrivalTime] using
+  simpa [prefixSum, partialSum] using
     (Fin.sum_univ_eq_sum_range (fun i ↦ X i ω) (n + 1)).symm
 
 /-- Each arrival-time event `T_(n+1) ≤ t` transports to the product-law
@@ -348,7 +348,7 @@ private theorem arrivalTimeEvent_eq_prefixSumSublevel_of_iid_unitInterval
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P)
     (t : NNReal) (n : ℕ) :
-    P {ω | arrivalTime X (n + 1) ω ≤ t} =
+    P {ω | partialSum X (n + 1) ω ≤ t} =
       (Measure.pi (fun _ : Fin (n + 1) ↦ volume.restrict (Set.Icc (0 : ℝ) 1)))
         {z | ∑ i, z i ≤ (t : ℝ)} := by
   let prefixSum : (Fin (n + 1) → ℝ) → ℝ := fun z ↦ ∑ i, z i
@@ -357,8 +357,8 @@ private theorem arrivalTimeEvent_eq_prefixSumSublevel_of_iid_unitInterval
   have hArrivalLaw :=
     arrivalTime_hasLaw_of_iid_unitInterval_prefixSum P X hX_iid hX0_law n
   calc
-    P {ω | arrivalTime X (n + 1) ω ≤ t} =
-        Measure.map (fun ω ↦ arrivalTime X (n + 1) ω) P (Set.Iic (t : ℝ)) := by
+    P {ω | partialSum X (n + 1) ω ≤ t} =
+        Measure.map (fun ω ↦ partialSum X (n + 1) ω) P (Set.Iic (t : ℝ)) := by
           -- Proof comment: rewrite the event through the pushforward law of the arrival time.
           symm
           rw [Measure.map_apply_of_aemeasurable
@@ -382,7 +382,7 @@ private theorem renewalCountingProcess_lintegral_eq_tsum_arrivalTimeMeasure
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) (t : NNReal) :
     (∫⁻ ω, (renewalCount X t ω : ENNReal) ∂P) =
-      ∑' n : ℕ, P {ω | arrivalTime X (n + 1) ω ≤ t} := by
+      ∑' n : ℕ, P {ω | partialSum X (n + 1) ω ≤ t} := by
   exact lintegral_renewalCount_eq_tsum P X t
     (ae_arrivalTime_strictMono_and_tendsto_of_iid_unitInterval P X hX_iid hX0_law)
     (fun n ↦ arrivalTime_aemeasurable_of_iid_unitInterval P X hX_iid hX0_law (n + 1))
@@ -607,7 +607,7 @@ private theorem arrivalTimeProbability_toReal_closedForm
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P)
     (t : NNReal) (n : ℕ) :
-    (P {ω | arrivalTime X (n + 1) ω ≤ t}).toReal =
+    (P {ω | partialSum X (n + 1) ω ≤ t}).toReal =
       ∑ k ∈ Finset.range (Nat.floor (t : ℝ) + 1),
         (-1 : ℝ) ^ k * (Nat.choose (n + 1) k : ℝ) * ((t : ℝ) - k) ^ (n + 1) /
           (Nat.factorial (n + 1) : ℝ) := by
@@ -623,12 +623,12 @@ private theorem renewalCountingProcess_expectation_eq_tsum_arrivalTimeMeasure
     (hX_iid : IsIID X P)
     (hX0_law : HasLaw (X 0) (volume.restrict (Set.Icc (0 : ℝ) 1)) P) (t : NNReal) :
     P[fun ω ↦ (renewalCount X t ω : ℝ)] =
-      (∑' n : ℕ, P {ω | arrivalTime X (n + 1) ω ≤ t}).toReal := by
+      (∑' n : ℕ, P {ω | partialSum X (n + 1) ω ≤ t}).toReal := by
   have hseries_aemeasurable :
       AEMeasurable
         (fun ω ↦
           ∑' n : ℕ,
-            Set.indicator {ω' | arrivalTime X (n + 1) ω' ≤ t} (fun _ ↦ (1 : ENNReal)) ω) P := by
+            Set.indicator {ω' | partialSum X (n + 1) ω' ≤ t} (fun _ ↦ (1 : ENNReal)) ω) P := by
     -- Proof comment: each arrival-time indicator is a.e. measurable, so their `ENNReal` sum is
     -- a.e. measurable as well.
     simp_rw [ENNReal.tsum_eq_iSup_sum]
@@ -661,7 +661,7 @@ private theorem renewalCountingProcess_expectation_eq_tsum_arrivalTimeMeasure
               (f := fun ω ↦ (renewalCount X t ω : ENNReal))
               hrenewal_aemeasurable
               hrenewal_finite)
-    _ = (∑' n : ℕ, P {ω | arrivalTime X (n + 1) ω ≤ t}).toReal := by
+    _ = (∑' n : ℕ, P {ω | partialSum X (n + 1) ω ≤ t}).toReal := by
           rw [renewalCountingProcess_lintegral_eq_tsum_arrivalTimeMeasure P X hX_iid hX0_law t]
 
 -- Use the tail-sum identity, identify the finite partial sums by the Irwin–Hall
@@ -682,11 +682,11 @@ theorem renewalCount_mean_uniformUnit
   by
   calc
     P[fun ω ↦ (renewalCount X t ω : ℝ)] =
-        (∑' n : ℕ, P {ω | arrivalTime X (n + 1) ω ≤ t}).toReal := by
+        (∑' n : ℕ, P {ω | partialSum X (n + 1) ω ≤ t}).toReal := by
           -- Proof comment: start from the already-proved probabilistic tail-sum identity.
           simpa using
             renewalCountingProcess_expectation_eq_tsum_arrivalTimeMeasure P X hX_iid hX0_law t
-    _ = ∑' n : ℕ, (P {ω | arrivalTime X (n + 1) ω ≤ t}).toReal := by
+    _ = ∑' n : ℕ, (P {ω | partialSum X (n + 1) ω ≤ t}).toReal := by
           -- Proof comment: event probabilities are finite under a probability measure, so `toReal`
           -- commutes with the outer `tsum`.
           rw [ENNReal.tsum_toReal_eq]

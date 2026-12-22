@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck
 
 noncomputable section
 
-
 open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
@@ -57,25 +56,6 @@ private lemma triple_left_swap {n : ℕ} (f P : Fin n → Fin n → ℝ)
     Finset.sum_congr rfl (fun c _ => ?_)))
   ring
 
-private lemma four_right {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (A B : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
-    (i j : Fin n) :
-    (∑ a, ∑ b, ∑ c, ∑ d, A i b a * (ig c d * B c d b) * f a j) =
-      ∑ a, ∑ b, ∑ c, ∑ d, f j a * A i b a * B c d b * ig c d := by
-  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
-    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hfs a j]
-  ring
-
-private lemma four_left {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (A B : Fin n → Fin n → Fin n → ℝ) (i j : Fin n) :
-    (∑ a, ∑ b, ∑ c, ∑ d, A j b a * (ig c d * B c d b) * f i a) =
-      ∑ a, ∑ b, ∑ c, ∑ d, f i a * A j b a * B c d b * ig c d := by
-  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
-    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-
-
 theorem metric_derivative_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (dig ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (dga0 dga1 : Fin n → Fin n → Fin n → Fin n → ℝ)
@@ -113,20 +93,19 @@ theorem metric_derivative_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     simp only [metricDerivativeBlock]
     simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
       add_mul, mul_sub, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    try ring
   rw [h1,
     triple_right f (fun a b => dig i a b) ga1 hfs j,
     triple_right f (fun a b => dig i a b) ga0 hfs j,
     triple_right_swap f ig (fun a b c => dga1 i a b c) hfs j,
     triple_right_swap f ig (fun a b c => dga0 i a b c) hfs j,
-    four_right ig f ga0 ga1 hfs i j,
-    four_right ig f ga0 ga0 hfs i j,
+    Internal.metricDerivative_four_right ig f ga0 ga1 hfs i j,
+    Internal.metricDerivative_four_right ig f ga0 ga0 hfs i j,
     triple_left f (fun a b => dig j a b) ga1 i,
     triple_left f (fun a b => dig j a b) ga0 i,
     triple_left_swap f ig (fun a b c => dga1 j a b c) i,
     triple_left_swap f ig (fun a b c => dga0 j a b c) i,
-    four_left ig f ga0 ga1 i j,
-    four_left ig f ga0 ga0 i j]
+    Internal.metricDerivative_four_left ig f ga0 ga1 i j,
+    Internal.metricDerivative_four_left ig f ga0 ga0 i j]
   ring
 
 end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm

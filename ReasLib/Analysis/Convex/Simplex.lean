@@ -465,7 +465,7 @@ lemma AffineIndependent.vertex_coord_eventually_gt {n m : ℕ} {b : Fin (m + 1) 
   have hcont_incl : Continuous incl :=
     (continuous_subtype_val.subtype_mk fun z =>
       convexHull_subset_affineSpan (𝕜 := Real) (s := Set.range b) z.2)
-  letI : Nonempty (affineSpan Real (Set.range b)) := ⟨B j⟩
+  let : Nonempty (affineSpan Real (Set.range b)) := ⟨B j⟩
   have hcoord : Continuous (fun x : affineSpan Real (Set.range b) => B.coord j x) :=
     AffineMap.continuous_of_finiteDimensional (𝕜 := ℝ) (PE := affineSpan ℝ (Set.range b)) (E := (affineSpan ℝ (Set.range b)).direction) (F := ℝ) (PF := ℝ) (B.coord j)
   have hcont_g : Continuous g := hcoord.comp hcont_incl

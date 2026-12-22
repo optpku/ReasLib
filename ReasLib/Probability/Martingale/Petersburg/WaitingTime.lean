@@ -47,8 +47,6 @@ open scoped ENNReal ProbabilityTheory Topology
 
 namespace ProbabilityTheory.Petersburg.WaitingTime
 
-set_option backward.isDefEq.respectTransparency false
-
 /-- The geometric law on `ℕ` with success probability `1 / 2`. -/
 noncomputable abbrev measure : Measure ℕ :=
   geometricMeasure ⟨(1 / 2 : ℝ), by constructor <;> norm_num⟩
@@ -112,10 +110,7 @@ private theorem measure_Ici (n : ℕ) :
       measure.real (Set.Iio n) =
         ∑ k ∈ Finset.range n, measure.real ({k} : Set ℕ) := by
     symm
-    simpa using
-      (sum_measureReal_singleton (Finset.range n) :
-        (∑ k ∈ Finset.range n, measure.real ({k} : Set ℕ)) =
-          measure.real (Finset.range n))
+    simp
   have hsum' :
       measure.real (Set.Iio n) =
         ∑ k ∈ Finset.range n, (1 / 2 : ℝ) ^ (k + 1) := by
@@ -295,7 +290,7 @@ private theorem integral_increment_Ici_eq_zero (n : ℕ) :
     refine Set.disjoint_left.2 ?_
     intro ω hω hω'
     have hEq : ω = n := by simpa using hω
-    simpa [hEq] using hω'
+    simp [hEq] at hω'
   have hsingle :
       ∫ ω in ({n} : Set ℕ), inc ω ∂measure =
         measure.real ({n} : Set ℕ) * (2 : ℝ) ^ n := by
@@ -324,10 +319,7 @@ private theorem integral_increment_Ici_eq_zero (n : ℕ) :
       have hne : ω ≠ n := ne_of_gt hgt
       simp [inc, gain_increment_eq, hne, hgt]
     rw [hEq]
-    simpa [smul_eq_mul, mul_comm] using
-      (setIntegral_const (-((2 : ℝ) ^ n)) :
-        ∫ ω in Set.Ioi n, -((2 : ℝ) ^ n) ∂measure =
-          measure.real (Set.Ioi n) • (-((2 : ℝ) ^ n)))
+    simp [smul_eq_mul, mul_comm]
   calc
     ∫ ω in Set.Ici n, inc ω ∂measure =
             ∫ ω in ({n} : Set ℕ), inc ω ∂measure +

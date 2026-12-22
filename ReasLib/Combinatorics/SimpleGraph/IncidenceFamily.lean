@@ -159,6 +159,6 @@ lemma Subgraph.spanningCoe_edgeIncMatrix_row_eq_zero_of_not_mem_support
       simpa only [Subgraph.edgeSet_spanningCoe, Subgraph.mem_edgeSet] using he
     exact hv ((Subgraph.mem_support H).2 ⟨w, hvw⟩)
   change H.spanningCoe.incMatrix R v (e : Sym2 V) = 0
-  rw [incMatrix_apply', if_neg hnot]
+  rw [incMatrix_apply', ite_eq_right hnot]
 
 end SimpleGraph

@@ -51,7 +51,6 @@ noncomputable def projectionFormulaNatIso
     (adj.comp ((p.map L).tensorLeftAdjunction))
     (Functor.Monoidal.commTensorLeft L X')
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each component of the exact-pairing isomorphism is the canonical projection-formula mate. -/
 @[simp]
 theorem projectionFormulaNatIso_hom_app
@@ -113,7 +112,6 @@ noncomputable def leftProjectionFormulaNatIso
     (adj.comp ((p.map L).tensorRightAdjunction))
     (Functor.Monoidal.commTensorRight L X')
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Each component of the left exact-pairing isomorphism is the canonical left mate. -/
 @[simp]
 theorem leftProjectionFormulaNatIso_hom_app
@@ -201,7 +199,7 @@ transformation. -/
 theorem isIso_projectionFormulaMateNatTrans
     {X : C} (hX : IsRightDualizable X) (adj : L ⊣ R) :
     IsIso (adj.projectionFormulaMateNatTrans X) := by
-  haveI : ∀ Y : D, IsIso ((adj.projectionFormulaMateNatTrans X).app Y) :=
+  have : ∀ Y : D, IsIso ((adj.projectionFormulaMateNatTrans X).app Y) :=
     fun Y ↦ hX.isIso_projectionFormulaMate adj Y
   exact NatIso.isIso_of_isIso_app _
 
@@ -239,7 +237,7 @@ natural transformation. -/
 theorem isIso_leftProjectionFormulaMateNatTrans
     {X : C} (hX : IsLeftDualizable X) (adj : L ⊣ R) :
     IsIso (adj.leftProjectionFormulaMateNatTrans X) := by
-  haveI : ∀ Y : D, IsIso ((adj.leftProjectionFormulaMateNatTrans X).app Y) :=
+  have : ∀ Y : D, IsIso ((adj.leftProjectionFormulaMateNatTrans X).app Y) :=
     fun Y ↦ hX.isIso_leftProjectionFormulaMate adj Y
   exact NatIso.isIso_of_isIso_app _
 

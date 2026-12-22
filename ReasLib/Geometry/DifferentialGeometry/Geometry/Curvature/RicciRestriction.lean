@@ -34,7 +34,7 @@ private theorem inclusionTangentEquiv_apply (U : TopologicalSpace.Opens M) (x : 
   rfl
 
 omit [BoundarylessManifold I M] in
-private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+protected theorem Internal.restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (v w : TangentSpace I x) :
     (g.restrictOpen U).inner x v w = g.inner (x : M)
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
@@ -53,7 +53,7 @@ theorem riemannOp_restrictOpen
   obtain ⟨q, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
   rw [inclusionTangentEquiv_apply]
   have h := metricRm04StandardAt_restrictOpen g U x u v w q
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, restrict_inner] at h
+  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, Internal.restrict_inner] at h
   exact (g.symm (x : M) _ _).trans (h.trans (g.symm (x : M) _ _))
 
 theorem ricciTensor_restrictOpen
@@ -86,7 +86,7 @@ theorem ricciSharp_restrictOpen
   ext z
   simp only [tangentFlatLinear_apply]
   obtain ⟨w, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
-  rw [inclusionTangentEquiv_apply, ← restrict_inner, inner_ricciSharp, inner_ricciSharp]
+  rw [inclusionTangentEquiv_apply, ← Internal.restrict_inner, inner_ricciSharp, inner_ricciSharp]
   exact ricciTensor_restrictOpen g U x v w
 
 end DifferentialGeometry.Geometry.Curvature
@@ -106,7 +106,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
   [IsManifold I 1 M] [IsManifold I 2 M]
-
 
 omit [IsManifold I 2 M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -340,7 +339,6 @@ theorem metricRm04_restrictOpen_eval
       (mfderiv I I (Subtype.val : U → M) x (slots 3))).symm
   rw [hLHS, hRHS]
   exact metricRm04StandardAt_restrictOpen (I := I) g U x (slots 0) (slots 1) (slots 2) (slots 3)
-
 
 end DifferentialGeometry.CheegerGromovCompactness
 end

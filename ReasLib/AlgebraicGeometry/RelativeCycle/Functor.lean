@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.RelativeFiniteType
 public import ReasLib.AlgebraicGeometry.AlgebraicCycle.Effective
 public import ReasLib.AlgebraicGeometry.RelativeCycle.Operations
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
@@ -18,7 +19,7 @@ public import ReasLib.AlgebraicGeometry.Scheme.Normal
 /-!
 # Locally finite type schemes over a fixed base
 
-`LocallyOfFiniteTypeOver S` is the category of schemes locally of finite type
+`Scheme.RelativeFiniteType S` is the category of schemes locally of finite type
 over `S`. Its morphisms are themselves locally of finite type, and if `S` is
 locally Noetherian then so are the schemes in this category.
 
@@ -36,48 +37,40 @@ universe u
 
 namespace AlgebraicGeometry.RelativeCycle
 
-/-- Schemes locally of finite type over a fixed base `S`. -/
-abbrev LocallyOfFiniteTypeOver (S : Scheme.{u}) :=
-  MorphismProperty.Over (@LocallyOfFiniteType) ⊤ S
-
 instance instCategoryLocallyOfFiniteTypeOver (S : Scheme.{u}) :
-    Category.{u, u + 1} (LocallyOfFiniteTypeOver S) :=
+    Category.{u, u + 1} (Scheme.RelativeFiniteType S) :=
   MorphismProperty.Comma.instCategory (Functor.id Scheme.{u}) (Functor.fromPUnit.{0} S)
     (@LocallyOfFiniteType) ⊤ ⊤
 
-/-- The structure morphism of an object of `LocallyOfFiniteTypeOver S` is
-locally of finite type. -/
-instance instLocallyOfFiniteType_hom {S : Scheme.{u}} (X : LocallyOfFiniteTypeOver S) :
-    LocallyOfFiniteType X.hom :=
-  X.prop
+attribute [instance] AlgebraicGeometry.Scheme.RelativeFiniteType.locallyOfFiniteType_hom
 
 /-- A scheme locally of finite type over a locally Noetherian scheme is locally
 Noetherian. -/
 instance instIsLocallyNoetherian_left {S : Scheme.{u}} [IsLocallyNoetherian S]
-    (X : LocallyOfFiniteTypeOver S) : IsLocallyNoetherian X.left :=
+    (X : Scheme.RelativeFiniteType S) : IsLocallyNoetherian X.left :=
   @LocallyOfFiniteType.isLocallyNoetherian X.left S X.hom X.prop
     ‹IsLocallyNoetherian S›
 
 /-- The identity-functor image of a locally finite type scheme over a locally
 Noetherian base is locally Noetherian. -/
 instance instIsLocallyNoetherian_id_left {S : Scheme.{u}} [IsLocallyNoetherian S]
-    (X : LocallyOfFiniteTypeOver S) :
+    (X : Scheme.RelativeFiniteType S) :
     IsLocallyNoetherian ((𝟭 Scheme).obj X.left) :=
   instIsLocallyNoetherian_left X
 
-/-- Seminormal objects of `LocallyOfFiniteTypeOver S`. -/
+/-- Seminormal objects of `Scheme.RelativeFiniteType S`. -/
 abbrev SeminormalOver (S : Scheme.{u}) :=
-  ObjectProperty.FullSubcategory fun (X : LocallyOfFiniteTypeOver S) =>
+  ObjectProperty.FullSubcategory fun (X : Scheme.RelativeFiniteType S) =>
     Scheme.Seminormal X.left
 
 /-- The forgetful functor from seminormal locally finite type `S`-schemes. -/
 abbrev SeminormalOver.ι (S : Scheme.{u}) :
-    SeminormalOver S ⥤ LocallyOfFiniteTypeOver S :=
-  ObjectProperty.ι fun (X : LocallyOfFiniteTypeOver S) => Scheme.Seminormal X.left
+    SeminormalOver S ⥤ Scheme.RelativeFiniteType S :=
+  ObjectProperty.ι fun (X : Scheme.RelativeFiniteType S) => Scheme.Seminormal X.left
 
-/-- Morphisms in `LocallyOfFiniteTypeOver S` are locally of finite type. -/
+/-- Morphisms in `Scheme.RelativeFiniteType S` are locally of finite type. -/
 instance instLocallyOfFiniteType_overHom {S : Scheme.{u}}
-    {X Y : LocallyOfFiniteTypeOver S} (φ : X ⟶ Y) :
+    {X Y : Scheme.RelativeFiniteType S} (φ : X ⟶ Y) :
     LocallyOfFiniteType φ.left :=
   @locallyOfFiniteType_of_comp X.left Y.left S φ.left Y.hom
     ((MorphismProperty.Over.w φ).symm ▸ X.prop)

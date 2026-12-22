@@ -25,11 +25,7 @@ universe u v
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Each member of an h covering is locally of finite presentation. -/
-instance HCovering.instLocallyOfFinitePresentation {T : Scheme.{u}} {ι : Type v}
-    {family : ι → Over T} [h : HCovering family] (i : ι) :
-    LocallyOfFinitePresentation (family i).hom :=
-  h.locallyOfFinitePresentation i
+attribute [instance] AlgebraicGeometry.Scheme.HCovering.locallyOfFinitePresentation
 
 /-- Sources of an h covering of a locally Noetherian scheme are locally Noetherian. -/
 instance HCovering.instIsLocallyNoetherian {S : Scheme.{u}} [IsLocallyNoetherian S]

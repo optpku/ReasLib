@@ -195,7 +195,7 @@ theorem exists_orientedBallChart_inr
         (p : N.Carrier) ∈ d.interior →
         L (g (p : N.Carrier)) = inr c.toBallChart d.toBallChart a.1.toHomeomorph p := by
       intro p hgs hgi
-      have hmem : p ∈ rightRegion d.toBallChart g := ⟨hgs, hgi⟩
+      have hmem : p ∈ puncturedRegion d.toBallChart g := ⟨hgs, hgi⟩
       have htarget : inr c.toBallChart d.toBallChart a.1.toHomeomorph p ∈ L.target := by
         rw [rightChart_target]
         exact ⟨p, hmem, rfl⟩
@@ -390,7 +390,7 @@ theorem exists_orientedBallChart_inl
         (p : M.Carrier) ∈ c.interior →
         L (g (p : M.Carrier)) = inl c.toBallChart d.toBallChart a.1.toHomeomorph p := by
       intro p hgs hgi
-      have hmem : p ∈ leftRegion c.toBallChart g := ⟨hgs, hgi⟩
+      have hmem : p ∈ puncturedRegion c.toBallChart g := ⟨hgs, hgi⟩
       have htarget : inl c.toBallChart d.toBallChart a.1.toHomeomorph p ∈ L.target := by
         rw [leftChart_target]
         exact ⟨p, hmem, rfl⟩

@@ -14,7 +14,7 @@ public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 /-!
 # Relative-interior qualification for Fenchel duality
 
-For extended-real functions on `Fin n → ℝ`, `ERealConvex.guardedPrimalDifference`
+For extended-real functions on `Fin n → ℝ`, `ERealConvex.fenchelPrimalObjective`
 agrees with `f - g` on the common effective domain of `f` and `-g` and takes
 the value `⊤` elsewhere. This gives an extended-real objective for minimizing
 the difference over the common domain.
@@ -28,16 +28,14 @@ condition applies to domains of lower dimension as well.
 namespace ERealConvex
 
 open Classical in
-/-- The primal difference `f x - g x` on the intersection of the effective domains of
-`f` and `-g`, extended by `⊤` outside that intersection. -/
-@[expose] public noncomputable def guardedPrimalDifference {n : ℕ}
-    (f g : (Fin n → ℝ) → EReal) : (Fin n → ℝ) → EReal :=
-  fun x =>
-    if x ∈ effectiveDomain (Set.univ : Set (Fin n → ℝ)) f ∩
-        effectiveDomain (Set.univ : Set (Fin n → ℝ)) (fun z => -g z) then
-      f x - g x
-    else
-      ⊤
+/-- The Fenchel primal objective is `f - g` on the intersection of the effective domains of
+`f` and `-g`, and is positive infinity elsewhere. -/
+@[expose] public noncomputable def fenchelPrimalObjective {n : ℕ}
+    (f g : (Fin n → ℝ) → EReal) (x : Fin n → ℝ) : EReal :=
+  if x ∈ effectiveDomain Set.univ f ∩ effectiveDomain Set.univ (fun y => -g y) then
+    f x - g x
+  else
+    ⊤
 
 /-- The relative-interior qualification for a Fenchel pair holds when the coordinate
 relative interiors of the effective domains of `f` and `-g` intersect. -/

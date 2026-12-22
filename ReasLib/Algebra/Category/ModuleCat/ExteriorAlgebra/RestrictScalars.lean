@@ -77,7 +77,7 @@ theorem mapRestrictScalarsRingHom_algebraMap (φ : R →+* S)
     (f : M ⟶ (ModuleCat.restrictScalars φ).obj N) (r : R) :
     mapRestrictScalarsRingHom φ f (algebraMap R (ExteriorAlgebra R M) r) =
       algebraMap S (ExteriorAlgebra S N) (φ r) := by
-  letI : Algebra R (ExteriorAlgebra S N) := Algebra.compHom (ExteriorAlgebra S N) φ
+  let : Algebra R (ExteriorAlgebra S N) := Algebra.compHom (ExteriorAlgebra S N) φ
   unfold mapRestrictScalarsRingHom
   exact AlgHom.commutes _ r
 
@@ -130,9 +130,7 @@ theorem mapRestrictScalars_id (φ : R →+* R) (hφ : φ = RingHom.id R)
   change mapRestrictScalarsRingHom φ (ModuleCat.restrictScalarsId'App φ hφ M).inv x = x
   induction x using ExteriorAlgebra.induction with
   | algebraMap r =>
-      simpa [hφ] using
-        mapRestrictScalarsRingHom_algebraMap φ
-          (ModuleCat.restrictScalarsId'App φ hφ M).inv r
+      simp [hφ]
   | ι x =>
       exact mapRestrictScalarsRingHom_ι (N := M) φ
         (ModuleCat.restrictScalarsId'App φ hφ M).inv x

@@ -70,7 +70,7 @@ theorem first_defect
   rw [TwoPhaseControls.first_matrix]
   funext i
   fin_cases i
-  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+  all_goals simp [dotProduct, Fin.sum_univ_two]
 
 /-- The first control has ratio `2 / 3`. -/
 theorem first_tau (ε : ℝ) : (first ε).tau = 2 / 3 := by
@@ -105,7 +105,7 @@ theorem second_defect
   rw [TwoPhaseControls.second_matrix]
   funext i
   fin_cases i
-  all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+  all_goals simp [dotProduct, Fin.sum_univ_two]
 
 /-- The second control has ratio `1 / 3`. -/
 theorem second_tau (ε : ℝ) : (second ε).tau = 1 / 3 := by

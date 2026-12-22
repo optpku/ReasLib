@@ -294,7 +294,7 @@ theorem IsCoveringMap.surjective_overHom [Nonempty E] [hpath : PathConnectedSpac
     · ext t
       change p' (γ t) = p' (γ t)
       rfl
-    · simpa [γB] using γ.source
+    · simp
   refine ⟨Γ 1, ?_⟩
   change hΓ 1 = y'
   have hendpoint :
@@ -429,7 +429,7 @@ private theorem target_sheet_homeomorph_common_neighborhood
       invFun := fun y ↦ (H' y.1).1
       left_inv := by
         intro u
-        simpa using congrArg Prod.fst (H'.apply_symm_apply (u, j))
+        simp
       right_inv := by
         intro y
         apply Subtype.ext
@@ -479,7 +479,7 @@ private theorem mem_target_sheet_iff_sheet_index
   constructor
   · rintro ⟨y, hyj, hyx⟩
     have hxBack : H.symm ((H x).1, (H x).2) = x := by
-      simpa using H.symm_apply_apply x
+      simp
     let hx' : p' ⁻¹' V :=
       ⟨h.left.hom ((H.symm ((H x).1, (H x).2)).1),
         source_sheet_image_mem_common_neighborhood H hH h (H x).1 (H x).2⟩
@@ -493,13 +493,13 @@ private theorem mem_target_sheet_iff_sheet_index
     simpa [hx', hxBack] using (hφ (H x).1 (H x).2).symm.trans hsnd
   · intro hxj
     have hxBack : H.symm ((H x).1, (H x).2) = x := by
-      simpa using H.symm_apply_apply x
+      simp
     let hx' : p' ⁻¹' V :=
       ⟨h.left.hom ((H.symm ((H x).1, (H x).2)).1),
         source_sheet_image_mem_common_neighborhood H hH h (H x).1 (H x).2⟩
     refine ⟨hx', ?_, ?_⟩
     · simpa [hx', hxBack] using (hφ (H x).1 (H x).2).trans hxj
-    · simpa [hx', hxBack]
+    · simp [hx', hxBack]
 
 /-- The preimage of the chosen target sheet is exactly the union of the
 source sheets whose image index is `j`. -/
@@ -626,7 +626,7 @@ private theorem preimage_target_sheet_homeomorph_common_neighborhood
     rfl
   have he₁ : e₁ (e₀ x) = xS := by
     rw [he₀]
-    simpa [e₁] using ((Topology.IsEmbedding.subtypeVal).homeomorphImage S).symm_apply_apply xS
+    simp [e₁]
   have he₂ :
       e₂ (e₁ (e₀ x)) = ⟨H xV, by simpa [S, xS] using hxj⟩ := by
     rw [he₁]
@@ -670,9 +670,9 @@ private theorem chosen_target_sheet_image_eq
   have hxj : φ (H xV).2 = j := by
     exact (mem_target_sheet_iff_sheet_index H hH H' h j φ hφ xV).1 x.2
   have hxBack : H.symm ((H xV).1, (H xV).2) = xV := by
-    simpa using H.symm_apply_apply xV
+    simp
   have hxBackVal : (H.symm ((H xV).1, (H xV).2)).1 = x.1 := by
-    simpa [xV] using congrArg Subtype.val hxBack
+    simp [xV]
   let hx' : p' ⁻¹' V :=
     ⟨h.left.hom ((H.symm ((H xV).1, (H xV).2)).1),
       source_sheet_image_mem_common_neighborhood H hH h (H xV).1 (H xV).2⟩
@@ -685,7 +685,7 @@ private theorem chosen_target_sheet_image_eq
     · simpa [hx', hxBackVal] using (hφ (H xV).1 (H xV).2).trans hxj
   have hsub : H'.symm ((H xV).1, j) = hx' := by
     apply H'.injective
-    simpa [htarget] using H'.apply_symm_apply ((H xV).1, j)
+    simp [htarget]
   calc
     ((eW ((H xV).1) :
         Set.image (Subtype.val : p' ⁻¹' V → E') { y | (H' y).2 = j }) : E') =
@@ -736,7 +736,7 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
         have hyfst :
             (H' ⟨y', by simpa [hy'b] using hbV⟩).1 = ⟨b, hbV⟩ := by
           apply Subtype.ext
-          simpa [hH' ⟨y', by simpa [hy'b] using hbV⟩, hy'b]
+          simp [hH' ⟨y', by simpa [hy'b] using hbV⟩, hy'b]
         have hy' :
             H' ⟨y', by simpa [hy'b] using hbV⟩ = (⟨b, hbV⟩, j) :=
           Prod.ext hyfst hj
@@ -762,7 +762,7 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
       have hxSheet :
           φ i = j := by
         have hxBack : H.symm ((H xV').1, (H xV').2) = xV' := by
-          simpa [i] using H.symm_apply_apply xV'
+          simp
         have hxBackVal : (H.symm ((H xV').1, i)).1 = x.1 := by
           exact congrArg Subtype.val hxBack
         let hx' : p' ⁻¹' V :=
@@ -783,11 +783,10 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
         (H ⟨(H.symm (⟨b, hbV⟩, i.1)).1, by
           have hqa' :
               (H (H.symm (⟨b, hbV⟩, i.1))).1.1 = b := by
-            simpa using congrArg (fun y : V × (p ⁻¹' ({b} : Set B)) ↦ y.1.1)
-              (H.apply_symm_apply (⟨b, hbV⟩, i.1))
-          simpa using (hH (H.symm (⟨b, hbV⟩, i.1))).symm.trans hqa'⟩).2 = i.1 := by
-      simpa using congrArg Prod.snd (H.apply_symm_apply (⟨b, hbV⟩, i.1))
-    simpa [toFun, invFun, hsecond]
+            simp
+          simp⟩).2 = i.1 := by
+      simp
+    simp [toFun, invFun]
   have hRight : Function.RightInverse invFun toFun := by
     intro x
     apply Subtype.ext
@@ -807,8 +806,8 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
         H.symm (⟨b, hbV⟩, i) = ⟨x.1, hxV⟩ := by
       calc
         H.symm (⟨b, hbV⟩, i) = H.symm ((H xV').1, i) := by rw [hfst]
-        _ = xV' := by simpa [xV', i] using H.symm_apply_apply xV'
-    simpa [toFun, invFun, hxb, hxV, xV', i, hxBack]
+        _ = xV' := by simp [xV', i]
+    simp [toFun, invFun, xV', i, hxBack]
   refine ⟨{
       toFun := toFun
       invFun := invFun
@@ -841,7 +840,7 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
           have hyfst :
               (H' ⟨y', by simpa [hy'b] using hbV⟩).1 = ⟨b, hbV⟩ := by
             apply Subtype.ext
-            simpa [hH' ⟨y', by simpa [hy'b] using hbV⟩, hy'b]
+            simp [hH' ⟨y', by simpa [hy'b] using hbV⟩, hy'b]
           have hy' :
               H' ⟨y', by simpa [hy'b] using hbV⟩ = (⟨b, hbV⟩, j) :=
             Prod.ext hyfst hj
@@ -884,7 +883,7 @@ private theorem sheet_index_homeomorph_covering_space_hom_fiber
           let xV' : p ⁻¹' V := ⟨x.1, hxV x⟩
           let i : p ⁻¹' ({b} : Set B) := (H xV').2
           have hxBack : H.symm ((H xV').1, (H xV').2) = xV' := by
-            simpa [i] using H.symm_apply_apply xV'
+            simp
           have hxBackVal : (H.symm ((H xV').1, i)).1 = x.1 := by
             exact congrArg Subtype.val hxBack
           let hx' : p' ⁻¹' V :=
@@ -969,7 +968,7 @@ private theorem chosen_target_sheet_isEvenlyCovered
     sheet_index_homeomorph_covering_space_hom_fiber hbV H hH H' hH' h y' hy'b j hj φ hφ
   have hy'W : y' ∈ W := by
     refine ⟨⟨y', by simpa [hy'b] using hbV⟩, ?_, rfl⟩
-    simpa [hj]
+    simp [hj]
   have hWOpen : IsOpen W := target_sheet_isOpen (hdisc' := hdisc') hpreVOpen' H' j
   have hpreWOpen : IsOpen (h.left ⁻¹' W) := hWOpen.preimage h.left.hom.continuous
   have hEvenlyCoveredT : IsEvenlyCovered h.left y' T := by
@@ -1026,7 +1025,7 @@ theorem IsPathConnectedCoveringMap.isCoveringMap_hom [LocallyPathConnectedSpace 
   -- The chosen target sheet through `y'` carries the required local product structure.
   exact chosen_target_sheet_isEvenlyCovered
     (hdisc := hdiscV) (hdisc' := hdiscV') (hbV := hbV) (hpreVOpen' := hpreVOpen') H hH H' hH' h y' rfl j
-    (by simpa [j]) φ hφ
+    (by simp [j]) φ hφ
 
 /-- A morphism between path-connected covering maps over a common base is surjective and has
 path-connected evenly covered neighborhoods in the target total space when the base and both total

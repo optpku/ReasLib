@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
+public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Order.Filter.Extr
 public import ReasLib.Optimization.Algorithms.Subgradient.Projected
@@ -84,14 +85,10 @@ namespace GradientProjection
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
-/-- The projected-gradient search direction at `f` is `-gradient J f`. -/
-def direction (J : H → ℝ) (f : H) : H :=
-  -gradient J f
-
 /-- A single projected-gradient update from `f` with step size `τ` is
-`P (f + τ • direction J f)`. -/
+`P (f + τ • GradientDescent.direction J f)`. -/
 def update (P : H → H) (J : H → ℝ) (τ : ℝ) (f : H) : H :=
-  P (f + τ • direction J f)
+  P (GradientDescent.update J τ f)
 
 /-- The projected-gradient iterates generated from the projection `P`,
 objective `J`, step-size sequence `τ`, and initial guess `f0`. -/
@@ -107,7 +104,7 @@ def IsExactLineSearch (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (f0 : H) 
   ∀ v,
     IsMinOn
       (LineSearch.profile (J ∘ P) (iterates P J τ f0 v)
-        (direction J (iterates P J τ f0 v)))
+        (GradientDescent.direction J (iterates P J τ f0 v)))
       (Set.Ioi (0 : ℝ))
       (τ v)
 
@@ -120,21 +117,21 @@ def IsExactLineSearch (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (f0 : H) 
 theorem update_eq_projector_sub_smul_gradient
     (P : H → H) (J : H → ℝ) (τ : ℝ) (f : H) :
     update P J τ f = P (f - τ • gradient J f) := by
-  simp [update, direction, sub_eq_add_neg]
+  rw [update, GradientDescent.update_eq_sub_smul_gradient]
 
 /-- Evaluating the projected line-search profile along the projected-gradient
 direction recovers the objective at the algorithm update. -/
 theorem profileDirection_apply_eq_update
     (P : H → H) (J : H → ℝ) (f : H) (τ : ℝ) :
-    LineSearch.profile (J ∘ P) f (direction J f) τ =
+    LineSearch.profile (J ∘ P) f (GradientDescent.direction J f) τ =
       J (update P J τ f) := by
-  simp only [LineSearch.profile_apply, Function.comp_apply, update]
+  simp only [LineSearch.profile_apply, Function.comp_apply, update, GradientDescent.update_apply]
 
 /-- The projected line-search profile at step `α` is the objective evaluated at
 the projection of `x - α • gradient J x`. -/
 theorem profile_apply_eq_projector_sub_smul_gradient
     (P : H → H) (J : H → ℝ) (x : H) (α : ℝ) :
-    LineSearch.profile (J ∘ P) x (direction J x) α =
+    LineSearch.profile (J ∘ P) x (GradientDescent.direction J x) α =
       J (P (x - α • gradient J x)) := by
   rw [profileDirection_apply_eq_update, update_eq_projector_sub_smul_gradient]
 
@@ -158,7 +155,7 @@ theorem isExactLineSearch_iff (P : H → H) (J : H → ℝ) (τ : ℕ → ℝ) (
       ∀ v,
         IsMinOn
           (LineSearch.profile (J ∘ P) (iterates P J τ f0 v)
-            (direction J (iterates P J τ f0 v)))
+            (GradientDescent.direction J (iterates P J τ f0 v)))
           (Set.Ioi (0 : ℝ))
           (τ v) := Iff.rfl
 

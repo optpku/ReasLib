@@ -473,7 +473,7 @@ private theorem sphereGraphParametrization_image_subset (hv : ‖v‖ = 1)
     have := mem_ball_zero_iff.mp hy
     nlinarith [norm_nonneg y])
 
-private theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
+theorem sphereGraphParametrization_image_eq_openHemisphere (hv : ‖v‖ = 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
     sphereGraphParametrization hv R '' ball (0 : E2) 1 =
       {x : sphere (0 : E3) 1 | 0 < ⟪(x : E3), v⟫} :=
@@ -483,7 +483,7 @@ private theorem sphereGraphParametrization_image_eq (hv : ‖v‖ = 1)
 private theorem measurableSet_sphereGraphParametrization_image (hv : ‖v‖ = 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ v)ᗮ) :
     MeasurableSet (sphereGraphParametrization hv R '' ball (0 : E2) 1) := by
-  rw [sphereGraphParametrization_image_eq hv R]
+  rw [sphereGraphParametrization_image_eq_openHemisphere hv R]
   have hcont : Continuous (fun x : sphere (0 : E3) 1 => ⟪(x : E3), v⟫) :=
     continuous_subtype_val.inner continuous_const
   exact (isOpen_lt continuous_const hcont).measurableSet

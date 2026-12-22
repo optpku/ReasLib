@@ -8,9 +8,10 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.DeRham
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Restriction
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
 public import ReasLib.RingTheory.Kaehler.DeRham.Map
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Restriction
 public import Mathlib.Algebra.Homology.Additive
 public import Mathlib.CategoryTheory.CommSq
 public import Mathlib.Tactic.CrossRefAttribute
@@ -48,7 +49,7 @@ theorem square_app (sq : CommSq a φ φ' b) (X : Cᵒᵖ) :
 horizontal map. -/
 @[stacks 0FKQ "restriction for presheaf de Rham complexes"]
 abbrev complexRestriction (a : O₁ ⟶ O₁') :=
-  (restriction a).mapHomologicalComplex (up ℕ)
+  (restrictAlongCommRing a).mapHomologicalComplex (up ℕ)
 
 /-- The identity square on a morphism of commutative-ring presheaves. -/
 @[stacks 0FKQ "identity square for presheaf de Rham maps"]
@@ -64,7 +65,7 @@ noncomputable def idIso (O : Cᵒᵖ ⥤ CommRingCat.{max u v}) :
     (𝟭 (PresheafOfModules (ringPresheaf O)) :
         PresheafOfModules (ringPresheaf O) ⥤
           PresheafOfModules (ringPresheaf O)) ≅
-      restriction (𝟙 O) :=
+      restrictAlongCommRing (𝟙 O) :=
   PresheafOfModules.Restriction.idIso (ringPresheaf O)
 
 /-- The canonical comparison from two successive square restrictions to restriction along
@@ -73,7 +74,7 @@ their composite. -/
 noncomputable def compIso
     {O₁'' : Cᵒᵖ ⥤ CommRingCat.{max u v}}
     (a : O₁ ⟶ O₁') (a' : O₁' ⟶ O₁'') :
-    restriction a' ⋙ restriction a ≅ restriction (a ≫ a') :=
+    restrictAlongCommRing a' ⋙ restrictAlongCommRing a ≅ restrictAlongCommRing (a ≫ a') :=
   PresheafOfModules.Restriction.compIso
     (presheafStructureMap a) (presheafStructureMap a')
 

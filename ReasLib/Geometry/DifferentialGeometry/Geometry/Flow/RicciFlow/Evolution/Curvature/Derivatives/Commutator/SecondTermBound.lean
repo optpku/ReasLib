@@ -67,7 +67,7 @@ private theorem tensor04_vec4_sum_last
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-private theorem cotangentSharp_orthoBasis_expand
+theorem cotangent_sharp_orthonormal_basis_expand
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis (Fin n) Real (TangentSpace I x))
     (horth : ∀ i j : Fin n,
@@ -123,7 +123,7 @@ theorem curvatureAction0SAt_orthoBasis_eq_sum
   rw [rm13_apply_eq_rm04_raise (I := I) g (Rm13 x) Rm04 hLower
     (oneFormAtSlot0S (I := I) alpha (fun p => basis (sidx p)) q) (basis a) (basis c)
     (basis (sidx q))]
-  rw [cotangentSharp_orthoBasis_expand (I := I) g basis horth
+  rw [cotangent_sharp_orthonormal_basis_expand (I := I) g basis horth
     (oneFormAtSlot0S (I := I) alpha (fun p => basis (sidx p)) q)]
   rw [tensor04_vec4_sum_last (I := I) Rm04 (basis a) (basis c) (basis (sidx q))]
   refine Finset.sum_congr rfl fun e _ => ?_

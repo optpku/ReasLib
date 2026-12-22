@@ -15,6 +15,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotange
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricDeriv
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Geometry.Curvature
@@ -161,19 +162,6 @@ theorem connTraceAt_coord
   intro q _
   rw [connTraceOneFormAt_coord (I := I) g A basis gInv hinv q]
 
-private theorem sumFinOne {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 1 → Idx) → α) :
-    (∑ r : Fin 1 → Idx, F r) =
-      ∑ r : Idx, F (fun _ : Fin 1 => r) := by
-  classical
-  rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) Idx)
-    F (fun r : Idx => F (fun _ : Fin 1 => r))]
-  intro r
-  congr 1
-  funext a
-  simpa [Equiv.funUnique] using congrArg r (Subsingleton.elim a (0 : Fin 1))
-
 private theorem traceFlat_apply_sum
     {Idx : Type*} [Fintype Idx]
     (g : SmoothRiemannianMetric I M)
@@ -216,7 +204,7 @@ private theorem traceFlat_apply_sum
           componentRSField (I := I) basis A
             (fun _ : Fin 1 => r)
             (fun a : Fin 2 => if a = 0 then i else j) := by
-        rw [sumFinOne]
+        rw [Tensor0SBundle.Internal.sum_one_idx]
         refine Finset.sum_congr rfl (fun r _ => ?_)
         congr 1
 
@@ -397,35 +385,6 @@ theorem connTraceCoeff
         (fun q : Fin 2 => if q = 0 then i else j))
     (fun a b => (hinv a b).1) p
 
-private theorem gInvComp_contMDiffAt
-    (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (i j : CoordinateIdx (𝕜 := Real) E) :
-    ContMDiffAt I 𝓘(Real, Real) ∞
-      (fun y : M =>
-        inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
-          (extChartAt I x₀ y)) x₀ := by
-  have : CompleteSpace E := FiniteDimensional.complete Real E
-  let f : E → Real :=
-    inverseMetricFlatModelInChartComponent (I := I) g x₀ i j
-  have hf :
-      ContDiffWithinAt Real ∞ f (Set.range I) (extChartAt I x₀ x₀) :=
-    inverseMetricFlatModelInChart_component_contDiffWithinAt (I := I) g x₀ i j
-  have hchart :
-      ContMDiffWithinAt I 𝓘(Real, E) ∞ (extChartAt I x₀)
-        (extChartAt I x₀).source x₀ :=
-    (contMDiffAt_extChartAt (I := I) (x := x₀)).contMDiffWithinAt
-  have hcomp :
-      ContMDiffWithinAt I 𝓘(Real, Real) ∞ (f ∘ extChartAt I x₀)
-        (extChartAt I x₀).source x₀ := by
-    exact hf.comp_contMDiffWithinAt hchart (by
-      intro y hy
-      exact extChartAt_target_subset_range x₀ ((extChartAt I x₀).map_source hy))
-  have hcompAt :
-      ContMDiffAt I 𝓘(Real, Real) ∞ (f ∘ extChartAt I x₀) x₀ :=
-    hcomp.contMDiffAt ((isOpen_extChartAt_source (I := I) x₀).mem_nhds
-      (mem_extChartAt_source (I := I) x₀))
-  simpa [f, Function.comp_def] using hcompAt
-
 private theorem trace02_eventually
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -496,7 +455,7 @@ theorem trace02_smooth
     have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    exact (gInvComp_contMDiffAt (I := I) g x₀ i j).mul
+    exact (Coordinates.gInvComp_contMDiffAt (I := I) g x₀ i j).mul
       (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
         (𝕜 := Real) (I := I) (M := M) A x₀
         (fun q : Fin 2 => if q = 0 then i else j))
@@ -573,8 +532,8 @@ theorem normSq02_smooth
     have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    exact (((gInvComp_contMDiffAt (I := I) g x₀ i k).mul
-        (gInvComp_contMDiffAt (I := I) g x₀ j l)).mul
+    exact (((Coordinates.gInvComp_contMDiffAt (I := I) g x₀ i k).mul
+        (Coordinates.gInvComp_contMDiffAt (I := I) g x₀ j l)).mul
         (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
           (𝕜 := Real) (I := I) (M := M) A x₀
           (fun q : Fin 2 => if q = 0 then i else j))).mul
@@ -647,7 +606,7 @@ theorem normSq0S_smooth {s : Nat}
               inverseMetricFlatModelInChartComponent (I := I) g x₀
                 (I0 a) (J0 a) (extChartAt I x₀ y)) x₀ := by
       exact ContMDiffAt.prod fun a _ =>
-        gInvComp_contMDiffAt (I := I) g x₀ (I0 a) (J0 a)
+        Coordinates.gInvComp_contMDiffAt (I := I) g x₀ (I0 a) (J0 a)
     exact ((hInv.mul
       (DifferentialGeometry.Tensor.Coordinates.tensor0S_eval_coordinateFrame_contMDiffAt
         (𝕜 := Real) (I := I) (M := M) A x₀ I0)).mul
@@ -758,7 +717,7 @@ private theorem connTraceCoeff_contMDiffAt
     have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       change IsManifold I ∞ M
       infer_instance
-    exact (gInvComp_contMDiffAt (I := I) g x₀ i j).mul
+    exact (Coordinates.gInvComp_contMDiffAt (I := I) g x₀ i j).mul
       (tensorRS_eval_constInChart_coordinateFrame_contMDiffAt
         (𝕜 := Real) (I := I) (M := M) A x₀
         (fun _ : Fin 1 => p)

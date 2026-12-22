@@ -33,11 +33,11 @@ section NormalizedSequence
 
 variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance klimSelectedLimitSourceTopology : TopologicalSpace F.M := F.topology
-local instance klimSelectedLimitSourceCharted : ChartedSpace H F.M := F.charted
-local instance klimSelectedLimitSourceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance klimSelectedLimitSourceT2 : T2Space F.M := F.t2
-local instance klimSelectedLimitSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem terminalCurvatureNormalizedFlowSeq_klim_ancient_limit_geometry
     {kappa : ℝ} (hK : KLim kappa F)

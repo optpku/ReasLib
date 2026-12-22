@@ -52,16 +52,7 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
 open scoped ContDiff Manifold
 
-noncomputable local instance rankTrichotomyTwoFormFiniteDimensional
-    {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-    [FiniteDimensional Real E]
-    {H : Type uH} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
 
 theorem curvatureOperator_time_slice_trichotomy_of_nonnegative_reaction_constant_rank_parallel_kernel
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

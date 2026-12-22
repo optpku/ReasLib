@@ -11,7 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
-public import ReasLib.Analysis.Convex.DirectionalDerivative.EReal
+public import ReasLib.Analysis.Convex.Subdifferential.DirectionalMinorant
 public import ReasLib.Analysis.Convex.Subdifferential.DirectionalDerivative
 public import ReasLib.Analysis.Convex.FunctionClosure
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
@@ -80,72 +80,6 @@ lemma subgradient_le_directionalQuotient {E : Type*} [AddCommGroup E] [Module �
         (((xStar (t • y) : ℝ) : EReal) / (t : EReal)) := hscale.symm
     _ ≤ directionalDifferenceQuotientAt f x y t := by
       simpa [directionalDifferenceQuotientAt, z] using hdiv
-
-/-- At a finite point of a convex function, the supporting slopes are exactly the linear
-minorants of the right directional derivative. -/
-lemma subgradient_iff_le_directional {n : ℕ}
-    (f : (Fin n → ℝ) → EReal) (hf : ConvexFunction f) (x : Fin n → ℝ)
-    (hx : f x ≠ (⊤ : EReal) ∧ f x ≠ (⊥ : EReal))
-    (xStar : Module.Dual ℝ (Fin n → ℝ)) :
-    SatisfiesSubgradientInequality f x xStar ↔
-      ∀ y : Fin n → ℝ, ((xStar y : ℝ) : EReal) ≤ upperDirectionalDerivativeAt f x y := by
-  rcases convex_directionalDerivative_monotone_exists_and_sublinear f hf x hx with
-    ⟨hdir, _hpos, _hconv, _hzero, _hsymm⟩
-  constructor
-  · intro hg y
-    rcases hdir y with ⟨_hmono, _htend, hsInfEq⟩
-    rw [hsInfEq]
-    have hone_pos : 0 < (1 : ℝ) := by norm_num
-    have hquot_nonempty :
-        ((Set.Ioi (0 : ℝ)).image fun t : ℝ ↦ directionalDifferenceQuotientAt f x y t).Nonempty := by
-      refine ⟨directionalDifferenceQuotientAt f x y 1, ?_⟩
-      exact ⟨1, hone_pos, rfl⟩
-    refine le_csInf hquot_nonempty ?_
-    intro q hq
-    rcases hq with ⟨t, ht, rfl⟩
-    exact
-      subgradient_le_directionalQuotient
-        f x hx xStar hg y ht
-  · intro hminor z
-    let y : Fin n → ℝ := z - x
-    rcases hdir y with ⟨_hmono, _htend, hsInfEq⟩
-    have hy_le :
-        ((xStar y : ℝ) : EReal) ≤ upperDirectionalDerivativeAt f x y := hminor y
-    have hquot_bdd :
-        BddBelow ((Set.Ioi (0 : ℝ)).image fun t : ℝ ↦ directionalDifferenceQuotientAt f x y t) := by
-      refine ⟨⊥, ?_⟩
-      intro q hq
-      simp
-    have hone_pos : 0 < (1 : ℝ) := by norm_num
-    have hy_le_quot :
-        ((xStar y : ℝ) : EReal) ≤ directionalDifferenceQuotientAt f x y 1 := by
-      rw [hsInfEq] at hy_le
-      have hsInf_le :
-          sInf ((Set.Ioi (0 : ℝ)).image fun t : ℝ ↦ directionalDifferenceQuotientAt f x y t) ≤
-            directionalDifferenceQuotientAt f x y 1 := by
-        exact csInf_le hquot_bdd ⟨1, hone_pos, rfl⟩
-      exact le_trans hy_le hsInf_le
-    have hstep :
-        ((xStar (z - x) : ℝ) : EReal) ≤ f z - f x := by
-      simpa [directionalDifferenceQuotientAt, y, one_smul, sub_eq_add_neg, add_assoc,
-        add_left_comm, add_comm] using hy_le_quot
-    have hadd :
-        ((xStar (z - x) : ℝ) : EReal) + f x ≤ f z :=
-      (EReal.le_sub_iff_add_le (a := ((xStar (z - x) : ℝ) : EReal)) (b := f x) (c := f z)
-        (Or.inl hx.2) (Or.inl hx.1)).1 hstep
-    simpa [add_comm, add_left_comm, add_assoc] using hadd
-
-/-- In coordinates, a supporting slope is characterized by the dot product bounds
-on the right directional derivative. -/
-lemma mem_coordinateSubdiff_iff {n : ℕ}
-    (f : (Fin n → ℝ) → EReal) (hf : ConvexFunction f) (x : Fin n → ℝ)
-    (hx : f x ≠ (⊤ : EReal) ∧ f x ≠ (⊥ : EReal))
-    (v : Fin n → ℝ) :
-    dotProductEquiv ℝ (Fin n) v ∈ subgradientInequalitySet f x ↔
-      ∀ y : Fin n → ℝ, ((dotProduct y v : ℝ) : EReal) ≤ upperDirectionalDerivativeAt f x y := by
-  simpa [dotProduct_comm, mem_subgradientInequalitySet] using
-    (subgradient_iff_le_directional
-      f hf x hx (dotProductEquiv ℝ (Fin n) v))
 
 /-- The coordinate support of the supporting slopes equals their dual evaluation support. -/
 theorem coordinateSupport_subdiff {n : ℕ}
@@ -279,7 +213,7 @@ lemma directional_improper_of_subdiff_empty {n : ℕ}
       (convexFunctionClosure_closed_properConvexFunctionOn_and_agrees_on_ri
         (f := D) hproperD).1.2
     have hneBot0 : convexFunctionClosure D 0 ≠ (⊥ : EReal) := hproperClosure.2.2 0 (by simp)
-    exact hneBot0 (by simpa [hclosureBot])
+    exact hneBot0 (by simp [hclosureBot])
   refine ⟨?_, hnotProper⟩
   simpa [ConvexFunction] using hconvD
 
@@ -326,9 +260,9 @@ lemma sub_mem_ri_directional_domain {n : ℕ}
       z - x ∈ euclideanRelativeInterior_fin n A := by
     change z - x ∈ euclideanRelativeInterior_fin n (domf + ({-x} : Set (Fin n → ℝ)))
     rw [euclideanRelativeInterior_fin_add_eq_and_closure_add_superset hdomfConv
-      (by simpa using convex_singleton (-x))]
+      (by simp)]
     refine ⟨z, hzri, -x, ?_, ?_⟩
-    · simpa [euclideanRelativeInterior_fin_singleton]
+    · simp [euclideanRelativeInterior_fin_singleton]
     · simp [sub_eq_add_neg]
   have hAsub : A ⊆ domD := by
     intro y hy
@@ -349,19 +283,17 @@ lemma sub_mem_ri_directional_domain {n : ℕ}
             upperDirectionalDerivativeAt f x (u - x) ≤
               directionalDifferenceQuotientAt f x (u - x) 1 := by
           rw [hsInfEq]
-          exact csInf_le hQ_bdd ⟨1, by simpa, rfl⟩
+          exact csInf_le hQ_bdd ⟨1, by simp, rfl⟩
         simpa [D] using hle'
       have hquot_lt_top :
           directionalDifferenceQuotientAt f x (u - x) 1 < (⊤ : EReal) := by
         by_cases huBot : f u = (⊥ : EReal)
-        · simpa [directionalDifferenceQuotientAt, huBot, one_smul, sub_eq_add_neg, add_assoc,
-            add_left_comm, add_comm, hx.1, hx.2]
+        · simp [directionalDifferenceQuotientAt, huBot, one_smul, sub_eq_add_neg]
         · have huTop : f u ≠ (⊤ : EReal) :=
             mem_effectiveDomain_imp_ne_top (S := (Set.univ : Set (Fin n → ℝ))) (f := f) hu
           have : directionalDifferenceQuotientAt f x (u - x) 1 =
               f u - f x := by
-            simp [directionalDifferenceQuotientAt, one_smul, sub_eq_add_neg, add_assoc,
-              add_left_comm, add_comm]
+            simp [directionalDifferenceQuotientAt, one_smul, sub_eq_add_neg]
           rw [this]
           exact lt_of_le_of_ne le_top
             (by
@@ -392,7 +324,7 @@ lemma sub_mem_ri_directional_domain {n : ℕ}
       let Q : Set EReal := (Set.Ioi (0 : ℝ)).image fun t : ℝ ↦
         directionalDifferenceQuotientAt f x y t
       have hQ_nonempty : Q.Nonempty := by
-        refine ⟨directionalDifferenceQuotientAt f x y 1, ⟨1, by simpa, rfl⟩⟩
+        refine ⟨directionalDifferenceQuotientAt f x y 1, ⟨1, by simp, rfl⟩⟩
       have hsInf_lt_top : sInf Q < (⊤ : EReal) := by
         rw [← hsInfEq]
         exact hy_lt
@@ -413,7 +345,7 @@ lemma sub_mem_ri_directional_domain {n : ℕ}
               · rw [EReal.coe_toReal htop hbot])
       have hty_mem_A : t • y ∈ A := by
         refine ⟨x + t • y, hxty_dom, -x, by simp, ?_⟩
-        simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        simp [add_assoc]
       have hty_vec : t • y ∈ AffineSubspace.direction (affineSpan ℝ A) := by
         rw [direction_affineSpan]
         simpa using vsub_mem_vectorSpan ℝ hty_mem_A hzero_mem_A
@@ -553,7 +485,6 @@ theorem subdiff_or_directional_infinite {n : ℕ}
       refine ⟨hzbot, ?_⟩
       simpa [D, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hztop
 
-
 /-- The upper directional derivative of a proper convex function is proper convex
 at any point with a supporting slope. -/
 lemma directional_proper_of_subdiff_nonempty
@@ -657,7 +588,7 @@ lemma directional_ne_top_of_bounded_subdiff
         euclideanRelativeInterior n
           ((fun z : EuclideanSpace ℝ (Fin n) => (z : Fin n → ℝ)) ⁻¹'
             effectiveDomain (Set.univ : Set (Fin n → ℝ)) D) := by
-    simpa [hriDomD_univ]
+    simp [hriDomD_univ]
   have hyDom :
       (EuclideanSpace.equiv (Fin n) ℝ).symm y ∈
         ((fun z : EuclideanSpace ℝ (Fin n) => (z : Fin n → ℝ)) ⁻¹'

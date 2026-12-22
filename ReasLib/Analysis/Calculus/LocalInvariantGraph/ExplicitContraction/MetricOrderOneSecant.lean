@@ -112,21 +112,9 @@ theorem metricOrderOneSourceIncrement_ne_zero
   have hinverse_eq :
       d.inverseCenter zeta (y + t) = d.inverseCenter zeta y :=
     sub_eq_zero.mp hzero
-  have hmap_eq := congrArg (d.centerMap zeta) hinverse_eq
-  have hinverse_def : d.inverseCenter zeta = Function.invFun (d.centerMap zeta) :=
-    d.inverseCenter_eq zeta
-  have hsum_eq : y + t = y := by
-    calc
-      y + t = d.centerMap zeta (d.inverseCenter zeta (y + t)) := by
-        rw [hinverse_def]
-        exact (Function.rightInverse_invFun (d.centerMap_bijective zeta).2 (y + t)).symm
-      _ = d.centerMap zeta (d.inverseCenter zeta y) := hmap_eq
-      _ = y := by
-        rw [hinverse_def]
-        exact Function.rightInverse_invFun (d.centerMap_bijective zeta).2 y
-  have ht_zero : t = 0 := by
-    linarith [hsum_eq]
-  exact ht ht_zero
+  apply ht
+  simpa only [d.centerMap_inverseCenter, add_eq_left] using
+    congrArg (d.centerMap zeta) hinverse_eq
 
 /-- Supporting fact: adding the transported source increment reaches the inverse
 center of the translated output point. -/
@@ -148,18 +136,7 @@ theorem centerMap_add_metricOrderOneSourceIncrement
     d.centerMap zeta
         (d.inverseCenter zeta y + metricOrderOneSourceIncrement d zeta y t) =
       y + t := by
-  rw [inverseCenter_add_metricOrderOneSourceIncrement]
-  rw [d.inverseCenter_eq zeta]
-  exact Function.rightInverse_invFun (d.centerMap_bijective zeta).2 (y + t)
-
-/-- Supporting fact: the base inverse center maps back to its output center. -/
-theorem centerMap_inverseCenter
-    (d : MetricGraphTransformData X)
-    (zeta : SmallLipschitzGraph X d.radius d.slope)
-    (y : ℝ) :
-    d.centerMap zeta (d.inverseCenter zeta y) = y := by
-  rw [d.inverseCenter_eq zeta]
-  exact Function.rightInverse_invFun (d.centerMap_bijective zeta).2 y
+  rw [inverseCenter_add_metricOrderOneSourceIncrement, d.centerMap_inverseCenter]
 
 /-- Supporting fact: a nonzero translated secant recovers the original graph
 increment after multiplication by its increment. -/
@@ -336,7 +313,7 @@ theorem metricOrderOneCenterIncrement_eq
       t = (y + t) - y := by ring
       _ = d.centerMap zeta (u + s) - d.centerMap zeta u := by
         rw [hsource_add]
-        rw [centerMap_add_metricOrderOneSourceIncrement, centerMap_inverseCenter]
+        rw [centerMap_add_metricOrderOneSourceIncrement, d.centerMap_inverseCenter]
       _ = s + (d.R (u + s, zeta (u + s)) - d.R (u, zeta u)).1 := by
         rw [d.centerMap_eq zeta, Prod.fst_sub]
         ring
@@ -386,7 +363,7 @@ theorem metricOrderOneStableIncrement_eq
   have hnext_center : d.centerMap zeta (u + s) = y + t := by
     exact centerMap_add_metricOrderOneSourceIncrement d zeta y t
   have hbase_center : d.centerMap zeta u = y := by
-    exact centerMap_inverseCenter d zeta y
+    exact d.centerMap_inverseCenter zeta y
   have hinvarianceDifference :
       zeta (y + t) - zeta y =
         d.L (zeta (u + s) - zeta u) +

@@ -105,6 +105,25 @@ theorem lintegral_prod_map_right
     _ = ∫⁻ z, F (z.1, g z.2) ∂μ.prod ν :=
       (lintegral_prod _ hcomp.aemeasurable).symm
 
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Authors: Zichen Wang
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-- The right-coordinate pushforward formula also holds for an a.e. measurable map. -/
+protected theorem Internal.lintegral_prod_map_right_ae
+    {α β γ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
+    (μ : Measure α) {ν : Measure β} [SFinite ν] (g : β → γ) (hg : AEMeasurable g ν)
+    (F : α × γ → ℝ≥0∞) (hF : Measurable F) :
+    (∫⁻ z, F z ∂μ.prod (ν.map g)) =
+      ∫⁻ z, F (z.1, g z.2) ∂μ.prod ν := by
+  rw [Measure.map_congr hg.ae_eq_mk]
+  refine (MeasureTheory.lintegral_prod_map_right μ _ hg.measurable_mk F hF).trans ?_
+  apply lintegral_congr_ae
+  filter_upwards [(Measure.quasiMeasurePreserving_snd (μ := μ)).ae hg.ae_eq_mk.symm] with z hz
+  rw [hz]
+
 /-- An integrable real-valued function on the Lebesgue plane has almost everywhere
 integrable sections in both variables and integrable iterated-integral functions. -/
 lemma integrable_sections_and_iterated_integrals_R2

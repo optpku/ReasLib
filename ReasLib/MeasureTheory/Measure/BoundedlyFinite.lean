@@ -424,7 +424,7 @@ theorem map_representative_law
     · have hzero : (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F) A) =
           fun _ ↦ (0 : ℝ≥0∞) := by
         funext ν
-        letI : IsEmpty F := hF
+        let : IsEmpty F := hF
         exact Measure.apply_eq_zero_of_isEmpty (ν : Measure F) A
       rw [hzero]
       exact measurable_const

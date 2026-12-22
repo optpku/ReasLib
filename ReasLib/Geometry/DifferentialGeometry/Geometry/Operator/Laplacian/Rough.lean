@@ -64,24 +64,6 @@ def metricTracePair0SAt (g : SmoothRiemannianMetric I M)
   inner0S (I := I) g x 2 (metricTensor0S (I := I) g x) B
 
 omit [FiniteDimensional ℝ E] in
-private theorem tensor0S_curry_apply_cons_local
-    {x : M} (s : ℕ)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (s + 1) x)
-    (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
-      A (Fin.cons X tail) := by
-  change
-    (((continuousMultilinearCurryLeftEquiv Real
-        (fun _ : Fin (s + 1) => TangentSpace I x) Real)
-        ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
-        X)
-        tail) =
-      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
-        (Fin.cons X tail)
-  rw [continuousMultilinearCurryLeftEquiv_apply]
-
-omit [FiniteDimensional ℝ E] in
 private theorem tensor0SSpace_sum_apply {ι : Type*} [Fintype ι] {x : M} {s : ℕ}
     (T : ι -> Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (v : Fin s -> TangentSpace I x) :
@@ -254,7 +236,7 @@ theorem freezeFirstTwoArgs0S_apply {x : M} {s : ℕ}
     freezeFirstTwoArgs0S (I := I) T X Y tail =
       T (metricTraceInput (I := I) X Y tail) := by
   unfold freezeFirstTwoArgs0S
-  rw [tensor0S_curry_apply_cons_local, tensor0S_curry_apply_cons_local]
+  rw [Tensor0SBundle.tensor0S_curry_apply_cons, Tensor0SBundle.tensor0S_curry_apply_cons]
   rfl
 
 omit [FiniteDimensional ℝ E] in
@@ -266,7 +248,7 @@ theorem exists_freezeLastTwo0S3 {x : M}
         B (vec2 (I := I) X Z) = T (vec3 (I := I) Y X Z) := by
   refine ⟨tensor0SCurry (I := I) (𝕜 := Real) (M := M) 2 x T Y, ?_⟩
   intro X Z
-  rw [tensor0S_curry_apply_cons_local]
+  rw [Tensor0SBundle.tensor0S_curry_apply_cons]
   congr 1
   funext a
   fin_cases a

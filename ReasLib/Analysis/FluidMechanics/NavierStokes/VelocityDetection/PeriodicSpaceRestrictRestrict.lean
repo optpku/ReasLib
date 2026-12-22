@@ -350,26 +350,6 @@ open Set Function Filter MeasureTheory
 open scoped Topology ContDiff BigOperators
 open SpatialCalculus
 
-theorem wordPartial_tailWordPartial {n k : ℕ} (w : Fin k → Fin n) (f : Coord n → ℝ) :
-    wordPartial w f = TailSpace.Jets.wordPartial w f := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    change partialD (w 0) (wordPartial (Fin.tail w) f) =
-      partialD (w 0) (TailSpace.Jets.wordPartial (Fin.tail w) f)
-    rw [ih]
-
-theorem contDiff_wordPartial {n k : ℕ} {f : Coord n → ℝ}
-    (hf : ContDiff ℝ ∞ f) (w : Fin k → Fin n) : ContDiff ℝ ∞ (wordPartial w f) := by
-  rw [wordPartial_tailWordPartial]
-  exact TailSpace.Jets.contDiff_wordPartial hf w
-
-theorem contDiff_uncurry_wordPartial {n k : ℕ} {f : ScalarField n}
-    (hf : ContDiff ℝ ∞ (uncurry f)) (w : Fin k → Fin n) :
-    ContDiff ℝ ∞ (fun p : ℝ × Coord n => wordPartial w (f p.1) p.2) := by
-  simp only [wordPartial_tailWordPartial]
-  exact TailSpace.Jets.contDiff_uncurry_wordPartial hf w
-
 theorem periodic_wordPartial {n k : ℕ} {f : Coord n → ℝ}
     (hf : ContDiff ℝ ∞ f) (hp : FactorsThrough f cover) (w : Fin k → Fin n) :
     FactorsThrough (wordPartial w f) cover := by

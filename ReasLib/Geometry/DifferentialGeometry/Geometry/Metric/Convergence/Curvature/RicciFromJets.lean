@@ -1314,12 +1314,6 @@ section RicciAssembly
 
 variable (gRef : SmoothRiemannianMetric I M) (x : M)
 
-private lemma abs_add_sub_le (A B C : Real) : |A + B - C| ≤ |A| + |B| + |C| := by
-  calc |A + B - C| = |A + B + (-C)| := by ring_nf
-    _ ≤ |A + B| + |(-C)| := abs_add_le _ _
-    _ ≤ (|A| + |B|) + |(-C)| := by gcongr; exact abs_add_le _ _
-    _ = |A| + |B| + |C| := by rw [abs_neg]
-
 omit [Module.Finite ℝ E] in
 omit [IsManifold I 2 M] in
 theorem chartRicci_sub_le
@@ -1453,7 +1447,7 @@ theorem chartRicci_sub_le
   have hPu : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
+    have h := Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j) (extChartAt I x x))
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u x l i') (extChartAt I x x))
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u x i' j) (extChartAt I x x))
@@ -1471,7 +1465,7 @@ theorem chartRicci_sub_le
   have hRu : ∀ m i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracketDeriv (I := I) u x m i' j l (extChartAt I x x)| ≤ R := by
     intro m i' j l
-    have h := abs_add_sub_le
+    have h := Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u x l j)) (extChartAt I x x))
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
@@ -1565,7 +1559,7 @@ theorem chartRicci_sub_le
   have hPu' : ∀ i' j l : Fin (Module.finrank Real E),
       |chartChristoffelBracket (I := I) u' x i' j l (extChartAt I x x)| ≤ P := by
     intro i' j l
-    have h := abs_add_sub_le
+    have h := Analysis.Spectral.DeTurckCoefficients.Internal.abs_add_sub_le
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i' (chartGramOnE (I := I) u' x l j) (extChartAt I x x))
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) u' x l i') (extChartAt I x x))
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (chartGramOnE (I := I) u' x i' j) (extChartAt I x x))
@@ -1692,9 +1686,9 @@ theorem ricciSub_le_dNorm
     refine (hCR u u' h1 h2 h3 h4 i k).trans ?_
     exact mul_le_mul_of_nonneg_left hjet hCR0.le
   have hbru := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u x
-    (chartRiemannBasisIdentity_holds (I := I) u x) v w
+    (chartRiemannBasisIdentity_LeviCivita (I := I) u x) v w
   have hbru' := ricciTensor_eq_chartRicciSwap_of_basis_identity (I := I) u' x
-    (chartRiemannBasisIdentity_holds (I := I) u' x) v w
+    (chartRiemannBasisIdentity_LeviCivita (I := I) u' x) v w
   rw [hbru, hbru']
   have hdiff : (∑ i : Fin (Module.finrank Real E), ∑ k : Fin (Module.finrank Real E),
         ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v) k *

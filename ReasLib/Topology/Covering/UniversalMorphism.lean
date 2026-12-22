@@ -50,7 +50,7 @@ theorem mapOfEq_range_eq_bot
   intro γ
   have hγ : γ = 1 := by
     -- Local instance justification (proof-local temporary data): the fundamental group is subsingleton by simple connectedness supplied by the explicit covering proof.
-    letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+    let : SimplyConnectedSpace E := hp.simplyConnectedSpace
     exact Subsingleton.elim γ 1
   rw [hγ, map_one, MonoidHom.one_apply]
 
@@ -77,7 +77,7 @@ theorem existsUnique_pointPreservingHom
     (b : B) (e : p ⁻¹' {b}) (e' : p' ⁻¹' {b}) :
     ∃! h : Over.mk (TopCat.ofHom p) ⟶ Over.mk (TopCat.ofHom p'), h.left.hom e.1 = e'.1 := by
   -- Local instance justification (proof-local temporary data): the subgroup-inclusion criterion needs path connectedness derived from the explicit universal covering proof.
-  letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+  let : SimplyConnectedSpace E := hp.simplyConnectedSpace
   apply (IsPathConnectedCoveringMap.existsUnique_coveringSpaceMorphism_iff_fundamentalGroup_range_le
     hp.isPathConnectedCoveringMap hp' b e e').2
   rw [mapOfEq_range_eq_bot hp b e]
@@ -96,9 +96,9 @@ theorem existsUnique_pointPreservingIso
     hp.existsUnique_pointPreservingHom hp'.isPathConnectedCoveringMap b e e'
   have hIso : IsIso h := by
     -- Local instance justification (proof-local temporary data): the subgroup-equality criterion needs path connectedness of the source from its universal covering proof.
-    letI : SimplyConnectedSpace E := hp.simplyConnectedSpace
+    let : SimplyConnectedSpace E := hp.simplyConnectedSpace
     -- Local instance justification (proof-local temporary data): the subgroup-equality criterion needs path connectedness of the target from its universal covering proof.
-    letI : SimplyConnectedSpace E' := hp'.simplyConnectedSpace
+    let : SimplyConnectedSpace E' := hp'.simplyConnectedSpace
     apply (IsPathConnectedCoveringMap.coveringSpaceMorphism_isIso_iff_fundamentalGroup_range_eq
       hp.isPathConnectedCoveringMap hp'.isPathConnectedCoveringMap b e e' h hh).2
     rw [mapOfEq_range_eq_bot hp b e, mapOfEq_range_eq_bot hp' b e']

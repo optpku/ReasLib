@@ -92,8 +92,8 @@ private noncomputable def closedCellBoundaryAmbientChart (m : ℕ)
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (m + 1)))
       (EuclideanSpace ℝ (Fin (m + 1))) where
   toFun := closedCellBoundaryAmbientValue m i
-  invFun := closedCellBoundaryInvValue m (Equiv.swap i 0) (closedCellSign σ)
-  source := {x | 0 < closedCellSign σ * (closedCellPermute (Equiv.swap i 0) x) 0}
+  invFun := closedCellBoundaryInvValue m (Equiv.swap i 0) (Bool.realSign σ)
+  source := {x | 0 < Bool.realSign σ * (closedCellPermute (Equiv.swap i 0) x) 0}
   target := {y | 0 < 1 - y 0 - ‖closedCellTail m y‖ ^ 2}
   map_source' := by
     intro x hx
@@ -107,7 +107,7 @@ private noncomputable def closedCellBoundaryAmbientChart (m : ℕ)
     intro y hy
     dsimp [closedCellBoundaryInvValue]
     rw [closedCellPermute_swap_twice, closedCellCons_apply_zero, ← mul_assoc,
-      closedCellSign_mul_self, one_mul]
+      Bool.realSign_mul_self, one_mul]
     exact Real.sqrt_pos.2 hy
   left_inv' := by
     intro x hx
@@ -118,22 +118,22 @@ private noncomputable def closedCellBoundaryAmbientChart (m : ℕ)
     have hv : 1 - (1 - ‖x‖ ^ 2) -
         ‖closedCellTail m (closedCellPermute (Equiv.swap i 0) x)‖ ^ 2 =
         ((closedCellPermute (Equiv.swap i 0) x) 0) ^ 2 := by linarith
-    rw [hv, Real.sqrt_sq_eq_abs, closedCellSign_mul_abs hx,
+    rw [hv, Real.sqrt_sq_eq_abs, Bool.realSign_mul_abs hx,
       closedCellCons_split, closedCellPermute_swap_twice]
   right_inv' := by
     intro y hy
     change closedCellCons m
-      (1 - ‖closedCellBoundaryInvValue m (Equiv.swap i 0) (closedCellSign σ) y‖ ^ 2)
+      (1 - ‖closedCellBoundaryInvValue m (Equiv.swap i 0) (Bool.realSign σ) y‖ ^ 2)
       (closedCellTail m (closedCellPermute (Equiv.swap i 0)
-        (closedCellBoundaryInvValue m (Equiv.swap i 0) (closedCellSign σ) y))) = y
-    rw [closedCellBoundaryInvValue_norm_sq (Equiv.swap i 0) (closedCellSign_sq σ) y hy]
+        (closedCellBoundaryInvValue m (Equiv.swap i 0) (Bool.realSign σ) y))) = y
+    rw [closedCellBoundaryInvValue_norm_sq (Equiv.swap i 0) (Bool.realSign_sq σ) y hy]
     have hv : 1 - (1 - y 0) = y 0 := by ring
     rw [hv]
     dsimp [closedCellBoundaryInvValue]
     rw [closedCellPermute_swap_twice, closedCellCons_tail, closedCellCons_split]
   continuousOn_toFun := (closedCellBoundaryAmbientValue_contDiff m i).continuous.continuousOn
   continuousOn_invFun :=
-    (closedCellBoundaryInvValue_contDiffOn (Equiv.swap i 0) (closedCellSign σ)).continuousOn
+    (closedCellBoundaryInvValue_contDiffOn (Equiv.swap i 0) (Bool.realSign σ)).continuousOn
   open_source := by
     apply isOpen_lt continuous_const
     exact continuous_const.mul
@@ -151,7 +151,7 @@ private theorem closedCellBoundaryAmbientChart_mem_maximalAtlas (m : ℕ)
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
   · exact (closedCellBoundaryAmbientValue_contDiff m i).contMDiff.contMDiffOn
   · exact (closedCellBoundaryInvValue_contDiffOn (Equiv.swap i 0)
-      (closedCellSign σ)).contMDiffOn
+      (Bool.realSign σ)).contMDiffOn
 
 private noncomputable def closedCellInteriorAmbientChart (m : ℕ) :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (m + 1)))

@@ -29,11 +29,11 @@ private theorem integralSphereCohomology_one_subsingleton
     omega
   let _ := puncturedSpace_pathConnected_of_finrank V hV
   let _ : PathConnectedSpace
-      (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ) :=
+      (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ) :=
     (sphereDoublePunctureHomeomorph v).symm.surjective.pathConnectedSpace
       (sphereDoublePunctureHomeomorph v).symm.continuous
   let _ := integralRelativeCohomology_one_subsingleton_of_contractibleSpace_of_pathConnectedSpace
-    (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)
+    (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)
   have hi := (integralRelativeCohomologyMap_openExcision 1 {v}ᶜ {-v}ᶜ
     isOpen_compl_singleton isOpen_compl_singleton (spherePunctures_cover v)).injective
   let _ : Subsingleton (integralRelativeCohomology 1 ({v}ᶜ : Set (sphere (0 : E) 1))) :=
@@ -69,11 +69,11 @@ theorem integralSphereCohomology_subsingleton (n k : ℕ) (E : Type u)
               have hs := (integralSingularCohomologyMap_bijective_of_homotopyEquiv
                 e (k + 1)).surjective
               have hz (α : integralSingularCohomology (k + 1)
-                  (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)) : α = 0 := by
+                  (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)) : α = 0 := by
                 obtain ⟨β, rfl⟩ := hs α
                 rw [Subsingleton.elim β 0, map_zero]
               let _ : Subsingleton (integralSingularCohomology (k + 1)
-                  (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)) :=
+                  (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)) :=
                 ⟨fun α β => (hz α).trans (hz β).symm⟩
               let _ := spherePuncture_contractible v
               let _ := spherePuncture_contractible (-v)

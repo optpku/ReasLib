@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Optimization.MixedIntegerProgram
 public import ReasLib.Optimization.MixedZeroOne
+import ReasLib.Optimization.IntegerProgramming.ZeroOne
 
 /-!
 # Operating-room scheduling as a binary linear program
@@ -244,19 +245,6 @@ private theorem integerObjective_dot_scheduleVector
       (sum_scheduleIndexEquiv
         (f := fun ij : Fin m × Fin n ↦ P.surgeryTime ij.1 ij.2 * x ij.1 ij.2))
 
-/-- an integer whose real cast lies in `[0, 1]` is `0` or `1`. -/
-private lemma intCast_eq_zero_or_one_of_nonneg_le_one
-    {z : ℤ}
-    (hz_nonneg : 0 ≤ (z : ℝ))
-    (hz_le_one : (z : ℝ) ≤ 1) :
-    z = 0 ∨ z = 1 := by
-  -- Transfer the real bounds back to `ℤ`, then enumerate the only possible integers.
-  have hz_nonneg' : 0 ≤ z := by
-    exact_mod_cast hz_nonneg
-  have hz_le_one' : z ≤ 1 := by
-    exact_mod_cast hz_le_one
-  omega
-
 /-- the zero-dimensional continuous constraint block contributes
 nothing. -/
 private theorem continuousMatrix_mulVec_eq_zero
@@ -287,8 +275,7 @@ private theorem continuousMatrix_mulVec_apply_eq_zero
     (r : Fin (m + n)) :
     (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ y) r = 0 := by
   -- Apply the zero-function identity at the desired row.
-  simpa [continuousMatrix_mulVec_eq_zero P y] using
-    congrArg (fun v : Fin (m + n) → ℝ ↦ v r) (continuousMatrix_mulVec_eq_zero P y)
+  simp [continuousMatrix_mulVec_eq_zero P y]
 
 /-- the row-block right-hand side is `1`. -/
 private theorem rhs_apply_row
@@ -340,8 +327,7 @@ theorem mem_feasibleSet_iff
       have hcontinuous_row :
           (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ fun i ↦ i.elim0)
               (Fin.castAdd n i) = 0 := by
-        simpa [toMixedPoint] using
-          continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint x).2 (Fin.castAdd n i)
+        simp
       have hrow_i : ∑ j : Fin n, x i j + 0 ≤ 1 := by
         simpa [Pi.add_apply, hcontinuous_row, rhs_apply_row, toMixedPoint,
           integerMatrix_mul_scheduleVector_apply_row] using hineq (Fin.castAdd n i)
@@ -350,8 +336,7 @@ theorem mem_feasibleSet_iff
       have hcontinuous_room :
           (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ fun i ↦ i.elim0)
               (Fin.natAdd m j) = 0 := by
-        simpa [toMixedPoint] using
-          continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint x).2 (Fin.natAdd m j)
+        simp
       have hroom_j : ∑ i : Fin m, P.surgeryTime i j * x i j + 0 ≤ P.timeBound := by
         simpa [Pi.add_apply, hcontinuous_room, rhs_apply_room, toMixedPoint,
           integerMatrix_mul_scheduleVector_apply_room] using hineq (Fin.natAdd m j)
@@ -366,8 +351,7 @@ theorem mem_feasibleSet_iff
         have hcontinuous_row :
             (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ fun i ↦ i.elim0)
                 (Fin.castAdd n i) = 0 := by
-          simpa [toMixedPoint] using
-            continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint x).2 (Fin.castAdd n i)
+          simp
         have hrow_i : ∑ j : Fin n, x i j + 0 ≤ 1 := by
           simpa using hrow i
         simpa [Pi.add_apply, hcontinuous_row, rhs_apply_row, toMixedPoint,
@@ -376,8 +360,7 @@ theorem mem_feasibleSet_iff
         have hcontinuous_room :
             (P.toMixedIntegerLinearProgram.continuousMatrix *ᵥ fun i ↦ i.elim0)
                 (Fin.natAdd m j) = 0 := by
-          simpa [toMixedPoint] using
-            continuousMatrix_mulVec_apply_eq_zero P (toMixedPoint x).2 (Fin.natAdd m j)
+          simp
         have hroom_j : ∑ i : Fin m, P.surgeryTime i j * x i j + 0 ≤ P.timeBound := by
           simpa using hroom j
         simpa [Pi.add_apply, hcontinuous_room, rhs_apply_room, toMixedPoint,
@@ -468,7 +451,8 @@ private theorem mixedPoint_mem_mixedZeroOneFeasibleSet_of_mem_feasibleSet
       _ ≤ ∑ j' : Fin n, scheduleMatrix xy.1 i j' := hentry_le_row
       _ ≤ 1 := hrow_le_one
   rcases hint (scheduleIndex i j) with ⟨z, hz⟩
-  rcases intCast_eq_zero_or_one_of_nonneg_le_one (by simpa [hz] using hentry_nonneg)
+  rcases ReasLib.Optimization.IntegerProgramming.int_eq_zero_or_one_of_cast_mem_unit z
+      (by simpa [hz] using hentry_nonneg)
       (by simpa [hz] using hentry_le_one) with hz0 | hz1
   · left
     simpa [hk, hz0] using hz

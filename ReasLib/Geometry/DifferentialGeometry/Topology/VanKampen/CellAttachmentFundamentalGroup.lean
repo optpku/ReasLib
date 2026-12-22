@@ -109,7 +109,7 @@ theorem fundamentalGroup_outerInclusion_bijective_at_overlap
     rw [DifferentialGeometry.Topology.VanKampen.fundamentalGroupLeftToAmbientEquivOfSimplyConnected_toMonoidHom]
     change FundamentalGroup.mapOfEq
       (DifferentialGeometry.Topology.VanKampen.subsetToAmbient (outer 3 φ))
-      (DifferentialGeometry.Topology.VanKampen.leftBasepoint_toAmbient
+      (DifferentialGeometry.Topology.VanKampen.subsetBasepoint_toAmbient
         (outer 3 φ) q₀ hq₀.1) = _
     apply MonoidHom.ext
     intro g
@@ -117,7 +117,7 @@ theorem fundamentalGroup_outerInclusion_bijective_at_overlap
       (DifferentialGeometry.Topology.VanKampen.fundamentalGroup_mapOfEq_heq_map
         (DifferentialGeometry.Topology.VanKampen.subsetToAmbient (outer 3 φ))
         ⟨q₀, hq₀.1⟩ q₀
-        (DifferentialGeometry.Topology.VanKampen.leftBasepoint_toAmbient
+        (DifferentialGeometry.Topology.VanKampen.subsetBasepoint_toAmbient
           (outer 3 φ) q₀ hq₀.1) g)
   rw [← heq]
   exact e.bijective
@@ -134,9 +134,6 @@ theorem fundamentalGroup_outerInclusion_bijective
     q ⟨q₀, hq₀.1⟩
     (fundamentalGroup_outerInclusion_bijective_at_overlap φ hφ q₀ hq₀)
 
-
-noncomputable def cellBoundaryThreeNorth : CellBoundary 3 :=
-  cellBoundaryThreeHomeomorphSphereTwo.symm sphereTwoNorth
 
 
 noncomputable def shellMidpoint : shellInterval :=

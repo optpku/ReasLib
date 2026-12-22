@@ -42,6 +42,14 @@ theorem roundInner_symm (x : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) x) :
     roundInner (n := n) x v w = roundInner (n := n) x w v := by
   rw [roundInner_apply, roundInner_apply, real_inner_comm]
 
+theorem dIncl_orth (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
+    ⟪(p : E), dIncl (n := n) p v⟫ = 0 := by
+  rw [real_inner_comm]
+  apply Submodule.inner_left_of_mem_orthogonal
+    (Submodule.mem_span_singleton_self (p : E))
+  rw [← range_mvfderiv_subtypeVal (n := n) p]
+  exact ⟨v, rfl⟩
+
 theorem dIncl_ne_zero {x : sphere (0 : E) 1} {v : TangentSpace (𝓡 n) x}
     (hv : v ≠ 0) : dIncl (n := n) x v ≠ 0 := by
   intro h
@@ -75,7 +83,6 @@ private theorem dIncl_apply_section_contMDiff
           (((↑) : sphere (0 : E) 1 → E) x)
           (mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) x (Y x))) :=
   ((contMDiff_coe_sphere (n := n)).contMDiff_tangentMap (le_refl _)).comp hY
-
 
 noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 1) where
   inner x := roundInner (n := n) x

@@ -24,13 +24,6 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [T2Space M] [SigmaCompactSpace M] in
-private theorem rescaledMetric_congr_scale {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (t : ℝ) {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q')
-    (h : Q = Q') : rescaledMetric S t Q hQ = rescaledMetric S t Q' hQ' := by
-  subst h
-  rfl
-
 def StrongNeck.castTime {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D}
     {eps t t' : ℝ} {x : M} (nk : StrongNeck S eps x t) (h : t = t') : StrongNeck S eps x t' :=
   h ▸ nk

@@ -44,7 +44,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem amix_jet_two
+protected theorem Internal.amix_jet_two
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
@@ -61,7 +61,7 @@ private theorem amix_jet_two
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem amix_jet_sum2
+protected theorem Internal.amix_jet_sum2
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W Z : SmoothCcTensor g r s) (A B : ℝ)
     (hW : (∑ j ∈ Finset.range n,
@@ -379,10 +379,10 @@ theorem lieCorrectionZeroMixedConnection_h1_uniform_bound
       Nat.zero_add] using hsquare
   rw [lieCorrectionZeroMixedConnection_eq_expansion (I := I) (M := M) g₀ g₁ gBase]
   have hsum :=
-    amix_jet_sum2 (I := I) (M := M) g₀ 2 2 2 Oa Ob'
+    Internal.amix_jet_sum2 (I := I) (M := M) g₀ 2 2 2 Oa Ob'
       (Ob R A) (Ob R A) hOa hOb'
   have htwo :=
-    amix_jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
+    Internal.amix_jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   have hOa :
       lieCorrectionZeroMixedConnectionHalfExpansion (I := I) (M := M) g₀ g₁ gBase
           lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne = Oa := by

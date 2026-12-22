@@ -13,6 +13,7 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Tensor.ChangeOf
 public import ReasLib.Algebra.Homology.Koszul.PowerTower
 public import ReasLib.RingTheory.Ideal.Principal
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # A change-of-rings derived tensor counterexample
@@ -39,29 +40,27 @@ namespace CategoryTheory.DerivedTensorChangeOfRings.Counterexample
 
 variable (k : Type u) [CommRing k]
 
-/-- The polynomial base ring `k[x, y]` in the change-of-rings counterexample. -/
-@[stacks 08YT "polynomial base ring"]
-abbrev baseRing : Type u := MvPolynomial (Fin 2) k
+add_to_stacks 08YT "polynomial base ring" MvPolynomial
 
 /-- The target ring `A = k[x, y]/(xy)` in the change-of-rings counterexample. -/
 @[stacks 08YT "nodal target ring"]
 noncomputable abbrev targetRing : Type u :=
-  baseRing k ⧸ principalIdeal
-    ((X (0 : Fin 2) : baseRing k) * (X (1 : Fin 2) : baseRing k))
+  (MvPolynomial (Fin 2) k) ⧸ principalIdeal
+    ((X (0 : Fin 2) : (MvPolynomial (Fin 2) k)) * (X (1 : Fin 2) : (MvPolynomial (Fin 2) k)))
 
 /-- The class of the first polynomial variable in `targetRing k`. -/
 @[stacks 08YT "first quotient generator"]
 noncomputable abbrev x : targetRing k :=
   Ideal.Quotient.mk (principalIdeal
-    ((X (0 : Fin 2) : baseRing k) * (X (1 : Fin 2) : baseRing k)))
-    (X (0 : Fin 2) : baseRing k)
+    ((X (0 : Fin 2) : (MvPolynomial (Fin 2) k)) * (X (1 : Fin 2) : (MvPolynomial (Fin 2) k))))
+    (X (0 : Fin 2) : (MvPolynomial (Fin 2) k))
 
 /-- The class of the second polynomial variable in `targetRing k`. -/
 @[stacks 08YT "second quotient generator"]
 noncomputable abbrev y : targetRing k :=
   Ideal.Quotient.mk (principalIdeal
-    ((X (0 : Fin 2) : baseRing k) * (X (1 : Fin 2) : baseRing k)))
-    (X (1 : Fin 2) : baseRing k)
+    ((X (0 : Fin 2) : (MvPolynomial (Fin 2) k)) * (X (1 : Fin 2) : (MvPolynomial (Fin 2) k))))
+    (X (1 : Fin 2) : (MvPolynomial (Fin 2) k))
 
 /-- The degree-zero object associated with `N = A/(x)`. -/
 @[stacks 08YT "quotient derived object"]

@@ -125,11 +125,18 @@ lemma chartPushedRaw_apply_of_notMem (α : M) (u : M → ℝ)
   unfold chartPushedRaw; simp [hy]
 
 omit [IsManifold I ∞ M] in
-lemma chartPushedRaw_eq_zero_off_chartTargetEuclid (α : M) (u : M → ℝ)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw I α u y = 0 :=
-  chartPushedRaw_apply_of_notMem α u hy
+/-- On the chart target, pushing a partition-weighted function agrees with the raw pushforward. -/
+lemma chartPushed_eq_chartPushedRaw_pou_mul_on_target
+    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ)
+    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    chartPushed (I := I) (M := M) ρ α u y =
+      chartPushedRaw (I := I) (M := M) α
+        (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) y := by
+  classical
+  unfold chartPushed
+  rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α
+    (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) hy]
 
 omit [IsManifold I ∞ M] in
 lemma chartPushedRaw_mul (α : M) (u v : M → ℝ) :
@@ -687,7 +694,6 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure
   obtain ⟨C, hC, hb⟩ := eLpNorm_chartPushedRaw_bounds g α hK_compact hK_sub (ne_of_gt (lt_of_lt_of_le zero_lt_one hp_one)) hp_top
   exact ⟨C, hC, (hb hu_meas hu_support (Set.Subset.refl _)).2⟩
 
-@[deprecated_arg hK_ne _hK_ne (since := "2026-12-15")]
 theorem lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw_uniform
     [T2Space M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
@@ -707,7 +713,6 @@ theorem lintegral_riemannianMeasure_le_const_mul_lintegral_chartPushedRaw_unifor
   obtain ⟨C, hC, hb⟩ := lintegral_chartPushedRaw_bounds g α hK_compact hK_sub
   exact ⟨C, hC, fun hu hs hk ↦ fun hp ↦ (hb hu hs hk hp).1⟩
 
-@[deprecated_arg hK_ne _hK_ne (since := "2026-12-15")]
 theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
     [T2Space M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
@@ -727,7 +732,6 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform
   obtain ⟨C, hC, hb⟩ := eLpNorm_chartPushedRaw_bounds g α hK_compact hK_sub (ne_of_gt (lt_of_lt_of_le zero_lt_one hp_one)) hp_top
   exact ⟨C, hC, fun hu hs hk ↦ (hb hu hs hk).1⟩
 
-@[deprecated_arg hK_ne _hK_ne (since := "2026-12-15")]
 theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure_uniform
     [T2Space M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
@@ -748,7 +752,6 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure_unifor
   obtain ⟨C, hC, hb⟩ := lintegral_chartPushedRaw_bounds g α hK_compact hK_sub
   exact ⟨C, hC, fun hu hs hk ↦ fun hp ↦ (hb hu hs hk hp).2⟩
 
-@[deprecated_arg hK_ne _hK_ne (since := "2026-12-15")]
 theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform
     [T2Space M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
@@ -782,8 +785,6 @@ theorem chartPushedRaw_aeEq [T2Space M] [SigmaCompactSpace M]
   rw [chartPushedRaw_apply_of_mem _ _ hmem, chartPushedRaw_apply_of_mem _ _ hmem]
   exact hy
 
-@[deprecated_arg h_meas_u _h_meas_u (since := "2026-12-15"),
-  deprecated_arg h_meas_v _h_meas_v (since := "2026-12-15")]
 theorem chartPushedRaw_aeEq_of_ae_eq_riemannianMeasure
     [T2Space M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)

@@ -42,22 +42,6 @@ theorem revolutionOf_union (X Y : Set (EuclideanSpace ℝ (Fin 3))) :
     · exact ⟨q, Or.inl hq, hrest⟩
     · exact ⟨q, Or.inr hq, hrest⟩
 
-theorem revolutionOf_inter (X Y : Set (EuclideanSpace ℝ (Fin 3))) :
-    revolutionOf X ∩ revolutionOf Y = revolutionOf (X ∩ Y) := by
-  ext p
-  constructor
-  · rintro ⟨⟨q, hqX, hq2, hq0, hq1, hqsq⟩, ⟨q', hq'Y, hq'2, hq'0, hq'1, hq'sq⟩⟩
-    have h0 : q 0 = q' 0 := (sq_eq_sq₀ hq0 hq'0).mp (hqsq.trans hq'sq.symm)
-    have hqq' : q = q' := by
-      refine PiLp.ext fun i => ?_
-      fin_cases i
-      · exact h0
-      · exact hq1.trans hq'1.symm
-      · exact hq2.trans hq'2.symm
-    exact ⟨q, ⟨hqX, hqq' ▸ hq'Y⟩, hq2, hq0, hq1, hqsq⟩
-  · rintro ⟨q, ⟨hqX, hqY⟩, hrest⟩
-    exact ⟨⟨q, hqX, hrest⟩, ⟨q, hqY, hrest⟩⟩
-
 theorem revolutionOf_empty : revolutionOf ∅ = ∅ := by
   ext p
   simp [revolutionOf]
@@ -65,39 +49,6 @@ theorem revolutionOf_empty : revolutionOf ∅ = ∅ := by
 theorem mem_revolutionOf_self {X : Set (EuclideanSpace ℝ (Fin 3))} {q : EuclideanSpace ℝ (Fin 3)}
     (hq : q ∈ X) (h2 : q 2 = 0) (h0 : 0 ≤ q 0) : q ∈ revolutionOf X :=
   ⟨q, hq, h2, h0, rfl, by rw [h2]; ring⟩
-
-theorem isCompact_revolutionOf {X : Set (EuclideanSpace ℝ (Fin 3))} (hX : IsCompact X) :
-    IsCompact (revolutionOf X) := by
-  obtain ⟨R, hR⟩ := hX.isBounded.subset_closedBall 0
-  have hC : IsCompact ({z : EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) | z.1 ∈ X} ∩
-      ({z | z.1 2 = 0} ∩ ({z | 0 ≤ z.1 0} ∩
-        ({z | z.1 1 = z.2 1} ∩ {z | z.1 0 ^ 2 = z.2 0 ^ 2 + z.2 2 ^ 2})))) := by
-    refine (hX.prod (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) R)).of_isClosed_subset
-      ((hX.isClosed.preimage continuous_fst).inter
-        ((isClosed_eq (by fun_prop) continuous_const).inter
-          ((isClosed_le continuous_const (by fun_prop)).inter
-            ((isClosed_eq (by fun_prop) (by fun_prop)).inter
-              (isClosed_eq (by fun_prop) (by fun_prop)))))) ?_
-    rintro ⟨q, p⟩ ⟨hqX, hq2, -, hq1, hqsq⟩
-    have hq2' : q 2 = 0 := hq2
-    have hq1' : q 1 = p 1 := hq1
-    have hqsq' : q 0 ^ 2 = p 0 ^ 2 + p 2 ^ 2 := hqsq
-    have hqR : ‖q‖ ≤ R := mem_closedBall_zero_iff.mp (hR hqX)
-    refine ⟨hqX, mem_closedBall_zero_iff.mpr (le_trans ?_ hqR)⟩
-    refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ?_
-    change ‖p‖ ^ 2 ≤ ‖q‖ ^ 2
-    have h1 := EuclideanSpace.real_norm_sq_eq p
-    have h2 := EuclideanSpace.real_norm_sq_eq q
-    rw [Fin.sum_univ_three] at h1 h2
-    rw [hq2', hq1', hqsq', zero_pow two_ne_zero, add_zero] at h2
-    linarith
-  convert hC.image continuous_snd using 1
-  ext p
-  constructor
-  · rintro ⟨q, hq, h2, h0, h1, hsq⟩
-    exact ⟨(q, p), ⟨hq, h2, h0, h1, hsq⟩, rfl⟩
-  · rintro ⟨⟨q, p'⟩, ⟨hq, h2, h0, h1, hsq⟩, rfl⟩
-    exact ⟨q, hq, h2, h0, h1, hsq⟩
 
 end Revolution
 
@@ -117,15 +68,6 @@ theorem isTopologicalSolidTorus_image_of_isEmbedding {f : X → Y} {S : Set X}
     (hf : IsEmbedding (S.domRestrict f)) (hS : IsTopologicalSolidTorus S) :
     IsTopologicalSolidTorus (f '' S) :=
   ⟨(domRestrictImageHomeomorph hf).symm.trans (Classical.choice hS)⟩
-
-theorem isSpine_image_of_isEmbedding {f : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)}
-    {S J : Set (EuclideanSpace ℝ (Fin 3))} (hf : IsEmbedding (S.domRestrict f))
-    (hJ : IsSpine S J) : IsSpine (f '' S) (f '' J) := by
-  obtain ⟨φ, p, hp, hJ⟩ := hJ
-  refine ⟨φ.trans (domRestrictImageHomeomorph hf), p, hp, ?_⟩
-  rw [hJ]
-  simp only [image_image]
-  rfl
 
 end Transport
 

@@ -46,7 +46,7 @@ variable {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {multiplier₀ : EuclideanSpace ℝ (Fin m)}
 namespace SafeguardedRestart
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 variable {Ξ : Type u} [MeasurableSpace Ξ] {ν : Measure Ξ} [IsProbabilityMeasure ν]
 variable {Ω : Type v} [MeasurableSpace Ω] {ℙ : Measure Ω} [IsProbabilityMeasure ℙ]

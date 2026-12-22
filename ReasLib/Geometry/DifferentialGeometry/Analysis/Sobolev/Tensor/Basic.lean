@@ -7,9 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -190,23 +188,6 @@ theorem tensorChartComp_eqOn_zero_of_wtwokTwoNorm_zero
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma tensorRS_baseSet_eq_chart_source
-    (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E)
-        (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-        (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
 private lemma toSection_eq_zero_of_tensorTrivProj_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M) {x : M}
@@ -216,7 +197,7 @@ private lemma toSection_eq_zero_of_tensorTrivProj_eq_zero
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun y : M => TensorRSSpace r s I y) α with he_def
   have hx_base : x ∈ e.baseSet := by
-    rw [he_def, tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
+    rw [he_def, Tensor0SBundle.tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
     exact hx
   have hproj : e.continuousLinearMapAt ℝ x (S.toSection x) = 0 := by
     rw [← hzero]; rfl
@@ -350,7 +331,7 @@ theorem wtwokTwoNormReal_smul
   rw [ENNReal.toReal_mul, toReal_enorm]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma wtwokTwoNorm_le_succ_aux
+theorem wtwokTwoNorm_le_succ
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ)
     (T : SmoothCcTensor g r s) :
     wtwokTwoNorm (I := I) (M := M) g k T ≤
@@ -366,14 +347,6 @@ private lemma wtwokTwoNorm_le_succ_aux
   exact wkpNorm_mono_order (d := Module.finrank ℝ E) hle
     (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
     (chartTargetEuclid (I := I) (M := M) α)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem wtwokTwoNorm_le_succ
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (k : ℕ)
-    (T : SmoothCcTensor g r s) :
-    wtwokTwoNorm (I := I) (M := M) g k T ≤
-      wtwokTwoNorm (I := I) (M := M) g (k + 1) T :=
-  wtwokTwoNorm_le_succ_aux (I := I) (M := M) g k T
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNormReal_le_succ
@@ -488,13 +461,6 @@ instance instNormedSpaceRealWtwokTwo
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :
     NormedSpace ℝ (WtwokTwo (I := I) (M := M) g r s k) :=
   NormedSpace.ofCore (wtwokTwo_normedSpace_core (I := I) (M := M) g r s k)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem norm_wtwokTwo_eq
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {k : ℕ}
-    (T : WtwokTwo (I := I) (M := M) g r s k) :
-    ‖T‖ = wtwokTwoNormReal (I := I) (M := M) g k (wtwokTwoFun T) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Tensor.norm_wtwokTwo_def T
 
 end Tensor
 end Sobolev

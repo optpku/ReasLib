@@ -57,6 +57,7 @@ structure IsSequenceOn (D : Set E) (f : E → ℝ) (γ ρ : ℝ) (x0 : E) (x s d
   rho_mem : ρ ∈ Set.Ioo (0 : ℝ) 1
   x_zero : x 0 = x0
   iterates_mem : ∀ k : ℕ, x k ∈ D
+  /-- When a descent pair exists, the run continues with the recorded directions and exponent. -/
   continue_of_exists :
     ∀ k : ℕ,
       (∃ s' d' : E, IsDescentPairAt f (x k) s' d') →
@@ -103,17 +104,6 @@ theorem RunOn.iterates_apply {D : Set E} {f : E → ℝ} (A : RunOn D f) (k : �
     A.iterates k = A.x k :=
   rfl
 
-/-- If a descent pair exists at step `k`, the sequence continues with the recorded
-search directions and accepted exponent. -/
-theorem IsSequenceOn.continuesAt
-    {D : Set E} {f : E → ℝ} {γ ρ : ℝ} {x0 : E} {x s d : ℕ → E}
-    {acceptedIndex : ℕ → ℕ}
-    (A : IsSequenceOn D f γ ρ x0 x s d acceptedIndex)
-    (k : ℕ)
-    (hk : ∃ s' d' : E, IsDescentPairAt f (x k) s' d') :
-    ContinuesAt f x s d acceptedIndex γ ρ k :=
-  A.continue_of_exists k hk
-
 /-- If a descent pair exists at step `k`, the recorded exponent at `k` is the
 smallest index satisfying the sufficient-decrease test. -/
 theorem IsSequenceOn.acceptedIndex_isFirst
@@ -123,7 +113,7 @@ theorem IsSequenceOn.acceptedIndex_isFirst
     (k : ℕ)
     (hk : ∃ s' d' : E, IsDescentPairAt f (x k) s' d') :
     IsFirstAcceptedIndex f (x k) (s k) (d k) γ ρ (acceptedIndex k) :=
-  (A.continuesAt k hk).2.1
+  (A.continue_of_exists k hk).2.1
 
 /-- If a descent pair exists at step `k`, the trial at the recorded exponent
 satisfies the sufficient-decrease test. -/
@@ -145,6 +135,6 @@ theorem IsSequenceOn.next_eq
     (k : ℕ)
     (hk : ∃ s' d' : E, IsDescentPairAt f (x k) s' d') :
     x (k + 1) = trialPoint (x k) (s k) (d k) (γ ^ acceptedIndex k) :=
-  (A.continuesAt k hk).2.2
+  (A.continue_of_exists k hk).2.2
 
 end NegativeCurvatureArc

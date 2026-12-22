@@ -58,8 +58,6 @@ open scoped Pointwise
 open scoped Gradient
 open AffineMap
 
-
-
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
@@ -209,8 +207,8 @@ lemma moreau_two_stage_quadratic_eq_completed_square (x v y : E) :
           ‖v - lineMap x y (1 / (((μ + 1 : PosReal) : ℝ)))‖ ^ (2 : ℕ)) := by
   let z : E := lineMap x y (1 / (((μ + 1 : PosReal) : ℝ)))
   -- Expand both quadratic terms around the inner minimizer `z`.
-  have hvy := quadratic_translate_identity y z v
-  have hvx := quadratic_translate_identity x z v
+  have hvy := InnerProductSpace.half_norm_sub_sq_translate y z v
+  have hvx := InnerProductSpace.half_norm_sub_sq_translate x z v
   have hvy' :
       (1 / (2 * (μ : ℝ))) * ‖v - y‖ ^ (2 : ℕ) =
         (1 / (2 * (μ : ℝ))) * ‖z - y‖ ^ (2 : ℕ) +
@@ -726,10 +724,12 @@ lemma lineMap_transport_self (x v : E) :
           rw [hmu1, one_smul]
           module
 
-/-- once the scaled proximal point of `f` at `x` is the singleton `{u}`,
-the proximal set of the Moreau envelope is the singleton at the transported point
-`lineMap x u (1 / (μ + 1))`. -/
-theorem prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong
+/-- If `f` is proper, lower-semicontinuous, and convex and the proximal set of
+the scaled function `(μ + 1) • f` at `x` is the singleton `{u}`, then the proximal
+set of `M[μ, f]` at `x` is the singleton containing
+`lineMap x u (1 / (μ + 1))`, equivalently
+`x + (1 / (μ + 1)) • (u - x)`. -/
+theorem prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton
     (hf_proper : IsProperExtendedRealFunction f) (hf_closed : LowerSemicontinuous f)
     (hf_convex : is_convex_function f) {x u : E}
     (hprox : prox[((μ + 1 : ℝ) : EReal) • f] x = {u}) :
@@ -893,7 +893,7 @@ theorem prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong
 
 -- Proof sketch: apply Theorem 6.3 to the scaled function `((μ + 1 : ℝ) : EReal) • f` to obtain
 -- the unique proximal point `u` at `x`; positive scaling preserves properness, closedness, and
--- convexity, and properness excludes `⊥`. Then apply the singleton bridge theorem below to
+-- convexity, and properness excludes `⊥`. Then apply the singleton formula above to
 -- convert that scaled proximal singleton into the singleton formula for `prox[M[μ, f]] x`.
 /-- For a proper, lower-semicontinuous, convex extended-real-valued function `f` and
 positive parameter `μ`, every point `x` admits a unique proximal point `u` for the
@@ -914,43 +914,14 @@ theorem prox_moreau_envelope_eq_singleton_of_proper_closed_convex
         hscaled_proper hscaled_closed hscaled_convex x with
     ⟨u, hprox⟩
   refine ⟨u, hprox, ?_⟩
-  -- The repaired bridge theorem transports the singleton scaled proximal set to the prox of the
-  -- Moreau envelope by the two-stage minimization identity.
+  -- Transport the scaled proximal point using the two-stage minimization identity.
   exact
-    prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong
+    prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton
       (f := f) (μ := μ) hf_proper hf_closed hf_convex hprox
 
 end
 
 @[expose] public section
-
-section
-
-variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
-variable (f : E → EReal) (μ : PosReal)
-
--- Proof sketch: expand the proximal objective of `M[μ, f]` at `x` as
--- `v ↦ M[μ, f] v + (1 / 2) ‖v - x‖²`, unfold `M[μ, f]` as an infimum over `y`, and complete the
--- square in `v`. The minimizing `v` for fixed `y` is `lineMap x y (1 / (μ + 1))`, while the
--- remaining outer minimization over `y` is exactly the scaled proximal problem. The hypothesis
--- `hf_ne_bot` excludes the `⊥` pathology, and `hprox` supplies the needed attainment.
-/-- If `f` is proper, lower-semicontinuous, and convex and the proximal set of
-the scaled function `(μ + 1) • f` at `x` is the singleton `{u}`, then the proximal
-set of `M[μ, f]` at `x` is the singleton containing
-`lineMap x u (1 / (μ + 1))`, equivalently
-`x + (1 / (μ + 1)) • (u - x)`. -/
-theorem prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton
-    (hf_proper : IsProperExtendedRealFunction f) (hf_closed : LowerSemicontinuous f)
-    (hf_convex : is_convex_function f) {x u : E}
-    (hprox : prox[((μ + 1 : ℝ) : EReal) • f] x = {u}) :
-    prox[M[μ, f]] x = {lineMap x u (1 / (μ + 1) : ℝ)} := by
-  -- Reuse the stronger repaired bridge theorem from the proper/closed/convex section above.
-  exact
-    prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong
-      (f := f) (μ := μ) hf_proper hf_closed hf_convex hprox
-
-
-end
 
 section
 
@@ -969,7 +940,7 @@ lemma scaled_prox_singleton_support_of_proper_convex
     scaled_function_proper_of_pos f μ hf_proper
   have hg_convex : is_convex_function g :=
     scaled_function_convex_of_pos f μ hf_proper hf_convex
-  rcases prox_singleton_implies_effective_domain_and_inner_support
+  rcases proximal_singleton_support
       g hg_proper hg_convex x u hprox with
     ⟨hu_eff_g, hsupport_g⟩
   have hu_eff : u ∈ effective_domain f :=
@@ -1047,7 +1018,7 @@ lemma quadratic_penalty_expand_at_fixed_point (x y u : E) :
       (1 / (2 : ℝ)) * ‖y - u‖ ^ (2 : ℕ) =
         (1 / (2 : ℝ)) * ‖x - u‖ ^ (2 : ℕ) + inner ℝ (x - u) (y - x) +
           (1 / (2 : ℝ)) * ‖y - x‖ ^ (2 : ℕ) :=
-    quadratic_translate_identity u x y
+    InnerProductSpace.half_norm_sub_sq_translate u x y
   have hscaled := congrArg (fun t : ℝ => (1 / μ : ℝ) * t) hbase
   simpa [inner_smul_left, mul_add, mul_assoc, mul_left_comm, mul_comm, div_eq_mul_inv] using
     hscaled

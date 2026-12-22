@@ -17,10 +17,10 @@ open scoped Topology ContDiff BoundedContinuousFunction
 
 private theorem exists_data_of_representatives {T : ℝ}
     (w₀ : Plane → ℝ) (h : ℝ × Plane → ℝ) (b : Fin 3 → ℝ × Plane → ℝ)
-    (hJ : ∀ k, ∃ J : Jet k, ∀ x, BoundedSpatialJets.function Plane ℝ k J x = w₀ x)
-    (hg : ∀ k, ∃ g : C(Icc (0 : ℝ) T, Jet k),
+    (hJ : ∀ k, ∃ J : PlaneJet k, ∀ x, BoundedSpatialJets.function Plane ℝ k J x = w₀ x)
+    (hg : ∀ k, ∃ g : C(Icc (0 : ℝ) T, PlaneJet k),
       ∀ t x, BoundedSpatialJets.function Plane ℝ k (g t) x = h (t.val,x))
-    (hc : ∀ k i, ∃ c : C(Icc (0 : ℝ) T, Jet k),
+    (hc : ∀ k i, ∃ c : C(Icc (0 : ℝ) T, PlaneJet k),
       ∀ t x, BoundedSpatialJets.function Plane ℝ k (c t) x = b i (t.val,x)) :
     ∃ D : CompatibleData T,
       (∀ k x, BoundedSpatialJets.function Plane ℝ k (D.initial k) x = w₀ x) ∧
@@ -29,7 +29,7 @@ private theorem exists_data_of_representatives {T : ℝ}
   choose J hJ using hJ
   choose g hg using hg
   choose c hc using hc
-  let u (k : ℕ) : WeaklySingular.Path (Jet k) T := (WeaklySingular.pathEquiv (Jet k) T).symm (g k)
+  let u (k : ℕ) : WeaklySingular.Path (PlaneJet k) T := (WeaklySingular.pathEquiv (PlaneJet k) T).symm (g k)
   have hu : ∀ k t x, BoundedSpatialJets.function Plane ℝ k (u k t) x = h (t.val,x) := hg
   refine ⟨CompatibleData.ofRepresentatives w₀ (fun t x => h (t.val,x))
     (fun i t x => b i (t.val,x)) J u c hJ hu hc, hJ, hu, hc⟩

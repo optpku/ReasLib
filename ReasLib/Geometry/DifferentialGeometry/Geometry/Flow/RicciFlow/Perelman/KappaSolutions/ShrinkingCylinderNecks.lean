@@ -79,7 +79,7 @@ private def strongNeckOfNormalizedCylinder
   · intro b s hs y hy v
     simp
   · intro s hs y hy v
-    have hnn := inner_self_nonneg (C.metric s) y v
+    have hnn := metric_inner_self_nonneg (C.metric s) y v
     simp only [metricTensorField_apply]
     constructor <;> nlinarith
   · intro a b hab s hs y hy
@@ -245,7 +245,7 @@ private def spatialNeckOfNormalizedCylinderProjection
   · intro b s hs y hy v
     simp
   · intro s hs y hy v
-    have hnn := inner_self_nonneg (cylinderReferenceMetric 0) y v
+    have hnn := metric_inner_self_nonneg (cylinderReferenceMetric 0) y v
     simp only [metricTensorField_apply, cylinderReference]
     constructor <;> nlinarith
   · intro a b hab s hs y hy

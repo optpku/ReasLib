@@ -67,17 +67,9 @@ theorem inv.isEquivalence
     unitIso := (Bicategory.InducedBicategory.forget.map₂Iso e.counit).symm
     counitIso := (Bicategory.InducedBicategory.forget.map₂Iso e.unit).symm }⟩⟩
 
-/-- Typeclass bridge from a full-subbicategory equivalence to its forward underlying based
-functor. -/
-instance homIsEquivalence
-    (e : X ≌ Y) :
-    BasedFunctor.IsEquivalence e.hom.hom := hom.isEquivalence e
+attribute [instance] CategoryTheory.ObjectProperty.FullSubbicategory.hom.isEquivalence
 
-/-- Typeclass bridge from a full-subbicategory equivalence to its inverse underlying based
-functor. -/
-instance invIsEquivalence
-    (e : X ≌ Y) :
-    BasedFunctor.IsEquivalence e.inv.hom := inv.isEquivalence e
+attribute [instance] CategoryTheory.ObjectProperty.FullSubbicategory.inv.isEquivalence
 
 end ObjectProperty.FullSubbicategory
 

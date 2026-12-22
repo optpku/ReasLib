@@ -24,7 +24,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem mdifferentiableAt_metric_inner
+protected theorem Internal.mdifferentiableAt_metric_inner
     (g : SmoothRiemannianMetric I M)
     {X Y : (p : M) -> TangentSpace I p} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
@@ -65,7 +65,6 @@ private theorem contMDiff_scaleMetric_inner_section
       (V := fun y : M =>
         TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)
       (a := c))
-
 
 def scaleMetric (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) : SmoothRiemannianMetric I M where
@@ -114,7 +113,6 @@ def scaleMetric (c : Real) (hc : 0 < c)
       c * g.inner x v w := by
   rfl
 
-
 theorem scaleMetric_inner_inv_sqrt_smul
     (c : ℝ) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
@@ -126,14 +124,12 @@ theorem scaleMetric_inner_inv_sqrt_smul
   field_simp
   rw [hsq]
 
-
 theorem scaleMetric_one
     (g : SmoothRiemannianMetric I M) :
     (scaleMetric (I := I) (1 : Real) zero_lt_one g).inner = g.inner := by
   funext x
   ext v w
   simp [scaleMetric_inner]
-
 
 theorem scaleMetric_mul
     (a b : Real) (ha : 0 < a) (hb : 0 < b)
@@ -165,7 +161,7 @@ theorem mc_scaleMetric
   intro Y Z x hY hZ _ v
   let f : M -> Real := fun y : M => g.inner y (Y y) (Z y)
   have hf : MDiffAt f x :=
-    mdifferentiableAt_metric_inner (I := I) g hY hZ
+    Internal.mdifferentiableAt_metric_inner (I := I) g hY hZ
   have hderivMap : mvfderiv (I := I) (c • f) x = c • mvfderiv (I := I) f x := by
     change mvfderiv (I := I) (fun y : M => c * f y) x = c • mvfderiv (I := I) f x
     exact mvfderiv_const_mul I c hf

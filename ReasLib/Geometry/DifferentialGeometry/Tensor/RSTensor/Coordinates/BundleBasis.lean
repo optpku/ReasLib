@@ -111,7 +111,7 @@ theorem contMDiffAt_tensorRSModel_of_apply_basis_eval_basis
   have hcoords :
       ContMDiffAt I 𝓘(𝕜, ((Fin r → Fin d) × (Fin s → Fin d) → 𝕜)) n
         (fun p : M => B.equivFunL (G p)) x₀ := by
-    rw [contMDiffAt_pi_space]
+    rw [contMDiffAt_pi_module_iff]
     intro idx
     rcases idx with ⟨ρ, σ⟩
     simpa [B, tensorRSModel_basis_repr] using hcoord ρ σ

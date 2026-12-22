@@ -195,22 +195,6 @@ local instance covHomV₁VectorBundle :
   Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
     E (TangentSpace I) F₁ V₁
 
-local instance covHomV₂Topology :
-    TopologicalSpace
-      (TotalSpace (E →L[ℝ] F₂) (fun x : M => TangentSpace I x →L[ℝ] V₂ x)) :=
-  Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace (RingHom.id ℝ)
-    E (TangentSpace I) F₂ V₂
-
-local instance covHomV₂FiberBundle :
-    FiberBundle (E →L[ℝ] F₂) (fun x : M => TangentSpace I x →L[ℝ] V₂ x) :=
-  Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
-    E (TangentSpace I) F₂ V₂
-
-local instance covHomV₂VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] F₂) (fun x : M => TangentSpace I x →L[ℝ] V₂ x) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) F₂ V₂
-
 omit [FiniteDimensional ℝ F₁] in
 theorem ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
     (φ : ∀ x, V₁ x ≃ₗ[ℝ] V₂ x)

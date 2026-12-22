@@ -7,7 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.Probability.Process.PartitionSum
+public import ReasLib.Probability.Process.PathwiseIntegral
 public import ReasLib.Probability.Process.PathVariation
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -37,54 +37,10 @@ covariation by polarization.
 @[expose] public section
 
 open Filter
+open ProbabilityTheory.PathwiseIto (HasPathwiseItoIntegralAlong pathwiseItoIntegralAlong leftPartitionSum)
 open scoped Topology
 
 noncomputable section
-
-/-- The left-point partition sum `∑ H_t (X_{t'} - X_t)` on `[0, T]` along the `n`-th row of an
-admissible partition sequence `P`. -/
-def partitionPathwiseItoApproximationUpTo
-    (H : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
-    [IsAdmissiblePartitionSequence P]
-    (T : NNReal) (n : ℕ) : ℝ :=
-  _root_.ProbabilityTheory.PathwiseIto.leftPartitionSum H X P T n
-
-/-- `HasPathwiseItoIntegralAlong H X P I` means that the left-point partition sums of `H` against
-`X` along the admissible partition sequence `P` converge pointwise to the chosen realization `I`.
--/
-def HasPathwiseItoIntegralAlong
-    (H : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
-    [IsAdmissiblePartitionSequence P] (I : NNReal → ℝ) : Prop :=
-  ∀ T : NNReal,
-    Tendsto (partitionPathwiseItoApproximationUpTo H X P T) atTop (nhds (I T))
-
-/-- A pathwise Itô integral realization yields the defining convergence statement at each fixed
-time horizon. -/
-theorem HasPathwiseItoIntegralAlong.tendsto
-    {H : NNReal → ℝ} {X : ContinuousMap NNReal ℝ} {P : ℕ → ℕ → NNReal}
-    [IsAdmissiblePartitionSequence P] {I : NNReal → ℝ}
-    (hI : HasPathwiseItoIntegralAlong H X P I) (T : NNReal) :
-    Tendsto (partitionPathwiseItoApproximationUpTo H X P T) atTop (nhds (I T)) :=
-  hI T
-
-/-- The totalized pathwise Itô integral of `H` against `X` along the admissible partition
-sequence `P` is the pointwise `limUnder` of the left-point partition sums. -/
-noncomputable def pathwiseItoIntegralAlong
-    (H : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
-    [IsAdmissiblePartitionSequence P] :
-    NNReal → ℝ :=
-  fun T ↦ limUnder atTop (partitionPathwiseItoApproximationUpTo H X P T)
-
-/-- If the left-point partition sums converge pointwise to `I`, the totalized pathwise Itô
-integral agrees with `I` as a function of the horizon. -/
-theorem HasPathwiseItoIntegralAlong.eq_pathwiseItoIntegralAlong
-    {H : NNReal → ℝ} {X : ContinuousMap NNReal ℝ} {P : ℕ → ℕ → NNReal}
-    [IsAdmissiblePartitionSequence P]
-    {I : NNReal → ℝ}
-    (hI : HasPathwiseItoIntegralAlong H X P I) :
-    pathwiseItoIntegralAlong H X P = I := by
-  ext T
-  simpa [pathwiseItoIntegralAlong] using (hI T).limUnder_eq
 
 /-- If the left-point partition sums converge to `L` at horizon `T`, the totalized pathwise Itô
 integral at `T` equals `L`. -/
@@ -92,7 +48,7 @@ theorem pathwiseItoIntegralAlong_eq_of_tendsto
     {H : NNReal → ℝ} {X : ContinuousMap NNReal ℝ} {P : ℕ → ℕ → NNReal}
     [IsAdmissiblePartitionSequence P]
     {L : ℝ} (T : NNReal)
-    (hlim : Tendsto (partitionPathwiseItoApproximationUpTo H X P T) atTop (nhds L)) :
+    (hlim : Tendsto (leftPartitionSum H X P T) atTop (nhds L)) :
     pathwiseItoIntegralAlong H X P T = L := by
   rw [pathwiseItoIntegralAlong, hlim.limUnder_eq]
 
@@ -154,9 +110,9 @@ theorem pathwiseItoFormula_of_mem_𝒞_qvAlong
 product increment minus the left-point sum for `X dY` and the mixed increment sum. -/
 private lemma dyadicProductRowDecomposition
     (X Y : ContinuousMap NNReal ℝ) (T : NNReal) (n : ℕ) :
-    partitionPathwiseItoApproximationUpTo Y X TimePartition.dyadicPartitionSequence T n =
+    leftPartitionSum Y X TimePartition.dyadicPartitionSequence T n =
       X T * Y T - X 0 * Y 0 -
-        partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n -
+        leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n -
         partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n := by
   let point : ℕ → NNReal := fun k ↦ min (TimePartition.dyadicPartitionSequence n k) T
   let m := partitionBoundIndex TimePartition.dyadicPartitionSequence n T
@@ -182,8 +138,8 @@ private lemma dyadicProductRowDecomposition
     exact Finset.eq_sum_range_sub (fun k ↦ X (point k) * Y (point k)) m
   have hprod :
       X T * Y T - X 0 * Y 0 =
-        partitionPathwiseItoApproximationUpTo Y X TimePartition.dyadicPartitionSequence T n +
-          partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
+        leftPartitionSum Y X TimePartition.dyadicPartitionSequence T n +
+          leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n +
           partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n := by
     calc
       X T * Y T - X 0 * Y 0
@@ -217,11 +173,11 @@ private lemma dyadicProductRowDecomposition
                 _
               ring
       _ =
-          partitionPathwiseItoApproximationUpTo Y X TimePartition.dyadicPartitionSequence T n +
-            partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
+          leftPartitionSum Y X TimePartition.dyadicPartitionSequence T n +
+            leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n +
             partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n := by
               -- Proof comment: regroup the three finite sums back into the owner declarations.
-              simp [partitionPathwiseItoApproximationUpTo, ProbabilityTheory.PathwiseIto.leftPartitionSum,
+              simp [leftPartitionSum,
                 partitionQuadraticCovariationSum, m,
                 Finset.sum_add_distrib, add_assoc]
   linarith only [hprod]
@@ -249,7 +205,7 @@ private lemma hasPathwiseItoIntegralAlong_swap_of_quadraticCovariation
   have hsum :
       Tendsto
         (fun n ↦
-          partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
+          leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n +
             partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n)
         atTop
         (nhds
@@ -260,7 +216,7 @@ private lemma hasPathwiseItoIntegralAlong_swap_of_quadraticCovariation
       Tendsto
         (fun n ↦
           X T * Y T - X 0 * Y 0 -
-            (partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
+            (leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n +
               partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n))
         atTop
         (nhds
@@ -270,10 +226,10 @@ private lemma hasPathwiseItoIntegralAlong_swap_of_quadraticCovariation
     -- endpoint product term.
     exact tendsto_const_nhds.sub hsum
   -- Proof comment: rewrite the left-hand side through the finite-row product decomposition.
-  have hrow : partitionPathwiseItoApproximationUpTo Y X TimePartition.dyadicPartitionSequence T =
+  have hrow : leftPartitionSum Y X TimePartition.dyadicPartitionSequence T =
       fun n ↦
         X T * Y T - X 0 * Y 0 -
-          (partitionPathwiseItoApproximationUpTo X Y TimePartition.dyadicPartitionSequence T n +
+          (leftPartitionSum X Y TimePartition.dyadicPartitionSequence T n +
             partitionQuadraticCovariationSum TimePartition.dyadicPartitionSequence X Y T n) := by
     funext n
     simpa only [sub_sub, add_assoc] using dyadicProductRowDecomposition X Y T n

@@ -35,7 +35,7 @@ variable {n : ℕ}
 
 /-- The knapsack-cover excess is the real difference `λ = ∑_{j ∈ C} a_j - b`, given by
 the single-node flow-cover excess after casting the natural weights and capacity to reals. -/
-@[expose] abbrev knapsack_cover_excess
+abbrev knapsack_cover_excess
     (a : Fin n → ℕ) (b : ℕ) (C : Finset (Fin n)) : ℝ :=
   flow_cover_excess (fun i ↦ (a i : ℝ)) (b : ℝ) C
 

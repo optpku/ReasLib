@@ -143,12 +143,6 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHor
 
 universe u
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.pi_div_two_le_arccos_of_nonpos {z : ℝ} (hz : z ≤ 0) :
-    Real.pi / 2 ≤ Real.arccos z := by
-  refine le_of_not_gt fun hlt => ?_
-  have hpos := Real.arccos_lt_pi_div_two.mp hlt
-  linarith
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.exists_strongNeck_threshold_of_localNeckChain
     {delta : ℝ} (hdelta : 0 < delta) (hdelta1 : delta < 1 / 11)
     {kappa : ℝ} (hkappa : 0 < kappa) {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ}
@@ -182,7 +176,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   · obtain ⟨arms, ell, hell, hlen, hang⟩ :=
       (nk m).exists_axial_minimizingArms hcomplete hD hsmall
     refine hthr P a s G (c m) t hts hQ hwin hpinch hnc arms ell hell hlen
-      ((pi_div_two_le_arccos_of_nonpos ?_).trans hang)
+      ((DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.pi_div_two_le_arccos_of_nonpos ?_).trans hang)
     apply div_nonpos_of_nonpos_of_nonneg <;> norm_num
   · have hLD : 3 * (100 : ℝ) ≤ D := by
       rw [inv_inv] at hlarge
@@ -196,7 +190,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
       exists_minimizingArms_of_localNeckChain hcomplete (by norm_num : (0 : ℝ) < 100)
         (by norm_num : (100 : ℝ) < ((3000 : ℝ)⁻¹)⁻¹) hLD c nk hstep hscalar hsep hlong
     refine hthr P a s G (c m) t hts hQ hwin hpinch hnc arms ell hell hlen
-      ((pi_div_two_le_arccos_of_nonpos ?_).trans hang)
+      ((DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.pi_div_two_le_arccos_of_nonpos ?_).trans hang)
     have hpos : 0 < Real.sqrt (1 - (3000 : ℝ)⁻¹) * 100 := by positivity
     have hle : 14 / (Real.sqrt (1 - (3000 : ℝ)⁻¹) * 100) ≤ 2 / 9 := by
       rw [div_le_div_iff₀ hpos (by norm_num)]

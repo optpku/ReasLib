@@ -34,10 +34,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance scalarZeroTopology : TopologicalSpace F.M := F.topology
-local instance scalarZeroCharted : ChartedSpace H F.M := F.charted
-local instance scalarZeroSmooth : IsManifold I ∞ F.M := F.smooth
-local instance scalarZeroT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 theorem scalar_slice_zero_of_nonnegative_slab
     (hconnected : ConnectedSpace F.M) {a b t : ℝ}

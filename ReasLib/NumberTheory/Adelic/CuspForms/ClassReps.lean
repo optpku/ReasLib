@@ -71,7 +71,7 @@ noncomputable abbrev embValRing := (valuation.comap ιₚ).valuationSubring
 gd for every g. -/
 noncomputable def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) d := S.restrictScalars
   embValRing ⊓ by use! .ofPred (GaugeLe d 1), ?_, ?_, fun a ↦ (weylGauge_smul .. |>.trans_le <|
-  mul_le_one₀ a.2 ?_ <| · ·) <;> simp_all [GaugeLe, weylGauge, (norm_add_le_max ..).trans]
+  (mul_le_of_le_one_left ?_ a.2).trans <| · ·) <;> simp_all [GaugeLe, weylGauge, (norm_add_le_max ..).trans]
 
 lemma Kf_le_localLevel {S} : Kf E n ≤ localLevel n S := fun _ h w _ ↦ mem_Kf_iff.1 h w
 

@@ -68,13 +68,13 @@ theorem existsIrreducibleSeparableExpandOfDerivativeEqZero
   have hchar_ne_zero : ringChar F ≠ 0 := by
     intro hchar
     -- Local instance justification (proof-local temporary data): identify the zero characteristic case in order to apply the derivative criterion.
-    letI : CharZero F := (CharP.ringChar_zero_iff_CharZero F).1 hchar
+    let : CharZero F := (CharP.ringChar_zero_iff_CharZero F).1 hchar
     exact (separable_iff_derivative_ne_zero hP).1 hP.separable hderiv
   have hchar : 0 < ringChar F := Nat.pos_of_ne_zero hchar_ne_zero
   -- Local instance justification (proof-local temporary data): expose the nonzero characteristic as an instance for the separable-contraction construction.
-  letI : NeZero (ringChar F) := ⟨hchar_ne_zero⟩
+  let : NeZero (ringChar F) := ⟨hchar_ne_zero⟩
   -- Local instance justification (proof-local temporary data): the characteristic of a field is prime once it is positive, as required by the contraction API.
-  letI : Fact (ringChar F).Prime := CharP.char_is_prime_of_pos F (ringChar F)
+  let : Fact (ringChar F).Prime := CharP.char_is_prime_of_pos F (ringChar F)
   have hcontraction := hP.hasSeparableContraction (ringChar F)
   obtain ⟨hQsep, n, hQP⟩ := hcontraction.isSeparableContraction
   have hQirr : Irreducible hcontraction.contraction :=

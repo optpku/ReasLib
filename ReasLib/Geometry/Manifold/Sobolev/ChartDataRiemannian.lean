@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Riemannian.ChartLocalLipschitz
 import ReasLib.Geometry.Manifold.Riemannian.ChartLocalLipschitzForward
 import ReasLib.Geometry.Manifold.Sobolev.ChartData
@@ -56,11 +57,8 @@ variable
   [Bundle.RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-local instance instMeasurableSpaceM_SobolevChartDataRiemannian : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevChartDataRiemannian : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevChartDataRiemannian : MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevChartDataRiemannian : BorelSpace E := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 /-- A `FiniteChartData` together with explicit Lipschitz neighborhoods (in
 chart coordinates) for the inverse extended chart, and a partition-of-unity
@@ -159,10 +157,10 @@ theorem exists_riemannianFiniteChartData :
     Nonempty (RiemannianFiniteChartData (H := H) (M := M) I) := by
   classical
   -- Build the emetric structure induced by the Riemannian metric, so `riemannianEDist` is the `edist`.
-  haveI : T3Space M := by infer_instance
-  letI : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
-  letI : BorelSpace M := ⟨rfl⟩
-  haveI : IsRiemannianManifold I M := by infer_instance
+  have : T3Space M := by infer_instance
+  let : EMetricSpace M := EMetricSpace.ofRiemannianMetric I M
+  let : BorelSpace M := ⟨rfl⟩
+  have : IsRiemannianManifold I M := by infer_instance
   -- Choose a Lipschitz neighborhood for each point (for the chart inverse in chart coordinates).
   have hLipData :
       ∀ x : M, ∃ (C : ℝ≥0), 0 < C ∧ ∃ (r : ℝ), 0 < r ∧
@@ -212,7 +210,7 @@ theorem exists_riemannianFiniteChartData :
     have : x ∈ ⋃ y ∈ (t : Finset M), U y := ht hx
     rcases mem_iUnion₂.1 this with ⟨y, hy, hxy⟩
     exact mem_iUnion_of_mem ⟨y, hy⟩ hxy
-  haveI : SigmaCompactSpace M := by infer_instance
+  have : SigmaCompactSpace M := by infer_instance
   have hU'_open : ∀ i : ι', IsOpen (U (i : M)) := fun i => hU_open (i : M)
   rcases SmoothPartitionOfUnity.exists_isSubordinate (ι := ι') (I := I) (M := M)
       (s := (univ : Set M)) isClosed_univ (fun i => U (i : M)) hU'_open hU' with

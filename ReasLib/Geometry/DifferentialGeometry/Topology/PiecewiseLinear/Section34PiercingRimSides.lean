@@ -77,8 +77,8 @@ theorem section34_opposite_second_rim_sides_of_essential_circle
     (section34_piercing_circle_disk_or_separating_ends hprep hpack e hi).resolve_left hess
   have hann := (section34_piercing_annuli hprep hpack e).2
   have hRdis := section34_second_rims_disjoint_first_boundary hprep hpack e
-  obtain ⟨a, ha⟩ := hann.ends_nonempty.1
-  obtain ⟨b, hb⟩ := hann.ends_nonempty.2
+  obtain ⟨a, ha⟩ := hann.boundaries_nonempty.1
+  obtain ⟨b, hb⟩ := hann.boundaries_nonempty.2
   have haT : a ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1 :=
     ⟨hann.first_subset ha, disjoint_left.mp hRdis (Or.inl ha)⟩
   have hbT : b ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' CpBd (ends e).1 :=

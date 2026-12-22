@@ -78,7 +78,7 @@ private theorem map_pow_tilt_eq_of_mixed_moments
     rw [hν0def, withDensity_apply _ MeasurableSet.univ, Measure.restrict_univ]
     rw [← MeasureTheory.ofReal_integral_eq_lintegral_ofReal hXpow_integrable
       (ae_of_all _ hXpow_nonneg)]
-    simp [moment, hXpow_nonneg]
+    simp [moment]
   have hMoment_ofReal_ne : ENNReal.ofReal (moment X m P) ≠ 0 := by
     intro h0
     apply hm

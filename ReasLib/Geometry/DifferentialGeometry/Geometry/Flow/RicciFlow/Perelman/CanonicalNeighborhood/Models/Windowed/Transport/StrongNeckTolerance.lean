@@ -80,11 +80,11 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
     hdrest'''.trans (min_le_left _ _)
   have hdq : delta ≤ W.model.S.scalar 0 y / 4 :=
     hdrest'''.trans (min_le_right _ _)
-  have hrad : radius ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdradius
-    rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hradius.le), inv_inv] at hh
+  have hrad : radius ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdradius
+    rwa [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hradius.le), inv_inv] at hh
   have hUball : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta) :=
+      W.model.basepoint (Real.invSqrt delta) :=
     hUR.trans (riemannianClosedBallOf_mono _ _ (by
       dsimp only [radius] at hrad
       linarith))

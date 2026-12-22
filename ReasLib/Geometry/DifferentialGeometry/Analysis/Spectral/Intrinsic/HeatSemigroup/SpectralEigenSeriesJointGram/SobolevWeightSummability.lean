@@ -16,6 +16,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.W
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section

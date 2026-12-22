@@ -76,10 +76,10 @@ theorem exists_asymptotic_ray
     linarith
   let u : Nat → TangentSpace I x := fun n ↦ (L n)⁻¹ • v n
   have hv_sq (n : Nat) : g.inner x (v n) (v n) = (L n) ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x (v n)), hv_len n]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x (v n)), hv_len n]
   have hu (n : Nat) : g.inner x (u n) (u n) = 1 := by
     change g.inner x ((L n)⁻¹ • v n) ((L n)⁻¹ • v n) = 1
-    rw [gInner_smul_self (I := I) g x (L n)⁻¹ (v n), hv_sq n]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (L n)⁻¹ (v n), hv_sq n]
     rw [← mul_pow, inv_mul_cancel₀ (hL_pos n).ne', one_pow]
   have hscale (n : Nat) : L n • u n = v n := by
     change L n • ((L n)⁻¹ • v n) = v n

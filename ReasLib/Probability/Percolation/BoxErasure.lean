@@ -95,7 +95,7 @@ lemma exists_boundaryShell_of_connected_outside_box
     intro hIn
     have hInFin : tail.snd ∈ sBox := (boxVertices_finite d L).mem_toFinset.mpr hIn
     have hInTake : tail.snd ∈ rTake.support := by
-      simpa [tail, SimpleGraph.Walk.support_reverse] using tail.getVert_mem_support 1
+      simp [tail]
     exact htailSnd_ne (hzfirst (tail.snd) hInFin hInTake)
   have htailAdjLattice : (latticeGraph d).Adj z tail.snd := by
     change (SimpleGraph.fromEdgeSet (cfg ∩ (latticeGraph d).edgeSet)).Adj z tail.snd at htailAdj

@@ -137,7 +137,7 @@ theorem exists_eventually_scalar_bounds_and_bounded_radius_of_compact_positive_l
   have href : ∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric F i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric F i
   obtain ⟨r, hr, hcapture⟩ := F.exists_eventually_image_compact_subset_ball
     C href hcomplete (K := univ) isCompact_univ
   refine ⟨r, c, B, hr, hc, hB, ?_⟩

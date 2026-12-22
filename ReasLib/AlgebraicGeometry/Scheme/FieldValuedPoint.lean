@@ -522,12 +522,12 @@ theorem Equivalent.symm {p q : FieldValuedPoint X} :
 /-- Two factorizations through one field-valued point admit a common field extension. -/
 theorem nonempty_commonExtension_of_homs {p q r : FieldValuedPoint X}
     (f : p ⟶ r) (g : q ⟶ r) : Nonempty (CommonExtension p q) := by
-  letI : Algebra r.K p.K := (fieldHom f).hom.toAlgebra
-  letI : Algebra r.K q.K := (fieldHom g).hom.toAlgebra
+  let : Algebra r.K p.K := (fieldHom f).hom.toAlgebra
+  let : Algebra r.K q.K := (fieldHom g).hom.toAlgebra
   obtain ⟨M, hM, hAlgebra, i, j, _, _⟩ :=
     FieldExtension.existsCommonOverfield (k := r.K) (E := p.K) (F := q.K)
-  letI := hM
-  letI := hAlgebra
+  let := hM
+  let := hAlgebra
   have hfield : fieldHom f ≫ CommRingCat.ofHom i.toRingHom =
       fieldHom g ≫ CommRingCat.ofHom j.toRingHom := by
     apply CommRingCat.hom_ext
@@ -905,7 +905,7 @@ theorem IsSmallest.isTerminalRepresentative {q : FieldValuedPoint X}
     apply Spec.homEquiv.injective
     change fieldHom (q.factorToResiduePoint ≫ a) = fieldHom (𝟙 q)
     rw [fieldHom.comp, fieldHom.id]
-    letI : Mono (fieldHom a) :=
+    let : Mono (fieldHom a) :=
       ConcreteCategory.mono_of_injective _ (RingHom.injective (fieldHom a).hom)
     apply (cancel_mono (fieldHom a)).1
     have h := congrArg fieldHom hab

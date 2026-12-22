@@ -19,8 +19,8 @@ open ShearFlows Set Filter
 open scoped Topology ContDiff
 
 def rectangleCutoff (R : RationalBox 2) (δ : ℚ) (x : Plane) : ℝ :=
-  letI := ShearFlows.neZeroTwo
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.neZeroTwo
+  letI := Numerals.twoAtLeastTwo
   Real.smoothWindow (R.lower 0 - 2 * δ) (R.lower 0 - δ)
       (R.upper 0 + δ) (R.upper 0 + 2 * δ) (x 0) *
     Real.smoothWindow (R.lower 1 - 2 * δ) (R.lower 1 - δ)

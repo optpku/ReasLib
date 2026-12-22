@@ -49,7 +49,8 @@ def representation (U : OpenInvariantSubmodule Λ G M) : G →* Module.End Λ (q
     apply U.submodule.linearMap_qext
     ext x
     change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ 1).asHom x) = U.submodule.mkQ x
-    rw [map_one] <;> rfl
+    rw [map_one]
+    rfl
   map_mul' := by
     intro g h
     apply U.submodule.linearMap_qext
@@ -57,7 +58,8 @@ def representation (U : OpenInvariantSubmodule Λ G M) : G →* Module.End Λ (q
     change U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ (g * h)).asHom x) =
       U.submodule.mkQ (CompactModule.linear Λ (M.obj.ρ g).asHom
         (CompactModule.linear Λ (M.obj.ρ h).asHom x))
-    rw [map_mul] <;> rfl
+    rw [map_mul]
+    rfl
 
 /-- The WHOLE kernel is open here because this coefficient quotient is finite.
 No such assertion is made for an arbitrary infinite discrete module. -/
@@ -69,7 +71,7 @@ def normalKernel (U : OpenInvariantSubmodule Λ G M) : OpenNormalSubgroup G wher
           one_mem' := (representation U).ker.one_mem
           inv_mem' := (representation U).ker.inv_mem }
       isOpen' := by
-        letI : Finite (quotient U) :=
+        let : Finite (quotient U) :=
           AddSubgroup.quotient_finite_of_isOpen U.submodule.toAddSubgroup U.isOpen
         have hfix (x : quotient U) : IsOpen {g : G | representation U g x = x} := by
           obtain ⟨m, rfl⟩ := U.submodule.mkQ_surjective x

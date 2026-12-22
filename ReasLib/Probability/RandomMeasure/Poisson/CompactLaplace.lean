@@ -168,6 +168,7 @@ private noncomputable def oneSubExpNegTestFunction
     CompactlySupportedContinuousMap F NNReal :=
   (f.toReal.compLeft oneSubExpNegContinuousMap).nnrealPart
 
+omit [MeasurableSpace F] in
 /-- Evaluation of the compactly supported exponent test gives the nonnegative part of
 `1 - exp (-f y)`. -/
 @[simp] private theorem oneSubExpNegTestFunction_apply
@@ -182,6 +183,7 @@ private noncomputable def oneSubExpNegTestFunction
     (g := oneSubExpNegContinuousMap) (by simp [oneSubExpNegContinuousMap]) f.toReal]
   simp [oneSubExpNegContinuousMap]
 
+omit [MeasurableSpace F] in
 /-- As a real number the exponent test has value `1 - exp (-f y)`. -/
 @[simp] private theorem oneSubExpNegTestFunction_coe_apply
     [TopologicalSpace F]
@@ -323,7 +325,7 @@ theorem law_eq_poisson_of_compactLaplace
     P.map Xkappa =
       poissonPointProcessLaw ν P' Y hY := by
   rcases isEmpty_or_nonempty F with hF | hF
-  · letI : IsEmpty F := hF
+  · let : IsEmpty F := hF
     have hXzero :
         (fun ω ↦ Xkappa ω) =ᵐ[(P : Measure Omega)] fun _ ↦ (0 : Measure F) :=
       Filter.Eventually.of_forall fun ω ↦ Measure.eq_zero_of_isEmpty (Xkappa ω)
@@ -334,8 +336,6 @@ theorem law_eq_poisson_of_compactLaplace
     -- pushforward laws collapse to the same Dirac mass at `0`.
     rw [poissonPointProcessLaw_def]
     ext A hA
-    change (P.map Xkappa : Measure (Measure F)) A =
-      (P'.map Y : Measure (Measure F)) A
     rw [ProbabilityMeasure.toMeasure_map, ProbabilityMeasure.toMeasure_map]
     rw [Measure.map_congr hXzero, Measure.map_congr hYzero]
     simp [Measure.map_const]
@@ -445,8 +445,6 @@ theorem law_eq_poisson_of_compactLaplace
     -- `Measure F` recovers the original measure-valued laws.
     rw [poissonPointProcessLaw_def]
     ext A hA
-    change (P.map Xkappa : Measure (Measure F)) A =
-      (P'.map Y : Measure (Measure F)) A
     calc
       (P.map Xkappa : Measure (Measure F)) A
           = Measure.map (fun ν : BoundedlyFiniteMeasure F ↦ (ν : Measure F))

@@ -104,18 +104,21 @@ private def evalFamily :
     BoundedlyFiniteMeasure E → BoundedSet (E := E) → ENNReal :=
   fun μ A ↦ (μ : Measure E) A.1
 
+omit [PolishSpace E] [T2Space E] in
 /-- The full integral family is measurable coordinatewise. -/
 private theorem measurable_integralFamily :
     Measurable (integralFamily (E := E)) := by
   -- Proof comment: product measurability reduces to measurability of each test integral.
   exact Measurable.of_eval fun f ↦ measurable_nonnegativeVagueIntegral f
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- The full bounded-set evaluation family is measurable coordinatewise. -/
 private theorem measurable_evalFamily :
     Measurable (evalFamily (E := E)) := by
   -- Proof comment: each coordinate is one of the defining measurable bounded-set evaluations.
   exact Measurable.of_eval fun A ↦ measurable_apply_of_isBounded A.1 A.2.1 A.2.2
 
+omit [PolishSpace E] [T2Space E] in
 /-- The nonnegative-vague-integral sigma-algebra is the pullback of the
 product sigma-algebra along the full integral family. -/
 private theorem integralSpace_eq_comap :
@@ -136,6 +139,7 @@ private theorem integralSpace_eq_comap :
       Real.measurableSpace
   rfl
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- The random-measure sigma-algebra is the pullback of the product
 sigma-algebra along the full bounded-set evaluation family. -/
 private theorem evalSpace_eq_comap :
@@ -162,23 +166,7 @@ private theorem evalSpace_eq_comap :
       rw [MeasurableSpace.comap_comp]
       rfl
 
-/-- A probability law on a pullback product sigma-algebra is determined
-by its pushforward along the full coordinate family. -/
-private theorem law_eq_of_comap
-    {Ω : Type*} {ι : Type*} {α : ι → Type*} [mΩ : MeasurableSpace Ω]
-    [∀ i, MeasurableSpace (α i)] {P Q : ProbabilityMeasure Ω} {X : Ω → ∀ i, α i}
-    (hX :
-      mΩ =
-        MeasurableSpace.comap X (inferInstance : MeasurableSpace ((i : ι) → α i)))
-    (hmap : (P : Measure Ω).map X = (Q : Measure Ω).map X) :
-    P = Q := by
-  apply ProbabilityMeasure.toMeasure_injective
-  have hXm : Measurable X := Measurable.of_comap_le hX.ge
-  refine Measure.ext fun s hs ↦ ?_
-  have hs' : MeasurableSet[MeasurableSpace.comap X inferInstance] s := hX ▸ hs
-  obtain ⟨t, ht, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hs'
-  rw [← Measure.map_apply hXm ht, hmap, Measure.map_apply hXm ht]
-
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- Reindexing a finite tuple of test functions identifies it with the
 restriction of the full integral family to that finite set. -/
 private theorem restrict_integralFamily
@@ -218,6 +206,7 @@ private theorem restrict_integralFamily
       Finset.restrict] using hcoord
   simpa [e, es] using hcomp
 
+omit [PolishSpace E] [T2Space E] in
 /-- Finite-dimensional equality of the nonnegative test-integral tuples
 forces equality of the full product-space law of the integral family. -/
 private theorem map_integrals_eq
@@ -310,6 +299,7 @@ private def patternCell {m : ℕ} (As : Fin m → BoundedSet (E := E))
     (s : Finset (Fin m)) : Set E :=
   {x | ∀ i, x ∈ (As i).1 ↔ i ∈ s}
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- Every membership-pattern cell is measurable. -/
 private theorem measurableSet_patternCell {m : ℕ}
     (As : Fin m → BoundedSet (E := E)) (s : Finset (Fin m)) :
@@ -327,7 +317,7 @@ private theorem measurableSet_patternCell {m : ℕ}
       · have hnotin : x ∉ (As i).1 := by
           intro hxi
           exact hi ((hx i).1 hxi)
-        simpa [hi, Set.mem_compl_iff, hnotin]
+        simp [hi, Set.mem_compl_iff, hnotin]
     · intro hx
       have hx' : ∀ i, x ∈ if i ∈ s then (As i).1 else ((As i).1)ᶜ := by
         simpa [Set.mem_iInter] using hx
@@ -349,6 +339,7 @@ private theorem measurableSet_patternCell {m : ℕ}
     · simpa [hi] using (As i).2.1
     · simpa [hi] using (As i).2.1.compl
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- A cell for a nonempty membership pattern stays bounded because it lies in
 one of the original bounded sets. -/
 private theorem isBounded_patternCell {m : ℕ}
@@ -359,6 +350,7 @@ private theorem isBounded_patternCell {m : ℕ}
   -- `As i`.
   exact (As i).2.2.subset fun x hx ↦ (hx i).2 hi
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- Distinct membership patterns define disjoint cells. -/
 private theorem disjoint_patternCell {m : ℕ}
     (As : Fin m → BoundedSet (E := E)) {s t : Finset (Fin m)} (hst : s ≠ t) :
@@ -373,6 +365,7 @@ private theorem disjoint_patternCell {m : ℕ}
   · intro hi
     exact (hsx i).1 ((htx i).2 hi)
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- Reindexing a finite bounded-set tuple identifies it with the
 restriction of the full bounded-set evaluation family. -/
 private theorem restrict_evalFamily
@@ -412,6 +405,7 @@ private theorem restrict_evalFamily
       Finset.restrict] using hcoord
   simpa [e, es] using hcomp
 
+omit [BorelSpace E] [LocallyCompactSpace E] [PolishSpace E] [T2Space E] in
 /-- Any bounded-set tuple factors through the disjoint tuple of cells indexed by
 nonempty membership patterns. -/
 private theorem evalTuple_factor {m : ℕ}
@@ -695,7 +689,7 @@ theorem law_ext
     -- The vague-measurability identification expresses the ambient sigma-algebra as the pullback
     -- sigma-algebra generated by the full nonnegative-integral family.
     refine
-      law_eq_of_comap
+      ProbabilityMeasure.eq_of_map_eq_of_comap_pi
         (ι := CompactlySupportedContinuousMap E NNReal)
         (α := fun _ ↦ ℝ)
         (X := integralFamily (E := E))
@@ -721,7 +715,7 @@ theorem law_ext
     -- Proof comment: the random-measure sigma-algebra is the pullback of the product sigma
     -- algebra along the full bounded-set evaluation family.
     refine
-      law_eq_of_comap
+      ProbabilityMeasure.eq_of_map_eq_of_comap_pi
         (ι := BoundedSet (E := E))
         (α := fun _ ↦ ENNReal)
         (X := evalFamily (E := E))

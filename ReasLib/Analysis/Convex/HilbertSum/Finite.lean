@@ -135,48 +135,6 @@ private theorem directSumFunction_coordinate_slice_apply
     _ = _ := EReal.finset_sum_eq_coe_sum_toReal _ _
       (fun j _ ↦ (mem_effectiveDomain_iff.mp (hx₀ j)).ne) (fun j _ ↦ (f j (x₀ j)).2.ne')
 
-/-- A proper strictly convex `]-∞,+∞]`-valued function is Jensen convex on its
-effective domain. -/
--- Proof sketch: properness supplies the required nonemptiness, and the weak Jensen inequality is
--- obtained from strict Jensen by splitting into the equal and distinct-point cases.
-private theorem convexOn_effectiveDomain_of_strictlyConvex
-    {K : Type*} [AddCommGroup K] [Module ℝ K]
-    (g : K → Set.Ioi (⊥ : EReal))
-    (hproper : IsProperExtendedRealFunction (fun x : K ↦ (g x : EReal))) (hg : StrictlyConvex g) :
-    IsConvexOn g (effectiveDomain g) := by
-  refine ⟨hproper.effective_domain_nonempty, ?_, ?_⟩
-  · -- The chosen set is the effective domain itself.
-    intro x hx
-    exact hx
-  · intro x hx y hy α hα0 hα1
-    by_cases hxy : x = y
-    · subst y
-      have hcombo : α • x + (1 - α) • x = x := by
-        calc
-          α • x + (1 - α) • x = (α + (1 - α)) • x := by rw [add_smul]
-          _ = x := by rw [add_comm α (1 - α), sub_add_cancel, one_smul]
-      have hα_nonneg : 0 ≤ (α : EReal) := by
-        exact EReal.coe_nonneg.mpr hα0.le
-      have hβ_nonneg : 0 ≤ ((1 - α : ℝ) : EReal) := by
-        exact EReal.coe_nonneg.mpr (sub_nonneg.mpr hα1.le)
-      have hsum : (α : EReal) + ((1 - α : ℝ) : EReal) = 1 := by
-        rw [← EReal.coe_add, add_comm α (1 - α), sub_add_cancel, EReal.coe_one]
-      have hweight :
-          (α : EReal) * (g x : EReal) + ((1 - α : ℝ) : EReal) * (g x : EReal) = (g x : EReal) := by
-        -- For equal points, the right-hand side collapses by distributivity and `α + (1 - α) = 1`.
-        calc
-          (α : EReal) * (g x : EReal) + ((1 - α : ℝ) : EReal) * (g x : EReal)
-              = ((α : EReal) + ((1 - α : ℝ) : EReal)) * (g x : EReal) := by
-                  symm
-                  exact EReal.right_distrib_of_nonneg hα_nonneg hβ_nonneg
-          _ = (g x : EReal) := by rw [hsum, one_mul]
-      have hweight' : (α : EReal) * (g x : EReal) +
-          (1 - (α : EReal)) * (g x : EReal) = (g x : EReal) := by
-        simpa only [EReal.coe_sub, EReal.coe_one] using hweight
-      rw [hcombo, hweight']
-    · -- Distinct points satisfy the strict Jensen inequality, hence also the weak one.
-      exact le_of_lt (hg.ineq hx hy hxy hα0 hα1)
-
 section NormedSpace
 
 variable [∀ i, NormedSpace ℝ (H i)]
@@ -398,7 +356,7 @@ private theorem directSumFunction_strictlyConvex_of_forall_strictlyConvex
     -- The nondistinguished coordinates only require the weak Jensen inequality.
     simpa only [βE, EReal.coe_sub, EReal.coe_one, lp.coeFn_add, lp.coeFn_smul,
         Pi.add_apply, Pi.smul_apply] using
-      (convexOn_effectiveDomain_of_strictlyConvex (g := f j) (hproper := hproper j)
+      (isConvexOn_effectiveDomain_of_proper_strictlyConvex (g := f j) (hproper := hproper j)
         (hg := hstrict j)).ineq (hxcoord j) (hycoord j) hα0 hα1
   have hcoord_lt :
       (f i ((α • x + (1 - α) • y) i) : EReal) <

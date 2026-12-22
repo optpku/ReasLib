@@ -33,57 +33,28 @@ open scoped Topology
 
 namespace DFP.TwoLeg
 
-/-- The second-leg low gradient factor, viewed as a scalar function on parameter triples. -/
-def secondLegAmplitude (x : ℝ × ℝ × ℝ) : ℝ :=
-  (DFP.SecondLeg.gradientFactors x.1 x.2.1 x.2.2).1
-
-/-- The named amplitude function is definitionally the public low gradient factor. -/
+/-- At any scale the low factor is the first component of the gradient factors. -/
 theorem secondLegAmplitude_eq_gradientFactor (ε p h : ℝ) :
-    secondLegAmplitude (ε, p, h) =
+    DFP.SecondLeg.lowGradientFactor (ε, p, h) =
       (DFP.SecondLeg.gradientFactors ε p h).1 := by
   rfl
 
-/-- The second-leg amplitude is real analytic at the canceled base point `(0, 2, 1)`. -/
-theorem secondLegAmplitude_analyticAt :
-    AnalyticAt ℝ secondLegAmplitude (0, 2, 1) := by
-  have hgradientRaw : AnalyticAt ℝ
-      (fun x : ℝ × ℝ × ℝ ↦
-        DFP.SecondLeg.gradientFactors x.1 x.2.1 x.2.2) (0, 2, 1) := by
-    have h := (analyticAt_fst.comp analyticAt_snd).comp DFP.SecondLeg.factorsAnalytic
-    have heq :
-        ((fun x : ℝ × ℝ × ℝ ↦
-          (DFP.SecondLeg.factors x.1 x.2.1 x.2.2).2.1)) =ᶠ[𝓝 (0, 2, 1)]
-          (fun x : ℝ × ℝ × ℝ ↦
-            DFP.SecondLeg.gradientFactors x.1 x.2.1 x.2.2) := by
-      filter_upwards [] with x
-      rfl
-    exact h.congr heq
-  have hgradient := hgradientRaw
-  have hlow := analyticAt_fst.comp hgradient
-  have heqLow :
-      ((fun x : ℝ × ℝ × ℝ ↦
-        (DFP.SecondLeg.gradientFactors x.1 x.2.1 x.2.2).1)) =ᶠ[𝓝 (0, 2, 1)]
-        secondLegAmplitude := by
-    filter_upwards [] with x
-    rfl
-  exact hlow.congr heqLow
-
 /-- The second-leg amplitude has normalized base value one. -/
-theorem secondLegAmplitude_base : secondLegAmplitude (0, 2, 1) = 1 := by
+theorem secondLegAmplitude_base : DFP.SecondLeg.lowGradientFactor (0, 2, 1) = 1 := by
   have hbase := congrArg (fun z ↦ z.2.1.1) DFP.SecondLeg.factorsBase
-  simpa only [secondLegAmplitude, DFP.SecondLeg.factors] using hbase
+  simpa only [DFP.SecondLeg.lowGradientFactor, DFP.SecondLeg.factors] using hbase
 
 /-- At zero signed scale, the second-leg amplitude is constant on the positive slice. -/
 private theorem secondLegAmplitude_zeroScale (p h : ℝ) (hp : 0 < p) :
-    secondLegAmplitude (0, p, h) = 1 := by
+    DFP.SecondLeg.lowGradientFactor (0, p, h) = 1 := by
   -- Reuse the owner-level zero-scale cancellation rather than expanding the update here.
   rw [secondLegAmplitude_eq_gradientFactor]
   exact DFP.SecondLeg.gradientFactors_low_zeroScale p h hp
 
 /-- The low gradient factor is nonzero on some neighborhood of the canceled base point. -/
 theorem eventually_secondLegAmplitude_ne_zero :
-    ∀ᶠ x in 𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ), secondLegAmplitude x ≠ 0 := by
-  apply secondLegAmplitude_analyticAt.continuousAt.eventually_ne
+    ∀ᶠ x in 𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ), DFP.SecondLeg.lowGradientFactor x ≠ 0 := by
+  apply DFP.SecondLeg.lowGradientFactor_analyticAt.continuousAt.eventually_ne
   simpa only [secondLegAmplitude_base] using (one_ne_zero : (1 : ℝ) ≠ 0)
 
 /-- Along a path converging to `(0, 2, 1)`, the observable amplitude is the named low factor. -/
@@ -93,7 +64,7 @@ theorem observableMap_amplitude_eq_secondLegAmplitude_eventually
       (𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ))) :
     ∀ᶠ ε in 𝓝 0,
       (observableMap (ε, p ε, h ε)).amplitudeRatio =
-        secondLegAmplitude (ε, p ε, h ε) := by
+        DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) := by
   have hfactorization := hpath.eventually DFP.SecondLeg.gradientFactorization
   filter_upwards [hfactorization] with ε hε
   rw [observableMap_amplitudeRatio]
@@ -121,8 +92,8 @@ theorem slowGraphAmplitudeH_apply (ε : ℝ) :
 /-- The shape divided difference records the amplitude change in the shape coordinate. -/
 def secondLegAmplitudeShapeCoefficient (p h : ℝ → ℝ) (ε : ℝ) : ℝ :=
   if ε = 0 then 0 else
-    (secondLegAmplitude (ε, p ε, h ε) -
-      secondLegAmplitude (slowGraphJetPath ε)) *
+    (DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+      DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)) *
       (p ε - slowGraphAmplitudeP ε) /
       (ε ^ 3 * ((p ε - slowGraphAmplitudeP ε) ^ 2 +
         (h ε - slowGraphAmplitudeH ε) ^ 2))
@@ -130,8 +101,8 @@ def secondLegAmplitudeShapeCoefficient (p h : ℝ → ℝ) (ε : ℝ) : ℝ :=
 /-- The high-coordinate divided difference records the amplitude change in the high coordinate. -/
 def secondLegAmplitudeHighCoefficient (p h : ℝ → ℝ) (ε : ℝ) : ℝ :=
   if ε = 0 then 0 else
-    (secondLegAmplitude (ε, p ε, h ε) -
-      secondLegAmplitude (slowGraphJetPath ε)) *
+    (DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+      DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)) *
       (h ε - slowGraphAmplitudeH ε) /
       (ε ^ 3 * ((p ε - slowGraphAmplitudeP ε) ^ 2 +
         (h ε - slowGraphAmplitudeH ε) ^ 2))
@@ -139,8 +110,8 @@ def secondLegAmplitudeHighCoefficient (p h : ℝ → ℝ) (ε : ℝ) : ℝ :=
 /-- The two divided differences reconstruct the amplitude change along a fifth-order path. -/
 theorem secondLegAmplitude_coordinateEquality (p h : ℝ → ℝ)
     (hp0 : p 0 = 2) (hh0 : h 0 = 1) :
-    ∀ ε, secondLegAmplitude (ε, p ε, h ε) -
-      secondLegAmplitude (slowGraphJetPath ε) =
+    ∀ ε, DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+      DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε) =
         ε ^ 3 * (secondLegAmplitudeShapeCoefficient p h ε *
           (p ε - slowGraphAmplitudeP ε) +
           secondLegAmplitudeHighCoefficient p h ε *
@@ -161,8 +132,8 @@ theorem secondLegAmplitude_coordinateEquality (p h : ℝ → ℝ)
     simp [secondLegAmplitudeShapeCoefficient, secondLegAmplitudeHighCoefficient]
   · let dp : ℝ := p ε - slowGraphAmplitudeP ε
     let dh : ℝ := h ε - slowGraphAmplitudeH ε
-    let δ : ℝ := secondLegAmplitude (ε, p ε, h ε) -
-      secondLegAmplitude (slowGraphJetPath ε)
+    let δ : ℝ := DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+      DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)
     by_cases hsum : dp ^ 2 + dh ^ 2 = 0
     · have hdp : dp = 0 := by nlinarith [sq_nonneg dp, sq_nonneg dh]
       have hdh : dh = 0 := by nlinarith [sq_nonneg dp, sq_nonneg dh]
@@ -208,13 +179,13 @@ private lemma max_abs_mul_right_le_sq_add_sq (a b : ℝ) :
 /-- At zero scale, the amplitude has vanishing transverse derivative at every point
 of the positive slice. -/
 private lemma secondLegAmplitudeZeroScaleTransverseFDeriv (p h : ℝ) (hp : 0 < p) :
-    fderiv ℝ (fun z : ℝ × ℝ ↦ secondLegAmplitude (0, z.1, z.2)) (p, h) = 0 := by
+    fderiv ℝ (fun z : ℝ × ℝ ↦ DFP.SecondLeg.lowGradientFactor (0, z.1, z.2)) (p, h) = 0 := by
   -- Positivity of the first transverse coordinate persists on a neighborhood.
   have hpos : ∀ᶠ z : ℝ × ℝ in 𝓝 (p, h), 0 < z.1 := by
     have hc : ContinuousAt (fun z : ℝ × ℝ ↦ z.1) (p, h) := continuousAt_fst
     exact hc.eventually (Ioi_mem_nhds hp)
   have hconst :
-      (fun z : ℝ × ℝ ↦ secondLegAmplitude (0, z.1, z.2)) =ᶠ[𝓝 (p, h)]
+      (fun z : ℝ × ℝ ↦ DFP.SecondLeg.lowGradientFactor (0, z.1, z.2)) =ᶠ[𝓝 (p, h)]
         (fun _ : ℝ × ℝ ↦ (1 : ℝ)) := by
     filter_upwards [hpos] with z hz
     exact secondLegAmplitude_zeroScale z.1 z.2 hz
@@ -230,7 +201,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
     (hh : (fun ε : ℝ ↦ h ε - slowGraphAmplitudeH ε) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 5)) :
     (fun ε : ℝ ↦
-      secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε)) =O[𝓝 0]
+      DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 3 *
         ‖(p ε - slowGraphAmplitudeP ε, h ε - slowGraphAmplitudeH ε)‖) := by
   -- Route correction: expose the transverse endpoint paths first, so the final
@@ -278,7 +249,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
     simpa only [v, hP0, hH0, nhds_prod_eq] using
       hPcont.tendsto.prodMk hHcont.tendsto
   obtain ⟨r, hr, hball⟩ :=
-    secondLegAmplitude_analyticAt.exists_ball_analyticOnNhd
+    DFP.SecondLeg.lowGradientFactor_analyticAt.exists_ball_analyticOnNhd
   have hu3 : Tendsto (fun ε : ℝ ↦ (ε, (u ε).1, (u ε).2)) (𝓝 0)
       (𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ)) := by
     simpa only [id_eq, nhds_prod_eq] using tendsto_id.prodMk huTendsto
@@ -294,7 +265,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
   have hdiff : ∀ᶠ ε in 𝓝 (0 : ℝ),
       ∀ z ∈ segment ℝ (v ε) (u ε),
         DifferentiableAt ℝ
-          (fun z : ℝ × ℝ ↦ secondLegAmplitude (ε, z.1, z.2)) z := by
+          (fun z : ℝ × ℝ ↦ DFP.SecondLeg.lowGradientFactor (ε, z.1, z.2)) z := by
     filter_upwards [huBall, hvBall] with ε hu hv z hz
     rw [segment_eq_image] at hz
     rcases hz with ⟨t, ht, htz⟩
@@ -321,7 +292,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
         ring
       · simp
       · simp
-    have hballz : AnalyticAt ℝ secondLegAmplitude
+    have hballz : AnalyticAt ℝ DFP.SecondLeg.lowGradientFactor
         (ε, ((1 - t) • v ε + t • u ε).1,
           ((1 - t) • v ε + t • u ε).2) := by
       rw [hpoint]
@@ -334,7 +305,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
         (analyticAt_fst.prod analyticAt_snd)
     have hcomp := hballz.comp hins
     have hcomp' : AnalyticAt ℝ
-        (fun z : ℝ × ℝ ↦ secondLegAmplitude (ε, z.1, z.2))
+        (fun z : ℝ × ℝ ↦ DFP.SecondLeg.lowGradientFactor (ε, z.1, z.2))
         ((1 - t) • v ε + t • u ε) := by
       apply hcomp.congr
       filter_upwards [] with z
@@ -343,7 +314,7 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
   have hderiv : ∃ C > 0, ∀ᶠ ε in 𝓝 (0 : ℝ),
       ∀ z ∈ segment ℝ (v ε) (u ε),
         ‖fderiv ℝ (fun z : ℝ × ℝ ↦
-          secondLegAmplitude (ε, z.1, z.2)) z‖ ≤ C * ‖ε ^ 3‖ := by
+          DFP.SecondLeg.lowGradientFactor (ε, z.1, z.2)) z‖ ≤ C * ‖ε ^ 3‖ := by
     -- The owner theorem supplies a neighborhood in the full parameter space.
     obtain ⟨C, hCpos, howner⟩ :=
       DFP.SecondLeg.lowGradientFactorTransverseFDeriv_norm_bound
@@ -386,24 +357,24 @@ private theorem secondLegAmplitude_sub_slowGraph_isBigO_weightedTransverse
     change ‖fderiv ℝ (fun z : ℝ × ℝ ↦
       (DFP.SecondLeg.gradientFactors ε z.1 z.2).1)
       (((1 - t) • v ε + t • u ε))‖ ≤ C * ‖ε ^ 3‖ at hbound
-    simpa only [secondLegAmplitude] using hbound
+    simpa only [DFP.SecondLeg.lowGradientFactor] using hbound
   have hweighted := FiniteTaylorJet.weighted_transverse_isBigO
-    (g := fun ε z ↦ secondLegAmplitude (ε, z.1, z.2))
+    (g := fun ε z ↦ DFP.SecondLeg.lowGradientFactor (ε, z.1, z.2))
     (u := u) (v := v) (a := fun ε ↦ ‖u ε - v ε‖)
     (b := fun ε ↦ ε ^ 3) huv hdiff hderiv
   have hleft :
-      (fun ε ↦ secondLegAmplitude (ε, (u ε).1, (u ε).2) -
-        secondLegAmplitude (ε, (v ε).1, (v ε).2)) =ᶠ[𝓝 0]
-      (fun ε ↦ secondLegAmplitude (ε, p ε, h ε) -
-        secondLegAmplitude
+      (fun ε ↦ DFP.SecondLeg.lowGradientFactor (ε, (u ε).1, (u ε).2) -
+        DFP.SecondLeg.lowGradientFactor (ε, (v ε).1, (v ε).2)) =ᶠ[𝓝 0]
+      (fun ε ↦ DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+        DFP.SecondLeg.lowGradientFactor
           (ε, slowGraphAmplitudeP ε, slowGraphAmplitudeH ε)) :=
     Filter.Eventually.of_forall fun ε ↦ rfl
   have hpath :
-      (fun ε ↦ secondLegAmplitude (ε, p ε, h ε) -
-        secondLegAmplitude
+      (fun ε ↦ DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+        DFP.SecondLeg.lowGradientFactor
           (ε, slowGraphAmplitudeP ε, slowGraphAmplitudeH ε)) =ᶠ[𝓝 0]
-        (fun ε ↦ secondLegAmplitude (ε, p ε, h ε) -
-          secondLegAmplitude (slowGraphJetPath ε)) := by
+        (fun ε ↦ DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+          DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)) := by
     filter_upwards [] with ε
     rw [slowGraphJetPath_apply, slowGraphAmplitudeP_apply,
       slowGraphAmplitudeH_apply]
@@ -440,7 +411,7 @@ theorem secondLegAmplitudeCoordinateCoefficients_isBigO
       simp [secondLegAmplitudeShapeCoefficient, hε0, hC.le]
     · let dp : ℝ := p ε - slowGraphAmplitudeP ε
       let dh : ℝ := h ε - slowGraphAmplitudeH ε
-      let δ : ℝ := secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε)
+      let δ : ℝ := DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)
       have hδ : ‖δ‖ ≤ C * ‖ε ^ 3 * ‖(dp, dh)‖‖ := by
         simpa only [dp, dh, δ] using hε
       by_cases hsum : dp ^ 2 + dh ^ 2 = 0
@@ -498,7 +469,7 @@ theorem secondLegAmplitudeCoordinateCoefficients_isBigO
       simp [secondLegAmplitudeHighCoefficient, hε0, hC.le]
     · let dp : ℝ := p ε - slowGraphAmplitudeP ε
       let dh : ℝ := h ε - slowGraphAmplitudeH ε
-      let δ : ℝ := secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε)
+      let δ : ℝ := DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)
       have hδ : ‖δ‖ ≤ C * ‖ε ^ 3 * ‖(dp, dh)‖‖ := by
         simpa only [dp, dh, δ] using hε
       by_cases hsum : dp ^ 2 + dh ^ 2 = 0
@@ -560,7 +531,7 @@ theorem secondLegAmplitude_cubicCoordinateFactorization
     (hh : (fun ε : ℝ ↦ h ε - slowGraphAmplitudeH ε) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 5)) :
     (∀ᶠ ε in 𝓝 0,
-      secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε) =
+      DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε) =
         ε ^ 3 * (secondLegAmplitudeShapeCoefficient p h ε *
           (p ε - slowGraphAmplitudeP ε) +
           secondLegAmplitudeHighCoefficient p h ε *
@@ -593,7 +564,7 @@ set_option maxHeartbeats 10000000 in
 theorem secondLegAmplitude_isBigO_of_cubicCoordinateFactorization
     {p h : ℝ → ℝ}
     (hfactor : ∀ᶠ ε in 𝓝 0,
-      secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε) =
+      DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε) =
         ε ^ 3 * (secondLegAmplitudeShapeCoefficient p h ε *
           (p ε - slowGraphAmplitudeP ε) +
           secondLegAmplitudeHighCoefficient p h ε *
@@ -606,11 +577,11 @@ theorem secondLegAmplitude_isBigO_of_cubicCoordinateFactorization
       (fun ε : ℝ ↦ ε ^ 5))
     (hh : (fun ε : ℝ ↦ h ε - slowGraphAmplitudeH ε) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦ secondLegAmplitude (ε, p ε, h ε) -
-      secondLegAmplitude (slowGraphJetPath ε)) =O[𝓝 0]
+    (fun ε : ℝ ↦ DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+      DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε)) =O[𝓝 0]
       (fun ε : ℝ ↦ ε ^ 8) := by
   have hfactor' : ∀ᶠ ε in 𝓝 0,
-      secondLegAmplitude (ε, p ε, h ε) - secondLegAmplitude (slowGraphJetPath ε) =
+      DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) - DFP.SecondLeg.lowGradientFactor (slowGraphJetPath ε) =
         ε ^ 3 * (secondLegAmplitudeShapeCoefficient p h ε *
           (p ε - slowGraphAmplitudeP ε) +
           secondLegAmplitudeHighCoefficient p h ε *
@@ -618,8 +589,8 @@ theorem secondLegAmplitude_isBigO_of_cubicCoordinateFactorization
     filter_upwards [hfactor] with ε hε
     exact hε
   have hfactor'' : ∀ᶠ ε in 𝓝 0,
-      secondLegAmplitude (ε, p ε, h ε) -
-          secondLegAmplitude (ε, slowGraphAmplitudeP ε, slowGraphAmplitudeH ε) =
+      DFP.SecondLeg.lowGradientFactor (ε, p ε, h ε) -
+          DFP.SecondLeg.lowGradientFactor (ε, slowGraphAmplitudeP ε, slowGraphAmplitudeH ε) =
         ε ^ 3 * (secondLegAmplitudeShapeCoefficient p h ε *
           (p ε - slowGraphAmplitudeP ε) +
           secondLegAmplitudeHighCoefficient p h ε *
@@ -630,7 +601,7 @@ theorem secondLegAmplitude_isBigO_of_cubicCoordinateFactorization
   simpa only [slowGraphJetPath_apply, slowGraphAmplitudeP_apply,
     slowGraphAmplitudeH_apply] using
     (isBigO_of_cubic_coordinate_factorization
-      (F := secondLegAmplitude) (p₀ := slowGraphAmplitudeP)
+      (F := DFP.SecondLeg.lowGradientFactor) (p₀ := slowGraphAmplitudeP)
       (h₀ := slowGraphAmplitudeH)
       (A := fun ε ↦ secondLegAmplitudeShapeCoefficient p h ε)
       (B := fun ε ↦ secondLegAmplitudeHighCoefficient p h ε)

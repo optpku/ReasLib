@@ -164,7 +164,7 @@ lemma continuousOn_Lp_pow_p_path' {x y : LpSpace p d} :
     (PiLp.continuous_apply (p := (p : ℝ≥0∞)) (β := fun _ : Fin d => ℝ) i).comp_continuousOn
       (continuousOn_path x y)
 
-  apply continuousOn_finset_sum
+  apply continuousOn_finsetSum
   intro i hi
   apply ContinuousOn.mul
   apply ContinuousOn.mul
@@ -639,7 +639,7 @@ theorem smooth_half_sq_Lp (hp : 2 ≤ p) :
     by_cases hxy : ∀ t ∈ Set.Icc (0 : ℝ) 1, x + t • (y - x) ≠ 0
     case pos =>
       apply smooth_half_sq_Lp_ne hp' x y hxy
-    push_neg at hxy
+    push Not at hxy
     obtain ⟨t, htI, htx⟩ := hxy
     by_cases hx : x = 0
     case pos =>
@@ -716,7 +716,7 @@ theorem smooth_half_sq_Lp (hp : 2 ≤ p) :
       exact hx this
     have : ∃ i, x i ≠ 0 := by
       by_contra h
-      push_neg at h
+      push Not at h
       have : x = 0 := by
         ext i
         simp
@@ -744,7 +744,7 @@ theorem smooth_half_sq_Lp (hp : 2 ≤ p) :
     have hxy' : ∀ k, ∀ t ∈ Set.Icc (0 : ℝ) 1, x + t • (y' k - x) ≠ 0 := by
       intro k
       by_contra h
-      push_neg at h
+      push Not at h
       obtain ⟨t', ht'I, ht'⟩ := h
       have h₁ := congrArg (fun w : LpSpace p d => w i) ht'
       simp at h₁
@@ -798,7 +798,7 @@ theorem smooth_half_sq_Lp (hp : 2 ≤ p) :
     have hrhs := (this.tendsto y).comp hy'
     apply le_of_tendsto_of_tendsto' hlhs hrhs
     intro k
-    simp [-PiLp.inner_apply]
+    simp
     apply smooth_half_sq_Lp_ne hp' x (y' k) (hxy' k)
 
 section norm_equivalence
@@ -921,7 +921,8 @@ lemma L2_le_Lp (hp : 2 ≤ p) :
   positivity
   constructor
   · have hp0 : (p : ℝ) ≠ 0 := by positivity
-    field_simp [hp0] <;> ring
+    field_simp [hp0]
+    ring
   positivity
   apply div_pos
   simp; linarith

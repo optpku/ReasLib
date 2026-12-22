@@ -511,7 +511,7 @@ theorem isKuhnTuckerVector_iff_perturbation_support
               hupper_u
             _ = ((p0 + P.inequalityMultipliers lambda i : ℝ) : EReal) := by
               rw [hp0]
-              simpa using (EReal.coe_add p0 (P.inequalityMultipliers lambda i)).symm
+              simp
         exact_mod_cast hereal
       linarith
     -- The global lower support now yields a lower bound on the Kuhn--Tucker objective over `C`.

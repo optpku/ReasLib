@@ -428,8 +428,7 @@ theorem tendsto_zero
       ext i
       exact (hEmpty.false i).elim
     -- In the zero-dimensional case, every iterate is forced to be the minimizer `0`.
-    simpa [hxZero] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0 : EuclideanSpace ℝ (Fin n))) atTop (nhds 0))
+    simp [hxZero]
   · obtain ⟨lambdaMax, lambdaMin, hLambdaMax, hLambdaMin⟩ :=
       Matrix.PosDef.exists_eigenvalue_endpoints (G := G) hG hNonempty
     let q : ℝ := (lambdaMax - lambdaMin) / (lambdaMax + lambdaMin)

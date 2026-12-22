@@ -78,9 +78,7 @@ private theorem image_epigraph_blockSum_eq_add
       (projLamLinearMap z, s), mem_epigraph_univ_iff.mpr hs, Prod.ext rfl hrs⟩
   · rintro ⟨⟨u, r⟩, hu, ⟨v, s⟩, hv, rfl⟩
     refine ⟨(Fin.append u v, r + s), mem_epigraph_univ_iff.mpr ?_, ?_⟩
-    · change f (projXLinearMap (Fin.append u v)) + g (projLamLinearMap (Fin.append u v)) ≤
-        ((r + s : ℝ) : EReal)
-      rw [projXLinearMap_append, projLamLinearMap_append, EReal.coe_add]
+    · rw [projXLinearMap_append, projLamLinearMap_append, EReal.coe_add]
       exact add_le_add (mem_epigraph_univ_iff.mp hu) (mem_epigraph_univ_iff.mp hv)
     · rw [linearMap_prod_apply]
       rw [LinearMap.add_apply, projXLinearMap_append, projLamLinearMap_append]

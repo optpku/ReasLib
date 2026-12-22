@@ -75,4 +75,15 @@ def smoothOrthoFrameBasis (g : SmoothRiemannianMetric I M) (x : M) :
     smoothOrthoFrameBasis g x i = smoothOrthoFrame g x i x :=
   (exists_basis_eq_smoothOrthoFrame g x).choose_spec i
 
+protected theorem Internal.exists_basis_smoothOrthoFrame_orthonormal
+    [NeZero (Module.finrank ℝ E)]
+    (g : SmoothRiemannianMetric I M) (x : M) :
+    ∃ basis : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x),
+      (∀ i, basis i = smoothOrthoFrame (I := I) g x i x) ∧
+      ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
+  refine ⟨smoothOrthoFrameBasis g x, smoothOrthoFrameBasis_apply g x, ?_⟩
+  intro i j
+  rw [smoothOrthoFrameBasis_apply, smoothOrthoFrameBasis_apply]
+  exact smoothOrthoFrame_orthonormal_at_center g x i j
+
 end DifferentialGeometry.Geometry.Connection

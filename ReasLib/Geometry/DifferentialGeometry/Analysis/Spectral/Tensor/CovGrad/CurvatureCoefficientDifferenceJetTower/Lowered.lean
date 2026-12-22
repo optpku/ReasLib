@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Grid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.PassZero
 
@@ -268,39 +269,7 @@ lemma riemannLoweredBackgroundDifference_unitModel_apply
 
 namespace CurvatureCoefficientDifferenceJetTower
 
-instance tensor0SModelNormedSpaceCC {s : ℕ} :
-    NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace s
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma interiorProduct_toModel_eval_pal (s : ℕ) (x : M) (vv : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) w) :=
-  Tensor0SBundle.toModel_interiorProduct_apply (I := I) s x vv D w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_om_single_eq_cotangentToDual (x : M) (om : Tensor0SSpace 1 I x)
-    (m : Fin 1 → E) :
-    Tensor0SSpace.toModel om m =
-      cotangentToDual (I := I) (x := x) om
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
-  rw [show m = (fun _ : Fin 1 => m 0) from by
-    funext k; fin_cases k; rfl]
-  rw [cotangentToDual_apply]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma cotangentToDual_eq_inner_sharp (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (om : Tensor0SSpace 1 I x) (ww : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om ww =
-      g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) := by
-  rw [g₀.symm x ww (inverseMetricSharpFib (I := I) g₀ x om)]
-  rw [inner_sharp_mixed g₀ g₀ x om ww]
-  rw [show metricComparisonEndomorphism (I := I) g₀ g₀ x ww = ww from by
-    rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
+attribute [instance] pointwiseTensor0SModelNormedSpace
 
 omit [SigmaCompactSpace M] in
 theorem sharpFlat_grid_uniform
@@ -412,16 +381,6 @@ theorem exists_riemannianFiberNormSq_iteratedCovGrad_sharpFlatEndoCc_tgrid
               ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) l := by
   obtain ⟨S, hS, hbnd⟩ := sharpFlat_grid_uniform (I := I) (M := M) hδ₀
   exact ⟨S, hS, hbnd g₀⟩
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-lemma riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) {n n' : ℕ} (h : n = n') (S : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + n) x
-        ((iteratedCovGrad (I := I) g r s n S).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + n') x
-        ((iteratedCovGrad (I := I) g r s n' S).toSection x) := by
-  subst h; rfl
 
 end CurvatureCoefficientDifferenceJetTower
 

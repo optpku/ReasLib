@@ -12,6 +12,7 @@ Attribution scope: project formalization contributors, confirmed by the submitte
 
 module
 
+public import ReasLib.Data.Fin.FinsetPrefix
 public import ReasLib.Optimization.IntegerProgramming.FlowCover
 import ReasLib.Analysis.Convex.SupportingHyperplane
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -41,17 +42,6 @@ open scoped BigOperators
 namespace SignedFlowCover
 
 variable {n : ℕ}
-
-/-- The head block on `Fin n` consists of indices whose zero-based value is less than `k`. -/
-@[expose] def headIndices (k : ℕ) : Finset (Fin n) :=
-  Finset.univ.filter fun j ↦ j.1 < k
-
-/-- An index belongs to the head block exactly when its zero-based value is less than `k`. -/
-theorem mem_headIndices_iff
-    (k : ℕ) (j : Fin n) :
-    j ∈ headIndices k ↔ j.1 < k := by
-  -- This is just membership in a filtered copy of `Finset.univ`.
-  simp [headIndices]
 
 /-- The tail block on `Fin n` consists of indices whose zero-based value is at least `k`. -/
 @[expose] def tailIndices (k : ℕ) : Finset (Fin n) :=
@@ -84,7 +74,7 @@ head flow minus tail flow at most `b`, and capacity bounds `y j ≤ a j * x j`. 
   {p |
       (∀ j, p.1 j = 0 ∨ p.1 j = 1) ∧
       (∀ j, 0 ≤ p.2 j) ∧
-        ((Finset.sum (headIndices k) fun j ↦ p.2 j) -
+        ((Finset.sum (Finset.finPrefix k) fun j ↦ p.2 j) -
             (Finset.sum (tailIndices k) fun j ↦ p.2 j)) ≤
           b ∧
           ∀ j, p.2 j ≤ a j * p.1 j}
@@ -96,7 +86,7 @@ theorem mem_flowSet_iff
     p ∈ flowSet k b a ↔
       (∀ j, p.1 j = 0 ∨ p.1 j = 1) ∧
         (∀ j, 0 ≤ p.2 j) ∧
-          ((Finset.sum (headIndices k) fun j ↦ p.2 j) -
+          ((Finset.sum (Finset.finPrefix k) fun j ↦ p.2 j) -
               (Finset.sum (tailIndices k) fun j ↦ p.2 j)) ≤
             b ∧
             ∀ j, p.2 j ≤ a j * p.1 j := by
@@ -244,11 +234,11 @@ theorem stageSet_empty_eq_singleNodeFlowSet
     refine (mem_single_node_flow_set_iff (fun j ↦ if j.1 < k then a j else 0) b p).mpr ?_
     refine ⟨hx_bin, hy_nonneg, ?_, ?_⟩
     · have hsplit_univ :
-        Finset.sum (headIndices k) (fun j ↦ p.2 j) +
+        Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) +
             Finset.sum (tailIndices k) (fun j ↦ p.2 j) =
           ∑ j, p.2 j := by
         -- Split the total `y`-sum into the head block and the tail block.
-        simpa [headIndices, tailIndices, Nat.not_lt] using
+        simpa [Finset.finPrefix, tailIndices, Nat.not_lt] using
           (Finset.sum_filter_add_sum_filter_not
             (s := Finset.univ) (p := fun j : Fin n ↦ j.1 < k) (f := fun j ↦ p.2 j))
       have htail_zero :
@@ -258,15 +248,15 @@ theorem stageSet_empty_eq_singleNodeFlowSet
         intro j hj
         exact hfreeze j ((mem_tailIndices_iff k j).mp hj) (by simp)
       have hhead_le :
-          Finset.sum (headIndices k) (fun j ↦ p.2 j) ≤ b := by
+          Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) ≤ b := by
         -- The signed balance reduces to the head-capacity bound once the tail sum vanishes.
         simpa [htail_zero] using hbalance
       calc
         ∑ j, p.2 j =
-            Finset.sum (headIndices k) (fun j ↦ p.2 j) +
+            Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) +
               Finset.sum (tailIndices k) (fun j ↦ p.2 j) := by
               simpa using hsplit_univ.symm
-        _ = Finset.sum (headIndices k) (fun j ↦ p.2 j) := by simp [htail_zero]
+        _ = Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) := by simp [htail_zero]
         _ ≤ b := hhead_le
     · intro j
       by_cases hj : j.1 < k
@@ -287,11 +277,11 @@ theorem stageSet_empty_eq_singleNodeFlowSet
         simpa [ite_eq_right (Nat.not_lt.mpr htail)] using hcap j
       exact le_antisymm hle_zero (hy_nonneg j)
     have hsplit_univ :
-        Finset.sum (headIndices k) (fun j ↦ p.2 j) +
+        Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) +
             Finset.sum (tailIndices k) (fun j ↦ p.2 j) =
           ∑ j, p.2 j := by
       -- Use the same head-tail partition of `Fin n` to recover the mixed balance inequality.
-      simpa [headIndices, tailIndices, Nat.not_lt] using
+      simpa [Finset.finPrefix, tailIndices, Nat.not_lt] using
         (Finset.sum_filter_add_sum_filter_not
           (s := Finset.univ) (p := fun j : Fin n ↦ j.1 < k) (f := fun j ↦ p.2 j))
     have htail_zero_sum :
@@ -301,10 +291,10 @@ theorem stageSet_empty_eq_singleNodeFlowSet
       intro j hj
       exact htail_zero_point j ((mem_tailIndices_iff k j).mp hj)
     have hhead_le :
-        Finset.sum (headIndices k) (fun j ↦ p.2 j) ≤ b := by
+        Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) ≤ b := by
       -- The total single-node capacity bound becomes the mixed head bound after removing zeros.
       calc
-        Finset.sum (headIndices k) (fun j ↦ p.2 j) =
+        Finset.sum (Finset.finPrefix k) (fun j ↦ p.2 j) =
             ∑ j, p.2 j := by
               rw [← hsplit_univ, htail_zero_sum, add_zero]
         _ ≤ b := hsum
@@ -571,12 +561,12 @@ theorem mem_stageCoordinateSubmodule_iff
                   (Finset.sum (S \ L) fun j ↦ t * p.2 j)) -
                 (Finset.sum C fun j ↦ t * (max (a j - lam) 0 * p.1 j)) -
                   (Finset.sum L fun j ↦ t * (lam * p.1 j))) := by
-              simp [Pi.smul_apply, mul_assoc, mul_left_comm, mul_comm]
+              simp [Pi.smul_apply, mul_left_comm]
         _ = ((t * ∑ j ∈ C, p.2 j) -
                 (t * ∑ j ∈ S \ L, p.2 j)) -
               (t * ∑ j ∈ C, max (a j - lam) 0 * p.1 j) -
                 (t * ∑ j ∈ L, lam * p.1 j) := by
-                  simp [Finset.mul_sum, Finset.sum_mul, sub_eq_add_neg, mul_assoc]
+                  simp [Finset.mul_sum, sub_eq_add_neg]
         _ = t *
               (((Finset.sum C fun j ↦ p.2 j) -
                     (Finset.sum (S \ L) fun j ↦ p.2 j)) -
@@ -639,9 +629,9 @@ theorem stageValue_le_of_mem_stageSet
   rcases (mem_stageSet_iff k b a S p).mp hp with ⟨hpMixed, hfreeze⟩
   rcases (mem_flowSet_iff k b a p).mp hpMixed with
     ⟨hxBinary, hyNonneg, hbalance, hcapacity⟩
-  have hCsubset : C ⊆ headIndices k := by
+  have hCsubset : C ⊆ Finset.finPrefix k := by
     intro j hj
-    exact (mem_headIndices_iff k j).2 (hCsub hj)
+    exact (@Finset.mem_finPrefix _ k j).2 (hCsub hj)
   have hSsubset : S ⊆ tailIndices k := by
     intro j hj
     exact (mem_tailIndices_iff k j).2 (hSsub hj)
@@ -711,16 +701,16 @@ theorem stageValue_le_of_mem_stageSet
     have hcoverBalance :
         (∑ j ∈ C, p.2 j) - ∑ j ∈ S \ L, p.2 j ≤ b := by
       have hheadOutsideNonneg :
-          0 ≤ ∑ j ∈ headIndices k \ C, p.2 j := by
+          0 ≤ ∑ j ∈ Finset.finPrefix k \ C, p.2 j := by
         exact Finset.sum_nonneg fun j hj ↦ hyNonneg j
       have hheadSplit :
-          ∑ j ∈ headIndices k, p.2 j =
+          ∑ j ∈ Finset.finPrefix k, p.2 j =
             (∑ j ∈ C, p.2 j) +
-              ∑ j ∈ headIndices k \ C, p.2 j := by
+              ∑ j ∈ Finset.finPrefix k \ C, p.2 j := by
         simpa [add_comm] using
           (Finset.sum_sdiff
             (s₁ := C)
-            (s₂ := headIndices k)
+            (s₂ := Finset.finPrefix k)
             (f := fun j ↦ p.2 j)
             hCsubset).symm
       rw [hheadSplit, ← htailSum] at hbalance
@@ -894,8 +884,8 @@ theorem flowBasisPoint_mem_stageSet
         simpa using ht_nonneg
       · simp [Pi.single_eq_of_ne hji]
     · rcases hiAllowed with hiHead | hiS
-      · have hiHeadMem : i ∈ headIndices k :=
-          (mem_headIndices_iff k i).2 hiHead
+      · have hiHeadMem : i ∈ Finset.finPrefix k :=
+          (@Finset.mem_finPrefix _ k i).2 hiHead
         have hiNotTail : i ∉ tailIndices k := by
           intro hiTail
           exact not_le_of_gt hiHead ((mem_tailIndices_iff k i).mp hiTail)
@@ -903,16 +893,16 @@ theorem flowBasisPoint_mem_stageSet
       · have hiTail : k ≤ i.1 := hSsub hiS
         have hiTailMem : i ∈ tailIndices k :=
           (mem_tailIndices_iff k i).2 hiTail
-        have hiNotHead : i ∉ headIndices k := by
+        have hiNotHead : i ∉ Finset.finPrefix k := by
           intro hiHead
-          exact not_le_of_gt ((mem_headIndices_iff k i).mp hiHead) hiTail
+          exact not_le_of_gt ((@Finset.mem_finPrefix _ k i).mp hiHead) hiTail
         have hneg : -t ≤ b := by linarith
         simpa [Finset.sum_ite_irrel, Pi.single_apply, hiTailMem, hiNotHead] using hneg
     · intro j
       by_cases hji : j = i
       · subst hji
         simpa using ht_le_ai
-      · simp [Pi.single_eq_of_ne hji, ha j]
+      · simp [Pi.single_eq_of_ne hji]
   refine (mem_stageSet_iff k b a S _).mpr ⟨hpMixed, ?_⟩
   intro j hjTail hjNotS
   have hji : j ≠ i := by

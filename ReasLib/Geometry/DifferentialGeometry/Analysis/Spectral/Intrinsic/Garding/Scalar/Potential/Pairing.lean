@@ -42,7 +42,7 @@ theorem cc_a1_uniform
     ∃ Cmid : ℝ, 0 ≤ Cmid ∧
       ∀ t, t ∈ K →
         ∀ (S : Finset
-            (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
               (I := I) (M := M) q 0 0))
           (T : TensorHs (I := I) (M := M) q 0 0 0)
           (hT : (Function.support T.coeff).Finite),

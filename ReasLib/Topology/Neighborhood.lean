@@ -204,7 +204,7 @@ public theorem metric_ball_isNeighborhood {X : Type u} [MetricSpace X] (x : X) {
     IsNeighborhood x (Metric.ball x r) := by
   unfold IsNeighborhood
   constructor
-  · simpa using (Metric.isOpen_ball : IsOpen (Metric.ball x r))
+  · simp
   · simpa using (Metric.mem_ball_self (x := x) hr)
 
 /-- Every type admits a topology whose open sets are exactly the empty set and the whole space. -/

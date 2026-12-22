@@ -17,7 +17,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Hi
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -46,7 +45,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -113,7 +111,7 @@ private lemma eLpNorm_gNormGrad_sq_toReal_eq_integral_inner_grad
     intro x
     rw [hψ_def]
     rw [sq]
-    rw [Real.mul_self_sqrt (SmoothRiemannianMetric_inner_self_nonneg g x _)]
+    rw [Real.mul_self_sqrt (metric_inner_self_nonneg g x _)]
     rw [grad_g_apply]
     congr 1
   have hψ_cont : Continuous ψ := by
@@ -245,7 +243,6 @@ lemma norm_smoothScalar_le_const_mul_wkpNormChart_one
   calc ‖f‖ ≤ L + Gnorm := h_norm_le_sum
     _ ≤ C₀ * N + C₁ * N := add_le_add h_L_le_C0N h_Gnorm_le_C1N
     _ = (C₀ + C₁) * N := by ring
-
 
 /-- Approximation in the chart seminorm, with the error tending to zero. -/
 theorem exists_smoothScalar_tendsto_chart (g : SmoothRiemannianMetric I M)

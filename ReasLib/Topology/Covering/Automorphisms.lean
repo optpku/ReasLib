@@ -61,10 +61,7 @@ theorem coveringSpaceAutFiberMap_bijective
               symm
               exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.asIso.hom α.asIso.inv
         _ = id := by
-              simpa [coveringSpaceHomToFiberFun_id (p := p)] using
-                congrArg
-                  (coveringSpaceHomToFiberFun (p := p) (p' := p) (p e))
-                  α.asIso.hom_inv_id
+              simp [coveringSpaceHomToFiberFun_id (p := p)]
     simpa [f, g] using congrFun hcomp x
   have hright : Function.RightInverse g f := by
     intro x
@@ -76,10 +73,7 @@ theorem coveringSpaceAutFiberMap_bijective
               symm
               exact coveringSpaceHomToFiberFun_comp (p := p) (p e) α.asIso.inv α.asIso.hom
         _ = id := by
-              simpa [coveringSpaceHomToFiberFun_id (p := p)] using
-                congrArg
-                  (coveringSpaceHomToFiberFun (p := p) (p' := p) (p e))
-                  α.asIso.inv_hom_id
+              simp [coveringSpaceHomToFiberFun_id (p := p)]
     simpa [f, g] using congrFun hcomp x
   exact ⟨hleft.injective, hright.surjective⟩
 
@@ -261,7 +255,7 @@ noncomputable def coveringSpaceAutMulEquivQuotientFundamentalGroupRange
   @MulEquiv.trans _ _ _ _ _
     (@QuotientGroup.Quotient.group _ _ _ hp.normal_fundamentalGroup_map_range).toMul
     (IsPathConnectedCoveringMap.coveringSpaceAutMulEquivWeylGroup_fundamentalGroupRange
-      hp.isPathConnectedCoveringMap e)
+      hp.toIsPathConnectedCoveringMap e)
     (@Subgroup.weylGroupMulEquivQuotientOfNormal _ _ _ hp.normal_fundamentalGroup_map_range)
 
 /-- For a regular covering, the deck group equivalence to the quotient evaluates through
@@ -271,7 +265,7 @@ theorem coveringSpaceAutMulEquivQuotientFundamentalGroupRange_apply
     coveringSpaceAutMulEquivQuotientFundamentalGroupRange hp α =
       @Subgroup.weylGroupMulEquivQuotientOfNormal _ _ _ hp.normal_fundamentalGroup_map_range
         (IsPathConnectedCoveringMap.coveringSpaceAutMulEquivWeylGroup_fundamentalGroupRange
-          hp.isPathConnectedCoveringMap e α) := rfl
+          hp.toIsPathConnectedCoveringMap e α) := rfl
 
 end IsRegularCoveringMap
 

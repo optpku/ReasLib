@@ -136,7 +136,7 @@ theorem startupSelectCode_germ {c : VelocityExpr} {W : Space → Space}
   exact h
 
 def evaluateStartupVelocity (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   (startupSelectCode c b).evaluate (startupSelectCode_valid hc b) α b ε hε
 
 theorem evaluateStartupVelocity_spec {c : VelocityExpr} (hc : c.Valid)
@@ -149,7 +149,7 @@ theorem evaluateStartupVelocity_spec {c : VelocityExpr} (hc : c.Valid)
   exact VelocityExpr.evaluate_spec (startupSelectCode_valid hc b) α b hb ε hε
 
 def evaluateStartupForce (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   ResidualCode.evaluate (startupSelectCode c b) (startupSelectCode_valid hc b) α a b ε hε
 
 theorem evaluateStartupForce_spec {c : VelocityExpr} (hc : c.Valid)

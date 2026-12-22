@@ -26,6 +26,7 @@ import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym
 import ReasLib.MeasureTheory.Integral.Holder
 import ReasLib.Analysis.SpecialFunctions.Pow
+import all ReasLib.Data.Real.Sign
 
 /-!
 # The continuous dual of real `Lᵖ`
@@ -51,15 +52,6 @@ noncomputable section
 namespace ContinuousLinearMap
 
 variable {Ω : Type u} [MeasurableSpace Ω] {μ : Measure Ω}
-
-/-- The real-valued sign agrees with the canonical ordered-ring sign. -/
-private theorem real_sign_eq_sign (r : ℝ) : Real.sign r = (SignType.sign r : ℝ) := by
-  obtain hr | rfl | hr := lt_trichotomy r 0
-  · have hs : SignType.sign r = -1 := sign_neg hr
-    simp [Real.sign_of_neg hr, hs]
-  · simp
-  · have hs : SignType.sign r = 1 := sign_pos hr
-    simp [Real.sign_of_pos hr, hs]
 
 /-- The sign of an `Lp` function defines an `L∞` test function of norm at
 most `1`. -/
@@ -123,7 +115,7 @@ private lemma lp_pairing_norm_ge_of_L1 [SFinite μ] (f : Lp ℝ 1 μ) :
     rw [ContinuousLinearMap.lpPairing_eq_integral]
     refine integral_congr_ae ?_
     filter_upwards [hg_eq] with x hx
-    rw [hx, real_sign_eq_sign]
+    rw [hx, Real.sign_eq_signType]
     exact self_mul_sign (f x)
   calc
     ‖f‖ = ∫ x, |f x| ∂μ := by
@@ -229,7 +221,7 @@ private lemma signIndicatorPairing_eq_setIntegral [SigmaFinite μ] (f : Lp ℝ �
           filter_upwards [hsg, hs_eq, hindicator] with x hxg hxs hu
           rw [hxg, hxs, hu]
           by_cases hxT : x ∈ T
-          · rw [Set.indicator_of_mem hxT, Set.indicator_of_mem hxT, real_sign_eq_sign]
+          · rw [Set.indicator_of_mem hxT, Set.indicator_of_mem hxT, Real.sign_eq_signType]
             calc
               f x * ((SignType.sign (f x) : ℝ) * (μ.real T)⁻¹)
                   = (f x * (SignType.sign (f x) : ℝ)) * (μ.real T)⁻¹ := by
@@ -391,7 +383,7 @@ private lemma finite_conj_pointwise (p : ENNReal) [Fact (1 ≤ p)] [Fact (1 < p)
     symm
     simpa [tsub_add_cancel_of_le (ENNReal.HolderConjugate.one_le (conjExponent p) p),
       ENNReal.toReal_one] using ENNReal.toReal_add hq_sub_ne_top one_ne_top
-  rw [← mul_assoc, real_sign_eq_sign, self_mul_sign]
+  rw [← mul_assoc, Real.sign_eq_signType, self_mul_sign]
   conv_lhs => enter [1]; rw [show |r| = |r| ^ (1 : ℝ) by simp]
   rw [← Real.rpow_add (abs_pos.2 hr)]
   congr 1
@@ -2350,7 +2342,6 @@ private lemma partialLocalizedDensityLpApprox
     · have hzero_ae : partialLocalizedDensity F s =ᵐ[μ] 0 :=
         partialLocalizedDensity_zero_ae_of_measure_union_eq_zero F s <| by simpa [U] using hU_zero
       refine ⟨0, ?_, by simp⟩
-      change ((0 : Lp ℝ (conjExponent p) μ) : Ω → ℝ) =ᵐ[μ] partialLocalizedDensity F s
       exact (Lp.coeFn_zero ℝ (conjExponent p) μ).trans hzero_ae.symm
     · have hp_gt_one : 1 < p := lt_of_le_of_ne (Fact.out : 1 ≤ p) <| by simpa [eq_comm] using hp1
       have hp_toReal_gt_one : 1 < p.toReal := by

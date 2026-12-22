@@ -76,14 +76,10 @@ variable {H : Type uHF} [TopologicalSpace H]
   {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
-local instance terminalRankKernelTopology : TopologicalSpace F.M := F.topology
-local instance terminalRankKernelCharted : ChartedSpace H F.M := F.charted
-local instance terminalRankKernelSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalRankKernelC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankKernelC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankKernelT2 : T2Space F.M := F.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
 theorem terminalConstantRankParallelKernel_of_kernelParallel
     {kappa : ℝ} (hK : KLim (I := I) kappa F)

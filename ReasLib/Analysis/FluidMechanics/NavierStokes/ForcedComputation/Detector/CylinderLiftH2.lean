@@ -28,7 +28,7 @@ theorem scalarPlaneLift_pullback (f : Plane → ℝ) :
     horizontalLinear_eq, atHeight_horizontal]
 
 theorem scalarPlaneLift_spatialD {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) (j : Fin 2) :
-    scalarSpatialD j.castSucc (scalarPlaneLift f) =
+    scalarD j.castSucc (scalarPlaneLift f) =
       scalarPlaneLift (PlanarHamiltonian.spatialD j f) := by
   funext x
   have hd := (hf.differentiable (by simp) (horizontalLinear x)).hasFDerivAt.comp x
@@ -38,7 +38,7 @@ theorem scalarPlaneLift_spatialD {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) (
   rfl
 
 theorem scalarPlaneLift_verticalD {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) :
-    scalarSpatialD 2 (scalarPlaneLift f) = fun _ => 0 := by
+    scalarD 2 (scalarPlaneLift f) = fun _ => 0 := by
   funext x
   have hd := (hf.differentiable (by simp) (horizontalLinear x)).hasFDerivAt.comp x
     horizontalLinear.hasFDerivAt
@@ -78,7 +78,7 @@ theorem PlaneCInH2.scalarPlaneLift {F : ℝ → Plane → ℝ} {S : Set ℝ}
     · apply (cylinderContinuousL2_zero S).congr_slices
       intro t ht
       change (fun _ : Plane × ℝ => (0 : ℝ)) =
-        cylinderPullback (scalarSpatialD 2 (VelocityDetector.scalarPlaneLift (F t)))
+        cylinderPullback (scalarD 2 (VelocityDetector.scalarPlaneLift (F t)))
       rw [scalarPlaneLift_verticalD (hs t ht)]
       rfl
     · apply (hF.2.1 k).scalarPlaneLift.congr_slices
@@ -89,7 +89,7 @@ theorem PlaneCInH2.scalarPlaneLift {F : ℝ → Plane → ℝ} {S : Set ℝ}
     · apply (cylinderContinuousL2_zero S).congr_slices
       intro t ht
       change (fun _ : Plane × ℝ => (0 : ℝ)) =
-        cylinderPullback (scalarSpatialD j (scalarSpatialD 2 (VelocityDetector.scalarPlaneLift (F t))))
+        cylinderPullback (scalarD j (scalarD 2 (VelocityDetector.scalarPlaneLift (F t))))
       rw [scalarPlaneLift_verticalD (hs t ht)]
       funext y
       change (0 : ℝ) = fderiv ℝ (fun _ : Space => (0 : ℝ))
@@ -100,8 +100,8 @@ theorem PlaneCInH2.scalarPlaneLift {F : ℝ → Plane → ℝ} {S : Set ℝ}
       · apply (cylinderContinuousL2_zero S).congr_slices
         intro t ht
         change (fun _ : Plane × ℝ => (0 : ℝ)) =
-          cylinderPullback (scalarSpatialD 2
-            (scalarSpatialD k'.castSucc (VelocityDetector.scalarPlaneLift (F t))))
+          cylinderPullback (scalarD 2
+            (scalarD k'.castSucc (VelocityDetector.scalarPlaneLift (F t))))
         rw [scalarPlaneLift_spatialD (hs t ht),
           scalarPlaneLift_verticalD (PlanarHamiltonian.spatialD_smooth k' (hs t ht))]
         rfl

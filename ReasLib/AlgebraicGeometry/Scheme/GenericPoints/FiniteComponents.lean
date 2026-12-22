@@ -87,9 +87,9 @@ instance instOfIsLocallyNoetherian (X : Scheme.{u}) [IsLocallyNoetherian X] :
   intro U
   change (irreducibleComponents U.toOpens).Finite
   -- Local instance justification (proof-local temporary data): The chosen compact open supplies the compactness witness for its open subscheme.
-  letI : CompactSpace U.toOpens := isCompact_iff_compactSpace.mp U.isCompact
+  let : CompactSpace U.toOpens := isCompact_iff_compactSpace.mp U.isCompact
   -- Local instance justification (proof-local temporary data): Combining this compactness witness with inherited local Noetherianity supplies the Noetherian structure used by the finite-components theorem.
-  letI : IsNoetherian U.toOpens :=
+  let : IsNoetherian U.toOpens :=
     { toIsLocallyNoetherian := inferInstance
       toCompactSpace := inferInstance }
   exact finite_irreducibleComponents_of_isNoetherian

@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.HeatTrace
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.UniformSpace.HeineCantor
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 set_option autoImplicit false
 

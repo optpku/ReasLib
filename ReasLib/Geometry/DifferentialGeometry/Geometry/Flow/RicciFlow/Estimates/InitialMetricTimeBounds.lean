@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.M
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.ClosedCovariantBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.ShorterTimeBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -21,14 +22,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-private theorem metric_cov_evolution_constant_mono (C B s T A : ℝ) (hsT : s ≤ T) :
-    metricCovOrderEvolutionConstant C B s A ≤ metricCovOrderEvolutionConstant C B T A := by
-  unfold metricCovOrderEvolutionConstant metricCovOrderEvolutionAlpha metricCovOrderEvolutionBeta
-  apply Real.sqrt_le_sqrt
-  apply mul_le_mul_of_nonneg_right
-  · exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left hsT (by positivity))
-  · positivity
 
 private theorem exists_local_closed_metric_covariant_bounds
     (U : Set M) (hU : IsOpen U) (R : SmoothRiemannianMetric I M)
@@ -92,7 +85,7 @@ private theorem exists_local_closed_metric_covariant_bounds
               hr s hs y hy)
           K hK (fun r hr => hShi r (hr.trans hqN)) (A q) (hA q hqpos hqN)
           (hinit q hqpos hqN) t ht x hx
-        exact hbound.trans (metric_cov_evolution_constant_mono cf.slope cf.offset θ T (A q) hθT)
+        exact hbound.trans (Internal.time_constant_mono cf.slope cf.offset θ T (A q) hθT)
   let C := fun q => if hq : q ≤ N then (hb q hq).choose else 0
   refine ⟨C, ?_, ?_⟩
   · intro q
@@ -270,7 +263,6 @@ theorem exists_metricDerivNormSupOn_time_lipschitz_of_initial_bounds
   have hequiv := metricUniformEquivalentOn_of_initial_movingRicci_bound S hS U R
     hθ hθT hK hslab hreg hinit (fun r hr x hx => hRic 0 (Nat.zero_le N) 0 r hr x hx)
   exact hbound D θ hθ hθT hreg S hS hgram hequiv hjet hRic V hVU s hs t ht
-
 
 theorem exists_uniform_initial_metric_derivative_stability
     (U : Set M) (hU : IsOpen U) (R : SmoothRiemannianMetric I M)

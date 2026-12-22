@@ -86,7 +86,7 @@ def FlatOpenCover.singleton
   flat_resLE := by
     intro j i
     let e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ (⊤ : S.Opens) := by simp
-    letI : AlgebraicGeometry.Flat f := hflat
+    let : AlgebraicGeometry.Flat f := hflat
     exact ⟨e, (inferInstance : AlgebraicGeometry.Flat (f.resLE ⊤ ⊤ e))⟩
 
 end AlgebraicGeometry.Scheme.Hom

@@ -146,7 +146,7 @@ lemma dual_block_minimization_view_randomized_assumptions
         (fun w : Fin p → E ↦ (conjugate_function_primal f (sumCLM w)).toReal) =
           fun w : Fin p → E ↦ (DualBlockMinimizationView.smoothTerm (p := p) f w).toReal := by
       funext w
-      simp [sumCLM, sumLinearMap, DualBlockMinimizationView.smoothTerm_apply]
+      simp [sumCLM, sumLinearMap]
     intro w hw
     -- Differentiate the precomposed smooth conjugate on the whole block space.
     rw [← hsmooth_toReal_eq]
@@ -217,7 +217,7 @@ lemma dual_block_minimization_view_randomized_assumptions
     · intro w hw
       -- The smooth minimization-view term is finite everywhere, so its interior effective domain
       -- is all of block space.
-      simpa [hsmooth_domain_univ]
+      simp [hsmooth_domain_univ]
     · intro i w hw
       -- The block-slice derivative is the conjugate gradient at the aggregated block sum.
       exact
@@ -262,7 +262,7 @@ lemma randomized_dbpg_dual_iterate_mem_finite_domain
     | zero =>
         intro ω
         -- The realized DBPG trajectory starts from the prescribed finite initial dual point.
-        simpa [is_dual_block_proximal_gradient_primal_trajectory_zero (h_traj ω)] using hy0_finite
+        simpa [(h_traj ω).zero] using hy0_finite
     | succ n ihn =>
         intro ω
         -- One primal-representation DBPG step preserves finiteness of the source dual value.
@@ -273,7 +273,7 @@ lemma randomized_dbpg_dual_iterate_mem_finite_domain
             (g := g)
             h_problem
             (ihn ω)
-            (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) n).2
+            ((h_traj ω).step n).2
   -- Specialize the global iterate invariant to the sampled time `k + 1`.
   intro ω
   exact hy_all (k + 1) ω
@@ -310,10 +310,8 @@ lemma randomized_dbpg_realized_minimization_view_method_eq
   induction n with
   | zero =>
       -- The realized DBPG path and the RBPG path start from the same initial point.
-      simpa [randomized_block_proximal_gradient_method_zero,
-        is_dual_block_proximal_gradient_primal_trajectory_zero (h_traj ω)] using
-        (hRBPG.toIsBlockProximalGradientProblem.interior_effective_domain_point_coe
-          ⟨y0, hy0_eff⟩).symm
+      simp [randomized_block_proximal_gradient_method_zero,
+        (h_traj ω).zero]
   | succ n ihn =>
       let hcore := hRBPG.toIsBlockProximalGradientProblem
       let yRBPG :=
@@ -339,7 +337,7 @@ lemma randomized_dbpg_realized_minimization_view_method_eq
               f
               LinearMap.id
               (∑ j : Fin p, y n ω j) := by
-          exact (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) n).1
+          exact ((h_traj ω).step n).1
         have hx_eq :
             x n ω = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, y n ω j) := by
           exact
@@ -357,10 +355,10 @@ lemma randomized_dbpg_realized_minimization_view_method_eq
                 ((∇ fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, y n ω j))
                 (y n ω)
                 (sampled_block n ω) := by
-          simpa [hx_eq] using (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) n).2
+          simpa [hx_eq] using ((h_traj ω).step n).2
         -- Rewrite the realized block step at the corresponding minimization-view iterate.
         simpa [yRBPG, ihn] using
-          (dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step
+          (DualBlockProximalGradient.mem_primalYStep_iff
             (f := f)
             (g := g)
             (σ := σ)
@@ -545,7 +543,7 @@ lemma randomized_dbpg_dual_value_integrable
             (fun m ↦ sampled_block m ω)
             (k + 1))).toReal
           = (Hdual (y (k + 1) ω)).toReal := by
-              simpa [hpathω]
+              simp [hpathω]
       _ = (- q(f, g) (y (k + 1) ω)).toReal := by
             simpa [Hdual] using
               congrArg EReal.toReal
@@ -583,7 +581,7 @@ lemma realized_dbpg_dual_step_mem_canonical_dual_step
         LinearMap.id
         (∑ j : Fin p, y k ω j) := by
     -- Extract the source argmax clause from the realized trajectory owner.
-    exact (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) k).1
+    exact ((h_traj ω).step k).1
   have hx_eq :
       x k ω = ∇ (fun z : E ↦ (conjugate_function_primal f z).toReal) (∑ j : Fin p, y k ω j) := by
     -- Route correction: normalize the source argmax witness before transporting the step owner.
@@ -603,10 +601,10 @@ lemma realized_dbpg_dual_step_mem_canonical_dual_step
           (y k ω)
           (sampled_block k ω) := by
     -- Rewrite the realized primal-representation step using the canonical gradient point.
-    simpa [hx_eq] using (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) k).2
+    simpa [hx_eq] using ((h_traj ω).step k).2
   -- Convert the primal-representation update to the canonical dual step.
   exact
-    (dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step
+    (DualBlockProximalGradient.mem_primalYStep_iff
       (f := f)
       (g := g)
       (σ := σ)
@@ -656,7 +654,7 @@ lemma dbpg_pointwise_primal_sqdist_le_dual_gap_at_succ
         f
         LinearMap.id
         (∑ j : Fin p, y (k + 1) ω j) :=
-    (is_dual_block_proximal_gradient_primal_trajectory_step (h_traj ω) (k + 1)).1
+    ((h_traj ω).step (k + 1)).1
   have hx_argmax_dup :
       x (k + 1) ω ∈
         dual_proximal_gradient_primal_x_argmax
@@ -674,8 +672,7 @@ lemma dbpg_pointwise_primal_sqdist_le_dual_gap_at_succ
       PiLp.separableSum g ∘ (dual_block_duplication E p).toLinearMap =
         finite_sum_objective g := by
     funext z
-    simp [Function.comp_apply, PiLp.separableSum_apply, dual_block_duplication_apply,
-      finite_sum_objective_apply]
+    simp [Function.comp_apply, finite_sum_objective_apply]
   have hdup_gap :
       ((((σ : ℝ) / 2) * ‖x (k + 1) ω - xStar‖ ^ (2 : ℕ) : ℝ) : EReal) ≤
         dual_based_proximal_gradient_lagrange_dual_problem_value
@@ -870,7 +867,7 @@ theorem randomized_dual_block_proximal_gradient_expected_dual_gap_le
           h_problem.toIsProperExtendedRealFunction
           h_problem.g_proper
           (y (k + 1) ω)
-    simpa [hobj]
+    simp [hobj]
   have hpointwise_gap :
       ∀ ω,
         (Hdual (y (k + 1) ω)).toReal - (-EReal.toReal (q_opt(f, g))) =
@@ -910,7 +907,7 @@ theorem randomized_dual_block_proximal_gradient_expected_dual_gap_le
       μ[fun ω ↦ (Hdual (y (k + 1) ω)).toReal] - (-EReal.toReal (q_opt(f, g))) =
           μ[fun ω ↦ (Hdual (y (k + 1) ω)).toReal] -
             μ[fun _ : Ω ↦ -EReal.toReal (q_opt(f, g))] := by
-              simpa [integral_const]
+              simp [integral_const]
       _ =
           μ[fun ω ↦
             (Hdual (y (k + 1) ω)).toReal - (-EReal.toReal (q_opt(f, g)))] := by

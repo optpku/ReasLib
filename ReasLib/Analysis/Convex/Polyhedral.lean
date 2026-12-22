@@ -230,7 +230,7 @@ lemma isExposed_image_affineEquiv
         _ = l (u - v) := by
           have hediff : e u - e v = e.linear (u - v) := by
             symm
-            exact e.toAffineMap.linearMap_vsub u v
+            exact e.toAffineMap.linear_apply_vsub u v
           rw [hediff]
           simp
         _ = l u - l v := by rw [map_sub]

@@ -63,11 +63,14 @@ structure Run (n m : ℕ) where
   subproblemStartingPoint : ℕ → EuclideanSpace ℝ (Fin n)
   subproblemSolution : ℕ → EuclideanSpace ℝ (Fin n)
   reached_one : reached 1
+  /-- The positive stages reached by the run form an initial segment. -/
   reached_pred (k : ℕ) (_ : 1 ≤ k) (_ : reached (k + 1)) : reached k
   iterate_one : iterate 1 = initialPoint
   penaltyParameter_one : penaltyParameter 1 = initialPenaltyParameter
+  /-- Each reached subproblem starts from the current iterate. -/
   subproblemStartingPoint_spec (k : ℕ) (_ : 1 ≤ k) (_ : reached k) :
     subproblemStartingPoint k = iterate k
+  /-- The selected point globally minimizes the nonsmooth exact penalty at the current stage. -/
   subproblemSolution_spec (k : ℕ) (_ : 1 ≤ k) (_ : reached k) :
     IsMinOn
       (problem.nonsmoothExactPenalty penaltyKernel (penaltyParameter k))
@@ -119,27 +122,6 @@ theorem terminatedAt_iff
     method.terminatedAt k ↔ method.problem.constraintViolation (method.subproblemSolution k) = 0 :=
   Iff.rfl
 
-/-- For each reached stage `k ≥ 1`, the stage-`k` nonsmooth exact penalty subproblem is started
-from the current iterate `x_k`. -/
-theorem subproblemStartingPoint_eq_iterate
-    (method : Run n m) {k : ℕ} (hk : 1 ≤ k)
-    (hreached : method.reached k) :
-    method.subproblemStartingPoint k = method.iterate k :=
-  method.subproblemStartingPoint_spec k hk hreached
-
-/-- At each reached positive stage, the selected solution globally minimizes that stage’s
-nonsmooth exact penalty objective on `ℝ^n`. -/
-theorem subproblemSolution_isMinimizer
-    (method : Run n m) {k : ℕ} (hk : 1 ≤ k)
-    (hreached : method.reached k) :
-    IsMinOn
-      (method.problem.nonsmoothExactPenalty
-        method.penaltyKernel
-        (method.penaltyParameter k))
-      Set.univ
-      (method.subproblemSolution k) :=
-  method.subproblemSolution_spec k hk hreached
-
 /-- The selected solution at a reached positive stage globally minimizes the evaluation of
 that stage’s bundled exact penalty on the decision space. -/
 theorem subproblemSolution_isMinimizer_stagePenaltyFunction
@@ -149,7 +131,7 @@ theorem subproblemSolution_isMinimizer_stagePenaltyFunction
       (method.stagePenaltyFunction k hk hreached).toFun
       Set.univ
       (method.subproblemSolution k) := by
-  exact method.subproblemSolution_isMinimizer hk hreached
+  exact method.subproblemSolution_spec k hk hreached
 
 /-- If a positive stage `k` is reached, the run reaches stage `k + 1` exactly when the
 stopping test `problem.constraintViolation (x(σ_k)) = 0` fails at stage `k`. -/
@@ -159,15 +141,6 @@ theorem reached_succ_iff_not_terminatedAt
     method.reached (k + 1) ↔ ¬ method.terminatedAt k := by
   simpa [terminatedAt] using method.reached_succ_iff k hk hreached
 
-/-- A reached successor of a positive stage forces that preceding stage to be reached. -/
-theorem reached_of_reached_succ
-    (method : Run n m) {k : ℕ} (hk : 1 ≤ k)
-    (hreachedSucc : method.reached (k + 1)) :
-    method.reached k := by
-  -- Reachability forms a contiguous prefix, so a reached successor stage has a reached
-  -- predecessor.
-  exact method.reached_pred k hk hreachedSucc
-
 /-- If a positive stage is not reached, its successor cannot be reached. -/
 theorem not_reached_succ_of_not_reached
     (method : Run n m) {k : ℕ} (hk : 1 ≤ k)
@@ -175,7 +148,7 @@ theorem not_reached_succ_of_not_reached
     ¬ method.reached (k + 1) := by
   intro hreachedSucc
   -- A reached successor would force the current stage to be reached, contradicting `hnotReached`.
-  exact hnotReached (method.reached_of_reached_succ hk hreachedSucc)
+  exact hnotReached (method.reached_pred k hk hreachedSucc)
 
 /-- Termination at a reached positive stage rules out reachability of its successor. -/
 theorem not_reached_succ_of_terminatedAt

@@ -63,8 +63,7 @@ theorem setLIntegral_sum_mul_indicator {X : Type*} [MeasurableSpace X]
                 (MeasureTheory.setLIntegral_indicator (μ := μ)
                   (s := E k) (t := Ω) (f := fun _ : X => (1 : ENNReal)) (hE_meas k))
       _ = μ (E k ∩ Ω) := by
-            simpa using
-              (MeasureTheory.setLIntegral_one (μ := μ) (s := E k ∩ Ω))
+            simp
       _ = μ (E k) := by
             rw [Set.inter_eq_left.mpr (hE_sub k)]
   have hScaledIntegral :
@@ -151,7 +150,7 @@ lemma lintegral_le_of_nnrealSimpleOn_minorant {X : Type*} [MeasurableSpace X]
   by_cases hx : x ∈ Ω
   · exact hdom x hx
   · have hsx : s x = 0 := IsNNRealSimpleOn.eq_zero_of_notMem hs x hx
-    simpa [hsx] using (bot_le (f x))
+    simp [hsx]
 
 /-- Restricting a nonnegative simple function to a measurable subset yields a supported
 finite indicator representation after coercion to extended nonnegative reals. -/
@@ -166,8 +165,7 @@ lemma SimpleFunc.isNNRealSimpleOn_restrict {X : Type*} [MeasurableSpace X]
   refine ⟨m, (fun k => (e k).1), (fun k => t ∩ (φ ⁻¹' {(e k).1})), ?_, ?_, ?_⟩
   · intro k
     exact ht.inter (φ.measurableSet_preimage _)
-  · intro k
-    intro x hx
+  · intro k x hx
     exact htΩ hx.1
   · funext x
     by_cases hx : x ∈ t
@@ -299,7 +297,7 @@ theorem setLIntegral_eq_simpleMinorantLIntegral {X : Type*} [MeasurableSpace X]
             have hsx : ((φ.restrict t).map ((↑) : NNReal → ENNReal)) x = 0 := by
               simp [MeasureTheory.SimpleFunc.map_apply, MeasureTheory.SimpleFunc.restrict_apply,
                 ht_meas, hxt]
-            simpa [hsx] using (show (0 : ENNReal) ≤ f x from bot_le)
+            simp [hsx]
         have hs_restrict_self :
             (((φ.restrict t).map ((↑) : NNReal → ENNReal)).restrict t) =
               ((φ.restrict t).map ((↑) : NNReal → ENNReal)) := by
@@ -331,7 +329,7 @@ theorem setLIntegral_eq_simpleMinorantLIntegral {X : Type*} [MeasurableSpace X]
               (((φ.restrict t).map ((↑) : NNReal → ENNReal))).lintegral μ
                   = ((((φ.restrict t).map ((↑) : NNReal → ENNReal)).restrict t)).lintegral
                       μ := by
-                        simpa [hs_restrict_self]
+                        simp [hs_restrict_self]
               _ = (((φ.restrict t).map ((↑) : NNReal → ENNReal))).lintegral
                     (μ.restrict t) := by
                       exact MeasureTheory.SimpleFunc.restrict_lintegral_eq_lintegral_restrict
@@ -348,9 +346,6 @@ theorem setLIntegral_eq_simpleMinorantLIntegral {X : Type*} [MeasurableSpace X]
                   (μ.restrict Ω) :=
                   h_from_t
             _ = ∫⁻ x in Ω, sfun x ∂μ := by
-                  change (((φ.restrict t).map ((↑) : NNReal → ENNReal))).lintegral
-                      (μ.restrict Ω) =
-                    ∫⁻ x, sfun x ∂(μ.restrict Ω)
                   symm
                   exact MeasureTheory.SimpleFunc.lintegral_eq_lintegral
                     (((φ.restrict t).map ((↑) : NNReal → ENNReal)))

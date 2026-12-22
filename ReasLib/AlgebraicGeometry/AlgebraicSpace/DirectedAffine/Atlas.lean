@@ -32,26 +32,15 @@ namespace AlgebraicGeometry.AlgebraicSpace.DirectedAffine
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 
-/-- The cofinal tail `{ i | i0 ≤ i }` of a directed preorder. -/
-abbrev Tail (i0 : I) : Type u := { i : I // i0 ≤ i }
-
 variable {S : Scheme.{u}} (D : OrderDual I ⥤ AlgebraicSpace S)
 variable (i0 : I) (P : Presentation (D.obj (OrderDual.toDual i0)))
 
-/-- The tail contains the base index. -/
-instance instNonempty_tail : Nonempty (Tail i0) :=
-  ⟨⟨i0, le_rfl⟩⟩
-
 /-- The tail inherits directedness from the ambient preorder. -/
-instance instIsDirected_tail : IsDirected (Tail i0) (· ≤ ·) where
+instance instIsDirected_tail : IsDirected (Set.Ici i0) (· ≤ ·) where
   directed a b :=
     ⟨⟨Classical.choose (directed_of (· ≤ ·) a.1 b.1),
         le_trans a.2 (Classical.choose_spec (directed_of (· ≤ ·) a.1 b.1)).1⟩,
       (Classical.choose_spec (directed_of (· ≤ ·) a.1 b.1)).1,
       (Classical.choose_spec (directed_of (· ≤ ·) a.1 b.1)).2⟩
-
-namespace Atlas
-
-end Atlas
 
 end AlgebraicGeometry.AlgebraicSpace.DirectedAffine

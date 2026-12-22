@@ -280,7 +280,7 @@ private theorem finiteCanonicalLaw_isInfinitelyDivisible
     simpa [π] using compoundPoissonMeasure_infinitelyDivisible τ.ν
   -- Proof comment: the explicit finite law is the convolution of those two infinitely divisible
   -- factors.
-  simpa [finiteCanonicalLaw, γ, π] using hγInfDiv.mul hπInfDiv
+  simpa [finiteCanonicalLaw, γ, π] using hγInfDiv.mul (hν := hπInfDiv)
 
 /-- A Lévy--Khinchin representation with finite jump measure is automatically infinitely
 divisible. -/

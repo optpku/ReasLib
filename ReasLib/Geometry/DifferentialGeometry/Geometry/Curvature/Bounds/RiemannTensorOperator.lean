@@ -44,30 +44,6 @@ theorem rm04_eq_inner [BoundarylessManifold I M]
     DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
       (cov := LeviCivita (I := I) g) (hcov := hcov)]
 
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] in
-private theorem rm04_slot_prod_le
-    {Idx : Type*} [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {q : M}
-    (basis : Module.Basis Idx Real (TangentSpace I q))
-    (hON : forall i j : Idx,
-      g.inner q (basis i) (basis j) =
-        if i = j then (1 : Real) else 0)
-    (J V : TangentSpace I q) (i : Idx) :
-    (∏ a : Fin 4, Real.sqrt (g.inner q
-        ((vec4 (I := I) J V V (basis i)) a)
-        ((vec4 (I := I) J V V (basis i)) a))) <=
-      Real.sqrt (g.inner q J J) *
-        (Real.sqrt (g.inner q V V)) ^ 2 := by
-  have hunit : Real.sqrt (g.inner q (basis i) (basis i)) = 1 := by
-    rw [hON i i]
-    simp
-  rw [Fin.prod_univ_four]
-  simp [DifferentialGeometry.Geometry.Curvature.vec4, hunit, pow_two]
-  ring_nf
-  exact le_rfl
-
 omit [InnerProductSpace ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem riemann_quad_le [BoundarylessManifold I M]
@@ -182,7 +158,7 @@ theorem riemannOp_sq_le
         (I := I) g q 4 basis hON
         (metricRm04At (I := I) (M := M) g q)
         (vec4 (I := I) J V V (basis i))
-      have hprod := rm04_slot_prod_le
+      have hprod := vec4_norm_prod_le_of_orthonormal
         (I := I) g basis hON J V i
       have habs : |g.inner q (basis i) Rv| <= B := by
         rw [← rm04_eq_inner (I := I) g q J V (basis i)]

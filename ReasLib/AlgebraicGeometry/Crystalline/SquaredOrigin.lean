@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Crystalline.PadicBase
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import ReasLib.RingTheory.DividedPowers.SquaredOrigin.Algebra
@@ -33,8 +34,8 @@ public import ReasLib.AlgebraicGeometry.RingedSite.Topos.GlobalSections
 The squared origin is the closed subscheme of the affine plane over
 `𝔽ₚ` cut out by the square of the origin ideal. This module defines its
 Frobenius endomorphism by descending the `p`th-power map on the polynomial
-ring to the quotient and taking spectra. It also equips the spectrum of
-the `p`-adic integers with its structure map over the `p`-local integers.
+ring to the quotient and taking spectra. The structure map of the base is
+`Crystalline.padicBaseStructure`.
 -/
 
 @[expose] public section
@@ -46,24 +47,14 @@ open AlgebraicGeometry.Scheme.Crystalline
 
 namespace Crystalline.SquaredOrigin
 
-/-- The spectrum of the ring of `p`-adic integers. -/
-abbrev baseScheme (p : ℕ) [Fact p.Prime] : Scheme.{0} :=
-  Spec (CommRingCat.of ℤ_[p])
-
 /-- The affine scheme defined by the square of the origin ideal in two variables. -/
 abbrev affineScheme (p : ℕ) [Fact p.Prime] : Scheme.{0} :=
   Spec (CommRingCat.of (coordinateRing p))
-
-/-- The prime-local structure morphism of the spectrum of the `p`-adic integers. -/
-def baseStructure (p : ℕ) [Fact p.Prime] :
-    baseScheme p ⟶ Spec (CommRingCat.of (ULift.{0} (Int.LocalizationAtPrime p))) :=
-  Spec.map (CommRingCat.ofHom ((PadicInt.fromLocalization p).comp
-    (ULift.ringEquiv : ULift.{0} (Int.LocalizationAtPrime p) ≃+* Int.LocalizationAtPrime p).toRingHom))
 
 /-- The geometric Frobenius of the squared origin is the spectrum of its `p`th-power map. -/
 def sourceFrobenius (p : ℕ) [Fact p.Prime] : affineScheme p ⟶ affineScheme p :=
   Spec.map (CommRingCat.ofHom
     (Ideal.quotientMap (coordinateIdeal p) (frobenius (MvPolynomial Coord (ZMod p)) p)
-      (fun a ha ↦ (coordinateIdeal p).pow_mem_of_mem ha p (Fact.out : p.Prime).pos)))
+      (fun _ ha ↦ (coordinateIdeal p).pow_mem_of_mem ha p (Fact.out : p.Prime).pos)))
 
 end Crystalline.SquaredOrigin

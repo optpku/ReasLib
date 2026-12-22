@@ -11,6 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCaseFourWeightLookups
 public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
 meta import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalCertificateMatrices
 meta import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalTableLookups
@@ -46,12 +47,6 @@ generate_rational_lookups lookup_literalW from literalW
 
 generate_rational_lookups lookup_literalP from literalP
   with_doc "Exact entry of the full storage matrix at row `{row}` and column `{column}`."
-
-generate_rational_lookups lookup_literalMuF from literalMu .F
-  with_doc "Exact rational `F` interpolation weight for the ordered pair `({row}, {column})`."
-
-generate_rational_lookups lookup_literalMuJ from literalMu .J
-  with_doc "Exact rational `J` interpolation weight for the ordered pair `({row}, {column})`."
 
 end ADMM.FiniteMemory.Reconstruction.Pilot
 

@@ -133,7 +133,7 @@ variable {F : Type u} {E : Type v} [Field F] [Field E] [Algebra F E]
 /-- A field extension containing a transcendental element has transcendence degree at least one. -/
 theorem one_le_trdeg {x : E} (hx : Transcendental F x) :
     1 ≤ Algebra.trdeg F E := by
-  letI : Algebra.Transcendental F E := ⟨⟨x, hx⟩⟩
+  let : Algebra.Transcendental F E := ⟨⟨x, hx⟩⟩
   exact Cardinal.one_le_iff_pos.mpr (trdeg_pos F E)
 
 end Transcendental

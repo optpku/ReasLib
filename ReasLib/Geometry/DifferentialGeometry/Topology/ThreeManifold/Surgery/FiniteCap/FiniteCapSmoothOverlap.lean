@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev OverlapE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev OverlapIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ OverlapE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)

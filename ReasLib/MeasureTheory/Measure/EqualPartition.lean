@@ -40,6 +40,7 @@ universe u
 variable {E : Type u} [MeasurableSpace E] [StandardBorelSpace E]
 variable (μ : Measure E) [NullSingletonClass μ] {A : Set E} (n : ℕ+)
 
+omit [StandardBorelSpace E] [NullSingletonClass μ] in
 /-- If `μ A = 0`, then the constant classifier already gives an
 equal-mass partition. -/
 private lemma exists_measurable_fiber_partition_eq_of_measure_zero
@@ -206,7 +207,7 @@ lemma exists_measurable_fiber_partition_eq_top_of_sigmaFinite {m : ℕ+} [SigmaF
     constructor
     · intro hx
       by_cases hx_left : x ∈ leftover
-      · have : (0 : ℕ) = n + 1 := by simpa [K, hx_left] using hx
+      · have : (0 : ℕ) = n + 1 := by simp [K, hx_left] at hx
         omega
       · have hfind_eq : Nat.find (witness x hx_left) = n := by
           have hx_eq : K x = n + 1 := by simpa using hx
@@ -261,11 +262,11 @@ lemma exists_measurable_fiber_partition_eq_top_of_sigmaFinite {m : ℕ+} [SigmaF
         simpa [stripe] using hq
       simpa using hx'
     have hmod : ((i + q * m) % m : ℕ) = i := by
-      simpa [Nat.mod_eq_of_lt i.isLt] using Nat.add_mul_mod_self_left i q m
+      simp [Nat.mod_eq_of_lt i.isLt]
     simp [Function.comp, encode, hKx, hmod]
   have hstripe_top : μ (⋃ q, stripe q) = ⊤ := by
     have htsum : (∑' q : ℕ, (1 : ENNReal)) = ⊤ := by
-      simpa using (ENNReal.tsum_const_eq_top_of_ne_zero (α := ℕ) one_ne_zero)
+      simp
     calc
       μ (⋃ q, stripe q) = ∑' q, μ (stripe q) := measure_iUnion hstripe_disj hstripe_meas
       _ = (∑' q : ℕ, (1 : ENNReal)) := by simp [stripe, hs_mass]
@@ -306,7 +307,7 @@ lemma exists_measurable_subset_measure_eq_top_compl_eq_top
     ∃ B ⊆ A, MeasurableSet B ∧ μ B = ⊤ ∧ μ (A \ B) = ⊤ := by
   let ν : Measure E := μ.restrict A
   have hν_top : ν Set.univ = ⊤ := by
-    simpa [ν, hA_top] using (Measure.restrict_apply_univ (μ := μ) A)
+    simp [ν, hA_top]
   by_cases hσ : SigmaFinite ν
   · obtain ⟨f, hf, hmass⟩ :=
       exists_measurable_fiber_partition_eq_top_of_sigmaFinite (μ := ν) (m := (2 : ℕ+)) hν_top

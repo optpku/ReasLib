@@ -38,11 +38,8 @@ noncomputable section
 
 namespace AlgebraicGeometry.AffineFormalAlgebraicSpace
 
-/-- The base scheme `Spec ℤ` of the p-adic thickening system. -/
-abbrev padicBase := Spec (CommRingCat.of ℤ)
-
 /-- The affine scheme `Spec (ZMod (p ^ (n + 1)))` as an object over `Spec ℤ`. -/
-def padicOver (p : ℕ) [Fact p.Prime] (n : ℕ) : Over padicBase :=
+def padicOver (p : ℕ) [Fact p.Prime] (n : ℕ) : Over (Spec (.of ℤ)) :=
   Over.mk (Spec.map (CommRingCat.ofHom (Int.castRingHom (ZMod (p ^ (n + 1))))))
 
 end AlgebraicGeometry.AffineFormalAlgebraicSpace

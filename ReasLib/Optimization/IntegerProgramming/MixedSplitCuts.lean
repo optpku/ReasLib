@@ -262,7 +262,7 @@ private lemma mixedRowSlackGapEq
     (xy : MixedRealPoint nI nC) :
     row_multiplier_pos u ⬝ᵥ (b - (A_I *ᵥ xy.1 + A_C *ᵥ xy.2)) -
         row_multiplier_neg u ⬝ᵥ (b - (A_I *ᵥ xy.1 + A_C *ᵥ xy.2)) =
-      u ⬝ᵥ b - split_dot π xy.1 := by
+      u ⬝ᵥ b - Int.realDotProduct π xy.1 := by
   have hdecomp : row_multiplier_pos u - row_multiplier_neg u = u := by
     -- The positive and negative parts reconstruct each coordinate of `u`.
     ext i
@@ -274,8 +274,8 @@ private lemma mixedRowSlackGapEq
       have hneg : 0 ≤ -u i := by
         linarith
       simp [row_multiplier_pos, row_multiplier_neg, hiNeg.le, hneg]
-  have hAu : u ⬝ᵥ (A_I *ᵥ xy.1) = split_dot π xy.1 := by
-    rw [Matrix.dotProduct_mulVec, hπ, split_dot]
+  have hAu : u ⬝ᵥ (A_I *ᵥ xy.1) = Int.realDotProduct π xy.1 := by
+    rw [Matrix.dotProduct_mulVec, hπ, Int.realDotProduct]
   have hCu : u ⬝ᵥ (A_C *ᵥ xy.2) = 0 := by
     simp [Matrix.dotProduct_mulVec, hAC]
   calc
@@ -290,7 +290,7 @@ private lemma mixedRowSlackGapEq
           rw [dotProduct_sub]
     _ = u ⬝ᵥ b - (u ⬝ᵥ (A_I *ᵥ xy.1) + u ⬝ᵥ (A_C *ᵥ xy.2)) := by
           rw [dotProduct_add]
-    _ = u ⬝ᵥ b - split_dot π xy.1 := by
+    _ = u ⬝ᵥ b - Int.realDotProduct π xy.1 := by
           rw [hAu, hCu]
           ring
 
@@ -307,7 +307,7 @@ private lemma mixedGomoryCutValidOnLowerBranch
     (hub_nonint : ¬ ∃ z : ℤ, u ⬝ᵥ b = (z : ℝ))
     (xy : MixedRealPoint nI nC)
     (hslack : A_I *ᵥ xy.1 + A_C *ᵥ xy.2 ≤ b)
-    (hlower : split_dot π xy.1 ≤ Int.floor (u ⬝ᵥ b)) :
+    (hlower : Int.realDotProduct π xy.1 ≤ Int.floor (u ⬝ᵥ b)) :
     1 ≤ mixed_gomory_fractional_cut_value A_I A_C b u xy := by
   let r : Fin m → ℝ := b - (A_I *ᵥ xy.1 + A_C *ᵥ xy.2)
   let s1 : ℝ := row_multiplier_pos u ⬝ᵥ r
@@ -328,7 +328,7 @@ private lemma mixedGomoryCutValidOnLowerBranch
     simp [row_multiplier_neg]
   have hs2_nonneg : 0 ≤ s2 :=
     dotProduct_nonneg_of_nonneg hneg_nonneg hr_nonneg
-  have hgapEq : s1 - s2 = u ⬝ᵥ b - split_dot π xy.1 := by
+  have hgapEq : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct π xy.1 := by
     simpa [r, s1, s2] using mixedRowSlackGapEq A_I A_C b u π hπ hAC xy
   have hgap : Int.fract (u ⬝ᵥ b) ≤ s1 - s2 := by
     rw [hgapEq, ← Int.self_sub_floor (u ⬝ᵥ b)]
@@ -350,7 +350,7 @@ private lemma mixedGomoryCutValidOnUpperBranch
     (hub_nonint : ¬ ∃ z : ℤ, u ⬝ᵥ b = (z : ℝ))
     (xy : MixedRealPoint nI nC)
     (hslack : A_I *ᵥ xy.1 + A_C *ᵥ xy.2 ≤ b)
-    (hupper : (Int.floor (u ⬝ᵥ b) : ℝ) + 1 ≤ split_dot π xy.1) :
+    (hupper : (Int.floor (u ⬝ᵥ b) : ℝ) + 1 ≤ Int.realDotProduct π xy.1) :
     1 ≤ mixed_gomory_fractional_cut_value A_I A_C b u xy := by
   let r : Fin m → ℝ := b - (A_I *ᵥ xy.1 + A_C *ᵥ xy.2)
   let s1 : ℝ := row_multiplier_pos u ⬝ᵥ r
@@ -371,7 +371,7 @@ private lemma mixedGomoryCutValidOnUpperBranch
     simp [row_multiplier_pos]
   have hs1_nonneg : 0 ≤ s1 :=
     dotProduct_nonneg_of_nonneg hpos_nonneg hr_nonneg
-  have hgapEq : s1 - s2 = u ⬝ᵥ b - split_dot π xy.1 := by
+  have hgapEq : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct π xy.1 := by
     simpa [r, s1, s2] using mixedRowSlackGapEq A_I A_C b u π hπ hAC xy
   have hgap : 1 - Int.fract (u ⬝ᵥ b) ≤ s2 - s1 := by
     have hfract :
@@ -382,7 +382,7 @@ private lemma mixedGomoryCutValidOnUpperBranch
               rw [Int.self_sub_floor]
         _ = (Int.floor (u ⬝ᵥ b) : ℝ) + 1 - u ⬝ᵥ b := by
               ring
-    have hreverseGap : s2 - s1 = split_dot π xy.1 - u ⬝ᵥ b := by
+    have hreverseGap : s2 - s1 = Int.realDotProduct π xy.1 - u ⬝ᵥ b := by
       linarith [hgapEq]
     rw [hfract, hreverseGap]
     linarith

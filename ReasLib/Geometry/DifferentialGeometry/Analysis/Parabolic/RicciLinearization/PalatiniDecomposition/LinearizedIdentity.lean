@@ -297,47 +297,6 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
   refine hCLM.congr (fun p _ => ?_)
   rfl
 
-private lemma lrWindowOneThree_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
-    (hB1 : b 1 ≤ B) :
-    Combinatorics.boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
-  classical
-  have hB0 : 0 ≤ B := le_trans (hb 1) hB1
-  have hgrid0 : Combinatorics.boundedFactorGrid b 1 0 = 1 :=
-    Combinatorics.boundedFactorGrid_zero b 1
-  have hgrid1 : Combinatorics.boundedFactorGrid b 1 1 = b 1 := by
-    rw [Combinatorics.boundedFactorGrid]
-    rw [Finset.sum_range_succ, Finset.sum_range_one]
-    rw [show Finset.Nat.antidiagonalTuple 0 1 = ∅ from
-      Finset.Nat.antidiagonalTuple_zero_succ 0]
-    rw [show Finset.Nat.antidiagonalTuple 1 1 = {![1]} from
-      Finset.Nat.antidiagonalTuple_one 1]
-    rw [Finset.filter_empty, Finset.sum_empty]
-    rw [Finset.filter_singleton]
-    rw [ite_eq_left (by decide : ∀ m : Fin 1, (![1] : Fin 1 → ℕ) m ≤ 1)]
-    rw [Finset.sum_singleton]
-    rw [Fin.prod_univ_one]
-    norm_num
-  have hgrid2 : Combinatorics.boundedFactorGrid b 1 2 = b 1 * b 1 := by
-    rw [Combinatorics.boundedFactorGrid]
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_one]
-    rw [show Finset.Nat.antidiagonalTuple 0 2 = ∅ from
-      Finset.Nat.antidiagonalTuple_zero_succ 1]
-    rw [show Finset.Nat.antidiagonalTuple 1 2 = {![2]} from
-      Finset.Nat.antidiagonalTuple_one 2]
-    rw [Finset.filter_empty, Finset.sum_empty]
-    rw [Finset.filter_singleton]
-    rw [ite_eq_right (by decide : ¬ ∀ m : Fin 1, (![2] : Fin 1 → ℕ) m ≤ 1)]
-    rw [Finset.sum_empty]
-    have h22 : (Finset.Nat.antidiagonalTuple 2 2).filter
-        (fun e : Fin 2 → ℕ => ∀ m, e m ≤ 1) = {![1, 1]} := by
-      decide
-    rw [h22, Finset.sum_singleton, Fin.prod_univ_two]
-    change (0 : ℝ) + 0 + b (![1, 1] 0) * b (![1, 1] 1) = b 1 * b 1
-    norm_num
-  rw [Combinatorics.boundedFactorGridWindow, Finset.sum_range_succ, Finset.sum_range_succ,
-    Finset.sum_range_one, hgrid0, hgrid1, hgrid2]
-  nlinarith [hb 1, hB1, hB0, sq_nonneg (b 1 - B)]
-
 theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceResidual_order0_bounds
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
@@ -417,7 +376,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
     have hb1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
         ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob * R) ^ 2 :=
       hCsob T hR hball 1 le_rfl x
-    exact lrWindowOneThree_le
+    exact Combinatorics.Internal.boundedFactorGridWindow_one_three_le
       (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
         ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x))
       (fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _)

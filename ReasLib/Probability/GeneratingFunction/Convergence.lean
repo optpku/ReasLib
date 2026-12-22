@@ -242,8 +242,7 @@ theorem pgfConvergesOnUnitInterval_of_massConvergesTo (μn : ℕ → PMF ℕ) (�
       funext n
       simp [probabilityGeneratingFunctionReal_apply, tsum_toReal_eq_one]
     rw [hconst]
-    simpa [probabilityGeneratingFunctionReal_apply, tsum_toReal_eq_one] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (1 : ℝ)) atTop (𝓝 (1 : ℝ)))
+    simp [probabilityGeneratingFunctionReal_apply, tsum_toReal_eq_one]
   · have hzlt : z < 1 := lt_of_le_of_ne hz1 hzEq
     -- For `0 ≤ z < 1`, use dominated convergence with the geometric majorant `z^k`.
     simpa [probabilityGeneratingFunctionReal_apply] using

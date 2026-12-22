@@ -952,7 +952,7 @@ lemma conjugate_subgradient_eval_eq_gradient_point
         rcases hconj_finite z with ⟨hz_ne_bot, hz_lt_top⟩
         exact ⟨hz_lt_top, hz_ne_bot⟩
     -- Finite-valuedness everywhere identifies the interior with `Set.univ`.
-    simpa [hfinite_domain_univ]
+    simp [hfinite_domain_univ]
   have hx_primal : xDual ∈ subdifferential (conjugate_function_primal f) v := by
     have hφ_apply (z : E) : φ z = (InnerProductSpace.toDualMap ℝ E z : Module.Dual ℝ E) := by
       ext w
@@ -974,7 +974,7 @@ lemma conjugate_subgradient_eval_eq_gradient_point
     have hsubset :
         (fun z : E ↦ conjugate_function f (φ z)) = (conjugate_function_primal f) := by
       funext z
-      simpa [hφ_apply z] using (conjugate_function_primal_apply f z).symm
+      simp [hφ_apply z]
     simpa [hsubset, hφdual] using hpullback
   have hx_strong :
       InnerProductSpace.toDual ℝ E xBar ∈ strongDualSubdifferential (conjugate_function_primal f) v := by
@@ -1148,7 +1148,7 @@ lemma dual_block_problem_to_dual_based_problem :
   let e := PiLp.continuousLinearEquiv (2 : ENNReal) ℝ (fun _ : Fin p ↦ E)
   have hsum_proper :
       IsProperExtendedRealFunction (separableSum g) :=
-    separableSum_proper g h_problem.g_proper
+    separableSum_proper g (hf_proper := h_problem.g_proper)
   have hsum_closed :
       LowerSemicontinuous (separableSum g) :=
     separableSum_closed g h_problem.g_closed
@@ -1350,8 +1350,8 @@ lemma dual_block_minimization_view_block_partial_gradient_spec
       block_coordinate_slice (DualBlockMinimizationView.smoothTerm f) w i =
         fun d : E ↦ φ ((∑ j : Fin p, w j) + d) := by
     funext d
-    simp [block_coordinate_slice_apply, DualBlockMinimizationView.smoothTerm_apply, φ,
-      sum_block_coordinate_update, add_comm, add_left_comm, add_assoc]
+    simp [block_coordinate_slice_apply, φ,
+      sum_block_coordinate_update, add_comm]
   -- Route correction: rewrite the block slice through the aggregated block-sum normal form before
   -- consuming the composed derivative.
   rw [hslice]
@@ -1411,7 +1411,6 @@ lemma dual_block_minimization_view_block_partial_gradient_lipschitz
         ≤ (1 / (σ : ℝ)) * ‖∑ j : Fin p, w j - ∑ j : Fin p, block_coordinate_update w i d j‖ :=
       hgrad'
     _ = (σ⁻¹ : ℝ) * ‖d‖ := by
-      simp [sum_block_coordinate_update, sub_eq_add_neg, add_comm, add_left_comm, add_assoc,
-        norm_neg]
+      simp [sum_block_coordinate_update, sub_eq_add_neg, add_comm, norm_neg]
 
 end

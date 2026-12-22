@@ -11,8 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.CoveringAtlas
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.CountableAtlas
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 
-
-
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
@@ -24,7 +22,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
-local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 abbrev tangentOrientationCover (hdim : Module.finrank ℝ E = n) :=
   (DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, E) M) hdim).TotalSpace
@@ -32,10 +30,8 @@ abbrev tangentOrientationCover (hdim : Module.finrank ℝ E = n) :=
 abbrev TangentOrientationCover (hdim : Module.finrank ℝ E = n) :=
   tangentOrientationCover (M := M) hdim
 
-
 def tangentOrientationProjection (hdim : Module.finrank ℝ E = n) :
     tangentOrientationCover (M := M) hdim → M := TotalSpace.proj
-
 
 def tangentOrientationFiberEquiv (hdim : Module.finrank ℝ E = n) (x : M) :
     (tangentOrientationProjection (M := M) hdim ⁻¹' {x}) ≃
@@ -49,11 +45,9 @@ def tangentOrientationFiberEquiv (hdim : Module.finrank ℝ E = n) (x : M) :
     rfl
   right_inv _ := rfl
 
-
 theorem tangentOrientationProjection_isCoveringMap (hdim : Module.finrank ℝ E = n) :
     IsCoveringMap (tangentOrientationProjection (M := M) hdim) :=
   DifferentialGeometry.VectorBundle.orientationCore_isCoveringMap (tangentBundleCore 𝓘(ℝ, E) M) hdim
-
 
 def tangentOrientationFiberEquivBool (hdim : Module.finrank ℝ E = n) (x : M) :
     (tangentOrientationProjection (M := M) hdim ⁻¹' {x}) ≃ Bool :=
@@ -72,12 +66,10 @@ theorem tangentOrientation_chart (hdim : Module.finrank ℝ E = n) (c x : M)
   exact DifferentialGeometry.VectorBundle.orientationCore_localTriv
     (tangentBundleCore 𝓘(ℝ, E) M) hdim (achart E c) x hx o
 
-
 theorem tangentOrientationCover_t2Space [T2Space M] (hdim : Module.finrank ℝ E = n) :
     T2Space (tangentOrientationCover (M := M) hdim) :=
   DifferentialGeometry.Topology.Covering.t2Space_of_isCoveringMap
     (tangentOrientationProjection_isCoveringMap hdim)
-
 
 theorem tangentOrientationCover_secondCountable [SecondCountableTopology M]
     (hdim : Module.finrank ℝ E = n) :
@@ -156,24 +148,20 @@ def tangentOrientationChartedSpace (hdim : Module.finrank ℝ E = n) :
     ChartedSpace E (tangentOrientationCover (M := M) hdim) :=
   coveringChartedSpace (H := E) (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph
 
-
 theorem tangentOrientation_isManifold (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     IsManifold 𝓘(ℝ, E) ∞ (tangentOrientationCover (M := M) hdim) :=
   covering_isManifold (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph 𝓘(ℝ, E)
-
 
 def tangentOrientationSheet (hdim : Module.finrank ℝ E = n) (c : M)
     (o : Orientation ℝ E (Fin n)) : OpenPartialHomeomorph (tangentOrientationCover (M := M) hdim) M :=
   DifferentialGeometry.Topology.Covering.sheet
     ((DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, E) M) hdim).localTriv (achart E c)) o
 
-
 theorem tangentOrientationSheets_disjoint (hdim : Module.finrank ℝ E = n) (c : M)
     (o : Orientation ℝ E (Fin n)) :
     Disjoint (tangentOrientationSheet hdim c o).source (tangentOrientationSheet hdim c (-o)).source :=
   DifferentialGeometry.Topology.Covering.sheet_disjoint _ (Module.Ray.ne_neg_self o)
-
 
 theorem tangentOrientationSheets_union (hdim : Module.finrank ℝ E = n) (c : M)
     (o : Orientation ℝ E (Fin n)) :
@@ -181,7 +169,6 @@ theorem tangentOrientationSheets_union (hdim : Module.finrank ℝ E = n) (c : M)
       tangentOrientationProjection hdim ⁻¹' (chartAt E c).source :=
   DifferentialGeometry.Topology.Covering.sheet_union _ o (-o)
     (fun q => q.eq_or_eq_neg o (by simpa using hdim.symm))
-
 
 theorem tangentOrientationSheet_smooth_inverse (hdim : Module.finrank ℝ E = n) (c : M)
     (o : Orientation ℝ E (Fin n)) :
@@ -200,7 +187,6 @@ theorem tangentOrientation_section (hdim : Module.finrank ℝ E = n)
   ⟨covering_section_contMDiff (tangentOrientationProjection_isCoveringMap hdim).isLocalHomeomorph
       𝓘(ℝ, E) s hs,
     DifferentialGeometry.VectorBundle.compatibleOrientation_of_section (tangentBundleCore 𝓘(ℝ, E) M) hdim s hs⟩
-
 
 theorem tangentOrientationCover_secondCountable_of_compact [CompactSpace M]
     (hdim : Module.finrank ℝ E = n) :

@@ -174,7 +174,7 @@ theorem TensorH1ComplToTensorL2_injective_three
 
 theorem smoothEigen_h1_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 s) :
     smoothToTensorH1Compl (I := I) (M := M) g 0 s
         ⟨eigenvectorSmooth (I := I) (M := M) g 0 s i⟩ =
@@ -195,7 +195,7 @@ theorem smoothEigen_h1_eq
 omit [BoundarylessManifold I M] in
 theorem eigenvectorSmooth_eq_basis
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : Parabolic.TensorHeatEquation.TensorEigenIdx g r s) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx g r s) :
     (eigenvectorSmooth g r s i : TensorL2 r s g) =
       tensorResolventHilbertEigenbasisSigma (tensorResolventL2_isCompactOperator g r s) i := by
   rw [tensorResolventHilbertEigenbasisSigma_apply, eigenvectorSmooth_toL2]
@@ -203,8 +203,8 @@ theorem eigenvectorSmooth_eq_basis
 omit [BoundarylessManifold I M] in
 theorem tensorL2Coeff_eigenvectorSmooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [DecidableEq (Parabolic.TensorHeatEquation.TensorEigenIdx g r s)]
-    (i j : Parabolic.TensorHeatEquation.TensorEigenIdx g r s) :
+    [DecidableEq (Parabolic.TensorSpectral.TensorEigenIdx g r s)]
+    (i j : Parabolic.TensorSpectral.TensorEigenIdx g r s) :
     tensorL2Coeff (tensorResolventL2_isCompactOperator g r s)
       (eigenvectorSmooth g r s j : TensorL2 r s g) i = if i = j then 1 else 0 := by
   rw [tensorL2Coeff_eq_inner, eigenvectorSmooth_eq_basis]
@@ -215,10 +215,10 @@ omit [BoundarylessManifold I M] in
 /-- Coordinates of a finite sum of smooth eigenvectors in any tensor rank. -/
 theorem tensorL2Coeff_sum_eigenvectorSmooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [DecidableEq (Parabolic.TensorHeatEquation.TensorEigenIdx g r s)]
-    (F : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g r s))
-    (c : Parabolic.TensorHeatEquation.TensorEigenIdx g r s → ℝ)
-    (i : Parabolic.TensorHeatEquation.TensorEigenIdx g r s) :
+    [DecidableEq (Parabolic.TensorSpectral.TensorEigenIdx g r s)]
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx g r s))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx g r s → ℝ)
+    (i : Parabolic.TensorSpectral.TensorEigenIdx g r s) :
     tensorL2Coeff (tensorResolventL2_isCompactOperator g r s)
       (SmoothCcTensor.toL2 (∑ j ∈ F, c j • eigenvectorSmooth g r s j)) i =
       if i ∈ F then c i else 0 := by
@@ -231,11 +231,11 @@ theorem oneMinus_coeff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 s))
     (T : SmoothCcTensor g 0 s)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 s) :
     tensorL2Coeff (I := I) (M := M) h_compact
         (SmoothCcTensor.toL2 (oneMinusConnLapSmooth (I := I) g 0 s T)) i =
-      (1 + Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      (1 + Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda
           (I := I) (M := M) i) *
         tensorL2Coeff (I := I) (M := M) h_compact
           (SmoothCcTensor.toL2 T) i := by
@@ -265,11 +265,11 @@ theorem rawLap_coeff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 s))
     (T : SmoothCcTensor g 0 s)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g 0 s) :
     tensorL2Coeff (I := I) (M := M) h_compact
         (SmoothCcTensor.toL2 (rawTensorConnLapSmooth (I := I) g 0 s T)) i =
-      (- Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      (- Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda
           (I := I) (M := M) i) *
         tensorL2Coeff (I := I) (M := M) h_compact
           (SmoothCcTensor.toL2 T) i := by
@@ -287,7 +287,7 @@ theorem rawLap_coeff
 /-- Every smooth covariant eigenmode satisfies the rough Laplace equation. -/
 theorem rawTensorConnLapSmooth_eigenvectorSmooth
     (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (i : Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s) :
+    (i : Parabolic.TensorSpectral.TensorEigenIdx g 0 s) :
     rawTensorConnLapSmooth g 0 s (eigenvectorSmooth g 0 s i) =
       (-TensorEigenIdx.lambda i) • eigenvectorSmooth g 0 s i := by
   classical
@@ -305,7 +305,7 @@ theorem oneMinusIter_coeff
     (h_compact : IsCompactOperator
       (tensorResolventL2 g₀ 0 s))
     (S : SmoothCcTensor g₀ 0 s)
-    (m : Parabolic.TensorHeatEquation.TensorEigenIdx
+    (m : Parabolic.TensorSpectral.TensorEigenIdx
       g₀ 0 s) (k : ℕ) :
     tensorL2Coeff h_compact
         (SmoothCcTensor.toL2 (oneMinusConnLapSmoothIter g₀ 0 s k S)) m =
@@ -326,7 +326,7 @@ theorem rawIter_coeff
     (h_compact : IsCompactOperator
       (tensorResolventL2 g₀ 0 s))
     (S : SmoothCcTensor g₀ 0 s)
-    (m : Parabolic.TensorHeatEquation.TensorEigenIdx
+    (m : Parabolic.TensorSpectral.TensorEigenIdx
       g₀ 0 s) (i : ℕ) :
     tensorL2Coeff h_compact
         (SmoothCcTensor.toL2 (rawTensorConnLapIter g₀ 0 s i S)) m =

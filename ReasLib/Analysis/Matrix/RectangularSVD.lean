@@ -232,8 +232,7 @@ private lemma rectangularDiagonal_perm_extension_apply
             Matrix (Fin n) (Fin n) ℝ)ᵀ) =
           ((σn⁻¹).permMatrix ℝ) := by
       -- The transpose of a permutation matrix is the permutation matrix of the inverse.
-      simpa [permutationOrthogonalMatrix] using
-        (Matrix.transpose_permMatrix (R := ℝ) (σ := σn))
+      simp [permutationOrthogonalMatrix]
     have hright :=
       congrFun
         (Matrix.vecMul_permMatrix (R := ℝ) (σ := σn⁻¹)
@@ -286,7 +285,7 @@ private lemma rectangularDiagonal_perm_extension_apply
                 simpa [hij] using hσn
               -- On the common diagonal block, both extensions hit the same permuted coordinate.
               rw [rectangularDiagonal_apply]
-              simpa [eL, eR, hij, hσm, hσn']
+              simp [eL, eR, hij, hσm, hσn']
             · by_cases hi : i.1 < min m n
               · by_cases hj : j.1 < min m n
                 · let eL : Fin (min m n) ↪ Fin m := Fin.castLEEmb (Nat.min_le_left m n)
@@ -526,7 +525,7 @@ lemma rectangularDiagonal_eq_orthogonalMap_abs_descending
                       Matrix.orthogonalGroup (Fin n) ℝ) :
                       Matrix (Fin n) (Fin n) ℝ)ᵀ)) := by
                 rw [hperm]
-                simp [Matrix.mul_assoc]
+                simp
             _ =
               ((rectangularSignOrthogonal (m := m) (n := n) x *
                   permutationOrthogonalMatrix σm :

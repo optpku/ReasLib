@@ -332,7 +332,7 @@ private lemma zero_feasible :
   refine ⟨0, ?_⟩
   intro t
   -- Evaluating the homogeneous inequalities at the zero vector gives equality.
-  simp [row_dotProduct]
+  simp
 
 /-- The lifted target pair lies in the closure of the vertical cone generated
 by the zero-lifted parabola rows, since the target inequality is valid. -/

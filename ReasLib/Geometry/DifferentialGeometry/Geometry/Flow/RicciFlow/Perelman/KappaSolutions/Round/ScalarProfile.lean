@@ -25,14 +25,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance scalarProfileTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientReducedVolumeTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance scalarProfileCharted : ChartedSpace H F.M := F.charted
-local instance scalarProfileSmooth : IsManifold I ∞ F.M := F.smooth
-local instance scalarProfileC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance scalarProfileT2 : T2Space F.M := F.t2
-local instance scalarProfileSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem scalar_profile_eq_of_shrinking_spherical_space_form_flow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := I) F) :

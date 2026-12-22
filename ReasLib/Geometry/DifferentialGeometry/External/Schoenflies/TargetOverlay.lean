@@ -970,8 +970,8 @@ theorem IsArcBetween.exists_two_mem_diff {A : Set Plane} {p q : Plane}
   let y := f (2 / 3)
   have hxI : (1 / 3 : ℝ) ∈ unitInterval := by norm_num [unitInterval]
   have hyI : (2 / 3 : ℝ) ∈ unitInterval := by norm_num [unitInterval]
-  have hzeroI : (0 : ℝ) ∈ unitInterval := zero_mem_I
-  have honeI : (1 : ℝ) ∈ unitInterval := one_mem_I
+  have hzeroI : (0 : ℝ) ∈ unitInterval := unitInterval.zero_mem
+  have honeI : (1 : ℝ) ∈ unitInterval := unitInterval.one_mem
   have hxA : x ∈ A := by
     rw [← himage]
     exact ⟨1 / 3, hxI, rfl⟩

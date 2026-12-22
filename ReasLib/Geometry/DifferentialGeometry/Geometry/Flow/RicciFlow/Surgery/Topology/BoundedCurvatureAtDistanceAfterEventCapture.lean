@@ -81,106 +81,6 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem exists_window_point_of_edist_le {p : CutoffParameters}
-    (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
-    (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
-    (hacc : p.modelAccuracy ≤ 1 / 2) (j : Fin H.eventCount)
-    (b : (H.toHistory.event j).RetainedBoundaryIndex) {M dd Dcap Dstar : ℝ}
-    (hsM : ((records j).static b).neck.scale ≤ 4 * M)
-    (hDstar : Dcap ≤ Dstar) (hDmodel : Dstar ≤ p.modelRadius)
-    (xz : standardCapWindow p.modelRadius) (hxzn : ‖xz.val‖ ≤ StandardCap.transitionEnd)
-    (q : (H.toHistory.stage j.succ).Carrier)
-    (hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
-      (((records j).static b).window xz) q ≤ ENNReal.ofReal dd)
-    (hdd0 : 0 ≤ dd) (hwin : 2 * StandardCap.transitionEnd + Real.sqrt (8 * M) * dd < Dcap) :
-    ∃ x : standardCapWindow p.modelRadius,
-      ‖x.val‖ < Dcap ∧ ((records j).static b).window x = q := by
-  obtain ⟨x₀, δ, kk, d, w, -, hinner, -⟩ := hcan j b
-  have hspos : 0 < ((records j).static b).neck.scale := ((records j).static b).neck.scale_pos
-  have hlocW : IsLocalDiffeomorph ThreeModel ThreeModel ∞ ((records j).static b).window :=
-    DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
-      ((records j).static b).window_smooth.contMDiff
-      (fun q => (((records j).static b).window_smooth.isImmersion.isImmersionAt
-        q).mfderiv_injective (by simp)) rfl
-  have hinjW := ((records j).static b).window_smooth.isEmbedding.injective
-  have hsmall := w.properties.window_close
-  change Geometry.Metric.metricDerivENormSupOn
-    {y : standardCapWindow p.modelRadius |
-      (riemannianEDistOf StandardCap.metric 0 y.val).toReal < p.modelRadius} p.modelOrder
-    w.windowMetric (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius))
-      (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) <
-        ENNReal.ofReal p.modelAccuracy at hsmall
-  simp only [StandardCap.distance_zero] at hsmall
-  rw [H.toHistory.event_output j] at hinner
-  have hTE := StandardCap.transitionEnd_pos
-  set sc := ((records j).static b).neck.scale with hsc
-  have hL : 0 < Real.sqrt (2 * sc) := Real.sqrt_pos.mpr (by positivity)
-  have hU : 0 < Real.sqrt (2 / sc) := Real.sqrt_pos.mpr (by positivity)
-  have hLU : Real.sqrt (2 * sc) * Real.sqrt (2 / sc) = 2 := by
-    rw [← Real.sqrt_mul (by positivity), show 2 * sc * (2 / sc) = 2 * 2 by field_simp,
-      Real.sqrt_mul_self (by norm_num)]
-  have hL8 : Real.sqrt (2 * sc) ≤ Real.sqrt (8 * M) := Real.sqrt_le_sqrt (by linarith)
-  have hsqrt8 : 0 ≤ Real.sqrt (8 * M) := Real.sqrt_nonneg _
-  have hkey : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖ + dd) < Dcap := by
-    have h1 : Real.sqrt (2 * sc) * dd ≤ Real.sqrt (8 * M) * dd :=
-      mul_le_mul_of_nonneg_right hL8 hdd0
-    have h2 : Real.sqrt (2 * sc) * (Real.sqrt (2 / sc) * ‖xz.val‖) ≤
-        2 * StandardCap.transitionEnd := by
-      rw [← mul_assoc, hLU]
-      linarith
-    nlinarith
-  have hxzD : ‖xz.val‖ < Dcap := by
-    have h0 : 0 ≤ Real.sqrt (8 * M) * dd := mul_nonneg (Real.sqrt_nonneg _) hdd0
-    linarith
-  have hgap : Real.sqrt (2 / sc) * ‖xz.val‖ + dd < Dcap / Real.sqrt (2 * sc) := by
-    rw [lt_div_iff₀ hL]
-    linarith
-  set r' := (Dcap / Real.sqrt (2 * sc) - (Real.sqrt (2 / sc) * ‖xz.val‖ + dd)) / 2 with hr'
-  have hmargin : Real.sqrt (2 / sc) * ‖xz.val‖ + dd + r' < Dcap / Real.sqrt (2 * sc) := by
-    rw [hr']
-    linarith
-  have hr'pos : 0 < r' := by
-    rw [hr']
-    linarith
-  have hbd : ∀ x : standardCapWindow p.modelRadius, ‖x.val‖ < p.modelRadius →
-      ∀ v : TangentSpace ThreeModel x,
-        (1 - p.modelAccuracy) * StandardCap.metric.inner x.val v v ≤
-            w.windowMetric.inner x v v ∧
-          w.windowMetric.inner x v v ≤
-            (1 + p.modelAccuracy) * StandardCap.metric.inner x.val v v := by
-    intro x hx v
-    have hn := Geometry.Metric.metricDerivNorm_lt_of_sup_lt _ _ _ _ _ hsmall (Nat.zero_le _)
-      (x := x) hx
-    simpa only [SmoothRiemannianMetric.restrictOpen_inner] using
-      Geometry.Metric.inner_bounds_of_metricDerivNorm_le
-        (StandardCap.metric.restrictOpen (standardCapWindow p.modelRadius)) w.windowMetric x
-        hn.le v
-  have hacc0 := p.modelAccuracy_pos
-  have hball := StandardCap.window_ball_subset_image_ball_of_metric_bounds
-    (H.toHistory.initialMetric j.succ) (D := p.modelRadius) (R := Dcap) (r := r')
-    (by linarith) hL hU hdd0 ((records j).static b).window hlocW hinjW
-    (fun x hx v => by
-      obtain ⟨hlo, -⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
-      have hi := hinner x v v
-      have hn := metric_inner_self_nonneg StandardCap.metric x.val v
-      rw [Real.sq_sqrt (by positivity)]
-      nlinarith)
-    (fun x hx v => by
-      obtain ⟨-, hup⟩ := hbd x (hx.trans_le (hDstar.trans hDmodel)) v
-      have hi := hinner x v v
-      have hn := metric_inner_self_nonneg StandardCap.metric x.val v
-      rw [Real.sq_sqrt (by positivity), div_mul_eq_mul_div, le_div_iff₀ hspos]
-      nlinarith)
-    xz hxzD (q) hnear hmargin
-  have hcenter : q ∈
-      riemannianBallOf (H.toHistory.initialMetric j.succ)
-        (q) r' := by
-    change riemannianEDistOf _ _ _ < ENNReal.ofReal r'
-    rw [riemannianEDistOf_self]
-    exact ENNReal.ofReal_pos.mpr hr'pos
-  obtain ⟨x, hxn, hxeq⟩ := hball hcenter
-  exact ⟨x, hxn, hxeq⟩
-
 theorem not_regularCrossing_of_not_mem_backwardSurvivorDomain (j : Fin H.eventCount)
     {q : (H.stage j.succ).Carrier}
     (hq : q ∉ H.toHistory.backwardSurvivorDomain j.castSucc j.succ j.castSucc_lt_succ.le) :
@@ -226,7 +126,7 @@ theorem capWindowPoint_at_event_of_edist_le {p : CutoffParameters}
       rw [((records j).static b).scalar_eq, ← hzc, H.toHistory.event_output j]
       exact hM
     linarith [hscale j b zc]
-  obtain ⟨x, hxn, hxeq⟩ := H.exists_window_point_of_edist_le records hcan hacc j b hsM le_rfl
+  obtain ⟨x, hxn, hxeq⟩ := Internal.exists_window_point_of_edist_le H records hcan hacc j b hsM le_rfl
     hDmodel xz hxzn y (by rw [hxz, ← hzc]; exact hnear) hdd hwin
   refine ⟨j, le_rfl, BackwardPointTrace.singleton H.toHistory j.succ y, b, x,
     (BackwardPointTrace.singleton H.toHistory j.succ y).endpoint_eq.trans hxeq.symm,

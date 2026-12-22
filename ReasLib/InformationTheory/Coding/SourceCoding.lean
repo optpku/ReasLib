@@ -15,6 +15,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import all ReasLib.InformationTheory.Entropy
 
 /-!
 # Entropy bounds for prefix source codes
@@ -40,11 +41,6 @@ open scoped BigOperators
 namespace InformationTheory.PrefixCode
 
 variable {E : Type*}
-
-/-- A natural radix `b ≥ 2` has real value greater than one. -/
-private theorem nat_base_one_lt (b : ℕ) (hb : 2 ≤ b) : (1 : ℝ) < b := by
-  have h : (1 : ℕ) < b := lt_of_lt_of_le one_lt_two hb
-  exact_mod_cast h
 
 /-- For a finite source law `p` and a radix `b ≥ 2`, the real base-`b` entropy of `p`
 is at most the expected length of every prefix code over `Fin b`. -/
@@ -76,7 +72,7 @@ theorem existsNatBaseLengthsOfSubprobability [Fintype E]
         ((LogBase.ofNat b hb).val ^ (-(ℓ e : ℝ))) ≤ q e := by
       have hle_log : (-(ℓ e : ℝ)) ≤ Real.logb (LogBase.ofNat b hb).val (q e) := by
         linarith
-      exact (Real.le_logb_iff_rpow_le (nat_base_one_lt b hb) (hq_pos e)).mp hle_log
+      exact (Real.le_logb_iff_rpow_le (LogBase.natCast_one_lt b hb) (hq_pos e)).mp hle_log
     calc
       ((1 / b : ℝ) ^ ℓ e) = ((1 / b : ℝ) ^ (ℓ e : ℝ)) := by
         rw [Real.rpow_natCast]
@@ -96,7 +92,7 @@ theorem existsNatBaseLengthsOfSubprobability [Fintype E]
             simpa using Finset.single_le_sum (fun x _ ↦ le_of_lt (hq_pos x)) (Finset.mem_univ e)
           _ ≤ 1 := hq_sum
       have hlog_nonpos : Real.logb (LogBase.ofNat b hb).val (q e) ≤ 0 := by
-        exact (Real.logb_le_iff_le_rpow (nat_base_one_lt b hb) (hq_pos e)).2 (by simpa)
+        exact (Real.logb_le_iff_le_rpow (LogBase.natCast_one_lt b hb) (hq_pos e)).2 (by simpa)
       linarith
     exact (Nat.ceil_lt_add_one hnonneg).le
   have hkraft : ∑ e : E, ((1 / b : ℝ) ^ ℓ e) ≤ 1 := by
@@ -152,7 +148,7 @@ private theorem shannonLengthInNatBase_le_entropy_term [Finite E]
     simpa using (ENNReal.toReal_le_toReal (p.apply_ne_top e) ENNReal.one_ne_top).2
       (p.coe_le_one e)
   have hlog_nonpos : Real.logb (LogBase.ofNat b hb).val (p e).toReal ≤ 0 := by
-    exact (Real.logb_le_iff_le_rpow (nat_base_one_lt b hb) hq_pos).2 (by simpa)
+    exact (Real.logb_le_iff_le_rpow (LogBase.natCast_one_lt b hb) hq_pos).2 (by simpa)
   have hnonneg : 0 ≤ -Real.logb (LogBase.ofNat b hb).val (p e).toReal := by
     linarith
   simpa [shannonLengthInNatBase, hp] using (Nat.ceil_lt_add_one hnonneg).le
@@ -172,7 +168,7 @@ private theorem shannonMassInNatBase_le_toReal [Finite E]
     have hle_log : (-(shannonLengthInNatBase b hb p e : ℝ)) ≤
         Real.logb (LogBase.ofNat b hb).val (p e).toReal := by
       linarith
-    exact (Real.le_logb_iff_rpow_le (nat_base_one_lt b hb) hq_pos).mp hle_log
+    exact (Real.le_logb_iff_rpow_le (LogBase.natCast_one_lt b hb) hq_pos).mp hle_log
   calc
     ((1 / b : ℝ) ^ shannonLengthInNatBase b hb p e) =
         ((1 / b : ℝ) ^ (shannonLengthInNatBase b hb p e : ℝ)) := by
@@ -321,7 +317,7 @@ private theorem shannonSupportExpectedLengthInNatBase_eq_entropy_of_kraft_eq_one
           Real.logb (LogBase.ofNat b hb).val (p e).toReal =
             -(shannonLengthInNatBase b hb p e : ℝ) := by
         have hself : Real.logb (LogBase.ofNat b hb).val (b : ℝ) = 1 := by
-          exact Real.logb_self_eq_one (nat_base_one_lt b hb)
+          exact Real.logb_self_eq_one (LogBase.natCast_one_lt b hb)
         rw [← hmass e hp, Real.logb_pow, one_div, Real.logb_inv, hself]
         ring
       rw [hlog]
@@ -363,7 +359,7 @@ theorem exists_lengths_le_entropyInBase_add_one [Fintype E]
   · obtain ⟨k, hk⟩ : ∃ k : ℕ, ((1 / b : ℝ) ^ k) < 1 - K := by
       -- Strict slack in the support Kraft sum leaves room for a deep zero-mass tail.
       exact exists_pow_lt_of_lt_one (sub_pos.mpr hKlt) (by
-        simpa [one_div] using inv_lt_one_of_one_lt₀ (nat_base_one_lt b hb))
+        simpa [one_div] using inv_lt_one_of_one_lt₀ (LogBase.natCast_one_lt b hb))
     let ℓ : E → ℕ := fun e ↦
       if hp : p e = 0 then k + τ ⟨e, hp⟩ else m e
     refine ⟨ℓ, ?_, ?_⟩

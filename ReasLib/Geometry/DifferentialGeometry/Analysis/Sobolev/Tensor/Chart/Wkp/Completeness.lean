@@ -51,60 +51,6 @@ private lemma ae_sum
       exact (heq i (Finset.mem_insert_self i t)).add
         (ih (fun j hj => heq j (Finset.mem_insert_of_mem hj)))
 
-private lemma memWkp_sum
-    {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {ι : Type*} (t : Finset ι)
-    (f : ι → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hf : ∀ i ∈ t, MemWkp (d := d) k p (f i) Ω) :
-    MemWkp (d := d) k p (fun x => ∑ i ∈ t, f i x) Ω := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact MemWkp_zero_fun (d := d) hp hΩ
-  | @insert i t hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact MemWkp.add (d := d) hp hΩ
-        (hf i (Finset.mem_insert_self i t))
-        (ih (fun j hj => hf j (Finset.mem_insert_of_mem hj)))
-
-private lemma wkpNorm_sum_le
-    {d k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
-    {ι : Type*} (t : Finset ι)
-    (f : ι → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hf : ∀ i ∈ t, MemWkp (d := d) k p (f i) Ω) :
-    iteratedWeakSobolevNorm (d := d) k p (fun x => ∑ i ∈ t, f i x) Ω ≤
-      ∑ i ∈ t, iteratedWeakSobolevNorm (d := d) k p (f i) Ω := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp only [Finset.sum_empty]
-      rw [wkpNorm_zero_fun_zero (d := d) hp hΩ]
-  | @insert i t hi ih =>
-      have htail_mem :
-          MemWkp (d := d) k p (fun x => ∑ j ∈ t, f j x) Ω :=
-        memWkp_sum (d := d) hp hΩ t f
-          (fun j hj => hf j (Finset.mem_insert_of_mem hj))
-      have hadd :
-          iteratedWeakSobolevNorm (d := d) k p
-              (fun x => f i x + ∑ j ∈ t, f j x) Ω ≤
-            iteratedWeakSobolevNorm (d := d) k p (f i) Ω +
-              iteratedWeakSobolevNorm (d := d) k p
-                (fun x => ∑ j ∈ t, f j x) Ω :=
-        wkpNorm_add_le (d := d) hp hΩ
-        (hf i (Finset.mem_insert_self i t))
-        htail_mem
-      have htail :
-          iteratedWeakSobolevNorm (d := d) k p
-              (fun x => ∑ j ∈ t, f j x) Ω ≤
-            ∑ j ∈ t, iteratedWeakSobolevNorm (d := d) k p (f j) Ω :=
-        ih (fun j hj => hf j (Finset.mem_insert_of_mem hj))
-      simpa only [Finset.sum_insert hi] using
-        hadd.trans (add_le_add_right htail
-          (iteratedWeakSobolevNorm (d := d) k p (f i) Ω))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma secComp_sum
     {r s : ℕ} {ι : Type*} (t : Finset ι)
@@ -307,13 +253,13 @@ theorem tensorLimit_mem
   have hinner : ∀ β, MemWkp (d := Module.finrank ℝ E) k p
       (fun y => ∑ Q : TensorCompIdx (E := E) r s, q β Q y)
       (chartTargetEuclid (I := I) (M := M) α) := fun β =>
-    memWkp_sum (d := Module.finrank ℝ E) hp
+    MemWkp.finset_sum (d := Module.finrank ℝ E) hp
       (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ (q β)
       (fun Q _ => hq_mem β Q)
   have hsum : MemWkp (d := Module.finrank ℝ E) k p
       (fun y => ∑ β ∈ Sf, ∑ Q : TensorCompIdx (E := E) r s, q β Q y)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    memWkp_sum (d := Module.finrank ℝ E) hp
+    MemWkp.finset_sum (d := Module.finrank ℝ E) hp
       (chartTargetEuclid_isOpen (I := I) (M := M) α) Sf
       (fun β y => ∑ Q : TensorCompIdx (E := E) r s, q β Q y)
       (fun β _ => hinner β)
@@ -444,17 +390,17 @@ theorem targetErr_tendsto
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
       (tensorErr_comp (I := I) (M := M) r s k hp u
         h_cauchy n α P)]
-    refine (wkpNorm_sum_le (d := Module.finrank ℝ E) hp
+    refine (DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_sum_le (d := Module.finrank ℝ E) hp
       (chartTargetEuclid_isOpen (I := I) (M := M) α) Sf
       (fun β y => ∑ Q : TensorCompIdx (E := E) r s, q n β Q y)
       ?_).trans ?_
     · intro β _
-      exact memWkp_sum (d := Module.finrank ℝ E) hp
+      exact MemWkp.finset_sum (d := Module.finrank ℝ E) hp
         (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ
         (q n β) (fun Q _ => (hq n β Q).1)
     · refine Finset.sum_le_sum ?_
       intro β _
-      exact (wkpNorm_sum_le (d := Module.finrank ℝ E) hp
+      exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_sum_le (d := Module.finrank ℝ E) hp
         (chartTargetEuclid_isOpen (I := I) (M := M) α) Finset.univ
         (q n β) (fun Q _ => (hq n β Q).1)).trans
           (Finset.sum_le_sum (fun Q _ => (hq n β Q).2))

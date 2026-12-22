@@ -115,8 +115,6 @@ theorem x_ne_x (h : IsK33Config G x y e) (hik : i ≠ k) : x i ≠ x k :=
 theorem y_ne_y (h : IsK33Config G x y e) (hjl : j ≠ l) : y j ≠ y l :=
   fun he ↦ hjl (h.y_injective he)
 
-theorem x_ne_y (h : IsK33Config G x y e) (i j : Fin 3) : x i ≠ y j := h.ne i j
-
 theorem y_ne_x (h : IsK33Config G x y e) (j i : Fin 3) : y j ≠ x i := (h.ne i j).symm
 
 /-- **The nine edges carry nine different names.** This is not an axiom of the configuration:
@@ -180,7 +178,7 @@ namespace IsK33Config
 /-- The detour of the six-cycle is a path. Each freshness clause says that the vertex a step
 departs from is none of the six vertices the rest of the detour meets. -/
 theorem hexDetour_isPath (h : IsK33Config G x y e) : G.IsPath (x 0) (hexDetour e) (y 0) := by
-  have h5 : G.IsPath (x 1) [e 1 0] (y 0) := .single (h.isLink 1 0) (h.x_ne_y 1 0)
+  have h5 : G.IsPath (x 1) [e 1 0] (y 0) := .single (h.isLink 1 0) (h.ne 1 0)
   have h4 : G.IsPath (y 1) [e 1 1, e 1 0] (y 0) := by
     refine .cons (h.isLink 1 1).symm h5 (h.notMem_walkVertices (h.y_ne_x 1 1) ?_)
     rintro f hf
@@ -188,12 +186,12 @@ theorem hexDetour_isPath (h : IsK33Config G x y e) : G.IsPath (x 0) (hexDetour e
     rcases hf with rfl
     exact ⟨1, 0, rfl, h.y_ne_x 1 1, h.y_ne_y (by decide)⟩
   have h3 : G.IsPath (x 2) [e 2 1, e 1 1, e 1 0] (y 0) := by
-    refine .cons (h.isLink 2 1) h4 (h.notMem_walkVertices (h.x_ne_y 2 1) ?_)
+    refine .cons (h.isLink 2 1) h4 (h.notMem_walkVertices (h.ne 2 1) ?_)
     rintro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
     rcases hf with rfl | rfl
-    · exact ⟨1, 1, rfl, h.x_ne_x (by decide), h.x_ne_y 2 1⟩
-    · exact ⟨1, 0, rfl, h.x_ne_x (by decide), h.x_ne_y 2 0⟩
+    · exact ⟨1, 1, rfl, h.x_ne_x (by decide), h.ne 2 1⟩
+    · exact ⟨1, 0, rfl, h.x_ne_x (by decide), h.ne 2 0⟩
   have h2 : G.IsPath (y 2) [e 2 2, e 2 1, e 1 1, e 1 0] (y 0) := by
     refine .cons (h.isLink 2 2).symm h3 (h.notMem_walkVertices (h.y_ne_x 2 2) ?_)
     rintro f hf
@@ -202,14 +200,14 @@ theorem hexDetour_isPath (h : IsK33Config G x y e) : G.IsPath (x 0) (hexDetour e
     · exact ⟨2, 1, rfl, h.y_ne_x 2 2, h.y_ne_y (by decide)⟩
     · exact ⟨1, 1, rfl, h.y_ne_x 2 1, h.y_ne_y (by decide)⟩
     · exact ⟨1, 0, rfl, h.y_ne_x 2 1, h.y_ne_y (by decide)⟩
-  refine .cons (h.isLink 0 2) h2 (h.notMem_walkVertices (h.x_ne_y 0 2) ?_)
+  refine .cons (h.isLink 0 2) h2 (h.notMem_walkVertices (h.ne 0 2) ?_)
   rintro f hf
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
   rcases hf with rfl | rfl | rfl | rfl
-  · exact ⟨2, 2, rfl, h.x_ne_x (by decide), h.x_ne_y 0 2⟩
-  · exact ⟨2, 1, rfl, h.x_ne_x (by decide), h.x_ne_y 0 1⟩
-  · exact ⟨1, 1, rfl, h.x_ne_x (by decide), h.x_ne_y 0 1⟩
-  · exact ⟨1, 0, rfl, h.x_ne_x (by decide), h.x_ne_y 0 0⟩
+  · exact ⟨2, 2, rfl, h.x_ne_x (by decide), h.ne 0 2⟩
+  · exact ⟨2, 1, rfl, h.x_ne_x (by decide), h.ne 0 1⟩
+  · exact ⟨1, 1, rfl, h.x_ne_x (by decide), h.ne 0 1⟩
+  · exact ⟨1, 0, rfl, h.x_ne_x (by decide), h.ne 0 0⟩
 
 /-- **The six-cycle is a cycle**, presented through the edge `e 0 0`. -/
 theorem hexagon_isCycleThrough (h : IsK33Config G x y e) :
@@ -280,19 +278,19 @@ theorem arcA_isPath (h : IsK33Config G x y e) (s : Fin 3) :
     G.IsPath (x s) (arcA e s) (y (s + 1)) := by
   have hab : s ≠ s + 1 := by revert s; decide
   have p3 : G.IsPath (x (s + 1)) [e (s + 1) (s + 1)] (y (s + 1)) :=
-    .single (h.isLink (s + 1) (s + 1)) (h.x_ne_y _ _)
+    .single (h.isLink (s + 1) (s + 1)) (h.ne _ _)
   have p2 : G.IsPath (y s) [e (s + 1) s, e (s + 1) (s + 1)] (y (s + 1)) := by
     refine .cons (h.isLink (s + 1) s).symm p3 (h.notMem_walkVertices (h.y_ne_x _ _) ?_)
     rintro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
     rcases hf with rfl
     exact ⟨s + 1, s + 1, rfl, h.y_ne_x _ _, h.y_ne_y hab⟩
-  refine .cons (h.isLink s s) p2 (h.notMem_walkVertices (h.x_ne_y _ _) ?_)
+  refine .cons (h.isLink s s) p2 (h.notMem_walkVertices (h.ne _ _) ?_)
   rintro f hf
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
   rcases hf with rfl | rfl
-  · exact ⟨s + 1, s, rfl, h.x_ne_x hab, h.x_ne_y _ _⟩
-  · exact ⟨s + 1, s + 1, rfl, h.x_ne_x hab, h.x_ne_y _ _⟩
+  · exact ⟨s + 1, s, rfl, h.x_ne_x hab, h.ne _ _⟩
+  · exact ⟨s + 1, s + 1, rfl, h.x_ne_x hab, h.ne _ _⟩
 
 /-- The second of the two paths is a path. -/
 theorem arcB_isPath (h : IsK33Config G x y e) (s : Fin 3) :
@@ -300,19 +298,19 @@ theorem arcB_isPath (h : IsK33Config G x y e) (s : Fin 3) :
   have hac : s ≠ s + 2 := by revert s; decide
   have hcb : s + 2 ≠ s + 1 := by revert s; decide
   have q3 : G.IsPath (x (s + 2)) [e (s + 2) (s + 1)] (y (s + 1)) :=
-    .single (h.isLink (s + 2) (s + 1)) (h.x_ne_y _ _)
+    .single (h.isLink (s + 2) (s + 1)) (h.ne _ _)
   have q2 : G.IsPath (y (s + 2)) [e (s + 2) (s + 2), e (s + 2) (s + 1)] (y (s + 1)) := by
     refine .cons (h.isLink (s + 2) (s + 2)).symm q3 (h.notMem_walkVertices (h.y_ne_x _ _) ?_)
     rintro f hf
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
     rcases hf with rfl
     exact ⟨s + 2, s + 1, rfl, h.y_ne_x _ _, h.y_ne_y hcb⟩
-  refine .cons (h.isLink s (s + 2)) q2 (h.notMem_walkVertices (h.x_ne_y _ _) ?_)
+  refine .cons (h.isLink s (s + 2)) q2 (h.notMem_walkVertices (h.ne _ _) ?_)
   rintro f hf
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hf
   rcases hf with rfl | rfl
-  · exact ⟨s + 2, s + 2, rfl, h.x_ne_x hac, h.x_ne_y _ _⟩
-  · exact ⟨s + 2, s + 1, rfl, h.x_ne_x hac, h.x_ne_y _ _⟩
+  · exact ⟨s + 2, s + 2, rfl, h.x_ne_x hac, h.ne _ _⟩
+  · exact ⟨s + 2, s + 1, rfl, h.x_ne_x hac, h.ne _ _⟩
 
 end IsK33Config
 
@@ -441,7 +439,7 @@ theorem chords_disjoint (h : IsK33Config G x y e) (hd : IsDrawing G drawing) (hs
   have hne2 : s + 1 ≠ t + 1 := fun hc ↦ hst (by simpa using hc)
   rcases h.inc_elim hincs with rfl | rfl <;> rcases h.inc_elim hinct with hh | hh
   · exact (h.x_ne_x hne1) hh
-  · exact (h.x_ne_y s (t + 1)) hh
+  · exact (h.ne s (t + 1)) hh
   · exact (h.y_ne_x (s + 1) t) hh
   · exact (h.y_ne_y hne2) hh
 
@@ -488,7 +486,7 @@ theorem arcs_inter (h : IsK33Config G x y e) (hd : IsDrawing G drawing) (s : Fin
       (h.isLink r.1 r.2).edge_mem (h.e_ne (hne s q hq r hr)) hpq hpr
     rcases h.inc_elim hincq with hh | hh <;> rcases h.inc_elim hincr with hh' | hh'
     · exact Or.inl (hh.trans (by rw [h1 s q hq r hr (h.x_injective (hh.symm.trans hh'))]))
-    · exact absurd (hh.symm.trans hh') (h.x_ne_y _ _)
+    · exact absurd (hh.symm.trans hh') (h.ne _ _)
     · exact absurd (hh.symm.trans hh') (h.y_ne_x _ _)
     · exact Or.inr (hh.trans (by rw [h2 s q hq r hr (h.y_injective (hh.symm.trans hh'))]))
   · rintro p (rfl | rfl)
@@ -523,7 +521,7 @@ theorem chords_alternate (h : IsK33Config G x y e) (hd : IsDrawing G drawing) (s
   · exact mem_arcA_iff.2 ⟨(s + 1, s), by simp [arcAPairs],
       (hd.edge_isArcBetween (h.isLink (s + 1) s)).left_mem⟩
   · rintro (hc | hc)
-    exacts [h.x_ne_x hs1 hc, h.x_ne_y _ _ hc]
+    exacts [h.x_ne_x hs1 hc, h.ne _ _ hc]
   · rw [hsucc]
     exact mem_arcB_iff.2 ⟨(s + 2, s + 2), by simp [arcBPairs],
       (hd.edge_isArcBetween (h.isLink (s + 2) (s + 2))).right_mem⟩

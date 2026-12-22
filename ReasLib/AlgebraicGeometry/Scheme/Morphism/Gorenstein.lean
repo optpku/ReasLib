@@ -50,12 +50,7 @@ namespace Gorenstein
 
 variable {X Y : Scheme.{u}}
 
-/-- Every Gorenstein scheme morphism is flat. -/
-instance instFlat (f : X ⟶ Y) [h : Gorenstein f] : Flat f := h.toFlat
-
-/-- Every fibre of a Gorenstein scheme morphism is a Gorenstein scheme. -/
-instance instFiber (f : X ⟶ Y) [h : Gorenstein f] (y : Y) :
-    Scheme.Gorenstein (f.fiber y) := h.fiberGorenstein y
+attribute [instance] AlgebraicGeometry.Gorenstein.fiberGorenstein
 
 end Gorenstein
 

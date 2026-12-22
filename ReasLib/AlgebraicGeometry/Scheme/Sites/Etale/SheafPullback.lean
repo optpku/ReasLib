@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPullback
 
 /-!
@@ -30,13 +31,6 @@ universe u
 namespace AlgebraicGeometry.Scheme.Etale
 
 variable {X Y : Scheme.{u}}
-
-/-- Small-étale pushforward of abelian sheaves along a morphism of schemes. -/
-noncomputable abbrev smallEtalePushforwardAb (f : X ⟶ Y) :
-    Sheaf X.smallEtaleTopology AddCommGrpCat.{u} ⥤
-      Sheaf Y.smallEtaleTopology AddCommGrpCat.{u} :=
-  (Scheme.smallEtalePullback f).sheafPushforwardContinuous
-    AddCommGrpCat.{u} Y.smallEtaleTopology X.smallEtaleTopology
 
 /-- The comma categories of affine étale base change have colimits of sets. -/
 instance affineBaseChangeType_hasColimitsOfShape (f : X ⟶ Y) (U : X.Etaleᵒᵖ) :
@@ -66,7 +60,7 @@ instance smallEtaleDirectImage_isRightAdjoint (f : X ⟶ Y) :
 
 /-- Small-étale direct image of abelian sheaves has a left adjoint. -/
 instance smallEtalePushforwardAb_isRightAdjoint (f : X ⟶ Y) :
-    (smallEtalePushforwardAb f).IsRightAdjoint :=
+    (smallEtalePushforwardAb.{u, u} f).IsRightAdjoint :=
   (abelianAdjunctionDirectImage f).isRightAdjoint
 
 end AlgebraicGeometry.Scheme.Etale

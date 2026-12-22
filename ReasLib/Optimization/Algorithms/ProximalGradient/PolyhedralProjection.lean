@@ -61,8 +61,6 @@ variable {n p : ℕ}
 
 open EuclideanSpace (upperBoxClamp)
 
-
-
 /-- The admissible constant stepsize parameters for the polyhedral projection problem, specialized
 to strong-convexity modulus `σ = 1`. -/
 abbrev PolyhedralProjectionStepsizeParameter
@@ -243,8 +241,7 @@ theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq_real
   let xBar := polyhedral_projection_primal_point A d y
   have hbar : xBar - d = A.transpose.toEuclideanLin y := by
     -- Reuse the explicit primal-point normal form while keeping the proof at the `xBar` center.
-    simpa [xBar, polyhedral_projection_primal_point] using
-      add_sub_cancel (A.transpose.toEuclideanLin y) d
+    simp [xBar, polyhedral_projection_primal_point]
   have hsplit :
       inner ℝ x' (A.transpose.toEuclideanLin y) =
         inner ℝ (A.transpose.toEuclideanLin y) (x' - xBar) +
@@ -260,7 +257,7 @@ theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq_real
           (1 / 2 : ℝ) * ‖(x' - xBar : EuclideanSpace ℝ (Fin n))‖ ^ (2 : ℕ) := by
     -- Translate the quadratic penalty from `d` to the center `xBar`.
     simpa [xBar, polyhedral_projection_primal_point] using
-      quadratic_translate_identity d xBar x'
+      InnerProductSpace.half_norm_sub_sq_translate d xBar x'
   have hconst :
       (1 / 2 : ℝ) * ‖xBar‖ ^ (2 : ℕ) =
         (1 / 2 : ℝ) * ‖d‖ ^ (2 : ℕ) +
@@ -268,7 +265,7 @@ theorem polyhedral_projection_affine_minus_quadratic_eq_constant_sub_sq_real
           (1 / 2 : ℝ) * ‖A.transpose.toEuclideanLin y‖ ^ (2 : ℕ) := by
     -- The constant term is the same translation identity evaluated at the center.
     simpa [xBar, polyhedral_projection_primal_point] using
-      quadratic_translate_identity (0 : EuclideanSpace ℝ (Fin n)) d xBar
+      InnerProductSpace.half_norm_sub_sq_translate (0 : EuclideanSpace ℝ (Fin n)) d xBar
   -- Route correction: close the completed square from the two explicit normal-form bridges above.
   nlinarith [hsplit, hquad, hconst]
 
@@ -382,7 +379,7 @@ theorem upperBoxClamp_mem_projection_mapping_upper_box
   have hclamp_mem :
       upperBoxClamp s b ∈ {z : EuclideanSpace ℝ (Fin p) | ∀ i : Fin p, z i ≤ b i} := by
     intro i
-    simpa [EuclideanSpace.upperBoxClamp] using (min_le_right (s i) (b i))
+    simp [EuclideanSpace.upperBoxClamp]
   refine
     (mem_projection_mapping_iff_inner_le_zero
       {z : EuclideanSpace ℝ (Fin p) | ∀ i : Fin p, z i ≤ b i}
@@ -719,23 +716,7 @@ theorem polyhedral_projection_fdpg_isFastDualProximalGradientPrimalTrajectory
   · intro k
     exact polyhedral_projection_fdpg_w_succ A b d L y0 k
 
-/-- The constructed polyhedral projection iterates form a fast dual proximal-gradient
-primal trajectory for quadratic fidelity and the upper-box indicator. -/
-instance instPolyhedralProjectionFDPGIsFastDualProximalGradientPrimalTrajectory
-    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) (d : EuclideanSpace ℝ (Fin n))
-    (L : PolyhedralProjectionStepsizeParameter A) (y0 : EuclideanSpace ℝ (Fin p)) :
-    IsFastDualProximalGradientPrimalTrajectory
-      (denoising_data_fidelity d)
-      (δ_ {z : EuclideanSpace ℝ (Fin p) | ∀ i : Fin p, z i ≤ b i})
-      A.toEuclideanLin
-      (1 : PosReal)
-      L
-      y0
-      (polyhedral_projection_fdpg_u A b d L y0)
-      (polyhedral_projection_fdpg_y A b d L y0)
-      (polyhedral_projection_fdpg_w A b d L y0)
-      fista_momentum_sequence :=
-  polyhedral_projection_fdpg_isFastDualProximalGradientPrimalTrajectory A b d L y0
+attribute [instance] polyhedral_projection_fdpg_isFastDualProximalGradientPrimalTrajectory
 
 end
 

@@ -99,15 +99,9 @@ lemma incidenceMatrix_mulVec
     (incidenceMatrix.map (Int.castRingHom ℝ)) *ᵥ x =
       ![x 0 + x 1 + x 3, x 0 + x 2 + x 4, x 1 + x 2 + x 5, x 3 + x 4 + x 5] := by
   ext i
-  fin_cases i
-  · simpa [incidenceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [incidenceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [incidenceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [incidenceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
+  fin_cases i <;>
+    simp [incidenceMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
+      add_assoc, add_comm]
 
 /-- The stacked `≤`-system matrix evaluates on a vector `x` to the ten
 explicit covering and nonnegativity left-hand sides. -/
@@ -118,27 +112,9 @@ lemma constraintMatrix_mulVec
         -x 0, -x 1, -x 2, -x 3, -x 4, -x 5] := by
   -- Evaluate the fixed `10 × 6` matrix row by row once, so later proofs can rewrite cleanly.
   ext i
-  fin_cases i
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
-      add_assoc, add_left_comm, add_comm]
+  fin_cases i <;>
+    simp [constraintMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_six,
+      add_assoc, add_comm]
 
 /-- The dual row vector `y` applied to the stacked constraint matrix
 produces the six explicit column equations used in the dual system. -/
@@ -149,19 +125,9 @@ lemma vecMul_constraintMatrix
         -(y 1 + y 3 + y 8), -(y 2 + y 3 + y 9)] := by
   -- The fixed column formulas are proved once by extensionality over `Fin 6`.
   ext j
-  fin_cases j
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
-  · simpa [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
-      add_assoc, add_left_comm, add_comm]
+  fin_cases j <;>
+    simp [constraintMatrix, Matrix.vecMul, dotProduct, sum_univ_ten,
+      add_assoc, add_comm]
 
 /-- The dual objective against the stacked right-hand side is exactly
 the negative sum of the four covering variables. -/
@@ -169,8 +135,8 @@ lemma constraintRhs_dot
     (y : Fin 10 → ℝ) :
     y ⬝ᵥ (fun i ↦ (constraintRhs i : ℝ)) = -(y 0 + y 1 + y 2 + y 3) := by
   -- Only the first four right-hand-side coordinates are nonzero.
-  simpa [dotProduct, constraintRhs, sum_univ_ten,
-    add_assoc, add_left_comm, add_comm]
+  simp [dotProduct, constraintRhs, sum_univ_ten,
+    add_assoc, add_comm]
 
 /-- The edge-cover polyhedron is the feasible region of the rational `≤`-system
 with coefficient blocks `-A` and `-I`. -/
@@ -781,9 +747,9 @@ private lemma coordinate_le_one_of_extremePoint
       -- feasible.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h1, h3, hk']
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h2, h4, hk']
       · simp [r]
         linarith
@@ -802,9 +768,9 @@ private lemma coordinate_le_one_of_extremePoint
       -- Increasing one coordinate preserves every inequality immediately.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h1, h3]
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h2, h4]
       · simp [r]
         linarith
@@ -836,11 +802,11 @@ private lemma coordinate_le_one_of_extremePoint
       -- remain feasible.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h0, h3, hk']
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h2, h5, hk']
       · simp [r]
         linarith
@@ -857,11 +823,11 @@ private lemma coordinate_le_one_of_extremePoint
       -- Increasing one coordinate preserves every inequality immediately.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h0, h3]
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h2, h5]
       · simp [r]
         linarith
@@ -893,9 +859,9 @@ private lemma coordinate_le_one_of_extremePoint
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h0, h4, hk']
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h1, h5, hk']
       · simp [r]
         linarith
@@ -914,9 +880,9 @@ private lemma coordinate_le_one_of_extremePoint
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h0, h4]
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h1, h5]
       · simp [r]
         linarith
@@ -946,13 +912,13 @@ private lemma coordinate_le_one_of_extremePoint
       -- remain feasible.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h0, h1, hk']
       · simp [r]
         linarith
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h4, h5, hk']
       · simpa [r] using h0
       · simpa [r] using h1
@@ -967,13 +933,13 @@ private lemma coordinate_le_one_of_extremePoint
       -- Increasing one coordinate preserves every inequality immediately.
       refine (mem_rational_presentation_iff).2 ?_
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h0, h1]
       · simp [r]
         linarith
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h4, h5]
       · simpa [r] using h0
       · simpa [r] using h1
@@ -1003,11 +969,11 @@ private lemma coordinate_le_one_of_extremePoint
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h0, h2, hk']
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h3, h5, hk']
       · simpa [r] using h0
       · simpa [r] using h1
@@ -1024,11 +990,11 @@ private lemma coordinate_le_one_of_extremePoint
       refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h0, h2]
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h3, h5]
       · simpa [r] using h0
       · simpa [r] using h1
@@ -1060,9 +1026,9 @@ private lemma coordinate_le_one_of_extremePoint
         linarith
       · simp [r]
         linarith
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h1, h2, hk']
-      · simp [r, ε, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, ε, sub_eq_add_neg, add_assoc, add_comm]
         linarith [h3, h4, hk']
       · simpa [r] using h0
       · simpa [r] using h1
@@ -1081,9 +1047,9 @@ private lemma coordinate_le_one_of_extremePoint
         linarith
       · simp [r]
         linarith
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h1, h2]
-      · simp [r, add_assoc, add_left_comm, add_comm]
+      · simp [r, add_assoc, add_comm]
         linarith [h3, h4]
       · simpa [r] using h0
       · simpa [r] using h1
@@ -1177,13 +1143,13 @@ private lemma adjacentPair01_cases
       · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h013
       · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h024
       · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h125
-      · simp [r, hx3_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      · simp [r, hx3_eq, sub_eq_add_neg, add_left_comm, add_comm]
         linarith [hε_le_x4, hε_le_x5, h4, h5]
       · simpa [r, sub_eq_add_neg] using h0
       · simpa [r, sub_eq_add_neg] using h1
       · simp [r, sub_eq_add_neg]
         linarith
-      · simpa [r, hx3_eq, sub_eq_add_neg] using h3
+      · simp [r, hx3_eq, sub_eq_add_neg]
       · simp [r, sub_eq_add_neg]
         linarith
       · simp [r, sub_eq_add_neg]
@@ -1198,13 +1164,13 @@ private lemma adjacentPair01_cases
       · simpa [r, add_assoc, add_left_comm, add_comm] using h013
       · simpa [r, add_assoc, add_left_comm, add_comm] using h024
       · simpa [r, add_assoc, add_left_comm, add_comm] using h125
-      · simp [r, hx3_eq, add_assoc, add_left_comm, add_comm]
+      · simp [r, hx3_eq, add_left_comm, add_comm]
         linarith [hε_le_x4, hε_le_x5, h4, h5]
       · simpa [r] using h0
       · simpa [r] using h1
       · simp [r]
         linarith
-      · simpa [r, hx3_eq] using h3
+      · simp [r, hx3_eq]
       · simp [r]
         linarith
       · simp [r]
@@ -1248,15 +1214,15 @@ private lemma adjacentPair01_cases
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx2_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_eq, sub_eq_add_neg, add_assoc, add_comm]
           linarith
         · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx3_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_eq, sub_eq_add_neg, add_assoc, add_comm]
           linarith [h5]
         · simpa [r, sub_eq_add_neg] using h0
         · simpa [r, sub_eq_add_neg] using h1
-        · simpa [r, hx2_eq, sub_eq_add_neg] using h2
-        · simpa [r, hx3_eq, sub_eq_add_neg] using h3
+        · simp [r, hx2_eq, sub_eq_add_neg]
+        · simp [r, hx3_eq, sub_eq_add_neg]
         · simp [r, sub_eq_add_neg]
           linarith
         · simpa [r, sub_eq_add_neg] using h5
@@ -1267,15 +1233,15 @@ private lemma adjacentPair01_cases
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx2_eq, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_eq, add_assoc, add_comm]
           linarith
         · simpa [r, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx3_eq, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_eq, add_assoc, add_comm]
           linarith [h5]
         · simpa [r] using h0
         · simpa [r] using h1
-        · simpa [r, hx2_eq] using h2
-        · simpa [r, hx3_eq] using h3
+        · simp [r, hx2_eq]
+        · simp [r, hx3_eq]
         · simp [r]
           linarith
         · simpa [r] using h5
@@ -1304,15 +1270,15 @@ private lemma adjacentPair01_cases
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h013
         · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h024
-        · simp [r, hx2_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_eq, sub_eq_add_neg, add_assoc, add_comm]
           linarith
-        · simp [r, hx3_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_eq, sub_eq_add_neg, add_assoc, add_comm]
           linarith [hx4_zero]
         · simpa [r, sub_eq_add_neg] using h0
         · simpa [r, sub_eq_add_neg] using h1
-        · simpa [r, hx2_eq, sub_eq_add_neg] using h2
-        · simpa [r, hx3_eq, sub_eq_add_neg] using h3
-        · simpa [r, hx4_zero, sub_eq_add_neg] using h4
+        · simp [r, hx2_eq, sub_eq_add_neg]
+        · simp [r, hx3_eq, sub_eq_add_neg]
+        · simp [r, hx4_zero]
         · simp [r, sub_eq_add_neg]
           linarith
       have hplus :
@@ -1322,15 +1288,15 @@ private lemma adjacentPair01_cases
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, add_assoc, add_left_comm, add_comm] using h013
         · simpa [r, add_assoc, add_left_comm, add_comm] using h024
-        · simp [r, hx2_eq, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_eq, add_assoc, add_comm]
           linarith
-        · simp [r, hx3_eq, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_eq, add_assoc, add_comm]
           linarith [hx4_zero]
         · simpa [r] using h0
         · simpa [r] using h1
-        · simpa [r, hx2_eq] using h2
-        · simpa [r, hx3_eq] using h3
-        · simpa [r, hx4_zero] using h4
+        · simp [r, hx2_eq]
+        · simp [r, hx3_eq]
+        · simp [r, hx4_zero]
         · simp [r]
           linarith
       have hr : r ≠ 0 := by
@@ -1496,36 +1462,36 @@ private lemma oppositePair05_cases
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx2_one, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_one, sub_eq_add_neg, add_assoc, add_comm]
           linarith
         · simpa [r, hx1_eq, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx3_one, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_one, hx5, sub_eq_add_neg, add_comm]
           linarith
         · simpa [r, sub_eq_add_neg] using h0
-        · simpa [r, hx1_eq, sub_eq_add_neg] using h1
-        · simpa [r, hx2_one, sub_eq_add_neg] using h2
-        · simpa [r, hx3_one, sub_eq_add_neg] using h3
+        · simp [r, hx1_eq]
+        · simp [r, hx2_one, sub_eq_add_neg]
+        · simp [r, hx3_one, sub_eq_add_neg]
         · simp [r, sub_eq_add_neg]
           linarith
-        · simpa [r, hx5, sub_eq_add_neg] using h5
+        · simp [r, hx5]
       have hplus :
           x + r ∈ rational_matrix_polyhedron
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx2_one, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_one, add_assoc, add_comm]
           linarith
         · simpa [r, hx1_eq, hx5, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx3_one, hx5, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_one, hx5, add_comm]
           linarith
         · simpa [r] using h0
-        · simpa [r, hx1_eq] using h1
-        · simpa [r, hx2_one] using h2
-        · simpa [r, hx3_one] using h3
+        · simp [r, hx1_eq]
+        · simp [r, hx2_one]
+        · simp [r, hx3_one]
         · simp [r]
           linarith
-        · simpa [r, hx5] using h5
+        · simp [r, hx5]
       have hr : r ≠ 0 := by
         intro hr0
         have hcoord := congrArg (fun v : Fin 6 → ℝ ↦ v 4) hr0
@@ -1561,37 +1527,37 @@ private lemma oppositePair05_cases
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · simp [r, hx1_one, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx1_one, sub_eq_add_neg, add_assoc, add_comm]
           linarith
         · simpa [r, hx2_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h024
         · simpa [r, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx4_one, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx4_one, hx5, sub_eq_add_neg, add_comm]
           linarith
         · simpa [r, sub_eq_add_neg] using h0
-        · simpa [r, hx1_one, sub_eq_add_neg] using h1
-        · simpa [r, hx2_eq, sub_eq_add_neg] using h2
+        · simp [r, hx1_one, sub_eq_add_neg]
+        · simp [r, hx2_eq]
         · simp [r, sub_eq_add_neg]
           linarith
-        · simpa [r, hx4_one, sub_eq_add_neg] using h4
-        · simpa [r, hx5, sub_eq_add_neg] using h5
+        · simp [r, hx4_one, sub_eq_add_neg]
+        · simp [r, hx5]
       have hplus :
           x + r ∈ rational_matrix_polyhedron
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · simp [r, hx1_one, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx1_one, add_assoc, add_comm]
           linarith
         · simpa [r, hx2_eq, add_assoc, add_left_comm, add_comm] using h024
         · simpa [r, hx5, add_assoc, add_left_comm, add_comm] using h125
-        · simp [r, hx4_one, hx5, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx4_one, hx5, add_comm]
           linarith
         · simpa [r] using h0
-        · simpa [r, hx1_one] using h1
-        · simpa [r, hx2_eq] using h2
+        · simp [r, hx1_one]
+        · simp [r, hx2_eq]
         · simp [r]
           linarith
-        · simpa [r, hx4_one] using h4
-        · simpa [r, hx5] using h5
+        · simp [r, hx4_one]
+        · simp [r, hx5]
       have hr : r ≠ 0 := by
         intro hr0
         have hcoord := congrArg (fun v : Fin 6 → ℝ ↦ v 3) hr0
@@ -1628,37 +1594,36 @@ private lemma oppositePair05_cases
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, hx1_one, hx3_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx4_one, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx4_one, sub_eq_add_neg, add_comm]
           linarith
-        · simp [r, hx1_one, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx1_one, hx5, sub_eq_add_neg, add_comm]
           linarith
-        · simpa [r, hx3_eq, hx4_one, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
-            using h345
+        · simp [r, hx3_eq, hx4_one, hx5, sub_eq_add_neg, add_comm]
         · simpa [r, sub_eq_add_neg] using h0
-        · simpa [r, hx1_one, sub_eq_add_neg] using h1
+        · simp [r, hx1_one, sub_eq_add_neg]
         · simp [r, sub_eq_add_neg]
           linarith
-        · simpa [r, hx3_eq, sub_eq_add_neg] using h3
-        · simpa [r, hx4_one, sub_eq_add_neg] using h4
-        · simpa [r, hx5, sub_eq_add_neg] using h5
+        · simp [r, hx3_eq]
+        · simp [r, hx4_one, sub_eq_add_neg]
+        · simp [r, hx5]
       have hplus :
           x + r ∈ rational_matrix_polyhedron
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
         · simpa [r, hx1_one, hx3_eq, add_assoc, add_left_comm, add_comm] using h013
-        · simp [r, hx4_one, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx4_one, add_comm]
           linarith
-        · simp [r, hx1_one, hx5, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx1_one, hx5, add_comm]
           linarith
-        · simpa [r, hx3_eq, hx4_one, hx5, add_assoc, add_left_comm, add_comm] using h345
+        · simp [r, hx3_eq, hx4_one, hx5, add_comm]
         · simpa [r] using h0
-        · simpa [r, hx1_one] using h1
+        · simp [r, hx1_one]
         · simp [r]
           linarith
-        · simpa [r, hx3_eq] using h3
-        · simpa [r, hx4_one] using h4
-        · simpa [r, hx5] using h5
+        · simp [r, hx3_eq]
+        · simp [r, hx4_one]
+        · simp [r, hx5]
       have hr : r ≠ 0 := by
         intro hr0
         have hcoord := congrArg (fun v : Fin 6 → ℝ ↦ v 2) hr0
@@ -1694,38 +1659,37 @@ private lemma oppositePair05_cases
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · simp [r, hx3_one, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_one, sub_eq_add_neg, add_comm]
           linarith
         · simpa [r, hx2_one, hx4_eq, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using h024
-        · simp [r, hx2_one, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_one, hx5, sub_eq_add_neg, add_comm]
           linarith
-        · simpa [r, hx3_one, hx4_eq, hx5, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
-            using h345
+        · simp [r, hx3_one, hx4_eq, hx5, sub_eq_add_neg, add_comm]
         · simpa [r, sub_eq_add_neg] using h0
         · simp [r, sub_eq_add_neg]
           linarith
-        · simpa [r, hx2_one, sub_eq_add_neg] using h2
-        · simpa [r, hx3_one, sub_eq_add_neg] using h3
-        · simpa [r, hx4_eq, sub_eq_add_neg] using h4
-        · simpa [r, hx5, sub_eq_add_neg] using h5
+        · simp [r, hx2_one, sub_eq_add_neg]
+        · simp [r, hx3_one, sub_eq_add_neg]
+        · simp [r, hx4_eq]
+        · simp [r, hx5]
       have hplus :
           x + r ∈ rational_matrix_polyhedron
             constraintMatrix constraintRhs := by
         refine (mem_rational_presentation_iff).2 ?_
         refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · simp [r, hx3_one, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx3_one, add_comm]
           linarith
         · simpa [r, hx2_one, hx4_eq, add_assoc, add_left_comm, add_comm] using h024
-        · simp [r, hx2_one, hx5, add_assoc, add_left_comm, add_comm]
+        · simp [r, hx2_one, hx5, add_comm]
           linarith
-        · simpa [r, hx3_one, hx4_eq, hx5, add_assoc, add_left_comm, add_comm] using h345
+        · simp [r, hx3_one, hx4_eq, hx5, add_comm]
         · simpa [r] using h0
         · simp [r]
           linarith
-        · simpa [r, hx2_one] using h2
-        · simpa [r, hx3_one] using h3
-        · simpa [r, hx4_eq] using h4
-        · simpa [r, hx5] using h5
+        · simp [r, hx2_one]
+        · simp [r, hx3_one]
+        · simp [r, hx4_eq]
+        · simp [r, hx5]
       have hr : r ≠ 0 := by
         intro hr0
         have hcoord := congrArg (fun v : Fin 6 → ℝ ↦ v 1) hr0
@@ -1776,8 +1740,8 @@ private lemma mem_explicitCoverSet_iff
 /-- The coordinate map `[0,2,1,4,3,5]` is injective. -/
 private lemma permA_injective :
     Function.Injective (fun i : Fin 6 ↦ ![(0 : Fin 6), 2, 1, 4, 3, 5] i) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> simpa using hij
+  unfold Function.Injective
+  decide
 
 /-- Swapping vertices `0` and `1` acts on edge coordinates by `(1 2)(3 4)`. -/
 private noncomputable def permA : Equiv.Perm (Fin 6) :=
@@ -1788,8 +1752,8 @@ private noncomputable def permA : Equiv.Perm (Fin 6) :=
 /-- The coordinate map `[1,0,2,3,5,4]` is injective. -/
 private lemma permB_injective :
     Function.Injective (fun i : Fin 6 ↦ ![(1 : Fin 6), 0, 2, 3, 5, 4] i) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> simpa using hij
+  unfold Function.Injective
+  decide
 
 /-- Swapping vertices `1` and `2` acts on edge coordinates by `(0 1)(4 5)`. -/
 private noncomputable def permB : Equiv.Perm (Fin 6) :=
@@ -1800,8 +1764,8 @@ private noncomputable def permB : Equiv.Perm (Fin 6) :=
 /-- The coordinate map `[0,3,4,1,2,5]` is injective. -/
 private lemma permC_injective :
     Function.Injective (fun i : Fin 6 ↦ ![(0 : Fin 6), 3, 4, 1, 2, 5] i) := by
-  intro i j hij
-  fin_cases i <;> fin_cases j <;> simpa using hij
+  unfold Function.Injective
+  decide
 
 /-- Swapping vertices `2` and `3` acts on edge coordinates by `(1 3)(2 4)`. -/
 private noncomputable def permC : Equiv.Perm (Fin 6) :=
@@ -1863,13 +1827,13 @@ private lemma preservesCovers_permA :
     -- Each explicit cover is sent to another explicit cover in the same seven-element list.
     rw [mem_explicitCoverSet_iff] at hx ⊢
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl (by ext k <;> fin_cases k <;> rfl)
-    · exact Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))
-    · exact Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k <;> fin_cases k <;> rfl))))))
+    · exact Or.inl (by ext k; fin_cases k <;> rfl)
+    · exact Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))
+    · exact Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k; fin_cases k <;> rfl))))))
   constructor
   · ext y
     constructor
@@ -1924,13 +1888,13 @@ private lemma preservesCovers_permB :
     -- The seven explicit covers are stable under this edge relabeling as well.
     rw [mem_explicitCoverSet_iff] at hx ⊢
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))
-    · exact Or.inl (by ext k <;> fin_cases k <;> rfl)
-    · exact Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k <;> fin_cases k <;> rfl))))))
+    · exact Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))
+    · exact Or.inl (by ext k; fin_cases k <;> rfl)
+    · exact Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k; fin_cases k <;> rfl))))))
   constructor
   · ext y
     constructor
@@ -1985,13 +1949,13 @@ private lemma preservesCovers_permC :
     -- The explicit list is again closed because the generator comes from a vertex swap of `K₄`.
     rw [mem_explicitCoverSet_iff] at hx ⊢
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact Or.inl (by ext k <;> fin_cases k <;> rfl)
-    · exact Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))
-    · exact Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))
-    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl)))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k <;> fin_cases k <;> rfl))))))
-    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k <;> fin_cases k <;> rfl))))))
+    · exact Or.inl (by ext k; fin_cases k <;> rfl)
+    · exact Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))
+    · exact Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))
+    · exact Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl)))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (by ext k; fin_cases k <;> rfl))))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (by ext k; fin_cases k <;> rfl))))))
   constructor
   · ext y
     constructor
@@ -2024,12 +1988,12 @@ private lemma relabel_trans_image
     -- Expand the composed relabeling once so the image witness is explicit.
     refine ⟨relabel τ x, ⟨x, hx, rfl⟩, ?_⟩
     ext k
-    simp [relabel, Equiv.trans_apply]
+    simp [relabel]
   · rintro ⟨z, ⟨x, hx, rfl⟩, rfl⟩
     -- Collapse the nested image witness back to the single composed relabeling.
     refine ⟨x, hx, ?_⟩
     ext k
-    simp [relabel, Equiv.trans_apply]
+    simp [relabel]
 
 /-- Relabelings preserving both the covering polyhedron and the explicit cover
 set are closed under composition. -/
@@ -2081,55 +2045,55 @@ private lemma zeroPairRepresentativePermutation
   · refine ⟨(Equiv.refl (Fin 6)), preservesCovers_refl, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp
+    · simp
   · refine ⟨permA, preservesCovers_permA, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [permA]
+    · simp [permA]
   · refine ⟨permC, preservesCovers_permC, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [permC]
+    · simp [permC]
   · refine ⟨(permA).trans permC,
       preservesCovers_trans preservesCovers_permA
         preservesCovers_permC, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permA, permC]
+    · simp [Equiv.trans_apply, permA, permC]
   · refine ⟨permA, preservesCovers_permA, ?_⟩
     right
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [permA]
+    · simp [permA]
   · refine ⟨permB, preservesCovers_permB, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [permB]
+    · simp [permB]
   · exact (hij rfl).elim
   · refine ⟨(permA).trans permB,
       preservesCovers_trans preservesCovers_permA
         preservesCovers_permB, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permA, permB]
+    · simp [Equiv.trans_apply, permA, permB]
   · refine ⟨(permC).trans permB,
       preservesCovers_trans preservesCovers_permC
         preservesCovers_permB, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
   · refine ⟨permB, preservesCovers_permB, ?_⟩
     right
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [permB]
+    · simp [permB]
   · refine ⟨((permA).trans permC).trans permB,
       preservesCovers_trans
         (preservesCovers_trans preservesCovers_permA
@@ -2144,8 +2108,8 @@ private lemma zeroPairRepresentativePermutation
         preservesCovers_permA, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permA, permB]
+    · simp [Equiv.trans_apply, permA, permB]
   · refine ⟨((permA).trans permB).trans permA,
       preservesCovers_trans
         (preservesCovers_trans preservesCovers_permA
@@ -2153,16 +2117,16 @@ private lemma zeroPairRepresentativePermutation
         preservesCovers_permA, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permA, permB]
+    · simp [Equiv.trans_apply, permA, permB]
   · exact (hij rfl).elim
   · refine ⟨(permB).trans permA,
       preservesCovers_trans preservesCovers_permB
         preservesCovers_permA, ?_⟩
     right
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permA, permB]
+    · simp [Equiv.trans_apply, permA, permB]
   · refine ⟨((permC).trans permB).trans permA,
       preservesCovers_trans
         (preservesCovers_trans preservesCovers_permC
@@ -2189,8 +2153,8 @@ private lemma zeroPairRepresentativePermutation
         preservesCovers_permC, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
   · refine ⟨((permB).trans permC).trans permB,
       preservesCovers_trans
         (preservesCovers_trans preservesCovers_permB
@@ -2198,15 +2162,15 @@ private lemma zeroPairRepresentativePermutation
         preservesCovers_permB, ?_⟩
     left
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
   · refine ⟨(permB).trans permC,
       preservesCovers_trans preservesCovers_permB
         preservesCovers_permC, ?_⟩
     right
     constructor
-    · simp [Equiv.trans_apply, permA, permB, permC]
-    · simp [Equiv.trans_apply, permA, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
+    · simp [Equiv.trans_apply, permB, permC]
   · exact (hij rfl).elim
   · refine ⟨((permA).trans permB).trans permC,
       preservesCovers_trans
@@ -2487,7 +2451,7 @@ theorem polyhedron_integral :
                 (mem_face_set_iff.mp hy).1)
             hr
             hx0F
-      simpa [hr_zero]
+      simp [hr_zero]
     · intro hr
       rcases Set.mem_singleton_iff.mp hr with rfl
       exact zero_mem_linealitySpace

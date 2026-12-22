@@ -94,6 +94,7 @@ theorem iUnion_quotient_subset [Module.Flat R N] :
       associatedPrimesOfModule S (N ⊗[R] M) :=
   Set.iUnion₂_subset fun _ hp ↦ quotient_subset_tensor hp
 
+omit [Module R N] [IsScalarTower R S N] in
 /-- The prime-quotient union is monotone under an injective map of source modules. -/
 private theorem iUnion_quotient_subset_of_injective
     {M' : Type*} [AddCommGroup M'] [Module R M']
@@ -133,7 +134,7 @@ private theorem associatedPrime_tensor_exists_finite_submodule [Module.Flat R N]
         (Submodule.injective_subtype M')
   calc
     q = Ideal.torsionOf S (N ⊗[R] M) (inclusionTensor x') := by
-      simpa [hx, inclusionTensor]
+      simp [hx, inclusionTensor]
     _ = Ideal.torsionOf S (N ⊗[R] M') x' :=
       Ideal.torsionOf_map_eq_of_injective hinjective x'
 
@@ -190,7 +191,7 @@ private theorem tensor_subset_iUnion_primeQuotients_of_filtration
       subst K
       change Ideal.IsAssociatedToModule S (N ⊗[R] (⊥ : Submodule R M)) q at hq
       rcases hq with ⟨hqPrime, z, hz⟩
-      letI : Subsingleton (N ⊗[R] (⊥ : Submodule R M)) := inferInstance
+      let : Subsingleton (N ⊗[R] (⊥ : Submodule R M)) := inferInstance
       have hz_zero : z = 0 := Subsingleton.elim _ _
       have htop : q = ⊤ := by rw [hz, hz_zero, Ideal.torsionOf_zero]
       exact (hqPrime.ne_top htop).elim

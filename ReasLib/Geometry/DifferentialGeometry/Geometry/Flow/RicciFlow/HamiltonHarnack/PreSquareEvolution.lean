@@ -28,11 +28,6 @@ private theorem sumSix_swap_cd
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Finset.sum_comm]
 
-private theorem sumTwo_swap
-    (F : Idx -> Idx -> Real) :
-    (∑ a, ∑ b, F a b) = ∑ a, ∑ b, F b a := by
-  rw [Finset.sum_comm]
-
 private theorem sumSix_lastTwo_first
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ f, F a b c d e f) =
@@ -73,11 +68,6 @@ private theorem sumSix_neg
 private theorem sumTwo_neg (F : Idx -> Idx -> Real) :
     (∑ a, ∑ b, -F a b) = -(∑ a, ∑ b, F a b) := by
   simp only [Finset.sum_neg_distrib]
-
-private theorem sumFour_mul (F : Idx -> Idx -> Idx -> Idx -> Real) (r : Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d * r) =
-      (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) * r := by
-  simp only [Finset.sum_mul]
 
 private theorem curvature_reaction_contraction
     (R : Idx -> Idx -> Idx -> Idx -> Real)
@@ -206,7 +196,7 @@ private theorem curvature_reaction_contraction
       calc
         (∑ a, ∑ b, R e b a f * U a b) =
             ∑ a, ∑ b, R e a b f * U b a := by
-          simpa only using sumTwo_swap (fun a b => R e b a f * U a b)
+          exact Finset.sum_comm (f := fun a b => R e b a f * U a b)
         _ = ∑ a, ∑ b, R a e b f * U a b := by
           refine Finset.sum_congr rfl fun a _ => ?_
           refine Finset.sum_congr rfl fun b _ => ?_
@@ -310,11 +300,6 @@ namespace Mixed
 
 variable {Idx : Type*} [Fintype Idx]
 
-private theorem sumTwo_swap
-    (F : Idx -> Idx -> Real) :
-    (∑ a, ∑ b, F a b) = ∑ a, ∑ b, F b a := by
-  rw [Finset.sum_comm]
-
 private theorem sumFive_swap_ab
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
@@ -365,39 +350,11 @@ private theorem sumFive_swap_second_third
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Finset.sum_comm]
 
-private theorem sumFour_first_last
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ b, ∑ a, ∑ c, ∑ d, F a b c d := Finset.sum_comm
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => Finset.sum_comm
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
-
-private theorem sumThree_cycle
-    (F : Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, F a b c) = ∑ a, ∑ b, ∑ c, F b c a := by
-  calc
-    (∑ a, ∑ b, ∑ c, F a b c) = ∑ a, ∑ c, ∑ b, F a b c := by
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ c, ∑ a, ∑ b, F a b c := Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ c, F b c a := by rfl
-
 private theorem sumFour_swap_ab
     (F : Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
       ∑ a, ∑ b, ∑ c, ∑ d, F b a c d := by
   rw [Finset.sum_comm]
-
-private theorem sumFour_neg
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, -F a b c d) =
-      -(∑ a, ∑ b, ∑ c, ∑ d, F a b c d) := by
-  simp only [Finset.sum_neg_distrib]
 
 private theorem sumFive_first_last
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
@@ -464,7 +421,7 @@ private theorem pre_square_mixed_contraction
       calc
         (∑ d, ∑ e, R a e d b * U d e) =
             ∑ d, ∑ e, R a d e b * U e d := by
-          simpa only using sumTwo_swap (fun d e => R a e d b * U d e)
+          exact Finset.sum_comm (f := fun d e => R a e d b * U d e)
         _ = ∑ d, ∑ e, R d a e b * U d e := by
           refine Finset.sum_congr rfl fun d _ => ?_
           refine Finset.sum_congr rfl fun e _ => ?_
@@ -686,7 +643,7 @@ private theorem mixed_evolution_contraction
   have hH2 : H2 = -H1 := by
     unfold H2 H1
     rw [sumFour_swap_ab]
-    rw [← sumFour_neg (fun a b c d =>
+    rw [← Tensor0SBundle.Internal.sum_four_neg (fun a b c d =>
       nablaR a a b d c * W b * U c d)]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
@@ -696,8 +653,8 @@ private theorem mixed_evolution_contraction
     ring
   have hH1 : H1 = Q := by
     unfold H1 Q
-    rw [sumFour_first_last]
-    conv_rhs => rw [sumThree_cycle]
+    rw [Internal.sum_cycle_four]
+    conv_rhs => rw [Fintype.Internal.sum_three_cycle]
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -819,41 +776,6 @@ namespace Covector
 
 variable {Idx : Type*} [Fintype Idx]
 
-private theorem sumFour_swap12
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F b a c d := by
-  rw [Finset.sum_comm]
-
-private theorem sumFour_swap23
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F a c b d := by
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.sum_comm]
-
-private theorem sumFour_rotate_pairs
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ a, ∑ b, ∑ c, ∑ d, F c d a b := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ a, ∑ c, ∑ b, ∑ d, F a b c d := by
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ c, ∑ a, ∑ b, ∑ d, F a b c d := Finset.sum_comm
-    _ = ∑ c, ∑ a, ∑ d, ∑ b, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => ?_
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => Finset.sum_comm
-    _ = ∑ a, ∑ b, ∑ c, ∑ d, F c d a b := by rfl
-
-private theorem sumFour_neg
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, -F a b c d) =
-      -(∑ a, ∑ b, ∑ c, ∑ d, F a b c d) := by
-  simp only [Finset.sum_neg_distrib]
-
 variable [DecidableEq Idx]
 
 private theorem hamilton_w2_derivative_terms
@@ -882,8 +804,8 @@ private theorem hamilton_w2_derivative_terms
   let D := ∑ a, ∑ b, (∑ e, nablaP e e a b) * W a * W b
   have hAR' : AR' = -AR := by
     unfold AR' AR
-    rw [sumFour_swap23]
-    rw [← sumFour_neg (fun e a b c =>
+    rw [Internal.sum4_swap23]
+    rw [← Tensor0SBundle.Internal.sum_four_neg (fun e a b c =>
       nablaP e a b c * Ric e a * W b * W c)]
     refine Finset.sum_congr rfl fun e _ => ?_
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -893,8 +815,8 @@ private theorem hamilton_w2_derivative_terms
     ring
   have hAD' : AD' = -AD := by
     unfold AD' AD
-    rw [sumFour_swap23]
-    rw [← sumFour_neg (fun e a b c =>
+    rw [Internal.sum4_swap23]
+    rw [← Tensor0SBundle.Internal.sum_four_neg (fun e a b c =>
       nablaP e a b c * (if e = a then (1 : Real) else 0) * W b * W c)]
     refine Finset.sum_congr rfl fun e _ => ?_
     refine Finset.sum_congr rfl fun a _ => ?_
@@ -936,7 +858,7 @@ private theorem hamilton_w2_derivative_terms
         (∑ a, ∑ b, ∑ c, ∑ d,
           Ric c d * nablaP c d a b * W a * W b) = AR := by
       unfold AR
-      rw [sumFour_rotate_pairs]
+      rw [PDE.RicciFlow.Internal.sum4Swap]
       refine Finset.sum_congr rfl fun a _ => ?_
       refine Finset.sum_congr rfl fun b _ => ?_
       refine Finset.sum_congr rfl fun c _ => ?_
@@ -945,7 +867,7 @@ private theorem hamilton_w2_derivative_terms
     have hSecond :
         (∑ a, ∑ b, ∑ c, ∑ d,
           Ric c d * nablaP c d b a * W a * W b) = AR := by
-      rw [sumFour_swap12]
+      rw [Mixed.sumFour_swap_ab]
       calc
         (∑ a, ∑ b, ∑ c, ∑ d,
             Ric c d * nablaP c d a b * W b * W a) =
@@ -1050,21 +972,6 @@ private theorem hamilton_w2_derivative_terms
   ring
 
 omit [DecidableEq Idx] in
-private theorem sumFive_swap12
-    (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F b a c d e := by
-  rw [Finset.sum_comm]
-
-omit [DecidableEq Idx] in
-private theorem sumFive_swap23
-    (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a c b d e := by
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.sum_comm]
-
-omit [DecidableEq Idx] in
 private theorem sumFive_swap34
     (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
@@ -1072,23 +979,6 @@ private theorem sumFive_swap34
   refine Finset.sum_congr rfl fun a _ => ?_
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Finset.sum_comm]
-
-omit [DecidableEq Idx] in
-private theorem sumFive_swap45
-    (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c e d := by
-  refine Finset.sum_congr rfl fun a _ => ?_
-  refine Finset.sum_congr rfl fun b _ => ?_
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [Finset.sum_comm]
-
-omit [DecidableEq Idx] in
-private theorem sumFive_neg
-    (F : Idx -> Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, -F a b c d e) =
-      -(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, F a b c d e) := by
-  simp only [Finset.sum_neg_distrib]
 
 omit [DecidableEq Idx] in
 private theorem hamilton_triangular_curvature_contraction
@@ -1114,8 +1004,9 @@ private theorem hamilton_triangular_curvature_contraction
     R a b d c * S e b * W a * S e d * W c
   have hT1 : T1 = T := by
     unfold T1 T
-    rw [sumFive_swap45, sumFive_swap34, sumFive_swap23,
-      sumFive_swap34, sumFive_swap45, sumFive_swap12, sumFive_swap23]
+    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34,
+      Mixed.sumFive_swap_second_third, sumFive_swap34, Tensor0SBundle.sum5_swap_fourth_last, Mixed.sumFive_swap_ab,
+      Mixed.sumFive_swap_second_third]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
@@ -1125,8 +1016,8 @@ private theorem hamilton_triangular_curvature_contraction
     ring
   have hT2 : T2 = -T := by
     unfold T2 T
-    rw [sumFive_swap23, sumFive_swap34, sumFive_swap12, sumFive_swap23]
-    rw [← sumFive_neg (fun a b c d e =>
+    rw [Mixed.sumFive_swap_second_third, sumFive_swap34, Mixed.sumFive_swap_ab, Mixed.sumFive_swap_second_third]
+    rw [← Mixed.sumFive_neg (fun a b c d e =>
       R a d e b * S c d * S c e * W a * W b)]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
@@ -1137,8 +1028,9 @@ private theorem hamilton_triangular_curvature_contraction
     ring
   have hT3 : T3 = -T := by
     unfold T3 T
-    rw [sumFive_swap45, sumFive_swap34, sumFive_swap12, sumFive_swap23]
-    rw [← sumFive_neg (fun a b c d e =>
+    rw [Tensor0SBundle.sum5_swap_fourth_last, sumFive_swap34, Mixed.sumFive_swap_ab,
+      Mixed.sumFive_swap_second_third]
+    rw [← Mixed.sumFive_neg (fun a b c d e =>
       R a d e b * S c d * S c e * W a * W b)]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
@@ -1149,7 +1041,7 @@ private theorem hamilton_triangular_curvature_contraction
     ring
   have hT4 : T4 = T := by
     unfold T4 T
-    rw [sumFive_swap34, sumFive_swap12, sumFive_swap23]
+    rw [sumFive_swap34, Mixed.sumFive_swap_ab, Mixed.sumFive_swap_second_third]
     refine Finset.sum_congr rfl fun a _ => ?_
     refine Finset.sum_congr rfl fun b _ => ?_
     refine Finset.sum_congr rfl fun c _ => ?_
@@ -1372,7 +1264,7 @@ private theorem hamilton_w2_p_square
         P c d a * P c d b * W a * W b) =
         ∑ a, ∑ b, ∑ c, ∑ d,
           P a b c * W c * (P a b d * W d) := by
-      rw [sumFour_rotate_pairs]
+      rw [PDE.RicciFlow.Internal.sum4Swap]
       refine Finset.sum_congr rfl fun a _ => ?_
       refine Finset.sum_congr rfl fun b _ => ?_
       refine Finset.sum_congr rfl fun c _ => ?_

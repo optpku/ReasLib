@@ -21,43 +21,6 @@ namespace DifferentialGeometry.Geometry.Topology
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-section Distance
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-private theorem edistOf_le_of_differential_contracting
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (f : M → N) (hf : ContMDiff I J ∞ f)
-    (hmetric : ∀ x v, h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤
-      g.inner x v v) (x y : M) :
-    riemannianEDistOf (I := J) h (f x) (f y) ≤ riemannianEDistOf (I := I) g x y := by
-  rw [edistOf_iInf, edistOf_iInf]
-  refine le_iInf fun γ => le_iInf fun hγ => ?_
-  have hmap : ContMDiff (𝓡∂ 1) J 1 (γ.map hf.continuous) := by
-    change ContMDiff (𝓡∂ 1) J 1 (f ∘ γ)
-    exact (hf.of_le (by simp)).comp hγ
-  refine iInf_le_of_le (γ.map hf.continuous) (iInf_le_of_le hmap ?_)
-  apply lintegral_mono
-  intro t
-  apply ENNReal.ofReal_le_ofReal
-  apply Real.sqrt_le_sqrt
-  have hd : mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1 =
-      mfderiv I J f (γ t) (mfderiv (𝓡∂ 1) I γ t 1) := by
-    change mfderiv (𝓡∂ 1) J (f ∘ γ) t 1 = _
-    exact mfderiv_comp_apply t (hf.mdifferentiable (by simp) (γ t))
-      (hγ.mdifferentiable one_ne_zero t) 1
-  change h.inner (f (γ t)) (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1)
-    (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1) ≤ _
-  rw [hd]
-  exact hmetric (γ t) _
-
-end Distance
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -164,12 +127,12 @@ theorem affineZeroLevelMetric_edist_eq (p₀ : {q : M // b q = 0}) :
       (IsRiemannianManifold.out (I := I) p.1 q.1).symm
   rw [← hambient]
   apply le_antisymm
-  · have hc := edistOf_le_of_differential_contracting g h
+  · have hc := riemannianEDistOf_le_of_differential_contracting g h
       (affineZeroLevelRetraction (I := I) g hEnorm hb hunit hH)
       (affineZeroLevelRetraction_contMDiff (I := I) g hEnorm hb hunit hH p₀)
       (affineZeroLevelRetraction_metric_le (I := I) g hEnorm hb hunit hH p₀) p.1 q.1
     simpa only [affineZeroLevelRetraction_inclusion] using hc
-  · exact edistOf_le_of_differential_contracting h g Subtype.val
+  · exact riemannianEDistOf_le_of_differential_contracting h g Subtype.val
       (affineZeroLevel_inclusion_contMDiff (I := I) g hEnorm hb hunit hH p₀)
       (fun x v => (affineZeroLevelMetric_inner (I := I) g hEnorm hb hunit hH p₀ x v v).symm.le)
       p q

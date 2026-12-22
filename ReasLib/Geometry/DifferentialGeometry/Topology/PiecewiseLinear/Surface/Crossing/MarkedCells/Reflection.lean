@@ -27,16 +27,16 @@ private theorem square_sign_involutive (a b : Bool) :
   cases a <;> cases b <;> simp [crossingSquareReflection]
 
 private theorem square_sign_mapsTo (a b : Bool) :
-    MapsTo (crossingSquareReflection a b) spliceSquare spliceSquare := by
+    MapsTo (crossingSquareReflection a b) Set.symmetricUnitSquare Set.symmetricUnitSquare := by
   rintro ⟨x, y⟩ ⟨⟨hx₀, hx₁⟩, ⟨hy₀, hy₁⟩⟩
   cases a <;> cases b <;>
     simp only [crossingSquareReflection, Bool.false_eq_true, ↓reduceIte, LinearEquiv.prodCongr_apply,
-      LinearEquiv.refl_apply, LinearEquiv.neg_apply, spliceSquare,
+      LinearEquiv.refl_apply, LinearEquiv.neg_apply, Set.symmetricUnitSquare,
       mem_prod, mem_Icc] <;>
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
 
 private theorem square_sign_image (a b : Bool) :
-    crossingSquareReflection a b '' spliceSquare = spliceSquare := by
+    crossingSquareReflection a b '' Set.symmetricUnitSquare = Set.symmetricUnitSquare := by
   apply Subset.antisymm (image_subset_iff.mpr (square_sign_mapsTo a b))
   intro p hp
   exact ⟨crossingSquareReflection a b p, square_sign_mapsTo a b hp,
@@ -54,7 +54,7 @@ theorem crossingCylinderReflection_image_axis (a b : Bool) (t : ℝ) :
   simp [crossingCylinderReflection]
 
 theorem crossingCylinderReflection_image_cap (a b : Bool) (T : Set ℝ) :
-    crossingCylinderReflection a b '' (spliceSquare ×ˢ T) = spliceSquare ×ˢ T := by
+    crossingCylinderReflection a b '' (Set.symmetricUnitSquare ×ˢ T) = Set.symmetricUnitSquare ×ˢ T := by
   change Prod.map (crossingSquareReflection a b) id '' _ = _
   rw [prodMap_image_prod, square_sign_image, image_id]
 
@@ -80,7 +80,7 @@ theorem isPLHomeomorphOn_crossingCylinderReflection (a b : Bool) :
       (crossingCylinderReflection a b).toLinearMap.toAffineMap isOpen_univ).mono_of_isPolyhedron
         hpoly (subset_univ _)) (crossingCylinderReflection a b).injective.injOn.bijOn_image
   change IsPLHomeomorphOn (crossingCylinderReflection a b) spliceCylinder
-    (crossingCylinderReflection a b '' (spliceSquare ×ˢ Icc (0 : ℝ) 1)) at h
+    (crossingCylinderReflection a b '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1)) at h
   rwa [crossingCylinderReflection_image_cap] at h
 
 end DifferentialGeometry.Topology.PiecewiseLinear

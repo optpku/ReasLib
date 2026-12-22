@@ -14,9 +14,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -37,7 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] in
 private lemma tensor0S_eq_of_eval_eq {s : ℕ} {x : M} {T T' : Tensor0SSpace s I x}
@@ -45,18 +42,6 @@ private lemma tensor0S_eq_of_eval_eq {s : ℕ} {x : M} {T T' : Tensor0SSpace s I
       Tensor0SSpace.eval T v = Tensor0SSpace.eval T' v) : T = T' := by
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
   exact ContinuousMultilinearMap.ext h
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0S_toModel_sum {s : ℕ} {x : M} {ι : Type*} (t : Finset ι)
-    (f : ι → Tensor0SSpace s I x) :
-    Tensor0SSpace.toModel (∑ i ∈ t, f i) = ∑ i ∈ t, Tensor0SSpace.toModel (f i) := by
-  classical
-  induction t using Finset.induction with
-  | empty => simp
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, Tensor0SSpace.toModel_add, ih]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] in

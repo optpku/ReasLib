@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import ReasLib.Analysis.Convex.IntervalEnvelope
+import all ReasLib.Analysis.Convex.IntervalEnvelope
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.InformationTheory.KullbackLeibler.KLFun
 import Mathlib.Tactic.Linarith
@@ -195,14 +196,6 @@ private theorem boltzmannEntropyOpenInterval_zero_liminf_gt_bot (x : ℝ)
   subst x
   rw [boltzmannEntropyOpenInterval_zero_liminf_eq_zero]
   exact EReal.bot_lt_coe 0
-
-/-- The right endpoint `β = ⊤` never equals the coercion of a real
-number, so the corresponding liminf hypothesis is vacuous. -/
-private theorem liminf_gt_bot_of_eq_top_right
-    (g : ℝ → Set.Ioi (⊥ : EReal)) (x : ℝ) (hx : (⊤ : EReal) = (x : EReal)) :
-    ⊥ < Filter.liminf (fun y : ℝ ↦ (g y : EReal)) (nhdsWithin x (Set.Iio x)) := by
-  -- A real number never coerces to `⊤`.
-  exact False.elim (EReal.top_ne_coe x hx)
 
 /-- The open-interval auxiliary function is strictly convex on its
 effective domain `]0,+∞[`. -/

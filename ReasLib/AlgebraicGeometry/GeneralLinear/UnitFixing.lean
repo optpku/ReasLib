@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.SpecInt
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import ReasLib.AlgebraicGeometry.GeneralLinear.GroupScheme
 public import ReasLib.AlgebraicGeometry.Scheme.OverSpec
@@ -32,22 +33,6 @@ universe u
 
 namespace AlgebraicGeometry.GLFixOne
 
-/-- The base scheme `Spec(Z)` in universe `u`. -/
-abbrev specZ : Scheme.{u} :=
-  Spec (CommRingCat.of (ULift.{u} ℤ))
-
-/-- `specZ` is the spectrum of the universe-lifted integers. -/
-theorem specZ_eq : specZ = Spec (CommRingCat.of (ULift.{u} ℤ)) :=
-  rfl
-
-/-- The terminal algebraic space over `specZ`. -/
-abbrev base : AlgebraicSpace specZ :=
-  AlgebraicSpace.ofOver (Over.mk (𝟙 specZ))
-
-/-- `base` is `specZ` viewed as an algebraic space over itself. -/
-theorem base_eq : base = AlgebraicSpace.ofOver (Over.mk (𝟙 specZ)) :=
-  rfl
-
 /-- The ideal of matrix coordinates cutting out the first-column conditions
 `x_11 = 1` and `x_i1 = 0` for `i ≠ 0`. -/
 def fixOneIdeal (d : ℕ) [NeZero d] :
@@ -69,8 +54,8 @@ def algebraMapHom (d : ℕ) [NeZero d] :
     CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of (coordinateRing d) :=
   CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) (coordinateRing d))
 
-/-- The unit-fixing closed subscheme of `GL_d` over `specZ`. -/
-def groupOver (d : ℕ) [NeZero d] : Over specZ :=
+/-- The unit-fixing closed subscheme of `GL_d` over `Scheme.specULiftZ`. -/
+def groupOver (d : ℕ) [NeZero d] : Over Scheme.specULiftZ :=
   Scheme.OverSpec.affine (algebraMapHom d)
 
 /-- The underlying scheme of `groupOver d` is the spectrum of `coordinateRing d`. -/
@@ -83,8 +68,8 @@ def inclusionRingHom (d : ℕ) [NeZero d] :
     GeneralLinear.coordinateRing (ULift.{u} ℤ) (ULift.{u} (Fin d)) →+* coordinateRing d :=
   Ideal.Quotient.mk (fixOneIdeal d)
 
-/-- The unit-fixing closed subgroup as an algebraic space over `specZ`. -/
-def space (d : ℕ) [NeZero d] : AlgebraicSpace specZ :=
+/-- The unit-fixing closed subgroup as an algebraic space over `Scheme.specULiftZ`. -/
+def space (d : ℕ) [NeZero d] : AlgebraicSpace Scheme.specULiftZ :=
   AlgebraicSpace.ofOver (groupOver d)
 
 /-- `space d` is `ofOver` of `groupOver d`. -/

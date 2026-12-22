@@ -147,7 +147,7 @@ theorem exists_uniform_window_coordinate_derivative_bounds
     (iteratedFDeriv ℝ r (chartGramOnE gRef p i j) (extChartAt ThreeModel p x))
   exact hb.trans (add_le_add hd (href () x hxK i j))
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -278,7 +278,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 private local instance {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=

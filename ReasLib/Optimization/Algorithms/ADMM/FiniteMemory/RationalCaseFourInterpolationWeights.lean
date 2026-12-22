@@ -8,7 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Data.Rat.Defs
+public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalComputation
 
 /-!
 # Shared interpolation weights for the fourth rational ADMM certificate
@@ -48,5 +48,9 @@ def literalMuJData : List (List ℚ) := [
   [(587473 / 10000000000), (161689 / 2000000000), (835887 / 10000000000), (104469 / 1000000000), (668081 / 5000000000), (1556717 / 5000000000), (1902119 / 5000000000), 0, (1127949 / 5000000000)],
   [(314607 / 10000000000), (222713 / 5000000000), (448951 / 10000000000), (522271 / 10000000000), (330813 / 5000000000), (443667 / 5000000000), (2651329 / 10000000000), (4573049 / 10000000000), 0]
 ]
+
+/-- Both the lower endpoint and pilot use this weight for an ordered pair. -/
+def literalMu (b : Block) (i j : Option (Fin 8)) : ℚ :=
+  Computation.interpolationWeightOfRows literalMuFData literalMuJData b i j
 
 end ADMM.FiniteMemory.Reconstruction.RationalCertificates.CaseFour.InterpolationWeights

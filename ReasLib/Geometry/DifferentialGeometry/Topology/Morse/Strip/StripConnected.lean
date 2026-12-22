@@ -65,11 +65,6 @@ namespace GradientLikeStrip
 
 variable (D : GradientLikeStrip I f a b crit)
 
-theorem constant_of_locallyConstant (hconn : ConnectedSpace (f ⁻¹' Icc a b)) {α : Type*}
-    {cls : M → α} (hloc : ∀ x, f x ∈ Icc a b → ∀ᶠ y in 𝓝 x, cls y = cls x) :
-    ∀ x y, f x ∈ Icc a b → f y ∈ Icc a b → cls x = cls y :=
-  strip_constant_of_locallyConstant hconn hloc
-
 theorem notMem_smallBall_of_notMem_Ioo {z : M} (hz : f z ∉ Ioo a b) (p : M) (hp : p ∈ crit) :
     z ∉ D.smallBall p hp := fun h =>
   hz (D.inStrip p hp (D.smallBall_subset_image_ball p hp h))
@@ -84,20 +79,6 @@ theorem dfV_eq_neg_one_of_f_eq_b (hab : a ≤ b) {z : M} (hz : f z = b) : dfV I 
 
 variable [T2Space M] [I.Boundaryless]
 variable {D}
-
-theorem eventually_f_flow_lt_of_dfV_eq_neg_one (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {z : M}
-    (hz : dfV I f D.V z = -1) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f (D.flow t z) < f z := by
-  have hd : HasDerivAt (fun s => f (D.flow s z)) (-1) 0 := by
-    have := hasDerivAt_f_flow (D := D) hf z 0
-    rwa [flow_zero, hz] at this
-  have hs := hd.hasDerivWithinAt.limsup_slope_le' (s := Ioi 0) (fun h => lt_irrefl _ (mem_Ioi.1 h))
-    (by norm_num : (-1 : ℝ) < 0)
-  filter_upwards [hs, eventually_mem_nhdsWithin] with t ht ht0
-  rw [slope_def_field, flow_zero, sub_zero] at ht
-  have ht0' : (0 : ℝ) < t := ht0
-  by_contra h
-  rw [not_lt] at h
-  exact absurd ht (not_lt.2 (div_nonneg (sub_nonneg.2 h) ht0'.le))
 
 theorem eventually_lt_f_flow_of_dfV_eq_neg_one (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {z : M}
     (hz : dfV I f D.V z = -1) : ∀ᶠ t in 𝓝[<] (0 : ℝ), f z < f (D.flow t z) := by

@@ -13,10 +13,8 @@ public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Unramified.Basic
 /-!
 # Sufficient conditions for weak étaleness
 
-A morphism of schemes is weakly étale if both the morphism and its diagonal
-are flat. This module gives named lemmas for two sufficient conditions: being
-an open immersion or being étale. The open immersion case uses the fact that
-open immersions are étale.
+Every open immersion is étale. The Mathlib instance for étale morphisms
+therefore supplies weak étaleness, including flatness of the diagonal.
 -/
 
 @[expose] public section
@@ -30,11 +28,6 @@ namespace AlgebraicGeometry.WeaklyEtale
 /-- An open immersion of schemes is weakly étale. -/
 theorem of_isOpenImmersion {X Y : Scheme.{u}}
     (f : X ⟶ Y) [IsOpenImmersion f] : WeaklyEtale f :=
-  AlgebraicGeometry.WeaklyEtale.instOfEtale f
-
-/-- An étale morphism of schemes is weakly étale. -/
-theorem of_etale {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Etale f] : WeaklyEtale f :=
   AlgebraicGeometry.WeaklyEtale.instOfEtale f
 
 end AlgebraicGeometry.WeaklyEtale

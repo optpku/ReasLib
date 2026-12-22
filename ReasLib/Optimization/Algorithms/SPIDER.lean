@@ -119,6 +119,17 @@ theorem norm_clip_sub_le (G : ℝ≥0) (z g : EuclideanSpace ℝ (Fin n))
       Real.norm_of_nonneg hratioNonnegative, real_inner_smul_left]
     nlinarith only [hproductNonnegative]
 
+/-- Averaging a positive-size batch after subtracting a fixed vector equals the
+batch average minus that vector. -/
+private theorem batchAverage_sub
+    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
+    (a : EuclideanSpace ℝ (Fin n)) :
+    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
+      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
+  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
+  have hbatch : (batch : ℝ) ≠ 0 := by positivity
+  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
+
 /-- The recursive SPIDER raw gradient estimate, using a fresh batch at refresh
 indices and same-sample gradient differences at all other indices. -/
 @[expose] noncomputable def rawEstimate

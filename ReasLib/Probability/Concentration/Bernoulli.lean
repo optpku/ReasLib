@@ -12,6 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Probability.Notation
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import all ReasLib.Analysis.SpecialFunctions.PolynomialExp
 
 /-!
 # Chernoff bounds for sums of independent Bernoulli variables
@@ -41,32 +42,13 @@ variable (P : Measure Ω) [IsProbabilityMeasure P]
 variable {n : ℕ} (p : Fin n → I) (X : Fin n → Ω → ℝ)
 variable (hX_indep : iIndepFun X P) (hX_law : ∀ i, HasLaw (X i) (Bin(ℝ, 1, p i)) P)
 
-/-- At nonnegative `δ`, the quadratic `1 - δ + δ² / 2` bounds `exp (-δ)` from above. -/
-private lemma exp_neg_le_one_sub_add_sq_half {δ : ℝ} (hδ : 0 ≤ δ) :
-    Real.exp (-δ) ≤ 1 - δ + δ ^ 2 / 2 := by
-  have hquad : 1 + δ + δ ^ 2 / 2 ≤ Real.exp δ :=
-    Real.quadratic_le_exp_of_nonneg hδ
-  have hpoly_pos : 0 < 1 + δ + δ ^ 2 / 2 := by
-    nlinarith [hδ, sq_nonneg δ]
-  have hinv : Real.exp (-δ) ≤ (1 + δ + δ ^ 2 / 2)⁻¹ := by
-    rw [Real.exp_neg]
-    simpa [one_div] using (one_div_le_one_div_of_le hpoly_pos hquad)
-  have hrecip : (1 + δ + δ ^ 2 / 2)⁻¹ ≤ 1 - δ + δ ^ 2 / 2 := by
-    refine (inv_le_iff_one_le_mul₀ hpoly_pos).2 ?_
-    have hone : 1 ≤ (1 - δ + δ ^ 2 / 2) * (1 + δ + δ ^ 2 / 2) := by
-      ring_nf
-      nlinarith [sq_nonneg (δ ^ 2)]
-    simpa [mul_comm, mul_left_comm, mul_assoc] using hone
-  -- Compare `exp (-δ)` to the reciprocal quadratic lower bound for `exp δ`.
-  exact le_trans hinv hrecip
-
 /-- For nonnegative `δ`, the scalar expression `δ * (1 - δ) + exp (-δ) - 1`
 is at most `-δ² / 2`. -/
 private lemma lower_tail_exponent_le_neg_sq_div_two {δ : ℝ} (hδ : 0 ≤ δ) :
     δ * (1 - δ) + (Real.exp (-δ) - 1) ≤ -(δ ^ 2) / 2 := by
   -- Replace `exp (-δ)` by its quadratic upper bound and simplify the scalar exponent.
   have hquad : Real.exp (-δ) - 1 ≤ -δ + δ ^ 2 / 2 := by
-    linarith [exp_neg_le_one_sub_add_sq_half (δ := δ) hδ]
+    linarith [Real.exp_neg_le_one_sub_add_sq_half (δ := δ) hδ]
   linarith
 
 include hX_law

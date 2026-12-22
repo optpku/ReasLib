@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.MapConvergence.DerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Endpoint.CoordinateJets
 import Mathlib.Topology.UniformSpace.UniformApproximation
-
 
 set_option autoImplicit false
 
@@ -21,35 +21,6 @@ open scoped ContDiff
 variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-private theorem spatial_jet_bounds_of_eventual
-    {U : Set E} (hU : IsOpen U) (f : ℕ → E → F)
-    (hf : ∀ i, ContDiffOn ℝ (∞ : WithTop ℕ∞) (f i) U)
-    (hbdd : ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
-      ∃ C : ℝ, ∀ᶠ i in atTop, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (f i) x‖ ≤ C) :
-    ∀ r : ℕ, ∀ K : Set E, IsCompact K → K ⊆ U →
-      ∃ C : ℝ, ∀ i : ℕ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (f i) x‖ ≤ C := by
-  classical
-  intro r K hK hKU
-  obtain ⟨C, hC⟩ := hbdd r K hK hKU
-  obtain ⟨N, hN⟩ := eventually_atTop.mp hC
-  have hind : ∀ i : ℕ, ∃ b : ℝ, ∀ x ∈ K, ‖iteratedFDeriv ℝ r (f i) x‖ ≤ b := by
-    intro i
-    have hc : ContinuousOn (fun x => ‖iteratedFDeriv ℝ r (f i) x‖) K := by
-      intro x hx
-      exact (((hf i).contDiffAt (hU.mem_nhds (hKU hx))).continuousAt_iteratedFDeriv
-        (by exact_mod_cast le_top)).norm.continuousWithinAt
-    obtain ⟨b, hb⟩ := hK.bddAbove_image hc
-    exact ⟨b, fun x hx => hb (mem_image_of_mem _ hx)⟩
-  choose b hb using hind
-  obtain ⟨b0, hb0⟩ := ((Set.finite_Iio N).image b).bddAbove
-  refine ⟨max C b0, fun i x hx => ?_⟩
-  by_cases hi : N ≤ i
-  · exact (hN i hi x hx).trans (le_max_left C b0)
-  · exact (hb i x hx).trans
-      ((hb0 (mem_image_of_mem b (Nat.lt_of_not_ge hi))).trans (le_max_right C b0))
-
 
 theorem uniform_spatial_jets_on_compact_time_of_local_bounds
     {U : Set E} (hU : IsOpen U) {J : Set ℝ} (hJ : IsCompact J)
@@ -69,7 +40,8 @@ theorem uniform_spatial_jets_on_compact_time_of_local_bounds
   have hfixed (t : ℝ) (ht : t ∈ J) :
       ∀ q : ℕ, ∀ L : Set E, IsCompact L → L ⊆ U →
         ∃ C : ℝ, ∀ i : ℕ, ∀ x ∈ L, ‖iteratedFDeriv ℝ q (f i t) x‖ ≤ C := by
-    apply spatial_jet_bounds_of_eventual hU (fun i => f i t) (fun i => hf i t ht)
+    apply exists_iteratedFDeriv_bound_of_eventually_bounded (Φ := fun i => f i t)
+      hU (fun i => hf i t ht)
     intro q L hL hLU
     obtain ⟨C, hC⟩ := hbdd q L hL hLU
     exact ⟨C, hC.mono fun i hi x hx => hi t ht x hx⟩
@@ -94,7 +66,8 @@ theorem uniform_spatial_jets_on_compact_time_of_local_bounds
   have hsourceBounds : ∀ q : ℕ, ∀ L : Set E, IsCompact L → L ⊆ U →
       ∃ C : ℝ, ∀ n : ℕ, ∀ y ∈ L,
         ‖iteratedFDeriv ℝ q (f (k (σ n)) (t (σ n))) y‖ ≤ C := by
-    apply spatial_jet_bounds_of_eventual hU _ (fun n => hf _ _ (ht (σ n)))
+    apply exists_iteratedFDeriv_bound_of_eventually_bounded
+      (Φ := fun n => f (k (σ n)) (t (σ n))) hU (fun n => hf _ _ (ht (σ n)))
     intro q L hL hLU
     obtain ⟨C, hC⟩ := hbdd q L hL hLU
     exact ⟨C, (hindex.eventually hC).mono fun n hn y hy => hn _ (ht (σ n)) y hy⟩

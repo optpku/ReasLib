@@ -13,7 +13,7 @@ public import ReasLib.Probability.Martingale.SquareVariation
 import Mathlib.Tactic.TFAE
 import Mathlib.Topology.Order.LiminfLimsup
 import Mathlib.Topology.Order.MonotoneConvergence
-import ReasLib.MeasureTheory.Function.L2
+import all ReasLib.MeasureTheory.Function.L2
 import ReasLib.Probability.Martingale.Convergence
 
 /-!
@@ -51,15 +51,6 @@ private lemma monotone_secondMoment [IsProbabilityMeasure μ]
   rw [← hX.integral_sq_increment_eq_sub_secondMoment hXsq n]
   exact integral_nonneg fun ω ↦ sq_nonneg (X (n + 1) ω - X n ω)
 
-/-- The squared norm of the canonical `L²` class of a real function equals its second moment. -/
-private lemma toLp_norm_sq_eq_integral_sq {f : Ω → ℝ} (hf : MemLp f 2 μ) :
-    ‖hf.toLp f‖ ^ 2 = μ[fun ω ↦ f ω ^ 2] := by
-  calc
-    ‖hf.toLp f‖ ^ 2 = inner ℝ (hf.toLp f) (hf.toLp f) :=
-      (real_inner_self_eq_norm_sq _).symm
-    _ = μ[fun ω ↦ f ω * f ω] := inner_toLp_eq_integral_mul hf hf
-    _ = μ[fun ω ↦ f ω ^ 2] := by simp only [pow_two]
-
 /-- A uniform bound on the second moments of square-integrable real functions gives a
 uniform bound on their extended `L²` seminorms. -/
 private lemma eLpNorm_two_bounded_of_secondMoment_bounded
@@ -82,7 +73,7 @@ private lemma secondMoment_bounded_of_tendstoInLp_two
   have hnorm_le : ‖(hLp.memLpSeq n).toLp (X n)‖ ≤ R := hR (Set.mem_range_self n)
   calc
     μ[fun ω ↦ X n ω ^ 2] = ‖(hLp.memLpSeq n).toLp (X n)‖ ^ 2 :=
-      (toLp_norm_sq_eq_integral_sq (hLp.memLpSeq n)).symm
+      (MeasureTheory.L2.toLp_norm_sq_eq_integral_sq (hLp.memLpSeq n)).symm
     _ ≤ R ^ 2 := by
       simpa only [pow_two] using
         mul_le_mul hnorm_le hnorm_le (norm_nonneg _) hR_nonneg

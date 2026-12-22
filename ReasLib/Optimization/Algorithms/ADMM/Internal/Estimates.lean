@@ -345,8 +345,6 @@ include admm admm_kkt in private lemma expended_v_gt_zero : ∀ n,
    _ = inner ℝ (v_k_1 + A₂† y') x_diff := rfl
    _ ≥ (0 : ℝ) := by apply (subgradientAt_mono_v (admm := admm) (admm_kkt := admm_kkt))
 
-private lemma starRingEnd_eq_R (x : ℝ) : (starRingEnd ℝ) x = x := rfl
-
 include admm admm_kkt in private lemma expended_u_v_gt_zero : ∀ n , (inner ℝ (ey (n + 1)) (-(A₁ (e₁ (n + 1)) + A₂ (e₂ (n + 1)))))
       - (1 - τ) * ρ * ‖A₁ (e₁ (n+1)) + A₂ (e₂ (n+1))‖^2
       + ρ * (inner ℝ (-A₂ (x₂ (n) - x₂ (n + 1))) (A₁ (e₁ (n + 1)))) ≥ 0 := by
@@ -360,7 +358,9 @@ include admm admm_kkt in private lemma expended_u_v_gt_zero : ∀ n , (inner ℝ
    _ = inner ℝ ey' (-(A_e_sum)) - (1 - τ) * ρ * (inner ℝ A_e_sum A_e_sum)
       + ρ * (inner ℝ (A_x_sum) (Ae1)) := by rw [real_inner_self_eq_norm_sq]
    _ = inner ℝ ey' (-(A_e_sum)) + inner ℝ (- ((1 - τ) * ρ) • A_e_sum) A_e_sum
-      + ρ * (inner ℝ A_x_sum Ae1) := by rw [smul_left,starRingEnd_eq_R];ring
+      + ρ * (inner ℝ A_x_sum Ae1) := by
+        rw [smul_left, RCLike.conj_to_real]
+        ring
    _ = inner ℝ (-ey') A_e_sum + inner ℝ (- ((1 - τ) * ρ) • A_e_sum) A_e_sum
       + ρ * (inner ℝ A_x_sum Ae1) := by
       rw [inner_neg_right (𝕜 := ℝ), inner_neg_left (𝕜 := ℝ), inner_neg_left (𝕜 := ℝ)]
@@ -385,7 +385,8 @@ include admm admm_kkt in private lemma expended_u_v_gt_zero : ∀ n , (inner ℝ
    _ = inner ℝ (-ey' - ((1 - τ) * ρ) • A_e_sum) Ae2
       + inner ℝ (-ey' - ((1 - τ) * ρ) • A_e_sum + ρ • A_x_sum) Ae1 := by
       rw [inner_add_left,add_assoc]
-      rw [inner_smul_left A_x_sum Ae1 ρ, starRingEnd_eq_R, add_comm];ring
+      rw [inner_smul_left A_x_sum Ae1 ρ, RCLike.conj_to_real, add_comm]
+      ring
    _ = (inner ℝ ( -ey (n + 1) - ((1 - τ) * ρ) • ((A₁ (e₁ (n + 1))) + (A₂ (e₂ (n + 1)))))
        (A₂ (e₂ (n + 1)))) +
        (inner ℝ ( -ey (n + 1) - ((1-τ) * ρ) • (A₁ (e₁ (n + 1)) + A₂ (e₂ (n + 1))) - (ρ • (A₂ (x₂ (n) - x₂ (n+1)))))

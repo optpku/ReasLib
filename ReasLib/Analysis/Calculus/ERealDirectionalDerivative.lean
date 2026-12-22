@@ -158,10 +158,10 @@ lemma upperDirectionalDerivativeAt_eq_sInf_of_monotoneOn
   have hQ_nonempty :
       ((Set.Ioi (0 : ℝ)).image fun t : ℝ => q t).Nonempty := by
     refine ⟨q 1, ?_⟩
-    refine ⟨1, by simpa, rfl⟩
+    refine ⟨1, by simp, rfl⟩
   have hA_nonempty : A.Nonempty := by
     refine ⟨sSup {r : EReal | ∃ t : ℝ, 0 < t ∧ t < (1 : ℝ) ∧ r = q t}, ?_⟩
-    refine ⟨1, by simpa, rfl⟩
+    refine ⟨1, by simp, rfl⟩
   have hupper_le_q :
       ∀ a : ℝ, 0 < a → upperDirectionalDerivativeAt f x y ≤ q a := by
     intro a ha
@@ -265,10 +265,10 @@ lemma exists_pos_step_below_upperDirectionalDerivativeAt_bounds
     simp [Q₂] at hz ⊢
   have hQ₁_nonempty : Q₁.Nonempty := by
     refine ⟨directionalDifferenceQuotientAt f x y₁ 1, ?_⟩
-    exact ⟨1, by simpa, rfl⟩
+    exact ⟨1, by simp, rfl⟩
   have hQ₂_nonempty : Q₂.Nonempty := by
     refine ⟨directionalDifferenceQuotientAt f x y₂ 1, ?_⟩
-    exact ⟨1, by simpa, rfl⟩
+    exact ⟨1, by simp, rfl⟩
   have hμ' : sInf Q₁ < (μ : EReal) := by
     simpa [Q₁, upperDirectionalDerivativeAt_eq_sInf_of_monotoneOn f x y₁ hmono₁]
       using hμ

@@ -13,7 +13,15 @@ public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import ReasLib.CategoryTheory.DerivedCategory.CohomologyIn.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Derived
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import Mathlib.CategoryTheory.CommSq
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange

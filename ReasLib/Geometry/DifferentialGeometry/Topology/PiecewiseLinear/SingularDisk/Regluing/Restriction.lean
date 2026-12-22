@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 private theorem scale_mem_bentSheetPos_iff {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1)
     {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     crossingProductTubeScale r hr.ne' p ∈ bentSheetPos ↔ p ∈ bentSheetPos := by
-  have hb := mem_spliceSquare.mp hp.1
-  have hs := mem_spliceSquare.mp (crossingProductTubeScale_mapsTo_cylinder hr hr1 hp).1
+  have hb := Set.mem_symmetricUnitSquare.mp hp.1
+  have hs := Set.mem_symmetricUnitSquare.mp (crossingProductTubeScale_mapsTo_cylinder hr hr1 hp).1
   change r * p.1.1 ∈ Icc (-1 : ℝ) 1 ∧ r * p.1.2 ∈ Icc (-1 : ℝ) 1 at hs
   simp only [bentSheetPos, mem_prod, mem_bentArcPos, crossingProductTubeScale_apply]
   constructor
@@ -33,8 +33,8 @@ private theorem scale_mem_bentSheetPos_iff {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1
 private theorem scale_mem_bentSheetNeg_iff {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1)
     {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     crossingProductTubeScale r hr.ne' p ∈ bentSheetNeg ↔ p ∈ bentSheetNeg := by
-  have hb := mem_spliceSquare.mp hp.1
-  have hs := mem_spliceSquare.mp (crossingProductTubeScale_mapsTo_cylinder hr hr1 hp).1
+  have hb := Set.mem_symmetricUnitSquare.mp hp.1
+  have hs := Set.mem_symmetricUnitSquare.mp (crossingProductTubeScale_mapsTo_cylinder hr hr1 hp).1
   change r * p.1.1 ∈ Icc (-1 : ℝ) 1 ∧ r * p.1.2 ∈ Icc (-1 : ℝ) 1 at hs
   simp only [bentSheetNeg, mem_prod, mem_bentArcNeg, crossingProductTubeScale_apply]
   constructor
@@ -92,9 +92,9 @@ private theorem restricted_coordinate_homeomorph
     change e.symm (c x) = q
     rw [hcx, e.symm_apply_apply]
 
-private theorem square_interior_of_not_boundary {p : ℝ × ℝ} (hp : p ∈ spliceSquare)
+private theorem square_interior_of_not_boundary {p : ℝ × ℝ} (hp : p ∈ Set.symmetricUnitSquare)
     (hn : p ∉ spliceSquareBoundary) : p ∈ Ioo (-1 : ℝ) 1 ×ˢ Ioo (-1 : ℝ) 1 := by
-  have hb := mem_spliceSquare.mp hp
+  have hb := Set.mem_symmetricUnitSquare.mp hp
   have hn' : ¬(p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1) :=
     fun h => hn (mem_spliceSquareBoundary.mpr ⟨hp, h⟩)
   exact ⟨⟨lt_of_le_of_ne hb.1.1 (Ne.symm (fun h => hn' (Or.inl h))),
@@ -166,7 +166,7 @@ private theorem restricted_coordinate_lateral (R : PLCrossSeamReading chart G)
     filter_upwards [hsource, hpre] with z hz hzi
     refine ⟨hz, e.symm (c z), ⟨?_, (coordinate_mem_cylinder R hz).2⟩,
       e.apply_symm_apply (c z)⟩
-    exact mem_spliceSquare.mpr ⟨⟨hzi.1.1.le, hzi.1.2.le⟩, hzi.2.1.le, hzi.2.2.le⟩
+    exact Set.mem_symmetricUnitSquare.mpr ⟨⟨hzi.1.1.le, hzi.1.2.le⟩, hzi.2.1.le, hzi.2.2.le⟩
   obtain ⟨O, hO, hxO, hOP⟩ := mem_nhdsWithin.mp hnew
   obtain ⟨y, hyO, hy⟩ := mem_closure_iff.mp hxf O hO hxO
   exact hy.2 (hOP ⟨hyO, hy.1⟩)

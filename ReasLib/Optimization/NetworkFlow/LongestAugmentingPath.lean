@@ -300,39 +300,39 @@ lemma flowAfter_odd (q : ℕ) :
 /-- The source fiber of outgoing arcs consists exactly of `sv` and
 `sw`. -/
 private lemma outgoingArcs_source :
-    outgoingArcs tail s = {sv, sw} := by
+    arcsAt tail s = {sv, sw} := by
   ext a
-  cases a <;> simp [mem_outgoingArcs_iff, tail]
+  cases a <;> simp [mem_arcsAt_iff, tail]
 
 /-- No original arc enters the source vertex `s`. -/
 private lemma incomingArcs_source :
-    incomingArcs head s = ∅ := by
+    arcsAt head s = ∅ := by
   ext a
-  cases a <;> simp [mem_incomingArcs_iff, head]
+  cases a <;> simp [mem_arcsAt_iff, head]
 
 /-- The only arc entering `v` is `sv`. -/
 private lemma incomingArcs_v :
-    incomingArcs head v = {sv} := by
+    arcsAt head v = {sv} := by
   ext a
-  cases a <;> simp [mem_incomingArcs_iff, head]
+  cases a <;> simp [mem_arcsAt_iff, head]
 
 /-- The arcs leaving `v` are `vw` and `vt`. -/
 private lemma outgoingArcs_v :
-    outgoingArcs tail v = {vw, vt} := by
+    arcsAt tail v = {vw, vt} := by
   ext a
-  cases a <;> simp [mem_outgoingArcs_iff, tail]
+  cases a <;> simp [mem_arcsAt_iff, tail]
 
 /-- The arcs entering `w` are `sw` and `vw`. -/
 private lemma incomingArcs_w :
-    incomingArcs head w = {sw, vw} := by
+    arcsAt head w = {sw, vw} := by
   ext a
-  cases a <;> simp [mem_incomingArcs_iff, head]
+  cases a <;> simp [mem_arcsAt_iff, head]
 
 /-- The only arc leaving `w` is `wt`. -/
 private lemma outgoingArcs_w :
-    outgoingArcs tail w = {wt} := by
+    arcsAt tail w = {wt} := by
   ext a
-  cases a <;> simp [mem_outgoingArcs_iff, tail]
+  cases a <;> simp [mem_arcsAt_iff, tail]
 
 /-- The explicit even and odd closed forms give the source-flow value
 directly, because exactly the arcs `sv` and `sw` leave `s` and no arc enters `s`. -/
@@ -345,7 +345,7 @@ private lemma sourceValue_parity
         ((2 * q + 1 : ℕ) : ℝ) := by
   constructor
   · -- Rewrite the source value through the explicit outgoing and incoming source fibers.
-    rw [stFlowValue, outgoing_def, incoming_def]
+    rw [stFlowValue, flowAt_def, flowAt_def]
     rw [outgoingArcs_source, incomingArcs_source]
     rw [flowAfter_even]
     -- The source has outgoing arcs `sv, sw` and no incoming arcs in the fixed network.
@@ -353,7 +353,7 @@ private lemma sourceValue_parity
     simp only [Finset.sum_empty, sub_zero, Nat.cast_mul, Nat.cast_ofNat]
     ring
   · -- The odd-stage formula changes only the `sv` contribution by one extra unit.
-    rw [stFlowValue, outgoing_def, incoming_def]
+    rw [stFlowValue, flowAt_def, flowAt_def]
     rw [outgoingArcs_source, incomingArcs_source]
     rw [flowAfter_odd]
     -- The same source-fiber computation now yields `q + (q + 1) = 2q + 1`.
@@ -397,17 +397,13 @@ private lemma flowAfter_even_feasible
         exfalso
         exact hxS rfl
     | v =>
-        change incoming head (flowAfter (2 * q)) v =
-          outgoing tail (flowAfter (2 * q)) v
-        rw [incoming_def, outgoing_def]
+        rw [flowAt_def, flowAt_def]
         rw [incomingArcs_v, outgoingArcs_v]
         rw [flowAfter_even]
         rw [Finset.sum_singleton, Finset.sum_pair (by decide : (vw : Arc) ≠ vt)]
         ring
     | w =>
-        change incoming head (flowAfter (2 * q)) w =
-          outgoing tail (flowAfter (2 * q)) w
-        rw [incoming_def, outgoing_def]
+        rw [flowAt_def, flowAt_def]
         rw [incomingArcs_w, outgoingArcs_w]
         rw [flowAfter_even]
         rw [Finset.sum_pair (by decide : (sw : Arc) ≠ vw), Finset.sum_singleton]
@@ -442,11 +438,11 @@ private lemma flowAfter_odd_feasible
     | sv =>
         simpa [flowAfter_odd] using show (0 : ℝ) ≤ q + 1 by positivity
     | sw =>
-        simpa [flowAfter_odd]
+        simp [flowAfter_odd]
     | vw =>
         norm_num [flowAfter_odd]
     | vt =>
-        simpa [flowAfter_odd]
+        simp [flowAfter_odd]
     | wt =>
         simpa [flowAfter_odd] using show (0 : ℝ) ≤ q + 1 by positivity
   · -- Route correction: the only conservation checks are still the internal vertices `v` and `w`.
@@ -456,17 +452,13 @@ private lemma flowAfter_odd_feasible
         exfalso
         exact hxS rfl
     | v =>
-        change incoming head (flowAfter (2 * q + 1)) v =
-          outgoing tail (flowAfter (2 * q + 1)) v
-        rw [incoming_def, outgoing_def]
+        rw [flowAt_def, flowAt_def]
         rw [incomingArcs_v, outgoingArcs_v]
         rw [flowAfter_odd]
         rw [Finset.sum_singleton, Finset.sum_pair (by decide : (vw : Arc) ≠ vt)]
         ring
     | w =>
-        change incoming head (flowAfter (2 * q + 1)) w =
-          outgoing tail (flowAfter (2 * q + 1)) w
-        rw [incoming_def, outgoing_def]
+        rw [flowAt_def, flowAt_def]
         rw [incomingArcs_w, outgoingArcs_w]
         rw [flowAfter_odd]
         rw [Finset.sum_pair (by decide : (sw : Arc) ≠ vw), Finset.sum_singleton]
@@ -520,8 +512,7 @@ private lemma residualArcCapacity_even
   have hq_le : q ≤ u := Nat.le_of_lt hq
   -- Each relevant residual arc rewrites directly from the even-stage closed form.
   repeat' constructor <;>
-    simp [residual_arc_capacity, capacity, flowAfter_even,
-      Nat.cast_sub hq_le]
+    simp [residual_arc_capacity, capacity, flowAfter_even]
 
 /-- The six relevant realized residual arcs have explicit capacities at
 an odd stage. -/
@@ -543,8 +534,7 @@ private lemma residualArcCapacity_odd
   have hq1_le : q + 1 ≤ u := Nat.succ_le_of_lt hq
   -- Each relevant residual arc rewrites directly from the odd-stage closed form.
   repeat' constructor <;>
-    simp [residual_arc_capacity, capacity, flowAfter_odd,
-      Nat.cast_sub hq_le, Nat.cast_sub hq1_le]
+    simp [residual_arc_capacity, capacity, flowAfter_odd]
 
 /-- At an even stage `2q`, the two direct paths have residual capacity
 `u - q`, the forward three-arc path `zig` has residual capacity `1`, and the reverse path `zag`
@@ -574,9 +564,9 @@ lemma pathResidualCapacity_even
   funext P
   cases P with
   | upper =>
-      simp [pathResidualCapacity, hsv, hvt, Nat.cast_sub hq_le]
+      simp [pathResidualCapacity, hsv, hvt]
   | lower =>
-      simp [pathResidualCapacity, hsw, hwt, Nat.cast_sub hq_le]
+      simp [pathResidualCapacity, hsw, hwt]
   | zig =>
       calc
         pathResidualCapacity u (flowAfter (2 * q)) .zig
@@ -845,7 +835,7 @@ private lemma simple_residual_vertices_of_length_two
   cases hmid : ResidualArc.head tail head a with
   | s =>
       exfalso
-      simpa [residualPathVertices, htail_a, hhead_b, hmid] using hnodup
+      simp [residualPathVertices, htail_a, hhead_b, hmid] at hnodup
   | v =>
       left
       simp [residualPathVertices, htail_a, hhead_b, hmid]
@@ -854,7 +844,7 @@ private lemma simple_residual_vertices_of_length_two
       simp [residualPathVertices, htail_a, hhead_b, hmid]
   | t =>
       exfalso
-      simpa [residualPathVertices, htail_a, hhead_b, hmid] using hnodup
+      simp [residualPathVertices, htail_a, hhead_b, hmid] at hnodup
 
 /-- A simple residual `s,t`-path of length `3` must visit one of the
 two alternating vertex sequences `s-v-w-t` or `s-w-v-t`. -/
@@ -957,7 +947,7 @@ private lemma simple_residual_path_of_length_two_cases
       simpa [hhead_a] using hab.symm
     have ha_eq : a = ⟨.sv, .forward⟩ := residual_arc_eq_sv_of_tail_head htail_a hhead_a
     have hb_eq : b = ⟨.vt, .forward⟩ := residual_arc_eq_vt_of_tail_head htail_b hhead_b
-    simpa [path, ha_eq, hb_eq]
+    simp [path, ha_eq, hb_eq]
   · right
     have hhead_a :
         ResidualArc.head tail head a = w := by
@@ -967,7 +957,7 @@ private lemma simple_residual_path_of_length_two_cases
       simpa [hhead_a] using hab.symm
     have ha_eq : a = ⟨.sw, .forward⟩ := residual_arc_eq_sw_of_tail_head htail_a hhead_a
     have hb_eq : b = ⟨.wt, .forward⟩ := residual_arc_eq_wt_of_tail_head htail_b hhead_b
-    simpa [path, ha_eq, hb_eq]
+    simp [path, ha_eq, hb_eq]
 
 /-- A simple residual `s,t`-path of length `3` realizes exactly one of
 the two alternating residual paths. -/
@@ -1015,7 +1005,7 @@ private lemma simple_residual_path_of_length_three_cases
     have hb_eq : b = ⟨.vw, .forward⟩ :=
       residual_arc_eq_vw_forward_of_tail_head htail_b hheads.2
     have hc_eq : c = ⟨.wt, .forward⟩ := residual_arc_eq_wt_of_tail_head htail_c hhead_c
-    simpa [path, ha_eq, hb_eq, hc_eq]
+    simp [path, ha_eq, hb_eq, hc_eq]
   · right
     have hheads :
         ResidualArc.head tail head a = w ∧
@@ -1031,7 +1021,7 @@ private lemma simple_residual_path_of_length_three_cases
     have hb_eq : b = ⟨.vw, .backward⟩ :=
       residual_arc_eq_vw_backward_of_tail_head htail_b hheads.2
     have hc_eq : c = ⟨.vt, .forward⟩ := residual_arc_eq_vt_of_tail_head htail_c hhead_c
-    simpa [path, ha_eq, hb_eq, hc_eq]
+    simp [path, ha_eq, hb_eq, hc_eq]
 
 /-- A simple residual `s,t`-path in the fixed four-vertex network can
 visit only the vertex sequences `s-v-t`, `s-w-t`, `s-v-w-t`, or `s-w-v-t`. -/
@@ -1108,12 +1098,12 @@ private lemma zig_step_at_even_stage
       simp [path] at ha
       rcases ha with rfl | rfl | rfl
       · simpa [IsActiveResidualArc, hsv] using houter_pos
-      · simpa [IsActiveResidualArc, hvwf]
+      · simp [IsActiveResidualArc, hvwf]
       · simpa [IsActiveResidualArc, hwt] using houter_pos
     · -- The first realized residual arc starts at `s`.
-      simp [path, ResidualArc.tail, tail, head]
+      simp [path, ResidualArc.tail, tail]
     · -- The last realized residual arc ends at `t`.
-      simp [path, ResidualArc.head, tail, head]
+      simp [path, ResidualArc.head, head]
     · -- The explicit list already records the textbook `s-v-w-t` chain.
       simp [path, ResidualArc.tail, ResidualArc.head,
         tail, head]
@@ -1135,11 +1125,11 @@ private lemma zig_step_at_even_stage
       simp [path] at ha
       rcases ha with rfl | rfl | rfl
       · simpa [hsv] using houter_ge_one
-      · simpa [hvwf]
+      · simp [hvwf]
       · simpa [hwt] using houter_ge_one
     · -- The middle arc `vw` attains the bottleneck value exactly.
       refine ⟨⟨.vw, .forward⟩, by simp [path], ?_⟩
-      simpa [hvwf]
+      simp [hvwf]
   have hlongest :
       IsLongestSimpleResidualSTPath
         tail head (capacity u)
@@ -1196,12 +1186,12 @@ private lemma zag_step_at_odd_stage
       simp [path] at ha
       rcases ha with rfl | rfl | rfl
       · simpa [IsActiveResidualArc, hsw] using houter_pos
-      · simpa [IsActiveResidualArc, hvwb]
+      · simp [IsActiveResidualArc, hvwb]
       · simpa [IsActiveResidualArc, hvt] using houter_pos
     · -- The first realized residual arc starts at `s`.
-      simp [path, ResidualArc.tail, tail, head]
+      simp [path, ResidualArc.tail, tail]
     · -- The last realized residual arc ends at `t`.
-      simp [path, ResidualArc.head, tail, head]
+      simp [path, ResidualArc.head, head]
     · -- The explicit list already records the textbook `s-w-v-t` chain.
       simp [path, ResidualArc.tail, ResidualArc.head,
         tail, head]
@@ -1223,11 +1213,11 @@ private lemma zag_step_at_odd_stage
       simp [path] at ha
       rcases ha with rfl | rfl | rfl
       · simpa [hsw] using houter_ge_one
-      · simpa [hvwb]
+      · simp [hvwb]
       · simpa [hvt] using houter_ge_one
     · -- The backward middle residual arc attains the bottleneck value exactly.
       refine ⟨⟨.vw, .backward⟩, by simp [path], ?_⟩
-      simpa [hvwb]
+      simp [hvwb]
   have hlongest :
       IsLongestSimpleResidualSTPath
         tail head (capacity u)
@@ -1297,7 +1287,7 @@ lemma noResidualSTPath_at_terminal_stage
     flowAfter_even_feasible u u le_rfl
   have hS : IsSTCutSide s t S := by
     -- The singleton source side is an `s,t`-cut because it contains `s` and excludes `t`.
-    simpa [S, IsSTCutSide]
+    simp [S, IsSTCutSide]
   have hvalue :
       stFlowValue tail head s
           (flowAfter (2 * u)) = 2 * u := by

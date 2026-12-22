@@ -22,7 +22,7 @@ open DifferentialGeometry.Topology.Manifold
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : Neg standardThreeSphere.Carrier := inferInstanceAs (Neg S3)
 
 theorem exists_oriented_stereographic_ballChart (P : S3) :

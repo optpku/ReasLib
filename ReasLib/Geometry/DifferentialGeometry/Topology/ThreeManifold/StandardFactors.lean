@@ -130,7 +130,6 @@ structure SmoothQuotient where
     (local_diffeomorph.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
     ((sphereOrientation 3 (by decide)).orientation x) = orientation.orientation (G.projection x)
 
-
 private abbrev SphereThree : Type := sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 private noncomputable instance quotientChartedSpaceAux :
@@ -146,12 +145,12 @@ private theorem projection_localDiffeomorph_aux :
   MulAction.isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul (M := SphereThree)
     (G := G.group) (n := ∞) (𝓡 3)
 
-private theorem projection_covering_aux : IsCoveringMap G.projection :=
+theorem projection_isCoveringMap : IsCoveringMap G.projection :=
   (isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := G.group)
     (E := SphereThree)).isCoveringMap
 
 private theorem projection_localHomeo_aux : IsLocalHomeomorph G.projection :=
-  (projection_covering_aux G).isLocalHomeomorph
+  (projection_isCoveringMap G).isLocalHomeomorph
 
 private noncomputable def quotientRep (q : G.Orbit) : SphereThree :=
   (Quotient.mk_surjective (s := G.orbitSetoid)).hasRightInverse.choose q
@@ -179,7 +178,6 @@ private theorem quotientSection_projection {q : G.Orbit} {y : G.Orbit}
     (hy : y ∈ (quotientSection G q).source) :
     G.projection (quotientSection G q y) = y :=
   IsLocalHomeomorph.apply_localInverseAt_of_mem (projection_localHomeo_aux G) hy
-
 
 private theorem quotientSection_chart_eq {q y : G.Orbit} :
     (chartAt (EuclideanSpace ℝ (Fin 3)) q) y =
@@ -218,7 +216,6 @@ private theorem quotientSection_mdifferentiableAt {q y : G.Orbit}
     MDifferentiableAt (𝓡 3) (𝓡 3) (quotientSection G q) y :=
   (quotientSection_contMDiffAt G hy).mdifferentiableAt (by simp)
 
-
 private theorem quotient_tangent_trivialization {q y : G.Orbit}
     (hy : y ∈ (chartAt (EuclideanSpace ℝ (Fin 3)) q).source)
     (hb : quotientSection G q y ∈ (chartAt (EuclideanSpace ℝ (Fin 3)) (quotientRep G q)).source)
@@ -240,15 +237,6 @@ private theorem quotient_tangent_trivialization {q y : G.Orbit}
   rw [heq]
   exact mfderiv_comp_apply y (mdifferentiableAt_extChartAt hb)
     (quotientSection_mdifferentiableAt G hy) v
-
-
-private theorem orientation_map_trans' {A B C : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup B] [Module ℝ B] [AddCommGroup C] [Module ℝ C]
-    (e : A ≃ₗ[ℝ] B) (f : B ≃ₗ[ℝ] C) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o =
-      Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with
-  | h v hv => rfl
 
 private noncomputable def sphereOrientationField (x : SphereThree) :
     Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
@@ -290,11 +278,10 @@ private theorem pushforwardOrientation_action (γ : G.group) (x : SphereThree) :
       Orientation.map (Fin 3) (actionTangentEquiv G γ x) (sphereOrientationField x) :=
     (G.positive γ x).symm
   rw [pushforwardOrientation, h_pi]
-  rw [← orientation_map_trans' (actionTangentEquiv G γ x)
+  rw [← DifferentialGeometry.Topology.orientation_map_trans (actionTangentEquiv G γ x)
     (projectionDerivEquiv G (Geometry.sphereDiffeo (n := 3) γ.val x)) (sphereOrientationField x)]
   rw [projectionDerivEquiv_action G γ x, pushforwardOrientation]
   rfl
-
 
 private noncomputable instance sphereThreeConnectedSpace : ConnectedSpace SphereThree :=
   isConnected_iff_connectedSpace.mp
@@ -448,7 +435,8 @@ private theorem quotientChartOrientation_eq (q : G.Orbit) {y : G.Orbit}
           (quotientSection_mem_chart_source G hy))).toLinearEquiv)
       (sphereOrientationField (quotientSection G q y)) := by
   rw [pushforwardOrientation]
-  exact (orientation_map_trans' (projectionDerivEquiv G (quotientSection G q y))
+  exact (DifferentialGeometry.Topology.orientation_map_trans
+    (projectionDerivEquiv G (quotientSection G q y))
     (((trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) q).continuousLinearEquivAt ℝ y
       (mem_quotient_triv_baseSet G q y hy)).toLinearEquiv)
     (sphereOrientationField (quotientSection G q y))).symm.trans
@@ -524,12 +512,11 @@ theorem exists_smooth_quotient : Nonempty G.SmoothQuotient := by
     compact := inferInstance
     connected := inferInstance
     local_diffeomorph := projection_localDiffeomorph_aux G
-    covering := projection_covering_aux G
+    covering := projection_isCoveringMap G
     orientation := O
     positive := fun x => by
       rw [hO]
       exact (quotientOrientationField_projection G x).symm }⟩
-
 
 def smoothQuotient : G.SmoothQuotient := Classical.choice G.exists_smooth_quotient
 
@@ -552,8 +539,6 @@ def manifold : ConnectedClosedOrientedManifold 3 where
 
 theorem projection_isLocalDiffeomorph : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ G.projection :=
   G.smoothQuotient.local_diffeomorph
-
-theorem projection_isCoveringMap : IsCoveringMap G.projection := G.smoothQuotient.covering
 
 noncomputable def fundamentalGroupEquivOfFiber
     {p : G.manifold.Carrier} (e : G.projection ⁻¹' {p}) :

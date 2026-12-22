@@ -9,7 +9,11 @@ module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.BaseChange.Map
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.SchemeOver
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 
 /-!
 # The Hom functor of quasi-coherent modules on an algebraic space

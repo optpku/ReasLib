@@ -292,7 +292,7 @@ theorem range_isHomogeneous
   · intro j
     show (DirectSum.decompose target (MapsTo.toLinearMap f 0) j : N) ∈
         LinearMap.range (MapsTo.toLinearMap f)
-    simpa using (LinearMap.range (MapsTo.toLinearMap f)).zero_mem
+    simp
   · intro i x j
     show (DirectSum.decompose target (MapsTo.toLinearMap f x) j : N) ∈
         LinearMap.range (MapsTo.toLinearMap f)

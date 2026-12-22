@@ -160,11 +160,11 @@ theorem IsArcBetween.eq_of_subset {A B : Set Plane} {p q : Plane}
         exact this.1)
   have hp₁ : (B ∩ V₁).Nonempty := by
     refine ⟨p, hB.left_mem, ?_⟩
-    have : f 0 ∈ V₁ ∩ A := by rw [← hV₁]; exact ⟨0, ⟨ht0, zero_mem_I⟩, rfl⟩
+    have : f 0 ∈ V₁ ∩ A := by rw [← hV₁]; exact ⟨0, ⟨ht0, unitInterval.zero_mem⟩, rfl⟩
     exact hf0 ▸ this.1
   have hq₂ : (B ∩ V₂).Nonempty := by
     refine ⟨q, hB.right_mem, ?_⟩
-    have : f 1 ∈ V₂ ∩ A := by rw [← hV₂]; exact ⟨1, ⟨ht1, one_mem_I⟩, rfl⟩
+    have : f 1 ∈ V₂ ∩ A := by rw [← hV₂]; exact ⟨1, ⟨ht1, unitInterval.one_mem⟩, rfl⟩
     exact hf1 ▸ this.1
   obtain ⟨z, hzB, hz⟩ :=
     hB.isArc.isConnected.isPreconnected V₁ V₂ hV₁open hV₂open hsub hp₁ hq₂

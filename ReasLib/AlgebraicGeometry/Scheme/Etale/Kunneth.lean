@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.CategoryTheory.Adjunction.Factorization
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import ReasLib.CategoryTheory.Adjunction.RelativeCupProduct
@@ -18,8 +19,9 @@ For a cartesian square of schemes with fibre product `P` over `S`, this module
 constructs the map from the tensor product of the two derived direct images on
 `S` to the derived direct image of the tensor product of the pullbacks to `P`.
 The construction takes the functors, adjunctions, and tensor comparison as data.
-The maps `leftLeg` and `rightLeg` come from the two adjunction counits, and `map`
-combines them using the relative cup product. The definition `adjointMap` gives
+Each of the two projections gives an edge map via
+`Adjunction.rightMapOfFactorization`. The morphism `map` combines these using
+the relative cup product. The definition `adjointMap` gives
 the corresponding composite on the inverse-image side of the adjunction.
 -/
 
@@ -33,72 +35,6 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry.Scheme.Etale.Kunneth
-
-/-- The first edge map in the chosen derived étale realization of the cartesian square. -/
-noncomputable def leftLeg
-    {P X S : Scheme.{u}} {Λ : Type v} [CommRing Λ]
-    [Abelian (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [Abelian (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [Abelian (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [MonoidalCategory
-      (DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))]
-    [MonoidalCategory
-      (DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))]
-    (invP : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (invF : DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (dirF : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (dirC : DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (adjF : invF ⊣ dirF)
-    (modelC : CategoryTheory.Adjunction.TensorModel dirC
-      (MonoidalCategory.tensoringLeft
-        (DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))))
-      (MonoidalCategory.tensoringLeft
-        (DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))))
-    (compF : modelC.left ≅ invF ⋙ invP)
-    (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ))) :
-    dirF.obj E ⟶ dirC.obj (invP.obj E) :=
-  (modelC.adjunction.homEquiv (dirF.obj E) (invP.obj E))
-    (compF.hom.app (dirF.obj E) ≫ invP.map (adjF.counit.app E))
-
-/-- The second edge map in the chosen derived étale realization of the cartesian square. -/
-noncomputable def rightLeg
-    {P Y S : Scheme.{u}} {Λ : Type v} [CommRing Λ]
-    [Abelian (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [Abelian (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [Abelian (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [HasDerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))]
-    [MonoidalCategory
-      (DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))]
-    [MonoidalCategory
-      (DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))]
-    (invQ : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (invG : DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (dirG : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (dirC : DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)) ⥤
-      DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ)))
-    (adjG : invG ⊣ dirG)
-    (modelC : CategoryTheory.Adjunction.TensorModel dirC
-      (MonoidalCategory.tensoringLeft
-        (DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))))
-      (MonoidalCategory.tensoringLeft
-        (DerivedCategory (Sheaf P.smallEtaleTopology (ModuleCat.{v} Λ)))))
-    (compG : modelC.left ≅ invG ⋙ invQ)
-    (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))) :
-    dirG.obj K ⟶ dirC.obj (invQ.obj K) :=
-  (modelC.adjunction.homEquiv (dirG.obj K) (invQ.obj K))
-    (compG.hom.app (dirG.obj K) ≫ invQ.map (adjG.counit.app K))
 
 /-- The adjoint-side composite defining the chosen derived étale Künneth morphism. -/
 noncomputable def adjointMap
@@ -140,8 +76,8 @@ noncomputable def adjointMap
     (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))) :
     modelC.left.obj (dirF.obj E ⊗ dirG.obj K) ⟶ invP.obj E ⊗ invQ.obj K :=
   (modelC.comparison (dirF.obj E) (dirG.obj K)).hom ≫
-    ((compF.hom.app (dirF.obj E) ≫ invP.map (adjF.counit.app E)) ⊗ₘ
-      (compG.hom.app (dirG.obj K) ≫ invQ.map (adjG.counit.app K)))
+    ((adjF.counitOfFactorization invP compF.hom E) ⊗ₘ
+      (adjG.counitOfFactorization invQ compG.hom K))
 
 /-- The Künneth morphism for a cartesian square in a chosen derived étale realization. -/
 noncomputable def map
@@ -184,8 +120,8 @@ noncomputable def map
     (E : DerivedCategory (Sheaf X.smallEtaleTopology (ModuleCat.{v} Λ)))
     (K : DerivedCategory (Sheaf Y.smallEtaleTopology (ModuleCat.{v} Λ))) :
     dirF.obj E ⊗ dirG.obj K ⟶ dirC.obj (invP.obj E ⊗ invQ.obj K) :=
-  (leftLeg invP invF dirF dirC adjF modelC compF E ⊗ₘ
-      rightLeg invQ invG dirG dirC adjG modelC compG K) ≫
+  (modelC.adjunction.rightMapOfFactorization adjF invP compF.hom E ⊗ₘ
+      modelC.adjunction.rightMapOfFactorization adjG invQ compG.hom K) ≫
     modelC.adjunction.relativeDerivedCupProduct
       (MonoidalCategory.tensoringLeft
         (DerivedCategory (Sheaf S.smallEtaleTopology (ModuleCat.{v} Λ))))

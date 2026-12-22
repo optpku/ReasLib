@@ -27,8 +27,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 
-
-
 section Witness
 
 variable [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
@@ -62,7 +60,7 @@ theorem witnessSourceBallCapture_on_window
         (W.model_ancient.complete 0 (by simp))
   have hBsource : B ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono (I := I) (W.model.S.base.metric 0) W.model.basepoint
-      (by rw [modelRadius_quarter]; norm_num : (2 : ℝ) ≤ modelRadius (1 / 4) + 1)).trans
+      (by rw [modelRadius_quarter]; norm_num : (2 : ℝ) ≤ Real.invSqrt (1 / 4) + 1)).trans
       W.comparison.buffered_ball_subset
   have hcapture : riemannianClosedBallOf (I := I) (witnessGhat (I := I) W s)
       (W.embedding W.model.basepoint) 1 ⊆ (W.embedding : W.model.M → M) '' B := by
@@ -74,13 +72,13 @@ theorem witnessSourceBallCapture_on_window
     have hswin : s ∈ Set.Icc (-(modelDepth (1 / 4))) (0 : ℝ) := by
       simpa only [modelDepth, one_div, inv_inv] using hs
     have hywin : y ∈ riemannianClosedBallOf (I := I) (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius (1 / 4)) := by
+        W.model.basepoint (Real.invSqrt (1 / 4)) := by
       simpa only [modelRadius_quarter] using hy
     have hlower := (W.comparison.metric_equivalence s hswin y hywin v).1
     rw [W.comparison.pullback_apply s y (W.comparison.buffered_ball_subset
       (riemannianClosedBallOf_mono (I := I) _ _ (by linarith) hywin))]
       at hlower
-    have hnonneg := inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
+    have hnonneg := metric_inner_self_nonneg (I := I) (witnessGhat (I := I) W s)
       (W.embedding y) (mfderiv I I (W.embedding : W.model.M → M) y v)
     change (1 - (1 / 4 : ℝ)) * (W.model.S.base.metric s).inner y v v ≤
       (witnessGhat (I := I) W s).inner (W.embedding y)
@@ -91,7 +89,7 @@ theorem witnessSourceBallCapture_on_window
   have hmodelBall : B = witnessModelBall (I := I) W := by
     change riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint 2 =
       riemannianClosedBallOf (I := I) (W.model.S.base.metric 0) W.model.basepoint
-        (modelRadius (1 / 4))
+        (Real.invSqrt (1 / 4))
     rw [modelRadius_quarter]
   have himageCompact : IsCompact ((W.embedding : W.model.M → M) '' B) :=
     hBcompact.image_of_continuousOn

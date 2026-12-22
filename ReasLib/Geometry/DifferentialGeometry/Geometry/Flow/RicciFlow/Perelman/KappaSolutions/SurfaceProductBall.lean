@@ -17,45 +17,6 @@ open scoped _root_.Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
-section Distance
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem surfaceProductBall_edist_le_of_differential_contracting
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
-    (f : M → N) (hf : ContMDiff I J ∞ f)
-    (hmetric : ∀ x v, h.inner (f x) (mfderiv I J f x v) (mfderiv I J f x v) ≤
-      g.inner x v v) (x y : M) :
-    riemannianEDistOf (I := J) h (f x) (f y) ≤ riemannianEDistOf (I := I) g x y := by
-  rw [edistOf_iInf, edistOf_iInf]
-  refine le_iInf fun γ => le_iInf fun hγ => ?_
-  have hmap : ContMDiff (𝓡∂ 1) J 1 (γ.map hf.continuous) := by
-    change ContMDiff (𝓡∂ 1) J 1 (f ∘ γ)
-    exact (hf.of_le (by simp)).comp hγ
-  refine iInf_le_of_le (γ.map hf.continuous) (iInf_le_of_le hmap ?_)
-  apply lintegral_mono
-  intro t
-  apply ENNReal.ofReal_le_ofReal
-  apply Real.sqrt_le_sqrt
-  have hd : mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1 =
-      mfderiv I J f (γ t) (mfderiv (𝓡∂ 1) I γ t 1) := by
-    change mfderiv (𝓡∂ 1) J (f ∘ γ) t 1 = _
-    exact mfderiv_comp_apply t (hf.mdifferentiable (by simp) (γ t))
-      (hγ.mdifferentiable one_ne_zero t) 1
-  change h.inner (f (γ t)) (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1)
-    (mfderiv (𝓡∂ 1) J (γ.map hf.continuous) t 1) ≤ _
-  rw [hd]
-  exact hmetric (γ t) _
-
-end Distance
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem surfaceProductBall_flat_edist (x y : ℝ) :
@@ -77,7 +38,7 @@ theorem surfaceProduct_fst_edist_le
     (p q : M × ℝ) :
     riemannianEDistOf (I := I) h p.1 q.1 ≤
       riemannianEDistOf (I := I.prod 𝓘(ℝ, ℝ)) gP p q := by
-  apply surfaceProductBall_edist_le_of_differential_contracting
+  apply riemannianEDistOf_le_of_differential_contracting
     gP h Prod.fst contMDiff_fst _ p q
   intro z v
   rw [mfderiv_fst]
@@ -95,7 +56,7 @@ theorem surfaceProduct_snd_edist_le
     (p q : M × ℝ) :
     edist p.2 q.2 ≤ riemannianEDistOf (I := I.prod 𝓘(ℝ, ℝ)) gP p q := by
   rw [← surfaceProductBall_flat_edist]
-  apply surfaceProductBall_edist_le_of_differential_contracting
+  apply riemannianEDistOf_le_of_differential_contracting
     gP (flatModelMetric ℝ) Prod.snd contMDiff_snd _ p q
   intro z v
   rw [mfderiv_snd]

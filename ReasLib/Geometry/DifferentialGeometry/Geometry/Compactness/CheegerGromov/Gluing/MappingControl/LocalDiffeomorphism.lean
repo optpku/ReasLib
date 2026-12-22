@@ -8,8 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
 
-
-
 set_option autoImplicit false
 
 noncomputable section
@@ -102,7 +100,7 @@ theorem HasStageJetConvergenceOn.hloc_tail
   rintro ⟨x, hx⟩
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P r k := by
     let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
-    exact cball_subset_of_le hRr.le
+    exact _root_.Metric.closedBall_subset_closedBall hRr.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   have hcover := hsource k
   obtain ⟨alpha, z, hzInt, hzx⟩ :=
@@ -225,7 +223,7 @@ theorem HasStageJetConvergenceOn.hloc_tail
               (stageComparisonMap inp P Lphi r hr k l
                 (chiK.hom u) (chart := chart))) w‖ < 1 :=
       hneu.trans_lt (by norm_num)
-    have hout := Coordinates.isInvertible_of_norm_id_sub_lt hlt
+    have hout := ContinuousLinearMap.invertible_of_id_sub hlt
     simpa only [F, hc_symm, hd_apply] using hout
   exact Coordinates.isLocalDiffeomorphAt_of_coordinates c d hVloc hxc hcxV hmap hG hinv
 

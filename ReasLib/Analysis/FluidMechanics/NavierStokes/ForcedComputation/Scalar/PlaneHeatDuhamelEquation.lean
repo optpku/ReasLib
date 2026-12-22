@@ -75,7 +75,7 @@ theorem spatialPartial_twice_add {f g : Plane → ℝ} (hf : ContDiff ℝ 2 f)
 theorem hasDerivAt_duhamel {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (f : Plane → ℝ) (hf : ContDiff ℝ ∞ f) (J : BoundedSpatialJets.Space Plane ℝ 3)
     (hJ : (BoundedSpatialJets.function Plane ℝ 3 J : Plane → ℝ) = f)
-    (q : WeaklySingular.Path (PlaneScalarMild.Jet 3) T)
+    (q : WeaklySingular.Path (PlaneJet 3) T)
     (hq : ∀ s, ContDiff ℝ ∞ (PlaneScalarMild.sourceValue hT 3 q s))
     {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) T) (x : Plane) :
     HasDerivAt

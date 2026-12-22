@@ -106,30 +106,7 @@ private lemma measure_stateEvent_eq_transitionMass
   rw [← Measure.map_apply (hReal.measurable_process n) (MeasurableSet.singleton y)]
   rw [hReal.transition_eq s n]
 
-private lemma measurableSet_positiveFutureHitEvent
-    {κ : ℕ → Kernel E E} [IsMarkovProcessRealization κ P X]
-    (x : E) (n : ℕ) :
-    MeasurableSet {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = x} := by
-  have hEq :
-      {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = x} =
-        ⋃ m : ℕ, {ω | 0 < m ∧ X (n + m) ω = x} := by
-    ext ω
-    simp
-  rw [hEq]
-  refine MeasurableSet.iUnion fun m ↦ ?_
-  by_cases hm : 0 < m
-  · have hEqm : {ω | 0 < m ∧ X (n + m) ω = x} = {ω | X (n + m) ω = x} := by
-      ext ω
-      simp [hm]
-    rw [hEqm]
-    let hReal : IsMarkovProcessRealization κ P X := inferInstance
-    simpa [Set.preimage] using (hReal.measurable_process (n + m)) (MeasurableSet.singleton x)
-  · have hEqm : {ω | 0 < m ∧ X (n + m) ω = x} = (∅ : Set Ω) := by
-      ext ω
-      simp [hm]
-    rw [hEqm]
-    exact MeasurableSet.empty
-
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 private lemma firstReturnEscape_eq_compl_positiveFutureHitEvent
     (x : E) :
     {ω | (iteratedEntranceTime X x 1) ω = ⊤} = {ω | ∃ m : ℕ, 0 < m ∧ X m ω = x}ᶜ := by
@@ -163,10 +140,10 @@ private lemma measure_inter_prefix_escapeEvent_eq_mul
   let hit : Set Ω := {ω | ∃ m : ℕ, 0 < m ∧ X (n + m) ω = x}
   let hit₀ : Set Ω := {ω | ∃ m : ℕ, 0 < m ∧ X m ω = x}
   have hhit : MeasurableSet hit :=
-    measurableSet_positiveFutureHitEvent (P := P) (X := X) (κ := κ) x n
+    Internal.futureHitEvent_measurable (P := P) (X := X) (κ := κ) x n
   have hhit₀ : MeasurableSet hit₀ := by
     simpa only [hit₀, Nat.zero_add] using
-      measurableSet_positiveFutureHitEvent (P := P) (X := X) (κ := κ) x 0
+      Internal.futureHitEvent_measurable (P := P) (X := X) (κ := κ) x 0
   have hA : MeasurableSet A :=
     (generatedFiltrationSpace_le_ambient X
       (IsMarkovProcessRealization.measurable_process (κ := κ) (P := P)) n) _ hA_meas
@@ -206,7 +183,7 @@ private lemma measure_firstReturnEscape_eq_zero_of_isRecurrentState
       MeasurableSet {ω | (iteratedEntranceTime X x 1) ω = ⊤} := by
     rw [firstReturnEscape_eq_compl_positiveFutureHitEvent (X := X) x]
     exact (by simpa only [Nat.zero_add] using
-      (measurableSet_positiveFutureHitEvent (P := P) (X := X) (κ := κ) x 0).compl)
+      (Internal.futureHitEvent_measurable (P := P) (X := X) (κ := κ) x 0).compl)
   have hreal :
       (P x : Measure Ω).real {ω | (iteratedEntranceTime X x 1) ω = ⊤} = 0 := by
     have hcomp :
@@ -357,14 +334,14 @@ private lemma reverseEverHitsProbability_eq_one_of_recurrent_of_pos
     change MeasurableSet {ω | iteratedEntranceTime X x 1 ω = ⊤}
     rw [firstReturnEscape_eq_compl_positiveFutureHitEvent (X := X) x]
     simpa only [Nat.zero_add] using
-      (measurableSet_positiveFutureHitEvent (P := P) (X := X) (κ := κ) x 0).compl
+      (Internal.futureHitEvent_measurable (P := P) (X := X) (κ := κ) x 0).compl
   -- Proof comment: zero escape probability from `y` means the positive-time hit event of `x`
   -- has probability one under `P y`.
   calc
     (everHitsProbability P X) y x = (P y : Measure Ω).real {ω | ∃ m : ℕ, 0 < m ∧ X m ω = x} := by
       simp [everHitsProbability_def]
     _ = (P y : Measure Ω).real (escapeᶜ) := by
-          simpa [escape, firstReturnEscape_eq_compl_positiveFutureHitEvent (X := X) x]
+          simp [escape, firstReturnEscape_eq_compl_positiveFutureHitEvent (X := X) x]
     _ = 1 - (P y : Measure Ω).real escape := by
           simpa using
             (MeasureTheory.probReal_compl_eq_one_sub (μ := (P y : Measure Ω))
@@ -419,8 +396,7 @@ private lemma greenFunctionTop_of_greenFunctionSelfTop_andStepMass
         = (∑' n : ℕ, (P x : Measure Ω) {ω | X n ω = x}) * c := by
             rw [ENNReal.tsum_mul_right]
       _ = ⊤ := by
-            simpa [hxx_series, hc_ne_zero] using
-              congrArg (fun t : ℝ≥0∞ ↦ t * c) hxx_series
+            simp [hxx_series, hc_ne_zero]
   have htail_top :
       ∑' n : ℕ, (P y : Measure Ω) {ω | X (k + n) ω = x} = ⊤ := by
     apply top_unique
@@ -480,8 +456,7 @@ private lemma greenFunctionSelf_eq_top_of_greenFunctionTop_andStepMass
         = (∑' n : ℕ, (P x : Measure Ω) {ω | X n ω = y}) * c := by
             rw [ENNReal.tsum_mul_right]
       _ = ⊤ := by
-            simpa [hy_series, hc_ne_zero] using
-              congrArg (fun t : ℝ≥0∞ ↦ t * c) hy_series
+            simp [hy_series, hc_ne_zero]
   have htail_top :
       ∑' n : ℕ, (P x : Measure Ω) {ω | X (n + k) ω = x} = ⊤ := by
     apply top_unique
@@ -533,7 +508,7 @@ private lemma offDiagonalCommunicationConclusion
     reverseEverHitsProbability_eq_one_of_recurrent_of_pos
       (P := P) (X := X) (κ := κ) hxy_ne hx hxy
   have hyx_pos : 0 < (everHitsProbability P X) y x := by
-    simpa [hyx]
+    simp [hyx]
   rcases _root_.ProbabilityTheory.existsPosStepMass_of_everHitsProbability_pos
       (P := P) (X := X) (κ := κ) hxy with ⟨k, hk, hkxy⟩
   rcases _root_.ProbabilityTheory.existsPosStepMass_of_everHitsProbability_pos

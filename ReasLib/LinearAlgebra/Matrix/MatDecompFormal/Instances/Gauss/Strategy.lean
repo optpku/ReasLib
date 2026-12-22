@@ -28,14 +28,6 @@ open MatDecompFormal.Framework
 
 variable {R : Type v}
 
-/-- Row tail index obtained by removing the distinguished head row. -/
-abbrev GaussTailRowIdx (m : Type u) [Fintype m] [LinearOrder m] [Nonempty m] :=
-  { i : m // i ≠ headElem (α := m) }
-
-/-- Column tail index obtained by removing the distinguished head column. -/
-abbrev GaussTailColIdx (n : Type u) [Fintype n] [LinearOrder n] [Nonempty n] :=
-  { j : n // j ≠ headElem (α := n) }
-
 /--
 Ready state for a Gauss step: after head-tail reindexing, the head block is the
 unit pivot and the rest of the head row/column vanishes.
@@ -104,7 +96,7 @@ or a matrix with head pivot one and all other head row and column entries zero. 
 noncomputable def gaussHeadTailReduction
     (m n : Type u) [Fintype m] [LinearOrder m] [Nonempty m]
     [Fintype n] [LinearOrder n] [Nonempty n] [Semiring R] :
-    ReductionMethod m n (GaussTailRowIdx m) (GaussTailColIdx n) R :=
+    ReductionMethod m n (TailIdx m) (TailIdx n) R :=
   SubmatrixMethod
     (headTailEquiv (α := m))
     (headTailEquiv (α := n))
@@ -117,8 +109,8 @@ noncomputable def gauss_strategy_core [Semiring R]
         [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
         GaussRankStepOracle R m n) :
     RectStrategyCore R where
-  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @GaussTailRowIdx m fm om nm
-  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @GaussTailColIdx n fn on nn
+  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @TailIdx m fm om nm
+  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @TailIdx n fn on nn
   rowSliceFintype := by
     intro m n fm dm om nm fn dn on nn
     infer_instance
@@ -145,32 +137,32 @@ noncomputable def gauss_strategy_core [Semiring R]
         goal_is_sliceable := rfl
         μ := fun _ => min (Fintype.card m) (Fintype.card n)
         μ_slice := fun _ =>
-          min (Fintype.card (GaussTailRowIdx m)) (Fintype.card (GaussTailColIdx n))
+          min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n))
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
           have hrow :
-              Fintype.card (GaussTailRowIdx m) < Fintype.card m := by
-            simpa [GaussTailRowIdx] using
+              Fintype.card (TailIdx m) < Fintype.card m := by
+            simpa [TailIdx] using
               (Fintype.card_subtype_lt
                 (p := fun i : m => i ≠ headElem (α := m))
                 (x := headElem (α := m))
                 (by simp))
           have hcol :
-              Fintype.card (GaussTailColIdx n) < Fintype.card n := by
-            simpa [GaussTailColIdx] using
+              Fintype.card (TailIdx n) < Fintype.card n := by
+            simpa [TailIdx] using
               (Fintype.card_subtype_lt
                 (p := fun j : n => j ≠ headElem (α := n))
                 (x := headElem (α := n))
                 (by simp))
           have hmin_row :
-              min (Fintype.card (GaussTailRowIdx m)) (Fintype.card (GaussTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card m :=
             lt_of_le_of_lt (Nat.min_le_left _ _) hrow
           have hmin_col :
-              min (Fintype.card (GaussTailRowIdx m)) (Fintype.card (GaussTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card n :=
             lt_of_le_of_lt (Nat.min_le_right _ _) hcol
           exact lt_min hmin_row hmin_col }

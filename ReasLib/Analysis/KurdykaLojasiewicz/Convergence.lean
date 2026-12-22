@@ -226,7 +226,8 @@ theorem geometric_bounds_of_sqrt_kl_descent
       exact hh
     have hroot : 2*Real.sqrt (e (n+1)) ≤ A*β*d n := by
       have hh : 1 ≤ (A*β*d n)/(2*Real.sqrt (e (n+1))) := by
-        convert! hrelative using 1 <;> ring
+        convert! hrelative using 1
+        ring
       have hh' := (le_div_iff₀ (by positivity : 0 < 2*Real.sqrt (e (n+1)))).mp hh
       simpa only [one_mul] using hh'
     have hsq : 4*e (n+1) ≤ K*d n^2 := by
@@ -360,7 +361,7 @@ theorem tendsto_geometric_of_local_sqrt_kl_ereal_of_compact
     linarith)
   have hge (n : ℕ) : ℓ ≤ u n := hmono.le_of_tendsto hvalue n
   let S := closure (range z)
-  letI : CompleteSpace S := hcompact.isComplete.completeSpace_coe
+  let : CompleteSpace S := hcompact.isComplete.completeSpace_coe
   let w : ℕ → S := fun n => ⟨z n,subset_closure (mem_range_self n)⟩
   obtain ⟨hr0,hr1,he,p,hp,hd⟩ := tendsto_geometric_of_sqrt_kl_descent_tail
     (z := w) (e := fun n => u n-ℓ) (slope := fun n => slope (z n)) N hμ hβ hA

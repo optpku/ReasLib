@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Integral.FromZero
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Measure.Stieltjes
@@ -86,38 +87,16 @@ theorem withDensity_ofReal_apply_Ioc (f : ℝ → ℝ) (hf : Continuous f)
 
 open Set
 
-/-- The primitive `x ↦ ∫_0^x f(t) dt` attached to a real-valued density `f`. -/
-@[expose] noncomputable def densityPrimitive (f : ℝ → ℝ) : ℝ → ℝ :=
-  fun x ↦ ∫ t in 0..x, f t ∂volume
-
-/-- The zero-anchored primitive of a continuous nonnegative density is monotone. -/
-theorem monotone_densityPrimitive (f : ℝ → ℝ) (hf : Continuous f)
-    (hf_nonneg : ∀ x, 0 ≤ f x) :
-    Monotone (densityPrimitive f) := by
-  intro a b hab
-  -- Rewrite the increment of the primitive as the interval integral over `a..b`.
-  have hdiff :
-      densityPrimitive f b - densityPrimitive f a =
-        ∫ x in a..b, f x ∂volume := by
-    simpa [densityPrimitive] using
-      intervalIntegral.integral_interval_sub_left (f := f) (μ := volume) (a := 0) (b := b) (c := a)
-        (hf.intervalIntegrable 0 b) (hf.intervalIntegrable 0 a)
-  -- The nonnegative density gives a nonnegative interval integral.
-  rw [← sub_nonneg, hdiff]
-  exact intervalIntegral.integral_nonneg_of_forall hab hf_nonneg
-
 /-- The Lebesgue–Stieltjes measure of the canonical Stieltjes
 function built from the primitive `x ↦ ∫ t in 0..x, f t ∂volume` of a continuous nonnegative
 density `f` is the measure with density `f` with respect to Lebesgue measure. -/
 theorem stieltjesFunction_densityPrimitive_measure (f : ℝ → ℝ)
     (hf : Continuous f) (hf_nonneg : ∀ x, 0 ≤ f x) :
-    ((monotone_densityPrimitive f hf hf_nonneg).stieltjesFunction).measure =
+    ((intervalIntegral.monotone_fromZero f hf hf_nonneg).stieltjesFunction).measure =
       volume.withDensity (fun x ↦ ENNReal.ofReal (f x)) := by
-  let F := densityPrimitive f
-  let hFmono : Monotone F := monotone_densityPrimitive f hf hf_nonneg
-  have hFcont : Continuous F := by
-    change Continuous (fun x : ℝ ↦ ∫ t in 0..x, f t ∂volume)
-    exact intervalIntegral.continuous_primitive (μ := volume) (fun a b ↦ hf.intervalIntegrable a b) 0
+  let F := intervalIntegral.fromZero f
+  let hFmono : Monotone F := intervalIntegral.monotone_fromZero f hf hf_nonneg
+  have hFcont : Continuous F := intervalIntegral.continuous_fromZero hf
   have hFcontWithin (x : ℝ) : ContinuousWithinAt F (Ici x) x :=
     hFcont.continuousAt.continuousWithinAt
   refine Measure.ext_of_Ioc _ _ fun a b hab ↦ ?_
@@ -125,10 +104,8 @@ theorem stieltjesFunction_densityPrimitive_measure (f : ℝ → ℝ)
   rw [StieltjesFunction.measure_Ioc]
   rw [Monotone.stieltjesFunction_eq hFmono, ContinuousWithinAt.rightLim_eq (hFcontWithin b)]
   rw [Monotone.stieltjesFunction_eq hFmono, ContinuousWithinAt.rightLim_eq (hFcontWithin a)]
-  have hdiff : F b - F a = ∫ x in a..b, f x ∂volume := by
-    simpa [F, densityPrimitive] using
-      intervalIntegral.integral_interval_sub_left (f := f) (μ := volume) (a := 0) (b := b) (c := a)
-        (hf.intervalIntegrable 0 b) (hf.intervalIntegrable 0 a)
+  have hdiff : F b - F a = ∫ x in a..b, f x ∂volume :=
+    intervalIntegral.fromZero_sub hf a b
   rw [hdiff]
   exact (withDensity_ofReal_apply_Ioc f hf hf_nonneg a b).symm
 

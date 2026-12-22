@@ -48,16 +48,16 @@ noncomputable def toHomology (X Y : DerivedCategory A) (a b : ℤ) :
 /-- The native representative of an object with an upper bound has that cohomology bound. -/
 theorem representative_isLE (X : DerivedCategory A) (a : ℤ) (hX : X.IsLE a) :
     (Q.objPreimage X).IsLE a := by
-  letI := hX
-  letI : (Q.obj (Q.objPreimage X)).IsLE a :=
+  let := hX
+  let : (Q.obj (Q.objPreimage X)).IsLE a :=
     TStructure.t.isLE_of_iso (Q.objObjPreimageIso X).symm a
   exact (isLE_Q_obj_iff _ _).mp inferInstance
 
 /-- The native representative of an object with a lower bound has that cohomology bound. -/
 theorem representative_isGE (Y : DerivedCategory A) (b : ℤ) (hY : Y.IsGE b) :
     (Q.objPreimage Y).IsGE b := by
-  letI := hY
-  letI : (Q.obj (Q.objPreimage Y)).IsGE b :=
+  let := hY
+  let : (Q.obj (Q.objPreimage Y)).IsGE b :=
     TStructure.t.isGE_of_iso (Q.objObjPreimageIso Y).symm b
   exact (isGE_Q_obj_iff _ _).mp inferInstance
 

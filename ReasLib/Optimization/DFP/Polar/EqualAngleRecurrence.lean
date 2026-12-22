@@ -92,7 +92,7 @@ def normalizedState (j0 j : ℕ) : ℝ × ℝ × ℝ :=
 theorem initialMatrix_apply (t : ℝ) :
     initialMatrix t = !![9 / (4 * t ^ 2), 3 / (2 * t); 3 / (2 * t), 2] := by
   rw [initialMatrix, rawMatrix, RealSymmetric2.matrix_eq]
-  simp only [Prod.fst, Prod.snd, div_div]
+  simp only [div_div]
 
 /-- The four entries of the initial inverse. -/
 theorem initialInverseHessian_apply (t : ℝ) :

@@ -55,75 +55,6 @@ private local instance connectionDifferenceJointTensorRSFiberBundle (r s : ℕ) 
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem const_gram_joint
-    (q : SmoothRiemannianMetric I M) (α : M) {S : Set ℝ} :
-    chartGramFamilyJointSmoothOn (I := I) (fun _ : ℝ => q) α S := by
-  intro a b t₀ y₀ _ht hy
-  have hsnd : ContDiffAt ℝ ∞ (Prod.snd : ℝ × E → E) (t₀, y₀) := contDiffAt_snd
-  exact (((chartGramOnE_contDiffOn (I := I) q α a b).mono interior_subset).contDiffAt
-    (isOpen_interior.mem_nhds hy)).comp (t₀, y₀) hsnd
-
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem christ_const_joint
-    (q : SmoothRiemannianMetric I M) (α : M)
-    (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ =>
-        chartChristoffel (I := I) q α i j k (extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-  classical
-  have hG := const_gram_joint (I := I) q α (S := S)
-  have hmove : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) ∞
-      (fun p : M × ℝ => (p.2, extChartAt I α p.1))
-      ((chartAt H α).source ×ˢ S) := by
-    refine ContMDiffOn.prodMk contMDiffOn_snd ?_
-    exact (contMDiffOn_extChartAt (I := I) (x := α)).comp contMDiffOn_fst
-      (fun _p hp => hp.1)
-  intro p hp
-  obtain ⟨hx, ht⟩ := hp
-  have hxsrc : p.1 ∈ (extChartAt I α).source := by
-    rw [extChartAt_source (I := I)]
-    exact hx
-  have hy : extChartAt I α p.1 ∈ interior (extChartAt I α).target :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) α
-      ((extChartAt I α).map_source hxsrc)
-  have hentry := chartChristoffel_joint_contDiffAt (I := I) (fun _ : ℝ => q) α hG i j k ht hy
-  have hentryM : ContMDiffAt 𝓘(ℝ, ℝ × E) 𝓘(ℝ) ∞
-      (fun r : ℝ × E => chartChristoffel (I := I) q α i j k r.2)
-      (p.2, extChartAt I α p.1) := hentry.contMDiffAt
-  have hmoveAt : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ × E) ∞
-      (fun z : M × ℝ => (z.2, extChartAt I α z.1))
-      ((chartAt H α).source ×ˢ S) p :=
-    by
-      have hm := hmove p ⟨hx, ht⟩
-      rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod] at hm
-      exact hm
-  exact (hentryM.comp_contMDiffWithinAt p hmoveAt).congr (fun _z _hz => rfl) rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem covComp_joint
-    (om : Cₛ^∞⟮I; Tensor0SModel 1 ℝ E, fun x : M => Tensor0SSpace 1 I x⟯)
-    (α : M) (i : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
-    ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ =>
-        (om p.1) (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p.1))
-      ((chartAt H α).source ×ˢ S) := by
-  have hbase := cotangentSection_chartComponent_contMDiffOn (I := I) om α i
-  have hcomp : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
-      (fun p : M × ℝ => Tensor0SSpace.toModel (om p.1)
-        (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i p.1))
-      ((chartAt H α).source ×ˢ S) :=
-    hbase.comp contMDiffOn_fst (fun _p hp => hp.1)
-  refine hcomp.congr ?_
-  intro p hp
-  rfl
-
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -152,8 +83,8 @@ private theorem conn_pair_joint
     refine contMDiffOn_finsetSum (fun a _ => ?_)
     exact ((MetricFamilySmoothOn.chartChristoffel_comp_extChartAt_jointContMDiffOn
       (I := I) g_fam hG α k j a).sub
-      (christ_const_joint (I := I) q α k j a)).mul
-        (covComp_joint (I := I) om α a)
+      (Internal.correctionField_chartChristoffel_g0_jointContMDiffOn (I := I) q α k j a)).mul
+        (Internal.omAppChartBasisVec_jointContMDiffOn (I := I) om α a)
   refine hsum.congr (fun p hp => ?_)
   obtain ⟨hx, _⟩ := hp
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by

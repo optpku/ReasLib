@@ -20,7 +20,8 @@ import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
-import ReasLib.Combinatorics.SimpleGraph.CycleIncidence
+public import ReasLib.Combinatorics.SimpleGraph.CycleIncidence
+import all ReasLib.Combinatorics.SimpleGraph.CycleGraph
 
 /-!
 # Determinants of unsigned incidence matrices
@@ -52,19 +53,9 @@ variable (G : SimpleGraph V) [DecidableRel G.Adj]
 
 variable {n : ℕ}
 
-/-- Consecutive vertices in a cycle graph are adjacent. -/
-private lemma cycle_edge_by_index_adj (hcycle_len : 3 ≤ n) (j : Fin n) :
-    (cycleGraph n).Adj j (finRotate n j) := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hcycle_len
-  -- Consecutive vertices differ by one in the cycle graph.
-  rw [SimpleGraph.cycleGraph_adj']
-  right
-  rw [finRotate_apply]
-  simp [Nat.mod_eq_of_lt (by omega : 1 < 3 + m)]
-
 /-- The canonical edge ordering of `cycleGraph n`: the `j`th edge joins `j` to `j + 1`. -/
 private def cycle_edge_by_index (hcycle_len : 3 ≤ n) (j : Fin n) : (cycleGraph n).edgeSet :=
-  ⟨s(j, finRotate n j), cycle_edge_by_index_adj hcycle_len j⟩
+  ⟨s(j, finRotate n j), cycleGraph_adj_finRotate hcycle_len j⟩
 
 /-- The canonical cycle edge is incident exactly to its two endpoints. -/
 private lemma cycle_edge_by_index_mem_incidenceSet_iff (hcycle_len : 3 ≤ n) (i j : Fin n) :
@@ -72,27 +63,7 @@ private lemma cycle_edge_by_index_mem_incidenceSet_iff (hcycle_len : 3 ≤ n) (i
       i = j ∨ i = finRotate n j := by
   -- The edge is literally the unordered pair `{j, j + 1}`.
   rw [SimpleGraph.edge_mem_incidenceSet_iff]
-  simpa [cycle_edge_by_index] using (Sym2.mem_iff : i ∈ s(j, finRotate n j) ↔ _)
-
-/-- A two-step rotation on `Fin (m + 3)` has no fixed points. -/
-private lemma cycle_edge_by_index_two_step_ne {m : ℕ} (j : Fin (m + 3)) :
-    finRotate (m + 3) (finRotate (m + 3) j) ≠ j := by
-  intro h
-  let two : Fin (m + 3) := ⟨2, by omega⟩
-  -- Rewrite the double rotation as addition by `2` in the cyclic order.
-  have hcycle : j + two = j := by
-    change finCycle two j = j
-    calc
-      finCycle two j = ((finRotate (m + 3))^[2]) j := by
-        rw [finCycle_eq_finRotate_iterate]
-      _ = finRotate (m + 3) (finRotate (m + 3) j) := rfl
-      _ = j := h
-  have hval : (j + two).val = j.val := congrArg Fin.val hcycle
-  rw [Fin.val_add_eq_ite] at hval
-  by_cases hwrap : m + 3 ≤ j.val + two.val
-  · simp [hwrap, two] at hval
-    omega
-  · simp [hwrap, two] at hval
+  simp [cycle_edge_by_index]
 
 /-- The canonical edge ordering of a cycle is injective, hence
 bijection after counting edges. -/
@@ -114,32 +85,7 @@ private lemma cycle_edge_by_index_injective (hcycle_len : 3 ≤ n) :
           rw [hkj']
         _ = j := hjk'.symm
     exfalso
-    exact (cycle_edge_by_index_two_step_ne j) htwo
-
-/-- A cycle with at least three vertices has as many edges as vertices. -/
-private lemma cycle_edge_by_index_card_edgeSet (hcycle_len : 3 ≤ n) :
-    Fintype.card ((cycleGraph n).edgeSet) = n := by
-  obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le hcycle_len
-  have hn : n = m + 3 := by omega
-  subst hn
-  have hdeg : ∀ v : Fin (m + 3), (cycleGraph (m + 3)).degree v = 2 := by
-    intro v
-    simpa using (SimpleGraph.cycleGraph_degree_three_le (n := m) (v := v))
-  -- The degree-sum formula identifies the total degree with twice the number of edges.
-  have hdouble : 2 * Fintype.card ((cycleGraph (m + 3)).edgeSet) = 2 * (m + 3) := by
-    calc
-      2 * Fintype.card ((cycleGraph (m + 3)).edgeSet) =
-          ∑ v : Fin (m + 3), (cycleGraph (m + 3)).degree v := by
-            calc
-              _ = 2 * (cycleGraph (m + 3)).edgeFinset.card := by
-                rw [(cycleGraph (m + 3)).edgeFinset_card]
-              _ = ∑ v : Fin (m + 3), (cycleGraph (m + 3)).degree v := by
-                symm
-                exact (cycleGraph (m + 3)).sum_degrees_eq_twice_card_edges
-      _ = 2 * (m + 3) := by
-        simp [hdeg, Fintype.card_fin, two_mul]
-        ring
-  omega
+    exact (finRotate_twice_ne j) htwo
 
 /-- The consecutive-edge map is a bijection from `Fin n` to the edge set
 of the cycle graph. -/
@@ -149,18 +95,11 @@ private lemma cycle_edge_by_index_bijective (hcycle_len : 3 ≤ n) :
   exact
     (Fintype.bijective_iff_injective_and_card (cycle_edge_by_index (n := n) hcycle_len)).2
       ⟨cycle_edge_by_index_injective (n := n) hcycle_len,
-        by simpa using (cycle_edge_by_index_card_edgeSet (n := n) hcycle_len).symm⟩
+        by simpa using (cycleGraph_card_edgeSet (n := n) hcycle_len).symm⟩
 
 /-- The explicit edge ordering of a cycle graph. -/
 private noncomputable def cycle_edge_equiv (hcycle_len : 3 ≤ n) : Fin n ≃ (cycleGraph n).edgeSet :=
   Equiv.ofBijective _ (cycle_edge_by_index_bijective (n := n) hcycle_len)
-
-/-- Rotating a non-last `Fin` index sends `castSucc i` to `i.succ`. -/
-private lemma finRotate_castSucc (i : Fin n) : finRotate (n + 1) i.castSucc = i.succ := by
-  apply Fin.ext
-  have hne_last : i.castSucc ≠ Fin.last n := Fin.ne_last_of_lt i.castSucc_lt_last
-  rw [coe_finRotate, ite_eq_right hne_last]
-  simp
 
 /-- The standard square cycle-incidence matrix with columns indexed by consecutive edges. -/
 private def cycle_square_matrix (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=
@@ -213,7 +152,8 @@ private lemma cycle_square_matrix_minor_last_upper_entry_vanishes_below_diagonal
     {n : ℕ} {i j : Fin n} (hij : j < i) :
     ((cycle_square_matrix (n + 1)).submatrix Fin.succ Fin.castSucc) i j = 0 := by
 
-  rw [Matrix.submatrix_apply, cycle_square_matrix, finRotate_castSucc]
+  rw [Matrix.submatrix_apply, cycle_square_matrix,
+    show finRotate (n + 1) j.castSucc = j.succ from finRotate_of_lt j.isLt]
   apply ite_eq_right
   rintro (hdiag | hrotate)
   · have hval : i.val + 1 = j.val := by
@@ -267,7 +207,7 @@ private lemma cycle_square_matrix_det (n : ℕ) (htwo : 2 ≤ n) :
       simp [cycle_square_matrix]
     have h0last : cycle_square_matrix (m + 2) 0 (Fin.last (m + 1)) = 1 := by
       -- The top-right corner is the wrap-around edge of the cycle.
-      simp [cycle_square_matrix, finRotate_last]
+      simp [cycle_square_matrix]
     have hminor_zero :
         (((cycle_square_matrix (m + 2)).submatrix Fin.succ (0 : Fin (m + 2)).succAbove).det) = 1 := by
       -- Deleting row `0` and column `0` gives the lower-triangular minor.
@@ -346,14 +286,6 @@ private lemma abs_det_incidence_submatrix_eq_abs_cycle_square
     _ = |(cycle_square_matrix n).det| := by
           rw [cycle_incidence_square_eq_cycle_square_matrix (n := n) hcycle_len]
 
-/-- If `G` is isomorphic to an odd cycle of length at least three, its full integer
-edge-incidence matrix has absolute determinant `2` under any vertex-to-edge indexing. -/
-theorem edgeIncMatrix_abs_det_eq_two_of_odd_cycle
-    (σ : V ≃ G.edgeSet) {n : ℕ} (hcycle : G ≃g cycleGraph n) (hcycle_len : 3 ≤ n)
-    (hodd : Odd n) :
-    |((G.edgeIncMatrix ℤ).submatrix id σ).det| = (2 : ℤ) :=
-  abs_det_edgeIncMatrix_of_odd_cycle G σ hcycle hcycle_len hodd
-
 end OddCycle
 
 /-- A cycle walk spanning a connected non-bipartite graph has length equal to the number
@@ -402,7 +334,7 @@ private noncomputable def ambientEdgeAvoidingVertexToInducedEdge {W : Type*} (H 
   refine ⟨s(a, b), ?_⟩
   -- The ambient adjacency witnesses that the same unordered pair is an edge in the induced graph.
   have hab : H.Adj e.1.1.out.1 e.1.1.out.2 := by
-    exact H.mem_edgeSet.mp (by simpa [e.1.1.out_eq] using e.1.2)
+    exact H.mem_edgeSet.mp (by simp [e.1.1.out_eq])
   exact ((H.induce ({v}ᶜ : Set W)).mem_edgeSet).2 <| by
     exact hab
 
@@ -573,7 +505,7 @@ lemma det_edgeIncMatrix_eq_deleteLeaf_of_aligned_column {W : Type*} (H : SimpleG
     subst i
     -- Every non-special column avoids the leaf vertex, so the leaf row vanishes there.
     rw [show M v j = H.incMatrix ℤ v (σ j) by
-      simp [M, SimpleGraph.edgeIncMatrix, Matrix.submatrix_apply]]
+      simp [M, Matrix.submatrix_apply]]
     refine H.incMatrix_of_notMem_incidenceSet (R := ℤ) ?_
     intro hmem
     have hv : v ∈ ((σ j : H.edgeSet) : Sym2 W) :=
@@ -633,9 +565,7 @@ theorem edgeIncMatrix_abs_det_eq_two_of_odd_unicyclic {W : Type u} (H : SimpleGr
               (SimpleGraph.cycleGraph.bicoloring_of_even p.length
                 (Nat.not_odd_iff_even.mp hEven)).colorable
             exact hnon ⟨Classical.choice hbiCycle |>.comp hcycle.toHom⟩
-          simpa using
-            (edgeIncMatrix_abs_det_eq_two_of_odd_cycle (G := H) σ hcycle
-              hlengthGe hodd)
+          exact abs_det_edgeIncMatrix_of_odd_cycle H σ hcycle hlengthGe hodd
         · let H' : SimpleGraph ↥({v}ᶜ : Set W) := H.induce ({v}ᶜ : Set W)
           have hpack :
               H'.Connected ∧ Nat.card H'.edgeSet = Nat.card ↥({v}ᶜ : Set W) :=
@@ -655,7 +585,7 @@ theorem edgeIncMatrix_abs_det_eq_two_of_odd_unicyclic {W : Type u} (H : SimpleGr
               exact H.mem_edgeSet.mp (by simpa [hw] using e.2)
             have hwu : w = u := hu_unique w hvw
             apply Subtype.ext
-            simpa [e₀, hw, hwu]
+            simp [e₀, hw, hwu]
           let σ₀ : W ≃ H.edgeSet := (Equiv.swap v (σ.symm e₀)).trans σ
           have hσ₀ : σ₀ v = e₀ := by
             simp [σ₀]

@@ -17,18 +17,6 @@ open scoped BigOperators ContDiff
 namespace AlternatingNS
 namespace Effective
 
-lemma sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Primrec₂ f) :
-    Primrec₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by
-  have hs : Primrec₂ (fun a : A => fun z : ℕ × ℕ => z.2 + f a z.1) :=
-    Primrec.nat_add.comp (Primrec.snd.comp Primrec.snd)
-      (hf.comp Primrec.fst (Primrec.fst.comp Primrec.snd))
-  have h := Primrec.nat_rec (Primrec.const (0 : ℕ) : Primrec (fun _ : A => (0 : ℕ))) hs
-  refine h.of_eq ?_
-  intro a n
-  induction n with
-  | zero => simp
-  | succ n ih => simp only [Finset.sum_range_succ, ih]
-
 lemma choose : Primrec₂ Nat.choose := by
   apply Primrec.ite (Primrec.nat_le.comp Primrec.snd Primrec.fst)
     (Primrec.nat_div.comp (Primrec.nat_factorial.comp Primrec.fst)
@@ -53,7 +41,7 @@ lemma reciprocalBound {A : Type*} [Primcodable A] {q : A → ℕ} {B : A → ℕ
     (Primrec.nat_mul.comp hfac
       (Primrec.nat_mul.comp hfac (Primrec.nat_pow.comp (hq.comp Primrec.fst) (Primrec.succ.comp hr))))
     (Primrec.nat_pow.comp (Primrec.nat_add.comp (Primrec.const 1)
-      ((sum_range hB).comp Primrec.fst (Primrec.succ.comp hr))) hr)
+      ((Primrec₂.sum_range hB).comp Primrec.fst (Primrec.succ.comp hr))) hr)
 
 lemma transitionInvBound : Primrec expNegInvGlue.invDenomDerivBound := by
   have hs : Primrec₂ (fun _ : ℕ => fun r : ℕ => 2 * expNegInvGlue.derivBound r) :=
@@ -66,7 +54,7 @@ lemma transitionBound : Primrec Real.smoothTransition.derivBound := by
       expNegInvGlue.invDenomDerivBound (r - i)) :=
     Primrec.nat_mul.comp (Primrec.nat_mul.comp choose (rhoBound.comp Primrec.snd))
       (transitionInvBound.comp (Primrec.nat_sub.comp Primrec.fst Primrec.snd))
-  exact (sum_range hs).comp Primrec.id Primrec.succ
+  exact (Primrec₂.sum_range hs).comp Primrec.id Primrec.succ
 
 theorem profile_bound_programs :
     ∃ cρ cH : Program,

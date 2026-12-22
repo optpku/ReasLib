@@ -99,11 +99,13 @@ non-zero y in the span of the translates of x under the local group GL_n(E_w) at
 place w. -/
 lemma IsEigenform.of_mem_cyclicSpan {y P} (h : IsEigenform x.1 P) (hy :
   y ∈ cyclicSpan (localFormRep V κ hw).ρ x) (_ : y ≠ 0) : IsEigenform
-  y.1 P := ⟨by simpa, h.2.mp (.mono ((toFinite {w}).star.insert w).compl_mem_cofinite fun _ _ ↦ (by
-  peel ·; rw [hasHeckePolyAt_iff, mem_span] at *
-  use hy _ (by simp [-mem_supportedOn]; intros; rw [← mul_apply, ← map_mul,
-    commute_supportedOn_trivialOn ‹_›] <;> aesop)
-  peel this.2; simpa using hy (eigenspace ..) (by simp_all [← heckeSplit_comm_of_trivialOn])))⟩
+  y.1 P := ⟨by simpa, h.2.mp (.mono ((toFinite {w}).star.insert w).compl_mem_cofinite
+  fun _ _ hx p ↦ (hx p).imp fun _ H ↦ by
+    rw [hasHeckePolyAt_iff, mem_span] at *
+    use hy _ (by simp [-mem_supportedOn]; intros; rw [← mul_apply, ← map_mul,
+      commute_supportedOn_trivialOn ‹_›] <;> aesop)
+    refine H.2.imp fun _ ↦ .imp_right fun hT j ↦ ?_
+    simpa using hy (eigenspace ..) (by simp_all [← heckeSplit_comm_of_trivialOn]))⟩
 
 /-- At a split place w, a form x has Hecke polynomial P if and only if, in the local
 representation of GL_n(E_w) on forms, GL_n(O_w) fixes x, the j-th Hecke operator scales x by

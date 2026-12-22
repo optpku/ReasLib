@@ -25,11 +25,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ancientAscrAllTimesTopology : TopologicalSpace F.M := F.topology
-local instance ancientAscrAllTimesCharted : ChartedSpace H F.M := F.charted
-local instance ancientAscrAllTimesSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientAscrAllTimesC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
 theorem ancientKappaThree_ascr_eq_top {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)

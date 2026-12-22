@@ -2,6 +2,7 @@
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Zichen Wang, Zaiwen Wen
+Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -39,6 +40,21 @@ the same weights.
 universe u
 
 @[expose] public section
+
+/-- For a map on a subset, the Lipschitz bound with constant one is equivalent
+to the pairwise norm inequality in the ambient space. -/
+protected lemma LipschitzWith.one_iff_norm_sub_le_subtype
+    {H : Type u} [NormedAddCommGroup H] {D : Set H} {T : D → H} :
+    LipschitzWith 1 T ↔ ∀ x y : D, ‖T x - T y‖ ≤ ‖(x : H) - y‖ := by
+  constructor
+  · intro hT x y
+    -- Convert the ambient metric bound into the norm estimate on `H`.
+    simpa [Subtype.dist_eq, dist_eq_norm] using hT.dist_le_mul x y
+  · intro hT
+    -- Repackage the pointwise norm control as a Lipschitz estimate.
+    refine LipschitzWith.of_dist_le_mul ?_
+    intro x y
+    simpa only [NNReal.coe_one, one_mul, Subtype.dist_eq, dist_eq_norm] using hT x y
 
 variable {H : Type u} [NormedAddCommGroup H] [NormedSpace ℝ H]
 variable {D : Set H}

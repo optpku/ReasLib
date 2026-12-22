@@ -18,7 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -108,13 +107,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     (g_fam r : ℝ → SmoothRiemannianMetric I M) (omega : ℝ) {s : ℝ} (hs : omega ≤ s) :
     gluedFamily (I := I) g_fam r omega s = r (s - omega) := by
   simp [gluedFamily, not_lt.mpr hs]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem gluedFamily_eq_left
-    (g_fam r : ℝ → SmoothRiemannianMetric I M) (omega : ℝ) :
-    ∀ s : ℝ, s < omega → gluedFamily (I := I) g_fam r omega s = g_fam s :=
-  fun _ hs => gluedFamily_of_lt (I := I) g_fam r omega hs
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -388,7 +380,8 @@ theorem ricci_flow_extends_construction
     gluedFamily_pde_cross_of_matching (I := I) g_fam r limit.limitMetric
       hαomega hr0 hleft hcont hderiv_lim
   refine ⟨ε, hε, gluedFamily (I := I) g_fam r omega, ?_, ?_, ?_, ?_⟩
-  · exact gluedFamily_eq_left (I := I) g_fam r omega
+  · intro s hs
+    exact gluedFamily_of_lt (I := I) g_fam r omega hs
   · exact hglue.gram_smooth
   · exact hglue.gram_cont
   · exact gluedFamily_pde (I := I) g_fam r hαomega hε hεT hleft hr_pde hcross

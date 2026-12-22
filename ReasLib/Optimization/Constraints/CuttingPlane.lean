@@ -73,28 +73,6 @@ theorem isCuttingPlaneAt_iff
   · rintro ⟨hvalid, hcutsOff⟩
     exact isCuttingPlaneAt.ofConditions S (x0, y0) α γ β hvalid hcutsOff
 
-/-- A cutting plane at `xy0` is valid on the flattened image of `S`. -/
-theorem isCuttingPlaneAt.valid
-    {S : Set (MixedRealPoint n p)}
-    {xy0 : MixedRealPoint n p}
-    {α : Fin n → ℝ}
-    {γ : Fin p → ℝ}
-    {β : ℝ}
-    (hcut : isCuttingPlaneAt S xy0 α γ β) :
-    is_valid_inequality ((Fin.appendEquiv n p) '' S) (Fin.append α γ) β :=
-  hcut.validOnSet
-
-/-- A cutting plane at `xy0` is strictly violated by the chosen mixed point. -/
-theorem isCuttingPlaneAt.cutsOff
-    {S : Set (MixedRealPoint n p)}
-    {xy0 : MixedRealPoint n p}
-    {α : Fin n → ℝ}
-    {γ : Fin p → ℝ}
-    {β : ℝ}
-    (hcut : isCuttingPlaneAt S xy0 α γ β) :
-    β < α ⬝ᵥ xy0.1 + γ ⬝ᵥ xy0.2 :=
-  hcut.strictViolation
-
 /-- A cutting plane at `xy0` excludes `xy0` from the feasible set `S`. -/
 theorem isCuttingPlaneAt.not_mem
     {S : Set (MixedRealPoint n p)}

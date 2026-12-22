@@ -174,7 +174,7 @@ theorem IsCommonWallSystem.exists_wallChart_sides {Q : Geometry.SimplicialComple
       obtain ⟨q₀, hq₀⟩ := hwne
       set d : EuclideanSpace ℝ (Fin 3) := Am qm - Am q₀ with hd
       have hνd : ν.linear d = -1 := by
-        rw [hd, ← vsub_eq_sub, AffineMap.linearMap_vsub, vsub_eq_sub, hνqm, hνv q₀ hq₀]
+        rw [hd, ← vsub_eq_sub, AffineMap.linear_apply_vsub, vsub_eq_sub, hνqm, hνv q₀ hq₀]
         norm_num
       set t : ℝ := ε / (2 * (‖d‖ + 1)) with ht
       have hden : 0 < 2 * (‖d‖ + 1) := by positivity

@@ -48,9 +48,6 @@ whiskering. -/
 
 section AsSmallImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /- Proof strategy: pass to underlying natural transformations and combine functor whiskering

@@ -221,7 +221,7 @@ private theorem isMarkovKernel_historyPartialTraj
 Markov. -/
 theorem finiteDimensional_isMarkov
     (κ : ∀ ⦃s t : I⦄, s < t → Kernel E E)
-    (hMarkov : ∀ {s t} (hst : s < t), IsMarkovKernel (κ hst)) {n : ℕ}
+    [hMarkov : ∀ {s t} (hst : s < t), IsMarkovKernel (κ hst)] {n : ℕ}
     (j : Π _ : Finset.Iic n, I) (hj : StrictMono j) :
     IsMarkovKernel (finiteDimensional κ j hj) := by
   have hκhist : ∀ m, IsMarkovKernel (finiteDimensionalHistoryKernels κ j hj m) := by
@@ -234,14 +234,7 @@ theorem finiteDimensional_isMarkov
   exact @IsMarkovKernel.comp _ _ _ _ _ _ _
     (isMarkovKernel_historyPartialTraj _ (h := hκhist) n) _ inferInstance
 
-/-- The finite-dimensional kernel is Markov when all its supplied transition kernels are
-Markov. -/
-instance instIsMarkovKernelFiniteDimensional
-    (κ : ∀ ⦃s t : I⦄, s < t → Kernel E E)
-    [hMarkov : ∀ {s t : I} (hst : s < t), IsMarkovKernel (κ hst)] {n : ℕ}
-    (j : Π _ : Finset.Iic n, I) (hj : StrictMono j) :
-    IsMarkovKernel (finiteDimensional κ j hj) :=
-  finiteDimensional_isMarkov κ (fun hst ↦ hMarkov hst) j hj
+attribute [instance] finiteDimensional_isMarkov
 
 /-- Evaluating a finite-dimensional Markov kernel on a measurable set is measurable in the initial
 state. -/
@@ -259,7 +252,7 @@ private theorem lastIic_lt_succLast (m : ℕ) :
     (⟨m, Finset.mem_Iic.2 (Nat.le_succ m)⟩ : Finset.Iic (m + 1)) <
       ⟨m + 1, Finset.mem_Iic.2 le_rfl⟩ := by
   -- Proof comment: this is the subtype version of `m < m + 1`.
-  simpa using (Nat.lt_succ_self m)
+  simp
 
 /-- Split a successor history into its prefix and final state. -/
 noncomputable def historySuccEquiv (m : ℕ) :
@@ -290,13 +283,8 @@ prefix together with the terminal singleton coordinate. -/
   apply Prod.ext
   · ext i
     have hi : (i : ℕ) ≤ m := Finset.mem_Iic.mp i.2
-    simpa [historySuccEquiv_apply, _root_.IicProdIoc_def,
-      MeasurableEquiv.piSingleton, hi] using
-      congrFun
-        (congrFun
-          (frestrictLe₂_comp_IicProdIoc (X := fun _ : ℕ ↦ E) (hab := Nat.le_succ m))
-          (z₁, z₂))
-        i
+    simp [historySuccEquiv_apply, _root_.IicProdIoc_def,
+      MeasurableEquiv.piSingleton, hi]
   · simp [historySuccEquiv_apply, _root_.IicProdIoc_def, MeasurableEquiv.piSingleton]
 
 /-- Splitting after gluing keeps the prefix and evaluates the singleton tail. -/
@@ -356,7 +344,7 @@ theorem finiteDimensional_map_historySuccEquiv
     -- Proof comment: at the terminal prefix index, the history-extension kernel is exactly the
     -- last-step row read from the last prefix coordinate.
     dsimp [κhist, finiteDimensionalHistoryKernels]
-    simp [Nat.lt_succ_self, stepKernel, hLast, hLastIdx]
+    simp [stepKernel]
     change Kernel.comap (K hLast) historyLast measurable_historyLast =
       Kernel.comap (K hLast) lastPrefix hlastPrefixMeasurable
     rfl
@@ -367,13 +355,13 @@ theorem finiteDimensional_map_historySuccEquiv
             Kernel (Π _ : Finset.Iic m, E) ((Π _ : Finset.Iic m, E) × E)) =
         splitKernel := by
     -- Local instance justification (proof-local temporary data): The terminal transition is Markov by the hypothesis at this particular pair of times.
-    letI : IsMarkovKernel (K hLast) := hMarkov hLast
+    let : IsMarkovKernel (K hLast) := hMarkov hLast
     -- Local instance justification (proof-local temporary data): The one-step composition uses the induced s-finite kernel on prefix histories.
-    letI : IsSFiniteKernel stepKernel := by
+    let : IsSFiniteKernel stepKernel := by
       dsimp [stepKernel]
       infer_instance
     -- Local instance justification (proof-local temporary data): The one-step trajectory rewrites use the s-finiteness of this mapped history row.
-    letI :
+    let :
         IsSFiniteKernel
           ((κhist m).map (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) m)) := by
       simpa [hstepKernel] using
@@ -400,7 +388,7 @@ theorem finiteDimensional_map_historySuccEquiv
       (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) m).measurable
       (MeasurableEquiv.symm
         (MeasurableEquiv.piSingleton (X := fun _ : ℕ ↦ E) m)).measurable]
-    simpa [splitKernel] using Kernel.map_id stepKernel
+    simp [splitKernel]
   have hκhistPrefix :
       ∀ r, r < m →
         κhist r = (finiteDimensionalHistoryKernels K jPrefix hjPrefix) r := by
@@ -458,8 +446,8 @@ theorem finiteDimensional_map_historySuccEquiv
     rw [Kernel.comp_assoc]
     rw [hpartialPrefix m le_rfl]
   -- Local instance justification (proof-local temporary data): The finite prefix law comes from the Markov transitions for this particular chain.
-  letI : IsMarkovKernel (finiteDimensional K jPrefix hjPrefix) :=
-    finiteDimensional_isMarkov K hMarkov jPrefix hjPrefix
+  let : IsMarkovKernel (finiteDimensional K jPrefix hjPrefix) :=
+    finiteDimensional_isMarkov K (hMarkov := hMarkov) jPrefix hjPrefix
   -- Proof comment: combine the one-step split of the history kernel with the public factorization
   -- of the finite-dimensional law through the final history extension step.
   calc
@@ -520,11 +508,11 @@ theorem finiteDimensional_map_prefix
   let hlastPrefixMeasurable : Measurable lastPrefix := by
     fun_prop
   -- Local instance justification (proof-local temporary data): The first marginal identity needs the last transition of this chain to be Markov.
-  letI : IsMarkovKernel (K hLast) := hMarkov hLast
+  let : IsMarkovKernel (K hLast) := hMarkov hLast
   -- Local instance justification (proof-local temporary data): The finite prefix kernel is Markov by the given pointwise transition hypothesis.
-  letI :
+  let :
       IsMarkovKernel (finiteDimensional K jPrefix hjPrefix) :=
-    finiteDimensional_isMarkov K hMarkov jPrefix hjPrefix
+    finiteDimensional_isMarkov K (hMarkov := hMarkov) jPrefix hjPrefix
   have hcomp :
       prefixProjection ∘ historySuccEquiv (E := E) m =
         (fun z : Π _ : Finset.Iic (m + 1), E ↦
@@ -614,8 +602,7 @@ private theorem deleteOneIicEmbedding_preserves_last
   exact congrArg ((Finset.iicOrderIsoFin (m + 2)).symm)
     (Fin.succAbove_ne_last_last (a := k.castSucc.succ)
       (by
-        simpa using
-          (Fin.succ_ne_last_iff k.castSucc).2 (Fin.castSucc_ne_last k)))
+        simp))
 
 /-- On prefix coordinates, deleting `k.castSucc` from the longer chain
 agrees with deleting `k` from the shorter chain and then casting that result into the longer
@@ -990,9 +977,10 @@ private theorem deleteLastAfterSuccHistory_eq_forgetMiddle
   funext z
   apply Prod.ext
   · ext i
-    simp [deletePrefix, historySuccEquiv_apply, deleteOneIicEmbedding_last_eq_prefix]
+    simp [historySuccEquiv_apply, deleteOneIicEmbedding_last_eq_prefix]
   · simp [historySuccEquiv_apply]
 
+omit [Preorder I] in
 /-- Deleting a nonterminal positive coordinate and then taking the split
 prefix chain agrees with first taking the original split prefix chain and then deleting that
 prefix coordinate. -/
@@ -1030,7 +1018,7 @@ private theorem deleteOneInteriorTailKernel_eq
       hj (show
         (⟨n + 1, Finset.mem_Iic.2 (by omega)⟩ : Finset.Iic (n + 2)) <
           ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ by
-            simpa using Nat.lt_succ_self (n + 1))
+            simp)
     Kernel.comap
         (K hDelete)
         (fun z : Π _ : Finset.Iic n, E ↦ z ⟨n, Finset.mem_Iic.2 le_rfl⟩)
@@ -1065,8 +1053,7 @@ private theorem deleteOneInteriorTailKernel_eq
   have hTerm :
       (K hDelete') (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s =
         (K hLast) (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s := by
-    simpa using congrArg
-      (fun hlt ↦ K hlt (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s) hStep
+    simp
   simp only [Kernel.comap_apply']
   convert hTerm using 1
   simp [hDeleteLeft, hDeleteRight]
@@ -1120,14 +1107,14 @@ private theorem finiteDimensional_map_deletePenultimate
     hj (show
       (⟨n, Finset.mem_Iic.2 (by omega)⟩ : Finset.Iic (n + 2)) <
         ⟨n + 1, Finset.mem_Iic.2 (by omega)⟩ by
-          simpa using Nat.lt_succ_self n)
+          simp)
   let hStep2 :
       j ⟨n + 1, Finset.mem_Iic.2 (by omega)⟩ <
         j ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ :=
     hj (show
       (⟨n + 1, Finset.mem_Iic.2 (by omega)⟩ : Finset.Iic (n + 2)) <
         ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ by
-          simpa using Nat.lt_succ_self (n + 1))
+          simp)
   let hDirect :
       j ⟨n, Finset.mem_Iic.2 (by omega)⟩ <
         j ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ := hStep1.trans hStep2
@@ -1143,23 +1130,23 @@ private theorem finiteDimensional_map_deletePenultimate
   let tailSplit : Kernel ((Π _ : Finset.Iic n, E) × E) E :=
     Kernel.prodMkLeft (Π _ : Finset.Iic n, E) (K hStep2)
   -- Local instance justification (proof-local temporary data): The first of the final two transitions is Markov by the hypothesis at this pair of times.
-  letI : IsMarkovKernel (K hStep1) := hMarkov hStep1
+  let : IsMarkovKernel (K hStep1) := hMarkov hStep1
   -- Local instance justification (proof-local temporary data): The second of the final two transitions is Markov by the hypothesis at this pair of times.
-  letI : IsMarkovKernel (K hStep2) := hMarkov hStep2
+  let : IsMarkovKernel (K hStep2) := hMarkov hStep2
   -- Local instance justification (proof-local temporary data): The prefix through the penultimate time has Markov transitions from the given family.
-  letI :
+  let :
       IsMarkovKernel (finiteDimensional K jPrefixLong hjPrefixLong) :=
-    finiteDimensional_isMarkov K hMarkov jPrefixLong hjPrefixLong
+    finiteDimensional_isMarkov K (hMarkov := hMarkov) jPrefixLong hjPrefixLong
   -- Local instance justification (proof-local temporary data): The prefix before the final two transitions has Markov transitions from the given family.
-  letI :
+  let :
       IsMarkovKernel (finiteDimensional K jPrefixShort hjPrefixShort) :=
-    finiteDimensional_isMarkov K hMarkov jPrefixShort hjPrefixShort
+    finiteDimensional_isMarkov K (hMarkov := hMarkov) jPrefixShort hjPrefixShort
   -- Local instance justification (proof-local temporary data): Integrating out the middle state uses s-finiteness of the first history transition.
-  letI : IsSFiniteKernel κ1 := by
+  let : IsSFiniteKernel κ1 := by
     dsimp [κ1]
     infer_instance
   -- Local instance justification (proof-local temporary data): Integrating out the middle state uses s-finiteness of the lifted second transition.
-  letI : IsSFiniteKernel tailSplit := by
+  let : IsSFiniteKernel tailSplit := by
     dsimp [tailSplit]
     infer_instance
   have hforgetFn :
@@ -1174,7 +1161,7 @@ private theorem finiteDimensional_map_deletePenultimate
     -- Proof comment: after the second split, the final transition only sees the newly exposed
     -- terminal state.
     ext y s hs
-    simp [tailLong, tailSplit, eShort, splitShort, historySuccEquiv_apply, Kernel.comap_apply']
+    simp [tailLong, tailSplit, eShort, splitShort, historySuccEquiv_apply]
   have hsplitPrefix :
       (finiteDimensional K jPrefixLong hjPrefixLong x).map splitShort =
         (finiteDimensional K jPrefixShort hjPrefixShort x) ⊗ₘ κ1 := by
@@ -1257,7 +1244,7 @@ private theorem finiteDimensional_map_deletePenultimate
         dsimp [jDelete]
         rw [deleteOneIicEmbedding_castSucc_prefix
           (k := Fin.last n) (i := ⟨n, Finset.mem_Iic.2 le_rfl⟩)]
-        simpa [deleteOneIicEmbedding_last_eq_prefix]
+        simp [deleteOneIicEmbedding_last_eq_prefix]
       have hDeleteRight :
           jDelete ⟨n + 1, Finset.mem_Iic.2 le_rfl⟩ =
             j ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ := by
@@ -1274,8 +1261,7 @@ private theorem finiteDimensional_map_deletePenultimate
       have hTerm :
           (K hDelete') (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s =
             (K hDirect) (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s := by
-        simpa using congrArg
-          (fun hlt ↦ K hlt (y ⟨n, Finset.mem_Iic.2 le_rfl⟩) s) hStep
+        simp
       simp only [κDirect, lastPrefixShort, Kernel.comap_apply']
       convert hTerm using 1
       simp [hDeleteLeft, hDeleteRight]
@@ -1458,21 +1444,21 @@ private theorem finiteDimensional_map_deleteOne
                       hj (show
                         (⟨n + 1, Finset.mem_Iic.2 (by omega)⟩ : Finset.Iic (n + 2)) <
                           ⟨n + 2, Finset.mem_Iic.2 le_rfl⟩ by
-                            simpa using Nat.lt_succ_self (n + 1))
+                            simp)
                     let tailShort : Kernel (Π _ : Finset.Iic n, E) E :=
                       Kernel.comap (K hLast)
                         (fun z : Π _ : Finset.Iic n, E ↦ z ⟨n, Finset.mem_Iic.2 le_rfl⟩)
                         (measurable_historyLast (E := E) (n := n))
                     -- Local instance justification (proof-local temporary data): After interior deletion, the terminal transition is still Markov for this pair of times.
-                    letI : IsMarkovKernel (K hLast) := hMarkov hLast
+                    let : IsMarkovKernel (K hLast) := hMarkov hLast
                     -- Local instance justification (proof-local temporary data): The product-measure comparison uses s-finiteness of the transition on the shorter history.
-                    letI : IsSFiniteKernel tailShort := by
+                    let : IsSFiniteKernel tailShort := by
                       dsimp [tailShort]
                       infer_instance
                     -- Local instance justification (proof-local temporary data): The prefix of the longer chain has Markov transitions by the pointwise hypothesis.
-                    letI : IsMarkovKernel
+                    let : IsMarkovKernel
                         (finiteDimensional K jPrefix hjPrefix) :=
-                      finiteDimensional_isMarkov K hMarkov jPrefix hjPrefix
+                      finiteDimensional_isMarkov K (hMarkov := hMarkov) jPrefix hjPrefix
                     have htail :
                         Kernel.comap
                             (K hLast)
@@ -1481,7 +1467,7 @@ private theorem finiteDimensional_map_deleteOne
                             (measurable_historyLast (E := E) (n := n + 1)) =
                           Kernel.comap tailShort deletePrefix hdeletePrefix := by
                             ext y s hs
-                            simp [tailShort, Kernel.comap_apply', deletePrefix,
+                            simp [tailShort, deletePrefix,
                               deleteOneIicEmbedding_preserves_prefix_last_of_ne_last
                                 (k := k) hkLast]
                     have hsplitDelete :
@@ -1641,14 +1627,12 @@ theorem finiteDimensional_map_subchain
       subst hm
       -- Proof comment: once the unique zero-length subchain is identified with the identity, both
       -- sides are the same measure.
-      simpa [orderEmbedding_iic_eq_id e] using
-        Measure.map_id (μ := finiteDimensional K j hj x)
+      simp [orderEmbedding_iic_eq_id e]
   | succ n ih =>
       by_cases hmn_eq : m = n + 1
       · subst hmn_eq
         -- Proof comment: when the subchain has full length, the projection is the identity.
-        simpa [orderEmbedding_iic_eq_id e] using
-          Measure.map_id (μ := finiteDimensional K j hj x)
+        simp [orderEmbedding_iic_eq_id e]
       · have hmn' : m ≤ n := by
           exact Nat.le_of_lt_succ (lt_of_le_of_ne hmn hmn_eq)
         rcases factorSubchainThroughDeleteOne hmn' e hzero with ⟨k, e', hfactor, hzero'⟩
@@ -1707,6 +1691,6 @@ theorem finiteDimensional_map_subchain
                         (fun i : Finset.Iic m ↦ j (e i)) := by
                     funext i
                     simp [jDelete, hfactor i]
-                  simpa [hchain]
+                  simp [hchain]
 
 end ProbabilityTheory.Kernel

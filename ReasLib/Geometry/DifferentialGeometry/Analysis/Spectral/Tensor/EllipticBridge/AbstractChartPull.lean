@@ -13,9 +13,7 @@ open DifferentialGeometry.TensorMetric
     tensorInnerPointwise_zero_left)
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix
@@ -25,7 +23,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -47,18 +44,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma wrappedComponentProj_section_eq_tensorChartComponentRaw
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) (b : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    wrappedComponentProj (I := I) (M := M) r s α b Idx Jdx (S.toSection b) =
-      tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
-  rw [wrappedComponentProj_apply, tensorChartComponentRaw_def]
-  rfl
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -70,7 +55,7 @@ private lemma tensorInnerPointwise_chart_eq_component_sum
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
         (Sg.toFun ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
         (T.toFun ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) =
-      ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
           tensorComponentEuclid (I := I) (M := M) g r s T α Q y := by
@@ -88,9 +73,9 @@ private lemma tensorInnerPointwise_chart_eq_component_sum
         (tensorChartBasisElement (E := E) r s Q.1 Q.2) =
       covChartMetricGram (I := I) (M := M) g r s α P Q y from by
     rw [covChartMetricGram_def, ← hb_def]]
-  rw [wrappedComponentProj_section_eq_tensorChartComponentRaw
+  rw [Laplacian.TensorRegularity.Internal.wrappedComponentProj_F_section_eq_tensorChartComponentRaw
     (I := I) (M := M) g r s Sg α b P.1 P.2,
-    wrappedComponentProj_section_eq_tensorChartComponentRaw
+    Laplacian.TensorRegularity.Internal.wrappedComponentProj_F_section_eq_tensorChartComponentRaw
       (I := I) (M := M) g r s T α b Q.1 Q.2]
   rw [show tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b =
       tensorComponentEuclid (I := I) (M := M) g r s Sg α P y from by
@@ -140,7 +125,7 @@ theorem tensorL2Inner_chartSupported_chart_pull
     tensorL2Inner (I := I) (M := M) g r s Sg.toFun T.toFun =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
               tensorComponentEuclid (I := I) (M := M) g r s T α Q y)
@@ -170,8 +155,8 @@ theorem tensorL2Inner_chartSupported_chart_pull
 
 private noncomputable def chartPullCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (Q : CompIdx E r s) : EuclN → ℝ :=
-  fun y => ∑ P : CompIdx E r s,
+    (Sg : SmoothCcTensor g r s) (Q : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
+  fun y => ∑ P : TensorCompIdx (E := E) r s,
     densityOnEuclid (I := I) g α y *
       covChartMetricGram (I := I) (M := M) g r s α P Q y *
       tensorComponentEuclid (I := I) (M := M) g r s Sg α P y
@@ -180,7 +165,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 private lemma chartPullCoeff_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (Q : CompIdx E r s)
+    (Sg : SmoothCcTensor g r s) (Q : TensorCompIdx (E := E) r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     MemLp (chartPullCoeff (I := I) (M := M) g r s α Sg Q) 2
       (chartLebesgueMeasure (I := I) (M := M) α) := by
@@ -199,7 +184,7 @@ private lemma chartPullCoeff_memLp
 
 private noncomputable def chartPullCoeffLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (Q : CompIdx E r s)
+    (Sg : SmoothCcTensor g r s) (Q : TensorCompIdx (E := E) r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   (chartPullCoeff_memLp (I := I) (M := M) g r s α Sg Q hSg).toLp _
@@ -208,7 +193,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 private lemma inner_chartPullCoeffLp_eq_integral
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s) (Q : CompIdx E r s)
+    (Sg : SmoothCcTensor g r s) (Q : TensorCompIdx (E := E) r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source)
     (w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
     (⟪chartPullCoeffLp (I := I) (M := M) g r s α Sg Q hSg, w⟫_ℝ : ℝ) =
@@ -232,14 +217,14 @@ depends only on the test tensor, so it works with any family of L² components. 
 private lemma chartPull_integral_eq_sum_inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (S : SmoothCcTensor g r s)
     (hs : tsupport S.toFun ⊆ (chartAt H α).source)
-    (U : CompIdx E r s → Lp ℝ 2 (chartLebesgueMeasure (I := I) α)) :
+    (U : TensorCompIdx (E := E) r s → Lp ℝ 2 (chartLebesgueMeasure (I := I) α)) :
     (∫ y in chartTargetEuclid (I := I) α, densityOnEuclid (I := I) g α y *
-      (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s, covChartMetricGram g r s α P Q y *
+      (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s, covChartMetricGram g r s α P Q y *
         tensorComponentEuclid g r s S α P y * U Q y) ∂(volume : Measure EuclN)) =
       ∑ Q, ⟪chartPullCoeffLp g r s α S Q hs, U Q⟫_ℝ := by
   classical
   have he (y : EuclN) : densityOnEuclid (I := I) g α y *
-      (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s, covChartMetricGram g r s α P Q y *
+      (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s, covChartMetricGram g r s α P Q y *
         tensorComponentEuclid g r s S α P y * U Q y) =
       ∑ Q, chartPullCoeff g r s α S Q y * U Q y := by
     rw [Finset.sum_comm, Finset.mul_sum]
@@ -261,11 +246,11 @@ theorem tensorL2Inner_localized_chart_pull
     (u : TensorL2 r s g) (S T : SmoothCcTensor g r s)
     (hs : tsupport S.toFun ⊆ (chartAt H α).source)
     (ht : tsupport T.toFun ⊆ (chartAt H α).source)
-    (h : ∀ P : CompIdx E r s, tensorComponentEuclid g r s T α P =
+    (h : ∀ P : TensorCompIdx (E := E) r s, tensorComponentEuclid g r s T α P =
       localizedTensorChartComponent g r s α χ P.1 P.2 S) :
     ⟪(T : TensorL2 r s g), u⟫_ℝ =
       ∫ y in chartTargetEuclid (I := I) α, densityOnEuclid (I := I) g α y *
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s, covChartMetricGram g r s α P Q y *
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s, covChartMetricGram g r s α P Q y *
           tensorComponentEuclid g r s S α P y *
             localizedTensorL2ChartComponentCLM g r s α χ hχ Q u y)
         ∂(volume : Measure EuclN) := by
@@ -285,7 +270,7 @@ theorem tensorL2Inner_localized_chart_pull
   rw [UniformSpace.Completion.inner_coe, SmoothCcTensor.inner_def,
     tensorL2Inner_chartSupported_chart_pull g r s T V α ht,
     ← chartPull_integral_eq_sum_inner g r s α S hs (fun Q => F Q (V : TensorL2 r s g))]
-  have he : ∀ᵐ y ∂chartLebesgueMeasure (I := I) α, ∀ Q : CompIdx E r s,
+  have he : ∀ᵐ y ∂chartLebesgueMeasure (I := I) α, ∀ Q : TensorCompIdx (E := E) r s,
       F Q (V : TensorL2 r s g) y = localizedTensorChartComponent g r s α χ Q.1 Q.2 V y := by
     refine ae_all_iff.mpr fun Q => ?_
     unfold F
@@ -309,7 +294,7 @@ theorem tensorL2Inner_pouSmul_tensorL2ChartComponent_pull
     (⟪(pouSmul (I := I) (M := M) g r s α Sg : TensorL2 r s g), u⟫_ℝ : ℝ) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
               ((tensorL2ChartComponent (I := I) (M := M) g r s u α Q :

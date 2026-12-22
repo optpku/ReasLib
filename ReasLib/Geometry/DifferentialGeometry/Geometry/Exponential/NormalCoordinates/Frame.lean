@@ -11,7 +11,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-
 universe u uE uH
 
 namespace DifferentialGeometry
@@ -62,8 +61,7 @@ theorem normalBasis_inner (g : SmoothRiemannianMetric I M) (x : M)
     MetricFiberData.toCore_inner D (ob i) (ob j)
   have hob := ob.inner_eq_ite i j
   change g.inner x (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g x) (ob i) (ob j)]
+  rw [← (tangentMetricData (I := I) g x).realizes_inner (ob i) (ob j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
   exact hob
@@ -125,7 +123,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
 
 noncomputable def normalFrame (g : SmoothRiemannianMetric I M) (x : M) :
     E ≃L[Real] TangentSpace I x := by

@@ -130,17 +130,7 @@ def structurePushforwardCompIso {i j : I} (hij : i ≤ j) :
 
 end HigherDirectImage.InverseSystem
 
-/-- Sheafification on the cone point is also available on each constant-diagram stage. -/
-instance conePointX_hasSheafify (i : I) :
-    HasSheafify (((Functor.const (OrderDual I)).obj cX.pt).obj
-        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
-  inferInstanceAs (HasSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u})
-
-/-- Weak sheafification on the cone point is available on each constant-diagram stage. -/
-instance conePointX_hasWeakSheafify (i : I) :
-    HasWeakSheafify (((Functor.const (OrderDual I)).obj cX.pt).obj
-        (OrderDual.toDual i)).smallEtaleTopology AddCommGrpCat.{u} :=
-  inferInstanceAs (HasWeakSheafify cX.pt.smallEtaleTopology AddCommGrpCat.{u})
+attribute [instance] conePoint_hasSheafify conePoint_hasWeakSheafify
 
 /-- Injective resolutions on the cone point are available on each constant-diagram stage. -/
 instance conePointX_hasInjectiveResolutions (i : I) :

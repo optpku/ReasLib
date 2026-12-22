@@ -154,7 +154,7 @@ omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponent_eq_tensorComponentEuclid_pouSmul
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) (P₀ : CompIdx E r s) :
+    (S : SmoothCcTensor g r s) (P₀ : TensorCompIdx (E := E) r s) :
     tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2 =
       tensorComponentEuclid (I := I) (M := M) g r s
         (pouSmul (I := I) (M := M) g r s α S) α P₀ := by
@@ -167,7 +167,7 @@ theorem tensorChartComponent_isSmoothWeakSolution
     (S F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hS_K : tsupport
         (tensorChartComponent (I := I) (M := M) g r s S α P₀.1 P₀.2) ⊆ K)

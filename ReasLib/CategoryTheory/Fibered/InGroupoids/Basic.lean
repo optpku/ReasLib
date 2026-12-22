@@ -25,7 +25,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Functor.IsFibered
 
-open CategoryTheory Functor IsStronglyCartesian
+open CategoryTheory _root_.CategoryTheory.Functor IsStronglyCartesian
 
 variable {C : Type u₁} {S : Type u₂} [Category.{v₁} C] [Category.{v₂} S]
 

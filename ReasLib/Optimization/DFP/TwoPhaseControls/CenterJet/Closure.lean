@@ -14,6 +14,7 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.SlowGraphRemainder
 public import ReasLib.Optimization.DFP.TwoPhaseControls.CenterJet.TransverseStability
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterCancellationBridge
+import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet.Stability
 
 /-!
 # Clean closure of the full-center slow-graph remainders
@@ -31,43 +32,6 @@ open Filter
 open scoped Topology
 
 namespace DFP.TwoLeg.CenterJet
-
-private theorem slowGraphParameters_tendsto (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦ h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5)) :
-    Tendsto p (𝓝 0) (𝓝 2) ∧ Tendsto h (𝓝 0) (𝓝 1) := by
-  let p₀ : ℝ → ℝ := fun ε ↦
-    2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h₀ : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  have hpowFive : Tendsto (fun ε : ℝ ↦ ε ^ 5) (𝓝 0) (𝓝 0) := by
-    have hcontinuous : ContinuousAt (fun ε : ℝ ↦ ε ^ 5) 0 := by
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num
-  have hp₀Tendsto : Tendsto p₀ (𝓝 0) (𝓝 2) := by
-    have hcontinuous : ContinuousAt p₀ 0 := by
-      dsimp only [p₀]
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num [p₀]
-  have hh₀Tendsto : Tendsto h₀ (𝓝 0) (𝓝 1) := by
-    have hcontinuous : ContinuousAt h₀ 0 := by
-      dsimp only [h₀]
-      fun_prop
-    convert hcontinuous.tendsto using 1
-    norm_num [h₀]
-  have hpDiff : (fun ε ↦ p ε - p₀ ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [p₀] using hp
-  have hhDiff : (fun ε ↦ h ε - h₀ ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [h₀] using hh
-  constructor
-  · simpa only [sub_add_cancel, zero_add] using
-      (hpDiff.trans_tendsto hpowFive).add hp₀Tendsto
-  · simpa only [sub_add_cancel, zero_add] using
-      (hhDiff.trans_tendsto hpowFive).add hh₀Tendsto
 
 private theorem originalFullCenter_stability_of_canceled
     (i : Fin 2) (p h gauge : ℝ → ℝ)
@@ -119,7 +83,7 @@ private theorem originalFullCenter_stabilityUnderGraphJets
       (observableMap (ε, p ε, h ε)).fullCenterDisplacement 1 -
         (observableMap (slowGraphJetPath ε)).fullCenterDisplacement 1) =O[𝓝 0]
           (fun ε : ℝ ↦ ε ^ 9) := by
-  obtain ⟨hpTendsto, hhTendsto⟩ := slowGraphParameters_tendsto p h hp hh
+  obtain ⟨hpTendsto, hhTendsto⟩ := Internal.slowGraphParameters_tendsto p h hp hh
   obtain ⟨hlow, hhigh⟩ :=
     CenterCancellation.canceledFullCenterDisplacement_stabilityUnderGraphJets p h hp hh
   exact ⟨
@@ -130,7 +94,7 @@ private theorem originalFullCenter_stabilityUnderGraphJets
 
 /-- Along any fifth-order perturbation of the polynomial slow graph, the low
 full-center coordinate has the clean order-seven model through an `O(ε⁸)` remainder. -/
-theorem slowFullLowRemainderViaStability (p h : ℝ → ℝ)
+theorem slowFullLowRemainder (p h : ℝ → ℝ)
     (hp : (fun ε : ℝ ↦
       p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
         (fun ε : ℝ ↦ ε ^ 5))
@@ -148,7 +112,7 @@ theorem slowFullLowRemainderViaStability (p h : ℝ → ℝ)
 
 /-- Along any fifth-order perturbation of the polynomial slow graph, the high
 full-center coordinate has the clean order-eight model through an `O(ε⁹)` remainder. -/
-theorem slowFullHighRemainderViaStability (p h : ℝ → ℝ)
+theorem slowFullHighRemainder (p h : ℝ → ℝ)
     (hp : (fun ε : ℝ ↦
       p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
         (fun ε : ℝ ↦ ε ^ 5))

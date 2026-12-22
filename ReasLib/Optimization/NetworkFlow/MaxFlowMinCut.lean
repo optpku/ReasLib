@@ -155,7 +155,7 @@ private lemma incidence_row_balance_of_feasible_st_flow
       simpa [hvs] using (stFlowValue_eq_sinkBalance hx.toIsSTFlow).symm
     · -- Every other row vanishes by flow conservation away from `s` and `t`.
       rw [digraphIncidence_mulVec_apply]
-      have hcons : incoming head x v = outgoing tail x v :=
+      have hcons : flowAt head x v = flowAt tail x v :=
         hx.toIsSTFlow.conservation v hvs hvt
       simpa [hvs, hvt] using (sub_eq_zero.mpr hcons)
 
@@ -190,28 +190,28 @@ private lemma value_augmented_row_balance
       (x := value_augmented_vector x v) (v := w)]
   rw [digraphIncidence_mulVec_apply (tail := tail) (head := head) (x := x) (v := w)]
   have hin :
-      incoming (value_augmented_head head s) (value_augmented_vector x v) w =
-        incoming head x w + if w = s then v else 0 := by
+      flowAt (value_augmented_head head s) (value_augmented_vector x v) w =
+        flowAt head x w + if w = s then v else 0 := by
     -- Split the sum over `A ⊕ Unit` into the original arcs and the single extra value arc.
-    simp only [incoming_def, incomingArcs]
+    simp only [flowAt_def, arcsAt]
     rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_sum_type]
-    simp [value_augmented_head, value_augmented_vector, eq_comm, add_comm] <;>
+    simp [value_augmented_head, value_augmented_vector, eq_comm, add_comm];
       by_cases hs : s = w <;> simp [hs]
   have hout :
-      outgoing (value_augmented_tail tail t) (value_augmented_vector x v) w =
-        outgoing tail x w + if w = t then v else 0 := by
+      flowAt (value_augmented_tail tail t) (value_augmented_vector x v) w =
+        flowAt tail x w + if w = t then v else 0 := by
     -- The same split shows that only the extra arc contributes the additional outgoing term at
     -- the sink-side endpoint `t`.
-    simp only [outgoing_def, outgoingArcs]
+    simp only [flowAt_def, arcsAt]
     rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_sum_type]
-    simp [value_augmented_tail, value_augmented_vector, eq_comm, add_comm] <;>
+    simp [value_augmented_tail, value_augmented_vector, eq_comm, add_comm];
       by_cases ht : t = w <;> simp [ht]
   calc
-    incoming (value_augmented_head head s) (value_augmented_vector x v) w -
-        outgoing (value_augmented_tail tail t) (value_augmented_vector x v) w
-      = (incoming head x w + if w = s then v else 0) -
-          (outgoing tail x w + if w = t then v else 0) := by rw [hin, hout]
-    _ = (incoming head x w - outgoing tail x w) +
+    flowAt (value_augmented_head head s) (value_augmented_vector x v) w -
+        flowAt (value_augmented_tail tail t) (value_augmented_vector x v) w
+      = (flowAt head x w + if w = s then v else 0) -
+          (flowAt tail x w + if w = t then v else 0) := by rw [hin, hout]
+    _ = (flowAt head x w - flowAt tail x w) +
           (if w = s then v else 0) -
           (if w = t then v else 0) := by ring
 
@@ -379,19 +379,6 @@ private noncomputable abbrev value_augmented_primal_objective_fin
   fun j ↦
     if (value_augmented_primal_col_equiv (A := A)).symm j = Sum.inr () then (1 : ℝ) else 0
 
-/-- Reindexing a finite matrix to canonical `Fin` owners commutes with
-matrix-vector multiplication after composing the vector with the column equivalence. -/
-private theorem reindexed_mulVec_apply
-    {α β : Type*} [Fintype α] [Fintype β]
-    (M : Matrix α β ℝ)
-    (eα : α ≃ Fin (Fintype.card α))
-    (eβ : β ≃ Fin (Fintype.card β))
-    (x : Fin (Fintype.card β) → ℝ) :
-    Matrix.reindex eα eβ M *ᵥ x =
-      fun i ↦ (M *ᵥ ((LinearEquiv.funCongrLeft ℝ ℝ eβ) x)) (eα.symm i) := by
-  change M.submatrix eα.symm eβ.symm *ᵥ x = (M *ᵥ (x ∘ eβ)) ∘ eα.symm
-  simpa only [Equiv.symm_symm] using Matrix.submatrix_mulVec_equiv M x eα.symm eβ.symm
-
 /-- Reindexing a finite matrix to canonical `Fin` owners also commutes
 with row-vector multiplication after composing the row vector with the row equivalence. -/
 private theorem reindexed_vecMul_apply
@@ -474,31 +461,16 @@ private lemma value_augmented_primal_fin_mem_of_feasible_st_flow
           value_augmented_vector x (stFlowValue tail head s x))
           ((value_augmented_primal_row_equiv tail head s t).symm i) := by
     have htransport :
-        (LinearEquiv.funCongrLeft ℝ ℝ (value_augmented_primal_col_equiv (A := A)))
-            (value_augmented_primal_point_fin (A := A) x (stFlowValue tail head s x)) =
-          value_augmented_vector x (stFlowValue tail head s x) := by
-      -- Cancelling the column equivalence recovers the raw augmented vector.
+        value_augmented_primal_point_fin (A := A) x (stFlowValue tail head s x) ∘
+          value_augmented_primal_col_equiv (A := A) =
+        value_augmented_vector x (stFlowValue tail head s x) := by
       funext j
       simp [value_augmented_primal_point_fin, value_augmented_primal_col_equiv]
-    calc
-      (value_augmented_primal_matrix_fin tail head s t *ᵥ
-          value_augmented_primal_point_fin (A := A) x (stFlowValue tail head s x)) i =
-        (raw_value_augmented_primal_matrix tail head s t *ᵥ
-          ((LinearEquiv.funCongrLeft ℝ ℝ (value_augmented_primal_col_equiv (A := A)))
-            (value_augmented_primal_point_fin (A := A) x (stFlowValue tail head s x))))
-          ((value_augmented_primal_row_equiv tail head s t).symm i) := by
-            simpa [value_augmented_primal_matrix_fin, value_augmented_primal_row_equiv] using
-              congrFun
-                (reindexed_mulVec_apply
-                  (raw_value_augmented_primal_matrix tail head s t)
-                  (value_augmented_primal_row_equiv tail head s t)
-                  (value_augmented_primal_col_equiv (A := A))
-                  (value_augmented_primal_point_fin (A := A) x
-                    (stFlowValue tail head s x))) i
-      _ = (raw_value_augmented_primal_matrix tail head s t *ᵥ
-            value_augmented_vector x (stFlowValue tail head s x))
-            ((value_augmented_primal_row_equiv tail head s t).symm i) := by
-              rw [htransport]
+    change ((raw_value_augmented_primal_matrix tail head s t).submatrix
+      (value_augmented_primal_row_equiv tail head s t).symm
+      (value_augmented_primal_col_equiv (A := A)).symm *ᵥ
+      value_augmented_primal_point_fin (A := A) x (stFlowValue tail head s x)) i = _
+    rw [Matrix.submatrix_mulVec_equiv, Equiv.symm_symm, Function.comp_apply, htransport]
   -- Transport the raw row inequality across the row equivalence.
   rw [hmul]
   simpa [value_augmented_primal_rhs_fin, value_augmented_primal_row_equiv, Function.comp] using
@@ -565,27 +537,12 @@ private lemma raw_value_augmented_primal_mem_of_fin_mem
           ((value_augmented_primal_row_equiv tail head s t) i) =
         (raw_value_augmented_primal_matrix tail head s t *ᵥ
           (ξfin ∘ value_augmented_primal_col_equiv (A := A))) i := by
-    have htransport :
-        (LinearEquiv.funCongrLeft ℝ ℝ (value_augmented_primal_col_equiv (A := A))) ξfin =
-          ξfin ∘ value_augmented_primal_col_equiv (A := A) := by
-      rfl
-    calc
-      (value_augmented_primal_matrix_fin tail head s t *ᵥ ξfin)
-          ((value_augmented_primal_row_equiv tail head s t) i) =
-        (raw_value_augmented_primal_matrix tail head s t *ᵥ
-          ((LinearEquiv.funCongrLeft ℝ ℝ (value_augmented_primal_col_equiv (A := A))) ξfin)) i :=
-            by
-              simpa [value_augmented_primal_matrix_fin, value_augmented_primal_row_equiv] using
-                congrFun
-                  (reindexed_mulVec_apply
-                    (raw_value_augmented_primal_matrix tail head s t)
-                    (value_augmented_primal_row_equiv tail head s t)
-                    (value_augmented_primal_col_equiv (A := A))
-                    ξfin)
-                  ((value_augmented_primal_row_equiv tail head s t) i)
-      _ = (raw_value_augmented_primal_matrix tail head s t *ᵥ
-            (ξfin ∘ value_augmented_primal_col_equiv (A := A))) i := by
-              rw [htransport]
+    change ((raw_value_augmented_primal_matrix tail head s t).submatrix
+      (value_augmented_primal_row_equiv tail head s t).symm
+      (value_augmented_primal_col_equiv (A := A)).symm *ᵥ ξfin)
+      ((value_augmented_primal_row_equiv tail head s t) i) = _
+    rw [Matrix.submatrix_mulVec_equiv, Equiv.symm_symm, Function.comp_apply,
+      Equiv.symm_apply_apply]
   -- Pull the canonical `Fin` inequality back to the raw owner.
   rw [← hmul]
   simpa [value_augmented_primal_rhs_fin, value_augmented_primal_row_equiv, Function.comp] using
@@ -596,30 +553,30 @@ incoming nor outgoing arcs, so every arc vector has zero balance there. -/
 private lemma incoming_and_outgoing_flow_eq_zero_of_not_circuit_vertex
     (tail head : A → V) (x : A → ℝ) {v : V}
     (hv : v ∉ incidentVertexSupport tail head) :
-    incoming head x v = 0 ∧ outgoing tail x v = 0 := by
+    flowAt head x v = 0 ∧ flowAt tail x v = 0 := by
   classical
-  have hIncoming : incomingArcs head v = ∅ := by
+  have hIncoming : arcsAt head v = ∅ := by
     ext e
     constructor
     · intro he
-      have hev : head e = v := mem_incomingArcs_iff.mp he
+      have hev : head e = v := mem_arcsAt_iff.mp he
       have hmem : v ∈ incidentVertexSupport tail head := by
         rw [← hev]
         exact head_mem_incidentVertexSupport tail head e
       exact (hv hmem).elim
     · simp
-  have hOutgoing : outgoingArcs tail v = ∅ := by
+  have hOutgoing : arcsAt tail v = ∅ := by
     ext e
     constructor
     · intro he
-      have hev : tail e = v := mem_outgoingArcs_iff.mp he
+      have hev : tail e = v := mem_arcsAt_iff.mp he
       have hmem : v ∈ incidentVertexSupport tail head := by
         rw [← hev]
         exact tail_mem_incidentVertexSupport tail head e
       exact (hv hmem).elim
     · simp
   -- Both fiber sums vanish because the corresponding incoming and outgoing arc sets are empty.
-  simp [incoming_def, outgoing_def,
+  simp [flowAt_def,
     hIncoming, hOutgoing]
 
 /-- A canonical primal feasible point yields a feasible `s,t`-flow, and
@@ -723,9 +680,9 @@ private lemma feasible_st_flow_of_primal_feasible_point
     rw [digraphIncidence_mulVec_apply] at hs_balance_zero
     have hs_ne_t : s ≠ t := hst
     have hsource :
-        incoming head x s - outgoing tail x s + v0 = 0 := by
+        flowAt head x s - flowAt tail x s + v0 = 0 := by
       simpa [stFlowValue, hs_ne_t] using hs_balance_zero
-    have hsource' : outgoing tail x s - incoming head x s = v0 := by
+    have hsource' : flowAt tail x s - flowAt head x s = v0 := by
       linarith [hsource]
     simpa [stFlowValue] using hsource'
   have hpoint :
@@ -773,7 +730,7 @@ private lemma zero_st_flow_is_feasible
       simp
     · intro v hs ht
       -- Both balance terms vanish because every arc value is zero.
-      simp [incoming_def, outgoing_def]
+      simp [flowAt_def]
   · intro e
     simpa using hcap e
 
@@ -1049,10 +1006,10 @@ private lemma exists_tight_residual_reachable_cut_of_maximum_flow
       IsSTCutSide s t S ∧
         stFlowValue tail head s x = cutCapacity tail head c S := by
   have hno :=
-    (_root_.isMaximumSTFlow_iff_noResidualSTPath tail head c x s t hst hx.isFeasibleSTFlow).mp hx
+    (_root_.isMaximumSTFlow_iff_noResidualSTPath tail head c x s t hst hx.toIsFeasibleSTFlow).mp hx
   exact ⟨residualReachableSet tail head c x s,
     isSTCutSide_residualReachableSet tail head c x s t hst hno,
-    stFlowValue_eq_cutCapacity_residualReachableSet tail head c x s t hx.isFeasibleSTFlow hst hno⟩
+    stFlowValue_eq_cutCapacity_residualReachableSet tail head c x s t hx.toIsFeasibleSTFlow hst hno⟩
 
 /-- Given a finite digraph with arc type `A`, endpoint
 maps `tail`, `head`, two distinct nodes `s,t`, and nonnegative capacities `c` on the arcs, there
@@ -1070,6 +1027,6 @@ public theorem maxFlow_minCut
   rcases exists_tight_residual_reachable_cut_of_maximum_flow tail head c x s t hst hx with
     ⟨S, hS, heq⟩
   refine ⟨x, S, hx, ?_, heq⟩
-  exact isMinimumSTCut_of_stFlowValue_eq_cutCapacity tail head c x s t S hx.isFeasibleSTFlow hS heq
+  exact isMinimumSTCut_of_stFlowValue_eq_cutCapacity tail head c x s t S hx.toIsFeasibleSTFlow hS heq
 
 end NetworkFlow

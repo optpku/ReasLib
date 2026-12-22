@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
@@ -21,7 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -44,32 +44,6 @@ variable
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem metricFlat_chartComponent_contMDiffOn (g₀ : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (γ : M) (j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (g₀.inner b (Y b)).toLinearMap (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b))
-      (chartAt H γ).source := by
-  have h_total : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun b : M => (⟨b, g₀.inner b (Y b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b)⟩ :
-        TotalSpace ℝ (Bundle.Trivial M ℝ)))
-      (trivializationAt E (TangentSpace I) γ).baseSet :=
-    ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
-      g₀.contMDiff.contMDiffOn Y.contMDiff.contMDiffOn
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVec_contMDiffOn (I := I) γ j)
-  have hbase_eq :
-      (trivializationAt E (TangentSpace I) γ).baseSet = (chartAt H γ).source :=
-    trivializationAt_baseSet_eq_chartAt_source (I := I) γ
-  rw [hbase_eq] at h_total
-  intro b hb
-  have hpb := h_total b hb
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpb
-  exact hpb.2
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -104,11 +78,13 @@ theorem metricFlatDiff_chartComponent_contMDiffOn (g₀ g₁ : SmoothRiemannianM
       (fun b : M => ((g₀.inner b (Y b)).toLinearMap - (g₁.inner b (Y b)).toLinearMap)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) γ j b))
       (chartAt H γ).source := by
-  have h0 := metricFlat_chartComponent_contMDiffOn (I := I) g₀ Y γ j
-  have h1 := metricFlat_chartComponent_contMDiffOn (I := I) g₁ Y γ j
+  have h0 := DifferentialGeometry.Tensor.Coordinates.inner_chartBasisVec_contMDiffOn
+    g₀ Y γ j Y.contMDiff.contMDiffOn
+  have h1 := DifferentialGeometry.Tensor.Coordinates.inner_chartBasisVec_contMDiffOn
+    g₁ Y γ j Y.contMDiff.contMDiffOn
   refine (h0.sub h1).congr ?_
-  intro b hb
-  rw [LinearMap.sub_apply]
+  intro b _
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [SigmaCompactSpace M] in
@@ -308,42 +284,6 @@ private lemma slotInsert_sqsum_kroneckerDelta_eq_dim_mul_sqsum (n : ℕ) (f : Fi
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-private lemma slotEndo_fiberComponent_endo_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x)
-    (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
-    (K J : Fin 2 → Fin n) :
-    fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-        (show TensorRSSpace 2 2 I x from
-          TensorRSSpace.ofCLM (slotInsertEndomorphism (I := I) (M := M) 2 0 x Λ)) n e K J =
-      g₀.inner x (Λ (e (J 0))) (e (K 0)) * (if K 1 = J 1 then (1 : ℝ) else 0) := by
-  have hcomp : fiberNormSqComponent (I := I) (M := M) g₀ x 2 2
-      (show TensorRSSpace 2 2 I x from
-        TensorRSSpace.ofCLM (slotInsertEndomorphism (I := I) (M := M) 2 0 x Λ)) n e K J =
-      Tensor0SSpace.eval
-        ((slotInsertEndomorphism (I := I) (M := M) 2 0 x Λ) (coframeS (I := I) (M := M) g₀ x 2 e K))
-        (fun k => e (J k)) := by
-    unfold fiberNormSqComponent coframeS; rfl
-  rw [hcomp]
-  change Tensor0SSpace.eval
-      ((slotInsertEndomorphism (I := I) (M := M) 2 0 x Λ)
-        (coframeS (I := I) (M := M) g₀ x 2 e K))
-      (fun k => e (J k)) = _
-  have hslot := slotInsertEndomorphism_apply_natural (I := I) (M := M) 2 0 x Λ
-    (coframeS (I := I) (M := M) g₀ x 2 e K)
-    (fun k => e (J k))
-  rw [hslot]
-  rw [show Tensor0SSpace.eval (coframeS (I := I) (M := M) g₀ x 2 e K)
-        (Function.update (fun k => e (J k)) 0 (Λ (e (J 0))))
-      = coframeS (I := I) (M := M) g₀ x 2 e K
-        (Function.update (fun k => e (J k)) 0 (Λ (e (J 0)))) from rfl]
-  rw [coframeS_apply, Fin.prod_univ_two, Function.update_self,
-    Function.update_of_ne (by decide : (1 : Fin 2) ≠ 0)]
-  rw [g₀.symm x (e (K 0)) (Λ (e (J 0))), horth (K 1) (J 1)]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_slotInsert_eq_dim_mul (g₀ : SmoothRiemannianMetric I M) (x : M)
     (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) :
     ∃ (n : ℕ) (e : Fin n → TangentSpace I x),
@@ -377,7 +317,7 @@ private lemma riemannianFiberNormSq_slotInsert_eq_dim_mul (g₀ : SmoothRiemanni
           (g₀.inner x (Λ (e (J 0))) (e (K 0)) *
             (if K 1 = J 1 then (1 : ℝ) else 0)) ^ 2 := by
     refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
-    rw [slotEndo_fiberComponent_endo_eq (I := I) g₀ x Λ e horth K J]
+    rw [Elliptic.Internal.fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
   rw [h22',
     slotInsert_sqsum_kroneckerDelta_eq_dim_mul_sqsum n (fun a b => g₀.inner x (Λ (e a)) (e b))]
 
@@ -587,7 +527,8 @@ theorem gInvSlotEndo_contMDiff (g₀ g₁ : SmoothRiemannianMetric I M) :
           (I := I) g₁ b (g₀.inner b (Y b)).toLinearMap)) := by
     apply metricSharp_contMDiff_total (I := I) g₁
     intro γ j
-    exact metricFlat_chartComponent_contMDiffOn (I := I) g₀ Y γ j
+    exact DifferentialGeometry.Tensor.Coordinates.inner_chartBasisVec_contMDiffOn
+      g₀ Y γ j Y.contMDiff.contMDiffOn
   refine hsharpY.congr (fun x => ?_)
   rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM_eq_metricSharp]
 

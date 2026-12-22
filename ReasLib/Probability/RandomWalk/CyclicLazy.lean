@@ -55,9 +55,6 @@ namespace ProbabilityTheory.CyclicLazyWalk
 private theorem fin_pos {N : ℕ} (i : Fin N) : 0 < N :=
   lt_of_lt_of_le (Nat.zero_lt_succ _) (Nat.succ_le_of_lt i.2)
 
-private theorem pos_of_two_le {N : ℕ} (hN : 2 ≤ N) : 0 < N :=
-  lt_of_lt_of_le (by decide : 0 < 2) hN
-
 /-- The transition matrix of the cyclic lazy walk on `Fin N`: from `i` the chain jumps to the
 cyclic successor `finRotate N i` with probability `r` and stays put with probability `1 - r`. The
 sum form handles the degenerate one-point cycle as well. -/
@@ -98,7 +95,7 @@ private theorem fourierEigenvalue_normSq
     simp [θ, φ]
     ring
   have htrig : Real.cos θ ^ 2 + Real.sin θ ^ 2 = 1 := by
-    simpa [add_comm] using (Real.sin_sq_add_cos_sq θ)
+    simp
   have heig :
       fourierEigenvalue N r k =
         (((1 - (r : ℝ)) : ℂ) + ((r : ℝ) : ℂ) * Complex.exp (θ * Complex.I)) := by
@@ -152,21 +149,11 @@ theorem transitionMatrix_isStochastic
   have hsucc :
       ∑ y : Fin N, (if y = finRotate N i then ENNReal.ofReal (r : ℝ) else 0) =
         ENNReal.ofReal (r : ℝ) := by
-    simpa using
-      (Finset.sum_eq_single_of_mem
-        (f := fun y : Fin N ↦ if y = finRotate N i then ENNReal.ofReal (r : ℝ) else 0)
-        (finRotate N i) (Finset.mem_univ _) (by
-          intro y _ hy
-          exact if_neg hy))
+    simp
   have hstay :
       ∑ y : Fin N, (if y = i then ENNReal.ofReal (1 - (r : ℝ)) else 0) =
         ENNReal.ofReal (1 - (r : ℝ)) := by
-    simpa using
-      (Finset.sum_eq_single_of_mem
-        (f := fun y : Fin N ↦ if y = i then ENNReal.ofReal (1 - (r : ℝ)) else 0)
-        i (Finset.mem_univ _) (by
-          intro y _ hy
-          exact if_neg hy))
+    simp
   calc
     (∑ y : Fin N, if y = finRotate N i then ENNReal.ofReal (r : ℝ) else 0) +
         (∑ y : Fin N, if y = i then ENNReal.ofReal (1 - (r : ℝ)) else 0) =
@@ -355,12 +342,7 @@ private theorem transitionMatrix_columnSum
   have hstay :
       ∑ i : Fin N, (if j = i then ENNReal.ofReal (1 - (r : ℝ)) else 0) =
         ENNReal.ofReal (1 - (r : ℝ)) := by
-    simpa using
-      (Finset.sum_eq_single_of_mem
-        (f := fun i : Fin N ↦ if j = i then ENNReal.ofReal (1 - (r : ℝ)) else 0)
-        j (Finset.mem_univ _) (by
-          intro i _ hi
-          exact if_neg (Ne.symm hi)))
+    simp
   calc
     (∑ i : Fin N, if j = finRotate N i then ENNReal.ofReal (r : ℝ) else 0) +
         (∑ i : Fin N, if j = i then ENNReal.ofReal (1 - (r : ℝ)) else 0) =
@@ -389,7 +371,7 @@ nontrivial lazy regime. -/
 theorem exponentialRate_lt_one
     (N : ℕ) (hN : 2 ≤ N) (r : Set.Ioo (0 : ℝ) 1) :
     exponentialRate N r < 1 := by
-  have hNpos : 0 < N := pos_of_two_le hN
+  have hNpos : 0 < N := lt_of_lt_of_le zero_lt_two hN
   have hnot : ¬ N ≤ 1 := by omega
   have hNreal_pos : 0 < (N : ℝ) := by exact_mod_cast hNpos
   have hone_lt_N : (1 : ℝ) < N := by
@@ -468,7 +450,7 @@ first mode. -/
 private theorem sinSq_firstMode_le
     (N : ℕ) (hN : 2 ≤ N) {k : Fin N} (hk : (k : ℕ) ≠ 0) :
     Real.sin (Real.pi / N) ^ 2 ≤ Real.sin (Real.pi * (k : ℝ) / N) ^ 2 := by
-  have hNpos : 0 < N := pos_of_two_le hN
+  have hNpos : 0 < N := lt_of_lt_of_le zero_lt_two hN
   have hNreal_pos : 0 < (N : ℝ) := by
     exact_mod_cast hNpos
   have hone_lt_N : (1 : ℝ) < N := by
@@ -605,8 +587,7 @@ private theorem uniformDistribution_apply_singleton_of_pos
       (N : ℝ≥0∞)⁻¹ := by
   -- Proof comment: the construction of the uniform law only uses `hN` to supply `NeZero N`, so
   -- the singleton-mass formula from the canonical proof specializes unchanged.
-  simpa [uniformDistribution] using
-    uniformDistribution_apply_singleton N i
+  simp [uniformDistribution]
 
 /-- The real singleton mass of the invariant distribution is `N⁻¹`.
 -/
@@ -729,14 +710,7 @@ theorem singletonMass_succ_real
       ∑ y : Fin N,
           (if j = y then ENNReal.ofReal (1 - (r : ℝ)) else 0) * μn {y} =
         ENNReal.ofReal (1 - (r : ℝ)) * μn {j} := by
-    simpa [μn] using
-      (Finset.sum_eq_single_of_mem
-        (f := fun y : Fin N ↦
-          (if j = y then ENNReal.ofReal (1 - (r : ℝ)) else 0) * μn {y})
-        j (Finset.mem_univ _) (by
-          intro y _ hy
-          have hne : j ≠ y := by simpa [eq_comm] using hy
-          simp [hne]))
+    simp [μn]
   have hstay_finite :
       ENNReal.ofReal (1 - (r : ℝ)) * μn {j} ≠ ∞ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (measure_ne_top μn _)
@@ -856,7 +830,7 @@ private theorem row_dft_closedForm
               ((a + b * ZMod.stdAddChar (-k)) * eig ^ n) := by
               rw [← add_mul]
         _ = ZMod.stdAddChar (-((ZMod.finEquiv N) x * k)) * eig ^ (n + 1) := by
-              simp [eig, pow_succ, mul_assoc, mul_comm]
+              simp [eig, pow_succ, mul_comm]
 
 /-- The Fourier summand that appears in the inverse-DFT expansion of
 the cyclic lazy walk singleton mass. -/
@@ -877,9 +851,7 @@ private theorem singletonMass_fourierExpansion
   let zj : ZMod N := (ZMod.finEquiv N) j
   have hinv :
       (𝓕⁻ (𝓕 (row N r x n))) zj = row N r x n zj := by
-    simpa [zj] using
-      congrArg (fun Φ : ZMod N → ℂ => Φ zj)
-        (LinearEquiv.symm_apply_apply (ZMod.dft (N := N) (E := ℂ)) (row N r x n))
+    simp [zj]
   -- Proof comment: evaluate the inverse-DFT identity at the reindexed target state and substitute
   -- the closed form of each Fourier mode.
   simpa [row, zj, ZMod.invDFT_apply, row_dft_closedForm, smul_eq_mul,
@@ -908,7 +880,7 @@ private theorem fourierTerm_norm_eq_modeNorm
       ‖((((1 - (r : ℝ)) : ℂ) + ((r : ℝ) : ℂ) * ZMod.stdAddChar (-k)) ^ n)‖ := by
   -- Proof comment: both character factors have norm `1`, so only the eigenvalue factor remains
   -- after taking norms.
-  simp [fourierTerm, norm_mul, AddChar.norm_apply]
+  simp [fourierTerm, AddChar.norm_apply]
 
 /-- Every nonzero Fourier summand is bounded by the spectral rate
 power because the character factors have unit norm. -/
@@ -957,7 +929,7 @@ theorem singletonMass_uniformBound
     ∀ x j : Fin N, ∀ n : ℕ,
       |(((kernel N r ^ n) x).real {j} - (N : ℝ)⁻¹)|
         ≤ ((N - 1 : ℝ) / N) * (exponentialRate N r) ^ n := by
-  let _ : NeZero N := ⟨Nat.ne_of_gt (pos_of_two_le hN)⟩
+  let _ : NeZero N := ⟨Nat.ne_of_gt (lt_of_lt_of_le zero_lt_two hN)⟩
   intro x j n
   calc
     |(((kernel N r ^ n) x).real {j} - (N : ℝ)⁻¹)|
@@ -1034,7 +1006,7 @@ theorem exponentialConvergence
               ProbabilityMeasure (Fin N))
             (uniformDistribution N (Nat.lt_of_lt_of_le (by decide : 0 < 2) hN))
             ≤ C * (exponentialRate N r) ^ n := by
-  have hNpos : 0 < N := pos_of_two_le hN
+  have hNpos : 0 < N := lt_of_lt_of_le zero_lt_two hN
   refine ⟨(N - 1 : ℝ) / 2, by
     have hNreal_one_le : (1 : ℝ) ≤ N := by
       exact_mod_cast (show 1 ≤ N from Nat.succ_le_of_lt hNpos)

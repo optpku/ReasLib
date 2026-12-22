@@ -17,13 +17,6 @@ open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
 
-private theorem surfaceProductVolume_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
-    (μ : @Measure X m₁) (A : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) A = μ A := by
-  cases hm
-  rfl
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -59,7 +52,7 @@ theorem surfaceProduct_ball_volume_le
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} *
         (volume : Measure ℝ) (Set.Ioo (-r) r) := by
       rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        surfaceProductVolume_cast_apply (BorelSpace.measurable_eq (α := M × ℝ)),
+        cast_measure_apply (BorelSpace.measurable_eq (α := M × ℝ)),
         Measure.prod_prod]
     _ = ENNReal.ofReal (2 * r) * riemannianVolumeMeasure (I := I) (M := M) h
           {z : M | riemannianEDistOf (I := I) h y z < ENNReal.ofReal r} := by

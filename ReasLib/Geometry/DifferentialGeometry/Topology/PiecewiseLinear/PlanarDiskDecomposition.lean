@@ -84,7 +84,7 @@ theorem IsPLDiskDecomposition.not_frontier_cell_subset
     (h : IsPLDiskDecomposition K cells) (hmore : 1 < cells.card)
     {C : Set (EuclideanSpace ℝ (Fin 2))} (hC : C ∈ cells) : ¬frontier C ⊆ frontier K.space := by
   intro hsub
-  exact h.frontier_cell_ne hmore hC (PlanarJordan.eq_of_isJordanCurve_of_subset
+  exact h.frontier_cell_ne hmore hC (Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one (h.cell_isPLBall C hC).isPLSphere_frontier)
     (isJordanCurve_of_isPLSphere_one h.isPLBall.isPLSphere_frontier) hsub)
 
@@ -95,7 +95,7 @@ theorem IsPLDiskDecomposition.not_frontier_subset_cell
   have hsub' : frontier K.space ⊆ frontier C := by
     intro x hx
     exact ((h.frontier_inter_cell hC).subset ⟨hx, hsub hx⟩).2
-  exact h.frontier_cell_ne hmore hC (PlanarJordan.eq_of_isJordanCurve_of_subset
+  exact h.frontier_cell_ne hmore hC (Schoenflies.IsJordanCurve.eq_of_subset
     (isJordanCurve_of_isPLSphere_one h.isPLBall.isPLSphere_frontier)
     (isJordanCurve_of_isPLSphere_one (h.cell_isPLBall C hC).isPLSphere_frontier) hsub').symm
 

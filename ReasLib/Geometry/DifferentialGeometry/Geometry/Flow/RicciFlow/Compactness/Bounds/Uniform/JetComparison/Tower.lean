@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.Fibe
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.ReverseSecondDerivative
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise
@@ -112,7 +113,8 @@ theorem iterCovGrad_unit_eq (g : SmoothRiemannianMetric I M) (s : ℕ)
     rw [tensorCovDerivAt_def (I := I) (M := M) g 0 (s + j) Tj x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (v 0)),
       ContinuousLinearEquiv.symm_apply_apply]
-    rw [covDeriv_unit_eval_eq (I := I) (M := M) g (s + j) (Tj.toSection) x (v 0)]
+    rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval
+      (I := I) (M := M) g (s + j) (Tj.toSection) x (v 0)]
     rw [ih]
     rw [← hXx]
     rw [← nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g (s + j) X
@@ -193,18 +195,6 @@ theorem riemannianFiberNormSq_iterCovGrad_eq (g : SmoothRiemannianMetric I M) (s
   rw [riemannianFiberNormSq0_unit_eq (I := I) g (s + j) x (iteratedCovGrad (I := I) g 0 s j W)]
   exact congrArg (normSq0S (I := I) g x (s + j)) h
 
-private theorem dtowerNonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ → ℝ}
-    (hR : ∀ m, 0 ≤ Racc m) (N : ℕ) : 0 ≤ Dtower n q r Racc N := by
-  induction N with
-  | zero => simp [Dtower]
-  | succ N ih =>
-      have h1 : 0 ≤ Racc N := hR N
-      have h2 : (0 : ℝ) ≤ ((r + N : ℕ) : ℝ) * Real.sqrt ((n : ℝ) ^ (r + N + 1)) * q := by
-        positivity
-      have h3 : (0 : ℝ) ≤ (((r + N : ℕ) : ℝ) * Real.sqrt ((n : ℝ) ^ (r + N + 1)) * q) *
-          Dtower n q r Racc N := mul_nonneg h2 ih
-      simp only [Dtower]; linarith
-
 def jetOnePt (n : ℕ) (Λ Λ' : ℝ) (r : ℕ) : ℝ :=
   Real.sqrt (Λ ^ (r + 1)) *
     (1 + Dtower n ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) r (fun _ => 0) 1)
@@ -215,7 +205,7 @@ lemma jetOnePt_nonneg {Λ Λ' : ℝ} (hΛ' : 0 ≤ Λ') (n r : ℕ) :
     mul_nonneg (by norm_num) (mul_nonneg (Real.sqrt_nonneg _) hΛ')
   have hD : (0 : ℝ) ≤
       Dtower n ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) r (fun _ => 0) 1 :=
-    dtowerNonneg n hq r (fun _ => le_refl 0) 1
+    Internal.Dtower_nonneg n hq r (fun _ => le_refl 0) 1
   exact mul_nonneg (Real.sqrt_nonneg _) (add_nonneg zero_le_one hD)
 
 private lemma raccTwoNonneg {Λ Λ' Λ'' : ℝ} (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') (hΛ'' : 0 ≤ Λ'')
@@ -248,13 +238,13 @@ lemma jetTowerPt_nonneg {Λ Λ' Λ'' : ℝ} (hΛ : 0 ≤ Λ) (hΛ' : 0 ≤ Λ') 
   have hq : (0 : ℝ) ≤ (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ') :=
     mul_nonneg (by norm_num) (mul_nonneg (Real.sqrt_nonneg _) hΛ')
   have hD1 : (0 : ℝ) ≤ Dtower n ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) r (fun _ => 0) 1 :=
-    dtowerNonneg n hq r (fun _ => le_refl 0) 1
+    Internal.Dtower_nonneg n hq r (fun _ => le_refl 0) 1
   have hD2 : (0 : ℝ) ≤ Dtower n ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) r
       (fun m => if m = 1 then
         (r : ℝ) * Real.sqrt ((n : ℝ) ^ (r + 2)) *
           (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) + (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ'))
         else 0) 2 :=
-    dtowerNonneg n hq r (raccTwoNonneg hΛ hΛ' hΛ'' n r) 2
+    Internal.Dtower_nonneg n hq r (raccTwoNonneg hΛ hΛ' hΛ'' n r) 2
   unfold jetTowerPt
   have := Real.sqrt_nonneg (Λ ^ (r + 2))
   nlinarith
@@ -267,19 +257,6 @@ private theorem covStepZero (gRef : SmoothRiemannianMetric I M) (s : ℕ) :
   have hc : covStep (I := I) gRef s 0 + covStep (I := I) gRef s 0 =
       covStep (I := I) gRef s 0 + 0 := by rw [add_zero]; exact h.symm
   exact add_left_cancel hc
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem sqrtNormSq0SZero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
-    Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SSpace s I x)) = 0 := by
-  classical
-  obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
-  rw [normSq0S_identity_eq_sum_sq (I := I) g x s basis
-    (DifferentialGeometry.Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)]
-  rw [show (∑ slots : Fin s → Fin (Module.finrank Real (TangentSpace I x)),
-      (component0S (I := I) basis (0 : Tensor0SSpace s I x) slots) ^ 2) = 0 from ?_]
-  · exact Real.sqrt_zero
-  · refine Finset.sum_eq_zero (fun slots _ => ?_)
-    rw [component0S_apply]; simp
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
@@ -304,7 +281,7 @@ private theorem towerCrossOne_le
     mul_nonneg (by norm_num) (mul_nonneg (Real.sqrt_nonneg _) hΛ'nn)
   have hD : (0 : ℝ) ≤ Dtower (Module.finrank ℝ E)
       ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) s (fun _ => 0) 1 :=
-    dtowerNonneg _ hq s (fun _ => le_refl 0) 1
+    Internal.Dtower_nonneg _ hq s (fun _ => le_refl 0) 1
   have hS2 : (0 : ℝ) ≤ ∑ k ∈ Finset.range 2,
       Real.sqrt (normSq0S (I := I) g₀ x (s + k)
         (iterCov (I := I) g₀ s U k x)) :=
@@ -332,7 +309,7 @@ private theorem towerCrossOne_le
       subst hm0
       rw [show telescAccum (I := I) gBase g₀ s U 0 = 0 from rfl,
         covStepZero (I := I) g₀ (s + 0)]
-      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrtNormSq0SZero,
+      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, PDE.RicciFlow.Internal.sqrt_normSq_zero,
         zero_mul, le_refl]
     have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
@@ -435,14 +412,14 @@ private theorem towerCross_le
     mul_nonneg (by norm_num) (mul_nonneg (Real.sqrt_nonneg _) hΛ'nn)
   have hD1 : (0 : ℝ) ≤ Dtower (Module.finrank ℝ E)
       ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) s (fun _ => 0) 1 :=
-    dtowerNonneg _ hq s (fun _ => le_refl 0) 1
+    Internal.Dtower_nonneg _ hq s (fun _ => le_refl 0) 1
   have hD2 : (0 : ℝ) ≤ Dtower (Module.finrank ℝ E)
       ((3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ')) s
       (fun m => if m = 1 then
         (s : ℝ) * Real.sqrt ((Module.finrank ℝ E : ℝ) ^ (s + 2)) *
           (3 / 2 * Λ ^ 4 * (Λ'' + Λ * Λ' ^ 2) + (3 / 2 : ℝ) * (Real.sqrt (Λ ^ 3) * Λ'))
         else 0) 2 :=
-    dtowerNonneg _ hq s (raccTwoNonneg hΛ0 hΛ'nn hΛ''nn _ s) 2
+    Internal.Dtower_nonneg _ hq s (raccTwoNonneg hΛ0 hΛ'nn hΛ''nn _ s) 2
   have hS3 : (0 : ℝ) ≤ ∑ k ∈ Finset.range 3,
       Real.sqrt (normSq0S (I := I) g₀ x (s + k) (iterCov (I := I) g₀ s U k x)) :=
     Finset.sum_nonneg (fun k _ => Real.sqrt_nonneg _)
@@ -465,7 +442,7 @@ private theorem towerCross_le
       subst hm0
       rw [show telescAccum (I := I) gBase g₀ s U 0 = 0 from rfl,
         covStepZero (I := I) g₀ (s + 0)]
-      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrtNormSq0SZero, zero_mul, le_refl]
+      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, PDE.RicciFlow.Internal.sqrt_normSq_zero, zero_mul, le_refl]
     have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
     have hsubset : Finset.range 2 ⊆ Finset.range 3 := by

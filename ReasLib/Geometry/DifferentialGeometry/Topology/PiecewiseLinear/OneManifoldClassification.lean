@@ -132,11 +132,6 @@ theorem exists_cycleGraphIsoOfConnectedDegreeTwo [Fintype V]
     (G := cycleGraph (Fintype.card V)) (H := G) hcontained hbij hcycleDegree hdegree⟩
 
 open Classical in
-theorem exists_longest_path [Nonempty V] [Finite G.edgeSet] :
-    ∃ (u v : V) (p : G.Walk u v) (_ : p.IsPath),
-      ∀ (u' v' : V) (p' : G.Walk u' v') (_ : p'.IsPath), p'.length ≤ p.length :=
-  _root_.SimpleGraph.Walk.exists_isPath_forall_isPath_length_le_length G
-
 open Classical in
 theorem exists_spanning_path_of_connected_degree_one_or_two [Finite V]
     (hconn : G.Connected)
@@ -146,7 +141,7 @@ theorem exists_spanning_path_of_connected_degree_one_or_two [Finite V]
   let _ : Fintype V := Fintype.ofFinite V
   let _ : G.LocallyFinite := fun _ => Fintype.ofFinite _
   let _ : Nonempty V := hconn.nonempty
-  obtain ⟨u, v, p, hp, hmax⟩ := G.exists_longest_path
+  obtain ⟨u, v, p, hp, hmax⟩ := SimpleGraph.Walk.exists_isPath_forall_isPath_length_le_length G
   obtain ⟨b, hb⟩ := hleaf
   have hbne : (G.neighborSet b).Nonempty :=
     Set.nonempty_of_ncard_ne_zero (by rw [hb]; decide)

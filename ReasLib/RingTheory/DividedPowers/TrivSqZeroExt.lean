@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.RingTheory.DividedPowers.Predecessor
 public import Mathlib.Algebra.TrivSqZeroExt.Ideal
 public import Mathlib.RingTheory.DividedPowers.DPMorphism
 
@@ -15,7 +16,7 @@ public import Mathlib.RingTheory.DividedPowers.DPMorphism
 
 The inverse image of an ideal `I` along the projection `A ⊕ M → A` consists of
 all pairs whose first coordinate lies in `I`. For a divided power structure
-`γ` on `I`, this module also defines the shifted operation that takes the
+`γ` on `I`, the shared operation `DividedPowers.dpowPred` takes the
 `(n - 1)`st divided power for `n > 0` and returns zero for `n = 0`.
 -/
 
@@ -35,10 +36,6 @@ variable [Module Aᵐᵒᵖ M] [IsCentralScalar A M]
 def ideal (M : Type v) [AddCommGroup M] [Module A M]
     [Module Aᵐᵒᵖ M] [IsCentralScalar A M] (I : Ideal A) : Ideal (TrivSqZeroExt A M) :=
   I.comap (TrivSqZeroExt.fstHom A A M).toRingHom
-
-/-- The predecessor divided power, with index zero interpreted as zero. -/
-def dpowPred {I : Ideal A} (gamma : DividedPowers I) (n : ℕ) (x : A) : A :=
-  if n = 0 then 0 else gamma.dpow (n - 1) x
 
 end TrivSqZeroExt
 

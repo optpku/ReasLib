@@ -183,7 +183,8 @@ theorem firstLegFactors_scale_hasDerivAt (p h : ℝ) :
       RealSymmetric2.lowDenom, spectralLow, gradientLow, gradientHigh, denom,
       denomRad, low, high, gap, rad, A, E, a, b, d, q, v, B, C,
       onePlusCube, onePlus, one, two, three, P, H, X]
-    ring_nf <;> simp)
+    ring_nf
+    simp)
 
 private lemma firstLeg_spectralFactors_zero (p h : ℝ) :
     DFP.FirstLeg.spectralFactors 0 p h = (h * p, 1) := by
@@ -198,7 +199,10 @@ theorem firstLeg_gradientFactors_zero (p h : ℝ) :
     RealSymmetric2.gap, RealSymmetric2.lowDenom]
   ring
 
-private lemma secondLegFactorsScale_hasDerivAt (p h : ℝ)
+/-- For positive transverse coordinates `p` and `h`, the removable spectral,
+gradient and canonical factors of the second leg have zero signed-scale derivative
+at scale zero. -/
+theorem secondLegFactors_scale_hasDerivAt (p h : ℝ)
     (hp : 0 < p) (hh : 0 < h) :
     HasDerivAt (fun ε : ℝ ↦ DFP.SecondLeg.factors ε p h)
       ((0, 0), (0, 0), (0, 0)) 0 := by
@@ -445,21 +449,12 @@ private lemma secondLegFactorsScale_hasDerivAt (p h : ℝ)
       a, b, d, q, v, beta, gamma, delta, w₁, w₂, X, L, H, Q, U, two,
       three])
 
-/-- For positive transverse coordinates `p` and `h`, the removable spectral,
-gradient and canonical factors of the second leg have zero signed-scale derivative
-at scale zero. -/
-theorem secondLegFactors_scale_hasDerivAt (p h : ℝ)
-    (hp : 0 < p) (hh : 0 < h) :
-    HasDerivAt (fun ε : ℝ ↦ DFP.SecondLeg.factors ε p h)
-      ((0, 0), (0, 0), (0, 0)) 0 := by
-  exact secondLegFactorsScale_hasDerivAt p h hp hh
-
 /-- The normalized radius factor is stationary in the signed-scale direction
 at every positive point of the zero-scale slice. -/
 theorem radiusFactor_scale_hasDerivAt (p h : ℝ) (hp : 0 < p) (hh : 0 < h) :
     HasDerivAt (fun ε : ℝ ↦ radiusFactor ε p h) 0 0 := by
   have hcanonicalRaw :=
-    (secondLegFactorsScale_hasDerivAt p h hp hh).hasFDerivAt.snd.snd.hasDerivAt
+    (secondLegFactors_scale_hasDerivAt p h hp hh).hasFDerivAt.snd.snd.hasDerivAt
   have hcanonical := hcanonicalRaw.congr_deriv (g' := ((0, 0) : ℝ × ℝ)) (by norm_num)
   have hradiusRaw := hcanonical.hasFDerivAt.fst.hasDerivAt
   have hradius := hradiusRaw.congr_deriv (g' := (0 : ℝ)) (by norm_num)
@@ -470,7 +465,7 @@ positive point of the zero-scale slice. -/
 theorem stateMap_shape_scale_hasDerivAt (p h : ℝ) (hp : 0 < p) (hh : 0 < h) :
     HasDerivAt (fun ε : ℝ ↦ (stateMap (ε, p, h)).2.1) 0 0 := by
   have hcanonicalRaw :=
-    (secondLegFactorsScale_hasDerivAt p h hp hh).hasFDerivAt.snd.snd.hasDerivAt
+    (secondLegFactors_scale_hasDerivAt p h hp hh).hasFDerivAt.snd.snd.hasDerivAt
   have hcanonical := hcanonicalRaw.congr_deriv (g' := ((0, 0) : ℝ × ℝ)) (by norm_num)
   have hshapeRaw := hcanonical.hasFDerivAt.snd.hasDerivAt
   have hshape := hshapeRaw.congr_deriv (g' := (0 : ℝ)) (by norm_num)
@@ -481,13 +476,16 @@ at every positive point of the zero-scale slice. -/
 theorem stateMap_high_scale_hasDerivAt (p h : ℝ) (hp : 0 < p) (hh : 0 < h) :
     HasDerivAt (fun ε : ℝ ↦ (stateMap (ε, p, h)).2.2) 0 0 := by
   have hspectralRaw :=
-    (secondLegFactorsScale_hasDerivAt p h hp hh).hasFDerivAt.fst.hasDerivAt
+    (secondLegFactors_scale_hasDerivAt p h hp hh).hasFDerivAt.fst.hasDerivAt
   have hspectral := hspectralRaw.congr_deriv (g' := ((0, 0) : ℝ × ℝ)) (by norm_num)
   have hhighRaw := hspectral.hasFDerivAt.snd.hasDerivAt
   have hhigh := hhighRaw.congr_deriv (g' := (0 : ℝ)) (by norm_num)
   simpa only [DFP.SecondLeg.factors, stateMap] using hhigh
 
-private theorem iteratedFDeriv_scale_transverse_eq_zero
+/-- If a scalar function is analytic at `(0, 2, 1)` and its signed-scale derivative
+vanishes on the positive zero-scale slice, its Hessian at `(0, 2, 1)` vanishes
+on the scale direction paired with any direction whose scale coordinate is zero. -/
+theorem iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity
     (f : (ℝ × ℝ × ℝ) → ℝ)
     (hf : AnalyticAt ℝ f (0, 2, 1))
     (hscale : ∀ p h : ℝ, 0 < p → 0 < h →
@@ -549,19 +547,6 @@ private theorem iteratedFDeriv_scale_transverse_eq_zero
     hf2.iteratedFDeriv_two_apply_eq_zero_of_eventually_fderiv_line_eq_zero
       ((1, 0, 0) : ℝ × ℝ × ℝ) v (by simpa only [a, u] using hzero)
 
-/-- If a scalar function is analytic at `(0, 2, 1)` and its signed-scale derivative
-vanishes on the positive zero-scale slice, its Hessian at `(0, 2, 1)` vanishes
-on the scale direction paired with any direction whose scale coordinate is zero. -/
-theorem iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity
-    (f : (ℝ × ℝ × ℝ) → ℝ)
-    (hf : AnalyticAt ℝ f (0, 2, 1))
-    (hscale : ∀ p h : ℝ, 0 < p → 0 < h →
-      HasDerivAt (fun ε : ℝ ↦ f (ε, p, h)) 0 0)
-    (v : ℝ × ℝ × ℝ) (hv : v.1 = 0) :
-    iteratedFDeriv ℝ 2 f (0, 2, 1)
-      ![((1, 0, 0) : ℝ × ℝ × ℝ), v] = 0 := by
-  exact iteratedFDeriv_scale_transverse_eq_zero f hf hscale v hv
-
 /-- Every transverse mixed Hessian of the normalized radius with the scale
 direction vanishes at the base point. -/
 theorem radiusFactor_scale_transverse_cross_eq_zero
@@ -569,7 +554,7 @@ theorem radiusFactor_scale_transverse_cross_eq_zero
     iteratedFDeriv ℝ 2
         (fun x : ℝ × ℝ × ℝ ↦ radiusFactor x.1 x.2.1 x.2.2)
         (0, 2, 1) ![((1, 0, 0) : ℝ × ℝ × ℝ), v] = 0 := by
-  refine iteratedFDeriv_scale_transverse_eq_zero _ analyticAt_radiusFactor
+  refine iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity _ analyticAt_radiusFactor
     ?_ v hv
   intro p h hp hh
   exact radiusFactor_scale_hasDerivAt p h hp hh
@@ -584,7 +569,7 @@ theorem stateMap_shape_scale_transverse_cross_eq_zero
   have hf : AnalyticAt ℝ
       (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.1) (0, 2, 1) :=
     analyticAt_fst.comp (analyticAt_snd.comp stateMapAnalytic)
-  refine iteratedFDeriv_scale_transverse_eq_zero _ hf ?_ v hv
+  refine iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity _ hf ?_ v hv
   intro p h hp hh
   exact stateMap_shape_scale_hasDerivAt p h hp hh
 
@@ -598,7 +583,7 @@ theorem stateMap_high_scale_transverse_cross_eq_zero
   have hf : AnalyticAt ℝ
       (fun x : ℝ × ℝ × ℝ ↦ (stateMap x).2.2) (0, 2, 1) :=
     analyticAt_snd.comp (analyticAt_snd.comp stateMapAnalytic)
-  refine iteratedFDeriv_scale_transverse_eq_zero _ hf ?_ v hv
+  refine iteratedFDeriv_scale_transverse_eq_zero_of_scaleStationarity _ hf ?_ v hv
   intro p h hp hh
   exact stateMap_high_scale_hasDerivAt p h hp hh
 

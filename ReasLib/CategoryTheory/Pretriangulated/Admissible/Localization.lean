@@ -92,9 +92,9 @@ instance adjointIsLocalization
     (A : ObjectProperty D) [IsRightAdmissible A] :
     A.ι.rightAdjoint.IsLocalization A.rightOrthogonal.trW := by
   let adj : A.ι ⊣ A.ι.rightAdjoint := Adjunction.ofIsLeftAdjoint A.ι
-  letI := adj.rightAdjointCommShift ℤ
-  letI := adj.commShift_of_leftAdjoint ℤ
-  letI := adj.isTriangulated_rightAdjoint
+  let := adj.rightAdjointCommShift ℤ
+  let := adj.commShift_of_leftAdjoint ℤ
+  let := adj.isTriangulated_rightAdjoint
   have hW : A.rightOrthogonal.trW =
       (MorphismProperty.isomorphisms A.FullSubcategory).inverseImage A.ι.rightAdjoint := by
     ext X Y f
@@ -171,7 +171,7 @@ inclusion is its left orthogonal. -/
 theorem kernel_eq (A : ObjectProperty D) [IsLeftAdmissible A] :
     Functor.kernel A.ι.leftAdjoint = A.leftOrthogonal := by
   let adj : A.ι.leftAdjoint ⊣ A.ι := Adjunction.ofIsRightAdjoint A.ι
-  letI := adj.left_adjoint_additive
+  let := adj.left_adjoint_additive
   ext X
   change IsZero (A.ι.leftAdjoint.obj X) ↔ A.leftOrthogonal X
   constructor
@@ -192,9 +192,9 @@ instance adjointIsLocalization
     (A : ObjectProperty D) [IsLeftAdmissible A] :
     A.ι.leftAdjoint.IsLocalization A.leftOrthogonal.trW := by
   let adj : A.ι.leftAdjoint ⊣ A.ι := Adjunction.ofIsRightAdjoint A.ι
-  letI := adj.leftAdjointCommShift ℤ
-  letI := adj.commShift_of_rightAdjoint ℤ
-  letI := adj.isTriangulated_leftAdjoint
+  let := adj.leftAdjointCommShift ℤ
+  let := adj.commShift_of_rightAdjoint ℤ
+  let := adj.isTriangulated_leftAdjoint
   have hW : A.leftOrthogonal.trW =
       (MorphismProperty.isomorphisms A.FullSubcategory).inverseImage A.ι.leftAdjoint := by
     ext X Y f

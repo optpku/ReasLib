@@ -27,7 +27,7 @@ private theorem corner_smul_mem (a b : Bool) {p : ℝ × ℝ} {t : ℝ}
 theorem IsCylindricalDiagram.exists_short_corner_strip_in_neighborhood
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C S L : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C) (a b : Bool)
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C) (a b : Bool)
     (hB : f '' (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) ⊆ S)
     (hL : L ∈ 𝓝ˢ[S] (f '' section34MarkedAxis)) :
     ∃ d : ℝ, 0 < d ∧ d ≤ 1 ∧

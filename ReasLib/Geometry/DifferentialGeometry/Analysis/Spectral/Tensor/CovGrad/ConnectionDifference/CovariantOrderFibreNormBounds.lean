@@ -567,24 +567,6 @@ private lemma covDerivRaisedKoszulVec_eq_endoCov_add_sharpFlat
   rw [← PDE.DeTurck.connectionDifference_eq_difference_leviCivita]
   abel_nf
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem cotangent_g0FlatY_mdiffAtCotangent_g1
-    (g₁ : SmoothRiemannianMetric I M)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    MDiffAtCotangent (I := I)
-      (fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b))) x := by
-  have heq : (fun b : M => cotangentToCLM (I := I) (g0FlatCLM (I := I) g₁ b (Y b))) =
-      metricFlat (I := I) g₁ (fun b : M => Y b) := by
-    funext b
-    apply ContinuousLinearMap.ext
-    intro w
-    rw [metricFlat_apply]
-    change cotangentToDual (I := I) (g0FlatCLM (I := I) g₁ b (Y b)) w = _
-    exact cotangentToDual_g0FlatCLM (I := I) g₁ b (Y b) w
-  rw [heq]
-  exact metricFlat_mdiff (I := I) g₁ (Y.contMDiff.mdifferentiableAt (by norm_num))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem endoCov_sharpFlatRaiseField_apply
@@ -676,7 +658,7 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
     rw [inverseMetricSharpFib_inner (I := I) g₀ x _ z, cotangentToDualLinear_apply,
       cotangentToDual_g0FlatCLM (I := I) g₁ x gradY₀ z]
   rw [map_sub, sub_apply, hA, hBb]
-  have hθmd : MDiffAtCotangent (I := I) θ x := cotangent_g0FlatY_mdiffAtCotangent_g1 (I := I) g₁ Y x
+  have hθmd : MDiffAtCotangent (I := I) θ x := Sobolev.Internal.cotangent_g0FlatY_mdiffAtCotangent (I := I) g₁ Y x
   have hsplit := cotangentCov_leviCivita_connectionDifference (I := I) g₀ g₁ hθmd v z
   have hflatθ : θ = metricFlat (I := I) g₁ (fun b => Y b) := by
     funext b

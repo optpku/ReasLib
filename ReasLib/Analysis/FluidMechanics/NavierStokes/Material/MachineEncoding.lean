@@ -9,6 +9,8 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Signal
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming s → scale, K → width
+
 namespace Alternating.Memory
 
 def alphabetBase (M : Machine) : ℕ := 2 * (1 + max (M.stateCount + 1) M.symbolCount)

@@ -120,7 +120,7 @@ theorem finrank_quotientCotangent_eq_localizationAtPrime (m : Ideal R) [m.IsMaxi
         (IsLocalRing.CotangentSpace (Localization.AtPrime m)) := by
   -- Local instance justification (proof-local temporary data): finrank needs the field structure
   -- constructed from this theorem's explicit maximality witness; it is not globally inferable.
-  letI := Ideal.Quotient.field m
+  let := Ideal.Quotient.field m
   calc
     Module.finrank (R ⧸ m) m.Cotangent =
         Module.finrank m.ResidueField (m.ResidueField ⊗[R ⧸ m] m.Cotangent) :=

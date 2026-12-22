@@ -151,7 +151,7 @@ theorem crossRegluedProductMap_notMem_spliceCylinder {p : ℝ × ℝ} (hp : 4 < 
       dsimp
       linarith
   intro hcyl
-  exact (not_le_of_gt hy) ((mem_spliceSquare.mp hcyl.1).2.2)
+  exact (not_le_of_gt hy) ((Set.mem_symmetricUnitSquare.mp hcyl.1).2.2)
 
 theorem crossRegluedProductMap_mem_spliceCylinder_iff {p : ℝ × ℝ} :
     crossRegluedProductMap p ∈ spliceCylinder ↔ seamModelMap p ∈ spliceCylinder := by
@@ -251,7 +251,7 @@ theorem crossRegluedProductCell_curl_notMem_tube (t : ℝ) :
   rintro ⟨p, hp, heq⟩
   have hp' : p = ((0, 3), t) := spliceEmbedding.injective heq
   rw [hp'] at hp
-  have h := (mem_spliceSquare.mp hp.1).2.2
+  have h := (Set.mem_symmetricUnitSquare.mp hp.1).2.2
   norm_num at h
 
 private noncomputable def stripSwitch (p : ℝ × ℝ) : ℝ :=
@@ -550,7 +550,8 @@ theorem crossingProductCell_doublePointSet :
   change doublePointSet ((⇑spliceEmbedding ∘ crossingProductMap) ∘ ⇑seamWitnessPlane.symm)
       (⇑seamWitnessPlane '' seamSourceRect) = _
   rw [doublePointSet_comp_of_bijOn (bijOn_seamWitnessPlaneSymm seamSourceRect)]
-  rw [image_doublePointSet_of_injOn spliceEmbedding.injective.injOn,
+  rw [doublePointSet_comp_of_injOn crossingProductMap spliceEmbedding seamSourceRect
+    spliceEmbedding.injective.injOn,
     crossingProductMap_doublePointSet]
 
 theorem crossingProductMap_eq_or_eq_of_eq {p q r : ℝ × ℝ}
@@ -882,7 +883,7 @@ theorem crossSeamTubeCore_crossingProductCell :
 
 theorem spliceCylinder_subset_crossingProductBox : spliceCylinder ⊆ crossingProductBox := by
   intro p hp
-  have hxy := mem_spliceSquare.mp hp.1
+  have hxy := Set.mem_symmetricUnitSquare.mp hp.1
   exact ⟨⟨⟨by linarith [hxy.1.1], by linarith [hxy.1.2]⟩,
     ⟨by linarith [hxy.2.1], by linarith [hxy.2.2]⟩⟩, hp.2⟩
 
@@ -900,7 +901,7 @@ theorem spliceCylinder_inter_frontier_crossingProductBox :
     by_contra hend
     have h0 : p.2 ≠ 0 := fun h => hend (Or.inl h)
     have h1 : p.2 ≠ 1 := fun h => hend (Or.inr h)
-    have hxy := mem_spliceSquare.mp hp.1
+    have hxy := Set.mem_symmetricUnitSquare.mp hp.1
     exact hpint ⟨⟨⟨by linarith [hxy.1.1], by linarith [hxy.1.2]⟩,
       ⟨by linarith [hxy.2.1], by linarith [hxy.2.2]⟩⟩,
       lt_of_le_of_ne hp.2.1 h0.symm, lt_of_le_of_ne hp.2.2 h1⟩

@@ -320,7 +320,7 @@ lemma realBidiagonalizationLeftHeadVectorOfPositive_singleton_orthonormal
     (A : Matrix m n ℝ) (leftHead : m) (rightHead : n)
     (hpos : 0 < realBidiagonalizationRightEigenvalue A rightHead) :
     Orthonormal ℝ
-      (({leftHead} : Set m).restrict
+      (({leftHead} : Set m).domRestrict
         (fun _ : m => realBidiagonalizationLeftHeadVectorOfPositive A rightHead)) := by
   rw [orthonormal_iff_ite]
   intro i j

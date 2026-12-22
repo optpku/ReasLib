@@ -122,7 +122,6 @@ private theorem isOpenEmbedding_snd_icoToIcc {α : Type*} [TopologicalSpace α]
   rw [hfun] at hcomp
   exact hcomp.comp hg
 
-
 private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α]
     (hs : Subsingleton α) {b : ℝ} (hb : b ≤ 1) :
     IsOpenEmbedding (fun p : α × ↥(Ico (0 : ℝ) b) =>
@@ -175,8 +174,8 @@ private theorem isOpenEmbedding_snd_icoReflect {α : Type*} [TopologicalSpace α
   rw [hfun] at hcomp
   exact hcomp.comp hg
 
-
-private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
+protected theorem Internal.unitIntervalCollaredGluing_left_val
+    (z : ↥(unitIntervalCollaredGluing.left 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊥ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -196,7 +195,8 @@ private theorem val_eq_bot (z : ↥(unitIntervalCollaredGluing.left 0).carrier) 
     rw [hzval] at hv
     norm_num at hv
 
-private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
+protected theorem Internal.unitIntervalCollaredGluing_right_val
+    (z : ↥(unitIntervalCollaredGluing.right 0).carrier) :
     (z : Icc (0:ℝ) 1) = ⊤ := by
   have hb : (z : Icc (0:ℝ) 1) ∈ (𝓡∂ 1).boundary (Icc (0:ℝ) 1) :=
     BoundaryComponent.carrier_subset_boundary _ z.2
@@ -216,7 +216,8 @@ private theorem val_eq_top (z : ↥(unitIntervalCollaredGluing.right 0).carrier)
     norm_num at hv
   · simpa only [Set.mem_singleton_iff] using h
 
-private theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
+protected theorem Internal.unitIntervalCollaredGluing_eps_le_one :
+    unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
   have heps : unitIntervalCollaredGluing.ε 0 = (1:ℝ)/4 := rfl
   rw [heps]
   norm_num
@@ -224,30 +225,38 @@ private theorem eps_le_one : unitIntervalCollaredGluing.ε 0 ≤ (1:ℝ) := by
 private theorem collarLeftOpen_unitInterval :
     IsOpenEmbedding (unitIntervalCollaredGluing.collarLeftOpen 0) := by
   have hs : Subsingleton ↥(unitIntervalCollaredGluing.left 0).carrier :=
-    ⟨fun a b => Subtype.ext (by rw [val_eq_bot a, val_eq_bot b])⟩
+    ⟨fun a b => Subtype.ext (by
+      rw [Internal.unitIntervalCollaredGluing_left_val a,
+        Internal.unitIntervalCollaredGluing_left_val b])⟩
   have hfun : (fun p : ↥(unitIntervalCollaredGluing.left 0).carrier ×
         ↥(Ico (0:ℝ) (unitIntervalCollaredGluing.ε 0)) =>
-      (⟨(p.2 : ℝ), p.2.2.1, le_trans (le_of_lt p.2.2.2) eps_le_one⟩ : Icc (0:ℝ) 1))
+      (⟨(p.2 : ℝ), p.2.2.1,
+        le_trans (le_of_lt p.2.2.2) Internal.unitIntervalCollaredGluing_eps_le_one⟩ : Icc (0:ℝ) 1))
       = unitIntervalCollaredGluing.collarLeftOpen 0 := by
     funext p
     refine Subtype.ext ?_
     rw [CollaredGluing.collarLeftOpen]
     change (p.2 : ℝ)
       = ((unitIntervalCollaredGluing.collarLeft 0 (p.1, icoToIcc p.2) : Icc (0:ℝ) 1) : ℝ)
-    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 0 := by rw [val_eq_bot p.1]; rfl
+    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 0 := by
+      rw [Internal.unitIntervalCollaredGluing_left_val p.1]
+      rfl
     have hval : ((unitIntervalCollaredGluing.collarLeft 0 (p.1, icoToIcc p.2) :
         Icc (0:ℝ) 1) : ℝ) = ((p.1 : Icc (0:ℝ) 1) : ℝ) + (p.2 : ℝ) := rfl
     rw [hval, hz, zero_add]
   exact hfun ▸ isOpenEmbedding_snd_icoToIcc (α := ↥(unitIntervalCollaredGluing.left 0).carrier)
-    hs eps_le_one
+    hs Internal.unitIntervalCollaredGluing_eps_le_one
 
 private theorem collarRightOpen_unitInterval :
     IsOpenEmbedding (unitIntervalCollaredGluing.collarRightOpen 0) := by
   have hs : Subsingleton ↥(unitIntervalCollaredGluing.right 0).carrier :=
-    ⟨fun a b => Subtype.ext (by rw [val_eq_top a, val_eq_top b])⟩
+    ⟨fun a b => Subtype.ext (by
+      rw [Internal.unitIntervalCollaredGluing_right_val a,
+        Internal.unitIntervalCollaredGluing_right_val b])⟩
   have hfun : (fun p : ↥(unitIntervalCollaredGluing.right 0).carrier ×
         ↥(Ico (0:ℝ) (unitIntervalCollaredGluing.ε 0)) =>
-      (⟨1 - (p.2 : ℝ), by linarith [p.2.2.2, eps_le_one], by linarith [p.2.2.1]⟩ :
+      (⟨1 - (p.2 : ℝ), by linarith [p.2.2.2, Internal.unitIntervalCollaredGluing_eps_le_one],
+        by linarith [p.2.2.1]⟩ :
         Icc (0:ℝ) 1))
       = unitIntervalCollaredGluing.collarRightOpen 0 := by
     funext p
@@ -255,32 +264,34 @@ private theorem collarRightOpen_unitInterval :
     rw [CollaredGluing.collarRightOpen]
     change 1 - (p.2 : ℝ)
       = ((unitIntervalCollaredGluing.collarRight 0 (p.1, icoToIcc p.2) : Icc (0:ℝ) 1) : ℝ)
-    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 1 := by rw [val_eq_top p.1]; rfl
+    have hz : ((p.1 : Icc (0:ℝ) 1) : ℝ) = 1 := by
+      rw [Internal.unitIntervalCollaredGluing_right_val p.1]
+      rfl
     have hval : ((unitIntervalCollaredGluing.collarRight 0 (p.1, icoToIcc p.2) :
         Icc (0:ℝ) 1) : ℝ) = ((p.1 : Icc (0:ℝ) 1) : ℝ) - (p.2 : ℝ) := rfl
     rw [hval, hz]
   exact hfun ▸ isOpenEmbedding_snd_icoReflect (α := ↥(unitIntervalCollaredGluing.right 0).carrier)
-    hs eps_le_one
+    hs Internal.unitIntervalCollaredGluing_eps_le_one
 
 private theorem carrier_left_singleton :
     BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) = {⊥} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
   refine ⟨?_, ?_⟩
   · obtain ⟨x, hx⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.left 0)
-    rw [← val_eq_bot ⟨x, hx⟩]
+    rw [← Internal.unitIntervalCollaredGluing_left_val ⟨x, hx⟩]
     exact hx
   · intro y hy
-    exact val_eq_bot ⟨y, hy⟩
+    exact Internal.unitIntervalCollaredGluing_left_val ⟨y, hy⟩
 
 private theorem carrier_right_singleton :
     BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) = {⊤} := by
   apply Set.eq_singleton_iff_unique_mem.mpr
   refine ⟨?_, ?_⟩
   · obtain ⟨x, hx⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.right 0)
-    rw [← val_eq_top ⟨x, hx⟩]
+    rw [← Internal.unitIntervalCollaredGluing_right_val ⟨x, hx⟩]
     exact hx
   · intro y hy
-    exact val_eq_top ⟨y, hy⟩
+    exact Internal.unitIntervalCollaredGluing_right_val ⟨y, hy⟩
 
 theorem unitIntervalCollaredGluing_collarOpenEmbedding :
     unitIntervalCollaredGluing.CollarOpenEmbedding := by

@@ -229,7 +229,7 @@ theorem norm_sq_softmaxVec_sub_le_inner [NeZero n]
   -- Rewrite the summed coordinate inequality as a Euclidean norm-square estimate.
   calc
     ‖Δs‖ ^ 2 = inner ℝ Δs Δs := by
-      simpa [Δs] using (real_inner_self_eq_norm_sq Δs).symm
+      simp [Δs]
     _ = ∑ i, (softmax_point x.ofLp i - softmax_point y.ofLp i) ^ 2 := by
       rw [EuclideanSpace.inner_eq_star_dotProduct]
       simp [dotProduct, Δs, softmaxVec, pow_two]
@@ -281,9 +281,7 @@ theorem log_sum_exp_l2_function_is_one_smooth (n : ℕ) :
     rw [hconst]
     constructor
     · intro x _
-      simpa using
-        (differentiableAt_const (c := (0 : ℝ)) :
-          DifferentiableAt ℝ (fun _ : EuclideanSpace ℝ (Fin 0) ↦ 0) x)
+      simp
     · intro x _ y _
       simp
   | succ n =>

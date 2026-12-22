@@ -119,7 +119,8 @@ lemma IsOpenSub.exists_basicOpen (h : IsOpenSub V) x (k : IsField B) (e : X.map 
 
 lemma isOpenSub_fieldLocus (h : ∀ A x, ∃ J, ∀ K φ, IsField K.1 →
   (P K (@X.map A K φ x) ↔ ¬J ≤ ker φ.hom)) :
-  IsOpenSub (fieldLocus P) := by peel 3 h; simp_all [fieldLocus, map_eq_top_iff_fields, ↓← this]
+  IsOpenSub (fieldLocus P) := fun A x ↦ (h A x).imp fun _ hJ ↦ by
+    simp_all [fieldLocus, map_eq_top_iff_fields, ↓← hJ]
 
 lemma IsOpenSub.mem_of_isSquareZero (h : IsOpenSub V) (s : IsSquareZero φ) x : X.map φ x ∈ V B →
   x ∈ V A := (h A x).elim
@@ -143,7 +144,8 @@ lemma isOpenSub_offPoints [IsSepFunctor X] {s : Set _} [Finite s] :
     (ker_isPrime _).inf_le']
 
 lemma isOpenSub_offDiagonal [IsSepFunctor X] : IsOpenSub (offDiagonal X) :=
-  isOpenSub_fieldLocus fun _ ⟨x, y⟩ ↦ by peel IsSepFunctor.exists_ideal _ x y; tauto
+  isOpenSub_fieldLocus fun _ ⟨x, y⟩ ↦ (IsSepFunctor.exists_ideal _ x y).imp fun _ h K φ _ ↦
+    (h K φ).not
 
 lemma mem_offDiagonal_of_ne [IsSepFunctor X] (k : IsField A) {x y} (e : x ≠ y) : (x,
   y) ∈ offDiagonal X A := (IsSepFunctor.exists_ideal _ x y).elim fun _ H _ _ _ ↦ let := k.toField

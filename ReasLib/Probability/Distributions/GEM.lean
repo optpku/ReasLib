@@ -177,8 +177,6 @@ theorem paddedFiniteStickBreaking_eq_gemStickBreaking
         · simpa [Fin.lt_def] using Finset.mem_range.mp hi
       · intro j hj
         rw [Finset.mem_filter] at hj
-        change 1 - appendTerminalOne v j =
-          1 - padStickBreakingInput n v j.1
         have hjn : j.1 < n := Nat.lt_of_lt_of_le (by simpa [Fin.lt_def] using hj.2) hk_le
         have hcast : j = (⟨j.1, hjn⟩ : Fin n).castSucc := by
           apply Fin.ext
@@ -201,9 +199,9 @@ theorem paddedFiniteStickBreaking_eq_gemStickBreaking
         have hlast : (⟨n, hk⟩ : Fin (n + 1)) = Fin.last n := by
           apply Fin.ext
           rfl
-        simpa [hlast, appendTerminalOne_def,
+        simp [hlast, appendTerminalOne_def,
           padStickBreakingInput_apply_eq (v := v)]
-    simpa [hprod, hcoord]
+    simp [hprod, hcoord]
   · have hgt : n < k := by omega
     simp only [paddedFiniteStickBreaking_apply, hk, gemStickBreaking_apply,
       padStickBreakingInput_apply_gt (v := v) hgt]
@@ -239,7 +237,8 @@ theorem gemProbabilityMeasure_eq_gemDistribution_zero (θ : ℝ) (hθ : 0 < θ) 
       gemDistribution 0 θ le_rfl zero_lt_one (by simpa using hθ) := by
   apply ProbabilityMeasure.toMeasure_injective
   rw [gemProbabilityMeasure_toMeasure, gemMeasure_def]
-  simp [gemDistribution, gemBetaProductLaw, gemBetaCoordinateLaw] <;> rfl
+  simp [gemDistribution, gemBetaProductLaw, gemBetaCoordinateLaw]
+  rfl
 
 universe u v
 

@@ -10,11 +10,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem isCompact_of_isTopologicalSolidTorus {M : Type*} [TopologicalSpace M]
-    {S : Set M} (hS : IsTopologicalSolidTorus S) : IsCompact S := by
-  obtain ⟨f⟩ := hS
-  exact isCompact_iff_compactSpace.mpr f.symm.compactSpace
-
 private theorem component_subset_of_outside_component {X : Type*} [TopologicalSpace X]
     {D T : Set X} {a y : X} (hout : ∀ z ∈ D, z ∉ T → z ∈ connectedComponentIn D a)
     (hyD : y ∈ D) (hy : y ∉ connectedComponentIn D a) : connectedComponentIn D y ⊆ T := by
@@ -54,7 +49,7 @@ theorem section34_inner_tube_isCompact
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   obtain ⟨hG, -, -, hSp, -⟩ := hpack
   rw [(hSp e).2]
-  exact (isCompact_of_isTopologicalSolidTorus (htor e).2.2.1).image_of_continuousOn
+  exact (IsTopologicalSolidTorus.isCompact (htor e).2.2.1).image_of_continuousOn
     ((hG _).continuousOn.mono (((htor e).1.trans interior_subset).trans
       (hSnCc e _ (Or.inl rfl))))
 
@@ -68,7 +63,7 @@ theorem section34_outer_tube_isCompact
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, htor, hSnCc, -⟩ := hprep
   obtain ⟨hG, -, -, hSp, -⟩ := hpack
   rw [(hSp e).1]
-  exact (isCompact_of_isTopologicalSolidTorus (htor e).2.1).image_of_continuousOn
+  exact (IsTopologicalSolidTorus.isCompact (htor e).2.1).image_of_continuousOn
     ((hG _).continuousOn.mono (hSnCc e _ (Or.inl rfl)))
 
 omit [FiniteDimensional ℝ Ea] in

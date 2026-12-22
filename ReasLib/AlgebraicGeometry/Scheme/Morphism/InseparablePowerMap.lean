@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.AlgebraicGeometry.AffineScheme
@@ -15,8 +16,8 @@ public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 /-!
 # Inseparable p-power morphisms
 
-The p-power maps of rational-function fields and polynomial rings give rise to
-endomorphisms of their spectra in characteristic `p`.
+The p-power map of the rational function field induces a morphism of spectra.
+On the affine line the corresponding map is `Scheme.polynomialLinePower (ZMod p) p`.
 -/
 
 @[expose] public section
@@ -43,14 +44,5 @@ abbrev scheme (p : ℕ) [Fact p.Prime] : Scheme :=
 `ratFuncHom p`. -/
 def hom (p : ℕ) [Fact p.Prime] : scheme p ⟶ scheme p :=
   Spec.map (CommRingCat.ofHom (ratFuncHom p))
-
-/-- The affine line `Spec (𝔽_p[t])`. -/
-abbrev affineLine (p : ℕ) [Fact p.Prime] : Scheme :=
-  Spec (CommRingCat.of (Polynomial (ZMod p)))
-
-/-- The morphism corresponding to `𝔽_p[t^p] → 𝔽_p[t]` induced by
-`Polynomial.expand`. -/
-def affineLineHom (p : ℕ) [Fact p.Prime] : affineLine p ⟶ affineLine p :=
-  Spec.map (CommRingCat.ofHom (Polynomial.expand (ZMod p) p).toRingHom)
 
 end AlgebraicGeometry.InseparablePowerMap

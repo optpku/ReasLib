@@ -45,27 +45,13 @@ variable {Point Multiplier : Type*}
 variable [AddCommGroup Point] [Module ℝ Point]
 variable [AddCommGroup Multiplier] [Module ℝ Multiplier]
 
-/-- The trial primal point `x + α • δx` uses the current point `x`, Newton direction `δx`,
-and trial step size `α`. -/
-def lagrangeNewtonTrialPoint
-    (x δx : Point) (α : ℝ) : Point :=
-  x + α • δx
+/-- Trial step in either the primal or the multiplier space. -/
+def lagrangeNewtonTrial (x δ : Point) (α : ℝ) : Point :=
+  x + α • δ
 
-/-- The primal trial formula adds the scaled Newton direction to the current point. -/
-theorem lagrangeNewtonTrialPoint_eq
-    (x δx : Point) (α : ℝ) :
-    lagrangeNewtonTrialPoint x δx α = x + α • δx := rfl
-
-/-- The trial multiplier `λ + α • δλ` uses the current multiplier `λ`, Newton multiplier
-direction `δλ`, and trial step size `α`. -/
-def lagrangeNewtonTrialMultiplier
-    (lam δlam : Multiplier) (α : ℝ) : Multiplier :=
-  lam + α • δlam
-
-/-- The multiplier trial formula adds the scaled Newton multiplier direction to the current multiplier. -/
-theorem lagrangeNewtonTrialMultiplier_eq
-    (lam δlam : Multiplier) (α : ℝ) :
-    lagrangeNewtonTrialMultiplier lam δlam α = lam + α • δlam := rfl
+/-- Expanding the trial step gives the current value plus the scaled direction. -/
+theorem lagrangeNewtonTrial_eq (x δ : Point) (α : ℝ) :
+    lagrangeNewtonTrial x δ α = x + α • δ := rfl
 
 /-- The trial primal-dual pair gives sufficient decrease when its merit is at most
 `(1 - beta * α) * meritFunction x lam`. -/
@@ -74,8 +60,8 @@ def lagrangeNewtonSufficientDecrease
     (x : Point) (lam : Multiplier)
     (δx : Point) (δlam : Multiplier) (α : ℝ) : Prop :=
   meritFunction
-      (lagrangeNewtonTrialPoint x δx α)
-      (lagrangeNewtonTrialMultiplier lam δlam α) ≤
+      (lagrangeNewtonTrial x δx α)
+      (lagrangeNewtonTrial lam δlam α) ≤
     (1 - beta * α) * meritFunction x lam
 
 /-- Sufficient decrease is equivalent to the multiplicative merit bound at the paired trial. -/
@@ -85,8 +71,8 @@ theorem lagrangeNewtonSufficientDecrease_iff
     (δx : Point) (δlam : Multiplier) (α : ℝ) :
     lagrangeNewtonSufficientDecrease meritFunction beta x lam δx δlam α ↔
       meritFunction
-          (lagrangeNewtonTrialPoint x δx α)
-          (lagrangeNewtonTrialMultiplier lam δlam α) ≤
+          (lagrangeNewtonTrial x δx α)
+          (lagrangeNewtonTrial lam δlam α) ≤
         (1 - beta * α) * meritFunction x lam := Iff.rfl
 
 /-- The quartered trial `1 / 4 ^ quarteringCount` is accepted when it satisfies the merit
@@ -128,12 +114,12 @@ def lagrangeNewtonStepUpdate
     (multiplierDirection : ℕ → Multiplier)
     (quarteringCount : ℕ → ℕ) (k : ℕ) : Prop :=
   iterate (k + 1) =
-      lagrangeNewtonTrialPoint
+      lagrangeNewtonTrial
         (iterate k)
         (pointDirection k)
         (lagrangeNewtonStepSize (quarteringCount k)) ∧
     multiplier (k + 1) =
-      lagrangeNewtonTrialMultiplier
+      lagrangeNewtonTrial
         (multiplier k)
         (multiplierDirection k)
         (lagrangeNewtonStepSize (quarteringCount k))
@@ -148,12 +134,12 @@ theorem lagrangeNewtonStepUpdate_iff
     lagrangeNewtonStepUpdate iterate multiplier pointDirection multiplierDirection
         quarteringCount k ↔
       iterate (k + 1) =
-          lagrangeNewtonTrialPoint
+          lagrangeNewtonTrial
             (iterate k)
             (pointDirection k)
             (lagrangeNewtonStepSize (quarteringCount k)) ∧
         multiplier (k + 1) =
-          lagrangeNewtonTrialMultiplier
+          lagrangeNewtonTrial
             (multiplier k)
             (multiplierDirection k)
             (lagrangeNewtonStepSize (quarteringCount k)) := Iff.rfl
@@ -416,7 +402,7 @@ theorem iterate_succ_eq_trialPoint
     (method : LagrangeNewtonMethod Point Multiplier) {k : ℕ} (hk : 1 ≤ k)
     (hcont : ¬ method.terminatedAt k) :
     method.iterate (k + 1) =
-      lagrangeNewtonTrialPoint
+      lagrangeNewtonTrial
         (method.iterate k)
         (method.pointDirection k)
         (method.stepSizeAt k) :=
@@ -427,7 +413,7 @@ theorem multiplier_succ_eq_trialMultiplier
     (method : LagrangeNewtonMethod Point Multiplier) {k : ℕ} (hk : 1 ≤ k)
     (hcont : ¬ method.terminatedAt k) :
     method.multiplier (k + 1) =
-      lagrangeNewtonTrialMultiplier
+      lagrangeNewtonTrial
         (method.multiplier k)
         (method.multiplierDirection k)
         (method.stepSizeAt k) :=

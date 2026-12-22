@@ -62,7 +62,7 @@ public theorem Real.factorial_mul_exp_one_not_integer
   rcases hTailBounds with ⟨hTailPos, hTailLtOne⟩
   have hmEq : (m : ℝ) = (A : ℝ) + (n.factorial : ℝ) * T := by
     calc
-      (m : ℝ) = (n.factorial : ℝ) * (Real.exp 1) := by simpa [hm] using hm.symm
+      (m : ℝ) = (n.factorial : ℝ) * (Real.exp 1) := by simp [hm]
       _ = (n.factorial : ℝ) * S + (n.factorial : ℝ) * T := hScaledSplit
       _ = (A : ℝ) + (n.factorial : ℝ) * T := by rw [hA]
   have hLower : (A : ℝ) < (m : ℝ) := by

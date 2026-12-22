@@ -296,14 +296,7 @@ end Equation
 
 namespace Presentation
 
-/-- A finite-level presentation exposes the source maximal-ideal condition in uniformizer coordinates. -/
-@[stacks 09F4 "finite-level condition of a presentation"]
-theorem isFiniteLevel
-    {B : Type u} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {L : Type v} [Field L] [Algebra B L] [IsFractionRing B L]
-    {M : Type w} [Field M] [Algebra L M]
-    {p : ℕ} [Fact p.Prime]
-    (h : Presentation B L M p) : h.toEquation.IsFiniteLevel := h.finiteLevel
+attribute [stacks 09F4 "finite-level condition of a presentation"] KummerArtinSchreier.FiniteLevel.Presentation.finiteLevel
 
 -- Proof strategy: if `h.n = 0`, use the first normalization branch.  Otherwise, assume the
 -- numerator is not a unit.  In the DVR factor it by the uniformizer `h.π`, decrease the denominator

@@ -109,25 +109,6 @@ theorem is_mirror_descent_trajectory.isMinOn
 end
 end ReasLib.Optimization.Algorithms.MirrorDescent
 
-alias mirror_descent_update_objective :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.mirror_descent_update_objective
-alias mirror_descent_update_objective_apply :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.mirror_descent_update_objective_apply
-alias is_mirror_descent_trajectory :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory
-alias is_mirror_descent_trajectory_step :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory_step
-alias is_mirror_descent_trajectory.mem_feasible_set :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory.mem_feasible_set
-alias is_mirror_descent_trajectory.mem_subdifferential_domain :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory.mem_subdifferential_domain
-alias is_mirror_descent_trajectory.subgradient_mem :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory.subgradient_mem
-alias is_mirror_descent_trajectory.stepsize_pos :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory.stepsize_pos
-alias is_mirror_descent_trajectory.isMinOn :=
-  ReasLib.Optimization.Algorithms.MirrorDescent.is_mirror_descent_trajectory.isMinOn
-
 export ReasLib.Optimization.Algorithms.MirrorDescent (
   mirror_descent_update_objective
   mirror_descent_update_objective_apply

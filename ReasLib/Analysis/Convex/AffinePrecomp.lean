@@ -73,7 +73,7 @@ lemma convexFunctionClosure_translate {n : ℕ} (a : Fin n → ℝ)
   classical
   by_cases hf : ∀ x, f x ≠ (⊥ : EReal)
   · have ht : ∀ x, (fun y ↦ f (y + a)) x ≠ (⊥ : EReal) := fun x ↦ hf (x + a)
-    simp only [convexFunctionClosure, dif_pos hf, dif_pos ht, lowerSemicontinuousHull_eq_envelope]
+    simp only [convexFunctionClosure, dite_eq_left hf, dite_eq_left ht, lowerSemicontinuousHull_eq_envelope]
     have h := ERealFunction.lowerSemicontinuousHull_isGreatest f
     have hshift := ERealFunction.lowerSemicontinuousHull_isGreatest (fun x ↦ f (x + a))
     apply le_antisymm

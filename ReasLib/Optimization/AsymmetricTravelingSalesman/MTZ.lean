@@ -45,8 +45,8 @@ unit incoming degree, the MTZ order inequalities away from `root`, and binary ar
 def mtzFeasible
     (P : AsymmetricTravelingSalesmanProblem V A) (root : V)
     (x : A → ℝ) (u : V → ℝ) : Prop :=
-  (∀ v : V, NetworkFlow.outgoing P.tail x v = 1) ∧
-    (∀ v : V, NetworkFlow.incoming P.head x v = 1) ∧
+  (∀ v : V, NetworkFlow.flowAt P.tail x v = 1) ∧
+    (∀ v : V, NetworkFlow.flowAt P.head x v = 1) ∧
       (∀ a : A, P.tail a ≠ root → P.head a ≠ root →
         u (P.tail a) - u (P.head a) + 1 ≤ (Fintype.card V : ℝ) * (1 - x a)) ∧
         ∀ a : A, x a = 0 ∨ x a = 1
@@ -57,8 +57,8 @@ theorem mtzFeasible_iff
     {P : AsymmetricTravelingSalesmanProblem V A} {root : V}
     {x : A → ℝ} {u : V → ℝ} :
     P.mtzFeasible root x u ↔
-      (∀ v : V, NetworkFlow.outgoing P.tail x v = 1) ∧
-        (∀ v : V, NetworkFlow.incoming P.head x v = 1) ∧
+      (∀ v : V, NetworkFlow.flowAt P.tail x v = 1) ∧
+        (∀ v : V, NetworkFlow.flowAt P.head x v = 1) ∧
           (∀ a : A, P.tail a ≠ root → P.head a ≠ root →
             u (P.tail a) - u (P.head a) + 1 ≤ (Fintype.card V : ℝ) * (1 - x a)) ∧
             ∀ a : A, x a = 0 ∨ x a = 1 := by
@@ -70,7 +70,7 @@ theorem mtzFeasible_outgoing_eq_one
     {P : AsymmetricTravelingSalesmanProblem V A} {root : V}
     {x : A → ℝ} {u : V → ℝ}
     (h_feasible : P.mtzFeasible root x u) (v : V) :
-    NetworkFlow.outgoing P.tail x v = 1 := by
+    NetworkFlow.flowAt P.tail x v = 1 := by
   -- Read off the first conjunct of the MTZ feasibility data.
   exact h_feasible.1 v
 
@@ -79,7 +79,7 @@ theorem mtzFeasible_incoming_eq_one
     {P : AsymmetricTravelingSalesmanProblem V A} {root : V}
     {x : A → ℝ} {u : V → ℝ}
     (h_feasible : P.mtzFeasible root x u) (v : V) :
-    NetworkFlow.incoming P.head x v = 1 := by
+    NetworkFlow.flowAt P.head x v = 1 := by
   -- Read off the second conjunct of the MTZ feasibility data.
   exact h_feasible.2.1 v
 
@@ -155,7 +155,7 @@ theorem exists_hamiltonianTour_of_mtzFeasible (h_feasible : P.mtzFeasible root x
   have hx_ne : x ≠ 0 := by
     intro hx_zero
     have hout := mtzFeasible_outgoing_eq_one h_feasible root
-    simp [hx_zero, outgoing_def] at hout
+    simp [hx_zero, flowAt_def] at hout
   rcases existsSimpleCircuitSubsetPositiveSupport hx_mem hx_ne with ⟨C, hC, hposC⟩
   have hx_one : ∀ a, 0 < x a → x a = 1 := by
     intro a hpos
@@ -173,13 +173,13 @@ theorem exists_hamiltonianTour_of_mtzFeasible (h_feasible : P.mtzFeasible root x
     refine ⟨?_, ?_⟩
     · intro v
       calc
-        incoming P.head (x - circuitCharacteristicVector C) v =
-            incoming P.head x v - incoming P.head (circuitCharacteristicVector C) v := by
-          simp only [incoming_def, Pi.sub_apply, Finset.sum_sub_distrib]
-        _ = outgoing P.tail x v - outgoing P.tail (circuitCharacteristicVector C) v := by
+        flowAt P.head (x - circuitCharacteristicVector C) v =
+            flowAt P.head x v - flowAt P.head (circuitCharacteristicVector C) v := by
+          simp only [flowAt_def, Pi.sub_apply, Finset.sum_sub_distrib]
+        _ = flowAt P.tail x v - flowAt P.tail (circuitCharacteristicVector C) v := by
           rw [hx_circ.flow_conservation v, hC_circ.flow_conservation v]
-        _ = outgoing P.tail (x - circuitCharacteristicVector C) v := by
-          simp only [outgoing_def, Pi.sub_apply, Finset.sum_sub_distrib]
+        _ = flowAt P.tail (x - circuitCharacteristicVector C) v := by
+          simp only [flowAt_def, Pi.sub_apply, Finset.sum_sub_distrib]
     · intro a
       by_cases ha : a ∈ C
       · simp [circuitCharacteristicVector_apply, ha, hx_one_on_C a ha]
@@ -192,18 +192,18 @@ theorem exists_hamiltonianTour_of_mtzFeasible (h_feasible : P.mtzFeasible root x
       intro hrootD
       rcases hD.existsUnique_outgoingArc root hrootD with ⟨a, ha, _⟩
       have hle : (x - circuitCharacteristicVector C) a ≤
-          outgoing P.tail (x - circuitCharacteristicVector C) root := by
-        rw [outgoing_def]
+          flowAt P.tail (x - circuitCharacteristicVector C) root := by
+        rw [flowAt_def]
         exact Finset.single_le_sum (fun b _ ↦ hx_minus_circ.nonneg b)
-          (mem_outgoingArcs_iff.mpr ha.2)
+          (mem_arcsAt_iff.mpr ha.2)
       -- The removed circuit uses the entire unit outgoing flow at the root.
-      have hroot_zero : outgoing P.tail (x - circuitCharacteristicVector C) root = 0 := by
+      have hroot_zero : flowAt P.tail (x - circuitCharacteristicVector C) root = 0 := by
         calc
-          _ = outgoing P.tail x root - outgoing P.tail (circuitCharacteristicVector C) root := by
-            simp only [outgoing_def, Pi.sub_apply, Finset.sum_sub_distrib]
+          _ = flowAt P.tail x root - flowAt P.tail (circuitCharacteristicVector C) root := by
+            simp only [flowAt_def, Pi.sub_apply, Finset.sum_sub_distrib]
           _ = 0 := by
             rw [mtzFeasible_outgoing_eq_one h_feasible,
-              outgoing_circuitCharacteristicVector_eq_arcCount, (hC.one_in_one_out root hrootC).2]
+              flowAt_circuitCharacteristicVector, (hC.one_in_one_out root hrootC).2]
             simp
       rw [hroot_zero] at hle
       exact (not_le_of_gt (hposD a ha.1)) hle
@@ -219,8 +219,8 @@ theorem exists_hamiltonianTour_of_mtzFeasible (h_feasible : P.mtzFeasible root x
   intro v
   -- The unit outgoing flow forces every vertex to be incident to the extracted circuit.
   have hout := mtzFeasible_outgoing_eq_one h_feasible v
-  rw [hx_eq_C, outgoing_circuitCharacteristicVector_eq_arcCount,
-    outgoingArcCount_eq_card_filter] at hout
+  rw [hx_eq_C, flowAt_circuitCharacteristicVector,
+    arcCountAt_eq_card_filter] at hout
   have hcard : (C.filter fun a ↦ P.tail a = v).card = 1 := by exact_mod_cast hout
   rcases Finset.card_eq_one.mp hcard with ⟨a, ha⟩
   have hamem : a ∈ C.filter (fun b ↦ P.tail b = v) := ha.symm ▸ Finset.mem_singleton_self a

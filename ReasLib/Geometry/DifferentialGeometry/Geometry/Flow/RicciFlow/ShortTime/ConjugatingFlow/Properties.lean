@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.C
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Variation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LieDerivative.Flow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -21,7 +22,6 @@ open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open DifferentialGeometry.Analysis.ODE
 open DifferentialGeometry.PDE.DeTurck
 open DifferentialGeometry.PDE.RicciFlow.Pullback
-
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -59,7 +59,7 @@ theorem conjugating_flow_jointContMDiffOn
       funext q; simp only [hY_def, neg_one_smul]
     rw [hYeq]
     intro q hq
-    exact CutoffExtension.smul_tangentMap_cmdwa
+    exact smul_tangentBundleSection_contMDiffWithinAt
       (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x)) (fun _ => (-1 : ℝ))
       contMDiffWithinAt_const (hfield_regularity q hq)
   intro q₀ hq₀
@@ -67,7 +67,7 @@ theorem conjugating_flow_jointContMDiffOn
   obtain ⟨a, ha0, hat₀⟩ := exists_between ht₀_lo
   obtain ⟨b, ht₀b, hbT⟩ := exists_between ht₀_hi
   obtain ⟨Xt, δ, hδ, hXt_eq, hXt_cont, hXt_auto⟩ :=
-    interior_field_global_cutoff_extension Y T hint_Y ha0 hbT
+    interior_field_global_cutoff_extension_local Y T hint_Y ha0 hbT
   obtain ⟨T', hT', Φ, hΦ_initial, hΦ_smooth, hΦ_bare⟩ :=
     global_flow_jointContMDiffOn_on_closed_manifold Xt hXt_cont q₀.1
   set c : ℝ := max (max (a - δ) (q₀.1 - T')) 0 with hc_def
@@ -409,143 +409,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 omit [SigmaCompactSpace M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem flow_slot_deriv
-    (g : SmoothRiemannianMetric I M)
-    (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-(X t ((Φ_fam t : M → M) x)))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v) (mfderiv I I (Φ_fam s : M → M) x w))
-      (- lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
-  classical
-  set γ : ℝ → M := fun s : ℝ => (Φ_fam s : M → M) x with hγ
-  set V : ∀ s : ℝ, TangentSpace I (γ s) := fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x v with hV
-  set W : ∀ s : ℝ, TangentSpace I (γ s) := fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x w with hW
-  have h8le : ((8 : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
-    exact WithTop.coe_le_coe.mpr (le_top : ((8 : ℕ) : ℕ∞) ≤ ⊤)
-  have hchartRepDiff : ∀ u : TangentSpace I x,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ
-        (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x u) t) t := by
-    intro u
-    have hlin := spatial_pushforward_chartCoord_contMDiffAt (I := I) T Φ_fam hjoint t ht x u
-    have hrestr : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (5 : ℕ)
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t := by
-      have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (5 : ℕ)
-          (fun s : ℝ => (t, s)) t := contMDiffAt_const.prodMk contMDiffAt_id
-      exact hlin.comp t hincl
-    have hcd : ContDiffAt ℝ (5 : ℕ)
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t := by
-      rw [← contMDiffAt_iff_contDiffAt]; exact hrestr
-    have hdiffAt : DifferentiableAt ℝ
-        (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) t :=
-      hcd.differentiableAt (by norm_num)
-    have hfun : chartRepAt (I := I) γ (fun s : ℝ => mfderiv I I (Φ_fam s : M → M) x u) t
-        = (fun s : ℝ =>
-          (trivializationAt E (TangentSpace I) ((Φ_fam t : M → M) x)).continuousLinearMapAt ℝ
-            ((Φ_fam s : M → M) x) (mfderiv I I (Φ_fam s : M → M) x u)) := by
-      funext s; rw [chartRepAt_apply]
-    rw [hfun]; exact hdiffAt
-  have hγ_at : ContMDiffAt 𝓘(ℝ, ℝ) I (8 : ℕ) γ t := by
-    have hmem : Set.Ioo (0 : ℝ) T ×ˢ (Set.univ : Set M) ∈ nhds (t, x) :=
-      (isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨ht, Set.mem_univ _⟩
-    have hflow_tx : ContMDiffAt (𝓘(ℝ, ℝ).prod I) I (8 : ℕ)
-        (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (t, x) :=
-      (hjoint.of_le h8le).contMDiffAt hmem
-    have hincl : ContMDiffAt 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) (8 : ℕ)
-        (fun s : ℝ => ((s, x) : ℝ × M)) t := contMDiffAt_id.prodMk contMDiffAt_const
-    exact ContMDiffAt.comp (g := fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2) (x := t)
-      (by simpa using hflow_tx) hincl
-  have hchartDeriv : DifferentiableAt ℝ (chartCurve (I := I) (γ t) γ) t := by
-    have hmdiff : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (8 : ℕ) ((extChartAt I (γ t)) ∘ γ) t := by
-      have hφ : ContMDiffAt I 𝓘(ℝ, E) (8 : ℕ) (extChartAt I (γ t)) (γ t) :=
-        (contMDiffAt_extChartAt (I := I) (x := γ t)).of_le h8le
-      exact hφ.comp t hγ_at
-    exact (contMDiffAt_iff_contDiffAt.mp hmdiff).differentiableAt (by norm_num)
-  have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I)
-    g γ V W t hγ_at.continuousAt hchartDeriv (hchartRepDiff v) (hchartRepDiff w)
-  have hG2v := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x v
-  have hG2w := flow_cov_variation (I := I) g X T Φ_fam hΦode hjoint t ht x w
-  have hAval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
-      = -g.inner ((Φ_fam t : M → M) x)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
-            ((Φ_fam t : M → M) x)
-            (mfderiv I I (Φ_fam t : M → M) x v))
-          (mfderiv I I (Φ_fam t : M → M) x w) := by
-    rw [hV, hG2v, map_neg]; rfl
-  have hBval : g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
-      = -g.inner ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          ((LeviCivita (I := I) g) (X t : ∀ y : M, TangentSpace I y)
-            ((Φ_fam t : M → M) x)
-            (mfderiv I I (Φ_fam t : M → M) x w)) := by
-    rw [hW, hG2w, map_neg]
-  have hsumval : g.inner (γ t) (covDerivAlong (I := I) g γ V t) (W t)
-        + g.inner (γ t) (V t) (covDerivAlong (I := I) g γ W t)
-      = -lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w) := by
-    rw [hAval, hBval]
-    exact lie_deriv_metric_neg_eq_pushforward_variation_sum (I := I) g (X t)
-      ((Φ_fam t : M → M) x)
-      (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w) _ _ rfl rfl
-  have hmc' : HasDerivAt (fun s : ℝ => g.inner (γ s) (V s) (W s))
-      (-lieDerivMetric (I := I) g (X t) ((Φ_fam t : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)) t := by
-    rw [← hsumval]; exact hmc
-  exact hmc'.hasDerivWithinAt
-
-omit [NeZero (Module.finrank ℝ E)]
-  [CompactSpace M] in
-omit [SigmaCompactSpace M] in
-theorem flow_slot_pos
-    (g : SmoothRiemannianMetric I M)
-    (Y : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hΦode : ∀ x : M, ∀ t ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (Y t ((Φ_fam t : M → M) x))))
-    (hjoint : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞
-      (fun q : ℝ × M => (Φ_fam q.1 : M → M) q.2)
-      (Set.Ioo (0 : ℝ) T ×ˢ Set.univ))
-    (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) T) (x : M) (v w : TangentSpace I x) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam s : M → M) x v)
-        (mfderiv I I (Φ_fam s : M → M) x w))
-      (lieDerivMetric (I := I) g (Y t) ((Φ_fam t : M → M) x)
-        (mfderiv I I (Φ_fam t : M → M) x v)
-        (mfderiv I I (Φ_fam t : M → M) x w)) (Set.Ici 0) t := by
-  have hneg : ∀ z : M, ∀ s ∈ Set.Ioo (0 : ℝ) T,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => (Φ_fam u : M → M) z)
-        (Set.Ici (0 : ℝ)) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-((-Y s) ((Φ_fam s : M → M) z)))) := by
-    intro z s hs
-    simpa using hΦode z s hs
-  have h := flow_slot_deriv (I := I) g (fun s => -Y s) T Φ_fam hneg hjoint
-    t ht x v w
-  convert h using 1
-  rw [show -Y t = (-1 : ℝ) • Y t by simp,
-    lieDerivMetric_smul_vectorField]
-  ring
-
-omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem conjugating_flow_pullback_metric_hasDerivWithinAt
     (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M)
@@ -588,7 +451,8 @@ theorem conjugating_flow_pullback_metric_hasDerivWithinAt
     have h := hDT_deriv t ht_Ico ((Φ_fam t : M → M) x)
       (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
     rwa [deTurckRicciRHS_apply] at h
-  have h_push := flow_slot_deriv (I := I) (g_DT t)
+  have h_push := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt_of_neg_velocity
+    (I := I) (g_DT t)
     (fun s => deTurckVF (I := I) (g_DT s) g_bg) T Φ_fam hΦode hjoint t ht x v w
   obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_DT T Φ_fam hjoint hgram_DT
     t ht x v w

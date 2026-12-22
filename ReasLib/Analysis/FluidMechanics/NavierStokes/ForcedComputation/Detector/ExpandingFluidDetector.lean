@@ -21,7 +21,7 @@ open scoped ContDiff
 
 /-- The observed mass integrates over the entire unit vertical period. -/
 def upperCylinderMass (u : Velocity) (t : ℝ) : ℝ :=
-  ∫ x in upperHalfPlane, ∫ z, u (t, atHeight x z) 2 ∂verticalPeriodMeasure
+  ∫ x in upperHalfPlane, ∫ z, u (t, atHeight x z) 2 ∂MeasureTheory.volumeUnitInterval
 
 theorem upperCylinderMass_triangular (a : ℝ → Plane → Plane) (w : ℝ → Plane → ℝ)
     (t : ℝ) : upperCylinderMass (triangularVelocity a w) t =

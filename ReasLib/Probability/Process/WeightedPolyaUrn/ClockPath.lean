@@ -41,7 +41,7 @@ abbrev ClockTrajectory := Bool × ℕ → NNReal
 /-- The arrival time of one color after its first `n` waiting times, including time zero for
 `n = 0`. -/
 @[expose] def colorArrivalTime (color : Bool) (n : ℕ) : ClockTrajectory → ℝ :=
-  arrivalTime (fun k ω ↦ (ω (color, k) : ℝ)) n
+  partialSum (fun k ω ↦ (ω (color, k) : ℝ)) n
 
 /-- The black/red draw counts after the first `n` draws of the clock-embedded urn process. -/
 @[expose] def drawCounts : ℕ → ClockTrajectory → ℕ × ℕ
@@ -94,7 +94,7 @@ lemma ofReal_colorArrivalTime
       ∑ i ∈ Finset.range n, (ω (color, i) : ℝ≥0∞) := by
   -- Proof comment: each increment already lives in `NNReal`, so `ofReal` turns the real-valued
   -- arrival-time sum back into the corresponding `ℝ≥0∞` partial sum.
-  simp [colorArrivalTime, arrivalTime, ENNReal.ofReal_sum_of_nonneg]
+  simp [colorArrivalTime, partialSum, ENNReal.ofReal_sum_of_nonneg]
 
 /-- The total clock time of one color is the supremum of its finite
 arrival times. -/
@@ -118,7 +118,7 @@ lemma colorArrivalTime_strictMono_of_pos
   refine strictMono_nat_of_lt_succ fun n ↦ ?_
   have hstep : 0 < ((ω (color, n) : NNReal) : ℝ) := by
     exact_mod_cast hpos n
-  simpa [colorArrivalTime, arrivalTime_succ] using
+  simpa [colorArrivalTime, partialSum_succ] using
     (lt_add_of_pos_right (colorArrivalTime color n ω) hstep)
 
 /-- If all increments of one color are strictly positive, then every
@@ -420,7 +420,7 @@ lemma eventuallyBlack_of_blackTotalTime_lt
   cases k with
   | zero =>
       exfalso
-      simp [colorArrivalTime, arrivalTime] at hk
+      simp [colorArrivalTime, partialSum] at hk
   | succ m =>
       let redCount : ℕ → ℕ := fun n ↦ (drawCounts n ω).2
       have hred_mono : Monotone redCount := by
@@ -533,7 +533,7 @@ lemma eventuallyRed_of_redTotalTime_lt
   cases k with
   | zero =>
       exfalso
-      simp [colorArrivalTime, arrivalTime] at hk
+      simp [colorArrivalTime, partialSum] at hk
   | succ m =>
       let blackCount : ℕ → ℕ := fun n ↦ (drawCounts n ω).1
       have hblack_mono : Monotone blackCount := by
@@ -596,7 +596,7 @@ lemma eventuallyRed_of_redTotalTime_lt
                     have hblack_nonneg :
                         0 ≤ colorArrivalTime true
                           ((drawCounts n ω).1 + 1) ω := by
-                      simpa [colorArrivalTime, arrivalTime] using
+                      simpa [colorArrivalTime, partialSum] using
                         (Finset.sum_nonneg fun i hi ↦ by
                           exact_mod_cast (show (0 : NNReal) ≤ ω (true, i) from bot_le))
                     exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hblack_nonneg).2 hlt_draw

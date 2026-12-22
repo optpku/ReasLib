@@ -95,8 +95,7 @@ lemma segmentIntegrandContinuousOn_of_alongLine
       (fun s hs ↦ by
         rw [htranslate s])
       (by
-        simpa [z] using
-          htranslate t)
+        simp [z])
   have hconst :
       ContinuousWithinAt (fun _ : ℝ ↦ y - x) (Set.Icc (0 : ℝ) 1) t := by
     fun_prop

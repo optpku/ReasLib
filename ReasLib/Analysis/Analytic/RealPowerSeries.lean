@@ -12,7 +12,7 @@ public import ReasLib.Analysis.Series.RootTest
 public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
-public import Mathlib.Analysis.Complex.AbelLimit
+public import ReasLib.Analysis.Analytic.AbelLimit
 public import Mathlib.Analysis.Analytic.ChangeOrigin
 public import Mathlib.Analysis.SpecificLimits.Normed
 
@@ -375,7 +375,7 @@ by
       =
       (fun x => deriv (fun y => ∑' n, f.coeff n * (y - a) ^ n) x) := by
     funext x
-    simpa [hRewriteP]
+    simp [hRewriteP]
   rw [hDerivEq] at hUniformIcc'
   change TendstoUniformlyOn
       (fun N x => (Finset.range N).sum (fun n => ((n + 1 : ℝ) * f.coeff (n + 1) * (x - a) ^ n)))
@@ -489,7 +489,7 @@ by
     exact hEq.symm
   calc
     (∫ x in y..z, (∑' n : ℕ, f.coeff n * (x - a) ^ n))
-      = (∫ x in y..z, (∑' n : ℕ, g n x)) := by simpa [hsumEq]
+      = (∫ x in y..z, (∑' n : ℕ, g n x)) := by simp [hsumEq]
     _ = (∑' n : ℕ, ∫ x in y..z, g n x) := hInterchange
     _ = ∑' n : ℕ,
           f.coeff n * (((z - a) ^ (n + 1) - (y - a) ^ (n + 1)) / (n + 1 : ℝ)) := by
@@ -498,7 +498,7 @@ by
         change (∫ x in y..z, f.coeff n * (x - a) ^ n) = _
         rw [intervalIntegral.integral_const_mul]
         rw [intervalIntegral.integral_comp_sub_right (fun t : ℝ => t ^ n) a]
-        simp [integral_pow, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+        simp [integral_pow, sub_eq_add_neg]
 
 namespace ReasLib
 
@@ -1553,41 +1553,6 @@ theorem power_series_algebra
 
 end Real
 
-
-/-- The affine coordinate `(x - a) / R` approaches `1` from below at the right endpoint of a centered interval. -/
-private lemma helperForTheorem_4_3_1_tendsto_affineToUnit_right {a R : ℝ}
-    (hRpos : 0 < R) :
-    Filter.Tendsto (fun x : ℝ => (x - a) / R)
-      (nhdsWithin (a + R) (Set.Ioo (a - R) (a + R)))
-      (nhdsWithin 1 (Set.Iio 1)) := by
-  have hcont : ContinuousWithinAt (fun x : ℝ => (x - a) / R)
-      (Set.Ioo (a - R) (a + R)) (a + R) := by
-    exact ((continuous_id.sub continuous_const).div_const R).continuousWithinAt
-  have hmaps : Set.MapsTo (fun x : ℝ => (x - a) / R)
-      (Set.Ioo (a - R) (a + R)) (Set.Iio 1) := by
-    intro x hx
-    have hxsub : x - a < R := by
-      linarith [hx.2]
-    exact (div_lt_iff₀ hRpos).2 (by simpa using hxsub)
-  simpa [hRpos.ne'] using hcont.tendsto_nhdsWithin hmaps
-
-/-- The affine coordinate `(a - x) / R` approaches `1` from below at the left endpoint of a centered interval. -/
-private lemma helperForTheorem_4_3_1_tendsto_affineToUnit_left {a R : ℝ}
-    (hRpos : 0 < R) :
-    Filter.Tendsto (fun x : ℝ => (a - x) / R)
-      (nhdsWithin (a - R) (Set.Ioo (a - R) (a + R)))
-      (nhdsWithin 1 (Set.Iio 1)) := by
-  have hcont : ContinuousWithinAt (fun x : ℝ => (a - x) / R)
-      (Set.Ioo (a - R) (a + R)) (a - R) := by
-    exact ((continuous_const.sub continuous_id).div_const R).continuousWithinAt
-  have hmaps : Set.MapsTo (fun x : ℝ => (a - x) / R)
-      (Set.Ioo (a - R) (a + R)) (Set.Iio 1) := by
-    intro x hx
-    have hxsub : a - x < R := by
-      linarith [hx.1]
-    exact (div_lt_iff₀ hRpos).2 (by simpa using hxsub)
-  simpa [hRpos.ne'] using hcont.tendsto_nhdsWithin hmaps
-
 /-- Rescaling a power-series monomial at the right endpoint preserves its value. -/
 private lemma helperForTheorem_4_3_1_termRewrite_right {a R : ℝ}
     (hRpos : 0 < R) (f : FormalPowerSeriesCenteredAt a) (x : ℝ) (n : ℕ) :
@@ -1652,7 +1617,7 @@ theorem FormalPowerSeriesCenteredAt.abel_theorem {a R : ℝ}
         Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, d n * (((x - a) / R) ^ n))
           (nhdsWithin (a + R) (Set.Ioo (a - R) (a + R)))
           (nhds (∑' n : ℕ, d n)) :=
-      hAbel.comp (helperForTheorem_4_3_1_tendsto_affineToUnit_right (a := a) (R := R) hRpos)
+      hAbel.comp (Real.tendsto_affineToUnit_right (a := a) (R := R) hRpos)
     have hRewriteFun :
         (fun x : ℝ => ∑' n : ℕ, d n * (((x - a) / R) ^ n))
           = (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n) := by
@@ -1679,7 +1644,7 @@ theorem FormalPowerSeriesCenteredAt.abel_theorem {a R : ℝ}
         Filter.Tendsto (fun x : ℝ => ∑' n : ℕ, d n * (((a - x) / R) ^ n))
           (nhdsWithin (a - R) (Set.Ioo (a - R) (a + R)))
           (nhds (∑' n : ℕ, d n)) :=
-      hAbel.comp (helperForTheorem_4_3_1_tendsto_affineToUnit_left (a := a) (R := R) hRpos)
+      hAbel.comp (Real.tendsto_affineToUnit_left (a := a) (R := R) hRpos)
     have hRewriteFun :
         (fun x : ℝ => ∑' n : ℕ, d n * (((a - x) / R) ^ n))
           = (fun x : ℝ => ∑' n : ℕ, f.coeff n * (x - a) ^ n) := by
@@ -1888,7 +1853,6 @@ theorem radiusOfConvergence_derivative {a : ℝ} (c : ℕ → ℝ) :
     have hsum : Summable (fun n => q.coeff n * ((a + (r : ℝ)) - a) ^ n) := by
       simpa only [scalar_derivSeries_apply] using hs.summable
     exact hreal ▸ q.ofReal_abs_sub_le_radius_of_summable hsum
-
 
 /-- The real factorial power series has infinite convergence radius. -/
 lemma radiusOfConvergence_factorial_powerSeries :

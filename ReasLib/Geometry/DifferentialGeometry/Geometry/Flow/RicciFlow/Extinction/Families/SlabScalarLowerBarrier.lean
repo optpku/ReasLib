@@ -540,7 +540,7 @@ theorem historyScalarLowerBound_of_stageInitial
       have hmem := Extinction.Width.historyStageAt_mem H t
       rw [← hj] at hmem
       have htIcc : t.1 ∈ Set.Icc (H.time (Fin.last H.eventCount)) H.horizon := by
-        simpa only [Extinction.Width.historyStageDomain, Fin.lastCases_last] using hmem
+        simpa only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_last] using hmem
       by_cases hfin : H.time (Fin.last H.eventCount) < H.horizon
       · have hle : 0 ≤ H.time (Fin.last H.eventCount) :=
           (Extinction.Width.historyStageTime H (Fin.last H.eventCount)).2.1
@@ -567,7 +567,7 @@ theorem historyScalarLowerBound_of_stageInitial
       have hmem := Extinction.Width.historyStageAt_mem H t
       rw [← hj] at hmem
       have htIco : t.1 ∈ Set.Ico (H.time i.castSucc) (H.time i.succ) := by
-        simpa only [Extinction.Width.historyStageDomain, Fin.lastCases_castSucc] using hmem
+        simpa only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hmem
       have hle : 0 ≤ H.time i.castSucc :=
         (Extinction.Width.historyStageTime H i.castSucc).2.1
       have hinit : ∀ z : (H.stage i.castSucc).Carrier,

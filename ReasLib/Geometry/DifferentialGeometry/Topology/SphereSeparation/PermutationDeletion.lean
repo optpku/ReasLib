@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.Order.SuccPred.Fin
 
 set_option autoImplicit false
 
@@ -93,5 +94,21 @@ theorem sign_eq_sign_eraseLastPermutation_mul {n : ℕ}
         (-1 : ℤˣ) ^ ((Fin.last n : ℕ) - (σ (Fin.last n) : ℕ)) *
           Equiv.Perm.sign (eraseLastPermutation σ) := hsign.symm
     _ = _ := mul_comm _ _
+
+/-- An adjacent transposition preserves every prefix except the one separating the pair. -/
+theorem adjacent_swap_le_iff_of_ne {n : ℕ}
+    (i : Fin (n + 1)) (k a : Fin (n + 2)) (hk : k ≠ i.castSucc) :
+    Equiv.swap i.castSucc i.succ a ≤ k ↔ a ≤ k := by
+  have hs : i.succ ≤ k ↔ i.castSucc ≤ k := by
+    refine ⟨(Fin.castSucc_le_succ i).trans, fun h => ?_⟩
+    simpa only [Fin.orderSucc_castSucc] using
+      Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
+  rw [Equiv.swap_apply_def]
+  split_ifs with h h
+  · subst a
+    exact hs
+  · subst a
+    exact hs.symm
+  · rfl
 
 end DifferentialGeometry.Topology.SphereSeparation

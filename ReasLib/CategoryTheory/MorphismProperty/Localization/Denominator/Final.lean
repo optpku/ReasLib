@@ -92,7 +92,7 @@ end toCostructuredArrow
 instance toCostructuredArrow_final (S : MorphismProperty C)
     [S.HasLeftCalculusOfFractions] (X : C) :
     Functor.Final (toCostructuredArrow S X) := by
-  letI := denominators_isFiltered S X
+  let := denominators_isFiltered S X
   exact Functor.final_of_exists_of_isFiltered _
     (toCostructuredArrow.exists_hom S)
     (fun {_ U} f g ↦ toCostructuredArrow.exists_equalizer S U f g)
@@ -102,7 +102,7 @@ left calculus of fractions. -/
 instance costructuredArrow_isFiltered (S : MorphismProperty C)
     [S.HasLeftCalculusOfFractions] (X : C) :
     IsFiltered (CostructuredArrow S.Q (S.Q.obj X)) := by
-  letI := denominators_isFiltered S X
+  let := denominators_isFiltered S X
   exact IsFiltered.of_final (toCostructuredArrow S X)
 
 /-- A diagram on the localization costructured-arrow category has a colimit exactly when its
@@ -172,7 +172,7 @@ end toStructuredArrow
 instance toStructuredArrow_initial (S : MorphismProperty C)
     [S.HasRightCalculusOfFractions] (X : C) :
     Functor.Initial (toStructuredArrow S X) := by
-  letI := denominators_isCofiltered S X
+  let := denominators_isCofiltered S X
   exact Functor.initial_of_exists_of_isCofiltered _
     (toStructuredArrow.exists_hom S)
     (fun {_ U} f g ↦ toStructuredArrow.exists_equalizer S U f g)
@@ -182,7 +182,7 @@ right calculus of fractions. -/
 instance structuredArrow_isCofiltered (S : MorphismProperty C)
     [S.HasRightCalculusOfFractions] (X : C) :
     IsCofiltered (StructuredArrow (S.Q.obj X) S.Q) := by
-  letI := denominators_isCofiltered S X
+  let := denominators_isCofiltered S X
   exact IsCofiltered.of_initial (toStructuredArrow S X)
 
 /-- A diagram on the localization structured-arrow category has a limit exactly when its

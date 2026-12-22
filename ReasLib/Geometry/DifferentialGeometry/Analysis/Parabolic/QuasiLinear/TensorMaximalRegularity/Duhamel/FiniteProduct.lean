@@ -63,8 +63,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
-
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -235,8 +233,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -440,8 +436,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
-
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -450,20 +444,17 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance : NormedSpace ℝ
+local instance normedSpaceTensorHsTime : NormedSpace ℝ
     (Lp (TensorHs (I := I) (M := M) g r s a) 2 (timeMeasure T)) := by infer_instance
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2 (timeMeasure T)) := by infer_instance
-local instance : Module ℝ
+local instance modulePiLpTensorHsTime : Module ℝ
     (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
-      (timeMeasure T))) := by infer_instance
-local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2
       (timeMeasure T))) := by infer_instance
 
 def maximalRegularityVectorFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
     timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T →L[ℝ]
       timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) T :=
+  letI := modulePiLpTensorHsTime (ι := ι) (g := g) (r := r) (s := s)
+    (a := a + 2) (T := T)
   (Lp.piLpEquiv (𝕜 := ℝ)
     (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
     (timeMeasure T)).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
@@ -476,6 +467,8 @@ theorem maximalRegularityVectorFieldL_eq_duhamel (hT : 0 < T)
     (F : timeL2 (PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s a)) T) :
     maximalRegularityVectorFieldL a hT.le F = maximalRegularityDuhamelVectorField hT
       (0 : PiLp 2 (fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))) F := by
+  let _ := modulePiLpTensorHsTime (ι := ι) (g := g) (r := r) (s := s)
+    (a := a + 2) (T := T)
   apply (Lp.piLpEquiv (𝕜 := ℝ)
     (X := fun _ : ι => TensorHs (I := I) (M := M) g r s (a + 2))
     (timeMeasure T)).injective
@@ -560,8 +553,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
-
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -569,16 +560,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s a) 2 (timeMeasure T)) := by infer_instance
-local instance : NormedSpace ℝ
-    (Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2 (timeMeasure T)) := by infer_instance
-local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s a) 2
-      (timeMeasure T))) := by infer_instance
-local instance : Module ℝ
-    (PiLp 2 (fun _ : ι => Lp (TensorHs (I := I) (M := M) g r s (a + 2)) 2
-      (timeMeasure T))) := by infer_instance
+attribute [local instance] normedSpaceTensorHsTime
+attribute [local instance] modulePiLpTensorHsTime
 
 theorem strongPair_eq_duhamel_vector (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -597,6 +580,8 @@ theorem strongPair_eq_duhamel_vector (hT : 0 < T)
         (g := g) (r := r) (s := s) a)).compLpL 2 (timeMeasure T) field + F) :
     field = maximalRegularityDuhamelVectorField hT u₀ F ∧
       u = maximalRegularityDuhamelVectorMap hT u₀ F := by
+  let _ := modulePiLpTensorHsTime (ι := ι) (g := g) (r := r) (s := s)
+    (a := a + 2) (T := T)
   have hcomponent (i : ι) := strongPair_eq_duhamel hT hc (u₀ i)
     (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) F i) (timeH1.piLpEquiv u i)
     (Lp.piLpEquiv (𝕜 := ℝ) (timeMeasure T) field i)

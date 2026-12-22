@@ -24,7 +24,7 @@ public import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic
 /-!
 # Upper tails of inverse systems of schemes
 
-For a preorder `I` and a starting index `i₀`, `connectedTail` consists of the
+For a preorder `I` and a starting index `i₀`, `Set.Ici i₀` consists of the
 indices `i` with `i₀ ≤ i`. For a diagram of schemes indexed by the order dual
 of `I`, `connectedTailSchemeHom` reads off the transition morphism from an
 arrow in the order dual of that tail. These definitions give an indexing
@@ -44,13 +44,9 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The upper tail of a preordered index set starting at a specified index. -/
-abbrev connectedTail (I : Type u) [Preorder I] (i₀ : I) :=
-  { i : I // i₀ ≤ i }
-
 /-- The scheme transition morphism induced by an arrow between indices in an upper tail. -/
 def connectedTailSchemeHom {I : Type u} [Preorder I] (D : OrderDual I ⥤ Scheme.{u})
-    {i₀ : I} {i j : OrderDual (connectedTail I i₀)} (arrow : i ⟶ j) :
+    {i₀ : I} {i j : OrderDual (Set.Ici i₀)} (arrow : i ⟶ j) :
     D.obj (OrderDual.toDual i.1) ⟶ D.obj (OrderDual.toDual j.1) :=
   D.map (homOfLE (leOfHom arrow))
 

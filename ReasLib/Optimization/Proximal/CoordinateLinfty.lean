@@ -253,7 +253,6 @@ lemma dotProduct_le_linf_of_l1_norm_le_one
     dotProduct v (ofLp z) ≤ ‖v‖ := by
   -- Bound each coordinate contribution by the sup norm and then sum the `ℓ₁` coefficients.
   have hnorm_l1 : EuclideanSpace.l1Norm z = ∑ i, |ofLp z i| := by
-    change EuclideanSpace.l1Norm z = ∑ i, |z i|
     exact EuclideanSpace.l1Norm_eq_sum_abs z
   calc
     dotProduct v (ofLp z) = ∑ i, v i * ofLp z i := by
@@ -417,7 +416,7 @@ lemma signed_mem_subdiff_of_mem_activeFace
       euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x := by
   classical
   -- Local instance justification (proof-local temporary data): nonzero x supplies the finite index witness needed only by this proof.
-  letI : Nonempty ι := nonemptyIndex_of_ne_zero hx
+  let : Nonempty ι := nonemptyIndex_of_ne_zero hx
   rcases mem_activeCoordinateFace_iff.mp hcoeff with ⟨hSimplex, hInactive⟩
   -- First check the `ℓ₁` unit-ball constraint on the signed vector.
   have hzNorm :
@@ -489,7 +488,7 @@ lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf
       z = toLp 2 (fun i ↦ coeff i * Real.sign (ofLp x i)) := by
   classical
   -- Local instance justification (proof-local temporary data): nonzero x supplies the finite index witness needed only by this proof.
-  letI : Nonempty ι := nonemptyIndex_of_ne_zero hx
+  let : Nonempty ι := nonemptyIndex_of_ne_zero hx
   let coeff : ι → ℝ := fun i ↦ |ofLp z i|
   rw [mem_euclideanSubdifferentialAt_linf_iff] at hz
   have hz' := hz

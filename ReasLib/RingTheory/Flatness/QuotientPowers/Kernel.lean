@@ -341,8 +341,8 @@ private lemma sourceTensorMul_restrictScalars (I : Ideal R) :
     let _ : IsScalarTower R S (I ⊗[R] M) :=
       (TensorProduct.comm R I M).isScalarTower (A := S)
     (sourceTensorMul (R := R) (S := S) (M := M) I).restrictScalars R = I.tensorMul M := by
-  letI : Module S (I ⊗[R] M) := (TensorProduct.comm R I M).toAddEquiv.module S
-  letI : IsScalarTower R S (I ⊗[R] M) :=
+  let : Module S (I ⊗[R] M) := (TensorProduct.comm R I M).toAddEquiv.module S
+  let : IsScalarTower R S (I ⊗[R] M) :=
     (TensorProduct.comm R I M).isScalarTower (A := S)
   apply TensorProduct.ext'
   intro a m
@@ -356,8 +356,8 @@ private lemma sourceTensorMul_kernel_le_mapped_pow
       (TensorProduct.comm R I M).isScalarTower (A := S)
     LinearMap.ker (sourceTensorMul (R := R) (S := S) (M := M) I) ≤
       (Ideal.map (algebraMap R S) I) ^ n • (⊤ : Submodule S (I ⊗[R] M)) := by
-  letI : Module S (I ⊗[R] M) := (TensorProduct.comm R I M).toAddEquiv.module S
-  letI : IsScalarTower R S (I ⊗[R] M) :=
+  let : Module S (I ⊗[R] M) := (TensorProduct.comm R I M).toAddEquiv.module S
+  let : IsScalarTower R S (I ⊗[R] M) :=
     (TensorProduct.comm R I M).isScalarTower (A := S)
   change LinearMap.ker (sourceTensorMul (R := R) (S := S) (M := M) I) ≤
     (Ideal.map (algebraMap R S) I) ^ n • (⊤ : Submodule S (I ⊗[R] M))

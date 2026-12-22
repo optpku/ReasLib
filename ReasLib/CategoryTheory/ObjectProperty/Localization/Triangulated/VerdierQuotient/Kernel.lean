@@ -48,7 +48,7 @@ theorem trW_isInvertedBy_of_le_homologicalKernel
     (P : ObjectProperty D) (H : D ⥤ A) [H.IsHomological]
     (hP : P ≤ H.homologicalKernel) :
     P.trW.IsInvertedBy H := by
-  letI : H.ShiftSequence ℤ := Functor.ShiftSequence.tautological H ℤ
+  let : H.ShiftSequence ℤ := Functor.ShiftSequence.tautological H ℤ
   intro X Y f hf
   have hf' := trW_monotone hP f hf
   exact (NatIso.isIso_map_iff (H.isoShiftZero ℤ) f).1

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.WeakSheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Homology.DerivedCategory.Basic
 public import Mathlib.Algebra.Homology.Embedding.Basic
@@ -29,7 +30,10 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import Mathlib.RingTheory.FreeRing
 public import Mathlib.CategoryTheory.Sites.Point.Map
 public import ReasLib.Algebra.Category.Ring.Sheaf.LocalHom
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
@@ -84,25 +88,14 @@ namespace AlgebraicGeometry.AlgebraicSpace.Cotangent
 
 variable {S : Scheme.{u}}
 
-/-- Weak sheafification of lifted commutative ring sheaves on the small étale site. -/
-instance hasWeakSheafify_commRing_succ (X : AlgebraicSpace S) :
-    HasWeakSheafify (smallEtaleTopology X) CommRingCat.{u + 1} := by
-  let hcolim : ∀ U : smallEtaleSite X,
-      PreservesColimitsOfShape ((smallEtaleTopology X).Cover U)ᵒᵖ
-        (CategoryTheory.forget CommRingCat.{u + 1}) := fun U ↦
-    @PreservesFilteredColimitsOfSize.preserves_filtered_colimits _ _ _ _
-      (CategoryTheory.forget CommRingCat.{u + 1}) inferInstance _ _
-      (@isFiltered_op_of_isCofiltered _ _
-        (isCofiltered_of_semilatticeInf_nonempty ((smallEtaleTopology X).Cover U)))
-  exact (@plusPlusAdjunction _ _ (smallEtaleTopology X) CommRingCat.{u + 1}
-    _ _ _ _ _ _ _ _ hcolim _).isRightAdjoint
+attribute [instance] smallEtaleTopology_hasWeakSheafify_commRingCat_succ
 
 /-- Binary coproducts of lifted commutative ring sheaves on the small étale site. -/
 instance (priority := high) sheafCommRing_succ_hasBinaryCoproducts (X : AlgebraicSpace S) :
     HasColimitsOfShape (Discrete WalkingPair)
       (Sheaf (smallEtaleTopology X) CommRingCat.{u + 1}) :=
   @Sheaf.instHasColimitsOfShape _ _ (smallEtaleTopology X) CommRingCat.{u + 1} _
-    (Discrete WalkingPair) _ (hasWeakSheafify_commRing_succ X) inferInstance
+    (Discrete WalkingPair) _ (smallEtaleTopology_hasWeakSheafify_commRingCat_succ X) inferInstance
 
 /-- The underlying ring sheaf of a lifted commutative-ring sheaf. -/
 abbrev ringOf {X : AlgebraicSpace S}

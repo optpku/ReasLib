@@ -30,7 +30,7 @@ theorem partialD_kernel (ν t : ℝ) (i : Fin 2) (X : Coord 2) :
       ((4 * ν * t)⁻¹ • -((2 * Y 0) • (ContinuousLinearMap.proj 0 : Coord 2 →L[ℝ] ℝ) +
         (2 * Y 1) • (ContinuousLinearMap.proj 1 : Coord 2 →L[ℝ] ℝ))) Y := by
     convert (((hasFDerivAt_apply (𝕜 := ℝ) 0 Y).pow 2).add
-      ((hasFDerivAt_apply (𝕜 := ℝ) 1 Y).pow 2)).neg.const_mul (4 * ν * t)⁻¹ using 1 <;> try rfl
+      ((hasFDerivAt_apply (𝕜 := ℝ) 1 Y).pow 2)).neg.const_mul (4 * ν * t)⁻¹ using 1
     · funext Z; dsimp [q]; ring
     · simp
   have hk (Y : Coord 2) : HasFDerivAt (kernel ν t)

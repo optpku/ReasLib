@@ -170,13 +170,13 @@ theorem partialSum_card_eq_cover_sum
       intro i hi
       dsimp [g]
       have hi_eq : (⟨↑i, i.isLt⟩ : Fin C.card) = i := Fin.ext rfl
-      simp [i.isLt, hi_eq]
+      simp [i.isLt]
     _ = ∑ j ∈ Finset.univ.map coverOrder, a j := by
       -- Reindex the full ordered sum by the finite image of `coverOrder`.
       symm
       rw [Finset.sum_map]
     _ = ∑ j ∈ C, a j := by
-      simpa [hmap]
+      simp [hmap]
 
 /-- The penalty contribution of the first `k` ordered cover positions is
 `μ_k - k λ`. -/
@@ -199,7 +199,7 @@ theorem prefixPenaltySum_eq
     have hi_lt : i < k := Finset.mem_range.mp hi
     have hi_card : i < C.card := lt_of_lt_of_le hi_lt hk
     dsimp [orderedCoeff]
-    simp [weight_succ, hi_lt, hi_card]
+    simp [weight_succ, hi_card]
   calc
     (∑ i : Fin C.card, if i.1 < k then a (coverOrder i) - lam else 0) =
         ∑ i ∈ Finset.range C.card, guarded i := by
@@ -209,7 +209,7 @@ theorem prefixPenaltySum_eq
         intro i hi
         dsimp [guarded]
         have hi_eq : (⟨↑i, i.isLt⟩ : Fin C.card) = i := Fin.ext rfl
-        simp [i.isLt, hi_eq]
+        simp [i.isLt]
       · simpa using (Fin.sum_univ_eq_sum_range guarded C.card)
     _ = ∑ i ∈ Finset.range k, guarded i := by
       -- Outside the prefix `range k` every guarded summand is zero.
@@ -319,7 +319,7 @@ theorem OrderedFlowCover.orderedSubsetSum_le_partialSum_card
         Finset.sum K (fun i ↦ a (coverOrder i)) =
           Finset.sum K' (fun i ↦ a (coverOrder i)) + a (coverOrder m) := by
       -- Split the subset sum into the erased remainder plus the maximal term.
-      simp [K', hm_mem, Finset.sum_erase_add]
+      simp [K', hm_mem]
     have hK'_bound :
         Finset.sum K' (fun i ↦ a (coverOrder i)) ≤ partialSum C a coverOrder K'.card := by
       exact ih K' hK'_ssub

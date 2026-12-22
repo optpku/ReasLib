@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.LinearAlgebra.Finset.IndicatorVector
 public import ReasLib.LinearAlgebra.Pi
 public import ReasLib.Optimization.Constraints.ValidInequality
 public import ReasLib.Optimization.IntegerProgramming.ZeroOneKnapsackPolytope
@@ -36,24 +37,6 @@ minimality and embeds indicators of feasible supports into the polytope.
 open scoped BigOperators Matrix
 
 variable {n : ℕ}
-
-/-- The coefficient vector of the cover inequality attached to `C`. -/
-def cover_indicator (C : Finset (Fin n)) : Fin n → ℝ :=
-  fun j ↦ if j ∈ C then 1 else 0
-
-/-- The coefficient vector `cover_indicator C` has value `1` on `C` and `0` off `C`. -/
-theorem cover_indicator_apply
-    (C : Finset (Fin n)) (j : Fin n) :
-    cover_indicator C j = if j ∈ C then 1 else 0 :=
-  rfl
-
-/-- Dotting `cover_indicator C` with `x` recovers the coordinate sum
-over `C`. -/
-theorem coverIndicator_dot_eq_sum
-    (C : Finset (Fin n)) (x : Fin n → ℝ) :
-    cover_indicator C ⬝ᵥ x = C.sum x := by
-  -- Expand the indicator dot product into the cover sum.
-  simp [dotProduct, cover_indicator]
 
 /-- Every cover has at least two indices when each singleton item is
 feasible. -/
@@ -110,10 +93,10 @@ theorem omitPoint_weightedSum_eq_eraseWeightSum
       rfl
     _ = omitPoint C j ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
       rw [dotProduct_comm]
-    _ = cover_indicator (C.erase j) ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
+    _ = Finset.indicatorVector (C.erase j) ⬝ᵥ (fun i ↦ (weights i : ℝ)) := by
       rfl
     _ = (((C.erase j).sum weights : ℕ) : ℝ) := by
-      simpa using coverIndicator_dot_eq_sum (C.erase j) (fun i ↦ (weights i : ℝ))
+      simpa using Finset.indicatorVector_dotProduct (C.erase j) (fun i ↦ (weights i : ℝ))
 
 /-- Summing the omit-one point over `C` gives the erased cardinality.
 -/
@@ -173,9 +156,9 @@ theorem omitPoint_dot_eq_sum_erase
   calc
     d ⬝ᵥ omitPoint C j = omitPoint C j ⬝ᵥ d := by
       rw [dotProduct_comm]
-    _ = cover_indicator (C.erase j) ⬝ᵥ d := by
+    _ = Finset.indicatorVector (C.erase j) ⬝ᵥ d := by
       rfl
-    _ = (C.erase j).sum d := coverIndicator_dot_eq_sum (C.erase j) d
+    _ = (C.erase j).sum d := Finset.indicatorVector_dotProduct (C.erase j) d
 
 /-- Affine halfspaces given by linear inequalities are convex. -/
 private theorem linearInequalitySublevel_convex
@@ -191,10 +174,10 @@ theorem binaryKnapsackGenerator_coverInequality
     {x : Fin n → ℝ}
     (hx : x ∈ zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
     (hD_cover : IsKnapsackCover weights capacity D) :
-    cover_indicator D ⬝ᵥ x ≤ cover_inequality_rhs D := by
+    Finset.indicatorVector D ⬝ᵥ x ≤ cover_inequality_rhs D := by
   rw [mem_zero_one_knapsack_set_iff] at hx
   rcases hx with ⟨hbin, hcapacity⟩
-  rw [coverIndicator_dot_eq_sum, cover_inequality_rhs_eq]
+  rw [Finset.indicatorVector_dotProduct, cover_inequality_rhs_eq]
   by_contra hviol
   have hx_one : ∀ j ∈ D, x j = 1 := by
     intro j hj
@@ -245,7 +228,7 @@ theorem coverInequality_validOnKnapsackPolytope
     (hD_cover : IsKnapsackCover weights capacity D) :
     is_valid_inequality
       (zero_one_knapsack_polytope (fun i ↦ (weights i : ℝ)) (capacity : ℝ))
-      (cover_indicator D)
+      (Finset.indicatorVector D)
       (cover_inequality_rhs D) := by
   apply is_valid_inequality_iff.mpr
   rw [zero_one_knapsack_polytope_eq_convexHull]
@@ -253,8 +236,8 @@ theorem coverInequality_validOnKnapsackPolytope
   -- It is enough to verify the inequality on binary generators of the convex hull.
   have hsubset :
       convexHull ℝ (zero_one_knapsack_set (fun i ↦ (weights i : ℝ)) (capacity : ℝ)) ⊆
-        {y : Fin n → ℝ | cover_indicator D ⬝ᵥ y ≤ cover_inequality_rhs D} := by
-    refine convexHull_min ?_ (linearInequalitySublevel_convex (cover_indicator D)
+        {y : Fin n → ℝ | Finset.indicatorVector D ⬝ᵥ y ≤ cover_inequality_rhs D} := by
+    refine convexHull_min ?_ (linearInequalitySublevel_convex (Finset.indicatorVector D)
       (cover_inequality_rhs D))
     intro y hy
     exact binaryKnapsackGenerator_coverInequality weights capacity D hy hD_cover
@@ -284,7 +267,7 @@ theorem ZeroOneKnapsack.coverIndicator_mem_polytope_of_sum_le
     (b : ℕ)
     (D : Finset (Fin n))
     (hDsum : D.sum a ≤ b) :
-    cover_indicator D ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) := by
+    Finset.indicatorVector D ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) := by
   rw [zero_one_knapsack_polytope_eq_convexHull]
   refine subset_convexHull ℝ _ ?_
   rw [mem_zero_one_knapsack_set_iff]
@@ -293,20 +276,20 @@ theorem ZeroOneKnapsack.coverIndicator_mem_polytope_of_sum_le
     intro i
     by_cases hi : i ∈ D
     · right
-      simp [cover_indicator, hi]
+      simp [Finset.indicatorVector, hi]
     · left
-      simp [cover_indicator, hi]
+      simp [Finset.indicatorVector, hi]
   · -- The weight of the indicator vector is exactly the support sum.
     calc
-      ∑ i, (a i : ℝ) * cover_indicator D i
-          = ∑ i, cover_indicator D i * (a i : ℝ) := by
+      ∑ i, (a i : ℝ) * Finset.indicatorVector D i
+          = ∑ i, Finset.indicatorVector D i * (a i : ℝ) := by
               refine Finset.sum_congr rfl ?_
               intro i hi
               rw [mul_comm]
-      _ = cover_indicator D ⬝ᵥ (fun i ↦ (a i : ℝ)) := by
+      _ = Finset.indicatorVector D ⬝ᵥ (fun i ↦ (a i : ℝ)) := by
             rfl
       _ = D.sum (fun i ↦ (a i : ℝ)) := by
-            simpa using coverIndicator_dot_eq_sum D (fun i ↦ (a i : ℝ))
+            simpa using Finset.indicatorVector_dotProduct D (fun i ↦ (a i : ℝ))
       _ = ((D.sum a : ℕ) : ℝ) := by
             rw [Nat.cast_sum]
       _ ≤ (b : ℝ) := by

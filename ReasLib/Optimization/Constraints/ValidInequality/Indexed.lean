@@ -71,7 +71,7 @@ lemma is_valid_inequality.of_nonneg_finsupp
             rfl
   -- Rewrite the weighted sum using the prescribed coefficient identities.
   calc
-    dotProduct a₀ x = dotProduct (l.sum (fun i c => c • a i)) x := by simpa [hsum]
+    dotProduct a₀ x = dotProduct (l.sum (fun i c => c • a i)) x := by simp [hsum]
     _ = Finset.sum l.support (fun i => l i * dotProduct (a i) x) := by rw [hdot]
     _ ≤ Finset.sum l.support (fun i => l i * α i) := hweighted
     _ = l.sum (fun i c => c * α i) := rfl
@@ -95,7 +95,7 @@ private lemma is_valid_inequality.finrank_system_of_nonemptyInterior
   have hspan_top : affineSpan ℝ C = ⊤ :=
     (Convex.interior_nonempty_iff_affineSpan_eq_top (s := C) hconv).1 (by simpa [C] using hinterior)
   have hspan_nonempty : (affineSpan ℝ C : Set (Fin n → ℝ)).Nonempty := by
-    simpa [hspan_top] using (Set.univ_nonempty : (Set.univ : Set (Fin n → ℝ)).Nonempty)
+    simp [hspan_top]
   have hdir_top : (affineSpan ℝ C).direction = ⊤ :=
     (AffineSubspace.direction_eq_top_iff_of_nonempty (s := affineSpan ℝ C) hspan_nonempty).2
       hspan_top
@@ -264,7 +264,7 @@ lemma is_valid_inequality.exists_nonneg_finsupp_of_mem_coneK
             intro k hk
             have hk_eq : p k = (a (idx k), α (idx k)) := by
               simpa using (hidx k).symm
-            simpa [hk_eq]
+            simp [hk_eq]
   have hscalar :
       ∑ k : Fin m, lam k * α (idx k) ≤ α₀ := by
     calc

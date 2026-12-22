@@ -44,13 +44,13 @@ private theorem fiberIsoClass_eq_of_hom
       (h : p.IsHomLift f g) : p.IsCartesian f g := by
     cases h
     exact Functor.IsFibered.InGroupoids.all_isCartesian g
-  letI : p.IsHomLift (𝟙 U) φ.val := φ.property
-  letI : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
-  letI : p.IsHomLift (𝟙 U) (𝟙 y.val) := IsHomLift.id y.property
-  letI : p.IsCartesian (𝟙 U) φ.val := cartesianAt _ _ φ.property
+  let : p.IsHomLift (𝟙 U) φ.val := φ.property
+  let : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
+  let : p.IsHomLift (𝟙 U) (𝟙 y.val) := IsHomLift.id y.property
+  let : p.IsCartesian (𝟙 U) φ.val := cartesianAt _ _ φ.property
   obtain ⟨ψ, ⟨hψ, hψφ⟩, _⟩ :=
     Functor.IsCartesian.universal_property (p := p) (f := 𝟙 U) (φ := φ.val) (𝟙 y.val)
-  letI := hψ
+  let := hψ
   have hφψ : φ.val ≫ ψ = 𝟙 x.val := by
     apply Functor.IsCartesian.ext p (𝟙 U) φ.val
     simp only [Category.assoc, hψφ, Category.comp_id, Category.id_comp]

@@ -209,11 +209,7 @@ theorem groundTower
     IsScalarTower k K (pointTensor k K f y) :=
   IsScalarTower.of_algebraMap_eq' rfl
 
-/-- Typeclass bridge for the canonical point-tensor scalar tower. -/
-instance instGroundTower
-    (y : FieldExtension.baseChange k K f) :
-    IsScalarTower k K (pointTensor k K f y) :=
-  groundTower f y
+attribute [instance] AlgebraicGeometry.FieldExtension.Stalk.Point.groundTower
 
 end Point
 

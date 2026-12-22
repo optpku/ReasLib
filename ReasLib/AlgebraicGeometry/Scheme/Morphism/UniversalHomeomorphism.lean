@@ -87,16 +87,11 @@ instance universalHomeomorphism_isStableUnderComposition :
 /-- The composite of universal homeomorphisms is a universal homeomorphism. -/
 theorem UniversalHomeomorphism.comp
     {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (hf : UniversalHomeomorphism f) (hg : UniversalHomeomorphism g) :
+    [hf : UniversalHomeomorphism f] [hg : UniversalHomeomorphism g] :
     UniversalHomeomorphism (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
-/-- Typeclass form of composition stability for universal homeomorphisms. -/
-instance universalHomeomorphism_comp
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [UniversalHomeomorphism f] [UniversalHomeomorphism g] :
-    UniversalHomeomorphism (f ≫ g) :=
-  UniversalHomeomorphism.comp inferInstance inferInstance
+attribute [instance] UniversalHomeomorphism.comp
 
 /-- Universal homeomorphisms are stable under arbitrary base change. -/
 instance universalHomeomorphism_isStableUnderBaseChange :

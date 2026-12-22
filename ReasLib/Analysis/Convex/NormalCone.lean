@@ -170,7 +170,7 @@ def normalConeAtOriginDual (C : Set (Module.Dual ℝ E)) : Set E :=
 lemma polarCone_eq_normalConeAtOrigin (K : Set E) :
     (↑(polar_cone (E := E) K) : Set (Module.Dual ℝ E)) = normalConeAtOrigin (E := E) K := by
   ext φ
-  simp [normalConeAtOrigin, mem_polarCone_iff]
+  simp [normalConeAtOrigin]
 
 
 /-- The normal cone at the origin in the primal agrees with the dual cone defined via evaluation. -/

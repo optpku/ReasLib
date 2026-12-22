@@ -9,12 +9,16 @@ module
 
 public import ReasLib.Algebra.Category.Ring.Sheaf.Internal
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Pullback
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.LiftedStructureSheaf
 public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
 

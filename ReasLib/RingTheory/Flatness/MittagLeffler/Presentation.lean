@@ -62,8 +62,8 @@ private theorem exists_later_stage_rTensor_eq_zero
     ∃ (j : I) (hij : i ≤ j),
       (((P.diag.map (homOfLE hij)).hom.rTensor Q) z = 0) := by
   let addQ : AddCommMonoid Q := inferInstance
-  letI : AddCommGroup Q := Module.addCommMonoidToAddCommGroup R
-  letI : AddCommMonoid Q := addQ
+  let : AddCommGroup Q := Module.addCommMonoidToAddCommGroup R
+  let : AddCommMonoid Q := addQ
   obtain ⟨j, e, he⟩ :=
     LinearMap.exists_later_stage_rTensor_eq_zero.{u, v}
       (R := R) (J := I) (L := Q) (Q := M) (P := P) (j := i) (a := z) hz

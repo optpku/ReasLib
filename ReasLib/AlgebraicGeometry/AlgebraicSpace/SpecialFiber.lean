@@ -36,6 +36,6 @@ abbrev specQuotientι (I : Ideal A) :
     ofOver (Over.mk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) ⟶
       ofOver (Over.mk (𝟙 (Spec (CommRingCat.of A)))) :=
   let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  SchemeRealization.ofOverMap (Over.homMk q (Category.comp_id q))
+  AlgebraicSpace.ofOverMap (Over.homMk q (Category.comp_id q))
 
 end AlgebraicGeometry.AlgebraicSpace

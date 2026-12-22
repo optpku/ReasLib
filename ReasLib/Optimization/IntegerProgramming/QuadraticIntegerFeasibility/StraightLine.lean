@@ -82,8 +82,8 @@ private lemma eval_baseConstraint_const (slot : ℕ) (value : ℤ) (assignment :
       assignment.getD slot 0 - value := by
   -- Expand the single linear monomial and normalize the resulting arithmetic expression.
   rw [baseConstraint, evalConstraint_eq]
-  simpa [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
-    add_assoc, add_left_comm, add_comm]
+  simp [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
+    add_left_comm, add_comm]
 
 /-- The base constraint of a copy gate evaluates to the target slot minus
 the source slot. -/
@@ -92,8 +92,8 @@ private lemma eval_baseConstraint_copy (slot source : ℕ) (assignment : List �
       assignment.getD slot 0 - assignment.getD source 0 := by
   -- Expand the two linear monomials and regroup them as a single difference.
   rw [baseConstraint, evalConstraint_eq]
-  simpa [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
-    add_assoc, add_left_comm, add_comm]
+  simp [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
+    add_comm]
 
 /-- The base constraint of an addition gate evaluates to the target slot
 minus the sum of the two input slots. -/
@@ -102,8 +102,8 @@ private lemma eval_baseConstraint_add (slot lhs rhs : ℕ) (assignment : List �
       assignment.getD slot 0 - assignment.getD lhs 0 - assignment.getD rhs 0 := by
   -- Expand the three linear monomials and group them as the intended additivity equation.
   rw [baseConstraint, evalConstraint_eq]
-  simpa [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
-    add_assoc, add_left_comm, add_comm]
+  simp [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms, sub_eq_add_neg,
+    add_assoc, add_comm]
 
 /-- The base constraint of a multiplication gate evaluates to the target
 slot minus the product of the two input slots. -/
@@ -112,8 +112,8 @@ private lemma eval_baseConstraint_mul (slot lhs rhs : ℕ) (assignment : List �
       assignment.getD slot 0 - assignment.getD lhs 0 * assignment.getD rhs 0 := by
   -- The only quadratic monomial in this gate already records the required product relation.
   rw [baseConstraint, evalConstraint_eq]
-  simpa [Constraint.ofData, LinearTerm.ofData, QuadraticTerm.ofData, evalLinearTerms,
-    evalQuadraticTerms, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  simp [Constraint.ofData, LinearTerm.ofData, QuadraticTerm.ofData, evalLinearTerms,
+    evalQuadraticTerms, sub_eq_add_neg, add_comm]
 
 /-- The base constraint of a nonnegativity gate evaluates to the negative
 of the guarded slot. -/
@@ -122,7 +122,7 @@ private lemma eval_baseConstraint_nonneg (slot : ℕ) (assignment : List ℤ) :
       -assignment.getD slot 0 := by
   -- The compiled inequality is exactly `-x_slot ≤ 0`.
   rw [baseConstraint, evalConstraint_eq]
-  simpa [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms]
+  simp [Constraint.ofData, LinearTerm.ofData, evalLinearTerms, evalQuadraticTerms]
 
 /-- Satisfying the compiled inequalities of one straight-line gate is
 equivalent to satisfying its intended arithmetic meaning. -/
@@ -195,8 +195,7 @@ lemma compile_correct (gate : StraightLineGate) (assignment : List ℤ) :
           hCompiled _ (by simp [compile])
         rw [eval_baseConstraint_nonneg] at hNonpos
         exact neg_nonpos.mp hNonpos
-      · intro hGate
-        intro constraint hMem
+      · intro hGate constraint hMem
         simp only [compile, List.mem_singleton] at hMem
         subst hMem
         rw [eval_baseConstraint_nonneg]
@@ -369,7 +368,7 @@ private lemma compileBlock_linearTerms_inRange {variableCount : ℕ} {gates : Li
   induction gates with
   | nil =>
       intro hRange
-      simpa [compileBlock] using hConstraint
+      simp [compileBlock] at hConstraint
   | cons gate gates ih =>
       intro hRange
       -- Split the compiled constraint membership into the head gate and the tail block.
@@ -388,7 +387,7 @@ private lemma compileBlock_quadraticTerms_inRange {variableCount : ℕ}
   induction gates with
   | nil =>
       intro hRange
-      simpa [compileBlock] using hConstraint
+      simp [compileBlock] at hConstraint
   | cons gate gates ih =>
       intro hRange
       -- The quadratic range check also decomposes into the head gate or the recursive tail block.

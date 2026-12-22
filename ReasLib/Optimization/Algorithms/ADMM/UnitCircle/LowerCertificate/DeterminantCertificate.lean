@@ -32,7 +32,7 @@ open ADMM.RefinedEndpoint.Data
 at the real coordinate equals the real part of the start shifted determinant
 Laurent polynomial. -/
 theorem startCertificate_eval {z : ℂ} (hz : ‖z‖ = 1) :
-    Polynomial.Rat.evaluate Data.StartDeterminant z.re = (evaluateLaurent startLaurent z).re := by
+    Polynomial.Rat.evaluate Data.StartDeterminant z.re = (evaluateLaurent Determinant.startDeterminantLaurent z).re := by
   rw [← startLaurent_eval_of_coefficients startPowerCoefficients_eq]
   exact (evaluateLaurent_re _ hz).symm
 
@@ -40,7 +40,7 @@ theorem startCertificate_eval {z : ℂ} (hz : ‖z‖ = 1) :
 at the real coordinate equals the real part of the lower shifted determinant
 Laurent polynomial. -/
 theorem lowerCertificate_eval {z : ℂ} (hz : ‖z‖ = 1) :
-    Polynomial.Rat.evaluate Data.LowerDeterminant z.re = (evaluateLaurent lowerLaurent z).re := by
+    Polynomial.Rat.evaluate Data.LowerDeterminant z.re = (evaluateLaurent Determinant.lowerDeterminantLaurent z).re := by
   rw [← lowerLaurent_eval_of_coefficients lowerPowerCoefficients_eq]
   exact (evaluateLaurent_re _ hz).symm
 

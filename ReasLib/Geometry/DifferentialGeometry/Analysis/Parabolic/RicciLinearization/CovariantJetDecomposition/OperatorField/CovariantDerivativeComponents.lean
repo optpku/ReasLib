@@ -81,7 +81,7 @@ theorem iteratedCovGrad2_chartComponent_decomposition (g₀ : SmoothRiemannianMe
     ![] Jdx hy
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_add_local
+protected lemma Internal.euclidPartial_add
     (l : Fin (Module.finrank ℝ E))
     {f h : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
@@ -344,7 +344,7 @@ private lemma valueCoeff02_center_eq
           + (chartChristoffelEuclid (I := I) g₀ x (Jdx 1) m (Jdx' 1) y *
             (- (if Jdx 0 = Jdx' 0 then (1 : ℝ) else 0)))) from by
     funext y; ring]
-  rw [euclidPartial_add_local a
+  rw [Internal.euclidPartial_add a
     (hd0.mul_const _) (hd1.mul_const _)]
   rw [euclidPartial_def, euclidPartial_def, fderiv_mul_const hd0 _, fderiv_mul_const hd1 _,
     smul_apply, smul_apply, smul_eq_mul, smul_eq_mul,

@@ -16,9 +16,8 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 
-
-private theorem continuousAt_of_eq_subtype_val {X α : Type*} [TopologicalSpace X]
-    [TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X) (hcont : Continuous sol)
+protected theorem Internal.continuousAt_of_eq_subtype_val {X α : Type*} [tX : TopologicalSpace X]
+    [tα : TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X) (hcont : Continuous sol)
     {y : α} (hy : y ∈ s) {F : α → X} (hFy : F y = sol ⟨y, hy⟩)
     (hFs : ∀ (x : α) (hx : x ∈ s), F x = sol ⟨x, hx⟩) : ContinuousAt F y := by
   rw [ContinuousAt, Filter.tendsto_def]
@@ -37,8 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-
 
 variable [SigmaCompactSpace M] [t2M : T2Space M] [compactM : CompactSpace M] [nonemptyM : Nonempty M]
   [hBoundary : I.Boundaryless]
@@ -158,7 +155,7 @@ theorem compact_family_solution_continuous
       if h : x ∈ U then sols ⟨x, h⟩ else sols ⟨φ p₀, hmem0⟩
     let T' : P → CurveMap M := fun p => if h : φ p ∈ U then T (φ p) else solutions p
     have hTat : ContinuousAt T (φ p₀) :=
-      continuousAt_of_eq_subtype_val hUopen sols hcont hmem0 (F := T)
+      Internal.continuousAt_of_eq_subtype_val hUopen sols hcont hmem0 (F := T)
         (by simp only [T, dite_eq_left hmem0]) (fun x hx => by simp only [T, dite_eq_left hx])
     have hT'at : ContinuousAt T' p₀ := by
       have hbase : ContinuousAt (fun p : P => T (φ p)) p₀ := hTat.comp hφcont.continuousAt

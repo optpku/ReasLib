@@ -707,7 +707,7 @@ theorem matrixBernstein_lieb_recursion_pi_with_shift {n N : ℕ}
       have hν_int : Integrable g ν :=
         (hmp.integrable_comp hg_meas).1 hcomp_int
       -- Local instance justification (proof-local temporary data): Fubini requires the tail product to be SFinite, using its probability witness from the restricted marginals.
-      haveI : IsProbabilityMeasure (Measure.pi μtail) := htailProductProb
+      have : IsProbabilityMeasure (Measure.pi μtail) := htailProductProb
       have hsection_int :
           ∀ᵐ A ∂μs 0, Integrable (fun q : Fin N → Mat => g (A, q)) (Measure.pi μtail) :=
         hν_int.prod_right_ae

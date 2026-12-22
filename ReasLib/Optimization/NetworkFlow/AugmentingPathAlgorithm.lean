@@ -187,7 +187,7 @@ private lemma activeResidualArc_scaledCapacity
             _ = (D : ℝ) * residual_arc_capacity c x ⟨e, .forward⟩ := by
                   simp [residual_arc_capacity]
                   ring
-        simpa [hscaled_eq]
+        simp [hscaled_eq]
   | backward =>
       rcases hxScaled e with ⟨zx, hzx⟩
       refine ⟨zx, ?_, ?_⟩
@@ -292,7 +292,7 @@ theorem IsAugmentingPathsAlgorithm.terminates_of_commonPositiveCapacityDenominat
     ∃ k, AugmentingPathsAlgorithm.StopsAt tail head s t c flows k := by
   classical
   by_contra hstop
-  let B : ℝ := Finset.sum (outgoingArcs tail s) c
+  let B : ℝ := Finset.sum (arcsAt tail s) c
   let N : ℕ := ⌊(D : ℝ) * B⌋₊ + 1
   have hDpos : 0 < (D : ℝ) := by
     exact_mod_cast hD.1
@@ -319,7 +319,7 @@ theorem IsAugmentingPathsAlgorithm.terminates_of_commonPositiveCapacityDenominat
     intro n
     induction n with
     | zero =>
-        simp [halg.start_eq_zero, stFlowValue, incoming_def, outgoing_def]
+        simp [halg.start_eq_zero, stFlowValue, flowAt_def]
     | succ n ih =>
         rcases halg.step n (hnever n) with ⟨ε, hε, hnext⟩
         have hεlb :

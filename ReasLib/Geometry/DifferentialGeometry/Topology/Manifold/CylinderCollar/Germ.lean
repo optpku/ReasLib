@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def puncturedDiffeomorph (F : E3 ≃ₘ[ℝ] E3) (hF : F 0 = 0) :
     puncturedSpace E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ puncturedSpace E3 where

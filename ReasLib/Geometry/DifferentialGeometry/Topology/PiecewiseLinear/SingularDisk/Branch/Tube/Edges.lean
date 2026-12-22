@@ -207,7 +207,7 @@ theorem mem_tubeEdge_iff {k : Fin 4} {h : ℝ} {p : (ℝ × ℝ) × ℝ} :
 theorem leaf_combination_mem_spliceSquareBoundary (k : Fin 4) {a b : ℝ}
     (ha : a ∈ Icc (0 : ℝ) 1) (hb : b ∈ Icc (0 : ℝ) 1) (hab : a = 1 ∨ b = 1) :
     a • fourSpokeModelLeaf k + b • fourSpokeModelLeaf (k + 1) ∈ spliceSquareBoundary := by
-  rw [fourSpokeModelLeaf_add_one, mem_spliceSquareBoundary, mem_spliceSquare]
+  rw [fourSpokeModelLeaf_add_one, mem_spliceSquareBoundary, Set.mem_symmetricUnitSquare]
   obtain ⟨ha0, ha1⟩ := ha
   obtain ⟨hb0, hb1⟩ := hb
   rcases fourSpokeIndexCases k with rfl | rfl | rfl | rfl <;>
@@ -267,7 +267,7 @@ theorem tubeEdge_inter_tubeCellArc (k : Fin 4) {h : ℝ} (hh : h = 0 ∨ h = 1) 
 theorem mem_tubeEdge_of_mem_spliceSquareBoundary {k : Fin 4} {q : ℝ × ℝ} (h : ℝ)
     (hq : q ∈ spliceSquareBoundary) (h1 : 0 ≤ tubeLeafCoord k q)
     (h2 : 0 ≤ tubeLeafCoord (k + 1) q) : (q, h) ∈ tubeEdge k h := by
-  rw [mem_spliceSquareBoundary, mem_spliceSquare] at hq
+  rw [mem_spliceSquareBoundary, Set.mem_symmetricUnitSquare] at hq
   obtain ⟨⟨⟨hx0, hx1⟩, hy0, hy1⟩, hb⟩ := hq
   refine mem_tubeEdge_iff.mpr ⟨tubeLeafCoord k q, tubeLeafCoord (k + 1) q, ?_, ?_, ?_,
     Prod.ext (eq_tubeLeafCoord_smul_add k q) rfl⟩

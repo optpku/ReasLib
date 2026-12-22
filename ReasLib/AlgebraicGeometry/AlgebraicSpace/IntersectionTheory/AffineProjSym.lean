@@ -37,8 +37,8 @@ def baseToZero : R →+* grading R M 0 where
 
 variable {Y : Scheme.{u}} [IsAffine Y] (E : Y.Modules) [E.IsQuasicoherent]
 
-/-- The ring and module are the genuine affine global sections of E. -/
-abbrev baseRing : CommRingCat.{u} := Y.presheaf.obj (op ⊤)
-abbrev sections : ModuleCat (baseRing (Y := Y)) := Y.toRingedSpace.moduleGlobalSectionsFunctor.obj E
+/-- Global sections of a quasicoherent module over the affine base. -/
+abbrev sections : ModuleCat (Scheme.Γ.obj (op Y)) :=
+  Y.toRingedSpace.moduleGlobalSectionsFunctor.obj E
 
 end AlgebraicGeometry.AlgebraicSpace.IntersectionTheory.AffineProjSym

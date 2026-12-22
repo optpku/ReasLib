@@ -123,7 +123,7 @@ private theorem rationalSpan_lattice_inf (C : IntegralLatticePair V) (W : Submod
 
 private theorem mem_sublattice_of_mem_rationalSpan (C : IntegralLatticePair V) {x : V}
     (hx : x ∈ C.lattice) (hxspan : x ∈ rationalSpan C.sublattice) : x ∈ C.sublattice := by
-  letI := C.quotientTorsionFree
+  let := C.quotientTorsionFree
   obtain ⟨n, hn, hnx⟩ := exists_int_smul_mem_rationalSpan C.sublattice hxspan
   let A := C.sublattice.comap C.lattice.subtype
   let y : C.lattice := ⟨x, hx⟩
@@ -167,10 +167,10 @@ are complementary. -/
 theorem isCompl_rationalSpan_orthogonal (C : IntegralLatticePair V) :
     IsCompl (rationalSpan C.sublattice)
       (C.form.orthogonal (rationalSpan C.sublattice)) := by
-  letI := C.latticeFinite
+  let := C.latticeFinite
   have hfg : (Submodule.span ℚ (C.lattice : Set V)).FG :=
     (Submodule.FG.of_finite (N := C.lattice)).span
-  haveI : FiniteDimensional ℚ V := ⟨C.spans ▸ hfg⟩
+  have : FiniteDimensional ℚ V := ⟨C.spans ▸ hfg⟩
   apply (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint C.symmetric.isRefl).mpr
   apply Submodule.disjoint_def.mpr
   intro x hx ho

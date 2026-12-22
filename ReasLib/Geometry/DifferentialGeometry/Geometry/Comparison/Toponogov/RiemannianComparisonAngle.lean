@@ -2,6 +2,10 @@
 Copyright 2026 The DifferentialGeometry contributors
 Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
 Source: https://github.com/qinz1yang/differential-geometry
+
+Portions from RiemannianDistance.lean and HingeComparison.lean
+Copyright (c) 2026 Bennett Chow. All rights reserved.
+Authors: Bennett Chow, OpenAI
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.MetricComparisonAngle
@@ -26,6 +30,22 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 def riemannianDistance (g : SmoothRiemannianMetric I M) (x y : M) : ℝ :=
   (riemannianEDistOf (I := I) g x y).toReal
+
+theorem riemannianDistance_comm (g : SmoothRiemannianMetric I M)
+    (x y : M) :
+    riemannianDistance (I := I) g x y =
+      riemannianDistance (I := I) g y x := by
+  unfold riemannianDistance
+  exact congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g x y)
+
+protected theorem Internal.riemannianEDistOf_ne_top_of_distance_pos
+    (g : SmoothRiemannianMetric I M) {x y : M}
+    (h : 0 < riemannianDistance (I := I) g x y) :
+    riemannianEDistOf (I := I) g x y ≠ ⊤ := by
+  intro htop
+  unfold riemannianDistance at h
+  rw [htop] at h
+  norm_num at h
 
 def riemannianComparisonAngle (g : SmoothRiemannianMetric I M)
     (x o y : M) : ℝ :=
@@ -53,6 +73,6 @@ theorem riemannianComparisonAngle_scale_sq
   rw [riemannianDistance_scale_sq (I := I) g hscale o x,
     riemannianDistance_scale_sq (I := I) g hscale o y,
     riemannianDistance_scale_sq (I := I) g hscale x y]
-  exact comparisonAngle_scale hscale
+  exact Geometry.Comparison.Toponogov.comparisonAngle_scale _ _ _ hscale
 
 end DifferentialGeometry.Toponogov

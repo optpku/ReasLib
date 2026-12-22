@@ -76,7 +76,7 @@ def PrimeToCharFiniteness (X : SchemeOverField k)
     (fun {Y} inclusion G ↦
       ((smallEtalePullback inclusion).sheafPullback AddCommGrpCat.{u}
         X.left.smallEtaleTopology Y.smallEtaleTopology).obj G)
-    (fun {Y} G ↦ IsFiniteLocallyConstantAddCommGrp G) F →
+    (fun {_} G ↦ IsFiniteLocallyConstantAddCommGrp G) F →
       IsLocallyPrimeToCharTorsion k F →
         ∀ degree : ℕ, Finite (F.H' degree (globalEtale X.left))
 
@@ -90,10 +90,9 @@ def ProperFiniteness (X : SchemeOverField k)
       (fun {Y} inclusion G ↦
         ((smallEtalePullback inclusion).sheafPullback AddCommGrpCat.{u}
           X.left.smallEtaleTopology Y.smallEtaleTopology).obj G)
-      (fun {Y} G ↦ IsFiniteLocallyConstantAddCommGrp G) F →
+      (fun {_} G ↦ IsFiniteLocallyConstantAddCommGrp G) F →
         ∀ degree : ℕ, Finite (F.H' degree (globalEtale X.left))
 
 end AlgebraicGeometry.Scheme.Etale.CurveCohomology
 
 open AlgebraicGeometry.Scheme.Etale.CurveCohomology
-

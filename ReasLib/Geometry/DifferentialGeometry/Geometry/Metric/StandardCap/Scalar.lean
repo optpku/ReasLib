@@ -16,7 +16,7 @@ open scoped Manifold InnerProductSpace
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem metricScalarAt_tip (p : Metric.sphere (0 : E4) 1) {x : E3}
     (hxr : ‖x‖ < roundNormalRadius p) (hxa : ‖x‖ < transitionStart) :

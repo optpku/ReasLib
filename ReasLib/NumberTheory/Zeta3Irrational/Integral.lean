@@ -39,7 +39,7 @@ lemma log_rpow_integral_aux (n : ℝ) (a : ℝ) (ha : 0 < a ∧ a ≤ 1) :
     ∫ (x : ℝ) in Set.Ioc a 1, |-x.log * x ^ n| = ∫ (x : ℝ) in Set.Ioc a 1, -x.log * x ^ n := by
   apply MeasureTheory.setIntegral_congr_fun (by measurability)
   intro x hx
-  simp only [gt_iff_lt, Set.mem_Ioc, neg_mul, abs_neg, abs_eq_neg_self] at *
+  simp only [Set.mem_Ioc, neg_mul, abs_neg, abs_eq_neg_self] at *
   rw [mul_nonpos_iff]
   right
   constructor
@@ -150,7 +150,7 @@ lemma log_rpow_integrable (n : ℝ) (hn : n > -1) : IntervalIntegrable (fun x �
     · rw [log_rpow_integral' n hn]
       · set k := _
         change _ - k ≤ _
-        simp only [Real.log_inv, tsub_le_iff_right, le_add_iff_nonneg_right,
+        simp only [tsub_le_iff_right, le_add_iff_nonneg_right,
           sub_nonneg, k]
         rw [div_le_div_iff₀ (by linarith) (by nlinarith), mul_assoc, mul_le_mul_iff_of_pos_left]
         · trans 0
@@ -338,7 +338,7 @@ lemma integral1 {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
   field_simp
   simp only [one_div]
   rw [intervalIntegral.integral_comp_sub_left (f := fun x : ℝ ↦ x⁻¹) 1]
-  simpa only [sub_sub_cancel, sub_zero, eq3, one_div, Real.log_inv]
+  simp only [sub_sub_cancel, sub_zero, eq3, one_div, Real.log_inv]
 
 lemma sub_mul_mul_ne_zero (y : ℝ) (x : ℝ × ℝ)
     (hy : y ∈ Set.Icc 0 1) (h1 : 0 < 1 - (1 - x.1 * x.2)) : 1 - (1 - x.1 * x.2) * y ≠ 0 := by
@@ -347,7 +347,7 @@ lemma sub_mul_mul_ne_zero (y : ℝ) (x : ℝ × ℝ)
   by_cases hy' : y = 0
   · rw [hy']
     simp
-  · simp only [Set.mem_prod, Set.mem_Ioo, sub_pos, Set.mem_Icc, gt_iff_lt, sub_pos] at *
+  · simp only [sub_pos, Set.mem_Icc, sub_pos] at *
     suffices (1 - x.1 * x.2) * y < y by linarith
     rwa [mul_lt_iff_lt_one_left]
     rcases hy with ⟨hy1, _⟩
@@ -391,8 +391,7 @@ lemma integrableOn_aux (x : ℝ × ℝ)
     simp at hy
     apply div_nonneg (by norm_num)
     simp only [sub_nonneg]
-    apply mul_le_one₀ _ (by linarith) (by linarith)
-    linarith
+    apply (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
 
 lemma JENN_eq_triple_aux' (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
     ∫⁻ (w : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (1 / (1 - (1 - x.1 * x.2) * w)) =
@@ -422,8 +421,7 @@ lemma JENN_eq_triple_aux' (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 
       · simp only [h, true_and] at hs
         apply div_nonneg (by norm_num)
         simp only [sub_nonneg]
-        apply mul_le_one₀ _ (by linarith) (by linarith)
-        linarith
+        apply (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
       · tauto
 
 lemma JENN_eq_triple_aux (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
@@ -453,9 +451,9 @@ lemma JENN_eq_triple_aux (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0
     · simp only [Left.nonneg_neg_iff]
       apply Real.log_nonpos
       · apply mul_nonneg (by linarith) (by linarith)
-      · apply mul_le_one₀ (by linarith) (by linarith) (by linarith)
+      · apply (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
     · simp only [sub_nonneg]
-      apply mul_le_one₀ (by linarith) (by linarith) (by linarith)
+      apply (mul_le_of_le_one_left (by linarith) (by linarith)).trans (by linarith)
 
 lemma JENN_eq_triple (r s : ℕ) : J_ENN r s =
     ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
@@ -730,7 +728,7 @@ lemma J_ENN_rr (r : ℕ) : J_ENN r r = ENNReal.ofReal
     apply sub_eq_of_eq_add
     rw [← Summable.sum_add_tsum_nat_add' (k := r) (f := fun k => 1 / ((k : ℝ) + 1) ^ 3), mul_add, add_comm,
       ← tsum_mul_left]
-    · simp only [mul_one_div, ← two_mul, ← mul_assoc, ← mul_add]
+    · simp only [mul_one_div]
       congr 1
       · norm_cast
       · congr 1
@@ -750,7 +748,7 @@ lemma J_ENN_rr (r : ℕ) : J_ENN r r = ENNReal.ofReal
     simp only [add_assoc, Nat.cast_pow]
     rw [summable_nat_add_iff (k := r + 1) (f := fun k => 2 / (k ^ 3 : ℝ))]
     have h2 := Real.summable_one_div_nat_pow (p := 3)
-    simp only [Real.summable_nat_pow_inv, Nat.one_lt_ofNat] at h2
+    simp only [Nat.one_lt_ofNat] at h2
     apply Iff.symm at h2
     rw [true_iff, ← summable_mul_left_iff (a := 2) (by norm_num)] at h2
     simp only [mul_one_div] at h2
@@ -1128,10 +1126,10 @@ theorem J_rs {r s : ℕ} (h : r ≠ s) : J r s =
     · congr 1
       · rw [← Finset.sum_range_add_sum_Ico (n := s + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
-          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
+          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_add]
         rw [ ico_add_one_eq_icc]
       · rw [← Finset.sum_range_add_sum_Ico (n := r + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
-          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
+          OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_add]
         rw [ ico_add_one_eq_icc]
     · linarith

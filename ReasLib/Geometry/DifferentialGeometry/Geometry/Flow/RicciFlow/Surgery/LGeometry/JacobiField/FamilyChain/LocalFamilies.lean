@@ -18,14 +18,13 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds
-  LWindow.mem_range_of_mem_Icc from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private le_of_mem_stageDomain from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn
-  LWindowChain.exists_partition_of_cover LWindowChain.le_of_mem_stageDomain'
-  LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from
+open private exists_mem_Ioo_not_mem_range exists_stage_nhds from
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+open private
+  exists_stage_of_le
+  LWindowChain.exists_contMDiff_eqOn
+  LWindowChain.exists_partition_of_cover
+  mem_Ioo_of_mem_stageDomain from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
 universe u
@@ -80,10 +79,10 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
   obtain ⟨k₀, η, hη, -, hηk⟩ := exists_stage_nhds hc₁.1 hc₁0 hc₁h hne
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hk₀d : T - c₁ ^ 2 ∈ H.stageDomain k₀ := H.mem_stageDomain_of_mem_Ioo hkc
-  have hlo₀k₀ : lo₀ ≤ k₀ := le_of_mem_stageDomain W₀.lower hk₀d
+  have hlo₀k₀ : lo₀ ≤ k₀ := Internal.le_of_mem_stageDomain W₀.lower hk₀d
     (sub_le_sub_left (pow_le_pow_left₀ hc₁.1.le hc₁b.le 2) T)
   have hfk₀ : first ≤ k₀ := first_le_of_mem_stageDomain hc₁.1.le hc₁w.le hgeo₀.1 hk₀d
-  have hk₀l : k₀ ≤ last := le_of_mem_stageDomain hk₀d hT0 (by nlinarith)
+  have hk₀l : k₀ ≤ last := Internal.le_of_mem_stageDomain hk₀d hT0 (by nlinarith)
   let e := (W₀.localDiffeomorph ⟨last, W₀.le, le_rfl⟩).mfderivToContinuousLinearEquiv
     (by simp) x
   let L : ThreeSpace →L[ℝ] ThreeSpace :=
@@ -142,7 +141,7 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
     hc₁w.le hk₀d
   have hA₀ := (hasHistoryLInitialVector_historyLCurve ⟨Z, hVdom Z hZ⟩).truncate hc₁.1 hfk₀ hk₀d
   have heq := IsHistoryLGeodesicOn.eqOn_of_hasHistoryLInitialVector hc₁.1 hA hB hA₀ hB₀
-    ⟨j.val, hk₀j, j.property.2⟩ (mem_regularizedStage_Icc le_rfl hr ht)
+    ⟨j.val, hk₀j, j.property.2⟩ (Internal.mem_regularizedStage_Icc le_rfl hr ht)
   exact heq
 
 variable (hle) in
@@ -233,11 +232,11 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
     constructor <;> nlinarith
   have hhi'm := H.activeStage_mem ⟨_, hmem⟩
   have hW0 := W.nonneg
-  have h1 : lo ≤ lo' := LWindowChain.le_of_mem_stageDomain' W.lower hlo'm (by nlinarith)
+  have h1 : lo ≤ lo' := Internal.le_of_mem_stageDomain W.lower hlo'm (by nlinarith)
   have h2 : H.activeStage ⟨_, hmem⟩ ≤ hi :=
-    LWindowChain.le_of_mem_stageDomain' hhi'm W.upper (by nlinarith)
+    Internal.le_of_mem_stageDomain hhi'm W.upper (by nlinarith)
   have h3 : lo' ≤ H.activeStage ⟨_, hmem⟩ :=
-    LWindowChain.le_of_mem_stageDomain' hlo'm hhi'm (by nlinarith)
+    Internal.le_of_mem_stageDomain hlo'm hhi'm (by nlinarith)
   let W' := W.restrict h1 h2 h3 hWa.le hab' hWb.le hhi'm hlo'm
   set r := ε / 4 with hr
   have hr0 : 0 < r := by positivity
@@ -272,9 +271,9 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
       ⟨(regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans ht.1,
         ht.2.trans (regularizedStageEnd_le_of_le (by linarith) hWb.le j.val)⟩).symm
   · intro j hj
-    exact LWindowChain.le_of_mem_stageDomain' hlo'm hj (by nlinarith)
+    exact Internal.le_of_mem_stageDomain hlo'm hj (by nlinarith)
   · intro j hj
-    exact LWindowChain.le_of_mem_stageDomain' hj hhi'm (by nlinarith)
+    exact Internal.le_of_mem_stageDomain hj hhi'm (by nlinarith)
   · exact hrep Z hZ ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ s ⟨hs.1.1,
       (regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans_lt hs.2.1,
       hs.2.2.trans_le (regularizedStageEnd_le_of_le (by linarith) hWb.le j.val)⟩
@@ -310,8 +309,8 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
   have hb'0 : 0 < b' := by linarith
   have hb'c : b' < c₁ := by linarith
   obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf hb'0.le (by linarith) hv
-  have h1 : lo₀ ≤ lo' := LWindowChain.le_of_mem_stageDomain' W₀.lower hlo'm (by nlinarith)
-  have h3 : lo' ≤ last := LWindowChain.le_of_mem_stageDomain' hlo'm hT (by nlinarith)
+  have h1 : lo₀ ≤ lo' := Internal.le_of_mem_stageDomain W₀.lower hlo'm (by nlinarith)
+  have h3 : lo' ≤ last := Internal.le_of_mem_stageDomain hlo'm hT (by nlinarith)
   let W' := W₀.restrict h1 le_rfl h3 ha₀.le hb'0 (hb'c.trans hc₁b).le (by simpa using hT) hlo'm
   obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ := exists_bump_eq_one hK hb'0.le
     (fun s hs => hIccK ⟨hs.1, hs.2.trans (hb'c.trans hc₁b).le⟩)
@@ -323,8 +322,8 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     ⟨0 - δ / 2, b' + δ / 2, by linarith, by linarith, ?_⟩,
     Icc_subset_Icc (by change 0 ≤ x; linarith) (by change y ≤ b'; linarith),
     fun h => by change 0 < x; exact h, fun _ => by change y < b'; linarith, ?_,
-    fun j hj => LWindowChain.le_of_mem_stageDomain' hlo'm hj (by nlinarith),
-    fun j hj => LWindowChain.le_of_mem_stageDomain' hj hT (by nlinarith), hV, hZ₀V,
+    fun j hj => Internal.le_of_mem_stageDomain hlo'm hj (by nlinarith),
+    fun j hj => Internal.le_of_mem_stageDomain hj hT (by nlinarith), hV, hZ₀V,
     hK.inter isOpen_Ioo,
     fun s hs => ⟨hIccK ⟨hx0.trans hs.1, hs.2.trans (by linarith [hb'c, hc₁b])⟩,
       by linarith [hs.1], by linarith [hs.2]⟩,

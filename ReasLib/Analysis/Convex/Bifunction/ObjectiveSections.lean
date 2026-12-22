@@ -137,7 +137,7 @@ lemma concaveConjugate_neg_primalValue
               (fun x : Fin n → ℝ => F.1 u x)
     _ = iInf (fun p : (Fin m → ℝ) × (Fin n → ℝ) =>
           F.1 p.1 p.2 + (((p.1 ⬝ᵥ uStar : ℝ) : EReal))) := by
-          simpa [add_comm, iInf_prod']
+          simp [add_comm, iInf_prod']
     _ = adjointOfConvexBifunction F 0 uStar := by
           simp [adjointOfConvexBifunction, sInf_range, sub_eq_add_neg, add_comm]
 
@@ -195,7 +195,7 @@ lemma dualValueConjugate_eq_graphBiconjugate
       = iSup (fun xStar : Fin n → ℝ =>
           (((xStar ⬝ᵥ x : ℝ) : EReal)) + (concaveProgramAssociatedWith (adjointOfConvexBifunctionAsConcave F)) xStar) := by
             -- Expand the outer Fenchel conjugate and cancel the double negation in the integrand.
-            simp [fenchelConjugate_eq_iSup, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+            simp [fenchelConjugate_eq_iSup, sub_eq_add_neg, add_comm]
     _ = iSup (fun xStar : Fin n → ℝ =>
           iSup (fun uStar : Fin m → ℝ =>
             (((xStar ⬝ᵥ x : ℝ) : EReal)) + adjointOfConvexBifunction F xStar uStar)) := by

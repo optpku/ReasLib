@@ -13,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGe
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothInterval
 import Mathlib.Algebra.BigOperators.Fin
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothTail
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
@@ -2900,7 +2899,7 @@ private theorem exists_smooth_terminal_stage_piece
     exact intervalIntegral.integral_congr (fun r _ => hlag eta r)
   rw [hend] at hgeo
   obtain ⟨cTail, hcTail, U, hU, hsub, xi, hxi, hxiGeo, hxiEq, hxiVel⟩ :=
-    exists_lRegularizedGeodesic_smooth_tail_on_Ioo_of_contMDiffAt_one
+    exists_lRegularizedGeodesic_smooth_tail_Ioo_of_contMDiffAt_one
       S hS T hstartV hC1 hregv hgeo
   let m := (H.regularizedStageStart T 0 first + H.regularizedStageEnd T v first) / 2
   have hmV : m < v := by dsimp only [m]; rw [hend]; linarith

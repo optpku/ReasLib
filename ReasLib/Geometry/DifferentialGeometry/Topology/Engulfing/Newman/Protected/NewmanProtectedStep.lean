@@ -82,7 +82,7 @@ theorem exists_simplex_step_of_protected_model
     (localCoveredSet a C.space H.space B.space ∪ (C.space ∩ a ⁻¹' T.space))
   have hC_range : C.space ⊆ range (Subtype.val : K.space → E) := by
     intro x hx
-    exact ⟨⟨x, subcomplex_space_subset K C hCK hx⟩, rfl⟩
+    exact ⟨⟨x, PiecewiseLinear.space_mono_of_faces_subset hCK hx⟩, rfl⟩
   have hcoord' : ∀ x ∈ (Subtype.val ⁻¹' C.space : Set K.space),
       F x ∈ b.chart.source ∧ b.chart (F x) = (a ∘ Subtype.val) x := hcoords
   have hRset : R = localCoveredSet (a ∘ Subtype.val)
@@ -124,7 +124,7 @@ theorem exists_simplex_step_of_protected_model
   have hTimage : T.space ⊆ (a ∘ Subtype.val) '' (Subtype.val ⁻¹' C.space : Set K.space) := by
     intro t ht
     obtain ⟨x, hx, hxt⟩ := hσimage (hTσ ht)
-    exact ⟨⟨x, subcomplex_space_subset K C hCK hx⟩, hx, hxt⟩
+    exact ⟨⟨x, PiecewiseLinear.space_mono_of_faces_subset hCK hx⟩, hx, hxt⟩
   have hattach' : b.chart.symm ⁻¹' (X ∪ F '' R) ∩ convexHull ℝ (range v) ⊆
       s.lowerRoof v ∪ T.space := by
     rw [hRset]

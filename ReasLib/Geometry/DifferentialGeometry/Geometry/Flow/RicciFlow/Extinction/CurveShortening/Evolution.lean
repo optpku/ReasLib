@@ -54,7 +54,6 @@ def ricciTangent (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : 
 def q (c : CurveMap M) (G : SolutionFamily (I := I) (M := M)) (x t : ℝ) : ℝ :=
   c.curvatureSq G.metric x t + c.ricciTangent G x t
 
-
 def normalCurvatureDerivative (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M) :
     c.Field (I := I) := fun x t =>
   c.Ds g (c.curvatureVector g) x t + c.curvatureSq g x t • c.unitTangent g x t
@@ -98,7 +97,6 @@ private theorem tangent_geometry_unit_norm (g : ℝ → SmoothRiemannianMetric I
   field_simp [ne_of_gt hs]
 
 end TangentGeometry
-
 
 theorem tangent_curvature_geometry (g : ℝ → SmoothRiemannianMetric I M)
     (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
@@ -374,7 +372,6 @@ theorem rfs_csf_speed (B : RicciBackground (I := I) (M := M) D a b)
     rw [hTan, hTanFun, hleib, hinv, hDTX, hvel, hDs, smul_smul]
     module
 
-
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem fderivWithin_strip_inl {a b : ℝ} (Φ : ℝ × ℝ → ℝ) {p : ℝ × ℝ}
@@ -521,7 +518,6 @@ private theorem hasDerivWithinAt_deriv_strip {a b : ℝ} (F : ℝ × ℝ → ℝ
       ((hF (x, r) ⟨mem_univ x, hr⟩).differentiableWithinAt (by norm_num))
   rw [← hval]
   exact (hline.congr hon.symm (hon ht).symm).hasDerivWithinAt
-
 
 theorem scalar_arclength_commutator (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
@@ -1167,7 +1163,6 @@ theorem CurveMap.Dt_curvatureVector_inner
   dsimp only [CurveMap.q]
   ring
 
-
 theorem CurveMap.ds_ds_curvatureSq_sub_normSq_normalCurvatureDerivative
     (g : ℝ → SmoothRiemannianMetric I M)
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g) {J : Set ℝ} (hJ : J ⊆ D.regular)
@@ -1187,7 +1182,6 @@ theorem CurveMap.ds_ds_curvatureSq_sub_normSq_normalCurvatureDerivative
         (c.Ds g (c.curvatureVector g) x t) := rfl
   rw [hnn]
   ring
-
 
 theorem rfs_csf_curvature (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
@@ -1312,7 +1306,6 @@ theorem nablaRicci_unit_right_le (B : RicciBackground (I := I) (M := M) D a b)
       (totalNabla0SFun 2 (B.family.connection t) (B.family.ricci t) p)) ≤ B.B₂ :=
     Real.sqrt_le_iff.mpr ⟨B.B₂_nonneg, B.nablaRicci_bound t ht p⟩
   exact h1.trans (mul_le_mul_of_nonneg_right hnorm (Real.sqrt_nonneg _))
-
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem expDecay_antitone
@@ -1545,7 +1538,7 @@ theorem speed_exponential_bounds (B : RicciBackground (I := I) (M := M) D a b)
     rw [mul_assoc, hkey, mul_one] at hmul
     exact hmul
 
-theorem curvature_evolution_le_of_rfs_csf_curvature
+theorem curvature_evolution_le
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -1623,17 +1616,6 @@ theorem curvature_evolution_le_of_rfs_csf_curvature
     nlinarith [hb1, hb2, hb3, hb4, hb5, hk2, hk, B.B₀_nonneg, B.B₁_nonneg, B.B₂_nonneg]
   rw [hmain]
   linarith [hbound]
-
-theorem curvature_evolution_le (B : RicciBackground (I := I) (M := M) D a b)
-    (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
-    (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
-    (x t : ℝ) (ht : t ∈ Icc s u) :
-    derivWithin (c.curvatureSq B.family.metric x) (Icc s u) t ≤
-      c.ds B.family.metric (c.ds B.family.metric (c.curvatureSq B.family.metric)) x t -
-      2 * c.normSq B.family.metric (c.normalCurvatureDerivative B.family.metric) x t +
-      2 * c.curvatureSq B.family.metric x t ^ 2 +
-      2 * B.C * (c.curvatureSq B.family.metric x t + c.curvature B.family.metric x t) :=
-  curvature_evolution_le_of_rfs_csf_curvature B hsu hwindow c hc x t ht
 
 theorem curvature_evolution_le_of_curvatureSq_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1891,7 +1873,6 @@ theorem CurveMap.ds_ds_regularizedCurvature (g : ℝ → SmoothRiemannianMetric 
   field_simp
   ring
 
-
 omit [CompleteSpace E] in
 theorem CurveMap.derivWithin_curvatureSq_le_regularized
     (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
@@ -1956,7 +1937,6 @@ theorem CurveMap.derivWithin_curvatureSq_le_regularized
       (C * c.regularizedCurvature g ε x t ^ 2) := mul_nonneg hE hCr2
   field_simp
   nlinarith [hcs, hp1, hp2, hp3, hp4, hknn, hksq]
-
 
 theorem rfs_csf_regularized_curvature (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)

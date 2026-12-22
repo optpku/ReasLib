@@ -73,9 +73,7 @@ private lemma shiftInvariantEvent_pathKernel_isHarmonic
     intro x
     have hnonneg : 0 ≤ f x := MeasureTheory.measureReal_nonneg
     have hle : f x ≤ 1 := by
-      simpa [f] using
-        (MeasureTheory.measureReal_le_one
-          (μ := realizationPathKernel (p := p) P X x) (s := A))
+      simp [f]
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have hf_int : ∀ x : E, Integrable f ((discreteMatrixKernel p) x) := by
     intro x
@@ -99,7 +97,7 @@ private lemma shiftInvariantEvent_pathKernel_isHarmonic
               exact realizationPathKernel_iterateTail_real_eq_kernelAverage
                 (p := p) (P := P) (X := X) hA x 1
       _ = ∫ y, f y ∂((discreteMatrixKernel p) x) := by
-            simpa [f]
+            simp [f]
   exact ⟨hf_int, hmean⟩
 
 /-- The stationary path-law correlation of the zero-coordinate singleton
@@ -286,7 +284,7 @@ private lemma stationaryLaw_harmonic_cross_eq_invariant
       have hR_nonneg : 0 ≤ R := le_trans (norm_nonneg (f (X 0 ω))) (hf_bound _)
       calc
         ‖hprod ω‖ = ‖f (X 0 ω)‖ * ‖f (X n ω)‖ := by
-          simpa [hprod] using abs_mul (f (X 0 ω)) (f (X n ω))
+          simp [hprod]
         _ ≤ R * R := by
           exact mul_le_mul (hf_bound _) (hf_bound _) (norm_nonneg _) hR_nonneg
   have hprod_sum :
@@ -307,9 +305,7 @@ private lemma stationaryLaw_harmonic_cross_eq_invariant
               (f := hprod) hprod_sum)
     _ = ∑' x : E, ((π : Measure E) ({x} : Set E)).toReal * ∫ ω, hprod ω ∂(P x : Measure Ω) := by
           refine tsum_congr fun x ↦ ?_
-          simpa [smul_eq_mul] using
-            (MeasureTheory.integral_smul_measure (μ := (P x : Measure Ω)) (f := hprod)
-              ((π : Measure E) ({x} : Set E)))
+          simp [smul_eq_mul]
     _ = ∑' x : E, ((π : Measure E) ({x} : Set E)).toReal * (f x) ^ 2 := by
           refine tsum_congr fun x ↦ ?_
           have hstart_mem :
@@ -375,7 +371,7 @@ private lemma stationaryLaw_harmonic_process_ae_eq_initial
       have hR_nonneg : 0 ≤ R := le_trans (norm_nonneg (f (X 0 ω))) (hf_bound _)
       calc
         ‖hprod ω‖ = ‖f (X 0 ω)‖ * ‖f (X n ω)‖ := by
-          simpa [hprod] using abs_mul (f (X 0 ω)) (f (X n ω))
+          simp [hprod]
         _ ≤ R * R := by
           exact mul_le_mul (hf_bound _) (hf_bound _) (norm_nonneg _) hR_nonneg
   let hdiffSq : Ω → ℝ := fun ω ↦ (f (X n ω) - f (X 0 ω)) ^ 2
@@ -466,9 +462,7 @@ private lemma shiftInvariantEvent_pathKernel_mass_constant
     rintro _ ⟨z, rfl⟩
     constructor
     · exact MeasureTheory.measureReal_nonneg
-    · simpa [f] using
-        (MeasureTheory.measureReal_le_one
-          (μ := realizationPathKernel (p := p) P X z) (s := A))
+    · simp [f]
   intro x y
   obtain ⟨n, hxy_pos⟩ :
       ∃ n : ℕ, 0 < ((discreteMatrixKernel p ^ n) x) ({y} : Set E) := by
@@ -542,6 +536,7 @@ private lemma shiftInvariantEvent_pathKernel_value_eq_stationaryMass
           exact (hconst y).symm
     _ = Q.real A := hQ.symm
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] [MeasurableSpace Ω] in
 /-- Shifting a future path by `n` steps is the same as moving the
 starting time of the future path from `N` to `N + n`. -/
 private lemma futurePathPreimage_iterateTail_eq
@@ -717,11 +712,11 @@ private lemma mixingErrorBound_ofSymmDiffApprox (P : Measure Ω) [IsProbabilityM
   have hC_nonneg : 0 ≤ P.real C := by positivity
   have hC'_nonneg : 0 ≤ P.real C' := by positivity
   have hA_le_one : P.real A ≤ 1 := by
-    simpa using (measureReal_mono (μ := P) (Set.subset_univ A) : P.real A ≤ P.real Set.univ)
+    simp
   have hA'_le_one : P.real A' ≤ 1 := by
-    simpa using (measureReal_mono (μ := P) (Set.subset_univ A') : P.real A' ≤ P.real Set.univ)
+    simp
   have hC_le_one : P.real C ≤ 1 := by
-    simpa using (measureReal_mono (μ := P) (Set.subset_univ C) : P.real C ≤ P.real Set.univ)
+    simp
   have hProdA :
       |P.real A * P.real C - P.real A' * P.real C| ≤ P.real (A ∆ A') := by
     have hmul :
@@ -809,7 +804,7 @@ private lemma mixingErrorBound_ofSymmDiffApprox (P : Measure Ω) [IsProbabilityM
     _ = |P.real (A' ∩ C') - P.real A' * P.real C'| +
           (2 * P.real ((A \ A') ∪ (A' \ A)) +
             2 * P.real ((C \ C') ∪ (C' \ C))) := by
-              simp [Set.symmDiff_def, add_assoc, add_left_comm, add_comm]
+              simp [Set.symmDiff_def, add_assoc]
 
 /-- Every measurable shift-invariant event under the stationary path
 law has mass `q` satisfying `q = q^2`. -/
@@ -872,7 +867,7 @@ private lemma shiftInvariantEvent_real_eq_sq_of_irreducible_positiveRecurrent
               simpa [add_assoc, add_left_comm, add_comm] using hApproxBound
       _ = 2 * Q.real (A ∆ Aε) := by
             rw [hApproxZero]
-            simp [Set.symmDiff_def, hsymmAA]
+            simp [Set.symmDiff_def]
       _ < ε := by
             dsimp [δ] at hAε_closeReal ⊢
             nlinarith
@@ -912,7 +907,7 @@ theorem stationaryShift_ergodic
   have hA_nonneg : 0 ≤ Q.real A := by
     exact MeasureTheory.measureReal_nonneg
   have hA_le_one : Q.real A ≤ 1 := by
-    simpa using (MeasureTheory.measureReal_le_one (μ := Q) (s := A))
+    simp
   have hZeroOrOne : Q.real A = 0 ∨ Q.real A = 1 := by
     have hmul : Q.real A * (1 - Q.real A) = 0 := by
       nlinarith [hsq]
@@ -920,14 +915,14 @@ theorem stationaryShift_ergodic
     · exact Or.inl hzero
     · exact Or.inr <| by linarith
   rcases hZeroOrOne with hA0 | hA1
-  · exact Filter.eventuallyConst_set'.2 <| Or.inl <| ae_eq_empty.2 <|
+  · exact Filter.eventuallyEmptyOrUniv_iff'.2 <| Or.inl <| ae_eq_empty.2 <|
       (MeasureTheory.measureReal_eq_zero_iff (μ := Q) (s := A)).mp hA0
   · have hA1_measure : Q A = 1 := by
       exact (ENNReal.toReal_eq_one_iff (Q A)).mp (by simpa [Measure.real] using hA1)
     have hA_compl : Q Aᶜ = 0 := by
       rw [measure_compl₀ hA (measure_ne_top Q A), IsProbabilityMeasure.measure_univ, hA1_measure,
         tsub_self]
-    exact Filter.eventuallyConst_set'.2 <| Or.inr <| ae_eq_univ.2 hA_compl
+    exact Filter.eventuallyEmptyOrUniv_iff'.2 <| Or.inr <| ae_eq_univ.2 hA_compl
 
 /-- Aperiodicity forces the shifted row mass of every measurable path
 event to converge to the stationary path-law mass of that event. -/
@@ -956,9 +951,7 @@ lemma realizationPathKernel_tail_tendsto_stationaryLaw_of_aperiodic
     have hnonneg : 0 ≤ f y := by
       exact MeasureTheory.measureReal_nonneg
     have hle : f y ≤ 1 := by
-      simpa [f] using
-        (MeasureTheory.measureReal_le_one
-          (μ := realizationPathKernel (p := p) P X y) (s := B))
+      simp [f]
     rw [Real.norm_of_nonneg hnonneg]
     exact hle
   have htv :
@@ -1115,10 +1108,7 @@ private lemma historyEvent_shiftedTail_real_tendsto_product_of_aperiodic
     refine Filter.Eventually.of_forall fun ω ↦ ?_
     have hnonneg : 0 ≤ f n ω := MeasureTheory.measureReal_nonneg
     have hle : f n ω ≤ 1 := by
-      simpa [f] using
-        (MeasureTheory.measureReal_le_one
-          (μ := realizationPathKernel (p := p) P X (X N ω))
-          (s := (Stream'.tail^[n]) ⁻¹' B))
+      simp [f]
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have hf_lim :
       ∀ᵐ ω ∂(μ.restrict AΩ), Tendsto (fun n : ℕ ↦ f n ω) atTop (𝓝 (Q.real B)) := by
@@ -1307,7 +1297,7 @@ theorem stationaryShift_stronglyMixing_iff_aperiodic
       rw [MeasureTheory.measureReal_def, hAx_mass]
       exact ENNReal.toReal_pos
         (by simpa using hπx_pos.ne')
-        (by simpa using measure_ne_top (μ := (π : Measure E)) ({x} : Set E))
+        (by simp)
     have hzero_far :
         ∀ N : ℕ, ∃ n ≥ N, Q (Ax ∩ (Stream'.tail^[n]) ⁻¹' Ax) = 0 := by
       intro N
@@ -1341,7 +1331,7 @@ theorem stationaryShift_stronglyMixing_iff_aperiodic
           have hlt : 1 < statePeriod (discreteMatrixKernel p) x := by
             omega
           have hmod_one : n % statePeriod (discreteMatrixKernel p) x = 1 := by
-            simp [n, Nat.add_mod, Nat.mul_mod_right, Nat.mod_eq_of_lt hlt]
+            simp [n, Nat.add_mod, Nat.mod_eq_of_lt hlt]
           omega
         have hreturn_zero :
             ((discreteMatrixKernel p ^ n) x) ({x} : Set E) = 0 := by

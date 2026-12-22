@@ -143,7 +143,8 @@ lemma exists_hasSignType_mul_iff (η : Z → InfinitePlace E → n → _) (hη :
     ← aeval_semiconj (y := star _) a, -aeval_map_algebraMap]
   simpa [← K, *, -hυ] using! congr(_ * ψ $(div_eq_of_eq_mul'' hυ))
   choose _ _ _ K using (exists_eigenbasis_diag_form h · 1)
-  simp [*, ← map_mul, -interpolate_apply, eval_interpolate_univ_node]; peel with w i
+  simp [*, ← map_mul, -interpolate_apply, eval_interpolate_univ_node]
+  refine forall₂_congr fun w i ↦ ?_
   erw [← mul_pos_iff_of_pos_right (hs rfl (φ w i)), prod_eq_single (w, i), lift_mk] <;>
     simp [AdjoinRoot.ringHom_ext_iff, φ] <;> grind [InfinitePlace.mk_eq_iff, mk_Φ]
   choose υ U hU h using h

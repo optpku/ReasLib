@@ -18,9 +18,6 @@ open CategoryTheory CategoryTheory.Limits Simplicial
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
-
-
 noncomputable def integerDualMap {M N : ModuleCat ℤ} (f : M ⟶ N) :
     ModuleCat.of ℤ (integerDual N) ⟶ ModuleCat.of ℤ (integerDual M) :=
   ModuleCat.ofHom (dualDifferential f)
@@ -51,12 +48,10 @@ theorem integerDualMap_add {M N : ModuleCat ℤ} (f g : M ⟶ N) :
   change φ (f x + g x) = φ (f x) + φ (g x)
   exact map_add φ _ _
 
-
 noncomputable def integerDualShortComplex (S : ShortComplex (ModuleCat ℤ)) :
     ShortComplex (ModuleCat ℤ) :=
   ShortComplex.mk (integerDualMap S.g) (integerDualMap S.f) (by
     rw [← integerDualMap_comp, S.zero, integerDualMap_zero])
-
 
 noncomputable def integerDualSplitting {S : ShortComplex (ModuleCat ℤ)}
     (s : S.Splitting) : (integerDualShortComplex S).Splitting where
@@ -76,7 +71,6 @@ noncomputable def integerDualSplitting {S : ShortComplex (ModuleCat ℤ)}
     apply congrArg φ
     have hx := DFunLike.congr_fun (congrArg ModuleCat.Hom.hom s.id) x
     simpa [add_comm] using hx
-
 
 theorem integerDualShortExact_of_splitting {S : ShortComplex (ModuleCat ℤ)}
     (s : S.Splitting) : (integerDualShortComplex S).ShortExact :=
@@ -109,26 +103,7 @@ noncomputable def smallSingularChainsHomotopyEquivOfOpenCoverMV
   have he := Classical.choose_spec hh
   exact e.copy (_root_.Homotopy.ofEq he)
 
-theorem dualCochainMap_zero
-    {C D : ChainComplex (ModuleCat ℤ) ℕ} :
-    dualCochainMap (0 : C ⟶ D) = 0 := by
-  apply HomologicalComplex.hom_ext
-  intro n
-  dsimp [dualCochainMap, dualCochainComplex]
-  ext φ x
-  change φ (0 : D.X n) = 0
-  exact map_zero φ
-
-@[simp]
-theorem dualCochainMap_add
-    {C D : ChainComplex (ModuleCat ℤ) ℕ} (f g : C ⟶ D) :
-    dualCochainMap (f + g) = dualCochainMap f + dualCochainMap g := by
-  apply HomologicalComplex.hom_ext
-  intro n
-  dsimp [dualCochainMap, dualCochainComplex]
-  ext φ x
-  change φ (f.f n x + g.f n x) = φ (f.f n x) + φ (g.f n x)
-  exact map_add φ _ _
+attribute [simp] dualCochainMap_add
 
 noncomputable def dualCochainShortComplex
     (S : ShortComplex (ChainComplex (ModuleCat ℤ) ℕ)) :
@@ -178,8 +153,6 @@ noncomputable def dualCochainBiprodIso
         dualCochainMap_zero, comp_zero, zero_add, Category.comp_id,
         Category.id_comp]
 
-
-
 noncomputable def subspaceMayerVietorisCochainSequence
     {X : Type} [TopologicalSpace X] (A B : Set X) :
     ShortComplex (CochainComplex (ModuleCat ℤ) ℕ) :=
@@ -220,7 +193,6 @@ noncomputable def smallSubspaceUnionCohomologyIsoOfOpenCover
     (smallSingularChainsHomotopyEquivOfOpenCoverMV
       X A B hA hB hcover)).symm.toHomologyIso n
 
-
 noncomputable abbrev subspaceMayerVietorisMiddleCohomology
     {X : Type} [TopologicalSpace X] (A B : Set X) (n : ℕ) : ModuleCat ℤ :=
   (subspaceMayerVietorisCochainSequence A B).X₂.homology n
@@ -250,8 +222,6 @@ theorem isZero_subspaceMayerVietorisMiddleCohomology
   apply IsZero.of_iso _ (subspaceMayerVietorisMiddleCohomologyIso A B n)
   exact (biprod_isZero_iff _ _).2 ⟨hA, hB⟩
 
-
-
 private theorem mvDualAlternatingConst_d_zero_one :
     (dualCochainComplex
       (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).d 0 1 = 0 := by
@@ -265,13 +235,6 @@ private theorem mvDualAlternatingConst_d_zero_one :
         rfl]
   ext φ
   simp [dualDifferential]
-
-private theorem mvDualAlternatingConst_d_one_two :
-    (dualCochainComplex
-      (ChainComplex.alternatingConst.obj (ModuleCat.of ℤ ℤ))).d 1 2 =
-        𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ))) := by
-  ext φ
-  rfl
 
 private theorem mvDualAlternatingConst_exactAt_one :
     (dualCochainComplex
@@ -288,7 +251,7 @@ private theorem mvDualAlternatingConst_exactAt_one :
         (𝟙 (ModuleCat.of ℤ (integerDual (ModuleCat.of ℤ ℤ)))) := by
       infer_instance
     change Mono (K.d 1 2)
-    rw [mvDualAlternatingConst_d_one_two]
+    rw [dualAlternatingConst_d_one_two]
     exact hmono)
 
 theorem isZero_singularCohomology_punit_one :
@@ -358,7 +321,6 @@ theorem subspaceMayerVietoris_exact_at_smallUnion
       (subspaceMayerVietorisConnecting_comp A B n)).Exact := by
   exact (subspaceMayerVietorisCochainSequence_shortExact A B).homology_exact₁
     n (n + 1) (by simp)
-
 
 theorem subspaceMayerVietoris_exact_at_middle
     {X : Type} [TopologicalSpace X] (A B : Set X) (n : ℕ) :

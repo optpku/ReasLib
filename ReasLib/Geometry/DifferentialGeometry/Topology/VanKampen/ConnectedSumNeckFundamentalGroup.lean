@@ -75,7 +75,7 @@ noncomputable def connectedSumNeckLeftConnector
     (rightBoundary : CellBoundary 3 → L) (glue : CellBoundary 3 ≃ₜ CellBoundary 3)
     (b : CellBoundary 3) :
     Path
-      (leftBasepoint (connectedSumNeckLeft leftBoundary rightBoundary glue)
+      (subsetBasepoint (connectedSumNeckLeft leftBoundary rightBoundary glue)
         (connectedSumNeckMidpoint leftBoundary rightBoundary glue b)
         (connectedSumNeckMidpoint_mem_inter leftBoundary rightBoundary glue b).1)
       (connectedSumNeckLeftHomotopyEquiv
@@ -116,7 +116,7 @@ noncomputable def connectedSumNeckRightConnector
     (rightBoundary : CellBoundary 3 → L) (hright : Continuous rightBoundary)
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) (b : CellBoundary 3) :
     Path
-      (rightBasepoint (connectedSumNeckRight leftBoundary rightBoundary glue)
+      (subsetBasepoint (connectedSumNeckRight leftBoundary rightBoundary glue)
         (connectedSumNeckMidpoint leftBoundary rightBoundary glue b)
         (connectedSumNeckMidpoint_mem_inter leftBoundary rightBoundary glue b).2)
       (connectedSumNeckRightHomotopyEquiv
@@ -209,7 +209,7 @@ theorem fundamentalGroupEquivConnectedSumNeck_comp_left
       (Monoid.CoprodI.of
         (M := fundamentalGroupSourceFactor
           (leftBoundary b) (rightBoundary (glue b))) (i := false)) =
-      (fundamentalGroupLeftToAmbient
+      (fundamentalGroupToAmbient
           (connectedSumNeckLeft leftBoundary rightBoundary glue)
           (connectedSumNeckMidpoint leftBoundary rightBoundary glue b)
           (connectedSumNeckMidpoint_mem_inter
@@ -266,7 +266,7 @@ theorem fundamentalGroupEquivConnectedSumNeck_comp_right
       (Monoid.CoprodI.of
         (M := fundamentalGroupSourceFactor
           (leftBoundary b) (rightBoundary (glue b))) (i := true)) =
-      (fundamentalGroupRightToAmbient
+      (fundamentalGroupToAmbient
           (connectedSumNeckRight leftBoundary rightBoundary glue)
           (connectedSumNeckMidpoint leftBoundary rightBoundary glue b)
           (connectedSumNeckMidpoint_mem_inter

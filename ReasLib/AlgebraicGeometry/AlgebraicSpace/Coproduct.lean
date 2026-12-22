@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OpenOver
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
@@ -45,14 +46,7 @@ universe u v
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The empty open subscheme of a scheme is an empty scheme. -/
-instance instIsEmptyBotOpen {X : Scheme.{u}} : IsEmpty (⊥ : X.Opens).toScheme :=
-  inferInstanceAs (IsEmpty (∅ : Set X))
-
-/-- The empty open of a test scheme over `S` is an empty object of `Over S`. -/
-instance instIsEmptyBotOpenOver {S : Scheme.{u}} (T : Over S) :
-    IsEmpty (Over.mk ((⊥ : T.left.Opens).ι ≫ T.hom)).left :=
-  inferInstanceAs (IsEmpty (⊥ : T.left.Opens).toScheme)
+attribute [instance] Scheme.isEmptyBotOpen Scheme.isEmptyBotOpenOver
 
 /-- The unique section of an algebraic space over an empty scheme over `S`. -/
 def emptySection {S : Scheme.{u}} (F : AlgebraicSpace S) (T : Over S) [IsEmpty T.left] :

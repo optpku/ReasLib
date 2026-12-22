@@ -83,17 +83,17 @@ private def differentialsPresheafToSkyscraperApp {X Y : Sheaf J CommRingCat.{u}}
           (p.toPresheafFiber_naturality ψ.hom U.unop x)))
 
 private def restrictSheafModuleStalkHomFun {O₂ O₃ : Sheaf J CommRingCat.{u}} (α : O₂ ⟶ O₃)
-    (M : SheafOfModules (ringSheaf J O₃)) :
-    ((p.sheafModuleStalkFunctor (ringSheaf J O₂)).obj ((restrictionAlong α).obj M)) → ((ModuleCat.restrictScalars (p.presheafFiber.map (ringSheafMap α).hom).hom).obj
-        ((p.sheafModuleStalkFunctor (ringSheaf J O₃)).obj M)) := id
+    (M : SheafOfModules (Sheaf.ringSheafOfComm O₃)) :
+    ((p.sheafModuleStalkFunctor (Sheaf.ringSheafOfComm O₂)).obj ((restrictionAlong α).obj M)) → ((ModuleCat.restrictScalars (p.presheafFiber.map (Sheaf.ringSheafOfCommMap α).hom).hom).obj
+        ((p.sheafModuleStalkFunctor (Sheaf.ringSheafOfComm O₃)).obj M)) := id
 
 private def restrictSheafModuleStalkInvFun {O₂ O₃ : Sheaf J CommRingCat.{u}} (α : O₂ ⟶ O₃)
-    (M : SheafOfModules (ringSheaf J O₃)) :
-    ((ModuleCat.restrictScalars (p.presheafFiber.map (ringSheafMap α).hom).hom).obj
-        ((p.sheafModuleStalkFunctor (ringSheaf J O₃)).obj M)) → ((p.sheafModuleStalkFunctor (ringSheaf J O₂)).obj ((restrictionAlong α).obj M)) := id
+    (M : SheafOfModules (Sheaf.ringSheafOfComm O₃)) :
+    ((ModuleCat.restrictScalars (p.presheafFiber.map (Sheaf.ringSheafOfCommMap α).hom).hom).obj
+        ((p.sheafModuleStalkFunctor (Sheaf.ringSheafOfComm O₃)).obj M)) → ((p.sheafModuleStalkFunctor (Sheaf.ringSheafOfComm O₂)).obj ((restrictionAlong α).obj M)) := id
 
 private def sheafificationStalkGermApp {O : Sheaf J CommRingCat.{u}}
-    (F : PresheafOfModules.{max u v} (ringSheaf J O).obj) (U : Cᵒᵖ) :
+    (F : PresheafOfModules.{max u v} (Sheaf.ringSheafOfComm O).obj) (U : Cᵒᵖ) :
     F.presheaf.obj U ⟶
       (p.skyscraperPresheaf (A := AddCommGrpCat.{max u v})
         (p.presheafFiber.obj F.presheaf)).obj U :=
@@ -101,13 +101,13 @@ private def sheafificationStalkGermApp {O : Sheaf J CommRingCat.{u}}
 
 /-- The germ ring homomorphism from sections of a commutative ring sheaf to the stalk. -/
 private def germHom {O : Sheaf J CommRingCat.{u}} (U : C) (x : p.fiber.obj U) :
-    (ringSheaf J O).obj.obj (op U) →+* p.stalkCommRing O :=
+    (Sheaf.ringSheafOfComm O).obj.obj (op U) →+* p.stalkCommRing O :=
   ((forget₂ CommRingCat RingCat.{u}).map (p.toPresheafFiber U x O.obj)).hom
 
 /-- The value of the module skyscraper at one object of the site. -/
 private def moduleSkyscraperObj {O : Sheaf J CommRingCat.{u}}
     (N : ModuleCat.{u} (p.stalkCommRing O)) (U : Cᵒᵖ) :
-    ModuleCat ((ringSheaf J O).obj.obj U) :=
+    ModuleCat ((Sheaf.ringSheafOfComm O).obj.obj U) :=
   ∏ᶜ fun x : p.fiber.obj U.unop ↦
     (ModuleCat.restrictScalars (germHom p U.unop x)).obj N
 

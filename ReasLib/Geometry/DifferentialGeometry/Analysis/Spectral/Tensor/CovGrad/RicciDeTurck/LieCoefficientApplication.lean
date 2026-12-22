@@ -41,54 +41,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem deTurckLieTraceCoeff_apply_eq (g₀ g₁ : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 4)) (D : SmoothCcTensor g₀ 0 4) (x : M)
-    (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ) D) x v =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g₀ 4 D x)
-          (Fin.cons (cometricLmodel (I := I) g₁ x
-              (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                ((Module.finBasis ℝ E).cDualBasis k)))
-            (Fin.cons ((Module.finBasis ℝ E) k) v)) :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieTraceCoeff_operatorFieldApplication_eq g₀ g₁ σ D x v
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-theorem deTurckLieSecondOrderPrincipalCoeff_apply_eq (g₀ g₁ : SmoothRiemannianMetric I M)
-    (D : SmoothCcTensor g₀ 0 4) (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁) D) x v =
-      ((∑ k : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![v 0,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              v 1, (Module.finBasis ℝ E) k])
-        + ∑ k : Fin (Module.finrank ℝ E),
-            unitModel (I := I) (M := M) g₀ 4 D x
-              ![v 1,
-                cometricLmodel (I := I) g₁ x
-                  (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                    ((Module.finBasis ℝ E).cDualBasis k)),
-                v 0, (Module.finBasis ℝ E) k])
-      - ∑ k : Fin (Module.finrank ℝ E),
-          unitModel (I := I) (M := M) g₀ 4 D x
-            ![v 0, v 1,
-              cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)),
-              (Module.finBasis ℝ E) k] :=
-  _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq g₀ g₁ D x v
-
-omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 theorem deTurckLieFirstOrderCoeff_apply_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)

@@ -217,6 +217,7 @@ theorem isNull_of_satisfiesLindebergCondition
 variable (A : RealRandomVariableArray Ω) (μ : Measure Ω) [IsProbabilityMeasure μ]
 variable [A.IsIndependent μ] [hCentered : A.IsCentered μ] [A.IsNormed μ]
 
+omit hCentered [A.IsNormed μ] in
 /-- The characteristic function of a row sum factors into the product of
 the entry characteristic functions in that row. -/
 private lemma rowSumLaw_charFun_eq_prod_entryCharFun
@@ -234,6 +235,7 @@ private lemma rowSumLaw_charFun_eq_prod_entryCharFun
     ((RealRandomVariableArray.IsIndependent.rowwise (A := A) (μ := μ) n).charFun_map_fun_sum_eq_prod
       (fun i ↦ (A.measurable_entry n i).aemeasurable)) t
 
+omit [A.IsIndependent μ] hCentered [A.IsNormed μ] in
 /-- Weak convergence of the row-sum laws to `𝒩(0,1)` yields the
 expected pointwise characteristic-function limit. -/
 private lemma rowSumLaw_charFun_tendsto_gaussian
@@ -249,6 +251,7 @@ private lemma rowSumLaw_charFun_tendsto_gaussian
   simpa [ProbabilityTheory.charFun_gaussianReal, neg_div] using
     (ProbabilityMeasure.tendsto_iff_tendsto_charFun.1 hGaussian t)
 
+omit [IsProbabilityMeasure μ] [A.IsIndependent μ] hCentered [A.IsNormed μ] in
 /-- Rewrite the weighted-entry kernel integral as a source-variable
 integral against `μ`, with the quadratic weight moved into the integrand. -/
 private lemma integral_centeredKernel_weightedEntry
@@ -277,8 +280,9 @@ private lemma integral_centeredKernel_weightedEntry
     (((ENNReal.ofReal ((A n i ω) ^ 2)).toReal : ℝ) • centeredQuadraticCharFunKernel t (A n i ω)) =
       centeredQuadraticCharFunKernel t (A n i ω) * (((A n i ω : ℂ) ^ (2 : ℕ)))
   rw [ENNReal.toReal_ofReal (sq_nonneg (A n i ω)), Complex.real_smul]
-  simpa [pow_two, mul_comm]
+  simp [pow_two, mul_comm]
 
+omit [A.IsIndependent μ] [A.IsNormed μ] in
 /-- One weighted entry law integrates the centered quadratic kernel to
 the corresponding characteristic-function increment `φₙ,ᵢ(t) - 1`. -/
 private lemma integral_centeredKernel_eq_entryCharFun_sub_one
@@ -443,6 +447,7 @@ private lemma tendsto_entryCharFun_sub_one_sum_of_weightedLaw
   rw [hEq]
   exact hIntegral'
 
+omit [A.IsIndependent μ] hCentered [A.IsNormed μ] in
 /-- For a fixed frequency `t`, a null array makes the entry
 characteristic functions uniformly close to `1` across each row. -/
 private lemma eventually_entryCharFunSubOne_le_of_isNull
@@ -537,7 +542,7 @@ private lemma eventually_entryCharFunSubOne_le_of_isNull
     have hnorm_exp : ‖Complex.exp (t * A n i ω * Complex.I)‖ = 1 := by
       simpa [mul_assoc, mul_left_comm, mul_comm] using
         (Complex.norm_exp_ofReal_mul_I (t * A n i ω))
-    simpa [hnorm_exp]
+    simp [hnorm_exp]
   have hf_int : Integrable f μ := by
     exact hexp_int.sub (integrable_const 1)
   have hchar_split :
@@ -566,6 +571,7 @@ private lemma eventually_entryCharFunSubOne_le_of_isNull
     _ ≤ δ := by
           linarith
 
+omit [A.IsIndependent μ] hCentered [A.IsNormed μ] in
 /-- For a fixed frequency `t`, the supremum of the norms of the characteristic-function
 defects across each row of a null array tends to zero. -/
 private lemma entryCharFunSubOneSup_tendstoZero_of_isNull
@@ -591,6 +597,7 @@ private lemma entryCharFunSubOneSup_tendstoZero_of_isNull
   rw [Real.dist_eq, sub_zero, abs_of_nonneg hsup_nonneg]
   exact lt_of_le_of_lt hsup_le (by linarith)
 
+omit [A.IsIndependent μ] in
 /-- Under the null-array hypothesis, the first-order logarithmic
 remainder `Σ log φₙ,i(t) - Σ (φₙ,i(t) - 1)` tends to `0` at each fixed frequency. -/
 private lemma tendsto_sumLogEntryCharFun_sub_sumDefects
@@ -689,6 +696,7 @@ private lemma tendsto_sumLogEntryCharFun_sub_sumDefects
             linarith
   simpa [Real.dist_eq, abs_of_nonneg (norm_nonneg _)] using hBound
 
+omit hCentered [A.IsNormed μ] in
 /-- Once every entry characteristic function stays in the principal
 ball around `1`, the row-sum characteristic function is exactly `exp` of the sum of entry logs. -/
 private lemma rowSumCharFun_eq_exp_sumLog_eventually_of_isNull
@@ -808,7 +816,7 @@ private lemma centeredQuadraticCharFunKernelReGap_apply_ne_zero
   have hpowC : ((x : ℂ) ^ (2 : ℕ)) = ((x ^ (2 : ℕ) : ℝ) : ℂ) := by
     simp
   have hExpRe : (Complex.exp (((x : ℝ) : ℂ) * Complex.I)).re = Real.cos x := by
-    simpa using Complex.exp_ofReal_mul_I_re x
+    simp
   have hQuotient :
       (((Complex.exp (((x : ℝ) : ℂ) * Complex.I) - 1 - Complex.I * (x : ℝ)) /
           (((x : ℂ) ^ (2 : ℕ)))).re) = (Real.cos x - 1) / x ^ (2 : ℕ) := by
@@ -1019,6 +1027,7 @@ private lemma centeredQuadraticCharFunKernelReGap_pos_on_tail
         exact le_trans (min_le_right _ _) (min_le_left _ _)
       exact le_trans hcLe (hNegLower x hxMem)
 
+omit [A.IsIndependent μ] in
 /-- Integrating the real-part kernel gap is the same as taking the
 real part of the complex kernel integral and adding `1 / 2`. -/
 private lemma integral_kernelGap_eq_re_kernelIntegral_add_half
@@ -1056,6 +1065,7 @@ private lemma integral_kernelGap_eq_re_kernelIntegral_add_half
     _ = (∫ x, centeredQuadraticCharFunKernelBCF 1 x ∂ν).re + 1 / 2 := by
           simp [centeredQuadraticCharFunKernel_apply_zero]
 
+omit [A.IsIndependent μ] in
 /-- A uniform positive lower bound for the real-part kernel gap on a
 tail set forces the corresponding tail mass to be bounded by the full gap integral. -/
 private lemma tailMeasure_le_gapIntegral

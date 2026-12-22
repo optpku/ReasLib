@@ -93,7 +93,7 @@ theorem signedPackedSubdifferential_eq_signedPackedGradient
     (hK : (∀ v, ConvexFunction (fun u => -K u v)) ∧ ∀ u, ConvexFunction (K u))
     {u : Fin m → ℝ} {v : Fin n → ℝ}
     (_hFinite : K u v ≠ (⊤ : EReal) ∧ K u v ≠ (⊥ : EReal))
-    (hDiff : is_differentiable_at (packedKernel K) (Fin.append u v)) :
+    (hDiff : is_differentiable_at (bifunctionGraphFunction K) (Fin.append u v)) :
     signedPackedSubdifferential K (Fin.append u v) =
       signedPackedGradient K (Fin.append u v) := by
   let grad := packedGradientAt K u v
@@ -129,7 +129,7 @@ theorem signedPackedGradient_maximalMonotone
     (K : (Fin m → ℝ) → (Fin n → ℝ) → EReal)
     (hK : (∀ v, ConvexFunction (fun u => -K u v)) ∧ ∀ u, ConvexFunction (K u))
     (hFinite : ∀ u v, K u v ≠ (⊤ : EReal) ∧ K u v ≠ (⊥ : EReal))
-    (hDiff : ∀ u v, is_differentiable_at (packedKernel K) (Fin.append u v))
+    (hDiff : ∀ u v, is_differentiable_at (bifunctionGraphFunction K) (Fin.append u v))
     (hMax : Maximal IsMonotoneMultivaluedMapping (signedPackedSubdifferential K)) :
     Maximal IsMonotoneMultivaluedMapping (signedPackedGradient K) := by
   have hEq : signedPackedSubdifferential K = signedPackedGradient K := by

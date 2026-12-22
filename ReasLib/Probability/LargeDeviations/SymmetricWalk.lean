@@ -10,6 +10,7 @@ module
 public import ReasLib.Probability.RandomWalk.ContinuousSymmetric
 public import ReasLib.Probability.Distributions.PoissonDifference.Transforms
 public import ReasLib.Probability.LargeDeviations.Basic
+import all ReasLib.Probability.LargeDeviations.Basic
 public import ReasLib.Probability.LargeDeviations.RateFunction
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import ReasLib.MeasureTheory.Measure.Measurability
@@ -57,18 +58,18 @@ variable {Ω : Type u} [MeasurableSpace Ω]
 namespace SymmetricWalk
 
 /-- The reciprocal of a positive scale, expressed as a nonnegative real time. -/
-private def rescaledTime (ε : PositiveParameter) : NNReal :=
+private def rescaledTime (ε : PosReal) : NNReal :=
   Real.toNNReal ((ε : ℝ)⁻¹)
 
 /-- The rescaled position map `ω ↦ ε X_{1 / ε}(ω)` of the continuous-time symmetric walk. -/
 def rescaledPosition
-    (X : NNReal → Ω → ℤ) (ε : PositiveParameter) : Ω → ℝ :=
+    (X : NNReal → Ω → ℤ) (ε : PosReal) : Ω → ℝ :=
   fun ω ↦ ε * (X (Real.toNNReal ((ε : ℝ)⁻¹)) ω : ℝ)
 
 /-- The rescaled position map `ω ↦ ε X_{1 / ε}(ω)` is measurable when the coordinate maps of `X`
 are measurable. -/
 theorem measurable_rescaledPosition
-    (X : NNReal → Ω → ℤ) (hXmeas : ∀ t, Measurable (X t)) (ε : PositiveParameter) :
+    (X : NNReal → Ω → ℤ) (hXmeas : ∀ t, Measurable (X t)) (ε : PosReal) :
     Measurable (rescaledPosition X ε) := by
   have hcast : Measurable (fun z : ℤ ↦ (z : ℝ)) :=
     measurable_of_countable (fun z : ℤ ↦ (z : ℝ))
@@ -91,7 +92,7 @@ def rate (x : ℝ) : ℝ≥0∞ :=
 rescaled position `ε X_{1/ε}`. -/
 theorem rescaledLaw_apply
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
-    (hX : IsContinuousTimeSymmetricRandomWalk μ X) (ε : PositiveParameter) :
+    (hX : IsContinuousTimeSymmetricRandomWalk μ X) (ε : PosReal) :
     rescaledLaw μ X hX ε =
       ProbabilityMeasure.mapAEMeasurable ⟨μ, hX.isProbabilityMeasure⟩
         (measurable_rescaledPosition X hX.measurable ε).aemeasurable := rfl
@@ -133,7 +134,8 @@ private theorem hasDerivAt_rateReal (x : ℝ) :
         HasDerivAt (fun y : ℝ ↦ Real.sqrt (1 + y ^ (2 : ℕ)))
           ((2 * x) / (2 * Real.sqrt (1 + x ^ (2 : ℕ)))) x := by
       exact hone.sqrt hne
-    convert hsq' using 1 <;> ring
+    convert hsq' using 1
+    ring
   have hcombined : HasDerivAt rateReal
       (0 + (1 * Real.arsinh x + x * (Real.sqrt (1 + x ^ (2 : ℕ)))⁻¹) -
         x * (Real.sqrt (1 + x ^ (2 : ℕ)))⁻¹) x :=
@@ -273,7 +275,7 @@ private theorem rateReal_eq_affineAtArsinh (x : ℝ) :
 
 /-- The rescaled time parameter `rescaledTime ε` is exactly the
 positive reciprocal `ε⁻¹` on the real line. -/
-private theorem coe_rescaledTime (ε : PositiveParameter) :
+private theorem coe_rescaledTime (ε : PosReal) :
     ((rescaledTime ε : NNReal) : ℝ) = (ε : ℝ)⁻¹ := by
   -- Proof comment: `rescaledTime` is defined by `Real.toNNReal` applied to a nonnegative
   -- reciprocal.
@@ -285,7 +287,7 @@ private theorem coe_rescaledTime (ε : PositiveParameter) :
 increment law at time `1 / ε` by the scaling map `z ↦ ε z`. -/
 theorem toMeasure_rescaledLaw_eq_map
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
-    (hX : IsContinuousTimeSymmetricRandomWalk μ X) (ε : PositiveParameter) :
+    (hX : IsContinuousTimeSymmetricRandomWalk μ X) (ε : PosReal) :
     (rescaledLaw μ X hX ε : Measure ℝ) =
       ((symmetricPoissonDifferenceLaw (Real.toNNReal ((ε : ℝ)⁻¹)) : Measure ℤ).map
         (fun z : ℤ ↦ ε * (z : ℝ))) := by
@@ -318,7 +320,7 @@ from the canonical increment law at time `1 / ε` through the scaling map `z ↦
 private theorem mgf_rescaledLaw_eq_incrementLaw
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    (ε : PositiveParameter) (s : ℝ) :
+    (ε : PosReal) (s : ℝ) :
     mgf id (rescaledLaw μ X hX ε) s =
       mgf (fun z : ℤ ↦ ε * (z : ℝ))
         (symmetricPoissonDifferenceLaw (rescaledTime ε)) s := by
@@ -338,7 +340,7 @@ evaluating the increment-law mgf at the tilted slope `ε u`. -/
 theorem mgf_rescaledLaw
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    (ε : PositiveParameter) (u : ℝ) :
+    (ε : PosReal) (u : ℝ) :
     mgf id (rescaledLaw μ X hX ε) u =
       Real.exp ((ε : ℝ)⁻¹ * (Real.cosh ((ε : ℝ) * u) - 1)) := by
   -- Proof comment: rewrite the rescaled law through the canonical increment law and use the
@@ -365,7 +367,7 @@ theorem mgf_rescaledLaw
 theorem cgf_rescaledLaw
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    (ε : PositiveParameter) (u : ℝ) :
+    (ε : PosReal) (u : ℝ) :
     cgf id (rescaledLaw μ X hX ε) u =
       (ε : ℝ)⁻¹ * (Real.cosh ((ε : ℝ) * u) - 1) := by
   -- Proof comment: the exact rescaled mgf is an exponential, so the logarithm again removes the
@@ -374,7 +376,7 @@ theorem cgf_rescaledLaw
 
 /-- The exact rescaled cgf differentiates to `u ↦ sinh (ε u)`. -/
 private theorem deriv_rescaledCgf
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     deriv (fun s : ℝ ↦ (ε : ℝ)⁻¹ * (Real.cosh ((ε : ℝ) * s) - 1)) =
       fun s : ℝ ↦ Real.sinh ((ε : ℝ) * s) := by
   -- Proof comment: differentiate `cosh (ε s)` pointwise by the chain rule and cancel the
@@ -390,12 +392,12 @@ private theorem deriv_rescaledCgf
         (Real.sinh ((ε : ℝ) * s) * (ε : ℝ)) s := by
     simpa using ((Real.hasDerivAt_cosh ((ε : ℝ) * s)).comp s hmul).sub_const 1
   convert (hbase.const_mul ((ε : ℝ)⁻¹)).deriv using 1
-  simp [div_eq_mul_inv, hεne, mul_assoc, mul_comm, mul_left_comm]
+  simp [hεne, mul_comm]
 
 /-- The exact rescaled cgf has second derivative
 `u ↦ ε cosh (ε u)`. -/
 private theorem iteratedDerivTwo_rescaledCgf
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     iteratedDeriv 2 (fun s : ℝ ↦ (ε : ℝ)⁻¹ * (Real.cosh ((ε : ℝ) * s) - 1)) =
       fun s : ℝ ↦ (ε : ℝ) * Real.cosh ((ε : ℝ) * s) := by
   -- Proof comment: differentiate the first-derivative formula `sinh (ε s)` once more.
@@ -405,15 +407,14 @@ private theorem iteratedDerivTwo_rescaledCgf
   have hmul :
       HasDerivAt (fun u : ℝ ↦ (ε : ℝ) * u) (ε : ℝ) s := by
     simpa [one_mul] using (hasDerivAt_id' s).const_mul (ε : ℝ)
-  simpa [mul_assoc, mul_comm, mul_left_comm] using
-    ((Real.hasDerivAt_sinh ((ε : ℝ) * s)).comp s hmul).deriv
+  simp [mul_comm]
 
 /-- The rescaled one-time law has finite exponential moments at every
 real tilt. -/
 private theorem integrableExpSet_rescaledLaw
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     integrableExpSet id (rescaledLaw μ X hX ε) = Set.univ := by
   ext u
   constructor
@@ -437,7 +438,7 @@ private theorem integrableExpSet_rescaledLaw
 private theorem tiltedMeanVariance
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    (t : ℝ) (ε : PositiveParameter) :
+    (t : ℝ) (ε : PosReal) :
     let ν : Measure ℝ := (rescaledLaw μ X hX ε : Measure ℝ)
     (ν.tilted (fun x ↦ (t / (ε : ℝ)) * x))[id] = Real.sinh t ∧
       Var[id; ν.tilted (fun x ↦ (t / (ε : ℝ)) * x)] = (ε : ℝ) * Real.cosh t := by
@@ -447,7 +448,7 @@ private theorem tiltedMeanVariance
     -- `ℝ`.
     rw [integrableExpSet_rescaledLaw
       (μ := μ) (X := X) (hX := hX) ε]
-    simp [ν]
+    simp
   have hcgf :
       cgf id ν = fun s : ℝ ↦ (ε : ℝ)⁻¹ * (Real.cosh ((ε : ℝ) * s) - 1) := by
     -- Proof comment: normalize the cgf once so the tilted moment formulas can read off the
@@ -463,7 +464,7 @@ private theorem tiltedMeanVariance
       simpa [id] using
         (integral_tilted_mul_self (μ := ν) (X := id) (t := t / (ε : ℝ)) htInt)
     rw [hMoment, hcgf, deriv_rescaledCgf]
-    simp [div_eq_mul_inv, hεne, mul_assoc, mul_comm, mul_left_comm]
+    simp [div_eq_mul_inv, hεne, mul_left_comm]
   · -- Proof comment: the tilted variance is the second derivative of the same exact cgf.
     have hVariance :
         Var[id; ν.tilted (fun x ↦ (t / (ε : ℝ)) * x)] =
@@ -471,13 +472,13 @@ private theorem tiltedMeanVariance
       simpa [id] using
         (variance_tilted_mul (μ := ν) (X := id) (t := t / (ε : ℝ)) htInt)
     rw [hVariance, hcgf, iteratedDerivTwo_rescaledCgf]
-    simp [div_eq_mul_inv, hεne, mul_assoc, mul_comm, mul_left_comm]
+    simp [div_eq_mul_inv, hεne, mul_left_comm]
 
 /-- Taking the union of two events costs only the vanishing penalty
 `ε log 2` on top of the larger scaled exponent. -/
 private theorem scaledLogMass_union_le
     {E : Type*} [MeasurableSpace E] {ι : Type*}
-    (μ : ι → Measure E) (ε : ι → PositiveParameter) (s t : Set E) (i : ι) :
+    (μ : ι → Measure E) (ε : ι → PosReal) (s t : Set E) (i : ι) :
     scaledLogMassAlong μ ε (s ∪ t) i ≤
       ((((ε i : ℝ) * Real.log 2 : ℝ) : EReal)) +
         max (scaledLogMassAlong μ ε s i) (scaledLogMassAlong μ ε t i) := by
@@ -516,19 +517,19 @@ private theorem scaledLogMass_union_le
     have hmono : α * ENNReal.log a ≤ α * ENNReal.log b := by
       exact mul_le_mul_of_nonneg_left (ENNReal.log_monotone hab) hα
     rw [max_eq_right hab, max_eq_right hmono]
-    simpa [α, mul_comm, mul_left_comm, mul_assoc]
+    simp [α]
   · -- Proof comment: the symmetric branch uses the left event as the dominant exponent.
     have hmono : α * ENNReal.log b ≤ α * ENNReal.log a := by
       exact mul_le_mul_of_nonneg_left (ENNReal.log_monotone hba) hα
     rw [max_eq_left hba, max_eq_left hmono]
-    simpa [α, mul_comm, mul_left_comm, mul_assoc]
+    simp [α]
 
 /-- Every scaled logarithmic mass is nonpositive for a family of
 probability measures because event masses are at most `1`. -/
 private theorem scaledLogMass_nonpos
     {E : Type*} [MeasurableSpace E] {ι : Type*}
     (μ : ι → ProbabilityMeasure E)
-    (ε : ι → PositiveParameter) (s : Set E) (i : ι) :
+    (ε : ι → PosReal) (s : Set E) (i : ι) :
     scaledLogMassAlong (fun j ↦ (μ j : Measure E)) ε s i ≤ 0 := by
   -- Proof comment: `μ i s ≤ 1`, hence `log (μ i s) ≤ 0`; multiplying by the positive speed keeps
   -- the inequality.
@@ -542,50 +543,6 @@ private theorem scaledLogMass_nonpos
       exact mul_le_mul_of_nonneg_left hlog_nonpos hε_nonneg
     _ = 0 := by simp
 
-/-- If a probability measure puts less than `1 / 2` mass on the
-complement of a measurable set, then the set itself carries at least `1 / 2` mass. -/
-private theorem one_half_le_measure_of_compl_lt_half
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] {s : Set ℝ} (hs : MeasurableSet s)
-    (hcompl : μ sᶜ < (1 / 2 : ℝ≥0∞)) :
-    (1 / 2 : ℝ≥0∞) ≤ μ s := by
-  have hsum : μ s + μ sᶜ = 1 := by
-    simpa using prob_add_prob_compl (μ := μ) hs
-  have hsum_real :
-      (μ s).toReal + (μ sᶜ).toReal = 1 := by
-    simpa [ENNReal.toReal_add, measure_ne_top μ _] using congrArg ENNReal.toReal hsum
-  have hcompl_real : (μ sᶜ).toReal < (1 / 2 : ℝ) := by
-    have hcompl' : μ sᶜ < ENNReal.ofReal (1 / 2 : ℝ) := by
-      simpa using hcompl
-    simpa using
-      (ENNReal.toReal_lt_toReal (measure_ne_top μ _) ENNReal.ofReal_ne_top).2 hcompl'
-  have hset_real : (1 / 2 : ℝ) ≤ (μ s).toReal := by
-    linarith
-  have hset : ENNReal.ofReal (1 / 2 : ℝ) ≤ μ s := by
-    exact (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top μ _)).2 hset_real
-  simpa using hset
-
-/-- The lower comparison term `ε log (1 / 2)` is eventually above any
-strictly negative test value along the positive-parameter filter. -/
-private theorem eventually_lt_scaledLogHalf {y : EReal} (hy : y < 0) :
-    ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
-      y < ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞) := by
-  have hbase :
-      Filter.Tendsto (fun ε : ℝ ↦ (ε : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
-        (𝓝[>] (0 : ℝ)) (nhds (0 : EReal)) :=
-    ENNReal.tendsto_smallNoiseLogConst (b := (1 / 2 : ℝ≥0∞)) (by norm_num) (by simp)
-  have hcoe :
-      Filter.Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) :=
-    le_of_eq positiveParameterFilter_map_coe
-  have htendsto :
-      Filter.Tendsto
-        (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
-        positiveParameterFilter (nhds (0 : EReal)) := by
-    -- Proof comment: reindex the standard small-noise limit along the positive-parameter filter.
-    exact hbase.comp hcoe
-  -- Proof comment: `Ioi y` is a neighborhood of `0`, so eventual membership yields the strict
-  -- lower comparison needed for the change-of-measure estimate.
-  exact htendsto (Ioi_mem_nhds hy)
-
 /-- Under the tilt at slope `t / ε`, the rescaled law eventually puts
 at least half of its mass on the centered window around `sinh t`. -/
 private theorem tiltedWindow_eventually_ge_half
@@ -598,17 +555,17 @@ private theorem tiltedWindow_eventually_ge_half
           (fun x ↦ (t / (ε : ℝ)) * x))
           (Set.Ioo (Real.sinh t - δ) (Real.sinh t + δ)) := by
   have hcoe :
-      Filter.Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
+      Filter.Tendsto ((↑) : PosReal → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
     -- Proof comment: the positive-parameter filter is exactly the right-neighborhood filter at
     -- `0` after coercion.
     simpa [Filter.Tendsto] using (le_of_eq positiveParameterFilter_map_coe)
   have hEventuallySmall :
-      ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+      ∀ᶠ ε : PosReal in positiveParameterFilter,
         ((ε : ℝ) * Real.cosh t) / δ ^ (2 : ℕ) < (1 / 2 : ℝ) := by
     have hbound : 0 < δ ^ (2 : ℕ) / (2 * Real.cosh t) := by
       positivity
     have hEventuallyEps :
-        ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+        ∀ᶠ ε : PosReal in positiveParameterFilter,
           (ε : ℝ) < δ ^ (2 : ℕ) / (2 * Real.cosh t) := by
       exact hcoe (nhdsWithin_le_nhds (Iio_mem_nhds hbound))
     filter_upwards [hEventuallyEps] with ε hε
@@ -635,7 +592,7 @@ private theorem tiltedWindow_eventually_ge_half
     have hmem : t / (ε : ℝ) ∈ integrableExpSet id ν := by
       rw [integrableExpSet_rescaledLaw
         (μ := μ) (X := X) (hX := hX) ε]
-      simp [ν]
+      simp
     exact integrable_of_mem_integrableExpSet hmem
   let tiltedLaw : ProbabilityMeasure ℝ := ⟨νt, isProbabilityMeasure_tilted hInt⟩
   have htInt : t / (ε : ℝ) ∈ interior (integrableExpSet id ν) := by
@@ -643,7 +600,7 @@ private theorem tiltedWindow_eventually_ge_half
     -- domain required by the `tilted` moment API.
     rw [integrableExpSet_rescaledLaw
       (μ := μ) (X := X) (hX := hX) ε]
-    simp [ν]
+    simp
   have hMeanVar :=
       tiltedMeanVariance
         (μ := μ) (X := X) hX t ε
@@ -701,7 +658,7 @@ logarithmic form. -/
 private theorem closedLeftHalfline_le_tilt
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    {a t : ℝ} (ht : t ≤ 0) (ε : PositiveParameter) :
+    {a t : ℝ} (ht : t ≤ 0) (ε : PosReal) :
     scaledLogMassAlong
         (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
         id (Set.Iic a) ε ≤
@@ -771,7 +728,7 @@ logarithmic form. -/
 private theorem closedRightHalfline_le_tilt
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    {b t : ℝ} (ht : 0 ≤ t) (ε : PositiveParameter) :
+    {b t : ℝ} (ht : 0 ≤ t) (ε : PosReal) :
     scaledLogMassAlong
         (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
         id (Set.Ici b) ε ≤
@@ -879,30 +836,14 @@ private theorem rateReal_abs (x : ℝ) :
   by_cases hx : 0 ≤ x
   · simp [abs_of_nonneg hx]
   · have hxlt : x < 0 := lt_of_not_ge hx
-    simpa [abs_of_neg hxlt, rateReal_even x]
-
-/-- A closed set in `ℝ` that misses `0` stays a positive distance
-away from the origin. -/
-private theorem exists_pos_le_abs_of_isClosed_of_zero_not_mem {F : Set ℝ} (hF : IsClosed F)
-    (h0 : (0 : ℝ) ∉ F) :
-    ∃ r > 0, ∀ x ∈ F, r ≤ |x| := by
-  have hnhds : Fᶜ ∈ 𝓝 (0 : ℝ) := hF.isOpen_compl.mem_nhds (by simpa using h0)
-  rw [Metric.mem_nhds_iff] at hnhds
-  rcases hnhds with ⟨r, hrpos, hrsub⟩
-  refine ⟨r, hrpos, ?_⟩
-  intro x hx
-  -- Proof comment: points of `F` cannot lie in the open ball around `0` contained in `Fᶜ`.
-  by_contra hxlt
-  have hxball : x ∈ Metric.ball (0 : ℝ) r := by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_sub_comm] using hxlt
-  exact (hrsub hxball) hx
+    simp [abs_of_neg hxlt, rateReal_even x]
 
 /-- The centered interval around `x` has the correct lower
 pointwise exponent bound for the optimizer `t = arsinh x`. -/
 private theorem centeredInterval_exponent_le_affineError
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    {x δ z : ℝ} (hδ : 0 < δ) {ε : PositiveParameter}
+    {x δ z : ℝ} (hδ : 0 < δ) {ε : PosReal}
     (hz : z ∈ Set.Ioo (x - δ) (x + δ)) :
     ((Real.arsinh x) / (ε : ℝ)) * z -
         cgf id (rescaledLaw μ X hX ε)
@@ -950,7 +891,7 @@ centered-interval scaled-log lower bound. -/
 private theorem centeredInterval_scaledLog_ge_halfCorrection
     (μ : Measure Ω) (X : NNReal → Ω → ℤ)
     (hX : IsContinuousTimeSymmetricRandomWalk μ X)
-    {x δ : ℝ} (hδ : 0 < δ) (ε : PositiveParameter)
+    {x δ : ℝ} (hδ : 0 < δ) (ε : PosReal)
     (hHalf :
       (1 / 2 : ℝ≥0∞) ≤
         ((rescaledLaw μ X hX ε : Measure ℝ).tilted
@@ -971,7 +912,7 @@ private theorem centeredInterval_scaledLog_ge_halfCorrection
         (Real.arsinh x) / (ε : ℝ) ∈ integrableExpSet id ν := by
       rw [integrableExpSet_rescaledLaw
         (μ := μ) (X := X) (hX := hX) ε]
-      simp [ν]
+      simp
     exact integrable_of_mem_integrableExpSet hmem
   have hTiltApply :
       (ν.tilted (fun z ↦ ((Real.arsinh x) / (ε : ℝ)) * z)) A =
@@ -1071,7 +1012,7 @@ private theorem centeredInterval_liminf_ge_affineError
         positiveParameterFilter := by
   let c : ℝ := rateReal x + |Real.arsinh x| * δ
   have hHalfEventually :
-      ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+      ∀ᶠ ε : PosReal in positiveParameterFilter,
         (1 / 2 : ℝ≥0∞) ≤
           ((rescaledLaw μ X hX ε : Measure ℝ).tilted
             (fun z ↦ ((Real.arsinh x) / (ε : ℝ)) * z))
@@ -1103,12 +1044,12 @@ private theorem centeredInterval_liminf_ge_affineError
 positive-parameter filter. -/
 private theorem scaledLogTwoCorrection_tendsto_zero :
     Filter.Tendsto
-      (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (2 : ℝ≥0∞))
+      (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (2 : ℝ≥0∞))
       positiveParameterFilter (nhds (0 : EReal)) := by
   have hbase := ENNReal.tendsto_smallNoiseLogConst (b := (2 : ℝ≥0∞))
     (by norm_num) (by simp)
   have hcoe :
-      Filter.Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) :=
+      Filter.Tendsto ((↑) : PosReal → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) :=
     le_of_eq positiveParameterFilter_map_coe
   exact hbase.comp hcoe
 
@@ -1190,8 +1131,8 @@ private theorem exists_tailCutoff_of_lt_rateInf
     rcases
         (rateReal_continuous.continuousOn.surjOn_Icc
           (s := Set.Icc (0 : ℝ) B)
-          (show (0 : ℝ) ∈ Set.Icc (0 : ℝ) B by simpa [hBnonneg])
-          (show B ∈ Set.Icc (0 : ℝ) B by simpa [hBnonneg]))
+          (show (0 : ℝ) ∈ Set.Icc (0 : ℝ) B by simp [hBnonneg])
+          (show B ∈ Set.Icc (0 : ℝ) B by simp [hBnonneg]))
           haMem with
       ⟨r, hrMem, hrEq⟩
     have hrNonneg : 0 ≤ r := hrMem.1
@@ -1264,7 +1205,7 @@ private theorem symmetricTail_limsup_le_neg_rate
   let L : Set ℝ := Set.Iic (-r)
   let R : Set ℝ := Set.Ici r
   have hLeftPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         scaledLogMassAlong
             (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
             id L ε ≤
@@ -1288,7 +1229,7 @@ private theorem symmetricTail_limsup_le_neg_rate
             rw [rateReal_eq_affineAtArsinh,
               Real.cosh_neg, neg_mul_neg]
   have hRightPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         scaledLogMassAlong
             (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
             id R ε ≤
@@ -1308,7 +1249,7 @@ private theorem symmetricTail_limsup_le_neg_rate
             congr 1
             rw [rateReal_eq_affineAtArsinh]
   have hUnionPointwise :
-      ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+      ∀ᶠ ε : PosReal in positiveParameterFilter,
         scaledLogMassAlong
             (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
             id (L ∪ R) ε ≤
@@ -1374,7 +1315,7 @@ private theorem symmetricTail_limsup_le_neg_rate
             id (L ∪ R))
           positiveParameterFilter := by simp [L, R]
     _ ≤ Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (2 : ℝ≥0∞) +
               max
                 (scaledLogMassAlong
@@ -1387,7 +1328,7 @@ private theorem symmetricTail_limsup_le_neg_rate
             exact Filter.limsup_le_limsup hUnionPointwise
     _ =
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             max
               (scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
@@ -1398,7 +1339,7 @@ private theorem symmetricTail_limsup_le_neg_rate
           positiveParameterFilter := by
             simpa [add_comm] using
               ENNReal.limsup_add_tendsto_zero_right
-                (f := fun ε : PositiveParameter ↦
+                (f := fun ε : PosReal ↦
                   max
                     (scaledLogMassAlong
                       (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
@@ -1406,7 +1347,7 @@ private theorem symmetricTail_limsup_le_neg_rate
                     (scaledLogMassAlong
                       (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                       id R ε))
-                (g := fun ε : PositiveParameter ↦
+                (g := fun ε : PosReal ↦
                   ((ε : ℝ) : EReal) * ENNReal.log (2 : ℝ≥0∞))
                 scaledLogTwoCorrection_tendsto_zero
     _ = max
@@ -1508,14 +1449,14 @@ theorem rescaled_hasLDP
           exact (EReal.bot_lt_add_iff).2 ⟨hRate, hErr⟩
         exact lt_of_lt_of_le hFinite hLower
       have hEventuallyInterval :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             (⊥ : EReal) <
               scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - δ) (x + δ)) ε := by
         exact Filter.eventually_lt_of_lt_liminf hIntervalLiminf
       have hEventuallyMono :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - δ) (x + δ)) ε ≤
@@ -1527,7 +1468,7 @@ theorem rescaled_hasLDP
             (μ := fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
             id hSubset ε
       filter_upwards [hEventuallyInterval, hEventuallyMono] with ε hεInterval hεMono
-      simpa [hyBot] using hεInterval.le.trans hεMono
+      simp [hyBot]
     have hyTop : y ≠ ⊤ := ne_top_of_lt (lt_of_lt_of_le hy le_top)
     let yr : ℝ := y.toReal
     have hyr : ((yr : ℝ) : EReal) = y := by
@@ -1600,14 +1541,14 @@ theorem rescaled_hasLDP
           (centeredInterval_liminf_ge_affineError
             (μ := μ) (X := X) hX hdPos)
       have hEventuallyInterval :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             y <
               scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - d) (x + d)) ε := by
         exact Filter.eventually_lt_of_lt_liminf hIntervalLiminf
       have hEventuallyMono :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - d) (x + d)) ε ≤
@@ -1671,14 +1612,14 @@ theorem rescaled_hasLDP
           (centeredInterval_liminf_ge_affineError
             (μ := μ) (X := X) hX hdPos)
       have hEventuallyInterval :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             y <
               scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - d) (x + d)) ε := by
         exact Filter.eventually_lt_of_lt_liminf hIntervalLiminf
       have hEventuallyMono :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Ioo (x - d) (x + d)) ε ≤
@@ -1694,11 +1635,11 @@ theorem rescaled_hasLDP
   · intro C hC
     by_cases hEmpty : C = ∅
     · have hEventually :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (∅ : Set ℝ) ε = ⊥ := by
-        filter_upwards [Filter.Eventually.of_forall fun ε : PositiveParameter ↦ ε.2] with ε hε
+        filter_upwards [Filter.Eventually.of_forall fun ε : PosReal ↦ ε.2] with ε hε
         have hεE : (0 : EReal) < ((ε : ℝ) : EReal) := by
           exact_mod_cast hε
         rw [scaledLogMassAlong_def]
@@ -1716,7 +1657,7 @@ theorem rescaled_hasLDP
       simpa [hEmpty] using hEmptyLimsup
     by_cases h0 : (0 : ℝ) ∈ C
     · have hEventually :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id C ε ≤ 0 := by
@@ -1784,7 +1725,7 @@ theorem rescaled_hasLDP
             hC hCne h0 hyz with
         ⟨r, hr, hSubset, hTailRateLt⟩
       have hMonoEventually :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id C ε ≤
@@ -1796,7 +1737,7 @@ theorem rescaled_hasLDP
             (μ := fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
             id hSubset ε
       have hTailEventually :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             scaledLogMassAlong
                 (fun ε ↦ (rescaledLaw μ X hX ε : Measure ℝ))
                 id (Set.Iic (-r) ∪ Set.Ici r) ε < z := by

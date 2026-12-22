@@ -12,7 +12,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem inter_eq_of_subset_of_inter_eq {E : Type*} {C N A B : Set E}
+protected theorem inter_eq_of_subset_of_inter_eq {E : Type*} {C N A B : Set E}
     (hCN : C ⊆ N) (hN : N ∩ A = N ∩ B) : C ∩ A = C ∩ B := by
   have h := congrArg (fun S => C ∩ S) hN
   rwa [← inter_assoc, inter_eq_left.mpr hCN, ← inter_assoc, inter_eq_left.mpr hCN] at h
@@ -40,8 +40,8 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
     (hX : IsClosed X) (hY : IsClosed Y)
     (hregX : closure (interior X) = X) (hregY : closure (interior Y) = Y) :
     ∃ f : (ℝ × ℝ) × ℝ → E,
-      IsCylindricalDiagram f spliceSquare (derivedNeighborhood R Γ).space ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
+      IsCylindricalDiagram f Set.symmetricUnitSquare (derivedNeighborhood R Γ).space ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
       (∀ i, f '' section34MarkedRibbon i = (derivedNeighborhood R Γ).space ∩ P i) ∧
       f '' section34MarkedAxis = Γ.space ∧
       f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) =
@@ -57,13 +57,13 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
   have hlocal (k : ℕ) : ∃ H : (ℝ × ℝ) × ℝ → E,
       IsPLHomeomorphOn H spliceCylinder (derivedNeighborhoodCell R (chain.face k)).space ∧
       (∀ t, H (0, t) = chain.cellMap k (0, t)) ∧
-      (∀ T : Set ℝ, H '' (spliceSquare ×ˢ T) = chain.cellMap k '' (spliceSquare ×ˢ T)) ∧
+      (∀ T : Set ℝ, H '' (Set.symmetricUnitSquare ×ˢ T) = chain.cellMap k '' (Set.symmetricUnitSquare ×ˢ T)) ∧
       ∀ i, H '' section34MarkedRibbon i =
         (derivedNeighborhoodCell R (chain.face k)).space ∩ P i := by
     exact exists_marked_cell_page_alignment (chain.cellChart k)
       (chain.firstSheet k) (chain.secondSheet k)
-      (inter_eq_of_subset_of_inter_eq (chain.cellInside k) hNX)
-      (inter_eq_of_subset_of_inter_eq (chain.cellInside k) hNY)
+      (PiecewiseLinear.inter_eq_of_subset_of_inter_eq (chain.cellInside k) hNX)
+      (PiecewiseLinear.inter_eq_of_subset_of_inter_eq (chain.cellInside k) hNY)
       (chain.centerValue k ▸ chain.centerInterior k) (hcross _ (hcenter k))
       (hball₀ _ (hcenter k)) (hball₁ _ (hcenter k)) hX hY hregX hregY
       (chain.cellInside k) hNW₀ hNW₁ hP₀ hP₂ hP₁ hP₃
@@ -120,8 +120,8 @@ theorem CrossingCellChain.exists_untwisted_page_diagram
   refine ⟨f, hf, hends, hstrips', ?_, ?_, ?_, hRN, hΓRN⟩
   · exact hcoref.trans (inter_eq_right.mpr (hΓRN.trans interior_subset))
   · rw [image_union, hstrips' 0, hstrips' 2, ← inter_union_distrib_left, hW₀]
-    exact (inter_eq_of_subset_of_inter_eq hRN hNW₀).symm
+    exact (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hRN hNW₀).symm
   · rw [image_union, hstrips' 1, hstrips' 3, ← inter_union_distrib_left, hW₁]
-    exact (inter_eq_of_subset_of_inter_eq hRN hNW₁).symm
+    exact (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hRN hNW₁).symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

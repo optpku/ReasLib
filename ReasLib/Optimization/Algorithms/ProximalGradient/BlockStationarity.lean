@@ -209,7 +209,6 @@ lemma BlockStationarity.residual_eq_zero_iff
       x
       i
 
-
 end
 
 section
@@ -225,13 +224,13 @@ variable {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}
 -- predicate must use the ℓ² geometry on the raw tuple. The transported norm and scalar
 -- norm law take precedence over their ordinary Pi counterparts only in this section.
 -- Local instance justification (noncanonical choice): Fréchet derivatives on the raw tuple must use the transported ℓ² seminorm.
-local instance (priority := 2000) : SeminormedAddCommGroup ((i : ι) → Ei i) :=
-  rawTupleNormedAddCommGroup.toSeminormedAddCommGroup
+attribute [local instance 2000] rawTupleSeminormedAddCommGroup
 
 -- Local instance justification (noncanonical choice): the raw tuple has the Euclidean norm and pairing for these derivative and stationarity proofs.
 attribute [local instance 2000] rawTupleNormedAddCommGroup rawTupleNormedSpace
   rawTupleInnerProductSpace rawTupleCompleteSpace
 
+omit [Fintype ι] [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional in
 /-- The product-topology interior of `effective_domain f` is contained in the interior for the transported ℓ² norm. -/
 private lemma memInteriorEffectiveDomain_of_rawMemInterior
     {f : ((i : ι) → Ei i) → EReal} {x : (i : ι) → Ei i}
@@ -239,6 +238,7 @@ private lemma memInteriorEffectiveDomain_of_rawMemInterior
     x ∈ interior (effective_domain f) := by
   simpa using hx
 
+omit [Fintype ι] [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional in
 /-- The translated one-block update differs from the base point by the
 singleton block insertion of the translated coordinate. -/
 private lemma blockCoordinateUpdate_sub_eq_single
@@ -252,6 +252,7 @@ private lemma blockCoordinateUpdate_sub_eq_single
     simp [block_coordinate_update]
   · simp [block_coordinate_update, hij]
 
+omit hrawTupleFiniteDimensional in
 /-- If every block has a Euclidean subgradient, the tuple lies in the effective domain of
 the separable sum of the block penalties. -/
 private lemma mem_effectiveDomain_separableSum_of_forall_memEuclideanSubdifferential
@@ -267,6 +268,7 @@ private lemma mem_effectiveDomain_separableSum_of_forall_memEuclideanSubdifferen
     exact hmem.1
   exact mem_effective_domain.mp hi
 
+omit [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional in
 /-- Replacing one coordinate by another finite block value preserves the
 effective domain of the block-separable penalty. -/
 private lemma blockCoordinateUpdate_mem_effectiveDomain_separableSum
@@ -295,6 +297,7 @@ private lemma blockCoordinateUpdate_mem_effectiveDomain_separableSum
     -- All inactive blocks keep their original finite values.
     simpa [block_coordinate_update_apply_ne, hji] using mem_effective_domain.mp hxj
 
+omit [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional in
 /-- Changing one coordinate updates the aggregate separable penalty by
 exactly the corresponding blockwise `toReal` difference. -/
 private lemma separableSum_toRealDiff_blockCoordinateUpdate
@@ -341,7 +344,7 @@ private lemma separableSum_toRealDiff_blockCoordinateUpdate
             dsimp [y]
             rw [block_coordinate_update_apply_same]
             abel
-          simpa [y, hsame]
+          simp [y]
         · refine Finset.sum_congr rfl ?_
           intro j hj
           have hji : j ≠ i := (Finset.mem_erase.mp hj).1
@@ -350,6 +353,8 @@ private lemma separableSum_toRealDiff_blockCoordinateUpdate
   rw [hsum_x, hsum_y, hsum_x_split, hsum_y_split]
   linarith
 
+omit [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional
+    [(i : ι) → NormedAddCommGroup (Ei i)] in
 /-- For two feasible points, the aggregate separable-sum real-value
 difference is the sum of the coordinatewise real-value differences. -/
 private lemma separableSum_toRealDiff_eq_sum_coordinateDiff
@@ -364,6 +369,7 @@ private lemma separableSum_toRealDiff_eq_sum_coordinateDiff
     separableSum_eq_coe_sum_toReal_of_mem_effective_domain (g := g) hg_proper hx, EReal.toReal_coe, EReal.toReal_coe]
   rw [Finset.sum_sub_distrib]
 
+omit hrawTupleFiniteDimensional in
 /-- Evaluating the ambient tuple-space Riesz functional on a singleton
 block direction recovers the block Riesz pairing on that coordinate. -/
 private lemma ambientToDual_apply_single_eq_blockToDual_apply
@@ -378,6 +384,7 @@ private lemma ambientToDual_apply_single_eq_blockToDual_apply
     simp [Pi.single_eq_of_ne hij]
   · simp
 
+omit [Fintype ι] hrawTupleFiniteDimensional in
 /-- Differentiating the raw one-block update in the coordinate variable
 recovers the singleton insertion map. -/
 private lemma rawBlockCoordinateUpdate_hasFDerivAt
@@ -399,6 +406,7 @@ private lemma rawBlockCoordinateUpdate_hasFDerivAt
   rw [hrewrite]
   simpa using hasFDerivAt_update x (i := j) (y := x j)
 
+omit [Fintype ι] hrawTupleFiniteDimensional in
 /-- The singleton insertion map is exactly the canonical
 `ContinuousLinearMap.single`. -/
 private lemma rawSingletonLinearMap_eq_single
@@ -413,6 +421,7 @@ private lemma rawSingletonLinearMap_eq_single
     simp
   · simp [hij]
 
+omit [Fintype ι] hrawTupleFiniteDimensional in
 /-- Differentiating the raw one-block update in the coordinate variable
 recovers the canonical singleton insertion map. -/
 private lemma rawBlockCoordinateUpdate_hasFDerivAt_single
@@ -426,6 +435,7 @@ private lemma rawBlockCoordinateUpdate_hasFDerivAt_single
   simpa [rawSingletonLinearMap_eq_single (Ei := Ei) j] using
     rawBlockCoordinateUpdate_hasFDerivAt (Ei := Ei) x j
 
+omit [Fintype ι] hrawTupleFiniteDimensional in
 /-- Translating the one-block slice from displacement `0` to the actual
 coordinate `x_j` preserves the prescribed block derivative. -/
 private lemma translatedBlockCoordinateSlice_hasFDerivAt
@@ -465,6 +475,7 @@ private lemma translatedBlockCoordinateSlice_hasFDerivAt
       hblockAt
       hsub)
 
+omit hrawTupleFiniteDimensional in
 /-- Composing the ambient tuple-space Riesz functional with the
 singleton block insertion recovers the block Riesz functional on the chosen coordinate. -/
 private lemma ambientToDual_comp_blockSingle_eq_blockToDual
@@ -607,6 +618,7 @@ private lemma negGradientDual_apply_single_eq_negativeBlockPairing
     _ = inner ℝ (-(block_gradient j xPoint)) d := by
           simp [InnerProductSpace.toDualMap_apply_apply, hcoord]
 
+omit [(i : ι) → InnerProductSpace ℝ (Ei i)] hrawTupleFiniteDimensional in
 /-- A real-valued support inequality for the aggregate separable sum
 rewrites back to the corresponding `EReal` subgradient inequality. -/
 private lemma separableSumSupport_toERealInequality
@@ -617,7 +629,8 @@ private lemma separableSumSupport_toERealInequality
     {r : ℝ}
     (hreal : r ≤ (separableSum g y).toReal - (separableSum g x).toReal) :
     separableSum g y ≥ separableSum g x + ((r : ℝ) : EReal) := by
-  let hsep_proper : IsProperExtendedRealFunction (separableSum g) := separableSum_proper g hg_proper
+  let hsep_proper : IsProperExtendedRealFunction (separableSum g) :=
+    separableSum_proper g (hf_proper := hg_proper)
   have hx_ne_bot : separableSum g x ≠ ⊥ := hsep_proper.ne_bot x
   have hy_ne_bot : separableSum g y ≠ ⊥ := hsep_proper.ne_bot y
   have hx_ne_top : separableSum g x ≠ ⊤ := (mem_effective_domain.mp hx).ne
@@ -633,6 +646,7 @@ private lemma separableSumSupport_toERealInequality
     (EReal.coe_toReal hx_ne_top hx_ne_bot).symm]
   simpa [EReal.coe_add, add_comm, add_left_comm, add_assoc] using hcoe
 
+omit [Fintype ι] hrawTupleFiniteDimensional in
 /-- A real-valued block support inequality rewrites back to the
 `EReal` subgradient inequality on the active block. -/
 private lemma blockSupport_toERealInequality
@@ -705,7 +719,7 @@ private lemma BlockStationarity.block_support_of_subgradient
   have haggReal :
       negDeriv (y - x) ≤ (separableSum g y).toReal - (separableSum g x).toReal :=
     subgradient_eval_le_toReal_sub (separableSum g) x y
-      (fun z _ ↦ (separableSum_proper g hg_proper).ne_bot z) hxSep hy hnegSub
+      (fun z _ ↦ (separableSum_proper g (hf_proper := hg_proper)).ne_bot z) hxSep hy hnegSub
   calc
     inner ℝ (-(block_gradient i x)) (yi - x i) =
         negDeriv (Pi.single i (yi - x i)) := by

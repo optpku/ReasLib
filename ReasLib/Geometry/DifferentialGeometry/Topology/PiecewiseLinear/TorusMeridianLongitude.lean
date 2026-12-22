@@ -137,8 +137,8 @@ theorem exists_primitive_longitude_coordinates_of_meridian_disk
         (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, frontier T)))
       eQ (integralSingularHomologyMap 1 ρ (eJ.symm 1)) = 1 ∨
         eQ (integralSingularHomologyMap 1 ρ (eJ.symm 1)) = -1 := by
-  obtain ⟨eJ⟩ := hJ.nonempty_integralSingularHomology_one_equiv_int
-  obtain ⟨eQ⟩ := hQ.nonempty_integralSingularHomology_one_equiv_int
+  obtain ⟨eJ⟩ := hJ.nonempty_integralSingularHomologyOne_equiv_int
+  obtain ⟨eQ⟩ := hQ.nonempty_integralSingularHomologyOne_equiv_int
   exact ⟨eJ, eQ,
     longitude_generator_eq_one_or_neg_one_of_meridian_disk hT hJ hQ φ hJT hcarry hD hDT q
       hfiber eJ eQ⟩

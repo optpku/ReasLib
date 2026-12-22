@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/TailJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.JetCoordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.SpatialCalculus
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TailSpaceToC0
 import ReasLib.Analysis.FluidMechanics.NavierStokes.JetEvolution
@@ -20,9 +21,7 @@ open scoped Topology ContDiff BigOperators
 open scoped Topology ContDiff ZeroAtInfty
 open scoped Topology ContDiff ZeroAtInfty BigOperators
 
-abbrev Index (n a : ℕ) := Σ k : Fin (a + 1), Fin k.val → Fin n
-
-abbrev Data (n a : ℕ) := Index n a → compatible n
+abbrev Data (n a : ℕ) := jetIndex n a → compatible n
 
 def gradient {n a : ℕ} (J : Data n a) (k : Fin a)
     (w : Fin k.val → Fin n) (X : Coord n) : Coord n →L[ℝ] ℝ :=
@@ -85,7 +84,7 @@ theorem gradient_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n
     (fun u v X => gradient_sub u v k w X) (fun u X => norm_gradient_le u k w X) hF
 
 theorem component_tendstoUniformly {n a : ℕ} {F : ℕ → Data n a} {f : Data n a}
-    (hF : Tendsto F atTop (𝓝 f)) (i : Index n a) :
+    (hF : Tendsto F atTop (𝓝 f)) (i : jetIndex n a) :
     TendstoUniformly (fun j X => (F j i).val.1 X) (fun X => (f i).val.1 X) atTop := by
   apply ZeroAtInftyContinuousMap.tendsto_iff_tendstoUniformly.mp
   exact ((continuous_fst.comp continuous_subtype_val).tendsto (f i)).comp
@@ -106,17 +105,6 @@ def entry {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k ≤ a)
 
 def value {n a : ℕ} (J : compatibleJets n a) : Coord n → ℝ :=
   fun X => (entry J 0 (Nat.zero_le a) Fin.elim0).val.1 X
-
-def wordPartial {n : ℕ} : {k : ℕ} → (Fin k → Fin n) → (Coord n → ℝ) → Coord n → ℝ
-  | 0, _, f => f
-  | _ + 1, w, f => SpatialCalculus.partialD (w 0) (wordPartial (Fin.tail w) f)
-
-@[simp] theorem wordPartial_nil {n : ℕ} (w : Fin 0 → Fin n) (f : Coord n → ℝ) :
-    wordPartial w f = f := rfl
-
-@[simp] theorem wordPartial_cons {n k : ℕ} (i : Fin n) (w : Fin k → Fin n)
-    (f : Coord n → ℝ) : wordPartial (Fin.cons i w) f =
-      SpatialCalculus.partialD i (wordPartial w f) := by simp [wordPartial]
 
 theorem entry_hasFDerivAt {n a : ℕ} (J : compatibleJets n a) (k : ℕ) (hk : k < a)
     (w : Fin k → Fin n) (X : Coord n) :
@@ -146,15 +134,11 @@ theorem contDiff_entry {n a : ℕ} (J : compatibleJets n a) (r k : ℕ)
 theorem contDiff_value {n a : ℕ} (J : compatibleJets n a) : ContDiff ℝ a (value J) :=
   contDiff_entry J a 0 (by omega) Fin.elim0
 
-theorem compatible_ext {n : ℕ} {f g : compatible n}
-    (he : ∀ X, f.val.1 X = g.val.1 X) : f = g :=
-  _root_.OAI.VelocityDetection.TailSpace.ext_fun he
-
 theorem value_injective {n a : ℕ} : Function.Injective (@value n a) := by
   intro J K hjk
   apply Subtype.ext
   funext ⟨⟨k, hk⟩, w⟩
-  apply compatible_ext
+  apply TailSpace.ext_fun
   intro X
   change (entry J k (by omega) w).val.1 X = (entry K k (by omega) w).val.1 X
   rw [congrFun (entry_eq_wordPartial J k (by omega) w) X,

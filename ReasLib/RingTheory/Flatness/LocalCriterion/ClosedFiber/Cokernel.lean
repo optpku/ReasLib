@@ -17,6 +17,7 @@ public import ReasLib.RingTheory.RingHom.Local.Quotient
 # Flat Cokernels from Closed-Fiber Injectivity
 
 @stack 00ME
+@stack 00ML
 
 This leaf upgrades the closed-fiber injectivity criterion to all finitely
 generated ideal quotients.  The resulting universal injectivity makes the
@@ -49,7 +50,7 @@ theorem flat_quotient (I : Ideal R) :
   let e : (M ⧸ (I • (⊤ : Submodule R M))) ≃ₗ[R ⧸ I] ((R ⧸ I) ⊗[R] M) :=
     (TensorProduct.quotTensorEquivQuotSMul M I).symm.extendScalarsOfSurjective
       Ideal.Quotient.mk_surjective
-  letI : Module.Flat (R ⧸ I) ((R ⧸ I) ⊗[R] M) := hTensor
+  let : Module.Flat (R ⧸ I) ((R ⧸ I) ⊗[R] M) := hTensor
   exact Module.Flat.of_linearEquiv e
 
 /-- Quotienting a module first by `I` and then by the image of `J` agrees
@@ -269,8 +270,8 @@ theorem quotientSource_mod_maximalIdeal_injective
   let J : Ideal S := Ideal.map (algebraMap R S) I
   let Q : Type u := R ⧸ I
   let T : Type v := S ⧸ J
-  letI : IsLocalRing Q := IsLocalRing.quotient I htop
-  letI : Algebra Q T :=
+  let : IsLocalRing Q := IsLocalRing.quotient I htop
+  let : Algebra Q T :=
     Ideal.Quotient.algebraQuotientOfLEComap
       (R := R) (A := S) (p := I) (P := J) Ideal.le_comap_map
   let e := quotientSourceEquiv (R := R) (S := S) (N := N) I
@@ -347,19 +348,19 @@ theorem reduceModIdeal_injective
   let J : Ideal S := Ideal.map (algebraMap R S) I
   let Q : Type u := R ⧸ I
   let T : Type v := S ⧸ J
-  letI : IsLocalRing Q := IsLocalRing.quotient I htop
+  let : IsLocalRing Q := IsLocalRing.quotient I htop
   have hI_le : I ≤ maximalIdeal R := IsLocalRing.le_maximalIdeal htop
   have hJ_lt_top : J < ⊤ :=
     lt_of_le_of_lt (Ideal.map_mono hI_le)
       (IsLocalRing.map_maximalIdeal_lt_top (algebraMap R S))
-  letI : IsLocalRing T := IsLocalRing.quotient J hJ_lt_top.ne
-  letI : IsNoetherianRing T :=
+  let : IsLocalRing T := IsLocalRing.quotient J hJ_lt_top.ne
+  let : IsNoetherianRing T :=
     isNoetherianRing_of_surjective S T
       (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
-  letI : Algebra Q T :=
+  let : Algebra Q T :=
     Ideal.Quotient.algebraQuotientOfLEComap
       (R := R) (A := S) (p := I) (P := J) Ideal.le_comap_map
-  letI : IsLocalHom (algebraMap Q T) := by
+  let : IsLocalHom (algebraMap Q T) := by
     change IsLocalHom
       (Ideal.quotientMap J (algebraMap R S) Ideal.le_comap_map)
     exact IsLocalHom.quotient Ideal.le_comap_map hJ_lt_top.ne
@@ -376,13 +377,13 @@ theorem reduceModIdeal_injective
     rw [← hmax]
     exact quotientSource_mod_maximalIdeal_injective
       (R := R) (S := S) (M := M) (N := N) f (I := I) htop hf
-  letI : Module.Flat Q (M ⧸ (I • (⊤ : Submodule R M))) :=
+  let : Module.Flat Q (M ⧸ (I • (⊤ : Submodule R M))) :=
     flat_quotient (R := R) (M := M) I
-  letI : Module.Finite S (N ⧸ (J • (⊤ : Submodule S N))) := by infer_instance
-  letI : Module.Finite T (N ⧸ (J • (⊤ : Submodule S N))) :=
+  let : Module.Finite S (N ⧸ (J • (⊤ : Submodule S N))) := by infer_instance
+  let : Module.Finite T (N ⧸ (J • (⊤ : Submodule S N))) :=
     Module.Finite.of_restrictScalars_finite S T
       (N ⧸ (J • (⊤ : Submodule S N)))
-  letI : IsScalarTower Q T (N ⧸ (J • (⊤ : Submodule S N))) :=
+  let : IsScalarTower Q T (N ⧸ (J • (⊤ : Submodule S N))) :=
     IsScalarTower.of_compHom Q T (N ⧸ (J • (⊤ : Submodule S N)))
   have hg : Function.Injective g :=
     LinearMap.ClosedFiber.injective_of_mod_maximalIdeal_injective

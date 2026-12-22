@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.ScalarControl
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.RecenteringMetric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Neck.PointwiseRecentering
 
 set_option autoImplicit false
 noncomputable section
@@ -29,20 +30,6 @@ private theorem recentering_precision_bounds {δ : ℝ} (hδ : 0 < δ)
   apply (mul_le_mul_iff_right₀ hδ).mp
   field_simp
   linarith
-
-private theorem recentering_scaled_error_bound {δ c : ℝ} (hδ : 0 < δ)
-    (hsmall : δ ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * δ) :
-    0 < c ∧ c * δ + |c - 1| * Real.sqrt 3 < 20000 * δ := by
-  have hc := abs_le.mp he
-  have hroot : Real.sqrt 3 ≤ 2 := by
-    rw [Real.sqrt_le_iff]
-    norm_num
-  have hcorr := mul_le_mul_of_nonneg_left hroot (abs_nonneg (c - 1))
-  constructor
-  · linarith
-  · have hcδ : c * δ ≤ 2 * δ :=
-      mul_le_mul_of_nonneg_right (by linarith : c ≤ 2) hδ.le
-    nlinarith
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -76,7 +63,7 @@ def recentered (d : normalizedDatum g x₀ δ k) (hk : 2 ≤ k)
     d.scalar_pos_of_controlled hk herr _ (d.offset_mem_controlled hσ)
   have hratio : |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤
       4323 * δ := d.abs_scalar_ratio_sub_one_le hk hδhalf _ (d.offset_mem_controlled hσ)
-  have hbound := recentering_scaled_error_bound d.precision_pos hsmall hratio
+  have hbound := Internal.pointwise_scaled_error_bound d.precision_pos hsmall hratio
   have he := metricDerivENormSupOn_scaleMetric_left_lt (controlledCylinder (20000 * δ)) k
     (metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀)
     (div_pos hq d.scalar_pos) (recenteringMetric hσ hfit d.normalizedMetric)

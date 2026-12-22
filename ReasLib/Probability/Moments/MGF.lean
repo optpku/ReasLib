@@ -302,7 +302,7 @@ lemma integrable_of_integrable_exp_all {Ω : Type*} [MeasurableSpace Ω]
     Integrable Y μ := by
   have h_set_eq : integrableExpSet Y μ = Set.univ := by
     ext t
-    simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    simp only [integrableExpSet, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact h t
   have h_interior : (0 : ℝ) ∈ interior (integrableExpSet Y μ) := by
     rw [h_set_eq, interior_univ]

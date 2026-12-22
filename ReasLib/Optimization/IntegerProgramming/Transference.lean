@@ -194,8 +194,7 @@ theorem Matrix.exists_short_inv_transpose_intVector
   have hcast_d :
       Int.cast ∘ d = V.map (Int.castRingHom ℝ) *ᵥ Pi.single i 1 := by
     funext j
-    simpa [d] using
-      (RingHom.map_mulVec (Int.castRingHom ℝ) V (Pi.single i 1) j)
+    simp [d]
   have hAq : A.transpose *ᵥ q = Int.cast ∘ d := by
     calc
       A.transpose *ᵥ q =

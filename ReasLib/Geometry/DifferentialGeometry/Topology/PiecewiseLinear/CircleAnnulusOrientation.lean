@@ -116,18 +116,6 @@ theorem exists_loopCircle_param_of_arc_decomposition
     rw [h]
     norm_num
 
-theorem exists_pair_ne_of_isPLSphere_one {S : Set E}
-    (hS : IsPLSphere 1 S) : ∃ x ∈ S, ∃ y ∈ S, x ≠ y := by
-  obtain ⟨f, hf⟩ := hS
-  have h0 : (Pi.single (0 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨1, by simp⟩⟩
-  have h1 : (Pi.single (1 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
-    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨0, by simp⟩⟩
-  refine ⟨f _, hf.bijOn.mapsTo h0, f _, hf.bijOn.mapsTo h1, fun h => ?_⟩
-  have heq := hf.bijOn.injOn h0 h1 h
-  have hval := congrFun heq (0 : Fin 3)
-  simp at hval
-
 noncomputable def circleConj (g : loopCircle → E) (u : E → E) : loopCircle → loopCircle :=
   Function.invFunOn g Set.univ ∘ (u ∘ g)
 

@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLength.DistanceGrowth
 
 noncomputable section
 open Set Filter
@@ -20,16 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (F : PointedFlowData (I := I) ancientTimeInterval)
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-
-omit [I.Boundaryless] in
-private theorem ancient_length_nonneg
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p x : F.M)
-    {tau : ℝ} (htau : 0 < tau) : 0 ≤ redLength F.S 0 p x tau := by
-  obtain ⟨C, hC⟩ := hF.globalScalarBound
-  apply div_nonneg _ (by positivity)
-  apply lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
-  intro r hr w
-  simpa only [zero_sub] using (hC (-r) (neg_nonpos.mpr hr.1) w).1
 
 theorem normGradSqFun_ancient_redLength_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p x : F.M)
@@ -57,7 +48,7 @@ theorem normGradSqFun_ancient_redLength_le
       ENNReal.ofReal_toReal (riemannianEDistOf_ne_top (F.S.base.metric (-tau)) y z)] at he
     simpa only [edist_dist, Real.dist_eq, ENNReal.coe_nnreal_eq] using he
   have h := Geometry.Riemannian.grad_norm_sq_le_of_sqrt_lipschitz
-    (F.S.base.metric (-tau)) (ancient_length_nonneg F hF p · htau) hLip x
+    (F.S.base.metric (-tau)) (Internal.ancient_reduced_length_nonneg F hF p · htau) hLip x
   calc
     _ ≤ 4 * (K : ℝ) ^ 2 * redLength F.S 0 p x tau := h
     _ = _ := by
@@ -114,7 +105,7 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
     linarith only [(abs_le.mp hh).1]
   have hqa : redLength F.S 0 p x a ≤ (A + B * r) ^ 2 := by
     have hh := (sq_le_sq₀ (Real.sqrt_nonneg _) (by positivity)).mpr hroot
-    rwa [Real.sq_sqrt (ancient_length_nonneg F hF p x ha)] at hh
+    rwa [Real.sq_sqrt (Internal.ancient_reduced_length_nonneg F hF p x ha)] at hh
   have hqt : redLength F.S 0 p x tau ≤ K * redLength F.S 0 p x a := by
     have hh := redLength_le_mul_on_rescaled_time_interval F hF p x ha
       (T := b / a) (t := tau / a)
@@ -129,7 +120,8 @@ theorem exists_ancient_perelmanDensity_gradient_le_linear_distance
   let u := DifferentialGeometry.Analysis.Entropy.Perelman.perelmanDensity (Module.finrank ℝ E) tau (fun y => redLength F.S 0 p y tau) x
   have hu : 0 ≤ u := (mul_pos (Entropy.prefactor_pos _ ht) (Real.exp_pos _)).le
   have hdiv : 3 * redLength F.S 0 p x tau / tau ≤ 3 * redLength F.S 0 p x tau / a :=
-    div_le_div_of_nonneg_left (mul_nonneg (by norm_num) (ancient_length_nonneg F hF p x ht)) ha htau.1
+    div_le_div_of_nonneg_left
+      (mul_nonneg (by norm_num) (Internal.ancient_reduced_length_nonneg F hF p x ht)) ha htau.1
   have hg := normGradSqFun_ancient_perelmanDensity_le F hF p x ht
   have hsqC : ((C : ℝ) * (1 + r) * u) ^ 2 =
       (3 * K / a) * ((A + B) * (1 + r)) ^ 2 * u ^ 2 := by

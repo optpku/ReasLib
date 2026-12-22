@@ -14,7 +14,7 @@ noncomputable section
 namespace ForcedComputation.VelocityDetector
 
 theorem torusHeatKernel_after_one (hK : TorusHeatInput) {t : ℝ} (ht : 1 ≤ t)
-    (x : ShearFlows.Plane) : torusHeatKernel t x ≤ 16 := by
+    (x : Plane) : torusHeatKernel t x ≤ 16 := by
   have ht₀ : 0 < t := by linarith
   have hπ := Real.pi_gt_three
   have hq : 1 / (4 * Real.pi * t) ≤ (1 : ℝ) := by
@@ -35,7 +35,7 @@ theorem torusHeatKernel_after_one (hK : TorusHeatInput) {t : ℝ} (ht : 1 ≤ t)
     _ ≤ 16 := by nlinarith [Real.sqrt_nonneg (1 / (4 * Real.pi * t))]
 
 theorem torusHeatKernel_separated (hK : TorusHeatInput) {t d : ℝ}
-    (ht : 0 < t) (hd : 0 < d) (x : ShearFlows.Plane)
+    (ht : 0 < t) (hd : 0 < d) (x : Plane)
     (hx : d ^ 2 ≤ torusDistanceSq x) : torusHeatKernel t x ≤ 8 + 64 / d ^ 2 := by
   have hπ := Real.pi_gt_three
   have hq : 1 / (4 * Real.pi * t) ≤ t⁻¹ := by
@@ -72,7 +72,7 @@ theorem torusHeatKernel_separated (hK : TorusHeatInput) {t d : ℝ}
     _ = 8 + 64 / d ^ 2 := by ring
 
 theorem torusHeatKernel_detector_bounds (hK : TorusHeatInput) {t : ℝ} (ht : 0 < t)
-    (x : ShearFlows.Plane) :
+    (x : Plane) :
     (1 ≤ t ∨ (1 / 32 : ℝ) ^ 2 ≤ torusDistanceSq x → torusHeatKernel t x < 1000000000) ∧
     (1 ≤ t ∨ (1 / 16 : ℝ) ^ 2 ≤ torusDistanceSq x → torusHeatKernel t x < 100000000) := by
   constructor

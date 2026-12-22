@@ -83,7 +83,7 @@ private lemma condExp_limitSlice_toLp_eq
     ∃ h_memLp : MemLp (μ[(Xtilde t : Ω → ℝ) | ℱ s]) (ENNReal.ofReal p) μ,
       h_memLp.toLp (μ[(Xtilde t : Ω → ℝ) | ℱ s]) = Xtilde s := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
   rcases hlimit s with ⟨h_memLpSeq_s, h_tendsto_s⟩
   rcases hlimit t with ⟨h_memLpSeq_t, h_tendsto_t⟩
   let Y : Ω → ℝ := μ[(Xtilde t : Ω → ℝ) | ℱ s]
@@ -164,7 +164,7 @@ public theorem exists_martingale_of_timewise_lp_limit
           ∃ h_memLp : MemLp (Y t) (ENNReal.ofReal p) μ,
             h_memLp.toLp (Y t) = Xtilde t) := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
   let Y : NNReal → Ω → ℝ := fun t ω ↦ μ[(Xtilde t : Ω → ℝ) | ℱ t] ω
   have hY_repr :
       ∀ t : NNReal,
@@ -220,7 +220,7 @@ private lemma tendstoInLp_partOneRepresentative
     letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
     TendstoInLp (ENNReal.ofReal p) μ (fun n ↦ X n t) (Y t) := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
   rcases hlimit t with ⟨h_memLpSeq, h_tendsto⟩
   rcases hY_repr t with ⟨h_memLp, h_repr⟩
   refine ⟨h_memLpSeq, h_memLp, ?_⟩
@@ -265,7 +265,7 @@ private lemma aeEq_partOneRepresentative_of_ae_tendsto_subsequence
       ∀ t : NNReal, ∀ᵐ ω ∂μ, Tendsto (fun k ↦ X (φ k) t ω) atTop (nhds (Xc t ω))) :
     ∀ t : NNReal, Xc t =ᵐ[μ] Y t := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp
   intro t
   have hY_tendsto :
       TendstoInLp (ENNReal.ofReal p) μ (fun n ↦ X n t) (Y t) :=
@@ -606,7 +606,7 @@ private lemma eventually_smallELpNormDifferenceAtIntegerHorizon
     ∃ N : ℕ, ∀ m ≥ N, ∀ n ≥ N,
       eLpNorm (X m (k + 1) - X n (k + 1)) (ENNReal.ofReal p) μ ≤ ENNReal.ofReal ε := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp.le
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp.le
   let t : NNReal := (k + 1 : NNReal)
   have hε2 : 0 < ε / 2 := by linarith
   have hsmall :
@@ -1138,7 +1138,7 @@ public theorem exists_continuous_martingale_modification_of_timewise_lp_limit
             ⟨by simpa only [ENNReal.ofReal_one] using ENNReal.ofReal_le_ofReal hp.le⟩
           TendstoInLp (ENNReal.ofReal p) μ (fun n ↦ X n t) (Xc t)) := by
   -- Local instance justification (proof-local temporary data): the explicit real exponent bound supplies the Fact required by the Lp topology.
-  letI : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp.le
+  let : Fact (1 ≤ ENNReal.ofReal p) := fact_one_le_ofReal_of_one_le hp.le
   rcases exists_martingale_of_timewise_lp_limit hX hp.le hlimit with ⟨Y, hY_mart, hY_repr⟩
   -- Use the measurable `limsup` to obtain an adapted representative.
   rcases exists_aeContinuous_limsup_subsequence hX hcont hp hlimit with

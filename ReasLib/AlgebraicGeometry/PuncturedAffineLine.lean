@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.OpenImmersion
@@ -29,21 +30,14 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.PuncturedAffineLine
 
-/-- The affine line `Spec ℤ[t]`. -/
-abbrev affineLine : Scheme :=
-  Spec (CommRingCat.of (Polynomial ℤ))
-
 /-- The punctured affine line `Spec ℤ[t][1/t]`. -/
 abbrev puncturedAffineLine : Scheme :=
   Spec (CommRingCat.of (Localization.Away (Polynomial.X : Polynomial ℤ)))
 
 /-- The canonical open immersion `Spec ℤ[t][1/t] ⟶ Spec ℤ[t]`. -/
-abbrev hom : puncturedAffineLine ⟶ affineLine :=
+abbrev hom : puncturedAffineLine ⟶ Scheme.polynomialLine ℤ :=
   Spec.map (CommRingCat.ofHom
     (algebraMap (Polynomial ℤ) (Localization.Away (Polynomial.X : Polynomial ℤ))))
-
-/-- The affine line `Spec ℤ[t]` is an integral scheme. -/
-instance instIsIntegralAffineLine : IsIntegral affineLine := inferInstance
 
 /-- The open immersion `hom` is surjective on stalks. -/
 instance instSurjectiveOnStalks : SurjectiveOnStalks hom := inferInstance

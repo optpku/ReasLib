@@ -33,24 +33,24 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 variable {O O' : Sheaf J CommRingCat.{w}}
 variable (b : O ⟶ O')
-variable {P : PresheafOfModules (ringSheaf J O).obj}
-variable {Q : PresheafOfModules (ringSheaf J O').obj}
+variable {P : PresheafOfModules (Sheaf.ringSheafOfComm O).obj}
+variable {Q : PresheafOfModules (Sheaf.ringSheafOfComm O').obj}
 
 /-- A presheaf morphism into a restricted target descends to the corresponding morphism between
 module sheafifications. -/
 noncomputable def mapToRestriction
-    (f : P ⟶ (PresheafOfModules.restrictScalars (ringSheafMap b).hom).obj Q) :
+    (f : P ⟶ (PresheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap b).hom).obj Q) :
     (moduleSheafification O).obj P ⟶
       (restrictionAlong b).obj ((moduleSheafification O').obj Q) :=
   ((moduleSheafificationAdjunction O).homEquiv
     P ((restrictionAlong b).obj ((moduleSheafification O').obj Q))).symm
       (f ≫
-        (PresheafOfModules.restrictScalars (ringSheafMap b).hom).map
+        (PresheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap b).hom).map
           ((moduleSheafificationUnit O').app Q))
 
 /-- Restrict a module presheaf before sheafifying it over the source ring sheaf. -/
 abbrev restrictThenSheafify (b : O ⟶ O') :=
-  PresheafOfModules.restrictScalars (ringSheafMap b).hom ⋙ moduleSheafification O
+  PresheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap b).hom ⋙ moduleSheafification O
 
 /-- Sheafify a module presheaf over the target ring sheaf and then restrict scalars. -/
 abbrev sheafifyThenRestrict (b : O ⟶ O') :=
@@ -59,7 +59,7 @@ abbrev sheafifyThenRestrict (b : O ⟶ O') :=
 /-- The canonical adjunction comparison from sheafification after restriction to restriction
 after sheafification. -/
 noncomputable def restrictionComparison (b : O ⟶ O')
-    (Q : PresheafOfModules (ringSheaf J O').obj) :
+    (Q : PresheafOfModules (Sheaf.ringSheafOfComm O').obj) :
     (restrictThenSheafify b).obj Q ⟶ (sheafifyThenRestrict b).obj Q :=
   mapToRestriction b (𝟙 _)
 

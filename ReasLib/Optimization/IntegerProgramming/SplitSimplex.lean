@@ -168,7 +168,7 @@ lemma x1Cut_validOnBranches :
     rcases (mem_split_branch_lower_iff).1 hv with ⟨hvP, hvSplit⟩
     rcases (mem_polyhedron_iff).1 hvP with ⟨hyx1, hyx2, hsum, hy⟩
     have hx1le : v 0 ≤ 0 := by
-      simpa [x1Split, split_dot_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
+      simpa [x1Split, Int.realDotProduct_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
     have hyEq : v 2 = 0 := by
       linarith
     have hthree : 3 * v 2 ≤ v 0 := by
@@ -180,7 +180,7 @@ lemma x1Cut_validOnBranches :
     rcases (mem_split_branch_upper_iff).1 hv with ⟨hvP, hvSplit⟩
     rcases (mem_polyhedron_iff).1 hvP with ⟨hyx1, hyx2, hsum, hy⟩
     have hx1ge : 1 ≤ v 0 := by
-      simpa [x1Split, split_dot_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
+      simpa [x1Split, Int.realDotProduct_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
     have hthreeToOne : 3 * v 2 ≤ 1 := by
       linarith
     have hthree : 3 * v 2 ≤ v 0 := by
@@ -211,7 +211,7 @@ lemma x2Cut_validOnBranches :
     rcases (mem_split_branch_lower_iff).1 hv with ⟨hvP, hvSplit⟩
     rcases (mem_polyhedron_iff).1 hvP with ⟨hyx1, hyx2, hsum, hy⟩
     have hx2le : v 1 ≤ 0 := by
-      simpa [x2Split, split_dot_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
+      simpa [x2Split, Int.realDotProduct_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
     have hyEq : v 2 = 0 := by
       linarith
     have hthree : 3 * v 2 ≤ v 1 := by
@@ -223,7 +223,7 @@ lemma x2Cut_validOnBranches :
     rcases (mem_split_branch_upper_iff).1 hv with ⟨hvP, hvSplit⟩
     rcases (mem_polyhedron_iff).1 hvP with ⟨hyx1, hyx2, hsum, hy⟩
     have hx2ge : 1 ≤ v 1 := by
-      simpa [x2Split, split_dot_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
+      simpa [x2Split, Int.realDotProduct_eq_sum, Fin.sum_univ_three, Matrix.cons_val_two] using hvSplit
     have hthreeToOne : 3 * v 2 ≤ 1 := by
       linarith
     have hthree : 3 * v 2 ≤ v 1 := by
@@ -463,15 +463,15 @@ private lemma supportedThird_zero
     simp [integerIndices]
   exact hπsupport 2 h2
 
-/-- On supported split vectors, `split_dot` depends only on the
+/-- On supported split vectors, `Int.realDotProduct` depends only on the
 integral coordinates `x₁` and `x₂`. -/
 private lemma splitDot_eq_twoTerms
     {π : Fin 3 → ℤ}
     {v : Fin 3 → ℝ}
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0) :
-    split_dot π v = (π 0 : ℝ) * v 0 + (π 1 : ℝ) * v 1 := by
+    Int.realDotProduct π v = (π 0 : ℝ) * v 0 + (π 1 : ℝ) * v 1 := by
   have h2 : π 2 = 0 := supportedThird_zero hπsupport
-  rw [split_dot_eq_sum, Fin.sum_univ_three]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_three]
   simp [h2]
 
 /-- The origin belongs to `P`. -/
@@ -526,34 +526,34 @@ private lemma rightUpperPoint_mem_polyhedron :
 /-- The split value of the origin is `0`. -/
 private lemma splitDot_origin
     (π : Fin 3 → ℤ) :
-    split_dot π origin = 0 := by
-  rw [split_dot_eq_sum, Fin.sum_univ_three]
+    Int.realDotProduct π origin = 0 := by
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_three]
   simp [origin]
 
 /-- The split value of `(2, 0, 0)` is `2 π₁`. -/
 private lemma splitDot_x1AxisVertex
     (π : Fin 3 → ℤ) :
-    split_dot π x1AxisVertex = (2 * π 0 : ℤ) := by
+    Int.realDotProduct π x1AxisVertex = (2 * π 0 : ℤ) := by
   -- Only the first coordinate contributes on `(2,0,0)`.
-  rw [split_dot_eq_sum, Fin.sum_univ_three]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_three]
   simp [x1AxisVertex]
   ring
 
 /-- The split value of `(0, 2, 0)` is `2 π₂`. -/
 private lemma splitDot_x2AxisVertex
     (π : Fin 3 → ℤ) :
-    split_dot π x2AxisVertex = (2 * π 1 : ℤ) := by
+    Int.realDotProduct π x2AxisVertex = (2 * π 1 : ℤ) := by
   -- Only the second coordinate contributes on `(0,2,0)`.
-  rw [split_dot_eq_sum, Fin.sum_univ_three]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_three]
   simp [x2AxisVertex]
   ring
 
 /-- The split value of `(1, 1, 0)` is `π₁ + π₂`. -/
 private lemma splitDot_baseMidpoint
     (π : Fin 3 → ℤ) :
-    split_dot π baseMidpoint = ((π 0 + π 1 : ℤ) : ℝ) := by
+    Int.realDotProduct π baseMidpoint = ((π 0 + π 1 : ℤ) : ℝ) := by
   -- The base midpoint has zero `y`-coordinate.
-  rw [split_dot_eq_sum, Fin.sum_univ_three]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_three]
   simp [baseMidpoint]
 
 /-- The original apex evaluates to half of the supported coefficient
@@ -561,7 +561,7 @@ sum. -/
 private lemma splitDot_polyhedronApex
     (π : Fin 3 → ℤ)
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0) :
-    split_dot π polyhedronApex =
+    Int.realDotProduct π polyhedronApex =
       ((π 0 + π 1 : ℤ) : ℝ) / 2 := by
   have hdot := splitDot_eq_twoTerms (v := polyhedronApex) hπsupport
   rw [hdot]
@@ -573,7 +573,7 @@ coefficient sum. -/
 private lemma splitDot_closureApex
     (π : Fin 3 → ℤ)
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0) :
-    split_dot π closureApex =
+    Int.realDotProduct π closureApex =
       3 * ((π 0 + π 1 : ℤ) : ℝ) / 4 := by
   have hdot := splitDot_eq_twoTerms (v := closureApex) hπsupport
   rw [hdot]
@@ -585,7 +585,7 @@ vectors. -/
 private lemma splitDot_leftUpperPoint
     (π : Fin 3 → ℤ)
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0) :
-    split_dot π leftUpperPoint =
+    Int.realDotProduct π leftUpperPoint =
       (π 0 : ℝ) + (π 1 : ℝ) / 3 := by
   have hdot := splitDot_eq_twoTerms (v := leftUpperPoint) hπsupport
   rw [hdot]
@@ -597,7 +597,7 @@ vectors. -/
 private lemma splitDot_rightUpperPoint
     (π : Fin 3 → ℤ)
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0) :
-    split_dot π rightUpperPoint =
+    Int.realDotProduct π rightUpperPoint =
       (π 0 : ℝ) / 3 + (π 1 : ℝ) := by
   have hdot := splitDot_eq_twoTerms (v := rightUpperPoint) hπsupport
   rw [hdot]
@@ -641,13 +641,13 @@ private lemma closureApex_mem_splitHull_of_pos_sum
     (π0 : ℤ)
     (hπsupport : ∀ j : Fin 3, j ∉ (↑integerIndices : Set (Fin 3)) → π j = 0)
     (hs_pos : 0 < π 0 + π 1)
-    (hstripLower : (π0 : ℝ) < split_dot π closureApex)
-    (hstripUpper : split_dot π closureApex < (π0 : ℝ) + 1) :
+    (hstripLower : (π0 : ℝ) < Int.realDotProduct π closureApex)
+    (hstripUpper : Int.realDotProduct π closureApex < (π0 : ℝ) + 1) :
     closureApex ∈ split_hull polyhedron π π0 := by
   let s : ℤ := π 0 + π 1
   have hs_pos' : 0 < s := by
     simpa [s] using hs_pos
-  have hapex_dot : split_dot π closureApex = 3 * (s : ℝ) / 4 := by
+  have hapex_dot : Int.realDotProduct π closureApex = 3 * (s : ℝ) / 4 := by
     simpa [s] using splitDot_closureApex π hπsupport
   have hlow_int : 4 * π0 < 3 * s := by
     have hreal : (4 : ℝ) * (π0 : ℝ) < (3 : ℝ) * (s : ℝ) := by
@@ -669,7 +669,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
     have hLower :
         polyhedronApex ∈
           split_branch_lower polyhedron π π0 := by
-      have hbranch : split_dot π polyhedronApex ≤ (π0 : ℝ) := by
+      have hbranch : Int.realDotProduct π polyhedronApex ≤ (π0 : ℝ) := by
         rw [splitDot_polyhedronApex π hπsupport]
         have hreal : (s : ℝ) ≤ 2 * (π0 : ℝ) := by
           exact_mod_cast hs_le_twopi0
@@ -679,7 +679,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
     have hUpper :
         baseMidpoint ∈
           split_branch_upper polyhedron π π0 := by
-      have hbranch : (π0 : ℝ) + 1 ≤ split_dot π baseMidpoint := by
+      have hbranch : (π0 : ℝ) + 1 ≤ Int.realDotProduct π baseMidpoint := by
         rw [splitDot_baseMidpoint π]
         exact_mod_cast hpi0p1_le_s
       exact (mem_split_branch_upper_iff).2
@@ -708,7 +708,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
     · have hLower :
           x2AxisVertex ∈
             split_branch_lower polyhedron π π0 := by
-        have hbranch : split_dot π x2AxisVertex ≤ (π0 : ℝ) := by
+        have hbranch : Int.realDotProduct π x2AxisVertex ≤ (π0 : ℝ) := by
           rw [splitDot_x2AxisVertex π, hpi0_zero]
           have hint : (2 * π 1 : ℤ) ≤ 0 := by
             omega
@@ -718,7 +718,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
       have hUpper :
           leftUpperPoint ∈
             split_branch_upper polyhedron π π0 := by
-        have hbranch : (π0 : ℝ) + 1 ≤ split_dot π leftUpperPoint := by
+        have hbranch : (π0 : ℝ) + 1 ≤ Int.realDotProduct π leftUpperPoint := by
           rw [splitDot_leftUpperPoint π hπsupport, hpi0_zero]
           have hs_one_real : (π 0 : ℝ) + (π 1 : ℝ) = 1 := by
             exact_mod_cast hs_one
@@ -742,7 +742,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
     · have hLower :
           x1AxisVertex ∈
             split_branch_lower polyhedron π π0 := by
-        have hbranch : split_dot π x1AxisVertex ≤ (π0 : ℝ) := by
+        have hbranch : Int.realDotProduct π x1AxisVertex ≤ (π0 : ℝ) := by
           rw [splitDot_x1AxisVertex π, hpi0_zero]
           have hint : (2 * π 0 : ℤ) ≤ 0 := by
             omega
@@ -752,7 +752,7 @@ private lemma closureApex_mem_splitHull_of_pos_sum
       have hUpper :
           rightUpperPoint ∈
             split_branch_upper polyhedron π π0 := by
-        have hbranch : (π0 : ℝ) + 1 ≤ split_dot π rightUpperPoint := by
+        have hbranch : (π0 : ℝ) + 1 ≤ Int.realDotProduct π rightUpperPoint := by
           rw [splitDot_rightUpperPoint π hπsupport, hpi0_zero]
           have hs_one_real : (π 0 : ℝ) + (π 1 : ℝ) = 1 := by
             exact_mod_cast hs_one
@@ -786,20 +786,20 @@ private lemma closureApex_mem_supportedSplitHull
   have hapexP : closureApex ∈ polyhedron := by
     rcases closureApex_mem_closurePolyhedron with ⟨h0, h1, h2, h3⟩
     exact mem_polyhedron_iff.mpr ⟨by linarith, by linarith, h2, h3⟩
-  by_cases hlower : split_dot π closureApex ≤ (π0 : ℝ)
+  by_cases hlower : Int.realDotProduct π closureApex ≤ (π0 : ℝ)
   · exact subset_convexHull ℝ _ (Or.inl (mem_split_branch_lower_iff.mpr ⟨hapexP, hlower⟩))
-  · by_cases hupper : (π0 : ℝ) + 1 ≤ split_dot π closureApex
+  · by_cases hupper : (π0 : ℝ) + 1 ≤ Int.realDotProduct π closureApex
     · exact subset_convexHull ℝ _ (Or.inr (mem_split_branch_upper_iff.mpr ⟨hapexP, hupper⟩))
-    · have hstripLower : (π0 : ℝ) < split_dot π closureApex := by
+    · have hstripLower : (π0 : ℝ) < Int.realDotProduct π closureApex := by
         linarith
-      have hstripUpper : split_dot π closureApex < (π0 : ℝ) + 1 := by
+      have hstripUpper : Int.realDotProduct π closureApex < (π0 : ℝ) + 1 := by
         linarith
       let s : ℤ := π 0 + π 1
-      have hapex_dot : split_dot π closureApex = 3 * (s : ℝ) / 4 := by
+      have hapex_dot : Int.realDotProduct π closureApex = 3 * (s : ℝ) / 4 := by
         simpa [s] using splitDot_closureApex π hπsupport
       have hs_ne_zero : s ≠ 0 := by
         intro hs_zero
-        have hzero_dot : split_dot π closureApex = 0 := by
+        have hzero_dot : Int.realDotProduct π closureApex = 0 := by
           rw [hapex_dot, hs_zero]
           norm_num
         rw [hzero_dot] at hstripLower hstripUpper
@@ -818,13 +818,13 @@ private lemma closureApex_mem_supportedSplitHull
           intro j hj
           have hzero : π j = 0 := hπsupport j hj
           simp [hzero]
-        have hnegStripLower : (((-π0 - 1 : ℤ) : ℝ) < split_dot (-π) closureApex) := by
-          rw [split_dot_neg]
+        have hnegStripLower : (((-π0 - 1 : ℤ) : ℝ) < Int.realDotProduct (-π) closureApex) := by
+          rw [Int.realDotProduct_neg]
           push_cast
           linarith
         have hnegStripUpper :
-            split_dot (-π) closureApex < (((-π0 - 1 : ℤ) : ℝ) + 1) := by
-          rw [split_dot_neg]
+            Int.realDotProduct (-π) closureApex < (((-π0 - 1 : ℤ) : ℝ) + 1) := by
+          rw [Int.realDotProduct_neg]
           push_cast
           linarith
         have hs_neg' : 0 < (-π) 0 + (-π) 1 := by
@@ -1015,7 +1015,7 @@ coordinate `y`. -/
 private lemma splitDot_eq
     (s : Split ((↑integerIndices : Set (Fin 3)).toFinite.toFinset))
     (v : Fin 3 → ℝ) :
-    split_dot s.π v = (s.π 0 : ℝ) * v 0 + (s.π 1 : ℝ) * v 1 := by
+    Int.realDotProduct s.π v = (s.π 0 : ℝ) * v 0 + (s.π 1 : ℝ) * v 1 := by
   -- Rewrite the supported split sum so only the two integer coordinates remain.
   rw [splitDot_eq_sum_filterIntegerIndices]
   simp [integerIndices]
@@ -1182,50 +1182,58 @@ theorem witness_mem_iteratedSplitClosure
         rw [pow_succ]
         field_simp [hpow]
       have hwsucc : w (n + 1) = ![(1 / 2 : ℝ), (1 / 2 : ℝ), t / 3] := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · simp [w]
         · simp [w]
         · simpa [w] using hwsuccZ
       have hmid_eq : mid = midpoint ℝ e1 e2 := by
-        ext i <;> fin_cases i <;> simp [mid, e1, e2, midpoint_eq_smul_add, invOf_eq_inv, one_div]
+        ext i; fin_cases i <;> simp [mid, e1, e2, midpoint_eq_smul_add, invOf_eq_inv, one_div]
       have hw_line : w (n + 1) = AffineMap.lineMap mid (w n) (1 / 3 : ℝ) := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [mid, hwt, hwsucc, AffineMap.lineMap_apply_module]
         · norm_num [mid, hwt, hwsucc, AffineMap.lineMap_apply_module]
         · have hthird : t / 3 = (1 / 3 : ℝ) * t := by ring
           simpa [mid, hwt, hwsucc, AffineMap.lineMap_apply_module] using hthird
       have hcA_line : cA = AffineMap.lineMap (w n) a (1 / 3 : ℝ) := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [cA, a, hwt, AffineMap.lineMap_apply_module]
         · norm_num [cA, a, hwt, AffineMap.lineMap_apply_module]
         · have hthird : (2 / 3 : ℝ) * t = (1 - (1 / 3 : ℝ)) * t + (1 / 3 : ℝ) * 0 := by
             ring
           simpa [cA, a, hwt, AffineMap.lineMap_apply_module] using hthird
       have hcB_line : cB = AffineMap.lineMap (w n) b (1 / 3 : ℝ) := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [cB, b, hwt, AffineMap.lineMap_apply_module]
         · norm_num [cB, b, hwt, AffineMap.lineMap_apply_module]
         · have hthird : (2 / 3 : ℝ) * t = (1 - (1 / 3 : ℝ)) * t + (1 / 3 : ℝ) * 0 := by
             ring
           simpa [cB, b, hwt, AffineMap.lineMap_apply_module] using hthird
       have hdA_line : dA = AffineMap.lineMap o b (1 / 3 : ℝ) := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [dA, o, b, AffineMap.lineMap_apply_module]
         · norm_num [dA, o, b, AffineMap.lineMap_apply_module]
         · simp [dA, o, b, AffineMap.lineMap_apply_module]
       have hdB_line : dB = AffineMap.lineMap o a (1 / 3 : ℝ) := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [dB, o, a, AffineMap.lineMap_apply_module]
         · norm_num [dB, o, a, AffineMap.lineMap_apply_module]
         · simp [dB, o, a, AffineMap.lineMap_apply_module]
       have hw_mid_cA : w (n + 1) = midpoint ℝ dA cA := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [dA, cA, hwsucc, midpoint_eq_smul_add, invOf_eq_inv]
         · norm_num [dA, cA, hwsucc, midpoint_eq_smul_add, invOf_eq_inv]
         · have hthird : t / 3 = (1 / 2 : ℝ) * ((2 / 3 : ℝ) * t) := by ring
           simpa [dA, cA, hwsucc, midpoint_eq_smul_add, invOf_eq_inv, one_div] using hthird
       have hw_mid_cB : w (n + 1) = midpoint ℝ dB cB := by
-        ext i <;> fin_cases i
+        ext i
+        fin_cases i
         · norm_num [dB, cB, hwsucc, midpoint_eq_smul_add, invOf_eq_inv]
         · norm_num [dB, cB, hwsucc, midpoint_eq_smul_add, invOf_eq_inv]
         · have hthird : t / 3 = (1 / 2 : ℝ) * ((2 / 3 : ℝ) * t) := by ring
@@ -1277,11 +1285,11 @@ theorem witness_mem_iteratedSplitClosure
           simpa [hdB_line, AffineMap.lineMap_apply_module] using
             (hSplitConvex hoHull haHull (by positivity) (by positivity)
               (by norm_num : (1 - (1 / 3 : ℝ)) + (1 / 3 : ℝ) = 1))
-        have hsplitW : split_dot s.π (w n) = ((s.π 0 : ℝ) + (s.π 1 : ℝ)) / 2 := by
+        have hsplitW : Int.realDotProduct s.π (w n) = ((s.π 0 : ℝ) + (s.π 1 : ℝ)) / 2 := by
           rw [splitDot_eq (s := s)]
           simp [hwt]
           ring
-        by_cases hLower : split_dot s.π (w n) ≤ (s.π0 : ℝ)
+        by_cases hLower : Int.realDotProduct s.π (w n) ≤ (s.π0 : ℝ)
         · -- If the current witness already lies on the lower side, the segment to the base midpoint
           -- keeps the next witness inside the split hull.
           have hwHull :
@@ -1294,7 +1302,7 @@ theorem witness_mem_iteratedSplitClosure
           simpa [hw_line, AffineMap.lineMap_apply_module] using
             (hSplitConvex hmidHull hwHull (by positivity) (by positivity)
               (by norm_num : (1 - (1 / 3 : ℝ)) + (1 / 3 : ℝ) = 1))
-        · by_cases hUpper : (s.π0 : ℝ) + 1 ≤ split_dot s.π (w n)
+        · by_cases hUpper : (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π (w n)
           · -- The upper-side case is symmetric to the lower-side case.
             have hwHull :
                 w n ∈ split_hull (iteratedSplitClosure n) s.π s.π0 := by
@@ -1307,8 +1315,8 @@ theorem witness_mem_iteratedSplitClosure
               (hSplitConvex hmidHull hwHull (by positivity) (by positivity)
                 (by norm_num : (1 - (1 / 3 : ℝ)) + (1 / 3 : ℝ) = 1))
           · -- In the strip case, one of the two edge points `cA` or `cB` survives the split.
-            have hgt : (s.π0 : ℝ) < split_dot s.π (w n) := lt_of_not_ge hLower
-            have hlt : split_dot s.π (w n) < (s.π0 : ℝ) + 1 := lt_of_not_ge hUpper
+            have hgt : (s.π0 : ℝ) < Int.realDotProduct s.π (w n) := lt_of_not_ge hLower
+            have hlt : Int.realDotProduct s.π (w n) < (s.π0 : ℝ) + 1 := lt_of_not_ge hUpper
             have hsumLowerR : (2 * s.π0 : ℝ) < (s.π 0 : ℝ) + (s.π 1 : ℝ) := by
               nlinarith [hgt, hsplitW]
             have hsumUpperR : (s.π 0 : ℝ) + (s.π 1 : ℝ) < (2 * s.π0 + 2 : ℝ) := by
@@ -1327,11 +1335,11 @@ theorem witness_mem_iteratedSplitClosure
               simpa [hcB_line, AffineMap.lineMap_apply_module] using
                 (hConvex ih hb (by positivity) (by positivity)
                   (by norm_num : (1 - (1 / 3 : ℝ)) + (1 / 3 : ℝ) = 1))
-            have hsplitCA : split_dot s.π cA = (s.π 0 : ℝ) + (s.π 1 : ℝ) / 3 := by
+            have hsplitCA : Int.realDotProduct s.π cA = (s.π 0 : ℝ) + (s.π 1 : ℝ) / 3 := by
               rw [splitDot_eq (s := s)]
               simp [cA]
               ring
-            have hsplitCB : split_dot s.π cB = (s.π 0 : ℝ) / 3 + (s.π 1 : ℝ) := by
+            have hsplitCB : Int.realDotProduct s.π cB = (s.π 0 : ℝ) / 3 + (s.π 1 : ℝ) := by
               rw [splitDot_eq (s := s)]
               simp [cB]
               ring
@@ -1347,7 +1355,7 @@ theorem witness_mem_iteratedSplitClosure
                   exact_mod_cast hrUpper
                 rw [Int.cast_add] at hrUpperR
                 have hcBUpper :
-                    (s.π0 : ℝ) + 1 ≤ split_dot s.π cB := by
+                    (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π cB := by
                   rw [hsplitCB]
                   nlinarith [hbUpperR, hrUpperR]
                 have hcBHull :
@@ -1367,7 +1375,7 @@ theorem witness_mem_iteratedSplitClosure
                   exact_mod_cast hrLower
                 rw [Int.cast_add] at hrLowerR
                 have hcALower :
-                    split_dot s.π cA ≤ (s.π0 : ℝ) := by
+                    Int.realDotProduct s.π cA ≤ (s.π0 : ℝ) := by
                   rw [hsplitCA]
                   nlinarith [haLowerR, hrLowerR]
                 have hcAHull :
@@ -1392,7 +1400,7 @@ theorem witness_mem_iteratedSplitClosure
                   exact_mod_cast hrUpper
                 rw [Int.cast_add] at hrUpperR
                 have hcAUpper :
-                    (s.π0 : ℝ) + 1 ≤ split_dot s.π cA := by
+                    (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π cA := by
                   rw [hsplitCA]
                   nlinarith [haUpperR, hrUpperR]
                 have hcAHull :
@@ -1412,7 +1420,7 @@ theorem witness_mem_iteratedSplitClosure
                   exact_mod_cast hrLower
                 rw [Int.cast_add] at hrLowerR
                 have hcBLower :
-                    split_dot s.π cB ≤ (s.π0 : ℝ) := by
+                    Int.realDotProduct s.π cB ≤ (s.π0 : ℝ) := by
                   rw [hsplitCB]
                   nlinarith [hbLowerR, hrLowerR]
                 have hcBHull :

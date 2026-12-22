@@ -321,7 +321,7 @@ theorem minimal_representation_eq_rows_linear_combination
         · intro hxP
           exact (mem_face_set_iff).2 ⟨hxP, hr_eq_all hxP⟩
       exact
-        (is_proper_face_iff.mp (is_facet_to_is_proper_face (hAmin.row_is_facet r))).2.2.ne
+        (is_proper_face_iff.mp (hAmin.row_is_facet r).isProper).2.2.ne
           hface_eq
     · exact le_antisymm (le_of_not_gt hr_pos) (hu_nonneg r)
   refine ⟨v, ?_, ?_⟩
@@ -473,10 +473,7 @@ lemma positive_support_row_eq_anchor_of_same_facet_certificate
   -- maximality to collapse the entire positive support to the anchor row.
   have hface_r_eq :
       face_set P (Aineq r) (bineq r) = face_set P (Aineq j) (bineq j) :=
-    is_facet_maximal
-      (hAmin.row_is_facet j)
-      (is_facet_to_is_proper_face (hAmin.row_is_facet r))
-      hsubset
+    is_facet_maximal (hAmin.row_is_facet j) (hAmin.row_is_facet r).isProper hsubset
   exact (is_minimal_representation.facet_injective hAmin) hface_r_eq
 
 /-- When two rows of minimal representations define the same facet, the second row and its bound
@@ -503,7 +500,7 @@ lemma same_facet_certificate_eq_pos_smul_add_equalities
         ∃ uEq : Fin meqA → ℝ,
           (Cineq k, dineq k) =
             (lam • Aineq j + uEq ᵥ* Aeq, lam * bineq j + uEq ⬝ᵥ beq) := by
-  rcases (is_proper_face_iff.mp (is_facet_to_is_proper_face (hAmin.row_is_facet j))).2.1 with
+  rcases (is_proper_face_iff.mp (hAmin.row_is_facet j).isProper).2.1 with
     ⟨xF, hxF⟩
   have hxF_P : xF ∈ P := (mem_face_set_iff.mp hxF).1
   have hxF_mixedA : xF ∈ mixed_constraint_polyhedron Aineq bineq Aeq beq := by
@@ -564,7 +561,7 @@ lemma same_facet_certificate_eq_pos_smul_add_equalities
       _ = lam * (Aineq j ⬝ᵥ xF) + v ⬝ᵥ beq := by rw [hxF_Aeq]
       _ = lam * bineq j + v ⬝ᵥ beq := by rw [hxF_anchor]
   have hface_ssubset : face_set P (Aineq j) (bineq j) ⊂ P :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face (hAmin.row_is_facet j))).2.2
+    (is_proper_face_iff.mp (hAmin.row_is_facet j).isProper).2.2
   obtain ⟨xOut, hxOutP, hxOut_not_face⟩ := Set.exists_of_ssubset hface_ssubset
   have hxOut_mixedA : xOut ∈ mixed_constraint_polyhedron Aineq bineq Aeq beq := by
     simpa [hAmin.eq_polyhedron] using hxOutP

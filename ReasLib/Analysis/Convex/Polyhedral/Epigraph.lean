@@ -48,7 +48,7 @@ theorem lowerSemicontinuous_of_polyhedral_epigraph {n : ℕ} (f : (Fin n → ℝ
     rw [heq]
     exact isClosed_iInter fun i ↦ isClosed_le (continuous_id.dotProduct continuous_const)
       continuous_const
-  let e := (prodLinearEquiv_append_coord n).toAffineEquiv.toHomeomorphOfFiniteDimensional
+  let e := (prodLinearEquiv_append_coord n).toContinuousLinearEquiv.toHomeomorph
   have hepi : IsClosed (epigraph Set.univ f) :=
     (e.isClosed_image (s := epigraph Set.univ f)).mp hc
   rw [epigraph_univ_eq_realEpigraph] at hepi
@@ -101,7 +101,7 @@ theorem IsPolyhedralConvexFunction.realSublevelSet {n : ℕ} {g : (Fin n → ℝ
       exact hz
   change (e : _ → _) '' epigraph Set.univ g = _ at heq
   rw [hx, heq]
-  simp only [Set.mem_iInter, Set.mem_setOf_eq]
+  simp only [Set.mem_iInter, Set.mem_ofPred_eq]
   apply forall_congr'
   intro i
   have hd : e (x, r) ⬝ᵥ b i = x ⬝ᵥ (fun j => b i j.castSucc) + r * b i (Fin.last n) := by

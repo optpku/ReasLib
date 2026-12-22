@@ -40,9 +40,9 @@ namespace KernelIdeal
 
 /-- The `A`-linear map whose categorical kernel is the kernel ideal of `π`. -/
 abbrev map (π : A ⟶ O₂) :
-    SheafOfModules.unit (ringSheaf J A) ⟶
+    SheafOfModules.unit (Sheaf.ringSheafOfComm A) ⟶
       (SheafOfModules.pushforward (ringedSiteStructureMap π)).obj
-        (SheafOfModules.unit (ringSheaf J O₂)) :=
+        (SheafOfModules.unit (Sheaf.ringSheafOfComm O₂)) :=
   SheafOfModules.unitToPushforwardObjUnit (ringedSiteStructureMap π)
 
 /-- The kernel ideal of `π` as a subobject of the unit `A`-module sheaf. -/
@@ -51,7 +51,7 @@ abbrev subobject (π : A ⟶ O₂) : Subobject (unitModule J A) :=
   kernelSubobject (map π)
 
 /-- The sheaf of `A`-modules underlying the kernel ideal subobject. -/
-abbrev sheaf (π : A ⟶ O₂) : SheafOfModules (ringSheaf J A) :=
+abbrev sheaf (π : A ⟶ O₂) : SheafOfModules (Sheaf.ringSheafOfComm A) :=
   subobject π
 
 /-- The canonical inclusion of the kernel ideal into the unit `A`-module sheaf. -/
@@ -67,11 +67,11 @@ underlying additive map. -/
 @[stacks 01UP "underlying additive kernel ideal",
   stacks 04BP "underlying additive kernel ideal"]
 noncomputable def underlyingKernelIso (π : A ⟶ O₂) :
-    (SheafOfModules.toSheaf (ringSheaf J A)).obj (sheaf π) ≅
-      kernel ((SheafOfModules.toSheaf (ringSheaf J A)).map (map π)) :=
-  (SheafOfModules.toSheaf (ringSheaf J A)).mapIso
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (sheaf π) ≅
+      kernel ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).map (map π)) :=
+  (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).mapIso
       (kernelSubobjectIso (map π)) ≪≫
-    PreservesKernel.iso (SheafOfModules.toSheaf (ringSheaf J A)) (map π)
+    PreservesKernel.iso (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)) (map π)
 
 /-- The canonical factorization of an additive-sheaf morphism whose composite with the kernel
 ideal map vanishes. -/
@@ -80,9 +80,9 @@ ideal map vanishes. -/
 noncomputable def additiveLift (π : A ⟶ O₂)
     {G : Sheaf J AddCommGrpCat.{w}}
     (g : G ⟶
-      (SheafOfModules.toSheaf (ringSheaf J A)).obj (unitModule J A))
-    (hg : g ≫ (SheafOfModules.toSheaf (ringSheaf J A)).map (map π) = 0) :
-    G ⟶ (SheafOfModules.toSheaf (ringSheaf J A)).obj (sheaf π) :=
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (unitModule J A))
+    (hg : g ≫ (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).map (map π) = 0) :
+    G ⟶ (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (sheaf π) :=
   kernel.lift _ g hg ≫ (underlyingKernelIso π).inv
 
 end Underlying
@@ -97,12 +97,12 @@ of the component ring homomorphism. -/
   stacks 04BP "kernel-ideal sections equivalence"]
 noncomputable def sectionsIso (π : A ⟶ O₂) (U : Cᵒᵖ) :
     (sheaf π).val.obj U ≅ ModuleCat.of (A.obj.obj U) (sectionIdeal π U) :=
-  (SheafOfModules.evaluation (ringSheaf J A) U).mapIso
+  (SheafOfModules.evaluation (Sheaf.ringSheafOfComm A) U).mapIso
       (kernelSubobjectIso (map π)) ≪≫
     PreservesKernel.iso
-      (SheafOfModules.evaluation (ringSheaf J A) U) (map π) ≪≫
+      (SheafOfModules.evaluation (Sheaf.ringSheafOfComm A) U) (map π) ≪≫
     ModuleCat.kernelIsoKer
-      ((SheafOfModules.evaluation (ringSheaf J A) U).map (map π))
+      ((SheafOfModules.evaluation (Sheaf.ringSheafOfComm A) U).map (map π))
 
 /-- The value of the kernel-ideal inclusion on a section over `U`. -/
 abbrev ιApp (π : A ⟶ O₂) (U : Cᵒᵖ) (x : (sheaf π).val.obj U) : A.obj.obj U :=

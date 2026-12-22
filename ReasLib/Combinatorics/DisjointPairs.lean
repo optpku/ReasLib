@@ -57,7 +57,7 @@ private def insertLast {n : ℕ} (s : Finset (Fin n)) : Finset (Fin (n + 1)) :=
 /-- Lifting preserves membership by `Fin.castSucc`. -/
 @[simp] private theorem mem_liftFinset {n : ℕ} {s : Finset (Fin n)} {i : Fin n} :
     i.castSucc ∈ liftFinset s ↔ i ∈ s := by
-  simpa [liftFinset] using (Finset.mem_map' Fin.castSuccEmb (a := i) (s := s))
+  simp [liftFinset]
 
 /-- Dropping the last coordinate reverses `castSucc`. -/
 @[simp] private theorem mem_dropFinset {n : ℕ} {s : Finset (Fin (n + 1))} {i : Fin n} :
@@ -120,7 +120,7 @@ private theorem insertLast_dropFinset_of_last_mem {n : ℕ} {s : Finset (Fin (n 
 @[simp] private theorem dropFinset_inter {n : ℕ} (a b : Finset (Fin (n + 1))) :
     dropFinset (a ∩ b) = dropFinset a ∩ dropFinset b := by
   ext i
-  simp [and_left_comm, and_assoc]
+  simp
 
 /-- If the last coordinate is absent then dropping preserves cardinality. -/
 private theorem card_dropFinset_eq {n : ℕ} {s : Finset (Fin (n + 1))}
@@ -128,7 +128,7 @@ private theorem card_dropFinset_eq {n : ℕ} {s : Finset (Fin (n + 1))}
     (dropFinset s).card = s.card := by
   calc
     (dropFinset s).card = (liftFinset (dropFinset s)).card := by
-      simpa [liftFinset] using (Finset.card_map (f := Fin.castSuccEmb) (s := dropFinset s)).symm
+      simp [liftFinset]
     _ = s.card := by rw [liftFinset_dropFinset_of_last_not_mem h]
 
 /-- If the right set omits the last coordinate then dropping preserves
@@ -322,7 +322,7 @@ private theorem insertLast_inter_insertLast_card_of_disjoint {n : ℕ}
     by_cases hi : i = Fin.last n
     · subst hi
       simp [insertLast]
-    · simp [insertLast, hi, and_left_comm, and_assoc]
+    · simp [insertLast, hi]
   have hLiftDisjoint : Disjoint (liftFinset a) (liftFinset b) := (disjoint_liftFinset_iff).2 h
   have hCardZero : (liftFinset a ∩ liftFinset b).card = 0 := by
     simpa using congrArg Finset.card hLiftDisjoint.eq_bot
@@ -387,9 +387,9 @@ public theorem Finset.card_disjointPairFamily_le :
         have hpDisjoint := hDisjoint p hp
         have hDropDisjoint : Disjoint (dropPair p).1 (dropPair p).2 := hpDisjoint.dropFinset
         by_cases hLeft : Fin.last n ∈ p.1
-        · exact Finset.mem_union.mpr <| Or.inl <| by simpa [D1', hp, hLeft]
+        · exact Finset.mem_union.mpr <| Or.inl <| by simp [D1', hp, hLeft]
         · by_cases hRight : Fin.last n ∈ p.2
-          · exact Finset.mem_union.mpr <| Or.inr <| by simpa [D2', hp, hLeft, hRight]
+          · exact Finset.mem_union.mpr <| Or.inr <| by simp [D2', hp, hLeft, hRight]
           · by_cases hLeftLift : leftPair (dropPair p) ∈ D
             · by_cases hRightLift : rightPair (dropPair p) ∈ D
               · have hRow : (leftPair (dropPair p)).1 ∈ D.image Prod.fst := by
@@ -402,9 +402,9 @@ public theorem Finset.card_disjointPairFamily_le :
                     insertLast_inter_insertLast_card_of_disjoint hDropDisjoint
                 exact False.elim ((hCross _ hRow _ hCol) hCard)
               · exact Finset.mem_union.mpr <| Or.inr <| by
-                  simpa [D2', hp, hLeft, hRight, hRightLift]
+                  simp [D2', hp, hLeft, hRight, hRightLift]
             · exact Finset.mem_union.mpr <| Or.inl <| by
-                simpa [D1', hp, hLeft, hRight, hLeftLift]
+                simp [D1', hp, hLeft, hRight, hLeftLift]
       have hD1Inj :
           Set.InjOn dropPair
             ((↑D1' : Set (Finset (Fin (n + 1)) × Finset (Fin (n + 1))))) := by

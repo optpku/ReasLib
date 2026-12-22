@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import ReasLib.Optimization.CubicChain
+import all ReasLib.Optimization.CubicChain
 public import ReasLib.Analysis.Calculus.Gradient.Hessian.Lipschitz
 import ReasLib.Analysis.Calculus.Gradient.PowerDistance.Cubic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -110,44 +111,38 @@ private theorem scalarCubic_apply (t : ℝ) :
   -- On `ℝ`, the centered power-distance is exactly `(1 / 3) * |t|^3`.
   simp [scalarCubic, powerDistance_apply]
 
-/-- The active prefix length `((k - 1) + 1)` embeds into the ambient
-dimension when `0 < k ≤ n`. -/
-private theorem positive_branch_prefix_len_le (hk : 0 < k) (hkn : k ≤ n) :
-    (k - 1) + 1 ≤ n := by
-  omega
-
 /-- The positive branch keeps the first `k` coordinates as a prefix
 vector. -/
 private def positiveBranchPrefix (hk : 0 < k) (hkn : k ≤ n) (x : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin ((k - 1) + 1)) :=
   (EuclideanSpace.equiv (Fin ((k - 1) + 1)) ℝ).symm
-    fun i ↦ x (Fin.castLE (positive_branch_prefix_len_le hk hkn) i)
+    fun i ↦ x (Fin.castLE (fk_prefix_len_le hk hkn) i)
 
 /-- The prefix vector reads off the corresponding ambient
 coordinate. -/
 private theorem positiveBranchPrefix_apply (hk : 0 < k) (hkn : k ≤ n) (x : EuclideanSpace ℝ (Fin n))
     (i : Fin ((k - 1) + 1)) :
     positiveBranchPrefix hk hkn x i =
-      x (Fin.castLE (positive_branch_prefix_len_le hk hkn) i) := by
+      x (Fin.castLE (fk_prefix_len_le hk hkn) i) := by
   -- The prefix vector was defined by transporting exactly these first coordinates.
   simp [positiveBranchPrefix]
 
 /-- The initial linear feature is the first active coordinate. -/
 private def initialFeature (hk : 0 < k) (hkn : k ≤ n) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
-  EuclideanSpace.proj (Fin.castLE (positive_branch_prefix_len_le hk hkn) (0 : Fin ((k - 1) + 1)))
+  EuclideanSpace.proj (Fin.castLE (fk_prefix_len_le hk hkn) (0 : Fin ((k - 1) + 1)))
 
 /-- Each edge feature is the adjacent coordinate difference in the
 active prefix chain. -/
 private def edgeFeature (hk : 0 < k) (hkn : k ≤ n) (i : Fin (k - 1)) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
   (EuclideanSpace.proj
-      (Fin.castLE (positive_branch_prefix_len_le hk hkn) (Fin.castSucc i)) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) -
+      (Fin.castLE (fk_prefix_len_le hk hkn) (Fin.castSucc i)) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) -
     (EuclideanSpace.proj
-      (Fin.castLE (positive_branch_prefix_len_le hk hkn) i.succ) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
+      (Fin.castLE (fk_prefix_len_le hk hkn) i.succ) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
 
 /-- The terminal feature is the last active prefix coordinate. -/
 private def terminalFeature (hk : 0 < k) (hkn : k ≤ n) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
   EuclideanSpace.proj
-    (Fin.castLE (positive_branch_prefix_len_le hk hkn) (Fin.last (k - 1)))
+    (Fin.castLE (fk_prefix_len_le hk hkn) (Fin.last (k - 1)))
 
 /-- Each tail feature is one coordinate beyond the active prefix. -/
 private def tailFeature (_hkn : k ≤ n) (i : Fin (n - k)) : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
@@ -187,9 +182,9 @@ private theorem positive_k_prefix_tail_norm_sq_split (hk : 0 < k) (hkn : k ≤ n
       _ = ∑ i : Fin ((k - 1) + 1), sq i := by
             refine Finset.sum_congr rfl ?_
             intro i hi
-            have hi_lt_n : (i : ℕ) < n := lt_of_lt_of_le i.2 (positive_branch_prefix_len_le hk hkn)
+            have hi_lt_n : (i : ℕ) < n := lt_of_lt_of_le i.2 (fk_prefix_len_le hk hkn)
             have hcast :
-                (Fin.castLE (positive_branch_prefix_len_le hk hkn) i : Fin n) =
+                (Fin.castLE (fk_prefix_len_le hk hkn) i : Fin n) =
                   ⟨(i : ℕ), hi_lt_n⟩ := by
               ext
               rfl
@@ -232,7 +227,7 @@ private theorem positive_k_prefix_tail_norm_sq_split (hk : 0 < k) (hkn : k ≤ n
   have hsplit_range :
       ∑ i ∈ Finset.range n, sq i = ∑ i ∈ Finset.range k, sq i + ∑ i ∈ Finset.Ico k n, sq i := by
     simpa [hpred] using
-      (Finset.sum_range_add_sum_Ico sq (positive_branch_prefix_len_le hk hkn)).symm
+      (Finset.sum_range_add_sum_Ico sq (fk_prefix_len_le hk hkn)).symm
   rw [hnorm, hsplit_range, hprefix, htail]
 
 /-- The initial-square, edge-square, and terminal-square block is
@@ -752,8 +747,8 @@ private theorem fk_positive_hessian_quadratic_sub_le_at
       -- The adjacent-difference feature is a difference of two coordinate projections.
       simpa [edgeFeature] using
         proj_sub_proj_norm_le_sqrt_two
-          (Fin.castLE (positive_branch_prefix_len_le hk hkn) (Fin.castSucc i))
-          (Fin.castLE (positive_branch_prefix_len_le hk hkn) i.succ)
+          (Fin.castLE (fk_prefix_len_le hk hkn) (Fin.castSucc i))
+          (Fin.castLE (fk_prefix_len_le hk hkn) i.succ)
     calc
       |edgeQuad i|
           ≤ (2 * ‖edgeFeature hk hkn i‖ * ‖x - y‖) * ‖edgeFeature hk hkn i h‖ ^ (2 : ℕ) := by
@@ -773,7 +768,7 @@ private theorem fk_positive_hessian_quadratic_sub_le_at
       -- The terminal feature is a single coordinate projection.
       simpa [terminalFeature] using
         proj_norm_le_one
-          (Fin.castLE (positive_branch_prefix_len_le hk hkn) (Fin.last (k - 1)))
+          (Fin.castLE (fk_prefix_len_le hk hkn) (Fin.last (k - 1)))
     have hfeatureNorm :
         ‖terminalFeature hk hkn‖ ≤ Real.sqrt 2 := hfeatureNormOne.trans (Real.one_le_sqrt.mpr (by norm_num))
     calc

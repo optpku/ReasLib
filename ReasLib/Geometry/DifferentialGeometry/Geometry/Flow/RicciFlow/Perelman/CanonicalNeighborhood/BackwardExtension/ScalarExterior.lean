@@ -81,17 +81,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private theorem sectional_nonnegative_of_secLower_zero
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold I3 ∞ M] (g : SmoothRiemannianMetric I3 M)
-    (h : SecLower g 0 univ) : DifferentialGeometry.Geometry.HasNonnegativeSectionalCurvature g := by
-  apply (DifferentialGeometry.Geometry.hasNonnegativeSectionalCurvature_iff g).mpr
-  intro x v w
-  have hvec : (fun i => ![v, w, w, v] i) = vec4 (I := I3) v w w v := by
-    funext i
-    fin_cases i <;> simp [vec4]
-  simpa only [zero_mul, metricRm04StandardAt_apply, hvec] using h x (mem_univ x) v w
-
 theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
     ∃ epsStar : ℝ, 0 < epsStar ∧
       ∀ {eps sigma : ℝ} {Phi : ℝ → ℝ}, eps ≤ epsStar →
@@ -124,7 +113,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
   have hdist (x y : L.space.M) : dist x y = metricDistance L.space.metric x y := rfl
   obtain ⟨r, hr, hball⟩ := L.exists_uniform_pathConnected_ball_complement
   have hcomplete0 : RiemannianMetricComplete L.space.metric := ⟨L.complete.complete⟩
-  have hsec0 := sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
+  have hsec0 := Internal.sectional_nonnegative_of_secLower_zero L.space.metric L.nonnegative
   obtain ⟨Rn, hRn, hcenter⟩ := hneck heps X L hnoncompact A hA p
   obtain ⟨Rs, Cs, hRs, hCs, hseparate⟩ := hsep L.space.M L.space.metric hcomplete0 hsec0 p A hA
   obtain ⟨Cd, hCd, hdiam⟩ := exists_uniform_spatial_neck_core_diameter (M := L.space.M)
@@ -188,7 +177,7 @@ theorem exists_uniform_scalar_bound_outside_terminal_ball (kappa : ℝ) :
       by simp only [metricDistance, riemannianEDistOf_comm]] at hsmall
     linarith
   have hcomplete : RiemannianMetricComplete (B.solution.base.metric s) := ⟨(B.complete s hs).complete⟩
-  have hsec := sectional_nonnegative_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
+  have hsec := Internal.sectional_nonnegative_of_secLower_zero (B.solution.base.metric s) (B.nonnegative s hs)
   obtain ⟨z, hzfar, hzcomp⟩ := hseparate (B.solution.base.metric s) hcomplete hsec
     (2 * alpha) y nk htol habs hyrs hqCs (metricDistance L.space.metric p y + r)
   have hz : z ∈ (riemannianBallOf L.space.metric y r)ᶜ := by

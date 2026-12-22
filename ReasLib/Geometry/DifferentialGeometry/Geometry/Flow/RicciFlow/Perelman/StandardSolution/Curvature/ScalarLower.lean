@@ -99,4 +99,16 @@ theorem PartialStandardSolution.one_le_scalar (S : PartialStandardSolution)
   · have hz : t = 0 := le_antisymm (le_of_not_gt hp) htime.1
     rw [hz, S.initial]
     exact DifferentialGeometry.PDE.RicciFlow.StandardCap.one_le_metricScalarAt x
+
+theorem Surgery.Topology.le_mul_of_half_standard_scalar_lower {τQ c₀ T RS RQ : ℝ}
+    (hτQ : 0 ≤ τQ) (hc₀ : 0 < c₀)
+    (hT1 : T < 1) (hQ : c₀ / (1 - T) ≤ RQ) (hS : 1 / 2 * RQ ≤ RS)
+    (hT : 2 * τQ / (c₀ + 2 * τQ) ≤ T) : τQ ≤ T * RS := by
+  have hden : 0 < c₀ + 2 * τQ := by linarith
+  have h1T : 0 < 1 - T := by linarith
+  have hT0 : 0 ≤ T := le_trans (by positivity) hT
+  have hTc : 2 * τQ ≤ T * (c₀ + 2 * τQ) := by rwa [div_le_iff₀ hden] at hT
+  have hQ' : c₀ ≤ RQ * (1 - T) := by rwa [div_le_iff₀ h1T] at hQ
+  nlinarith [mul_le_mul_of_nonneg_left hS hT0, mul_le_mul_of_nonneg_left hQ' hT0]
+
 end DifferentialGeometry.PDE.RicciFlow

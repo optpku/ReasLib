@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Topology.Algebra.Support
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
-
 noncomputable section
-
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -27,6 +25,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+lemma _root_.DifferentialGeometry.Tensor0SBundle.tensorRS_baseSet_eq_chart_source (α : M) (r s : ℕ) :
+    (trivializationAt (TensorRSModel r s ℝ E)
+        (fun x : M => TensorRSSpace r s I x) α).baseSet =
+      (chartAt H α).source := by
+  change ((trivializationAt (Tensor0SModel r ℝ E) (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
+      ((trivializationAt (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x) α).baseSet) =
+        (chartAt H α).source
+  change (trivializationAt E (TangentSpace I) α).baseSet ∩
+        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
+  rw [Set.inter_self]
+  rfl
 
 def compactlySupportedSmoothTensorSections
     (I : ModelWithCorners ℝ E H) (M : Type*)
@@ -101,7 +111,6 @@ structure SmoothCcTensor (g : SmoothRiemannianMetric I M) (r s : ℕ) where
     HasCompactSupport (fun x : M => TensorRSSpace.toModel (toSection x))
 
 namespace SmoothCcTensor
-
 
 def toFun {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) : M → TensorRSModel r s ℝ E :=
@@ -200,7 +209,6 @@ instance : SMul ℝ (SmoothCcTensor g r s) where
         rw [h]
         exact S.hasCompactSupport.smul_left }
 
-
 lemma SmoothCcTensor.toSection_injective :
     Function.Injective (fun S : SmoothCcTensor g r s => S.toSection) := by
   intro S T h
@@ -260,7 +268,6 @@ instance : AddCommGroup (SmoothCcTensor g r s) :=
     SmoothCcTensor.toSection_nsmul
     SmoothCcTensor.toSection_zsmul
 
-
 def SmoothCcTensor.toSectionAddHom :
     SmoothCcTensor g r s →+ Cₛ^∞⟮I; TensorRSModel r s ℝ E,
       (fun x : M => TensorRSSpace r s I x)⟯ where
@@ -307,25 +314,21 @@ end Algebra
 
 namespace SmoothCcTensor
 
-
 def toFunAddHom {g : SmoothRiemannianMetric I M} {r s : ℕ} :
     SmoothCcTensor g r s →+ (M → TensorRSModel r s ℝ E) where
   toFun := fun S => S.toFun
   map_zero' := SmoothCcTensor.toFun_zero
   map_add' := SmoothCcTensor.toFun_add
 
-
 lemma toSection_sum {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) :
     (∑ i ∈ t, F i).toSection = ∑ i ∈ t, (F i).toSection :=
   map_sum (SmoothCcTensor.toSectionAddHom (I := I) (M := M) (g := g) (r := r) (s := s)) F t
 
-
 lemma toFun_sum {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) :
     (∑ i ∈ t, F i).toFun = ∑ i ∈ t, (F i).toFun :=
   map_sum (SmoothCcTensor.toFunAddHom (I := I) (M := M) (g := g) (r := r) (s := s)) F t
-
 
 lemma toSection_sum_apply {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {ι : Type*} (t : Finset ι) (F : ι → SmoothCcTensor g r s) (x : M) :

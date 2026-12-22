@@ -269,9 +269,6 @@ lemma trace_diagonal_mul_eq_dotProduct
   rw [hU]
   simp [Matrix.trace_diagonal, dotProduct]
 
-@[deprecated trace_diagonal_mul_eq_dotProduct (since := "2026-10-18")]
-alias trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function := trace_diagonal_mul_eq_dotProduct
-
 -- Proof sketch: prove the two inequalities from the textbook. For the `≤` direction, expand the
 -- left-hand conjugate on `𝕊` using the Frobenius/trace pairing identified by `toDualMap`, apply
 -- Fan's inequality to bound `Tr(XY)` by the Euclidean pairing of the ordered eigenvalue vectors,

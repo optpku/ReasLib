@@ -22,29 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem ProductCurve.speed_pos_of_immersed (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
-    (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.ImmersedOn (I := I) J)
-    (x t : ℝ) (ht : t ∈ J) :
-    0 < c.speed g lambda x t := by
-  have hX : c.X (I := I) x t ≠ 0 := hc x t ht
-  have hinner : 0 < c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) := by
-    rw [ProductCurve.inner]
-    simp only [ProductCurve.X]
-    rcases eq_or_ne (c.projection.X (I := I) x t) 0 with h | h
-    · have h2 : deriv (fun z => c.y z t) x ≠ 0 := fun h2 => hX (Prod.ext h h2)
-      have hzero : (g t).inner (c.projection.lift x t) 0 0 = 0 := by simp
-      have h4 : 0 < lambda ^ 2 := by positivity
-      have h3 : 0 < (deriv (fun z => c.y z t) x) ^ 2 := by positivity
-      have h5 := mul_pos h4 h3
-      rw [h, hzero, zero_add]
-      simpa [pow_two, mul_assoc] using h5
-    · have hpos : 0 < (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
-          (c.projection.X (I := I) x t) := (g t).pos _ _ h
-      nlinarith [sq_nonneg (deriv (fun z => c.y z t) x), sq_nonneg lambda]
-  rw [ProductCurve.speed]
-  exact Real.sqrt_pos.mpr hinner
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem le_zero_ds_ds_of_isLocalMin (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (f : ℝ → ℝ → ℝ) (x t : ℝ)
     (hs : DifferentiableAt ℝ (fun y => c.speed g lambda y t) x)
@@ -72,7 +49,6 @@ theorem le_zero_ds_ds_of_isLocalMin (c : ProductCurve M) (g : ℝ → SmoothRiem
   simp only [mul_zero, zero_add]
   exact mul_nonneg (le_of_lt (inv_pos.mpr hspos))
     (mul_nonneg (le_of_lt (inv_pos.mpr hspos)) hB)
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
@@ -125,7 +101,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
     {D : RealTimeInterval} {a b : ℝ}
-
 
 theorem RampAngleInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (s v : ℝ)

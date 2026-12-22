@@ -60,13 +60,13 @@ lemma weighted_summand_toReal {f : Ω → EReal} (α : Ω → ℝ≥0∞) (ω : 
       have hx_nonneg : 0 ≤ x.toReal := ENNReal.toReal_nonneg
       have hzero : ENNReal.ofReal (-x.toReal) = 0 := by
         exact ENNReal.ofReal_eq_zero.2 (by linarith [hx_nonneg])
-      simpa [_root_.EReal.toReal_mul, ENNReal.toReal_mul, hzero, mul_comm]
+      simp [_root_.EReal.toReal_mul, ENNReal.toReal_mul, hzero, mul_comm]
   | neg_coe x hx =>
       -- On the strictly negative branch, the positive part vanishes.
       have hx_nonneg : 0 ≤ x.toReal := ENNReal.toReal_nonneg
       have hzero : ENNReal.ofReal (-x.toReal) = 0 := by
         exact ENNReal.ofReal_eq_zero.2 (by linarith [hx_nonneg])
-      simpa [_root_.EReal.toReal_mul, ENNReal.toReal_mul, hzero, sub_eq_add_neg, mul_comm]
+      simp [_root_.EReal.toReal_mul, ENNReal.toReal_mul, hzero, sub_eq_add_neg, mul_comm]
 
 /-- Finiteness of the weighted absolute-value series forces each weighted
 atomic summand `α ω * f ω` to be finite. -/
@@ -83,7 +83,7 @@ lemma weighted_summand_ne_top_ne_bot {f : Ω → EReal} (α : Ω → ℝ≥0∞)
         simp
     | coe a =>
         change ENNReal.ofReal |(a : ℝ)| = (a : ℝ≥0∞)
-        simpa [abs_of_nonneg a.2] using (ENNReal.ofReal_coe_nnreal (p := a))
+        simp
   have habs_weighted : (α ω * f ω).abs < ⊤ := by
     calc
       (α ω * f ω).abs = ((α ω : EReal).abs) * (f ω).abs := _root_.EReal.abs_mul _ _
@@ -92,9 +92,9 @@ lemma weighted_summand_ne_top_ne_bot {f : Ω → EReal} (α : Ω → ℝ≥0∞)
       _ < ⊤ := hω_lt
   constructor
   · intro htop
-    simpa [htop] using habs_weighted
+    simp [htop] at habs_weighted
   · intro hbot
-    simpa [hbot] using habs_weighted
+    simp [hbot] at habs_weighted
 
 /-- The weighted `EReal` series is the coercion of the series of the real
 parts of its finite atomic summands. -/

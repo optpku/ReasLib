@@ -28,7 +28,7 @@ open scoped AlgebraicGeometry CategoryTheory.MonObj
 
 noncomputable section
 
-universe u
+universe u v
 
 namespace AlgebraicGeometry.GLTwo.UpperTriangular
 
@@ -36,9 +36,9 @@ namespace AlgebraicGeometry.GLTwo.UpperTriangular
 abbrev coordinateRing (k : Type u) [CommRing k] : Type u :=
   RingTheory.Sequence.UpperTriangular.Ring k 2
 
-/-- The universal upper-triangular matrix, reindexed by `GLTwo.index`. -/
+/-- The universal upper-triangular matrix, reindexed by `Fin.Lift.{u} 2`. -/
 def rawUniversalMatrix (k : Type u) [CommRing k] :
-  Matrix (GLTwo.index) (GLTwo.index) (coordinateRing k) :=
+  Matrix (Fin.Lift.{u} 2) (Fin.Lift.{u} 2) (coordinateRing k) :=
   Matrix.reindex (Equiv.ulift : ULift.{u} (Fin 2) ≃ Fin 2).symm
       (Equiv.ulift : ULift.{u} (Fin 2) ≃ Fin 2).symm
     (RingTheory.Sequence.UpperTriangular.matrix :
@@ -50,8 +50,8 @@ abbrev schemeOver (k : Type u) [CommRing k] : Over (Spec (CommRingCat.of k)) :=
 
 /-- Polynomial evaluation at an upper-triangular invertible matrix. -/
 def polynomialEval {A : Type u} [CommRing A] (k : Type u) [CommRing k]
-    (φ : k →+* A) (M : Matrix.GeneralLinearGroup (GLTwo.index) A) :
-    MvPolynomial (RingTheory.Sequence.UpperTriangular.Index 2) k →+* A :=
+    (φ : k →+* A) (M : Matrix.GeneralLinearGroup (Fin.Lift.{v} 2) A) :
+    MvPolynomial (Fin.UpperTriangle 2) k →+* A :=
   MvPolynomial.eval₂Hom φ fun ij ↦ M (ULift.up ij.1.1) (ULift.up ij.1.2)
 
 end AlgebraicGeometry.GLTwo.UpperTriangular

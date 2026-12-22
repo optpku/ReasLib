@@ -746,12 +746,12 @@ theorem graph_finite : w.graph.Finite where
     rw [graph, Graph.vertexSet_union, outerGraph, Graph.vertexSet_map,
       Graph.vertexSet_relabelEdges]
     exact ((P.str.finite_vertexSet.subset P.str.outerGraph_le.vertexSet_mono).image
-      P.src.pos).union (Graph.finite_vertexSet (Q.localOverlay p s epsilon extra))
+      P.src.pos).union (Graph.Finite.finite_vertexSet (G := Q.localOverlay p s epsilon extra))
   finite_edgeSet := by
     rw [graph, Graph.edgeSet_union, outerGraph, Graph.edgeSet_map,
       Graph.edgeSet_relabelEdges]
     exact (P.str.finite_edgeSet.subset P.str.outerGraph_le.edgeSet_mono).union
-      ((Graph.finite_edgeSet (Q.localOverlay p s epsilon extra)).image w.name)
+      ((Graph.Finite.finite_edgeSet (G := Q.localOverlay p s epsilon extra)).image w.name)
 
 /-- The mixed source graph occupies the wild outer curve, the old compact nonboundary
 carrier, and the complete local grid. -/

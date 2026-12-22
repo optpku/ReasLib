@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.LinearAlgebra.Matrix.CoordinateProj
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
 import Mathlib.LinearAlgebra.Matrix.Transvection
 
@@ -73,7 +74,6 @@ theorem RealizesGerm.exp (X : E →L[ℝ] E) (r : ℝ) (hr : 0 < r) :
     exists_compact_isotopy_realizing_exp_germ X r hr
   exact ⟨by simp, isCompact_closedBall _ _, D, hD, hDi, hD0, hDg, hfix⟩
 
-
 variable {n : ℕ}
 
 def matEnd (M : Matrix (Fin n) (Fin n) ℝ) :
@@ -123,20 +123,11 @@ theorem matEnd_sub (M N : Matrix (Fin n) (Fin n) ℝ) :
     matEnd (M - N) = matEnd M - matEnd N := by
   rw [sub_eq_add_neg, matEnd_add, matEnd_neg, sub_eq_add_neg]
 
-def coordProjM (i : Fin n) : Matrix (Fin n) (Fin n) ℝ :=
-  Matrix.diagonal (Pi.single i (1 : ℝ))
-
 def planeProjM (i j : Fin n) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.single i i (1 : ℝ) + Matrix.single j j (1 : ℝ)
 
 def planeSymM (i j : Fin n) : Matrix (Fin n) (Fin n) ℝ :=
   Matrix.single i j (1 : ℝ) - Matrix.single j i (1 : ℝ)
-
-theorem coordProjM_mul_self (i : Fin n) : coordProjM i * coordProjM i = coordProjM i := by
-  rw [coordProjM, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext k
-  by_cases hk : k = i <;> simp [hk]
 
 theorem planeProjM_mul_self {i j : Fin n} (hij : i ≠ j) :
     planeProjM i j * planeProjM i j = planeProjM i j := by
@@ -218,10 +209,10 @@ theorem realizesGerm_matEnd_transvection {i j : Fin n} (hij : i ≠ j) (c : ℝ)
   rfl
 
 theorem realizesGerm_matEnd_coordScale (i : Fin n) (c : ℝ) (hc : 0 < c) :
-    RealizesGerm (fun x => matEnd (1 + (c - 1) • coordProjM i) x) (Metric.closedBall 0 2) := by
-  let P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) := matEnd (coordProjM i)
+    RealizesGerm (fun x => matEnd (1 + (c - 1) • Matrix.coordinateProj ℝ i) x) (Metric.closedBall 0 2) := by
+  let P : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) := matEnd (Matrix.coordinateProj ℝ i)
   have hPP : P * P = P := by
-    rw [← matEnd_mul, coordProjM_mul_self]
+    rw [← matEnd_mul, Matrix.coordinateProj_mul_self]
   have hPP' (y : EuclideanSpace ℝ (Fin n)) : P (P y) = P y := by
     have h2 : (P * P) y = P y := by rw [hPP]
     rwa [mul_apply_eq_comp] at h2
@@ -260,7 +251,7 @@ theorem realizesGerm_matEnd_coordScale (i : Fin n) (c : ℝ) (hc : 0 < c) :
     fun p z hz => hfix p z (by simpa using hz)⟩
   refine hDg.trans (Filter.EventuallyEq.of_eq ?_)
   funext x
-  change x + (Real.exp (1 * Real.log c) - 1) • P x = matEnd (1 + (c - 1) • coordProjM i) x
+  change x + (Real.exp (1 * Real.log c) - 1) • P x = matEnd (1 + (c - 1) • Matrix.coordinateProj ℝ i) x
   rw [one_mul, Real.exp_log hc, matEnd_add, matEnd_one, matEnd_smul, add_apply]
   simp only [one_apply_eq_self]
   rfl
@@ -333,7 +324,6 @@ theorem realizesGerm_matEnd_planeFlip {i j : Fin n} (hij : i ≠ j) :
   simp only [mul_one, Real.cos_pi, Real.sin_pi]
   module
 
-
 omit [FiniteDimensional ℝ E] in
 theorem RealizesGerm.congr {f g : E → E} {K : Set E} (hfg : f = g) (h : RealizesGerm f K) :
     RealizesGerm g K := by
@@ -359,23 +349,12 @@ theorem realizesGerm_matEnd_prod (l : List (Matrix (Fin n) (Fin n) ℝ))
       simp only [Function.comp_apply]
       rw [List.prod_cons, matEnd_mul, mul_apply_eq_comp]
 
-
-theorem coordProjM_mul_self' (i : Fin n) : coordProjM i * coordProjM i = coordProjM i :=
-  _root_.DifferentialGeometry.Analysis.coordProjM_mul_self i
-
-theorem coordProjM_mul_diagonal (i : Fin n) (d : Fin n → ℝ) :
-    coordProjM i * Matrix.diagonal d = Matrix.diagonal (Pi.single i (d i)) := by
-  rw [coordProjM, Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext k
-  by_cases hk : k = i <;> simp [hk]
-
 def coordScaleM (i : Fin n) (c : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
-  1 + (c - 1) • coordProjM i
+  1 + (c - 1) • Matrix.coordinateProj ℝ i
 
 theorem coordScaleM_mul_diagonal (i : Fin n) (c : ℝ) (d : Fin n → ℝ) :
     coordScaleM i c * Matrix.diagonal d = Matrix.diagonal (Function.update d i (c * d i)) := by
-  rw [coordScaleM, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, coordProjM_mul_diagonal,
+  rw [coordScaleM, Matrix.add_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.coordinateProj_mul_diagonal,
     ← Matrix.diagonal_smul, Matrix.diagonal_add, Matrix.diagonal_injective.eq_iff]
   funext k
   by_cases hk : k = i

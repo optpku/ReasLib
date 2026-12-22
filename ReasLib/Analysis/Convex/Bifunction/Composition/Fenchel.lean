@@ -692,7 +692,7 @@ lemma middleReducedObjective_eq_guardedPrimalDifference
     (yStar : Module.Dual ℝ (Fin p → ℝ))
     (uStar : Module.Dual ℝ (Fin m → ℝ)) (x : Fin n → ℝ) :
     middleReducedObjective F G yStar uStar x =
-      ERealConvex.guardedPrimalDifference
+      ERealConvex.fenchelPrimalObjective
         (primalMiddle F (-uStar))
         (dualMiddle G (-yStar)) x := by
   let f : (Fin n → ℝ) → EReal :=
@@ -716,14 +716,14 @@ lemma middleReducedObjective_eq_guardedPrimalDifference
       rcases hxG with ⟨y, hy⟩
       refine ⟨y, lt_top_iff_ne_top.mpr ?_⟩
       exact EReal.add_ne_top (EReal.coe_ne_top _) hy
-    rw [ERealConvex.guardedPrimalDifference, ite_eq_left hx]
+    rw [ERealConvex.fenchelPrimalObjective, ite_eq_left hx]
     simpa [f, g, sub_eq_add_neg] using
       middleReducedObjective_eq_marginalDifference
         (F := F) (G := G) (yStar := yStar) (uStar := uStar) (x := x) hPrimalFinite hDualFinite
   · have hx' :
         x ∉ effectiveDomain (Set.univ : Set (Fin n → ℝ)) f ∨ x ∉ (effectiveDomain (Set.univ : Set (Fin n → ℝ)) (fun z => -(g z))) := by
       exact not_and_or.mp hx
-    rw [ERealConvex.guardedPrimalDifference, ite_eq_right hx]
+    rw [ERealConvex.fenchelPrimalObjective, ite_eq_right hx]
     rcases hx' with hxF | hxG
     · have hAllTopF : ∀ u : Fin m → ℝ, F.toFun u x = (⊤ : EReal) := by
         intro u
@@ -880,7 +880,7 @@ lemma convexOn_middleReducedObjective
     intro u
     refine ⟨Fin.append (0 : Fin n → ℝ) (Fin.append u (0 : Fin p → ℝ)), ?_⟩
     ext i
-    simpa [projUMap, projTailMap, projLamLinearMap, projXLinearMap,
+    simp [projUMap, projTailMap, projLamLinearMap, projXLinearMap,
       Fin.append_left, Fin.append_right]
   have hPackedF_surj : Function.Surjective packedFMap := by
     intro z
@@ -889,14 +889,10 @@ lemma convexOn_middleReducedObjective
     ext i
     cases i using Fin.addCases with
     | left i =>
-        simpa [packedFMap, projUMap, projTailMap, projLamLinearMap, projXLinearMap,
+        simp [packedFMap, projUMap, projTailMap, projLamLinearMap, projXLinearMap,
           Fin.append_left, Fin.append_right]
     | right i =>
-        simpa [packedFMap, projXMap, projXLinearMap, Fin.append_left] using
-          (Fin.append_right
-            (u := (fun j : Fin n => z (Fin.natAdd m j)))
-            (v := (0 : Fin p → ℝ))
-            (i := i))
+        simp [packedFMap, projXMap, projXLinearMap, Fin.append_left]
   have hPackedG_surj : Function.Surjective packedGMap := by
     intro z
     refine ⟨Fin.append (fun i : Fin n => z (Fin.castAdd p i))
@@ -904,18 +900,9 @@ lemma convexOn_middleReducedObjective
     ext i
     cases i using Fin.addCases with
     | left i =>
-        simpa [packedGMap, projXMap, projXLinearMap, Fin.append_left, Fin.append_right]
-          using (Fin.append_left
-            (u := (fun j : Fin n => z (Fin.castAdd p j)))
-            (v := (fun j : Fin p => z (Fin.natAdd n j)))
-            (i := i))
+        simp [packedGMap, projXMap, projXLinearMap, Fin.append_left]
     | right i =>
-        simpa [packedGMap, projYMap, projTailMap, projLamLinearMap, projXLinearMap,
-          Fin.append_left, Fin.append_right] using
-          (Fin.append_right
-            (u := (0 : Fin m → ℝ))
-            (v := (fun j : Fin p => z (Fin.natAdd n j)))
-            (i := i))
+        simp [packedGMap, projYMap, projTailMap, projLamLinearMap, Fin.append_right]
   have hLinearYProper :
       ProperConvexFunctionOn (Set.univ : Set (Fin (n + (m + p)) → ℝ))
         (fun w : Fin (n + (m + p)) → ℝ => ((yStar (projYMap w) : ℝ) : EReal)) := by
@@ -1162,7 +1149,7 @@ lemma convexOn_packedShiftedMiddleReducedObjective
       map_add' := by
         intro z1 z2
         ext i
-        simp [Pi.add_apply, add_assoc, add_left_comm, add_comm]
+        simp [Pi.add_apply, add_left_comm, add_comm]
       map_smul' := by
         intro a z
         ext i
@@ -1263,7 +1250,7 @@ lemma convexOn_packedShiftedMiddleReducedObjective
           cases i using Fin.addCases with
           | left i =>
               simp [shiftZX, projXLinearMap, projLamLinearMap, Fin.append_left, Pi.add_apply,
-                add_assoc, add_left_comm, add_comm]
+                add_left_comm, add_comm]
           | right i =>
               simp [shiftZX, projXLinearMap, projLamLinearMap, Fin.append_right, Pi.add_apply]
         map_smul' := by
@@ -1513,7 +1500,7 @@ lemma adjoint_compose_eq_fenchelPrimalInfimum
     (yStar : Module.Dual ℝ (Fin p → ℝ))
     (uStar : Module.Dual ℝ (Fin m → ℝ)) :
     bifunctionAdjoint (bifunctionCompose G F) yStar uStar =
-      ⨅ x : Fin n → ℝ, ERealConvex.guardedPrimalDifference
+      ⨅ x : Fin n → ℝ, ERealConvex.fenchelPrimalObjective
         (Bifunction.primalMiddle F (-uStar))
         (Bifunction.dualMiddle G (-yStar)) x := by
   rw [adjoint_compose_eq_iInf_middleReducedObjective]

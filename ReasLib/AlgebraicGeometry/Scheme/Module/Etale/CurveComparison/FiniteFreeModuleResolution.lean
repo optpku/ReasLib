@@ -66,9 +66,9 @@ theorem syzygy_finite [Finite S] (M : ModuleCat.{u} S) [Finite M] (n : ℕ) :
   | zero => exact inferInstanceAs (Finite M)
   | succ n hn =>
     -- Local instance justification (proof-local temporary data): use the induction hypothesis for this exact syzygy.
-    letI : Finite (syzygy S M n) := hn
+    let : Finite (syzygy S M n) := hn
     -- Local instance justification (proof-local temporary data): this exact free module has finite coefficient and basis sets.
-    letI : Finite (free S (syzygy S M n)) := free_finite S (syzygy S M n)
+    let : Finite (free S (syzygy S M n)) := free_finite S (syzygy S M n)
     change Finite (LinearMap.ker (evaluation S (syzygy S M n)).hom)
     infer_instance
 

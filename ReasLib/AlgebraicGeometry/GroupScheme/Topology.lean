@@ -235,18 +235,15 @@ lemma constantIdentityLiftExists {k : Type u} [Field k]
     @IsOpenImmersion.lift _ _ _ U.ι ((toUnit TOver ≫ η[G]).left)
       (Scheme.Opens.instIsOpenImmersionι U) hUnitRange
   have heLeft_fac : eLeft ≫ uOver.left = (toUnit TOver ≫ η[G]).left := by
-    simpa [eLeft, uOver] using
-      (@IsOpenImmersion.lift_fac _ _ _ U.ι ((toUnit TOver ≫ η[G]).left)
-        (Scheme.Opens.instIsOpenImmersionι U) hUnitRange)
+    simp [eLeft, uOver]
   have heLeft_over : eLeft ≫ UOver.hom = TOver.hom := by
     -- The lifted map remains over `Spec k` because the unit morphism is over the base.
     calc
       eLeft ≫ UOver.hom = eLeft ≫ uOver.left ≫ G.hom := by
-        simpa [Category.assoc] using
-          congrArg (fun k ↦ eLeft ≫ k) (Over.w uOver).symm
+        simp
       _ = (toUnit TOver ≫ η[G]).left ≫ G.hom := by
         simpa [Category.assoc] using congrArg (fun k ↦ k ≫ G.hom) heLeft_fac
-      _ = TOver.hom := by simpa using (Over.w (toUnit TOver ≫ η[G]))
+      _ = TOver.hom := by simp
   refine ⟨Over.homMk eLeft heLeft_over, ?_⟩
   -- Forgetting to underlying schemes identifies the composite with the constant unit section.
   apply Over.OverMorphism.ext

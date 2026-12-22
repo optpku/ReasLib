@@ -259,7 +259,7 @@ theorem stageSplitMono (K : ℕ ⥤ C) (n : ℕ) :
 /-- Every finite-stage telescope map is mono. -/
 theorem stageMono (K : ℕ ⥤ C) (n : ℕ) :
     Mono (stageMap K n) := by
-  letI := stageSplitMono K n
+  let := stageSplitMono K n
   infer_instance
 
 /-- The chosen finite prefixes form a sequential diagram. -/
@@ -502,9 +502,9 @@ theorem telescopeMap_shortExact [HasExactColimitsOfShape ℕ C] (K : ℕ ⥤ C)
         intro n
         have h := congrArg (fun g ↦ Sigma.ι K.obj n ≫ g) hm
         simpa [Category.assoc, Sigma.ι_comp_desc, c] using h
-    letI : ∀ n, Mono ((FinitePrefix.stageNatTrans K).app n) :=
+    let : ∀ n, Mono ((FinitePrefix.stageNatTrans K).app n) :=
       fun n ↦ FinitePrefix.stageMono K n
-    letI : Mono (FinitePrefix.stageNatTrans K) := NatTrans.mono_of_mono_app _
+    let : Mono (FinitePrefix.stageNatTrans K) := NatTrans.mono_of_mono_app _
     have hm : Mono (telescopeMap K) :=
       colim.map_mono' (FinitePrefix.stageNatTrans K) (FinitePrefix.sourceIsColimit K)
         (FinitePrefix.targetIsColimit K) (telescopeMap K) (FinitePrefix.coconeCompat K)

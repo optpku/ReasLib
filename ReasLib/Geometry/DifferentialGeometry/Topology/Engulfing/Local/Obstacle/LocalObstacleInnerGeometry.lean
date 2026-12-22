@@ -15,7 +15,6 @@ open scoped ContinuousMap
 
 noncomputable section
 
-
 variable {E M : Type*} [DecidableEq E]
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MetricSpace M] {n d p : ℕ}
@@ -33,7 +32,7 @@ def innerGeometry
     NewmanInnerGeometry m.source (S.pullbackFixed m) (S.pullbackMap m) X
       S.approximation.totalRawMap Y.space p := by
   have hZ : Z ⊆ m.source.space :=
-    hYspace.symm.subset.trans (subcomplex_space_subset m.source Y hYK)
+    hYspace.symm.subset.trans (PiecewiseLinear.space_mono_of_faces_subset hYK)
   have hraw : S.approximation.totalRawMap '' Y.space ⊆
       closedBall b.center (S.radius + 2 * S.gap) := by
     rw [hYspace]

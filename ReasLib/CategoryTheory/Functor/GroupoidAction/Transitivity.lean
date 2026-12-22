@@ -47,24 +47,6 @@ private abbrev VertexGroupActionTransitive (T : B ⥤ Type v) (b : B) : Prop :=
 private abbrev VertexGroupMulActionTransitive (T : B ⥤ Type v) (b : B) : Prop :=
   @MulAction.IsTransitive (End b) (T.obj b) (vertexGroupMulAction T b).toSMul
 
-/-- An equivariant equivalence of acting groups and fibers carries a
-transitive action to a transitive action. -/
-private theorem isTransitive_of_equivariant_equiv
-    {H : Type*} [Group H] {K : Type*} [Group K]
-    {X : Type*} [MulAction H X] {Y : Type*} [MulAction K Y]
-    (eH : H ≃* K) (eX : X ≃ Y)
-    (hcompat : ∀ g x, eX (g • x) = eH g • eX x)
-    (h : MulAction.IsTransitive H X) :
-    MulAction.IsTransitive K Y := by
-  rcases MulAction.isTransitive_iff_nonempty_pretransitive.mp h with ⟨hX, hpre⟩
-  let f : X →ₑ[eH] Y :=
-    { toFun := eX
-      map_smul' := hcompat }
-  have hf : Function.Bijective f := eX.bijective
-  -- Move the nonemptiness and orbit condition across the equivariant bijection.
-  refine MulAction.isTransitive_iff_nonempty_pretransitive.mpr ⟨hX.map eX, ?_⟩
-  exact (MulAction.isPretransitive_congr eH.surjective hf).mp hpre
-
 /-- Inverting an inverse-loop orbit witness gives a witness for the direct endomorphism action. -/
 private theorem vertexGroupMulAction_exists_of_vertexGroupAction_exists
     (T : B ⥤ Type v) (b : B) (x y : T.obj b)
@@ -126,7 +108,7 @@ public theorem vertexGroupMulAction_isTransitive_iff_of_iso
   constructor
   · intro h
     -- Transport both loops and points along the isomorphism `i`.
-    exact @isTransitive_of_equivariant_equiv (End b) _ (End b') _
+    exact @MulAction.IsTransitive.of_mulEquiv (End b) _ (End b') _
       (T.obj b) (vertexGroupMulAction T b) (T.obj b') (vertexGroupMulAction T b')
       i.conj (T.mapIso i).toEquiv
       (fun g x ↦ by
@@ -141,7 +123,7 @@ public theorem vertexGroupMulAction_isTransitive_iff_of_iso
       h
   · intro h
     -- Apply the same transport argument to the inverse isomorphism.
-    exact @isTransitive_of_equivariant_equiv (End b') _ (End b) _
+    exact @MulAction.IsTransitive.of_mulEquiv (End b') _ (End b) _
       (T.obj b') (vertexGroupMulAction T b') (T.obj b) (vertexGroupMulAction T b)
       i.symm.conj (T.mapIso i.symm).toEquiv
       (fun g x ↦ by

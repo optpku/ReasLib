@@ -11,9 +11,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open MeasureTheory
@@ -146,7 +144,7 @@ lemma chartSobolevRawNormPouBridgeConstant_nonneg
     have := chartDensitySupPou_nonneg (I := I) (M := M) g α
     linarith
 
-private lemma sum_finset_sq_le_card_mul_sum_sq
+protected lemma Internal.sum_finset_sq_le_card_mul_sum_sq
     {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
     (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
   classical
@@ -222,7 +220,7 @@ private lemma normSq_le_card_mul_sum_pou_sq_mul_normSq
       rw [← Finset.sum_mul, h_sum, one_mul]
     rw [heq]
   have hCS :=
-    sum_finset_sq_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
+    Internal.sum_finset_sq_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
   have h_factor_eq : ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x * v) ^ 2 =
       ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 * v ^ 2 :=
     Finset.sum_congr rfl (fun α _ => by ring)
@@ -308,7 +306,7 @@ private lemma normSq_apply_eq_pushedNormSq
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma density_pou_sq_le
+protected lemma Internal.density_pou_sq_le
     (g : SmoothRiemannianMetric I M) (α : M)
     (h_support_ne :
       (tsupport
@@ -551,7 +549,7 @@ theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNormPou
                   (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
                     (fun b : M => rawTensorConnLap (I := I) g r s T₀ b) y)) := by
       intro y hy
-      have hdens_pou_sq_le := density_pou_sq_le
+      have hdens_pou_sq_le := Internal.density_pou_sq_le
         (I := I) (M := M) g α h_support_ne hy
       have hdens_nn : 0 ≤ chartDensity g α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) :=

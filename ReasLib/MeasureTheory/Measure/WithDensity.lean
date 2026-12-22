@@ -113,7 +113,6 @@ end
 
 /-- A volume-preserving measurable equivalence transports a
 `withDensity` measure by precomposing the density with the inverse equivalence. -/
-@[deprecated_arg hg _hg (since := "2026-12-15")]
 lemma map_withDensity_of_volumePreserving {α β : Type*}
     [MeasureSpace α] [MeasureSpace β]
     (e : α ≃ᵐ β) (hpres : MeasurePreserving e volume volume)
@@ -189,7 +188,6 @@ namespace MeasureTheory.MeasurePreserving
 
 /-- A measure-preserving measurable equivalence transports a measure weighted by a measurable
 density to the target measure weighted by that density composed with the inverse equivalence. -/
-@[deprecated_arg hg _hg (since := "2026-12-15")]
 theorem map_withDensity_equiv {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     {μ : Measure α} {ν : Measure β} {e : α ≃ᵐ β} (hpres : MeasurePreserving e μ ν)
     (g : α → ℝ≥0∞) (_hg : Measurable g) :

@@ -65,40 +65,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (s : ℕ) (x : M) (vv : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x vv D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x vv) w) :=
-  Tensor0SBundle.toModel_interiorProduct_apply (I := I) s x vv D w
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
-    (m : Fin 1 → E) :
-    Tensor0SSpace.toModel om m =
-      cotangentToDual (I := I) (x := x) om
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)) := by
-  rw [show m = (fun _ : Fin 1 => m 0) from by
-    funext k; fin_cases k; rfl]
-  rw [cotangentToDual_apply]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (g₀ : SmoothRiemannianMetric I M) (x : M)
-    (om : Tensor0SSpace 1 I x) (ww : TangentSpace I x) :
-    cotangentToDual (I := I) (x := x) om ww =
-      g₀.inner x ww (inverseMetricSharpFib (I := I) g₀ x om) := by
-  rw [g₀.symm x ww (inverseMetricSharpFib (I := I) g₀ x om)]
-  rw [show g₀.inner x (inverseMetricSharpFib (I := I) g₀ x om) ww =
-      cotangentToDualLinear (I := I) (x := x) om ww from by
-    rw [← inverseMetricSharpFib_inner (I := I) g₀ x om ww]]
-  rfl
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma cotangentToDual_map_sub_deTurckLieConnectionDifferenceDerivative (x : M) (om : Tensor0SSpace 1 I x)
@@ -232,7 +198,7 @@ omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+protected lemma Internal.deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     {V0 W p q : Π b : M, TangentSpace I b}
     (hV0 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V0))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
@@ -257,12 +223,12 @@ private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-private lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+protected lemma Internal.deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (V0 V1 V2 V3 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         g₀.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (V1 x) (V2 x) (V3 x)) (V0 x)) x₀ := by
-  have hglob := deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (I := I) (M := M) g₀ g₁ g_bg
+  have hglob := Internal.deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (I := I) (M := M) g₀ g₁ g_bg
     (V0 := fun b => V1 b) (W := fun b => V0 b) (p := fun b => V2 b) (q := fun b => V3 b)
     V1.contMDiff V0.contMDiff V2.contMDiff V3.contMDiff
   exact hglob.contMDiffAt
@@ -290,7 +256,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeLoweredCovec_section_con
       (fun x : M => g₀.inner x
         (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (Y (σ 1) x) (Y (σ 2) x) (Y (σ 3) x))
         (Y (σ 0) x)) x₀ :=
-    deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (I := I) (M := M) g₀ g₁ g_bg
+    Internal.deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (I := I) (M := M) g₀ g₁ g_bg
       (Y (σ 0)) (Y (σ 1)) (Y (σ 2)) (Y (σ 3)) x₀
   refine hscalar.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in 𝓝 x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁

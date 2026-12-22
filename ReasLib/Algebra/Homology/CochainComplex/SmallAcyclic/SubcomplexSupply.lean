@@ -160,7 +160,7 @@ def inverseImageι {M : CochainComplex C ℤ} {k : ℤ} (T : DownTerm M k) :
 inclusions. The proof uses only native pullback instances. -/
 instance mono_inverseImageι {M : CochainComplex C ℤ} {k : ℤ} (T : DownTerm M k) :
     Mono (inverseImageι T) := by
-  haveI : Mono (kernel.ι T.d ≫ T.sub.arrow) := inferInstance
+  have : Mono (kernel.ι T.d ≫ T.sub.arrow) := inferInstance
   exact pullback.fst_of_mono (f := M.d (k - 1) k) (g := kernel.ι T.d ≫ T.sub.arrow)
 
 /-- One descending 079K step: the image refinement inside the inverse image is embedded

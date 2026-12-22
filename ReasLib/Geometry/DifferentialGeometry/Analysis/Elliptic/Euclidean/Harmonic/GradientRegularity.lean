@@ -64,7 +64,7 @@ theorem exists_gradient_excess_power_bound_of_decay
   have hExM : Ex σ ≤ M := by
     apply Finset.sum_le_sum
     intro i hi
-    have h := integral_norm_sub_average_sq_le_integral_norm_sub_sq (hLp i) (0 : V)
+    have h := (hLp i).integral_norm_sub_average_sq_le (0 : V)
     simp only [sub_zero] at h
     exact h.trans (setIntegral_mono_set (hz i).weakGrad_memLp.norm.integrable_sq
       (Eventually.of_forall fun _ => sq_nonneg _) (Eventually.of_forall hball))

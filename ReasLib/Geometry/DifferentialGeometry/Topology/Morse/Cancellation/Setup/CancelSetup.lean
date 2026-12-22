@@ -29,10 +29,6 @@ theorem modelField_index_zero_apply {k : ℕ} (hk : k = 0) (r₀ : ℝ) (y : Fin
   subst hk
   simp [modelField, modelDesc]
 
-theorem morseNorm_smul (l : ℝ) (y : Fin n → ℝ) : morseNorm n (l • y) = |l| * morseNorm n y := by
-  change ‖(WithLp.toLp 2 (l • y) : EuclideanSpace ℝ (Fin n))‖ = _
-  rw [WithLp.toLp_smul, norm_smul, Real.norm_eq_abs]
-
 end ModelField
 
 namespace MorseNormalChart

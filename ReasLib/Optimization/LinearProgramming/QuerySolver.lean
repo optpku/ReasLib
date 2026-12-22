@@ -95,7 +95,7 @@ time bound evaluated on the query encoding size. -/
 theorem OptimizationSolver.runtime_le_eval {P : Set (EuclideanSpace ℝ (Fin n))}
     (solver : OptimizationSolver P) (π : Fin n → ℚ) :
     solver.runtime π ≤ solver.time_bound.eval (EncodingSize.rationalVector π) :=
-  PolynomialTimeQuerySolver.runtime_le_eval solver π
+  solver.runtime_le π
 
 /-- A separation result for a query `π` is either a proof that the query point lies in `S` or a
 valid inequality `c ⬝ᵥ y ≤ 1` for `S` that is violated by `π`. -/
@@ -119,6 +119,6 @@ bound evaluated on the query encoding size. -/
 theorem SeparationSolver.runtime_le_eval {S : Set (EuclideanSpace ℝ (Fin n))}
     (solver : SeparationSolver S) (π : Fin n → ℚ) :
     solver.runtime π ≤ solver.time_bound.eval (EncodingSize.rationalVector π) :=
-  PolynomialTimeQuerySolver.runtime_le_eval solver π
+  solver.runtime_le π
 
 end RationalLinearQuery

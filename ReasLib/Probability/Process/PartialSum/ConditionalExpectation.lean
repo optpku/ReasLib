@@ -36,6 +36,19 @@ namespace ProbabilityTheory
 universe u
 
 variable {Ω : Type u} [mΩ : MeasurableSpace Ω]
+
+/-- Each finite partial sum of centered square-integrable increments is centered. -/
+lemma integral_partialSum_eq_zero
+    (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
+    (hX_memLp : ∀ n, MemLp (X n) 2 P) (hX_centered : ∀ n, P[X n] = 0) :
+    ∀ n, P[partialSum X n] = 0 := by
+  intro n
+  change ∫ ω, ∑ i ∈ Finset.range n, X i ω ∂P = 0
+  rw [integral_finsetSum]
+  · exact Finset.sum_eq_zero fun i _ ↦ hX_centered i
+  · intro i _
+    exact (hX_memLp i).integrable (by norm_num)
+
 variable {P : Measure Ω} [IsProbabilityMeasure P]
 
 section

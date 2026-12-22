@@ -97,7 +97,7 @@ theorem conjugate_function_infimal_convolution_eq_add
     _ = ⨆ p : E × E, (((y p.1 : EReal) - h₁ p.1) + ((y p.2 : EReal) - h₂ p.2)) :=
       infimalConvolutionConjugate_iSup_eq_productObjective h₁ h₂ hh₁_ne_bot hh₂_ne_bot y
     _ = (⨆ u : E, (y u : EReal) - h₁ u) + ⨆ v : E, (y v : EReal) - h₂ v := by
-      simpa using (ereal_iSup_add_eq_iSup_prod (u := fun u : E ↦ (y u : EReal) - h₁ u)
+      simpa using (EReal.iSup_add_eq_iSup_prod (u := fun u : E ↦ (y u : EReal) - h₁ u)
         (v := fun v : E ↦ (y v : EReal) - h₂ v)).symm
     _ = conjugate_function h₁ y + conjugate_function h₂ y := by
       rw [conjugate_function_apply, conjugate_function_apply, sSup_range, sSup_range]
@@ -249,12 +249,12 @@ theorem infimal_convolution_eq_dual_conjugate_of_sum_conjugates_apply
       (infimal_convolution_eq_dual_conjugate_of_sum_conjugates
         h₁ h₂ hh₁_proper hh₁_convex hh₂_convex hreal)
 
-
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 /- If `h₁` is proper and convex and `h₂` is real-valued and convex, the conjugate of their pointwise sum is the infimal convolution of their conjugates, with `h₂` lifted canonically to EReal. -/
+omit [FiniteDimensional ℝ E] in
 /-- Negating the infimum of an affine perturbation range recovers the Fenchel conjugate. -/
 private theorem erealSInfRangeSubPairingEqNegConjugate
     (f : E → EReal) (y : Module.Dual ℝ E) :
@@ -300,6 +300,7 @@ private theorem erealSInfRangeSubPairingEqNegConjugate
   -- Translate the infimum of the negated range into the negative supremum from the conjugate.
   rw [hrange, ereal_sInf_neg, conjugate_function_apply]
 
+omit [FiniteDimensional ℝ E] in
 /-- Evaluating the conjugate of a sum with a real-valued term reduces to the negated infimum of the shifted primal function. -/
 private theorem conjugateFunctionAddEval_eq_negSInfShifted
     (h₁ : E → EReal) (h₂ : E → ℝ) (y : Module.Dual ℝ E) :
@@ -317,11 +318,11 @@ private theorem conjugateFunctionAddEval_eq_negSInfShifted
     · intro hr
       rcases hr with ⟨x, rfl⟩
       refine ⟨x, ?_⟩
-      simp [f, Function.toEReal, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      simp [f, Function.toEReal, sub_eq_add_neg, add_assoc]
     · intro hr
       rcases hr with ⟨x, rfl⟩
       refine ⟨x, ?_⟩
-      simp [f, Function.toEReal, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+      simp [f, Function.toEReal, sub_eq_add_neg, add_assoc]
   -- Normalize the conjugate evaluation into the primal objective used by Fenchel duality.
   have hsInfNeg :
       -sInf (Set.range fun x : E ↦ f x - (y x : EReal)) = conjugate_function f y := by
@@ -333,6 +334,7 @@ private theorem conjugateFunctionAddEval_eq_negSInfShifted
     _ = -sInf (Set.range fun x : E ↦ h₁ x + Function.toEReal (fun z ↦ h₂ z - y z) x) := by
             rw [hrange]
 
+omit [FiniteDimensional ℝ E] in
 /-- The canonical EReal lift of a finite affine shift is a proper extended-real function. -/
 private theorem shiftedRealLiftIsProper
     (h₂ : E → ℝ) (y : Module.Dual ℝ E) :
@@ -340,6 +342,7 @@ private theorem shiftedRealLiftIsProper
   -- The shifted perturbation is finite everywhere, so the canonical properness theorem applies.
   simpa using Function.toEReal_isProper (fun x : E ↦ h₂ x - y x)
 
+omit [FiniteDimensional ℝ E] in
 /-- Subtracting a linear functional preserves convexity before applying the canonical EReal lift. -/
 private theorem shiftedRealLiftIsConvex
     (h₂ : E → ℝ) (hh₂_convex : ConvexOn ℝ Set.univ h₂) (y : Module.Dual ℝ E) :
@@ -349,6 +352,7 @@ private theorem shiftedRealLiftIsConvex
     y.concaveOn convex_univ
   exact Function.toEReal_isConvexFunction (hh₂_convex.sub hconcave)
 
+omit [FiniteDimensional ℝ E] in
 /-- The conjugate of an affine-shifted EReal lift transforms by translation of the dual argument. -/
 private theorem conjugateFunction_shiftedRealLift
     (h₂ : E → ℝ) (y z : Module.Dual ℝ E) :
@@ -408,6 +412,7 @@ private theorem conjugateFunction_shiftedRealLift
     _ = conjugate_function h₂.toEReal (y - z) := by
             simpa using hsInfBaseNeg
 
+omit [FiniteDimensional ℝ E] in
 /-- The canonical EReal lift of a finite function has full effective domain. -/
 private theorem shiftedRealLiftEffectiveDomain_eq_univ
     (h₂ : E → ℝ) (y : Module.Dual ℝ E) :
@@ -437,7 +442,7 @@ private theorem shiftedRealLiftQualification
   refine ⟨x₀, hx₀, ?_⟩
   rw [shiftedRealLiftEffectiveDomain_eq_univ]
   -- The whole space has nonempty interior, hence nonempty intrinsic interior.
-  exact interior_subset_intrinsicInterior (by simpa [interior_univ])
+  exact interior_subset_intrinsicInterior (by simp [interior_univ])
 
 /-- The Fenchel dual objective of an affine-shifted finite perturbation is the negative infimal-convolution integrand. -/
 private theorem fenchelDualObjective_shiftedRealLift
@@ -504,7 +509,7 @@ theorem conjugate_function_add_eq_infimal_convolution
     constructor
     · rintro ⟨z, rfl⟩
       rw [Set.mem_neg]
-      simpa using (Set.mem_range_self z)
+      simp
     · rw [Set.mem_neg]
       rintro ⟨z, hz⟩
       refine ⟨z, ?_⟩

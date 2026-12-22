@@ -92,10 +92,10 @@ theorem cohomology_spec (F : ZEllSheaf X ℓ) (i : ℕ) :
 private theorem cohomologySystem_isKilled (F : ZEllSheaf X ℓ) (i n : ℕ) :
     (ℓ ^ (n + 1)) • 𝟙 ((F.cohomologySystem i).obj (op n)) = 0 := by
   let H := Sheaf.cohomologyAtObjectFunctor X.smallEtaleTopology (globalEtale X) i
-  letI : H.Additive := by
+  let : H.Additive := by
     change (Abelian.extFunctorObj _ i).Additive
     infer_instance
-  letI : H.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_additive H
+  let : H.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_additive H
   have h : H.map ((ℓ ^ (n + 1)) • 𝟙 (F.system.obj (op n))) =
       H.map (0 : F.system.obj (op n) ⟶ F.system.obj (op n)) :=
     congrArg (fun f : F.system.obj (op n) ⟶ F.system.obj (op n) ↦ H.map f) (F.isKilled n)
@@ -118,7 +118,7 @@ def cohomologySMulπ (F : ZEllSheaf X ℓ) (i : ℕ) (a : ℤ_[ℓ]) :
     (Functor.const ℕᵒᵖ).obj (F.cohomology i) ⟶ F.cohomologySystem i where
   app n := (PadicInt.toZModPow (n.unop + 1) a).val • limit.π (F.cohomologySystem i) n
   naturality {m n} f := by
-    haveI : NeZero ℓ := ⟨(Fact.out : Nat.Prime ℓ).ne_zero⟩
+    have : NeZero ℓ := ⟨(Fact.out : Nat.Prime ℓ).ne_zero⟩
     change (𝟙 (limit (F.cohomologySystem i))) ≫
         ((PadicInt.toZModPow (n.unop + 1) a).val • limit.π (F.cohomologySystem i) n) =
       ((PadicInt.toZModPow (m.unop + 1) a).val • limit.π (F.cohomologySystem i) m) ≫
@@ -180,7 +180,7 @@ theorem cohomologySMulHom_add_apply (F : ZEllSheaf X ℓ) (i : ℕ) (a b : ℤ_[
     (element : F.cohomology i) :
     F.cohomologySMulHom i (a + b) element =
       F.cohomologySMulHom i a element + F.cohomologySMulHom i b element := by
-  haveI : NeZero ℓ := ⟨(Fact.out : Nat.Prime ℓ).ne_zero⟩
+  have : NeZero ℓ := ⟨(Fact.out : Nat.Prime ℓ).ne_zero⟩
   have h : F.cohomologySMulHom i (a + b) =
       F.cohomologySMulHom i a + F.cohomologySMulHom i b := by
     apply limit.hom_ext

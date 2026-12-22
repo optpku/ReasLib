@@ -98,7 +98,7 @@ end Nat
 lemma cons_eq_union (s : Finset ℕ) (e : ℕ) (h : e ∉ s) :
     Finset.cons e s h = s ∪ {e} := by
   ext i
-  simp [or_comm]
+  simp
 
 namespace Nat
 

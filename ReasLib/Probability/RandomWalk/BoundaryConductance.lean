@@ -18,6 +18,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import all ReasLib.Probability.Process.Markov.PathLaw
 
 /-!
 # Conductance to a collapsed boundary
@@ -145,7 +146,7 @@ private theorem cofiniteTargetCollapse_left_sink_le_conductance
   unfold collapseConductance conductance
   refine ENNReal.tsum_le_tsum fun y ↦ ?_
   by_cases hy : y ∈ A
-  · simpa [hy]
+  · simp [hy]
   · simp [hy]
 
 /-- For symmetric weights with finite outgoing conductances, collapsing a cofinite target
@@ -156,7 +157,7 @@ theorem collapseConductance_conductance_lt_top
     ∀ u : ({y : E // y ∉ A} ⊕ Unit), conductance (collapseConductance C A) u < ∞ := by
   classical
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype {y : E // y ∉ A} := hAfinite.fintype
+  let : Fintype {y : E // y ∉ A} := hAfinite.fintype
   intro u
   rcases u with x | u
   · -- Proof comment: the visible row is a finite sum of ambient edges together with one sink
@@ -194,7 +195,7 @@ theorem collapseConductance_conductance_lt_top
                   cofiniteTargetCollapse_left_sink_le_conductance
                     (C := C) A y)
           (hFinite y.1)
-    · simp [collapseConductance]
+    · simp
 
 /-- Collapsing the cofinite target into one sink preserves the total
 conductance of every visible row. -/
@@ -277,6 +278,7 @@ private theorem netFlowAt_electricalCurrent_eq_zero_of_weightedSum
     _ = 0 := by
           linarith
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Once the visible vertices satisfy the weighted row identities,
 the collapsed voltage is an electrical potential outside the two-point boundary
 `{x, sink}`. -/
@@ -310,7 +312,7 @@ private theorem cofiniteTargetCollapse_isElectricalPotential_of_weightedSum
           apply Subtype.ext
           simpa using hyx
         apply ha
-        simpa [hy_sub]
+        simp [hy_sub]
       -- Proof comment: every visible interior row is closed by the weighted identity supplied in
       -- `hweighted`.
       exact
@@ -436,37 +438,6 @@ private theorem realizationPathKernel_isTimeHomogeneousMarkovProcess
           (realizationPathKernel_transition (p := p) (P := P) (X := X) (X s ω) t).symm
     exact hω.trans htransition
 
-/-- Finite prefix avoidance of a boundary set is measurable on path
-space. -/
-private theorem avoidBeforePathEvent_measurable
-    (B : Set E) :
-    ∀ n : ℕ, MeasurableSet {ξ : ℕ → E | ∀ m < n, ξ m ∉ B}
-  | 0 => by
-      simp
-  | n + 1 => by
-      have hEq :
-          {ξ : ℕ → E | ∀ m < n + 1, ξ m ∉ B} =
-            {ξ : ℕ → E | ∀ m < n, ξ m ∉ B} ∩ {ξ : ℕ → E | ξ n ∉ B} := by
-        ext ξ
-        constructor
-        · intro hξ
-          refine ⟨?_, ?_⟩
-          · intro m hm
-            exact hξ m (Nat.lt_succ_of_lt hm)
-          · exact hξ n (Nat.lt_succ_self n)
-        · intro hξ m hm
-          rcases Nat.lt_succ_iff_lt_or_eq.mp hm with hm | rfl
-          · exact hξ.1 m hm
-          · exact hξ.2
-      -- Proof comment: split the length-`n + 1` avoidance condition into the length-`n` prefix
-      -- avoidance and the one-coordinate constraint at time `n`.
-      rw [hEq]
-      refine (avoidBeforePathEvent_measurable B n).inter ?_
-      change MeasurableSet (((fun ξ : ℕ → E ↦ ξ n) ⁻¹' Bᶜ))
-      exact
-        (measurable_pi_apply n)
-          (by simpa using (MeasurableSet.of_discrete : MeasurableSet B))
-
 /-- On path space, the sink-hit event is the explicit first-entrance
 event "avoid `insert x A` before time `n` and hit `A` at time `n`". -/
 private def collapsedBoundaryHitPathEvent
@@ -483,13 +454,14 @@ private theorem collapsedBoundaryHitPathEvent_measurable
       collapsedBoundaryHitPathEvent x A =
         ⋃ n : ℕ, ({ξ : ℕ → E | ξ n ∈ A} ∩ {ξ : ℕ → E | ∀ m < n, ξ m ∉ insert x A}) := by
     ext ξ
-    simp [collapsedBoundaryHitPathEvent, and_left_comm, and_assoc]
+    simp [collapsedBoundaryHitPathEvent]
   rw [hEq]
   refine MeasurableSet.iUnion fun n ↦ ?_
   refine ((measurable_pi_apply n) ?_).inter ?_
   · simpa using (MeasurableSet.of_discrete : MeasurableSet A)
   · exact avoidBeforePathEvent_measurable (insert x A) n
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Hitting `insert x A` from time `0` and stopping in `A` is
 equivalent to an explicit first-entrance witness into `A` while avoiding `insert x A` earlier. -/
 private theorem collapsedBoundaryHitEvent_iff_exists
@@ -531,7 +503,7 @@ private theorem collapsedBoundaryHitEvent_iff_exists
         simp [s, hnA]
     have hne_top : hittingAfter u s 0 ω ≠ ⊤ := by
       intro htop
-      simpa [htop] using hhit_le_n
+      simp [htop] at hhit_le_n
     lift hittingAfter u s 0 ω to ℕ using hne_top with t ht
     have hidx : (hittingAfter u s 0 ω).untopA = t := by
       rw [← ht, WithTop.untopA_eq_untop (by simp)]
@@ -542,7 +514,7 @@ private theorem collapsedBoundaryHitEvent_iff_exists
       intro htop
       have ht_top : (t : ℕ∞) = ⊤ := by
         exact ht.trans htop
-      simpa using ht_top
+      simp at ht_top
     have ht_mem : u t ω ∈ s := by
       simpa [hidx] using
         hittingAfter_mem_set_of_ne_top (u := u) (s := s) (n := 0) (ω := ω) hne_top0
@@ -558,6 +530,7 @@ private theorem collapsedBoundaryHitEvent_iff_exists
     rw [stoppedValue, hidx, htn_eq]
     exact hnA
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Evaluating the coordinate path of `u` on the path-space hit event
 recovers the original collapsed boundary-hit event. -/
 private theorem path_mem_collapsedBoundaryHitPathEvent_iff
@@ -569,6 +542,7 @@ private theorem path_mem_collapsedBoundaryHitPathEvent_iff
   simpa [collapsedBoundaryHitPathEvent, Set.mem_ofPred_eq] using!
     (collapsedBoundaryHitEvent_iff_exists u x A ω).symm
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- If the start state is already outside `insert x A`, then the
 collapsed sink-hit event is exactly the shifted path-space hit event after one step. -/
 private theorem shiftedFuturePath_mem_collapsedBoundaryHitPathEvent_iff
@@ -607,6 +581,7 @@ private theorem shiftedFuturePath_mem_collapsedBoundaryHitPathEvent_iff
       simpa [futurePath, Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_comm,
         Nat.add_left_comm] using havoid (m + 1) hm'
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- If the shifted path hits the collapsed sink event, then the
 original trajectory reaches `A` at a positive time before any positive-time return to `x`. -/
 private theorem shiftedFuturePath_mem_collapsedBoundaryHitPathEvent_imp_escapeEvent
@@ -675,6 +650,7 @@ private theorem collapsedBoundaryHitEvent_measurable
   rw [← hpre]
   exact (collapsedBoundaryHitPathEvent_measurable x A).preimage hpath_meas
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The collapsed sink carries unit voltage by definition. -/
 @[simp] private theorem collapsedBoundaryVoltage_sink
     {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
@@ -911,6 +887,7 @@ private theorem collapsedBoundaryVoltageAmbient_eq_pathIntegral
                   symm
                   exact hIntegralReal
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Away from the boundary `insert x A`, the ambient voltage and the
 visible collapsed voltage are the same quantity. -/
 private theorem collapsedBoundaryVoltageAmbient_eq_visible
@@ -923,6 +900,7 @@ private theorem collapsedBoundaryVoltageAmbient_eq_visible
   -- probability; only the boundary cases `x` and `A` were separated in the ambient extension.
   simp [collapsedBoundaryVoltageAmbient, collapsedBoundaryVoltage, hyx, y.2]
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The ambient boundary voltage is always bounded by `1` in absolute
 value. -/
 private theorem collapsedBoundaryVoltageAmbient_norm_le_one
@@ -1087,6 +1065,7 @@ private theorem collapsedBoundaryVoltageAmbient_average_eq
               (collapsedBoundaryVoltageAmbient_eq_pathIntegral
                 (p := p) (P := P) (X := X) x (A := A) hxA z).symm
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The positive-time escape event from `x` to `A` is exactly the
 one-step future-path version of the collapsed boundary-hit event. -/
 private theorem escapeEvent_iff_futurePath_mem_collapsedBoundaryHitPathEvent
@@ -1132,7 +1111,6 @@ private theorem escapeEvent_iff_futurePath_mem_collapsedBoundaryHitPathEvent
         (u := u) x A hxA ω <| by
           simpa [futurePath] using hfuture
 
-
 /-- The ambient and collapsed voltages agree on every visible
 vertex, including the visible copy of the start state. -/
 private theorem collapsedBoundaryVoltageAmbient_eq_visibleValue
@@ -1153,6 +1131,7 @@ private theorem collapsedBoundaryVoltageAmbient_eq_visibleValue
     -- construction.
     exact collapsedBoundaryVoltageAmbient_eq_visible (P := P) (X := X) x z hzx
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The real-valued collapsed sink edge is exactly the target-side real
 row sum of the ambient conductance. -/
 private theorem cofiniteTargetCollapse_left_sink_toReal
@@ -1260,22 +1239,6 @@ private theorem escapeToSetProbability_eq_averageCollapsedBoundaryVoltageAmbient
               (collapsedBoundaryVoltageAmbient_eq_pathIntegral
                 (p := p) (P := P) (X := X) x (A := A) hxA z).symm
 
-/-- Away from `insert x A`, the ambient first-hit voltage is the
-one-step average of its future values, in executable scope for the weighted bridge. -/
-private theorem collapsedBoundaryVoltageAmbient_average_eq_visibleRow
-    {p : E → E → ℝ≥0∞} {C : E → E → ℝ≥0∞}
-    {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
-    [IsRandomWalkWithWeights p C]
-    [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X]
-    (x : E) {A : Set E} (hxA : x ∉ A) {y : E} (hy : y ∉ insert x A) :
-    collapsedBoundaryVoltageAmbient (P := P) (X := X) x A y =
-      ∫ z, collapsedBoundaryVoltageAmbient (P := P) (X := X) x A z
-        ∂((discreteMatrixKernel p) y) := by
-  classical
-  exact
-    collapsedBoundaryVoltageAmbient_average_eq
-      (p := p) (C := C) (P := P) (X := X) x hxA hy
-
 /-- Away from the collapsed boundary `{x, sink}`, the first-hit voltage
 solves the weighted row equation of the sink-collapsed network. -/
 private theorem collapsedBoundaryVoltage_weightedRow
@@ -1339,10 +1302,10 @@ private theorem collapsedBoundaryVoltage_weightedRow
         hkernelNormSummable
     exact summable_norm_iff.mp hnorm
   have havg :=
-    collapsedBoundaryVoltageAmbient_average_eq_visibleRow
+    collapsedBoundaryVoltageAmbient_average_eq
       (p := p) (C := C) (P := P) (X := X) x hxA (y := y.1) hy
   rw [integral_discreteMatrixKernel_eq_tsum
-    p hWalk.isStochasticMatrix
+    p hWalk.isStochastic
       (fun z : E ↦ collapsedBoundaryVoltageAmbient (P := P) (X := X) x A z)
       y.1 hkernelNormSummable] at havg
   have hscaled :
@@ -1595,7 +1558,7 @@ private theorem collapsedBoundaryVoltage_startNetFlow_eq_neg_boundaryTerm
       collapsedBoundaryVoltage_start (p := p) (P := P) (X := X) x A hxA
   have huA_sink : uA (Sum.inr ()) = 1 := by
     -- Proof comment: the collapsed sink is normalized to unit voltage.
-    simpa [uA] using collapsedBoundaryVoltage_sink (P := P) (X := X) x A
+    simp [uA]
   have hconductance_lt_top : conductance C x < ∞ := hWalk.conductance_lt_top x
   have hconductance_ne_zero : conductance C x ≠ 0 :=
     hWalk.conductance_ne_zero x
@@ -1640,7 +1603,7 @@ private theorem collapsedBoundaryVoltage_startNetFlow_eq_neg_boundaryTerm
     escapeToSetProbability_eq_averageCollapsedBoundaryVoltageAmbient
       (p := p) (C := C) (P := P) (X := X) x hxA
   rw [integral_discreteMatrixKernel_eq_tsum
-    p hWalk.isStochasticMatrix
+    p hWalk.isStochastic
       (fun z : E ↦ collapsedBoundaryVoltageAmbient (P := P) (X := X) x A z)
       x hkernelNormSummable] at hEscapeAvg
   have hscaledBoundary :
@@ -2002,7 +1965,7 @@ theorem escapeConductance_eq_collapsedEffectiveConductance
           ({Sum.inl ⟨x, hxA⟩} : Set ({y : E // y ∉ A} ⊕ Unit)) ({Sum.inr ()})) := by
   classical
   -- Local instance justification (proof-local temporary data): The finite network argument needs an enumeration available only from the finite complement witness.
-  letI : Fintype {y : E // y ∉ A} := hAfinite.fintype
+  let : Fintype {y : E // y ∉ A} := hAfinite.fintype
   let uA : ({y : E // y ∉ A} ⊕ Unit) → ℝ :=
     collapsedBoundaryVoltage (P := P) (X := X) x A
   have huA_start : uA (Sum.inl ⟨x, hxA⟩) = 0 := by
@@ -2011,7 +1974,7 @@ theorem escapeConductance_eq_collapsedEffectiveConductance
     simpa [uA] using collapsedBoundaryVoltage_start (p := p) (P := P) (X := X) x A hxA
   have huA_sink : uA (Sum.inr ()) = 1 := by
     -- Proof comment: the sink is normalized to unit voltage.
-    simpa [uA] using collapsedBoundaryVoltage_sink (P := P) (X := X) x A
+    simp [uA]
   let A0 : Set (({y : E // y ∉ A}) ⊕ Unit) := {Sum.inl ⟨x, hxA⟩}
   let A1 : Set (({y : E // y ∉ A}) ⊕ Unit) := {Sum.inr ()}
   have hA0 : A0.Nonempty := ⟨Sum.inl ⟨x, hxA⟩, by simp [A0]⟩
@@ -2020,7 +1983,7 @@ theorem escapeConductance_eq_collapsedEffectiveConductance
     -- Proof comment: the visible start vertex and the sink are distinct vertices of the collapsed
     -- carrier.
     rw [Set.disjoint_singleton_right]
-    simp [A0, A1]
+    simp [A0]
   have hBoundarySet :
       ({Sum.inl ⟨x, hxA⟩, Sum.inr ()} : Set (({y : E // y ∉ A}) ⊕ Unit)) = A0 ∪ A1 := by
     -- Proof comment: the two-point boundary used by the electrical-potential helper is exactly

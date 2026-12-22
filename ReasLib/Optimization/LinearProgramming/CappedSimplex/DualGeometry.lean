@@ -9,6 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.ExtremeRay
+import all ReasLib.Analysis.Convex.ExtremeRay
 public import Mathlib.Analysis.Convex.Extreme
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Tactic.Linarith
@@ -70,29 +71,6 @@ theorem mem_dualPolyhedron_iff
 @[expose] def coordinateRay
     (k : Fin n) : ℝ × (Fin n → ℝ) :=
   (0, fun j ↦ if j = k then (1 : ℝ) else 0)
-
-/-- A positive weighted sum of two nonnegative reals vanishes only when
-both summands vanish. -/
-private lemma positive_weighted_sum_eq_zero_of_nonneg
-    {μ₁ μ₂ a b : ℝ}
-    (hμ₁ : 0 < μ₁)
-    (hμ₂ : 0 < μ₂)
-    (ha : 0 ≤ a)
-    (hb : 0 ≤ b)
-    (hsum : μ₁ * a + μ₂ * b = 0) :
-    a = 0 ∧ b = 0 := by
-  -- Nonnegative summands can add up to zero only if both are already zero.
-  have hμ₁a_nonneg : 0 ≤ μ₁ * a :=
-    mul_nonneg (le_of_lt hμ₁) ha
-  have hμ₂b_nonneg : 0 ≤ μ₂ * b :=
-    mul_nonneg (le_of_lt hμ₂) hb
-  have hμ₁a_zero : μ₁ * a = 0 := by
-    linarith
-  have hμ₂b_zero : μ₂ * b = 0 := by
-    linarith
-  constructor
-  · exact (mul_eq_zero.mp hμ₁a_zero).resolve_left hμ₁.ne'
-  · exact (mul_eq_zero.mp hμ₂b_zero).resolve_left hμ₂.ne'
 
 /-- Every point is the midpoint of its symmetric perturbation pair. -/
 private lemma mem_openSegment_of_symmetric_perturbation
@@ -391,7 +369,7 @@ theorem mem_extremePoints_dualPolyhedron_iff
           simpa [AffineMap.lineMap_apply_module,
             dualVertex] using
             congrArg (fun p ↦ p.2 k) hline
-        have hkZero := positive_weighted_sum_eq_zero_of_nonneg
+        have hkZero := Real.eq_zero_of_positive_weighted_sum_eq_zero
           hleft_pos ha.1 (hy.1 k) (hz.1 k) hkCoord
         have hyk_zero : y.2 k = 0 := hkZero.1
         have hzk_zero : z.2 k = 0 := hkZero.2
@@ -407,7 +385,7 @@ theorem mem_extremePoints_dualPolyhedron_iff
               dualVertex] using
               congrArg Prod.fst hline
           linarith
-        have hheadZero := positive_weighted_sum_eq_zero_of_nonneg
+        have hheadZero := Real.eq_zero_of_positive_weighted_sum_eq_zero
           hleft_pos ha.1 (sub_nonneg.mpr hyHeadLe) (sub_nonneg.mpr hzHeadLe) hheadCoord
         have hyHeadEq : y.1 = ci k := by linarith
         have hzHeadEq : z.1 = ci k := by linarith
@@ -420,7 +398,7 @@ theorem mem_extremePoints_dualPolyhedron_iff
             simpa [AffineMap.lineMap_apply_module,
               dualVertex, hmax] using
               congrArg (fun p ↦ p.2 j) hline
-          have hzero := positive_weighted_sum_eq_zero_of_nonneg
+          have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
             hleft_pos ha.1 (hy.1 j) (hz.1 j) hcoord
           simp [dualVertex,
             max_eq_right (sub_nonpos.mpr hkj), hzero.1]
@@ -440,7 +418,7 @@ theorem mem_extremePoints_dualPolyhedron_iff
                 dualVertex, hmax] using
                 congrArg (fun p ↦ p.2 j) hline
             linarith
-          have hzero := positive_weighted_sum_eq_zero_of_nonneg
+          have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
             hleft_pos ha.1 hySlackNonneg hzSlackNonneg hcoord
           have hyj_eq : y.2 j = ci k - ci j := by linarith
           simp [dualVertex,
@@ -611,7 +589,7 @@ lemma coveringRay_isExtremeRay
     have hgap :
         μ₁ * (u.2 j - u.1) + μ₂ * (v.2 j - v.1) = 0 := by
       linarith [hhead, htail j]
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (sub_nonneg.mpr (hu.2 j)) (sub_nonneg.mpr (hv.2 j)) hgap
     linarith [hzero.1]
   have hv_eq : ∀ j : Fin n, v.2 j = v.1 := by
@@ -619,7 +597,7 @@ lemma coveringRay_isExtremeRay
     have hgap :
         μ₁ * (u.2 j - u.1) + μ₂ * (v.2 j - v.1) = 0 := by
       linarith [hhead, htail j]
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (sub_nonneg.mpr (hu.2 j)) (sub_nonneg.mpr (hv.2 j)) hgap
     linarith [hzero.2]
   have hu_head_nonneg : 0 ≤ u.1 := by
@@ -698,12 +676,12 @@ lemma negativeHeadRay_isExtremeRay
       (congrArg (fun p ↦ p.2 j) hdecomp).symm
   have hu_zero : ∀ j : Fin n, u.2 j = 0 := by
     intro j
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (hu.1 j) (hv.1 j) (htail_zero j)
     exact hzero.1
   have hv_zero : ∀ j : Fin n, v.2 j = 0 := by
     intro j
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (hu.1 j) (hv.1 j) (htail_zero j)
     exact hzero.2
   have hu_head_nonpos : u.1 ≤ 0 := by
@@ -790,12 +768,12 @@ lemma coordinateRay_isExtremeRay
     simpa [coordinateRay, hj] using hcoord
   have hu_zero_off : ∀ j : Fin n, j ≠ k → u.2 j = 0 := by
     intro j hj
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (hu.1 j) (hv.1 j) (htail_zero j hj)
     exact hzero.1
   have hv_zero_off : ∀ j : Fin n, j ≠ k → v.2 j = 0 := by
     intro j hj
-    have hzero := positive_weighted_sum_eq_zero_of_nonneg
+    have hzero := Real.eq_zero_of_positive_weighted_sum_eq_zero
       hμ₁ hμ₂ (hu.1 j) (hv.1 j) (htail_zero j hj)
     exact hzero.2
   have hu_head_nonpos : u.1 ≤ 0 := by
@@ -809,7 +787,7 @@ lemma coordinateRay_isExtremeRay
       simpa [coordinateRay] using
         (congrArg Prod.fst hdecomp).symm
     linarith
-  have hhead_terms := positive_weighted_sum_eq_zero_of_nonneg
+  have hhead_terms := Real.eq_zero_of_positive_weighted_sum_eq_zero
     hμ₁ hμ₂ (by linarith) (by linarith) hhead_zero
   have hu_head_zero : u.1 = 0 := by linarith [hhead_terms.1]
   have hv_head_zero : v.1 = 0 := by linarith [hhead_terms.2]

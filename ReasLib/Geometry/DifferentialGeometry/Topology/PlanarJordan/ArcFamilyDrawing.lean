@@ -46,11 +46,11 @@ theorem isDrawing_curveGraph {β : Type*} {f : β → ℝ → Plane} {W : Set Pl
     · by_cases hj : d = j
       · subst j
         exact Or.inl rfl
-      exact hmeet hj ⟨hvd, mem_image_of_mem (f j) zero_mem_I⟩
+      exact hmeet hj ⟨hvd, mem_image_of_mem (f j) unitInterval.zero_mem⟩
     · by_cases hj : d = j
       · subst j
         exact Or.inr rfl
-      exact hmeet hj ⟨hvd, mem_image_of_mem (f j) one_mem_I⟩
+      exact hmeet hj ⟨hvd, mem_image_of_mem (f j) unitInterval.one_mem⟩
   refine ⟨fun {d} _ => ⟨hf d, hi d, hlink d⟩, ?_, ?_⟩
   · intro d x y v hxy hv hvd
     rcases hxy with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩

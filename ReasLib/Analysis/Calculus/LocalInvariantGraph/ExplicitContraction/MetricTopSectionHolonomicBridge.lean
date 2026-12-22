@@ -57,33 +57,4 @@ theorem topSection_of_scalar_core
   intro u
   exact hasFDerivAt_iteratedFDeriv_of_hasDerivAt m ζ v u (hderiv u)
 
-/-! ## Conditional export: the holonomic top section from the metric top-section core.
-
-`MetricTopSectionDerivativeBridge` supplies the entire orderwise reduction — the per-order
-finite-smoothness induction (`contDiff_le_of_core`) and the single-order curry packaging
-(`topSectionWitness_at_of_core`) — from the *metric top-section core*
-`MetricTopSectionCore d ζ` (a continuous derivative-value field witnessing the pointwise
-`HasDerivAt` of every scalar top iterated derivative at orders `< d.nu`).  Consequently the
-frozen `topSection` obligation follows unconditionally *from the core*.
-
-The core itself — constructing that continuous derivative-value field from bunching and the
-fixed-point equation alone — is the sole remaining analytic content of Claim 1 and is isolated
-as the hypothesis `hcore` below. -/
-
-/-- **Conditional export.**  Given the metric top-section core, the frozen holonomic
-`topSection` obligation holds at every order `1 ≤ r ≤ d.nu`.  This wires the core through the
-cycle-safe `MetricTopSectionDerivativeBridge` reduction; the only outstanding obligation of
-Claim 1 is the construction of `hcore`. -/
-theorem metricFixedGraph_topSection_of_core
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope)
-    (hcore : MetricTopSectionCore d ζ) :
-    ∀ r : ℕ, 1 ≤ r → r ≤ d.nu →
-      ∃ a : ℝ → (ℝ [×(r - 1 + 1)]→L[ℝ] X),
-        Continuous a ∧
-          ∀ u, HasFDerivAt (fun y ↦ (ftaylorSeries ℝ (ζ : ℝ → X) y) (r - 1))
-            ((a u).curryLeft) u := by
-  intro r hr hrν
-  exact topSectionWitness_at_of_core d ζ hcore hr hrν
-
 end LocalInvariantGraph

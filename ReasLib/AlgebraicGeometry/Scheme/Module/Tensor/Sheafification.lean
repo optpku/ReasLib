@@ -42,9 +42,9 @@ theorem presheafWeakEquivalences_isMonoidal (X : Scheme.{u}) :
       (PresheafOfModules.toPresheaf (X.sheaf.obj ⋙ forget₂ CommRingCat RingCat))).IsMonoidal := by
   let α : X.sheaf.obj ⋙ forget₂ CommRingCat RingCat ⟶
       X.sheaf.obj ⋙ forget₂ CommRingCat RingCat := 𝟙 _
-  letI : Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) α :=
+  let : Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) α :=
     Presheaf.isLocallyInjective_of_injective _ α (fun _ => Function.injective_id)
-  letI : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) α :=
+  let : Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) α :=
     Presheaf.isLocallySurjective_of_surjective _ α (fun _ => Function.surjective_id)
   exact PresheafOfModules.isMonoidal_inverseImage_W_toPresheaf_sameUniverse
     X.sheaf.obj X.ringCatSheaf α

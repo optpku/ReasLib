@@ -59,12 +59,7 @@ theorem incremental_projected_subgradient_inner_iterate_zero {m : ℕ} (C : Set 
     incremental_projected_subgradient_inner_iterate C hC_nonempty hC_closed hC_convex t g k x 0 =
       x := by
   -- The truncated component count is `0`, so `Fin.foldl` returns the base point `x`.
-  simpa [incremental_projected_subgradient_inner_iterate] using
-    (Fin.foldl_zero
-      (f := fun y j ↦
-        metricProjection C hC_nonempty hC_closed hC_convex
-          ((y : E) - t k • g k y (Fin.castLE (Nat.min_le_right 0 m) j)))
-      x)
+  simp [incremental_projected_subgradient_inner_iterate]
 
 -- Proof sketch: for `i < m`, rewrite `min (i + 1) m = i + 1` and split the fold over
 -- `List.finRange (i + 1)` into the prefix `List.finRange i` followed by the last index `i`. The

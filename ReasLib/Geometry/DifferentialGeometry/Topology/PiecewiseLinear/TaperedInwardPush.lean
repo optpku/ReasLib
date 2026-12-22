@@ -358,8 +358,6 @@ theorem IsPLHomeomorphOn.exists_piecewiseAffineOn_inward_leftInvOn_taper_dist_lt
     · rw [hfR hx]
       simpa using hε
 
-alias IsPLHomeomorphOn.exists_piecewiseAffineOn_inward_leftInvOn_of_disjoint := _root_.DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphOn.exists_piecewiseAffineOn_inward_leftInvOn
-
 end Taper
 
 end DifferentialGeometry.Topology.PiecewiseLinear

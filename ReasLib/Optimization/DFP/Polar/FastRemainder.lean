@@ -39,103 +39,6 @@ namespace DFP.Polar.FastRemainder
 
 open Normalized
 
-/-- the normalized
-stage as a function of its state, gradient-change vector, and rotation. -/
-private def stageCore (x : ℝ × ℝ × ℝ)
-    (d : (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ)) : ℝ × ℝ × ℝ :=
-  let X := RealSymmetric2.matrix x.1 x.2.1 x.2.2
-  let v := stepV x
-  let w := d.1
-  let σ := v ⬝ᵥ w
-  let R := Matrix.of d.2
-  let Y := R * ((1 - σ⁻¹ • Matrix.vecMulVec w v) * X *
-      (1 - σ⁻¹ • Matrix.vecMulVec v w) + σ⁻¹ • Matrix.vecMulVec w w) * R.transpose
-  (Y 0 0, Y 0 1, Y 1 1)
-
-/-- the core uses
-exactly the original canceled stage factors. -/
-private theorem stage_eq_core (i : Fin 2) (t : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
-    stage i t x ζ η =
-      stageCore x (stepW i t x ζ η, fun r c ↦ rotation i t r c) := by
-  simp only [stage_apply, stageMatrix_def, stageSigma_def, stageCore]
-  rfl
-
-/-- the factored
-stage preserves analytic state and factor germs at a nonzero secant scalar. -/
-private theorem stageCoreAlong_analyticAt {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {X : E → ℝ × ℝ × ℝ}
-    {d : E → (Fin 2 → ℝ) × (Fin 2 → Fin 2 → ℝ)} {z : E}
-    (hX : AnalyticAt ℝ X z) (hd : AnalyticAt ℝ d z)
-    (hSlope : AnalyticAt ℝ (fun y ↦ slope (X y)) z)
-    (hσ : stepV (X z) ⬝ᵥ (d z).1 ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ stageCore (X y) (d y)) z := by
-  have hA : AnalyticAt ℝ (fun y ↦ (X y).1) z := analyticAt_fst.comp hX
-  have hCV : AnalyticAt ℝ (fun y ↦ (X y).2) z := analyticAt_snd.comp hX
-  have hC : AnalyticAt ℝ (fun y ↦ (X y).2.1) z := analyticAt_fst.comp hCV
-  have hV : AnalyticAt ℝ (fun y ↦ (X y).2.2) z := analyticAt_snd.comp hCV
-  have hW : AnalyticAt ℝ (fun y ↦ (d y).1) z := analyticAt_fst.comp hd
-  have hR : AnalyticAt ℝ (fun y ↦ (d y).2) z := analyticAt_snd.comp hd
-  have hW0 := analyticAt_pi_iff.mp hW 0
-  have hW1 := analyticAt_pi_iff.mp hW 1
-  have hR0 := analyticAt_pi_iff.mp hR 0
-  have hR1 := analyticAt_pi_iff.mp hR 1
-  have hR00 := analyticAt_pi_iff.mp hR0 0
-  have hR01 := analyticAt_pi_iff.mp hR0 1
-  have hR10 := analyticAt_pi_iff.mp hR1 0
-  have hR11 := analyticAt_pi_iff.mp hR1 1
-  have hv0 : AnalyticAt ℝ (fun y ↦ stepV (X y) 0) z := by
-    simp only [stepV_def, Matrix.cons_val_zero]
-    exact hSlope.neg
-  have hv1 : AnalyticAt ℝ (fun y ↦ stepV (X y) 1) z := by
-    simp only [stepV_def, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    exact analyticAt_const
-  have hsecant : AnalyticAt ℝ (fun y ↦ stepV (X y) ⬝ᵥ (d y).1) z := by
-    simp only [dotProduct, Fin.sum_univ_two]
-    exact (hv0.mul hW0).add (hv1.mul hW1)
-  have hinv := hsecant.inv hσ
-  simp only [stageCore, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.transpose_apply, Matrix.smul_apply, Matrix.sub_apply,
-    Matrix.add_apply, Matrix.vecMulVec_apply, Matrix.one_apply, Matrix.of_apply,
-    smul_eq_mul, RealSymmetric2.matrix_eq, Fin.isValue, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  fun_prop
-
-/-- the canceled
-stage is analytic along regular analytic scale, state, and multiplier germs. -/
-private theorem stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (i : Fin 2) {τ : E → ℝ} {X : E → ℝ × ℝ × ℝ} {ζ η : E → ℝ} {z : E}
-    (hτ : AnalyticAt ℝ τ z) (hX : AnalyticAt ℝ X z)
-    (hζ : AnalyticAt ℝ ζ z) (hη : AnalyticAt ℝ η z)
-    (hSlope : AnalyticAt ℝ (fun y ↦ slope (X y)) z) (hτ0 : τ z = 0)
-    (hσ : stageSigma i (τ z) (X z) (ζ z) (η z) ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ stage i (τ y) (X y) (ζ y) (η y)) z := by
-  have hAngle := (stageAngle_analyticAt i).comp_of_eq hτ hτ0
-  have hSin := (sinFactor_analyticAt i).comp_of_eq hτ hτ0
-  have hCot := (cotFactor_analyticAt i).comp_of_eq hτ hτ0
-  have hW : AnalyticAt ℝ (fun y ↦ stepW i (τ y) (X y) (ζ y) (η y)) z := by
-    apply analyticAt_pi_iff.mpr
-    intro j
-    fin_cases j
-    · simp only [stepW_def, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
-      fun_prop
-    · simpa only [stepW_def, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one] using hη
-  have hR : AnalyticAt ℝ (fun y ↦ fun r c : Fin 2 ↦ rotation i (τ y) r c) z := by
-    apply analyticAt_pi_iff.mpr
-    intro r
-    apply analyticAt_pi_iff.mpr
-    intro c
-    fin_cases r
-    all_goals fin_cases c
-    all_goals simp only [rotation_def, Matrix.of_apply, Fin.zero_eta, Fin.mk_one,
-      Fin.isValue, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    all_goals fun_prop
-  have hsecant : stepV (X z) ⬝ᵥ stepW i (τ z) (X z) (ζ z) (η z) ≠ 0 := by
-    simpa only [stageSigma_def] using hσ
-  simp only [stage_eq_core]
-  exact stageCoreAlong_analyticAt hX (hW.prod hR) hSlope hsecant
-
 /-- a cycle stage
 with its original fixed boundary feedback is jointly analytic in scale and
 the updated state wherever the limiting off-diagonal coordinate is nonzero. -/
@@ -163,12 +66,12 @@ theorem cycleStage_joint_analyticAt (L κ : ℝ) (i : Fin 2)
   · have hσ : stageSigma 0 0 x 1 (feedback L κ 0 x₀) ≠ 0 := by
       simp [feedback_def, stageSigma_def, stepV_def, stepW_def]
     simpa only [cycleStage_apply, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero] using
-      stageAlong_analyticAt 0 hτ hX analyticAt_const hfb hSlope rfl hσ
+      RadiusExpansions.stageAlong_analyticAt 0 hτ hX analyticAt_const hfb hSlope rfl hσ
   · have hσ : stageSigma 1 0 x (feedback L κ 0 x₀) 1 ≠ 0 := by
       simp [feedback_def, stageSigma_def, stepV_def, stepW_def]
     simpa only [cycleStage_apply, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
       Matrix.cons_val_fin_one] using
-      stageAlong_analyticAt 1 hτ hX hfb analyticAt_const hSlope rfl hσ
+      RadiusExpansions.stageAlong_analyticAt 1 hτ hX hfb analyticAt_const hSlope rfl hσ
 
 /-- the exact final
 rescaling is jointly analytic at zero scale. -/

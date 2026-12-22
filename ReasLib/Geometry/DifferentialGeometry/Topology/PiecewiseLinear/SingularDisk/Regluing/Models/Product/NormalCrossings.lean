@@ -544,7 +544,7 @@ private theorem vertical_segment (b : ℝ) :
     simp [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
 
 open Classical in
-private theorem exists_vertical_complex (b : ℝ) :
+theorem exists_simplicialComplex_vertical_interval (b : ℝ) :
     ∃ K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
       K.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 1 K ∧
         K.space = spliceEmbedding '' ({((0 : ℝ), b)} ×ˢ Icc (0 : ℝ) 1) ∧
@@ -584,8 +584,8 @@ theorem crossingProductCell_exists_singular_complex :
             doublePointSet (⇑crossingProductCell) crossingProductCell.domain ∩
               frontier crossingProductSide := by
   classical
-  obtain ⟨K, hKfin, hKman, hKspace, hKbd⟩ := exists_vertical_complex 0
-  obtain ⟨L, hLfin, hLman, hLspace, hLbd⟩ := exists_vertical_complex 3
+  obtain ⟨K, hKfin, hKman, hKspace, hKbd⟩ := exists_simplicialComplex_vertical_interval 0
+  obtain ⟨L, hLfin, hLman, hLspace, hLbd⟩ := exists_simplicialComplex_vertical_interval 3
   let _ : Finite K.faces := hKfin.to_subtype
   let _ : Finite L.faces := hLfin.to_subtype
   have hdis : Disjoint K.space L.space := by
@@ -700,15 +700,6 @@ theorem hasPLBoundaryCrossingAt_coordinate_rectangles_one {l b u : ℝ}
       ((Icc (-1 : ℝ) 1 ×ˢ {b}) ×ˢ Icc (0 : ℝ) 1)
       (({0} ×ˢ Icc l u) ×ˢ Icc (0 : ℝ) 1) ((0, b), 1) :=
   coordinate_rectangles_boundary_one hl hu
-
-open Classical in
-theorem exists_simplicialComplex_vertical_interval (b : ℝ) :
-    ∃ K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
-      K.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 1 K ∧
-        K.space = spliceEmbedding '' ({((0 : ℝ), b)} ×ˢ Icc (0 : ℝ) 1) ∧
-          (boundaryComplex 1 K).space =
-            {spliceEmbedding ((0, b), 0), spliceEmbedding ((0, b), 1)} :=
-  exists_vertical_complex b
 
 theorem HasPLNormalDoubleCrossingAt.postcomp_continuousLinearEquiv
     {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

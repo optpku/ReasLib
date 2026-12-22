@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_zero_of_notMem_tsupport
+protected theorem Internal.mvfderiv_eq_zero_of_notMem_tsupport
     {f : M → ℝ} {x : M} (hx : x ∉ tsupport f) : mvfderiv I f x = 0 := by
   have heq : f =ᶠ[𝓝 x] fun _ => (0 : ℝ) :=
     notMem_tsupport_iff_eventuallyEq.mp hx
@@ -34,7 +34,7 @@ private theorem mvfderiv_eq_zero_of_notMem_tsupport
   exact map_zero _
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem time_spatial_residual_eq_zero_of_notMem_tsupport
+protected theorem Internal.time_spatial_residual_eq_zero_of_notMem_tsupport
     (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x)
     {z : ℝ × M} (hz : z ∉ tsupport ψ) :
     u z * (deriv (fun t => ψ (t, z.2)) z.1 +
@@ -49,21 +49,21 @@ private theorem time_spatial_residual_eq_zero_of_notMem_tsupport
     apply hz
     exact tsupport_comp_subset_preimage (f := fun x => (z.1, x)) ψ
       (continuous_const.prodMk continuous_id) h
-  rw [deriv_of_notMem_tsupport ht, mvfderiv_eq_zero_of_notMem_tsupport hx]
+  rw [deriv_of_notMem_tsupport ht, Internal.mvfderiv_eq_zero_of_notMem_tsupport hx]
   simp only [zero_apply, zero_add, mul_zero]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_time_spatial_residual_subset
+protected theorem Internal.tsupport_time_spatial_residual_subset
     (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x) :
     tsupport (fun z : ℝ × M => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
       mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2))) ⊆ tsupport ψ := by
   apply closure_minimal _ (isClosed_tsupport ψ)
   intro z hz
   by_contra hnot
-  exact hz (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hnot)
+  exact hz (Internal.time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hnot)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem hasCompactSupport_time_spatial_residual_slice
+protected theorem Internal.hasCompactSupport_time_spatial_residual_slice
     [T2Space M] (u ψ : ℝ × M → ℝ)
     (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
     HasCompactSupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
@@ -72,10 +72,10 @@ private theorem hasCompactSupport_time_spatial_residual_slice
   intro x hx
   exact ⟨(t, x), by
     by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
+    exact hx (Internal.time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_time_spatial_residual_slice_subset
+protected theorem Internal.tsupport_time_spatial_residual_slice_subset
     [T2Space M] (u ψ : ℝ × M → ℝ)
     (V : (t : ℝ) → (x : M) → TangentSpace I x) (hψ : HasCompactSupport ψ) (t : ℝ) :
     tsupport (fun x => u (t, x) * (deriv (fun s => ψ (s, x)) t +
@@ -84,9 +84,9 @@ private theorem tsupport_time_spatial_residual_slice_subset
   intro x hx
   exact ⟨(t, x), by
     by_contra hn
-    exact hx (time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
+    exact hx (Internal.time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn), rfl⟩
 
-private theorem inner_gradientFun_eq_mvfderiv
+protected theorem Internal.inner_gradientFun_eq_mvfderiv
     (g : SmoothRiemannianMetric I M) (f ψ : M → ℝ) (x : M) :
     g.inner x (gradientFun g f x) (gradientFun g ψ x) =
       mvfderiv I ψ x (gradientFun g f x) := by
@@ -110,7 +110,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+protected theorem Internal.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
     (g : ℝ → SmoothRiemannianMetric I M) (α : M)
     (u f ψ : ℝ × M → ℝ) {S : Set ℝ} {W : Set E}
     (hS : IsOpen S) (hW : IsOpen W) (hWt : W ⊆ (extChartAt I α).target)
@@ -155,13 +155,14 @@ private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensit
         mvfderiv I (fun y => ψ (t, y)) x (V t x)) := by
     funext x
     dsimp only [R]
-    rw [inner_gradientFun_eq_mvfderiv]
+    rw [Internal.inner_gradientFun_eq_mvfderiv]
   have hRc (t : ℝ) : HasCompactSupport (fun x => R (t, x)) := by
     rw [hR t]
-    exact hasCompactSupport_time_spatial_residual_slice u ψ V hψc t
+    exact Geometry.Operator.Internal.hasCompactSupport_time_spatial_residual_slice u ψ V hψc t
   have hRs (t : ℝ) : tsupport (fun x => R (t, x)) ⊆ (chartAt H α).source := by
     rw [hR t]
-    exact (tsupport_time_spatial_residual_slice_subset u ψ V hψc t).trans hψs
+    exact (Geometry.Operator.Internal.tsupport_time_spatial_residual_slice_subset
+      u ψ V hψc t).trans hψs
   have hgrad := ae_chartGradientBilin_fderiv_eq_inner_gradientFun_family
     (μ := μ) (ν := modelHaar (E := E))
     (f := fun t x => f (t, x)) (h := fun t x => ψ (t, x)) g α hS hW hWt hf hψ
@@ -173,7 +174,7 @@ private theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensit
       intro hz
       apply hy.2
       simpa only [(extChartAt I α).right_inv hy.1] using hψW _ hz
-    have hz := time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn
+    have hz := Geometry.Operator.Internal.time_spatial_residual_eq_zero_of_notMem_tsupport u ψ V hn
     rw [← congrFun (hR t) ((extChartAt I α).symm y)] at hz
     rw [hz, mul_zero]
   have hEq : (fun y => chartDensity (g t) α ((extChartAt I α).symm y) *
@@ -296,7 +297,7 @@ theorem integral_chart_time_gradient_residual_eq_of_extension
     apply (ht ⟨htS.1, htS.2.le⟩).congr
     filter_upwards [ae_restrict_mem hW.measurableSet] with y hy
     rw [htime t y hy, hspace t y hy, mul_assoc]
-  have htransport := ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
+  have htransport := Internal.ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
     (μ := volume) g α u f Ψ isOpen_Ioo hW hWt hΨc hΨs hΨW hf hψc hiwhole
   have hmem : ∀ᵐ t ∂volume.restrict (Ioc a b), t ∈ Ioo a b := by
     rw [← restrict_Ioo_eq_restrict_Ioc]

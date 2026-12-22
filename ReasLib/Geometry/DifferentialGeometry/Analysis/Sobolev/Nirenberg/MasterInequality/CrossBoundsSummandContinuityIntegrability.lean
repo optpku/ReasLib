@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.Coercivity
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -251,7 +250,7 @@ private lemma cross_2_summand_continuous
           (fun y : E => (fderiv ℝ u y) (EuclideanSpace.single j 1)) x) := by
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have h_eta_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have h_partial_u : Continuous
       (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
@@ -349,7 +348,7 @@ private lemma cross_3_summand_continuous
         diffQuot k h u x) := by
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_C1 : ContDiff ℝ 1 η := hη.of_le (by norm_cast)
   have h_partial_η : Continuous
       (fun x : E => (fderiv ℝ η x) (EuclideanSpace.single j 1)) :=

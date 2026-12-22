@@ -20,6 +20,7 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 /-!
 # The order-one example for the convex Broyden class
@@ -45,27 +46,6 @@ variable {n : ℕ} {ε R : ℝ}
 variable {F : EuclideanSpace ℝ (Fin n) → ℝ} {x₀ : EuclideanSpace ℝ (Fin n)}
 variable {x : ℕ → EuclideanSpace ℝ (Fin n)} {B : ℕ → Matrix (Fin n) (Fin n) ℝ}
 variable {α : ℕ → ℝ}
-
-/-- A differentiable objective restricted to an affine ray has derivative given by
-pairing its gradient with the ray direction. -/
-private theorem hasDerivAt_line
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-    {F : E → ℝ} (hF : Differentiable ℝ F) (z d : E) (t : ℝ) :
-    HasDerivAt (fun a : ℝ ↦ F (z + a • d))
-      (inner ℝ (gradient F (z + t • d)) d) t := by
-  have h := DifferentiableAt.hasDerivAt_line_inner_gradient F (z + t • d) d
-    hF.differentiableAt
-  have hAt : HasDerivAt (fun a : ℝ ↦ F ((z + t • d) + a • d))
-      (inner ℝ (gradient F (z + t • d)) d) (t + -t) := by
-    simpa only [add_neg_cancel] using h
-  have hShift := HasDerivAt.comp_add_const t (-t) hAt
-  have hLine : (fun a : ℝ ↦ F ((z + t • d) + (a + -t) • d)) =
-      fun a : ℝ ↦ F (z + a • d) := by
-    funext a
-    congr 1
-    rw [add_smul, neg_smul]
-    abel
-  rwa [hLine] at hShift
 
 /-- A differentiable convex objective with zero gradient is globally minimized at that
 point. -/
@@ -134,7 +114,7 @@ private theorem bfgsStepGeometry
     refine lt_of_le_of_ne hExactData.1 ?_
     intro hαZero
     have hαEq : α k = 0 := hαZero.symm
-    have hDerivative := hasDerivAt_line hF (x k) d 0
+    have hDerivative := Differentiable.hasDerivAt_line_inner_gradient hF (x k) d 0
     have hCone : (1 : ℝ) ∈ posTangentConeAt (Set.Ici (0 : ℝ)) 0 := by
       apply mem_posTangentConeAt_of_segment_subset
       simp only [zero_add]
@@ -156,7 +136,7 @@ private theorem bfgsStepGeometry
     rw [hs]
     simp only [WithLp.ofLp_smul, Matrix.mulVec_smul, hDirectionSpec', smul_neg]
   have hStationaryDirection : inner ℝ (gradient F (x (k + 1))) d = 0 := by
-    have hDerivative := hasDerivAt_line hF (x k) d (α k)
+    have hDerivative := Differentiable.hasDerivAt_line_inner_gradient hF (x k) d (α k)
     rw [← hRun.2.2.2.2.1 k] at hDerivative
     have hLocal := hExactData.2.isLocalMin (Ici_mem_nhds hα)
     exact hLocal.hasDerivAt_eq_zero hDerivative

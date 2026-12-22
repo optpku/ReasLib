@@ -67,8 +67,7 @@ private theorem actionComposition_lift {S : Scheme.{u}} {B : AlgebraicSpace S}
     (h : a ≫ actionSource G X = b ≫ actionTarget G X) :
     pullback.lift a b h ≫ actionComposition G X =
       lift ((a ≫ fst G.X X.X) * (b ≫ fst G.X X.X)) (b ≫ snd G.X X.X) := by
-  simp [actionComposition, Hom.mul_def, comp_lift_assoc,
-    pullback.lift_fst_assoc, pullback.lift_snd_assoc]
+  simp [actionComposition, Hom.mul_def, comp_lift_assoc]
 
 /-- Composition in an action groupoid has the source of its second arrow. -/
 theorem ofActionCompSource {S : Scheme.{u}} {B : AlgebraicSpace S}

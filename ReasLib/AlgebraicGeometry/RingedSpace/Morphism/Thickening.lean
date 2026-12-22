@@ -91,7 +91,7 @@ theorem idealMap_factors {T U : Thickening.{u}} (g : T ⟶ U) :
   rw [Adjunction.homEquiv_naturality_left, Adjunction.homEquiv_naturality_right]
   let φ := RingedSpace.Hom.toRingCatSheafHom g.right
   let adj := RingedSpace.Hom.pullbackPushforwardAdjunction g.right
-  letI : (SheafOfModules.pushforward.{u} φ).IsRightAdjoint := adj.isRightAdjoint
+  let : (SheafOfModules.pushforward.{u} φ).IsRightAdjoint := adj.isRightAdjoint
   have unitComparison :
       adj.homEquiv (SheafOfModules.unit U.right.ringCatSheaf)
         (SheafOfModules.unit T.right.ringCatSheaf)

@@ -1042,7 +1042,7 @@ theorem sFistaObjectiveGapLeEpsilonOfIterationBoundOfSublevelRadius
     _ = ((f.toEReal + hμ.toEReal) + g) xk -
           (HμOpt : EReal) +
           ((((β : ℝ) * (μ : ℝ) : ℝ) : EReal)) := by
-            simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+            simp [sub_eq_add_neg, add_left_comm, add_comm]
     _ ≤ ((ε : ℝ) : EReal) := hsmoothedPlusError
 
 end IsSFISTAProblem

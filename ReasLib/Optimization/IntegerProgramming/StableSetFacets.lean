@@ -11,8 +11,11 @@ public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Combinatorics.SimpleGraph.AlphaCritical
 public import ReasLib.Combinatorics.SimpleGraph.Wheel
 public import ReasLib.Optimization.IntegerProgramming.StableSetPolytope
+import ReasLib.Combinatorics.SimpleGraph.CycleGraph
+import ReasLib.LinearAlgebra.Dual.Kernel
 import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import ReasLib.Optimization.Constraints.ExposedFace
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -47,18 +50,6 @@ namespace SimpleGraph
 
 variable {V : Type}
 
-/-- A nonzero linear functional on `ℝ^V` has a codimension-one kernel. -/
-private lemma finrankKerEqCardSubOne [Fintype V] {L : (V → ℝ) →ₗ[ℝ] ℝ}
-    (hL : L ≠ 0) :
-    Module.finrank ℝ (LinearMap.ker L) = Fintype.card V - 1 := by
-  let f : Module.Dual ℝ (V → ℝ) := L
-  have hf : f ≠ 0 := by
-    simpa [f] using hL
-  have hker_add_one :
-      Module.finrank ℝ (LinearMap.ker L) + 1 = Fintype.card V := by
-    simpa [f, Module.finrank_fintype_fun_eq_card] using f.finrank_ker_add_one_of_ne_zero hf
-  exact Nat.eq_sub_of_add_eq hker_add_one
-
 /-- The real dot-product linear map with coefficients `c` evaluates to `c ⬝ᵥ x`. -/
 private lemma dotProductLinearMap_apply [Fintype V] (c x : V → ℝ) :
     dotProductBilin ℝ ℝ c x = c ⬝ᵥ x := by
@@ -67,26 +58,6 @@ private lemma dotProductLinearMap_apply [Fintype V] (c x : V → ℝ) :
     simp [dotProductBilin_apply_apply, dotProduct]
   rw [hmap]
   simp [dotProduct]
-
-/-- Every nonempty tight equality set of a valid inequality is exposed. -/
-private lemma equalitySetIsExposed [Fintype V]
-    {P : Set (V → ℝ)} {c x₀ : V → ℝ} {δ : ℝ}
-    (hvalid : ∀ ⦃x : V → ℝ⦄, x ∈ P → c ⬝ᵥ x ≤ δ)
-    (hx₀ : x₀ ∈ P) (hx₀_eq : c ⬝ᵥ x₀ = δ) :
-    IsExposed ℝ P {x : V → ℝ | x ∈ P ∧ c ⬝ᵥ x = δ} := by
-  have hvalid' : ∀ ⦃x : V → ℝ⦄, x ∈ P → dotProductBilin ℝ ℝ c x ≤ δ := by
-    intro x hx
-    simpa [dotProductLinearMap_apply] using hvalid hx
-  have hEq :
-      {x : V → ℝ | x ∈ P ∧ c ⬝ᵥ x = δ} =
-        {x : V → ℝ | x ∈ P ∧ dotProductBilin ℝ ℝ c x = δ} := by
-    -- Rewrite the equality face into the spelling used by the generic exposed-set helper.
-    ext x
-    simp [dotProductLinearMap_apply]
-  -- The equality slice is the exposed set of the dot-product functional.
-  rw [hEq, LinearMap.eq_set_eq_toExposed_of_mem (L := dotProductBilin ℝ ℝ c) hvalid' hx₀]
-  · exact ContinuousLinearMap.toExposed.isExposed
-  · simpa [dotProductLinearMap_apply] using hx₀_eq
 
 /-- The direction of an equality face lies in the kernel of its defining
 linear functional. -/
@@ -106,7 +77,7 @@ private lemma equalitySetDirectionLeKer [Fintype V]
     rw [AffineSubspace.mem_mk']
     refine LinearMap.mem_ker.2 ?_
     rcases hx with ⟨-, hx_eq⟩
-    simp [dotProductLinearMap_apply, vsub_eq_sub, hx_eq, hx₀_eq]
+    simp [vsub_eq_sub, hx_eq, hx₀_eq]
   have h_aff_le : affineSpan ℝ F ≤ H := (affineSpan_le).2 hF_le_H
   -- Passing to directions identifies the ambient affine subspace with the kernel.
   simpa [H] using (AffineSubspace.direction_le h_aff_le :
@@ -172,13 +143,6 @@ private lemma cycleGraph_pair_three_steps_indep (j : Fin 5) :
     (cycleGraph 5).IsIndepSet
       ({j, finRotate 5 (finRotate 5 (finRotate 5 j))} : Finset (Fin 5)) := by
   revert j
-  decide
-
-/-- Every stable set of `C₅` has cardinality at most `2`. -/
-private lemma cycleGraph_indep_card_le_two
-    (s : Finset (Fin 5)) (hs : (cycleGraph 5).IsIndepSet s) :
-    s.card ≤ 2 := by
-  revert hs s
   decide
 
 /-- The same two-step cycle pairs stay stable in `W₅`. -/
@@ -270,18 +234,18 @@ private lemma wheelHubSinglePoint_memStableSetPolytope :
     ((Pi.single none (1 : ℝ) : Option (Fin 5) → ℝ)) ∈ stableSetPolytope wheelFive := by
   convert single_mem_stableSetPolytope wheelFive none using 1
   ext i
-  by_cases hi : i = none <;> simp [Pi.single_apply, hi]
+  by_cases hi : i = none <;> simp [hi]
 
 /-- Each cycle vertex gives a unit vector in the stable-set polytope of the five-cycle. -/
 private lemma cycleSinglePoint_memStableSetPolytope (j : Fin 5) :
     ((Pi.single j (1 : ℝ) : Fin 5 → ℝ)) ∈ stableSetPolytope (cycleGraph 5) := by
   convert single_mem_stableSetPolytope (cycleGraph 5) j using 1
   ext i
-  by_cases hi : i = j <;> simp [Pi.single_apply, hi]
+  by_cases hi : i = j <;> simp [hi]
 
 /-- A pair at cyclic distance two on the five-cycle gives a two-coordinate
 point of the stable-set polytope. -/
-private lemma cycleTwoStepPairPoint_memStableSetPolytope (j : Fin 5) :
+protected theorem CycleFive.Internal.twoStepPair_mem_stableSetPolytope (j : Fin 5) :
     ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 j)) 1 : Fin 5 → ℝ)) ∈
       stableSetPolytope (cycleGraph 5) := by
   convert add_single_mem_stableSetPolytope_of_isIndepSet_pair (cycleGraph 5)
@@ -294,7 +258,7 @@ private lemma cycleTwoStepPairPoint_memStableSetPolytope (j : Fin 5) :
 
 /-- A pair at cyclic distance three on the five-cycle gives a two-coordinate
 point of the stable-set polytope. -/
-private lemma cycleThreeStepPairPoint_memStableSetPolytope (j : Fin 5) :
+protected theorem CycleFive.Internal.threeStepPair_mem_stableSetPolytope (j : Fin 5) :
     ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 (finRotate 5 j))) 1 :
         Fin 5 → ℝ)) ∈
       stableSetPolytope (cycleGraph 5) := by
@@ -311,7 +275,7 @@ private lemma wheelSomeSinglePoint_memStableSetPolytope (j : Fin 5) :
     ((Pi.single (some j) (1 : ℝ) : Option (Fin 5) → ℝ)) ∈ stableSetPolytope wheelFive := by
   convert single_mem_stableSetPolytope wheelFive (some j) using 1
   ext i
-  by_cases hi : i = some j <;> simp [Pi.single_apply, hi]
+  by_cases hi : i = some j <;> simp [hi]
 
 /-- A pair at cyclic distance two on the wheel rim gives a two-coordinate
 point of the stable-set polytope. -/
@@ -497,7 +461,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_coord_eq_zero
         (by simp : (cycleGraph 5).IsIndepSet (∅ : Finset (Fin 5))))
   have hzero_mem_F : (0 : Fin 5 → ℝ) ∈ F := by
     -- The origin also satisfies the defining equality `x_j = 0`.
-    exact ⟨hzero_mem_P, by simp [F]⟩
+    exact ⟨hzero_mem_P, by simp⟩
   have hvalid : ∀ ⦃x : Fin 5 → ℝ⦄, x ∈ P → c ⬝ᵥ x ≤ 0 := by
     intro x hx
     -- The inequality is checked on stable-set vertices and then extended to the convex hull.
@@ -507,12 +471,14 @@ theorem isFacetOf_stableSetPolytope_cycleFive_coord_eq_zero
     · simp [c, neg_dotProduct, stableSetIndicator_of_mem hjs]
     · simp [c, neg_dotProduct, stableSetIndicator_of_notMem hjs]
   have hzero_eq : c ⬝ᵥ (0 : Fin 5 → ℝ) = 0 := by
-    simp [c, neg_dotProduct]
+    simp [c]
   have hF_exposed : IsExposed ℝ P F := by
     -- The nonempty tight equality set is exposed by the coordinate functional `-x_j`.
-    simpa [F, c, neg_dotProduct] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := (0 : Fin 5 → ℝ)) (δ := 0)
-        hvalid hzero_mem_P hzero_eq)
+    have hface : F = face_set P c 0 := by
+      ext x
+      simp [mem_face_set_iff, F, c, neg_dotProduct]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Every face direction preserves the defining equality.
@@ -551,8 +517,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_coord_eq_zero
               simp [Pi.single_apply]
         _ = x j • Pi.single j (1 : ℝ) +
               Finset.sum (Finset.univ.erase j) (fun i ↦ x i • Pi.single i (1 : ℝ)) := by
-              simpa [add_comm] using (Finset.sum_erase_add (f := fun i : Fin 5 ↦ x i • Pi.single i (1 : ℝ))
-                (Finset.mem_univ j)).symm
+              simp
         _ = Finset.sum (Finset.univ.erase j) (fun i ↦ x i • Pi.single i (1 : ℝ)) := by
               simp [hxj]
     rw [hsum_repr]
@@ -565,9 +530,9 @@ theorem isFacetOf_stableSetPolytope_cycleFive_coord_eq_zero
   have hL_ne : dotProductBilin ℝ ℝ c ≠ 0 := by
     intro hL0
     have hvalue : dotProductBilin ℝ ℝ c (Pi.single j (1 : ℝ)) = -1 := by
-      simp [c, dotProductLinearMap_apply, neg_dotProduct]
+      simp [c]
     have hzero : dotProductBilin ℝ ℝ c (Pi.single j (1 : ℝ)) = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 4 := by
@@ -576,7 +541,8 @@ theorem isFacetOf_stableSetPolytope_cycleFive_coord_eq_zero
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 4 := by
-        simpa using finrankKerEqCardSubOne (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
+          (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 5 := by
     -- `(stableSetPolytope C₅)` is full-dimensional in `ℝ⁵`.
@@ -608,7 +574,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
   let p4 : Fin 5 → ℝ :=
     Pi.single (finRotate 5 j) (1 : ℝ) +
       Pi.single (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1
-  have hj_succ : j ≠ j + 1 := by simpa using finRotate_ne_self_five j
+  have hj_succ : j ≠ j + 1 := by simp
   have hadj : (cycleGraph 5).Adj j (finRotate 5 j) := by
     -- The oriented edge is one of the five cycle edges.
     exact (cycleGraph_adj_iff_finRotate_five j (finRotate 5 j)).2 (Or.inl rfl)
@@ -648,9 +614,11 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
     simp [pj, Ne.symm hj_succ]
   have hF_exposed : IsExposed ℝ P F := by
     -- The nonempty equality face is exposed by the oriented edge functional.
-    simpa [F, c, dotProductCycleEdge_apply] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := pj) (δ := 1)
-        hvalid hpj_mem_P hpj_eq)
+    have hface : F = face_set P c 1 := by
+      ext x
+      simp [mem_face_set_iff, F, c]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Every direction inside the face preserves the tight edge equation.
@@ -669,7 +637,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
   have hp2_mem_F : p2 ∈ F := by
     have hp2_mem_P : p2 ∈ P := by
       -- The pair `{j, j+2}` is stable and lies on the edge face.
-      simpa [P, p2] using (cycleTwoStepPairPoint_memStableSetPolytope j)
+      simpa [P, p2] using (CycleFive.Internal.twoStepPair_mem_stableSetPolytope j)
     have hp2_tight : c ⬝ᵥ p2 = 1 := by
       rw [dotProductCycleEdge_apply]
       fin_cases j <;> simp [p2]
@@ -677,7 +645,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
   have hp3_mem_F : p3 ∈ F := by
     have hp3_mem_P : p3 ∈ P := by
       -- The pair `{j, j+3}` is another stable tight witness.
-      simpa [P, p3] using (cycleThreeStepPairPoint_memStableSetPolytope j)
+      simpa [P, p3] using (CycleFive.Internal.threeStepPair_mem_stableSetPolytope j)
     have hp3_tight : c ⬝ᵥ p3 = 1 := by
       rw [dotProductCycleEdge_apply]
       fin_cases j <;> simp [p3]
@@ -685,7 +653,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
   have hp4_mem_F : p4 ∈ F := by
     have hp4_mem_P : p4 ∈ P := by
       -- The pair `{j+1, j+4}` isolates the last kernel generator.
-      simpa [P, p4] using (cycleThreeStepPairPoint_memStableSetPolytope (finRotate 5 j))
+      simpa [P, p4] using (CycleFive.Internal.threeStepPair_mem_stableSetPolytope (finRotate 5 j))
     have hp4_tight : c ⬝ᵥ p4 = 1 := by
       rw [dotProductCycleEdge_apply]
       fin_cases j <;> simp [p4]
@@ -709,9 +677,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
         ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 j)) 1) -
             Pi.single j 1 : Fin 5 → ℝ) =
           Pi.single (finRotate 5 (finRotate 5 j)) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Fin 5)
-          (a := j) (b := finRotate 5 (finRotate 5 j)))
+      simp
     have hraw :
         ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 j)) 1) -
             Pi.single j 1 : Fin 5 → ℝ) ∈
@@ -725,9 +691,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
         ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 (finRotate 5 j))) 1) -
             Pi.single j 1 : Fin 5 → ℝ) =
           Pi.single (finRotate 5 (finRotate 5 (finRotate 5 j))) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Fin 5)
-          (a := j) (b := finRotate 5 (finRotate 5 (finRotate 5 j))))
+      simp
     have hraw :
         ((Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 (finRotate 5 j))) 1) -
             Pi.single j 1 : Fin 5 → ℝ) ∈
@@ -743,10 +707,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
               Pi.single (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1) -
             Pi.single (finRotate 5 j) 1 : Fin 5 → ℝ) =
           Pi.single (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Fin 5)
-          (a := finRotate 5 j)
-          (b := finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j)))))
+      simp
     have hraw :
         ((Pi.single (finRotate 5 j) (1 : ℝ) +
               Pi.single (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1) -
@@ -787,7 +748,7 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
     have hvalue : dotProductBilin ℝ ℝ c pj = 1 := by
       simpa [dotProductLinearMap_apply] using hpj_eq
     have hzero : dotProductBilin ℝ ℝ c pj = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 4 := by
@@ -796,7 +757,8 @@ private theorem cycleEdgeFacetOriented (j : Fin 5) :
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 4 := by
-        simpa using finrankKerEqCardSubOne (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
+          (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 5 := by
     -- `(stableSetPolytope C₅)` is full-dimensional in the ambient `ℝ⁵`.
@@ -842,51 +804,59 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
     refine dotProduct_le_of_mem_stableSetPolytope (G := cycleGraph 5) ?_ hx
     intro s hs
     have hs_card : (s.card : ℝ) ≤ 2 := by
-      exact_mod_cast cycleGraph_indep_card_le_two s hs
+      exact_mod_cast cycleGraph_five_indep_card_le_two s hs
     simpa [c, dotProduct, sum_stableSetIndicator_eq_card] using hs_card
   have hp02_mem_P : p02 ∈ P := by
     -- The stable pair `{0,2}` gives one tight vertex of the odd-cycle face.
-    simpa [P, p02] using cycleTwoStepPairPoint_memStableSetPolytope 0
+    simpa [P, p02] using CycleFive.Internal.twoStepPair_mem_stableSetPolytope 0
   have hp13_mem_P : p13 ∈ P := by
     -- The stable pair `{1,3}` gives a second tight vertex.
-    simpa [P, p13] using cycleTwoStepPairPoint_memStableSetPolytope 1
+    simpa [P, p13] using CycleFive.Internal.twoStepPair_mem_stableSetPolytope 1
   have hp24_mem_P : p24 ∈ P := by
     -- The stable pair `{2,4}` gives a third tight vertex.
-    simpa [P, p24] using cycleTwoStepPairPoint_memStableSetPolytope 2
+    simpa [P, p24] using CycleFive.Internal.twoStepPair_mem_stableSetPolytope 2
   have hp30_mem_P : p30 ∈ P := by
     -- The stable pair `{3,0}` gives a fourth tight vertex.
-    simpa [P, p30] using cycleTwoStepPairPoint_memStableSetPolytope 3
+    simpa [P, p30] using CycleFive.Internal.twoStepPair_mem_stableSetPolytope 3
   have hp41_mem_P : p41 ∈ P := by
     -- The stable pair `{4,1}` gives the fifth tight vertex.
-    simpa [P, p41] using cycleTwoStepPairPoint_memStableSetPolytope 4
+    simpa [P, p41] using CycleFive.Internal.twoStepPair_mem_stableSetPolytope 4
   have hp02_mem_F : p02 ∈ F := by
     -- Every stable pair has coordinate sum `2`, so it lies in the equality face.
     refine ⟨hp02_mem_P, by
-      simp [p02, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p02, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp13_mem_F : p13 ∈ F := by
     -- This second pair witness is tight for the same equality.
     refine ⟨hp13_mem_P, by
-      simp [p13, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p13, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp24_mem_F : p24 ∈ F := by
     -- This third pair witness is again tight.
     refine ⟨hp24_mem_P, by
-      simp [p24, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p24, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp30_mem_F : p30 ∈ F := by
     -- The fourth pair witness also has total weight `2`.
     refine ⟨hp30_mem_P, by
-      simp [p30, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p30, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp41_mem_F : p41 ∈ F := by
     -- The fifth pair witness closes the odd-cycle orbit of tight vertices.
     refine ⟨hp41_mem_P, by
-      simp [p41, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p41, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp02_eq : c ⬝ᵥ p02 = 2 := by
     -- The face is nonempty because the pair witness `{0,2}` is tight.
-    simp [c, p02, dotProduct, Fin.sum_univ_five, Pi.single_apply] <;> norm_num
+    simp [c, p02, dotProduct, Fin.sum_univ_five, Pi.single_apply]
+    norm_num
   have hF_exposed : IsExposed ℝ P F := by
     -- The tight equality set is exposed by the all-ones functional.
-    simpa [F, c, dotProduct] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := p02) (δ := 2)
-        hvalid hp02_mem_P hp02_eq)
+    have hface : F = face_set P c 2 := by
+      ext x
+      simp [mem_face_set_iff, F, c, dotProduct]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Any direction inside the equality face preserves the coordinate sum.
@@ -907,9 +877,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
         (((Pi.single (2 : Fin 5) (1 : ℝ) : Fin 5 → ℝ) + Pi.single 4 1) -
             (Pi.single 2 1 + Pi.single 0 1) : Fin 5 → ℝ) =
           Pi.single 4 (1 : ℝ) - Pi.single 0 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Fin 5)
-          (a := (2 : Fin 5)) (b := (4 : Fin 5)) (c := (0 : Fin 5)))
+      simp
     have hraw :
         (((Pi.single (2 : Fin 5) (1 : ℝ) : Fin 5 → ℝ) + Pi.single 4 1) -
             (Pi.single 2 1 + Pi.single 0 1) : Fin 5 → ℝ) ∈
@@ -923,9 +891,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
         (((Pi.single (0 : Fin 5) (1 : ℝ) : Fin 5 → ℝ) + Pi.single 3 1) -
             (Pi.single 0 1 + Pi.single 2 1) : Fin 5 → ℝ) =
           Pi.single 3 (1 : ℝ) - Pi.single 2 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Fin 5)
-          (a := (0 : Fin 5)) (b := (3 : Fin 5)) (c := (2 : Fin 5)))
+      simp
     simpa [p30, p02, add_comm, add_left_comm, add_assoc, hpair32] using
       hsub_mem hp30_mem_F hp02_mem_F
   have hgen12 :
@@ -935,9 +901,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
         (((Pi.single (4 : Fin 5) (1 : ℝ) : Fin 5 → ℝ) + Pi.single 1 1) -
             (Pi.single 4 1 + Pi.single 2 1) : Fin 5 → ℝ) =
           Pi.single 1 (1 : ℝ) - Pi.single 2 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Fin 5)
-          (a := (4 : Fin 5)) (b := (1 : Fin 5)) (c := (2 : Fin 5)))
+      simp
     simpa [p41, p24, add_comm, add_left_comm, add_assoc, hpair12] using
       hsub_mem hp41_mem_F hp24_mem_F
   have hgen10 :
@@ -947,9 +911,7 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
         (((Pi.single (3 : Fin 5) (1 : ℝ) : Fin 5 → ℝ) + Pi.single 1 1) -
             (Pi.single 3 1 + Pi.single 0 1) : Fin 5 → ℝ) =
           Pi.single 1 (1 : ℝ) - Pi.single 0 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Fin 5)
-          (a := (3 : Fin 5)) (b := (1 : Fin 5)) (c := (0 : Fin 5)))
+      simp
     simpa [p13, p30, add_comm, add_left_comm, add_assoc, hpair10] using
       hsub_mem hp13_mem_F hp30_mem_F
   have hker_le :
@@ -979,9 +941,9 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
   have hL_ne : dotProductBilin ℝ ℝ c ≠ 0 := by
     intro hL0
     have hvalue : dotProductBilin ℝ ℝ c (Pi.single 0 (1 : ℝ)) = 1 := by
-      simp [c, dotProductLinearMap_apply, dotProduct]
+      simp [c, dotProduct]
     have hzero : dotProductBilin ℝ ℝ c (Pi.single 0 (1 : ℝ)) = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 4 := by
@@ -990,7 +952,8 @@ theorem isFacetOf_stableSetPolytope_cycleFive_sum_eq_two :
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 4 := by
-        simpa using finrankKerEqCardSubOne (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
+          (V := Fin 5) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 5 := by
     -- `(stableSetPolytope C₅)` is full-dimensional in the ambient `ℝ⁵`.
@@ -1030,12 +993,14 @@ theorem isFacetOf_stableSetPolytope_wheelFive_rim_coord_eq_zero
     · simp [c, neg_dotProduct, stableSetIndicator_of_mem hjs]
     · simp [c, neg_dotProduct, stableSetIndicator_of_notMem hjs]
   have hzero_eq : c ⬝ᵥ (0 : Option (Fin 5) → ℝ) = 0 := by
-    simp [c, neg_dotProduct]
+    simp [c]
   have hF_exposed : IsExposed ℝ P F := by
     -- The tight equality set is exposed by the lifted coordinate functional.
-    simpa [F, c, neg_dotProduct] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := (0 : Option (Fin 5) → ℝ)) (δ := 0)
-        hvalid hzero_mem_P hzero_eq)
+    have hface : F = face_set P c 0 := by
+      ext x
+      simp [mem_face_set_iff, F, c, neg_dotProduct]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Directions inside the face preserve the equality `x_(v_j) = 0`.
@@ -1079,10 +1044,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_rim_coord_eq_zero
         _ = x (some j) • Pi.single (some j) (1 : ℝ) +
               Finset.sum (Finset.univ.erase (some j))
                 (fun i ↦ x i • Pi.single i (1 : ℝ)) := by
-              simpa [add_comm] using
-                (Finset.sum_erase_add
-                  (f := fun i : Option (Fin 5) ↦ x i • Pi.single i (1 : ℝ))
-                  (by simp : some j ∈ (Finset.univ : Finset (Option (Fin 5))))).symm
+              simp
         _ = Finset.sum (Finset.univ.erase (some j))
               (fun i ↦ x i • Pi.single i (1 : ℝ)) := by
               simp [hxj]
@@ -1096,9 +1058,9 @@ theorem isFacetOf_stableSetPolytope_wheelFive_rim_coord_eq_zero
   have hL_ne : dotProductBilin ℝ ℝ c ≠ 0 := by
     intro hL0
     have hvalue : dotProductBilin ℝ ℝ c (Pi.single (some j) (1 : ℝ)) = -1 := by
-      simp [c, dotProductLinearMap_apply, neg_dotProduct]
+      simp [c]
     have hzero : dotProductBilin ℝ ℝ c (Pi.single (some j) (1 : ℝ)) = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 5 := by
@@ -1107,7 +1069,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_rim_coord_eq_zero
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 5 := by
-        simpa using finrankKerEqCardSubOne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
           (V := Option (Fin 5)) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 6 := by
@@ -1146,7 +1108,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
   let p4 : Option (Fin 5) → ℝ :=
     Pi.single (some (finRotate 5 j)) (1 : ℝ) +
       Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j))))) 1
-  have hj_succ : j ≠ j + 1 := by simpa using finRotate_ne_self_five j
+  have hj_succ : j ≠ j + 1 := by simp
   have hadj : (cycleGraph 5).Adj j (finRotate 5 j) := by
     -- The oriented edge is one of the five cycle edges.
     exact (cycleGraph_adj_iff_finRotate_five j (finRotate 5 j)).2 (Or.inl rfl)
@@ -1172,7 +1134,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
       · have hsucc_not : some (finRotate 5 j) ∉ s := by
           intro hsucc
           have hnot : ¬ wheelFive.Adj (some j) (some (finRotate 5 j)) := by
-            simpa [wheelFive_adj_some_some] using hs hj hsucc (by simp [finRotate_ne_self_five j])
+            simpa [wheelFive_adj_some_some] using hs hj hsucc (by simp)
           exact hnot hadj
         have hsucc_not' : some (j + 1) ∉ s := by
           simpa using hsucc_not
@@ -1201,9 +1163,11 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
     simp [pj, Ne.symm hj_succ]
   have hF_exposed : IsExposed ℝ P F := by
     -- The lifted edge equality set is exposed by its sparse defining functional.
-    simpa [F, c, dotProductWheelEdge_apply] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := pj) (δ := 1)
-        hvalid hpj_mem_P hpj_eq)
+    have hface : F = face_set P c 1 := by
+      ext x
+      simp [mem_face_set_iff, F, c]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Every direction inside the lifted face preserves the edge equality.
@@ -1281,9 +1245,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
         ((Pi.single (some j) (1 : ℝ) + Pi.single (some (finRotate 5 (finRotate 5 j))) 1) -
             Pi.single (some j) 1 : Option (Fin 5) → ℝ) =
           Pi.single (some (finRotate 5 (finRotate 5 j))) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Option (Fin 5))
-          (a := some j) (b := some (finRotate 5 (finRotate 5 j))))
+      simp
     have hraw :
         ((Pi.single (some j) (1 : ℝ) + Pi.single (some (finRotate 5 (finRotate 5 j))) 1) -
             Pi.single (some j) 1 : Option (Fin 5) → ℝ) ∈
@@ -1299,9 +1261,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
               Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1) -
             Pi.single (some j) 1 : Option (Fin 5) → ℝ) =
           Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Option (Fin 5))
-          (a := some j) (b := some (finRotate 5 (finRotate 5 (finRotate 5 j)))))
+      simp
     have hraw :
         ((Pi.single (some j) (1 : ℝ) +
               Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 j)))) 1) -
@@ -1318,10 +1278,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
               Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j))))) 1) -
             Pi.single (some (finRotate 5 j)) 1 : Option (Fin 5) → ℝ) =
           Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j))))) 1 := by
-      simpa using
-        (pairMinusSingleton_eq_single (V := Option (Fin 5))
-          (a := some (finRotate 5 j))
-          (b := some (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j))))))
+      simp
     have hraw :
         ((Pi.single (some (finRotate 5 j)) (1 : ℝ) +
               Pi.single (some (finRotate 5 (finRotate 5 (finRotate 5 (finRotate 5 j))))) 1) -
@@ -1375,7 +1332,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
     have hvalue : dotProductBilin ℝ ℝ c pj = 1 := by
       simpa [dotProductLinearMap_apply] using hpj_eq
     have hzero : dotProductBilin ℝ ℝ c pj = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 5 := by
@@ -1384,7 +1341,7 @@ private theorem wheelEdgeFacetOriented (j : Fin 5) :
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 5 := by
-        simpa using finrankKerEqCardSubOne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
           (V := Option (Fin 5)) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 6 := by
@@ -1482,35 +1439,43 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
   have hp02_mem_F : p02 ∈ F := by
     -- Every two-step stable pair has weighted sum `2`.
     exact ⟨hp02_mem_P, by
-      simp [F, p02, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p02, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp13_mem_F : p13 ∈ F := by
     -- The same weighted equality holds for `{v₁, v₃}`.
     exact ⟨hp13_mem_P, by
-      simp [F, p13, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p13, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp24_mem_F : p24 ∈ F := by
     -- The same weighted equality holds for `{v₂, v₄}`.
     exact ⟨hp24_mem_P, by
-      simp [F, p24, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p24, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp30_mem_F : p30 ∈ F := by
     -- The same weighted equality holds for `{v₃, v₀}`.
     exact ⟨hp30_mem_P, by
-      simp [F, p30, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p30, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hp41_mem_F : p41 ∈ F := by
     -- The same weighted equality holds for `{v₄, v₁}`.
     exact ⟨hp41_mem_P, by
-      simp [F, p41, Fin.sum_univ_five, Pi.single_apply] <;> norm_num⟩
+      simp [p41, Fin.sum_univ_five, Pi.single_apply]
+      norm_num⟩
   have hphub_mem_F : phub ∈ F := by
     -- The hub singleton is also tight because it contributes weight `2`.
-    exact ⟨hphub_mem_P, by simp [F, phub, Fin.sum_univ_five, Pi.single_apply]⟩
+    exact ⟨hphub_mem_P, by simp [phub]⟩
   have hp02_eq : c ⬝ᵥ p02 = 2 := by
     -- The lifted odd-cycle functional is tight on the witness `{v₀, v₂}`.
     rw [dotProductWheelWeights_apply]
-    simp [p02, Fin.sum_univ_five, Pi.single_apply] <;> norm_num
+    simp [p02, Fin.sum_univ_five, Pi.single_apply]
+    norm_num
   have hF_exposed : IsExposed ℝ P F := by
     -- The weighted equality set is exposed by the lifted odd-cycle functional.
-    simpa [F, c, dotProductWheelWeights_apply] using
-      (equalitySetIsExposed (P := P) (c := c) (x₀ := p02) (δ := 2)
-        hvalid hp02_mem_P hp02_eq)
+    have hface : F = face_set P c 2 := by
+      ext x
+      simp [mem_face_set_iff, F, c, dotProductWheelWeights_apply]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Every direction inside the lifted face preserves the weighted equality.
@@ -1533,9 +1498,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
         (((Pi.single (some 2) (1 : ℝ) : Option (Fin 5) → ℝ) + Pi.single (some 4) 1) -
             (Pi.single (some 2) 1 + Pi.single (some 0) 1) : Option (Fin 5) → ℝ) =
           Pi.single (some 4) (1 : ℝ) - Pi.single (some 0) 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Option (Fin 5))
-          (a := some 2) (b := some 4) (c := some 0))
+      simp
     have hraw :
         (((Pi.single (some 2) (1 : ℝ) : Option (Fin 5) → ℝ) + Pi.single (some 4) 1) -
             (Pi.single (some 2) 1 + Pi.single (some 0) 1) : Option (Fin 5) → ℝ) ∈
@@ -1550,9 +1513,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
         (((Pi.single (some 0) (1 : ℝ) : Option (Fin 5) → ℝ) + Pi.single (some 3) 1) -
             (Pi.single (some 0) 1 + Pi.single (some 2) 1) : Option (Fin 5) → ℝ) =
           Pi.single (some 3) (1 : ℝ) - Pi.single (some 2) 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Option (Fin 5))
-          (a := some 0) (b := some 3) (c := some 2))
+      simp
     simpa [p30, p02, add_comm, add_left_comm, add_assoc, hpair32] using
       hsub_mem hp30_mem_F hp02_mem_F
   have hgen12 :
@@ -1563,9 +1524,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
         (((Pi.single (some 4) (1 : ℝ) : Option (Fin 5) → ℝ) + Pi.single (some 1) 1) -
             (Pi.single (some 4) 1 + Pi.single (some 2) 1) : Option (Fin 5) → ℝ) =
           Pi.single (some 1) (1 : ℝ) - Pi.single (some 2) 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Option (Fin 5))
-          (a := some 4) (b := some 1) (c := some 2))
+      simp
     simpa [p41, p24, add_comm, add_left_comm, add_assoc, hpair12] using
       hsub_mem hp41_mem_F hp24_mem_F
   have hgen10 :
@@ -1576,9 +1535,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
         (((Pi.single (some 3) (1 : ℝ) : Option (Fin 5) → ℝ) + Pi.single (some 1) 1) -
             (Pi.single (some 3) 1 + Pi.single (some 0) 1) : Option (Fin 5) → ℝ) =
           Pi.single (some 1) (1 : ℝ) - Pi.single (some 0) 1 := by
-      simpa using
-        (pairMinusPair_eq_single_sub_single (V := Option (Fin 5))
-          (a := some 3) (b := some 1) (c := some 0))
+      simp
     simpa [p13, p30, add_comm, add_left_comm, add_assoc, hpair10] using
       hsub_mem hp13_mem_F hp30_mem_F
   have hgenHub :
@@ -1643,7 +1600,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
       rw [dotProductLinearMap_apply, dotProductWheelWeights_apply]
       simp [phub]
     have hzero : dotProductBilin ℝ ℝ c phub = 0 := by
-      simpa [hL0]
+      simp [hL0]
     linarith
   have hF_dim :
       Module.finrank ℝ (affineSpan ℝ F).direction = 5 := by
@@ -1652,7 +1609,7 @@ theorem isFacetOf_stableSetPolytope_wheelFive_weighted_sum_eq_two :
           = Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) := by
               rw [hdir_eq]
       _ = 5 := by
-        simpa using finrankKerEqCardSubOne
+        simpa using LinearMap.finrank_ker_eq_card_sub_one
           (V := Option (Fin 5)) (L := dotProductBilin ℝ ℝ c) hL_ne
   have hP_dim :
       Module.finrank ℝ (affineSpan ℝ P).direction = 6 := by
@@ -1672,6 +1629,7 @@ open scoped Classical
 
 variable (G : SimpleGraph V) [Fintype V]
 
+omit [Fintype V] in
 /-- If a deleted-edge independent set misses `u`, then the deleted edge
 cannot be responsible for any new adjacency obstruction, so the set is already independent in
 `G`. -/
@@ -1714,6 +1672,7 @@ private lemma right_mem_of_deleteEdgeWitness {u v : V} {s : Finset V}
     simpa [Sym2.eq_swap] using hs
   exact left_mem_of_deleteEdgeWitness (G := G) (u := v) (v := u) hs'
 
+omit [Fintype V] in
 /-- Erasing either of two members of a finite set gives indicators whose difference is the
 corresponding difference of coordinate vectors. -/
 private lemma stableSetIndicator_erase_sub_erase_eq_single_sub_single
@@ -1775,13 +1734,13 @@ private lemma alphaCriticalEdgeDifference_mem_faceDirection {u v : V}
     indepSetOfDeleteEdgeIndepSetOfNotMemLeft
       (G := G) (u := v) (v := u) (s := S.erase v) hS_erase_v_H' (by
         show v ∉ S.erase v
-        simp [huv])
+        simp)
   have hcard_erase_u : (S.erase u).card = G.indepNum := by
     rw [Finset.card_erase_of_mem huS, hS'.card_eq]
-    simpa using Nat.add_sub_cancel (G.indepNum) 1
+    simp
   have hcard_erase_v : (S.erase v).card = G.indepNum := by
     rw [Finset.card_erase_of_mem hvS, hS'.card_eq]
-    simpa using Nat.add_sub_cancel (G.indepNum) 1
+    simp
   have hxu : stableSetIndicator (S.erase u) ∈ stableSetCardinalityFace G := by
     rw [mem_stableSetCardinalityFace_iff]
     refine ⟨stableSetIndicator_mem_stableSetPolytope G hSuG, ?_⟩
@@ -1865,13 +1824,13 @@ private lemma zeroSum_mem_faceDirection (root : V)
             intro v hv
             have hvroot : v ≠ root := by
               simpa [Finset.mem_erase] using hv
-            simp [Pi.single_apply, hvroot]
+            simp [hvroot]
           _ = - Finset.sum (Finset.univ.erase root) x := by
             simp
       exact hxroot.trans hroot_eval.symm
     · have hw_mem : w ∈ Finset.univ.erase root := by
         simp [hw]
-      simpa [Pi.single_apply, hw, hw_mem]
+      simp [Pi.single_apply, hw, hw_mem]
   rw [hdecomp]
   exact Submodule.sum_mem _ fun v hv =>
     Submodule.smul_mem _
@@ -1905,9 +1864,11 @@ theorem isFacetOf_stableSetCardinalityFace_of_connected_alphaCriticalGraph
     intro x hx
     simpa [c, δ] using one_dotProduct_le_indepNum_of_mem_stableSetPolytope G hx
   have hF_exposed : IsExposed ℝ (stableSetPolytope G) F := by
-    -- The equality slice of a valid inequality is exposed once it is nonempty.
-    rw [hF_eq]
-    exact equalitySetIsExposed (c := c) hvalid hx₀_tight.1 hx₀_eq
+    have hface : F = face_set (stableSetPolytope G) c δ := by
+      ext x
+      simp [hF_eq, mem_face_set_iff]
+    rw [hface]
+    exact isExposed_face_set_of_valid_inequality (is_valid_inequality_iff.mpr hvalid)
   have hdir_le :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductBilin ℝ ℝ c) := by
     -- Any direction vector between tight points preserves the defining equality.
@@ -1929,14 +1890,14 @@ theorem isFacetOf_stableSetCardinalityFace_of_connected_alphaCriticalGraph
     -- The all-ones functional does not vanish on a coordinate unit vector.
     intro hzero
     have hEval := congrArg (fun L : (V → ℝ) →ₗ[ℝ] ℝ => L (Pi.single root 1)) hzero
-    simpa [c, dotProductLinearMap_apply] using hEval
+    simp [c] at hEval
   have hdim_face :
       Module.finrank ℝ (affineSpan ℝ F).direction + 1 =
         Fintype.card V := by
     have hker_dim :
         Module.finrank ℝ (LinearMap.ker (dotProductBilin ℝ ℝ c)) =
           Fintype.card V - 1 :=
-      finrankKerEqCardSubOne (V := V) hL_ne
+      LinearMap.finrank_ker_eq_card_sub_one (V := V) hL_ne
     rw [hdir_eq, hker_dim]
     exact Nat.sub_add_cancel (Nat.succ_le_of_lt (Fintype.card_pos_iff.mpr hconnected.nonempty))
   have hdim_stab :

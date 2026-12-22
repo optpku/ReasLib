@@ -114,9 +114,6 @@ theorem dual_projected_subgradient_full_average_iterate_zero_constraint
       (xSeq k : E) := by
   -- The repaired owner is defined by this branch split, so the zero-constraint case simplifies.
   rw [dual_projected_subgradient_full_average_iterate, ite_eq_left hzero]
-alias dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero :=
-  dual_projected_subgradient_full_average_iterate_zero_constraint
-
 /-- When every constraint vector in the full-history window is nonzero, the repaired average is
 exactly the displayed normalized weighted sum. -/
 theorem dual_projected_subgradient_full_average_iterate_eq_weighted_sum
@@ -157,9 +154,6 @@ theorem dual_projected_subgradient_partial_average_iterate_zero_constraint
       (xSeq k : E) := by
   -- The repaired suffix average is also defined by this branch split on zero constraints.
   rw [dual_projected_subgradient_partial_average_iterate, ite_eq_left hzero]
-alias dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero :=
-  dual_projected_subgradient_partial_average_iterate_zero_constraint
-
 /-- When every constraint vector in the suffix window is nonzero, the repaired partial average is
 exactly the displayed normalized weighted sum. -/
 theorem dual_projected_subgradient_partial_average_iterate_eq_weighted_sum

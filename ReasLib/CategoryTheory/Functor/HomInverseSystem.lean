@@ -92,10 +92,10 @@ theorem of_iso (hF : F.IsMittagLeffler) (e : F ≅ G) : G.IsMittagLeffler := by
   refine ⟨e.hom.app k z, ?_⟩
   calc
     G.map g (e.hom.app k z) = e.hom.app j (F.map g z) := by
-      simpa using (congrFun (e.hom.naturality g) z).symm
+      simp
     _ = e.hom.app j (F.map f (e.inv.app i x)) := by rw [hz]
     _ = G.map f (e.hom.app i (e.inv.app i x)) := by
-      simpa using congrFun (e.hom.naturality f) (e.inv.app i x)
+      simp
     _ = G.map f x := by simp
 
 /-- Naturally isomorphic type-valued functors satisfy the Mittag-Leffler condition

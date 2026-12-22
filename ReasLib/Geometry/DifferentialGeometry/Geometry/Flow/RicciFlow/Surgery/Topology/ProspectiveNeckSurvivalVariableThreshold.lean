@@ -26,8 +26,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-open private exists_stage_covering_time_before from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactProductTraceSurvival
 open private exists_subsequence_prospective_historical_neck_recognition from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckConvergence
 open private exists_pointed_cylinder_convergence_of_selected_necks
@@ -47,7 +45,7 @@ private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 private theorem common_backward_trace_window_of_threshold_ratio
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)
@@ -202,7 +200,7 @@ private theorem common_backward_trace_window_of_threshold_ratio
   obtain ⟨V,Ψ,hΨ,hcapture,hjets⟩ := hchart
   have hnonneg : 0 ≤ s (subseq i) - θ / Q (subseq i) :=
     sub_nonneg.mpr (hlargei.2.2.trans (hsa (subseq i)))
-  obtain ⟨first,hle,hfirst,hcross⟩ := exists_stage_covering_time_before
+  obtain ⟨first,hle,hfirst,hcross⟩ := ObservedHistory.Internal.exists_stage_time_le_and_lt_succ
     (H (subseq i)) (last (subseq i)) hnonneg
   refine ⟨first,hle,hfirst,hnonneg,?_⟩
   intro y hy
@@ -798,7 +796,6 @@ private theorem selected_neck_trace_extension_of_threshold_ratio
   intro z hz
   have hh := htraces (e z) ⟨z,hz,rfl⟩
   simpa only [e.symm_apply_apply, Function.comp_apply] using! hh
-
 
 private theorem selected_neck_trace_extension_growing_of_threshold_ratio
     (D r tol a₀ : ℝ) (C : ℝ≥0) (ha₀ : 0 < a₀)

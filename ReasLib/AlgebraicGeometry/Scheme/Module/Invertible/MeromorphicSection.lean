@@ -123,9 +123,9 @@ private theorem stalkSpecializesIsIsoOfIsomorphicConstant
     erw [CategoryTheory.Limits.colimit.ι_desc,
       CategoryTheory.Limits.colimit.ι_desc]
   -- Local instance justification (proof-local temporary data): identify constant-presheaf stalks.
-  letI hPsp : IsIso (P.stalkSpecializes h) := by
+  let hPsp : IsIso (P.stalkSpecializes h) := by
     -- Local instance justification (proof-local temporary data): use the constant-stalk comparison.
-    haveI : IsIso (P.stalkSpecializes h ≫ qx.hom) := by
+    have : IsIso (P.stalkSpecializes h ≫ qx.hom) := by
       rw [hP]
       infer_instance
     exact IsIso.of_isIso_comp_right _ qx.hom
@@ -133,11 +133,11 @@ private theorem stalkSpecializesIsIsoOfIsomorphicConstant
   let a (z : Y) := (TopCat.Presheaf.stalkFunctor C z).map
     (toSheafify (Opens.grothendieckTopology Y) P)
   -- Local instance justification (proof-local temporary data): sheafification preserves the x-stalk.
-  letI hax : IsIso (a x) := by
+  let hax : IsIso (a x) := by
     dsimp only [a, P]
     exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso x C _
   -- Local instance justification (proof-local temporary data): sheafification preserves the y-stalk.
-  letI hay : IsIso (a y) := by
+  let hay : IsIso (a y) := by
     dsimp only [a, P]
     exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso y C _
   have hQ : P.stalkSpecializes h ≫ a x = a y ≫
@@ -145,18 +145,18 @@ private theorem stalkSpecializesIsIsoOfIsomorphicConstant
     TopCat.Presheaf.stalkSpecializes_stalkFunctor_map
       (toSheafify (Opens.grothendieckTopology Y) P) h
   -- Local instance justification (proof-local temporary data): cancel the sheafification comparisons.
-  letI hQsp : IsIso (TopCat.Presheaf.stalkSpecializes Q.1 h) := by
+  let hQsp : IsIso (TopCat.Presheaf.stalkSpecializes Q.1 h) := by
     -- Local instance justification (proof-local temporary data): use the specialization square.
-    haveI : IsIso (a y ≫ TopCat.Presheaf.stalkSpecializes Q.1 h) := by
+    have : IsIso (a y ≫ TopCat.Presheaf.stalkSpecializes Q.1 h) := by
       rw [← hQ]
       exact IsIso.comp_isIso' hPsp hax
     exact IsIso.of_isIso_comp_left (a y) _
   let e := Classical.choice hF
   -- Local instance justification (proof-local temporary data): apply the chosen isomorphism at x.
-  letI hex : IsIso ((TopCat.Presheaf.stalkFunctor C x).map e.hom.hom) := by
+  let hex : IsIso ((TopCat.Presheaf.stalkFunctor C x).map e.hom.hom) := by
     exact ((TopCat.Sheaf.forget C Y ⋙ TopCat.Presheaf.stalkFunctor C x).mapIso e).isIso_hom
   -- Local instance justification (proof-local temporary data): apply the chosen isomorphism at y.
-  letI hey : IsIso ((TopCat.Presheaf.stalkFunctor C y).map e.hom.hom) := by
+  let hey : IsIso ((TopCat.Presheaf.stalkFunctor C y).map e.hom.hom) := by
     exact ((TopCat.Sheaf.forget C Y ⋙ TopCat.Presheaf.stalkFunctor C y).mapIso e).isIso_hom
   have he : F.presheaf.stalkSpecializes h ≫
       (TopCat.Presheaf.stalkFunctor C x).map e.hom.hom =
@@ -164,7 +164,7 @@ private theorem stalkSpecializesIsIsoOfIsomorphicConstant
           TopCat.Presheaf.stalkSpecializes Q.1 h :=
     TopCat.Presheaf.stalkSpecializes_stalkFunctor_map e.hom.hom h
   -- Local instance justification (proof-local temporary data): use the naturality square.
-  haveI : IsIso (F.presheaf.stalkSpecializes h ≫
+  have : IsIso (F.presheaf.stalkSpecializes h ≫
       (TopCat.Presheaf.stalkFunctor C x).map e.hom.hom) := by
     rw [he]
     exact IsIso.comp_isIso' hey hQsp
@@ -185,7 +185,7 @@ private theorem genericGermInjectiveOfIsomorphicConstant
   intro x hx
   let h : Specializes (genericPoint X) x := (genericPoint_spec X).specializes trivial
   -- Local instance justification (proof-local temporary data): compare with constant-sheaf specialization.
-  letI : IsIso (F.presheaf.stalkSpecializes h) :=
+  let : IsIso (F.presheaf.stalkSpecializes h) :=
     stalkSpecializesIsIsoOfIsomorphicConstant F A hF h
   apply (ConcreteCategory.bijective_of_isIso (F.presheaf.stalkSpecializes h)).1
   simpa only [TopCat.Presheaf.Γgerm,

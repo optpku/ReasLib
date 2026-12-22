@@ -23,29 +23,6 @@ private theorem deriv_add_period_real {F : ℝ → ℝ} (hF : ∀ z, F (z + 1) =
     deriv F (x + 1) = deriv F x := by
   have hfun : (fun z => F (z + 1)) = F := funext hF
   rw [← deriv_comp_add_const (f := F) (a := 1) (x := x), hfun]
-
-namespace CurveMap
-
-omit [CompleteSpace E] in
-theorem curvatureSq_add_period (g : ℝ → SmoothRiemannianMetric I Q)
-    (c : CurveMap Q) (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) (x : ℝ) :
-    c.curvatureSq g (x + 1) t = c.curvatureSq g x t := by
-  have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) (x + 1) :=
-    (contMDiffOn_univ.mp (c.space_slice_contMDiffOn (I := I) J hc t ht)).mdifferentiableAt
-      (by simp)
-  have hsp : c.speed g (x + 1) t = c.speed g x t := c.speed_add_period g t x hγ
-  have hper : c.curvatureSq g (x + 1) t * c.speed g (x + 1) t =
-      c.curvatureSq g x t * c.speed g x t :=
-    CurveMap.curvatureSq_speed_periodic g c J hc hi t ht x
-  rw [hsp] at hper
-  have hpos : c.speed g x t ≠ 0 := by
-    rw [CurveMap.speed]
-    exact ne_of_gt (Real.sqrt_pos.mpr ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
-  exact mul_right_cancel₀ hpos hper
-
-end CurveMap
-
 namespace ProductCurve
 
 variable (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q) (lambda : ℝ)

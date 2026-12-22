@@ -24,17 +24,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-private theorem scalar0_ccOperatorFieldComp
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S T : SmoothCcTensor g 0 0) (x : AddCircle (1 : ℝ)) :
-    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
-      TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
-  let f : C^∞⟮𝓘(ℝ, ℝ), AddCircle (1 : ℝ); ℝ⟯ :=
-    ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
-  have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
-  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
-    scalar0_smul_cc, scalar0_scalarCc]
-
 private theorem scalar0_sum {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (s : Finset ι) (u : ι → SmoothCcTensor g 0 0) :
@@ -67,7 +56,7 @@ theorem parameterDerivativeCcTensor_scalarCompOn
   obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective z
   rw [scalar0_parameterDerivativeCcTensor_coe, SmoothCcTensor.scalar0_scalarCompOn,
     scalar0_sum]
-  simp only [Finset.sum_apply, scalar0_ccOperatorFieldComp,
+  simp only [Finset.sum_apply, DifferentialGeometry.Analysis.Spectral.scalar0_ccOperatorFieldComp,
     SmoothCcTensor.scalar0_scalarCompOn, scalar0_parameterDerivativeCcTensor_coe]
   let v : ℝ → ι → ℝ := fun t i => TensorRSField.scalar0 (u i).toSection (t : AddCircle (1 : ℝ))
   have hv (i : ι) : DifferentiableAt ℝ (fun t => v t i) x :=
@@ -344,7 +333,6 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_h2_sub_le_of_isCompact
   simpa only [hn] using
     exists_norm_ccTensorToHs_scalarCompOn_sub_le_of_isCompact g 1 F hF hU hK hKU R
 
-
 theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
@@ -431,7 +419,6 @@ theorem exists_norm_ccTensorToHs_scalarCompOn_add_two_le_of_add_one_bound
       apply mul_le_mul_of_nonneg_left _ hH
       nlinarith [mul_nonneg hV hN]
     _ = (H * (V + Q)) * (1 + N) := by ring
-
 
 theorem exists_norm_ccTensorToHs_scalarCompOn_h2_le_of_h1_bound
     {ι : Type*} [Fintype ι]

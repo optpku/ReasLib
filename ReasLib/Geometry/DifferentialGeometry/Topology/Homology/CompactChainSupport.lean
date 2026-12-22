@@ -17,21 +17,6 @@ universe u
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem exists_isCompact_support_of_mem_integralSingularChainsIn (n : ℕ) {A : Set X}
-    {c : (integralSingularChains X).X n} (hc : c ∈ integralSingularChainsIn n A) :
-    ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ c ∈ integralSingularChainsIn n K := by
-  classical
-  let F := (integralSingularChainRepr n X c).support
-  let K := ⋃ σ ∈ F, range (integralSingularSimplexEquiv n X σ)
-  refine ⟨K, ?_, ?_, ?_⟩
-  · exact F.finite_toSet.isCompact_biUnion fun σ _ =>
-      isCompact_range (integralSingularSimplexEquiv n X σ).continuous
-  · refine iUnion₂_subset fun σ hσ => ?_
-    exact (integralSingularChainsIn_mem_iff n A c).mp hc σ (Finsupp.mem_support_iff.mp hσ)
-  · apply (integralSingularChainsIn_mem_iff n K c).mpr
-    intro σ hσ
-    exact subset_iUnion₂_of_subset σ (Finsupp.mem_support_iff.mpr hσ) Subset.rfl
-
 theorem subsingleton_integralSingularHomology_of_compact_carriers (n : ℕ) {A : Set X}
     (h : ∀ K : Set X, IsCompact K → K ⊆ A →
       ∃ B : Set X, K ⊆ B ∧ B ⊆ A ∧ Subsingleton (integralSingularHomology (n + 1) B)) :

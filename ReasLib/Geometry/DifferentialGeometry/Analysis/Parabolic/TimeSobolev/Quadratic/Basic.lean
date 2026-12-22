@@ -113,7 +113,7 @@ private theorem timeOp_nonneg
   rw [hu]
   exact ht (u t)
 
-private theorem timeOp_positive
+protected theorem Internal.timeOp_positive
     (A : ℝ → X →L[ℝ] X)
     (hA : AEStronglyMeasurable A (timeMeasure T))
     (C : NNReal)
@@ -212,7 +212,7 @@ theorem timeQuad_convex
     (hself : ∀ᵐ t ∂timeMeasure T, IsSelfAdjoint (A t))
     (hpos : ∀ᵐ t ∂timeMeasure T, ∀ x, 0 ≤ inner ℝ (A t x) x) :
     ConvexOn ℝ univ (timeQuad A hA C hC) := by
-  exact quad_convex _ (timeOp_positive A hA C hC hself hpos)
+  exact quad_convex _ (Internal.timeOp_positive A hA C hC hself hpos)
 
 theorem timeQuad_weak_lsc
     (A : ℝ → X →L[ℝ] X)

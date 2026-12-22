@@ -68,7 +68,7 @@ theorem derivedToStage_comp_transition (K : CochainComplex 𝒜 ℤ) (n : ℕ) :
       (DerivedCategory.Q.map_comp (K.πTruncGE (index (n + 1))) (step K n)).symm
     _ = DerivedCategory.Q.map (K.πTruncGE (index n)) := by
       refine congrArg (fun f : K ⟶ stage K n => DerivedCategory.Q.map f) ?_
-      letI : (K.truncGE (index n)).IsStrictlyGE (index (n + 1)) :=
+      let : (K.truncGE (index n)).IsStrictlyGE (index (n + 1)) :=
         (K.truncGE (index n)).isStrictlyGE_of_ge (index (n + 1)) (index n)
           (neg_le_neg (Int.ofNat_le_ofNat_of_le (Nat.le_succ (n + 1))))
       dsimp only [step, truncGEMapOfLE]

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Restrict
@@ -29,60 +30,44 @@ open AlgebraicGeometry CategoryTheory Polynomial
 
 namespace AlgebraicGeometry.LocalizationAwayXT
 
-/-- The polynomial ring `ℂ[t]` underlying the affine base scheme. -/
-abbrev BaseRing : Type :=
-  Polynomial ℂ
-
-/-- The iterated polynomial ring `(ℂ[t])[x]` underlying the total space. -/
-abbrev PolyRing : Type :=
-  Polynomial BaseRing
-
-/-- The base coordinate `t` in `ℂ[t]`. -/
-def t : BaseRing :=
-  Polynomial.X
-
 /-- The fiber coordinate `x` in `(ℂ[t])[x]`. -/
-def x : PolyRing :=
+def x : Polynomial (Polynomial ℂ) :=
   Polynomial.X
 
 /-- The element `x * t` of `(ℂ[t])[x]` that is inverted. -/
-def xt : PolyRing :=
-  Polynomial.C t * x
+def xt : Polynomial (Polynomial ℂ) :=
+  Polynomial.C Polynomial.X * x
 
 /-- The localized coordinate ring `ℂ[x, t, 1 / (x * t)]`. -/
 abbrev CoordRing : Type :=
   Localization.Away xt
 
 /-- Evaluation of `(ℂ[t])[x]` at `x = 1`, with values in `ℂ[t]`. -/
-def evalAtOne : PolyRing →+* BaseRing :=
+def evalAtOne : Polynomial (Polynomial ℂ) →+* (Polynomial ℂ) :=
   Polynomial.evalRingHom 1
 
 /-- The localization map induced by evaluation at `x = 1`. -/
 def localSectionRingHom : CoordRing →+* Localization.Away (evalAtOne xt) :=
   Localization.awayMap evalAtOne xt
 
-/-- The affine base scheme `Spec(ℂ[t])`. -/
-abbrev base : Scheme :=
-  Spec (CommRingCat.of BaseRing)
-
 /-- The affine total space `Spec(ℂ[x, t, 1 / (x * t)])`. -/
 abbrev scheme : Scheme :=
   Spec (CommRingCat.of CoordRing)
 
 /-- The ring homomorphism from the base coordinate ring to the localized ring. -/
-def toBaseRingHom : BaseRing →+* CoordRing :=
-  (algebraMap PolyRing CoordRing).comp (algebraMap BaseRing PolyRing)
+def toBaseRingHom : Polynomial ℂ →+* CoordRing :=
+  (algebraMap (Polynomial (Polynomial ℂ)) CoordRing).comp (algebraMap (Polynomial ℂ) (Polynomial (Polynomial ℂ)))
 
 /-- The affine morphism from the total space to the base scheme. -/
-def toBase : scheme ⟶ base :=
+def toBase : scheme ⟶ Scheme.polynomialLine ℂ :=
   Spec.map (CommRingCat.ofHom toBaseRingHom)
 
 /-- The open immersion of `Spec(ℂ[t][1 / t])` into the base scheme. -/
-abbrev awayUnit : Spec (CommRingCat.of (Localization.Away (evalAtOne xt))) ⟶ base :=
-  Spec.map (CommRingCat.ofHom (algebraMap BaseRing (Localization.Away (evalAtOne xt))))
+abbrev awayUnit : Spec (CommRingCat.of (Localization.Away (evalAtOne xt))) ⟶ Scheme.polynomialLine ℂ :=
+  Spec.map (CommRingCat.ofHom (algebraMap (Polynomial ℂ) (Localization.Away (evalAtOne xt))))
 
 /-- The basic open of the base scheme on which `t` is invertible. -/
-abbrev unitOpen : base.Opens :=
+abbrev unitOpen : (Scheme.polynomialLine ℂ).Opens :=
   awayUnit.opensRange
 
 /-- The explicit morphism from the open `unitOpen` to the total space. -/

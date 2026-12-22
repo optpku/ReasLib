@@ -29,7 +29,6 @@ These are auxiliary constructions for the inverse-image comparison.
 open CategoryTheory CategoryTheory.Limits ComplexShape
 open SheafOfModules.RingedSite
 noncomputable section
-set_option backward.privateInPublic true
 universe w
 namespace RingedSite.ToposHom.NaiveCotangent
 

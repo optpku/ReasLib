@@ -89,7 +89,7 @@ lemma amplitudeAbs_lt_top_and_cut_le : let X d := T ∩ S.termsOver c s d; (∀ 
     lintegral_indicator_const R, lintegral_tsum, ENNReal.tsum_sigma'] at n
   have o {n} := one_le_ofReal.2 (one_le_pow₀ (n := n) ‹_›)
   grw [← hA] at n
-  have e τ (y : _ → _) := prod_mono' fun v ↦ hW v τ (y v)
+  have e τ (y : _ → _) := prod_mono fun v ↦ hW v τ (y v)
   simp [↓prod_mul_distrib, prod_ite] at e
   have h1 := lintegral_mono (μ := volume) fun y ↦
     mul_le_mul_right (n y) (S.classCutoff c y * ∏ v, A v (y v))

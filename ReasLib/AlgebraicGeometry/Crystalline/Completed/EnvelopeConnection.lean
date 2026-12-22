@@ -25,9 +25,6 @@ to study connections over this ring.
 
 noncomputable section
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Scheme.Crystalline
 open KaehlerDifferential.DeRham DividedPowers.PAdic DPPolynomial.DeRham

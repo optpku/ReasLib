@@ -27,18 +27,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space (TangentBundle I M)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [T2Space (TangentBundle I M)] in
-private lemma riemannianEDistOf_comm
-    (g : SmoothRiemannianMetric I M) (x y : M) :
-    riemannianEDistOf (I := I) g x y = riemannianEDistOf (I := I) g y x := by
-  let _ : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  simpa only [riemannianEDistOf] using
-    (Manifold.riemannianEDist_comm (I := I) (x := x) (y := y))
-
 theorem riemannianEDistOf_div_tendsto_speed
     (g : SmoothRiemannianMetric I M) (gamma : Real → M) (tau : Real)
     (hgamma : MDifferentiableAt 𝓘(Real, Real) I gamma tau) :
@@ -144,7 +132,7 @@ theorem riemannianEDistOf_div_tendsto_speed
     calc
       riemannianEDistOf (I := I) g (gamma (tau + h)) p =
           riemannianEDistOf (I := I) g p (gamma (tau + h)) := by
-        exact riemannianEDistOf_comm (I := I) g _ _
+        exact DifferentialGeometry.riemannianEDistOf_comm (I := I) g _ _
       _ = ENNReal.ofReal (nE (c (tau + h))) := by
         rw [hgammaExp]
         change riemannianEDistOf (I := I) g p

@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ShearFlows/EffectiveInterface.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.ExpressionCompiler
 
 namespace OAI
@@ -17,10 +18,7 @@ open Set Filter
 open scoped BigOperators Topology ContDiff
 namespace ShearFlows
 
-abbrev RationalSpaceTime := ℚ × (Fin 3 → ℚ)
-abbrev RationalVector := Fin 3 → ℚ
-
-def rationalVector (a : RationalVector) : Space := fun k => (a k : ℝ)
+def rationalVector (a : RationalVector3) : Space := fun k => (a k : ℝ)
 
 def IsFastName (a : ℕ → RationalSpaceTime) (y : SpaceTime) : Prop :=
   ∀ n, ‖y - rationalPoint (a n)‖ ≤ errorTolerance n
@@ -106,7 +104,7 @@ theorem ready_exists {c : VelocityExpr} (hc : c.Valid) (α : List (Fin 4))
   exact ((Filter.eventually_all).2 hh).exists
 
 def evaluateRational (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (q : RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (q : RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let n := Nat.find (ready_exists hc α q hε)
   fun k => (((c k).diffWord α).enclose q n).center
 
@@ -123,7 +121,7 @@ theorem evaluateRational_spec {c : VelocityExpr} (hc : c.Valid) (α : List (Fin 
   exact hb.trans (by exact_mod_cast hn)
 
 def evaluate (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   c.evaluateRational hc α (a (c.inputPrecision α ε)) (ε/2) (by positivity)
 
 theorem evaluate_spec {c : VelocityExpr} (hc : c.Valid) (α : List (Fin 4))

@@ -182,28 +182,6 @@ section Postcomposition
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
-private theorem integrable_plane_energy_of_lipschitz
-    {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
-    {u : ℂ → Y} {K : ℝ≥0} (hu : LipschitzWith K u)
-    {s : Set ℂ} (hs : volume s ≠ (∞ : ℝ≥0∞)) :
-    IntegrableOn (fun x => (‖fderiv ℝ u x 1‖ ^ 2 +
-      ‖fderiv ℝ u x Complex.I‖ ^ 2) / 2) s := by
-  borelize Y
-  have h1 : IntegrableOn (fun x => ‖fderiv ℝ u x 1‖ ^ 2) s := by
-    apply (hu.integrableOn_norm_fderiv_sq hs).mono'
-      ((measurable_fderiv_apply_const ℝ u 1).norm.pow_const 2).aestronglyMeasurable
-    exact Filter.Eventually.of_forall fun x => by
-      rw [Real.norm_of_nonneg (sq_nonneg _)]
-      exact pow_le_pow_left₀ (norm_nonneg _) (by simpa using (fderiv ℝ u x).le_opNorm 1) 2
-  have hI : IntegrableOn (fun x => ‖fderiv ℝ u x Complex.I‖ ^ 2) s := by
-    apply (hu.integrableOn_norm_fderiv_sq hs).mono'
-      ((measurable_fderiv_apply_const ℝ u Complex.I).norm.pow_const 2).aestronglyMeasurable
-    exact Filter.Eventually.of_forall fun x => by
-      rw [Real.norm_of_nonneg (sq_nonneg _)]
-      exact pow_le_pow_left₀ (norm_nonneg _)
-        (by simpa using (fderiv ℝ u x).le_opNorm Complex.I) 2
-  exact (h1.add hI).div_const 2
-
 theorem Differentiable.integral_plane_dirichlet_energy_comp_le
     {T : F → G} (hT : Differentiable ℝ T) {L : ℝ≥0}
     (hL : ∀ y, ‖fderiv ℝ T y‖ ≤ L) {f : ℂ → F} {D : ℝ≥0}
@@ -215,8 +193,8 @@ theorem Differentiable.integral_plane_dirichlet_energy_comp_le
   have hLip : LipschitzWith L T :=
     lipschitzWith_of_nnnorm_fderiv_le hT hL
   rw [← integral_const_mul]
-  apply integral_mono_ae (integrable_plane_energy_of_lipschitz (hLip.comp hf) hs)
-    ((integrable_plane_energy_of_lipschitz hf hs).const_mul ((L : ℝ) ^ 2))
+  apply integral_mono_ae (integrable_plane_energy (hLip.comp hf) hs)
+    ((integrable_plane_energy hf hs).const_mul ((L : ℝ) ^ 2))
   filter_upwards [ae_restrict_of_ae (s := s) hf.ae_differentiableAt] with x hx
   rw [fderiv_comp x (hT (f x)) hx]
   have hdir (v : ℂ) :

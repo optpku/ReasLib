@@ -158,8 +158,7 @@ lemma integral_abs_coordDifference_le_twoMul_disagreementProb
       Integrable (supportSet.indicator (fun _ : Ω ↦ (2 * R : ℝ))) μ :=
     (integrable_const (2 * R)).indicator hsupportSet
   have hsupport_subset : supportSet ⊆ {ω | X ω ≠ Y ω} := by
-    intro ω hω
-    intro hXY
+    intro ω hω hXY
     exact hω (by simp [hXY])
   have hpointwise :
       ∀ ω, |f (X ω) - f (Y ω)| ≤ supportSet.indicator (fun _ : Ω ↦ (2 * R : ℝ)) ω := by

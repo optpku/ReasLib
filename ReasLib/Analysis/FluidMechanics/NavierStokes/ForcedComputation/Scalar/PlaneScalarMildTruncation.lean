@@ -17,27 +17,25 @@ open scoped Topology Interval BigOperators
 
 /-- Truncate every value of a continuous jet path. -/
 def truncatePath (k n : ℕ) (hkn : k ≤ n) (T : ℝ) :
-    WeaklySingular.Path (Jet n) T →L[ℝ] WeaklySingular.Path (Jet k) T :=
-  (WeaklySingular.pathEquiv (Jet k) T).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
-    (((BoundedSpatialJets.truncateCLM Plane ℝ k n hkn).compLeftContinuous ℝ (Icc (0 : ℝ) T)).comp
-      (WeaklySingular.pathEquiv (Jet n) T).toContinuousLinearEquiv.toContinuousLinearMap)
+    WeaklySingular.Path (PlaneJet n) T →L[ℝ] WeaklySingular.Path (PlaneJet k) T :=
+  WeaklySingular.mapPath T (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn)
 
 @[simp] theorem truncatePath_apply (k n : ℕ) (hkn : k ≤ n) (T : ℝ)
-    (u : WeaklySingular.Path (Jet n) T) (t : Icc (0 : ℝ) T) :
+    (u : WeaklySingular.Path (PlaneJet n) T) (t : Icc (0 : ℝ) T) :
     truncatePath k n hkn T u t = BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (u t) := rfl
 
 theorem extendPath_truncate (k n : ℕ) (hkn : k ≤ n) {T : ℝ} (hT : 0 ≤ T)
-    (u : WeaklySingular.Path (Jet n) T) (s : ℝ) :
-    WeaklySingular.extendPath (Jet k) hT (truncatePath k n hkn T u) s =
-      BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (WeaklySingular.extendPath (Jet n) hT u s) := rfl
+    (u : WeaklySingular.Path (PlaneJet n) T) (s : ℝ) :
+    WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k n hkn T u) s =
+      BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (WeaklySingular.extendPath (PlaneJet n) hT u s) := rfl
 
 /-- Any two jet paths representing the same scalar function agree after truncation. -/
 theorem truncatePath_eq_of_functions (k n : ℕ) (hkn : k ≤ n) (T : ℝ)
-    (u : WeaklySingular.Path (Jet n) T) (v : WeaklySingular.Path (Jet k) T)
+    (u : WeaklySingular.Path (PlaneJet n) T) (v : WeaklySingular.Path (PlaneJet k) T)
     (h : ∀ t x, BoundedSpatialJets.function Plane ℝ n (u t) x =
       BoundedSpatialJets.function Plane ℝ k (v t) x) :
     truncatePath k n hkn T u = v := by
-  apply (WeaklySingular.pathEquiv (Jet k) T).injective
+  apply (WeaklySingular.pathEquiv (PlaneJet k) T).injective
   apply ContinuousMap.ext
   intro t
   apply BoundedSpatialJets.function_injective Plane ℝ k
@@ -49,7 +47,7 @@ theorem truncatePath_eq_of_functions (k n : ℕ) (hkn : k ≤ n) (T : ℝ)
 
 /-- Representing the same coefficient function forces compatibility of its finite jets. -/
 theorem coefficient_truncate_of_functions (k n : ℕ) (hkn : k ≤ n) (T : ℝ)
-    (b : C(Icc (0 : ℝ) T, Jet n)) (c : C(Icc (0 : ℝ) T, Jet k))
+    (b : C(Icc (0 : ℝ) T, PlaneJet n)) (c : C(Icc (0 : ℝ) T, PlaneJet k))
     (h : ∀ t x, BoundedSpatialJets.function Plane ℝ n (b t) x =
       BoundedSpatialJets.function Plane ℝ k (c t) x) (t : Icc (0 : ℝ) T) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b t) = c t := by
@@ -60,7 +58,7 @@ theorem coefficient_truncate_of_functions (k n : ℕ) (hkn : k ≤ n) (T : ℝ)
   rw [BoundedSpatialJets.function_truncate]
   exact h t x
 
-theorem multiplication_truncate (k n : ℕ) (hkn : k ≤ n) (b u : Jet n) :
+theorem multiplication_truncate (k n : ℕ) (hkn : k ≤ n) (b u : PlaneJet n) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (multiplication n b u) =
       multiplication k (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn b)
         (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn u) := by
@@ -72,7 +70,7 @@ theorem multiplication_truncate (k n : ℕ) (hkn : k ≤ n) (b u : Jet n) :
   rfl
 
 theorem rawHeatKernel_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k ≤ n)
-    (r : ℝ) (u : Jet n) :
+    (r : ℝ) (u : PlaneJet n) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (rawHeatKernel hν n r u) =
       rawHeatKernel hν k r (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn u) := by
   by_cases hr : 0 < r
@@ -83,7 +81,7 @@ theorem rawHeatKernel_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k �
       rawHeatKernel_nonpos hν k (not_lt.mp hr), zero_apply, map_zero]
 
 theorem gradientKernel_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k ≤ n)
-    (j : Fin 2) (r : ℝ) (u : Jet n) :
+    (j : Fin 2) (r : ℝ) (u : PlaneJet n) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (gradientKernel hν n j r u) =
       gradientKernel hν k j r (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn u) := by
   by_cases hr : 0 < r
@@ -95,7 +93,7 @@ theorem gradientKernel_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k �
       gradientKernel_nonpos hν k j (not_lt.mp hr), zero_apply, map_zero]
 
 theorem rawKernels_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k ≤ n)
-    (i : Fin 3) (r : ℝ) (u : Jet n) :
+    (i : Fin 3) (r : ℝ) (u : PlaneJet n) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (rawKernels hν n i r u) =
       rawKernels hν k i r (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn u) := by
   exact Fin.cases (rawHeatKernel_truncate hν k n hkn r u)
@@ -103,13 +101,13 @@ theorem rawKernels_truncate {ν : ℝ} (hν : 0 < ν) (k n : ℕ) (hkn : k ≤ n
 
 /-- A continuous source path gives Bochner-integrable heat and gradient integrands. -/
 theorem rawKernel_path_integrable {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k : ℕ)
-    (u : WeaklySingular.Path (Jet k) T)
+    (u : WeaklySingular.Path (PlaneJet k) T)
     (i : Fin 3) (t : Icc (0 : ℝ) T) :
     IntervalIntegrable (fun s => rawKernels hν k i (t.val-s)
-      (WeaklySingular.extendPath (Jet k) hT u s)) volume 0 t.val := by
+      (WeaklySingular.extendPath (PlaneJet k) hT u s)) volume 0 t.val := by
   let v := u
-  let z := WeaklySingular.extendPath (Jet k) hT v
-  have hz : Continuous z := WeaklySingular.continuous_extendPath (Jet k) hT v
+  let z := WeaklySingular.extendPath (PlaneJet k) hT v
+  have hz : Continuous z := WeaklySingular.continuous_extendPath (PlaneJet k) hT v
   have hm : AEStronglyMeasurable (fun s => kernels hν k T i (t.val-s) (z s))
       (volume.restrict (Ioc 0 t.val)) := by
     have hc : ContinuousOn (fun s => kernels hν k T i (t.val-s) (z s)) (Ioo 0 t.val) := by
@@ -119,18 +117,20 @@ theorem rawKernel_path_integrable {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k 
           (f := fun r : ℝ => t.val-r) (continuousAt_const.sub continuousAt_id)
       exact (hk.clm_apply hz.continuousAt).continuousWithinAt
     rw [← restrict_Ioo_eq_restrict_Ioc]
+    let _ : SecondCountableTopologyEither ℝ (PlaneJet k) :=
+      secondCountableTopologyEither_of_left _ _
     exact hc.aestronglyMeasurable measurableSet_Ioo
   have hi : IntervalIntegrable (fun s => kernels hν k T i (t.val-s) (z s)) volume 0 t.val := by
-    apply ReasLib.Volterra.intervalIntegrable_of_inverseSqrt_bound (Jet k) t.property.1 _
+    apply ReasLib.Volterra.intervalIntegrable_of_inverseSqrt_bound (PlaneJet k) t.property.1 _
       (kernelConstants ν T i * ‖v‖) hm
     intro s hs
     have hr : 0 ≤ t.val-s := sub_nonneg.mpr hs.2
     calc
       _ ≤ ‖kernels hν k T i (t.val-s)‖ * ‖z s‖ := (kernels hν k T i (t.val-s)).le_opNorm _
-      _ ≤ (kernelConstants ν T i * ReasLib.Volterra.inverseSqrt (t.val-s)) * ‖v‖ :=
+      _ ≤ (kernelConstants ν T i * Real.invSqrt (t.val-s)) * ‖v‖ :=
         mul_le_mul (kernels_bound hν k T i _ hr)
-          (WeaklySingular.norm_extendPath_le (Jet k) hT v s) (norm_nonneg _)
-          (mul_nonneg (kernelConstants_nonneg ν T i) (ReasLib.Volterra.inverseSqrt_nonneg _))
+          (WeaklySingular.norm_extendPath_le (PlaneJet k) hT v s) (norm_nonneg _)
+          (mul_nonneg (kernelConstants_nonneg ν T i) (Real.invSqrt_nonneg _))
       _ = _ := by ring
   apply hi.congr
   intro s hs
@@ -140,13 +140,13 @@ theorem rawKernel_path_integrable {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k 
 
 /-- The actual coefficient/kernel integrands are integrable at the singular endpoint. -/
 theorem mild_integrand_integrable {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (k : ℕ)
-    (b : C(Icc (0 : ℝ) T, Jet k)) (u : WeaklySingular.Path (Jet k) T)
+    (b : C(Icc (0 : ℝ) T, PlaneJet k)) (u : WeaklySingular.Path (PlaneJet k) T)
     (i : Fin 3) (t : Icc (0 : ℝ) T) :
     IntervalIntegrable (fun s => rawKernels hν k i (t.val-s)
       (multiplication k (b (projIcc 0 T hT s))
-        (WeaklySingular.extendPath (Jet k) hT u s))) volume 0 t.val := by
+        (WeaklySingular.extendPath (PlaneJet k) hT u s))) volume 0 t.val := by
   exact rawKernel_path_integrable hT hν k
-    (WeaklySingular.coefficientOperator (Jet k) (coefficientCurve k b) u) i t
+    (WeaklySingular.coefficientOperator (PlaneJet k) (coefficientCurve k b) u) i t
 
 section IntegralTransport
 
@@ -169,13 +169,13 @@ end IntegralTransport
 
 /-- Truncation commutes with the actual unweighted heat and gradient integrals. -/
 theorem rawKernelIntegral_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
-    (k n : ℕ) (hkn : k ≤ n) (u : WeaklySingular.Path (Jet n) T)
+    (k n : ℕ) (hkn : k ≤ n) (u : WeaklySingular.Path (PlaneJet n) T)
     (i : Fin 3) (t : Icc (0 : ℝ) T) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn
       (∫ s in 0..t.val, rawKernels hν n i (t.val-s)
-        (WeaklySingular.extendPath (Jet n) hT u s)) =
+        (WeaklySingular.extendPath (PlaneJet n) hT u s)) =
       ∫ s in 0..t.val, rawKernels hν k i (t.val-s)
-        (WeaklySingular.extendPath (Jet k) hT (truncatePath k n hkn T u) s) := by
+        (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k n hkn T u) s) := by
   apply map_integral_eq (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn)
     (rawKernel_path_integrable hT hν n u i t)
   intro s
@@ -185,35 +185,35 @@ theorem rawKernelIntegral_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
 
 private theorem truncate_integrand {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (k n : ℕ) (hkn : k ≤ n)
-    (b : Fin 3 → C(Icc (0 : ℝ) T, Jet n))
-    (c : Fin 3 → C(Icc (0 : ℝ) T, Jet k))
+    (b : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet n))
+    (c : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k))
     (hbc : ∀ i t, BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b i t) = c i t)
-    (u : WeaklySingular.Path (Jet n) T) (i : Fin 3) (t : ℝ) (s : ℝ) :
+    (u : WeaklySingular.Path (PlaneJet n) T) (i : Fin 3) (t : ℝ) (s : ℝ) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn
       (rawKernels hν n i (t-s) (multiplication n (b i (projIcc 0 T hT s))
-        (WeaklySingular.extendPath (Jet n) hT u s))) =
+        (WeaklySingular.extendPath (PlaneJet n) hT u s))) =
       rawKernels hν k i (t-s)
         (multiplication k (c i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet k) hT (truncatePath k n hkn T u) s)) := by
+          (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k n hkn T u) s)) := by
   exact (rawKernels_truncate hν k n hkn i (t-s) _).trans
     (congrArg (rawKernels hν k i (t-s))
       ((multiplication_truncate k n hkn _ _).trans
-        (congrArg₂ (fun b u : Jet k => multiplication k b u) (hbc i (projIcc 0 T hT s))
+        (congrArg₂ (fun b u : PlaneJet k => multiplication k b u) (hbc i (projIcc 0 T hT s))
           (extendPath_truncate k n hkn hT u s).symm)))
 
 private theorem truncate_integral_term {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (k n : ℕ) (hkn : k ≤ n)
-    (b : Fin 3 → C(Icc (0 : ℝ) T, Jet n))
-    (c : Fin 3 → C(Icc (0 : ℝ) T, Jet k))
+    (b : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet n))
+    (c : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k))
     (hbc : ∀ i t, BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b i t) = c i t)
-    (u : WeaklySingular.Path (Jet n) T) (i : Fin 3) (t : Icc (0 : ℝ) T) :
+    (u : WeaklySingular.Path (PlaneJet n) T) (i : Fin 3) (t : Icc (0 : ℝ) T) :
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn
       (∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s))) =
+          (WeaklySingular.extendPath (PlaneJet n) hT u s))) =
       ∫ s in 0..t.val, rawKernels hν k i (t.val-s)
         (multiplication k (c i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet k) hT (truncatePath k n hkn T u) s)) :=
+          (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k n hkn T u) s)) :=
   map_integral_eq (BoundedSpatialJets.truncateCLM Plane ℝ k n hkn)
     (mild_integrand_integrable hT hν n (b i) u i t)
     (truncate_integrand hT hν k n hkn b c hbc u i t.val)
@@ -221,49 +221,49 @@ private theorem truncate_integral_term {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν
 /-- A high-order solution truncates to the low-order equation with truncated data. -/
 theorem truncate_mild_equation {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (k n : ℕ) (hkn : k ≤ n)
-    (b : Fin 3 → C(Icc (0 : ℝ) T, Jet n))
-    (c : Fin 3 → C(Icc (0 : ℝ) T, Jet k))
+    (b : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet n))
+    (c : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k))
     (hbc : ∀ i t, BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b i t) = c i t)
-    (a u : WeaklySingular.Path (Jet n) T)
+    (a u : WeaklySingular.Path (PlaneJet n) T)
     (hu : ∀ t : Icc (0 : ℝ) T, u t = a t +
       ∑ i, ∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s))) :
+          (WeaklySingular.extendPath (PlaneJet n) hT u s))) :
     ∀ t : Icc (0 : ℝ) T, truncatePath k n hkn T u t = truncatePath k n hkn T a t +
       ∑ i, ∫ s in 0..t.val, rawKernels hν k i (t.val-s)
         (multiplication k (c i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet k) hT (truncatePath k n hkn T u) s)) := by
+          (WeaklySingular.extendPath (PlaneJet k) hT (truncatePath k n hkn T u) s)) := by
   intro t
-  let P : Jet n →L[ℝ] Jet k := BoundedSpatialJets.truncateCLM Plane ℝ k n hkn
+  let P : PlaneJet n →L[ℝ] PlaneJet k := BoundedSpatialJets.truncateCLM Plane ℝ k n hkn
   change P (u t) = P (a t) + _
   calc
     P (u t) = P (a t + ∑ i, ∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s))) := congrArg P (hu t)
+          (WeaklySingular.extendPath (PlaneJet n) hT u s))) := congrArg P (hu t)
     _ = P (a t) + ∑ i, P (∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s))) :=
+          (WeaklySingular.extendPath (PlaneJet n) hT u s))) :=
       map_add_finite_sum P (a t) (fun i => ∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s)))
-    _ = _ := congrArg (fun v : Jet k => P (a t) + v)
+          (WeaklySingular.extendPath (PlaneJet n) hT u s)))
+    _ = _ := congrArg (fun v : PlaneJet k => P (a t) + v)
       (Finset.sum_congr rfl (fun i _ => truncate_integral_term hT hν k n hkn b c hbc u i t))
 
 /-- Uniqueness identifies solutions at different jet orders, independently of the chosen weight. -/
 theorem mild_solutions_compatible {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (k n : ℕ) (hkn : k ≤ n)
-    (b : Fin 3 → C(Icc (0 : ℝ) T, Jet n))
-    (c : Fin 3 → C(Icc (0 : ℝ) T, Jet k))
+    (b : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet n))
+    (c : Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k))
     (hbc : ∀ i t, BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (b i t) = c i t)
-    (a u : WeaklySingular.Path (Jet n) T) (v : WeaklySingular.Path (Jet k) T)
+    (a u : WeaklySingular.Path (PlaneJet n) T) (v : WeaklySingular.Path (PlaneJet k) T)
     (hu : ∀ t : Icc (0 : ℝ) T, u t = a t +
       ∑ i, ∫ s in 0..t.val, rawKernels hν n i (t.val-s)
         (multiplication n (b i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet n) hT u s)))
+          (WeaklySingular.extendPath (PlaneJet n) hT u s)))
     (hv : ∀ t : Icc (0 : ℝ) T, v t = truncatePath k n hkn T a t +
       ∑ i, ∫ s in 0..t.val, rawKernels hν k i (t.val-s)
         (multiplication k (c i (projIcc 0 T hT s))
-          (WeaklySingular.extendPath (Jet k) hT v s))) :
+          (WeaklySingular.extendPath (PlaneJet k) hT v s))) :
     truncatePath k n hkn T u = v := by
   obtain ⟨w, _, huniq⟩ := exists_unique_mild hT hν k c (truncatePath k n hkn T a)
   exact (huniq _ (truncate_mild_equation hT hν k n hkn b c hbc a u hu)).trans (huniq v hv).symm

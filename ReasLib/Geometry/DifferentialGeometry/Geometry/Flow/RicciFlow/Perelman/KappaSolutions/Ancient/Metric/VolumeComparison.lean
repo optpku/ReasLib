@@ -38,7 +38,7 @@ private local instance terminalFatouC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance terminalFatouT2 : T2Space F.M := F.t2
 private local instance terminalFatouSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance terminalFatouMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance terminalFatouBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_volumeMeasure_le_of_time_le
@@ -66,7 +66,6 @@ theorem ancient_volumeMeasure_le_of_time_le
     volumeMeasure_le (F.S.base.metric s) (F.S.base.metric t) one_pos
       (fun x v => by simpa only [one_mul] using hmetric x v)
 
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 end
@@ -90,11 +89,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalVolumeTopology : TopologicalSpace F.M := F.topology
-local instance terminalVolumeCharted : ChartedSpace H F.M := F.charted
-local instance terminalVolumeSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalVolumeT2 : T2Space F.M := F.t2
-local instance terminalVolumeSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

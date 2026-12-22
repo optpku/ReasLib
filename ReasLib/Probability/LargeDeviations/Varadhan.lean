@@ -62,14 +62,14 @@ variable {E : Type u} [MeasurableSpace E]
 /-- The `ℝ≥0∞`-valued exponential Laplace functional `∫ exp (φ / ε) dμ_ε` of a
 positive-indexed family of probability measures. -/
 @[expose] def varadhanLaplaceFunctional
-    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (ε : PositiveParameter) : ℝ≥0∞ :=
+    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (ε : PosReal) : ℝ≥0∞ :=
   ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂(μ ε : Measure E)
 
 -- Proof sketch: unfold `varadhanLaplaceFunctional`.
 /-- Unfolding `varadhanLaplaceFunctional` gives the exponential integral
 `∫ exp (φ(x) / ε) μ_ε(dx)` as an `ℝ≥0∞`-valued `lintegral`. -/
 theorem varadhanLaplaceFunctional_def
-    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (ε : PositiveParameter) :
+    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (ε : PosReal) :
     varadhanLaplaceFunctional μ φ ε =
       ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂(μ ε : Measure E) := by
   -- The declaration is definitional, so unfolding the owner gives the target integral verbatim.
@@ -77,14 +77,14 @@ theorem varadhanLaplaceFunctional_def
 
 /-- The tail-truncated exponential Laplace functional over the set `{x | M ≤ φ x}`. -/
 @[expose] def varadhanTailLaplaceFunctional
-    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (M : ℝ) (ε : PositiveParameter) : ℝ≥0∞ :=
+    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (M : ℝ) (ε : PosReal) : ℝ≥0∞ :=
   ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict {x | M ≤ φ x})
 
 -- Proof sketch: unfold `varadhanTailLaplaceFunctional`.
 /-- Unfolding `varadhanTailLaplaceFunctional` gives the exponential integral restricted to the tail
 set `{x | M ≤ φ x}`. -/
 theorem varadhanTailLaplaceFunctional_def
-    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (M : ℝ) (ε : PositiveParameter) :
+    (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (M : ℝ) (ε : PosReal) :
     varadhanTailLaplaceFunctional μ φ M ε =
       ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict {x | M ≤ φ x}) :=
   by
@@ -95,7 +95,7 @@ theorem varadhanTailLaplaceFunctional_def
 the full Laplace functional for the shifted amplified potential `x ↦ α * φ x - (α - 1) * M`. -/
 private theorem tailLaplaceFunctional_le_shiftedMoment
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (hφ : Measurable φ)
-    {α : ℝ} (hα : 1 < α) (M : ℝ) (ε : PositiveParameter) :
+    {α : ℝ} (hα : 1 < α) (M : ℝ) (ε : PosReal) :
     varadhanTailLaplaceFunctional μ φ M ε ≤
       varadhanLaplaceFunctional μ (fun x ↦ α * φ x - (α - 1) * M) ε := by
   have hTailSet : MeasurableSet {x | M ≤ φ x} := hφ measurableSet_Ici
@@ -117,7 +117,7 @@ private theorem tailLaplaceFunctional_le_shiftedMoment
 /-- Subtracting a constant from the potential pulls out the exponential
 factor `exp (-c / ε)` from the Laplace functional. -/
 private theorem laplaceFunctional_sub_const_eq
-    (μ : PositiveProbabilityFamily E) (ψ : E → ℝ) (c : ℝ) (ε : PositiveParameter) :
+    (μ : PositiveProbabilityFamily E) (ψ : E → ℝ) (c : ℝ) (ε : PosReal) :
     varadhanLaplaceFunctional μ (fun x ↦ ψ x - c) ε =
       ENNReal.ofReal (Real.exp (-c / (ε : ℝ))) * varadhanLaplaceFunctional μ ψ ε := by
   have hε0 : (ε : ℝ) ≠ 0 := ne_of_gt ε.2
@@ -152,7 +152,7 @@ private theorem laplaceFunctional_sub_const_eq
 coming from the amplified moment exponent. -/
 private theorem tailLaplaceExponent_le_affineMomentExponent
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (hφ : Measurable φ)
-    {α : ℝ} (hα : 1 < α) (M : ℝ) (ε : PositiveParameter) :
+    {α : ℝ} (hα : 1 < α) (M : ℝ) (ε : PosReal) :
     ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M ε) ≤
       ((-((α - 1) * M) : ℝ) : EReal) +
         ((ε : ℝ) : EReal) *
@@ -212,31 +212,31 @@ theorem varadhan_tail_condition_of_moment_condition
     (hmoment :
       ∃ α > 1,
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log
               (varadhanLaplaceFunctional μ (fun x ↦ α * φ x) ε))
           positiveParameterFilter < ⊤) :
     sInf (Set.range fun M : {M : ℝ // 0 < M} ↦
       Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
         positiveParameterFilter) = (⊥ : EReal) := by
   rcases hmoment with ⟨α, hα, hMomentTop⟩
-  let momentExponent : PositiveParameter → EReal := fun ε ↦
+  let momentExponent : PosReal → EReal := fun ε ↦
     ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ (fun x ↦ α * φ x) ε)
   let B : EReal := Filter.limsup momentExponent positiveParameterFilter
   have hα1 : 0 < α - 1 := sub_pos.mpr hα
   have hTailLimsup :
       ∀ M : ℝ,
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M ε))
             positiveParameterFilter ≤
           ((-((α - 1) * M) : ℝ) : EReal) + B := by
     intro M
     let c : EReal := ((-((α - 1) * M) : ℝ) : EReal)
     have hPointwise :
-        ∀ ε : PositiveParameter,
+        ∀ ε : PosReal,
           ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M ε) ≤
             c + momentExponent ε := by
       intro ε
@@ -245,27 +245,27 @@ theorem varadhan_tail_condition_of_moment_condition
           (μ := μ) (φ := φ) hφ hα M ε
     have hPointwiseLimsup :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M ε))
             positiveParameterFilter ≤
           Filter.limsup
-            (fun ε : PositiveParameter ↦ c + momentExponent ε)
+            (fun ε : PosReal ↦ c + momentExponent ε)
             positiveParameterFilter := by
       exact Filter.limsup_le_limsup (Filter.Eventually.of_forall hPointwise)
     have hAddLimsup :
-        Filter.limsup (fun ε : PositiveParameter ↦ c + momentExponent ε) positiveParameterFilter ≤
+        Filter.limsup (fun ε : PosReal ↦ c + momentExponent ε) positiveParameterFilter ≤
           c + B := by
       have hConstLimsupBot :
-          Filter.limsup (fun _ : PositiveParameter ↦ c) positiveParameterFilter ≠ ⊥ := by
+          Filter.limsup (fun _ : PosReal ↦ c) positiveParameterFilter ≠ ⊥ := by
         simpa [Filter.limsup_const, c] using
           (EReal.coe_ne_bot (-((α - 1) * M)))
       have hConstLimsupTop :
-          Filter.limsup (fun _ : PositiveParameter ↦ c) positiveParameterFilter ≠ ⊤ := by
+          Filter.limsup (fun _ : PosReal ↦ c) positiveParameterFilter ≠ ⊤ := by
         simpa [Filter.limsup_const, c] using
           (EReal.coe_ne_top (-((α - 1) * M)))
       simpa only [B, Filter.limsup_const, Pi.add_def] using
         (EReal.limsup_add_le
-          (u := fun _ : PositiveParameter ↦ c)
+          (u := fun _ : PosReal ↦ c)
           (v := momentExponent) (f := positiveParameterFilter)
           (Or.inl hConstLimsupBot) (Or.inl hConstLimsupTop))
     simpa [c] using hPointwiseLimsup.trans hAddLimsup
@@ -290,7 +290,7 @@ theorem varadhan_tail_condition_of_moment_condition
     exact_mod_cast hAffineReal
   have hTailLt :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
           positiveParameterFilter < y := by
     refine lt_of_le_of_lt (hTailLimsup M.1) ?_
@@ -319,7 +319,7 @@ private theorem lowerControlOnSet_le_laplaceExponent
     [BorelSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) {U : Set E} (hU : MeasurableSet U) {c : ℝ}
     (hLower : ∀ y ∈ U, c ≤ φ y) :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε ≤
         ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε) := by
   intro ε
@@ -379,7 +379,7 @@ private theorem lowerControlOnSet_le_laplaceExponent
 /-- Every scaled logarithmic mass is nonpositive for a probability
 family, because every event has mass at most `1`. -/
 private theorem scaledLogMassAlong_nonpos_of_probability
-    (μ : PositiveProbabilityFamily E) {s : Set E} (ε : PositiveParameter) :
+    (μ : PositiveProbabilityFamily E) {s : Set E} (ε : PosReal) :
     scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id s ε ≤ 0 := by
   -- Proof comment: probability masses are bounded by `1`, hence their logarithms are nonpositive,
   -- and the positive prefactor `ε` preserves that sign.
@@ -403,7 +403,7 @@ private theorem upperControlOnSet_laplaceExponent_le
     [BorelSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) {A : Set E} (hA : MeasurableSet A) {c : ℝ}
     (hUpper : ∀ y ∈ A, φ y ≤ c) :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       ((ε : ℝ) : EReal) *
           ENNReal.log
             (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict A)) ≤
@@ -475,7 +475,7 @@ private theorem laplaceLiminfLowerBound_of_openLowerControl
     (hU : IsOpen U) (hxU : x ∈ U) {c : ℝ} (hLower : ∀ y ∈ U, c ≤ φ y) :
     (c : EReal) - (I x : EReal) ≤
       Filter.liminf
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
         positiveParameterFilter := by
   have hOpenLower :
@@ -493,7 +493,7 @@ private theorem laplaceLiminfLowerBound_of_openLowerControl
       -(I x : EReal) ≤ -sInf ((fun y ↦ (I y : EReal)) '' U) := by
     exact EReal.neg_le_neg_iff.2 hsInf_le
   have hLowerPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε ≤
           ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε) :=
     lowerControlOnSet_le_laplaceExponent (μ := μ) (φ := φ) hU.measurableSet hLower
@@ -502,21 +502,21 @@ private theorem laplaceLiminfLowerBound_of_openLowerControl
           Filter.liminf (scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U)
             positiveParameterFilter ≤
         Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε)
           positiveParameterFilter := by
     simpa only [Filter.liminf_const, Pi.add_def] using
       (EReal.le_liminf_add
-        (u := fun _ : PositiveParameter ↦ (c : EReal))
+        (u := fun _ : PosReal ↦ (c : EReal))
         (v := scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U)
         (f := positiveParameterFilter))
   have hLiminfMono :
       Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε)
           positiveParameterFilter ≤
         Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
           positiveParameterFilter := by
     exact liminf_le_liminf <| Eventually.of_forall hLowerPointwise
@@ -532,11 +532,11 @@ private theorem laplaceLiminfLowerBound_of_openLowerControl
             positiveParameterFilter := by
       gcongr
     _ ≤ Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε)
           positiveParameterFilter := hLiminfAdd
     _ ≤ Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
           positiveParameterFilter := hLiminfMono
 
@@ -546,7 +546,7 @@ private theorem varadhanLaplaceFunctional_splitAt
     [TopologicalSpace E]
     [BorelSpace E]
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (hφ : Continuous φ) (M : ℝ)
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     varadhanLaplaceFunctional μ φ ε =
       ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict {x | φ x < M}) +
         varadhanTailLaplaceFunctional μ φ M ε := by
@@ -574,7 +574,7 @@ law of `φ` is exactly the scaled logarithmic mass of its preimage under the ori
 private theorem scaledLogMassAlong_pushforward_eq
     (μ : PositiveProbabilityFamily E) {φ : E → ℝ} (hφ : Measurable φ) {C : Set ℝ}
     (hC : MeasurableSet C) :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       scaledLogMassAlong
           (fun ε ↦ Measure.map φ (μ ε : Measure E))
           id C ε =
@@ -588,7 +588,7 @@ private theorem scaledLogMassAlong_pushforward_eq
 `φ` moves the exponential weight from `E` to `ℝ`. -/
 private theorem pushforwardLaplaceFunctional_eq
     (μ : PositiveProbabilityFamily E) {φ : E → ℝ} (hφ : Measurable φ)
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     varadhanLaplaceFunctional μ φ ε =
       ∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
         (Measure.map φ (μ ε : Measure E)) := by
@@ -604,7 +604,7 @@ private theorem pushforwardLaplaceFunctional_eq
 integral over `Set.Ici M` for the pushforward law of `φ`. -/
 private theorem pushforwardTailLaplaceFunctional_eq
     (μ : PositiveProbabilityFamily E) {φ : E → ℝ} (hφ : Measurable φ) (M : ℝ)
-    (ε : PositiveParameter) :
+    (ε : PosReal) :
     varadhanTailLaplaceFunctional μ φ M ε =
       ∫⁻ t,
         (Set.Ici M).indicator (fun t : ℝ ↦ ENNReal.ofReal (Real.exp (t / (ε : ℝ)))) t
@@ -707,7 +707,7 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
     (hLDP : HasLargeDeviationsPrinciple μ I)
     {a b η : ℝ} (hwidth : b - a ≤ η) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -716,10 +716,10 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
       sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))) + η := by
   let ν : PositiveProbabilityFamily ℝ :=
     fun ε ↦ ProbabilityMeasure.mapAEMeasurable (μ ε) hφ.measurable.aemeasurable
-  let g : PositiveParameter → EReal :=
+  let g : PosReal → EReal :=
     scaledLogMassAlong (fun ε ↦ (ν ε : Measure ℝ)) id (Set.Icc a b)
   have hPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -733,21 +733,21 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
         (c := b) (fun t ht ↦ ht.2) ε)
   have hPointwiseLimsup :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log
                 (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
                   ((Measure.map φ (μ ε : Measure E)).restrict (Set.Icc a b))))
           positiveParameterFilter ≤
-        Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter := by
+        Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter := by
     exact Filter.limsup_le_limsup (Eventually.of_forall hPointwise)
   have hAddLimsup :
-      Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter ≤
+      Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter ≤
         (b : EReal) + Filter.limsup g positiveParameterFilter := by
     -- Proof comment: separate the fixed endpoint contribution `b` from the scaled logarithmic mass.
     simpa only [Filter.limsup_const, Pi.add_def] using
       (EReal.limsup_add_le
-        (u := fun _ : PositiveParameter ↦ (b : EReal))
+        (u := fun _ : PosReal ↦ (b : EReal))
         (v := g) (f := positiveParameterFilter)
         (Or.inl (by simp)) (Or.inl (by simp)))
   have hClosed :
@@ -759,13 +759,13 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
         (μ := μ) (I := I) (φ := φ) hφ hLDP (C := Set.Icc a b) isClosed_Icc)
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
                 ((Measure.map φ (μ ε : Measure E)).restrict (Set.Icc a b))))
         positiveParameterFilter
-      ≤ Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter :=
+      ≤ Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter :=
         hPointwiseLimsup
     _ ≤ (b : EReal) + Filter.limsup g positiveParameterFilter := hAddLimsup
     _ ≤ (b : EReal) + (-sInf ((fun x ↦ (I x : EReal)) '' (φ ⁻¹' Set.Icc a b))) := by
@@ -779,61 +779,61 @@ private theorem pushforwardIntervalLaplaceLimsup_le_sourceSup_add
 finite-sum limsup of scaled logarithmic terms is controlled by the finite supremum of the
 individual limsups. -/
 private theorem scaledLogFinsetSumLimsup_le_iSup {ι : Type*}
-    (s : Finset ι) (u : ι → PositiveParameter → ℝ≥0∞) :
+    (s : Finset ι) (u : ι → PosReal → ℝ≥0∞) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε))
         positiveParameterFilter ≤
       ⨆ i ∈ s,
         Filter.limsup
-          (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
+          (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
           positiveParameterFilter := by
   let uReal : ι → ℝ → ℝ≥0∞ :=
     fun i ε ↦ if hε : 0 < ε then u i ⟨ε, hε⟩ else 0
   have hMain :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε))
           positiveParameterFilter =
         ENNReal.smallNoiseExpGrowthSup (fun ε : ℝ ↦ s.sum fun i ↦ uReal i ε) := by
     -- Proof comment: rewrite the positive-parameter family as a composition with the coercion and
     -- then transport once to `𝓝[>] (0 : ℝ)`.
     rw [show
-        (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε)) =
+        (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε)) =
           (fun ε : ℝ ↦ ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ uReal i ε)) ∘
-            ((↑) : PositiveParameter → ℝ) by
+            ((↑) : PosReal → ℝ) by
           funext ε
-          simpa [uReal, show (0 : ℝ) < (ε : ℝ) from ε.2]]
+          simp [uReal, show (0 : ℝ) < (ε : ℝ) from ε.2]]
     rw [Filter.limsup_comp, positiveParameterFilter_map_coe, ENNReal.smallNoiseExpGrowthSup_def]
   have hSingle :
       ∀ i,
         Filter.limsup
-            (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
+            (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
             positiveParameterFilter =
           ENNReal.smallNoiseExpGrowthSup (uReal i) := by
     intro i
     -- Proof comment: each summand is transported through the same coercion bridge.
     rw [show
-        (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε)) =
+        (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε)) =
           (fun ε : ℝ ↦ ((ε : ℝ) : EReal) * ENNReal.log (uReal i ε)) ∘
-            ((↑) : PositiveParameter → ℝ) by
+            ((↑) : PosReal → ℝ) by
           funext ε
-          simpa [uReal, show (0 : ℝ) < (ε : ℝ) from ε.2]]
+          simp [uReal, show (0 : ℝ) < (ε : ℝ) from ε.2]]
     rw [Filter.limsup_comp, positiveParameterFilter_map_coe, ENNReal.smallNoiseExpGrowthSup_def]
   have hEq :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε))
           positiveParameterFilter =
         ⨆ i ∈ s,
           Filter.limsup
-            (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
+            (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
             positiveParameterFilter := by
   -- Proof comment: the real-parameter owner `ENNReal.smallNoiseExpGrowthSup_sum` supplies the
   -- finite aggregation identity once the filter transport is in place.
     calc
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun i ↦ u i ε))
           positiveParameterFilter
         = ENNReal.smallNoiseExpGrowthSup (fun ε : ℝ ↦ s.sum fun i ↦ uReal i ε) := hMain
@@ -844,7 +844,7 @@ private theorem scaledLogFinsetSumLimsup_le_iSup {ι : Type*}
         simpa using ENNReal.smallNoiseExpGrowthSup_sum uReal s
       _ = ⨆ i ∈ s,
             Filter.limsup
-              (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
+              (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (u i ε))
               positiveParameterFilter := by
         simp [hSingle]
   exact hEq.le
@@ -879,7 +879,7 @@ private theorem existsIccCoverWithWidth
   · intro c hc
     have hWidth : (c + η / 2) - (c - η / 2) = η := by
       ring
-    simpa [hWidth]
+    simp [hWidth]
 
 /-- A finite closed-interval cover of `Set.Icc a b` dominates the
 restricted pushforward Laplace integral by the sum of the piecewise integrals. -/
@@ -925,7 +925,7 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
     (hLDP : HasLargeDeviationsPrinciple μ I)
     {a b η : ℝ} (hab : a ≤ b) (hη : 0 < η) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -934,13 +934,13 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
       sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))) + η := by
   classical
   obtain ⟨s, hcover, hwidth⟩ := existsIccCoverWithWidth a b η hab hη
-  let piece : ℝ → PositiveParameter → ℝ≥0∞ := fun c ε ↦
+  let piece : ℝ → PosReal → ℝ≥0∞ := fun c ε ↦
     ∫⁻ t,
       (Set.Icc (c - η / 2) (c + η / 2)).indicator
         (fun t : ℝ ↦ ENNReal.ofReal (Real.exp (t / (ε : ℝ)))) t
       ∂(Measure.map φ (μ ε : Measure E))
   have hIntegralBound :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
             ((Measure.map φ (μ ε : Measure E)).restrict (Set.Icc a b)) ≤
           s.sum fun c ↦ piece c ε := by
@@ -961,7 +961,7 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
                 (f := fun t : ℝ ↦ ENNReal.ofReal (Real.exp (t / (ε : ℝ))))
                 (by fun_prop) a b η s hcover)
   have hPointwiseLog :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -974,7 +974,7 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
   have hPiece :
       ∀ c ∈ s,
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
             positiveParameterFilter ≤
           sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))) + η := by
@@ -987,7 +987,7 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
         (a := c - η / 2) (b := c + η / 2) (η := η) (hwidth c hc))
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -995,14 +995,14 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
         positiveParameterFilter
       ≤
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun c ↦ piece c ε))
           positiveParameterFilter := by
             exact Filter.limsup_le_limsup (Eventually.of_forall hPointwiseLog)
     _ ≤
         ⨆ c ∈ s,
           Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
             positiveParameterFilter :=
       scaledLogFinsetSumLimsup_le_iSup (s := s) (u := piece)
@@ -1018,7 +1018,7 @@ private theorem pushforwardCompactIntervalLimsup_le_sourceSup_add
 private theorem leftTailPushforwardLimsup_le
     (μ : PositiveProbabilityFamily E) {φ : E → ℝ} (hφ : Measurable φ) (R : ℝ) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -1028,7 +1028,7 @@ private theorem leftTailPushforwardLimsup_le
   let ν : PositiveProbabilityFamily ℝ :=
     fun ε ↦ ProbabilityMeasure.mapAEMeasurable (μ ε) hφ.aemeasurable
   have hPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -1041,7 +1041,7 @@ private theorem leftTailPushforwardLimsup_le
         (μ := ν) (φ := fun t : ℝ ↦ t) measurableSet_Iic
         (c := -R) (fun t ht ↦ ht) ε)
   have hPointwise_le :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -1062,13 +1062,13 @@ private theorem leftTailPushforwardLimsup_le
   -- Proof comment: a pointwise bound by the constant `-R` immediately transfers to the limsup.
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
                 ((Measure.map φ (μ ε : Measure E)).restrict (Set.Iic (-R)))))
         positiveParameterFilter
-      ≤ Filter.limsup (fun _ : PositiveParameter ↦ (-R : EReal)) positiveParameterFilter := by
+      ≤ Filter.limsup (fun _ : PosReal ↦ (-R : EReal)) positiveParameterFilter := by
           exact Filter.limsup_le_limsup (Eventually.of_forall hPointwise_le)
     _ = (-R : EReal) := by simp
 
@@ -1081,7 +1081,7 @@ private theorem sourceSup_le_liminf_laplaceExponent
     (hLDP : HasLargeDeviationsPrinciple μ I) (hφ : Continuous φ) :
     sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))) ≤
       Filter.liminf
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
         positiveParameterFilter := by
   refine sSup_le ?_
@@ -1110,7 +1110,7 @@ private theorem sourceSup_le_liminf_laplaceExponent
   have hLocal :
       (((φ x - δ : ℝ) : EReal) - (I x : EReal)) ≤
         Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
           positiveParameterFilter := by
     -- Proof comment: once the neighborhood keeps `φ` above `φ x - δ`, the LDP lower bound gives
@@ -1130,7 +1130,7 @@ private theorem sourceSup_le_liminf_laplaceExponent
       rw [hδeq, hIxEReal]
       simp
     _ ≤ Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
           positiveParameterFilter := hLocal
 
@@ -1150,16 +1150,16 @@ theorem varadhan_lemma
     (h_tail :
       sInf (Set.range fun M : {M : ℝ // 0 < M} ↦
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
           positiveParameterFilter) = ⊥) :
     Tendsto
-      (fun ε : PositiveParameter ↦
+      (fun ε : PosReal ↦
         ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
       positiveParameterFilter
       (𝓝 (sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal))))) := by
   let S : EReal := sSup (Set.range fun x : E ↦ ((φ x : EReal) - (I x : EReal)))
-  let laplaceExponent : PositiveParameter → EReal := fun ε ↦
+  let laplaceExponent : PosReal → EReal := fun ε ↦
     ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε)
   have hLowerSup : S ≤ Filter.liminf laplaceExponent positiveParameterFilter := by
     -- Proof comment: the global lower bound is already reduced to the pointwise open-neighborhood
@@ -1168,7 +1168,7 @@ theorem varadhan_lemma
       (sourceSup_le_liminf_laplaceExponent
         (μ := μ) (I := I) (φ := φ) hLDP hφ)
   have hCutoffSplit :
-      ∀ M : ℝ, ∀ ε : PositiveParameter,
+      ∀ M : ℝ, ∀ ε : PosReal,
         varadhanLaplaceFunctional μ φ ε =
           ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict {x | φ x < M}) +
             varadhanTailLaplaceFunctional μ φ M ε := by
@@ -1186,10 +1186,10 @@ theorem varadhan_lemma
     obtain ⟨η, hη, hSη_lt⟩ : ∃ η : ℝ, 0 < η ∧ S + η < y := by
       by_cases hSbot : S = ⊥
       · refine ⟨1, zero_lt_one, ?_⟩
-        simpa [hSbot] using (EReal.bot_lt_coe y)
+        simp [hSbot]
       · have hStop : S ≠ ⊤ := by
           intro hStop
-          simpa [hStop] using hSy
+          simp [hStop] at hSy
         let η : ℝ := (y - S.toReal) / 2
         have hStoReal_lt : S.toReal < y := by
           have hSy' : ((S.toReal : ℝ) : EReal) < y := by
@@ -1206,7 +1206,7 @@ theorem varadhan_lemma
     obtain ⟨M, hTailM⟩ :
         ∃ M : {M : ℝ // 0 < M},
           Filter.limsup
-              (fun ε : PositiveParameter ↦
+              (fun ε : PosReal ↦
                 ((ε : ℝ) : EReal) *
                   ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
               positiveParameterFilter < y := by
@@ -1217,14 +1217,14 @@ theorem varadhan_lemma
             sInf
               (Set.range fun M : {M : ℝ // 0 < M} ↦
                 Filter.limsup
-                  (fun ε : PositiveParameter ↦
+                  (fun ε : PosReal ↦
                     ((ε : ℝ) : EReal) *
                       ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
                   positiveParameterFilter) := by
         refine le_sInf ?_
         rintro z ⟨M, rfl⟩
         exact hM M
-      simpa [h_tail] using hyInf
+      simp [h_tail] at hyInf
     let R : ℝ := max 1 (-y + 1)
     have hRpos : 0 < R := by
       exact lt_of_lt_of_le zero_lt_one (by
@@ -1239,7 +1239,7 @@ theorem varadhan_lemma
       exact_mod_cast hLeftLevelReal
     have hMidOrder : -R ≤ M.1 := by
       linarith [hRpos, M.2]
-    let part : Fin 3 → PositiveParameter → ℝ≥0∞ := fun i ε =>
+    let part : Fin 3 → PosReal → ℝ≥0∞ := fun i ε =>
       match i with
       | 0 =>
           ∫⁻ t, ENNReal.ofReal (Real.exp (t / (ε : ℝ))) ∂
@@ -1253,7 +1253,7 @@ theorem varadhan_lemma
               (fun t : ℝ ↦ ENNReal.ofReal (Real.exp (t / (ε : ℝ)))) t
             ∂(Measure.map φ (μ ε : Measure E))
     have hIntegralBound :
-        ∀ ε : PositiveParameter,
+        ∀ ε : PosReal,
           varadhanLaplaceFunctional μ φ ε ≤ Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
       intro ε
       let ν : Measure ℝ := Measure.map φ (μ ε : Measure E)
@@ -1292,9 +1292,7 @@ theorem varadhan_lemma
                 have hstep : tailInd t ≤ middleInd t + tailInd t := by
                   exact le_add_of_nonneg_left bot_le
                 have hstep' : middleInd t + tailInd t ≤ leftInd t + middleInd t + tailInd t := by
-                  simpa [add_assoc] using
-                    (le_add_of_nonneg_left (show 0 ≤ leftInd t by exact bot_le) :
-                      middleInd t + tailInd t ≤ leftInd t + (middleInd t + tailInd t))
+                  simp [add_assoc]
                 exact le_trans hstep hstep'
       calc
         varadhanLaplaceFunctional μ φ ε = ∫⁻ t, f t ∂ν := by
@@ -1316,7 +1314,7 @@ theorem varadhan_lemma
         _ = Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
           simp [part, Fin.sum_univ_three]
     have hPointwiseLog :
-        ∀ ε : PositiveParameter,
+        ∀ ε : PosReal,
           laplaceExponent ε ≤
             ((ε : ℝ) : EReal) *
               ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε) := by
@@ -1327,7 +1325,7 @@ theorem varadhan_lemma
         (mul_le_mul_of_nonneg_left (ENNReal.log_le_log (hIntegralBound ε)) hε)
     have hPart0 :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (part 0 ε))
             positiveParameterFilter ≤
           (-R : EReal) := by
@@ -1335,7 +1333,7 @@ theorem varadhan_lemma
         (leftTailPushforwardLimsup_le (μ := μ) (φ := φ) hφ.measurable R)
     have hPart1 :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (part 1 ε))
             positiveParameterFilter ≤
           S + η := by
@@ -1345,13 +1343,13 @@ theorem varadhan_lemma
           (a := -R) (b := M.1) (η := η) hMidOrder hη)
     have hPart2 :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
             positiveParameterFilter < y := by
       have hTailEq :
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε)) =
-            fun ε : PositiveParameter ↦
+            fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε) := by
         funext ε
         simp [part, pushforwardTailLaplaceFunctional_eq
@@ -1360,21 +1358,21 @@ theorem varadhan_lemma
       exact hTailM
     have hSumBound :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) *
                 ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
             positiveParameterFilter ≤
           y := by
       calc
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) *
                 ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
             positiveParameterFilter
           ≤
             ⨆ i ∈ (Finset.univ : Finset (Fin 3)),
               Filter.limsup
-                (fun ε : PositiveParameter ↦
+                (fun ε : PosReal ↦
                   ((ε : ℝ) : EReal) * ENNReal.log (part i ε))
                 positiveParameterFilter :=
           scaledLogFinsetSumLimsup_le_iSup (s := Finset.univ) (u := part)
@@ -1391,7 +1389,7 @@ theorem varadhan_lemma
       Filter.limsup laplaceExponent positiveParameterFilter
         ≤
           Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) *
                 ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
             positiveParameterFilter := by
@@ -1423,10 +1421,10 @@ corresponding lower bound for the restricted Laplace exponent over `U`. -/
 private theorem lowerControlOnSet_le_restrictedLaplaceExponent
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
     {U : Set E} {c : ℝ}
     (hLower : ∀ y ∈ U, c ≤ φ y) :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       (c : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id U ε ≤
         ((ε : ℝ) : EReal) *
           ENNReal.log
@@ -1492,7 +1490,7 @@ restricted Laplace exponent over `A` by `c` plus the scaled logarithmic mass of 
 private theorem restrictedLaplaceExponent_le_upperControlOnSet
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) {A : Set E} {c : ℝ}
     (hUpper : ∀ y ∈ A, φ y ≤ c) :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       ((ε : ℝ) : EReal) *
           ENNReal.log
             (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict A)) ≤
@@ -1556,11 +1554,11 @@ theorem sSup_sub_rate_le_liminf_restrictedLaplace
     (μ : PositiveProbabilityFamily E) (I : E → ENNReal) (φ : E → ℝ)
     (hLDP : HasLargeDeviationsPrinciple μ I) (hφ : Continuous φ)
     (h_integrable :
-      ∀ ε : PositiveParameter, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
+      ∀ ε : PosReal, Integrable (fun x ↦ Real.exp (φ x / (ε : ℝ))) (μ ε : Measure E))
     {U : Set E} (hU : IsOpen U) :
     sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' U)) ≤
       Filter.liminf
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict U)))
@@ -1587,7 +1585,7 @@ theorem sSup_sub_rate_le_liminf_restrictedLaplace
   obtain ⟨V, hV, hxV, hVU, hLower⟩ :=
     exists_openLowerControlNeighborhoodWithin (hφ := hφ) (U := U) hU hxU (δ := δ) hδ
   have hLocalPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((φ x - δ : ℝ) : EReal) + scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V ε ≤
           ((ε : ℝ) : EReal) *
             ENNReal.log
@@ -1638,23 +1636,23 @@ theorem sSup_sub_rate_le_liminf_restrictedLaplace
           Filter.liminf (scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V)
             positiveParameterFilter ≤
         Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((φ x - δ : ℝ) : EReal) +
               scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V ε)
           positiveParameterFilter := by
     simpa only [Filter.liminf_const, Pi.add_def] using
       (EReal.le_liminf_add
-        (u := fun _ : PositiveParameter ↦ ((φ x - δ : ℝ) : EReal))
+        (u := fun _ : PosReal ↦ ((φ x - δ : ℝ) : EReal))
         (v := scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V)
         (f := positiveParameterFilter))
   have hLiminfMono :
       Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((φ x - δ : ℝ) : EReal) +
               scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V ε)
           positiveParameterFilter ≤
         Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log
                 (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict U)))
@@ -1681,12 +1679,12 @@ theorem sSup_sub_rate_le_liminf_restrictedLaplace
             positiveParameterFilter := by
       gcongr
     _ ≤ Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((φ x - δ : ℝ) : EReal) +
               scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id V ε)
           positiveParameterFilter := hLiminfAdd
     _ ≤ Filter.liminf
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log
                 (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict U)))
@@ -1785,17 +1783,17 @@ private theorem restrictedIccSliceLimsup_le_sourceSupOnClosed_add
     (hLDP : HasLargeDeviationsPrinciple μ I) (hφ : Continuous φ)
     {C : Set E} (hC : IsClosed C) {a b η : ℝ} (hwidth : b - a ≤ η) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
                 ((μ ε : Measure E).restrict (C ∩ φ ⁻¹' Set.Icc a b))))
         positiveParameterFilter ≤
       sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C)) + η := by
-  let g : PositiveParameter → EReal :=
+  let g : PosReal → EReal :=
     scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id (C ∩ φ ⁻¹' Set.Icc a b)
   have hPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -1813,21 +1811,21 @@ private theorem restrictedIccSliceLimsup_le_sourceSupOnClosed_add
           exact hxIcc.2) ε)
   have hPointwiseLimsup :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log
                 (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
                   ((μ ε : Measure E).restrict (C ∩ φ ⁻¹' Set.Icc a b))))
           positiveParameterFilter ≤
-        Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter := by
+        Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter := by
     exact Filter.limsup_le_limsup (Eventually.of_forall hPointwise)
   have hAddLimsup :
-      Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter ≤
+      Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter ≤
         (b : EReal) + Filter.limsup g positiveParameterFilter := by
     -- Proof comment: separate the fixed right-endpoint contribution from the logarithmic mass.
     simpa only [Filter.limsup_const, Pi.add_def] using
       (EReal.limsup_add_le
-        (u := fun _ : PositiveParameter ↦ (b : EReal))
+        (u := fun _ : PosReal ↦ (b : EReal))
         (v := g) (f := positiveParameterFilter)
         (Or.inl (by simp)) (Or.inl (by simp)))
   have hSliceClosed : IsClosed (C ∩ φ ⁻¹' Set.Icc a b) := by
@@ -1839,13 +1837,13 @@ private theorem restrictedIccSliceLimsup_le_sourceSupOnClosed_add
     simpa [g] using hLDP.closed_upper_bound (C := C ∩ φ ⁻¹' Set.Icc a b) hSliceClosed
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
                 ((μ ε : Measure E).restrict (C ∩ φ ⁻¹' Set.Icc a b))))
         positiveParameterFilter
-      ≤ Filter.limsup (fun ε : PositiveParameter ↦ (b : EReal) + g ε) positiveParameterFilter :=
+      ≤ Filter.limsup (fun ε : PosReal ↦ (b : EReal) + g ε) positiveParameterFilter :=
         hPointwiseLimsup
     _ ≤ (b : EReal) + Filter.limsup g positiveParameterFilter := hAddLimsup
     _ ≤ (b : EReal) + (-sInf ((fun x ↦ (I x : EReal)) '' (C ∩ φ ⁻¹' Set.Icc a b))) := by
@@ -1865,7 +1863,7 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
     (hLDP : HasLargeDeviationsPrinciple μ I) (hφ : Continuous φ)
     {C : Set E} (hC : IsClosed C) {a b η : ℝ} (hab : a ≤ b) (hη : 0 < η) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -1875,7 +1873,7 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
   classical
   obtain ⟨s, hcover, hwidth⟩ := existsIccCoverWithWidth a b η hab hη
   let pieceSet : ℝ → Set E := fun c ↦ C ∩ φ ⁻¹' Set.Icc (c - η / 2) (c + η / 2)
-  let piece : ℝ → PositiveParameter → ℝ≥0∞ := fun c ε ↦
+  let piece : ℝ → PosReal → ℝ≥0∞ := fun c ε ↦
     ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict (pieceSet c))
   have hCoverOnC :
       C ∩ φ ⁻¹' Set.Icc a b ⊆ ⋃ c ∈ (s : Set ℝ), pieceSet c := by
@@ -1886,7 +1884,7 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
     rcases Set.mem_iUnion.1 hc with ⟨hcS, hcx⟩
     exact Set.mem_iUnion.2 ⟨c, Set.mem_iUnion.2 ⟨hcS, ⟨hx.1, hcx⟩⟩⟩
   have hIntegralBound :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
             ((μ ε : Measure E).restrict (C ∩ φ ⁻¹' Set.Icc a b)) ≤
           s.sum fun c ↦ piece c ε := by
@@ -1910,13 +1908,9 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
         ≤ ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
             (s.sum fun c ↦ (μ ε : Measure E).restrict (pieceSet c)) := hIntegral
       _ = s.sum fun c ↦ piece c ε := by
-        simpa [piece] using
-          (MeasureTheory.lintegral_finsetSum_measure
-            (s := s)
-            (f := fun x : E ↦ ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))))
-            (μ := fun c ↦ (μ ε : Measure E).restrict (pieceSet c)))
+        simp [piece]
   have hPointwiseLog :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -1929,7 +1923,7 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
   have hPiece :
       ∀ c ∈ s,
         Filter.limsup
-            (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
+            (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
             positiveParameterFilter ≤
           sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C)) + η := by
     intro c hc
@@ -1940,18 +1934,18 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
         (a := c - η / 2) (b := c + η / 2) (η := η) (hwidth c hc))
   have hSumBound :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun c ↦ piece c ε))
           positiveParameterFilter ≤
         sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C)) + η := by
     calc
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun c ↦ piece c ε))
           positiveParameterFilter
         ≤ ⨆ c ∈ s,
             Filter.limsup
-              (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
+              (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (piece c ε))
               positiveParameterFilter :=
           scaledLogFinsetSumLimsup_le_iSup (s := s) (u := piece)
       _ ≤ sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C)) + η := by
@@ -1962,14 +1956,14 @@ private theorem restrictedCompactIntervalLimsup_le_sourceSupOnClosed_add
         exact hPiece c hc
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
                 ((μ ε : Measure E).restrict (C ∩ φ ⁻¹' Set.Icc a b))))
         positiveParameterFilter
       ≤ Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (s.sum fun c ↦ piece c ε))
           positiveParameterFilter := by
             exact Filter.limsup_le_limsup (Eventually.of_forall hPointwiseLog)
@@ -1980,7 +1974,7 @@ remaining logarithmic mass is nonpositive under a probability measure. -/
 private theorem restrictedLeftTailLimsup_le
     (μ : PositiveProbabilityFamily E) (φ : E → ℝ) (C : Set E) (R : ℝ) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -1988,10 +1982,10 @@ private theorem restrictedLeftTailLimsup_le
         positiveParameterFilter ≤
       (-R : EReal) := by
   let A : Set E := C ∩ {x | φ x ≤ -R}
-  let g : PositiveParameter → EReal :=
+  let g : PosReal → EReal :=
     scaledLogMassAlong (fun ε ↦ (μ ε : Measure E)) id A
   have hPointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict A)) ≤
@@ -2002,7 +1996,7 @@ private theorem restrictedLeftTailLimsup_le
       (restrictedLaplaceExponent_le_upperControlOnSet
         (μ := μ) (φ := φ) (A := A) (c := -R) (fun x hx ↦ hx.2) ε)
   have hPointwise_le :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -2023,13 +2017,13 @@ private theorem restrictedLeftTailLimsup_le
   -- Proof comment: the pointwise left-strip bound passes directly to the limsup.
   calc
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
                 ((μ ε : Measure E).restrict (C ∩ {x | φ x ≤ -R}))))
         positiveParameterFilter
-      ≤ Filter.limsup (fun _ : PositiveParameter ↦ (-R : EReal)) positiveParameterFilter := by
+      ≤ Filter.limsup (fun _ : PosReal ↦ (-R : EReal)) positiveParameterFilter := by
           exact Filter.limsup_le_limsup (Eventually.of_forall hPointwise_le)
     _ = (-R : EReal) := by simp
 
@@ -2044,20 +2038,20 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
     (h_tail :
       sInf (Set.range fun M : {M : ℝ // 0 < M} ↦
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict
                 {x | M.1 ≤ φ x})))
           positiveParameterFilter) = ⊥) :
     Filter.limsup
-        (fun ε : PositiveParameter ↦
+        (fun ε : PosReal ↦
           ((ε : ℝ) : EReal) *
             ENNReal.log
               (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict C)))
         positiveParameterFilter ≤
       sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C)) := by
   let S : EReal := sSup (((fun x ↦ ((φ x : EReal) - (I x : EReal))) '' C))
-  let laplaceExponent : PositiveParameter → EReal := fun ε ↦
+  let laplaceExponent : PosReal → EReal := fun ε ↦
     ((ε : ℝ) : EReal) *
       ENNReal.log
         (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict C))
@@ -2067,10 +2061,10 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
   obtain ⟨η, hη, hSη_lt⟩ : ∃ η : ℝ, 0 < η ∧ S + η < y := by
     by_cases hSbot : S = ⊥
     · refine ⟨1, zero_lt_one, ?_⟩
-      simpa [hSbot] using (EReal.bot_lt_coe y)
+      simp [hSbot]
     · have hStop : S ≠ ⊤ := by
         intro hStop
-        simpa [hStop] using hSy
+        simp [hStop] at hSy
       let η : ℝ := (y - S.toReal) / 2
       have hStoReal_lt : S.toReal < y := by
         have hSy' : ((S.toReal : ℝ) : EReal) < y := by
@@ -2087,7 +2081,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
   obtain ⟨M, hTailM⟩ :
       ∃ M : {M : ℝ // 0 < M},
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) *
                 ENNReal.log
                   (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -2100,7 +2094,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
           sInf
             (Set.range fun M : {M : ℝ // 0 < M} ↦
               Filter.limsup
-                (fun ε : PositiveParameter ↦
+                (fun ε : PosReal ↦
                   ((ε : ℝ) : EReal) *
                     ENNReal.log
                       (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -2109,7 +2103,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
       refine le_sInf ?_
       rintro z ⟨M, rfl⟩
       exact hM M
-    simpa [h_tail] using hyInf
+    simp [h_tail] at hyInf
   let R : ℝ := max 1 (-y + 1)
   have hRpos : 0 < R := by
     exact lt_of_lt_of_le zero_lt_one (by
@@ -2128,7 +2122,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
     | 0 => C ∩ {x | φ x ≤ -R}
     | 1 => C ∩ φ ⁻¹' Set.Icc (-R) M.1
     | _ => C ∩ {x | M.1 ≤ φ x}
-  let part : Fin 3 → PositiveParameter → ℝ≥0∞ := fun i ε ↦
+  let part : Fin 3 → PosReal → ℝ≥0∞ := fun i ε ↦
     ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict (partSet i))
   have hCoverOnC : C ⊆ ⋃ i ∈ ((Finset.univ : Finset (Fin 3)) : Set (Fin 3)), partSet i := by
     intro x hxC
@@ -2139,7 +2133,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
         exact Set.mem_iUnion.2 ⟨1, Set.mem_iUnion.2 ⟨by simp, ⟨hxC, hxIcc⟩⟩⟩
       · exact Set.mem_iUnion.2 ⟨2, Set.mem_iUnion.2 ⟨by simp, ⟨hxC, le_of_not_ge hMid⟩⟩⟩
   have hIntegralBound :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict C) ≤
           Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
     intro ε
@@ -2160,13 +2154,9 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
         ≤ ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
             (Finset.univ.sum fun i : Fin 3 ↦ (μ ε : Measure E).restrict (partSet i)) := hIntegral
       _ = Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
-        simpa [part] using
-          (MeasureTheory.lintegral_finsetSum_measure
-            (s := Finset.univ)
-            (f := fun x : E ↦ ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))))
-            (μ := fun i : Fin 3 ↦ (μ ε : Measure E).restrict (partSet i)))
+        simp [part]
   have hPointwiseLog :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         laplaceExponent ε ≤
           ((ε : ℝ) : EReal) *
             ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε) := by
@@ -2177,7 +2167,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
       (mul_le_mul_of_nonneg_left (ENNReal.log_le_log (hIntegralBound ε)) hε)
   have hPart0 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (part 0 ε))
           positiveParameterFilter ≤
         (-R : EReal) := by
@@ -2186,7 +2176,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
       (restrictedLeftTailLimsup_le (μ := μ) (φ := φ) (C := C) R)
   have hPart1 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (part 1 ε))
           positiveParameterFilter ≤
         S + η := by
@@ -2197,11 +2187,11 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
         (a := -R) (b := M.1) (η := η) hMidOrder hη)
   have hPart2 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
           positiveParameterFilter < y := by
     have hPointwisePart2 :
-        ∀ ε : PositiveParameter,
+        ∀ ε : PosReal,
           ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε) ≤
             ((ε : ℝ) : EReal) *
               ENNReal.log
@@ -2221,11 +2211,11 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
       exact mul_le_mul_of_nonneg_left (ENNReal.log_le_log hIntegral) hε
     have hTailLe :
         Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
             positiveParameterFilter ≤
           Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) *
                 ENNReal.log
                   (∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
@@ -2235,21 +2225,21 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
     exact lt_of_le_of_lt hTailLe hTailM
   have hSumBound :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
           positiveParameterFilter ≤
         y := by
     calc
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
           positiveParameterFilter
         ≤
           ⨆ i ∈ (Finset.univ : Finset (Fin 3)),
             Filter.limsup
-              (fun ε : PositiveParameter ↦
+              (fun ε : PosReal ↦
                 ((ε : ℝ) : EReal) * ENNReal.log (part i ε))
               positiveParameterFilter :=
         scaledLogFinsetSumLimsup_le_iSup (s := Finset.univ) (u := part)
@@ -2266,7 +2256,7 @@ theorem limsup_restrictedLaplace_le_sSup_sub_rate
     Filter.limsup laplaceExponent positiveParameterFilter
       ≤
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) *
               ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
           positiveParameterFilter := by
@@ -2280,14 +2270,14 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
     (h_tail :
       sInf (Set.range fun M : {M : ℝ // 0 < M} ↦
         Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (varadhanTailLaplaceFunctional μ φ M.1 ε))
           positiveParameterFilter) = ⊥) :
     Filter.limsup
-      (fun ε : PositiveParameter ↦
+      (fun ε : PosReal ↦
         ((ε : ℝ) : EReal) * ENNReal.log (varadhanLaplaceFunctional μ φ ε))
       positiveParameterFilter < ⊤ := by
-  let numerator : Set E → PositiveParameter → EReal := fun s ε ↦
+  let numerator : Set E → PosReal → EReal := fun s ε ↦
     ((ε : ℝ) : EReal) *
       ENNReal.log
         (∫⁻ y, ENNReal.ofReal (Real.exp (φ y / (ε : ℝ))) ∂((μ ε : Measure E).restrict s))
@@ -2316,7 +2306,7 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
     | 0 => C ∩ {x | φ x ≤ 0}
     | 1 => C ∩ φ ⁻¹' Set.Icc 0 M.1
     | _ => C ∩ {x | M.1 ≤ φ x}
-  let part : Fin 3 → PositiveParameter → ℝ≥0∞ := fun i ε ↦
+  let part : Fin 3 → PosReal → ℝ≥0∞ := fun i ε ↦
     ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict (partSet i))
   have hCoverOnC :
       C ⊆ ⋃ i ∈ ((Finset.univ : Finset (Fin 3)) : Set (Fin 3)), partSet i := by
@@ -2330,7 +2320,7 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
         exact Set.mem_iUnion.2 ⟨1, Set.mem_iUnion.2 ⟨by simp, ⟨hxC, hxIcc⟩⟩⟩
       · exact Set.mem_iUnion.2 ⟨2, Set.mem_iUnion.2 ⟨by simp, ⟨hxC, le_of_not_ge hMid⟩⟩⟩
   have hIntegralBound :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂((μ ε : Measure E).restrict C) ≤
           Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
     intro ε
@@ -2351,13 +2341,9 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
         ≤ ∫⁻ x, ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))) ∂
             (Finset.univ.sum fun i : Fin 3 ↦ (μ ε : Measure E).restrict (partSet i)) := hIntegral
       _ = Finset.univ.sum fun i : Fin 3 ↦ part i ε := by
-        simpa [part] using
-          (MeasureTheory.lintegral_finsetSum_measure
-            (s := Finset.univ)
-            (f := fun x : E ↦ ENNReal.ofReal (Real.exp (φ x / (ε : ℝ))))
-            (μ := fun i : Fin 3 ↦ (μ ε : Measure E).restrict (partSet i)))
+        simp [part]
   have hPointwiseLog :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         numerator C ε ≤
           ((ε : ℝ) : EReal) * ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε) := by
     intro ε
@@ -2367,14 +2353,14 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
       (mul_le_mul_of_nonneg_left (ENNReal.log_le_log (hIntegralBound ε)) hε)
   have hPart0 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 0 ε))
+          (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 0 ε))
           positiveParameterFilter ≤
         (0 : EReal) := by
     -- Proof comment: the left strip has the deterministic upper control `φ ≤ 0`.
     simpa [part, partSet] using
       (restrictedLeftTailLimsup_le (μ := μ) (φ := φ) (C := C) (R := 0))
   have hPart1Pointwise :
-      ∀ ε : PositiveParameter,
+      ∀ ε : PosReal,
         ((ε : ℝ) : EReal) * ENNReal.log (part 1 ε) ≤ (M.1 : EReal) := by
     intro ε
     calc
@@ -2394,7 +2380,7 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
       _ = (M.1 : EReal) := by simp
   have hPart1 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 1 ε))
+          (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 1 ε))
           positiveParameterFilter ≤
         (M.1 : EReal) := by
     exact
@@ -2402,10 +2388,10 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
         simp
   have hPart2 :
       Filter.limsup
-          (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
+          (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
           positiveParameterFilter < (0 : EReal) := by
     have hPointwisePart2 :
-        ∀ ε : PositiveParameter,
+        ∀ ε : PosReal,
           ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε) ≤ numerator {x | M.1 ≤ φ x} ε := by
       intro ε
       have hIntegral :
@@ -2421,7 +2407,7 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
         (mul_le_mul_of_nonneg_left (ENNReal.log_le_log hIntegral) hε)
     have hTailLe :
         Filter.limsup
-            (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
+            (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (part 2 ε))
             positiveParameterFilter ≤
           Filter.limsup (numerator {x | M.1 ≤ φ x}) positiveParameterFilter := by
       exact Filter.limsup_le_limsup (Eventually.of_forall hPointwisePart2)
@@ -2430,19 +2416,19 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
     exact_mod_cast M.2.le
   have hSumBound :
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
           positiveParameterFilter ≤
         (M.1 : EReal) := by
     calc
       Filter.limsup
-          (fun ε : PositiveParameter ↦
+          (fun ε : PosReal ↦
             ((ε : ℝ) : EReal) * ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
           positiveParameterFilter
         ≤
           ⨆ i ∈ (Finset.univ : Finset (Fin 3)),
             Filter.limsup
-              (fun ε : PositiveParameter ↦ ((ε : ℝ) : EReal) * ENNReal.log (part i ε))
+              (fun ε : PosReal ↦ ((ε : ℝ) : EReal) * ENNReal.log (part i ε))
               positiveParameterFilter :=
         scaledLogFinsetSumLimsup_le_iSup (s := Finset.univ) (u := part)
       _ ≤ (M.1 : EReal) := by
@@ -2459,7 +2445,7 @@ theorem limsup_varadhanLaplaceFunctional_lt_top
     calc
       Filter.limsup (numerator C) positiveParameterFilter
         ≤ Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               ((ε : ℝ) : EReal) * ENNReal.log (Finset.univ.sum fun i : Fin 3 ↦ part i ε))
             positiveParameterFilter := by
               exact Filter.limsup_le_limsup (Eventually.of_forall hPointwiseLog)

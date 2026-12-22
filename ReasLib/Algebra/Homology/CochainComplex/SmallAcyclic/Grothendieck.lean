@@ -74,6 +74,7 @@ private def CycleStage.X {M : CochainComplex C ℤ} {i : ℤ}
 private def CycleStage.Z {M : CochainComplex C ℤ} {i : ℤ}
     (T : CycleStage C M i) : Subobject (T.X : C) := T.2.val
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 /-- The cycle inclusion followed by the ambient differential vanishes. -/
 private theorem CycleStage.zero {M : CochainComplex C ℤ} {i : ℤ}
     (T : CycleStage C M i) : T.Z.arrow ≫ T.X.arrow ≫ M.d i (i + 1) = 0 :=
@@ -91,6 +92,7 @@ private def cycleLift {M : CochainComplex C ℤ} {i : ℤ} (T : CycleStage C M i
     (T.Z : C) ⟶ kernel (M.d i (i + 1)) :=
   kernel.lift _ (T.Z.arrow ≫ T.X.arrow) (by simpa only [Category.assoc] using T.zero)
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma cycleLift_mono {M : CochainComplex C ℤ} {i : ℤ}
     (T : CycleStage C M i) : Mono (cycleLift T) :=
   mono_of_mono_fac (kernel.lift_ι _ _ _)
@@ -99,6 +101,7 @@ private def ambientToCycles (M : CochainComplex C ℤ) (i : ℤ) :
     M.X (i - 1) ⟶ kernel (M.d i (i + 1)) :=
   kernel.lift _ (M.d (i - 1) i) (M.d_comp_d _ _ _)
 
+omit [IsGrothendieckAbelian.{w, v, u} C] in
 private lemma ambientToCycles_epi {M : CochainComplex C ℤ} (hM : M.Acyclic) (i : ℤ) :
     Epi (ambientToCycles M i) :=
   ((M.exactAt_iff' (j := i) (i := i - 1) (k := i + 1)
@@ -121,7 +124,7 @@ private def lowerArrow {M : CochainComplex C ℤ} (hM : M.Acyclic)
 private lemma lowerArrow_mono {M : CochainComplex C ℤ} (hM : M.Acyclic)
     {i : ℤ} (T : CycleStage C M i) : Mono (lowerArrow hM T) := by
   -- Local instance justification (proof-local temporary data): The fixed cycle inclusion is monomorphic, so the projection from its pullback is monomorphic.
-  haveI := cycleLift_mono T
+  have := cycleLift_mono T
   exact mono_comp _ _
 
 private def lowerX {M : CochainComplex C ℤ} (hM : M.Acyclic)
@@ -140,9 +143,9 @@ private def lowerToCycles {M : CochainComplex C ℤ} (hM : M.Acyclic)
 private lemma lowerToCycles_epi {M : CochainComplex C ℤ} (hM : M.Acyclic)
     {i : ℤ} (T : CycleStage C M i) : Epi (lowerToCycles hM T) := by
   -- Local instance justification (proof-local temporary data): The ambient-to-cycles map is epic, as required by this refinement family’s epi_toTarget theorem.
-  haveI := ambientToCycles_epi hM i
+  have := ambientToCycles_epi hM i
   -- Local instance justification (proof-local temporary data): The explicit refinement epimorphism is composed with lowerIso to obtain the displayed lower-stage epimorphism.
-  haveI := (refinementFamily hM T).epi_toTarget
+  have := (refinementFamily hM T).epi_toTarget
   exact epi_comp _ _
 
 private def lowerDifferential {M : CochainComplex C ℤ} (hM : M.Acyclic)
@@ -163,7 +166,7 @@ private lemma lower_comm {M : CochainComplex C ℤ} (hM : M.Acyclic)
   change (lowerIso hM T).hom ≫ (refinementFamily hM T).refinement.arrow ≫
     pullback.fst _ _ ≫ ambientToCycles M i ≫ kernel.ι _ = _
   rw [pullback.condition_assoc]
-  simp only [cycleLift, kernel.lift_ι, Category.assoc]
+  simp only [cycleLift, kernel.lift_ι]
 
 /-- A cycle stage in an acyclic complex determines a preceding stage whose object lifts
 the given cycles and whose cycle subobject is the kernel of the induced differential. -/
@@ -301,14 +304,14 @@ private lemma termwise_exact {M : CochainComplex C ℤ} (hM : M.Acyclic) {n : �
     change imageSubobject (lowerToCycles hM (stages hM f hf i) ≫
       (stages hM f hf i).Z.arrow) = _
     -- Local instance justification (proof-local temporary data): This lower-stage arrow is epic onto the cycle subobject, permitting the image-of-composite calculation.
-    haveI := lowerToCycles_epi hM (stages hM f hf i)
+    have := lowerToCycles_epi hM (stages hM f hf i)
     rw [imageSubobject_comp_eq_of_epi_left, imageSubobject_mono, Subobject.mk_arrow]
   · have hz : IsZero ((termwise hM f hf).X i : C) := by
       change IsZero ((stages hM f hf i).X : C)
       rw [stages_above hM f hf i (by omega)]
       exact (isZero_zero C).of_iso Subobject.botCoeIsoZero
     -- Local instance justification (proof-local temporary data): This differential has a zero target and is therefore epic, so its image is the top subobject of that term.
-    haveI := hz.epi ((termwise hM f hf).d (i - 1) i)
+    have := hz.epi ((termwise hM f hf).d (i - 1) i)
     rw [imageSubobject_eq_top_of_epi, stages_cycles hM f hf i (by omega)]
 
 private lemma smallCardinal_le_of_mono {A B : C} (f : A ⟶ B) [Mono f] :
@@ -426,4 +429,3 @@ def subcomplexSupplyOfGenerator :
       (termwise hM seed.choose_spec.choose seed.choose_spec.choose_spec.2).underlyingIso.symm }
 
 end CochainComplex.SmallAcyclic
-

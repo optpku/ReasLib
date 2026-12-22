@@ -22,6 +22,33 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
+omit [FiniteDimensional ℝ E] [BoundarylessManifold I M] [T2Space M] in
+/-- A smooth time cutoff preserves joint smoothness of a time-dependent vector field. -/
+theorem smul_tangentBundleSection_contMDiffWithinAt
+    (X : ℝ → ∀ x : M, TangentSpace I x) (η : ℝ → ℝ)
+    {u : Set (ℝ × M)} {q₀ : ℝ × M}
+    (hη : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => η q.1) u q₀)
+    (hX : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)) u q₀) :
+    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
+      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (η q.1 • X q.1 q.2) : TangentBundle I M))
+      u q₀ := by
+  rw [Bundle.contMDiffWithinAt_totalSpace] at hX ⊢
+  obtain ⟨hXproj, hXfib⟩ := hX
+  refine ⟨hXproj, ?_⟩
+  set e := trivializationAt E (TangentSpace I) (q₀.2) with he
+  have hfib := hη.smul hXfib
+  have hbase : ContinuousWithinAt (fun q : ℝ × M => q.2) u q₀ :=
+    continuous_snd.continuousWithinAt
+  have hmem : e.baseSet ∈ 𝓝 (q₀.2) :=
+    e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' q₀.2)
+  have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝[u] q₀ := hbase hmem
+  refine hfib.congr_of_eventuallyEq ?_ ?_
+  · filter_upwards [hpre] with x hx
+    simpa using (e.linear ℝ hx).2 (η x.1) (X x.1 x.2)
+  · simpa using
+      (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).2 (η q₀.1) (X q₀.1 q₀.2)
+
 noncomputable def autonomizedFlowVF (X : ℝ → ∀ x : M, TangentSpace I x) :
     (p : ℝ × M) → TangentSpace (𝓘(ℝ, ℝ).prod I) p :=
   fun p => ((1 : ℝ), X p.1 p.2)

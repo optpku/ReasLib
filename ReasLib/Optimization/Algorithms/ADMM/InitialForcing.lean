@@ -59,7 +59,7 @@ theorem initialForcing_memℓp {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α < 1)
       by_cases hk : k = 0
       · subst k
         simp
-      · simp [hk, Pi.single_eq_of_ne hk]
+      · simp [hk]
     rw [heq]
     simpa only [lp.coeFn_single] using
       lp.memℓp (lp.single (E := fun _ : ℕ ↦ Fin 2 → E) 2 0 (α • impulse))

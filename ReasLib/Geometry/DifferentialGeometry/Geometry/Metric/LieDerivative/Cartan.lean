@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 namespace DifferentialGeometry
@@ -48,7 +47,7 @@ theorem metric_compat_coord_identity
   have hint : extChartAt I α x ∈ interior ((extChartAt I α).target : Set E) :=
     (mem_chartLeviCivitaGoodSet_iff.mp hx).2.2
   exact
-    partialDeriv_chartGramOnE_eq_chartChristoffel_sum (I := I) g α i j k hint
+    Geometry.chartGramOnE_partialDeriv_eq_christoffel_sum_split (I := I) g α i j k hint
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 private lemma chartCoeffOnE_self_eq_basis_comp_pullback_eventuallyEq

@@ -35,7 +35,7 @@ def powerTorsionIdeal (I : Ideal R) : Ideal R where
   carrier := {x : R | ∃ n : ℕ, I ^ n ≤ Ideal.torsionOf R R x}
   zero_mem' := by
     refine ⟨0, ?_⟩
-    simpa [Ideal.torsionOf_zero]
+    simp [Ideal.torsionOf_zero]
   add_mem' := by
     rintro a b ⟨m, hm⟩ ⟨n, hn⟩
     refine ⟨max m n, ?_⟩
@@ -48,7 +48,7 @@ def powerTorsionIdeal (I : Ideal R) : Ideal R where
     rw [Ideal.mem_torsionOf_iff] at hra hrb
     have hra' : r * a = 0 := by simpa [smul_eq_mul] using hra
     have hrb' : r * b = 0 := by simpa [smul_eq_mul] using hrb
-    simpa [smul_eq_mul, mul_add, hra', hrb']
+    simp [smul_eq_mul, mul_add, hra', hrb']
   smul_mem' := by
     intro a b hb
     rcases hb with ⟨n, hn⟩

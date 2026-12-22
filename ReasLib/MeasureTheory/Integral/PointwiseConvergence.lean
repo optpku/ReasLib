@@ -46,8 +46,8 @@ lemma spikeFunction_eq_indicator (n : ℕ) :
   funext x
   by_cases hx :
       x ∈ Set.Icc (1 / (2 * (n + 1 : ℝ))) (1 / (n + 1 : ℝ))
-  · simp [spikeFunction, Set.indicator, hx]
-  · simp [spikeFunction, Set.indicator, hx]
+  · simp [spikeFunction, Set.indicator]
+  · simp [spikeFunction, Set.indicator]
 
 /-- The shrinking spike has positive, ordered endpoints bounded above by one. -/
 lemma spikeFunction_endpoints (n : ℕ) :
@@ -171,7 +171,7 @@ lemma intervalIntegral_spikeFunction (n : ℕ) :
                 (f := spikeFunction n) (a := (0 : ℝ)) (b := (1 : ℝ)) h0)
     _ = ∫ x in Set.Ioc (0 : ℝ) 1,
           Set.indicator (Set.Icc l u) (fun _ : ℝ => 2 * (n + 1 : ℝ)) x := by
-            simpa [h_eq]
+            simp [h_eq]
     _ = ∫ x in Set.Ioc (0 : ℝ) 1 ∩ Set.Icc l u,
           (fun _ : ℝ => 2 * (n + 1 : ℝ)) x := by
             simpa using
@@ -191,10 +191,7 @@ lemma intervalIntegral_spikeFunction (n : ℕ) :
             calc
               ∫ x in Set.Icc l u, (fun _ : ℝ => 2 * (n + 1 : ℝ)) x
                   = (MeasureTheory.volume.real (Set.Icc l u)) • (2 * (n + 1 : ℝ)) := by
-                      simpa using
-                        (MeasureTheory.setIntegral_const (μ := MeasureTheory.volume)
-                          (s := Set.Icc l u)
-                          (c := (2 * (n + 1 : ℝ))))
+                      simp
               _ = (u - l) * (2 * (n + 1 : ℝ)) := by
                       simp [Real.volume_real_Icc_of_le hle, smul_eq_mul]
               _ = (1 : ℝ) := by
@@ -241,7 +238,7 @@ theorem spikeFunction_pointwise_integral_counterexample :
             have h_tendsto_const :
                 Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (𝓝 (1 : ℝ)) :=
               tendsto_const_nhds
-            simpa [hconst] using h_tendsto_const
+            simp [hconst]
           · norm_num
 
 /-- The translating bump equal to one on the closed interval `[n, n + 1]` and zero elsewhere. -/
@@ -277,13 +274,11 @@ lemma integral_movingBump (n : ℕ) :
   calc
     ∫ x : ℝ, movingBump n x
         = ∫ x : ℝ, (Set.Icc (n : ℝ) (n + 1)).indicator (1 : ℝ → ℝ) x := by
-            simpa [movingBump_eq_indicator n]
+            simp [movingBump_eq_indicator n]
     _ = MeasureTheory.volume.real (Set.Icc (n : ℝ) (n + 1)) := by
-            simpa using
-              (MeasureTheory.integral_indicator_one (μ := MeasureTheory.volume)
-                (s := Set.Icc (n : ℝ) (n + 1)) (hs := measurableSet_Icc))
+            simp
     _ = (1 : ℝ) := by
-            simpa using Real.volume_real_Icc_of_le (show (n : ℝ) ≤ n + 1 by linarith)
+            simp
 
 /-- The translating bumps converge pointwise to zero and have integrals converging to one, while the integral of their pointwise limit is zero. -/
 theorem movingBump_pointwise_integral_counterexample :
@@ -313,7 +308,7 @@ theorem movingBump_pointwise_integral_counterexample :
           have h_tendsto_const :
               Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop (𝓝 (1 : ℝ)) :=
             tendsto_const_nhds
-          simpa [hconst] using h_tendsto_const
+          simp [hconst]
         · norm_num
 
 /-- The series of differences of consecutive half-open unit-interval indicators converges pointwise from index one to the indicator of [1, 2), but integration does not commute with this series. -/

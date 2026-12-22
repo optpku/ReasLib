@@ -159,48 +159,6 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
   refine (hker gT gU (B R * (1 + A)) (D R * (D3 + D2 + A * D2)) ht hu hd).trans_eq ?_
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem exists_ccInputSlotSymm_covariantJetNormSq_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ C : SmoothCcTensor g 2 2,
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ccInputSlotSymm (I := I) (M := M) g C) ≤
-          K * covariantJetNormSq (I := I) (M := M) g 2 C := by
-  obtain ⟨Ca, hCa, happ⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
-  let Ks : ℝ := covariantJetNormSq (I := I) (M := M) g 2
-    (ccSlotSwapField (I := I) (M := M) g)
-  let K : ℝ := 2 * (1 + Ca * Ks)
-  have hKs : 0 ≤ Ks := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
-  have hK : 0 ≤ K :=
-    mul_nonneg (by norm_num)
-      (add_nonneg (by norm_num) (mul_nonneg hCa hKs))
-  refine ⟨K, hK, ?_⟩
-  intro C
-  have ha :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-            (ccSlotSwapField (I := I) (M := M) g)) ≤
-        (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by
-    calc
-      _ ≤ Ca * covariantJetNormSq (I := I) (M := M) g 2 C * Ks :=
-        happ C (ccSlotSwapField (I := I) (M := M) g)
-      _ = (Ca * Ks) * covariantJetNormSq (I := I) (M := M) g 2 C := by ring
-  simp only [ccInputSlotSymm, ccInputSlotSymm]
-  rw [covariantJetNormSq_smul]
-  have hsum := covariantJetNormSq_add_le (I := I) (M := M) g 2 C
-    (ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-      (ccSlotSwapField (I := I) (M := M) g))
-  have hC0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g C
-  have hsum0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
-    (C + ccOperatorFieldComp (I := I) (M := M) g 2 2 2 C
-      (ccSlotSwapField (I := I) (M := M) g))
-  simp only [K]
-  norm_num
-  nlinarith only [ha, hsum, hC0, hsum0]
-
 private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -1149,7 +1107,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_d
           B1 R * A4 * (D3 + N)) ^ 2 :=
 by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    Internal.exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨ρA, BA0, BA1, hρA, hBA0, hBA1, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD0, BD1, hBD0, hBD1, hda⟩ :=
@@ -2059,7 +2017,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) ≤
         (B R * (1 + A ^ 2) * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
+    Internal.exists_ccInputSlotSymm_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨ρA, BA, hρA, hBA, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD, hBD, hda⟩ :=

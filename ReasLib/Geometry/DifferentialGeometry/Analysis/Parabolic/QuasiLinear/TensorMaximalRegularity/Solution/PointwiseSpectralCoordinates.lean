@@ -158,12 +158,12 @@ private theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend (hT : 0 < T)
     rw [hφi_def, Set.IccExtend_of_mem hT.le _ hx]
   have hLHS_cont : ContinuousOn (fun t => (u.toFun t).coeff i) (Set.Icc (0 : ℝ) T) := by
     have hcomp : ContinuousOn
-        (fun t => (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+        (fun t => (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
           (u.toFun t)) (Set.Icc (0 : ℝ) T) :=
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a)
+      (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a)
         i).continuous.comp_continuousOn
         u.continuousOn_toFun
-    simpa only [coeffCLM_apply] using hcomp
+    simpa only [tensorHsCoeffL_apply] using hcomp
   have hRHS_cont : ContinuousOn (fun t => perModeConvolution lam φi t) (Set.Icc (0 : ℝ) T) :=
     (continuous_perModeConvolution lam hφi_cont).continuousOn
   have hae_base := carrier_coeff_ae_perModeConvolution (I := I) (M := M)
@@ -227,12 +227,12 @@ theorem carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict (hT : 0 < T
     rw [hφi_def, Set.IccExtend_of_mem hd₂_pos.le _ hx]
   have hLHS_cont : ContinuousOn (fun t => (u.toFun t).coeff i) (Set.Icc (0 : ℝ) d₂) := by
     have hcomp : ContinuousOn
-        (fun t => (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+        (fun t => (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
           (u.toFun t)) (Set.Icc (0 : ℝ) d₂) :=
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a)
+      (tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a)
         i).continuous.comp_continuousOn
         (u.continuousOn_toFun.mono (Set.Icc_subset_Icc le_rfl hd₂_le))
-    simpa only [coeffCLM_apply] using hcomp
+    simpa only [tensorHsCoeffL_apply] using hcomp
   have hRHS_cont : ContinuousOn (fun t => perModeConvolution lam φi t) (Set.Icc (0 : ℝ) d₂) :=
     (continuous_perModeConvolution lam hφi_cont).continuousOn
   have hae_base := carrier_coeff_ae_perModeConvolution (I := I) (M := M)

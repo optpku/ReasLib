@@ -88,7 +88,7 @@ theorem zeroRepr_meas (hT : 0 < T) (hT1 : T ≤ 1)
         (zeroRepr_ae (I := I) (M := M) hT hT1 h_compact f).symm
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem homMode_zero (hT : 0 < T)
+protected theorem Internal.homMode_zero (hT : 0 < T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
       (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
@@ -109,7 +109,7 @@ private theorem homField_zero (hT : 0 < T)
         (0 : TensorHs (I := I) (M := M) g r s (a + 2)) = 0 := by
   refine timeModeCoeff_injective (I := I) (M := M) h_compact (fun i => ?_)
   rw [maximalRegularityHomogeneousSolutionFieldHa1_timeModeCoeff (I := I) (M := M)
-    (a := a) (T := T) hT.le, homMode_zero (I := I) (M := M) hT i]
+    (a := a) (T := T) hT.le, Internal.homMode_zero (I := I) (M := M) hT i]
   simp only [timeModeCoeff, map_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in

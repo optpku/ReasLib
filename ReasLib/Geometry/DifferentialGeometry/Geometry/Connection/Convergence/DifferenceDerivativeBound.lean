@@ -49,63 +49,6 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (E := fun y : M => TensorRSSpace r s I y) x
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-set_option backward.isDefEq.respectTransparency false in
-private theorem covGrad_connectionDifferenceSection_flat_eval_eq_inner
-    (g₂ g₁ : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
-          (covGrad (I := I) (M := M) g₂ 1 2 (connectionDifferenceSection (I := I) g₁ g₂)).toSection x)
-          (g0FlatCLM (I := I) g₂ x
-            (covDerivConnectionDifference (I := I) g₂ g₁
-              (smoothExtensionTangent (I := I) x v)
-              (smoothExtensionTangent (I := I) x w)
-              (smoothExtensionTangent (I := I) x u) x)))
-        (Fin.cons v (Fin.cons u ![w])) =
-      g₂.inner x
-        (covDerivConnectionDifference (I := I) g₂ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x)
-        (covDerivConnectionDifference (I := I) g₂ g₁
-          (smoothExtensionTangent (I := I) x v)
-          (smoothExtensionTangent (I := I) x w)
-          (smoothExtensionTangent (I := I) x u) x) := by
-  classical
-  set A : TangentSpace I x :=
-    covDerivConnectionDifference (I := I) g₂ g₁
-      (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent (I := I) x u) x with hA_def
-  set Xsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
-      (smoothExtensionTangent_contMDiff (I := I) x v) with hXsec_def
-  set Ysec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x u)
-      (smoothExtensionTangent_contMDiff (I := I) x u) with hYsec_def
-  set Zsec : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
-    ContMDiffSection.mk (smoothExtensionTangent (I := I) x w)
-      (smoothExtensionTangent_contMDiff (I := I) x w) with hZsec_def
-  have hXx : Xsec x = v := smoothExtensionTangent_eq (I := I) x v
-  have hYx : Ysec x = u := smoothExtensionTangent_eq (I := I) x u
-  have hZx : Zsec x = w := smoothExtensionTangent_eq (I := I) x w
-  have hA_bridge : covDerivConnectionDifference (I := I) g₂ g₁ Xsec Zsec Ysec x = A := by
-    rw [hA_def]; rfl
-  obtain ⟨om, hom⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := Tensor0SModel 1 ℝ E) (V := fun y : M => Tensor0SSpace 1 I y) x
-    (g0FlatCLM (I := I) g₂ x A)
-  have hbridge := connectionDifferenceSection_covGrad_eq_covDerivConnectionDifference (I := I) g₁ g₂ om Xsec Ysec Zsec x
-  rw [hom, hXx, hYx, hZx, hA_bridge] at hbridge
-  have hflatA : (g0FlatCLM (I := I) g₂ x A) (fun _ : Fin 1 => A) = g₂.inner x A A := by
-    rw [show (g0FlatCLM (I := I) g₂ x A) (fun _ : Fin 1 => A) =
-        cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₂ x A) A from
-      (cotangentToDual_apply (I := I) (x := x) _ _).symm]
-    rw [cotangentToDual_g0FlatCLM (I := I) g₂ x A A]
-  rw [hflatA] at hbridge
-  rw [hA_def]
-  exact hbridge
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 theorem covDerivConnectionDifference_fibreNorm_le
@@ -138,7 +81,7 @@ theorem covDerivConnectionDifference_fibreNorm_le
   have hAA_nn : 0 ≤ g₂.inner x A A := metric_inner_self_nonneg (I := I) (M := M) g₂ x A
   set NA : ℝ := Real.sqrt (g₂.inner x A A) with hNA_def
   have hNA_nn : 0 ≤ NA := Real.sqrt_nonneg _
-  have hbridge := covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₂ g₁ x v w u
+  have hbridge := Internal.covGrad_connectionDifferenceSection_flat_eval_eq_inner (I := I) (M := M) g₂ g₁ x v w u
   rw [← hA_def, ← hW_def] at hbridge
   have hprim := abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt
     (I := I) (M := M) g₂ x W A v u w

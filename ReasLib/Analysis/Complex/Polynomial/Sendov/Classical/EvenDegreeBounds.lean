@@ -33,14 +33,8 @@ open Polynomial.Int
 
 namespace B26_27
 
-/-- The shifted degree `M 26` equals 25. -/
-private lemma M_lo : M 26 = 25 := by norm_num [M]
-
 /-- The shifted degree `M 27` equals 26. -/
 private lemma M_hi : M 27 = 26 := by norm_num [M]
-
-/-- The quadratic coefficient `A 26 α` is `1 - 2 * α / 25`. -/
-private lemma A_lo (α : ℝ) : A 26 α = 1 - 2 * α / 25 := by rw [A, M]; push_cast; ring
 
 /-- The quadratic coefficient `A 27 α` is `1 - 2 * α / 26`. -/
 private lemma A_hi (α : ℝ) : A 27 α = 1 - 2 * α / 26 := by rw [A, M]; push_cast; ring
@@ -198,7 +192,7 @@ public theorem finite_range_26_27 {n : ℕ} (h0 : 26 ≤ n) (h1 : n ≤ 27) {α 
   rw [show ((26 : ℕ) : ℝ) - 4 = 22 by norm_num] at hb
   rw [show (22 : ℝ) / 2 = ((11 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [B26_27.integral_lo α hα, B26_27.M_lo, B26_27.M_hi, B26_27.A_hi] at hb
+  rw [B26_27.integral_lo α hα, M_succ 25, B26_27.M_hi, B26_27.A_hi] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 25) + 1 / (4 * 25 * (3 + α))
       + (1 - 2 * α / 26) ^ 2 * 27 * 26 * (27 - 2) / (4 * (3 + α))

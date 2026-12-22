@@ -65,7 +65,7 @@ instance isFinitePresentation.isClosedUnderIsomorphisms :
   of_iso {X Y} e hX := by
     -- Local instance justification (proof-local temporary data): the object-property hypothesis
     -- supplies finite presentation to the equivalence theorem.
-    letI : Module.FinitePresentation R X := hX
+    let : Module.FinitePresentation R X := hX
     exact Module.FinitePresentation.of_equiv e.toLinearEquiv
 
 namespace isFinitePresentation
@@ -86,7 +86,7 @@ instance isClosedUnderFiniteCoproducts :
     let f := fun j : J ↦ p.diag.obj ⟨j⟩
     -- Local instance justification (proof-local temporary data): each object of the finite
     -- diagram is finitely presented when forming its product.
-    letI (j : J) : Module.FinitePresentation R (f j) := p.prop_diag_obj ⟨j⟩
+    let (j : J) : Module.FinitePresentation R (f j) := p.prop_diag_obj ⟨j⟩
     have hpi : isFinitePresentation R (ModuleCat.of R (∀ j, f j)) := by
       change Module.FinitePresentation R (∀ j, f j)
       infer_instance
@@ -105,10 +105,10 @@ theorem cokernel_of_finite {M N : ModuleCat.{v} R} (f : M ⟶ N)
     isFinitePresentation R (cokernel f) := by
   -- Local instance justification (proof-local temporary data): the explicit finiteness
   -- hypothesis is needed by the finite-generation result for the range.
-  letI : Module.Finite R M := hM
+  let : Module.Finite R M := hM
   -- Local instance justification (proof-local temporary data): the explicit presentation
   -- hypothesis is needed by the quotient finite-presentation theorem.
-  letI : Module.FinitePresentation R N := hN
+  let : Module.FinitePresentation R N := hN
   have hrange : f.hom.range.FG := Submodule.fg_range f.hom
   have hquot : Module.FinitePresentation R (N ⧸ f.hom.range) :=
     Module.finitePresentation_of_surjective f.hom.range.mkQ
@@ -116,7 +116,7 @@ theorem cokernel_of_finite {M N : ModuleCat.{v} R} (f : M ⟶ N)
         simpa only [Submodule.ker_mkQ] using hrange)
   -- Local instance justification (proof-local temporary data): the quotient presentation is
   -- transported across the cokernel equivalence in the next step.
-  letI : Module.FinitePresentation R (N ⧸ f.hom.range) := hquot
+  let : Module.FinitePresentation R (N ⧸ f.hom.range) := hquot
   exact Module.FinitePresentation.of_equiv
     (ModuleCat.cokernelIsoRangeQuotient f).symm.toLinearEquiv
 
@@ -127,7 +127,7 @@ instance isClosedUnderCokernels :
     rintro Z ⟨f, k, hk, ⟨hX, hY⟩⟩
     -- Local instance justification (proof-local temporary data): finite presentation of the
     -- source supplies the finite-module instance required by `cokernel_of_finite`.
-    letI : Module.FinitePresentation R _ := hX
+    let : Module.FinitePresentation R _ := hX
     have hc : isFinitePresentation R (cokernel f) :=
       cokernel_of_finite (R := R) f (by infer_instance) hY
     exact (isFinitePresentation R).prop_of_iso
@@ -255,7 +255,7 @@ theorem finitePresentation_exists_eq
 canonical universe containing both the ring and module carriers. -/
 @[stacks 00HA "categorical finite presentability"]
 instance isFinitelyPresentable_of_finitePresentation (P : ModuleCat.{max u v} R)
-    [Module.FinitePresentation R P] :
+    [hP : Module.FinitePresentation R P] :
     CategoryTheory.IsFinitelyPresentable.{max u v} P := by
   rw [CategoryTheory.isFinitelyPresentable_iff_preservesFilteredColimitsOfSize]
   refine ⟨fun J _ _ ↦ ⟨?_⟩⟩
@@ -269,16 +269,8 @@ instance isFinitelyPresentable_of_finitePresentation (P : ModuleCat.{max u v} R)
     obtain ⟨k, a, ha⟩ := finitePresentation_exists_eq R hc f g h
     exact ⟨k, a, ha⟩
 
-/-- Explicit bridge from module finite presentation to categorical finite presentability. This
-form consumes an existing hypothesis without installing a proof-local instance. -/
-@[stacks 00HA "explicit categorical finite presentability"]
-theorem _root_.Module.FinitePresentation.isFinitelyPresentable
-    {P : ModuleCat.{max u v} R} (hP : Module.FinitePresentation R P) :
-    CategoryTheory.IsFinitelyPresentable.{max u v} P := by
-  -- Local instance justification (proof-local temporary data): the explicit module hypothesis
-  -- is consumed by the canonical categorical presentability instance.
-  letI := hP
-  infer_instance
+attribute [stacks 00HA "explicit categorical finite presentability"]
+  isFinitelyPresentable_of_finitePresentation
 
 private noncomputable instance finitePresentationFullSubcategoryHasCoequalizers :
     HasCoequalizers (isFinitePresentation.{u, max u v} R).FullSubcategory :=
@@ -300,7 +292,7 @@ private noncomputable instance finitePresentationInclusionPreservesFiniteColimit
     PreservesFiniteColimits (isFinitePresentation.{u, max u v} R).ι := by
   -- Local instance justification (proof-local temporary data): preservation of each cokernel
   -- is installed only to derive preservation of finite colimits for this inclusion.
-  letI preservesCokernel
+  let preservesCokernel
       {X Y : (isFinitePresentation.{u, max u v} R).FullSubcategory} (f : X ⟶ Y) :
       PreservesColimit (parallelPair f 0) (isFinitePresentation.{u, max u v} R).ι :=
     (isFinitePresentation.{u, max u v} R).preservesCokernels_ι f
@@ -340,7 +332,7 @@ private lemma rankOne_le_isFinitelyPresentable :
   subst X
   -- Local instance justification (proof-local temporary data): finite presentation of the
   -- rank-one module supplies categorical finite presentability through the canonical instance.
-  letI : Module.FinitePresentation R (Shrink.{max u v} R) :=
+  let : Module.FinitePresentation R (Shrink.{max u v} R) :=
     Module.FinitePresentation.of_equiv (Shrink.linearEquiv.{max u v} R R).symm
   change CategoryTheory.IsFinitelyPresentable.{max u v}
     (ModuleCat.of R (Shrink.{max u v} R) : ModuleCat.{max u v} R)
@@ -367,10 +359,10 @@ private lemma isFinitelyPresentable_le_isFinitePresentation :
     · intro J _ hJ
       -- Local instance justification (proof-local temporary data): the cardinality bound gives
       -- finiteness of the arrow type for this finite-colimit argument.
-      haveI : Finite (Arrow J) := (hasCardinalLT_aleph0_iff _).mp hJ
+      have : Finite (Arrow J) := (hasCardinalLT_aleph0_iff _).mp hJ
       -- Local instance justification (noncanonical choice): a `FinCategory` structure is chosen
       -- from the finite arrow type only for this closure proof.
-      letI : FinCategory J := Classical.choice ((Arrow.finite_iff J).mp inferInstance)
+      let : FinCategory J := Classical.choice ((Arrow.finite_iff J).mp inferInstance)
       exact isFinitePresentation_closedUnderFiniteColimits (R := R) J
     · intro X hX
       rw [ObjectProperty.singleton_iff] at hX
@@ -390,7 +382,8 @@ theorem isFinitelyPresentable_iff_finitePresentation (P : ModuleCat.{max u v} R)
     CategoryTheory.IsFinitelyPresentable.{max u v} P ↔ Module.FinitePresentation R P := by
   constructor
   · exact isFinitelyPresentable_le_isFinitePresentation (R := R) P
-  · exact Module.FinitePresentation.isFinitelyPresentable (R := R)
+  · intro hP
+    exact isFinitelyPresentable_of_finitePresentation (R := R) P (hP := hP)
 
 /-- Every module is a filtered colimit of finitely presented modules. -/
 @[stacks 00HA]
@@ -401,7 +394,7 @@ theorem isFinitePresentation_ind (M : ModuleCat.{max u v} R) :
     intro X hX
     -- Local instance justification (proof-local temporary data): membership in the object
     -- property supplies the canonical categorical presentability instance.
-    letI : Module.FinitePresentation R X := hX
+    let : Module.FinitePresentation R X := hX
     change CategoryTheory.IsFinitelyPresentable.{max u v} X
     infer_instance
   rw [ObjectProperty.ind_iff_exists hle]

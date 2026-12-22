@@ -19,7 +19,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Cylinder := S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def sphereAxialSuspension
     (J : ℝ → S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)

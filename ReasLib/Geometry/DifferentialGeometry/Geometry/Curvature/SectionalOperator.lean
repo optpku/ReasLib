@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
 
 set_option autoImplicit false
 noncomputable section
@@ -15,22 +16,6 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riem
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-
-private theorem exists_pair_of_bivector_coordinates (c : Fin 3 → ℝ) :
-    ∃ u v : Fin 3 → ℝ, ∀ i : Fin 3,
-      u (bivectorIndex3 i).1 * v (bivectorIndex3 i).2 -
-        u (bivectorIndex3 i).2 * v (bivectorIndex3 i).1 = c i := by
-  by_cases ha : c 0 = 0
-  · by_cases hb : c 1 = 0
-    · refine ⟨![0, 1, 0], ![0, 0, c 2], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, ha, hb]
-    · refine ⟨![1, c 2 / c 1, 0], ![0, 0, c 1], ?_⟩
-      intro i
-      fin_cases i <;> simp [bivectorIndex3, ha, hb]
-  · refine ⟨![1, 0, -(c 2 / c 0)], ![0, c 0, c 1], ?_⟩
-    intro i
-    fin_cases i <;> simp [bivectorIndex3, ha]
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -47,7 +32,7 @@ private theorem exists_pair_for_curvature_quadratic
       (g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 = ∑ i : Fin 3, c i ^ 2) ∧
       metricRm04StandardAt g x u v v u = ∑ i : Fin 3, ∑ j : Fin 3,
         c i * c j * curvatureOperatorMatrixAt x B (metricAlgebraicCurvatureTensorAt g x) i j := by
-  obtain ⟨a, b, hab⟩ := exists_pair_of_bivector_coordinates c
+  obtain ⟨a, b, hab⟩ := PDE.RicciFlow.Perelman.KappaSolutions.Internal.exists_wedge_coordinates c
   let u := B.equivFun.symm a
   let v := B.equivFun.symm b
   have hu : ∀ i, B.repr u i = a i := fun i => congrArg (fun f => f i) (B.equivFun.apply_symm_apply a)

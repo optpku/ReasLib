@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OverSelf
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import Mathlib.RingTheory.MvPolynomial.Basic
@@ -45,8 +46,6 @@ quotient stack `[U / 𝔾ₘ]`.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme Limits
 open CartesianMonoidalCategory MonoidalCategory
 open scoped AlgebraicGeometry CategoryTheory.MonObj MonoidalLeftAction TensorProduct
@@ -61,30 +60,13 @@ namespace AlgebraicGeometry.AlgebraicStack.WeightedInfiniteAffine
 abbrev coordRing (k : Type u) [Field k] : Type u :=
   MvPolynomial ℕ k
 
-/-- The base scheme `S = Spec k`. -/
-abbrev base (k : Type u) [Field k] : Scheme.{u} :=
-  Spec (CommRingCat.of k)
-
 /-- Infinite affine space `U = Spec(k[x_i | i : ℕ])` as a scheme over `Spec k`. -/
-def affineSpace (k : Type u) [Field k] : Over (base k) :=
+def affineSpace (k : Type u) [Field k] : Over (Spec (.of k)) :=
   OverSpec.affine (CommRingCat.ofHom (algebraMap k (coordRing k)))
 
 /-- The weighted Laurent coaction `x_i ↦ T^(p^i) ⊗ x_i` on the coordinate ring. -/
 def coaction (k : Type u) [Field k] (p : ℕ) :
     coordRing k →ₐ[k] LaurentPolynomial k ⊗[k] coordRing k :=
   MvPolynomial.aeval fun i ↦ LaurentPolynomial.T (p ^ i : ℤ) ⊗ₜ[k] MvPolynomial.X i
-
-/-- The terminal algebraic space `Spec k` over itself. -/
-def terminalSpace (k : Type u) [Field k] : AlgebraicSpace (base k) :=
-  AlgebraicSpace.ofOver (Over.mk (𝟙 (base k)))
-
-/-- The unique morphism from a scheme over `Spec k` to the identity object. -/
-def toTerminal (k : Type u) [Field k] (T : Over (base k)) :
-    T ⟶ Over.mk (𝟙 (base k)) :=
-  Over.homMk T.hom (Category.comp_id T.hom)
-
-/-- Infinite affine space as an algebraic space over the terminal algebraic space. -/
-def affineAsOver (k : Type u) [Field k] : Over (terminalSpace k) :=
-  Over.mk (AlgebraicSpace.ofOverMap (toTerminal k (affineSpace k)))
 
 end AlgebraicGeometry.AlgebraicStack.WeightedInfiniteAffine

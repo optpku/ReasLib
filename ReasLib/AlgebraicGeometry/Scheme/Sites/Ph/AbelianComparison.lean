@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPushforward
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
@@ -45,19 +46,6 @@ instance over_hasPullbacksAlong {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :
 instance scheme_hasPullbacksAlong {X Y : Scheme.{u}} (f : X ⟶ Y) :
     HasPullbacksAlong f :=
   fun {_} _ => inferInstance
-
-/-- Direct image of abelian small-étale sheaves along a morphism of schemes. -/
-abbrev smallPushforwardAb {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
-      Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  (smallEtalePullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    Y.smallEtaleTopology X.smallEtaleTopology
-
-/-- `smallPushforwardAb` is sheaf pushforward along `smallEtalePullback`. -/
-theorem smallPushforwardAb_eq {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    smallPushforwardAb f =
-      (smallEtalePullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        Y.smallEtaleTopology X.smallEtaleTopology := rfl
 
 /-- Site-level identification of the two paths around the small-étale / iterated-étale square. -/
 def smallEtalePiSiteIso {S : Scheme.{u}} {X Y : Over S} (f : X ⟶ Y) :

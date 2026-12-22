@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Measure.UnitInterval
 public import Mathlib.Analysis.Fourier.AddCircle
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import ReasLib.MeasureTheory.Function.L2
@@ -43,13 +44,9 @@ noncomputable section
 
 universe u
 
-/-- Lebesgue measure restricted to the unit interval `[0,1]`. -/
-def unitIntervalMeasure : Measure ℝ :=
-  volume.restrict (Set.Icc (0 : ℝ) 1)
-
 /-- The real Hilbert space `L²([0,1], λ)`. -/
 abbrev L2 :=
-  ℝ →₂[unitIntervalMeasure] ℝ
+  ℝ →₂[volumeUnitInterval] ℝ
 
 /-- The sine function `Sₙ(x) = √2 sin (2π n x)` on the unit interval. -/
 def sineFun (n : ℕ) : ℝ → ℝ :=
@@ -65,10 +62,10 @@ def constantFun : ℝ → ℝ :=
 
 -- Proof sketch: the trigonometric function `sineFun n` is continuous, hence strongly
 -- measurable, and it is bounded on the compact interval `[0,1]`; finite measure then gives `L²`
--- integrability on `unitIntervalMeasure`.
+-- integrability on `volumeUnitInterval`.
 /-- Each sine Fourier mode belongs to `L²([0,1], λ)`. -/
 theorem sineFun_memLp (n : ℕ) :
-    MemLp (sineFun n) 2 unitIntervalMeasure := by
+    MemLp (sineFun n) 2 volumeUnitInterval := by
   -- The sine mode is continuous, hence strongly measurable on the interval measure.
   change MemLp (sineFun n) 2 (volume.restrict (Set.Icc (0 : ℝ) 1))
   have hcont : Continuous (sineFun n) := by
@@ -95,7 +92,7 @@ theorem sineFun_memLp (n : ℕ) :
 -- compact interval `[0,1]`, so it is square-integrable for the restricted Lebesgue measure.
 /-- Each cosine Fourier mode belongs to `L²([0,1], λ)`. -/
 theorem cosineFun_memLp (n : ℕ) :
-    MemLp (cosineFun n) 2 unitIntervalMeasure := by
+    MemLp (cosineFun n) 2 volumeUnitInterval := by
   -- The cosine mode is continuous, hence strongly measurable on the interval measure.
   change MemLp (cosineFun n) 2 (volume.restrict (Set.Icc (0 : ℝ) 1))
   have hcont : Continuous (cosineFun n) := by
@@ -122,7 +119,7 @@ theorem cosineFun_memLp (n : ℕ) :
 -- so its square is integrable on `[0,1]`.
 /-- The constant Fourier mode belongs to `L²([0,1], λ)`. -/
 theorem constantFun_memLp :
-    MemLp constantFun 2 unitIntervalMeasure := by
+    MemLp constantFun 2 volumeUnitInterval := by
   change MemLp (fun _ : ℝ ↦ (1 : ℝ)) 2 (volume.restrict (Set.Icc (0 : ℝ) 1))
   exact memLp_const 1
 
@@ -169,19 +166,19 @@ def normalizedSystem : Mode → L2
   | .sine n => sine (n + 1)
   | .cosine n => cosine (n + 1)
 
-/-- Integrating against `unitIntervalMeasure` is the same as interval
+/-- Integrating against `volumeUnitInterval` is the same as interval
 integration on `0..1`. -/
 lemma integral_unitIntervalMeasure_eq_intervalIntegral {E : Type u} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (g : ℝ → E) :
-    ∫ x, g x ∂unitIntervalMeasure = ∫ x in 0..1, g x := by
+    ∫ x, g x ∂volumeUnitInterval = ∫ x in 0..1, g x := by
   -- Replace the `Icc` restriction by the a.e.-equal `Ioc` restriction used by interval integrals.
   have hrestrict : volume.restrict (Set.Ioc (0 : ℝ) 1) = volume.restrict (Set.Icc (0 : ℝ) 1) :=
     restrict_Ioc_eq_restrict_Icc
-  rw [unitIntervalMeasure, ← hrestrict, intervalIntegral.integral_of_le zero_le_one]
+  rw [volumeUnitInterval, ← hrestrict, intervalIntegral.integral_of_le zero_le_one]
 
 /-- Pairing an explicit `L²` representative with an arbitrary
 `L²([0,1], λ)` function is computed by an interval integral on `0..1`. -/
-lemma inner_toLp_eq_intervalIntegral {g : ℝ → ℝ} (hg : MemLp g 2 unitIntervalMeasure)
+lemma inner_toLp_eq_intervalIntegral {g : ℝ → ℝ} (hg : MemLp g 2 volumeUnitInterval)
     (f : L2) :
     ⟪hg.toLp g, f⟫_ℝ = ∫ x in 0..1, g x * f x := by
   rw [MeasureTheory.L2.inner_eq_integral_mul, ← integral_unitIntervalMeasure_eq_intervalIntegral]
@@ -192,7 +189,7 @@ lemma inner_toLp_eq_intervalIntegral {g : ℝ → ℝ} (hg : MemLp g 2 unitInter
 /-- The inner product of two explicit `L²` representatives is computed
 by the corresponding interval integral on `0..1`. -/
 lemma inner_toLp_toLp_eq_intervalIntegral {f g : ℝ → ℝ}
-    (hf : MemLp f 2 unitIntervalMeasure) (hg : MemLp g 2 unitIntervalMeasure) :
+    (hf : MemLp f 2 volumeUnitInterval) (hg : MemLp g 2 volumeUnitInterval) :
     ⟪hf.toLp f, hg.toLp g⟫_ℝ = ∫ x in 0..1, f x * g x := by
   rw [MeasureTheory.inner_toLp_eq_integral_mul hf hg,
     integral_unitIntervalMeasure_eq_intervalIntegral]
@@ -750,8 +747,8 @@ integrable on `(0,1]`. -/
 private lemma complexify_memLp_Ioc (f : L2) :
     MemLp (fun x ↦ (f x : ℂ)) 2 (volume.restrict (Set.Ioc (0 : ℝ) 1)) := by
   -- Rewrite the interval measure from `Icc` to the `Ioc` form used by `fourierCoeffOn`.
-  simpa [unitIntervalMeasure, restrict_Ioc_eq_restrict_Icc] using
-    ((Lp.memLp f).ofReal : MemLp (fun x ↦ (f x : ℂ)) 2 unitIntervalMeasure)
+  simpa [volumeUnitInterval, restrict_Ioc_eq_restrict_Icc] using
+    ((Lp.memLp f).ofReal : MemLp (fun x ↦ (f x : ℂ)) 2 volumeUnitInterval)
 
 /-- Multiplying the complexified function by a Fourier character keeps
 it integrable on `(0,1]`. -/
@@ -946,7 +943,7 @@ private lemma normalizedFourierTrigonometricSystem_orthogonal_eq_bot :
     one_smul, Complex.norm_real, Real.norm_eq_abs, sq_abs] at henergy
   rw [intervalIntegral.integral_of_le zero_le_one] at henergy
   have hrealMemLpIoc : MemLp (fun x : ℝ ↦ f x) 2 (volume.restrict (Set.Ioc (0 : ℝ) 1)) := by
-    simpa [unitIntervalMeasure, restrict_Ioc_eq_restrict_Icc] using (Lp.memLp f)
+    simpa [volumeUnitInterval, restrict_Ioc_eq_restrict_Icc] using (Lp.memLp f)
   have hsqInt : Integrable (fun x : ℝ ↦ f x ^ 2) (volume.restrict (Set.Ioc (0 : ℝ) 1)) :=
     hrealMemLpIoc.integrable_sq
   have hnonneg :
@@ -962,9 +959,9 @@ private lemma normalizedFourierTrigonometricSystem_orthogonal_eq_bot :
     -- Pointwise, a real square is zero exactly when the original value is zero.
     filter_upwards [hsqAeZero] with x hx
     exact eq_zero_of_pow_eq_zero hx
-  have hrealAeZero : (fun x : ℝ ↦ f x) =ᵐ[unitIntervalMeasure] 0 := by
+  have hrealAeZero : (fun x : ℝ ↦ f x) =ᵐ[volumeUnitInterval] 0 := by
     -- Convert the `(0,1]` statement back to the interval measure `[0,1]`.
-    simpa [unitIntervalMeasure, restrict_Ioc_eq_restrict_Icc] using hrealAeZeroIoc
+    simpa [volumeUnitInterval, restrict_Ioc_eq_restrict_Icc] using hrealAeZeroIoc
   exact Lp.eq_zero_iff_ae_eq_zero.mpr hrealAeZero
 
 -- Proof sketch: the closed linear span of the normalized trigonometric system contains the image

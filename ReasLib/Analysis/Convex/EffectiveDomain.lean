@@ -341,20 +341,17 @@ theorem finite_domain_nonempty_iff {f : E → EReal} :
   · rintro ⟨x, hx⟩
     exact ⟨x, mem_finite_domain_iff.mpr hx⟩
 
-/-- Membership in the finite domain is equivalent to avoiding both infinities. -/
-@[simp] theorem mem_finite_domain_iff_ne_top {f : E → EReal} {x : E} :
-    x ∈ finite_domain f ↔ f x ≠ ⊤ ∧ f x ≠ ⊥ :=
-  _root_.mem_finite_domain_iff
+attribute [simp] mem_finite_domain_iff
 
 /-- A point belongs to the finite domain exactly when its function value is a real coercion. -/
 theorem mem_finite_domain_iff_exists_real {f : E → EReal} {x : E} :
     x ∈ finite_domain f ↔ ∃ r : ℝ, f x = (r : EReal) := by
   constructor
   · intro hx
-    rcases (mem_finite_domain_iff_ne_top.mp hx) with ⟨h_top, h_bot⟩
+    rcases (mem_finite_domain_iff.mp hx) with ⟨h_top, h_bot⟩
     exact ⟨(f x).toReal, (EReal.coe_toReal h_top h_bot).symm⟩
   · rintro ⟨r, hr⟩
-    rw [mem_finite_domain_iff_ne_top]
+    rw [mem_finite_domain_iff]
     simp [hr]
 
 /-- A point is in the finite domain of the pointwise sum exactly when it is in the finite

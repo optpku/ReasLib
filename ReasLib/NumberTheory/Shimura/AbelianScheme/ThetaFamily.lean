@@ -46,9 +46,9 @@ lemma exists_factor_through_isogeny {k} [CommRing k] [IsArtinianRing k] {A B C} 
     simpa [eq_zero_iff_factors_zero_section] using (r (.id _)).1 (eq_zero_of_localization ·
       fun J _ ↦ (r _).2 (eq_zero_iff_factors_zero_section.1 (@h _ _ _ _ .of_quasiFinite
       (EssFiniteType.isNoetherianRing k _) (specOver.map ⟨_, by tauto⟩ ≫ ι) (by simp [o]))) ·)
-  peel exists_hom_of_rel g _ (by bound) (by simp) (H · · |>.elim (by aesop))
-    (.singleton f.1) (by simp) fun _ _ ⟨⟩ ↦ ⟨homMk (𝟙 _), rfl⟩
-  simp [this _ (𝟙 _)]
+  refine (exists_hom_of_rel g _ (by bound) (by simp) (H · · |>.elim (by aesop))
+    (.singleton f.1) (by simp) fun _ _ ⟨⟩ ↦ ⟨homMk (𝟙 _), rfl⟩).imp fun _ ↦ .imp_right fun h ↦ ?_
+  simp [h _ (𝟙 _)]
 
 /-- A locally quasi-finite surjective homomorphism of abelian schemes over a local ring is an
 isogeny: it is finite and flat (and surjective).
@@ -312,7 +312,8 @@ lemma FullStructure.exists_pullback [IsLocalHom φ] (e : y.FullStructure) : ∃ 
   simp [section_eq_zero_of_torsion y.smoothOfRelativeDimension (.of_map φ ↑m (by aesop))
     (by simp_all [← map_nsmul]) (h.isGroupBaseChange.pointEquiv.symm.map_eq_zero_iff.1 k)]), by
   simp [h.levelPoints_eq_pullSection, e.eta_eq], fun ι ↦ by
-  peel e.weil_pairing (ι.comp φ) with _ m x z a b H
+  refine (e.weil_pairing (ι.comp φ)).imp fun _ hε m x z a b ↦ ?_
+  have H := hε m x z a b
   obtain ⟨⟨_, c'⟩, ⟨_, d'⟩, P, L : IsLinearSystem (pow _ m), _, g, H⟩ :=
     e.exists_isTranslationLift a, e.exists_isTranslationLift b, isSectionLift_pullSections _
     h.schemeMap.w (h.lineBundle_pow_eq_pull m), .pi fun _ ↦ y.isProjEmbedding.1, H

@@ -38,7 +38,7 @@ noncomputable abbrev toClosedSubgroup (R : GrpObj.Restriction j)
     dsimp [MorphismProperty.inverseImage]
     have h :
         Over.Hom.left ((Grp.forget (Over S)).map R.hom) = Over.Hom.left j := by
-      simpa [R.hom_hom]
+      simp
     exact h ▸ (inferInstance : AlgebraicGeometry.IsClosedImmersion (Over.Hom.left j))
 
 /-- Regard a compatible restriction along an open immersion as an open subgroup scheme. -/
@@ -49,7 +49,7 @@ noncomputable abbrev toOpenSubgroup (R : GrpObj.Restriction j)
     dsimp [MorphismProperty.inverseImage]
     have h :
         Over.Hom.left ((Grp.forget (Over S)).map R.hom) = Over.Hom.left j := by
-      simpa [R.hom_hom]
+      simp
     exact h ▸ (inferInstance : AlgebraicGeometry.IsOpenImmersion (Over.Hom.left j))
 
 end CategoryTheory.GrpObj.Restriction
@@ -165,7 +165,7 @@ theorem toClosedSubgroup_inclusion (F : GrpObj.Factorization j)
     [AlgebraicGeometry.IsClosedImmersion j.left] :
     HEq F.toClosedSubgroup.inclusion j := by
   -- Local instance justification (proof-local temporary data): the closed immersion makes `j.left` monic for the generic construction.
-  letI : Mono j := Over.mono_of_mono_left j
+  let : Mono j := Over.mono_of_mono_left j
   simpa [toClosedSubgroup] using
     Restriction.toClosedSubgroup_inclusion F.toRestriction
 
@@ -182,7 +182,7 @@ theorem toOpenSubgroup_inclusion (F : GrpObj.Factorization j)
     [AlgebraicGeometry.IsOpenImmersion j.left] :
     HEq F.toOpenSubgroup.inclusion j := by
   -- Local instance justification (proof-local temporary data): the open immersion makes `j.left` monic for the generic construction.
-  letI : Mono j := Over.mono_of_mono_left j
+  let : Mono j := Over.mono_of_mono_left j
   simpa [toOpenSubgroup] using
     Restriction.toOpenSubgroup_inclusion F.toRestriction
 
@@ -198,7 +198,7 @@ open CategoryTheory.GrpObj
 theorem toFactorization_toClosedSubgroup (K : ClosedSubgroup G) :
     K.toFactorization.toClosedSubgroup = K := by
   -- Local instance justification (proof-local temporary data): the closed subgroup inclusion is monic during the generic round trip.
-  letI : Mono K.inclusion := Over.mono_of_mono_left K.inclusion
+  let : Mono K.inclusion := Over.mono_of_mono_left K.inclusion
   have h :
       K.toFactorization.toClosedSubgroup = K.toRestriction.toClosedSubgroup := by
     simpa [toFactorization, Factorization.toClosedSubgroup] using
@@ -218,7 +218,7 @@ open CategoryTheory.GrpObj
 theorem toFactorization_toOpenSubgroup (K : OpenSubgroup G) :
     K.toFactorization.toOpenSubgroup = K := by
   -- Local instance justification (proof-local temporary data): the open subgroup inclusion is monic during the generic round trip.
-  letI : Mono K.inclusion := Over.mono_of_mono_left K.inclusion
+  let : Mono K.inclusion := Over.mono_of_mono_left K.inclusion
   have h :
       K.toFactorization.toOpenSubgroup = K.toRestriction.toOpenSubgroup := by
     simpa [toFactorization, Factorization.toOpenSubgroup] using
@@ -240,7 +240,7 @@ theorem closedSubgroup_iff_factorization {S : Scheme.{u}} {H G : Over S}
     exact ⟨R.toFactorization⟩
   · rintro ⟨F⟩
     -- Local instance justification (proof-local temporary data): the closed immersion makes `j.left` monic for the generic construction.
-    letI : Mono j := Over.mono_of_mono_left j
+    let : Mono j := Over.mono_of_mono_left j
     exact ⟨F.toRestriction⟩
 
 /-- An open immersion into a group scheme admits a compatible group-object restriction exactly
@@ -253,7 +253,7 @@ theorem openSubgroup_iff_factorization {S : Scheme.{u}} {H G : Over S}
     exact ⟨R.toFactorization⟩
   · rintro ⟨F⟩
     -- Local instance justification (proof-local temporary data): the open immersion makes `j.left` monic for the generic construction.
-    letI : Mono j := Over.mono_of_mono_left j
+    let : Mono j := Over.mono_of_mono_left j
     exact ⟨F.toRestriction⟩
 
 end AlgebraicGeometry

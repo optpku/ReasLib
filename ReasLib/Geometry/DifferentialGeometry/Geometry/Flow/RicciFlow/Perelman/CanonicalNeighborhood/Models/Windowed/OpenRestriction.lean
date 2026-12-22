@@ -57,8 +57,8 @@ def WindowedModelWitness.ofRestrictOpen
       y ∈ W.embedding.source
     simp only [mem_univ, and_true]
   have hball : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps) ⊆ W.embedding.source :=
-    (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius eps ≤ modelRadius eps + 1)).trans
+      (Real.invSqrt eps) ⊆ W.embedding.source :=
+    (riemannianClosedBallOf_mono _ _ (by linarith : Real.invSqrt eps ≤ Real.invSqrt eps + 1)).trans
       W.buffered_ball
   refine
     { eps_pos := W.eps_pos
@@ -95,11 +95,11 @@ def WindowedModelWitness.ofRestrictOpen
     rfl
   · intro y hy
     rw [DifferentialGeometry.riemannianBallOf_eq_image_restrictOpen_of_isClosed _
-      U hU x (modelRadius eps - 1)] at hy
+      U hU x (Real.invSqrt eps - 1)] at hy
     obtain ⟨z, hz, rfl⟩ := hy
     have hz' : z ∈ riemannianBallOf
         (rescaledMetric (solutionOnRestrictOpen S U) t ((solutionOnRestrictOpen S U).scalar t x)
-          W.scalar_pos 0) x (modelRadius eps - 1) := by
+          W.scalar_pos 0) x (Real.invSqrt eps - 1) := by
       rw [hmetric]
       exact hz
     obtain ⟨w, hw, hweq⟩ := W.source_capture hz'

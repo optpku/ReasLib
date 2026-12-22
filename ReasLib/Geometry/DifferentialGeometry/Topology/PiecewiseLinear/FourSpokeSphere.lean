@@ -15,17 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem exists_planar_coordinates_of_isPLBall_two {D : Set E} (hD : IsPLBall 2 D) :
-    ∃ (J : Set (EuclideanSpace ℝ (Fin 2))) (σ : E → EuclideanSpace ℝ (Fin 2)),
-      IsPLSphere 1 J ∧ IsPLHomeomorphOn σ D (closure (Schoenflies.inside J)) := by
-  obtain ⟨T, hT, hcard, -, -, -⟩ := exists_affineIndependent_openSimplex_subset
-    (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1)
-    (0 : EuclideanSpace ℝ (Fin 2)) (Filter.univ_mem : univ ∈ 𝓝 (0 : EuclideanSpace ℝ (Fin 2)))
-  have hC := (isPLBall_convexHull_of_affineIndependent T hT hcard).isPLSphere_frontier
-  obtain ⟨u, hu⟩ := hD
-  obtain ⟨v, hv⟩ := isPLBall_closure_inside_of_isPLSphere_one hC
-  exact ⟨_, _, hC, hu.symm.trans hv⟩
-
 theorem exists_isPLHomeomorphOn_fourSpokeSphere {Λ : Set E} {Λ' : Set F} {t : E → ℝ}
     {t' : F → ℝ} {ℓ : E → ℝ} (hℓ : Continuous ℓ) {uP uN : (Fin 3 → ℝ) → E}
     {u'P u'N : (Fin 3 → ℝ) → F}

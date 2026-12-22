@@ -27,15 +27,12 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ancientLimitScalarBarrierTopology : TopologicalSpace F.M := F.topology
-local instance ancientLimitScalarBarrierCharted : ChartedSpace H F.M := F.charted
-local instance ancientLimitScalarBarrierSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientLimitScalarBarrierC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-local instance ancientLimitScalarBarrierSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientLimitScalarBarrierT2 : T2Space F.M := F.t2
-local instance ancientLimitScalarBarrierTangentT2 : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : Real}
 

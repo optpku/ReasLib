@@ -563,7 +563,6 @@ theorem MemW1pWitness.weakGrad_eq_on_eq {Ω : Set E} (hΩ : IsOpen Ω)
   filter_upwards [(hu.sub_of_one_le hp hv).weakGrad_zero_on_zeroSet hΩ hp] with x hx h
   exact sub_eq_zero.mp (hx (sub_eq_zero.mpr h))
 
-@[deprecated_arg hu_meas _hu_meas (since := "2026-12-16")]
 theorem weakGrad_ae_eq_zero_on_zeroSet
     {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
     (hu : MemW1p 2 u Ω)

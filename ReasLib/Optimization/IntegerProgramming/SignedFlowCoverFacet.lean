@@ -258,7 +258,7 @@ theorem coupledPoint_mem_stageFace_insert_released
     · intro j
       by_cases hji : j = i
       · subst hji
-        simp [p, hiC]
+        simp [p]
       · by_cases hjC : j ∈ C
         · simp [p, hji, hjC]
         · simp [p, hji, hjC]
@@ -307,26 +307,26 @@ theorem coupledPoint_mem_stageFace_insert_released
                 rw [← Finset.sum_erase_add (s := C) (f := a) hj0C]
                 ring
       have hheadEq :
-          ∑ j ∈ headIndices k, p.2 j = ∑ j ∈ C, p.2 j := by
-        have hCsubset : C ⊆ headIndices k := by
+          ∑ j ∈ Finset.finPrefix k, p.2 j = ∑ j ∈ C, p.2 j := by
+        have hCsubset : C ⊆ Finset.finPrefix k := by
           intro j hj
-          exact (mem_headIndices_iff k j).2 (hCsub hj)
+          exact (@Finset.mem_finPrefix _ k j).2 (hCsub hj)
         calc
-          ∑ j ∈ headIndices k, p.2 j
-              = ∑ j ∈ C, p.2 j + ∑ j ∈ headIndices k \ C, p.2 j := by
+          ∑ j ∈ Finset.finPrefix k, p.2 j
+              = ∑ j ∈ C, p.2 j + ∑ j ∈ Finset.finPrefix k \ C, p.2 j := by
                   simpa [add_comm] using
                     (Finset.sum_sdiff
                       (s₁ := C)
-                      (s₂ := headIndices k)
+                      (s₂ := Finset.finPrefix k)
                       (f := fun j ↦ p.2 j)
                       hCsubset).symm
           _ = ∑ j ∈ C, p.2 j := by
                 have hzero :
-                    ∑ j ∈ headIndices k \ C, p.2 j = 0 := by
+                    ∑ j ∈ Finset.finPrefix k \ C, p.2 j = 0 := by
                   refine Finset.sum_eq_zero ?_
                   intro j hj
                   have hjHead : j.1 < k := by
-                    exact (mem_headIndices_iff k j).mp
+                    exact (@Finset.mem_finPrefix _ k j).mp
                       ((Finset.mem_sdiff.mp hj).1)
                   have hjC : j ∉ C := (Finset.mem_sdiff.mp hj).2
                   have hji : j ≠ i := by
@@ -359,7 +359,7 @@ theorem coupledPoint_mem_stageFace_insert_released
           exact False.elim (hiNotTail hiTail)
       -- The added tail flow is mirrored on the anchor, so the mixed balance stays tight.
       calc
-        (∑ j ∈ headIndices k, p.2 j) -
+        (∑ j ∈ Finset.finPrefix k, p.2 j) -
             ∑ j ∈ tailIndices k, p.2 j
             = (C.sum a - lam + t) - t := by rw [hheadEq, hsumC, htailEq]
         _ = b := by
@@ -455,7 +455,7 @@ theorem coupledPoint_mem_stageFace_insert_released
         ∑ j ∈ C, max (a j - lam) 0 * (1 - p.1 j) = 0 := by
       refine Finset.sum_eq_zero ?_
       intro j hj
-      simp [p, hj, hiC]
+      simp [p, hj]
     -- The stage value is the cover sum `b + t` minus the released-tail sum `t`.
     rw [stageValue, hsumC, hsumReleased', hpenalty, hcover]
     ring
@@ -523,30 +523,30 @@ theorem liftedPoint_mem_stageFace
       · by_cases hjC : j ∈ C
         · simpa [p, hji, hjC] using ha_nonneg j
         · simp [p, hji, hjC]
-    · have hCsubset : C ⊆ headIndices k := by
+    · have hCsubset : C ⊆ Finset.finPrefix k := by
         intro j hj
-        exact (mem_headIndices_iff k j).2 (hCsub hj)
+        exact (@Finset.mem_finPrefix _ k j).2 (hCsub hj)
       have hheadEq :
-          ∑ j ∈ headIndices k, p.2 j = C.sum a := by
+          ∑ j ∈ Finset.finPrefix k, p.2 j = C.sum a := by
         calc
-          ∑ j ∈ headIndices k, p.2 j =
+          ∑ j ∈ Finset.finPrefix k, p.2 j =
               (∑ j ∈ C, p.2 j) +
-                ∑ j ∈ headIndices k \ C, p.2 j := by
+                ∑ j ∈ Finset.finPrefix k \ C, p.2 j := by
                   simpa [add_comm] using
                     (Finset.sum_sdiff
                       (s₁ := C)
-                      (s₂ := headIndices k)
+                      (s₂ := Finset.finPrefix k)
                       (f := fun j ↦ p.2 j)
                       hCsubset).symm
           _ = C.sum a := by
             rw [hsumC]
             have hzero :
-                ∑ j ∈ headIndices k \ C, p.2 j = 0 := by
+                ∑ j ∈ Finset.finPrefix k \ C, p.2 j = 0 := by
               refine Finset.sum_eq_zero ?_
               intro j hj
               have hjC : j ∉ C := (Finset.mem_sdiff.mp hj).2
               have hjHead : j.1 < k :=
-                (mem_headIndices_iff k j).mp (Finset.mem_sdiff.mp hj).1
+                (@Finset.mem_finPrefix _ k j).mp (Finset.mem_sdiff.mp hj).1
               have hji : j ≠ i := by
                 intro hEq
                 subst hEq
@@ -841,7 +841,7 @@ theorem stageSet_finrank_insert_released
     intro heY
     have hzero :=
       (mem_stageCoordinateSubmodule_iff k S eY).1 heY i hiTail hiS
-    simpa [eY] using hzero
+    simp [eY] at hzero
   have hKnewEq : Knew = Kold ⊔ Submodule.span ℝ {eY} := by
     apply le_antisymm
     · intro p hp
@@ -869,7 +869,7 @@ theorem stageSet_finrank_insert_released
           by_cases hji : j = i
           · subst hji
             simp [p0, eY]
-          · simp [p0, eY, Pi.single_eq_of_ne hji]
+          · simp [p0, eY]
       rw [hpDecomp]
       exact (Kold ⊔ Submodule.span ℝ {eY}).add_mem hp0Sup hlineSup
     · refine sup_le hKoldLe ?_
@@ -1366,7 +1366,7 @@ theorem stageFacet_insert_released_lifted
     intro hpLam
     have hzero := hAffineZSelectorZero hpLam
     change X pLam = 0 at hzero
-    simpa [X, pLam, selectorCoordinate] using hzero
+    simp [X, pLam, selectorCoordinate] at hzero
   let G : Set ((Fin n → ℝ) × (Fin n → ℝ)) := insert pLam Z
   let profileMap :=
     flowCoordinate (n := n) i -

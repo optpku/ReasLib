@@ -40,21 +40,6 @@ variable {A A' B B' : Type u}
 variable [CommRing A] [CommRing A'] [CommRing B] [CommRing B']
 variable [Algebra A B] [Algebra A' B']
 
-/-- The image of an index for a basic form under a ring homomorphism. -/
-def generatorMap (b : B →+* B') (p : ℕ) : Generator B p → Generator B' p :=
-  fun x ↦ (b x.1, fun i ↦ b (x.2 i))
-
-/-- The semilinear map on free basic-form modules induced by a map of total rings. -/
-def freeMap (b : B →+* B') (p : ℕ) : Free B p →ₛₗ[b] Free B' p :=
-  (Finsupp.lmapDomain B' B' (generatorMap b p)).comp
-    (Finsupp.mapRange.linearMap b.toSemilinearMap)
-
-/-- The free basic-form map applies the total-ring map to coefficients and entries. -/
-theorem freeMap_single (b : B →+* B') (p : ℕ) (x : Generator B p) (c : B) :
-    freeMap b p (Finsupp.single x c) =
-      Finsupp.single (generatorMap b p x) (b c) := by
-  simp [freeMap]
-
 private theorem freeMap_id (p : ℕ) (x : Free B p) :
     freeMap (RingHom.id B) p x = x := by
   induction x using Finsupp.induction_linear with
@@ -74,12 +59,12 @@ private theorem freeMap_comp {C : Type u} [CommRing C]
 theorem relations_map (a : A →+* A') (b : B →+* B')
     (h : (algebraMap A' B').comp a = b.comp (algebraMap A B)) (p : ℕ) :
     relations A B p ≤ (relations A' B' p).comap (freeMap b p) := by
-  letI := a.toAlgebra
-  letI := b.toAlgebra
-  letI := ((algebraMap A' B').comp a).toAlgebra
-  letI : IsScalarTower A A' B' := IsScalarTower.of_algebraMap_eq' rfl
-  letI : IsScalarTower A B B' := IsScalarTower.of_algebraMap_eq' h
-  letI : SMulCommClass A' B B' := SMulCommClass.of_commMonoid A' B B'
+  let := a.toAlgebra
+  let := b.toAlgebra
+  let := ((algebraMap A' B').comp a).toAlgebra
+  let : IsScalarTower A A' B' := IsScalarTower.of_algebraMap_eq' rfl
+  let : IsScalarTower A B B' := IsScalarTower.of_algebraMap_eq' h
+  let : SMulCommClass A' B B' := SMulCommClass.of_commMonoid A' B B'
   let κ := KaehlerDifferential.map A A' B B'
   obtain ⟨F, hF⟩ : ∃ F : exteriorPower.form B Ω[B⁄A] p →ₛₗ[b]
       exteriorPower.form B' Ω[B'⁄A'] p,
@@ -243,8 +228,8 @@ theorem formMapApp_basic {a : A ⟶ A'} {f : A ⟶ B} {f' : A' ⟶ B'} {b : B �
     (sq : CommSq a f f' b) (p : ℕ) (b₀ : B) (bs : Fin p → B) :
     formMapApp sq p (basic f p b₀ bs) =
       basic f' p (b b₀) (fun i ↦ b (bs i)) := by
-  letI := f.hom.toAlgebra
-  letI := f'.hom.toAlgebra
+  let := f.hom.toAlgebra
+  let := f'.hom.toAlgebra
   exact KaehlerDifferential.DeRham.formMap_basic a.hom b.hom (hom_comm sq) p b₀ bs
 
 /-- The categorical term map acts entrywise on basic forms. -/
@@ -265,7 +250,7 @@ theorem idSquare (f : A ⟶ B) : CommSq (𝟙 A) f f (𝟙 B) := ⟨by simp⟩
 /-- The form map for an identity square is pointwise the identity. -/
 theorem formMapApp_id_apply (f : A ⟶ B) (p : ℕ) (x : form f p) :
     formMapApp (idSquare f) p x = x := by
-  letI := f.hom.toAlgebra
+  let := f.hom.toAlgebra
   refine Submodule.Quotient.induction_on _ x fun y ↦ ?_
   change Submodule.Quotient.mk
     (KaehlerDifferential.DeRham.freeMap (RingHom.id B) p y) = Submodule.Quotient.mk y
@@ -284,9 +269,9 @@ theorem formMapApp_comp_apply {a : A ⟶ A'} {a' : A' ⟶ A''}
     (p : ℕ) (x : form f p) :
     formMapApp sq' p (formMapApp sq p x) =
       formMapApp (CommSq.horiz_comp sq sq') p x := by
-  letI := f.hom.toAlgebra
-  letI := f'.hom.toAlgebra
-  letI := f''.hom.toAlgebra
+  let := f.hom.toAlgebra
+  let := f'.hom.toAlgebra
+  let := f''.hom.toAlgebra
   refine Submodule.Quotient.induction_on _ x fun y ↦ ?_
   change Submodule.Quotient.mk (KaehlerDifferential.DeRham.freeMap b'.hom p
       (KaehlerDifferential.DeRham.freeMap b.hom p y)) =

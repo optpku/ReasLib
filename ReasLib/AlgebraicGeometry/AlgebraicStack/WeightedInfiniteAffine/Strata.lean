@@ -32,8 +32,6 @@ corresponding invariant locus, and records the gerbe, partition, and coarseness 
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Scheme Limits
 open AlgebraicGeometry.AlgebraicStack
 open AlgebraicGeometry.GroupoidAlgebraicSpace
@@ -76,7 +74,7 @@ def finiteLocusFromCoord (k : Type u) [Field k] (i : ℕ) :
   algebraMap (coordRing k) (finiteLocusRing k i)
 
 /-- The locally closed locus of `𝒳_i` as a scheme over `Spec k`. -/
-def finiteLocus (k : Type u) [Field k] (i : ℕ) : Over (base k) :=
+def finiteLocus (k : Type u) [Field k] (i : ℕ) : Over (Spec (.of k)) :=
   OverSpec.affine (CommRingCat.ofHom (finiteLocusAlgebraMap k i))
 
 /-- The vanishing ideal of all coordinates, cutting out the origin. -/
@@ -92,17 +90,13 @@ def infinityLocusAlgebraMap (k : Type u) [Field k] : k →+* infinityLocusRing k
   algebraMap k (infinityLocusRing k)
 
 /-- The origin locus `𝒳_∞` as a scheme over `Spec k`. -/
-def infinityLocus (k : Type u) [Field k] : Over (base k) :=
+def infinityLocus (k : Type u) [Field k] : Over (Spec (.of k)) :=
   OverSpec.affine (CommRingCat.ofHom (infinityLocusAlgebraMap k))
 
 /-- The representing `𝔾ₘ`-invariant locus of a stratum, as a scheme over `Spec k`. -/
-def locus (k : Type u) [Field k] (i : StratumIndex) : Over (base k) :=
+def locus (k : Type u) [Field k] (i : StratumIndex) : Over (Spec (.of k)) :=
   match i with
   | StratumIndex.ofNat n => finiteLocus k n
   | StratumIndex.inf => infinityLocus k
-
-/-- A stratum locus as an algebraic space over the terminal algebraic space. -/
-def locusAsOver (k : Type u) [Field k] (i : StratumIndex) : Over (terminalSpace k) :=
-  Over.mk (AlgebraicSpace.ofOverMap (toTerminal k (locus k i)))
 
 end AlgebraicGeometry.AlgebraicStack.WeightedInfiniteAffine

@@ -609,7 +609,7 @@ theorem HasStageJetConvergence.inv_cov_comp_tail
   let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
   intro y hy
   have hyBig : y ∈ Lphi.hatSourceBall inp.decay P r k :=
-    cball_subset_of_le (hRS.trans (hST.trans hTr)).le hy
+    _root_.Metric.closedBall_subset_closedBall (hRS.trans (hST.trans hTr)).le hy
   obtain ⟨alpha, z, hzy, hzbuffer⟩ := hcover k y hyBig
   let chiK := NormalCoordinates.normalChartAt (I := I) Yk.metric
     (seqCenterD inp.decay P Lphi k (alpha.1 : Nat))

@@ -11,7 +11,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
@@ -273,14 +272,6 @@ theorem boundaryTrace_eLpNorm_le_of_bound
       boundaryTotalMeasure (n := n) (M := M) g ^ p.toReal⁻¹ *
         ENNReal.ofReal C :=
   boundaryRestrict_eLpNorm_le_of_bound (n := n) (M := M) g p hu hC
-
-omit [IsManifold (𝓡∂ n) ∞ M] in
-theorem boundaryTrace_eq_restrict
-    {u : M → ℝ} :
-    boundaryTrace (n := n) (M := M) u =
-      fun x : BoundaryManifold (modelWithCornersEuclideanHalfSpace n) M =>
-        u (x : M) :=
-  boundaryTrace_eq_restrict_of_continuous (n := n) (M := M)
 
 theorem boundaryTrace_memLp_of_contMDiff
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]

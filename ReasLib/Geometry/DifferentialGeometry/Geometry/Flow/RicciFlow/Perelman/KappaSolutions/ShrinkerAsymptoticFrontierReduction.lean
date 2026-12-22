@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.RankKernel
 import Mathlib.Analysis.Matrix.Order
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -64,28 +63,22 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-local instance terminalDefectC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitT2
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def TerminalReactionDefectVanishing (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0
-
 
 theorem terminalReactionDefectVanishing_iff :
     TerminalReactionDefectVanishing (I := I) F ↔
       ∀ x : F.M, ricciReactionDefectAt (I := I) (F.S.base.metric 0) x = 0 :=
   Iff.rfl
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
@@ -97,7 +90,6 @@ theorem terminalCurvatureImageAt_eq_metricRm04_form (x : F.M) :
       curvatureOperatorImageAt (I := I) (F.S.base.metric 0) x A)
     (Subtype.ext (metricRm04_apply (I := I) (M := F.M) (F.S.base.metric 0) x))
 
-
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
     terminalCurvatureRankAt (I := I) F x =
@@ -107,7 +99,6 @@ theorem terminalCurvatureRankAt_eq_finrank_metricRm04_form (x : F.M) :
   refine congrArg
     (fun s : Submodule ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) => Module.finrank ℝ s) ?_
   exact terminalCurvatureImageAt_eq_metricRm04_form (I := I) F x
-
 
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_of_finrank_metricRm04_form (x : F.M)

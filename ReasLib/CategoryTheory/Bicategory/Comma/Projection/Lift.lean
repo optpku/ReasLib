@@ -39,9 +39,6 @@ variable {F : A ⥤ᵖ C} {G : B ⥤ᵖ C}
 
 section LiftImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- The object of a colax comma bicategory induced by two pseudofunctors and an
 oplax comparison between their composites. -/
 def liftObj (P : D ⥤ᵖ A) (Q : D ⥤ᵖ B)

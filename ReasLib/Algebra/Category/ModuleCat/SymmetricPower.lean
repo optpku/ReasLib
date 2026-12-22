@@ -9,13 +9,14 @@ Mathematical reference: https://stacks.math.columbia.edu/
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import ReasLib.LinearAlgebra.TensorPower.Symmetric.UFin
+public import ReasLib.Data.Fin.Lift
+public import Mathlib.LinearAlgebra.TensorPower.Symmetric
 
 /-!
 # Symmetric powers in `ModuleCat`
 
 This file bundles finite symmetric tensor powers as objects and functors in the category of
-modules.  The finite index is `SymmetricPower.UFin n`, so its universe follows the coefficient
+modules.  The finite index is `Fin.Lift n`, so its universe follows the coefficient
 ring without exposing `ULift` in downstream statements.
 -/
 
@@ -35,14 +36,14 @@ variable {R : Type u} [CommRing R]
 /-- The degree-`n` symmetric tensor power of an object of `ModuleCat R`. -/
 @[stacks 01CG "symmetric power of a module"]
 def symmetricPower (M : ModuleCat.{v} R) (n : ℕ) : ModuleCat.{max u v} R :=
-  ModuleCat.of R (Sym[R] (SymmetricPower.UFin n) M)
+  ModuleCat.of R (Sym[R] (Fin.Lift n) M)
 
 namespace symmetricPower
 
 /-- The universal pure symmetric tensor in the degree-`n` symmetric power of `M`. -/
 @[stacks 01CG "pure symmetric tensor"]
 noncomputable def mk {M : ModuleCat.{v} R} {n : ℕ} :
-    MultilinearMap R (fun _ : SymmetricPower.UFin n ↦ M) (M.symmetricPower n) :=
+    MultilinearMap R (fun _ : Fin.Lift n ↦ M) (M.symmetricPower n) :=
   SymmetricPower.tprod R
 
 end symmetricPower

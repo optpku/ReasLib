@@ -34,15 +34,6 @@ theorem subset_or_disjoint_of_isPreconnected_of_locally_subset {A P : Set X}
   · exact Or.inl h
   · exact Or.inr (Set.disjoint_left.mpr fun y hyA hyP => hsep y hyA hyP (h hyA))
 
-theorem mem_frontier_union_of_notMem {A B : Set X} (hB : IsClosed B) {q : X}
-    (hq : q ∈ frontier A) (hqB : q ∉ B) : q ∈ frontier (A ∪ B) := by
-  refine ⟨closure_mono subset_union_left hq.1, fun hqi => hq.2 ?_⟩
-  refine mem_interior.mpr ⟨interior (A ∪ B) ∩ Bᶜ, fun z hz => ?_,
-    isOpen_interior.inter hB.isOpen_compl, ⟨hqi, hqB⟩⟩
-  rcases interior_subset hz.1 with h | h
-  · exact h
-  · exact absurd h hz.2
-
 theorem union_closure_sdiff_eq_of_subset {S T : Set X} (hS : IsClosed S) (hT : T ⊆ S) :
     T ∪ closure (S \ T) = S := by
   refine Subset.antisymm (union_subset hT (closure_minimal sdiff_subset hS)) fun z hz => ?_

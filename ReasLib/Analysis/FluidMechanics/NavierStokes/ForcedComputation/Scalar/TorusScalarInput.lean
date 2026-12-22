@@ -2,7 +2,13 @@
 Source: https://github.com/openai/math
 -/
 
-/- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/TorusScalarInput.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+/-
+Adapted from openai/math at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0),
+lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/TorusScalarInput.lean.
+The Laplacian smoothness result combines the proofs in Scalar/PlaneTimeRegularity.lean,
+Scalar/TorusHeatBoundaryRegularity.lean and Detector/ExpandingMassCutoff.lean under
+the same ForcedComputation directory.
+-/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarPeriodicProperties
 
 namespace OAI
@@ -24,6 +30,10 @@ open scoped ContDiff
 
 def scalarLaplacian (w : Plane → ℝ) (x : Plane) : ℝ :=
   ∑ j : Fin 2, spatialD j (spatialD j w) x
+
+theorem scalarLaplacian_smooth {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) :
+    ContDiff ℝ ∞ (scalarLaplacian f) :=
+  ContDiff.sum (fun j _ => spatialD_smooth j (spatialD_smooth j hf))
 
 def scalarGenerator (ν : ℝ) (a : Plane → Plane) (w : Plane → ℝ) (x : Plane) : ℝ :=
   ν * scalarLaplacian w x - fderiv ℝ w x (a x)

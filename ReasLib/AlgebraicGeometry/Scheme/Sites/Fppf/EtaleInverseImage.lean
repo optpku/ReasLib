@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.AbelianPushforward
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf
@@ -46,19 +47,6 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Scheme.FppfEtale
-
-/-- Direct image of abelian small-étale sheaves along a morphism of schemes. -/
-abbrev smallPushforwardAb {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1} ⥤
-      Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  (smallEtalePullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-    Y.smallEtaleTopology X.smallEtaleTopology
-
-/-- `smallPushforwardAb` is sheaf pushforward along `smallEtalePullback`. -/
-theorem smallPushforwardAb_eq {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    smallPushforwardAb f =
-      (smallEtalePullback f).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        Y.smallEtaleTopology X.smallEtaleTopology := rfl
 
 /-- Direct image of abelian sheaves along a morphism of schemes on the big fppf slices. -/
 abbrev fppfPushforwardAb {X Y : Scheme.{u}} (f : X ⟶ Y) :

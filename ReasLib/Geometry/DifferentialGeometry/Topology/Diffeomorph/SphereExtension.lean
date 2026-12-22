@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology.Manifold
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 
-private local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem exists_norm_preserving_extension_of_positive_radial_derivative
     (f : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (v : S2)

@@ -32,9 +32,9 @@ theorem isIntegrallyClosedIn_range_iff (f : R →+* S) :
     IsIntegrallyClosedIn f.range S ↔
       (letI : Algebra R S := f.toAlgebra
        integralClosure R S = ⊥) := by
-  letI : Algebra R S := f.toAlgebra
-  letI : Algebra R f.range := f.rangeRestrict.toAlgebra
-  letI : IsScalarTower R f.range S := .of_algebraMap_eq fun _ ↦ rfl
+  let : Algebra R S := f.toAlgebra
+  let : Algebra R f.range := f.rangeRestrict.toAlgebra
+  let : IsScalarTower R f.range S := .of_algebraMap_eq fun _ ↦ rfl
   constructor
   · intro h
     apply le_antisymm
@@ -46,7 +46,7 @@ theorem isIntegrallyClosedIn_range_iff (f : R →+* S) :
       simpa [RingHom.algebraMap_toAlgebra] using hx''
     · exact bot_le
   · intro h
-    letI : Algebra.IsIntegral R f.range :=
+    let : Algebra.IsIntegral R f.range :=
       ⟨f.rangeRestrict.isIntegral_of_surjective f.rangeRestrict_surjective⟩
     rw [Subring.isIntegrallyClosedIn_iff]
     intro x hx

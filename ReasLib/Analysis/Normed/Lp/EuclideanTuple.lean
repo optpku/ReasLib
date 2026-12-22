@@ -49,7 +49,7 @@ private def rawToPiLp : ((i : ι) → Ei i) ≃L[ℝ] PiLp 2 Ei :=
 -- Local declaration justification: the scalar norm law, completeness and Riesz evaluation use the transported
 -- ℓ² metric on raw tuples. Select it over the ordinary Pi norm in this section.
 -- Local instance justification (noncanonical choice): the raw tuple Riesz map uses the transported PiLp 2 norm and pairing.
-local instance (priority := 2000) : SeminormedAddCommGroup ((i : ι) → Ei i) :=
+local instance (priority := 2000) rawTupleSeminormedAddCommGroup : SeminormedAddCommGroup ((i : ι) → Ei i) :=
   rawTupleNormedAddCommGroup.toSeminormedAddCommGroup
 
 /-- The usual pointwise scalar action satisfies the normed-space law for the transported ℓ² norm. -/
@@ -77,11 +77,7 @@ local instance (priority := 2000) : SeminormedAddCommGroup ((i : ι) → Ei i) :
         (inner ℝ
           (WithLp.toLp 2 x : PiLp 2 Ei)
           (WithLp.toLp 2 x : PiLp 2 Ei))
-    simpa using
-      (InnerProductSpace.norm_sq_eq_re_inner
-        (𝕜 := ℝ)
-        (E := PiLp 2 Ei)
-        (WithLp.toLp 2 x : PiLp 2 Ei))
+    simp
   · intro x y
     simpa using
       (real_inner_comm

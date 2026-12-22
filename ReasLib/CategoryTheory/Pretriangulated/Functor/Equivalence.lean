@@ -111,7 +111,6 @@ theorem selfShiftMap_apply (e : C ≌ D) [e.functor.CommShift ℤ]
     e.selfShiftMap h n f =
       h.inv ≫ ShiftedHom.map f e.functor ≫ (shiftFunctor D n).map h.hom := rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- An equivalence induces a bijection on every shifted self-Hom set. -/
 theorem selfShiftMap_bijective (e : C ≌ D) [e.functor.CommShift ℤ]
     {X : C} {Y : D} (h : e.functor.obj X ≅ Y) (n : ℤ) :
@@ -146,7 +145,7 @@ theorem kernel_le_isZero_of_image_isWeakGenerator
     (adj : F ⊣ G) (E : C) (h_generator : IsWeakGenerator (F.obj E)) :
     G.kernel ≤ IsZero := by
   -- Only the source lacks specified zero morphisms; use those induced by its zero object.
-  letI : HasZeroMorphisms C := HasZeroObject.zeroMorphismsOfZeroObject
+  let : HasZeroMorphisms C := HasZeroObject.zeroMorphismsOfZeroObject
   intro K hK
   by_contra h
   obtain ⟨n, f, hf⟩ := h_generator h

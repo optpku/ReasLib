@@ -87,7 +87,6 @@ theorem eLpNorm_chartPulledWeighted_le_of_ae_zero_off_chartCutoffSupport_uniform
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-@[deprecated_arg hK_meas _hK_meas (since := "2026-12-15")]
 theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
     (g : SmoothRiemannianMetric I M) (α : M) {w : EuclN → ℝ}
     {K : Set EuclN} (hK_compact : IsCompact K) (_hK_meas : MeasurableSet K)

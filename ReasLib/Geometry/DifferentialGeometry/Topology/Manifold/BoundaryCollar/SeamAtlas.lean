@@ -16,7 +16,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Manifold.Collar.seamIntervalFact
 
 theorem exists_boundaryAttachment_signed_seam
     {n : ℕ} {M : Type*} [TopologicalSpace M]

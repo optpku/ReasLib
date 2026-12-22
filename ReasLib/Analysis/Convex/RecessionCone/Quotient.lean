@@ -43,8 +43,7 @@ lemma linealityQuotientCoordinateMap_ker (P : Set (Fin n → ℝ)) :
     LinearMap.ker (linealityQuotientCoordinateMap P) = linealitySubmodule ℝ P := by
   -- The canonical quotient coordinates are injective on the quotient, so composing them with the
   -- quotient map does not enlarge the kernel.
-  simpa [linealityQuotientCoordinateMap] using
-    quotient_coordinate_map_ker_eq_submodule (U := linealitySubmodule ℝ P)
+  simp [linealityQuotientCoordinateMap]
 
 /-- mapping a finitely generated recession cone through the quotient
 coordinates maps the seed generators pointwise. -/
@@ -163,7 +162,7 @@ lemma mem_convexHull_add_lineality_of_quotient_mem
     rcases hb with ⟨b₀, hb₀, rfl⟩
     refine ⟨α • a₀ + β • b₀, ?_, ?_⟩
     · exact (convex_convexHull ℝ X) ha₀ hb₀ hα hβ hαβ
-    · simp [LinearMap.map_add, LinearMap.map_smul]
+    · simp [LinearMap.map_add]
   have hz_image : π z ∈ π '' convexHull ℝ X := by
     exact (convexHull_min himage_subset himage_convex) hz_map
   rcases hz_image with ⟨c, hc_hull, hc_map⟩

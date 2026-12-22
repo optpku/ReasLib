@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.AsymmetricTravelingSalesman
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
+public import ReasLib.Data.Fin.SuccPred
 
 /-!
 # Leg-indexed asymmetric traveling salesman formulation
@@ -58,12 +59,6 @@ theorem lastLeg_isLt (hn : 0 < n) :
   -- Coercing the `Fin` constructor to `ℕ` returns its stored value definitionally.
   rfl
 
-/-- A link index `k : Fin (n - 1)` is also a valid leg index in `Fin n`. -/
-theorem linkLeg_isLt (k : Fin (n - 1)) :
-    k.1 < n := by
-  -- The link index is below `n - 1`, and `n - 1 ≤ n`.
-  exact lt_of_lt_of_le k.is_lt (Nat.sub_le _ _)
-
 /-- The successor of a link index `k : Fin (n - 1)` is a valid leg index in `Fin n`. -/
 theorem succLinkLeg_isLt (hn : 0 < n) (k : Fin (n - 1)) :
     k.1 + 1 < n := by
@@ -82,14 +77,6 @@ theorem succLinkLeg_isLt (hn : 0 < n) (k : Fin (n - 1)) :
 @[simp] theorem firstVertex_val (hn : 0 < n) :
     (firstVertex hn : ℕ) = 0 := rfl
 
-/-- A link index `k : Fin (n - 1)` viewed as the corresponding current leg in `Fin n`. -/
-@[expose] def linkLeg (k : Fin (n - 1)) : Fin n :=
-  ⟨k.1, linkLeg_isLt k⟩
-
-/-- The underlying natural number of `linkLeg k` is the underlying natural number of `k`. -/
-@[simp] theorem linkLeg_val (k : Fin (n - 1)) :
-    (linkLeg k : ℕ) = k.1 := rfl
-
 /-- The successor leg associated to a link index `k : Fin (n - 1)`, viewed in `Fin n`. -/
 @[expose] def succLinkLeg (hn : 0 < n) (k : Fin (n - 1)) : Fin n :=
   ⟨k.1 + 1, succLinkLeg_isLt hn k⟩
@@ -105,14 +92,14 @@ arc per leg, adjacent-leg flow linking, wrap-around at the distinguished first v
 @[expose] def feasible
     (P : AsymmetricTravelingSalesmanProblem (Fin n) A)
     (hn : 0 < n) (x : A → Fin n → ℝ) : Prop :=
-  (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.outgoing P.tail (fun a ↦ x a k) i = 1) ∧
-    (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.incoming P.head (fun a ↦ x a k) i = 1) ∧
+  (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.flowAt P.tail (fun a ↦ x a k) i = 1) ∧
+    (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.flowAt P.head (fun a ↦ x a k) i = 1) ∧
       (∀ k : Fin n, ∑ a : A, x a k = 1) ∧
         (∀ i : Fin n, ∀ k : Fin (n - 1),
-          NetworkFlow.incoming P.head (fun a ↦ x a (linkLeg k)) i =
-            NetworkFlow.outgoing P.tail (fun a ↦ x a (succLinkLeg hn k)) i) ∧
-          NetworkFlow.incoming P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 ∧
-            NetworkFlow.outgoing P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 ∧
+          NetworkFlow.flowAt P.head (fun a ↦ x a (Fin.leftIndex k)) i =
+            NetworkFlow.flowAt P.tail (fun a ↦ x a (succLinkLeg hn k)) i) ∧
+          NetworkFlow.flowAt P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 ∧
+            NetworkFlow.flowAt P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 ∧
               ReasLib.Optimization.IntegerProgramming.is_zero_one_family
                 (fun p : A × Fin n ↦ x p.1 p.2)
 
@@ -122,14 +109,14 @@ theorem feasible_iff
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ} :
     feasible P hn x ↔
-      (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.outgoing P.tail (fun a ↦ x a k) i = 1) ∧
-        (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.incoming P.head (fun a ↦ x a k) i = 1) ∧
+      (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.flowAt P.tail (fun a ↦ x a k) i = 1) ∧
+        (∀ i : Fin n, ∑ k : Fin n, NetworkFlow.flowAt P.head (fun a ↦ x a k) i = 1) ∧
           (∀ k : Fin n, ∑ a : A, x a k = 1) ∧
             (∀ i : Fin n, ∀ k : Fin (n - 1),
-              NetworkFlow.incoming P.head (fun a ↦ x a (linkLeg k)) i =
-                NetworkFlow.outgoing P.tail (fun a ↦ x a (succLinkLeg hn k)) i) ∧
-              NetworkFlow.incoming P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 ∧
-                NetworkFlow.outgoing P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 ∧
+              NetworkFlow.flowAt P.head (fun a ↦ x a (Fin.leftIndex k)) i =
+                NetworkFlow.flowAt P.tail (fun a ↦ x a (succLinkLeg hn k)) i) ∧
+              NetworkFlow.flowAt P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 ∧
+                NetworkFlow.flowAt P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 ∧
                   ReasLib.Optimization.IntegerProgramming.is_zero_one_family
                     (fun p : A × Fin n ↦ x p.1 p.2) := by
   -- `feasible` is defined to be exactly this conjunction of leg-indexed constraints.
@@ -140,7 +127,7 @@ theorem feasible_outgoing_once
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ}
     (h_feasible : feasible P hn x) (i : Fin n) :
-    ∑ k : Fin n, NetworkFlow.outgoing P.tail (fun a ↦ x a k) i = 1 := by
+    ∑ k : Fin n, NetworkFlow.flowAt P.tail (fun a ↦ x a k) i = 1 := by
   -- Project the first conjunct from the expanded feasibility condition.
   exact (feasible_iff.mp h_feasible).1 i
 
@@ -149,7 +136,7 @@ theorem feasible_incoming_once
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ}
     (h_feasible : feasible P hn x) (i : Fin n) :
-    ∑ k : Fin n, NetworkFlow.incoming P.head (fun a ↦ x a k) i = 1 := by
+    ∑ k : Fin n, NetworkFlow.flowAt P.head (fun a ↦ x a k) i = 1 := by
   -- Project the incoming-use equations from the feasibility conjunction.
   exact (feasible_iff.mp h_feasible).2.1 i
 
@@ -167,8 +154,8 @@ theorem feasible_link
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ}
     (h_feasible : feasible P hn x) (i : Fin n) (k : Fin (n - 1)) :
-    NetworkFlow.incoming P.head (fun a ↦ x a (linkLeg k)) i =
-      NetworkFlow.outgoing P.tail (fun a ↦ x a (succLinkLeg hn k)) i := by
+    NetworkFlow.flowAt P.head (fun a ↦ x a (Fin.leftIndex k)) i =
+      NetworkFlow.flowAt P.tail (fun a ↦ x a (succLinkLeg hn k)) i := by
   -- Project the adjacent-leg linking equations from the feasibility conjunction.
   exact (feasible_iff.mp h_feasible).2.2.2.1 i k
 
@@ -178,7 +165,7 @@ theorem feasible_wrap_in
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ}
     (h_feasible : feasible P hn x) :
-    NetworkFlow.incoming P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 := by
+    NetworkFlow.flowAt P.head (fun a ↦ x a (lastLeg hn)) (firstVertex hn) = 1 := by
   -- Project the wrap-around incoming equation at the distinguished first vertex.
   exact (feasible_iff.mp h_feasible).2.2.2.2.1
 
@@ -188,7 +175,7 @@ theorem feasible_wrap_out
     {P : AsymmetricTravelingSalesmanProblem (Fin n) A}
     {hn : 0 < n} {x : A → Fin n → ℝ}
     (h_feasible : feasible P hn x) :
-    NetworkFlow.outgoing P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 := by
+    NetworkFlow.flowAt P.tail (fun a ↦ x a (firstVertex hn)) (firstVertex hn) = 1 := by
   -- Project the wrap-around outgoing equation at the distinguished first vertex.
   exact (feasible_iff.mp h_feasible).2.2.2.2.2.1
 

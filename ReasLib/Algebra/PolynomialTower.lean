@@ -100,8 +100,8 @@ def forgetToBase : PolynomialTower A B C ⥤ PolynomialOver A B where
 
 /-- The second algebra of a polynomial square is polynomial over `A`. -/
 theorem isPolynomial_overA (X : PolynomialTower A B C) : IsPolynomial A (Q X) := by
-  letI : Algebra (P X) (Q X) := (toQ X).hom.toRingHom.toAlgebra
-  letI : IsScalarTower A (P X) (Q X) := IsScalarTower.of_algHom (toQ X).hom
+  let : Algebra (P X) (Q X) := (toQ X).hom.toRingHom.toAlgebra
+  let : IsScalarTower A (P X) (Q X) := IsScalarTower.of_algHom (toQ X).hom
   obtain ⟨σ, ⟨eP⟩⟩ := X.property.1.exists_repr
   obtain ⟨τ, ⟨eQ⟩⟩ := X.property.2.exists_repr
   exact ⟨⟨τ ⊕ σ, ⟨((eQ.restrictScalars A).trans
@@ -160,7 +160,7 @@ private def tensorToC (X : PolynomialTower A B C) : tensor X →ₐ[B] C :=
 /-- Base change of the relative polynomial algebra is polynomial over `B`. -/
 theorem isPolynomial_tensorOverBase (X : PolynomialTower A B C) :
     IsPolynomial B (tensor X) := by
-  letI : Algebra (relativeB X) (relativeQ X ⊗[P X] relativeB X) :=
+  let : Algebra (relativeB X) (relativeQ X ⊗[P X] relativeB X) :=
     Algebra.TensorProduct.rightAlgebra
   obtain ⟨σ, ⟨eQ⟩⟩ := X.property.2.exists_repr
   refine ⟨⟨σ, ?_⟩⟩

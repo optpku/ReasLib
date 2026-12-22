@@ -57,8 +57,8 @@ variable (hOriginal : ∀ i, f i = neckAmbientMap U (d₀ i))
 variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
@@ -73,7 +73,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_subset_window_image
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Φ := F ∘ (w b).window
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).data.tip)) (ρ / 2) ⊆
       Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ} := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -83,7 +83,7 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_subset_window_image
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Φ := F ∘ (w b).window
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   dsimp only
   have hzero : (0 : ThreeSpace) ∈ standardCapWindow D := by
     change ‖(0 : ThreeSpace)‖ < D + 1
@@ -152,7 +152,7 @@ theorem finiteFullPreparedMetric_curvature_derivative_bound_on_normalized_tip_ba
     let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     ∀ x ∈ riemannianClosedBallOf gQ (F ((w b).data.tip)) (ρ / 4),
       Real.sqrt (normSq0S gQ x (4+j) (iterCov gQ 4 (metricRm04 gQ) j x)) ≤ C := by
@@ -163,7 +163,7 @@ theorem finiteFullPreparedMetric_curvature_derivative_bound_on_normalized_tip_ba
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Φ := F ∘ (w b).window
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
   dsimp only
   intro x hx
@@ -203,7 +203,7 @@ theorem finiteFullPreparedMetric_window_image_subset_normalized_tip_ball
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Φ := F ∘ (w b).window
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ / 4} ⊆
       riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).data.tip)) ρ := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
@@ -212,7 +212,7 @@ theorem finiteFullPreparedMetric_window_image_subset_normalized_tip_ball
   let : T2Space ModelGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   dsimp only
   rintro _ ⟨x, hx, rfl⟩
   have hsrc := (w b).window_image_subset_normalized_tip_ball heps hρ hρD ⟨x, hx, rfl⟩
@@ -250,8 +250,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_capture (R₀ : ℝ)
 {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-(hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+(hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -266,7 +266,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_capture (R₀ : ℝ)
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
       let Φ := F ∘ (w b).window
-      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+      let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
       riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (Φ p) δ ⊆
         Φ '' {x : standardCapWindow D | dist x.val p.val ≤ 1} := by
   obtain ⟨δ, hδ, hcapture⟩ := exists_uniform_window_isometric_ball_capture R₀
@@ -308,8 +308,8 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
 {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-(hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+(hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
@@ -322,7 +322,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
       let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
       ∀ (q : finiteCapRetained transitionEnd_pos hδ f hf hdisj R) (r : ℝ),
         (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) * r ≤ δ) →
+          Real.sqrt (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) * r ≤ δ) →
         (∃ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           ∃ x : standardCapWindow D, ‖x.val‖ ≤ transitionEnd + 1 ∧
             finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
@@ -351,10 +351,10 @@ theorem exists_uniform_finiteFullPreparedMetric_window_or_retained_ball :
   intro y hy
   by_contra hyold
   obtain ⟨b, p, hp, himage⟩ := finiteFullWitnessMap_exists_window_preimage_of_notMem_retainedInterior
-    I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    I hδ f hf hdisj hs R c hc U g (fun b => (d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     k' d w (by linarith) y hyold
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   have hback : q ∈ riemannianBallOf gRet (F ((w b).window p)) r := by
     change riemannianEDistOf gRet (F ((w b).window p)) q < ENNReal.ofReal r
     rw [show F ((w b).window p) = y from himage, riemannianEDistOf_comm]

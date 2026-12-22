@@ -164,7 +164,7 @@ private theorem blockPartsUnion_eq_preimage_image_of_ofSimpleFuncFiberValue
     rcases Finset.mem_image.1 hω' with ⟨A, hA, hvalue⟩
     refine Set.mem_iUnion.2 ⟨A, Set.mem_iUnion.2 ⟨hA, ?_⟩⟩
     have : ω ∈ g ⁻¹' ({ofSimpleFuncFiberValue g A} : Set α) := by
-      simpa [hvalue] using (show g ω ∈ ({g ω} : Set α) by simp)
+      simp [hvalue]
     simpa [ofSimpleFuncFiberValue_spec g A] using this
 
 /-- Truncate a long block word to its initial shorter prefix. -/
@@ -1131,7 +1131,7 @@ private theorem blockPartitionEntropy_add_le
         simp [q, g, blockCode, Fin.append_left]
     | right i =>
         simp [q, e, blockCode, Fin.append_right, Function.comp_apply,
-          Function.iterate_add_apply, Nat.add_comm, Nat.add_left_comm, Nat.add_assoc]
+          Function.iterate_add_apply, Nat.add_comm]
   have hshiftEntropy :
       (MeasurableFinpartition.ofSimpleFunc e).partitionEntropy P =
         (part.block τ hτ.measurable n).partitionEntropy P := by
@@ -1291,8 +1291,8 @@ private theorem blockPartitionEntropy_mul_le
     have hmul :
         ((k + 1) * m : ℕ+) = k * m + m := by
       apply PNat.coe_injective
-      simp [Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm,
-        Nat.left_distrib, Nat.right_distrib]
+      simp [Nat.add_comm,
+        Nat.right_distrib]
     calc
       (part.block τ hτ.measurable ((k + 1) * m)).partitionEntropy P =
           (part.block τ hτ.measurable (k * m + m)).partitionEntropy P := by
@@ -1524,7 +1524,7 @@ private theorem exists_pnat_mul_inv_lt_of_lt
     simpa [hA_zero] using hw
   have hA_bot : A ≠ ⊥ := by
     intro hA_bot
-    simpa [hA_bot] using hA_nonneg
+    simp [hA_bot] at hA_nonneg
   have hA_pos : 0 < A := by
     exact lt_of_le_of_ne hA_nonneg (by simpa [eq_comm] using hA_zero)
   have hA_real_pos : 0 < A.toReal := EReal.toReal_pos hA_pos hA_top.ne

@@ -402,8 +402,8 @@ private lemma liftedToSignedPair_signedPairToLifted
   rcases u with ⟨α, β⟩
   refine Prod.ext ?_ ?_
   · funext i
-    simp [liftedToSignedPair, signedPairToLifted]
-  · simp [liftedToSignedPair, signedPairToLifted]
+    simp [signedPairToLifted]
+  · simp [signedPairToLifted]
 
 /-- Encoding the decoded coordinates of a lifted vector recovers that
 vector. -/
@@ -413,9 +413,9 @@ private lemma signedPairToLifted_liftedToSignedPair
   -- A function on `Fin (n + 1)` is determined by its first `n` coordinates and its last one.
   ext i
   refine Fin.lastCases ?_ ?_ i
-  · simp [liftedToSignedPair, signedPairToLifted]
+  · simp [signedPairToLifted]
   · intro i'
-    simp [liftedToSignedPair, signedPairToLifted]
+    simp [signedPairToLifted]
 
 /-- Encoding commutes with addition on signed pairs. -/
 private lemma signedPairToLifted_add

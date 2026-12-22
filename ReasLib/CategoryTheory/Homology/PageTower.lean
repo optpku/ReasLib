@@ -352,14 +352,14 @@ instance toPage_epi (P : HomologyPageTower C) (r : ℕ+) :
         change Epi (⊤ : Subobject (P.page 1)).arrow
         infer_instance
     | succ n ih =>
-        haveI := ih
-        haveI : Epi (P.toNext (pageIndex n)) := by
-          haveI : Epi (P.pageHomologyπ (pageIndex n)) :=
+        have := ih
+        have : Epi (P.toNext (pageIndex n)) := by
+          have : Epi (P.pageHomologyπ (pageIndex n)) :=
             inferInstanceAs (Epi (cokernel.π _))
-          haveI := PageHomology.toNext_isIso P (pageIndex n)
+          have := PageHomology.toNext_isIso P (pageIndex n)
           rw [← PageHomology.π_toNext P (pageIndex n)]
           infer_instance
-        haveI : Epi (Subobject.pullbackπ (P.cycleStage n).toPage
+        have : Epi (Subobject.pullbackπ (P.cycleStage n).toPage
             (P.pageCycle (pageIndex n))) :=
           Abelian.epi_fst_of_isLimit _ _ (Subobject.isPullback _ _).isLimit
         change Epi (P.cycleStage n).nextToPage
@@ -367,7 +367,7 @@ instance toPage_epi (P : HomologyPageTower C) (r : ℕ+) :
         exact epi_comp' (inferInstanceAs (Epi (Subobject.underlyingIso _).hom))
           (epi_comp' ‹Epi (Subobject.pullbackπ (P.cycleStage n).toPage
             (P.pageCycle (pageIndex n)))› ‹Epi (P.toNext (pageIndex n))›)
-  haveI := h r.natPred
+  have := h r.natPred
   dsimp only [cycleToPage]
   infer_instance
 
@@ -396,7 +396,7 @@ private theorem pageToNext_zero_iff (P : HomologyPageTower C) (r : ℕ+)
     f ≫ P.toNext r = 0 ↔ (P.pageBoundary r).Factors (f ≫ (P.pageCycle r).arrow) := by
   let i := Subobject.ofLE (P.pageBoundary r) (P.pageCycle r) (P.pageBoundary_le_pageCycle r)
   have hker := Abelian.monoIsKernelOfCokernel _ (cokernelIsCokernel i)
-  haveI := PageHomology.toNext_isIso P r
+  have := PageHomology.toNext_isIso P r
   constructor
   · intro hf
     have hπ : f ≫ P.pageHomologyπ r = 0 := by
@@ -633,7 +633,7 @@ theorem isIsomorphicCokernel (P : HomologyPageTower C) (r : ℕ+) :
 theorem isIsomorphic (P : HomologyPageTower C) (r : ℕ+) :
     IsIsomorphic (P.pageQuotient r) (P.page r) := by
   let h := Boundary.intersection_toPage_zero P r
-  letI := toPage_isIso P r h
+  let := toPage_isIso P r h
   exact ⟨asIso (toPage P r h)⟩
 
 /-- Package an explicitly supplied isomorphism witness for the literal page quotient. -/

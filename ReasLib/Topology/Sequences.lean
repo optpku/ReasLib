@@ -353,7 +353,7 @@ theorem Function.continuousRelativeTo_iff_seq_tendsto {X Y : Type*}
   · intro h x hx y hyS hy
     exact (h x hx).tendsto.comp
       (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within y hy (Eventually.of_forall hyS))
-  · rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous]
+  · rw [continuousOn_iff_continuous_domRestrict, continuous_iff_seqContinuous]
     intro h y x hy
     exact h x x.property (fun k => y k) (fun k => (y k).property)
       (continuous_subtype_val.continuousAt.tendsto.comp hy)

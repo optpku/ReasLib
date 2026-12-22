@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOf
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
     riemannianFiberNormSq_nonneg)

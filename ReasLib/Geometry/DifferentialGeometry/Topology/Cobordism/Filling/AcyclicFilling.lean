@@ -25,7 +25,7 @@ theorem exists_disk_of_acyclic_filling (hn : 6 ≤ n) {G : M → ℝ}
     (hreg : ∀ x, G x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) G x)
     (hB : SimplyConnectedSpace (G ⁻¹' Iic 0))
     (hV : SimplyConnectedSpace (G ⁻¹' {0}))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
+    (hacyclic : SingularPair.acyclic integralSingularCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
     ∃ e : Disk n → M, IsClosedEmbedding e ∧ range e = G ⁻¹' Iic 0 ∧
       e '' diskSphere n = G ⁻¹' {0} := by
   obtain ⟨e, F, he, hF, hle, hlt, heq, hle0, heq0, hFreg, hD0⟩ :=
@@ -63,7 +63,7 @@ theorem nonempty_homeomorph_boundary_of_acyclic_filling (hn : 6 ≤ n) {G : M �
     (hreg : ∀ x, G x = 0 → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt (𝓡 n) G x)
     (hB : SimplyConnectedSpace (G ⁻¹' Iic 0))
     (hV : SimplyConnectedSpace (G ⁻¹' {0}))
-    (hacyclic : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
+    (hacyclic : SingularPair.acyclic integralSingularCoefficients.{u} (TopCat.of (G ⁻¹' Iic 0))) :
     Nonempty ((G ⁻¹' {0}) ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) := by
   obtain ⟨e, he, -, heq⟩ := exists_disk_of_acyclic_filling hn hG hcompact hne hreg hB hV hacyclic
   exact ⟨(Homeomorph.setCongr heq.symm).trans

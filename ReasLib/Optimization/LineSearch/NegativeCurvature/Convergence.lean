@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Order.Filter.AtTopBot.Basic
 import ReasLib.Analysis.Normed.Convergence
-import ReasLib.Optimization.LineSearch.Taylor
+import all ReasLib.Optimization.LineSearch.Taylor
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -485,25 +485,6 @@ private lemma negativeCurvature_searchPath_segmentPoint_mem
     AffineMap.lineMap_apply_module', smul_smul, mul_comm, mul_left_comm, mul_assoc,
     add_comm] using hmem
 
-/-- The scalar Taylor weight integrates to `1/2` on
-`[0,1]`. -/
-private lemma negativeCurvature_weightIntegral_one_sub :
-    (∫ t in (0 : ℝ)..1, (1 - t : ℝ)) = (1 / 2 : ℝ) := by
-  -- Evaluate the scalar weight once so later remainder bounds can rewrite by a named lemma.
-  calc
-    ∫ t in (0 : ℝ)..1, (1 - t : ℝ)
-        = ∫ t in (0 : ℝ)..1, ((1 : ℝ) - t) := by
-            rfl
-    _ = (∫ _ in (0 : ℝ)..1, (1 : ℝ)) - ∫ t in (0 : ℝ)..1, t := by
-          rw [intervalIntegral.integral_sub]
-          · exact Continuous.intervalIntegrable (by fun_prop) 0 1
-          · exact Continuous.intervalIntegrable (by fun_prop) 0 1
-    _ = (1 : ℝ) - (1 / 2 : ℝ) := by
-          rw [integral_one, integral_id]
-          norm_num
-    _ = (1 / 2 : ℝ) := by
-          norm_num
-
 /-- A constant Hessian contribution factors out of the
 weighted interval integral. -/
 private lemma negativeCurvature_constantHessian_weightedIntegral
@@ -533,7 +514,7 @@ private lemma negativeCurvature_constantHessian_weightedIntegral
     _ = c * ∫ t in (0 : ℝ)..1, (1 - t : ℝ) := by
           rw [intervalIntegral.integral_const_mul]
     _ = c * (1 / 2 : ℝ) := by
-          rw [negativeCurvature_weightIntegral_one_sub]
+          rw [LineSearch.unitIntervalIntegral_one_sub_eq_half]
     _ = (1 / 2 : ℝ) *
           inner ℝ (d k + a • s k)
             ((fderiv ℝ (gradient f) (x k)) (d k + a • s k)) := by
@@ -782,7 +763,6 @@ private lemma negativeCurvature_hessianField_near_levelSet
     simpa [H, dist_eq_norm] using hclose'
   exact hclose''.le
 
-
 /-- If the nonnegative model term does not converge to `0`,
 then some positive lower bound survives along a strictly monotone subsequence. -/
 private lemma negativeCurvature_modelTermSubsequence_ge_of_not_tendsto_zero
@@ -999,7 +979,7 @@ private lemma negativeCurvature_nearbyHessianIntegral_small
       _ = (η * R ^ (2 : ℕ)) * ∫ t in 0..1, (1 - t : ℝ) := by
             rw [intervalIntegral.integral_const_mul]
       _ = (η * R ^ (2 : ℕ)) * (1 / 2 : ℝ) := by
-            rw [negativeCurvature_weightIntegral_one_sub]
+            rw [LineSearch.unitIntervalIntegral_one_sub_eq_half]
   have hweight_le : (η * R ^ (2 : ℕ)) * (1 / 2 : ℝ) ≤ ε := by
     -- The modulus `η = ε / (R² + 1)` is chosen so that the resulting bound stays below `ε`.
     have hη_bound : η * R ^ (2 : ℕ) ≤ ε := by
@@ -1164,7 +1144,7 @@ private lemma negativeCurvature_baseQuadraticPerturbation_small
           =
         inner ℝ (d k + a • s k) (Hx (d k) + Hx (a • s k))
           - inner ℝ (d k) (Hx (d k)) := by
-              simp [v, Hx, hessianQuadraticAt, hessianAt]
+              simp [v, Hx, hessianQuadraticAt, hessian_def]
       _ =
         inner ℝ (d k) (Hx (a • s k))
           + inner ℝ (a • s k) (Hx (d k))

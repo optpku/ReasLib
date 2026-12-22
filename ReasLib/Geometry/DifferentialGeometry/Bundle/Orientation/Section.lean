@@ -8,8 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Bundle.Orientation.Cover
 import ReasLib.Geometry.DifferentialGeometry.Bundle.Orientation.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.Covering.Sections
 
-
-
 noncomputable section
 open Set Bundle
 open scoped Topology
@@ -21,7 +19,7 @@ variable {B F J : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpac
   [FiniteDimensional ℝ F]
 
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 theorem orientationCore_localTriv (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i : J) (x : B) (hx : x ∈ Z.baseSet i)
@@ -39,7 +37,6 @@ theorem orientationCore_localTriv (Z : VectorBundleCore ℝ B F J)
   rw [(Z.localTriv i).coe_continuousLinearEquivAt_eq (R := ℝ) hx,
     Z.localTriv_continuousLinearMapAt hx]
   rfl
-
 
 theorem compatibleOrientation_of_section (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (s : C(B, (orientationCore Z hdim).TotalSpace))

@@ -33,7 +33,7 @@ public def IsCocountableOpen (X : Type u) (E : Set X) : Prop :=
 /-- The whole space is cocountable-open. -/
 public lemma cocountable_isOpen_univ (X : Type u) : IsCocountableOpen X (Set.univ : Set X) := by
   right
-  simpa using (Set.countable_empty : (∅ : Set X).Countable)
+  simp
 
 /-- Intersections of cocountable-open sets are cocountable-open. -/
 public lemma cocountable_isOpen_inter (X : Type u) (s t : Set X) :

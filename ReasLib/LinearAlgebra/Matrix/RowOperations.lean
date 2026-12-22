@@ -9,7 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.Swap
+public import ReasLib.LinearAlgebra.Matrix.ElementaryOperations
 public import ReasLib.Optimization.IntegerProgramming.EuclideanStepSequence
 public import ReasLib.LinearAlgebra.Matrix.IntegerUnimodular
 
@@ -37,14 +37,6 @@ section RowOperations
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- The elementary row-swap matrix exchanging rows `i` and `j` over a commutative ring. -/
-abbrev rowSwapMatrix (i j : Fin n) : Matrix (Fin n) (Fin n) R :=
-  Matrix.swap R i j
-
-/-- The elementary row-sign matrix negating row `i` over a commutative ring. -/
-def rowNegMatrix (i : Fin n) : Matrix (Fin n) (Fin n) R :=
-  fun r c ↦ if r = c then if r = i then (-1 : R) else 1 else 0
-
 /-- The elementary row-addition matrix adding `c` times row `j` to row `i`. -/
 def rowAddMatrix (i j : Fin n) (c : R) : Matrix (Fin n) (Fin n) R :=
   fun r k ↦
@@ -55,8 +47,8 @@ def rowAddMatrix (i j : Fin n) (c : R) : Matrix (Fin n) (Fin n) R :=
 /-- A square matrix is elementary unimodular if it is a row swap, a row sign change,
 or a row addition matrix over a commutative ring. -/
 def IsElementaryUnimodularRowMatrix (M : Matrix (Fin n) (Fin n) R) : Prop :=
-  (∃ i j : Fin n, i ≠ j ∧ M = rowSwapMatrix i j) ∨
-    (∃ i : Fin n, M = rowNegMatrix i) ∨
+  (∃ i j : Fin n, i ≠ j ∧ M = Matrix.swap R i j) ∨
+    (∃ i : Fin n, M = signChange i) ∨
       ∃ i j : Fin n, ∃ c : R, i ≠ j ∧ M = rowAddMatrix i j c
 
 /-- A square matrix is reachable by finitely many left multiplications by elementary row matrices. -/
@@ -65,34 +57,35 @@ def reachableByUnimodularRowOps (U : Matrix (Fin n) (Fin n) R) : Prop :=
     (∀ M ∈ ops, IsElementaryUnimodularRowMatrix M) ∧
       ops.foldl (fun A E ↦ E * A) (1 : Matrix (Fin n) (Fin n) R) = U
 
-/-- The determinant of a row-swap matrix is a unit. -/
-theorem isUnit_det_rowSwapMatrix (R : Type*) [CommRing R] (i j : Fin n) :
-    IsUnit (rowSwapMatrix (R := R) i j).det := by
-  have h : rowSwapMatrix i j * rowSwapMatrix i j = (1 : Matrix (Fin n) (Fin n) R) := by
-    simpa [rowSwapMatrix] using (swap_mul_self (R := R) i j)
-  exact isUnit_det_of_left_inverse h
+/-- The row-addition matrix agrees with the corresponding transvection. -/
+lemma rowAddMatrix_eq_transvection
+    (i j : Fin n) (c : R) (hij : i ≠ j) :
+    rowAddMatrix i j c = Matrix.transvection i j c := by
+  -- Both matrices are the identity with the same off-diagonal entry.
+  ext r k
+  by_cases hri : r = i
+  · subst r
+    by_cases hki : k = i
+    · subst k
+      simp [rowAddMatrix, Matrix.transvection, hij.symm]
+    · by_cases hkj : k = j
+      · subst k
+        simp [rowAddMatrix, Matrix.transvection, hij, hki]
+      · simp [rowAddMatrix, Matrix.transvection, hki, hkj,
+          Ne.symm hki, Ne.symm hkj]
+  · by_cases hrk : r = k
+    · subst k
+      simp [rowAddMatrix, Matrix.transvection, hri, Ne.symm hri]
+    · simp [rowAddMatrix, Matrix.transvection, hri, hrk, Ne.symm hri]
 
-/-- The determinant of a row-sign matrix is a unit. -/
-theorem isUnit_det_rowNegMatrix (R : Type*) [CommRing R] (i : Fin n) :
-    IsUnit (rowNegMatrix (R := R) i).det := by
-  have hneg :
-      rowNegMatrix i =
-        (1 : Matrix (Fin n) (Fin n) R).updateRow i
-          ((-1 : R) • (1 : Matrix (Fin n) (Fin n) R) i) := by
-    ext r k
-    by_cases hri : r = i
-    · subst r
-      by_cases hik : i = k
-      · subst k
-        simp [rowNegMatrix]
-      · simp [rowNegMatrix, hik]
-    · by_cases hrk : r = k
-      · subst k
-        simp [rowNegMatrix, hri]
-      · simp [rowNegMatrix, hri, hrk]
-  rw [hneg, det_updateRow_smul, updateRow_eq_self, det_one, mul_one]
-  show IsUnit (-1 : R)
-  exact isUnit_neg_one
+/-- The row presentation uses the identity on coincident indices, whereas
+a transvection can change its diagonal there. Distinct indices give the same class. -/
+theorem isElementaryUnimodularRowMatrix_iff (A : Matrix (Fin n) (Fin n) R) :
+    IsElementaryUnimodularRowMatrix A ↔ IsElementaryUnimodular A := by
+  unfold IsElementaryUnimodularRowMatrix IsElementaryUnimodular
+  refine or_congr Iff.rfl (or_congr Iff.rfl ?_)
+  exact exists_congr fun i => exists_congr fun j => exists_congr fun c =>
+    and_congr_right fun h => by rw [rowAddMatrix_eq_transvection i j c h]
 
 /-- The determinant of a row-addition matrix with distinct rows is a unit. -/
 theorem isUnit_det_rowAddMatrix (R : Type*) [CommRing R] (i j : Fin n) (c : R) (hij : i ≠ j) :
@@ -126,10 +119,7 @@ theorem isUnit_det_of_isElementaryUnimodularRowMatrix
     {U : Matrix (Fin n) (Fin n) R}
     (hU : IsElementaryUnimodularRowMatrix U) :
     IsUnit U.det := by
-  rcases hU with ⟨i, j, hij, rfl⟩ | ⟨i, rfl⟩ | ⟨i, j, c, hij, rfl⟩
-  · simpa using isUnit_det_rowSwapMatrix R i j
-  · simpa using isUnit_det_rowNegMatrix R i
-  · simpa using isUnit_det_rowAddMatrix R i j c hij
+  exact ((isElementaryUnimodularRowMatrix_iff _).mp hU).isUnit_det
 
 /-- The identity matrix is reachable by the empty sequence of row operations. -/
 theorem reachableByUnimodularRowOps_one :
@@ -189,40 +179,6 @@ lemma reachableByUnimodularRowOps_of_elementary
     exact hE
   · simp
 
-/-- The row-addition matrix agrees with the corresponding transvection. -/
-lemma rowAddMatrix_eq_transvection
-    (i j : Fin n) (c : ℤ) (hij : i ≠ j) :
-    rowAddMatrix i j c = Matrix.transvection i j c := by
-  -- Both matrices are the identity with the same off-diagonal entry.
-  ext r k
-  by_cases hri : r = i
-  · subst r
-    by_cases hki : k = i
-    · subst k
-      simp [rowAddMatrix, Matrix.transvection, hij.symm]
-    · by_cases hkj : k = j
-      · subst k
-        simp [rowAddMatrix, Matrix.transvection, hij, hki]
-      · simp [rowAddMatrix, Matrix.transvection, hki, hkj,
-          Ne.symm hki, Ne.symm hkj]
-  · by_cases hrk : r = k
-    · subst k
-      simp [rowAddMatrix, Matrix.transvection, hri, Ne.symm hri]
-    · simp [rowAddMatrix, Matrix.transvection, hri, hrk, Ne.symm hri]
-
-/-- A row sign-change matrix is an involution. -/
-lemma rowNegMatrix_mul_self (i : Fin n) :
-    rowNegMatrix (R := ℤ) i * rowNegMatrix (R := ℤ) i = (1 : Matrix (Fin n) (Fin n) ℤ) := by
-  -- Only the common diagonal coordinate contributes to each matrix entry.
-  ext r k
-  by_cases hrk : r = k
-  · subst k
-    by_cases hri : r = i
-    · subst r
-      simp [rowNegMatrix, Matrix.mul_apply]
-    · simp [rowNegMatrix, Matrix.mul_apply, hri]
-  · simp [rowNegMatrix, Matrix.mul_apply, hrk]
-
 /-- Every elementary unimodular row matrix has an elementary two-sided inverse. -/
 lemma elementaryUnimodularRowMatrix_hasInverse
     {E : Matrix (Fin n) (Fin n) ℤ}
@@ -231,13 +187,13 @@ lemma elementaryUnimodularRowMatrix_hasInverse
       IsElementaryUnimodularRowMatrix F ∧ E * F = 1 ∧ F * E = 1 := by
   rcases hE with ⟨i, j, hij, rfl⟩ | ⟨i, rfl⟩ | ⟨i, j, c, hij, rfl⟩
   · -- A row swap is an involution.
-    refine ⟨rowSwapMatrix i j, Or.inl ⟨i, j, hij, rfl⟩, ?_, ?_⟩
+    refine ⟨Matrix.swap ℤ i j, Or.inl ⟨i, j, hij, rfl⟩, ?_, ?_⟩
     · exact Matrix.swap_mul_self i j
     · exact Matrix.swap_mul_self i j
   · -- A row sign change is also an involution.
-    refine ⟨rowNegMatrix i, Or.inr (Or.inl ⟨i, rfl⟩), ?_, ?_⟩
-    · exact rowNegMatrix_mul_self i
-    · exact rowNegMatrix_mul_self i
+    refine ⟨signChange i, Or.inr (Or.inl ⟨i, rfl⟩), ?_, ?_⟩
+    · exact signChange_mul_self i
+    · exact signChange_mul_self i
   · -- Negating the transvection coefficient gives the inverse row addition.
     refine ⟨rowAddMatrix i j (-c), Or.inr (Or.inr ⟨i, j, -c, hij, rfl⟩), ?_, ?_⟩
     · rw [rowAddMatrix_eq_transvection i j c hij,
@@ -318,7 +274,7 @@ private lemma reachableByUnimodularRowOps_euclideanStepMatrix_transpose
   have hzeroOne : (0 : Fin 2) ≠ 1 := by decide
   have honeZero : (1 : Fin 2) ≠ 0 := by decide
   have hswap : reachableByUnimodularRowOps
-      (rowSwapMatrix (0 : Fin 2) (1 : Fin 2)) :=
+      (Matrix.swap ℤ (0 : Fin 2) (1 : Fin 2)) :=
     reachableByUnimodularRowOps_of_elementary
       (Or.inl ⟨0, 1, hzeroOne, rfl⟩)
   have hadd : reachableByUnimodularRowOps
@@ -328,7 +284,7 @@ private lemma reachableByUnimodularRowOps_euclideanStepMatrix_transpose
   have hfactor :
       (Int.euclideanStepMatrix a b)ᵀ =
         rowAddMatrix (1 : Fin 2) (0 : Fin 2) (-Int.fdiv a b) *
-          rowSwapMatrix (0 : Fin 2) (1 : Fin 2) := by
+          Matrix.swap ℤ (0 : Fin 2) (1 : Fin 2) := by
     -- The explicit `2 × 2` product is exactly the symmetric Euclidean-step matrix.
     ext i j
     fin_cases i
@@ -393,7 +349,7 @@ private lemma exists_reachable_pairReduction_to_gcd (a b : ℤ) :
           _ = (Int.gcd a b : ℤ) := by exact_mod_cast habs
       simpa only [htGcd] using hcolumn
     · have htNeg : t < 0 := lt_of_not_ge ht
-      let D : Matrix (Fin 2) (Fin 2) ℤ := rowNegMatrix 0
+      let D : Matrix (Fin 2) (Fin 2) ℤ := signChange 0
       have hD : reachableByUnimodularRowOps D :=
         reachableByUnimodularRowOps_of_elementary
           (Or.inr (Or.inl ⟨0, rfl⟩))
@@ -402,8 +358,8 @@ private lemma exists_reachable_pairReduction_to_gcd (a b : ℤ) :
         -- The sign operation changes only the first coordinate.
         ext i
         fin_cases i
-        · simp [D, rowNegMatrix, Matrix.mulVec, dotProduct]
-        · simp [D, rowNegMatrix, Matrix.mulVec, dotProduct]
+        · simp [D, signChange, Matrix.mulVec, dotProduct]
+        · simp [D, signChange, Matrix.mulVec, dotProduct]
       have hnegGcd : -t = (Int.gcd a b : ℤ) := by
         calc
           -t = (Int.natAbs t : ℤ) :=
@@ -458,7 +414,7 @@ private lemma rowOpsLiftTailMatrix_one :
       | succ j => simp [rowOpsLiftTailMatrix, Matrix.one_apply, Fin.ext_iff]
 
 private lemma rowOpsLiftTailMatrix_rowSwap (i j : Fin n) :
-    rowOpsLiftTailMatrix (rowSwapMatrix i j) = rowSwapMatrix i.succ j.succ := by
+    rowOpsLiftTailMatrix (Matrix.swap ℤ i j) = Matrix.swap ℤ i.succ j.succ := by
   -- Both sides fix the head coordinate and exchange precisely the same two tail coordinates.
   ext r k
   cases r using Fin.cases with
@@ -498,18 +454,18 @@ private lemma rowOpsLiftTailMatrix_rowSwap (i j : Fin n) :
                   ((Fin.succ_injective _).ne hrj), Fin.ext_iff]
 
 private lemma rowOpsLiftTailMatrix_rowNeg (i : Fin n) :
-    rowOpsLiftTailMatrix (rowNegMatrix i) = rowNegMatrix i.succ := by
+    rowOpsLiftTailMatrix (signChange i) = signChange i.succ := by
   -- The head remains positive and the same tail diagonal entry changes sign.
   ext r k
   cases r using Fin.cases with
   | zero =>
       cases k using Fin.cases with
-      | zero => simp [rowOpsLiftTailMatrix, rowNegMatrix, Fin.ext_iff]
-      | succ k => simp [rowOpsLiftTailMatrix, rowNegMatrix, Fin.ext_iff]
+      | zero => simp [rowOpsLiftTailMatrix, signChange, Fin.ext_iff]
+      | succ k => simp [rowOpsLiftTailMatrix, signChange, Fin.ext_iff]
   | succ r =>
       cases k using Fin.cases with
-      | zero => simp [rowOpsLiftTailMatrix, rowNegMatrix, Fin.ext_iff]
-      | succ k => simp [rowOpsLiftTailMatrix, rowNegMatrix, Fin.ext_iff]
+      | zero => simp [rowOpsLiftTailMatrix, signChange, Fin.ext_iff]
+      | succ k => simp [rowOpsLiftTailMatrix, signChange, Fin.ext_iff]
 
 private lemma rowOpsLiftTailMatrix_rowAdd (i j : Fin n) (c : ℤ) :
     rowOpsLiftTailMatrix (rowAddMatrix i j c) = rowAddMatrix i.succ j.succ c := by
@@ -593,7 +549,7 @@ private lemma rowOpsLiftHeadMatrix_mul
               cases j using Fin.cases with
               | zero => simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
               | succ j =>
-                  simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ, ite_mul]
+                  simp [rowOpsLiftHeadMatrix, Fin.sum_univ_succ]
 
 private lemma rowOpsLiftHeadMatrix_one :
     rowOpsLiftHeadMatrix (n := n) (1 : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
@@ -606,13 +562,13 @@ private lemma rowOpsLiftHeadMatrix_one :
       | zero => simp [rowOpsLiftHeadMatrix]
       | succ j =>
           cases j using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, Matrix.one_apply, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
           | succ j => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
   | succ i =>
       cases i using Fin.cases with
       | zero =>
           cases j using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, Matrix.one_apply, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
           | succ j =>
               cases j using Fin.cases with
               | zero => simp [rowOpsLiftHeadMatrix]
@@ -626,8 +582,8 @@ private lemma rowOpsLiftHeadMatrix_one :
               | succ j => simp [rowOpsLiftHeadMatrix, Fin.ext_iff]
 
 private lemma rowOpsLiftHeadMatrix_rowSwap_zero_one :
-    rowOpsLiftHeadMatrix (n := n) (rowSwapMatrix (0 : Fin 2) 1) =
-      rowSwapMatrix (0 : Fin (n + 2)) 1 := by
+    rowOpsLiftHeadMatrix (n := n) (Matrix.swap ℤ (0 : Fin 2) 1) =
+      Matrix.swap ℤ (0 : Fin (n + 2)) 1 := by
   -- Inspect the two head coordinates and the untouched tail separately.
   ext r k
   cases r using Fin.cases with
@@ -658,73 +614,73 @@ private lemma rowOpsLiftHeadMatrix_rowSwap_zero_one :
                     Fin.ext_iff]
 
 private lemma rowOpsLiftHeadMatrix_rowSwap_one_zero :
-    rowOpsLiftHeadMatrix (n := n) (rowSwapMatrix (1 : Fin 2) 0) =
-      rowSwapMatrix (1 : Fin (n + 2)) 0 := by
+    rowOpsLiftHeadMatrix (n := n) (Matrix.swap ℤ (1 : Fin 2) 0) =
+      Matrix.swap ℤ (1 : Fin (n + 2)) 0 := by
   -- Swap matrices are symmetric in their two indices.
   simpa only [Matrix.swap_comm] using
     (rowOpsLiftHeadMatrix_rowSwap_zero_one (n := n))
 
 private lemma rowOpsLiftHeadMatrix_rowNeg_zero :
-    rowOpsLiftHeadMatrix (n := n) (rowNegMatrix (0 : Fin 2)) =
-      rowNegMatrix (0 : Fin (n + 2)) := by
+    rowOpsLiftHeadMatrix (n := n) (signChange (0 : Fin 2)) =
+      signChange (0 : Fin (n + 2)) := by
   -- The first diagonal entry is negated and every other diagonal entry remains one.
   ext r k
   cases r using Fin.cases with
   | zero =>
       cases k using Fin.cases with
-      | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+      | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
       | succ k =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange]
           | succ k =>
-              simp [rowOpsLiftHeadMatrix, rowNegMatrix,
+              simp [rowOpsLiftHeadMatrix, signChange,
                 (Fin.succ_ne_zero k.succ).symm]
   | succ r =>
       cases r using Fin.cases with
       | zero =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
           | succ k =>
               cases k using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
-              | succ k => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+              | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
+              | succ k => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
       | succ r =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
           | succ k =>
               cases k using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
-              | succ k => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+              | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
+              | succ k => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
 
 private lemma rowOpsLiftHeadMatrix_rowNeg_one :
-    rowOpsLiftHeadMatrix (n := n) (rowNegMatrix (1 : Fin 2)) =
-      rowNegMatrix (1 : Fin (n + 2)) := by
+    rowOpsLiftHeadMatrix (n := n) (signChange (1 : Fin 2)) =
+      signChange (1 : Fin (n + 2)) := by
   -- The second diagonal entry is negated and every other diagonal entry remains one.
   ext r k
   cases r using Fin.cases with
   | zero =>
       cases k using Fin.cases with
-      | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+      | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
       | succ k =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
-          | succ k => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
+          | succ k => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
   | succ r =>
       cases r using Fin.cases with
       | zero =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
           | succ k =>
               cases k using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
-              | succ k => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+              | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
+              | succ k => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
       | succ r =>
           cases k using Fin.cases with
-          | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+          | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
           | succ k =>
               cases k using Fin.cases with
-              | zero => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
-              | succ k => simp [rowOpsLiftHeadMatrix, rowNegMatrix, Fin.ext_iff]
+              | zero => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
+              | succ k => simp [rowOpsLiftHeadMatrix, signChange, Fin.ext_iff]
 
 private lemma rowOpsLiftHeadMatrix_rowAdd_zero_one (c : ℤ) :
     rowOpsLiftHeadMatrix (n := n) (rowAddMatrix (0 : Fin 2) 1 c) =
@@ -907,7 +863,7 @@ private lemma exists_reachable_rowReduction_to_gcd
         fin_cases i
         simpa [integerVectorGcd] using (Int.normalize_of_nonneg ha).symm
       · have haNeg : a 0 < 0 := lt_of_not_ge ha
-        let D : Matrix (Fin 1) (Fin 1) ℤ := rowNegMatrix 0
+        let D : Matrix (Fin 1) (Fin 1) ℤ := signChange 0
         have hD : reachableByUnimodularRowOps D :=
           reachableByUnimodularRowOps_of_elementary
             (Or.inr (Or.inl ⟨0, rfl⟩))
@@ -915,7 +871,7 @@ private lemma exists_reachable_rowReduction_to_gcd
         -- The sole sign change turns a negative coefficient into its nonnegative gcd.
         ext i
         fin_cases i
-        simpa [D, rowNegMatrix, Matrix.mulVec, dotProduct, integerVectorGcd] using
+        simpa [D, signChange, Matrix.mulVec, dotProduct, integerVectorGcd] using
           (Int.normalize_of_nonpos (le_of_lt haNeg)).symm
   | succ n ih =>
       let x : ℤ := a 0

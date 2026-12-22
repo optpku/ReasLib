@@ -54,9 +54,9 @@ variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision
   b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
 variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map =
-  (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d
   b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
@@ -67,7 +67,7 @@ theorem MetricCutCapEvent.curvature_jets_le_of_finiteFullPreparedMetric
     {C : ℕ → ℝ} (hw : ∀ b : Boundary, StaticInsertionAdditionalProperties C (w b))
     (hC : ∀ j ≤ m, 0 ≤ C j)
     (hratio : ∀ b : Boundary,
-      |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+      |metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
         metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1)
     (K : ℕ → ℝ) (Qmax : ℝ) (hQmax : 0 ≤ Qmax)
     (hin : ∀ p : retainedCore f R, ∀ j ≤ m,
@@ -152,12 +152,12 @@ theorem exists_uniform_metricCutCapEvent_curvature_jet_bounds :
         (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
       ∃ hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
       ∃ d : ∀ b : Bidx, normalizedDatum L.metric
-        ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
+        ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
       ∃ hmap : ∀ b : Bidx, (d b).map =
-        (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (d b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (d b) A hA D m ε,
-        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
           metricScalarAt L.metric (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
         (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
       let gRet := finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs

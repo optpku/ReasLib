@@ -89,7 +89,7 @@ theorem targetIsoOfMkEq_unique {E : C} {q q' : InvertibleQuotient E}
     (h : IsoClass.mk q = IsoClass.mk q') (e : q.object ≅ q'.object)
     (he : q.hom ≫ e.hom = q'.hom) :
     e = targetIsoOfMkEq h := by
-  letI : Epi q.hom := q.hom_epi
+  let : Epi q.hom := q.hom_epi
   apply Iso.ext
   exact (cancel_epi q.hom).1 (he.trans (targetIsoOfMkEq_spec h).symm)
 

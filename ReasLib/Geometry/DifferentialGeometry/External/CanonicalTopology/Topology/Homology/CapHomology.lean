@@ -142,7 +142,7 @@ private theorem integralSingularCapHomology_class (k m : ℕ)
   erw [LinearMap.comp_apply, moduleHomologyClass_quotient]
   rfl
 
-private theorem integralSingularCocycle_closed (k : ℕ)
+protected theorem Internal.integralSingularCocycle_closed (k : ℕ)
     (φ : LinearMap.ker ((integralSingularCochains X).sc k).g.hom) :
     integralSingularCoboundary X k (k + 1) φ.val = 0 := by
   have h := φ.property
@@ -155,7 +155,7 @@ private def integralSingularCapCocycles (k m : ℕ) :
   let f : LinearMap.ker ((integralSingularCochains X).sc k).g.hom →+
       (integralSingularHomology (k + m) X →ₗ[ℤ] integralSingularHomology m X) :=
     { toFun := fun φ => integralSingularCapHomology k m φ.val
-        (integralSingularCocycle_closed k φ)
+        (Internal.integralSingularCocycle_closed k φ)
       map_zero' := by
         apply LinearMap.ext
         intro a
@@ -165,7 +165,7 @@ private def integralSingularCapCocycles (k m : ℕ) :
         change moduleHomologyClass ((integralSingularChains X).sc m)
           (integralSingularCapCycleMap k m 0 _ c) = 0
         have hzero : integralSingularCapCycleMap k m (0 : integralSingularCochain k X)
-            (integralSingularCocycle_closed k 0) c = 0 := by
+            (Internal.integralSingularCocycle_closed k 0) c = 0 := by
           apply Subtype.ext
           change integralSingularCapProduct k m 0 c.val = 0
           erw [map_zero, LinearMap.zero_apply]
@@ -194,8 +194,8 @@ private theorem integralSingularCapCocycles_class (k m : ℕ)
     integralSingularCapCocycles k m φ
         (moduleHomologyClass ((integralSingularChains X).sc (k + m)) c) =
       moduleHomologyClass ((integralSingularChains X).sc m)
-        (integralSingularCapCycleMap k m φ.val (integralSingularCocycle_closed k φ) c) :=
-  integralSingularCapHomology_class k m φ.val (integralSingularCocycle_closed k φ) c
+        (integralSingularCapCycleMap k m φ.val (Internal.integralSingularCocycle_closed k φ) c) :=
+  integralSingularCapHomology_class k m φ.val (Internal.integralSingularCocycle_closed k φ) c
 
 private theorem integralSingularCapCocycles_boundary (k m : ℕ)
     (ψ : ((integralSingularCochains X).sc k).X₁) :
@@ -276,7 +276,7 @@ theorem integralSingularCohomologyCapProduct_class (k m : ℕ)
         (moduleHomologyClass ((integralSingularCochains X).sc k) φ)
         (moduleHomologyClass ((integralSingularChains X).sc (k + m)) c) =
       moduleHomologyClass ((integralSingularChains X).sc m)
-        (integralSingularCapCycleMap k m φ.val (integralSingularCocycle_closed k φ) c) := by
+        (integralSingularCapCycleMap k m φ.val (Internal.integralSingularCocycle_closed k φ) c) := by
   rw [integralSingularCohomologyCapProduct_cocycle]
   exact integralSingularCapCocycles_class k m φ c
 
@@ -306,7 +306,7 @@ theorem integralSingularCohomologyCapProduct_natural (k m : ℕ)
   erw [integralSingularCohomologyCapProduct_class, integralSingularCohomologyCapProduct_class]
   have hout := moduleHomologyClass_map R
     (integralSingularCapCycleMap k m (moduleCycleMap P φ).val
-      (integralSingularCocycle_closed k (moduleCycleMap P φ)) c)
+      (Internal.integralSingularCocycle_closed k (moduleCycleMap P φ)) c)
   change integralSingularHomologyMap m f _ = _ at hout
   rw [hout]
   congr 1

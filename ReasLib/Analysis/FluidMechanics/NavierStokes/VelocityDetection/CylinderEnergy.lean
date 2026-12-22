@@ -372,7 +372,7 @@ theorem comparison_unique
   exact ⟨hh.1 t hmem, hh.2 t hmem⟩
 
 def join (x : Space) : Coord 3 :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   ![x.1 0, x.1 1, x.2]
 
 def split (y : Coord 3) : Space := (horizontal y, y 2)

@@ -44,7 +44,7 @@ theorem ERealConvex.eq_bot_on_short_ray
   have hquotLe :
       directionalDifferenceQuotientAt g c d t ≤
         directionalDifferenceQuotientAt g c d 1 :=
-    hmono ht (by simpa using zero_lt_one) ht_le_one
+    hmono ht (by simp) ht_le_one
   have hquotT :
       directionalDifferenceQuotientAt g c d t = (⊥ : EReal) := by
     -- Monotonicity forces every earlier positive quotient to coincide with the terminal `⊥`.
@@ -72,7 +72,7 @@ theorem ERealConvex.eq_bot_on_short_ray
   · -- A `⊤` value cannot produce the `⊥` numerator against a finite base value.
     have : False := by
       rw [htop, EReal.top_sub hcFinite.1] at hsub
-      simpa using hsub
+      simp at hsub
     exact this.elim
   · by_cases hbot : g (c + t • d) = (⊥ : EReal)
     · exact hbot

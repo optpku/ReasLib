@@ -28,14 +28,14 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem model_radius_buffer (A : ℝ) (hA : 1 ≤ A) :
     let δ := min (1 / 4) ((A + 1)⁻¹ ^ 2)
-    0 < δ ∧ δ ≤ 1 / 4 ∧ A < CanonicalNeighborhood.modelRadius δ := by
+    0 < δ ∧ δ ≤ 1 / 4 ∧ A < Real.invSqrt δ := by
   intro δ
   have ha : 0 < A + 1 := by linarith
   have hδ : 0 < δ := lt_min (by norm_num) (sq_pos_of_pos (inv_pos.mpr ha))
   refine ⟨hδ, min_le_left _ _, ?_⟩
-  have hanti := CanonicalNeighborhood.modelRadius_anti hδ (min_le_right (1 / 4) ((A + 1)⁻¹ ^ 2))
-  have heq : CanonicalNeighborhood.modelRadius ((A + 1)⁻¹ ^ 2) = A + 1 := by
-    rw [CanonicalNeighborhood.modelRadius, Real.sqrt_sq (inv_nonneg.mpr ha.le), inv_inv]
+  have hanti := Real.invSqrt_anti hδ (min_le_right (1 / 4) ((A + 1)⁻¹ ^ 2))
+  have heq : Real.invSqrt ((A + 1)⁻¹ ^ 2) = A + 1 := by
+    rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr ha.le), inv_inv]
   rw [heq] at hanti
   linarith
 

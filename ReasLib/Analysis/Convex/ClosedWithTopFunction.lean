@@ -301,8 +301,7 @@ theorem nonneg_smul_convexOn_lowerSemicontinuousOn
     intro x hx
     refine (hLscBase x hx).congr_of_eventuallyEq hx ?_
     exact Filter.Eventually.of_forall fun y ↦ by
-      simpa [eq_comm] using
-        (withTopRealPart_smul_of_mem_feasible (β := β) (x := y) (f := f))
+      simp
 
 /-- Scaling a closed convex function by a nonnegative real scalar preserves closed
 convexity on a closed feasible set. -/

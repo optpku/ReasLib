@@ -67,6 +67,7 @@ private lemma sq_hessianLocalNorm_eq_inner_of_nonneg
   -- Expand the local norm and use `sqrt(x)^2 = x` on the nonnegative Hessian quadratic form.
   simpa [hessianLocalNorm_def] using Real.sq_sqrt hquad
 
+omit [CompleteSpace E] in
 /-- Under `C³` regularity, the third iterated derivative is symmetric
 in its first two arguments. -/
 private lemma iteratedFDeriv_three_swap12_at
@@ -91,6 +92,7 @@ private lemma iteratedFDeriv_three_swap12_at
   simp only [hinit, hlast, iteratedFDeriv_two_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
   exact hswap
 
+omit [CompleteSpace E] in
 /-- Under `C³` regularity, the third iterated derivative is symmetric
 in its last two arguments. -/
 private lemma iteratedFDeriv_three_swap23_at
@@ -112,7 +114,7 @@ private lemma iteratedFDeriv_three_swap23_at
     have hysymm : IsSymmSndFDerivAt ℝ f y := hycont.isSymmSndFDerivAt (by simp)
     have hyEq : iteratedFDeriv ℝ 2 f y ![u₂, u₃] = iteratedFDeriv ℝ 2 f y ![u₃, u₂] :=
       IsSymmSndFDerivAt.iteratedFDeriv_cons (hf := hysymm)
-    simpa [c, hyEq]
+    simp [c, hyEq]
   have hc_diff : DifferentiableAt ℝ c x := by
     have hc_contDiff : ContDiffAt ℝ 1 c x := by
       exact hcontAt.iteratedFDeriv_right (m := 1) (i := 2)
@@ -327,6 +329,7 @@ private lemma hessianLocalNorm_sq_of_localOrthonormalPair
   simp [map_add, inner_add_left, inner_add_right, real_inner_smul_left, inner_smul_right, horth,
     horth', he₁_sq, he₂_sq, pow_two]
 
+omit [CompleteSpace E] in
 /-- A trilinear map is additive in its first slot. -/
 private lemma trilinearApplyAddFirst
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -335,6 +338,7 @@ private lemma trilinearApplyAddFirst
   -- Rewrite the first-slot addition through the `Fin 3` `cons` API.
   simpa using T.cons_add ![b, c] a₁ a₂
 
+omit [CompleteSpace E] in
 /-- A trilinear map is additive in its second slot. -/
 private lemma trilinearApplyAddSecond
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -343,6 +347,7 @@ private lemma trilinearApplyAddSecond
   -- Curry once so that the second slot becomes the first slot of a bilinear map.
   simpa using (T.curryLeft a).cons_add ![c] b₁ b₂
 
+omit [CompleteSpace E] in
 /-- A trilinear map is additive in its third slot. -/
 private lemma trilinearApplyAddThird
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -351,6 +356,7 @@ private lemma trilinearApplyAddThird
   -- Curry on the right so the last slot is an ordinary linear map.
   simpa using (T.curryRight ![a, b]).map_add c₁ c₂
 
+omit [CompleteSpace E] in
 /-- A trilinear map is homogeneous in its first slot. -/
 private lemma trilinearApplySmulFirst
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -359,6 +365,7 @@ private lemma trilinearApplySmulFirst
   -- Rewrite the first-slot scaling through the `Fin 3` `cons` API.
   simpa [smul_eq_mul] using T.cons_smul ![b, c] t a
 
+omit [CompleteSpace E] in
 /-- A trilinear map is homogeneous in its second slot. -/
 private lemma trilinearApplySmulSecond
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -367,6 +374,7 @@ private lemma trilinearApplySmulSecond
   -- Curry once so the second slot becomes the first slot of a bilinear map.
   simpa [smul_eq_mul] using (T.curryLeft a).cons_smul ![c] t b
 
+omit [CompleteSpace E] in
 /-- A trilinear map is homogeneous in its third slot. -/
 private lemma trilinearApplySmulThird
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin 3 => E) ℝ)
@@ -676,6 +684,7 @@ private lemma iteratedFDeriv_dvv_vanishes_on_hessian_localRadical
               (Mf := Mf) (f := f) (x := x) (u := v) (v := d) (w := v)
               hcontAt hxPos hdiag_x hv
 
+omit [CompleteSpace E] in
 /-- Dividing a nonzero coefficient pair by its Euclidean radius
 produces a unit-circle pair and factors that radius back out of the vector combination. -/
 private lemma normModel2D_normalizeCoeffs
@@ -768,7 +777,7 @@ private lemma firstQuadrantUnitCircle_hasThirdAngleParameters
   let θ : ℝ := Real.arcsin c / 3
   refine ⟨Real.sin θ, Real.cos θ, ?_, ?_, ?_⟩
   · -- The lifted pair still lies on the Euclidean unit circle.
-    simpa [θ] using Real.sin_sq_add_cos_sq θ
+    simp [θ]
   · -- The cosine triple-angle identity recovers the second coefficient `s`.
     have hc_lower : -1 ≤ c := by nlinarith
     have hc_upper : c ≤ 1 := by nlinarith [hunit]
@@ -841,7 +850,7 @@ private lemma symmetricTrilinear_thirdAngleInterpolation
   have hsq' : sa * sa + ca * ca = 1 := by
     simpa [pow_two] using hsq
   have hsqrt_sq' : Real.sqrt 3 * Real.sqrt 3 = 3 := by
-    simpa [pow_two] using hsqrt_sq
+    simp
   have hca2 : ca ^ (2 : ℕ) = 1 - sa ^ (2 : ℕ) := by
     nlinarith [hsq]
   have hca3 : ca ^ (3 : ℕ) = ca * (1 - sa ^ (2 : ℕ)) := by
@@ -1152,7 +1161,7 @@ private lemma symmetricTrilinear_dvvBound_ofDiagonalBound_onNormModel2D
   intro a b
   let r : ℝ := Real.sqrt (a ^ (2 : ℕ) + b ^ (2 : ℕ))
   by_cases hr : r = 0
-  · have hsq : r ^ (2 : ℕ) = 0 := by simpa [hr]
+  · have hsq : r ^ (2 : ℕ) = 0 := by simp [hr]
     have hab : a ^ (2 : ℕ) + b ^ (2 : ℕ) = 0 := by
       change (Real.sqrt (a ^ (2 : ℕ) + b ^ (2 : ℕ))) ^ (2 : ℕ) = 0 at hsq
       rw [Real.sq_sqrt (by positivity)] at hsq
@@ -1225,7 +1234,7 @@ theorem abs_iteratedFDeriv_three_dvv_le
         hd_ann
     -- Once the first slot is radical, the mixed third derivative is zero and the target bound is
     -- immediate because the right-hand side also vanishes.
-    simpa [hzero, hd]
+    simp [hzero, hd]
   by_cases hv : ‖v‖[f; x] = 0
   · have hv_ann :
         ∀ z : E, inner ℝ v (hessian f x z) = 0 :=
@@ -1237,7 +1246,7 @@ theorem abs_iteratedFDeriv_three_dvv_le
         hdiag_x
         hv_ann
     -- The repeated-slot radical case is the same after one symmetry swap.
-    simpa [hzero, hv]
+    simp [hzero, hv]
   have hd_pos : 0 < ‖d‖[f; x] :=
     lt_of_le_of_ne (hessianLocalNorm_nonneg f x d) (by
       intro hzero
@@ -1533,7 +1542,7 @@ theorem of_fderiv_hessian_le
             inner ℝ u ((fderiv ℝ (hessian f) x u) u) := by
       have hneg :
           fderiv ℝ (hessian f) x (-u) = -fderiv ℝ (hessian f) x u := by
-        simpa using (fderiv ℝ (hessian f) x).map_neg u
+        simp
       simpa [hneg, hessianLocalNorm_neg, inner_sub_right, inner_add_right, inner_smul_right]
         using hlower_operator.inner_nonneg_right u
     have hrewrite_cube :
@@ -1604,8 +1613,7 @@ private theorem hessianLocalNorm_parallelogram_sq
       (hxPos.inner_nonneg_right u)]
   rw [sq_hessianLocalNorm_eq_inner_of_nonneg (f := f) (x := x) (u := v)
       (hxPos.inner_nonneg_right v)]
-  simp [map_add, map_sub, sub_eq_add_neg, inner_add_left, inner_add_right, inner_sub_left,
-    inner_sub_right] <;> ring
+  simp [map_add, sub_eq_add_neg, inner_add_left, inner_add_right]; ring
 
 /-- A symmetric trilinear form recovers its `(u,w,w)` coefficient from
 the three diagonal samples at the `±60°` unit-circle directions around `u`. -/
@@ -1636,7 +1644,7 @@ private lemma symmetricTrilinear_sixtyDegreeInterpolation
         u + Real.sqrt 3 • w =
           (2 : ℝ) • ((1 / 2 : ℝ) • u + (Real.sqrt 3 / 2 : ℝ) • w) := by
       simp only [smul_add, smul_smul]
-      norm_num <;> ring_nf
+      norm_num; ring_nf
     rw [huv]
     rw [trilinearApplySmulFirst, trilinearApplySmulSecond, trilinearApplySmulThird]
     ring
@@ -1651,7 +1659,7 @@ private lemma symmetricTrilinear_sixtyDegreeInterpolation
         u - Real.sqrt 3 • w =
           (2 : ℝ) • ((1 / 2 : ℝ) • u - (Real.sqrt 3 / 2 : ℝ) • w) := by
       simp only [smul_sub, smul_smul]
-      norm_num <;> ring_nf
+      norm_num; ring_nf
     rw [huv]
     rw [trilinearApplySmulFirst, trilinearApplySmulSecond, trilinearApplySmulThird]
     ring
@@ -1781,7 +1789,7 @@ private lemma iteratedFDeriv_mixed_bound_of_dvv_bound
               _ = 2 * ((n₃ / n₂) * n₂ ^ (2 : ℕ) + (n₂ / n₃) * n₃ ^ (2 : ℕ)) := by
                     rw [ha_sq, hb_sq]
               _ = 4 * n₂ * n₃ := by
-                    field_simp [pow_two, hn₂_pos.ne', hn₃_pos.ne'] <;> ring
+                    field_simp [pow_two, hn₂_pos.ne', hn₃_pos.ne']; ring
   have hfour :
       |4 * T ![u₁, u₂, u₃]| ≤
         8 * (Mf : ℝ) * ‖u₁‖[f; x] * n₂ * n₃ := by
@@ -2619,7 +2627,7 @@ private lemma weighted_scalarized_hessian_endpoint_bounds
         ha_pos hmono hanti
     have hz0 : x + (0 : ℝ) • (y - x) = x := by simp
     have hz1 : x + (1 : ℝ) • (y - x) = y := by
-      simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
+      simp [sub_eq_add_neg]
     simpa [a, r, hz0, hz1] using hbounds.1
   · intro v
     -- Evaluate the decreasing weighted direct slice at the segment endpoints.
@@ -2631,7 +2639,7 @@ private lemma weighted_scalarized_hessian_endpoint_bounds
         ha_pos hmono hanti
     have hz0 : x + (0 : ℝ) • (y - x) = x := by simp
     have hz1 : x + (1 : ℝ) • (y - x) = y := by
-      simp [sub_eq_add_neg, add_assoc, add_comm, add_left_comm]
+      simp [sub_eq_add_neg]
     simpa [a, r, hz0, hz1] using hbounds.2
 
 /-- Once the displacement local norm is globally controlled by the
@@ -2717,7 +2725,7 @@ private lemma weightedScalarizedHessianMonotonicity_of_transport
       -- the quotient-rule coefficient is rewritten into the normalized
       -- `(q * ψ' + 2 a ψ) / q^3` form that matches the differential inequality.
       refine (hquot.congr_deriv ?_).hasDerivWithinAt
-      field_simp [hq_pos.ne'] <;> ring
+      field_simp [hq_pos.ne']; ring
     · intro t ht
       have htIcc : t ∈ Set.Icc (0 : ℝ) 1 := interior_subset ht
       have hq_pos : 0 < q t := by

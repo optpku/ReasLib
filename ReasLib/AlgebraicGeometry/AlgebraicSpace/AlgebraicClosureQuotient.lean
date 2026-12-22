@@ -31,14 +31,8 @@ noncomputable section
 
 namespace AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient
 
-/-- The spectrum of the rational numbers. -/
-abbrev base : Scheme.{0} := Spec (CommRingCat.of ℚ)
-
-/-- The base scheme is the spectrum of the rational numbers. -/
-theorem base_eq : base = Spec (CommRingCat.of ℚ) := rfl
-
 /-- The spectrum of the complex algebraic numbers over the rational spectrum. -/
-def cover : Over base :=
+def cover : Over (Spec (.of ℚ)) :=
   Over.mk (FieldExtension.specMap ℚ algebraicQ)
 
 /-- The underlying scheme of the cover is the spectrum of the complex algebraic numbers. -/
@@ -79,19 +73,19 @@ theorem action_hom (σ : gal) :
 theorem action_one : action 1 = 1 := action.map_one
 
 /-- The fppf quotient sheaf of the covering spectrum by its absolute Galois action. -/
-def sheafOfPoints : Sheaf (Scheme.fppfTopology.over base) (Type 1) :=
-  (ofAut action).quotientSheaf (Scheme.fppfTopology.over base)
+def sheafOfPoints : Sheaf (Scheme.fppfTopology.over (Spec (.of ℚ))) (Type 1) :=
+  (ofAut action).quotientSheaf (Scheme.fppfTopology.over (Spec (.of ℚ)))
 
 /-- The quotient sheaf is the sheafification of the Galois orbit presheaf. -/
 theorem sheafOfPoints_eq :
-    sheafOfPoints = (ofAut action).quotientSheaf (Scheme.fppfTopology.over base) := rfl
+    sheafOfPoints = (ofAut action).quotientSheaf (Scheme.fppfTopology.over (Spec (.of ℚ))) := rfl
 
 /-- The canonical map from the represented covering spectrum to its fppf quotient. -/
 def atlas :
-    (Scheme.fppfTopology.over base).uliftYoneda.{1}.obj cover ⟶ sheafOfPoints :=
-  (ofAut action).quotientMap (Scheme.fppfTopology.over base)
+    (Scheme.fppfTopology.over (Spec (.of ℚ))).uliftYoneda.{1}.obj cover ⟶ sheafOfPoints :=
+  (ofAut action).quotientMap (Scheme.fppfTopology.over (Spec (.of ℚ)))
 
 /-- The atlas is the canonical fppf quotient map of the Galois orbit relation. -/
-theorem atlas_eq : atlas = (ofAut action).quotientMap (Scheme.fppfTopology.over base) := rfl
+theorem atlas_eq : atlas = (ofAut action).quotientMap (Scheme.fppfTopology.over (Spec (.of ℚ))) := rfl
 
 end AlgebraicGeometry.AlgebraicSpace.AlgebraicClosureQuotient

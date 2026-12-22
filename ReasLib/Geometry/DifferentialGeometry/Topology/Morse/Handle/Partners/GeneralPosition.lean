@@ -1122,7 +1122,7 @@ theorem isThin_nonReaching_above (hf : MorseStrip I f a b) (D : GradientLikeStri
     · change Y w ∈ Metric.ball 0 (D.chart (rr j).1 (rr j).2).R'
       rw [hj, hYw, mem_ball_zero_iff]
       calc ‖z‖ ≤ morseNorm n z :=
-            DifferentialGeometry.Topology.Morse.CellAttachment.supNorm_le_morseNorm z
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_piNorm_le z
         _ ≤ morseNorm n y := hz1
         _ < D.rm r hr := hy1
         _ < (D.chart r hr).R' := D.rm_lt_R' r hr

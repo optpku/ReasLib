@@ -65,17 +65,17 @@ noncomputable def bidiagonalization_lift_hook
   intro m n fm dm om nm fn dn on nn A hA hTail
   let er := headTailLexEquiv (α := m)
   let ec := headTailLexEquiv (α := n)
-  let Ablk : Matrix (Unit ⊕ₗ BidiagonalRowTail m) (Unit ⊕ₗ BidiagonalColTail n) 𝕜 :=
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx m) (Unit ⊕ₗ TailIdx n) 𝕜 :=
     Matrix.reindex er ec A
   have hTailBi : HasUnitaryBidiagonalization Ablk.toBlocks₂₂ := by
     exact hTail
   have hLift :
       HasUnitaryBidiagonalization
         (Matrix.reindex
-          (sumToLexEquiv Unit (BidiagonalRowTail m))
-          (sumToLexEquiv Unit (BidiagonalColTail n))
+          (sumToLexEquiv Unit (TailIdx m))
+          (sumToLexEquiv Unit (TailIdx n))
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂ :
-            Matrix (Unit ⊕ BidiagonalRowTail m) (Unit ⊕ BidiagonalColTail n) 𝕜)) := by
+            Matrix (Unit ⊕ TailIdx m) (Unit ⊕ TailIdx n) 𝕜)) := by
     exact bidiagonalization_of_ready_blocks
       Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂
       hA.1 hA.2 hTailBi
@@ -171,21 +171,21 @@ noncomputable def bidiagonalization_boundary_lift_hook
   intro m n fm dm om nm fn dn on nn A hA hTail
   let er := headTailLexEquiv (α := m)
   let ec := headTailLexEquiv (α := n)
-  let Ablk : Matrix (Unit ⊕ₗ BidiagonalRowTail m) (Unit ⊕ₗ BidiagonalColTail n) 𝕜 :=
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx m) (Unit ⊕ₗ TailIdx n) 𝕜 :=
     Matrix.reindex er ec A
   have hLift :
       HasUnitaryBidiagonalizationFixedRightHead
         (Matrix.reindex
-          (sumToLexEquiv Unit (BidiagonalRowTail m))
-          (sumToLexEquiv Unit (BidiagonalColTail n))
+          (sumToLexEquiv Unit (TailIdx m))
+          (sumToLexEquiv Unit (TailIdx n))
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂ :
-            Matrix (Unit ⊕ BidiagonalRowTail m) (Unit ⊕ BidiagonalColTail n) 𝕜)) := by
+            Matrix (Unit ⊕ TailIdx m) (Unit ⊕ TailIdx n) 𝕜)) := by
     have hTail' :
         BidiagonalizationFixedRightHead_P 𝕜 (RectUniverse.ofMatrix Ablk.toBlocks₂₂) :=
       hTail
     rcases hTail' with ⟨hnTail, hTailFixed⟩ | hEmpty
     · exact @bidiagonalization_of_boundary_ready_blocks 𝕜 _
-        (BidiagonalRowTail m) (BidiagonalColTail n) _ _ _ _ _ _ hnTail
+        (TailIdx m) (TailIdx n) _ _ _ _ _ _ hnTail
         Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ Ablk.toBlocks₂₁ Ablk.toBlocks₂₂
         hA.1 hA.2 hTailFixed
     · exact bidiagonalization_fixedRightHead_empty_tail (emptyCols := hEmpty)

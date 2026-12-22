@@ -207,7 +207,7 @@ theorem PartialStandardSolution.scalar_time_mul_le_of_complete_terminal_limit
   have href : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k
     rw [hcanonical k]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric maps k
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric maps k
   let r := (riemannianEDistOf StandardCap.metric p x).toReal
   have hr : 0 ≤ r := ENNReal.toReal_nonneg
   obtain ⟨hcompact, n₀, hcapture⟩ := Perelman.KappaSolutions.exists_pointed_inverse_capture_at

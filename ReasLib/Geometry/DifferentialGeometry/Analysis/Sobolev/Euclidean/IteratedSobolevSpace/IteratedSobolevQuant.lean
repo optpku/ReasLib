@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExte
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.HigherOrderBound
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.WeightedSums
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology
@@ -75,13 +74,6 @@ theorem eLpNorm_le_wkpNorm
   rwa [wkpNorm_zero (d := d) p u Ω] at h0
 
 omit [NeZero d] in
-theorem wkpNorm_chosenWeakPartial_le
-    (k : ℕ) {p : ℝ≥0∞} {Ω : Set E} (u : E → ℝ) (i : Fin d) :
-    iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω :=
-  wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) k u i
-
-omit [NeZero d] in
 theorem MemWkp.mem_and_norm_le_of_hasWeakPartialDeriv
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     {u g : E → ℝ} (hu : MemWkp (k + 1) p u Ω)
@@ -91,7 +83,7 @@ theorem MemWkp.mem_and_norm_le_of_hasWeakPartialDeriv
   have heq := hu.chosenWeakPartial_ae_eq hp hΩ hg hweak
   refine ⟨(MemWkp_congr_ae hp hΩ heq).mp (hu.chosenWeakPartial_mem i), ?_⟩
   rw [← wkpNorm_congr_ae hp hΩ heq]
-  exact wkpNorm_chosenWeakPartial_le k u i
+  exact wkpNorm_chosenWeakPartial_le_wkpNorm_succ k u i
 
 omit [NeZero d] in
 theorem MemWkp.const_smul_of_ae_eq

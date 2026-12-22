@@ -132,26 +132,26 @@ attribute [local instance] OAI.PeriodicLattice.validInputDec
 
 attribute [local instance] OAI.PeriodicLattice.validInputCode
 
-def fieldValue (F : ScalarField) (p : RationalPoint) : ℝ := F (time p.1) (torusMk (rationalVector p.2))
+def fieldValue (F : ScalarField) (p : RationalSpaceTime) : ℝ := F (time p.1) (torusMk (rationalVector p.2))
 
-def fieldShift (i : Option (Fin 3)) (p : RationalPoint) (n : ℕ) : RationalPoint :=
+def fieldShift (i : Option (Fin 3)) (p : RationalSpaceTime) (n : ℕ) : RationalSpaceTime :=
   match i with
   | none => (max p.1 0 + qerror n, p.2)
   | some j => (p.1, fun k => if k = j then p.2 k + qerror n else p.2 k)
 
-@[fun_prop] theorem fieldShift_recursive : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => fieldShift p.1 p.2.1 p.2.2) := by
-  have ht : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => p.2.1.1) :=
+@[fun_prop] theorem fieldShift_recursive : Primrec (fun p : Option (Fin 3) × RationalSpaceTime × ℕ => fieldShift p.1 p.2.1 p.2.2) := by
+  have ht : Primrec (fun p : Option (Fin 3) × RationalSpaceTime × ℕ => p.2.1.1) :=
     Primrec.fst.comp (Primrec.fst.comp Primrec.snd)
-  have hx : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => p.2.1.2) :=
+  have hx : Primrec (fun p : Option (Fin 3) × RationalSpaceTime × ℕ => p.2.1.2) :=
     Primrec.snd.comp (Primrec.fst.comp Primrec.snd)
-  have he : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => qerror p.2.2) :=
+  have he : Primrec (fun p : Option (Fin 3) × RationalSpaceTime × ℕ => qerror p.2.2) :=
     qerror_primrec.comp (Primrec.snd.comp Primrec.snd)
-  have hn : Primrec (fun p : Option (Fin 3) × RationalPoint × ℕ => (max p.2.1.1 0 + qerror p.2.2,p.2.1.2)) :=
+  have hn : Primrec (fun p : Option (Fin 3) × RationalSpaceTime × ℕ => (max p.2.1.1 0 + qerror p.2.2,p.2.1.2)) :=
     (Primrec.rat_add_pair.comp ((Primrec.rat_max_pair.comp (ht.pair (Primrec.const 0))).pair he)).pair hx
-  have hs : Primrec (fun p : (Option (Fin 3) × RationalPoint × ℕ) × Fin 3 =>
+  have hs : Primrec (fun p : (Option (Fin 3) × RationalSpaceTime × ℕ) × Fin 3 =>
       (p.1.2.1.1,fun k => if k = p.2 then p.1.2.1.2 k + qerror p.1.2.2 else p.1.2.1.2 k)) := by
     refine (ht.comp Primrec.fst).pair (Primrec.fin_curry.mpr ?_)
-    have hv : Primrec (fun p : ((Option (Fin 3) × RationalPoint × ℕ) × Fin 3) × Fin 3 => p.1.1.2.1.2 p.2) :=
+    have hv : Primrec (fun p : ((Option (Fin 3) × RationalSpaceTime × ℕ) × Fin 3) × Fin 3 => p.1.1.2.1.2 p.2) :=
       Primrec.fin_app.comp (hx.comp (Primrec.fst.comp Primrec.fst)) Primrec.snd
     exact Primrec.ite (Primrec.eq.comp Primrec.snd (Primrec.snd.comp Primrec.fst))
       (Primrec.rat_add_pair.comp (hv.pair (he.comp (Primrec.fst.comp Primrec.fst)))) hv
@@ -168,13 +168,13 @@ def fieldLine (i : Option (Fin 3)) (t : ℝ) (q : Torus) (s : ℝ) : ℝ × Toru
 theorem fieldLine_nonneg (i : Option (Fin 3)) {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) (q : Torus) :
     0 ≤ (fieldLine i t q s).1 := by cases i <;> simp [fieldLine] <;> positivity
 
-theorem fieldShift_value (i : Option (Fin 3)) (p : RationalPoint) (n : ℕ) (F : ScalarField) :
+theorem fieldShift_value (i : Option (Fin 3)) (p : RationalSpaceTime) (n : ℕ) (F : ScalarField) :
     fieldValue F (fieldShift i p n) =
-      F (fieldLine i (time p.1) (torusMk (rationalVector p.2)) (error n)).1
-        (fieldLine i (time p.1) (torusMk (rationalVector p.2)) (error n)).2 := by
+      F (fieldLine i (time p.1) (torusMk (rationalVector p.2)) (Real.invSucc n)).1
+        (fieldLine i (time p.1) (torusMk (rationalVector p.2)) (Real.invSucc n)).2 := by
   cases i with
   | none =>
-    have h : 0 ≤ max (p.1:ℝ) 0 + error n := add_nonneg (le_max_right _ _) (error_pos n).le
+    have h : 0 ≤ max (p.1:ℝ) 0 + Real.invSucc n := add_nonneg (le_max_right _ _) (Real.invSucc_pos n).le
     simp [fieldValue,fieldShift,fieldLine,max_eq_left h]
   | some j =>
     dsimp only [fieldValue,fieldShift,fieldLine]
@@ -197,8 +197,8 @@ theorem fieldLine_deriv {F : ScalarField} (hF : ContDiff ℝ ∞ (lifted F))
   | some j => exact translation_hasDerivAt (smooth_slice_differentiable hF t) q j s
 
 theorem field_words {F : Input → ScalarField} (hF : FieldCertificate F)
-    (hbase : Effective (fun p : ValidInput × RationalPoint => fieldValue (F p.1.1) p.2)) :
-    Effective (fun p : ValidInput × List (Option (Fin 3)) × RationalPoint => fieldValue (fieldWord p.2.1 (F p.1.1)) p.2.2) := by
+    (hbase : Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (F p.1.1) p.2)) :
+    Effective (fun p : ValidInput × List (Option (Fin 3)) × RationalSpaceTime => fieldValue (fieldWord p.2.1 (F p.1.1)) p.2.2) := by
   apply effective_words (A := ValidInput) (shift := fieldShift)
     (V := fun w (d : ValidInput) p => fieldValue (fieldWord w (F d.1)) p)
     fieldShift_recursive hbase (fun dn : ValidInput × ℕ => hF.budget (dn.1.1,dn.2+1,0))
@@ -208,7 +208,7 @@ theorem field_words {F : Input → ScalarField} (hF : FieldCertificate F)
     exact (hF.recursive.comp ha).of_eq (fun _ => rfl)
   intro d i w L hw p n
   have hs := fieldWord_contDiff (hF.smooth d.1) w
-  have he := quotient_error (error_pos n)
+  have he := quotient_error (Real.invSucc_pos n)
     (fieldLine_deriv hs i (time p.1) (torusMk (rationalVector p.2)))
     (fieldLine_deriv (coordD_contDiff hs i) i (time p.1) (torusMk (rationalVector p.2)))
     (K := (hF.budget (d.1,L+1,0):ℝ)) (fun s hs => by
@@ -221,15 +221,15 @@ theorem field_words {F : Input → ScalarField} (hF : FieldCertificate F)
   rw [fieldShift_value]
   dsimp only [fieldValue,fieldWord_cons]
   simp only [fieldLine_zero] at he
-  exact he.trans (mul_le_mul_of_nonneg_right (by linarith) (error_pos n).le)
+  exact he.trans (mul_le_mul_of_nonneg_right (by linarith) (Real.invSucc_pos n).le)
 
 theorem field_diff {F : Input → ScalarField} (hF : FieldCertificate F)
-    (hf : Effective (fun p : ValidInput × RationalPoint => fieldValue (F p.1.1) p.2)) (i : Option (Fin 3)) :
-    Effective (fun p : ValidInput × RationalPoint => fieldValue (coordD i (F p.1.1)) p.2) :=
+    (hf : Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (F p.1.1) p.2)) (i : Option (Fin 3)) :
+    Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (coordD i (F p.1.1)) p.2) :=
   (field_words hF hf).comp (Primrec.fst.pair ((Primrec.const [i]).pair Primrec.snd)).to_comp
 
 def ComponentsEffective (F : Input → VectorField) : Prop :=
-  ∀ i : Fin 3, Effective (fun p : ValidInput × RationalPoint => F p.1.1 (time p.2.1) (torusMk (rationalVector p.2.2)) i)
+  ∀ i : Fin 3, Effective (fun p : ValidInput × RationalSpaceTime => F p.1.1 (time p.2.1) (torusMk (rationalVector p.2.2)) i)
 
 theorem ComponentsEffective.diff {F : Input → VectorField} (hf : ComponentsEffective F)
     (hF : FieldCertificate F) (j : Option (Fin 3)) : ComponentsEffective (fun d => coordD j (F d)) := by

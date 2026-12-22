@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Optimization.Algorithms.Initialization
 public import ReasLib.Analysis.Matrix.EuclideanAction
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 
@@ -34,20 +35,6 @@ residual vanishes, the run keeps the iterate fixed and the residual and directio
 namespace PCG
 
 universe u
-
-/-- The initialization clause `f 0 = f0` for the PCG iterate
-sequence. -/
-abbrev IsInitialized {n : Type u} (f0 : EuclideanSpace ℝ n) (f : ℕ → EuclideanSpace ℝ n) :
-    Prop :=
-  f 0 = f0
-
-/-- Initialization at `f0` gives `f 0 = f0`. -/
-theorem IsInitialized.init_eq {n : Type u} {f0 : EuclideanSpace ℝ n}
-    {f : ℕ → EuclideanSpace ℝ n}
-    (h : IsInitialized f0 f) :
-    f 0 = f0 := by
-  -- Unfold the clause abbreviation and read off the stored equality.
-  simpa [IsInitialized] using h
 
 /-- The initial gradient clause `g 0 = A.toEuclideanLin (f 0) + b`. -/
 abbrev HasInitialGradient {n : Type u} [Fintype n] [DecidableEq n]
@@ -132,31 +119,17 @@ theorem HasStepSize.eq {n : Type u} [Fintype n]
   -- Specialize the pointwise clause at `v`.
   simpa [HasStepSize] using hτ v
 
-/-- The solution update `f (v + 1) = f v + τ v • p v`. -/
-abbrev HasSolutionUpdate {n : Type u} (f p : ℕ → EuclideanSpace ℝ n)
+/-- Both the solution and the gradient follow a scaled additive update. -/
+abbrev HasScaledUpdate {n : Type u} (f p : ℕ → EuclideanSpace ℝ n)
     (τ : ℕ → ℝ) : Prop :=
   ∀ v : ℕ, f (v + 1) = f v + τ v • p v
 
-/-- At each index `v`, the next iterate satisfies `f (v + 1) = f v + τ v • p v`. -/
-theorem HasSolutionUpdate.eq {n : Type u}
+/-- At each step the increment is the scaled direction. -/
+theorem HasScaledUpdate.eq {n : Type u}
     {f p : ℕ → EuclideanSpace ℝ n} {τ : ℕ → ℝ}
-    (hf : HasSolutionUpdate f p τ) (v : ℕ) :
-    f (v + 1) = f v + τ v • p v := by
-  -- Specialize the pointwise clause at `v`.
-  simpa [HasSolutionUpdate] using hf v
-
-/-- The gradient update `g (v + 1) = g v + τ v • h v`. -/
-abbrev HasGradientUpdate {n : Type u} (g h : ℕ → EuclideanSpace ℝ n)
-    (τ : ℕ → ℝ) : Prop :=
-  ∀ v : ℕ, g (v + 1) = g v + τ v • h v
-
-/-- At each index `v`, the next gradient satisfies `g (v + 1) = g v + τ v • h v`. -/
-theorem HasGradientUpdate.eq {n : Type u}
-    {g h : ℕ → EuclideanSpace ℝ n} {τ : ℕ → ℝ}
-    (hg : HasGradientUpdate g h τ) (v : ℕ) :
-    g (v + 1) = g v + τ v • h v := by
-  -- Specialize the pointwise clause at `v`.
-  simpa [HasGradientUpdate] using hg v
+    (hf : HasScaledUpdate f p τ) (v : ℕ) :
+    f (v + 1) = f v + τ v • p v :=
+  hf v
 
 /-- The preconditioner-application update
 `z (v + 1) = (M⁻¹).toEuclideanLin (g (v + 1))`. -/

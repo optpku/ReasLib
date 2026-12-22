@@ -47,7 +47,7 @@ theorem expandingPrefixLength_bound {t : ℝ} (q : ℚ) (hq : |t - (q : ℝ)| �
 def evaluateExpandingForce (M : Alternating.Machine) (hM : M.WellFormed)
     (blank : Recorder.Symbol (State M) (Alphabet M)) (m : ℕ) (σ D K : ℚ)
     (p : Fin 2 → ℚ) (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let c := prefixCode M hM blank m σ D K (expandingPrefixLength (b 0).1)
   NonperiodicResidual.evaluate c α a b (ε/2) (by positivity) +
     (verticalSourceCode p).evaluate α b (ε/2) (by positivity)

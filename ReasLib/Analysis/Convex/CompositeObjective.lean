@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Analysis.Convex.EffectiveDomain
 public import ReasLib.Analysis.Convex.ProperFunction
 public import ReasLib.Data.EReal.FiniteSum
+import Mathlib.Data.EReal.BigOperators
 
 @[expose] public section
 
@@ -34,9 +35,7 @@ theorem effective_domain_toEReal_composite_iff_separableSum
       z ∈ effective_domain (separableSum g) := by
   have hf_ne_bot : Function.toEReal f z ≠ ⊥ := by simp [Function.toEReal]
   have hf_ne_top : Function.toEReal f z ≠ ⊤ := by simp [Function.toEReal]
-  simpa [effective_domain, Function.toEReal, lt_top_iff_ne_top] using
-    (EReal.add_ne_top_iff_ne_top_right (x := Function.toEReal f z)
-      (y := separableSum g z) hf_ne_bot hf_ne_top)
+  simp [effective_domain, lt_top_iff_ne_top]
 
 /-- A real-valued term plus a finite sum of proper block penalties never equals `-∞`. -/
 theorem toEReal_composite_ne_bot_of_separableSum_proper
@@ -92,10 +91,10 @@ theorem update_mem_effective_domain_of_block_mem_toEReal_composite
         (∑ j, g j (y j)) = ∑ j, (((g j (y j)).toReal : ℝ) : EReal) := by
           exact Finset.sum_congr rfl (fun j _ ↦ hfinite j)
         _ = (((∑ j, (g j (y j)).toReal : ℝ) : ℝ) : EReal) := by
-          simpa using (ereal_coe_sum (s := Finset.univ)
-            (φ := fun j ↦ (g j (y j)).toReal)).symm
+          exact (EReal.coe_finsetSum (s := Finset.univ)
+            (f := fun j ↦ (g j (y j)).toReal)).symm
     rw [mem_effective_domain, hy_sum]
-    simp
+    exact EReal.coe_lt_top _
   exact (effective_domain_toEReal_composite_iff_separableSum f g).2 hy_separable
 
 section

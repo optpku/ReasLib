@@ -167,36 +167,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
     symmRaiseEndo (I := I) (M := M) g T x =
     symmRaiseEndoFib (I := I) (M := M) g T x := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ccMultilinear_add (g : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2) (x : M) :
-    (ccTensorMultilinear (I := I) g (T + U) x : Tensor0SSpace 2 I x) =
-      (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x) +
-        (ccTensorMultilinear (I := I) g U x : Tensor0SSpace 2 I x) := by
-  unfold ccTensorMultilinear
-  rw [SmoothCcTensor.toSection_add]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ccModel_add (g : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2) (x : M) :
-    ccTensorModel (I := I) g (T + U) x =
-      ccTensorModel (I := I) g T x +
-        ccTensorModel (I := I) g U x := by
-  unfold ccTensorModel
-  rw [ccMultilinear_add, Tensor0SSpace.toModel_add]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma ccBilinSymm_add (g : SmoothRiemannianMetric I M)
-    (T U : SmoothCcTensor g 0 2) (x : M)
-    (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g (T + U) x v w =
-      ccTensorBilinSymm (I := I) g T x v w +
-        ccTensorBilinSymm (I := I) g U x v w := by
-  simp only [ccTensorBilinSymm_apply, ccTensorBilin_apply, ccModel_add,
-    add_apply]
-  ring
-
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
@@ -220,7 +190,7 @@ lemma symmRaiseEndo_add (g : SmoothRiemannianMetric I M)
     rfl]
   rw [add_apply, map_add]
   simp only [symmRaiseEndo_apply, inner_symmRaiseEndo]
-  rw [add_apply, ccBilinSymm_add]
+  rw [add_apply, Spectral.ccTensorBilinSymm_add]
   rw [inner_symmRaiseEndo, inner_symmRaiseEndo]
 
 omit [SigmaCompactSpace M] in

@@ -41,6 +41,7 @@ universe u
 
 variable {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
 
+omit [CompleteSpace H] in
 /-- A weak sequential limit of points in a closed convex set remains in
 that set. -/
 private lemma mem_closedConvex_of_weakSeqTendsto {C : Set H} (hC_closed : IsClosed C)
@@ -102,7 +103,7 @@ public theorem exists_isMinOn_of_weakLowerSemicontinuous_of_coercive
     have hLiminf : Filter.liminf (fun n ↦ (J (g (φ n)) : EReal)) atTop = ⊥ :=
       Filter.Tendsto.liminf_eq hBot
     have hwlsc := hJ_wlsc hgWeak
-    simpa [hLiminf] using hwlsc
+    simp [hLiminf] at hwlsc
   let m : ℝ := sInf (J '' C)
   have hApprox : ∀ n : ℕ, ∃ x ∈ C, J x < m + 1 / (n + 1 : ℝ) := by
     intro n

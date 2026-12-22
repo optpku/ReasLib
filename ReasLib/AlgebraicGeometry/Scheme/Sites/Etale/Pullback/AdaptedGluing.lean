@@ -95,7 +95,6 @@ theorem overlap_self (Q : Family B C) (x : SourceIndex V) :
 theorem self_inclusion_isIso (Q : Family B C) (x : SourceIndex V) :
     IsIso ((overlap Q x x).ι) := by
   rw [overlap_self]
-  change IsIso ((⊤ : (X Q x).Opens).ι)
   exact (inferInstance : IsIso (X Q x).topIso.hom)
 
 abbrev Triple (Q : Family B C) (x y z : SourceIndex V) : Scheme.{u} :=

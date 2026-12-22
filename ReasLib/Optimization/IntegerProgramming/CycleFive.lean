@@ -10,8 +10,10 @@ module
 public import ReasLib.Combinatorics.SimpleGraph.CycleGraph
 public import ReasLib.Optimization.IntegerProgramming.ThetaBody
 public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.LiftProject
+public import ReasLib.Optimization.IntegerProgramming.LovaszSchrijver.CycleFive
 import ReasLib.LinearAlgebra.Matrix.PentagonGram
 import ReasLib.Optimization.MaxCut
+import ReasLib.Optimization.IntegerProgramming.StableSetFacets
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.Matrix.Notation
@@ -53,50 +55,6 @@ private lemma c5Clique_card_le_two
   -- The five-cycle is triangle-free, so a clique cannot have three vertices.
   revert hK K
   decide
-
-/-- Every stable set of the five-cycle has at most two vertices. -/
-private lemma c5Indep_card_le_two
-    (s : Finset (Fin 5)) (hs : (cycleGraph 5).IsIndepSet s) :
-    s.card ≤ 2 := by
-  -- This is the finite-cycle combinatorics used in the odd-cycle inequality.
-  revert hs s
-  decide
-
-/-- The indicator of a stable pair at cyclic distance two belongs to the five-cycle
-stable-set polytope. -/
-private lemma cycleTwoStepPairPoint_mem_stableSetPolytope (j : Fin 5) :
-    (Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 j)) 1 : Fin 5 → ℝ) ∈
-      stableSetPolytope (cycleGraph 5) := by
-  have hne : j ≠ (finRotate 5 (finRotate 5 j)) := by
-    revert j
-    decide
-  have hindep : (cycleGraph 5).IsIndepSet ({j, finRotate 5 (finRotate 5 j)} : Finset (Fin 5)) := by
-    revert j
-    decide
-  convert add_single_mem_stableSetPolytope_of_isIndepSet_pair (cycleGraph 5) hne
-    (by simpa only [Finset.coe_pair] using hindep) using 1
-  ext i
-  by_cases h₁ : i = j <;> by_cases h₂ : i = (finRotate 5 (finRotate 5 j)) <;>
-    simp [Pi.single_apply, h₁, h₂]
-
-/-- The indicator of a stable pair at cyclic distance three belongs to the five-cycle
-stable-set polytope. -/
-private lemma cycleThreeStepPairPoint_mem_stableSetPolytope (j : Fin 5) :
-    (Pi.single j (1 : ℝ) + Pi.single (finRotate 5 (finRotate 5 (finRotate 5 j))) 1 :
-      Fin 5 → ℝ) ∈
-      stableSetPolytope (cycleGraph 5) := by
-  have hne : j ≠ (finRotate 5 (finRotate 5 (finRotate 5 j))) := by
-    revert j
-    decide
-  have hindep : (cycleGraph 5).IsIndepSet
-      ({j, finRotate 5 (finRotate 5 (finRotate 5 j))} : Finset (Fin 5)) := by
-    revert j
-    decide
-  convert add_single_mem_stableSetPolytope_of_isIndepSet_pair (cycleGraph 5) hne
-    (by simpa only [Finset.coe_pair] using hindep) using 1
-  ext i
-  by_cases h₁ : i = j <;> by_cases h₂ : i = (finRotate 5 (finRotate 5 (finRotate 5 j))) <;>
-    simp [Pi.single_apply, h₁, h₂]
 
 /-- Every stable-set indicator of the five-cycle satisfies the fractional relaxation constraints. -/
 private lemma stableSetIndicator_mem_fractionalStableSetPolytope
@@ -142,7 +100,7 @@ private lemma stableSetPolytope_sum_le_two
     refine dotProduct_le_of_mem_stableSetPolytope (cycleGraph 5) ?_ hx
     intro s hs
     have hsCard : (s.card : ℝ) ≤ 2 := by
-      exact_mod_cast c5Indep_card_le_two s hs
+      exact_mod_cast cycleGraph_five_indep_card_le_two s hs
     simpa [dotProduct, sum_stableSetIndicator_eq_card] using hsCard
   simpa [dotProduct] using hdot
 
@@ -507,8 +465,8 @@ private lemma fracFaceAtOne_subset_stableSetPolytope
     · convert single_mem_stableSetPolytope (cycleGraph 5) j using 1
       ext i
       by_cases hi : i = j <;> simp [hi]
-    · simpa [j1, j2] using cycleTwoStepPairPoint_mem_stableSetPolytope j
-    · simpa [j1, j2, j3] using cycleThreeStepPairPoint_mem_stableSetPolytope j
+    · simpa [j1, j2] using Internal.twoStepPair_mem_stableSetPolytope j
+    · simpa [j1, j2, j3] using Internal.threeStepPair_mem_stableSetPolytope j
   · -- Compare all five coordinates against the explicit barycentric formula.
     have hj1_ne_j : j1 ≠ j := by
       dsimp [j1]
@@ -672,9 +630,9 @@ private lemma fracFaceAtZero_of_leftEndpointLeRightEndpoint
     · convert single_mem_stableSetPolytope (cycleGraph 5) j4 using 1
       ext i
       by_cases hi : i = j4 <;> simp [hi]
-    · simpa [j2, j3] using cycleTwoStepPairPoint_mem_stableSetPolytope j1
-    · simpa [j2, j3, j4] using cycleThreeStepPairPoint_mem_stableSetPolytope j1
-    · simpa [j3, j4] using cycleTwoStepPairPoint_mem_stableSetPolytope j2
+    · simpa [j2, j3] using Internal.twoStepPair_mem_stableSetPolytope j1
+    · simpa [j2, j3, j4] using Internal.threeStepPair_mem_stableSetPolytope j1
+    · simpa [j3, j4] using Internal.twoStepPair_mem_stableSetPolytope j2
     · exact cycleZeroPoint_mem_stableSetPolytope
   · -- The barycentric formula recovers each coordinate of `x`.
     ext i
@@ -842,9 +800,9 @@ private lemma fracFaceAtZero_of_rightEndpointLeLeftEndpoint
     · convert single_mem_stableSetPolytope (cycleGraph 5) j3 using 1
       ext i
       by_cases hi : i = j3 <;> simp [hi]
-    · simpa [j3, j4] using cycleTwoStepPairPoint_mem_stableSetPolytope j2
-    · simpa [j2, j3, j4] using cycleThreeStepPairPoint_mem_stableSetPolytope j1
-    · simpa [j2, j3] using cycleTwoStepPairPoint_mem_stableSetPolytope j1
+    · simpa [j3, j4] using Internal.twoStepPair_mem_stableSetPolytope j2
+    · simpa [j2, j3, j4] using Internal.threeStepPair_mem_stableSetPolytope j1
+    · simpa [j2, j3] using Internal.twoStepPair_mem_stableSetPolytope j1
     · exact cycleZeroPoint_mem_stableSetPolytope
   · -- The symmetric barycentric formula again matches the original coordinates.
     ext i
@@ -978,7 +936,7 @@ theorem coordinate_hull_eq_stableSetPolytope
 
 /-- One semidefinite Lovász–Schrijver step on the five-cycle fractional relaxation
 is contained in the stable-set polytope. -/
-private lemma lovaszSchrijverNPlus_subset_stableSetPolytope :
+theorem lovaszSchrijverNPlus_subset_stableSetPolytope :
     N₊(FRAC(cycleGraph 5)) ⊆ stableSetPolytope (cycleGraph 5) := by
   -- Factor `N₊` through `N`, then through the coordinate lift-and-project hull at `j = 0`.
   have hFracBox : FRAC(cycleGraph 5) ⊆ prefix_unit_box (Nat.le_refl 5) := by
@@ -992,21 +950,6 @@ private lemma lovaszSchrijverNPlus_subset_stableSetPolytope :
     lovasz_schrijver_N_subset_coordinate_lift_project_hull (P := FRAC(cycleGraph 5)) hFracBox 0 hxN
   rw [coordinate_hull_eq_stableSetPolytope 0] at hxCoord
   exact hxCoord
-
-/-- One semidefinite Lovász–Schrijver step on the five-cycle fractional relaxation
-is a strict subset of the theta body. -/
-theorem lovasz_schrijver_N_plus_ssubset_theta_body :
-    N₊(FRAC(cycleGraph 5)) ⊂ theta_body (cycleGraph 5) := by
-  -- The lift is contained in the stable-set polytope, which excludes the theta-body point
-  -- with all coordinates equal to `1 / √5`.
-  rw [Set.ssubset_def]
-  refine ⟨Set.Subset.trans lovaszSchrijverNPlus_subset_stableSetPolytope
-    (stableSetPolytope_subset_theta_body (G := cycleGraph 5)), ?_⟩
-  intro hsubset
-  have hmemNplus : constantInvSqrtFive ∈ N₊(FRAC(cycleGraph 5)) :=
-    hsubset constantInvSqrtFive_mem_thetaBody
-  exact constantInvSqrtFive_not_mem_stableSetPolytope
-    (lovaszSchrijverNPlus_subset_stableSetPolytope hmemNplus)
 
 end
 

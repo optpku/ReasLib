@@ -266,8 +266,8 @@ theorem not_isTopologicalAddGroup_spaceColimitTopology :
         ((Finsupp.addEquivFunOnFinite).symm 0) = 0
       simp
   intro hG
-  letI : TopologicalSpace colimitCarrier := spaceColimitTopology
-  letI : IsTopologicalAddGroup colimitCarrier := hG
+  let : TopologicalSpace colimitCarrier := spaceColimitTopology
+  let : IsTopologicalAddGroup colimitCarrier := hG
   obtain ⟨V, hV, hVV⟩ := exists_nhds_zero_half (hU.mem_nhds hU0)
   have hqcont : Continuous (fun q : ℚ => stageι 0 (q, 0)) :=
     (continuous_stageι_spaceColimitTopology 0).comp (by fun_prop)

@@ -41,7 +41,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
     (horder : order ≤ modelOrder delta)
     (herror : backgroundJetConstant ThreeSpace order * ((order : ℝ) + 1) * delta ≤ eps - epsR)
     (horder' : ⌈eps⁻¹⌉₊ ≤ order) (hepshalf : eps ≤ 1 / 2)
-    (hbuffer : 2 * (Real.pi / Real.sqrt (1 / 6)) + 1 ≤ modelRadius delta) :
+    (hbuffer : 2 * (Real.pi / Real.sqrt (1 / 6)) + 1 ≤ Real.invSqrt delta) :
     Nonempty (RoundComponent S eps x t (connectedComponent x)) := by
   let _ : TopologicalSpace R.Z := R.topology
   let _ : ChartedSpace ThreeSpace R.Z := R.charted
@@ -67,7 +67,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
   let _ : ConnectedSpace W.model.M := Phi.surjective.connectedSpace Phi.continuous
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hball : (univ : Set W.model.M) ⊆
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
+      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta) := by
     intro y _
     obtain ⟨z, rfl⟩ := Phi.surjective y
     have hd := metricDistance_le_of_roundComponent_edistDiameter
@@ -78,7 +78,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
       constructor <;> nlinarith
     have hDia : 0 ≤ Real.pi / Real.sqrt (1 / 6) := by positivity
     have hdist : metricDistance (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤
-        modelRadius delta := by
+        Real.invSqrt delta := by
       exact (hd.trans (mul_le_mul_of_nonneg_right hsqrt hDia)).trans (by linarith)
     change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint (Phi z) ≤ _
     rw [← ENNReal.ofReal_toReal (riemannianEDistOf_ne_top
@@ -107,7 +107,7 @@ private theorem WindowedModelWitness.round_component_of_round_model
       (fun _ => scaleMetric (W.model.S.scalar 0 W.model.basepoint) R.Q_pos (W.model.S.base.metric 0))
       (fun _ => scaleMetric (S.scalar t x) W.scalar_pos (S.base.metric t))
       W.embedding (riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-        (modelRadius delta)) {0} (modelOrder delta) delta := by
+        (Real.invSqrt delta)) {0} (modelOrder delta) delta := by
     simpa only [hm, rescaledMetric, parabolicTime_zero] using
       W.comparison.freezeTime ht0 W.eps_pos.le ({0} : Set ℝ)
   obtain ⟨R'⟩ := roundComponent_transport_of_comparison R W.scalar_pos W.embedding cmp
@@ -153,8 +153,8 @@ theorem exists_windowedModelWitness_round_component_of_model_round_component {ep
   · exact le_rfl
   · exact hepshalf
   · calc
-      B = modelRadius (B⁻¹ ^ 2) := by rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv]
-      _ ≤ modelRadius delta := modelRadius_anti W.eps_pos hdradius
+      B = Real.invSqrt (B⁻¹ ^ 2) := by rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv]
+      _ ≤ Real.invSqrt delta := Real.invSqrt_anti W.eps_pos hdradius
 
 theorem exists_windowedModelWitness_round_component {eps : ℝ}
     (heps : 0 < eps) (hepshalf : eps ≤ 1 / 2) :

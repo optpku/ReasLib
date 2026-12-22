@@ -160,9 +160,6 @@ theorem completeSpace : CompleteSpace (BV(Ω)) := by
     _ ≤ ε / 4 + ε / 4 := add_le_add hnorm_limit htv_limit_real
     _ < ε := by linarith
 
-/-- The bounded-variation space `BV(Ω)` is a Banach space for the sum of the
-`L¹(Ω)` norm and distributional total variation. -/
-instance instCompleteSpace : CompleteSpace (BV(Ω)) :=
-  completeSpace
+attribute [instance] VariationalRegularization.BV.completeSpace
 
 end VariationalRegularization.BV

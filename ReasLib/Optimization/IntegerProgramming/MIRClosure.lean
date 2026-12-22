@@ -102,14 +102,14 @@ private lemma mirWitnessDot_eq
     (c x : Fin n → ℝ)
     (β : ℝ) :
     (fun i : Fin n ↦ (π i : ℝ) + c i / (1 - Int.fract β)) ⬝ᵥ x =
-      split_dot π x + c ⬝ᵥ x / (1 - Int.fract β) := by
+      Int.realDotProduct π x + c ⬝ᵥ x / (1 - Int.fract β) := by
   -- Rewrite the coefficient vector as a sum of the split row and a scalar multiple.
   have hdecomp :
       (fun i : Fin n ↦ (π i : ℝ) + c i / (1 - Int.fract β)) =
         (fun i : Fin n ↦ (π i : ℝ)) + (1 / (1 - Int.fract β)) • c := by
     ext i
     simp [div_eq_mul_inv, mul_comm]
-  rw [hdecomp, add_dotProduct, smul_dotProduct, split_dot]
+  rw [hdecomp, add_dotProduct, smul_dotProduct, Int.realDotProduct]
   ring
 
 /-- If the correction bound `c ⬝ᵥ z ≤ γ` holds on `P`, the MIR inequality holds
@@ -128,10 +128,10 @@ private lemma mirInequalityValidOnLowerBranch
   have hden_pos : 0 < 1 - Int.fract β := by
     linarith [Int.fract_lt_one β]
   have hscaled :
-      (1 - Int.fract β) * split_dot π y + c ⬝ᵥ y ≤
+      (1 - Int.fract β) * Int.realDotProduct π y + c ⬝ᵥ y ≤
         (1 - Int.fract β) * (⌊β⌋ : ℝ) + γ := by
     have hbranch :
-        (1 - Int.fract β) * split_dot π y ≤
+        (1 - Int.fract β) * Int.realDotProduct π y ≤
           (1 - Int.fract β) * (⌊β⌋ : ℝ) := by
       exact mul_le_mul_of_nonneg_left hyLower hden_pos.le
     have hcorr : c ⬝ᵥ y ≤ γ := hc y hyP
@@ -140,8 +140,8 @@ private lemma mirInequalityValidOnLowerBranch
   -- Rewrite the MIR left-hand side into a single denominator and divide by the positive factor.
   rw [mirWitnessDot_eq]
   calc
-    split_dot π y + c ⬝ᵥ y / (1 - Int.fract β) =
-        ((1 - Int.fract β) * split_dot π y + c ⬝ᵥ y) / (1 - Int.fract β) := by
+    Int.realDotProduct π y + c ⬝ᵥ y / (1 - Int.fract β) =
+        ((1 - Int.fract β) * Int.realDotProduct π y + c ⬝ᵥ y) / (1 - Int.fract β) := by
           field_simp [hden_pos.ne']
     _ ≤ ((1 - Int.fract β) * (⌊β⌋ : ℝ) + γ) / (1 - Int.fract β) := by
           exact div_le_div_of_nonneg_right hscaled hden_pos.le
@@ -157,7 +157,7 @@ private lemma mirInequalityValidOnUpperBranch
     {γ β : ℝ}
     {y : Fin n → ℝ}
     (hvalid : ∀ z : Fin n → ℝ, z ∈ P →
-      split_dot π z - (γ - c ⬝ᵥ z) ≤ β)
+      Int.realDotProduct π z - (γ - c ⬝ᵥ z) ≤ β)
     (hy : y ∈ split_branch_upper P π (⌊β⌋)) :
     (fun i : Fin n ↦ (π i : ℝ) + c i / (1 - Int.fract β)) ⬝ᵥ y ≤
       (⌊β⌋ : ℝ) + γ / (1 - Int.fract β) := by
@@ -166,26 +166,26 @@ private lemma mirInequalityValidOnUpperBranch
   have hden_pos : 0 < 1 - Int.fract β := by
     linarith [Int.fract_lt_one β]
   have hbase :
-      split_dot π y + c ⬝ᵥ y ≤ (⌊β⌋ : ℝ) + Int.fract β + γ := by
+      Int.realDotProduct π y + c ⬝ᵥ y ≤ (⌊β⌋ : ℝ) + Int.fract β + γ := by
     have hvalid' := hvalid y hyP
     rw [← Int.floor_add_fract β] at hvalid'
     -- Put the source MIR inequality into the `⌊β⌋ + fract β` normal form.
     linarith
   have hfract_gap :
-      Int.fract β ≤ Int.fract β * (split_dot π y - (⌊β⌋ : ℝ)) := by
-    have hupper_gap : 1 ≤ split_dot π y - (⌊β⌋ : ℝ) := by
+      Int.fract β ≤ Int.fract β * (Int.realDotProduct π y - (⌊β⌋ : ℝ)) := by
+    have hupper_gap : 1 ≤ Int.realDotProduct π y - (⌊β⌋ : ℝ) := by
       linarith
     simpa using mul_le_mul_of_nonneg_left hupper_gap hfract_nonneg
   have hscaled :
-      (1 - Int.fract β) * split_dot π y + c ⬝ᵥ y ≤
+      (1 - Int.fract β) * Int.realDotProduct π y + c ⬝ᵥ y ≤
         (1 - Int.fract β) * (⌊β⌋ : ℝ) + γ := by
-    -- On the upper branch, the extra fractional part is absorbed by the gap `split_dot π y - ⌊β⌋`.
+    -- On the upper branch, the extra fractional part is absorbed by the gap `Int.realDotProduct π y - ⌊β⌋`.
     nlinarith
   -- Rewrite the MIR left-hand side into a single denominator and divide by the positive factor.
   rw [mirWitnessDot_eq]
   calc
-    split_dot π y + c ⬝ᵥ y / (1 - Int.fract β) =
-        ((1 - Int.fract β) * split_dot π y + c ⬝ᵥ y) / (1 - Int.fract β) := by
+    Int.realDotProduct π y + c ⬝ᵥ y / (1 - Int.fract β) =
+        ((1 - Int.fract β) * Int.realDotProduct π y + c ⬝ᵥ y) / (1 - Int.fract β) := by
           field_simp [hden_pos.ne']
     _ ≤ ((1 - Int.fract β) * (⌊β⌋ : ℝ) + γ) / (1 - Int.fract β) := by
           exact div_le_div_of_nonneg_right hscaled hden_pos.le
@@ -201,7 +201,7 @@ lemma mirInequalityValidOnSplitHull
     {γ β : ℝ}
     {x : Fin n → ℝ}
     (hvalid : ∀ y : Fin n → ℝ, y ∈ P →
-      split_dot π y - (γ - c ⬝ᵥ y) ≤ β)
+      Int.realDotProduct π y - (γ - c ⬝ᵥ y) ≤ β)
     (hc : ∀ y : Fin n → ℝ, y ∈ P → c ⬝ᵥ y ≤ γ)
     (hx : x ∈ P^(π, ⌊β⌋)) :
     (fun i : Fin n ↦ (π i : ℝ) + c i / (1 - Int.fract β)) ⬝ᵥ x ≤
@@ -248,8 +248,8 @@ lemma basicSplitCutIsMir
     exact s.coeff_eq_zero_of_not_mem hj'
   · intro x hxP
     have hsplit :
-        split_dot s.π x = u ⬝ᵥ (A *ᵥ x) := by
-      rw [split_dot, ← huπ, Matrix.dotProduct_mulVec]
+        Int.realDotProduct s.π x = u ⬝ᵥ (A *ᵥ x) := by
+      rw [Int.realDotProduct, ← huπ, Matrix.dotProduct_mulVec]
     have hnegAx :
         ((row_multiplier_neg u) ᵥ* A) ⬝ᵥ x =
           row_multiplier_neg u ⬝ᵥ (A *ᵥ x) := by
@@ -280,7 +280,7 @@ lemma basicSplitCutIsMir
           rw [sub_dotProduct]
     -- Rewrite the MIR witness inequality into the positive-part row bound on `A x`.
     calc
-      split_dot s.π x - (row_multiplier_neg u ⬝ᵥ b - ((row_multiplier_neg u) ᵥ* A) ⬝ᵥ x)
+      Int.realDotProduct s.π x - (row_multiplier_neg u ⬝ᵥ b - ((row_multiplier_neg u) ᵥ* A) ⬝ᵥ x)
           = row_multiplier_pos u ⬝ᵥ (A *ᵥ x) - row_multiplier_neg u ⬝ᵥ b := by
               rw [hsplit, hnegAx, hdecomp]
               ring
@@ -316,7 +316,7 @@ theorem indexedSplitClosure_subset_mirClosure
     · have hxLower :
           x ∈ split_branch_lower P 0 (⌊β⌋) := by
         refine (mem_split_branch_lower_iff).2 ⟨hxP, ?_⟩
-        simpa [split_dot] using hfloor
+        simpa [Int.realDotProduct] using hfloor
       exact mirInequalityValidOnLowerBranch hc hxLower
     · have hupper_int : Int.floor β + 1 ≤ 0 := by
         exact Int.add_one_le_iff.mpr (lt_of_not_ge hfloor)
@@ -325,7 +325,7 @@ theorem indexedSplitClosure_subset_mirClosure
         refine (mem_split_branch_upper_iff).2 ⟨hxP, ?_⟩
         have hupper_real : (⌊β⌋ : ℝ) + 1 ≤ (0 : ℝ) := by
           exact_mod_cast hupper_int
-        simpa [split_dot] using hupper_real
+        simpa [Int.realDotProduct] using hupper_real
       exact mirInequalityValidOnUpperBranch hvalid hxUpper
   · let s : Split I.toFinite.toFinset := {
         π := π
@@ -392,7 +392,7 @@ private lemma weightedSlackBound_ofMirBound
       _ = (s.π0 : ℝ) + f := by
         rfl
   have hMir' :
-      split_dot s.π x + row_multiplier_neg u ⬝ᵥ (A *ᵥ x) / (1 - f) ≤
+      Int.realDotProduct s.π x + row_multiplier_neg u ⬝ᵥ (A *ᵥ x) / (1 - f) ≤
         (s.π0 : ℝ) + row_multiplier_neg u ⬝ᵥ b / (1 - f) := by
     have hnegAx :
         ((row_multiplier_neg u) ᵥ* A) ⬝ᵥ x =
@@ -408,9 +408,9 @@ private lemma weightedSlackBound_ofMirBound
     rw [dotProduct_sub]
     ring
   have hbranch :
-      split_dot s.π x - (s.π0 : ℝ) ≤ s2 / (1 - f) := by
+      Int.realDotProduct s.π x - (s.π0 : ℝ) ≤ s2 / (1 - f) := by
     have hMir'' :
-        split_dot s.π x + row_multiplier_neg u ⬝ᵥ (A *ᵥ x) / (1 - f) ≤
+        Int.realDotProduct s.π x + row_multiplier_neg u ⬝ᵥ (A *ᵥ x) / (1 - f) ≤
           (s.π0 : ℝ) + s2 / (1 - f) +
             row_multiplier_neg u ⬝ᵥ (A *ᵥ x) / (1 - f) := by
       rw [hnegSlack, add_div] at hMir'
@@ -418,11 +418,11 @@ private lemma weightedSlackBound_ofMirBound
     -- Move the shared correction term to the other side so only the slack numerator remains.
     linarith
   have hscaled :
-      (split_dot s.π x - (s.π0 : ℝ)) * (1 - f) ≤ s2 := by
+      (Int.realDotProduct s.π x - (s.π0 : ℝ)) * (1 - f) ≤ s2 := by
     exact (le_div_iff₀ hOneSubPos).mp hbranch
-  have hgap_eq : s1 - s2 = u ⬝ᵥ b - split_dot s.π x := by
+  have hgap_eq : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct s.π x := by
     simpa [s1, s2] using splitCutRowSlackGap_eq_rhsGap A b u s.π huπ x
-  have hsplit_eq : split_dot s.π x - (s.π0 : ℝ) = f - s1 + s2 := by
+  have hsplit_eq : Int.realDotProduct s.π x - (s.π0 : ℝ) = f - s1 + s2 := by
     linarith [hgap_eq, hub_decomp]
   have hweighted : f * (1 - f) ≤ (1 - f) * s1 + f * s2 := by
     rw [hsplit_eq] at hscaled

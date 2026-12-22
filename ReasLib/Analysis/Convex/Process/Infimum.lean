@@ -33,7 +33,6 @@ finite-height domain and lower boundedness on that domain.
 
 open scoped Pointwise
 
-
 namespace ConvexProcess
 
 /-- The infimal image of `f` under `A` takes the conditional infimum of `f` on each
@@ -250,11 +249,12 @@ private lemma combo_bddBelow_of_fiberwise {m n : ℕ}
   -- The stronger fiberwise hypothesis already supplies the bound at the combined target point.
   exact hBdd (a • x₁ + b • x₂)
 
-/-- The standard epigraph proof works once every inverse-fiber
-image of `f` is bounded below. -/
-private lemma convex_infPreimage_of_fiberwise_bddBelow {m n : ℕ}
-    (f : (Fin m → ℝ) → WithTop ℝ) (hf : WithTopConvexAnalysis.IsConvex f) (A : ConvexProcess m n)
-    (hBdd : ∀ x, BddBelow (f '' A.inverseMap x)) :
+/-- If `f` has a convex real-height epigraph and its values on each inverse fiber of `A`
+are bounded below, then the infimal image of `f` under `A` has a convex epigraph. -/
+theorem convex_infPreimage_of_bddBelow {m n : ℕ}
+    (f : (Fin m → ℝ) → WithTop ℝ) (hf : WithTopConvexAnalysis.IsConvex f)
+    (A : ConvexProcess m n)
+    (hBdd : ∀ x : Fin n → ℝ, BddBelow (f '' A.inverseMap x)) :
     WithTopConvexAnalysis.IsConvex (infPreimage A f) := by
   -- Check convexity directly on the epigraph of `infPreimage A f`.
   rw [WithTopConvexAnalysis.IsConvex, convex_iff_add_mem]
@@ -473,14 +473,6 @@ lemma convex_infPreimage_of_finiteEpigraph {m n : ℕ}
   have hBdd : ∀ x : Fin n → ℝ, BddBelow (f '' A.inverseMap x) :=
     fiberwise_bddBelow_of_finiteEpigraph f A hFinite
   -- Then invoke the already formalized convexity proof under fiberwise lower boundedness.
-  exact convex_infPreimage_of_fiberwise_bddBelow f hf A hBdd
-
-/-- If `f` has a convex real-height epigraph and its values on each inverse fiber of `A`
-are bounded below, then the infimal image of `f` under `A` has a convex epigraph. -/
-theorem convex_infPreimage_of_bddBelow {m n : ℕ} (f : (Fin m → ℝ) → WithTop ℝ) (hf : WithTopConvexAnalysis.IsConvex f)
-    (A : ConvexProcess m n)
-    (hBdd : ∀ x : Fin n → ℝ, BddBelow (f '' A.inverseMap x)) :
-    WithTopConvexAnalysis.IsConvex (infPreimage A f) := by
-  exact convex_infPreimage_of_fiberwise_bddBelow f hf A hBdd
+  exact convex_infPreimage_of_bddBelow f hf A hBdd
 
 end ConvexProcess

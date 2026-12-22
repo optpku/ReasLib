@@ -514,24 +514,6 @@ lemma dudley_chain_bound_pointwise
       · exact chainProjection_mem L pi_map v hv h_chain 1 ( by linarith );
     linarith [ h_chain_bound u hu, h_chain_bound v hv, abs_sub_comm ( X v1 ) ( X v ) ]
 
-/-- For any pair of terminal points, the absolute difference is bounded by the
-first-stage oscillation plus twice the sum of stagewise increment suprema. -/
-lemma dudley_chain_bound_pointwise_v2
-  {α : Type*}
-  {X : α → ℝ}
-  {L : ℕ} (hL : 1 ≤ L)
-  {U_seq : ℕ → Set α}
-  {pi_map : ℕ → α → α}
-  (hU_finite : ∀ m, (U_seq m).Finite)
-  (h_chain : ∀ m < L, ∀ u ∈ U_seq (m + 1), pi_map m u ∈ U_seq m)
-  (u : α) (hu : u ∈ U_seq L)
-  (v : α) (hv : v ∈ U_seq L)
-  :
-  |X u - X v| ≤
-  (⨆ x ∈ U_seq 1, ⨆ y ∈ U_seq 1, |X x - X y|) +
-  2 * ∑ k ∈ Finset.range (L - 1), (⨆ z ∈ U_seq (k + 2), |X z - X (pi_map (k + 1) z)|) := by
-    convert dudley_chain_bound_pointwise hL hU_finite h_chain u hu v hv using 1
-
 /-- With integrable stage suprema and pairwise oscillations, the expected terminal
 oscillation is bounded by the expected first-stage oscillation plus twice the sum of expected stage suprema. -/
 lemma integral_dudley_chain_bound
@@ -958,29 +940,6 @@ lemma dudley_step_bound
         · rw [Set.not_nonempty_iff_eq_empty.mp hU_nonempty]
           simp
 
-/-- For an antitone function on `[0, D]`, a finite dyadic sum is bounded by a
-constant times its integral between the corresponding positive dyadic radii. -/
-private lemma dudley_sum_bound
-  {f : ℝ → ℝ}
-  {D : ℝ} (hD : 0 < D)
-  (hf_antitone : AntitoneOn f (Set.Icc 0 D))
-  (L : ℕ) (hL : 1 ≤ L) :
-  ∑ k ∈ Finset.range (L - 1), 4 * (D * 2 ^ (-(k + 1 : ℝ))) * f (D * 2 ^ (-(k + 2 : ℝ))) ≤
-  16 * ∫ x in Set.Icc (D * 2 ^ (-(L + 1 : ℝ))) (D * 2 ^ (-2 : ℝ)), f x := by
-    convert dudley_analytical_sum_bound _ _ _ using 1 <;> norm_num [ mul_assoc, mul_comm, mul_left_comm ];
-    rotate_left;
-    rotate_left;
-    use fun x => f ( x / 2 );
-    exact D;
-    any_goals exact L - 1;
-    · exact hD;
-    · exact fun x hx y hy hxy => hf_antitone ⟨ by linarith [ hx.1 ], by linarith [ hx.2 ] ⟩ ⟨ by linarith [ hy.1 ], by linarith [ hy.2 ] ⟩ ( by linarith );
-    · norm_num [ Real.rpow_add, Real.rpow_neg ] ; ring_nf;
-    · rw [ MeasureTheory.integral_Icc_eq_integral_Ioc, MeasureTheory.integral_Icc_eq_integral_Ioc ] ; rw [ ← intervalIntegral.integral_of_le, ← intervalIntegral.integral_of_le ] <;> norm_num [ Real.rpow_add, Real.rpow_neg ] <;> ring_nf <;> norm_num [ hD.le ] ;
-      · cases L <;> norm_num [ pow_succ' ] at * ; ring_nf at *;
-      · exact mul_le_of_le_one_right hD.le ( pow_le_one₀ ( by norm_num ) ( by norm_num ) );
-      · nlinarith [ pow_le_pow_of_le_one ( by norm_num : ( 0 : ℝ ) ≤ 1 / 2 ) ( by norm_num ) hL ]
-
 /-- The radius-`D / 2` centered entropy term is bounded by eight times the integral
 of the square-root log centered cardinality over `[D / 4, D / 2]`. -/
 private lemma dudley_base_bound_integral
@@ -1145,7 +1104,26 @@ lemma dudley_sum_bound_tight
   (L : ℕ) (hL : 1 ≤ L) :
   ∑ k ∈ Finset.range (L - 1), 4 * (D * 2 ^ (-(k + 1 : ℝ))) * f (D * 2 ^ (-(k + 2 : ℝ))) ≤
   16 * ∫ x in Set.Icc (D * 2 ^ (-(L + 1 : ℝ))) (D * 2 ^ (-2 : ℝ)), f x := by
-    convert dudley_sum_bound hD hf_antitone L hL using 1
+    convert dudley_analytical_sum_bound _ _ _ using 1 <;>
+      norm_num [mul_assoc, mul_comm, mul_left_comm]
+    rotate_left
+    rotate_left
+    use fun x ↦ f (x / 2)
+    exact D
+    any_goals exact L - 1
+    · exact hD
+    · exact fun x hx y hy hxy ↦
+        hf_antitone ⟨by linarith [hx.1], by linarith [hx.2]⟩
+          ⟨by linarith [hy.1], by linarith [hy.2]⟩ (by linarith)
+    · norm_num [Real.rpow_add, Real.rpow_neg]
+      ring_nf
+    · rw [MeasureTheory.integral_Icc_eq_integral_Ioc, MeasureTheory.integral_Icc_eq_integral_Ioc]
+      rw [← intervalIntegral.integral_of_le, ← intervalIntegral.integral_of_le] <;>
+        norm_num [Real.rpow_add, Real.rpow_neg] <;> ring_nf <;> norm_num [hD.le]
+      · cases L <;> norm_num [pow_succ'] at *
+        ring_nf at *
+      · exact mul_le_of_le_one_right hD.le (pow_le_one₀ (by norm_num) (by norm_num))
+      · nlinarith [pow_le_pow_of_le_one (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num) hL]
 
 /-- With integrable oscillations and basepoint supremum, a finite centered net bounds the
 expected global oscillation by twice the expected local oscillation plus twice the expected basepoint supremum. -/

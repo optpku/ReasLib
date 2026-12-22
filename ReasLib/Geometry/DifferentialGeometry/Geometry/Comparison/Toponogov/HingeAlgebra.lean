@@ -36,7 +36,7 @@ theorem metricComparisonAngle_le_of_hinge_sq
     metricComparisonAngle x o y ≤ θ := by
   have hx : 0 < dist o x := dist_pos.mpr hxo.symm
   have hy : 0 < dist o y := dist_pos.mpr hyo.symm
-  have hside := metricComparisonAngle_sideInequalities x o y
+  have hside := Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y
   exact comparisonAngle_le_of_hinge_sq hx hy hside.1 hside.2 hθ hhinge
 
 theorem equalArm_le_two_mul_sin_half_of_sq_le
@@ -101,7 +101,6 @@ theorem equalArm_le_two_mul_sin_half_tangentAngle_of_unit
 end TangentAngle
 
 section Regression
-
 
 example {a : ℝ} (ha : 0 ≤ a) :
     2 * a = 2 * a * Real.sin (Real.pi / 2) := by

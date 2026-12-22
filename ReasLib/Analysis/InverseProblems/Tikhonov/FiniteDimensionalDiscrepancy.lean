@@ -84,7 +84,7 @@ theorem discrepancy_zero_eq_zero_of_svd_pos
     exact sub_eq_zero.mp hy_zero
   -- The discrepancy is the norm of the fitted data residual, which vanishes here.
   rw [Tikhonov.discrepancy_eq]
-  simpa [y, hy_eq]
+  simp [y, hy_eq]
 
 /-- For a square orthogonal factorization and positive parameter, the fitted data
 are obtained by filtering in the left singular basis with coefficients `s i ^ 2 / (s i ^ 2 + α)`. -/
@@ -133,13 +133,11 @@ theorem residual_eq_svd_filter
                 Tikhonov.predictedData_eq_svd_filter K U V s d α hα_pos hU hV hK
       _ = Matrix.toEuclideanLin U
             (Matrix.toEuclideanLin (Matrix.diagonal coeff * Uᵀ) d) := by
-            simpa [Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply U (Matrix.diagonal coeff * Uᵀ) d).symm
+            simp [Matrix.mul_assoc]
       _ = Matrix.toEuclideanLin U
             (Matrix.toEuclideanLin (Matrix.diagonal coeff) u) := by
             congr 1
-            simpa [u, Matrix.mul_assoc] using
-              (Matrix.toEuclideanLin_mul_apply (Matrix.diagonal coeff) Uᵀ d).symm
+            simp [u]
   have hData :
       d = Matrix.toEuclideanLin U u := by
     -- Recover `d` from its left-singular coordinates using orthogonality of `U`.
@@ -153,9 +151,7 @@ theorem residual_eq_svd_filter
               exact congrArg (fun v ↦ _ - v) hData
     _ = Matrix.toEuclideanLin U
           (Matrix.toEuclideanLin (Matrix.diagonal coeff) u - u) := by
-            simpa using
-              ((Matrix.toEuclideanLin U).map_sub
-                (Matrix.toEuclideanLin (Matrix.diagonal coeff) u) u).symm
+            simp
     _ = Matrix.toEuclideanLin U
           (Matrix.toEuclideanLin
             (Matrix.diagonal (fun i ↦ coeff i - 1))
@@ -208,8 +204,6 @@ theorem discrepancy_sq_eq_svd_sum
     _ = ∑ i, (1 - s i ^ 2 / (s i ^ 2 + α)) ^ 2 * (((Uᵀ).toEuclideanLin d) i) ^ 2 := by
           refine Finset.sum_congr rfl ?_
           intro i hi
-          change (bias i) ^ 2 * (u i) ^ 2 =
-            (1 - s i ^ 2 / (s i ^ 2 + α)) ^ 2 * (((Uᵀ).toEuclideanLin d) i) ^ 2
           rw [show u i = ((Uᵀ).toEuclideanLin d) i by rfl]
           dsimp [bias]
           ring
@@ -264,6 +258,7 @@ theorem discrepancy_sq_eq_normalized_svd_sum
     ring
   rw [hcoeff]
 
+omit [DecidableEq n] in
 /-- A nonzero Euclidean vector has a nonzero coordinate. -/
 private theorem exists_ne_zero_coord_of_ne_zero
     [indexNonempty : Nonempty n] {u : EuclideanSpace ℝ n} (hu_ne : u ≠ 0) :
@@ -294,6 +289,7 @@ private theorem scalarResidualCoeff_sq_strictMonoOn
   have hy_ratio_nonneg : 0 ≤ y / (c + y) := div_nonneg hy_nonneg hcy.le
   exact (sq_lt_sq₀ hx_ratio_nonneg hy_ratio_nonneg).2 hratio
 
+omit [DecidableEq n] in
 /-- Positive singular values and one nonzero coordinate make the normalized squared
 discrepancy sum strictly increasing on the nonnegative half-line. -/
 private theorem normalizedDiscrepancySq_strictMonoOn_of_nonzeroCoord
@@ -329,6 +325,7 @@ private theorem normalizedDiscrepancySq_strictMonoOn_of_nonzeroCoord
     exact mul_lt_mul_of_pos_right hcoeff hweight
   exact Finset.sum_lt_sum hle hlt
 
+omit [DecidableEq n] in
 /-- For positive singular values, the normalized squared discrepancy sum converges
 along natural parameters to the sum of the squared coordinates. -/
 private theorem normalizedDiscrepancySq_natCast_tendsto_coordNormSq
@@ -505,14 +502,14 @@ theorem norm_reconstruction_le_of_discrepancyParam
       have hGramKer : (Kᵀ * K).toEuclideanLin (fTrue - r0) = 0 := by
         rw [show (Kᵀ * K).toEuclideanLin (fTrue - r0) =
             (Kᵀ).toEuclideanLin (K.toEuclideanLin (fTrue - r0)) by
-          simpa using (Matrix.toEuclideanLin_mul_apply (Kᵀ) K (fTrue - r0)).symm]
+          simp]
         simp [hKer]
       have hEq : fTrue - r0 = 0 := Matrix.eq_zero_of_toEuclideanLin_eq_zero (Kᵀ * K) hGram hGramKer
       have hrEq : r0 = fTrue := (sub_eq_zero.mp hEq).symm
       change ‖Tikhonov.reconstruction K αStar d‖ ≤ ‖fTrue‖
       rw [hα_zero']
       exact le_of_eq (congrArg norm hrEq)
-    · simpa [αStar, hα_zero', Tikhonov.reconstruction_zero_of_not_isUnit_gramian K d hGram]
+    · simp [αStar, hα_zero', Tikhonov.reconstruction_zero_of_not_isUnit_gramian K d hGram]
   · let r := Tikhonov.reconstruction K αStar d
     -- For positive parameter, compare objective values at the minimizer and at `fTrue`.
     have hr_data : ‖K.toEuclideanLin r - d‖ = δ := by

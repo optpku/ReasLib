@@ -111,7 +111,7 @@ theorem covDerivLift_unit (g : SmoothRiemannianMetric I M)
         (unitZeroSec (I := I) (M := M) x) =
       nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s
         (LeviCivita (I := I) g) X T x := by
-    rw [covDeriv_unit_eval_eq (I := I) (M := M) g s
+    rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g s
       (ccLift0S (I := I) g T).toSection x (X x)]
     rw [hsec]
     exact (nabla0SFun_eq_tensor0SCovariantDerivative (I := I) g s X T x).symm
@@ -134,58 +134,6 @@ private theorem tensor0SSum_apply {x : M} {s : ℕ} {ι : Type*} (t : Finset ι)
   · intro a u ha ih
     rw [Finset.sum_cons, Finset.sum_cons, ← ih]
     rfl
-
-omit [T2Space M] [CompactSpace M] [I.Boundaryless] in
-private theorem orthoBasisAt (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ frame : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x),
-      (∀ i, frame i = smoothOrthoFrame (I := I) g x i x) ∧
-      (∀ i j, g.inner x (frame i) (frame j) = if i = j then (1 : Real) else 0) := by
-  classical
-  have hON : ∀ i j, g.inner x
-      (smoothOrthoFrame (I := I) g x i x) (smoothOrthoFrame (I := I) g x j x) =
-      if i = j then (1 : Real) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hli : LinearIndependent Real
-      (fun i : Fin (Module.finrank Real E) => smoothOrthoFrame (I := I) g x i x) := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk
-    have hzero : g.inner x (smoothOrthoFrame (I := I) g x k x)
-        (∑ j ∈ fs, c j • smoothOrthoFrame (I := I) g x j x) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at hzero
-    have hpull : ∀ j ∈ fs,
-        g.inner x (smoothOrthoFrame (I := I) g x k x)
-          (c j • smoothOrthoFrame (I := I) g x j x) =
-        c j * (if k = j then (1 : Real) else 0) := by
-      intro j _
-      rw [(g.inner x (smoothOrthoFrame (I := I) g x k x)).map_smul
-        (c j) (smoothOrthoFrame (I := I) g x j x), smul_eq_mul, hON k j]
-    rw [Finset.sum_congr rfl hpull] at hzero
-    rw [Finset.sum_eq_single_of_mem k hk] at hzero
-    · rw [ite_eq_left rfl, mul_one] at hzero
-      exact hzero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    change Fintype.card (Fin (Module.finrank Real E)) = Module.finrank Real E
-    exact Fintype.card_fin _
-  refine ⟨basisOfLinearIndependentOfCardEqFinrank hli hcard, ?_, ?_⟩
-  · intro i
-    change (basisOfLinearIndependentOfCardEqFinrank hli hcard :
-      Fin (Module.finrank Real E) → TangentSpace I x) i =
-        smoothOrthoFrame (I := I) g x i x
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  · intro i j
-    rw [show (basisOfLinearIndependentOfCardEqFinrank hli hcard :
-          Fin (Module.finrank Real E) → TangentSpace I x) i =
-            smoothOrthoFrame (I := I) g x i x from by
-          rw [coe_basisOfLinearIndependentOfCardEqFinrank],
-      show (basisOfLinearIndependentOfCardEqFinrank hli hcard :
-          Fin (Module.finrank Real E) → TangentSpace I x) j =
-            smoothOrthoFrame (I := I) g x j x from by
-          rw [coe_basisOfLinearIndependentOfCardEqFinrank]]
-    exact hON i j
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 private theorem traceFirstTwo_eq_frame_sum (g : SmoothRiemannianMetric I M) {x : M}
@@ -218,7 +166,8 @@ theorem covDivLift_unit (g : SmoothRiemannianMetric I M)
         (unitZeroSec (I := I) (M := M) x) =
       covDiv0SField (I := I) g V x := by
   classical
-  obtain ⟨frame, hfr, hON⟩ := orthoBasisAt (I := I) g x
+  obtain ⟨frame, hfr, hON⟩ :=
+    Geometry.Connection.Internal.exists_basis_smoothOrthoFrame_orthonormal (I := I) g x
   have hraw : (covDivergence (I := I) (M := M) g s (ccLift0S (I := I) g V)).toSection x =
       ∑ i : Fin (Module.finrank Real E),
         (show Tensor0SSpace 0 I x →L[Real] Tensor0SSpace s I x from

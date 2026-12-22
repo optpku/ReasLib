@@ -153,7 +153,7 @@ theorem iIndepFun_iff_jointDensity_eq_prod (μ : Measure Ω) (X : ι → Ω → 
   constructor
   · intro h_indep J x
     -- Local instance justification (proof-local temporary data): independence gives the probability instance used to infer marginal finiteness.
-    letI : IsProbabilityMeasure μ := h_indep.isProbabilityMeasure
+    let : IsProbabilityMeasure μ := h_indep.isProbabilityMeasure
     have h_singleton := singletonLaw_eq_withDensity μ X f hX hcont h_density
     have hcoord_meas (j : J) :
         Measurable (fun t : ℝ ↦ (f ({j.1} : Finset ι) (fun _ ↦ t) : ENNReal)) := by
@@ -165,7 +165,7 @@ theorem iIndepFun_iff_jointDensity_eq_prod (μ : Measure Ω) (X : ι → Ω → 
       refine continuous_finsetProd _ fun j _ ↦ ?_
       exact (hcont ({j.1} : Finset ι)).comp (continuous_pi fun _ ↦ continuous_apply j)
     -- Local instance justification (proof-local temporary data): finite weighted marginal laws supply sigma-finiteness for the product-density formula.
-    haveI : ∀ j : J,
+    have : ∀ j : J,
         IsFiniteMeasure
           (volume.withDensity (fun t : ℝ ↦ (f ({j.1} : Finset ι) (fun _ ↦ t) : ENNReal))) :=
       fun j ↦ by
@@ -224,7 +224,7 @@ theorem iIndepFun_iff_jointDensity_eq_prod (μ : Measure Ω) (X : ι → Ω → 
           rw [Measure.volume_pi_eq_dirac (α := fun _ : (∅ : Finset ι) ↦ ℝ)]
           simp
     -- Local instance justification (proof-local temporary data): the product-law criterion requires mass one, supplied by the empty joint law.
-    letI : IsProbabilityMeasure μ := ⟨h_prob_univ⟩
+    let : IsProbabilityMeasure μ := ⟨h_prob_univ⟩
     have h_singleton := singletonLaw_eq_withDensity μ X f hX hcont h_density
     refine iIndepFun_iff_finset.mpr ?_
     intro J
@@ -236,7 +236,7 @@ theorem iIndepFun_iff_jointDensity_eq_prod (μ : Measure Ω) (X : ι → Ω → 
         (ENNReal.continuous_coe.comp <|
           (hcont ({j.1} : Finset ι)).comp (continuous_pi fun _ ↦ continuous_id)).measurable
     -- Local instance justification (proof-local temporary data): finite weighted marginal laws supply sigma-finiteness for the product-density formula.
-    haveI : ∀ j : J,
+    have : ∀ j : J,
         IsFiniteMeasure
           (volume.withDensity (fun t : ℝ ↦ (f ({j.1} : Finset ι) (fun _ ↦ t) : ENNReal))) :=
       fun j ↦ by
@@ -282,7 +282,7 @@ theorem iIndepFun.pdf_pi_ae_eq_prod [Fintype ι]
     [hJoint : HasPDF (fun ω i ↦ X i ω) μ volume] (h : iIndepFun X μ) :
     pdf (fun ω i ↦ X i ω) μ volume =ᵐ[volume] fun z ↦ ∏ i, pdf (X i) μ volume (z i) := by
   -- Local instance justification (proof-local temporary data): independence gives the probability measure needed for marginal Lebesgue decomposition and finiteness.
-  haveI : IsProbabilityMeasure μ := h.isProbabilityMeasure
+  have : IsProbabilityMeasure μ := h.isProbabilityMeasure
   have hJointMeas := hJoint.aemeasurable'
   -- Each marginal inherits absolute continuity by coordinate evaluation.
   have hMarginal (i : ι) : HasPDF (X i) μ volume := by
@@ -310,7 +310,7 @@ theorem iIndepFun.pdf_pi_ae_eq_prod [Fintype ι]
       simp only [hMarginalLaw]
     _ = volume.withDensity (fun z : ι → ℝ ↦ ∏ i, pdf (X i) μ volume (z i)) := by
       -- Local instance justification (proof-local temporary data): the product-density formula needs coordinate sigma-finiteness, supplied by the finite marginal laws.
-      haveI : ∀ i, SigmaFinite (volume.withDensity (pdf (X i) μ volume)) := fun i ↦ by
+      have : ∀ i, SigmaFinite (volume.withDensity (pdf (X i) μ volume)) := fun i ↦ by
         rw [← hMarginalLaw i]
         infer_instance
       exact Measure.pi_withDensity_volume _ (fun i ↦ measurable_pdf (X i) μ volume)

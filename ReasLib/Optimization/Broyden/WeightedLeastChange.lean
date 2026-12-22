@@ -169,7 +169,7 @@ theorem symmetrizedLimit_weightedFrobenius_le
     (hcs : 0 < dotProduct c s) (hMc : M.mulVec c.ofLp = (M⁻¹).mulVec s.ofLp)
     (Bhat : Matrix (Fin n) (Fin n) ℝ)
     (hSymm : Bhat.IsSymm)
-    (hsecant : satisfiesQuasiNewtonEquationHessianForm Bhat.toEuclideanLin s y) :
+    (hsecant : satisfiesQuasiNewtonEquation Bhat.toEuclideanLin s y) :
     weightedFrobeniusNorm M (symmetrizedBroydenLimit B s y c - B) ≤
       weightedFrobeniusNorm M (Bhat - B) := by
   let z : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 (M.mulVec c.ofLp)
@@ -181,7 +181,7 @@ theorem symmetrizedLimit_weightedFrobenius_le
     change z.ofLp = 0
     simp [hz]
   have hBhatApply : Bhat.mulVec s.ofLp = y.ofLp :=
-    satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mp hsecant
+    satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp hsecant
   have hC : C.IsSymm := by
     -- Symmetry is preserved by subtracting symmetric matrices and conjugating by a symmetric `M`.
     dsimp [C]
@@ -225,17 +225,17 @@ theorem symmetrizedLimit_isUniqueWeightedMinimizer
     let Bbar := symmetrizedBroydenLimit B s y c
     let objective : Matrix (Fin n) (Fin n) ℝ → ℝ := fun Bhat ↦ weightedFrobeniusNorm M (Bhat - B)
     let feasibleSet : Set (Matrix (Fin n) (Fin n) ℝ) :=
-      {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Bhat.toEuclideanLin s y}
-    (Bbar.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Bbar.toEuclideanLin s y) ∧
+      {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquation Bhat.toEuclideanLin s y}
+    (Bbar.IsSymm ∧ satisfiesQuasiNewtonEquation Bbar.toEuclideanLin s y) ∧
       IsMinOn objective feasibleSet Bbar ∧
       ∀ Bhat : Matrix (Fin n) (Fin n) ℝ, Bhat ∈ feasibleSet →
         IsMinOn objective feasibleSet Bhat → Bhat = Bbar := by
   let Bbar := symmetrizedBroydenLimit B s y c
   let objective : Matrix (Fin n) (Fin n) ℝ → ℝ := fun Bhat ↦ weightedFrobeniusNorm M (Bhat - B)
   let feasibleSet : Set (Matrix (Fin n) (Fin n) ℝ) :=
-    {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Bhat.toEuclideanLin s y}
+    {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquation Bhat.toEuclideanLin s y}
   have hcs0 : dotProduct c s ≠ 0 := ne_of_gt hcs
-  have hFeasible : Bbar.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Bbar.toEuclideanLin s y := by
+  have hFeasible : Bbar.IsSymm ∧ satisfiesQuasiNewtonEquation Bbar.toEuclideanLin s y := by
     -- Package the existing symmetry and secant owners once so the minimization proof stays flat.
     refine ⟨?_, ?_⟩
     · simpa [Bbar] using symmetrizedBroydenLimit_isSymm hB s y c
@@ -253,20 +253,20 @@ theorem symmetrizedLimit_isUniqueWeightedMinimizer
     le_antisymm (hBhatMin hFeasible) (hMin hBhatFeasible)
   have hMidFeasible :
       (((1 / 2 : ℝ) • Bhat + (1 / 2 : ℝ) • Bbar).IsSymm ∧
-        satisfiesQuasiNewtonEquationHessianForm
+        satisfiesQuasiNewtonEquation
           (((1 / 2 : ℝ) • Bhat + (1 / 2 : ℝ) • Bbar).toEuclideanLin) s y) := by
     constructor
     · -- Symmetry is preserved by affine combinations.
       exact (hBhatFeasible.1.smul (1 / 2 : ℝ)).add (hFeasible.1.smul (1 / 2 : ℝ))
     · -- The feasible secant set is affine, so midpoint competitors remain feasible.
-      rw [satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff]
+      rw [satisfiesQuasiNewtonEquation_toEuclideanLin_iff]
       calc
         (((1 / 2 : ℝ) • Bhat + (1 / 2 : ℝ) • Bbar).mulVec s.ofLp)
             = (1 / 2 : ℝ) • Bhat.mulVec s.ofLp + (1 / 2 : ℝ) • Bbar.mulVec s.ofLp := by
                 simp [Matrix.add_mulVec, Matrix.smul_mulVec]
         _ = (1 / 2 : ℝ) • y.ofLp + (1 / 2 : ℝ) • y.ofLp := by
-              rw [satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mp hBhatFeasible.2,
-                satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mp hFeasible.2]
+              rw [satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp hBhatFeasible.2,
+                satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp hFeasible.2]
         _ = y.ofLp := by
               ext i
               simp
@@ -287,7 +287,7 @@ theorem eq_symmetrizedLimit_of_weightedFrobenius_eq
     (hB : B.IsSymm) (hM : M.IsSymm) (hMdet : IsUnit M.det)
     (hcs : 0 < dotProduct c s) (hMc : M.mulVec c.ofLp = (M⁻¹).mulVec s.ofLp)
     (Bhat : Matrix (Fin n) (Fin n) ℝ) (hSymm : Bhat.IsSymm)
-    (hsecant : satisfiesQuasiNewtonEquationHessianForm Bhat.toEuclideanLin s y)
+    (hsecant : satisfiesQuasiNewtonEquation Bhat.toEuclideanLin s y)
     (heq :
       weightedFrobeniusNorm M (Bhat - B) =
         weightedFrobeniusNorm M (symmetrizedBroydenLimit B s y c - B)) :
@@ -295,7 +295,7 @@ theorem eq_symmetrizedLimit_of_weightedFrobenius_eq
   let Bbar := symmetrizedBroydenLimit B s y c
   let objective : Matrix (Fin n) (Fin n) ℝ → ℝ := fun A ↦ weightedFrobeniusNorm M (A - B)
   let feasibleSet : Set (Matrix (Fin n) (Fin n) ℝ) :=
-    {A | A.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm A.toEuclideanLin s y}
+    {A | A.IsSymm ∧ satisfiesQuasiNewtonEquation A.toEuclideanLin s y}
   have hMain :=
     symmetrizedLimit_isUniqueWeightedMinimizer B M c s y hB hM hMdet hcs hMc
   have hBhatMin : IsMinOn objective feasibleSet Bhat := by
@@ -320,7 +320,7 @@ theorem symmetrizedLimit_isMinOn_weightedFrobenius
     let Bbar := symmetrizedBroydenLimit B s y c
     let objective : Matrix (Fin n) (Fin n) ℝ → ℝ := fun Bhat ↦ weightedFrobeniusNorm M (Bhat - B)
     let feasibleSet : Set (Matrix (Fin n) (Fin n) ℝ) :=
-      {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Bhat.toEuclideanLin s y}
+      {Bhat | Bhat.IsSymm ∧ satisfiesQuasiNewtonEquation Bhat.toEuclideanLin s y}
     IsMinOn objective feasibleSet Bbar := by
   -- The minimizer statement is the middle conjunct of the main uniqueness theorem.
   simpa using
@@ -353,14 +353,14 @@ private lemma increment_feasible_iff
     (B Bnext : Matrix (Fin n) (Fin n) ℝ) (s y : EuclideanSpace ℝ (Fin n)) :
     ((Bnext - B).IsSymm ∧ Bnext.mulVec s = y) ↔
       ((Bnext - B).IsSymm ∧
-        satisfiesQuasiNewtonEquationHessianForm (Bnext - B).toEuclideanLin s
+        satisfiesQuasiNewtonEquation (Bnext - B).toEuclideanLin s
           (y - Matrix.toEuclideanLin B s)) := by
   constructor
   · intro h
     rcases h with ⟨hSymm, hSecant⟩
     refine ⟨hSymm, ?_⟩
     -- Rewrite the secant equation for the increment matrix `Bnext - B`.
-    refine satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mpr ?_
+    refine satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mpr ?_
     calc
       (Bnext - B).mulVec s.ofLp = Bnext.mulVec s.ofLp - B.mulVec s.ofLp := by
         simp [Matrix.sub_mulVec]
@@ -373,7 +373,7 @@ private lemma increment_feasible_iff
     -- Add back the action of the base matrix.
     have hMulVec :
         (Bnext - B).mulVec s.ofLp = (y - Matrix.toEuclideanLin B s).ofLp :=
-      satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mp hSecant
+      satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp hSecant
     have hAddMulVec :
         Bnext.mulVec s.ofLp = (Bnext - B).mulVec s.ofLp + B.mulVec s.ofLp := by
       have hSubMulVec :
@@ -419,7 +419,7 @@ theorem symmetrizedLimit_isUniqueWeightedMinimizer_of_posDef
   let r : EuclideanSpace ℝ (Fin n) := y - Matrix.toEuclideanLin B s
   let Δbar : Matrix (Fin n) (Fin n) ℝ := symmetrizedBroydenLimit (0 : Matrix (Fin n) (Fin n) ℝ) s r v
   let zeroBaseFeasibleSet : Set (Matrix (Fin n) (Fin n) ℝ) :=
-    {Δ | Δ.IsSymm ∧ satisfiesQuasiNewtonEquationHessianForm Δ.toEuclideanLin s r}
+    {Δ | Δ.IsSymm ∧ satisfiesQuasiNewtonEquation Δ.toEuclideanLin s r}
   have hvs : 0 < dotProduct v s := by
     simpa [dotProduct_comm] using hsv
   have hvs_ne : dotProduct v s ≠ 0 := ne_of_gt hvs
@@ -446,7 +446,7 @@ theorem symmetrizedLimit_isUniqueWeightedMinimizer_of_posDef
       simpa [Δbar] using
         (symmetrizedBroydenLimit_isSymm (B := (0 : Matrix (Fin n) (Fin n) ℝ)) (by simp) s r v)
     · -- The zero-base update sends the secant vector to the residual.
-      refine satisfiesQuasiNewtonEquationHessianForm_toEuclideanLin_iff.mpr ?_
+      refine satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mpr ?_
       have hMul :
           Matrix.toEuclideanLin (symmetrizedBroydenLimit (0 : Matrix (Fin n) (Fin n) ℝ) s r v) s = r :=
         symmetrizedBroydenLimit_mulVec (B := (0 : Matrix (Fin n) (Fin n) ℝ)) (s := s) (y := r) (c := v) hvs_ne

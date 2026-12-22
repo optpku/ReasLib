@@ -8,6 +8,8 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Curls
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming K → width, ε → epsilon
+
 namespace Alternating
 open scoped Topology BigOperators
 open Filter
@@ -136,12 +138,12 @@ theorem slotVelocity_at_slotPoint (I : MachineInput) (hI : ValidInput I) (n : �
     rw [hd]
 
 theorem slotCurve_hasDerivAt (I : MachineInput) (hI : ValidInput I) (n : ℕ) (t : ℝ) :
-    HasDerivAt (fun s => slotPoint I hI n (clock s))
-      (deriv clock t • slotVelocity I.1 I.2.length n (slotPoint I hI n (clock t))) t := by
-  rw [slotVelocity_at_slotPoint I hI n (clock_mem t)]
-  have hc := (clock_smooth.differentiable (by simp) t).hasDerivAt
-  have id : (fun s => slotPoint I hI n (clock s)) =
-      fun s => snapshot I hI n + clock s • (snapshot I hI (n + 1) - snapshot I hI n) := by
+    HasDerivAt (fun s => slotPoint I hI n (OAI.transitionClock s))
+      (deriv OAI.transitionClock t • slotVelocity I.1 I.2.length n (slotPoint I hI n (OAI.transitionClock t))) t := by
+  rw [slotVelocity_at_slotPoint I hI n (OAI.transitionClock.mem t)]
+  have hc := (OAI.transitionClock.smooth.differentiable (by simp) t).hasDerivAt
+  have id : (fun s => slotPoint I hI n (OAI.transitionClock s)) =
+      fun s => snapshot I hI n + OAI.transitionClock s • (snapshot I hI (n + 1) - snapshot I hI n) := by
     funext s
     simp only [slotPoint, smul_sub, sub_smul, one_smul]
     module
@@ -221,7 +223,7 @@ theorem loadingPoint_norm_lt (I : MachineInput) (hI : ValidInput I) {u : ℝ}
 theorem loadingPoint_negative (I : MachineInput) (hI : ValidInput I) {u : ℝ}
     (hu : u ∈ Set.Icc 0 1) : loadingPoint I u 0 < 0 := by
   have he : 0 < epsilon (alphabetBase I.1) I.2.length 0 :=
-    epsilon_pos (by have := alphabetBase_ge_four I.1; omega) _ _
+    AlternatingNS.Scales.ε_pos _ _ _ (by have := alphabetBase_ge_four I.1; omega)
   have hconv := (convex_Iio (0 : ℝ)) (show (-1 : ℝ) ∈ Set.Iio 0 by norm_num)
     (show -epsilon (alphabetBase I.1) I.2.length 0 ∈ Set.Iio 0 by simpa using neg_neg_of_pos he)
     (by linarith [hu.2] : 0 ≤ 1 - u) hu.1 (by ring)
@@ -234,10 +236,10 @@ theorem loadingPoint_negative (I : MachineInput) (hI : ValidInput I) {u : ℝ}
   simpa [hz] using hconv
 
 theorem loadingCurve_hasDerivAt (I : MachineInput) (hI : ValidInput I) (t : ℝ) :
-    HasDerivAt (fun s => loadingPoint I (clock s))
-      (deriv clock t • loadingVelocity I (loadingPoint I (clock t))) t := by
-  rw [loadingVelocity_on_plateau I (loadingPoint_norm_lt I hI (clock_mem t))]
-  exact ((clock_smooth.differentiable (by simp) t).hasDerivAt.smul_const _).const_add _
+    HasDerivAt (fun s => loadingPoint I (OAI.transitionClock s))
+      (deriv OAI.transitionClock t • loadingVelocity I (loadingPoint I (OAI.transitionClock t))) t := by
+  rw [loadingVelocity_on_plateau I (loadingPoint_norm_lt I hI (OAI.transitionClock.mem t))]
+  exact ((OAI.transitionClock.smooth.differentiable (by simp) t).hasDerivAt.smul_const _).const_add _
 
 end
 end Alternating

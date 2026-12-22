@@ -44,7 +44,7 @@ theorem atlasOpens_spec (p : ofOver A ⟶ X) (U : OpenSubspace X) :
     (atlasOpens p U : Set A.left) =
       Set.range (U.isOpenImmersion.presheaf.rep.snd p).left := rfl
 
-private theorem inclusion_mono (U : OpenSubspace X) :
+private theorem inclusion_presheaf_mono (U : OpenSubspace X) :
     Mono (C := (Over S)ᵒᵖ ⥤ Type u) U.ι := by
   apply MorphismProperty.presheaf_monomorphisms_le_monomorphisms
   apply MorphismProperty.relative_monotone (P := MorphismProperty.over
@@ -55,7 +55,7 @@ private theorem inclusion_mono (U : OpenSubspace X) :
 
 private theorem range_isSheaf (U : OpenSubspace X) :
     Presieve.IsSheaf (Scheme.fppfTopology.over S) (Subfunctor.range U.ι).toFunctor := by
-  have hm := inclusion_mono U
+  have hm := inclusion_presheaf_mono U
   apply Presieve.isSheaf_iso (Scheme.fppfTopology.over S) (asIso (Subfunctor.toRange U.ι))
   exact (isSheaf_iff_isSheaf_of_type _ _).mp U.X.isSheaf
 
@@ -117,8 +117,8 @@ private theorem range_le_of_atlasOpens_eq (p : ofOver A ⟶ X)
 private theorem iso_of_range_eq (U V : OpenSubspace X)
     (h : Subfunctor.range U.ι = Subfunctor.range V.ι) :
     ∃ e : U.X ≅ V.X, e.hom ≫ V.ι = U.ι := by
-  have hmU := inclusion_mono U
-  have hmV := inclusion_mono V
+  have hmU := inclusion_presheaf_mono U
+  have hmV := inclusion_presheaf_mono V
   have hi : ∀ {R R' : Subfunctor X.functorOfPoints} (h : R = R'),
       eqToHom (congrArg Subfunctor.toFunctor h) ≫ R'.ι = R.ι := by
     intro R R' h

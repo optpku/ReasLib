@@ -43,7 +43,7 @@ components on every quasi-compact open. -/
 instance instOnCompactOpens
     (X : SchemeOverField k) [LocallyOfFiniteType X.hom] :
     Scheme.HasFiniteIrreducibleComponentsOnCompactOpens X.left := by
-  letI : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
+  let : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
   infer_instance
 
 end FiniteComponents
@@ -67,7 +67,7 @@ private theorem coproductTo_injective (X : Scheme.{u}) :
 
 private theorem coproductTo_quasiSeparated (X : Scheme.{u}) :
     QuasiSeparated (genericPointSpectrumCoproductTo X) := by
-  letI : IsSeparated (genericPointSpectrumCoproductTo X) :=
+  let : IsSeparated (genericPointSpectrumCoproductTo X) :=
     isSeparated_of_injective _ (coproductTo_injective X)
   infer_instance
 
@@ -76,7 +76,7 @@ private theorem finite_genericPoints_inter (X : Scheme.{u})
     (U : Set X) (hU : IsOpen U) (hUc : IsCompact U) :
     (genericPoints X ∩ U).Finite := by
   let V : CompactOpens X := ⟨⟨U, hUc⟩, hU⟩
-  haveI : Finite (genericPoints V) := genericPoints.finite
+  have : Finite (genericPoints V) := genericPoints.finite
     (Scheme.HasFiniteIrreducibleComponentsOnCompactOpens.finite_irreducibleComponents V)
   have hf : Topology.IsOpenEmbedding (Subtype.val : V → X) := hU.isOpenEmbedding_subtypeVal
   let g : ↥(genericPoints X ∩ U) → genericPoints V := fun η ↦

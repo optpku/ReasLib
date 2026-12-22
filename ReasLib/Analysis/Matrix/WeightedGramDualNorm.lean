@@ -89,7 +89,7 @@ theorem dim_le_sq_of_dualNorm_le
   obtain ⟨i₀⟩ := weights.nonempty
   have hr_nonneg : 0 ≤ r := (hdual_nonneg i₀).trans (hr i₀)
   have hweights_total : ∑ i : Fin m, weights.weights i = 1 := by
-    simpa [Finsupp.sum_fintype] using weights.total
+    simp
   calc
     (n : ℝ) = ∑ i : Fin m, weights.weights i * ‖a i‖[G,*] ^ (2 : ℕ) := htrace
     _ ≤ ∑ i : Fin m, weights.weights i * r ^ (2 : ℕ) := by

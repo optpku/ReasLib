@@ -29,7 +29,7 @@ universe u₁ u₂ v₁ v₂
 
 namespace CategoryTheory
 
-open Functor Functor.Fiber
+open _root_.CategoryTheory.Functor Functor.Fiber
 
 variable {C : Type u₁} {X : Type u₂} [Category.{v₁} C] [Category.{v₂} X]
 

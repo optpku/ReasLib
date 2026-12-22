@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Over
 
 /-!
 # Identity charts in small étale presentations
@@ -26,10 +27,6 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.SmallEtaleGlueing
 
 variable {S : Scheme.{u}}
-
-/-- The morphism of algebraic spaces induced by an identity in `Over S` is the identity. -/
-theorem ofOverMap_id (U : Over S) : ofOverMap (𝟙 U) = 𝟙 (ofOver U) :=
-  CategoryTheory.Functor.map_id yoneda U
 
 /-- The morphism of algebraic spaces induced by a composite in `Over S` is the composite. -/
 theorem ofOverMap_comp {U V W : Over S} (f : V ⟶ U) (g : W ⟶ V) :

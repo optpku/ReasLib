@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.ArzelaAscoli
 import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
@@ -43,14 +44,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance instMeasurableSpaceE_L2CompactnessTransfer : MeasurableSpace E := borel E
-local instance instBorelSpaceE_L2CompactnessTransfer : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_L2CompactnessTransfer : OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_L2CompactnessTransfer : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_L2CompactnessTransfer : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {K : Set E} {ψ : E → ℝ}
 
@@ -60,15 +55,14 @@ theorem smoothL2_image_closedBall_isCompact (hK : IsCompact K) (hKm : Measurable
         (closure
           (smoothL2 (E := E) (K := K) ψ hK hKm hψc hψcs '' Metric.closedBall (0 : _) R)) := by
   classical
-  letI : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
   let s : Set E := Kψ (K := K) (ψ := ψ)
   have hs_compact : IsCompact s := isCompact_Kψ (K := K) (ψ := ψ) hK hψcs
   have hs : MeasurableSet s := hs_compact.measurableSet
   have hs_lt_top : (volume : Measure E) s < ∞ :=
     hs_compact.measure_lt_top (μ := (volume : Measure E))
   let μs : Measure E := (volume : Measure E).restrict s
-  haveI : Fact ((volume : Measure E) s < ∞) := ⟨hs_lt_top⟩
-  haveI : IsFiniteMeasure μs := by
+  have : Fact ((volume : Measure E) s < ∞) := ⟨hs_lt_top⟩
+  have : IsFiniteMeasure μs := by
     infer_instance
   let mS : ℝ := (MeasureTheory.measureUnivNNReal μs) ^ ((2 : ℝ≥0∞).toReal⁻¹)
   have hmS : 0 ≤ mS := by

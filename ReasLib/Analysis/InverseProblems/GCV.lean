@@ -125,13 +125,11 @@ theorem gcvValue_influenceMatrix_eq_spectralSum
   set cardR : ℝ := (Fintype.card n : ℝ)
   set numerator : ℝ := ∑ i : n, (1 - wα (s i ^ 2)) ^ 2 * (ξ i) ^ 2
   set denominator : ℝ := ∑ i : n, (1 - wα (s i ^ 2))
-  change (numerator / cardR) / ((denominator / cardR) ^ 2) =
-    (cardR * numerator) / denominator ^ 2
   by_cases hcard : cardR = 0
   · simp [hcard]
   · by_cases hden : denominator = 0
     · simp [hden]
-    · field_simp [hcard, hden] <;> ring
+    · field_simp [hcard, hden]
 
 end GCVValue
 

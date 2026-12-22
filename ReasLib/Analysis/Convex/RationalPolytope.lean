@@ -273,7 +273,7 @@ lemma homogeneousMatrixPolyhedron_eq_singleton_zero_of_rationalPolytope
     rw [polyhedron_recessionCone_eq_homogeneous_solution_set
       (A.map (Rat.castHom ℝ)) (fun i ↦ (b i : ℝ)) hP_nonempty]
     ext x
-    simp only [Set.mem_setOf_eq, mem_rational_matrix_polyhedron, Pi.zero_apply, Rat.cast_zero]
+    simp only [Set.mem_ofPred_eq, mem_rational_matrix_polyhedron, Pi.zero_apply, Rat.cast_zero]
     rfl
   exact hrec.symm.trans hrec_zero
 

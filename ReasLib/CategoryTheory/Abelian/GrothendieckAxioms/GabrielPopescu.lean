@@ -32,14 +32,15 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{v} C]
 
 /-- Lemma 19.14.2: the adjoint transpose of a monomorphism into the
 Gabriel-Popescu embedding is a monomorphism. -/
-@[stacks 0F5T]
+@[stacks 0F5T,
+  stacks 0F5T "explicit monomorphism bridge"]
 theorem adjointMap_mono {U A : C} {M : ModuleCat (End U)ᵐᵒᵖ}
     (hU : IsSeparator U) {f : M ⟶ (preadditiveCoyonedaObj U).obj A}
     [Mono f] :
     Mono (((tensorObjPreadditiveCoyonedaObjAdjunction U).homEquiv M A).symm f) := by
-  letI : (preadditiveCoyonedaObj U).Full :=
+  let : (preadditiveCoyonedaObj U).Full :=
     GabrielPopescu.full U hU
-  letI : PreservesFiniteLimits (tensorObj U) :=
+  let : PreservesFiniteLimits (tensorObj U) :=
     GabrielPopescu.preservesFiniteLimits U hU
   rw [Adjunction.homEquiv_counit]
   exact mono_comp'
@@ -47,16 +48,6 @@ theorem adjointMap_mono {U A : C} {M : ModuleCat (End U)ᵐᵒᵖ}
     (SplitMono.mono
       (Adjunction.counitSplitMonoOfRFull
         (tensorObjPreadditiveCoyonedaObjAdjunction U) A))
-
-/-- Explicit-proof bridge for `adjointMap_mono`; the canonical API obtains monicity of `f` by
-typeclass search. -/
-@[stacks 0F5T "explicit monomorphism bridge"]
-theorem adjointMap_mono_of {U A : C} {M : ModuleCat (End U)ᵐᵒᵖ}
-    (hU : IsSeparator U) {f : M ⟶ (preadditiveCoyonedaObj U).obj A}
-    (hf : Mono f) :
-    Mono (((tensorObjPreadditiveCoyonedaObjAdjunction U).homEquiv M A).symm f) := by
-  letI : Mono f := hf
-  exact adjointMap_mono hU
 
 /-- Theorem 19.14.3: the Gabriel-Popescu left adjoint attached to a separator is exact. -/
 @[stacks 0F5U "exact left adjoint"]

@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -37,7 +36,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma weightedInvGramOnEuclid_bounded_on_compact
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear.weightedInvGramOnEuclid_bounded_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK : IsCompact K)
@@ -64,7 +63,7 @@ private lemma weightedInvGramOnEuclid_bounded_on_compact
   exact h_max_eq hy
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma densityOnEuclid_bounded_above_on_compact
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.SubstitutionNonSmoothChartBilinear.densityOnEuclid_bounded_above_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -300,7 +299,7 @@ theorem chart_bilinear_identity_h1_0
     intro i j
     exact (h_wig_cont i j).mono hK_0_in
   obtain ⟨C_dens, hC_dens_nn, h_dens_bd⟩ :=
-    densityOnEuclid_bounded_above_on_compact (I := I) (M := M) g α
+    Sobolev.SubstitutionNonSmoothChartBilinear.densityOnEuclid_bounded_above_on_compact (I := I) (M := M) g α
       hK_0_compact hK_0_in
   have hD_u_lp : MemLp D.uChart 2 μ :=
     uChart_memLp_volume_restrict_compact (I := I) (M := M) D
@@ -381,7 +380,7 @@ theorem chart_bilinear_identity_h1_0
       (fun y => weightedInvGramOnEuclid (I := I) g α i j y * D.weakPartial i y) 2 μ := by
     intro i j
     obtain ⟨C_ij, hC_ij_nn, h_wig_bd⟩ :=
-      weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j
+      Sobolev.SubstitutionNonSmoothChartBilinear.weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j
         hK_0_compact hK_0_in
     have h_aestronglyMeasurable :
         AEStronglyMeasurable
@@ -418,8 +417,7 @@ theorem chart_bilinear_identity_h1_0
         chartTargetEuclid (I := I) (M := M) α :=
       (hψ_seq_support n).trans hK_0_in
     have h_id_chart :=
-      chart_bilinear_identity_h1Compl (I := I) (M := M) D
-        (hψ_seq_smooth n) (hψ_seq_cs n) hψ_seq_support_chart
+      D.variational_identity (ψ_seq n) (hψ_seq_smooth n) (hψ_seq_cs n) hψ_seq_support_chart
     have hChart_meas : MeasurableSet
         (chartTargetEuclid (I := I) (M := M) α) :=
       (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet

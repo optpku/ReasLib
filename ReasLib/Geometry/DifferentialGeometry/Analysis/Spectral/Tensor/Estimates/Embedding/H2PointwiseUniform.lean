@@ -330,26 +330,6 @@ theorem hs2_op_bound_action
     _ = (hs2OpActionC Cpt K *
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) ^ 2 := by ring
 
-theorem hs2_op_smoothCc_uniform
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M)
-    (Fc : ℕ → ℝ) (hFc : ∀ p, 0 ≤ Fc p)
-    (hcurv : ∀ (r p : ℕ) (S : SmoothCcTensor g 0 r),
-        ‖iteratedCovGrad (I := I) g 0 (r + 1) p
-            (pointwiseTensorCurv (I := I) (M := M) g r S)‖ ≤
-          Fc p * ∑ a ∈ Finset.range (p + 2),
-            ‖iteratedCovGrad (I := I) g 0 r a S‖)
-    {Cpt : ℝ} (hCpt : 0 ≤ Cpt)
-    (hmorrey : ∀ (T : SmoothCcTensor g 0 2) (x : M),
-        riemannianFiberNormSq (I := I) (M := M) g 0 2 x (T.toSection x) ≤
-          Cpt ^ 2 * ∑ j ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
-            ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)
-    (T : SmoothCcTensor g 0 2) :
-    gFibreOpBound (I := I) (M := M) g (ccTensorBilinSymm (I := I) g T)
-      (hs2OpC Cpt Fc (Module.finrank ℝ E) *
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖) := by
-  exact hs2_op_bound_uniform (I := I) (M := M) hDim g Fc hFc hcurv hCpt hmorrey T
-
 def uniformRealizationRadius (Cpt : ℝ) (Fc : ℕ → ℝ) (d : ℕ) : ℝ :=
   deTurckRemainderContractionThreshold d / hs2OpC Cpt Fc d
 

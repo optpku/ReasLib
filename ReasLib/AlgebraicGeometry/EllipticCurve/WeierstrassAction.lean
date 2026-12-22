@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.OverSelf
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
@@ -38,32 +39,6 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.WeierstrassQuotient
-
-/-- The unique morphism from a scheme over `Spec ℤ` to the identity object. -/
-private def toTerminal (T : Over EllipticCurve.Moduli.specInt) : T ⟶ Over.mk (𝟙 EllipticCurve.Moduli.specInt) :=
-  Over.homMk T.hom (Category.comp_id T.hom)
-
-/-- The underlying scheme map of `toTerminal T` is the structure morphism of `T`. -/
-private theorem toTerminal_left (T : Over EllipticCurve.Moduli.specInt) : (toTerminal T).left = T.hom :=
-  rfl
-
-/-- The terminal algebraic space `Spec ℤ` over itself. -/
-def terminalSpace : AlgebraicSpace EllipticCurve.Moduli.specInt :=
-  AlgebraicSpace.ofOver (Over.mk (𝟙 EllipticCurve.Moduli.specInt))
-
-/-- `terminalSpace` is `ofOver` of the identity over `Spec ℤ`. -/
-theorem terminalSpace_eq : terminalSpace = AlgebraicSpace.ofOver (Over.mk (𝟙 EllipticCurve.Moduli.specInt)) :=
-  rfl
-
-/-- The Weierstrass scheme as an algebraic space over the terminal algebraic space. -/
-def schemeAsOver : Over terminalSpace :=
-  Over.mk (AlgebraicSpace.ofOverMap
-    (Over.homMk WeierstrassScheme.overInt.hom
-      (Category.comp_id WeierstrassScheme.overInt.hom)))
-
-/-- The underlying algebraic space of `schemeAsOver` is `ofOver` of the Weierstrass scheme. -/
-theorem schemeAsOver_left : schemeAsOver.left = AlgebraicSpace.ofOver WeierstrassScheme.overInt :=
-  rfl
 
 /-- Parameters `(u, r, s, t)` of an admissible change of variables. -/
 inductive GroupParam : Type
@@ -98,7 +73,7 @@ def groupToBase : CommRingCat.of (ULift.{u} ℤ) ⟶ CommRingCat.of groupRing :=
   CommRingCat.ofHom ((algebraMap groupPolynomial groupRing).comp MvPolynomial.C)
 
 /-- The group scheme `H` of admissible changes of variables, as an object over `Spec ℤ`. -/
-def groupScheme : Over EllipticCurve.Moduli.specInt :=
+def groupScheme : Over Scheme.specULiftZ :=
   OverSpec.affine groupToBase
 
 /-- The underlying scheme of `groupScheme` is `Spec(ℤ[u, u⁻¹, r, s, t])`. -/
@@ -128,17 +103,17 @@ def variableChangeOfHom {A : Type u} [CommRing A] (ψ : groupRing →+* A) :
   t := ψ (algebraMap groupPolynomial groupRing (MvPolynomial.X ⟨.t⟩))
 
 /-- The admissible change of variables recovered from a compatible coordinate-ring homomorphism. -/
-def variableChangeOfCompatible {T : Over EllipticCurve.Moduli.specInt} (ψ : OverSpec.CompatibleRingHom groupToBase T) :
+def variableChangeOfCompatible {T : Over Scheme.specULiftZ} (ψ : OverSpec.CompatibleRingHom groupToBase T) :
     WeierstrassCurve.VariableChange Γ(T.left, ⊤) :=
   variableChangeOfHom ψ.right.hom
 
 /-- The group of admissible changes of variables over the global sections of an object over
 `Spec ℤ`. -/
-def variableChangeFunctorObj (T : (Over EllipticCurve.Moduli.specInt)ᵒᵖ) : GrpCat.{u} :=
+def variableChangeFunctorObj (T : (Over Scheme.specULiftZ)ᵒᵖ) : GrpCat.{u} :=
   GrpCat.of (WeierstrassCurve.VariableChange Γ((unop T).left, ⊤))
 
 /-- The point-group map induced by pullback of global sections. -/
-def variableChangeFunctorMap {T T' : (Over EllipticCurve.Moduli.specInt)ᵒᵖ} (f : T ⟶ T') :
+def variableChangeFunctorMap {T T' : (Over Scheme.specULiftZ)ᵒᵖ} (f : T ⟶ T') :
     variableChangeFunctorObj T ⟶ variableChangeFunctorObj T' :=
   GrpCat.ofHom (WeierstrassCurve.VariableChange.mapHom (Scheme.Hom.appTop f.unop.left).hom)
 
@@ -172,12 +147,12 @@ def weierstrassEval {A : Type u} [CommRing A] (φ : ULift.{u} ℤ →+* A)
     | .a6 => W.a₆
 
 /-- The coordinate-ring map classified by a morphism into `W`. -/
-def ringHomOfScheme {T : Over EllipticCurve.Moduli.specInt} (f : T ⟶ WeierstrassScheme.overInt) :
+def ringHomOfScheme {T : Over Scheme.specULiftZ} (f : T ⟶ WeierstrassScheme.overInt) :
     WeierstrassScheme.ring →+* Γ(T.left, ⊤) :=
   (homToSpecGlobalSectionsEquiv T.left (CommRingCat.of WeierstrassScheme.ring) f.left).hom
 
 /-- The Weierstrass curve classified by a morphism into `W`. -/
-def curveOfHom {T : Over EllipticCurve.Moduli.specInt} (f : T ⟶ WeierstrassScheme.overInt) : WeierstrassCurve Γ(T.left, ⊤) where
+def curveOfHom {T : Over Scheme.specULiftZ} (f : T ⟶ WeierstrassScheme.overInt) : WeierstrassCurve Γ(T.left, ⊤) where
   a₁ := ringHomOfScheme f
       (algebraMap WeierstrassScheme.coeffRing WeierstrassScheme.ring (MvPolynomial.X ⟨.a1⟩))
   a₂ := ringHomOfScheme f
@@ -190,7 +165,7 @@ def curveOfHom {T : Over EllipticCurve.Moduli.specInt} (f : T ⟶ WeierstrassSch
       (algebraMap WeierstrassScheme.coeffRing WeierstrassScheme.ring (MvPolynomial.X ⟨.a6⟩))
 
 /-- The algebraic space underlying `H`. -/
-def groupOfScheme : AlgebraicSpace EllipticCurve.Moduli.specInt :=
+def groupOfScheme : AlgebraicSpace Scheme.specULiftZ :=
   AlgebraicSpace.ofOver groupScheme
 
 /-- `groupOfScheme` is `ofOver` of `groupScheme`. -/

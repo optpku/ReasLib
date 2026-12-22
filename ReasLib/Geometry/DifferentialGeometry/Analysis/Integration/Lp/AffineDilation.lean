@@ -5,7 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.MeasureTheory.Function.LpSeminorm.Affine
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Affine
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.LpNorm
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
@@ -46,7 +46,6 @@ theorem eLpNorm_comp_add_smul_le_of_one_le
     ((measurable_const_add b).comp (measurable_const_smul r)).aemeasurable]
   exact eLpNorm_mono_measure f hm
 
-@[deprecated_arg hrn _hrn (since := "2026-12-15")]
 theorem tendsto_eLpNorm_comp_add_smul_sub_on_ball
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : E → F}
     (hf : MemLp f 2 volume) (c : E) (R : ℝ)

@@ -228,7 +228,7 @@ theorem convex_feasibility_max_distance_problem_on_univ :
   refine
     { ne_bot := fun y ↦ by simp
       effective_domain_nonempty := by
-        simpa [effective_domain] using (Set.univ_nonempty : (Set.univ : Set E).Nonempty)
+        simp [effective_domain]
       closed := ?_
       convex := ?_
       feasible_nonempty := Set.univ_nonempty

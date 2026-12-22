@@ -16,6 +16,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring.RingNF
+import all ReasLib.Data.Real.Sign
 
 /-!
 # Proximal mapping of a coordinate difference
@@ -105,16 +106,6 @@ private lemma pair_difference_sign_scale (lam y z : ℝ) (hlam : 0 < lam) :
         linarith
       simp [Real.sign, hneg, hlamnotneg, hpos, hlampos]
 
-private lemma pair_difference_real_sign_eq_signType (r : ℝ) :
-    Real.sign r = (((SignType.sign r : SignType) : ℝ)) := by
-  by_cases hr_neg : r < 0
-  · simp [Real.sign, hr_neg]
-  · by_cases hr_pos : 0 < r
-    · simp [Real.sign, hr_neg, hr_pos]
-    · have hr_zero : r = 0 := by
-        linarith
-      simp [Real.sign, hr_zero]
-
 private lemma pair_difference_scaled_numerator (lam y z : ℝ) (hlam : 0 < lam) :
     (|lam * y - lam * z| - 2 * lam ^ 2)⁺ *
         (((SignType.sign (lam * y - lam * z) : SignType) : ℝ)) -
@@ -129,7 +120,7 @@ private lemma pair_difference_scaled_numerator (lam y z : ℝ) (hlam : 0 < lam) 
   have hsign :
       (((SignType.sign (lam * y - lam * z) : SignType) : ℝ)) =
         (((SignType.sign (y - z) : SignType) : ℝ)) := by
-    rw [← pair_difference_real_sign_eq_signType, ← pair_difference_real_sign_eq_signType,
+    rw [← Real.sign_eq_signType, ← Real.sign_eq_signType,
       pair_difference_sign_scale lam y z hlam]
   rw [harg, pair_difference_posPart_scale lam (|y - z| - 2 * lam) hlam.le, hsign]
   ring
@@ -223,7 +214,7 @@ theorem prox_pair_difference_penalty_eq_singleton
                     lam * (z + -y) =
                       lam * ((|y + -z| + -(lam * 2))⁺ * (y + -z).sign + (z + -y)) := by
                 simpa [sub_eq_add_neg, habs, hlin, hneglin, abs_mul, abs_of_nonneg hpos.le,
-                  mul_comm, mul_left_comm, mul_assoc, pair_difference_real_sign_eq_signType] using
+                  mul_comm, mul_left_comm, mul_assoc, Real.sign_eq_signType] using
                   pair_difference_scaled_numerator lam y z hpos
               exact hnum'
             · simp [pair_difference_prox_point, pair_difference_prox_correction,
@@ -244,7 +235,7 @@ theorem prox_pair_difference_penalty_eq_singleton
                     lam * (z + -y) =
                     lam * ((|y + -z| + -(lam * 2))⁺ * (y + -z).sign + (z + -y)) := by
                 simpa [sub_eq_add_neg, habs, hlin, hneglin, abs_mul, abs_of_nonneg hpos.le,
-                  mul_comm, mul_left_comm, mul_assoc, pair_difference_real_sign_eq_signType] using
+                  mul_comm, mul_left_comm, mul_assoc, Real.sign_eq_signType] using
                   pair_difference_scaled_numerator lam y z hpos
               have hnum' :
                   -((|lam * (y + -z)| + -(lam ^ 2 * 2))⁺ *

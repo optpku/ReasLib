@@ -19,9 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -784,7 +782,7 @@ end
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux
+theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood
     (g₁ g_bg : SmoothRiemannianMetric I M) (x₀ : M)
     {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
     connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg y =
@@ -836,17 +834,6 @@ private theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame
     (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)
     (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g₁ y i j)
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g₁ x₀ hy i j)
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-theorem deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood
-    (g₁ g_bg : SmoothRiemannianMetric I M) (x₀ : M)
-    {y : M} (hy : y ∈ smoothOrthoFrameNeighborhood (I := I) (M := M) x₀) :
-    connectionDifferenceCovDerivBiContrFib (I := I) g₁ g_bg y =
-      connectionDifferenceCovDerivBiContrFibFixedFrame (I := I) g₁ g_bg
-        (smoothOrthoFrame (I := I) g₁ x₀) y :=
-  deTurckLieConnectionDifferenceDerivativeBiContrFib_eq_fixedFrame_on_neighborhood_aux
-    (I := I) g₁ g_bg x₀ hy
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1137,7 +1124,6 @@ omit [SigmaCompactSpace M] in
       (show TensorRSSpace 2 2 I x from TensorRSSpace.ofCLM (deTurckLieFib (I := I) g₁ g_bg x)) :=
   rfl
 
-
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
 theorem ricciOrderZeroDeTurckLieCoeff_operatorFieldApplication_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
@@ -1265,7 +1251,6 @@ noncomputable def symmAbsorbedOrder0DeTurckLieCoeff (g₀ g₁ g_bg : SmoothRiem
     (ricciOrderZeroDeTurckLieCoeff (I := I) (M := M) g₀ g₁ g_bg)
     (Classical.choose (exists_iteratedCovGrad_unitModel_domDomCongrSection (I := I) (M := M) g₀
       (Equiv.swap (0 : Fin 2) 1) S 0))
-
 
 omit [SigmaCompactSpace M] in
 theorem symmAbsorbedOrder0DeTurckLieCoeff_operatorFieldApplication_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)

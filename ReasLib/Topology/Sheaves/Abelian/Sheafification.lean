@@ -35,11 +35,11 @@ sheafification. -/
 noncomputable instance addCommGrpHasSheafify (X : TopCat.{u}) :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u w} := by
   -- Local instance justification (proof-local temporary data): The plus-plus adjunction requires the forgetful functor to preserve the cover-indexed colimit for every open U.
-  letI : ∀ (U : Opens X), PreservesColimitsOfShape
+  let : ∀ (U : Opens X), PreservesColimitsOfShape
       ((Opens.grothendieckTopology X).Cover U)ᵒᵖ
       (forget AddCommGrpCat.{max u w}) := fun U => by
     -- Local instance justification (proof-local temporary data): Essential smallness of the opposite cover category supplies the coefficient-universe FinallySmall witness needed for filtered-colimit preservation.
-    letI : FinallySmall.{max u w}
+    let : FinallySmall.{max u w}
         ((Opens.grothendieckTopology X).Cover U)ᵒᵖ :=
       finallySmall_of_essentiallySmall _
     exact FinallySmall.preservesColimitsOfShape_of_isFiltered

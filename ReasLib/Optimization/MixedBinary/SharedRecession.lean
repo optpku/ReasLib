@@ -14,6 +14,7 @@ Attribution scope: project formalization contributors, confirmed by the submitte
 
 public import ReasLib.Optimization.MixedBinary
 import ReasLib.Optimization.MixedPolyhedron.Recession
+import all ReasLib.Optimization.MixedInteger.Flattening
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sigma
@@ -225,21 +226,6 @@ private def sharedRecessionLiftRhs
   | .selectorLower => -1
   | _ => 0
 
-/-- A rational singleton row selects one active coordinate after
-casting to `ℝ`. -/
-private lemma sumCastIteMul_eq_active
-    {k : ℕ}
-    (f : Fin k → ℝ)
-    (i : Fin k)
-    (c : ℚ) :
-    ∑ j : Fin k, (((if j = i then c else 0 : ℚ) : ℝ) * f j) = (c : ℝ) * f i := by
-  -- Only the active coordinate survives the singleton-weighted finite sum.
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hji
-    simp [hji]
-  · simp
-
 /-- A copied block indexed by the outer component collapses to the
 active component after casting its rational coefficients to `ℝ`. -/
 private lemma sumProdCastIteMul_eq_activeOuter
@@ -269,7 +255,7 @@ private lemma sumProdCastIteMul_eq_activeInner
   rw [Fintype.sum_prod_type]
   refine Finset.sum_congr rfl ?_
   intro i hi
-  simpa using sumCastIteMul_eq_active (f := fun j ↦ f i j) u c
+  simpa using MixedInteger.sumCastIteMul_eq_active (f := fun j ↦ f i j) u c
 
 /-- A component row of the direct lifted system is exactly the
 corresponding component inequality for `sharedRecessionLiftPart y i`, with right-hand side scaled
@@ -314,7 +300,7 @@ private lemma sharedRecessionLift_componentRow_eval
       ∑ j : Fin l, (((if j = i then -(bQ i t) else 0 : ℚ) : ℝ) * (z j : ℝ)) =
         ((-(bQ i t) : ℚ) : ℝ) * (z i : ℝ) := by
     -- The selector block contributes only the active right-hand-side scaling term.
-    simpa using sumCastIteMul_eq_active (f := fun j ↦ (z j : ℝ)) i (-(bQ i t))
+    simpa using MixedInteger.sumCastIteMul_eq_active (f := fun j ↦ (z j : ℝ)) i (-(bQ i t))
   -- Split the sum-type auxiliary dot product, then rewrite every block in its stable normal form.
   calc
     (fun a : SharedRecessionLiftAux n p l ↦
@@ -330,7 +316,7 @@ private lemma sharedRecessionLift_componentRow_eval
             (((if ij.1 = i then ArealQ i t ij.2 else 0 : ℚ) : ℝ) * y (Sum.inr ij))) +
           ∑ j : Fin l, (((if j = i then -(bQ i t) else 0 : ℚ) : ℝ) * (z j : ℝ)) := by
             simp [dotProduct, Fintype.sum_sum_type, sharedRecessionLiftAuxMatrix,
-              sharedRecessionLiftSelectorMatrix, add_assoc, add_left_comm, add_comm]
+              sharedRecessionLiftSelectorMatrix, add_comm]
     _ =
         (((AintQ i).map (Rat.castHom ℝ)) *ᵥ (sharedRecessionLiftPart y i).1) t +
           (((ArealQ i).map (Rat.castHom ℝ)) *ᵥ (sharedRecessionLiftPart y i).2) t +
@@ -340,8 +326,7 @@ private lemma sharedRecessionLift_componentRow_eval
         ((((AintQ i).map (Rat.castHom ℝ)) *ᵥ (sharedRecessionLiftPart y i).1) +
             (((ArealQ i).map (Rat.castHom ℝ)) *ᵥ (sharedRecessionLiftPart y i).2)) t -
           (z i : ℝ) * (bQ i t : ℝ) := by
-            simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, mul_comm, mul_left_comm,
-              mul_assoc]
+            simp [sub_eq_add_neg, add_assoc, mul_comm]
 
 /-- The `intEqLe` row rewrites to `xy.1 u - ∑ i, (sharedRecessionLiftPart y i).1 u`. -/
 private lemma sharedRecessionLift_intEqLe_row_eval
@@ -367,7 +352,7 @@ private lemma sharedRecessionLift_intEqLe_row_eval
         xy.1 u := by
     -- The visible singleton row keeps only coordinate `u`.
     simpa [dotProduct, sharedRecessionLiftAint] using
-      sumCastIteMul_eq_active (f := xy.1) u 1
+      MixedInteger.sumCastIteMul_eq_active (f := xy.1) u 1
   have hAux :
       (fun a : SharedRecessionLiftAux n p l ↦
           (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
@@ -427,7 +412,7 @@ private lemma sharedRecessionLift_intEqGe_row_eval
         -xy.1 u := by
     -- The visible singleton row keeps coordinate `u` with the opposite sign.
     simpa [dotProduct, sharedRecessionLiftAint] using
-      sumCastIteMul_eq_active (f := xy.1) u (-1)
+      MixedInteger.sumCastIteMul_eq_active (f := xy.1) u (-1)
   have hAux :
       (fun a : SharedRecessionLiftAux n p l ↦
           (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
@@ -481,7 +466,7 @@ private lemma sharedRecessionLift_realEqLe_row_eval
         xy.2 u := by
     -- The visible real singleton row keeps only coordinate `u`.
     simpa [dotProduct, sharedRecessionLiftAreal] using
-      sumCastIteMul_eq_active (f := xy.2) u 1
+      MixedInteger.sumCastIteMul_eq_active (f := xy.2) u 1
   have hAux :
       (fun a : SharedRecessionLiftAux n p l ↦
           (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
@@ -541,7 +526,7 @@ private lemma sharedRecessionLift_realEqGe_row_eval
         -xy.2 u := by
     -- The visible real singleton row keeps coordinate `u` with the opposite sign.
     simpa [dotProduct, sharedRecessionLiftAreal] using
-      sumCastIteMul_eq_active (f := xy.2) u (-1)
+      MixedInteger.sumCastIteMul_eq_active (f := xy.2) u (-1)
   have hAux :
       (fun a : SharedRecessionLiftAux n p l ↦
           (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
@@ -622,7 +607,7 @@ private theorem mem_mixed_binary_linear_projection_rowAux_reindex_iff
       exact Fintype.sum_equiv eμ.symm
         (fun j : Fin (Fintype.card μ) ↦ (B i (eμ.symm j) : ℝ) * yFin j)
         (fun j : μ ↦ (B i j : ℝ) * yFin (eμ j))
-        (fun j ↦ by simp [eρ, eμ])
+        (fun j ↦ by simp [eμ])
     -- Evaluate the transported inequality at the corresponding original row.
     have hi := hineq (eρ i)
     simpa [eρ, eμ, y, hsumB] using hi
@@ -733,9 +718,7 @@ private lemma sharedRecessionLift_componentConstraint_of_rows
                   (SharedRecessionLiftRow.component (n := n) (p := p) i t) j : ℝ)) ⬝ᵥ
                 (fun j ↦ (z j : ℝ)) := by
       symm
-      simpa [dotProduct, Fintype.sum_sum_type, add_assoc] using
-        sharedRecessionLift_componentRow_eval (mQ := mQ) (AintQ := AintQ) (ArealQ := ArealQ)
-          (bQ := bQ) (y := y) (z := z) (i := i) (t := t)
+      simp [dotProduct, Fintype.sum_sum_type, add_assoc]
     have hrowSum :
         (∑ a₁ : Fin l × Fin n,
             (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
@@ -802,9 +785,7 @@ private lemma sharedRecessionLift_intReconstructionLe_of_rows
                 (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
                   (SharedRecessionLiftRow.intEqLe (n := n) (p := p) u) a : ℝ)) ⬝ᵥ y := by
       symm
-      simpa [dotProduct, Fintype.sum_sum_type, add_assoc] using
-        sharedRecessionLift_intEqLe_row_eval (mQ := mQ) (AintQ := AintQ) (ArealQ := ArealQ)
-          (xy := xy) (y := y) (u := u)
+      simp [dotProduct, Fintype.sum_sum_type]
     have hrowSum :
         ∑ j : Fin n,
             (sharedRecessionLiftAint (n := n) (p := p) mQ
@@ -871,9 +852,7 @@ private lemma sharedRecessionLift_intReconstructionGe_of_rows
                 (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
                   (SharedRecessionLiftRow.intEqGe (n := n) (p := p) u) a : ℝ)) ⬝ᵥ y := by
       symm
-      simpa [dotProduct, Fintype.sum_sum_type, add_assoc] using
-        sharedRecessionLift_intEqGe_row_eval (mQ := mQ) (AintQ := AintQ) (ArealQ := ArealQ)
-          (xy := xy) (y := y) (u := u)
+      simp [dotProduct, Fintype.sum_sum_type]
     have hrowSum :
         ∑ j : Fin n,
             (sharedRecessionLiftAint (n := n) (p := p) mQ
@@ -940,9 +919,7 @@ private lemma sharedRecessionLift_realReconstructionLe_of_rows
                 (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
                   (SharedRecessionLiftRow.realEqLe (n := n) (p := p) u) a : ℝ)) ⬝ᵥ y := by
       symm
-      simpa [dotProduct, Fintype.sum_sum_type, add_assoc] using
-        sharedRecessionLift_realEqLe_row_eval (mQ := mQ) (AintQ := AintQ) (ArealQ := ArealQ)
-          (xy := xy) (y := y) (u := u)
+      simp [dotProduct, Fintype.sum_sum_type]
     have hrowSum :
         ∑ j : Fin p,
             (sharedRecessionLiftAreal (n := n) (p := p) mQ
@@ -1009,9 +986,7 @@ private lemma sharedRecessionLift_realReconstructionGe_of_rows
                 (sharedRecessionLiftAuxMatrix (n := n) (p := p) mQ AintQ ArealQ
                   (SharedRecessionLiftRow.realEqGe (n := n) (p := p) u) a : ℝ)) ⬝ᵥ y := by
       symm
-      simpa [dotProduct, Fintype.sum_sum_type, add_assoc] using
-        sharedRecessionLift_realEqGe_row_eval (mQ := mQ) (AintQ := AintQ) (ArealQ := ArealQ)
-          (xy := xy) (y := y) (u := u)
+      simp [dotProduct, Fintype.sum_sum_type]
     have hrowSum :
         ∑ j : Fin p,
             (sharedRecessionLiftAreal (n := n) (p := p) mQ
@@ -1248,9 +1223,7 @@ private lemma sharedRecessionLift_mem_mixedIntegerPoints_of_activeSelector
       sharedRecessionLiftPart y j +
           Finset.sum (Finset.univ.erase j) (fun i : Fin l ↦ sharedRecessionLiftPart y i) =
         ∑ i : Fin l, sharedRecessionLiftPart y i := by
-    simpa [add_comm] using
-      (Finset.sum_erase_add (s := Finset.univ)
-        (f := fun i : Fin l ↦ sharedRecessionLiftPart y i) (by simp : j ∈ Finset.univ))
+    simp
   have hxy_eq :
       xy =
         sharedRecessionLiftPart y j +
@@ -1466,7 +1439,7 @@ private lemma sharedRecessionLiftWitness_of_mem_component
             simp [y, sharedRecessionLiftPart, hij]
           · funext u
             simp [y, sharedRecessionLiftPart, hij]
-        simpa [hyi_zero, one_hot_integer_vector, hij, sharedRecessionLiftRhs]
+        simp [hyi_zero, one_hot_integer_vector, hij, sharedRecessionLiftRhs]
   | intEqLe u =>
       have hrow_eq :
           (∑ j' : Fin n,
@@ -1495,7 +1468,7 @@ private lemma sharedRecessionLiftWitness_of_mem_component
         · intro i _ hij
           simp [y, sharedRecessionLiftPart, hij]
         · simp
-      simpa [sharedRecessionLiftRhs, hsum]
+      simp [sharedRecessionLiftRhs, hsum]
   | intEqGe u =>
       have hrow_eq :
           (∑ j' : Fin n,
@@ -1524,7 +1497,7 @@ private lemma sharedRecessionLiftWitness_of_mem_component
         · intro i _ hij
           simp [y, sharedRecessionLiftPart, hij]
         · simp
-      simpa [sharedRecessionLiftRhs, hsum]
+      simp [sharedRecessionLiftRhs, hsum]
   | realEqLe u =>
       have hrow_eq :
           (∑ j' : Fin n,
@@ -1553,7 +1526,7 @@ private lemma sharedRecessionLiftWitness_of_mem_component
         · intro i _ hij
           simp [y, sharedRecessionLiftPart, hij]
         · simp
-      simpa [sharedRecessionLiftRhs, hsum]
+      simp [sharedRecessionLiftRhs, hsum]
   | realEqGe u =>
       have hrow_eq :
           (∑ j' : Fin n,
@@ -1582,19 +1555,17 @@ private lemma sharedRecessionLiftWitness_of_mem_component
         · intro i _ hij
           simp [y, sharedRecessionLiftPart, hij]
         · simp
-      simpa [sharedRecessionLiftRhs, hsum]
+      simp [sharedRecessionLiftRhs, hsum]
   | selectorUpper =>
       have hsum_real : ∑ i : Fin l, (one_hot_integer_vector j i : ℝ) = 1 := by
         exact_mod_cast sum_one_hot_integer_vector (j := j)
-      simpa [sharedRecessionLiftAint, sharedRecessionLiftAreal, sharedRecessionLiftAuxMatrix,
-        sharedRecessionLiftSelectorMatrix, sharedRecessionLiftRhs, dotProduct, add_assoc,
-        add_left_comm, add_comm, hsum_real]
+      simp [sharedRecessionLiftAint, sharedRecessionLiftAreal, sharedRecessionLiftAuxMatrix,
+        sharedRecessionLiftSelectorMatrix, sharedRecessionLiftRhs, hsum_real]
   | selectorLower =>
       have hsum_real : ∑ i : Fin l, (one_hot_integer_vector j i : ℝ) = 1 := by
         exact_mod_cast sum_one_hot_integer_vector (j := j)
-      simpa [sharedRecessionLiftAint, sharedRecessionLiftAreal, sharedRecessionLiftAuxMatrix,
-        sharedRecessionLiftSelectorMatrix, sharedRecessionLiftRhs, dotProduct, add_assoc,
-        add_left_comm, add_comm, hsum_real]
+      simp [sharedRecessionLiftAint, sharedRecessionLiftAreal, sharedRecessionLiftAuxMatrix,
+        sharedRecessionLiftSelectorMatrix, sharedRecessionLiftRhs, hsum_real]
 
 /-- Any witness for the direct shared-recession lifted system recovers
 membership in one explicit mixed-integer component of the finite union. -/
@@ -1736,7 +1707,7 @@ theorem mixed_binary_linear_representable_iff_union_shared_recession
     · intro i
       dsimp [P]
       by_cases hi : Set.Nonempty (mixed_integer_points (Q0 i))
-      · simpa [hi] using hi
+      · simp [hi]
       · simpa [hi] using hi0_nonempty
     · ext xy
       constructor
@@ -1762,13 +1733,13 @@ theorem mixed_binary_linear_representable_iff_union_shared_recession
         exact nonempty_of_mixed_integer_points_nonempty (by
           dsimp [P]
           by_cases hi : Set.Nonempty (mixed_integer_points (Q0 i))
-          · simpa [hi] using hi
+          · simp [hi]
           · simpa [hi] using hi0_nonempty)
       have hPj_nonempty : Set.Nonempty (P j) := by
         exact nonempty_of_mixed_integer_points_nonempty (by
           dsimp [P]
           by_cases hj : Set.Nonempty (mixed_integer_points (Q0 j))
-          · simpa [hj] using hj
+          · simp [hj]
           · simpa [hj] using hi0_nonempty)
       dsimp [P, Q0]
       by_cases hi : Set.Nonempty (mixed_integer_points
@@ -1796,12 +1767,7 @@ theorem mixed_binary_linear_representable_iff_union_shared_recession
               (b := bproj (e0.symm i0)) (b' := bproj (e0.symm j))
               (nonempty_of_mixed_integer_points_nonempty hi0_nonempty)
               (nonempty_of_mixed_integer_points_nonempty hj))
-        · simpa [hi, hj] using
-            (recessionCone_rationalMixedPolyhedron_eq_of_rhs_of_nonempty
-              (A := AprojInt) (G := AprojReal)
-              (b := bproj (e0.symm i0)) (b' := bproj (e0.symm i0))
-              (nonempty_of_mixed_integer_points_nonempty hi0_nonempty)
-              (nonempty_of_mixed_integer_points_nonempty hi0_nonempty))
+        · simp [hi, hj]
   · rintro ⟨k, P, hP_rational, hP_nonempty, hP_eq, hP_recession⟩
     have hS_nonempty_union :
         Set.Nonempty (⋃ i : Fin k, mixed_integer_points (P i)) := by

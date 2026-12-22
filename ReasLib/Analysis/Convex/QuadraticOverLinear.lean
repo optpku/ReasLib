@@ -103,7 +103,7 @@ public theorem quadratic_over_linear_ne_bot (s t : ℝ) : quadratic_over_linear 
   · rw [quadratic_over_linear_of_pos ht]
     exact EReal.coe_ne_bot _
   · by_cases hzero : s = 0 ∧ t = 0
-    · simp [quadratic_over_linear, ht, hzero]
+    · simp [quadratic_over_linear, hzero]
     · simp [quadratic_over_linear, ht, hzero]
 
 /-- The extended-real quadratic-over-linear function on two coordinates equals

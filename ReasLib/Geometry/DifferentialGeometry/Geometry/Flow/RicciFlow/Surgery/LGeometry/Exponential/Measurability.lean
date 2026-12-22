@@ -18,12 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private mem_regularizedStage_Ioo LWindow.mem_range_of_mem_Icc from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-
-open private stageRegularizedLagrangian_congr_of_eventuallyEq from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
-
 universe u
 
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -74,7 +68,7 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
     exists_contMDiffOn_window_family_historyLCurve hv hZ₀ hr0v
   have hIoo := mem_Ioo_of_mem_regularizedStage_Ioo' hr
   have hjW : lo ≤ j.val ∧ j.val ≤ hi :=
-    LWindow.mem_range_of_mem_Icc W (hKW hrK) ⟨hIoo.1.le, hIoo.2.le⟩
+    LWindow.Internal.mem_range_of_mem_Icc W (hKW hrK) ⟨hIoo.1.le, hIoo.2.le⟩
   have hopen : IsOpen (V ×ˢ K) := hV.prod hK
   have hG := continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one W.S W.solution T hV hK
     (hβ.of_le (by decide)) subset_rfl fun s hs => W.mem_carrier (Ioo_subset_Icc_self (hKW hs))
@@ -90,15 +84,15 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
   have hev : H.historyLCurve hle T v p ⟨Z, hVdom Z hZ⟩ j =ᶠ[𝓝 r]
       W.f ⟨j.val, hjW⟩ ∘ fun s => β (Z, s) := by
     filter_upwards [hO.mem_nhds ⟨hrK, hr⟩] with s hs
-    exact hrep Z hZ ⟨j.val, hjW⟩ s ⟨hs.1, mem_regularizedStage_Ioo W.nonneg (hKW hs.1)
+    exact hrep Z hZ ⟨j.val, hjW⟩ s ⟨hs.1, Internal.mem_regularizedStage_Ioo W.nonneg (hKW hs.1)
       (mem_Ioo_of_mem_regularizedStage_Ioo' hs.2)⟩
   have hmd : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (fun s => β (Z, s)) r :=
     ((((hβ (Z, r) ⟨hZ, hrK⟩).contMDiffAt (hopen.mem_nhds ⟨hZ, hrK⟩)).comp r
       (contMDiffAt_const.prodMk contMDiffAt_id)).mdifferentiableAt (by decide))
-  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, stageRegularizedLagrangian_congr_of_eventuallyEq
+  rw [pieceLagrangian_of_mem j (hVdom Z hZ) r, Internal.stageRegularizedLagrangian_congr_of_eventuallyEq
     j.val T hev, H.stageRegularizedLagrangian_comp_eq_of_localPullMetric j.val W.S
     (W.f ⟨j.val, hjW⟩) (W.localDiffeomorph _) T hmd
-    (W.metric ⟨j.val, hjW⟩ r (mem_regularizedStage_Ioo W.nonneg (hKW hrK) hIoo))]
+    (W.metric ⟨j.val, hjW⟩ r (Internal.mem_regularizedStage_Ioo W.nonneg (hKW hrK) hIoo))]
 
 private theorem neg_le_stageRegularizedLagrangian
     (hfloor : ∀ j, ∀ t ∈ H.stageDomain j, ∀ x : (H.stage j).Carrier,

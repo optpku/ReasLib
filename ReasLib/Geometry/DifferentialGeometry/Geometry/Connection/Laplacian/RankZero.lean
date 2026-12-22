@@ -141,37 +141,14 @@ private theorem cov0SAlong_apply
 
 variable [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
 
-omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
-  [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem orthonormal_li
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (frame : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (horth : ∀ i j, g.inner x (frame i) (frame j) = if i = j then 1 else 0) :
-    LinearIndependent ℝ frame := by
-  classical
-  rw [Fintype.linearIndependent_iff]
-  intro c hc j
-  have hpair : g.inner x (∑ i, c i • frame i) (frame j) = 0 := by
-    rw [hc]
-    simp
-  rw [map_sum, sum_apply, Finset.sum_eq_single j] at hpair
-  · rw [ContinuousLinearMap.map_smul, smul_apply,
-      horth j j, ite_eq_left rfl, smul_eq_mul, mul_one] at hpair
-    exact hpair
-  · intro i _ hij
-    rw [ContinuousLinearMap.map_smul, smul_apply,
-      horth i j, ite_eq_right (by simpa using hij), smul_zero]
-  · intro hj
-    exact absurd (Finset.mem_univ j) hj
-
-
 private noncomputable def orthoFrameBasis
     (g : SmoothRiemannianMetric I M) (x : M) :
     Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x) :=
   basisOfLinearIndependentOfCardEqFinrank
     (b := fun i : Fin (Module.finrank ℝ E) =>
       smoothOrthoFrame (I := I) g x i x)
-    (orthonormal_li (I := I) (M := M) g _
+    (SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g (x := x)
+      (fun i => smoothOrthoFrame (I := I) g x i x)
       (fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j))
     (by rw [Fintype.card_fin]; rfl)
 

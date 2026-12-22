@@ -175,7 +175,7 @@ lemma configCode_lt (w : M.Input) {n : ℕ} {c : M.Config} (hc : M.ValidAt w.len
     lt_of_le_of_lt (M.headIndex_bounds hc).2 (d.head_lt_P n)
   rw [d.capacity_eq]
   simpa only [configCode, mul_assoc, d, scaleData] using
-    (radix_pair_lt hq (radix_pair_lt hj (M.tapeCode_lt w n c)))
+    (Nat.radix_pair_lt hq (Nat.radix_pair_lt hj (M.tapeCode_lt w n c)))
 
 lemma configCode_read (w : M.Input) {n : ℕ} {c : M.Config} (hc : M.ValidAt w.length n c) :
     let d := M.scaleData w

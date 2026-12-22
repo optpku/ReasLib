@@ -258,10 +258,12 @@ def combine : ModuleCat.{w} R × ModuleCat.{w} S ⥤ ModuleCat.{w} (R × S) wher
   map f := combineMap R S f.1 f.2
   map_id := by
     intro X
-    ext x <;> rfl
+    ext x
+    rfl
   map_comp := by
     intro X Y Z f g
-    ext x <;> rfl
+    ext x
+    rfl
 
 /-- The functor embedding `R`-modules as `(R × S)`-modules through the first projection. -/
 @[stacks 00JH "product ring left embedding functor"]

@@ -112,7 +112,7 @@ private theorem jet_sub
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (a ^ 2 + b ^ 2) := by gcongr
 
-private theorem app_h2h1
+protected theorem Internal.operatorFieldApplication_h2_h1_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -377,7 +377,7 @@ theorem insert_h1
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 2 3 1
   obtain ⟨BC, hBC, hc⟩ := connSec_h1 (I := I) (M := M) hDim g₀ hδ₀
   obtain ⟨Ccdv, hCcdv, hcdvprod⟩ :=
-    app_h2h1 (I := I) (M := M) hDim g₀ 1 2 1
+    Internal.operatorFieldApplication_h2_h1_bound (I := I) (M := M) hDim g₀ 1 2 1
   let sf : ℕ → ℝ := fun w => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let BV : ℝ → ℝ := fun R => Cvv * Bt R * BK R
   let BI : ℝ → ℝ := fun R => Civ * Bt R * (sf 2 * BV R)

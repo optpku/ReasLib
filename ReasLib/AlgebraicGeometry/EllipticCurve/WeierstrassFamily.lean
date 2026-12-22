@@ -14,7 +14,13 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import Mathlib.RingTheory.Localization.Away.Basic
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Basic
 public import ReasLib.RingTheory.GradedAlgebra.Quotient
-public import ReasLib.AlgebraicGeometry.EllipticCurve.Moduli
+public import ReasLib.AlgebraicGeometry.Scheme.SpecInt
+public import Mathlib.AlgebraicGeometry.Limits
+public import ReasLib.CategoryTheory.Fibered.BasedCategory.Basic
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.OneCell
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
+public import Mathlib.CategoryTheory.Category.Cat
+public import ReasLib.AlgebraicGeometry.EllipticCurve.Family
 
 /-!
 # The Weierstrass scheme
@@ -103,12 +109,12 @@ def scheme : Scheme.{u} :=
 
 /-- The structure morphism W to Spec ℤ. -/
 @[expose]
-def toSpecInt : scheme ⟶ EllipticCurve.Moduli.specInt :=
+def toSpecInt : scheme ⟶ Scheme.specULiftZ :=
   Spec.map (CommRingCat.ofHom (algebraMap (ULift.{u} ℤ) ring))
 
 /-- The Weierstrass scheme as an object of the slice over Spec ℤ. -/
 @[expose]
-def overInt : Over EllipticCurve.Moduli.specInt :=
+def overInt : Over Scheme.specULiftZ :=
   Over.mk toSpecInt
 
 /-- The total space E_W of the universal Weierstrass family, realized as the projective spectrum

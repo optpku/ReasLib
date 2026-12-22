@@ -181,14 +181,14 @@ private theorem integralRelativeOpenExcisionIso_inv_natural (n : ℕ)
     (hfA : MapsTo f A₁ A₂) (hfB : MapsTo f B₁ B₂)
     (a : integralRelativeHomology n A₁) :
     let fB := singularPairRestriction f hfB
-    let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+    let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
       fun _ hx => hfA hx
     (integralRelativeOpenExcisionIso n A₂ B₂ hA₂ hB₂ hc₂).inv.hom
         (integralRelativeHomologyMap n f hfA a) =
       integralRelativeHomologyMap n fB hfI
         ((integralRelativeOpenExcisionIso n A₁ B₁ hA₁ hB₁ hc₁).inv.hom a) := by
   let fB := singularPairRestriction f hfB
-  let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+  let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
     fun _ hx => hfA hx
   let e₁ := (integralRelativeOpenExcisionIso n A₁ B₁ hA₁ hB₁ hc₁).toLinearEquiv
   let e₂ := (integralRelativeOpenExcisionIso n A₂ B₂ hA₂ hB₂ hc₂).toLinearEquiv
@@ -216,22 +216,22 @@ private theorem integralHomologyContractibleCoverEquiv_natural (n : ℕ)
     (hfA : MapsTo f A₁ A₂) (hfB : MapsTo f B₁ B₂)
     (a : integralSingularHomology (n + 2) X) :
     let fB := singularPairRestriction f hfB
-    let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+    let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
       fun _ hx => hfA hx
     integralHomologyContractibleCoverEquiv n A₂ B₂ hA₂ hB₂ hc₂
         (integralSingularHomologyMap (n + 2) f a) =
       integralSingularHomologyMap (n + 1) (singularPairRestriction fB hfI)
         (integralHomologyContractibleCoverEquiv n A₁ B₁ hA₁ hB₁ hc₁ a) := by
   let fB := singularPairRestriction f hfB
-  let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+  let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
     fun _ hx => hfA hx
   let e₁ := integralRelativeOpenExcisionIso (n + 2) A₁ B₁ hA₁ hB₁ hc₁
   let e₂ := integralRelativeOpenExcisionIso (n + 2) A₂ B₂ hA₂ hB₂ hc₂
-  change integralRelativeConnecting (n + 1) (subspaceIntersection A₂ B₂)
+  change integralRelativeConnecting (n + 1) (Set.subspaceIntersection A₂ B₂)
       (e₂.inv.hom (integralAbsoluteToRelative (n + 2) A₂
         (integralSingularHomologyMap (n + 2) f a))) =
     integralSingularHomologyMap (n + 1) (singularPairRestriction fB hfI)
-      (integralRelativeConnecting (n + 1) (subspaceIntersection A₁ B₁)
+      (integralRelativeConnecting (n + 1) (Set.subspaceIntersection A₁ B₁)
         (e₁.inv.hom (integralAbsoluteToRelative (n + 2) A₁ a)))
   have hnat : integralAbsoluteToRelative (n + 2) A₂
       (integralSingularHomologyMap (n + 2) f a) =
@@ -253,21 +253,21 @@ private theorem integralHomologyOneContractibleCoverEquiv_natural
     (hfA : MapsTo f A₁ A₂) (hfB : MapsTo f B₁ B₂)
     (a : integralSingularHomology 1 X) :
     let fB := singularPairRestriction f hfB
-    let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+    let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
       fun _ hx => hfA hx
     (integralHomologyOneContractibleCoverEquiv A₂ B₂ hA₂ hB₂ hc₂
         (integralSingularHomologyMap 1 f a)).val =
       integralSingularHomologyMap 0 (singularPairRestriction fB hfI)
         (integralHomologyOneContractibleCoverEquiv A₁ B₁ hA₁ hB₁ hc₁ a).val := by
   let fB := singularPairRestriction f hfB
-  let hfI : MapsTo fB (subspaceIntersection A₁ B₁) (subspaceIntersection A₂ B₂) :=
+  let hfI : MapsTo fB (Set.subspaceIntersection A₁ B₁) (Set.subspaceIntersection A₂ B₂) :=
     fun _ hx => hfA hx
   let e₁ := integralRelativeOpenExcisionIso 1 A₁ B₁ hA₁ hB₁ hc₁
   let e₂ := integralRelativeOpenExcisionIso 1 A₂ B₂ hA₂ hB₂ hc₂
-  change integralRelativeConnecting 0 (subspaceIntersection A₂ B₂)
+  change integralRelativeConnecting 0 (Set.subspaceIntersection A₂ B₂)
       (e₂.inv.hom (integralAbsoluteToRelative 1 A₂ (integralSingularHomologyMap 1 f a))) =
     integralSingularHomologyMap 0 (singularPairRestriction fB hfI)
-      (integralRelativeConnecting 0 (subspaceIntersection A₁ B₁)
+      (integralRelativeConnecting 0 (Set.subspaceIntersection A₁ B₁)
         (e₁.inv.hom (integralAbsoluteToRelative 1 A₁ a)))
   have hnat : integralAbsoluteToRelative 1 A₂ (integralSingularHomologyMap 1 f a) =
     integralRelativeHomologyMap 1 f hfA (integralAbsoluteToRelative 1 A₁ a) :=
@@ -337,7 +337,7 @@ private theorem spherePoleIntersectionHomotopyEquiv_reflection
 private theorem integralSpherePoleIntersectionHomologyEquiv_reflection (n : ℕ)
     (v : Metric.sphere (0 : E) 1) (hv : (v : E) ∈ K)
     (a : integralSingularHomology n
-      (subspaceIntersection ({v}ᶜ : Set (Metric.sphere (0 : E) 1)) {-v}ᶜ)) :
+      (Set.subspaceIntersection ({v}ᶜ : Set (Metric.sphere (0 : E) 1)) {-v}ᶜ)) :
     integralSingularHomologyHomotopyEquiv n (spherePoleIntersectionHomotopyEquiv v)
         (integralSingularHomologyMap n (toContinuousMap (reflectionSphereDoublePunctureHomeomorph K v hv)) a) =
       integralSingularHomologyMap n (toContinuousMap (reflectionOrthogonalSphereHomeomorph K (K.neg_mem hv)))
@@ -388,13 +388,6 @@ end
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-private theorem integralSphereHomologyOneReducedEquiv_apply_val
-    [PathConnectedSpace (Metric.sphere (0 : E) 1)]
-    (v : Metric.sphere (0 : E) 1) (a : integralSingularHomology 1 (Metric.sphere (0 : E) 1)) :
-    (integralSphereHomologyOneReducedEquiv v a).val =
-      integralSingularHomologyMap 0 (spherePoleIntersectionHomotopyEquiv v).toFun
-        (integralSphereHomologyOneKernelEquiv v a).val := rfl
 
 variable (K : Submodule ℝ E) [K.HasOrthogonalProjection]
 

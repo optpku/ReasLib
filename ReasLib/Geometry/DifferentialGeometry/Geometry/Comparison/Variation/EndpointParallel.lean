@@ -32,17 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
-lemma chartRepAt_differentiableAt_of_total_contMDiffAt
-    {gamma : ℝ → M} {V : ∀ t, TangentSpace I (gamma t)} {t : ℝ}
-    (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent 2
-      (fun s : ℝ ↦
-        (TotalSpace.mk' E (E := (TangentSpace I : M → Type _))
-          (gamma s) (V s) : TangentBundle I M)) t) :
-    DifferentiableAt ℝ (chartRepAt (I := I) gamma V t) t :=
-  _root_.DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two hV
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [I.Boundaryless] in
 lemma ContMDiffAt.smul_tangentBundleAlong
     {gamma : ℝ → M} {a : ℝ → ℝ}
     {V : ∀ t, TangentSpace I (gamma t)} {t : ℝ} {n : WithTop ℕ∞}
@@ -208,7 +197,7 @@ theorem exists_smooth_parallel_unit_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -457,7 +446,7 @@ theorem exists_smooth_parallel_field_with_terminal
   have hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
       DifferentiableAt ℝ (chartRepAt (I := I) Gamma V t) t := by
     intro t _ht
-    exact chartRepAt_differentiableAt_of_total_contMDiffAt (I := I)
+    exact CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two (I := I)
       ((htotal.contMDiffAt (x := t)).of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞))))
   have hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L,
@@ -537,7 +526,6 @@ theorem exists_smooth_parallel_field_with_terminal
     rfl
   exact ⟨Gamma, V, htotal, hGamma, hGammaGerm, hterminal, hVdiff, hVpar, hVnorm,
     W, hWtotal, hWradial, hWcov, carrier, hcarrierCompact, hWmem⟩
-
 
 end Variation
 end Riemannian

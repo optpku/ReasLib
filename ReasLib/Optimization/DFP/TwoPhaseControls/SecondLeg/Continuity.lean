@@ -15,6 +15,7 @@ module
 public import ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg.Continuity
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 
 /-!
 # Continuity of the second-leg observables
@@ -33,18 +34,6 @@ noncomputable section
 open scoped Matrix Topology
 
 namespace DFP.SecondLeg
-
-/-- Supporting fact: the first spectral factors at the canceled base point. -/
-private lemma firstSpectralFactors_base :
-    DFP.FirstLeg.spectralFactors 0 2 1 = (2, 1) := by
-  simpa only [DFP.FirstLeg.factors] using
-    congrArg Prod.fst DFP.FirstLeg.factorsBase
-
-/-- Supporting fact: the first gradient factors at the canceled base point. -/
-private lemma firstGradientFactors_base :
-    DFP.FirstLeg.gradientFactors 0 2 1 = (1, 1) := by
-  simpa only [DFP.FirstLeg.factors] using
-    congrArg (fun y ↦ y.2.1) DFP.FirstLeg.factorsBase
 
 /-- Supporting fact: continuity of the first spectral factor map at the base. -/
 private lemma firstSpectralFactors_continuousAt : ContinuousAt
@@ -69,21 +58,21 @@ theorem outputMetricEntry_continuousAt (i j : Fin 2) : ContinuousAt
   · fin_cases j
     · unfold outputMetric
       dsimp
-      fun_prop (disch := norm_num [firstSpectralFactors_base,
-        firstGradientFactors_base])
+      fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+        DFP.FirstLeg.gradientFactors_base])
     · unfold outputMetric
       dsimp
-      fun_prop (disch := norm_num [firstSpectralFactors_base,
-        firstGradientFactors_base])
+      fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+        DFP.FirstLeg.gradientFactors_base])
   · fin_cases j
     · unfold outputMetric
       dsimp
-      fun_prop (disch := norm_num [firstSpectralFactors_base,
-        firstGradientFactors_base])
+      fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+        DFP.FirstLeg.gradientFactors_base])
     · unfold outputMetric
       dsimp
-      fun_prop (disch := norm_num [firstSpectralFactors_base,
-        firstGradientFactors_base])
+      fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+        DFP.FirstLeg.gradientFactors_base])
 
 /-- Every coordinate of the canceled second-leg output gradient is continuous at
 the common zero-scale base point. -/
@@ -94,12 +83,12 @@ theorem outputGradientEntry_continuousAt (i : Fin 2) : ContinuousAt
   fin_cases i
   · unfold outputGradient
     dsimp
-    fun_prop (disch := norm_num [firstSpectralFactors_base,
-      firstGradientFactors_base])
+    fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+      DFP.FirstLeg.gradientFactors_base])
   · unfold outputGradient
     dsimp
-    fun_prop (disch := norm_num [firstSpectralFactors_base,
-      firstGradientFactors_base])
+    fun_prop (disch := norm_num [DFP.FirstLeg.spectralFactors_base,
+      DFP.FirstLeg.gradientFactors_base])
 
 /-- Supporting fact: the three metric entries used by the low frame. -/
 private def metricEntries (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
@@ -117,8 +106,8 @@ private lemma metricEntries_continuousAt :
 /-- Supporting fact: the assembled metric entries at the canceled base. -/
 private lemma metricEntries_base :
     metricEntries (0, 2, 1) = ((0, 0, 1) : ℝ × ℝ × ℝ) := by
-  norm_num [metricEntries, outputMetric, firstSpectralFactors_base,
-    firstGradientFactors_base]
+  norm_num [metricEntries, outputMetric, DFP.FirstLeg.spectralFactors_base,
+    DFP.FirstLeg.gradientFactors_base]
 
 /-- Every entry of the canonical second-leg eigenframe is continuous at the
 common zero-scale base point. -/

@@ -15,11 +15,9 @@ open Function
 namespace DifferentialGeometry.Algebra.Group
 
 
-abbrev TwoElementGroup := Multiplicative (ZMod 2)
-
 
 noncomputable def dihedralReflectionHom (i : ZMod 0) :
-    TwoElementGroup →* DihedralGroup 0 :=
+    (Multiplicative (ZMod 2)) →* DihedralGroup 0 :=
   AddMonoidHom.toMultiplicativeLeft <| ZMod.lift 2 ⟨
     zmultiplesHom (Additive (DihedralGroup 0)) (Additive.ofMul (DihedralGroup.sr i)), by
       change Additive.ofMul ((DihedralGroup.sr i) ^ (2 : ℕ)) = 0
@@ -38,7 +36,7 @@ theorem dihedralReflectionHom_generator (i : ZMod 0) :
   simp [zmultiplesHom_apply]
 
 noncomputable def twoElementCoprodToDihedral :
-    Monoid.Coprod TwoElementGroup TwoElementGroup →* DihedralGroup 0 :=
+    Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) →* DihedralGroup 0 :=
   Monoid.Coprod.lift (dihedralReflectionHom 0) (dihedralReflectionHom 1)
 
 
@@ -58,7 +56,7 @@ theorem twoElementCoprodToDihedral_right_generator :
   simp [twoElementCoprodToDihedral]
 
 
-def alternatingWord : ℤ → Monoid.Coprod TwoElementGroup TwoElementGroup := fun n =>
+def alternatingWord : ℤ → Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2)) := fun n =>
   (Monoid.Coprod.inl (Multiplicative.ofAdd (1 : ZMod 2)) *
     Monoid.Coprod.inr (Multiplicative.ofAdd (1 : ZMod 2))) ^ n
 
@@ -85,7 +83,7 @@ theorem alternatingWord_injective : Function.Injective alternatingWord := by
 
 
 instance twoElementCoprodInfinite :
-    Infinite (Monoid.Coprod TwoElementGroup TwoElementGroup) :=
+    Infinite (Monoid.Coprod (Multiplicative (ZMod 2)) (Multiplicative (ZMod 2))) :=
   Infinite.of_injective alternatingWord alternatingWord_injective
 
 end DifferentialGeometry.Algebra.Group

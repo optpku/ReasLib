@@ -413,16 +413,6 @@ theorem isSeparating_frontier_closedSquare (c : Plane) (hr : 0 < r) :
 
 namespace Plane
 
-/-- A closed square is bounded — the statement for an arbitrary centre.
-`Graph.isBounded_closedSquare` is the same fact for the centre `0` only. -/
-theorem isBounded_closedSquare (c : Plane) (r : ℝ) :
-    Bornology.IsBounded (closedSquare c r) := by
-  refine (Metric.isBounded_closedBall (x := c) (r := Real.sqrt 2 * r)).subset fun z hz => ?_
-  have hsup : supNorm (z - c) ≤ r := hz
-  rw [Metric.mem_closedBall, dist_eq_norm]
-  exact le_trans (norm_le_sqrt_two_mul_supNorm _)
-    (mul_le_mul_of_nonneg_left hsup (Real.sqrt_nonneg 2))
-
 /-- The outside of a square about `c` contains the outside of a large square about the
 origin, hence is unbounded. -/
 theorem beyondSquare_subset_compl_closedSquare (c : Plane) (r : ℝ) :
@@ -439,7 +429,7 @@ theorem beyondSquare_subset_compl_closedSquare (c : Plane) (r : ℝ) :
 
 theorem not_isBounded_compl_closedSquare (c : Plane) (r : ℝ) :
     ¬ Bornology.IsBounded (closedSquare c r)ᶜ := fun h =>
-  Graph.not_isBounded_beyondSquare (r + supNorm c)
+  Schoenflies.Plane.not_isBounded_beyondSquare (r + supNorm c)
     (h.subset (beyondSquare_subset_compl_closedSquare c r))
 
 /-- Membership in the outside of a square, as membership in a translate of `beyondSquare`. -/
@@ -480,14 +470,6 @@ theorem compl_frontier_closedSquare (c : Plane) (r : ℝ) :
     · exact ne_of_lt h
     · exact ne_of_gt h
 
-/-- `Plane.openSquare_subset_closedSquare` already exists on `main`, but in
-`Schoenflies/Graph/Redrawing.lean`, which is far above this module in the import order (its
-home should be `Schoenflies/Square.lean`).  Kept `private` here so that the two never collide;
-delete it once the public one is moved down. -/
-private theorem openSquare_subset_closedSquare' (c : Plane) (r : ℝ) :
-    openSquare c r ⊆ closedSquare c r :=
-  fun z hz => show supDist z c ≤ r from le_of_lt hz
-
 /-- The frontier of the *open* square lies in the frontier of the closed one. That inclusion
 is all `lem:recognizing-a-component` needs. -/
 theorem frontier_openSquare_subset (c : Plane) (r : ℝ) :
@@ -495,7 +477,7 @@ theorem frontier_openSquare_subset (c : Plane) (r : ℝ) :
   rw [(isOpen_openSquare c r).frontier_eq, frontier_closedSquare]
   rintro z ⟨hz1, hz2⟩
   have h1 : supDist z c ≤ r :=
-    (isClosed_closedSquare c r).closure_subset_iff.2 (openSquare_subset_closedSquare' c r) hz1
+    (isClosed_closedSquare c r).closure_subset_iff.2 (openSquare_subset_closedSquare c r) hz1
   exact le_antisymm h1 (not_lt.1 hz2)
 
 end Plane
@@ -537,7 +519,7 @@ theorem inside_frontier_closedSquare (c : Plane) (r : ℝ) :
     have hxc : x ∈ (frontier (closedSquare c r))ᶜ := by rw [hcompl]; exact Or.inl hx
     refine ⟨hxc, ?_⟩
     rw [hcomp₁ x hx]
-    exact (Plane.isBounded_closedSquare c r).subset (Plane.openSquare_subset_closedSquare' c r)
+    exact (Plane.isBounded_closedSquare c r).subset (Plane.openSquare_subset_closedSquare c r)
 
 /-- **The outside of a square boundary is the complement of the closed square.** -/
 theorem outside_frontier_closedSquare (c : Plane) (r : ℝ) :
@@ -560,7 +542,6 @@ theorem outside_frontier_closedSquare (c : Plane) (r : ℝ) :
     rcases hmem with h | h
     · exact absurd (show supDist x c ≤ r from le_of_lt (hin.subset h)) hx
     · exact h
-
 
 /-! ## Part 2: two nearby congruent squares meet twice
 

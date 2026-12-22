@@ -33,6 +33,17 @@ intersection equals it.
 
 public section
 
+/- From the stable-set facet proofs by Ziyu Wang and Zaiwen Wen. -/
+/-- The kernel of a nonzero functional on a finite real coordinate space has codimension one. -/
+lemma LinearMap.finrank_ker_eq_card_sub_one {V : Type*} [Fintype V] {L : (V → ℝ) →ₗ[ℝ] ℝ}
+    (hL : L ≠ 0) :
+    Module.finrank ℝ (LinearMap.ker L) = Fintype.card V - 1 := by
+  let φ : Module.Dual ℝ (V → ℝ) := L
+  have hφ : φ ≠ 0 := hL
+  have hker : Module.finrank ℝ (LinearMap.ker L) + 1 = Fintype.card V := by
+    simpa only [φ, Module.finrank_fintype_fun_eq_card] using φ.finrank_ker_add_one_of_ne_zero hφ
+  exact Nat.eq_sub_of_add_eq hker
+
 /-- If two real linear functionals `L` and `M` have the same kernel and `L w = 1`, then
 `M` is `L` scaled by `M w`. -/
 lemma LinearMap.eq_smul_of_ker_eq_of_apply_eq_one

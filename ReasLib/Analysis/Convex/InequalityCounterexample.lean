@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.Convex.NegativeSqrt
 public import ReasLib.Analysis.Convex.FunctionOn
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Tactic.FieldSimp
@@ -34,21 +35,16 @@ public section
 
 namespace ConvexInequality
 
-/-- The negative square root extended by positive infinity:
-`f₁(x) = -sqrt(x)` for `x ≥ 0` and `f₁(x) = +∞` for `x < 0`. -/
-@[expose] noncomputable def negSqrtOnNonneg (x : ℝ) : EReal :=
-  if 0 ≤ x then ((-Real.sqrt x : ℝ) : EReal) else (⊤ : EReal)
-
 /-- The identity on the reals, with values coerced to `EReal`. -/
 @[expose] def realIdentity (x : ℝ) : EReal :=
   (x : EReal)
 
-/-- The epigraph of `x ↦ negSqrtOnNonneg x` is convex. -/
+/-- The epigraph of `x ↦ negative_sqrt_extension x` is convex. -/
 private lemma convexFunction_negSqrtOnNonneg :
-    ConvexFunction (fun p : Fin 1 → ℝ => negSqrtOnNonneg (p 0)) := by
+    ConvexFunction (fun p : Fin 1 → ℝ => negative_sqrt_extension (p 0)) := by
   -- Reduce the `EReal` epigraph constraint to a real inequality on `-sqrt` over `Ici 0`.
   rw [ConvexFunction, ConvexFunctionOn, epigraph_univ_eq_realEpigraph]
-  change Convex ℝ {p : (Fin 1 → ℝ) × ℝ | negSqrtOnNonneg (p.1 0) ≤ (p.2 : EReal)}
+  change Convex ℝ {p : (Fin 1 → ℝ) × ℝ | negative_sqrt_extension (p.1 0) ≤ (p.2 : EReal)}
   have hconvSqrt : ConvexOn ℝ (Set.Ici (0 : ℝ)) (fun x : ℝ => -Real.sqrt x) := by
     exact Real.strictConcaveOn_sqrt.concaveOn.neg
   intro x hx y hy a b ha hb hab
@@ -56,21 +52,21 @@ private lemma convexFunction_negSqrtOnNonneg :
     by_contra hx0neg
     have hxlt : x.1 0 < 0 := lt_of_not_ge hx0neg
     have : False := by
-      simpa [negSqrtOnNonneg, hxlt.not_ge] using hx
+      simp [negative_sqrt_extension, hxlt.not_ge] at hx
     exact this
   have hy0 : 0 ≤ y.1 0 := by
     by_contra hy0neg
     have hylt : y.1 0 < 0 := lt_of_not_ge hy0neg
     have : False := by
-      simpa [negSqrtOnNonneg, hylt.not_ge] using hy
+      simp [negative_sqrt_extension, hylt.not_ge] at hy
     exact this
   have hxt : -Real.sqrt (x.1 0) ≤ x.2 := by
     have hxE : (((-Real.sqrt (x.1 0) : ℝ) : EReal) ≤ (x.2 : EReal)) := by
-      simpa [negSqrtOnNonneg, hx0] using hx
+      simpa [negative_sqrt_extension, hx0] using hx
     exact (EReal.coe_le_coe_iff).1 hxE
   have hyt : -Real.sqrt (y.1 0) ≤ y.2 := by
     have hyE : (((-Real.sqrt (y.1 0) : ℝ) : EReal) ≤ (y.2 : EReal)) := by
-      simpa [negSqrtOnNonneg, hy0] using hy
+      simpa [negative_sqrt_extension, hy0] using hy
     exact (EReal.coe_le_coe_iff).1 hyE
   have hcoord0 : ((a • x + b • y).1 0) = a * x.1 0 + b * y.1 0 := by
     simp [smul_eq_mul]
@@ -92,7 +88,7 @@ private lemma convexFunction_negSqrtOnNonneg :
   have hzE :
       (((-Real.sqrt (a * x.1 0 + b * y.1 0) : ℝ) : EReal) ≤ ((a * x.2 + b * y.2 : ℝ) : EReal)) :=
     (EReal.coe_le_coe_iff).2 (le_trans hsqrt0 hweighted)
-  simpa [negSqrtOnNonneg, hcoord0, hz0', smul_eq_mul] using hzE
+  simpa [negative_sqrt_extension, hcoord0, hz0', smul_eq_mul] using hzE
 
 /-- The epigraph of `x ↦ realIdentity x = x` is convex. -/
 private lemma convexFunction_realIdentity :
@@ -115,7 +111,7 @@ private lemma firstMultiplier_eq_zero
     (lam1 lam2 : ℝ)
     (hlam1 : 0 ≤ lam1) (hlam2 : 0 ≤ lam2)
     (hglobal : ∀ x : ℝ,
-      (0 : EReal) ≤ ((lam1 : EReal) * negSqrtOnNonneg x + (lam2 : EReal) * realIdentity x)) :
+      (0 : EReal) ≤ ((lam1 : EReal) * negative_sqrt_extension x + (lam2 : EReal) * realIdentity x)) :
     lam1 = 0 := by
   -- Evaluate the global inequality at a test point tuned to `lam1` and `lam2`.
   by_contra hlam1ne
@@ -140,7 +136,7 @@ private lemma firstMultiplier_eq_zero
     have hAtx0EReal :
         ((0 : ℝ) : EReal) ≤
           ((lam1 * (-Real.sqrt x0) + lam2 * x0 : ℝ) : EReal) := by
-      simpa [negSqrtOnNonneg, realIdentity, hx0, EReal.coe_mul, EReal.coe_add,
+      simpa [negative_sqrt_extension, realIdentity, hx0, EReal.coe_mul, EReal.coe_add,
         mul_comm, mul_left_comm, mul_assoc, add_comm, add_left_comm, add_assoc] using hAtx0
     exact (EReal.coe_le_coe_iff).1 hAtx0EReal
   -- Compute the test-point expression explicitly; it is strictly negative if `lam1 > 0`.
@@ -166,26 +162,26 @@ private lemma secondMultiplier_eq_zero
     (lam2 : ℝ)
     (hlam2 : 0 ≤ lam2)
     (hglobal : ∀ x : ℝ,
-      (0 : EReal) ≤ ((0 : EReal) * negSqrtOnNonneg x + (lam2 : EReal) * realIdentity x)) :
+      (0 : EReal) ≤ ((0 : EReal) * negative_sqrt_extension x + (lam2 : EReal) * realIdentity x)) :
     lam2 = 0 := by
   -- Evaluate at a negative point to force `0 ≤ -lam2`.
   have hAtNegOne := hglobal (-1)
   have hReal : 0 ≤ -lam2 := by
     have hE : ((0 : ℝ) : EReal) ≤ ((-lam2 : ℝ) : EReal) := by
-      simpa [negSqrtOnNonneg, realIdentity, EReal.coe_mul, EReal.coe_add] using hAtNegOne
+      simpa [negative_sqrt_extension, realIdentity, EReal.coe_mul, EReal.coe_add] using hAtNegOne
     exact (EReal.coe_le_coe_iff).1 hE
   linarith
 
 /-- Zero multipliers satisfy the global inequality trivially. -/
 private lemma zeroMultipliers_nonneg :
-    ∀ x : ℝ, (0 : EReal) ≤ ((0 : EReal) * negSqrtOnNonneg x + (0 : EReal) * realIdentity x) := by
+    ∀ x : ℝ, (0 : EReal) ≤ ((0 : EReal) * negative_sqrt_extension x + (0 : EReal) * realIdentity x) := by
   -- Every term vanishes when both multipliers are zero.
   intro x
   simp [realIdentity]
 
 /-- There is no point where both inequalities are strict. -/
 private lemma not_exists_common_strictPoint :
-    ¬ ∃ x : ℝ, negSqrtOnNonneg x < (0 : EReal) ∧ realIdentity x < (0 : EReal) := by
+    ¬ ∃ x : ℝ, negative_sqrt_extension x < (0 : EReal) ∧ realIdentity x < (0 : EReal) := by
   rintro ⟨x, hx1, hx2⟩
   -- Convert `f₂(x) < 0` into the real inequality `x < 0`.
   have hxlt : x < 0 := by
@@ -193,12 +189,8 @@ private lemma not_exists_common_strictPoint :
       simpa [realIdentity] using hx2
     exact (EReal.coe_lt_coe_iff).1 hx2'
   -- On negative inputs, `f₁` is by definition `⊤`, contradicting `f₁(x) < 0`.
-  have hxTop : negSqrtOnNonneg x = (⊤ : EReal) := by
-    have hx_not_ge : ¬ 0 ≤ x := not_le.mpr hxlt
-    simp [negSqrtOnNonneg, hx_not_ge]
-  have hTopLt : (⊤ : EReal) < (0 : EReal) := by
-    simpa [hxTop] using hx1
-  exact (not_top_lt hTopLt)
+  rw [negative_sqrt_extension_of_neg hxlt] at hx1
+  exact not_top_lt hx1
 
 /-- Under nonnegative multipliers, the global inequality
 holds for all `x` iff both multipliers vanish. -/
@@ -207,7 +199,7 @@ private lemma globalNonneg_iff_zeroMultipliers
     (hlam1 : 0 ≤ lam1) (hlam2 : 0 ≤ lam2) :
     ((∀ x : ℝ,
         (0 : EReal) ≤
-          ((lam1 : EReal) * negSqrtOnNonneg x + (lam2 : EReal) * realIdentity x)) ↔
+          ((lam1 : EReal) * negative_sqrt_extension x + (lam2 : EReal) * realIdentity x)) ↔
       (lam1 = 0 ∧ lam2 = 0)) := by
   constructor
   · intro hglobal
@@ -217,7 +209,7 @@ private lemma globalNonneg_iff_zeroMultipliers
       firstMultiplier_eq_zero lam1 lam2 hlam1 hlam2 hglobal
     -- Then specialize to the `lam1 = 0` case and force `lam2 = 0`.
     have hglobal0 : ∀ x : ℝ,
-        (0 : EReal) ≤ ((0 : EReal) * negSqrtOnNonneg x + (lam2 : EReal) * realIdentity x) := by
+        (0 : EReal) ≤ ((0 : EReal) * negative_sqrt_extension x + (lam2 : EReal) * realIdentity x) := by
       intro x
       simpa [hlam1zero] using hglobal x
     have hlam2zero :
@@ -227,25 +219,15 @@ private lemma globalNonneg_iff_zeroMultipliers
   · rintro ⟨hlam1zero, hlam2zero⟩
     -- Conversely, zero multipliers reduce to the trivial nonnegativity identity.
     intro x
-    simpa [hlam1zero, hlam2zero] using
-      zeroMultipliers_nonneg x
+    simp [hlam1zero, hlam2zero]
 
 /-- The condition `ri C ⊆ dom f₁` fails when `C = ℝ`. -/
 private lemma univ_not_subset_negSqrtDomain :
-    ¬ ((Set.univ : Set ℝ) ⊆ {x : ℝ | negSqrtOnNonneg x < (⊤ : EReal)}) := by
+    ¬ ((Set.univ : Set ℝ) ⊆ {x : ℝ | negative_sqrt_extension x < (⊤ : EReal)}) := by
   intro hsubset
-  -- Use the negative witness `x = -1`, which lies in `ri C = univ`.
-  have hNegOneMemUniv : (-1 : ℝ) ∈ (Set.univ : Set ℝ) := by
-    simp
-  have hAtNegOne : negSqrtOnNonneg (-1 : ℝ) < (⊤ : EReal) := by
-    exact hsubset hNegOneMemUniv
-  -- But for negative inputs, `f₁` is exactly `⊤`.
-  have hNegOneTop : negSqrtOnNonneg (-1 : ℝ) = (⊤ : EReal) := by
-    have hnot : ¬ 0 ≤ (-1 : ℝ) := by norm_num
-    simp [negSqrtOnNonneg, hnot]
-  have hlt : (⊤ : EReal) < (⊤ : EReal) := by
-    simpa [hNegOneTop] using hAtNegOne
-  exact (lt_irrefl (⊤ : EReal)) hlt
+  have h : negative_sqrt_extension (-1) < ⊤ := hsubset (Set.mem_univ (-1 : ℝ))
+  rw [negative_sqrt_extension_of_neg (by norm_num : (-1 : ℝ) < 0)] at h
+  exact lt_irrefl _ h
 
 -- Proof sketch: (1) `f₂(x) < 0` forces `x < 0`, while `f₁(x) < 0` forces `x ≥ 0`,
 -- so no `x` can satisfy both inequalities; (2) the global inequality for all `x`
@@ -259,17 +241,17 @@ nonnegative multipliers `lam1, lam2` satisfying
 `lam1 * f₁(x) + lam2 * f₂(x) ≥ 0` for all `x ∈ C` are `lam1 = lam2 = 0`;
 moreover, `ri C ⊆ dom f₁` fails. -/
 theorem negSqrt_multiplier_counterexample :
-    ConvexFunction (fun p : Fin 1 → ℝ => negSqrtOnNonneg (p 0)) ∧
+    ConvexFunction (fun p : Fin 1 → ℝ => negative_sqrt_extension (p 0)) ∧
       ConvexFunction (fun p : Fin 1 → ℝ => realIdentity (p 0)) ∧
-      (¬ ∃ x : ℝ, negSqrtOnNonneg x < (0 : EReal) ∧ realIdentity x < (0 : EReal)) ∧
+      (¬ ∃ x : ℝ, negative_sqrt_extension x < (0 : EReal) ∧ realIdentity x < (0 : EReal)) ∧
       (∀ lam1 lam2 : ℝ,
         0 ≤ lam1 →
           0 ≤ lam2 →
             ((∀ x : ℝ,
                 (0 : EReal) ≤
-                  ((lam1 : EReal) * negSqrtOnNonneg x + (lam2 : EReal) * realIdentity x)) ↔
+                  ((lam1 : EReal) * negative_sqrt_extension x + (lam2 : EReal) * realIdentity x)) ↔
               (lam1 = 0 ∧ lam2 = 0))) ∧
-      ¬ ((Set.univ : Set ℝ) ⊆ {x : ℝ | negSqrtOnNonneg x < (⊤ : EReal)}) := by
+      ¬ ((Set.univ : Set ℝ) ⊆ {x : ℝ | negative_sqrt_extension x < (⊤ : EReal)}) := by
   constructor
   · -- First conjunct: convexity of `f₁`.
     exact convexFunction_negSqrtOnNonneg

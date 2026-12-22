@@ -38,7 +38,7 @@ lemma exists_level_conj_mem (h : 𝔑 ≠ 0) (s : Finset ((𝓞 E)⁰ × GUPlus 
     (isOpen_congruenceGL_span (coe_ne_zero x.1))).mem_nhds (by simp))))
   ⟨⟨M, by simpa⟩, by
     simp_all [levelGU]; rintro _ _ _ ⟨a, b⟩ s k c d
-    simp [mul_mem, inv_mem, *, (H k d).2 _ _ _ _ s]⟩
+    simp [mul_mem, *, (H k d).2 _ _ _ _ s]⟩
 
 /-- For a non-zero element 𝔪 of O_E, the set of non-zero elements of (𝔸_f / Ô)ⁿ ≅ (E / O_E)ⁿ
 killed by 𝔪. -/

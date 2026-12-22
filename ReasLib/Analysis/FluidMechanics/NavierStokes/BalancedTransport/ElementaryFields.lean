@@ -15,7 +15,7 @@ variable {d : ℕ} {f g : (Fin d → ℝ) → Field ℝ}
 
 lemma literal (q : ℚ) : ElementaryScalar (fun _ : Fin d → ℝ => fun _ _ => (q : ℝ)) := Elementary.literal q
 
-lemma rational {q : ℝ} (hq : RationalConstant q) : ElementaryScalar (fun _ : Fin d → ℝ => fun _ _ => q) := hq.elementary
+lemma rational {q : ℝ} (hq : RationalParameter q) : ElementaryScalar (fun _ : Fin d → ℝ => fun _ _ => q) := hq.elementary
 
 lemma add (hf : ElementaryScalar f) (hg : ElementaryScalar g) : ElementaryScalar (fun p t x => f p t x + g p t x) := Elementary.add hf hg
 
@@ -27,7 +27,7 @@ lemma neg (hf : ElementaryScalar f) : ElementaryScalar (fun p t x => -f p t x) :
 
 lemma div_rat (q : ℚ) (hf : ElementaryScalar f) : ElementaryScalar (fun p t x => f p t x / (q : ℝ)) := Elementary.div_rat q hf
 
-lemma div_const {q : ℝ} (hq : RationalConstant q) (hf : ElementaryScalar f) : ElementaryScalar (fun p t x => f p t x / q) := by
+lemma div_const {q : ℝ} (hq : RationalParameter q) (hf : ElementaryScalar f) : ElementaryScalar (fun p t x => f p t x / q) := by
   obtain ⟨q,rfl⟩ := hq; exact hf.div_rat q
 
 lemma inv (hf : ElementaryScalar f) (n : ℕ) (hn : ∀ p t x, ((n+1:ℕ):ℝ)⁻¹ ≤ f p t x) :
@@ -121,7 +121,7 @@ namespace BalancedTransport.Effectivity
 open BalancedTransport.Geometry
 
 lemma elementary_boxCutoff {d : ℕ} {a b : (Fin d → ℝ) → Velocity}
-    (ha : ElementaryField a) (hb : ElementaryField b) {η : ℝ} (hη : RationalConstant η) :
+    (ha : ElementaryField a) (hb : ElementaryField b) {η : ℝ} (hη : RationalParameter η) :
     ElementaryScalar (fun p t x => boxCutoff (a p t x) (b p t x) η x) := by
   apply ElementaryScalar.prod Finset.univ
   intro i _
@@ -144,11 +144,11 @@ lemma elementary_affinePotential {d : ℕ} {c v l : (Fin d → ℝ) → Velocity
   · simpa [affinePotential] using hh 2 0
   · simpa [affinePotential] using hh 0 1
 
-lemma elementary_movingBoxVelocity {d : ℕ} (a b : Space) (ar : ∀i, RationalConstant (a i))
-    (br : ∀i, RationalConstant (b i)) {c w : (Fin d → ℝ) → ℝ → Space}
+lemma elementary_movingBoxVelocity {d : ℕ} (a b : Space) (ar : ∀i, RationalParameter (a i))
+    (br : ∀i, RationalParameter (b i)) {c w : (Fin d → ℝ) → ℝ → Space}
     (hc : ElementaryField (fun p t _ => c p t)) (hw : ElementaryField (fun p t _ => w p t))
     (hn : ∀ i, ∃ n : ℕ, ∀ p t, ((n+1:ℕ):ℝ)⁻¹ ≤ w p t i)
-    {η : ℝ} (ηr : RationalConstant η) : ElementaryField (fun p => movingBoxVelocity a b (c p) (w p) η) := by
+    {η : ℝ} (ηr : RationalParameter η) : ElementaryField (fun p => movingBoxVelocity a b (c p) (w p) η) := by
   have ha : ElementaryField (fun p t _ => lowerEndpoint a (c p) (w p) t) :=
     fun i => (hc i).add ((hw i).mul (ElementaryScalar.rational (ar i)))
   have hb : ElementaryField (fun p t _ => lowerEndpoint b (c p) (w p) t) :=
@@ -162,17 +162,17 @@ lemma elementary_movingBoxVelocity {d : ℕ} (a b : Space) (ar : ∀i, RationalC
   have hχ := elementary_boxCutoff ha hb ηr
   exact ElementaryField.curl (fun i => hχ.mul (hP i))
 
-lemma elementary_loadingVelocity {η : ℝ} (hr : RationalConstant η) :
+lemma elementary_loadingVelocity {η : ℝ} (hr : RationalParameter η) :
     ElementaryField (fun p : Fin 3 → ℝ => loadingVelocity p η) := by
-  have labelRat : ∀ i, RationalConstant (fixedLabel i) := by
+  have labelRat : ∀ i, RationalParameter (fixedLabel i) := by
     intro i
     fin_cases i
-    · exact RationalConstant.nat 4
-    · exact RationalConstant.zero
-    · exact RationalConstant.zero
+    · exact RationalParameter.ofNat 4
+    · exact RationalParameter.zero
+    · exact RationalParameter.zero
   apply elementary_movingBoxVelocity fixedLabel fixedLabel labelRat labelRat
   · intro i
-    simpa only [loadingCenter, loadingSwitch, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
+    simpa only [loadingCenter, OAI.transitionClock, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
       Rat.cast_div, Rat.cast_one, Rat.cast_ofNat] using
       ((((ElementaryScalar.literal 2).mul ElementaryScalar.time).sub
         (ElementaryScalar.literal (1/2))).transition.mul

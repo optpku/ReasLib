@@ -81,14 +81,9 @@ class EnoughFlatObjects (C : Type u) [Category.{v} C] [MonoidalCategory C] : Pro
   /-- A flat presentation exists for every object. -/
   presentation : ∀ X : C, Nonempty (FlatPresentation X)
 
-/-- Tensoring on the right by a flat object is exact. -/
-theorem IsFlat.exactTensor (X : C) [IsFlat X] :
-    exactFunctor C C (tensorRight X) :=
-  IsFlat.exact_tensor
-
 /-- Tensoring on the right by a flat object, bundled as an exact functor. -/
 noncomputable abbrev IsFlat.exactTensorRight (X : C) [IsFlat X] : C ⥤ₑ C :=
-  ⟨tensorRight X, exactTensor X⟩
+  ⟨tensorRight X, exact_tensor (X := X)⟩
 
 /-- In a braided monoidal category, tensoring on the left by a flat object is exact. -/
 theorem IsFlat.exact_tensorLeft [BraidedCategory C] (X : C) [IsFlat X] :
@@ -102,18 +97,18 @@ noncomputable abbrev IsFlat.exactTensorLeft [BraidedCategory C] (X : C) [IsFlat 
   ⟨tensorLeft X, exact_tensorLeft X⟩
 
 /-- Right tensoring by a flat object preserves finite limits.  This is the typeclass-facing
-projection of `IsFlat.exactTensor`. -/
+projection of `IsFlat.exact_tensor`. -/
 @[stacks 03ER "right tensor preserves finite limits", instance]
 theorem IsFlat.tensorRightPreservesFiniteLimits (X : C) [IsFlat X] :
     PreservesFiniteLimits (tensorRight X) :=
-  (IsFlat.exactTensor X).1
+  (IsFlat.exact_tensor (X := X)).1
 
 /-- Right tensoring by a flat object preserves finite colimits.  This is the typeclass-facing
-projection of `IsFlat.exactTensor`. -/
+projection of `IsFlat.exact_tensor`. -/
 @[stacks 03ER "right tensor preserves finite colimits", instance]
 theorem IsFlat.tensorRightPreservesFiniteColimits (X : C) [IsFlat X] :
     PreservesFiniteColimits (tensorRight X) :=
-  (IsFlat.exactTensor X).2
+  (IsFlat.exact_tensor (X := X)).2
 
 /-- In a braided monoidal category, left tensoring by a flat object preserves finite limits. -/
 @[stacks 03ER "left tensor preserves finite limits", instance]
@@ -149,9 +144,6 @@ instance tensor_isFlat (X Y : C) [IsFlat X] [IsFlat Y] : IsFlat (X ⊗ Y) := by
     (tensorRightTensor X Y).symm
     ⟨comp_preservesFiniteLimits _ _, comp_preservesFiniteColimits _ _⟩
 
-/-- The tensor product of two flat objects is flat. -/
-@[stacks 0G6Q]
-theorem isFlat_tensor (X Y : C) [IsFlat X] [IsFlat Y] : IsFlat (X ⊗ Y) :=
-  inferInstance
+attribute [stacks 0G6Q] CategoryTheory.MonoidalCategory.tensor_isFlat
 
 end CategoryTheory.MonoidalCategory

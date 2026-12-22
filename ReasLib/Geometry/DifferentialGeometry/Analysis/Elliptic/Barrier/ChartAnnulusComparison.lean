@@ -35,7 +35,7 @@ private theorem euclidean_dist_norm (z w : E) :
     Euclidean.dist z w = ‖toEuclidean (z - w)‖ := by
   rw [Euclidean.dist, dist_eq_norm, map_sub]
 
-private theorem norm_dist_le_euclidean (z w : E) :
+protected theorem Internal.barrier_norm_dist_le_euclidean (z w : E) :
     dist z w ≤ ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ *
       Euclidean.dist z w := by
   rw [dist_eq_norm, euclidean_dist_norm]
@@ -49,7 +49,7 @@ private theorem coordinate_ball_in_core (a : M) (b : SmoothBumpFunction I a)
       dist z (extChartAt I a a) < b.rIn)
     {y : E} (hy : y ∈ Euclidean.closedBall z R) :
     dist y (extChartAt I a a) < b.rIn := by
-  have hnorm := norm_dist_le_euclidean y z
+  have hnorm := Internal.barrier_norm_dist_le_euclidean y z
   have hbound := mul_le_mul_of_nonneg_left hy
     (norm_nonneg (toEuclidean (E := E)).symm.toContinuousLinearMap)
   exact (dist_triangle y z (extChartAt I a a)).trans_lt

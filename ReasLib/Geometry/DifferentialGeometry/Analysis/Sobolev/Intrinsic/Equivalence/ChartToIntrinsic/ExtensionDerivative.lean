@@ -13,7 +13,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Ba
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -129,13 +128,13 @@ omit [IsManifold I ∞ M] in
 private lemma chartSmoothExt_toEuclidean_eq_scalarOnE
     (α : M) (f : M → ℝ) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+    DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) =
       DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
         (I := I) α f y := by
   classical
-  unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+  unfold DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
   have hsymm : (toEuclidean (E := E)).symm
       ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) = y :=
     (toEuclidean (E := E)).symm_apply_apply y
@@ -147,7 +146,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     [I.Boundaryless]
     (α : M) {f : M → ℝ}
     (h_smooth_ext : ContDiff ℝ ∞
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f)) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
     (∑ k : Fin (Module.finrank ℝ E),
@@ -157,7 +156,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
               (I := I) α f) y)^2) ≤
       toEuclideanBasisSqSum (E := E) *
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖^2 := by
   classical
@@ -167,7 +166,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     h_target_open.mem_nhds hy
   have h_eqf : (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
       (I := I) α f) =ᶠ[𝓝 y]
-      ((DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      ((DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) ∘
         (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) := by
     filter_upwards [h_target_nhds] with z hz
@@ -176,12 +175,12 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
       (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
         (I := I) α f) y =
       fderiv ℝ
-        ((DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        ((DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f) ∘
           (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) y :=
     h_eqf.fderiv_eq
   have h_ChartSmoothExt_diffAt : DifferentiableAt ℝ
-      (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f)
       ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y) :=
     h_smooth_ext.differentiable (by simp) _
@@ -189,11 +188,11 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
       (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z) y :=
     (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E).differentiable.differentiableAt
   have h_fderiv_comp : fderiv ℝ
-      ((DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      ((DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f) ∘
         (fun z : E => (toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) z)) y =
       (fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)).comp
         (fderiv ℝ
@@ -211,7 +210,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
           (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
             (I := I) α f) y)^2 ≤
         ‖fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖^2 *
         ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖^2 := by
@@ -222,7 +221,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
             (DifferentialGeometry.Integral.DivergenceTheorem.scalarOnE
               (I := I) α f) y =
           (fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
@@ -233,29 +232,29 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     rw [h_partial_eq]
     have h_op_bound :
         ‖(fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
               ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))‖ ≤
           ‖fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖ *
           ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)‖ :=
       (fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)).le_opNorm _
     have h_lhs_norm : ‖(fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k))‖ =
         |((fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
@@ -264,13 +263,13 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
     rw [h_lhs_norm] at h_op_bound
     have h_sq_abs :
         ((fderiv ℝ
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α f)
           ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
               ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)))^2 =
         |((fderiv ℝ
-            (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+            (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
               (I := I) (M := M) α f)
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
             ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
@@ -278,7 +277,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
       (sq_abs _).symm
     rw [h_sq_abs]
     have h_op_nn : 0 ≤ ‖fderiv ℝ
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α f)
         ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y)‖ *
         ‖(toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
@@ -286,7 +285,7 @@ lemma sq_partials_scalarOnE_le_chartSmoothExt_fderiv
       mul_nonneg (norm_nonneg _) (norm_nonneg _)
     have h_abs_nn :
         0 ≤ |((fderiv ℝ
-              (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+              (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
                 (I := I) (M := M) α f)
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E) y))
               ((toEuclidean (E := E) : E ≃L[ℝ] EuclN_E)
@@ -305,7 +304,7 @@ lemma chartSmoothExt_eq_zero_off_image_tsupport_local
     (α : M) {f : M → ℝ} {y : EuclN_E}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+    DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
         (I := I) (M := M) α f y = 0 := by
   classical
   by_cases hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target
@@ -330,267 +329,13 @@ lemma chartSmoothExt_eq_zero_off_image_tsupport_local
             else (0 : ℝ)) = 0
     rw [ite_eq_right hy_target]
 
-omit [FiniteDimensional ℝ E] in
-private lemma euclN_norm_le_sum_components_norms_local (w : EuclN_E) :
-    ‖w‖ ≤ ∑ i : Fin (Module.finrank ℝ E), ‖w i‖ := by
-  classical
-  have h_w_sum : w = ∑ i : Fin (Module.finrank ℝ E),
-      EuclideanSpace.single i (w i) := by
-    ext j
-    simp [Finset.sum_apply]
-  conv_lhs => rw [h_w_sum]
-  refine (norm_sum_le _ _).trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  simp
-
-omit [FiniteDimensional ℝ E] in
-private lemma norm_fderiv_le_sum_partials_local_local (ψ : EuclN_E → ℝ)
-    (y : EuclN_E) :
-    ‖fderiv ℝ ψ y‖ ≤
-      ∑ i : Fin (Module.finrank ℝ E),
-        ‖(fderiv ℝ ψ y) (EuclideanSpace.single i (1 : ℝ))‖ := by
-  classical
-  set v : EuclN_E :=
-    (InnerProductSpace.toDual ℝ EuclN_E).symm (fderiv ℝ ψ y) with hv_def
-  have hv_map : (InnerProductSpace.toDual ℝ EuclN_E) v = fderiv ℝ ψ y := by
-    simp [v]
-  have h_fderiv_norm_eq_v : ‖fderiv ℝ ψ y‖ = ‖v‖ := by simp [v]
-  have h_v_eq_components : v =
-      WithLp.toLp 2 (fun i : Fin (Module.finrank ℝ E) =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single i 1)) := by
-    ext i
-    calc
-      v i = inner ℝ v (EuclideanSpace.single i (1 : ℝ)) := by
-        simpa using
-          (EuclideanSpace.inner_single_right (i := i) (a := (1 : ℝ)) v).symm
-      _ = ((InnerProductSpace.toDual ℝ EuclN_E) v) (EuclideanSpace.single i (1 : ℝ)) := by
-        rw [InnerProductSpace.toDual_apply_apply]
-      _ = (fderiv ℝ ψ y) (EuclideanSpace.single i (1 : ℝ)) := by rw [hv_map]
-      _ = (WithLp.toLp 2 (fun j : Fin (Module.finrank ℝ E) =>
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))) i := by simp
-  rw [h_fderiv_norm_eq_v, h_v_eq_components]
-  refine (euclN_norm_le_sum_components_norms_local _).trans ?_
-  apply le_of_eq
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  simp
-
-omit [FiniteDimensional ℝ E] in
-private lemma eLpNorm_norm_fderiv_le_sum_eLpNorm_partials_local
-    {q : ℝ≥0∞} (hq_one : 1 ≤ q) {μ : Measure EuclN_E}
-    {ψ : EuclN_E → ℝ} (h_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ) :
-    eLpNorm (fun z : EuclN_E => ‖fderiv ℝ ψ z‖) q μ ≤
-      ∑ i : Fin (Module.finrank ℝ E),
-        eLpNorm
-          (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) q μ := by
-  classical
-  have h_aesm_comp : ∀ i : Fin (Module.finrank ℝ E),
-      AEStronglyMeasurable
-        (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) μ := by
-    intro i
-    have h_cont : Continuous
-        (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) :=
-      (h_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-    exact h_cont.aestronglyMeasurable
-  have h_pt : ∀ z : EuclN_E,
-      ‖fderiv ℝ ψ z‖ ≤ ∑ i : Fin (Module.finrank ℝ E),
-        ‖(fderiv ℝ ψ z) (EuclideanSpace.single i 1)‖ :=
-    fun z => norm_fderiv_le_sum_partials_local_local ψ z
-  have h_step1 : eLpNorm (fun z : EuclN_E => ‖fderiv ℝ ψ z‖) q μ ≤
-      eLpNorm (fun z : EuclN_E =>
-        ∑ i : Fin (Module.finrank ℝ E),
-          ‖(fderiv ℝ ψ z) (EuclideanSpace.single i 1)‖) q μ := by
-    have h_aesm_norm : AEStronglyMeasurable
-        (fun z : EuclN_E => ‖fderiv ℝ ψ z‖) μ :=
-      ((h_smooth.continuous_fderiv (by simp)).norm).aestronglyMeasurable
-    apply eLpNorm_mono_real h_aesm_norm
-    intro z
-    have hh := h_pt z
-    have h_norm : ‖‖fderiv ℝ ψ z‖‖ = ‖fderiv ℝ ψ z‖ :=
-      Real.norm_of_nonneg (norm_nonneg _)
-    rw [h_norm]
-    exact hh
-  refine h_step1.trans ?_
-  have h_sum_le := eLpNorm_sum_le (μ := μ) (p := q)
-    (s := (Finset.univ : Finset (Fin (Module.finrank ℝ E))))
-    (f := fun i => fun z : EuclN_E =>
-      ‖(fderiv ℝ ψ z) (EuclideanSpace.single i 1)‖)
-    hq_one
-  have h_lhs_eq :
-      (fun z : EuclN_E =>
-        ∑ i : Fin (Module.finrank ℝ E),
-          ‖(fderiv ℝ ψ z) (EuclideanSpace.single i 1)‖) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          fun z : EuclN_E => ‖(fderiv ℝ ψ z) (EuclideanSpace.single i 1)‖ := by
-    funext z
-    simp [Finset.sum_apply]
-  rw [h_lhs_eq]
-  refine h_sum_le.trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  rw [eLpNorm_norm _ (h_aesm_comp i)]
-
-omit [FiniteDimensional ℝ E] in
-private lemma classical_partial_ae_eq_chosenWeakPartial_local_local
-    {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN_E} (hΩ_open : IsOpen Ω)
-    {ψ : EuclN_E → ℝ} (h_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_compact : HasCompactSupport ψ) (hψ_support : tsupport ψ ⊆ Ω)
-    (i : Fin (Module.finrank ℝ E)) :
-    (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1))
-      =ᵐ[volume.restrict Ω]
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        q i ψ Ω := by
-  classical
-  have hψ_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-      (d := Module.finrank ℝ E) 1 q ψ Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
-      (d := Module.finrank ℝ E) hΩ_open h_smooth hψ_compact hψ_support hq_one 1
-  have hψ_W1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) q ψ Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p.mp hψ_mem
-  have h_classical_isWeak :
-      DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) ψ Ω :=
-    DeGiorgi.HasWeakPartialDeriv.of_contDiff (Ω := Ω) (i := i) (f := ψ)
-      hΩ_open (h_smooth.of_le (by norm_cast))
-  have h_chosen_isWeak :
-      DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          q i ψ Ω) ψ Ω :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
-      hψ_W1p i
-  have h_classical_local : LocallyIntegrable
-      (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1))
-      (volume.restrict Ω) := by
-    have h_cont : Continuous
-        (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) :=
-      (h_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
-    exact h_cont.locallyIntegrable.mono_measure Measure.restrict_le_self
-  have h_chosen_local : LocallyIntegrable
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        q i ψ Ω)
-      (volume.restrict Ω) :=
-    (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-      hψ_W1p i).locallyIntegrable hq_one
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq (Ω := Ω) hΩ_open
-    h_classical_isWeak h_chosen_isWeak h_classical_local h_chosen_local
-
-omit [FiniteDimensional ℝ E] in
-lemma eLpNorm_norm_fderiv_le_d_mul_wkpNorm_local
-    [NeZero (Module.finrank ℝ E)]
-    {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN_E} (hΩ_open : IsOpen Ω)
-    {ψ : EuclN_E → ℝ} (h_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_compact : HasCompactSupport ψ) (hψ_support : tsupport ψ ⊆ Ω) :
-    eLpNorm (fun z : EuclN_E => ‖fderiv ℝ ψ z‖) q (volume.restrict Ω) ≤
-      ((Module.finrank ℝ E : ℕ) : ℝ≥0∞) *
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) 1 q ψ Ω := by
-  classical
-  have h_grad_le := eLpNorm_norm_fderiv_le_sum_eLpNorm_partials_local
-    (q := q) hq_one (μ := volume.restrict Ω) h_smooth
-  refine h_grad_le.trans ?_
-  have h_each_eq : ∀ i : Fin (Module.finrank ℝ E),
-      eLpNorm
-        (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) q
-        (volume.restrict Ω) =
-      eLpNorm
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          q i ψ Ω) q (volume.restrict Ω) := fun i =>
-    eLpNorm_congr_ae (classical_partial_ae_eq_chosenWeakPartial_local_local
-      hq_one hΩ_open h_smooth hψ_compact hψ_support i)
-  have h_step1 :
-      ∑ i : Fin (Module.finrank ℝ E),
-        eLpNorm
-          (fun z : EuclN_E => (fderiv ℝ ψ z) (EuclideanSpace.single i 1)) q
-          (volume.restrict Ω)
-        = ∑ i : Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              q i ψ Ω) q (volume.restrict Ω) :=
-    Finset.sum_congr rfl (fun i _ => h_each_eq i)
-  rw [h_step1]
-  have hWkpEq :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) 1 q ψ Ω =
-        ∑ j ∈ Finset.range 2,
-          ∑ β : Fin j → Fin (Module.finrank ℝ E),
-            eLpNorm
-              (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-                (d := Module.finrank ℝ E) q j β ψ Ω)
-              q (volume.restrict Ω) :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_eq_sum 1 q ψ Ω
-  have h_j1_term :
-      (∑ β : Fin 1 → Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-              (d := Module.finrank ℝ E) q 1 β ψ Ω) q (volume.restrict Ω)) =
-        ∑ i : Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              q i ψ Ω) q (volume.restrict Ω) := by
-    have h_unfold : ∀ β : Fin 1 → Fin (Module.finrank ℝ E),
-        eLpNorm
-          (DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-            (d := Module.finrank ℝ E) q 1 β ψ Ω) q (volume.restrict Ω) =
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              q (β 0) ψ Ω) q (volume.restrict Ω) := by
-      intro β
-      have hit :
-          DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial
-              (d := Module.finrank ℝ E) q 1 β ψ Ω =
-            DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              q (β 0) ψ Ω := by
-        rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_succ]
-        simp [DifferentialGeometry.Analysis.Sobolev.Euclidean.iterWeakPartial_zero]
-      rw [hit]
-    rw [Finset.sum_congr rfl (fun β _ => h_unfold β)]
-    let e : (Fin 1 → Fin (Module.finrank ℝ E)) ≃ Fin (Module.finrank ℝ E) :=
-      { toFun := fun β => β 0
-        invFun := fun i _ => i
-        left_inv := fun β => by
-          funext j
-          have hj : j = 0 := Subsingleton.elim _ _
-          rw [hj]
-        right_inv := fun _ => rfl }
-    exact Fintype.sum_equiv e
-      (fun β =>
-        eLpNorm
-          (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-            q (β 0) ψ Ω) q (volume.restrict Ω))
-      (fun i =>
-        eLpNorm
-          (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-            q i ψ Ω) q (volume.restrict Ω))
-      (fun _ => rfl)
-  have h_le_wkp :
-      (∑ i : Fin (Module.finrank ℝ E),
-          eLpNorm
-            (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-              q i ψ Ω) q (volume.restrict Ω)) ≤
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) 1 q ψ Ω := by
-    rw [hWkpEq, Finset.sum_range_succ, Finset.sum_range_one, ← h_j1_term]
-    refine le_add_of_nonneg_left ?_
-    exact zero_le
-  refine h_le_wkp.trans ?_
-  have hd_pos : 0 < Module.finrank ℝ E := NeZero.pos _
-  have hd_one_le : (1 : ℝ≥0∞) ≤ ((Module.finrank ℝ E : ℕ) : ℝ≥0∞) := by
-    exact_mod_cast hd_pos
-  conv_lhs => rw [show DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-    (d := Module.finrank ℝ E) 1 q ψ Ω = 1 *
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := Module.finrank ℝ E) 1 q ψ Ω from
-    (one_mul _).symm]
-  gcongr
-
 lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
     (α : M) {q : ℝ≥0∞} (hq_one : 1 ≤ q) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 q
-        (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+        (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α
           (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x))
@@ -599,7 +344,7 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
       wkpNormChart (I := I) (M := M) 1 q u := by
   classical
   have h_ae :
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+      DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
           (I := I) (M := M) α
           (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) x * u x)
@@ -631,7 +376,7 @@ lemma wkpNorm_chartSmoothExt_pou_mul_le_wkpNormChart
   have h_eq :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
           (d := Module.finrank ℝ E) 1 q
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartSmoothExt
+          (DifferentialGeometry.Analysis.Sobolev.Chart.smoothExtensionScalar
             (I := I) (M := M) α
             (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) x * u x))

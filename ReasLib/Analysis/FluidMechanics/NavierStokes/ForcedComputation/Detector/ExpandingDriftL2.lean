@@ -35,7 +35,7 @@ theorem expandingDrift_component_regularity
     {σ D K : ℝ} (hσ : 0 < σ) (hD : 1 ≤ D) (hK : 0 ≤ K)
     (T : ℝ) (j : Fin 2) :
     let F := fun t x => expandingDrift M hM blank m σ D K t x j
-    PlaneCInH2 F (Icc 0 T) ∧ PlaneC1L2 F (planeTemporalDerivative F) (Icc 0 T) := by
+    PlaneCInH2 F (Icc 0 T) ∧ PlaneC1L2 F (partialTimeDerivative F) (Icc 0 T) := by
   let N : ℕ := ⌈T + 2⌉₊
   let F := fun t x => expandingDrift M hM blank m σ D K t x j
   let G := fun t x => finiteDrift M hM blank m σ D K N t x j
@@ -54,7 +54,7 @@ theorem expandingDrift_component_regularity
       ((expandingDrift_eq_finite_near M hM blank m hσ hD hK T N
         (Nat.le_ceil _) ht.2 x).self_of_nhds)
   have hdFG : ∀ t ∈ Icc (0 : ℝ) T,
-      planeTemporalDerivative F t = planeTemporalDerivative G t := by
+      partialTimeDerivative F t = partialTimeDerivative G t := by
     intro t ht
     funext x
     have he : Function.uncurry F =ᶠ[𝓝 (t,x)] Function.uncurry G := by

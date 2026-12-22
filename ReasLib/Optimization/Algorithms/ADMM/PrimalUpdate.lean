@@ -124,13 +124,6 @@ instance {ρ : PosReal} {h₁ : X → EReal} {h₂ : Z → EReal}
     {x : ℕ → X} {z : ℕ → Z} {y : ℕ → Y} {y0 : Y} :
     Subsingleton (IsADMMTrajectory ρ h₁ h₂ A B c x z y y0) := inferInstance
 
-/-- The initialization law of an ADMM trajectory. -/
-theorem is_admm_trajectory_zero
-    {ρ : PosReal} {h₁ : X → EReal} {h₂ : Z → EReal}
-    {A : X →ₗ[ℝ] Y} {B : Z →ₗ[ℝ] Y} {c : Y}
-    {x : ℕ → X} {z : ℕ → Z} {y : ℕ → Y} {y0 : Y}
-    (h : IsADMMTrajectory ρ h₁ h₂ A B c x z y y0) : y 0 = y0 := h.y_zero
-
 /-- The two step laws of an ADMM trajectory at one iteration. -/
 theorem is_admm_trajectory_step
     {ρ : PosReal} {h₁ : X → EReal} {h₂ : Z → EReal}

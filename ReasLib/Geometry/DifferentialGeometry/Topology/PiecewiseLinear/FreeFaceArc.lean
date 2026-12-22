@@ -114,6 +114,13 @@ theorem IsTube.splitDisk_subset_frontier (ht : IsTube K N C D Dbd h N') {v : E3}
   rw [← heq]
   exact IsPLBall.inter_subset_frontier_of_isPLBall (n := 2) (ht.dualBall w hw) hI (by norm_num)
 
+theorem IsTube.rim_subset_freeFace (ht : IsTube K N C D Dbd h N') {e : Finset E3}
+    (he : e ∈ K.faces) (hc : e.card = 2) {v : E3} (hv : v ∈ K.vertices) (hve : v ∈ e) :
+    Dbd e ⊆ frontier (C v) ∩ frontier N := by
+  intro x hx
+  rw [← ht.splitProper e he hc] at hx
+  exact ⟨ht.splitDisk_subset_frontier hv he hc hve hx.1, hx.2⟩
+
 theorem IsTube.dualCell_inter_subset_frontier (ht : IsTube K N C D Dbd h N') {a b : E3}
     (ha : a ∈ K.vertices) (hb : b ∈ K.vertices) (hab : a ≠ b) :
     C a ∩ C b ⊆ frontier (C a) := by
@@ -185,7 +192,7 @@ theorem IsTube.exists_dualCell_model (ht : IsTube K N C D Dbd h N') {a : E3}
   have hCN := ht.dualCell_subset ha
   have hCc : IsCompact (C a) := (ht.dualBall a ha).isPolyhedron.isCompact
   have hbd : f '' stdSimplexBoundary 3 = frontier (C a) :=
-    IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier (n := 2) hf
+    IsPLHomeomorphOn.image_stdSimplexBoundary (n := 2) hf
   have hopen : f '' openSimplex (stdVertices 2) = interior (C a) := by
     have h1 : f '' openSimplex (stdVertices 2) = C a \ f '' stdSimplexBoundary 3 :=
       IsPLHomeomorphOn.image_openSimplex_stdVertices (n := 2) hf

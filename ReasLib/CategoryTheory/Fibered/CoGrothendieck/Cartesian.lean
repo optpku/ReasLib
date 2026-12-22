@@ -27,7 +27,7 @@ universe u v uF vF
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
 
-open Opposite Functor
+open Opposite _root_.CategoryTheory.Functor
 open scoped Bicategory Pseudofunctor.StrongTrans
 
 variable {C : Type u} [Category.{v} C]

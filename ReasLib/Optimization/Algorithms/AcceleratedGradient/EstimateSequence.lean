@@ -42,6 +42,6 @@ public theorem objective_le_of_weighted_model_bound {denom y L σ d D model : �
     y = (4 / denom) * ((denom / 4) * y) := by field_simp [hdenom.ne']
     _ ≤ (4 / denom) * ((L / σ) * D + model / 2) :=
       mul_le_mul_of_nonneg_left hupper (div_nonneg (by norm_num) hdenom.le)
-    _ = _ := by field_simp [hdenom.ne', hσ.ne'] <;> ring
+    _ = _ := by field_simp [hdenom.ne', hσ.ne']; ring
 
 end ReasLib.Optimization

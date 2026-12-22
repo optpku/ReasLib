@@ -178,7 +178,7 @@ theorem iff_dimOneExistsNotLe (q : Ideal A) :
       obtain ⟨I, hI⟩ := exists_ideal_of_definition (A := A)
       exact ⟨hq, hdim, I, hI, hnot I hI⟩
     · rintro ⟨hq, hdim, I, hI, hnot⟩
-      haveI := hq
+      have := hq
       exact ⟨hq, hdim, fun J hJ ↦
         (not_le_iff_of_isIdealOfDefinition q I J hI hJ).mp hnot⟩
 
@@ -198,7 +198,7 @@ theorem iff_nontrivialTopology (q : Ideal A) :
       QuotientAddGroup.discreteTopology_iff
     constructor
     · rintro ⟨hq, hdim, hnot⟩
-      haveI := hq
+      have := hq
       refine ⟨hq, hdim, ?_⟩
       intro hdiscrete
       obtain ⟨I, hI⟩ := exists_ideal_of_definition (A := A)
@@ -233,10 +233,10 @@ theorem isCompleteLocalDomain_iff (q : Ideal A) :
     · rintro ⟨hlocal, hdomain, hnoeth, hdim, hmax⟩
       refine ⟨hlocal, hdomain, hnoeth, hdim, ?_⟩
       intro hcomplete I hI
-      letI := hcomplete
+      let := hcomplete
       exact eq_maximalIdeal (hmax I hI)
     · rintro ⟨hlocal, hdomain, hnoeth, hdim, heq⟩
-      letI := hlocal
+      let := hlocal
       refine ⟨hlocal, hdomain, hnoeth, hdim, ?_⟩
       intro I hI
       rw [heq I hI]

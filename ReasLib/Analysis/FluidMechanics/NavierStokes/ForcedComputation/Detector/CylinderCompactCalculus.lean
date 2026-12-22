@@ -17,7 +17,7 @@ open ShearFlows Set MeasureTheory Filter
 open scoped Topology
 
 local instance : IsLocallyFiniteMeasure cylinderMeasure := by
-  unfold cylinderMeasure verticalPeriodMeasure
+  unfold cylinderMeasure MeasureTheory.volumeUnitInterval
   infer_instance
 
 theorem ae_vertical_period : ∀ᵐ y ∂cylinderMeasure, y.2 ∈ Icc (0 : ℝ) 1 := by

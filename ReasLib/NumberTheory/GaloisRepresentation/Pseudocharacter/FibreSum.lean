@@ -167,15 +167,17 @@ lemma exists_rep_of_pseudo [IsAlgClosed k] [CharZero k] {T} (h : ∀ B, (∀ x :
     ((le_rank_iff.trans mk_surjective.comp_left.exists).not.2 (·.rec fun (s : Fin (Module.finrank k
     (Matrix n n k) + 1) → _) l ↦ minors_eq_zero_iff.1 (fun b ↦
     by simpa using! h (of (X <| s · * b ·))ᵀ.det (by simpa using! minors_eq_zero_iff.2 (mt
-    (·.of_comp (pi (traceLinearMap n k k ∘ₗ mulRight k ·)) |>.fintype_card_le_finrank) (by simpa
-    using .refl)) <| · ∘ b)) ((l.map' _ (ker_liftQ_eq_bot' _ _ rfl)).map' (ltoFun ..)
+    (·.of_comp (pi (traceLinearMap n k k ∘ₗ mulRight k ·)) |>.fintype_card_le_finrank)
+      (by simp)) <| · ∘ b))
+      ((l.map' _ (ker_liftQ_eq_bot' _ _ rfl)).map' (ltoFun ..)
       (by aesop))))))
   choose _ _ _ s f _ u _ using exists_wedderburn (k := k) ((mk I).1.comp (of ..))
     (.id G) (mk_surjective.forall.2 fun x _ _ ↦ eq_zero_iff_mem.2 (by
     ext; simpa using! hN 0 ↑(x * _) (by cases · with simp_all [pow_succ', ← mul_assoc])))
-  peel exists_rep_of_trace u (τ ∘ₗ f) (by simpa using fun x y ↦ (f x).ind₂ c (f y)) (by
+  refine (exists_rep_of_trace u (τ ∘ₗ f) (by simpa using fun x y ↦ (f x).ind₂ c (f y)) (by
     simpa using hN 1 _ <| by simp [isIdempotentElem_map_piMatrixUnit f · |>.pow_succ_eq])
-      (by simpa using! (h (X 1 - ∑ _ : n, 1):))
+      (by simpa using! (h (X 1 - ∑ _ : n, 1):))).imp fun _ ↦ .imp_right fun he g ↦ ?_
+  specialize he g
   simp_all; show t _ = _; aesop
 
 /-- Given `IsApproximatingMonoid` s c N and continuous r_x, suppose for each g a proper filter on N

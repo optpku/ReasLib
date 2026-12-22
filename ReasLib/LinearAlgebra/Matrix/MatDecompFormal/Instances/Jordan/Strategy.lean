@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.Reindex
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Reductions.Submatrix
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
@@ -25,21 +26,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Tail index obtained by removing the distinguished head element. -/
-abbrev JordanTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { i : ι // i ≠ headElem (α := ι) }
-
-/-- Lower-right head-tail slice used by the Jordan descent. -/
-noncomputable def jordanTailSlice
-    (ι : Type u) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {K : Type u} (A : Matrix ι ι K) :
-    Matrix (JordanTailIdx ι) (JordanTailIdx ι) K :=
-  A.submatrix
-    (fun i : JordanTailIdx ι =>
-      (headTailEquiv (α := ι)).symm (Sum.inr i))
-    (fun j : JordanTailIdx ι =>
-      (headTailEquiv (α := ι)).symm (Sum.inr j))
-
 /--
 Readiness predicate: a recursive Jordan theorem for the tail slice can be
 lifted to the full matrix, assuming the full matrix characteristic polynomial
@@ -50,15 +36,8 @@ def JordanLiftReady
     [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
     (A : Matrix ι ι K) : Prop :=
   A.charpoly.Splits →
-    Jordan_P (SquareUniverse.ofMatrix (jordanTailSlice ι A)) →
+    Jordan_P (SquareUniverse.ofMatrix (tailSlice ι A)) →
       HasJordanMatrix A
-
-/-- Slicability predicate consumed by the square strategy. -/
-def JordanDescentReady
-    (K : Type u) (ι : Type u) [Field K]
-    [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι K) : Prop :=
-  JordanLiftReady K ι A
 
 /-- Slice selected by an arbitrary block/complement decomposition. -/
 noncomputable def jordanBlockSlice
@@ -188,21 +167,7 @@ structure JordanHeadTailBlockReady
   head : Matrix Unit Unit K
   block_eq :
     Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A =
-      jordanBlockDiagLex head (jordanTailSlice ι A)
-
-/-- The lower-right block of the lexicographic head-tail reindexing is the
-submatrix obtained by deleting the least index from both axes. -/
-theorem jordanBlockSlice_headTailLexEquiv
-    {K : Type u} {ι : Type u} [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι K) :
-    jordanBlockSlice (headTailLexEquiv (α := ι)) A = jordanTailSlice ι A := by
-  ext i j
-  change A ((headTailLexEquiv (α := ι)).symm (Sum.inrₗ i))
-      ((headTailLexEquiv (α := ι)).symm (Sum.inrₗ j)) =
-    A ((headTailEquiv (α := ι)).symm (Sum.inr i))
-      ((headTailEquiv (α := ι)).symm (Sum.inr j))
-  rw [headTailLexEquiv_symm_apply_inr, headTailLexEquiv_symm_apply_inr,
-    headTailEquiv_symm_apply_inr, headTailEquiv_symm_apply_inr]
+      jordanBlockDiagLex head (tailSlice ι A)
 
 /-- A scalar head-tail decomposition gives a block step with the same head
 matrix and the canonical lexicographic split. -/
@@ -210,13 +175,13 @@ noncomputable def JordanHeadTailBlockReady.toBlockStepReady
     {K : Type u} {ι : Type u} [Field K]
     [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
     {A : Matrix ι ι K} (ready : JordanHeadTailBlockReady K ι A) :
-    JordanBlockStepReady K ι Unit (JordanTailIdx ι) A where
+    JordanBlockStepReady K ι Unit (TailIdx ι) A where
   e := headTailLexEquiv (α := ι)
   head := ready.head
   head_hasJordan := hasJordanMatrix_of_isJordanMatrix (isJordanMatrix_unit ready.head)
   head_nonempty := ⟨()⟩
   block_eq := by
-    rw [jordanBlockSlice_headTailLexEquiv]
+    rw [jordanBlockSlice, toBlocks₂₂_headTailLex]
     exact ready.block_eq
 
 /--
@@ -230,11 +195,11 @@ theorem jordan_tail_splits_of_headTailBlockEq
     (head : Matrix Unit Unit K)
     (block_eq :
       Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A =
-        jordanBlockDiagLex head (jordanTailSlice ι A))
+        jordanBlockDiagLex head (tailSlice ι A))
     (hsplit : A.charpoly.Splits) :
-    (jordanTailSlice ι A).charpoly.Splits := by
+    (tailSlice ι A).charpoly.Splits := by
   let ready : JordanHeadTailBlockReady K ι A := ⟨head, block_eq⟩
-  simpa only [JordanHeadTailBlockReady.toBlockStepReady, jordanBlockSlice_headTailLexEquiv] using
+  simpa only [JordanHeadTailBlockReady.toBlockStepReady, jordanBlockSlice, toBlocks₂₂_headTailLex] using
     jordan_block_tail_splits_of_blockStepReady ready.toBlockStepReady hsplit
 
 /-- If the full characteristic polynomial splits, a Jordan similarity result
@@ -248,14 +213,14 @@ theorem jordanLiftReady_of_headTailBlockReady
     JordanLiftReady K ι A := by
   intro hsplit hTail
   apply jordanLiftReady_of_blockStepReady ready.toBlockStepReady _ hsplit
-  simp only [JordanHeadTailBlockReady.toBlockStepReady, jordanBlockSlice_headTailLexEquiv]
+  simp only [JordanHeadTailBlockReady.toBlockStepReady, jordanBlockSlice, toBlocks₂₂_headTailLex]
   exact fun hTailSplit => hTail hTailSplit
 
 /-- Classical decidability of the Jordan descent readiness predicate. -/
 noncomputable instance jordanDescentReadyDecidable
     (K : Type u) (ι : Type u) [Field K]
     [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    DecidablePred (JordanDescentReady K ι) := by
+    DecidablePred (JordanLiftReady K ι) := by
   classical
   intro A
   exact inferInstance
@@ -269,7 +234,7 @@ structure JordanStepOracle
     [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] where
   P : Matrix ι ι K → Matrix ι ι K
   invertible_P : ∀ A, InvertibleMatrix (P A)
-  ready : ∀ A, JordanDescentReady K ι ((P A)⁻¹ * A * (P A))
+  ready : ∀ A, JordanLiftReady K ι ((P A)⁻¹ * A * (P A))
 
 /--
 For each matrix, a structured Jordan step supplies an invertible similarity
@@ -302,7 +267,7 @@ noncomputable def jordanSimilarityTransform
     (oracle : JordanStepOracle K ι) :
     Transformation (Matrix ι ι K) where
   T := { P : Matrix ι ι K // InvertibleMatrix P }
-  Goal := JordanDescentReady K ι
+  Goal := JordanLiftReady K ι
   apply := fun P A => P.1⁻¹ * A * P.1
   find := fun A _h => ⟨oracle.P A, oracle.invertible_P A⟩
   find_spec := by
@@ -313,11 +278,11 @@ noncomputable def jordanSimilarityTransform
 noncomputable def jordanHeadTailReduction
     (K ι : Type u) [Field K]
     [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ReductionMethod ι ι (JordanTailIdx ι) (JordanTailIdx ι) K :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) K :=
   SubmatrixMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
-    (JordanDescentReady K ι)
+    (JordanLiftReady K ι)
 
 /--
 Jordan strategy core parameterized by a family of one-step similarity oracles,
@@ -329,7 +294,7 @@ noncomputable def jordan_strategy_core
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         JordanStepOracle K ι) :
     SquareStrategyCore K where
-  SliceIdx := fun {ι} fι dι oι nι => @JordanTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -346,7 +311,7 @@ noncomputable def jordan_strategy_core
         reduction := jordanHeadTailReduction K ι
         goal_is_sliceable := rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (JordanTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := by
           intro A t
           simp

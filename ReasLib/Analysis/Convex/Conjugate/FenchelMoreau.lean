@@ -16,6 +16,7 @@ public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Convex.SubdifferentialExistence
 public import ReasLib.Data.EReal.Function
 public import ReasLib.Topology.Semicontinuity.EReal
+import ReasLib.Analysis.Convex.Conjugate.Proper
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -66,52 +67,6 @@ public lemma conjugateFunctionNeBot_ofProper
     simpa [EReal.coe_sub] using EReal.coe_ne_bot (y z - fz)
   exact bot_lt_iff_ne_bot.mp <| (bot_lt_iff_ne_bot.mpr hterm_ne_bot).trans_le hz'
 
-private lemma conjugateFunction_le_pairingSub_of_memSubdifferential
-    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
-    {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂f(x)) :
-    conjugate_function f g ≤ (g x : EReal) - f x := by
-  have hx : x ∈ effective_domain f := by
-    rw [mem_subdifferential] at hg
-    exact hg.1
-  have hne_bot : ∀ z ∈ effective_domain f, f z ≠ ⊥ := fun z _ ↦ hproper.ne_bot z
-  rw [conjugate_function_apply]
-  refine sSup_le ?_
-  rintro _ ⟨z, rfl⟩
-  by_cases hz : z ∈ effective_domain f
-  · have hsub_real :
-        g (z - x) ≤ (f z).toReal - (f x).toReal :=
-      subgradient_eval_le_toReal_sub f x z hne_bot hx hz hg
-    have hpair_real : g z - (f z).toReal ≤ g x - (f x).toReal := by
-      have hlin : g (z - x) = g z - g x := by
-        simp
-      linarith
-    have hfx_eq : f x = (((f x).toReal : ℝ) : EReal) :=
-      (EReal.coe_toReal (ne_of_lt hx) (hproper.ne_bot x)).symm
-    have hfz_eq : f z = (((f z).toReal : ℝ) : EReal) :=
-      (EReal.coe_toReal (ne_of_lt hz) (hproper.ne_bot z)).symm
-    change (g z : EReal) - f z ≤ (g x : EReal) - f x
-    rw [hfx_eq, hfz_eq]
-    simpa [EReal.coe_sub] using (EReal.coe_le_coe hpair_real)
-  · have hztop : f z = ⊤ := by
-      simpa [mem_effective_domain] using hz
-    simp [hztop]
-
-private lemma mem_effectiveDomain_conjugateFunction_of_memSubdifferential
-    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)
-    {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂f(x)) :
-    g ∈ effective_domain (conjugate_function f) := by
-  have hx : x ∈ effective_domain f := by
-    rw [mem_subdifferential] at hg
-    exact hg.1
-  lift f x to ℝ using ⟨hx.ne, hproper.ne_bot x⟩ with fx hfx
-  have hfinite : ((g x : EReal) - f x) < ⊤ := by
-    rw [← hfx]
-    simpa [EReal.coe_sub] using (EReal.coe_lt_top (g x - fx))
-  refine mem_effective_domain.mpr ?_
-  exact
-    lt_of_le_of_lt
-      (conjugateFunction_le_pairingSub_of_memSubdifferential f hproper hg) hfinite
-
 section
 
 variable [FiniteDimensional ℝ E]
@@ -122,7 +77,7 @@ private lemma exists_dual_mem_effectiveDomain_conjugate_of_proper_convex
   rcases exists_subdifferentiable_point_in_effective_domain_of_proper_convex f hproper hconvex with
     ⟨x, _hx, hxsub⟩
   rcases hxsub with ⟨g, hg⟩
-  exact ⟨g, mem_effectiveDomain_conjugateFunction_of_memSubdifferential f hproper hg⟩
+  exact ⟨g, mem_effective_domain_conjugate_function_of_mem_subdifferential f hproper hg⟩
 
 end
 

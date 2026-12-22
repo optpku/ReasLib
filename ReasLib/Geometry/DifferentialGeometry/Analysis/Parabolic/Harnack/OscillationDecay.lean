@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import Mathlib.Analysis.MeanInequalities
 import Mathlib.Topology.MetricSpace.Holder
+import ReasLib.Analysis.Series.SplitDecay
 
 set_option autoImplicit false
 
@@ -59,21 +60,6 @@ theorem dist_le_oscillation_contraction_of_complementary_harnack
     hearly u m M F hF hupper hlower y hy x hx
   rw [Real.dist_eq, abs_le]
   constructor <;> linarith
-
-theorem geometric_oscillation_decay
-    (oscillation : ℕ → ℝ) {theta : ℝ}
-    (htheta : 0 ≤ theta)
-    (hstep : ∀ k, oscillation (k + 1) ≤ theta * oscillation k) :
-    ∀ k, oscillation k ≤ theta ^ k * oscillation 0 := by
-  intro k
-  induction k with
-  | zero => simp
-  | succ k ih =>
-      calc
-        oscillation (k + 1) ≤ theta * oscillation k := hstep k
-        _ ≤ theta * (theta ^ k * oscillation 0) :=
-          mul_le_mul_of_nonneg_left ih htheta
-        _ = theta ^ (k + 1) * oscillation 0 := by ring
 
 theorem exists_holder_exponent_of_contraction
     {lambda theta : ℝ}
@@ -235,7 +221,7 @@ theorem holderOnWith_of_oscillation_decay
   calc
     dist (u c) (u x) ≤ oscillation c k := hbound c hc k x hx hdist
     _ ≤ theta ^ k * oscillation c 0 :=
-      geometric_oscillation_decay (oscillation c) htheta (hstep c hc) k
+      ReasLib.SplitDecay.geometric_decay_of_uniform_step_bound (oscillation c) htheta (hstep c hc) k
     _ ≤ theta ^ k * Omega :=
       mul_le_mul_of_nonneg_left (hinitial c hc) (pow_nonneg htheta k)
     _ = Omega * theta ^ k := mul_comm _ _

@@ -68,6 +68,7 @@ simple graph, with unrestricted real coordinates on the actual edges and rationa
   let _ : Fintype G.edgeSet := Fintype.ofFinite _
   {x | edgeIncMatrix G ℝ *ᵥ x ≤ fun v ↦ (b v : ℝ)}
 
+omit [Finite V] in
 /-- Every coordinate of `b` is an even integer. -/
 private lemma exists_even_integer_rhs
     (b : V → ℚ)
@@ -136,6 +137,7 @@ private abbrev splitLift
   | Sum.inl e => max (x e) 0
   | Sum.inr e => max (-x e) 0
 
+omit [Finite V] [Fintype V] in
 /-- Casting the integral split matrix to `ℝ` recovers the real split
 matrix entrywise. -/
 private theorem splitGraphEdgeIncMatrix_intCast :
@@ -162,6 +164,7 @@ private theorem splitGraphEdgeIncMatrix_intCast :
           G.incMatrix_of_notMem_incidenceSet (R := ℤ) h,
           G.incMatrix_of_notMem_incidenceSet (R := ℝ) h]
 
+omit [Fintype V] in
 /-- Multiplying the real split matrix by a split vector is exactly the
 native incidence product of its projected edge vector. -/
 private theorem splitGraphEdgeIncMatrix_mulVec
@@ -187,6 +190,7 @@ private theorem splitGraphEdgeIncMatrix_mulVec
     _ = ((edgeIncMatrix G ℝ).mulVec (splitProjection (G := G) y)) v := by
           simp [Matrix.mulVec, dotProduct, splitProjection]
 
+omit [Fintype V] in
 /-- The split objective evaluates exactly to the native objective on the
 projected edge vector. -/
 private theorem splitObjective_dot_eq_nativeObjective
@@ -208,6 +212,7 @@ private theorem splitObjective_dot_eq_nativeObjective
     _ = ∑ e : G.edgeSet, cNative e * splitProjection (G := G) y e := by
           simp [splitProjection]
 
+omit [Finite V] [Fintype V] in
 /-- Projecting the positive/negative split lift recovers the original
 native edge vector. -/
 private theorem splitProjection_splitLift
@@ -215,8 +220,9 @@ private theorem splitProjection_splitLift
     splitProjection (G := G) (splitLift (G := G) x) = x := by
   -- The positive-part minus negative-part identity holds coordinatewise.
   funext e
-  simpa [splitProjection, splitLift] using max_zero_sub_max_neg_zero_eq_self (x e)
+  simp [splitProjection, splitLift]
 
+omit [Fintype V] in
 /-- Lifting a native point to split coordinates preserves the objective
 value. -/
 private theorem splitObjective_dot_splitLift
@@ -244,6 +250,7 @@ private noncomputable abbrev graphEdgeCoordinateReindex :
     (Fin (Nat.card G.edgeSet) → ℝ) ≃ₗ[ℝ] (G.edgeSet → ℝ) :=
   LinearEquiv.funCongrLeft ℝ ℝ (Finite.equivFin G.edgeSet)
 
+omit [Fintype V] in
 /-- Evaluating the reindexed coordinate vector at an edge recovers the
 corresponding finite coordinate. -/
 @[simp] private theorem graphEdgeCoordinateReindex_apply
@@ -252,6 +259,7 @@ corresponding finite coordinate. -/
   -- This is the defining formula of `LinearEquiv.funCongrLeft`.
   rw [graphEdgeCoordinateReindex, LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
 
+omit [Fintype V] in
 /-- Reindexing native edge coordinates to `Fin` and back is the
 identity. -/
 @[simp] private theorem graphEdgeCoordinateReindex_graphEdgeCoordinates
@@ -261,6 +269,7 @@ identity. -/
   change graphEdgeCoordinateReindex (G := G) ((graphEdgeCoordinateReindex (G := G)).symm x) = x
   exact LinearEquiv.apply_symm_apply (graphEdgeCoordinateReindex (G := G)) x
 
+omit [Fintype V] in
 /-- Reindexing a `Fin`-indexed edge vector to native coordinates and
 back is also the identity. -/
 @[simp] private theorem graphEdgeCoordinates_graphEdgeCoordinateReindex
@@ -271,6 +280,7 @@ back is also the identity. -/
       (graphEdgeCoordinateReindex (G := G) y) = y
   exact LinearEquiv.symm_apply_apply (graphEdgeCoordinateReindex (G := G)) y
 
+omit [Finite V] [Fintype V] in
 /-- Casting the rational incidence matrix to `ℝ` recovers the real
 incidence matrix. -/
 private lemma graphEdgeIncMatrix_ratCast :
@@ -285,6 +295,7 @@ private lemma graphEdgeIncMatrix_ratCast :
       G.incMatrix_of_notMem_incidenceSet (R := ℚ) h,
       G.incMatrix_of_notMem_incidenceSet (R := ℝ) h]
 
+omit [Fintype V] in
 /-- The `Fin`-reindexed incidence matrix computes the same row sums as
 the native `G.edgeSet`-indexed incidence matrix after coordinate transport. -/
 private lemma reindexedGraphEdgeIncMatrix_mulVec_apply
@@ -305,7 +316,8 @@ private lemma reindexedGraphEdgeIncMatrix_mulVec_apply
           refine Fintype.sum_equiv (Finite.equivFin G.edgeSet).symm _ _ ?_
           intro e
           rw [Equiv.apply_symm_apply]
-          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply] <;> rfl
+          rw [Matrix.map_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Equiv.symm_apply_apply]
+          rfl
     _ = ∑ e : G.edgeSet, (edgeIncMatrix G ℝ) v e * graphEdgeCoordinateReindex (G := G) y e := by
           refine Finset.sum_congr rfl ?_
           intro e he
@@ -368,6 +380,7 @@ private theorem graphEdgeCoordinateReindex_mem_incidencePresentation_iff
       simpa only [Equiv.symm_apply_apply] using hi
     exact (graphEdgeCoordinateReindex_rowBound_iff (G := G) b y v).2 hv
 
+omit [Fintype V] in
 /-- Reindexing the `Fin`-indexed objective back to `G.edgeSet`
 preserves its value on the corresponding native point. -/
 private theorem graphEdgeCoordinate_dotProduct_reindex
@@ -383,6 +396,7 @@ private theorem graphEdgeCoordinate_dotProduct_reindex
       c ((Finite.equivFin G.edgeSet) e) * y ((Finite.equivFin G.edgeSet) e)
     rw [graphEdgeCoordinateReindex_apply, graphEdgeCoordinateReindex_apply]
 
+omit [Fintype V] in
 /-- Reindexing a native integral edge vector gives an integral
 `Fin`-indexed edge vector. -/
 private theorem graphEdgeCoordinates_mem_integerVectors
@@ -475,6 +489,7 @@ private abbrev splitFinLift
     Fin (Nat.card G.edgeSet + Nat.card G.edgeSet) → ℝ :=
   Fin.append (fun j ↦ max (x j) 0) (fun j ↦ max (-x j) 0)
 
+omit [Fintype V] in
 /-- The reindexed integral incidence matrix casts to the rational
 presentation already used for the native-to-`Fin` transport layer. -/
 private theorem graphFinIncMatrix_intCast :
@@ -490,6 +505,7 @@ private theorem graphFinIncMatrix_intCast :
   · change (((edgeIncMatrix G ℤ) v e : ℤ) : ℝ) = (((edgeIncMatrix G ℚ) v e : ℚ) : ℝ)
     simp [edgeIncMatrix, SimpleGraph.incMatrix_apply', h]
 
+omit [Finite V] [Fintype V] in
 /-- Projecting the split lift recovers the original `Fin`-indexed edge
 vector. -/
 private theorem splitFinProjection_splitFinLift
@@ -499,8 +515,9 @@ private theorem splitFinProjection_splitFinLift
   -- positive-part identity.
   ext j
   rw [splitFinProjection, splitFinLift, Fin.append_left, Fin.append_right]
-  simpa using max_zero_sub_max_neg_zero_eq_self (x j)
+  simp
 
+omit [Finite V] [Fintype V] in
 /-- The split objective on the canonical `Fin` owner is exactly the
 native objective on the projected edge vector. -/
 private theorem splitFinObjective_dot_eq_projection
@@ -535,6 +552,7 @@ private theorem splitFinObjective_dot_eq_projection
     _ = c ⬝ᵥ splitFinProjection (G := G) y := by
           simp [dotProduct, splitFinProjection]
 
+omit [Finite V] [Fintype V] in
 /-- The split objective preserves the native objective value on the
 canonical `Fin` split lift. -/
 private theorem splitFinObjective_dot_splitFinLift
@@ -543,6 +561,7 @@ private theorem splitFinObjective_dot_splitFinLift
   -- Rewrite through the split projection and then collapse the split lift back to `x`.
   rw [splitFinObjective_dot_eq_projection, splitFinProjection_splitFinLift]
 
+omit [Finite V] [Fintype V] in
 /-- The canonical split lift is coordinatewise nonnegative. -/
 private theorem splitFinLift_nonneg
     (x : Fin (Nat.card G.edgeSet) → ℝ)
@@ -564,6 +583,7 @@ private abbrev splitPairDirection
     Fin (Nat.card G.edgeSet + Nat.card G.edgeSet) → ℝ :=
   Fin.append (Pi.single j (1 : ℝ)) (Pi.single j (1 : ℝ))
 
+omit [Finite V] [Fintype V] in
 /-- The split-pair perturbation has zero native projection because it
 changes the positive and negative copies by the same amount. -/
 private theorem splitFinProjection_pairDirection
@@ -576,8 +596,9 @@ private theorem splitFinProjection_pairDirection
     rw [splitFinProjection, splitPairDirection, Fin.append_left, Fin.append_right]
     simp
   · rw [splitFinProjection, splitPairDirection, Fin.append_left, Fin.append_right]
-    simp [Pi.single_apply, hk]
+    simp
 
+omit [Fintype V] in
 /-- Multiplying the canonical split `Fin` matrix by a split vector
 recovers the reindexed incidence product of its projected edge coordinates. -/
 private theorem splitFinGraphEdgeIncMatrix_apply_castAdd
@@ -592,8 +613,10 @@ private theorem splitFinGraphEdgeIncMatrix_apply_castAdd
         (-(graphFinIncMatrixInt (G := G)))) i
         (finSumFinEquiv.symm (Fin.castAdd (Nat.card G.edgeSet) j)) : ℤ) : ℝ) =
       (((graphFinIncMatrixInt (G := G)).map (Int.castRingHom ℝ)) i j)
-  rw [finSumFinEquiv_symm_apply_castAdd, Matrix.fromCols_apply_inl, Matrix.map_apply] <;> rfl
+  rw [finSumFinEquiv_symm_apply_castAdd, Matrix.fromCols_apply_inl, Matrix.map_apply]
+  rfl
 
+omit [Fintype V] in
 /-- The negative split copy of the canonical `Fin` split matrix is the
 negated reindexed incidence column. -/
 private theorem splitFinGraphEdgeIncMatrix_apply_natAdd
@@ -613,6 +636,7 @@ private theorem splitFinGraphEdgeIncMatrix_apply_natAdd
       -(((graphFinIncMatrixInt (G := G) i j : ℤ) : ℝ)))
   exact Int.cast_neg (R := ℝ) (graphFinIncMatrixInt (G := G) i j)
 
+omit [Fintype V] in
 /-- Multiplying the canonical split `Fin` matrix by a split vector
 recovers the reindexed incidence product of its projected edge coordinates. -/
 private theorem splitFinGraphEdgeIncMatrix_mulVec
@@ -1082,7 +1106,7 @@ private lemma splitPairDirection_mem_optimalFace
     intro hEq
     -- The left split coordinate changes by the strictly positive amount `ε`.
     have hcoord := congrFun hEq (Fin.castAdd (Nat.card G.edgeSet) j)
-    simp only [Pi.zero_apply, Pi.sub_apply, Pi.smul_apply, splitPairDirection, Fin.append_left,
+    simp only [Pi.sub_apply, Pi.smul_apply, splitPairDirection, Fin.append_left,
       Pi.single_eq_same, smul_eq_mul, mul_one] at hcoord
     linarith
   have hplus_ne : ybar + ε • splitPairDirection (G := G) j ≠ ybar := by
@@ -1284,6 +1308,7 @@ private noncomputable def signedSupportReducedObjective
     else
       -cNative e.1
 
+omit [Fintype V] in
 /-- Multiplying the signed support matrix by positive support
 magnitudes recovers the native incidence product on the support rows. -/
 private lemma signedSupportReducedMatrix_mulVec
@@ -1307,10 +1332,10 @@ private lemma signedSupportReducedMatrix_mulVec
         intro e he
         by_cases hσ : σ e
         · -- Positive support columns keep the original incidence column.
-          simp [signedSupportReducedMatrix, fixedSupportNativeVector, hσ,
+          simp [fixedSupportNativeVector, hσ,
             edgeFamilyIncidenceSubmatrix, edgeIncMatrix, SimpleGraph.incMatrix]
         · -- Negative support columns contribute the negated incidence column.
-          simp [signedSupportReducedMatrix, fixedSupportNativeVector, hσ,
+          simp [fixedSupportNativeVector, hσ,
             edgeFamilyIncidenceSubmatrix, edgeIncMatrix, SimpleGraph.incMatrix]
     _ = ∑ e : G.edgeSet,
           (edgeIncMatrix G ℝ) v.1 e *
@@ -1323,6 +1348,7 @@ private lemma signedSupportReducedMatrix_mulVec
           · intro e
             rfl
 
+omit [Fintype V] in
 /-- The reduced signed objective agrees with the native objective on the
 signed zero-extension of the support magnitudes. -/
 private lemma signedSupportReducedObjective_dot
@@ -1353,6 +1379,7 @@ private lemma signedSupportReducedObjective_dot
           · intro e
             rfl
 
+omit [Fintype V] in
 /-- Projecting the fixed-owner split extension recovers the
 corresponding signed native extension. -/
 private lemma splitFinProjection_fixedSupportExtension
@@ -1368,13 +1395,14 @@ private lemma splitFinProjection_fixedSupportExtension
   let e : G.edgeSet := (Finite.equivFin G.edgeSet).symm j
   by_cases hmem : (Finite.equivFin G.edgeSet).symm j ∈ F
   · by_cases hσ : σ ⟨(Finite.equivFin G.edgeSet).symm j, hmem⟩
-    · simp [-Fin.natAdd_eq_addNat, splitFinProjection, graphEdgeCoordinates, fixedSupportExtension,
-        fixedSupportNativeVector, e, hmem, hσ] <;> try split_ifs <;> simp_all
-    · simp [-Fin.natAdd_eq_addNat, splitFinProjection, graphEdgeCoordinates, fixedSupportExtension,
-        fixedSupportNativeVector, e, hmem, hσ] <;> try split_ifs <;> simp_all
-  · simp [-Fin.natAdd_eq_addNat, splitFinProjection, graphEdgeCoordinates, fixedSupportExtension,
-      fixedSupportNativeVector, e, hmem] <;> try split_ifs <;> simp_all
+    · simp [-Fin.natAdd_eq_addNat]
+      try split_ifs <;> simp_all
+    · simp [-Fin.natAdd_eq_addNat]
+      try split_ifs <;> simp_all
+  · simp [-Fin.natAdd_eq_addNat]
+    try split_ifs <;> simp_all
 
+omit [Fintype V] in
 /-- The split extension is injective because it retains each support coordinate
 in the copy selected by its orientation. -/
 private lemma fixedSupportExtension_injective
@@ -1393,6 +1421,7 @@ private lemma fixedSupportExtension_injective
     simpa only [fixedSupportExtension, Fin.append_left, Fin.append_right, j,
       Equiv.symm_apply_apply, dite_eq_left e.2, ite_eq_right hσ] using hcoord
 
+omit [Fintype V] in
 /-- `fixedSupportExtension` is affine-linear in the reduced support
 coordinates. -/
 private lemma fixedSupportExtension_add_smul
@@ -1407,8 +1436,9 @@ private lemma fixedSupportExtension_add_smul
   cases k using Fin.addCases <;>
     simp only [fixedSupportExtension, Fin.append_left, Fin.append_right, Pi.add_apply,
       Pi.smul_apply] <;>
-    split_ifs <;> simp [Pi.add_apply, Pi.smul_apply]
+    split_ifs <;> simp
 
+omit [Fintype V] in
 /-- Lifting a reduced-support segment back to the fixed split owner
 keeps the same segment relation. -/
 private lemma fixedSupportExtension_mem_segment
@@ -1433,6 +1463,7 @@ private lemma fixedSupportExtension_mem_segment
             (a / (a + b)) (b / (a + b)) w₁ w₂
     _ = fixedSupportExtension (G := G) F σ u := by rw [hcomb]
 
+omit [Fintype V] in
 /-- If a vertex is outside the support of the edge-family subgraph, then
 every fixed-support native vector has zero incidence row there. -/
 private lemma mulVec_fixedSupportNativeVector_eq_zero_off_support
@@ -1465,6 +1496,7 @@ private lemma mulVec_fixedSupportNativeVector_eq_zero_off_support
       G.incMatrix_of_notMem_incidenceSet (R := ℝ) hnotInc]
   · simp [fixedSupportNativeVector, hmem]
 
+omit [Fintype V] in
 /-- Reduced-support feasibility upgrades to native graph-incidence
 feasibility once the off-support rows are frozen by one known feasible support vector. -/
 private lemma fixedSupportNativeVector_mem_graphEdgeIncidencePolyhedron
@@ -1605,6 +1637,7 @@ private lemma fixedSupportExtension_mem_splitOptimalFace
           exact signedSupportReducedObjective_dot (G := G) F σ cNative w
     _ = z := hwObjective
 
+omit [Fintype V] in
 /-- Once an extreme split maximizer has no double copy, its positive
 support canonically packages into an actual edge family, a sign choice, and a positive magnitude
 vector that reconstruct both the split point and its native projection. -/
@@ -1721,7 +1754,7 @@ private lemma existsActiveRowsOfExtremePolyhedronPoint
     rw [hrow] at h
     exact h
   · have h := (hlin.comp ec ec.injective).map' E.toLinearMap E.ker
-    convert h using 1 <;> first | rfl | skip
+    convert h using 1
     funext j k
     change A (er.symm (I (ec j))) k = A (er.symm (I (ec j))) (ec.symm (ec k))
     rw [ec.symm_apply_apply]
@@ -1805,7 +1838,7 @@ private lemma supportActiveGraphRows_squareSystem
       apply I.injective
       calc
         I e₁ = Sum.inl (Classical.choose (hI_left e₁)) := Classical.choose_spec (hI_left e₁)
-        _ = Sum.inl (Classical.choose (hI_left e₂)) := by simpa [hρ]
+        _ = Sum.inl (Classical.choose (hI_left e₂)) := by simp [hρ]
         _ = I e₂ := (Classical.choose_spec (hI_left e₂)).symm⟩
   have hinl (i : ↥F) : I i = Sum.inl (ρ i) := Classical.choose_spec (hI_left i)
   refine ⟨ρ, ?_, ?_⟩
@@ -1820,6 +1853,7 @@ private lemma supportActiveGraphRows_squareSystem
     rw [hrows] at hlinear
     exact hlinear
 
+omit [Fintype V] in
 /-- The active reduced square system forces the supported edge family to
 be incidence-independent. -/
 private lemma supportColumnsLinearIndependent
@@ -1864,8 +1898,11 @@ private lemma supportColumnsLinearIndependent
     funext e
     ext v
     by_cases hσ : σ e
-    · simp [BZ, BQ, Matrix.col, Matrix.submatrix_apply, signedSupportReducedMatrix, hσ, edgeFamilyIncidenceSubmatrix, SimpleGraph.edgeIncMatrix, SimpleGraph.incMatrix] <;> split_ifs <;> rfl
-    · simp [BZ, BQ, Matrix.col, Matrix.submatrix_apply, signedSupportReducedMatrix, hσ, edgeFamilyIncidenceSubmatrix, SimpleGraph.edgeIncMatrix, SimpleGraph.incMatrix] <;> split_ifs <;> rfl
+    · simp [BZ, BQ, Matrix.col, Matrix.submatrix_apply, signedSupportReducedMatrix, hσ,
+        edgeFamilyIncidenceSubmatrix, SimpleGraph.edgeIncMatrix, SimpleGraph.incMatrix]
+    · simp [BZ, BQ, Matrix.col, Matrix.submatrix_apply, signedSupportReducedMatrix, hσ,
+        edgeFamilyIncidenceSubmatrix, SimpleGraph.edgeIncMatrix, SimpleGraph.incMatrix];
+        split_ifs <;> rfl
   have hBQ_cols : LinearIndependent ℚ BQ.col := by
     rw [hsign_eq] at hsigned_cols
     exact
@@ -1883,6 +1920,7 @@ private lemma supportColumnsLinearIndependent
         (le_antisymm hA_rank_ge (Matrix.rank_le_card_width _))
   exact (edgeFamilyIncidenceSubmatrix_cols_independent_iff G F).1 hA_cols
 
+omit [Fintype V] in
 /-- If a support row vertex is outside the connected component carrying
 an edge of `F`, then the corresponding edge-family incidence entry is zero. -/
 private lemma edgeFamilyIncidenceSubmatrix_eq_zero_of_not_mem_edgeComponent
@@ -1921,6 +1959,7 @@ private lemma edgeFamilyIncidenceSubmatrix_eq_zero_of_not_mem_edgeComponent
     · rw [h]; exact C.mem_supp_of_adj_mem_supp hstart hEdgeH
   exact hv hvComp
 
+omit [Fintype V] in
 /-- The signed reduced support matrix is block-diagonal across connected
 components of `edgeFamilySubgraph G F`. -/
 private lemma signedSupportReducedMatrix_eq_zero_of_not_mem_edgeComponent
@@ -1940,6 +1979,7 @@ private lemma signedSupportReducedMatrix_eq_zero_of_not_mem_edgeComponent
   · simp [signedSupportReducedMatrix, hσ, hzero]
   · simp [signedSupportReducedMatrix, hσ, hzero]
 
+omit [Fintype V] in
 /-- Inside a connected component of the supported edge family, the
 active square system cannot involve more support edges than active rows. -/
 private lemma supportComponentEdgeCard_le_activeRows
@@ -2026,6 +2066,7 @@ private lemma supportComponentEdgeCard_le_activeRows
   rw [← hdim, Nat.card_eq_fintype_card]
   exact hcomponentCols_linear.fintype_card_le_finrank
 
+omit [Fintype V] in
 /-- Each connected component receives exactly as many active rows from
 `ρ` as support edges. -/
 private lemma supportComponentActiveRows_card_eq_edges
@@ -2248,6 +2289,7 @@ private lemma supportComponentSignedSystem
       rfl
   exact hrestrict.symm.trans (hρactive i.1)
 
+omit [Fintype V] in
 /-- Row linear independence persists after restricting to one connected
 component fiber. -/
 private lemma supportComponentSignedRows_linearIndependent
@@ -2300,6 +2342,7 @@ private noncomputable def supportComponentRowEdgeEquiv
   simpa [Nat.card_eq_fintype_card] using
     supportComponentActiveRows_card_eq_edges (G := G) σ ρ hρlinear hcrossZero c
 
+omit [Fintype V] in
 /-- After reindexing the component columns by a square equivalence, the
 component active equations become a square system on the row fiber itself. -/
 private lemma supportComponentSquareSystem
@@ -2377,6 +2420,7 @@ private abbrev supportComponentSquareBlock
           (edgeFamilySubgraph G F).spanningCoe.connectedComponentMk e.1.1.out.1 = c} ↦
         e.1)).submatrix id τ)
 
+omit [Fintype V] in
 /-- After forgetting the support signs, the active square block on one
 connected component is exactly the corresponding incidence block of `c.toSimpleGraph`. -/
 private lemma supportComponentIncidenceSquareBlock_eq_componentIncMatrix
@@ -2415,6 +2459,7 @@ private lemma supportComponentIncidenceSquareBlock_eq_componentIncMatrix
   · simp only [SimpleGraph.incMatrix_apply', ite_eq_left h, ite_eq_left (hinc.mp h)]
   · simp only [SimpleGraph.incMatrix_apply', ite_eq_right h, ite_eq_right (hinc.not.mp h)]
 
+omit [Fintype V] in
 /-- Moving the support signs from the active square block into the
 unknown vector converts the system to the unsigned component incidence block. -/
 private lemma supportComponentUnsignedSquareSystem
@@ -2496,17 +2541,17 @@ private lemma supportComponentSquareDet_ne_zero
         map_add' := by intro x y; funext e; split_ifs <;> simp_all
         map_smul' := by intro a x; funext e; split_ifs <;> simp_all }
     apply LinearIndependent.of_comp extend
-    convert hlinear using 1 <;> first | rfl | skip
+    convert hlinear using 1
     funext i e
     by_cases he : K.connectedComponentMk e.1.1.out.1 = c
-    · simp [extend, he, Bc, supportComponentSquareBlock, Function.comp_def,
+    · simp [extend, he, Bc, Function.comp_def,
         Matrix.map_apply, Matrix.submatrix_apply]
     · have hnot : (ρ i.1).1 ∉ (K.connectedComponentMk e.1.1.out.1).supp := by
         intro h
         exact he (((ConnectedComponent.mem_supp_iff _ _).1 h).symm.trans i.2)
       have hzero := signedSupportReducedMatrix_eq_zero_of_not_mem_edgeComponent
         (G := G) σ (ρ i.1) e hnot
-      simp [extend, he, Function.comp_def, Matrix.map_apply, hzero]
+      simp [extend, he, Matrix.map_apply, hzero]
   have hdet_real_unit : IsUnit ((Bc.map (Int.castRingHom ℝ)).det) := by
     exact (Matrix.isUnit_iff_isUnit_det _).1 (Matrix.linearIndependent_row_iff_isUnit.1 hrows)
   have hdet_real_ne : (Bc.map (Int.castRingHom ℝ)).det ≠ 0 := hdet_real_unit.ne_zero
@@ -2560,7 +2605,7 @@ private lemma squareSystem_integerSolution_of_det_one_or_neg_one
     (hdet : B.det = 1 ∨ B.det = -1) :
     ∃ z : ι → ℤ, s = fun i ↦ (z i : ℝ) := by
   have hdet_ne_zero : B.det ≠ 0 := by
-    rcases hdet with hdet | hdet <;> simpa [hdet]
+    rcases hdet with hdet | hdet <;> simp [hdet]
   rcases hdet with hdet | hdet
   · let z : ι → ℤ := B.cramer rhs
     have hcandidate :
@@ -2589,7 +2634,7 @@ private lemma squareSystem_integerSolution_of_det_one_or_neg_one
         _ = fun i ↦ (rhs i : ℝ) := by
               ext i
               have hAt := congrFun (Matrix.mulVec_cramer B rhs) i
-              simp [z, Matrix.mulVec_neg, hAt, hdet]
+              simp [z, Matrix.mulVec_neg, hdet]
     refine ⟨z, ?_⟩
     exact eq_of_mulVec_eq_of_det_ne_zero_local hdet_ne_zero (hsystem.trans hcandidate.symm)
 
@@ -2604,7 +2649,7 @@ private lemma squareSystem_integerSolution_of_det_two_or_neg_two
     (hdet : B.det = 2 ∨ B.det = -2) :
     ∃ z : ι → ℤ, s = fun i ↦ (z i : ℝ) := by
   have hdet_ne_zero : B.det ≠ 0 := by
-    rcases hdet with hdet | hdet <;> simpa [hdet]
+    rcases hdet with hdet | hdet <;> simp [hdet]
   rcases hdet with hdet | hdet
   · let z : ι → ℤ := B.cramer rhsHalf
     have hcandidate :
@@ -2633,10 +2678,11 @@ private lemma squareSystem_integerSolution_of_det_two_or_neg_two
         _ = fun i ↦ ((2 * rhsHalf i : ℤ) : ℝ) := by
               ext i
               have hAt := congrFun (Matrix.mulVec_cramer B rhsHalf) i
-              simp [z, Matrix.mulVec_neg, hAt, hdet, two_mul]
+              simp [z, Matrix.mulVec_neg, hdet, two_mul]
     refine ⟨z, ?_⟩
     exact eq_of_mulVec_eq_of_det_ne_zero_local hdet_ne_zero (hsystem.trans hcandidate.symm)
 
+omit [Fintype V] in
 /-- A tree component of the supported edge family contributes integral
 signed coordinates on its support block. -/
 private lemma supportComponentTreeSignedCoordinates_integer
@@ -2757,6 +2803,7 @@ private lemma supportComponentTreeSignedCoordinates_integer
   -- Reindex the integral solution back from the row owner to the component edge owner.
   simpa [s] using congrFun hzInt (τ.symm e)
 
+omit [Fintype V] in
 /-- An odd-unicyclic component of the supported edge family contributes
 integral signed coordinates on its support block. -/
 private lemma supportComponentOddUnicyclicSignedCoordinates_integer
@@ -2892,6 +2939,7 @@ private lemma supportComponentOddUnicyclicSignedCoordinates_integer
   -- Reindex the integral solution back from the row owner to the component edge owner.
   simpa [s] using congrFun hzInt (τ.symm e)
 
+omit [Finite V] [Fintype V] in
 /-- An integer witness for the signed support coordinates on `F`
 zero-extends to an integer witness on all graph edges. -/
 private lemma fixedSupportNativeVector_mem_range_of_signedCoordinates
@@ -2912,6 +2960,7 @@ private lemma fixedSupportNativeVector_mem_range_of_signedCoordinates
   · -- Outside the support, both the native vector and the integer witness vanish.
     simp [fixedSupportNativeVector, h]
 
+omit [Finite V] [Fintype V] in
 /-- Componentwise integer witnesses for the signed support coordinates
 assemble into one global integer native edge vector. -/
 private lemma fixedSupportNativeVector_mem_range_of_componentwiseSignedCoordinates
@@ -3064,7 +3113,7 @@ private lemma nonemptySupport_nativeIntegralMaximizer
         have hαβ : α + β = 1 := by
           have hden : a + b' ≠ 0 := by linarith
           dsimp [α, β]
-          field_simp [hden] <;> ring
+          field_simp [hden]
         let φ : (↥F → ℝ) → ℝ :=
           fun w ↦ ∑ e : ↥F, signedSupportReducedObjective (G := G) F σ cNative e * w e
         have hφu : φ u = z := huObjective
@@ -3072,8 +3121,7 @@ private lemma nonemptySupport_nativeIntegralMaximizer
         have hφw₂_le : φ w₂ ≤ z := hw_le_z hw₂
         have hφcomb : φ u = α * φ w₁ + β * φ w₂ := by
           rw [← hcomb]
-          simp [φ, α, β, Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_mul,
-            smul_eq_mul, mul_add, add_mul, mul_assoc, mul_left_comm, left_distrib, right_distrib]
+          simp [φ, α, β, Finset.sum_add_distrib, Finset.mul_sum, smul_eq_mul, mul_add, mul_left_comm]
         have hzlin : α * z + β * z = z := by
           rw [← add_mul, hαβ, one_mul]
         have hφw₁_eq : φ w₁ = z := by
@@ -3296,11 +3344,10 @@ private lemma nativeGraphEdgeIncidencePolyhedron_integralMaximizer_of_evenRhs
         refine Eq.trans ?_ hybarFixed
         funext k
         induction k using Fin.addCases <;>
-          simp only [fixedSupportExtension, signedSupportExtension, F, σ, u, Fin.append_left, Fin.append_right] <;>
-          split_ifs <;> rfl)
+          simp only [fixedSupportExtension, signedSupportExtension, F, σ, u, Fin.append_left, Fin.append_right])
       (by
         funext e
-        simp only [fixedSupportNativeVector, signedSupportNativeVector, F, σ, u] <;> split_ifs <;> rfl)
+        simp only [fixedSupportNativeVector, signedSupportNativeVector, F, σ, u])
       hxSupportFeasible hxSupportObjective
   · have hFempty : F = ∅ := Set.not_nonempty_iff_eq_empty.mp hF
     have hxZero : signedSupportNativeVector (G := G) ybar = 0 := by

@@ -267,9 +267,9 @@ theorem orientedBoundary_mobiusEdge (r : LinearOrder (Fin 5 → ℝ))
 
 theorem incidenceIndex_split (r : LinearOrder (Fin 5 → ℝ)) {a b c : Fin 5 → ℝ}
     (hac : a ≠ c) (hbc : b ≠ c) :
-    incidenceIndex r ({a, b, c} : Finset (Fin 5 → ℝ)) b =
-      incidenceIndex r ({a, b} : Finset (Fin 5 → ℝ)) b +
-        incidenceIndex r ({b, c} : Finset (Fin 5 → ℝ)) b := by
+    finiteOrderRank r ({a, b, c} : Finset (Fin 5 → ℝ)) b =
+      finiteOrderRank r ({a, b} : Finset (Fin 5 → ℝ)) b +
+        finiteOrderRank r ({b, c} : Finset (Fin 5 → ℝ)) b := by
   have h1 : ({a, b, c} : Finset (Fin 5 → ℝ)) = ({a, b} : Finset (Fin 5 → ℝ)) ∪ {c} := by
     ext x
     simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_union]
@@ -286,23 +286,23 @@ theorem incidenceIndex_split (r : LinearOrder (Fin 5 → ℝ)) {a b c : Fin 5 �
   omega
 
 theorem incidenceIndex_pair_sum (r : LinearOrder (Fin 5 → ℝ)) {a b : Fin 5 → ℝ} (hab : a ≠ b) :
-    incidenceIndex r ({a, b} : Finset (Fin 5 → ℝ)) a +
-      incidenceIndex r ({a, b} : Finset (Fin 5 → ℝ)) b = 1 := by
+    finiteOrderRank r ({a, b} : Finset (Fin 5 → ℝ)) a +
+      finiteOrderRank r ({a, b} : Finset (Fin 5 → ℝ)) b = 1 := by
   have h := sum_incidenceIndex r ({a, b} : Finset (Fin 5 → ℝ))
   rw [Finset.sum_insert (by simp [hab]), Finset.sum_singleton,
     Finset.card_insert_of_notMem (by simp [hab]), Finset.card_singleton] at h
   simpa using h
 
 noncomputable def mobiusLowPair (r : LinearOrder (Fin 5 → ℝ)) (i : Fin 5) : ℕ :=
-  incidenceIndex r ({mobiusVertex i, mobiusVertex (i + 1)} : Finset (Fin 5 → ℝ))
+  finiteOrderRank r ({mobiusVertex i, mobiusVertex (i + 1)} : Finset (Fin 5 → ℝ))
     (mobiusVertex (i + 1))
 
 noncomputable def mobiusHighPair (r : LinearOrder (Fin 5 → ℝ)) (i : Fin 5) : ℕ :=
-  incidenceIndex r ({mobiusVertex (i + 1), mobiusVertex (i + 2)} : Finset (Fin 5 → ℝ))
+  finiteOrderRank r ({mobiusVertex (i + 1), mobiusVertex (i + 2)} : Finset (Fin 5 → ℝ))
     (mobiusVertex (i + 1))
 
 theorem incidenceIndex_mobius_middle (r : LinearOrder (Fin 5 → ℝ)) (i : Fin 5) :
-    incidenceIndex r (mobiusTri i) (mobiusVertex (i + 1)) =
+    finiteOrderRank r (mobiusTri i) (mobiusVertex (i + 1)) =
       mobiusLowPair r i + mobiusHighPair r i := by
   rw [mobiusTri_eq_triple]
   exact incidenceIndex_split r (mobiusVertex_ne (fin5_ne_add_two i))
@@ -315,8 +315,8 @@ theorem mobius_pair_sum (r : LinearOrder (Fin 5 → ℝ)) (i : Fin 5) :
   omega
 
 theorem sum_incidenceIndex_mobius (r : LinearOrder (Fin 5 → ℝ)) :
-    ∑ i : Fin 5, incidenceIndex r (mobiusTri i) (mobiusVertex (i + 1)) = 5 := by
-  have hsplit : ∑ i : Fin 5, incidenceIndex r (mobiusTri i) (mobiusVertex (i + 1)) =
+    ∑ i : Fin 5, finiteOrderRank r (mobiusTri i) (mobiusVertex (i + 1)) = 5 := by
+  have hsplit : ∑ i : Fin 5, finiteOrderRank r (mobiusTri i) (mobiusVertex (i + 1)) =
       (∑ i : Fin 5, mobiusLowPair r i) + ∑ i : Fin 5, mobiusHighPair r i := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ => incidenceIndex_mobius_middle r i
@@ -401,7 +401,7 @@ theorem not_isOrientable_mobiusComplex : ¬ IsOrientable 2 mobiusComplex := by
     linarith
   have hCval : ∏ i : Fin 5, C i = -1 := by
     have h : ∏ i : Fin 5, C i =
-        (-1 : ℤ) ^ ∑ i : Fin 5, incidenceIndex r (mobiusTri i) (mobiusVertex (i + 1)) := by
+        (-1 : ℤ) ^ ∑ i : Fin 5, finiteOrderRank r (mobiusTri i) (mobiusVertex (i + 1)) := by
       rw [← Finset.prod_pow_eq_pow_sum]
       exact Finset.prod_congr rfl fun i _ => rfl
     rw [h, sum_incidenceIndex_mobius r]

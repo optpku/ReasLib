@@ -68,6 +68,18 @@ omit [NeZero (Module.finrank ℝ E)] in
           DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+lemma chartCoord_chartChristoffelContraction
+    (g : SmoothRiemannianMetric I M) (α : M) (v w y : E)
+    (l : Fin (Module.finrank ℝ E)) :
+    chartCoord (E := E) l
+        (chartChristoffelContraction (I := I) g α v w y) =
+      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
+        chartChristoffel (I := I) g α i j l y *
+          chartCoord (E := E) i v * chartCoord (E := E) j w := by
+  classical
+  simp only [chartChristoffelContraction_def, chartCoord, Module.Basis.repr_sum_self]
+
+omit [NeZero (Module.finrank ℝ E)] in
 lemma chartChristoffelContraction_symm
     (g : SmoothRiemannianMetric I M) (α : M) (v w : E) (y : E) :
     chartChristoffelContraction (I := I) g α v w y =

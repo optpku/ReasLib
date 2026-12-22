@@ -32,7 +32,7 @@ theorem hessianQuadraticAt_of_gradient_eq_const_add_smul {E : Type*}
   have hf : fderiv ℝ (gradient f) x = a • ContinuousLinearMap.id ℝ E := by
     rw [hg]
     exact (((a • ContinuousLinearMap.id ℝ E) : E →L[ℝ] E).hasFDerivAt.const_add c).fderiv
-  rw [hessianQuadraticAt, hessianAt, hf]
+  rw [hessianQuadraticAt, hessian_def, hf]
   change inner ℝ d (a • d) = _
   rw [real_inner_smul_right, real_inner_self_eq_norm_sq]
 

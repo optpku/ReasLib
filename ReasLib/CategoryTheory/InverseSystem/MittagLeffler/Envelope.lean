@@ -101,7 +101,7 @@ instance ιApp_isSplitMono (F : SequentialInverseSystem A) (n : ℕ) :
 
 /-- The finite-prefix comparison is monomorphic. -/
 instance ι_mono (F : SequentialInverseSystem A) : Mono (ι F) := by
-  haveI (n : ℕᵒᵖ) : Mono ((ι F).app n) := by
+  have (n : ℕᵒᵖ) : Mono ((ι F).app n) := by
     change Mono (ιApp F n.unop)
     infer_instance
   exact NatTrans.mono_of_mono_app (ι F)
@@ -163,7 +163,7 @@ theorem isMittagLeffler (F : SequentialInverseSystem A) :
           ((⟨zeroExtension F k, zeroExtension_comp_drop F k⟩ : SplitEpi (drop F k)).comp s)
   have htop {i k : ℕ} (hik : i ≤ k) :
       imageSubobject ((tower F).transitionMap hik) = ⊤ := by
-    letI := hsplit hik
+    let := hsplit hik
     apply top_unique
     calc
       ⊤ = imageSubobject (𝟙 ((tower F).obj (op i))) := by

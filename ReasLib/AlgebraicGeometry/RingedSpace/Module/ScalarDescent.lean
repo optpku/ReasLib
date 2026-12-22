@@ -20,7 +20,6 @@ by locally lifting scalars and gluing their actions on the underlying additive s
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
 set_option backward.privateInPublic true
 
 open CategoryTheory Opposite TopologicalSpace

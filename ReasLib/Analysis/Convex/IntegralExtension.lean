@@ -1098,7 +1098,7 @@ theorem leftDerivative_le_profile_of_finite
       have hstepToY : scalarPoint x + t • scalarPoint (-1) = scalarPoint y := by
         ext i
         fin_cases i
-        simp [scalarPoint, y, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+        simp [scalarPoint, y, sub_eq_add_neg]
       rw [directionalDifferenceQuotientAt, hstepToY]
       simp [f, primitive_apply_scalarPoint]
     by_cases hyDom : y ∈ scalarEffectiveDomain f
@@ -1125,7 +1125,7 @@ theorem leftDerivative_le_profile_of_finite
               have hyEq : x - y = t := by
                 dsimp [y]
                 ring
-              simp [hyEq, mul_comm]
+              simp [hyEq]
       have hyFiniteF : f (scalarPoint y) ≠ (⊤ : EReal) ∧ f (scalarPoint y) ≠ (⊥ : EReal) := by
         refine ⟨?_, ?_⟩
         · exact (mem_scalarEffectiveDomain.mp hyDom).ne
@@ -1434,8 +1434,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_right
           φ a (u n) (huDom n)).2
       have hConst :
           IntervalIntegrable (fun _ : ℝ => c) MeasureTheory.volume a (u n) := by
-        simpa using (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => c)
-          MeasureTheory.volume a (u n))
+        simp
       have hPsi : IntervalIntegrable ψ MeasureTheory.volume a (u n) := hInt.sub hConst
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (hu_a n).le] at hPsi
       simpa [ψ] using hPsi
@@ -1500,12 +1499,11 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_right
             I - c * (u n - a) := by
         have hConstInt :
             IntervalIntegrable (fun _ : ℝ => c) MeasureTheory.volume a (u n) := by
-          simpa using (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => c)
-            MeasureTheory.volume a (u n))
+          simp
         have hConstEval :
             ∫ t in a..u n, (fun _ : ℝ => c) t = c * (u n - a) := by
           rw [intervalIntegral.integral_const]
-          simpa [smul_eq_mul, sub_mul, mul_comm]
+          simp [smul_eq_mul, mul_comm]
         rw [show ψ = fun t : ℝ => (φ t).toReal - (fun _ : ℝ => c) t by
           funext t
           simp [ψ]]
@@ -1539,8 +1537,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_right
           (I := b.toReal + |c| * (x - a)) (a := a) (b₀ := x)
           (f := ψ) hfi hu_tend hbound
     have hConstOn : MeasureTheory.IntegrableOn (fun _ : ℝ => c) (Set.Ioc a x) := by
-      simpa using
-        (MeasureTheory.integrableOn_const (s := Set.Ioc a x) (C := c) (μ := MeasureTheory.volume))
+      simp
     have hToRealOn :
         MeasureTheory.IntegrableOn (fun t : ℝ => (φ t).toReal) (Set.Ioc a x) := by
       have hEq :
@@ -1670,8 +1667,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_left
           φ a (u n) (huDom n)).2.symm
       have hConst :
           IntervalIntegrable (fun _ : ℝ => c) MeasureTheory.volume (u n) a := by
-        simpa using (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => c)
-          MeasureTheory.volume (u n) a)
+        simp
       have hPsi : IntervalIntegrable ψ MeasureTheory.volume (u n) a := hConst.sub hInt
       rw [intervalIntegrable_iff_integrableOn_Ioc_of_le (hu_a n).le] at hPsi
       simpa [ψ] using hPsi
@@ -1735,8 +1731,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_left
           ∫ t in u n..a, ψ t = c * (a - u n) + I := by
         have hConstInt :
             IntervalIntegrable (fun _ : ℝ => c) MeasureTheory.volume (u n) a := by
-          simpa using (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => c)
-            MeasureTheory.volume (u n) a)
+          simp
         have hConstEval :
             ∫ t in u n..a, (fun _ : ℝ => c) t = c * (a - u n) := by
           rw [intervalIntegral.integral_const]
@@ -1778,8 +1773,7 @@ theorem lowerSemicontinuousAt_intervalIntegralPrimitive_of_left
           (I := b.toReal + |c| * (a - x)) (a := u) (a₀ := x) (b := a)
           (f := ψ) hfi hu_tend hbound
     have hConstOn : MeasureTheory.IntegrableOn (fun _ : ℝ => c) (Set.Ioc x a) := by
-      simpa using
-        (MeasureTheory.integrableOn_const (s := Set.Ioc x a) (C := c) (μ := MeasureTheory.volume))
+      simp
     have hToRealOn :
         MeasureTheory.IntegrableOn (fun t : ℝ => (φ t).toReal) (Set.Ioc x a) := by
       have hEq :

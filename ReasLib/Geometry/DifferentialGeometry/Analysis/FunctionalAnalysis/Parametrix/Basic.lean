@@ -26,57 +26,27 @@ def localParametrix
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U) (R : U →L[ℝ] X) : Y →L[ℝ] X :=
   R.comp (H.comp E)
 
-def localErrorTerm
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U) (C : U →L[ℝ] Y) : Y →L[ℝ] Y :=
-  C.comp (H.comp E)
-
-def principalError
+/-- An error term factored through an intermediate normed space. -/
+def factoredErrorTerm {J : Type*} [NormedAddCommGroup J] [NormedSpace ℝ J]
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₂ : U →L[ℝ] J₂) (C₂ : J₂ →L[ℝ] Y) : Y →L[ℝ] Y :=
-  C₂.comp (D₂.comp (H.comp E))
+    (D : U →L[ℝ] J) (C : J →L[ℝ] Y) : Y →L[ℝ] Y :=
+  C.comp (localParametrix E H D)
 
-def lowerError
+/-- The two components of a parametrix error obey the same bound. -/
+theorem factoredErrorTerm_le {J : Type*} [NormedAddCommGroup J] [NormedSpace ℝ J]
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y) : Y →L[ℝ] Y :=
-  C₁₀.comp (D₁₀.comp (H.comp E))
+    (D : U →L[ℝ] J) (C : J →L[ℝ] Y)
+    {δ K : ℝ} (hδ : 0 ≤ δ)
+    (hC : ‖C‖ ≤ δ) (hD : ‖D.comp (H.comp E)‖ ≤ K) :
+    ‖factoredErrorTerm E H D C‖ ≤ δ * K :=
+  (ContinuousLinearMap.opNorm_comp_le C (D.comp (H.comp E))).trans
+    (mul_le_mul hC hD (norm_nonneg _) hδ)
 
 def factoredError
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
     (D₂ : U →L[ℝ] J₂) (C₂ : J₂ →L[ℝ] Y)
     (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y) : Y →L[ℝ] Y :=
-  principalError E H D₂ C₂ + lowerError E H D₁₀ C₁₀
-
-theorem principalError_norm
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₂ : U →L[ℝ] J₂) (C₂ : J₂ →L[ℝ] Y) :
-    ‖principalError E H D₂ C₂‖ ≤
-      ‖C₂‖ * ‖D₂.comp (H.comp E)‖ :=
-  ContinuousLinearMap.opNorm_comp_le _ _
-
-theorem principalError_le
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₂ : U →L[ℝ] J₂) (C₂ : J₂ →L[ℝ] Y)
-    {δ₂ K₂ : ℝ} (hδ₂ : 0 ≤ δ₂)
-    (hC₂ : ‖C₂‖ ≤ δ₂) (hD₂ : ‖D₂.comp (H.comp E)‖ ≤ K₂) :
-    ‖principalError E H D₂ C₂‖ ≤ δ₂ * K₂ := by
-  refine (principalError_norm E H D₂ C₂).trans ?_
-  exact mul_le_mul hC₂ hD₂ (norm_nonneg _) hδ₂
-
-theorem lowerError_norm
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y) :
-    ‖lowerError E H D₁₀ C₁₀‖ ≤
-      ‖C₁₀‖ * ‖D₁₀.comp (H.comp E)‖ :=
-  ContinuousLinearMap.opNorm_comp_le _ _
-
-theorem lowerError_le
-    (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
-    (D₁₀ : U →L[ℝ] J₁₀) (C₁₀ : J₁₀ →L[ℝ] Y)
-    {δ₁₀ K₁₀ : ℝ} (hδ₁₀ : 0 ≤ δ₁₀)
-    (hC₁₀ : ‖C₁₀‖ ≤ δ₁₀) (hD₁₀ : ‖D₁₀.comp (H.comp E)‖ ≤ K₁₀) :
-    ‖lowerError E H D₁₀ C₁₀‖ ≤ δ₁₀ * K₁₀ := by
-  refine (lowerError_norm E H D₁₀ C₁₀).trans ?_
-  exact mul_le_mul hC₁₀ hD₁₀ (norm_nonneg _) hδ₁₀
+  factoredErrorTerm E H D₂ C₂ + factoredErrorTerm E H D₁₀ C₁₀
 
 theorem factoredError_norm
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
@@ -87,8 +57,8 @@ theorem factoredError_norm
         ‖C₁₀‖ * ‖D₁₀.comp (H.comp E)‖ := by
   rw [factoredError]
   exact (norm_add_le _ _).trans
-    (add_le_add (principalError_norm E H D₂ C₂)
-      (lowerError_norm E H D₁₀ C₁₀))
+    (add_le_add (ContinuousLinearMap.opNorm_comp_le C₂ (D₂.comp (H.comp E)))
+      (ContinuousLinearMap.opNorm_comp_le C₁₀ (D₁₀.comp (H.comp E))))
 
 theorem factoredError_le
     (E : Y →L[ℝ] V) (H : V →L[ℝ] U)
@@ -102,8 +72,8 @@ theorem factoredError_le
   rw [factoredError]
   exact (norm_add_le _ _).trans
     (add_le_add
-      (principalError_le E H D₂ C₂ hδ₂ hC₂ hD₂)
-      (lowerError_le E H D₁₀ C₁₀ hδ₁₀ hC₁₀ hD₁₀))
+      (factoredErrorTerm_le E H D₂ C₂ hδ₂ hC₂ hD₂)
+      (factoredErrorTerm_le E H D₁₀ C₁₀ hδ₁₀ hC₁₀ hD₁₀))
 
 def lowerTime (C K : ℝ) : ℝ :=
   min 1 ((1 / (8 * (C + 1) * (K + 1))) ^ 2)
@@ -153,8 +123,8 @@ theorem norm_lowerError_lt_quarter
     (hτ : τ ≤ lowerTime C K)
     (hC₁₀ : ‖C₁₀‖ ≤ C)
     (hD₁₀ : ‖D₁₀.comp (H.comp E)‖ ≤ K * Real.sqrt τ) :
-    ‖lowerError E H D₁₀ C₁₀‖ < (1 : ℝ) / 4 := by
-  exact (lowerError_le E H D₁₀ C₁₀ hC hC₁₀ hD₁₀).trans_lt
+    ‖factoredErrorTerm E H D₁₀ C₁₀‖ < (1 : ℝ) / 4 := by
+  exact (factoredErrorTerm_le E H D₁₀ C₁₀ hC hC₁₀ hD₁₀).trans_lt
     (lowerTime_small hC hK hτ)
 
 def chartProjection (E : X →L[ℝ] U) (R : U →L[ℝ] X) : U →L[ℝ] U :=
@@ -180,12 +150,12 @@ theorem retractParametrix
     (hLH : L.comp H = ContinuousLinearMap.id ℝ V)
     (hRE : RF.comp E = ContinuousLinearMap.id ℝ Y) :
     T.comp (localParametrix E H R) =
-      ContinuousLinearMap.id ℝ Y + localErrorTerm E H C := by
+      ContinuousLinearMap.id ℝ Y + localParametrix E H C := by
   ext y
   have hTRy := congrArg (fun A : U →L[ℝ] Y => A (H (E y))) hTR
   have hLHy := congrArg (fun A : V →L[ℝ] V => A (E y)) hLH
   have hREy := congrArg (fun A : Y →L[ℝ] Y => A y) hRE
-  simp only [localParametrix, localErrorTerm,
+  simp only [localParametrix,
     ContinuousLinearMap.comp_apply, add_apply,
     ContinuousLinearMap.id_apply]
   simp only [ContinuousLinearMap.comp_apply, add_apply] at hTRy
@@ -201,13 +171,13 @@ theorem retractParam_split
     (hLH : L.comp H = ContinuousLinearMap.id ℝ V)
     (hRE : RF.comp E = ContinuousLinearMap.id ℝ Y) :
     T.comp (localParametrix E H R) =
-      ContinuousLinearMap.id ℝ Y + localErrorTerm E H C₂ +
-        localErrorTerm E H C₁₀ := by
+      ContinuousLinearMap.id ℝ Y + localParametrix E H C₂ +
+        localParametrix E H C₁₀ := by
   ext y
   have hTRy := congrArg (fun A : U →L[ℝ] Y => A (H (E y))) hTR
   have hLHy := congrArg (fun A : V →L[ℝ] V => A (E y)) hLH
   have hREy := congrArg (fun A : Y →L[ℝ] Y => A y) hRE
-  simp only [localParametrix, localErrorTerm,
+  simp only [localParametrix,
     ContinuousLinearMap.comp_apply, add_apply,
     ContinuousLinearMap.id_apply]
   simp only [ContinuousLinearMap.comp_apply, add_apply] at hTRy
@@ -228,7 +198,7 @@ theorem retractParam_factor
         factoredError E H D₂ C₂ D₁₀ C₁₀ := by
   have h := retractParam_split T R E RF L H
     (C₂.comp D₂) (C₁₀.comp D₁₀) hTR hLH hRE
-  simpa only [factoredError, principalError, lowerError, localErrorTerm,
+  simpa only [factoredError, factoredErrorTerm, localParametrix,
     ContinuousLinearMap.comp_assoc, add_assoc] using h
 def parametrixError (T : X →L[ℝ] Y) (Q : Y →L[ℝ] X) : Y →L[ℝ] Y :=
   T.comp Q - ContinuousLinearMap.id ℝ Y

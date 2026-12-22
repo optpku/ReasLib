@@ -146,7 +146,7 @@ open scoped ContDiff Topology ENNReal NNReal InnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-private theorem norm_plane_map_sq_le_columns
+protected theorem Internal.norm_plane_map_sq_le_columns
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
     ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
@@ -242,7 +242,7 @@ theorem exists_smooth_lipschitz_convex_approximation_tendsto_energy_on_subsets
       _ ≤ ∫ x, 2 * (‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 +
           ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2) ∂μ :=
         integral_mono hdLp.integrable_sq ((hj0.add hj1).const_mul 2)
-          (fun x => norm_plane_map_sq_le_columns _)
+          (fun x => Internal.norm_plane_map_sq_le_columns _)
       _ = 2 * (∑ j : Fin 2, ∫ x in closedBall c a,
           ‖fderiv ℝ (v n) x (EuclideanSpace.single j 1)‖ ^ 2) := by
         rw [integral_const_mul, integral_add hj0 hj1, Fin.sum_univ_two]

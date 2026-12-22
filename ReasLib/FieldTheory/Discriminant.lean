@@ -72,7 +72,7 @@ theorem mk_eq_zero_iff {a : K} : mk K a = zero K ↔ a = 0 := by
 /-- A representative is outside the zero class exactly when it is nonzero. -/
 @[simp]
 theorem mk_ne_zero_iff {a : K} : mk K a ≠ zero K ↔ a ≠ 0 := by
-  simpa only [ne_eq, mk_eq_zero_iff]
+  simp only [ne_eq, mk_eq_zero_iff]
 
 /-- A representative belongs to the unit class exactly when it is a square of a unit. -/
 theorem mk_eq_one_iff {a : K} :
@@ -93,7 +93,7 @@ private theorem squareClassWithZero_eq_of_basis_discr {ι : Type w} [Fintype ι]
   let b₀ : Basis ι K L := b'.reindex e.symm
   have hdet : IsUnit (b₀.toMatrix b).det := by
     -- Local instance justification (proof-local temporary data): this particular change-of-basis matrix supplies the invertibility hypothesis for its determinant.
-    letI := Basis.invertibleToMatrix b₀ b
+    let := Basis.invertibleToMatrix b₀ b
     exact Matrix.isUnit_det_of_invertible (b₀.toMatrix b)
   rw [SquareClassWithZero.mk_eq_mk_iff]
   refine ⟨hdet.unit, ?_⟩

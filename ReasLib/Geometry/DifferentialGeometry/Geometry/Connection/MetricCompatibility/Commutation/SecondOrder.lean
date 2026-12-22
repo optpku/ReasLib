@@ -11,11 +11,9 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
     CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -260,7 +258,7 @@ lemma covGrad_covDeriv_innerSlot_secondOrder_eq_abstract
   rw [show (fun y : M => tensorSecondCovDeriv (I := I) g 0 s B B
         (fun z : M => S.toSection z) y) = (fun y : M => σ y) from
     funext (fun y => (hσapp y).symm)]
-  rw [covDeriv_unit_eval_eq (I := I) (M := M) g s σ x (w x)]
+  rw [tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g s σ x (w x)]
   rw [show (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from σ y)
         (unitZeroSec (I := I) (M := M) y)) =
       (fun y : M => nab.toFun (covApply nab B V) y (B y) - nab.toFun V y

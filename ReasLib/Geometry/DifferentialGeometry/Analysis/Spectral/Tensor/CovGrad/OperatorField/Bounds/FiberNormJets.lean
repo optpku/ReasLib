@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Op
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.SliceBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq_eq_sum_component_sq_of_basis
   coframeS coframeS_apply fiberNormSqComponent
@@ -756,24 +757,6 @@ private lemma diagonalGrid_step_le (n : ℝ) (hn : 0 ≤ n) (j : ℕ) (cΦ cW : 
         exact mul_le_mul_of_nonneg_left hB hn
     _ = (n + 1) * D := by ring
 
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-theorem riemannianFiberNormSq_iteratedCovGrad_order_congr (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) {n n' : ℕ} (h : n = n') (S : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + n) x
-        ((iteratedCovGrad (I := I) g r s n S).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + n') x
-        ((iteratedCovGrad (I := I) g r s n' S).toSection x) := by
-  subst h; rfl
-
-omit [BoundarylessManifold I M] [CompleteSpace E] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private lemma iteratedCovGrad_zero_arg (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    iteratedCovGrad (I := I) g r s m (0 : SmoothCcTensor g r s) = 0 := by
-  induction m with
-  | zero => rfl
-  | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
-
 omit [SigmaCompactSpace M] [CompleteSpace E] in
 /-- The exact binomial multiplicity controls each term of the iterated
 Leibniz formula. Every slot extension costs a factor of the dimension in
@@ -823,7 +806,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi
               (show i - (j + 1) + (1 + m) = i - j + m by omega) Φ x, mul_assoc] at hrec
             exact le_trans (riemannianFiberNormSq_iteratedCovGrad_comp g (b + (j + 1)) (c + i)
               1 m P x).le hrec
-        · rw [iteratedCovGrad_zero_arg, SmoothCcTensor.toSection_zero]
+        · rw [Analysis.Sobolev.iteratedCovGrad_zero_section, SmoothCcTensor.toSection_zero]
           change riemannianFiberNormSq g _ _ x 0 ≤ _
           rw [riemannianFiberNormSq_zero]
           positivity
@@ -1007,7 +990,6 @@ private theorem sum_sq_matrix_action_cons_le {ι : Type*} [Fintype ι] [Decidabl
   simp_rw [hrow]
   rw [Fintype.sum_fin_cons, Fintype.sum_fin_cons (n := b) (fun P => W P ^ 2), Finset.mul_sum]
   exact Finset.sum_le_sum fun i _ => hA (fun P => W (Fin.cons i P))
-
 
 omit [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] [CompleteSpace E] in

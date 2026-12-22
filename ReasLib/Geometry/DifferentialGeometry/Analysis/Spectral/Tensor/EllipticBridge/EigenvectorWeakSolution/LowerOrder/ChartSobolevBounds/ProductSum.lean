@@ -154,7 +154,6 @@ lemma wkpNorm_finsetSum_le_const_mul_atomSum
     ENNReal.ofReal_natCast, mul_assoc]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hu_w1p _hu_w1p (since := "2026-12-15")]
 lemma hasWeakPartialDeriv_ae_zero_off_of_ae_zero_off
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     (k : Fin (Module.finrank ℝ E))

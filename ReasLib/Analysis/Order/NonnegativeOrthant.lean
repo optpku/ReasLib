@@ -49,8 +49,7 @@ public theorem polar_cone_nonnegative_orthant_eq_image_nonpositive_orthant (n : 
 
 /-- The support function of the nonnegative orthant is the indicator of its
 Euclidean-dual nonpositive orthant. -/
-public theorem support_function_nonnegative_orthant_eq_indicator_nonpositive_dual_orthant
-    (n : ℕ) :
+public theorem support_function_eq_indicator_nonpositive (n : ℕ) :
     SupportFunction.support_function (Set.Ici (0 : Fin n → ℝ)) =
       δ_(dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ)) := by
   calc
@@ -65,13 +64,6 @@ public theorem support_function_nonnegative_orthant_eq_indicator_nonpositive_dua
     _ = δ_(dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ)) := by
           congr 1
           simpa using polar_cone_nonnegative_orthant_eq_image_nonpositive_orthant n
-
-/-- The support function of the nonnegative orthant equals the indicator of the
-image of the nonpositive orthant under the dot-product equivalence to the dual space. -/
-public theorem support_function_eq_indicator_nonpositive (n : ℕ) :
-    SupportFunction.support_function (Set.Ici (0 : Fin n → ℝ)) =
-      δ_(dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ)) :=
-  support_function_nonnegative_orthant_eq_indicator_nonpositive_dual_orthant n
 
 open scoped Pointwise RealInnerProductSpace
 
@@ -91,7 +83,6 @@ private lemma mem_pointedConeDual_negInner_iff (n : ℕ)
     have hxy : ⟪x, y⟫ ≤ 0 := hy x hx
     have hneg : 0 ≤ -⟪x, y⟫ := (neg_nonneg).2 hxy
     simpa [LinearMap.neg_apply, innerₗ_apply_apply] using hneg
-
 
 /-- A vector in the dual cone of the nonnegative orthant has all coordinates nonpositive. -/
 private lemma coord_nonpos_of_mem_dual_nonnegOrthant (n : ℕ) (y : EuclideanSpace ℝ (Fin n))
@@ -114,10 +105,9 @@ private lemma coord_nonpos_of_mem_dual_nonnegOrthant (n : ℕ) (y : EuclideanSpa
     intro j
     by_cases h : j = i
     · subst h; simp
-    · simp [PiLp.single_apply, h]
+    · simp [h]
   have hinner : ⟪EuclideanSpace.single i (1 : ℝ), y⟫ ≤ 0 := hy' _ hxmem
   simpa [EuclideanSpace.inner_single_left] using hinner
-
 
 /-- Membership in the negation of the nonnegative orthant is coordinatewise nonpositivity. -/
 private lemma mem_neg_nonnegOrthant_iff_coord_nonpos (n : ℕ) (y : EuclideanSpace ℝ (Fin n)) :
@@ -125,7 +115,6 @@ private lemma mem_neg_nonnegOrthant_iff_coord_nonpos (n : ℕ) (y : EuclideanSpa
       ∀ i, y i ≤ 0 := by
   classical
   constructor <;> intro hy <;> simpa using hy
-
 
 /-- If `x` has nonnegative coordinates and `y` has nonpositive coordinates, then `⟪x, y⟫ ≤ 0`. -/
 private lemma inner_nonpos_of_coords_nonneg_nonpos (n : ℕ) (x y : EuclideanSpace ℝ (Fin n))

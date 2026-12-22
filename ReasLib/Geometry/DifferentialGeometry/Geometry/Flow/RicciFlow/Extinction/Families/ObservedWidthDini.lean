@@ -19,8 +19,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Extinction.Width
 
 universe u
 
-alias historyStageAt_eq_last := _root_.DifferentialGeometry.PDE.RicciFlow.Extinction.Width.historyStageAt_of_mem_final
-
 theorem historyWidth_final (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).toClosedOrientedManifold.Carrier)
@@ -36,7 +34,7 @@ theorem historyWidth_final (H : ObservedHistory.{u})
       (historyStageMetric H (historyStageAt H t) t.1)
       ((finiteAncestorChain H terminal).component (historyStageAt H t))
       (rfs_simply_connected_history H h0 (historyStageAt H t) _) = _
-  rw [historyStageAt_eq_last H t ht]
+  rw [historyStageAt_of_mem_final H t ht]
   simp only [historyStageMetric, Fin.lastCases_last, dite_eq_left hfin]
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.Width
@@ -124,7 +122,7 @@ theorem componentHalfScalar_le_of_scalarLowerBound_final {H : ObservedHistory.{u
         (le_trans (H.time_strictMono.monotone (Fin.zero_le _)) ht.1),
       ht.2⟩
   have hstage : historyStageAt H (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) =
-      Fin.last H.eventCount := historyStageAt_eq_last H ⟨t, htIcc⟩ ht.1
+      Fin.last H.eventCount := historyStageAt_of_mem_final H ⟨t, htIcc⟩ ht.1
   have h0 := componentHalfScalar_le_of_scalarLowerBound (H := H) (terminal := terminal) (c := c)
     hc hscalar (⟨t, htIcc⟩ : Icc (0 : ℝ) H.horizon) htE
   rw [hstage] at h0
@@ -227,7 +225,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
   · have hdomain : t ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
       have hm := historyStageAt_mem H T
       rw [hi] at hm
-      simpa only [historyStageDomain, Fin.lastCases_castSucc] using hm
+      simpa only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hm
     let W : ℝ → ℝ := fun s => componentWidth (H.stage i.castSucc)
       ((H.event i).incoming.flow.base.metric (horizonClamp H.horizon s))
       ((finiteAncestorChain H terminal).component i.castSucc)
@@ -245,7 +243,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       have hIco : s ∈ Ico (H.time i.castSucc) (H.time i.succ) := by
         have hmem' := historyStageAt_mem H (⟨s, hmem⟩ : Icc (0 : ℝ) H.horizon)
         rw [hs'] at hmem'
-        simpa only [historyStageDomain, Fin.lastCases_castSucc] using hmem'
+        simpa only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_castSucc] using hmem'
       change historyWidth H h0 terminal (⟨horizonClamp H.horizon s,
         horizonClamp_mem H.horizon_nonneg s⟩ : Icc (0 : ℝ) H.horizon) = W s
       simp only [W]
@@ -292,7 +290,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
   · have hdomain : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
       have hm := historyStageAt_mem H T
       rw [hi] at hm
-      simpa only [historyStageDomain, Fin.lastCases_last] using hm
+      simpa only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_last] using hm
     have hfin : H.time (Fin.last H.eventCount) < H.horizon := lt_of_le_of_lt hdomain.1 htm.2
     let W : ℝ → ℝ := fun s => componentWidth (H.stage (Fin.last H.eventCount))
       ((H.finalSlab hfin).flow.base.metric (horizonClamp H.horizon s))
@@ -313,7 +311,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
         have hmem' := historyStageAt_mem H (⟨s, hmem⟩ : Icc (0 : ℝ) H.horizon)
         rw [hs'] at hmem'
         have hmem'' := hmem'
-        simp only [historyStageDomain, Fin.lastCases_last, Set.mem_Icc] at hmem''
+        simp only [DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory.stageDomain, Fin.lastCases_last, Set.mem_Icc] at hmem''
         exact hmem''.1
       change historyWidth H h0 terminal (⟨horizonClamp H.horizon s,
         horizonClamp_mem H.horizon_nonneg s⟩ : Icc (0 : ℝ) H.horizon) = W s

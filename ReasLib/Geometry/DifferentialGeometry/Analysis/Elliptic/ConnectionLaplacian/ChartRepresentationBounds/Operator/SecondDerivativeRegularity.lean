@@ -39,7 +39,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-private lemma raw_reprT_contDiffOn_goodSet
+theorem rawTensorRepr_chart_pulled_contDiffOn_goodSet_image
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s) :
     ContDiffOn ℝ ∞
@@ -136,18 +136,6 @@ private lemma raw_reprT_contDiffOn_goodSet
   rcases hz with ⟨x', hx'_good, rfl⟩
   exact interior_subset
     (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx'_good)
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-theorem rawTensorRepr_chart_pulled_contDiffOn_goodSet_image
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s) :
-    ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M =>
-            (rawTensorConnLapSmooth (I := I) g r s T).toSection y) ∘
-        (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-  raw_reprT_contDiffOn_goodSet (I := I) (M := M) g r s α T
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 theorem rawTensorRepr_chart_pulled_contDiffAt_goodSet

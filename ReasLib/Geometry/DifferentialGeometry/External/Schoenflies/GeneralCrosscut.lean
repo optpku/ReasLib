@@ -94,8 +94,8 @@ theorem IsArcBetween.not_subset_pair (h : IsArcBetween A p q) : ¬ A ⊆ ({p, q}
   have hmem := hsub (mem_image_of_mem f hhalf)
   simp only [mem_insert_iff, mem_singleton_iff] at hmem
   rcases hmem with h' | h'
-  · exact absurd (hi hhalf zero_mem_I h') (by norm_num)
-  · exact absurd (hi hhalf one_mem_I h') (by norm_num)
+  · exact absurd (hi hhalf unitInterval.zero_mem h') (by norm_num)
+  · exact absurd (hi hhalf unitInterval.one_mem h') (by norm_num)
 
 /-! ### The configuration
 

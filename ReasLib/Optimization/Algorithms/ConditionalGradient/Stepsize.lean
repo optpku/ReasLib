@@ -102,8 +102,7 @@ theorem conditional_gradient_adaptive_stepsize_mem_Icc
     {Sx : ℝ} (hSx : 0 ≤ Sx) (Lf : NNReal) (x p : E) :
     conditional_gradient_adaptive_stepsize Sx Lf x p ∈ Set.Icc (0 : ℝ) 1 := by
   by_cases hdeg : ‖p - x‖ = 0 ∨ Lf = 0
-  · simpa [Set.mem_Icc, conditional_gradient_adaptive_stepsize, ite_eq_left hdeg] using
-      (show (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 by constructor <;> norm_num)
+  · simp [Set.mem_Icc, conditional_gradient_adaptive_stepsize, ite_eq_left hdeg]
   · have hLf_nonneg : 0 ≤ (Lf : ℝ) := by exact_mod_cast Lf.2
     have hdiv_nonneg :
         0 ≤ Sx / ((Lf : ℝ) * ‖p - x‖ ^ (2 : ℕ)) := by
@@ -137,4 +136,3 @@ def conditional_gradient_exact_line_search_stepsizes
     simp [conditional_gradient_exact_line_search_stepsizes]
 
 end
-

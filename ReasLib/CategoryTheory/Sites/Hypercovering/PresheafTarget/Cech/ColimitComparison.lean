@@ -41,7 +41,7 @@ variable [HasExt.{max u v w} (Sheaf J AddCommGrpCat.{max w v})]
 abbrev liftedTargetCohomology (G : Cᵒᵖ ⥤ Type (max w v)) (i : ℕ) :
     Sheaf J AddCommGrpCat.{max w v} ⥤
       AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)} :=
-  degreeComparisonTarget (J := J) G i ⋙ universeLift.{max u v w}
+  degreeComparisonTarget (J := J) G i ⋙ AddCommGrpCat.uliftFunctor.{max (u + 1) (v + 1) (w + 1), max u v w}
 
 end Comparison
 

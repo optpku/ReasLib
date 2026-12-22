@@ -23,12 +23,6 @@ private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private instance : MeasurableSpace S2 := borel S2
 private instance : BorelSpace S2 := ⟨rfl⟩
 
-private theorem cast_measure_apply {X : Type*} {m₁ m₂ : MeasurableSpace X}
-    (hm : m₁ = m₂) (μ : @Measure X m₁) (S : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) S = μ S := by
-  cases hm
-  rfl
-
 theorem riemannianVolumeMeasure_roundCylinder_interval (a b : ℝ) :
     riemannianVolumeMeasure ((𝓡 2).prod 𝓘(ℝ)) (S2 × ℝ)
       (Metric.roundCylinderMetric (E := E3) (n := 2)) (univ ×ˢ Icc a b) =

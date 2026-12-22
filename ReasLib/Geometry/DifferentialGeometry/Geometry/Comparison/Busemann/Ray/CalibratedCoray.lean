@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Distance.MinimizingGeodesic
 import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.Busemann.Ray
 import ReasLib.Geometry.DifferentialGeometry.Topology.MetricSpace.GeodesicLine.Limit
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
@@ -35,14 +36,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 theorem lipschitzWith_one_intrinsicGeodesic
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u : TangentSpace I p) (hu : g.inner p u u = 1) :
@@ -54,7 +47,7 @@ theorem lipschitzWith_one_intrinsicGeodesic
     rw [hu, Real.sqrt_one, one_mul] at h
     have hr := ENNReal.toReal_mono ENNReal.ofReal_ne_top h
     rwa [ENNReal.toReal_ofReal (sub_nonneg.mpr hst),
-      riemannian_toReal_eq_dist (I := I)] at hr
+      riemannianEDist_toReal_eq_dist (I := I)] at hr
   apply LipschitzWith.of_dist_le_mul
   intro s t
   rcases le_total s t with hst | hts
@@ -62,34 +55,6 @@ theorem lipschitzWith_one_intrinsicGeodesic
       abs_of_nonpos (sub_nonpos.mpr hst), neg_sub] using hbound s t hst
   · simpa only [NNReal.coe_one, one_mul, Real.dist_eq,
       abs_of_nonneg (sub_nonneg.mpr hts), dist_comm] using hbound t s hts
-
-private theorem unit_minimizing_initial
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p q : M) (hd : 0 < dist p q) :
-    ∃ u : TangentSpace I p, g.inner p u u = 1 ∧
-      intrinsicGeodesic (I := I) g hEnorm p u (dist p q) = q := by
-  have hfin : riemannianEDist I p q ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := I)]
-    exact edist_ne_top p q
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p q hfin
-  rw [riemannian_toReal_eq_dist (I := I)] at hlen
-  let d : ℝ := dist p q
-  let u : TangentSpace I p := d⁻¹ • v
-  have hsq : g.inner p v v = d ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
-  have hu : g.inner p u u = 1 := by
-    dsimp only [u]
-    rw [gInner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,
-      inv_mul_cancel₀ hd.ne', one_pow]
-  have hsmul : d • u = v := by
-    dsimp only [u]
-    rw [smul_smul, mul_inv_cancel₀ hd.ne', one_smul]
-  refine ⟨u, hu, ?_⟩
-  calc
-    _ = expMapIntrinsic (I := I) g hEnorm p (d • u) := by
-      rw [expMapIntrinsic_def]
-      exact (intrinsicGeodesic_smul (I := I) g hEnorm p u d).symm
-    _ = q := by rw [hsmul, hv]
 
 theorem exists_calibrated_intrinsic_ray
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -126,10 +91,10 @@ theorem exists_calibrated_intrinsic_ray
     have hcast : (N : ℝ) ≤ n := Nat.cast_le.mpr hn
     linarith [dist_nonneg (x := p) (y := c 0)]
   choose v hunit hend using fun n =>
-    unit_minimizing_initial (I := I) g hEnorm p (c (t n)) (hdpos n)
+    soul_unit_minimizing_initial (I := I) g hEnorm p (c (t n)) (hdpos n)
   have hmin (n : ℕ) : (riemannianEDist I p
       (intrinsicGeodesic (I := I) g hEnorm p (v n) (d n))).toReal = d n := by
-    rw [hend n, riemannian_toReal_eq_dist (I := I)]
+    rw [hend n, riemannianEDist_toReal_eq_dist (I := I)]
   obtain ⟨u, hu, phi, hphi, hlim, hray⟩ :=
     exists_minimizing_ray_subsequence (I := I) g hEnorm p v d hunit hdpos hmin hd
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
@@ -137,7 +102,7 @@ theorem exists_calibrated_intrinsic_ray
   have hgammaLip : LipschitzWith 1 gamma :=
     lipschitzWith_one_intrinsicGeodesic (I := I) g hEnorm p u hu
   have hradial (s : ℝ) (hs : 0 ≤ s) : dist (gamma 0) (gamma s) = s := by
-    rw [hgamma0, ← riemannian_toReal_eq_dist (I := I), hray s hs,
+    rw [hgamma0, ← riemannianEDist_toReal_eq_dist (I := I), hray s hs,
       ENNReal.toReal_ofReal hs]
   have hiso : Isometry (fun s : ℝ≥0 => gamma (s : ℝ)) := by
     apply Isometry.of_dist_eq

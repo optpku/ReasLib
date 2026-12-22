@@ -234,7 +234,7 @@ theorem restoringDerivative {γ : ℝ} (hγ : 2 < γ) :
     rw [div_div_eq_mul_div, div_one]
     calc
       γ * ((1 + 1 / e * root) * e) - 1 / e =
-          γ * e + (γ * root - 1 / e) := by field_simp [he₀] <;> ring
+          γ * e + (γ * root - 1 / e) := by field_simp [he₀]; ring
       _ = γ * e := by rw [hprod, sub_self, add_zero]
   have hEven : (evenState 1 1 (separation γ)).1 *
       Normalized.slope (evenState 1 1 (separation γ)) -

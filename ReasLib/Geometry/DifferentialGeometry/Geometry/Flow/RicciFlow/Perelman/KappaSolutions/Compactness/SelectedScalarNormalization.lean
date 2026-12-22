@@ -21,17 +21,18 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-attribute [local instance] pointedScalarManifoldOne pointedScalarLimitTopology
-  pointedScalarLimitCharted pointedScalarLimitSmooth pointedScalarLimitT2 pointedScalarLimitSigma
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] pointedScalarLimitCharted pointedScalarLimitSmooth pointedScalarLimitT2
+  pointedScalarLimitSigma
 section NormalizedTerminalSequence
 
 variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance pointedScalarFlowTopology : TopologicalSpace F.M := F.topology
-local instance pointedScalarFlowCharted : ChartedSpace H F.M := F.charted
-local instance pointedScalarFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance pointedScalarFlowT2 : T2Space F.M := F.t2
-local instance pointedScalarFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem terminalCurvatureNormalizedFlowSeq_limit_scalar_base_one
     {kappa : ℝ} (hK : KLim kappa F) (x : ℕ → F.M)

@@ -64,9 +64,9 @@ private theorem indicator_dotProduct
     (a : Fin n → ℕ)
     (C : Finset (Fin n))
     (x : Fin n → ℝ) :
-    cover_indicator (extend a C) ⬝ᵥ x =
+    Finset.indicatorVector (extend a C) ⬝ᵥ x =
       (extend a C).sum fun j ↦ x j := by
-  exact coverIndicator_dot_eq_sum (extend a C) x
+  exact Finset.indicatorVector_dotProduct (extend a C) x
 
 /-- The equality face cut out from the knapsack polytope by the extended cover inequality
 attached to `C`, viewed as the equality slice `face_set`. -/
@@ -76,7 +76,7 @@ abbrev face
     (C : Finset (Fin n)) : Set (Fin n → ℝ) :=
   face_set
     (zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ))
-    (cover_indicator (extend a C))
+    (Finset.indicatorVector (extend a C))
     (cover_inequality_rhs C)
 
 /-- Membership in `face a b C` means belonging to the knapsack polytope and
@@ -88,15 +88,15 @@ theorem mem_face_iff
     (x : Fin n → ℝ) :
     x ∈ face a b C ↔
       x ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) ∧
-        cover_indicator (extend a C) ⬝ᵥ x = cover_inequality_rhs C := by
+        Finset.indicatorVector (extend a C) ⬝ᵥ x = cover_inequality_rhs C := by
   simpa [face] using
     (mem_face_set_iff :
       x ∈ face_set
             (zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ))
-            (cover_indicator (extend a C))
+            (Finset.indicatorVector (extend a C))
             (cover_inequality_rhs C) ↔
         x ∈ zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ) ∧
-          cover_indicator (extend a C) ⬝ᵥ x = cover_inequality_rhs C)
+          Finset.indicatorVector (extend a C) ⬝ᵥ x = cover_inequality_rhs C)
 
 /-- Antitonicity lets us choose the smallest cover index as a pivot of
 maximal cover weight. -/
@@ -120,12 +120,12 @@ theorem indicator_le_coverCoeffs
     {h : Fin n}
     (hhC : h ∈ C)
     (hhmax : ∀ j ∈ C, a j ≤ a h) :
-    ∀ j, cover_indicator (extend a C) j ≤ KnapsackChvatal.coverCoeffs a C h j := by
+    ∀ j, Finset.indicatorVector (extend a C) j ≤ KnapsackChvatal.coverCoeffs a C h j := by
   classical
   intro j
   by_cases hjC : j ∈ C
   · -- On the cover both coefficient vectors equal `1`.
-    simp [cover_indicator, KnapsackChvatal.coverCoeffs_apply, mem_extend_iff, hjC]
+    simp [Finset.indicatorVector, KnapsackChvatal.coverCoeffs_apply, mem_extend_iff, hjC]
   · by_cases hjE : j ∈ extend a C
     · rcases (mem_extend_iff a C j).mp hjE with (hjC' | ⟨_, hdom⟩)
       · exact (hjC hjC').elim
@@ -141,7 +141,7 @@ theorem indicator_le_coverCoeffs
           (1 : ℝ) ≤ (Int.floor ((a j : ℝ) / (a h : ℝ)) : ℝ) := by
         exact_mod_cast hfloor_pos
       -- Every index in `E(C) \ C` gets at least coefficient `1` in the rounded pivot vector.
-      simpa [cover_indicator, KnapsackChvatal.coverCoeffs_apply, hjC, hjE] using hone_le
+      simpa [Finset.indicatorVector, KnapsackChvatal.coverCoeffs_apply, hjC, hjE] using hone_le
     · have hnot_all : ¬ ∀ i ∈ C, a i ≤ a j := by
         intro hall
         exact hjE ((mem_extend_iff a C j).mpr (Or.inr ⟨hjC, hall⟩))
@@ -158,7 +158,7 @@ theorem indicator_le_coverCoeffs
       have hfloor_zero : Int.floor ((a j : ℝ) / (a h : ℝ)) = 0 :=
         (Int.floor_eq_zero_iff).2 ⟨hratio_nonneg, hratio_lt_one⟩
       -- Outside `E(C)`, the rounded pivot vector gives coefficient `0`.
-      simp [cover_indicator, KnapsackChvatal.coverCoeffs_apply, hjC, hjE, hfloor_zero]
+      simp [Finset.indicatorVector, KnapsackChvatal.coverCoeffs_apply, hjC, hjE, hfloor_zero]
 
 /-- Every omit-one cover point remains tight for the extended cover
 inequality because the extension contains `C` and the omit-one point vanishes off `C`. -/
@@ -233,7 +233,7 @@ theorem chvatalPresentation
     IsKnapsackChvatalPresentation
       a
       b
-      (cover_indicator (extend a C))
+      (Finset.indicatorVector (extend a C))
       (C.card - 1) := by
   let _ := ha_le_b
   have hC_cover : IsKnapsackCover a b C := hC.toIsKnapsackCover
@@ -251,7 +251,7 @@ theorem chvatalPresentation
       a
       b
       (KnapsackChvatal.coverCoeffs a C h)
-      (cover_indicator (extend a C))
+      (Finset.indicatorVector (extend a C))
       (C.card - 1)
       hbase
       ?_
@@ -272,7 +272,7 @@ theorem valid_inequality
     (hC : IsMinimalKnapsackCover a b C) :
     is_valid_inequality
       (zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ))
-      (cover_indicator (extend a C))
+      (Finset.indicatorVector (extend a C))
       (cover_inequality_rhs C) := by
   rw [zero_one_knapsack_polytope_eq_convexHull, is_valid_inequality_convexHull_iff,
     is_valid_inequality_iff]
@@ -286,8 +286,8 @@ theorem valid_inequality
   have hstrict := KnapsackChvatal.dotProduct_lt_rhs_add_one
     (chvatalPresentation a b ha_pos ha_le_b ha_desc C hC) hx_nonneg hx_le_one hweight
   let m : ℕ := (extend a C).sum fun j ↦ if x j = 1 then 1 else 0
-  have hm_eq : cover_indicator (extend a C) ⬝ᵥ x = (m : ℝ) := by
-    rw [coverIndicator_dot_eq_sum]
+  have hm_eq : Finset.indicatorVector (extend a C) ⬝ᵥ x = (m : ℝ) := by
+    rw [Finset.indicatorVector_dotProduct]
     -- The binary-point support sum is an integer because every coordinate is `0` or `1`.
     calc
       (extend a C).sum x
@@ -328,18 +328,6 @@ private lemma finrank_ker_eq_sub_one {L : (Fin n → ℝ) →ₗ[ℝ] ℝ}
     simpa [f, Module.finrank_fintype_fun_eq_card] using f.finrank_ker_add_one_of_ne_zero hf
   exact Nat.eq_sub_of_add_eq hker_add_one
 
-/-- If every point of a face lies on the same exposed level set, then
-the face direction is contained in the kernel of the exposing functional. -/
-private lemma direction_le_dotProduct_ker
-    {F : Set (Fin n → ℝ)} {c x₀ : Fin n → ℝ} {δ : ℝ}
-    (hx₀ : x₀ ∈ F)
-    (hlevel : ∀ ⦃x : Fin n → ℝ⦄, x ∈ F → c ⬝ᵥ x = δ) :
-    (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductStrongDual c).toLinearMap := by
-  let _ := hx₀
-  refine (dotProductStrongDual c).toLinearMap.affineSpan_direction_le_ker_of_eq_on (b := δ) ?_
-  intro x hx
-  simpa only [ContinuousLinearMap.coe_coe, dotProductStrongDual_apply] using hlevel hx
-
 /-- Subtracting two omit-one cover points isolates the corresponding
 basis difference on the cover. -/
 private theorem omitPoint_sub_omitPoint
@@ -368,19 +356,19 @@ private theorem insert_erase_sub_omitPoint
     {j k : Fin n}
     (hj : j ∈ C)
     (hkC : k ∉ C) :
-    cover_indicator ((insert k C).erase j) - omitPoint C j = Pi.single k (1 : ℝ) := by
+    Finset.indicatorVector ((insert k C).erase j) - omitPoint C j = Pi.single k (1 : ℝ) := by
   ext m
   by_cases hmk : m = k
   · subst hmk
     have hm_ne_j : m ≠ j := fun h ↦ hkC (h.symm ▸ hj)
-    simp [cover_indicator, omitPoint, hkC, hm_ne_j]
+    simp [Finset.indicatorVector, omitPoint, hkC, hm_ne_j]
   · by_cases hmj : m = j
     · subst hmj
       have hm_ne_k : m ≠ k := fun h ↦ hkC (h ▸ hj)
-      simp [cover_indicator, omitPoint, hj, hm_ne_k]
+      simp [Finset.indicatorVector, omitPoint, hj, hm_ne_k]
     · by_cases hmC : m ∈ C
-      · simp [cover_indicator, omitPoint, hmC, hmk, hmj]
-      · simp [cover_indicator, omitPoint, hmC, hmk, hmj]
+      · simp [Finset.indicatorVector, omitPoint, hmC, hmk, hmj]
+      · simp [Finset.indicatorVector, omitPoint, hmC, hmk, hmj]
 
 /-- Erasing two cover indices and inserting one outside extension index
 isolates the corresponding basis-difference direction. -/
@@ -391,7 +379,7 @@ private theorem insert_erase_erase_sub_omitPoint
     (hs : s ∈ C)
     (hrs : r ≠ s)
     (hkC : k ∉ C) :
-    cover_indicator (((insert k C).erase r).erase s) - omitPoint C s =
+    Finset.indicatorVector (((insert k C).erase r).erase s) - omitPoint C s =
       (Pi.single k (1 : ℝ) - Pi.single r 1 : Fin n → ℝ) := by
   -- Compare the two vectors coordinatewise on the inserted index, the two erased indices,
   -- and the untouched coordinates.
@@ -400,20 +388,20 @@ private theorem insert_erase_erase_sub_omitPoint
   · subst hmk
     have hm_ne_r : m ≠ r := fun h ↦ hkC (h.symm ▸ hr)
     have hm_ne_s : m ≠ s := fun h ↦ hkC (h.symm ▸ hs)
-    simp [cover_indicator, omitPoint, hkC, hm_ne_r, hm_ne_s]
+    simp [Finset.indicatorVector, omitPoint, hkC, hm_ne_r, hm_ne_s]
   · by_cases hmr : m = r
     · subst hmr
       have hm_ne_k : m ≠ k := by simpa using hmk
       have hm_ne_s : m ≠ s := hrs
-      simp [cover_indicator, omitPoint, hr, hm_ne_k, hm_ne_s]
+      simp [Finset.indicatorVector, omitPoint, hr, hm_ne_k, hm_ne_s]
     · by_cases hms : m = s
       · subst hms
         have hm_ne_k : m ≠ k := by simpa using hmk
         have hm_ne_r : m ≠ r := by simpa [eq_comm] using hrs
-        simp [cover_indicator, omitPoint, hs, hm_ne_k, hm_ne_r]
+        simp [Finset.indicatorVector, omitPoint, hs, hm_ne_k, hm_ne_r]
       · by_cases hmC : m ∈ C
-        · simp [cover_indicator, omitPoint, hmC, hmk, hmr, hms]
-        · simp [cover_indicator, omitPoint, hmC, hmk, hmr, hms]
+        · simp [Finset.indicatorVector, omitPoint, hmC, hmk, hmr, hms]
+        · simp [Finset.indicatorVector, omitPoint, hmC, hmk, hmr, hms]
 
 /-- Inserting one outside index and erasing one cover index adds the
 outside weight to the erased-cover sum. -/
@@ -475,7 +463,7 @@ private theorem outsideWitness_mem_face
     (hℓ_out : ℓ ∉ extend a C)
     (hℓ_min : ∀ i : Fin n, i < ℓ → i ∈ extend a C)
     (hside₂ : ((insert ℓ C).erase j₁).sum a ≤ b) :
-    cover_indicator ((insert k C).erase j₁) ∈ face a b C := by
+    Finset.indicatorVector ((insert k C).erase j₁) ∈ face a b C := by
   have hkC : k ∉ C := fun hkC ↦ hkE ((mem_extend_iff a C k).mpr (Or.inl hkC))
   have hℓC : ℓ ∉ C := fun hℓC ↦ hℓ_out ((mem_extend_iff a C ℓ).mpr (Or.inl hℓC))
   have hℓ_le_k : ℓ ≤ k := by
@@ -491,20 +479,20 @@ private theorem outsideWitness_mem_face
   rw [mem_face_iff]
   refine ⟨ZeroOneKnapsack.coverIndicator_mem_polytope_of_sum_le a b _ hsum_k, ?_⟩
   have homit :
-      cover_indicator (extend a C) ⬝ᵥ omitPoint C j₁ = cover_inequality_rhs C :=
+      Finset.indicatorVector (extend a C) ⬝ᵥ omitPoint C j₁ = cover_inequality_rhs C :=
     (mem_face_iff a b C (omitPoint C j₁)).mp
       (omitPoint_mem_face a b C hC hj₁) |>.2
   -- On the exposed support, replacing `ℓ` by another outside index does not change the sum.
   calc
-    cover_indicator (extend a C) ⬝ᵥ cover_indicator ((insert k C).erase j₁)
-        = (extend a C).sum (cover_indicator ((insert k C).erase j₁)) := by
+    Finset.indicatorVector (extend a C) ⬝ᵥ Finset.indicatorVector ((insert k C).erase j₁)
+        = (extend a C).sum (Finset.indicatorVector ((insert k C).erase j₁)) := by
             rw [indicator_dotProduct]
     _ = (extend a C).sum (omitPoint C j₁) := by
           refine Finset.sum_congr rfl ?_
           intro i hiE
           have hik : i ≠ k := fun hik ↦ hkE (hik ▸ hiE)
-          simp [cover_indicator, omitPoint, Finset.mem_erase, hik]
-    _ = cover_indicator (extend a C) ⬝ᵥ omitPoint C j₁ := by
+          simp [Finset.indicatorVector, omitPoint, Finset.mem_erase, hik]
+    _ = Finset.indicatorVector (extend a C) ⬝ᵥ omitPoint C j₁ := by
           rw [indicator_dotProduct]
     _ = cover_inequality_rhs C := homit
 
@@ -524,7 +512,7 @@ private theorem extensionWitness_mem_face_of_zero_not_mem
     (hkE : k ∈ extend a C)
     (hkC : k ∉ C)
     (hside₁ : (((insert (0 : Fin n) C).erase j₁).erase j₂).sum a ≤ b) :
-    cover_indicator (((insert k C).erase j₁).erase j₂) ∈ face a b C := by
+    Finset.indicatorVector (((insert k C).erase j₁).erase j₂) ∈ face a b C := by
   have hweight : a k ≤ a 0 := by
     exact ha_desc (show (0 : Fin n) ≤ k by exact Fin.zero_le _)
   have hsum_k :
@@ -562,23 +550,23 @@ private theorem extensionWitness_mem_face_of_zero_not_mem
               simp [cover_inequality_rhs_eq, Nat.cast_sub hcard_one_le]
   -- All coordinates of the witness lie inside `E(C)`, so the exposed sum is just its cardinality.
   calc
-    cover_indicator (extend a C) ⬝ᵥ cover_indicator (((insert k C).erase j₁).erase j₂)
-        = (extend a C).sum (cover_indicator (((insert k C).erase j₁).erase j₂)) := by
+    Finset.indicatorVector (extend a C) ⬝ᵥ Finset.indicatorVector (((insert k C).erase j₁).erase j₂)
+        = (extend a C).sum (Finset.indicatorVector (((insert k C).erase j₁).erase j₂)) := by
             rw [indicator_dotProduct]
     _ = (((insert k C).erase j₁).erase j₂).sum
-          (cover_indicator (((insert k C).erase j₁).erase j₂)) := by
+          (Finset.indicatorVector (((insert k C).erase j₁).erase j₂)) := by
             symm
             exact Finset.sum_subset hsubset (by
               intro i hiE hiD
-              simp [cover_indicator, hiD])
+              simp [Finset.indicatorVector, hiD])
     _ = ((((insert k C).erase j₁).erase j₂).card : ℝ) := by
           calc
             (((insert k C).erase j₁).erase j₂).sum
-                (cover_indicator (((insert k C).erase j₁).erase j₂)) =
+                (Finset.indicatorVector (((insert k C).erase j₁).erase j₂)) =
               (((insert k C).erase j₁).erase j₂).sum (fun _ ↦ (1 : ℝ)) := by
                 refine Finset.sum_congr rfl ?_
                 intro i hi
-                simp [cover_indicator, hi]
+                simp [Finset.indicatorVector, hi]
             _ = ((((insert k C).erase j₁).erase j₂).card : ℝ) := by
                 simp
     _ = cover_inequality_rhs C := hcard
@@ -659,7 +647,7 @@ private theorem extensionWitness_mem_face_of_zero_mem
     (hj₁₂ : j₁ ≠ j₂)
     (hkE : k ∈ extend a C)
     (hkC : k ∉ C) :
-    cover_indicator (((insert k C).erase 0).erase (if j₁ = 0 then j₂ else j₁)) ∈
+    Finset.indicatorVector (((insert k C).erase 0).erase (if j₁ = 0 then j₂ else j₁)) ∈
       face a b C := by
   let σ : Fin n := if j₁ = 0 then j₂ else j₁
   have hσC : σ ∈ C := by
@@ -705,24 +693,24 @@ private theorem extensionWitness_mem_face_of_zero_mem
               simp [cover_inequality_rhs_eq, Nat.cast_sub hcard_one_le]
   -- Every support index of the witness lies in `E(C)`, so the exposed sum is its support size.
   calc
-    cover_indicator (extend a C) ⬝ᵥ cover_indicator (((insert k C).erase 0).erase σ)
-        = (extend a C).sum (cover_indicator (((insert k C).erase 0).erase σ)) := by
+    Finset.indicatorVector (extend a C) ⬝ᵥ Finset.indicatorVector (((insert k C).erase 0).erase σ)
+        = (extend a C).sum (Finset.indicatorVector (((insert k C).erase 0).erase σ)) := by
             rw [indicator_dotProduct]
     _ =
         (((insert k C).erase 0).erase σ).sum
-          (cover_indicator (((insert k C).erase 0).erase σ)) := by
+          (Finset.indicatorVector (((insert k C).erase 0).erase σ)) := by
           symm
           exact Finset.sum_subset hsubset (by
             intro i hiE hiD
-            simp [cover_indicator, hiD])
+            simp [Finset.indicatorVector, hiD])
     _ = ((((insert k C).erase 0).erase σ).card : ℝ) := by
           calc
             (((insert k C).erase 0).erase σ).sum
-                (cover_indicator (((insert k C).erase 0).erase σ)) =
+                (Finset.indicatorVector (((insert k C).erase 0).erase σ)) =
               (((insert k C).erase 0).erase σ).sum (fun _ ↦ (1 : ℝ)) := by
                 refine Finset.sum_congr rfl ?_
                 intro i hi
-                simp [cover_indicator, hi]
+                simp [Finset.indicatorVector, hi]
             _ = ((((insert k C).erase 0).erase σ).card : ℝ) := by
                 simp
     _ = cover_inequality_rhs C := hcard
@@ -768,10 +756,10 @@ private theorem outsideDirection_mem
       (affineSpan ℝ (face a b C)).direction := by
   have hkC : k ∉ C := fun hkC ↦ hkE ((mem_extend_iff a C k).mpr (Or.inl hkC))
   have hwitness :
-      cover_indicator ((insert k C).erase j₁) ∈ face a b C :=
+      Finset.indicatorVector ((insert k C).erase j₁) ∈ face a b C :=
     outsideWitness_mem_face a b ha_desc C hC hj₁ hkE hℓ_out hℓ_min hside₂
   have hwitness_aff :
-      cover_indicator ((insert k C).erase j₁) ∈ affineSpan ℝ (face a b C) := by
+      Finset.indicatorVector ((insert k C).erase j₁) ∈ affineSpan ℝ (face a b C) := by
     exact mem_affineSpan ℝ hwitness
   have homit_aff :
       omitPoint C j₁ ∈ affineSpan ℝ (face a b C) := by
@@ -800,11 +788,11 @@ private theorem extensionDirection_mem
       (affineSpan ℝ (face a b C)).direction := by
   by_cases h0C : (0 : Fin n) ∉ C
   · have hwitness :
-        cover_indicator (((insert k C).erase j₁).erase j₂) ∈ face a b C :=
+        Finset.indicatorVector (((insert k C).erase j₁).erase j₂) ∈ face a b C :=
       extensionWitness_mem_face_of_zero_not_mem
         a b ha_desc C h0C hj₁ hj₂ hj₁₂ hkE hkC hside₁
     have hwitness_aff :
-        cover_indicator (((insert k C).erase j₁).erase j₂) ∈
+        Finset.indicatorVector (((insert k C).erase j₁).erase j₂) ∈
           affineSpan ℝ (face a b C) := by
       exact mem_affineSpan ℝ hwitness
     have homit_aff :
@@ -827,11 +815,11 @@ private theorem extensionDirection_mem
       intro h
       exact hσ_ne_zero h.symm
     have hwitness :
-        cover_indicator (((insert k C).erase 0).erase σ) ∈ face a b C :=
+        Finset.indicatorVector (((insert k C).erase 0).erase σ) ∈ face a b C :=
       extensionWitness_mem_face_of_zero_mem
         a b ha_desc C hC h0C hj₁ hj₂ hj₁₂ hkE hkC
     have hwitness_aff :
-        cover_indicator (((insert k C).erase 0).erase σ) ∈
+        Finset.indicatorVector (((insert k C).erase 0).erase σ) ∈
           affineSpan ℝ (face a b C) := by
       exact mem_affineSpan ℝ hwitness
     have homit_aff :
@@ -883,7 +871,7 @@ private theorem ker_le_face_direction
     (hℓ_min : ∀ i : Fin n, i < ℓ → i ∈ extend a C)
     (hside₁ : (((insert (0 : Fin n) C).erase j₁).erase j₂).sum a ≤ b)
     (hside₂ : ((insert ℓ C).erase j₁).sum a ≤ b) :
-    LinearMap.ker (dotProductStrongDual (cover_indicator (extend a C))).toLinearMap ≤
+    LinearMap.ker (dotProductStrongDual (Finset.indicatorVector (extend a C))).toLinearMap ≤
       (affineSpan ℝ (face a b C)).direction := by
   let E : Finset (Fin n) := extend a C
   let D : Submodule ℝ (Fin n → ℝ) := (affineSpan ℝ (face a b C)).direction
@@ -891,14 +879,14 @@ private theorem ker_le_face_direction
   have hj₁E : j₁ ∈ E := by
     simpa [E] using (mem_extend_iff a C j₁).mpr (Or.inl hj₁)
   have hxsum : E.sum x = 0 := by
-    have hxker : ((dotProductStrongDual (cover_indicator E)).toLinearMap) x = 0 :=
+    have hxker : ((dotProductStrongDual (Finset.indicatorVector E)).toLinearMap) x = 0 :=
       LinearMap.mem_ker.mp hx
     -- Rewrite kernel membership as the exposed support sum vanishing.
     calc
-      E.sum x = cover_indicator E ⬝ᵥ x := by
+      E.sum x = Finset.indicatorVector E ⬝ᵥ x := by
         symm
         simp [E, indicator_dotProduct]
-      _ = ((dotProductStrongDual (cover_indicator E)).toLinearMap) x := by
+      _ = ((dotProductStrongDual (Finset.indicatorVector E)).toLinearMap) x := by
         simp [dotProductStrongDual_apply]
       _ = 0 := hxker
   have hdecomp :
@@ -960,20 +948,14 @@ theorem face_finrank
   let _ := ha_pos
   let _ := ha_le_b
   let E : Finset (Fin n) := extend a C
-  let L : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (cover_indicator E)).toLinearMap
+  let L : (Fin n → ℝ) →ₗ[ℝ] ℝ := (dotProductStrongDual (Finset.indicatorVector E)).toLinearMap
   have hdir_le :
       (affineSpan ℝ (face a b C)).direction ≤ LinearMap.ker L := by
     -- Every point on the equality face lies on the same exposed level set.
-    simpa [L, E] using
-      direction_le_dotProduct_ker
-        (F := face a b C)
-        (c := cover_indicator E)
-        (x₀ := omitPoint C j₁)
-        (δ := cover_inequality_rhs C)
-        (omitPoint_mem_face a b C hC hj₁)
-        (by
-          intro x hx
-          exact (mem_face_iff a b C x).mp hx |>.2)
+    refine L.affineSpan_direction_le_ker_of_eq_on (b := cover_inequality_rhs C) ?_
+    intro x hx
+    simpa only [L, E, ContinuousLinearMap.coe_coe, dotProductStrongDual_apply] using
+      ((mem_face_iff a b C x).mp hx).2
   have hker_le :
       LinearMap.ker L ≤ (affineSpan ℝ (face a b C)).direction := by
     -- The witness directions generate the kernel.
@@ -988,10 +970,10 @@ theorem face_finrank
   have hEval : L (Pi.single j₁ (1 : ℝ)) = 1 := by
     -- Evaluating on the pivot unit vector shows that the exposing functional is nonzero.
     calc
-      L (Pi.single j₁ (1 : ℝ)) = cover_indicator E ⬝ᵥ Pi.single j₁ (1 : ℝ) := by
+      L (Pi.single j₁ (1 : ℝ)) = Finset.indicatorVector E ⬝ᵥ Pi.single j₁ (1 : ℝ) := by
         simp [L, dotProductStrongDual_apply]
       _ = E.sum (Pi.single j₁ (1 : ℝ)) := by
-        simpa using (coverIndicator_dot_eq_sum E (Pi.single j₁ (1 : ℝ)))
+        simpa using (Finset.indicatorVector_dotProduct E (Pi.single j₁ (1 : ℝ)))
       _ = 1 := by
         simp [E, hj₁E]
   have hL_ne : L ≠ 0 := by
@@ -1033,7 +1015,7 @@ theorem isFacet
   have hvalid :
       is_valid_inequality
         (zero_one_knapsack_polytope (fun i ↦ (a i : ℝ)) (b : ℝ))
-        (cover_indicator (extend a C))
+        (Finset.indicatorVector (extend a C))
         (cover_inequality_rhs C) :=
     valid_inequality a b ha_pos ha_le_b ha_desc C hC
   have hexposed :

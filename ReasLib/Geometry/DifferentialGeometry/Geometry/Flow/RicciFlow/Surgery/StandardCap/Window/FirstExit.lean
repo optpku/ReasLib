@@ -70,7 +70,7 @@ private theorem first_exit_distance_lower
     exact (not_lt_of_ge hfar) hh
   have hfinite : riemannianEDistOf gX (γ 0) (γ τ) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
-      (DifferentialGeometry.edistOf_le_arcLength gX hτ.1.le
+      (DifferentialGeometry.riemannianEDistOf_le_arcLength gX hτ.1.le
         (hγ.mono (Icc_subset_Icc le_rfl hτ.2)))
   refine ⟨τ, hτ, hstay, hfront, hdist, hfinite, ?_⟩
   exact (ENNReal.ofReal_le_iff_le_toReal hfinite).mp hdist
@@ -97,12 +97,11 @@ variable (hOriginal : ∀ i, f i = neckAmbientMap U (d₀ i))
 variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
-
 
 theorem finiteFullPreparedMetric_exists_window_first_exit_distance
     (b : ModelGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
@@ -113,7 +112,7 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
     let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Φ := F ∘ (w b).window
-    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+    let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
     let gQ := scaleMetric Q (d b).scalar_pos gRet
     let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
     ∀ (γ : ℝ → ModelGRet) {T : ℝ}, 0 < T →
@@ -130,7 +129,7 @@ theorem finiteFullPreparedMetric_exists_window_first_exit_distance
   let gRet := finiteFullPreparedMetric I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   let Φ := F ∘ (w b).window
-  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+  let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
   let gQ := scaleMetric Q (d b).scalar_pos gRet
   let K := Φ '' {x : standardCapWindow D | ‖x.val‖ ≤ ρ}
   dsimp only

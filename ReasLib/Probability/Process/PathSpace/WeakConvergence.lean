@@ -50,7 +50,7 @@ private theorem mapClusterPt_eq_of_marginals_tendsto
       Tendsto (fun k ↦ marginal (Pn k) times) atTop (𝓝 (marginal P times)))
     {Q : ProbabilityMeasure BrownianPathSpace} (hQ : MapClusterPt Q atTop Pn) :
     Q = P := by
-  refine eq_of_marginals_eq ?_
+  refine ext_probabilityMeasure ?_
   intro n times
   have hQmarg : Tendsto (fun μ ↦ marginal μ times) (𝓝 Q) (𝓝 (marginal Q times)) :=
     (continuous_marginal times).continuousAt

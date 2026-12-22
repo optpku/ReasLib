@@ -56,20 +56,6 @@ theorem pseudoCoherent_iff {S : Scheme.{u}} {X Y : AlgebraicSpace S}
               AlgebraicGeometry.PseudoCoherent h.left :=
   ⟨fun hf ↦ hf.of_etale, fun hf ↦ ⟨hf⟩⟩
 
-namespace PseudoCoherent
-
-/-- An étale scheme square over a pseudo-coherent morphism of algebraic spaces
-has pseudo-coherent top arrow. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    [PseudoCoherent f] {U V : Over S} (a : yoneda.obj U ⟶ X.functorOfPoints)
-    (b : yoneda.obj V ⟶ Y.functorOfPoints) (h : U ⟶ V)
-    (ha : (over (@AlgebraicGeometry.Etale)).presheaf a)
-    (hb : (over (@AlgebraicGeometry.Etale)).presheaf b)
-    (w : a ≫ f = yoneda.map h ≫ b) : AlgebraicGeometry.PseudoCoherent h.left :=
-  PseudoCoherent.of_etale a b h ha hb w
-
-end PseudoCoherent
-
 /-- A morphism of algebraic spaces is pseudo-coherent if and only if it has the
 étale-local lift of scheme-level pseudo-coherence. -/
 theorem pseudoCoherent_iff_etaleLocal {S : Scheme.{u}} {X Y : AlgebraicSpace S}

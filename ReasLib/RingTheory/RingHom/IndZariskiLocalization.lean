@@ -56,7 +56,7 @@ theorem of_isStandardOpenImmersion {R S : Type u} [CommRing R] [CommRing S] [Alg
     [IsStandardOpenImmersion R S] :
     IsFiniteProductOfPrincipalLocalizations R S := by
   obtain ⟨r, hr⟩ := IsStandardOpenImmersion.exists_away R S
-  letI := hr
+  let := hr
   exact ⟨1, fun _ ↦ r,
     ⟨(AlgEquiv.funUnique R (Fin 1) (Localization.Away r)).trans
       (IsLocalization.algEquiv (.powers r) (Localization.Away r) S)⟩⟩
@@ -118,7 +118,7 @@ theorem of_ringEquiv {R S R' S' : Type u} [CommRing R] [CommRing S]
 theorem isLocalIso {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (h : IsFiniteProductOfPrincipalLocalizations R S) : Algebra.IsLocalIso R S := by
   obtain ⟨n, f, ⟨e⟩⟩ := h
-  letI : IsLocalIso R ((i : Fin n) → Localization.Away (f i)) :=
+  let : IsLocalIso R ((i : Fin n) → Localization.Away (f i)) :=
     IsLocalIso.pi_of_finite R _
   exact IsLocalIso.of_algEquiv e
 
@@ -145,7 +145,7 @@ theorem finiteProductOfPrincipalLocalizations_iff {R S : CommRingCat.{u}} (f : R
 theorem finiteProductOfPrincipalLocalizations_le_localIso :
     (finiteProductOfPrincipalLocalizations : MorphismProperty CommRingCat.{u}) ≤ localIso := by
   intro R S f hf
-  letI := f.hom.toAlgebra
+  let := f.hom.toAlgebra
   exact Algebra.IsFiniteProductOfPrincipalLocalizations.isLocalIso hf
 
 /-- Finite products of principal localizations are invariant under
@@ -153,8 +153,8 @@ isomorphisms. -/
 instance finiteProductOfPrincipalLocalizations_respectsIso :
     CommRingCat.finiteProductOfPrincipalLocalizations.RespectsIso := by
   refine RespectsIso.of_respects_arrow_iso _ fun f g e hf ↦ ?_
-  letI := f.hom.hom.toAlgebra
-  letI := g.hom.hom.toAlgebra
+  let := f.hom.hom.toAlgebra
+  let := g.hom.hom.toAlgebra
   exact Algebra.IsFiniteProductOfPrincipalLocalizations.of_ringEquiv
     (Comma.leftIso e).commRingCatIsoToRingEquiv (Comma.rightIso e).commRingCatIsoToRingEquiv
     (fun r ↦ (ConcreteCategory.congr_hom e.hom.w r).symm) hf
@@ -205,7 +205,7 @@ localization). -/
 theorem of_finiteProduct (h : Algebra.IsFiniteProductOfPrincipalLocalizations R A) :
     (algebraMap R A).IndZariskiLocalization := by
   apply MorphismProperty.le_ind
-  letI := (algebraMap R A).ulift.{u, u}.toAlgebra
+  let := (algebraMap R A).ulift.{u, u}.toAlgebra
   exact Algebra.IsFiniteProductOfPrincipalLocalizations.of_ringEquiv
     ULift.ringEquiv.symm ULift.ringEquiv.symm (fun _ ↦ rfl) h
 

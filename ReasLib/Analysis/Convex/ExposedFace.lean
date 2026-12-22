@@ -376,7 +376,7 @@ lemma maximizers_eq_inter_of_subset_of_nonempty {C D : Set F} (h : F →ₗ[ℝ]
     exact ⟨⟨hxCmem, hxC'⟩, hxD⟩
   · intro hx
     rcases hx with ⟨hxC, hxD⟩
-    have hxmaxD : IsMaxOn (fun x => h x) D x := IsMaxOn.on_subset hxC.2 hDC
+    have hxmaxD : IsMaxOn (fun x => h x) D x := IsMaxOn.of_subset hxC.2 hDC
     exact ⟨hxD, hxmaxD⟩
 
 /-- If `C'` is exposed in `C`, and `D` is a convex set satisfying `C' ⊆ D ⊆ C`, then

@@ -151,7 +151,7 @@ instance isSimpleRandomWalk :
 /-- The honeycomb transition matrix is stochastic. -/
 theorem isStochastic :
     IsStochasticMatrix transitionMatrix :=
-  IsRandomWalkWithWeights.isStochasticMatrix isSimpleRandomWalk
+  isSimpleRandomWalk.isStochastic
 
 /-- The discrete kernel associated with `transitionMatrix` is Markov. -/
 instance instIsMarkovKernel : IsMarkovKernel (discreteMatrixKernel transitionMatrix) :=

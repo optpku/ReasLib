@@ -62,15 +62,15 @@ lemma descendingRearrangement_eq_tupleSort
     have hanti_get : Antitone L.get := hpair.sortedGE.antitone_get
     intro i j hij
     have hiL : i.1 < L.length := by
-      simpa [L] using i.2
+      simp [L]
     have hjL : j.1 < L.length := by
-      simpa [L] using j.2
+      simp [L]
     rw [show Function.descendingRearrangement x i = L.get ⟨i.1, hiL⟩ by
       rw [Function.descendingRearrangement_apply]
-      simpa [L] using (List.getD_eq_get L 0 ⟨i.1, hiL⟩)]
+      simp [L]]
     rw [show Function.descendingRearrangement x j = L.get ⟨j.1, hjL⟩ by
       rw [Function.descendingRearrangement_apply]
-      simpa [L] using (List.getD_eq_get L 0 ⟨j.1, hjL⟩)]
+      simp [L]]
     exact hanti_get (by simpa using hij)
   have hfun_multiset :
       Multiset.map (Function.descendingRearrangement x) Finset.univ.val =

@@ -38,7 +38,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -46,7 +45,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem curveVelocity_comp_mul
+protected theorem Internal.curveVelocity_comp_mul
     (γ : Real → M) (c t : Real)
     (hγ : MDifferentiableAt 𝓘(Real, Real) I γ (c * t)) :
     curveVelocity (I := I) (fun s => γ (c * s)) t =
@@ -74,7 +73,6 @@ private theorem curveVelocity_comp_mul
     rw [smul_eq_mul, mul_one]
   rw [hc] at h
   exact heq_of_eq h
-
 
 variable [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
@@ -251,7 +249,6 @@ theorem intrinsicJacobi_perp
   rw [← expMapIntrinsic_def]
   exact hgauss
 
-
 private theorem intrinsicVelocity_smul
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -277,7 +274,7 @@ private theorem intrinsicVelocity_smul
       MDifferentiableAt 𝓘(Real, Real) I γ (c * 1) :=
     ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p u).contMDiffAt
       Filter.univ_mem).mdifferentiableAt (by norm_num)
-  have hvel := curveVelocity_comp_mul (I := I) γ c 1 hγ
+  have hvel := Internal.curveVelocity_comp_mul (I := I) γ c 1 hγ
   change
     (curveVelocity (I := I)
       (fun s => intrinsicGeodesic (I := I) g hEnorm p (c • u) s) 1 : E) =
@@ -488,54 +485,6 @@ theorem intrinsicJacobi_dperp
   simp only [hvelZero, map_zero, zero_apply, zero_add] at huniq
   simpa only [γ, J] using huniq
 
-omit [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem launch_sq_deriv
-    (g : SmoothRiemannianMetric I M) (p : M) (u w : E) :
-    HasDerivAt
-      (fun s : Real => g.inner p (u + s • w) (u + s • w))
-      (2 * g.inner p u w) 0 := by
-  let gp : E →L[Real] E →L[Real] Real := g.inner p
-  have hexpand :
-      (fun s : Real => g.inner p (u + s • w) (u + s • w)) =
-        fun s : Real =>
-          gp u u + s * (gp u w + gp w u) + s ^ 2 * gp w w := by
-    funext s
-    change gp (u + s • w) (u + s • w) = _
-    simp only [map_add, map_smul, add_apply,
-      smul_apply, smul_eq_mul]
-    ring
-  rw [hexpand]
-  have hconst : HasDerivAt (fun _ : Real => gp u u) 0 0 :=
-    hasDerivAt_const 0 _
-  have hlinear :
-      HasDerivAt (fun s : Real => s * (gp u w + gp w u))
-        (gp u w + gp w u) 0 := by
-    simpa using
-      (hasDerivAt_id (0 : Real)).mul_const (gp u w + gp w u)
-  have hquad : HasDerivAt (fun s : Real => s ^ 2 * gp w w) 0 0 := by
-    simpa using (hasDerivAt_pow 2 (0 : Real)).mul_const (gp w w)
-  have hsum :
-      HasDerivAt
-        (fun s : Real =>
-          gp u u + s * (gp u w + gp w u) + s ^ 2 * gp w w)
-        (gp u w + gp w u) 0 := by
-    have hraw : HasDerivAt
-        (((fun _ : Real => gp u u) + fun s => s * (gp u w + gp w u)) +
-          fun s => s ^ 2 * gp w w) (gp u w + gp w u) 0 :=
-      ((hconst.add hlinear).add hquad).congr_deriv (by simp)
-    refine hraw.congr_of_eventuallyEq ?_
-    exact Filter.Eventually.of_forall fun s => rfl
-  have hsymm : gp w u = gp u w := g.symm p w u
-  have hvalue : (2 : Real) * gp u w = gp u w + gp w u := by
-    rw [hsymm]
-    ring
-  exact hvalue ▸ hsum
-
 theorem endpointJacobi_eq
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -576,7 +525,7 @@ theorem endpointJacobi_eq
           mfderiv 𝓘(Real, Real) I (fun t : Real => F s t) 1 (1 : Real)) 0) 0
     exact slice_longitudinalField_transverse_chartRep_differentiableAt
       (I := I) F hF 1
-  have hsq := launch_sq_deriv (I := I) g p (u : E) (w : E)
+  have hsq := Internal.launchSpeedSq_s_hasDerivAt (I := I) g p (u : E) (w : E)
   have ha : HasDerivAt a
       ((2 * g.inner p u w) /
         (2 * Real.sqrt (g.inner p u u))) 0 := by
@@ -751,7 +700,7 @@ theorem branchEnergy_hess
   have hgradSmooth : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (T% fun z => gradientFun (I := I) g eSmooth z) := by
     simpa only [gradient_eq_gradFun] using
-      gradFun_contMDiff_total_section (I := I) g heSmooth
+      Operator.gradFun_contMDiff_total (I := I) g heSmooth
   have hgradAt : MDiffAt
       (T% fun z => gradientFun (I := I) g
         (branchEnergy (I := I) g B) z) q := by
@@ -941,7 +890,7 @@ theorem branchHess_jacobi
   have hgradSmooth : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (T% fun z => gradientFun (I := I) g rSmooth z) := by
     simpa only [gradient_eq_gradFun] using
-      gradFun_contMDiff_total_section (I := I) g hrSmooth
+      Operator.gradFun_contMDiff_total (I := I) g hrSmooth
   have hgradAt : MDiffAt
       (T% fun z => gradientFun (I := I) g
         (branchRadius (I := I) g B) z) q := by

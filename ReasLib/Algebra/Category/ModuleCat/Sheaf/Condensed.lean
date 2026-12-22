@@ -72,15 +72,15 @@ instance coefficientForget_preservesSheafification :
   le P Q f hf := by
     change topology.{u}.W (Functor.whiskerRight f
       (forget₂ CommRingCat.{u + 1} RingCat.{u + 1}))
-    haveI : Presheaf.IsLocallyInjective topology.{u} f := hf.isLocallyInjective
-    haveI : Presheaf.IsLocallySurjective topology.{u} f := hf.isLocallySurjective
-    haveI : Presheaf.IsLocallyInjective topology.{u}
+    have : Presheaf.IsLocallyInjective topology.{u} f := hf.isLocallyInjective
+    have : Presheaf.IsLocallySurjective topology.{u} f := hf.isLocallySurjective
+    have : Presheaf.IsLocallyInjective topology.{u}
         (Functor.whiskerRight f (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})) := by
       apply (Presheaf.isLocallyInjective_forget_iff topology.{u} _).mp
       change Presheaf.IsLocallyInjective topology.{u}
         (Functor.whiskerRight f (forget CommRingCat.{u + 1}))
       infer_instance
-    haveI : Presheaf.IsLocallySurjective topology.{u}
+    have : Presheaf.IsLocallySurjective topology.{u}
         (Functor.whiskerRight f (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})) := by
       apply (Presheaf.isLocallySurjective_iff_whisker_forget topology.{u} _).mpr
       change Presheaf.IsLocallySurjective topology.{u}

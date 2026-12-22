@@ -55,15 +55,6 @@ one unbounded, and each has the polygon as its frontier. Moreover the crossing p
 * `Schoenflies.isSeparating_unitTriangle` — non-vacuity: the whole chain applies to the one
   polygon the development constructs.
 
-## Two facts restated
-
-`isBounded_closedSquare` and `not_isBounded_beyondSquare` below are stated `private`. They are
-*not* new: they exist as `Graph.isBounded_closedSquare` and `Graph.not_isBounded_beyondSquare` in
-`Schoenflies/Graph/OuterFace.lean`. Neither has any graph content — they are plane facts about
-`Schoenflies.Plane.closedSquare` whose home is `Schoenflies/Bounded.lean` — and importing the
-whole plane-graph layer into the polygonal Jordan curve theorem, which every later graph
-argument depends on, would invert the layering. They are `private` so that the duplicate names
-cannot collide when the integrator hoists the originals.
 -/
 
 open Bornology Metric Set
@@ -73,44 +64,6 @@ namespace Schoenflies
 open Plane
 
 variable {m : ℕ}
-
-/-! ### Two plane facts about squares
-
-See the module docstring: these belong in `Schoenflies/Bounded.lean` and are restated here only
-to keep the graph layer out of the import graph of Theorem 2.3. -/
-
-/-- A closed axis-parallel square is bounded. -/
-private theorem isBounded_closedSquare (r : ℝ) : IsBounded (Plane.closedSquare 0 r) := by
-  refine (Metric.isBounded_closedBall (x := (0 : Plane)) (r := Real.sqrt 2 * r)).subset ?_
-  intro x hx
-  have hsup : Plane.supNorm x ≤ r := by simpa [Plane.closedSquare] using hx
-  have : ‖x‖ ≤ Real.sqrt 2 * r :=
-    le_trans (Plane.norm_le_sqrt_two_mul_supNorm x)
-      (mul_le_mul_of_nonneg_left hsup (Real.sqrt_nonneg 2))
-  simpa [Metric.mem_closedBall, dist_eq_norm] using this
-
-/-- The outside of a square is unbounded: it contains points of every size. -/
-private theorem not_isBounded_beyondSquare (r : ℝ) : ¬ IsBounded (Plane.beyondSquare r) := by
-  intro hb
-  obtain ⟨s, -, hs⟩ := Plane.exists_closedSquare_of_isBounded hb
-  set t : ℝ := max (max r s) 0 + 1 with ht
-  have ht0 : 0 ≤ t := by have := le_max_right (max r s) 0; simp only [ht]; linarith
-  have htr : r < t := by
-    have h1 := le_max_left r s
-    have h2 := le_max_left (max r s) 0
-    simp only [ht]; linarith
-  have hts : s < t := by
-    have h1 := le_max_right r s
-    have h2 := le_max_left (max r s) 0
-    simp only [ht]; linarith
-  have hmem : Plane.mk t 0 ∈ Plane.beyondSquare r :=
-    Or.inl (show r < |t| by rw [abs_of_nonneg ht0]; exact htr)
-  have hin : Plane.supDist (Plane.mk t 0) 0 ≤ s := hs hmem
-  rw [Plane.supDist_zero] at hin
-  have h1 : |t| ≤ Plane.supNorm (Plane.mk t 0) := by
-    simp only [Plane.supNorm]; exact le_max_left _ _
-  rw [abs_of_nonneg ht0] at h1
-  linarith
 
 /-- **A point far out along the ray direction, and outside a prescribed square.** One coordinate
 of a unit vector always exceeds `1/2` in absolute value, so a long enough multiple of the ray
@@ -148,10 +101,10 @@ private theorem exists_beyond_of_fwd_lt {u : Plane} (hu : Plane.IsDirection u) (
 /-! ### Small arithmetic and topology helpers -/
 
 /-- In `ZMod 2` nothing is its own successor; this is what "the parities differ" comes down to. -/
-private theorem zmod_two_ne_add_one (x : ZMod 2) : x ≠ x + 1 := by revert x; decide
+protected theorem Internal.zmod_two_ne_add_one (x : ZMod 2) : x ≠ x + 1 := by revert x; decide
 
 /-- The only two values, named. -/
-private theorem zmod_two_eq_one_of_ne_zero {x : ZMod 2} (h : x ≠ 0) : x = 1 := by
+protected theorem Internal.zmod_two_eq_one_of_ne_zero {x : ZMod 2} (h : x ≠ 0) : x = 1 := by
   revert h; revert x; decide
 
 /-- Two points joined by a preconnected subset of `F` have the same component of `F`. -/
@@ -280,7 +233,7 @@ theorem exists_opposite_parity_sides (P : ClosedPolygon m) (D : StripData P)
     · rcases hsaft with ⟨h, -⟩ | ⟨-, h⟩
       · rw [hcaaft] at h; linarith
       · exact h
-    · rw [hpar]; exact Ne.symm (zmod_two_ne_add_one _)
+    · rw [hpar]; exact Ne.symm (Internal.zmod_two_ne_add_one _)
   · have hgt0 : 0 < t * det (P.tang i) u := mul_pos ht0 hpos
     refine ⟨P.pt i (P.len i / 2) + t • u, ?_, P.pt i (P.len i / 2) - t • u, ?_, ?_⟩
     · rcases hsaft with ⟨-, h⟩ | ⟨h, -⟩
@@ -289,7 +242,7 @@ theorem exists_opposite_parity_sides (P : ClosedPolygon m) (D : StripData P)
     · rcases hsbef with ⟨h, -⟩ | ⟨-, h⟩
       · rw [hcabef] at h; linarith
       · exact h
-    · rw [hpar]; exact zmod_two_ne_add_one _
+    · rw [hpar]; exact Internal.zmod_two_ne_add_one _
 
 /-- The crossing parity is constant on the left track: it is connected and misses the polygon. -/
 theorem parity_eq_of_mem_sideL (P : ClosedPolygon m) (D : StripData P) {u : Plane}
@@ -426,7 +379,7 @@ private theorem inside_outside_of_two_components {C : Set Plane} {r : ℝ} {z₁
     intro w hw
     by_contra hwq
     exact Set.disjoint_left.1 hdisj hw (hbey (by rw [Plane.beyondSquare_eq_compl]; exact hwq))
-  have h1bdd : IsBounded (connectedComponentIn Cᶜ z₁) := (isBounded_closedSquare r).subset h1sq
+  have h1bdd : IsBounded (connectedComponentIn Cᶜ z₁) := (Plane.isBounded_closedSquare 0 r).subset h1sq
   have h2unb : ¬ IsBounded (connectedComponentIn Cᶜ z₂) := fun hb =>
     not_isBounded_beyondSquare r (hb.subset hbey)
   constructor
@@ -583,7 +536,7 @@ theorem parity_eq_one_of_mem_inside (P : ClosedPolygon m) {u : Plane}
     rw [inside_union_outside]; exact sideL_subset_compl D hzL
   have hmemR : zR ∈ inside P.carrier ∪ outside P.carrier := by
     rw [inside_union_outside]; exact sideR_subset_compl D hzR
-  refine zmod_two_eq_one_of_ne_zero ?_
+  refine Internal.zmod_two_eq_one_of_ne_zero ?_
   rcases hmemL with h | h <;> rcases hmemR with h' | h'
   · exact absurd ((hconst zL h).trans (hconst zR h').symm) hpne
   · rw [← hconst zL h, ← P.parity_eq_zero_of_mem_outside hu hL h']

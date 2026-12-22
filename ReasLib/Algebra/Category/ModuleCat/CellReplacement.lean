@@ -112,6 +112,7 @@ variable {K K' : Complex.{v} R}
 def seedMap (g : K ⟶ K') : StageMap g (seed K) (seed K') where
   hom := 0
   comm := by
-    simp [seed] <;> exact Limits.zero_comp
+    simp [seed]
+    exact Limits.zero_comp
 
 end ModuleCat.CellReplacement

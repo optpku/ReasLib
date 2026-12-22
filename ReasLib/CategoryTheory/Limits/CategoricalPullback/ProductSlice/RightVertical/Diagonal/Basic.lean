@@ -38,9 +38,6 @@ namespace Limits.CategoricalPullback.ProductSlice
 
 section RightVertical
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 variable {C : Type uC} [Category.{vC} C] [Limits.HasBinaryProducts C]
 variable {XS : Type uXS} [Category.{vXS} XS]
 variable {U V : C} {gU : Over U ⥤ XS} {gV : Over V ⥤ XS} {xp : XS ⥤ C}

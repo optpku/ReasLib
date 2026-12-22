@@ -54,8 +54,8 @@ theorem compAmbient_isProper
     (P_g : Of Z.obj.left (Over.mk g.hom.left))
     (P_bar : Of P_g.obj.right.left (Over.mk (f.hom.left ≫ ι P_g))) :
     IsProper (P_bar.obj.right.hom ≫ P_g.obj.right.hom) := by
-  letI : IsProper P_bar.obj.right.hom := P_bar.property.isProper
-  letI : IsProper P_g.obj.right.hom := P_g.property.isProper
+  let : IsProper P_bar.obj.right.hom := P_bar.property.isProper
+  let : IsProper P_g.obj.right.hom := P_g.property.isProper
   infer_instance
 
 namespace UpperShriekComparisonSystem

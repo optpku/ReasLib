@@ -33,16 +33,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-private theorem dist_intrinsicGeodesic_le
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
-    (p : M) (v : TangentSpace I p) {s t : ℝ} (hst : s ≤ t) :
-    dist (intrinsicGeodesic g hEnorm p v s) (intrinsicGeodesic g hEnorm p v t) ≤
-      Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le g hEnorm p v hst
-  rw [← IsRiemannianManifold.out (I := I), edist_dist] at h
-  exact (ENNReal.ofReal_le_ofReal_iff
-    (mul_nonneg (Real.sqrt_nonneg _) (sub_nonneg.mpr hst))).mp h
-
 theorem infDist_intrinsicGeodesic_to_set
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
     {S : Set M} {q : M} {u : TangentSpace I q}
@@ -52,11 +42,11 @@ theorem infDist_intrinsicGeodesic_to_set
     Metric.infDist (intrinsicGeodesic g hEnorm q u t) S = Metric.infDist q S - t := by
   let γ := intrinsicGeodesic g hEnorm q u
   have hupper : Metric.infDist (γ t) S ≤ Metric.infDist q S - t := by
-    have h := dist_intrinsicGeodesic_le g hEnorm q u ht.2
+    have h := Internal.dist_intrinsicGeodesic_le g hEnorm q u ht.2
     rw [hu, Real.sqrt_one, one_mul] at h
     exact (Metric.infDist_le_dist_of_mem hend).trans h
   have hdist : dist q (γ t) ≤ t := by
-    have h := dist_intrinsicGeodesic_le g hEnorm q u ht.1
+    have h := Internal.dist_intrinsicGeodesic_le g hEnorm q u ht.1
     simpa only [intrinsicGeodesic_zero, hu, Real.sqrt_one, one_mul, sub_zero] using h
   have htriangle : Metric.infDist q S ≤ Metric.infDist (γ t) S + dist q (γ t) :=
     Metric.infDist_le_infDist_add_dist

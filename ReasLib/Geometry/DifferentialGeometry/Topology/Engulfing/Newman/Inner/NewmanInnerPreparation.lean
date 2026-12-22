@@ -15,7 +15,6 @@ open scoped ContinuousMap
 
 noncomputable section
 
-
 variable {E M : Type*} [DecidableEq E] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace M] {n p : ℕ}
 
@@ -129,7 +128,7 @@ theorem exists_newmanInnerModel_of_static_data
     chart := a.chart
     localComplex := C
     local_subcomplex := hCK
-    block_local := subcomplex_space_subset C Y hYC
+    block_local := PiecewiseLinear.space_mono_of_faces_subset hYC
     local_covered := hCs
     coordinates := hcoords
     fixed_affine := a.fixed_affine

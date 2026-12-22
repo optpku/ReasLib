@@ -74,7 +74,7 @@ theorem lagrangian_le_objective_of_feasible (P : OrdinaryConvexProgram X ι κ)
   classical
   rcases hx with ⟨hxC, hg, hh⟩
   by_cases hu : ∀ i, 0 ≤ u.1 i
-  · rw [lagrangian, if_pos hxC, if_pos hu, EReal.coe_le_coe_iff]
+  · rw [lagrangian, ite_eq_left hxC, ite_eq_left hu, EReal.coe_le_coe_iff]
     have hsum : (∑ i, u.1 i * P.g i x) ≤ 0 :=
       Finset.sum_nonpos fun i _ => mul_nonpos_of_nonneg_of_nonpos (hu i) (hg i)
     simpa [weightedObjective, hh] using add_le_add_left hsum (P.f0 x)
@@ -288,7 +288,7 @@ theorem lagrangianDualSup_eq_top_of_not_feasible {x : Fin n → ℝ}
     refine lt_of_lt_of_le (EReal.coe_lt_coe_iff.mpr (lt_add_one M)) (le_trans ?_ (le_sSup ⟨u, rfl⟩))
     have hxC' : x ∈ P.asOrdinaryConvexProgram.C := hxC
     simpa only [lagrangianAtCoordinates, hu, OrdinaryConvexProgram.lagrangian,
-      if_pos hxC', if_pos hv, EReal.coe_le_coe_iff] using! hM
+      ite_eq_left hxC', ite_eq_left hv, EReal.coe_le_coe_iff] using! hM
   · apply top_unique
     exact le_sSup ⟨0, by
       have hxC' : x ∉ P.asOrdinaryConvexProgram.C := hxC
@@ -380,8 +380,8 @@ theorem kuhnTuckerInf_eq_lagrangianPrimalInf {u : Fin m → ℝ}
   · apply le_sInf
     rintro _ ⟨x, rfl⟩
     by_cases hx : x ∈ P.asOrdinaryConvexProgram.C
-    · simpa only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, if_pos hx,
-        if_pos hu] using
+    · simpa only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, ite_eq_left hx,
+        ite_eq_left hu] using
         (sInf_le ⟨x, hx, rfl⟩ :
           sInf ((fun y => (P.asOrdinaryConvexProgram.weightedObjective
             (P.splitMultipliers u) y : EReal)) '' P.constraintSet) ≤
@@ -390,8 +390,8 @@ theorem kuhnTuckerInf_eq_lagrangianPrimalInf {u : Fin m → ℝ}
   · apply le_sInf
     rintro _ ⟨x, hx, rfl⟩
     have hxC : x ∈ P.asOrdinaryConvexProgram.C := hx
-    simpa only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, if_pos hxC,
-      if_pos hu] using P.lagrangianPrimalInf_le_lagrangian u x
+    simpa only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, ite_eq_left hxC,
+      ite_eq_left hu] using P.lagrangianPrimalInf_le_lagrangian u x
 
 /-- The feasible set is the intersection of the ambient set with the nonpositive sublevels
 of the inequality constraints and the zero sets of the equality constraints. -/
@@ -514,11 +514,6 @@ theorem kuhnTuckerObjective_update_inequality
               P.equalityConstraint j x) =
         ∑ j : Fin (m - r), P.equalityMultipliers lambda j * P.equalityConstraint j x := by
     -- Rewrite as a `Finset.univ.sum` and compare summands.
-    change
-      (Finset.univ.sum fun j : Fin (m - r) =>
-          P.equalityMultipliers (Function.update lambda k0 b) j * P.equalityConstraint j x) =
-        Finset.univ.sum fun j : Fin (m - r) =>
-          P.equalityMultipliers lambda j * P.equalityConstraint j x
     refine Finset.sum_congr rfl ?_
     intro j hj
     have hne :
@@ -533,7 +528,7 @@ theorem kuhnTuckerObjective_update_inequality
         simp
       have hk_lt : (k0 : Fin m).val < r := by
         -- `k0` is the `castLE` of an element of `Fin r`.
-        simpa [k0] using i0.isLt
+        simp [k0]
       exact (Nat.not_lt_of_ge hr_le) (hval ▸ hk_lt)
     simp [BookOrdinaryConvexProgram.equalityMultipliers, k0, Function.update, hne]
   -- The inequality-multiplier sum changes only at index `i0`.
@@ -592,7 +587,7 @@ theorem kuhnTuckerObjective_update_inequality
           (Finset.univ.sum fun i : Fin r =>
               P.inequalityMultipliers (Function.update lambda k0 b) i * P.inequalityConstraint i x) =
             Finset.univ.sum (Function.update g i0 (b * P.inequalityConstraint i0 x)) := by
-        simpa [hfun]
+        simp [hfun]
       -- Use the explicit update and split formulas; only one summand changes.
       rw [hL, hsum_update, hsum_split]
       simp [g]
@@ -624,11 +619,6 @@ theorem kuhnTuckerObjective_update_equality
             P.inequalityMultipliers (Function.update lambda k0 b) i *
               P.inequalityConstraint i x) =
         ∑ i : Fin r, P.inequalityMultipliers lambda i * P.inequalityConstraint i x := by
-    change
-      (Finset.univ.sum fun i : Fin r =>
-          P.inequalityMultipliers (Function.update lambda k0 b) i * P.inequalityConstraint i x) =
-        Finset.univ.sum fun i : Fin r =>
-          P.inequalityMultipliers lambda i * P.inequalityConstraint i x
     refine Finset.sum_congr rfl ?_
     intro i hi
     have hne : Fin.castLE P.inequalityCount_le_constraintCount i ≠ k0 := by
@@ -636,7 +626,7 @@ theorem kuhnTuckerObjective_update_equality
       have hval := congr_arg Fin.val hEq
       have hi_lt :
           (Fin.castLE P.inequalityCount_le_constraintCount i : Fin m).val < r := by
-        simpa using i.isLt
+        simp
       have hr_le : r ≤ (k0 : Fin m).val := by
         simp [k0]
       exact (Nat.not_lt_of_ge hr_le) (hval ▸ hi_lt)
@@ -689,7 +679,7 @@ theorem kuhnTuckerObjective_update_equality
           (Finset.univ.sum fun j : Fin (m - r) =>
               P.equalityMultipliers (Function.update lambda k0 b) j * P.equalityConstraint j x) =
             Finset.univ.sum (Function.update g j0 (b * P.equalityConstraint j0 x)) := by
-        simpa [hfun]
+        simp [hfun]
       rw [hL, hsum_update, hsum_split]
       simp [g]
       ring

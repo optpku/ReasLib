@@ -1178,7 +1178,7 @@ private theorem tailVectorDecompose
         exact tailVector_succ_eq_zero_of_le L d y α j j le_rfl
       have hcurr : (Fin.castSucc j).1 ≤ j.1 := by simp
       have hsucc : ¬ j.succ.1 ≤ j.1 := by
-        simpa using Nat.not_succ_le_self j.1
+        simp
       rw [tailVector, ite_eq_left hcurr, tailVector, ite_eq_right hsucc, hdiag]
       simp [hL.apply_diag]
     · have hjr : j < r := lt_of_not_ge <| by
@@ -1209,12 +1209,12 @@ private theorem sweepLowerSuccColumn
       simpa [mul_assoc] using barL_apply L d y α r j hjr
     have htail : j.succ.1 ≤ r.1 := by
       exact Nat.succ_le_of_lt hjr
-    rw [sweepLower, ite_eq_left (by simpa using j.is_lt), hbar, tailVector, ite_eq_left htail]
+    rw [sweepLower, ite_eq_left (by simp), hbar, tailVector, ite_eq_left htail]
   · have hle : r ≤ j := le_of_not_gt hjr
     have hbar : barL L d y α r j = L r j := barL_apply_of_not_lt L d y α r j hjr
     have htail : tailVector L d y α j.succ r = 0 :=
       tailVector_succ_eq_zero_of_le L d y α j r hle
-    rw [sweepLower, ite_eq_left (by simpa using j.is_lt), hbar, htail]
+    rw [sweepLower, ite_eq_left (by simp), hbar, htail]
     ring
 
 /-- The pivot-local rank-one algebra closes after
@@ -1308,7 +1308,7 @@ private theorem sweepFactorColumnSum
               (fun r ↦ sweepLower L d y α k r x)) r c := by
           refine Finset.sum_congr rfl ?_
           intro x hx
-          simp [Matrix.vecMulVec, mul_left_comm, mul_assoc]
+          simp [Matrix.vecMulVec]
     _ = ((∑ x : Fin n,
           sweepDiagonal L d y α k x •
             vecMulVec (fun r ↦ sweepLower L d y α k r x)
@@ -1459,15 +1459,13 @@ private theorem sweepMatrixSucc
         columnTerm j.succ j + Finset.sum s (fun x ↦ columnTerm j.succ x) := by
     -- Isolate the pivot column from the total column sum.
     symm
-    simpa [s] using
-      (Finset.univ.add_sum_erase (fun x : Fin n ↦ columnTerm j.succ x) (Finset.mem_univ j))
+    simp [s]
   have hsplitCast :
       (∑ x : Fin n, columnTerm (Fin.castSucc j) x) =
         columnTerm (Fin.castSucc j) j + Finset.sum s (fun x ↦ columnTerm (Fin.castSucc j) x) := by
     -- The same split holds at the previous stage.
     symm
-    simpa [s] using
-      (Finset.univ.add_sum_erase (fun x : Fin n ↦ columnTerm (Fin.castSucc j) x) (Finset.mem_univ j))
+    simp [s]
   rw [hsplitSucc, hsplitCast, hsum]
   simpa [add_assoc, add_left_comm, add_comm] using
     congrArg

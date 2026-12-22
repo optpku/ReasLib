@@ -17,7 +17,7 @@ open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory
 
-private theorem norm_top_le_of_ae_bound {X : Type*} [MeasurableSpace X] {μ : Measure X}
+protected theorem Internal.norm_top_le_of_ae_bound {X : Type*} [MeasurableSpace X] {μ : Measure X}
     (f : Lp ℝ ∞ μ) {C : ℝ} (hC : 0 ≤ C) (hf : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) : ‖f‖ ≤ C := by
   rw [Lp.norm_def, eLpNorm_exponent_top (Lp.memLp f).aestronglyMeasurable]
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top
@@ -69,7 +69,7 @@ theorem exists_lp_top_reciprocal_sub_one_of_ae_lipschitz
       a t =ᵐ[μ] fun x => (v t x)⁻¹ - 1 := by
     simpa only [a, dite_eq_left ht] using (hmem t ht).coeFn_toLp
   have hnorm (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) : ‖a t‖ ≤ (B : ℝ) * T / c := by
-    apply norm_top_le_of_ae_bound _ (div_nonneg (mul_nonneg B.coe_nonneg hT) hc.le)
+    apply Internal.norm_top_le_of_ae_bound _ (div_nonneg (mul_nonneg B.coe_nonneg hT) hc.le)
     filter_upwards [ha t ht, hbound t ht] with x hx hbx
     simpa only [hx, Real.norm_eq_abs] using hbx
   have hla : LipschitzOnWith ⟨(B : ℝ) / c ^ 2, div_nonneg B.coe_nonneg (sq_nonneg c)⟩
@@ -77,7 +77,7 @@ theorem exists_lp_top_reciprocal_sub_one_of_ae_lipschitz
     apply LipschitzOnWith.of_dist_le_mul
     intro s hs t ht
     rw [dist_eq_norm]
-    apply norm_top_le_of_ae_bound _ (mul_nonneg (div_nonneg B.coe_nonneg (sq_nonneg c))
+    apply Internal.norm_top_le_of_ae_bound _ (mul_nonneg (div_nonneg B.coe_nonneg (sq_nonneg c))
       (dist_nonneg))
     filter_upwards [Lp.coeFn_sub (a s) (a t), ha s hs, ha t ht, hv s hs, hv t ht,
       hLip s hs t ht] with x hx hsx htx hvx hvy hxy

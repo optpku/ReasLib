@@ -49,10 +49,9 @@ theorem sigmaDesc_of_componentwise
     (γ : ∀ a, Y a ⟶ F a)
     (hγ : ∀ a, IsLocallySurjective (γ a)) :
     IsLocallySurjective (Limits.Sigma.desc fun a ↦ γ a ≫ Limits.Sigma.ι F a) := by
-  letI : ∀ a, Epi (γ a) := fun a ↦ (Sheaf.isLocallySurjective_iff_epi (γ a)).1 (hγ a)
+  let : ∀ a, Epi (γ a) := fun a ↦ (Sheaf.isLocallySurjective_iff_epi (γ a)).1 (hγ a)
   exact (Sheaf.isLocallySurjective_iff_epi (Limits.Sigma.map γ)).2 inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The coproduct local-surjectivity comparison for an index type small relative to the
 ambient sheaf universe. -/
 theorem sigmaDesc_iff_presheaf_of_small.{wι}
@@ -119,7 +118,7 @@ theorem sigmaDesc_pullbackSnd
     (hα : IsLocallySurjective (Limits.Sigma.desc α)) :
     IsLocallySurjective (Limits.Sigma.desc fun i ↦ pullback.snd (α i) q) := by
   let p := Sigma.desc fun i ↦ (α i).hom
-  letI : Presheaf.IsLocallySurjective J p :=
+  let : Presheaf.IsLocallySurjective J p :=
     (Sheaf.LocalSurjectivity.sigmaDesc_iff_presheaf X α).1 hα
   rw [Sheaf.LocalSurjectivity.sigmaDesc_iff_presheaf]
   refine ⟨fun {U} s ↦ J.superset_covering ?_ (Presheaf.imageSieve_mem J p (q.hom.app (op U) s))⟩

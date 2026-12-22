@@ -71,15 +71,7 @@ variable [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
 variable [Field K] [Algebra A K] [IsFractionRing A K]
 variable [Field L] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 
--- Proof strategy: project `IsTotallyRamified.unique_maximalIdeal` from `h` at `P` and `Q`.
-
-/-- The residue-field clause of total ramification, exposed without unfolding the class. -/
-@[stacks 09E9 "totally ramified residue field"]
-theorem residue_bijective (h : IsTotallyRamified A K L)
-    (P : Ideal (integralClosure A L)) [P.IsMaximal] [P.LiesOver (maximalIdeal A)] :
-    Function.Bijective
-      (Ideal.ResidueField.map (maximalIdeal A) P (algebraMap A (integralClosure A L))
-            (P.over_def (maximalIdeal A))) := h.residueField_bijective P
+attribute [stacks 09E9 "totally ramified residue field"] DVR.Field.IsTotallyRamified.residueField_bijective
 
 /-- The canonical residue-field algebra map of a totally ramified branch is bijective. -/
 @[stacks 09E9 "totally ramified residue-field algebra map bijective"]
@@ -90,7 +82,7 @@ theorem residue_algebraMap_bijective (h : IsTotallyRamified A K L)
     letI : Algebra (Ideal.ResidueField (maximalIdeal A)) (Ideal.ResidueField P) :=
       Ideal.ResidueField.algebraOfLiesOver (maximalIdeal A) P
     Function.Bijective (algebraMap (Ideal.ResidueField (maximalIdeal A)) (Ideal.ResidueField P)) := by
-  exact h.residue_bijective P
+  exact h.residueField_bijective P
 
 /-- The residue-field algebra equivalence supplied by a totally ramified branch. -/
 @[stacks 09E9 "totally ramified residue-field algebra equivalence"]
@@ -127,22 +119,8 @@ theorem residueFieldEquiv_apply (h : IsTotallyRamified A K L)
       Ideal.ResidueField.map (maximalIdeal A) P (algebraMap A (integralClosure A L))
         (P.over_def (maximalIdeal A)) x := rfl
 
--- Proof strategy: pair `h.unique_branch` and `h.residue_bijective`, retaining each branch's
--- maximality and lying-over instances in the two quantified components.
-
--- Proof strategy: use `IsTotallyRamified.spec` forward; backward, construct the class by assigning
--- the two quantified hypotheses to `unique_maximalIdeal` and `residueField_bijective`.
-
--- Proof strategy: specialize the ramification-inertia degree formula to `maximalIdeal A`; use
--- `h.unique_branch` to collapse the prime-fiber sum to `P`, and use `h.residue_bijective P` to
--- identify `P.inertiaDeg A` with `1`, leaving the stated ramification-index equality.
-
 end
 
 end IsTotallyRamified
-
--- Proof strategy: identify `integralClosure A (FractionRing A)` with `A` by integrally closedness
--- of the DVR; the unique branch is `maximalIdeal A`, and the resulting residue map is the identity,
--- hence bijective.
 
 end DVR.Field

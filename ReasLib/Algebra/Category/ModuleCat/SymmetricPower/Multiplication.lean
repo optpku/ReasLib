@@ -37,37 +37,30 @@ namespace ModuleCat.symmetricPower
 
 variable {R : Type u} [CommRing R]
 
-/-- The canonical equivalence between the disjoint union of two universe-lifted finite index
-types and the universe-lifted index type of their sum. -/
-def sumUFinEquiv (n m : ℕ) :
-    SymmetricPower.UFin n ⊕ SymmetricPower.UFin m ≃ SymmetricPower.UFin (n + m) :=
-  (Equiv.sumCongr Equiv.ulift Equiv.ulift).trans
-    (finSumFinEquiv.trans Equiv.ulift.symm)
-
 /-- Concatenation of two families indexed by universe-lifted finite types. -/
 def append {M : Type w} {n m : ℕ}
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M) :
-    SymmetricPower.UFin (n + m) → M :=
-  Sum.elim x y ∘ (sumUFinEquiv n m).symm
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M) :
+    Fin.Lift (n + m) → M :=
+  Sum.elim x y ∘ (Fin.sumLiftEquiv n m).symm
 
 /-- The curried multilinear map which concatenates two families and forms their pure symmetric
 tensor. -/
 noncomputable def mulMultilinear
     (M : ModuleCat.{v} R) (n m : ℕ) :
-    MultilinearMap R (fun _ : SymmetricPower.UFin n ↦ M)
-      (MultilinearMap R (fun _ : SymmetricPower.UFin m ↦ M)
+    MultilinearMap R (fun _ : Fin.Lift n ↦ M)
+      (MultilinearMap R (fun _ : Fin.Lift m ↦ M)
         (M.symmetricPower (n + m))) :=
   MultilinearMap.currySum <|
     (SymmetricPower.tprod R
-      (ι := SymmetricPower.UFin (n + m)) (M := M)).domDomCongr
-        (sumUFinEquiv n m).symm
+      (ι := Fin.Lift (n + m)) (M := M)).domDomCongr
+        (Fin.sumLiftEquiv n m).symm
 
 /-- The concatenation multilinear map evaluates to the pure symmetric tensor of the concatenated
 family. -/
 @[simp]
 theorem mulMultilinear_apply
     (M : ModuleCat.{v} R) (n m : ℕ)
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M) :
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M) :
     mulMultilinear M n m x y = ModuleCat.symmetricPower.mk (append x y) := by
   rfl
 
@@ -87,28 +80,28 @@ private theorem tprod_sumCongr
 
 /-- For a fixed left family, concatenation is invariant under permutations of the right family. -/
 theorem mulMultilinear_isInvariant_right
-    (M : ModuleCat.{v} R) (n m : ℕ) (x : SymmetricPower.UFin n → M) :
+    (M : ModuleCat.{v} R) (n m : ℕ) (x : Fin.Lift n → M) :
     SymmetricPower.IsInvariant (mulMultilinear M n m x) := by
   intro e y
-  exact tprod_sumCongr M (sumUFinEquiv n m) x y (Equiv.refl _) e
+  exact tprod_sumCongr M (Fin.sumLiftEquiv n m) x y (Equiv.refl _) e
 
 /-- Multiplication by a pure left symmetric tensor, descended in the right argument. -/
 noncomputable def mulRight
-    (M : ModuleCat.{v} R) (n m : ℕ) (x : SymmetricPower.UFin n → M) :
+    (M : ModuleCat.{v} R) (n m : ℕ) (x : Fin.Lift n → M) :
     M.symmetricPower m →ₗ[R] M.symmetricPower (n + m) :=
   SymmetricPower.lift (mulMultilinear M n m x)
     (mulMultilinear_isInvariant_right M n m x)
 
 private theorem mulRight_mk
     (M : ModuleCat.{v} R) (n m : ℕ)
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M) :
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M) :
     mulRight M n m x (mk y) = mulMultilinear M n m x y := by
   exact SymmetricPower.lift_tprod _ _ y
 
 /-- Updating a left input by a sum makes `mulRight` additive in that input. -/
 theorem mulRight_update_add
-    (M : ModuleCat.{v} R) (n m : ℕ) (x : SymmetricPower.UFin n → M)
-    (i : SymmetricPower.UFin n) (a b : M) :
+    (M : ModuleCat.{v} R) (n m : ℕ) (x : Fin.Lift n → M)
+    (i : Fin.Lift n) (a b : M) :
     mulRight M n m (Function.update x i (a + b)) =
       mulRight M n m (Function.update x i a) +
         mulRight M n m (Function.update x i b) := by
@@ -122,8 +115,8 @@ theorem mulRight_update_add
 
 /-- Updating a left input by a scalar multiple makes `mulRight` linear in that input. -/
 theorem mulRight_update_smul
-    (M : ModuleCat.{v} R) (n m : ℕ) (x : SymmetricPower.UFin n → M)
-    (i : SymmetricPower.UFin n) (r : R) (a : M) :
+    (M : ModuleCat.{v} R) (n m : ℕ) (x : Fin.Lift n → M)
+    (i : Fin.Lift n) (r : R) (a : M) :
     mulRight M n m (Function.update x i (r • a)) =
       r • mulRight M n m (Function.update x i a) := by
   apply SymmetricPower.linearMap_ext
@@ -137,7 +130,7 @@ theorem mulRight_update_smul
 symmetric power. -/
 noncomputable def mulLeftMultilinear
     (M : ModuleCat.{v} R) (n m : ℕ) :
-    MultilinearMap R (fun _ : SymmetricPower.UFin n ↦ M)
+    MultilinearMap R (fun _ : Fin.Lift n ↦ M)
       (M.symmetricPower m →ₗ[R] M.symmetricPower (n + m)) :=
   MultilinearMap.mk' (mulRight M n m)
     (mulRight_update_add M n m) (mulRight_update_smul M n m)
@@ -151,7 +144,7 @@ theorem mulLeftMultilinear_isInvariant
   intro y
   change mulRight M n m (x ∘ e) (mk y) = mulRight M n m x (mk y)
   rw [mulRight_mk, mulRight_mk, mulMultilinear_apply, mulMultilinear_apply]
-  exact tprod_sumCongr M (sumUFinEquiv n m) x y e (Equiv.refl _)
+  exact tprod_sumCongr M (Fin.sumLiftEquiv n m) x y e (Equiv.refl _)
 
 /-- The curried bilinear multiplication between two fixed symmetric degrees. -/
 noncomputable def gradedMulLinear
@@ -216,7 +209,7 @@ theorem mul_tmul
 @[simp]
 theorem mul_tmul_mk
     (M : ModuleCat.{v} R) (n m : ℕ)
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M) :
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M) :
     mul M n m
         (ModuleCat.symmetricPower.mk x ⊗ₜ[R] ModuleCat.symmetricPower.mk y) =
       ModuleCat.symmetricPower.mk (append x y) := by
@@ -232,14 +225,14 @@ noncomputable def oneLinear (M : ModuleCat.{v} R) :
     R →ₗ[R] M.symmetricPower 0 :=
   LinearMap.toSpanSingleton R _ <|
     ModuleCat.symmetricPower.mk (R := R) (M := M)
-      (fun i : SymmetricPower.UFin 0 ↦ Fin.elim0 i.down)
+      (fun i : Fin.Lift 0 ↦ Fin.elim0 i.down)
 
 /-- The linear degree-zero unit sends one to the empty pure symmetric tensor. -/
 @[simp]
 theorem oneLinear_apply_one (M : ModuleCat.{v} R) :
     oneLinear M (1 : R) =
       ModuleCat.symmetricPower.mk (R := R) (M := M)
-        (fun i : SymmetricPower.UFin 0 ↦ Fin.elim0 i.down) := by
+        (fun i : Fin.Lift 0 ↦ Fin.elim0 i.down) := by
   simp [oneLinear]
 
 /-- The degree-zero unit of symmetric-power multiplication in the same-universe monoidal
@@ -254,19 +247,19 @@ noncomputable def one (M : ModuleCat.{u} R) :
 theorem one_apply_one (M : ModuleCat.{u} R) :
     one M (1 : R) =
       ModuleCat.symmetricPower.mk (R := R) (M := M)
-        (fun i : SymmetricPower.UFin 0 ↦ Fin.elim0 i.down) := by
+        (fun i : Fin.Lift 0 ↦ Fin.elim0 i.down) := by
   exact oneLinear_apply_one M
 
 private theorem gradedMulFun_mk
     (M : ModuleCat.{v} R) (n m : ℕ)
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M) :
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M) :
     gradedMulFun M (mk x) (mk y) = mk (append x y) := by
   exact mul_tmul_mk M n m x y
 
 private theorem mk_eqToHom
     (M : ModuleCat.{v} R) {n m : ℕ} (h : n = m)
-    (e : SymmetricPower.UFin n ≃ SymmetricPower.UFin m)
-    (x : SymmetricPower.UFin n → M) (y : SymmetricPower.UFin m → M)
+    (e : Fin.Lift n ≃ Fin.Lift m)
+    (x : Fin.Lift n → M) (y : Fin.Lift m → M)
     (hxy : ∀ i, y (e i) = x i) :
     (eqToHom (congrArg (fun d ↦ M.symmetricPower d) h)) (mk x) = mk y := by
   subst m
@@ -312,13 +305,13 @@ theorem gradedMulFun_assoc
     change t (gradedMulFun M (gradedMulFun M (mk a) (mk b)) (mk c)) =
       gradedMulFun M (mk a) (gradedMulFun M (mk b) (mk c))
     simp only [gradedMulFun_mk]
-    let l : ((SymmetricPower.UFin.{u} n ⊕ SymmetricPower.UFin.{u} m) ⊕
-        SymmetricPower.UFin.{u} k) ≃ SymmetricPower.UFin.{u} ((n + m) + k) :=
-      (Equiv.sumCongr (sumUFinEquiv.{u, u, u} n m) (Equiv.refl _)).trans (sumUFinEquiv.{u, u, u} (n + m) k)
-    let r : ((SymmetricPower.UFin.{u} n ⊕ SymmetricPower.UFin.{u} m) ⊕
-        SymmetricPower.UFin.{u} k) ≃ SymmetricPower.UFin.{u} (n + (m + k)) :=
+    let l : ((Fin.Lift.{u} n ⊕ Fin.Lift.{u} m) ⊕
+        Fin.Lift.{u} k) ≃ Fin.Lift.{u} ((n + m) + k) :=
+      (Equiv.sumCongr (Fin.sumLiftEquiv.{u, u, u} n m) (Equiv.refl _)).trans (Fin.sumLiftEquiv.{u, u, u} (n + m) k)
+    let r : ((Fin.Lift.{u} n ⊕ Fin.Lift.{u} m) ⊕
+        Fin.Lift.{u} k) ≃ Fin.Lift.{u} (n + (m + k)) :=
       (Equiv.sumAssoc _ _ _).trans
-        ((Equiv.sumCongr (Equiv.refl _) (sumUFinEquiv.{u, u, u} m k)).trans (sumUFinEquiv.{u, u, u} n (m + k)))
+        ((Equiv.sumCongr (Equiv.refl _) (Fin.sumLiftEquiv.{u, u, u} m k)).trans (Fin.sumLiftEquiv.{u, u, u} n (m + k)))
     apply mk_eqToHom M (Nat.add_assoc n m k) (l.symm.trans r)
     intro i
     obtain ⟨j, rfl⟩ := l.surjective i
@@ -343,9 +336,9 @@ theorem gradedMulFun_comm
     intro b
     change t (gradedMulFun M (mk a) (mk b)) = gradedMulFun M (mk b) (mk a)
     simp only [gradedMulFun_mk]
-    let s : SymmetricPower.UFin.{u} n ⊕ SymmetricPower.UFin.{u} m ≃
-        SymmetricPower.UFin.{u} (n + m) := sumUFinEquiv.{u, u, u} n m
-    let e := s.symm.trans ((Equiv.sumComm _ _).trans (sumUFinEquiv.{u, u, u} m n))
+    let s : Fin.Lift.{u} n ⊕ Fin.Lift.{u} m ≃
+        Fin.Lift.{u} (n + m) := Fin.sumLiftEquiv.{u, u, u} n m
+    let e := s.symm.trans ((Equiv.sumComm _ _).trans (Fin.sumLiftEquiv.{u, u, u} m n))
     apply mk_eqToHom M (Nat.add_comm n m) e
     intro i
     obtain ⟨j, rfl⟩ := s.surjective i
@@ -380,8 +373,8 @@ theorem one_mul (M : ModuleCat.{u} R) (n : ℕ) :
     intro x
     change t (gradedMulFun M (one M 1) (mk x)) = mk x
     rw [one_apply_one, gradedMulFun_mk]
-    let s : SymmetricPower.UFin.{u} 0 ⊕ SymmetricPower.UFin.{u} n ≃
-        SymmetricPower.UFin.{u} (0 + n) := sumUFinEquiv.{u, u, u} 0 n
+    let s : Fin.Lift.{u} 0 ⊕ Fin.Lift.{u} n ≃
+        Fin.Lift.{u} (0 + n) := Fin.sumLiftEquiv.{u, u, u} 0 n
     apply mk_eqToHom M (Nat.zero_add n) (s.symm.trans (Equiv.emptySum _ _))
     intro i
     obtain ⟨j, rfl⟩ := s.surjective i
@@ -408,8 +401,8 @@ theorem mul_one (M : ModuleCat.{u} R) (n : ℕ) :
     intro x
     change t (gradedMulFun M (mk x) (one M 1)) = mk x
     rw [one_apply_one, gradedMulFun_mk]
-    let s : SymmetricPower.UFin.{u} n ⊕ SymmetricPower.UFin.{u} 0 ≃
-        SymmetricPower.UFin.{u} (n + 0) := sumUFinEquiv.{u, u, u} n 0
+    let s : Fin.Lift.{u} n ⊕ Fin.Lift.{u} 0 ≃
+        Fin.Lift.{u} (n + 0) := Fin.sumLiftEquiv.{u, u, u} n 0
     apply mk_eqToHom M (Nat.add_zero n) (s.symm.trans (Equiv.sumEmpty _ _))
     intro i
     obtain ⟨j, rfl⟩ := s.surjective i

@@ -34,14 +34,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-abbrev CompIdx (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (r s : ℕ) : Type _ :=
-  (Fin r → Fin (Module.finrank ℝ E)) × (Fin s → Fin (Module.finrank ℝ E))
-
 noncomputable def covChartMetricGramMatrix
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Matrix (CompIdx E r s) (CompIdx E r s) ℝ :=
+    Matrix (TensorCompIdx (E := E) r s) (TensorCompIdx (E := E) r s) ℝ :=
   Matrix.of (fun P Q => covChartMetricGram (I := I) (M := M) g r s α P Q y)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -49,7 +45,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covChartMetricGramMatrix_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (P Q : CompIdx E r s) :
+    (P Q : TensorCompIdx (E := E) r s) :
     covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q =
       covChartMetricGram (I := I) (M := M) g r s α P Q y := rfl
 
@@ -71,34 +67,34 @@ private lemma chartInner_eq_gramMatrix_quadratic
     (X Y : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) X Y =
-      ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q *
           (tensorChartComponentProjection (E := E) r s P.1 P.2 X *
             tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y) := by
   classical
-  have hX : X = ∑ P : CompIdx E r s,
+  have hX : X = ∑ P : TensorCompIdx (E := E) r s,
       tensorChartComponentProjection (E := E) r s P.1 P.2 X •
         tensorChartBasisElement (E := E) r s P.1 P.2 := by
     rw [Fintype.sum_prod_type
-      (f := fun P : CompIdx E r s =>
+      (f := fun P : TensorCompIdx (E := E) r s =>
         tensorChartComponentProjection (E := E) r s P.1 P.2 X •
           tensorChartBasisElement (E := E) r s P.1 P.2)]
     exact tensorRSModel_eq_sum_basis (E := E) r s X
-  have hY : Y = ∑ Q : CompIdx E r s,
+  have hY : Y = ∑ Q : TensorCompIdx (E := E) r s,
       tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y •
         tensorChartBasisElement (E := E) r s Q.1 Q.2 := by
     rw [Fintype.sum_prod_type
-      (f := fun Q : CompIdx E r s =>
+      (f := fun Q : TensorCompIdx (E := E) r s =>
         tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y •
           tensorChartBasisElement (E := E) r s Q.1 Q.2)]
     exact tensorRSModel_eq_sum_basis (E := E) r s Y
   conv_lhs => rw [hX]
   rw [show chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-        (∑ P : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s,
           tensorChartComponentProjection (E := E) r s P.1 P.2 X •
             tensorChartBasisElement (E := E) r s P.1 P.2) Y =
-      ∑ P : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s,
         tensorChartComponentProjection (E := E) r s P.1 P.2 X *
           chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -110,16 +106,16 @@ private lemma chartInner_eq_gramMatrix_quadratic
         chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           (tensorChartBasisElement (E := E) r s P.1 P.2)
-          (∑ Q : CompIdx E r s,
+          (∑ Q : TensorCompIdx (E := E) r s,
             tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y •
               tensorChartBasisElement (E := E) r s Q.1 Q.2) from by rw [← hY]]
     rw [show chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
           (tensorChartBasisElement (E := E) r s P.1 P.2)
-          (∑ Q : CompIdx E r s,
+          (∑ Q : TensorCompIdx (E := E) r s,
             tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y •
               tensorChartBasisElement (E := E) r s Q.1 Q.2) =
-        ∑ Q : CompIdx E r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           tensorChartComponentProjection (E := E) r s Q.1 Q.2 Y *
             chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α
               ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
@@ -129,7 +125,7 @@ private lemma chartInner_eq_gramMatrix_quadratic
       refine Finset.sum_congr rfl (fun Q _ => ?_)
       rw [covChartMetricGramMatrix_apply, covChartMetricGram_def]
       ring
-    · induction (Finset.univ : Finset (CompIdx E r s)) using Finset.induction with
+    · induction (Finset.univ : Finset (TensorCompIdx (E := E) r s)) using Finset.induction with
       | empty =>
           rw [Finset.sum_empty, Finset.sum_empty]
           rw [show (0 : TensorRSModel r s ℝ E) =
@@ -140,7 +136,7 @@ private lemma chartInner_eq_gramMatrix_quadratic
           rw [Finset.sum_insert hQ, Finset.sum_insert hQ]
           rw [chartTensorInnerPointwise_rs_model_add_right,
             chartTensorInnerPointwise_rs_model_smul_right, ih]
-  · induction (Finset.univ : Finset (CompIdx E r s)) using Finset.induction with
+  · induction (Finset.univ : Finset (TensorCompIdx (E := E) r s)) using Finset.induction with
     | empty =>
         rw [Finset.sum_empty, Finset.sum_empty]
         rw [show (0 : TensorRSModel r s ℝ E) =
@@ -152,13 +148,13 @@ private lemma chartInner_eq_gramMatrix_quadratic
         rw [chartTensorInnerPointwise_rs_model_add_left,
           chartTensorInnerPointwise_rs_model_smul_left, ih]
 
-private noncomputable def gramCoeffTensor (r s : ℕ) (v : CompIdx E r s → ℝ) :
+private noncomputable def gramCoeffTensor (r s : ℕ) (v : TensorCompIdx (E := E) r s → ℝ) :
     TensorRSModel r s ℝ E :=
-  ∑ P : CompIdx E r s, v P • tensorChartBasisElement (E := E) r s P.1 P.2
+  ∑ P : TensorCompIdx (E := E) r s, v P • tensorChartBasisElement (E := E) r s P.1 P.2
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma tensorChartComponentProjection_gramCoeffTensor (r s : ℕ)
-    (v : CompIdx E r s → ℝ) (P₀ : CompIdx E r s) :
+    (v : TensorCompIdx (E := E) r s → ℝ) (P₀ : TensorCompIdx (E := E) r s) :
     tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
         (gramCoeffTensor (E := E) r s v) = v P₀ := by
   classical
@@ -181,7 +177,7 @@ private lemma tensorChartComponentProjection_gramCoeffTensor (r s : ℕ)
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma gramCoeffTensor_ne_zero (r s : ℕ) {v : CompIdx E r s → ℝ}
+private lemma gramCoeffTensor_ne_zero (r s : ℕ) {v : TensorCompIdx (E := E) r s → ℝ}
     (hv : v ≠ 0) :
     gramCoeffTensor (E := E) r s v ≠ 0 := by
   intro hzero
@@ -196,21 +192,21 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 private lemma gramMatrix_star_dotProduct_mulVec
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (v : CompIdx E r s → ℝ) :
+    (v : TensorCompIdx (E := E) r s → ℝ) :
     star v ⬝ᵥ (covChartMetricGramMatrix (I := I) (M := M) g r s α y *ᵥ v) =
-      ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
         v P * covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q *
           v Q := by
   classical
-  change (∑ P : CompIdx E r s,
+  change (∑ P : TensorCompIdx (E := E) r s,
       star v P * (covChartMetricGramMatrix (I := I) (M := M) g r s α y *ᵥ v) P) =
-    ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+    ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
       v P * covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q * v Q
   refine Finset.sum_congr rfl (fun P _ => ?_)
   change star (v P) *
-      (∑ Q : CompIdx E r s,
+      (∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q * v Q) =
-    ∑ Q : CompIdx E r s,
+    ∑ Q : TensorCompIdx (E := E) r s,
       v P * covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q * v Q
   rw [Finset.mul_sum, star_trivial]
   refine Finset.sum_congr rfl (fun Q _ => ?_)
@@ -241,13 +237,13 @@ theorem covChartMetricGramMatrix_posDef
   have hquad := chartInner_eq_gramMatrix_quadratic (I := I) (M := M) g r s α
     (y := y) (gramCoeffTensor (E := E) r s v) (gramCoeffTensor (E := E) r s v)
   have hsum_eq :
-      (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+      (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q *
             (tensorChartComponentProjection (E := E) r s P.1 P.2
                 (gramCoeffTensor (E := E) r s v) *
               tensorChartComponentProjection (E := E) r s Q.1 Q.2
                 (gramCoeffTensor (E := E) r s v))) =
-        ∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        ∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           v P * covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q *
             v Q := by
     refine Finset.sum_congr rfl (fun P _ => ?_)
@@ -263,7 +259,7 @@ theorem covChartMetricGramMatrix_posDef
 noncomputable def covChartMetricGramInv
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    Matrix (CompIdx E r s) (CompIdx E r s) ℝ :=
+    Matrix (TensorCompIdx (E := E) r s) (TensorCompIdx (E := E) r s) ℝ :=
   (covChartMetricGramMatrix (I := I) (M := M) g r s α y)⁻¹
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -305,7 +301,7 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompa
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma covChartMetricGramMatrix_entry_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P Q : CompIdx E r s) :
+    (P Q : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         covChartMetricGramMatrix (I := I) (M := M) g r s α y P Q)
@@ -316,7 +312,7 @@ omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompa
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covChartMetricGramInv_entry_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P Q : CompIdx E r s) :
+    (P Q : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         covChartMetricGramInv (I := I) (M := M) g r s α y P Q)
@@ -331,7 +327,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 theorem covChartMetricGramInv_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (P Q : CompIdx E r s) :
+    (P Q : TensorCompIdx (E := E) r s) :
     covChartMetricGramInv (I := I) (M := M) g r s α y P Q =
       covChartMetricGramInv (I := I) (M := M) g r s α y Q P := by
   classical

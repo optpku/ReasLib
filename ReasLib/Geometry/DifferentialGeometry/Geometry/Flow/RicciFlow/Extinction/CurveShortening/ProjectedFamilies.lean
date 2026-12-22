@@ -112,7 +112,7 @@ theorem continuous_embedded_spatial_jets_of_smoothCylinder
       continuous_subtype_val.fst.prodMk (continuous_subtype_val.snd.subtype_mk _)
     exact hlocal.comp hι
   · intro q x
-    exact DifferentialGeometry.Topology.periodic_iteratedDeriv
+    exact Function.Periodic.iteratedDeriv
       (f := fun y => e.map ((c q.1).lift y q.2.1))
       (fun y => congrArg e.map ((c q.1).lift_add_period q.2.1 y)) m x
 

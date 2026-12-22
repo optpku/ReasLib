@@ -380,9 +380,9 @@ theorem coveringScalarTower (U : X.Etale) [IsAffine U.left] :
     letI := coveringAlgebraBaseAlgebra F U
     letI := coveringAlgebraOverCover F U
     IsScalarTower Γ(U.left, ⊤) (coveringRing F U) (coveringAlgebra F U) := by
-  letI := coveringRingBaseAlgebra F U
-  letI := coveringAlgebraBaseAlgebra F U
-  letI := coveringAlgebraOverCover F U
+  let := coveringRingBaseAlgebra F U
+  let := coveringAlgebraBaseAlgebra F U
+  let := coveringAlgebraOverCover F U
   exact IsScalarTower.of_algebraMap_eq' rfl
 
 /-- Coordinates for the tensor product over the base, indexed by the two cover members and
@@ -406,13 +406,13 @@ theorem coveringRing_faithfullyFlat (U : X.Etale) [IsAffine U.left] :
     letI := coveringRingBaseAlgebra F U
     (algebraMap Γ(U.left, ⊤) (coveringRing F U)).FaithfullyFlat := by
   classical
-  letI : ∀ i : finiteAffineIndex F U,
+  let : ∀ i : finiteAffineIndex F U,
       Algebra Γ(U.left, ⊤) Γ((selectedChart F U i).left, ⊤) := fun i ↦ chartBaseAlgebra F U i
-  letI : ∀ i : finiteAffineIndex F U,
+  let : ∀ i : finiteAffineIndex F U,
       Module.Flat Γ(U.left, ⊤) Γ((selectedChart F U i).left, ⊤) := fun i ↦ by
     apply (RingHom.flat_algebraMap_iff).mp
     exact (selectedChartMap F U i).left.flat_appTop
-  letI : Module.Flat Γ(U.left, ⊤) (coveringRing F U) :=
+  let : Module.Flat Γ(U.left, ⊤) (coveringRing F U) :=
     Module.Flat.of_linearEquiv (DFinsupp.linearEquivFunOnFintype (R := Γ(U.left, ⊤))).symm
   apply RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mpr
   refine ⟨RingHom.flat_algebraMap_iff.mpr inferInstance, ?_⟩

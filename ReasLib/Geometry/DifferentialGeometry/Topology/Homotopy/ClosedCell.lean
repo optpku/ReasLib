@@ -25,7 +25,7 @@ theorem one_minus_norm_mem_Ico {n : ℕ} {x : ClosedCell n}
 
 def radialStep (n : ℕ) (t : I) (x : ClosedCell n) : ClosedCell n :=
   ⟨(1 - (t : ℝ)) • (x : EuclideanSpace ℝ (Fin n)), by
-    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_minus_nonneg t
+    have ht₀ : 0 ≤ 1 - (t : ℝ) := unitInterval.one_sub_nonneg t
     have hnorm : ‖(1 - (t : ℝ)) • (x : EuclideanSpace ℝ (Fin n))‖ =
         (1 - (t : ℝ)) * ‖(x : EuclideanSpace ℝ (Fin n))‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
@@ -51,7 +51,7 @@ theorem radialStep_center (n : ℕ) (t : I) :
 theorem radialStep_norm (n : ℕ) (t : I) (x : ClosedCell n) :
     ‖(radialStep n t x : EuclideanSpace ℝ (Fin n))‖ =
       (1 - (t : ℝ)) * ‖(x : EuclideanSpace ℝ (Fin n))‖ := by
-  simp [radialStep, norm_smul, Real.norm_eq_abs, unitInterval.one_minus_nonneg t]
+  simp [radialStep, norm_smul, Real.norm_eq_abs, unitInterval.one_sub_nonneg t]
 
 noncomputable def boundaryNormalize {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (hx : x ≠ 0) :
     CellBoundary n :=
@@ -80,7 +80,7 @@ theorem continuous_radialStep (n : ℕ) :
       (continuous_subtype_val.comp continuous_snd))
     (by
       intro p
-      have ht₀ : 0 ≤ 1 - (p.1 : ℝ) := unitInterval.one_minus_nonneg p.1
+      have ht₀ : 0 ≤ 1 - (p.1 : ℝ) := unitInterval.one_sub_nonneg p.1
       have hnorm : ‖(1 - (p.1 : ℝ)) • (p.2 : EuclideanSpace ℝ (Fin n))‖ =
           (1 - (p.1 : ℝ)) * ‖(p.2 : EuclideanSpace ℝ (Fin n))‖ := by
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]

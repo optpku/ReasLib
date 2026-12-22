@@ -9,8 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.MFDeriv.SourceCoo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry Filter
@@ -26,7 +24,6 @@ variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-
 def sourceCovariantPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : A → M) (z v w : A) : TangentSpace 𝓘(ℝ, E) (U z) :=
   sourceSectionCovariantDerivative g U (fun q => mfderiv 𝓘(ℝ, A) 𝓘(ℝ, E) U q w) z v
@@ -34,10 +31,8 @@ def sourceCovariantPartial (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
 omit [FiniteDimensional ℝ E] in
 private theorem chartCoord_self (p : M) (X : TangentSpace 𝓘(ℝ, E) p) :
     (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
-  (DifferentialGeometry.Geometry.Connection.trivToE_basepoint p X).trans
+  (DifferentialGeometry.Geometry.Connection.trivToE_self_apply_tangentSpaceModel p X).trans
     (tangentSpaceModelContinuousLinearEquiv_apply p X)
-
-
 
 theorem sourceCovariantPartial_chart
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}
@@ -92,9 +87,6 @@ theorem sourceCovariantPartial_chart
   rw [hcurvederiv.deriv]
   simp only [hl0, chartCurve_def, Function.comp_apply]
   rfl
-
-
-
 
 theorem sourceCovariantPartial_symm
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}

@@ -16,6 +16,7 @@ public import ReasLib.Analysis.InnerProductSpace.StrongDual
 public import ReasLib.LinearAlgebra.Matrix.Dual
 public import ReasLib.Analysis.Order.PositiveOrthant
 public import ReasLib.Analysis.Real.ExtendedSupInf
+import Mathlib.Data.EReal.BigOperators
 
 /-!
 # Coordinatewise negative logarithm
@@ -235,7 +236,7 @@ theorem PiLp.negativeLogBarrier_apply (x : EuclideanSpace ℝ ι) :
       _ = (((∑ i, -Real.log (x i) : ℝ)) : EReal) := by
             symm
             simpa using
-              (ereal_coe_sum Finset.univ (fun i : ι ↦ -Real.log (x i)))
+              (EReal.coe_finsetSum Finset.univ (fun i : ι ↦ -Real.log (x i)))
       _ = ((-∑ i, Real.log (x i) : ℝ) : EReal) := by
             congr 1
             simp [Finset.sum_neg_distrib]
@@ -301,7 +302,9 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
           if ∀ i, 0 < x i then ((-∑ i, Real.log (x i) : ℝ) : EReal) else ⊤ := by
       exact PiLp.negativeLogBarrier_apply x
     rw [hsum]
-    split_ifs <;> simp
+    split_ifs
+    · exact EReal.coe_ne_bot _
+    · exact top_ne_bot
   refine ⟨?_, ?_, ?_⟩
   · -- Properness comes from the absence of `⊥` and the finite value at the all-ones point.
     refine ⟨hne_bot_all, ?_⟩
@@ -313,7 +316,7 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
     rw [lowerSemicontinuous_iff_isOpen_preimage]
     intro y
     by_cases hy_top : y = ⊤
-    · simpa [hy_top]
+    · simp [hy_top]
     · by_cases hy_bot : y = ⊥
       · have hpreimage : (PiLp.negativeLogBarrier (ι := ι)) ⁻¹' Set.Ioi y = Set.univ := by
           ext x
@@ -322,7 +325,7 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
             simp
           · intro hx
             simpa [hy_bot] using (bot_lt_iff_ne_bot.mpr (hne_bot_all x))
-        simpa [hpreimage]
+        simp [hpreimage]
       · have hy_coe : (((y.toReal : ℝ)) : EReal) = y := EReal.coe_toReal hy_top hy_bot
         rw [← hy_coe]
         let g : EuclideanSpace ℝ ι → ℝ := fun x ↦ ∏ i, max (x i) 0
@@ -463,12 +466,12 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
         have hsum : PiLp.negativeLogBarrier x = (((-∑ i, Real.log (x i) : ℝ)) : EReal) := by
           simpa [hxpos] using PiLp.negativeLogBarrier_apply x
         rw [hsum]
-        simp [Finset.sum_neg_distrib]
+        rw [EReal.toReal_coe, Finset.sum_neg_distrib]
       have hy_toReal : (PiLp.negativeLogBarrier y).toReal = ∑ i, -Real.log (y i) := by
         have hsum : PiLp.negativeLogBarrier y = (((-∑ i, Real.log (y i) : ℝ)) : EReal) := by
           simpa [hypos] using PiLp.negativeLogBarrier_apply y
         rw [hsum]
-        simp [Finset.sum_neg_distrib]
+        rw [EReal.toReal_coe, Finset.sum_neg_distrib]
       have hcomb_toReal : (PiLp.negativeLogBarrier (a • x + b • y)).toReal = ∑ i, -Real.log ((a • x + b • y) i) := by
         have hsum :
             PiLp.negativeLogBarrier (a • x + b • y) =
@@ -478,7 +481,7 @@ lemma separableSum_negative_log_barrier_proper_closed_convex :
           exact PiLp.negativeLogBarrier_apply (a • x + b • y)
         rw [hsum]
         rw [ite_eq_left hcomb_pos]
-        simp [Finset.sum_neg_distrib]
+        rw [EReal.toReal_coe, Finset.sum_neg_distrib]
       calc
         (PiLp.negativeLogBarrier (a • x + b • y)).toReal = ∑ i, -Real.log ((a • x + b • y) i) := hcomb_toReal
         _ ≤ ∑ i, (a * (-Real.log (x i)) + b * (-Real.log (y i))) := hsum

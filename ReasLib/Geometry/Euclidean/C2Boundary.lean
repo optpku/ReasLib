@@ -462,7 +462,7 @@ lemma closureInterTsupportSubsetInteriorOfFrontierDisjoint
       (closure_mono Set.inter_subset_right hx)
   have hxNotFrontier : x ∉ frontier E := by
     have hnotMem : x ∉ tsupport φ ∩ frontier E := by
-      simpa [hφ_frontier_disjoint]
+      simp [hφ_frontier_disjoint]
     exact fun hxFrontier ↦ hnotMem ⟨hxSupport, hxFrontier⟩
   have hxInteriorOrFrontier : x ∈ interior E ∪ frontier E := by
     simpa [closure_eq_interior_union_frontier] using hxClosureE

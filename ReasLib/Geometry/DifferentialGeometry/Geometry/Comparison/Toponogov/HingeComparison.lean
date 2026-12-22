@@ -305,19 +305,6 @@ private theorem mfderiv_comp_reverse_apply_one
   simp only [ContinuousLinearMap.toSpanSingleton_apply, one_smul]
   exact map_neg (mfderiv 𝓘(ℝ, ℝ) I gamma (L - t)) (1 : ℝ)
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
-    (g : SmoothRiemannianMetric I M) {x y : M}
-    (h : 0 < riemannianDistance (I := I) g x y) :
-    riemannianEDistOf (I := I) g x y ≠ ⊤ := by
-  intro htop
-  unfold riemannianDistance at h
-  rw [htop] at h
-  norm_num at h
-
 omit [T2Space (TangentBundle I M)] in
 theorem hingeComparison_of_realizedConnectors
     (g : SmoothRiemannianMetric I M)
@@ -657,9 +644,9 @@ theorem riemannianComparisonAngle_le_tangentAngle_of_realizedConnectors
     rw [hsigmaEnd, htauEnd] at hhinge
     exact hhinge
   have hoxFinite : riemannianEDistOf (I := I) g o x ≠ ⊤ :=
-    riemannianEDistOf_ne_top_of_distance_pos (I := I) g ha
+    Internal.riemannianEDistOf_ne_top_of_distance_pos (I := I) g ha
   have hoyFinite : riemannianEDistOf (I := I) g o y ≠ ⊤ :=
-    riemannianEDistOf_ne_top_of_distance_pos (I := I) g hb
+    Internal.riemannianEDistOf_ne_top_of_distance_pos (I := I) g hb
   have hxyFinite : riemannianEDistOf (I := I) g x y ≠ ⊤ := by
     obtain ⟨c⟩ := hconnectors b ⟨hb.le, le_rfl⟩
     rw [htauEnd] at c

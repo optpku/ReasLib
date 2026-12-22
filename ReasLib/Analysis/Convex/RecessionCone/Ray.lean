@@ -49,11 +49,11 @@ lemma convex_ray_image {E : Type*} [AddCommGroup E] [Module ℝ E] (x d : E) :
     · intro hy
       rcases hy with ⟨t, ht, rfl⟩
       refine ⟨t, ht, ?_⟩
-      simp [f, AffineMap.lineMap_apply_module', add_comm, add_left_comm, add_assoc]
+      simp [f, AffineMap.lineMap_apply_module', add_comm]
     · intro hy
       rcases hy with ⟨t, ht, rfl⟩
       refine ⟨t, ht, ?_⟩
-      simp [f, AffineMap.lineMap_apply_module', add_comm, add_left_comm, add_assoc]
+      simp [f, AffineMap.lineMap_apply_module', add_comm]
   simpa [hEq] using hconv'
 
 /-- A half-line `{x + t • d | t ≥ 0}` is nonempty. -/
@@ -89,8 +89,7 @@ lemma rayRecessionCone_ray_image_eq_rayNonneg_singleton {n : ℕ} (x d : Fin n �
     rcases hz with ⟨u, hu, rfl⟩
     refine ⟨u + s * t, ?_, ?_⟩
     · exact add_nonneg hu (mul_nonneg hs ht)
-    · simp [smul_smul, add_smul, add_assoc, add_comm, add_left_comm, mul_comm, mul_left_comm,
-        mul_assoc]
+    · simp [smul_smul, add_smul, add_assoc, mul_comm]
 
 /-- A nonzero ray `{x + t • d | t ≥ 0}` is unbounded. -/
 lemma not_isBounded_ray_image_of_ne_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

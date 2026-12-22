@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunc
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -41,7 +40,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem exists_chart_target_cutoff
@@ -837,7 +835,7 @@ theorem nirenbergTestFunction_smooth_seq
       (d := Module.finrank ℝ E) hη_support k h
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_translate_eq_local (k : Fin (Module.finrank ℝ E)) (h : ℝ)
+protected lemma Internal.eLpNorm_translate_eq (k : Fin (Module.finrank ℝ E)) (h : ℝ)
     (F : EuclN → ℝ) :
     eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
       (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) =
@@ -858,7 +856,7 @@ private lemma eLpNorm_translate_eq_local (k : Fin (Module.finrank ℝ E)) (h : �
   exact (hτ_emb.eLpNorm_map_measure (g := F) (p := 2)).symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_diffQuot_le_local
+protected lemma Internal.eLpNorm_diffQuot_le_local
     (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) {F : EuclN → ℝ} :
     eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
       (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) ≤
@@ -889,7 +887,7 @@ private lemma eLpNorm_diffQuot_le_local
           (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) +
           eLpNorm F 2 (volume : Measure EuclN) :=
     eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  rw [eLpNorm_translate_eq_local k h F] at h_minkowski
+  rw [Internal.eLpNorm_translate_eq k h F] at h_minkowski
   have h_step : eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
       (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN) ≤
       2 * eLpNorm F 2 (volume : Measure EuclN) := by
@@ -1113,7 +1111,7 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         eLpNorm_nirenbergTestFunction_le (d := Module.finrank ℝ E)
           k hh hη_cont (h_aesm_diff n) hM_η_nn hM_η_bd
       have h_dq_bound :=
-        eLpNorm_diffQuot_le_local k hh (F := uSeq n - fun x => χ x * D.uChart x)
+        Internal.eLpNorm_diffQuot_le_local k hh (F := uSeq n - fun x => χ x * D.uChart x)
       have h_step1 :
           eLpNorm (nirenbergTestFunction (d := Module.finrank ℝ E) k h η
             (uSeq n - fun x => χ x * D.uChart x)) 2

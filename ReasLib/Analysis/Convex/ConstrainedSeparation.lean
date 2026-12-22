@@ -163,7 +163,7 @@ theorem heightGap_eq_translated_sInf
           translatedDifferenceFunctionAt h xBar (u + z) = (⊤ : EReal) := by
         rw [translatedDifferenceFunctionAt, htop, hxBar]
         simp
-      simpa [htopGap]
+      simp [htopGap]
     · -- Otherwise choose the real epigraph height `μ = h (xBar + (u + z)).toReal`.
       let μ : ℝ := (h (xBar + (u + z))).toReal
       have hμ : h (xBar + (u + z)) = (μ : EReal) := by
@@ -172,9 +172,9 @@ theorem heightGap_eq_translated_sInf
         simpa [μ] using (EReal.coe_toReal (x := h (xBar + (u + z))) htop hnotbot).symm
       have hpEpi : (xBar + (u + z), μ) ∈ epigraph (S := (Set.univ : Set (Fin n → ℝ))) h := by
         rw [mem_epigraph_univ_iff]
-        simpa [hμ]
+        simp [hμ]
       have hzPair : (xBar + (u + z)) - (xBar + u) = z := by
-        simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+        simp [sub_eq_add_neg, add_assoc, add_comm]
       have hGap :
           Set.heightGap (epigraph Set.univ h) (Set.restrictedLowerCylinder h C) z ≤ ((μ - α : ℝ) : EReal) := by
         simpa using
@@ -205,7 +205,7 @@ theorem heightGap_eq_translated_sInf
       have hpLe : h p.1.1 ≤ (p.1.2 : EReal) := (mem_epigraph_univ_iff (f := h)).1 p.2
       have hp_ne_top : h p.1.1 ≠ (⊤ : EReal) := by
         intro hp_top
-        have : (⊤ : EReal) ≤ (p.1.2 : EReal) := by simpa [hp_top] using hpLe
+        have : (⊤ : EReal) ≤ (p.1.2 : EReal) := by simp [hp_top] at hpLe
         exact EReal.coe_ne_top p.1.2 (top_unique this)
       have hp_ne_bot : h p.1.1 ≠ (⊥ : EReal) := hproper.2.2 p.1.1 (by simp)
       let μp : ℝ := (h p.1.1).toReal
@@ -226,13 +226,13 @@ theorem heightGap_eq_translated_sInf
           calc
             q.1.1 - xBar + z = q.1.1 - xBar + (p.1.1 - q.1.1) := by rw [hzPair]
             _ = p.1.1 - xBar := by
-                  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+                  simp [sub_eq_add_neg, add_assoc, add_left_comm]
         simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using this
       have hTranslateLe :
           translatedDifferenceFunctionAt h xBar (p.1.1 - xBar) ≤
             ((p.1.2 - q.1.2 : ℝ) : EReal) := by
         have hcancel : xBar + (p.1.1 - xBar) = p.1.1 := by
-          simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+          simp [sub_eq_add_neg]
         rw [translatedDifferenceFunctionAt, hcancel, hxBar, hμp]
         have : ((μp - α : ℝ) : EReal) ≤ ((p.1.2 - q.1.2 : ℝ) : EReal) := by
           exact_mod_cast hGapReal
@@ -521,7 +521,7 @@ theorem heightGap_support_of_packedSeparator
       calc
         z ⬝ᵥ xStar = ((p.1.1 - q.1.1) ⬝ᵥ b) / (-t) := by
           simp [xStar, hzPair, dotProduct_smul, smul_eq_mul, div_eq_mul_inv,
-            mul_comm, mul_left_comm, mul_assoc]
+            mul_comm]
         _ ≤ p.1.2 - q.1.2 := hdiv
     have hereal :
         ((z ⬝ᵥ xStar : ℝ) : EReal) ≤ (((p.1.2 - q.1.2 : ℝ) : EReal)) :=

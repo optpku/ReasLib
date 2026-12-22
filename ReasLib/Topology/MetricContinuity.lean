@@ -13,7 +13,7 @@ public import Mathlib.Topology.Instances.Complex
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Order
 import ReasLib.Topology.Continuity
-import ReasLib.Topology.Compact.RealValued
+public import ReasLib.Topology.Compact.RealValued
 
 /-!
 # Continuity in pseudometric spaces
@@ -65,13 +65,6 @@ theorem metricContinuous_iff_continuous (f : X → Y) :
   · intro h c
     have hc : ContinuousAt f c := (continuous_iff_continuousAt).1 h c
     exact (metricContinuousAt_iff_continuousAt (f := f) (c := c)).2 hc
-
-/-- A continuous real-valued function on a nonempty compact pseudo-metric space
-attains both its minimum and maximum. -/
-theorem continuous_on_compact_real_extrema {X : Type u} [PseudoMetricSpace X]
-    [CompactSpace X] [Nonempty X] {f : X → ℝ} (hf : Continuous f) :
-    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max :=
-  Continuous.exists_min_max hf
 
 /-- A function is continuous exactly when preimages of open sets are open. -/
 theorem continuous_iff_preimage_open {f : X → Y} :

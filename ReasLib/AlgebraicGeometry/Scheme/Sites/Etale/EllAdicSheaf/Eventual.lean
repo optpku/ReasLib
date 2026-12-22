@@ -71,6 +71,7 @@ private theorem eventualReduction_isAdic {C : Type*} [Category* C] [Preadditive 
   · apply (cancel_epi (cokernel.π (b • 𝟙 Y))).1
     simp [i, p, nsmulCokernelReduce, Category.assoc]
 
+omit [HasSheafify X.smallEtaleTopology AddCommGrpCat] in
 private theorem eventualFamily_isKilled
     (G : SequentialInverseSystem (Sheaf X.smallEtaleTopology AddCommGrpCat.{u}))
     (ℓ k : ℕ) :

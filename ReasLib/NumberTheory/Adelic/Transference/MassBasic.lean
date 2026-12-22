@@ -163,7 +163,8 @@ lemma Space.mahler_criterion R : ∃ C, IsCompact C ∧ ∀ g, V.height g ≤ R 
 /-- If all signs of V are equal, G is compact modulo Γ: there is a compact C ⊂ G such that every
 g has γg in C for some γ in Γ. -/
 lemma Space.exists_isCompact_of_definite (h : ∀ i j, s i = s j := by simp) : V.Γ.Cocpt := by
-  peel V.mahler_criterion 1; grind [height, inv_le_one₀, one_le_firstMinimum]
+  refine (V.mahler_criterion 1).imp fun _ ↦ .imp_right fun H g ↦ H g ?_
+  grind [height, inv_le_one₀, one_le_firstMinimum]
 
 lemma Space.exists_isCompact_finitePart (V : Space E n 1) : V.Γf.Cocpt :=
   V.exists_isCompact_of_definite.imp' _ fun _ ↦

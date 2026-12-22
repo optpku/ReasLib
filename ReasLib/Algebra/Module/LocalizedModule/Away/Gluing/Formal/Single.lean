@@ -16,6 +16,7 @@ public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.BaseChange
 public import ReasLib.Algebra.Module.LocalizedModule.Away.Gluing.OfModule
 public import ReasLib.CategoryTheory.Limits.CategoricalPullback.CatCommSqOver
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Single-principal-open formal gluing
@@ -43,15 +44,9 @@ namespace Single
 
 variable {R S : Type u} [CommRing R] [CommRing S]
 
-/-- The one-point principal-open family associated with `f : R`. -/
-@[stacks 05ES "single principal-open family"]
-abbrev family (f : R) : Fin 1 → R := fun _ ↦ f
+add_to_stacks 05ES "single principal-open family" Function.const
 
-/-- The canonical map between the two single principal-open overlap rings. -/
-@[stacks 05ES "single principal-open overlap map"]
-abbrev overlapMap (φ : R →+* S) (f : R) :
-    Localization.Away f →+* Localization.Away (φ f) :=
-  Localization.awayMap φ f
+add_to_stacks 05ES "single principal-open overlap map" Localization.awayMap
 
 /-- The direct base-to-overlap ring map, kept explicit for ring-hom-parametric APIs. -/
 @[stacks 05ES "single principal-open base-to-overlap map"]

@@ -182,6 +182,33 @@ theorem lyapunovErrorConstant_pos
 
 end LALM.Base
 
+namespace LALM.FiniteStopped.StoppedAttemptAnalysis
+
+variable {n m : ℕ}
+variable {f : EuclideanSpace ℝ (Fin n) → ℝ}
+variable {c : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
+variable {x₀ : EuclideanSpace ℝ (Fin n)} {multiplier₀ : EuclideanSpace ℝ (Fin m)}
+
+/- From the stopped-schedule estimates by Zichen Wang, ReasBook. -/
+/-- The base stochastic error-step coefficient is strictly positive for any valid parameters. -/
+lemma errorStepConstant_pos
+    (h : EqualityConstrained.Regularity f c)
+    (params : LALM.Parameters h x₀ multiplier₀) :
+    0 < LALM.Base.errorStepConstant h params := by
+  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
+  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
+  have hfirst : 0 < (2 : ℝ) / params.beta := by positivity
+  have hsecond : 0 ≤ LALM.multiplierErrorConstant h / params.rho := by
+    rw [LALM.multiplierErrorConstant_def]
+    positivity
+  have hlyapunov : 0 < LALM.Base.lyapunovErrorConstant h params := by
+    rw [LALM.Base.lyapunovErrorConstant_def]
+    exact add_pos_of_pos_of_nonneg hfirst hsecond
+  rw [LALM.Base.errorStepConstant_def]
+  positivity
+
+end LALM.FiniteStopped.StoppedAttemptAnalysis
+
 namespace LALM.StochasticRun.Trajectory
 
 universe u v
@@ -736,16 +763,6 @@ private lemma constraintRemainderContribution_le
           ‖run.step k ω‖ ^ 2 := by ring
   nlinarith
 
-/-- Along a segment in the regularity region, the objective increment is at most
-its first-order approximation plus the quadratic gradient-Lipschitz remainder. -/
-private lemma pathObjectiveChange_le
-    (x y : EuclideanSpace ℝ (Fin n))
-    (hsegment : segment ℝ x y ⊆ h.region) :
-    f y - f x ≤
-      ⟪gradient f x, y - x⟫_ℝ +
-        (h.gradientLipschitz : ℝ) / 2 * ‖y - x‖ ^ 2 :=
-  h.objectiveChange_le x y hsegment
-
 /-- The stochastic augmented-Lagrangian change is
 bounded by its linearized change plus the model remainder. -/
 private lemma augmentedLagrangianChange_le_modelConstant
@@ -772,7 +789,7 @@ private lemma augmentedLagrangianChange_le_modelConstant
       f (run.point (k + 1) ω) - f (run.point k ω) ≤
         ⟪gradient f (run.point k ω), run.step k ω⟫_ℝ +
           (h.gradientLipschitz : ℝ) / 2 * ‖run.step k ω‖ ^ 2 := by
-    have htaylor := pathObjectiveChange_le (run.point k ω) (run.point (k + 1) ω) hsegment
+    have htaylor := h.objectiveChange_le (run.point k ω) (run.point (k + 1) ω) hsegment
     rw [run.point_succ, add_sub_cancel_left] at htaylor
     rw [run.point_succ]
     exact htaylor

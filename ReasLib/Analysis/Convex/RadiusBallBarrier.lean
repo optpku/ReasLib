@@ -165,8 +165,4 @@ public theorem negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq
           congr 1
           rw [add_comm]
 
-@[deprecated negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq (since := "2026-10-18")]
-public alias conjugate_negative_sqrt_alpha_sq_sub_norm_sq_extension_eq_alpha_mul_sqrt_one_add_dualNorm_sq :=
-  negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq
-
 end

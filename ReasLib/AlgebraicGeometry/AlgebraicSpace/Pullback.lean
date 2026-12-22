@@ -38,10 +38,7 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace.ReasLibPullback
 
-/-- Functor-of-points pullbacks exist in the presheaf category on schemes over `S`. -/
-instance instHasPullbacksFunctorOfPoints {S : Scheme.{u}} :
-    HasPullbacks ((Over S)ᵒᵖ ⥤ Type u) :=
-  inferInstance
+attribute [instance] instHasPullbacksFunctorOfPoints
 
 /-- The presheaf fibre product of algebraic spaces over an fppf sheaf is an fppf sheaf. -/
 theorem pullbackOver_isSheaf {S : Scheme.{u}} {H : (Over S)ᵒᵖ ⥤ Type u}

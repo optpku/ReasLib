@@ -7,7 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Scaling
 import Mathlib.Analysis.Calculus.Deriv.Mul
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Scaling
 
 set_option autoImplicit false
 noncomputable section
@@ -25,24 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-
-theorem ricciSharp_scaleMetric (Q : ℝ) (hQ : 0 < Q)
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    ricciSharp (scaleMetric Q hQ g) x = Q⁻¹ • ricciSharp g x := by
-  have hRic (v w : TangentSpace I x) :
-      ricciTensor (scaleMetric Q hQ g) x v w = ricciTensor g x v w := by
-    rw [ricciTensor_apply, ricciTensor_apply]
-    congr 1
-    ext z
-    simp only [ricciEndo_apply, LeviCivita, lcConn_scaleMetric]
-  ext v
-  change ricciSharpVec (scaleMetric Q hQ g) x v = Q⁻¹ • ricciSharp g x v
-  symm
-  apply ricciSharpVec_unique
-  intro w
-  rw [scaleMetric_inner, map_smul, smul_apply,
-    smul_eq_mul, inner_ricciSharp, hRic, ← mul_assoc, mul_inv_cancel₀ hQ.ne', one_mul]
-
 omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
 theorem covariantEndomorphismAction0S_smul_smul {r : ℕ} {x : M}
     (A : Tensor0SSpace r I x) (L : TangentSpace I x →L[ℝ] TangentSpace I x)
@@ -55,7 +37,6 @@ theorem covariantEndomorphismAction0S_smul_smul {r : ℕ} {x : M}
     Tensor0SSpace.map_update_smul, smul_eq_mul]
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun _ _ => (mul_assoc _ _ _).symm
-
 
 theorem metricTimeDerivWithin_parabolic_of_mapsTo
     (g : ℝ → SmoothRiemannianMetric I M) {r : ℕ} {x : M}
@@ -78,7 +59,7 @@ theorem metricTimeDerivWithin_parabolic_of_mapsTo
     have heq := hd.derivWithin hK
     rw [smul_smul] at heq
     exact heq
-  rw [metricTimeDerivWithin, hd', ricciSharp_scaleMetric,
+  rw [metricTimeDerivWithin, hd', Geometry.Curvature.ricciSharp_scaleMetric,
     covariantEndomorphismAction0S_smul_smul, ← smul_add]
   rfl
 

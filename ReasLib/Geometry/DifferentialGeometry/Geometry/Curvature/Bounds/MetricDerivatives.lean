@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem finite_bound (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ) :
+protected theorem Internal.exists_pos_upper_bound_Iic_nat (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ) :
     ∃ a > 0, ∀ s ≤ j, A s ≤ a := by
   have hn := Finset.sum_nonneg (s := Finset.range (j + 1)) (fun s _ => hA s)
   refine ⟨1 + ∑ s ∈ Finset.range (j + 1), A s, by linarith, ?_⟩
@@ -116,7 +116,7 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets
       (I := I) (M := M) s L⁻¹ B A hell hB hA
   obtain ⟨a, ha, haB⟩ :=
     exists_connection_difference_derivatives_bound (I := I) (M := M) j L⁻¹ B hell hB
-  obtain ⟨b, hb, hbB⟩ := finite_bound P (fun s => (hP s).le) j
+  obtain ⟨b, hb, hbB⟩ := Internal.exists_pos_upper_bound_Iic_nat P (fun s => (hP s).le) j
   obtain ⟨K, hK, hmixed⟩ :=
     exists_mixed_iterCov_bound (I := I) (M := M) 4 j (by norm_num) a b ha.le hb.le
   refine ⟨1 + Real.sqrt (L ^ (4 + j)) * K, by positivity, ?_⟩
@@ -148,7 +148,7 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_on_compact_of_metric_jet
       Real.sqrt (normSq0S g x (4 + j) (iterCov g 4 (metricRm04 g) j x)) ≤ C := by
   choose P hP hPb using fun s : ℕ =>
     exists_pos_bound_iterCov_on_compact G (metricRm04 G) s hK
-  obtain ⟨A, hA, hAb⟩ := finite_bound P (fun s => (hP s).le) j
+  obtain ⟨A, hA, hAb⟩ := Internal.exists_pos_upper_bound_Iic_nat P (fun s => (hP s).le) j
   obtain ⟨C, hC, hbound⟩ :=
     exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets
       (I := I) (M := M) j L B A hL hB hA.le

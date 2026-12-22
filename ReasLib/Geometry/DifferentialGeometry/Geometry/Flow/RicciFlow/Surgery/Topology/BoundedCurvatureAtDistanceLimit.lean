@@ -29,12 +29,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem endpoint_scalar_eq' {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
-    metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
-
 private theorem normalized_inner_ball_volume_lower_bound_of_scaled_tests
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
     (H : ℕ → RetainedCoreHistory.{u})
@@ -285,7 +279,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ hgradient
-      (fun _ => Ctime) hfinal (fun i => (endpoint_scalar_eq' (A i) (x i)).le) hfailure
+      (fun _ => Ctime) hfinal (fun i => (Internal.endpoint_scalar_eq (A i) (x i)).le) hfailure
   have hbuf : ∀ R : ℝ, 0 < R → R < rho → ∃ r Amax θ : ℝ,
       0 < r ∧ R + r < rho ∧ 1 ≤ Amax ∧ 0 < θ ∧ 6 * Ctime * (Amax * θ) ≤ 1 ∧
       ∀ᶠ i in atTop,
@@ -390,7 +384,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_final
         change metricScalarAt (scaleMetric
           ((A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val)
           (hQpos (ind (f n))) (L (ind (f n))).metric) (x (ind (f n))) = 1
-        rw [metricScalarAt_scaleMetric, endpoint_scalar_eq', inv_mul_cancel₀]
+        rw [metricScalarAt_scaleMetric, Internal.endpoint_scalar_eq, inv_mul_cancel₀]
         exact (hQpos (ind (f n))).ne')
   exact ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact,
     hcapture, hmetric, fun n => hfinite (f n), hdist.comp hf.tendsto_atTop,

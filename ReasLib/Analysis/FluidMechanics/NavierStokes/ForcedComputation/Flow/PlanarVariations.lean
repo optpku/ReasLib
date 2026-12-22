@@ -4,7 +4,9 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarVariations.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarDerivativeBounds
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.VariationBounds
+import Mathlib.Analysis.ODE.Gronwall
+import ReasLib.Analysis.ODE.Gronwall.Variation
+import Batteries.Tactic.Alias
 
 namespace OAI
 
@@ -39,7 +41,7 @@ theorem planar_first_variation_vector {V : ℝ → Plane → Plane}
     {K : ℝ} (hb : ∀ a x, ‖fderiv ℝ (V a) x‖ ≤ K)
     (a : ℝ) (x v : Plane) {t : ℝ} (ht : 0 ≤ t) :
     ‖fderiv ℝ (Ψ a t) x v‖ ≤ ‖v‖ * Real.exp (K * t) := by
-  apply first_variation_bound_mul ht
+  apply ODE.first_variation_bound_mul ht
     (fun s _ => (hv.first a x v s).continuousAt.continuousWithinAt)
     (fun s _ => hv.first a x v s)
   · rw [hv.initial]
@@ -65,7 +67,7 @@ theorem planar_second_variation_vector {V : ℝ → Plane → Plane}
     (a : ℝ) (x v w : Plane) {t : ℝ} (ht : 0 ≤ t) :
     ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x v w‖ ≤
       (‖v‖ * ‖w‖) * (Real.exp (4 * K * t) - Real.exp (2 * K * t)) := by
-  apply second_variation_bound_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
+  apply ODE.second_variation_bound_mul hK (mul_nonneg (norm_nonneg v) (norm_nonneg w)) ht
     (fun s _ => (hv.second a x v w s).continuousAt.continuousWithinAt)
     (fun s _ => hv.second a x v w s)
   · rw [hv.initial]
@@ -126,16 +128,14 @@ theorem planar_second_variation_operator {V : ℝ → Plane → Plane}
       planar_second_variation_vector hv hK hb₁ hb₂ a x v w ht
     _ = _ := by ring
 
-def planarFlowBound (H : FieldExpr) : ℕ := 2 * planarVariationCoefficient H
-
 theorem planar_quantitative_variations {H : FieldExpr} (hH : H.Valid)
     (hT : SpatialExpression.NoTime H) {Ψ : ℝ → ℝ → Plane → Plane}
     (hv : PlanarVariations (planarSlice H) Ψ) (a : ℝ) (x : Plane) {t : ℝ}
     (ht : 0 ≤ t) :
-    ‖fderiv ℝ (Ψ a t) x‖ ≤ Real.exp ((planarFlowBound H : ℝ) * t) ∧
+    ‖fderiv ℝ (Ψ a t) x‖ ≤ Real.exp ((doubledPlanarVariationCoefficient H : ℝ) * t) ∧
       ‖fderiv ℝ (fderiv ℝ (Ψ a t)) x‖ ≤
-        Real.exp (2 * (planarFlowBound H : ℝ) * t) -
-          Real.exp ((planarFlowBound H : ℝ) * t) := by
+        Real.exp (2 * (doubledPlanarVariationCoefficient H : ℝ) * t) -
+          Real.exp ((doubledPlanarVariationCoefficient H : ℝ) * t) := by
   have hK : (0 : ℝ) < planarVariationCoefficient H := by
     exact_mod_cast planarVariationCoefficient_pos H
   have hb₁ := fun s y => (planar_derivative_bounds hH hT s y).1
@@ -143,10 +143,10 @@ theorem planar_quantitative_variations {H : FieldExpr} (hH : H.Valid)
   constructor
   · apply (planar_first_variation_operator hv hb₁ a x ht).trans
     apply Real.exp_le_exp.mpr
-    simp only [planarFlowBound, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [doubledPlanarVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
     nlinarith
   · have h := planar_second_variation_operator hv hK hb₁ hb₂ a x ht
-    simp only [planarFlowBound, Nat.cast_mul, Nat.cast_ofNat]
+    simp only [doubledPlanarVariationCoefficient, Nat.cast_mul, Nat.cast_ofNat]
     rw [show 2 * (2 * (planarVariationCoefficient H : ℝ)) * t =
       4 * (planarVariationCoefficient H : ℝ) * t by ring]
     exact h

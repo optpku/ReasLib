@@ -15,7 +15,6 @@ public import Mathlib.Analysis.Convex.Function
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import ReasLib.MeasureTheory.Function.L2
-public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
@@ -500,7 +499,7 @@ theorem uniformIntegrable_of_bounded_memLp_of_one_lt (μ : Measure Ω) [IsFinite
       exact Bornology.IsBounded F) :
     UniformIntegrable ((↑) : F → Ω → E) 1 μ := by
   -- Local instance justification (proof-local temporary data): canonical Lp norm and bornology need the same hp-derived Fact, without an additional assumption.
-  letI : Fact ((1 : ℝ≥0∞) ≤ ENNReal.ofReal p) := ⟨ENNReal.one_le_ofReal.mpr hp.le⟩
+  let : Fact ((1 : ℝ≥0∞) ≤ ENNReal.ofReal p) := ⟨ENNReal.one_le_ofReal.mpr hp.le⟩
   obtain ⟨C, hCpos, hC⟩ := hF_bdd.exists_pos_norm_le
   let B : NNReal := ⟨C, le_of_lt hCpos⟩
   refine uniformIntegrable_of_bounded_memLp_family_of_one_lt μ hp

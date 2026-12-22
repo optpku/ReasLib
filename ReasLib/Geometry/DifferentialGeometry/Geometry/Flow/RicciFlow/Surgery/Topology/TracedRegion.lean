@@ -579,7 +579,7 @@ theorem exists_stage_common_flow_with_compact_neighborhood_of_isTracedRegion
   obtain rfl := eq_of_heq hpq
   exact H.exists_common_flow_with_compact_neighborhood_of_isTracedRegion t q h
 
-private theorem time_lt_succ_of_activeStage_eq_castSucc' (H : ObservedHistory.{u})
+protected theorem time_lt_succ_of_activeStage_eq_castSucc (H : ObservedHistory.{u})
     (v : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) (hi : H.activeStage v = i.castSucc) :
     (v : ℝ) < H.time i.succ := by
   have hval : (H.activeStage v).val < H.eventCount := by
@@ -598,7 +598,7 @@ theorem mem_stageDomain_castSucc_of_activeStage_eq (H : ObservedHistory.{u})
     {v : ℝ} (hv : H.time i.castSucc ≤ v) (hvt : v ≤ t) :
     v ∈ H.stageDomain i.castSucc := by
   simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc]
-  exact ⟨hv, hvt.trans_lt (time_lt_succ_of_activeStage_eq_castSucc' H t i hi)⟩
+  exact ⟨hv, hvt.trans_lt (H.time_lt_succ_of_activeStage_eq_castSucc t i hi)⟩
 
 open TopologicalSpace in
 theorem exists_event_common_flow_with_compact_neighborhood_of_isTracedRegion

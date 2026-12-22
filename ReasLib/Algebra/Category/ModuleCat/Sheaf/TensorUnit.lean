@@ -114,16 +114,7 @@ class UnitIsSheafifiedUnit (R : Sheaf J RingCat.{max u v})
     [MonoidalCategory (SheafOfModules R)] : Prop where
   eq : sheafifiedUnitModel R = 𝟙_ (SheafOfModules R)
 
-/-- The equality supplied by `UnitIsSheafifiedUnit`, exposed independently of its class field. -/
-@[stacks 03L6 "sheafified structure module is the abstract tensor unit"]
-theorem sheafifiedUnitModel_eq_tensorUnit [UnitIsSheafifiedUnit R] :
-    sheafifiedUnitModel R = 𝟙_ (SheafOfModules R) :=
-  UnitIsSheafifiedUnit.eq (R := R)
-
-/-- Compatibility bridge for the former name of `sheafifiedUnitModel_eq_tensorUnit`. -/
-theorem tensorUnit_eq_sheafification_unit_model [UnitIsSheafifiedUnit R] :
-    sheafifiedUnitModel R = 𝟙_ (SheafOfModules R) :=
-  sheafifiedUnitModel_eq_tensorUnit (R := R)
+attribute [stacks 03L6 "sheafified structure module is the abstract tensor unit"] SheafOfModules.UnitIsSheafifiedUnit.eq
 
 /-- The explicit morphism from the structure module to the ambient tensor unit. -/
 @[stacks 03L6 "structure module to abstract tensor unit"]
@@ -172,7 +163,5 @@ theorem unitIsoTensorUnit_hom [UnitIsSheafifiedUnit R] :
 @[simp, stacks 03L6 "abstract tensor-unit comparison isomorphism inverse"]
 theorem unitIsoTensorUnit_inv [UnitIsSheafifiedUnit R] :
     (unitIsoTensorUnit (R := R)).inv = tensorUnitToUnit (R := R) := rfl
-
-
 
 end SheafOfModules

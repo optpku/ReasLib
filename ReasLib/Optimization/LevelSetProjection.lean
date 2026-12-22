@@ -193,7 +193,7 @@ lemma mem_projection_mapping_sublevel_of_mem_scaled_prox_and_eq_level
     (hu : u ∈ prox[((lam : EReal) • f)] x) (hlevel : f u = (α : EReal)) :
     u ∈ P[f ⁻¹' Set.Iic (α : EReal)] x := by
   rw [mem_projection_mapping_iff]
-  refine ⟨by simpa [hlevel], ?_⟩
+  refine ⟨by simp [hlevel], ?_⟩
   rw [isMinOn_iff]
   intro y hy
   have hu_min : ∀ v, proximal_objective (((lam : EReal) • f)) x u ≤
@@ -284,7 +284,7 @@ theorem projection_mapping_sublevel_eq_scaled_prox
   rcases prox_eq_singleton_of_proper_closed_convex (((lam : EReal) • f))
       hscaled_proper hscaled_closed hscaled_convex x with ⟨u, hprox⟩
   have hu : u ∈ prox[((lam : EReal) • f)] x := by
-    simpa [hprox]
+    simp [hprox]
   have hu_eff : u ∈ effective_domain f :=
     mem_effective_domain_of_mem_scaled_prox_of_pos f hf_proper x lam hu
   have hres : f u - α = 0 := by
@@ -349,7 +349,7 @@ theorem level_set_projection_residual_antitoneOn_nonneg
       rcases prox_eq_singleton_of_proper_closed_convex (((lam2Pos : EReal) • f))
           hscaled_proper hscaled_closed hscaled_convex x with ⟨u2, hprox2⟩
       have hu2 : u2 ∈ prox[((lam2Pos : EReal) • f)] x := by
-        simpa [hprox2]
+        simp [hprox2]
       have hu2_eff : u2 ∈ effective_domain f :=
         mem_effective_domain_of_mem_scaled_prox_of_pos f hf_proper x lam2Pos hu2
       have hu2_res :
@@ -365,7 +365,7 @@ theorem level_set_projection_residual_antitoneOn_nonneg
           sInf_singleton]
       have hu2_le_fx : f u2 ≤ f x := by
         by_cases hfx_top : f x = ⊤
-        · simpa [hfx_top] using (le_top : f u2 ≤ (⊤ : EReal))
+        · simp [hfx_top]
         · have hx_eff : x ∈ effective_domain f :=
             mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hfx_top)
           have hu2_min :
@@ -433,9 +433,9 @@ theorem level_set_projection_residual_antitoneOn_nonneg
     rcases prox_eq_singleton_of_proper_closed_convex (((lam2Pos : EReal) • f))
         hscaled2_proper hscaled2_closed hscaled2_convex x with ⟨u2, hprox2⟩
     have hu1 : u1 ∈ prox[((lam1Pos : EReal) • f)] x := by
-      simpa [hprox1]
+      simp [hprox1]
     have hu2 : u2 ∈ prox[((lam2Pos : EReal) • f)] x := by
-      simpa [hprox2]
+      simp [hprox2]
     have hu1_eff : u1 ∈ effective_domain f :=
       mem_effective_domain_of_mem_scaled_prox_of_pos f hf_proper x lam1Pos hu1
     have hu2_eff : u2 ∈ effective_domain f :=

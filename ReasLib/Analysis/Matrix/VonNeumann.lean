@@ -195,17 +195,13 @@ private lemma common_ordered_dilation_diagonalization_commute
           Matrix.diagonal
             (fun i : Fin (m + n) ↦
               signed_singular_value_profile X i * signed_singular_value_profile Y i) := by
-            simpa [DX, DY] using
-              Matrix.diagonal_mul_diagonal
-                (signed_singular_value_profile X) (signed_singular_value_profile Y)
+            simp [DX, DY]
       _ = Matrix.diagonal
             (fun i : Fin (m + n) ↦
               signed_singular_value_profile Y i * signed_singular_value_profile X i) := by
             simp [mul_comm]
       _ = DY * DX := by
-            simpa [DX, DY] using
-              (Matrix.diagonal_mul_diagonal
-                (signed_singular_value_profile Y) (signed_singular_value_profile X)).symm
+            simp [DX, DY]
   have hleft :
       ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) * DX * (Q : Matrix (Fin (m + n))
           (Fin (m + n)) ℝ)ᵀ) *
@@ -335,7 +331,7 @@ private lemma head_dilation_column_common_singular_vector_equations
                           (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))) by
                     simp [Matrix.mul_assoc]]
               rw [hQQ]
-              simp [Matrix.mul_assoc]
+              simp
   have hAQY :
       symmetric_dilation Y * (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) =
         (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -361,7 +357,7 @@ private lemma head_dilation_column_common_singular_vector_equations
                           (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))) by
                     simp [Matrix.mul_assoc]]
               rw [hQQ]
-              simp [Matrix.mul_assoc]
+              simp
   have hq :
       q = fun a ↦ Sum.elim u v (finSumFinEquiv.symm a) := by
     -- The chosen column of `Q` splits into its top and bottom blocks on the sum index set.
@@ -388,8 +384,7 @@ private lemma head_dilation_column_common_singular_vector_equations
     have hdiag :
         Matrix.diagonal (signed_singular_value_profile X) *ᵥ Pi.single j 1 =
           Pi.single j (singular_value_function X i) := by
-      simpa [hprofile] using
-        (Matrix.diagonal_mulVec_single (signed_singular_value_profile X) j (1 : ℝ))
+      simp [hprofile]
     calc
       symmetric_dilation X *ᵥ q
         = ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -402,11 +397,7 @@ private lemma head_dilation_column_common_singular_vector_equations
             Pi.single j (singular_value_function X i) := by
               rw [hdiag]
       _ = singular_value_function X i • q := by
-              simpa [q] using
-                (Matrix.mulVec_single
-                  (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)
-                  j
-                  (singular_value_function X i))
+              simp [q]
   have hcolY :
       symmetric_dilation Y *ᵥ q = singular_value_function Y i • q := by
     -- The same basis-vector evaluation gives the common eigenvector equation for `Y`.
@@ -421,8 +412,7 @@ private lemma head_dilation_column_common_singular_vector_equations
     have hdiag :
         Matrix.diagonal (signed_singular_value_profile Y) *ᵥ Pi.single j 1 =
           Pi.single j (singular_value_function Y i) := by
-      simpa [hprofile] using
-        (Matrix.diagonal_mulVec_single (signed_singular_value_profile Y) j (1 : ℝ))
+      simp [hprofile]
     calc
       symmetric_dilation Y *ᵥ q
         = ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
@@ -435,11 +425,7 @@ private lemma head_dilation_column_common_singular_vector_equations
             Pi.single j (singular_value_function Y i) := by
               rw [hdiag]
       _ = singular_value_function Y i • q := by
-              simpa [q] using
-                (Matrix.mulVec_single
-                  (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)
-                  j
-                  (singular_value_function Y i))
+              simp [q]
   have hcolXsum :
       block_symmetric_dilation X *ᵥ Sum.elim u v =
         singular_value_function X i • Sum.elim u v := by
@@ -1573,7 +1559,7 @@ private lemma active_basis_extension_column_equations
                   ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ).col
                     ⟨i.1.1, by
                       omega⟩) (finSumFinEquiv (Sum.inl r)))) := by
-              simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+              simp [smul_smul, mul_comm]
       _ = singular_value_function X i.1 •
             bU ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_left m n)⟩ := by
               rw [hbU i]
@@ -1613,7 +1599,7 @@ private lemma active_basis_extension_column_equations
                     ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ).col
                       ⟨i.1.1, by
                         omega⟩) (finSumFinEquiv (Sum.inr c)))) := by
-                simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+                simp [smul_smul, mul_comm]
         _ = singular_value_function X i.1 •
               bV ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_right m n)⟩ := by
                 rw [hbV i]
@@ -1653,7 +1639,7 @@ private lemma active_basis_extension_column_equations
                       ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ).col
                         ⟨i.1.1, by
                           omega⟩) (finSumFinEquiv (Sum.inl r)))) := by
-                  simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+                  simp [smul_smul, mul_comm]
           _ = singular_value_function Y i.1 •
                 bU ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_left m n)⟩ := by
                   rw [hbU i]
@@ -1692,7 +1678,7 @@ private lemma active_basis_extension_column_equations
                       ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ).col
                         ⟨i.1.1, by
                           omega⟩) (finSumFinEquiv (Sum.inr c)))) := by
-                  simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+                  simp [smul_smul, mul_comm]
           _ = singular_value_function Y i.1 •
                 bV ⟨i.1.1, Nat.lt_of_lt_of_le i.1.2 (Nat.min_le_right m n)⟩ := by
                   rw [hbV i]
@@ -1951,7 +1937,7 @@ private lemma singular_value_diagonal_entry_eq_zero_of_not_mem_active_range
         apply hj
         refine ⟨k, ?_⟩
         apply Fin.ext
-        simpa [k, heV k]
+        simp [k, heV k]
       have hXzero : singular_value_function X ⟨j.1, hjlt⟩ = 0 := by
         by_contra hX
         exact hnot_active (Or.inl hX)
@@ -1974,7 +1960,7 @@ private lemma singular_value_diagonal_entry_eq_zero_of_not_mem_active_range
         apply hj
         refine ⟨k, ?_⟩
         apply Fin.ext
-        simpa [k, heV k]
+        simp [k, heV k]
       have hYzero : singular_value_function Y ⟨j.1, hjlt⟩ = 0 := by
         by_contra hY
         exact hnot_active (Or.inr hY)
@@ -2167,7 +2153,7 @@ private lemma paired_column_basis_extension_columnwise_diagonalization
 
 /-- A common ordered dilation diagonalization yields a
 simultaneous nonincreasing singular value decomposition of the original rectangular matrices. -/
-private lemma paired_column_extraction_from_common_ordered_dilation_basis
+lemma common_ordered_dilation_diagonalization_implies_simultaneous_svd
     (X Y : Matrix (Fin m) (Fin n) ℝ)
     (Q : Matrix.orthogonalGroup (Fin (m + n)) ℝ)
     (hQX :
@@ -2181,6 +2167,15 @@ private lemma paired_column_extraction_from_common_ordered_dilation_basis
           Matrix.diagonal (signed_singular_value_profile Y) *
           ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ)) :
     has_simultaneous_nonincreasing_singular_value_decomposition X Y := by
+  have hcomm :
+      symmetric_dilation X * symmetric_dilation Y =
+        symmetric_dilation Y * symmetric_dilation X := by
+    -- First isolate the commuting consequence of the common ordered diagonal basis.
+    exact common_ordered_dilation_diagonalization_commute X Y Q hQX hQY
+  have hcross :
+      (Xᵀ * Y).IsSymm ∧ (X * Yᵀ).IsSymm := by
+    -- The common dilation basis makes both rectangular cross-Gram matrices symmetric.
+    exact symmetric_dilation_commute_implies_cross_gram_isSymm X Y hcomm
   -- Extract the active singular directions and extend them to orthonormal bases.
   let S : Set (Fin (min m n)) :=
     common_active_singular_index_set X Y
@@ -2427,34 +2422,6 @@ private lemma paired_column_extraction_from_common_ordered_dilation_basis
           (U : Matrix (Fin m) (Fin m) ℝ) * singular_value_diagonal_matrix Y *
             ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
               simp [Matrix.mul_assoc]
-
-/-- A common ordered dilation diagonalization yields a
-simultaneous nonincreasing singular value decomposition of the original rectangular matrices. -/
-lemma common_ordered_dilation_diagonalization_implies_simultaneous_svd
-    (X Y : Matrix (Fin m) (Fin n) ℝ)
-    (Q : Matrix.orthogonalGroup (Fin (m + n)) ℝ)
-    (hQX :
-      (symmetric_dilation X : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) =
-        (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-          Matrix.diagonal (signed_singular_value_profile X) *
-          ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ))
-    (hQY :
-      (symmetric_dilation Y : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) =
-        (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ) *
-          Matrix.diagonal (signed_singular_value_profile Y) *
-          ((Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)ᵀ)) :
-    has_simultaneous_nonincreasing_singular_value_decomposition X Y := by
-  have hcomm :
-      symmetric_dilation X * symmetric_dilation Y =
-        symmetric_dilation Y * symmetric_dilation X := by
-    -- First isolate the commuting consequence of the common ordered diagonal basis.
-    exact common_ordered_dilation_diagonalization_commute X Y Q hQX hQY
-  have hcross :
-      (Xᵀ * Y).IsSymm ∧ (X * Yᵀ).IsSymm := by
-    -- The common dilation basis makes both rectangular cross-Gram matrices symmetric.
-    exact symmetric_dilation_commute_implies_cross_gram_isSymm X Y hcomm
-  exact paired_column_extraction_from_common_ordered_dilation_basis
-    (m := m) (n := n) X Y Q hQX hQY
 
 /-- Equality in Fan's inequality for the two symmetric dilations
 yields a simultaneous nonincreasing singular value decomposition of the original

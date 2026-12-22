@@ -32,11 +32,6 @@ namespace TopCat.Sheaf.RelativeDifferentials.Stalk
 
 variable {X : TopCat.{u}} {O₁ O₂ : X.Sheaf CommRingCat.{u}}
 
-/-- The morphism on stalk rings induced by a morphism of sheaves of commutative rings. -/
-abbrev ringMap (φ : O₁ ⟶ O₂) (x : X) :
-    O₁.presheaf.stalk x ⟶ O₂.presheaf.stalk x :=
-  PresheafOfModules.RelativeDifferentials.Stalk.ringMap φ.hom x
-
 /-- The module of Kahler differentials of the induced morphism on stalk rings. -/
 noncomputable abbrev target (φ : O₁ ⟶ O₂) (x : X) :
     ModuleCat (O₂.presheaf.stalk x) :=

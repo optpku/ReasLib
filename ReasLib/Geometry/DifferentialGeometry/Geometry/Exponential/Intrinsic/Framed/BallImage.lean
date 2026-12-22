@@ -43,7 +43,7 @@ theorem intrinsicFramedExp_image_ball
       rw [← IsRiemannianManifold.out (I := I)]
       change edist q p < ENNReal.ofReal r at hq
       simpa only [PseudoEMetricSpace.edist_comm] using hq
-    obtain ⟨v, hv, hvnorm⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+    obtain ⟨v, hv, hvnorm⟩ := minExp_of_ne_top
       g hEnorm p q (ne_of_lt (hq'.trans ENNReal.ofReal_lt_top))
     let w : E := (normalFrame (I := I) g p).symm v
     have hw : ‖w‖ = (riemannianEDist I p q).toReal := by

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Data.Set.SubspaceIntersection
 import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Homotopy.Basic
@@ -198,27 +199,24 @@ noncomputable def embeddingImage (r : StrongDeformationRetract A) (f : X → Y)
 
 end StrongDeformationRetract
 
-def deformationRetractStageCore {X : Type u} (A B : Set X) : Set B :=
-  {x | (x : X) ∈ A}
-
 def deformationRetractExhaustionCore {X : Type u} (A B : ℕ → Set X) : Set (⋃ i, B i) :=
-  {x | (x : X) ∈ ⋃ i, A i}
+  Set.subspaceIntersection (⋃ i, A i) (⋃ i, B i)
 
 def deformationRetractStageInUnion {X : Type u} (B : ℕ → Set X) (i : ℕ) : Set (⋃ j, B j) :=
-  {x | (x : X) ∈ B i}
+  Set.subspaceIntersection (B i) (⋃ j, B j)
 
 def strongDeformationRetractionValue {X : Type u} [TopologicalSpace X] {A B : Set X}
-    (r : StrongDeformationRetract (deformationRetractStageCore A B)) (x : B) : X :=
+    (r : StrongDeformationRetract (Set.subspaceIntersection A B)) (x : B) : X :=
   r.retraction x
 
 def strongDeformationHomotopyValue {X : Type u} [TopologicalSpace X] {A B : Set X}
-    (r : StrongDeformationRetract (deformationRetractStageCore A B)) (t : I) (x : B) : X :=
+    (r : StrongDeformationRetract (Set.subspaceIntersection A B)) (t : I) (x : B) : X :=
   r.homotopy (t, x)
 
 structure CompatibleStrongDeformationRetractSystem {X : Type u} [TopologicalSpace X]
     (A B : ℕ → Set X) where
   core_subset : ∀ i, A i ⊆ B i
-  stage : ∀ i, StrongDeformationRetract (deformationRetractStageCore (A i) (B i))
+  stage : ∀ i, StrongDeformationRetract (Set.subspaceIntersection (A i) (B i))
   retraction_compatible : ∀ {i j}, i ≤ j → ∀ {x : X} (hxi : x ∈ B i) (hxj : x ∈ B j),
     strongDeformationRetractionValue (stage j) ⟨x, hxj⟩ =
       strongDeformationRetractionValue (stage i) ⟨x, hxi⟩
@@ -393,7 +391,7 @@ noncomputable def toStrongDeformationRetract
   }
 
 def const {A B : Set X} (hAB : A ⊆ B)
-    (r : StrongDeformationRetract (deformationRetractStageCore A B)) :
+    (r : StrongDeformationRetract (Set.subspaceIntersection A B)) :
     CompatibleStrongDeformationRetractSystem (fun _ => A) (fun _ => B) where
   core_subset := fun _ => hAB
   stage := fun _ => r

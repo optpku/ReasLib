@@ -39,9 +39,6 @@ noncomputable section
 
 universe u
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
-
 namespace Algebra.PolynomialTower
 
 variable (A B C : Type u) [CommRing A] [CommRing B] [CommRing C]
@@ -151,11 +148,11 @@ private theorem omegaSheafMap_tmul_D_formula {X Y : Algebra.PolynomialOver A B} 
       @TensorProduct.tmul Y.obj.left _ B (KaehlerDifferential A Y.obj.left) _ _
         (algebraToBase Y).toModule _ b
           (KaehlerDifferential.D A Y.obj.left (f.hom.left x)) := by
-  letI := algebraToBase X
-  letI := algebraToBase Y
-  letI := algebraOfHom f
-  letI := algebraOfHom_isScalarTower f
-  letI := toBase_isScalarTower f
+  let := algebraToBase X
+  let := algebraToBase Y
+  let := algebraOfHom f
+  let := algebraOfHom_isScalarTower f
+  let := toBase_isScalarTower f
   change KaehlerDifferential.tensorMapBaseChange A X.obj.left Y.obj.left B
     (b ⊗ₜ[X.obj.left] KaehlerDifferential.D A X.obj.left x) = _
   rw [KaehlerDifferential.tensorMapBaseChange_tmul, KaehlerDifferential.map_D]
@@ -170,7 +167,7 @@ private theorem tensorKaehler_ext {R S T M : Type u}
   apply LinearMap.ext
   intro z
   induction z using TensorProduct.inductionOn with
-  | add z z' hz hz' => simpa only [map_add, hz, hz']
+  | add z z' hz hz' => simp only [map_add, hz, hz']
   | tmul t w =>
     have hw : w ∈ Submodule.span S (Set.range (KaehlerDifferential.D R S)) := by
       rw [KaehlerDifferential.span_range_derivation]

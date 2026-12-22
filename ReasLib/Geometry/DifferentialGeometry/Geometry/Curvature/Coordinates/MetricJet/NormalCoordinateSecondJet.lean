@@ -5,7 +5,9 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.LaunchTwoJet
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.LaunchResidual
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JetPoleValues
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.CurvatureJet
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback
 
 noncomputable section
@@ -183,7 +185,7 @@ private theorem second_jet_diag
           (riemannOp (DifferentialGeometry.Geometry.Connection.LeviCivita (I := I) g) p
             (b : E) (a : E) (a : E) : E) :=
     fun a b => congrArg (fun v => (v : E))
-      (intrinsicLaunchJet_two_zero_of_residual (I := I) g hEnorm p a b)
+      (intrinsicLaunchJet_two_zero (I := I) g hEnorm p a b)
   simpa only [tangentSpaceModelContinuousLinearEquiv_apply] using
     (intrinsicMetricJet_two_zero_of_launch_jets (I := I) g hEnorm p
       (normalFrame (I := I) g p a) (normalFrame (I := I) g p c)

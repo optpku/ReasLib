@@ -85,7 +85,7 @@ theorem isScalarTower :
     letI : Algebra (integralClosure A L) (integralClosure A M) :=
       algebra (A := A) (L := L) (M := M)
     IsScalarTower (integralClosure A L) (integralClosure A M) M := by
-  letI : Algebra (integralClosure A L) (integralClosure A M) :=
+  let : Algebra (integralClosure A L) (integralClosure A M) :=
     algebra (A := A) (L := L) (M := M)
   exact IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 -- Proof strategy: apply `IsScalarTower.of_algebraMap_eq`; after coercing to `M`, rewrite the
@@ -179,7 +179,7 @@ private theorem tower_smulCommClass :
     letI : Algebra (integralClosure A L) (integralClosure A M) :=
       algebra (A := A) (L := L) (M := M)
     SMulCommClass Gal(M/L) (integralClosure A L) (integralClosure A M) := by
-  letI : Algebra (integralClosure A L) (integralClosure A M) :=
+  let : Algebra (integralClosure A L) (integralClosure A M) :=
     algebra (A := A) (L := L) (M := M)
   exact ⟨fun τ x y => by
     apply Subtype.ext
@@ -192,7 +192,7 @@ private theorem tower_isInvariant [IsGalois L M] :
     letI : Algebra (integralClosure A L) (integralClosure A M) :=
       algebra (A := A) (L := L) (M := M)
     Algebra.IsInvariant (integralClosure A L) (integralClosure A M) Gal(M/L) := by
-  letI : Algebra (integralClosure A L) (integralClosure A M) :=
+  let : Algebra (integralClosure A L) (integralClosure A M) :=
     algebra (A := A) (L := L) (M := M)
   refine ⟨fun x hx => ?_⟩
   obtain ⟨y, hy⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (x : M)).2
@@ -209,8 +209,8 @@ private theorem tower_isInvariant [IsGalois L M] :
 private theorem tower_continuousSMul [Algebra.IsIntegral L M] :
     letI : TopologicalSpace (integralClosure A M) := ⊥
     ContinuousSMul Gal(M/L) (integralClosure A M) := by
-  letI : TopologicalSpace (integralClosure A M) := ⊥
-  letI : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
+  let : TopologicalSpace (integralClosure A M) := ⊥
+  let : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
   apply (continuousSMul_iff_stabilizer_isOpen).2
   intro x
   convert! stabilizer_isOpen_of_isIntegral (K := L) (x : M) using 1
@@ -336,18 +336,18 @@ theorem map_stabilizer_eq (r : Ideal (integralClosure A M)) [r.IsPrime] :
       (MulAction.stabilizer Gal(M/K) r) =
       MulAction.stabilizer Gal(L/K)
         (under (A := A) (L := L) (M := M) r) := by
-  letI : IsGalois L M := IsGalois.tower_top_of_isGalois K L M
+  let : IsGalois L M := IsGalois.tower_top_of_isGalois K L M
   -- Use the named algebra so contractions and the lower scalar action use the same map.
-  letI : Algebra (integralClosure A L) (integralClosure A M) :=
+  let : Algebra (integralClosure A L) (integralClosure A M) :=
     algebra (A := A) (L := L) (M := M)
-  letI : SMulCommClass Gal(M/L) (integralClosure A L) (integralClosure A M) :=
+  let : SMulCommClass Gal(M/L) (integralClosure A L) (integralClosure A M) :=
     tower_smulCommClass
-  letI : Algebra.IsInvariant (integralClosure A L) (integralClosure A M) Gal(M/L) :=
+  let : Algebra.IsInvariant (integralClosure A L) (integralClosure A M) Gal(M/L) :=
     tower_isInvariant
   -- Apply the profinite orbit theorem to the canonical action on the discrete ring.
-  letI : TopologicalSpace (integralClosure A M) := ⊥
-  letI : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
-  letI : ContinuousSMul Gal(M/L) (integralClosure A M) := tower_continuousSMul
+  let : TopologicalSpace (integralClosure A M) := ⊥
+  let : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
+  let : ContinuousSMul Gal(M/L) (integralClosure A M) := tower_continuousSMul
   refine Subgroup.map_stabilizer_eq_of_surjective_of_fiber
     (AlgEquiv.restrictNormalHom (F := K) (K₁ := M) L)
     (under (A := A) (L := L) (M := M)) r
@@ -411,19 +411,19 @@ theorem map_inertia_eq (r : Ideal (integralClosure A M)) [r.IsPrime] :
       (A := A) (K := K) (L := L) (M := M) r ⟨σ, hσD⟩
     have hτrestrict : AlgEquiv.restrictNormalHom (F := K) (K₁ := M) L τ.1 = σ :=
       congrArg Subtype.val hτ
-    letI : IsGalois L M := IsGalois.tower_top_of_isGalois K L M
+    let : IsGalois L M := IsGalois.tower_top_of_isGalois K L M
     -- The kernel action fixes the lower integral closure through the named tower algebra.
-    letI : Algebra (integralClosure A L) (integralClosure A M) :=
+    let : Algebra (integralClosure A L) (integralClosure A M) :=
       algebra (A := A) (L := L) (M := M)
-    letI : SMulCommClass Gal(M/L) (integralClosure A L) (integralClosure A M) :=
+    let : SMulCommClass Gal(M/L) (integralClosure A L) (integralClosure A M) :=
       tower_smulCommClass
-    letI : Algebra.IsInvariant (integralClosure A L) (integralClosure A M) Gal(M/L) :=
+    let : Algebra.IsInvariant (integralClosure A L) (integralClosure A M) Gal(M/L) :=
       tower_isInvariant
-    letI : TopologicalSpace (integralClosure A M) := ⊥
-    letI : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
-    letI : ContinuousSMul Gal(M/L) (integralClosure A M) := tower_continuousSMul
+    let : TopologicalSpace (integralClosure A M) := ⊥
+    let : DiscreteTopology (integralClosure A M) := ⟨rfl⟩
+    let : ContinuousSMul Gal(M/L) (integralClosure A M) := tower_continuousSMul
     let q := under (A := A) (L := L) (M := M) r
-    letI : r.LiesOver q := Ideal.over_under r
+    let : r.LiesOver q := Ideal.over_under r
     -- The lifted stabilizer element fixes the lower quotient because its restriction is inertia.
     let α : (integralClosure A M ⧸ r) ≃+* (integralClosure A M ⧸ r) :=
       Ideal.quotientEquiv r r

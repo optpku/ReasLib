@@ -45,7 +45,7 @@ theorem exists_nonclosedPoint_with_locallyClosedSingleton
     PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open hx.1 hU
   have hVCnonempty : ((Subtype.val : V → X) ⁻¹' C).Nonempty :=
     ⟨⟨x, hxV⟩, hx.2⟩
-  letI : CompactSpace V := isCompact_iff_compactSpace.mp hV.2
+  let : CompactSpace V := isCompact_iff_compactSpace.mp hV.2
   obtain ⟨y, hyC, hyClosed⟩ :=
     (hC.preimage continuous_subtype_val).exists_closed_singleton hVCnonempty
   refine ⟨y, ?_, ?_⟩
@@ -71,7 +71,7 @@ theorem jacobsonSpace_iff_dense_closedPoints_in_singleton_closure :
         closure (closure ({x} : Set X) ∩ closedPoints X) = closure ({x} : Set X) := by
   constructor
   · intro h x
-    letI : JacobsonSpace X := h
+    let : JacobsonSpace X := h
     exact closure_inter_closedPoints isClosed_closure
   · intro h
     constructor

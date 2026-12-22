@@ -56,11 +56,7 @@ class IsIsoBaseChangeStructurePushforward {X S : Scheme.{u}} (f : X ⟶ S) : Pro
   isIso_baseChange :
     ∀ T : Over S, IsIso (pullback.snd f T.hom).commRingSheafPushforwardMap
 
-/-- The structure-sheaf map of a base change is an isomorphism under the named hypothesis. -/
-instance instIsIsoCommRingSheafPushforwardMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIsoBaseChangeStructurePushforward f] (T : Over S) :
-    IsIso (pullback.snd f T.hom).commRingSheafPushforwardMap :=
-  IsIsoBaseChangeStructurePushforward.isIso_baseChange T
+attribute [instance] AlgebraicGeometry.Scheme.Hom.IsIsoBaseChangeStructurePushforward.isIso_baseChange
 
 end Scheme.Hom
 

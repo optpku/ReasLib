@@ -79,11 +79,7 @@ lemma quadraticOverLinearPlusSquare_domain_and_axis :
         refine ⟨x 1 ^ 2 / (2 * x 0) + x 1 ^ 2, ?_⟩
         constructor
         · exact Set.mem_univ x
-        · simpa [quadraticOverLinearPlusSquare, hx0, hx1] using
-            (show
-                ((((x 1 ^ 2 / (2 * x 0) + x 1 ^ 2 : ℝ)) : EReal)) ≤
-                  (((x 1 ^ 2 / (2 * x 0) + x 1 ^ 2 : ℝ) : EReal))
-              from le_rfl)
+        · simp [quadraticOverLinearPlusSquare, hx0, hx1]
       · rcases hx0 with rfl
         refine ⟨0, ?_⟩
         constructor

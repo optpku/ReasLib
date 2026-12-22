@@ -16,10 +16,10 @@ open Set ShearFlows
 open scoped Topology ContDiff BigOperators
 
 theorem directionalPath_truncate {T : ℝ} (k n : ℕ) (hkn : k ≤ n) (v : Plane)
-    (u : WeaklySingular.Path (Jet (n+1)) T) :
+    (u : WeaklySingular.Path (PlaneJet (n+1)) T) :
     truncatePath k n hkn T (directionalPath n v T u) =
       directionalPath k v T (truncatePath (k+1) (n+1) (Nat.add_le_add_right hkn 1) T u) := by
-  apply (WeaklySingular.pathEquiv (Jet k) T).injective
+  apply (WeaklySingular.pathEquiv (PlaneJet k) T).injective
   apply ContinuousMap.ext
   intro t
   exact BoundedSpatialJets.directionalDerivativeCLM_truncate Plane ℝ k n hkn v (u t)
@@ -58,8 +58,8 @@ theorem effectiveSource_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (productPath n (D.coefficient n 0) (D.solutionJet hT hν n))
     (fun j => directionalPath n (Pi.single j 1) T
       (productPath (n+1) (D.coefficient (n+1) j.succ) (D.solutionJet hT hν (n+1))))).trans
-    (congrArg₂ (fun u v : WeaklySingular.Path (Jet k) T => u+v)
-      (congrArg₂ (fun u v : WeaklySingular.Path (Jet k) T => u+v)
+    (congrArg₂ (fun u v : WeaklySingular.Path (PlaneJet k) T => u+v)
+      (congrArg₂ (fun u v : WeaklySingular.Path (PlaneJet k) T => u+v)
         (D.source_truncate k n hkn) (D.product_solution_truncate hT hν k n hkn 0))
       (Finset.sum_congr rfl (fun j _ => D.directional_product_truncate hT hν k n hkn j)))
 
@@ -72,7 +72,7 @@ theorem effectiveSourceValue_eq {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)
     (D : CompatibleData T) (k : ℕ) (t : Icc (0 : ℝ) T) (x : Plane) :
     D.effectiveSourceValue hT hν t x =
       BoundedSpatialJets.function Plane ℝ k (D.effectiveSource hT hν k t) x := by
-  have he := congrArg (fun u : WeaklySingular.Path (Jet 0) T =>
+  have he := congrArg (fun u : WeaklySingular.Path (PlaneJet 0) T =>
     BoundedSpatialJets.function Plane ℝ 0 (u t) x)
     (D.effectiveSource_truncate hT hν 0 k (Nat.zero_le k))
   change BoundedSpatialJets.function Plane ℝ 0
@@ -103,7 +103,7 @@ theorem effectiveSource_spatial_continuous {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 
   let i : Fin (k+1) := ⟨k, Nat.lt_succ_self k⟩
   have hc : Continuous (fun t : Icc (0 : ℝ) T => (u t).val i) :=
     (BoundedSpatialJets.projection Plane ℝ k i).continuous.comp
-      (WeaklySingular.pathEquiv (Jet k) T u).continuous
+      (WeaklySingular.pathEquiv (PlaneJet k) T u).continuous
   have he (t : Icc (0 : ℝ) T) : D.effectiveSourceValue hT hν t =
       BoundedSpatialJets.function Plane ℝ k (u t) := by
     funext x

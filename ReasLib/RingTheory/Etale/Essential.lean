@@ -51,12 +51,12 @@ theorem EssEtale.of_isLocalization
     (P : Type w) [CommRing P] [Algebra R P] [Algebra P S] [IsScalarTower R P S]
     [Etale R P] (M : Submonoid P) [IsLocalization M S] :
     EssEtale R S := by
-  haveI : FormallyEtale P S := FormallyEtale.of_isLocalization M
+  have : FormallyEtale P S := FormallyEtale.of_isLocalization M
   refine ⟨FormallyEtale.comp R P S, ?_⟩
   obtain ⟨n, I, e, hI⟩ := (FinitePresentation.iff (R := R) (A := P)).mp inferInstance
-  letI : Algebra (MvPolynomial (Fin n) R ⧸ I) S :=
+  let : Algebra (MvPolynomial (Fin n) R ⧸ I) S :=
     ((algebraMap P S).comp e.toRingHom).toAlgebra
-  haveI : IsScalarTower R (MvPolynomial (Fin n) R ⧸ I) S :=
+  have : IsScalarTower R (MvPolynomial (Fin n) R ⧸ I) S :=
     IsScalarTower.of_algebraMap_eq fun r ↦ by
       simp [RingHom.algebraMap_toAlgebra, ← IsScalarTower.algebraMap_apply]
   refine ⟨n, I, hI, inferInstance, inferInstance, M.comap e.toMonoidHom, ?_⟩
@@ -65,11 +65,11 @@ theorem EssEtale.of_isLocalization
 
 /-- An etale algebra is essentially etale. -/
 instance EssEtale.of_etale [Etale R S] : EssEtale R S := by
-  haveI : IsLocalization (⊥ : Submonoid S) S := IsLocalization.self bot_le
+  have : IsLocalization (⊥ : Submonoid S) S := IsLocalization.self bot_le
   exact EssEtale.of_isLocalization R S S ⊥
 
 attribute [instance]
-  EssEtale.formallyEtale EssEtale.essFinitePresentation 
+  EssEtale.formallyEtale EssEtale.essFinitePresentation
 
 end Algebra
 
@@ -95,7 +95,7 @@ etale and essentially of finite presentation. -/
 theorem essEtale_def
     {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S) :
     f.EssEtale ↔ f.FormallyEtale ∧ f.EssFinitePresentation := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   exact Algebra.essEtale_iff_formallyEtale_and_essFinitePresentation R S
 
 namespace EssEtale
@@ -109,15 +109,15 @@ theorem toAlgebra {f : R →+* S} (hf : f.EssEtale) :
 
 /-- An etale ring homomorphism is essentially etale. -/
 theorem of_etale {f : R →+* S} (hf : f.Etale) : f.EssEtale := by
-  letI := f.toAlgebra
-  letI := hf.toAlgebra
+  let := f.toAlgebra
+  let := hf.toAlgebra
   exact Algebra.EssEtale.of_etale R S
 
 /-- A localization ring homomorphism is essentially etale. -/
 theorem of_isLocalization (f : R →+* S) (M : Submonoid R)
     (hf : M.IsLocalizationMap f) : f.EssEtale := by
-  letI := f.toAlgebra
-  haveI : IsLocalization M S := (isLocalization_iff_isLocalizationMap M S).mpr hf
+  let := f.toAlgebra
+  have : IsLocalization M S := (isLocalization_iff_isLocalizationMap M S).mpr hf
   exact Algebra.EssEtale.of_isLocalization R S R M
 
 /-- An essentially etale ring homomorphism is formally etale. -/

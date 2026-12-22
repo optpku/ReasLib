@@ -17,6 +17,7 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SameSiteTensorExtension
 public import ReasLib.CategoryTheory.Sites.Ringed.Map
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Change of rings on a ringed site
@@ -33,19 +34,7 @@ noncomputable section
 
 universe u v w
 
-namespace RingedSite.SameSite
-
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-variable {O O' : Sheaf J RingCat.{w}}
-
-/-- A morphism of ring sheaves on one site, written in the adjoint structure-map orientation
-required by a morphism of ringed sites. -/
-@[stacks 03CZ "same-site ringed-site structure map"]
-abbrev structureMap (α : O ⟶ O') :
-    O ⟶ ((𝟭 C).sheafPushforwardContinuous RingCat.{w} J J).obj O' :=
-  α ≫ (Functor.sheafPushforwardContinuousId RingCat.{w} J).inv.app O'
-
-end RingedSite.SameSite
+add_to_stacks 03CZ "same-site ringed-site structure map" SheafOfModules.ChangeOfRings.homOverId
 
 namespace SheafOfModules.RingedSite
 

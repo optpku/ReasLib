@@ -1525,7 +1525,7 @@ def parabolicNondivergenceBufferedBallInteriorGaugeFactor
     (bufferedParabolicSpatialGradientInterpolationConst
       epsilon delta alpha 1 0)
     (parabolicValueInterpolationConst epsilon alpha 1 0)
-    (bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon 1 0)
+    (parabolicLowerOrderInterpolationSupConst Bb Bc epsilon 1 0)
     epsilon 0 A Ka omega T
 
 def parabolicNondivergenceBufferedBallInteriorRpowGaugeFactor
@@ -1572,7 +1572,7 @@ def parabolicNondivergenceBufferedBallInteriorDataConst
     (bufferedParabolicSpatialGradientInterpolationConst
       epsilon delta alpha 0 M)
     (parabolicValueInterpolationConst epsilon alpha 0 M)
-    (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+    (Bsource + parabolicLowerOrderInterpolationSupConst
       Bb Bc epsilon 0 M)
     (2 * M / epsilon) M A Ka omega T
 
@@ -1594,7 +1594,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
         (bufferedParabolicSpatialGradientInterpolationConst
           epsilon delta alpha C M)
         (parabolicValueInterpolationConst epsilon alpha C M)
-        (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        (Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M)
         (2 * M / epsilon + C * epsilon) M A Ka omega T =
       parabolicNondivergenceBufferedBallInteriorDataConst
@@ -1647,17 +1647,17 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
           parabolicValueInterpolationConst epsilon alpha (C * 1) (C * 0) :=
         parabolicValueInterpolationConst_add epsilon alpha 0 (C * 1) M (C * 0)
       _ = _ := by rw [parabolicValueInterpolationConst_nnreal_mul]
-  have hlosup : bufferedParabolicLowerOrderInterpolationSupConst
+  have hlosup : parabolicLowerOrderInterpolationSupConst
       Bb Bc epsilon C M =
-    bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon 0 M +
-      C * bufferedParabolicLowerOrderInterpolationSupConst
+    parabolicLowerOrderInterpolationSupConst Bb Bc epsilon 0 M +
+      C * parabolicLowerOrderInterpolationSupConst
         Bb Bc epsilon 1 0 := by
     calc
-      _ = bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon
+      _ = parabolicLowerOrderInterpolationSupConst Bb Bc epsilon
           (0 + C * 1) (M + C * 0) := by simp
-      _ = bufferedParabolicLowerOrderInterpolationSupConst
+      _ = parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 0 M +
-          bufferedParabolicLowerOrderInterpolationSupConst
+          parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon (C * 1) (C * 0) :=
         bufferedParabolicLowerOrderInterpolationSupConst_add
           Bb Bc epsilon 0 (C * 1) M (C * 0)
@@ -1671,10 +1671,10 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
       C * bufferedParabolicLowerOrderInterpolationHolderConst
         Kb Bb Kc Bc epsilon delta alpha 1 0 := by rw [hlo]; ring
   have hsupSplit : Bsource +
-      bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon C M =
-    (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+      parabolicLowerOrderInterpolationSupConst Bb Bc epsilon C M =
+    (Bsource + parabolicLowerOrderInterpolationSupConst
       Bb Bc epsilon 0 M) +
-      C * bufferedParabolicLowerOrderInterpolationSupConst
+      C * parabolicLowerOrderInterpolationSupConst
         Bb Bc epsilon 1 0 := by rw [hlosup]; ring
   calc
     _ = parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
@@ -1689,9 +1689,9 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
             epsilon delta alpha 1 0)
         (parabolicValueInterpolationConst epsilon alpha 0 M +
           C * parabolicValueInterpolationConst epsilon alpha 1 0)
-        ((Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        ((Bsource + parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 0 M) +
-          C * bufferedParabolicLowerOrderInterpolationSupConst
+          C * parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 1 0)
         ((2 * M / epsilon) + C * epsilon) (M + C * 0)
         A Ka omega T := by rw [hsourceSplit, hdu, hu, hsupSplit]; simp
@@ -1702,7 +1702,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
           (bufferedParabolicSpatialGradientInterpolationConst
             epsilon delta alpha 0 M)
           (parabolicValueInterpolationConst epsilon alpha 0 M)
-          (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+          (Bsource + parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 0 M)
           (2 * M / epsilon) M A Ka omega T +
         parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst
@@ -1712,7 +1712,7 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
           (C * bufferedParabolicSpatialGradientInterpolationConst
             epsilon delta alpha 1 0)
           (C * parabolicValueInterpolationConst epsilon alpha 1 0)
-          (C * bufferedParabolicLowerOrderInterpolationSupConst
+          (C * parabolicLowerOrderInterpolationSupConst
             Bb Bc epsilon 1 0)
           (C * epsilon) (C * 0) A Ka omega T := by
       exact parabolicVariableCoefficientBallInteriorAbsorbedSchauderConst_add
@@ -1727,9 +1727,9 @@ theorem parabolicNondivergenceBufferedBallInteriorConst_eq_data_add_gauge
           epsilon delta alpha 1 0)
         (parabolicValueInterpolationConst epsilon alpha 0 M)
         (C * parabolicValueInterpolationConst epsilon alpha 1 0)
-        (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        (Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon 0 M)
-        (C * bufferedParabolicLowerOrderInterpolationSupConst
+        (C * parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon 1 0)
         (2 * M / epsilon) (C * epsilon) M (C * 0) A Ka omega hT
     _ = _ := by
@@ -1800,9 +1800,9 @@ theorem parabolicNondivergenceBufferedBallInteriorGaugeFactor_eq_rpow_add_linear
       _ = _ := by
         rw [parabolicLowerOrderHolderConst_nnreal_mul,
           parabolicLowerOrderHolderConst_nnreal_mul]
-  have hsup : bufferedParabolicLowerOrderInterpolationSupConst
+  have hsup : parabolicLowerOrderInterpolationSupConst
       Bb Bc epsilon 1 0 = epsilon * parabolicLowerOrderSupConst Bb Bc 1 0 := by
-    unfold bufferedParabolicLowerOrderInterpolationSupConst
+    unfold parabolicLowerOrderInterpolationSupConst
     simp only [mul_zero, zero_div, zero_add, one_mul]
     simpa using parabolicLowerOrderSupConst_nnreal_mul epsilon Bb Bc 1 0
   unfold parabolicNondivergenceBufferedBallInteriorGaugeFactor
@@ -2019,7 +2019,7 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
         (bufferedParabolicSpatialGradientInterpolationConst
           epsilon delta alpha C M)
         (parabolicValueInterpolationConst epsilon alpha C M)
-        (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        (Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M)
         (2 * M / epsilon + C * epsilon) M A Ka omega T := by
   let J := Icc (0 : Real) S
@@ -2059,7 +2059,7 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
     ((HolderWith.restrict_iff.mp hlowerHolderClosed).mono hQQclosed).holderWith
   have hlowerNorm : ∀ p, p ∈ Q →
       ‖parabolicLowerOrderTerm b c (fun t x ↦ u t x) p‖ ≤
-        bufferedParabolicLowerOrderInterpolationSupConst
+        parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M := by
     intro p hp
     exact norm_parabolicLowerOrderTerm_le_of_buffered_ball_interpolation
@@ -2086,7 +2086,7 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
     exact hsourceHolderQ.add hlowerHolder
   have hmatrixNorm : ∀ p, p ∈ Q →
       ‖parabolicVariableMatrixOperator a (fun t x ↦ u t x) p‖ ≤
-        Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M := by
     intro p hp
     rw [parabolicVariableMatrixOperator_eq_nondivergenceOperator_add_lowerOrderTerm
@@ -2101,7 +2101,7 @@ theorem nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_de
         bufferedParabolicLowerOrderInterpolationHolderConst
           Kb Bb Kc Bc epsilon delta alpha C M)
       (Bsource := Bsource +
-        bufferedParabolicLowerOrderInterpolationSupConst
+        parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M)
       (C := C) (M := M) halpha0 halpha1 epsilon delta hepsilon
       hepsilonDelta haTime hat₀ ht₀t₁ ht₁b hbT hTS center hr hrR hbuffer
@@ -2195,7 +2195,7 @@ theorem nondivergence_ball_schauder_estimate_le_data_add_gauge
         (bufferedParabolicSpatialGradientInterpolationConst
           epsilon delta alpha C M)
         (parabolicValueInterpolationConst epsilon alpha C M)
-        (Bsource + bufferedParabolicLowerOrderInterpolationSupConst
+        (Bsource + parabolicLowerOrderInterpolationSupConst
           Bb Bc epsilon C M)
         (2 * M / epsilon + C * epsilon) M A Ka omega T :=
       nondivergence_ball_schauder_estimate_of_buffered_gauge_bound_of_small_defect

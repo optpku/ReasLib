@@ -269,7 +269,7 @@ private theorem integral_const_mul_indicator_Ioc_on_Ici
       integral_indicator_one
         (μ := (volume : Measure ℝ).restrict (Set.Ici (0 : ℝ))) (s := Set.Ioc (a : ℝ) b)
         measurableSet_Ioc
-    simpa using hindicator'
+    simp
   rw [hindicator, hlength]
 
 /-- For fixed `ω`, integrating the squared step process over time

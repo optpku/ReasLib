@@ -147,6 +147,12 @@ theorem bump_apply (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (k : ℕ) 
     bump c ρ a k x = ExplicitCutoff.chi ((ρ k)⁻¹ • (x - c k)) * inner ℝ (a k) (x - c k) := by
   exact ExplicitCutoff.correction_apply (c k) (ρ k) (a k) x
 
+/-- Each bump is the explicit cutoff correction at the given center and radius. -/
+theorem bump_eq_correction (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (k : ℕ) :
+    bump c ρ a k = ExplicitCutoff.correction (c k) (ρ k) (a k) := by
+  funext x
+  rw [bump_apply, ExplicitCutoff.correction_apply]
+
 /-- The generic correction sum. The pointwise finsum
 of the indexed exact corrections; summability is proved separately. -/
 def perturbation (c : ℕ → E) (ρ : ℕ → ℝ) (a : ℕ → E) (x : E) : ℝ :=

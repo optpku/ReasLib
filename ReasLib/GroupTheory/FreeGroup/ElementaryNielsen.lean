@@ -55,14 +55,14 @@ private def invertElementaryNielsenEndomorphism
     (basis : FreeGroupBasis X F) (x : X) :
     invertElementaryNielsenEndomorphism basis x (basis x) = (basis x)⁻¹ := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [invertElementaryNielsenEndomorphism]
 
 @[simp] private theorem invertElementaryNielsenEndomorphism_apply_of_ne
     (basis : FreeGroupBasis X F) {x z : X} (hz : z ≠ x) :
     invertElementaryNielsenEndomorphism basis x (basis z) = basis z := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [invertElementaryNielsenEndomorphism, hz]
 
 /-- The `(T1)` inversion automorphism relative to `basis`. -/
@@ -116,14 +116,14 @@ private def multiplyElementaryNielsenEndomorphismInv
     (basis : FreeGroupBasis X F) (x y : X) :
     multiplyElementaryNielsenEndomorphism basis x y (basis x) = basis x * basis y := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [multiplyElementaryNielsenEndomorphism]
 
 @[simp] private theorem multiplyElementaryNielsenEndomorphism_apply_of_ne
     (basis : FreeGroupBasis X F) (x y : X) {z : X} (hz : z ≠ x) :
     multiplyElementaryNielsenEndomorphism basis x y (basis z) = basis z := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [multiplyElementaryNielsenEndomorphism, hz]
 
 @[simp] private theorem multiplyElementaryNielsenEndomorphismInv_apply_fst
@@ -131,14 +131,14 @@ private def multiplyElementaryNielsenEndomorphismInv
     multiplyElementaryNielsenEndomorphismInv basis x y (basis x) =
       basis x * (basis y)⁻¹ := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [multiplyElementaryNielsenEndomorphismInv]
 
 @[simp] private theorem multiplyElementaryNielsenEndomorphismInv_apply_of_ne
     (basis : FreeGroupBasis X F) (x y : X) {z : X} (hz : z ≠ x) :
     multiplyElementaryNielsenEndomorphismInv basis x y (basis z) = basis z := by
   -- Local instance justification (noncanonical choice): basis lifts require a decidable equality for the finite case split.
-  letI : DecidableEq X := Classical.decEq X
+  let : DecidableEq X := Classical.decEq X
   simp [multiplyElementaryNielsenEndomorphismInv, hz]
 
 /-- The `(T2)` transvection automorphism relative to `basis`. -/
@@ -281,7 +281,7 @@ theorem mem_elementaryNielsenAutomorphismSubgroup_of_signed_perm
     (h : ∀ i, α (basis i) = basis (σ i) ∨ α (basis i) = (basis (σ i))⁻¹) :
     α ∈ basis.elementaryNielsenAutomorphismSubgroup := by
   classical
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   let s := Finset.univ.filter fun i ↦ α (basis i) ≠ basis (σ i)
   obtain ⟨ρ, hρ, hsign⟩ := exists_basis_inversions basis s
   obtain ⟨π, hπ, hperm⟩ := basis.exists_elementaryNielsenAutomorphism_perm σ
@@ -481,7 +481,7 @@ theorem elementaryNielsenAutomorphismSubgroup_eq_top
     (basis : FreeGroupBasis X F) [Finite X] :
     basis.elementaryNielsenAutomorphismSubgroup = ⊤ := by
   classical
-  letI := Fintype.ofFinite X
+  let := Fintype.ofFinite X
   let s := Fintype.equivFin X
   let b := basis.reindex s
   let c := FreeGroupBasis.ofFreeGroup (Fin (Fintype.card X))

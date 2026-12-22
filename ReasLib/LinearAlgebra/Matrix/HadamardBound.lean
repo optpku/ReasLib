@@ -232,7 +232,7 @@ theorem abs_det_le_rpow_card_div_two_mul_pow
   let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
   let B' : Matrix (Fin (Fintype.card ι)) (Fin (Fintype.card ι)) ℝ := B.reindex e e
   have hdet : |B.det| = |B'.det| := by
-    simpa [B'] using (Matrix.abs_det_reindex e e B).symm
+    simp [B']
   have hB'_bound : ∀ i j, |B' i j| ≤ M := by
     intro i j
     simpa [B', Matrix.reindex_apply] using hM_bound (e.symm i) (e.symm j)

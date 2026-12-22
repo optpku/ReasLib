@@ -90,9 +90,9 @@ private theorem flat_of_extendScalars_exact (f : R →+* S)
   algebraize [f]
   change Module.Flat R S
   -- Local instance justification (proof-local temporary data): exactness supplies preservation of limits.
-  letI : PreservesFiniteLimits (extendScalars.{u, u, u} f) := h.1
+  let : PreservesFiniteLimits (extendScalars.{u, u, u} f) := h.1
   -- Local instance justification (defeq pin): fix the universe-specific restriction functor used below.
-  letI : PreservesFiniteLimits (restrictScalars.{u, u, u} f) :=
+  let : PreservesFiniteLimits (restrictScalars.{u, u, u} f) :=
     restrictScalars_preservesFiniteLimits f
   have hComp : PreservesFiniteLimits
       (extendScalars.{u, u, u} f ⋙ restrictScalars.{u, u, u} f) :=
@@ -149,4 +149,3 @@ end ModuleCat
 
 -- These two established names are used unqualified by existing change-of-rings consumers.
 export ModuleCat (extendScalars_exact_of_flat restrictScalars_exact)
-

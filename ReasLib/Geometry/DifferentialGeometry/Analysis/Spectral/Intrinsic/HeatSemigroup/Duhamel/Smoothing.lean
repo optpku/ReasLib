@@ -22,44 +22,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-section Scalar
-
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-abbrev duhamelKernelSqIntegral :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral
-
-theorem two_lambda_mul_duhamelKernelSqIntegral (lam t : ℝ) :
-    (2 * lam) * duhamelKernelSqIntegral lam t = 1 - Real.exp (-(2 * lam * t)) :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.two_lambda_mul_duhamelKernelSqIntegral
-    lam t
-
-theorem duhamelKernelSqIntegral_nonneg {lam t : ℝ} (ht : 0 ≤ t) :
-    0 ≤ duhamelKernelSqIntegral lam t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_nonneg ht
-
-theorem duhamelKernelSqIntegral_le_t {lam t : ℝ} (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    duhamelKernelSqIntegral lam t ≤ t :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.duhamelKernelSqIntegral_le_t hlam ht
-
-theorem one_add_lambda_mul_duhamel_kernel_sq_integral_le {lam t : ℝ}
-    (hlam : 0 ≤ lam) (ht : 0 ≤ t) :
-    (1 + lam) * duhamelKernelSqIntegral lam t ≤ t + 1 / 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_duhamel_kernel_sq_integral_le
-    hlam ht
-
-variable {f : ℝ → ℝ}
-
-theorem perModeConvolution_endpoint_sq_le (lam : ℝ) (hf : Continuous f) {t : ℝ}
-    (ht : 0 ≤ t) :
-    (perModeConvolution lam f t) ^ 2
-      ≤ duhamelKernelSqIntegral lam t * ∫ s in (0 : ℝ)..t, f s ^ 2 :=
-  DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.perModeConvolution_endpoint_sq_le lam hf ht
-
-alias one_add_lambda_mul_perModeConvolution_endpoint_sq_le := _root_.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.one_add_lambda_mul_perModeConvolution_endpoint_sq_le
-
-end Scalar
-
 section
 
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -104,7 +66,7 @@ theorem duhamel_endpoint_value_weighted_summable
         Real.rpow_one]
     have hwc_nn : 0 ≤ tensorSobolevWeight (I := I) (M := M) i c :=
       tensorSobolevWeight_nonneg (I := I) (M := M) i c
-    have hgain := one_add_lambda_mul_perModeConvolution_endpoint_sq_le
+    have hgain := Parabolic.MaximalRegularity.one_add_lambda_mul_perModeConvolution_endpoint_sq_le
       (f := φ i) lam hlam_nn (hφ i) ht
     calc tensorSobolevWeight (I := I) (M := M) i (c + 1) *
             (perModeConvolution lam (φ i) t) ^ 2

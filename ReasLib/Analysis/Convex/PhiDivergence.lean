@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Finset.NegativeIndices
 public import ReasLib.Analysis.Convex.HilbertSum.Finite
 public import ReasLib.Analysis.Convex.Perspective.Closed
 public import ReasLib.Analysis.Normed.Lp.CoordinatePair
@@ -36,12 +37,6 @@ is itself proper, lower semicontinuous, and jointly convex.
 open scoped BigOperators
 
 namespace ERealFunction
-
-/-- The negative-coordinate index set of the second argument in the finite-dimensional
-`φ`-divergence. -/
-noncomputable def negativeScaleIndices {N : ℕ} (y : Fin N → ℝ) :
-    Finset (Fin N) :=
-  Finset.univ.filter fun i ↦ y i < 0
 
 /-- The zero-coordinate index set of the second argument in the finite-dimensional
 `φ`-divergence. -/
@@ -93,14 +88,14 @@ theorem coordinatePhiDivergence_eq_sign_split (N : ℕ)
     (φ : ℝ → Set.Ioi (⊥ : EReal)) (hdom : (effectiveDomain φ).Nonempty)
     (x y : Fin N → ℝ) :
     (coordinatePhiDivergence N φ hdom (x, y) : EReal) =
-      if negativeScaleIndices y = ∅ then
+      if Finset.negativeIndices y = ∅ then
         (∑ i ∈ zeroScaleIndices y,
           (recession φ hdom (x i) : EReal)) +
         (∑ i ∈ positiveScaleIndices y,
           (y i : EReal) * (φ (x i / y i) : EReal))
       else
         ⊤ := by
-  by_cases hneg : negativeScaleIndices y = ∅
+  by_cases hneg : Finset.negativeIndices y = ∅
   · -- With no negative coordinates, each summand is either the recession term or the positive
     -- perspective term, so split the finite sum according to the zero coordinates.
     rw [ite_eq_left hneg, coordinatePhiDivergence_apply]
@@ -117,8 +112,8 @@ theorem coordinatePhiDivergence_eq_sign_split (N : ℕ)
           simpa using hi
         have hnotneg : ¬ y i < 0 := by
           intro hy_neg
-          have hi_neg : i ∈ negativeScaleIndices y := by
-            simp [negativeScaleIndices, hy_neg]
+          have hi_neg : i ∈ Finset.negativeIndices y := by
+            simp [Finset.negativeIndices, hy_neg]
           rw [hneg] at hi_neg
           simp at hi_neg
         have hy_nonneg : 0 ≤ y i := le_of_not_gt hnotneg
@@ -164,7 +159,7 @@ theorem coordinatePhiDivergence_eq_sign_split (N : ℕ)
     simp only [closedPerspective_coe]
     rcases Finset.nonempty_iff_ne_empty.mpr hneg with ⟨i, hi⟩
     have hy_neg : y i < 0 := by
-      simpa [negativeScaleIndices] using hi
+      simpa [Finset.negativeIndices] using hi
     have hy_ne : y i ≠ 0 := ne_of_lt hy_neg
     have htop_i : closedPerspectiveEReal φ hdom (y i, x i) = ⊤ := by
       rw [closedPerspectiveEReal_apply_of_ne_zero (φ := φ) (hdom := hdom) hy_ne,
@@ -215,7 +210,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
         (Filter.comap (fun t : ℝ ↦ ‖t‖) Filter.atTop) (nhds (⊤ : EReal)))
     (x y : Fin N → ℝ) :
     (coordinatePhiDivergence N φ hφ.2.nonempty (x, y) : EReal) =
-      if negativeScaleIndices y = ∅ ∧
+      if Finset.negativeIndices y = ∅ ∧
           ∀ i ∈ zeroScaleIndices y, x i = 0 then
         ∑ i ∈ positiveScaleIndices y,
           (y i : EReal) * (φ (x i / y i) : EReal)
@@ -224,7 +219,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
   classical
   -- Split by scale so that only the recession terms at zero scales need to be reduced.
   rw [coordinatePhiDivergence_eq_sign_split N φ hφ.2.nonempty x y]
-  by_cases hneg : negativeScaleIndices y = ∅
+  by_cases hneg : Finset.negativeIndices y = ∅
   · rw [ite_eq_left hneg]
     by_cases hall : ∀ i ∈ zeroScaleIndices y, x i = 0
     · -- If every zero coordinate of `y` also has `x i = 0`, all recession terms vanish.
@@ -270,7 +265,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
             (y i : EReal) * (φ (x i / y i) : EReal)) ≠ ⊥ :=
         positive_index_sum_ne_bot N φ x y
       have hreduced_false :
-          ¬ (negativeScaleIndices y = ∅ ∧
+          ¬ (Finset.negativeIndices y = ∅ ∧
             ∀ i ∈ zeroScaleIndices y, x i = 0) := by
         intro h
         exact hall h.2
@@ -279,7 +274,7 @@ theorem coordinatePhiDivergence_eq_of_supercoercive
       simpa using EReal.top_add_of_ne_bot hpositive_ne_bot
   · -- A negative scale forces the value to be `⊤` by the sign-split formula.
     have hreduced_false :
-        ¬ (negativeScaleIndices y = ∅ ∧
+        ¬ (Finset.negativeIndices y = ∅ ∧
           ∀ i ∈ zeroScaleIndices y, x i = 0) := by
       intro h
       exact hneg h.1

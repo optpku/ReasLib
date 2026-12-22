@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Round.BackwardEvolution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,13 +30,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance roundSpaceFormTopology : TopologicalSpace F.M := F.topology
-local instance roundSpaceFormCharted : ChartedSpace H F.M := F.charted
-local instance roundSpaceFormSmooth : IsManifold I ∞ F.M := F.smooth
-local instance roundSpaceFormC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance roundSpaceFormT2 : T2Space F.M := F.t2
-local instance roundSpaceFormSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def IsShrinkingSphericalSpaceFormFlow : Prop :=
   ∃ (T : ℝ) (hT : 0 < T),
@@ -49,13 +46,11 @@ def IsShrinkingSphericalSpaceFormFlow : Prop :=
 
 variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-local instance roundSpaceFormLimitTopology : TopologicalSpace L.M := L.topology
-local instance roundSpaceFormLimitCharted : ChartedSpace H L.M := L.charted
-local instance roundSpaceFormLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance roundSpaceFormLimitC1 : IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
-local instance roundSpaceFormLimitT2 : T2Space L.M := L.t2
-local instance roundSpaceFormLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 theorem ancient_sphericalSpaceFormFlow_of_round_backward_convergence
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)

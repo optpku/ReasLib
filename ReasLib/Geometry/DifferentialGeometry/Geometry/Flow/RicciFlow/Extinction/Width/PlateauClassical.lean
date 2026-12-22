@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Analysis.InnerProductSpace.Euclidean.UnitCube
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.DiskBoundaryRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.HarmonicMap.Closure
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ClosedDiskExtension
@@ -30,15 +31,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-def closedCube (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
-  {y | ∀ i, |y i| ≤ 1}
-
-def openCube (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
-  {y | ∀ i, |y i| < 1}
-
 structure CubeChart (n : ℕ) where
   chart : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) Q
-  closedCube_subset_source : closedCube n ⊆ chart.source
+  closedCube_subset_source : EuclideanSpace.closedUnitCube n ⊆ chart.source
   smooth : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ chart chart.source
   smooth_inverse : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ chart.symm chart.target
 
@@ -56,12 +51,12 @@ structure HomogeneousCoordinates (g : SmoothRiemannianMetric I Q) (n : ℕ) wher
   upperBound : ℝ
   lower_pos : 0 < lowerBound
   lower_le_upper : lowerBound ≤ upperBound
-  ellipticity : ∀ (p : Q) (y : EuclideanSpace ℝ (Fin n)), y ∈ openCube n →
+  ellipticity : ∀ (p : Q) (y : EuclideanSpace ℝ (Fin n)), y ∈ EuclideanSpace.openUnitCube n →
     ∀ v : EuclideanSpace ℝ (Fin n),
       lowerBound * ‖v‖ ^ 2 ≤ (atPoint p).pullMetric g y v v ∧
         (atPoint p).pullMetric g y v v ≤ upperBound * ‖v‖ ^ 2
   derivative_bounds : ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-    ∀ (p : Q) (y : EuclideanSpace ℝ (Fin n)), y ∈ closedCube n →
+    ∀ (p : Q) (y : EuclideanSpace ℝ (Fin n)), y ∈ EuclideanSpace.closedUnitCube n →
     ∀ i j : Fin n,
       ‖iteratedFDeriv ℝ k (fun x => (atPoint p).pullMetric g x
           (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)) y‖ ≤ C
@@ -93,7 +88,7 @@ def InteriorSmoothDisk.IsHarmonic (u : InteriorSmoothDisk (I := I) (Q := Q))
       Width.diskLocalTension g F.map (z : ℂ) = 0
 
 private theorem closedCube_subset_closedBall_finrank (n : ℕ) (hn : 1 ≤ n) :
-    closedCube n ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) (n : ℝ) := by
+    EuclideanSpace.closedUnitCube n ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) (n : ℝ) := by
   intro y hy
   rw [EuclideanSpace.closedBall_zero_eq (n : ℝ) (by positivity)]
   change ∑ i : Fin n, y i ^ 2 ≤ (n : ℝ) ^ 2
@@ -105,9 +100,6 @@ private theorem closedCube_subset_closedBall_finrank (n : ℕ) (hn : 1 ≤ n) :
   rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one] at h1
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
   nlinarith
-
-private theorem openCube_subset_closedCube (n : ℕ) : openCube n ⊆ closedCube n :=
-  fun _ hy i => (hy i).le
 
 omit [CompleteSpace E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -145,7 +137,7 @@ theorem compact_homogeneous_regularity
   obtain ⟨m, A, hm, hmA, ψ, hψ, hC⟩ :=
     DifferentialGeometry.Geometry.exists_uniform_metric_charts g' e (n : ℝ)
       (fun i : Fin n => EuclideanSpace.single i 1)
-  have hcube : closedCube n ⊆ Metric.closedBall (0 : V) (n : ℝ) :=
+  have hcube : EuclideanSpace.closedUnitCube n ⊆ Metric.closedBall (0 : V) (n : ℝ) :=
     closedCube_subset_closedBall_finrank n hn
   let chart : Q → OpenPartialHomeomorph V Q := fun p =>
     (ψ (Φ p)).trans (Φ.symm.toHomeomorph.toOpenPartialHomeomorph)
@@ -154,7 +146,7 @@ theorem compact_homogeneous_regularity
   have hpt (p : Q) (y : V) : (chart p) y = Φ.symm ((ψ (Φ p)) y) := by
     rw [hchart p]
     rfl
-  have hsrc (p : Q) : closedCube n ⊆ (chart p).source := by
+  have hsrc (p : Q) : EuclideanSpace.closedUnitCube n ⊆ (chart p).source := by
     intro y hy
     rw [OpenPartialHomeomorph.trans_source]
     exact ⟨(hψ (Φ p)).1 (hcube hy), by simp⟩
@@ -236,9 +228,9 @@ theorem compact_homogeneous_regularity
       rw [OpenPartialHomeomorph.trans_apply, (hψ (Φ p)).2.1]
       simp [Diffeomorph.symm_apply_apply]
     · intro p y hy v
-      have hys : y ∈ (chart p).source := hsrc p (openCube_subset_closedCube n hy)
+      have hys : y ∈ (chart p).source := hsrc p (EuclideanSpace.openUnitCube_subset_closedUnitCube n hy)
       rw [hident p hys v v]
-      exact (hψ (Φ p)).2.2.2.2 y (hcube (openCube_subset_closedCube n hy)) v
+      exact (hψ (Φ p)).2.2.2.2 y (hcube (EuclideanSpace.openUnitCube_subset_closedUnitCube n hy)) v
     · intro k
       obtain ⟨C, hC0, hCb⟩ := hC k
       refine ⟨C, hC0, fun p y hy i j => ?_⟩

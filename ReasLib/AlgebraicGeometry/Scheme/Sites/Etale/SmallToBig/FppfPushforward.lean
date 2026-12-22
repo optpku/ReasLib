@@ -10,7 +10,9 @@ module
 public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Extension.Standard.Sheaf

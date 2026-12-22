@@ -30,7 +30,7 @@ namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C]
 variable {F : Type u₂} [Category.{v₂} F]
 
-open Functor Fiber
+open _root_.CategoryTheory.Functor Fiber
 
 namespace Functor
 

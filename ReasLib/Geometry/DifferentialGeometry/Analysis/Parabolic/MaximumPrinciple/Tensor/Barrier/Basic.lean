@@ -152,18 +152,6 @@ theorem rawSym2_bilin
     rw [hA.smul_right c X Z, hA.smul_left c Z X]
     ring
 
-def TensorNullEigenvectorConditionSymm
-    (G : Real -> SmoothRiemannianMetric I M)
-    (N : TwoTensorReaction (I := I) (M := M))
-    (U : Set Real) : Prop :=
-  ∀ t, t ∈ U -> ∀ A : RawTwoTensorField (I := I) (M := M), ∀ x,
-    TwoTensorSymmetricAt (I := I) (M := M) A x ->
-    TwoTensorBilinearAt (I := I) (M := M) A x ->
-    TwoTensorNonnegativeAt (I := I) (M := M) A x ->
-    ∀ v : TangentSpace I x,
-      A x v v = 0 ->
-      0 ≤ N t (G t) A x v v
-
 def TensorReactionSymmInputOn
     (G : Real -> SmoothRiemannianMetric I M)
     (N : TwoTensorReaction (I := I) (M := M))
@@ -174,14 +162,19 @@ def TensorReactionSymmInputOn
         N t (G t) (rawSym2 (I := I) (M := M) A) x v v
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
-theorem null_of_symm
+/-- If the reaction only sees the symmetric part, a test on symmetric tensors also
+works on an arbitrary nonnegative bilinear form at its null vectors. -/
+theorem nonneg_on_null_of_symmInputOn
     {G : Real -> SmoothRiemannianMetric I M}
     {N : TwoTensorReaction (I := I) (M := M)}
     {U : Set Real}
     (hdep : TensorReactionSymmInputOn (I := I) (M := M) G N U)
-    (hnull : TensorNullEigenvectorConditionSymm (I := I) (M := M) G N U) :
-    TensorNullEigenvectorCondition (I := I) (M := M) G N U := by
-  intro t ht A x _hsym hbilin hA v hv
+    (hnull : TensorNullEigenvectorCondition (I := I) (M := M) G N U) :
+    ∀ t, t ∈ U → ∀ A : RawTwoTensorField (I := I) (M := M), ∀ x,
+      TwoTensorBilinearAt (I := I) (M := M) A x →
+      TwoTensorNonnegativeAt (I := I) (M := M) A x →
+      ∀ v : TangentSpace I x, A x v v = 0 → 0 ≤ N t (G t) A x v v := by
+  intro t ht A x hbilin hA v hv
   rw [hdep t ht A x v]
   exact hnull t ht (rawSym2 (I := I) (M := M) A) x
     (rawSym2_symm (I := I) (M := M) A x)

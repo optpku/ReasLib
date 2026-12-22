@@ -60,8 +60,8 @@ def s {B : AlgebraicSpace S} {U : Over B} (P : PreRelation U) : P.left ⟶ U :=
 theorem hom_eq_prod_lift {B : AlgebraicSpace S} {U : Over B} (P : PreRelation U) :
     P.hom = prod.lift P.t P.s := by
   apply prod.hom_ext
-  · simpa [t] using (prod.lift_fst P.t P.s).symm
-  · simpa [s] using (prod.lift_snd P.t P.s).symm
+  · simp [t]
+  · simp [s]
 
 /-- The map on `T/B`-valued points induced by the two projections of a pre-relation. -/
 def pointMap {B : AlgebraicSpace S} {U : Over B} (P : PreRelation U) (T : Over B) :
@@ -336,7 +336,7 @@ theorem isEquivalenceRelation_iff_points {B : AlgebraicSpace S} {U : Over B}
         simpa [t, Category.assoc] using congrArg (fun k => k ≫ prod.fst) hfg
       · change f ≫ P.s = g ≫ P.s
         simpa [s, Category.assoc] using congrArg (fun k => k ≫ prod.snd) hfg
-    letI : Mono P.hom := hmono
+    let : Mono P.hom := hmono
     obtain ⟨r, hr₁, hr₂⟩ := (h U).2.refl (𝟙 U)
     have hsymm : P.pointRel P.left P.t P.s := ⟨𝟙 _, by simp, by simp⟩
     obtain ⟨s', hs₁, hs₂⟩ := (h P.left).2.symm hsymm
@@ -371,12 +371,12 @@ theorem isEquivalenceRelation_iff {B : AlgebraicSpace S} {U : Over B} (P : PreRe
     IsEquivalenceRelation P.t P.s ↔ Mono P.hom ∧ P.IsPreEquivalence := by
   constructor
   · intro h
-    letI : IsEquivalenceRelation P.t P.s := h
+    let : IsEquivalenceRelation P.t P.s := h
     refine ⟨inferInstance, ?_⟩
     intro T σ
     exact (isEquivalenceRelation_iff_points P).mp h (Over.mk σ) |>.2
   · rintro ⟨hmono, hpre⟩
-    letI : Mono P.hom := hmono
+    let : Mono P.hom := hmono
     apply (isEquivalenceRelation_iff_points P).mpr
     intro T
     refine ⟨?_, (isPreEquivalence_iff_points P).mp hpre T⟩

@@ -110,34 +110,40 @@ lemma chartGramMatrix_det_pos
     0 < (chartGramMatrix g x₀ x).det :=
   (chartGramMatrix_posDef (I := I) g x₀ hx).det_pos
 
+/-- Pairing a smooth vector field with a chart basis vector gives a smooth component
+of its metric dual on the chart. -/
+lemma inner_chartBasisVec_contMDiffOn (g : SmoothRiemannianMetric I M)
+    (Y : ∀ b : M, TangentSpace I b) (γ : M) (j : Fin (Module.finrank ℝ E))
+    (hY : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
+      (fun b : M => (TotalSpace.mk' E b (Y b) : TangentBundle I M))
+      (trivializationAt E (TangentSpace I) γ).baseSet) :
+    ContMDiffOn I 𝓘(ℝ) ∞
+      (fun b : M => g.inner b (Y b) (chartBasisVecFiber (I := I) γ j b))
+      (trivializationAt E (TangentSpace I) γ).baseSet := by
+  have h : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
+      (fun b : M => (⟨b, g.inner b (Y b) (chartBasisVecFiber (I := I) γ j b)⟩ :
+        TotalSpace ℝ (Bundle.Trivial M ℝ)))
+      (trivializationAt E (TangentSpace I) γ).baseSet :=
+    ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ) (b := id)
+      g.contMDiff.contMDiffOn hY (chartBasisVec_contMDiffOn (I := I) γ j)
+  intro b hb
+  exact (Bundle.contMDiffWithinAt_totalSpace.mp (h b hb)).2
+
 lemma chartGramMatrix_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (i j : Fin (Module.finrank ℝ E)) :
     ContMDiffOn I 𝓘(ℝ) ∞
       (fun x => chartGramMatrix g x₀ x i j)
-      (trivializationAt E (TangentSpace I) x₀).baseSet := by
-  have hg : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
-        (E := fun y => TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
-        b (g.inner b))
       (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    g.contMDiff.contMDiffOn
-  have hv := chartBasisVec_contMDiffOn (I := I) x₀ i
-  have hw := chartBasisVec_contMDiffOn (I := I) x₀ j
-  have happ :
-      ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-        (fun m : M => (⟨m,
-            g.inner m
-              (chartBasisVecFiber (I := I) x₀ i m)
-              (chartBasisVecFiber (I := I) x₀ j m)⟩ :
-              TotalSpace ℝ (Bundle.Trivial M ℝ)))
-        (trivializationAt E (TangentSpace I) x₀).baseSet :=
-    ContMDiffOn.clm_bundle_apply₂ (F₁ := E) (F₂ := E) (F₃ := ℝ)
-      (b := id) hg hv hw
-  intro x hx
-  have hpx := happ x hx
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hpx
-  exact hpx.2
+  inner_chartBasisVec_contMDiffOn g (chartBasisVecFiber (I := I) x₀ i) x₀ j
+    (chartBasisVec_contMDiffOn (I := I) x₀ i)
+
+lemma chartGramMatrix_entry_continuousOn_source
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (i j : Fin (Module.finrank ℝ E)) :
+    ContinuousOn (fun y : M => chartGramMatrix g α y i j) (chartAt H α).source := by
+  simpa only [trivializationAt_baseSet_eq_chartAt_source] using
+    (chartGramMatrix_entry_contMDiffOn (I := I) g α i j).continuousOn
 
 private lemma chartGramMatrix_pair_entry_contMDiffOn
     (g : SmoothRiemannianMetric I M) (x₀ : M)
@@ -163,6 +169,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma chartGramMatrix_adjugate_entry_contMDiffOn
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (i j : Fin (Module.finrank ℝ E)) :
+    ContMDiffOn I 𝓘(ℝ) ∞
+      (fun x : M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x).adjugate i j)
+      (trivializationAt E (TangentSpace I) α).baseSet := by
+  exact Matrix.contMDiffOn_adjugate_entry (A := Tensor.Coordinates.chartGramMatrix (I := I) g α)
+    (Tensor.Coordinates.chartGramMatrix_entry_contMDiffOn (I := I) g α) i j
 
 def chartGramOnE (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) : E → ℝ :=

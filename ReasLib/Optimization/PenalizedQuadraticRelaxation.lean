@@ -167,7 +167,7 @@ def objectiveValue
     (c : Fin n → ℤ)
     (M : ℝ)
     (x : Fin n → ℝ) : ℝ :=
-  ZeroOneLinearProgram.objectiveValue c x - M * penalty x
+  Int.realDotProduct c x - M * penalty x
 
 /-- Unfolding equation for the penalized quadratic objective in the displayed source form. -/
 theorem objectiveValue_def
@@ -186,7 +186,7 @@ theorem objectiveValue_eq_zeroOneLinearProgram_objectiveValue_of_binary
     {M : ℝ}
     {x : Fin n → ℝ}
     (hx : ∀ j : Fin n, x j = 0 ∨ x j = 1) :
-    objectiveValue c M x = ZeroOneLinearProgram.objectiveValue c x := by
+    objectiveValue c M x = Int.realDotProduct c x := by
   -- The binary penalty vanishes, so the penalized objective reduces to its linear part.
   rw [objectiveValue, penalty_eq_zero_of_binary hx]
   simp

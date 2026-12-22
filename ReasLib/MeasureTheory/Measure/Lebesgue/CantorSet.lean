@@ -48,7 +48,7 @@ private lemma image_div_three_eq_smul (s : Set ℝ) :
     exact ⟨y, hy, by simp [div_eq_mul_inv, smul_eq_mul, mul_comm]⟩
 
 /-- Translating a set of reals preserves Lebesgue measure. -/
-private lemma volume_image_add_const (c : ℝ) (s : Set ℝ) :
+theorem volume_image_add_const (c : ℝ) (s : Set ℝ) :
     volume ((fun x : ℝ ↦ x + c) '' s) = volume s := by
   -- The translation map is bijective and preserves volume.
   calc

@@ -67,6 +67,7 @@ structure LinearlyConstrainedQuarteringSearchMethod (ambientDim constraintDim : 
         (stepSize (k - 1))
         (stepSize k)
         (quarteringCount k)
+  /-- The next iterate is the trial point `x_k(α_k)` at the accepted step. -/
   iterate_succ :
     ∀ k, 1 ≤ k →
       iterate (k + 1) = trialPoint k (stepSize k)
@@ -218,20 +219,6 @@ theorem convex_feasibleSet
   simpa [LinearlyConstrainedQuarteringSearchMethod.feasibleSet] using
     convex_linearlyConstrainedFeasibleSet method.constraintMatrix method.constraintTarget
 
-/-- The first iterate of `method` is the given feasible starting point `x₁`. -/
-theorem iterate_one_eq_initialPoint
-    (method : LinearlyConstrainedQuarteringSearchMethod ambientDim constraintDim) :
-    method.iterate 1 = method.initialPoint :=
-  method.iterate_one
-
-/-- At every stage `k ≥ 1`, the trial path for stage `k` starts from the current iterate
-`x_k(0) = x_k`. -/
-theorem trialPoint_zero_eq_iterate
-    (method : LinearlyConstrainedQuarteringSearchMethod ambientDim constraintDim)
-    {k : ℕ} (hk : 1 ≤ k) :
-    method.trialPoint k 0 = method.iterate k :=
-  method.trialPoint_zero k hk
-
 /-- At every stage `k ≥ 1`, the stored step and count satisfy the first-acceptance
 condition for the test along the trial path. -/
 theorem acceptedStep_spec
@@ -273,13 +260,6 @@ theorem minimal_quarteringCount
     (hk : 1 ≤ k) (hj : j < method.quarteringCount k) :
     ¬ method.acceptedAt k (method.trialStepAt k j) := by
   simpa [trialStepAt] using (method.acceptedStep_spec hk).2.2 j hj
-
-/-- At every stage `k ≥ 1`, the next iterate is the trial point `x_k(α_k)` at the accepted step. -/
-theorem iterate_succ_eq_trialPoint
-    (method : LinearlyConstrainedQuarteringSearchMethod ambientDim constraintDim)
-    {k : ℕ} (hk : 1 ≤ k) :
-    method.iterate (k + 1) = method.trialPoint k (method.stepSize k) :=
-  method.iterate_succ k hk
 
 /-- Every accepted step size of the quartering search is
 strictly positive because the trial seed is bounded below by `γ > 0`. -/

@@ -14,9 +14,9 @@ import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Topology.Order.Compact
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.KroneckerQuadraticForm
 
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -36,41 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-private lemma isHermitian_real_entry
-    {n : Type*} [Fintype n] [DecidableEq n]
-    {A : Matrix n n ℝ} (hA : A.IsHermitian) (i j : n) :
-    A i j = ∑ k : n,
-        (hA.eigenvectorUnitary : Matrix n n ℝ) i k *
-          hA.eigenvalues k *
-          (hA.eigenvectorUnitary : Matrix n n ℝ) j k := by
-  classical
-  have hspec : A = ((hA.eigenvectorUnitary : Matrix n n ℝ) *
-      (Matrix.diagonal hA.eigenvalues) *
-        star (hA.eigenvectorUnitary : Matrix n n ℝ)) := by
-    have h := hA.spectral_theorem
-    rw [Unitary.conjStarAlgAut_apply] at h
-    have hcomp : (RCLike.ofReal (K := ℝ)) ∘ hA.eigenvalues = hA.eigenvalues := by
-      funext k; simp
-    rw [hcomp] at h
-    exact h
-  have h := congr_fun (congr_fun hspec i) j
-  rw [h]
-  rw [Matrix.mul_apply]
-  refine Finset.sum_congr rfl ?_
-  intro k _
-  rw [Matrix.mul_apply, Finset.sum_eq_single k]
-  · rw [Matrix.diagonal_apply_eq]
-    have hstar : (star (hA.eigenvectorUnitary : Matrix n n ℝ)) k j =
-        (hA.eigenvectorUnitary : Matrix n n ℝ) j k := by
-      change star ((hA.eigenvectorUnitary : Matrix n n ℝ) j k) = _
-      exact star_trivial _
-    rw [hstar]
-  · intro ℓ _ hℓ
-    rw [Matrix.diagonal_apply_ne _ hℓ]
-    ring
-  · intro hk
-    exact absurd (Finset.mem_univ k) hk
-
 private lemma sum_posSemidef_mul_neg_semidef_le_zero
     {n : Type*} [Fintype n]
     {M : Matrix n n ℝ} (hM : M.PosSemidef)
@@ -87,7 +52,7 @@ private lemma sum_posSemidef_mul_neg_semidef_le_zero
     have step1 : ∀ i j : n, M i j * H i j =
         ∑ k, hM.isHermitian.eigenvalues k * (U i k * U j k * H i j) := by
       intros i j
-      rw [isHermitian_real_entry hM.isHermitian i j]
+      rw [Matrix.Internal.isHermitian_entry hM.isHermitian i j]
       rw [Finset.sum_mul]
       refine Finset.sum_congr rfl ?_
       intros k _
@@ -414,7 +379,7 @@ theorem laplacian_nonpos_at_max
   let _ := (inferInstance : (SigmaCompactSpace M))
   classical
   have h_trace_eq :=
-    chartHessTrace_eq_laplacian_pointwise_of_boundaryless (I := I) g hf x_max
+    chartHessTrace_eq_laplacian_of_boundaryless (I := I) g hf x_max
   rw [← h_trace_eq, chartHessTrace_def]
   set α : M := x_max with hα_def
   set Mmat : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=

@@ -21,7 +21,7 @@ private abbrev I2 := 𝓡 2
 private abbrev I3 := 𝓡 3
 private abbrev IC := I2.prod 𝓘(ℝ)
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem isSmoothEmbedding_cylinder_slice
     (F : PartialDiffeomorph IC I3 (Sphere2 × ℝ) E3 ∞)

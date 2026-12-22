@@ -33,7 +33,7 @@ instance isFG.isClosedUnderIsomorphisms :
   of_iso {X Y} e hX := by
     -- Local instance justification (proof-local temporary data): supply the explicit finite-module
     -- predicate evidence required by the instance-based equivalence theorem.
-    letI : Module.Finite R X := hX
+    let : Module.Finite R X := hX
     exact Module.Finite.equiv e.toLinearEquiv
 
 /-- The zero bundled module is finitely generated. -/
@@ -45,7 +45,7 @@ theorem isFG_of_subsingleton (M : ModuleCat.{v} R) [Subsingleton M] :
     isFG.{v} R M := by
   -- Local instance justification (proof-local temporary data): install the finite-type evidence
   -- produced from subsingletonness for the canonical finite-module theorem.
-  letI : Finite M := Finite.of_subsingleton
+  let : Finite M := Finite.of_subsingleton
   exact Module.Finite.of_finite
 
 end ModuleCat

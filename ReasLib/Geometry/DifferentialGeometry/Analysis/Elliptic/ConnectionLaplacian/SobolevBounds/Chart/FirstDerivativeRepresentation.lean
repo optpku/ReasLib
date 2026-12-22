@@ -175,20 +175,6 @@ lemma repr_symm_differentiableAt
   rwa [he_eq] at hdiff
 
 omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma raw_symm_differentiableAt
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {e : E} (he : e ∈ (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx ∘
-        (extChartAt I α).symm) e :=
-  tensorChartComponentRaw_symm_differentiableAt
-    (I := I) (M := M) g r s T α Idx Jdx he
-
-omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma fderiv_pou_raw_symm_eq_chain
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -240,7 +226,7 @@ private lemma fderiv_pou_raw_symm_leibniz
   have hR_diff : DifferentiableAt ℝ
       (fun e' : E => tensorChartComponentRaw (I := I) (M := M) g r s T α
         Idx Jdx ((extChartAt I α).symm e')) e :=
-    raw_symm_differentiableAt (I := I) (M := M) g r s T α Idx Jdx he
+    tensorChartComponentRaw_symm_differentiableAt (I := I) (M := M) g r s T α Idx Jdx he
   exact fderiv_fun_mul hP_diff hR_diff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]

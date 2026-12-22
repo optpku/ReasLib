@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Probability.Process.PathVariation.Weighted
 public import ReasLib.Probability.Process.PathVariation
 public import ReasLib.Probability.Process.TimePartition.Step
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
@@ -189,9 +190,9 @@ lemma partitionSquareVariationSum_sub_fullSum_le_boundary
           simpa [hk] using Nat.succ_lt_succ (Finset.mem_range.mp hj)
         have hj_time : P n (j + 1) < T :=
           TimePartition.point_lt_time_of_lt_boundIndex P n (j + 1) T hj_succ_lt
-        simp [core, Real.rpow_two, partitionNextPointUpTo, min_eq_left (le_of_lt hj_time),
+        simp [core, partitionNextPointUpTo, min_eq_left (le_of_lt hj_time),
           sq_abs]
-      · simp [Real.rpow_two, partitionNextPointUpTo, min_eq_right hT_le_next, sq_abs,
+      · simp [partitionNextPointUpTo, min_eq_right hT_le_next, sq_abs,
           hboundary_sq]
     have hfull :
         partitionSquareVariationFullSum X P T n =
@@ -322,7 +323,7 @@ lemma PathVariation.bracketMeasure_Icc_ne_top
   -- Proof comment: `measure_Icc` computes the interval mass explicitly as an `ENNReal.ofReal`
   -- value, hence that mass is finite.
   rw [PathVariation.bracketMeasure, StieltjesFunction.measure_Icc]
-  simp [Monotone.stieltjesFunction_eq, hright, hleft, hnonneg]
+  simp [Monotone.stieltjesFunction_eq, hright, hleft]
 
 /-- The canonical bracket measure realizes the chosen bracket path on
 intervals `Set.Icc 0 T`. -/
@@ -368,38 +369,19 @@ lemma PathVariation.bracketMeasure_realizes
     simp [Monotone.stieltjesFunction_eq, hright, hleft, hnonneg]
   simpa using hmass.symm
 
-/-- The weighted quadratic partition sum of a path on `[0,T]`
-along the `n`-th row of an admissible partition sequence. -/
-def weightedPartitionQuadraticVariationApproximationUpTo
-    (f : NNReal → ℝ) (X : NNReal → ℝ) (P : ℕ → ℕ → NNReal)
-    [IsAdmissiblePartitionSequence P] (T : NNReal) (n : ℕ) : ℝ :=
-  Finset.sum (Finset.range (partitionBoundIndex P n T)) fun k ↦
-    f (P n k) * (X (partitionNextPointUpTo P n k T) - X (P n k)) ^ 2
-
-/-- Unfolding
-`weightedPartitionQuadraticVariationApproximationUpTo` exposes the defining weighted sum. -/
-@[simp] theorem weightedPartitionQuadraticVariationApproximationUpTo_def
-    (f : NNReal → ℝ) (X : NNReal → ℝ) (P : ℕ → ℕ → NNReal)
-    [IsAdmissiblePartitionSequence P] (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo f X P T n =
-      Finset.sum (Finset.range (partitionBoundIndex P n T)) fun k ↦
-        f (P n k) * (X (partitionNextPointUpTo P n k T) - X (P n k)) ^ 2 := by
-  -- Unfold the local weighted-sum definition.
-  rfl
-
 /-- Constant weight `1` rewrites the weighted quadratic sum as the
 square-variation partition sum. -/
 lemma PathVariation.weightedSum_one
     (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n =
+    weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n =
       partitionPVariationSum P 2 X T n := by
   -- Normalize both sides to the same finite sum of squared increments.
-  rw [weightedPartitionQuadraticVariationApproximationUpTo_def, partitionPVariationSum]
+  rw [weightedPartitionSquareVariationSum_def, partitionPVariationSum]
   refine Finset.sum_congr rfl ?_
   intro k hk
   -- Replace `|ΔX| ^ 2` by the ordinary square `ΔX ^ 2`.
-  simp [Real.rpow_two, sq_abs]
+  simp [sq_abs]
 
 /-- The representing measure identifies the interval mass on
 `Set.Icc 0 T` with the chosen square-variation value `V T`. -/
@@ -515,9 +497,9 @@ private lemma PathVariation.integral_prefix_of_represents
 lemma PathVariation.weightedSum_one_nonneg
     (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    0 ≤ weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n := by
+    0 ≤ weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n := by
   -- Each summand is a square, so the whole finite sum stays nonnegative.
-  rw [weightedPartitionQuadraticVariationApproximationUpTo_def]
+  rw [weightedPartitionSquareVariationSum_def]
   refine Finset.sum_nonneg ?_
   intro k hk
   simpa using sq_nonneg (X (partitionNextPointUpTo P n k T) - X (P n k))
@@ -529,7 +511,7 @@ lemma tendsto_weightedPartitionQuadraticVariationApproximationUpTo_one
     {V : NNReal → ℝ} (hX : HasSquareVariationAlongPartition X P V)
     (T : NNReal) :
     Tendsto
-      (fun n : ℕ ↦ weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n)
+      (fun n : ℕ ↦ weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n)
       atTop
       (nhds (V T)) := by
   -- Rewrite the constant-weight sums to the defining square-variation partition sums.
@@ -544,13 +526,13 @@ private lemma PathVariation.eventually_weightedSum_one_le
     {V : NNReal → ℝ} (hX : HasSquareVariationAlongPartition X P V)
     (T : NNReal) :
     ∀ᶠ n in atTop,
-      weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n ≤
+      weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n ≤
         |V T| + 1 := by
   -- Convergence to `V T` eventually traps the nonnegative masses inside the radius-`1` ball.
   have hconst :
       Tendsto
         (fun n : ℕ ↦
-          weightedPartitionQuadraticVariationApproximationUpTo
+          weightedPartitionSquareVariationSum
             (fun _ ↦ (1 : ℝ)) X P T n)
         atTop
         (nhds (V T)) :=
@@ -558,11 +540,11 @@ private lemma PathVariation.eventually_weightedSum_one_le
   filter_upwards [hconst (Metric.ball_mem_nhds _ zero_lt_one)] with n hn
   have hball :
       V T <
-          1 + weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n ∧
-        weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n - V T < 1 := by
+          1 + weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n ∧
+        weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n - V T < 1 := by
     simpa [Metric.ball, Real.dist_eq, abs_lt] using hn
   have hupper :
-      weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n < V T + 1 := by
+      weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n < V T + 1 := by
     linarith
   have hV_abs : V T + 1 ≤ |V T| + 1 := by
     gcongr
@@ -577,25 +559,25 @@ lemma PathVariation.abs_weightedSum_sub_le
     (T : NNReal) (ε : ℝ)
     (hε : ∀ s ∈ Set.Icc 0 T, |g s - h s| ≤ ε)
     (n : ℕ) :
-    |weightedPartitionQuadraticVariationApproximationUpTo g X P T n -
-        weightedPartitionQuadraticVariationApproximationUpTo h X P T n| ≤
-      ε * weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n := by
+    |weightedPartitionSquareVariationSum g X P T n -
+        weightedPartitionSquareVariationSum h X P T n| ≤
+      ε * weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n := by
   have hrewrite :
-      weightedPartitionQuadraticVariationApproximationUpTo g X P T n -
-          weightedPartitionQuadraticVariationApproximationUpTo h X P T n =
+      weightedPartitionSquareVariationSum g X P T n -
+          weightedPartitionSquareVariationSum h X P T n =
         Finset.sum (Finset.range (partitionBoundIndex P n T))
           (fun k ↦
             (g (P n k) - h (P n k)) *
               (X (partitionNextPointUpTo P n k T) - X (P n k)) ^ 2) := by
     -- Rewrite the difference of weighted sums into one sum with coefficient `g - h`.
-    rw [weightedPartitionQuadraticVariationApproximationUpTo_def,
-      weightedPartitionQuadraticVariationApproximationUpTo_def, ← Finset.sum_sub_distrib]
+    rw [weightedPartitionSquareVariationSum_def,
+      weightedPartitionSquareVariationSum_def, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl ?_
     intro k hk
     ring
   calc
-    |weightedPartitionQuadraticVariationApproximationUpTo g X P T n -
-        weightedPartitionQuadraticVariationApproximationUpTo h X P T n|
+    |weightedPartitionSquareVariationSum g X P T n -
+        weightedPartitionSquareVariationSum h X P T n|
         = |Finset.sum (Finset.range (partitionBoundIndex P n T))
             (fun k ↦
               (g (P n k) - h (P n k)) *
@@ -642,9 +624,9 @@ lemma PathVariation.abs_weightedSum_sub_le
         rw [abs_mul, abs_of_nonneg hsquare_nonneg]
       -- Normalize the absolute value of the product before applying the coefficient bound.
       simpa [habs] using mul_le_mul_of_nonneg_right hpoint hsquare_nonneg
-    _ = ε * weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n := by
+    _ = ε * weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n := by
       -- Factor out the constant coefficient `ε` and recover the constant-weight quadratic mass.
-      rw [weightedPartitionQuadraticVariationApproximationUpTo_def, Finset.mul_sum]
+      rw [weightedPartitionSquareVariationSum_def, Finset.mul_sum]
       simp only [one_mul]
 
 /-- The weighted quadratic partition sum is additive in the weight.
@@ -653,13 +635,13 @@ lemma PathVariation.weightedSum_add
     (g h : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
     [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo (fun s ↦ g s + h s) X P T n =
-      weightedPartitionQuadraticVariationApproximationUpTo g X P T n +
-        weightedPartitionQuadraticVariationApproximationUpTo h X P T n := by
+    weightedPartitionSquareVariationSum (fun s ↦ g s + h s) X P T n =
+      weightedPartitionSquareVariationSum g X P T n +
+        weightedPartitionSquareVariationSum h X P T n := by
   -- Proof comment: expand the defining sum and distribute the coefficient over each square.
-  rw [weightedPartitionQuadraticVariationApproximationUpTo_def,
-    weightedPartitionQuadraticVariationApproximationUpTo_def,
-    weightedPartitionQuadraticVariationApproximationUpTo_def]
+  rw [weightedPartitionSquareVariationSum_def,
+    weightedPartitionSquareVariationSum_def,
+    weightedPartitionSquareVariationSum_def]
   simp_rw [add_mul]
   rw [Finset.sum_add_distrib]
 
@@ -669,11 +651,11 @@ lemma PathVariation.weightedSum_const_mul
     (c : ℝ) (g : NNReal → ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
     [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo (fun s ↦ c * g s) X P T n =
-      c * weightedPartitionQuadraticVariationApproximationUpTo g X P T n := by
+    weightedPartitionSquareVariationSum (fun s ↦ c * g s) X P T n =
+      c * weightedPartitionSquareVariationSum g X P T n := by
   -- Proof comment: factor the scalar `c` out of the defining finite sum.
-  rw [weightedPartitionQuadraticVariationApproximationUpTo_def,
-    weightedPartitionQuadraticVariationApproximationUpTo_def, Finset.mul_sum]
+  rw [weightedPartitionSquareVariationSum_def,
+    weightedPartitionSquareVariationSum_def, Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro k hk
   ring
@@ -684,8 +666,8 @@ lemma PathVariation.weightedSum_const
     (c : ℝ) (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal)
     [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ c) X P T n =
-      c * weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n := by
+    weightedPartitionSquareVariationSum (fun _ ↦ c) X P T n =
+      c * weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n := by
   -- Proof comment: this is the scaling lemma specialized to the constant function `1`.
   simpa using
     PathVariation.weightedSum_const_mul
@@ -697,12 +679,12 @@ lemma PathVariation.weightedSum_finset_sum
     {ι : Type*} (s : Finset ι) (w : ι → NNReal → ℝ)
     (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
     (T : NNReal) (n : ℕ) :
-    weightedPartitionQuadraticVariationApproximationUpTo
+    weightedPartitionSquareVariationSum
         (fun t ↦ Finset.sum s fun i ↦ w i t) X P T n =
-      Finset.sum s fun i ↦ weightedPartitionQuadraticVariationApproximationUpTo (w i) X P T n := by
+      Finset.sum s fun i ↦ weightedPartitionSquareVariationSum (w i) X P T n := by
   -- Proof comment: expand the outer weighted sum, distribute the inner finite sum over each square,
   -- and commute the two finite summations.
-  simp_rw [weightedPartitionQuadraticVariationApproximationUpTo_def]
+  simp_rw [weightedPartitionSquareVariationSum_def]
   calc
     Finset.sum (Finset.range (partitionBoundIndex P n T)) (fun k ↦
         (Finset.sum s fun i ↦ w i (P n k)) *
@@ -721,10 +703,10 @@ lemma PathVariation.weightedSum_finset_sum
             rw [Finset.sum_comm]
     _ =
           Finset.sum s fun i ↦
-            weightedPartitionQuadraticVariationApproximationUpTo (w i) X P T n := by
+            weightedPartitionSquareVariationSum (w i) X P T n := by
             refine Finset.sum_congr rfl ?_
             intro i hi
-            rw [weightedPartitionQuadraticVariationApproximationUpTo_def]
+            rw [weightedPartitionSquareVariationSum_def]
 
 /-- If the indicator weight is the prefix
 `Set.indicator (Set.Icc 0 (P n j)) (fun _ ↦ 1)`, then the weighted quadratic sum up to `T` splits
@@ -733,9 +715,9 @@ into the constant-weight sum up to `P n j` plus the single boundary increment th
 private lemma PathVariation.weightedSum_prefix_eq
     (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal) [hP : IsAdmissiblePartitionSequence P]
     (n j : ℕ) (T : NNReal) (hjT : P n j < T) :
-    weightedPartitionQuadraticVariationApproximationUpTo
+    weightedPartitionSquareVariationSum
         (Set.indicator (Set.Icc 0 (P n j)) (fun _ ↦ (1 : ℝ))) X P T n =
-      weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P (P n j) n +
+      weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P (P n j) n +
         (X (partitionNextPointUpTo P n j T) - X (P n j)) ^ 2 := by
   let term : ℕ → ℝ := fun k ↦
     Set.indicator (Set.Icc 0 (P n j)) (fun _ ↦ (1 : ℝ)) (P n k) *
@@ -745,10 +727,10 @@ private lemma PathVariation.weightedSum_prefix_eq
   have hboundEq : partitionBoundIndex P n (P n j) = j :=
     partitionBoundIndex_eq_of_partitionPoint P n j
   have htruncate :
-      weightedPartitionQuadraticVariationApproximationUpTo
+      weightedPartitionSquareVariationSum
           (Set.indicator (Set.Icc 0 (P n j)) (fun _ ↦ (1 : ℝ))) X P T n =
         Finset.sum (Finset.range (j + 1)) term := by
-    rw [weightedPartitionQuadraticVariationApproximationUpTo_def]
+    rw [weightedPartitionSquareVariationSum_def]
     have hsplit :
         Finset.sum (Finset.range (partitionBoundIndex P n T)) term =
           Finset.sum (Finset.range (j + 1)) term +
@@ -767,12 +749,12 @@ private lemma PathVariation.weightedSum_prefix_eq
         simp [Set.mem_Icc, not_le_of_gt hlt]
       -- Proof comment: once the left endpoint lies strictly beyond `P n j`, the indicator
       -- coefficient vanishes.
-      simp [term, hnotmem]
+      simp [hnotmem]
     rw [hsplit, htail, add_zero]
   have hprefix :
       Finset.sum (Finset.range j) term =
-        weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P (P n j) n := by
-    rw [weightedPartitionQuadraticVariationApproximationUpTo_def, hboundEq]
+        weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P (P n j) n := by
+    rw [weightedPartitionSquareVariationSum_def, hboundEq]
     refine Finset.sum_congr rfl ?_
     intro k hk
     have hklt : k < j := Finset.mem_range.mp hk
@@ -796,12 +778,12 @@ private lemma PathVariation.weightedSum_prefix_eq
     · exact le_rfl
   -- Proof comment: split off the unique nonzero boundary term at the endpoint `P n j`.
   calc
-    weightedPartitionQuadraticVariationApproximationUpTo
+    weightedPartitionSquareVariationSum
         (Set.indicator (Set.Icc 0 (P n j)) (fun _ ↦ (1 : ℝ))) X P T n
         = Finset.sum (Finset.range (j + 1)) term := htruncate
     _ = Finset.sum (Finset.range j) term + term j := by
           rw [Finset.sum_range_succ]
-    _ = weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P (P n j) n +
+    _ = weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P (P n j) n +
           (X (partitionNextPointUpTo P n j T) - X (P n j)) ^ 2 := by
           rw [hprefix]
           simp [term, hj_mem]
@@ -811,9 +793,9 @@ private lemma PathVariation.weightedSum_prefix_eq
 private lemma PathVariation.weightedSum_coarsePrefix_eq
     (X : ContinuousMap NNReal ℝ) (P : ℕ → ℕ → NNReal) [IsAdmissiblePartitionSequence P]
     (m i n : ℕ) (T : NNReal) (hmn : m ≤ n) (hiT : P m i < T) :
-    weightedPartitionQuadraticVariationApproximationUpTo
+    weightedPartitionSquareVariationSum
         (Set.indicator (Set.Icc 0 (P m i)) (fun _ ↦ (1 : ℝ))) X P T n =
-      weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P (P m i) n +
+      weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P (P m i) n +
         (X (partitionNextPointUpTo P n (TimePartition.refinementIndex P m i n) T) -
             X (P m i)) ^ 2 := by
   let j := TimePartition.refinementIndex P m i n
@@ -888,14 +870,14 @@ private lemma PathVariation.tendsto_weightedSum_prefix
     (m i : ℕ) (T : NNReal) (hiT : P m i < T) :
     Tendsto
       (fun n : ℕ ↦
-        weightedPartitionQuadraticVariationApproximationUpTo
+        weightedPartitionSquareVariationSum
           (Set.indicator (Set.Icc 0 (P m i)) (fun _ ↦ (1 : ℝ))) X P T n)
       atTop
       (nhds (V (P m i))) := by
   have hendpoint :
       Tendsto
         (fun n : ℕ ↦
-          weightedPartitionQuadraticVariationApproximationUpTo
+          weightedPartitionSquareVariationSum
             (fun _ ↦ (1 : ℝ)) X P (P m i) n)
         atTop
         (nhds (V (P m i))) :=
@@ -910,12 +892,12 @@ private lemma PathVariation.tendsto_weightedSum_prefix
     PathVariation.tendsto_boundarySq_zero X P m i T hiT
   have hsplit :
       (fun n : ℕ ↦
-        weightedPartitionQuadraticVariationApproximationUpTo
+        weightedPartitionSquareVariationSum
           (fun _ ↦ (1 : ℝ)) X P (P m i) n +
             (X (partitionNextPointUpTo P n (TimePartition.refinementIndex P m i n) T) -
                 X (P m i)) ^ 2) =ᶠ[atTop]
         (fun n : ℕ ↦
-          weightedPartitionQuadraticVariationApproximationUpTo
+          weightedPartitionSquareVariationSum
             (Set.indicator (Set.Icc 0 (P m i)) (fun _ ↦ (1 : ℝ))) X P T n) := by
     filter_upwards [eventually_ge_atTop m] with n hmn
     symm
@@ -935,7 +917,7 @@ private lemma PathVariation.tendsto_weightedSum_step
     (m : ℕ) (T : NNReal) :
     Tendsto
       (fun n : ℕ ↦
-        weightedPartitionQuadraticVariationApproximationUpTo
+        weightedPartitionSquareVariationSum
           (coarseIccStep f P m T) X P T n)
       atTop
       (nhds
@@ -951,7 +933,7 @@ private lemma PathVariation.tendsto_weightedSum_step
       Tendsto
         (fun n : ℕ ↦
           cLast *
-            weightedPartitionQuadraticVariationApproximationUpTo
+            weightedPartitionSquareVariationSum
               (fun _ ↦ (1 : ℝ)) X P T n)
         atTop
         (nhds (cLast * V T)) := by
@@ -965,7 +947,7 @@ private lemma PathVariation.tendsto_weightedSum_step
         (fun n : ℕ ↦
           Finset.sum (Finset.range (N - 1)) fun i ↦
             coeff i *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (Set.indicator (Set.Icc 0 (P m (i + 1))) (fun _ ↦ (1 : ℝ))) X P T n)
         atTop
         (nhds
@@ -988,20 +970,20 @@ private lemma PathVariation.tendsto_weightedSum_step
           X P hX m (i + 1) T hiT)
   have hsumRewrite :
       ∀ n : ℕ,
-        weightedPartitionQuadraticVariationApproximationUpTo
+        weightedPartitionSquareVariationSum
             (fun s ↦ Finset.sum (Finset.range (N - 1)) fun i ↦ indicatorWeight i s) X P T n =
           Finset.sum (Finset.range (N - 1)) fun i ↦
-            weightedPartitionQuadraticVariationApproximationUpTo (indicatorWeight i) X P T n := by
+            weightedPartitionSquareVariationSum (indicatorWeight i) X P T n := by
     intro n
     -- Proof comment: the weighted partition sum is linear in finite sums of weights.
     rw [PathVariation.weightedSum_finset_sum]
   have hcoeffRewrite :
       ∀ n : ℕ,
         (Finset.sum (Finset.range (N - 1)) fun i ↦
-            weightedPartitionQuadraticVariationApproximationUpTo (indicatorWeight i) X P T n) =
+            weightedPartitionSquareVariationSum (indicatorWeight i) X P T n) =
           Finset.sum (Finset.range (N - 1)) fun i ↦
             coeff i *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (Set.indicator (Set.Icc 0 (P m (i + 1))) (fun _ ↦ (1 : ℝ))) X P T n := by
     intro n
     -- Proof comment: factor the scalar coefficient out of each indicator summand.
@@ -1013,20 +995,20 @@ private lemma PathVariation.tendsto_weightedSum_step
   convert hconst.add hsum using 1
   ext n
   calc
-    weightedPartitionQuadraticVariationApproximationUpTo
+    weightedPartitionSquareVariationSum
         (coarseIccStep f P m T) X P T n
         =
-          weightedPartitionQuadraticVariationApproximationUpTo
+          weightedPartitionSquareVariationSum
               (fun _ ↦ cLast) X P T n +
-            weightedPartitionQuadraticVariationApproximationUpTo
+            weightedPartitionSquareVariationSum
               (fun s ↦ Finset.sum (Finset.range (N - 1)) fun i ↦ indicatorWeight i s) X P T n := by
           change
-            weightedPartitionQuadraticVariationApproximationUpTo
+            weightedPartitionSquareVariationSum
                 (fun s ↦ (fun _ ↦ cLast) s +
                   Finset.sum (Finset.range (N - 1)) (fun i ↦ indicatorWeight i s)) X P T n =
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                   (fun _ ↦ cLast) X P T n +
-                weightedPartitionQuadraticVariationApproximationUpTo
+                weightedPartitionSquareVariationSum
                   (fun s ↦ Finset.sum (Finset.range (N - 1)) fun i ↦ indicatorWeight i s) X P T n
           simpa [coarseIccStep, N, cLast, coeff, indicatorWeight] using
             PathVariation.weightedSum_add
@@ -1035,25 +1017,25 @@ private lemma PathVariation.tendsto_weightedSum_step
               X P T n
     _ =
           cLast *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (fun _ ↦ (1 : ℝ)) X P T n +
-            weightedPartitionQuadraticVariationApproximationUpTo
+            weightedPartitionSquareVariationSum
               (fun s ↦ Finset.sum (Finset.range (N - 1)) fun i ↦ indicatorWeight i s) X P T n := by
           rw [PathVariation.weightedSum_const]
     _ =
           cLast *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (fun _ ↦ (1 : ℝ)) X P T n +
             Finset.sum (Finset.range (N - 1)) fun i ↦
-              weightedPartitionQuadraticVariationApproximationUpTo (indicatorWeight i) X P T n := by
+              weightedPartitionSquareVariationSum (indicatorWeight i) X P T n := by
           rw [hsumRewrite n]
     _ =
           cLast *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (fun _ ↦ (1 : ℝ)) X P T n +
             Finset.sum (Finset.range (N - 1)) fun i ↦
               coeff i *
-                weightedPartitionQuadraticVariationApproximationUpTo
+                weightedPartitionSquareVariationSum
                   (Set.indicator (Set.Icc 0 (P m (i + 1))) (fun _ ↦ (1 : ℝ))) X P T n := by
           rw [hcoeffRewrite n]
 
@@ -1238,7 +1220,7 @@ theorem PathVariation.tendsto_weightedSum
     (hX : HasContinuousSquareVariationAlongPartition X P) :
     ∀ T : NNReal,
       Tendsto
-        (fun n : ℕ ↦ weightedPartitionQuadraticVariationApproximationUpTo f X P T n)
+        (fun n : ℕ ↦ weightedPartitionSquareVariationSum f X P T n)
         atTop
         (nhds
           (∫ s in Set.Icc 0 T, f s ∂(PathVariation.bracketMeasure X P hX)))
@@ -1279,7 +1261,7 @@ theorem PathVariation.tendsto_weightedSum
   have hcoarseTendsto :
       Tendsto
         (fun n : ℕ ↦
-          weightedPartitionQuadraticVariationApproximationUpTo
+          weightedPartitionSquareVariationSum
             (coarseIccStep f P m T) X P T n)
         atTop
         (nhds Ig) := by
@@ -1295,7 +1277,7 @@ theorem PathVariation.tendsto_weightedSum
     simpa [Ig, V, hIg] using hlin
   have heventMass :
       ∀ᶠ n in atTop,
-        weightedPartitionQuadraticVariationApproximationUpTo (fun _ ↦ (1 : ℝ)) X P T n ≤ M := by
+        weightedPartitionSquareVariationSum (fun _ ↦ (1 : ℝ)) X P T n ≤ M := by
     filter_upwards
       [PathVariation.eventually_weightedSum_one_le
         X P hVspec T] with n hn
@@ -1344,7 +1326,7 @@ theorem PathVariation.tendsto_weightedSum
   have hcoarseEvent :
       ∀ᶠ n in atTop,
         dist
-            (weightedPartitionQuadraticVariationApproximationUpTo
+            (weightedPartitionSquareVariationSum
               (coarseIccStep f P m T) X P T n)
             Ig < ε / 3 :=
     Filter.eventually_atTop.2 (Metric.tendsto_atTop.1 hcoarseTendsto (ε / 3) (by positivity))
@@ -1355,62 +1337,62 @@ theorem PathVariation.tendsto_weightedSum
   have hnMass := hNmass n (le_trans (le_max_left _ _) hn)
   have hnCoarse := hNcoarse n (le_trans (le_max_right _ _) hn)
   have hsumDiff :
-      |weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-          weightedPartitionQuadraticVariationApproximationUpTo
+      |weightedPartitionSquareVariationSum f X P T n -
+          weightedPartitionSquareVariationSum
             (coarseIccStep f P m T) X P T n| ≤
         ε / 3 := by
     have hbase :=
       PathVariation.abs_weightedSum_sub_le
         f (coarseIccStep f P m T) X P T η hm n
     calc
-      |weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-          weightedPartitionQuadraticVariationApproximationUpTo
+      |weightedPartitionSquareVariationSum f X P T n -
+          weightedPartitionSquareVariationSum
             (coarseIccStep f P m T) X P T n|
           ≤ η *
-              weightedPartitionQuadraticVariationApproximationUpTo
+              weightedPartitionSquareVariationSum
                 (fun _ ↦ (1 : ℝ)) X P T n := hbase
       _ ≤ η * M := by
             exact mul_le_mul_of_nonneg_left hnMass hη_nonneg
       _ = ε / 3 := hη_mul_M
   have hcoarseAbs :
-      |weightedPartitionQuadraticVariationApproximationUpTo
+      |weightedPartitionSquareVariationSum
           (coarseIccStep f P m T) X P T n - Ig| < ε / 3 := by
     simpa [Real.dist_eq, abs_sub_comm] using hnCoarse
   have htriangle :
-      |weightedPartitionQuadraticVariationApproximationUpTo f X P T n - If| <
+      |weightedPartitionSquareVariationSum f X P T n - If| <
         ε := by
     calc
-      |weightedPartitionQuadraticVariationApproximationUpTo f X P T n - If|
+      |weightedPartitionSquareVariationSum f X P T n - If|
           =
-            |(weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-                weightedPartitionQuadraticVariationApproximationUpTo
+            |(weightedPartitionSquareVariationSum f X P T n -
+                weightedPartitionSquareVariationSum
                   (coarseIccStep f P m T) X P T n) +
-              ((weightedPartitionQuadraticVariationApproximationUpTo
+              ((weightedPartitionSquareVariationSum
                   (coarseIccStep f P m T) X P T n - Ig) + (Ig - If))| := by
                 ring_nf
       _ ≤
-          |weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-              weightedPartitionQuadraticVariationApproximationUpTo
+          |weightedPartitionSquareVariationSum f X P T n -
+              weightedPartitionSquareVariationSum
                 (coarseIccStep f P m T) X P T n| +
-            |(weightedPartitionQuadraticVariationApproximationUpTo
+            |(weightedPartitionSquareVariationSum
                 (coarseIccStep f P m T) X P T n - Ig) + (Ig - If)| := by
               simpa [Real.norm_eq_abs, add_assoc] using
                 norm_add_le
-                  (weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-                    weightedPartitionQuadraticVariationApproximationUpTo
+                  (weightedPartitionSquareVariationSum f X P T n -
+                    weightedPartitionSquareVariationSum
                       (coarseIccStep f P m T) X P T n)
-                  ((weightedPartitionQuadraticVariationApproximationUpTo
+                  ((weightedPartitionSquareVariationSum
                       (coarseIccStep f P m T) X P T n - Ig) + (Ig - If))
       _ ≤
-          |weightedPartitionQuadraticVariationApproximationUpTo f X P T n -
-              weightedPartitionQuadraticVariationApproximationUpTo
+          |weightedPartitionSquareVariationSum f X P T n -
+              weightedPartitionSquareVariationSum
                 (coarseIccStep f P m T) X P T n| +
-            (|weightedPartitionQuadraticVariationApproximationUpTo
+            (|weightedPartitionSquareVariationSum
                 (coarseIccStep f P m T) X P T n - Ig| + |Ig - If|) := by
               gcongr
               simpa [Real.norm_eq_abs] using
                 norm_add_le
-                  (weightedPartitionQuadraticVariationApproximationUpTo
+                  (weightedPartitionSquareVariationSum
                     (coarseIccStep f P m T) X P T n - Ig)
                   (Ig - If)
       _ < ε := by

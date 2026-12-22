@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.InequalityAlternative
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
 import ReasLib.Analysis.Convex.Polyhedral.Separation
 import ReasLib.Analysis.Convex.Orthant
@@ -533,7 +534,7 @@ private theorem exists_mixedCertificate_of_all_shifts
           z ⬝ᵥ b =
             ∑ i : Fin k, ((fStrict i x).toReal + ε) * lamStrict i + gSupport x := by
         rw [dotProduct, Fin.sum_univ_add]
-        simp [z, lamStrict, lamAffine, hgSupport x, mul_comm, mul_left_comm, mul_assoc]
+        simp [z, lamStrict, lamAffine, hgSupport x, mul_comm]
       have hε_mul : ε * (S + 1) = α - F := by
         have hS1_ne : S + 1 ≠ 0 := by linarith
         dsimp [ε]
@@ -579,7 +580,7 @@ private theorem exists_mixedCertificate_of_all_shifts
     have hsum_eq :
         ∑ q : Fin (k + 1), lAug q * (fAug q x).toReal = F := by
       rw [Fin.sum_univ_add]
-      simp [lAug, fAug, F, lamStrict, mul_comm, mul_left_comm, mul_assoc]
+      simp [lAug, fAug, F, lamStrict, mul_comm]
     have : 0 ≤ F := hF_nonneg
     simpa [hsum_eq]
   have hriEAug :
@@ -618,13 +619,13 @@ private theorem exists_mixedCertificate_of_all_shifts
             = (((∑ j : Fin l, lamAffine j * fAffine j x : ℝ) : ℝ) : EReal) := by
                 rw [hgSupport x]
         _ = ∑ j : Fin l, (((lamAffine j * fAffine j x : ℝ) : EReal)) := by
-              exact ereal_coe_sum
+              exact EReal.coe_finsetSum
                 (s := (Finset.univ : Finset (Fin l)))
-                (φ := fun j : Fin l => lamAffine j * fAffine j x)
+                (f := fun j : Fin l => lamAffine j * fAffine j x)
         _ = ∑ j : Fin l, ((lamAffine j : ℝ) : EReal) * ((fAffine j x : ℝ) : EReal) := by
               refine Finset.sum_congr rfl ?_
               intro j hj
-              simp [EReal.coe_mul, mul_assoc]
+              simp [EReal.coe_mul]
     have haug := hglobalAug x hxC
     rw [Fin.sum_univ_add] at haug
     simpa [lAug, fAug, lamStrict, hgSupportE, add_assoc] using haug
@@ -647,9 +648,9 @@ private theorem exists_mixedCertificate_of_all_shifts
               = (((∑ j : Fin l, lamAffine j * fAffine j x : ℝ) : ℝ) : EReal) := by
                   rw [hgSupport x]
           _ = ∑ j : Fin l, (((lamAffine j * fAffine j x : ℝ) : EReal)) := by
-                exact ereal_coe_sum
+                exact EReal.coe_finsetSum
                   (s := (Finset.univ : Finset (Fin l)))
-                  (φ := fun j : Fin l => lamAffine j * fAffine j x)
+                  (f := fun j : Fin l => lamAffine j * fAffine j x)
           _ = ∑ j : Fin l, ((lamAffine j : ℝ) : EReal) * ((fAffine j x : ℝ) : EReal) := by
                 refine Finset.sum_congr rfl ?_
                 intro j hj

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Finset.SumThrough
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.Data.Finset.Range
 public import Mathlib.Basic.Real.Basic
@@ -39,45 +40,35 @@ open scoped BigOperators
 
 noncomputable section
 
-/-- The accumulated weights of a real sequence `a`, with
-`A_t = ∑_{k=0}^t a_k` at index `t`. -/
-def accumulatedWeights (a : ℕ → ℝ) : ℕ → ℝ :=
-  fun t ↦ ∑ k ∈ Finset.range (t + 1), a k
-
-/-- The accumulated weight at index `t` is the sum of `a k` from `k = 0` through `t`. -/
-theorem accumulatedWeights_apply
-    (a : ℕ → ℝ) (t : ℕ) :
-    accumulatedWeights a t = ∑ k ∈ Finset.range (t + 1), a k := rfl
-
 /-- The normalized coefficient at index `t` is the next weight `a (t + 1)` divided by
 the accumulated weight through index `t + 1`. -/
 def weightCoefficient (a : ℕ → ℝ) (t : ℕ) : ℝ :=
-  a (t + 1) / accumulatedWeights a (t + 1)
+  a (t + 1) / Finset.sumThrough a (t + 1)
 
 /-- The coefficient at index `t` expands to the ratio of the next weight to the
 accumulated weight through index `t + 1`. -/
 theorem weightCoefficient_apply
     (a : ℕ → ℝ) (t : ℕ) :
-    weightCoefficient a t = a (t + 1) / accumulatedWeights a (t + 1) := rfl
+    weightCoefficient a t = a (t + 1) / Finset.sumThrough a (t + 1) := rfl
 
 /-- For positive weights whose next square is bounded by the next accumulated weight,
 the next accumulated weight is positive, the normalized coefficient lies in `[0, 1]`,
 and its square is bounded by the reciprocal of that accumulated weight. -/
 lemma weightCoefficient_bounds (α : ℕ → ℝ) (k : ℕ) (hα_pos : ∀ k, 0 < α k)
-    (hα_sq : ∀ k, (α (k + 1)) ^ 2 ≤ accumulatedWeights α (k + 1)) :
-    let A := accumulatedWeights α (k + 1)
+    (hα_sq : ∀ k, (α (k + 1)) ^ 2 ≤ Finset.sumThrough α (k + 1)) :
+    let A := Finset.sumThrough α (k + 1)
     let τ := weightCoefficient α k
     0 < A ∧ 0 ≤ τ ∧ τ ≤ 1 ∧ τ ^ 2 ≤ 1 / A := by
   classical
-  let A := accumulatedWeights α (k + 1)
+  let A := Finset.sumThrough α (k + 1)
   let τ := weightCoefficient α k
-  have hsum : A = accumulatedWeights α k + α (k + 1) := by
-    simp [A, accumulatedWeights, Finset.sum_range_succ, add_comm, add_left_comm, add_assoc]
-  have hsum_nonneg : 0 ≤ accumulatedWeights α k := by
-    unfold accumulatedWeights
+  have hsum : A = Finset.sumThrough α k + α (k + 1) :=
+    Finset.sumThrough_succ α k
+  have hsum_nonneg : 0 ≤ Finset.sumThrough α k := by
+    unfold Finset.sumThrough
     exact Finset.sum_nonneg (fun i _ => le_of_lt (hα_pos i))
   have hA_ge : α (k + 1) ≤ A := by
-    have : α (k + 1) ≤ accumulatedWeights α k + α (k + 1) := by
+    have : α (k + 1) ≤ Finset.sumThrough α k + α (k + 1) := by
       nlinarith [hsum_nonneg]
     simpa [hsum] using this
   have hA_pos : 0 < A := lt_of_lt_of_le (hα_pos (k + 1)) hA_ge
@@ -110,24 +101,24 @@ lemma weightCoefficient_bounds (α : ℕ → ℝ) (k : ℕ) (hα_pos : ∀ k, 0 
 /-- The accumulated weight through index `k` for weights `(k + 1) / 2` is
 `(k + 1) * (k + 2) / 4`. -/
 lemma accumulatedWeights_half_succ (k : ℕ) :
-    accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) k =
+    Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) k =
       ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4 := by
   induction k with
   | zero =>
-      simp [accumulatedWeights]
+      simp [Finset.sumThrough]
       norm_num
   | succ k ih =>
       have hsum :
-          accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
-            accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) k + ((k : ℝ) + 2) / 2 := by
-        simp [accumulatedWeights, Finset.sum_range_succ, add_comm, add_left_comm]
+          Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
+            Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) k + ((k : ℝ) + 2) / 2 := by
+        simp [Finset.sumThrough, Finset.sum_range_succ, add_comm, add_left_comm]
         ring
       have hcalc :
-          accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
+          Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
             ((k : ℝ) + 1 + 1) * ((k : ℝ) + 1 + 2) / 4 := by
         calc
-          accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
-              accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) k + ((k : ℝ) + 2) / 2 := hsum
+          Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
+              Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) k + ((k : ℝ) + 2) / 2 := hsum
           _ =
               ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4 + ((k : ℝ) + 2) / 2 := by
             simp [ih]
@@ -166,12 +157,12 @@ lemma half_succ_zero_mem_Ioc :
 the accumulated weight through that successor index. -/
 lemma half_succ_sq_le_accumulatedWeights (k : ℕ) :
     (fun k => ((k : ℝ) + 1) / 2) (k + 1) ^ 2 ≤
-      accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) := by
+      Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) := by
   have hAk :
-      accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
+      Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
         ((k : ℝ) + 2) * ((k : ℝ) + 3) / 4 := by
     calc
-      accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
+      Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) =
           ((k : ℝ) + 1 + 1) * ((k : ℝ) + 1 + 2) / 4 := by
         simpa using accumulatedWeights_half_succ (k + 1)
       _ = ((k : ℝ) + 2) * ((k : ℝ) + 3) / 4 := by
@@ -196,7 +187,7 @@ lemma half_succ_sq_le_accumulatedWeights (k : ℕ) :
       have h2 : (2 : ℝ) ≠ 0 := by norm_num
       field_simp [h2]
       ring
-    _ ≤ accumulatedWeights (fun k => ((k : ℝ) + 1) / 2) (k + 1) := by
+    _ ≤ Finset.sumThrough (fun k => ((k : ℝ) + 1) / 2) (k + 1) := by
       simpa [hAk] using hineq'
 
 /-- The weights `(k + 1) / 2` have accumulated weights `(k + 1) * (k + 2) / 4`,
@@ -204,10 +195,10 @@ normalized coefficients `2 / (k + 3)`, an initial weight in `(0, 1]`, and
 squared successor weights bounded by their corresponding accumulated weights. -/
 theorem half_succ_weight_schedule :
     let α : ℕ → ℝ := fun k => ((k : ℝ) + 1) / 2
-    (∀ k, accumulatedWeights α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
+    (∀ k, Finset.sumThrough α k = ((k : ℝ) + 1) * ((k : ℝ) + 2) / 4) ∧
     (∀ k, weightCoefficient α k = 2 / ((k : ℝ) + 3)) ∧
     α 0 ∈ Set.Ioc (0 : ℝ) 1 ∧
-    (∀ k, (α (k + 1)) ^ 2 ≤ accumulatedWeights α (k + 1)) := by
+    (∀ k, (α (k + 1)) ^ 2 ≤ Finset.sumThrough α (k + 1)) := by
   refine ⟨accumulatedWeights_half_succ, weightCoefficient_half_succ,
     half_succ_zero_mem_Ioc, ?_⟩
   intro k

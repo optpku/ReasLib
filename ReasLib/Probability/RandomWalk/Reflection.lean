@@ -48,6 +48,7 @@ section
 
 variable (Y : ℕ → Ω → ℝ)
 
+omit [IsProbabilityMeasure μ] in
 /-- Every increment of an i.i.d. family is a.e.-measurable because each
 coordinate has the same law as `Y 0`. -/
 private lemma incrementAEMeasurable (hY_iid : IsIID Y μ) (i : ℕ) :
@@ -56,6 +57,7 @@ private lemma incrementAEMeasurable (hY_iid : IsIID Y μ) (i : ℕ) :
   -- a.e.-measurability of the `i`th coordinate.
   simpa using (hY_iid.identDistrib i 0).aemeasurable_fst
 
+omit [IsProbabilityMeasure μ] in
 /-- Every finite partial sum is a.e.-measurable. -/
 private lemma partialSumAEMeasurable (hY_iid : IsIID Y μ) (n : ℕ) :
     AEMeasurable (partialSum Y n) μ := by
@@ -64,12 +66,13 @@ private lemma partialSumAEMeasurable (hY_iid : IsIID Y μ) (n : ℕ) :
   exact Finset.aemeasurable_fun_sum (Finset.range n) fun i _ ↦
     incrementAEMeasurable Y hY_iid i
 
+omit [IsProbabilityMeasure μ] in
 /-- The shifted tail block sum has the same law as its negative. -/
 private lemma tailBlockSum_identDistrib_neg (hY_iid : IsIID Y μ)
     (hY_symm : IdentDistrib (Y 0) (fun ω ↦ -Y 0 ω) μ μ) {n k : ℕ} (hk : k ≤ n) :
     IdentDistrib
-      (fun ω ↦ futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω))
-      (fun ω ↦ -futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω))
+      (fun ω ↦ (∑ i : Fin (n - k), Y (k + i) ω))
+      (fun ω ↦ -(∑ i : Fin (n - k), Y (k + i) ω))
       μ μ := by
   let shifted : Fin (n - k) → Ω → ℝ := fun i ω ↦ Y (k + i) ω
   have hShiftCoord :
@@ -97,28 +100,28 @@ private lemma tailBlockSum_identDistrib_neg (hY_iid : IsIID Y μ)
     IdentDistrib.pi hShiftCoord hShiftInd hShiftNegInd
   have hSum :
       IdentDistrib
-        (fun ω ↦ futureVecSum (n - k) (fun i : Fin (n - k) ↦ shifted i ω))
-        (fun ω ↦ futureVecSum (n - k) (fun i : Fin (n - k) ↦ -shifted i ω))
+        (fun ω ↦ (∑ i : Fin (n - k), shifted i ω))
+        (fun ω ↦ (∑ i : Fin (n - k), -shifted i ω))
         μ μ := by
     -- Proof comment: summing the future block is a measurable postcomposition of the tuple law.
-    exact hVec.comp (measurable_futureVecSum (n - k))
+    exact hVec.comp (MeasureTheory.measurable_fin_sum_apply (n - k))
   have hNegTail :
-      (fun ω ↦ futureVecSum (n - k) (fun i : Fin (n - k) ↦ -shifted i ω)) =ᵐ[μ]
-        (fun ω ↦ -futureVecSum (n - k) (fun i : Fin (n - k) ↦ shifted i ω)) :=
+      (fun ω ↦ (∑ i : Fin (n - k), -shifted i ω)) =ᵐ[μ]
+        (fun ω ↦ -(∑ i : Fin (n - k), shifted i ω)) :=
     Filter.Eventually.of_forall fun ω ↦ by
-      simp [futureVecSum]
+      simp
   -- Rewrite the sum of the negated increments as the negation of the tail sum.
   exact hSum.trans <| IdentDistrib.of_ae_eq hSum.aemeasurable_snd hNegTail
 
 /-- The canonical prefix/tail observable for a fixed layer `k ≤ n`. -/
 private def prefixTailPair (n k : ℕ) (ω : Ω) : (Fin k → ℝ) × ℝ :=
   ((fun i : Fin k ↦ Y i ω),
-    futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω))
+    (∑ i : Fin (n - k), Y (k + i) ω))
 
 /-- Reflect the tail-sum coordinate while keeping the prefix fixed. -/
 private def reflectedPrefixTailPair (n k : ℕ) (ω : Ω) : (Fin k → ℝ) × ℝ :=
   ((fun i : Fin k ↦ Y i ω),
-    -futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω))
+    -(∑ i : Fin (n - k), Y (k + i) ω))
 
 /-- The pair-space event encoding a first-hit prefix together with a
 terminal endpoint still lying below `a`. -/
@@ -154,7 +157,7 @@ private lemma prefixTailSumPair_identDistrib_reflect
     IdentDistrib (prefixTailPair (Y := Y) n k) (reflectedPrefixTailPair (Y := Y) n k) μ μ := by
   let prefixTuple : Ω → Fin k → ℝ := fun ω i ↦ Y i ω
   let tailSum : Ω → ℝ := fun ω ↦
-    futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω)
+    (∑ i : Fin (n - k), Y (k + i) ω)
   have hPrefixAe : AEMeasurable prefixTuple μ := by
     -- Proof comment: the prefix tuple is coordinatewise a.e.-measurable.
     refine AEMeasurable.of_eval fun i ↦ ?_
@@ -166,7 +169,7 @@ private lemma prefixTailSumPair_identDistrib_reflect
       hY_iid.iIndepFun.precomp Fin.val_injective
     have hRaw := iIndepFun.indepFun_prefix_future Y hk hFiniteIndep
       (fun i ↦ incrementAEMeasurable Y hY_iid i)
-    exact hRaw.comp measurable_id (measurable_futureVecSum (n - k))
+    exact hRaw.comp measurable_id (MeasureTheory.measurable_fin_sum_apply (n - k))
   have hIndepNegTail : IndepFun prefixTuple (fun ω ↦ -tailSum ω) μ := by
     -- Proof comment: tail negation preserves independence because negation is measurable.
     exact hIndepTail.neg_right
@@ -174,6 +177,7 @@ private lemma prefixTailSumPair_identDistrib_reflect
   exact IdentDistrib.prodMk (IdentDistrib.refl hPrefixAe)
     (tailBlockSum_identDistrib_neg Y hY_iid hY_symm hk) hIndepTail hIndepNegTail
 
+omit [MeasurableSpace Ω] in
 /-- The below-terminal pair event pulls back to the concrete first-hit
 layer intersected with `{partialSum Y n < a}`. -/
 private lemma prefixTailPair_mem_firstHitTerminalBelowSet_iff
@@ -184,7 +188,7 @@ private lemma prefixTailPair_mem_firstHitTerminalBelowSet_iff
       prefixVec k (fun i : Fin k ↦ Y i ω) k = partialSum Y k ω :=
     prefixVec_eq_partialSum Y (show k ≤ k by rfl) ω
   have hTailEq :
-      futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω) =
+      (∑ i : Fin (n - k), Y (k + i) ω) =
         partialSum Y n ω - partialSum Y k ω :=
     futureVecSum_eq_tail_increment Y hk ω
   constructor
@@ -202,6 +206,7 @@ private lemma prefixTailPair_mem_firstHitTerminalBelowSet_iff
       linarith
     simpa [prefixTailPair, firstHitTerminalBelowSet, hPrefixEq, hTailEq] using hTerminal
 
+omit [MeasurableSpace Ω] in
 /-- The reflected below-terminal pair event has a stable pointwise
 normal form on `Ω`. -/
 private lemma reflectedPrefixTailPair_mem_firstHitTerminalBelowSet_iff
@@ -213,7 +218,7 @@ private lemma reflectedPrefixTailPair_mem_firstHitTerminalBelowSet_iff
       prefixVec k (fun i : Fin k ↦ Y i ω) k = partialSum Y k ω :=
     prefixVec_eq_partialSum Y (show k ≤ k by rfl) ω
   have hTailEq :
-      futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω) =
+      (∑ i : Fin (n - k), Y (k + i) ω) =
         partialSum Y n ω - partialSum Y k ω :=
     futureVecSum_eq_tail_increment Y hk ω
   constructor
@@ -231,6 +236,7 @@ private lemma reflectedPrefixTailPair_mem_firstHitTerminalBelowSet_iff
       linarith
     simpa [reflectedPrefixTailPair, firstHitTerminalBelowSet, hPrefixEq, hTailEq] using hTerminal
 
+omit [MeasurableSpace Ω] in
 /-- Intersecting a first-hit layer with the terminal `<`, `=`, and `≥`
 events has stable set-theoretic normal forms. -/
 private lemma firstHitLayer_terminalPartition
@@ -250,6 +256,7 @@ private lemma firstHitLayer_terminalPartition
     ext ω
     simp [lt_iff_le_and_ne, ne_comm, and_left_comm, and_assoc]
 
+omit [MeasurableSpace Ω] in
 /-- The below-terminal pair event pulls back to the concrete first-hit
 layer intersected with `{partialSum Y n < a}`. -/
 private lemma prefixTailPair_preimage_firstHitTerminalBelowSet
@@ -261,6 +268,7 @@ private lemma prefixTailPair_preimage_firstHitTerminalBelowSet
   rw [prefixTailPair_mem_firstHitTerminalBelowSet_iff (Y := Y) hk a ω]
   simp [Set.mem_inter_iff]
 
+omit [MeasurableSpace Ω] in
 /-- Reflecting the tail sends the below-terminal pair event into the
 strict-above terminal event on the same first-hit layer. -/
 private lemma reflectedPrefixTailPair_preimage_firstHitTerminalBelowSet_subset_above
@@ -277,6 +285,7 @@ private lemma reflectedPrefixTailPair_preimage_firstHitTerminalBelowSet_subset_a
     linarith
   exact ⟨⟨hPrev, hge⟩, hAbove⟩
 
+omit [MeasurableSpace Ω] in
 /-- If the first-hit layer lands exactly at `a`, then every strict-above
 terminal endpoint arises from the reflected below-terminal pair event. -/
 private lemma above_mem_reflected_preimage_of_exact_hit
@@ -292,7 +301,7 @@ private lemma above_mem_reflected_preimage_of_exact_hit
       prefixVec k (fun i : Fin k ↦ Y i ω) k = partialSum Y k ω :=
     prefixVec_eq_partialSum Y (show k ≤ k by rfl) ω
   have hTailEq :
-      futureVecSum (n - k) (fun i : Fin (n - k) ↦ Y (k + i) ω) =
+      (∑ i : Fin (n - k), Y (k + i) ω) =
         partialSum Y n ω - partialSum Y k ω :=
     futureVecSum_eq_tail_increment Y hk ω
   have hCancel : partialSum Y n ω = partialSum Y k ω + (partialSum Y n ω - partialSum Y k ω) := by
@@ -557,6 +566,7 @@ theorem measureReal_oneSidedHitEvent_le_reflection
 -- Proof sketch: in the nearest-neighbor case `Y_i ∈ {-1, 0, 1}` almost surely, the first hitting
 -- time of a positive integer level lands exactly at that level, so the reflected path argument
 -- from the inequality case becomes exact and yields equality.
+omit [IsProbabilityMeasure μ] in
 /-- Identical distribution transports the `{-1, 0, 1}` support from
 `Y 0` to every increment `Y i`. -/
 private lemma increment_mem_negOneZeroOne_ae
@@ -570,6 +580,7 @@ private lemma increment_mem_negOneZeroOne_ae
   -- Proof comment: identical distribution transports the almost-sure support of `Y 0` to `Y i`.
   exact (hY_iid.identDistrib 0 i).ae_mem_snd hSet hY_step_support
 
+omit [IsProbabilityMeasure μ] in
 /-- Almost every sample point has all increments in a fixed finite
 prefix inside `{-1, 0, 1}`. -/
 private lemma prefixIncrements_mem_negOneZeroOne_ae
@@ -591,6 +602,7 @@ private lemma prefixIncrements_mem_negOneZeroOne_ae
       · simpa using hkLast
       · exact hPrefix i (Finset.mem_range.mpr hi_lt)
 
+omit [MeasurableSpace Ω] in
 /-- If the first `k` increments lie in `{-1, 0, 1}`, then the `k`th
 partial sum is an integer. -/
 private lemma partialSum_eq_intCast_of_stepPrefix {k : ℕ} {ω : Ω}
@@ -633,6 +645,7 @@ private lemma partialSum_eq_intCast_of_stepPrefix {k : ℕ} {ω : Ω}
             _ = (z : ℝ) + 1 := by rw [hz, hLast]
             _ = ((z + 1 : ℤ) : ℝ) := by norm_num
 
+omit [MeasurableSpace Ω] in
 /-- With `{-1, 0, 1}` increments, the first hit of a positive integer
 level lands exactly on that level. -/
 private lemma firstHitLayer_eq_natLevel_of_steps

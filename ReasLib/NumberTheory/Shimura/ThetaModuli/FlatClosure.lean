@@ -153,5 +153,7 @@ lemma exists_flat_closure {J W ι I κ S r i σ} [Finite J] [Finite ι] [IsReduc
     have ⟨f, F, Y⟩ := Q.exists.1 (T.exists_basicOpen_le (V := ⟨_, isClosed_closure.1⟩) ⟨y, H⟩ a)
     by simpa using ((k (h n) c).le (by simpa using fun v _ ↦ by_contra fun _ ↦ F (landsIn_iff_mem.1
       (by rw [landsIn_basicOpen]; simpa [q .., *]; simp [q .., *])) (subset_closure ⟨v, rfl⟩)) ▸
-      Y :)⟩, by peel 6 cl; tauto, b,
+      Y :)⟩, fun s ↦ by
+        obtain ⟨k, F, a, t, h, Z, c⟩ := cl s
+        exact ⟨k, F, a, t, h, R c⟩, b,
     d.mono (by simp [fun w ↦ M.eq_of_isHomogCoords ((x ..).w ▸ o w) (g w) (q _ _)])⟩

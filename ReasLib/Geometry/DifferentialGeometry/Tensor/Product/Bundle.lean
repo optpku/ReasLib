@@ -254,14 +254,7 @@ noncomputable instance topologicalSpaceTotalSpace :
     Bundle.TensorProduct.tensorFiberTopology
       (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂) b
 
-@[reducible] noncomputable def tensorTotalSpaceTop :
-    TopologicalSpace
-      (TotalSpace (F₁ ⊗[𝕜] F₂) (fun x : B ↦ E₁ x ⊗[𝕜] E₂ x)) :=
-  letI : (b : B) → TopologicalSpace (E₁ b ⊗[𝕜] E₂ b) :=
-    tensorFiberTop (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)
-  (Bundle.TensorProduct.vectorPrebundle
-    (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)).totalSpaceTopology
-attribute [local instance] tensorTotalSpaceTop
+attribute [local instance] topologicalSpaceTotalSpace
 
 noncomputable instance fiberBundle :
     @FiberBundle
@@ -270,7 +263,7 @@ noncomputable instance fiberBundle :
       inferInstance
       inferInstance
       (fun x : B ↦ E₁ x ⊗[𝕜] E₂ x)
-      (tensorTotalSpaceTop
+      (topologicalSpaceTotalSpace
         (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂))
       (tensorFiberTop
         (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)) := by

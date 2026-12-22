@@ -305,7 +305,7 @@ theorem HasMarkovKernelTransitions.orderedTupleLawSucc_eq_compProd
     -- Proof comment: indicators of measurable events are integrable under the probability law.
     exact (integrable_const (1 : ℝ)).indicator hlastEventMeas
   -- Local instance justification (proof-local temporary data): the finite-measure and integral lemmas for the split law infer kernel finiteness from the Markov proof of this comapped lag kernel.
-  haveI : IsMarkovKernel stepKernel :=
+  have : IsMarkovKernel stepKernel :=
     ⟨fun z ↦ (hY.isMarkovKernel gap).isProbabilityMeasure (lastPrefix z)⟩
   have hrealizedRect :
       (μ.map (fun ω ↦ (prefixTuple ω, Y sLast ω))).real (B ×ˢ A) =
@@ -555,7 +555,7 @@ theorem HasMarkovKernelTransitions.map_pair_eq_compProd
     (P x : Measure Ω).map (fun ω ↦ (Y s ω, Y (s + t) ω)) =
       ((P x : Measure Ω).map (Y s)) ⊗ₘ κ t := by
   -- Local instance justification (proof-local temporary data): the rectangle and finiteness lemmas infer the kernel classes for the lag selected by the transition law.
-  letI : IsMarkovKernel (κ t) := hY.isMarkovKernel t
+  let : IsMarkovKernel (κ t) := hY.isMarkovKernel t
   -- Proof comment: compare the two candidate measures on measurable rectangles and then invoke
   -- product-measure extensionality.
   refine Measure.ext_prod ?_
@@ -637,7 +637,7 @@ theorem HasMarkovKernelTransitions.restrictMap_eq_kernelComp
       (κ t) ∘ₘ (((P x : Measure Ω).restrict B).map (Y s)) := by
   let μ : Measure Ω := (P x : Measure Ω)
   -- Local instance justification (proof-local temporary data): the composition and its finiteness require an inferred kernel class for the lag selected by the transition law.
-  letI : IsMarkovKernel (κ t) := hY.isMarkovKernel t
+  let : IsMarkovKernel (κ t) := hY.isMarkovKernel t
   have hgenerated_le : generatedFiltrationSpace Y s ≤ ‹MeasurableSpace Ω› := by
     rw [← generatedFiltration_apply Y hY.measurable_process s]
     exact (generatedFiltration Y hY.measurable_process).le s

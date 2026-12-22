@@ -75,7 +75,7 @@ lemma gateauxCounterexampleScalar_hasDerivAt_zeroAlongLine
           have hpos : 0 < (d 1) ^ 2 := sq_pos_of_ne_zero hd1
           exact ne_of_gt (by nlinarith)
         simp [gateauxNotFrechetCounterexampleScalar, htd]
-        field_simp [horigden, hnewden] <;> ring
+        field_simp [horigden, hnewden]
     have hden0 : (0 ^ 4 * (d 0) ^ 6 + (d 1) ^ 2 : ℝ) ≠ 0 := by
       simpa using pow_ne_zero 2 hd1
     have hmodel :
@@ -126,7 +126,8 @@ lemma gateauxCounterexampleScalar_path_eq_half
     nlinarith
   rw [gateauxNotFrechetCounterexampleScalar, ite_eq_right hvec]
   simp [gateauxCounterexampleCubicPath]
-  field_simp [hden, hu] <;> ring
+  field_simp [hden, hu]
+  ring
 
 /-- The scalar polynomial-ratio function has the zero continuous linear map as its
 Gâteaux derivative at the origin on the whole Euclidean plane. -/

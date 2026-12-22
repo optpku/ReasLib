@@ -169,7 +169,7 @@ private theorem idSlotJet
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
+protected theorem Internal.fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
     slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
@@ -279,7 +279,7 @@ theorem fullRaised_h3_uniform
     nlinarith
   constructor
   · intro x
-    rw [fullSlotSplit (I := I) (M := M) g gm,
+    rw [Internal.fullSlotSplit (I := I) (M := M) g gm,
       SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
     calc
       _ ≤ 2 * (riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -304,7 +304,7 @@ theorem fullRaised_h3_uniform
         mul_le_mul_of_nonneg_right hcoefPt (sq_nonneg _)
       _ = (Real.sqrt K * (1 + N)) ^ 2 := by
         rw [mul_pow, Real.sq_sqrt hK]
-  · rw [fullSlotSplit (I := I) (M := M) g gm]
+  · rw [Internal.fullSlotSplit (I := I) (M := M) g gm]
     calc
       _ ≤ 2 * ((∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 2 2 j

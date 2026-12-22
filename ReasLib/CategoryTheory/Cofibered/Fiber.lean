@@ -23,7 +23,7 @@ universe u v uF vF
 namespace CategoryTheory
 
 open Opposite
-open Functor Fiber
+open _root_.CategoryTheory.Functor Fiber
 
 variable {C : Type u} [Category.{v} C]
 variable {F : Type uF} [Category.{vF} F]

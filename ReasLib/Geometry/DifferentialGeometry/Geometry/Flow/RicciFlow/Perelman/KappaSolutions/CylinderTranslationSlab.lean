@@ -56,12 +56,6 @@ private theorem cylinderSlab_image_eq_range {X Y : Type*}
     obtain ⟨y, hy⟩ := hx
     exact ⟨(y, u), ⟨mem_univ _, by change -|c| < u ∧ u < |c|; exact ⟨by linarith, huL⟩⟩, hy⟩
 
-private theorem cylinderSlab_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂) (mu : @Measure X m₁) (U : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) mu) U = mu U := by
-  cases hm
-  rfl
-
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private local instance cylinderSlabSphereDimension :
@@ -169,7 +163,7 @@ theorem cylinderDeck_translation_total_volume_le
     _ = ENNReal.ofReal (2 * |c|) *
         riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ := by
       rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
-        cylinderSlab_cast_apply
+        cast_measure_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance)]
       change ((riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h).prod

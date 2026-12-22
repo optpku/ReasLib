@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
 public import Mathlib.RingTheory.ReesAlgebra
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Coefficient decomposition of a Rees algebra
@@ -146,12 +147,7 @@ instance gradedMonoid :
   one_mem := one_mem_grade I
   mul_mem := fun {_ _} {_ _} hx hy ↦ mul_mem_grade I hx hy
 
-/-- The coefficient monomial of a Rees element again belongs to its Rees
-algebra. -/
-@[stacks 052Q "Rees algebra coefficient monomial membership"]
-theorem coeffMonomial_mem (x : reesAlgebra I) (n : ℕ) :
-    monomial n (x.1.coeff n) ∈ reesAlgebra I :=
-  _root_.reesAlgebra.monomial_coeff_mem x n
+add_to_stacks 052Q "Rees algebra coefficient monomial membership" reesAlgebra.monomial_coeff_mem
 
 /-- The Rees element represented by the degree-`n` coefficient monomial of
 `x`. -/

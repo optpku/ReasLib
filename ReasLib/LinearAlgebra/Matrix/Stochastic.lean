@@ -74,8 +74,8 @@ theorem IsColStochasticRect.mem_colStochastic {n : Type u} [Fintype n] [Decidabl
     K ∈ Matrix.colStochastic ℝ n :=
   (isColStochasticRect_iff_mem_colStochastic K).mp hK
 
-/-- Applying a rectangular column-stochastic matrix to a point of `stdSimplex ℝ κ` produces a
-point of `stdSimplex ℝ ι`. -/
+/-- Applying a rectangular column-stochastic matrix to a point of `standardSimplex ℝ κ` produces a
+point of `standardSimplex ℝ ι`. -/
 theorem IsColStochasticRect.mulVec_mem_stdSimplex
     {ι : Type u} {κ : Type v} [Fintype ι] [Fintype κ]
     {K : Matrix ι κ ℝ} {f : κ → ℝ} (hK : K.IsColStochasticRect) (hf : f ∈ standardSimplex ℝ κ) :

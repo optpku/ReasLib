@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.Data.Bool.RealSign
 public import ReasLib.Probability.Distributions.Rademacher
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
@@ -108,13 +109,13 @@ theorem charFun_rademacherRealMeasure (t : ℝ) : charFun rademacherRealMeasure 
 the sign map `true ↦ 1`, `false ↦ -1`. -/
 theorem rademacherRealMeasure_eq_uniformBoolMap :
     rademacherRealMeasure =
-      Measure.map (fun b : Bool ↦ if b then (1 : ℝ) else -1)
+      Measure.map Bool.realSign
         (PMF.uniformOnFintype Bool).toMeasure := by
   rw [rademacherRealMeasure, ← map_uniformBool_sign_eq_rademacherMeasure,
     Measure.map_map (measurable_of_countable _) (measurable_of_countable _)]
   congr 1
   funext b
-  cases b <;> simp
+  cases b <;> simp [Bool.realSign]
 
 /-- The real-valued Rademacher law is itself a probability measure. -/
 instance instIsProbabilityMeasureRademacherRealMeasure :
@@ -140,7 +141,7 @@ theorem hasLaw_rademacherRealMeasure_iff_map_eq {P : Measure Ω} {X : Ω → ℝ
   have hmass := congrArg (fun μ : Measure ℝ ↦ μ ({1} : Set ℝ)) h
   rw [rademacherRealMeasure_apply_singleton_one] at hmass
   by_cases hc : (Classical.ofNonempty : ℝ) = 1 <;>
-    simp [Measure.dirac_apply', measurableSet_singleton, hc] at hmass <;>
+    simp [Measure.dirac_apply', hc] at hmass <;>
     have hreal := congrArg ENNReal.toReal hmass <;>
     norm_num [ENNReal.toReal_inv] at hreal
 

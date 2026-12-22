@@ -55,7 +55,7 @@ theorem affineMinorant_of_approximateSubgradientAt_zero
     (hApprox : dotProductEquiv ℝ (Fin n) xStar ∈ approximateSubdifferentialAt Γ 0 ε) :
     ∀ z : Fin n → ℝ, (((z ⬝ᵥ xStar - ε : ℝ) : EReal) ≤ Γ z) := by
   have hΓ0finite : Γ (0 : Fin n → ℝ) ≠ (⊤ : EReal) ∧ Γ (0 : Fin n → ℝ) ≠ (⊥ : EReal) := by
-    constructor <;> simpa [hΓ0]
+    constructor <;> simp [hΓ0]
   -- Rewrite the approximate-subgradient membership as the translated affine-minorant inequality.
   have hMinorant :
       ∀ y : Fin n → ℝ,
@@ -79,7 +79,7 @@ theorem linearMinorant_of_all_approximateSubgradientsAt_zero
         dotProductEquiv ℝ (Fin n) xStar ∈ approximateSubdifferentialAt Γ 0 ε.1) :
     ∀ z : Fin n → ℝ, ((z ⬝ᵥ xStar : ℝ) : EReal) ≤ Γ z := by
   have hΓ0finite : Γ (0 : Fin n → ℝ) ≠ (⊤ : EReal) ∧ Γ (0 : Fin n → ℝ) ≠ (⊥ : EReal) := by
-    constructor <;> simpa [hΓ0]
+    constructor <;> simp [hΓ0]
   have hApproxTheory :=
     approximateSubdifferential_conjugate_le_and_properties
       Γ hΓconv 0 hΓ0finite

@@ -43,30 +43,6 @@ theorem isConnected_range_hornBarrierSphere {g : SmoothRiemannianMetric I3 W}
   let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace isConnected_roundSphereTwo
   exact isConnected_range (b.embedding i).continuous
 
-theorem hornBarrier_div_sqrt_lt_scale_of_diverges {d s : ℕ → ℝ} (hd : ∀ i, 0 < d i)
-    (hlarge : Filter.Tendsto (fun i => s i * d i ^ 2) Filter.atTop Filter.atTop)
-    {L delta : ℝ} (hL : 0 < L) (hdelta : 0 < delta) :
-    ∀ᶠ i in Filter.atTop, L / Real.sqrt (s i) < delta * d i := by
-  have hLd : 0 < L / delta := div_pos hL hdelta
-  have hd2 : ∀ i, 0 < d i ^ 2 := fun i => pow_pos (hd i) 2
-  filter_upwards [hlarge.eventually_gt_atTop ((L / delta) ^ 2),
-    hlarge.eventually_ge_atTop 1] with i hsq hone
-  have hs_pos : 0 < s i := by nlinarith [hone, hd2 i]
-  have hlt : L / delta < Real.sqrt (s i * d i ^ 2) := by
-    rw [Real.lt_sqrt hLd.le]
-    exact hsq
-  have hsqrt : Real.sqrt (s i * d i ^ 2) = Real.sqrt (s i) * d i := by
-    rw [Real.sqrt_mul hs_pos.le, Real.sqrt_sq (hd i).le]
-  rw [hsqrt] at hlt
-  have hmain : L < delta * (Real.sqrt (s i) * d i) := by
-    have h := mul_lt_mul_of_pos_left hlt hdelta
-    have heq : delta * (L / delta) = L := by field_simp
-    rwa [heq] at h
-  have hsqrt_pos : 0 < Real.sqrt (s i) := Real.sqrt_pos.mpr hs_pos
-  rw [div_lt_iff₀ hsqrt_pos]
-  calc L < delta * (Real.sqrt (s i) * d i) := hmain
-    _ = delta * d i * Real.sqrt (s i) := by ring
-
 omit [SigmaCompactSpace W] in
 def endDistance (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g) (x : W) : ℝ :=
   dist (x : UniformSpace.Completion W) H.endpoint
@@ -85,7 +61,7 @@ theorem eventually_range_hornBarrierSphere_subset_annulus {g : SmoothRiemannianM
     {delta : ℝ} (hdelta : 0 < delta) :
     ∀ᶠ i in Filter.atTop, Set.range (b.sphere i) ⊆ hornScaleAnnulus g H delta (d i) := by
   obtain ⟨L, hL, hb⟩ := b.diameter_bound
-  filter_upwards [hb, hornBarrier_div_sqrt_lt_scale_of_diverges
+  filter_upwards [hb, eventually_div_sqrt_lt_scale_of_scale_diverges
     (fun i => (hd i).1) hlarge hL hdelta] with i hi hsmall
   intro x hx
   have hcenter : dist (ray.point (d i)) x ≤

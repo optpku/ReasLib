@@ -150,9 +150,7 @@ theorem gradient_negLogLikelihood_apply
           refine Finset.sum_congr rfl fun i _ ↦ ?_
           have hsingle :
               Matrix.toEuclideanLin K (EuclideanSpace.single j (1 : ℝ)) i = K i j := by
-            simpa using
-              congrArg (fun v : Fin m → ℝ ↦ v i)
-                (Matrix.ofLp_toEuclideanLin_apply K (EuclideanSpace.single j (1 : ℝ)))
+            simp
           rw [hsingle]
     _ =
       ∑ i : Fin m, K i j - ∑ i : Fin m, K i j * (d i / Matrix.mulVec K f i) := by

@@ -18,13 +18,13 @@ open ShearFlows MeasureTheory Set
 def planeCylinderLift : PlaneL2 →L[ℝ] CylinderL2 :=
   (Lp.compMeasurePreservingₗᵢ ℝ Prod.fst
     (measurePreserving_fst (μ := (volume : Measure Plane))
-      (ν := verticalPeriodMeasure))).toContinuousLinearMap
+      (ν := MeasureTheory.volumeUnitInterval))).toContinuousLinearMap
 
 theorem planeCylinderLift_ae (u : PlaneL2) {f : Plane → ℝ}
     (hf : (fun x => u x) =ᵐ[volume] f) :
     (fun x => planeCylinderLift u x) =ᵐ[cylinderMeasure] fun x => f x.1 := by
   have hp := measurePreserving_fst (μ := (volume : Measure Plane))
-    (ν := verticalPeriodMeasure)
+    (ν := MeasureTheory.volumeUnitInterval)
   exact (Lp.coeFn_compMeasurePreserving u hp).trans
     (hp.quasiMeasurePreserving.ae_eq_comp hf)
 

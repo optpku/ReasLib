@@ -41,14 +41,14 @@ namespace Presheaf
 commutative ring sheaf. -/
 @[stacks 03L6 "module-presheaf monoidal presentation"]
 noncomputable instance monoidalCategory :
-    MonoidalCategory (PresheafOfModules.{w} (ringSheaf J O).obj) :=
+    MonoidalCategory (PresheafOfModules.{w} (Sheaf.ringSheafOfComm O).obj) :=
   PresheafOfModulesOfCommRing.monoidalCategory (R := O.obj)
 
 /-- The pointwise symmetric structure on module presheaves in the presentation underlying a
 commutative ring sheaf. -/
 @[stacks 03L6 "module-presheaf symmetric presentation"]
 noncomputable instance symmetricCategory :
-    SymmetricCategory (PresheafOfModules.{w} (ringSheaf J O).obj) :=
+    SymmetricCategory (PresheafOfModules.{w} (Sheaf.ringSheafOfComm O).obj) :=
   PresheafOfModulesOfCommRing.symmetricCategory (R := O.obj)
 
 end Presheaf
@@ -61,7 +61,7 @@ underlying ring sheaf. -/
 noncomputable instance monoidalCategory :
     MonoidalCategory
       (PresheafOfModules.{w}
-        ((sheafToPresheaf J RingCat.{w}).obj (ringSheaf J O))) :=
+        ((sheafToPresheaf J RingCat.{w}).obj (Sheaf.ringSheafOfComm O))) :=
   Presheaf.monoidalCategory O
 
 /-- The pointwise symmetry in Mathlib's opaque `sheafToPresheaf` presentation of the underlying
@@ -70,7 +70,7 @@ ring sheaf. -/
 noncomputable instance symmetricCategory :
     SymmetricCategory
       (PresheafOfModules.{w}
-        ((sheafToPresheaf J RingCat.{w}).obj (ringSheaf J O))) :=
+        ((sheafToPresheaf J RingCat.{w}).obj (Sheaf.ringSheafOfComm O))) :=
   Presheaf.symmetricCategory O
 
 end UnderlyingPresheaf

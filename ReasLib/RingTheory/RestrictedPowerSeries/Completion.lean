@@ -100,6 +100,7 @@ private theorem stageHom_compatible {m n : ℕ} (hmn : m ≤ n)
 
 variable [IsAdicRing A]
 
+omit [IsAdicRing A] in
 /-- The cofinal component family of a completed polynomial is compatible. -/
 private theorem ofAdic_compatible (hI : IsIdealOfDefinition I)
     (F : IAdicRestrictedPowerSeries ι I) :

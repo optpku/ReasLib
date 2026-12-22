@@ -34,7 +34,7 @@ lemma addressCurl_jetBound (M : Machine) (w : M.Input) (k : ℕ) :
       d.b n • scaledCurl η ξ (q.1 - (1 + (n : ℝ)))
         ((d.δ n)⁻¹ • (q.2 - addressCenter d n m))) := by
     funext q
-    change movingCurl (fun s => addressCenter d n m + θ s • addressDisplacement M d n m)
+    change movingCurl (fun s => addressCenter d n m + OAI.transitionClock s • addressDisplacement M d n m)
       (d.δ n) _ _ = _
     rw [movingCurl_normalized _ _ (d.delta_pos n).ne' (d.b_pos n).ne']
     change d.b n • scaledCurl η ξ (q.1 - 1 - (n : ℝ)) _ = _
@@ -175,7 +175,7 @@ lemma loadingVelocity_jetBound (M : Machine) (w : M.Input) (k : ℕ) (p : ℝ ×
   have he : Function.uncurry (loadingVelocity M w) = Function.uncurry (scaledCurl v v) := by
     funext q
     have h := movingCurl_normalized (0:Space) v (δ := 1) (b := 1) (by norm_num) (by norm_num) q.1 q.2
-    change movingCurl (fun s => θ s • v) 1 q.1 q.2 = scaledCurl v v q.1 q.2
+    change movingCurl (fun s => OAI.transitionClock s • v) 1 q.1 q.2 = scaledCurl v v q.1 q.2
     simpa only [zero_add, inv_one, one_smul, sub_zero] using h
   rw [he]
   exact curlJetBound_spec k v v hv hv p
@@ -240,7 +240,7 @@ lemma addressedVelocity_weighted_jetBound (M : Machine) (w : M.Input) (J k : ℕ
     filter_upwards [ho] with q hq
     simpa only [Function.uncurry, Pi.add_apply, Finset.sum_apply] using
       congrFun (addressedVelocity_eq_finite M w N hq) q.2
-  have hk := finite_order k
+  have hk := ENat.natCast_le_of_coe_top_le_withTop le_rfl k
   have hload : ContDiffAt ℝ k (Function.uncurry (loadingVelocity M w)) p :=
     ((loadingVelocity_smooth M w).of_le hk).contDiffAt
   have hstep (n : ℕ) : ContDiffAt ℝ k (Function.uncurry (stepVelocity M w n)) p :=

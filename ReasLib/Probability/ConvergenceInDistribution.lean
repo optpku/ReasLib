@@ -118,6 +118,7 @@ variable {P : Measure Ω} [IsProbabilityMeasure P]
 variable [MeasurableSpace E₁] [MetricSpace E₁] [BorelSpace E₁]
 variable [MeasurableSpace E₂] [MetricSpace E₂] [BorelSpace E₂]
 
+omit [IsProbabilityMeasure P] [MetricSpace E₁] [BorelSpace E₁] in
 /-- The law of `X`, viewed as a finite measure, gives mass zero to each measurable set whose
 preimage under `X` is `P`-null. -/
 private lemma lawNullDiscontinuitySet_ofPreimageNull
@@ -130,6 +131,7 @@ private lemma lawNullDiscontinuitySet_ofPreimageNull
   rw [ProbabilityMeasure.toMeasure_comp_toFiniteMeasure_eq_toMeasure]
   exact (hXlaw.measure_eq (p := fun x ↦ x ∈ U) hU).symm.trans hnull
 
+omit [MetricSpace E₁] [BorelSpace E₁] [MetricSpace E₂] [BorelSpace E₂] in
 /-- Viewing the pushforward of a probability measure under a measurable map as a finite
 measure agrees with pushing forward its finite-measure view. -/
 private lemma probabilityMeasureMap_toFiniteMeasure
@@ -263,7 +265,7 @@ theorem TendstoInDistribution.of_tendstoInMeasure_dist
     simp only [← hF_lip, integral_const, smul_eq_mul]
     have h_prob n : IsProbabilityMeasure (μ.map (Y n)) := Measure.isProbabilityMeasure_map (hY n)
     have : IsProbabilityMeasure (μ'.map Z) := Measure.isProbabilityMeasure_map hZ
-    simpa using! tendsto_const_nhds
+    simp
   simp_rw [Metric.tendsto_nhds, Real.dist_eq]
   suffices
       ∀ ε > 0,

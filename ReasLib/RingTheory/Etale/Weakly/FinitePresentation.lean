@@ -33,7 +33,7 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 @[stacks 0CKP "finitely presented weakly etale algebras are etale"]
 theorem etale_of_finitePresentation [Algebra.WeaklyEtale A B]
     [Algebra.FinitePresentation A B] : Algebra.Etale A B := by
-  letI : Algebra.FormallyUnramified A B :=
+  let : Algebra.FormallyUnramified A B :=
     Algebra.WeaklyEtale.formallyUnramified (inferInstance : Algebra.WeaklyEtale A B)
   exact Algebra.Etale.of_formallyUnramified_of_flat
 

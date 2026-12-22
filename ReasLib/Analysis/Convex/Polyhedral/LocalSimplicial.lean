@@ -77,7 +77,7 @@ theorem Set.IsPolytope.exists_finite_sUnion_simplex
       have htne : t.Nonempty := by
         by_contra h
         rw [Finset.not_nonempty_iff_eq_empty.mp h] at hyt
-        simpa using hyt
+        simp at hyt
       exact mem_sUnion.mpr ⟨hull t, ⟨t, ⟨htS, htne, htind⟩, rfl⟩, hyt⟩
 
 /-- Every coordinate polytope is locally simplicial. Its global finite cover works
@@ -114,7 +114,7 @@ private theorem coordinate_is_polyhedron {n : ℕ} {C : Set (Fin n → ℝ)}
   obtain ⟨m, A, b, rfl⟩ := (isPolyhedralConvexSet_iff_exists_finite_halfspaces n C).mp hC
   refine ⟨m, A, b, ?_⟩
   ext y
-  simp only [mem_iInter, Set.mem_ofPred_eq, mem_primal_feasible_region_iff]
+  simp only [mem_iInter, Set.mem_ofPred_eq]
   change (∀ i, y ⬝ᵥ A i ≤ b i) ↔ ∀ i, A i ⬝ᵥ y ≤ b i
   simp_rw [dotProduct_comm y]
 

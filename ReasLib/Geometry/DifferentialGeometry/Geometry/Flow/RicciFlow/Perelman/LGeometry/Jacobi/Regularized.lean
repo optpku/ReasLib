@@ -316,7 +316,7 @@ private theorem lRegularized_ricci_deriv
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem lRegularized_test_field
+protected theorem Internal.lRegularized_test_field
     (beta : Real → M) (s : Real) (hbeta : ContinuousAt beta s)
     (W0 : TangentSpace I (beta s)) :
     ∃ W : (u : Real) → TangentSpace I (beta u),
@@ -955,7 +955,7 @@ theorem lRegularizedVar_jacobiAt
   dsimp only
   refine ⟨hcentral, hYdiff, hDYdiff, ?_⟩
   intro W0
-  rcases lRegularized_test_field (I := I) beta 0 hbeta.continuousAt W0 with
+  rcases Internal.lRegularized_test_field (I := I) beta 0 hbeta.continuousAt W0 with
     ⟨W, hWzero, hWdiff⟩
   have hderiv := lRegularizedEuler_deriv (I := I) S T s f W hf hWdiff
   have hEulerZero :
@@ -1794,7 +1794,7 @@ theorem lRegularizedJacobi_dyn_eq
   have hPZ : P s = Z s := by
     rfl
   obtain ⟨Wb, hWs, hWdiff⟩ :=
-    lRegularized_test_field (I := I) alpha s halpha_s.continuousAt W
+    Internal.lRegularized_test_field (I := I) alpha s halpha_s.continuousAt W
   have hchart : DifferentiableAt Real
       (chartCurve (I := I) (alpha s) alpha) s := by
     change DifferentiableAt Real (extChartAt I (alpha s) ∘ alpha) s

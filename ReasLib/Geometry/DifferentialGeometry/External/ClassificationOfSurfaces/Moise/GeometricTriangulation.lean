@@ -17,7 +17,7 @@ the geometric realization of a finite two-dimensional simplicial complex.
 
 The realization is concrete: for a finite vertex type `V` and a finite family `F` of faces
 (3-element vertex sets), `GeometricRealization V F` is the subset of the standard simplex
-`stdSimplex ℝ V` consisting of points supported on some face.  This is the classical geometric
+`standardSimplex ℝ V` consisting of points supported on some face.  This is the classical geometric
 realization by barycentric coordinates; it is a compact Hausdorff polyhedron by construction, so
 the definition cannot be satisfied by junk witnesses (`Empty` face types, arbitrary `realization`
 fields, and so on): the homeomorphism type pins `S` to an actual finite union of geometric

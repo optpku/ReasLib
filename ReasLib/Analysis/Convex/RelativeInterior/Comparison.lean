@@ -288,7 +288,7 @@ private theorem zero_mem_core_span_iff_hull_eq_span {C : Set H}
       apply Set.Subset.antisymm hsubset
       intro y hyV
       let yV : V := ⟨y, hyV⟩
-      have hyV_cone : yV ∈ cone T := by simpa [hconeT]
+      have hyV_cone : yV ∈ cone T := by simp [hconeT]
       exact (mem_hull_span_preimage_iff hC_convex (x := x)).1 hyV_cone
     · intro hconeV
       ext v
@@ -338,7 +338,7 @@ private theorem mem_intrinsicInterior_iff_zero_mem_interior_direction {C : Set H
     x ∈ intrinsicInterior ℝ C ↔ (0 : V) ∈ interior T := by
   let xA : _root_.affineSpan ℝ C := ⟨x, subset_affineSpan ℝ C hx⟩
   -- Local instance justification (proof-local temporary data): The translation base point xA supplies the nonemptiness required for the affine span's normed torsor.
-  letI : Nonempty (_root_.affineSpan ℝ C) := ⟨xA⟩
+  let : Nonempty (_root_.affineSpan ℝ C) := ⟨xA⟩
   let S : Set (_root_.affineSpan ℝ C) := ((↑) ⁻¹' C)
   let T : Set ((_root_.affineSpan ℝ C).direction) := ((↑) ⁻¹' (C - ({x} : Set H)))
   let e : ((_root_.affineSpan ℝ C).direction) ≃ₜ (_root_.affineSpan ℝ C) :=
@@ -550,7 +550,7 @@ theorem Convex.interior_eq_quasiRelativeInterior {C : Set H}
       · intro _
         simp
       · intro _
-        have hy_int : y ∈ interior D := by simpa [hD_int_univ]
+        have hy_int : y ∈ interior D := by simp [hD_int_univ]
         exact interior_subset hy_int
     -- A dense cone that already contains an open subset must be all of `H`.
     exact (mem_interior_iff_hull_translate_eq_univ
@@ -627,7 +627,7 @@ theorem Convex.relativeInterior_eq_quasiRelativeInterior {C : Set H} [FiniteDime
         _ = ri (V : Set H) := by rw [hDclosure]
         _ = (V : Set H) := Submodule.relativeInterior_eq_self V
     have h0riD : (0 : H) ∈ ri D := by
-      simpa [hriD] using (show (0 : H) ∈ (V : Set H) from Submodule.zero_mem V)
+      simp [hriD]
     rcases Set.mem_relativeInterior_iff.mp h0riD with ⟨h0D, hconeD⟩
     have hDsub : D - ({(0 : H)} : Set H) = D := by
       -- Subtracting the origin does not change the cone.

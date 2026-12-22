@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.RecessionFunction.Sublevel
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.RecessionCone.Bounded
 import ReasLib.Analysis.Convex.RecessionCone.Calculus
 public import ReasLib.Analysis.Convex.Conjugate.FamilyClosure
@@ -29,7 +30,7 @@ import ReasLib.Analysis.Convex.HomogeneousHull
 import ReasLib.Analysis.Convex.ImproperFunction
 import ReasLib.Analysis.Convex.RayOrder
 import ReasLib.Data.EReal.RealBounds
-import Mathlib.Analysis.Convex.StdSimplex
+import ReasLib.Analysis.Convex.StandardSimplex
 import ReasLib.Data.EReal.FiniteSum
 import ReasLib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Tactic.Linarith
@@ -467,7 +468,7 @@ private theorem isClosed_finset_iInter
       have hSet :
           (⋂ j ∈ insert i t, C j) = C i ∩ ⋂ j ∈ t, C j := by
         ext x
-        simp [hi]
+        simp
       rw [hSet]
       exact (hClosed i (by simp)).inter (hih (by
         intro j hj
@@ -488,7 +489,7 @@ private theorem convex_finset_iInter
       have hSet :
           (⋂ j ∈ insert i t, C j) = C i ∩ ⋂ j ∈ t, C j := by
         ext x
-        simp [hi]
+        simp
       rw [hSet]
       exact (hConv i (by simp)).inter (hih (by
         intro j hj
@@ -918,8 +919,7 @@ private theorem exists_finset_infeasible
         simpa [Set.mem_singleton_iff] using hd
       subst hd0
       refine Set.mem_iInter.mpr ?_
-      intro i
-      intro x hx t ht
+      intro i x hx t ht
       simpa using hx
   rcases exists_finset_trivial_recession
       (C := Ci) hCi_closed hCiNoCommon with ⟨t0, ht0Rec⟩
@@ -1090,7 +1090,7 @@ private theorem exists_pos_infeasible_shift
   let K : ℕ → Set (Fin n → ℝ) :=
     fun k => ⋂ i ∈ t, C ∩ {x : Fin n → ℝ | f i x ≤ (eps k : EReal)}
   by_contra hNoGap
-  push_neg at hNoGap
+  push Not at hNoGap
   have hpos : ∀ k, 0 < eps k := by
     intro k
     have hk : 0 < (k : ℝ) + 1 := by linarith
@@ -1476,7 +1476,7 @@ private theorem convex_shiftedRealUpperImage
   have htarget :
       ((a * u j + b * v j + ε : ℝ) : EReal) =
         (((a • u + b • v) j + ε : ℝ) : EReal) := by
-    simp [smul_eq_mul, add_comm, add_left_comm, add_assoc]
+    simp [smul_eq_mul, add_comm]
   calc
     g j (a • x + b • y) ≤ ((a * (u j + ε) + b * (v j + ε) : ℝ) : EReal) := hineq
     _ = ((a * u j + b * v j + ε : ℝ) : EReal) := by rw [hrewrite]
@@ -1610,7 +1610,7 @@ private theorem exists_pos_support_of_zero_not_mem_closure
               _ = t * b j := by simp
           have hsum_ej' : ∑ x : Fin m, b x * (t * ej x) = t * b j := by
             simpa [mul_comm, mul_left_comm, mul_assoc] using hsum_ej
-          simp [dotProduct, hsum_ej', mul_comm, mul_left_comm, mul_assoc]
+          simp [dotProduct, hsum_ej', mul_comm]
     have htbj : t * b j = β - u0 ⬝ᵥ b + 1 := by
       have hbjnz : b j ≠ 0 := ne_of_gt hbpos
       calc
@@ -1971,9 +1971,9 @@ private theorem weightedSum_eq_coe_of_finite_on_support
                 _ = (((lam j * (g j x).toReal : ℝ) : EReal)) := hterm.symm
     _ = (((∑ j : Fin p, lam j * (g j x).toReal) : ℝ) : EReal) := by
           symm
-          exact ereal_coe_sum
+          exact EReal.coe_finsetSum
             (s := (Finset.univ : Finset (Fin p)))
-            (φ := fun j : Fin p => lam j * (g j x).toReal)
+            (f := fun j : Fin p => lam j * (g j x).toReal)
 
 /-- Subtracting a finite real constant preserves proper convexity. -/
 private theorem properConvex_shift_by_real
@@ -2180,7 +2180,7 @@ private theorem margin_of_shifted_bound_and_support_extension
         _ = (∑ j : Fin p, lam j * u j) + ∑ j : Fin p, (ε * lam j) := by
               rw [Finset.sum_add_distrib]
         _ = u ⬝ᵥ lam + ε * ∑ j : Fin p, lam j := by
-              simp [dotProduct, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+              simp [dotProduct, Finset.mul_sum, mul_comm]
     have hrealMargin :
         ε' ≤ ∑ j : Fin p, lam j * (g j x).toReal := by
       rw [hsumReal]
@@ -2289,7 +2289,7 @@ private theorem margin_of_shifted_bound_and_pos_weights
         symm
         exact weightedSum_eq_coe_of_finite_on_support
           g hgProper lam x (fun j _ => hAllFinite j)
-  · push_neg at hAllFinite
+  · push Not at hAllFinite
     rcases hAllFinite with ⟨j, hjtop⟩
     have hterm_top :
         ((lam j : ℝ) : EReal) * g j x = (⊤ : EReal) := by
@@ -2306,7 +2306,7 @@ private theorem margin_of_shifted_bound_and_pos_weights
         · have hga_ne_bot : g a x ≠ (⊥ : EReal) := (hgProper a).2.2 x (by simp)
           intro hbot
           rw [EReal.mul_eq_bot] at hbot
-          simp [hga_ne_bot, not_lt_of_ge (hlam_nonneg a), (hlam_pos a).ne'] at hbot
+          simp [hga_ne_bot, not_lt_of_ge (hlam_nonneg a)] at hbot
         · exact hs
     have hsum_top :
         ∑ i : Fin p, ((lam i : ℝ) : EReal) * g i x = (⊤ : EReal) := by
@@ -2435,28 +2435,28 @@ theorem singleTop_mem_shiftedExtendedUpperImage
     have hx_i0 : x ∈ C ∩ {x : Fin n → ℝ | g i0 x ≤ (ε : EReal)} :=
       Set.mem_iInter.mp hx ⟨i0, hi0⟩
     have hxC : x ∈ C := hx_i0.1
-    refine ⟨?_, by simp [uTop], ?_⟩
+    refine ⟨?_, by simp, ?_⟩
     · refine ⟨x, hxC, ?_⟩
       intro i
       by_cases hij : i = j
       · subst hij
-        simp [uTop]
+        simp
       · have hxi : x ∈ C ∩ {x : Fin n → ℝ | g i x ≤ (ε : EReal)} :=
           Set.mem_iInter.mp hx ⟨i, hij⟩
         simpa [uTop, hij] using hxi.2
     · intro i hi
-      simp [uTop, hi]
+      simp [hi]
   · rcases hSublevelNonempty j with ⟨x, hxC, _hxj⟩
-    refine ⟨?_, by simp [uTop], ?_⟩
+    refine ⟨?_, by simp, ?_⟩
     · refine ⟨x, hxC, ?_⟩
       intro i
       have hij : i = j := by
         by_contra hij
         exact hExistsOther ⟨i, hij⟩
       subst hij
-      simp [uTop]
+      simp
     · intro i hi
-      simp [uTop, hi]
+      simp [hi]
 
 /-- The `EReal` weighted sum of the canonical `single-top` vector is
 `0` as soon as the corresponding coefficient vanishes. -/
@@ -2696,7 +2696,7 @@ theorem convexHull_conjugates_zero_lt_zero
             let u : (Fin n → ℝ) → EReal := fun x => ((dotProduct x xStar : ℝ) : EReal)
             have hpos : PositivelyHomogeneous u := by
               intro x t _ht
-              simp [u, dotProduct_smul, smul_eq_mul, EReal.coe_mul]
+              simp [u, smul_eq_mul, EReal.coe_mul]
             have hconv : ConvexFunctionOn Set.univ u := by
               simpa only [u, sub_zero] using
                 (convexFunctionOn_dotProduct_sub_const (n := n) xStar 0)
@@ -3015,8 +3015,8 @@ theorem boundedFinsuppMargin_of_indexedMargin_univ
             Finset.sum (Finset.univ.filter (fun j : Fin m => idx j = i))
               (fun j => ((w j : ℝ) : EReal)) := by
         simpa [μ] using
-          (ereal_coe_sum
-            (s := Finset.univ.filter (fun j : Fin m => idx j = i)) (φ := w))
+          (EReal.coe_finsetSum
+            (s := Finset.univ.filter (fun j : Fin m => idx j = i)) (f := w))
       calc
         ((μ i : ℝ) : EReal) * f i x =
             (Finset.sum (Finset.univ.filter (fun j : Fin m => idx j = i))
@@ -3142,7 +3142,7 @@ private theorem exists_sparse_conjugate_origin_witness
       convexHullFunctionFamily (fun i : I => ERealConvex.fenchelConjugate (f i)) 0 < (0 : EReal)) :
     ∃ m : ℕ, m ≤ n + 1 ∧
       ∃ idx : Fin m → I, ∃ xStar : Fin m → Fin n → ℝ, ∃ w : Fin m → ℝ,
-        w ∈ stdSimplex ℝ (Fin m) ∧
+        w ∈ standardSimplex ℝ (Fin m) ∧
           (∀ j : Fin m, w j ≠ 0) ∧
           (0 : Fin n → ℝ) = (∑ j, w j • xStar j) ∧
           AffineIndependent ℝ xStar ∧
@@ -3159,7 +3159,7 @@ private theorem exists_sparse_conjugate_origin_witness
           {z : EReal |
             ∃ m : Nat, m ≤ n + 1 ∧
               ∃ (idx : Fin m → I) (xStar : Fin m → Fin n → ℝ) (w : Fin m → ℝ),
-                w ∈ stdSimplex ℝ (Fin m) ∧
+                w ∈ standardSimplex ℝ (Fin m) ∧
                   (∀ j : Fin m, w j ≠ 0) ∧
                   (0 : Fin n → ℝ) = (∑ j, w j • xStar j) ∧
                   AffineIndependent ℝ xStar ∧
@@ -3173,7 +3173,7 @@ private theorem exists_sparse_conjugate_origin_witness
         {z : EReal |
           ∃ m : Nat, m ≤ n + 1 ∧
             ∃ (idx : Fin m → I) (xStar : Fin m → Fin n → ℝ) (w : Fin m → ℝ),
-              w ∈ stdSimplex ℝ (Fin m) ∧
+              w ∈ standardSimplex ℝ (Fin m) ∧
                 (∀ j : Fin m, w j ≠ 0) ∧
                 (0 : Fin n → ℝ) = (∑ j, w j • xStar j) ∧
                 AffineIndependent ℝ xStar ∧
@@ -3193,7 +3193,7 @@ private theorem margin_of_conjugate_origin_witness
     (idx : Fin m → I)
     (xStar : Fin m → Fin n → ℝ)
     (w : Fin m → ℝ)
-    (hw : w ∈ stdSimplex ℝ (Fin m))
+    (hw : w ∈ standardSimplex ℝ (Fin m))
     (hwnz : ∀ j : Fin m, w j ≠ 0)
     (hx0 : (0 : Fin n → ℝ) = (∑ j, w j • xStar j))
     (hObjNeg :
@@ -3360,8 +3360,8 @@ private theorem margin_of_conjugate_origin_witness
           simp [EReal.coe_mul]
         _ = (((∑ j : Fin m, w j * (x ⬝ᵥ xStar j) : ℝ) : ℝ) : EReal) := by
           symm
-          exact ereal_coe_sum
-            (s := (Finset.univ : Finset (Fin m))) (φ := fun j : Fin m => w j * (x ⬝ᵥ xStar j))
+          exact EReal.coe_finsetSum
+            (s := (Finset.univ : Finset (Fin m))) (f := fun j : Fin m => w j * (x ⬝ᵥ xStar j))
         _ = (0 : EReal) := by
           exact_mod_cast hsum_dot_real'
     have hsum_rhs :
@@ -3386,7 +3386,7 @@ private theorem margin_of_conjugate_origin_witness
             (∑ j : Fin m, (((x ⬝ᵥ (w j • xStar j) : ℝ) : EReal))) := by
               refine Finset.sum_congr rfl ?_
               intro j hj
-              simp [dotProduct_smul, smul_eq_mul, EReal.coe_mul, mul_comm, mul_left_comm, mul_assoc]
+              simp [dotProduct_smul, smul_eq_mul, EReal.coe_mul]
         _ ≤ (∑ j : Fin m, ((w j : ℝ) : EReal) * f (idx j) x) + obj := by
               simpa [hsum_rhs] using hsum_terms
     simpa [hleft_zero] using hsum_terms'
@@ -4092,7 +4092,7 @@ private theorem weightedSum_le_real_bound
   have hsumConst :
       Finset.sum s (fun i => ((w i : ℝ) : EReal) * ((δ : ℝ) : EReal)) =
         ((Finset.sum s (fun i => w i * δ) : ℝ) : EReal) := by
-    simp only [ereal_coe_sum, EReal.coe_mul]
+    simp only [EReal.coe_finsetSum, EReal.coe_mul]
   calc
     Finset.sum s (fun i => ((w i : ℝ) : EReal) * g i) ≤
         Finset.sum s (fun i => ((w i : ℝ) : EReal) * ((δ : ℝ) : EReal)) :=

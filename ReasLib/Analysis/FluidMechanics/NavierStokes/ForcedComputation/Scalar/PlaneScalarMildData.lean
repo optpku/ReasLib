@@ -19,9 +19,9 @@ open scoped Topology ContDiff
 
 /-- Initial data, source, and the three coefficients, represented consistently at every order. -/
 structure CompatibleData (T : ℝ) where
-  initial : ∀ k, Jet k
-  source : ∀ k, WeaklySingular.Path (Jet k) T
-  coefficient : ∀ k, Fin 3 → C(Icc (0 : ℝ) T, Jet k)
+  initial : ∀ k, PlaneJet k
+  source : ∀ k, WeaklySingular.Path (PlaneJet k) T
+  coefficient : ∀ k, Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k)
   initial_truncate : ∀ k n (hkn : k ≤ n),
     BoundedSpatialJets.truncateCLM Plane ℝ k n hkn (initial n) = initial k
   source_truncate : ∀ k n (hkn : k ≤ n), truncatePath k n hkn T (source n) = source k
@@ -33,8 +33,8 @@ namespace CompatibleData
 /-- Equality of represented scalar functions supplies compatibility automatically. -/
 def ofRepresentatives {T : ℝ} (w₀ : Plane → ℝ) (h : Icc (0 : ℝ) T → Plane → ℝ)
     (b : Fin 3 → Icc (0 : ℝ) T → Plane → ℝ)
-    (J : ∀ k, Jet k) (g : ∀ k, WeaklySingular.Path (Jet k) T)
-    (c : ∀ k, Fin 3 → C(Icc (0 : ℝ) T, Jet k))
+    (J : ∀ k, PlaneJet k) (g : ∀ k, WeaklySingular.Path (PlaneJet k) T)
+    (c : ∀ k, Fin 3 → C(Icc (0 : ℝ) T, PlaneJet k))
     (hJ : ∀ k x, BoundedSpatialJets.function Plane ℝ k (J k) x = w₀ x)
     (hg : ∀ k t x, BoundedSpatialJets.function Plane ℝ k (g k t) x = h t x)
     (hc : ∀ k i t x, BoundedSpatialJets.function Plane ℝ k (c k i t) x = b i t x) :
@@ -62,7 +62,7 @@ def ofRepresentatives {T : ℝ} (w₀ : Plane → ℝ) (h : Icc (0 : ℝ) T → 
 
 /-- The canonical affine term includes the prescribed initial data and actual heat source. -/
 def affinePath {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν) (D : CompatibleData T) (k : ℕ) :
-    WeaklySingular.Path (Jet k) T :=
+    WeaklySingular.Path (PlaneJet k) T :=
   forcingPath hT hν k (D.initial (k+1)) (D.source k)
 
 theorem affinePath_truncate {T ν : ℝ} (hT : 0 ≤ T) (hν : 0 < ν)

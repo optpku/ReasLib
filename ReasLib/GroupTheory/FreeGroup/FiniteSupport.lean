@@ -263,7 +263,7 @@ theorem elementaryNielsenAutomorphismSubgroup_eq_finiteMovedSubgroup
   choose T hT hTf using fun i : M ↦ exists_finite_basisSubset basis (α (basis i))
   choose R hR hRf using fun i : M ↦ exists_finite_basisSubset basis (α⁻¹ (basis i))
   let S := M ∪ (⋃ i : M, T i) ∪ ⋃ i : M, R i
-  letI : Finite M := hM
+  let : Finite M := hM
   have hS : S.Finite := (hM.union (Set.finite_iUnion hT)).union (Set.finite_iUnion hR)
   let e := MonoidHom.ofInjective (basisSubsetMap_injective basis S)
   have moved {i : X} (hi : i ∉ M) : α (basis i) = basis i := not_not.mp hi
@@ -331,7 +331,7 @@ theorem elementaryNielsenAutomorphismSubgroup_eq_finiteMoved
     (basis : FreeGroupBasis X F) :
     basis.elementaryNielsenAutomorphismSubgroup = basis.finiteMovedSubgroup :=
   basis.elementaryNielsenAutomorphismSubgroup_eq_finiteMovedSubgroup fun S hS ↦ by
-    letI : Finite S := hS
+    let : Finite S := hS
     exact (FreeGroupBasis.ofFreeGroup S).elementaryNielsenAutomorphismSubgroup_eq_top
 
 /-- An automorphism is elementary Nielsen exactly when it moves finitely many basis elements. -/

@@ -309,7 +309,8 @@ theorem min_gradient_norm_le_inv_step_rate
               simpa [div_eq_mul_inv] using hmul
         _ = (16 * (L : ℝ) ^ (2 : ℕ) * ‖x0 - xStar‖ ^ (2 : ℕ)) /
               ((T + 4 : ℝ) * (T + 6 : ℝ)) := by
-              field_simp <;> ring
+              field_simp
+              ring
     let rhs : ℝ :=
       (4 * (L : ℝ) * ‖x0 - xStar‖) / Real.sqrt ((T + 4 : ℝ) * (T + 6 : ℝ))
     have hrhs_nonneg : 0 ≤ rhs := by
@@ -441,7 +442,8 @@ theorem exists_iterate_gradient_norm_sq_le
               (1 / (((T + 4 : ℝ) * (T + 6 : ℝ)) / 4)) := hmul
         _ = (16 * (L : ℝ) ^ (2 : ℕ) * ‖x0 - xStar‖ ^ (2 : ℕ)) /
               ((T + 4 : ℝ) * (T + 6 : ℝ)) := by
-              field_simp <;> ring
+              field_simp
+              ring
     refine ⟨i, hiT, ?_⟩
     exact hmid.trans hfinal_window
 

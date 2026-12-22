@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Smoothness
 
-
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -484,14 +483,6 @@ theorem contDiffOn_framedTransition
       (fun z => framedExpDiffeo (I := I) Y.metric x z) U :=
     (framedExp_smoothOn (I := I) Y x).mono hUx
   exact (framedChart_smooth (I := I) Y y).comp hexp hmaps
-
-local instance framedMetricFormNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance framedMetricFormNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

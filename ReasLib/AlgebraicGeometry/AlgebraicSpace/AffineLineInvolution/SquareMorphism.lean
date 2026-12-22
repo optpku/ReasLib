@@ -40,21 +40,21 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.AffineLineInvolution
 
 /-- The origin `Spec k` of the affine line, viewed as a scheme over `Spec k`. -/
-def originOver (k : Type u) [Field k] : Over (base k) :=
-  Over.mk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (base k) ≫ (cover k).hom)
+def originOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
+  Over.mk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (Spec (.of k)) ≫ (cover k).hom)
 
 /-- `originOver` is the zero section of the affine line, viewed in `Over (Spec k)`. -/
 theorem originOver_eq (k : Type u) [Field k] :
     originOver k =
-      Over.mk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (base k) ≫ (cover k).hom) := rfl
+      Over.mk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (Spec (.of k)) ≫ (cover k).hom) := rfl
 
 /-- The origin morphism `Spec k ⟶ 𝔸¹_k` over `Spec k`. -/
 def originToCover (k : Type u) [Field k] : originOver k ⟶ cover k :=
-  Over.homMk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (base k))
+  Over.homMk (AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (Spec (.of k)))
 
 /-- The underlying scheme morphism of `originToCover` is the zero section of the affine line. -/
 theorem originToCover_left (k : Type u) [Field k] :
-    (originToCover k).left = AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (base k) := rfl
+    (originToCover k).left = AffineSpace.zeroLeft (ULift.{u} (Fin 1)) (Spec (.of k)) := rfl
 
 private theorem diagonal_mem_of_relative_diagonal_mem
     {C : Type*} [Category C] [HasPullbacks C] [HasBinaryProducts C] [HasTerminal C]
@@ -66,7 +66,7 @@ private theorem diagonal_mem_of_relative_diagonal_mem
     (hf : P (F.map (pullback.diagonal f))) (hY : P (F.map (diag Y))) :
     P (F.map (diag X)) := by
   let Q : MorphismProperty C := P.inverseImage F
-  letI : Q.IsStableUnderBaseChange :=
+  let : Q.IsStableUnderBaseChange :=
     ⟨fun sq hg => P.of_isPullback (sq.map F) hg⟩
   have hdiag (T : C) : diag T =
       pullback.diagonal (terminal.from T) ≫ (prodIsoPullback T T).inv := by

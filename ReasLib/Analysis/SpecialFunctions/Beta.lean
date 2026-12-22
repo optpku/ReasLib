@@ -61,7 +61,7 @@ private lemma betaPrimeSubstitutionIntegrand {a b y : ℝ} (hy : 0 < y) :
     ring
   have hpow2 : 1 / (1 + y) ^ (2 : ℕ) = (1 + y) ^ (-2 : ℝ) := by
     rw [one_div, ← Real.rpow_natCast]
-    simpa using (Real.rpow_neg hy1.le (2 : ℝ)).symm
+    simp
   have hpowb : 1 / (1 + y) ^ (b - 1) = (1 + y) ^ (-(b - 1)) := by
     rw [one_div]
     simpa using (Real.rpow_neg hy1.le (b - 1)).symm

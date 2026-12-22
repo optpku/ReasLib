@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.SmoothCoreL2
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.MixedLipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
@@ -36,12 +37,12 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.Hilbert.Den
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Time.H1.Compactness.Modulus
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 section
 open DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
 open DifferentialGeometry.Geometry.Curvature
-
 
 noncomputable section
 
@@ -686,32 +687,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 variable {T : ℝ}
-
-theorem fatou_weighted_sq_mass_le {ι : Type*} (S : ℕ → Finset ι)
-    (hS : Tendsto S atTop atTop) (w : ι → ℝ) (hw : ∀ i, 0 ≤ w i)
-    (v : ℕ → ι → ℝ) (vlim : ι → ℝ)
-    (hconv : ∀ i, Tendsto (fun N => v N i) atTop (𝓝 (vlim i)))
-    (B : ℝ) (hbound : ∀ N, ∑ i ∈ S N, w i * (v N i) ^ 2 ≤ B) :
-    Summable (fun i => w i * (vlim i) ^ 2) ∧
-      ∑' i, w i * (vlim i) ^ 2 ≤ B := by
-  have hnn : ∀ i, 0 ≤ w i * (vlim i) ^ 2 := fun i => mul_nonneg (hw i) (sq_nonneg _)
-  have hpartial : ∀ K : Finset ι, ∑ i ∈ K, w i * (vlim i) ^ 2 ≤ B := by
-    intro K
-    have hlim : Tendsto (fun N => ∑ i ∈ K, w i * (v N i) ^ 2) atTop
-        (𝓝 (∑ i ∈ K, w i * (vlim i) ^ 2)) := by
-      refine tendsto_finsetSum K (fun i _ => ?_)
-      exact ((hconv i).pow 2).const_mul (w i)
-    have hev : ∀ᶠ N in atTop, ∑ i ∈ K, w i * (v N i) ^ 2 ≤ B := by
-      have hsub : ∀ᶠ N in atTop, K ≤ S N := hS.eventually_ge_atTop K
-      filter_upwards [hsub] with N hKN
-      have hKsub : K ⊆ S N := hKN
-      have hmono : ∑ i ∈ K, w i * (v N i) ^ 2 ≤ ∑ i ∈ S N, w i * (v N i) ^ 2 :=
-        Finset.sum_le_sum_of_subset_of_nonneg hKsub
-          (fun i _ _ => mul_nonneg (hw i) (sq_nonneg _))
-      exact le_trans hmono (hbound N)
-    exact le_of_tendsto hlim hev
-  refine ⟨summable_of_sum_le hnn hpartial, ?_⟩
-  exact Real.tsum_le_of_sum_le hnn hpartial
 
 private theorem continuousOn_galerkinForcingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1957,7 +1932,7 @@ theorem deTurckGalerkin_solutionField_uniformSpatialMass_allOrderSymm
           (fun u => (timeModeCoeff (I := I) (M := M) gforce i) u) t)) :=
     fun i => galerkinSolution_tendsto_solutionField_perModeConvolutionSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce U hUinit hUcont hUderiv i t ht
-  have hfatou := fatou_weighted_sq_mass_le
+  have hfatou := fatou_sq_mass
     (eigenIdxFinset (I := I) (M := M) g₀) (tendsto_eigenIdxFinset_atTop (I := I) (M := M) g₀)
     wσ hwσ_nn (fun N i => U N t i)
     (fun i => perModeConvolution (TensorEigenIdx.lambda (I := I) (M := M) i)
@@ -2121,51 +2096,6 @@ private lemma eigenbasis_eq_toL2_eigenSmooth_local (g₀ : SmoothRiemannianMetri
     (hCompact (I := I) (M := M) g₀) i]
   exact (eigenvectorSmooth_toL2 (I := I) (M := M) g₀ 0 2 i).symm
 
-private lemma tensorL2_eq_of_coeff_eq (g₀ : SmoothRiemannianMetric I M)
-    {U V : TensorL2 0 2 g₀}
-    (h : ∀ k, tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀) U k =
-      tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀) V k) : U = V := by
-  apply (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-    (hCompact (I := I) (M := M) g₀)).repr.injective
-  ext k
-  exact h k
-
-open scoped Classical in
-private lemma tensorL2Coeff_sum_smul_basis (g₀ : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) g₀ 0 2))
-    (c : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ)
-    (k : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
-    tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g₀)
-        (∑ j ∈ S, c j • tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) j) k =
-      (if k ∈ S then c k else 0) := by
-  classical
-  rw [tensorL2Coeff_eq_inner, inner_sum]
-  have h_term : ∀ j ∈ S,
-      ⟪tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) k,
-        c j • tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-          (hCompact (I := I) (M := M) g₀) j⟫_ℝ =
-      (if k = j then c j else 0) := by
-    intro j _
-    rw [inner_smul_right]
-    have horth := (tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
-      (hCompact (I := I) (M := M) g₀)).orthonormal
-    rw [orthonormal_iff_ite] at horth
-    rw [horth k j]
-    by_cases h : k = j <;> simp [h]
-  rw [Finset.sum_congr rfl h_term]
-  by_cases hkS : k ∈ S
-  · rw [Finset.sum_eq_single k]
-    · simp [hkS]
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm)]
-    · intro h
-      exact absurd hkS h
-  · rw [ite_eq_right hkS, Finset.sum_eq_zero]
-    intro j hj
-    rw [ite_eq_right (fun h => hkS (by rw [h]; exact hj))]
-
 private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I M)
     (i : TensorEigenIdx (I := I) (M := M) g₀ 0 2) :
     SmoothCcTensor.toL2 (g := g₀) (r := 0) (s := 2)
@@ -2176,8 +2106,8 @@ private lemma toL2_swap_eigenSmooth_eq_blockSum (g₀ : SmoothRiemannianMetric I
           tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
             (hCompact (I := I) (M := M) g₀) j := by
   classical
-  refine tensorL2_eq_of_coeff_eq (I := I) (M := M) g₀ (fun k => ?_)
-  rw [tensorL2Coeff_sum_smul_basis (I := I) (M := M) g₀ _ _ k]
+  refine Internal.tensorL2_ext_of_coeff_eq (I := I) (M := M) g₀ (fun k => ?_)
+  rw [Internal.tensorL2Coeff_sum_smul_eigenbasis (I := I) (M := M) g₀ _ _ k]
   by_cases hk : k ∈ eigenBlockFinset (I := I) (M := M) g₀ i
   · rw [ite_eq_left hk]
     rfl
@@ -2507,7 +2437,6 @@ private theorem deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm
     (le_trans (norm_ccTensorToHs_ccTensor02Symm_le (I := I) (M := M) g₀ ((a : ℝ) + 2) X)
       hball)).symm
 
-
 private theorem deTurckForcing_jetSpectralMass_preservingSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -2594,7 +2523,6 @@ private theorem deTurckForcing_jetSpectralMass_preservingSymm
   rw [hwF_t, deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm (I := I) (M := M)
     g₀ g_bg a ha_super (F t) hballF]
   exact hψt
-
 
 private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2692,7 +2620,6 @@ private theorem deTurckSobolevNHa2Symm_finiteOrder_jetSpectralMass_preserving
   rw [hwF_t, deTurckSobolevNHa2Symm_embed_eq_raw_embed_ccTensor02Symm (I := I) (M := M)
     g₀ g_bg a ha_super (F t) hballF]
   exact hψt
-
 
 private theorem deTurckForcing_finiteOrderSmoothDriverSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -2807,7 +2734,6 @@ private theorem deTurckForcing_finiteOrderSmoothDriverSymm
         hφ_cont hφ_mass hw_coeff
     exact ⟨ψ, hψ_smooth, hψ_mass, fun i => (hforce_coeff i).trans (hψ_ae i)⟩
 
-
 theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a)
@@ -2881,7 +2807,6 @@ theorem maximalRegularityForcing_smoothTimeJetDriver_of_galerkinSpatialMassSymm
     exact (hF_ae 0 i).trans hf0ψ
 
 end CcTensor02SymmCoefficientBlockTransfer
-
 
 theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
@@ -3027,8 +2952,7 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         hforce_ae ht
     exact hstep1.trans hstep2
 
-
-private theorem deTurckForcing_smoothForcingDriverSymm
+theorem deTurckForcing_smoothCoordinate_aeTimeJetSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -3084,8 +3008,7 @@ private theorem deTurckForcing_smoothForcingDriverSymm
       (hforce.fun_comp (fun w => w.coeff i))
   exact hforce_coeff.trans (hψ_ae i)
 
-
-private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
+theorem deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -3121,7 +3044,7 @@ private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] c i) := by
   classical
   obtain ⟨d₀, hd₀_pos, hd₀_le, f, hf_smooth, hf_mass, hf_ae⟩ :=
-    deTurckForcing_smoothForcingDriverSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
+    deTurckForcing_smoothCoordinate_aeTimeJetSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
   refine ⟨d₀, hd₀_pos, hd₀_le, f, hf_smooth, hf_mass, fun i => ?_⟩
   have hsub : Set.Icc (0 : ℝ) d₀ ⊆ Set.Icc (0 : ℝ) T :=
@@ -3132,91 +3055,6 @@ private theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
     MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume) hsub
       (timeModeCoeff_coeFn (I := I) (M := M) gforce i)
   exact hbridge.trans (hf_ae i)
-
-
-theorem deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
-    (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
-    (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u -
-          deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u'‖ ≤
-        (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
-          (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (hforce : gforce =ᵐ[timeMeasure T]
-      (fun t => deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
-    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
-    ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ g : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
-      (∀ i, ContDiff ℝ ∞ (g i)) ∧
-      (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-          ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
-            tensorSobolevWeight (I := I) (M := M) i τ *
-                (iteratedDeriv j (g i) t) ^ 2 ≤ B i) ∧
-      (∀ i, (timeModeCoeff (I := I) (M := M) gforce i : ℝ → ℝ)
-          =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] g i) :=
-  deTurckForcing_fixedPoint_coeff_smooth_and_massSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
-    g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
-
-
-theorem deTurckForcing_smoothCoordinate_aeTimeJetSymm
-    (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
-    (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
-    (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u -
-          deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a u'‖ ≤
-        (C₁ : ℝ) * max
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u‖
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) u'‖ * ‖u - u'‖ +
-          (C₂ : ℝ) *
-            ‖tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2)
-              (show (a : ℝ) + 1 ≤ (a : ℝ) + 2 by linarith) (u - u')‖)
-    {T : ℝ} (hT : 0 < T) (hT1 : T ≤ 1)
-    (hTT₀ : T ≤ (nemytskiiExistenceTime C₁ C₂
-      ‖deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖))
-    (gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 (a : ℝ)) T)
-    (hforce : gforce =ᵐ[timeMeasure T]
-      (fun t => deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M) (a : ℝ) hT
-          (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)) gforce t)))
-    (hgforce : ‖gforce‖ ≤ (nemytskiiForcingRadius C₁)) :
-    ∃ d₂ : ℝ, 0 < d₂ ∧ d₂ ≤ T ∧
-      ∃ f : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ,
-      (∀ i, ContDiff ℝ ∞ (f i)) ∧
-      (∀ (j : ℕ) (τ : ℝ), 0 ≤ τ →
-        ∃ B : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ, Summable B ∧
-          ∀ i, ∀ t ∈ Set.Icc (0 : ℝ) d₂,
-            tensorSobolevWeight (I := I) (M := M) i τ *
-                (iteratedDeriv j (f i) t) ^ 2 ≤ B i) ∧
-      (∀ i, (fun t => (gforce t).coeff i)
-          =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] f i) := by
-  obtain ⟨d₂, hd₂_pos, hd₂_le, g, hg_smooth, hg_mass, hg_ae⟩ :=
-    deTurckForcing_timeModeCoeff_smooth_allOrderJetSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
-      g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
-  refine ⟨d₂, hd₂_pos, hd₂_le, g, hg_smooth, hg_mass, fun i => ?_⟩
-  have htmc : (fun t => (gforce t).coeff i)
-      =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)]
-        (timeModeCoeff (I := I) (M := M) gforce i : ℝ → ℝ) := by
-    refine MeasureTheory.ae_restrict_of_ae_restrict_of_subset (μ := MeasureTheory.volume)
-      (Set.Icc_subset_Icc le_rfl hd₂_le) ?_
-    exact (timeModeCoeff_coeFn (I := I) (M := M) gforce i).symm
-  exact htmc.trans (hg_ae i)
 
 end Spectral
 end Analysis
@@ -3256,7 +3094,6 @@ private local instance measurableSpaceE_jointSmoothness : MeasurableSpace E := b
 private local instance borelSpaceE_jointSmoothness : BorelSpace E := ⟨rfl⟩
 private local instance measurableSpaceM_jointSmoothness : MeasurableSpace M := borel M
 private local instance borelSpaceM_jointSmoothness : BorelSpace M := ⟨rfl⟩
-
 
 theorem deTurckForcing_smoothTimeCoordinateFieldSymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
@@ -3324,7 +3161,6 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
   refine TensorHs.ext ?_
   funext i
   rw [ht_eq i, hF_coeff t ht_mem i]
-
 
 theorem deTurckForcing_smoothTimeCoordinateFamilySymm
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
@@ -4129,7 +3965,7 @@ private theorem realizedForcingCoord_eq_smoothNSymm
             (ccTensorToHs (I := I) (M := M) g₀ 2 ((a : ℝ) + 2) (F t)))
           (Set.Icc (0 : ℝ) T₁) :=
         hKN.continuous.comp_continuousOn hfield_cont
-      exact (coeffCLM (I := I) (M := M) (g := g₀) (r := 0) (s := 2) (σ := (a : ℝ)) i).continuous
+      exact (tensorHsCoeffL (I := I) (M := M) (g := g₀) (r := 0) (s := 2) (a := (a : ℝ)) i).continuous
         |>.comp_continuousOn hN_cont
     refine (hcomp.mono Set.Ico_subset_Icc_self).congr (fun t ht => ?_)
     exact (heqN t ht).symm

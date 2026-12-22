@@ -7,22 +7,13 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 import Mathlib.Analysis.Normed.Module.Normalize
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Asymptotics.TruncatedBallPower
 
 noncomputable section
 
 open Set Metric Filter MeasureTheory
 
 namespace DifferentialGeometry.Analysis
-
-private theorem dist_normalize_of_norm_le_one
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {x : V} (hx : x ≠ 0) (hx1 : ‖x‖ ≤ 1) :
-    dist x (NormedSpace.normalize x) = 1 - ‖x‖ := by
-  have he : x - NormedSpace.normalize x = (‖x‖ - 1) • NormedSpace.normalize x := by
-    rw [sub_smul, one_smul, NormedSpace.norm_smul_normalize]
-  rw [dist_eq_norm, he, norm_smul, Real.norm_eq_abs, NormedSpace.norm_normalize hx,
-    mul_one, abs_of_nonpos (by linarith)]
-  ring
 
 theorem exists_uniform_cap_power_bound_of_boundary_bound_of_half_contraction
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -80,7 +71,7 @@ theorem exists_uniform_cap_power_bound_of_boundary_bound_of_half_contraction
     have hc : c ∈ sphere (0 : V) 1 := by
       rw [mem_sphere, dist_zero_right]
       exact NormedSpace.norm_normalize hx0
-    have hxc : dist x c = 1 - ‖x‖ := dist_normalize_of_norm_le_one hx0 hx1
+    have hxc : dist x c = 1 - ‖x‖ := Internal.dist_normalize_of_norm_le_one hx0 hx1
     have hcap : ball (0 : V) 1 ∩ ball x s ⊆ ball (0 : V) 1 ∩ ball c (3 * s) := by
       intro z hz
       refine ⟨hz.1, ?_⟩

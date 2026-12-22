@@ -88,13 +88,6 @@ open scoped Graph
 
 namespace Schoenflies
 
-/-- **`thm:jordan` in the shape `thm:general-crosscut` consumes.** Every consumer below feeds
-this to a lemma whose separating hypothesis is universally quantified over curves.
-(`Schoenflies.isSeparating_of_isJordanCurve` is the *polygonal* statement of `Jordan.lean`, and
-is a different hypothesis; this is the general one, now a theorem.) -/
-theorem forall_isSeparating_of_isJordanCurve : ∀ S : Set Plane, IsJordanCurve S → IsSeparating S :=
-  fun _ h => jordan_curve_theorem h
-
 /-! ### Two missing `HexData` facts
 
 The two boundary arcs are part of the outer cycle, and both are polygonal as soon as the six
@@ -646,15 +639,15 @@ theorem target_cell_isComponent (k : Bool) :
       connectedComponentIn (inside modelCurve \ d.tgt.chordSet) z =
         d.targetRealization.cell (.face k) := by
   cases k
-  · exact d.isCrosscutTarget.side_isComponent forall_isSeparating_of_isJordanCurve
+  · exact d.isCrosscutTarget.side_isComponent (@jordan_curve_theorem)
       d.isCutPairTarget
-  · exact d.isCrosscutTarget.side_isComponent forall_isSeparating_of_isJordanCurve
+  · exact d.isCrosscutTarget.side_isComponent (@jordan_curve_theorem)
       d.isCutPairTarget.symm
 
 /-- **The two target 2-cells are distinct.** -/
 theorem target_cells_ne :
     d.targetRealization.cell (.face false) ≠ d.targetRealization.cell (.face true) :=
-  d.isCrosscutTarget.side_ne forall_isSeparating_of_isJordanCurve d.isCutPairTarget
+  d.isCrosscutTarget.side_ne (@jordan_curve_theorem) d.isCutPairTarget
 
 /-! ### The matched labelling
 

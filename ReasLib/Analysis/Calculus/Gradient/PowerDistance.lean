@@ -67,8 +67,8 @@ theorem hasGradientAt_powerDistance_of_one_lt
   have hscaled :
       HasFDerivAt (fun y : E ↦ (1 / p) * ‖y - x0‖ ^ p)
         (((1 / p) * (p * ‖x - x0‖ ^ (p - 2))) • innerSL ℝ (x - x0)) x := by
-    convert hnorm.const_smul (1 / p) using 1 <;> try rfl
-    · simp [smul_smul, mul_assoc, mul_comm, mul_left_comm]
+    convert hnorm.const_smul (1 / p) using 1
+    · simp [smul_smul, mul_left_comm]
   have hgrad :
       HasGradientAt (fun y : E ↦ (1 / p) * ‖y - x0‖ ^ p)
         (‖x - x0‖ ^ (p - 2) • (x - x0)) x := by

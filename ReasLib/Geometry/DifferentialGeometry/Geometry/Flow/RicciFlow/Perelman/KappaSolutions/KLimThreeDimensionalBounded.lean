@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Compactness.FixedKappaRankOne
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.SurfaceFactorBoundedness
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -29,18 +28,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance threeDimBoundedTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance threeDimBoundedCharted : ChartedSpace H F.M := F.charted
-local instance threeDimBoundedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance threeDimBoundedT2 : T2Space F.M := F.t2
-local instance threeDimBoundedSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-attribute [local instance] terminalTrichotomyInhabited
-  terminalTrichotomyLocallyPathConnected
-  terminalTrichotomySemilocallySimplyConnected
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem KLim.rankOne_branch {kappa : ℝ} (hK : KLim (I := I) kappa F)
     (hdim : Module.finrank ℝ E = 3) :
@@ -48,19 +45,16 @@ theorem KLim.rankOne_branch {kappa : ℝ} (hK : KLim (I := I) kappa F)
       BddAbove (Set.range (F.S.scalar 0)) :=
   fun P => hK.rankOne_terminal_scalar_bddAbove hdim P
 
-
 theorem KLim.three_terminal_scalar_bddAbove {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     BddAbove (Set.range (F.S.scalar 0)) :=
   KLim.three_terminal_scalar_bddAbove_of_rankOne F hK hdim
     (hK.rankOne_branch F hdim)
 
-
 theorem KLim.scalar_bounded {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     ∃ C : ℝ, PointedFlowScalarBounded (I := I) F C :=
   KLim.scalar_bounded_of_rankOne F hK hdim (hK.rankOne_branch F hdim)
-
 
 theorem KLim.isAncientKappaSolution {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
@@ -73,9 +67,8 @@ section FixedKappa
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
-  terminalTrichotomyInhabited terminalTrichotomyLocallyPathConnected
-  terminalTrichotomySemilocallySimplyConnected
-
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem exists_fixed_kappa_compactness
     (X : PointedFlowSeq.{u, 0, 0} (I := I3))

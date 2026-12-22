@@ -87,8 +87,7 @@ end RapidForcing.EffectiveArithmetic
 
 namespace RapidForcing.EffectiveProfile.Expr
 open EffectiveArithmetic
-local instance recursiveCodeDecidableEq : DecidableEq Code :=
-  Encodable.decidableEqOfEncodable Code
+attribute [local instance] OAI.RapidForcing.EffectiveProfile.Expr.instDecidableEqCode
 
 lemma computable_recOn {A S : Type} [Primcodable A] [Primcodable S]
     {e : A → Expr} (he : Computable e)

@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -31,7 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -70,7 +68,7 @@ theorem ricciCovectorChartCoord_contMDiffOn
     ricciTensor_contMDiff (I := I) g
   have hGrad : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (T% (fun b : M => gradFun (I := I) g φ b)) :=
-    gradFun_contMDiff_total_section (I := I) g φ.contMDiff
+    Geometry.Operator.gradFun_contMDiff_total (I := I) g φ.contMDiff
   have hBasis : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVec (I := I) α j)
       (trivializationAt E (TangentSpace I) α).baseSet :=

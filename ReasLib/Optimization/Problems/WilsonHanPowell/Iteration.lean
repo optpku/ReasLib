@@ -81,11 +81,13 @@ structure WilsonHanPowellMethod (n m : ℕ) where
       objectiveFunction
       (objectiveGradient k)
       (iterate k)
+  /-- Column `i` of the recorded Jacobian is the gradient of constraint `i` at `x_k`. -/
   constraintJacobian_stage_spec (k : ℕ) (hk : 1 ≤ k) (i : Fin m) :
     HasGradientAt
       (fun y : EuclideanSpace ℝ (Fin n) ↦ constraintFunction y i)
       (constraintGradient (constraintJacobian k) i)
       (iterate k)
+  /-- The primal Lagrangian gradient at `x_k` differentiates `x ↦ f(x) + λᵀ c(x)` for every `λ`. -/
   lagrangianGradient_stage_spec
       (k : ℕ) (hk : 1 ≤ k) (lam : EuclideanSpace ℝ (Fin m)) :
     HasGradientAt
@@ -231,43 +233,6 @@ def WilsonHanPowellMethod.isSearchDirectionAt {n m : ℕ}
     method.toStandardPenaltyProblem.nonsmoothExactPenalty EuclideanSpace.l1Norm σ x =
       method.objectiveFunction x + σ * EuclideanSpace.l1Norm (method.constraintFunction x) :=
   penaltyProblem_nonsmoothExactPenalty_apply method.objectiveFunction method.constraintFunction x σ
-
-/-- At every stage `k ≥ 1`, the recorded objective gradient is a gradient of `f` at `x_k`. -/
-theorem WilsonHanPowellMethod.objectiveGradient_hasGradientAt {n m : ℕ}
-    (method : WilsonHanPowellMethod n m) (k : ℕ) (hk : 1 ≤ k) :
-    HasGradientAt
-      method.objectiveFunction
-      (method.objectiveGradient k)
-      (method.iterate k) :=
-  method.objectiveGradient_stage_spec k hk
-
-/-- At every stage `k ≥ 1`, each column of the recorded Jacobian is the gradient of its
-constraint component at `x_k`. -/
-theorem WilsonHanPowellMethod.constraintJacobian_hasGradientAt {n m : ℕ}
-    (method : WilsonHanPowellMethod n m)
-    (k : ℕ) (hk : 1 ≤ k) (i : Fin m) :
-    HasGradientAt
-      (fun y : EuclideanSpace ℝ (Fin n) ↦ method.constraintFunction y i)
-      (constraintGradient
-        (method.constraintJacobian k) i)
-      (method.iterate k) :=
-  method.constraintJacobian_stage_spec k hk i
-
-/-- At every stage `k ≥ 1` and multiplier `λ`, the recorded primal Lagrangian gradient is a
-gradient of `x ↦ f(x) + λᵀ c(x)` at `x_k`. -/
-theorem WilsonHanPowellMethod.lagrangianGradient_hasGradientAt {n m : ℕ}
-    (method : WilsonHanPowellMethod n m)
-    (k : ℕ) (hk : 1 ≤ k) (lam : EuclideanSpace ℝ (Fin m)) :
-    HasGradientAt
-      (fun y : EuclideanSpace ℝ (Fin n) ↦
-        lagrangian
-          method.objectiveFunction
-          method.constraintFunction
-          y
-          lam)
-      (method.lagrangianGradient k lam)
-      (method.iterate k) :=
-  method.lagrangianGradient_stage_spec k hk lam
 
 /-- The stopping test at stage `k` is `‖d_k‖ ≤ ε`. -/
 def WilsonHanPowellMethod.terminatedAt {n m : ℕ}

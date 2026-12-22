@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
@@ -27,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -437,21 +434,6 @@ private lemma LHS_eq_covDerivComponentEuclid_S_k_packed
     (extChartAt I α).left_inv hb_source
   rw [hsymm_te, hleft_inv]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eqOn_of_eqOn_openG
-    (V : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
-    (hV_open : IsOpen V)
-    (u v : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ)
-    (huv : Set.EqOn u v V)
-    (n : Fin (Module.finrank ℝ E)) :
-    Set.EqOn (euclidPartial (E := E) n u) (euclidPartial (E := E) n v) V := by
-  classical
-  intro y hy
-  have hVeq : u =ᶠ[𝓝 y] v := huv.eventuallyEq_of_mem (hV_open.mem_nhds hy)
-  have hfderiv : fderiv ℝ u y = fderiv ℝ v y :=
-    Filter.EventuallyEq.fderiv_eq hVeq
-  rw [euclidPartial_def, euclidPartial_def, hfderiv]
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
@@ -558,7 +540,7 @@ theorem secondCovDeriv_chartα_proj_eq_iteratedFDeriv_T₀_eqOn
               (tensorChartComponentRaw (I := I) (M := M) g r s S_k_packed α Idx Jdx)) y =
           euclidPartial (E := E) l
             (covDerivComponentEuclid (I := I) (M := M) g r s α T₀ k Idx Jdx) y :=
-      euclidPartial_eqOn_of_eqOn_openG (E := E) V hV_open _ _
+      Internal.euclidPartial_eqOn_of_eqOn_open (E := E) V hV_open _ _
         hChart_S_k_packed_eq l hy_V
     rw [hPartial_S_k_packed_eq]
     have hStep5 :

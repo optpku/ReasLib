@@ -34,14 +34,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
 theorem intrinsicGeodesic_neg (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (p : M) (v : TangentSpace I p) (s : ℝ) :
@@ -69,8 +61,6 @@ theorem isInnerDirection_iff {g : SmoothRiemannianMetric I M}
       ∀ᶠ s in 𝓝[>] (0 : ℝ),
         intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C := by
   simp only [IsInnerDirection, expMapIntrinsic_smul_eq_intrinsicGeodesic]
-
-
 
 theorem exists_nearest_relBoundary
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -108,8 +98,6 @@ theorem ball_inter_subset_maxSliceLocus {C : Set M} (x : M) {ρ : ℝ}
     exact hyb
   linarith
 
-
-
 omit [T2Space (TangentBundle I M)] in
 theorem eventually_mem_maxSliceLocus_of_inner_pos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -124,12 +112,12 @@ theorem eventually_mem_maxSliceLocus_of_inner_pos
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∈ maxSliceLocus I C := by
   have hmin : (riemannianEDist I p (intrinsicGeodesic (I := I) g hEnorm p u l)).toReal = l := by
-    rw [riemannian_toReal_eq_dist (I := I), hq, hpq]
+    rw [riemannianEDist_toReal_eq_dist (I := I), hq, hpq]
   have hthr : (0 : ℝ) < 2 * l * g.inner p u v := by positivity
   filter_upwards [hCmem, self_mem_nhdsWithin, Ioo_mem_nhdsGT hthr] with b hbC hb0 hbsmall
   have hb : (0 : ℝ) < b := hb0
   have hhinge := complete_hinge_sq (I := I) g hEnorm hsec p u v l b hl hb hu hv hmin
-  rw [riemannian_toReal_eq_dist (I := I), hq] at hhinge
+  rw [riemannianEDist_toReal_eq_dist (I := I), hq] at hhinge
   have hdnn : (0 : ℝ) ≤ dist q (intrinsicGeodesic (I := I) g hEnorm p v b) := dist_nonneg
   have hsq : dist q (intrinsicGeodesic (I := I) g hEnorm p v b) ^ 2 < l ^ 2 := by
     nlinarith [mul_pos hb (sub_pos.2 hbsmall.2)]
@@ -138,8 +126,6 @@ theorem eventually_mem_maxSliceLocus_of_inner_pos
   refine ball_inter_subset_maxSliceLocus q hdist ⟨?_, hbC⟩
   rw [Metric.mem_ball, dist_comm]
   exact hlt
-
-
 
 theorem eventually_not_mem_maxSliceLocus_of_back
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -194,8 +180,6 @@ theorem eventually_not_mem_maxSliceLocus_of_back
   rw [harg, hzero] at hpN
   exact hp.2 hpN
 
-
-
 theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -210,7 +194,7 @@ theorem eventually_not_mem_maxSliceLocus_of_inner_neg
     ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p v s ∉ maxSliceLocus I C := by
   have hnegv : g.inner p (-v) (-v) = 1 := by
-    rw [← neg_one_smul ℝ v, gInner_smul_self (I := I) g p (-1) v, hv]
+    rw [← neg_one_smul ℝ v, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p (-1) v, hv]
     norm_num
   have hnegu : 0 < g.inner p u (-v) := by
     have hmapneg : g.inner p u (-v) = -g.inner p u v := by

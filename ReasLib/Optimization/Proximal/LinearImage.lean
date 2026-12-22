@@ -123,7 +123,7 @@ lemma gram_shift_inverse_norm_sq_hasDerivAt
   have happly :
       HasDerivAt (fun t : ℝ => resolvent (-G) t (A x))
         (-(resolvent (-G) α ^ 2) (A x)) α := by
-    convert (hres.hasFDerivAt.clm_apply (hasDerivAt_const α (A x)).hasFDerivAt).hasDerivAt using 1 <;>
+    convert (hres.hasFDerivAt.clm_apply (hasDerivAt_const α (A x)).hasFDerivAt).hasDerivAt using 1;
       simp [ContinuousLinearMap.toSpanSingleton_apply, pow_two]
   have hsq :
       HasDerivAt (fun t : ℝ => ‖resolvent (-G) t (A x)‖ ^ 2)

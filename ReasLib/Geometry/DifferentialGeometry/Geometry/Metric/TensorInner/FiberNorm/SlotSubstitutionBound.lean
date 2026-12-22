@@ -171,7 +171,7 @@ lemma toModel_update_sum_slot (s : ℕ) (x : M) (A0 : Tensor0SSpace s I x) (k : 
     m k (a j) (e j)
 
 omit [FiniteDimensional ℝ E] in
-private lemma gFrame_gram_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
+protected lemma Internal.gFrame_gram_sum_sq (g : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (d : Fin n → ℝ)
     (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
     g.inner x (∑ j, d j • e j) (∑ l, d l • e l) = ∑ j, d j ^ 2 := by
@@ -268,7 +268,7 @@ private lemma frame_double_sum_slotSub_le
       intro m; rw [hvof_eq m ρ, hkval m ρ]
     rw [Finset.sum_congr rfl (fun m _ => hrw m)]
     refine le_trans (gFrame_adjoint_parseval_le (I := I) (M := M) g x W Kw hKw hW e hpars vρ) ?_
-    rw [gFrame_gram_sum_sq (I := I) (M := M) g x e (fun j => c (ee.symm (j, ρ))) horth]
+    rw [Internal.gFrame_gram_sum_sq (I := I) (M := M) g x e (fun j => c (ee.symm (j, ρ))) horth]
   refine le_trans (Finset.sum_le_sum (fun ρ _ => hper ρ)) ?_
   rw [← Finset.mul_sum]
   refine mul_le_mul_of_nonneg_left ?_ hKw

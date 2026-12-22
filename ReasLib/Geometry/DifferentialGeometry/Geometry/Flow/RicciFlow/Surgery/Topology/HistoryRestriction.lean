@@ -68,7 +68,6 @@ theorem activeStage_before_next (t : Icc (0 : ℝ) H.horizon)
   change (H.activeStage t).val + 1 ≤ (H.activeStage t).val at hle
   omega
 
-
 abbrev stageAt (t : Icc (0 : ℝ) H.horizon) : OrientedThreeStage.{u} :=
   H.stage (H.activeStage t)
 
@@ -97,7 +96,6 @@ def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.clo
     (fun _ ht => ⟨ht.1, ht.2.trans hbs⟩)
   smoothUpTo := G.smoothUpTo.mono (fun _ ht => ⟨ht.1, ht.2.trans_lt hbs⟩)
 
-
 def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.ClosedSlab.closedPrefix {a b : ℝ} (G : P.ClosedSlab a b)
     (c : ℝ) (hac : a < c) (hcb : c ≤ b) : P.ClosedSlab a c where
   lt := hac
@@ -113,7 +111,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 variable (H : ObservedHistory.{u})
 
-
 def stageTime (j : Fin (H.eventCount + 1)) : Icc (0 : ℝ) H.horizon :=
   ⟨H.time j, H.time_nonneg j, H.time_le_horizon_at j⟩
 
@@ -125,6 +122,25 @@ theorem activeStage_eq_of_maximal (t : Icc (0 : ℝ) H.horizon)
     (hmax : ∀ k : Fin (H.eventCount + 1), H.time k ≤ t.1 → k ≤ j) :
     H.activeStage t = j :=
   le_antisymm (hmax _ (H.activeStage_time_le t)) (H.le_activeStage t j hj)
+
+protected theorem Internal.exists_stage_time_le_and_lt_succ
+    (last : Fin (H.eventCount + 1)) {c : ℝ} (hc : 0 ≤ c) :
+    ∃ first : Fin (H.eventCount + 1), first ≤ last ∧ H.time first ≤ c ∧
+      ∀ j : Fin H.eventCount, first ≤ j.castSucc → j.succ ≤ last → c < H.time j.succ := by
+  by_cases hlast : H.time last ≤ c
+  · refine ⟨last, le_rfl, hlast, ?_⟩
+    intro j hj hl
+    exact False.elim ((not_lt_of_ge hl) (hj.trans_lt j.castSucc_lt_succ))
+  · have hclast : c < H.time last := lt_of_not_ge hlast
+    let t : Set.Icc (0 : ℝ) H.horizon :=
+      ⟨c, hc, hclast.le.trans (H.time_le_horizon_at last)⟩
+    refine ⟨H.activeStage t,
+      H.time_strictMono.le_iff_le.mp ((H.activeStage_time_le t).trans hclast.le),
+      H.activeStage_time_le t, ?_⟩
+    intro j hj _
+    by_contra h
+    have hsucc := H.le_activeStage t j.succ (le_of_not_gt h)
+    exact (not_lt_of_ge hsucc) (hj.trans_lt j.castSucc_lt_succ)
 
 def stageDomain (j : Fin (H.eventCount + 1)) : Set ℝ :=
   Fin.lastCases (Icc (H.time (Fin.last H.eventCount)) H.horizon)
@@ -196,7 +212,6 @@ private theorem closedPrefixOnStage_initial (t : Icc (0 : ℝ) H.horizon)
     change (H.event i).incoming.flow.base.metric (H.time i.castSucc) = H.initialMetric i.castSucc
     exact H.event_initial i
 
-
 def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) < t.1) :
     (H.stage (H.activeStage t)).ClosedSlab (H.time (H.activeStage t)) t.1 :=
   H.closedPrefixOnStage t (H.activeStage t) h (fun i hi => by
@@ -208,7 +223,6 @@ def closedPrefixAt (t : Icc (0 : ℝ) H.horizon) (h : H.time (H.activeStage t) <
       have hv := congrArg Fin.val hi
       exact congrArg (· + 1) hv
     simpa only [he] using hn)
-
 
 theorem closedPrefixAt_initial (t : Icc (0 : ℝ) H.horizon)
     (h : H.time (H.activeStage t) < t.1) :
@@ -292,7 +306,6 @@ theorem event_reached_iff (t : Icc (0 : ℝ) H.horizon) (i : Fin H.eventCount) :
     change i.val + 1 ≤ (H.activeStage t).val
     omega
 
-
 def eventTimes : Set ℝ := Set.range (fun i : Fin H.eventCount => H.time i.succ)
 
 theorem restrict_eventTimes (t : Icc (0 : ℝ) H.horizon) :
@@ -336,6 +349,12 @@ theorem stageMetric_eq_closedPrefixAt {H : ObservedHistory.{u}} (t : Icc (0 : �
     H.stageMetric (H.activeStage t) = (H.closedPrefixAt t h).flow.base.metric := by
   funext τ
   exact (H.closedPrefixAt_metric t h τ).symm
+
+theorem ObservedHistory.stageMetric_castSucc_apply
+    {H : ObservedHistory.{u}} (i : Fin H.eventCount) (t : ℝ) :
+    H.stageMetric i.castSucc t = (H.event i).incoming.flow.base.metric t := by
+  rw [ObservedHistory.stageMetric]
+  simp only [Fin.lastCases_castSucc]
 
 theorem stageMetric_castSucc_eq_flow {H : ObservedHistory.{u}} (i : Fin H.eventCount) :
     H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by

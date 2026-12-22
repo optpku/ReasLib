@@ -33,11 +33,6 @@ open DifferentialGeometry.PDE.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
-private lemma two_mul_sq_add_sq_le_four_sum_sq
-    (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
-  nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
-
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -47,38 +42,6 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem cometricRaiseSlot0Field_sub
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 (s + 2)) :
-    cometricRaiseSlot0Field (I := I) (M := M) g s (A - B) =
-      cometricRaiseSlot0Field (I := I) (M := M) g s A -
-        cometricRaiseSlot0Field (I := I) (M := M) g s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [show
-      (cometricRaiseSlot0Field (I := I) (M := M) g s A -
-        cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x =
-      (cometricRaiseSlot0Field (I := I) (M := M) g s A).toSection x -
-        (cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl]
-  rw [cometricRaiseSlot0Field_toSection,
-    cometricRaiseSlot0Field_toSection,
-    cometricRaiseSlot0Field_toSection]
-  rw [show
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        (A - B).toSection x) (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        A.toSection x) (unitTensor (I := I) (M := M) x) -
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        B.toSection x) (unitTensor (I := I) (M := M) x) from by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl]
-  exact ContinuousLinearMap.map_sub _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgroundDifference
@@ -117,7 +80,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgro
           (-metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g g gB -
             bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g T g gB)) := by
   simp only [deTurckLieFirstOrderBackgroundRaisedConnectionDifference]
-  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub,
+  rw [← Internal.cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub,
     deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T htie]
 
 private noncomputable def deTurckLieFirstOrderBackgroundCoefficientDifference
@@ -157,7 +120,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_differe
           (-bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g (T - U) g gB)) := by
   rw [deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie,
     deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gU gB U hUtie]
-  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub]
+  rw [← Internal.cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub]
   congr 2
   rw [bilinearConnectionDifferenceLoweredCoefficient_sub (I := I) (M := M) g T U g gB]
   module
@@ -203,16 +166,6 @@ private theorem deTurckLieFirstOrderBackgroundCoefficientDifference_difference_d
     rw [operatorFieldComposition_sub_left]
   rw [hR, hL]
   module
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem covariantJetNormSq_two_cometricRaise_domDomCongrSection
-    (g : SmoothRiemannianMetric I M)
-    (ρ : Equiv.Perm (Fin 3)) (S : SmoothCcTensor g 0 3) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (cometricRaiseSlot0Field (I := I) (M := M) g 1
-          (domDomCongrSection (I := I) g ρ S)) =
-      covariantJetNormSq (I := I) (M := M) g 2 S := by
-  rw [DifferentialGeometry.Analysis.Sobolev.covariantJetNormSq_cometricRaiseSlot0Field, covariantJetNormSq_domDomCongrSection]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem covariantJetNormSq_two_neg_lieCorrectionZeroKappa_base_eq
@@ -300,7 +253,8 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
           (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0 (F - PbT)) by
       simpa only [LT, F, PbT] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie]
-    rw [covariantJetNormSq_two_cometricRaise_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (F - PbT)]
+    rw [Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
+      (I := I) (M := M) g lieFirstOrderRhoSlot0 (F - PbT)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (F - PbT) =
           covariantJetNormSq (I := I) (M := M) g 2 (F + -PbT) := by
@@ -313,7 +267,7 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
       _ ≤ 2 * (F0 ^ 2 + D ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add le_rfl hPbT) (by norm_num)
       _ ≤ L ^ 2 := by
-        simpa only [L] using two_mul_sq_add_sq_le_four_sum_sq F0 D hF0 hD
+        simpa only [L] using Internal.twice_sq_sum_le_double_sum_sq hF0 hD
   have hPbD : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g (T - U) g gB) ≤
       (D * N) ^ 2 := by
@@ -327,7 +281,8 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
             (-bilinearConnectionDifferenceLoweredCoefficient (I := I) (M := M) g (T - U) g gB)) by
       simpa only [LT, LU] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_difference (I := I) (M := M) g gT gU gB T U hTtie hUtie]
-    rw [covariantJetNormSq_two_cometricRaise_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0,
+    rw [Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
+      (I := I) (M := M) g lieFirstOrderRhoSlot0,
       covariantJetNormSq_neg (I := I) (M := M) g 2]
     exact hPbD
   simpa only [LT, LU, N] using And.intro hLT hLD
@@ -568,7 +523,7 @@ theorem exists_deTurckLieFirstOrderBackgroundCoefficient_difference_pairing_seco
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq Z1 Z2 hZ1 hZ2
+      Internal.twice_sq_sum_le_double_sum_sq hZ1 hZ2
     _ = (B * N) ^ 2 := by
       simp only [Z1, Z2, B]
       ring
@@ -627,16 +582,6 @@ private theorem deTurckLieTraceCoeffPiece_sub
   rw [slotExtend_sub, slotExtend_sub, operatorFieldComposition_sub_right,
     reindexCoefficientInputSlots_sub (I := I) (M := M)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem deTurckLieFirstOrderBackgroundConnectionDifference_self
-    (g gm : SmoothRiemannianMetric I M) :
-    deTurckLieFirstOrderBackgroundConnectionDifference (I := I) (M := M) g gm g =
-      connectionDifferenceSection (I := I) gm g := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem deTurckLieFirstOrderCoefficient_backgroundDifference_decomposition
@@ -654,30 +599,12 @@ private theorem deTurckLieFirstOrderCoefficient_backgroundDifference_decompositi
     deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum
       (I := I) (M := M) g gm g,
     lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g gm gB,
-    deTurckLieFirstOrderBackgroundConnectionDifference_self (I := I) (M := M) g gm,
+    Integral.Connection.bgCcEqConn (I := I) (M := M) g gm,
     deTurckLieTraceCoeffPiece_add (I := I) (M := M)]
   unfold deTurckLieFirstOrderBackgroundCoefficientDifference
   rw [deTurckLieTraceCoeffPiece_sub (I := I) (M := M),
     deTurckLieTraceCoeffPiece_sub (I := I) (M := M)]
   module
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem deTurckLieTraceCoeff_eq_reindexedPureTrace
-    (g gm : SmoothRiemannianMetric I M)
-    (σ : Equiv.Perm (Fin 4)) :
-    deTurckLieTraceCoeff (I := I) (M := M) g gm σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g 4 2
-        (pureTrace g gm 2) σ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection,
-    pureTrace_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib,
-    ContinuousLinearMap.comp_apply, domDomCongrFibPerm_apply]
 
 theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJetNormSq_two_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -762,7 +689,7 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
           (deTurckLieTraceCoeff (I := I) (M := M) g gm σ) ≤
         (Bt R) ^ 2 := by
     intro σ
-    rw [deTurckLieTraceCoeff_eq_reindexedPureTrace (I := I) (M := M) g gm σ]
+    rw [Integral.Connection.dltcEqPure (I := I) (M := M) g gm σ]
     simpa only [covariantJetNormSq, reindexedPureTrace, Nat.reduceAdd] using
       htrace g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound σ R hR hP
   have hSharp : covariantJetNormSq (I := I) (M := M) g 2 Sharp ≤
@@ -791,7 +718,8 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
             (CovFix - Pb)) by
       simpa only [Left, CovFix, Pb] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
-    rw [covariantJetNormSq_two_cometricRaise_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
+    rw [Internal.covariantJetNormSq_two_cometricRaise_domDomCongrSection
+      (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (CovFix - Pb) =
           covariantJetNormSq (I := I) (M := M) g 2 (CovFix + -Pb) := by
@@ -1179,7 +1107,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
           (deTurckLieTraceCoeff (I := I) (M := M) g gU σ) ≤
         Tb ^ 2 := by
     intro σ
-    rw [deTurckLieTraceCoeff_eq_reindexedPureTrace (I := I) (M := M) g gU σ,
+    rw [Integral.Connection.dltcEqPure (I := I) (M := M) g gU σ,
       covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
@@ -1194,8 +1122,8 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2
             (pureTrace g gT 2 -
               pureTrace g gU 2) σ := by
-      rw [deTurckLieTraceCoeff_eq_reindexedPureTrace (I := I) (M := M) g gT σ,
-        deTurckLieTraceCoeff_eq_reindexedPureTrace (I := I) (M := M) g gU σ,
+      rw [Integral.Connection.dltcEqPure (I := I) (M := M) g gT σ,
+        Integral.Connection.dltcEqPure (I := I) (M := M) g gU σ,
         reindexCoefficientInputSlots_sub (I := I) (M := M)]
     rw [heq, covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     simpa only [N] using

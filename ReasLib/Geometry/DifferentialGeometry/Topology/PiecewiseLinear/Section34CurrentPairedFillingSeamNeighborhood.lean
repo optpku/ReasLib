@@ -53,8 +53,8 @@ theorem exists_section34_current_paired_filling_seam_neighborhoods
       (∀ k, IsOpen (N k) ∧ Pg e (![i, j] k) ⊆ N k ∧ N k ⊆ O) ∧
       Disjoint (N 0) (N 1) ∧ Disjoint (C 0) (C 1) ∧
       Disjoint (u '' C 0) (u '' C 1) ∧ ∀ k,
-      IsPolyhedron (C k) ∧ C k ⊆ interior P ∧ IsCylindricalDiagram (f k) spliceSquare (C k) ∧
-      (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
+      IsPolyhedron (C k) ∧ C k ⊆ interior P ∧ IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f k (x, 0) = f k (x, 1)) ∧
       u '' (f k '' section34MarkedAxis) = Pg e (![i, j] k) ∧
       u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧

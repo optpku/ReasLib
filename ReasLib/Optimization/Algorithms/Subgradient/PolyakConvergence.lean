@@ -590,19 +590,3 @@ noncomputable abbrev objective_gap {E : Type u} [NormedAddCommGroup E] [InnerPro
     (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) (k : ℕ) : ℝ :=
   ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.objective_gap
     f C XStar fOpt h_problem g t x0 k
-alias objective_gap_nonneg_at_iterate :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.objective_gap_nonneg_at_iterate
-alias objective_gap_eq_zero_of_zero_selected_subgradient :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.objective_gap_eq_zero_of_zero_selected_subgradient
-alias polyak_sqdist_drop_le_squared_gap_div_Lf_sq :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.polyak_sqdist_drop_le_squared_gap_div_Lf_sq
-alias polyak_squared_gap_prefix_sum_le_initial_sqdist :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.polyak_squared_gap_prefix_sum_le_initial_sqdist
-alias best_value_gap_sq_mul_le_squared_gap_prefix_sum :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.best_value_gap_sq_mul_le_squared_gap_prefix_sum
-alias projected_subgradient_method_sqdist_mono_of_polyak_stepsize :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.projected_subgradient_method_sqdist_mono_of_polyak_stepsize
-alias projected_subgradient_method_objective_tendsto_of_polyak_stepsize :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.projected_subgradient_method_objective_tendsto_of_polyak_stepsize
-alias projected_subgradient_method_best_value_gap_le_of_polyak_stepsize :=
-  ReasLib.Optimization.Algorithms.Subgradient.PolyakConvergence.projected_subgradient_method_best_value_gap_le_of_polyak_stepsize

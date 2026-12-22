@@ -483,7 +483,6 @@ private lemma chartGramAlongCurve_eq_inner
   have hmain := inner_eq_chartGramOnE_bilinear_on_baseSet (I := I) g p (x := γ t) (V t) (W t)
   exact hmain.symm
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 theorem radialParallelTransportSection_inner_eq
@@ -640,11 +639,7 @@ theorem radialTransportSection_injective [I.Boundaryless]
     have hpos' : 0 < g.inner p (v - w) (v - w) := g.pos p (v - w) hne
     linarith)
 
-
 section TensorTransport
-
-local instance tangentSpaceFiniteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
 
 noncomputable def radialTransportLinearMapAt (g : SmoothRiemannianMetric I M) (p y : M) :
     TangentSpace I p →ₗ[ℝ] TangentSpace I y :=
@@ -711,7 +706,6 @@ noncomputable def radialTransportSectionTensor
         ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) 4 p η₀).compContinuousLinearMap
           (fun _ : Fin 4 => radialTransportInverseAt g p y h))
     else 0
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in

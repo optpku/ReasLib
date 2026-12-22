@@ -34,12 +34,12 @@ theorem recenter_fields_of_neck_heq
     (side : Bool)
     (hfit : (c * δ)⁻¹ + 1 ≤ δ⁻¹)
     (dCap : normalizedDatum E.terminal.metric
-      (d.offsetPoint (cuttingSign_sq side)) (c * δ) j)
-    (hmap : dCap.map = d.recenteringMap (cuttingSign_sq side) hfit)
+      (d.offsetPoint (Bool.realSign_sq side)) (c * δ) j)
+    (hmap : dCap.map = d.recenteringMap (Bool.realSign_sq side) hfit)
     (hside : dCap.retainedSide = true)
     (hdelta : S.delta = c * δ) (horder : S.order = j)
     (hneck : HEq S.neck dCap.oriented.toNormalizedNeck)
-    (hratio : |metricScalarAt E.terminal.metric (d.offsetPoint (cuttingSign_sq side)) /
+    (hratio : |metricScalarAt E.terminal.metric (d.offsetPoint (Bool.realSign_sq side)) /
       metricScalarAt E.terminal.metric x - 1| ≤ c * δ) :
     S.delta = c * δ ∧ S.order = j ∧
       S.neck.sphereMark = dHigh.toNormalizedNeck.sphereMark ∧
@@ -58,15 +58,15 @@ theorem recenter_fields_of_neck_heq
   cases hN
   refine ⟨rfl, rfl, rfl, hratio, ?_, ?_⟩
   · intro q
-    have h := (recenteringCylinderMap (cuttingSign_sq side) hfit q).property
-    have hv := recenteringCylinderMap_val (cuttingSign_sq side) hfit q
+    have h := (recenteringCylinderMap (Bool.realSign_sq side) hfit q).property
+    have hv := recenteringCylinderMap_val (Bool.realSign_sq side) hfit q
     exact hv ▸ h
   · intro q hq
     change dCap.oriented.map q = dHigh.map _
     rw [normalizedDatum.oriented_map_of_retainedSide_true dCap hside, hmap, hHigh]
     apply congrArg d.map
     apply Subtype.ext
-    exact recenteringCylinderMap_val (cuttingSign_sq side) hfit q
+    exact recenteringCylinderMap_val (Bool.realSign_sq side) hfit q
 
 theorem recenter_fields_of_neck_heq_terminal
     (S : E.PresentedStaticCap fixed D m accuracy b)
@@ -78,12 +78,12 @@ theorem recenter_fields_of_neck_heq_terminal
     (side : Bool)
     (hfit : (c * δ)⁻¹ + 1 ≤ δ⁻¹)
     (dCap : normalizedDatum L.metric
-      (d.offsetPoint (cuttingSign_sq side)) (c * δ) j)
-    (hmap : dCap.map = d.recenteringMap (cuttingSign_sq side) hfit)
+      (d.offsetPoint (Bool.realSign_sq side)) (c * δ) j)
+    (hmap : dCap.map = d.recenteringMap (Bool.realSign_sq side) hfit)
     (hside : dCap.retainedSide = true)
     (hdelta : S.delta = c * δ) (horder : S.order = j)
     (hneck : HEq S.neck dCap.oriented.toNormalizedNeck)
-    (hratio : |metricScalarAt L.metric (d.offsetPoint (cuttingSign_sq side)) /
+    (hratio : |metricScalarAt L.metric (d.offsetPoint (Bool.realSign_sq side)) /
       metricScalarAt L.metric x - 1| ≤ c * δ) :
     S.delta = c * δ ∧ S.order = j ∧
       S.neck.sphereMark = dHigh.toNormalizedNeck.sphereMark ∧

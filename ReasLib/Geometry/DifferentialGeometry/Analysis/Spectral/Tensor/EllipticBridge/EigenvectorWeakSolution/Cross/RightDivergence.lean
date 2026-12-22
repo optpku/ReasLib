@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBr
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialL2Approximation
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -203,67 +200,8 @@ lemma euclidPartial_crossRightDivFactor_contDiffOn
       (euclidPartial (E := E) l
         (crossRightDivFactor (I := I) (M := M) g r s α P₀ l P Q))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  euclidPartial_contDiffOn_target (I := I) (M := M) α l
+  euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
     (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-lemma chartPushedRaw_pou_eq_zero_off_chartCutoffSupport
-    (α : M) {y : EuclN} (hy : y ∉ chartCutoffSupport (I := I) (M := M) α) :
-    chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y = 0 := by
-  classical
-  by_cases htar : y ∈ chartTargetEuclid (I := I) (M := M) α
-  · rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ htar]
-    have hb : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∉
-        tsupport
-          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) := by
-      intro hsupp
-      apply hy
-      refine ⟨(toEuclidean (E := E)).symm y, ⟨_, hsupp, ?_⟩, ?_⟩
-      · have hmem : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target :=
-          DifferentialGeometry.Analysis.Laplacian.MetricExtension.toEuclidean_symm_mem_target
-            (I := I) (M := M) htar
-        exact (extChartAt I α).right_inv hmem
-      · exact toEuclidean.apply_symm_apply y
-    have hb_support : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∉
-        Function.support
-          (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
-      fun hc => hb (subset_tsupport _ hc)
-    by_contra hc
-    exact hb_support hc
-  · rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _ htar]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma euclidPartial_chartPushedRaw_pou_eq_zero_off_chartCutoffSupport
-    (α : M) (j : Fin (Module.finrank ℝ E)) {y : EuclN}
-    (hy : y ∉ chartCutoffSupport (I := I) (M := M) α) :
-    euclidPartial (E := E) j
-        (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) y =
-      0 := by
-  classical
-  have hsupp : Function.support
-      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartCutoffSupport (I := I) (M := M) α := by
-    intro z hz
-    by_contra hzk
-    exact hz (chartPushedRaw_pou_eq_zero_off_chartCutoffSupport (I := I) (M := M) α hzk)
-  have htsupp : tsupport
-      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) ⊆
-      chartCutoffSupport (I := I) (M := M) α :=
-    closure_minimal hsupp
-      (chartCutoffSupport_isCompact (I := I) (M := M) α).isClosed
-  have hy_compl : y ∈ (tsupport
-      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
-    fun hc => hy (htsupp hc)
-  have hopen : IsOpen (tsupport
-      (chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)))ᶜ :=
-    (isClosed_tsupport _).isOpen_compl
-  have hevt :
-      chartPushedRaw I α ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)
-        =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := by
-    refine Filter.eventually_of_mem (hopen.mem_nhds hy_compl) (fun z hz => ?_)
-    exact image_eq_zero_of_notMem_tsupport hz
-  rw [euclidPartial_def, hevt.fderiv_eq]
-  simp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma crossRightTestGradCoeff_eq_zero_off_chartCutoffSupport
@@ -524,25 +462,6 @@ def cutoffPartialLpLimit
     eigenvectorCutoffChartPartialLp (I := I) (M := M)
       g r s i α P k
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma memLp_indicatorFactor_mul_cutoffLp
-    (α : M) {c : EuclN → ℝ}
-    (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α))
-    (w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    MemLp
-      (fun y => Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y *
-        (w : EuclN → ℝ) y) 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_bound_on_chartCutoffSupport (I := I) (M := M) α hc
-  have hci_bd : ∀ y : EuclN,
-      ‖Set.indicator (chartCutoffSupport (I := I) (M := M) α) c y‖ ≤ C := by
-    intro y
-    by_cases hy : y ∈ chartCutoffSupport (I := I) (M := M) α
-    · rw [Set.indicator_of_mem hy]; exact hC y hy
-    · rw [Set.indicator_of_notMem hy, norm_zero]; exact hC_nn
-  exact memLp_bdd_mul (I := I) (M := M) α hC_nn hci_bd
-    (aestronglyMeasurable_indicator_mul (I := I) (M := M) α hc) (Lp.memLp w)
-
 noncomputable def crossRightGradCoeffDivLimit
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -582,7 +501,7 @@ theorem crossRightGradCoeffDivLimit_memLp
         (Finset.univ : Finset (TensorCompIdx (E := E) r s))
         (fun P _ => memLp_finsetSum
           (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun Q _ => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+          (fun Q _ => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
             (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
               g r s α P₀ l P Q)
             (crossRightLimitComponent (I := I) (M := M)
@@ -592,7 +511,7 @@ theorem crossRightGradCoeffDivLimit_memLp
         (Finset.univ : Finset (TensorCompIdx (E := E) r s))
         (fun P _ => memLp_finsetSum
           (Finset.univ : Finset (TensorCompIdx (E := E) r s))
-          (fun Q _ => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+          (fun Q _ => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
             (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
             (cutoffPartialLpLimit (I := I) (M := M)
               g r s i α P l))))
@@ -1076,7 +995,7 @@ theorem crossRightGradCoeffDivSum_tendsto
         g r s α P₀ l P Q)
       (fun y hy => euclidPartial_crossRightDivFactor_eq_zero_off_chartCutoffSupport
         (I := I) (M := M) g r s α P₀ l P Q hy))
-    (fun l P Q => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+    (fun l P Q => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
       (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
         g r s α P₀ l P Q)
       (crossRightLimitComponent (I := I) (M := M) g r s i α P))
@@ -1092,7 +1011,7 @@ theorem crossRightGradCoeffDivSum_tendsto
           g r s α P₀ l P Q)
         (fun y hy => euclidPartial_crossRightDivFactor_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s α P₀ l P Q hy))
-      (memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+      (memLp_indicatorFactor_mul_lp (I := I) (M := M) α
         (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
           g r s α P₀ l P Q)
         (crossRightLimitComponent (I := I) (M := M) g r s i α P)))
@@ -1113,7 +1032,7 @@ theorem crossRightGradCoeffDivSum_tendsto
       (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
       (fun y hy => crossRightDivFactor_eq_zero_off_chartCutoffSupport
         (I := I) (M := M) g r s α P₀ l P Q hy))
-    (fun l P Q => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+    (fun l P Q => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
       (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
       (cutoffPartialLpLimit (I := I) (M := M) g r s i α P l))
     (fun l P Q => tendsto_cutoffPartialSummand (I := I) (M := M)
@@ -1126,7 +1045,7 @@ theorem crossRightGradCoeffDivSum_tendsto
         (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
         (fun y hy => crossRightDivFactor_eq_zero_off_chartCutoffSupport
           (I := I) (M := M) g r s α P₀ l P Q hy))
-      (memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+      (memLp_indicatorFactor_mul_lp (I := I) (M := M) α
         (crossRightDivFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q)
         (cutoffPartialLpLimit (I := I) (M := M) g r s i α P l)))
   have h_add := h_comp.add h_part
@@ -1169,7 +1088,7 @@ theorem crossRightGradCoeffDivSum_tendsto
       (memLp_finsetSum (μ := chartLebesgueMeasure (I := I) (M := M) α)
           Finset.univ (fun l _ => memLp_finsetSum Finset.univ
             (fun P _ => memLp_finsetSum Finset.univ
-              (fun Q _ => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+              (fun Q _ => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
                 (euclidPartial_crossRightDivFactor_contDiffOn (I := I) (M := M)
                   g r s α P₀ l P Q)
                 (crossRightLimitComponent (I := I) (M := M)
@@ -1177,7 +1096,7 @@ theorem crossRightGradCoeffDivSum_tendsto
         (memLp_finsetSum (μ := chartLebesgueMeasure (I := I) (M := M) α)
           Finset.univ (fun l _ => memLp_finsetSum Finset.univ
             (fun P _ => memLp_finsetSum Finset.univ
-              (fun Q _ => memLp_indicatorFactor_mul_cutoffLp (I := I) (M := M) α
+              (fun Q _ => memLp_indicatorFactor_mul_lp (I := I) (M := M) α
                 (crossRightDivFactor_contDiffOn (I := I) (M := M)
                   g r s α P₀ l P Q)
                 (cutoffPartialLpLimit (I := I) (M := M)

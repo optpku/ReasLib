@@ -18,7 +18,7 @@ open MeasureTheory Set
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
+protected theorem Internal.tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
     {τ : ℝ → ℝ} {ψ : E → ℝ} :
     tsupport (fun p : ℝ × E => τ p.1 * ψ p.2) ⊆ tsupport τ ×ˢ tsupport ψ := by
   apply closure_minimal
@@ -27,14 +27,14 @@ private theorem tsupport_tensor_mul_subset {E : Type*} [TopologicalSpace E]
     exact ⟨subset_tsupport τ hp.1, subset_tsupport ψ hp.2⟩
   · exact (isClosed_tsupport τ).prod (isClosed_tsupport ψ)
 
-private theorem hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
+protected theorem Internal.hasCompactSupport_tensor_mul {E : Type*} [TopologicalSpace E]
     {τ : ℝ → ℝ} {ψ : E → ℝ}
     (hτ : HasCompactSupport τ) (hψ : HasCompactSupport ψ) :
     HasCompactSupport (fun p : ℝ × E => τ p.1 * ψ p.2) :=
   (hτ.isCompact.prod hψ.isCompact).of_isClosed_subset (isClosed_tsupport _)
-    tsupport_tensor_mul_subset
+    Internal.tsupport_tensor_mul_subset
 
-private theorem fderiv_tensor_mul_time {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+protected theorem Internal.fderiv_tensor_mul_time {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {τ : ℝ → ℝ} {ψ : E → ℝ}
     (hτ : Differentiable ℝ τ) (hψ : Differentiable ℝ ψ) (p : ℝ × E) :
     fderiv ℝ (fun p : ℝ × E => τ p.1 * ψ p.2) p (1, 0) =
@@ -128,13 +128,13 @@ theorem integral_fixed_density_tensor_test
     (hη.contDiffOn.mul hψ).contDiff_of_tsupport_subset hΩ hηψs
   have hφ := hweak (fun p => τ p.1 * (η p.2 * ψ p.2))
     ((hτ.comp contDiff_fst).mul (hηψ.comp contDiff_snd))
-    (hasCompactSupport_tensor_mul hτc hηc.mul_right)
-    (tsupport_tensor_mul_subset.trans (Set.prod_mono hτs hηψs))
+    (Internal.hasCompactSupport_tensor_mul hτc hηc.mul_right)
+    (Internal.tsupport_tensor_mul_subset.trans (Set.prod_mono hτs hηψs))
   have hl : (∫ p, W p * fderiv ℝ (fun p => τ p.1 * (η p.2 * ψ p.2)) p (1, 0) ∂ν) =
       ∫ p, deriv τ p.1 * (η p.2 * W p) * ψ p.2 ∂ν := by
     apply integral_congr_ae
     filter_upwards with p
-    rw [fderiv_tensor_mul_time (hτ.differentiable (by simp)) (hηψ.differentiable (by simp))]
+    rw [Internal.fderiv_tensor_mul_time (hτ.differentiable (by simp)) (hηψ.differentiable (by simp))]
     ring
   have hs : (∫ p, C p * (τ p.1 * (η p.2 * ψ p.2)) ∂ν) =
       ∫ p, τ p.1 * (η p.2 * C p) * ψ p.2 ∂ν := by

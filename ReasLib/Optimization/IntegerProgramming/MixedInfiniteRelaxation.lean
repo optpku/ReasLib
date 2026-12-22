@@ -81,7 +81,7 @@ theorem singleton_pair_mem_mixed_integer_relaxation_set
   rw [mem_mixed_integer_relaxation_set_iff]
   refine ⟨z, ?_⟩
   funext i
-  simp [Pi.add_apply, Pi.sub_apply] <;> ring
+  simp [Pi.add_apply, Pi.sub_apply]
 
 /-- The one-column mixed-integer relaxation at shift `f` and direction `d` consists of a
 nonnegative integer variable `z` and a continuous assignment `y` whose extension to the
@@ -428,7 +428,7 @@ theorem toMixedIntegerRelaxation
             rw [nat_assignment_to_int_assignment_int_assignment_to_nat_assignment hx.nonneg]
   -- The mixed balance is the pure-integer balance with a zero continuous part.
   simpa [mixed_integer_relaxation_set, pure_integer_balance, hsum] using
-    hx.balance_mem_integerVectors
+    hx.lattice_mem
 
 end pure_integer_feasible_point
 
@@ -441,7 +441,7 @@ theorem toMixedIntegerRelaxation
     ((0 : (Fin q → ℝ) →₀ ℕ), y) ∈ mixed_integer_relaxation_set f := by
   -- This is exactly the continuous balance equation with zero integer part.
   simpa [mixed_integer_relaxation_set, continuous_infinite_balance] using
-    hy.balance_mem_integerVectors
+    hy.lattice_balance
 
 end IsContinuousInfiniteRelaxationFeasible
 
@@ -556,14 +556,6 @@ class IsMinimalValidGomoryJohnsonPair (f : Fin q → ℝ) (π ψ : (Fin q → �
       (hπle : ∀ r, π' r ≤ π r)
       (hψle : ∀ r, ψ' r ≤ ψ r) :
       π' = π ∧ ψ' = ψ
-
-attribute [-instance] IsMinimalValidGomoryJohnsonPair.toIsValidGomoryJohnsonPair
-
-/-- A minimal valid Gomory–Johnson pair is valid for the same shift. -/
-instance instIsValidGomoryJohnsonPair
-    {f : Fin q → ℝ} {π ψ : (Fin q → ℝ) → ℝ} [hπψ : IsMinimalValidGomoryJohnsonPair f π ψ] :
-    IsValidGomoryJohnsonPair f π ψ :=
-  hπψ.toIsValidGomoryJohnsonPair
 
 /-- For a rational shift `f` and rational direction `r`, one copy of `-f` and
 `M * rational_vector_common_denominator r` copies of `r` give a feasible mixed-integer

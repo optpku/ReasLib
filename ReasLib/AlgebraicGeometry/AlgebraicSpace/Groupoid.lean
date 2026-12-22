@@ -91,36 +91,25 @@ structure GroupoidAlgebraicSpace (B : AlgebraicSpace S) where
 
 namespace GroupoidAlgebraicSpace
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- The first identity-pullback projection has the source of the second projection. -/
 private theorem discrete_comp_source {B : AlgebraicSpace S} (U : Over B) :
     (pullback.fst (𝟙 U) (𝟙 U)) ≫ (𝟙 U) = pullback.snd (𝟙 U) (𝟙 U) ≫ (𝟙 U) := by
   exact pullback.condition
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- The first identity-pullback projection has the target of the first projection. -/
 private theorem discrete_comp_target {B : AlgebraicSpace S} (U : Over B) :
     (pullback.fst (𝟙 U) (𝟙 U)) ≫ (𝟙 U) = pullback.fst (𝟙 U) (𝟙 U) ≫ (𝟙 U) := by
   rfl
 
-/-- The identity arrow map followed by the discrete source map is the identity. -/
-private theorem discrete_identity_source {B : AlgebraicSpace S} (U : Over B) :
+omit [HasPullbacks (AlgebraicSpace S)] in
+/-- In the discrete groupoid, the source, target, identity and inverse maps are all identities. -/
+private theorem discrete_id_comp_id {B : AlgebraicSpace S} (U : Over B) :
     (𝟙 U) ≫ (𝟙 U) = 𝟙 U := by
   simp
 
-/-- The identity arrow map followed by the discrete target map is the identity. -/
-private theorem discrete_identity_target {B : AlgebraicSpace S} (U : Over B) :
-    (𝟙 U) ≫ (𝟙 U) = 𝟙 U := by
-  simp
-
-/-- The discrete inverse map followed by the source map is the target map. -/
-private theorem discrete_inverse_source {B : AlgebraicSpace S} (U : Over B) :
-    (𝟙 U) ≫ (𝟙 U) = (𝟙 U) := by
-  simp
-
-/-- The discrete inverse map followed by the target map is the source map. -/
-private theorem discrete_inverse_target {B : AlgebraicSpace S} (U : Over B) :
-    (𝟙 U) ≫ (𝟙 U) = (𝟙 U) := by
-  simp
-
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- Composition by the first projection of the identity pullback is associative. -/
 private theorem discrete_associativity {B : AlgebraicSpace S} (U : Over B) :
     ∀ {T : Over B} (a b d : T ⟶ U)
@@ -130,8 +119,9 @@ private theorem discrete_associativity {B : AlgebraicSpace S} (U : Over B) :
       pullback.lift (pullback.lift a b h_ab ≫ (pullback.fst (𝟙 U) (𝟙 U))) d h_ab_d ≫ (pullback.fst (𝟙 U) (𝟙 U)) =
         pullback.lift a (pullback.lift b d h_bd ≫ (pullback.fst (𝟙 U) (𝟙 U))) h_a_bd ≫ (pullback.fst (𝟙 U) (𝟙 U)) := by
   intro T a b d h_ab h_bd h_ab_d h_a_bd
-  simp [pullback.lift_fst]
+  simp
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- The discrete composition has a right identity. -/
 private theorem discrete_right_identity {B : AlgebraicSpace S} (U : Over B) :
     ∀ {T : Over B} (a : T ⟶ U)
@@ -140,29 +130,32 @@ private theorem discrete_right_identity {B : AlgebraicSpace S} (U : Over B) :
   intro T a h
   exact pullback.lift_fst _ _ _
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- The discrete composition has a left identity. -/
 private theorem discrete_left_identity {B : AlgebraicSpace S} (U : Over B) :
     ∀ {T : Over B} (a : T ⟶ U)
       (h : ((a ≫ (𝟙 U)) ≫ (𝟙 U)) ≫ (𝟙 U) = a ≫ (𝟙 U)),
       pullback.lift ((a ≫ (𝟙 U)) ≫ (𝟙 U)) a h ≫ (pullback.fst (𝟙 U) (𝟙 U)) = a := by
   intro T a h
-  simp [pullback.lift_fst]
+  simp
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- A discrete arrow composed after its inverse is the identity at its target. -/
 private theorem discrete_inverse_comp {B : AlgebraicSpace S} (U : Over B) :
     ∀ {T : Over B} (a : T ⟶ U)
       (h : a ≫ (𝟙 U) = (a ≫ (𝟙 U)) ≫ (𝟙 U)),
       pullback.lift a (a ≫ (𝟙 U)) h ≫ (pullback.fst (𝟙 U) (𝟙 U)) = (a ≫ (𝟙 U)) ≫ (𝟙 U) := by
   intro T a h
-  simp [pullback.lift_fst]
+  simp
 
+omit [HasPullbacks (AlgebraicSpace S)] in
 /-- The inverse of a discrete arrow composed after it is the identity at its source. -/
 private theorem discrete_comp_inverse {B : AlgebraicSpace S} (U : Over B) :
     ∀ {T : Over B} (a : T ⟶ U)
       (h : (a ≫ (𝟙 U)) ≫ (𝟙 U) = a ≫ (𝟙 U)),
       pullback.lift (a ≫ (𝟙 U)) a h ≫ (pullback.fst (𝟙 U) (𝟙 U)) = (a ≫ (𝟙 U)) ≫ (𝟙 U) := by
   intro T a h
-  simp [pullback.lift_fst]
+  simp
 
 /-- The discrete groupoid in algebraic spaces on an algebraic space `U` over `B`. -/
 def discrete {B : AlgebraicSpace S} (U : Over B) :
@@ -176,10 +169,10 @@ def discrete {B : AlgebraicSpace S} (U : Over B) :
   i := 𝟙 U
   comp_source := by exact discrete_comp_source U
   comp_target := by exact discrete_comp_target U
-  identity_source := by exact discrete_identity_source U
-  identity_target := by exact discrete_identity_target U
-  inverse_source := by exact discrete_inverse_source U
-  inverse_target := by exact discrete_inverse_target U
+  identity_source := by exact discrete_id_comp_id U
+  identity_target := by exact discrete_id_comp_id U
+  inverse_source := by exact discrete_id_comp_id U
+  inverse_target := by exact discrete_id_comp_id U
   associativity := by exact discrete_associativity U
   right_identity := by exact discrete_right_identity U
   left_identity := by exact discrete_left_identity U
@@ -231,14 +224,14 @@ theorem compose_source {B : AlgebraicSpace S}
     (G : GroupoidAlgebraicSpace B) {T : Over B} (a b : T ⟶ G.R)
     (h : a ≫ G.s = b ≫ G.t) :
     G.compose a b h ≫ G.s = b ≫ G.s := by
-  simp [compose, Category.assoc, G.comp_source, pullback.lift_snd_assoc]
+  simp [compose, Category.assoc, G.comp_source]
 
 /-- The target of a pointwise composite is the target of its later arrow. -/
 theorem compose_target {B : AlgebraicSpace S}
     (G : GroupoidAlgebraicSpace B) {T : Over B} (a b : T ⟶ G.R)
     (h : a ≫ G.s = b ≫ G.t) :
     G.compose a b h ≫ G.t = a ≫ G.t := by
-  simp [compose, Category.assoc, G.comp_target, pullback.lift_fst_assoc]
+  simp [compose, Category.assoc, G.comp_target]
 
 /-- Cancelling a later arrow in a pointwise composite, using its inverse. -/
 private theorem compose_left_cancel {B : AlgebraicSpace S}
@@ -406,10 +399,8 @@ private theorem pointGroupoid_assoc_law {B : AlgebraicSpace S}
   apply PointHom.ext
   exact (G.associativity h.arrow g.arrow f.arrow
     (h.source.trans g.target.symm) (g.source.trans f.target.symm)
-    (by simp [Category.assoc, G.comp_source, pullback.lift_snd_assoc,
-      g.source, f.target])
-    (by simp [Category.assoc, G.comp_target, pullback.lift_fst_assoc,
-      h.source, g.target])).symm
+    (by simp [Category.assoc, G.comp_source, g.source, f.target])
+    (by simp [Category.assoc, G.comp_target, h.source, g.target])).symm
 
 /-- Composing a pointwise inverse with its arrow gives the identity at the target. -/
 private theorem pointGroupoid_inv_comp_law {B : AlgebraicSpace S}
@@ -576,10 +567,8 @@ private theorem comp_map_c {B : AlgebraicSpace S} {G H K : GroupoidAlgebraicSpac
   rw [← Category.assoc, f.map_c, Category.assoc, g.map_c, ← Category.assoc]
   congr 1
   apply pullback.hom_ext
-  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap,
-      pullback.lift_fst_assoc, pullback.lift_fst]
-  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap,
-      pullback.lift_snd_assoc, pullback.lift_snd]
+  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap]
+  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap]
 
 /-- Composition of morphisms of groupoids in algebraic spaces. -/
 def comp {B : AlgebraicSpace S} {G H K : GroupoidAlgebraicSpace B}
@@ -619,10 +608,8 @@ private theorem map_compose {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace
   rw [Category.assoc, f.map_c, ← Category.assoc]
   congr 1
   apply pullback.hom_ext
-  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap,
-      pullback.lift_fst_assoc, pullback.lift_fst]
-  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap,
-      pullback.lift_snd_assoc, pullback.lift_snd]
+  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap]
+  · simp [Category.assoc, GroupoidAlgebraicSpace.composableMap]
 
 /-- A morphism of groupoids in algebraic spaces preserves identity arrows. -/
 theorem map_e {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B}
@@ -638,7 +625,7 @@ theorem map_e {B : AlgebraicSpace S} {G H : GroupoidAlgebraicSpace B}
   have hGG : G.compose G.e G.e hG = G.e := by
     simpa only [GroupoidAlgebraicSpace.compose, G.identity_source,
       Category.id_comp] using G.right_identity G.e
-        (by simp [Category.assoc, G.identity_source, G.identity_target])
+        (by simp [G.identity_source, G.identity_target])
   have hHH : H.compose (G.e ≫ f.arrow) (G.e ≫ f.arrow) (hs.trans ht.symm) =
       G.e ≫ f.arrow := by
     rw [← map_compose f G.e G.e hG (hs.trans ht.symm), hGG]

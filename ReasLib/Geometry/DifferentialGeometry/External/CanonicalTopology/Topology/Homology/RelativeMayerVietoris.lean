@@ -336,7 +336,7 @@ namespace DifferentialGeometry.Topology
 variable {X : Type u} [TopologicalSpace X]
 
 private def twoSetSubspaceCover (A B : Set X) : Bool → Set ↥(A ∪ B) :=
-  twoSetCover (subspaceIntersection A (A ∪ B)) (subspaceIntersection B (A ∪ B))
+  twoSetCover (Set.subspaceIntersection A (A ∪ B)) (Set.subspaceIntersection B (A ∪ B))
 
 private theorem integralTwoSetSmallMap_mem (n : ℕ) (A B : Set X)
     (c : integralSingularSmallChains n (twoSetSubspaceCover A B)) :
@@ -391,14 +391,14 @@ private theorem integralTwoSetSmallMap_isIso (A B : Set X) : IsIso (integralTwoS
           integralSingularSmallChains n (twoSetSubspaceCover A B) := by
         apply Submodule.mem_iSup_of_mem false
         apply integralSingularChainsIn_map n fA
-          (show MapsTo fA univ (subspaceIntersection A (A ∪ B)) from fun x _ => x.property)
+          (show MapsTo fA univ (Set.subspaceIntersection A (A ∪ B)) from fun x _ => x.property)
         rw [integralSingularChainsIn_univ]
         exact Submodule.mem_top
       have hB : (integralSingularChainMap fB).f n b ∈
           integralSingularSmallChains n (twoSetSubspaceCover A B) := by
         apply Submodule.mem_iSup_of_mem true
         apply integralSingularChainsIn_map n fB
-          (show MapsTo fB univ (subspaceIntersection B (A ∪ B)) from fun x _ => x.property)
+          (show MapsTo fB univ (Set.subspaceIntersection B (A ∪ B)) from fun x _ => x.property)
         rw [integralSingularChainsIn_univ]
         exact Submodule.mem_top
       refine ⟨⟨(integralSingularChainMap fA).f n a + (integralSingularChainMap fB).f n b,

@@ -69,7 +69,7 @@ private lemma constraintGradientMultiplierIncrement
 
 /-- The norm of a base step bounds the scaled constraint-gradient image of its corrected
 nonlinear error when the step is admissible and within the parameter radius. -/
-private lemma normScaledConstraintGradientError_le
+protected theorem Internal.normScaledConstraintGradientError_le
     (h : EqualityConstrained.Regularity f c)
     (params : Parameters h x₀ multiplier₀)
     (run : Run f c params.rho params.beta x₀ multiplier₀)
@@ -147,9 +147,9 @@ private lemma normConstraintGradientMultiplierIncrement_le
   have hstepCurrent := run.norm_baseStep_le h params h_admissible hk
   have hstepPrevious := run.norm_baseStep_le h params h_admissible hk_previous
   have hmultiplier := run.norm_multiplier_le h params h_admissible (show k ≤ N by omega)
-  have herrorCurrent := normScaledConstraintGradientError_le
+  have herrorCurrent := Internal.normScaledConstraintGradientError_le
     h params run k hadmCurrent hstepCurrent
-  have herrorPrevious := normScaledConstraintGradientError_le
+  have herrorPrevious := Internal.normScaledConstraintGradientError_le
     h params run (k - 1) hadmPrevious hstepPrevious
   -- Corrected displacement replaces the exact uncorrected point-step equality.
   have hpointDisplacement :

@@ -30,7 +30,7 @@ variable {X : Type u} [TopologicalSpace X]
 @[stacks 0056 "nonempty Hausdorff spaces have topological Krull dimension zero"]
 theorem topologicalKrullDim_eq_zero_of_nonempty_t2 [T2Space X] [Nonempty X] :
     topologicalKrullDim X = 0 := by
-  letI : Nonempty (IrreducibleCloseds X) := ‹Nonempty X›.map fun x ↦
+  let : Nonempty (IrreducibleCloseds X) := ‹Nonempty X›.map fun x ↦
     ⟨closure ({x} : Set X), isIrreducible_singleton.closure, isClosed_closure⟩
   unfold topologicalKrullDim
   apply le_antisymm

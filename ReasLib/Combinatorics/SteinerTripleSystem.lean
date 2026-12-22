@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Ziyu Wang, Zaiwen Wen
+Authors: Ziyu Wang, Zaiwen Wen, ReasBook Team
+Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -116,5 +117,14 @@ theorem isOfOrder_univ_iff_isOn {n : ℕ} {S : Set (Finset (Fin n))} :
     exact h.isOn
   · intro h
     exact IsOfOrder.ofCardEqAndIsOn (by simp) h
+
+/-- A cyclic step changes the color in the Bose and Skolem constructions. -/
+theorem fin3_ne_add_one (i : Fin 3) : i ≠ i + 1 := by
+  decide +revert
+
+/-- Two distinct colors in `Fin 3` differ by one cyclic step in one of the two orientations. -/
+theorem fin3_eq_add_one_or_eq_add_one (i j : Fin 3) (hij : i ≠ j) :
+    j = i + 1 ∨ i = j + 1 := by
+  decide +revert
 
 end SteinerTripleSystem

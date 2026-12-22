@@ -237,8 +237,8 @@ theorem image_recessionWeightedSum {ι E F : Type*} [Fintype ι]
   apply Finset.sum_congr rfl
   intro i _
   by_cases hi : lam i = 0
-  · simpa only [if_pos hi] using (rayRecessionCone_image_linearEquiv e (C i)).symm
-  · simp only [if_neg hi]
+  · simpa only [ite_eq_left hi] using (rayRecessionCone_image_linearEquiv e (C i)).symm
+  · simp only [ite_eq_right hi]
     exact image_smul_comm e (lam i) (C i) (e.map_smul (lam i))
 
 /-- Pulling back a recession-weighted sum of image sets under the same real

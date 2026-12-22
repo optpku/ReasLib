@@ -11,7 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Naturality.Pullb
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -131,7 +131,7 @@ theorem metricCovDeriv_one_pullback
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in
-private theorem metricCovDeriv_succ_eval_smooth_slots'
+protected theorem Internal.metricCovDeriv_succ_eval_smooth_slots'
     [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     (h gRef : SmoothRiemannianMetric I M) (a : Nat)
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
@@ -155,36 +155,6 @@ private theorem metricCovDeriv_succ_eval_smooth_slots'
     (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     (leviCivitaConnectionOfMetric (I := I) gRef) X V
     (metricCovDeriv (I := I) h gRef a) x
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [BoundarylessManifold I N] in
-private theorem covDerivOfField_succ_eval_smooth_slots
-    [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
-    (gRef : SmoothRiemannianMetric I M)
-    (A0 : Tensor0SBundle.Tensor0SField (𝕜 := Real) (E := E) (H := H)
-      (I := I) (M := M) (n := (∞ : WithTop ℕ∞)) 2)
-    (a : Nat)
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    (V : Fin (a + 2) -> ContMDiffSection I E (∞ : WithTop ℕ∞)
-      (TangentSpace I : M -> Type _))
-    (x : M) :
-    covDerivOfField (I := I) gRef A0 (a + 1) x
-        (Fin.cons (X x) (fun q : Fin (a + 2) => V q x)) =
-      mvfderiv (I := I)
-          (fun y : M => covDerivOfField (I := I) gRef A0 a y
-            (fun q : Fin (a + 2) => V q y)) x (X x) -
-        ∑ p : Fin (a + 2),
-          covDerivOfField (I := I) gRef A0 a x
-            (Function.update (fun q : Fin (a + 2) => V q x) p
-              (((leviCivitaConnectionOfMetric (I := I) gRef)
-                  (fun y : M => V p y) x) (X x))) := by
-  rw [covDerivOfField_succ, metricCovDerivStep_apply,
-    Tensor0SBundle.totalNabla0SFun_apply_section]
-  exact Tensor0SBundle.nabla0SFun_eval_smooth_slots
-    (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-    (leviCivitaConnectionOfMetric (I := I) gRef) X V
-    (covDerivOfField (I := I) gRef A0 a) x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in
@@ -240,9 +210,9 @@ theorem metricCovDeriv_pullback
         let refPb : SmoothRiemannianMetric I M :=
           Diffeomorph.pullbackMetric (I := I) gRef Phi
         have hleft :=
-          metricCovDeriv_succ_eval_smooth_slots' (I := I) hPb refPb a X V x
+          Internal.metricCovDeriv_succ_eval_smooth_slots' (I := I) hPb refPb a X V x
         have hright :=
-          metricCovDeriv_succ_eval_smooth_slots' (I := I) h gRef a
+          Internal.metricCovDeriv_succ_eval_smooth_slots' (I := I) h gRef a
             (pushFwdSection (I := I) Phi X)
             (fun q : Fin (a + 2) => pushFwdSection (I := I) Phi (V q)) (Phi x)
         rw [hleft, hright]
@@ -403,9 +373,9 @@ theorem covDerivOfField_pullback
         let refPb : SmoothRiemannianMetric I M :=
           Diffeomorph.pullbackMetric (I := I) gRef Phi
         have hleft :=
-          covDerivOfField_succ_eval_smooth_slots (I := I) refPb A0M a X V x
+          Internal.covDerivOfField_succ_eval (I := I) refPb A0M a X V x
         have hright :=
-          covDerivOfField_succ_eval_smooth_slots (I := I) gRef A0N a
+          Internal.covDerivOfField_succ_eval (I := I) gRef A0N a
             (pushFwdSection (I := I) Phi X)
             (fun q : Fin (a + 2) => pushFwdSection (I := I) Phi (V q)) (Phi x)
         rw [hleft, hright]
@@ -532,24 +502,6 @@ theorem ricciSection_eq_ricciTensor
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in
-theorem metricRm04StandardAt_eq_inner_riemannOp
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) (x : M) (X Y Z W : TangentSpace I x) :
-    metricRm04StandardAt (I := I) g x X Y Z W
-      = g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
-  rw [metricRm04StandardAt_apply,
-    show metricRm04At (I := I) g x
-        = riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x from rfl,
-    riemannCurvature04At_apply_const]
-  have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
-  rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
-      (metricCov_smooth (I := I) g) x X Y Z,
-    show riemannOp (cov := metricCov (I := I) g) x X Y Z
-        = riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-    [BoundarylessManifold I N] in
 theorem ricciTensor_pullback
     [T2Space M] [BoundarylessManifold I M]
     [T2Space N] [BoundarylessManifold I N]
@@ -650,8 +602,6 @@ theorem metricDiffCovDerivAt_pullback
           metricCovDeriv (I := I) gInf gRef a (Phi x))
         (fun q : Fin (a + 2) => mfderiv I I (Phi : M -> N) x (slots q)) :=
       (Tensor0SBundle.Tensor0SSpace.sub_apply (a + 2) (Phi x) _ _ _).symm
-
-private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [BoundarylessManifold I N] in

@@ -78,14 +78,14 @@ theorem exists_windowedModelWitness_canonicalWitness_of_model_neck_of_radial_res
   have hdE : delta ≤ E⁻¹ := hdrest''.trans (min_le_left _ _)
   have hdB : delta ≤ B⁻¹ ^ 2 := hdrest''.trans (min_le_right _ _)
   have hd4 : delta ≤ 1 / 4 := by linarith
-  have hrad : B ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdB
-    rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv] at hh
-  have hbuffer : 2 * C1 ≤ modelRadius delta := by
+  have hrad : B ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdB
+    rwa [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hB.le), inv_inv] at hh
+  have hbuffer : 2 * C1 ≤ Real.invSqrt delta := by
     have hmax := le_max_left (2 * C1) b
     dsimp only [B] at hrad
     linarith
-  have hb : b ≤ modelRadius delta := by
+  have hb : b ≤ Real.invSqrt delta := by
     have hmax := le_max_right (2 * C1) b
     dsimp only [B] at hrad
     linarith

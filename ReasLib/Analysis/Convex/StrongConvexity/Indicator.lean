@@ -45,7 +45,6 @@ theorem half_squared_norm_add_indicator_is_one_strongly_convex_function
       (by norm_num)
       ?_).2 ?_
   · intro x
-    change (((‖x‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + (δ_ C) x) ≠ ⊥
     by_cases hx : x ∈ C
     · rw [extendedIndicator_of_mem hx]
       simp
@@ -57,10 +56,6 @@ theorem half_squared_norm_add_indicator_is_one_strongly_convex_function
           (((‖x‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + (δ_ C) x) -
             ((((1 : ℝ) / 2) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal)) = δ_ C := by
       funext x
-      change
-        (((‖x‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + (δ_ C) x) -
-            ((((1 : ℝ) / 2) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal) =
-          (δ_ C) x
       by_cases hx : x ∈ C
       · rw [extendedIndicator_of_mem hx]
         rw [add_zero]

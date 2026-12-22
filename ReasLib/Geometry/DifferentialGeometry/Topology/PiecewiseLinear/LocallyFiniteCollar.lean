@@ -137,7 +137,8 @@ theorem inter_frontier_eq_sdiff_interior {Y : Type*} [TopologicalSpace Y] (K : S
   · rintro ⟨hy, hyi⟩
     exact ⟨hy, subset_closure hy, hyi⟩
 
-private theorem inter_interior_eq_of_inter_eq {Y : Type*} [TopologicalSpace Y] {O A B : Set Y}
+theorem inter_interior_eq_inter_interior_of_inter_eq {Y : Type*} [TopologicalSpace Y]
+    {O A B : Set Y}
     (hO : IsOpen O) (h : O ∩ A = O ∩ B) : O ∩ interior A = O ∩ interior B := by
   have key : ∀ C D : Set Y, O ∩ C = O ∩ D → O ∩ interior C ⊆ O ∩ interior D := by
     intro C D hCD
@@ -192,7 +193,7 @@ theorem IsLocallyFinitePolyhedralManifoldWithBoundary.exists_isOpen_inter_sdiff_
       O ∩ (K \ interior K) = O ∩ S := by
   obtain ⟨O, hO, hxO, P, hP, -, hOP⟩ := hK.exists_isOpen_inter_eq hx
   refine ⟨O, hO, hxO, frontier P, hP.isPolyhedralManifold_frontier, ?_⟩
-  have hint := inter_interior_eq_of_inter_eq hO hOP
+  have hint := inter_interior_eq_inter_interior_of_inter_eq hO hOP
   have hKP : ∀ y ∈ O, (y ∈ K ↔ y ∈ P) := fun y hy =>
     ⟨fun hyK => (hOP.subset ⟨hy, hyK⟩).2, fun hyP => (hOP.symm.subset ⟨hy, hyP⟩).2⟩
   have hIP : ∀ y ∈ O, (y ∈ interior K ↔ y ∈ interior P) := fun y hy =>

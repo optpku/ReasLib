@@ -14,6 +14,7 @@ module
 public import ReasLib.Optimization.DFP.WolfeCounterexample.Transport
 public import ReasLib.Optimization.DFP.AbstractSecantStep.Wolfe.DiscreteRatio
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.Wolfe
+public import ReasLib.Optimization.DFP.TwoPhaseOrbit.ParameterizedWolfe
 public import ReasLib.Optimization.DFP.TwoPhaseOrbit.RealizedObjective.Interpolation
 public import ReasLib.Optimization.DFP.OrthogonalSum
 import ReasLib.LinearAlgebra.Matrix.OrthogonalTransport
@@ -155,70 +156,6 @@ end DFP
 
 namespace DFP.TwoPhaseOrbit
 
-/-- A special-orthogonal phase frame preserves the Euclidean inner product
-of transported abstract vectors. -/
-private theorem inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
-    (R : Matrix (Fin 2) (Fin 2) ℝ)
-    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ)
-    (u v : Fin 2 → ℝ) :
-    inner ℝ (WithLp.toLp 2 (R *ᵥ u)) (WithLp.toLp 2 (R *ᵥ v)) = u ⬝ᵥ v := by
-  rw [EuclideanSpace.inner_eq_star_dotProduct]
-  simpa [dotProduct_comm] using
-    Matrix.dotProduct_mulVec_eq_of_mem_specialOrthogonalGroup R hR v u
-
-/-- The strong scalar-curvature certificate of an exact phase transports
-to its flattened physical endpoint step. -/
-private theorem endpointPhaseStrongCurvature
-    (orbit : DFP.TwoPhaseOrbit) (j : ℕ) (i : Fin 2)
-    (h : State.ExactCycle (orbit.state j)) {c₂ : ℝ}
-    (hc₂ : (2 / 3 : ℝ) ≤ c₂) :
-    let k := 2 * j + i.val
-    let d := orbit.endpoint (k + 1) - orbit.endpoint k
-    LineSearch.Wolfe.IsStrongCurvature c₂
-      (inner ℝ (orbit.endpointGradient k) d)
-      (inner ℝ (orbit.endpointGradient (k + 1)) d) := by
-  dsimp only
-  have hstart :
-      inner ℝ (orbit.endpointGradient (2 * j + i.val))
-          (orbit.endpoint (2 * j + i.val + 1) -
-            orbit.endpoint (2 * j + i.val)) =
-        (h.step i).slope := by
-    rw [endpointGradient_eq_exactStepTransport orbit j i h,
-      endpointStep_eq_exactStepTransport orbit j i h]
-    rw [DFP.AbstractSecantStep.slope_def]
-    exact inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
-      ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
-      (h.step i).gradient (h.step i).displacement
-  have hnext :
-      inner ℝ (orbit.endpointGradient (2 * j + i.val + 1))
-          (orbit.endpoint (2 * j + i.val + 1) -
-            orbit.endpoint (2 * j + i.val)) =
-        (h.step i).nextSlope := by
-    rw [endpointGradient_succ_eq_exactStepTransport orbit j i h,
-      endpointStep_eq_exactStepTransport orbit j i h]
-    rw [DFP.AbstractSecantStep.nextSlope_def]
-    exact inner_toLp_mulVec_eq_of_mem_specialOrthogonalGroup
-      ((orbit.state j).phaseFrame i) (h.valid.phaseFrame_mem_specialOrthogonal i)
-      (h.step i).nextGradient (h.step i).displacement
-  rw [hstart, hnext]
-  exact DFP.AbstractSecantStep.strongCurvature_of_tau_values
-    (h.step i) (h.step_tau_mem i) hc₂
-
-/-- Every flattened endpoint step of an exact two-phase orbit has
-strong curvature for any `c₂ ≥ 2 / 3`. -/
-theorem endpointStrongCurvature (orbit : DFP.TwoPhaseOrbit)
-    (h_exact : ∀ j, State.ExactCycle (orbit.state j)) {c₂ : ℝ}
-    (hc₂ : (2 / 3 : ℝ) ≤ c₂) (k : ℕ) :
-    let d := orbit.endpoint (k + 1) - orbit.endpoint k
-    LineSearch.Wolfe.IsStrongCurvature c₂
-      (inner ℝ (orbit.endpointGradient k) d)
-      (inner ℝ (orbit.endpointGradient (k + 1)) d) := by
-  rcases Nat.even_or_odd' k with ⟨j, rfl | rfl⟩
-  · simpa only [Fin.val_zero, add_zero] using
-      endpointPhaseStrongCurvature orbit j (0 : Fin 2) (h_exact j) hc₂
-  · simpa only [Fin.val_one] using
-      endpointPhaseStrongCurvature orbit j (1 : Fin 2) (h_exact j) hc₂
-
 /-- Endpoint gradient data and the exact two-phase ratio certificate
 construct the strong-Wolfe predicate for every flattened endpoint step. -/
 theorem endpointStrongWolfe_of_endpointData
@@ -245,7 +182,7 @@ theorem endpointStrongWolfe_of_endpointData
     (hgradient k) hgradientNext
   · simpa only [hsum] using hArmijo k
   · exact LineSearch.Wolfe.isStrongCurvature_iff.mp
-      (endpointStrongCurvature orbit h_exact hc₂ k)
+      (endpointStrongCurvature_of_ge_two_thirds orbit h_exact hc₂ k)
 
 end DFP.TwoPhaseOrbit
 

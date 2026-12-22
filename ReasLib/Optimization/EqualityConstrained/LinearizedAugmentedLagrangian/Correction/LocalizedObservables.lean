@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Correction.LocalizedState
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.CorrectionStoppedEnergy
+import all ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.MeasureTheory.MeasurableSpace.Embedding
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Module
@@ -215,17 +216,6 @@ theorem localizedRawGradientErrorObservable_apply
       simp only [Function.comp_apply, MeasurableEquiv.sumProdDistrib,
         MeasurableEquiv.coe_mk, Equiv.sumProdDistrib_apply_right, Sum.elim_inr]
 
-/-- Subtracting a constant inside a positive-size batch
-average is the same as subtracting it from the average. -/
-private lemma batchAverage_sub
-    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
-    (a : EuclideanSpace ℝ (Fin n)) :
-    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
-      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
-  have hbatch : (batch : ℝ) ≠ 0 := by positivity
-  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
-
 /-- At a refresh index, the active canonical
 observable is the squared centered large-batch average. -/
 theorem localizedRawGradientErrorObservable_of_refresh
@@ -239,7 +229,7 @@ theorem localizedRawGradientErrorObservable_of_refresh
   -- Select the active sum branch and center the refresh average once.
   simp only [localizedRawGradientErrorObservable_apply]
   rw [canonicalRawEstimateAt_of_refresh oracle Q B b k s.1 batch hrefresh,
-    ← batchAverage_sub]
+    ← SPIDER.batchAverage_sub]
 
 /-- At an update index, the active canonical
 observable is the preceding error plus one centered difference-batch innovation. -/
@@ -256,7 +246,7 @@ theorem localizedRawGradientErrorObservable_of_update
   -- Normalize the update average and rearrange its deterministic centering term.
   simp only [localizedRawGradientErrorObservable_apply]
   rw [canonicalRawEstimateAt_of_update oracle Q B b k s.1 batch hupdate,
-    batchAverage_sub]
+    SPIDER.batchAverage_sub]
   apply congrArg (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ 2)
   module
 

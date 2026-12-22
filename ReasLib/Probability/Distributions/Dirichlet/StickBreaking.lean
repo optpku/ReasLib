@@ -122,7 +122,7 @@ private theorem map_piBeta_split_head_eq_prod {m : ℕ} {η : Fin (m + 2) → �
     fun x ↦ (Fin.tail x, x 0)
   let factors (i : Fin (m + 1)) : ProbabilityMeasure ℝ :=
     ⟨μ i, isProbabilityMeasureBeta (hη i.castSucc) (dirichletStickBreakingTailSum_pos hη i)⟩
-  letI : ∀ i, IsProbabilityMeasure (μ i) := fun i ↦
+  let : ∀ i, IsProbabilityMeasure (μ i) := fun i ↦
     isProbabilityMeasureBeta (hη i.castSucc) (dirichletStickBreakingTailSum_pos hη i)
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (m + 1) ↦ ℝ) 0
   have hMapEq :
@@ -214,12 +214,12 @@ theorem map_finiteStickBreaking_piBeta_eq_dirichletVectorMeasure
       have hsourceHead_pos : 0 < ∑ i : Fin (m + 1), θ i.succ := by
         rw [← dirichletStickBreakingTailSum_zero θ]
         exact dirichletStickBreakingTailSum_pos hθ 0
-      letI : ∀ i : Fin m, IsProbabilityMeasure
+      let : ∀ i : Fin m, IsProbabilityMeasure
           (betaMeasure (θ i.castSucc.succ)
             (dirichletStickBreakingTailSum (fun j : Fin (m + 1) ↦ θ j.succ) i)) := fun i ↦
         isProbabilityMeasureBeta (hθ i.castSucc.succ)
           (dirichletStickBreakingTailSum_pos (fun j ↦ hθ j.succ) i)
-      letI : IsProbabilityMeasure sourceHead := isProbabilityMeasureBeta (hθ 0) hsourceHead_pos
+      let : IsProbabilityMeasure sourceHead := isProbabilityMeasureBeta (hθ 0) hsourceHead_pos
       have hsplit_meas : Measurable splitHead := by
         fun_prop
       have htailMap_meas : Measurable tailMap := measurable_finiteStickBreaking_appendTerminalOne

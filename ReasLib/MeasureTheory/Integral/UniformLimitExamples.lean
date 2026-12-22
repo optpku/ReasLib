@@ -117,7 +117,8 @@ lemma Real.riemannIntegral_shrinkingMassSeq (n : ℕ) :
   have hd1 : d ≤ 1 := (div_le_one hk).2 hk1
   have hgd : g d = 0 := by
     dsimp [g, d]
-    field_simp [hk.ne'] <;> ring
+    field_simp [hk.ne']
+    ring
   have hg : Continuous g := by dsimp [g]; fun_prop
   have hcont : Continuous f := by
     apply Continuous.if (p := fun x => x < d) _ hg continuous_const
@@ -137,7 +138,7 @@ lemma Real.riemannIntegral_shrinkingMassSeq (n : ℕ) :
     rw [affine_riemannIntegral hd.le h]
     dsimp [d]
     field_simp
-    <;> ring
+   ; ring
   have hf := hcont.continuousOn.riemannIntegrableOn (a := (0 : ℝ)) (b := 1)
   have hval : riemannIntegral f 0 1 hf = 1 / 2 := by
     rcases hd1.lt_or_eq with hdlt | heq

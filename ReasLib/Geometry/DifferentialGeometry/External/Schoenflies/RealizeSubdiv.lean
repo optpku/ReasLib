@@ -162,19 +162,6 @@ theorem subarc_image_inter (hi : InjOn f (uIcc a b)) (h : t ∈ uIcc a b) :
   rw [subarc_image, subarc_image, ← hi.image_inter (uIcc_left_subset h) (uIcc_right_subset h),
     uIcc_inter_uIcc h, image_singleton]
 
-/-- **The closure of an open arc is the closed arc.** General; `Schoenflies/Subarc.lean` has the
-two endpoint halves (`IsArcBetween.left_mem_closure_diff` and `…right_mem_closure_diff`) but not
-this consequence, and every "closure of a new open edge" computation is this lemma. It belongs
-next to those two if a second consumer appears. -/
-theorem IsArcBetween.closure_diff_eq {A : Set Plane} {p q : Plane} (h : IsArcBetween A p q) :
-    closure (A \ {p, q}) = A := by
-  refine subset_antisymm (h.isArc.isClosed.closure_subset_iff.2 sdiff_subset) fun z hz => ?_
-  by_cases hzp : z = p
-  · exact hzp ▸ h.left_mem_closure_diff
-  · by_cases hzq : z = q
-    · exact hzq ▸ h.right_mem_closure_diff
-    · exact subset_closure ⟨hz, by simp [hzp, hzq]⟩
-
 /-- The three pieces an open arc is cut into put the arc back together. -/
 theorem diff_pair_union_union {A : Set Plane} {p q : Plane} (hp : p ∈ A) (hq : q ∈ A) :
     A \ {p, q} ∪ {q} ∪ {p} = A := by
@@ -224,18 +211,18 @@ theorem secondHalf_apply (s : ℝ) : secondHalf drawing e t s = drawing e (t + (
 @[simp] theorem secondHalf_one : secondHalf drawing e t 1 = drawing e 1 := subarc_one
 
 theorem continuousOn_firstHalf (hc : ContinuousOn (drawing e) I) (ht : t ∈ I) :
-    ContinuousOn (firstHalf drawing e t) I := continuousOn_subarc hc zero_mem_I ht
+    ContinuousOn (firstHalf drawing e t) I := continuousOn_subarc hc unitInterval.zero_mem ht
 
 theorem continuousOn_secondHalf (hc : ContinuousOn (drawing e) I) (ht : t ∈ I) :
-    ContinuousOn (secondHalf drawing e t) I := continuousOn_subarc hc ht one_mem_I
+    ContinuousOn (secondHalf drawing e t) I := continuousOn_subarc hc ht unitInterval.one_mem
 
 theorem injOn_firstHalf (hi : InjOn (drawing e) I) (ht : t ∈ I) (h0 : t ≠ 0) :
     InjOn (firstHalf drawing e t) I :=
-  injOn_subarc (hi.mono (uIcc_subset_I zero_mem_I ht)) (Ne.symm h0)
+  injOn_subarc (hi.mono (uIcc_subset_I unitInterval.zero_mem ht)) (Ne.symm h0)
 
 theorem injOn_secondHalf (hi : InjOn (drawing e) I) (ht : t ∈ I) (h1 : t ≠ 1) :
     InjOn (secondHalf drawing e t) I :=
-  injOn_subarc (hi.mono (uIcc_subset_I ht one_mem_I)) h1
+  injOn_subarc (hi.mono (uIcc_subset_I ht unitInterval.one_mem)) h1
 
 theorem image_firstHalf (ht : t ∈ I) :
     firstHalf drawing e t '' I = drawing e '' Icc 0 t := by
@@ -321,7 +308,7 @@ theorem drawing_params :
   · -- Here `R.pos d.left = R.drawing d.edge 1`; the other reading would collapse the two
     -- endpoint values, which injectivity forbids.
     have hne : ¬ (R.drawing d.edge 0 = R.pos d.left) := fun hcon =>
-      zero_ne_one (hd.2.1 zero_mem_I one_mem_I (by rw [hcon, h0]))
+      zero_ne_one (hd.2.1 unitInterval.zero_mem unitInterval.one_mem (by rw [hcon, h0]))
     have hL : d.leftParam R = 1 := ite_eq_right hne
     refine ⟨by rw [hL]; exact h0.symm, ?_⟩
     have hR : d.rightParam R = 0 := by rw [rightParam, hL]; ring
@@ -335,12 +322,12 @@ theorem drawing_rightParam : R.drawing d.edge (d.rightParam R) = R.pos d.right :
 
 theorem leftParam_mem_I : d.leftParam R ∈ I := by
   rcases d.leftParam_eq_zero_or_one R with h | h <;> rw [h]
-  exacts [zero_mem_I, one_mem_I]
+  exacts [unitInterval.zero_mem, unitInterval.one_mem]
 
 theorem rightParam_mem_I : d.rightParam R ∈ I := by
   rcases d.leftParam_eq_zero_or_one R with h | h
-  · rw [rightParam, h, sub_zero]; exact one_mem_I
-  · rw [rightParam, h, sub_self]; exact zero_mem_I
+  · rw [rightParam, h, sub_zero]; exact unitInterval.one_mem
+  · rw [rightParam, h, sub_self]; exact unitInterval.zero_mem
 
 /-- The two endpoint parameters span the whole parameter interval, in whichever order. -/
 theorem uIcc_params : uIcc (d.leftParam R) (d.rightParam R) = I := by

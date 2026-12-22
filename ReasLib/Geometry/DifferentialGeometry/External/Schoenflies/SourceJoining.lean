@@ -397,14 +397,14 @@ theorem graph_finite : u.graph.Finite where
       _root_.Graph.vertexSet_relabelEdges]
     exact ((P.str.finite_vertexSet.subset P.str.outerGraph_le.vertexSet_mono).image
       P.src.pos).union
-      (_root_.Graph.finite_vertexSet
-        (Q.joinedCrosscutOverlay J p s epsilon extra joins))
+      (_root_.Graph.Finite.finite_vertexSet
+        (G := Q.joinedCrosscutOverlay J p s epsilon extra joins))
   finite_edgeSet := by
     rw [graph, _root_.Graph.edgeSet_union, outerGraph, _root_.Graph.edgeSet_map,
       _root_.Graph.edgeSet_relabelEdges]
     exact (P.str.finite_edgeSet.subset P.str.outerGraph_le.edgeSet_mono).union
-      ((_root_.Graph.finite_edgeSet
-        (Q.joinedCrosscutOverlay J p s epsilon extra joins)).image u.name)
+      ((_root_.Graph.Finite.finite_edgeSet
+        (G := Q.joinedCrosscutOverlay J p s epsilon extra joins)).image u.name)
 
 /-- Exact carrier of the joined mixed graph. -/
 theorem graph_pointSet :

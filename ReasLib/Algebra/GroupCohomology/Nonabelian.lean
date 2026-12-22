@@ -54,13 +54,13 @@ theorem nonabelianCohomologous_equivalence :
     refine ⟨a⁻¹, ?_⟩
     intro σ
     rw [h σ]
-    simpa [mul_assoc, ← smul_mul']
+    simp [mul_assoc]
   trans := by
     rintro c₁ c₂ c₃ ⟨a, h₁⟩ ⟨b, h₂⟩
     refine ⟨a * b, ?_⟩
     intro σ
     rw [h₂ σ, h₁ σ]
-    simpa [mul_assoc, ← smul_mul']
+    simp [mul_assoc, ← smul_mul']
 
 /-- The quotient of multiplicative 1-cocycles by cohomology. -/
 def nonabelianH1 : Type (max u v) :=

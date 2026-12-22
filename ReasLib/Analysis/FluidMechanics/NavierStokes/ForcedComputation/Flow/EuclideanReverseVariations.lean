@@ -74,9 +74,9 @@ theorem euclidean_inverse_estimates {H : FieldExpr} (hH : H.Valid)
       ‖fderiv ℝ (fderiv ℝ (Ψ (a + t) (-t))) x‖ ≤
         Real.exp (2 * (euclideanFlowBound H : ℝ) * t) -
           Real.exp ((euclideanFlowBound H : ℝ) * t) := by
-  have hK : (0 : ℝ) < euclideanVariationCoefficient H := by
+  have hK : (0 : ℝ) < doubledPlanarVariationCoefficient H := by
     have hp := planarVariationCoefficient_pos H
-    unfold euclideanVariationCoefficient
+    unfold doubledPlanarVariationCoefficient
     exact_mod_cast Nat.mul_pos (by decide : 0 < 2) hp
   have hb₁ := fun s y => (planar_euclidean_derivative_bounds hH hT s y).1
   have hb₂ := fun s y => (planar_euclidean_derivative_bounds hH hT s y).2
@@ -87,8 +87,8 @@ theorem euclidean_inverse_estimates {H : FieldExpr} (hH : H.Valid)
     nlinarith
   · have h := euclidean_second_variation_reverse hv hK hb₁ hb₂ (a + t) x ht
     simp only [euclideanFlowBound, Nat.cast_mul, Nat.cast_ofNat]
-    rw [show 2 * (2 * (euclideanVariationCoefficient H : ℝ)) * t =
-      4 * (euclideanVariationCoefficient H : ℝ) * t by ring]
+    rw [show 2 * (2 * (doubledPlanarVariationCoefficient H : ℝ)) * t =
+      4 * (doubledPlanarVariationCoefficient H : ℝ) * t by ring]
     exact h
 
 end ForcedComputation

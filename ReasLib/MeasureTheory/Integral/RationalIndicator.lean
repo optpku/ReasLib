@@ -53,7 +53,7 @@ theorem integrableOn_realRationals_indicator (s : Set ℝ) :
     IntegrableOn (realRationals.indicator (fun _ : ℝ => (1 : ℝ))) s volume := by
   have hae := realRationals_indicator_ae_eq_zero s
   have hzero : IntegrableOn (fun _ : ℝ => (0 : ℝ)) s volume := by
-    simpa using integrableOn_zero
+    simp
   exact (integrableOn_congr_fun_ae (s := s) (μ := volume)
     (f := realRationals.indicator (fun _ : ℝ => (1 : ℝ)))
     (g := fun _ : ℝ => (0 : ℝ)) hae).2 hzero

@@ -34,7 +34,7 @@ private local instance {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingS
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 theorem exists_selected_neck_traces_at_arbitrary_depth
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)

@@ -130,7 +130,7 @@ private theorem support_bounds_of_metric_first_order
       (CovariantDerivative.difference
         (LeviCivita (I := I) gt) (LeviCivita (I := I) g0) x e) e
     have he0 : 0 ≤ g0.inner x e e :=
-      Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g0 x e
+      metric_inner_self_nonneg (I := I) g0 x e
     have he_le : g0.inner x e e ≤ Lambda := by
       have h := (hsymm.2 x (Set.mem_univ x) e).2
       rw [show gt.inner x e e = 1 by simpa [e] using hone i, mul_one] at h

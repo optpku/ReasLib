@@ -55,7 +55,7 @@ theorem fixed_regions_properties (A : ℝ) :
   have hxL : ‖x‖ < transitionEnd := (hx.trans_lt hpd).trans (hd.trans_le (min_le_right _ _))
   exact sectionalCurvature_pos hxL u v hplane
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

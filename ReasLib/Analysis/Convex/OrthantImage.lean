@@ -179,8 +179,7 @@ private theorem existsNormalizedKernelLimit_of_largeNormSubsequence
       continuous_norm.continuousAt.tendsto.comp hψ_tendsto
     have hconst_tendsto :
         Filter.Tendsto (fun k ↦ ‖uSeq (ψ k)‖) Filter.atTop (nhds (1 : ℝ)) := by
-      simpa [huSeq_norm] using (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ ↦ (1 : ℝ))
-        Filter.atTop (nhds (1 : ℝ)))
+      simp [huSeq_norm]
     exact (tendsto_nhds_unique hconst_tendsto hnorm_tendsto).symm
   have hnorm_atTop :
       Filter.Tendsto (fun k ↦ ‖ySeq (φ (ψ k))‖) Filter.atTop Filter.atTop := by

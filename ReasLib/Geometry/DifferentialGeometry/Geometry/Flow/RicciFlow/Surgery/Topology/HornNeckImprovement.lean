@@ -28,42 +28,6 @@ universe u
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.hornCurvatureOperatorLowerBoundAt_mono {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
-    (g : SmoothRiemannianMetric I3 M) (x : M)
-    (A : algebraicCurvatureTensorSubmodule (I := I3) (M := M) x) {K K' : ℝ}
-    (h : curvatureOperatorLowerBoundAt (I := I3) g x A K) (hK : K ≤ K') :
-    curvatureOperatorLowerBoundAt (I := I3) g x A K' := by
-  intro n c v w
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt (I := I3) g x hdim
-  have h1 := h n c v w
-  have h2 := DimensionThree.algebraicCurvatureIdentityQuadraticEval_nonneg (I := I3) g x c v w
-    basis horth
-  have h3 := mul_le_mul_of_nonneg_right hK h2
-  linarith
-
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.hornRescalePinchingFunction_antitone {Phi : ℝ → ℝ}
-    (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
-    (hA : A₀ ≤ A) (v : ℝ) :
-    Perelman.rescalePinchingFunction A Phi v ≤ Perelman.rescalePinchingFunction A₀ Phi v := by
-  have hApos : 0 < A := hA₀.trans_le hA
-  unfold Perelman.rescalePinchingFunction
-  rcases le_or_gt v 0 with hv | hv
-  · have h1 : Phi (A * v) ≤ Phi (A₀ * v) := hPhi.mono (by nlinarith)
-    have h2 : A⁻¹ ≤ A₀⁻¹ := inv_anti₀ hA₀ hA
-    have h3 := hPhi.pos (A * v)
-    calc A⁻¹ * Phi (A * v) ≤ A₀⁻¹ * Phi (A * v) := mul_le_mul_of_nonneg_right h2 h3.le
-      _ ≤ A₀⁻¹ * Phi (A₀ * v) := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hA₀.le)
-  · have hq := hPhi.quotientAntitoneOn (show A₀ * v ∈ Ioi 0 from mul_pos hA₀ hv)
-      (show A * v ∈ Ioi 0 from mul_pos hApos hv) (mul_le_mul_of_nonneg_right hA hv.le)
-    have e1 : A⁻¹ * Phi (A * v) = v * (Phi (A * v) / (A * v)) := by
-      field_simp
-    have e2 : A₀⁻¹ * Phi (A₀ * v) = v * (Phi (A₀ * v) / (A₀ * v)) := by
-      field_simp
-    rw [e1, e2]
-    exact mul_le_mul_of_nonneg_left hq hv.le
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.exists_uniform_orientedWitness_of_parabolically_noncollapsed
     {delta : ℝ} (hd : 0 < delta) (hd1 : delta < 1) {kappa : ℝ} (hkappa : 0 < kappa)
     {rho : ℝ} (hrho : 0 < rho) {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi) :
@@ -168,8 +132,8 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   have hpin3 : Perelman.PhiAlmostNonnegative S3 D3.carrier
       (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
-    exact hornCurvatureOperatorLowerBoundAt_mono _ _ _ (hpin2 v (h3car hv) y)
-      (hornRescalePinchingFunction_antitone hPhi hA₀ hA0A _)
+    exact DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
+      (DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.rescalePinchingFunction_antitone_scale hPhi hA₀ hA0A _)
   have hncAux : Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ((G.flow.timeShift a).timeRestrict W) kappa rho := by
     refine ⟨hrho, ?_⟩

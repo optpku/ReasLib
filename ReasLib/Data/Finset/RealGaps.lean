@@ -1,24 +1,37 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright 2026 The DifferentialGeometry contributors
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: the contributors to this file
+Integration reference: https://github.com/qinz1yang/differential-geometry
 Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
 
 public import Mathlib.Data.Finset.Defs
+public import Mathlib.Basic.Finite.Defs
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Order.Interval.Set.OrdConnected
 public import Mathlib.Order.Monotone.Basic
 import Mathlib.Data.Finset.Max
+import Mathlib.Data.Fintype.Lattice
 import Mathlib.Tactic.Linarith
 
-/-! Gluing increasing maps and choosing sample points in gaps of finite sets of reals. -/
+/-! Positive lower bounds, gaps and increasing maps for finite families of reals. -/
 
 public section
 
 open Set
+
+/-- A finite family of positive reals has a positive lower bound, even for an empty index type. -/
+theorem Real.exists_pos_forall_le_of_finite {ι : Type*} [Finite ι]
+    (d : ι → ℝ) (hd : ∀ i, 0 < d i) :
+    ∃ δ, 0 < δ ∧ ∀ i, δ ≤ d i := by
+  cases isEmpty_or_nonempty ι
+  · exact ⟨1, one_pos, fun i => isEmptyElim i⟩
+  · obtain ⟨i₀, hi₀⟩ := Finite.exists_min d
+    exact ⟨d i₀, hd i₀, hi₀⟩
 
 /-- A non-anchor point strictly between two anchors lies in an open interval with
 anchor endpoints and no interior anchors. -/

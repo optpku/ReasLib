@@ -29,7 +29,7 @@ noncomputable section
 namespace TopCat.Counterexample.DiscreteTwoPoint
 
 /-- Direct image of type-valued sheaves along the discrete two-point collapse. -/
-noncomputable def pushforward : space.Sheaf Type ⥤ point.Sheaf Type :=
+noncomputable def pushforward : (TopCat.discrete.obj (Fin 2)).Sheaf Type ⥤ (TopCat.discrete.obj PUnit).Sheaf Type :=
   TopCat.Sheaf.pushforward Type collapse
 
 end TopCat.Counterexample.DiscreteTwoPoint

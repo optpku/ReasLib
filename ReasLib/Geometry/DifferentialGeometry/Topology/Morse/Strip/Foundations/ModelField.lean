@@ -45,10 +45,6 @@ theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
 theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
   (posPartL hk).map_neg y
 
-alias negPart_recombine := _root_.DifferentialGeometry.Topology.Morse.CellAttachment.negPart_recombine
-
-alias posPart_recombine := _root_.DifferentialGeometry.Topology.Morse.CellAttachment.posPart_recombine
-
 theorem morseNorm_sq_eq (y : Fin n → ℝ) :
     morseNorm n y ^ 2 = ‖(EuclideanSpace.equiv (Fin n) ℝ).symm y‖ ^ 2 := rfl
 
@@ -112,6 +108,10 @@ theorem morseNorm_eq_zero_iff (y : Fin n → ℝ) : morseNorm n y = 0 ↔ y = 0 
   simp [morseNorm]
 
 theorem morseNorm_nonneg (y : Fin n → ℝ) : 0 ≤ morseNorm n y := norm_nonneg _
+
+theorem morseNorm_smul (l : ℝ) (y : Fin n → ℝ) : morseNorm n (l • y) = |l| * morseNorm n y := by
+  change ‖(WithLp.toLp 2 (l • y) : EuclideanSpace ℝ (Fin n))‖ = _
+  rw [WithLp.toLp_smul, norm_smul, Real.norm_eq_abs]
 
 theorem bump_eq_one_of_eq_zero (r₀ : ℝ) {y : Fin n → ℝ} (hy : morseNorm n y = 0) :
     bump r₀ y = 1 := by
@@ -730,11 +730,11 @@ def levelTangentLift (z : EuclideanSpace ℝ (Fin k)) (y : Fin n → ℝ) : Fin 
 theorem negPart_levelTangentLift (z : EuclideanSpace ℝ (Fin k)) (y : Fin n → ℝ) :
     negPart hk (levelTangentLift hk z y) =
       (‖posPart hk y‖⁻¹) • (z - (lam hk z y * ‖posPart hk y‖) • negPart hk y) := by
-  rw [levelTangentLift, recombineL_apply, negPart_recombine]
+  rw [levelTangentLift, recombineL_apply, Morse.CellAttachment.negPart_recombine]
 
 theorem posPart_levelTangentLift (z : EuclideanSpace ℝ (Fin k)) (y : Fin n → ℝ) :
     posPart hk (levelTangentLift hk z y) = lam hk z y • posPart hk y := by
-  rw [levelTangentLift, recombineL_apply, posPart_recombine]
+  rw [levelTangentLift, recombineL_apply, Morse.CellAttachment.posPart_recombine]
 
 theorem contDiffOn_levelTangentLift (z : EuclideanSpace ℝ (Fin k)) :
     ContDiffOn ℝ ∞ (levelTangentLift hk z) {y | posPart hk y ≠ 0} := by
@@ -823,12 +823,14 @@ theorem hasDerivAt_B' (c ε t : ℝ) :
   exact h1.comp t h2
 
 theorem β_eq_zero_of_le {c ε t : ℝ} (hε : 0 < ε) (ht : t ≤ c + ε / 2) : β c ε t = 0 := by
-  rw [β, (hasDerivAt_B' c ε t).deriv, Real.smoothTransition_deriv_zero_of_nonpos _
-    (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), zero_mul]
+  rw [β, (hasDerivAt_B' c ε t).deriv,
+    _root_.Real.smoothTransition.deriv_zero_of_nonpos (x := (t - (c + ε / 2)) / (ε / 2))
+      (div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)), zero_mul]
 
 theorem β_eq_zero_of_ge {c ε t : ℝ} (hε : 0 < ε) (ht : c + ε ≤ t) : β c ε t = 0 := by
-  rw [β, (hasDerivAt_B' c ε t).deriv, Real.smoothTransition_deriv_zero_of_one_le _
-    (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
+  rw [β, (hasDerivAt_B' c ε t).deriv,
+    _root_.Real.smoothTransition.deriv_zero_of_one_le (x := (t - (c + ε / 2)) / (ε / 2))
+      (by rw [le_div_iff₀ (by positivity)]; linarith), zero_mul]
 
 def α (ρ : ℝ) (w : EuclideanSpace ℝ (Fin k)) : ℝ :=
   Real.smoothTransition ((9 * ρ ^ 2 - ‖w‖ ^ 2) / (5 * ρ ^ 2))

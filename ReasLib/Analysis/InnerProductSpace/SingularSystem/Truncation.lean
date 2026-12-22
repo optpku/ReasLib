@@ -326,17 +326,13 @@ theorem norm_truncatedRangeInverse_sub_le
         S.rightBasis.repr (xStage - xCore) j =
           S.rightBasis.repr xStage j - S.rightBasis.repr xCore j := by
       -- Read the stage difference through the linearity of the right-basis coordinates.
-      simpa using
-        congrArg (fun u : lp (fun _ : S.Index ↦ ℝ) 2 => u j)
-          (map_sub (S.rightBasis.repr) xStage xCore)
+      simp
     have hreprTail :
         S.rightBasis.repr ((K.kerOrthogonalEquivRange.symm g) - xCore) j =
           S.rightBasis.repr (K.kerOrthogonalEquivRange.symm g) j -
             S.rightBasis.repr xCore j := by
       -- The same coordinate linearity identifies the tail coefficients.
-      simpa using
-        congrArg (fun u : lp (fun _ : S.Index ↦ ℝ) 2 => u j)
-          (map_sub (S.rightBasis.repr) (K.kerOrthogonalEquivRange.symm g) xCore)
+      simp
     by_cases hjStage : j ∈ FStage
     · have hsum :
           S.rightBasis.repr

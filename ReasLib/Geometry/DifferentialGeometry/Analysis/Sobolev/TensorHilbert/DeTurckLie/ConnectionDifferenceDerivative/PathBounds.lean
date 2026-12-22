@@ -51,55 +51,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section DeTurckLieConnectionDifferenceDerivativeGridBrick
 
-private lemma sum_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
-    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
-  classical
-  let shift : ℕ ↪ ℕ :=
-    ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩
-  have hsub :
-      (Finset.range m).map shift ⊆
-        Finset.range (m + c) := by
-    intro j hj
-    rw [Finset.mem_map] at hj
-    obtain ⟨i, hi, rfl⟩ := hj
-    rw [Finset.mem_range] at hi ⊢
-    change i + c < m + c
-    omega
-  calc ∑ i ∈ Finset.range m, g (i + c)
-      = ∑ j ∈ (Finset.range m).map shift, g j := by
-        rw [Finset.sum_map]
-        rfl
-    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
-
-private lemma jetL2_sum_lowShift
-    (a p q : ℕ) (Ktop : ℝ) (hKtop : 0 ≤ Ktop) (Kc : ℕ → ℝ) (hKc : ∀ i, 0 ≤ Kc i)
-    (f w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j)
-    (hper : ∀ i, i ≤ a →
-        f i ≤ Ktop * w (i + p) + Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) :
-    ∑ i ∈ Finset.range (a + 1), f i ≤
-      Ktop * (∑ j ∈ Finset.range (a + 1 + p), w j) +
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-  refine le_trans (Finset.sum_le_sum (fun i hi =>
-    hper i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)))) ?_
-  rw [Finset.sum_add_distrib]
-  have hB : (∑ i ∈ Finset.range (a + 1), Ktop * w (i + p)) ≤
-      Ktop * ∑ j ∈ Finset.range (a + 1 + p), w j := by
-    rw [← Finset.mul_sum]
-    exact mul_le_mul_of_nonneg_left (sum_shift_le w hw (a + 1) p) hKtop
-  have hA : (∑ i ∈ Finset.range (a + 1), Kc i * (1 + ∑ j ∈ Finset.range (i + q), w j)) ≤
-      (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + q), w j) := by
-    rw [Finset.sum_mul]
-    refine Finset.sum_le_sum (fun i hi => ?_)
-    have hi' : i ≤ a := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-    refine mul_le_mul_of_nonneg_left ?_ (hKc i)
-    have hsub : Finset.range (i + q) ⊆ Finset.range (a + q) := by
-      intro y hy; rw [Finset.mem_range] at hy ⊢; omega
-    have hss : ∑ j ∈ Finset.range (i + q), w j ≤ ∑ j ∈ Finset.range (a + q), w j :=
-      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
-    linarith
-  linarith [hA, hB]
-
 open DifferentialGeometry.PDE.DeTurck.RicciLinearization (Icc_subset_metricPerturbationPathDomain) in
 theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_tame_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -232,14 +183,14 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_l2_perturbation_
                     ((iteratedCovGrad (I := I) g₀ 0 2 (e m) Pc).toSection x) := by
     intro x
     refine (hfield g₁ Pc htie hδP_le hδP_nn hδP_bound i x).trans_eq ?_
-    have hgw : antidiagonalTupleGridPartialSum (fun l => riemannianFiberNormSq (I := I)
+    have hgw : antidiagonalTupleGridWindow (fun l => riemannianFiberNormSq (I := I)
       (M := M) g₀ 0 (2 + l) x
           ((iteratedCovGrad (I := I) g₀ 0 2 l Pc).toSection x)) (i + 3) =
         ∑ k ∈ Finset.range (i + 3), ∑ n ∈ Finset.range (k + 1),
           ∑ e ∈ Finset.Nat.antidiagonalTuple n k,
             ∏ m : Fin n, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
               ((iteratedCovGrad (I := I) g₀ 0 2 (e m) Pc).toSection x) := by
-      rw [antidiagonalTupleGridPartialSum]; rfl
+      rw [antidiagonalTupleGridWindow]; rfl
     rw [hgw]
   have hint_k : ∀ k ∈ Finset.range (i + 3), MeasureTheory.Integrable
       (fun x => ∑ n ∈ Finset.range (k + 1),
@@ -421,7 +372,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_metricPerturbationPath_jet
   refine ⟨Ktop, hKtop_nn, ∑ i ∈ Finset.range (a + 1), Kc i,
     Finset.sum_nonneg (fun i _ => hKc_nn i), ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball s hs
-  exact jetL2_sum_lowShift a 2 3 Ktop hKtop_nn Kc hKc_nn
+  exact Internal.jetL2_sum_lowShift a 2 3 Ktop hKtop_nn Kc hKc_nn
     (fun i => ‖iteratedCovGrad (I := I) g₀ 2 2 i
       (deTurckLieConnectionDifferenceDerivCoeffField (I := I) g₀ (metricPerturbationPath
         (I := I) g₀ T T' hδ hδ' s) g_bg)‖ ^ 2)

@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Optimization.Proximal.Basic
 public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.Lean.PrivateAccess
+import Mathlib.Data.EReal.BigOperators
 
 /-!
 # Proximal mappings of separable sums
@@ -51,8 +52,8 @@ lemma separable_proximal_objective_eq_sum_coordinate_objectives
       ((((1 / 2 : ℝ) * ∑ i, ‖y i - x i‖ ^ (2 : ℕ)) : ℝ) : EReal) =
         ∑ i, ((((1 / 2 : ℝ) * ‖y i - x i‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
     rw [Finset.mul_sum]
-    simpa using
-      (ereal_coe_sum Finset.univ
+    exact
+      (EReal.coe_finsetSum Finset.univ
         (fun i : ι ↦ (1 / 2 : ℝ) * ‖y i - x i‖ ^ (2 : ℕ)))
   -- After distributing the quadratic penalty, each coordinate contributes independently.
   rw [hquad, ← Finset.sum_add_distrib]
@@ -292,8 +293,8 @@ theorem prox_separableSum_eq_singleton_iff_coordinatewise
         ext i
         have : z i ∈ prox[f i] (x i) := hz i
         simpa [h i] using this
-      simpa [hz_eq]
+      simp [hz_eq]
     · intro hz
       rw [Set.mem_singleton_iff.mp hz]
       intro i
-      simpa [h i]
+      simp [h i]

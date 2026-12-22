@@ -50,14 +50,6 @@ end Measurability
 section Integral
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-local instance metricFormNormedAdd : NormedAddCommGroup (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance metricFormNormedSpace : NormedSpace ℝ (F →L[ℝ] F →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-local instance metricDerivNormedAdd : NormedAddCommGroup (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance metricDerivNormedSpace : NormedSpace ℝ (F →L[ℝ] (F →L[ℝ] F →L[ℝ] ℝ)) :=
-  ContinuousLinearMap.toNormedSpace
 
 private theorem hasDerivAt_integral_metric_energy
     {α ι : Type*} [MeasurableSpace α] [Fintype ι] {μ : Measure α}
@@ -138,7 +130,7 @@ private theorem hasDerivAt_integral_metric_energy
     have hh := HasDerivAt.sum (u := Finset.univ) (fun (j : ι) _ =>
       hasDerivAt_quadraticVariation A (u x) (φ x) (v j x) (w j x) t
         ((hA.contDiffAt (hV.mem_nhds (hbu x hx t ht).1)).differentiableAt (by norm_num)))
-    convert hh using 1; try rfl
+    convert hh using 1
     funext s
     simp only [f, U, W, Finset.sum_apply]
   have hnear : Metric.ball (0 : ℝ) δ ∈ 𝓝 (0 : ℝ) := Metric.ball_mem_nhds 0 hδ
@@ -178,15 +170,6 @@ section SobolevCoordinates
 
 variable {d n : ℕ}
 
-local instance energyFormNormedAdd :
-    NormedAddCommGroup ((EuclideanSpace ℝ (Fin n)) →L[ℝ]
-      (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance energyFormNormedSpace :
-    NormedSpace ℝ ((EuclideanSpace ℝ (Fin n)) →L[ℝ]
-      (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 variable {Ω : Set (EuclideanSpace ℝ (Fin d))}
   {u : (EuclideanSpace ℝ (Fin d)) → (EuclideanSpace ℝ (Fin n))}
 
@@ -207,7 +190,6 @@ theorem metricDirichletEnergy_affine_variation_zero
       metricDirichletEnergy A hu := by
   unfold metricDirichletEnergy
   simp only [DeGiorgi.weakGradientColumn_componentAffineVariationWitness, zero_smul, add_zero]
-
 
 theorem hasDerivAt_metricDirichletEnergy_affine_variation
     (hΩ : IsOpen Ω) (hu : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => u x i) Ω)
@@ -317,7 +299,6 @@ theorem integral_metric_energy_variation_eq_zero_of_eventually_energy_le
     metricDirichletEnergy A (DeGiorgi.componentAffineVariationWitness hΩ hu hφ hφs 0) ≤
       metricDirichletEnergy A (DeGiorgi.componentAffineVariationWitness hΩ hu hφ hφs t)
   rwa [metricDirichletEnergy_affine_variation_zero hΩ hu A hφ hφs]
-
 
 end SobolevCoordinates
 

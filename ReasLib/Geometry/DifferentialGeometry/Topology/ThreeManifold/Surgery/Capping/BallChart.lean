@@ -20,9 +20,8 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
-local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)

@@ -56,7 +56,7 @@ lemma Ten.devissage [Flat S M] : Devissage (baseChangeMap T M · Φ ·) :=
   let l {N N' a n n'} (e : H N' N a) h := (AddCommGrpCat.ofHom (LinearMap.lTensor M
     ⟨(e.precomp _ h).toAddHom, by simp [smul_eq_push, push]⟩).toAddMonoidHom).hom
   have k {N N' a n n'} e h x : t n' (@l N N' a n n' e h x) = e.comp (t n x) h := by
-    apply x.induction_on .. <;> simp_all [l, t, push]
+    apply x.inductionOn .. <;> simp_all [l, t, push]
   have L _ e := let L := contravariant e _; (by constructor <;> tauto : Hom
     ⟨(l _ ·.zero_add), (l _ ·.zero_add), (l _ ·.one_add), lTensor_preserves_injective_linearMap _
     L.injective_f, (lTensor_exact M <| L.exact_f_g ·), (lTensor_exact M <| L.exact_g_delta ·),

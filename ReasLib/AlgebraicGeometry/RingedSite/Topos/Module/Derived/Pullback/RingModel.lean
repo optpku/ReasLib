@@ -15,8 +15,6 @@ public import ReasLib.CategoryTheory.Sites.TypeSheafification
 
 /-! # Cell models for derived pullback over sheaves of rings -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape

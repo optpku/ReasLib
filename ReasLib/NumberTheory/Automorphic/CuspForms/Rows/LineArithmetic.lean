@@ -87,11 +87,13 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
     D.nat_le_of_hasLogBound) le_rfl); intro
   rename_i w _; let ι := ιₚ.comp conj
   choose γ hγ _ using fun {n} [Fintype n] ↦ (exists_mul_mem_integralAbove p · 1 (stdSpace D.E n))
-  erw [one_smul, star_smul, weylGauge_smul]; use mul_le_one₀ (by
+  erw [one_smul, star_smul, weylGauge_smul]
+  refine (mul_le_of_le_one_left ?_ (by
     simpa [modKernel_embFin_mul (twistedChi_hasWeight ..) .one, by simpa using
       (modKernel_embFin_mul (L := Fin j) .one e.2 · · 1 1 (γ h)
       1)] using! norm_mul_le_of_le (@(K₀ _ _ (by simp)).1 p _ ⟨ι⟩ hp (hγ _) (hγ _)
-    (by simp)) ((K₁ _ (by simp)).1 _ hp (by simp) (hγ h) (by simp))) (norm_nonneg _) ?_
+    (by simp)) ((K₁ _ (by simp)).1 _ hp (by simp) (hγ h) (by simp)))).trans ?_
+  · exact norm_nonneg _
   erw [← (?_ : (stdSpace ..).weightRep _ 0 _⁻¹ _ = star _), ← weylGauge_embFin,
     Representation.self_inv_apply, weylGauge_le_one_iff _ (hγ _)]
   use fun l ↦ @(K₂ _ _ _ (hQ i (D.shortRows i * (γ _).1.1ᵀ) l).1).1 p _ ⟨ι⟩ hp

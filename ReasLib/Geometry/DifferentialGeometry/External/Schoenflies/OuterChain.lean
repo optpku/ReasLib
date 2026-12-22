@@ -437,7 +437,7 @@ theorem encloses_of_isBounded_face [H.Finite] (hd : IsDrawing H drawing)
     (hx : x ∈ exterior H drawing) (hb : Bornology.IsBounded (face H drawing x)) :
     Encloses H drawing x := by
   obtain ⟨e, u, v, D, hfc⟩ := face_cycles' hd hpoly h2 x hx
-  exact ⟨e, u, v, D, hfc.isCycle, hfc.eq_inside_of_isBounded' hb ▸ mem_face hx⟩
+  exact ⟨e, u, v, D, hfc.isCycle, hfc.eq_inside_of_isBounded hb ▸ mem_face hx⟩
 
 /-- **The last mile of the descent step.** Suppose the cycle `C = e :: D` of `H` splits at two
 of its vertices into arcs carrying `D₁` and `D₂`, each with an edge that the graph `F` does not

@@ -397,8 +397,8 @@ theorem resetWalkPositiveRecurrentExample_isPositiveRecurrentMarkovChain :
   have hp : ∀ n : ℕ, 0 < resetWalkPositiveRecurrentExampleSequence n := by
     intro n
     have hhalf : (0 : ℝ) < 1 / 2 := by norm_num
-    simpa [resetWalkPositiveRecurrentExampleSequence,
-      resetWalkPositiveRecurrentExampleSequenceReal] using hhalf
+    simp [resetWalkPositiveRecurrentExampleSequence,
+      resetWalkPositiveRecurrentExampleSequenceReal]
   have hprefix_eq :
       ∀ n : ℕ,
         resetWalkPrefixProduct resetWalkPositiveRecurrentExampleSequence n = (1 / 2 : ℝ) ^ n := by
@@ -665,8 +665,7 @@ theorem resetWalkDyadicSpikeExample_isPositiveRecurrentMarkovChain :
   have hp : ∀ n : ℕ, 0 < resetWalkDyadicSpikeSequence n := by
     intro n
     by_cases hpow : 2 ^ Nat.log2 n = n
-    · simpa [resetWalkDyadicSpikeSequence, resetWalkDyadicSpikeSequenceReal, hpow] using
-        (show (0 : ℝ) < 1 / 3 by norm_num)
+    · simp [resetWalkDyadicSpikeSequence, resetWalkDyadicSpikeSequenceReal, hpow]
     · have hq_mul :
           (1 / (n + 2 : ℝ) ^ (2 : ℕ)) * (n + 2 : ℝ) ^ (2 : ℕ) = 1 := by
         field_simp

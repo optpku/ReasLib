@@ -74,7 +74,7 @@ theorem directionalDifferenceQuotient_infinite_of_checkerboard
             simp [directionalDifferenceQuotient, xPlus, yPlus]
       _ = (⊥ : EReal) := by
         have hNumBot : K xPlus yPlus - K u v = (⊥ : EReal) := by
-          simp [xPlus, yPlus, hBot.1, hFinite.2]
+          simp [xPlus, yPlus, hBot.1]
         rw [hNumBot, div_eq_mul_inv, mul_comm]
         simpa [EReal.coe_inv] using (EReal.mul_bot_of_pos hInvPos)
 
@@ -115,7 +115,7 @@ theorem directionalDifferenceQuotient_finite
           ((((moved.toReal - base.toReal) / r : ℝ) : EReal))
         rw [← hMovedReal, ← hBaseReal]
         norm_num [EReal.coe_sub, hr.ne', EReal.coe_div]
-      simpa [hEq] using hTop
+      simp [hEq] at hTop
     simp at this
   · intro hBot
     have : ((((moved.toReal - base.toReal) / r : ℝ) : EReal)) = (⊥ : EReal) := by
@@ -126,7 +126,7 @@ theorem directionalDifferenceQuotient_finite
           ((((moved.toReal - base.toReal) / r : ℝ) : EReal))
         rw [← hMovedReal, ← hBaseReal]
         norm_num [EReal.coe_sub, hr.ne', EReal.coe_div]
-      simpa [hEq] using hBot
+      simp [hEq] at hBot
     simp at this
 
 end Bifunction

@@ -18,10 +18,6 @@ namespace ForcedComputation.VelocityDetector
 open ShearFlows PlanarHamiltonian Set Filter
 open scoped ContDiff Topology BigOperators
 
-theorem heatDataLaplacian_smooth {g : Plane → ℝ} (hg : ContDiff ℝ ∞ g) :
-    ContDiff ℝ ∞ (scalarLaplacian g) :=
-  ContDiff.sum (fun j _ => spatialD_smooth j (spatialD_smooth j hg))
-
 theorem heatDataLaplacian_periodic {g : Plane → ℝ} (hg : ContDiff ℝ ∞ g)
     (hp : PlanePeriodic g) : PlanePeriodic (scalarLaplacian g) := by
   intro x n
@@ -82,7 +78,7 @@ theorem torusHeatDerivative_continuousOn {g : Plane → ℝ}
     (hg : ContDiff ℝ ∞ g) (hp : PlanePeriodic g) :
     ContinuousOn (torusHeatDerivative g) (Ici (0 : ℝ) ×ˢ (univ : Set Plane)) := by
   apply ContinuousOn.add
-  · exact (torusHeatEvolution_continuousOn (heatDataLaplacian_smooth hg |>.of_le (by simp))
+  · exact (torusHeatEvolution_continuousOn (scalarLaplacian_smooth hg |>.of_le (by simp))
       (heatDataLaplacian_periodic hg hp)).smul continuousOn_const
   · exact continuousOn_finsetSum _ (fun j _ =>
       (torusHeatEvolution_continuousOn (spatialD_smooth j hg |>.of_le (by simp))
@@ -133,7 +129,7 @@ theorem torusHeatEvolution_contDiffOn {g : Plane → ℝ}
         ((uniqueDiffOn_Ici (0 : ℝ)).prod uniqueDiffOn_univ)).mpr
       refine ⟨by simp, torusHeatDerivative g, ?_, fun p hp₀ =>
         torusHeatEvolution_hasFDerivWithinAt hg hp hp₀⟩
-      exact ((ih _ (heatDataLaplacian_smooth hg) (heatDataLaplacian_periodic hg hp)).smul
+      exact ((ih _ (scalarLaplacian_smooth hg) (heatDataLaplacian_periodic hg hp)).smul
         contDiffOn_const).add (ContDiffOn.sum (fun j _ =>
           (ih _ (spatialD_smooth j hg) (spatialD_periodic hg hp j)).smul contDiffOn_const))
   exact contDiffOn_infty.mpr (fun n => hi n g hg hp)

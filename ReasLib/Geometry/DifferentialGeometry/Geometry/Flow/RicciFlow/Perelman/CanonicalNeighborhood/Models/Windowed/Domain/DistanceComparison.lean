@@ -30,7 +30,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
     {delta kappa rho : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta) :
+    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ Real.invSqrt delta) :
     ∀ a ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho,
       ∀ b ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho,
         Real.sqrt (1 - delta) * metricDistance (W.model.S.base.metric 0) a b ≤
@@ -39,18 +39,18 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
             Real.sqrt (1 + delta) * metricDistance (W.model.S.base.metric 0) a b := by
   let _ : IsManifold I3 1 M := IsManifold.of_le (n := ∞) (by decide)
   let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
-  have hR : 0 < modelRadius delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hcomplete : RiemannianMetricComplete (W.model.S.base.metric 0) :=
     ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
   have hcpt := RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint
-    (modelRadius delta)
+    (Real.invSqrt delta)
   have hsource : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius delta) ⊆ W.embedding.source :=
+      (Real.invSqrt delta) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
   have hequiv : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius delta), ∀ v : TangentSpace I3 y,
+      (Real.invSqrt delta), ∀ v : TangentSpace I3 y,
       (1 - delta) * (W.model.S.base.metric 0).inner y v v ≤
           (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding y)
             (mfderiv I3 I3 W.embedding y v) (mfderiv I3 I3 W.embedding y v) ∧
@@ -68,7 +68,7 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
     apply (Real.sqrt_le_iff).mpr
     constructor <;> nlinarith
   have hroom : Real.sqrt (1 + delta) * (3 * rho) <
-      Real.sqrt (1 - delta) * modelRadius delta := by
+      Real.sqrt (1 - delta) * Real.invSqrt delta := by
     have hlo := mul_le_mul_of_nonneg_right hlower hR.le
     have hup := mul_le_mul_of_nonneg_right hupper (by positivity : 0 ≤ 3 * rho)
     nlinarith
@@ -80,7 +80,7 @@ theorem WindowedModelWitness.metricDistance_bounds_on_model_ball
 
 theorem WindowedModelWitness.metricDistance_ge_on_image
     {delta kappa rho H : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
-    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ Real.invSqrt delta)
     {A : Set W.model.M}
     (hA : A ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
     (hfar : ∀ y ∈ A, 2 * H ≤ metricDistance (W.model.S.base.metric 0) W.model.basepoint y) :

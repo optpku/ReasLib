@@ -24,10 +24,6 @@ local notation "S²" => sphere (0 : E³) 1
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [Module.finrank_fin_fun]⟩
 
-private theorem isSmoothEmbedding_coe_sphereThree :
-    IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun x : S² => (x : E³)) :=
-  isSmoothEmbedding_coe_sphere (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
-
 noncomputable def smoothSchoenfliesBallFilling : Prop :=
   ∀ (e : S² → E³) (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e),
     ∃ D : E³ ≃ₘ[ℝ] E³,
@@ -76,7 +72,7 @@ theorem exists_diffeomorph_image_ball_of_diffeomorph_comp_coe (Φ : E³ ≃ₘ[�
     ∃ D : E³ ≃ₘ[ℝ] E³,
       D '' ball (0 : E³) 1 =
         (smoothSphereSidesOpenThreeSpace (Φ ∘ (Subtype.val : S² → E³))
-          (isSmoothEmbedding_coe_sphereThree.postcomp_diffeomorph Φ)
+          ((isSmoothEmbedding_coe_sphere (E := E³) (n := 2)).postcomp_diffeomorph Φ)
           (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).compactSide := by
   let d₀ := standardUnitSphereSides.image Φ.toHomeomorph
   have hidx : range (Φ ∘ (Subtype.val : S² → E³)) = Φ '' S² := by
@@ -89,7 +85,7 @@ theorem exists_diffeomorph_image_ball_of_diffeomorph_comp_coe (Φ : E³ ≃ₘ[�
   rw [← hB]
   exact (SphereSides.side_sets_unique_of_core_properties
     (smoothSphereSidesOpenThreeSpace (Φ ∘ (Subtype.val : S² → E³))
-      (isSmoothEmbedding_coe_sphereThree.postcomp_diffeomorph Φ)
+      ((isSmoothEmbedding_coe_sphere (E := E³) (n := 2)).postcomp_diffeomorph Φ)
       (Diffeomorph.refl 𝓘(ℝ, E³) E³ ∞)).toSphereSides
     d₀.compactSide d₀.endSide d₀.isOpen_compactSide d₀.isOpen_endSide
     d₀.isConnected_compactSide d₀.isConnected_endSide d₀.disjoint

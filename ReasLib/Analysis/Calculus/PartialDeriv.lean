@@ -194,7 +194,7 @@ lemma partialDerivWithin_implicit_constraint
   have hDerivZero :
       HasFDerivWithinAt (fun z : Fin m → ℝ => f (Fin.snoc z (g z)))
         (0 : (Fin m → ℝ) →L[ℝ] ℝ) V x := by
-    exact hDerivZeroConst.congr_of_eventuallyEq hConstraintEvent (by simpa [hconstraint x hx])
+    exact hDerivZeroConst.congr_of_eventuallyEq hConstraintEvent (by simp [hconstraint x hx])
   have hDerivCompEq :
       fderivWithin ℝ (fun z : Fin m → ℝ => f (Fin.snoc z (g z))) V x =
         (fderivWithin ℝ f U (Fin.snoc x (g x))).comp (snocGraphDerivWithin g V x) :=

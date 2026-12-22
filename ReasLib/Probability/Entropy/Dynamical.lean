@@ -238,7 +238,7 @@ private theorem blockFactor_of_periodicIterate
       calc
         (τ^[i]) ω = (τ^[(i : ℕ) % N + N * m]) ω := hsplit_apply
         _ = (τ^[(i : ℕ) % N]) ((τ^[N * m]) ω) := by rw [Function.iterate_add_apply]
-        _ = (τ^[(i : ℕ) % N]) ω := by simpa [hmul]
+        _ = (τ^[(i : ℕ) % N]) ω := by simp [hmul]
     exact congrArg part.toSimpleFunc hiter_eq
   have hmono :
       ∀ {A : (part.block τ hτ N).parts} {ω ω' : Ω},
@@ -478,7 +478,7 @@ theorem dynamicalEntropy_eq_zero_of_finite
     · positivity
   have hstate_upper : entropy P.toPMF ≤ (C : EReal) := by
     -- Local instance justification (proof-local temporary data): entropy_le_log_card requires a Fintype enumeration of the finite state space.
-    letI : Fintype Ω := Fintype.ofFinite Ω
+    let : Fintype Ω := Fintype.ofFinite Ω
     rw [show C = max 1 (Real.log (Fintype.card Ω)) by simp [C, Nat.card_eq_fintype_card]]
     exact (entropy_le_log_card P.toPMF).trans (by
       exact_mod_cast (le_max_right 1 (Real.log (Fintype.card Ω))))

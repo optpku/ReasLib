@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.StandardCap.Derivat
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Perturbation.Bilinear
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
 
 set_option autoImplicit false
 noncomputable section
@@ -48,15 +49,6 @@ private theorem actual_reference_jet_restriction (U : Opens E3) (j : ℕ) (x : U
   rw [hr, iter_cov_restrict_open, normSq0S_restrictOpen_apply]
   rfl
 
-private theorem finite_budget (A : ℕ → ℝ) (hA : ∀ s, 0 ≤ A s) (j : ℕ) :
-    ∃ a > 0, ∀ s ≤ j, A s ≤ a := by
-  have hn := Finset.sum_nonneg (s := Finset.range (j + 1)) (fun s _ => hA s)
-  refine ⟨1 + ∑ s ∈ Finset.range (j + 1), A s, by linarith, ?_⟩
-  intro s hs
-  have h := Finset.single_le_sum (s := Finset.range (j + 1)) (fun t _ => hA t)
-    (Finset.mem_range.mpr (by omega : s < j + 1))
-  linarith
-
 private theorem lowered_curvature_bound (j : ℕ) (ell B : ℝ) (hell : 0 < ell) (hB : 0 ≤ B) :
     ∃ C > 0, ∀ (U : Opens E3) (g : SmoothRiemannianMetric (𝓡 3) U) (q : U),
       (∀ v : TangentSpace (𝓡 3) q, ell * (metric.restrictOpen U).inner q v v ≤ g.inner q v v) →
@@ -66,7 +58,8 @@ private theorem lowered_curvature_bound (j : ℕ) (ell B : ℝ) (hell : 0 < ell)
           (CovariantDerivative.rm04Section (metric.restrictOpen U) (metricCov g) (metricCov_smooth g)) j q)) ≤ C := by
   choose A hA hAb using fun s : ℕ =>
     exists_connection_difference_derivative_bound_on_opens metric s ell B hell hB
-  obtain ⟨a, ha, hbudget⟩ := finite_budget A (fun s => (hA s).le) (j + 1)
+  obtain ⟨a, ha, hbudget⟩ :=
+    Geometry.Curvature.Internal.exists_pos_upper_bound_Iic_nat A (fun s => (hA s).le) (j + 1)
   obtain ⟨K, hK, hcap⟩ := exists_pos_bound_iterCov_metricRm04 j
   obtain ⟨C, hC, hbound⟩ := exists_iterCov_rm04Section_uniform_bound_on_opens (E := E3) j a K ha.le hK.le
   refine ⟨C, hC, ?_⟩
@@ -135,8 +128,8 @@ theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_jets_on_opens
     exists_pos_bound_reference_curvature_derivative_of_metric_jets_on_opens s ell B hell hB
   choose A hA hAb using fun s : ℕ =>
     exists_connection_difference_derivative_bound_on_opens metric s ell B hell hB
-  obtain ⟨a, ha, haB⟩ := finite_budget A (fun s => (hA s).le) j
-  obtain ⟨b, hb, hbB⟩ := finite_budget P (fun s => (hP s).le) j
+  obtain ⟨a, ha, haB⟩ := Geometry.Curvature.Internal.exists_pos_upper_bound_Iic_nat A (fun s => (hA s).le) j
+  obtain ⟨b, hb, hbB⟩ := Geometry.Curvature.Internal.exists_pos_upper_bound_Iic_nat P (fun s => (hP s).le) j
   obtain ⟨K, hK, hmixed⟩ := exists_mixed_iterCov_bound_on_opens (E := E3) 4 j (by norm_num) a b ha.le hb.le
   let D := max 1 (max ell⁻¹ (1 + B))
   have hD : 1 ≤ D := le_max_left _ _

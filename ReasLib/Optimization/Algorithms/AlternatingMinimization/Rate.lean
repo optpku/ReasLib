@@ -79,7 +79,7 @@ theorem alternating_minimization_objective_gap_le_max_geometric_or_sublinear
   let α : PosReal := ⟨max (F (x 0)).toReal 1, by
     change 0 < max (F (x 0)).toReal 1
     exact lt_of_lt_of_le zero_lt_one (le_max_right _ _)⟩
-  have hx0_dom : x 0 ∈ effective_domain F := is_alternating_minimization_trajectory_zero htraj
+  have hx0_dom : x 0 ∈ effective_domain F := htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hproblem : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf := inferInstance
   have hx0_le_α : F (x 0) ≤ ((α : ℝ) : EReal) := by

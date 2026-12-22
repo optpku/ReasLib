@@ -17,8 +17,6 @@ public import ReasLib.CategoryTheory.Sites.Grothendieck.AugmentationTopos
 
 /-! # Augmentations of simplicial slice sites -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u v w

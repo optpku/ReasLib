@@ -391,7 +391,7 @@ theorem HasStageJetConvergence.inv_chart_convergence
       have hraw : mapDerivNorm 1 (A n) id z ≤ (1 / 2 : Real) :=
         (hjet z hz).2.2 1 le_rfl
       have hneu := neumannOfDerivNorm hdiff hraw
-      apply Coordinates.isInvertible_of_norm_id_sub_lt
+      apply ContinuousLinearMap.invertible_of_id_sub
       simpa only [writtenInExtChartAt_model_space, ext_chart_model_space_apply] using
         hneu.trans_lt (by norm_num)
     have hAloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞
@@ -424,9 +424,9 @@ theorem HasStageJetConvergence.inv_chart_convergence
       have hzU : z ∈ U alpha := hIntU (hWint hz)
       have hwU : w ∈ U alpha := hIntU (hWint hw)
       have hzT : chiK.symm z ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hz)
+        _root_.Metric.closedBall_subset_closedBall hST.le (hsrc hz)
       have hwT : chiK.symm w ∈ Lphi.hatSourceBall inp.decay P T (kn n) :=
-        cball_subset_of_le hST.le (hsrc hw)
+        _root_.Metric.closedBall_subset_closedBall hST.le (hsrc hw)
       have hFzSource : F (chiK.symm z) ∈ chiL.source := by
         exact hsmallTarget _ (hjet z hz).1
       have hFwSource : F (chiK.symm w) ∈ chiL.source := by

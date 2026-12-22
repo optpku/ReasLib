@@ -12,13 +12,13 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 private theorem rotate_mem_cylinder {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     ((-p.1.2, p.1.1), p.2) ∈ spliceCylinder := by
-  have h := mem_spliceSquare.mp hp.1
-  exact ⟨mem_spliceSquare.mpr ⟨⟨by linarith [h.2.2], by linarith [h.2.1]⟩, h.1⟩, hp.2⟩
+  have h := Set.mem_symmetricUnitSquare.mp hp.1
+  exact ⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨by linarith [h.2.2], by linarith [h.2.1]⟩, h.1⟩, hp.2⟩
 
 private theorem unrotate_mem_cylinder {p : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) :
     ((p.1.2, -p.1.1), p.2) ∈ spliceCylinder := by
-  have h := mem_spliceSquare.mp hp.1
-  exact ⟨mem_spliceSquare.mpr ⟨h.2, by linarith [h.1.2], by linarith [h.1.1]⟩, hp.2⟩
+  have h := Set.mem_symmetricUnitSquare.mp hp.1
+  exact ⟨Set.mem_symmetricUnitSquare.mpr ⟨h.2, by linarith [h.1.2], by linarith [h.1.1]⟩, hp.2⟩
 
 theorem PLCrossSeamReading.not_nonempty_quarter_turn {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {chart : (ℝ × ℝ) × ℝ → M}
@@ -54,7 +54,7 @@ theorem PLCrossSeamReading.not_nonempty_quarter_turn {M : Type*} [TopologicalSpa
       have hqc : (Q.coord x).2 ∈ spliceCylinder :=
         ⟨bentArcNeg_subset_spliceSquare hq.1, hq.2⟩
       have heq := hchart (show ((1, 0), (0 : ℝ)) ∈ spliceCylinder by
-          norm_num [spliceCylinder, spliceSquare]) (rotate_mem_cylinder hqc)
+          norm_num [spliceCylinder, Set.symmetricUnitSquare]) (rotate_mem_cylinder hqc)
         (by simpa only [Function.comp_apply, crossSeamInclude, hcx] using
           ((R.reglued_eq (Or.inl hx)).symm.trans (Q.reglued_eq (Or.inr hxq))))
       have h1 := congrArg (fun p : (ℝ × ℝ) × ℝ => p.1.1) heq
@@ -66,7 +66,7 @@ theorem PLCrossSeamReading.not_nonempty_quarter_turn {M : Type*} [TopologicalSpa
       have hqc : (Q.coord y).2 ∈ spliceCylinder :=
         ⟨bentArcPos_subset_spliceSquare hq.1, hq.2⟩
       have heq := hchart (show ((0, -1), (0 : ℝ)) ∈ spliceCylinder by
-          norm_num [spliceCylinder, spliceSquare]) (rotate_mem_cylinder hqc)
+          norm_num [spliceCylinder, Set.symmetricUnitSquare]) (rotate_mem_cylinder hqc)
         (by simpa only [Function.comp_apply, crossSeamInclude, hcy] using
           ((R.reglued_eq (Or.inl hy)).symm.trans (Q.reglued_eq (Or.inl hyq))))
       have h1 := congrArg (fun p : (ℝ × ℝ) × ℝ => p.1.1) heq

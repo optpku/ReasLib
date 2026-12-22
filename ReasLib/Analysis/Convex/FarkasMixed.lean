@@ -45,8 +45,7 @@ private lemma mixed_coefficients_eq_sup {ι κ E : Type*} [Fintype ι] [Fintype 
     refine ⟨∑i, lam i • a i, ?_, ∑i, mu i • b i, ?_, rfl⟩
     · change (∑i, lam i • a i) ∈ Submodule.span ℝ (Set.range a)
       exact (Submodule.mem_span_range_iff_exists_fun ℝ).mpr ⟨lam, rfl⟩
-    · change (∑i, mu i • b i) ∈ Submodule.span {r : ℝ // 0 ≤ r} (Set.range b)
-      exact (Submodule.mem_span_range_iff_exists_fun {r : ℝ // 0 ≤ r}).mpr
+    · exact (Submodule.mem_span_range_iff_exists_fun {r : ℝ // 0 ≤ r}).mpr
         ⟨fun i => (⟨mu i, hm i⟩ : {r : ℝ // 0 ≤ r}), rfl⟩
   · rintro ⟨u, hu, v, hv, he⟩
     change u ∈ Submodule.span ℝ (Set.range a) at hu

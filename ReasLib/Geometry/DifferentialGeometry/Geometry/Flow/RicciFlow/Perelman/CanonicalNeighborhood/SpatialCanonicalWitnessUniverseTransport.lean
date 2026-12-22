@@ -444,7 +444,6 @@ private theorem secLower_image_of_isometryOn_lift (e : PartialDiffeomorph I3 I3 
 
 end Isometry
 
-
 section Transport
 
 variable {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold I3 ∞ N]
@@ -490,11 +489,6 @@ private theorem scaleMetric_isometryOn (e : PartialDiffeomorph I3 I3 N M ∞)
   rw [scaleMetric_inner, scaleMetric_inner, metricScalarAt_eq_of_isometryOn_lift e hiso hp,
     hiso z hz v w]
 
-omit [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N] in
-private theorem center_mem_neckWindow {eps : ℝ} (heps : 0 < eps) (c : Sphere 2) :
-    ((c, 0) : Cylinder) ∈ (univ ×ˢ Ioo (-eps⁻¹) eps⁻¹ : Set Cylinder) :=
-  ⟨trivial, neg_neg_of_pos (inv_pos.mpr heps), inv_pos.mpr heps⟩
-
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private def SpatialNeck.pushforwardLift {p : N} (nk : SpatialNeck h eps p) (e : PartialDiffeomorph I3 I3 N M ∞)
     (hiso : ∀ z ∈ e.source, ∀ v w : TangentSpace I3 z,
@@ -502,7 +496,7 @@ private def SpatialNeck.pushforwardLift {p : N} (nk : SpatialNeck h eps p) (e : 
     (hwin : ∀ z ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹, nk.map z ∈ e.source) :
     SpatialNeck g eps (e p) := by
   have hp : p ∈ e.source := by
-    have h0 := hwin _ (center_mem_neckWindow nk.eps_pos nk.center)
+    have h0 := hwin _ (Internal.center_mem_neckWindow nk.eps_pos nk.center)
     rwa [nk.center_eq] at h0
   have hQ : 0 < metricScalarAt g (e p) := by
     rw [metricScalarAt_eq_of_isometryOn_lift e hiso hp]
@@ -824,7 +818,7 @@ private def SpatialCanonicalAlternative.pushforwardLift {x : N} {V : Set N}
   have hx : x ∈ e.source := by
     cases A with
     | neck data =>
-      have h0 := hneck data rfl _ (center_mem_neckWindow data.neck.eps_pos data.neck.center)
+      have h0 := hneck data rfl _ (Internal.center_mem_neckWindow data.neck.eps_pos data.neck.center)
       rwa [data.neck.center_eq] at h0
     | cap data _ => exact hV (subset_union_left.trans data.union_eq.ge
         (interior_subset data.center_inside))
@@ -855,7 +849,6 @@ private def SpatialCanonicalAlternative.pushforwardLift {x : N} {V : Set N}
     exact .round hwhole (data.pushforwardLift e hiso hV)
 
 end Transport
-
 
 section WitnessTransport
 
@@ -959,14 +952,6 @@ private theorem SpatialCanonicalAlternative.pushforwardLift_eq_cap {x : N} {V : 
     exact ⟨data, deep, rfl, fun _ => rfl⟩
   | positive whole data sec => cases heq
   | round whole data => cases heq
-
-private theorem SpatialCanonicalWitness.domain_subset_of_ball_subset {x : N}
-    (W : SpatialCanonicalWitness h eps C1 C2 x) {S : Set N} {R : ℝ} (hR : 2 * W.radius < R)
-    (hsrc : riemannianClosedBallOf h x R ⊆ S) : W.domain.carrier ⊆ S := by
-  have hr : 0 < W.radius :=
-    (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  refine W.inside_ball.trans (fun y hy => hsrc ?_)
-  exact le_of_lt (lt_trans hy ((ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hR))
 
 omit [SigmaCompactSpace M] in
 private theorem SpatialCanonicalWitness.metricDistance_le_image {x : N}
@@ -1085,7 +1070,6 @@ private theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardLift {x :
   rfl
 
 end WitnessTransport
-
 
 section Corollaries
 

@@ -20,7 +20,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Family.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Family.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
 
-
 noncomputable section
 
 open Bundle Filter Manifold MeasureTheory Set
@@ -886,7 +885,7 @@ theorem liYauQuantity_evolution_identity
     have hqid_s := hqid s hs x
     have hvw : laplacianOfSmooth (I := I) g (hlogslice s (D.regular_subset hs)) x =
         chartVossWeylLaplacian (I := I) g α (f s) x :=
-      voss_weyl_laplacian_formula_pointwise (I := I) g α
+      voss_weyl_laplacian_formula_of_closed (I := I) g α
         (hlogslice s (D.regular_subset hs)) hxsrc
     change q s x = -chartVossWeylLaplacian (I := I) g α (f s) x
     rw [← hvw]
@@ -900,7 +899,7 @@ theorem liYauQuantity_evolution_identity
   have hdq' : deriv (fun s : ℝ => q s x) t = -laplacianOfSmooth (I := I) g hftslice x := by
     have hchart_eq : chartVossWeylLaplacian (I := I) g α
         (fun w : M => deriv (fun s : ℝ => f s w) t) x = laplacianOfSmooth (I := I) g hftslice x := by
-      exact (voss_weyl_laplacian_formula_pointwise (I := I) g α hftslice hxsrc).symm
+      exact (voss_weyl_laplacian_formula_of_closed (I := I) g α hftslice hxsrc).symm
     exact hdq.trans (congrArg Neg.neg hchart_eq)
   have hdq_laplacian : laplacianOfSmooth (I := I) g (hqslice t ht) x =
       -laplacianOfSmooth (I := I) g (laplacianOfSmooth_contMDiff (I := I) g (hlogslice t

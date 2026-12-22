@@ -70,7 +70,7 @@ def presentationProjection : presentationSheaf i ⟶ X.sheaf :=
 
 /-- Square-zero support gives surjectivity of the supplied closed immersion. -/
 theorem presentation_surjective : Function.Surjective i := by
-  letI : IsClosedImmersion i := hi.toIsFiniteOrderThickening.isClosedImmersion
+  let : IsClosedImmersion i := hi.toIsFiniteOrderThickening.isClosedImmersion
   have hsupport : i.ker.support = ⊤ := by
     rw [← Scheme.IdealSheafData.support_pow_succ i.ker 1, hi.ker_pow_succ]
     exact Scheme.IdealSheafData.support_bot

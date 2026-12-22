@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Sca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
@@ -501,21 +502,12 @@ lemma riemannOp_chartBasis_eq_chartRiemannCLM_basis [I.Boundaryless]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem chartRiemannBasisIdentity_holds [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    chartRiemannBasisIdentity (I := I) g x := by
-  rw [chartRiemannBasisIdentity_iff]
-  intro i j k
-  exact riemannOp_chartBasis_eq_chartRiemannCLM_basis (I := I) g x i j k
-
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
 theorem riemannOp_eq_chartRiemannCLM_apply [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (x : M) (v w u : TangentSpace I x) :
     riemannOp (cov := LeviCivita (I := I) g) x v w u =
       chartRiemannCLM (I := I) g x v w u :=
   riemannOp_eq_chartRiemannCLM_apply_of_basis_identity (I := I) g x
-    (chartRiemannBasisIdentity_holds (I := I) g x) v w u
+    (chartRiemannBasisIdentity_LeviCivita (I := I) g x) v w u
 
 end Connection
 end Geometry

@@ -29,7 +29,7 @@ lemma partrec_evalCoordinates : Partrec (fun p : Formula 5 × (Program × Progra
 
 abbrev VectorArgs := (Fin 3 → Formula 5) × (Program × Program) × ℚ
 
-def evaluateVector (p : VectorArgs) : Part RationalVector := do
+def evaluateVector (p : VectorArgs) : Part RationalTriple := do
   let b₀ ← (p.1 0).evalName (coordinateName p.2.1.1 p.2.1.2) (p.2.2 / 3)
   let b₁ ← (p.1 1).evalName (coordinateName p.2.1.1 p.2.1.2) (p.2.2 / 3)
   let b₂ ← (p.1 2).evalName (coordinateName p.2.1.1 p.2.1.2) (p.2.2 / 3)
@@ -50,7 +50,7 @@ end EffectiveProfile.Formula
 namespace RawMachine
 abbrev EvalArgs := RawInput × Program × Program × ℕ × MultiIndex × ℚ
 
-def evaluateForce (p : EvalArgs) : Part RationalVector := do
+def evaluateForce (p : EvalArgs) : Part RationalTriple := do
   let q ← readPoint p.2.2.1 0
   evaluateVector (fun i => (forceFormula p.1.1 p.1.2 (timeWindow q) i).mixed p.2.2.2.1 p.2.2.2.2.1,
     (p.2.1, p.2.2.1), p.2.2.2.2.2)
@@ -58,24 +58,24 @@ def evaluateForce (p : EvalArgs) : Part RationalVector := do
 attribute [local irreducible] forceFormula Formula.mixed Formula.diff Formula.bound Expr.bound
   runTyped coordinateName Formula.evalName Formula.evaluateVector
 
-lemma computable_evalExpressions : Computable (fun p : EvalArgs × RationalPoint =>
+lemma computable_evalExpressions : Computable (fun p : EvalArgs × RationalSpaceTimeTuple =>
     (fun i => (forceFormula p.1.1.1 p.1.1.2 (timeWindow p.2) i).mixed
       p.1.2.2.2.1 p.1.2.2.2.2.1)) := by
   apply computable_fin_lambda
   intro i
   have hf := computable_forceFormula.comp (show Computable
-    (fun p : EvalArgs × RationalPoint => (p.1.1, timeWindow p.2)) by
+    (fun p : EvalArgs × RationalSpaceTimeTuple => (p.1.1, timeWindow p.2)) by
       unfold timeWindow; fun_prop)
   have ha := (computable_fin_eval i).comp hf
   have hm := Formula.computable_mixed.comp (ha.pair (show Computable
-    (fun p : EvalArgs × RationalPoint => (p.1.2.2.2.1, p.1.2.2.2.2.1)) by fun_prop))
+    (fun p : EvalArgs × RationalSpaceTimeTuple => (p.1.2.2.2.1, p.1.2.2.2.2.1)) by fun_prop))
   exact hm.of_eq (fun _ => rfl)
 
 lemma partrec_evaluateForce : Partrec evaluateForce := by
   have h₀ := partrec_readPoint.comp (show Computable (fun p : EvalArgs =>
     (p.2.2.1, (0:ℕ))) by fun_prop)
   have h₁ := partrec_evaluateVector.comp (computable_evalExpressions.pair
-    (show Computable (fun p : EvalArgs × RationalPoint =>
+    (show Computable (fun p : EvalArgs × RationalSpaceTimeTuple =>
       ((p.1.2.1, p.1.2.2.1), p.1.2.2.2.2.2)) by fun_prop))
   exact (h₀.bind h₁.to₂).of_eq (fun _ => rfl)
 
@@ -90,7 +90,7 @@ end RawMachine
 abbrev EvalQuery := ℕ × ℕ × ℕ × ℕ × Program × ℕ
 abbrev EvalParameters := RawInput × Program
 
-noncomputable def evaluation (p : EvalParameters × EvalQuery) : Part RationalVector :=
+noncomputable def evaluation (p : EvalParameters × EvalQuery) : Part RationalTriple :=
   RawMachine.evaluateForce (p.1.1, p.1.2, p.2.2.2.2.2.1, p.2.1,
     ![p.2.2.1, p.2.2.2.1, p.2.2.2.2.1], (1/2 : ℚ)^p.2.2.2.2.2.2)
 

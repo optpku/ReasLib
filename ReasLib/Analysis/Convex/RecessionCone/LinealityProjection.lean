@@ -96,7 +96,7 @@ lemma preimage_image_eq_of_ker_eq_coordinateLineality
       calc
         π (x - y) = π x - π y := by simp
         _ = 0 := by
-          have hxy : π x = π y := by simpa [hy] using rfl
+          have hxy : π x = π y := by simp [hy]
           simp [hxy]
     have hxL : x - y ∈ L := by
       simpa [hker] using hkerxy
@@ -183,12 +183,12 @@ lemma projection_closed_finiteFaces_noLines
       refine ⟨x, hx, ?_⟩
       simp
     have hCconv' : Convex ℝ C' := hc.linear_image e.symm.toLinearMap
-    let hhome := (e.symm.toAffineEquiv).toHomeomorphOfFiniteDimensional
+    let hhome := e.symm.toContinuousLinearEquiv.toHomeomorph
     have hCclosed' : IsClosed C' := by
       have hclosed' :
           IsClosed ((hhome : _ → _) '' C) :=
         (hhome.isClosed_image (s := C)).2 hclosed
-      simpa [C', hhome, AffineEquiv.coe_toHomeomorphOfFiniteDimensional] using hclosed'
+      exact hclosed'
     have hCcl : closure C' = C' := hCclosed'.closure_eq
     have hlineal :
         ∀ z, z ≠ 0 → z ∈ Set.rayRecessionCone ℝ (closure C') → A z = 0 →
@@ -260,7 +260,7 @@ lemma projection_closed_finiteFaces_noLines
         · simp [A]
     have hclosedK' : IsClosed (e.symm '' K) := by
       simpa [hAeq] using hclosedA
-    let hhome' := (e.toAffineEquiv).toHomeomorphOfFiniteDimensional
+    let hhome' := e.toContinuousLinearEquiv.toHomeomorph
     have hclosedK'' :
         IsClosed ((hhome' : _ → _) '' (e.symm '' K)) :=
       (hhome'.isClosed_image (s := e.symm '' K)).2 hclosedK'
@@ -276,7 +276,8 @@ lemma projection_closed_finiteFaces_noLines
           refine ⟨x, hx, ?_⟩
           simp
         · simp
-    simpa [hKeq, hhome', AffineEquiv.coe_toHomeomorphOfFiniteDimensional] using hclosedK''
+    rw [← hKeq]
+    exact hclosedK''
   have hfacesK : {F : Set (Fin n → ℝ) | IsFace (𝕜 := ℝ) K F}.Finite := by
     let f : Set (Fin n → ℝ) → Set (Fin n → ℝ) := fun F => C ∩ π ⁻¹' F
     have hK : K = π '' C := rfl
@@ -371,7 +372,7 @@ lemma projection_closed_finiteFaces_noLines
           calc
             π (x + t • y) = π x + π (t • y) := by simp
             _ = π x + t • π y := by simp
-            _ = π x + t • y := by simpa [hpy]
+            _ = π x + t • y := by simp [hpy]
         have hxpre' : x + t • y ∈ π ⁻¹' K := by
           have : π (x + t • y) ∈ K := by
             simpa [hπ] using hxK'

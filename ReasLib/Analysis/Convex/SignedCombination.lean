@@ -28,7 +28,7 @@ theorem sum_mem_convexHull_range_union_neg_of_sum_abs_le_one {ι E : Type*}
     (a : ι → ℝ) (v : ι → E) (ha : ∑ i, |a i| ≤ 1) :
     (∑ i, a i • v i) ∈ convexHull ℝ (range v ∪ -range v) := by
   classical
-  letI : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
+  let : Invertible (2 : ℝ) := invertibleOfNonzero (by norm_num)
   let H := convexHull ℝ (range v ∪ -range v)
   have hc : Convex ℝ H := convex_convexHull ℝ _
   have hv (i : ι) : v i ∈ H := subset_convexHull ℝ _ (Or.inl (mem_range_self i))

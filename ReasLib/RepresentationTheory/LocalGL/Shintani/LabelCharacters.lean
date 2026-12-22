@@ -406,8 +406,9 @@ lemma exists_lift_brauerLift [IsAlgClosed K] : ∃ B : Hall k', Lift ℤ (brauer
   ((AlgHom.liftEquiv ..).1 IsAlgClosed.lift)).imp fun _ ↦ .imp (·.mem_virtualChars)
   (·.1))).choose_spec.sub ((h.mul .lift_constOne).sub h).mulMu) .lift_constOne,
   add_mul (brauerLift k θ).mulMu .. ▸ mul_apply_eq_zero_of_dim_lt (n := 0) (by
-  peel mul_apply_eq_zero_of_dim_lt e (one_sub_constOne_pow_eq_zero 1); simp_all [sub_eq_add_neg,
-    add_mul, mul_add, mulMu]; grind) nofun⟩
+  intro c hc
+  have := mul_apply_eq_zero_of_dim_lt e (one_sub_constOne_pow_eq_zero 1) c hc
+  simp_all [sub_eq_add_neg, add_mul, mul_add, mulMu]; grind) nofun⟩
   : ∃ J J', Lift (k' := k') ℤ J J' ∧ ∀ c, c.dim < m.succ → (greenCuspidal k θ + J :) c = 0).elim
   fun _ ⟨_, l⟩ ↦ (l.1 m).imp (by aesop)).choose_spec.mul .lift_constOne)⟩
 

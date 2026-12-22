@@ -67,7 +67,7 @@ theorem planeProjection_mixed {V : Velocity} (hV : ContDiff ℝ ∞ V)
       rfl
 
 def planarField (V : ℝ → Plane → Plane) : Space → Plane :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   fun x => V (x 2) (horizontal x)
 
 theorem planarField_slice {H : FieldExpr} (hH : H.Valid)

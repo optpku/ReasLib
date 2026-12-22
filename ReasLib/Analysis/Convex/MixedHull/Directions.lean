@@ -41,7 +41,7 @@ lemma mixedConvexHull_eq_of_direction_smul_cover
       rcases hpos d hdS₁' with ⟨d0, hd0S₁, t0, ht0, rfl⟩
       refine ⟨d0, hd0S₁, t * t0, ?_, ?_⟩
       · exact mul_nonneg ht (ht0)
-      · simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+      · simp [smul_smul]
     · intro x hx
       rcases hx with ⟨d, hdS₁, t, ht, rfl⟩
       exact ⟨d, hS₁ hdS₁, t, ht, rfl⟩
@@ -74,15 +74,14 @@ lemma mixedConvexHull_eq_of_direction_smul_cover
   have hrepr := mixedConvexHull_eq_conv_add_ray_eq_conv_add_cone (n := n) S₀ S₁
   calc
     mixedConvexHull (n := n) S₀ S₁' = convexHull ℝ (S₀ + ray n S₁') := hrepr'.1
-    _ = convexHull ℝ (S₀ + ray n S₁) := by simpa [hray]
+    _ = convexHull ℝ (S₀ + ray n S₁) := by simp [hray]
     _ = mixedConvexHull (n := n) S₀ S₁ := by symm; exact hrepr.1
 
 /-- Mixed convex hulls recede along their direction set. -/
 lemma rayRecessionCone_mixedConvexHull_contains
     {n : ℕ} {S₀ S₁ : Set (Fin n → ℝ)} :
     S₁ ⊆ Set.rayRecessionCone ℝ (mixedConvexHull S₀ S₁) := by
-  intro d hd x hx
-  intro t ht
+  intro d hd x hx t ht
   have hx' :
       x ∈ ⋂₀ {C : Set (Fin n → ℝ) |
         Convex ℝ C ∧ S₀ ⊆ C ∧

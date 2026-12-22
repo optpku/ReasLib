@@ -39,8 +39,8 @@ variable (𝒪 : Sheaf J CommRingCat.{w})
 /-- The underlying module-presheaf complex of a complex of module sheaves. -/
 abbrev underlyingComplex
     (K : CochainComplex (ringedSiteModuleCategory.{u, v, z, w} J 𝒪) ℤ) :
-    CochainComplex (PresheafOfModules.{z} (ringSheaf J 𝒪).obj) ℤ :=
-  ((SheafOfModules.forget (ringSheaf J 𝒪)).mapHomologicalComplex
+    CochainComplex (PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj) ℤ :=
+  ((SheafOfModules.forget (Sheaf.ringSheafOfComm 𝒪)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj K
 
 end SheafOfModules.RingedSite.ModuleSheafification

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.AlgebraicGeometry.AffineSpace
 public import ReasLib.AlgebraicGeometry.MultiplicativeGroup
 public import ReasLib.AlgebraicGeometry.Scheme.Algebraic
@@ -33,13 +34,9 @@ universe u
 
 namespace AlgebraicGeometry.AffineSpace
 
-/-- Affine line over a field `k`. -/
-abbrev affineLine (k : Type u) [Field k] : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 1); Spec (.of k))
-
 /-- Affine line over `Spec (.of k)`, as an object of the slice. -/
 abbrev affineLineOver (k : Type u) [Field k] : Over (Spec (.of k)) :=
-  Scheme.asOver (affineLine k) (Spec (.of k))
+  Scheme.asOver (Scheme.affineSpaceOfRing 1 k) (Spec (.of k))
 
 end AlgebraicGeometry.AffineSpace
 

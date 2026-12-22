@@ -53,15 +53,10 @@ variable {G B : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace B]
   {P : B → Type*} [∀ x, Torsor G (P x)] [∀ x, TopologicalSpace (P x)]
   [TopologicalSpace (TotalSpace G P)] [FiberBundle G P] [IsPrincipalBundle P]
 
-theorem apply_smul (e : Trivialization G (π G P)) [MemTrivializationAtlas e]
-    {x : B} (hx : x ∈ e.baseSet) (g : G) (p : P x) :
-    (e ⟨x, g • p⟩).2 = g * (e ⟨x, p⟩).2 :=
-  IsPrincipalBundle.trivialization_smul' e inferInstance x hx g p
-
 theorem apply_sdiv (e : Trivialization G (π G P)) [MemTrivializationAtlas e]
     {x : B} (hx : x ∈ e.baseSet) (p q : P x) :
     p /ₛ q = (e ⟨x, p⟩).2 / (e ⟨x, q⟩).2 := by
-  have h := e.apply_smul hx (p /ₛ q) q
+  have h := Bundle.IsPrincipalBundle.trivialization_smul' e inferInstance _ hx (p /ₛ q) q
   rw [sdiv_smul] at h
   rw [h, mul_div_cancel_right]
 
@@ -76,7 +71,7 @@ theorem smul_principalSection (e : Trivialization G (π G P))
   calc
     g • e.principalSection x = e.symm x (e ⟨x, g • e.principalSection x⟩).2 :=
       (e.symm_apply_apply_mk hx _).symm
-    _ = e.symm x g := by rw [e.apply_smul hx, e.principalSection_apply hx, mul_one]
+    _ = e.symm x g := by rw [Bundle.IsPrincipalBundle.trivialization_smul' e inferInstance _ hx, e.principalSection_apply hx, mul_one]
 
 theorem continuousOn_principalSection_sdiv
     (e e' : Trivialization G (π G P)) [MemTrivializationAtlas e] :

@@ -8,11 +8,13 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import ReasLib.AlgebraicGeometry.ProjectiveSpace.Coordinate
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib.RingTheory.Spectrum.Prime.Jacobson
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # The projective line
@@ -51,10 +53,7 @@ theorem toSpec_isSeparated : IsSeparated (toSpec R) := by
   dsimp [toSpec, ProjectiveSpace.toSpec]
   infer_instance
 
-/-- The affine line model used for the two standard projective-line charts. -/
-@[stacks 01JE "projective-line affine chart model"]
-abbrev affineLine : Scheme.{u} :=
-  𝔸(ULift.{u} (Fin 1); Spec (CommRingCat.of R))
+add_to_stacks 01JE "projective-line affine chart model" AlgebraicGeometry.Scheme.affineSpaceOfRing
 
 /-- The standard grading on the two-variable polynomial ring over `R`. -/
 @[stacks 01JE "projective-line grading"]
@@ -96,22 +95,22 @@ abbrev chartY : (scheme R).Opens :=
 
 /-- The concrete `X`-chart isomorphism with the affine-line model. -/
 @[stacks 01JE "first affine chart isomorphism"]
-noncomputable abbrev chartXIso : (chartX R).toScheme ≅ affineLine R :=
+noncomputable abbrev chartXIso : (chartX R).toScheme ≅ Scheme.affineSpaceOfRing 1 R :=
   ProjectiveSpace.CoordinateChart.iso (R := R) 1 0
 
 /-- The forward morphism of the concrete `X`-chart isomorphism to the affine-line model. -/
 @[stacks 01JE "first affine chart comparison"]
-noncomputable abbrev chartXComparison : (chartX R).toScheme ⟶ affineLine R :=
+noncomputable abbrev chartXComparison : (chartX R).toScheme ⟶ Scheme.affineSpaceOfRing 1 R :=
   (chartXIso R).hom
 
 /-- The concrete `Y`-chart isomorphism with the affine-line model. -/
 @[stacks 01JE "second affine chart isomorphism"]
-noncomputable abbrev chartYIso : (chartY R).toScheme ≅ affineLine R :=
+noncomputable abbrev chartYIso : (chartY R).toScheme ≅ Scheme.affineSpaceOfRing 1 R :=
   ProjectiveSpace.CoordinateChart.iso (R := R) 1 1
 
 /-- The forward morphism of the concrete `Y`-chart isomorphism to the affine-line model. -/
 @[stacks 01JE "second affine chart comparison"]
-noncomputable abbrev chartYComparison : (chartY R).toScheme ⟶ affineLine R :=
+noncomputable abbrev chartYComparison : (chartY R).toScheme ⟶ Scheme.affineSpaceOfRing 1 R :=
   (chartYIso R).hom
 
 private theorem chartComparison_toSpec (i : Fin 2) :
@@ -154,7 +153,7 @@ private theorem chartComparison_toSpec (i : Fin 2) :
 
 /-- The zero section of the affine-line model. -/
 @[stacks 01JE "affine-line zero section"]
-noncomputable def affineLineZero : Spec (CommRingCat.of R) ⟶ affineLine R :=
+noncomputable def affineLineZero : Spec (CommRingCat.of R) ⟶ Scheme.affineSpaceOfRing 1 R :=
   AffineSpace.homOfVector (𝟙 _) (fun _ ↦ 0)
 
 private theorem affineLineZero_spec :
@@ -181,7 +180,7 @@ private theorem affineLineZero_spec :
 
 /-- The unit section of the affine-line model. -/
 @[stacks 01JE "affine-line unit section"]
-noncomputable def affineLineOne : Spec (CommRingCat.of R) ⟶ affineLine R :=
+noncomputable def affineLineOne : Spec (CommRingCat.of R) ⟶ Scheme.affineSpaceOfRing 1 R :=
   AffineSpace.homOfVector (𝟙 _) (fun _ ↦ 1)
 
 /-- The canonical section `[1 : 0]` of the projective line, obtained from the affine zero
@@ -528,20 +527,20 @@ theorem zeroPoint_ne_infinityPoint : zeroPoint k ≠ infinityPoint k :=
 /-- The projective line over a field has infinitely many points. -/
 @[stacks 01JE "projective-line points are infinite"]
 instance infinite : Infinite (scheme k) := by
-  haveI : Infinite (PrimeSpectrum (Polynomial k)) := by
+  have : Infinite (PrimeSpectrum (Polynomial k)) := by
     by_contra h
-    haveI : Finite (PrimeSpectrum (Polynomial k)) := not_infinite_iff_finite.mp h
+    have : Finite (PrimeSpectrum (Polynomial k)) := not_infinite_iff_finite.mp h
     have hmax : (⊥ : Ideal (Polynomial k)).IsMaximal :=
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal ⟨⊥, Ideal.isPrime_bot⟩).mp
         isClosed_singleton
     exact Polynomial.not_isField k (Ring.isField_iff_maximal_bot.mpr hmax)
-  let e : affineLine k ≅ Spec (CommRingCat.of (Polynomial k)) :=
+  let e : Scheme.affineSpaceOfRing 1 k ≅ Spec (CommRingCat.of (Polynomial k)) :=
     AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k) ≪≫
       Scheme.Spec.mapIso
         (MvPolynomial.uniqueAlgEquiv k (ULift.{u} (Fin 1))).toRingEquiv.toCommRingCatIso.op.symm
   let f : Spec (CommRingCat.of (Polynomial k)) ⟶ scheme k :=
     e.inv ≫ (chartXIso k).inv ≫ (chartX k).ι
-  haveI : Infinite (Spec (CommRingCat.of (Polynomial k))) :=
+  have : Infinite (Spec (CommRingCat.of (Polynomial k))) :=
     ‹Infinite (PrimeSpectrum (Polynomial k))›
   exact Infinite.of_injective f f.isOpenEmbedding.injective
 

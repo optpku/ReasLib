@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Hessia
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -28,7 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -56,14 +54,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma smoothAddOfTwoSmooth
+lemma _root_.DifferentialGeometry.Analysis.Laplacian.BochnerPolarisedLpSmooth.contMDiff_phi_add_v
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x + v x) :=
   φ.contMDiff.add v.contMDiff
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma smoothSubOfTwoSmooth
+lemma _root_.DifferentialGeometry.Analysis.Laplacian.BochnerPolarisedLpSmooth.contMDiff_phi_sub_v
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x - v x) :=
   φ.contMDiff.sub v.contMDiff
@@ -76,9 +74,9 @@ theorem hessPairingChart_continuous
   classical
   unfold hessPairingChart
   have h1 := chartHessFrobeniusSq_continuous (I := I) g
-    (smoothAddOfTwoSmooth (I := I) φ v)
+    (BochnerPolarisedLpSmooth.contMDiff_phi_add_v (I := I) φ v)
   have h2 := chartHessFrobeniusSq_continuous (I := I) g
-    (smoothSubOfTwoSmooth (I := I) φ v)
+    (BochnerPolarisedLpSmooth.contMDiff_phi_sub_v (I := I) φ v)
   exact (h1.sub h2).div_const 4
 
 theorem hessPairingChart_memLp_two
@@ -90,21 +88,17 @@ theorem hessPairingChart_memLp_two
   exact (hessPairingChart_continuous (I := I) g φ v).memLp_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-noncomputable def smoothScalarToContMDiffMap
-    {g : SmoothRiemannianMetric I M} (v : SmoothScalar g) : C^∞⟮I, M; ℝ⟯ :=
-  ⟨v.toFun, v.smooth⟩
-
 noncomputable def hessPairingSmoothLp
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
   (hessPairingChart_memLp_two (I := I) g φ
-      (smoothScalarToContMDiffMap (I := I) (g := g) v)).toLp _
+      (SmoothScalar.toContMDiffMap (I := I) (g := g) v)).toLp _
 
 @[simp] lemma hessPairingSmoothLp_def
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
     hessPairingSmoothLp (I := I) (M := M) g φ v =
       (hessPairingChart_memLp_two (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)).toLp _ := rfl
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)).toLp _ := rfl
 
 lemma hessPairingSmoothLp_coeFn
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) :
@@ -112,7 +106,7 @@ lemma hessPairingSmoothLp_coeFn
         Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =ᵐ[
         riemannianVolumeMeasure (I := I) (M := M) g]
       (hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)) :=
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)) :=
   MemLp.coeFn_toLp _
 
 end HessianPairingChart

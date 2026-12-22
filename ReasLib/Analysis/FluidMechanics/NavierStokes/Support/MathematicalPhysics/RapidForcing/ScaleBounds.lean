@@ -13,10 +13,6 @@ open Set MeasureTheory
 namespace RapidForcing
 namespace ScaleData
 
-lemma weighted_geometric_summable (J : ℕ) :
-    Summable (fun n : ℕ => ((n : ℝ) + 3) ^ J * (1 / 2 : ℝ) ^ n) :=
-  ReasLib.summable_add_pow_mul_geometric 3 J (r := 1 / 2) (by norm_num)
-
 variable (d : ScaleData)
 
 lemma scaled_b_le_delta (n p : ℕ) (h : p + 1 ≤ n + 10) :
@@ -47,7 +43,7 @@ lemma velocity_coefficient_summable (J p : ℕ) :
     Summable (fun n : ℕ => ((n : ℝ) + 3) ^ J * (d.b n / d.δ n ^ p)) := by
   apply (summable_nat_add_iff p).mp
   refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_)
-    ((summable_nat_add_iff p).mpr (weighted_geometric_summable J))
+    ((summable_nat_add_iff p).mpr (ReasLib.summable_add_three_pow_mul_half_pow J))
   · exact mul_nonneg (by positivity)
       (div_nonneg (d.b_pos _).le (pow_nonneg (d.delta_nonneg _) _))
   · apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -58,7 +54,7 @@ lemma residual_coefficient_summable (J p : ℕ) :
       (d.b n / d.δ n ^ (p + 2) + d.b n ^ 2 / d.δ n ^ (p + 1))) := by
   apply (summable_nat_add_iff p).mp
   refine Summable.of_nonneg_of_le (fun n => ?_) (fun n => ?_)
-    ((summable_nat_add_iff p).mpr ((weighted_geometric_summable J).mul_left 2))
+    ((summable_nat_add_iff p).mpr ((ReasLib.summable_add_three_pow_mul_half_pow J).mul_left 2))
   · have hb := d.b_pos (n + p)
     have hδ := d.delta_pos (n + p)
     positivity

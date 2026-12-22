@@ -34,8 +34,8 @@ private theorem image_disk_eq_of_preserves_frontier
   have hru := hr.trans (hu.restrict (IsPLBall.isPolyhedron ⟨r, hr⟩) hSD)
   have himage : IsPLBall 2 (u '' S) := ⟨u ∘ r, hru⟩
   have hfr : frontier (u '' S) = frontier S := by
-    rw [← hru.image_stdSimplexBoundary_eq_frontier, image_comp,
-      hr.image_stdSimplexBoundary_eq_frontier, hfront]
+    rw [← hru.image_stdSimplexBoundary, image_comp,
+      hr.image_stdSimplexBoundary, hfront]
   calc
     u '' S = closure (inside (frontier (u '' S))) := by
       rw [← himage.interior_eq_inside_frontier, himage.closure_interior]
@@ -92,7 +92,7 @@ theorem exists_PL_four_spoke_disk_pseudoisotopy
     intro i j hij heq
     have hm : v i ∈ T i ∩ T j :=
       ⟨(harc i).right_mem, heq ▸ (harc j).right_mem⟩
-    exact ne_of_isArcBetween (harc i) ((hTT i j hij).subset hm).symm
+    exact Schoenflies.IsArcBetween.ne (harc i) ((hTT i j hij).subset hm).symm
   have huc : u c = c := by
     apply (hTT 0 1 (by decide)).subset
     exact ⟨(huT 0).subset ⟨c, (harc 0).left_mem, rfl⟩,
@@ -100,7 +100,7 @@ theorem exists_PL_four_spoke_disk_pseudoisotopy
   have hvf (i : Fin 4) : v i ∈ frontier D := ((hTf i).symm.subset rfl).2
   have huf : u '' frontier D = frontier D := by
     obtain ⟨r, hr⟩ := hD
-    rw [← hr.image_stdSimplexBoundary_eq_frontier, ← image_comp]
+    rw [← hr.image_stdSimplexBoundary, ← image_comp]
     exact (hr.trans hu).image_stdSimplexBoundary_congr hr
   have hpres : PreservesArcsAtFixedPairs (frontier D) u :=
     preservesArcsAtFixedPairs_of_three_fixed
@@ -195,7 +195,7 @@ theorem exists_PL_four_spoke_disk_pseudoisotopy
     {Sum.inl i, Sum.inr i, Sum.inl (i + 1)}
   have hboundary (i : Fin 4) :
       r i '' stdSimplexBoundary 2 = ⋃ e ∈ edges i, A e := by
-    rw [(hr i).image_stdSimplexBoundary_eq_frontier, (hS i).2]
+    rw [(hr i).image_stdSimplexBoundary, (hS i).2]
     simp only [edges, Finset.set_biUnion_insert, Finset.set_biUnion_singleton,
       A, Sum.elim_inl, Sum.elim_inr, union_assoc]
   have hincident (e : Fin 4 ⊕ Fin 4) : ∃ i, e ∈ edges i := by
@@ -218,7 +218,7 @@ theorem exists_PL_four_spoke_disk_pseudoisotopy
     | inr i => simpa only [ε, Sum.elim_inr, hδ1] using huv (i + 1)
   obtain ⟨Φ, hΦ, hΦ0, hΦ1, -, hΦA, hΦends⟩ :=
     exists_pl_cellular_disk_pseudoisotopy hr
-      (fun i j hij => (hr i).image_stdSimplexBoundary_eq_frontier.symm ▸ hSinter i j hij)
+      (fun i j hij => (hr i).image_stdSimplexBoundary.symm ▸ hSinter i j hij)
       hε hAinter edges hboundary hincident
       (fun i => by simpa only [huS] using hu.restrict (hS i).1.isPolyhedron (hsub i))
       huA hzero hone

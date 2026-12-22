@@ -14,7 +14,10 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Immersion
 public import Mathlib.CategoryTheory.Abelian.RightDerived
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRestriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
 public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
@@ -22,7 +25,6 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts
 public import ReasLib.CategoryTheory.Sites.LocallyBijective.Inverse
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.Over.Adjunction
 
 /-!

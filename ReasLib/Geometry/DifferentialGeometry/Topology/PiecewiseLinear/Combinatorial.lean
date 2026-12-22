@@ -96,12 +96,6 @@ theorem exists_face_superset_card_eq_finrank_succ [FiniteDimensional ℝ E]
     (hK.symm ▸ subset_closure) (hK ▸ hxK)
   exact ⟨t, ht, face_subset_of_mem_openSimplex_of_mem_convexHull K hs ht hx hxt, hcard⟩
 
-theorem mem_closedStar_self (K : Geometry.SimplicialComplex ℝ E) {v : E} (hv : {v} ∈ K.faces) :
-    v ∈ closedStar K v :=
-  mem_biUnion (x := ({v} : Finset E))
-    ⟨hv, subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v))⟩
-    (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v)))
-
 universe u
 
 variable {n : ℕ} {X : Type u} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin n)) X]

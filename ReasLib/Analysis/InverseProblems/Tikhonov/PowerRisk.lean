@@ -54,18 +54,6 @@ lemma powerSequence_le {scale decay : ℝ} (hscale : 0 < scale) (hdecay : 0 < de
     (by linarith [Nat.cast_nonneg (α := ℝ) k]) (by linarith)
   nlinarith
 
-/-- For positive `c` and `p`, the mesh `(α n / c)^(1/p)` tends to zero from
-above when the eventually positive parameter sequence `α` tends to zero. -/
-lemma rescaledStep_tendsto {α : ℕ → ℝ} {c p : ℝ} (hc : 0 < c) (hp : 0 < p)
-    (hα : Tendsto α atTop (𝓝 0)) (hαpos : ∀ᶠ n in atTop, 0 < α n) :
-    Tendsto (fun n ↦ (α n / c) ^ (1 / p)) atTop (𝓝[>] 0) := by
-  apply tendsto_nhdsWithin_iff.2
-  constructor
-  · have hdiv : Tendsto (fun n ↦ α n / c) atTop (𝓝 0) := by simpa using hα.div_const c
-    have ht := hdiv.rpow_const (p := 1 / p) (Or.inr (one_div_pos.2 hp).le)
-    simpa only [Real.zero_rpow (ne_of_gt (one_div_pos.2 hp))] using ht
-  · exact hαpos.mono fun n hn ↦ Real.rpow_pos_of_pos (div_pos hn hc) _
-
 /-- For positive spectral scale `c`, the cubic bias moment of power-law
 sequences is `b / c²` times the order-three kernel series at exponent `2 * p - q`
 and parameter `x / c`. -/
@@ -86,11 +74,11 @@ lemma biasMoment_eq {b c p q x : ℝ} (hc : 0 < c) :
   dsimp [powerSequence]
   have hden : c / ((k : ℝ) + 1) ^ p + x =
       (c / ((k : ℝ) + 1) ^ p) * (1 + x / c * ((k : ℝ) + 1) ^ p) := by
-    field_simp [hc.ne', hz] <;> ring
+    field_simp [hc.ne', hz]
   rw [Real.rpow_neg hi.le p, hpw, ← div_eq_mul_inv, hden, mul_pow]
   by_cases hzero : 1 + x / c * ((k : ℝ) + 1) ^ p = 0
   · simp [hzero]
-  · field_simp [hc.ne', hz, hzero] <;> ring
+  · field_simp [hc.ne', hz, hzero]
 
 /-- For positive spectral scale `c` and order `j` equal to two or three,
 the variance moment is `c / c^j` times the kernel series at exponent
@@ -111,11 +99,11 @@ lemma varianceMoment_eq {c p x : ℝ} (hc : 0 < c) (j : ℕ) (hj : j = 2 ∨ j =
   dsimp [powerSequence]
   have hden : c / ((k : ℝ) + 1) ^ p + x =
       (c / ((k : ℝ) + 1) ^ p) * (1 + x / c * ((k : ℝ) + 1) ^ p) := by
-    field_simp [hc.ne', hz] <;> ring
+    field_simp [hc.ne', hz]
   rw [Real.rpow_neg hi.le p, hpw, ← div_eq_mul_inv, hden, mul_pow]
   by_cases hzero : 1 + x / c * ((k : ℝ) + 1) ^ p = 0
   · rcases hj with rfl | rfl <;> simp [hzero]
-  · rcases hj with rfl | rfl <;> field_simp [hc.ne', hz, hzero] <;> ring
+  · rcases hj with rfl | rfl <;> field_simp [hc.ne', hz, hzero]
 
 /-- With positive scales, decay exponents exceeding one, and a positive
 regularization parameter `x`, the spectral risk splits into the quadratic
@@ -151,10 +139,10 @@ lemma risk_eq {b c p q δ x : ℝ} (hb : 0 < b) (hc : 0 < c)
     dsimp [powerSequence]
     have hden : c / ((k : ℝ) + 1) ^ p + x =
         (c / ((k : ℝ) + 1) ^ p) * (1 + x / c * ((k : ℝ) + 1) ^ p) := by
-      field_simp [hc.ne', hz] <;> ring
+      field_simp [hc.ne', hz]
     rw [Real.rpow_neg hi.le p, hpw, ← div_eq_mul_inv, hden, mul_pow]
     have hnonzero : 1 + x / c * ((k : ℝ) + 1) ^ p ≠ 0 := by positivity
-    field_simp [hc.ne', hz, hnonzero] <;> ring
+    field_simp [hc.ne', hz, hnonzero]
   rw [SeriesRisk.risk_eq_split ha hd hsa hsd hx, hbeq, mul_assoc]
 
 end TikhonovEstimation.PowerRisk

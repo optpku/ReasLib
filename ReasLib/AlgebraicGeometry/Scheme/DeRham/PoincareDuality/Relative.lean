@@ -63,7 +63,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 /-- The structure sheaf of the identity coefficient site, regarded as a module over itself. -/
 noncomputable abbrev structureModule (S : Scheme.{u}) :=
   SheafOfModules.RingedSite.unitModule (Opens.grothendieckTopology S)
-    (RingedSpace.DeRham.coefficients (𝟙 S : S ⟶ S).toLRSHom.toShHom)
+    (RingedSpace.pullbackCoefficients (𝟙 S : S ⟶ S).toLRSHom.toShHom)
 
 section UnitAction
 

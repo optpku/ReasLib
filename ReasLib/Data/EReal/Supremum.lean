@@ -93,12 +93,6 @@ lemma EReal.sSup_image2_add (A B : Set EReal) :
       exact ⟨(⟨a, ha⟩, ⟨b, hb⟩), rfl⟩
   rw [sSup_eq_iSup' A, sSup_eq_iSup' B, EReal.iSup_add_eq_iSup_prod, ← sSup_range, hRange]
 
-/-- The sum of two indexed suprema in `EReal` is the supremum over the product
-index of the pointwise sums. -/
-lemma ereal_iSup_add_eq_iSup_prod {α β : Type*} (u : α → EReal) (v : β → EReal) :
-    (⨆ a, u a) + ⨆ b, v b = ⨆ p : α × β, u p.1 + v p.2 :=
-  EReal.iSup_add_eq_iSup_prod u v
-
 /-- Adding a finite real constant commutes with taking an indexed supremum in `EReal`. -/
 lemma iSup_addRightEReal {ι : Sort*} (K : ℝ) (h : ι → EReal) :
     (⨆ i, h i + (K : EReal)) = (⨆ i, h i) + K := by
@@ -177,7 +171,6 @@ lemma erealPosMul_sub (α : ℝ) (hα : 0 < α) (a b : EReal) :
     exact_mod_cast hα.le
   rw [sub_eq_add_neg, EReal.left_distrib_of_nonneg_of_ne_top hαE (EReal.coe_ne_top α), mul_neg,
     sub_eq_add_neg]
-
 
 /-- Multiplication by a positive finite scalar commutes with the infimum of any indexed
 family of extended-real values, including an empty family. -/

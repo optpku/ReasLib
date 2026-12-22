@@ -21,7 +21,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : MeasurableSpace E3 := borel E3
 private local instance : BorelSpace E3 := ⟨rfl⟩
 private local instance (U : Opens E3) : MeasurableSpace U := borel U

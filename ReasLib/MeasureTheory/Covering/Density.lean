@@ -16,6 +16,7 @@ public import ReasLib.MeasureTheory.Measure.RadonNikodym
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 public import ReasLib.MeasureTheory.Measure.Haar.Average
+import ReasLib.Topology.Order.LimitAtInfinity
 
 /-!
 # Differentiation over translated dilates
@@ -38,11 +39,6 @@ namespace MeasureTheory
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {A C : Set E} {R : ℝ}
 
-private theorem tendsto_mul_right_nhdsGT_zero (hR : 0 < R) :
-    Tendsto (fun r : ℝ => r * R) (𝓝[>] 0) (𝓝[>] 0) := by
-  simp_rw [mul_comm _ R]
-  exact tendsto_iff_comap.mpr (comap_mulLeft_nhdsGT_zero hR).ge
-
 /-- Ball density of a locally finite measure at almost every point of a null set. -/
 theorem Measure.ae_tendsto_closedBall_div_pow_of_measure_zero
     (μ ν : Measure E) [IsLocallyFiniteMeasure μ] [ν.IsAddHaarMeasure]
@@ -54,7 +50,7 @@ theorem Measure.ae_tendsto_closedBall_div_pow_of_measure_zero
     Measure.rnDeriv_ae_eq_zero_restrict_of_measure_zero (ν := ν) hA] with x hx hz
   rw [show μ.rnDeriv ν x = 0 from hz] at hx
   have hr := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp
-    (hx.comp (tendsto_mul_right_nhdsGT_zero hR))
+    (hx.comp (Real.Internal.tendsto_mul_right_nhdsGT_zero hR))
   let c := R ^ Module.finrank ℝ E * ν.real (ball 0 1)
   have h : Tendsto (fun r => (μ (closedBall x (r * R)) /
       ν (closedBall x (r * R))).toReal * c) (𝓝[>] 0) (𝓝 0) := by
@@ -112,7 +108,7 @@ theorem LocallyIntegrable.ae_tendsto_setAverage_translated_smul
   exact hf.ae_tendsto_setAverage_of_subset_closedBall
     (ι := ℝ) (S := fun x (r : ℝ) => ({x} : Set E) + r • C) (δ := fun r => r * R)
     (K := R ^ Module.finrank ℝ E * ν.real (ball 0 1) / ν.real C)
-    (tendsto_mul_right_nhdsGT_zero hR) (translated_smul_comparison ν hRC hR hv)
+    (Real.Internal.tendsto_mul_right_nhdsGT_zero hR) (translated_smul_comparison ν hRC hR hv)
 
 end MeasureTheory
 
@@ -132,9 +128,6 @@ theorem MeasureTheory.Measure.ae_tendsto_closedBall_density_zero
 /-- For a locally finite measure on `ℝ^d`, the normalized masses of the translated
 dilates of a bounded open convex set `C` containing `0` converge to `0` at Lebesgue-almost every
 point of a `μ`-null set. -/
-@[deprecated_arg hC_convex _hC_convex (since := "2026-12-15"),
-  deprecated_arg hC_open _hC_open (since := "2026-12-15"),
-  deprecated_arg h0C _h0C (since := "2026-12-15")]
 theorem MeasureTheory.Measure.ae_tendsto_translated_smul_density_zero
     {d : ℕ} (μ : Measure (Fin d → ℝ)) [IsLocallyFiniteMeasure μ]
     {A C : Set (Fin d → ℝ)}
@@ -152,7 +145,6 @@ namespace MeasureTheory
 /-- For a locally integrable function on `ℝ^d`, the averages over the dilates
 `x + r C` of an open bounded convex set `C` containing `0` converge almost everywhere to the value
 `f x` as `r ↓ 0`. -/
-@[deprecated_arg hC_convex _hC_convex (since := "2026-12-15")]
 theorem LocallyIntegrable.ae_tendsto_average_translated_smul {d : ℕ}
     {f : (Fin d → ℝ) → ℝ} (hf : LocallyIntegrable f volume)
     {C : Set (Fin d → ℝ)} (hC_open : IsOpen C) (_hC_convex : Convex ℝ C)

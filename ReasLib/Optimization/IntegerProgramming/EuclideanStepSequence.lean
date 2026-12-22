@@ -28,14 +28,6 @@ open scoped Matrix
 
 namespace Int
 
-/-- the defining Euclidean
-remainder is the floor remainder. -/
-private lemma euclideanStepRemainder_eq_fmod_self (a b : ℤ) :
-    Int.euclideanStepRemainder a b = Int.fmod a b := by
-  -- The two definitions differ only in the order of the integer product.
-  rw [Int.euclideanStepRemainder, Int.fmod_def]
-  rw [mul_comm b (Int.fdiv a b)]
-
 /-- right multiplication by
 one step matrix performs the Euclidean update on a row. -/
 private lemma vecMul_euclideanStepMatrix_eq (a b : ℤ) :
@@ -108,7 +100,7 @@ has floor remainder of strictly smaller absolute value. -/
 private lemma euclideanStepRemainder_natAbs_lt (a b : ℤ) (hb : b ≠ 0) :
     Int.natAbs (Int.euclideanStepRemainder a b) < Int.natAbs b := by
   -- Move to the canonical floor remainder and compare the corresponding integer absolute values.
-  rw [euclideanStepRemainder_eq_fmod_self]
+  rw [Int.euclideanStepRemainder_eq_fmod]
   apply Int.ofNat_lt.mp
   simp only [Int.natCast_natAbs]
   rcases lt_or_gt_of_ne hb with hbNeg | hbPos
@@ -290,7 +282,6 @@ theorem euclideanStepSequence_int_inverse
   refine ⟨(Int.euclideanStepProduct n ab)⁻¹, ?_, ?_⟩
   · exact Matrix.mul_nonsing_inv (Int.euclideanStepProduct n ab) hdet
   · exact Matrix.nonsing_inv_mul (Int.euclideanStepProduct n ab) hdet
-
 
 end Int
 end

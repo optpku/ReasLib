@@ -42,7 +42,7 @@ private theorem radial_components
   simp only [b.inner_eq_ite, inner_radial_orthonormalBasis b hb]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [Dim3Reaction.rm, Dim3Reaction.ricciFromSectional3, Dim3Reaction.sc,
-      Dim3Reaction.kd] <;> field_simp <;> ring
+      DifferentialGeometry.Geometry.Curvature.delta3] <;> field_simp <;> ring
 
 theorem metricAlgebraicCurvatureTensorAt_radialBilinearField_nonnegative
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) E3) {a : ℝ → ℝ} {x : E3}
@@ -120,6 +120,6 @@ theorem metricAlgebraicCurvatureTensorAt_nonnegative_of_constant_sectional_numer
   simp only [hB]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [Dim3Reaction.rm, Dim3Reaction.ricciFromSectional3, Dim3Reaction.sc,
-      Dim3Reaction.kd] <;> ring
+      DifferentialGeometry.Geometry.Curvature.delta3] <;> ring
 
 end DifferentialGeometry.Geometry.Riemannian

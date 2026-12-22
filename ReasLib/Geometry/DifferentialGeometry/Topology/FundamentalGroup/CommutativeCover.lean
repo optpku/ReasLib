@@ -23,9 +23,9 @@ theorem simplyConnectedSpace_or_of_open_cover_of_isMulCommutative
   by_contra hn
   obtain ⟨hUn, hVn⟩ := not_or.mp hn
   obtain ⟨a, ha⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace
-    hUn (leftBasepoint U x hx.1)
+    hUn (subsetBasepoint U x hx.1)
   obtain ⟨b, hb⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace
-    hVn (rightBasepoint V x hx.2)
+    hVn (subsetBasepoint V x hx.2)
   let G := fundamentalGroupFactor U V x hx
   let wa : Monoid.CoprodI.Word G := Monoid.CoprodI.Word.cons (i := false) a
     .empty (by simp [Monoid.CoprodI.Word.fstIdx, Monoid.CoprodI.Word.empty]) ha

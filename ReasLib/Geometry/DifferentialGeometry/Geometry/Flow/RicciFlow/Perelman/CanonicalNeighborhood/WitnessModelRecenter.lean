@@ -87,7 +87,7 @@ theorem WindowedModelWitness.eventually_recentered_model
         (by change (0 : ℝ) ≤ 0; exact le_rfl) z
       IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
         riemannianClosedBallOf (I := I3) (A.S.base.metric 0)
-          A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
+          A.basepoint (Real.invSqrt eps + 1) ⊆ W.embedding.source := by
   let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp [ThreeSpace]⟩
   have hcomplete : RiemannianMetricComplete (I := I3) (W.model.S.base.metric 0) := by
     refine ⟨?_⟩
@@ -97,7 +97,7 @@ theorem WindowedModelWitness.eventually_recentered_model
     exact (metricScalar_smooth (W.model.S.base.metric 0)).continuous.continuousAt
   have hbase : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   filter_upwards [eventually_scaled_closedBall_subset (W.model.S.base.metric 0)
-    hcomplete W.model.basepoint (by unfold modelRadius; positivity)
+    hcomplete W.model.basepoint (by unfold Real.invSqrt; positivity)
     W.embedding.open_source W.buffered_ball (fun z => W.model.S.scalar 0 z)
     hscalar hbase] with z hz
   obtain ⟨hQ, hball⟩ := hz
@@ -109,7 +109,7 @@ theorem WindowedModelWitness.eventually_recentered_model
       (by change (0 : ℝ) ≤ 0; exact le_rfl) z rfl, ?_⟩
   change riemannianClosedBallOf (I := I3)
     (rescaledMetric W.model.S 0 (W.model.S.scalar 0 z) hQ 0) z
-    (modelRadius eps + 1) ⊆ W.embedding.source
+    (Real.invSqrt eps + 1) ⊆ W.embedding.source
   simpa only [rescaledMetric, parabolicTime_zero] using hball
 
 
@@ -123,7 +123,7 @@ theorem WindowedModelWitness.eventually_recentered_model_at_source [T2Space M]
         IsAncientKappaSolution kappa A ∧ PointedFlowScalarAtBase A 1 ∧
           W.embedding A.basepoint = y ∧
           riemannianClosedBallOf (I := I3) (A.S.base.metric 0)
-            A.basepoint (modelRadius eps + 1) ⊆ W.embedding.source := by
+            A.basepoint (Real.invSqrt eps + 1) ⊆ W.embedding.source := by
   have hp : W.model.basepoint ∈ W.embedding.source := by
     apply W.buffered_ball
     change riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint W.model.basepoint ≤ _

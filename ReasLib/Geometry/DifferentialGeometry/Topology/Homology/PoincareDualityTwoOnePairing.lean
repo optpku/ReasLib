@@ -106,6 +106,4 @@ theorem nonempty_linearEquiv_homologyTwo_compl_singleton_sphereThree_dual
       SphereThree v).mp
     (noncompactPoincareDualityTwoOne_sphereThree_compl_singleton v)
 
-alias subsingleton_integralSingularHomology_two_compl_singleton_sphereThree := _root_.DifferentialGeometry.Topology.subsingleton_integralSingularHomology_two_sphereThree_compl_singleton
-
 end DifferentialGeometry.Topology

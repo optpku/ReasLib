@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Perfect
 public import ReasLib.Combinatorics.SimpleGraph.Cubic
+import all ReasLib.Optimization.IntegerProgramming.MatchingPolytope
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.Tactic.Choose
@@ -38,14 +39,7 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V) [Fintype V]
 
-/-- Evaluating a weighted sum of edge vectors at one edge gives the weighted sum of
-the values at that edge. -/
-private lemma weighted_sum_apply {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → G.edgeSet → ℝ)
-    {x : G.edgeSet → ℝ} (hx : ∑ i, w i • z i = x) (e : G.edgeSet) :
-    ∑ i, w i * z i e = x e := by
-  -- Apply the vector identity at the single coordinate `e`.
-  simpa [Pi.smul_apply, smul_eq_mul] using congrFun hx e
-
+omit [Fintype V] in
 /-- In a perfect matching, two matched edges incident to the same vertex
 must coincide. -/
 private lemma edge_eq_of_incident_in_perfectMatching {M : G.Subgraph} (hM : M.IsPerfectMatching)
@@ -68,6 +62,7 @@ private lemma edge_eq_of_incident_in_perfectMatching {M : G.Subgraph} (hM : M.Is
     _ = s(u, Sym2.Mem.other hu_f) := by rw [hf_other]
     _ = f.1 := Sym2.other_spec hu_f
 
+omit [Fintype V] in
 /-- If a perfect matching omits an edge `e`, then at each endpoint of
 `e` the matching uses a different incident edge. -/
 private lemma exists_matched_edge_at_endpoint_of_absent_edge {M : G.Subgraph} (hM : M.IsPerfectMatching)

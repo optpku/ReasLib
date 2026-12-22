@@ -8,7 +8,9 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Big
+public import Mathlib.AlgebraicGeometry.Sites.Etale
+public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 import Mathlib.Tactic.CrossRefAttribute
 
 /-!
@@ -36,14 +38,14 @@ variable {S T : Scheme.{u}}
 
 /-- Restriction to small étale objects commutes with base change on the big étale slices. -/
 private noncomputable def pullbackRelocalizationIso (f : T ⟶ S) :
-    relocalizationFunctor (𝟙 S) ⋙ Big.pullback f ≅
+    relocalizationFunctor (𝟙 S) ⋙ Over.pullback f ≅
       smallEtalePullback f ⋙ relocalizationFunctor (𝟙 T) :=
   let forget (X : Scheme.{u}) := Scheme.Etale.forget X
-  Functor.associator (forget S) (Over.map (𝟙 S)) (Big.pullback f) ≪≫
+  Functor.associator (forget S) (Over.map (𝟙 S)) (Over.pullback f) ≪≫
     Functor.isoWhiskerLeft (forget S)
-      (Functor.isoWhiskerRight (Over.mapId S) (Big.pullback f) ≪≫
-        Functor.leftUnitor (Big.pullback f)) ≪≫
-    (show forget S ⋙ Big.pullback f ≅ smallEtalePullback f ⋙ forget T from
+      (Functor.isoWhiskerRight (Over.mapId S) (Over.pullback f) ≪≫
+        Functor.leftUnitor (Over.pullback f)) ≪≫
+    (show forget S ⋙ Over.pullback f ≅ smallEtalePullback f ⋙ forget T from
       Iso.refl _) ≪≫
     Functor.isoWhiskerLeft (smallEtalePullback f)
       ((Functor.rightUnitor (forget T)).symm ≪≫

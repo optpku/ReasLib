@@ -120,9 +120,6 @@ def moserTimeWidth (a τ : ℝ) (k : ℕ) : ℝ :=
 def moserUpperTimeLevel (τ b : ℝ) (k : ℕ) : ℝ :=
   τ + (b - τ) * (2 : ℝ)⁻¹ ^ k
 
-def moserUpperTimeWidth (τ b : ℝ) (k : ℕ) : ℝ :=
-  (b - τ) * (2 : ℝ)⁻¹ ^ (k + 1)
-
 @[simp]
 theorem moserTimeLevel_zero (a τ : ℝ) :
     moserTimeLevel a τ 0 = a := by
@@ -149,22 +146,14 @@ theorem moserUpperTimeLevel_zero (τ b : ℝ) :
 
 theorem moserUpperTimeLevel_sub_succ (τ b : ℝ) (k : ℕ) :
     moserUpperTimeLevel τ b k - moserUpperTimeLevel τ b (k + 1) =
-      moserUpperTimeWidth τ b k := by
-  simp only [moserUpperTimeLevel, moserUpperTimeWidth, pow_succ]
+      moserTimeWidth τ b k := by
+  simp only [moserUpperTimeLevel, moserTimeWidth, pow_succ]
   ring
-
-theorem moserUpperTimeWidth_pos {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
-    0 < moserUpperTimeWidth τ b k := by
-  exact mul_pos (sub_pos.mpr hτb) (pow_pos (by norm_num) _)
-
-theorem moserUpperTimeWidth_inv (τ b : ℝ) (k : ℕ) :
-    (moserUpperTimeWidth τ b k)⁻¹ = (2 : ℝ) ^ (k + 1) / (b - τ) := by
-  simp only [moserUpperTimeWidth, mul_inv_rev, ← inv_pow, inv_inv, div_eq_mul_inv]
 
 theorem moserUpperTimeLevel_sub_succ_inv (τ b : ℝ) (k : ℕ) :
     (moserUpperTimeLevel τ b k - moserUpperTimeLevel τ b (k + 1))⁻¹ =
       (2 : ℝ) ^ (k + 1) / (b - τ) := by
-  rw [moserUpperTimeLevel_sub_succ, moserUpperTimeWidth_inv]
+  rw [moserUpperTimeLevel_sub_succ, moserTimeWidth_inv]
 
 theorem moserUpperTimeLevel_sub_succ_inv_le_mul_pow
     {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
@@ -182,7 +171,7 @@ theorem moserUpperTimeLevel_sub_succ_inv_le_mul_pow
 theorem moserUpperTimeLevel_succ_lt {τ b : ℝ} (hτb : τ < b) (k : ℕ) :
     moserUpperTimeLevel τ b (k + 1) < moserUpperTimeLevel τ b k := by
   rw [← sub_pos, moserUpperTimeLevel_sub_succ]
-  exact moserUpperTimeWidth_pos hτb k
+  exact moserTimeWidth_pos hτb k
 
 theorem moserUpperTimeLevel_strictAnti {τ b : ℝ} (hτb : τ < b) :
     StrictAnti (moserUpperTimeLevel τ b) := by

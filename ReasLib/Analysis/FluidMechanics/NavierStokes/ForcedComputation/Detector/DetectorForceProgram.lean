@@ -59,7 +59,7 @@ theorem forcePrefixLength_bound {t : ℝ} (q : ℚ) (hq : |t - (q : ℝ)| ≤ 1)
   linarith [(abs_le.mp hq).2]
 
 def evaluateDetectorForce (H : FieldExpr) (hH : H.Valid) (C L : ℕ)
-    (α : List (Fin 4)) (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (α : List (Fin 4)) (a : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   let N := forcePrefixLength (a 0).1
   (forcePrefixExpression H C L N).evaluate (forcePrefixExpression_valid hH C L N)
     α a ε hε

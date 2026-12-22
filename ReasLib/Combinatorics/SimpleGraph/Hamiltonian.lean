@@ -51,8 +51,7 @@ lemma exists_spanning_cycle_of_connected_isCycles {W : Type*}
   | h v w =>
       let c : H.ConnectedComponent := H.connectedComponentMk v
       have hv : v ∈ c.supp := by
-        simpa [c] using
-          (SimpleGraph.ConnectedComponent.connectedComponentMk_mem (G := H) (v := v))
+        simp [c]
       have hneigh : (H.neighborSet v).Nonempty := ⟨w, by simpa using he⟩
       have hc_supp : c.supp = Set.univ := by
         ext x
@@ -328,7 +327,7 @@ lemma hamiltonianCycleSpanning_adj_iff_finRotate {W : Type*} (H : SimpleGraph W)
     · intro hkl
       exact hgetVert_inj hkl
     · intro hkl
-      simpa [hkl]
+      simp [hkl]
   have hgetVert_eq_start_iff {k : Fin p.length} :
       p.getVert k = v ↔ k = zero := by
     constructor
@@ -338,7 +337,7 @@ lemma hamiltonianCycleSpanning_adj_iff_finRotate {W : Type*} (H : SimpleGraph W)
       · exact Fin.ext (by simpa [zero] using hk0)
       · exact False.elim (Nat.ne_of_lt k.is_lt hklen)
     · intro hk
-      simpa [hk, zero]
+      simp [hk, zero]
   have hsub :
       p.toSubgraph.Adj (p.getVert i) (p.getVert j) ↔ (cycleGraph p.length).Adj i j := by
     by_cases hi0 : i = zero

@@ -21,7 +21,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def puncturedSpace : Opens E3 := ⟨{0}ᶜ, isOpen_compl_singleton⟩
 

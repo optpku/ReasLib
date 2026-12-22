@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
   (c d c' d' : BallChart 3 (𝓡 3) M)

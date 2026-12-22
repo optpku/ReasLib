@@ -678,17 +678,3 @@ end ReasLib.Optimization.Algorithms.Subgradient.Bounds
 export ReasLib.Optimization.Algorithms.Subgradient.Bounds
   (dual_projected_subgradient_multiplier_norm_bound
    dual_projected_subgradient_multiplier_norm_bound_def)
-
-@[simp] theorem dual_projected_subgradient_multiplier_norm_bound_def
-    {E : Type u} {m : ℕ} [NeZero m]
-    (f : E → ℝ) (fOpt qOpt : ℝ) (g : Fin m → E → ℝ) (xBar : E)
-    (L γ₀ : ℝ) (lam0 : Fin m → NNReal) :
-    dual_projected_subgradient_multiplier_norm_bound f fOpt qOpt g xBar L γ₀ lam0 =
-      max
-        (‖dual_projected_subgradient_multiplier_vector lam0‖ +
-          2 * ((f xBar - fOpt) / strict_feasibility_margin g xBar))
-        ((f xBar - qOpt) / strict_feasibility_margin g xBar +
-          γ₀ * L / (2 * strict_feasibility_margin g xBar) +
-          2 * ((f xBar - fOpt) / strict_feasibility_margin g xBar) + γ₀) := by
-  exact ReasLib.Optimization.Algorithms.Subgradient.Bounds.dual_projected_subgradient_multiplier_norm_bound_def
-    f fOpt qOpt g xBar L γ₀ lam0

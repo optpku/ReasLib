@@ -19,7 +19,7 @@ lemma magnitude (d : ℕ) [NeZero d] (o : NumericOp) (x : Fin d → ℝ)
   have hB := hb b'
   fin_cases j <;>
     dsimp +instances only [real, bound, boundCase, tag, rat, left, right, Valid] at hv ⊢
-  · exact rat_abs_le_num r
+  · exact Rat.abs_cast_le_natAbs_num r
   · exact hi _
   · simpa only [Nat.cast_add] using (abs_add_le _ _).trans (add_le_add hA hB)
   · simpa only [Nat.cast_mul, abs_mul] using mul_le_mul hA hB (abs_nonneg _) (by positivity)

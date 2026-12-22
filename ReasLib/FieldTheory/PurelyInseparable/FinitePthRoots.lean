@@ -36,16 +36,16 @@ theorem existsFinitePurelyInseparableExtensionWithPthRoots
           ∀ a ∈ C, ∃ b : k', b ^ p = algebraMap k k' a := by
   classical
   -- Local instance justification (proof-local temporary data): use the canonical algebra map from the base field into its characteristic-`p` perfect closure.
-  letI : Algebra k (PerfectClosure k p) := (PerfectClosure.of k p).toAlgebra
+  let : Algebra k (PerfectClosure k p) := (PerfectClosure.of k p).toAlgebra
   -- Local instance justification (proof-local temporary data): expose the perfect-closure Frobenius radical property needed to obtain pure inseparability.
-  letI : IsPRadical (algebraMap k (PerfectClosure k p)) p := by
+  let : IsPRadical (algebraMap k (PerfectClosure k p)) p := by
     change IsPRadical (PerfectClosure.of k p) p
     exact PerfectClosure.isPRadical (K := k) (p := p)
   -- Local instance justification (proof-local temporary data): view the perfect closure as a purely inseparable extension while constructing a finite intermediate subfield.
-  letI : IsPurelyInseparable k (PerfectClosure k p) :=
+  let : IsPurelyInseparable k (PerfectClosure k p) :=
     IsPRadical.isPurelyInseparable (K := k) (L := PerfectClosure k p) p
   -- Local instance justification (proof-local temporary data): finite generation of the adjoin uses algebraicity of the ambient perfect-closure extension.
-  letI : Algebra.IsAlgebraic k (PerfectClosure k p) :=
+  let : Algebra.IsAlgebraic k (PerfectClosure k p) :=
     IsPurelyInseparable.isAlgebraic k (PerfectClosure k p)
   let root : k → PerfectClosure k p := fun a ↦
     Classical.choose (surjective_frobenius (PerfectClosure k p) p (algebraMap k (PerfectClosure k p) a))

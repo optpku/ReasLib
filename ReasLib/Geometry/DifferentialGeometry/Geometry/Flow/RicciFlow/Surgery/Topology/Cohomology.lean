@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 import Mathlib.CategoryTheory.Abelian.Ext
 import Mathlib.Algebra.Homology.Opposite
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -19,7 +20,7 @@ universe u
 
 abbrev IntegralCochains (X : Type u) [TopologicalSpace X] :
     CochainComplex (ModuleCat.{u} ℤ) ℕ :=
-  (IntegralChains X).linearYonedaObj ℤ integralCoefficients
+  (IntegralChains X).linearYonedaObj ℤ integralSingularCoefficients
 
 
 abbrev IntegralCohomology (X : Type u) [TopologicalSpace X] (n : ℕ) : ModuleCat.{u} ℤ :=
@@ -28,7 +29,7 @@ abbrev IntegralCohomology (X : Type u) [TopologicalSpace X] (n : ℕ) : ModuleCa
 
 def integralCochainsFunctor : TopCat.{u}ᵒᵖ ⥤ CochainComplex (ModuleCat.{u} ℤ) ℕ :=
   (integralChainsFunctor ⋙
-    (((linearYoneda ℤ (ModuleCat.{u} ℤ)).obj integralCoefficients).rightOp.mapHomologicalComplex
+    (((linearYoneda ℤ (ModuleCat.{u} ℤ)).obj integralSingularCoefficients).rightOp.mapHomologicalComplex
       (ComplexShape.down ℕ))).op ⋙
     HomologicalComplex.unopFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ)
 
@@ -69,9 +70,9 @@ theorem integralCohomologyMap_comp (n : ℕ) (f : C(X, Y)) (g : C(Y, Z)) :
 
 def integralCochainHomotopy {f g : C(X, Y)} (h : ContinuousMap.Homotopy f g) :
     Homotopy (integralCochainMap f) (integralCochainMap g) :=
-  ((((linearYoneda ℤ (ModuleCat.{u} ℤ)).obj integralCoefficients).rightOp).mapHomotopy
+  ((((linearYoneda ℤ (ModuleCat.{u} ℤ)).obj integralSingularCoefficients).rightOp).mapHomotopy
     ((show TopCat.Homotopy (TopCat.ofHom f) (TopCat.ofHom g) from h).singularChainComplexFunctorObjMap
-      integralCoefficients)).unop
+      integralSingularCoefficients)).unop
 
 
 theorem integralCohomologyMap_homotopic (n : ℕ) {f g : C(X, Y)}

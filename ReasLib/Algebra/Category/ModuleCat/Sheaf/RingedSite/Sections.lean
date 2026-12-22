@@ -35,8 +35,8 @@ variable (𝒪 : Sheaf J CommRingCat.{max u v})
 
 /-- Restrict a section of a module sheaf along a morphism in the underlying site. -/
 def sectionRestriction {U V : C} (f : V ⟶ U) (ℱ : ringedSiteModuleCategory J 𝒪) :
-    (SheafOfModules.evaluation (ringSheaf J 𝒪) (op U)).obj ℱ →
-      (SheafOfModules.evaluation (ringSheaf J 𝒪) (op V)).obj ℱ :=
-  ((SheafOfModules.toSheaf (ringSheaf J 𝒪)).obj ℱ).1.map f.op
+    (SheafOfModules.evaluation (Sheaf.ringSheafOfComm 𝒪) (op U)).obj ℱ →
+      (SheafOfModules.evaluation (Sheaf.ringSheafOfComm 𝒪) (op V)).obj ℱ :=
+  ((SheafOfModules.toSheaf (Sheaf.ringSheafOfComm 𝒪)).obj ℱ).1.map f.op
 
 end SheafOfModules.RingedSite

@@ -39,23 +39,7 @@ structure MetricPotentialVariationPath
   metricBase : connectionFamily.metric base = g
   potentialBase : potentialPath base = potential
 
-namespace MetricPotentialVariationPath
-
-variable {g : SmoothRiemannianMetric I M} {potential : M -> Real}
-
-omit [FiniteDimensional ℝ E] in
-@[simp] theorem metric_base
-    (path : MetricPotentialVariationPath (I := I) g potential) :
-    path.connectionFamily.metric path.base = g :=
-  path.metricBase
-
-omit [FiniteDimensional ℝ E] in
-@[simp] theorem potential_base
-    (path : MetricPotentialVariationPath (I := I) g potential) :
-    path.potentialPath path.base = potential :=
-  path.potentialBase
-
-end MetricPotentialVariationPath
+attribute [simp] MetricPotentialVariationPath.metricBase MetricPotentialVariationPath.potentialBase
 
 structure IsMetricPotentialVariationPath
     {g : SmoothRiemannianMetric I M} {potential : M -> Real}

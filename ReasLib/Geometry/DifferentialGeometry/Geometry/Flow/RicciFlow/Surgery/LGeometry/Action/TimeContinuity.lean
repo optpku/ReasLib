@@ -42,7 +42,7 @@ private theorem continuousOn_stage_scalar_prod (j : Fin (H.eventCount + 1)) :
       exact ((metricScalar_smooth (H.initialMetric (Fin.last H.eventCount))).continuous.comp
         continuous_snd).continuousOn
 
-private theorem stage_const_lagrangian_eq
+protected theorem Internal.stage_const_lagrangian_eq
     (j : Fin (H.eventCount + 1)) (T : ℝ) (y : (H.stage j).Carrier) (s : ℝ) :
     H.stageRegularizedLagrangian j T (fun _ => y) s =
       2 * s ^ 2 * metricScalarAt (H.stageMetric j (T - s ^ 2)) y := by
@@ -86,14 +86,14 @@ theorem exists_uniform_regularizedC1ActionValues_const_extension_le
         (fun s hs => ⟨⟨hw.1.trans hs.1, hs.2.trans hv.2⟩, mem_univ q⟩)
     rw [show H.stageRegularizedLagrangian first T (fun _ => q) =
       (fun s => 2 * s ^ 2 * metricScalarAt (H.stageMetric first (T - s ^ 2)) q) from
-        funext (H.stage_const_lagrangian_eq first T q)]
+        funext (Internal.stage_const_lagrangian_eq H first T q)]
     exact hh
   have hint : IntervalIntegrable (H.stageRegularizedLagrangian first T (fun _ => q)) volume w v :=
     htail.intervalIntegrable_of_Icc hwv.le
   have htailBound : H.stageRegularizedAction first T (fun _ => q) w v ≤ C * (v - w) := by
     have hh := intervalIntegral.integral_mono_on hwv.le hint (intervalIntegrable_const (c := C))
       (fun s hs => by
-        rw [H.stage_const_lagrangian_eq]
+        rw [Internal.stage_const_lagrangian_eq H]
         exact (hK ⟨(s, q), ⟨⟨hw.1.trans hs.1, hs.2.trans hv.2⟩, mem_univ q⟩, rfl⟩).trans
           (le_max_right _ _))
     simpa only [stageRegularizedAction, intervalIntegral.integral_const, smul_eq_mul, mul_comm] using hh
@@ -601,7 +601,6 @@ theorem regularizedSpatialCost_le_add_cubic_of_le
   rw [← hm, ← hn, ← WithTop.coe_add, WithTop.coe_le_coe]
   linarith only [hbound]
 
-
 theorem monotone_regularizedSpatialCost_add_cubic
     (t : Icc (0 : ℝ) H.horizon) (B : ℝ) (p : (H.stageAt t).Carrier)
     (hfloor : ∀ (j : Fin (H.eventCount + 1)) (s : ℝ), s ∈ H.stageDomain j →
@@ -695,7 +694,6 @@ theorem regularizedSpatialCost_ne_top_of_frequently_ne_top_left
   rw [H.regularizedSpatialCost_eq_of_mem_stageDomain t B p v first hle hpast,
     (hm v.val ⟨hwv'.le, le_rfl⟩).1]
   exact WithTop.coe_ne_top
-
 
 theorem continuousWithinAt_regularizedSpatialCost_left
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (B : ℝ)

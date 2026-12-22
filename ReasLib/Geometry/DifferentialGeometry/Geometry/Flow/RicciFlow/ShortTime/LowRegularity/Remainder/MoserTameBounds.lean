@@ -379,49 +379,6 @@ theorem HasMoserTameBounds.symmetrization
       pow_le_pow_left₀ (norm_nonneg _)
         (DifferentialGeometry.Analysis.Spectral.norm_iteratedCovGrad_tensorSymmetrization_le g T i) 2
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem sharpFlatEndomorphism_slot_zero
-    (g g₁ : SmoothRiemannianMetric I M) :
-    sharpFlatEndoCc (I := I) g g₁ =
-      slotInsertEndoCc (I := I) (M := M) g 0
-        (metricComparisonEndomorphismField (I := I) (M := M) g g₁) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply tensorRSSpace_ext 1 1 x
-  intro om
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro w
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (slotInsertEndoCc (I := I) (M := M) g 0
-          (metricComparisonEndomorphismField (I := I) (M := M) g g₁)).toSection x) om =
-      slotInsertEndomorphism (I := I) (M := M) 1 0 x
-        (metricComparisonEndomorphism (I := I) g g₁ x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
-    (metricComparisonEndomorphism (I := I) g g₁ x) om w]
-  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (sharpFlatEndoCc (I := I) g g₁).toSection x) om =
-      g0FlatCLM (I := I) g x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
-  rw [cotangentToDual_g0FlatCLM]
-  rw [show cotangentToDual (I := I) om
-      (metricComparisonEndomorphism (I := I) g g₁ x w) =
-      g₁.inner x (inverseMetricSharpFib (I := I) g₁ x om)
-        (metricComparisonEndomorphism (I := I) g g₁ x w) from by
-    rw [← cotangentToDualLinear_apply]
-    exact (inverseMetricSharpFib_inner (I := I) g₁ x om
-      (metricComparisonEndomorphism (I := I) g g₁ x w)).symm]
-  rw [show metricComparisonEndomorphism (I := I) g g₁ x w =
-      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g x w) from by
-    rw [metricComparisonEndomorphism_apply]]
-  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
-    (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g x w))]
-  rw [inverseMetricSharpFib_inner (I := I) g₁ x
-    (g0FlatCLM (I := I) g x w) (inverseMetricSharpFib (I := I) g₁ x om)]
-  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
-  rw [g.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
-
 theorem HasMoserTameBounds.sharpFlatEndomorphism (g : SmoothRiemannianMetric I M)
     {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
     ∃ (A : ℕ → ℝ) (S : ℝ),
@@ -486,7 +443,7 @@ theorem HasMoserTameBounds.metricComparisonEndomorphismSlot
     Real.sqrt ((Module.finrank ℝ E : ℝ) ^ s) * S, ?_⟩
   intro T g₁ P hpert
   refine HasMoserTameBounds.slotInsertEndomorphism (I := I) (M := M) s _ ?_
-  rw [← sharpFlatEndomorphism_slot_zero (I := I) (M := M) g g₁]
+  rw [← Internal.sharpFlatEndoCc_eq_slotInsertEndoCc (I := I) (M := M) g g₁]
   exact hwin T g₁ P hpert
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -567,7 +524,7 @@ theorem HasMoserTameBounds.inverseMetricDifferenceSlot
       sharpFlatEndoCc (I := I) g g₁ -
         slotInsertEndoCc (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
-    rw [sharpFlatEndomorphism_slot_zero (I := I) (M := M) g g₁,
+    rw [Internal.sharpFlatEndoCc_eq_slotInsertEndoCc (I := I) (M := M) g g₁,
       metricComparisonEndomorphism_sub_decomposition (I := I) (M := M) g g₁,
       slotInsertEndomorphism_add (I := I) (M := M) g 0]
     abel

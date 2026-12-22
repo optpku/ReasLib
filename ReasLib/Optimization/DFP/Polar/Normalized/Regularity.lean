@@ -14,6 +14,7 @@ module
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.Uniform
 public import ReasLib.Analysis.Calculus.FiniteTaylorJet.PeanoComparison
 public import ReasLib.Optimization.DFP.Polar.Normalized.Dynamics
+import all ReasLib.Optimization.DFP.Polar.Normalized.Regularization
 
 /-!
 # Regularity of the normalized polar map at zero scale
@@ -60,20 +61,6 @@ theorem denominators_apply (L κ t : ℝ) (x : ℝ × ℝ × ℝ) :
         stageSigma 1 t x₁ ζOdd 1] := by
   -- The denominator family is defined by exactly this displayed vector.
   rfl
-
-/-- A two-entry vector is
-analytic when both scalar coordinates are analytic. -/
-private lemma analyticAtFin2Vec {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : E → Fin 2 → ℝ} {z : E}
-    (h0 : AnalyticAt ℝ (fun y : E ↦ f y 0) z)
-    (h1 : AnalyticAt ℝ (fun y : E ↦ f y 1) z) :
-    AnalyticAt ℝ f z := by
-  -- Reduce the finite vector to its two coordinate germs.
-  rw [analyticAt_pi_iff]
-  intro j
-  fin_cases j
-  · simpa using h0
-  · simpa using h1
 
 /-- The coordinate update
 as a function of its normalized gradient change and rotation matrix. -/
@@ -154,19 +141,16 @@ private lemma stageFromFactors_analyticAt (x : ℝ × ℝ × ℝ)
   -- Fixed-state quotients are scalar constants, including when C is zero.
   exact stageFromFactorsAlong_analyticAt analyticAt_const analyticAt_id analyticAt_const hσ0
 
-/-- The canceled normalized
-stage is analytic along analytic scale, state, and multiplier paths. -/
-private lemma stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (i : Fin 2) (τ : E → ℝ) (X : E → ℝ × ℝ × ℝ)
-    (ζ ζNext : E → ℝ) (z : E)
-    (hτ : AnalyticAt ℝ τ z)
-    (hX : AnalyticAt ℝ X z)
-    (hζ : AnalyticAt ℝ ζ z)
-    (hζNext : AnalyticAt ℝ ζNext z)
-    (hSlope : AnalyticAt ℝ (fun y ↦ slope (X y)) z)
-    (hτ0 : τ z = 0)
-    (hσ0 : stageSigma i (τ z) (X z) (ζ z) (ζNext z) ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ stage i (τ y) (X y) (ζ y) (ζNext y)) z := by
+/-- the actual normalized stage
+preserves regular analytic scale, state, and multiplier germs. -/
+theorem _root_.DFP.Polar.RadiusExpansions.stageAlong_analyticAt
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (i : Fin 2) {τ : E → ℝ} {X : E → ℝ × ℝ × ℝ} {ζ η : E → ℝ} {z : E}
+    (hτ : AnalyticAt ℝ τ z) (hX : AnalyticAt ℝ X z)
+    (hζ : AnalyticAt ℝ ζ z) (hη : AnalyticAt ℝ η z)
+    (hSlope : AnalyticAt ℝ (fun y ↦ slope (X y)) z) (hτ0 : τ z = 0)
+    (hσ : stageSigma i (τ z) (X z) (ζ z) (η z) ≠ 0) :
+    AnalyticAt ℝ (fun y ↦ stage i (τ y) (X y) (ζ y) (η y)) z := by
   -- Compose only the regularized trigonometric germs with the scale path.
   have hAngle : AnalyticAt ℝ (fun y ↦ stageAngle i (τ y)) z :=
     (stageAngle_analyticAt i).comp_of_eq hτ hτ0
@@ -174,12 +158,12 @@ private lemma stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSp
     (sinFactor_analyticAt i).comp_of_eq hτ hτ0
   have hCot : AnalyticAt ℝ (fun y ↦ cotFactor i (τ y)) z :=
     (cotFactor_analyticAt i).comp_of_eq hτ hτ0
-  have hW : AnalyticAt ℝ (fun y ↦ stepW i (τ y) (X y) (ζ y) (ζNext y)) z := by
+  have hW : AnalyticAt ℝ (fun y ↦ stepW i (τ y) (X y) (ζ y) (η y)) z := by
     apply analyticAtFin2Vec
     · simp only [stepW_def, Fin.isValue, Matrix.cons_val_zero]
       fun_prop
     · simpa only [stepW_def, Fin.isValue, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one] using hζNext
+        Matrix.cons_val_fin_one] using hη
   have hP : AnalyticAt ℝ (fun y ↦ fun r c : Fin 2 ↦ rotation i (τ y) r c) z := by
     refine analyticAt_pi_iff.mpr ?_
     intro r
@@ -190,23 +174,15 @@ private lemma stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSp
     all_goals simp only [rotation_def, Matrix.of_apply, Fin.zero_eta, Fin.mk_one,
       Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     all_goals fun_prop
-  have hsecant : stepV (X z) ⬝ᵥ stepW i (τ z) (X z) (ζ z) (ζNext z) ≠ 0 := by
-    simpa only [stageSigma_def] using hσ0
+  have hsecant : stepV (X z) ⬝ᵥ stepW i (τ z) (X z) (ζ z) (η z) ≠ 0 := by
+    simpa only [stageSigma_def] using hσ
   -- Assemble the exact source bracket through its factor interface.
   simp only [stage_eq_fromFactors]
   exact stageFromFactorsAlong_analyticAt hX (hW.prod hP) hSlope hsecant
 
-/-- The normalized secant scalar is the dot product of the normalized step
-and gradient change. -/
-private lemma stageSigma_scalar (i : Fin 2) (t : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) :
-    stageSigma i t x ζ η =
-      -slope x * ((η - ζ) * cotFactor i t - ζ * t ^ 4 * slope x) + η := by
-  -- Evaluate the two entries of the normalized dot product.
-  simp [stageSigma_def, stepV_def, stepW_def]
-
 /-- Slope preserves analyticity
 along a state path with a nonzero off-diagonal coordinate. -/
-private lemma slopeAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem slopeAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : E → ℝ × ℝ × ℝ} {z : E} (hX : AnalyticAt ℝ X z)
     (hC : (X z).2.1 ≠ 0) : AnalyticAt ℝ (fun y ↦ slope (X y)) z := by
   -- Compose the two coordinate projections before dividing by C.
@@ -242,7 +218,7 @@ private lemma stageSigmaAlong_analyticAt {E : Type*} [NormedAddCommGroup E]
   -- Use the canceled cotangent rather than its singular quotient representation.
   have hCot : AnalyticAt ℝ (fun y ↦ cotFactor i (τ y)) z :=
     (cotFactor_analyticAt i).comp_of_eq hτ hτ0
-  simp only [stageSigma_scalar]
+  simp only [StageFeasibility.stageSigma_scalar]
   fun_prop
 
 /-- A cycle stage is analytic
@@ -281,9 +257,9 @@ private lemma cycleStageAlong_analyticAt {E : Type*} [NormedAddCommGroup E]
     all_goals rfl
   have hσ0 : stageSigma i (τ z) (X z) (ζ z) (η z) ≠ 0 := by
     rw [hτ0, hζ0, hη0]
-    simp [stageSigma_scalar]
+    simp [StageFeasibility.stageSigma_scalar]
   simpa only [cycleStage_apply, ζ, η] using
-    stageAlong_analyticAt i τ X ζ η z hτ hX hζ hη hSlope hτ0 hσ0
+    RadiusExpansions.stageAlong_analyticAt i hτ hX hζ hη hSlope hτ0 hσ0
 
 /-- Rescaling preserves
 analyticity of state and scale paths based at zero scale. -/
@@ -305,18 +281,9 @@ private lemma rescaleAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [Normed
   simp only [rescale_apply]
   exact ((hρ.pow 2).mul hA).prod ((hρ.mul hC).prod hV)
 
-/-- The root branch is analytic
-at its unit base value. -/
-private lemma unitRootAnalytic : AnalyticAt ℝ unitRoot 0 := by
-  -- The logarithm argument equals one at zero.
-  have hpoly : AnalyticAt ℝ (fun t : ℝ ↦ 1 + t ^ 3) 0 := by fun_prop
-  have hnonzero : 0 < (1 : ℝ) + 0 ^ 3 := by norm_num
-  rw [funext unitRoot_def]
-  exact ((hpoly.log hnonzero).div_const).rexp'
-
 /-- The regularized sine factor
 has the prescribed limiting angular coefficient. -/
-private lemma sinFactor_zero (i : Fin 2) : sinFactor i 0 = limitAngle i := by
+theorem sinFactor_at_zero (i : Fin 2) : sinFactor i 0 = limitAngle i := by
   -- Evaluate the canceled sinc formula, whose value at zero is one.
   fin_cases i
   all_goals norm_num [sinFactor_def, stageAngle_def, stageAngleFactor_def,
@@ -331,8 +298,8 @@ private lemma denominators_zero (L κ : ℝ) (x : ℝ × ℝ × ℝ) :
       ![1, 3, limitAngle 0, limitAngle 1, x.1, x.2.1, 1,
         (leadingStage (limitAngle 0) x).2.1, 1] := by
   -- Unit feedback makes both secant scalars exactly one at zero.
-  simp [denominators_apply, unitRoot_def, sinFactor_zero, feedback_def,
-    cycleStage_zero, stageSigma_scalar]
+  simp [denominators_apply, unitRoot_def, sinFactor_at_zero, feedback_def,
+    cycleStage_zero, StageFeasibility.stageSigma_scalar]
   norm_num
 
 /-- The finite denominator
@@ -354,7 +321,7 @@ private lemma denominators_analyticAt_zero (L κ : ℝ) (x : ℝ × ℝ × ℝ)
   have hσ₀ := stageSigmaAlong_analyticAt 0 (ζ := fun _ ↦ 1) hτ analyticAt_const hfb hSlope rfl
   have hσ₁ := stageSigmaAlong_analyticAt 1 (η := fun _ ↦ 1) hτ hfb analyticAt_const hSlope₁ rfl
   have hroot : AnalyticAt ℝ (fun y : ℝ × (ℝ × ℝ × ℝ) ↦ unitRoot y.1) (0, x) :=
-    unitRootAnalytic.comp_of_eq hτ rfl
+    unitRoot_analyticAt_zero.comp_of_eq hτ rfl
   have hsin0 : AnalyticAt ℝ (fun y : ℝ × (ℝ × ℝ × ℝ) ↦ sinFactor 0 y.1) (0, x) :=
     (sinFactor_analyticAt 0).comp_of_eq hτ rfl
   have hsin1 : AnalyticAt ℝ (fun y : ℝ × (ℝ × ℝ × ℝ) ↦ sinFactor 1 y.1) (0, x) :=
@@ -381,9 +348,8 @@ private lemma denominators_analyticAt_zero (L κ : ℝ) (x : ℝ × ℝ × ℝ)
     Fin.reduceFinMk, Matrix.cons_val]
   all_goals fun_prop
 
-/-- Both limiting angular
-coefficients are strictly positive. -/
-private lemma limitAngle_pos (i : Fin 2) : 0 < limitAngle i := by
+/-- the positive limiting angular coefficient. -/
+theorem _root_.DFP.Polar.WolfeRatios.limitAngle_pos (i : Fin 2) : 0 < limitAngle i := by
   -- Both phase weights multiply the positive prescribed base angle.
   have hbase : 0 < DFP.Polar.baseAngle := by
     rw [DFP.Polar.baseAngle_def]
@@ -404,7 +370,21 @@ private lemma denominators_pos_zero (L κ : ℝ) (x : ℝ × ℝ × ℝ)
   fin_cases i
   all_goals simp only [Nat.succ_eq_add_one, Nat.reduceAdd, Fin.isValue,
     Fin.reduceFinMk, Matrix.cons_val]
-  all_goals first | exact hA | exact hC | exact hC₁ | exact limitAngle_pos _ | norm_num
+  all_goals first | exact hA | exact hC | exact hC₁ | exact WolfeRatios.limitAngle_pos _ | norm_num
+
+/-- A jointly continuous family stays continuous when evaluated at a varying
+finite index, with the scale coordinate kept separate from the state and index. -/
+private lemma continuousAt_abs_fin_eval {X : Type*} [TopologicalSpace X] {n : ℕ}
+    (F : ℝ → X → Fin n → ℝ) (xi : X × Fin n)
+    (hF : ContinuousAt (fun y : ℝ × X ↦ F y.1 y.2) (0, xi.1)) :
+    ContinuousAt (fun z : ℝ × (X × Fin n) ↦ |F z.1 z.2.1 z.2.2|) (0, xi) := by
+  have heval : ContinuousAt (fun y : (ℝ × X) × Fin n ↦ |F y.1.1 y.1.2 y.2|)
+      ((0, xi.1), xi.2) := by
+    apply continuousAt_prod_of_discrete_right.mpr
+    exact ((continuousAt_apply xi.2 _).comp hF).abs
+  have hpair : ContinuousAt (fun z : ℝ × (X × Fin n) ↦ ((z.1, z.2.1), z.2.2)) (0, xi) :=
+    (continuousAt_fst.prodMk continuousAt_snd.fst).prodMk continuousAt_snd.snd
+  exact heval.comp (f := fun z : ℝ × (X × Fin n) ↦ ((z.1, z.2.1), z.2.2)) hpair
 
 /-- On a compact positive-state set, all normalized denominators have one positive
 lower bound for uniformly small scale. -/
@@ -417,20 +397,20 @@ theorem denominators_uniformOn (L κ : ℝ) (𝒦 : Set (ℝ × ℝ × ℝ))
       ∀ x ∈ 𝒦, ∀ i : Fin 9, d ≤ |denominators L κ t x i| := by
   -- Take one positive minimum on the fixed compact state/index fiber.
   have hcompact : IsCompact (𝒦 ×ˢ (Set.univ : Set (Fin 9))) := h𝒦.prod isCompact_univ
+  have hjoint : ∀ xi ∈ (𝒦 ×ˢ (Set.univ : Set (Fin 9))),
+      ContinuousAt (fun z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) ↦
+        |denominators L κ z.1 z.2.1 z.2.2|) (0, xi) := by
+    intro xi hxi
+    exact continuousAt_abs_fin_eval (denominators L κ) xi
+      (denominators_analyticAt_zero L κ xi.1
+        (hA xi.1 hxi.1) (hC xi.1 hxi.1) (hC₁ xi.1 hxi.1)).continuousAt
   have hcontinuous : ContinuousOn
       (fun xi : (ℝ × ℝ × ℝ) × Fin 9 ↦ |denominators L κ 0 xi.1 xi.2|)
       (𝒦 ×ˢ Set.univ) := by
     intro xi hxi
-    have hD := (denominators_analyticAt_zero L κ xi.1
-      (hA xi.1 hxi.1) (hC xi.1 hxi.1) (hC₁ xi.1 hxi.1)).continuousAt
-    have hbase : ContinuousAt
-        (fun x : ℝ × ℝ × ℝ ↦ denominators L κ 0 x) xi.1 :=
-      hD.comp (continuousAt_const.prodMk continuousAt_id)
-    have heval : ContinuousAt
-        (fun z : (ℝ × ℝ × ℝ) × Fin 9 ↦ denominators L κ 0 z.1 z.2) xi := by
-      apply continuousAt_prod_of_discrete_right.mpr
-      exact (continuousAt_apply xi.2 _).comp hbase
-    exact heval.abs.continuousWithinAt
+    have hzero : ContinuousAt (fun y : (ℝ × ℝ × ℝ) × Fin 9 ↦ ((0 : ℝ), y)) xi :=
+      continuousAt_const.prodMk continuousAt_id
+    exact ((hjoint xi hxi).comp hzero).continuousWithinAt
   have hpositive : ∀ xi ∈ (𝒦 ×ˢ (Set.univ : Set (Fin 9))),
       0 < |denominators L κ 0 xi.1 xi.2| := by
     intro xi hxi
@@ -442,32 +422,11 @@ theorem denominators_uniformOn (L κ : ℝ) (𝒦 : Set (ℝ × ℝ × ℝ))
       ∀ᶠ z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) in 𝓝 (0, xi),
         b / 2 ≤ |denominators L κ z.1 z.2.1 z.2.2| := by
     intro xi hxi
-    have hD := (denominators_analyticAt_zero L κ xi.1
-      (hA xi.1 hxi.1) (hC xi.1 hxi.1) (hC₁ xi.1 hxi.1)).continuousAt
-    have hinput : ContinuousAt
-        (fun z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) ↦ (z.1, z.2.1)) (0, xi) :=
-      continuousAt_fst.prodMk (continuousAt_snd.fst)
-    have hindex : ContinuousAt
-        (fun z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) ↦ z.2.2) (0, xi) :=
-      continuousAt_snd.snd
-    have hfull : ContinuousAt
-        (fun z : (ℝ × (ℝ × ℝ × ℝ)) × Fin 9 ↦
-          |denominators L κ z.1.1 z.1.2 z.2|) ((0, xi.1), xi.2) := by
-      apply continuousAt_prod_of_discrete_right.mpr
-      exact ((continuousAt_apply xi.2 _).comp hD).abs
-    have heval : ContinuousAt
-        (fun z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) ↦
-          |denominators L κ z.1 z.2.1 z.2.2|) (0, xi) := by
-      simpa only [Function.comp_def] using
-        (ContinuousAt.comp
-          (g := fun z : (ℝ × (ℝ × ℝ × ℝ)) × Fin 9 ↦
-            |denominators L κ z.1.1 z.1.2 z.2|)
-          (f := fun z : ℝ × ((ℝ × ℝ × ℝ) × Fin 9) ↦
-            ((z.1, z.2.1), z.2.2)) hfull (hinput.prodMk hindex))
     have hgap : b / 2 < |denominators L κ 0 xi.1 xi.2| :=
       (half_lt_self hb).trans_le (hbound xi hxi)
-    exact (heval.eventually (Ioi_mem_nhds hgap)).mono fun _ hz ↦ hz.le
-  obtain ⟨δ, hδ, hδbound⟩ := FiniteTaylorJet.compactFiberNormRadius (X := ℝ)
+    exact ((hjoint xi hxi).eventually (Ioi_mem_nhds hgap)).mono fun _ hz ↦ hz.le
+  obtain ⟨δ, hδ, hδbound⟩ :=
+    IsCompact.exists_pos_forall_of_eventually_nhds_zero (X := ℝ)
     (P := fun t xi ↦ b / 2 ≤ |denominators L κ t xi.1 xi.2|) hcompact hnear
   refine ⟨δ / 2, half_pos hδ, b / 2, half_pos hb, ?_⟩
   intro t ht x hx i
@@ -556,24 +515,12 @@ private lemma unitRoot_sub_one_isBigO :
   have hb := ha.differentiableAt.isBigO_sub.comp_tendsto hcubic
   simpa [f, unitRoot_def, Function.comp_def] using hb
 
-/-- The regular angle factor
-is analytic at zero. -/
-private lemma stageAngleFactorAnalytic (i : Fin 2) :
-    AnalyticAt ℝ (stageAngleFactor i) 0 := by
-  -- Its only denominator has the value three at zero.
-  have hd := (unitRootAnalytic.pow 2).add unitRootAnalytic |>.add
-    (analyticAt_const : AnalyticAt ℝ (fun _ : ℝ ↦ (1 : ℝ)) 0)
-  have hd0 : unitRoot 0 ^ 2 + unitRoot 0 + 1 ≠ 0 := by norm_num [unitRoot_def]
-  rw [funext (stageAngleFactor_def i)]
-  simp only [angleFactor_def]
-  exact analyticAt_const.mul (analyticAt_const.div hd hd0)
-
 /-- The canceled angle
 factor has its limiting coefficient at zero. -/
 private lemma stageAngleFactor_zero (i : Fin 2) :
     stageAngleFactor i 0 = limitAngle i := by
   -- At zero the sinc multiplier is one.
-  have h := sinFactor_zero i
+  have h := sinFactor_at_zero i
   simpa [sinFactor_def, stageAngle_def] using h
 
 /-- The canceled angle factor
@@ -587,7 +534,7 @@ private lemma stageAngleFactor_sub_limit_isBigO (i : Fin 2) :
     dsimp only [f]
     fun_prop
   have hroot : Tendsto unitRoot (𝓝 0) (𝓝 1) := by
-    simpa [ContinuousAt, unitRoot_def] using unitRootAnalytic.continuousAt
+    simpa [ContinuousAt, unitRoot_def] using unitRoot_analyticAt_zero.continuousAt
   have hb := (ha.differentiableAt.isBigO_sub.comp_tendsto hroot).trans
     unitRoot_sub_one_isBigO
   have hf0 : f 1 = limitAngle i := by
@@ -596,12 +543,11 @@ private lemma stageAngleFactor_sub_limit_isBigO (i : Fin 2) :
   simp only [hf0, Function.comp_def] at hb
   simpa only [f, stageAngleFactor_def, angleFactor_def] using hb
 
-/-- The stage angle is of
-quadratic scale order. -/
-private lemma stageAngle_isBigO (i : Fin 2) :
+/-- The normalized stage angle has quadratic scale order near zero. -/
+theorem _root_.DFP.Polar.RadiusExpansions.stageAngle_isBigO_sq (i : Fin 2) :
     (stageAngle i) =O[𝓝 0] (fun t : ℝ ↦ t ^ 2) := by
   -- The analytic canceled coefficient is bounded at zero.
-  have hb := (stageAngleFactorAnalytic i).continuousAt.isBigO_one ℝ
+  have hb := (stageAngleFactor_analyticAt i).continuousAt.isBigO_one ℝ
   have hm := (Asymptotics.isBigO_refl (fun t : ℝ ↦ t ^ 2) (𝓝 0)).mul hb
   rw [funext (stageAngle_def i)]
   simpa only [mul_one] using hm
@@ -652,7 +598,7 @@ private lemma quadraticFactorAlong_isBigO (i : Fin 2) (q : ℝ → ℝ)
   -- The angle is O(t²), and the composed analytic cofactor stays bounded.
   have hangle0 : stageAngle i 0 = 0 := by simp [stageAngle_def]
   have hcomp := hq.comp_of_eq (stageAngle_analyticAt i) hangle0
-  have hb := ((stageAngle_isBigO i).pow 2).mul (hcomp.continuousAt.isBigO_one ℝ)
+  have hb := ((RadiusExpansions.stageAngle_isBigO_sq i).pow 2).mul (hcomp.continuousAt.isBigO_one ℝ)
   simpa only [mul_one, ← pow_mul, Nat.reduceMul, Function.comp_def] using hb
 
 /-- The regularized sine
@@ -707,11 +653,11 @@ private lemma rotation_sub_zero_isBigO (i : Fin 2) :
   intro c
   fin_cases r
   all_goals fin_cases c
-  · simpa [rotation_def, hangle0, sinFactor_zero] using hcos4.trans hfour
-  · simpa [rotation_def, hangle0, sinFactor_zero] using hupper'.trans hfour
-  · simpa [rotation_def, hangle0, sinFactor_zero, neg_sub, sub_eq_add_neg, add_comm]
+  · simpa [rotation_def, hangle0, sinFactor_at_zero] using hcos4.trans hfour
+  · simpa [rotation_def, hangle0, sinFactor_at_zero] using hupper'.trans hfour
+  · simpa [rotation_def, hangle0, sinFactor_at_zero, neg_sub, sub_eq_add_neg, add_comm]
       using hsin.neg_left
-  · simpa [rotation_def, hangle0, sinFactor_zero] using hcos4.trans hfour
+  · simpa [rotation_def, hangle0, sinFactor_at_zero] using hcos4.trans hfour
 
 /-- Fixed-boundary feedback
 is a cubic perturbation of one. -/
@@ -759,9 +705,8 @@ private lemma stepW_sub_zero_isBigO (i : Fin 2) (x : ℝ × ℝ × ℝ)
   · simpa [stepW_def, hζ0, hη0] using hfirst.sub hsecond
   · simpa [stepW_def, hζ0, hη0] using hη3
 
-/-- The feedback-controlled
-stage differs from its limiting stage by a cubic scale error. -/
-private lemma cycleStage_sub_leading_isBigO (L κ : ℝ) (i : Fin 2)
+/-- The feedback-controlled stage differs from its limiting stage by a cubic scale error. -/
+theorem _root_.DFP.Polar.FastContraction.cycleStage_sub_leading_isBigO (L κ : ℝ) (i : Fin 2)
     (x₀ x : ℝ × ℝ × ℝ) :
     (fun t ↦ cycleStage L κ i t x₀ x - leadingStage (limitAngle i) x) =O[𝓝 0]
       (fun t : ℝ ↦ t ^ 3) := by
@@ -840,7 +785,8 @@ private lemma cycleStage_twoJet_eq_constant (L κ : ℝ) (i : Fin 2)
   have herr : (fun t : ℝ ↦ cycleStage L κ i (0 + t) x₀ x -
       (fun _ : ℝ ↦ leadingStage (limitAngle i) x) (0 + t)) =O[𝓝 0]
         (fun t ↦ t ^ (2 + 1)) := by
-    simpa only [zero_add, Nat.reduceAdd] using cycleStage_sub_leading_isBigO L κ i x₀ x
+    simpa only [zero_add, Nat.reduceAdd] using
+      FastContraction.cycleStage_sub_leading_isBigO L κ i x₀ x
   exact FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ hf hg herr
 
 /-- Every positive-order

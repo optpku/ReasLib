@@ -107,7 +107,7 @@ private theorem exists_continuous_distance_upper_support
     ∃ F : ℝ × M → ℝ, ContinuousAt F (t, x) ∧
       F (t, x) = (Manifold.riemannianEDist I O x).toReal ∧
       ∀ᶠ p in nhds (t, x), riemannianEDistOf (I := I) (g p.1) O p.2 ≤ ENNReal.ofReal (F p) := by
-  obtain ⟨v, hvexp, hvnorm⟩ := hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top
+  obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top
     (I := I) (g t) hEnorm O x hfin
   let B := standardDiagonalInverseBranch (I := I) (g t) hEnorm x
   let w : M → TangentSpace I x := fun y =>
@@ -316,7 +316,6 @@ theorem exists_compact_eventually_riemannianEDistOf_le
     exact exists_compact_eventually_riemannianEDistOf_le_of_nonzero
       g hg ht₀ hcomplete O r
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_compact_riemannianEDistOf_le_of_isCompact
@@ -334,7 +333,6 @@ theorem exists_compact_riemannianEDistOf_le_of_isCompact
   obtain ⟨L, hL, hnear⟩ := exists_compact_eventually_riemannianEDistOf_le
     (I := I) (M := M) g hg (hKJ ht) (hcomplete t ht) O r
   exact ⟨L, hL, hnear.filter_mono (nhdsWithin_mono t hKJ)⟩
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -400,7 +398,6 @@ theorem lowerSemicontinuousWithinAt_riemannianEDistOf
   have hle := hdist.trans (ENNReal.ofReal_le_ofReal hddiv)
   exact (not_lt_of_ge hle) hps
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem continuousAt_riemannianEDistOf
@@ -434,7 +431,6 @@ theorem continuousAt_riemannianEDistOf
         rwa [hEFeq]))
     filter_upwards [hupper, hnear] with p hp hpF
     exact hp.trans_lt hpF
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

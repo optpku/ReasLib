@@ -42,7 +42,7 @@ private theorem source_ball_sandwich_of_reserve
       W.model.basepoint a ⊆ K.domain.carrier)
     (houter : K.domain.carrier ⊆ riemannianBallOf (I := I3)
       (W.model.S.base.metric 0) W.model.basepoint b)
-    (hbuffer : b ≤ modelRadius delta)
+    (hbuffer : b ≤ Real.invSqrt delta)
     (hreserve : L * b < 2 * (a / A))
     (hAcomp : 1 ≤ (1 - delta) * A ^ 2)
     (hLcomp : 1 + delta ≤ L ^ 2) :
@@ -54,7 +54,7 @@ private theorem source_ball_sandwich_of_reserve
         (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (L * b) := by
   have hball : riemannianBallOf (I := I3) (W.model.S.base.metric 0)
       W.model.basepoint b ⊆ riemannianClosedBallOf (I := I3)
-        (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
+        (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta) := by
     intro y hy
     exact hy.le.trans (ENNReal.ofReal_le_ofReal hbuffer)
   have hsource : riemannianBallOf (I := I3) (W.model.S.base.metric 0)
@@ -73,7 +73,7 @@ theorem WindowedModelWitness.exists_source_image_radius_of_reserve
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
     (hdelta : delta ≤ 1 / 8) (htolerance : delta ≤ margin / 8)
-    (ha : 5 / 4 < a) (haC : a ≤ max C1 2) (hbuffer : b ≤ modelRadius delta)
+    (ha : 5 / 4 < a) (haC : a ≤ max C1 2) (hbuffer : b ≤ Real.invSqrt delta)
     (hinner : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
       W.model.basepoint a ⊆ K.domain.carrier)
     (houter : K.domain.carrier ⊆ riemannianBallOf (I := I3)

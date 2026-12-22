@@ -20,7 +20,7 @@ private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
 private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem insertionBuffer_pos {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B) :
     0 < B := (mul_pos (by norm_num : (0 : ℝ) < 2) hA).trans hAB

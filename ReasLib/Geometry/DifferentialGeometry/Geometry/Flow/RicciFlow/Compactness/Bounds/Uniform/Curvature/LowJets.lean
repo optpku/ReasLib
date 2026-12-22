@@ -41,9 +41,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
+protected lemma Internal.gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
@@ -84,7 +83,7 @@ theorem uniformRicSup
   set R : TangentSpace I x := ricEndoRaisedFib (I := I) g₀ x v with hR
   have hout : g₀.inner x R R ≤ Λ * gBase.inner x R R := (hcomp x R).2
   have hin : gBase.inner x v v ≤ Λ * g₀.inner x v v :=
-    gBase_le_scaled (I := I) (M := M) gBase g₀ hΛ hcomp x v
+    Internal.gBase_le_scaled (I := I) (M := M) gBase g₀ hΛ hcomp x v
   calc g₀.inner x R R
       ≤ Λ * gBase.inner x R R := hout
     _ ≤ Λ * (C ^ 2 * gBase.inner x v v) := mul_le_mul_of_nonneg_left hbase hΛ0.le
@@ -204,11 +203,9 @@ theorem uniformCovConnectionDifferenceSup
   · exact covConnectionDifference_le (I := I) (M := M) gBase g₀
       hΛ hcomp hjet1 hjet2
 
-
 noncomputable def ricciZeroC (Λ Kb : ℝ) : ℝ :=
   (Module.finrank ℝ E : ℝ) *
     (Λ ^ 2 * (riemannDiffC Λ Λ Λ + Real.sqrt Kb))
-
 
 omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem ricciBilin_of
@@ -301,7 +298,6 @@ theorem ricciBilin_of
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       dsimp [ricciZeroC, F]
       ring
-
 
 theorem uniformRicBilin
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)

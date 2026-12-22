@@ -288,8 +288,8 @@ theorem not_convergent_of_circle_cluster {ε c₁ c₂ : ℝ}
     (h : PlanarCounterexample.CounterexampleProperties ε w) :
     ¬ ∃ z : EuclideanSpace ℝ (Fin 2), Tendsto w.iteration.point atTop (𝓝 z) := by
   rintro ⟨z, hz⟩
-  have hzero := (h.cluster (polarUnit 0)).mpr (PhysicalRealization.polarUnit_norm 0)
-  have hpi := (h.cluster (polarUnit Real.pi)).mpr (PhysicalRealization.polarUnit_norm Real.pi)
+  have hzero := (h.cluster (polarUnit 0)).mpr (PointGeometry.polarUnit_norm 0)
+  have hpi := (h.cluster (polarUnit Real.pi)).mpr (PointGeometry.polarUnit_norm Real.pi)
   obtain ⟨φ, hφ, hφlimit⟩ := hzero.tendsto_subseq
   obtain ⟨ψ, hψ, hψlimit⟩ := hpi.tendsto_subseq
   have hzeroz := tendsto_nhds_unique hφlimit (hz.comp hφ.tendsto_atTop)

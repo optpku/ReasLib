@@ -12,7 +12,7 @@ module
 
 public import ReasLib.Optimization.SemidefiniteProgramming
 import ReasLib.LinearAlgebra.Matrix.PosSemidef.DiagonalDominance
-public import Mathlib.LinearAlgebra.Matrix.Trace
+public import ReasLib.LinearAlgebra.Matrix.CoordinateProj
 
 /-!
 # The max-cut semidefinite program in trace form
@@ -37,11 +37,6 @@ namespace MaxCut.SDP
 
 variable {n : ℕ}
 
-/-- The trace constraint at index `i` for the unit diagonal is the matrix with a single 1
-at `(i, i)`. -/
-def constraintMatrix (n : ℕ) : Fin n → Matrix (Fin n) (Fin n) ℝ :=
-  fun i ↦ Matrix.diagonal (Pi.single i 1)
-
 /-- The right-hand side of every unit-diagonal trace constraint is 1. -/
 def constraintRhs (n : ℕ) : Fin n → ℝ :=
   fun _ ↦ 1
@@ -51,7 +46,7 @@ def constraintRhs (n : ℕ) : Fin n → ℝ :=
 def primalObjectiveValues
     (L : Matrix (Fin n) (Fin n) ℝ) : Set ℝ :=
   sdp_primal_objective_values
-    (constraintMatrix n)
+    (Matrix.coordinateProj ℝ (ι := Fin n))
     (constraintRhs n)
     ((1 / 4 : ℝ) • L)
 
@@ -62,7 +57,7 @@ problem whose objective values are attained by vectors `y` with
 def dualObjectiveValues
     (L : Matrix (Fin n) (Fin n) ℝ) : Set ℝ :=
   sdp_dual_objective_values
-    (constraintMatrix n)
+    (Matrix.coordinateProj ℝ (ι := Fin n))
     (constraintRhs n)
     ((1 / 4 : ℝ) • L)
 
@@ -70,7 +65,7 @@ def dualObjectiveValues
 definite. -/
 def PrimalStrictlyFeasible (n : ℕ) : Prop :=
   sdp_primal_strictly_feasible
-    (constraintMatrix n)
+    (Matrix.coordinateProj ℝ (ι := Fin n))
     (constraintRhs n)
 
 /-- The max-cut SDP dual problem is strictly feasible when one dual slack matrix is positive
@@ -78,23 +73,8 @@ definite. -/
 def DualStrictlyFeasible
     (L : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   sdp_dual_strictly_feasible
-    (constraintMatrix n)
+    (Matrix.coordinateProj ℝ (ι := Fin n))
     ((1 / 4 : ℝ) • L)
-
-/-- Tracing a max-cut singleton constraint matrix against `X` recovers
-the diagonal entry `X i i`. -/
-lemma trace_constraintMatrix_mul
-    (X : Matrix (Fin n) (Fin n) ℝ) (i : Fin n) :
-    Matrix.trace (constraintMatrix n i * X) = X i i := by
-  simp only [constraintMatrix, Matrix.diagonal_single, Matrix.trace_single_mul, one_smul]
-
-/-- The weighted sum of the max-cut singleton constraint matrices is the
-diagonal matrix with those weights on the diagonal. -/
-lemma sum_smul_constraintMatrix
-    (y : Fin n → ℝ) :
-    (∑ i, y i • constraintMatrix n i) = Matrix.diagonal y := by
-  simpa only [constraintMatrix, Matrix.diagonal_single, Matrix.smul_single, smul_eq_mul,
-    mul_one] using Matrix.sum_single_eq_diagonal y
 
 /-- For symmetric `L`, the diagonal vector `y i = 1 + (1 / 4) * ∑ j, |L i j|`
 gives positive definite slack `Matrix.diagonal y - (1 / 4) • L`. -/
@@ -138,7 +118,7 @@ theorem mem_primalObjectiveValues_iff
     refine ⟨X, hXpsd, ?_, ?_⟩
     · -- Each singleton trace constraint is exactly one diagonal entry of `X`.
       intro i
-      simpa [constraintRhs, trace_constraintMatrix_mul] using hconstraints i
+      simpa [constraintRhs, Matrix.trace_coordinateProj_mul] using hconstraints i
     · -- The generic trace objective becomes `(1 / 4) * Tr (L X)`.
       simpa [sdp_primal_objective, smul_mul_assoc] using hobjective
   · rintro ⟨X, hXpsd, hdiag, hobjective⟩
@@ -146,7 +126,7 @@ theorem mem_primalObjectiveValues_iff
     · -- Repackage the diagonal equations as the generic SDP trace constraints.
       refine ⟨hXpsd, ?_⟩
       intro i
-      simpa [constraintRhs, trace_constraintMatrix_mul] using hdiag i
+      simpa [constraintRhs, Matrix.trace_coordinateProj_mul] using hdiag i
     · -- The objective is the same trace after pulling out the scalar factor.
       simpa [sdp_primal_objective, smul_mul_assoc] using hobjective
 
@@ -163,13 +143,13 @@ theorem mem_dualObjectiveValues_iff
   · rintro ⟨y, hy, hobjective⟩
     refine ⟨y, ?_, ?_⟩
     · -- Summing the singleton constraint matrices gives the diagonal dual slack.
-      simpa [sdp_dual_feasible_region, sdp_dual_slack, sum_smul_constraintMatrix] using hy
+      simpa [sdp_dual_feasible_region, sdp_dual_slack, Matrix.sum_smul_coordinateProj] using hy
     · -- The generic dual objective is just the sum of the dual coordinates.
       simpa [sdp_dual_objective, constraintRhs] using hobjective
   · rintro ⟨y, hy, hobjective⟩
     refine ⟨y, ?_, ?_⟩
     · -- Repackage the max-cut dual slack as the generic SDP slack.
-      simpa [sdp_dual_feasible_region, sdp_dual_slack, sum_smul_constraintMatrix] using hy
+      simpa [sdp_dual_feasible_region, sdp_dual_slack, Matrix.sum_smul_coordinateProj] using hy
     · -- The right-hand side of every max-cut constraint is `1`.
       simpa [sdp_dual_objective, constraintRhs] using hobjective
 
@@ -180,7 +160,7 @@ theorem primalStrictlyFeasible :
   -- The identity matrix is positive definite and satisfies the diagonal-equals-`1` constraints.
   intro i
   simpa [constraintRhs] using
-    (trace_constraintMatrix_mul (n := n) (X := (1 : Matrix (Fin n) (Fin n) ℝ)) i)
+    (Matrix.trace_coordinateProj_mul (1 : Matrix (Fin n) (Fin n) ℝ) i)
 
 /-- For a symmetric objective matrix `L`, the dual of the max-cut trace SDP is strictly
 feasible. -/
@@ -190,7 +170,7 @@ theorem dualStrictlyFeasible
   let y : Fin n → ℝ := fun i ↦ 1 + (1 / 4 : ℝ) * ∑ j, |L i j|
   refine ⟨y, ?_⟩
   -- Use the diagonally dominant positive-definite certificate from the helper lemma.
-  simpa [sdp_dual_slack, sum_smul_constraintMatrix, y] using
+  simpa [sdp_dual_slack, Matrix.sum_smul_coordinateProj, y] using
     (dualCertificate_posDef (n := n) L hL)
 
 end MaxCut.SDP

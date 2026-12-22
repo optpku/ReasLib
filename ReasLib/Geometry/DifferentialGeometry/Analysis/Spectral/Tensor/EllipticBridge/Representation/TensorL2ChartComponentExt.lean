@@ -206,13 +206,13 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
     (Sg : SmoothCcTensor g r s)
     (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source)
     (w : TensorL2 r s g)
-    (hw : ∀ Q : CompIdx E r s,
+    (hw : ∀ Q : TensorCompIdx (E := E) r s,
       tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
     (⟪(pouSmul (I := I) (M := M) g r s α Sg : TensorL2 r s g), w⟫_ℝ : ℝ) = 0 := by
   classical
   rw [tensorL2Inner_pouSmul_tensorL2ChartComponent_pull
     (I := I) (M := M) g r s α w Sg hSg]
-  have h_each : ∀ Q : CompIdx E r s,
+  have h_each : ∀ Q : TensorCompIdx (E := E) r s,
       ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) =ᵐ[
         (volume : Measure EuclN).restrict
@@ -227,7 +227,7 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
     exact h0
   have h_integrand_ae :
       (fun y : EuclN => densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
               ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
@@ -237,7 +237,7 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
           (chartTargetEuclid (I := I) (M := M) α)] 0 := by
     have h_all : ∀ᵐ y ∂((volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)),
-        ∀ Q : CompIdx E r s,
+        ∀ Q : TensorCompIdx (E := E) r s,
           ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
               Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y = 0 := by
       rw [MeasureTheory.ae_all_iff]
@@ -245,14 +245,14 @@ private lemma inner_pouSmul_eq_zero_of_chartComponent_eq_zero
       filter_upwards [h_each Q] with y hy using hy
     filter_upwards [h_all] with y hy
     change densityOnEuclid (I := I) g α y *
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
             ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
                 Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)
               y) = 0
     have h_sum_zero :
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             tensorComponentEuclid (I := I) (M := M) g r s Sg α P y *
             ((tensorL2ChartComponent (I := I) (M := M) g r s w α Q :
@@ -272,7 +272,7 @@ omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma tensorL2_eq_zero_of_chartComponent_eq_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (w : TensorL2 r s g)
-    (hw : ∀ (α : M) (Q : CompIdx E r s),
+    (hw : ∀ (α : M) (Q : TensorCompIdx (E := E) r s),
       tensorL2ChartComponent (I := I) (M := M) g r s w α Q = 0) :
     w = 0 := by
   classical

@@ -829,30 +829,6 @@ theorem curvDeriv_sum_right
   simp only [map_sum, Finset.sum_sub_distrib]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-private lemma covDeriv_coord
-    {n : WithTop ℕ∞} (hn : n ≠ 0)
-    (g : SmoothRiemannianMetric I M) (γ : Real → M)
-    (V : ∀ s, TangentSpace I (γ s)) (t : Real) (β : M)
-    (hγ : ContMDiff (modelWithCornersSelf Real Real) I n γ)
-    (hβ : γ t ∈ (chartAt H β).source)
-    (hV : DifferentiableAt Real (chartRepAt (I := I) γ V t) t) :
-    (trivializationAt E (TangentSpace I) β).continuousLinearMapAt Real (γ t)
-        (covDerivAlong (I := I) g γ V t) =
-      chartCovDerivAlong (I := I) g β γ
-        (chartRepAtBase (I := I) β γ V) t := by
-  have hinv :=
-    covDerivAlong_chart_foot_invariance
-      (I := I) hn g γ V t β hγ hβ hV
-  rw [← hinv]
-  have hmem :
-      γ t ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    rw [TangentBundle.trivializationAt_baseSet]
-    exact hβ
-  exact
-    (trivializationAt E (TangentSpace I) β).continuousLinearMapAt_symmL
-      (R := Real) hmem _
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 private lemma covDeriv_coord_at
     (g : SmoothRiemannianMetric I M) (γ : Real → M)
     (V : ∀ s, TangentSpace I (γ s)) (t : Real) (β : M)
@@ -1187,7 +1163,7 @@ theorem cov_commute_curv
             (fun v : Real => Y s v) t := by
     intro s hs
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun v : Real => f s v) (fun v : Real => V s v)
         t β (hsliceL s) hs (hinnerL s)
     rw [hrepL s] at hcoord
@@ -1202,7 +1178,7 @@ theorem cov_commute_curv
             (fun s : Real => Y s v) 0 := by
     intro v hv
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun s : Real => f s v) (fun s : Real => V s v)
         0 β (hsliceR v) hv (hinnerR v)
     rw [hrepR v] at hcoord
@@ -1260,7 +1236,7 @@ theorem cov_commute_curv
             chartCovDerivAlong (I := I) g β (fun v : Real => f s v)
               (fun v : Real => Y s v) t) 0 := by
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun s : Real => f s t) innerL 0 β htransverse hsrcβ
         houterL
     rw [hbaseL, chartCovDerivAlong_def, hrepOuterL.deriv_eq,
@@ -1276,7 +1252,7 @@ theorem cov_commute_curv
             chartCovDerivAlong (I := I) g β (fun s : Real => f s v)
               (fun s : Real => Y s v) 0) t := by
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun v : Real => f 0 v) innerR t β hcentral hsrcβ
         houterR
     rw [hbaseR, chartCovDerivAlong_def, hrepOuterR.deriv_eq,
@@ -1840,7 +1816,7 @@ theorem cov_snd_smooth
         =ᶠ[𝓝 q₀] Z := by
     filter_upwards [hopen.mem_nhds hsrcβ] with q hq
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun v : Real => f q.1 v) (fun v : Real => V q.1 v)
         q.2 β (hslice q.1) hq (hinner q)
     have hrep :
@@ -2426,7 +2402,7 @@ theorem cov_commute_smooth
             (fun v : Real => Y s v) t := by
     intro s hs
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun v : Real => f s v) (fun v : Real => V s v)
         t β (hsliceL s) hs (hinnerL s)
     rw [hrepL s] at hcoord
@@ -2441,7 +2417,7 @@ theorem cov_commute_smooth
             (fun s : Real => Y s v) 0 := by
     intro v hv
     have hcoord :=
-      covDeriv_coord (I := I) (n := (8 : Nat)) (by norm_num)
+      Internal.chartCoord_covDerivAlong_eq_chartCovDerivAlong_chartRepAtBase (I := I) (n := (8 : Nat)) (by norm_num)
         g (fun s : Real => f s v) (fun s : Real => V s v)
         0 β (hsliceR v) hv (hinnerR v)
     rw [hrepR v] at hcoord

@@ -11,7 +11,6 @@ noncomputable section
 open Set MeasureTheory
 open scoped BigOperators ContDiff Topology
 
-
 open Set Filter
 open scoped BigOperators Topology ContDiff
 namespace ShearFlows
@@ -158,8 +157,8 @@ theorem rational_half_pos {ε : ℚ} (hε : 0 < ε) : 0 < ε / (2 : ℕ) :=
   half_pos hε
 
 def evaluateForce (c : VelocityExpr) (hc : c.Valid) (α : List (Fin 4))
-    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
-  letI := twoAtLeastTwo
+    (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
+  letI := Numerals.twoAtLeastTwo
   let r := a (c.coefficientPrecision α ε)
   (c.forceCode r).evaluate (forceCode_valid hc r) α b (ε/2) (rational_half_pos hε)
 

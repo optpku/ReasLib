@@ -151,29 +151,6 @@ private theorem lCutTime_measurable_of_inj
 
 end Measurable
 
-private theorem downward_minimality_of_regular_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K) :
-    ∀ {Z : E} {sigma rho : ℝ}, (Z, sigma) ∈ lMinDomain S T x →
-      0 < rho → rho ≤ sigma → (Z, rho) ∈ lMinDomain S T x := by
-  intro Z sigma rho hmin hrho hle
-  have hdom := ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hsigma := lMinDomain_pos S T x Z sigma hmin
-  have hreg : Icc (T - sigma) T ⊆ D.regular := by
-    intro t ht
-    have ht0 : 0 ≤ T - t := sub_nonneg.mpr ht.2
-    have htS : T - t ≤ sigma := by linarith only [ht.1]
-    have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-      ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt htS⟩
-    have h := lExpPosDom_regularity S T x Z hdom hsqrt
-    have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
-    simpa only [heq] using h
-  obtain ⟨K, hK⟩ := hRm sigma hsigma hreg
-  exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
-
 theorem measurableSet_lInjDomain_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (T : ℝ) (x : M)
@@ -183,7 +160,7 @@ theorem measurableSet_lInjDomain_of_rm
     (tau : ℝ) : @MeasurableSet E (borel E) (lInjDomain S T x tau) := by
   let : MeasurableSpace E := borel E
   exact lInjDomain_meas_of_down S T x tau
-    (downward_minimality_of_regular_slab_bounds S hS T x hRm)
+    (Perelman.Internal.lMinDomain_down_of_slab_bounds S hS T x hRm)
     (fun rho _hrho => measurableSet_lMinDomain_slice_of_rm S hS T x hRm rho)
 
 theorem measurableSet_lCutDomain_of_rm

@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.LocalVolume
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CGTInjectivityRadius
 
-
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
@@ -38,25 +37,14 @@ variable [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance selectedInjTopology : TopologicalSpace F.M := F.topology
-local instance selectedInjCharted : ChartedSpace H F.M := F.charted
-local instance selectedInjSmooth : IsManifold I ∞ F.M := F.smooth
-local instance selectedInjC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance selectedInjSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance selectedInjT2 : T2Space F.M := F.t2
-local instance selectedInjTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ}
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem selectedInj_edist_comm (g : SmoothRiemannianMetric I F.M) (y z : F.M) :
-    riemannianEDistOf (I := I) g y z = riemannianEDistOf (I := I) g z y := by
-  let _ : RiemannianBundle (fun q : F.M => TangentSpace I q) := ⟨g.toRiemannianMetric⟩
-  change Manifold.riemannianEDist I y z = Manifold.riemannianEDist I z y
-  exact Manifold.riemannianEDist_comm (I := I) (x := y) (y := z)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem terminalCurvatureNormalizedFlowSeq_smallBall_volume (hK : KLim kappa F)
@@ -92,7 +80,7 @@ theorem terminalCurvatureNormalizedFlowSeq_smallBall_volume (hK : KLim kappa F)
       change (riemannianEDistOf (I := I) g z (x i)).toReal <
         r * Real.sqrt (F.S.scalar 0 (x i))
       change riemannianEDistOf (I := I) g (x i) z < ENNReal.ofReal s at hz0
-      exact (congrArg ENNReal.toReal (selectedInj_edist_comm F g z (x i))).trans_lt
+      exact (congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g z (x i))).trans_lt
         (((ENNReal.toReal_lt_of_lt_ofReal hz0).trans_le hsHalf).trans hlarge)
     have hRm := terminalCurvatureNormalizedFlowSeq_rmNormSq_bound
       F hK hdim x hQ i r hlocal (s := 0) le_rfl z hzreal
@@ -180,7 +168,7 @@ def terminalCurvatureNormalizedFlowSeq_baseInjBound (hK : KLim kappa F)
         r i * Real.sqrt (F.S.scalar 0 (x i)) := by
       change (riemannianEDistOf (I := I) g y (x i)).toReal <
         r i * Real.sqrt (F.S.scalar 0 (x i))
-      exact (congrArg ENNReal.toReal (selectedInj_edist_comm F g y (x i))).trans_lt
+      exact (congrArg ENNReal.toReal (DifferentialGeometry.riemannianEDistOf_comm (I := I) g y (x i))).trans_lt
         ((ENNReal.toReal_lt_of_lt_ofReal hyOf).trans (hlarge i))
     have hsq := terminalCurvatureNormalizedFlowSeq_rmNormSq_bound
       F hK hdim x hQ i (r i) (hlocal i) (s := 0) le_rfl y hyreal

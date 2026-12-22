@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Probability.Martingale.ContinuousSampling
+import all ReasLib.Probability.Martingale.ContinuousSampling
 import ReasLib.MeasureTheory.Function.L2
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Tactic.Linarith
@@ -59,11 +60,7 @@ structure IsContinuousSquareVariationProcess
   local_martingale_sq_sub :
     IsContinuousLocalMartingale ℱ μ (fun t ω ↦ M t ω ^ 2 - A t ω)
 
-private lemma stoppedProcess_at_zero (X : NNReal → Ω → ℝ) (σ : Ω → ENNReal) :
-    stoppedProcess X σ 0 = X 0 := by
-  funext ω
-  exact stoppedProcess_eq_of_le (show ((0 : NNReal) : WithTop NNReal) ≤ σ ω from bot_le)
-
+omit mΩ in
 private lemma stoppedProcess_sq_sub
     {σ : Ω → ENNReal} :
     stoppedProcess (fun t ω ↦ M t ω ^ 2 - A t ω) σ =
@@ -80,7 +77,7 @@ def stoppedSquareVariationProcess
     IsContinuousSquareVariationProcess ℱ μ (stoppedProcess M σ) (stoppedProcess A σ) := by
   have hZero : stoppedProcess A σ 0 = 0 := by
     -- Proof comment: stopping at time `0` leaves the bracket at its initial value `A 0 = 0`.
-    rw [stoppedProcess_at_zero, hA.zero]
+    rw [stoppedProcess_nnreal_zero, hA.zero]
   have hAdapted : Adapted ℱ (stoppedProcess A σ) :=
     -- Proof comment: adaptedness is preserved because stopping only composes with the clipped
     -- time.
@@ -127,8 +124,9 @@ lemma integrable_initialSquare_of_continuousSquareVariationProcess
     (((isLocalizingSequence_iff ℱ μ _ τSeq).1 hτSeq).2.2 0).1.integrable 0
   -- Proof comment: at time `0` the stopped square-minus-bracket process is exactly `M 0 ^ 2`
   -- because the bracket starts at `0`.
-  simpa only [stoppedProcess_at_zero, hA.zero, Pi.zero_apply, sub_zero] using hInt
+  simpa only [stoppedProcess_nnreal_zero, hA.zero, Pi.zero_apply, sub_zero] using hInt
 
+omit [IsProbabilityMeasure μ] in
 private lemma ae_eventually_le_localizingApprox_of_lt
     {τSeq : ℕ → Ω → ENNReal}
     (hApprox : IsStoppingTimeApproximationUpTo ℱ μ τSeq τ)
@@ -141,6 +139,7 @@ private lemma ae_eventually_le_localizingApprox_of_lt
   -- above `τ₀ ω`.
   exact (hωtendsto.eventually (eventually_gt_nhds (hτ₀_lt ω))).mono fun _ hn ↦ hn.le
 
+omit mΩ in
 private lemma stoppedValue_sq_sub_of_finiteStop
     {X B : NNReal → Ω → ℝ} {σ : Ω → ENNReal} (_hσ_fin : ∀ ω, σ ω ≠ ∞) :
     stoppedValue (fun t ω ↦ X t ω ^ 2 - B t ω) σ =
@@ -150,6 +149,7 @@ private lemma stoppedValue_sq_sub_of_finiteStop
   -- time `σ(ω).untopA`.
   rfl
 
+omit [IsProbabilityMeasure μ] in
 private lemma ae_eventually_le_stoppingApprox_top_of_finite
     {κ : ℕ → Ω → ENNReal}
     (hκ : IsStoppingTimeApproximationUpTo ℱ μ κ (fun _ ↦ (∞ : ENNReal)))
@@ -182,7 +182,7 @@ lemma stoppedValue_sq_integrable_and_integral_eq_of_bounded_stop
     exact (hσ.min (hκStop k)).min_const (k : NNReal)
   have hσκ_bdd (k : ℕ) : ∀ ω, σκ k ω ≤ ((k : NNReal) : ENNReal) := by
     intro ω
-    simpa [σκ] using (min_le_right (min (σ ω) (κ k ω)) (k : ENNReal))
+    simp [σκ]
   have hσκ_fin (k : ℕ) (ω : Ω) : σκ k ω ≠ ∞ :=
     ne_top_of_le_ne_top ENNReal.coe_ne_top (hσκ_bdd k ω)
   have hσκ_le_κ (k : ℕ) (ω : Ω) : σκ k ω ≤ κ k ω :=
@@ -193,7 +193,7 @@ lemma stoppedValue_sq_integrable_and_integral_eq_of_bounded_stop
     have hSample := integral_stoppedValue_eq_initial_of_bounded_stop (hκMart k).1
       (continuous_stoppedProcess_of_continuous hY.continuous) (hσκ_stop k) ⟨(k : NNReal), hσκ_bdd k⟩
     rw [stoppedValue_stoppedProcess_eq_stoppedValue_of_le (hσκ_le_κ k) (hσκ_fin k)] at hSample
-    simpa only [stoppedProcess_at_zero] using hSample
+    simpa only [stoppedProcess_nnreal_zero] using hSample
   obtain ⟨C, hC_nonneg, hC⟩ := hOwner_bdd
   let G : Ω → ℝ := fun ω ↦ C ^ 2 + stoppedValue A σ ω
   have hG_int : Integrable G μ := by
@@ -282,8 +282,7 @@ lemma stoppedValue_sq_integrable_and_integral_eq_of_bounded_stop
     have hSeqEq : (fun k : ℕ ↦ μ[stoppedValue Y (σκ k)]) = fun _ : ℕ ↦ μ[Y 0] := by
       funext k
       exact hExpectedApprox k
-    simpa [hSeqEq] using
-      (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ μ[Y 0]) atTop (𝓝 μ[Y 0]))
+    simp [hSeqEq]
   have hCompensatedEq :
       μ[stoppedValue Y σ] = μ[Y 0] :=
     tendsto_nhds_unique hApproxIntegral_tendsto hApproxConst_tendsto
@@ -334,7 +333,7 @@ lemma stoppedValue_sq_integrable_and_integral_eq_of_bounded_stop
     funext ω
     -- Proof comment: at time `0`, both stopped processes are unchanged and the bracket starts at
     -- `0`.
-    simp only [Y, stoppedProcess_at_zero, hA.zero, Pi.zero_apply, sub_zero]
+    simp only [Y, stoppedProcess_nnreal_zero, hA.zero, Pi.zero_apply, sub_zero]
   have hDiffEq :
       μ[fun ω ↦ (stoppedValue M σ ω) ^ 2 - stoppedValue A σ ω] =
         μ[fun ω ↦ (M 0 ω) ^ 2] := by
@@ -383,7 +382,7 @@ private lemma exists_common_stopping_sequence
   have hγStop (n : ℕ) : IsStoppingTime ℱ (γ n) := by
     exact (hτ₀.min (hκStop n)).min_const (n : NNReal)
   have hγBound (n : ℕ) (ω : Ω) : γ n ω ≤ ((n : NNReal) : ENNReal) := by
-    simpa [γ] using (min_le_right (min (τ₀ ω) (κ n ω)) (n : ENNReal))
+    simp [γ]
   have hρStop (n : ℕ) : IsStoppingTime ℱ (ρ n) := (hγStop n).min (hα.2.1 n)
   have hρBound (n : ℕ) (ω : Ω) : ρ n ω ≤ ((n : NNReal) : ENNReal) :=
     (min_le_left _ _).trans (hγBound n ω)
@@ -414,7 +413,7 @@ private lemma exists_common_stopping_sequence
     rw [stoppedValue_stoppedProcess_eq_stoppedValue_of_le
       (fun ω ↦ show ρ n ω ≤ α n ω from min_le_right _ _)
       (fun ω ↦ ne_top_of_le_ne_top ENNReal.coe_ne_top (hρBound n ω))] at hSample
-    simpa only [stoppedProcess_at_zero] using hSample
+    simpa only [stoppedProcess_nnreal_zero] using hSample
   · intro n χ hχ hχρ
     have hχBound (ω : Ω) := (hχρ ω).trans (hρBound n ω)
     have hχFin (ω : Ω) := ne_top_of_le_ne_top ENNReal.coe_ne_top (hχBound ω)
@@ -442,7 +441,7 @@ private lemma exists_common_stopping_sequence
       exact (sub_add_cancel _ _).symm
     rw [hSqEq, integral_add hYInt hAQ]
     have hInitial : (stoppedProcess Y (κ n)) 0 = fun ω ↦ (M 0 ω) ^ 2 := by
-      rw [stoppedProcess_at_zero]
+      rw [stoppedProcess_nnreal_zero]
       simp only [Y, hA.zero, Pi.zero_apply, sub_zero]
     rw [hYIntegral, hInitial]
     exact ⟨hYInt.add hAQ, add_le_add le_rfl

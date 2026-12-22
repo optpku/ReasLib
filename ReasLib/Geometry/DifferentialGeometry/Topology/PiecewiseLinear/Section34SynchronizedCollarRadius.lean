@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 theorem exists_common_seam_collar_radius
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : Fin 2 → (ℝ × ℝ) × ℝ → E} {C : Fin 2 → Set E} {S L : Set E}
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k)) (a b : Fin 2 → Bool)
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k)) (a b : Fin 2 → Bool)
     (hbase : ∀ k, f k '' (section34CornerBase (a k) (b k) ×ˢ Icc (0 : ℝ) 1) ⊆ S)
     (hL : ∀ k, L ∈ 𝓝ˢ[S] (f k '' section34MarkedAxis))
     {c : ℝ} (hc : 0 < c) (e : Fin 2 → ℝ) (he : ∀ k, 0 < e k) :

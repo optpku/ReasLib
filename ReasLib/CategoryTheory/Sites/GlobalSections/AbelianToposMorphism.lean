@@ -13,8 +13,6 @@ public import ReasLib.CategoryTheory.Sites.ConstantSheaf.Integer
 
 /-! # Abelian global sections under morphisms of topoi -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -9,7 +9,9 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Point.OfIsCofiltered
 public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.Basic
-public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.EssentiallySmall
+public import ReasLib.CategoryTheory.Sites.Point.EssentiallySmallFiber.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.Fiber
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.Basic
 public import ReasLib.CategoryTheory.Sites.Point.EssentiallySmallFiber.PresheafFiber
 
 /-!

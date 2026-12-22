@@ -282,7 +282,7 @@ theorem bregmanDistance_nonneg_of_convexOn
   let φ : ℝ → ℝ := fun t ↦ ω (AffineMap.lineMap y x t)
   have hφ_convex_pre :
       ConvexOn ℝ ((AffineMap.lineMap y x) ⁻¹' D) φ := by
-    convert! (hω.comp_affineMap (AffineMap.lineMap y x)) using 1 <;> simp [φ]
+    convert! (hω.comp_affineMap (AffineMap.lineMap y x)) using 1
   have hφ_convex : ConvexOn ℝ (Set.Icc (0 : ℝ) 1) φ := by
     refine hφ_convex_pre.subset ?_ (convex_Icc 0 1)
     intro t ht

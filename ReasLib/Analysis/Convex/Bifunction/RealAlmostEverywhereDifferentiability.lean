@@ -50,8 +50,7 @@ private theorem volume_nondifferentiable_packedRealKernel_on_ball
   have hBounded : Function.PointwiseBoundedOn
       (fun _ : PUnit.{1} => Function.uncurry K) (C ×ˢ D) := by
     intro p _
-    simpa [Set.range_const] using
-      (Bornology.isBounded_singleton (s := ({Function.uncurry K p} : Set ℝ)))
+    simp [Set.range_const]
   obtain ⟨L, hL⟩ := equiLipschitzOn_pi_of_pointwiseBounded
     hC_open hD_open hC_conv hD_conv (fun _ : PUnit.{1} => hK) hBounded
     S hSsub Metric.isClosed_closedBall (isCompact_closedBall c (2 * r)).isBounded

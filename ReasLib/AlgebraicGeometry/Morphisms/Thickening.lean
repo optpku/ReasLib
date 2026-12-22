@@ -14,6 +14,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiAffine.Basic
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Thickening
+import ReasLib.AlgebraicGeometry.Scheme.Morphism.QuasiCompact
 
 /-!
 # Morphisms of thickenings
@@ -39,18 +40,6 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Thickening.Hom
-
-private theorem quasiCompact_of_comp_surjective {X Y Z : Scheme.{u}}
-    (i : X ⟶ Y) (f : Y ⟶ Z) [Surjective i] [QuasiCompact (i ≫ f)] :
-    QuasiCompact f := by
-  constructor
-  intro V hVo hVc
-  have hc := QuasiCompact.isCompact_preimage (f := i ≫ f) V hVo hVc
-  have he : i '' ((i ≫ f) ⁻¹' V) = f ⁻¹' V := by
-    simpa only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.preimage_comp] using
-      Set.image_preimage_eq (f ⁻¹' V) i.surjective
-  rw [← he]
-  exact hc.image i.continuous
 
 private theorem diagonal_property_of_comp_surjective
     (P : MorphismProperty Scheme.{u}) [P.IsStableUnderComposition] [P.IsStableUnderBaseChange]
@@ -95,26 +84,26 @@ private theorem universallyOpen_of_surjective_closedImmersion {X Y : Scheme.{u}}
     (i : X ⟶ Y) [IsClosedImmersion i] [Surjective i] : UniversallyOpen i := by
   constructor
   intro X' Y' i₁ i₂ i' H
-  haveI : IsClosedImmersion i' := MorphismProperty.of_isPullback H.flip inferInstance
-  haveI : Surjective i' := MorphismProperty.of_isPullback H.flip inferInstance
+  have : IsClosedImmersion i' := MorphismProperty.of_isPullback H.flip inferInstance
+  have : Surjective i' := MorphismProperty.of_isPullback H.flip inferInstance
   exact (i'.isClosedEmbedding.isEmbedding.isOpenEmbedding_of_surjective i'.surjective).isOpenMap
 
 /-- The closed and ambient maps of a morphism of thickenings are simultaneously surjective. -/
 theorem surjective_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     Surjective g.left ↔ Surjective g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI := h
-    haveI : Surjective (T.hom ≫ g.right) := by
+    have := h
+    have : Surjective (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @Surjective g.left U.hom h inferInstance
     exact Surjective.of_comp T.hom g.right
   · intro h
-    haveI := h
-    haveI : Surjective (g.left ≫ U.hom) := by
+    have := h
+    have : Surjective (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @Surjective T.hom g.right inferInstance h
     refine ⟨fun y ↦ ?_⟩
@@ -125,18 +114,18 @@ theorem surjective_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 /-- The closed and ambient maps of a morphism of thickenings are simultaneously quasi-compact. -/
 theorem quasiCompact_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     QuasiCompact g.left ↔ QuasiCompact g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI := h
-    haveI : QuasiCompact (T.hom ≫ g.right) := by
+    have := h
+    have hcomp : QuasiCompact (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @QuasiCompact g.left U.hom h inferInstance
-    exact quasiCompact_of_comp_surjective T.hom g.right
+    exact QuasiCompact.of_comp_surjective hcomp
   · intro h
-    haveI := h
+    have := h
     have hc : QuasiCompact (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @QuasiCompact T.hom g.right inferInstance h
@@ -147,18 +136,18 @@ theorem quasiCompact_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 closed. -/
 theorem universallyClosed_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     UniversallyClosed g.left ↔ UniversallyClosed g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI := h
-    haveI : UniversallyClosed (T.hom ≫ g.right) := by
+    have := h
+    have : UniversallyClosed (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @UniversallyClosed g.left U.hom h inferInstance
     exact UniversallyClosed.of_comp_surjective T.hom g.right
   · intro h
-    haveI := h
+    have := h
     have hc : UniversallyClosed (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @UniversallyClosed T.hom g.right inferInstance h
@@ -169,25 +158,25 @@ theorem universallyClosed_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 /-- The closed and ambient maps of a morphism of thickenings are simultaneously separated. -/
 theorem isSeparated_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     IsSeparated g.left ↔ IsSeparated g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI : IsSeparated (T.hom ≫ g.right) := by
+    have : IsSeparated (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @IsSeparated g.left U.hom h inferInstance
-    haveI : UniversallyClosed (Limits.pullback.diagonal g.right) :=
+    have : UniversallyClosed (Limits.pullback.diagonal g.right) :=
       diagonal_property_of_comp_surjective @UniversallyClosed
         (fun i f hi hif ↦ by
-          haveI := hi
-          haveI := hif
+          have := hi
+          have := hif
           exact UniversallyClosed.of_comp_surjective i f)
         T.hom g.right inferInstance inferInstance
     exact ⟨IsClosedImmersion.of_isPreimmersion _
       (Limits.pullback.diagonal g.right).isClosedMap.isClosed_range⟩
   · intro h
-    haveI : IsSeparated (g.left ≫ U.hom) := by
+    have : IsSeparated (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @IsSeparated T.hom g.right inferInstance h
     exact IsSeparated.of_comp g.left U.hom
@@ -196,23 +185,22 @@ theorem isSeparated_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 quasi-separated. -/
 theorem quasiSeparated_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     QuasiSeparated g.left ↔ QuasiSeparated g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI : QuasiSeparated (T.hom ≫ g.right) := by
+    have : QuasiSeparated (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @QuasiSeparated g.left U.hom h inferInstance
     constructor
     exact diagonal_property_of_comp_surjective @QuasiCompact
       (fun i f hi hif ↦ by
-        haveI := hi
-        haveI := hif
-        exact quasiCompact_of_comp_surjective i f)
+        have := hi
+        exact QuasiCompact.of_comp_surjective (f := i) (g := f) hif)
       T.hom g.right inferInstance inferInstance
   · intro h
-    haveI : QuasiSeparated (g.left ≫ U.hom) := by
+    have : QuasiSeparated (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @QuasiSeparated T.hom g.right inferInstance h
     exact QuasiSeparated.of_comp g.left U.hom
@@ -221,12 +209,12 @@ theorem quasiSeparated_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 injective. -/
 theorem universallyInjective_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     UniversallyInjective g.left ↔ UniversallyInjective g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI : UniversallyInjective (T.hom ≫ g.right) := by
+    have : UniversallyInjective (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @UniversallyInjective g.left U.hom h inferInstance
     exact universallyInjective_of_comp_surjective T.hom g.right
@@ -242,20 +230,20 @@ theorem universallyInjective_iff {T U : Thickening.{u}} (g : T ⟶ U) :
 open. -/
 theorem universallyOpen_iff {T U : Thickening.{u}} (g : T ⟶ U) :
     UniversallyOpen g.left ↔ UniversallyOpen g.right := by
-  letI : IsThickening T.hom := T.prop
-  letI : IsThickening U.hom := U.prop
-  haveI : UniversallyOpen T.hom := universallyOpen_of_surjective_closedImmersion T.hom
-  haveI : UniversallyOpen U.hom := universallyOpen_of_surjective_closedImmersion U.hom
+  let : IsThickening T.hom := T.prop
+  let : IsThickening U.hom := U.prop
+  have : UniversallyOpen T.hom := universallyOpen_of_surjective_closedImmersion T.hom
+  have : UniversallyOpen U.hom := universallyOpen_of_surjective_closedImmersion U.hom
   have hw : g.left ≫ U.hom = T.hom ≫ g.right := g.hom.w
   constructor
   · intro h
-    haveI := h
-    haveI : UniversallyOpen (T.hom ≫ g.right) := by
+    have := h
+    have : UniversallyOpen (T.hom ≫ g.right) := by
       rw [← hw]
       exact MorphismProperty.comp_mem @UniversallyOpen g.left U.hom h inferInstance
     exact universallyOpen_of_comp_surjective T.hom g.right
   · intro h
-    haveI := h
+    have := h
     have hc : UniversallyOpen (g.left ≫ U.hom) := by
       rw [hw]
       exact MorphismProperty.comp_mem @UniversallyOpen T.hom g.right inferInstance h

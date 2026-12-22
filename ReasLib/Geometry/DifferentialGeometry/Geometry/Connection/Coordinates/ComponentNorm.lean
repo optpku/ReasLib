@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
 import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeContraction
 
@@ -17,17 +18,10 @@ open scoped BigOperators
 
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 
-def compL2Sq {r : ℕ} (T : (Fin r → Idx) → Real) : Real :=
-  ∑ idx : Fin r → Idx, (T idx) ^ 2
-
-omit [DecidableEq Idx] in
-theorem compL2Sq_nonneg {r : ℕ} (T : (Fin r → Idx) → Real) : 0 ≤ compL2Sq T :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 omit [DecidableEq Idx] in
 theorem compL2Sq_contrTail_le {p q : ℕ}
     (A : (Fin (p + 1) → Idx) → Real) (B : (Fin (q + 1) → Idx) → Real) :
-    compL2Sq (contrTail A B) ≤ compL2Sq A * compL2Sq B := by
+    DifferentialGeometry.Tensor0SBundle.compNormSqMulti (contrTail A B) ≤ DifferentialGeometry.Tensor0SBundle.compNormSqMulti A * DifferentialGeometry.Tensor0SBundle.compNormSqMulti B := by
   classical
   have hcs : ∀ idx : Fin (p + q) → Idx,
       (contrTail A B idx) ^ 2 ≤
@@ -37,7 +31,7 @@ theorem compL2Sq_contrTail_le {p q : ℕ}
     rw [contrTail_apply]
     exact Finset.sum_mul_sq_le_sq_mul_sq _ _ _
   calc
-    compL2Sq (contrTail A B)
+    DifferentialGeometry.Tensor0SBundle.compNormSqMulti (contrTail A B)
         = ∑ idx : Fin (p + q) → Idx, (contrTail A B idx) ^ 2 := rfl
     _ ≤ ∑ idx : Fin (p + q) → Idx,
           (∑ c : Idx, A (Fin.snoc (fun i : Fin p => idx (Fin.castAdd q i)) c) ^ 2) *
@@ -48,24 +42,24 @@ theorem compL2Sq_contrTail_le {p q : ℕ}
           rw [Fintype.sum_fin_append]
           simp only [Fin.append_left, Fin.append_right]
           rw [← Finset.sum_mul_sum]
-    _ = compL2Sq A * compL2Sq B := by
-          rw [compL2Sq, compL2Sq, Fintype.sum_fin_snoc, Fintype.sum_fin_snoc]
+    _ = DifferentialGeometry.Tensor0SBundle.compNormSqMulti A * DifferentialGeometry.Tensor0SBundle.compNormSqMulti B := by
+          rw [DifferentialGeometry.Tensor0SBundle.compNormSqMulti, DifferentialGeometry.Tensor0SBundle.compNormSqMulti, Fintype.sum_fin_snoc, Fintype.sum_fin_snoc]
 
-def compL2 {r : ℕ} (T : (Fin r → Idx) → Real) : Real := Real.sqrt (compL2Sq T)
+def compL2 {r : ℕ} (T : (Fin r → Idx) → Real) : Real := Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti T)
 
 omit [DecidableEq Idx] in
 theorem compL2_nonneg {r : ℕ} (T : (Fin r → Idx) → Real) : 0 ≤ compL2 T :=
   Real.sqrt_nonneg _
 
 omit [DecidableEq Idx] in
-theorem compL2_sq {r : ℕ} (T : (Fin r → Idx) → Real) : compL2 T ^ 2 = compL2Sq T := by
-  rw [compL2, Real.sq_sqrt (compL2Sq_nonneg T)]
+theorem compL2_sq {r : ℕ} (T : (Fin r → Idx) → Real) : compL2 T ^ 2 = DifferentialGeometry.Tensor0SBundle.compNormSqMulti T := by
+  rw [compL2, Real.sq_sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti_nonneg T)]
 
 omit [DecidableEq Idx] in
 theorem compL2Sq_comp_equiv {r r' : ℕ} (T : (Fin r → Idx) → Real) (e : Fin r ≃ Fin r') :
-    compL2Sq (fun idx : Fin r' → Idx => T (fun i => idx (e i))) = compL2Sq T := by
+    DifferentialGeometry.Tensor0SBundle.compNormSqMulti (fun idx : Fin r' → Idx => T (fun i => idx (e i))) = DifferentialGeometry.Tensor0SBundle.compNormSqMulti T := by
   classical
-  simp only [compL2Sq]
+  simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
   refine Fintype.sum_equiv (Equiv.arrowCongr e.symm (Equiv.refl Idx))
     (fun idx : Fin r' → Idx => T (fun i => idx (e i)) ^ 2)
     (fun g : Fin r → Idx => T g ^ 2) ?_
@@ -84,7 +78,7 @@ omit [DecidableEq Idx] in
 theorem compL2_contrTail_le {p q : ℕ}
     (A : (Fin (p + 1) → Idx) → Real) (B : (Fin (q + 1) → Idx) → Real) :
     compL2 (contrTail A B) ≤ compL2 A * compL2 B := by
-  rw [compL2, compL2, compL2, ← Real.sqrt_mul (compL2Sq_nonneg A)]
+  rw [compL2, compL2, compL2, ← Real.sqrt_mul (DifferentialGeometry.Tensor0SBundle.compNormSqMulti_nonneg A)]
   exact Real.sqrt_le_sqrt (compL2Sq_contrTail_le A B)
 
 omit [DecidableEq Idx] in
@@ -96,14 +90,14 @@ theorem compL2_add_le {r : ℕ} (T U : (Fin r → Idx) → Real) :
       rw [Real.sqrt_sq_eq_abs]; exact le_abs_self _
     calc ∑ idx : Fin r → Idx, T idx * U idx
         ≤ Real.sqrt ((∑ idx : Fin r → Idx, T idx * U idx) ^ 2) := hle
-      _ ≤ Real.sqrt (compL2Sq T * compL2Sq U) :=
+      _ ≤ Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti T * DifferentialGeometry.Tensor0SBundle.compNormSqMulti U) :=
             Real.sqrt_le_sqrt
               (Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun idx => T idx) (fun idx => U idx))
-      _ = compL2 T * compL2 U := by rw [compL2, compL2, Real.sqrt_mul (compL2Sq_nonneg T)]
-  have hsq : compL2Sq (fun idx => T idx + U idx) ≤ (compL2 T + compL2 U) ^ 2 := by
-    have hexp : compL2Sq (fun idx => T idx + U idx)
-        = compL2Sq T + 2 * (∑ idx : Fin r → Idx, T idx * U idx) + compL2Sq U := by
-      simp only [compL2Sq]
+      _ = compL2 T * compL2 U := by rw [compL2, compL2, Real.sqrt_mul (DifferentialGeometry.Tensor0SBundle.compNormSqMulti_nonneg T)]
+  have hsq : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (fun idx => T idx + U idx) ≤ (compL2 T + compL2 U) ^ 2 := by
+    have hexp : DifferentialGeometry.Tensor0SBundle.compNormSqMulti (fun idx => T idx + U idx)
+        = DifferentialGeometry.Tensor0SBundle.compNormSqMulti T + 2 * (∑ idx : Fin r → Idx, T idx * U idx) + DifferentialGeometry.Tensor0SBundle.compNormSqMulti U := by
+      simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
       rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun idx _ => by ring
     rw [hexp]
@@ -111,7 +105,7 @@ theorem compL2_add_le {r : ℕ} (T U : (Fin r → Idx) → Real) :
     have h2 := compL2_sq U
     nlinarith [hCS, compL2_nonneg T, compL2_nonneg U]
   rw [compL2]
-  calc Real.sqrt (compL2Sq (fun idx => T idx + U idx))
+  calc Real.sqrt (DifferentialGeometry.Tensor0SBundle.compNormSqMulti (fun idx => T idx + U idx))
       ≤ Real.sqrt ((compL2 T + compL2 U) ^ 2) := Real.sqrt_le_sqrt hsq
     _ = compL2 T + compL2 U :=
           Real.sqrt_sq (add_nonneg (compL2_nonneg T) (compL2_nonneg U))
@@ -119,7 +113,7 @@ theorem compL2_add_le {r : ℕ} (T U : (Fin r → Idx) → Real) :
 omit [DecidableEq Idx] in
 theorem compL2_neg {r : ℕ} (T : (Fin r → Idx) → Real) :
     compL2 (fun idx => -T idx) = compL2 T := by
-  simp only [compL2, compL2Sq]
+  simp only [compL2, DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
   congr 1
   exact Finset.sum_congr rfl fun idx _ => by ring
 
@@ -134,8 +128,8 @@ omit [DecidableEq Idx] in
 theorem compL2_smul {r : ℕ} (c : Real) (T : (Fin r → Idx) → Real) :
     compL2 (fun idx => c * T idx) = |c| * compL2 T := by
   rw [compL2, compL2,
-    show compL2Sq (fun idx => c * T idx) = c ^ 2 * compL2Sq T from by
-      simp only [compL2Sq, Finset.mul_sum]
+    show DifferentialGeometry.Tensor0SBundle.compNormSqMulti (fun idx => c * T idx) = c ^ 2 * DifferentialGeometry.Tensor0SBundle.compNormSqMulti T from by
+      simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti, Finset.mul_sum]
       exact Finset.sum_congr rfl fun idx _ => by ring,
     Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 

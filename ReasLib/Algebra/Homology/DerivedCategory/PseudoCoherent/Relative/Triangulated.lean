@@ -44,10 +44,10 @@ private theorem isMPseudoCoherent_of_iso {S : Type*} [Ring S]
   obtain ⟨E, hb, hE, f, hf, hm⟩ := hK
   refine ⟨E, hb, hE, f ≫ e.hom, ?_, ?_⟩
   · intro i hi
-    haveI := hf i hi
+    have := hf i hi
     rw [Functor.map_comp]
     infer_instance
-  · haveI := hm
+  · have := hm
     rw [Functor.map_comp]
     infer_instance
 

@@ -11,6 +11,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 module
 
+public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantLaurent
 public import ReasLib.Algebra.Polynomial.ChebyshevCache
 public import ReasLib.Algebra.Polynomial.ChebyshevTree512
 public import ReasLib.Algebra.Polynomial.IntLaurent
@@ -30,12 +31,6 @@ Chebyshev rows gives integer coefficients in the monomial basis.
 
 namespace ADMM.UnitCircle.LowerCertificate.DeterminantPolynomial
 
-/-- Rational Laurent terms for the start endpoint determinant in increasing exponent order,
-with exponents from −512 through 512 and the common determinant denominator. -/
-def startLaurent : Laurent :=
-  _root_.Polynomial.RatLaurent.ofIntCoefficients (-512)
-    Determinant.determinantDenominator Determinant.startDeterminantNumerators
-
 /-- Rational Laurent terms for the start endpoint determinant, ordered by the zero term followed
 by each positive exponent paired with its negative. -/
 def startPaired : Laurent :=
@@ -45,7 +40,7 @@ def startPaired : Laurent :=
     (fun i ↦ (Determinant.startDeterminantCoefficient (511 - i.val) : ℚ) / Determinant.determinantDenominator)
 
 /-- The ascending and paired Laurent term lists for the start endpoint determinant are permutations. -/
-theorem startLaurent_perm_paired : startLaurent.Perm startPaired := by
+theorem startLaurent_perm_paired : Determinant.startDeterminantLaurent.Perm startPaired := by
   exact _root_.Polynomial.RatLaurent.ofIntCoefficients_perm_pairedLaurent 512
     Determinant.determinantDenominator Determinant.startDeterminantNumerators
     Determinant.startDeterminant_length Determinant.startDeterminantCoefficient
@@ -65,12 +60,6 @@ def startChebPolynomial : List ℤ :=
   IntegerCoefficients.chebyshevTransform FirstKind512.tree.get 512
     startChebWeight
 
-/-- Rational Laurent terms for the lower endpoint determinant in increasing exponent order,
-with exponents from −512 through 512 and the common determinant denominator. -/
-def lowerLaurent : Laurent :=
-  _root_.Polynomial.RatLaurent.ofIntCoefficients (-512)
-    Determinant.determinantDenominator Determinant.lowerDeterminantNumerators
-
 /-- Rational Laurent terms for the lower endpoint determinant, ordered by the zero term followed
 by each positive exponent paired with its negative. -/
 def lowerPaired : Laurent :=
@@ -80,7 +69,7 @@ def lowerPaired : Laurent :=
     (fun i ↦ (Determinant.lowerDeterminantCoefficient (511 - i.val) : ℚ) / Determinant.determinantDenominator)
 
 /-- The ascending and paired Laurent term lists for the lower endpoint determinant are permutations. -/
-theorem lowerLaurent_perm_paired : lowerLaurent.Perm lowerPaired := by
+theorem lowerLaurent_perm_paired : Determinant.lowerDeterminantLaurent.Perm lowerPaired := by
   exact _root_.Polynomial.RatLaurent.ofIntCoefficients_perm_pairedLaurent 512
     Determinant.determinantDenominator Determinant.lowerDeterminantNumerators
     Determinant.lowerDeterminant_length Determinant.lowerDeterminantCoefficient

@@ -21,7 +21,7 @@ public import ReasLib.Optimization.DFP.InverseUpdate.OrthogonalTransport
 public import ReasLib.Optimization.DFP.InverseUpdate.Scaling
 
 public import ReasLib.Optimization.DFP.InverseUpdate.FactoredHessian
-import ReasLib.Optimization.DFP.Polar.PointGeometry
+public import ReasLib.Optimization.DFP.Polar.PointGeometry
 
 /-!
 # Realizing polar recurrences as planar DFP steps
@@ -598,23 +598,11 @@ theorem gradient_correction_odd (p : Parameters) (j : ℕ) :
       (p.zeta (2 * j + 1) - 1) • p.point (2 * j + 1) := by
   rw [Parameters.gradient_def, sub_smul, one_smul]
 
-/-- the original unreduced polar vector
-has Euclidean norm exactly one. -/
-theorem polarUnit_norm (θ : ℝ) : ‖polarUnit θ‖ = 1 :=
-  DFP.Polar.PointGeometry.polarUnit_norm θ
-
-/-- the original point norm is its
-positive radius, without changing the tail-product construction. -/
-theorem point_norm (p : Parameters) (k : ℕ) (hr : 0 ≤ p.radius k) :
-    ‖p.point k‖ = p.radius k := by
-  rw [Parameters.point_def, norm_smul, polarUnit_norm, Real.norm_eq_abs, abs_of_nonneg hr,
-    mul_one]
-
 /-- the original radial gradient norm is
 exactly its positive multiplier times its radius. -/
 theorem gradient_norm (p : Parameters) (k : ℕ) (hr : 0 ≤ p.radius k) :
     ‖p.gradient k‖ = p.zeta k * p.radius k := by
-  rw [Parameters.gradient_def, norm_smul, point_norm p k hr, Real.norm_eq_abs,
+  rw [Parameters.gradient_def, norm_smul, PointGeometry.point_norm p k hr, Real.norm_eq_abs,
     abs_of_pos (zeta_pos p k)]
 
 /-- a positive original radius gives a

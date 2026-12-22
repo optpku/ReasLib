@@ -16,7 +16,7 @@ public import ReasLib.Optimization.IntegerProgramming.MixedIntegerHull
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.EncodingBounds
 import ReasLib.Algebra.Polynomial.NatEval
 import ReasLib.LinearAlgebra.FinAppend
-import ReasLib.Optimization.MixedInteger.Flattening
+import all ReasLib.Optimization.MixedInteger.Flattening
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Caratheodory
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Recession
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Vertex
@@ -221,7 +221,6 @@ private lemma recessionDirection_nonnegative_of_nonnegative
   have hri_ne : r i ≠ 0 := ne_of_lt hri_neg
   have hcoord : (u + a • r) i = -1 := by
     dsimp [a]
-    change u i + ((u i + 1) / (-r i)) * r i = -1
     field_simp [hri_ne]
     ring
   rw [hcoord] at hcoordinate
@@ -341,23 +340,6 @@ private lemma mem_image_nonnegativeMixedIntegerPoints_iff
       exact ⟨(Fin.appendEquiv n p).symm u, hu, (Fin.appendEquiv n p).apply_symm_apply u⟩
   rw [hmem]
 
-/-- The selector row on the first flattened block evaluates to its selected coordinate. -/
-private lemma sumFirstBlockSelectorRow_eq_active
-    (u : Fin (n + p) → ℝ) (i : Fin n) (c : ℚ) :
-    ∑ j : Fin (n + p),
-        (((Fin.append
-            (fun l : Fin n ↦ if l = i then c else 0)
-            (fun _ : Fin p ↦ 0) j : ℚ) : ℝ) * u j) =
-      (c : ℝ) * u (Fin.castAdd p i) := by
-  -- Split the two coordinate blocks and collapse the unique nonzero term in the first block.
-  rw [Fin.sum_univ_add]
-  simp only [Fin.append_left, Fin.append_right]
-  rw [Finset.sum_eq_single i]
-  · simp
-  · intro j _ hji
-    simp [hji]
-  · simp
-
 /-- The flattened nonnegative system augmented by paired selector rows fixing the integral block. -/
 private def fixedIntegerBlockFlatMatrix
     (A : Matrix (Fin m) (Fin n) ℚ)
@@ -406,7 +388,7 @@ private lemma fixedIntegerBlockFlatMatrix_lowerRow_mulVec
       intro j _
       rw [congrFun (fixedIntegerBlockFlatMatrix_lowerRow A G i) j]
     _ = (-1 : ℝ) * u (Fin.castAdd p i) := by
-      simpa using sumFirstBlockSelectorRow_eq_active u i (-1)
+      simpa using MixedInteger.sumFirstBlockSelectorRow_eq_active u i (-1)
 
 /-- The two selector right-hand sides are the prescribed integer coordinate and its negative. -/
 private lemma fixedIntegerBlockFlatRhs_selectorRows
@@ -449,7 +431,7 @@ private lemma mem_fixedIntegerBlockFlatPolyhedron_iff
               u (Fin.castAdd p i) := by
           simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add,
              -Fin.natAdd_eq_addNat]
-            using sumFirstBlockSelectorRow_eq_active u i 1
+            using MixedInteger.sumFirstBlockSelectorRow_eq_active u i 1
         simpa only [hrow, (fixedIntegerBlockFlatRhs_selectorRows (p := p) b x i).1,
           Rat.cast_intCast] using hupper
       have hlower' : -(u (Fin.castAdd p i)) ≤ -(x i : ℝ) := by
@@ -478,7 +460,7 @@ private lemma mem_fixedIntegerBlockFlatPolyhedron_iff
               u (Fin.castAdd p i) := by
           simpa [fixedIntegerBlockFlatMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_add,
              -Fin.natAdd_eq_addNat]
-            using sumFirstBlockSelectorRow_eq_active u i 1
+            using MixedInteger.sumFirstBlockSelectorRow_eq_active u i 1
         simp only [hrow, hfixed i,
           (fixedIntegerBlockFlatRhs_selectorRows (p := p) b x i).1, Rat.cast_intCast]
         exact le_rfl
@@ -1609,7 +1591,6 @@ private theorem exists_bounded_rational_functional_on_row_span :
   | add x y hx hy ihx ihy => simp [add_dotProduct, ihx, ihy]
   | smul t x hx ih => simp [smul_dotProduct, ih]
 
-
 /-- If the sampled rows span the lifted points of a polyhedron, replacing the exposing
 functional by the small rational solution preserves its supporting halfspace and face. -/
 private theorem exists_bounded_facet_certificate_of_spanning_rows :
@@ -1706,7 +1687,7 @@ theorem mixed_integer_hull_facet_encoding_bound :
     have hs : rationalMixedIntegerLinearSet A G b = ∅ :=
       Set.not_nonempty_iff_eq_empty.mp hempty
     have hxP := hFExposed.subset hx
-    simpa [P, hs] using hxP
+    simp [hs] at hxP
   have hQpoly : is_polyhedron Q := by
     have h := nonnegative_rational_mixed_integer_hull_is_rational_mixed_polyhedron A G b
     rw [← rationalMixedIntegerLinearSet_eq_mixed_integer_points] at h

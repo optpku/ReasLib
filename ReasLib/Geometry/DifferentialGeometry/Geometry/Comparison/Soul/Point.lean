@@ -36,14 +36,14 @@ theorem subsingleton_of_compact_connected_geodesic_preserving_isometric_immersio
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E)
     (iota : N → M)
     (hisom : IsRiemannianIsometricImmersion gN gM iota)
     (hgeodesic : preservesGeodesics gN gM iota) :
     Subsingleton N := by
   rcases Nat.eq_zero_or_pos (Module.finrank ℝ EN) with hdimN | hdimN
-  · exact subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
+  · exact DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
   · exfalso
     exact no_compact_positive_dimensional_geodesic_preserving_isometric_immersion
       gN gM hcomplete hsec hdimM iota hisom hgeodesic hdimN
@@ -54,14 +54,14 @@ theorem subsingleton_of_compact_connected_vanishingSecondFundamentalForm_isometr
     (gN : SmoothRiemannianMetric IN N)
     (gM : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E)
     (iota : N → M)
     (hisom : IsRiemannianIsometricImmersion gN gM iota)
     (hII : hisom.hasVanishingSecondFundamentalForm) :
     Subsingleton N := by
   rcases Nat.eq_zero_or_pos (Module.finrank ℝ EN) with hdimN | hdimN
-  · exact subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
+  · exact DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
   · exfalso
     exact
       no_compact_positive_dimensional_vanishingSecondFundamentalForm_isometric_immersion
@@ -75,7 +75,7 @@ theorem subsingleton
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : GeodesicPreservingSoul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) :
     Subsingleton N := by
   let _ : Nonempty N := soul.nonempty
@@ -91,7 +91,7 @@ theorem range_eq_singleton
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : GeodesicPreservingSoul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) :
     ∃ p : M, Set.range iota = {p} := by
   let _ : Subsingleton N := soul.subsingleton hcomplete hsec hdimM
@@ -111,7 +111,7 @@ theorem subsingleton
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : Soul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) :
     Subsingleton N := by
   let _ : Nonempty N := soul.nonempty
@@ -129,7 +129,7 @@ theorem range_eq_singleton
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : Soul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) :
     ∃ p : M, Set.range iota = {p} := by
   let _ : Subsingleton N := soul.subsingleton hcomplete hsec hdimM
@@ -145,7 +145,7 @@ theorem isSoul.eq_singleton
     [ConnectedSpace M] [NoncompactSpace M]
     {g : SmoothRiemannianMetric I M} {S : Set M} (hS : isSoul g S)
     (hcomplete : RiemannianMetricComplete g)
-    (hsec : hasPositiveSectionalCurvature g)
+    (hsec : HasPositiveSectionalCurvature g)
     (hdim : 2 ≤ Module.finrank ℝ E) : ∃ p : M, S = {p} := by
   obtain ⟨d, c, m, gS, soul⟩ := hS
   let _ := c
@@ -153,15 +153,3 @@ theorem isSoul.eq_singleton
   simpa using soul.range_eq_singleton hcomplete hsec hdim
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.GeodesicPreservingSoulData
-
-alias subsingleton := DifferentialGeometry.Geometry.GeodesicPreservingSoul.subsingleton
-alias range_eq_singleton := DifferentialGeometry.Geometry.GeodesicPreservingSoul.range_eq_singleton
-end DifferentialGeometry.Geometry.GeodesicPreservingSoulData
-
-namespace DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData
-
-alias subsingleton := DifferentialGeometry.Geometry.Soul.subsingleton
-alias range_eq_singleton := DifferentialGeometry.Geometry.Soul.range_eq_singleton
-end DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData

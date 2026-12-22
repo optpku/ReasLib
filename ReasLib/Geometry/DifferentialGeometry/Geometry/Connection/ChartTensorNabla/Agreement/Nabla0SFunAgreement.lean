@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold Set Filter
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
@@ -44,28 +43,6 @@ private def SectionSmooth (s : ℕ) (T : Π b : M, Tensor0SSpace s I b) : Prop :
 private def VecSmooth (Y : Π b : M, TangentSpace I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
     (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (Y b))
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma tensor0Iso_symm_apply_empty' (x : M) (a : ℝ) :
-    (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-        ((tensor0Iso (I := I) (M := M) x).symm a))
-      (fun i => Fin.elim0 i) = a := by
-  classical
-  let T₀ : Π y : M, Tensor0SSpace 0 I y :=
-    fun y => if h : y = x then h ▸ ((tensor0Iso (I := I) (M := M) x).symm a) else 0
-  have hT0x : T₀ x = (tensor0Iso (I := I) (M := M) x).symm a := by simp [T₀]
-  have hscalarFn :
-      (show ContinuousMultilinearMap ℝ (fun _ : Fin 0 => TangentSpace I x) ℝ from
-          T₀ x) (0 : Fin 0 → TangentSpace I x) = scalarFn I M T₀ x :=
-    (scalarFn_eq_apply_zero (I := I) (M := M) T₀ x).symm
-  have hscalar : scalarFn I M T₀ x = a := by
-    change (tensor0Iso (I := I) (M := M) x) (T₀ x) = a
-    rw [hT0x]
-    exact (tensor0Iso (I := I) (M := M) x).apply_symm_apply a
-  have h_inputs : (fun i : Fin 0 => Fin.elim0 i) = (0 : Fin 0 → TangentSpace I x) :=
-    Subsingleton.elim _ _
-  rw [h_inputs, ← hT0x, hscalarFn, hscalar]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -149,7 +126,7 @@ theorem tensor0SCovariantDerivative_eval
           ((tensor0Iso (I := I) (M := M) x).symm
             (mvfderiv (I := I) (scalarFn I M T) x (X x))) Fin.elim0 :=
           Tensor0SSpace.eval_eq _ _
-        _ = _ := tensor0Iso_symm_apply_empty' (I := I) (M := M) x _
+        _ = _ := Internal.tensor0Iso_symm_apply_empty (I := I) (M := M) x _
     rw [hzero]
     have hscalar_eq :
         scalarFn I M T =

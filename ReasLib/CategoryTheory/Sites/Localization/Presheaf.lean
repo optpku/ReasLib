@@ -114,7 +114,7 @@ theorem mem_localizationSite_iff (J : GrothendieckTopology C) (G : Cᵒᵖ ⥤ T
     | of X R hR =>
         simpa only [Precoverage.mem_comap_iff, GrothendieckTopology.mem_toPrecoverage_iff,
           Sieve.generate_map_eq_functorPushforward] using hR
-    | top X => simpa using J.top_mem ((localizationForget G).obj X)
+    | top X => simp
     | pullback X S _ Y f ih =>
         rw [localizationForget_pushforward_pullback]
         exact J.pullback_stable _ ih

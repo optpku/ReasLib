@@ -73,19 +73,19 @@ lemma fieldRationalArgs_cast {d : ℕ} (p : Fin d → ℚ) (t : ℚ) (x : Fin 3 
   · simp [fieldRationalArgs, fieldArgs]
 
 lemma computable_fieldRationalArgs (d : ℕ) :
-    Computable (fun z : (Fin d → ℚ) × RationalPoint => fieldRationalArgs z.1 z.2.1 z.2.2) := by
+    Computable (fun z : (Fin d → ℚ) × RationalSpaceTime => fieldRationalArgs z.1 z.2.1 z.2.2) := by
   apply computable_fin_lam
   intro i
   refine Fin.addCases (fun j => ?_) (fun k => ?_) i
   · refine Fin.cases ?_ (fun l => ?_) j
     · simpa only [id_eq,fieldRationalArgs,Fin.addCases_left,Fin.cases_zero] using
-        (Computable.fst.comp Computable.snd : Computable (fun z : (Fin d → ℚ) × RationalPoint => z.2.1))
+        (Computable.fst.comp Computable.snd : Computable (fun z : (Fin d → ℚ) × RationalSpaceTime => z.2.1))
     · simpa only [id_eq,fieldRationalArgs,Fin.addCases_left,Fin.cases_succ] using
         (Computable.fin_app.comp (Computable.snd.comp Computable.snd) (Computable.const l) :
-          Computable (fun z : (Fin d → ℚ) × RationalPoint => z.2.2 l))
+          Computable (fun z : (Fin d → ℚ) × RationalSpaceTime => z.2.2 l))
   · simpa only [id_eq,fieldRationalArgs,Fin.addCases_right] using
       (Computable.fin_app.comp Computable.fst (Computable.const k) :
-        Computable (fun z : (Fin d → ℚ) × RationalPoint => z.1 k))
+        Computable (fun z : (Fin d → ℚ) × RationalSpaceTime => z.1 k))
 
 lemma fieldArgs_bound {d : ℕ} (p : Fin d → ℝ) (t : ℝ) (x : Space) (C S : ℕ)
     (hp : ∀ i, |p i| ≤ C) (ht : |t| ≤ 1) (hx : ∀ i, |x i| ≤ S) :
@@ -144,14 +144,14 @@ lemma gridRadius_bound {d : ℕ} (p : Fin d → ℚ) (t : ℚ) (x : Fin 3 → �
   rw [congrFun (fieldRationalArgs_cast p t x) j]
   apply fieldArgs_bound _ _ _ C _ hp ht _ j
   intro i
-  exact (rat_abs_le_num (x i)).trans (by exact_mod_cast
+  exact (Rat.abs_cast_le_natAbs_num (x i)).trans (by exact_mod_cast
     (Finset.single_le_sum (fun j _ => Nat.zero_le ((x j).num.natAbs)) (Finset.mem_univ i)))
 
 theorem elementary_jet_evaluators {d : ℕ} {v : (Fin d → ℝ) → Velocity}
     (hv : ElementaryField v) (hs : ∀ p, JointSmooth (v p))
     {κ : ℕ → Fin d → ℚ} (hκ : Computable κ) (C : ℕ)
     (hC : ∀ n i, |(κ n i : ℝ)| ≤ C) :
-    ∃ E : (ℕ × MultiIndex × RationalPoint × ℕ) → Fin 3 → ℚ,
+    ∃ E : (ℕ × MultiIndex × RationalSpaceTime × ℕ) → Fin 3 → ℚ,
     ∃ b : MultiIndex × ℕ → ℕ,
       Computable E ∧ Computable b ∧
       (∀ m a z n, |(z.1 : ℝ)| ≤ 1 → ∀ i,
@@ -160,7 +160,7 @@ theorem elementary_jet_evaluators {d : ℕ} {v : (Fin d → ℝ) → Velocity}
       (∀ m a t x (S : ℕ), |t| ≤ 1 → ‖x‖ ≤ (S : ℝ) →
         ‖fullMixedD a (v (fun j => (κ m j : ℝ))) t x‖ ≤ (b (a,S) : ℝ)) := by
   obtain ⟨ps,hps⟩ := elementary_jet_programs hv hs
-  let E : (ℕ × MultiIndex × RationalPoint × ℕ) → Fin 3 → ℚ := fun z i =>
+  let E : (ℕ × MultiIndex × RationalSpaceTime × ℕ) → Fin 3 → ℚ := fun z i =>
     (NumericProgram.fieldJet d z.2.1 (ps i)).approximation (gridRadius C z.2.2.1.2)
       (fieldRationalArgs (κ z.1) z.2.2.1.1 z.2.2.1.2) z.2.2.2
   let b : MultiIndex × ℕ → ℕ := fun z =>
@@ -168,7 +168,7 @@ theorem elementary_jet_evaluators {d : ℕ} {v : (Fin d → ℝ) → Velocity}
   have hE : Computable E := by
     apply computable_fin_lam
     intro i
-    let A := ℕ × MultiIndex × RationalPoint × ℕ
+    let A := ℕ × MultiIndex × RationalSpaceTime × ℕ
     have hp : Computable (fun z : A => NumericProgram.fieldJet d z.2.1 (ps i)) :=
       (NumericProgram.computable_fieldJet d).comp
         ((Computable.fst.comp Computable.snd).pair (Computable.const (ps i)))
@@ -176,7 +176,7 @@ theorem elementary_jet_evaluators {d : ℕ} {v : (Fin d → ℝ) → Velocity}
       (computable_gridRadius C).comp (Computable.snd.comp
         (Computable.fst.comp (Computable.snd.comp Computable.snd)))
     have hx : Computable (fun z : A => fieldRationalArgs (κ z.1) z.2.2.1.1 z.2.2.1.2) :=
-      Computable.comp (f := fun z : (Fin d → ℚ) × RationalPoint => fieldRationalArgs z.1 z.2.1 z.2.2)
+      Computable.comp (f := fun z : (Fin d → ℚ) × RationalSpaceTime => fieldRationalArgs z.1 z.2.1 z.2.2)
         (g := fun z : A => (κ z.1,z.2.2.1)) (computable_fieldRationalArgs d)
         ((hκ.comp Computable.fst).pair (Computable.fst.comp (Computable.snd.comp Computable.snd)))
     have hn : Computable (fun z : A => z.2.2.2) :=
@@ -231,8 +231,8 @@ theorem effectiveFamily_of_elementary_pieces {d : ℕ}
     (hp : ElementaryPieces L V κ F) : EffectiveFamily F := by
   obtain ⟨EL,bL,hEL,hbL,heL,hmL⟩ := elementary_jet_evaluators hL hsL hκ C hC
   obtain ⟨EV,bV,hEV,hbV,heV,hmV⟩ := elementary_jet_evaluators hV hsV hκ C hC
-  let phaseInput : (ℕ × MultiIndex × RationalPoint × ℕ) →
-      (ℕ × MultiIndex × RationalPoint × ℕ) :=
+  let phaseInput : (ℕ × MultiIndex × RationalSpaceTime × ℕ) →
+      (ℕ × MultiIndex × RationalSpaceTime × ℕ) :=
     fun z => (z.1,z.2.1,(rationalPhase z.2.2.1.1,z.2.2.1.2),z.2.2.2)
   have hc : Computable phaseInput := by
     dsimp only [phaseInput]
@@ -241,7 +241,7 @@ theorem effectiveFamily_of_elementary_pieces {d : ℕ}
         (Computable.fst.comp (Computable.snd.comp Computable.snd)))).pair
         (Computable.snd.comp (Computable.fst.comp (Computable.snd.comp Computable.snd)))).pair
         (Computable.snd.comp (Computable.snd.comp Computable.snd))))
-  let E : (ℕ × MultiIndex × RationalPoint × ℕ) → Fin 3 → ℚ :=
+  let E : (ℕ × MultiIndex × RationalSpaceTime × ℕ) → Fin 3 → ℚ :=
     fun z => if z.2.2.1.1 < 1 then EL (phaseInput z) else EV (phaseInput z)
   have hE : Computable E :=
     computable_ite (computable_rat_lt.comp (Computable.fst.comp

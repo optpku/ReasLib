@@ -48,7 +48,6 @@ Stone-Weierstrass approximation, and a measure-theoretic perturbation argument.
   problem", 2011.
 -/
 
-
 namespace DifferentialGeometry.Topology
 
 open MeasureTheory Metric Set ContinuousLinearMap LinearMap _root_.Topology Polynomial
@@ -519,13 +518,6 @@ class HasInvarianceOfDomain (X : Type*) [TopologicalSpace X] : Prop where
       (hCont : ContinuousOn f f.source) :
     s ∈ nhds x → s ⊆ f.source → f '' s ∈ nhds (f x)
 
-/-- Apply a `HasInvarianceOfDomain` instance to a continuous partial equivalence. -/
-theorem maps_nhds_to_nhds (X : Type*) [TopologicalSpace X]
-    [instID : HasInvarianceOfDomain X] {x : X} {s : Set X} {f : PartialEquiv X X}
-    (hCont : ContinuousOn f f.source) :
-    s ∈ nhds x → s ⊆ f.source → f '' s ∈ nhds (f x) :=
-  instID.invariance_of_domain hCont
-
 /-- Brouwer's fixed-point theorem supplies invariance of domain in a finite-dimensional real
 inner product space. -/
 instance instHasInvarianceOfDomainOfBrouwerFixedPoint : HasInvarianceOfDomain E where
@@ -605,7 +597,7 @@ theorem independence_of_interior [HasInvarianceOfDomain E] {x : M}
   have : U ⊆ φ'.source := by
     rw [PartialEquiv.restr_source]
     exact subset_inter hUφsource fun _ a ↦ a
-  obtain hMapsNhds := maps_nhds_to_nhds E hφ'Cont hUNhds this
+  obtain hMapsNhds := HasInvarianceOfDomain.invariance_of_domain (X := E) hφ'Cont hUNhds this
   have : (φ') '' U ⊆ range I := by
     rintro _ ⟨z, _, hzy⟩
     rw [← hzy]
@@ -698,7 +690,7 @@ theorem isOpen_range_of_isOpen_of_continuous_injective
   have himage :
       g '' W ∈ nhds (g u.1) := by
     have h :=
-      maps_nhds_to_nhds E hφ_cont hWnhds
+      HasInvarianceOfDomain.invariance_of_domain (X := E) hφ_cont hWnhds
         (show W ⊆ φ.source by
           change W ⊆ W
           exact subset_rfl)

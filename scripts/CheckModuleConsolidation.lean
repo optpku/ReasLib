@@ -58,8 +58,48 @@ run_cmd do
     tagNames := tagNames.insert tag
   unless checked.size == 1157 && tagNames.size == 508 do throwError "Incomplete Stacks tag index"
   logInfo m!"Verified {checked.size} source mappings for {tagNames.size} Stacks tags"
+  -- The module index covers imports. A declaration can move independently of its module.
+  let text ← IO.FS.readFile (dir / ".." / "docs" / "CanonicalDeclarations.tsv")
+  let text := text.crlfToLf
+  unless hash text == 2550625549212039108 do
+    throwError "Unexpected change to the public declaration table"
+  let mut ownerIndex : Std.HashMap String Nat := {}
+  for m in env.header.moduleNames, i in [:env.header.moduleNames.size] do
+    ownerIndex := ownerIndex.insert m.toString i
+  let mut previous : Std.HashSet (String × String) := {}
+  let mut current : Std.HashSet (String × String) := {}
+  let mut replacements := 0
+  for line in (text.splitOn "\n").drop 1 do
+    if line.isEmpty then continue
+    let [x, m, y, n, change, _, signature, args] := line.splitOn "\t"
+      | throwError "Malformed public declaration row {line}"
+    if previous.contains (m, x) || x.isEmpty || args.isEmpty then
+      throwError "Repeated or incomplete declaration change for {x} in {m}"
+    if x == y then
+      unless change == "move" && m != n do throwError "Invalid relocation of {x}"
+    else
+      unless ["reuse", "specialize"].contains change && !env.contains x.toName do
+        throwError "Invalid replacement of {x} in {m}"
+      replacements := replacements + 1
+    let some i := ownerIndex[n]? | throwError "Missing destination module {n}"
+    let some c := env.header.moduleData[i]!.constants.find? (fun c => c.name.toString == y)
+      | throwError "Missing declaration {y} in {n}"
+    if isPrivateName c.name || c.name.isInternal || c.name.hasMacroScopes then
+      throwError "Inaccessible declaration {y} in {n}"
+    unless toString (hash (c.levelParams.length, c.type)) == signature do
+      throwError "Changed destination type for {y} in {n}"
+    previous := previous.insert (m, x)
+    current := current.insert (n, y)
+  for (n, y) in current do
+    if previous.contains (n, y) then throwError "Unresolved intermediate destination {y} in {n}"
+  unless previous.size == 5415 && replacements == 4988 do
+    throwError "Incomplete declaration migration"
+  logInfo m!"Verified {previous.size} public declaration changes at {current.size} destinations"
   let changes ← IO.FS.readFile (dir / ".." / "docs" / "ImportMoves.tsv")
   let mut expanded : NameMap (List String) := {}
+  let mut privateHelpers := 0
+  let mut consolidated := 0
+  let mut approved := ""
   let mut annotated := 0
   let mut commentTags : Std.HashSet String := {}
   for line in (changes.splitOn "\n").drop 1 do
@@ -68,9 +108,21 @@ run_cmd do
       | throwError "Malformed import mapping {line}"
     if expanded.contains old.toName || modules.contains old.toName then
       throwError "Active or repeated import mapping {old}"
-    unless old.toName.getRoot == `ReasLib && old.toName.toString == old &&
-        ["imports", "namespace", "setup"].contains kind && !credits.isEmpty do
+    unless old.toName.getRoot == `ReasLib && old.toName.toString == old && !credits.isEmpty do
       throwError "Invalid import mapping {old}"
+    if kind == "private" then
+      let base := "ReasLib.Algebra.Homology.DifferentialGradedAlgebra.RestrictScalars"
+      unless [base ++ ".Composition", base ++ ".Congr"].contains old &&
+          exports == base && privateDeps.isEmpty && notes == "-" do
+        throwError "Unexpected replacement for a private helper in {old}"
+      privateHelpers := privateHelpers + 1
+    else if kind == "consolidated" then
+      unless !exports.isEmpty do
+        throwError "Incomplete import replacement for {old}"
+      consolidated := consolidated + 1
+      approved := approved ++ line ++ "\n"
+    else unless ["imports", "namespace", "setup"].contains kind do
+      throwError "Unknown import mapping kind for {old}"
     if notes != "-" then
       annotated := annotated + 1
       for tag in notes.splitOn " " do
@@ -82,8 +134,11 @@ run_cmd do
     for dep in targets do
       unless modules.contains dep.toName do throwError "Missing replacement {dep} for {old}"
     expanded := expanded.insert old.toName targets
-  unless expanded.size == 16891 do throwError "Incomplete import migration"
-  unless annotated == 1349 && commentTags.size == 1201 do
+  unless consolidated == 85 && hash approved == 10056558201186479494 do
+    throwError "Changed import paths for consolidated declarations"
+  unless expanded.size == 16978 && privateHelpers == 2 do
+    throwError "Incomplete import migration"
+  unless annotated == 1351 && commentTags.size == 1205 do
     throwError "Incomplete Stacks references from module comments"
   let paths435 ← IO.FS.readFile (dir / ".." / "docs" / "ConsolidationRoutes.tsv")
   let mut routes : NameMap (String × List String) := {}

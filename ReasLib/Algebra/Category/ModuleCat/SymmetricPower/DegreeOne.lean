@@ -39,7 +39,7 @@ noncomputable def degreeOne (M : ModuleCat.{max u v} R) :
     M ⟶ M.symmetricPower 1 :=
   ModuleCat.ofHom
     ((MultilinearMap.ofSubsingleton R M (M.symmetricPower 1)
-        (0 : SymmetricPower.UFin 1)).symm
+        (0 : Fin.Lift 1)).symm
       (ModuleCat.symmetricPower.mk (M := M) (n := 1)))
 
 end ModuleCat.symmetricPower

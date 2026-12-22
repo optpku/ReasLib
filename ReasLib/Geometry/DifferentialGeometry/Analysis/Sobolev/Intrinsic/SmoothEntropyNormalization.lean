@@ -31,7 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-
 theorem integrable_metric_energy_of_memLp [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     {G : ∀ x : M, TangentSpace I x}
@@ -81,7 +80,6 @@ private lemma integrable_smooth_wform (g : SmoothRiemannianMetric I M)
     ((he.const_mul (4 * tau)).add (hRs.const_mul tau)).sub hH
   simpa only [mul_assoc tau] using hInt
 
-
 theorem integral_wform_const_smul (g : SmoothRiemannianMetric I M)
     {f R : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hR : Continuous R) (tau c : ℝ) :
     (∫ x, 4 * tau * g.inner x (gradFun g (c • f) x) (gradFun g (c • f) x) +
@@ -99,14 +97,13 @@ theorem integral_wform_const_smul (g : SmoothRiemannianMetric I M)
           (c ^ 2 * Real.log (c ^ 2)) * f x ^ 2 ∂μ := by
       apply integral_congr_ae
       filter_upwards with x
-      rw [Geometry.Connection.gradFun_const_smul g c (hf.mdifferentiableAt (by norm_num)),
+      rw [Geometry.Operator.gradFun_const_smul g c (hf.mdifferentiableAt (by norm_num)),
         metric_inner_smul_self, sq_mul_log_sq_const_mul, mul_pow]
       ring
     _ = _ := by
       rw [integral_sub ((integrable_smooth_wform g hf hR tau).const_mul (c ^ 2))
           (hmass.const_mul (c ^ 2 * Real.log (c ^ 2))),
         integral_const_mul, integral_const_mul]
-
 
 theorem HasWeakRiemannianGradLp.exists_smooth_normalized_wform_le
     {g : SmoothRiemannianMetric I M} (hdim : 2 ≤ Module.finrank ℝ E)

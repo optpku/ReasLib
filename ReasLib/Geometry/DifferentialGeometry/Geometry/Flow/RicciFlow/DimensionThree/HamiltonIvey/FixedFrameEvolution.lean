@@ -46,7 +46,7 @@ private lemma fixedFrame_metricComp_eq_sum
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
     (hP : ∀ i j : Fin 3, P j i = f.repr (e i) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
     (i j : Fin 3) :
     (S.base.metric t).inner x (e i) (e j) =
       ∑ a : Fin 3, P a i * P a j := by
@@ -55,7 +55,7 @@ private lemma fixedFrame_metricComp_eq_sum
   rw [pullbackComponents_slots2] at h
   change metricTensor0S (S.base.metric t) x (e ∘ slots2 i j) =
     ∑ a, ∑ b, P a i * P b j * metricTensor0S (S.base.metric t) x (f ∘ slots2 a b) at h
-  simpa [slots2, horth, kd] using h
+  simpa [slots2, horth, delta3] using h
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] [IsManifold I 1 M] in
@@ -67,10 +67,10 @@ private lemma fixedFrame_ginvP_eq_kd
     (P : Fin 3 → Fin 3 → ℝ)
     (gInvAt : Fin 3 → Fin 3 → ℝ)
     (hP : ∀ i j : Fin 3, P j i = f.repr (e i) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
-    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInvAt i k * (S.base.metric t).inner x (e k) (e j)) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
+    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInvAt i k * (S.base.metric t).inner x (e k) (e j)) = delta3 i j)
     (E G : Fin 3) :
-    (∑ e0 : Fin 3, ∑ g0 : Fin 3, P E e0 * gInvAt e0 g0 * P G g0) = kd E G := by
+    (∑ e0 : Fin 3, ∑ g0 : Fin 3, P E e0 * gInvAt e0 g0 * P G g0) = delta3 E G := by
   classical
   let Pm : Matrix (Fin 3) (Fin 3) ℝ := fun a i => P a i
   let Gm : Matrix (Fin 3) (Fin 3) ℝ := fun i j => (S.base.metric t).inner x (e i) (e j)
@@ -83,14 +83,14 @@ private lemma fixedFrame_ginvP_eq_kd
     ext i j
     change (∑ k : Fin 3, gInvAt i k * (S.base.metric t).inner x (e k) (e j)) =
       if i = j then 1 else 0
-    simpa only [kd] using hginv i j
+    simpa only [delta3] using hginv i j
   have h1 : (Gi * Matrix.transpose Pm) * Pm = 1 := by
     rw [Matrix.mul_assoc, ← hg]
     exact hgi
   have h2 : Pm * (Gi * Matrix.transpose Pm) = 1 :=
     (Matrix.mul_eq_one_comm_of_card_eq (R := ℝ) (m := Fin 3) (n := Fin 3) rfl).mp h1
   simpa only [Matrix.mul_apply, Matrix.transpose_apply, Finset.mul_sum,
-    Matrix.one_apply, kd, mul_assoc] using congrFun (congrFun h2 E) G
+    Matrix.one_apply, delta3, mul_assoc] using congrFun (congrFun h2 E) G
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma rm04Comp_ortho_eq_rm
@@ -98,7 +98,7 @@ lemma rm04Comp_ortho_eq_rm
     (S : SolutionOn (I := I) (M := M) D) (t : Real)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
     (I0 : Fin 4 → Fin 3) :
     S.base.rm04 t x (fun p : Fin 4 => f (I0 p)) =
       rm (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j)))
@@ -106,7 +106,7 @@ lemma rm04Comp_ortho_eq_rm
   classical
   have horth' : OrthonormalBasisAt (I := I) (S.base.metric t) x f := by
     intro i j
-    simpa [OrthonormalBasisAt, delta3, kd] using horth i j
+    simpa [OrthonormalBasisAt, delta3, delta3] using horth i j
   have hvec : (fun p : Fin 4 => f (I0 p)) =
       vec4 (I := I) (f (I0 0)) (f (I0 1)) (f (I0 2)) (f (I0 3)) := by
     funext p
@@ -121,7 +121,7 @@ lemma rm04Comp_ortho_eq_rm
     rw [h]
   rw [hkn]
   unfold rm
-  simp only [horth, hsc, kd]
+  simp only [horth, hsc, delta3]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [SigmaCompactSpace M]
   [T2Space M] [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
@@ -146,7 +146,7 @@ private lemma roughLapRm04_fixedFrame_pullback
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
     (hP : ∀ i j : Fin 3, P j i = f.repr (e i) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
     (a b c d : Fin 3) :
     metricTraceFirstTwo0SAt (I := I) (S.base.metric t) (nablaKRm04Field (I := I) S t 2 x)
         (vec4 (I := I) (e a) (e b) (e c) (e d)) =
@@ -182,7 +182,7 @@ private lemma rm04_pullbackComponents
     (f : Module.Basis (Fin 3) Real (TangentSpace I x))
     (P : Fin 3 → Fin 3 → ℝ)
     (hP : ∀ i j : Fin 3, P j i = f.repr (e i) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
     (a b c d : Fin 3) :
     S.base.rm04 t x (vec4 (e a) (e b) (e c) (e d)) =
       pullbackComponents P (fun J : Fin 4 → Fin 3 =>
@@ -202,8 +202,8 @@ lemma uhlenbeckBTensorInFrame_fixedFrame_pullback
     (P : Fin 3 → Fin 3 → ℝ)
     (gInv : MatrixComp M (Fin 3))
     (hP : ∀ i j : Fin 3, P j i = f.repr (frame i x) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
-    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric t).inner x (frame k x) (frame j x)) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
+    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric t).inner x (frame k x) (frame j x)) = delta3 i j)
     (a b c d : Fin 3) :
     uhlenbeckBTensorInFrame gInv
         (solutionRm04CompInFrame (I := I) S.base.rm04 frame) t x a b c d =
@@ -231,8 +231,8 @@ private lemma riemann04RicciDriftInFrame_fixedFrame_pullback
     (P : Fin 3 → Fin 3 → ℝ)
     (gInv : MatrixComp M (Fin 3))
     (hP : ∀ i j : Fin 3, P j i = f.repr (frame i x) j)
-    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = kd i j)
-    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric t).inner x (frame k x) (frame j x)) = kd i j)
+    (horth : ∀ i j : Fin 3, (S.base.metric t).inner x (f i) (f j) = delta3 i j)
+    (hginv : ∀ i j : Fin 3, (∑ k : Fin 3, gInv (t : Real) x i k * (S.base.metric t).inner x (frame k x) (frame j x)) = delta3 i j)
     (a b c d : Fin 3) :
     riemann04RicciDriftInFrame
         (solutionRicciOneUpInFrame (I := I) S gInv frame)
@@ -323,16 +323,16 @@ theorem solutionRm04CompInFrame_fixed_frame_evolution
   have hP : ∀ i j : Fin 3, P j i = f.repr (e i) j := by
     intro i j
     rfl
-  have horth : ∀ i j : Fin 3, (S.base.metric (t : ℝ)).inner x (f i) (f j) = kd i j := by
+  have horth : ∀ i j : Fin 3, (S.base.metric (t : ℝ)).inner x (f i) (f j) = delta3 i j := by
     intro i j
-    simpa [kd, delta3] using hf i j
+    simpa [delta3, delta3] using hf i j
   let gInvAt : Fin 3 → Fin 3 → ℝ := fun i j =>
     solutionInverseMetricComponents S basisAt (t : ℝ) x i j
   have hginv : ∀ i j : Fin 3,
-      (∑ k : Fin 3, gInvAt i k * (S.base.metric (t : ℝ)).inner x (e k) (e j)) = kd i j := by
+      (∑ k : Fin 3, gInvAt i k * (S.base.metric (t : ℝ)).inner x (e k) (e j)) = delta3 i j := by
     intro i j
     have h := solutionInverseMetricComponents_mul_metric (I := I) (M := M) S basisAt (t : ℝ) x i j
-    simpa [gInvAt, e, metricCompInFrame, kd] using h
+    simpa [gInvAt, e, metricCompInFrame, delta3] using h
   let Rf := fun i j : Fin 3 => S.ricciAt (t : ℝ) x (vec2 (I := I) (f i) (f j))
   let L (J : Fin 4 → Fin 3) := tensor0SComponent (I := I)
     (metricTrace0S2TensorInBasis (I := I) f (identityInvMetric (Idx := Fin 3))

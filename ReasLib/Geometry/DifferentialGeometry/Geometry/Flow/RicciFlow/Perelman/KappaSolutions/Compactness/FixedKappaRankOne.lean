@@ -30,9 +30,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-attribute [local instance] terminalTrichotomyInhabited
-  terminalTrichotomyLocallyPathConnected
-  terminalTrichotomySemilocallySimplyConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 private local instance fixedKappaCompactnessC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := I3) D) : IsManifold I3 1 F.M :=

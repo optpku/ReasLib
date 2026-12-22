@@ -263,16 +263,16 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
 private lemma localSlotCLM_comp_perm
     (s : ℕ) (σ : Equiv.Perm (Fin s)) {b : M} (k : Fin s)
     (Φ : TangentSpace I b →L[ℝ] TangentSpace I b) (i : Fin s) :
-    DifferentialGeometry.Geometry.Connection.localSlotCLM s k Φ (σ i) =
-      DifferentialGeometry.Geometry.Connection.localSlotCLM s (σ.symm k) Φ i := by
+    DifferentialGeometry.Tensor0SBundle.tangentSlotCLM s k Φ (σ i) =
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM s (σ.symm k) Φ i := by
   by_cases hi : i = σ.symm k
   · subst hi
     rw [Equiv.apply_symm_apply,
-      DifferentialGeometry.Geometry.Connection.localSlotCLM_self,
-      DifferentialGeometry.Geometry.Connection.localSlotCLM_self]
-  · rw [DifferentialGeometry.Geometry.Connection.localSlotCLM_other s k Φ
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self,
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_self]
+  · rw [DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other s k Φ
         (by intro h; exact hi (by rw [← Equiv.symm_apply_apply σ i, h])),
-      DifferentialGeometry.Geometry.Connection.localSlotCLM_other s (σ.symm k) Φ hi]
+      DifferentialGeometry.Tensor0SBundle.tangentSlotCLM_other s (σ.symm k) Φ hi]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

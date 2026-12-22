@@ -272,7 +272,7 @@ noncomputable def gaussSwappedMatrix (A : Matrix m n R) : Matrix m n R :=
 
 /-- The pivot-permuted matrix reindexed in singleton head and tail coordinates. -/
 noncomputable def gaussSwappedPlain (A : Matrix m n R) :
-    Matrix (Unit ⊕ GaussTailRowIdx m) (Unit ⊕ GaussTailColIdx n) R :=
+    Matrix (Unit ⊕ TailIdx m) (Unit ⊕ TailIdx n) R :=
   Matrix.reindex (headTailEquiv (α := m)) (headTailEquiv (α := n))
     (gaussSwappedMatrix A)
 

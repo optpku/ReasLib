@@ -79,27 +79,3 @@ noncomputable def quotientMap (I : Ideal A) :
 end QuotientMap
 
 end integralClosure
-
-section ProductDecomposition
-
-variable {A : Type u} {B : Type v} {C₁ : Type w} {C₂ : Type w'}
-variable [CommRing A] [CommRing B] [CommRing C₁] [CommRing C₂] [Algebra A B]
-variable (I : Ideal A) [Algebra (A ⧸ I) C₁] [Algebra (A ⧸ I) C₂]
-
-local notation "Abar" => A ⧸ I
-local notation "B'" => integralClosure A B
-local notation "IB" => Ideal.map (algebraMap A B) I
-local notation "IB'" => Ideal.map (algebraMap A B') I
-local notation "Q" => B' ⧸ IB'
-
-/-- Local instance justification (defeq pin): fix the canonical `(A ⧸ I)`-algebra structure on
-the ambient quotient appearing in the given product decomposition. -/
-local instance productAmbientQuotientAlgebra : Algebra Abar (B ⧸ IB) :=
-  Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-
-/-- Local instance justification (defeq pin): fix the matching canonical `(A ⧸ I)`-algebra
-structure on the integral-closure quotient. -/
-local instance productIntegralClosureQuotientAlgebra : Algebra Abar Q :=
-  Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
-
-end ProductDecomposition

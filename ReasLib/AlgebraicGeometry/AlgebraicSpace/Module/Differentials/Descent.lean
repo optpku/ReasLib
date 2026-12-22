@@ -37,7 +37,6 @@ an arbitrary target, or by relative differentials in an étale-vertical presenta
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty Opposite ConcreteCategory
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.QCoh
 open scoped AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
 
 noncomputable section

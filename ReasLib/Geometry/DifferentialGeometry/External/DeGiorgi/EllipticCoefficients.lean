@@ -125,10 +125,6 @@ theorem ae_coercive_inv_nonneg :
     exact mul_nonneg (inv_nonneg.mpr A.Λ_nonneg) (sq_nonneg ‖ξ‖)
   exact le_trans hnonneg (hx ξ)
 
-theorem measurable_apply (i j : Fin d) :
-    Measurable (fun x => A.a x i j) :=
-  A.measurable_comp i j
-
 theorem det_ne_zero_of_coercive {x : AmbientSpace d}
     (hx : ∀ ξ : AmbientSpace d,
       A.lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, matMulE (A.a x) ξ⟫_ℝ) :

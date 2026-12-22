@@ -128,7 +128,7 @@ theorem associatedPrimes_localizedModule_eq_image_comap [IsNoetherianRing S] :
         associatedPrimes
           (Localization (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)))
           (LocalizedModule (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) N) := by
-  letI : IsNoetherianRing
+  let : IsNoetherianRing
       (Localization (Algebra.algebraMapSubmonoid S (nonZeroDivisors R))) :=
     IsLocalization.isNoetherianRing
       (Algebra.algebraMapSubmonoid S (nonZeroDivisors R)) _ inferInstance

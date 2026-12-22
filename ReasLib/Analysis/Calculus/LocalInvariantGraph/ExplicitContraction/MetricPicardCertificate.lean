@@ -196,7 +196,7 @@ theorem exists_metricTransformParameters
   have hepsilon_coe : (epsilon : ℝ) =
       (1 - (a : ℝ)) / (2 * (ν + 2 : ℝ)) := by
     dsimp [epsilon]
-    simp only [NNReal.coe_div, NNReal.coe_mul, NNReal.coe_natCast]
+    simp only [NNReal.coe_natCast]
     rw [hgap_coe]
     norm_num [Nat.cast_add]
   have hlower_coe : (lower : ℝ) = 1 - (epsilon : ℝ) := by
@@ -336,7 +336,7 @@ theorem inverseCenter_eq (d : MetricGraphTransformData X)
 theorem centerMap_zero (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) : d.centerMap zeta 0 = 0 := by
   rw [centerMap, SmallLipschitzGraph.zero_apply]
-  simpa only [Prod.mk_zero_zero, d.hR_zero, Prod.fst_zero, add_zero]
+  simp only [Prod.mk_zero_zero, d.hR_zero, Prod.fst_zero, add_zero]
 
 /-- Supporting fact: every metric center coordinate is globally bijective. -/
 theorem centerMap_bijective (d : MetricGraphTransformData X)
@@ -344,11 +344,22 @@ theorem centerMap_bijective (d : MetricGraphTransformData X)
     Function.Bijective (d.centerMap zeta) := by
   exact d.h_center_bijective zeta
 
+/-- The selected inverse center map cancels the center map at every source coordinate. -/
+theorem inverseCenter_centerMap (d : MetricGraphTransformData X)
+    (zeta : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
+    d.inverseCenter zeta (d.centerMap zeta u) = u :=
+  Function.leftInverse_invFun (d.centerMap_bijective zeta).1 u
+
+/-- The center map cancels its selected inverse at every output coordinate. -/
+theorem centerMap_inverseCenter (d : MetricGraphTransformData X)
+    (zeta : SmallLipschitzGraph X d.radius d.slope) (y : ℝ) :
+    d.centerMap zeta (d.inverseCenter zeta y) = y :=
+  Function.rightInverse_invFun (d.centerMap_bijective zeta).2 y
+
 /-- Supporting fact: the inverse center coordinate fixes zero. -/
 theorem inverseCenter_zero (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) : d.inverseCenter zeta 0 = 0 := by
-  have hleft := Function.leftInverse_invFun (d.centerMap_bijective zeta).1 0
-  simpa only [inverseCenter, d.centerMap_zero zeta] using hleft
+  simpa only [d.centerMap_zero zeta] using d.inverseCenter_centerMap zeta 0
 
 /-- Supporting fact: inverse center coordinates obey the reciprocal lower
 Lipschitz bound. -/
@@ -385,7 +396,7 @@ theorem rawTransform_eq (d : MetricGraphTransformData X)
 theorem rawTransform_zero (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) : d.rawTransform zeta 0 = 0 := by
   rw [rawTransform, d.inverseCenter_zero zeta, SmallLipschitzGraph.zero_apply]
-  simpa only [map_zero, Prod.mk_zero_zero, d.hR_zero, Prod.snd_zero, add_zero]
+  simp only [map_zero, Prod.mk_zero_zero, d.hR_zero, Prod.snd_zero, add_zero]
 
 /-- Supporting fact: the raw metric graph transform is continuous. -/
 theorem rawTransform_continuous (d : MetricGraphTransformData X)
@@ -554,7 +565,6 @@ inverse-center formula. -/
 theorem transform_apply (d : MetricGraphTransformData X)
     (zeta : SmallLipschitzGraph X d.radius d.slope) (ubar : ℝ) :
     d.transform zeta ubar = d.rawTransform zeta ubar := by
-  change (d.transform zeta : BoundedContinuousFunction ℝ X) ubar = d.rawTransform zeta ubar
   have hTransform : (d.transform zeta : BoundedContinuousFunction ℝ X) =
       d.boundedTransform zeta := by
     unfold transform
@@ -734,12 +744,18 @@ theorem fixedGraph_equation [CompleteSpace X]
   intro u
   have hleft := congrArg
     (fun eta : SmallLipschitzGraph X d.radius d.slope ↦ eta (d.centerMap zeta u)) hfixed
-  rw [d.transform_apply] at hleft
-  have hinverse : d.inverseCenter zeta (d.centerMap zeta u) = u := by
-    exact Function.leftInverse_invFun (d.centerMap_bijective zeta).1 u
-  rw [rawTransform, hinverse] at hleft
-  exact hleft.symm
+  simpa only [d.transform_apply, d.rawTransform_eq, d.inverseCenter_centerMap] using hleft.symm
 
 end MetricGraphTransformData
+
+/-- The center projection is continuous for every graph in the Lipschitz cone. -/
+theorem centerMap_continuous
+    (d : MetricGraphTransformData X)
+    (ζ : SmallLipschitzGraph X d.radius d.slope) :
+    Continuous (d.centerMap ζ) := by
+  rw [d.centerMap_eq]
+  exact continuous_id.add
+    (continuous_fst.comp (d.hR_lipschitz.continuous.comp
+      (continuous_id.prodMk (SmallLipschitzGraph.lipschitzWith ζ).continuous)))
 
 end LocalInvariantGraph

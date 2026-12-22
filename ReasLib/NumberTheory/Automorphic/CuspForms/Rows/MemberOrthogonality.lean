@@ -144,4 +144,6 @@ lemma DividedSplitting.stdClassSum_inner_productForm_eq_zero {ϖ} [Fact (ϖ ≠ 
   L.mem_supportedOn (by tauto) rfl fun k
   q ↦ have ⟨m, s⟩ := map_block_eq_blockGL O.chosenModulusSq.reduction V.ε 1 k; by
     simp_all [Modulus.mem_principalLevel_iff t,
-      Modulus.reductionK₀]; peel L.reduceAt_conj_eq_one _ s; simp [*]
+      Modulus.reductionK₀]
+    refine (L.reduceAt_conj_eq_one _ s).imp fun _ h ↦ ?_
+    simp [h]

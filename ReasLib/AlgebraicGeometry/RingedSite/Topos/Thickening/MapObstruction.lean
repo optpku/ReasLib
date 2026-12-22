@@ -40,8 +40,6 @@ open scoped DerivedExt SheafOfModules.RingedSite
 
 noncomputable section
 
-set_option backward.privateInPublic true
-
 universe w
 
 namespace RingedSite.ToposHom.Thickening
@@ -181,7 +179,7 @@ namespace MapObstructionConstruction
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 100000 in
 private abbrev omegaSingle :=
-  HomologicalComplex.single (SheafOfModules (ringSheaf JC1 OC1)) (up ℤ) 0
+  HomologicalComplex.single (SheafOfModules (Sheaf.ringSheafOfComm OC1)) (up ℤ) 0
 
 end MapObstructionConstruction
 

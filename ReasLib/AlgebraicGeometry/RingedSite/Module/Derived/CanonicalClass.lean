@@ -101,12 +101,12 @@ variable (π : 𝒪 ⟶ 𝒪₀)
 variable [Sheaf.IsLocallySurjective π]
 variable [(restrictionAlong π).IsRightAdjoint]
 variable (h_sq : KernelIdeal.IsSquareZero π)
-variable [SheafOfModules.Localization.HasLowerShriek.{w} (ringSheaf J 𝒪)]
+variable [SheafOfModules.Localization.HasLowerShriek.{w} (Sheaf.ringSheafOfComm 𝒪)]
 
 section
 
 omit [(restrictionAlong π).IsRightAdjoint]
-  [SheafOfModules.Localization.HasLowerShriek.{w} (ringSheaf J 𝒪)]
+  [SheafOfModules.Localization.HasLowerShriek.{w} (Sheaf.ringSheafOfComm 𝒪)]
   
 
 end
@@ -121,12 +121,12 @@ private noncomputable def sectionCoproduct
     (M : ringedSiteModuleCategory.{u, v, w, w} J 𝒪) :
     ringedSiteModuleCategory.{u, v, w, w} J 𝒪 :=
   @sigmaObj (localSectionIndex M) (ringedSiteModuleCategory.{u, v, w, w} J 𝒪)
-    inferInstance (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) i.1)
+    inferInstance (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) i.1)
     (by
       refine @HasColimitsOfShape.has_colimit _ _ _ _
         (@HasColimitsOfShape.of_small.{w, w} _ _ inferInstance
           (Discrete (localSectionIndex M)) _ ?_ inferInstance)
-        (Discrete.functor (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) i.1))
+        (Discrete.functor (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) i.1))
       exact @small_map _ _
         (@small_sigma C (fun U : C ↦ (M.val.obj (op U) : Type w))
           (@Small.trans_univLE.{max u v, w, u} C (small_max.{v} C) inferInstance)
@@ -136,20 +136,20 @@ private noncomputable def sectionCoproduct
 private noncomputable def structureSummandHom
     (M : ringedSiteModuleCategory.{u, v, w, w} J 𝒪)
     (i : localSectionIndex M) :
-    SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) i.1 ⟶ M :=
-  (SheafOfModules.Localization.structureModuleHomEquiv (ringSheaf J 𝒪) i.1 M).symm i.2
+    SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) i.1 ⟶ M :=
+  (SheafOfModules.Localization.structureModuleHomEquiv (Sheaf.ringSheafOfComm 𝒪) i.1 M).symm i.2
 
 /-- Evaluation of the local-section coproduct on `M`. -/
 private noncomputable def sectionCoproductHom
     (M : ringedSiteModuleCategory.{u, v, w, w} J 𝒪) :
     sectionCoproduct M ⟶ M :=
   @Sigma.desc (localSectionIndex M) (ringedSiteModuleCategory.{u, v, w, w} J 𝒪)
-    inferInstance (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) i.1)
+    inferInstance (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) i.1)
     (by
       refine @HasColimitsOfShape.has_colimit _ _ _ _
         (@HasColimitsOfShape.of_small.{w, w} _ _ inferInstance
           (Discrete (localSectionIndex M)) _ ?_ inferInstance)
-        (Discrete.functor (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (ringSheaf J 𝒪) i.1))
+        (Discrete.functor (fun i : localSectionIndex M ↦ SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm 𝒪) i.1))
       exact @small_map _ _
         (@small_sigma C (fun U : C ↦ (M.val.obj (op U) : Type w))
           (@Small.trans_univLE.{max u v, w, u} C (small_max.{v} C) inferInstance)
@@ -159,8 +159,8 @@ private noncomputable def sectionCoproductHom
 private noncomputable abbrev extendRestrictUnit
     (M : ringedSiteModuleCategory.{u, v, w, w} J 𝒪) :
     M ⟶ (restrictionAlong π).obj
-      ((ChangeOfRings.extendScalars (ringSheafMap π)).obj M) :=
-  (ChangeOfRings.extendRestrictAdjunction (ringSheafMap π)).unit.app M
+      ((ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj M) :=
+  (ChangeOfRings.extendRestrictAdjunction (Sheaf.ringSheafOfCommMap π)).unit.app M
 
 /-- Restriction of a successive differential of `K` to an `𝒪`-module morphism. -/
 private noncomputable def restrictedDiff
@@ -424,7 +424,7 @@ private noncomputable def extendLiftTerm
     (K : CochainComplex (ringedSiteModuleCategory.{u, v, w, w} J 𝒪₀) ℤ)
     (a n : ℤ) :
     ringedSiteModuleCategory.{u, v, w, w} J 𝒪₀ :=
-  (ChangeOfRings.extendScalars (ringSheafMap π)).obj (flatLiftTerm π K a n)
+  (ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj (flatLiftTerm π K a n)
 
 /-- Scalar extension of a differential of the recursive flat lift. -/
 private noncomputable def extendLiftD
@@ -432,7 +432,7 @@ private noncomputable def extendLiftD
     (a i j : ℤ) :
     extendLiftTerm π K a i ⟶ extendLiftTerm π K a j :=
   if hij : i + 1 = j then
-    (ChangeOfRings.extendScalars (ringSheafMap π)).map (flatLiftD π K a i) ≫
+    (ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).map (flatLiftD π K a i) ≫
       eqToHom (congrArg (extendLiftTerm π K a) hij)
   else
     0
@@ -443,7 +443,7 @@ private noncomputable def extendLiftToK
     (a n : ℤ) :
     extendLiftTerm π K a n ⟶ K.X n :=
   if hn : n ≤ a + 1 then
-    (ChangeOfRings.extendRestrictHomEquiv (ringSheafMap π)
+    (ChangeOfRings.extendRestrictHomEquiv (Sheaf.ringSheafOfCommMap π)
         (flatLiftTerm π K a n) (K.X n)).symm
       (flatLiftToK π K a (flatLiftOffset a n) ≫
         eqToHom (congrArg ((restrictionAlong π).obj ∘ K.X)

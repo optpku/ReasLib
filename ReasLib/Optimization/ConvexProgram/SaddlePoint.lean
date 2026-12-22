@@ -117,13 +117,13 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
           have : P.lagrangianAtCoordinates uStar y = (P.kuhnTuckerObjective uStar y : EReal) := by
             exact coordinateLagrangian_coe P uStar hyC hu
           intro hEq
-          have : (⊤ : EReal) = (P.kuhnTuckerObjective uStar y : EReal) := by simpa [this] using hEq
+          have : (⊤ : EReal) = (P.kuhnTuckerObjective uStar y : EReal) := by simp [this] at hEq
           exact (EReal.top_ne_coe (P.kuhnTuckerObjective uStar y)) this
         · -- Otherwise the value is `⊥`.
           have : P.lagrangianAtCoordinates uStar y = (⊥ : EReal) := by
             exact coordinateLagrangian_bot P uStar hyC hu
           intro hEq
-          simpa [this] using hEq
+          simp [this] at hEq
       exact hne (top_le_iff.mp htop_le)
     -- Next show `uStar ∈ P.lagrangeMultiplierSet` by testing against the zero multiplier.
     have huStar : uStar ∈ P.lagrangeMultiplierSet := by
@@ -131,8 +131,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
       let u0 : Fin m → ℝ := fun _ => 0
       have hu0 : u0 ∈ P.lagrangeMultiplierSet := by
         intro i
-        simp [u0, BookOrdinaryConvexProgram.lagrangeMultiplierSet,
-          BookOrdinaryConvexProgram.inequalityMultipliers]
+        simp [u0, BookOrdinaryConvexProgram.inequalityMultipliers]
       have hle : P.lagrangianAtCoordinates u0 x ≤ P.lagrangianAtCoordinates uStar x := hmax u0
       have hL0 : P.lagrangianAtCoordinates u0 x = (P.kuhnTuckerObjective u0 x : EReal) := by
         exact coordinateLagrangian_coe P u0 hxC hu0
@@ -144,7 +143,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
           simpa [hLStar] using hle
         exact le_bot_iff.mp hle'
       -- But `P.lagrangianAtCoordinates u0 x` is a real coercion, contradiction.
-      have : (P.kuhnTuckerObjective u0 x : EReal) = (⊥ : EReal) := by simpa [hL0] using this
+      have : (P.kuhnTuckerObjective u0 x : EReal) = (⊥ : EReal) := by simp [hL0] at this
       exact (EReal.coe_ne_bot (P.kuhnTuckerObjective u0 x)) this
     -- The nonnegativity conditions in the point-conditions package come directly from `huStar`.
     have huStar_nonneg : ∀ i : Fin r, 0 ≤ P.inequalityMultipliers uStar i := by
@@ -234,7 +233,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
           have hval := congr_arg Fin.val hEq
           have hi_lt :
               (Fin.castLE P.inequalityCount_le_constraintCount i : Fin m).val < r := by
-            simpa using i.isLt
+            simp
           have hr_le : r ≤ (k : Fin m).val := by
             simp [k]
           exact (Nat.not_lt_of_ge hr_le) (hval ▸ hi_lt)
@@ -248,7 +247,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
           have hval := congr_arg Fin.val hEq
           have hi_lt :
               (Fin.castLE P.inequalityCount_le_constraintCount i : Fin m).val < r := by
-            simpa using i.isLt
+            simp
           have hr_le : r ≤ (k : Fin m).val := by
             simp [k]
           exact (Nat.not_lt_of_ge hr_le) (hval ▸ hi_lt)
@@ -329,7 +328,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
         intro k
         by_cases hk : k = i
         · -- Use `hk` only to rewrite the goal; then `simp` sees the updated coordinate.
-          simpa [hk, BookOrdinaryConvexProgram.inequalityMultipliers, uZero, j, Function.update]
+          simp [hk, BookOrdinaryConvexProgram.inequalityMultipliers, uZero, j, Function.update]
         · have hne :
               Fin.castLE P.inequalityCount_le_constraintCount k ≠ j := by
             intro hEq
@@ -454,7 +453,7 @@ theorem isLagrangianSaddlePoint_iff_pointConditions
         have hL_u : P.lagrangianAtCoordinates u x = (⊥ : EReal) := by
           exact coordinateLagrangian_bot P u hxC hu
         -- Since `⊥ ≤ _` always holds, this case is immediate.
-        simpa [hL_u]
+        simp [hL_u]
     · intro z
       -- Turn the stationarity condition into a pointwise lower bound for the extended objective.
       have hlower :
@@ -515,7 +514,7 @@ theorem kuhnTucker_optimal_iff_saddle
       · -- Outside the multiplier set the Lagrangian is `⊥` at feasible points.
         have hL_u : P.lagrangianAtCoordinates u x = (⊥ : EReal) := by
           exact coordinateLagrangian_bot P u hxC hu
-        simpa [hL_u]
+        simp [hL_u]
     -- Next prove the minimization inequality in the primal variable.
     have hmin : ∀ z : Fin n → ℝ, P.lagrangianAtCoordinates uStar x ≤ P.lagrangianAtCoordinates uStar z := by
       intro z
@@ -526,7 +525,7 @@ theorem kuhnTucker_optimal_iff_saddle
         have hvx : (P.kuhnTuckerObjective uStar x : EReal) = (v : EReal) := by
           calc
             (P.kuhnTuckerObjective uStar x : EReal) = ((P.objective x : ℝ) : EReal) := by
-              simpa [hkuhn_star_eq_obj]
+              simp [hkuhn_star_eq_obj]
             _ = P.optimalValue := hoptVal.symm
             _ = (v : EReal) := hvOpt
         have hvle :
@@ -548,7 +547,7 @@ theorem kuhnTucker_optimal_iff_saddle
       · -- Outside `C`, the Lagrangian is `⊤`, so the inequality is automatic.
         have hLz : P.lagrangianAtCoordinates uStar z = (⊤ : EReal) :=
           coordinateLagrangian_top P uStar hzC
-        simpa [hLz]
+        simp [hLz]
     exact ⟨hmax, hmin⟩
   · intro hsaddle
     -- Convert the saddle-point condition into explicit KKT conditions, then recover optimality and
@@ -585,7 +584,7 @@ theorem kuhnTucker_optimal_iff_saddle
     have hL_star_x : P.lagrangianAtCoordinates uStar x = ((P.objective x : ℝ) : EReal) := by
       have : P.lagrangianAtCoordinates uStar x = (P.kuhnTuckerObjective uStar x : EReal) := by
         exact coordinateLagrangian_coe P uStar hxC huStar
-      simpa [this, hkuhn_star_eq_obj]
+      simp [this, hkuhn_star_eq_obj]
     have hxOptimal : ∀ y ∈ P.feasibleSet, P.objective x ≤ P.objective y := by
       intro y hyFeasible
       have hyC : y ∈ P.constraintSet := hyFeasible.1

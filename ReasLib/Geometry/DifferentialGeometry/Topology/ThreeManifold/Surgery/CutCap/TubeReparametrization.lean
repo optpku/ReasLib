@@ -27,7 +27,7 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 private local instance unitBounds : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 private def parameterAffine : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := (t + 1) / 2

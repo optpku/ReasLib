@@ -42,7 +42,7 @@ theorem rescaledMetric_paraSolution
   simp only [rescaledMetric, parabolicSolution_metric, scaleMetric_inner, htime]
   field_simp [hA.ne']
 
-private theorem parabolicTime_modelWindow_start (tau A s eps Q : ℝ)
+protected theorem Internal.parabolicTime_modelWindow_start (tau A s eps Q : ℝ)
     (hA : 0 < A) (heps : 0 < eps) (hQ : 0 < Q) :
     parabolicTime tau A (s - (eps * (A⁻¹ * Q))⁻¹) =
       parabolicTime tau A s - (eps * Q)⁻¹ := by
@@ -73,7 +73,7 @@ def KappaModelWitness.parabolic
     apply W.window_mem
     have hmono : Monotone (parabolicTime tau A) := fun a b hab =>
       add_le_add_right (div_le_div_of_nonneg_right hab hA.le) tau
-    have hstart := parabolicTime_modelWindow_start tau A s eps
+    have hstart := Internal.parabolicTime_modelWindow_start tau A s eps
       (S.scalar (parabolicTime tau A s) x) hA W.eps_pos W.scalar_pos
     rw [parabolicSolution_scalar] at hu
     exact ⟨hstart ▸ hmono hu.1, hmono hu.2⟩
@@ -122,7 +122,7 @@ def KappaModelWitness.ofParabolic
   · intro u hu
     have hmono : Monotone (parabolicBackward tau A) := fun a b hab =>
       mul_le_mul_of_nonneg_left (sub_le_sub_right hab tau) hA.le
-    have hstart := parabolicTime_modelWindow_start tau A s eps
+    have hstart := Internal.parabolicTime_modelWindow_start tau A s eps
       (S.scalar (parabolicTime tau A s) x) hA W.eps_pos hscalar
     have hleft : parabolicBackward tau A
         (parabolicTime tau A s - (eps * S.scalar (parabolicTime tau A s) x)⁻¹) =

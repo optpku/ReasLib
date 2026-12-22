@@ -476,8 +476,16 @@ private def metricEntryTriple (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
     outputMetric x.1 x.2.1 x.2.2 0 1,
     outputMetric x.1 x.2.1 x.2.2 1 1)
 
-/-- The metric-entry triple is analytic at the base parameters. -/
-private lemma analyticAt_metricEntryTriple : AnalyticAt ℝ metricEntryTriple (0, 2, 1) := by
+/-- The entries `(0, 0)`, `(0, 1)`, and `(1, 1)` of the canceled second-leg output
+metric are jointly real analytic at `(0, 2, 1)`. -/
+theorem outputMetricTriple_analyticAt :
+    AnalyticAt ℝ
+      (fun x : ℝ × ℝ × ℝ ↦
+        (outputMetric x.1 x.2.1 x.2.2 0 0,
+          outputMetric x.1 x.2.1 x.2.2 0 1,
+          outputMetric x.1 x.2.1 x.2.2 1 1))
+      (0, 2, 1) := by
+  change AnalyticAt ℝ metricEntryTriple (0, 2, 1)
   have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
   have ha := (analyticAt_fst.comp analyticAt_fst).comp analyticAt_residualData
   have hb := ((analyticAt_fst.comp analyticAt_snd).comp analyticAt_fst).comp
@@ -506,21 +514,23 @@ private lemma frame_eq_frameOfMetricEntries (x : ℝ × ℝ × ℝ) :
   -- This is the projection interface for the frame construction.
   rfl
 
-/-- Each entry of the fixed second-leg eigenframe is analytic at the base parameters. -/
-private lemma analyticAt_frameEntry (i j : Fin 2) : AnalyticAt ℝ
+/-- Every entry of the canonical second-leg eigenframe is real analytic at the common base
+point. -/
+theorem frameEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ frame x.1 x.2.1 x.2.2 i j) (0, 2, 1) := by
   have houter := RealSymmetric2.analyticOnNhd_frame i j
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
   rw [← metricEntryTriple_base] at houter
-  have hframe := houter.comp analyticAt_metricEntryTriple
+  have hframe := houter.comp outputMetricTriple_analyticAt
   apply hframe.congr
   filter_upwards [] with x
   -- Rewrite through the frame interface without unfolding its normalization.
   exact congrArg (fun M : Matrix (Fin 2) (Fin 2) ℝ ↦ M i j)
     (frame_eq_frameOfMetricEntries x).symm
 
-/-- Each coordinate of the normalized second updated gradient is analytic at the base. -/
-private lemma analyticAt_outputGradientEntry (i : Fin 2) : AnalyticAt ℝ
+/-- Every coordinate of the canceled second-leg output gradient is real analytic at the common
+base point. -/
+theorem outputGradientEntry_analyticAt (i : Fin 2) : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ outputGradient x.1 x.2.1 x.2.2 i) (0, 2, 1) := by
   have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
   have hq : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ (residualData x).2.1)
@@ -556,10 +566,10 @@ theorem frameOriented :
         PseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
       with_reducible_and_instances rfl
     rw [htop]
-    have hsum := ((analyticAt_frameEntry 0 0).continuousAt.mul
-        (analyticAt_outputGradientEntry 0).continuousAt).add
-        ((analyticAt_frameEntry 1 0).continuousAt.mul
-          (analyticAt_outputGradientEntry 1).continuousAt)
+    have hsum := ((frameEntry_analyticAt 0 0).continuousAt.mul
+        (outputGradientEntry_analyticAt 0).continuousAt).add
+        ((frameEntry_analyticAt 1 0).continuousAt.mul
+          (outputGradientEntry_analyticAt 1).continuousAt)
     have hsum' : ContinuousAt (fun x : ℝ × ℝ × ℝ ↦
         frame x.1 x.2.1 x.2.2 0 0 * outputGradient x.1 x.2.1 x.2.2 0 +
           frame x.1 x.2.1 x.2.2 1 0 * outputGradient x.1 x.2.1 x.2.2 1)
@@ -586,7 +596,7 @@ private lemma analyticAt_highEigenvalue : AnalyticAt ℝ
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
   rw [← metricEntryTriple_base] at houter
   -- Analyticity is transported through the metric-entry interface.
-  exact houter.comp analyticAt_metricEntryTriple
+  exact houter.comp outputMetricTriple_analyticAt
 
 /-- The high eigenvalue of the second updated metric stays nonzero near the base. -/
 private lemma eventually_highEigenvalue_ne_zero :
@@ -605,19 +615,6 @@ private lemma eventually_highEigenvalue_ne_zero :
   have hle := RealSymmetric2.low_le_high 0 0 1
   nlinarith
 
-/-- Scaling a symmetric matrix's first row and column extracts the fourth power from
-its low eigenvalue. -/
-private lemma low_scaledFactorization (ε a b d : ℝ)
-    (hhigh : RealSymmetric2.high (ε ^ 4 * a) (ε ^ 2 * b) d ≠ 0) :
-    RealSymmetric2.low (ε ^ 4 * a) (ε ^ 2 * b) d =
-      ε ^ 4 * ((a * d - b ^ 2) /
-        RealSymmetric2.high (ε ^ 4 * a) (ε ^ 2 * b) d) := by
-  -- Divide the low-high determinant identity by the nonzero high eigenvalue.
-  rw [← mul_div_assoc]
-  apply (eq_div_iff hhigh).2
-  rw [RealSymmetric2.low_mul_high]
-  ring
-
 /-- Locally at `(0, 2, 1)`, the second updated low and high eigenvalues factor as
 `ε ^ 4 * L₂` and `ℋ₂`. -/
 theorem spectrumFactorization :
@@ -631,7 +628,7 @@ theorem spectrumFactorization :
   unfold eigenvalues spectralFactors
   dsimp at hx ⊢
   apply Prod.ext
-  · exact low_scaledFactorization _ _ _ _ hx
+  · exact DFP.FirstLeg.low_scaledFactorization _ _ _ _ hx
   · rfl
 
 /-- Locally at `(0, 2, 1)`, the second-leg eigenframe diagonalizes the updated metric
@@ -645,9 +642,9 @@ theorem frameDiagonalization :
             (spectralFactors x.1 x.2.1 x.2.2).2] := by
   -- First restrict to the chart where the fixed low-eigenvector branch is valid.
   have ha : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ (metricEntryTriple x).1) (0, 2, 1) :=
-    analyticAt_fst.comp analyticAt_metricEntryTriple
+    analyticAt_fst.comp outputMetricTriple_analyticAt
   have hd : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ (metricEntryTriple x).2.2) (0, 2, 1) :=
-    (analyticAt_snd.comp analyticAt_snd).comp analyticAt_metricEntryTriple
+    (analyticAt_snd.comp analyticAt_snd).comp outputMetricTriple_analyticAt
   have htop : (instTopologicalSpaceProd : TopologicalSpace (ℝ × ℝ × ℝ)) =
       PseudoMetricSpace.toUniformSpace.toTopologicalSpace := by
     with_reducible_and_instances rfl
@@ -719,28 +716,6 @@ theorem gradientFactorization :
       RealSymmetric2.lowRaw, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     ring
 
-/-- Canonical recovery cancels fourth- and second-power coordinate factors. -/
-private lemma recovered_scaledFactorization (ε L H Q U : ℝ) (hε : ε ≠ 0) :
-    (CycleBoundaryState.recoveryRadius (ε ^ 4 * L) H Q (ε ^ 2 * U),
-      CycleBoundaryState.recoveryShape (ε ^ 4 * L) H Q (ε ^ 2 * U)) =
-        (ε ^ 2 * (L * Q / (H * U)), H * U ^ 2 / (L * Q ^ 2)) := by
-  unfold CycleBoundaryState.recoveryRadius CycleBoundaryState.recoveryShape
-  apply Prod.ext
-  · -- Zero high factors are trivial; otherwise cancel the common powers and factors.
-    dsimp
-    by_cases hH : H = 0
-    · simp [hH]
-    by_cases hU : U = 0
-    · simp [hU]
-    field_simp [hε, hH, hU]
-  · -- Zero low factors are trivial; otherwise the same cancellation gives the shape.
-    dsimp
-    by_cases hL : L = 0
-    · simp [hL]
-    by_cases hQ : Q = 0
-    · simp [hQ]
-    field_simp [hε, hL, hQ]
-
 /-- Locally at `(0, 2, 1)` away from `ε = 0`, canonical recovery yields radius
 `ε ^ 2 * ℛ₂` and shape `p₂`. -/
 theorem canonicalFactorization :
@@ -765,7 +740,7 @@ theorem canonicalFactorization :
   rw [hspectrum, hcoordinates]
   unfold canonicalFactors
   dsimp
-  exact recovered_scaledFactorization _ _ _ _ _ hε
+  exact DFP.FirstLeg.recovered_scaledFactorization _ _ _ _ _ hε
 
 /-- The low eigenvalue of the second updated metric is analytic at the base parameters. -/
 private lemma analyticAt_lowEigenvalue : AnalyticAt ℝ
@@ -775,7 +750,7 @@ private lemma analyticAt_lowEigenvalue : AnalyticAt ℝ
     ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
   rw [← metricEntryTriple_base] at houter
   -- Compose the branch-local eigenvalue with the analytic metric entries.
-  exact houter.comp analyticAt_metricEntryTriple
+  exact houter.comp outputMetricTriple_analyticAt
 
 /-- The low eigenvalue of the base metric is zero. -/
 private lemma lowEigenvalue_base : RealSymmetric2.low (metricEntryTriple (0, 2, 1)).1
@@ -808,12 +783,12 @@ private def lowDenomRadicand (x : ℝ × ℝ × ℝ) : ℝ :=
 private lemma analyticAt_lowDenomRadicand : AnalyticAt ℝ lowDenomRadicand (0, 2, 1) := by
   have hb : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ (metricEntryTriple x).2.1)
       (0, 2, 1) := by
-    apply ((analyticAt_fst.comp analyticAt_snd).comp analyticAt_metricEntryTriple).congr
+    apply ((analyticAt_fst.comp analyticAt_snd).comp outputMetricTriple_analyticAt).congr
     filter_upwards [] with x
     rfl
   have hd : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ (metricEntryTriple x).2.2)
       (0, 2, 1) := by
-    apply ((analyticAt_snd.comp analyticAt_snd).comp analyticAt_metricEntryTriple).congr
+    apply ((analyticAt_snd.comp analyticAt_snd).comp outputMetricTriple_analyticAt).congr
     filter_upwards [] with x
     rfl
   have hradicand := ((hd.sub analyticAt_lowEigenvalue).pow 2).add (hb.pow 2)
@@ -896,8 +871,8 @@ private lemma gradientFactors_eq_residualFormula (x : ℝ × ℝ × ℝ) :
   -- This projection lemma hides the full fixed-frame coordinate construction.
   rfl
 
-/-- The removable gradient factors are analytic at the base parameters. -/
-private lemma analyticAt_gradientFactors : AnalyticAt ℝ
+/-- Supporting fact: the gradient-factor pair is analytic at the canceled base point. -/
+theorem gradientFactors_analyticAt_base : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ gradientFactors x.1 x.2.1 x.2.2) (0, 2, 1) := by
   have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
   have hb := ((analyticAt_fst.comp analyticAt_snd).comp analyticAt_fst).comp
@@ -938,8 +913,8 @@ private lemma analyticAt_canonicalFactors : AnalyticAt ℝ
     (fun x : ℝ × ℝ × ℝ ↦ canonicalFactors x.1 x.2.1 x.2.2) (0, 2, 1) := by
   have hL := analyticAt_fst.comp analyticAt_spectralFactors
   have hH := analyticAt_snd.comp analyticAt_spectralFactors
-  have hQ := analyticAt_fst.comp analyticAt_gradientFactors
-  have hU := analyticAt_snd.comp analyticAt_gradientFactors
+  have hQ := analyticAt_fst.comp gradientFactors_analyticAt_base
+  have hU := analyticAt_snd.comp gradientFactors_analyticAt_base
   have hhighDenom_ne :
       (spectralFactors 0 2 1).2 * (gradientFactors 0 2 1).2 ≠ 0 := by
     have hspectral : spectralFactors 0 2 1 = (2, 1) := congrArg Prod.fst factorData_base
@@ -967,7 +942,7 @@ theorem factorsAnalytic :
       (0, 2, 1) := by
   -- Assemble the spectral, gradient, and canonical analytic pairs.
   exact analyticAt_spectralFactors.prod
-    (analyticAt_gradientFactors.prod analyticAt_canonicalFactors)
+    (gradientFactors_analyticAt_base.prod analyticAt_canonicalFactors)
 
 /-- The second-leg spectral, gradient, radius, and shape factors have base values
 `(2, 1, 1, 2, 1, 2)`. -/

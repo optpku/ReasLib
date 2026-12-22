@@ -582,7 +582,7 @@ private theorem ricciUpperBoundReactAt_block
     simp [RicComp, Fin.sum_univ_three, shiftBlockS3,
       DifferentialGeometry.Geometry.Curvature.delta3]
     ring
-  have hnorm : inner0S (I := I) g x 2 Ric Ric = ricciNorm3 RicComp := by
+  have hnorm : inner0S (I := I) g x 2 Ric Ric = DifferentialGeometry.Dim3Reaction.normSq RicComp := by
     rw [ricciNorm3_comp_orthonormal (I := I) (M := M) basis horth Ric]
     simp_rw [hRicComp]
   have hreact :
@@ -686,12 +686,12 @@ private theorem ricciUpperBoundReactAt_block
         = inner0S (I := I) g x 2 Ric Ric * 1 -
             metricTracePair0SAt (I := I) g Ric * Ric (vec2 (I := I) (basis 0) (basis 0)) -
             ricciReaction3At (I := I) (M := M) g Ric (vec2 (I := I) (basis 0) (basis 0)) := hmain
-    _ = ricciNorm3 RicComp * 1 -
+    _ = DifferentialGeometry.Dim3Reaction.normSq RicComp * 1 -
           (2 * (a + b)) * RicComp 0 0 -
           ricciPresReact (standardRmOfRic3 RicComp) RicComp 0 0 := by
           rw [hnorm, hsc, hRicComp 0 0, hreact]
     _ = 2 * (a * b - c ^ 2) := by
-          simp [RicComp, ricciNorm3, ricciPresReact, ricciSq3, ricciScal3,
+          simp [RicComp, DifferentialGeometry.Dim3Reaction.normSq, ricciPresReact, DifferentialGeometry.Dim3Reaction.Rsq, ricciScal3,
             shiftBlockS3, standardRmOfRic3, DifferentialGeometry.Geometry.Curvature.delta3,
             Fin.sum_univ_three]
           ring
@@ -741,10 +741,10 @@ private theorem ricciUpperBoundReactAt_block_of_rawTwoTensor
       rw [hreal (basis i) (basis j)]
       exact hblock.components i j)
 
-private theorem ricci_upper_bound_reaction_null_symm
+theorem ricci_upper_bound_reaction_null
     (G : Real → SmoothRiemannianMetric I M) (U : Set Real)
     (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TensorNullEigenvectorConditionSymm (I := I) (M := M) G ricciUpperBoundReact U := by
+    TensorNullEigenvectorCondition (I := I) (M := M) G ricciUpperBoundReact U := by
   intro t ht A x hsym hbilin hpsd v hv
   have hBout : TwoTensorBilinearAt (I := I) (M := M)
       (ricciUpperBoundReact t (G t) A) x := by
@@ -787,13 +787,6 @@ private theorem ricciUpperBoundReact_symmInputOn
     TensorReactionSymmInputOn (I := I) (M := M) G ricciUpperBoundReact U :=
   Tensor02ReactionAt.toRawSymm_symmInputOn (I := I) (M := M) G
     (fun _t g _x A => ricciUpperBoundReactAt (I := I) g A) U
-
-theorem ricci_upper_bound_reaction_null
-    (G : Real → SmoothRiemannianMetric I M) (U : Set Real)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3) :
-    TensorNullEigenvectorCondition (I := I) (M := M) G ricciUpperBoundReact U :=
-  null_of_symm (I := I) (M := M) (ricciUpperBoundReact_symmInputOn (I := I) G U)
-    (ricci_upper_bound_reaction_null_symm (I := I) G U hdim)
 
 private theorem ricciUpperBoundReactAt_shift_invariant
     (g : SmoothRiemannianMetric I M) {x : M}

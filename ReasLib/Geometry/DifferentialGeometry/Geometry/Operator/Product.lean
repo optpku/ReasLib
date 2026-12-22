@@ -159,9 +159,9 @@ theorem Operator.hessFun_prod
     exact (productLift_apply (I := I) (J := J)
       (fun p : M => Operator.gradFun (I := I) g f p)
       (fun p : N => Operator.gradFun (I := J) h k p) q).symm
-  have hgradM := Connection.gradFun_contMDiff_total_section
+  have hgradM := Operator.gradFun_contMDiff_total
     (I := I) g f.contMDiff
-  have hgradN := Connection.gradFun_contMDiff_total_section
+  have hgradN := Operator.gradFun_contMDiff_total
     (I := J) h k.contMDiff
   let X := Curvature.smoothExtensionTangent (I := I) x.1 uM
   let Y := Curvature.smoothExtensionTangent (I := J) x.2 uN

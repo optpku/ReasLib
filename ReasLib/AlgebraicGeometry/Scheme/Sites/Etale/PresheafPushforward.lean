@@ -44,10 +44,10 @@ noncomputable def sheafifyPresheafPushforward {Y Y' : Scheme.{u}} (g : Y' ⟶ Y)
     {G : Y.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}} {G' : Y'.Etaleᵒᵖ ⥤ AddCommGrpCat.{u}}
     (α : G ⟶ (presheafPushforwardAb g).obj G') :
     (presheafToSheaf Y.smallEtaleTopology AddCommGrpCat.{u}).obj G ⟶
-      (smallEtalePushforwardAb g).obj
+      (smallEtalePushforwardAb.{u, u} g).obj
         ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G') :=
   ((sheafificationAdjunction Y.smallEtaleTopology AddCommGrpCat.{u}).homEquiv G
-      ((smallEtalePushforwardAb g).obj
+      ((smallEtalePushforwardAb.{u, u} g).obj
         ((presheafToSheaf Y'.smallEtaleTopology AddCommGrpCat.{u}).obj G'))).symm
     (α ≫ whiskerLeft (smallEtalePullback g).op (toSheafify Y'.smallEtaleTopology G'))
 

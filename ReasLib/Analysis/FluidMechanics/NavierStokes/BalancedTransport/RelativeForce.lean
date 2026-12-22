@@ -146,8 +146,8 @@ theorem effective_affine_force {O : Set (ℕ →. ℕ)} {v w : Velocity} {ν : �
   obtain ⟨E₀, b₀, hE₀, hb₀, he₀, hbound₀⟩ := hv
   obtain ⟨E₁, b₁, hE₁, hb₁, he₁, hbound₁⟩ := hw
   obtain ⟨C, hC⟩ := exists_nat_ge |ν|
-  let prec : MultiIndex × RationalPoint × ℕ → ℕ := fun s => s.2.2 + (C + b₁ s.1 + 2)
-  have hb₁' : ComputableIn O (fun s : MultiIndex × RationalPoint × ℕ => b₁ s.1) :=
+  let prec : MultiIndex × RationalSpaceTime × ℕ → ℕ := fun s => s.2.2 + (C + b₁ s.1 + 2)
+  have hb₁' : ComputableIn O (fun s : MultiIndex × RationalSpaceTime × ℕ => b₁ s.1) :=
     computableIn_comp hb₁ ComputableIn.fst
   have hprec : ComputableIn O prec := by
     exact computableIn_comp₂ Primrec.nat_add.computableIn₂
@@ -155,11 +155,11 @@ theorem effective_affine_force {O : Set (ℕ →. ℕ)} {v w : Velocity} {ν : �
       (computableIn_comp₂ Primrec.nat_add.computableIn₂
         (computableIn_comp₂ Primrec.nat_add.computableIn₂ (ComputableIn.const C) hb₁')
         (ComputableIn.const 2))
-  let arg : MultiIndex × RationalPoint × ℕ → MultiIndex × RationalPoint × ℕ :=
+  let arg : MultiIndex × RationalSpaceTime × ℕ → MultiIndex × RationalSpaceTime × ℕ :=
     fun s => (s.1, s.2.1, prec s)
   have harg : ComputableIn O arg := computableIn_pair ComputableIn.fst
     (computableIn_pair (computableIn_comp ComputableIn.fst ComputableIn.snd) hprec)
-  let E : MultiIndex × RationalPoint × ℕ → Fin 3 → ℚ :=
+  let E : MultiIndex × RationalSpaceTime × ℕ → Fin 3 → ℚ :=
     fun s i => E₀ (arg s) i + name (prec s) * E₁ (arg s) i
   have hi (i : Fin 3) : ComputableIn O (fun s => E s i) := by
     have h₀ : ComputableIn O (fun s => E₀ (arg s) i) :=

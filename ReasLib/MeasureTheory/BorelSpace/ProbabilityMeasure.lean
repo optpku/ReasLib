@@ -37,6 +37,7 @@ universe u
 variable {E : Type u} [PseudoMetricSpace E] [MeasurableSpace E] [BorelSpace E]
   [TopologicalSpace.SeparableSpace E]
 
+omit [TopologicalSpace.SeparableSpace E] in
 /-- Evaluation on a closed set is weak-Borel measurable on
 `ProbabilityMeasure E`. -/
 private theorem measurable_borel_apply_of_isClosed {F : Set E} (hF : IsClosed F) :
@@ -57,9 +58,9 @@ private theorem measurable_borel_apply_of_isClosed {F : Set E} (hF : IsClosed F)
         (F := F)
         hF)
   -- Local instance justification (defeq pin): semicontinuous measurability uses the explicit weak Borel domain.
-  letI : MeasurableSpace (ProbabilityMeasure E) := borel (ProbabilityMeasure E)
+  let : MeasurableSpace (ProbabilityMeasure E) := borel (ProbabilityMeasure E)
   -- Local instance justification (defeq pin): open sets are measurable in this explicit Borel domain.
-  letI : OpensMeasurableSpace (ProbabilityMeasure E) := ⟨le_rfl⟩
+  let : OpensMeasurableSpace (ProbabilityMeasure E) := ⟨le_rfl⟩
   exact husc.measurable
 
 /-- Every measurable-set evaluation is weak-Borel measurable on
@@ -81,6 +82,7 @@ theorem measurable_borel_apply {A : Set E} (hA : MeasurableSet A) :
       exact measurable_borel_apply_of_isClosed (E := E) hs
   exact (Measure.measurable_coe hA).comp hcoe
 
+omit [TopologicalSpace.SeparableSpace E] in
 /-- Weak-dual coordinates are measurable for the inherited Giry
 sigma-algebra on `ProbabilityMeasure E`. -/
 private theorem measurable_comap_toMeasure_weakDual_apply
@@ -98,6 +100,7 @@ private theorem measurable_comap_toMeasure_weakDual_apply
         (measurable_coe_nnreal_ennreal.comp f.continuous.measurable)).comp
         (comap_measurable (fun μ : ProbabilityMeasure E ↦ (μ : Measure E))))
 
+omit [TopologicalSpace.SeparableSpace E] in
 /-- The weak topology on `ProbabilityMeasure E` is induced by the full
 weak-dual coordinate map. -/
 private theorem topology_eq_induced_weakDual_coordinates :

@@ -308,6 +308,40 @@ theorem exists_subseq_depthExtendable_pos (hεX : ε ≤ crossingNeckAccuracy.{u
   exact hn fun z hz => (hi z hz).trans (mul_le_mul_of_nonneg_right (le_max_left _ _)
     ((lt_of_lt_of_le (by positivity) (hq (σ (ψ i))).1).trans (hbad (σ (ψ i))).2.2.2.1).le)
 
+/-- Scalar curvature on a history extension agrees with that of the incoming slab. -/
+protected theorem Internal.metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
+    (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
+    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
+    (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
+    (y : (H.stage (Fin.last H.eventCount)).Carrier)
+    (ŷ : ((H.extendAt hend G hG hat hts).toHistory.stageAt
+      (H.extendAtTime hend G hG hat hts)).Carrier) (hŷ : HEq ŷ y) :
+    metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
+        ((H.extendAt hend G hG hat hts).toHistory.activeStage
+          (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ŷ =
+      G.flow.scalar t y := by
+  have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
+      (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
+    H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
+      (H.extendAtTime hend G hG hat hts) hat.le
+  have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
+      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
+    H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
+      ⟨hat.le, le_rfl⟩
+  revert ŷ
+  change ∀ ŷ : ((H.extendAt hend G hG hat hts).toHistory.stage
+      ((H.extendAt hend G hG hat hts).toHistory.activeStage
+        (H.extendAtTime hend G hG hat hts))).Carrier, HEq ŷ y → _
+  generalize (H.extendAt hend G hG hat hts).toHistory.activeStage
+    (H.extendAtTime hend G hG hat hts) = k at hlast ⊢
+  subst hlast
+  intro ŷ hŷ
+  obtain rfl := eq_of_heq hŷ
+  rw [hmet]
+  rfl
+
 end RetainedCoreHistory
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

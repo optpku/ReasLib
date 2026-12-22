@@ -41,8 +41,7 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-/-- Functor-of-points pullbacks exist in the presheaf category on schemes over `S`. -/
-instance : HasPullbacks ((Over S)ᵒᵖ ⥤ Type u) := inferInstance
+attribute [instance] ReasLibPullback.instHasPullbacksFunctorOfPoints
 
 /-- A morphism of algebraic spaces, viewed as a natural transformation of functors of points. -/
 def homFunctor {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
@@ -60,7 +59,6 @@ abbrev etaleBaseChangeAtlasScheme {X Y : AlgebraicSpace S} (f : X ⟶ Y)
   (Functor.relativelyRepresentable.of_diag Y.representableDiagonal (homFunctor V.hom)).pullback
     (X.atlas.choose_spec.choose ≫ homFunctor f)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pull the stored source atlas back along the represented target chart. -/
 def etaleBaseChangeAtlasMap {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEtaleSite Y) :
     yoneda.obj (etaleBaseChangeAtlasScheme f V) ⟶ etaleBaseChangeFunctorOfPoints f V := by
@@ -71,7 +69,6 @@ def etaleBaseChangeAtlasMap {X Y : AlgebraicSpace S} (f : X ⟶ Y) (V : smallEta
     (r.fst (p ≫ homFunctor f)) (yoneda.map (r.snd (p ≫ homFunctor f)) ≫ p)
     ((r.w (p ≫ homFunctor f)).trans (Category.assoc _ _ _).symm)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The atlas square is the actual base change of the source atlas. -/
 theorem etaleBaseChangeAtlas_isPullback {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (V : smallEtaleSite Y) :
@@ -90,7 +87,7 @@ theorem etaleBaseChangeAtlas_etale {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (V : smallEtaleSite Y) :
     (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf (etaleBaseChangeAtlasMap f V) := by
   -- Local instance justification (proof-local temporary data): apply relative base-change stability to the atlas pullback square in this proof.
-  letI := MorphismProperty.relative_isStableUnderBaseChange
+  let := MorphismProperty.relative_isStableUnderBaseChange
     (F := yoneda) (MorphismProperty.over (X := S)
       (@AlgebraicGeometry.Etale : MorphismProperty Scheme.{u}))
   exact MorphismProperty.of_isPullback (etaleBaseChangeAtlas_isPullback f V).flip

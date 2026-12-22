@@ -324,9 +324,7 @@ lemma skolemInfinityBlock_card (k : ℕ) (x : SkolemCoord k) (i : Fin 3) :
   · simp
   · simp
   · intro h
-    have hcolor : i ≠ i + 1 := by
-      fin_cases i <;> decide
-    exact hcolor (congrArg Prod.snd (Option.some.inj h))
+    exact fin3_ne_add_one i (congrArg Prod.snd (Option.some.inj h))
   · simp [skolemInfinityBlock]
 
 /-- a Skolem slanted block has cardinality `3` when the same-color
@@ -340,13 +338,9 @@ lemma skolemSlantedBlock_card (k : ℕ) {x y : SkolemCoord k} (hxy : x ≠ y) (i
   · intro h
     exact hxy (congrArg Prod.fst (Option.some.inj h))
   · intro h
-    have hcolor : i ≠ i + 1 := by
-      fin_cases i <;> decide
-    exact hcolor (congrArg Prod.snd (Option.some.inj h))
+    exact fin3_ne_add_one i (congrArg Prod.snd (Option.some.inj h))
   · intro h
-    have hcolor : i ≠ i + 1 := by
-      fin_cases i <;> decide
-    exact hcolor (congrArg Prod.snd (Option.some.inj h))
+    exact fin3_ne_add_one i (congrArg Prod.snd (Option.some.inj h))
   · simp [skolemSlantedBlock]
 
 /-- every Skolem block has cardinality `3`. -/
@@ -358,11 +352,6 @@ lemma skolemBlocks_sized (k : ℕ) : (skolemBlocks k).Sized 3 := by
   · exact skolemVerticalBlock_card k x
   · exact skolemInfinityBlock_card k x i
   · exact skolemSlantedBlock_card k hxy i
-
-/-- the next Skolem color is always different from the current one. -/
-lemma skolemColor_ne_succ (i : Fin 3) : i ≠ i + 1 := by
-  -- The three colors of `Fin 3` can be checked directly.
-  fin_cases i <;> decide
 
 /-- the Skolem half-turn sends first-half coordinates to the second
 half. -/
@@ -526,8 +515,8 @@ lemma skolemCoverOfSameColorPoints (k : ℕ) {x y : SkolemCoord k} (hxy : x ≠ 
       rcases huCases with ⟨hx, hix⟩ | ⟨hx, hix⟩ <;>
         rcases hvCases with ⟨hy, hiy⟩ | ⟨hy, hiy⟩
       · exact (hxy (hx.trans hy.symm)).elim
-      · exact (skolemColor_ne_succ j (hix.symm.trans hiy)).elim
-      · exact (skolemColor_ne_succ j (hiy.symm.trans hix)).elim
+      · exact (fin3_ne_add_one j (hix.symm.trans hiy)).elim
+      · exact (fin3_ne_add_one j (hiy.symm.trans hix)).elim
       · exact (hxy (hx.trans hy.symm)).elim
     · -- Any slanted candidate covering the pair must use the same color and the same unordered
       -- endpoint pair.
@@ -538,9 +527,9 @@ lemma skolemCoverOfSameColorPoints (k : ℕ) {x y : SkolemCoord k} (hxy : x ≠ 
       by_cases hj : j = i
       · subst j
         have huEnds : x = a ∨ x = b := by
-          simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using huSlant
+          simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using huSlant
         have hvEnds : y = a ∨ y = b := by
-          simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using hvSlant
+          simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using hvSlant
         rcases huEnds with rfl | rfl
         · rcases hvEnds with hya | hyb
           · exact (hxy hya.symm).elim
@@ -610,7 +599,7 @@ lemma skolemMixedColorDiagonalFirstHalfUnique (k : ℕ) (x : SkolemCoord k) (i :
         some (x, i) ∈
           ({some (x, i), some (skolemProd k x x, i + 1)} :
             Finset (Option (SkolemPoint k))) := by
-      simp [skolemColor_ne_succ i]
+      simp [fin3_ne_add_one i]
     have hvPair :
         some (x, i + 1) ∈
           ({some (x, i), some (skolemProd k x x, i + 1)} :
@@ -653,9 +642,9 @@ lemma skolemMixedColorDiagonalFirstHalfUnique (k : ℕ) (x : SkolemCoord k) (i :
           simp [skolemSlantedBlock] at huSlant hvSlant ⊢
       subst j
       have huEnds : x = a ∨ x = b := by
-        simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using huSlant
+        simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using huSlant
       have hprod : x = skolemProd k a b := by
-        simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using hvSlant
+        simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using hvSlant
       have hselfSolve : x = skolemRightSolve k x x :=
         skolemRightSolve_unique k
           (by simpa using skolemProd_self_of_firstHalf k hx)
@@ -710,7 +699,7 @@ lemma skolemMixedColorDiagonalSecondHalfUnique (k : ℕ) (x : SkolemCoord k) (i 
         some (x, i) ∈
           ({some (x, i), some (skolemProd k x x, i + 1)} :
             Finset (Option (SkolemPoint k))) := by
-      simp [skolemColor_ne_succ i]
+      simp [fin3_ne_add_one i]
     have hvPair :
         some (a, i + 1) ∈
           ({some (x, i), some (skolemProd k x x, i + 1)} :
@@ -746,9 +735,9 @@ lemma skolemMixedColorDiagonalSecondHalfUnique (k : ℕ) (x : SkolemCoord k) (i 
           simp [skolemSlantedBlock] at huSlant hvSlant ⊢
       subst j
       have huEnds : x = u ∨ x = v := by
-        simpa [skolemSlantedBlock, huv, skolemColor_ne_succ i] using huSlant
+        simpa [skolemSlantedBlock, huv, fin3_ne_add_one i] using huSlant
       have hvProd : a = skolemProd k u v := by
-        simpa [skolemSlantedBlock, huv, skolemColor_ne_succ i] using hvSlant
+        simpa [skolemSlantedBlock, huv, fin3_ne_add_one i] using hvSlant
       have hselfSolve : x = skolemRightSolve k x a :=
         skolemRightSolve_unique k (by simpa [a] using hprod)
       rcases huEnds with hxu | hxv
@@ -802,7 +791,7 @@ lemma skolemMixedColorGenericSlantedUnique (k : ℕ) (x z : SkolemCoord k) (i : 
     have huPair :
         some (x, i) ∈
           ({some (x, i), some (z, i + 1)} : Finset (Option (SkolemPoint k))) := by
-      simp [skolemColor_ne_succ i]
+      simp [fin3_ne_add_one i]
     have hvPair :
         some (z, i + 1) ∈
           ({some (x, i), some (z, i + 1)} : Finset (Option (SkolemPoint k))) := by
@@ -832,7 +821,7 @@ lemma skolemMixedColorGenericSlantedUnique (k : ℕ) (x z : SkolemCoord k) (i : 
         simpa [skolemInfinityBlock] using hvInf
       rcases huCases with ⟨hxa, hij⟩ | ⟨hxa, hij⟩ <;>
         rcases hvCases with ⟨hza, hji⟩ | ⟨hza, hji⟩
-      · exact (skolemColor_ne_succ i (hij.trans hji.symm)).elim
+      · exact (fin3_ne_add_one i (hij.trans hji.symm)).elim
       · have hxnot : ¬ skolemInFirstHalf k x := by
           simpa [hxa] using skolemHalfTurn_not_firstHalf_of_firstHalf k ha
         have hzdiag : z = skolemProd k x x := by
@@ -846,7 +835,7 @@ lemma skolemMixedColorGenericSlantedUnique (k : ℕ) (x z : SkolemCoord k) (i : 
         exact (hdiag hzdiag).elim
       · exfalso
         fin_cases i <;> fin_cases j <;> simp at hij hji
-      · exact (skolemColor_ne_succ i (hij.trans hji.symm)).elim
+      · exact (fin3_ne_add_one i (hij.trans hji.symm)).elim
     · -- Once the slanted color is fixed, endpoint recovery identifies the recovered solver
       -- endpoint uniquely.
       have huSlant : some (x, i) ∈ skolemSlantedBlock k a b j := hsub huPair
@@ -856,9 +845,9 @@ lemma skolemMixedColorGenericSlantedUnique (k : ℕ) (x z : SkolemCoord k) (i : 
           simp [skolemSlantedBlock] at huSlant hvSlant ⊢
       subst j
       have huEnds : x = a ∨ x = b := by
-        simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using huSlant
+        simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using huSlant
       have hzProd : z = skolemProd k a b := by
-        simpa [skolemSlantedBlock, hab, skolemColor_ne_succ i] using hvSlant
+        simpa [skolemSlantedBlock, hab, fin3_ne_add_one i] using hvSlant
       rcases huEnds with hax | hbx
       · have hbSolve : b = y := by
           calc
@@ -895,13 +884,6 @@ lemma skolemCoverOfMixedColorsOriented (k : ℕ) (x z : SkolemCoord k) (i : Fin 
     · simpa [hdiag] using skolemMixedColorDiagonalSecondHalfUnique k x i hx
   · exact skolemMixedColorGenericSlantedUnique k x z i hdiag
 
-/-- two distinct colors in `Fin 3` differ by one cyclic step in one of
-the two orientations. -/
-lemma skolemFin3_eq_add_one_or_eq_add_one (i j : Fin 3) (hij : i ≠ j) :
-    j = i + 1 ∨ i = j + 1 := by
-  -- On `Fin 3`, checking the three colors directly isolates the only two cyclic orientations.
-  fin_cases i <;> fin_cases j <;> simp at hij ⊢
-
 /-- a literal pair of distinct Skolem points is covered by a unique
 Skolem block. -/
 lemma skolemCoverOfTwoPoints (k : ℕ) {u v : Option (SkolemPoint k)} (huv : u ≠ v) :
@@ -926,7 +908,7 @@ lemma skolemCoverOfTwoPoints (k : ℕ) {u v : Option (SkolemPoint k)} (huv : u �
         simpa using skolemCoverOfSameColorPoints k hxz i
       · by_cases hxz : x = z
         · subst hxz
-          rcases skolemFin3_eq_add_one_or_eq_add_one i j hij with hji | hij'
+          rcases fin3_eq_add_one_or_eq_add_one i j hij with hji | hij'
           · simpa [hji] using skolemCoverOfMixedColorsOriented k x x i
           · have hpair :
               ({some (x, j + 1), some (x, j)} : Finset (Option (SkolemPoint k))) =
@@ -935,7 +917,7 @@ lemma skolemCoverOfTwoPoints (k : ℕ) {u v : Option (SkolemPoint k)} (huv : u �
               constructor <;> intro ha <;>
                 simpa [Finset.mem_insert, Finset.mem_singleton, eq_comm, or_comm] using ha
             simpa [hij', hpair] using skolemCoverOfMixedColorsOriented k x x j
-        · rcases skolemFin3_eq_add_one_or_eq_add_one i j hij with hji | hij'
+        · rcases fin3_eq_add_one_or_eq_add_one i j hij with hji | hij'
           · simpa [hji] using skolemCoverOfMixedColorsOriented k x z i
           · have hpair :
               ({some (x, j + 1), some (z, j)} : Finset (Option (SkolemPoint k))) =

@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Hyperbol
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Set Bundle
@@ -171,18 +170,11 @@ private noncomputable def transverseEndGram
       (radialJacobiField (I := I) g p (r • u) (B (some i)) 1)
       (radialJacobiField (I := I) g p (r • u) (B (some j)) 1)
 
-private lemma bilin_smul_left
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (β : V →L[ℝ] V →L[ℝ] ℝ) (a : ℝ) (x y : V) :
-    β (a • x) y = a * β x y := by
-  have h := congrArg (fun A : V →L[ℝ] ℝ => A y) (β.map_smul a x)
-  simpa only [smul_apply, smul_eq_mul] using h
-
 private lemma bilin_smul_both
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (β : V →L[ℝ] V →L[ℝ] ℝ) (a : ℝ) (x y : V) :
     β (a • x) (a • y) = a ^ 2 * β x y := by
-  rw [bilin_smul_left, (β x).map_smul]
+  rw [ContinuousLinearMap.map_smul₂, (β x).map_smul]
   simp only [smul_eq_mul, pow_two]
   ring
 
@@ -505,14 +497,14 @@ private lemma endpoint_det_split
       calc
         g.inner p (r • u) (B (some i)) =
             r * g.inner p u (B (some i)) :=
-          bilin_smul_left (g.inner p) r u (B (some i))
+          ContinuousLinearMap.map_smul₂ (g.inner p) r u (B (some i))
         _ = 0 := by rw [hperp i, mul_zero]
     have hs := hgauss.2 horth
     have hsRaw : g.inner q (L (r • u)) (L (B (some i))) = 0 := by
       simpa only [q, L] using hs
     have hs' : r * g.inner q (L u) (L (B (some i))) = 0 := by
       rw [hLru] at hsRaw
-      rw [bilin_smul_left] at hsRaw
+      rw [ContinuousLinearMap.map_smul₂, smul_eq_mul] at hsRaw
       exact hsRaw
     exact (mul_eq_zero.mp hs').resolve_left hr.ne'
   let G := endpointGram (I := I) g p (r • u) B

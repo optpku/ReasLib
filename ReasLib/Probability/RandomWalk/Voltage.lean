@@ -253,7 +253,7 @@ theorem voltage_eq_probability_hit_one_before_zero
         have hτ' : hittingAfter X A 1 ω = n.succ := by
           simpa using hτ
         have hlt : hittingAfter X A 1 ω < ⊤ := by
-          simpa [hτ']
+          simp [hτ']
         have hτ_idx : (hittingAfter X A 1 ω).untopA = n.succ := by
           rw [hτ', WithTop.untopA_eq_untop (by simp)]
           exact (WithTop.untop_eq_iff (by simp)).2 rfl

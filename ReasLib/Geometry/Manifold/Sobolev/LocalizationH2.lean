@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.Localization
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.H2
 
@@ -47,8 +48,8 @@ variable [IsManifold I n∞ M] [IsManifold I (1 : WithTop ℕ∞) M]
 variable [I.Boundaryless]
 variable [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceM_SobolevLocalizationH2 : MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevLocalizationH2 : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 namespace FiniteChartData
 

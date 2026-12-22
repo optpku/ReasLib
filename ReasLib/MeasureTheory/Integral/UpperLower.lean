@@ -72,7 +72,7 @@ private lemma upperCandidate_neg_iff_lowerCandidate
       simpa using (neg_le_neg (hMajor x))
     · calc
         -I = -((∫ x, g x ∂ μ : ℝ) : EReal) := by
-          simpa [hI]
+          simp [hI]
         _ = ((∫ x, (-g x) ∂ μ : ℝ) : EReal) := by
           simp [MeasureTheory.integral_neg]
   · rintro ⟨g, hgInt, hMinor, hNegI⟩
@@ -82,7 +82,7 @@ private lemma upperCandidate_neg_iff_lowerCandidate
     · calc
         I = -(-I) := by simp
         _ = -((∫ x, g x ∂ μ : ℝ) : EReal) := by
-          simpa [hNegI]
+          simp [hNegI]
         _ = ((∫ x, (-g x) ∂ μ : ℝ) : EReal) := by
           simp [MeasureTheory.integral_neg]
 
@@ -104,7 +104,7 @@ private lemma lowerCandidate_neg_iff_upperCandidate
       simpa using (neg_le_neg (hMinor x))
     · calc
         -I = -((∫ x, g x ∂ μ : ℝ) : EReal) := by
-          simpa [hI]
+          simp [hI]
         _ = ((∫ x, (-g x) ∂ μ : ℝ) : EReal) := by
           simp [MeasureTheory.integral_neg]
   · rintro ⟨g, hgInt, hMajor, hNegI⟩
@@ -114,7 +114,7 @@ private lemma lowerCandidate_neg_iff_upperCandidate
     · calc
         I = -(-I) := by simp
         _ = -((∫ x, g x ∂ μ : ℝ) : EReal) := by
-          simpa [hNegI]
+          simp [hNegI]
         _ = ((∫ x, (-g x) ∂ μ : ℝ) : EReal) := by
           simp [MeasureTheory.integral_neg]
 
@@ -189,14 +189,14 @@ lemma upperLowerIntegrals_neg
   · calc
       (upperLowerIntegrals μ (fun x => -f x)).1 = sInf negUpperSet := by
         simp [upperLowerIntegrals, negUpperSet]
-      _ = sInf (-lowerSet) := by simpa [hNegUpperSet]
+      _ = sInf (-lowerSet) := by simp [hNegUpperSet]
       _ = -sSup lowerSet := hSInfNeg lowerSet
       _ = -(upperLowerIntegrals μ f).2 := by
         simp [upperLowerIntegrals, lowerSet]
   · calc
       (upperLowerIntegrals μ (fun x => -f x)).2 = sSup negLowerSet := by
         simp [upperLowerIntegrals, negLowerSet]
-      _ = sSup (-upperSet) := by simpa [hNegLowerSet]
+      _ = sSup (-upperSet) := by simp [hNegLowerSet]
       _ = -sInf upperSet := hSSupNeg upperSet
       _ = -(upperLowerIntegrals μ f).1 := by
         simp [upperLowerIntegrals, upperSet]
@@ -491,7 +491,7 @@ theorem integral_subtype_comap_neg
                 (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))
                 (s := Ω)).symm
       _ = MeasureTheory.volume.restrict Ω := by
-            simpa [MeasureTheory.Measure.map_neg_eq_self
+            simp [MeasureTheory.Measure.map_neg_eq_self
               (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))]
   have hLeftRepr :
       (∫ x : Ωneg, f ⟨-x.1, x.2⟩ ∂
@@ -538,7 +538,7 @@ theorem integral_subtype_comap_neg
             exact (measurableEmbedding_neg.integral_map
               (μ := MeasureTheory.volume.restrict Ωneg) F).symm
       _ = ∫ y, F y ∂ (MeasureTheory.volume.restrict Ω) := by
-            simpa [hMapNeg]
+            simp [hMapNeg]
       _ = ∫ x in Ω, F x ∂ MeasureTheory.volume := rfl
   dsimp [Ωneg]
   calc

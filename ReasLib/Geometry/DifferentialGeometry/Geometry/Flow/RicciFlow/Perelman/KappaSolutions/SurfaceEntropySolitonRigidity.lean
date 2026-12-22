@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surface.EntropyMonotonicity
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
 
 set_option autoImplicit false
@@ -27,8 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [I.Boundaryless] [T2Space M]
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.surfaceEntropyMeasurable
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.surfaceEntropyBorel
+attribute [local instance] borel BorelSpace.of_borel
 
 omit [CompleteSpace E] [IsManifold I 1 M] [T2Space M] in
 private theorem surfaceSoliton_gradient_pair_continuous

@@ -229,7 +229,6 @@ theorem exists_smooth_geodesic_minimizer_of_isCompact_closedBall
   · intro s hs
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed s hs
 
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
@@ -312,7 +311,6 @@ theorem exists_smooth_geodesic_minimizer_of_punctured_compact_ball
   · intro t ht
     simpa only [hdist, ENNReal.toReal_ofReal dist_nonneg] using hspeed t ht
 
-
 end DifferentialGeometry.Geometry
 
 set_option autoImplicit false
@@ -382,11 +380,11 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hdist p q] at h
     exact h
   have hvv : g.inner p v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg g p v), hvnorm]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg g p v), hvnorm]
   let u : TangentSpace I p := L⁻¹ • v
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self g p, hvv, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLv : L • u = v := by
     dsimp only [u]
     rw [smul_smul, mul_inv_cancel₀ hL.ne', one_smul]
@@ -542,6 +540,5 @@ theorem exists_inward_point_and_minimizer_of_isCompact_closedBall
     have hpy := (riemannianEDistOf_triangle g p (γ d) y).trans (add_le_add hpz.le hy)
     rw [← ENNReal.ofReal_add hd0 (by positivity : 0 ≤ r / 2)] at hpy
     exact hpy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hR).mpr (by linarith))
-
 
 end DifferentialGeometry.Geometry.Riemannian

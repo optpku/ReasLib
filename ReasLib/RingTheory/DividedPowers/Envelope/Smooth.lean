@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.Lift
 public import ReasLib.RingTheory.DividedPowers.Envelope.Completion
 public import ReasLib.RingTheory.DividedPowers.CrystallineCompletion
 public import ReasLib.RingTheory.AdicCompletion.Congruence
@@ -16,16 +17,14 @@ public import Mathlib.Algebra.MvPolynomial.CommRing
 /-!
 # Coefficient maps into completed divided-power envelopes
 
-For a relative envelope with ring `D` over an `A)-algebra `P'`,
+For a relative envelope with ring `D` over an `A`-algebra `P'`,
 `DividedPowerEnvelope.completedBaseMap` takes coefficients into the `p`-adic
 completion by composing `A → P' → D` with the completion map.
-`DividedPowerEnvelope.polynomialIndex` lifts the finite variable set `Fin n` into the
+`Fin.Lift` lifts the finite variable set `Fin n` into the
 coefficient universe for polynomial presentations.
 -/
 
 @[expose] public section
-
-set_option backward.privateInPublic true
 
 universe u
 
@@ -49,9 +48,5 @@ namespace DividedPowerEnvelope
 noncomputable def completedBaseMap : A →+* AdicCompletion (Ideal.span {(p : E'.D)}) E'.D :=
   (algebraMap E'.D (AdicCompletion (Ideal.span {(p : E'.D)}) E'.D)).comp
     (E'.toD.comp (algebraMap A P'))
-
-/-- Universe-lifted finite index of a polynomial presentation `A[y₁, …, yₙ]`,
-with its index in the coefficient universe. -/
-abbrev polynomialIndex (n : ℕ) : Type u := ULift.{u} (Fin n)
 
 end DividedPowerEnvelope

@@ -20,8 +20,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Half" => Ico (0 : ℝ) (1 / 2)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+open scoped EuclideanSpace
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T) (b : T.Boundary)

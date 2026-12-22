@@ -24,6 +24,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import all ReasLib.Topology.Order.LimitAtInfinity
 
 /-!
 # Convergence of types for real probability laws
@@ -82,23 +83,6 @@ lemma eq_map_inverse_affine_of_eq_map_affine
     ring
   rw [hcomp]
   simp
-
-/-- Reindexing a `ℕ+`-sequence along `Nat.succPNat` preserves its
-`atTop` limit. -/
-private theorem tendsto_pnat_atTop_iff_succPNat {β : Type*} [TopologicalSpace β]
-    {f : ℕ+ → β} {l : Filter β} :
-    Tendsto f atTop l ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
-  constructor
-  · intro hf
-    -- compose the `ℕ+`-indexed limit with the order isomorphism `ℕ ≃o ℕ+`.
-    exact hf.comp OrderIso.pnatIsoNat.symm.tendsto_atTop
-  · intro hf
-    -- compose the shifted sequence with `PNat.natPred` to recover the original
-    -- `ℕ+` indexing.
-    have hcomp := hf.comp OrderIso.pnatIsoNat.tendsto_atTop
-    convert hcomp using 1
-    ext n
-    simp [OrderIso.pnatIsoNat_apply]
 
 /-- The nat-indexed affine-pushforward weak-continuity argument reduces
 to compact-uniform convergence of characteristic functions on one bounded frequency interval. -/
@@ -168,7 +152,7 @@ lemma tendsto_map_affine_of_tendsto
     (hBound : ∀ n : ℕ+, |c n| ≤ B) :
     Tendsto (fun n : ℕ+ ↦ map (ηs n) (fun x ↦ c n * x + d n))
       atTop (𝓝 (map η (fun x ↦ cLim * x + dLim))) := by
-  rw [tendsto_pnat_atTop_iff_succPNat] at hηs hc hd ⊢
+  rw [Filter.tendsto_pnat_atTop_iff_succPNat] at hηs hc hd ⊢
   exact tendsto_map_affine_nat
     (ηs := fun n : ℕ ↦ ηs (Nat.succPNat n))
     (c := fun n : ℕ ↦ c (Nat.succPNat n))
@@ -569,9 +553,9 @@ lemma eventually_scale_mem_Icc_of_tendsto
     (hξ_nontrivial : ∀ x : ℝ, ξ ≠ diracProba x) :
     ∃ m M : ℝ, 0 < m ∧ ∀ᶠ n in atTop, m ≤ c n ∧ c n ≤ M := by
   have hηs_nat : Tendsto (fun n : ℕ ↦ ηs (Nat.succPNat n)) atTop (𝓝 η) :=
-    (tendsto_pnat_atTop_iff_succPNat).1 hηs
+    (Filter.tendsto_pnat_atTop_iff_succPNat).1 hηs
   have hξs_nat : Tendsto (fun n : ℕ ↦ ξs (Nat.succPNat n)) atTop (𝓝 ξ) :=
-    (tendsto_pnat_atTop_iff_succPNat).1 hξs
+    (Filter.tendsto_pnat_atTop_iff_succPNat).1 hξs
   obtain ⟨m, hm_pos, hm_event⟩ :=
     eventually_scale_ge_of_nonDirac_target
       (ηs := fun n : ℕ ↦ ηs (Nat.succPNat n))
@@ -644,9 +628,9 @@ lemma exists_pos_affine_of_tendsto
     change Tendsto (fun n : ℕ ↦ φ n + N) atTop atTop at h
     simpa only [Nat.add_comm] using h
   have hηsNat : Tendsto (fun n : ℕ ↦ ηs (Nat.succPNat n)) atTop (𝓝 η) :=
-    (tendsto_pnat_atTop_iff_succPNat).1 hηs
+    (Filter.tendsto_pnat_atTop_iff_succPNat).1 hηs
   have hξsNat : Tendsto (fun n : ℕ ↦ ξs (Nat.succPNat n)) atTop (𝓝 ξ) :=
-    (tendsto_pnat_atTop_iff_succPNat).1 hξs
+    (Filter.tendsto_pnat_atTop_iff_succPNat).1 hξs
   have hηSub :
       Tendsto (fun n : ℕ ↦ ηs (Nat.succPNat (N + φ n))) atTop (𝓝 η) := by
     exact hηsNat.comp hIndexTendsto

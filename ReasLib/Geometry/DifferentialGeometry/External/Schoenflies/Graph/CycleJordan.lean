@@ -115,7 +115,7 @@ by an arc whose parametrisation returns to its start, which its injectivity forb
 theorem IsDrawing.ne_of_isLink (h : IsDrawing G drawing) (hl : G.IsLink e u v) : u ≠ v := by
   rintro rfl
   obtain ⟨g, -, hinj, -, hg0, hg1⟩ := h.edge_isArcBetween hl
-  have : (0 : ℝ) = 1 := hinj zero_mem_I one_mem_I (hg0.trans hg1.symm)
+  have : (0 : ℝ) = 1 := hinj unitInterval.zero_mem unitInterval.one_mem (hg0.trans hg1.symm)
   norm_num at this
 
 theorem IsDrawing.not_isLoopAt (h : IsDrawing G drawing) (e : β) (u : Plane) :

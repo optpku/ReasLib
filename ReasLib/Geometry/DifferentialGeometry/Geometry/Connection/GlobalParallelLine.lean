@@ -29,8 +29,7 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-local instance unitLineTangentT2Space (x : M) : T2Space (TangentSpace I x) :=
-  FiberBundle.t2Space E (TangentSpace I) x
+attribute [local instance] tangentT2Space
 
 local instance unitLineTangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=

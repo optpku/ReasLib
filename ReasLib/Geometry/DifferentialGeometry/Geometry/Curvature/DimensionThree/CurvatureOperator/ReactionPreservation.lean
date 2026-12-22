@@ -46,7 +46,7 @@ theorem standardRmDiag3_neg_eq_rm_ricciFromSectional3
     simp [standardRmDiag3, ricciDiag3, ricciEigenScalar3, delta3,
       DifferentialGeometry.Dim3Reaction.rm,
       DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd,
+      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Geometry.Curvature.delta3,
       sec12Ric3, sec13Ric3, sec23Ric3] <;> ring
 
 theorem algebraicCurvatureOperatorNonnegative_normalForm3
@@ -159,17 +159,17 @@ theorem algebraicCurvatureOperatorNonnegative_normalForm3
   have hK12 : 0 ≤ K12 := by
     simp [DifferentialGeometry.Dim3Reaction.rm,
       DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h12
+      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Geometry.Curvature.delta3] at h12
     linarith
   have hK13 : 0 ≤ K13 := by
     simp [DifferentialGeometry.Dim3Reaction.rm,
       DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h13
+      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Geometry.Curvature.delta3] at h13
     linarith
   have hK23 : 0 ≤ K23 := by
     simp [DifferentialGeometry.Dim3Reaction.rm,
       DifferentialGeometry.Dim3Reaction.ricciFromSectional3,
-      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Dim3Reaction.kd] at h23
+      DifferentialGeometry.Dim3Reaction.sc, DifferentialGeometry.Geometry.Curvature.delta3] at h23
     linarith
   refine ⟨basis, K12, K13, K23, horth, hK12, hK13, hK23, ?_, hcomp⟩
   intro i j
@@ -452,7 +452,7 @@ theorem algebraicCurvatureOperatorNonnegative_iff_ricci_upper_bound3
       fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
         simp [DifferentialGeometry.Dim3Reaction.rm,
           DifferentialGeometry.Dim3Reaction.sc,
-          DifferentialGeometry.Dim3Reaction.kd, delta3] <;> ring
+          DifferentialGeometry.Geometry.Curvature.delta3, delta3] <;> ring
     exact algebraicCurvatureOperatorNonnegative_of_components_eq_rm basis A K12 K13 K23
       hK12' hK13' hK23' (by intro a b c d; simpa [R] using hcomp a b c d)
 

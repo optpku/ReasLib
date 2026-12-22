@@ -37,18 +37,6 @@ open Polynomial.Int
 
 namespace B20_22
 
-/-- The real degree shift at degree 20 is 19. -/
-private lemma M_lo : M 20 = 19 := by norm_num [M]
-
-/-- The real degree shift at degree 22 is 21. -/
-private lemma M_hi : M 22 = 21 := by norm_num [M]
-
-/-- At degree 20 the squared-radius coefficient is `1 - 2 * α / 19`. -/
-private lemma A_lo (α : ℝ) : A 20 α = 1 - 2 * α / 19 := by rw [A, M]; push_cast; ring
-
-/-- At degree 22 the squared-radius coefficient is `1 - 2 * α / 21`. -/
-private lemma A_hi (α : ℝ) : A 22 α = 1 - 2 * α / 21 := by rw [A, M]; push_cast; ring
-
 /-- At degree 20 and for nonnegative `α`, the quadratic's linear parameter has
 denominator `38 * (3 + α)` and numerator `114 + 13 * α - 2 * α ^ 2`. -/
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 20 α = (114 + 13 * α - 2 * α ^ 2) / (38 * (3 + α)) := by
@@ -185,7 +173,7 @@ public theorem finite_range_20_to_22 {n : ℕ} (h0 : 20 ≤ n) (h1 : n ≤ 22) {
   rw [show ((20 : ℕ) : ℝ) - 4 = 16 by norm_num] at hb
   rw [show (16 : ℝ) / 2 = ((8 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [B20_22.integral_lo α hα, B20_22.M_lo, B20_22.M_hi, B20_22.A_hi] at hb
+  rw [B20_22.integral_lo α hα, M_succ 19, M_succ 21, A_succ 21] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 19) + 1 / (4 * 19 * (3 + α))
       + (1 - 2 * α / 21) ^ 2 * 22 * 21 * (22 - 2) / (4 * (3 + α))

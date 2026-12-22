@@ -42,11 +42,11 @@ namespace AlgebraicGeometry.AlgebraicStack.AffineLineQuotient
 open AffineSpace GroupoidAlgebraicSpace GroupoidScheme
 
 /-- The origin of the affine line over `k`, as a scheme point. -/
-def origin (k : Type u) [Field k] : affineLine k :=
+def origin (k : Type u) [Field k] : Scheme.affineSpaceOfRing 1 k :=
   homOfVector (𝟙 (Spec (.of k))) (fun _ ↦ 0) (default : Spec (.of k))
 
 /-- The unit section of the affine line over `k`, as a scheme point. -/
-def unitSection (k : Type u) [Field k] : affineLine k :=
+def unitSection (k : Type u) [Field k] : Scheme.affineSpaceOfRing 1 k :=
   homOfVector (𝟙 (Spec (.of k))) (fun _ ↦ 1) (default : Spec (.of k))
 
 end AlgebraicGeometry.AlgebraicStack.AffineLineQuotient

@@ -397,10 +397,6 @@ open DifferentialGeometry.Analysis.Spectral
     operatorFieldComposition_zero_eq_operatorFieldApply metricComparisonEndomorphismField)
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
 
-private lemma one_add_square_le_square_one_add (x : ℝ) (hx : 0 ≤ x) :
-    1 + x ^ 2 ≤ (1 + x) ^ 2 := by
-  nlinarith only [hx]
-
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
       [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -716,7 +712,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
     refine hDT0.trans ?_
     rw [mul_pow, hSdsq]
     exact mul_le_mul_of_nonneg_left
-      (one_add_square_le_square_one_add A hA) hKd
+      (Internal.one_add_sq_le_sq_one_add hA) hKd
   have hDD :
       covariantJetNormSq (I := I) (M := M) g 2 (DT - DU) ≤
         (Bd R * Q) ^ 2 := by

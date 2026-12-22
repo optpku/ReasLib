@@ -38,10 +38,6 @@ theorem IsSpine.isTopologicalSolidTorus {S J : Set E3} (hJ : IsSpine S J) :
   obtain ⟨e, -, -, -⟩ := hJ
   exact ⟨e.symm⟩
 
-theorem IsSpine.subset {S J : Set E3} (hJ : IsSpine S J) : J ⊆ S := by
-  obtain ⟨e, -, -, rfl⟩ := hJ
-  exact Subtype.coe_image_subset S _
-
 theorem IsSpine.nonempty {S J : Set E3} (hJ : IsSpine S J) : J.Nonempty := by
   obtain ⟨e, p, hp, rfl⟩ := hJ
   obtain ⟨z, hz⟩ := NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin 2))) |>.mpr

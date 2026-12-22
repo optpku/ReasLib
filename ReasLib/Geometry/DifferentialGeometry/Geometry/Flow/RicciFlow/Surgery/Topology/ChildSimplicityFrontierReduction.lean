@@ -19,14 +19,6 @@ namespace DifferentialGeometry.Topology.VanKampen
 
 universe u v
 
-private theorem pathConnectedSpace_of_homeomorph_aux {A B : Type u} [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ B) (hA : PathConnectedSpace A) : PathConnectedSpace B := by
-  have h : IsPathConnected (univ : Set A) := pathConnectedSpace_iff_univ.mp hA
-  have h2 : IsPathConnected (univ : Set B) := by
-    have h3 := h.image e.continuous
-    rwa [Set.image_univ, e.surjective.range_eq] at h3
-  exact pathConnectedSpace_iff_univ.mpr h2
-
 private noncomputable def subtypePreimageHomeomorph_aux {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) : {x : ↥B // x.1 ∈ A} ≃ₜ ↥A where
   toFun x := ⟨x.1.1, x.2⟩
@@ -38,25 +30,9 @@ private noncomputable def subtypePreimageHomeomorph_aux {X : Type u} [Topologica
   continuous_invFun :=
     Continuous.subtype_mk (Continuous.subtype_mk continuous_subtype_val _) _
 
-private theorem pathConnectedSpace_of_subtypePreimage_aux {X : Type u} [TopologicalSpace X]
-    {A B : Set X} (hAB : A ⊆ B) (hA : PathConnectedSpace ↥A) :
-    PathConnectedSpace {x : ↥B // x.1 ∈ A} :=
-  pathConnectedSpace_of_homeomorph_aux (subtypePreimageHomeomorph_aux hAB).symm hA
-
-private theorem simplyConnectedSpace_of_subtypePreimage_aux {X : Type u} [TopologicalSpace X]
-    {A B : Set X} (hAB : A ⊆ B) (hA : SimplyConnectedSpace ↥A) :
-    SimplyConnectedSpace {x : ↥B // x.1 ∈ A} :=
-  ((subtypePreimageHomeomorph_aux hAB).symm.toHomotopyEquiv.simplyConnectedSpace_iff).mp hA
-
 private theorem simplyConnectedSpace_of_set_eq_aux {X : Type u} [TopologicalSpace X]
     {A B : Set X} (h : A = B) (hB : SimplyConnectedSpace ↥B) : SimplyConnectedSpace ↥A :=
   ((Homeomorph.setCongr h).toHomotopyEquiv.simplyConnectedSpace_iff).mpr hB
-
-private theorem finCastSucc_ne_last_aux {n : ℕ} (i : Fin n) : i.castSucc ≠ Fin.last n := by
-  intro h
-  have hval := congrArg Fin.val h
-  simp at hval
-  omega
 
 private theorem pathConnectedSpace_union_iUnion_of_meets {X : Type u} [TopologicalSpace X]
     {ι : Type v} (U : Set X) (W : ι → Set X) (hU : PathConnectedSpace ↥U)
@@ -89,7 +65,8 @@ private theorem pathConnectedSpace_union_iUnion_of_meets {X : Type u} [Topologic
   rintro ⟨a, ha⟩ ⟨c, hc⟩
   exact (key₂ a ha c hc).joined_subtype
 
-private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace X] (n : ℕ)
+theorem simplyConnected_coverMembers_of_open_cover_of_pairwise_disjoint
+    {X : Type u} [TopologicalSpace X] {n : ℕ}
     (U : Set X) (V : Fin n → Set X)
     (hU : IsOpen U) (hV : ∀ i, IsOpen (V i))
     (hdisj : Pairwise fun i j => Disjoint (V i) (V j))
@@ -113,7 +90,7 @@ private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace 
     have hWint : ∀ i, SimplyConnectedSpace ↥(U ∩ W i) := fun i => hinter i.castSucc
     have hYint : SimplyConnectedSpace ↥(U ∩ Y) := hinter (Fin.last n)
     have hdisjY : ∀ i : Fin n, Disjoint (W i) Y := fun i =>
-      hdisj (finCastSucc_ne_last_aux i)
+      hdisj (Fin.castSucc_ne_last i)
     have hunion' : SimplyConnectedSpace ↥((U ∪ ⋃ i : Fin n, W i) ∪ Y) := by
       have h : U ∪ ⋃ i : Fin (n + 1), V i = (U ∪ ⋃ i : Fin n, W i) ∪ Y := by
         rw [Set.iUnion_fin_add_one_eq_iUnion_castSucc]
@@ -140,10 +117,10 @@ private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace 
           ((inferInstance : PathConnectedSpace ↥(U ∩ W i))).nonempty)
     let A' : Set ↥B := {x | x.1 ∈ U ∪ ⋃ i : Fin n, W i}
     let Y' : Set ↥B := {x | x.1 ∈ Y}
-    have hA'pc : PathConnectedSpace ↥A' := pathConnectedSpace_of_subtypePreimage_aux hAZ hApc
-    have hY'pc : PathConnectedSpace ↥Y' := pathConnectedSpace_of_subtypePreimage_aux hYZ hYpc
+    have hA'pc : PathConnectedSpace ↥A' := Internal.pathConnectedSpace_of_subtype_preimage hAZ hApc
+    have hY'pc : PathConnectedSpace ↥Y' := Internal.pathConnectedSpace_of_subtype_preimage hYZ hYpc
     have hIntSC : SimplyConnectedSpace ↥{x : ↥B | x.1 ∈ U ∩ Y} :=
-      simplyConnectedSpace_of_subtypePreimage_aux (fun x hx => Or.inl (Or.inl hx.1)) hYint
+      Internal.simplyConnectedSpace_of_subtype_preimage (fun x hx => Or.inl (Or.inl hx.1)) hYint
     have hIntSC' : SimplyConnectedSpace ↥(A' ∩ Y') := by
       have hset : A' ∩ Y' = {x : ↥B | x.1 ∈ U ∩ Y} := by
         rw [show A' ∩ Y' = {x : ↥B | x.1 ∈ (U ∪ ⋃ i : Fin n, W i) ∩ Y} from rfl,
@@ -178,16 +155,6 @@ private theorem simplyConnected_coverMembers_aux {X : Type u} [TopologicalSpace 
     induction i using Fin.lastCases with
     | last => exact hYsc
     | cast j => exact hWsc j
-
-theorem simplyConnected_coverMembers_of_open_cover_of_pairwise_disjoint
-    {X : Type u} [TopologicalSpace X] {n : ℕ}
-    (U : Set X) (V : Fin n → Set X) (hU : IsOpen U) (hV : ∀ i, IsOpen (V i))
-    (hdisj : Pairwise fun i j => Disjoint (V i) (V j))
-    (hUpc : PathConnectedSpace ↥U) (hVpc : ∀ i, PathConnectedSpace ↥(V i))
-    (hunion : SimplyConnectedSpace ↥(U ∪ ⋃ i, V i))
-    (hinter : ∀ i, SimplyConnectedSpace ↥(U ∩ V i)) :
-    SimplyConnectedSpace ↥U ∧ ∀ i, SimplyConnectedSpace ↥(V i) :=
-  simplyConnected_coverMembers_aux n U V hU hV hdisj hUpc hVpc hunion hinter
 
 theorem simplyConnected_coverMembers_of_open_cover_of_pairwise_disjoint_of_fintype
     {X : Type u} [TopologicalSpace X] {ι : Type v} [Finite ι]
@@ -230,19 +197,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u v
 
-private theorem pathConnectedSpace_of_homotopyEquiv_aux {X : Type u} {Y : Type v}
-    [TopologicalSpace X] [TopologicalSpace Y] [PathConnectedSpace X] (e : X ≃ₕ Y) :
-    PathConnectedSpace Y := by
-  constructor
-  · exact ⟨e (Classical.choice (inferInstance : Nonempty X))⟩
-  · intro y₀ y₁
-    obtain ⟨H⟩ := e.right_inv
-    have h₀ : Joined y₀ (e (e.symm y₀)) := ⟨(H.evalAt y₀).symm⟩
-    have hmid : Joined (e (e.symm y₀)) (e (e.symm y₁)) :=
-      (PathConnectedSpace.joined (e.symm y₀) (e.symm y₁)).map e.continuous
-    have h₁ : Joined (e (e.symm y₁)) y₁ := ⟨H.evalAt y₁⟩
-    exact h₀.trans (hmid.trans h₁)
-
 theorem pathConnectedSpace_componentCarrier_of_locallyPathConnected {Y : Type u}
     [TopologicalSpace Y] [LocallyPathConnectedSpace Y] (c : ConnectedComponents Y) :
     PathConnectedSpace (ComponentCarrier c) := by
@@ -278,9 +232,11 @@ theorem childCore_simplyConnected_of_childCarrierSimplyConnected
     ((convex_closedBall (0 : ThreeSpace) 1).isPathConnected ⟨0, by simp⟩)
   let e := homotopyEquivOfRetraction (E.childCoreInclusionRestrict c d.core_subset_U) d.retraction
     d.retraction_comp_inclusion d.inclusion_comp_retraction_homotopic
-  have hUpc : PathConnectedSpace ↥d.U := pathConnectedSpace_of_homotopyEquiv_aux e
+  have hUpc : PathConnectedSpace ↥d.U :=
+    DifferentialGeometry.Topology.pathConnectedSpace_of_homotopyEquiv e
   have hVpc : ∀ b, PathConnectedSpace ↥(d.V b) := fun b =>
-    pathConnectedSpace_of_homotopyEquiv_aux (Classical.choice (d.ball_homotopy_V b)).symm
+    DifferentialGeometry.Topology.pathConnectedSpace_of_homotopyEquiv
+      (Classical.choice (d.ball_homotopy_V b)).symm
   have hcov : SimplyConnectedSpace ↥(d.U ∪ ⋃ b, d.V b) :=
     d.cover.symm ▸
       (Homeomorph.Set.univ (E.ChildCarrier c)).toHomotopyEquiv.simplyConnectedSpace_iff.mpr h

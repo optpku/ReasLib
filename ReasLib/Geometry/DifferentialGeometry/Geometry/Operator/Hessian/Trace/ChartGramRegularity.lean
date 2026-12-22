@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.PartialDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -61,15 +60,6 @@ lemma chartChristoffel_continuousOn_of_entries
 end Parameters
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_scalarOnE_contDiffOn_interior
-    (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞
-      (partialDeriv j (scalarOnE (I := I) α f))
-      (interior (extChartAt I α).target) := by
-  exact partialDeriv.contDiffOn_interior (scalarOnE_contDiffOn (I := I) α hf) j
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma chartInvGramOnE_contDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -86,7 +76,7 @@ lemma gradChartCoeffOnE_contDiffOn_interior
       (interior (extChartAt I α).target) := by
   exact ContDiffOn.sum fun j _ =>
     ((chartInvGramOnE_contDiffOn g α i j).mono interior_subset).mul
-      (partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf j)
+      (Integral.DivergenceTheorem.Internal.partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf j)
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_gradChartCoeffOnE
@@ -102,7 +92,9 @@ lemma partialDeriv_gradChartCoeffOnE
             chartIteratedPartialDeriv (I := I) α f k j y) := by
   have hi (j) := ((chartInvGramOnE_contDiffOn g α i j).contDiffAt
     (mem_interior_iff_mem_nhds.mp hy)).differentiableAt (by simp)
-  have hd (j) := ((partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf j).contDiffAt
+  have hd (j) :=
+    ((Integral.DivergenceTheorem.Internal.partialDeriv_scalarOnE_contDiffOn_interior
+      (I := I) α hf j).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
   unfold gradChartCoeffOnE
   refine (partialDeriv.sum (s := Finset.univ) k (fun j _ => (hi j).mul (hd j))).trans ?_

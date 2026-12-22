@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimate
 import Mathlib.MeasureTheory.Integral.MeanInequalities
@@ -44,15 +45,8 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-local instance instMeasurableSpaceE_SobolevEuclideanTranslationEstimateL2 :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevEuclideanTranslationEstimateL2 :
-    BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevEuclideanTranslationEstimateL2 :
-    OpensMeasurableSpace E := by
-  infer_instance
-local instance instMeasurableAddE_SobolevEuclideanTranslationEstimateL2 : MeasurableAdd E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable (μ : Measure E) [μ.IsAddRightInvariant] [IsFiniteMeasureOnCompacts μ] [SFinite μ]
 
@@ -89,7 +83,6 @@ lemma norm_translateL2_sub_toL2_le (a : E) (f : ↥(C1c (E := E))) :
   have h := enorm_translateL2_sub_toL2_le (μ := μ) a f
   simpa [ENNReal.toReal_mul] using
     ENNReal.toReal_mono (ENNReal.mul_ne_top enorm_ne_top enorm_ne_top) h
-
 
 end
 

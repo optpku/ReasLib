@@ -138,7 +138,7 @@ def evaluateCenteredForce {V : ℝ → Plane → Plane} {ν : ℝ} {y : SpaceTim
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (CompactProgram.components V))
     (p : Plane) (b : ℕ → RationalSpaceTime) (hb : IsFastName b (shiftSpaceTime (centerShift p)))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → ℚ) (c : ℕ → RationalSpaceTime)
-    (ha : IsFastRealName a ν) (hc : IsFastName c y) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ha : IsFastRealName a ν) (hc : IsFastName c y) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   CompactProgram.evaluateViscosityForce (translated_smooth (centerShift p) hV)
     (translatedInputOracle hV o p b hb) C L α a (CompactNames.addName c (negateName b)) ha
     (CompactNames.addName_spec hc (negateName_spec hb)) ε hε

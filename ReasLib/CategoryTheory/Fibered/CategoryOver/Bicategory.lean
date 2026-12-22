@@ -63,8 +63,8 @@ abbrev homProperty (C : Type u) [Category.{v} C] :
 /-- The strongly-cartesian-preserving hom property for fibred categories is multiplicative. -/
 instance homProperty.isMultiplicative (C : Type u) [Category.{v} C] :
     (homProperty C).IsMultiplicative where
-  id_mem := fun _ {_ _} φ hφ ↦ hφ
-  comp_mem := fun {_ _ _} {F G} hF hG {_ _} φ hφ ↦
+  id_mem := fun _ {_ _} _ hφ ↦ hφ
+  comp_mem := fun {_ _ _} {F _} hF hG {_ _} φ hφ ↦
     hG (F.map φ) (hF φ hφ)
 
 /- Proof strategy: unfold `homProperty` and apply

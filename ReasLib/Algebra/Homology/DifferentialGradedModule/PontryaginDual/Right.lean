@@ -35,11 +35,6 @@ variable {A : CochainDGAlgebra.{u, v} R}
 
 namespace Pontryagin
 
-/-- The target degree of the differential on the Pontryagin dual. -/
-@[stacks 0FQD "degree transport for the right Pontryagin-dual differential"]
-theorem dIndex (n : ℤ) : -(n + 1) + 1 = -n :=
-  _root_.LeftDifferentialGradedModule.pontryaginDual_d_index n
-
 /-- The target degree of right multiplication used in the dual left action. -/
 @[stacks 0FQD "degree transport for the right Pontryagin-dual action"]
 theorem actionIndex (i p : ℤ) : -(i + p) + i = -p :=

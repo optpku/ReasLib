@@ -156,7 +156,7 @@ lemma mixedRawProjectionDomain_uniformTube
       z.2 = 0 ∨ mixedRawProjectionDomain z.1 z.2
     exact hlocal
   obtain ⟨δ₀, hδ₀, htube⟩ :=
-    FiniteTaylorJet.compactFiberNormRadius
+    IsCompact.exists_pos_forall_of_eventually_nhds_zero
       (X := ℝ) (Y := ℝ × ℝ × ℝ)
       (P := fun r θ ↦ r = 0 ∨ mixedRawProjectionDomain θ r)
       (parameterSet_isCompact β B) hpointwise

@@ -145,7 +145,7 @@ theorem rubinstein_one {n : ℕ} (hn : 2 ≤ n) {p : ℂ[X]} (hdeg : p.natDegree
     rw [derivative_sub, hderivX, derivative_C_mul, derivative_X_pow, map_mul]
     ring
   have hdeg0 : (p - C p.leadingCoeff * X ^ n).natDegree = 0 :=
-    natDegree_eq_zero_of_derivative_eq_zero hdz
+    derivative_eq_zero.mp hdz
   obtain ⟨d, hd⟩ := natDegree_eq_zero.1 hdeg0
   have hdval : d = -p.leadingCoeff := by
     have h := congrArg (Polynomial.eval (1 : ℂ)) hd

@@ -88,9 +88,9 @@ theorem cotangentMap_isLocalizedModule :
     IsLocalizedModule T (cotangentMap (S' := S') P T) := by
   -- Proof-local instance justification (explicit-map choice): the `P.Ring`-action on `S'` is the
   -- composite through `S`; the carrier `S'` alone does not determine this algebra structure.
-  letI : Algebra P.Ring S' :=
+  let : Algebra P.Ring S' :=
     Algebra.compHom S' (algebraMap P.Ring S)
-  letI : IsScalarTower P.Ring S S' :=
+  let : IsScalarTower P.Ring S S' :=
     IsScalarTower.of_algebraMap_eq' rfl
   let U : Submonoid P.Ring := T.comap (algebraMap P.Ring S)
   let A' := Localization U
@@ -98,8 +98,8 @@ theorem cotangentMap_isLocalizedModule :
     IsLocalization.map (S := A') (M := U) (T := T)
       S' (algebraMap P.Ring S) le_rfl
   -- This algebra structure is pinned to the explicit localization comparison `locMap`.
-  letI : Algebra A' S' := locMap.toAlgebra
-  letI : IsScalarTower P.Ring A' S' :=
+  let : Algebra A' S' := locMap.toAlgebra
+  let : IsScalarTower P.Ring A' S' :=
     IsScalarTower.of_algebraMap_eq' <| by
       rw [RingHom.algebraMap_toAlgebra]
       exact (IsLocalization.map_comp (Q := S')
@@ -111,7 +111,7 @@ theorem cotangentMap_isLocalizedModule :
     RingHom.toKerIsLocalization A' S' (algebraMap P.Ring S) le_rfl
   -- The remaining local instances are proposition-valued localization witnesses consumed by
   -- Mathlib's `IsLocalizedModule` API; they introduce no new carrier, map, or algebra choice.
-  letI : IsLocalizedModule U kmap :=
+  let : IsLocalizedModule U kmap :=
     RingHom.toKerIsLocalization_isLocalizedModule S' (algebraMap P.Ring S) hT
 
   -- Localize the presentation `P.ker / P.ker²` and identify its target
@@ -128,7 +128,7 @@ theorem cotangentMap_isLocalizedModule :
     rw [hK]
   let qmap := Submodule.toLocalizedQuotient' A' U kmap
       (P.ker • (⊤ : Submodule P.Ring P.ker))
-  letI : IsLocalizedModule U qmap :=
+  let : IsLocalizedModule U qmap :=
     IsLocalizedModule.toLocalizedQuotient' A' U kmap
       (P.ker • (⊤ : Submodule P.Ring P.ker))
   let eTarget :
@@ -138,7 +138,7 @@ theorem cotangentMap_isLocalizedModule :
     (Submodule.quotEquivOfEq _ _ hsq).restrictScalars P.Ring
   let canonical : P.ker.Cotangent →ₗ[P.Ring] K.Cotangent :=
     eTarget.toLinearMap ∘ₗ qmap
-  letI : IsLocalizedModule U canonical := by
+  let : IsLocalizedModule U canonical := by
     dsimp only [canonical]
     exact IsLocalizedModule.of_linearEquiv U qmap eTarget
   let eQ : K.Cotangent ≃ₗ[A'] (P.localization T : Extension R S').Cotangent := by
@@ -147,9 +147,9 @@ theorem cotangentMap_isLocalizedModule :
       (P.localization T : Extension R S').Cotangent :=
     (eQ.restrictScalars P.Ring).toLinearMap ∘ₗ canonical ∘ₗ
       P.cotangentEquivCotangentKer.toLinearMap
-  letI : IsLocalizedModule U canonicalQ := by
+  let : IsLocalizedModule U canonicalQ := by
     dsimp only [canonicalQ]
-    letI : IsLocalizedModule U
+    let : IsLocalizedModule U
         (canonical ∘ₗ P.cotangentEquivCotangentKer.toLinearMap) :=
       IsLocalizedModule.of_linearEquiv_right U canonical
         P.cotangentEquivCotangentKer
@@ -170,7 +170,7 @@ theorem cotangentMap_isLocalizedModule :
     change (eQ (eTarget (qmap (P.ker.toCotangent x)))).val =
       (Extension.Cotangent.map (hom P T) (Extension.Cotangent.mk x)).val
     rw [qmap_toCotangent, eTarget_mk, Extension.Cotangent.map_mk,
-      Extension.Cotangent.val_mk] <;> rfl
+      Extension.Cotangent.val_mk]; rfl
   have hU : IsLocalizedModule U
       ((cotangentMap (S' := S') P T).restrictScalars P.Ring) := by
     rw [← hcanonicalQ]

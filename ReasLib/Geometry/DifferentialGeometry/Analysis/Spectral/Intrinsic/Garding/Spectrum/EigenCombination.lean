@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -46,27 +44,27 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable (g : SmoothRiemannianMetric I M)
 
 abbrev eigenSmooth
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
       SmoothCcTensor g 0 2 :=
   eigenvectorSmooth (I := I) (M := M) g 0 2 i
 
 def finiteEigenCombo
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
       SmoothCcTensor g 0 2 :=
   ∑ i ∈ F, c i • eigenSmooth (I := I) (M := M) g i
 
 omit [BoundarylessManifold I M] in
 lemma finiteEigenCombo_eq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     finiteEigenCombo (I := I) (M := M) g F c =
       ∑ i ∈ F, c i • eigenSmooth (I := I) (M := M) g i := rfl
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_contMDiff
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 2 ℝ E)) ∞
       (fun x : M =>
         TotalSpace.mk' (TensorRSModel 0 2 ℝ E) x
@@ -79,8 +77,8 @@ lemma hCompact : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g 0 2) :
 
 omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_toL2
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     (finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g) =
       ∑ i ∈ F, c i •
         tensorResolventEigenbasisVec (I := I) (M := M)
@@ -93,17 +91,17 @@ theorem finiteEigenCombo_toL2
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem finiteEigenCombo_tensorL2Coeff
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         ((finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)) i =
       (if i ∈ F then c i else 0) := by
   exact tensorL2Coeff_sum_eigenvectorSmooth g 0 2 F c i
 
 theorem finiteEigenCombo_weakSolution
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ)
     (v : SmoothCcTensor g 0 2) :
     ∫ x, tensorCovDerivPointwiseInner (I := I) (M := M) g 0 2
         (finiteEigenCombo (I := I) (M := M) g F c) v x
@@ -114,7 +112,7 @@ theorem finiteEigenCombo_weakSolution
   set u : SmoothCcTensor g 0 2 := finiteEigenCombo (I := I) (M := M) g F c with hu
   rw [(tensorL2Inner_covGrad_eq_integral_tensorCovDerivPointwiseInner
         (I := I) (M := M) g 0 2 u v).symm]
-  rw [tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawConnLap_two
+  rw [green_first_covGrad_l2Inner_eq_neg_rawTensorConnLap_of_closed
     (I := I) (M := M) g u v]
   rw [show (- rawTensorConnLapSmooth (I := I) g 0 2 u).toFun =
         (-1 : ℝ) • (rawTensorConnLapSmooth (I := I) g 0 2 u).toFun by
@@ -127,9 +125,9 @@ theorem finiteEigenCombo_weakSolution
 
 open scoped Classical in
 private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         (SmoothCcTensor.toL2
           (rawTensorConnLapIter (I := I) g 0 2 j
@@ -145,8 +143,8 @@ private lemma finiteEigenCombo_iterRawConnLap_tensorL2Coeff
   by_cases h : i ∈ F <;> simp [h]
 
 theorem finiteEigenCombo_iterRawConnLap_l2NormSq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (j : ℕ) :
     ‖SmoothCcTensor.toL2
         (rawTensorConnLapIter (I := I) g 0 2 j
           (finiteEigenCombo (I := I) (M := M) g F c))‖ ^ 2 =
@@ -171,8 +169,8 @@ theorem finiteEigenCombo_iterRawConnLap_l2NormSq
     ring
 
 theorem finiteEigenCombo_l2NormSq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) :
     ‖(finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)‖ ^ 2 =
       ∑ i ∈ F, (c i) ^ 2 := by
   have h := finiteEigenCombo_iterRawConnLap_l2NormSq (I := I) (M := M) g F c 0
@@ -183,8 +181,8 @@ theorem finiteEigenCombo_l2NormSq
 
 open scoped Classical in
 def finiteEigenComboHs
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ) :
     TensorHs (I := I) (M := M) g 0 2 σ where
   coeff i := if i ∈ F then c i else 0
   weighted_summable := by
@@ -198,17 +196,17 @@ open scoped Classical in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma finiteEigenComboHs_coeff
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (finiteEigenComboHs (I := I) (M := M) g F c σ).coeff i =
       (if i ∈ F then c i else 0) := rfl
 
 omit [BoundarylessManifold I M] in
 lemma finiteEigenComboHs_coeff_eq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ)
-    (i : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ)
+    (i : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2) :
     (finiteEigenComboHs (I := I) (M := M) g F c σ).coeff i =
       tensorL2Coeff (I := I) (M := M) (hCompact (I := I) (M := M) g)
         ((finiteEigenCombo (I := I) (M := M) g F c : TensorL2 0 2 g)) i := by
@@ -218,8 +216,8 @@ lemma finiteEigenComboHs_coeff_eq
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem finiteEigenCombo_spectral_normSq
-    (F : Finset (Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2))
-    (c : Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ) :
+    (F : Finset (Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2))
+    (c : Analysis.Parabolic.TensorSpectral.TensorEigenIdx (I := I) (M := M) g 0 2 → ℝ) (σ : ℝ) :
     ‖finiteEigenComboHs (I := I) (M := M) g F c σ‖ ^ 2 =
       ∑ i ∈ F,
         (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ σ * (c i) ^ 2 := by

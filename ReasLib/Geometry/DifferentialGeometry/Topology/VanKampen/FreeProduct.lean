@@ -22,14 +22,14 @@ abbrev fundamentalGroupFreeProduct {X : Type u} [TopologicalSpace X]
 
 noncomputable def fundamentalGroupFreeProductLeft {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    GrpCat.of (FundamentalGroup U (leftBasepoint U x₀ hx₀.1)) ⟶
+    GrpCat.of (FundamentalGroup U (subsetBasepoint U x₀ hx₀.1)) ⟶
       GrpCat.of (fundamentalGroupFreeProduct U V x₀ hx₀) :=
   GrpCat.ofHom (Monoid.CoprodI.of
     (M := fundamentalGroupFactor U V x₀ hx₀) (i := false))
 
 noncomputable def fundamentalGroupFreeProductRight {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    GrpCat.of (FundamentalGroup V (rightBasepoint V x₀ hx₀.2)) ⟶
+    GrpCat.of (FundamentalGroup V (subsetBasepoint V x₀ hx₀.2)) ⟶
       GrpCat.of (fundamentalGroupFreeProduct U V x₀ hx₀) :=
   GrpCat.ofHom (Monoid.CoprodI.of
     (M := fundamentalGroupFactor U V x₀ hx₀) (i := true))
@@ -64,12 +64,12 @@ theorem fundamentalGroupFreeProductLeft_toFundamentalGroup
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫
         freeProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
+      fundamentalGroupToAmbient U x₀ hx₀.1 := by
   apply GrpCat.ext
   intro g
   change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) g) =
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+    (fundamentalGroupToAmbient U x₀ hx₀.1).hom g
   rw [Monoid.CoprodI.lift_of]
   rfl
 
@@ -78,12 +78,12 @@ theorem fundamentalGroupFreeProductRight_toFundamentalGroup
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     fundamentalGroupFreeProductRight U V x₀ hx₀ ≫
         freeProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+      fundamentalGroupToAmbient V x₀ hx₀.2 := by
   apply GrpCat.ext
   intro g
   change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
       (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) g) =
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+    (fundamentalGroupToAmbient V x₀ hx₀.2).hom g
   rw [Monoid.CoprodI.lift_of]
   rfl
 
@@ -106,7 +106,7 @@ theorem fundamentalGroupLeftToAmbient_toFreeProduct
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [PathConnectedSpace V]
     [SimplyConnectedSpace (↑(U ∩ V))] :
-    fundamentalGroupLeftToAmbient U x₀ hx₀.1 ≫
+    fundamentalGroupToAmbient U x₀ hx₀.1 ≫
         fundamentalGroupToFreeProduct U V hU hV hcover x₀ hx₀ =
       fundamentalGroupFreeProductLeft U V x₀ hx₀ := by
   apply (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀).inl_desc
@@ -117,7 +117,7 @@ theorem fundamentalGroupRightToAmbient_toFreeProduct
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [PathConnectedSpace V]
     [SimplyConnectedSpace (↑(U ∩ V))] :
-    fundamentalGroupRightToAmbient V x₀ hx₀.2 ≫
+    fundamentalGroupToAmbient V x₀ hx₀.2 ≫
         fundamentalGroupToFreeProduct U V hU hV hcover x₀ hx₀ =
       fundamentalGroupFreeProductRight U V x₀ hx₀ := by
   apply (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀).inr_desc
@@ -192,7 +192,7 @@ theorem fundamentalGroupEquivFreeProduct_comp_left
     [SimplyConnectedSpace (↑(U ∩ V))] :
     (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupFreeProductLeft U V x₀ hx₀).hom =
-      (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom := by
+      (fundamentalGroupToAmbient U x₀ hx₀.1).hom := by
   exact congrArg GrpCat.Hom.hom
     (fundamentalGroupFreeProductLeft_toFundamentalGroup U V x₀ hx₀)
 
@@ -204,7 +204,7 @@ theorem fundamentalGroupEquivFreeProduct_comp_right
     [SimplyConnectedSpace (↑(U ∩ V))] :
     (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupFreeProductRight U V x₀ hx₀).hom =
-      (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom := by
+      (fundamentalGroupToAmbient V x₀ hx₀.2).hom := by
   exact congrArg GrpCat.Hom.hom
     (fundamentalGroupFreeProductRight_toFundamentalGroup U V x₀ hx₀)
 

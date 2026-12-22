@@ -10,7 +10,6 @@ import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Normed.Lp.WithLp
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Function
@@ -34,62 +33,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_zero_left
-    (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
-    g.inner x (0 : TangentSpace I x) y = 0 := by
-  rw [map_zero, zero_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_zero_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
-    g.inner x v (0 : TangentSpace I x) = 0 := by
-  rw [ContinuousLinearMap.map_zero]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_left
-    (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
-    g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
-  rw [map_add (g.inner x), add_apply]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v y w : TangentSpace I x) :
-    g.inner x v (y + w) = g.inner x v y + g.inner x v w :=
-  ContinuousLinearMap.map_add (g.inner x v) y w
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_left
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
-    g.inner x (c • v) y = c * g.inner x v y := by
-  rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_smul_right
-    (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) (c : ℝ)
-    (y : TangentSpace I x) :
-    g.inner x v (c • y) = c * g.inner x v y := by
-  rw [ContinuousLinearMap.map_smul, smul_eq_mul]
-
-omit [Module.Finite ℝ E] in
-private lemma g_inner_add_diag
-    (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
-    g.inner x (v + w) (v + w) =
-      g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x v w (v + w),
-    g_inner_add_right g x v v w, g_inner_add_right g x w v w]
-  have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
-  rw [hsymm]; ring
-
-omit [Module.Finite ℝ E] in
-private lemma g_norm_const_smul
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (c • v) (c • v)) =
-      |c| * Real.sqrt (g.inner x v v) := by
-  rw [g_inner_smul_left g x c v (c • v), g_inner_smul_right g x v c v]
-  rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
-  rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
 abbrev H1Bundle [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) : Type _ :=
@@ -227,16 +170,16 @@ theorem add (g : SmoothRiemannianMetric I M)
                   ((G : M → E) x + (G' : M → E) x)
               = g.inner x ((G : M → E) x) ((G : M → E) x + (G' : M → E) x) +
                 g.inner x ((G' : M → E) x) ((G : M → E) x + (G' : M → E) x) :=
-                g_inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
+                SmoothRiemannianMetric.inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
                   ((G : M → E) x + (G' : M → E) x)
             _ = (g.inner x ((G : M → E) x) ((G : M → E) x) +
                   g.inner x ((G : M → E) x) ((G' : M → E) x)) +
                 (g.inner x ((G' : M → E) x) ((G : M → E) x) +
                   g.inner x ((G' : M → E) x) ((G' : M → E) x)) := by
                 congr 1
-                · exact g_inner_add_right g x ((G : M → E) x)
+                · exact SmoothRiemannianMetric.inner_add_right g x ((G : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
-                · exact g_inner_add_right g x ((G' : M → E) x)
+                · exact SmoothRiemannianMetric.inner_add_right g x ((G' : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
             _ = g.inner x ((G : M → E) x) ((G : M → E) x) +
                   (g.inner x ((G : M → E) x) ((G' : M → E) x) +
@@ -310,7 +253,7 @@ theorem const_smul (g : SmoothRiemannianMetric I M) (c : ℝ)
     refine memLp_g_norm_congr_ae (I := I) (M := M) (g := g) (p := 2) h_smul_G.symm ?_
     have hpt : ∀ x : M, Real.sqrt (g.inner x (c • (G : M → E) x) (c • (G : M → E) x)) =
         |c| * Real.sqrt (g.inner x ((G : M → E) x) ((G : M → E) x)) := fun x =>
-      g_norm_const_smul g x c ((G : M → E) x)
+      SmoothRiemannianMetric.gNorm_smul g x c ((G : M → E) x)
     have hcongr : (fun x : M => Real.sqrt
         (g.inner x ((fun y : M => c • (G : M → E) y) x)
           ((fun y : M => c • (G : M → E) y) x))) =

@@ -95,7 +95,6 @@ theorem scheduledErrorStepCoefficient_le_half
             LALM.Correction.displacementFactor h params.delta ^ 2 *
               (SPIDER.refreshPeriod K : ℝ) ≤
         (innerBatchSize h oracle params K : ℝ) := by
-    change _ ≤ ((innerBatchSize h oracle params K : ℕ) : ℝ)
     rw [innerBatchSize_coe]
     exact (Nat.le_ceil _).trans (Nat.cast_le.mpr (le_max_right _ _))
   have hb : 0 < (innerBatchSize h oracle params K : ℝ) := by positivity

@@ -41,45 +41,6 @@ open scoped Graph
 
 namespace Schoenflies
 
-/-- Removing finitely many forbidden points from a relatively dense subset of a Jordan curve
-leaves it relatively dense.  The proof works in the curve subtype, which is a nontrivial
-connected T₁ space and therefore has no isolated points. -/
-theorem IsJordanCurve.subset_closure_sdiff_finite
-    {C eligible forbidden : Set Plane} (hC : IsJordanCurve C)
-    (heligible : eligible ⊆ C) (hdense : C ⊆ closure eligible)
-    (hforbidden : forbidden.Finite) : C ⊆ closure (eligible \ forbidden) := by
-  let eligible' : Set C := {x | x.1 ∈ eligible}
-  let forbidden' : Set C := {x | x.1 ∈ forbidden}
-  have heligibleImage : ((↑) : C → Plane) '' eligible' = eligible := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact hy
-    · intro hx
-      exact ⟨⟨x, heligible hx⟩, hx, rfl⟩
-  have heligibleDense : Dense eligible' := by
-    rw [Subtype.dense_iff, heligibleImage]
-    exact hdense
-  have hforbiddenFinite : forbidden'.Finite := by
-    apply hforbidden.preimage
-    exact Set.injOn_of_injective Subtype.val_injective
-  have : ConnectedSpace C := Subtype.connectedSpace hC.isConnected
-  have : Nontrivial C := by
-    obtain ⟨x, hx, y, hy, hxy⟩ := hC.exists_ne
-    exact ⟨⟨⟨x, hx⟩, ⟨y, hy⟩, fun h => hxy (congrArg Subtype.val h)⟩⟩
-  have hcleanDense : Dense (eligible' \ forbidden') :=
-    heligibleDense.sdiff_finite hforbiddenFinite
-  rw [Subtype.dense_iff] at hcleanDense
-  have hcleanImage : ((↑) : C → Plane) '' (eligible' \ forbidden') =
-      eligible \ forbidden := by
-    ext x
-    constructor
-    · rintro ⟨y, ⟨hyEligible, hyForbidden⟩, rfl⟩
-      exact ⟨hyEligible, hyForbidden⟩
-    · rintro ⟨hxEligible, hxForbidden⟩
-      exact ⟨⟨x, heligible hxEligible⟩, ⟨hxEligible, hxForbidden⟩, rfl⟩
-  rwa [hcleanImage] at hcleanDense
-
 /-- A dense eligible subset of the model curve contains a finite list which separates every
 pair of model-curve points at distance more than `delta / 2`. -/
 theorem exists_finite_freshDense_of_dense {eligible : Set Plane}
@@ -357,7 +318,7 @@ theorem exists_clean_freshDense_of_accessibleTargetBoundary_dense
   have hcleanDense : modelCurve ⊆
       closure (accessibleTargetBoundary P \ V(P.tgt.graph)) :=
     isJordanCurve_modelCurve.subset_closure_sdiff_finite
-      haccessibleSubset haccessible (Graph.finite_vertexSet (G := P.tgt.graph))
+      haccessibleSubset haccessible (Graph.Finite.finite_vertexSet (G := P.tgt.graph))
   obtain ⟨fresh, hfreshClean, hdense, hnet⟩ := exists_finite_freshDenseNet_of_dense
     (Set.sdiff_subset.trans haccessibleSubset) hcleanDense hdelta
   have hfresh : ∀ z ∈ fresh, z ∈ modelCurve := by

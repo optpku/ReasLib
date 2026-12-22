@@ -440,7 +440,7 @@ abbrev IsRun {κ : Type u} {ι : Type v}
     (α : ℝ) (T : (ι → ℝ) → ℝ)
     (f g s : ℕ → ι → ℝ)
     (HJ H : ℕ → Matrix ι ι ℝ) (τ : ℕ → ℝ) : Prop :=
-  TVSteepestDescent.IsInitialized f0 f ∧
+  Optimization.IsInitialized f0 f ∧
     HasGradientAndPenaltyHessian K d α L L' f g HJ ∧
     HasHessianAndNewtonStep K α g s HJ H ∧
     HasLineSearchAndIterateUpdate T f s τ
@@ -457,7 +457,7 @@ theorem IsRun.of_clauses {κ : Type u} {ι : Type v}
     {α : ℝ} {T : (ι → ℝ) → ℝ}
     {f g s : ℕ → ι → ℝ}
     {HJ H : ℕ → Matrix ι ι ℝ} {τ : ℕ → ℝ}
-    (h_init : TVSteepestDescent.IsInitialized f0 f)
+    (h_init : Optimization.IsInitialized f0 f)
     (h_gradientHessian : TVNewton.HasGradientAndPenaltyHessian K d α L L' f g HJ)
     (h_hessianStep : TVNewton.HasHessianAndNewtonStep K α g s HJ H)
     (h_lineSearchUpdate : TVNewton.HasLineSearchAndIterateUpdate T f s τ) :

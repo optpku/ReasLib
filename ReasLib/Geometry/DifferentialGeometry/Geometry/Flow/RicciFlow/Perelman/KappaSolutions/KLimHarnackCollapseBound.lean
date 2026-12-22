@@ -40,7 +40,6 @@ private local instance harnackCollapseT2 {D : RealTimeInterval}
 private local instance harnackCollapseSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
-
 def KLimSeedVolumeBound (kappa : ℝ) : Prop :=
   ∃ v : ℝ, 0 < v ∧
     ∀ (D : RealTimeInterval) (F : PointedFlowData.{u, uE, uH} (I := I) D),
@@ -48,7 +47,6 @@ def KLimSeedVolumeBound (kappa : ℝ) : Prop :=
         ENNReal.ofReal v ≤
           riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
             (riemannianBallOf (I := I) (F.S.base.metric 0) x 1)
-
 
 def KLimAnchoredScalarBound (kappa : ℝ) : Prop :=
   ∀ v D : ℝ, 0 < v → 0 ≤ D →
@@ -61,11 +59,9 @@ def KLimAnchoredScalarBound (kappa : ℝ) : Prop :=
           ∀ q : F.M, q ∈ riemannianBallOf (I := I) (F.S.base.metric 0) p D →
             F.S.scalar 0 q ≤ C
 
-
 def KLimHarnackCollapseBound (kappa : ℝ) : Prop :=
   KLimSeedVolumeBound.{u, uE, uH} (I := I) kappa ∧
     KLimAnchoredScalarBound.{u, uE, uH} (I := I) kappa
-
 
 omit [I.Boundaryless] in
 theorem exists_normalized_bounded_distance_scalar_constant_of_harnackCollapse
@@ -86,7 +82,6 @@ theorem exists_normalized_bounded_distance_scalar_constant_of_harnackCollapse
   exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2
     (lt_of_le_of_lt (le_max_left D 0) (lt_add_one (max D 0))))
 
-
 omit [I.Boundaryless] in
 theorem kLimLocalCurvatureBound_of_harnackCollapseBound
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
@@ -101,7 +96,6 @@ theorem kLimLocalCurvatureBound_of_harnackCollapseBound
   have hterminal := hbound A D F hK F.basepoint hbase y hy
   exact ⟨⟨hK.scalar_nonneg ht y, (hK.scalar_le_terminal ht y).trans hterminal⟩,
     hK.rmNormSq_le_of_terminal_scalar_le F hdim ht y hterminal⟩
-
 
 omit [I.Boundaryless] in
 theorem exists_normalized_klim_local_curvature_constants_of_harnackCollapse
@@ -118,15 +112,10 @@ theorem exists_normalized_klim_local_curvature_constants_of_harnackCollapse
   simpa only [KLimLocalCurvatureBound] using
     kLimLocalCurvatureBound_of_harnackCollapseBound (I := I) hdim h
 
-
-private theorem harnackCollapseThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
-
 theorem kLimLocalCurvatureBound_threeSpace_of_harnackCollapseBound
     (h : KLimHarnackCollapseBound.{u, 0, 0} (I := I3) universalKappaConstant) :
     KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant :=
   kLimLocalCurvatureBound_of_harnackCollapseBound (I := I3)
-    harnackCollapseThreeSpaceFinrank h
+    finrank_threeSpace_eq_three h
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

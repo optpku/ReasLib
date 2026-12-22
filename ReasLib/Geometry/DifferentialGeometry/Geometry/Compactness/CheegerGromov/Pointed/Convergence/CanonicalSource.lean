@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CanonicalData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Maps
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricSource
@@ -75,61 +76,6 @@ theorem pointedClosedBall_subset_pointedOpenBall
   change riemannianEDistOf (I := I) Y.metric Y.basepoint y < ENNReal.ofReal r
   exact lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hs).2 hsr)
 
-noncomputable def canonicalSourceReferenceMetric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) :=
-      metricSourceDomainTopology (I := I) Φ k
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) :=
-      metricSourceDomainChartedSpace (I := I) Φ k
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) :=
-      metric_source_domain_smooth (I := I) Φ k
-    SmoothRiemannianMetric I (MetricSourceDomain (I := I) Φ k) := by
-  letI : TopologicalSpace L.M := L.topology
-  letI : ChartedSpace H L.M := L.charted
-  letI : T2Space L.M := L.t2
-  letI : IsManifold I ∞ L.M := L.smooth
-  letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) :=
-    metricSourceDomainTopology (I := I) Φ k
-  letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) :=
-    metricSourceDomainChartedSpace (I := I) Φ k
-  letI : T2Space (MetricSourceDomain (I := I) Φ k) :=
-    metric_source_domain_t2 (I := I) Φ k
-  letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) :=
-    metric_source_domain_smooth (I := I) Φ k
-  exact L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Φ k)
-
-noncomputable def canonicalMetricSourceData
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
-    MetricSourceData (I := I) Φ k := by
-  letI : TopologicalSpace L.M := L.topology
-  letI : ChartedSpace H L.M := L.charted
-  letI : T2Space L.M := L.t2
-  letI : IsManifold I ∞ L.M := L.smooth
-  letI : SigmaCompactSpace L.M := L.sigmaCompact
-  have hSigma : IsSigmaCompact (Φ.source k) :=
-    DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I (Φ.source_open k)
-  exact MetricSourceData.ofRestrictPullback (I := I) hSigma
-    (canonicalSourceReferenceMetric (I := I) Φ k)
-
-omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
-theorem canonicalMetricSourceData_reference_eq_limit
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
-    let D := canonicalMetricSourceData (I := I) Φ k
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
-    D.referenceMetric = D.limitMetric := by
-  rfl
-
 structure CanonicalPointedRiemannianCGConverges
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
@@ -140,7 +86,7 @@ structure CanonicalPointedRiemannianCGConverges
       (letI : TopologicalSpace L.M := L.topology; IsCompact K) →
       ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
         ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
-          (canonicalMetricSourceData (I := I) Φ k).derivNormSupOn
+          (CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k).derivNormSupOn
             (I := I) K p < ε
 
 namespace CanonicalPointedRiemannianCGConverges
@@ -217,12 +163,10 @@ theorem eventually_closedBall_subset_target
 
 end CapturesSourceBalls
 
-
 def constantPointedRiemannianSeq
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     PointedRiemannianSeq.{u, uE, uH} (I := I) where
   obj _ := Y
-
 
 noncomputable def constantPointedRiemannianCGMaps
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
@@ -250,13 +194,13 @@ omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem canonicalMetricSourceData_constant_pullback_eq_limit
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I)) (k : ℕ) :
     let Φ := constantPointedRiemannianCGMaps (I := I) Y
-    let D := canonicalMetricSourceData (I := I) Φ k
+    let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
     letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
     letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
     letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
     D.pullbackMetric = D.limitMetric := by
   let Φ := constantPointedRiemannianCGMaps (I := I) Y
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -289,7 +233,7 @@ theorem constantPointedRiemannianCGMaps_canonicalConverges
   intro K hK p ε hε
   refine ⟨0, fun k _ => ?_⟩
   let Φ := constantPointedRiemannianCGMaps (I := I) Y
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2

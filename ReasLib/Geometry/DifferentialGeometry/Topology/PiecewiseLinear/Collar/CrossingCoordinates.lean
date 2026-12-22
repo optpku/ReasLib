@@ -15,8 +15,8 @@ theorem IsCylindricalDiagram.exists_filling_corner_chart_matching_core
     {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C R X Y F D : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1))
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1))
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ X)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ Y)
     {a b : Bool}

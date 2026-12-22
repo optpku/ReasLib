@@ -165,14 +165,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 local instance dualNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (E := V) (F := ℝ)
 
-local instance dualNormedSpace : NormedSpace ℝ (V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 local instance bilinearNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (E := V) (F := V →L[ℝ] ℝ)
-
-local instance bilinearNormedSpace : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 theorem differentiableAt_dirichletFinEnergy
     {q : SmoothRiemannianMetric (I_half n) M}

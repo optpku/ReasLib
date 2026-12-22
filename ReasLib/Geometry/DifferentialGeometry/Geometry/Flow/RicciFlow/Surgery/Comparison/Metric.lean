@@ -7,8 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
@@ -17,28 +15,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-theorem riemannianCurveLength_le_of_quad (g h : SmoothRiemannianMetric I M) {c : ℝ}
-    (hc : 0 < c) (hgh : ∀ x v, h.inner x v v ≤ c * g.inner x v v)
-    (γ : ℝ → M) (a b : ℝ) :
-    DifferentialGeometry.Geometry.riemannianCurveVariation h γ a b ≤
-      ENNReal.ofReal (Real.sqrt c) * DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_le_of_quad g h hc hgh γ a b
-theorem le_riemannianCurveLength_of_quad (g h : SmoothRiemannianMetric I M) {c : ℝ}
-    (hc : 0 < c) (hl : ∀ x v, c * g.inner x v v ≤ h.inner x v v)
-    (γ : ℝ → M) (a b : ℝ) :
-    ENNReal.ofReal (Real.sqrt c) * DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b ≤
-      DifferentialGeometry.Geometry.riemannianCurveVariation h γ a b := by
-  exact DifferentialGeometry.Geometry.le_riemannianCurveVariation_of_quad g h hc hl γ a b
-theorem riemannianCurveLength_scaleMetric (c : ℝ) (hc : 0 < c)
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (a b : ℝ) :
-    DifferentialGeometry.Geometry.riemannianCurveVariation (scaleMetric (I := I) c hc g) γ a b =
-      ENNReal.ofReal (Real.sqrt c) * DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_scaleMetric c hc g γ a b
 
 namespace GeometricCutoffRecord
 
@@ -101,7 +77,7 @@ theorem rfs_child_comparison_metric_of_local_length_comparison
       have hone : ∀ t ∈ Icc a b, (fun t => (Kc c).canonicalWholeParentMap (γ t)) t =
           (Kc c).canonicalWholeParentMap x :=
         fun t ht => hconst (γ t) (hmap ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const (g := hc)
         (γ := fun t => (Kc c).canonicalWholeParentMap (γ t))
         (a := a) (b := b) (q := (Kc c).canonicalWholeParentMap x) hone
       rw [hzero]

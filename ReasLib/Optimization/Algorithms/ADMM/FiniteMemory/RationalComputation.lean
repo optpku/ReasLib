@@ -211,6 +211,12 @@ theorem optionCoordinate_index {ℓ : ℕ} (i : Option (Fin ℓ)) :
     optionCoordinate (optionIndex i) = i := by
   cases i <;> simp [optionCoordinate, optionIndex]
 
+/-- Read a weight for an ordered pair of optional coordinates.
+The origin occupies the first row and column in both blocks, for any memory length. -/
+def interpolationWeightOfRows {ℓ : ℕ} (blockF blockJ : List (List ℚ)) (b : Block)
+    (i j : Option (Fin ℓ)) : ℚ :=
+  blockEntryOfRows blockF blockJ b (optionIndex i).val (optionIndex j).val
+
 /-- A square rational table of interpolation weights with the origin in row and column zero. -/
 abbrev WeightTable (ℓ : ℕ) := Vector (Vector ℚ (ℓ + 1)) (ℓ + 1)
 

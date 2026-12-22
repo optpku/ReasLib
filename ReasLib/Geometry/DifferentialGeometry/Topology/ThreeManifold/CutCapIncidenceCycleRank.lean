@@ -161,10 +161,6 @@ theorem noTubeRealization_of_componentConnectedSumDecomposition
   rw [hL', hNN] at hdiff
   simpa using hdiff
 
-theorem cutIndices_eq_empty_of_isEmpty_index [IsEmpty E.tubes.Index]
-    (C : ConnectedComponents M.Carrier) : E.cutIndices C = ∅ :=
-  Finset.not_nonempty_iff_eq_empty.mp fun h => h.elim fun a _ => isEmptyElim a
-
 theorem incidenceCycleRank_eq_zero_of_isEmpty_index [IsEmpty E.tubes.Index]
     (C : ConnectedComponents M.Carrier) : E.incidenceCycleRank C = 0 := by
   obtain ⟨N, hN⟩ := E.exists_associatedFactors_eq_singleton_of_cutIndices_eq_empty C

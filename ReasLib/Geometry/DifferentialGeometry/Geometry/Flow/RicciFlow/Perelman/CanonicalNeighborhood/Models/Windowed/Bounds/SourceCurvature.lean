@@ -38,7 +38,7 @@ theorem WindowedModelWitness.source_curvature_bound_at_of_model
     {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps))
     (hrm : W.model.rmNormSq s y ≤ K ^ 2) :
     normSq0S (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y) 4
       (metricRm04At (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y)) ≤
@@ -65,8 +65,8 @@ theorem WindowedModelWitness.source_curvature_bound_of_model
     normSq0S (rescaledMetric S t (S.scalar t x) W.scalar_pos s) z 4
       (metricRm04At (rescaledMetric S t (S.scalar t x) W.scalar_pos s) z) ≤
       sourceCurvatureBound 3 K ^ 2 := by
-  have hRtwo : 2 ≤ modelRadius eps := by
-    have hh := modelRadius_anti W.eps_pos heps4
+  have hRtwo : 2 ≤ Real.invSqrt eps := by
+    have hh := Real.invSqrt_anti W.eps_pos heps4
     rwa [modelRadius_quarter] at hh
   have hdepth : 4 ≤ modelDepth eps := by
     have hh := modelDepth_anti W.eps_pos heps4
@@ -81,7 +81,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
     (W : WindowedModelWitness eps kappa S x t) (p : W.model.M)
     (hR : 0 < R)
     (hBfull : riemannianClosedBallOf (W.model.S.base.metric 0) p R ⊆
-      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius eps))
+      riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt eps))
     (hr : r < Real.sqrt (1 - eps) * R)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding p) r) ∧
@@ -128,7 +128,7 @@ theorem WindowedModelWitness.source_closedBall_compact_subset_image
 theorem WindowedModelWitness.source_closedBall_compact_subset
     {eps kappa R r : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t)
-    (hR : 0 < R) (hRfull : R ≤ modelRadius eps)
+    (hR : 0 < R) (hRfull : R ≤ Real.invSqrt eps)
     (hr : r < Real.sqrt (1 - eps) * R)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth eps) 0) :
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x r) ∧
@@ -146,8 +146,8 @@ theorem WindowedModelWitness.source_unitBall_compact_subset
     IsCompact (riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x 1) ∧
       riemannianClosedBallOf (rescaledMetric S t (S.scalar t x) W.scalar_pos s) x 1 ⊆
         W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint 2 := by
-  have hRtwo : 2 ≤ modelRadius eps := by
-    have hh := modelRadius_anti W.eps_pos heps4
+  have hRtwo : 2 ≤ Real.invSqrt eps := by
+    have hh := Real.invSqrt_anti W.eps_pos heps4
     rwa [modelRadius_quarter] at hh
   have hdepth : 4 ≤ modelDepth eps := by
     have hh := modelDepth_anti W.eps_pos heps4
@@ -163,7 +163,7 @@ theorem WindowedModelWitness.source_unitBall_compact_subset
 theorem WindowedModelWitness.closedBall_compact_curvature_bound
     {eps kappa K R r a b tau : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
-    (hR : 0 < R) (hRfull : R ≤ modelRadius eps)
+    (hR : 0 < R) (hRfull : R ≤ Real.invSqrt eps)
     (hr : r < Real.sqrt (1 - eps) * R)
     (hwindow : Icc a b ⊆ Icc (-modelDepth eps) 0)
     (hmodel : ∀ s ∈ Icc a b, ∀ y ∈

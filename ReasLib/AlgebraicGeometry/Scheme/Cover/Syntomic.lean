@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.FamilyPointMap
 public import ReasLib.AlgebraicGeometry.Scheme.Cover.Syntomic.Basic
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import ReasLib.CategoryTheory.Sites.Family.Covering
@@ -28,10 +29,6 @@ universe u v
 namespace AlgebraicGeometry.Scheme
 
 variable {T : Scheme.{u}} {ι : Type v}
-
-/-- The map on points induced by an indexed family of schemes over `T`. -/
-abbrev syntomicCoveringPointMap (family : ι → Over T) : (Σ i, (family i).left) → T :=
-  fun p ↦ (family p.1).hom.base p.2
 
 /-- An indexed family over `T` is syntomically covering when its arrows form a
 covering family for the canonical syntomic precoverage. -/

@@ -4,6 +4,7 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/Material/Machines.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Model
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 
 namespace OAI
 
@@ -17,7 +18,7 @@ theorem configurationAt_succ (I : MachineInput) (n : ℕ) :
   Function.iterate_succ_apply' _ _ _
 
 theorem Machine.instruction_bounds {M : Machine} (hM : M.WellFormed)
-    {q a : ℕ} {i : Instruction} (hi : M.instruction q a = some i) :
+    {q a : ℕ} {i : TapeInstruction} (hi : M.instruction q a = some i) :
     i.1 < M.stateCount ∧ i.2.1 < M.symbolCount := by
   obtain ⟨row, hr, hi⟩ := Option.bind_eq_some_iff.1 (Option.join_eq_some_iff.1 hi)
   exact (hM.2.2 row (List.mem_of_getElem? hr)).2 i (List.mem_of_getElem? hi)
@@ -118,15 +119,12 @@ theorem configurationAt_freezes {I : MachineInput} {n : ℕ}
   | succ r ih =>
     rw [← Nat.add_assoc, configurationAt_succ, ih, I.1.step_of_halted hn]
 
-
-theorem neZeroThree : NeZero 3 := ⟨Nat.succ_ne_zero 2⟩
-
-def Machine.normalizedInstruction (M : Machine) (q a : ℕ) : Instruction :=
-  letI := neZeroThree
+def Machine.normalizedInstruction (M : Machine) (q a : ℕ) : TapeInstruction :=
+  letI := Numerals.neZeroThree
   if M.isHalting q then (q, a, 1)
   else (M.instruction q a).getD (M.stateCount, a, 1)
 
-def applyInstruction (c : Configuration) (i : Instruction) : Configuration :=
+def applyInstruction (c : Configuration) (i : TapeInstruction) : Configuration :=
   { state := i.1
     head := c.head + (i.2.2.val : ℤ) - 1
     tape := Function.update c.tape c.head i.2.1 }

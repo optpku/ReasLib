@@ -125,8 +125,8 @@ public theorem nonempty_affineSubspace_iff_nonempty_lineMap_mem (C : Set X) :
       have hq : AffineMap.lineMap v w (1 / 2 : ℝ) ∈ C := hline (x := v) (y := w) hv hw _
       have hr : AffineMap.lineMap u (AffineMap.lineMap v w (1 / 2 : ℝ)) (2 : ℝ) ∈ C :=
         hline (x := u) (y := _) hu hq _
-      convert hr using 1 <;>
-        simp only [AffineMap.lineMap_apply_module, vsub_eq_sub, vadd_eq_add] <;> module
+      convert hr using 1;
+        simp only [AffineMap.lineMap_apply_module, vsub_eq_sub, vadd_eq_add]; module
     · have hq : AffineMap.lineMap u w (1 / (1 + c)) ∈ C := hline (x := u) (y := w) hu hw _
       have hcp : 1 + c ≠ 0 := by
         intro h
@@ -134,9 +134,9 @@ public theorem nonempty_affineSubspace_iff_nonempty_lineMap_mem (C : Set X) :
         linarith
       have hr : AffineMap.lineMap v (AffineMap.lineMap u w (1 / (1 + c))) (1 + c) ∈ C :=
         hline (x := v) (y := _) hv hq _
-      convert hr using 1 <;>
+      convert hr using 1;
         simp [AffineMap.lineMap_apply_module, vsub_eq_sub, vadd_eq_add, smul_smul, hcp] <;>
-        field_simp [hcp] <;> try ring <;> try module
+        field_simp [hcp]; try ring <;> try module
 
 /-- A nonempty subset is an affine subspace precisely when every scalar pointwise combination
 returns the same set. -/
@@ -280,19 +280,6 @@ public theorem eq_affineSpan_iff_exists_matrix_eq_solution_set
       -- If the system is inconsistent, its solution set is empty.
       rw [hEmpty, AffineSubspace.span_empty, AffineSubspace.bot_coe]
 
-/--  If `x⋆` is a solution of the linear system `A *ᵥ x = b`, then the full
-solution set is the translate of the kernel of `A` by `x⋆`. -/
-public theorem linear_solution_set_eq_point_translate_ker
-    {m : Type*}
-    (A : Matrix m n K)
-    (b : m → K)
-    {xStar : n → K}
-    (hxStar : A *ᵥ xStar = b) :
-    {x : n → K | A *ᵥ x = b} =
-      (AffineSubspace.mk' xStar A.mulVecLin.ker : Set (n → K)) := by
-  -- This is exactly the normalization lemma for matrix solution sets.
-  simpa using matrix_solution_set_eq_point_translate_ker_of_mem (K := K) A b hxStar
-
 end MatrixSolutionSets
 
 section MatrixSolutionSetDimension
@@ -312,7 +299,7 @@ public theorem finrank_direction_affineSpan_linear_solution_set_eq_finrank_ker
   have hAff :
       affineSpan K {x : n → K | A *ᵥ x = b} = AffineSubspace.mk' xStar A.mulVecLin.ker := by
     -- First rewrite the solution set as a translate of the kernel.
-    rw [linear_solution_set_eq_point_translate_ker (K := K) A b hxStar]
+    rw [matrix_solution_set_eq_point_translate_ker_of_mem (K := K) A b hxStar]
     exact AffineSubspace.affineSpan_coe (k := K) (AffineSubspace.mk' xStar A.mulVecLin.ker)
   -- The direction of a point-translate is the underlying submodule.
   rw [hAff, AffineSubspace.direction_mk']

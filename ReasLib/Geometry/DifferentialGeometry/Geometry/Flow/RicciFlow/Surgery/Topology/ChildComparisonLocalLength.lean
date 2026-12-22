@@ -9,8 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ImmersionDifferen
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.OpenEmbedding
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 
-
-
 noncomputable section
 
 open Set Bundle Manifold
@@ -27,22 +25,12 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace H M] [ChartedSpace G N] [IsManifold I ∞ M] [IsManifold J ∞ N]
 
-theorem riemannianCurveLength_comp_le_of_mapsTo
-    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) (f : M → N)
-    (U : Set M) {ell : ℝ}
-    (hf : ∀ y ∈ U, ∀ z ∈ U, riemannianEDistOf h (f y) (f z) ≤
-      ENNReal.ofReal ell * riemannianEDistOf g y z)
-    (γ : ℝ → M) (a b : ℝ) (hγ : MapsTo γ (Icc a b) U) :
-    DifferentialGeometry.Geometry.riemannianCurveVariation h (fun t => f (γ t)) a b ≤
-      ENNReal.ofReal ell * DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_comp_le_of_mapsTo g h f U hf γ a b hγ
-
 theorem curveLengthComparison_scaleMetric
     (g : SmoothRiemannianMetric I M) {ell : ℝ} (hell : 1 ≤ ell) (γ : ℝ → M) (a b : ℝ) :
     DifferentialGeometry.Geometry.riemannianCurveVariation (scaleMetric (I := I) (ell ^ 2)
         (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g) γ a b ≤
       ENNReal.ofReal ell * DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b := by
-  rw [riemannianCurveLength_scaleMetric (ell ^ 2)
+  rw [Geometry.riemannianCurveVariation_scaleMetric (ell ^ 2)
     (pow_pos (lt_of_lt_of_le zero_lt_one hell) 2) g γ a b, Real.sqrt_sq (zero_le_one.trans hell)]
 
 theorem edistComparison_scaleMetric
@@ -139,7 +127,7 @@ theorem localLengthComparison_of_localEDistComparison
   intro c s hs x hx
   obtain ⟨U, hU, hU'⟩ := hlocal c s hs x hx
   exact ⟨U, hU, fun a b γ _ _ hmap _ =>
-    riemannianCurveLength_comp_le_of_mapsTo _ _ _ U hU' γ a b hmap⟩
+    Geometry.riemannianCurveVariation_comp_le_of_mapsTo _ _ _ U hU' γ a b hmap⟩
 
 theorem localLengthComparison_of_terminal_comparisons
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c)

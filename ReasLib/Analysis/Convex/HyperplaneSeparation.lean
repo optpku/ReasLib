@@ -1556,7 +1556,7 @@ lemma exists_oriented_of_properSeparation_contains_right
   have hxNe : x ⬝ᵥ b ≠ β := by
     intro hxEq
     have hxH : x ∈ H := by
-      simpa [hHdef, hxEq]
+      simp [hHdef, hxEq]
     exact hxNotH hxH
   have hxGt : β < x ⬝ᵥ b := by
     exact lt_of_le_of_ne (hC₁ge x hxC₁) (by simpa [eq_comm] using hxNe)
@@ -1593,16 +1593,16 @@ lemma exists_oriented_level_of_subset_right_not_subset_left
       simpa [dotProduct_neg] using this
     · intro y hyC₂
       have hyEq : y ⬝ᵥ b = β := hC₂subsetLevel hyC₂
-      simpa [dotProduct_neg, hyEq]
+      simp [dotProduct_neg, hyEq]
     · intro y hyC₂
       have hyEq : y ⬝ᵥ b = β := hC₂subsetLevel hyC₂
-      simpa [dotProduct_neg, hyEq]
+      simp [dotProduct_neg, hyEq]
     · intro hC₁subsetNegLevel
       have hxEqNeg : x ⬝ᵥ (-b) = -β := hC₁subsetNegLevel hxC₁
       have hxEq : x ⬝ᵥ b = β := by
         have : -(x ⬝ᵥ b) = -β := by simpa [dotProduct_neg] using hxEqNeg
         exact neg_injective this
-      have : x ⬝ᵥ b < x ⬝ᵥ b := by simpa [hxEq] using hxLt
+      have : x ⬝ᵥ b < x ⬝ᵥ b := by simp [hxEq] at hxLt
       exact (lt_irrefl (x ⬝ᵥ b)) this
   · refine ⟨b, β, hb0, ?_, ?_, hC₂subsetLevel, hC₁notSubsetLevel⟩
     · exact ⟨x, hxC₁, hxGt⟩

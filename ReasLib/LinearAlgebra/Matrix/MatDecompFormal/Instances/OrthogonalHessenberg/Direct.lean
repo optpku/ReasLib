@@ -123,16 +123,16 @@ private theorem unitaryHessenbergBoundary_lift_from_ready_of_nonempty
     (hReady : HessenbergBoundaryReady (x_sub : HessenbergBoundaryUniverse.{u} ℂ))
     (hTail : UnitaryHessenbergBoundary_P (hessenbergBoundarySliceSub x_sub)) :
     HasUnitaryHessenbergBoundary x_sub.1.A x_sub.1.c := by
-  let β := HessenbergTailIdx x_sub.1.ι
+  let β := TailIdx x_sub.1.ι
   let Aplain : Matrix (Unit ⊕ β) (Unit ⊕ β) ℂ :=
-    hessenbergBoundaryHeadTailMatrix x_sub.1.ι x_sub.1.A
+    headTailMatrix x_sub.1.ι x_sub.1.A
   let cblk : Matrix (Unit ⊕ₗ β) Unit ℂ :=
     Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι)) (Equiv.refl Unit) x_sub.1.c
   by_cases hβ : Nonempty β
   · have hTailBoundary :
         HasUnitaryHessenbergBoundary (hne := hβ) Aplain.toBlocks₂₂ Aplain.toBlocks₂₁ := by
       have hP := hTail hβ
-      simpa [hessenbergBoundarySliceSub, hessenbergTailSlice_eq_boundaryLowerRightBlock,
+      simpa [hessenbergBoundarySliceSub, tailSlice_eq_lowerRightBlock,
         hessenbergBoundaryLowerLeftColumn, Aplain] using hP
     have hcblk : ∀ i : β, cblk (Sum.inrₗ i) () = 0 := by
       intro i
@@ -150,7 +150,7 @@ private theorem unitaryHessenbergBoundary_lift_from_ready_of_nonempty
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A =
         (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
           Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) ℂ) := by
-      simpa [Aplain, β] using hessenbergBoundaryHeadTailLex_fromBlocks x_sub.1.ι x_sub.1.A
+      simpa [Aplain, β] using headTailLex_fromBlocks x_sub.1.ι x_sub.1.A
     have hLex : HasUnitaryHessenbergBoundary
         (Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι))
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A)

@@ -143,11 +143,11 @@ theorem IsFeasible.source_ne_sink
   have hbalance := NetworkFlow.stFlowValue_eq_sinkBalance hxflow
   have hbalance' :
       NetworkFlow.stFlowValue P.tail P.head P.s x =
-        NetworkFlow.incoming P.head x P.s - NetworkFlow.outgoing P.tail x P.s := by
+        NetworkFlow.flowAt P.head x P.s - NetworkFlow.flowAt P.tail x P.s := by
     simpa [hst] using hbalance
   have hzero : NetworkFlow.stFlowValue P.tail P.head P.s x = 0 := by
     have hsource :
-        NetworkFlow.outgoing P.tail x P.s = NetworkFlow.incoming P.head x P.s := by
+        NetworkFlow.flowAt P.tail x P.s = NetworkFlow.flowAt P.head x P.s := by
       unfold NetworkFlow.stFlowValue at hbalance'
       linarith
     rw [NetworkFlow.stFlowValue]
@@ -188,24 +188,25 @@ noncomputable abbrev incidenceMatrix (P : ShortestPathLinearProgram V A) :
     digraph_incidence_matrix ℝ P.tail P.head
   Matrix.reindex (Fintype.equivFin V) (Fintype.equivFin A) M
 
+omit [Fintype V] in
 /-- Multiplying the unreindexed incidence matrix by an arc vector records
 incoming minus outgoing flow at each vertex. -/
 private theorem digraph_incidence_matrix_mulVec_apply
     (tail head : A → V) (x : A → ℝ) (v : V) :
     (digraph_incidence_matrix ℝ tail head *ᵥ x) v =
-      NetworkFlow.incoming head x v - NetworkFlow.outgoing tail x v := by
+      NetworkFlow.flowAt head x v - NetworkFlow.flowAt tail x v := by
   classical
   have hhead_sum :
-      ∑ e, (if v = head e then x e else 0) = NetworkFlow.incoming head x v := by
+      ∑ e, (if v = head e then x e else 0) = NetworkFlow.flowAt head x v := by
     -- The head-indicator summand keeps exactly the arcs entering `v`.
-    rw [NetworkFlow.incoming_def]
-    rw [NetworkFlow.incomingArcs, Finset.sum_filter]
+    rw [NetworkFlow.flowAt_def]
+    rw [NetworkFlow.arcsAt, Finset.sum_filter]
     simp [eq_comm]
   have htail_sum :
-      ∑ e, (if v = tail e then x e else 0) = NetworkFlow.outgoing tail x v := by
+      ∑ e, (if v = tail e then x e else 0) = NetworkFlow.flowAt tail x v := by
     -- The tail-indicator summand keeps exactly the arcs leaving `v`.
-    rw [NetworkFlow.outgoing_def]
-    rw [NetworkFlow.outgoingArcs, Finset.sum_filter]
+    rw [NetworkFlow.flowAt_def]
+    rw [NetworkFlow.arcsAt, Finset.sum_filter]
     simp [eq_comm]
   -- Splitting the incidence entry into head and tail parts exposes the vertex balance formula.
   calc
@@ -230,56 +231,24 @@ private theorem digraph_incidence_matrix_mulVec_apply
     _ = (∑ e, (if v = head e then x e else 0)) -
           ∑ e, (if v = tail e then x e else 0) := by
             rw [Finset.sum_sub_distrib]
-    _ = NetworkFlow.incoming head x v - NetworkFlow.outgoing tail x v := by
+    _ = NetworkFlow.flowAt head x v - NetworkFlow.flowAt tail x v := by
           rw [hhead_sum, htail_sum]
-
-/-- Reindexing a finite matrix to canonical `Fin` index types commutes with
-matrix-vector multiplication after composing the vector with the column equivalence. -/
-private theorem reindexed_mulVec_apply
-    {α β : Type*} [Fintype α] [Fintype β]
-    (M : Matrix α β ℝ)
-    (eα : α ≃ Fin (Fintype.card α))
-    (eβ : β ≃ Fin (Fintype.card β))
-    (x : Fin (Fintype.card β) → ℝ) :
-    Matrix.reindex eα eβ M *ᵥ x =
-      fun i ↦ (M *ᵥ ((LinearEquiv.funCongrLeft ℝ ℝ eβ) x)) (eα.symm i) := by
-  have hlin :=
-    congrArg
-      (fun T :
-          (Fin (Fintype.card β) → ℝ) →ₗ[ℝ]
-            Fin (Fintype.card α) → ℝ ↦
-        T x)
-      (Matrix.mulVecLin_reindex (R := ℝ) eα eβ M)
-  -- Evaluating the canonical reindexing linear equivalence gives the required formula.
-  exact funext (fun i => congrFun hlin i)
 
 /-- The reindexed incidence matrix applied to the reindexed arc vector is
 the same vertex-balance vector as in the original arc coordinates. -/
 private theorem incidenceMatrix_mulVec_arcCoordinates_apply
     (P : ShortestPathLinearProgram V A) (x : A → ℝ) (i : Fin (Fintype.card V)) :
     (P.incidenceMatrix *ᵥ arcCoordinates x) i =
-      NetworkFlow.incoming P.head x ((Fintype.equivFin V).symm i) -
-        NetworkFlow.outgoing P.tail x ((Fintype.equivFin V).symm i) := by
+      NetworkFlow.flowAt P.head x ((Fintype.equivFin V).symm i) -
+        NetworkFlow.flowAt P.tail x ((Fintype.equivFin V).symm i) := by
   let M : Matrix V A ℝ := digraph_incidence_matrix ℝ P.tail P.head
-  have hcoords :
-      (LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin A)) (arcCoordinates x) = x := by
-    -- The canonical arc-coordinate reindexing is definitionally inverse to evaluation on `A`.
-    ext a
+  have hcoords : arcCoordinates x ∘ Fintype.equivFin A = x := by
+    funext a
     simp [arcCoordinates]
-  have hmul :=
-    congrFun
-      (reindexed_mulVec_apply M (Fintype.equivFin V) (Fintype.equivFin A) (arcCoordinates x))
-      i
-  -- After undoing the coordinate change, the unreindexed incidence-balance formula applies.
-  calc
-    (P.incidenceMatrix *ᵥ arcCoordinates x) i
-        = (M *ᵥ ((LinearEquiv.funCongrLeft ℝ ℝ (Fintype.equivFin A)) (arcCoordinates x)))
-            ((Fintype.equivFin V).symm i) := by
-              simpa [ShortestPathLinearProgram.incidenceMatrix, M] using hmul
-    _ = (M *ᵥ x) ((Fintype.equivFin V).symm i) := by rw [hcoords]
-    _ = NetworkFlow.incoming P.head x ((Fintype.equivFin V).symm i) -
-          NetworkFlow.outgoing P.tail x ((Fintype.equivFin V).symm i) := by
-            simp [M, digraph_incidence_matrix_mulVec_apply]
+  change (M.submatrix (Fintype.equivFin V).symm (Fintype.equivFin A).symm *ᵥ
+    arcCoordinates x) i = _
+  rw [Matrix.submatrix_mulVec_equiv, Equiv.symm_symm, Function.comp_apply, hcoords]
+  simp [M, digraph_incidence_matrix_mulVec_apply]
 
 /-- An arc vector is feasible exactly when the terminals are distinct and its reindexed
 coordinates lie in standard equality form for the head-minus-tail incidence matrix with
@@ -306,7 +275,7 @@ theorem isFeasible_iff_mem_standardEqualityForm
       · -- At the source, unit flow means incoming minus outgoing equals `-1`.
         -- At the source, unit flow means incoming minus outgoing equals `-1`.
         have hsource :
-            NetworkFlow.incoming P.head x P.s - NetworkFlow.outgoing P.tail x P.s = -1 := by
+            NetworkFlow.flowAt P.head x P.s - NetworkFlow.flowAt P.tail x P.s = -1 := by
           unfold NetworkFlow.stFlowValue at hxvalue
           linarith
         simpa [ShortestPathLinearProgram.balanceCoordinates,
@@ -315,13 +284,13 @@ theorem isFeasible_iff_mem_standardEqualityForm
         · -- At the sink, the sink-balance identity converts the unit value into `+1`.
           -- At the sink, the sink-balance identity converts the unit value into `+1`.
           have hsink :
-              NetworkFlow.incoming P.head x P.t - NetworkFlow.outgoing P.tail x P.t = 1 := by
+              NetworkFlow.flowAt P.head x P.t - NetworkFlow.flowAt P.tail x P.t = 1 := by
             simpa [hxvalue] using (NetworkFlow.stFlowValue_eq_sinkBalance hxflow).symm
           have hts : P.t ≠ P.s := fun hts ↦ hst hts.symm
           simpa [ShortestPathLinearProgram.balanceCoordinates,
             ShortestPathLinearProgram.balanceRhs, v, hvt, hts] using hsink
         · -- Every other row vanishes by flow conservation away from source and sink.
-          have hcons : NetworkFlow.incoming P.head x v = NetworkFlow.outgoing P.tail x v :=
+          have hcons : NetworkFlow.flowAt P.head x v = NetworkFlow.flowAt P.tail x v :=
             hxflow.conservation v hvs hvt
           simpa [ShortestPathLinearProgram.balanceCoordinates,
             ShortestPathLinearProgram.balanceRhs, v, hvs, hvt] using (sub_eq_zero.mpr hcons)
@@ -343,7 +312,7 @@ theorem isFeasible_iff_mem_standardEqualityForm
           congrFun hbalance (Fintype.equivFin V v)
         rw [incidenceMatrix_mulVec_arcCoordinates_apply] at hv
         have hzero :
-            NetworkFlow.incoming P.head x v - NetworkFlow.outgoing P.tail x v = 0 := by
+            NetworkFlow.flowAt P.head x v - NetworkFlow.flowAt P.tail x v = 0 := by
           simpa [ShortestPathLinearProgram.balanceCoordinates,
             ShortestPathLinearProgram.balanceRhs, hvs, hvt] using hv
         exact sub_eq_zero.mp hzero
@@ -352,7 +321,7 @@ theorem isFeasible_iff_mem_standardEqualityForm
       rw [incidenceMatrix_mulVec_arcCoordinates_apply] at hsource
       -- The source row equals `-1`, so the net flow leaving the source is `1`.
       have hsource_balance :
-          NetworkFlow.incoming P.head x P.s - NetworkFlow.outgoing P.tail x P.s = -1 := by
+          NetworkFlow.flowAt P.head x P.s - NetworkFlow.flowAt P.tail x P.s = -1 := by
         simpa [ShortestPathLinearProgram.balanceCoordinates,
           ShortestPathLinearProgram.balanceRhs, hst] using hsource
       unfold NetworkFlow.stFlowValue
@@ -478,6 +447,7 @@ noncomputable def ShortestPathLinearProgram.walkArcVector : List A → A → ℝ
 
 open ShortestPathLinearProgram (walkArcVector)
 
+omit [Fintype A] in
 /-- The walk arc vector is coordinatewise nonnegative. -/
 private theorem walkArcVector_nonneg (p : List A) (a : A) :
     0 ≤ walkArcVector p a := by
@@ -496,56 +466,26 @@ private theorem walkArcVector_nonneg (p : List A) (a : A) :
           add_nonneg (show (0 : ℝ) ≤ 0 by norm_num) (ih a)
 
 open scoped Classical in
-/-- The single-arc indicator contributes one unit of incoming flow exactly
-at the head of that arc. -/
-private theorem incomingFlow_singleArc
-    (head : A → V) (a : A) (w : V) :
-    NetworkFlow.incoming head (fun b ↦ if b = a then (1 : ℝ) else 0) w =
-      if w = head a then 1 else 0 := by
+/-- A single arc contributes one unit at its designated endpoint. -/
+private theorem flowAt_singleArc
+    (endpoint : A → V) (a : A) (w : V) :
+    NetworkFlow.flowAt endpoint (fun b ↦ if b = a then (1 : ℝ) else 0) w =
+      if w = endpoint a then 1 else 0 := by
   classical
-  -- Collapse the incoming-arc fiber against the singleton indicator at `a`.
-  rw [NetworkFlow.incoming_def]
-  by_cases ha : a ∈ NetworkFlow.incomingArcs head w
+  -- Collapse the fiber of the endpoint map against the singleton indicator at `a`.
+  rw [NetworkFlow.flowAt_def]
+  by_cases ha : a ∈ NetworkFlow.arcsAt endpoint w
   · rw [Finset.sum_eq_single a]
-    · have hmem : head a = w := by simpa using ha
-      simpa [hmem]
+    · have hmem : endpoint a = w := by simpa using ha
+      simp [hmem]
     · intro b hb hba
       simp [hba]
     · simpa using ha
   · rw [Finset.sum_eq_zero]
-    · have hnot : head a ≠ w := by
-        simpa [NetworkFlow.mem_incomingArcs_iff] using ha
-      have hnot' : w ≠ head a := fun hw ↦ hnot hw.symm
-      simpa [hnot']
-    · intro b hb
-      have hb_ne : b ≠ a := by
-        intro hba
-        apply ha
-        simpa [hba] using hb
-      simp [hb_ne]
-
-open scoped Classical in
-/-- The single-arc indicator contributes one unit of outgoing flow exactly
-at the tail of that arc. -/
-private theorem outgoingFlow_singleArc
-    (tail : A → V) (a : A) (w : V) :
-    NetworkFlow.outgoing tail (fun b ↦ if b = a then (1 : ℝ) else 0) w =
-      if w = tail a then 1 else 0 := by
-  classical
-  -- Collapse the outgoing-arc fiber against the singleton indicator at `a`.
-  rw [NetworkFlow.outgoing_def]
-  by_cases ha : a ∈ NetworkFlow.outgoingArcs tail w
-  · rw [Finset.sum_eq_single a]
-    · have hmem : tail a = w := by simpa using ha
-      simpa [hmem]
-    · intro b hb hba
-      simp [hba]
-    · simpa using ha
-  · rw [Finset.sum_eq_zero]
-    · have hnot : tail a ≠ w := by
-        simpa [NetworkFlow.mem_outgoingArcs_iff] using ha
-      have hnot' : w ≠ tail a := fun hw ↦ hnot hw.symm
-      simpa [hnot']
+    · have hnot : endpoint a ≠ w := by
+        simpa [NetworkFlow.mem_arcsAt_iff] using ha
+      have hnot' : w ≠ endpoint a := fun hw ↦ hnot hw.symm
+      simp [hnot']
     · intro b hb
       have hb_ne : b ≠ a := by
         intro hba
@@ -558,23 +498,23 @@ open scoped Classical in
 contribution of the first arc plus the incoming flow of the tail walk. -/
 private theorem incomingFlow_walkArcVector_cons
     (P : ShortestPathLinearProgram V A) (a : A) (p : List A) (w : V) :
-    NetworkFlow.incoming P.head (walkArcVector (a :: p)) w =
-      NetworkFlow.incoming P.head (walkArcVector p) w + (if w = P.head a then 1 else 0) := by
+    NetworkFlow.flowAt P.head (walkArcVector (a :: p)) w =
+      NetworkFlow.flowAt P.head (walkArcVector p) w + (if w = P.head a then 1 else 0) := by
   classical
   -- Expand the recursive walk vector and separate the singleton contribution from the tail walk.
   calc
-    NetworkFlow.incoming P.head (walkArcVector (a :: p)) w
-        = Finset.sum (NetworkFlow.incomingArcs P.head w)
+    NetworkFlow.flowAt P.head (walkArcVector (a :: p)) w
+        = Finset.sum (NetworkFlow.arcsAt P.head w)
             (fun b ↦ (if b = a then 1 else 0) + walkArcVector p b) := by
-            rw [walkArcVector, NetworkFlow.incoming_def]
-    _ = Finset.sum (NetworkFlow.incomingArcs P.head w) (fun b ↦ if b = a then 1 else 0) +
-          Finset.sum (NetworkFlow.incomingArcs P.head w) (walkArcVector p) := by
+            rw [walkArcVector, NetworkFlow.flowAt_def]
+    _ = Finset.sum (NetworkFlow.arcsAt P.head w) (fun b ↦ if b = a then 1 else 0) +
+          Finset.sum (NetworkFlow.arcsAt P.head w) (walkArcVector p) := by
             rw [Finset.sum_add_distrib]
-    _ = NetworkFlow.incoming P.head (fun b ↦ if b = a then 1 else 0) w +
-          NetworkFlow.incoming P.head (walkArcVector p) w := by
-            rw [NetworkFlow.incoming_def, NetworkFlow.incoming_def]
-    _ = NetworkFlow.incoming P.head (walkArcVector p) w + (if w = P.head a then 1 else 0) := by
-          rw [incomingFlow_singleArc]
+    _ = NetworkFlow.flowAt P.head (fun b ↦ if b = a then 1 else 0) w +
+          NetworkFlow.flowAt P.head (walkArcVector p) w := by
+            rw [NetworkFlow.flowAt_def, NetworkFlow.flowAt_def]
+    _ = NetworkFlow.flowAt P.head (walkArcVector p) w + (if w = P.head a then 1 else 0) := by
+          rw [flowAt_singleArc]
           ring
 
 open scoped Classical in
@@ -582,23 +522,23 @@ open scoped Classical in
 contribution of the first arc plus the outgoing flow of the tail walk. -/
 private theorem outgoingFlow_walkArcVector_cons
     (P : ShortestPathLinearProgram V A) (a : A) (p : List A) (w : V) :
-    NetworkFlow.outgoing P.tail (walkArcVector (a :: p)) w =
-      NetworkFlow.outgoing P.tail (walkArcVector p) w + (if w = P.tail a then 1 else 0) := by
+    NetworkFlow.flowAt P.tail (walkArcVector (a :: p)) w =
+      NetworkFlow.flowAt P.tail (walkArcVector p) w + (if w = P.tail a then 1 else 0) := by
   classical
   -- Expand the recursive walk vector and separate the singleton contribution from the tail walk.
   calc
-    NetworkFlow.outgoing P.tail (walkArcVector (a :: p)) w
-        = Finset.sum (NetworkFlow.outgoingArcs P.tail w)
+    NetworkFlow.flowAt P.tail (walkArcVector (a :: p)) w
+        = Finset.sum (NetworkFlow.arcsAt P.tail w)
             (fun b ↦ (if b = a then 1 else 0) + walkArcVector p b) := by
-            rw [walkArcVector, NetworkFlow.outgoing_def]
-    _ = Finset.sum (NetworkFlow.outgoingArcs P.tail w) (fun b ↦ if b = a then 1 else 0) +
-          Finset.sum (NetworkFlow.outgoingArcs P.tail w) (walkArcVector p) := by
+            rw [walkArcVector, NetworkFlow.flowAt_def]
+    _ = Finset.sum (NetworkFlow.arcsAt P.tail w) (fun b ↦ if b = a then 1 else 0) +
+          Finset.sum (NetworkFlow.arcsAt P.tail w) (walkArcVector p) := by
             rw [Finset.sum_add_distrib]
-    _ = NetworkFlow.outgoing P.tail (fun b ↦ if b = a then 1 else 0) w +
-          NetworkFlow.outgoing P.tail (walkArcVector p) w := by
-            rw [NetworkFlow.outgoing_def, NetworkFlow.outgoing_def]
-    _ = NetworkFlow.outgoing P.tail (walkArcVector p) w + (if w = P.tail a then 1 else 0) := by
-          rw [outgoingFlow_singleArc]
+    _ = NetworkFlow.flowAt P.tail (fun b ↦ if b = a then 1 else 0) w +
+          NetworkFlow.flowAt P.tail (walkArcVector p) w := by
+            rw [NetworkFlow.flowAt_def, NetworkFlow.flowAt_def]
+    _ = NetworkFlow.flowAt P.tail (walkArcVector p) w + (if w = P.tail a then 1 else 0) := by
+          rw [flowAt_singleArc]
           ring
 
 open scoped Classical in
@@ -608,14 +548,14 @@ private theorem directedWalk_balance
     (P : ShortestPathLinearProgram V A) :
     ∀ {u v : V} {p : List A}, P.IsDirectedWalkFromTo u v p →
       ∀ w,
-        NetworkFlow.incoming P.head (walkArcVector p) w -
-          NetworkFlow.outgoing P.tail (walkArcVector p) w =
+        NetworkFlow.flowAt P.head (walkArcVector p) w -
+          NetworkFlow.flowAt P.tail (walkArcVector p) w =
             (if w = v then 1 else 0) - (if w = u then 1 else 0)
   | u, v, [], hp, w => by
       classical
       subst hp
       -- The empty walk has zero imbalance at every vertex.
-      simp [walkArcVector, NetworkFlow.incoming_def, NetworkFlow.outgoing_def]
+      simp [walkArcVector, NetworkFlow.flowAt_def]
   | u, v, a :: p, hp, w => by
       classical
       rcases hp with ⟨htail, hpTail⟩
@@ -623,11 +563,11 @@ private theorem directedWalk_balance
       -- The first arc changes the imbalance by one unit at its head and tail.
       rw [incomingFlow_walkArcVector_cons, outgoingFlow_walkArcVector_cons, htail]
       calc
-        (NetworkFlow.incoming P.head (walkArcVector p) w + (if w = P.head a then 1 else 0)) -
-            (NetworkFlow.outgoing P.tail (walkArcVector p) w + (if w = u then 1 else 0))
+        (NetworkFlow.flowAt P.head (walkArcVector p) w + (if w = P.head a then 1 else 0)) -
+            (NetworkFlow.flowAt P.tail (walkArcVector p) w + (if w = u then 1 else 0))
             =
-              (NetworkFlow.incoming P.head (walkArcVector p) w -
-                  NetworkFlow.outgoing P.tail (walkArcVector p) w) +
+              (NetworkFlow.flowAt P.head (walkArcVector p) w -
+                  NetworkFlow.flowAt P.tail (walkArcVector p) w) +
                 ((if w = P.head a then 1 else 0) - (if w = u then 1 else 0)) := by
                   classical
                   ring
@@ -638,86 +578,44 @@ private theorem directedWalk_balance
         _ = (if w = v then 1 else 0) - (if w = u then 1 else 0) := by
               ring
 
-/-- `NetworkFlow.incoming` is additive in the arc vector. -/
-private theorem incomingFlow_add
-    (head : A → V) (x y : A → ℝ) (w : V) :
-    NetworkFlow.incoming head (x + y) w = NetworkFlow.incoming head x w + NetworkFlow.incoming head y w := by
+/-- `NetworkFlow.flowAt` is additive in the arc vector. -/
+private theorem flowAt_add
+    (endpoint : A → V) (x y : A → ℝ) (w : V) :
+    NetworkFlow.flowAt endpoint (x + y) w = NetworkFlow.flowAt endpoint x w + NetworkFlow.flowAt endpoint y w := by
   classical
-  rw [NetworkFlow.incoming_def, NetworkFlow.incoming_def,
-    NetworkFlow.incoming_def]
+  rw [NetworkFlow.flowAt_def, NetworkFlow.flowAt_def,
+    NetworkFlow.flowAt_def]
   simpa [Pi.add_apply] using
     (Finset.sum_add_distrib : _)
 
-/-- `NetworkFlow.outgoing` is additive in the arc vector. -/
-private theorem outgoingFlow_add
-    (tail : A → V) (x y : A → ℝ) (w : V) :
-    NetworkFlow.outgoing tail (x + y) w = NetworkFlow.outgoing tail x w + NetworkFlow.outgoing tail y w := by
+/-- `NetworkFlow.flowAt` commutes with scalar multiplication. -/
+private theorem flowAt_smul
+    (endpoint : A → V) (μ : ℝ) (x : A → ℝ) (w : V) :
+    NetworkFlow.flowAt endpoint (μ • x) w = μ * NetworkFlow.flowAt endpoint x w := by
   classical
-  rw [NetworkFlow.outgoing_def, NetworkFlow.outgoing_def,
-    NetworkFlow.outgoing_def]
-  simpa [Pi.add_apply] using
-    (Finset.sum_add_distrib : _)
-
-/-- `NetworkFlow.incoming` commutes with scalar multiplication. -/
-private theorem incomingFlow_smul
-    (head : A → V) (μ : ℝ) (x : A → ℝ) (w : V) :
-    NetworkFlow.incoming head (μ • x) w = μ * NetworkFlow.incoming head x w := by
-  classical
-  rw [NetworkFlow.incoming_def, NetworkFlow.incoming_def]
+  rw [NetworkFlow.flowAt_def, NetworkFlow.flowAt_def]
   simp [Pi.smul_apply, Finset.mul_sum]
 
-/-- `NetworkFlow.outgoing` commutes with scalar multiplication. -/
-private theorem outgoingFlow_smul
-    (tail : A → V) (μ : ℝ) (x : A → ℝ) (w : V) :
-    NetworkFlow.outgoing tail (μ • x) w = μ * NetworkFlow.outgoing tail x w := by
-  classical
-  rw [NetworkFlow.outgoing_def, NetworkFlow.outgoing_def]
-  simp [Pi.smul_apply, Finset.mul_sum]
-
-/-- `NetworkFlow.incoming` commutes with subtraction of arc vectors. -/
-private theorem incomingFlow_sub
-    (head : A → V) (x y : A → ℝ) (w : V) :
-    NetworkFlow.incoming head (x - y) w = NetworkFlow.incoming head x w - NetworkFlow.incoming head y w := by
+/-- `NetworkFlow.flowAt` commutes with subtraction of arc vectors. -/
+private theorem flowAt_sub
+    (endpoint : A → V) (x y : A → ℝ) (w : V) :
+    NetworkFlow.flowAt endpoint (x - y) w = NetworkFlow.flowAt endpoint x w - NetworkFlow.flowAt endpoint y w := by
   classical
   have hneg :
-      NetworkFlow.incoming head (-y) w = -NetworkFlow.incoming head y w := by
-    simpa using (incomingFlow_smul head (-1 : ℝ) y w)
+      NetworkFlow.flowAt endpoint (-y) w = -NetworkFlow.flowAt endpoint y w := by
+    simpa using (flowAt_smul endpoint (-1 : ℝ) y w)
   calc
-    NetworkFlow.incoming head (x - y) w = NetworkFlow.incoming head x w + NetworkFlow.incoming head (-y) w := by
-      simpa [sub_eq_add_neg] using (incomingFlow_add head x (-y) w)
-    _ = NetworkFlow.incoming head x w - NetworkFlow.incoming head y w := by rw [hneg, sub_eq_add_neg]
+    NetworkFlow.flowAt endpoint (x - y) w = NetworkFlow.flowAt endpoint x w + NetworkFlow.flowAt endpoint (-y) w := by
+      simpa [sub_eq_add_neg] using (flowAt_add endpoint x (-y) w)
+    _ = NetworkFlow.flowAt endpoint x w - NetworkFlow.flowAt endpoint y w := by rw [hneg, sub_eq_add_neg]
 
-/-- `NetworkFlow.outgoing` commutes with subtraction of arc vectors. -/
-private theorem outgoingFlow_sub
-    (tail : A → V) (x y : A → ℝ) (w : V) :
-    NetworkFlow.outgoing tail (x - y) w = NetworkFlow.outgoing tail x w - NetworkFlow.outgoing tail y w := by
-  classical
-  have hneg :
-      NetworkFlow.outgoing tail (-y) w = -NetworkFlow.outgoing tail y w := by
-    simpa using (outgoingFlow_smul tail (-1 : ℝ) y w)
-  calc
-    NetworkFlow.outgoing tail (x - y) w = NetworkFlow.outgoing tail x w + NetworkFlow.outgoing tail (-y) w := by
-      simpa [sub_eq_add_neg] using (outgoingFlow_add tail x (-y) w)
-    _ = NetworkFlow.outgoing tail x w - NetworkFlow.outgoing tail y w := by rw [hneg, sub_eq_add_neg]
-
-/-- Nonnegative arc values give a nonnegative incoming-flow total at every
-vertex. -/
-private theorem incomingFlow_nonneg
-    (head : A → V) {x : A → ℝ}
+/-- Nonnegative arc values give a nonnegative total at every vertex. -/
+private theorem flowAt_nonneg
+    (endpoint : A → V) {x : A → ℝ}
     (hxnonneg : ∀ a, 0 ≤ x a) (w : V) :
-    0 ≤ NetworkFlow.incoming head x w := by
+    0 ≤ NetworkFlow.flowAt endpoint x w := by
   classical
-  rw [NetworkFlow.incoming_def]
-  exact Finset.sum_nonneg fun a _ ↦ hxnonneg a
-
-/-- Nonnegative arc values give a nonnegative outgoing-flow total at every
-vertex. -/
-private theorem outgoingFlow_nonneg
-    (tail : A → V) {x : A → ℝ}
-    (hxnonneg : ∀ a, 0 ≤ x a) (w : V) :
-    0 ≤ NetworkFlow.outgoing tail x w := by
-  classical
-  rw [NetworkFlow.outgoing_def]
+  rw [NetworkFlow.flowAt_def]
   exact Finset.sum_nonneg fun a _ ↦ hxnonneg a
 
 /-- A positive sum of nonnegative terms contains a positive summand. -/
@@ -747,33 +645,33 @@ arc. -/
 private theorem exists_positive_incoming_arc_of_incomingFlow_pos
     (P : ShortestPathLinearProgram V A) {x : A → ℝ} {v : V}
     (hxnonneg : ∀ a, 0 ≤ x a)
-    (hin : 0 < NetworkFlow.incoming P.head x v) :
-    ∃ a ∈ NetworkFlow.incomingArcs P.head v, 0 < x a := by
+    (hin : 0 < NetworkFlow.flowAt P.head x v) :
+    ∃ a ∈ NetworkFlow.arcsAt P.head v, 0 < x a := by
   classical
-  rw [NetworkFlow.incoming_def] at hin
-  exact exists_pos_of_sum_pos (NetworkFlow.incomingArcs P.head v) x (fun a _ ↦ hxnonneg a) hin
+  rw [NetworkFlow.flowAt_def] at hin
+  exact exists_pos_of_sum_pos (NetworkFlow.arcsAt P.head v) x (fun a _ ↦ hxnonneg a) hin
 
 /-- A positive outgoing-flow total is witnessed by a positive outgoing
 arc. -/
 private theorem exists_positive_outgoing_arc_of_outgoingFlow_pos
     (P : ShortestPathLinearProgram V A) {x : A → ℝ} {v : V}
     (hxnonneg : ∀ a, 0 ≤ x a)
-    (hout : 0 < NetworkFlow.outgoing P.tail x v) :
-    ∃ a ∈ NetworkFlow.outgoingArcs P.tail v, 0 < x a := by
+    (hout : 0 < NetworkFlow.flowAt P.tail x v) :
+    ∃ a ∈ NetworkFlow.arcsAt P.tail v, 0 < x a := by
   classical
-  rw [NetworkFlow.outgoing_def] at hout
-  exact exists_pos_of_sum_pos (NetworkFlow.outgoingArcs P.tail v) x (fun a _ ↦ hxnonneg a) hout
+  rw [NetworkFlow.flowAt_def] at hout
+  exact exists_pos_of_sum_pos (NetworkFlow.arcsAt P.tail v) x (fun a _ ↦ hxnonneg a) hout
 
 /-- A positive incoming arc forces strictly positive incoming flow. -/
 private theorem incomingFlow_pos_of_exists_positive_arc
     (P : ShortestPathLinearProgram V A) {x : A → ℝ} {v : V}
     (hxnonneg : ∀ a, 0 ≤ x a)
-    (hin : ∃ a ∈ NetworkFlow.incomingArcs P.head v, 0 < x a) :
-    0 < NetworkFlow.incoming P.head x v := by
+    (hin : ∃ a ∈ NetworkFlow.arcsAt P.head v, 0 < x a) :
+    0 < NetworkFlow.flowAt P.head x v := by
   classical
   rcases hin with ⟨a, ha, hxa⟩
-  rw [NetworkFlow.incoming_def]
-  have hle : x a ≤ (NetworkFlow.incomingArcs P.head v).sum x := by
+  rw [NetworkFlow.flowAt_def]
+  have hle : x a ≤ (NetworkFlow.arcsAt P.head v).sum x := by
     exact Finset.single_le_sum (fun b hb ↦ hxnonneg b) ha
   exact lt_of_lt_of_le hxa hle
 
@@ -781,12 +679,12 @@ private theorem incomingFlow_pos_of_exists_positive_arc
 private theorem outgoingFlow_pos_of_exists_positive_arc
     (P : ShortestPathLinearProgram V A) {x : A → ℝ} {v : V}
     (hxnonneg : ∀ a, 0 ≤ x a)
-    (hout : ∃ a ∈ NetworkFlow.outgoingArcs P.tail v, 0 < x a) :
-    0 < NetworkFlow.outgoing P.tail x v := by
+    (hout : ∃ a ∈ NetworkFlow.arcsAt P.tail v, 0 < x a) :
+    0 < NetworkFlow.flowAt P.tail x v := by
   classical
   rcases hout with ⟨a, ha, hxa⟩
-  rw [NetworkFlow.outgoing_def]
-  have hle : x a ≤ (NetworkFlow.outgoingArcs P.tail v).sum x := by
+  rw [NetworkFlow.flowAt_def]
+  have hle : x a ≤ (NetworkFlow.arcsAt P.tail v).sum x := by
     exact Finset.single_le_sum (fun b hb ↦ hxnonneg b) ha
   exact lt_of_lt_of_le hxa hle
 
@@ -794,14 +692,14 @@ private theorem outgoingFlow_pos_of_exists_positive_arc
 private theorem exists_positive_outgoing_arc_at_source
     (P : ShortestPathLinearProgram V A) {x : A → ℝ}
     (hx : P.IsFeasible x) :
-    ∃ a ∈ NetworkFlow.outgoingArcs P.tail P.s, 0 < x a := by
+    ∃ a ∈ NetworkFlow.arcsAt P.tail P.s, 0 < x a := by
   classical
   rcases hx with ⟨hxflow, hxvalue⟩
   have hin_nonneg :
-      0 ≤ NetworkFlow.incoming P.head x P.s :=
-    incomingFlow_nonneg P.head hxflow.nonneg P.s
+      0 ≤ NetworkFlow.flowAt P.head x P.s :=
+    flowAt_nonneg P.head hxflow.nonneg P.s
   have hout_pos :
-      0 < NetworkFlow.outgoing P.tail x P.s := by
+      0 < NetworkFlow.flowAt P.tail x P.s := by
     -- The source value equation is `outgoing - incoming = 1`.
     unfold NetworkFlow.stFlowValue at hxvalue
     linarith
@@ -811,18 +709,18 @@ private theorem exists_positive_outgoing_arc_at_source
 private theorem exists_positive_incoming_arc_at_sink
     (P : ShortestPathLinearProgram V A) {x : A → ℝ}
     (hx : P.IsFeasible x) :
-    ∃ a ∈ NetworkFlow.incomingArcs P.head P.t, 0 < x a := by
+    ∃ a ∈ NetworkFlow.arcsAt P.head P.t, 0 < x a := by
   classical
   rcases hx with ⟨hxflow, hxvalue⟩
   have hout_nonneg :
-      0 ≤ NetworkFlow.outgoing P.tail x P.t :=
-    outgoingFlow_nonneg P.tail hxflow.nonneg P.t
+      0 ≤ NetworkFlow.flowAt P.tail x P.t :=
+    flowAt_nonneg P.tail hxflow.nonneg P.t
   have hin_pos :
-      0 < NetworkFlow.incoming P.head x P.t := by
+      0 < NetworkFlow.flowAt P.head x P.t := by
     -- The sink balance identity is the same unit value written with opposite sign convention.
     have hsink :
         NetworkFlow.stFlowValue P.tail P.head P.s x =
-          NetworkFlow.incoming P.head x P.t - NetworkFlow.outgoing P.tail x P.t :=
+          NetworkFlow.flowAt P.head x P.t - NetworkFlow.flowAt P.tail x P.t :=
       NetworkFlow.stFlowValue_eq_sinkBalance hxflow
     linarith
   exact exists_positive_incoming_arc_of_incomingFlow_pos P hxflow.nonneg hin_pos
@@ -833,15 +731,15 @@ private theorem exists_positive_outgoing_arc_of_positive_incoming
     (P : ShortestPathLinearProgram V A) {x : A → ℝ}
     (hx : P.IsFeasible x) {v : V}
     (hvs : v ≠ P.s) (hvt : v ≠ P.t)
-    (hin : ∃ a ∈ NetworkFlow.incomingArcs P.head v, 0 < x a) :
-    ∃ a ∈ NetworkFlow.outgoingArcs P.tail v, 0 < x a := by
+    (hin : ∃ a ∈ NetworkFlow.arcsAt P.head v, 0 < x a) :
+    ∃ a ∈ NetworkFlow.arcsAt P.tail v, 0 < x a := by
   classical
   rcases hx with ⟨hxflow, hxvalue⟩
   have hin_pos :
-      0 < NetworkFlow.incoming P.head x v :=
+      0 < NetworkFlow.flowAt P.head x v :=
     incomingFlow_pos_of_exists_positive_arc P hxflow.nonneg hin
   have hout_pos :
-      0 < NetworkFlow.outgoing P.tail x v := by
+      0 < NetworkFlow.flowAt P.tail x v := by
     -- At internal vertices, feasibility identifies incoming and outgoing flow.
     rw [← hxflow.conservation v hvs hvt]
     exact hin_pos
@@ -995,6 +893,7 @@ private theorem walkVerticesFrom_length_le_relevantVertices_card
   rw [← htoFinset]
   exact hcard
 
+omit [Fintype A] in
 /-- Every arc occurring in a directed walk contributes its tail vertex to
 the visited-vertex list of that walk. -/
 private theorem tail_mem_walkVerticesFrom_of_mem
@@ -1011,6 +910,7 @@ private theorem tail_mem_walkVerticesFrom_of_mem
       · simp [hbu]
       · exact List.mem_cons_of_mem _ (tail_mem_walkVerticesFrom_of_mem P hp hmemTail)
 
+omit [Fintype A] in
 /-- A directed walk with no repeated visited vertices cannot reuse an
 arc, because reusing an arc would repeat its tail vertex. -/
 private theorem directedWalk_nodup_of_verticesNodup
@@ -1034,6 +934,7 @@ private theorem directedWalk_nodup_of_verticesNodup
         exact hu_not_mem huMem
       exact List.nodup_cons.mpr ⟨ha_not_mem, hpNodup⟩
 
+omit [Fintype A] in
 /-- The visited-vertex list is the start vertex followed by the head
 endpoints of the traversed arcs. -/
 private theorem walkVerticesFrom_eq_start_cons_map_head
@@ -1047,6 +948,7 @@ private theorem walkVerticesFrom_eq_start_cons_map_head
       simp [ShortestPathLinearProgram.walkVerticesFrom,
         walkVerticesFrom_eq_start_cons_map_head P (P.head a) p]
 
+omit [Fintype A] in
 /-- The tail of the visited-vertex list is the list of head endpoints of
 the traversed arcs. -/
 private theorem walkVerticesFrom_tail_eq_map_head
@@ -1054,8 +956,9 @@ private theorem walkVerticesFrom_tail_eq_map_head
     ∀ (u : V) (p : List A), (P.walkVerticesFrom u p).tail = p.map P.head
   | u, p => by
       -- Read the whole visited-vertex list in the normalized `start :: heads` form.
-      simpa [walkVerticesFrom_eq_start_cons_map_head]
+      simp [walkVerticesFrom_eq_start_cons_map_head]
 
+omit [Fintype A] in
 /-- Concatenating two directed walks with matching intermediate endpoint
 produces the obvious longer directed walk. -/
 private theorem directedWalk_append
@@ -1073,6 +976,7 @@ private theorem directedWalk_append
       -- Keep the first arc and append the suffix recursively to the tail walk.
       refine ⟨hau, directedWalk_append P hpTail hq⟩
 
+omit [Fintype A] in
 /-- If a directed walk from `u` to `v` visits `w`, then the arc list
 splits into a prefix walk from `u` to `w` and a suffix walk from `w` to `v`. -/
 private theorem directedWalk_split_at_visited_vertex
@@ -1104,6 +1008,7 @@ private theorem directedWalk_split_at_visited_vertex
         · refine ⟨hau, ?_⟩
           simpa [hpSplit] using hp₁
 
+omit [Fintype A] in
 /-- Visited vertices of concatenated directed walks are obtained by
 concatenating the visited vertices of the prefix and the tail of the visited vertices of the
 suffix. -/
@@ -1127,6 +1032,7 @@ private theorem walkVerticesFrom_append
       -- Peel the first arc and apply the append formula recursively to the tail walk.
       simp [ShortestPathLinearProgram.walkVerticesFrom, walkVerticesFrom_append P hpTail hq]
 
+omit [Fintype A] in
 /-- Every walk visits exactly one more vertex than the number of arcs it
 contains. -/
 private theorem walkVerticesFrom_length
@@ -1138,6 +1044,7 @@ private theorem walkVerticesFrom_length
       -- Each additional arc adds exactly one more visited vertex.
       simp [ShortestPathLinearProgram.walkVerticesFrom, walkVerticesFrom_length P (P.head a) p]
 
+omit [Fintype A] in
 /-- The endpoint of a directed walk always appears in its visited-vertex
 list. -/
 private theorem terminalVertex_mem_walkVerticesFrom
@@ -1154,6 +1061,7 @@ private theorem terminalVertex_mem_walkVerticesFrom
       simp [ShortestPathLinearProgram.walkVerticesFrom,
         terminalVertex_mem_walkVerticesFrom P hpTail]
 
+omit [Fintype A] in
 /-- A nonempty directed walk with no repeated visited vertices cannot end
 where it started. -/
 private theorem directedWalk_endpoint_ne_start_of_verticesNodup
@@ -1180,7 +1088,7 @@ private theorem exists_positive_incoming_arc_at_walkEndpoint
     ∀ {u v : V} {p : List A}, P.IsDirectedWalkFromTo u v p →
       p ≠ [] →
         (∀ b ∈ p.toFinset, 0 < y b) →
-          ∃ a ∈ NetworkFlow.incomingArcs P.head v, 0 < y a
+          ∃ a ∈ NetworkFlow.arcsAt P.head v, 0 < y a
   | _, _, [], hp, hne, _ => by
       exact False.elim (hne rfl)
   | u, v, a :: p, hp, _, hpos => by
@@ -1188,7 +1096,7 @@ private theorem exists_positive_incoming_arc_at_walkEndpoint
       by_cases hpnil : p = []
       · subst hpnil
         refine ⟨a, ?_, ?_⟩
-        · exact NetworkFlow.mem_incomingArcs_iff.mpr hpTail
+        · exact NetworkFlow.mem_arcsAt_iff.mpr hpTail
         · exact hpos a (by simp)
       · have hposTail : ∀ b ∈ p.toFinset, 0 < y b := by
           intro b hb
@@ -1253,7 +1161,7 @@ private theorem positiveWalkRepeatedVertex_yieldsCircuitSuffix
       -- first visit.
       cases p₂ with
       | nil =>
-          simp [hvertices_c, ShortestPathLinearProgram.walkVerticesFrom, c, w]
+          simp [ShortestPathLinearProgram.walkVerticesFrom, c, w]
       | cons b p₂ =>
           simp [hvertices_c, ShortestPathLinearProgram.walkVerticesFrom]
     have hdisjTail : List.Disjoint (P.walkVerticesFrom w p₂).tail [w] := by
@@ -1289,7 +1197,7 @@ private theorem positiveSupportPathOrCircuit
   classical
   rcases exists_positive_outgoing_arc_at_source P hy with ⟨a₀, ha₀out, hya₀⟩
   have htail₀ : P.tail a₀ = P.s := by
-    simpa [NetworkFlow.mem_outgoingArcs_iff] using ha₀out
+    simpa [NetworkFlow.mem_arcsAt_iff] using ha₀out
   by_cases hloop : P.head a₀ = P.s
   · left
     refine ⟨[a₀], ?_, ?_⟩
@@ -1338,16 +1246,16 @@ private theorem positiveSupportPathOrCircuit
     · have hp_nonempty : p ≠ [] := by
         have hmax₀ := hpmax [a₀] ha₀_in_S
         intro hpnil
-        simpa [hpnil] using hmax₀
+        simp [hpnil] at hmax₀
       have hus : u ≠ P.s :=
         directedWalk_endpoint_ne_start_of_verticesNodup P hwalk hp_nonempty hnodup
       have hin :
-          ∃ a ∈ NetworkFlow.incomingArcs P.head u, 0 < y a :=
+          ∃ a ∈ NetworkFlow.arcsAt P.head u, 0 < y a :=
         exists_positive_incoming_arc_at_walkEndpoint P hwalk hp_nonempty hpos
       rcases exists_positive_outgoing_arc_of_positive_incoming P hy hus hut hin with
         ⟨a, haout, hya⟩
       have htail : P.tail a = u := by
-        simpa [NetworkFlow.mem_outgoingArcs_iff] using haout
+        simpa [NetworkFlow.mem_arcsAt_iff] using haout
       by_cases hvisited : P.head a ∈ P.walkVerticesFrom P.s p
       · left
         exact positiveWalkRepeatedVertex_yieldsCircuitSuffix P hwalk hnodup hpos htail hya
@@ -1380,21 +1288,21 @@ private theorem positiveSupportPathOrCircuit
         have hpS' : p ++ [a] ∈ S := by
           exact ⟨P.head a, hwalk', hnodup', hpos'⟩
         have hle := hpmax (p ++ [a]) hpS'
-        exact False.elim (Nat.not_succ_le_self p.length (by simpa using hle))
+        exact False.elim (Nat.not_succ_le_self p.length (by simp at hle))
 
 /-- In a nonnegative circulation, a positive incoming arc at a vertex
 forces a positive outgoing arc there as well. -/
 private theorem exists_positive_outgoing_arc_of_positive_incoming_circulation
     (P : ShortestPathLinearProgram V A) {z : A → ℝ}
     (hz : NetworkFlow.IsCirculation P.tail P.head z) {v : V}
-    (hin : ∃ a ∈ NetworkFlow.incomingArcs P.head v, 0 < z a) :
-    ∃ a ∈ NetworkFlow.outgoingArcs P.tail v, 0 < z a := by
+    (hin : ∃ a ∈ NetworkFlow.arcsAt P.head v, 0 < z a) :
+    ∃ a ∈ NetworkFlow.arcsAt P.tail v, 0 < z a := by
   classical
   have hin_pos :
-      0 < NetworkFlow.incoming P.head z v :=
+      0 < NetworkFlow.flowAt P.head z v :=
     incomingFlow_pos_of_exists_positive_arc P hz.nonneg hin
   have hout_pos :
-      0 < NetworkFlow.outgoing P.tail z v := by
+      0 < NetworkFlow.flowAt P.tail z v := by
     -- A circulation has equal incoming and outgoing flow at every vertex.
     rw [← hz.flow_conservation v]
     exact hin_pos
@@ -1437,7 +1345,7 @@ private theorem positiveSupportCircuit_of_circulation
   · refine ⟨[a₀], ?_, ?_⟩
     · refine ⟨by simp, ?_⟩
       refine ⟨P.tail a₀, ?_, ?_⟩
-      · exact ⟨rfl, by simpa [ShortestPathLinearProgram.IsDirectedWalkFromTo, hloop]⟩
+      · exact ⟨rfl, by simp [ShortestPathLinearProgram.IsDirectedWalkFromTo, hloop]⟩
       · simp [ShortestPathLinearProgram.walkVerticesFrom, hloop]
     · intro a ha
       have ha' : a = a₀ := by simpa using ha
@@ -1480,14 +1388,14 @@ private theorem positiveSupportCircuit_of_circulation
     have hp_nonempty : p ≠ [] := by
       have hmax₀ := hpmax [a₀] ha₀_in_S
       intro hpnil
-      simpa [hpnil] using hmax₀
+      simp [hpnil] at hmax₀
     have hin :
-        ∃ a ∈ NetworkFlow.incomingArcs P₀.head u, 0 < z a :=
+        ∃ a ∈ NetworkFlow.arcsAt P₀.head u, 0 < z a :=
       exists_positive_incoming_arc_at_walkEndpoint P₀ hwalk hp_nonempty hposp
     rcases exists_positive_outgoing_arc_of_positive_incoming_circulation P hz hin with
       ⟨a, haout, hza⟩
     have htail : P₀.tail a = u := by
-      simpa [NetworkFlow.mem_outgoingArcs_iff] using haout
+      simpa [NetworkFlow.mem_arcsAt_iff] using haout
     by_cases hvisited : P₀.head a ∈ P₀.walkVerticesFrom P₀.s p
     · have hcycle :=
         positiveWalkRepeatedVertex_yieldsCircuitSuffix P₀ hwalk hnodup hposp htail hza hvisited
@@ -1525,7 +1433,7 @@ private theorem positiveSupportCircuit_of_circulation
       have hpS' : p ++ [a] ∈ S := by
         exact ⟨P₀.head a, hwalk', hnodup', hpos'⟩
       have hle := hpmax (p ++ [a]) hpS'
-      exact False.elim (Nat.not_succ_le_self p.length (by simpa using hle))
+      exact False.elim (Nat.not_succ_le_self p.length (by simp at hle))
 
 open scoped Classical in
 /-- The multiplicity vector of a walk with no repeated arcs is the
@@ -1567,13 +1475,13 @@ theorem ShortestPathLinearProgram.stPathCharacteristic_spec
       · intro v hvs hvt
         -- Away from source and sink, the walk has zero endpoint imbalance.
         have hbalance := directedWalk_balance P hp.1 v
-        exact sub_eq_zero.mp (by simpa only [NetworkFlow.incoming, NetworkFlow.outgoing, ite_eq_right hvs, ite_eq_right hvt, sub_self] using hbalance)
+        exact sub_eq_zero.mp (by simpa only [NetworkFlow.flowAt, ite_eq_right hvs, ite_eq_right hvt, sub_self] using hbalance)
     · have hsourceBalance := directedWalk_balance P hp.1 P.s
       -- Evaluating the walk imbalance at the source yields unit `s,t`-flow value.
       unfold NetworkFlow.stFlowValue
       have hsource :
-          NetworkFlow.incoming P.head (walkArcVector p) P.s -
-            NetworkFlow.outgoing P.tail (walkArcVector p) P.s = -1 := by
+          NetworkFlow.flowAt P.head (walkArcVector p) P.s -
+            NetworkFlow.flowAt P.tail (walkArcVector p) P.s = -1 := by
         simpa [hst] using hsourceBalance
       linarith
   have hnodupArcs :
@@ -1625,7 +1533,7 @@ private theorem walkArcVector_isCirculation_of_circuit
   · intro w
     -- A closed walk has zero endpoint imbalance at every vertex.
     have hbalance := directedWalk_balance P hwalk w
-    exact sub_eq_zero.mp (by simpa only [NetworkFlow.incoming, NetworkFlow.outgoing, sub_self] using hbalance)
+    exact sub_eq_zero.mp (by simpa only [NetworkFlow.flowAt, sub_self] using hbalance)
   · intro a
     -- Walk multiplicities are coordinatewise nonnegative.
     exact walkArcVector_nonneg c a
@@ -1654,55 +1562,55 @@ private theorem feasibleResidual_isCirculation_of_stPathSub
     · subst hvs
       -- The source imbalance of both unit flows is `-1`, so their difference is balanced.
       have hySource :
-          NetworkFlow.incoming P.head y P.s - NetworkFlow.outgoing P.tail y P.s = -1 := by
+          NetworkFlow.flowAt P.head y P.s - NetworkFlow.flowAt P.tail y P.s = -1 := by
         unfold NetworkFlow.stFlowValue at hyValue
         linarith
       have hpSource :
-          NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s -
-            NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s = -1 := by
+          NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s -
+            NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s = -1 := by
         unfold NetworkFlow.stFlowValue at hpValue
         linarith
       calc
-        NetworkFlow.incoming P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.s
-            = NetworkFlow.incoming P.head y P.s -
-                NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
-                  simp [NetworkFlow.incoming_def, Finset.sum_sub_distrib]
-        _ = NetworkFlow.outgoing P.tail y P.s -
-              NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
+        NetworkFlow.flowAt P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.s
+            = NetworkFlow.flowAt P.head y P.s -
+                NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
+                  simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
+        _ = NetworkFlow.flowAt P.tail y P.s -
+              NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
                 linarith
-        _ = NetworkFlow.outgoing P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
-              simp [NetworkFlow.outgoing_def, Finset.sum_sub_distrib]
+        _ = NetworkFlow.flowAt P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.s := by
+              simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
     · by_cases hvt : v = P.t
       · subst hvt
         -- The sink imbalance of both unit flows is `+1`, so their difference is balanced.
         have hySink :
-            NetworkFlow.incoming P.head y P.t - NetworkFlow.outgoing P.tail y P.t = 1 := by
+            NetworkFlow.flowAt P.head y P.t - NetworkFlow.flowAt P.tail y P.t = 1 := by
           simpa [hyValue] using (NetworkFlow.stFlowValue_eq_sinkBalance hyFlow).symm
         have hpSink :
-            NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t -
-              NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t = 1 := by
+            NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t -
+              NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t = 1 := by
           simpa [hpValue] using (NetworkFlow.stFlowValue_eq_sinkBalance hpFlow).symm
         calc
-          NetworkFlow.incoming P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.t
-              = NetworkFlow.incoming P.head y P.t -
-                  NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
-                    simp [NetworkFlow.incoming_def, Finset.sum_sub_distrib]
-          _ = NetworkFlow.outgoing P.tail y P.t -
-                NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
+          NetworkFlow.flowAt P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.t
+              = NetworkFlow.flowAt P.head y P.t -
+                  NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
+                    simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
+          _ = NetworkFlow.flowAt P.tail y P.t -
+                NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
                   linarith
-          _ = NetworkFlow.outgoing P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
-                simp [NetworkFlow.outgoing_def, Finset.sum_sub_distrib]
+          _ = NetworkFlow.flowAt P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) P.t := by
+                simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
       · -- Away from source and sink, both summands satisfy the same conservation law.
         calc
-          NetworkFlow.incoming P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) v
-              = NetworkFlow.incoming P.head y v -
-                  NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-                    simp [NetworkFlow.incoming_def, Finset.sum_sub_distrib]
-          _ = NetworkFlow.outgoing P.tail y v -
-                NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+          NetworkFlow.flowAt P.head (y - NetworkFlow.circuitCharacteristicVector p.toFinset) v
+              = NetworkFlow.flowAt P.head y v -
+                  NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+                    simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
+          _ = NetworkFlow.flowAt P.tail y v -
+                NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
                   rw [hyFlow.conservation v hvs hvt, hpFlow.conservation v hvs hvt]
-          _ = NetworkFlow.outgoing P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-                simp [NetworkFlow.outgoing_def, Finset.sum_sub_distrib]
+          _ = NetworkFlow.flowAt P.tail (y - NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+                simp [NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
   · intro a
     -- The domination hypothesis gives the residual nonnegativity coordinatewise.
     exact sub_nonneg.mpr (hdom a)
@@ -1736,32 +1644,32 @@ private theorem circulationSub_smul_walkArcVector_of_circuit
   · intro w
     -- Subtracting a circulation preserves every vertex-balance equation.
     calc
-      NetworkFlow.incoming P.head (z - μ • walkArcVector c) w
-          = NetworkFlow.incoming P.head z w -
-              NetworkFlow.incoming P.head (μ • walkArcVector c) w := by
-                rw [incomingFlow_sub]
-      _ = NetworkFlow.incoming P.head z w -
-            μ * NetworkFlow.incoming P.head (walkArcVector c) w := by
-              rw [incomingFlow_smul]
-      _ = NetworkFlow.outgoing P.tail z w -
-            μ * NetworkFlow.outgoing P.tail (walkArcVector c) w := by
+      NetworkFlow.flowAt P.head (z - μ • walkArcVector c) w
+          = NetworkFlow.flowAt P.head z w -
+              NetworkFlow.flowAt P.head (μ • walkArcVector c) w := by
+                rw [flowAt_sub]
+      _ = NetworkFlow.flowAt P.head z w -
+            μ * NetworkFlow.flowAt P.head (walkArcVector c) w := by
+              rw [flowAt_smul]
+      _ = NetworkFlow.flowAt P.tail z w -
+            μ * NetworkFlow.flowAt P.tail (walkArcVector c) w := by
               rw [hz.flow_conservation w, hcirculation.flow_conservation w]
-      _ = NetworkFlow.outgoing P.tail z w -
-            NetworkFlow.outgoing P.tail (μ • walkArcVector c) w := by
-              rw [outgoingFlow_smul]
-      _ = NetworkFlow.outgoing P.tail (z - μ • walkArcVector c) w := by
-            rw [outgoingFlow_sub]
+      _ = NetworkFlow.flowAt P.tail z w -
+            NetworkFlow.flowAt P.tail (μ • walkArcVector c) w := by
+              rw [flowAt_smul]
+      _ = NetworkFlow.flowAt P.tail (z - μ • walkArcVector c) w := by
+            rw [flowAt_sub]
   · intro a
     by_cases ha : a ∈ c.toFinset
     · -- On the circuit support, the coefficient bound on `μ` keeps the residual nonnegative.
       have hza : μ ≤ z a := hbound a ha
       have hχ : walkArcVector c a = 1 := by
-        simpa [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha] using rfl
+        simp [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha]
       simp [Pi.smul_apply, hχ]
       exact hza
     · -- Away from the circuit support, the residual agrees with the original circulation.
       have hχ : walkArcVector c a = 0 := by
-        simpa [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha] using rfl
+        simp [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha]
       simpa [Pi.smul_apply, hχ] using hz.nonneg a
 
 open scoped Classical in
@@ -1781,8 +1689,8 @@ private theorem feasibleSub_smul_walkArcVector_of_circuit
       NetworkFlow.stFlowValue P.tail P.head P.s (walkArcVector c) = 0 := by
     rcases hc with ⟨_, v, hwalk, _⟩
     have hbalance :
-        NetworkFlow.incoming P.head (walkArcVector c) P.s -
-          NetworkFlow.outgoing P.tail (walkArcVector c) P.s = 0 := by
+        NetworkFlow.flowAt P.head (walkArcVector c) P.s -
+          NetworkFlow.flowAt P.tail (walkArcVector c) P.s = 0 := by
       simpa using directedWalk_balance P hwalk P.s
     -- A circuit multiplicity vector is a circulation, so its `s,t`-flow value vanishes.
     unfold NetworkFlow.stFlowValue
@@ -1804,38 +1712,38 @@ private theorem feasibleSub_smul_walkArcVector_of_circuit
       · -- On the peeled circuit, the lower bound on `μ` keeps the residual nonnegative.
         have hya : μ ≤ y a := hbound a ha
         have hχ : walkArcVector c a = 1 := by
-          simpa [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha] using rfl
+          simp [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha]
         simp [Pi.smul_apply, hχ]
         exact hya
       · -- Away from the circuit support, the residual agrees with the original feasible flow.
         have hχ : walkArcVector c a = 0 := by
-          simpa [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha] using rfl
+          simp [hwalkVector, NetworkFlow.circuitCharacteristicVector_apply, ha]
         simpa [Pi.smul_apply, hχ] using hyFlow.nonneg a
     · intro v hvs hvt
       -- Subtracting a circulation preserves conservation away from source and sink.
       calc
-        NetworkFlow.incoming P.head (y - μ • walkArcVector c) v
-            = NetworkFlow.incoming P.head y v -
-                NetworkFlow.incoming P.head (μ • walkArcVector c) v := by
-                  rw [incomingFlow_sub]
-        _ = NetworkFlow.incoming P.head y v -
-              μ * NetworkFlow.incoming P.head (walkArcVector c) v := by
-                rw [incomingFlow_smul]
-        _ = NetworkFlow.outgoing P.tail y v -
-              μ * NetworkFlow.outgoing P.tail (walkArcVector c) v := by
+        NetworkFlow.flowAt P.head (y - μ • walkArcVector c) v
+            = NetworkFlow.flowAt P.head y v -
+                NetworkFlow.flowAt P.head (μ • walkArcVector c) v := by
+                  rw [flowAt_sub]
+        _ = NetworkFlow.flowAt P.head y v -
+              μ * NetworkFlow.flowAt P.head (walkArcVector c) v := by
+                rw [flowAt_smul]
+        _ = NetworkFlow.flowAt P.tail y v -
+              μ * NetworkFlow.flowAt P.tail (walkArcVector c) v := by
                 rw [hyFlow.conservation v hvs hvt, hcirculation.flow_conservation v]
-        _ = NetworkFlow.outgoing P.tail y v -
-              NetworkFlow.outgoing P.tail (μ • walkArcVector c) v := by
-                rw [outgoingFlow_smul]
-        _ = NetworkFlow.outgoing P.tail (y - μ • walkArcVector c) v := by
-              rw [outgoingFlow_sub]
+        _ = NetworkFlow.flowAt P.tail y v -
+              NetworkFlow.flowAt P.tail (μ • walkArcVector c) v := by
+                rw [flowAt_smul]
+        _ = NetworkFlow.flowAt P.tail (y - μ • walkArcVector c) v := by
+              rw [flowAt_sub]
   · -- The peeled circuit contributes zero `s,t`-flow value.
     calc
       NetworkFlow.stFlowValue P.tail P.head P.s (y - μ • walkArcVector c)
           = NetworkFlow.stFlowValue P.tail P.head P.s y -
               μ * NetworkFlow.stFlowValue P.tail P.head P.s (walkArcVector c) := by
                 unfold NetworkFlow.stFlowValue
-                rw [outgoingFlow_sub, outgoingFlow_smul, incomingFlow_sub, incomingFlow_smul]
+                rw [flowAt_sub, flowAt_smul, flowAt_sub, flowAt_smul]
                 ring
       _ = 1 - μ * 0 := by rw [hyValue, hcValue]
       _ = 1 := by ring
@@ -1874,7 +1782,7 @@ private theorem normalizedResidual_isFeasible_of_stPathSub
         have hχ : NetworkFlow.circuitCharacteristicVector p.toFinset a = 1 := by
           simp [NetworkFlow.circuitCharacteristicVector_apply, ha]
         dsimp [r]
-        simp [Pi.smul_apply, hχ]
+        simp [hχ]
         linarith [hbound a ha]
       · -- Away from the path support, the residual agrees with the original feasible flow.
         have hχ : NetworkFlow.circuitCharacteristicVector p.toFinset a = 0 := by
@@ -1886,21 +1794,21 @@ private theorem normalizedResidual_isFeasible_of_stPathSub
       -- equations, so their difference does as well.
       dsimp [r]
       calc
-        NetworkFlow.incoming P.head (y - μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v
-            = NetworkFlow.incoming P.head y v -
-                NetworkFlow.incoming P.head (μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-                  rw [incomingFlow_sub]
-        _ = NetworkFlow.incoming P.head y v -
-              μ * NetworkFlow.incoming P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-                rw [incomingFlow_smul]
-        _ = NetworkFlow.outgoing P.tail y v -
-              μ * NetworkFlow.outgoing P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+        NetworkFlow.flowAt P.head (y - μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v
+            = NetworkFlow.flowAt P.head y v -
+                NetworkFlow.flowAt P.head (μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+                  rw [flowAt_sub]
+        _ = NetworkFlow.flowAt P.head y v -
+              μ * NetworkFlow.flowAt P.head (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+                rw [flowAt_smul]
+        _ = NetworkFlow.flowAt P.tail y v -
+              μ * NetworkFlow.flowAt P.tail (NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
                 rw [hyFlow.conservation v hvs hvt, hpFlow.conservation v hvs hvt]
-        _ = NetworkFlow.outgoing P.tail y v -
-              NetworkFlow.outgoing P.tail (μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-                rw [outgoingFlow_smul]
-        _ = NetworkFlow.outgoing P.tail (y - μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
-              rw [outgoingFlow_sub]
+        _ = NetworkFlow.flowAt P.tail y v -
+              NetworkFlow.flowAt P.tail (μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+                rw [flowAt_smul]
+        _ = NetworkFlow.flowAt P.tail (y - μ • NetworkFlow.circuitCharacteristicVector p.toFinset) v := by
+              rw [flowAt_sub]
   have hrValue :
       NetworkFlow.stFlowValue P.tail P.head P.s r = 1 - μ := by
     -- The unscaled residual has value `1 - μ`.
@@ -1912,7 +1820,7 @@ private theorem normalizedResidual_isFeasible_of_stPathSub
               μ * NetworkFlow.stFlowValue P.tail P.head P.s
                 (NetworkFlow.circuitCharacteristicVector p.toFinset) := by
                   unfold NetworkFlow.stFlowValue
-                  rw [outgoingFlow_sub, outgoingFlow_smul, incomingFlow_sub, incomingFlow_smul]
+                  rw [flowAt_sub, flowAt_smul, flowAt_sub, flowAt_smul]
                   ring
       _ = 1 - μ * 1 := by rw [hyValue, hpValue]
       _ = 1 - μ := by ring
@@ -1926,19 +1834,19 @@ private theorem normalizedResidual_isFeasible_of_stPathSub
     · intro v hvs hvt
       -- The normalized residual inherits conservation from the unscaled residual.
       calc
-        NetworkFlow.incoming P.head ((1 / (1 - μ)) • r) v
-            = (1 / (1 - μ)) * NetworkFlow.incoming P.head r v := by
-                rw [incomingFlow_smul]
-        _ = (1 / (1 - μ)) * NetworkFlow.outgoing P.tail r v := by
+        NetworkFlow.flowAt P.head ((1 / (1 - μ)) • r) v
+            = (1 / (1 - μ)) * NetworkFlow.flowAt P.head r v := by
+                rw [flowAt_smul]
+        _ = (1 / (1 - μ)) * NetworkFlow.flowAt P.tail r v := by
               rw [hrFlow.conservation v hvs hvt]
-        _ = NetworkFlow.outgoing P.tail ((1 / (1 - μ)) • r) v := by
-              rw [outgoingFlow_smul]
+        _ = NetworkFlow.flowAt P.tail ((1 / (1 - μ)) • r) v := by
+              rw [flowAt_smul]
   · -- The normalization rescales the residual value `1 - μ` back to `1`.
     calc
       NetworkFlow.stFlowValue P.tail P.head P.s ((1 / (1 - μ)) • r)
           = (1 / (1 - μ)) * NetworkFlow.stFlowValue P.tail P.head P.s r := by
               unfold NetworkFlow.stFlowValue
-              rw [outgoingFlow_smul, incomingFlow_smul]
+              rw [flowAt_smul, flowAt_smul]
               ring
       _ = (1 / (1 - μ)) * (1 - μ) := by rw [hrValue]
       _ = 1 := by
@@ -1951,8 +1859,7 @@ private theorem positiveSupport_smul_of_pos
     positiveSupport (μ • x) = positiveSupport x := by
   classical
   ext a
-  simp [positiveSupport, Pi.smul_apply, hμ, show (0 < μ * x a) ↔ 0 < x a by
-    constructor <;> intro hx <;> nlinarith]
+  simp [positiveSupport, Pi.smul_apply, hμ]
 
 open scoped Classical in
 /-- Peeling a minimum positive coefficient from a nodup walk strictly
@@ -1976,11 +1883,11 @@ private theorem positiveSupport_card_lt_of_sub_smul_walkArcVector
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
     by_cases hmem : a ∈ p.toFinset
     · have hχ : walkArcVector p a = 1 := by
-        simpa [hwalk, NetworkFlow.circuitCharacteristicVector_apply, hmem] using rfl
+        simp [hwalk, NetworkFlow.circuitCharacteristicVector_apply, hmem]
       have hza : 0 < z a := lt_of_lt_of_le hμpos (hbound a hmem)
       linarith [ha]
     · have hχ : walkArcVector p a = 0 := by
-        simpa [hwalk, NetworkFlow.circuitCharacteristicVector_apply, hmem] using rfl
+        simp [hwalk, NetworkFlow.circuitCharacteristicVector_apply, hmem]
       simpa [Pi.smul_apply, hχ] using ha
   rcases hzero with ⟨a₀, ha₀, hza₀⟩
   have ha₀_old : a₀ ∈ positiveSupport z := by
@@ -1990,10 +1897,10 @@ private theorem positiveSupport_card_lt_of_sub_smul_walkArcVector
     rw [positiveSupport]
     simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt]
     have hχ : walkArcVector p a₀ = 1 := by
-      simpa [hwalk, NetworkFlow.circuitCharacteristicVector_apply, ha₀] using rfl
+      simp [hwalk, NetworkFlow.circuitCharacteristicVector_apply, ha₀]
     have hres : (z - μ • walkArcVector p) a₀ = 0 := by
       simp [Pi.sub_apply, Pi.smul_apply, hza₀, hχ]
-    simpa [hres]
+    simp [hres]
   have hssub :
       positiveSupport (z - μ • walkArcVector p) ⊂ positiveSupport z := by
     exact Finset.ssubset_iff_of_subset hsubset |>.2 ⟨a₀, ha₀_old, ha₀_new⟩
@@ -2024,12 +1931,12 @@ private theorem nonnegativeCirculation_objective_nonneg
           have ha : a ∈ positiveSupport w := by
             rw [positiveSupport]
             simp [hwa]
-          simpa [hwempty] using ha
+          simp [hwempty] at ha
         have hwle : w a ≤ 0 := by
           linarith
         exact le_antisymm hwle (hw.nonneg a)
       -- When no coordinate is positive, nonnegativity forces the circulation to vanish.
-      simpa [hwzero, ShortestPathLinearProgram.objective]
+      simp [hwzero, ShortestPathLinearProgram.objective]
     · have hpos : ∃ a, 0 < w a := by
         rcases Finset.card_pos.mp (Nat.pos_of_ne_zero hzero) with ⟨a, ha⟩
         exact ⟨a, (Finset.mem_filter.mp ha).2⟩
@@ -2173,14 +2080,14 @@ theorem ShortestPathLinearProgram.exists_stPath_le_objective
         exact min_le_left _ _
       have hbound : ∀ a ∈ p.toFinset, μ ≤ w a := by
         intro a ha
-        exact le_trans (by simpa [μ] using (min_le_right (1 : ℝ) (w a₀))) (hmin a ha)
+        exact le_trans (by simp [μ]) (hmin a ha)
       by_cases hμone : μ = 1
       · have hdom : NetworkFlow.circuitCharacteristicVector p.toFinset ≤ w := by
           intro a
           by_cases ha : a ∈ p.toFinset
           · have hwa : 1 ≤ w a := by
               calc
-                (1 : ℝ) = μ := by simpa [hμone]
+                (1 : ℝ) = μ := by simp [hμone]
                 _ ≤ w a := hbound a ha
             simpa [NetworkFlow.circuitCharacteristicVector_apply, ha] using hwa
           · have hw_nonneg : 0 ≤ w a := hw.1.nonneg a
@@ -2344,8 +2251,8 @@ theorem ShortestPathLinearProgram.isUnbounded_of_hasNegativeLengthCircuit
   have hμ_nonneg : 0 ≤ μ := by
     exact le_max_right _ _
   have hclosed_balance :
-      NetworkFlow.incoming P.head (walkArcVector c) P.s -
-        NetworkFlow.outgoing P.tail (walkArcVector c) P.s = 0 := by
+      NetworkFlow.flowAt P.head (walkArcVector c) P.s -
+        NetworkFlow.flowAt P.tail (walkArcVector c) P.s = 0 := by
     -- A closed directed walk has zero endpoint imbalance at every vertex.
     simpa using directedWalk_balance P hwalk P.s
   have hclosed_value :
@@ -2367,31 +2274,31 @@ theorem ShortestPathLinearProgram.isUnbounded_of_hasNegativeLengthCircuit
           add_nonneg (hxflow.nonneg a) (mul_nonneg hμ_nonneg hχ)
       · intro w hws hwt
         have hcirculation :
-            NetworkFlow.incoming P.head (walkArcVector c) w =
-              NetworkFlow.outgoing P.tail (walkArcVector c) w := by
+            NetworkFlow.flowAt P.head (walkArcVector c) w =
+              NetworkFlow.flowAt P.tail (walkArcVector c) w := by
           have hbalance :
-              NetworkFlow.incoming P.head (walkArcVector c) w -
-                NetworkFlow.outgoing P.tail (walkArcVector c) w = 0 := by
+              NetworkFlow.flowAt P.head (walkArcVector c) w -
+                NetworkFlow.flowAt P.tail (walkArcVector c) w = 0 := by
             simpa using directedWalk_balance P hwalk w
           exact sub_eq_zero.mp hbalance
         -- The closed-walk vector is a circulation, so adding it preserves conservation.
         calc
-          NetworkFlow.incoming P.head (x + μ • walkArcVector c) w
-              = NetworkFlow.incoming P.head x w +
-                  μ * NetworkFlow.incoming P.head (walkArcVector c) w := by
-                    rw [incomingFlow_add, incomingFlow_smul]
-          _ = NetworkFlow.outgoing P.tail x w +
-                μ * NetworkFlow.outgoing P.tail (walkArcVector c) w := by
+          NetworkFlow.flowAt P.head (x + μ • walkArcVector c) w
+              = NetworkFlow.flowAt P.head x w +
+                  μ * NetworkFlow.flowAt P.head (walkArcVector c) w := by
+                    rw [flowAt_add, flowAt_smul]
+          _ = NetworkFlow.flowAt P.tail x w +
+                μ * NetworkFlow.flowAt P.tail (walkArcVector c) w := by
                   rw [hxflow.conservation w hws hwt, hcirculation]
-          _ = NetworkFlow.outgoing P.tail (x + μ • walkArcVector c) w := by
-                rw [outgoingFlow_add, outgoingFlow_smul]
+          _ = NetworkFlow.flowAt P.tail (x + μ • walkArcVector c) w := by
+                rw [flowAt_add, flowAt_smul]
     · -- The circuit multiplicity vector has zero `s,t`-flow value, so the source value stays `1`.
       calc
         NetworkFlow.stFlowValue P.tail P.head P.s (x + μ • walkArcVector c)
             = NetworkFlow.stFlowValue P.tail P.head P.s x +
                 μ * NetworkFlow.stFlowValue P.tail P.head P.s (walkArcVector c) := by
                   unfold NetworkFlow.stFlowValue
-                  rw [outgoingFlow_add, outgoingFlow_smul, incomingFlow_add, incomingFlow_smul]
+                  rw [flowAt_add, flowAt_smul, flowAt_add, flowAt_smul]
                   ring
         _ = 1 + μ * 0 := by rw [hxvalue, hclosed_value]
         _ = 1 := by ring
@@ -2854,8 +2761,8 @@ private theorem supportedWalkRestrictedIncidence_telescopes
       have hedge :
           s(P.tail a, P.head a) = s(u, w) := by
         rcases hends with ⟨htail, hhead⟩ | ⟨htail, hhead⟩
-        · simpa [htail, hhead]
-        · simpa [htail, hhead]
+        · simp [htail, hhead]
+        · simp [htail, hhead]
       have hcol :
           sign • (fun i : Fin R.card => P.restrictedIncidenceMatrix R i j) =
             (fun i : Fin R.card ↦
@@ -2962,8 +2869,8 @@ private theorem restrictedIncidenceColumns_dependent_of_undirectedCycle
   have hedge :
       s(P.tail a, P.head a) = s(u, w) := by
     rcases hends with ⟨htail, hhead⟩ | ⟨htail, hhead⟩
-    · simpa [htail, hhead]
-    · simpa [htail, hhead]
+    · simp [htail, hhead]
+    · simp [htail, hhead]
   have hσj_zero : σ j = 0 := by
     by_contra hσj
     have hmem :
@@ -3026,8 +2933,8 @@ private theorem restrictedIncidenceColumns_dependent_of_undirectedCycle
   · -- The first supported edge carries the new nonzero coefficient, so the dependence is nontrivial.
     refine ⟨j, ?_⟩
     by_cases hforward : P.tail a = u ∧ P.head a = w
-    · simpa [j, sign, hσj_zero, hforward]
-    · simpa [j, sign, hσj_zero, hforward]
+    · simp [j, sign, hσj_zero, hforward]
+    · simp [j, sign, hσj_zero, hforward]
 
 /-- A feasible unit-flow shortest-path program has an optimal solution if every directed circuit
 has nonnegative length. -/
@@ -3130,8 +3037,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
           ∃ q : G.Walk u v,
             q.length = p.length ∧
               q.support = P.walkVerticesFrom u p := by
-    intro R F G hArcAdj
-    intro u v p
+    intro R F G hArcAdj u v p
     induction p generalizing u with
     | nil =>
         intro hp hsupp
@@ -3224,7 +3130,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
             have hbEq : b = e := heuniq b ⟨hF_b, Or.inr ⟨hbu, hau.symm⟩⟩
             have hab : a = b := haEq.trans hbEq.symm
             have hloop : P.tail a = P.head a := by
-              simpa [hau, hab, hbu]
+              simp [hab, hbu]
             exact huneq (by simpa [hau] using hloop)
   -- a supported `s,t`-path induces a `SimpleGraph.Path` in the acyclic
   -- support graph with the same visited vertices.
@@ -3262,8 +3168,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
           (∀ a ∈ p.toFinset, x a ≠ 0) →
           (∀ a ∈ q.toFinset, x a ≠ 0) →
           p = q := by
-    intro R F G hAdj hF hArcAdj
-    intro u v p
+    intro R F G hAdj hF hArcAdj u v p
     induction p generalizing u v with
     | nil =>
         intro q hp hq hverts hsuppp hsuppq
@@ -3364,7 +3269,7 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
         p = q :=
       supportedDirectedWalk_eq_of_walkVertices_eq
         (R := R) (F := F) (G := G) hAdj hF hArcAdj hp.1 hq.1 hverts hsuppp hsuppq
-    simpa [hpqEq]
+    simp [hpqEq]
   -- a feasible unit flow whose positive support stays inside the acyclic
   -- support graph of `x` must already be a single supported `s,t`-path indicator.
   have acyclicSupportedFeasible_eq_characteristic :
@@ -3420,14 +3325,14 @@ theorem ShortestPathLinearProgram.IsBasicOptimalSolution.isCharacteristicVectorO
           exact min_le_left _ _
         have hbound : ∀ a ∈ p.toFinset, μ ≤ y a := by
           intro a ha
-          exact le_trans (by simpa [μ] using (min_le_right (1 : ℝ) (y a₀))) (hmin a ha)
+          exact le_trans (by simp [μ]) (hmin a ha)
         by_cases hμone : μ = 1
         · have hdom : NetworkFlow.circuitCharacteristicVector p.toFinset ≤ y := by
             intro a
             by_cases ha : a ∈ p.toFinset
             · have hya : 1 ≤ y a := by
                 calc
-                  (1 : ℝ) = μ := by simpa [hμone]
+                  (1 : ℝ) = μ := by simp [hμone]
                   _ ≤ y a := hbound a ha
               simpa [NetworkFlow.circuitCharacteristicVector_apply, ha] using hya
             · have hya : 0 ≤ y a := hy.1.nonneg a

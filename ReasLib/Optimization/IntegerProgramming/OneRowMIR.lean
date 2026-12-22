@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Finset.NegativeIndices
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.FacetCharacterization
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.LinearAlgebra.FinAppend
@@ -29,16 +30,6 @@ open scoped BigOperators IntegerVectorNotation Matrix
 namespace OneRowMIR
 
 variable {n p : ℕ}
-
-/-- The set of indices `j` for which the continuous coefficient `g j` is strictly negative. -/
-@[expose] noncomputable def negativeIndices (g : Fin p → ℝ) : Finset (Fin p) :=
-  Finset.univ.filter fun j : Fin p ↦ g j < 0
-
-/-- Membership in `negativeIndices g` is exactly the inequality `g j < 0`. -/
-theorem mem_negativeIndices_iff
-    (g : Fin p → ℝ) (j : Fin p) :
-    j ∈ negativeIndices g ↔ g j < 0 := by
-  simp [negativeIndices]
 
 /-- The mixed-integer set
 `S = {(x, y) ∈ ℤ^n × ℝ_+^p | ∑ a_j x_j + ∑ g_j y_j ≤ b}`
@@ -76,7 +67,7 @@ unchanged, and the contribution from strictly negative continuous coefficients i
     (xy : MixedRealPoint n p) : ℝ :=
   (∑ j, (a j : ℝ) * xy.1 j) +
     (1 / (1 - Int.fract b)) *
-      Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+      Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
 
 /-- The cut value is the integer row evaluation plus the scaled sum over strictly
 negative continuous coefficients. -/
@@ -88,7 +79,7 @@ theorem cutValue_eq
     cutValue a g b xy =
       (∑ j, (a j : ℝ) * xy.1 j) +
         (1 / (1 - Int.fract b)) *
-          Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) :=
+          Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) :=
   rfl
 
 /-- The equality face of the mixed-integer hull on which the one-row rounding cut
@@ -122,12 +113,12 @@ private lemma negativeContribution_nonpos
     (b : ℝ)
     (xy : MixedRealPoint n p)
     (hxy : xy ∈ feasibleSet a g b) :
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) ≤ 0 := by
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) ≤ 0 := by
   rcases (mem_feasibleSet_iff a g b xy).1 hxy with ⟨_, hy_nonneg, _⟩
   -- Each selected term has a negative coefficient and a nonnegative variable value.
   refine Finset.sum_nonpos ?_
   intro j hj
-  have hj_neg : g j < 0 := (mem_negativeIndices_iff g j).1 hj
+  have hj_neg : g j < 0 := (Finset.mem_negativeIndices_iff g j).1 hj
   exact mul_nonpos_of_nonpos_of_nonneg hj_neg.le (hy_nonneg j)
 
 /-- Removing the nonnegative `g_j y_j` terms can only decrease the
@@ -136,7 +127,7 @@ private lemma negativeContribution_le_totalContribution
     (g : Fin p → ℝ)
     (xy : MixedRealPoint n p)
     (hy_nonneg : ∀ j : Fin p, 0 ≤ xy.2 j) :
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) ≤
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) ≤
       ∑ j, g j * xy.2 j := by
   have hsplit :=
     Finset.sum_filter_add_sum_filter_not
@@ -156,9 +147,9 @@ private lemma negativeContribution_le_totalContribution
   -- Splitting the full sum into the negative and nonnegative blocks isolates the desired bound.
   have hsplit' :
       ∑ j, g j * xy.2 j =
-        Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) +
+        Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) +
           Finset.sum nonnegativeIndexSet (fun j ↦ g j * xy.2 j) := by
-    simpa [negativeIndices, nonnegativeIndexSet] using hsplit.symm
+    simpa [Finset.negativeIndices, nonnegativeIndexSet] using hsplit.symm
   linarith [hsplit', hrest_nonneg]
 
 /-- The one-row mixed-integer rounding cut is valid at every feasible point for any
@@ -175,7 +166,7 @@ theorem cut_valid
     ⟨hx_int, hy_nonneg, hrow_bound⟩
   rcases (mem_integerVectors_iff).1 hx_int with ⟨xInt, hx_cast⟩
   let z : ℤ := ∑ j, a j * xInt j
-  let s : ℝ := Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+  let s : ℝ := Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   have hz_row : (z : ℝ) = ∑ j, (a j : ℝ) * xy.1 j := by
     -- The integer block of `xy` is the real coercion of an integer vector.
     calc
@@ -293,23 +284,23 @@ lemma flatCutVector_dot_append_eq
       (∑ j : Fin p,
           (if g j < 0 then g j / (1 - Int.fract b) else 0) * xy.2 j) =
         (1 / (1 - Int.fract b)) *
-          Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) := by
+          Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) := by
     calc
       (∑ j : Fin p, (if g j < 0 then g j / (1 - Int.fract b) else 0) * xy.2 j)
-          = Finset.sum (negativeIndices g)
+          = Finset.sum (Finset.negativeIndices g)
               (fun j ↦ (g j / (1 - Int.fract b)) * xy.2 j) := by
-              simpa [negativeIndices] using
+              simpa [Finset.negativeIndices] using
                 (Finset.sum_filter
                   (s := Finset.univ)
                   (p := fun j : Fin p ↦ g j < 0)
                   (f := fun j ↦ (g j / (1 - Int.fract b)) * xy.2 j)).symm
-      _ = Finset.sum (negativeIndices g)
+      _ = Finset.sum (Finset.negativeIndices g)
             (fun j ↦ (1 / (1 - Int.fract b)) * (g j * xy.2 j)) := by
               refine Finset.sum_congr rfl ?_
               intro j hj
               ring
       _ = (1 / (1 - Int.fract b)) *
-            Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) := by
+            Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) := by
               rw [Finset.mul_sum]
   -- After normalizing the continuous block, the flattened and mixed-space formulas coincide.
   have hdot :
@@ -1089,7 +1080,7 @@ lemma mem_cutActiveFace_iff
       exact hxP i
 
 /-- When `b ∉ ℤ`, a row-`1` active point lies either on the lower
-split branch, on the upper boundary `split_dot a x = ⌊b⌋ + 1`, or in the open split strip. -/
+split branch, on the upper boundary `Int.realDotProduct a x = ⌊b⌋ + 1`, or in the open split strip. -/
 private lemma activeFace_row_cases
     (a : Fin n → ℤ)
     (g : Fin p → ℝ)
@@ -1102,14 +1093,14 @@ private lemma activeFace_row_cases
           (facetMatrix a g b)
           (facetRhs p b)
           ({1} : Set (Fin (p + 2)))) :
-    split_dot a xy.1 ≤ (Int.floor b : ℝ) ∨
-      split_dot a xy.1 = (Int.floor b : ℝ) + 1 ∨
+    Int.realDotProduct a xy.1 ≤ (Int.floor b : ℝ) ∨
+      Int.realDotProduct a xy.1 = (Int.floor b : ℝ) + 1 ∨
         xy.1 ∈ split_strip a (Int.floor b) := by
   rcases (mem_cutActiveFace_iff a g b xy).1 hxy with
     ⟨hy_nonneg, hrow, hcut_eq⟩
-  let c : ℝ := split_dot a xy.1
+  let c : ℝ := Int.realDotProduct a xy.1
   let neg : ℝ :=
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   let total : ℝ := ∑ j, g j * xy.2 j
   have hfract_pos : 0 < Int.fract b := by
     have hfloor_ne : b ≠ (Int.floor b : ℝ) := by
@@ -1120,8 +1111,8 @@ private lemma activeFace_row_cases
     -- Removing the nonnegative continuous block can only decrease the total row contribution.
     simpa [neg, total] using negativeContribution_le_totalContribution g xy hy_nonneg
   have hrow_sum : c + total ≤ b := by
-    -- The source row inequality is exactly `split_dot a x + ∑ g_j y_j ≤ b`.
-    simpa [c, total, split_dot_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
+    -- The source row inequality is exactly `Int.realDotProduct a x + ∑ g_j y_j ≤ b`.
+    simpa [c, total, Int.realDotProduct_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
   have hrow_neg : c + neg ≤ b := by
     linarith
   have hcut_scaled :
@@ -1130,7 +1121,7 @@ private lemma activeFace_row_cases
       linarith [Int.fract_lt_one b]
     have hcut_eq_div :
         c + neg / (1 - Int.fract b) = (Int.floor b : ℝ) := by
-      simpa [c, neg, cutValue, split_dot_eq_sum, div_eq_mul_inv,
+      simpa [c, neg, cutValue, Int.realDotProduct_eq_sum, div_eq_mul_inv,
         mul_comm, mul_left_comm, mul_assoc] using hcut_eq
     have hmul :
         (c + neg / (1 - Int.fract b)) * (1 - Int.fract b) =
@@ -1184,14 +1175,14 @@ private lemma mem_convexHull_of_roundedSlice
     (xy : MixedRealPoint n p)
     (hy_nonneg : ∀ j : Fin p, 0 ≤ xy.2 j)
     (hrounded :
-      split_dot a xy.1 ≤
+      Int.realDotProduct a xy.1 ≤
         (Int.floor (b - ∑ j, g j * xy.2 j) : ℝ)) :
     xy ∈ convexHull ℝ (feasibleSet a g b) := by
   let total : ℝ := ∑ j, g j * xy.2 j
   let X : Set (Fin n → ℝ) :=
     {x : Fin n → ℝ |
       (∀ j ∈ (Finset.univ : Finset (Fin n)), ∃ z : ℤ, x j = (z : ℝ)) ∧
-        split_dot a x ≤ b - total}
+        Int.realDotProduct a x ≤ b - total}
   have ha_nonzero : a ≠ 0 :=
     row_ne_zero_of_gcd_eq_one a ha_relatively_prime
   let splitRow : Split Finset.univ :=
@@ -1242,8 +1233,8 @@ private lemma mem_convexHull_of_roundedSlice
     · -- The fixed-`y` slice inequality is exactly the original row bound with `y` frozen.
       calc
         mixed_linear_objective (fun i ↦ (a i : ℝ)) g uv
-            = split_dot a uv.1 + total := by
-                simp [mixed_linear_objective_def, split_dot_eq_sum, dotProduct, total, huY]
+            = Int.realDotProduct a uv.1 + total := by
+                simp [mixed_linear_objective_def, Int.realDotProduct_eq_sum, dotProduct, total, huY]
         _ ≤ (b - total) + total := by
               linarith
         _ = b := by
@@ -1264,13 +1255,13 @@ private lemma mem_cutFace_of_lower_active_point
           (facetMatrix a g b)
           (facetRhs p b)
           ({1} : Set (Fin (p + 2))))
-    (hlow : split_dot a xy.1 ≤ (Int.floor b : ℝ)) :
+    (hlow : Int.realDotProduct a xy.1 ≤ (Int.floor b : ℝ)) :
     xy ∈ cutFace a g b := by
   rcases (mem_cutActiveFace_iff a g b xy).1 hactive with
     ⟨hy_nonneg, hrow, hcut_eq⟩
-  let c : ℝ := split_dot a xy.1
+  let c : ℝ := Int.realDotProduct a xy.1
   let neg : ℝ :=
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   let total : ℝ := ∑ j, g j * xy.2 j
   have hden_pos : 0 < 1 - Int.fract b := by
     linarith [Int.fract_lt_one b]
@@ -1279,16 +1270,16 @@ private lemma mem_cutFace_of_lower_active_point
     -- The negative-index contribution is a sum of nonpositive terms.
     refine Finset.sum_nonpos ?_
     intro j hj
-    have hj_neg : g j < 0 := (mem_negativeIndices_iff g j).1 hj
+    have hj_neg : g j < 0 := (Finset.mem_negativeIndices_iff g j).1 hj
     exact mul_nonpos_of_nonpos_of_nonneg hj_neg.le (hy_nonneg j)
   have hneg_le_total : neg ≤ total := by
     simpa [neg, total] using negativeContribution_le_totalContribution g xy hy_nonneg
   have hrow_sum : c + total ≤ b := by
     -- Rewrite the source row to the scalar form used by the floor argument.
-    simpa [c, total, split_dot_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
+    simpa [c, total, Int.realDotProduct_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
   have hcut_scaled :
       c + neg / (1 - Int.fract b) = (Int.floor b : ℝ) := by
-    simpa [c, neg, cutValue, split_dot_eq_sum, div_eq_mul_inv,
+    simpa [c, neg, cutValue, Int.realDotProduct_eq_sum, div_eq_mul_inv,
       mul_comm, mul_left_comm, mul_assoc] using hcut_eq
   have hc_ge : (Int.floor b : ℝ) ≤ c := by
     have hdiv_nonpos : neg / (1 - Int.fract b) ≤ 0 := by
@@ -1312,9 +1303,9 @@ private lemma mem_cutFace_of_lower_active_point
   have hrounded_int : Int.floor b ≤ Int.floor (b - total) := by
     exact Int.le_floor.mpr hfloor_le_residual
   have hrounded :
-      split_dot a xy.1 ≤ (Int.floor (b - total) : ℝ) := by
+      Int.realDotProduct a xy.1 ≤ (Int.floor (b - total) : ℝ) := by
     calc
-      split_dot a xy.1 = (Int.floor b : ℝ) := by simpa [c] using hc_eq
+      Int.realDotProduct a xy.1 = (Int.floor b : ℝ) := by simpa [c] using hc_eq
       _ ≤ (Int.floor (b - total) : ℝ) := by exact_mod_cast hrounded_int
   refine (mem_cutFace_iff a g b xy).2 ?_
   constructor
@@ -1338,22 +1329,22 @@ private lemma mem_cutFace_of_upper_boundary
           (facetMatrix a g b)
           (facetRhs p b)
           ({1} : Set (Fin (p + 2))))
-    (hupper : split_dot a xy.1 = (Int.floor b : ℝ) + 1) :
+    (hupper : Int.realDotProduct a xy.1 = (Int.floor b : ℝ) + 1) :
     xy ∈ cutFace a g b := by
   rcases (mem_cutActiveFace_iff a g b xy).1 hactive with
     ⟨hy_nonneg, hrow, hcut_eq⟩
-  let c : ℝ := split_dot a xy.1
+  let c : ℝ := Int.realDotProduct a xy.1
   let neg : ℝ :=
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   let total : ℝ := ∑ j, g j * xy.2 j
   have hneg_le_total : neg ≤ total := by
     simpa [neg, total] using negativeContribution_le_totalContribution g xy hy_nonneg
   have hrow_sum : c + total ≤ b := by
     -- Rewrite the source row to the scalar form used by the floor argument.
-    simpa [c, total, split_dot_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
+    simpa [c, total, Int.realDotProduct_eq_sum, mixed_linear_objective_def, dotProduct] using hrow
   have hcut_scaled :
       c + neg / (1 - Int.fract b) = (Int.floor b : ℝ) := by
-    simpa [c, neg, cutValue, split_dot_eq_sum, div_eq_mul_inv,
+    simpa [c, neg, cutValue, Int.realDotProduct_eq_sum, div_eq_mul_inv,
       mul_comm, mul_left_comm, mul_assoc] using hcut_eq
   have hc_eq : c = (Int.floor b : ℝ) + 1 := by
     simpa [c] using hupper
@@ -1372,11 +1363,11 @@ private lemma mem_cutFace_of_upper_boundary
   have hb_residual : b - total = (Int.floor b : ℝ) + 1 := by
     linarith [htotal_eq, Int.floor_add_fract b]
   have hrounded :
-      split_dot a xy.1 ≤ (Int.floor (b - total) : ℝ) := by
+      Int.realDotProduct a xy.1 ≤ (Int.floor (b - total) : ℝ) := by
     have hfloor_eq : (Int.floor (b - total) : ℝ) = (Int.floor b : ℝ) + 1 := by
       simp [hb_residual]
     calc
-      split_dot a xy.1 = (Int.floor b : ℝ) + 1 := by simpa [c] using hc_eq
+      Int.realDotProduct a xy.1 = (Int.floor b : ℝ) + 1 := by simpa [c] using hc_eq
       _ = (Int.floor (b - total) : ℝ) := by simpa using hfloor_eq.symm
       _ ≤ (Int.floor (b - total) : ℝ) := le_rfl
   refine (mem_cutFace_iff a g b xy).2 ?_
@@ -1401,17 +1392,17 @@ private lemma strip_active_mass_bounds
           (facetRhs p b)
           ({1} : Set (Fin (p + 2))))
     (hstrip : xy.1 ∈ split_strip a (Int.floor b)) :
-    let θ : ℝ := split_dot a xy.1 - (Int.floor b : ℝ)
+    let θ : ℝ := Int.realDotProduct a xy.1 - (Int.floor b : ℝ)
     let neg : ℝ :=
-      Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+      Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
     let pos : ℝ :=
       Finset.sum (Finset.univ.filter fun j : Fin p ↦ ¬ g j < 0) (fun j ↦ g j * xy.2 j)
     0 < θ ∧ θ < 1 ∧ neg = θ * (Int.fract b - 1) ∧ pos ≤ Int.fract b * (1 - θ) := by
   rcases (mem_cutActiveFace_iff a g b xy).1 hactive with
     ⟨hy_nonneg, hrow, hcut_eq⟩
-  let θ : ℝ := split_dot a xy.1 - (Int.floor b : ℝ)
+  let θ : ℝ := Int.realDotProduct a xy.1 - (Int.floor b : ℝ)
   let neg : ℝ :=
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   let pos : ℝ :=
     Finset.sum (Finset.univ.filter fun j : Fin p ↦ ¬ g j < 0) (fun j ↦ g j * xy.2 j)
   have hθ_pos : 0 < θ := by
@@ -1426,15 +1417,15 @@ private lemma strip_active_mass_bounds
   have hsplit :
       neg + pos = ∑ j, g j * xy.2 j := by
     -- Split the continuous contribution into its negative and nonnegative coefficient blocks.
-    simpa [neg, pos, negativeIndices] using
+    simpa [neg, pos, Finset.negativeIndices] using
       (Finset.sum_filter_add_sum_filter_not
         (s := Finset.univ)
         (p := fun j : Fin p ↦ g j < 0)
         (f := fun j ↦ g j * xy.2 j))
   have hcut_scaled :
-      split_dot a xy.1 + neg / (1 - Int.fract b) = (Int.floor b : ℝ) := by
+      Int.realDotProduct a xy.1 + neg / (1 - Int.fract b) = (Int.floor b : ℝ) := by
     -- Row `1` of the active face is exactly the cut equation.
-    simpa [neg, cutValue, split_dot_eq_sum, div_eq_mul_inv,
+    simpa [neg, cutValue, Int.realDotProduct_eq_sum, div_eq_mul_inv,
       mul_comm, mul_left_comm, mul_assoc] using hcut_eq
   have hden_pos : 0 < 1 - Int.fract b := by
     linarith [Int.fract_lt_one b]
@@ -1446,9 +1437,9 @@ private lemma strip_active_mass_bounds
     have hneg_mul : neg = (-θ) * (1 - Int.fract b) := by
       exact (div_eq_iff hden_ne).1 hneg_div
     linarith
-  have hrow_sum : split_dot a xy.1 + ∑ j, g j * xy.2 j ≤ b := by
+  have hrow_sum : Int.realDotProduct a xy.1 + ∑ j, g j * xy.2 j ≤ b := by
     -- The original mixed row inequality is the source row bound.
-    simpa [mixed_linear_objective_def, dotProduct, split_dot_eq_sum] using hrow
+    simpa [mixed_linear_objective_def, dotProduct, Int.realDotProduct_eq_sum] using hrow
   have hpos_le : pos ≤ Int.fract b * (1 - θ) := by
     have hrow_sum' :
         ((Int.floor b : ℝ) + θ) + (neg + pos) ≤ b := by
@@ -1474,9 +1465,9 @@ private lemma mem_cutFace_of_strip_active_point
     xy ∈ cutFace a g b := by
   rcases (mem_cutActiveFace_iff a g b xy).1 hactive with
     ⟨hy_nonneg, hrow, hcut_eq⟩
-  let θ : ℝ := split_dot a xy.1 - (Int.floor b : ℝ)
+  let θ : ℝ := Int.realDotProduct a xy.1 - (Int.floor b : ℝ)
   let neg : ℝ :=
-    Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j)
+    Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j)
   let Jpos : Finset (Fin p) := Finset.univ.filter fun j : Fin p ↦ ¬ g j < 0
   let pos : ℝ := Finset.sum Jpos (fun j ↦ g j * xy.2 j)
   have hmass := strip_active_mass_bounds a g b xy hactive hstrip
@@ -1502,33 +1493,33 @@ private lemma mem_cutFace_of_strip_active_point
     Split.exists_int_on_hyperplane
       Finset.univ splitDir hprimitiveDir
   let dReal : Fin n → ℝ := fun j ↦ (d j : ℝ)
-  have hd_row : split_dot a dReal = (1 : ℝ) := by
+  have hd_row : Int.realDotProduct a dReal = (1 : ℝ) := by
     -- The primitive direction changes the split row by exactly one.
     have hd_real :
         ((∑ j, splitDir.π j * d j : ℤ) : ℝ) = (splitDir.π0 : ℝ) := by
       exact_mod_cast hd
-    simpa [splitDir, dReal, Int.cast_mul, split_dot_eq_sum] using hd_real
+    simpa [splitDir, dReal, Int.cast_mul, Int.realDotProduct_eq_sum] using hd_real
   let xLower : Fin n → ℝ := xy.1 + (-θ) • dReal
   let xUpper : Fin n → ℝ := xy.1 + (1 - θ) • dReal
   let yLower : Fin p → ℝ := fun j ↦ if g j < 0 then 0 else xy.2 j / (1 - θ)
   let yUpper : Fin p → ℝ := fun j ↦ if g j < 0 then xy.2 j / θ else 0
   let xyLower : MixedRealPoint n p := (xLower, yLower)
   let xyUpper : MixedRealPoint n p := (xUpper, yUpper)
-  have hxLower_row : split_dot a xLower = (Int.floor b : ℝ) := by
+  have hxLower_row : Int.realDotProduct a xLower = (Int.floor b : ℝ) := by
     -- Shifting by `-θ d` lands on the lower integer split boundary.
     calc
-      split_dot a xLower = split_dot a xy.1 + (-θ) * split_dot a dReal := by
-        simpa [xLower] using integerDot_add_smul a xy.1 dReal (-θ)
-      _ = split_dot a xy.1 - θ := by rw [hd_row]; ring
+      Int.realDotProduct a xLower = Int.realDotProduct a xy.1 + (-θ) * Int.realDotProduct a dReal := by
+        simpa [xLower] using Int.realDotProduct_add_smul a xy.1 dReal (-θ)
+      _ = Int.realDotProduct a xy.1 - θ := by rw [hd_row]; ring
       _ = (Int.floor b : ℝ) := by
         dsimp [θ]
         ring
-  have hxUpper_row : split_dot a xUpper = (Int.floor b : ℝ) + 1 := by
+  have hxUpper_row : Int.realDotProduct a xUpper = (Int.floor b : ℝ) + 1 := by
     -- Shifting by `(1 - θ) d` reaches the upper split boundary.
     calc
-      split_dot a xUpper = split_dot a xy.1 + (1 - θ) * split_dot a dReal := by
-        simpa [xUpper] using integerDot_add_smul a xy.1 dReal (1 - θ)
-      _ = split_dot a xy.1 + (1 - θ) := by simp [hd_row]
+      Int.realDotProduct a xUpper = Int.realDotProduct a xy.1 + (1 - θ) * Int.realDotProduct a dReal := by
+        simpa [xUpper] using Int.realDotProduct_add_smul a xy.1 dReal (1 - θ)
+      _ = Int.realDotProduct a xy.1 + (1 - θ) := by simp [hd_row]
       _ = (Int.floor b : ℝ) + 1 := by
         dsimp [θ]
         ring
@@ -1543,11 +1534,11 @@ private lemma mem_cutFace_of_strip_active_point
     · simpa [yUpper, hgj] using div_nonneg (hy_nonneg j) hθ_pos.le
     · simp [yUpper, hgj]
   have hlower_neg_zero :
-      Finset.sum (negativeIndices g) (fun j ↦ g j * yLower j) = 0 := by
+      Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * yLower j) = 0 := by
     -- The lower endpoint keeps only the nonnegative coefficient block.
     refine Finset.sum_eq_zero ?_
     intro j hj
-    have hgj : g j < 0 := (mem_negativeIndices_iff g j).1 hj
+    have hgj : g j < 0 := (Finset.mem_negativeIndices_iff g j).1 hj
     simp [yLower, hgj]
   have hlower_pos :
       Finset.sum Jpos (fun j ↦ g j * yLower j) = pos / (1 - θ) := by
@@ -1573,16 +1564,16 @@ private lemma mem_cutFace_of_strip_active_point
         (f := fun j ↦ g j * yLower j)
     calc
       ∑ j, g j * yLower j
-          = Finset.sum (negativeIndices g) (fun j ↦ g j * yLower j) +
+          = Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * yLower j) +
               Finset.sum Jpos (fun j ↦ g j * yLower j) := by
-                simpa [negativeIndices, Jpos] using hsplitLower.symm
+                simpa [Finset.negativeIndices, Jpos] using hsplitLower.symm
       _ = pos / (1 - θ) := by rw [hlower_neg_zero, hlower_pos, zero_add]
   have htotalLower_le_fract : ∑ j, g j * yLower j ≤ Int.fract b := by
     rw [htotalLower]
     exact (div_le_iff₀ hone_subθ_pos).2
       (by simpa [mul_comm, mul_left_comm, mul_assoc] using hpos_le)
   have hroundedLower :
-      split_dot a xLower ≤ (Int.floor (b - ∑ j, g j * yLower j) : ℝ) := by
+      Int.realDotProduct a xLower ≤ (Int.floor (b - ∑ j, g j * yLower j) : ℝ) := by
     -- The lower endpoint lies in the rounded lower slice because its continuous mass is at most
     -- the fractional right-hand-side slack.
     have hfloor_le :
@@ -1600,19 +1591,19 @@ private lemma mem_cutFace_of_strip_active_point
     have hgj : ¬ g j < 0 := (Finset.mem_filter.1 hj).2
     simp [yUpper, hgj]
   have hupper_neg :
-      Finset.sum (negativeIndices g) (fun j ↦ g j * yUpper j) = neg / θ := by
+      Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * yUpper j) = neg / θ := by
     -- Scaling the negative block by `1 / θ` preserves its total up to that factor.
     calc
-      Finset.sum (negativeIndices g) (fun j ↦ g j * yUpper j)
-          = Finset.sum (negativeIndices g)
+      Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * yUpper j)
+          = Finset.sum (Finset.negativeIndices g)
               (fun j ↦ (1 / θ) * (g j * xy.2 j)) := by
                 refine Finset.sum_congr rfl ?_
                 intro j hj
-                have hgj : g j < 0 := (mem_negativeIndices_iff g j).1 hj
+                have hgj : g j < 0 := (Finset.mem_negativeIndices_iff g j).1 hj
                 simp [yUpper, hgj, div_eq_mul_inv]
                 ring
       _ = (1 / θ) *
-            Finset.sum (negativeIndices g) (fun j ↦ g j * xy.2 j) := by
+            Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * xy.2 j) := by
             rw [Finset.mul_sum]
       _ = neg / θ := by
             simp [neg, div_eq_mul_inv, mul_comm]
@@ -1625,9 +1616,9 @@ private lemma mem_cutFace_of_strip_active_point
         (f := fun j ↦ g j * yUpper j)
     calc
       ∑ j, g j * yUpper j
-          = Finset.sum (negativeIndices g) (fun j ↦ g j * yUpper j) +
+          = Finset.sum (Finset.negativeIndices g) (fun j ↦ g j * yUpper j) +
               Finset.sum Jpos (fun j ↦ g j * yUpper j) := by
-                simpa [negativeIndices, Jpos] using hsplitUpper.symm
+                simpa [Finset.negativeIndices, Jpos] using hsplitUpper.symm
       _ = neg / θ := by rw [hupper_neg, hupper_pos_zero, add_zero]
   have htotalUpper_eq : ∑ j, g j * yUpper j = Int.fract b - 1 := by
     rw [htotalUpper]
@@ -1636,7 +1627,7 @@ private lemma mem_cutFace_of_strip_active_point
       neg = θ * (Int.fract b - 1) := hneg_eq
       _ = (Int.fract b - 1) * θ := by ring
   have hroundedUpper :
-      split_dot a xUpper ≤ (Int.floor (b - ∑ j, g j * yUpper j) : ℝ) := by
+      Int.realDotProduct a xUpper ≤ (Int.floor (b - ∑ j, g j * yUpper j) : ℝ) := by
     -- The upper endpoint attains the integral residual `⌊b⌋ + 1` exactly.
     have hb_residual : b - ∑ j, g j * yUpper j = (Int.floor b : ℝ) + 1 := by
       linarith [htotalUpper_eq, Int.floor_add_fract b]

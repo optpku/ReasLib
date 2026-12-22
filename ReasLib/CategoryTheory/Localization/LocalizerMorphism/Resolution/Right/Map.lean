@@ -186,7 +186,7 @@ identity. -/
 theorem ofHom_naturality {R S : Φ.RightResolution X} (m : R ⟶ S) :
     R.comparison ≫ Φ.functor.map (RightResolution.modelHom m) =
       (𝟙 X) ≫ S.comparison := by
-  simpa using m.comm
+  simp
 
 /-- Regard a morphism in the category of right resolutions as a map over the identity. -/
 def ofHom {R S : Φ.RightResolution X} (m : R ⟶ S) : Map (𝟙 X) R S where
@@ -304,5 +304,3 @@ theorem assoc (m : Map f R S) (n : Map g S U) (k : Map h U V) :
 end Map
 
 end CategoryTheory.LocalizerMorphism.RightResolution
-
-

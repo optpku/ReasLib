@@ -21,27 +21,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private lemma two_abs_mul_le_eps_sq_add_cross2 (a b ε : ℝ) (hε : 0 < ε) :
-    2 * |a| * |b| ≤ ε * a^2 + (1/ε) * b^2 := by
-  have hsqrt_pos : 0 < Real.sqrt ε := Real.sqrt_pos.mpr hε
-  have hsqrt_ne : Real.sqrt ε ≠ 0 := ne_of_gt hsqrt_pos
-  set u : ℝ := Real.sqrt ε * |a|
-  set v : ℝ := |b| / Real.sqrt ε
-  have huv : 2 * u * v = 2 * |a| * |b| := by
-    change 2 * (Real.sqrt ε * |a|) * (|b| / Real.sqrt ε) = 2 * |a| * |b|
-    field_simp
-  have hu_sq : u^2 = ε * a^2 := by
-    change (Real.sqrt ε * |a|)^2 = ε * a^2
-    rw [mul_pow, Real.sq_sqrt hε.le, sq_abs]
-  have hv_sq : v^2 = (1/ε) * b^2 := by
-    change (|b| / Real.sqrt ε)^2 = (1/ε) * b^2
-    rw [div_pow, Real.sq_sqrt hε.le, sq_abs]
-    field_simp
-  calc 2 * |a| * |b| = 2 * u * v := huv.symm
-    _ ≤ u^2 + v^2 := two_mul_le_add_sq u v
-    _ = ε * a^2 + (1/ε) * b^2 := by rw [hu_sq, hv_sq]
-
-
 private theorem cross_2_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (g : Fin d → E → ℝ)
@@ -66,7 +45,7 @@ private theorem cross_2_pointwise_bound_nonsmooth
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M :=
       abs_diffQuot_a_le_of_bound_on_set (d := d)
-        (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+        (B.smooth_a i j |>.of_le (by norm_cast)) k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)
     have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
@@ -76,7 +55,7 @@ private theorem cross_2_pointwise_bound_nonsmooth
     set A : ℝ := η x * diffQuot k h (g j) x with hA_def
     set B' : ℝ := M * η x * (g i) x with hB'_def
     have h2ε_pos : 0 < 2 * ε := by linarith
-    have h_young := two_abs_mul_le_eps_sq_add_cross2 A B' (2 * ε) h2ε_pos
+    have h_young := NirenbergCrossBounds.two_abs_mul_le_eps_sq_add A B' (2 * ε) h2ε_pos
     have h_AB_abs : |A * B'| ≤ ε * A^2 + (1/(4*ε)) * B'^2 := by
       have h1 : |A * B'| = |A| * |B'| := abs_mul A B'
       have h_double : 2 * (ε * A^2 + (1/(4*ε)) * B'^2) =
@@ -174,7 +153,7 @@ private lemma exists_bound_cross_2_coefficient
   classical
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have hη_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
@@ -203,7 +182,7 @@ private lemma integrable_cross_2_summand_nonsmooth
   classical
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have hη_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
@@ -329,103 +308,6 @@ private lemma integrable_const_eta_sq_indicator_g_sq
   · rw [Set.indicator_of_notMem hx, mul_zero, zero_mul, abs_zero]
     refine mul_nonneg (mul_nonneg (abs_nonneg _) hM_nn) h_g_sq_nn
 
-omit [NeZero d] in
-private lemma integrable_const_eta_sq_diffQuot_g_sq_cross2
-    {g : Fin d → E → ℝ}
-    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (j k : Fin d) (h : ℝ) (c : ℝ) :
-    Integrable (fun x : E => c * (η x)^2 *
-      (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-  classical
-  have hη_sq_cont : Continuous (fun x : E => η x ^ 2) := hη.continuous.pow 2
-  have hη_sq_support : HasCompactSupport (fun x : E => η x ^ 2) := by
-    have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
-      funext y; ring
-    rw [heq]; exact hη_support.mul_right
-  obtain ⟨M, hM_nn, hM⟩ :=
-    exists_bound_of_continuous_compactSupport hη_sq_cont hη_sq_support
-  have h_dq_g_l2 : MemLp (diffQuot k h (g j)) 2 (volume : Measure E) :=
-    memLp_diffQuot_two k h (hg_l2 j)
-  have h_dq_g_sq_int : Integrable (fun x : E => (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-    have h_dq_norm_sq_int : Integrable
-        (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) (volume : Measure E) := by
-      have hh := h_dq_g_l2.integrable_norm_rpow
-        (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ∞)
-      have h_pow_eq : (2 : ℝ≥0∞).toReal = 2 := by
-        show ENNReal.toReal 2 = 2; rfl
-      rw [h_pow_eq] at hh
-      have heq : (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℝ)) =
-          (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) := by
-        funext x
-        rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_cast,
-          Real.rpow_natCast]
-      rw [heq] at hh
-      exact hh
-    have heq2 : (fun x : E => (diffQuot k h (g j) x)^2) =
-        (fun x : E => ‖diffQuot k h (g j) x‖ ^ (2 : ℕ)) := by
-      funext x
-      rw [Real.norm_eq_abs, sq_abs]
-    rw [heq2]
-    exact h_dq_norm_sq_int
-  have h_aesm : AEStronglyMeasurable
-      (fun x : E => c * (η x)^2 * (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-    have h1 : AEStronglyMeasurable (fun x : E => c * (η x)^2)
-        (volume : Measure E) :=
-      (continuous_const.mul hη_sq_cont).aestronglyMeasurable
-    have h_dq_aesm : AEStronglyMeasurable (diffQuot k h (g j))
-        (volume : Measure E) :=
-      aestronglyMeasurable_diffQuot (d := d) k h (hg_l2 j).aestronglyMeasurable
-    have h2 : AEStronglyMeasurable (fun x : E => (diffQuot k h (g j) x)^2)
-        (volume : Measure E) := h_dq_aesm.pow 2
-    exact h1.mul h2
-  have h_const_mul_int : Integrable
-      (fun x : E => |c| * M * (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := h_dq_g_sq_int.const_mul (|c| * M)
-  refine h_const_mul_int.mono' h_aesm ?_
-  refine Filter.Eventually.of_forall ?_
-  intro x
-  have h_eta_sq_nn : 0 ≤ (η x)^2 := sq_nonneg _
-  have h_dq_sq_nn : 0 ≤ (diffQuot k h (g j) x)^2 := sq_nonneg _
-  have h_eta_sq_le : (η x)^2 ≤ M := by
-    have hM_apply := hM x
-    rw [abs_of_nonneg h_eta_sq_nn] at hM_apply
-    exact hM_apply
-  rw [Real.norm_eq_abs]
-  have h_LHS_eq : |c * (η x)^2 * (diffQuot k h (g j) x)^2| =
-      |c| * (η x)^2 * (diffQuot k h (g j) x)^2 := by
-    rw [show c * (η x)^2 * (diffQuot k h (g j) x)^2 =
-      c * ((η x)^2 * (diffQuot k h (g j) x)^2) from by ring]
-    rw [abs_mul, abs_mul]
-    rw [abs_of_nonneg h_eta_sq_nn, abs_of_nonneg h_dq_sq_nn]
-    ring
-  rw [h_LHS_eq]
-  have h_ic_nn : 0 ≤ |c| := abs_nonneg _
-  have h_ic_eta_sq : |c| * (η x)^2 ≤ |c| * M :=
-    mul_le_mul_of_nonneg_left h_eta_sq_le h_ic_nn
-  exact mul_le_mul_of_nonneg_right h_ic_eta_sq h_dq_sq_nn
-
-omit [NeZero d] in
-private lemma integrable_eta_sq_diffQuot_g_sq_cross2
-    {g : Fin d → E → ℝ}
-    (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
-    {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
-    (j k : Fin d) (h : ℝ) :
-    Integrable (fun x : E => (η x)^2 *
-      (diffQuot k h (g j) x)^2)
-      (volume : Measure E) := by
-  have hint := integrable_const_eta_sq_diffQuot_g_sq_cross2 (d := d)
-    hg_l2 hη hη_support j k h 1
-  have h_eq : (fun x : E => (η x)^2 * (diffQuot k h (g j) x)^2) =
-      fun x : E => 1 * (η x)^2 * (diffQuot k h (g j) x)^2 := by
-    funext x; ring
-  rw [h_eq]
-  exact hint
-
-
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {g : Fin d → E → ℝ}
@@ -510,7 +392,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have h_first_int : ∀ j : Fin d, Integrable (fun x : E =>
       (ε / d_real) * (η x)^2 *
         (diffQuot k h (g j) x)^2) volume :=
-    fun j => integrable_const_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support
+    fun j => integrable_const_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support
       j k h (ε / d_real)
   have h_second_int : ∀ i : Fin d, Integrable (fun x : E =>
       (M^2 / (4 * (ε / d_real))) * (η x)^2 *
@@ -652,7 +534,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
       rw [← Finset.mul_sum]
       have h_eta_sq_diffQuot_int : ∀ j : Fin d, Integrable (fun x : E =>
           (η x)^2 * (diffQuot k h (g j) x)^2) volume :=
-        fun j => integrable_eta_sq_diffQuot_g_sq_cross2 (d := d) hg_l2 hη hη_support j k h
+        fun j => Internal.integrable_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support j k h
       rw [show (∑ j : Fin d, ∫ x, (η x)^2 *
               (diffQuot k h (g j) x)^2 ∂(volume : Measure E)) =
           ∫ x, ∑ j : Fin d, ((η x)^2 *
@@ -923,7 +805,6 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
           ∂(volume : Measure E) from by ring]
     rw [← h_C_eq]
   linarith
-
 
 theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

@@ -92,13 +92,13 @@ theorem variance_rademacherSum_eq_one [IsProbabilityMeasure P] (n : ℕ) (hn : n
 uniform Boolean cube under the coordinatewise sign map. -/
 private theorem rademacherPrefix_eq_uniformBoolCube (n : ℕ) :
     Measure.pi (fun _ : Fin n ↦ rademacherRealMeasure) =
-      Measure.map (fun b : Fin n → Bool ↦ fun i : Fin n ↦ if b i then (1 : ℝ) else -1)
+      Measure.map (fun b : Fin n → Bool ↦ fun i : Fin n ↦ Bool.realSign (b i))
         (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)) := by
   -- Proof comment: each coordinate marginal is already the Bool-sign pushforward, so the whole
   -- product is the coordinatewise pushforward of the uniform Boolean cube.
   rw [Measure.pi_map_pi
     (μ := fun _ : Fin n ↦ (PMF.uniformOnFintype Bool).toMeasure)
-    (f := fun _ : Fin n ↦ fun b : Bool ↦ if b then (1 : ℝ) else -1)
+    (f := fun _ : Fin n ↦ Bool.realSign)
     (hμ := by
       intro i
       rw [← rademacherRealMeasure_eq_uniformBoolMap]
@@ -152,15 +152,15 @@ private theorem card_boolWords_trueCount_eq_choose (n k : ℕ) :
 
 /-- The Boolean sign sum equals `2 * (# true coordinates) - n`. -/
 private theorem boolSignSum_eq_two_mul_card_trueCoordinates_sub {n : ℕ} (b : Fin n → Bool) :
-    (∑ i : Fin n, (if b i then (1 : ℝ) else -1)) = 2 * (trueCoordinates b).card - n := by
+    (∑ i : Fin n, Bool.realSign (b i)) = 2 * (trueCoordinates b).card - n := by
   -- Proof comment: rewrite each sign as `(if b i then 2 else 0) - 1`, then sum the indicator part
   -- over the `true` coordinates.
   calc
-    (∑ i : Fin n, (if b i then (1 : ℝ) else -1))
+    (∑ i : Fin n, Bool.realSign (b i))
         = ∑ i : Fin n, ((if b i then (2 : ℝ) else 0) - 1) := by
             refine Finset.sum_congr rfl ?_
             intro i hi
-            by_cases hbi : b i <;> norm_num [hbi]
+            by_cases hbi : b i <;> norm_num [hbi, Bool.realSign]
     _ = (∑ i : Fin n, (if b i then (2 : ℝ) else 0)) - ∑ i : Fin n, (1 : ℝ) := by
           rw [Finset.sum_sub_distrib]
     _ = 2 * (trueCoordinates b).card - n := by
@@ -177,7 +177,7 @@ private theorem boolSignSum_eq_two_mul_card_trueCoordinates_sub {n : ℕ} (b : F
 /-- The Boolean-sign upper-tail event is equivalent to a lower bound on
 the number of `true` coordinates. -/
 private theorem boolSignSum_ge_iff_ceil_le_trueCount {n : ℕ} {x : ℝ} (b : Fin n → Bool) :
-    x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1) ↔
+    x * n ≤ ∑ i : Fin n, Bool.realSign (b i) ↔
       Nat.ceil (((n : ℝ) * (1 + x)) / 2) ≤ (trueCoordinates b).card := by
   -- Proof comment: substitute the sign-sum identity and solve the remaining affine inequality for
   -- the integer count `# {i | b i = true}`.
@@ -197,11 +197,11 @@ private theorem rademacherPartialSum_hasLaw_boolSignSum
     (hX0_law : HasLaw (X 0) rademacherRealMeasure P)
     (n : ℕ) :
     HasLaw (partialSum X n)
-      (Measure.map (fun b : Fin n → Bool ↦ ∑ i : Fin n, (if b i then (1 : ℝ) else -1))
+      (Measure.map (fun b : Fin n → Bool ↦ ∑ i : Fin n, Bool.realSign (b i))
         (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))) P := by
   let cube : Measure (Fin n → Bool) :=
     Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
-  let signVec : (Fin n → Bool) → Fin n → ℝ := fun b i ↦ if b i then (1 : ℝ) else -1
+  let signVec : (Fin n → Bool) → Fin n → ℝ := fun b i ↦ Bool.realSign (b i)
   let sumVec : (Fin n → ℝ) → ℝ := fun z ↦ ∑ i : Fin n, z i
   let prefixVec : Ω → Fin n → ℝ := fun ω i ↦ X i.1 ω
   -- Independence restricts to `Fin n`, and each coordinate inherits the law of `X 0`.
@@ -226,7 +226,7 @@ private theorem rademacherPartialSum_hasLaw_boolSignSum
     simp [sumVec, prefixVec, partialSum_apply, ← Fin.sum_univ_eq_sum_range]
   have hTarget :
       Measure.map sumVec (Measure.pi fun _ : Fin n ↦ rademacherRealMeasure) =
-        Measure.map (fun b : Fin n → Bool ↦ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)) cube := by
+        Measure.map (fun b : Fin n → Bool ↦ ∑ i : Fin n, Bool.realSign (b i)) cube := by
     -- Proof comment: rewrite the product Rademacher law through the Boolean cube and collapse the
     -- successive pushforwards.
     rw [rademacherPrefix_eq_uniformBoolCube (n := n)]
@@ -247,10 +247,10 @@ private theorem rademacherUpperTail_eq_boolCubeMass
     (n : ℕ) (x : ℝ) :
     P {ω | x * n ≤ partialSum X n ω} =
       (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))
-        {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)} := by
+        {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, Bool.realSign (b i)} := by
   let cube : Measure (Fin n → Bool) :=
     Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure)
-  let signSum : (Fin n → Bool) → ℝ := fun b ↦ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)
+  let signSum : (Fin n → Bool) → ℝ := fun b ↦ ∑ i : Fin n, Bool.realSign (b i)
   have hLaw :=
     rademacherPartialSum_hasLaw_boolSignSum (P := P) (X := X) hX_iid hX0_law n
   have hsignSum_meas : Measurable signSum := measurable_of_countable signSum
@@ -265,7 +265,7 @@ private theorem rademacherUpperTail_eq_boolCubeMass
             rw [← Measure.map_apply_of_aemeasurable hLaw.aemeasurable hThresholdMeas]
     _ = Measure.map signSum cube (Set.Ici (x * n)) := by
           exact congrArg (fun ν : Measure ℝ ↦ ν (Set.Ici (x * n))) hLaw.map_eq
-    _ = cube {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)} := by
+    _ = cube {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, Bool.realSign (b i)} := by
           rw [Measure.map_apply hsignSum_meas hThresholdMeas]
           rfl
 
@@ -273,7 +273,7 @@ private theorem rademacherUpperTail_eq_boolCubeMass
 binomial choose tail. -/
 private theorem boolCubeMass_eq_chooseTail {x : ℝ} (n : ℕ) (_hx : 0 ≤ x) :
     (Measure.pi fun _ : Fin n ↦ ((PMF.uniformOnFintype Bool).toMeasure))
-      {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)} =
+      {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, Bool.realSign (b i)} =
       ((2 : ENNReal) ^ n)⁻¹ *
         Finset.sum (Finset.Icc (Nat.ceil (((n : ℝ) * (1 + x)) / 2)) n)
           (fun k ↦ (Nat.choose n k : ENNReal)) := by
@@ -282,7 +282,7 @@ private theorem boolCubeMass_eq_chooseTail {x : ℝ} (n : ℕ) (_hx : 0 ≤ x) :
   classical
   let a : ℕ := Nat.ceil (((n : ℝ) * (1 + x)) / 2)
   let event : Set (Fin n → Bool) :=
-    {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, (if b i then (1 : ℝ) else -1)}
+    {b : Fin n → Bool | x * n ≤ ∑ i : Fin n, Bool.realSign (b i)}
   let words : Finset (Fin n → Bool) := Finset.univ.filter fun b ↦ a ≤ (trueCoordinates b).card
   have hwords : ∀ b : Fin n → Bool, b ∈ words ↔ b ∈ event := by
     intro b

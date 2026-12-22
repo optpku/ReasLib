@@ -41,8 +41,11 @@ lemma exists_isCoincidenceSet [IsAlgClosed k] [hX : IsSepFunctor X] (h : ∀ x,
     (a i).point).toFinset, h
   simp
   use fun _ _ _ m ↦ (· ▸ (hJ ..).2 (m.le.trans (j _)))
-  peel ha
-  obtain ⟨⟨_, ⟨⟩⟩, _⟩ := this, IsField.isDomain ‹_›
+  intro _ hK x e
+  refine (ha _ hK x e).imp ?_
+  change ∀ i, x ∈ (a i).locus _ → _
+  intro _ hx
+  obtain ⟨⟨_, ⟨⟩⟩, _⟩ := hx, IsField.isDomain hK
   exact (exists_minimalPrimes_le (J := comap ..) ((hJ ..).1 ‹_›)).imp fun p ⟨m, q⟩ ↦
    (exists_mem_colon_of_tangent rfl (j _) fun v _ l
     r ↦ congr(($((a _).eq_comp_of_map_point_eq _ (h _ ((hJ ..).2

@@ -35,57 +35,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem gInner_neg_right (g : SmoothRiemannianMetric I M) (p : M)
-    (a b : TangentSpace I p) : g.inner p a (-b) = -g.inner p a b := by
-  rw [(g.inner p a).map_neg b]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem gInner_smul_right (g : SmoothRiemannianMetric I M) (p : M)
-    (r : ℝ) (a b : TangentSpace I p) : g.inner p a (r • b) = r * g.inner p a b := by
-  rw [(g.inner p a).map_smul r b, smul_eq_mul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem gInner_sub_right (g : SmoothRiemannianMetric I M) (p : M)
-    (a b d : TangentSpace I p) :
-    g.inner p a (b - d) = g.inner p a b - g.inner p a d := by
-  rw [(g.inner p a).map_sub]
-
-omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-private theorem dist_intrinsicGeodesic_le (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (p : M) (v : TangentSpace I p) {s t : ℝ}
-    (hst : s ≤ t) :
-    dist (intrinsicGeodesic (I := I) g hEnorm p v s)
-        (intrinsicGeodesic (I := I) g hEnorm p v t)
-      ≤ Real.sqrt (g.inner p v v) * (t - s) := by
-  have h := intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm p v hst
-  rw [← riemannian_toReal_eq_dist (I := I)]
-  refine (ENNReal.toReal_mono ENNReal.ofReal_ne_top h).trans ?_
-  rw [ENNReal.toReal_ofReal (mul_nonneg (Real.sqrt_nonneg _) (by linarith))]
-
-
 private theorem tendsto_mul_nhdsGT_zero {t : ℝ} (ht : 0 < t) :
     Tendsto (fun s : ℝ => t * s) (𝓝[>] (0 : ℝ)) (𝓝[>] (0 : ℝ)) := by
   refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
@@ -95,22 +44,6 @@ private theorem tendsto_mul_nhdsGT_zero {t : ℝ} (ht : 0 < t) :
     exact h.mono_left nhdsWithin_le_nhds
   · filter_upwards [self_mem_nhdsWithin] with s hs
     exact mul_pos ht hs
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-theorem sdiff_relBoundary {C : Set M} : C \ relBoundary I C = maxSliceLocus I C := by
-  ext x
-  constructor
-  · rintro ⟨hxC, hx⟩
-    by_contra hxN
-    exact hx ⟨hxC, hxN⟩
-  · intro hx
-    exact ⟨maxSliceLocus_subset hx, fun h => h.2 hx⟩
-
-
 
 theorem isInnerDirection_of_frequently
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -199,8 +132,6 @@ theorem not_isInnerDirection_neg
     (hv.and (eventually_not_mem_maxSliceLocus_of_back hEnorm hC hp hback)).exists
   exact hns hs
 
-
-
 def IsSupportingDirection (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) (p : M) (w : TangentSpace I p) :
     Prop :=
@@ -228,7 +159,7 @@ theorem isInnerDirection_of_isSupportingDirection
       ≤ dist (intrinsicGeodesic (I := I) g hEnorm p w l)
           (intrinsicGeodesic (I := I) g hEnorm p w t) :=
     Metric.infDist_le_dist_of_mem hb
-  have hspeed := dist_intrinsicGeodesic_le g hEnorm p w ht.2.le
+  have hspeed := Internal.dist_intrinsicGeodesic_le g hEnorm p w ht.2.le
   rw [hwu, Real.sqrt_one, one_mul] at hspeed
   rw [hqd, dist_comm] at hdle
   linarith [ht.1]
@@ -241,7 +172,7 @@ theorem dist_eq_of_isSupportingDirection
     (hqd : Metric.infDist (intrinsicGeodesic (I := I) g hEnorm p w l)
       (relBoundary I C) = l) :
     dist p (intrinsicGeodesic (I := I) g hEnorm p w l) = l := by
-  have h1 := dist_intrinsicGeodesic_le g hEnorm p w (s := (0 : ℝ)) (t := l) hl.le
+  have h1 := Internal.dist_intrinsicGeodesic_le g hEnorm p w (s := (0 : ℝ)) (t := l) hl.le
   rw [intrinsicGeodesic_zero, hwu, Real.sqrt_one, one_mul, sub_zero] at h1
   have h2 := Metric.infDist_le_dist_of_mem
     (x := intrinsicGeodesic (I := I) g hEnorm p w l) hp
@@ -268,10 +199,10 @@ theorem isInnerDirection_of_eventually_mem
   have hn : 0 < n := Real.sqrt_pos.2 hzz
   have hnsq : n ^ 2 = g.inner p z z := Real.sq_sqrt hzz.le
   have hunit : g.inner p (n⁻¹ • z) (n⁻¹ • z) = 1 := by
-    rw [gInner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p n⁻¹ z, ← hnsq, inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 (ne_of_gt hn))]
   have hwz : 0 < g.inner p w (n⁻¹ • z) := by
-    rw [gInner_smul_right, g.symm p w z]
+    rw [SmoothRiemannianMetric.inner_smul_right, g.symm p w z]
     exact mul_pos (inv_pos.2 hn) hzw
   have hCmem : ∀ᶠ s in 𝓝[>] (0 : ℝ),
       intrinsicGeodesic (I := I) g hEnorm p (n⁻¹ • z) s ∈ C := by
@@ -283,8 +214,6 @@ theorem isInnerDirection_of_eventually_mem
     isInnerDirection_iff.2 hkey
   have hfinal := isInnerDirection_smul (t := n) hn hscaled
   rwa [smul_smul, mul_inv_cancel₀ (ne_of_gt hn), one_smul] at hfinal
-
-
 
 def HasOpenTangentCone (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) (C : Set M) : Prop :=
@@ -301,8 +230,6 @@ def HasAcuteTangentCone (g : SmoothRiemannianMetric I M)
         (∃ a b : ℝ, z = a • v + b • w) → 0 < g.inner p z w →
           ∀ᶠ s in 𝓝[>] (0 : ℝ), intrinsicGeodesic (I := I) g hEnorm p z s ∈ C
 
-
-
 theorem not_isInnerDirection_of_inner_lt_zero
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -317,7 +244,7 @@ theorem not_isInnerDirection_of_inner_lt_zero
   have hspan : -v = (-1 : ℝ) • v + (0 : ℝ) • w := by
     rw [neg_one_smul, zero_smul, add_zero]
   have hzw : 0 < g.inner p (-v) w := by
-    rw [g.symm p (-v) w, gInner_neg_right, g.symm p w v]
+    rw [g.symm p (-v) w, SmoothRiemannianMetric.inner_neg_right, g.symm p w v]
     linarith
   exact not_isInnerDirection_neg hEnorm hC hp hv
     (isInnerDirection_of_eventually_mem g hEnorm hsec hp hw hzw
@@ -345,7 +272,7 @@ theorem not_isInnerDirection_of_inner_nonpos
   have hzw : 0 < g.inner p (-(v - ε • w)) w := by
     have hsymm : g.inner p (-(v - ε • w)) w = g.inner p w (-(v - ε • w)) :=
       g.symm p (-(v - ε • w)) w
-    rw [hsymm, gInner_neg_right, gInner_sub_right, gInner_smul_right, hw.1,
+    rw [hsymm, SmoothRiemannianMetric.inner_neg_right, Internal.gInner_sub_right, SmoothRiemannianMetric.inner_smul_right, hw.1,
       g.symm p w v]
     linarith
   exact not_isInnerDirection_neg hEnorm hC hp hεin
@@ -416,7 +343,8 @@ theorem hasSupportingHalfSpaces_relBoundary
         (Metric.infDist q (relBoundary I C)) 1)) := by
     refine ⟨?_, Metric.infDist q (relBoundary I C), hlpos, ?_, ?_⟩
     · rw [← neg_one_smul ℝ (mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
-        (Metric.infDist q (relBoundary I C)) 1), gInner_smul_self (I := I) g _ (-1) _,
+        (Metric.infDist q (relBoundary I C)) 1),
+        SmoothRiemannianMetric.metric_inner_smul_self (I := I) g _ (-1) _,
         hspeed]
       norm_num
     · rw [hback_eq]
@@ -426,7 +354,7 @@ theorem hasSupportingHalfSpaces_relBoundary
         (Metric.infDist q (relBoundary I C))) v
       (-(mfderiv 𝓘(ℝ, ℝ) I (intrinsicGeodesic (I := I) g hEnorm q u)
         (Metric.infDist q (relBoundary I C)) 1)) ≤ 0 := by
-    rw [gInner_neg_right]
+    rw [SmoothRiemannianMetric.inner_neg_right]
     linarith
   filter_upwards [eventually_not_mem_maxSliceLocus_of_inner_nonpos g hEnorm hsec hC hopen
     hacute hp hsupp hvw] with s hs

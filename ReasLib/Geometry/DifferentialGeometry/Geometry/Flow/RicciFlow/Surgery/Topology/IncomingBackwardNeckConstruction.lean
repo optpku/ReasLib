@@ -282,23 +282,11 @@ private theorem localPullMetric_scale_backwardSurvivorTerminalFaceMetric_inner
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 
-
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {i : Fin H.eventCount} {hle : first ≤ i.castSucc}
-
-private theorem first_le_stage_of_time_lt {a : ℝ}
-    (hstart : H.time first ≤ a) (j : Fin H.eventCount)
-    (ha : a < H.time j.succ) : first ≤ j.castSucc := by
-  by_contra hn
-  have hj : j.succ ≤ first := by
-    apply Fin.le_iff_val_le_val.mpr
-    have hh := Fin.lt_def.mp (lt_of_not_ge hn)
-    change j.val + 1 ≤ first.val
-    exact hh
-  exact (not_lt_of_ge ((H.time_strictMono.monotone hj).trans hstart)) ha
 
 private theorem footprint_lift_isSmoothEmbedding
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
@@ -326,7 +314,6 @@ private theorem footprint_lift_to_domain_isSmoothEmbedding
   exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_fromOpen
     NeckCylinderModel ThreeModel (H.backwardSurvivorFootprintInterior first i hle K)
       Φ (footprint_lift_isSmoothEmbedding N K Φ hΦ hmap)
-
 
 theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ k)
@@ -375,7 +362,7 @@ theorem NormalizedNeck.exists_incomingBackwardNeck_of_historical_solution
   have hrsq : r ^ 2 = N.scale⁻¹ := Real.sq_sqrt (inv_nonneg.mpr N.scale_pos.le)
   have hf (j : Fin H.eventCount) (ha : H.time i.succ - r^2 < H.time j.succ) :
       first ≤ j.castSucc :=
-    first_le_stage_of_time_lt (by rwa [hrsq]) j ha
+    H.first_le_stage_of_time_lt (by rwa [hrsq]) j ha
   let Ψ : neckBuffer δ → H.backwardSurvivorDomain first i.castSucc hle := fun x => (Φ x).val.val
   have hΨ : IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ Ψ :=
     footprint_lift_to_domain_isSmoothEmbedding N K Φ hΦ hmap

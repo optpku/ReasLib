@@ -712,7 +712,7 @@ lemma cone_eq_singleton_zero_of_subset {n : ℕ} {S : Set (Fin n → ℝ)}
         exact Set.mem_insert_iff.mp hy
       cases hy' with
       | inl hy0 =>
-          simpa [hy0]
+          simp [hy0]
       | inr hyray =>
           rcases hyray with ⟨x, hxS, t, ht, rfl⟩
           have hx0 : x = 0 := by
@@ -723,4 +723,4 @@ lemma cone_eq_singleton_zero_of_subset {n : ℕ} {S : Set (Fin n → ℝ)}
       have hy0 : y = 0 := by simpa using hy
       subst hy0
       exact (Set.mem_insert_iff).2 (Or.inl rfl)
-  simpa [cone, hRay] using (convexHull_singleton (0 : Fin n → ℝ))
+  simp [cone, hRay]

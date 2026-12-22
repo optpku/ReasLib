@@ -10,6 +10,7 @@ module
 
 public import ReasLib.Optimization.SAT.ZeroOneILP
 public import ReasLib.Complexity.Hardness
+import all ReasLib.Complexity.AnswerReduction
 
 /-!
 # Complexity of binary integer linear feasibility
@@ -326,13 +327,6 @@ private noncomputable def answerBranchSatInstance (D : DecisionProblem) (i : D.I
     SAT.Instance :=
   if D.answer i = true then trivialSatisfiableSatInstance else trivialUnsatisfiableSatInstance
 
-/-- The recorded runtime of the Boolean-branching SAT translation is bounded by `1`. -/
-private theorem answerBranchReductionToSat_runtime_le
-    (D : DecisionProblem) (i : D.Instance) :
-    1 ≤ (Polynomial.C 1).eval (D.encodingSize i) := by
-  -- The chosen translation runtime is the constant function `1`.
-  simp
-
 /-- The answer-branching SAT translation has constant output size.
 -/
 private theorem answerBranchReductionToSat_output_le
@@ -363,7 +357,7 @@ private noncomputable def answerBranchReductionToSat (D : DecisionProblem) :
     { toFun := answerBranchSatInstance D
       runtime := fun _ ↦ 1
       timeBound := Polynomial.C 1
-      runtime_le := answerBranchReductionToSat_runtime_le D
+      runtime_le := DecisionProblem.one_le_eval_const_one D
       outputSizeBound := Polynomial.C 1
       outputSize_le := answerBranchReductionToSat_output_le D }
   correct := answerBranchReductionToSat_correct D

@@ -33,8 +33,8 @@ lemma wordJet_component {f : ℝ × Space → Space} (hf : ContDiff ℝ ∞ f)
   wordJet_linear hf (PiLp.proj 2 (𝕜 := ℝ) (fun _ : Fin 3 => ℝ) i) w
 
 lemma JetBound.named_component_words {f : A → ℝ × Space → Space} (hf : JetBound f)
-    (hn : Named (fun z : (A × Fin 3) × RationalPoint => f z.1.1 (rationalPoint z.2) z.1.2)) :
-    Named (fun z : ((A × Fin 3) × List (Fin 4)) × RationalPoint =>
+    (hn : Named (fun z : (A × Fin 3) × RationalSpaceTimeTuple => f z.1.1 (rationalPoint z.2) z.1.2)) :
+    Named (fun z : ((A × Fin 3) × List (Fin 4)) × RationalSpaceTimeTuple =>
       wordJet (f z.1.1.1) z.1.2 (rationalPoint z.2) z.1.1.2) := by
   have hp := (hf.param (Computable.fst : Computable (Prod.fst : A × Fin 3 → A))).linear_unit
     (fun p => PiLp.proj 2 (𝕜 := ℝ) (fun _ : Fin 3 => ℝ) p.2) (fun p => norm_proj p.2)

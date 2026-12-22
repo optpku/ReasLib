@@ -36,7 +36,7 @@ universe uC uD uS vC vD vS
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 namespace Limits.CategoricalPullback
 

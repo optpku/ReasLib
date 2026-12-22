@@ -14,6 +14,19 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
+open scoped ContinuousMap in
+theorem IsTopologicalSolidTorus.nonempty_integralFirstHomology_equiv_int {S : Set E3}
+    (hS : IsTopologicalSolidTorus S) : Nonempty (integralSingularHomology 1 S ≃+ ℤ) := by
+  obtain ⟨φ⟩ := hS
+  let D := Metric.closedBall (0 : E2) 1
+  let C := Metric.sphere (0 : E2) 1
+  let p : D := ⟨0, by simp [D]⟩
+  let e : S ≃ₕ C := φ.toHomotopyEquiv.trans
+    ((Homeomorph.prodComm D C).toHomotopyEquiv.trans
+      (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
+  exact ⟨((integralSingularHomologyHomotopyEquiv 1 e).trans
+    (integralSphereTopHomologyEquiv 0 (E2) (by simp))).toAddEquiv⟩
+
 theorem IsTopologicalSolidTorus.integralSingularHomologyMap_interior_injective
     {S : Set E3} (hS : IsTopologicalSolidTorus S) :
     Function.Injective (integralSingularHomologyMap 1

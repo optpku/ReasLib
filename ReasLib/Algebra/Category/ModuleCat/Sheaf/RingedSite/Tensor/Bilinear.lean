@@ -61,9 +61,9 @@ variable [J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
 
 /-- Evaluate the specified sheaf map while retaining the module carriers for inference. -/
 noncomputable def underlyingApp
-    (b : (Sheaf.InternalModule.ToInternal.underlying (ringSheaf J O)).obj F ⊗
-      (Sheaf.InternalModule.ToInternal.underlying (ringSheaf J O)).obj G ⟶
-      (Sheaf.InternalModule.ToInternal.underlying (ringSheaf J O)).obj H)
+    (b : (Sheaf.InternalModule.ToInternal.underlying (Sheaf.ringSheafOfComm O)).obj F ⊗
+      (Sheaf.InternalModule.ToInternal.underlying (Sheaf.ringSheafOfComm O)).obj G ⟶
+      (Sheaf.InternalModule.ToInternal.underlying (Sheaf.ringSheafOfComm O)).obj H)
     (U : Cᵒᵖ) : F.val.obj U → G.val.obj U → H.val.obj U :=
   fun x y ↦ b.hom.app U (x, y)
 

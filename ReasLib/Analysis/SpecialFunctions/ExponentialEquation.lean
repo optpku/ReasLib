@@ -77,7 +77,7 @@ public lemma Real.log_sub_id_eq_log_zero_of_deriv_eq_self
     have hDiffLogAt : DifferentiableAt ℝ (fun y : ℝ => Real.log (f y)) x :=
       ((hf_diff x).hasDerivAt.log hf_ne).differentiableAt
     have hDerivId : deriv (fun y : ℝ => y) x = 1 := by
-      simpa using (deriv_id (x := x) (𝕜 := ℝ))
+      simp
     calc
       deriv (fun y : ℝ => Real.log (f y) - y) x
           = deriv (fun y : ℝ => Real.log (f y)) x - deriv (fun y : ℝ => y) x :=

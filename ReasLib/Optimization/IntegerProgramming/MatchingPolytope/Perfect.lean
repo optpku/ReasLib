@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Constraints
 import ReasLib.Optimization.IntegerProgramming.MatchingPolytope.Bipartite
+import all ReasLib.Optimization.IntegerProgramming.MatchingPolytope
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.Analysis.Convex.KreinMilman
@@ -51,52 +52,6 @@ universe u
 variable {V : Type u} [Fintype V]
 variable (G : SimpleGraph V)
 
-/-- Evaluating a finite weighted sum of edge-vectors at one edge turns
-the functional convex-combination identity into an ordinary scalar identity. -/
-private lemma weightedSumApply {ι : Type*} [Fintype ι] (w : ι → ℝ) (z : ι → G.edgeSet → ℝ)
-    {x : G.edgeSet → ℝ} (hx : ∑ i, w i • z i = x) (e : G.edgeSet) :
-    ∑ i, w i * z i e = x e := by
-  -- Apply the vector identity at a single edge coordinate.
-  simpa [Pi.smul_apply, smul_eq_mul] using congrFun hx e
-
-/-- At a covered vertex of a matching, the matching incidence sum is
-exactly `1`. -/
-private lemma matchingIncidenceSumEqOneOfMemVerts {M : G.Subgraph} (hM : M.IsMatching)
-    {v : V} (hv : v ∈ M.verts) :
-    (Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v).sum
-        (M.edgeIncidenceVector ℝ) = 1 := by
-  obtain ⟨w, hvw, huniq⟩ := hM hv
-  let e₀ : G.edgeSet := ⟨s(v, w), M.adj_sub hvw⟩
-  have he₀_mem :
-      e₀ ∈ Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v := by
-    -- The unique matching edge at `v` lies in the incidence filter at `v`.
-    simp [e₀, SimpleGraph.mem_incidenceFinset, SimpleGraph.edge_mem_incidenceSet_iff]
-  have he₀_val : M.edgeIncidenceVector ℝ e₀ = 1 := by
-    have he₀_edge : e₀.1 ∈ M.edgeSet := Subgraph.mem_edgeSet.2 hvw
-    simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, he₀_edge]
-  calc
-    (Finset.univ.filter fun e : G.edgeSet ↦ (e : Sym2 V) ∈ G.incidenceFinset v).sum
-        (M.edgeIncidenceVector ℝ) = M.edgeIncidenceVector ℝ e₀ := by
-          refine Finset.sum_eq_single_of_mem e₀ he₀_mem ?_
-          intro e he he_ne
-          by_cases heM : e.1 ∈ M.edgeSet
-          · have hv_e : v ∈ (e : Sym2 V) := by
-              have he_inc : (e : Sym2 V) ∈ G.incidenceFinset v := (Finset.mem_filter.mp he).2
-              simpa [SimpleGraph.mem_incidenceFinset, SimpleGraph.edge_mem_incidenceSet_iff]
-                using he_inc
-            have hAdj_e : M.Adj v (Sym2.Mem.other hv_e) := by
-              exact Subgraph.mem_edgeSet.1 (by simpa [Sym2.other_spec hv_e] using heM)
-            have he_eq : e.1 = e₀.1 := by
-              calc
-                e.1 = s(v, Sym2.Mem.other hv_e) := by
-                  symm
-                  exact Sym2.other_spec hv_e
-                _ = s(v, w) := by rw [huniq _ hAdj_e]
-                _ = e₀.1 := rfl
-            exact (he_ne (Subtype.ext he_eq)).elim
-          · simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, heM]
-    _ = 1 := he₀_val
-
 /-- The edges with at least one endpoint in a finite set `S`, viewed as
 edge coordinates of `G`. -/
 private def oddSetIncidentEdgeFinset (S : Finset V) : Finset G.edgeSet :=
@@ -109,144 +64,6 @@ private lemma edgeSetSumIteEqSumFilter
     (∑ e : G.edgeSet, if p e then f e else 0) = (Finset.univ.filter p).sum f := by
   -- This is the edge-coordinate form of `Finset.sum_filter`.
   rw [Finset.sum_filter]
-
-/-- The endpoint finset of an edge-coordinate is its unordered pair of
-canonical `Sym2.out` endpoints. -/
-private lemma edgeToFinsetEqPairFinset (e : G.edgeSet) :
-    ((e : Sym2 V).toFinset) = {e.1.out.1, e.1.out.2} := by
-  -- Rewrite the edge through its canonical `Sym2.out` endpoints.
-  calc
-    ((e : Sym2 V).toFinset) = (s(e.1.out.1, e.1.out.2)).toFinset := by
-      simpa [e.1.out_eq]
-    _ = {e.1.out.1, e.1.out.2} := Sym2.toFinset_mk_eq
-
-/-- Filtering `{a, b}` by membership in `S` has size `2`, `1`, or `0`
-according as both, one, or neither endpoint lies in `S`. -/
-private lemma pairFilterCardOfNeFinset
-    (a b : V) (hab : a ≠ b) (S : Finset V) :
-    (((({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)).card : ℕ) : ℝ) =
-      if a ∈ (S : Set V) ∧ b ∈ (S : Set V) then 2
-      else if a ∈ (S : Set V) ∨ b ∈ (S : Set V) then 1 else 0 := by
-  -- Split into the four endpoint-membership cases and let `simp` normalize the filtered pair.
-  by_cases ha : a ∈ (S : Set V)
-  · by_cases hb : b ∈ (S : Set V)
-    · have hfilter :
-          (({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)) = ({a, b} : Finset V) := by
-          ext v
-          constructor
-          · intro hv
-            simpa using (Finset.mem_filter.mp hv).1
-          · intro hv
-            refine Finset.mem_filter.mpr ⟨hv, ?_⟩
-            rcases Finset.mem_insert.mp hv with rfl | hvb
-            · simpa using ha
-            · have hvb' : v = b := by simpa using hvb
-              subst hvb'
-              simpa using hb
-      rw [hfilter]
-      simp [ha, hb, hab]
-    · have hfilter :
-          (({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)) = ({a} : Finset V) := by
-          ext v
-          constructor
-          · intro hv
-            rcases Finset.mem_filter.mp hv with ⟨hvpair, hvS⟩
-            rw [Finset.mem_singleton]
-            rcases Finset.mem_insert.mp hvpair with rfl | hvb
-            · rfl
-            · have hvb' : v = b := by simpa using hvb
-              subst hvb'
-              exact (hb (by simpa using hvS)).elim
-          · intro hv
-            have hv' : v = a := by simpa using hv
-            subst hv'
-            refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-            · simp
-            · simpa using ha
-      rw [hfilter]
-      simp [ha, hb]
-  · by_cases hb : b ∈ (S : Set V)
-    · have hfilter :
-          (({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)) = ({b} : Finset V) := by
-          ext v
-          constructor
-          · intro hv
-            rcases Finset.mem_filter.mp hv with ⟨hvpair, hvS⟩
-            rw [Finset.mem_singleton]
-            rcases Finset.mem_insert.mp hvpair with hva | hvb
-            · subst hva
-              exact (ha (by simpa using hvS)).elim
-            · simpa using hvb
-          · intro hv
-            have hv' : v = b := by simpa using hv
-            subst hv'
-            refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-            · simp [hab]
-            · simpa using hb
-      rw [hfilter]
-      simp [ha, hb]
-    · have hfilter :
-          (({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)) = (∅ : Finset V) := by
-          ext v
-          constructor
-          · intro hv
-            rcases Finset.mem_filter.mp hv with ⟨hvpair, hvS⟩
-            rcases Finset.mem_insert.mp hvpair with hva | hvb
-            · subst hva
-              exact (ha (by simpa using hvS)).elim
-            · have hvb' : v = b := by simpa using hvb
-              subst hvb'
-              exact (hb (by simpa using hvS)).elim
-          · intro hv
-            simpa using hv
-      rw [hfilter]
-      simp [ha, hb]
-
-/-- An induced edge is characterized by both canonical endpoints lying
-in the chosen vertex set. -/
-private lemma memInducedEdgeFinsetEndpointsIff
-    (S : Set V) (e : G.edgeSet) :
-    e ∈ (G.inducedEdgeCoordFinset S) ↔ e.1.out.1 ∈ S ∧ e.1.out.2 ∈ S := by
-  have hadj : G.Adj e.1.out.1 e.1.out.2 := by
-    have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
-    exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
-  -- Rewrite induced-edge membership through the canonical endpoint presentation of `e`.
-  rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
-  simp [SimpleGraph.Subgraph.induce, hadj]
-
-/-- A cut edge is characterized by its canonical endpoints lying on
-opposite sides of the chosen vertex set. -/
-private lemma memCutEdgeFinsetEndpointsIff
-    (S : Set V) (e : G.edgeSet) :
-    e ∈ (G.cutEdgeFinset S) ↔
-      (e.1.out.1 ∈ S ∧ e.1.out.2 ∉ S) ∨ (e.1.out.2 ∈ S ∧ e.1.out.1 ∉ S) := by
-  constructor
-  · intro he
-    rcases (mem_cutEdgeFinset_iff (G := G) (S := S) (e := e)).1 he with ⟨u, hu, v, hv, huv⟩
-    -- Normalize the witness edge equality to the canonical endpoints of `e`.
-    rw [← e.1.out_eq] at huv
-    rw [Sym2.eq_iff] at huv
-    rcases huv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-    · exact Or.inl ⟨hu, hv⟩
-    · exact Or.inr ⟨hu, hv⟩
-  · rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩)
-    · exact (mem_cutEdgeFinset_iff (G := G) (S := S) (e := e)).2
-        ⟨e.1.out.1, h₁, e.1.out.2, h₂, e.1.out_eq⟩
-    · exact (mem_cutEdgeFinset_iff (G := G) (S := S) (e := e)).2
-        ⟨e.1.out.2, h₁, e.1.out.1, h₂, Sym2.eq_swap.trans e.1.out_eq⟩
-
-/-- An induced edge cannot simultaneously lie in the cut of the same
-vertex set. -/
-private lemma notMemCutEdgeFinsetOfMemInducedEdgeFinset
-    {S : Set V} {e : G.edgeSet} (he : e ∈ (G.inducedEdgeCoordFinset S)) :
-    e ∉ (G.cutEdgeFinset S) := by
-  rcases (memInducedEdgeFinsetEndpointsIff (G := G) S e).1 he with ⟨h₁, h₂⟩
-  intro hcut
-  rcases (memCutEdgeFinsetEndpointsIff (G := G) S e).1 hcut with
-    (⟨_, h₂'⟩ | ⟨_, h₁'⟩)
-  · exact h₂' h₂
-  · exact h₁' h₁
 
 /-- An edge belongs to `oddSetIncidentEdgeFinset S` exactly when one of
 its two canonical endpoints lies in `S`. -/
@@ -289,19 +106,19 @@ private lemma memOddSetIncidentEdgeFinsetIffMemInducedOrCut
     rcases (memOddSetIncidentEdgeFinsetIff (G := G) S e).1 he with h₁ | h₂
     · by_cases h₂S : e.1.out.2 ∈ (S : Set V)
       · exact Or.inl <|
-          (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).2 ⟨h₁, h₂S⟩
+          (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).2 ⟨h₁, h₂S⟩
       · exact Or.inr <|
-          (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).2 (Or.inl ⟨h₁, h₂S⟩)
+          (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).2 (Or.inl ⟨h₁, h₂S⟩)
     · by_cases h₁S : e.1.out.1 ∈ (S : Set V)
       · exact Or.inl <|
-          (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).2 ⟨h₁S, h₂⟩
+          (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).2 ⟨h₁S, h₂⟩
       · exact Or.inr <|
-          (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).2 (Or.inr ⟨h₂, h₁S⟩)
+          (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).2 (Or.inr ⟨h₂, h₁S⟩)
   · intro he
     rcases he with hind | hcut
     · exact (memOddSetIncidentEdgeFinsetIff (G := G) S e).2
-        (Or.inl ((memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 hind).1)
-    · rcases (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 hcut with
+        (Or.inl ((mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 hind).1)
+    · rcases (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 hcut with
         (⟨h₁, _⟩ | ⟨h₂, _⟩)
       · exact (memOddSetIncidentEdgeFinsetIff (G := G) S e).2 (Or.inl h₁)
       · exact (memOddSetIncidentEdgeFinsetIff (G := G) S e).2 (Or.inr h₂)
@@ -319,22 +136,9 @@ private lemma oddSetIncidentEdgeFinsetSumEqInducedAddCut
   have hDisj : Disjoint ((G.inducedEdgeCoordFinset (S : Set V))) ((G.cutEdgeFinset (S : Set V))) := by
     rw [Finset.disjoint_left]
     intro e he hind
-    exact notMemCutEdgeFinsetOfMemInducedEdgeFinset (G := G) he hind
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) he hind
   -- Split the incident-edge sum along the induced/cut partition.
   rw [hUnion, Finset.sum_union hDisj]
-
-/-- Filtering the vertices of `S` that lie on an edge agrees with
-filtering the endpoint finset of that edge by membership in `S`. -/
-private lemma edgeFilterEqEndpointFilter
-    (S : Finset V) (e : G.edgeSet) :
-    S.filter (fun v ↦ v ∈ (e : Sym2 V)) =
-      ((e : Sym2 V).toFinset.filter fun v ↦ v ∈ (S : Set V)) := by
-  -- Both sides describe the finite intersection `S ∩ ((e : Sym2 V).toFinset)`.
-  ext v
-  simpa [Finset.mem_filter, and_comm] using
-    (show v ∈ S.filter (fun w ↦ w ∈ (e : Sym2 V)) ↔
-      v ∈ ((e : Sym2 V).toFinset.filter fun w ↦ w ∈ (S : Set V)) by
-        simp [Finset.mem_filter, Sym2.mem_toFinset])
 
 /-- The filtered endpoint cardinality of an edge is the sum of the
 incident-edge indicator and the induced-edge indicator. -/
@@ -346,18 +150,18 @@ private lemma endpointFilterCardEqIncidentAddInduced
   have hne : e.1.out.1 ≠ e.1.out.2 := by
     have hadj : G.Adj e.1.out.1 e.1.out.2 := by
       have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-        simpa [e.1.out_eq] using e.prop
+        simp [e.1.out_eq]
       exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
     exact G.ne_of_adj hadj
   -- Compute the filtered endpoint cardinality by splitting on the two endpoints.
-  rw [edgeToFinsetEqPairFinset (G := G) e, pairFilterCardOfNeFinset _ _ hne]
+  rw [edge_toFinset_eq_pair (G := G) e, Internal.pair_filter_card_of_ne _ _ hne]
   by_cases h₁ : e.1.out.1 ∈ (S : Set V)
   · by_cases h₂ : e.1.out.2 ∈ (S : Set V)
-    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, memInducedEdgeFinsetEndpointsIff]
-    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, memInducedEdgeFinsetEndpointsIff]
+    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, mem_inducedEdgeFinset_endpoints_iff]
+    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, mem_inducedEdgeFinset_endpoints_iff]
   · by_cases h₂ : e.1.out.2 ∈ (S : Set V)
-    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, memInducedEdgeFinsetEndpointsIff]
-    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, memInducedEdgeFinsetEndpointsIff]
+    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, mem_inducedEdgeFinset_endpoints_iff]
+    · norm_num [h₁, h₂, memOddSetIncidentEdgeFinsetIff, mem_inducedEdgeFinset_endpoints_iff]
 
 /-- Summing the vertex-incidence equations on `S` counts each edge
 incident to `S` once, plus one extra copy for each edge internal to `S`. -/
@@ -396,7 +200,7 @@ private lemma sumIncidenceOnFinsetEqOddSetIncidentAddInduced
                 S.filter (fun v ↦ v ∈ (e : Sym2 V)) := by
             ext v
             simp [G.edge_mem_incidenceSet_iff]
-          rw [hfilter, edgeFilterEqEndpointFilter (G := G) S e, Finset.sum_const]
+          rw [hfilter, Internal.edge_filter_eq_endpoint_filter (G := G) S e, Finset.sum_const]
           simp [nsmul_eq_mul]
     _ = ∑ e : G.edgeSet,
           (((if e ∈ oddSetIncidentEdgeFinset (G := G) S then 1 else 0) +
@@ -535,38 +339,6 @@ private lemma mem_matching_extremePoints_of_mem_perfect_extremePoints
   exact IsExtreme.extremePoints_subset_extremePoints
     (perfectMatchingConstraintSet_isExtremeIn_matchingConstraintSet (G := G)) hx
 
-/-- In a weighted average of numbers in `[0, 1]` with total weight `1`,
-every positive-weight support term must already equal `1` if the average is `1`. -/
-private lemma eqOneOfWeightedAverageEqOne {ι : Type*} [Fintype ι] {w a : ι → ℝ}
-    (hw_nonneg : ∀ i, 0 ≤ w i)
-    (ha_le_one : ∀ i, a i ≤ 1)
-    (hw_sum : ∑ i, w i = 1)
-    (havg : ∑ i, w i * a i = 1) :
-    ∀ i, w i ≠ 0 → a i = 1 := by
-  have hterm_nonneg : ∀ i, 0 ≤ w i * (1 - a i) := by
-    intro i
-    exact mul_nonneg (hw_nonneg i) (sub_nonneg.mpr (ha_le_one i))
-  have hterm_sum : ∑ i, w i * (1 - a i) = 0 := by
-    calc
-      ∑ i, w i * (1 - a i) = ∑ i, (w i - w i * a i) := by
-        refine Finset.sum_congr rfl ?_
-        intro i hi
-        ring
-      _ = (∑ i, w i) - ∑ i, w i * a i := by
-            rw [Finset.sum_sub_distrib]
-      _ = 0 := by
-            nlinarith [hw_sum, havg]
-  have hzero : ∀ i, w i * (1 - a i) = 0 := by
-    intro i
-    exact (Finset.sum_eq_zero_iff_of_nonneg (fun j _hj ↦ hterm_nonneg j)).1 hterm_sum i
-      (Finset.mem_univ i)
-  intro i hwi
-  have hwi_pos : 0 < w i := lt_of_le_of_ne (hw_nonneg i) (Ne.symm hwi)
-  have hslack_nonneg : 0 ≤ 1 - a i := sub_nonneg.mpr (ha_le_one i)
-  have hslack_zero : 1 - a i = 0 := by
-    nlinarith [hzero i, hwi_pos, hslack_nonneg]
-  nlinarith [hslack_zero]
-
 /-- Every perfect-matching generator already satisfies the perfect
 constraint system, so the whole perfect matching polytope lies in the constraint set. -/
 private lemma perfectMatchingPolytope_subset_perfectMatchingConstraintSet :
@@ -579,6 +351,7 @@ private lemma perfectMatchingPolytope_subset_perfectMatchingConstraintSet :
   rcases hy with ⟨M, hM, rfl⟩
   exact Subgraph.IsPerfectMatching.edgeIncidenceVector_mem_constraints (G := G) hM
 
+omit [Fintype V] in
 /-- Every perfect-matching generator is already a matching generator, so
 the perfect matching polytope sits inside the ambient matching polytope. -/
 private lemma perfectMatchingPolytope_subset_matchingPolytope :
@@ -716,7 +489,7 @@ private lemma exists_perfectMatching_of_integral_perfectConstraints
     intro e
     have hadj : G.Adj e.1.out.1 e.1.out.2 := by
       rw [← G.mem_edgeSet]
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
     rw [← e.1.out_eq, Subgraph.mem_edgeSet]
     constructor
     · rintro ⟨hG, hxG⟩
@@ -750,10 +523,10 @@ private lemma exists_perfectMatching_of_integral_perfectConstraints
     let w : V := Sym2.Mem.other hvMem
     have hAdj : G.Adj v w := by
       exact (SimpleGraph.mem_edgeSet (G := G) (v := v) (w := w)).1
-        (by simpa [w, Sym2.other_spec hvMem] using e.prop)
+        (by simp [w])
     have hSubtype : (⟨s(v, w), G.mem_edgeSet.2 hAdj⟩ : G.edgeSet) = e := by
       apply Subtype.ext
-      simpa [w] using Sym2.other_spec hvMem
+      simp [w]
     -- A nonzero incidence term at `v` provides a support edge through `v`.
     refine ⟨w, hAdj, ?_⟩
     simpa [hSubtype] using hxe_one
@@ -855,6 +628,7 @@ private lemma not_isBipartite_of_nonintegral_perfect_extremePoint
   -- A perfect-matching generator is visibly integer-valued, contradicting nonintegrality.
   exact hx_not_int (Subgraph.edgeIncidenceVector_mem_integerRange (G := G) M)
 
+omit [Fintype V] in
 /-- Every edge surviving deletion is still an edge of the original
 graph. -/
 private lemma memEdgeSetOfMemDeleteEdges (s : Set (Sym2 V)) {f : Sym2 V}
@@ -921,6 +695,7 @@ private lemma sumDeleteEdgeRestrictionEq
   -- First identify the surviving coordinates, then restore the deleted zero coordinate.
   exact hrestricted.trans hsum_kept
 
+omit [Fintype V] in
 /-- Mapping a subgraph of an edge-deleted graph back into the original
 graph preserves every surviving incidence-vector coordinate. -/
 private lemma subgraphIncidenceVectorMapDeleteEdges_apply
@@ -932,6 +707,7 @@ private lemma subgraphIncidenceVectorMapDeleteEdges_apply
   -- The inclusion homomorphism is the identity on endpoints, so it preserves edge membership.
   simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, Subgraph.edgeSet_map, Sym2.map_id']
 
+omit [Fintype V] in
 /-- A subgraph lifted from the graph with `e` deleted has zero incidence
 coordinate at `e`. -/
 private lemma subgraphIncidenceVectorMapDeleteEdge_eq_zero
@@ -958,7 +734,7 @@ private lemma memPerfectMatchingPolytopeOfZeroCoordinate
     x ∈ perfectMatchingPolytope G := by
   let H := G.deleteEdges ({e.1} : Set (Sym2 V))
   -- Local instance justification (defeq pin): use the classical adjacency instance of the degree sums and induction hypothesis in place of the computed deletion instance.
-  letI : DecidableRel H.Adj := Classical.decRel H.Adj
+  let : DecidableRel H.Adj := Classical.decRel H.Adj
   let xH : H.edgeSet → ℝ :=
     fun f ↦ x ⟨f.1, memEdgeSetOfMemDeleteEdges (G := G) _ f.2⟩
   rcases (SimpleGraph.mem_perfectMatchingConstraintSet_iff (G := G) (x := x)).1 hx with
@@ -1024,7 +800,7 @@ private lemma memPerfectMatchingPolytopeOfZeroCoordinate
           simpa [H, SimpleGraph.edgeSet_deleteEdges] using f.2
         have hval : f.1 = e.1 := by
           simpa [liftEdge] using congrArg Subtype.val hf
-        exact hfDeleted.2 (by simpa [hval])
+        exact hfDeleted.2 (by simp [hval])
       exact Fintype.card_lt_of_injective_not_surjective
         liftEdge hlift_injective hlift_not_surjective
     omega
@@ -1084,7 +860,7 @@ private lemma memPerfectMatchingPolytopeOfZeroCoordinate
               refine Finset.sum_congr rfl ?_
               intro i hi
               rw [hVec i]
-        _ = xH fH := weightedSumApply (G := H) w z hx_sum fH
+        _ = xH fH := weighted_sum_apply (G := H) w z hx_sum fH
         _ = x f := rfl
 
 /-- The canonical shore projection retains vertices of `S` and sends
@@ -1092,18 +868,21 @@ the complementary shore to one collapsed vertex. -/
 private def shoreProjection (S : Finset V) : V → Option S :=
   fun v ↦ if hv : v ∈ S then some ⟨v, hv⟩ else none
 
+omit [Fintype V] in
 /-- A vertex in the retained shore is fixed by the shore projection. -/
 @[simp] private lemma shoreProjection_apply_of_mem (S : Finset V) {v : V} (hv : v ∈ S) :
     shoreProjection S v = some ⟨v, hv⟩ := by
   -- The membership branch of the projection keeps the vertex and its shore certificate.
   simp [shoreProjection, hv]
 
+omit [Fintype V] in
 /-- A vertex outside the retained shore maps to the collapsed vertex. -/
 @[simp] private lemma shoreProjection_apply_of_notMem (S : Finset V) {v : V} (hv : v ∉ S) :
     shoreProjection S v = none := by
   -- The complementary branch of the projection is definitionally the collapsed vertex.
   simp [shoreProjection, hv]
 
+omit [Fintype V] in
 /-- The shore projection is injective on the retained shore. -/
 private lemma shoreProjection_injOn (S : Finset V) :
     Set.InjOn (shoreProjection S) (S : Set V) := by
@@ -1114,6 +893,7 @@ private lemma shoreProjection_injOn (S : Finset V) :
     exact hvw
   exact congrArg Subtype.val (Option.some.inj hsome)
 
+omit [Fintype V] in
 /-- A vertex projects to `some u` exactly when it is the retained
 vertex underlying `u`. -/
 private lemma shoreProjection_eq_some_iff (S : Finset V) {v : V} {u : S} :
@@ -1183,6 +963,7 @@ private lemma shorePushforward_sum_preimage (S : Finset V) (x : G.edgeSet → �
       exact hpre ⟨f, hfA, hmap⟩
     simp [hmap_ne]
 
+omit [Fintype V] in
 /-- Every edge of a shore contraction has an original edge mapping to
 it. -/
 private lemma shoreContractionEdge_exists_preimage (S : Finset V)
@@ -1190,7 +971,7 @@ private lemma shoreContractionEdge_exists_preimage (S : Finset V)
     ∃ e : G.edgeSet, Sym2.map (shoreProjection S) e.1 = f.1 := by
   have hfAdj : (shoreContraction G S).Adj f.1.out.1 f.1.out.2 := by
     rw [← (shoreContraction G S).mem_edgeSet]
-    simpa [f.1.out_eq] using f.2
+    simp [f.1.out_eq]
   rcases (SimpleGraph.map_adj' (shoreProjection S) G _ _).1 hfAdj with
     ⟨-, v, w, hvw, hv, hw⟩
   let e : G.edgeSet := ⟨s(v, w), G.mem_edgeSet.2 hvw⟩
@@ -1207,6 +988,7 @@ private noncomputable def shoreOriginalEdge (S : Finset V)
     (f : (shoreContraction G S).edgeSet) : G.edgeSet :=
   Classical.choose (shoreContractionEdge_exists_preimage (G := G) S f)
 
+omit [Fintype V] in
 /-- The chosen original edge maps back to its contracted edge. -/
 private lemma shoreOriginalEdge_map (S : Finset V)
     (f : (shoreContraction G S).edgeSet) :
@@ -1281,7 +1063,7 @@ private lemma shorePreimageEdgeFinset_cut (S : Finset V) (U : Set (Option S)) :
       exact hw (by simpa [hEq] using hv)
     have hAdj : G.Adj v w := by
       rw [← G.mem_edgeSet]
-      simpa [hvw] using e.2
+      simp [hvw]
     have hMapAdj :
         (shoreContraction G S).Adj (shoreProjection S v) (shoreProjection S w) := by
       exact (SimpleGraph.map_adj' (shoreProjection S) G _ _).2
@@ -1297,6 +1079,7 @@ private lemma shorePreimageEdgeFinset_cut (S : Finset V) (U : Set (Option S)) :
             Sym2.map (shoreProjection S) s(v, w) := by rw [hvw]
         _ = f.1 := rfl
 
+omit [Fintype V] in
 /-- Pulling back a retained singleton along the shore projection gives
 the corresponding original singleton. -/
 private lemma shoreProjection_preimage_singleton_some (S : Finset V) (v : S) :
@@ -1309,6 +1092,7 @@ private lemma shoreProjection_preimage_singleton_some (S : Finset V) (v : S) :
       exact hw (hwv ▸ v.2)
     simp [shoreProjection, hw, hwne]
 
+omit [Fintype V] in
 /-- Pulling back the collapsed singleton is the complementary shore. -/
 private lemma shoreProjection_preimage_singleton_none (S : Finset V) :
     shoreProjection S ⁻¹' ({none} : Set (Option S)) = (S : Set V)ᶜ := by
@@ -1321,7 +1105,7 @@ private lemma shoreProjection_preimage_singleton_none (S : Finset V) :
 private lemma cutEdgeFinset_compl (S : Set V) :
     (G.cutEdgeFinset (Sᶜ)) = (G.cutEdgeFinset S) := by
   ext e
-  rw [memCutEdgeFinsetEndpointsIff (G := G), memCutEdgeFinsetEndpointsIff (G := G)]
+  rw [mem_cutEdgeFinset_endpoints_iff (G := G), mem_cutEdgeFinset_endpoints_iff (G := G)]
   simp only [Set.mem_compl_iff]
   tauto
 
@@ -1343,7 +1127,7 @@ private lemma shorePreimageEdgeFinset_incidence_some (S : Finset V) (v : S) :
             apply congrArg
               (fun A : Finset (shoreContraction G S).edgeSet ↦
                 shorePreimageEdgeFinset G S A)
-            convert! (cutEdgeFinset_singleton_eq_incidence_filter (G := shoreContraction G S) (some v)).symm using 1 <;> ext z <;> simp
+            convert! (cutEdgeFinset_singleton_eq_incidence_filter (G := shoreContraction G S) (some v)).symm using 1; ext z; simp
     _ = (G.cutEdgeFinset (shoreProjection S ⁻¹' ({some v} : Set (Option S)))) :=
       shorePreimageEdgeFinset_cut (G := G) S _
     _ = (G.cutEdgeFinset ({v.1} : Set V)) := by rw [shoreProjection_preimage_singleton_some]
@@ -1368,7 +1152,7 @@ private lemma shorePreimageEdgeFinset_incidence_none (S : Finset V) :
             apply congrArg
               (fun A : Finset (shoreContraction G S).edgeSet ↦
                 shorePreimageEdgeFinset G S A)
-            convert! (cutEdgeFinset_singleton_eq_incidence_filter (G := shoreContraction G S) none).symm using 1 <;> ext z <;> simp
+            convert! (cutEdgeFinset_singleton_eq_incidence_filter (G := shoreContraction G S) none).symm using 1; ext z; simp
     _ = (G.cutEdgeFinset (shoreProjection S ⁻¹' ({none} : Set (Option S)))) :=
       shorePreimageEdgeFinset_cut (G := G) S _
     _ = G.cutEdgeFinset ((S : Set V)ᶜ) := by rw [shoreProjection_preimage_singleton_none]
@@ -1398,6 +1182,7 @@ private lemma shorePushforward_incidenceSum_none (S : Finset V) (x : G.edgeSet �
   rw [shorePushforward_sum_preimage,
     shorePreimageEdgeFinset_incidence_none]
 
+omit [Fintype V] in
 /-- A contracted perfect matching uses exactly one edge incident to the
 collapsed vertex, so it determines a unique retained boundary vertex. -/
 private lemma existsUniqueBoundaryVertex_of_isPerfectMatching_shoreContraction
@@ -1438,11 +1223,11 @@ contraction. -/
 private lemma projectedCutEdge_mem_edgeSet
     {S : Finset V} {e : G.edgeSet} (he : e ∈ (G.cutEdgeFinset (S : Set V))) :
     Sym2.map (shoreProjection S) e.1 ∈ (shoreContraction G S).edgeSet := by
-  rcases (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he with
+  rcases (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he with
     (⟨huS, hvS⟩ | ⟨hvS, huS⟩)
   · have hAdj : G.Adj e.1.out.1 e.1.out.2 := by
       rw [← G.mem_edgeSet]
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
     have hMapAdj :
         (shoreContraction G S).Adj (some ⟨e.1.out.1, huS⟩) none := by
       exact (SimpleGraph.map_adj' (shoreProjection S) G _ _).2
@@ -1465,7 +1250,7 @@ private lemma projectedCutEdge_mem_edgeSet
     exact (shoreContraction G S).mem_edgeSet.2 hMapAdj
   · have hAdj : G.Adj e.1.out.1 e.1.out.2 := by
       rw [← G.mem_edgeSet]
-      simpa [e.1.out_eq] using e.2
+      simp [e.1.out_eq]
     have hMapAdj :
         (shoreContraction G S).Adj none (some ⟨e.1.out.2, hvS⟩) := by
       exact (SimpleGraph.map_adj' (shoreProjection S) G _ _).2
@@ -1508,7 +1293,7 @@ private lemma projectedCutEdge_mem_incidence_none_of_mem_cutEdgeFinset
     {f : (shoreContraction G S).edgeSet}
     (hf : Sym2.map (shoreProjection S) e.1 = f.1) :
     (f : Sym2 (Option S)) ∈ (shoreContraction G S).incidenceFinset none := by
-  rcases (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he with
+  rcases (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he with
     (⟨hleft, hright⟩ | ⟨hright, hleft⟩)
   · have hrepr :
         f.1 =
@@ -1626,8 +1411,8 @@ private lemma shorePushforward_apply_of_mem_inducedEdgeFinset
     {f : (shoreContraction G S).edgeSet}
     (hf : Sym2.map (shoreProjection S) e.1 = f.1) :
     shorePushforward G S x f = x e := by
-  let u : S := ⟨e.1.out.1, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.1⟩
-  let v : S := ⟨e.1.out.2, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.2⟩
+  let u : S := ⟨e.1.out.1, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.1⟩
+  let v : S := ⟨e.1.out.2, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.2⟩
   -- Expand the pushforward sum and show every surviving summand comes from the same original edge.
   unfold shorePushforward
   refine (Finset.sum_eq_single_of_mem e (Finset.mem_univ _) ?_).trans ?_
@@ -1685,8 +1470,8 @@ private lemma shorePushforward_nonneg (S : Finset V) {x : G.edgeSet → ℝ}
   -- Every contracted coordinate is a finite sum of nonnegative original coordinates.
   exact Finset.sum_nonneg fun e _ ↦ by
     by_cases hmap : Sym2.map (shoreProjection S) e.1 = f.1
-    · simp [shorePushforward, hmap, hx e]
-    · simp [shorePushforward, hmap]
+    · simp [hmap, hx e]
+    · simp [hmap]
 
 /-- Away from the collapsed vertex, the shore projection bijects a
 set-preimage with the corresponding set of contracted vertices. -/
@@ -1748,10 +1533,10 @@ private lemma shorePushforward_memPerfectMatchingConstraintSet
     cases v with
     | none =>
         -- The collapsed degree equation is exactly tightness of the original shore cut.
-        convert! (shorePushforward_incidenceSum_none (G := G) S x).trans hcut using 2 <;> ext z <;> simp
+        convert! (shorePushforward_incidenceSum_none (G := G) S x).trans hcut using 2; ext z; simp
     | some v =>
         -- Retained vertices inherit their original degree equations unchanged.
-        convert! (shorePushforward_incidenceSum_some (G := G) S x v).trans (hx_degree v.1) using 2 <;> ext z <;> simp
+        convert! (shorePushforward_incidenceSum_some (G := G) S x v).trans (hx_degree v.1) using 2; ext z; simp
   · intro U hU
     by_cases hnone : none ∈ U
     · have htotalEven : Even (Nat.card (Option S)) := by
@@ -1900,7 +1685,7 @@ private lemma cutEdgeFinset_connectedComponentSupp_eq_empty
       ⟨v, hv, w, hw, hevw⟩
     have hvw : G.Adj v w := by
       rw [← G.mem_edgeSet]
-      simpa [hevw] using e.2
+      simp [hevw]
     -- Adjacency cannot cross between two distinct connected components.
     exact (hw ((C.mem_supp_congr_adj hvw).1 hv)).elim
   · simp
@@ -1926,6 +1711,7 @@ private def deleteVertsComponentShore (U : Set V)
     (C : (((⊤ : G.Subgraph).deleteVerts U).coe).ConnectedComponent) : Set V :=
   Subtype.val '' (C : Set ((⊤ : G.Subgraph).deleteVerts U).verts)
 
+omit [Fintype V] in
 /-- Every vertex coming from a deleted-graph component lies outside the
 deleted vertex set. -/
 private lemma mem_deleteVertsComponentShore_notMem
@@ -1943,7 +1729,7 @@ private lemma memCut_deleteVertsComponentShore
     {e : G.edgeSet} (he : e ∈ (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C))) :
     (e.1.out.1 ∈ deleteVertsComponentShore (G := G) U C ∧ e.1.out.2 ∈ U) ∨
       (e.1.out.2 ∈ deleteVertsComponentShore (G := G) U C ∧ e.1.out.1 ∈ U) := by
-  rcases (memCutEdgeFinsetEndpointsIff (G := G)
+  rcases (mem_cutEdgeFinset_endpoints_iff (G := G)
       (deleteVertsComponentShore (G := G) U C) e).1 he with
     (⟨h₁C, h₂C⟩ | ⟨h₂C, h₁C⟩)
   · by_cases h₂U : e.1.out.2 ∈ U
@@ -1955,7 +1741,7 @@ private lemma memCut_deleteVertsComponentShore
       obtain ⟨v, hv, hvEq⟩ := h₁C
       have hAdjG : G.Adj v.1 e.1.out.2 := by
         rw [← G.mem_edgeSet]
-        simpa [hvEq, e.1.out_eq] using e.2
+        simp [hvEq, e.1.out_eq]
       have hAdjDelete :
           ((⊤ : G.Subgraph).deleteVerts U).Adj v.1 e.1.out.2 := by
         rw [Subgraph.deleteVerts_adj]
@@ -1974,7 +1760,7 @@ private lemma memCut_deleteVertsComponentShore
       obtain ⟨v, hv, hvEq⟩ := h₂C
       have hAdjG : G.Adj e.1.out.1 v.1 := by
         rw [← G.mem_edgeSet]
-        simpa [hvEq, e.1.out_eq, Sym2.eq_swap] using e.2
+        simp [hvEq, e.1.out_eq]
       have hAdjDelete :
           ((⊤ : G.Subgraph).deleteVerts U).Adj e.1.out.1 v.1 := by
         rw [Subgraph.deleteVerts_adj]
@@ -1993,9 +1779,9 @@ private lemma deleteVertsComponentCut_subset_cut
   intro e he
   rcases memCut_deleteVertsComponentShore (G := G) C he with
     (⟨h₁C, h₂U⟩ | ⟨h₂C, h₁U⟩)
-  · exact (memCutEdgeFinsetEndpointsIff (G := G) U e).2 <|
+  · exact (mem_cutEdgeFinset_endpoints_iff (G := G) U e).2 <|
       Or.inr ⟨h₂U, mem_deleteVertsComponentShore_notMem (G := G) h₁C⟩
-  · exact (memCutEdgeFinsetEndpointsIff (G := G) U e).2 <|
+  · exact (mem_cutEdgeFinset_endpoints_iff (G := G) U e).2 <|
       Or.inl ⟨h₁U, mem_deleteVertsComponentShore_notMem (G := G) h₂C⟩
 
 /-- The deleted-component cuts are pairwise disjoint because each cut
@@ -2019,7 +1805,7 @@ private lemma deleteVertsComponentCuts_disjoint
     rcases h₁D with ⟨vD, hvD, hvDEq⟩
     have hvEq : vC = vD := by
       apply Subtype.ext
-      simpa [hvCEq, hvDEq]
+      simp [hvCEq, hvDEq]
     exact hCD (ConnectedComponent.eq_of_common_vertex hvC (hvEq ▸ hvD))
   · have h₂D : e.1.out.2 ∈ deleteVertsComponentShore (G := G) U D := by
       rcases memCut_deleteVertsComponentShore (G := G) D heD with
@@ -2030,7 +1816,7 @@ private lemma deleteVertsComponentCuts_disjoint
     rcases h₂D with ⟨vD, hvD, hvDEq⟩
     have hvEq : vC = vD := by
       apply Subtype.ext
-      simpa [hvCEq, hvDEq]
+      simp [hvCEq, hvDEq]
     exact hCD (ConnectedComponent.eq_of_common_vertex hvC (hvEq ▸ hvD))
 
 /-- The deleted-set cut is the disjoint union of the cuts of all
@@ -2048,7 +1834,7 @@ private lemma deleteVertsComponentCuts_biUnion_eq_cut
     rcases Finset.mem_biUnion.mp he with ⟨C, -, heC⟩
     exact deleteVertsComponentCut_subset_cut (G := G) C heC
   · intro he
-    rcases (memCutEdgeFinsetEndpointsIff (G := G) U e).1 he with
+    rcases (mem_cutEdgeFinset_endpoints_iff (G := G) U e).1 he with
       (⟨h₁U, h₂U⟩ | ⟨h₂U, h₁U⟩)
     · have h₂verts : e.1.out.2 ∈ ((⊤ : G.Subgraph).deleteVerts U).verts := by
         simpa [Subgraph.deleteVerts_verts] using h₂U
@@ -2061,7 +1847,7 @@ private lemma deleteVertsComponentCuts_biUnion_eq_cut
         intro h₁shore
         exact mem_deleteVertsComponentShore_notMem (G := G) h₁shore h₁U
       have heC : e ∈ (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C)) := by
-        exact (memCutEdgeFinsetEndpointsIff (G := G)
+        exact (mem_cutEdgeFinset_endpoints_iff (G := G)
           (deleteVertsComponentShore (G := G) U C) e).2 (Or.inr ⟨h₂shore, h₁not_shore⟩)
       exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_univ _, heC⟩
     · have h₁verts : e.1.out.1 ∈ ((⊤ : G.Subgraph).deleteVerts U).verts := by
@@ -2075,7 +1861,7 @@ private lemma deleteVertsComponentCuts_biUnion_eq_cut
         intro h₂shore
         exact mem_deleteVertsComponentShore_notMem (G := G) h₂shore h₂U
       have heC : e ∈ (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C)) := by
-        exact (memCutEdgeFinsetEndpointsIff (G := G)
+        exact (mem_cutEdgeFinset_endpoints_iff (G := G)
           (deleteVertsComponentShore (G := G) U C) e).2 (Or.inl ⟨h₁shore, h₂not_shore⟩)
       exact Finset.mem_biUnion.mpr ⟨C, Finset.mem_univ _, heC⟩
 
@@ -2121,7 +1907,7 @@ private lemma oddComponentsCutMass_le_deletedCard
       (∑ C ∈ oddCuts, (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C)).sum x) =
           ∑ C : K.coe.ConnectedComponent,
             if Odd C.supp.ncard then (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C)).sum x else 0 := by
-              simp [K, oddCuts, SimpleGraph.oddComponents, Finset.sum_filter]
+              simp [K, oddCuts, Finset.sum_filter]
       _ ≤ ∑ C : K.coe.ConnectedComponent,
             (G.cutEdgeFinset (deleteVertsComponentShore (G := G) U C)).sum x := by
               refine Finset.sum_le_sum ?_
@@ -2294,7 +2080,7 @@ private lemma degreeMapInjectiveOfNoProperTightOddShore
         by_cases hUComplProper : 1 < Uᶜ.ncard
         · let S : Finset V := U.toFinite.toFinset
           have hScoe : (S : Set V) = U := by
-            simp [S, Set.Finite.coe_toFinset]
+            simp [S]
           have hScard : S.card = U.ncard := by
             simpa [S, Set.toFinite_toFinset] using (Set.ncard_eq_toFinset_card' U).symm
           have hScomplCard : (Finset.univ \ S).card = Uᶜ.ncard := by
@@ -2401,7 +2187,7 @@ private lemma existsProperTightOddShoreOfPositiveNonintegralExtremePoint
   have hV : Even (Fintype.card V) :=
     even_card_of_memPerfectMatchingConstraintSet (G := G) hxPerfect
   by_contra hNoTightExists
-  push_neg at hNoTightExists
+  push Not at hNoTightExists
   -- A feasible perfect-constraint point gives a genuine perfect matching once Tutte violators are
   -- excluded, so the remaining contradiction is purely degree-map injectivity.
   rcases exists_isPerfectMatching_of_mem_perfectMatchingConstraintSet
@@ -2428,12 +2214,13 @@ private lemma existsProperTightOddShoreOfPositiveNonintegralExtremePoint
   have hxEq :
       x = M.edgeIncidenceVector ℝ := by
     apply hInjective
-    simpa [hxDegree, hMDegree]
+    simp [hxDegree, hMDegree]
   have hInt :
       x ∈ Set.range (fun z : G.edgeSet → ℤ ↦ Int.cast ∘ z) := by
     simpa [hxEq] using Subgraph.edgeIncidenceVector_mem_integerRange (G := G) M
   exact hx_not_int hInt
 
+omit [Fintype V] in
 /-- Deleting the two endpoints of one matched edge preserves the
 matching property on the remaining vertices. -/
 private lemma isMatching_deleteVerts_toEdge
@@ -2452,7 +2239,7 @@ private lemma isMatching_deleteVerts_toEdge
     let w' : V := Sym2.Mem.other hw_mem
     have hw_adj : H.Adj w w' := by
       -- The deleted edge still witnesses the unique partner of any endpoint it contains.
-      exact Subgraph.mem_edgeSet.1 (by simpa [e₀, w', Sym2.other_spec hw_mem] using e₀.2)
+      exact Subgraph.mem_edgeSet.1 (by simp [w'])
     have hu_eq : u = w' := by
       -- Both `u` and the opposite endpoint of the deleted edge are adjacent to `w`.
       exact hH.eq_of_adj_left huw.symm hw_adj
@@ -2468,6 +2255,7 @@ private lemma isMatching_deleteVerts_toEdge
     rw [Subgraph.deleteVerts_adj] at huy
     exact huniqw y huy.2.2.2.2
 
+omit [Fintype V] in
 /-- Deleting the unique boundary edge of a contracted perfect matching
 does not change any internal contracted edge coordinate. -/
 private lemma deleteBoundaryPerfectMatchingIncidence_eq_of_notMemIncidenceNone
@@ -2490,7 +2278,7 @@ private lemma deleteBoundaryPerfectMatchingIncidence_eq_of_notMemIncidenceNone
       have hxAdjF : M.Adj x (Sym2.Mem.other hxF) := by
         exact Subgraph.mem_edgeSet.1 (by simpa [Sym2.other_spec hxF] using hfM)
       have hxAdj₀ : M.Adj x (Sym2.Mem.other hxU) := by
-        exact Subgraph.mem_edgeSet.1 (by simpa [e₀, Sym2.other_spec hxU] using e₀.2)
+        exact Subgraph.mem_edgeSet.1 (by simp [e₀])
       have hother_eq : Sym2.Mem.other hxF = Sym2.Mem.other hxU := by
         exact hM.1.eq_of_adj_left hxAdjF hxAdj₀
       have hval_eq : f.1 = (e₀ : Sym2 (Option S)) := by
@@ -2571,11 +2359,11 @@ private lemma boundaryEdgeWeightSum_eq_shorePushforward_apply
         have hcanon : (⟨s(none, other), (M i).adj_sub hf_adj⟩ :
             (shoreContraction G S).edgeSet) = f := by
           apply Subtype.ext
-          simpa [other] using Sym2.other_spec hnone_mem
+          simp [other]
         exact hEq (hto.trans hcanon)
       simp [SimpleGraph.Subgraph.edgeIncidenceVector_apply, hEq, hf_not_mem]
   have hcoord :=
-    weightedSumApply (G := shoreContraction G S) w
+    weighted_sum_apply (G := shoreContraction G S) w
       (fun i ↦ (M i).edgeIncidenceVector ℝ) hsum f
   calc
     (Finset.univ.filter (fun i ↦ boundaryEdge i = f)).sum w =
@@ -2588,6 +2376,7 @@ private lemma boundaryEdgeWeightSum_eq_shorePushforward_apply
           by_cases hEq : boundaryEdge i = f <;> simp [hEq]
     _ = shorePushforward G S x f := hcoord
 
+omit [Fintype V] in
 /-- On retained vertices, adjacency in the shore contraction is exactly
 the original adjacency. -/
 private lemma shoreContraction_adj_some_some_iff (S : Finset V) {u v : S} :
@@ -2624,11 +2413,11 @@ shore contraction. -/
 private lemma projectedInducedEdge_mem_edgeSet
     {S : Finset V} {e : G.edgeSet} (he : e ∈ (G.inducedEdgeCoordFinset (S : Set V))) :
     Sym2.map (shoreProjection S) e.1 ∈ (shoreContraction G S).edgeSet := by
-  let u : S := ⟨e.1.out.1, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.1⟩
-  let v : S := ⟨e.1.out.2, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.2⟩
+  let u : S := ⟨e.1.out.1, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.1⟩
+  let v : S := ⟨e.1.out.2, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.2⟩
   have hAdj : G.Adj e.1.out.1 e.1.out.2 := by
     rw [← G.mem_edgeSet]
-    simpa [e.1.out_eq] using e.2
+    simp [e.1.out_eq]
   have hMapAdj : (shoreContraction G S).Adj (some u) (some v) := by
     exact (shoreContraction_adj_some_some_iff (G := G) S).2 (by simpa [u, v] using hAdj)
   -- Normalize the projected internal edge to the canonical `some-some` edge of the contraction.
@@ -2672,6 +2461,7 @@ private lemma shoreInternalLift_adj_sub (S : Finset V) {D : (shoreContraction G 
     (shoreContraction_adj_some_some_iff (G := G) S
       (u := ⟨u, hu⟩) (v := ⟨v, hv⟩)).1 (D.adj_sub hAdj)
 
+omit [Fintype V] in
 /-- The lifted adjacency predicate records the left endpoint as a lifted
 vertex. -/
 private lemma shoreInternalLift_edge_vert (S : Finset V) {D : (shoreContraction G S).Subgraph}
@@ -2684,12 +2474,14 @@ private lemma shoreInternalLift_edge_vert (S : Finset V) {D : (shoreContraction 
   -- The lifted edge still certifies that its first endpoint is present.
   exact ⟨hu, D.edge_vert hAdj⟩
 
+omit [Fintype V] in
 /-- The lifted adjacency predicate is symmetric. -/
 private lemma shoreInternalLift_symm (S : Finset V) (D : (shoreContraction G S).Subgraph) :
-    Symmetric
+    Std.Symm
       (fun u v : V ↦
         ∃ hu : u ∈ S, ∃ hv : v ∈ S,
           D.Adj (some ⟨u, hu⟩) (some ⟨v, hv⟩)) := by
+  constructor
   intro u v h
   -- Reverse the contracted adjacency and swap the shore witnesses.
   rcases h with ⟨hu, hv, hAdj⟩
@@ -2704,7 +2496,7 @@ private def shoreInternalLift (S : Finset V) (D : (shoreContraction G S).Subgrap
         D.Adj (some ⟨u, hu⟩) (some ⟨v, hv⟩)
     adj_sub := shoreInternalLift_adj_sub (G := G) S
     edge_vert := shoreInternalLift_edge_vert (G := G) S
-    symm := ⟨shoreInternalLift_symm (G := G) S D⟩ }
+    symm := shoreInternalLift_symm (G := G) S D }
 
 /-- Every lifted vertex of `shoreInternalLift S D` still lies on the
 retained shore `S`. -/
@@ -2751,6 +2543,7 @@ private lemma shoreInternalLift_not_mem_verts_of_notMem {S : Finset V}
   have hEq : (⟨v, hv⟩ : S) = ⟨v, hv'⟩ := Subtype.ext rfl
   exact hnot (hEq ▸ hvD)
 
+omit [Fintype V] in
 /-- Gluing two shore matchings with a cut edge stays a matching provided
 the supports lie on complementary shores and omit the cut endpoints. -/
 private lemma gluedMatchingOfSplitSupports_isMatching
@@ -2827,9 +2620,9 @@ private lemma shoreInternalLift_incidence_eq_of_memInducedEdgeFinset
     (shoreInternalLift (G := G) S D).edgeIncidenceVector ℝ e =
       D.edgeIncidenceVector ℝ f := by
   let u : S :=
-    ⟨e.1.out.1, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.1⟩
+    ⟨e.1.out.1, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.1⟩
   let v : S :=
-    ⟨e.1.out.2, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.2⟩
+    ⟨e.1.out.2, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.2⟩
   have hrepr : f.1 = s((some u), (some v)) := by
     -- Normalize the projected internal edge to the retained `some-some` form.
     calc
@@ -2875,9 +2668,9 @@ private lemma shoreInternalLift_deleteBoundary_incidence_eq_of_memInducedEdgeFin
               Set (Option S))))).edgeIncidenceVector ℝ e =
       M.edgeIncidenceVector ℝ f := by
   let u : S :=
-    ⟨e.1.out.1, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.1⟩
+    ⟨e.1.out.1, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.1⟩
   let v : S :=
-    ⟨e.1.out.2, (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he |>.2⟩
+    ⟨e.1.out.2, (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he |>.2⟩
   have hfnone : none ∉ (f : Sym2 (Option S)) := by
     -- An internal edge projects to a `some-some` edge, so it avoids the collapsed vertex.
     have hrepr : f.1 = s((some u), (some v)) := by
@@ -2906,6 +2699,7 @@ private lemma shoreInternalLift_deleteBoundary_incidence_eq_of_memInducedEdgeFin
           exact deleteBoundaryPerfectMatchingIncidence_eq_of_notMemIncidenceNone
             (G := G) hM hfnone
 
+omit [Fintype V] in
 /-- The two chosen representatives of a graph edge are adjacent. -/
 private lemma outEndpointsAdj (e : G.edgeSet) : G.Adj e.1.out.1 e.1.out.2 := by
   apply G.mem_edgeSet.mp
@@ -2942,7 +2736,7 @@ private lemma gluedShoreMatching_isMatching
       ((Set.inclusion MR.edgeSet_subset (hMR.1.toEdge ⟨none, hMR.2 none⟩))).1 =
         Sym2.map (shoreProjection (Finset.univ \ S)) e.1) :
     (gluedShoreMatching (G := G) S e ML hML MR hMR).IsMatching := by
-  rcases (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) e).1 he with
+  rcases (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) e).1 he with
     (⟨huS, hvS⟩ | ⟨hvS, huS⟩)
   · let DL : (shoreContraction G S).Subgraph :=
       ML.deleteVerts
@@ -3161,7 +2955,7 @@ private lemma gluedShoreMatching_incidenceLeft
     have hgT :
         g.1.out.1 ∈ (((Finset.univ \ S : Finset V) : Set V)) := by
       exact shoreInternalLift_verts_subset (G := G) (Finset.univ \ S) DR hgVert
-    exact (Finset.mem_sdiff.mp hgT).2 ((memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) g).1 hg).1
+    exact (Finset.mem_sdiff.mp hgT).2 ((mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) g).1 hg).1
   have hEnot :
       g.1 ∉ (G.subgraphOfAdj (v := e.1.out.1) (w := e.1.out.2) (outEndpointsAdj G e)).edgeSet := by
     -- The glued singleton cut edge is not internal to `S`.
@@ -3169,14 +2963,14 @@ private lemma gluedShoreMatching_incidenceLeft
     have hge : g = e := by
       apply Subtype.ext
       exact (Set.mem_singleton_iff.mp (SimpleGraph.edgeSet_subgraphOfAdj _ ▸ hgE)).trans e.1.out_eq
-    exact notMemCutEdgeFinsetOfMemInducedEdgeFinset (G := G) hg (hge ▸ he)
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hg (hge ▸ he)
   calc
     (gluedShoreMatching (G := G) S e ML hML MR hMR).edgeIncidenceVector ℝ g =
         (shoreInternalLift (G := G) S DL).edgeIncidenceVector ℝ g := by
           -- Once the other two pieces vanish on `g`, only the left deleted lift remains.
           have hne : g.1 ≠ s(e.1.out.1, e.1.out.2) := fun eq => hEnot (by simpa using eq)
           simp [hne, gluedShoreMatching, DL, DR, R, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-            SimpleGraph.Subgraph.edgeSet_sup, hRnot, hEnot]
+            SimpleGraph.Subgraph.edgeSet_sup, hRnot]
     _ = ML.edgeIncidenceVector ℝ f := by
           exact shoreInternalLift_deleteBoundary_incidence_eq_of_memInducedEdgeFinset
             (G := G) (M := ML) hML hg hf
@@ -3211,7 +3005,7 @@ private lemma gluedShoreMatching_incidenceRight
     have hgS :
         g.1.out.1 ∈ (S : Set V) := by
       exact shoreInternalLift_verts_subset (G := G) S DL hgVert
-    exact (Finset.mem_sdiff.mp (((memInducedEdgeFinsetEndpointsIff
+    exact (Finset.mem_sdiff.mp (((mem_inducedEdgeFinset_endpoints_iff
       (G := G) (((Finset.univ \ S : Finset V) : Set V)) g).1 hg).1)).2 hgS
   have hEnot :
       g.1 ∉ (G.subgraphOfAdj (v := e.1.out.1) (w := e.1.out.2) (outEndpointsAdj G e)).edgeSet := by
@@ -3223,14 +3017,14 @@ private lemma gluedShoreMatching_incidenceRight
     have heCompl : e ∈ (G.cutEdgeFinset (((Finset.univ \ S : Finset V) : Set V))) := by
       rw [show ((Finset.univ \ S : Finset V) : Set V) = (S : Set V)ᶜ by ext v; simp, cutEdgeFinset_compl]
       exact he
-    exact notMemCutEdgeFinsetOfMemInducedEdgeFinset (G := G) hg (hge ▸ heCompl)
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hg (hge ▸ heCompl)
   calc
     (gluedShoreMatching (G := G) S e ML hML MR hMR).edgeIncidenceVector ℝ g =
         (shoreInternalLift (G := G) (Finset.univ \ S) DR).edgeIncidenceVector ℝ g := by
           -- Once the left lift and the singleton cut vanish, the right deleted lift remains.
           have hne : g.1 ≠ s(e.1.out.1, e.1.out.2) := fun eq => hEnot (by simpa using eq)
           simp [hne, gluedShoreMatching, DL, DR, L, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-            SimpleGraph.Subgraph.edgeSet_sup, hLnot, hEnot]
+            SimpleGraph.Subgraph.edgeSet_sup, hLnot]
     _ = MR.edgeIncidenceVector ℝ f := by
           exact shoreInternalLift_deleteBoundary_incidence_eq_of_memInducedEdgeFinset
             (G := G) (M := MR) hMR hg hf
@@ -3261,8 +3055,8 @@ private lemma gluedShoreMatching_incidenceCut
       have hr : s(g.1.out.1, g.1.out.2) = g.1 := g.1.out_eq
       rw [← hr] at hgL
       rcases (Subgraph.mem_edgeSet.1 hgL) with ⟨hu, hv, _⟩
-      exact (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) g).2 ⟨hu, hv⟩
-    exact notMemCutEdgeFinsetOfMemInducedEdgeFinset (G := G) hgInd hg
+      exact (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) g).2 ⟨hu, hv⟩
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hgInd hg
   have hRnot :
       g.1 ∉ (shoreInternalLift (G := G) (Finset.univ \ S) DR).edgeSet := by
     -- The right deleted lift only contains edges internal to the complementary shore.
@@ -3272,12 +3066,12 @@ private lemma gluedShoreMatching_incidenceCut
       have hr : s(g.1.out.1, g.1.out.2) = g.1 := g.1.out_eq
       rw [← hr] at hgR
       rcases (Subgraph.mem_edgeSet.1 hgR) with ⟨hu, hv, _⟩
-      exact (memInducedEdgeFinsetEndpointsIff
+      exact (mem_inducedEdgeFinset_endpoints_iff
         (G := G) (((Finset.univ \ S : Finset V) : Set V)) g).2 ⟨hu, hv⟩
     have hgCompl : g ∈ (G.cutEdgeFinset (((Finset.univ \ S : Finset V) : Set V))) := by
       rw [show ((Finset.univ \ S : Finset V) : Set V) = (S : Set V)ᶜ by ext v; simp, cutEdgeFinset_compl]
       exact hg
-    exact notMemCutEdgeFinsetOfMemInducedEdgeFinset (G := G) hgInd hgCompl
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hgInd hgCompl
   by_cases hge : g = e
   · subst hge
     -- On the glued edge itself, only the singleton cut piece survives.
@@ -3291,7 +3085,7 @@ private lemma gluedShoreMatching_incidenceCut
       exact (Set.mem_singleton_iff.mp (SimpleGraph.edgeSet_subgraphOfAdj _ ▸ hgE)).trans e.1.out_eq
     -- Away from the glued edge, all three pieces vanish on the cut.
     simp [gluedShoreMatching, DL, DR, SimpleGraph.Subgraph.edgeIncidenceVector_apply,
-      SimpleGraph.Subgraph.edgeSet_sup, hLnot, hRnot, hEnot, hge]
+      SimpleGraph.Subgraph.edgeSet_sup, hLnot, hRnot, hge]
     exact fun eq => hge (Subtype.ext (eq.trans e.1.out_eq))
 
 /-- Once both complementary shore contractions are decomposed into
@@ -3455,8 +3249,8 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 intro j hj
                 by_cases hEq : boundaryRight j =
                     projectedCutEdge (G := G) (Finset.univ \ S) e heR
-                · simp only [compatRight, dite_eq_left heR, hEq, ite_true, ite_false]
-                · simp only [compatRight, dite_eq_left heR, hEq, ite_true, ite_false]
+                · simp only [compatRight, dite_eq_left heR, hEq, ite_true]
+                · simp only [compatRight, dite_eq_left heR, hEq, ite_false]
         _ = 1 := hfiber
         _ = if e ∈ (G.cutEdgeFinset (S : Set V)) then 1 else 0 := by simp [he]
     · have heR :
@@ -3564,21 +3358,18 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
             0 < shorePushforward G S x (boundaryLeft i) :=
           shorePushforward_pos_of_eq_projectedEdge (G := G) (S := S) (x := x) hx_pos
             (e := e) (f := boundaryLeft i) (by
-              simpa [hLi] using
-                (projectedCutEdge_val (G := G) (S := S) (e := e) he).symm)
+              simp [hLi])
           have hposR :
               0 < shorePushforward G (Finset.univ \ S) x (boundaryRight j) :=
             shorePushforward_pos_of_eq_projectedEdge (G := G) (S := Finset.univ \ S) (x := x)
               hx_pos (e := e) (f := boundaryRight j) (by
-                simpa [hRj] using
-                  (projectedCutEdge_val (G := G) (S := Finset.univ \ S) (e := e)
-                    (hcutCompl he)).symm)
+                simp [hRj])
           have hleft_nonneg : 0 ≤ compatLeft i e := by
             simpa only [compatLeft, dite_eq_left he, ite_eq_left hLi] using div_nonneg (hwL_nonneg i) hposL.le
           have hright_nonneg : 0 ≤ compatRight j e := by
             simpa only [compatRight, dite_eq_left (hcutCompl he), ite_eq_left hRj] using div_nonneg (hwR_nonneg j) hposR.le
           exact mul_nonneg (mul_nonneg hleft_nonneg (le_of_lt (hx_pos e))) hright_nonneg
-        · simp [μ, compatLeft, compatRight, he, hLi, hRj]
+        · simp [μ, compatLeft, compatRight, hRj]
       · simp [μ, compatLeft, compatRight, he, hLi]
     · simp [μ, compatLeft, compatRight, he]
   · simp only [Fintype.sum_prod_type]
@@ -3646,9 +3437,9 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                 exact gluedShoreMatching_incidenceCut (G := G) (hML := hMLPerfect i)
                   (hMR := hMRPerfect j) hgCut
               simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-            · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
-          · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
-        · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
+            · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul]
+          · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul]
+        · simp only [μ, compatLeft, dite_eq_right he, zero_mul]
       -- On a cut edge, only the slice indexed by that same original cut edge survives.
       calc
         ∑ a : G.edgeSet × ιL × ιR, μ a * z a g =
@@ -3675,11 +3466,11 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
               simp
         _ = x g := by
               simp [hcompatLeftFiber, hcompatRightFiber, hgCut]
-    · have hsame := mt (memCutEdgeFinsetEndpointsIff (G := G) (S : Set V) g).2 hgCut
+    · have hsame := mt (mem_cutEdgeFinset_endpoints_iff (G := G) (S : Set V) g).2 hgCut
       by_cases hgLeft₁ : g.1.out.1 ∈ (S : Set V)
       · have hgLeft₂ : g.1.out.2 ∈ (S : Set V) := Classical.byContradiction (fun hn => hsame (Or.inl ⟨hgLeft₁, hn⟩))
         have hgLeft : g ∈ (G.inducedEdgeCoordFinset (S : Set V)) :=
-          (memInducedEdgeFinsetEndpointsIff (G := G) (S : Set V) g).2 ⟨hgLeft₁, hgLeft₂⟩
+          (mem_inducedEdgeFinset_endpoints_iff (G := G) (S : Set V) g).2 ⟨hgLeft₁, hgLeft₂⟩
         let fg : (shoreContraction G S).edgeSet := projectedInducedEdge (G := G) S g hgLeft
         have hzCoord :
             ∀ e : G.edgeSet, ∀ i : ιL, ∀ j : ιR,
@@ -3697,18 +3488,16 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                     (ML i).edgeIncidenceVector ℝ fg := by
                   exact gluedShoreMatching_incidenceLeft (G := G) (hML := hMLPerfect i)
                     (hMR := hMRPerfect j) he hgLeft (by
-                      simpa [fg] using
-                        (projectedInducedEdge_val (G := G) (S := S) (e := g) hgLeft).symm)
+                      simp [fg])
                 simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
-            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
-          · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
+              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul]
+            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul]
+          · simp only [μ, compatLeft, dite_eq_right he, zero_mul]
         have hfg :
             shorePushforward G S x fg = x g := by
           exact shorePushforward_apply_of_mem_inducedEdgeFinset (G := G) (x := x) hgLeft
             (by
-              simpa [fg] using
-                (projectedInducedEdge_val (G := G) (S := S) (e := g) hgLeft).symm)
+              simp [fg])
         -- On internal left edges, the glued barycenter collapses to the left contracted barycenter.
         calc
           ∑ a : G.edgeSet × ιL × ιR, μ a * z a g =
@@ -3734,7 +3523,7 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                   rw [Finset.mul_sum]
                   refine Finset.sum_congr rfl ?_
                   intro j hj
-                  simp [μ] <;> ring
+                  simp [μ]
           _ = ∑ e : G.edgeSet, ∑ i : ιL,
                 compatLeft i e * x e *
                   (ML i).edgeIncidenceVector ℝ fg := by
@@ -3767,13 +3556,13 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                   intro i hi
                   ring
           _ = shorePushforward G S x fg := by
-                exact weightedSumApply (G := shoreContraction G S) wL
+                exact weighted_sum_apply (G := shoreContraction G S) wL
                   (fun i ↦ (ML i).edgeIncidenceVector ℝ) hsumL' fg
           _ = x g := hfg
       · have hgLeft₂ : g.1.out.2 ∉ (S : Set V) := fun hm => hsame (Or.inr ⟨hm, hgLeft₁⟩)
         have hgRight :
           g ∈ (G.inducedEdgeCoordFinset (((Finset.univ \ S : Finset V) : Set V))) :=
-          (memInducedEdgeFinsetEndpointsIff
+          (mem_inducedEdgeFinset_endpoints_iff
             (G := G) (((Finset.univ \ S : Finset V) : Set V)) g).2
             ⟨by simpa using hgLeft₁, by simpa using hgLeft₂⟩
         let fg : (shoreContraction G (Finset.univ \ S)).edgeSet :=
@@ -3794,19 +3583,16 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                     (MR j).edgeIncidenceVector ℝ fg := by
                   exact gluedShoreMatching_incidenceRight (G := G) (hML := hMLPerfect i)
                     (hMR := hMRPerfect j) he hgRight (by
-                      simpa [fg] using
-                        (projectedInducedEdge_val (G := G) (S := Finset.univ \ S) (e := g)
-                          hgRight).symm)
+                      simp [fg])
                 simp [z, he, hLi, hRj, μ, hglue, -Subgraph.edgeIncidenceVector_apply]
-              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul, ite_self]
-            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul, mul_zero, ite_self]
-          · simp only [μ, compatLeft, dite_eq_right he, zero_mul, mul_zero, ite_self]
+              · simp only [μ, compatRight, dite_eq_left (hcutCompl he), ite_eq_right hRj, mul_zero, zero_mul]
+            · simp only [μ, compatLeft, dite_eq_left he, ite_eq_right hLi, zero_mul]
+          · simp only [μ, compatLeft, dite_eq_right he, zero_mul]
         have hfg :
             shorePushforward G (Finset.univ \ S) x fg = x g := by
           exact shorePushforward_apply_of_mem_inducedEdgeFinset (G := G) (x := x) hgRight
             (by
-              simpa [fg] using
-                (projectedInducedEdge_val (G := G) (S := Finset.univ \ S) (e := g) hgRight).symm)
+              simp [fg])
         -- On internal right edges, the barycenter collapses to the right contracted barycenter.
         calc
           ∑ a : G.edgeSet × ιL × ιR, μ a * z a g =
@@ -3873,7 +3659,7 @@ private lemma memMatchingPolytopeOfComplementaryShorePushforwards
                   intro j hj
                   ring
           _ = shorePushforward G (Finset.univ \ S) x fg := by
-                exact weightedSumApply (G := shoreContraction G (Finset.univ \ S)) wR
+                exact weighted_sum_apply (G := shoreContraction G (Finset.univ \ S)) wR
                   (fun j ↦ (MR j).edgeIncidenceVector ℝ)
                   hsumR' fg
           _ = x g := hfg

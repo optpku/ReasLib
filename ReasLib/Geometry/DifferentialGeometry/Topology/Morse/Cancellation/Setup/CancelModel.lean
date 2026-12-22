@@ -644,9 +644,9 @@ theorem morseNorm_eq_abs_uq {y : Fin n → ℝ} (hv : posPart hk y = 0) :
   simp
 
 theorem negPart_e₀ : negPart hk (e₀ hk hk1) = EuclideanSpace.single ⟨0, by omega⟩ (1 : ℝ) :=
-  negPart_recombine hk _ _
+  Morse.CellAttachment.negPart_recombine hk _ _
 
-theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := posPart_recombine hk _ _
+theorem posPart_e₀ : posPart hk (e₀ hk hk1) = 0 := Morse.CellAttachment.posPart_recombine hk _ _
 
 theorem uq_e₀ : uq hk hk1 (e₀ hk hk1) = 1 := by
   rw [uq_apply, negPart_e₀]
@@ -985,11 +985,6 @@ def dotL (z : Fin n → ℝ) : (Fin n → ℝ) →L[ℝ] ℝ :=
 
 theorem dotL_apply (z w : Fin n → ℝ) : dotL z w = dot z w := rfl
 
-theorem morseNorm_smul (a : ℝ) (y : Fin n → ℝ) : morseNorm n (a • y) = |a| * morseNorm n y := by
-  change ‖(EuclideanSpace.equiv (Fin n) ℝ).symm (a • y)‖ = _
-  rw [map_smul, norm_smul, Real.norm_eq_abs]
-  rfl
-
 theorem morseNorm_pos {y : Fin n → ℝ} (hy : y ≠ 0) : 0 < morseNorm n y :=
   lt_of_le_of_ne (morseNorm_nonneg y) (Ne.symm (mt (morseNorm_eq_zero_iff y).1 hy))
 
@@ -1004,7 +999,7 @@ theorem axialDefectDeriv_apply (e₁ y w : Fin n → ℝ) :
 
 theorem axialDefect_smul (e₁ : Fin n → ℝ) {t : ℝ} (ht : 0 < t) (y : Fin n → ℝ) :
     axialDefect e₁ (t • y) = axialDefect e₁ y := by
-  rw [axialDefect, axialDefect, axial_smul, morseNorm_smul, abs_of_pos ht]
+  rw [axialDefect, axialDefect, axial_smul, ModelField.morseNorm_smul, abs_of_pos ht]
   by_cases hy : morseNorm n y = 0
   · rw [hy]; simp
   · rw [mul_div_mul_left _ _ ht.ne']

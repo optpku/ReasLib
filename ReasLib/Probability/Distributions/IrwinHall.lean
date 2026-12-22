@@ -13,7 +13,7 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.Instances.NNReal.Lemmas
-import ReasLib.MeasureTheory.Measure.Simplex
+import all ReasLib.MeasureTheory.Measure.Simplex
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Tactic.Linarith
@@ -38,14 +38,6 @@ noncomputable section
 
 namespace ProbabilityTheory
 
-/-- The finite-prefix sum map on `Fin n → ℝ` is measurable. -/
-private theorem prefixSum_measurable (n : ℕ) :
-    Measurable (fun z : Fin n → ℝ ↦ ∑ i, z i) := by
-  -- Proof comment: a finite sum of measurable coordinate projections is measurable.
-  refine Finset.measurable_sum Finset.univ ?_
-  intro i hi
-  exact measurable_pi_apply i
-
 /-- The finite product of the restricted unit-interval measures is
 ambient Lebesgue measure restricted to the cube `[0,1]^m`. -/
 private theorem unitIntervalPi_eq_volumeRestrictCube (m : ℕ) :
@@ -68,100 +60,6 @@ private theorem unitIntervalPi_eq_volumeRestrictCube (m : ℕ) :
     _ = (volume : Measure (Fin m → ℝ)).restrict (Set.Icc (fun _ ↦ 0) (fun _ ↦ 1)) := by
           rw [← MeasureTheory.volume_pi]
           simp [Set.pi_univ_Icc]
-
-/-- The sum of the subset-indicator vector on `Fin m` is the
-cardinality of the subset. -/
-private theorem indicatorFinsetOne_sum (m : ℕ) (s : Finset (Fin m)) :
-    ∑ i : Fin m, (if i ∈ s then (1 : ℝ) else 0) = s.card := by
-  -- Proof comment: extending the constant function `1` by zero outside `s` turns the full
-  -- `Fin m`-sum into the sum over the finite subset itself.
-  rw [Finset.sum_ite_mem_eq]
-  simp
-
-/-- Translating by the subset-indicator vector identifies the
-intersection of the positive simplex with the coordinate constraints `1 ≤ z i` for `i ∈ s` with a
-smaller-threshold positive simplex. -/
-private theorem positiveSimplex_shift_preimage
-    (m : ℕ) (s : Finset (Fin m)) (t : ℝ) :
-    let simplex : ℝ → Set (Fin m → ℝ) :=
-      fun a ↦ {z : Fin m → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ a}
-    (fun z : Fin m → ℝ ↦ z + fun i ↦ if i ∈ s then 1 else 0) ⁻¹'
-        (simplex t ∩ ⋂ i ∈ s, {z : Fin m → ℝ | 1 ≤ z i}) =
-      simplex (t - (s.card : ℝ)) := by
-  dsimp
-  ext z
-  constructor
-  · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
-    rcases hz with ⟨hz_simplex, hz_lower⟩
-    constructor
-    · intro i
-      by_cases hi : i ∈ s
-      · -- Proof comment: on the constrained coordinates, subtracting the unit shift keeps the
-        -- point nonnegative because the translated point lies in `{z | 1 ≤ z i}`.
-        have hcoord : 1 ≤ z i + 1 := by
-          simpa [hi] using hz_lower i hi
-        linarith
-      · -- Proof comment: outside `s`, the translation does not change the coordinate.
-        simpa [hi] using hz_simplex.1 i
-    · -- Proof comment: the shift adds exactly `s.card` to the total sum, so the threshold drops
-      -- from `t` to `t - s.card`.
-      have hsum_le : ∑ i, (z i + if i ∈ s then 1 else 0) ≤ t := hz_simplex.2
-      have hsum_split :
-          ∑ i, (z i + if i ∈ s then 1 else 0) =
-            ∑ i, z i + ∑ i : Fin m, (if i ∈ s then (1 : ℝ) else 0) := by
-        simp [Finset.sum_add_distrib]
-      rw [hsum_split, indicatorFinsetOne_sum] at hsum_le
-      linarith
-  · intro hz
-    simp only [Set.mem_preimage, Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_iInter] at hz ⊢
-    rcases hz with ⟨hz_nonneg, hz_sum⟩
-    constructor
-    · constructor
-      · intro i
-        by_cases hi : i ∈ s
-        · -- Proof comment: on coordinates in `s`, translation adds `1` to a nonnegative entry.
-          have hz_i : 0 ≤ z i := hz_nonneg i
-          have : 0 ≤ z i + 1 := by
-            linarith
-          simpa [hi] using this
-        · -- Proof comment: outside `s`, the translated point has the original coordinate.
-          simpa [hi] using hz_nonneg i
-      · -- Proof comment: adding the indicator vector raises the total sum by exactly `s.card`,
-        -- so the translated point stays below the original threshold `t`.
-        have hsum_split :
-            ∑ i, (z i + if i ∈ s then 1 else 0) =
-              ∑ i, z i + ∑ i : Fin m, (if i ∈ s then (1 : ℝ) else 0) := by
-          simp [Finset.sum_add_distrib]
-        rw [hsum_split, indicatorFinsetOne_sum]
-        linarith
-    · intro i hi
-      -- Proof comment: every shifted coordinate in `s` is at least `1` because the unshifted
-      -- coordinate is nonnegative.
-      have hz_i : 0 ≤ z i := hz_nonneg i
-      have : 1 ≤ z i + 1 := by
-        linarith
-      simpa [hi] using this
-
-/-- A translated simplex intersection has the same Lebesgue measure as
-the smaller-threshold simplex obtained by subtracting the indicator-vector shift. -/
-private theorem positiveSimplexShift_real
-    (m : ℕ) (s : Finset (Fin m)) (t : ℝ) :
-    volume.real
-        ({z : Fin m → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t} ∩
-          ⋂ i ∈ s, {z : Fin m → ℝ | 1 ≤ z i}) =
-      volume.real {z : Fin m → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t - (s.card : ℝ)} := by
-  -- Proof comment: translating by the subset-indicator vector preserves Lebesgue measure on
-  -- `ℝ^m`, and the previous set-level lemma identifies the translated preimage with the smaller
-  -- simplex.
-  rw [measureReal_def]
-  rw [← measure_preimage_add_right
-    (volume : Measure (Fin m → ℝ))
-    (fun i : Fin m ↦ if i ∈ s then 1 else 0)
-    ({z : Fin m → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ t} ∩
-      ⋂ i ∈ s, {z : Fin m → ℝ | 1 ≤ z i})]
-  rw [positiveSimplex_shift_preimage]
-  rw [measureReal_def]
 
 /-- The open unit cube is the complement of the union of the
 coordinatewise bad half-spaces `{z | 1 ≤ z i}`. -/
@@ -230,7 +128,7 @@ private theorem unitIntervalPrefixSumSublevel_real_as_simplexMeasureSum (m : ℕ
   let bad : Fin m → Set (Fin m → ℝ) := fun i ↦ {z : Fin m → ℝ | 1 ≤ z i}
   let μ : Measure (Fin m → ℝ) := (volume : Measure (Fin m → ℝ)).restrict simplex
   have hprefixMeas : MeasurableSet {z : Fin m → ℝ | ∑ i, z i ≤ (t : ℝ)} :=
-    (prefixSum_measurable m) measurableSet_Iic
+    (MeasureTheory.measurable_fin_sum_apply m) measurableSet_Iic
   have hbadMeas : ∀ i : Fin m, MeasurableSet (bad i) := by
     -- Proof comment: each bad-coordinate half-space is a measurable coordinate projection
     -- preimage of `Ici 1`.
@@ -416,7 +314,7 @@ private theorem unitIntervalPrefixSumSublevel_real_as_simplexMeasureSum (m : ℕ
             _ =
                 volume.real
                   {z : Fin m → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ (t : ℝ) - s.card} := by
-                  simpa [simplex] using positiveSimplexShift_real m s (t : ℝ)
+                  simpa [simplex] using MeasureTheory.volumeReal_positiveSimplex_shift m s (t : ℝ)
     _ =
         ∑ k ∈ Finset.range (m + 1),
           (Nat.choose m k : ℝ) *

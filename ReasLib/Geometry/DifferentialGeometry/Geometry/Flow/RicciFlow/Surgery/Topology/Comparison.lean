@@ -14,6 +14,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ThreeManifold.Stage
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Homology
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticNeckChildCore
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPersistence
 
 noncomputable section
 
@@ -23,21 +24,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
-
-alias sphereTwo_connectedSpace := _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.sphere_connectedSpace
-
-theorem riemannianCurveLength_eq_zero_of_apply_eq_const
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M) {a b : ℝ} {q : M}
-    (h : ∀ t ∈ Icc a b, γ t = q) : DifferentialGeometry.Geometry.riemannianCurveVariation g γ a b = 0 := by
-  exact DifferentialGeometry.Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const g γ h
-
-theorem rfs_exterior_branches (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
-    [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) :
-    Nonempty (ExteriorRegions C) :=
-  exists_exteriorRegions P C
 
 namespace GeometricCutoffRecord
 
@@ -61,12 +47,6 @@ theorem tipPoint_mem_child (b : G.ChildBoundary c) :
   obtain ⟨t, -, ht⟩ := (G.static b.1).witness.tip_interior
   rw [← ht]
   exact G.capPoint_mem_child c b t
-
-abbrev spherePoint : Sphere 2 := DifferentialGeometry.Topology.sphereTwoNorth
-
-theorem spherePoint_norm (y : Sphere 2) : ‖(y : ThreeSpace)‖ = 1 := by
-  have h : dist (y : ThreeSpace) 0 = 1 := Metric.mem_sphere.mp y.2
-  rwa [dist_eq_norm, sub_zero] at h
 
 theorem capCentralDomain_preconnectedSpace (b : G.ChildBoundary c) :
     PreconnectedSpace ↑(Ioo (-(G.static b.1).delta⁻¹) (G.static b.1).delta⁻¹) :=
@@ -97,7 +77,7 @@ theorem radialZero_mem_closedCore (b : G.ChildBoundary c) (y : Sphere 2) :
   have htip := G.tipCoordinate_negative c b
   have h0mem : (0 : ℝ) ∈ Icc (G.static b.1).witness.tipCoordinate 0 := ⟨htip.le, le_rfl⟩
   obtain ⟨hnn, hle⟩ := (G.static b.1).witness.radial_range h0mem
-  rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul, spherePoint_norm y,
+  rw [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right, norm_smul, norm_eq_of_mem_sphere y,
     mul_one, Real.norm_eq_abs, abs_of_nonneg hnn]
   exact hle
 
@@ -153,7 +133,7 @@ theorem connectedComponents_mk_eq_of_mem_preconnected {α : Type*} [TopologicalS
 
 theorem capCollapseMap_preconnected (b : G.ChildBoundary c) :
     IsPreconnected (Set.range (G.capCollapseMap c b)) := by
-  have : PreconnectedSpace (Sphere 2) := sphereTwo_connectedSpace.toPreconnectedSpace
+  have : PreconnectedSpace (Sphere 2) := sphere_connectedSpace.toPreconnectedSpace
   have : PreconnectedSpace ↑(Ioo (-(G.static b.1).delta⁻¹) (G.static b.1).delta⁻¹) :=
     G.capCentralDomain_preconnectedSpace c b
   exact isPreconnected_range (G.capCollapseMap_continuous c b)
@@ -169,8 +149,9 @@ theorem collapsePoint_mem_child (b : G.ChildBoundary c)
       Subtype.ext (Subtype.ext rfl)
     rw [capCollapseMap, hxeq]
   exact (connectedComponents_mk_eq_of_mem_preconnected (G.capCollapseMap_preconnected c b)
-    hxmem (Set.mem_range_self (spherePoint, G.capCentralZero c b))).trans
-    (G.capCollapseMap_base_mem_child c b spherePoint)
+    hxmem (Set.mem_range_self
+      ((DifferentialGeometry.Topology.sphereTwoNorth : Sphere 2), G.capCentralZero c b))).trans
+    (G.capCollapseMap_base_mem_child c b DifferentialGeometry.Topology.sphereTwoNorth)
 
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
   (G : GeometricCutoffRecord H i parameters)
@@ -266,7 +247,7 @@ theorem rfs_comparison_support_of_region_data
      support_terminal := G.support_terminal_of_region c S hregion
      boundaryLabel := hlabel
      boundary_eq := hboundary
-     exterior := Classical.choice (rfs_exterior_branches (G.Parent c) S)
+     exterior := Classical.choice (exists_exteriorRegions (G.Parent c) S)
      localCollapse := G.localCollapseMap c
      localCollapse_eq := fun _ _ => rfl
      tip := G.tipPoint c
@@ -280,7 +261,6 @@ theorem rfs_comparison_support
 namespace ComparisonSupport
 
 variable {G c} (K : G.ComparisonSupport c)
-
 
 def IsWholeParentMap (f : C((G.Parent c).Carrier, (G.Child c).Carrier)) : Prop :=
   (∀ x : G.transition.ChildCore c,
@@ -762,7 +742,7 @@ theorem rfs_whole_parent_map_curveLength_eq_zero_of_mapsTo_compl
     DifferentialGeometry.Geometry.riemannianCurveVariation (H.event i).outputMetric
       (fun t => (K.canonicalWholeParentMap (γ t)).1) a b = 0 := by
   by_cases hab : a ≤ b
-  · refine riemannianCurveLength_eq_zero_of_apply_eq_const _ _
+  · refine Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const _ _
       (q := (K.canonicalWholeParentMap (γ a)).1) ?_
     let γ' : Icc a b → (G.Parent c).Carrier := fun t => γ t
     have hcont : Continuous γ' := hγ.domRestrict
@@ -781,7 +761,7 @@ theorem rfs_whole_parent_map_curveLength_eq_zero_of_mapsTo_compl
       (fun t : Icc a b => K.canonicalWholeParentMap (γ' t)) hlc ⟨a, left_mem_Icc.mpr hab⟩)
     intro t ht
     exact congrArg Subtype.val (hconst ⟨t, ht⟩)
-  · exact riemannianCurveLength_eq_zero_of_apply_eq_const _ _
+  · exact Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const _ _
       (q := (K.canonicalWholeParentMap (γ a)).1)
       (fun t ht => absurd (ht.1.trans ht.2) hab)
 
@@ -874,13 +854,6 @@ theorem collarParameter_snd (b : G.ChildBoundary c)
     (w : Sphere 2 × ↑(Icc (K.level b) 0)) :
     (K.collarParameter b w).1.1.2 = (w.2 : ℝ) :=
   congrArg (fun p : Sphere 2 × ℝ => p.2) (K.collarParameter_eq b w)
-
-private theorem standardCapL_pos : (0 : ℝ) < standardCapL := by
-  have hpi : 0 < Real.pi := Real.pi_pos
-  have hsqrt : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
-  have h : 0 < Real.pi / Real.sqrt 2 := div_pos hpi hsqrt
-  simp only [standardCapL, standardCapA0]
-  linarith
 
 theorem exists_collarParameter_collapse_eq_cap (b : G.ChildBoundary c) (x : ThreeBall) :
     ∃ w : Sphere 2 × ↑(Icc (K.level b) 0),
@@ -993,7 +966,6 @@ theorem rfs_collapse_cover :
         ((G.static (⟨b.1, hbRet⟩ : (H.event i).RetainedBoundaryIndex)).cap_eq z))
     exact hw.trans (hz1.symm.trans (congrArg Subtype.val hz))
 
-
 theorem childCore_subset_old (x : G.transition.ChildCore c) : x.1 ∈ (H.event i).old := by
   have hcoreCompact : CompactSpace G.transition.trace.tubes.core := G.transition.core_compact
   have hcoreConnected : LocallyConnectedSpace G.transition.trace.tubes.core :=
@@ -1092,7 +1064,7 @@ theorem rfs_child_comparison_of_local_length_comparison
       have hone : ∀ t ∈ Icc a b, (fun t => (Kc c).canonicalWholeParentMap (γ t)) t =
           (Kc c).canonicalWholeParentMap x :=
         fun t ht => hconst (γ t) (hmap ht)
-      have hzero := riemannianCurveLength_eq_zero_of_apply_eq_const (g := hc)
+      have hzero := Geometry.riemannianCurveVariation_eq_zero_of_apply_eq_const (g := hc)
         (γ := fun t => (Kc c).canonicalWholeParentMap (γ t))
         (a := a) (b := b) (q := (Kc c).canonicalWholeParentMap x) hone
       rw [hzero]
@@ -1122,7 +1094,6 @@ theorem rfs_child_comparison_of_local_length_comparison
     have h := DifferentialGeometry.Geometry.riemannianEDistOf_comp_le_of_local_riemannianCurveVariation_of_ne_top gs hc
       ((Kc c).canonicalWholeParentMap) (NNReal.mk (ell s) hL) hlocCoe hfin
     rwa [ENNReal.ofReal_eq_coe_nnreal hL]
-
 
 theorem rfs_child_comparison_maps_of_inputs
     (Kc : (c : ConnectedComponents (H.stage i.succ).Carrier) → G.ComparisonSupport c) :

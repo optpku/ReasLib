@@ -540,10 +540,10 @@ private theorem gap_balance_real (x y : ℝ) (hxy : x ≤ y) :
   simp [_root_.EReal.coe_toENNReal_eq_max]
   have hy' : max y 0 - max (-y) 0 = y := by
     have hy0 := max_zero_sub_eq_self y
-    simpa [max_comm] using hy0
+    simp
   have hx' : max x 0 - max (-x) 0 = x := by
     have hx0 := max_zero_sub_eq_self x
-    simpa [max_comm] using hx0
+    simp
   have hsub : 0 ≤ y - x := sub_nonneg.mpr hxy
   have hsubE : (0 : EReal) ≤ (y : EReal) - x := by
     rw [← _root_.EReal.coe_sub]

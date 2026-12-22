@@ -129,4 +129,34 @@ theorem constantPositiveResidual
 
 end
 
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Qiming Dai
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-- For any factor `S` with `S.transpose * S = gramMatrix`, the period-48 realization at the
+critical relaxation factor satisfies the strictification hypotheses: the factor lies in `(0, 2)`,
+the realized families form a projection cycle, a phase residual is nonzero, and the second block
+has strict supports. -/
+theorem strictificationHypotheses
+    (S : Matrix (Fin 2 × Fin 48) (Fin 2 × Fin 48) ℝ)
+    (factor : S.transpose * S = gramMatrix) :
+    0 < criticalFactor ∧ criticalFactor < 2 ∧
+      IsProjectionCycle criticalFactor (eta S) (nu S criticalFactor) ∧
+      (∃ i, ProjectionCycle.residual criticalFactor (nu S criticalFactor) i ≠ 0) ∧
+      HasStrictBlock criticalFactor (eta S) (nu S criticalFactor) := by
+  have hcycle := isProjectionCycle S factor criticalFactor le_rfl
+  obtain ⟨c, hc, hres⟩ := constantPositiveResidual S factor criticalFactor le_rfl
+  have hn : ∃ i, ProjectionCycle.residual criticalFactor (nu S criticalFactor) i ≠ 0 := by
+    refine ⟨0, ?_⟩
+    intro hz
+    have hh := hres 0
+    rw [hz, norm_zero] at hh
+    linarith
+  refine ⟨criticalFactor_pos, by rw [criticalFactor_eq]; norm_num, hcycle, hn, ?_⟩
+  rw [hasStrictBlock_iff]
+  exact Or.inr (ProjectionCycle.strictNonselfSupports_iff.mpr (secondSupports_strict S factor))
+
 end ConsensusADMM.Period48.Realization

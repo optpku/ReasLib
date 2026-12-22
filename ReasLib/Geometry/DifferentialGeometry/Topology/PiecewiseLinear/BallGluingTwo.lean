@@ -16,19 +16,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 open Classical in
-theorem exists_planar_isPLHomeomorphOn_of_isPLSphere_one [FiniteDimensional ℝ E]
-    {S : Set E} (hS : IsPLSphere 1 S) :
-    ∃ (C : Set (EuclideanSpace ℝ (Fin 2))) (f : E → EuclideanSpace ℝ (Fin 2)),
-      IsPLSphere 1 C ∧ IsPLHomeomorphOn f S C := by
-  obtain ⟨T, hT, hcard, -, -, -⟩ := exists_affineIndependent_openSimplex_subset
-    (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1)
-    (0 : EuclideanSpace ℝ (Fin 2)) (Filter.univ_mem : univ ∈ nhds (0 : EuclideanSpace ℝ (Fin 2)))
-  have hC := (isPLBall_convexHull_of_affineIndependent T hT hcard).isPLSphere_frontier
-  obtain ⟨u, hu⟩ := hS
-  obtain ⟨v, hv⟩ := hC
-  exact ⟨_, _, ⟨v, hv⟩, hu.symm.trans hv⟩
-
-open Classical in
 theorem exists_isPLHomeomorphOn_eqOn_arc_of_isPLSphere_one_of_ambient
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {J : Set E} {J' : Set F} {A : Set E} {A' : Set F}

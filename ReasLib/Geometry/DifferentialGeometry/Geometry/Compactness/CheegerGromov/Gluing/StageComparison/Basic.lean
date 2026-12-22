@@ -949,7 +949,6 @@ theorem HasSupportedCenterMapConvergence.actual_cm_tail
 
 namespace BoundedGeometryNormalChartData
 
-
 theorem forty_eight_mul_lt_ratio
     {hd : InjectivityRadiusDecay (I := I) X}
     (d : BoundedGeometryNormalChartData (I := I) X hd) {aMin R : Real} {q : NNReal}
@@ -959,7 +958,6 @@ theorem forty_eight_mul_lt_ratio
   have hmu : 0 < hd.mu R := hd.mu_pos R
   dsimp only [phaseRadius] at hqRadius
   nlinarith
-
 
 theorem pair_lam_lt_three
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -1067,7 +1065,6 @@ theorem pair_lam_lt_three
     (mul_lt_mul_of_pos_right hexp
       (inp.decay.lambda_pos inp.divisor_pos (L.rInf alpha)))
 
-
 theorem stage_radius_gt
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (d : BoundedGeometryNormalChartData (I := I) X inp.decay)
@@ -1127,7 +1124,6 @@ theorem stage_radius_gt
         mul_le_mul_of_nonneg_left hmu d.ratio_pos.le
   rw [d.radius_eq]
   nlinarith [lamInf_lt_halfMin inp.decay inp.divisor_pos hphys P L gamma]
-
 
 theorem stage_rho_le
     (inp : MetricCompactSeedWithDivisor (I := I) X)
@@ -3168,7 +3164,6 @@ def HasStageMetricOn
       (1 / 2 : Real) * ‖v‖ ^ 2 ≤ gInf alpha z v v ∧
         gInf alpha z v v ≤ 2 * ‖v‖ ^ 2
 
-
 theorem HasStageMetricOn.subseq
     (inp : MetricCompactSeedWithDivisor (I := I) X)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k))
@@ -3361,7 +3356,7 @@ theorem HasStageJetConvergence.hloc_tail
   rintro ⟨x, hx⟩
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P r k := by
     let : MetricSpace Yk.M := (P (Lphi.φ k)).ms
-    exact cball_subset_of_le hRr.le
+    exact _root_.Metric.closedBall_subset_closedBall hRr.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   have hcover := hdata.source_cover inp P L r hr U C0 C1 aInf
     Jinf Jbarinf k
@@ -3487,7 +3482,7 @@ theorem HasStageJetConvergence.hloc_tail
               (stageComparisonMap inp P Lphi r hr k l (chiK.symm u))) w‖ <
             1 :=
       hneu.trans_lt (by norm_num)
-    have hout := Coordinates.isInvertible_of_norm_id_sub_lt hlt
+    have hout := ContinuousLinearMap.invertible_of_id_sub hlt
     with_unfolding_all
       exact hout
   exact Coordinates.isLocalDiffeomorphAt_of_coordinates c d hV hxc hcxV hmap hG hinv

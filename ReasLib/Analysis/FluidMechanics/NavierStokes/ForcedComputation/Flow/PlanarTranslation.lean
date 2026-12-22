@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarTranslation.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.SpecialFunctions.SmoothTransition.Interval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarProgramBounds
 
@@ -17,8 +18,6 @@ noncomputable section
 namespace ForcedComputation.PlanarRouting
 
 open ShearFlows
-
-def translatedPoint (δ : Fin 2 → ℚ) (x : Plane) : Plane := fun j => x j + (δ j : ℝ)
 
 def translatedBox (δ : Fin 2 → ℚ) (R : RationalBox 2) : RationalBox 2 :=
   ⟨fun j => R.lower j + δ j, fun j => R.upper j + δ j⟩

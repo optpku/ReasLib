@@ -58,7 +58,7 @@ instance : CoeSort CompactRiemannSurface (Type u) := ⟨CompactRiemannSurface.ca
 /-- A compact Riemann surface has two distinct points. -/
 lemma CompactRiemannSurface.exists_pair_ne (X : CompactRiemannSurface.{u}) :
     ∃ x y : X, x ≠ y := by
-  letI : Nonempty X := inferInstance
+  let : Nonempty X := inferInstance
   obtain ⟨x⟩ := ‹Nonempty X›
   exact nontrivial_iff.mp (complexChartedSpace_nontrivial X x)
 
@@ -137,7 +137,7 @@ lemma CompactRiemannSurfaceHom.surjective_of_isOpenMap {X Y : CompactRiemannSurf
   have hclopen : IsClopen (Set.range f) := ⟨hclosed, hopen⟩
   -- Local instance justification (proof-local temporary data): select a point in the source
   -- to witness that the range is nonempty.
-  letI : Nonempty X := inferInstance
+  let : Nonempty X := inferInstance
   have hnonempty : (Set.range f).Nonempty := by
     obtain ⟨x⟩ := ‹Nonempty X›
     exact ⟨f x, ⟨x, rfl⟩⟩

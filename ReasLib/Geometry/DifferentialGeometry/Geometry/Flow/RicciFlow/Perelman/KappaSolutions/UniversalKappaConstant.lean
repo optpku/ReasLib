@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolume.LowerBound
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Estimates.CollapsedReducedVolume
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -20,7 +19,6 @@ open DifferentialGeometry.Integral.Measure
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff
 
-
 def universalKappaTheta : ℝ :=
   Classical.choose (exists_collapsedVolumeTail_small (27 / 2))
 
@@ -28,7 +26,6 @@ theorem universalKappaTheta_spec :
     0 < universalKappaTheta ∧ universalKappaTheta ≤ 1 ∧
       collapsedReducedVolumeTail (27 / 2) universalKappaTheta < Real.exp (-1) / 4 :=
   Classical.choose_spec (exists_collapsedVolumeTail_small (27 / 2))
-
 
 def universalKappaConstant : ℝ :=
   (4 * Real.pi * universalKappaTheta) ^ (3 / 2 : ℝ) *
@@ -38,7 +35,6 @@ theorem universalKappaConstant_pos : 0 < universalKappaConstant := by
   have htheta := universalKappaTheta_spec.1
   unfold universalKappaConstant
   positivity
-
 
 theorem universalKappaConstant_normalization :
     (4 * Real.pi * universalKappaTheta) ^ (-(3 / 2 : ℝ)) *
@@ -68,16 +64,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance universalKappaTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance universalKappaCharted : ChartedSpace H F.M := F.charted
-local instance universalKappaSmooth : IsManifold I ∞ F.M := F.smooth
-local instance universalKappaT2 : T2Space F.M := F.t2
-local instance universalKappaSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
-
 
 theorem ancientKappaThree_terminal_universal_noncollapsed
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)

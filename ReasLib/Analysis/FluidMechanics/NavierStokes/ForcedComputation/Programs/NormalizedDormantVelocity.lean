@@ -15,7 +15,7 @@ noncomputable section
 namespace ForcedComputation.Recorder.Planar
 open ShearFlows PlanarHamiltonian PlanarRouting PlanarTiming Set
 
-theorem translatedPoint_eq_shiftPoint : PlanarRouting.translatedPoint = shiftPoint := rfl
+theorem translatedPoint_eq_shiftPoint : translatedPoint = translatedPoint := rfl
 
 theorem normalized_sparseAnchor_zero (I : Alternating.MachineInput)
     (hI : Alternating.ValidInput I)

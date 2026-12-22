@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
@@ -32,40 +33,28 @@ open AlgebraicGeometry CategoryTheory Polynomial
 
 namespace AlgebraicGeometry.NoQuasiSection
 
-/-- The coordinate ring `ℂ[t]` of the affine line. -/
-abbrev BaseRing : Type :=
-  Polynomial ℂ
-
-/-- The coordinate ring `ℂ[t][x]` of the affine plane over `ℂ`. -/
-abbrev PlaneRing : Type :=
-  Polynomial BaseRing
-
-/-- The affine scheme `Spec(ℂ[t])`. -/
-abbrev base : Scheme :=
-  Spec (CommRingCat.of BaseRing)
-
 /-- The image of `t - α` in `ℂ[t][x]` under the coefficient embedding. -/
-def linearFactor (α : ℂ) : PlaneRing :=
-  C (X - C α : BaseRing)
+def linearFactor (α : ℂ) : Polynomial (Polynomial ℂ) :=
+  C (X - C α : Polynomial ℂ)
 
 /-- The affine scheme `Spec(ℂ[x, t, 1/f])`. -/
-def ambient (f : PlaneRing) : Scheme :=
+def ambient (f : Polynomial (Polynomial ℂ)) : Scheme :=
   Spec (CommRingCat.of (Localization.Away f))
 
-/-- The morphism from `ambient f` to `base` induced by coefficient inclusion
+/-- The morphism from `ambient f` to `Scheme.polynomialLine ℂ` induced by coefficient inclusion
 and localization away from `f`. -/
-def toBase (f : PlaneRing) : ambient f ⟶ base :=
-  Spec.map (CommRingCat.ofHom ((algebraMap PlaneRing (Localization.Away f)).comp C))
+def toBase (f : Polynomial (Polynomial ℂ)) : ambient f ⟶ Scheme.polynomialLine ℂ :=
+  Spec.map (CommRingCat.ofHom ((algebraMap (Polynomial (Polynomial ℂ)) (Localization.Away f)).comp C))
 
 /-- The existence of a closed subscheme of `ambient f` whose composite with
 `toBase f` is finite and surjective. -/
-def HasFiniteSurjectiveClosedSubscheme (f : PlaneRing) : Prop :=
+def HasFiniteSurjectiveClosedSubscheme (f : Polynomial (Polynomial ℂ)) : Prop :=
   ∃ (Z : Scheme) (i : Z ⟶ ambient f),
     IsClosedImmersion i ∧ IsFinite (i ≫ toBase f) ∧ Surjective (i ≫ toBase f)
 
 /-- The explicit polynomial `(x * t - 2) * (x - t + 3)` in `ℂ[t][x]`. -/
-def candidate : PlaneRing :=
-  (X * C (X : BaseRing) - C (C (2 : ℂ))) *
-    (X - C (X : BaseRing) + C (C (3 : ℂ)))
+def candidate : Polynomial (Polynomial ℂ) :=
+  (X * C (X : Polynomial ℂ) - C (C (2 : ℂ))) *
+    (X - C (X : Polynomial ℂ) + C (C (3 : ℂ)))
 
 end AlgebraicGeometry.NoQuasiSection

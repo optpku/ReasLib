@@ -52,41 +52,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private theorem traceHessianSlotPerm_inv_mul_apply (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
-    traceHessianSlotPerm ((traceHessianSlotPerm⁻¹ * σ) j) = σ j := by
-  rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff
-    (g₀ g₁ : SmoothRiemannianMetric I M) (σ ρ : Equiv.Perm (Fin 4))
-    (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
-    deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-        (traceHessianCoeff (I := I) (M := M) g₀ g₁) ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection, traceHessianCoeff_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib, traceHessianFib,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    domDomCongrFibPerm_apply, domDomCongrFib_apply,
-    Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-  have harg : ContinuousMultilinearMap.domDomCongr σ
-      (Tensor0SBundle.Tensor0SSpace.toModel D) =
-      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-        (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
-    apply ContinuousMultilinearMap.ext
-    intro v
-    simp only [ContinuousMultilinearMap.domDomCongr_apply]
-    refine congrArg _ (funext fun j => ?_)
-    rw [hcomp j]
-  rw [harg]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 private theorem riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq
@@ -128,16 +93,16 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrde
     exact hQ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i hi s hs
   have hA : ‖iteratedCovGrad (I := I) g₀ 4 2 i
       (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermA)‖ ^ 2 ≤ Q i := by
-    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
+    rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
+        (Spectral.Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
       norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
     exact hH
   have hAT : ‖iteratedCovGrad (I := I) g₀ 4 2 i
       (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermAT)‖ ^ 2 ≤ Q i := by
-    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
+    rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT),
+        (Spectral.Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermAT),
       norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
     exact hH
   have hdecomp : iteratedCovGrad (I := I) g₀ 4 2 i
@@ -193,17 +158,17 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFib
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA).toSection x) ≤ Λcom := by
-    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
+    rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
+        (Spectral.Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
       riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq]
     exact hH
   have hAT : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT).toSection x) ≤ Λcom := by
-    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
+    rw [Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT),
+        (Spectral.Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermAT),
       riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq]
     exact hH
   have hsec : (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁).toSection x

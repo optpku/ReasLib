@@ -46,9 +46,6 @@ variable {q : X' ⟶ X} {g : Y' ⟶ Y} {f : X ⟶ Y}
 
 section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 /-- The upper-left comparison of a postcomposed dotted arrow. -/

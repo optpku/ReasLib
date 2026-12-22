@@ -18,7 +18,7 @@ private abbrev CollarS2 := Metric.sphere (0 : CollarE3) 1
 private abbrev CollarIR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev CollarIC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev CollarIH := ModelProd CollarE2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ CollarE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) :
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (cuttingCollarWidth δ)) :=
@@ -33,7 +33,7 @@ theorem cuttingCollarCylinderMap_contMDiff {δ : ℝ} (hδ : 0 < δ) (b : Bool) 
     (isSmoothEmbedding_halfClosedInterval_inclusion (cuttingCollarWidth_pos hδ)).contMDiff.comp contMDiff_snd
   have hr : ContMDiff CollarIR CollarIC ∞
       (fun q : CollarS2 × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
-        (q.1, cuttingSign b + cuttingSign b * q.2.val)) :=
+        (q.1, Bool.realSign b + Bool.realSign b * q.2.val)) :=
     contMDiff_fst.prodMk (contMDiff_const.add (contMDiff_const.mul ht))
   dsimp only
   intro q

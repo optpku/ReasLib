@@ -63,7 +63,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
             (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)
-          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap lieFirstOrderRhoSlot0
             (connectionDifferenceSection (I := I) g₁ g₀)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
             (connectionDifferenceSection (I := I) g₁ g₀)
@@ -75,7 +75,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
             (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap (Equiv.refl (Fin 3))
             (connectionDifferenceSection (I := I) g₁ g₀)
-          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+          - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA lieFirstOrderRhoSlot0
             (connectionDifferenceSection (I := I) g₁ g₀)
           - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
             (connectionDifferenceSection (I := I) g₁ g₀)
@@ -99,7 +99,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
               (deTurckLieFirstOrderBackgroundCoefficient (I := I) (M := M) g₀ g₁ g_bg)
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaC (Equiv.refl (Fin 3))
               (connectionDifferenceSection (I := I) g₁ g₀)
-            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaD lieFirstOrderRhoSlot0
+            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaASwap lieFirstOrderRhoSlot0
               (connectionDifferenceSection (I := I) g₁ g₀)
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ (Equiv.refl (Fin 4)) lieFirstOrderRhoSlot1
               (connectionDifferenceSection (I := I) g₁ g₀)
@@ -114,7 +114,7 @@ theorem deTurckLieFirstOrderCoeff_eq_lieFirstOrderPiece_sum (g₀ g₁ g_bg : Sm
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaCSwap
               (Equiv.refl (Fin 3))
               (connectionDifferenceSection (I := I) g₁ g₀)
-            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaDSwap lieFirstOrderRhoSlot0
+            - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaA lieFirstOrderRhoSlot0
               (connectionDifferenceSection (I := I) g₁ g₀)
             - deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ lieFirstOrderSigmaESwap lieFirstOrderRhoSlot1
               (connectionDifferenceSection (I := I) g₁ g₀)
@@ -154,9 +154,9 @@ theorem deTurckLieFirstOrderCoeff_bound
       (hc D (Equiv.refl _))) (hc F lieFirstOrderRhoSlot0))
       (hc J lieFirstOrderRhoSlot1)) (hc K (Equiv.refl _))
   have h := hadd (hadd (hadd hg
-      (block lieFirstOrderSigmaA lieFirstOrderSigmaC lieFirstOrderSigmaD
+      (block lieFirstOrderSigmaA lieFirstOrderSigmaC lieFirstOrderSigmaASwap
         (Equiv.refl _) lieFirstOrderSigmaF))
-      (block lieFirstOrderSigmaASwap lieFirstOrderSigmaCSwap lieFirstOrderSigmaDSwap
+      (block lieFirstOrderSigmaASwap lieFirstOrderSigmaCSwap lieFirstOrderSigmaA
         lieFirstOrderSigmaESwap lieFirstOrderSigmaFSwap))
       (hc (Equiv.refl _) lieFirstOrderRhoSlot0)
   convert h using 1

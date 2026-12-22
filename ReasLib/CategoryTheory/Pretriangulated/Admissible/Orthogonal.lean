@@ -98,7 +98,7 @@ theorem isoClosure_eq (hA : A.ι.IsLeftAdjoint) :
     have hB₀ : IsZero B := by
       apply (IsZero.iff_id_eq_zero B).2
       rw [hb, hB b (A.le_shift 1 _ (R.obj X).property), comp_zero]
-    haveI : IsIso c := (Triangle.isZero₃_iff_isIso₁ T hT).1 hB₀
+    have : IsIso c := (Triangle.isZero₃_iff_isIso₁ T hT).1 hB₀
     exact ⟨A.ι.obj (R.obj X), (R.obj X).property, ⟨(asIso c).symm⟩⟩
 
 /-- Stacks 0CQS: right adjointability makes the strict-full closure of `A`
@@ -179,7 +179,7 @@ theorem isoClosure_eq (hA : A.ι.IsRightAdjoint) :
     have hB₀ : IsZero B := by
       apply (IsZero.iff_id_eq_zero B).2
       rw [hb, hB b (L.obj X).property, zero_comp]
-    haveI : IsIso c := (Triangle.isZero₃_iff_isIso₁ T hT).1 hB₀
+    have : IsIso c := (Triangle.isZero₃_iff_isIso₁ T hT).1 hB₀
     exact ⟨A.ι.obj (L.obj X), (L.obj X).property, ⟨asIso c⟩⟩
 
 /-- Stacks 0CQT: left adjointability makes the strict-full closure of `A`

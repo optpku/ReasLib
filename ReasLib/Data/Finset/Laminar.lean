@@ -258,6 +258,7 @@ private lemma maximalNonemptyMember_eraseRoot_strictSubset
   have hEq : C = R := Finset.Subset.antisymm hCR hRC
   exact (Finset.mem_erase.1 hCTerase).1 hEq
 
+omit [DecidableEq V] in
 /-- For a finite family `children` of nonempty sets, adding the number of summands
 to `∑ C ∈ children, (2 * C.card - 1)` gives `2 * ∑ C ∈ children, C.card`. -/
 private lemma sum_two_mul_card_sub_one_add_card
@@ -380,7 +381,7 @@ private lemma rootedLaminarSubsetFamily_card_le_two_mul_card_sub_one
     by_cases hChildrenOne : children.card = 1
     · rcases Finset.card_eq_one.1 hChildrenOne with ⟨C, hChildrenEq⟩
       have hC : C ∈ children := by
-        simpa [hChildrenEq]
+        simp [hChildrenEq]
       have hEraseCardSingle : (T.erase R).card = (branch C).card := by
         -- With one child, the erased family is exactly that one branch.
         simpa [hChildrenEq] using hEraseCard
@@ -543,7 +544,7 @@ theorem IsLaminar.card_le_two_mul_card
         _ = 2 * N.card := Nat.sub_add_cancel hTwoNCardPos
     · -- Otherwise `𝒮 = 𝒮.erase ∅`, so the sharper bound already suffices.
       have hCard : 𝒮.card = (𝒮.erase ∅).card := by
-        simpa [Finset.erase_eq_of_notMem hEmpty]
+        simp [Finset.erase_eq_of_notMem hEmpty]
       calc
         𝒮.card = (𝒮.erase ∅).card := hCard
         _ ≤ 2 * N.card - 1 := hEraseBound
@@ -556,7 +557,7 @@ theorem IsLaminar.card_le_two_mul_card
     by_cases hEmpty : ∅ ∈ 𝒮
     · -- The family is then exactly `{∅}`.
       have hEraseCard : (𝒮.erase ∅).card = 0 := by
-        simpa [hEraseEmpty]
+        simp [hEraseEmpty]
       have hCard := Finset.card_erase_add_one hEmpty
       have hNCardPos : 1 ≤ N.card := hN.card_pos
       omega

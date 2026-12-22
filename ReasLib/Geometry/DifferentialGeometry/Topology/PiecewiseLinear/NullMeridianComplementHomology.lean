@@ -67,18 +67,6 @@ private theorem firstHomologyInclusion_comp {X : Type*} [TopologicalSpace X]
   rw [← integralSingularHomologyMap_comp]
   rfl
 
-private theorem nonempty_solidTorus_homology_equiv_int {S : Set E3}
-    (hS : IsTopologicalSolidTorus S) : Nonempty (integralSingularHomology 1 S ≃+ ℤ) := by
-  obtain ⟨φ⟩ := hS
-  let D := Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let C := Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1
-  let p : D := ⟨0, by simp [D]⟩
-  let e : S ≃ₕ C := φ.toHomotopyEquiv.trans
-    ((Homeomorph.prodComm D C).toHomotopyEquiv.trans
-      (DifferentialGeometry.HomotopyEquiv.productConvex C (convex_closedBall _ _) p))
-  exact ⟨((integralSingularHomologyHomotopyEquiv 1 e).trans
-    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))).toAddEquiv⟩
-
 private theorem firstHomologyInclusion_eq_zero_of_null_piOne {S G : Set E3}
     (hG : IsPLSphere 1 G) (hGS : G ⊆ S)
     (htriv : ∀ (x : G) (g : FundamentalGroup G x),
@@ -116,7 +104,7 @@ private theorem surjective_meridian_of_homology_data {S G E : Set E3}
     Function.Surjective (firstHomologyInclusion hIG) := by
   obtain ⟨eP, heP⟩ := hS.isPLTorus_frontier.exists_firstHomology_equiv_prod_of_nonseparating
     hG hGT hnonsep
-  obtain ⟨eS⟩ := nonempty_solidTorus_homology_equiv_int hS.1
+  obtain ⟨eS⟩ := IsTopologicalSolidTorus.nonempty_integralFirstHomology_equiv_int hS.1
   let m := (firstHomologyInclusion hTS).prod (firstHomologyInclusion hTE)
   let eM := AddEquiv.ofBijective m.toAddMonoidHom hambient
   let e := (eP.symm.toAddEquiv.trans eM).trans

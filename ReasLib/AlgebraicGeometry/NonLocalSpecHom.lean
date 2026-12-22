@@ -29,25 +29,13 @@ open AlgebraicGeometry CategoryTheory IsLocalRing
 
 namespace AlgebraicGeometry.NonLocalSpecHom
 
-/-- The spectrum of the ring of integers. -/
-def intScheme : Scheme :=
-  Spec (CommRingCat.of ℤ)
-
-/-- The spectrum of the field of rational numbers. -/
-def ratSpec : Scheme :=
-  Spec (CommRingCat.of ℚ)
-
-/-- The principal ideal `(2)` in the ring of integers. -/
-def twoIdeal : Ideal ℤ :=
-  Ideal.span {(2 : ℤ)}
-
 /-- The closed point of `Spec ℤ` corresponding to the prime ideal `(2)`. -/
 def twoPoint : PrimeSpectrum ℤ :=
-  ⟨twoIdeal, (Ideal.span_singleton_prime (two_ne_zero : (2 : ℤ) ≠ 0)).mpr Int.prime_two⟩
+  ⟨Ideal.span {(2 : ℤ)}, (Ideal.span_singleton_prime (two_ne_zero : (2 : ℤ) ≠ 0)).mpr Int.prime_two⟩
 
 /-- The stalk homomorphism at `(2)` induced by the inclusion of integers into
 the rational numbers through localization. -/
-def stalkHom : intScheme.presheaf.stalk twoPoint ⟶ CommRingCat.of ℚ :=
+def stalkHom : (Spec (.of ℤ)).presheaf.stalk twoPoint ⟶ CommRingCat.of ℚ :=
   CommRingCat.ofHom
     ((IsLocalization.lift (g := algebraMap ℤ ℚ)
         (fun y : twoPoint.asIdeal.primeCompl =>

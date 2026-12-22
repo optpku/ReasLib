@@ -55,10 +55,10 @@ theorem iff_regularLocalRing_dim_one :
     IsDiscreteValuationRing A ↔ IsRegularLocalRing A ∧ ringKrullDim A = 1 := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ⟨inferInstance, ringKrullDim_eq_one A⟩
   · rintro ⟨hreg, hdim⟩
-    letI := hreg
+    let := hreg
     apply finrank_CotangentSpace_eq_one_iff.mp
     have h := (IsRegularLocalRing.iff_finrank_cotangentSpace A).mp hreg
     rw [hdim] at h
@@ -78,7 +78,7 @@ theorem iff_maximalIdeal_isPrincipal :
       maximalIdeal A ≠ ⊥ ∧ (maximalIdeal A).IsPrincipal := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ⟨not_a_field A, inferInstance⟩
   · intro h
     exact ((TFAE A (isField_iff_maximalIdeal_eq.not.mpr h.1)).out 5 1).mp h.2
@@ -89,11 +89,11 @@ theorem iff_integrallyClosed_dim_one :
     IsDiscreteValuationRing A ↔ IsIntegrallyClosed A ∧ ringKrullDim A = 1 := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ⟨inferInstance, ringKrullDim_eq_one A⟩
   · rintro ⟨hclosed, hdim⟩
-    letI := hclosed
-    letI : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr (by simp [hdim])
+    let := hclosed
+    let : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr (by simp [hdim])
     have hfield : ¬ IsField A := fun h ↦
       zero_ne_one ((ringKrullDim_eq_zero_of_isField h) ▸ hdim)
     apply ((TFAE A hfield).out 4 1).mp
@@ -173,14 +173,14 @@ private theorem isDomain_of_span_maximalIdeal_dim_one
   have hnil : ¬ IsNilpotent π := by
     intro h
     have hzero : Ring.KrullDimLE 0 A := Ring.KrullDimLE.mk₀ fun P hP ↦ by
-      letI := hP
+      let := hP
       have hle : maximalIdeal A ≤ P := by
         rw [hπ]
         exact (Ideal.span_singleton_le_iff_mem P).mpr (nilradical_le_prime P (mem_nilradical.mpr h))
       have heq := (maximalIdeal.isMaximal A).eq_of_le hP.ne_top hle
       exact heq ▸ maximalIdeal.isMaximal A
     exact zero_ne_one ((ringKrullDimZero_iff_ringKrullDim_eq_zero.mp hzero) ▸ hdim)
-  letI : NoZeroDivisors A := by
+  let : NoZeroDivisors A := by
     constructor
     intro a b hab
     by_cases ha : a = 0
@@ -214,54 +214,54 @@ theorem discreteValuationRing_tfae :
           (_ : IsIntegrallyClosed A), ringKrullDim A = 1 ] := by
   tfae_have 1 → 2 := by
     rintro ⟨hdom, hdvr⟩
-    letI := hdom
-    letI := hdvr
+    let := hdom
+    let := hdvr
     exact ⟨hdom, inferInstance, inferInstance, IsDiscreteValuationRing.not_isField A⟩
   tfae_have 2 → 1 := by
     rintro ⟨hdom, hnoeth, hval, hfield⟩
-    letI := hdom
-    letI := hnoeth
-    letI := hval
+    let := hdom
+    let := hnoeth
+    let := hval
     exact ⟨hdom, ((IsDiscreteValuationRing.TFAE A hfield).out 2 1).mp hval⟩
   tfae_have 1 → 3 := by
     rintro ⟨hdom, hdvr⟩
-    letI := hdom
+    let := hdom
     exact IsDiscreteValuationRing.iff_regularLocalRing_dim_one.mp hdvr
   tfae_have 3 → 1 := by
     rintro ⟨hreg, hdim⟩
-    letI := hreg
+    let := hreg
     have hrank : Module.finrank (ResidueField A) (CotangentSpace A) = 1 := by
       have h := (IsRegularLocalRing.iff_finrank_cotangentSpace A).mp hreg
       rw [hdim] at h
       exact_mod_cast h
     have hprincipal := finrank_cotangentSpace_le_one_iff.mp hrank.le
     obtain ⟨π, hπ⟩ := hprincipal.principal
-    letI : IsDomain A := isDomain_of_span_maximalIdeal_dim_one hπ hdim
+    let : IsDomain A := isDomain_of_span_maximalIdeal_dim_one hπ hdim
     exact ⟨inferInstance, IsDiscreteValuationRing.of_regularLocalRing_dim_one hreg hdim⟩
   tfae_have 1 → 4 := by
     rintro ⟨hdom, hdvr⟩
-    letI := hdom
-    letI := hdvr
+    let := hdom
+    let := hdvr
     exact ⟨inferInstance, inferInstance, hdom,
       IsDiscreteValuationRing.iff_maximalIdeal_isPrincipal.mp hdvr⟩
   tfae_have 4 → 1 := by
     rintro ⟨hlocal, hnoeth, hdom, hprincipal⟩
-    letI := hlocal
-    letI := hnoeth
-    letI := hdom
+    let := hlocal
+    let := hnoeth
+    let := hdom
     exact ⟨hdom, IsDiscreteValuationRing.of_maximalIdeal_isPrincipal hprincipal⟩
   tfae_have 1 → 5 := by
     rintro ⟨hdom, hdvr⟩
-    letI := hdom
-    letI := hdvr
+    let := hdom
+    let := hdvr
     exact ⟨inferInstance, inferInstance, hdom, inferInstance,
       IsDiscreteValuationRing.ringKrullDim_eq_one A⟩
   tfae_have 5 → 1 := by
     rintro ⟨hlocal, hnoeth, hdom, hclosed, hdim⟩
-    letI := hlocal
-    letI := hnoeth
-    letI := hdom
-    letI := hclosed
+    let := hlocal
+    let := hnoeth
+    let := hdom
+    let := hclosed
     exact ⟨hdom, IsDiscreteValuationRing.of_integrallyClosed_dim_one hdim⟩
   tfae_finish
 

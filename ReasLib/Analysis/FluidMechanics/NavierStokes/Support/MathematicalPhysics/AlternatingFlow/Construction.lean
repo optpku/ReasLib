@@ -15,11 +15,11 @@ namespace AlternatingNS
 namespace Construction
 
 def donorIndex (n : ℕ) : Fin 3 :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   if n % 2 = 0 then 1 else 2
 
 def receiverIndex (n : ℕ) : Fin 3 :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   if n % 2 = 0 then 2 else 1
 
 lemma indices_distinct (n : ℕ) : receiverIndex n ≠ 0 ∧ donorIndex n ≠ receiverIndex n ∧
@@ -28,12 +28,12 @@ lemma indices_distinct (n : ℕ) : receiverIndex n ≠ 0 ∧ donorIndex n ≠ re
   split_ifs <;> decide
 
 noncomputable def slot (M : Machine) (N n : ℕ) : Space → Space :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   Spatial.localizedShear (donorIndex n) (receiverIndex n) 0
     (LocalRule.write M N n) (LocalRule.signal M N n)
 
 noncomputable def loading (M : Machine) (w : List ℕ) : Space → Space :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   Spatial.localizedShear 2 1 0
     (fun _ => Scales.ε M.base w.length 0 * M.recordedBlock w 0)
     (fun _ => 1 - Scales.ε M.base w.length 0)
@@ -145,7 +145,7 @@ noncomputable def node (M : Machine) (w : List ℕ) : ℕ → Space
   | n + 1 => history M w n
 
 noncomputable def path (M : Machine) (w : List ℕ) (t : ℝ) : Space :=
-  observedParticle + TimeGlue.glue Profiles.clock (fun k (_ : Unit) => displacement M w k) t ()
+  observedParticle + TimeGlue.glue OAI.transitionClock (fun k (_ : Unit) => displacement M w k) t ()
 
 lemma memory_zero_coord (M : Machine) (w : List ℕ) (n : ℕ) : memory M w n 0 = 0 := by
   have h0 (j : ℕ) : (0 : Fin 3) ≠ donorIndex j := (indices_distinct j).2.2.symm
@@ -198,12 +198,12 @@ lemma node_sum (M : Machine) (w : List ℕ) (k : ℕ) :
 
 lemma path_slot (M : Machine) (w : List ℕ) (k : ℕ) (t : ℝ)
     (ht : t ∈ Set.Icc (k : ℝ) (k + 1)) :
-    path M w t = node M w k + Profiles.clock (t - k) • displacement M w k := by
+    path M w t = node M w k + OAI.transitionClock (t - k) • displacement M w k := by
   rw [path, TimeGlue.clock_slot _ k t ht (), ← add_assoc, ← node_sum]
 
 lemma path_node (M : Machine) (w : List ℕ) (k : ℕ) : path M w k = node M w k := by
   rw [path_slot M w k k (by constructor <;> linarith)]
-  simp [Profiles.clock_zero]
+  simp [OAI.transitionClock.zero]
 
 lemma memory_bound (M : Machine) (hM : M.WellFormed) (w : List ℕ) (hw : M.ValidInput w)
     (n : ℕ) (i : Fin 3) : 0 ≤ memory M w n i ∧ memory M w n i < 1 / 4 := by
@@ -268,13 +268,13 @@ lemma path_plateau (M : Machine) (hM : M.WellFormed) (w : List ℕ) (hw : M.Vali
   let k := ⌊t⌋₊
   have hk : t ∈ Set.Icc (k : ℝ) (k + 1) := ⟨Nat.floor_le ht, (Nat.lt_floor_add_one t).le⟩
   rw [path_slot M w k t hk]
-  have heq : node M w k + Profiles.clock (t - k) • displacement M w k =
-      (1 - Profiles.clock (t - k)) • node M w k + Profiles.clock (t - k) • node M w (k + 1) := by
+  have heq : node M w k + OAI.transitionClock (t - k) • displacement M w k =
+      (1 - OAI.transitionClock (t - k)) • node M w k + OAI.transitionClock (t - k) • node M w (k + 1) := by
     rw [node_succ, smul_add, sub_smul, one_smul]
     abel
   rw [heq]
   exact segment_plateau _ _ (node_plateau M hM w hw k) (node_plateau M hM w hw (k + 1))
-    _ (Profiles.clock_mem _)
+    _ (OAI.transitionClock.mem _)
 
 end Construction
 end AlternatingNS
@@ -320,13 +320,13 @@ theorem path_isTrajectory (M : Machine) (hM : M.WellFormed) (w : List ℕ) (hw :
   refine ⟨by simpa only [Nat.cast_zero, node] using path_node M w 0, ?_⟩
   intro t ht
   rw [velocity_path M hM w hw t ht]
-  exact ((TimeGlue.hasDerivAt Profiles.clock Profiles.pulse
-    (fun s hs => Profiles.clock_zero s (by linarith)) Profiles.pulse_zero_left
+  exact ((TimeGlue.hasDerivAt OAI.transitionClock Profiles.pulse
+    (fun s hs => OAI.transitionClock.zero (by linarith)) Profiles.pulse_zero_left
     Profiles.clock_hasDeriv (fun k (_ : Unit) => displacement M w k) t ()).const_add
       observedParticle).hasDerivWithinAt
 
 lemma path_loading_coord (M : Machine) (w : List ℕ) (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
-    path M w t 0 = Detector.loading M.base w.length (Profiles.clock t) := by
+    path M w t 0 = Detector.loading M.base w.length (OAI.transitionClock t) := by
   rw [path_slot M w 0 t (by simpa using ht)]
   simp [node, observedParticle_eq, displacement, PiLp.add_apply, PiLp.smul_apply,
     PiLp.neg_apply, Spatial.e_apply, Detector.loading]
@@ -334,7 +334,7 @@ lemma path_loading_coord (M : Machine) (w : List ℕ) (t : ℝ) (ht : t ∈ Set.
 lemma path_slot_coord (M : Machine) (w : List ℕ) (n : ℕ) (t : ℝ)
     (ht : t ∈ Set.Icc ((n : ℝ) + 1) (n + 1 + 1)) :
     path M w t 0 = Detector.during M.base w.length (fun j => M.isHalting (M.run w j)) n
-      (Profiles.clock (t - (n + 1))) := by
+      (OAI.transitionClock (t - (n + 1))) := by
   rw [path_slot M w (n + 1) t (by simpa only [Nat.cast_add, Nat.cast_one] using ht)]
   simp [node, displacement, PiLp.add_apply, PiLp.smul_apply, Spatial.e_apply,
     (indices_distinct n).1.symm, Detector.during, history_zero_coord]
@@ -351,11 +351,11 @@ theorem path_reachability (M : Machine) (w : List ℕ) :
       have ht' : t ∈ Set.Icc 0 1 := by simpa using hk
       rw [path_loading_coord M w t ht'] at hp
       exact False.elim ((Detector.loading_negative M.base w.length (by omega) _
-        (Profiles.clock_mem t)).not_gt hp)
+        (OAI.transitionClock.mem t)).not_gt hp)
     | succ n =>
       rw [path_slot_coord M w n t (by simpa only [Nat.cast_add, Nat.cast_one] using hk)] at hp
       exact (Detector.machine_scalar_reachability M.base (by omega) M w).mp
-        ⟨n, _, Profiles.clock_mem _, hp⟩
+        ⟨n, _, OAI.transitionClock.mem _, hp⟩
   · intro h
     let n := Nat.find h
     have hn : M.isHalting (M.run w n) = true := Nat.find_spec h

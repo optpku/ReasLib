@@ -38,33 +38,33 @@ variable [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 /-- Restriction of module sheaves to the localization of a commutative ringed site at `U`. -/
 @[stacks 04IX "commutative ringed-site restriction"]
 abbrev restriction (𝒪 : Sheaf J CommRingCat.{w}) (U : C) :=
-  SheafOfModules.Localization.restriction (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.restriction (Sheaf.ringSheafOfComm 𝒪) U
 
 section LowerShriek
 
 variable (𝒪 : Sheaf J CommRingCat.{w}) (U : C)
 variable [(SheafOfModules.Localization.restriction
-  (ringSheaf J 𝒪) U : SheafOfModules.{z} (ringSheaf J 𝒪) ⥤
-    SheafOfModules.{z} ((ringSheaf J 𝒪).over U)).IsRightAdjoint]
+  (Sheaf.ringSheafOfComm 𝒪) U : SheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪) ⥤
+    SheafOfModules.{z} ((Sheaf.ringSheafOfComm 𝒪).over U)).IsRightAdjoint]
 
 /-- Extension by zero `j_!` from the localization at `U`. -/
 @[stacks 04IX "commutative ringed-site lower shriek"]
 abbrev lowerShriek :=
-  SheafOfModules.Localization.lowerShriek (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.lowerShriek (Sheaf.ringSheafOfComm 𝒪) U
 
 /-- The canonical adjunction `j_! ⊣ j^*` for localization at an object. -/
 @[stacks 03DI "commutative ringed-site lower-shriek adjunction"]
 noncomputable abbrev lowerShriekRestrictionAdj :
     lowerShriek 𝒪 U ⊣ restriction 𝒪 U :=
-  SheafOfModules.Localization.lowerShriekRestrictionAdj (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.lowerShriekRestrictionAdj (Sheaf.ringSheafOfComm 𝒪) U
 
 /-- The Hom equivalence characterizing `j_! ⊣ j^*` on a commutative ringed site. -/
 @[stacks 03DI "commutative ringed-site lower-shriek Hom equivalence"]
 noncomputable abbrev lowerShriekHomEquiv
-    (G : SheafOfModules.{z} ((ringSheaf J 𝒪).over U))
-    (F : SheafOfModules.{z} (ringSheaf J 𝒪)) :
+    (G : SheafOfModules.{z} ((Sheaf.ringSheafOfComm 𝒪).over U))
+    (F : SheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪)) :
     ((lowerShriek 𝒪 U).obj G ⟶ F) ≃ (G ⟶ (restriction 𝒪 U).obj F) :=
-  SheafOfModules.Localization.lowerShriekHomEquiv (ringSheaf J 𝒪) U G F
+  SheafOfModules.Localization.lowerShriekHomEquiv (Sheaf.ringSheafOfComm 𝒪) U G F
 
 end LowerShriek
 
@@ -72,28 +72,28 @@ section DirectImage
 
 variable (𝒪 : Sheaf J CommRingCat.{w}) (U : C)
 variable [(SheafOfModules.Localization.restriction
-  (ringSheaf J 𝒪) U : SheafOfModules.{z} (ringSheaf J 𝒪) ⥤
-    SheafOfModules.{z} ((ringSheaf J 𝒪).over U)).IsLeftAdjoint]
+  (Sheaf.ringSheafOfComm 𝒪) U : SheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪) ⥤
+    SheafOfModules.{z} ((Sheaf.ringSheafOfComm 𝒪).over U)).IsLeftAdjoint]
 
 /-- Direct image `j_*` from the localization at `U`. -/
 @[stacks 04IX "commutative ringed-site direct image"]
 abbrev directImage :=
-  SheafOfModules.Localization.directImage (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.directImage (Sheaf.ringSheafOfComm 𝒪) U
 
 /-- The canonical adjunction `j^* ⊣ j_*` for localization at an object. -/
 @[stacks 04IX "commutative ringed-site direct-image adjunction"]
 noncomputable abbrev restrictionDirectImageAdj :
     restriction 𝒪 U ⊣ directImage 𝒪 U :=
-  SheafOfModules.Localization.restrictionDirectImageAdj (ringSheaf J 𝒪) U
+  SheafOfModules.Localization.restrictionDirectImageAdj (Sheaf.ringSheafOfComm 𝒪) U
 
 /-- The Hom equivalence characterizing `j^* ⊣ j_*` on a commutative ringed site. -/
 @[stacks 04IX "commutative ringed-site direct-image Hom equivalence"]
 noncomputable abbrev restrictionDirectImageHomEquiv
-    (F : SheafOfModules.{z} (ringSheaf J 𝒪))
-    (G : SheafOfModules.{z} ((ringSheaf J 𝒪).over U)) :
+    (F : SheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪))
+    (G : SheafOfModules.{z} ((Sheaf.ringSheafOfComm 𝒪).over U)) :
     ((restriction 𝒪 U).obj F ⟶ G) ≃ (F ⟶ (directImage 𝒪 U).obj G) :=
   SheafOfModules.Localization.restrictionDirectImageHomEquiv
-    (ringSheaf J 𝒪) U F G
+    (Sheaf.ringSheafOfComm 𝒪) U F G
 
 end DirectImage
 

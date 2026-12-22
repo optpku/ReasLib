@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.EReal.Hypograph
 public import Mathlib.Algebra.BigOperators.Fin
 public import ReasLib.Analysis.Convex.EffectiveDomain
 
@@ -28,11 +29,6 @@ common extended-real value when they agree and `none` otherwise.
 @[expose] public section
 
 namespace ERealConvex
-
-/-- The effective domain of a concave extended-real-valued function consists of
-the points where the value is strictly above negative infinity. -/
-def concaveDomain {X : Type*} (g : X → EReal) : Set X :=
-  {x | ⊥ < g x}
 
 /-- The infimum formula for the concave coordinate conjugate, with the
 extremum restricted to the effective domain. -/

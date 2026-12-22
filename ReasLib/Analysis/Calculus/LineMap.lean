@@ -271,6 +271,6 @@ lemma lineMapDerivAtZero_eq_innerGradient
     AffineMap.hasDerivAt_lineMap (a := y) (b := x) (x := (0 : ℝ))
   have hderiv : HasDerivAt (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))
       (fderiv ℝ ω y (x - y)) 0 := by
-    convert! HasFDerivAt.comp_hasDerivAt (0 : ℝ) hbase hline using 1 <;> simp
+    convert! HasFDerivAt.comp_hasDerivAt (0 : ℝ) hbase hline using 1
   -- Rewrite the Fréchet derivative value through the gradient pairing.
   simpa [inner_gradient_left (f := ω) (x := y) (y := x - y)] using hderiv

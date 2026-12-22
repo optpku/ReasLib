@@ -200,35 +200,6 @@ private theorem exists_contMDiff_eqOn {X : Type u} [TopologicalSpace X] [Charted
   change γ (m + χ s * (s - m)) = γ s
   rw [χ.one_of_mem_closedBall hin, one_mul, add_sub_cancel]
 
-private theorem le_of_mem_stageDomain' {H : ObservedHistory.{u}} {j k : Fin (H.eventCount + 1)}
-    {t t' : ℝ} (ht : t ∈ H.stageDomain j) (ht' : t' ∈ H.stageDomain k) (htt' : t ≤ t') :
-    j ≤ k := by
-  by_contra h
-  have h1 := H.stageEndTime_le_time_of_lt (not_le.1 h)
-  have h2 : t' < H.stageEndTime k := by
-    cases k using Fin.lastCases with
-    | last => exact absurd (not_le.1 h) (not_lt.2 (Fin.le_last j))
-    | cast i =>
-      simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht'
-      rw [stageEndTime_castSucc]
-      exact ht'.2
-  linarith [H.time_le_of_mem_stageDomain ht]
-
-private theorem mem_regularizedStage_Ioo' {H : ObservedHistory.{u}} {T a b r : ℝ} (ha : 0 ≤ a)
-    (hr : r ∈ Ioo a b) {j : Fin (H.eventCount + 1)}
-    (ht : T - r ^ 2 ∈ Ioo (H.time j) (H.stageEndTime j)) :
-    r ∈ Ioo (H.regularizedStageStart T a j) (H.regularizedStageEnd T b j) := by
-  have hr0 : 0 < r := ha.trans_lt hr.1
-  have ha2 : a ^ 2 < r ^ 2 := pow_lt_pow_left₀ hr.1 ha two_ne_zero
-  have hb2 : r ^ 2 < b ^ 2 := pow_lt_pow_left₀ hr.2 hr0.le two_ne_zero
-  constructor
-  · apply (Real.sqrt_lt' hr0).2
-    have := lt_min (show T - r ^ 2 < T - a ^ 2 by linarith) ht.2
-    linarith
-  · apply (Real.lt_sqrt hr0.le).2
-    have := max_lt (show T - b ^ 2 < T - r ^ 2 by linarith) ht.1
-    linarith
-
 end LWindowChain
 
 variable {H : ObservedHistory.{u}}
@@ -288,10 +259,10 @@ private theorem pieceData_of_window {first last fst : Fin (H.eventCount + 1)} (h
     exact heq ⟨j.val, hlo'.trans j.property.1, j.property.2.trans hhi'⟩ ht'
   · intro j hj
     have hy0 : 0 ≤ y := (W.nonneg.trans ha').trans (ha'x.trans hxy.le)
-    exact LWindowChain.le_of_mem_stageDomain' hdown hj (by nlinarith)
+    exact Internal.le_of_mem_stageDomain hdown hj (by nlinarith)
   · intro j hj
     have hx0' : 0 ≤ a' := W.nonneg.trans ha'
-    exact LWindowChain.le_of_mem_stageDomain' hj hup (by nlinarith)
+    exact Internal.le_of_mem_stageDomain hj hup (by nlinarith)
 
 private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : ℝ}
     (hT : T ∈ H.stageDomain last) (hvf : H.time fst < T - v ^ 2) (hb : 0 ≤ b)
@@ -310,7 +281,7 @@ private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : 
   have hmem : T - b ^ 2 ∈ Icc (0 : ℝ) H.horizon :=
     ⟨(H.time_nonneg fst).trans htime.le, by nlinarith [sq_nonneg b]⟩
   refine ⟨_, H.activeStage_mem ⟨_, hmem⟩, ?_⟩
-  exact LWindowChain.le_of_mem_stageDomain' (H.time_mem_stageDomain fst)
+  exact Internal.le_of_mem_stageDomain (H.time_mem_stageDomain fst)
     (H.activeStage_mem ⟨_, hmem⟩) htime.le
 
 private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
@@ -360,8 +331,8 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
       exact heq₀
     refine pieceData_of_window hfst hlo₀ le_rfl W₀ _ (fun t ht => hgeo₀ t (hsubJ ht)) heq hxy
       ha₀.le hx (fun h => h) hb'y hb'b.le (by linarith) hb'b
-      (LWindowChain.le_of_mem_stageDomain' W₀.lower hlo'm (by nlinarith))
-      le_rfl (LWindowChain.le_of_mem_stageDomain' hlo'm hT (by nlinarith)) hfst'
+      (Internal.le_of_mem_stageDomain W₀.lower hlo'm (by nlinarith))
+      le_rfl (Internal.le_of_mem_stageDomain hlo'm hT (by nlinarith)) hfst'
       (by simpa using hT) hlo'm
   · obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s ⟨hs0, hs.2.trans_lt hv₂⟩
     refine ⟨Ioo W.a W.b, isOpen_Ioo, hsW, fun x y hxy hU hI => ?_⟩
@@ -381,9 +352,9 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
     have hhi'm := H.activeStage_mem ⟨_, hmem⟩
     refine pieceData_of_window hfst hlo hhi W γ hγ heqW hxy (by linarith) (by linarith)
       (fun _ => by linarith) hb'y hb'b.le (by linarith) hb'b
-      (LWindowChain.le_of_mem_stageDomain' W.lower hlo'm (by nlinarith [W.nonneg]))
-      (LWindowChain.le_of_mem_stageDomain' hhi'm W.upper (by nlinarith [W.nonneg]))
-      (LWindowChain.le_of_mem_stageDomain' hlo'm hhi'm (by nlinarith [W.nonneg]))
+      (Internal.le_of_mem_stageDomain W.lower hlo'm (by nlinarith [W.nonneg]))
+      (Internal.le_of_mem_stageDomain hhi'm W.upper (by nlinarith [W.nonneg]))
+      (Internal.le_of_mem_stageDomain hlo'm hhi'm (by nlinarith [W.nonneg]))
       hfst' hhi'm hlo'm
 
 private theorem mem_Ioo_of_mem_stageDomain {j : Fin (H.eventCount + 1)} {t : ℝ}
@@ -515,8 +486,8 @@ theorem exists_lWindowChain {first last : Fin (H.eventCount + 1)} (hle : first �
     have x₂ := hxa (k + 1)
     rw [hmin k hk'] at p₁ y₁
     rw [hmin (k + 1) hk] at p₂ x₂
-    refine ⟨LWindowChain.mem_regularizedStage_Ioo' (W k).nonneg ⟨?_, y₁ hcv⟩ hIoo,
-      LWindowChain.mem_regularizedStage_Ioo' (W (k + 1)).nonneg ⟨x₂ hpos, ?_⟩ hIoo⟩
+    refine ⟨Internal.mem_regularizedStage_Ioo (W k).nonneg ⟨?_, y₁ hcv⟩ hIoo,
+      Internal.mem_regularizedStage_Ioo (W (k + 1)).nonneg ⟨x₂ hpos, ?_⟩ hIoo⟩
     · exact (p₁ (left_mem_Icc.2 (hlt k hk').le)).1.trans_lt (hlt k hk')
     · exact (hlt (k + 1) hk).trans_le (p₂ (right_mem_Icc.2 (hlt (k + 1) hk).le)).2
 

@@ -14,7 +14,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Char
 import ReasLib.Geometry.DifferentialGeometry.Bundle.PartialMfderiv.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
 
-
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -45,11 +44,12 @@ def christoffelVariationLoweredRHSInFrame
     (t : Real) (x : M) (i j l : Idx) : Real :=
   -nablaRic t x i j l - nablaRic t x j i l + nablaRic t x l i j
 
-def nablaRicLastRaisedInFrame
+/-- Raise the last index of a three-tensor using the inverse metric. -/
+def raiseLastIndexInFrame
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
+    (T : Real -> M -> Idx -> Idx -> Idx -> Real)
     (t : Real) (x : M) (i j k : Idx) : Real :=
-  ∑ l : Idx, gInv t x k l * nablaRic t x i j l
+  ∑ l : Idx, gInv t x k l * T t x i j l
 
 def nablaRicDirectionRaisedInFrame
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -86,12 +86,6 @@ theorem christoffelRHS_id
           nablaRic t x k i j := by
           rfl
 
-def christoffelVariationRHSFromLoweredInFrame
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (loweredRHS : Real -> M -> Idx -> Idx -> Idx -> Real)
-    (t : Real) (x : M) (i j k : Idx) : Real :=
-  ∑ l : Idx, gInv t x k l * loweredRHS t x i j l
-
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 theorem christoffelEvolutionRHSInFrame_eq_coordinates_rhs
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
@@ -99,7 +93,7 @@ theorem christoffelEvolutionRHSInFrame_eq_coordinates_rhs
     (t : Real) (x : M) (i j k : Idx) :
     christoffelEvolutionRHSInFrame (M := M) gInv nablaRic t x i j k =
       DifferentialGeometry.Tensor.Coordinates.ricciFlowChristoffelEvolutionRHSInFrame
-        (nablaRicLastRaisedInFrame (M := M) gInv nablaRic)
+        (raiseLastIndexInFrame (M := M) gInv nablaRic)
         (nablaRicDirectionRaisedInFrame (M := M) gInv nablaRic)
         t x i j k := by
   let A : Idx -> Real := fun l => gInv t x k l * nablaRic t x i j l
@@ -188,15 +182,6 @@ def finiteDifferenceKoszulRHSInFrame
     metricCovDerivCompInFrameAtBase (I := I) S frame base var x j i l -
       metricCovDerivCompInFrameAtBase (I := I) S frame base var x l i j
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [Fintype Idx] [DecidableEq Idx] in
-private theorem localFrame_mdiffAt
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
-    MDiffAt (T% (frame i)) x :=
-  (hframe.contMDiffAt hu hx i).mdifferentiableAt one_ne_zero
-
 omit [Fintype Idx] [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 private theorem connectionDiffVectorInFrame_symm
@@ -210,9 +195,9 @@ private theorem connectionDiffVectorInFrame_symm
     connectionDiffVectorInFrame (I := I) S frame base var x i j =
       connectionDiffVectorInFrame (I := I) S frame base var x j i := by
   have hfi : MDiffAt (T% (frame i)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx i
+    Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx i
   have hfj : MDiffAt (T% (frame j)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx j
+    Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx j
   have hvar_torsion :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).2 (hX := hfi) (hY := hfj)
@@ -272,9 +257,9 @@ theorem metricCovDerivCompInFrameAtBase_eq_connectionDiff
         (S.family.metric var).inner x (frame a x)
           (connectionDiffVectorInFrame (I := I) S frame base var x d b) := by
   have hfa : MDiffAt (T% (frame a)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx a
+    Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
   have hfb : MDiffAt (T% (frame b)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx b
+    Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
   have hmc :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).1
@@ -404,7 +389,7 @@ def christoffelVariationRHSFromMetricVariationInFrame
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (metricCovDerivDt : Real -> M -> Idx -> Idx -> Idx -> Real)
     (t : Real) (x : M) (i j k : Idx) : Real :=
-  christoffelVariationRHSFromLoweredInFrame (M := M) gInv
+  raiseLastIndexInFrame (M := M) gInv
     (connectionVariationLoweredRHSFromMetricVariationInFrame metricCovDerivDt)
     t x i j k
 

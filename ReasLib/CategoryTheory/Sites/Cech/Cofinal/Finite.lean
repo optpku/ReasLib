@@ -54,14 +54,14 @@ theorem members_mem
     {B : Set C} {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
     (hCov : FiniteCoverings J B Cov)
     {U : C} {cover : FormalCoproduct.{w} (Over U)} (hcover : cover ∈ Cov U) (i : cover.I) :
-    (cover.obj i).left ∈ B := hCov.toCofinalSystem.members_mem hcover i
+    (cover.obj i).left ∈ B := hCov.toCofinalSystem.member_mem hcover i
 
 /-- The target of a selected finite cover belongs to the chosen family. -/
 theorem target_mem
     {J : GrothendieckTopology C}
     {B : Set C} {Cov : ∀ U : C, Set (FormalCoproduct.{w} (Over U))}
     (hCov : FiniteCoverings J B Cov) {U : C} (cover : FormalCoproduct.{w} (Over U))
-    (hcover : cover ∈ Cov U) : U ∈ B := hCov.toCofinalSystem.target_mem cover hcover
+    (hcover : cover ∈ Cov U) : U ∈ B := hCov.toCofinalSystem.targets_mem cover hcover
 
 /-- A finite cofinal system refines every covering family over a chosen object. -/
 theorem exists_refinement

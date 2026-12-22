@@ -383,10 +383,10 @@ private lemma submodular_normalizeEmpty {α : Type*} [DecidableEq α]
   intro S T
   by_cases hS : S = ∅
   · subst hS
-    simp [normalizeEmpty, hEmptyNonneg]
+    simp [normalizeEmpty]
   by_cases hT : T = ∅
   · subst hT
-    simp [normalizeEmpty, hEmptyNonneg]
+    simp [normalizeEmpty]
   by_cases hI : S ∩ T = ∅
   · have hsub : f (S ∩ T) + f (S ∪ T) ≤ f S + f T := hf S T
     have hzero : 0 ≤ f (S ∩ T) := by
@@ -426,28 +426,28 @@ private lemma submodular_relabel {γ β : Type*} [DecidableEq γ] [DecidableEq �
 /-- The sorted identity-order greedy prefixes form a laminar family. -/
 private lemma isLaminar_prefixes (n : ℕ) :
     Finset.IsLaminar
-      (Finset.univ.image fun r : Fin n ↦ submodularGreedyPrefix n (r.1 + 1)) := by
+      (Finset.univ.image fun r : Fin n ↦ Finset.finPrefix (n := n) (r.1 + 1)) := by
   intro S T hS hT hST
   rcases Finset.mem_image.1 hS with ⟨r, -, rfl⟩
   rcases Finset.mem_image.1 hT with ⟨s, -, rfl⟩
   by_cases hrs : r.1 ≤ s.1
   · left
     intro j hj
-    rw [mem_submodularGreedyPrefix_iff] at hj ⊢
+    rw [Finset.mem_finPrefix] at hj ⊢
     omega
   · right
     intro j hj
-    rw [mem_submodularGreedyPrefix_iff] at hj ⊢
+    rw [Finset.mem_finPrefix] at hj ⊢
     omega
 
 /-- The incidence vectors of the identity-order greedy prefix chain are
 linearly independent. -/
 private lemma linearIndependent_prefixIndicators (n : ℕ) :
     LinearIndependent ℝ
-      (fun r : Fin n ↦ fun j ↦ if j ∈ submodularGreedyPrefix n (r.1 + 1) then (1 : ℝ) else 0) := by
+      (fun r : Fin n ↦ fun j ↦ if j ∈ Finset.finPrefix (n := n) (r.1 + 1) then (1 : ℝ) else 0) := by
   classical
   let v : Fin n → Fin n → ℝ :=
-    fun r j ↦ if j ∈ submodularGreedyPrefix n (r.1 + 1) then (1 : ℝ) else 0
+    fun r j ↦ if j ∈ Finset.finPrefix (n := n) (r.1 + 1) then (1 : ℝ) else 0
   have hmain :
       ∀ s : Finset (Fin n), ∀ a : Fin n → ℝ,
         (∀ i ∉ s, a i = 0) →
@@ -476,11 +476,11 @@ private lemma linearIndependent_prefixIndicators (n : ℕ) :
           have hjm : j ≠ m := Finset.ne_of_mem_erase hj
           have hjle : j ≤ m := Finset.le_max' s j hjs
           have hjlt : j < m := lt_of_le_of_ne hjle hjm
-          have hm_not_mem : m ∉ submodularGreedyPrefix n (j.1 + 1) := by
-            rw [mem_submodularGreedyPrefix_iff]
+          have hm_not_mem : m ∉ Finset.finPrefix (n := n) (j.1 + 1) := by
+            rw [Finset.mem_finPrefix]
             omega
           have hm_not_le : ¬ m ≤ j := not_le_of_gt hjlt
-          simp [v, mem_submodularGreedyPrefix_iff, hm_not_le]
+          simp [v, Finset.mem_finPrefix, hm_not_le]
         have hsplit :
             Finset.sum s (fun j ↦ a j * v j m) =
               a m * v m m + Finset.sum (s.erase m) (fun j ↦ a j * v j m) := by
@@ -489,7 +489,7 @@ private lemma linearIndependent_prefixIndicators (n : ℕ) :
         have hm_coeff : a m * v m m = 0 := by
           rw [hsplit, hRest] at hAt
           simpa using hAt
-        simpa [v, mem_submodularGreedyPrefix_iff] using hm_coeff
+        simpa [v, Finset.mem_finPrefix] using hm_coeff
       have hEraseSupport : ∀ j ∉ s.erase m, a j = 0 := by
         intro j hj
         by_cases hjm : j = m
@@ -575,24 +575,24 @@ lemma exists_laminar_tight_family_of_independent
     intro S
     have hsum :
         Finset.sum (σ.finsetCongr S) (L xbar) = Finset.sum S xSorted := by
-      simpa [xSorted, Function.comp] using (Finset.sum_map S σ.toEmbedding (L xbar))
+      simp [xSorted]
     -- Move the already-proved `Fin`-world feasibility across the sorting permutation once.
     calc
       Finset.sum S xSorted = Finset.sum (σ.finsetCongr S) (L xbar) := hsum.symm
       _ ≤ fFin (σ.finsetCongr S) := hxbarFin_mem (σ.finsetCongr S)
       _ = fSorted S := rfl
   let g : Fin (Fintype.card α) → ℝ := fun j ↦
-    fSorted (submodularGreedyPrefix (Fintype.card α) (j.1 + 1)) -
-      fSorted (submodularGreedyPrefix (Fintype.card α) j.1)
+    fSorted (Finset.finPrefix (n := (Fintype.card α)) (j.1 + 1)) -
+      fSorted (Finset.finPrefix (n := (Fintype.card α)) j.1)
   have hg_prefix :
       ∀ r : ℕ, ∀ hr : r ≤ Fintype.card α,
-        Finset.sum (submodularGreedyPrefix (Fintype.card α) r) g =
-          fSorted (submodularGreedyPrefix (Fintype.card α) r) := by
+        Finset.sum (Finset.finPrefix (n := (Fintype.card α)) r) g =
+          fSorted (Finset.finPrefix (n := (Fintype.card α)) r) := by
     intro r hr
     -- This is the canonical prefix-tightness identity for the sorted greedy vector.
     simpa [g] using sum_greedyIncrements_prefix fSorted hfSorted_empty r hr
   let prefixFamily : Fin (Fintype.card α) → Finset α := fun r ↦
-    e.finsetCongr (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)))
+    e.finsetCongr (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)))
   let π : α ≃ Fin (Fintype.card α) := (Fintype.equivFin α).trans σ.symm
   let xGreedyFin : Fin (Fintype.card α) → ℝ := fun j ↦ g (σ.symm j)
   let xGreedyOrig : α → ℝ := L.symm xGreedyFin
@@ -605,16 +605,16 @@ lemma exists_laminar_tight_family_of_independent
     refine dotProduct_le_of_prefixDominance cSorted xSorted g hSorted hSorted_nonneg ?_
     intro r hr
     calc
-      Finset.sum (submodularGreedyPrefix (Fintype.card α) r) xSorted ≤
-          fSorted (submodularGreedyPrefix (Fintype.card α) r) :=
-        hxSorted_mem (submodularGreedyPrefix (Fintype.card α) r)
-      _ = Finset.sum (submodularGreedyPrefix (Fintype.card α) r) g := (hg_prefix r hr).symm
+      Finset.sum (Finset.finPrefix (n := (Fintype.card α)) r) xSorted ≤
+          fSorted (Finset.finPrefix (n := (Fintype.card α)) r) :=
+        hxSorted_mem (Finset.finPrefix (n := (Fintype.card α)) r)
+      _ = Finset.sum (Finset.finPrefix (n := (Fintype.card α)) r) g := (hg_prefix r hr).symm
   have hxGreedyFin_mem : xGreedyFin ∈ submodularPolyhedron fFin := by
     rw [mem_submodularPolyhedron_iff]
     intro S
     have hsum :
         Finset.sum (σ.symm.finsetCongr S) g = Finset.sum S xGreedyFin := by
-      simpa [xGreedyFin, Function.comp] using (Finset.sum_map S σ.symm.toEmbedding g)
+      simp [xGreedyFin]
     -- Undo the sorting permutation once to return to the unsorted `Fin` coordinates.
     calc
       Finset.sum S xGreedyFin = Finset.sum (σ.symm.finsetCongr S) g := hsum.symm
@@ -628,7 +628,7 @@ lemma exists_laminar_tight_family_of_independent
       calc
         Finset.sum (e.symm.finsetCongr S) xGreedyFin =
             Finset.sum S (fun a ↦ xGreedyFin (e.symm a)) := by
-              simpa using Finset.sum_map S e.symm.toEmbedding xGreedyFin
+              simp
         _ = Finset.sum S xGreedyOrig := by
               refine Finset.sum_congr rfl ?_
               intro a _
@@ -691,38 +691,34 @@ lemma exists_laminar_tight_family_of_independent
       ∀ r : Fin (Fintype.card α), (prefixFamily r).sum xbar = f (prefixFamily r) := by
     intro r
     have hmem : e (σ r) ∈ prefixFamily r := by
-      simp [prefixFamily, mem_submodularGreedyPrefix_iff]
+      simp [prefixFamily, Finset.mem_finPrefix]
     have hne : prefixFamily r ≠ ∅ := Finset.ne_empty_of_mem hmem
     have hsumE :
         Finset.sum (prefixFamily r) xGreedyOrig =
           Finset.sum
-            (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))) xGreedyFin := by
+            (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1))) xGreedyFin := by
       calc
         Finset.sum (prefixFamily r) xGreedyOrig =
             Finset.sum
-              (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)))
+              (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)))
               (fun j ↦ xGreedyOrig (e j)) := by
-                simpa [prefixFamily] using
-                  Finset.sum_map (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)))
-                    e.toEmbedding xGreedyOrig
+                simp [prefixFamily]
         _ = Finset.sum
-              (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))) xGreedyFin := by
+              (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1))) xGreedyFin := by
                 refine Finset.sum_congr rfl ?_
                 intro j hj
                 simp [xGreedyOrig, xGreedyFin, L, LinearEquiv.funCongrLeft_apply]
     have hsumσ :
         Finset.sum
-            (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))) xGreedyFin =
-          Finset.sum (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)) g := by
+            (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1))) xGreedyFin =
+          Finset.sum (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)) g := by
       calc
         Finset.sum
-            (σ.finsetCongr (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))) xGreedyFin =
-          Finset.sum (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))
+            (σ.finsetCongr (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1))) xGreedyFin =
+          Finset.sum (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1))
             (fun j ↦ xGreedyFin (σ j)) := by
-              simpa using
-                Finset.sum_map (submodularGreedyPrefix (Fintype.card α) (r.1 + 1))
-                  σ.toEmbedding xGreedyFin
-        _ = Finset.sum (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)) g := by
+              simp
+        _ = Finset.sum (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)) g := by
               refine Finset.sum_congr rfl ?_
               intro j hj
               simp [xGreedyFin]
@@ -730,9 +726,9 @@ lemma exists_laminar_tight_family_of_independent
     calc
       (prefixFamily r).sum xbar = (prefixFamily r).sum xGreedyOrig := by
         simp [hxGreedy_eq]
-      _ = Finset.sum (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)) g := by
+      _ = Finset.sum (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)) g := by
             rw [hsumE, hsumσ]
-      _ = fSorted (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)) := by
+      _ = fSorted (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)) := by
             exact hg_prefix (r.1 + 1) (Nat.succ_le_of_lt r.2)
       _ = f0 (prefixFamily r) := rfl
       _ = f (prefixFamily r) := normalizeEmpty_of_ne_empty f hne
@@ -746,13 +742,13 @@ lemma exists_laminar_tight_family_of_independent
   have hlinearPrefixFin :
       LinearIndependent ℝ
         (fun r : Fin (Fintype.card α) ↦
-          fun j ↦ if j ∈ submodularGreedyPrefix (Fintype.card α) (r.1 + 1) then (1 : ℝ) else 0) :=
+          fun j ↦ if j ∈ Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1) then (1 : ℝ) else 0) :=
     linearIndependent_prefixIndicators (Fintype.card α)
   have hlinearPrefixSorted :
       LinearIndependent ℝ
         (fun r : Fin (Fintype.card α) ↦
           fun j ↦ if j ∈ σ.finsetCongr
-            (submodularGreedyPrefix (Fintype.card α) (r.1 + 1)) then (1 : ℝ) else 0) := by
+            (Finset.finPrefix (n := (Fintype.card α)) (r.1 + 1)) then (1 : ℝ) else 0) := by
     let Lσ : (Fin (Fintype.card α) → ℝ) ≃ₗ[ℝ] (Fin (Fintype.card α) → ℝ) :=
       LinearEquiv.funCongrLeft ℝ ℝ σ.symm
     have hmap := hlinearPrefixFin.map' Lσ.toLinearMap (by simp)

@@ -12,9 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -40,10 +38,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def metricDoubleTraceFib (g : SmoothRiemannianMetric I M) (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r t I x :=
-  haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
-    tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun V =>
         ∑ i : Fin (Module.finrank ℝ E),
@@ -66,19 +60,11 @@ lemma metricDoubleTraceFib_apply (g : SmoothRiemannianMetric I M) (r t : ℕ) (x
       ∑ i : Fin (Module.finrank ℝ E),
         curryLastTwoTensorSlots (I := I) (M := M) r t x V
           (smoothOrthoFrame (I := I) g x i x) (smoothOrthoFrame (I := I) g x i x) := by
-  have : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
-    tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  have : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  have : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   rw [metricDoubleTraceFib, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
 
 private noncomputable def metricDoubleTraceFibFixedFrame (r t : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r t I x :=
-  haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
-    tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun V =>
         ∑ i : Fin (Module.finrank ℝ E),
@@ -100,10 +86,6 @@ private lemma metricDoubleTraceFibFixedFrame_apply (r t : ℕ)
     metricDoubleTraceFibFixedFrame (I := I) (M := M) r t B x V =
       ∑ i : Fin (Module.finrank ℝ E),
         curryLastTwoTensorSlots (I := I) (M := M) r t x V (B i x) (B i x) := by
-  have : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
-    tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  have : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
-  have : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   rw [metricDoubleTraceFibFixedFrame, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
     AddHom.coe_mk]
 
@@ -186,7 +168,7 @@ private theorem metricDoubleTraceFibFixedFrame_frame_independent (g : SmoothRiem
   rw [hexpand B, hexpand C]
   have : T2Space (TangentSpace I y) := tangentSpaceT2 (I := I) (M := M)
   have : FiniteDimensional ℝ (TangentSpace I y) :=
-    tangentSpaceFiniteDimensional (I := I) (M := M)
+    Tensor0SBundle.tangentSpace_finiteDimensional (I := I) (M := M) _
   set Hb : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
     LinearMap.toContinuousLinearMap
       { toFun := fun u =>

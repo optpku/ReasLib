@@ -89,7 +89,7 @@ theorem completionMapFamily_compat
   intro k
   cases k with
   | zero =>
-      haveI : Subsingleton (Ideal.PowerQuotient I N 0) :=
+      have : Subsingleton (Ideal.PowerQuotient I N 0) :=
         Submodule.Quotient.subsingleton_iff.mpr (by simp)
       apply LinearMap.ext
       intro x
@@ -177,7 +177,7 @@ theorem completionInvFamily_compat
   intro k
   cases k with
   | zero =>
-      haveI : Subsingleton (Ideal.PowerQuotient I M 0) :=
+      have : Subsingleton (Ideal.PowerQuotient I M 0) :=
         Submodule.Quotient.subsingleton_iff.mpr (by simp)
       apply LinearMap.ext
       intro x
@@ -254,7 +254,7 @@ theorem completionMap_comp_completionInv
   intro n
   cases n with
   | zero =>
-      haveI : Subsingleton (Ideal.PowerQuotient I N 0) :=
+      have : Subsingleton (Ideal.PowerQuotient I N 0) :=
         Submodule.Quotient.subsingleton_iff.mpr (by simp)
       exact Subsingleton.elim _ _
   | succ n =>
@@ -276,7 +276,7 @@ theorem completionInv_comp_completionMap
   intro n
   cases n with
   | zero =>
-      haveI : Subsingleton (Ideal.PowerQuotient I M 0) :=
+      have : Subsingleton (Ideal.PowerQuotient I M 0) :=
         Submodule.Quotient.subsingleton_iff.mpr (by simp)
       exact Subsingleton.elim _ _
   | succ n =>
@@ -411,7 +411,7 @@ theorem limitComparison_bijective
     intro n
     cases n with
     | zero =>
-        haveI : Subsingleton (Ideal.PowerQuotient I N 0) :=
+        have : Subsingleton (Ideal.PowerQuotient I N 0) :=
           Submodule.Quotient.subsingleton_iff.mpr (by simp)
         exact Subsingleton.elim _ _
     | succ n =>

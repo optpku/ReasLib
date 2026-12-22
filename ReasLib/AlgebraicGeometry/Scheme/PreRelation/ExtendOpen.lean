@@ -87,10 +87,10 @@ theorem diagonal_snd {W : Scheme.{u}} {U : Scheme.{u}ᵒᵖ ⥤ Type u}
 instance instIsOpenImmersionDiagonal {W : Scheme.{u}} {U : Scheme.{u}ᵒᵖ ⥤ Type u}
     (w : yoneda.obj W ⟶ U) (hw : MorphismProperty.presheaf (@Etale) w) :
     IsOpenImmersion (diagonal w hw) := by
-  haveI : Etale (fiberProductSnd w hw) := hw.property_snd w
-  letI : MorphismProperty.HasOfPostcompProperty (@IsOpenImmersion) (@Etale) :=
+  have : Etale (fiberProductSnd w hw) := hw.property_snd w
+  let : MorphismProperty.HasOfPostcompProperty (@IsOpenImmersion) (@Etale) :=
     MorphismProperty.hasOfPostcompProperty_iff_le_diagonal.mpr fun X Y f hf ↦ by
-      letI := hf
+      let := hf
       exact inferInstanceAs (IsOpenImmersion (pullback.diagonal f))
   apply MorphismProperty.HasOfPostcompProperty.of_postcomp
     (W := @IsOpenImmersion) (W' := @Etale) (diagonal w hw)

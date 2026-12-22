@@ -41,7 +41,7 @@ theorem locallyPathConnectedSpace_iff_has_smaller_joinedIn_neighborhoods :
   constructor
   · intro hX x U hU
     -- Local instance justification (proof-local temporary data): use the hypothesis to access the canonical path-component API.
-    letI : LocallyPathConnectedSpace X := hX
+    let : LocallyPathConnectedSpace X := hX
     exact ⟨pathComponentIn U x, pathComponentIn_mem_nhds hU, fun _ hy ↦ hy⟩
   · intro h
     rw [locallyPathConnectedSpace_iff_pathComponentIn_mem_nhds]
@@ -58,7 +58,7 @@ theorem locallyPathConnectedSpace_iff_isTopologicalBasis_isOpen_isPathConnected 
       IsTopologicalBasis {s : Set X | IsOpen s ∧ IsPathConnected s} where
   mp h := by
     -- Local instance justification (proof-local temporary data): use the hypothesis to access Mathlib's canonical open path-connected neighborhood basis.
-    letI : LocallyPathConnectedSpace X := h
+    let : LocallyPathConnectedSpace X := h
     exact .of_hasBasis_nhds fun x ↦
       (isOpen_isPathConnected_basis x).congr
         (by simp [and_assoc, and_comm])

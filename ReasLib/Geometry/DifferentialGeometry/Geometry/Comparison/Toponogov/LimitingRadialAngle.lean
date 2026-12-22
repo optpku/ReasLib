@@ -58,11 +58,9 @@ theorem tendsto_sSup_positiveRectangle {L₁ L₂ : ℝ} {f : ℝ → ℝ → �
     intro s hs t ht
     exact (le_csSup hbdd ⟨s, hs, t, ht, rfl⟩).trans_lt hq
 
-
 def IsRadialFamily {X : Type*} [MetricSpace X] (E : X) {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) : Prop :=
   ∀ i s, s ∈ Ioc (0 : ℝ) (L i) → dist E (γ i s) = s
-
 
 def radialComparisonAngle {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) : ℝ :=
@@ -79,13 +77,12 @@ theorem radialComparisonAngle_sideInequalities {X : Type*} [MetricSpace X]
     |s - t| ≤ dist (γ i s) (γ j t) ∧
       dist (γ i s) (γ j t) ≤ s + t := by
   simpa only [hrad i s hs, hrad j t ht] using
-    (metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
-
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities (γ i s) E (γ j t))
 
 theorem radialComparisonAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     (γ : ι → ℝ → X) (i j : ι) (s t : ℝ) :
     radialComparisonAngle γ i j s t ∈ Icc (0 : ℝ) Real.pi :=
-  comparisonAngle_mem_Icc _ _ _
+  Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc _ _ _
 
 theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
     {ι : Type*} {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -95,7 +92,6 @@ theorem positiveRectangleValues_radial_nonempty {X : Type*} [MetricSpace X]
   exact ⟨radialComparisonAngle γ i j (L i) (L j), L i, ⟨hLi, le_rfl⟩,
     L j, ⟨hLj, le_rfl⟩, rfl⟩
 
-
 theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
     {ι : Type*} (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :
     BddAbove (positiveRectangleValues (L i) (L j)
@@ -103,7 +99,6 @@ theorem positiveRectangleValues_radial_bddAbove {X : Type*} [MetricSpace X]
   refine ⟨Real.pi, ?_⟩
   rintro z ⟨s, hs, t, ht, rfl⟩
   exact (radialComparisonAngle_mem_Icc γ i j s t).2
-
 
 theorem limitingRadialAngle_mem_Icc {X : Type*} [MetricSpace X] {ι : Type*}
     {L : ι → ℝ} (γ : ι → ℝ → X) {i j : ι}
@@ -128,7 +123,6 @@ theorem tendsto_limitingRadialAngle {X : Type*} [MetricSpace X] {ι : Type*}
   exact tendsto_sSup_positiveRectangle hLi hLj hmono
     (positiveRectangleValues_radial_bddAbove L γ i j)
 
-
 theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
     (L : ι → ℝ) (γ : ι → ℝ → X) (i j : ι) :
     limitingRadialAngle L γ i j = limitingRadialAngle L γ j i := by
@@ -137,10 +131,10 @@ theorem limitingRadialAngle_comm {X : Type*} [MetricSpace X] {ι : Type*}
   constructor
   · rintro ⟨s, hs, t, ht, rfl⟩
     refine ⟨t, ht, s, hs, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
   · rintro ⟨t, ht, s, hs, rfl⟩
     refine ⟨s, hs, t, ht, ?_⟩
-    simp only [radialComparisonAngle, comparisonAngle_comm, dist_comm]
+    simp only [radialComparisonAngle, Geometry.Comparison.Toponogov.comparisonAngle_comm, dist_comm]
 
 private theorem euclideanPlane_cosineLaw (O X Y : EuclideanPlane) :
     dist X Y ^ 2 = dist O X ^ 2 + dist O Y ^ 2 -

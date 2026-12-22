@@ -38,89 +38,6 @@ noncomputable section
 open InnerProductSpace (toDualMap)
 open scoped Pointwise
 
-private lemma positive_mul_sSup_range {ι : Sort*} (α : ℝ) (hα : 0 < α)
-    (φ : ι → EReal) :
-    sSup (Set.range fun i ↦ (α : EReal) * φ i) =
-      (α : EReal) * sSup (Set.range φ) := by
-  have hαE : (0 : EReal) < (α : EReal) := by exact_mod_cast hα
-  have hRange :
-      Set.range (fun i ↦ (α : EReal) * φ i) =
-        (fun x : EReal ↦ (α : EReal) * x) '' Set.range φ := by
-    ext z
-    constructor
-    · rintro ⟨i, rfl⟩
-      exact ⟨φ i, ⟨i, rfl⟩, rfl⟩
-    · rintro ⟨w, ⟨i, rfl⟩, rfl⟩
-      exact ⟨i, rfl⟩
-  have hMon : Monotone (fun x : EReal ↦ (α : EReal) * x) := by
-    intro a b hab
-    exact mul_le_mul_of_nonneg_left hab hαE.le
-  have hBot : (fun x : EReal ↦ (α : EReal) * x) ⊥ = ⊥ := by
-    simpa using EReal.coe_mul_bot_of_pos hα
-  have hCont :
-      ContinuousAt (fun x : EReal ↦ (α : EReal) * x) (sSup (Set.range φ)) := by
-    simpa using!
-      (EReal.Tendsto.const_mul (a := (α : EReal)) (b := sSup (Set.range φ))
-        continuousAt_id.tendsto
-        (Or.inl (EReal.coe_ne_bot α)) (Or.inl (EReal.coe_ne_top α)))
-  calc
-    sSup (Set.range fun i ↦ (α : EReal) * φ i)
-        = sSup ((fun x : EReal ↦ (α : EReal) * x) '' Set.range φ) := by rw [hRange]
-    _ = (α : EReal) * sSup (Set.range φ) := by
-      symm
-      exact hMon.map_sSup_of_continuousAt (s := Set.range φ) hCont hBot
-
-private lemma positive_mul_sub (α : ℝ) (hα : 0 < α) (a b : EReal) :
-    (α : EReal) * (a - b) = (α : EReal) * a - (α : EReal) * b := by
-  have hαE : (0 : EReal) ≤ (α : EReal) := by exact_mod_cast hα.le
-  rw [sub_eq_add_neg, EReal.left_distrib_of_nonneg_of_ne_top hαE (EReal.coe_ne_top α),
-    mul_neg, sub_eq_add_neg]
-
-private lemma dual_pairing_eq_positive_mul_inv_smul (α : ℝ) (hα : 0 < α)
-    {E : Type u} [AddCommGroup E] [Module ℝ E]
-    (y : Module.Dual ℝ E) (x : E) :
-    (y x : EReal) =
-      (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal) := by
-  symm
-  calc
-    (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal)
-        = ((α * (((1 / α) • y) x : ℝ) : ℝ) : EReal) := by rw [← EReal.coe_mul]
-    _ = (y x : EReal) := by
-      congr 1
-      simp [LinearMap.smul_apply, smul_eq_mul, one_div, hα.ne']
-
-private theorem conjugate_function_pos_real_mul
-    {E : Type u} [AddCommGroup E] [Module ℝ E]
-    (f : E → EReal) (α : ℝ) (hα : 0 < α) :
-    conjugate_function (fun x ↦ (α : EReal) * f x) =
-      fun y ↦ (α : EReal) * conjugate_function f ((1 / α) • y) := by
-  funext y
-  rw [conjugate_function_apply, conjugate_function_apply]
-  have hIntegrand :
-      (fun x : E ↦ (y x : EReal) - (α : EReal) * f x) =
-        fun x : E ↦ (α : EReal) *
-          (((((1 / α) • y) x : ℝ) : EReal) - f x) := by
-    funext x
-    calc
-      (y x : EReal) - (α : EReal) * f x
-          = (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal) -
-              (α : EReal) * f x :=
-            congrArg (fun z : EReal ↦ z - (α : EReal) * f x)
-              (dual_pairing_eq_positive_mul_inv_smul α hα y x)
-      _ = (α : EReal) *
-            (((((1 / α) • y) x : ℝ) : EReal) - f x) := by
-              rw [← positive_mul_sub α hα]
-  rw [hIntegrand, positive_mul_sSup_range α hα]
-
-private theorem conjugate_function_primal_pos_real_mul
-    {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    (f : E → EReal) (α : ℝ) (hα : 0 < α) :
-    conjugate_function_primal (((α : EReal) • f)) =
-      fun y ↦ (α : EReal) * (conjugate_function_primal f) ((1 / α) • y) := by
-  funext y
-  simpa [conjugate_function_primal_apply, Pi.smul_apply, smul_eq_mul] using!
-    congrFun (conjugate_function_pos_real_mul f α hα) (toDualMap ℝ E y)
-
 /-- The proximal mapping of the conjugate of a positively scaled proper closed convex function is
 the residual singleton determined by its primal proximal point. -/
 public theorem prox_scaled_function_conjugate_eq_singleton_residual
@@ -306,7 +223,7 @@ public theorem dual_moreau_prox_eq_singleton
       rw [Set.mem_smul_set_iff_inv_smul_mem₀ (a := (μ : ℝ))
         (A := prox[fun y ↦ (conjugate_function_primal f) y / (μ : EReal)]
           ((μ : ℝ)⁻¹ • x)) (x := (μ : ℝ) • z) (ha := hμ)]
-      simpa [smul_smul, inv_mul_cancel₀ hμ]
+      simp [smul_smul, inv_mul_cancel₀ hμ]
     calc
       z ∈ prox[fun y ↦ (conjugate_function_primal f) y / (μ : EReal)]
           ((μ : ℝ)⁻¹ • x) ↔
@@ -320,10 +237,10 @@ public theorem dual_moreau_prox_eq_singleton
             constructor
             · intro hz
               rw [← hz]
-              simpa [smul_smul, inv_mul_cancel₀ hμ]
+              simp [smul_smul, inv_mul_cancel₀ hμ]
             · intro hz
               rw [hz]
-              simpa [smul_smul, mul_inv_cancel₀ hμ]
+              simp [smul_smul, mul_inv_cancel₀ hμ]
   simpa [conjugate_div_eq_inv_pos_smul] using hdescaled
 
 /-- The proximal mappings of a positively scaled proper closed convex function and its conjugate
@@ -410,7 +327,6 @@ public lemma dual_quadratic_term_eq_scaled_norm
     rw [show ((1 / μ : PosReal) : ℝ) = (μ : ℝ)⁻¹ by simp [one_div]]
     field_simp [hμ]
   exact congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) hreal
-
 
 /-- The Moreau envelope of a proper closed convex function and its conjugate decompose into the
 quadratic kernel at reciprocal scales. -/

@@ -21,18 +21,18 @@ theorem shifted_planar_observation (I : Alternating.MachineInput)
     (hΨ : IsPlanarTransition V Ψ) (hV : ∀ y, Function.Periodic (fun t => V t y) 1)
     (hone : ∀ {C D : Configuration (State I.1) (Alphabet I.1)},
       Step (finiteMachine I.1 hI.1) C D →
-      Ψ 0 1 (shiftPoint δ (point I.1 hI.1 C)) = shiftPoint δ (point I.1 hI.1 D))
+      Ψ 0 1 (translatedPoint δ (point I.1 hI.1 C)) = translatedPoint δ (point I.1 hI.1 D))
     (hsafe : ∀ {C D : Configuration (State I.1) (Alphabet I.1)},
       Step (finiteMachine I.1 hI.1) C D →
       recorderHalting I.1 C.control = false → recorderHalting I.1 D.control = false →
       ∀ s ∈ Icc (0 : ℝ) 1,
-        3 / 16 ≤ Ψ 0 s (shiftPoint δ (point I.1 hI.1 C)) 1) :
+        3 / 16 ≤ Ψ 0 s (translatedPoint δ (point I.1 hI.1 C)) 1) :
     (∃ t : ℝ, 0 ≤ t ∧ Ψ 0 t
-      (shiftPoint δ (point I.1 hI.1 (finiteInitializedRecorder I hI))) ∈ observer) ↔
+      (translatedPoint δ (point I.1 hI.1 (finiteInitializedRecorder I hI))) ∈ observer) ↔
       Alternating.Halts I := by
   let C₀ := finiteInitializedRecorder I hI
   let code : Configuration (State I.1) (Alphabet I.1) → Plane :=
-    fun C => shiftPoint δ (point I.1 hI.1 C)
+    fun C => translatedPoint δ (point I.1 hI.1 C)
   constructor
   · rintro ⟨t, ht, hobs⟩
     by_contra hno

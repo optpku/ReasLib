@@ -368,9 +368,9 @@ public theorem monic
     (Polynomial.map (algebraMap A B) Φ - C t).Monic := by
   dsimp
   rcases subsingleton_or_nontrivial (Localization.Away (C (π ^ ℓ) * X + 1)) with hB | hB
-  · letI := hB
+  · let := hB
     exact Polynomial.monic_of_subsingleton _
-  · letI := hB
+  · let := hB
     apply Polynomial.Monic.sub_of_left
     · exact hΦ_monic.map (algebraMap A _)
     · apply Polynomial.degree_lt_degree

@@ -306,8 +306,7 @@ lemma translatedDifference_quadratic_bound
       (f (y + t • u) - f (x + t • u)) - (f y - f x) = r₁ - r₂ - r₃ := by
     -- Isolate the translated difference as the alternating sum of the three affine-model errors.
     dsimp [r₁, r₂, r₃]
-    simp [affineModelAt_apply, sub_eq_add_neg, inner_add_right, inner_sub_right,
-      add_assoc, add_left_comm, add_comm]
+    simp [sub_eq_add_neg, inner_add_right, add_assoc, add_left_comm, add_comm]
     ring_nf
   calc
     |(f (y + t • u) - f (x + t • u)) - (f y - f x)| = |r₁ - r₂ - r₃| := by rw [hdecomp]
@@ -574,7 +573,7 @@ lemma centeredDifference_eq_profileIncrement
   have heven :
       f (c + (1 / 2 : ℝ) • (a + b)) + f (c - (1 / 2 : ℝ) • (a + b)) =
         f (c + -((1 / 2 : ℝ) • (a + b))) + f (c - -((1 / 2 : ℝ) • (a + b))) := by
-    simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+    simp [sub_eq_add_neg, add_comm]
   have hcancel :
       f (c + (1 / 2 : ℝ) • (a + b)) + f (c - (1 / 2 : ℝ) • (a + b)) - 2 * f c -
           (f (c + -((1 / 2 : ℝ) • (a + b))) + f (c - -((1 / 2 : ℝ) • (a + b))) - 2 * f c) = 0 := by
@@ -591,7 +590,7 @@ lemma centeredProfile_even
   dsimp
   intro z
   -- Swapping `z` with `-z` only exchanges the two symmetric summands.
-  simp [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+  simp [sub_eq_add_neg, add_comm, add_assoc]
 
 /-- The four-point centered-difference gap is exactly the endpoint
 difference of the symmetric increment `z ↦ f (z + v) - f (z - v)` taken at `c ± u`. -/
@@ -861,7 +860,7 @@ lemma centeredProfile_increment_hasDerivAt
   · ext s
     simp [Hv, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
   · simp [Kv, sub_eq_add_neg, add_assoc, add_left_comm, add_comm, inner_neg_right,
-      inner_sub_left, inner_add_left]
+      inner_add_left]
 
 /-- Expanding the centered field `G z = g (c + z) - g (c - z)`
 rewrites the symmetric pairing into the sum of the two ordinary symmetric-pair directional
@@ -1099,7 +1098,7 @@ lemma centeredDifference_polarization_bound
           (hquad := hquad) (f := f) (g := g) c u v
     _ = (L : ℝ) * ‖a + b‖ * ‖a - b‖ := by
       -- Simplify the midpoint variables back to the original pair `(a, b)`.
-      simp [u, v, norm_smul, Real.norm_eq_abs, mul_assoc, mul_left_comm, mul_comm]
+      simp [u, v, norm_smul, mul_assoc, mul_left_comm, mul_comm]
 
 /-- The translated endpoint difference under a shift `t • u` is bounded by
 `L * ‖y - x‖ * ‖t • u‖` under the global quadratic affine-model remainder bound. -/

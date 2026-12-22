@@ -30,13 +30,6 @@ variable {X : Type u} [TopologicalSpace X]
 private local instance connectingCycle_module (S : ShortComplex (ModuleCat.{u} ℤ)) :
     Module ℤ (LinearMap.ker S.g.hom) := (LinearMap.ker S.g.hom).module
 
-private theorem connecting_absolute_cocycle_closed {Y : Type u} [TopologicalSpace Y] (k : ℕ)
-    (φ : LinearMap.ker ((integralSingularCochains Y).sc k).g.hom) :
-    integralSingularCoboundary Y k (k + 1) φ.val = 0 := by
-  have h := φ.property
-  change integralSingularCoboundary Y k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
-  rwa [CochainComplex.next] at h
-
 private theorem cohomology_cap_connecting_class (A : Set X) (k m : ℕ)
     (α : LinearMap.ker ((integralSingularCochains A).sc k).g.hom)
     (φ : LinearMap.ker ((integralRelativeCochains A).sc (k + 1)).g.hom)
@@ -56,10 +49,10 @@ private theorem cohomology_cap_connecting_class (A : Set X) (k m : ℕ)
         (integralRelativeCapToAbsoluteCycleMap A (k + 1) m φ c) =
       integralSingularHomologyMap m (singularSubspaceInclusion A)
         (moduleHomologyClass ((integralSingularChains A).sc m)
-          (integralSingularCapCycleMap k m α.val (connecting_absolute_cocycle_closed k α) a)) := by
+          (integralSingularCapCycleMap k m α.val (Internal.integralSingularCocycle_closed k α) a)) := by
   let P := (HomologicalComplex.shortComplexFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ) m).map
     (integralSingularChainMap (singularSubspaceInclusion A))
-  let ac := integralSingularCapCycleMap k m α.val (connecting_absolute_cocycle_closed k α) a
+  let ac := integralSingularCapCycleMap k m α.val (Internal.integralSingularCocycle_closed k α) a
   have hout : integralSingularHomologyMap m (singularSubspaceInclusion A)
       (moduleHomologyClass ((integralSingularChains A).sc m) ac) =
       moduleHomologyClass ((integralSingularChains X).sc m) (moduleCycleMap P ac) :=
@@ -117,7 +110,6 @@ private theorem cohomology_cap_connecting_class (A : Set X) (k m : ℕ)
   erw [hc, ha', hboundary]
   abel
 
-
 theorem integralRelativeCohomologyCapToAbsolute_connecting (A : Set X) (k m : ℕ)
     (α : integralSingularCohomology k A) (c : integralRelativeHomology (k + m + 1) A) :
     integralRelativeCohomologyCapToAbsolute A (k + 1) m
@@ -166,7 +158,6 @@ theorem integralRelativeCohomologyCapToAbsolute_connecting (A : Set X) (k m : �
   rw [hφα, hca, hc']
   erw [integralRelativeCohomologyCapToAbsolute_class, integralSingularCohomologyCapProduct_class]
   exact cohomology_cap_connecting_class A k m α φ ψ hψ hdψ c' a b hb' ha
-
 
 end DifferentialGeometry.Topology
 

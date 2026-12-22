@@ -54,8 +54,8 @@ theorem exists_section34_distinguished_rim_anchors
       ∀ z ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1, z ∉ Tp e →
         z ∈ connectedComponentIn (G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1) b := by
   have hann := (section34_piercing_annuli hprep hpack e).2
-  obtain ⟨x, hx⟩ := hann.ends_nonempty.1
-  obtain ⟨y, hy⟩ := hann.ends_nonempty.2
+  obtain ⟨x, hx⟩ := hann.boundaries_nonempty.1
+  obtain ⟨y, hy⟩ := hann.boundaries_nonempty.2
   have hex : ∃ a ∈ G (ends e).2 '' Bb e ∩ interior (G (ends e).1 '' Cp (ends e).1),
       ∃ b ∈ G (ends e).2 '' Bb e \ G (ends e).1 '' Cp (ends e).1,
       a ∈ G (ends e).2 '' Bb₀ e ∪ G (ends e).2 '' Bb₁ e ∧

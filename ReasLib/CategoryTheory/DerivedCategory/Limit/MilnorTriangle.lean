@@ -214,7 +214,7 @@ noncomputable def Comparison.ofDerivedLimit {Ksys : SequentialInverseSystem D} {
     (h : IsDerivedLimit Ksys L) (c : X ⟶ L) :
     Comparison Ksys c (fun n => c ≫ h.stageProjection n) where
   derivedLimit := h
-  comp_stageProjection := fun n => rfl
+  comp_stageProjection := fun _ => rfl
 
 end IsDerivedLimit
 

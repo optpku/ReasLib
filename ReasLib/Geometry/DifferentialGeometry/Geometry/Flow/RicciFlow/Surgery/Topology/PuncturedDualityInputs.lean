@@ -57,6 +57,4 @@ theorem puncturedDualityInputs_of_noncompactThreeManifoldTopHomologyVanishing
     subsingleton_integralHomology_compl_singleton_of_noncompactThreeManifoldTopHomologyVanishing
       hv x₀⟩
 
-alias not_subsingleton_integralSingularHomology_two_punctured_threeSpace := _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.not_subsingleton_integralSingularHomology_two_compl_origin
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

@@ -68,7 +68,7 @@ theorem exists_compactFaceBall_transverse {C V : Set E3} {h f₁ : E3 → E3} {�
           y) ∧
       (∀ e : Section34CompactEdgeIndex K K',
         ∀ y ∈ frontier P ∩ section34CompactSplitDiskImage srcBd f₁ e,
-          HasPLSurfaceCurveCrossingAt (frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
+          HasPLCurveCrossingOnAt (frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
             (frontier P ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
             (section34CompactSplitDiskImage srcBd f₁ e) y) ∧
       (frontier P ∩ ⋃ e : Section34CompactEdgeIndex K K',
@@ -387,7 +387,7 @@ theorem exists_compactFaceBallsGeneralPosition
           (frontier (⋃ w, section34CompactVertexBallImage src f₁ w)) y) ∧
       (∀ (s : Section34CompactSimplexIndex K 3) (e : Section34CompactEdgeIndex K K'),
         ∀ y ∈ fblBd' s ∩ section34CompactSplitDiskImage srcBd f₁ e,
-          HasPLSurfaceCurveCrossingAt
+          HasPLCurveCrossingOnAt
             (frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
             (fblBd' s ∩ frontier (⋃ w, section34CompactVertexBallImage src f₁ w))
             (section34CompactSplitDiskImage srcBd f₁ e) y) ∧

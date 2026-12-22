@@ -385,8 +385,7 @@ private lemma coefficientSynthesisFamily_constant_hasSum (coeffs : Coefficients)
     HasSum (fun u : Unit ↦ coefficientSynthesisFamily coeffs (Sum.inl u))
       (coeffs.2 0 • constant) := by
   -- The constant branch is indexed by the one-point type `Unit`.
-  simpa [coefficientSynthesisFamily] using
-    (hasSum_fintype (fun u : Unit ↦ coefficientSynthesisFamily coeffs (Sum.inl u)))
+  simp [coefficientSynthesisFamily]
 
 /-- The sine branch of `coefficientSynthesisFamily` is the nat-indexed
 positive-frequency sine series. -/
@@ -665,8 +664,7 @@ private lemma coefficientSumFamily_constant_normSq_hasSum (coeffs : Coefficients
     HasSum (fun u : Unit ↦ ‖coefficientSumFamily coeffs (Sum.inl u)‖ ^ (2 : ℝ))
       (coeffs.2 0 ^ 2) := by
   -- The constant branch is a one-point family, and `‖x‖ ^ 2 = x ^ 2` over `ℝ`.
-  simpa [coefficientSumFamily, Real.norm_eq_abs, sq_abs] using
-    (hasSum_fintype (fun u : Unit ↦ ‖coefficientSumFamily coeffs (Sum.inl u)‖ ^ (2 : ℝ)))
+  simp [coefficientSumFamily, Real.norm_eq_abs, sq_abs]
 
 /-- The sine branch of the coefficient norm-square family is the
 nat-indexed reindexing of the positive-frequency sine squares. -/

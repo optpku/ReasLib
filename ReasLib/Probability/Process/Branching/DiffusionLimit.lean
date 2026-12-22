@@ -170,7 +170,7 @@ private lemma markovRealization_compProdRealProdEqStateIntegral
   set μ : Measure Ω := (P x : Measure Ω)
   set H : Ω → NNReal := Y s
   -- Local instance justification (proof-local temporary data): the composition-product lemmas infer finiteness from the Markov proof for this particular lag kernel.
-  haveI : IsMarkovKernel (κ t) := hY.isMarkovKernel t
+  have : IsMarkovKernel (κ t) := hY.isMarkovKernel t
   have hH_meas : Measurable H := by
     -- Proof comment: the present-state coordinate is measurable.
     simpa [H] using hY.measurable_process s
@@ -204,7 +204,7 @@ private lemma branchingDiffusionPresentFuturePair_eq_compProd
     (P x : Measure Ω).map (fun ω ↦ (Y s ω, Y (s + t) ω)) =
       ((P x : Measure Ω).map (Y s)) ⊗ₘ κ t := by
   -- Local instance justification (proof-local temporary data): the composition-product lemmas infer finiteness from the Markov proof for this particular lag kernel.
-  haveI : IsMarkovKernel (κ t) := hY.isMarkovKernel t
+  have : IsMarkovKernel (κ t) := hY.isMarkovKernel t
   -- Proof comment: compare the two candidate pair laws on measurable rectangles and use
   -- product-measure extensionality.
   refine Measure.ext_prod ?_
@@ -236,7 +236,7 @@ private lemma markovRealization_futureCondDistrib_eqKernelRow
     (hY : HasMarkovKernelTransitions κ P Y) (x s t : NNReal) :
     condDistrib (Y (s + t)) (Y s) (P x : Measure Ω) =ᵐ[(P x : Measure Ω).map (Y s)] κ t := by
   -- Local instance justification (proof-local temporary data): conditional-distribution uniqueness requires finiteness of this particular lag kernel, supplied by its Markov proof.
-  haveI : IsMarkovKernel (κ t) := hY.isMarkovKernel t
+  have : IsMarkovKernel (κ t) := hY.isMarkovKernel t
   have hpair :
       (P x : Measure Ω).map (fun ω ↦ (Y s ω, Y (s + t) ω)) =
         ((P x : Measure Ω).map (Y s)) ⊗ₘ κ t := by
@@ -715,7 +715,7 @@ private lemma orderedTupleToEuclidean_nonneg (m : ℕ) (z : Fin m → NNReal) :
   -- Proof comment: each coordinate is the coercion of an `NNReal`, so it is automatically
   -- nonnegative.
   intro i
-  simpa [orderedTupleToEuclidean, PiLp.toLp_apply] using (z i).2
+  simp [orderedTupleToEuclidean, PiLp.toLp_apply]
 
 /-- The coordinatewise coercion remembers the whole `NNReal` tuple. -/
 private lemma orderedTupleToEuclidean_injective (m : ℕ) :
@@ -875,7 +875,7 @@ private lemma measureReal_gt_le_laplaceGap
       ∫ ω, s.indicator (fun _ ↦ gap) ω ∂μ = gap * μ.real s := by
     -- Proof comment: the left-hand side is the tail-event mass times the positive constant gap.
     rw [MeasureTheory.integral_indicator_const gap hs]
-    simpa [smul_eq_mul, mul_comm] using (MeasureTheory.setIntegral_const (μ := μ) (s := s) gap)
+    simp [smul_eq_mul, mul_comm]
   have hright :
       ∫ ω, (1 - Real.exp (-((l : ℝ) * (X ω : ℝ)))) ∂μ =
         1 - ∫ ω, Real.exp (-((l : ℝ) * (X ω : ℝ))) ∂μ := by
@@ -1149,7 +1149,7 @@ private theorem rescaledBranchingProcessCollapseLastOrderedJointLaplace_eq
       prefixExp ω * cirLaplaceTransform 2 gap (X sPrev ω) lastCoeff
           = Real.exp (-∑ i : Fin (m + 1), (prefixCoeff i : ℝ) * (X (prefixTimes i) ω : ℝ)) *
               Real.exp (-((extraCoeff : ℝ) * (X sPrev ω : ℝ))) := by
-                simpa [prefixExp, cirLaplaceTransform_gamma_two, hextra, mul_comm]
+                simp [prefixExp, cirLaplaceTransform_gamma_two, hextra, mul_comm]
       _ = Real.exp
             ((-∑ i : Fin (m + 1), (prefixCoeff i : ℝ) * (X (prefixTimes i) ω : ℝ)) +
               (-((extraCoeff : ℝ) * (X sPrev ω : ℝ)))) := by
@@ -1235,7 +1235,7 @@ private theorem branchingDiffusionCollapseLastOrderedJointLaplace_eq
     exact hprefixTupleMeas.prodMk <|
       hY.measurable_process sLast
   -- Local instance justification (proof-local temporary data): the composition-product integral and integrability lemmas infer finiteness from the Markov proof for this comapped lag kernel.
-  haveI : IsMarkovKernel stepKernel :=
+  have : IsMarkovKernel stepKernel :=
     ⟨fun z ↦ (hY.isMarkovKernel gap).isProbabilityMeasure (lastPrefix z)⟩
   have hpairInt :
       Integrable pairIntegrand ((μ.map prefixTuple) ⊗ₘ stepKernel) := by
@@ -1337,7 +1337,7 @@ private theorem branchingDiffusionCollapseLastOrderedJointLaplace_eq
             cirLaplaceTransform 2 gap (lastPrefix z) lastCoeff
             = Real.exp (-∑ i : Fin (m + 1), (prefixCoeff i : ℝ) * (z i : ℝ)) *
                 Real.exp (-((extraCoeff : ℝ) * (z (Fin.last m) : ℝ))) := by
-                  simpa [cirLaplaceTransform_gamma_two, lastPrefix, hextra, mul_comm]
+                  simp [cirLaplaceTransform_gamma_two, lastPrefix, hextra, mul_comm]
         _ = Real.exp
               ((-∑ i : Fin (m + 1), (prefixCoeff i : ℝ) * (z i : ℝ)) +
                 (-((extraCoeff : ℝ) * (z (Fin.last m) : ℝ)))) := by
@@ -1555,7 +1555,7 @@ private theorem orderedTupleLawEventually_boxEscape_le
   let c : ℝ := 1 - Real.exp (-1)
   have hc : 0 < c := by
     have hexp_lt : Real.exp (-1 : ℝ) < 1 := by
-      simpa using (Real.exp_lt_one_iff.mpr (by norm_num : (-1 : ℝ) < 0))
+      simp
     dsimp [c]
     linarith
   let δ : ℝ := (ε : ℝ) * c / (4 * (J.card + 1 : ℝ))
@@ -1669,8 +1669,7 @@ private theorem orderedTupleLawEventually_boxEscape_le
                 {ω | R < rescaledGaltonWatsonProcess (Z n) n (orderedTimes i) ω}) := by
                   calc
                     ((νn n : Measure (Fin J.card → NNReal)).real tailSet) = (νn n) tailSet := by
-                      simpa [tailSet] using
-                        (ProbabilityMeasure.measureReal_eq_coe_coeFn (ν := νn n) tailSet)
+                      simp [tailSet]
                     _ = (PZ n)
                         {ω | R < rescaledGaltonWatsonProcess (Z n) n (orderedTimes i) ω} := by
                           simpa [νn, orderedTimes, tailSet, Set.preimage] using
@@ -1683,10 +1682,7 @@ private theorem orderedTupleLawEventually_boxEscape_le
                     _ = ((PZ n : Measure (Ωn n)).real
                         {ω | R < rescaledGaltonWatsonProcess (Z n) n (orderedTimes i) ω}) := by
                           symm
-                          simpa [tailSet] using
-                            (ProbabilityMeasure.measureReal_eq_coe_coeFn
-                              (ν := PZ n)
-                              {ω | R < rescaledGaltonWatsonProcess (Z n) n (orderedTimes i) ω})
+                          simp
         _ ≤
             (1 -
                 approx) /
@@ -1745,7 +1741,7 @@ private theorem orderedTupleLawEventually_boxEscape_le
               refine Finset.sum_le_sum fun i _ ↦ ?_
               exact hNcoord i n (le_trans (Finset.le_sup (Finset.mem_univ i)) hn)
       _ = (J.card : ℝ) * ((ε : ℝ) / (2 * (J.card + 1 : ℝ))) := by
-            simp [mul_comm, mul_left_comm, mul_assoc]
+            simp [mul_comm]
       _ ≤ ε := by
             have hε_nonneg : 0 ≤ (ε : ℝ) := by exact_mod_cast ε.2
             have hden_pos : 0 < (2 * (J.card + 1 : ℝ)) := by positivity
@@ -1954,7 +1950,6 @@ private theorem mapClusterPt_orderedJointLaplace_eq
                   (fun i : Fin J.card ↦
                     (a i : ℝ) *
                       (rescaledGaltonWatsonProcess (Z n) n (orderedTimes i) ω : ℝ)))
-              congr 1
               simpa [times, coeff] using hsum.symm
     have hνY_eq :
         ∫ z, orderedJointLaplaceKernel a z ∂((νY : ProbabilityMeasure _) : Measure _) =
@@ -1975,7 +1970,6 @@ private theorem mapClusterPt_orderedJointLaplace_eq
               have hsum :=
                 (Equiv.sum_comp (finCongr hm)
                   (fun i : Fin J.card ↦ (a i : ℝ) * (Y (orderedTimes i) ω : ℝ)))
-              congr 1
               simpa [times, coeff] using hsum.symm
     have hJoint :
         Tendsto
@@ -2010,7 +2004,6 @@ private theorem mapClusterPt_orderedJointLaplace_eq
               have hsum :=
                 (Equiv.sum_comp (finCongr hm)
                   (fun i : Fin J.card ↦ (a i : ℝ) * (Y (orderedTimes i) ω : ℝ)))
-              congr 1
               simpa [times, coeff] using hsum
 
 /-- Every cluster point of the ordered tuple laws is forced by the

@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainsIn
 import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex
 
 /-! # Finite support and intersections for the original singular chains -/
 
@@ -93,5 +94,22 @@ theorem integralSingularChainsIn_empty (n : ℕ) :
   have h := (integralSingularChainsIn_mem_iff n ∅ c).mp hc σ hσ
   exact (range_nonempty (integralSingularSimplexEquiv n X σ)).ne_empty
     (subset_empty_iff.mp h)
+
+/-- A chain carried by `A` is carried by a compact subset of `A`, obtained by taking
+the union of the images of the finitely many simplices in its support. -/
+theorem exists_isCompact_support_of_mem_integralSingularChainsIn (n : ℕ) {A : Set X}
+    {c : (integralSingularChains X).X n} (hc : c ∈ integralSingularChainsIn n A) :
+    ∃ K : Set X, IsCompact K ∧ K ⊆ A ∧ c ∈ integralSingularChainsIn n K := by
+  classical
+  let F := (integralSingularChainRepr n X c).support
+  let K := ⋃ σ ∈ F, range (integralSingularSimplexEquiv n X σ)
+  refine ⟨K, ?_, ?_, ?_⟩
+  · exact F.finite_toSet.isCompact_biUnion fun σ _ =>
+      isCompact_range (integralSingularSimplexEquiv n X σ).continuous
+  · refine iUnion₂_subset fun σ hσ => ?_
+    exact (integralSingularChainsIn_mem_iff n A c).mp hc σ (Finsupp.mem_support_iff.mp hσ)
+  · apply (integralSingularChainsIn_mem_iff n K c).mpr
+    intro σ hσ
+    exact subset_iUnion₂_of_subset σ (Finsupp.mem_support_iff.mpr hσ) Subset.rfl
 
 end DifferentialGeometry.Topology

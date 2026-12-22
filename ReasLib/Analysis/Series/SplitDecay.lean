@@ -6,6 +6,12 @@ Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 module
 
 public import ReasLib.Analysis.Series.BlockRepeat
@@ -44,26 +50,21 @@ zero-based indices `j < k` with `j + 1 ∈ I`. -/
 @[expose] def exceptionalCount (I : Set ℕ) [DecidablePred (· ∈ I)] (k : ℕ) : ℕ :=
   Nat.count (fun j : ℕ ↦ j + 1 ∈ I) k
 
-/-- A uniform step bound `Δ (k + 1) ≤ β * Δ k`
-with `β ≥ 0` gives the geometric bound `Δ k ≤ β ^ k * Δ 0`. -/
-private lemma geometric_decay_of_uniform_step_bound
-    (Δ : ℕ → ℝ) (β : ℝ)
-    (hβ_nonneg : 0 ≤ β)
-    (hstep : ∀ k : ℕ, Δ (k + 1) ≤ β * Δ k) :
-    ∀ k : ℕ, Δ k ≤ β ^ k * Δ 0 := by
+/-- A nonnegative uniform factor bounding successive terms gives a geometric bound. -/
+theorem geometric_decay_of_uniform_step_bound
+    (oscillation : ℕ → ℝ) {theta : ℝ}
+    (htheta : 0 ≤ theta)
+    (hstep : ∀ k, oscillation (k + 1) ≤ theta * oscillation k) :
+    ∀ k, oscillation k ≤ theta ^ k * oscillation 0 := by
   intro k
   induction k with
-  | zero =>
-      -- The initial index is the geometric anchor.
-      simp
+  | zero => simp
   | succ k ih =>
-      -- One more contraction step propagates the inductive geometric estimate.
       calc
-        Δ (k + 1) ≤ β * Δ k := hstep k
-        _ ≤ β * (β ^ k * Δ 0) := by
-          gcongr
-        _ = β ^ (k + 1) * Δ 0 := by
-          simp [pow_succ, mul_assoc, mul_comm]
+        oscillation (k + 1) ≤ theta * oscillation k := hstep k
+        _ ≤ theta * (theta ^ k * oscillation 0) :=
+          mul_le_mul_of_nonneg_left ih htheta
+        _ = theta ^ (k + 1) * oscillation 0 := by ring
 
 /-- A geometric majorant for `Δ` and the lower bound
 `τ / M k ≤ Δ k` give summability of the positive reciprocals `1 / M k`. -/
@@ -441,7 +442,7 @@ theorem summable_reciprocals_of_monotone
         exact (hΔ_on k hk).trans <| mul_le_mul_of_nonneg_right hβ₁β₄ (hΔ_nonneg k)
       · exact hΔ_off k hk
     have hgeom : ∀ k : ℕ, Δ k ≤ β₄ ^ k * Δ 0 :=
-      geometric_decay_of_uniform_step_bound Δ β₄ hβ₄.1.le hstep
+      geometric_decay_of_uniform_step_bound Δ hβ₄.1.le hstep
     -- The easy branch closes by a direct geometric comparison.
     exact summable_reciprocals_of_geometric_decay Δ M τ β₄ hM_pos hτ hβ₄ hτ_le hgeom
   · have hβ₄_lt_β₁ : β₄ < β₁ := lt_of_not_ge hβ₁β₄

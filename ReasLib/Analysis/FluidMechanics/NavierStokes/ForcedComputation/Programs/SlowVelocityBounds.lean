@@ -19,7 +19,7 @@ open ShearFlows
 namespace ForcedComputation
 
 def UniformMixedL2 (V : Velocity) : Prop :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   ∀ α, ∃ g : ℝ → ℝ, MemLp g 2 (volume.restrict (Ici (0 : ℝ))) ∧
     (∃ C : ℝ, ∀ t, 0 ≤ t → g t ≤ C) ∧
     ∀ t, 0 ≤ t → ∀ x, ‖mixedDerivative V α (t, x)‖ ≤ g t

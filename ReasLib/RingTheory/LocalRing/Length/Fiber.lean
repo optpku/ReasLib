@@ -91,7 +91,7 @@ theorem isFiniteLength_baseChange_iff
     exact WithTop.mul_ne_top hM hfiber
   · intro hM
     rw [isFiniteLength_iff_isNoetherian_isArtinian] at hM ⊢
-    letI : Module.FaithfullyFlat A B :=
+    let : Module.FaithfullyFlat A B :=
       Module.FaithfullyFlat.of_flat_of_isLocalHom
     exact hM.imp
       Submodule.IsNoetherian.of_isNoetherian_tensorProduct_of_faithfullyFlat
@@ -122,10 +122,10 @@ theorem length_fiber_mul_fiber_eq_composite
         Ideal.map (algebraMap A C) (maximalIdeal A) := by
     simpa [IsScalarTower.algebraMap_eq A B C] using
       (Ideal.map_map (I := maximalIdeal A) (algebraMap A B) (algebraMap B C))
-  letI : IsLocalHom (algebraMap A C) := by
+  let : IsLocalHom (algebraMap A C) := by
     simpa [IsScalarTower.algebraMap_eq A B C] using
       (RingHom.isLocalHom_comp (algebraMap B C) (algebraMap A B))
-  letI : Module.Flat A C := Module.Flat.trans A B C
+  let : Module.Flat A C := Module.Flat.trans A B C
   have hbaseChange :
       Module.length C (C ⊗[B] Q) =
         Module.length B Q *

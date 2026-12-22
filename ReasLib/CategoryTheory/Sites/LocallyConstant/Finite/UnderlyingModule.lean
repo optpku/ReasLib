@@ -45,7 +45,7 @@ instance underlying_isFiniteLocallyConstant (F : Sheaf J (ModuleCat.{max u v} Λ
     refine ⟨I, charts, hcover, ?_⟩
     intro i
     obtain ⟨M, hM, ⟨e⟩⟩ := models i
-    letI : Module.Finite Λ M := hM
+    let : Module.Finite Λ M := hM
     refine ⟨M, Module.finite_of_finite Λ (M := M), ?_⟩
     exact ⟨((sheafCompose (J.over (charts i).left) (forget (ModuleCat.{max u v} Λ))).mapIso e) ≪≫
       (constantCommuteCompose (J.over (charts i).left) (forget (ModuleCat.{max u v} Λ))).app M⟩

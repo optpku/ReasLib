@@ -163,7 +163,7 @@ theorem exists_central_geodesic
   have hLne : L ≠ 0 := ne_of_gt hLpos
   set u : TangentSpace I q := L⁻¹ • v₀ with hu
   have hu_unit : g.inner q u u = 1 := by
-    rw [hu, gInner_smul_self (I := I) g q L⁻¹ v₀, ← hLsq, inv_pow]
+    rw [hu, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g q L⁻¹ v₀, ← hLsq, inv_pow]
     exact inv_mul_cancel₀ (pow_ne_zero 2 hLne)
   have hLu : (L • u : TangentSpace I q) = v₀ := by
     rw [hu, smul_smul, mul_inv_cancel₀ hLne, one_smul]
@@ -240,7 +240,7 @@ theorem exists_halfSqDist_md
         _ = Real.sqrt (g.inner pt (ψ y) (ψ y)) := hdist hsd
     unfold CenterOfMass.halfSqDist
     rw [dist_comm y pt, hdisty,
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g pt (ψ y))]
+      Real.sq_sqrt (metric_inner_self_nonneg (I := I) g pt (ψ y))]
   exact (hquad.congr_of_eventuallyEq heq).mdifferentiableAt one_ne_zero
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

@@ -107,7 +107,7 @@ private theorem permFinOfSum_mul_sumCongr_castAdd (σ : Equiv.Perm (Fin m ⊕ Fi
   simp only [permFinOfSum, Equiv.permCongr_apply, finSumFinEquiv_symm_apply_castAdd,
     Equiv.Perm.mul_apply, Equiv.sumCongr_apply, Sum.map_inl]
 
-private theorem card_filter_comp_perm {n : ℕ} (e : Equiv.Perm (Fin n))
+protected theorem Internal.card_filter_comp_perm {n : ℕ} (e : Equiv.Perm (Fin n))
     (P : Fin n → Prop) [DecidablePred P] :
     (Finset.univ.filter (P ∘ ⇑e)).card = (Finset.univ.filter P).card := by
   have : Finset.univ.filter (P ∘ ⇑e) =
@@ -134,7 +134,7 @@ theorem derivShuffleRank_eq_of_leftRel (k : Fin (m + n + 1))
     (Finset.univ.filter (fun i =>
     (permFinOfSum (σ₁ * Equiv.Perm.sumCongr τ_l τ_r) (Fin.castAdd n i)).val < k.val)).card
   simp_rw [permFinOfSum_mul_sumCongr_castAdd]
-  exact (card_filter_comp_perm τ_l _).symm
+  exact (Internal.card_filter_comp_perm τ_l _).symm
 
 theorem derivShuffleLeftInsertRepresentative_leftRel_injective (k : Fin (m + n + 1))
     (σ₁ σ₂ : Equiv.Perm (Fin m ⊕ Fin n))
@@ -586,11 +586,5 @@ theorem derivShuffleLeftInsertRankedRepresentative_inr
   simp only [Equiv.Perm.mul_apply, Equiv.Perm.sumCongr_apply, Sum.map_inr]
   rw [show (1 : Equiv.Perm (Fin n)) b = b from rfl]
   rw [derivShuffleLeftInsertRepresentative_inr]
-
-theorem derivShuffleEquivLeft_sign_mk
-    (k : Fin (m + n + 1)) (σ : Equiv.Perm (Fin m ⊕ Fin n)) :
-    Equiv.Perm.sign (derivShuffleLeftInsertRepresentative k σ) =
-      (-1 : ℤˣ) ^ k.val * Equiv.Perm.sign σ :=
-  derivShuffleLeftInsertRepresentative_sign k σ
 
 end ContinuousAlternatingMap

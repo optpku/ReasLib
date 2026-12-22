@@ -31,7 +31,7 @@ theorem notMem_tubeSector_of_add_two (k : Fin 4) (h : ℝ) :
   norm_num at h1
 
 theorem mem_tubeCellSphere_bounds {q : (ℝ × ℝ) × ℝ} (hq : q ∈ tubeCellSphere) :
-    q.1 ∈ spliceSquare ∧ 0 ≤ q.2 ∧ q.2 ≤ 1 := by
+    q.1 ∈ Set.symmetricUnitSquare ∧ 0 ≤ q.2 ∧ q.2 ≤ 1 := by
   rcases mem_tubeCellSphere_iff.mp hq with ⟨hs, h | h⟩ | ⟨hb, h0, h1⟩
   · exact ⟨hs, by linarith, by linarith⟩
   · exact ⟨hs, by linarith, by linarith⟩
@@ -96,7 +96,7 @@ theorem tubeUpperArc_subset_tubeCellArc (k : Fin 4) : tubeUpperArc k ⊆ tubeCel
   image_mono (Icc_subset_Icc (by norm_num) le_rfl)
 
 def tubeUpperPart : Set ((ℝ × ℝ) × ℝ) :=
-  spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1 ∪ spliceSquare ×ˢ ({1} : Set ℝ)
+  spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1 ∪ Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)
 
 theorem isClosed_tubeUpperPart : IsClosed tubeUpperPart := by
   have hb : IsClosed spliceSquareBoundary := by
@@ -220,7 +220,7 @@ theorem isPLSphere_one_tubeSectorUpper_boundary (k : Fin 4) :
 def tubeSectorUpper (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) := tubeSector k ∩ tubeUpperPart
 
 def tubeSectorLower (k : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
-  tubeSector k ∩ spliceSquare ×ˢ ({0} : Set ℝ)
+  tubeSector k ∩ Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)
 
 theorem tubeSectorUpper_sdiff (k : Fin 4) :
     tubeSectorUpper k \ (tubeUpperArc k ∪ (tubeEdge k 0 ∪ tubeUpperArc (k + 1))) =
@@ -335,10 +335,10 @@ theorem isPolyhedron_tubeSector (k : Fin 4) : IsPolyhedron (tubeSector k) := by
 
 theorem isPolyhedron_tubeSectorLower (k : Fin 4) : IsPolyhedron (tubeSectorLower k) := by
   have hP := isPolyhedron_tubeSector k
-  have hC : IsHPolytope (spliceSquare ×ˢ ({0} : Set ℝ)) := by
+  have hC : IsHPolytope (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) := by
     rw [← Icc_self (0 : ℝ)]
     exact isHPolytope_spliceSquare.prod isHPolytope_Icc
-  have hcomp : IsCompact (tubeSector k ∩ id ⁻¹' (spliceSquare ×ˢ ({0} : Set ℝ))) := by
+  have hcomp : IsCompact (tubeSector k ∩ id ⁻¹' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ))) := by
     rw [preimage_id]
     exact hP.isCompact.inter_right hC.1.isClosed
   have h := isPolyhedron_inter_preimage_of_isCompact
@@ -396,7 +396,7 @@ theorem subset_tubeSectorUpper_of_isPreconnected {k : Fin 4} {U : Set ((ℝ × �
         rw [hqe'] at hqe
         exact hqe (mem_tubeEdge_of_mem_spliceSquareBoundary 0 hb hqs.2.1 hqs.2.2)
       have hsq' := hsq
-      rw [mem_spliceSquare] at hsq'
+      rw [Set.mem_symmetricUnitSquare] at hsq'
       obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hsq'
       have e1 : q.1.1 ≠ -1 := fun h => hnb ⟨hsq, Or.inl h⟩
       have e2 : q.1.1 ≠ 1 := fun h => hnb ⟨hsq, Or.inr (Or.inl h)⟩

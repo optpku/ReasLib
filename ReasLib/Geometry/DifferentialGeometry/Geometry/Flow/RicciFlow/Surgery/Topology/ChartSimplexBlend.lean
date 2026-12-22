@@ -13,7 +13,6 @@ import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
@@ -26,16 +25,28 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 def standardThreeOrientation : Orientation ℝ ThreeSpace (Fin 3) :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
 
+theorem exists_map_eq_standardThreeOrientation (o : Orientation ℝ ThreeSpace (Fin 3)) :
+    ∃ L : ThreeSpace ≃L[ℝ] ThreeSpace,
+      Orientation.map (Fin 3) L.toLinearEquiv o = standardThreeOrientation := by
+  let b₀ := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
+  let b := b₀.adjustToOrientation o
+  let L := (b.equiv b₀ (Equiv.refl (Fin 3))).toContinuousLinearEquiv
+  refine ⟨L, ?_⟩
+  have hb : b.orientation = o := b₀.orientation_adjustToOrientation o
+  have he : b.map L.toLinearEquiv = b₀ := by
+    change b.map (b.equiv b₀ (Equiv.refl (Fin 3))) = b₀
+    simp
+  rw [← hb, ← Module.Basis.orientation_map, he]
+  rfl
+
 def positiveTetrahedronVertex : Fin 4 → ThreeSpace :=
   ![WithLp.toLp 2 ![-1, -1, -1], WithLp.toLp 2 ![1, 0, 0],
     WithLp.toLp 2 ![0, 1, 0], WithLp.toLp 2 ![0, 0, 1]]
-
 
 def positiveTetrahedron : C(Convexity.StdSimplex ℝ (Fin 4), ThreeSpace) where
   toFun q := ∑ i : Fin 4, q.weights i • positiveTetrahedronVertex i
   continuous_toFun := continuous_finsetSum _ fun i _ =>
     (Convexity.StdSimplex.continuous_weights_apply ℝ i).smul continuous_const
-
 
 theorem positiveTetrahedron_det :
     Matrix.det (fun i j : Fin 3 =>
@@ -44,12 +55,10 @@ theorem positiveTetrahedron_det :
     (positiveTetrahedronVertex j.succ - positiveTetrahedronVertex 0) i) using 1
   norm_num [positiveTetrahedronVertex, Matrix.cons_val_two, Matrix.cons_val_three]
 
-
 theorem positiveTetrahedron_coordinate (q : Convexity.StdSimplex ℝ (Fin 4)) (i : Fin 3) :
     positiveTetrahedron q i = q.weights i.succ - q.weights 0 := by
   fin_cases i <;>
     simp [positiveTetrahedron, positiveTetrahedronVertex, Fin.sum_univ_succ] <;> ring
-
 
 theorem positiveTetrahedron_zero_iff (q : Convexity.StdSimplex ℝ (Fin 4)) :
     positiveTetrahedron q = 0 ↔ ∀ i : Fin 4, q.weights i = (1 / 4 : ℝ) := by
@@ -74,7 +83,6 @@ theorem positiveTetrahedron_zero_iff (q : Convexity.StdSimplex ℝ (Fin 4)) :
     rw [positiveTetrahedron_coordinate, h, h]
     simp
 
-
 theorem positiveTetrahedron_face_ne_zero (q : Convexity.StdSimplex ℝ (Fin 4))
     (i : Fin 4) (hi : q.weights i = 0) : positiveTetrahedron q ≠ 0 := by
   intro h
@@ -93,7 +101,6 @@ structure OrientedChartSimplex (o : TangentOrientationSection M) (x : M) where
   radius_pos : 0 < radius
   simplex_inside : ∀ q : Convexity.StdSimplex ℝ (Fin 4),
     chart x + radius • positiveTetrahedron q ∈ chart.target
-
 
 def OrientedChartSimplex.simplex {o : TangentOrientationSection M} {x : M}
     (S : OrientedChartSimplex o x) : C(Convexity.StdSimplex ℝ (Fin 4), M) where
@@ -157,7 +164,6 @@ theorem exists_punctured_derivative_deformation {f : E → F}
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-
 noncomputable section
 open Set Metric
 open scoped Topology
@@ -189,7 +195,6 @@ theorem compact_family_small_scaling
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-
 noncomputable section
 open Bundle Manifold Set
 open scoped Manifold ContDiff
@@ -213,7 +218,7 @@ private def simplexDerivativeTransition (S T : OrientedChartSimplex o x) :
     ThreeSpace ≃L[ℝ] ThreeSpace :=
   (simplexDerivativeEquiv S).symm.trans (simplexDerivativeEquiv T)
 
-private theorem chart_transition_orientation_map_comp
+protected theorem Internal.chart_transition_orientation_map_comp
     {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
     [Module ℝ A] [Module ℝ B] [Module ℝ C]
     (a : A ≃ₗ[ℝ] B) (b : B ≃ₗ[ℝ] C) (oA : Orientation ℝ A (Fin 3)) :
@@ -244,7 +249,7 @@ theorem simplexDerivativeTransition_det_pos (S T : OrientedChartSimplex o x) :
     have htrans : (simplexDerivativeTransition S T).toLinearEquiv =
         (simplexDerivativeEquiv S).toLinearEquiv.symm.trans
           (simplexDerivativeEquiv T).toLinearEquiv := rfl
-    rw [htrans, ← chart_transition_orientation_map_comp]
+    rw [htrans, ← Internal.chart_transition_orientation_map_comp]
     conv_lhs => rw [← hS]
     conv_rhs => rw [← hT]
     congr 1
@@ -262,7 +267,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
-
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem chartSimplex_hasFDerivAt_native (S : OrientedChartSimplex o x) :
@@ -319,7 +323,6 @@ theorem chartSimplex_hasFDerivAt_transition (S T : OrientedChartSimplex o x) :
   change T.chart (S.chart.symm y) = T.chart (c.symm (c (S.chart.symm y)))
   rw [c.left_inv hy]
 
-
 def chartSimplexCenteredTransition (S T : OrientedChartSimplex o x) (v : ThreeSpace) :
     ThreeSpace := T.chart (S.chart.symm (S.chart x + v)) - T.chart x
 
@@ -336,7 +339,6 @@ theorem chartSimplex_hasFDerivAt_centeredTransition (S T : OrientedChartSimplex 
   have hshift := (hasFDerivAt_id (𝕜 := ℝ) (0 : ThreeSpace)).const_add (S.chart x)
   have hcomp := h.comp 0 hshift
   convert! hcomp.sub_const (T.chart x) using 1
-
 
 def chartSimplexTransitionDomain (S T : OrientedChartSimplex o x) : Set ThreeSpace :=
   (fun v => S.chart x + v) ⁻¹' (S.chart.symm.trans T.chart).source
@@ -403,7 +405,6 @@ theorem chartSimplex_exists_blend_radius (S T : OrientedChartSimplex o x) :
   · intro hne
     exact derivative_blend_ne_zero D t hne (hbound v (hall v hv).2.2.2)
 
-
 private theorem chartSimplex_lift_ne_center (T : OrientedChartSimplex o x)
     {v : ThreeSpace} (hv : T.chart x + v ∈ T.chart.target) (hne : v ≠ 0) :
     T.chart.symm (T.chart x + v) ≠ x := by
@@ -435,7 +436,6 @@ private def simplexContraction (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
         Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring }
 
-
 private theorem positiveTetrahedron_simplexContraction (a : ℝ) (ha : a ∈ Icc (0 : ℝ) 1)
     (q : Convexity.StdSimplex ℝ (Fin 4)) :
     positiveTetrahedron (simplexContraction a ha q) = a • positiveTetrahedron q := by
@@ -446,7 +446,7 @@ private theorem positiveTetrahedron_simplexContraction (a : ℝ) (ha : a ∈ Icc
   rw [positiveTetrahedron_coordinate]
   ring
 
-private theorem chartSimplex_mem_of_ratio (S : OrientedChartSimplex o x) {r : ℝ}
+protected theorem Internal.chartSimplex_mem_of_ratio (S : OrientedChartSimplex o x) {r : ℝ}
     (h0 : 0 ≤ r) (hr : r ≤ S.radius) (q : Convexity.StdSimplex ℝ (Fin 4)) :
     S.chart x + r • positiveTetrahedron q ∈ S.chart.target := by
   have ha : r / S.radius ∈ Icc (0 : ℝ) 1 :=
@@ -506,7 +506,7 @@ private noncomputable def chartSimplexRadius (S : OrientedChartSimplex o x) (r :
     (h0 : 0 ≤ r) (hr : r ≤ S.radius) : C(Convexity.StdSimplex ℝ (Fin 4), M) where
   toFun q := S.chart.symm (S.chart x + r • positiveTetrahedron q)
   continuous_toFun := S.chart.continuousOn_symm.comp_continuous (by fun_prop)
-    (fun q => chartSimplex_mem_of_ratio S h0 hr q)
+    (fun q => Internal.chartSimplex_mem_of_ratio S h0 hr q)
 
 @[simp] private theorem chartSimplexRadius_apply (S : OrientedChartSimplex o x) (r : ℝ)
     (h0 : 0 ≤ r) (hr : r ≤ S.radius) (q : Convexity.StdSimplex ℝ (Fin 4)) :

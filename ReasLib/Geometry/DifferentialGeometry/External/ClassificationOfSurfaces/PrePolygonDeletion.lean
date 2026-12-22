@@ -17,6 +17,7 @@ import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.TwoArcs
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.PrePolygonSep
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.Graph.K33Land
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.JordanClosed
+import ReasLib.Geometry.DifferentialGeometry.External.ClassificationOfSurfaces.TriangleMeshGeometricFree
 
 /-! Pre Polygon Deletion. -/
 
@@ -32,7 +33,7 @@ private theorem closure_diff_arc_of_subset_jordan
     obtain ⟨f, _, hi, _, hf0, hf1⟩ := hA
     intro hpq
     have h01 : (0 : ℝ) = 1 :=
-      hi zero_mem_I one_mem_I (hf0.trans (hpq.trans hf1.symm))
+      hi unitInterval.zero_mem unitInterval.one_mem (hf0.trans (hpq.trans hf1.symm))
     norm_num at h01
   obtain ⟨X, Y, hX, hY, hcover, hmeet⟩ :=
     hC.two_arcs (hAC hA.left_mem) (hAC hA.right_mem) hpq
@@ -471,37 +472,6 @@ private theorem closure_diff_crosscut_side
     exact ⟨subset_closure ((h.side_subset (fun _ hJ => jordan_curve_theorem hJ) hcut.symm hx).1),
       fun hxK => Set.disjoint_left.mp hdisjoint hxK hx⟩
 
-private theorem closure_inside_crosscut_sides_inter
-    {C E A R : Set Plane} {a b : Plane}
-    (h : IsCrosscut C E a b) (hcut : IsCutPair C a b A R) :
-    closure (inside (R ∪ E)) ∩ closure (inside (A ∪ E)) = E := by
-  have hsep₁ := jordan_curve_theorem (h.isJordanCurve_union hcut)
-  have hsep₂ := jordan_curve_theorem (h.isJordanCurve_union hcut.symm)
-  have hd := (crosscut_theorem h hcut).2.1
-  have hd₁ := hd.closure_right hsep₁.isOpen_inside
-  have hd₂ := hd.closure_left hsep₂.isOpen_inside
-  apply Set.Subset.antisymm
-  · rintro x ⟨hx₂, hx₁⟩
-    have hxa : x ∈ A ∪ E := by
-      have hx := hx₁
-      rw [(IsRegionOf.inside (A ∪ E)).closure_eq hsep₁] at hx
-      exact hx.resolve_left fun hxi => Set.disjoint_left.mp hd₁ hxi hx₂
-    have hxr : x ∈ R ∪ E := by
-      have hx := hx₂
-      rw [(IsRegionOf.inside (R ∪ E)).closure_eq hsep₂] at hx
-      exact hx.resolve_left fun hxi => Set.disjoint_left.mp hd₂ hx₁ hxi
-    rcases hxa with hxA | hxE
-    · rcases hxr with hxR | hxE
-      · have hxEnds : x ∈ ({a, b} : Set Plane) := hcut.inter_eq ▸ ⟨hxA, hxR⟩
-        rcases hxEnds with rfl | rfl
-        · exact h.arc.left_mem
-        · exact h.arc.right_mem
-      · exact hxE
-    · exact hxE
-  · intro x hx
-    exact ⟨(IsRegionOf.inside (R ∪ E)).subset_closure hsep₂ (Or.inr hx),
-      (IsRegionOf.inside (A ∪ E)).subset_closure hsep₁ (Or.inr hx)⟩
-
 private theorem PrePolygon.two_edge_free_crosscut
     {m : ℕ} (P : PrePolygon m) (M : TriangleMesh)
     (hfrontier : frontier M.toPlaneComplex.support = P.carrier)
@@ -598,7 +568,7 @@ private theorem PrePolygon.two_edge_free_region_and_attachment
   refine ⟨hcut, hcross.isJordanCurve_union hcut.symm, hremaining, ?_⟩
   change (M.eraseTriangle T.1).toPlaneComplex.support ∩ K = E
   rw [hremaining, hKregion]
-  exact closure_inside_crosscut_sides_inter hcross hcut
+  exact Internal.closure_inside_crosscut_sides_inter hcross hcut
 
 theorem PrePolygon.exists_prePolygon_closed_region_erase_triangle_of_two_edge_free
     {m : ℕ} (P : PrePolygon m) (M : TriangleMesh)
@@ -684,6 +654,5 @@ theorem PrePolygon.exists_prePolygon_closed_region_erase_triangle_of_two_edge_fr
   refine ⟨n, Q, j, l, hQ.trans hupdate.symm, ?_, hl1, hl2, hja, hjb, hRarc, hEarc, hattach⟩
   rw [hQ]
   exact hregion
-
 
 end Schoenflies

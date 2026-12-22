@@ -109,7 +109,6 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
   exact (eigenvectorCutoffChartPartialCLM_hasWeakPartialDeriv g r s α P₀ k
     (eigenvectorResolvent g r s i)).lp_const_smul (i.fst.val)⁻¹
 
-@[deprecated_arg hK _hK (since := "2026-12-15")]
 theorem eigenvectorCutoffChartWeakPartial_locally_memLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)

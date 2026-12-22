@@ -353,18 +353,18 @@ theorem finiteMetricCutCapEvent_cap_scalar_lower_of_prepared_metric :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
         ∀ Qmin : ℝ,
         (∀ b : Bidx, ∀ x ∈ range (w b).data.capMap,
-          metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
+          metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) / 2 ≤
             metricScalarAt (w b).data.outMetric x) →
         (∀ b : Bidx, Qmin ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
-          (cuttingSign_sq b.val.2))) →
+          (Bool.realSign_sq b.val.2))) →
         E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
@@ -468,9 +468,9 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -478,7 +478,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
         (∀ b : Bidx, 2 ≤ k' b) →
         ∀ Qmin : ℝ,
         (∀ b : Bidx, Qmin ≤ metricScalarAt E.terminal.metric ((d₀ b.val.1).offsetPoint
-          (cuttingSign_sq b.val.2))) →
+          (Bool.realSign_sq b.val.2))) →
         E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           E.incoming.terminalRegularOpen E.terminal.metric R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
@@ -516,7 +516,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
     oQ oRet oDisc E B a hboundary hDisc hCap htrace hRet c hc x₀ order d₀ hOriginal k' hrec d
       hmap hside w Qmin
     (fun b => hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
-      E.terminal.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b))
+      E.terminal.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (d b) D m ε (w b))
         hscale hOutput
   refine ⟨hcap, ?_⟩
   intro hOld q hq
@@ -648,17 +648,17 @@ theorem finiteMetricCutCapEvent_capRegion_scalar_lower_of_prepared_metric :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum g
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) A hA D m ε),
         ∀ Qmin : ℝ,
         (∀ b : Bidx, ∀ x ∈ range (w b).data.capMap,
-          metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) / 2 ≤
+          metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) / 2 ≤
             metricScalarAt (w b).data.outMetric x) →
-        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
+        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) →
         E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
@@ -740,16 +740,16 @@ theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum g
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) A hA D m ε),
         (∀ b : Bidx, c * precision b.val.1 ≤ δ₀) →
         (∀ b : Bidx, 2 ≤ k' b) →
         ∀ Qmin : ℝ,
-        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
+        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) →
         E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →
@@ -780,7 +780,7 @@ theorem exists_finiteMetricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 
     hδ hδ1 f hf hdisj hs R o hnontrivial oQ oRet oDisc E B a hboundary hDisc hCap htrace
     U g hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside w Qmin
     (fun b => hlower (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b) (horder b)
-      g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b)) hscale hOutput
+      g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (d b) D m ε (w b)) hscale hOutput
 
 end
 
@@ -854,16 +854,16 @@ theorem exists_metricCutCapEvent_capRegion_scalar_lower (A : ℝ) (hA : 0 < A) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum g
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) A hA D m ε),
         (∀ b : Bidx, c * precision b.val.1 ≤ δ₀) →
         (∀ b : Bidx, 2 ≤ k' b) →
         ∀ Qmin : ℝ,
-        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
+        (∀ b : Bidx, Qmin ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) →
         E.outputMetric = finiteFullPreparedMetric ThreeModel hδ f hf hdisj hs
           U g R hRet c hc x₀ order d₀
           hOriginal hrec d hmap hside w →

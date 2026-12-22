@@ -19,9 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -42,24 +40,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-private lemma tensor0SAsRS_add_local {t : ℕ} (x : M) (C D : Tensor0SSpace t I x) :
-    tensor0SToTensorRS (I := I) (M := M) x (C + D) =
-      tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
-  intro τ
-  rw [tensor0SAsRS_apply (I := I) (M := M) x (C + D) τ]
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-        tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D) τ =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-        tensor0SToTensorRS (I := I) (M := M) x C) τ +
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-          tensor0SToTensorRS (I := I) (M := M) x D) τ from by
-    rw [add_apply]]
-  rw [tensor0SAsRS_apply (I := I) (M := M) x C τ, tensor0SAsRS_apply (I := I) (M := M) x D τ,
-    smul_add]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -102,7 +82,7 @@ noncomputable def tensorSlotZeroEvalFib (x : M) (s : ℕ)
             add_apply]
         rw [hval, map_add (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x),
           add_apply,
-          tensor0SAsRS_add_local (I := I) (M := M) x]
+          TensorMetric.Internal.tensor0SToTensorRS_add (I := I) (M := M) x]
       map_smul' := fun c W => by
         have hval : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from c • W)
             (unitZeroSec (I := I) (M := M) x) =
@@ -114,7 +94,6 @@ noncomputable def tensorSlotZeroEvalFib (x : M) (s : ℕ)
         rw [hval, map_smul (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x),
           smul_apply, tensor0SAsRS_smul_local (I := I) (M := M) x]
         rfl }
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -171,7 +150,6 @@ lemma slot0SliceFib_covGrad_eq (g : SmoothRiemannianMetric I M) (s : ℕ) (S : S
   exact tensor0SAsRS_unit_recover (I := I) (M := M) s x
     ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v)
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 lemma slot0SliceFib_dir_add (x : M) (s : ℕ) (v v' : TangentSpace I x)
@@ -183,8 +161,7 @@ lemma slot0SliceFib_dir_add (x : M) (s : ℕ) (v v' : TangentSpace I x)
   rw [map_add (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 1) I x from Wx)
       (unitZeroSec (I := I) (M := M) x)))]
-  rw [tensor0SAsRS_add_local (I := I) (M := M) x]
-
+  rw [TensorMetric.Internal.tensor0SToTensorRS_add (I := I) (M := M) x]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
@@ -315,7 +292,6 @@ noncomputable def curvatureGradContractionFib
         rw [gradTermDirCLM_value_smul (I := I) (M := M) g s B x c W, map_smul]
         rfl }
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma gradTermFib_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -373,7 +349,6 @@ lemma gradTermFib_covGrad_slice_eq
   · refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [hWx, slot0SliceFib_covGrad_eq (I := I) (M := M) g s S x
       (riemannOp (LeviCivita (I := I) g) x (B i x) (B a x) (B i x))]
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in

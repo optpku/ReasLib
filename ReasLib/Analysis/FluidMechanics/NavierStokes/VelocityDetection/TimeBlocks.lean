@@ -123,7 +123,7 @@ theorem laplacian_sum {n : ℕ} {ι : Type*} (s : Finset ι) (f : ι → ScalarF
   have hs : ∀ k ∈ s, ∀ t, Differentiable ℝ (f k t) :=
     fun k hk t => ((hf k hk).comp (contDiff_const.prodMk contDiff_id)).differentiable (by simp)
   have hd (i : Fin n) : ∀ k ∈ s, ∀ t, Differentiable ℝ ((spatialD i (f k)) t) :=
-    fun k hk t => ((TailSpace.Jets.contDiff_uncurry_spatialD (hf k hk) i).comp
+    fun k hk t => ((contDiff_uncurry_spatialD (hf k hk) i).comp
       (contDiff_const.prodMk contDiff_id)).differentiable (by simp)
   funext t X
   simp only [laplacian,spatialD_sum s f hs]

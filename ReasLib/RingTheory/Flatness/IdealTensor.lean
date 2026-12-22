@@ -34,7 +34,7 @@ variable {R : Type u} {M : Type v} [CommRing R] [AddCommGroup M] [Module R M]
 @[stacks 00M6 "flatness and ideal tensor multiplication"]
 theorem tensorMul_injective (hM : Module.Flat R M) (I : Ideal R) :
     Function.Injective (I.tensorMul M) := by
-  letI : Module.Flat R M := hM
+  let : Module.Flat R M := hM
   rw [Ideal.tensorMul, ← LinearMap.lid_comp_rTensor]
   exact (TensorProduct.lid R M).injective.comp
     (Module.Flat.rTensor_preserves_injective_linearMap I.subtype Subtype.val_injective)

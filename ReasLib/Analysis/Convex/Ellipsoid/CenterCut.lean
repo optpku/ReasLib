@@ -269,27 +269,6 @@ private theorem vecMul_eq_toEuclideanLin_of_isHermitian
     simpa using hA.eq
   simpa [Matrix.ofLp_toLpLin, hAT] using (Matrix.vecMul_transpose Aᵀ x.ofLp)
 
-/-- The rank-one matrix `ggᵀ` contributes exactly the square of the
-pairing `⟪g, z⟫`. -/
-private theorem vecMulVec_quadratic (g z : EuclideanSpace ℝ (Fin n)) :
-    inner ℝ ((Matrix.vecMulVec g g).toEuclideanLin z) z = (inner ℝ g z) ^ (2 : ℕ) := by
-  -- The outer product acts by sending `z` to `⟪g, z⟫ g`.
-  have hmul : ((Matrix.vecMulVec g g).toEuclideanLin z).ofLp = (inner ℝ g z) • g.ofLp := by
-    have hinner : inner ℝ g z = g.ofLp ⬝ᵥ z.ofLp := by
-      have hraw := EuclideanSpace.inner_eq_star_dotProduct g z
-      simpa [dotProduct_comm] using hraw
-    simp [Matrix.ofLp_toLpLin, Matrix.vecMulVec_mulVec, hinner]
-  have hin : ((Matrix.vecMulVec g g).toEuclideanLin z) = (inner ℝ g z) • g := by
-    ext i
-    simpa using congrArg (fun v : Fin n → ℝ ↦ v i) hmul
-  calc
-    inner ℝ ((Matrix.vecMulVec g g).toEuclideanLin z) z = inner ℝ ((inner ℝ g z) • g) z := by
-      rw [hin]
-    _ = (inner ℝ g z) * inner ℝ g z := by
-      simp [real_inner_smul_left]
-    _ = (inner ℝ g z) ^ (2 : ℕ) := by
-      ring
-
 /-- For a positive-definite shape and nonzero normal in dimension greater than one, the
 updated inverse is a scaled rank-one correction of the original inverse. -/
 private theorem updatedEllipsoidMatrix_inv_formula
@@ -723,7 +702,7 @@ private theorem updated_shifted_quadratic_eq
                   inner ℝ (H.toEuclideanLin g) g) ^ (2 : ℕ))) := by
           rw [shifted_inverse_quadratic_eq H hH g y
             ((((n : ℝ) + 1)⁻¹ * (Real.sqrt (inner ℝ (H.toEuclideanLin g) g))⁻¹))]
-          rw [vecMulVec_quadratic]
+          rw [Matrix.vecMulVec_quadratic]
           rw [shifted_cut_pairing_eq H g y
             ((((n : ℝ) + 1)⁻¹ * (Real.sqrt (inner ℝ (H.toEuclideanLin g) g))⁻¹))]
     _ =

@@ -895,23 +895,6 @@ theorem scalar_curvature_initial_lower_bound
   simpa using h
 
 omit [SigmaCompactSpace M] in
-theorem scalar_curvature_lower_bound
-    [CompactSpace M] [I.Boundaryless]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S)
-    {t0 T K : Real} (hK : 0 < K) (hT : 0 < T)
-    (hdim : Module.finrank Real E = 3)
-    (hslab : Set.Icc t0 (t0 + T) ⊆ D.carrier)
-    (hregular : ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) -> t0 < t -> t ∈ D.regular)
-    (hinit : ∀ x : M, curvatureOperatorLowerBoundAt (I := I) (S.family.metric t0) x
-      ⟨S.base.rm04 t0 x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-        (I := I) (S.family.metric t0) x⟩ K) :
-    ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) -> ∀ x : M,
-      -6 * K / (1 + 4 * K * (t - t0)) ≤ S.scalar t x :=
-  scalar_curvature_lower_bound_of_curvature_operator_lower_bound
-    (I := I) (M := M) S hS hK hT hdim hslab hregular hinit
-
-omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_compact_flow
     [CompactSpace M] [I.Boundaryless]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -938,8 +921,8 @@ theorem scalar_curvature_lower_bound_compact_flow
     rw [hden, div_one]
     exact hinit_bound
   · have hTpos : 0 < T := lt_of_le_of_ne hT (Ne.symm hT0)
-    exact scalar_curvature_lower_bound (I := I) (M := M) S hS hK hTpos
-      hdim hslab hregular hinit t ht x
+    exact scalar_curvature_lower_bound_of_curvature_operator_lower_bound
+      (I := I) (M := M) S hS hK hTpos hdim hslab hregular hinit t ht x
 
 omit [SigmaCompactSpace M] in
 theorem scalar_curvature_lower_bound_k_one
@@ -956,8 +939,8 @@ theorem scalar_curvature_lower_bound_k_one
     ∀ t : Real, t ∈ Set.Icc t0 (t0 + T) -> ∀ x : M,
       -6 / (1 + 4 * (t - t0)) ≤ S.scalar t x := by
   intro t ht x
-  have hmain := scalar_curvature_lower_bound (I := I) (M := M) S hS
-    (by norm_num : 0 < (1 : Real)) hT hdim hslab hregular hinit t ht x
+  have hmain := scalar_curvature_lower_bound_of_curvature_operator_lower_bound
+    (I := I) (M := M) S hS (by norm_num : 0 < (1 : Real)) hT hdim hslab hregular hinit t ht x
   norm_num at hmain ⊢
   simpa [one_mul] using hmain
 
@@ -1017,7 +1000,7 @@ theorem curvatureOperatorRegionPropagationOn_initial
     (I := I) (M := M) S hK basis horth (hinit x)
 
 omit [SigmaCompactSpace M] in
-theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn
+theorem hamilton_ivey_pinching_of_curvatureOperatorRegionPropagationOn
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     {t0 T K : Real}
     (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
@@ -1105,28 +1088,6 @@ theorem scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPr
     have hmain := scalar_ge_two_mul_negative_sectional_of_convex_barrier
       (I := I) (M := M) S basis horth hsectionalNeg hbar'
     simpa [A, hνeq] using hmain
-
-omit [SigmaCompactSpace M] in
-theorem hamilton_ivey_pinching_of_curvatureOperatorRegionPropagationOn
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    {t0 T K : Real}
-    (hprop : curvatureOperatorRegionPropagationOn (I := I) (M := M) S K t0 T) :
-    (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
-      -6 * K / (1 + 4 * K * (t - t0)) ≤ S.scalar t x) ∧
-    (∀ t : Real, t ∈ Set.Icc t0 (t0 + T) → ∀ x : M,
-      leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-          ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-            (I := I) (S.base.metric t) x⟩ < 0 →
-        S.scalar t x ≥
-          2 * (-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-            ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-              (I := I) (S.base.metric t) x⟩) *
-            (Real.log ((-leastCurvatureOperatorEigenvalueAt (I := I) (S.base.metric t) x
-              ⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-                (I := I) (S.base.metric t) x⟩) / K) +
-              Real.log (1 + 2 * K * (t - t0)) - 3)) :=
-  scalar_curvature_lower_and_negative_barrier_of_curvatureOperatorRegionPropagationOn
-    (I := I) (M := M) S hprop
 
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_asymptotic_pinching_of_curvatureOperatorRegionPropagationOn
@@ -1256,7 +1217,6 @@ theorem hamilton_ivey_pinching_initial
     norm_num at h
     simpa [one_div] using h
 
-
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_pinching_initial_k_one
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -1289,7 +1249,6 @@ theorem hamilton_ivey_pinching_initial_k_one
     norm_num at h ⊢
     simpa [one_mul] using h
 
-
 omit [SigmaCompactSpace M] in
 theorem hamilton_ivey_asymptotic_pinching_initial
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
@@ -1309,6 +1268,5 @@ theorem hamilton_ivey_asymptotic_pinching_initial
     (I := I) (M := M) S hK hδ hprop
   intro x
   simpa using hmain t0 (by rw [Set.mem_Icc]; constructor <;> linarith) x
-
 
 end DifferentialGeometry.PDE.RicciFlow

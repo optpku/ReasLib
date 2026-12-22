@@ -14,7 +14,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
@@ -38,57 +37,48 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-attribute [local instance]
-  pointwiseModelDualNormedAddCommGroup
-  pointwiseModelDualNormedSpace
-  pointwiseModelBilinearNormedAddCommGroup
-  pointwiseModelBilinearNormedSpace
-  pointwiseModelTrilinearNormedAddCommGroup
-  pointwiseModelTrilinearNormedSpace
-  pointwiseModelQuadrilinearNormedAddCommGroup
-  pointwiseModelQuadrilinearNormedSpace
-  pointwiseTangentDualNormedAddCommGroup
-  pointwiseTangentDualNormedSpace
-  pointwiseTangentBilinearNormedAddCommGroup
-  pointwiseTangentBilinearNormedSpace
-  pointwiseTangentTrilinearNormedAddCommGroup
-  pointwiseTangentTrilinearNormedSpace
-  pointwiseTangentTrilinearAddCommGroup
-  pointwiseTangentTrilinearModule
-  pointwiseTangentTrilinearSMul
-  pointwiseTangentTrilinearTopology
-  pointwiseSectionAddCommGroup
-  pointwiseSectionModule
-  pointwiseTangentQuadrilinearNormedAddCommGroup
-  pointwiseTangentQuadrilinearNormedSpace
-  pointwiseTangentQuadrilinearAddCommGroup
-  pointwiseTangentQuadrilinearModule
-  pointwiseTangentBilinearAddCommGroup
-  pointwiseTangentBilinearModule
-  pointwiseBilinearSectionAddCommGroup
-  pointwiseBilinearSectionModule
-  pointwiseTensor0SModelNormedAddCommGroup
-  pointwiseTensor0SModelNormedSpace
-  pointwiseTensorRSModelNormedAddCommGroup
-  pointwiseTensorRSModelNormedSpace
-  pointwiseTensor01TotalSpaceTopology
-  pointwiseTensor01FiberBundle
-  pointwiseTensor01VectorBundle
-  pointwiseTensor01ContMDiffVectorBundle
-  pointwiseTensor02TotalSpaceTopology
-  pointwiseIteratedTensor02FiberBundle
-  pointwiseIteratedTensor02VectorBundle
-  pointwiseIteratedTensor02ContMDiffVectorBundle
-  pointwiseTensor03TotalSpaceTopology
-  pointwiseTensor03FiberBundle
-  pointwiseTensor03VectorBundle
-  pointwiseTensor03ContMDiffVectorBundle
-  pointwiseTensor04TotalSpaceTopology
-  pointwiseTensor04FiberBundle
-  pointwiseTensor04VectorBundle
-  pointwiseTensor04ContMDiffVectorBundle
-  pointwiseTensorRSTotalSpaceTopology
-  pointwiseTensorRSFiberBundle
+attribute [local instance] pointwiseTangentDualNormedAddCommGroup
+attribute [local instance] pointwiseTangentDualNormedSpace
+attribute [local instance] pointwiseTangentBilinearNormedAddCommGroup
+attribute [local instance] pointwiseTangentBilinearNormedSpace
+attribute [local instance] pointwiseTangentTrilinearNormedAddCommGroup
+attribute [local instance] pointwiseTangentTrilinearNormedSpace
+attribute [local instance] pointwiseTangentTrilinearAddCommGroup
+attribute [local instance] pointwiseTangentTrilinearModule
+attribute [local instance] pointwiseTangentTrilinearSMul
+attribute [local instance] pointwiseTangentTrilinearTopology
+attribute [local instance] pointwiseSectionAddCommGroup
+attribute [local instance] pointwiseSectionModule
+attribute [local instance] pointwiseTangentQuadrilinearNormedAddCommGroup
+attribute [local instance] pointwiseTangentQuadrilinearNormedSpace
+attribute [local instance] pointwiseTangentQuadrilinearAddCommGroup
+attribute [local instance] pointwiseTangentQuadrilinearModule
+attribute [local instance] pointwiseTangentBilinearAddCommGroup
+attribute [local instance] pointwiseTangentBilinearModule
+attribute [local instance] pointwiseBilinearSectionAddCommGroup
+attribute [local instance] pointwiseBilinearSectionModule
+attribute [local instance] pointwiseTensor0SModelNormedAddCommGroup
+attribute [local instance] pointwiseTensor0SModelNormedSpace
+attribute [local instance] pointwiseTensorRSModelNormedAddCommGroup
+attribute [local instance] pointwiseTensorRSModelNormedSpace
+attribute [local instance] pointwiseTensor01TotalSpaceTopology
+attribute [local instance] pointwiseTensor01FiberBundle
+attribute [local instance] pointwiseTensor01VectorBundle
+attribute [local instance] pointwiseTensor01ContMDiffVectorBundle
+attribute [local instance] pointwiseTensor02TotalSpaceTopology
+attribute [local instance] pointwiseIteratedTensor02FiberBundle
+attribute [local instance] pointwiseIteratedTensor02VectorBundle
+attribute [local instance] pointwiseIteratedTensor02ContMDiffVectorBundle
+attribute [local instance] pointwiseTensor03TotalSpaceTopology
+attribute [local instance] pointwiseTensor03FiberBundle
+attribute [local instance] pointwiseTensor03VectorBundle
+attribute [local instance] pointwiseTensor03ContMDiffVectorBundle
+attribute [local instance] pointwiseTensor04TotalSpaceTopology
+attribute [local instance] pointwiseTensor04FiberBundle
+attribute [local instance] pointwiseTensor04VectorBundle
+attribute [local instance] pointwiseTensor04ContMDiffVectorBundle
+attribute [local instance] pointwiseTensorRSTotalSpaceTopology
+attribute [local instance] pointwiseTensorRSFiberBundle
 
 private local instance pointwiseTensorRSNormedAddCommGroup
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
@@ -217,7 +207,6 @@ theorem exists_chartDeTurckRHSComp_lipschitz_on_compact
             chartLieDeTurckComp (I := I) g₂ g_bg α i j y|
       ≤ 2 * Cric * jet2 + Clie * jet2 := add_le_add hric_bound hlie_bound
     _ = (2 * Cric + Clie) * jet2 := by ring
-
 
 end Spectral
 end Analysis

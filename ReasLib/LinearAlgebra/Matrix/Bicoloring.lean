@@ -436,7 +436,7 @@ lemma signed_column_sum_compl_eq_neg
         = ∑ i, -((if s i then (1 : ℤ) else -1) * B i j) := by
             refine Finset.sum_congr rfl ?_
             intro i hi
-            cases hs : s i <;> simp [hs]
+            cases hs : s i <;> simp
     _ = -∑ i, (if s i then (1 : ℤ) else -1) * B i j := by
           rw [Finset.sum_neg_distrib]
 

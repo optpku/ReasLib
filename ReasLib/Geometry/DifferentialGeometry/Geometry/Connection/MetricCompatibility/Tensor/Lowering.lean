@@ -9,13 +9,10 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartTensorNabl
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -349,7 +346,7 @@ private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
     ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
   have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun b : M => evalAtBasisCLE_local (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
+    rw [contMDiffOn_pi_module_iff]
     intro φ
     exact h φ
   have hsymm_smooth :
@@ -780,7 +777,7 @@ private lemma tensor0SCovDeriv_cast_transport
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma toModel_cast_transport
+lemma _root_.DifferentialGeometry.Analysis.Elliptic.toModel_natCast_transport
     {a b : ℕ} (h : a = b) {x : M} (T : Tensor0SSpace b I x) :
     Tensor0SSpace.toModel (cast (congrArg (fun n => Tensor0SSpace n I x) h.symm) T) =
       (Tensor0SSpace.toModel T).domDomCongr (finCongr h.symm) := by
@@ -800,7 +797,7 @@ private lemma tensorSectionMDiffAt_cast_transport
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensorSectionMDiffAt_curriedSection_applyVF
+protected lemma Internal.tensorSectionMDiffAt_curriedSection_applyVF
     (s : ℕ) (W : Π y : M, Tensor0SSpace (s + 1) I y) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -856,7 +853,7 @@ private lemma curriedSection_castLift_succ_eq_rawLiftFun_comp
         (T := cast (congrArg (fun n => Tensor0SSpace n I y) h.symm)
           (rawLiftFun (I := I) (M := M) g (r + 1) s T y))
         (v0 := tangentSpaceModelContinuousLinearEquiv (I := I) y (X y)) (vs := z) |>.trans (by
-          rw [toModel_cast_transport h
+          rw [Analysis.Elliptic.toModel_natCast_transport h
             (rawLiftFun (I := I) (M := M) g (r + 1) s T y)]
           rw [ContinuousMultilinearMap.domDomCongr_apply]
           rw [toModel_rawLiftFun, TensorMetric.lowerAllUpperIndices_apply]))
@@ -970,7 +967,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
       funext y
       refine Tensor0SSpace.toModel_injective ?_
       beta_reduce
-      rw [toModel_rawLiftFun, toModel_cast_transport (Nat.zero_add s)
+      rw [toModel_rawLiftFun, Analysis.Elliptic.toModel_natCast_transport (Nat.zero_add s)
         ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T y)
           (metricFormSection (I := I) (M := M) g 0 Y y))]
       rw [toModel_tensorRS_apply (I := I) (M := M) 0 s y (T y)
@@ -988,7 +985,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
     rw [tensor0SCovDeriv_cast_transport g (Nat.zero_add s)
       (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from T y)
         (metricFormSection (I := I) (M := M) g 0 Y y)) x v]
-    rw [toModel_cast_transport (Nat.zero_add s)]
+    rw [Analysis.Elliptic.toModel_natCast_transport (Nat.zero_add s)]
     rw [ContinuousMultilinearMap.domDomCongr_apply]
     congr 1
     rw [show (fun i : Fin 0 ↦ tangentSpaceModelContinuousLinearEquiv (I := I) x (Y i x)) =
@@ -1017,7 +1014,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         (rawLiftFun (I := I) (M := M) g r s T') z := by
       intro z
       rw [← hpeelEq]
-      exact tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) (r + s)
+      exact Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) (r + s)
         castLift (hcastLiftDiff z) (Y 0)
     have hYcons : (fun k : Fin (r + 1) ↦
           tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) =
@@ -1055,7 +1052,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         simp
       rw [hrawCast]
       rw [tensor0SCovDeriv_cast_transport g h.symm castLift x v]
-      rw [toModel_cast_transport h.symm
+      rw [Analysis.Elliptic.toModel_natCast_transport h.symm
         (tensor0SCovariantDerivative I M ((r + s) + 1) (LeviCivita (I := I) g) castLift x v)]
       rw [ContinuousMultilinearMap.domDomCongr_apply]
       rw [← htuple]
@@ -1118,7 +1115,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
             (Function.update (fun l : Fin (r + 1) ↦
               tangentSpaceModelContinuousLinearEquiv (I := I) x (Y l x)) 0 (nablaY 0))) m
       rw [hcastLift]
-      rw [toModel_cast_transport h (rawLiftFun (I := I) (M := M) g (r + 1) s T x)]
+      rw [Analysis.Elliptic.toModel_natCast_transport h (rawLiftFun (I := I) (M := M) g (r + 1) s T x)]
       rw [ContinuousMultilinearMap.domDomCongr_apply, toModel_rawLiftFun,
         TensorMetric.lowerAllUpperIndices_apply]
       have hform : TensorMetric.separableFormAt (I := I) (M := M) g x (r + 1)

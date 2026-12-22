@@ -37,14 +37,9 @@ private local instance nullProductC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 private local instance nullProductT2 : T2Space F.M := F.t2
 private local instance nullProductSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance nullProductInhabited : Inhabited F.M := ⟨F.basepoint⟩
-private local instance nullProductLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-private local instance nullProductSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem ancient_fixed_universal_cover_product_of_curvatureOperatorImage_rank_eq_one
     (hdim : Module.finrank ℝ E = 3)

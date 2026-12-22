@@ -19,7 +19,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X] {x : X}
 
-private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat.{v} ℤ} (s : Finset ι)
+protected theorem Internal.moduleCat_sum_apply {ι : Type*} {M N : ModuleCat.{v} ℤ} (s : Finset ι)
     (f : ι → (M ⟶ N)) (y : M) : (Finset.sum s f) y = Finset.sum s fun i => f i y := by
   classical
   induction s using Finset.induction with
@@ -45,24 +45,24 @@ private theorem hurewiczCubeChain_apply_one_eq_sum (c : GenLoop (Fin 3) X x) :
           ((TopCat.toSSetObjEquiv (TopCat.of X) (Opposite.op ⦋3⦌)).symm
             (c.val.comp (staircaseSimplex e))) := by
   rw [hurewiczCubeChain]
-  erw [moduleCat_sum_apply]
+  erw [Internal.moduleCat_sum_apply]
   exact Finset.sum_congr rfl fun e _ => rfl
 
-private theorem cubeTetrahedralChain_eq_sum :
+protected theorem Internal.cubeTetrahedralChain_eq_sum :
     DifferentialGeometry.Topology.cubeTetrahedralChain =
       ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
         DifferentialGeometry.Topology.integralSimplexChain 3
           ((TopCat.toSSetObjEquiv (TopCat.of (Fin 3 → unitInterval)) (Opposite.op ⦋3⦌)).symm
             (staircaseSimplex e)) := by
   rw [DifferentialGeometry.Topology.cubeTetrahedralChain, cubeChain]
-  erw [moduleCat_sum_apply]
+  erw [Internal.moduleCat_sum_apply]
   exact Finset.sum_congr rfl fun e _ => rfl
 
 theorem hurewiczCubeChain_apply_one (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c (ULift.up (1 : ℤ)) =
       DifferentialGeometry.Topology.singularChainImageGen 3 c.val
         DifferentialGeometry.Topology.cubeTetrahedralChain := by
-  rw [hurewiczCubeChain_apply_one_eq_sum c, cubeTetrahedralChain_eq_sum, map_sum]
+  rw [hurewiczCubeChain_apply_one_eq_sum c, Internal.cubeTetrahedralChain_eq_sum, map_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [map_zsmul, DifferentialGeometry.Topology.singularChainImageGen_simplex]
   have hσ : ((TopCat.toSSetObjEquiv (TopCat.of X) (Opposite.op ⦋3⦌)).symm
@@ -77,19 +77,19 @@ theorem hurewiczCubeChain_apply_one (c : GenLoop (Fin 3) X x) :
     exact (((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋3⦌)).symm_apply_eq).mpr h.symm
   rw [hσ]
 
-private theorem integralChainHom_apply_one (n : ℕ)
-    (y : (DifferentialGeometry.Topology.integralSingularChains X).X n) :
-    DifferentialGeometry.Topology.integralChainHom n y (ULift.up (1 : ℤ)) = y := by
-  change (DifferentialGeometry.Topology.integralChainHom n y).hom (ULift.up (1 : ℤ)) = y
+theorem _root_.DifferentialGeometry.Topology.SimplexDegree.integralChainHom_apply_one (n : ℕ)
+    (c : (DifferentialGeometry.Topology.integralSingularChains X).X n) :
+    DifferentialGeometry.Topology.integralChainHom n c (ULift.up (1 : ℤ)) = c := by
+  change (DifferentialGeometry.Topology.integralChainHom n c).hom (ULift.up (1 : ℤ)) = c
   rw [DifferentialGeometry.Topology.integralChainHom_hom, LinearMap.comp_apply]
-  exact LinearMap.toSpanSingleton_apply_one ℤ _ y
+  exact LinearMap.toSpanSingleton_apply_one ℤ _ c
 
 private theorem integralChainHom_injective (n : ℕ) :
     Function.Injective (fun y : (DifferentialGeometry.Topology.integralSingularChains X).X n =>
       DifferentialGeometry.Topology.integralChainHom n y) := by
   intro y z h
   have h' := congrArg (fun phi => phi (ULift.up (1 : ℤ))) h
-  erw [integralChainHom_apply_one, integralChainHom_apply_one] at h'
+  erw [Topology.SimplexDegree.integralChainHom_apply_one, Topology.SimplexDegree.integralChainHom_apply_one] at h'
   exact h'
 
 theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop (Fin 3) X x) :
@@ -97,7 +97,7 @@ theorem hurewiczCubeChain_eq_integralChainHom_cubeTetrahedralChain (c : GenLoop 
       (DifferentialGeometry.Topology.singularChainImageGen 3 c.val
         DifferentialGeometry.Topology.cubeTetrahedralChain) := by
   apply uliftCoefficients_hom_ext
-  erw [hurewiczCubeChain_apply_one c, integralChainHom_apply_one]
+  erw [hurewiczCubeChain_apply_one c, Topology.SimplexDegree.integralChainHom_apply_one]
 
 theorem cubeTetrahedralChain_image_boundary_eq_faces (c : GenLoop (Fin 3) X x) :
     (DifferentialGeometry.Topology.integralSingularChains X).d 3 2

@@ -257,8 +257,7 @@ lemma recessionCone_selectedRows_activeFace_eq_ray
           (A *ᵥ x) (I i) = b (I i) :=
         (mem_active_constraint_face_iff.mp hx).1 (I i) ⟨i, rfl⟩
       -- The selected equalities stay active because each selected row annihilates `r`.
-      simpa [Matrix.mulVec_add, Matrix.mulVec_smul, smul_smul, hx_eq, hI_active i, mul_assoc]
-        using hx_eq
+      simp [Matrix.mulVec_add, Matrix.mulVec_smul, smul_smul, hx_eq, hI_active i]
     · intro j hj
       -- Outside the selected rows, ambient recession preserves feasibility.
       simpa [Matrix.mulVec_add, Matrix.mulVec_smul, smul_smul, mul_comm, mul_left_comm, mul_assoc]
@@ -301,7 +300,7 @@ lemma direction_selectedRows_activeFace_eq_span
     -- Every displacement inside the selected face satisfies the same active equalities.
     exact Matrix.mem_span_singleton_of_selected_rows_zero A hr_ne_zero I hI_active hI_linearIndependent hs_zero
   have hr_recF : r ∈ recessionCone ℝ F := by
-    simpa [F, hFace_recession] using Conic.ray_self_mem (R := ℝ) r
+    simp [F, hFace_recession]
   have hr_dir : r ∈ (affineSpan ℝ F).direction := by
     have hx₁ : x₀ + r ∈ F := by
       simpa [F] using (mem_recessionCone_iff.mp hr_recF) hx₀ 1 zero_le_one
@@ -526,7 +525,7 @@ lemma exists_proper_exposedSubface_recession_eq_ray
   have hDirection_eq :
       (affineSpan ℝ (primal_feasible_region B d)).direction =
         (affineSpan ℝ F).direction := by
-    simpa [hF_eq_polyhedron]
+    simp [hF_eq_polyhedron]
   have hdim_gt_one' :
       1 < Module.finrank ℝ (affineSpan ℝ (primal_feasible_region B d)).direction := by
     rw [hDirection_eq]
@@ -549,7 +548,7 @@ lemma exists_proper_exposedSubface_recession_eq_ray
       rw [polyhedron_recessionCone_eq_homogeneous_solution_set B d hF_nonempty']
       exact hs
     have hs_zero : e ⬝ᵥ s = 0 := he_recession s hs_recession
-    simpa [hs_zero]
+    simp [hs_zero]
   obtain ⟨u, hu_nonneg, hu_row, _hu_eval⟩ :=
     (is_valid_inequality.iff_exists_nonneg_row_multiplier
       B (0 : Fin k → ℝ) e 0 hHom_nonempty).mp hHom_valid
@@ -649,7 +648,7 @@ lemma direction_minimal_exposedFace_recession_eq_ray
   have hF_nonempty' : F.Nonempty := hF_nonempty
   obtain ⟨x₀, hx₀⟩ := hF_nonempty
   have hr_recF : r ∈ recessionCone ℝ F := by
-    simpa [hF_recession] using Conic.ray_self_mem (R := ℝ) r
+    simp [hF_recession]
   have hx₁ : x₀ + r ∈ F := by
     -- A recession step from any face point stays in the face.
     simpa using (mem_recessionCone_iff.mp hr_recF) hx₀ 1 zero_le_one

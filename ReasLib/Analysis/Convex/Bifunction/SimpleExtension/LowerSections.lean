@@ -65,8 +65,8 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
           have hxy : a • x + b • y = x := by
             subst hb0
             simp [ha1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hx, hy, hb0, ha1, hxy]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
+            hu, hx, hy, hb0, ha1]
         · have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
           have hBotNe :
               ((a : EReal) * lowerSimpleExtensionOfReal C D K u x) ≠ (⊥ : EReal) := by
@@ -80,19 +80,18 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
                 (⊤ : EReal) := by
             rw [show (b : EReal) * lowerSimpleExtensionOfReal C D K u y = (⊤ : EReal) by
               rw [show lowerSimpleExtensionOfReal C D K u y = (⊤ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hu, hy]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hy]]
               exact EReal.mul_top_of_pos (by exact_mod_cast hb_pos)]
             exact EReal.add_top_of_ne_bot hBotNe
-          exact le_trans le_top (by simpa [hRightTop])
+          exact le_trans le_top (by simp [hRightTop])
     · by_cases hy : y ∈ D
       · by_cases ha0 : a = 0
         · have hb1 : b = 1 := by linarith
           have hxy : a • x + b • y = y := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hx, hy, ha0, hb1, hxy]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
+            hu, hx, hy, ha0, hb1]
         · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
           have hBotNe :
               ((b : EReal) * lowerSimpleExtensionOfReal C D K u y) ≠ (⊥ : EReal) := by
@@ -106,25 +105,22 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
                 (⊤ : EReal) := by
             rw [show (a : EReal) * lowerSimpleExtensionOfReal C D K u x = (⊤ : EReal) by
               rw [show lowerSimpleExtensionOfReal C D K u x = (⊤ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hu, hx]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hx]]
               exact EReal.mul_top_of_pos (by exact_mod_cast ha_pos)]
             exact EReal.top_add_of_ne_bot hBotNe
-          exact le_trans le_top (by simpa [hRightTop])
+          exact le_trans le_top (by simp [hRightTop])
       · by_cases ha0 : a = 0
         · have hb1 : b = 1 := by linarith
           have hxy : a • x + b • y = y := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hx, hy, ha0, hb1, hxy]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hx, hy, ha0, hb1]
         · by_cases hb0 : b = 0
           · have ha1 : a = 1 := by linarith
             have hxy : a • x + b • y = x := by
               subst hb0
               simp [ha1]
-            simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-              hu, hx, hy, hb0, ha1, hxy]
+            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hx, hy, hb0, ha1]
           · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
             have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
             have hRightTop :
@@ -133,16 +129,14 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
                   (⊤ : EReal) := by
               rw [show (a : EReal) * lowerSimpleExtensionOfReal C D K u x = (⊤ : EReal) by
                 rw [show lowerSimpleExtensionOfReal C D K u x = (⊤ : EReal) by
-                  simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                    hu, hx]]
+                  simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hx]]
                 exact EReal.mul_top_of_pos (by exact_mod_cast ha_pos)]
               rw [show (b : EReal) * lowerSimpleExtensionOfReal C D K u y = (⊤ : EReal) by
                 rw [show lowerSimpleExtensionOfReal C D K u y = (⊤ : EReal) by
-                  simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                    hu, hy]]
+                  simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hy]]
                 exact EReal.mul_top_of_pos (by exact_mod_cast hb_pos)]
               simp
-            exact le_trans le_top (by simpa [hRightTop])
+            exact le_trans le_top (by simp [hRightTop])
   · -- Step 2: identify every real sublevel with a closed image of the continuous frozen
     -- section restricted to the closed set `D`.
     refine (lowerSemicontinuous_iff_isClosed_real_sublevelSets
@@ -179,8 +173,7 @@ theorem Bifunction.lowerExtension_secondSection_convex_lsc
           · exact hxD
           · have hTopLe :
               (⊤ : EReal) ≤ (α : EReal) := by
-              simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                hu, hxD] using hxStar
+              simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction, hu, hxD] at hxStar
             exact (not_top_le_coe α hTopLe).elim
         refine ⟨⟨xStar, hxD⟩, ?_⟩
         simpa [gD, g, lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
@@ -225,16 +218,15 @@ theorem Bifunction.lowerExtension_firstSections_concave
           have huv : a • u + b • v = u := by
             subst hb0
             simp [ha1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, hb0, ha1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
+            hu, hv, hxStar, hb0, ha1]
         · have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
           have hLeftBot :
               (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                   (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                 (⊥ : EReal) := by
             rw [show lowerSimpleExtensionOfReal C D K v xStar = (⊥ : EReal) by
-              simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                hv, hxStar]]
+              simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hv]]
             rw [EReal.mul_bot_of_pos (by exact_mod_cast hb_pos), EReal.add_bot]
           exact hLeftBot ▸ bot_le
     · by_cases hv : v ∈ C
@@ -243,16 +235,15 @@ theorem Bifunction.lowerExtension_firstSections_concave
           have huv : a • u + b • v = v := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, ha0, hb1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
+            hu, hv, hxStar, ha0, hb1]
         · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
           have hLeftBot :
               (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                   (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                 (⊥ : EReal) := by
             rw [show lowerSimpleExtensionOfReal C D K u xStar = (⊥ : EReal) by
-              simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                hu, hxStar]]
+              simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu]]
             rw [EReal.mul_bot_of_pos (by exact_mod_cast ha_pos), EReal.bot_add]
           exact hLeftBot ▸ bot_le
       · by_cases ha0 : a = 0
@@ -260,23 +251,20 @@ theorem Bifunction.lowerExtension_firstSections_concave
           have huv : a • u + b • v = v := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, ha0, hb1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, ha0, hb1]
         · by_cases hb0 : b = 0
           · have ha1 : a = 1 := by linarith
             have huv : a • u + b • v = u := by
               subst hb0
               simp [ha1]
-            simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-              hu, hv, hxStar, hb0, ha1, huv]
+            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, hb0, ha1]
           · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
             have hLeftBot :
                 (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                     (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                   (⊥ : EReal) := by
               rw [show lowerSimpleExtensionOfReal C D K u xStar = (⊥ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hu, hxStar]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu]]
               rw [EReal.mul_bot_of_pos (by exact_mod_cast ha_pos), EReal.bot_add]
             exact hLeftBot ▸ bot_le
   · -- Step 2: off `D`, the section only takes the values `⊤` on `C` and `⊥` off `C`.
@@ -284,71 +272,63 @@ theorem Bifunction.lowerExtension_firstSections_concave
     by_cases hu : u ∈ C
     · by_cases hv : v ∈ C
       · have huv : a • u + b • v ∈ C := hC_convex hu hv ha hb hab
-        simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-          hu, hv, huv, hxStar]
+        simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, huv, hxStar]
       · by_cases hb0 : b = 0
         · have ha1 : a = 1 := by linarith
           have huv : a • u + b • v = u := by
             subst hb0
             simp [ha1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, hb0, ha1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, hxStar, hb0, ha1]
         · have hb_pos : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
           by_cases huv : a • u + b • v ∈ C
-          · simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, huv, hxStar]
+          · simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, huv, hxStar]
           · have hLeftBot :
               (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                   (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                 (⊥ : EReal) := by
               rw [show lowerSimpleExtensionOfReal C D K v xStar = (⊥ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hv, hxStar]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hv]]
               rw [EReal.mul_bot_of_pos (by exact_mod_cast hb_pos), EReal.add_bot]
             rw [hLeftBot]
-            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, huv, hxStar]
+            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, huv]
     · by_cases hv : v ∈ C
       · by_cases ha0 : a = 0
         · have hb1 : b = 1 := by linarith
           have huv : a • u + b • v = v := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, ha0, hb1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, hxStar, ha0, hb1]
         · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
           by_cases huv : a • u + b • v ∈ C
-          · simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hv, huv, hxStar]
+          · simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hv, huv, hxStar]
           · have hLeftBot :
               (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                   (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                 (⊥ : EReal) := by
               rw [show lowerSimpleExtensionOfReal C D K u xStar = (⊥ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hu, hxStar]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu]]
               rw [EReal.mul_bot_of_pos (by exact_mod_cast ha_pos), EReal.bot_add]
             rw [hLeftBot]
-            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, huv, hxStar]
+            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, huv]
       · by_cases ha0 : a = 0
         · have hb1 : b = 1 := by linarith
           have huv : a • u + b • v = v := by
             subst ha0
             simp [hb1]
-          simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-            hu, hv, hxStar, ha0, hb1, huv]
+          simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, ha0, hb1]
         · by_cases hb0 : b = 0
           · have ha1 : a = 1 := by linarith
             have huv : a • u + b • v = u := by
               subst hb0
               simp [ha1]
-            simpa [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-              hu, hv, hxStar, hb0, ha1, huv]
+            simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu, hv, hb0, ha1]
           · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha0)
             have hLeftBot :
                 (a : EReal) * lowerSimpleExtensionOfReal C D K u xStar +
                     (b : EReal) * lowerSimpleExtensionOfReal C D K v xStar =
                   (⊥ : EReal) := by
               rw [show lowerSimpleExtensionOfReal C D K u xStar = (⊥ : EReal) by
-                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, erealOfRealBifunction,
-                  hu, hxStar]]
+                simp [lowerSimpleExtensionOfReal, Bifunction.lowerSimpleExtension, hu]]
               rw [EReal.mul_bot_of_pos (by exact_mod_cast ha_pos), EReal.bot_add]
             exact hLeftBot ▸ bot_le
 

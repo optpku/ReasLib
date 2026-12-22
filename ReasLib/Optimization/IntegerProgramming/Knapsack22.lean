@@ -315,7 +315,7 @@ restricted knapsack polytope where all coordinates outside the cover are zero. -
 theorem cover_inequality_facet_defining :
     facet_defining_inequality
       (cover_restricted_polytope weightsNat 22 cover)
-      (cover_indicator cover)
+      (Finset.indicatorVector cover)
       (cover_inequality_rhs cover) := by
   -- The minimal-cover criterion yields a facet of the restricted polytope.
   exact

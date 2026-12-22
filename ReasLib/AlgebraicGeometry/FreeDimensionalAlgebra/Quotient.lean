@@ -79,38 +79,38 @@ def projection (d : ℕ) [NeZero d] : familyScheme d ⟶ baseScheme d :=
     (@ULift.commRing _ (UniversalFiniteFreeAlgebra.instCommRing ⟨d, Nat.pos_of_neZero d⟩))
     (structureMapULift d))
 
-/-- The universal free-algebra scheme as an object over `specZ`. -/
-def baseOver (d : ℕ) [NeZero d] : Over specZ :=
+/-- The universal free-algebra scheme as an object over `Scheme.specULiftZ`. -/
+def baseOver (d : ℕ) [NeZero d] : Over Scheme.specULiftZ :=
   Over.mk (specULiftZIsTerminal.from (baseScheme d))
 
-/-- The structure morphism of `baseOver d` is the unique map to `specZ`. -/
+/-- The structure morphism of `baseOver d` is the unique map to `Scheme.specULiftZ`. -/
 theorem baseOver_hom (d : ℕ) [NeZero d] :
     (baseOver d).hom = specULiftZIsTerminal.from (baseScheme d) :=
   rfl
 
-/-- The universal free-algebra scheme as an algebraic space over `specZ`. -/
-def baseSpaceLeft (d : ℕ) [NeZero d] : AlgebraicSpace specZ :=
+/-- The universal free-algebra scheme as an algebraic space over `Scheme.specULiftZ`. -/
+def baseSpaceLeft (d : ℕ) [NeZero d] : AlgebraicSpace Scheme.specULiftZ :=
   AlgebraicSpace.ofOver (baseOver d)
 
-/-- Convert a `T`-point of `baseSpaceLeft d` to a morphism of schemes over `specZ`. -/
-def classifying {d : ℕ} [NeZero d] {T : Over specZ}
+/-- Convert a `T`-point of `baseSpaceLeft d` to a morphism of schemes over `Scheme.specULiftZ`. -/
+def classifying {d : ℕ} [NeZero d] {T : Over Scheme.specULiftZ}
     (x : AlgebraicSpace.ofOver T ⟶ baseSpaceLeft d) : T ⟶ baseOver d :=
   yonedaEquiv x
 
 /-- `classifying` is the Yoneda equivalent of a morphism of representable algebraic spaces. -/
-theorem classifying_eq {d : ℕ} [NeZero d] {T : Over specZ}
+theorem classifying_eq {d : ℕ} [NeZero d] {T : Over Scheme.specULiftZ}
     (x : AlgebraicSpace.ofOver T ⟶ baseSpaceLeft d) :
     classifying x = yonedaEquiv x :=
   rfl
 
-/-- Convert a `T`-point of `space d` to a morphism of schemes over `specZ`. -/
-def classifyingGroup {d : ℕ} [NeZero d] {T : Over specZ}
+/-- Convert a `T`-point of `space d` to a morphism of schemes over `Scheme.specULiftZ`. -/
+def classifyingGroup {d : ℕ} [NeZero d] {T : Over Scheme.specULiftZ}
     (g : AlgebraicSpace.ofOver T ⟶ space d) : T ⟶ groupOver d :=
   yonedaEquiv g
 
 /-- `classifyingGroup` is the Yoneda equivalent of a morphism of representable algebraic
 spaces. -/
-theorem classifyingGroup_eq {d : ℕ} [NeZero d] {T : Over specZ}
+theorem classifyingGroup_eq {d : ℕ} [NeZero d] {T : Over Scheme.specULiftZ}
     (g : AlgebraicSpace.ofOver T ⟶ space d) :
     classifyingGroup g = yonedaEquiv g :=
   rfl

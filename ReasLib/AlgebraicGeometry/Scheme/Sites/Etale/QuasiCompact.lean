@@ -32,12 +32,12 @@ namespace AlgebraicGeometry.Scheme.Etale
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Quasi-compact objects of the locally finite type étale slice of `S`. -/
-def quasiCompact (S : Scheme.{u}) : ObjectProperty (locallyOfFiniteTypeOver S) :=
+def quasiCompact (S : Scheme.{u}) : ObjectProperty (Scheme.RelativeFiniteType S) :=
   fun V ↦ CompactSpace V.left
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Étale coverings of `V` whose members are quasi-compact. -/
-def coveringSystem (S : Scheme.{u}) (V : locallyOfFiniteTypeOver S) :
+def coveringSystem (S : Scheme.{u}) (V : Scheme.RelativeFiniteType S) :
     Set (FormalCoproduct.{u} (Over V)) :=
   {cover | ((etaleTopology S).over V).CoversTop cover.obj ∧
     ∀ i : cover.I,

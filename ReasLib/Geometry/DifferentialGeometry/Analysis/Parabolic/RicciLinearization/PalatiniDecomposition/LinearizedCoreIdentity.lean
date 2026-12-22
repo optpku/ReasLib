@@ -161,7 +161,7 @@ private lemma linearizedDecompositionMetricPerturbationPath_zero (g₀ : SmoothR
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
     metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0 = g₀ := by
   by_cases h : |1 - (0 : ℝ)| * δ + |(0 : ℝ)| * δ < 1
-  · refine riemannianMetric_eq_of_inner _ _ (fun b v w => ?_)
+  · refine SmoothRiemannianMetric.ext_inner (fun b v w => ?_)
     have hmem : (0 : ℝ) ∈ metricPerturbationPathDomain δ δ := h
     rw [metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hmem b v w,
       convexPerturbation_zero]
@@ -292,17 +292,6 @@ private lemma lrKT_unitModel (g₀ : SmoothRiemannianMetric I M)
     fin_cases i <;> rfl
   rw [h1, h2, h3]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrUnitEval_tsmdiffAt (g : SmoothRiemannianMetric I M) (n : ℕ)
-    (W : SmoothCcTensor g 0 n) (x : M) :
-    TensorSectionMDiffAt (I := I) n
-      (fun y : M =>
-        (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace n I y from
-          W.toSection y) (unitZeroSec (I := I) (M := M) y)) x := by
-  have hsm := ContMDiff.clm_bundle_apply (b := id) W.toSection.contMDiff
-    (unitZeroSec (I := I) (M := M)).contMDiff
-  exact ((hsm x).mdifferentiableAt (by simp))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma lrUnitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin (n + 1) → TangentSpace I x) :
@@ -331,13 +320,6 @@ private lemma lrUnitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ
     Tensor0SNabla.tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
       (LeviCivita (I := I) g) x (v 0)]
   rw [map_zero, sub_zero]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrExtDerivFun_apply_scalar (f : M → ℝ) {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v := by
-  simp only [mvfderiv, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
-  simp only [NormedSpace.fromTangentSpace]
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma lrCovDerivConnectionDifference_self_zero (g₀ : SmoothRiemannianMetric I M)
@@ -596,7 +578,7 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
         lrKT_unitModel (I := I) (M := M) g₀ T b (Z1 b) (Pe b) (Qe b)]
     have hW_mdiff : TensorSectionMDiffAt (I := I) 3 KTsec x := by
       rw [hKTsec_def]
-      exact lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+      exact unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
         (linearizedKoszulTensor (I := I) (M := M) g₀ T) x
     have hpeel := tensor0SCovariantDerivative_three_toModel (I := I) (M := M) g₀ KTsec hW_mdiff Z1s Ps Qs v0
     have hZ1s_coe : (fun y : M => (Z1s y : TangentSpace I y)) = Z1 := rfl
@@ -643,7 +625,7 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
             (fun z : M => Tensor0SNabla.curriedSection I M
               (fun u : M => Tensor0SNabla.curriedSection I M KTsec u (Z1s u)) z (Ps z))
             y (Qs y))) x v0 := by
-      rw [directionalDeriv_eq, lrExtDerivFun_apply_scalar, hscal_eq]
+      rw [directionalDeriv_eq, Geometry.Operator.mvfderiv_apply_scalar, hscal_eq]
       rfl
     have hKW : ∀ (a b c : TangentSpace I x),
         Tensor0SSpace.toModel (KTsec x)
@@ -884,7 +866,7 @@ private lemma lrOmegaHat_unitModel_apply (g₀ gm : SmoothRiemannianMetric I M)
       rw [show (finRotate 3) (2 : Fin 3) = 0 from by decide]
       rw [Function.update_self]
       rfl]
-  rw [palatiniConnectionDifferenceLoweredCc_unitModel_apply (I := I) (M := M) g₀ gm x]
+  rw [connectionDifferenceLoweredCc_unitModel_apply (I := I) (M := M) g₀ gm x]
   simp only [ContinuousLinearEquiv.symm_apply_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons]
@@ -1476,43 +1458,6 @@ private lemma lrCurvF_unitModel_apply (g₀ : SmoothRiemannianMetric I M)
     ring
   rw [h1, h2]
 
-private lemma lrVec2_upd_zero {F : Type*} (a b z : F) :
-    Function.update ![a, b] 0 z = ![z, b] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-private lemma lrVec2_upd_one {F : Type*} (a b z : F) :
-    Function.update ![a, b] 1 z = ![a, z] := by
-  funext k
-  fin_cases k <;> simp [Function.update]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrTensor0sClmExtUnit {s : ℕ} {x : M}
-    {φ ψ : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x}
-    (h : φ (unitZeroSec (I := I) (M := M) x) = ψ (unitZeroSec (I := I) (M := M) x)) :
-    φ = ψ := by
-  classical
-  ext D
-  rw [zeroTensor_eq_smul_unit (I := I) (M := M) x D, map_smul, map_smul, h]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma lrCoeff_eq_unitScalarRSLift (g₀ : SmoothRiemannianMetric I M)
-    (P : SmoothCcTensor g₀ 0 2) (x : M) :
-    (P.toSection x : TensorRSSpace 0 2 I x) =
-      unitScalarRSLift (I := I) (M := M) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          P.toSection x) (unitZeroSec (I := I) (M := M) x)) := by
-  have h : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-      P.toSection x) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        unitScalarRSLift (I := I) (M := M) x
-          ((show Tensor0SSpace 0 I x →L[ℝ]
-              Tensor0SSpace 2 I x from P.toSection x)
-            (unitZeroSec (I := I) (M := M) x))) := by
-    apply lrTensor0sClmExtUnit (I := I) (M := M)
-    rw [unitScalarRSLift_apply_unit]
-  exact h
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (a b c d : TangentSpace I x) :
@@ -1632,7 +1577,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
       unitScalarRSLift (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           T.toSection x) (unitZeroSec (I := I) (M := M) x)) from
-    lrCoeff_eq_unitScalarRSLift (I := I) (M := M) g₀ T x]
+    Internal.connectionDifferenceCoefficient_eq_unitScalarRSLift (I := I) (M := M) g₀ T x]
   rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g₀ 2 x (X x) (Y x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
       T.toSection x) (unitZeroSec (I := I) (M := M) x))]
@@ -1673,7 +1618,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,
     show (![c, d] : Fin 2 → TangentSpace I x) 1 = d from rfl,
-    lrVec2_upd_zero, lrVec2_upd_one]
+    Internal.vec2_upd_zero, Internal.vec2_upd_one]
   have hbase : ∀ u : TangentSpace I x,
       baseSlotCurv (I := I) g₀ Xb Yb x u =
         riemannOp (LeviCivita (I := I) g₀) x (X x) (Y x) u := by
@@ -1748,8 +1693,8 @@ private lemma lrCovGrad_ddc_unitModel (g₀ : SmoothRiemannianMetric I M)
     (domDomCongrSection (I := I) g₀ σ W) x w]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 3 W x
     (Fin.cons (w 0) (fun j => Matrix.vecTail w (σ j)))]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3 W x
-  have hW' := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3 W x
+  have hW' := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
     (domDomCongrSection (I := I) g₀ σ W) x
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 2 g₀ σ
     (fun y : M => (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from W.toSection y)
@@ -1825,7 +1770,7 @@ private lemma lrCovGradT_argswap (g₀ : SmoothRiemannianMetric I M)
       fin_cases i <;> rfl]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 2 T y w,
     lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 2 T y ![w 0, w 2, w 1]]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 2 T y
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 2 T y
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 1 g₀
     (Equiv.swap (0 : Fin 2) 1)
     (fun z : M => (show Tensor0SSpace 0 I z →L[ℝ] Tensor0SSpace 2 I z from T.toSection z)
@@ -1934,7 +1879,7 @@ private lemma lrICG2_argswap (g₀ : SmoothRiemannianMetric I M)
     (covGrad (I := I) (M := M) g₀ 0 2 T) x ![a, b, c, d]]
   rw [lrUnitModel_covGrad_eval (I := I) (M := M) g₀ 3
     (covGrad (I := I) (M := M) g₀ 0 2 T) x ![a, b, d, c]]
-  have hW := lrUnitEval_tsmdiffAt (I := I) (M := M) g₀ 3
+  have hW := unitEval_tensorSectionMDiffAt (I := I) (M := M) g₀ 3
     (covGrad (I := I) (M := M) g₀ 0 2 T) x
   have hstep := tensor0SCovariantDerivative_succ_domDomCongr (I := I) (M := M) 2 g₀
     (Equiv.swap (1 : Fin 3) 2)
@@ -2768,36 +2713,6 @@ theorem lrTerm_sub_family_eq_pairTrace (g₀ : SmoothRiemannianMetric I M)
     from Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => hpoint b a]
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
-
-omit [SigmaCompactSpace M] in
-theorem lieCov_residual (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (hδZ : metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ)
-    (hTsymm : ∀ (x : M) (v w : TangentSpace I x),
-      smoothCcTensorBilinForm (I := I) g₀ T x v w =
-        smoothCcTensorBilinForm (I := I) g₀ T x w v)
-    {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
-    deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
-        (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀ -
-      deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M)
-        g₀ T hδ hδZ
-          ![Equiv.swap (0 : Fin 4) 1 * Equiv.swap (0 : Fin 4) 2,
-            Equiv.swap (2 : Fin 4) 3 * Equiv.swap (1 : Fin 4) 2 *
-              Equiv.swap (0 : Fin 4) 1,
-            Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3]
-          ![(-1 : ℝ), -1, 1] s =
-      (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2
-        (cometricDoublePairTraceCoefficient g₀
-          (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s))
-        (rsDomDomCongrSection (I := I) (M := M) g₀ 2 6 pairTracePermutation
-          (slotExtendIter (I := I) (M := M) g₀ 0 4 2
-            (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g₀ T hδ hδZ s))) := by
-  simpa only [cometricDoublePairTraceCoefficient, pairTracePermutation, deTurckLieCovariantDerivativeRemainderTensor] using
-    lrTerm_sub_family_eq_pairTrace (I := I) (M := M)
-      g₀ T hδ_lt hδ hδZ hTsymm hs
 
 end TensorSpectral
 end Parabolic

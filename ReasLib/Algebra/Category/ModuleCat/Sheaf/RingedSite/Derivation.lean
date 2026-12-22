@@ -37,7 +37,7 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{w}}
 /-- The type of `φ`-derivations from `O₂` to an `O₂`-module sheaf `F`. -/
 @[stacks 04BK, stacks 01UN "topological-space specialization"]
 abbrev RelativeDerivation (φ : O₁ ⟶ O₂)
-    (F : SheafOfModules (RingedSite.ringSheaf J O₂)) : Type _ :=
+    (F : SheafOfModules (Sheaf.ringSheafOfComm O₂)) : Type _ :=
   PresheafOfModulesOfCommRing.Derivation' F.val φ.hom
 
 end SheafOfModules
@@ -58,7 +58,7 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{w}}
 
 /-- Postcomposition sends a relative derivation to a derivation with a new target module sheaf. -/
 def map (φ : O₁ ⟶ O₂)
-    {F G : SheafOfModules (RingedSite.ringSheaf J O₂)}
+    {F G : SheafOfModules (Sheaf.ringSheafOfComm O₂)}
     (f : F ⟶ G) : Der[φ ; F] ⟶ Der[φ ; G] :=
   PresheafOfModulesOfCommRing.Derivation'.map φ.hom f.val
 

@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Matrix.PosDef
+import all ReasLib.Analysis.Matrix.PosDef
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Tactic.Linarith
@@ -107,17 +108,6 @@ theorem affineEllipsoid_bounded
     [norm_nonneg (x - xBar),
       inv_nonneg.mpr (Real.sqrt_nonneg m), hsq]
 
-/-- If `A = Bᴴ * B`, the square root of the quadratic form of `A` at `x` is the Euclidean
-norm of `Bx`. -/
-private theorem sqrt_inner_eq_euclidean_image_norm
-    (A B : Matrix (Fin n) (Fin n) ℝ) (hAeq : A = Bᴴ * B) (x : EuclideanSpace ℝ (Fin n)) :
-    Real.sqrt (inner ℝ (A.toEuclideanLin x) x) = ‖B.toEuclideanLin x‖ := by
-  rw [hAeq, ← star_eq_conjTranspose]
-  change Real.sqrt (inner ℝ (toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (star B * B) x) x) =
-    ‖toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B x‖
-  rw [map_mul, map_star, ContinuousLinearMap.star_eq_adjoint]
-  exact ((toEuclideanCLM (n := Fin n) (𝕜 := ℝ) B).apply_norm_eq_sqrt_inner_adjoint_left x).symm
-
 /-- The real-valued Lebesgue volume of a positive-definite affine ellipsoid is `√det(H)` times
 the volume of the unit closed ball. -/
 theorem affineEllipsoid_volume_eq_sqrt_det_mul_closedBall
@@ -147,7 +137,7 @@ theorem affineEllipsoid_volume_eq_sqrt_det_mul_closedBall
     -- The centered ellipsoid is exactly the inverse image of the unit ball under `B⁻¹`.
     ext y
     simp [affineEllipsoid, Set.preimage, Metric.mem_closedBall, dist_eq_norm]
-    have hsqrt := sqrt_inner_eq_euclidean_image_norm H⁻¹ B⁻¹ hInvFactor y
+    have hsqrt := Matrix.PosDef.sqrt_inner_eq_euclidean_image_norm H⁻¹ B⁻¹ hInvFactor y
     constructor
     · intro hy
       have hsqrt_le : Real.sqrt (inner ℝ ((H⁻¹).toEuclideanLin y) y) ≤ 1 := by

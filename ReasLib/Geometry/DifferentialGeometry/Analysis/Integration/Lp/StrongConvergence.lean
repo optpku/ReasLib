@@ -40,7 +40,7 @@ private theorem tendsto_eLpNorm_sub_of_tendsto_eLpNorm_sub_of_ae_eq
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hsum
     (fun _ => zero_le) hbound
 
-private theorem integral_norm_sub_sq_tendsto_zero
+theorem tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq
     (u v : ℕ → P → X) (f g : P → X)
     (hu : ∀ n, MemLp (u n) 2 μ) (hv : ∀ n, MemLp (v n) 2 μ)
     (huf : Tendsto (fun n => eLpNorm (fun x => u n x - f x) 2 μ) atTop (𝓝 0))
@@ -67,22 +67,12 @@ theorem tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq_of_measure_
     (hvg : Tendsto (fun n => eLpNorm (fun x => v n x - g x) 2 μ) atTop (𝓝 0))
     (hfg : f =ᵐ[ν] g) :
     Tendsto (fun n => ∫ x, ‖u n x - v n x‖ ^ 2 ∂ν) atTop (𝓝 0) := by
-  apply integral_norm_sub_sq_tendsto_zero u v f g
+  apply tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq u v f g
     (fun n => (hu n).mono_measure hν) (fun n => (hv n).mono_measure hν) _ _ hfg
   · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds huf
       (fun _ => zero_le) (fun n => eLpNorm_mono_measure _ hν)
   · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hvg
       (fun _ => zero_le) (fun n => eLpNorm_mono_measure _ hν)
-
-theorem tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq
-    (u v : ℕ → P → X) (f g : P → X)
-    (hu : ∀ n, MemLp (u n) 2 μ) (hv : ∀ n, MemLp (v n) 2 μ)
-    (huf : Tendsto (fun n => eLpNorm (fun x => u n x - f x) 2 μ) atTop (𝓝 0))
-    (hvg : Tendsto (fun n => eLpNorm (fun x => v n x - g x) 2 μ) atTop (𝓝 0))
-    (hfg : f =ᵐ[μ] g) :
-    Tendsto (fun n => ∫ x, ‖u n x - v n x‖ ^ 2 ∂μ) atTop (𝓝 0) :=
-  tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq_of_measure_le
-    le_rfl u v f g hu hv huf hvg hfg
 
 theorem tendsto_setIntegral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq
     (S : Set P) (u v : ℕ → P → X) (f g : P → X)

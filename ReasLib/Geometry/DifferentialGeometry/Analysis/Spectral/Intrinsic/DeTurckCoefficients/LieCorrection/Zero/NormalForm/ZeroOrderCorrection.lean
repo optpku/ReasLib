@@ -82,15 +82,6 @@ private lemma nf_O0_h6 (i j : Fin n) :
   rw [hfs c j]
   try ring
 
-include hfs in
-private lemma nf_O0_h7 (i j : Fin n) :
-    (∑ b8, ∑ b9, ∑ b10, f b8 j * (ig b9 b10 * dgbg i b9 b10 b8)) =
-      (∑ a, ∑ b, ∑ c, dgbg i a b c * f j c * ig a b) := by
-  rw [Finset.sum_comm, sum_swap_after_1]
-  refine sum_congr_3 (fun a b c => ?_)
-  rw [hfs c j]
-  try ring
-
 private lemma nf_O0_h8 (i j : Fin n) :
     (∑ b11, ∑ b12, ∑ b13, f i b11 * (dig j b12 b13 * ga1 b12 b13 b11)) =
       (∑ a, ∑ b, ∑ c, dig j a b * f i c * ga1 a b c) := by
@@ -101,13 +92,6 @@ private lemma nf_O0_h8 (i j : Fin n) :
 private lemma nf_O0_h10 (i j : Fin n) :
     (∑ b11, ∑ b12, ∑ b13, f i b11 * (ig b12 b13 * dga1 j b12 b13 b11)) =
       (∑ a, ∑ b, ∑ c, dga1 j a b c * f i c * ig a b) := by
-  rw [Finset.sum_comm, sum_swap_after_1]
-  refine sum_congr_3 (fun a b c => ?_)
-  ring
-
-private lemma nf_O0_h11 (i j : Fin n) :
-    (∑ b11, ∑ b12, ∑ b13, f i b11 * (ig b12 b13 * dgbg j b12 b13 b11)) =
-      (∑ a, ∑ b, ∑ c, dgbg j a b c * f i c * ig a b) := by
   rw [Finset.sum_comm, sum_swap_after_1]
   refine sum_congr_3 (fun a b c => ?_)
   ring
@@ -137,16 +121,6 @@ private lemma nf_O0_h16 (i j : Fin n) :
     (∑ b14, ∑ b15, ∑ b16, ∑ b19, ∑ b20, cg b14 j *
       (ig b15 b20 * f b20 b19 * ig b19 b16 * dga1 i b15 b16 b14)) =
       (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, cg j a * dga1 i b c a * f d e * ig b d * ig c e) := by
-  rw [sum_swap_after_3]
-  refine sum_congr_5 (fun a b c d e => ?_)
-  rw [hcgs a j, higs e c]
-  try ring
-
-include higs hcgs in
-private lemma nf_O0_h17 (i j : Fin n) :
-    (∑ b14, ∑ b15, ∑ b16, ∑ b19, ∑ b20, cg b14 j *
-      (ig b15 b20 * f b20 b19 * ig b19 b16 * dgbg i b15 b16 b14)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, cg j a * dgbg i b c a * f d e * ig b d * ig c e) := by
   rw [sum_swap_after_3]
   refine sum_congr_5 (fun a b c d e => ?_)
   rw [hcgs a j, higs e c]
@@ -286,16 +260,6 @@ private lemma nf_O0_h26 (i j : Fin n) :
   rw [higs e c]
   try ring
 
-include higs in
-private lemma nf_O0_h27 (i j : Fin n) :
-    (∑ b29, ∑ b30, ∑ b31, ∑ b34, ∑ b35, cg i b29 *
-      (ig b30 b35 * f b35 b34 * ig b34 b31 * dgbg j b30 b31 b29)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, cg i a * dgbg j b c a * f d e * ig b d * ig c e) := by
-  rw [sum_swap_after_3]
-  refine sum_congr_5 (fun a b c d e => ?_)
-  rw [higs e c]
-  try ring
-
 include hcgs hcol in
 private lemma nf_O0_h28 (i j : Fin n) :
     (∑ b29, ∑ b30, ∑ b31, ∑ b36, ∑ b37, ∑ b38, cg i b29 *
@@ -418,17 +382,17 @@ theorem zero_order_correction_normal_form (i j : Fin n) :
     nf_O0_h4 f dig ga1 hfs i j -
     nf_O0_h4 f dig gbg hfs i j +
     nf_O0_h6 ig f dga1 hfs i j -
-    nf_O0_h7 ig f dgbg hfs i j +
+    nf_O0_h6 ig f dgbg hfs i j +
     nf_O0_h8 f dig ga1 i j -
     nf_O0_h8 f dig gbg i j +
     nf_O0_h10 ig f dga1 i j -
-    nf_O0_h11 ig f dgbg i j -
+    nf_O0_h10 ig f dgbg i j -
     nf_O0_h12 ig cg f dig ga1 hcgs hdigs i j -
     nf_O0_h13 ig cg f dig ga1 higs hcgs hfs hga1s i j +
     nf_O0_h12 ig cg f dig gbg hcgs hdigs i j +
     nf_O0_h13 ig cg f dig gbg higs hcgs hfs hgbgs i j -
     nf_O0_h16 ig cg f dga1 higs hcgs i j +
-    nf_O0_h17 ig cg f dgbg higs hcgs i j -
+    nf_O0_h16 ig cg f dgbg higs hcgs i j -
     nf_O0_h18 ig cg f dig gb hcol i j -
     nf_O0_h19 ig cg f dig gb hcgs i j -
     nf_O0_h20 ig cg f dig gb hcol i j -
@@ -438,7 +402,7 @@ theorem zero_order_correction_normal_form (i j : Fin n) :
     nf_O0_h22 ig cg f dig gbg hdigs i j +
     nf_O0_h23 ig cg f dig gbg higs hfs hgbgs i j -
     nf_O0_h26 ig cg f dga1 higs i j +
-    nf_O0_h27 ig cg f dgbg higs i j -
+    nf_O0_h26 ig cg f dgbg higs i j -
     nf_O0_h28 ig cg f dig gb hcgs hcol i j -
     nf_O0_h29 ig cg f dig gb i j -
     nf_O0_h30 ig cg f dig gb hcgs hcol i j -

@@ -14,7 +14,7 @@ open Function Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private theorem finTwo_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
+protected theorem finTwo_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
   refine Fin.cases (Or.inl rfl) (fun j => ?_) i
   exact Fin.cases (Or.inr rfl) (fun k => Fin.elim0 k) j
 
@@ -143,12 +143,12 @@ noncomputable def connectedComponentsComplEquivFinTwo
   apply ConnectedComponents.equivOfIsClopenOfIsConnected
     (U := U)
   · intro i
-    rcases finTwo_eq_zero_or_one i with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl
     · exact hBclopen
     · exact hEclopen
   · intro i j hij
-    rcases finTwo_eq_zero_or_one i with rfl | rfl <;>
-      rcases finTwo_eq_zero_or_one j with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl <;>
+      rcases SphereSeparation.finTwo_eq_zero_or_one j with rfl | rfl
     · exact False.elim (hij rfl)
     · exact d.disjoint.preimage Subtype.val
     · exact (d.disjoint.preimage Subtype.val).symm
@@ -165,7 +165,7 @@ noncomputable def connectedComponentsComplEquivFinTwo
       · exact Set.mem_iUnion.2 ⟨0, hxB⟩
       · exact Set.mem_iUnion.2 ⟨1, hxE⟩
   · intro i
-    rcases finTwo_eq_zero_or_one i with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl
     · exact hBconnected
     · exact hEconnected
 

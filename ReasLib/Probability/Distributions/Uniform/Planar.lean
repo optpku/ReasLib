@@ -9,6 +9,7 @@ module
 
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import ReasLib.Data.Real.SymmetricUnitSquare
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.MeasureTheory.Group.Measure
@@ -29,7 +30,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 public import Mathlib.Probability.ConditionalProbability
 import ReasLib.MeasureTheory.Measure.WithDensity
-import ReasLib.Probability.JointDensity
+import all ReasLib.Probability.JointDensity
 
 /-!
 # Conditional laws for uniform points in the plane
@@ -61,17 +62,13 @@ noncomputable section
 @[expose] def closedUnitDisc : Set (ℝ × ℝ) :=
   {z | z.1 ^ 2 + z.2 ^ 2 ≤ 1}
 
-/-- The Cartesian square `[-1,1]^2`. -/
-@[expose] def unitSquare : Set (ℝ × ℝ) :=
-  Set.Icc (-1 : ℝ) 1 ×ˢ Set.Icc (-1 : ℝ) 1
-
 /-- The uniform law on the closed unit disc in `ℝ²`. -/
 @[expose] def uniformUnitDisc : Measure (ℝ × ℝ) :=
   volume[|closedUnitDisc]
 
 /-- The uniform law on the square `[-1,1]^2` in `ℝ²`. -/
 @[expose] def uniformUnitSquare : Measure (ℝ × ℝ) :=
-  volume[|unitSquare]
+  volume[|Set.symmetricUnitSquare]
 
 /-- The closed unit disc is a measurable subset of `ℝ²`. -/
 private theorem measurableSet_closedUnitDisc : MeasurableSet closedUnitDisc := by
@@ -80,7 +77,7 @@ private theorem measurableSet_closedUnitDisc : MeasurableSet closedUnitDisc := b
   refine measurableSet_le (by fun_prop) measurable_const
 
 /-- The square `[-1,1]^2` is a measurable subset of `ℝ²`. -/
-private theorem measurableSet_unitSquare : MeasurableSet unitSquare := by
+private theorem measurableSet_unitSquare : MeasurableSet Set.symmetricUnitSquare := by
   -- Proof comment: the square is a product of measurable closed intervals.
   exact measurableSet_Icc.prod measurableSet_Icc
 
@@ -111,26 +108,26 @@ private theorem unitDiscUniformMeasure_eq_withDensity_indicator :
 private theorem unitSquareUniformMeasure_eq_withDensity_indicator :
     uniformUnitSquare =
       (volume : Measure (ℝ × ℝ)).withDensity
-        (Set.indicator unitSquare fun _ ↦ (volume unitSquare)⁻¹) := by
+        (Set.indicator Set.symmetricUnitSquare fun _ ↦ (volume Set.symmetricUnitSquare)⁻¹) := by
   -- Proof comment: the square case is the same normalized-restriction rewrite as for the disc.
   calc
     uniformUnitSquare
-        = (volume.restrict unitSquare).withDensity
-            ((volume unitSquare)⁻¹ • (1 : (ℝ × ℝ) → ENNReal)) := by
+        = (volume.restrict Set.symmetricUnitSquare).withDensity
+            ((volume Set.symmetricUnitSquare)⁻¹ • (1 : (ℝ × ℝ) → ENNReal)) := by
             rw [uniformUnitSquare, ProbabilityTheory.cond, withDensity_smul _ measurable_one,
               withDensity_one]
     _ = (volume : Measure (ℝ × ℝ)).withDensity
-          (Set.indicator unitSquare (((volume unitSquare)⁻¹) • (1 : (ℝ × ℝ) → ENNReal))) := by
+          (Set.indicator Set.symmetricUnitSquare (((volume Set.symmetricUnitSquare)⁻¹) • (1 : (ℝ × ℝ) → ENNReal))) := by
           rw [← withDensity_indicator measurableSet_unitSquare]
     _ = (volume : Measure (ℝ × ℝ)).withDensity
-          (Set.indicator unitSquare fun _ ↦ (volume unitSquare)⁻¹) := by
+          (Set.indicator Set.symmetricUnitSquare fun _ ↦ (volume Set.symmetricUnitSquare)⁻¹) := by
           congr with z
           simp
 
-private theorem closedUnitDisc_subset_unitSquare : closedUnitDisc ⊆ unitSquare := by
+private theorem closedUnitDisc_subset_unitSquare : closedUnitDisc ⊆ Set.symmetricUnitSquare := by
   intro z hz
   change z.1 ^ 2 + z.2 ^ 2 ≤ 1 at hz
-  rw [unitSquare]
+  rw [Set.mem_symmetricUnitSquare]
   constructor
   · constructor
     · nlinarith [sq_nonneg z.2, hz]
@@ -151,12 +148,12 @@ private theorem halfUnitSquare_subset_closedUnitDisc :
   change z.1 ^ 2 + z.2 ^ 2 ≤ 1
   nlinarith
 
-private theorem volume_unitSquare_pos : 0 < volume unitSquare := by
-  rw [unitSquare, Measure.volume_eq_prod, Measure.prod_prod]
+private theorem volume_unitSquare_pos : 0 < volume Set.symmetricUnitSquare := by
+  rw [Set.symmetricUnitSquare, Measure.volume_eq_prod, Measure.prod_prod]
   norm_num [Real.volume_Icc]
 
-private theorem volume_unitSquare_ne_top : volume unitSquare ≠ ⊤ := by
-  rw [unitSquare, Measure.volume_eq_prod, Measure.prod_prod]
+private theorem volume_unitSquare_ne_top : volume Set.symmetricUnitSquare ≠ ⊤ := by
+  rw [Set.symmetricUnitSquare, Measure.volume_eq_prod, Measure.prod_prod]
   norm_num [Real.volume_Icc]
 
 private theorem volume_closedUnitDisc_pos : 0 < volume closedUnitDisc := by
@@ -324,7 +321,7 @@ private theorem mem_closedUnitDisc_polarCoord_symm_iff {p : ℝ × ℝ}
 /-- On the polar target, lying in the square `[-1,1]^2` is equivalent
 to the explicit full-angle support condition. -/
 private theorem mem_unitSquare_polarCoord_symm_iff {p : ℝ × ℝ} (hp : p ∈ polarCoord.target) :
-    polarCoord.symm p ∈ unitSquare ↔ p.2 ∈ squareFullAngleSupport p.1 := by
+    polarCoord.symm p ∈ Set.symmetricUnitSquare ↔ p.2 ∈ squareFullAngleSupport p.1 := by
   -- Proof comment: the target already enforces `r > 0` and `θ ∈ (-π, π)`, so square membership is
   -- exactly the pair of coordinate bounds `|r cos θ| ≤ 1` and `|r sin θ| ≤ 1`.
   constructor
@@ -382,7 +379,7 @@ private abbrev discDensity (z : ℝ × ℝ) : ENNReal :=
 /-- The square law is described by a constant ambient density on `ℝ²`,
 supported on `[-1,1]^2`. -/
 private abbrev squareDensity (z : ℝ × ℝ) : ENNReal :=
-  Set.indicator unitSquare (fun _ ↦ (volume unitSquare)⁻¹) z
+  Set.indicator Set.symmetricUnitSquare (fun _ ↦ (volume Set.symmetricUnitSquare)⁻¹) z
 
 /-- The first marginal of the unit-disc density is proportional to the
 length of the vertical chord over `x`. -/
@@ -700,7 +697,7 @@ private theorem discConditionalDensity_ae_zero_of_chordDensity_zero {x : ℝ}
     · simpa using congrArg Prod.snd hboundary
     · simpa using congrArg Prod.snd hboundary
   have hnull : (volume : Measure ℝ) ({0} : Set ℝ) = 0 := by
-    simpa using (measure_singleton (0 : ℝ) : (volume : Measure ℝ) ({0} : Set ℝ) = 0)
+    simp
   exact measure_mono_null hsubset hnull
 
 /-- When the chord density vanishes, the corresponding vertical kernel
@@ -781,7 +778,7 @@ private theorem prodWithDensity_eq_compProd_discVerticalKernel :
             rw [← Measure.compProd_const]
     _ = ((volume : Measure ℝ).withDensity discChordDensity) ⊗ₘ
           Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ)) discConditionalDensity := by
-            letI : IsFiniteKernel
+            let : IsFiniteKernel
                 (Kernel.withDensity (Kernel.const ℝ (volume : Measure ℝ))
                   discConditionalDensity) := discVerticalKernel_isFinite
             exact (Measure.compProd_withDensity
@@ -876,14 +873,14 @@ theorem uniformUnitSquare_eq_prod :
   -- Compare the two measures on measurable rectangles, where both sides are explicit.
   refine Measure.ext_prod ?_
   intro s t hs ht
-  rw [uniformUnitSquare, ProbabilityTheory.cond_apply' (hs.prod ht), unitSquare,
+  rw [uniformUnitSquare, ProbabilityTheory.cond_apply' (hs.prod ht), Set.symmetricUnitSquare,
     Set.prod_inter_prod, Measure.volume_eq_prod, Measure.prod_prod]
   rw [show ((volume[|I]).prod (volume[|I])) (s ×ˢ t) = (volume[|I]) s * (volume[|I]) t by
         exact Measure.prod_prod s t]
   rw [ProbabilityTheory.cond_apply' hs, ProbabilityTheory.cond_apply' ht]
   -- Both expressions reduce to the same normalized rectangle volume inside `[-1,1]^2`.
   rw [Measure.prod_prod, hvolI, hcoeff]
-  simpa [I, mul_assoc, mul_left_comm, mul_comm]
+  simp [I, mul_assoc, mul_left_comm, mul_comm]
 
 -- Proof sketch: view the unit-disc law as a constant density on the disc and apply the density
 -- formula for regular conditional distributions. The marginal in `x` is proportional to the length
@@ -909,7 +906,7 @@ theorem condDistrib_snd_uniformUnitDisc :
   have hcond :
       condDistrib Prod.snd Prod.fst uniformUnitDisc =ᵐ[uniformUnitDisc.map Prod.fst]
         κ := by
-    letI : IsFiniteKernel κ := discVerticalKernel_isFinite
+    let : IsFiniteKernel κ := discVerticalKernel_isFinite
     exact condDistrib_ae_eq_of_measure_eq_compProd (κ := κ)
       measurable_fst.aemeasurable measurable_snd.aemeasurable hpair
   -- Proof comment: combine uniqueness of the conditional kernel with the explicit row formula for
@@ -952,7 +949,7 @@ theorem condDistrib_snd_uniformUnitSquare :
   have hcond :
       condDistrib Prod.snd Prod.fst uniformUnitSquare =ᵐ[uniformUnitSquare.map Prod.fst]
         Kernel.const ℝ ν := by
-    letI : IsFiniteKernel (Kernel.const ℝ ν) := hfiniteConst
+    let : IsFiniteKernel (Kernel.const ℝ ν) := hfiniteConst
     exact condDistrib_ae_eq_of_measure_eq_compProd (κ := Kernel.const ℝ ν)
       measurable_fst.aemeasurable measurable_snd.aemeasurable hpair
   -- Evaluate the constant kernel pointwise to obtain the claimed conditional law.
@@ -984,7 +981,7 @@ private def squarePolarSupport : Set (ℝ × ℝ) :=
 Jacobian factor `r` on the square polar support. -/
 private abbrev squarePolarDensity (p : ℝ × ℝ) : ENNReal :=
   Set.indicator squarePolarSupport
-    (fun p ↦ (volume unitSquare)⁻¹ * ENNReal.ofReal p.1) p
+    (fun p ↦ (volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal p.1) p
 
 /-- The explicit polar-domain measure pushing forward to the uniform law
 on `[-1,1]^2`. -/
@@ -1010,7 +1007,7 @@ private theorem discPolarSupport_eq :
 /-- The square polar support is the pullback of the square along
 `polarCoord.symm`, restricted to the polar target. -/
 private theorem squarePolarSupport_eq :
-    squarePolarSupport = polarCoord.target ∩ polarCoord.symm ⁻¹' unitSquare := by
+    squarePolarSupport = polarCoord.target ∩ polarCoord.symm ⁻¹' Set.symmetricUnitSquare := by
   -- Proof comment: on the polar target, square membership is exactly the full-angle support
   -- condition encoded by `squareFullAngleSupport`.
   ext p
@@ -1072,7 +1069,7 @@ private theorem measurable_squarePolarDensity : Measurable squarePolarDensity :=
   -- Proof comment: this is the same measurable radial Jacobian factor restricted to the
   -- measurable square support.
   refine (by fun_prop : Measurable fun p : ℝ × ℝ ↦
-    (volume unitSquare)⁻¹ * ENNReal.ofReal p.1).indicator measurableSet_squarePolarSupport
+    (volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal p.1).indicator measurableSet_squarePolarSupport
 
 /-- On the polar target, the square polar density is the Jacobian
 factor times the Cartesian square density evaluated at `polarCoord.symm p`. -/
@@ -1080,8 +1077,8 @@ private theorem squarePolarDensity_comp_symm_of_mem_target {p : ℝ × ℝ}
     (hp : p ∈ polarCoord.target) :
     squarePolarDensity p = ENNReal.ofReal p.1 * squareDensity (polarCoord.symm p) := by
   -- Proof comment: on the target, the square-support test is the same as checking whether
-  -- `polarCoord.symm p` lies in `unitSquare`; the radial factor is unchanged.
-  by_cases hsquare : polarCoord.symm p ∈ unitSquare
+  -- `polarCoord.symm p` lies in `Set.symmetricUnitSquare`; the radial factor is unchanged.
+  by_cases hsquare : polarCoord.symm p ∈ Set.symmetricUnitSquare
   · have hsupp : p ∈ squarePolarSupport := by
       rw [squarePolarSupport_eq]
       exact ⟨hp, hsquare⟩
@@ -1179,14 +1176,6 @@ private theorem unitSquareUniformMeasure_eq_map_squarePolarMeasure :
           simpa [smul_eq_mul, mul_assoc] using
             lintegral_comp_polarCoord_symm (fun z : ℝ × ℝ ↦ squareDensity z * f z)
 
-/-- The first marginal density attached to a measurable joint density is
-measurable. -/
-private theorem measurable_firstMarginalDensity_of_measurable {f : ℝ → ℝ → ENNReal}
-    (hf : Measurable fun z : ℝ × ℝ ↦ f z.1 z.2) :
-    Measurable (fstMarginalDensity f) := by
-  -- Proof comment: this is the standard measurability of the fiberwise Tonelli integral.
-  exact Measurable.lintegral_prod_right (ν := (volume : Measure ℝ)) (f := f) hf
-
 /-- The polar-domain disc law has total mass `1`. -/
 private theorem discPolarMeasure_univ :
     discPolarMeasure Set.univ = 1 := by
@@ -1227,7 +1216,7 @@ private theorem discPolarPair_hasLaw_discPolarDensity :
   -- Proof comment: the pair map is the identity on `ℝ × ℝ`, so the law statement is exactly the
   -- ambient-density definition of `discPolarMeasure`.
   refine ⟨by fun_prop, ?_⟩
-  simpa [discPolarMeasure, Measure.volume_eq_prod]
+  simp [discPolarMeasure, Measure.volume_eq_prod]
 
 /-- Under `squarePolarMeasure`, the identity pair has the explicit
 polar joint density. -/
@@ -1239,7 +1228,7 @@ private theorem squarePolarPair_hasLaw_squarePolarDensity :
   -- Proof comment: the square polar measure is also defined by an ambient density on `ℝ × ℝ`,
   -- so the identity pair realizes exactly that joint law.
   refine ⟨by fun_prop, ?_⟩
-  simpa [squarePolarMeasure, Measure.volume_eq_prod]
+  simp [squarePolarMeasure, Measure.volume_eq_prod]
 
 /-- On admissible radii, the disc polar row is the constant Jacobian
 density on `(-π, π)`. -/
@@ -1325,7 +1314,7 @@ private theorem discPolarFirstMarginalDensity_eval (r : ℝ) :
 times the indicator of the full-angle support. -/
 private theorem squarePolarDensity_fiber_eq_indicator (r θ : ℝ) :
     squarePolarDensity (r, θ) =
-      ((volume unitSquare)⁻¹ * ENNReal.ofReal r) *
+      ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) *
         Set.indicator (squareFullAngleSupport r) (fun _ ↦ (1 : ENNReal)) θ := by
   by_cases hr : 0 < r
   · by_cases hθ : θ ∈ squareFullAngleSupport r
@@ -1349,26 +1338,26 @@ private theorem squarePolarDensity_fiber_eq_indicator (r θ : ℝ) :
 the explicit first marginal in the radius variable. -/
 private theorem squarePolarFirstMarginalDensity_eval (r : ℝ) :
     fstMarginalDensity (fun r θ ↦ squarePolarDensity (r, θ)) r =
-      ((volume unitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) := by
+      ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) := by
   -- Proof comment: every angular row is a constant Jacobian factor on the measurable support
   -- family `squareFullAngleSupport r`, so the marginal is that constant times its volume.
   rw [fstMarginalDensity]
   calc
     ∫⁻ θ, squarePolarDensity (r, θ) ∂(volume : Measure ℝ)
         = ∫⁻ θ,
-            ((volume unitSquare)⁻¹ * ENNReal.ofReal r) *
+            ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) *
               Set.indicator (squareFullAngleSupport r) (fun _ ↦ (1 : ENNReal)) θ
             ∂(volume : Measure ℝ) := by
               refine lintegral_congr_ae ?_
               filter_upwards with θ
               simpa using squarePolarDensity_fiber_eq_indicator r θ
-    _ = ((volume unitSquare)⁻¹ * ENNReal.ofReal r) *
+    _ = ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) *
           ∫⁻ θ, Set.indicator (squareFullAngleSupport r) (fun _ ↦ (1 : ENNReal)) θ
             ∂(volume : Measure ℝ) := by
             rw [lintegral_const_mul' _ _ <|
               ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 volume_unitSquare_pos.ne')
                 ENNReal.ofReal_ne_top]
-    _ = ((volume unitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) := by
+    _ = ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) := by
           rw [lintegral_indicator_const (measurableSet_squareFullAngleSupport r), one_mul]
 
 /-- Once the disc polar first marginal is positive, the density-ratio
@@ -1388,7 +1377,7 @@ private theorem discPolarDensityRatioKernel_eq_uniformCircle {r : ℝ}
     -- Proof comment: the ratio kernel uses the measurable joint density and its measurable first
     -- marginal.
     exact measurable_discPolarDensity.div
-      ((measurable_firstMarginalDensity_of_measurable measurable_discPolarDensity).comp
+      ((measurable_fstMarginalDensity measurable_discPolarDensity).comp
         measurable_fst)
   have hr_mem : 0 < r ∧ r ≤ 1 := by
     by_cases hmem : 0 < r ∧ r ≤ 1
@@ -1471,21 +1460,21 @@ private theorem squarePolarDensityRatioKernel_eq_uniformSupport {r : ℝ}
           fstMarginalDensity (fun r θ ↦ squarePolarDensity (r, θ)) r) := by
     -- Proof comment: the square row ratio is measurable for the same reason as in the disc case.
     exact measurable_squarePolarDensity.div
-      ((measurable_firstMarginalDensity_of_measurable measurable_squarePolarDensity).comp
+      ((measurable_fstMarginalDensity measurable_squarePolarDensity).comp
         measurable_fst)
   have hmass :
       fstMarginalDensity (fun r θ ↦ squarePolarDensity (r, θ)) r =
-        ((volume unitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) :=
+        ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) * volume (squareFullAngleSupport r) :=
     squarePolarFirstMarginalDensity_eval r
   have hscale_ne_zero :
-      ((volume unitSquare)⁻¹ * ENNReal.ofReal r) ≠ 0 := by
+      ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) ≠ 0 := by
     intro hzero
     have : fstMarginalDensity (fun r θ ↦ squarePolarDensity (r, θ)) r = 0 := by
       rw [hmass, hzero]
       simp
     exact (ne_of_gt hr) this
   have hscale_ne_top :
-      ((volume unitSquare)⁻¹ * ENNReal.ofReal r) ≠ ⊤ :=
+      ((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 volume_unitSquare_pos.ne') ENNReal.ofReal_ne_top
   have hrowDensity :
       (fun θ ↦
@@ -1499,9 +1488,9 @@ private theorem squarePolarDensityRatioKernel_eq_uniformSupport {r : ℝ}
     calc
       squarePolarDensity (r, θ) /
           fstMarginalDensity (fun r θ ↦ squarePolarDensity (r, θ)) r
-        = (((volume unitSquare)⁻¹ * ENNReal.ofReal r) *
+        = (((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) *
             Set.indicator (squareFullAngleSupport r) (fun _ ↦ (1 : ENNReal)) θ) /
-            (((volume unitSquare)⁻¹ * ENNReal.ofReal r) *
+            (((volume Set.symmetricUnitSquare)⁻¹ * ENNReal.ofReal r) *
               volume (squareFullAngleSupport r)) := by
               rw [squarePolarDensity_fiber_eq_indicator r θ, hmass]
       _ = Set.indicator (squareFullAngleSupport r) (fun _ ↦ (1 : ENNReal)) θ /
@@ -1994,7 +1983,7 @@ private theorem squarePrincipalMiddle_diffZero_eq_halfUnion (r : ℝ) :
     · have hPos : 0 < θ := by
         refine lt_of_le_of_ne (le_of_not_gt hNeg) ?_
         intro hEq
-        exact hneZero (by simpa [hEq])
+        exact hneZero (by simp [hEq])
       exact Or.inr ⟨hprincipal, ⟨hPos, hAngle.2⟩⟩
   · intro hθ
     rcases hθ with hNeg | hPos
@@ -2061,7 +2050,7 @@ private theorem map_foldPolarAngle_uniformSquareSupport (r : ℝ) :
     simp [measure_singleton]
   have hmidZero : (volume : Measure ℝ) (tMid ∩ ({0} : Set ℝ)) = 0 := by
     refine measure_mono_null (fun θ hθ ↦ hθ.2) ?_
-    simpa using (measure_singleton (0 : ℝ) : (volume : Measure ℝ) ({0} : Set ℝ) = 0)
+    simp
   have hsMidRightDisj : Disjoint sMid sRight := by
     refine Set.disjoint_left.2 ?_
     intro θ hMid hRight
@@ -2177,7 +2166,7 @@ private theorem map_foldPolarAngle_uniformSquareSupport (r : ℝ) :
               rw [hleftMap, hmidMap, hrightMap]
       _ = (volume : Measure ℝ).restrict tMid +
             ((volume : Measure ℝ).restrict tNeg + (volume : Measure ℝ).restrict tPos) := by
-              simpa [add_assoc, add_left_comm, add_comm]
+              simp [add_assoc, add_left_comm, add_comm]
       _ = (volume : Measure ℝ).restrict tMid + ((volume : Measure ℝ).restrict tMid) := by
             rw [← hmidSplit]
       _ = (volume : Measure ℝ).restrict tMid + (volume : Measure ℝ).restrict tMid := by

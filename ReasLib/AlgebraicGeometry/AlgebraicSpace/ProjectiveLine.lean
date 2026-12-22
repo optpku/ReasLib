@@ -52,7 +52,7 @@ theorem projectiveLineSelfProduct_eq (k : Type u) [Field k] (n : ℕ) :
 def projectiveLineSelfProductπ (k : Type u) [Field k] {n m : ℕ}
     (e : Fin m → Fin n) :
     projectiveLineSelfProduct k n ⟶ projectiveLineSelfProduct k m :=
-  SchemeRealization.ofOverMap
+  AlgebraicSpace.ofOverMap
     (Pi.lift fun j ↦ Pi.π (fun _ : Fin n ↦ ProjectiveSpace.schemeOver k 1) (e j))
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -54,7 +54,7 @@ theorem isBigO_fourier_of_div_sq (h : ∀ u : ℝ, u ≠ 0 → ‖𝓕 f u‖ �
 theorem continuous_fourier_of_integrable (hf : Integrable f) : Continuous (𝓕 f) :=
   VectorFourier.fourierIntegral_continuous continuous_fourierChar (innerSL ℝ).continuous₂ hf
 
-private theorem rpow_neg_integrableAtFilter_atTop {β : ℝ} (hβ : 1 < β) :
+protected theorem Internal.rpow_neg_integrableAtFilter_atTop {β : ℝ} (hβ : 1 < β) :
     IntegrableAtFilter (fun y : ℝ ↦ |y| ^ (-β)) Filter.atTop volume := by
   refine ⟨Set.Ioi 1, Filter.Ioi_mem_atTop 1, ?_⟩
   rw [integrableOn_congr_fun (fun y hy ↦ ?_) measurableSet_Ioi]
@@ -67,7 +67,7 @@ theorem integrable_fourier_of_div_rpow {β : ℝ} (hβ : 1 < β)
     Integrable (𝓕 f) := by
   have h_cont := continuous_fourier_of_integrable hf
   have h_loc : LocallyIntegrable (𝓕 f) := h_cont.locallyIntegrable
-  have h_int_top := rpow_neg_integrableAtFilter_atTop hβ
+  have h_int_top := Internal.rpow_neg_integrableAtFilter_atTop hβ
   have h_int_bot : IntegrableAtFilter (fun y : ℝ ↦ |y| ^ (-β)) Filter.atBot volume := by
     rw [← Filter.map_neg_atTop, measurableEmbedding_neg.integrableAtFilter_iff_comap]
     have : (volume : Measure ℝ).comap Neg.neg = volume := by

@@ -336,23 +336,23 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     change (y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source) ↔ _
     rw [hΦ]
     simp only [mem_univ, and_true, true_and]
-  have hsmall : riemannianClosedBallOf (P.S.base.metric 0) P.basepoint (modelRadius eps) ⊆
+  have hsmall : riemannianClosedBallOf (P.S.base.metric 0) P.basepoint (Real.invSqrt eps) ⊆
       W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
   have hanc : IsAncientKappaSolution kappa P' :=
     P.pullback_isAncientKappaSolution Ψ W.model_ancient
   have hcpt : IsCompact (riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint
-      (modelRadius eps)) :=
+      (Real.invSqrt eps)) :=
     DifferentialGeometry.RiemannianMetricComplete.closedEBall_isCompact
       (⟨hanc.complete 0 (by simp)⟩ : RiemannianMetricComplete (P'.S.base.metric 0)) _ _
-  have hGsub : riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (modelRadius eps) ⊆
+  have hGsub : riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (Real.invSqrt eps) ⊆
       G.source := by
     intro y hy
     rw [hballs] at hy
     exact (hGsrc y).2 (hsmall hy)
   let g' := rescaledMetric S' t (S'.scalar t (Φ x)) hQ
   have hcomp : MetricComparisonOn (fun s => P'.S.base.metric s) g' G
-      (riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (modelRadius eps))
+      (riemannianClosedBallOf (P'.S.base.metric 0) P'.basepoint (Real.invSqrt eps))
       (Icc (-modelDepth eps) 0) (modelOrder eps) eps := by
     have hK := hcpt
     have hKG := hGsub
@@ -404,7 +404,7 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
           W.eps_pos W.eps_lt_one hcomp hcpt hGsub
         intro z hz
         have hz' : z ∈ riemannianClosedBallOf (g' 0) (G P'.basepoint)
-            (modelRadius eps - 1 + eta) := by
+            (Real.invSqrt eps - 1 + eta) := by
           rw [hbase]
           exact riemannianClosedBallOf_mono _ _ (by linarith) (interior_subset
             (riemannianBallOf_subset_interior_riemannianClosedBallOf _ _ _ hz))

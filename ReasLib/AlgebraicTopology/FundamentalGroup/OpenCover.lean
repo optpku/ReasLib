@@ -52,7 +52,7 @@ noncomputable def openCoverDiagram
     rcases γ with ⟨γ⟩
     change Path.Homotopic.Quotient _ _ at γ
     rcases γ with ⟨p⟩
-    erw [FundamentalGroup.mapOfEq_apply] <;> rfl
+    erw [FundamentalGroup.mapOfEq_apply]; rfl
   map_comp f g := by
     apply GrpCat.hom_ext
     change FundamentalGroup.mapOfEq
@@ -68,7 +68,7 @@ noncomputable def openCoverDiagram
     change Path.Homotopic.Quotient _ _ at γ
     rcases γ with ⟨p⟩
     erw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply,
-      FundamentalGroup.mapOfEq_apply] <;> rfl
+      FundamentalGroup.mapOfEq_apply]; rfl
 
 /-- Each map in the common-basepoint diagram is the homomorphism induced by the corresponding
 inclusion of opens, with the common basepoint fixed. -/
@@ -105,7 +105,7 @@ noncomputable def openCoverCocone
         change Path.Homotopic.Quotient _ _ at γ
         rcases γ with ⟨p⟩
         erw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply,
-          FundamentalGroup.mapOfEq_apply] <;> rfl }
+          FundamentalGroup.mapOfEq_apply]; rfl }
 
 /-- A leg of the common-basepoint cocone is the homomorphism induced by the ambient inclusion
 of the corresponding open. -/

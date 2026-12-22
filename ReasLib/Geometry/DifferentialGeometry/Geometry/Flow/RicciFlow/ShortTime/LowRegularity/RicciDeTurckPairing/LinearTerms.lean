@@ -825,21 +825,6 @@ private lemma connContr11_insert_toModel
   rw [connectionDifferenceContrInsertionInnerField_toSection, connContr11_insert]
   congr 1
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private lemma metricLoweredConnectionDifferenceCoefficient_unitModel_toModel
-    (g g₁ : SmoothRiemannianMetric I M) (x : M) (v : Fin 3 → E) :
-    unitModel (I := I) (M := M) g 3
-        (metricLoweredConnectionDifferenceCoefficient (I := I) g g₁) x v =
-      g.inner x (PDE.DeTurck.connectionDifference (I := I) g₁ g x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) := by
-  have h :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent
-      (I := I) (M := M) g g₁ x
-    (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i))
-  simpa only [ContinuousLinearEquiv.apply_symm_apply] using h
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
@@ -893,7 +878,7 @@ theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
           tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] by
     funext j
     fin_cases j <;> rfl]
-  rw [metricLoweredConnectionDifferenceCoefficient_unitModel_toModel]
+  rw [RicciDeTurckLowOrder.Internal.connLower_unit]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, tangentLinearMapToModel_apply,
     ContinuousLinearEquiv.symm_apply_apply]
@@ -1047,45 +1032,6 @@ theorem ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply
     ricciQuadraticKernelSum, id_eq, operatorFieldApplication_add_left,
     operatorFieldApplication_reindexCoefficientInputSlots_symmetrized_input, hn, hd]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem operatorFieldApplication_ccSlotSwapField_apply
-    (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
-    operatorFieldApply (I := I) (M := M) g 2 2
-        (ccSlotSwapField (I := I) (M := M) g) W =
-      domDomCongrSection (I := I) g (Equiv.swap (0 : Fin 2) 1) W := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  rw [domDomCongrSection_unitModel]
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [unitModel, operatorFieldApplication_toSection, ContinuousLinearMap.comp_apply,
-    ccSlotSwapField_toSection]
-  change Tensor0SSpace.toModel
-      (slotSwapFib (I := I) (M := M) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          W.toSection x) (unitTensor (I := I) (M := M) x))) v =
-    (ContinuousMultilinearMap.domDomCongr
-      (Equiv.swap (0 : Fin 2) 1)
-      (unitModel (I := I) (M := M) g 2 W x)) v
-  rw [slotSwapFib_apply, Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem operatorFieldApplication_ccInputSlotSymm_apply
-    (g : SmoothRiemannianMetric I M) (C : SmoothCcTensor g 2 2)
-    (W : SmoothCcTensor g 0 2) :
-    operatorFieldApply (I := I) (M := M) g 2 2
-        (ccInputSlotSymm (I := I) (M := M) g C) W =
-      operatorFieldApply (I := I) (M := M) g 2 2 C
-        (ccTensor02Symm (I := I) (M := M) g W) := by
-  simp only [ccInputSlotSymm, ccInputSlotSymm]
-  have hswap := operatorFieldApplication_ccSlotSwapField_apply (I := I) (M := M) g W
-  rw [operatorFieldApplication_smul_left, operatorFieldApplication_add_left, ← operatorFieldApplication_assoc,
-    hswap]
-  simp only [ccTensor02Symm, ccTensor02Symm]
-  rw [operatorFieldApplication_smul_right, operatorFieldApplication_add_right]
-
 noncomputable def ricciConnectionDifferenceDerivativeCoefficient
     (g gm : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2) :
     SmoothCcTensor g 3 2 :=
@@ -1107,7 +1053,8 @@ theorem ricciConnectionDifferenceDerivativeCoefficient_apply
       operatorFieldApply (I := I) (M := M) g 3 2
         (ricciConnectionDifferenceDerivativeCoefficient (I := I) (M := M) g gm W)
         (covGrad (I := I) (M := M) g 0 2 P) := by
-  have hsymmInput := operatorFieldApplication_ccInputSlotSymm_apply (I := I) (M := M) g
+  have hsymmInput :=
+    RicciDeTurckLowOrder.Internal.operatorFieldApplication_ccInputSlotSymm_apply (I := I) (M := M) g
     (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W
   have haa := ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply (I := I) (M := M) g gm P W hP htie
   have hda := RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm P

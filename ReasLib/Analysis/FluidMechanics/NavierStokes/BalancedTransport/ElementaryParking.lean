@@ -14,7 +14,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 theorem elementary_evacuateHighest {a p w : ι → Space} {D η H : ℝ} {safe : Set ι}
     (ar : RationalCenters a) (pr : RationalCenters p) (wr : RationalCenters w)
-    (Hr : RationalConstant H)
+    (Hr : RationalParameter H)
     (hwidth : ∀ i k, 0 < w i k)
     (hsize : ∀ i j k, w i k + w j k + 4 * η ≤ D)
     (ha : CenterSeparated a D)
@@ -77,8 +77,8 @@ theorem elementary_evacuateHighest {a p w : ι → Space} {D η H : ℝ} {safe :
   let m₃ := singleSegmentMotion i (p i) hwidth hsize hsep₂ hthird hv₂
     (by simpa [Function.update_idem] using hp₃)
   have ur : RationalCenters u := rational_remaining ar pr S
-  have v₁r : ∀ k, RationalConstant (v₁ k) := rational_space_update (ar i) 1 Hr
-  have v₂r : ∀ k, RationalConstant (v₂ k) := rational_space_update (pr i) 1 Hr
+  have v₁r : ∀ k, RationalParameter (v₁ k) := rational_space_update (ar i) 1 Hr
+  have v₂r : ∀ k, RationalParameter (v₂ k) := rational_space_update (pr i) 1 Hr
   have e₁ : ElementaryMotion m₁ := elementary_singleSegment ur wr i v₁ v₁r _ _ _ _ _ _
   have e₂ : ElementaryMotion m₂ := elementary_singleSegment (ur.update i v₁r) wr i v₂ v₂r _ _ _ _ _ _
   have e₃ : ElementaryMotion m₃ := elementary_singleSegment (ur.update i v₂r) wr i (p i) (pr i) _ _ _ _ _ _
@@ -99,7 +99,7 @@ theorem elementary_evacuateHighest {a p w : ι → Space} {D η H : ℝ} {safe :
 
 theorem elementary_evacuateToParking {a p w : ι → Space} {D η H : ℝ} {safe : Set ι}
     (ar : RationalCenters a) (pr : RationalCenters p) (wr : RationalCenters w)
-    (Hr : RationalConstant H)
+    (Hr : RationalParameter H)
     (hwidth : ∀ i k, 0 < w i k)
     (hsize : ∀ i j k, w i k + w j k + 4 * η ≤ D)
     (ha : CenterSeparated a D)

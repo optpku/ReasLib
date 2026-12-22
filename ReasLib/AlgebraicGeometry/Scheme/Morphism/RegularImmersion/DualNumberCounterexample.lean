@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.RegularImmersion.Neighborhood
 public import ReasLib.AlgebraicGeometry.Scheme.Spec.IdealSubobject
 public import Mathlib.RingTheory.Polynomial.Ideal
@@ -35,10 +36,6 @@ variable (k : Type u) [Field k]
 abbrev ideal : Ideal (Polynomial k) :=
   Ideal.span ({Polynomial.X} : Set (Polynomial k))
 
-/-- The affine line `Spec(k[x])`. -/
-abbrev affineLine : Scheme.{u} :=
-  Spec (CommRingCat.of (Polynomial k))
-
 /-- The doubled origin `Spec(k[x]/(x)²)` in the affine line. -/
 abbrev doublePoint : Scheme.{u} :=
   Spec (CommRingCat.of (Polynomial k ⧸ ideal k ^ 2))
@@ -56,7 +53,7 @@ abbrev closedPointEmbedding : closedPoint k ⟶ doublePoint k :=
         (Ideal.pow_le_self two_ne_zero : ideal k ^ 2 ≤ ideal k)))
 
 /-- The canonical quotient morphism `Spec(k[x]/(x)²) ⟶ Spec(k[x])`. -/
-abbrev doublePointEmbedding : doublePoint k ⟶ affineLine k :=
+abbrev doublePointEmbedding : doublePoint k ⟶ Scheme.polynomialLine k :=
   Spec.quotientMap (R := CommRingCat.of (Polynomial k)) (ideal k ^ 2)
 
 end AlgebraicGeometry.DualNumberRegularImmersionCounterexample

@@ -92,7 +92,7 @@ theorem hasSpanCocones_iff :
         ∃ (w : I) (fy : y ⟶ w) (gz : z ⟶ w), f ≫ fy = g ≫ gz := by
   constructor
   · intro h x y z f g
-    letI := h
+    let := h
     exact HasSpanCocones.exists f g
   · exact HasSpanCocones.of
 

@@ -191,9 +191,9 @@ def baseChangeStageMap (φ : A₁ →+* A₂) (I₁ : Ideal A₁) (I₂ : Ideal 
               (stageAlgebraMap I₁ B (stretchIndex hc n) (Ideal.Quotient.mk _ a))) = _
         rw [← hn]
         -- Local instance justification (noncanonical choice): tensor balancing uses the supplied stage structure map.
-        letI := (stageAlgebraMap I₁ B (stretchIndex hc m)).toAlgebra
+        let := (stageAlgebraMap I₁ B (stretchIndex hc m)).toAlgebra
         -- Local instance justification (noncanonical choice): tensor balancing uses the supplied quotient base-change map.
-        letI := (baseChangeHom φ I₁ I₂ hc hI m).toAlgebra
+        let := (baseChangeHom φ I₁ I₂ hc hI m).toAlgebra
         exact congrArg (fun t ↦ t (Ideal.Quotient.mk _ a))
           (show (tensorOverIncludeLeft _ _).comp (stageAlgebraMap I₁ B (stretchIndex hc m)) =
             (tensorOverIncludeRight _ _).comp (baseChangeHom φ I₁ I₂ hc hI m) from

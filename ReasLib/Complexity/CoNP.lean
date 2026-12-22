@@ -37,6 +37,7 @@ structure CoNPWitnessSystem (D : DecisionProblem) where
   certificateEncodingSize_le :
     ∀ i : D.Instance, ∀ c : Certificate i,
       certificateEncodingSize i c ≤ certificateBound.eval (D.encodingSize i)
+  /-- Existence of an accepting verifier certificate characterizes negative instances. -/
   accepts_iff_no :
     ∀ i : D.Instance,
       D.answer i = false ↔ ∃ c : Certificate i, verify.toFun ⟨i, c⟩ = true
@@ -70,13 +71,6 @@ def ofVerifier
   certificateEncodingSize_le := certificateEncodingSize_le
   accepts_iff_no := accepts_iff_no
 
-/-- Existence of an accepting verifier certificate characterizes negative instances. -/
-theorem verify_iff_no
-    (A : CoNPWitnessSystem D)
-    (i : D.Instance) :
-    D.answer i = false ↔ ∃ c : A.Certificate i, A.verify.toFun ⟨i, c⟩ = true :=
-  A.accepts_iff_no i
-
 end CoNPWitnessSystem
 
 namespace DecisionProblem
@@ -92,4 +86,3 @@ theorem inCoNP_iff
   Iff.rfl
 
 end DecisionProblem
-

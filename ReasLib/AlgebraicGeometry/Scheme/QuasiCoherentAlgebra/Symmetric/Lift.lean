@@ -45,6 +45,6 @@ noncomputable def liftApp
     (A.obj.hom.hom.app U).hom.toAlgebra
   CommRingCat.ofHom
     (_root_.SymmetricAlgebra.lift
-      (PresheafOfModules.SymmetricAlgebra.homApp S.presheaf f.val U).hom).toRingHom
+      (f.val.app U).hom).toRingHom
 
 end AlgebraicGeometry.Scheme.SymmetricAlgebra

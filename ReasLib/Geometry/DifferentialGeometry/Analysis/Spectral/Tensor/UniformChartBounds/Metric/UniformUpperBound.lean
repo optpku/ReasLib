@@ -12,12 +12,11 @@ import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Separation.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.BundleTrivialization.MultilinearChartEquality
 open DifferentialGeometry.TensorMetric
   (modelInnerAt)
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
@@ -37,13 +36,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-omit [T2Space M] in
-private lemma achart_eq_of_chartAt_eq {b b₀ : M}
-    (h_chart : chartAt H b = chartAt H b₀) :
-    achart H b = achart H b₀ := by
-  apply Subtype.ext
-  exact h_chart
-
 omit [Module.Finite ℝ E] [InnerProductSpace ℝ E] [T2Space M] in
 private lemma chartJinv_eq_id_of_chartAt_eq
     {b b₀ : M} (h_chart : chartAt H b = chartAt H b₀)
@@ -52,7 +44,7 @@ private lemma chartJinv_eq_id_of_chartAt_eq
   unfold chartTrivializationLinearMapSymm
   rw [TangentBundle.symmL_trivializationAt_eq_core (𝕜 := ℝ) (I := I)
     (b₀ := b₀) (b := b) hb]
-  rw [achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
+  rw [Tensor.Internal.achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
   ext v
   apply (tangentBundleCore I M).coordChange_self (achart H b₀) b
   rw [tangentBundleCore_baseSet, coe_achart]

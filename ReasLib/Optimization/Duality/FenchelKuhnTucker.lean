@@ -93,7 +93,7 @@ private lemma sum_le_of_pointwise_value_eq {n m : ℕ}
     | coe a =>
         cases hsg : gStar with
         | bot =>
-            simp [hsg, hsf]
+            simp
         | coe b =>
             intro htop
             have hEq : ((↑b : EReal) - (↑a : EReal)) = (((b - a : ℝ) : EReal)) := by
@@ -103,11 +103,11 @@ private lemma sum_le_of_pointwise_value_eq {n m : ℕ}
         | top =>
             exact (hgStar_ne_top hsg).elim
     | top =>
-        simpa [hsf] using hgStar_ne_top
+        simp
   have hfStar_ne_top : fStar ≠ (⊤ : EReal) := by
     intro hfStar_top
     have hdual_bot : gStar - fStar = (⊥ : EReal) := by
-      simpa [hfStar_top] using rfl
+      simp [hfStar_top]
     exact hprimal_ne_bot (hPoint.trans hdual_bot)
   have hfx_le :
       f x ≤ (gStar - fStar) + g (A x) := by
@@ -169,7 +169,7 @@ private lemma primal_le_dual_of_sum_le {n m : ℕ}
             simp [hgx, hsg] at hRightTop
         | coe c =>
             have hEq : (((c + b : ℝ) : EReal)) = (⊤ : EReal) := by
-              simpa [hgx, hsg] using hRightTop
+              simp [hgx, hsg] at hRightTop
             exact EReal.coe_ne_top (c + b) hEq
         | top =>
             exact (hgx_ne_top hgx).elim
@@ -182,7 +182,7 @@ private lemma primal_le_dual_of_sum_le {n m : ℕ}
     | coe a =>
         cases hsg : gStar with
         | bot =>
-            simp [hsg, hsf]
+            simp
         | coe b =>
             intro htop
             have hEq : ((↑b : EReal) - (↑a : EReal)) = (((b - a : ℝ) : EReal)) := by

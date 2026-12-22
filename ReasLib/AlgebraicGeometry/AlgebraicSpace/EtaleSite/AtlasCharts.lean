@@ -6,6 +6,7 @@ Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Sheafification
 public import Mathlib.CategoryTheory.EssentiallySmall
 public import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
@@ -32,23 +33,7 @@ universe u
 namespace AlgebraicGeometry.AlgebraicSpace.SmallEtale.AtlasCharts
 variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
-/-- A scheme atlas obtained from the supplied algebraic-space object's atlas witness. -/
-def atlasOver : Over S := X.atlas.choose
-
-/-- The atlas map carried by the algebraic-space object. -/
-def atlasMap : yoneda.obj (atlasOver X) ⟶ X.functorOfPoints := X.atlas.choose_spec.choose
-
-/-- The stored atlas has the required representable étale property. -/
-theorem atlasMap_etale :
-    (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf (atlasMap X) :=
-  X.atlas.choose_spec.choose_spec.1
-
-/-- The stored atlas is locally surjective. -/
-theorem atlasMap_surjective :
-    Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (atlasMap X) :=
-  X.atlas.choose_spec.choose_spec.2
-
 /-- A small family of affine charts over the supplied scheme atlas. -/
-abbrev Index := SmallModel.{u} (atlasOver X).left.AffineEtale
+abbrev Index := SmallModel.{u} (AtlasInput.scheme X).left.AffineEtale
 
 end AlgebraicGeometry.AlgebraicSpace.SmallEtale.AtlasCharts

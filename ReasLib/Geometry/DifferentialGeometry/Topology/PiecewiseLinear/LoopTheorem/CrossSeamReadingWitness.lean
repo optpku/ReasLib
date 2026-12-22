@@ -303,19 +303,19 @@ theorem seamBentNeg_mid : seamBentNeg (7 / 2) = ((0 : ℝ), (0 : ℝ)) := by
 
 theorem seamBentPos_one_mem : seamBentPos 1 ∈ spliceSquareBoundary := by
   rw [seamBentPos_one]
-  exact ⟨by rw [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩
+  exact ⟨by rw [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inl rfl)⟩
 
 theorem seamBentPos_two_mem : seamBentPos 2 ∈ spliceSquareBoundary := by
   rw [seamBentPos_two]
-  exact ⟨by rw [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩
+  exact ⟨by rw [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩
 
 theorem seamBentNeg_three_mem : seamBentNeg 3 ∈ spliceSquareBoundary := by
   rw [seamBentNeg_three]
-  exact ⟨by rw [mem_spliceSquare]; norm_num, Or.inl rfl⟩
+  exact ⟨by rw [Set.mem_symmetricUnitSquare]; norm_num, Or.inl rfl⟩
 
 theorem seamBentNeg_four_mem : seamBentNeg 4 ∈ spliceSquareBoundary := by
   rw [seamBentNeg_four]
-  exact ⟨by rw [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩
+  exact ⟨by rw [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩
 
 noncomputable def seamSheetPos : (ℝ × ℝ) → (ℝ × ℝ) × ℝ := Prod.map seamBentPos id
 
@@ -435,8 +435,8 @@ theorem seamModelMap_notMem_spliceCylinder {p : ℝ × ℝ}
     (hpos : ¬(1 ≤ p.1 ∧ p.1 ≤ 2)) (hneg : ¬(3 ≤ p.1 ∧ p.1 ≤ 4)) :
     seamModelMap p ∉ spliceCylinder := by
   intro hmem
-  have hsq : (seamArcX p, seamArcY p) ∈ spliceSquare := hmem.1
-  rw [mem_spliceSquare] at hsq
+  have hsq : (seamArcX p, seamArcY p) ∈ Set.symmetricUnitSquare := hmem.1
+  rw [Set.mem_symmetricUnitSquare] at hsq
   obtain ⟨⟨hx1, hx2⟩, hy1, hy2⟩ := hsq
   rcases lt_or_ge p.1 1 with ha | ha
   · rw [seamArcX_lowFace (le_of_lt ha)] at hx2

@@ -70,7 +70,7 @@ theorem prox_nonnegative_linear_penalty_eq_singleton_posPart_sub (mu x : ℝ) :
     prox[nonnegative_linear_penalty mu] x = {(x - mu)⁺} := by
   let c := (x - mu)⁺
   have hc_nonneg : 0 ≤ c := by
-    simpa [c] using posPart_nonneg (x - mu)
+    simp [c]
   have hc_value :
       proximal_objective (nonnegative_linear_penalty mu) x c =
         (((mu * c + (1 / 2 : ℝ) * (c - x) ^ 2 : ℝ)) : EReal) := by
@@ -190,7 +190,7 @@ theorem prox_truncated_linear_penalty_eq_singleton
       {if α = ⊤ then max (x - μ) 0 else min (max (x - μ) 0) α.toReal} := by
   set C : Set ℝ := {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)}
   have hinner (u : ℝ) : inner ℝ μ u = μ * u := by
-    simpa [mul_comm] using real_inner_comm u μ
+    simp [mul_comm]
   calc
     prox[truncated_linear_penalty μ α] x
       = prox[extendedIndicator C] (x - μ) := by

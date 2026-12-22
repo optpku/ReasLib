@@ -30,11 +30,11 @@ agrees with its lower ball envelope.
 
 @[expose] public section
 
-namespace Bifunction
-
-/-- Joint convexity together with closed convexity of the coordinate graph. -/
-def IsClosedConvex {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=
+/-- A convex bifunction is closed when its graph function is closed convex on `ℝ^(m + n)`. -/
+def ClosedConvexBifunction {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=
   ConvexBifunction F ∧ ERealFunction.ClosedConvexFunction (bifunctionGraphFunction F)
+
+namespace Bifunction
 
 /-- Jensen convexity of the graph on the concatenated coordinate space. -/
 def IsGraphConvex {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) → EReal) : Prop :=
@@ -44,7 +44,7 @@ def IsGraphConvex {m n : ℕ} (F : (Fin m → ℝ) → (Fin n → ℝ) → EReal
 lower ball envelope. -/
 theorem graphConvex_and_rawClosed_of_closedConvex
     {m n : ℕ} {F : (Fin m → ℝ) → (Fin n → ℝ) → EReal}
-    (hClosed : IsClosedConvex F) (hNoBot : ∀ u x, F u x ≠ ⊥) :
+    (hClosed : ClosedConvexBifunction F) (hNoBot : ∀ u x, F u x ≠ ⊥) :
     IsGraphConvex F ∧ bifunctionGraphFunction F =
       ERealFunction.ballInfEnvelope (bifunctionGraphFunction F) := by
   refine ⟨?_, (ERealFunction.ballInfEnvelope_eq_self_of_lowerSemicontinuous hClosed.2.2).symm⟩

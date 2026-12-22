@@ -35,11 +35,6 @@ theorem quasiSeparated_of_locallyOfFiniteType
     (@IsLocallyNoetherian.quasiSeparatedSpace X
       (LocallyOfFiniteType.isLocallyNoetherian f))
 
-/-- A locally finite type morphism over a locally Noetherian scheme is inferred to be
-quasi-separated. -/
-instance (priority := low) instQuasiSeparatedOfLocallyOfFiniteType
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] :
-    QuasiSeparated f :=
-  quasiSeparated_of_locallyOfFiniteType f
+attribute [instance low] AlgebraicGeometry.quasiSeparated_of_locallyOfFiniteType
 
 end AlgebraicGeometry

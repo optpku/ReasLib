@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Round.SphericalSpaceForm
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -30,13 +29,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance pinchingRigidityTopology : TopologicalSpace F.M := F.topology
-local instance pinchingRigidityCharted : ChartedSpace H F.M := F.charted
-local instance pinchingRigiditySmooth : IsManifold I ∞ F.M := F.smooth
-local instance pinchingRigidityC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance pinchingRigidityT2 : T2Space F.M := F.t2
-local instance pinchingRigiditySigma : SigmaCompactSpace F.M := F.sigmaCompact
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem ancient_sphericalSpaceFormFlow_of_backward_pinching
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)

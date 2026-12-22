@@ -20,7 +20,7 @@ private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev Retained (δ : ℝ) := S2 × Ico (0 : ℝ) δ⁻¹
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) :=

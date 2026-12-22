@@ -175,12 +175,6 @@ theorem arzela_subseq_compact
   change TendstoUniformly (fun n x => fb (phi n) x) (fun x => g x) atTop at huniform
   simpa only [fb, BoundedContinuousFunction.mkOfCompact_apply] using huniform
 
-alias arzela_ascoli_isCompact_closure :=
-  CheegerGromovCompactness.arzelaAscoli_isCompact_closure
-
-alias arzela_ascoli_subseq_tendsto_locally_uniformly :=
-  CheegerGromovCompactness.arzelaAscoli_subseq_vec
-
 end DifferentialGeometry.Analysis
 
 namespace ArzelaAscoli
@@ -242,7 +236,6 @@ theorem exists_lipschitz_subseq_limit_of_eventually_lipschitzOn_closedBall
   filter_upwards [hlarge] with n hn
   intro x hx
   exact (heq (sigma n) (Metric.closedBall_subset_closedBall hn (hR hx))).symm
-
 
 theorem exists_lipschitz_subseq_limit_on_Ico
     {Y : Type*} [EMetricSpace Y] (f : ℕ → ℝ → Y) {rho : ℝ} {K : ℝ≥0}

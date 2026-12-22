@@ -116,7 +116,7 @@ def baseChangedCoverTensorEquiv :
 theorem baseChangeBase_flat :
     letI := baseChangeBaseAlgebra f
     Module.Flat Γ(U.left, ⊤) Γ(V.left, ⊤) := by
-  letI := baseChangeBaseAlgebra f
+  let := baseChangeBaseAlgebra f
   exact RingHom.flat_algebraMap_iff.mp f.left.flat_appTop
 
 end AlgebraicGeometry.Scheme.FiniteLocallyConstant

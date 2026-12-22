@@ -18,7 +18,7 @@ open ShearFlows
 open scoped ContDiff
 
 def detectorForceName (H : FieldExpr) (hH : H.Valid) (C L : ℕ)
-    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) : ℕ → RationalVector := fun n =>
+    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) : ℕ → RationalVector3 := fun n =>
   evaluateDetectorForce H hH C L α b ((2 : ℚ) ^ (-(n : ℤ))) (by positivity)
 
 theorem detectorForceName_spec {H : FieldExpr} (hH : H.Valid)
@@ -67,7 +67,7 @@ def evaluateDetectorViscosityForce {ν : ℝ} {y : SpaceTime}
     (H : FieldExpr) (hH : H.Valid) (hT : SpatialExpression.NoTime H)
     (hV : ContDiff ℝ ∞ (Function.uncurry (planarSlice H)))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ha : IsFastRealName a ν) (hb : IsFastName b y) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ha : IsFastRealName a ν) (hb : IsFastName b y) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   evaluateVectorBalls (viscosityForceBalls H hH C L α a b ha hb) ε
     (vectorBallReady_exists (viscosityForceBalls_converges hH hT hV C L α a b ha hb) hε)
 

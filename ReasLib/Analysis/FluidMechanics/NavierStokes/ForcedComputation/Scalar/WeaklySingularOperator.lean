@@ -22,7 +22,7 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 private theorem volterra_integrable (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
     (hK : ContinuousOn K (Ioi 0)) (hu : Continuous u)
     (C B : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (hub : ∀ s, ‖u s‖ ≤ B) {t : ℝ} (ht : 0 ≤ t) :
     IntervalIntegrable (fun s => K (t - s) (u s)) volume 0 t := by
   have hm : AEStronglyMeasurable (fun s => K (t - s) (u s)) (volume.restrict (Ioc 0 t)) := by
@@ -38,9 +38,9 @@ private theorem volterra_integrable (K : ℝ → E →L[ℝ] E) (u : ℝ → E)
   have hp : 0 ≤ t - s := sub_nonneg.mpr hs.2
   calc
     _ ≤ ‖K (t - s)‖ * ‖u s‖ := (K (t - s)).le_opNorm (u s)
-    _ ≤ (C * ReasLib.Volterra.inverseSqrt (t - s)) * B :=
+    _ ≤ (C * Real.invSqrt (t - s)) * B :=
       mul_le_mul (hbound _ hp) (hub s) (norm_nonneg _)
-        (mul_nonneg hC (ReasLib.Volterra.inverseSqrt_nonneg _))
+        (mul_nonneg hC (Real.invSqrt_nonneg _))
     _ = _ := by ring
 
 /-- A fixed normed-space structure for continuous paths on the closed time interval. -/
@@ -58,6 +58,21 @@ def pathEquiv (T : ℝ) : Path E T ≃ₗᵢ[ℝ] C(Icc (0 : ℝ) T, E) :=
 
 instance (T : ℝ) : CoeFun (Path E T) (fun _ => Icc (0 : ℝ) T → E) :=
   ⟨fun u => pathEquiv E T u⟩
+
+section
+
+variable {E} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+/-- Apply a bounded linear map to each value of a continuous path. -/
+def mapPath (T : ℝ) (L : E →L[ℝ] F) : Path E T →L[ℝ] Path F T :=
+  (pathEquiv F T).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
+    ((L.compLeftContinuous ℝ (Icc (0 : ℝ) T)).comp
+      (pathEquiv E T).toContinuousLinearEquiv.toContinuousLinearMap)
+
+theorem mapPath_apply (T : ℝ) (L : E →L[ℝ] F) (u : Path E T) (t : Icc (0 : ℝ) T) :
+    mapPath T L u t = L (u t) := rfl
+
+end
 
 /-- Constant continuation beyond the endpoints gives a global bounded continuous source. -/
 def extendPath {T : ℝ} (hT : 0 ≤ T) (u : Path E T) (s : ℝ) : E :=
@@ -77,7 +92,7 @@ theorem norm_extendPath_le {T : ℝ} (hT : 0 ≤ T) (u : Path E T) (s : ℝ) :
 
 private def integralPath {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
     (hK : ContinuousOn K (Ioi 0)) (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (u : Path E T) : Path E T :=
   (pathEquiv E T).symm
     { toFun := fun t => ReasLib.Volterra.volterra E K (extendPath E hT u) t
@@ -89,7 +104,7 @@ private def integralPath {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
 
 private theorem norm_integralPath_le {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
     (hK : ContinuousOn K (Ioi 0)) (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (u : Path E T) :
     ‖integralPath E hT K hK C hC hbound u‖ ≤ (2 * C * Real.sqrt T) * ‖u‖ := by
   rw [← (pathEquiv E T).norm_map (integralPath E hT K hK C hC hbound u)]
@@ -107,7 +122,7 @@ private theorem norm_integralPath_le {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →
 /-- The actual Volterra operator on continuous paths; its norm is bounded by `2 C sqrt T`. -/
 def integralOperator {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
     (hK : ContinuousOn K (Ioi 0)) (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r) :
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r) :
     Path E T →L[ℝ] Path E T :=
   LinearMap.mkContinuous
     { toFun := integralPath E hT K hK C hC hbound
@@ -143,14 +158,14 @@ def integralOperator {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
 
 @[simp] theorem integralOperator_apply {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
     (hK : ContinuousOn K (Ioi 0)) (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (u : Path E T) (t : Icc (0 : ℝ) T) :
     integralOperator E hT K hK C hC hbound u t =
       ∫ s in 0..t.val, K (t.val - s) (extendPath E hT u s) := rfl
 
 theorem norm_integralOperator_le {T : ℝ} (hT : 0 ≤ T) (K : ℝ → E →L[ℝ] E)
     (hK : ContinuousOn K (Ioi 0)) (C : ℝ) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r) :
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r) :
     ‖integralOperator E hT K hK C hC hbound‖ ≤ 2 * C * Real.sqrt T :=
   (integralOperator E hT K hK C hC hbound).opNorm_le_bound (by positivity)
     (norm_integralPath_le E hT K hK C hC hbound)

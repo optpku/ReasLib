@@ -21,8 +21,8 @@ private theorem periodic_deriv_circle {F : Type*} [NormedAddCommGroup F] [Normed
     (c : AddCircle (1 : ℝ) → F) :
     Function.Periodic (deriv (fun r : ℝ => c (r : AddCircle (1 : ℝ)))) 1 := by
   simpa only [iteratedDeriv_one] using
-    DifferentialGeometry.Topology.periodic_iteratedDeriv (n := 1)
-      (f := fun r : ℝ => c (r : AddCircle (1 : ℝ))) (T := 1) (by
+    Function.Periodic.iteratedDeriv (k := 1)
+      (f := fun r : ℝ => c (r : AddCircle (1 : ℝ))) (c := 1) (by
         intro r
         simp only [AddCircle.coe_add_period])
 

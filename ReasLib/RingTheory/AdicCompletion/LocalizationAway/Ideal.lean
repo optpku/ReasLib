@@ -49,7 +49,7 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A]
 /-- The completed localization is flat over the original Noetherian ring. -/
 instance moduleFlat (I : Ideal A) (f : A) :
     Module.Flat A (completedPrincipalLocalization I f) := by
-  letI : Module.Flat A (Localization.Away f) :=
+  let : Module.Flat A (Localization.Away f) :=
     IsLocalization.flat (Localization.Away f) (Submonoid.powers f)
   exact Module.Flat.trans A (Localization.Away f) (completedPrincipalLocalization I f)
 
@@ -57,8 +57,8 @@ omit [IsNoetherianRing A] in
 /-- An adic ring is complete for every supplied defining adic ideal. -/
 theorem isAdicComplete_definingIdeal (I : Ideal A) (hI : IsAdic I) :
     IsAdicComplete I A := by
-  letI : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
-  letI : IsUniformAddGroup A := isUniformAddGroup_of_addCommGroup
+  let : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
+  let : IsUniformAddGroup A := isUniformAddGroup_of_addCommGroup
   exact hI.isAdicComplete_iff.mpr ⟨inferInstance, inferInstance⟩
 
 section ResidueStages
@@ -217,11 +217,11 @@ theorem localizedCompletion_linearEquiv_apply (I : Ideal A) (p : Ideal A) (f : A
   obtain ⟨t, rfl⟩ := (AdicCompletion.ofTensorProductEquivOfFiniteNoetherian
     (I.map (algebraMap A (Localization.Away f))) (LocalizedModule.Away f p)).surjective x
   induction t using TensorProduct.inductionOn with
-  | add t₁ t₂ h₁ h₂ => simpa only [map_add, Submodule.coe_add, h₁, h₂]
+  | add t₁ t₂ h₁ h₂ => simp only [map_add, Submodule.coe_add, h₁, h₂]
   | tmul b m =>
     simp only [localizedCompletion_linearEquiv, LinearEquiv.trans_apply,
       AdicCompletion.ofTensorProductEquivOfFiniteNoetherian_apply,
-      AdicCompletion.ofTensorProduct_tmul, map_smul, AdicCompletion.map_of]
+      AdicCompletion.ofTensorProduct_tmul, map_smul]
     induction m using LocalizedModule.induction_on with
     | h y s =>
       simp only [Ideal.baseChangeEquiv,
@@ -231,8 +231,7 @@ theorem localizedCompletion_linearEquiv_apply (I : Ideal A) (p : Ideal A) (f : A
         Submodule.toBaseChange.toLinearEquiv_apply, SetLike.val_smul,
         LinearEquiv.coe_ofEq_apply, LinearEquiv.submoduleMap_apply,
         Submodule.coe_toBaseChange_tmul, TensorProduct.AlgebraTensorModule.rid_tmul,
-        smul_eq_mul, Algebra.mul_smul_comm, mul_one, LocalizedModule.map_mk,
-        Submodule.subtype_apply]
+        smul_eq_mul, Algebra.mul_smul_comm, mul_one]
       rw [← smul_assoc, Localization.smul_mk, smul_eq_mul, mul_one,
         Algebra.smul_def, mul_comm]
       have h := (AdicCompletion.map (I.map (algebraMap A (Localization.Away f)))

@@ -120,7 +120,7 @@ theorem subGaussian_tail_bound {μ : Measure Ω} [IsProbabilityMeasure μ]
   have h_subset : {ω | |X s ω - X t ω| ≥ u} ⊆
       {ω | X s ω - X t ω ≥ u} ∪ {ω | X t ω - X s ω ≥ u} := by
     intro ω hω
-    simp only [ge_iff_le, mem_setOf_eq, mem_union] at hω ⊢
+    simp only [ge_iff_le, mem_ofPred_eq, mem_union] at hω ⊢
     by_cases h' : u ≤ X s ω - X t ω
     · left; exact h'
     · right
@@ -423,7 +423,7 @@ lemma subGaussian_process_centered {Ω : Type*} [MeasurableSpace Ω]
   -- Establish that 0 is in interior of integrableExpSet
   have h_set_eq : integrableExpSet Y μ = Set.univ := by
     ext l
-    simp only [integrableExpSet, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+    simp only [integrableExpSet, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
     exact hX_int_exp l
   have h_interior : (0 : ℝ) ∈ interior (integrableExpSet Y μ) := by
     rw [h_set_eq, interior_univ]
@@ -478,5 +478,3 @@ lemma subGaussian_process_centered {Ω : Type*} [MeasurableSpace Ω]
   exact IsLocalMax.hasDerivAt_eq_zero h_local_max h_g_deriv
 
 end
-
-

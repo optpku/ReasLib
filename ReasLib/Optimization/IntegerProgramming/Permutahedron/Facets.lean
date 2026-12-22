@@ -11,6 +11,7 @@ public import Mathlib.Data.Set.Card
 public import ReasLib.Optimization.IntegerProgramming.Permutahedron.SubsetSum
 import Mathlib.Algebra.BigOperators.Module
 import ReasLib.LinearAlgebra.AffineSubspace.Direction
+import ReasLib.Data.Fin.SuccPred
 
 /-!
 # Facets incident to permutahedron vertices
@@ -105,7 +106,7 @@ private lemma mem_prefix_subset_sum_face_of_permuted_vertex
     {n : ℕ} (σ : Equiv.Perm (Fin n)) {m : ℕ} (hmn : m < n) :
     let hm := Nat.le_of_lt hmn
     ascending_vector n ∘ σ ∈
-      face_set (permutahedron n) (-subsetSumIndicator (prefix_set σ m hm))
+      face_set (permutahedron n) (-Finset.indicatorVector (prefix_set σ m hm))
         (-(Nat.choose ((prefix_set σ m hm).card + 1) 2 : ℝ)) := by
   let hm : m ≤ n := Nat.le_of_lt hmn
   -- First place the permutation vertex in the permutahedron itself.
@@ -124,15 +125,15 @@ lemma prefix_face_incident
     {n : ℕ} (σ : Equiv.Perm (Fin n)) {m : ℕ} (h0 : 0 < m) (hmn : m < n) :
     let hm := Nat.le_of_lt hmn
     IsFacetOf (permutahedron n)
-      (face_set (permutahedron n) (-subsetSumIndicator (prefix_set σ m hm))
+      (face_set (permutahedron n) (-Finset.indicatorVector (prefix_set σ m hm))
         (-(Nat.choose ((prefix_set σ m hm).card + 1) 2 : ℝ))) ∧
     ascending_vector n ∘ σ ∈
-      face_set (permutahedron n) (-subsetSumIndicator (prefix_set σ m hm))
+      face_set (permutahedron n) (-Finset.indicatorVector (prefix_set σ m hm))
         (-(Nat.choose ((prefix_set σ m hm).card + 1) 2 : ℝ)) := by
   let hm : m ≤ n := Nat.le_of_lt hmn
   have hx_face :
       ascending_vector n ∘ σ ∈
-        face_set (permutahedron n) (-subsetSumIndicator (prefix_set σ m hm))
+        face_set (permutahedron n) (-Finset.indicatorVector (prefix_set σ m hm))
           (-(Nat.choose ((prefix_set σ m hm).card + 1) 2 : ℝ)) :=
     mem_prefix_subset_sum_face_of_permuted_vertex σ hmn
   have hK_nonempty : (prefix_set σ m hm).Nonempty := prefix_set_nonempty σ m hm h0
@@ -145,25 +146,17 @@ lemma prefix_face_incident
 abbrev prefix_face {n : ℕ} (σ : Equiv.Perm (Fin n)) (m : Fin (n - 1)) : Set (Fin n → ℝ) :=
   let hmn : m.1 + 1 < n := by omega
   let hm : m.1 + 1 ≤ n := Nat.le_of_lt hmn
-  face_set (permutahedron n) (-subsetSumIndicator (prefix_set σ (m.1 + 1) hm))
+  face_set (permutahedron n) (-Finset.indicatorVector (prefix_set σ (m.1 + 1) hm))
     (-(Nat.choose ((prefix_set σ (m.1 + 1) hm).card + 1) 2 : ℝ))
-
-/-- The left endpoint of a prefix boundary has index less than `n`. -/
-private lemma boundary_left_index_lt {n : ℕ} (m : Fin (n - 1)) : m.1 < n := by
-  omega
-
-/-- The right endpoint of a prefix boundary has index less than `n`. -/
-private lemma boundary_right_index_lt {n : ℕ} (m : Fin (n - 1)) : m.1 + 1 < n := by
-  omega
 
 /-- The left endpoint of the `m`th boundary in the ordered coordinates. -/
 private abbrev boundary_left_index {n : ℕ} (m : Fin (n - 1)) : Fin n :=
-  ⟨m.1, boundary_left_index_lt m⟩
+  ⟨m.1, AsymmetricTravelingSalesmanProblem.LegIndexed.linkLeg_isLt m⟩
 
 /-- The right endpoint of the `m`th boundary in the ordered
 coordinates. -/
 private abbrev boundary_right_index {n : ℕ} (m : Fin (n - 1)) : Fin n :=
-  ⟨m.1 + 1, boundary_right_index_lt m⟩
+  ⟨m.1 + 1, Fin.tailIndex_lt n m⟩
 
 /-- Swapping the two values adjacent to the `m`th boundary in the
 ordered permutation vertex. -/
@@ -204,17 +197,6 @@ private lemma incident_face_adjacent_gap_nonneg
     exact hswap_le
   -- Rewriting the nonpositive difference gives the claimed nonnegative adjacent gap.
   exact sub_nonneg.mpr (sub_nonpos.mp hnonpos)
-
-/-- If `x₀ ∈ F` and the dot product with `c` is constant on `F`, the direction of its
-affine span lies in the kernel of that functional. -/
-private lemma face_set_direction_le_dotProduct_ker
-    {n : ℕ} {F : Set (Fin n → ℝ)} {c x₀ : Fin n → ℝ} {δ : ℝ}
-    (hx₀ : x₀ ∈ F)
-    (hlevel : ∀ ⦃x : Fin n → ℝ⦄, x ∈ F → c ⬝ᵥ x = δ) :
-    (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductStrongDual c).toLinearMap := by
-  apply LinearMap.affineSpan_direction_le_ker_of_eq_on (b := δ)
-  intro x hx
-  simpa only [ContinuousLinearMap.coe_coe, dotProductStrongDual_apply] using hlevel hx
 
 /-- A codimension-one equality face through the permutation vertex has
 some strictly positive adjacent coefficient gap in the `σ`-order. -/
@@ -317,7 +299,7 @@ private lemma ordered_dotProduct_sub_permuted_vertex_eq_gap_sum
     c ⬝ᵥ (ascending_vector n ∘ σ) - c ⬝ᵥ y =
       ∑ l : Fin (n - 1),
         (c (σ.symm (boundary_right_index l)) - c (σ.symm (boundary_left_index l))) *
-          (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i -
+          (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i -
             (Nat.choose (l.1 + 2) 2 : ℝ)) := by
   let xσ : Fin n → ℝ := ascending_vector n ∘ σ
   let a : ℕ → ℝ := fun i ↦ if h : i < n then c (σ.symm ⟨i, h⟩) else 0
@@ -494,13 +476,13 @@ private lemma ordered_dotProduct_sub_permuted_vertex_eq_gap_sum
             simp [hi']
     _ = ∑ l : Fin (n - 1),
           (c (σ.symm (boundary_right_index l)) - c (σ.symm (boundary_left_index l))) *
-            (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i -
+            (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i -
               (Nat.choose (l.1 + 2) 2 : ℝ)) := by
             simpa using
               (Finset.sum_fin_eq_sum_range
                 (c := fun l : Fin (n - 1) ↦
                   (c (σ.symm (boundary_right_index l)) - c (σ.symm (boundary_left_index l))) *
-                    (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i -
+                    (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i -
                       (Nat.choose (l.1 + 2) 2 : ℝ)))).symm
 
 /-- An index lies in a prefix set exactly when its `σ`-position is
@@ -572,7 +554,7 @@ private lemma incident_face_subset_prefix_face_of_positive_gap
     ordered_dotProduct_sub_permuted_vertex_eq_gap_sum σ (c := c) (y := y) hy_perm
   let term : Fin (n - 1) → ℝ := fun l ↦
     (c (σ.symm (boundary_right_index l)) - c (σ.symm (boundary_left_index l))) *
-      (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i -
+      (∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i -
         (Nat.choose (l.1 + 2) 2 : ℝ))
   have hterm_nonneg : ∀ l : Fin (n - 1), 0 ≤ term l := by
     intro l
@@ -581,15 +563,15 @@ private lemma incident_face_subset_prefix_face_of_positive_gap
     have hgap_nonneg := incident_face_adjacent_gap_nonneg σ l hvalid hx
     have hprefix_ge :
         (Nat.choose (l.1 + 2) 2 : ℝ) ≤
-          ∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i := by
+          ∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i := by
       let Kl : Finset (Fin n) :=
-        prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l))
+        prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l))
       have hKl_sum : (Nat.choose (Kl.card + 1) 2 : ℝ) ≤ ∑ i ∈ Kl, y i :=
         permutahedron_subset_sum_inequality_valid n Kl hy_perm
-      simpa [Kl, prefix_set_card σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l))]
+      simpa [Kl, prefix_set_card σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l))]
         using hKl_sum
     have hprefix_nonneg :
-        0 ≤ ∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (boundary_right_index_lt l)), y i -
+        0 ≤ ∑ i ∈ prefix_set σ (l.1 + 1) (Nat.le_of_lt (Fin.tailIndex_lt n l)), y i -
           (Nat.choose (l.1 + 2) 2 : ℝ) := by
       linarith
     exact mul_nonneg hgap_nonneg hprefix_nonneg
@@ -624,7 +606,7 @@ private lemma incident_face_subset_prefix_face_of_positive_gap
     rw [hcard]
     linarith
   have hy_prefix_face :
-      y ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+      y ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
         (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
     -- The tight prefix-sum equality is exactly the defining equation of the prefix facet.
     refine (mem_permutahedron_subset_sum_face_iff).2 ?_
@@ -642,7 +624,7 @@ private lemma boundary_swap_vertex_mem_prefix_face_of_ne
   let x : Fin n → ℝ := ascending_vector n ∘ σ
   let i : Fin n := σ.symm (boundary_left_index m)
   let j : Fin n := σ.symm (boundary_right_index m)
-  have hx_face : x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+  have hx_face : x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
     -- The ordered permutation vertex lies on every prefix face.
     simpa [K, prefix_face, x, hln, hl] using mem_prefix_subset_sum_face_of_permuted_vertex σ hln
@@ -676,7 +658,7 @@ private lemma boundary_swap_vertex_not_mem_prefix_face
   let i : Fin n := σ.symm (boundary_left_index m)
   let j : Fin n := σ.symm (boundary_right_index m)
   intro hy_face
-  have hx_face : x ∈ face_set (permutahedron n) (-subsetSumIndicator K)
+  have hx_face : x ∈ face_set (permutahedron n) (-Finset.indicatorVector K)
       (-(Nat.choose (K.card + 1) 2 : ℝ)) := by
     -- The base permutation vertex is tight for its own prefix face.
     simpa [K, prefix_face, x, hmn, hm] using mem_prefix_subset_sum_face_of_permuted_vertex σ hmn
@@ -702,7 +684,7 @@ private lemma boundary_swap_vertex_not_mem_prefix_face
   have hlt_sum :
       ∑ t ∈ K, x t < ∑ t ∈ K, (x ∘ Equiv.swap i j) t := by
     -- A cross-boundary swap strictly increases the matching prefix sum.
-    simpa [K, x, i, j, dot_subsetSumIndicator_eq_sum] using
+    simpa [K, x, i, j, Finset.indicatorVector_dotProduct] using
       dot_subsetSumIndicator_lt_comp_swap_of_mem_not_mem K x i j hi hj hijx
   linarith
 
@@ -742,12 +724,13 @@ private lemma prefix_face_eq_of_incident_facet_subset
   have hdir_ker :
       (affineSpan ℝ F).direction ≤ LinearMap.ker (dotProductStrongDual cFace).toLinearMap := by
     -- The defining face equation is constant on the whole facet `F`.
-    refine face_set_direction_le_dotProduct_ker (F := F)
-      (c := cFace) (δ := δFace) (x₀ := ascending_vector n ∘ σ) hxF ?_
+    refine LinearMap.affineSpan_direction_le_ker_of_eq_on
+      (dotProductStrongDual cFace).toLinearMap (b := δFace) ?_
     intro x hx
     have hx_face : x ∈ face_set (permutahedron n) cFace δFace := by
       simpa [hF_eq_face] using hx
-    exact (mem_face_set_iff.mp hx_face).2
+    simpa only [ContinuousLinearMap.coe_coe, dotProductStrongDual_apply] using
+      (mem_face_set_iff.mp hx_face).2
   apply Set.Subset.antisymm hsubset
   intro y hy
   have hy_perm : y ∈ permutahedron n := by

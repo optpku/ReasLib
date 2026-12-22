@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearizati
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function
@@ -33,9 +32,9 @@ namespace ChartMetricPerturbation
 instance : Add (ChartMetricPerturbation E) :=
   ⟨fun h₁ h₂ =>
     { toFun := fun i j y => h₁ i j y + h₂ i j y
-      symmetric := fun i j y => by
-        simp only [ChartMetricPerturbation.symm h₁ i j y, ChartMetricPerturbation.symm h₂ i j y]
-      contDiff := fun i j => (h₁.smooth i j).add (h₂.smooth i j) }⟩
+      symmetric := fun i j y =>
+        congrArg₂ (· + ·) (h₁.symmetric i j y) (h₂.symmetric i j y)
+      contDiff := fun i j => (h₁.contDiff i j).add (h₂.contDiff i j) }⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma add_apply (h₁ h₂ : ChartMetricPerturbation E)
@@ -45,9 +44,8 @@ omit [NeZero (Module.finrank ℝ E)] in
 instance : SMul ℝ (ChartMetricPerturbation E) :=
   ⟨fun c h =>
     { toFun := fun i j y => c • h i j y
-      symmetric := fun i j y => by
-        simp only [ChartMetricPerturbation.symm h i j y]
-      contDiff := fun i j => (h.smooth i j).const_smul c }⟩
+      symmetric := fun i j y => congrArg (c • ·) (h.symmetric i j y)
+      contDiff := fun i j => (h.contDiff i j).const_smul c }⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma smul_apply (c : ℝ) (h : ChartMetricPerturbation E)
@@ -176,7 +174,7 @@ theorem chartLinearizedChristoffelPrincipal_smul
   ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_contDiff_of_contDiff
+lemma partialDeriv_contDiff_of_contDiff
     {u : E → ℝ} (hu : ContDiff ℝ ∞ u) (i : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i u) := by
   have hfderiv : ContDiff ℝ ∞ (fderiv ℝ u) :=
@@ -185,10 +183,10 @@ private lemma partialDeriv_contDiff_of_contDiff
   exact hfderiv.clm_apply contDiff_const
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_perturbation_contDiff
+lemma partialDeriv_perturbation_contDiff
     (h : ChartMetricPerturbation E) (i a b : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h a b)) :=
-  partialDeriv_contDiff_of_contDiff (h.smooth a b) i
+  partialDeriv_contDiff_of_contDiff (h.contDiff a b) i
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -238,6 +236,17 @@ theorem chartLinearizedChristoffelPrincipal_contDiffOn
     contDiffOn_const.mul hsum
   refine hresult.congr (fun y _ => ?_)
   rw [chartLinearizedChristoffelPrincipal_def]
+
+omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank ℝ E)] in
+lemma chartLinearizedChristoffelPrincipal_differentiableAt
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (h : ChartMetricPerturbation E) (i j k : Fin (Module.finrank ℝ E)) {y : E}
+    (hy : y ∈ interior (extChartAt I α).target) :
+    DifferentiableAt ℝ
+      (fun y' => chartLinearizedChristoffelPrincipal (I := I) g α h i j k y') y := by
+  exact ((chartLinearizedChristoffelPrincipal_contDiffOn (I := I) g α h i j k).contDiffAt
+    (mem_interior_iff_mem_nhds.mp hy)).differentiableAt (by simp)
 
 end RicciLinearization
 end DeTurck

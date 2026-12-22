@@ -1,4 +1,5 @@
 /-
+Integration reference: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -64,5 +65,9 @@ theorem integral_truncated_abs_sign_Iic {c b : ℝ} (hc : c ≠ 0) (hb : b ≤ 0
     rw [truncated_abs_sign, ite_eq_right (not_le.mpr
       (mul_neg_of_pos_of_neg hc ((mem_Iio.mp hy).trans_le hb)))]
     rfl
+
+/-- The real part of the shifted Fourier variable depends only on the height of `z`. -/
+theorem w_re (ν : ℝ) (z : ℂ) : (-2 * π * Complex.I * z + ν).re = 2 * π * z.im + ν := by
+  simp
 
 end ExponentialKernel

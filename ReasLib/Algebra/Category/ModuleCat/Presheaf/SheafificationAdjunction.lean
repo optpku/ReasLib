@@ -21,7 +21,7 @@ canonical map from a commutative-ring presheaf to its sheafification.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open SheafOfModules.RingedSite (ringSheaf ringedSiteModuleCategory)
+open SheafOfModules.RingedSite (ringedSiteModuleCategory)
 
 noncomputable section
 
@@ -44,7 +44,7 @@ the canonical ring sheafification map. -/
 noncomputable abbrev moduleSheafificationRightAdjoint :
     ringedSiteModuleCategory.{u, v, z, w} J (commRingSheafification J 𝒪) ⥤
       PresheafOfModules.{z} (ringPresheaf 𝒪) :=
-  SheafOfModules.forget.{z} (ringSheaf J (commRingSheafification J 𝒪)) ⋙
+  SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm (commRingSheafification J 𝒪)) ⋙
     PresheafOfModules.restrictScalars.{z} (sheafificationRingMap J 𝒪)
 
 /-- The canonical adjunction from module presheaves to module sheaves after sheafifying the
@@ -70,7 +70,7 @@ noncomputable abbrev moduleSheafificationCounit :
 the underlying additive presheaf. -/
 noncomputable abbrev moduleSheafificationCompToSheaf :
     moduleSheafification J 𝒪 ⋙
-        SheafOfModules.toSheaf.{z} (ringSheaf J (commRingSheafification J 𝒪)) ≅
+        SheafOfModules.toSheaf.{z} (Sheaf.ringSheafOfComm (commRingSheafification J 𝒪)) ≅
       PresheafOfModules.toPresheaf.{z} (ringPresheaf 𝒪) ⋙
         presheafToSheaf J AddCommGrpCat.{z} :=
   PresheafOfModules.sheafificationCompToSheaf (sheafificationRingMap J 𝒪)

@@ -64,44 +64,44 @@ lemma uniform_derivative_bound {f : P × E → F}
 end UniformBounds
 
 noncomputable def scaledCurl (η ξ : Space) : Field Space := fun σ y =>
-  curl (fun z => ζ (z - θ σ • η) •
-    ((1 / 2 : ℝ) • cross (deriv θ σ • ξ) (z - θ σ • η))) y
+  curl (fun z => ζ (z - OAI.transitionClock σ • η) •
+    ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock σ • ξ) (z - OAI.transitionClock σ • η))) y
 
 lemma scaledCurl_joint_smooth : ContDiff ℝ (⊤ : ℕ∞)
     (fun p : (Space × Space) × (ℝ × Space) => scaledCurl p.1.1 p.1.2 p.2.1 p.2.2) := by
-  have hθ := theta_smooth
-  have hdθ : ContDiff ℝ (⊤ : ℕ∞) (deriv θ) :=
-    (contDiff_infty_iff_deriv.mp theta_smooth).2
+  have hθ := OAI.transitionClock.smooth
+  have hdθ : ContDiff ℝ (⊤ : ℕ∞) (deriv OAI.transitionClock) :=
+    (contDiff_infty_iff_deriv.mp OAI.transitionClock.smooth).2
   have h : ContDiff ℝ (⊤ : ℕ∞)
       (fun p : ((Space × Space) × (ℝ × Space)) × Space =>
-        ζ (p.2 - θ p.1.2.1 • p.1.1.1) •
-          ((1 / 2 : ℝ) • cross (deriv θ p.1.2.1 • p.1.1.2)
-            (p.2 - θ p.1.2.1 • p.1.1.1))) := by
+        ζ (p.2 - OAI.transitionClock p.1.2.1 • p.1.1.1) •
+          ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock p.1.2.1 • p.1.1.2)
+            (p.2 - OAI.transitionClock p.1.2.1 • p.1.1.1))) := by
     apply (contDiff_piLp 2).mpr
     intro i
     fin_cases i <;> dsimp [cross, vec] <;> unfold ζ <;> fun_prop (disch := assumption)
   have hD : ContDiff ℝ (⊤ : ℕ∞)
       (fun p : (Space × Space) × (ℝ × Space) =>
-        fderiv ℝ (fun z => ζ (z - θ p.2.1 • p.1.1) •
-          ((1 / 2 : ℝ) • cross (deriv θ p.2.1 • p.1.2) (z - θ p.2.1 • p.1.1))) p.2.2) :=
+        fderiv ℝ (fun z => ζ (z - OAI.transitionClock p.2.1 • p.1.1) •
+          ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock p.2.1 • p.1.2) (z - OAI.transitionClock p.2.1 • p.1.1))) p.2.2) :=
     h.fderiv (contDiff_snd.snd) (by simp)
   apply (contDiff_piLp 2).mpr
   intro i
   fin_cases i <;> dsimp [scaledCurl, curl, vec] <;> fun_prop
 
-lemma deriv_theta_left {σ : ℝ} (hσ : σ < 1 / 4) : deriv θ σ = 0 := by
-  have he : θ =ᶠ[𝓝 σ] fun _ => 0 := by
+lemma deriv_theta_left {σ : ℝ} (hσ : σ < 1 / 4) : deriv OAI.transitionClock σ = 0 := by
+  have he : OAI.transitionClock =ᶠ[𝓝 σ] fun _ => 0 := by
     filter_upwards [Iio_mem_nhds hσ] with s hs
-    exact theta_zero hs.le
+    exact OAI.transitionClock.zero hs.le
   simpa using he.deriv_eq
 
-lemma deriv_theta_right {σ : ℝ} (hσ : 3 / 4 < σ) : deriv θ σ = 0 := by
-  have he : θ =ᶠ[𝓝 σ] fun _ => 1 := by
+lemma deriv_theta_right {σ : ℝ} (hσ : 3 / 4 < σ) : deriv OAI.transitionClock σ = 0 := by
+  have he : OAI.transitionClock =ᶠ[𝓝 σ] fun _ => 1 := by
     filter_upwards [Ioi_mem_nhds hσ] with s hs
-    exact theta_one hs.le
+    exact OAI.transitionClock.one hs.le
   simpa using he.deriv_eq
 
-lemma scaledCurl_eq_zero_of_deriv_theta (η ξ : Space) {σ : ℝ} (hσ : deriv θ σ = 0) :
+lemma scaledCurl_eq_zero_of_deriv_theta (η ξ : Space) {σ : ℝ} (hσ : deriv OAI.transitionClock σ = 0) :
     scaledCurl η ξ σ = 0 := by
   funext y
   have hc : ∀ z : Space, cross (0 : Space) z = 0 := by
@@ -135,28 +135,28 @@ lemma scaledCurl_tsupport_subset (η ξ : Space) (hη : ‖η‖ ≤ 2) :
       · exact scaledCurl_eq_zero_of_deriv_theta η ξ (deriv_theta_right (by linarith))
     exact hp (congrFun hz p.2)
   refine ⟨ht, ?_⟩
-  have hz : p.2 ∈ tsupport (fun z => ζ (z - θ p.1 • η) •
-      ((1 / 2 : ℝ) • cross (deriv θ p.1 • ξ) (z - θ p.1 • η))) :=
+  have hz : p.2 ∈ tsupport (fun z => ζ (z - OAI.transitionClock p.1 • η) •
+      ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock p.1 • ξ) (z - OAI.transitionClock p.1 • η))) :=
     curl_tsupport_subset _ (subset_closure hp)
-  have hs : tsupport (fun z => ζ (z - θ p.1 • η) •
-      ((1 / 2 : ℝ) • cross (deriv θ p.1 • ξ) (z - θ p.1 • η))) ⊆
-      supportBox (θ p.1 • η) (1 / 8) := by
+  have hs : tsupport (fun z => ζ (z - OAI.transitionClock p.1 • η) •
+      ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock p.1 • ξ) (z - OAI.transitionClock p.1 • η))) ⊆
+      supportBox (OAI.transitionClock p.1 • η) (1 / 8) := by
     apply closure_minimal _ (supportBox_closed _ _)
     intro z hz i
     by_contra hi
-    have hv := zeta_zero (i := i) (v := z - θ p.1 • η) (le_of_lt (not_le.mp hi))
+    have hv := zeta_zero (i := i) (v := z - OAI.transitionClock p.1 • η) (le_of_lt (not_le.mp hi))
     exact hz (by dsimp; rw [hv, zero_smul])
   have hc := hs hz
-  have hn : ‖p.2 - θ p.1 • η‖ ≤ 1 := by
-    have hcoord := norm_le_two_mul_of_coord_le (z := p.2 - θ p.1 • η) (by norm_num : (0 : ℝ) ≤ 1 / 8) (fun i => hc i)
+  have hn : ‖p.2 - OAI.transitionClock p.1 • η‖ ≤ 1 := by
+    have hcoord := norm_le_two_mul_of_coord_le (z := p.2 - OAI.transitionClock p.1 • η) (by norm_num : (0 : ℝ) ≤ 1 / 8) (fun i => hc i)
     exact hcoord.trans (by norm_num)
-  have hθη : ‖θ p.1 • η‖ ≤ 2 := by
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (theta_nonneg _)]
-    exact (mul_le_of_le_one_left (norm_nonneg η) (theta_le_one _)).trans hη
+  have hθη : ‖OAI.transitionClock p.1 • η‖ ≤ 2 := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (OAI.transitionClock.nonneg _)]
+    exact (mul_le_of_le_one_left (norm_nonneg η) (OAI.transitionClock.le_one _)).trans hη
   rw [Metric.mem_closedBall, dist_zero_right]
   calc
-    ‖p.2‖ = ‖(p.2 - θ p.1 • η) + θ p.1 • η‖ := by rw [sub_add_cancel]
-    _ ≤ ‖p.2 - θ p.1 • η‖ + ‖θ p.1 • η‖ := norm_add_le _ _
+    ‖p.2‖ = ‖(p.2 - OAI.transitionClock p.1 • η) + OAI.transitionClock p.1 • η‖ := by rw [sub_add_cancel]
+    _ ≤ ‖p.2 - OAI.transitionClock p.1 • η‖ + ‖OAI.transitionClock p.1 • η‖ := norm_add_le _ _
     _ ≤ 3 := by linarith
 
 lemma scaledCurl_derivative_bound (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧
@@ -202,32 +202,32 @@ lemma curl_affine_scale {V : Space → Space} (hV : Differentiable ℝ V)
 
 lemma movingCurl_normalized (a v : Space) {δ b : ℝ} (hδ : δ ≠ 0) (hb : b ≠ 0)
     (σ : ℝ) (x : Space) :
-    movingCurl (fun s => a + θ s • v) δ σ x =
+    movingCurl (fun s => a + OAI.transitionClock s • v) δ σ x =
       b • scaledCurl (δ⁻¹ • v) (b⁻¹ • v) σ (δ⁻¹ • (x - a)) := by
   let η := δ⁻¹ • v
   let ξ := b⁻¹ • v
-  let V : Space → Space := fun z => ζ (z - θ σ • η) •
-    ((1 / 2 : ℝ) • cross (deriv θ σ • ξ) (z - θ σ • η))
-  have hθ := theta_smooth
+  let V : Space → Space := fun z => ζ (z - OAI.transitionClock σ • η) •
+    ((1 / 2 : ℝ) • cross (deriv OAI.transitionClock σ • ξ) (z - OAI.transitionClock σ • η))
+  have hθ := OAI.transitionClock.smooth
   have hVsm : ContDiff ℝ (⊤ : ℕ∞) V := by
     apply (contDiff_piLp 2).mpr
     intro i
     fin_cases i <;> dsimp [V, cross, vec] <;> unfold ζ <;> fun_prop
   have hV : Differentiable ℝ V := hVsm.differentiable (by simp)
-  have hc : deriv (fun s => a + θ s • v) σ = deriv θ σ • v := by
+  have hc : deriv (fun s => a + OAI.transitionClock s • v) σ = deriv OAI.transitionClock σ • v := by
     rw [deriv_const_add, deriv_smul_const]
-    exact theta_smooth.differentiable (by simp) σ
-  have hz (y : Space) : δ⁻¹ • (y - (a + θ σ • v)) = δ⁻¹ • (y - a) - θ σ • η := by
+    exact OAI.transitionClock.smooth.differentiable (by simp) σ
+  have hz (y : Space) : δ⁻¹ • (y - (a + OAI.transitionClock σ • v)) = δ⁻¹ • (y - a) - OAI.transitionClock σ • η := by
     dsimp [η]
     module
-  have hz' (y : Space) : y - (a + θ σ • v) =
-      δ • (δ⁻¹ • (y - a) - θ σ • η) := by
+  have hz' (y : Space) : y - (a + OAI.transitionClock σ • v) =
+      δ • (δ⁻¹ • (y - a) - OAI.transitionClock σ • η) := by
     rw [← hz, smul_inv_smul₀ hδ]
-  have hv : deriv θ σ • v = b • (deriv θ σ • ξ) := by
+  have hv : deriv OAI.transitionClock σ • v = b • (deriv OAI.transitionClock σ • ξ) := by
     dsimp [ξ]
-    rw [smul_comm (deriv θ σ), smul_inv_smul₀ hb]
-  have hpot : (fun y => ζ (δ⁻¹ • (y - (a + θ σ • v))) •
-      ((1 / 2 : ℝ) • cross (deriv (fun s => a + θ s • v) σ) (y - (a + θ σ • v)))) =
+    rw [smul_comm (deriv OAI.transitionClock σ), smul_inv_smul₀ hb]
+  have hpot : (fun y => ζ (δ⁻¹ • (y - (a + OAI.transitionClock σ • v))) •
+      ((1 / 2 : ℝ) • cross (deriv (fun s => a + OAI.transitionClock s • v) σ) (y - (a + OAI.transitionClock σ • v)))) =
       (fun y => (b * δ) • V (δ⁻¹ • (y - a))) := by
     funext y
     rw [hc, hz, hv, hz' y, cross_smul_left, cross_smul_right]
@@ -322,7 +322,7 @@ lemma addressCurl_derivative_bound (M : Machine) (w : M.Input) (k : ℕ) :
       d.b n • scaledCurl η ξ (q.1 - (1 + (n : ℝ)))
         ((d.δ n)⁻¹ • (q.2 - addressCenter d n m))) := by
     funext q
-    change movingCurl (fun s => addressCenter d n m + θ s • addressDisplacement M d n m)
+    change movingCurl (fun s => addressCenter d n m + OAI.transitionClock s • addressDisplacement M d n m)
       (d.δ n) _ _ = _
     rw [movingCurl_normalized _ _ (d.delta_pos n).ne' (d.b_pos n).ne']
     change d.b n • scaledCurl η ξ (q.1 - 1 - (n : ℝ)) _ = _

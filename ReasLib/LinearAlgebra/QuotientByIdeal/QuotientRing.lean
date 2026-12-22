@@ -63,7 +63,7 @@ theorem tensorModuleEquiv_tmul (I : Ideal R) (M : Type v)
   change TensorProduct.quotTensorEquivQuotSMul M I
       (Ideal.Quotient.mk I r ⊗ₜ[R] x) =
     Ideal.Quotient.mk I r • Submodule.Quotient.mk x
-  simpa using TensorProduct.quotTensorEquivQuotSMul_mk_tmul (M := M) I r x
+  simp
 
 /- The inverse formula avoids forcing consumers to unfold the scalar extension construction. -/
 /-- The inverse quotient-ring/tensor equivalence sends a quotient class to the pure tensor with

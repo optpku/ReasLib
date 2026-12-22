@@ -82,7 +82,7 @@ def assocIso {i j : Set.Ici i0} (hij : i ≤ j) :
 theorem assocIso_hom_snd {i j : Set.Ici i0} (hij : i ≤ j) :
     (assocIso D i0 f0 hij).hom ≫ stageHom D i0 f0 j =
       pullback.snd (stageHom D i0 f0 i) (D.map (homOfLE hij)) := by
-  simp [assocIso, stageHom, Category.assoc, pullback.map, pullback.lift_snd]
+  simp [assocIso, stageHom, Category.assoc, pullback.map]
 
 end Stage
 
@@ -127,7 +127,7 @@ theorem legAssocIso_hom_snd (i : Set.Ici i0) :
     (legAssocIso D c i0 f0 i).hom ≫ limitHom D c i0 f0 =
       pullback.snd (stageHom D i0 f0 i) (c.π.app (i : I)) := by
   set_option backward.isDefEq.respectTransparency false in
-    simp [legAssocIso, limitHom, stageHom, Category.assoc, pullback.map, pullback.lift_snd]
+    simp [legAssocIso, limitHom, stageHom, Category.assoc, pullback.map]
 
 -- Cone projections do not determine the cone during instance synthesis, so the
 -- nested-pullback property certificate is supplied explicitly in the transport maps.

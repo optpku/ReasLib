@@ -8,7 +8,11 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Small
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Zariski.Big
+public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Basic
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.SheafEquivalence
 public import ReasLib.CategoryTheory.Sites.Over.Square
 
@@ -39,7 +43,7 @@ private noncomputable def pullbackRelocalizationIsoApp
     (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
     (sq : IsPullback g' f' f g) (U : S'.smallZariskiSite) :
     (smallZariskiPullback f' ⋙ Zariski.SmallToBig.relocalizationFunctor g').obj U ≅
-      (Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f).obj U :=
+      (Zariski.SmallToBig.relocalizationFunctor g ⋙ Over.pullback f).obj U :=
   let inner : IsPullback
       (pullback.snd U.hom f') (pullback.fst U.hom f') f' U.hom :=
     (IsPullback.of_hasPullback U.hom f').flip
@@ -115,7 +119,7 @@ private theorem relocalizationFunctor_map_left
 pullbacks. -/
 private theorem relocalizationBigPullback_map_left
     (f : T ⟶ S) (g : S' ⟶ S) {U V : S'.smallZariskiSite} (φ : U ⟶ V) :
-    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f).map φ).left =
+    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Over.pullback f).map φ).left =
       pullback.lift
         (pullback.fst ((Zariski.SmallToBig.relocalizationFunctor g).obj U).hom f ≫
           ((Zariski.SmallToBig.relocalizationFunctor g).map φ).left)
@@ -129,7 +133,7 @@ projection. -/
 @[reassoc]
 private theorem relocalizationBigPullback_map_fst
     (f : T ⟶ S) (g : S' ⟶ S) {U V : S'.smallZariskiSite} (φ : U ⟶ V) :
-    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f).map φ).left ≫
+    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Over.pullback f).map φ).left ≫
         pullback.fst ((Zariski.SmallToBig.relocalizationFunctor g).obj V).hom f =
       pullback.fst ((Zariski.SmallToBig.relocalizationFunctor g).obj U).hom f ≫ φ.left := by
   rw [relocalizationBigPullback_map_left]
@@ -142,7 +146,7 @@ projection. -/
 @[reassoc]
 private theorem relocalizationBigPullback_map_snd
     (f : T ⟶ S) (g : S' ⟶ S) {U V : S'.smallZariskiSite} (φ : U ⟶ V) :
-    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f).map φ).left ≫
+    ((Zariski.SmallToBig.relocalizationFunctor g ⋙ Over.pullback f).map φ).left ≫
         pullback.snd ((Zariski.SmallToBig.relocalizationFunctor g).obj V).hom f =
       pullback.snd ((Zariski.SmallToBig.relocalizationFunctor g).obj U).hom f := by
   rw [relocalizationBigPullback_map_left]
@@ -157,7 +161,7 @@ private noncomputable def pullbackRelocalizationIso
     (f : T ⟶ S) (g : S' ⟶ S) (f' : T' ⟶ S') (g' : T' ⟶ T)
     (sq : IsPullback g' f' f g) :
     smallZariskiPullback f' ⋙ Zariski.SmallToBig.relocalizationFunctor g' ≅
-      Zariski.SmallToBig.relocalizationFunctor g ⋙ Zariski.Big.pullback f :=
+      Zariski.SmallToBig.relocalizationFunctor g ⋙ Over.pullback f :=
   NatIso.ofComponents (pullbackRelocalizationIsoApp f g f' g' sq)
     (fun {U V} φ ↦ by
       ext

@@ -35,9 +35,9 @@ instance (priority := 100) isAffineHom_of_finite_discrete_source
   constructor
   intro U _
   -- Local instance justification (proof-local temporary data): the inverse-image open subscheme is finite.
-  letI : Finite (f ⁻¹ᵁ U) := Finite.of_injective Subtype.val Subtype.val_injective
+  let : Finite (f ⁻¹ᵁ U) := Finite.of_injective Subtype.val Subtype.val_injective
   -- Local instance justification (proof-local temporary data): the inverse-image open subscheme is discrete.
-  letI : DiscreteTopology (f ⁻¹ᵁ U) := (f ⁻¹ᵁ U).ι.isOpenEmbedding.discreteTopology
+  let : DiscreteTopology (f ⁻¹ᵁ U) := (f ⁻¹ᵁ U).ι.isOpenEmbedding.discreteTopology
   change IsAffine (f ⁻¹ᵁ U)
   infer_instance
 

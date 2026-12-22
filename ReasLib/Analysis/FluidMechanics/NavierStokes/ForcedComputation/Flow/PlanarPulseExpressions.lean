@@ -91,7 +91,7 @@ theorem Pulse.axisQuadratic_valid {p : Pulse} (hp : p.Valid) (j : Fin 2) (c : â„
   PeriodicExpr.quadratic_valid (by norm_num) (by linarith [hp.1]) (by linarith [hp.1])
 
 def Pulse.spatialExpression (p : Pulse) : FieldExpr :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   letI := ShearFlows.neZeroFour
   Primitive.casesOn p.primitive
     (fun v =>

@@ -65,7 +65,7 @@ theorem exists_uniform_initial_closedSlab_ball_volume_lower_bound
 
 namespace ObservedHistory
 
-private theorem ball_volume_lower_bound_of_closedSlab_stage_zero
+protected theorem Internal.ball_volume_lower_bound_of_closedSlab_stage_zero
     {P : OrientedThreeStage.{u}} {g : P.Metric} {H : ObservedHistory.{u}}
     (A : InitialIdentification P g H) {τ ρ κ : ℝ}
     (hbound : ∀ {Q : OrientedThreeStage.{u}} {b : ℝ} (G : Q.ClosedSlab 0 b)
@@ -138,7 +138,7 @@ theorem exists_initial_layer_noncollapsed (P₀ : OrientedThreeStage.{u}) (g₀ 
     exact ht0
   set s := min r ρ with hs
   have hs0 : 0 < s := lt_min hr hρ
-  have hv := ObservedHistory.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
+  have hv := ObservedHistory.Internal.ball_volume_lower_bound_of_closedSlab_stage_zero A hbound
     (H.toHistory.activeStage t) hk rfl (H.toHistory.closedPrefixAt t hlt)
     (H.toHistory.closedPrefixAt_initial t hlt) t ⟨(H.toHistory.activeStage_time_le t), le_rfl⟩
     (htη.trans (min_le_left _ _)) p s hs0 (min_le_right _ _)

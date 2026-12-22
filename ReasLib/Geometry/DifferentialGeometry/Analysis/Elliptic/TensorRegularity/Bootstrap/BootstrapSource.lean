@@ -6,9 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapMixed
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory Topology Function
 open scoped Manifold Topology ContDiff BigOperators Matrix InnerProductSpace
@@ -23,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -182,21 +179,6 @@ variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 local notation "dimE" => Module.finrank ℝ E
 
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
-private lemma contDiff_of_contDiffOn_zero_off_closed
-    {P : EuclN → ℝ} {U C : Set EuclN}
-    (hU : IsOpen U) (hC : IsClosed C) (hCU : C ⊆ U)
-    (hP : ContDiffOn ℝ ∞ P U) (hzero : ∀ y, y ∉ C → P y = 0) :
-    ContDiff ℝ ∞ P := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact hP.contDiffAt (hU.mem_nhds hy)
-  · refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [hC.isOpen_compl.mem_nhds (fun hyC => hy (hCU hyC))] with z hz
-      using hzero z hz
-
 private structure ChartCutoff (α : M) {K : Set EuclN}
     (hK : IsCompact K) (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
     where
@@ -241,8 +223,8 @@ private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
     ContDiff ℝ ∞ (fun y => ζ.toFun y * c y) := by
   classical
-  refine contDiff_of_contDiffOn_zero_off_closed
-    (U := chartTargetEuclid (I := I) (M := M) α) (C := tsupport ζ.toFun)
+  refine Internal.contDiff_of_contDiffOn_zero_off_closed
+    (U := chartTargetEuclid (I := I) (M := M) α) (K := tsupport ζ.toFun)
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) (isClosed_tsupport _)
     ζ.tsupport_subset (ζ.smooth.contDiffOn.mul hc) ?_
   intro y hy
@@ -294,26 +276,13 @@ private lemma exists_wkpNorm_chartCoeff_mul_le (α : M) {K : Set EuclN}
     exact hK₀ hΩ''_open hv_mem
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport {v : EuclN → ℝ}
-    (l : Fin dimE) {y : EuclN} (hy : y ∉ tsupport v) :
-    euclidPartial (E := E) l v y = 0 := by
-  classical
-  have hy_nhds : (tsupport v)ᶜ ∈ 𝓝 y :=
-    (isClosed_tsupport v).isOpen_compl.mem_nhds hy
-  have hv_zero_evt : v =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem hy_nhds
-      (fun y' hy' => image_eq_zero_of_notMem_tsupport hy')
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hv_zero_evt,
-    fderiv_const_apply, zero_apply]
-
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_tsupport_subset {v : EuclN → ℝ}
     (l : Fin dimE) :
     tsupport (euclidPartial (E := E) l v) ⊆ tsupport v := by
   refine closure_minimal (fun y hy => ?_) (isClosed_tsupport _)
   rw [Function.mem_support] at hy
   by_contra hyv
-  exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyv)
+  exact hy (Analysis.Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hyv)
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma euclidPartial_hasCompactSupport {K : Set EuclN} (hK : IsCompact K)
@@ -346,7 +315,7 @@ lemma covDerivLowerOrderTerm_eq_sum_componentEuclid
     (Idx : Fin r → Fin dimE) (Jdx : Fin s → Fin dimE)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     covDerivLowerOrderTerm (I := I) (M := M) g r s T α k Idx Jdx y =
-      ∑ p : CompIdx E r s,
+      ∑ p : TensorCompIdx (E := E) r s,
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α k Idx p.1 Jdx p.2 y *
           tensorComponentEuclid (I := I) (M := M) g r s T α p y := by
   classical

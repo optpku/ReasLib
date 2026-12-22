@@ -17,7 +17,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral hiding TensorEigenIdx
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -120,7 +120,7 @@ theorem proj_derivModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma homModeCoeFn {a T : ℝ}
+protected lemma Internal.homModeCoeFn {a T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
     (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
     ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
@@ -138,12 +138,12 @@ theorem proj_homModeCoeff {a T : ℝ} (N : ℕ)
       if i ∈ eigenIdxFinset (I := I) (M := M) g N then
         homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i else 0 := by
   classical
-  have hL := homModeCoeFn (I := I) (M := M) (a := a) (T := T) g
+  have hL := Internal.homModeCoeFn (I := I) (M := M) (a := a) (T := T) g
     (spatialEigenProj (I := I) (M := M) g (a + 2) N u₀) i
   by_cases hi : i ∈ eigenIdxFinset (I := I) (M := M) g N
   · rw [ite_eq_left hi]
     refine MeasureTheory.Lp.ext ?_
-    filter_upwards [hL, homModeCoeFn (I := I) (M := M) (a := a) (T := T) g u₀ i]
+    filter_upwards [hL, Internal.homModeCoeFn (I := I) (M := M) (a := a) (T := T) g u₀ i]
       with t h1 h2
     rw [h1, h2, spatialProj_coeff, ite_eq_left hi]
   · rw [ite_eq_right hi]

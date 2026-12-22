@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.MeasureTheory.Function.LpSpace.FinsetSum
 import ReasLib.MeasureTheory.Function.LpSpace.LinearMap
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Manifold.Measure.UniformChartComparison
 import ReasLib.MeasureTheory.Function.LpSpace.Multiplier
@@ -19,9 +20,7 @@ import Mathlib.Analysis.Normed.Operator.Extend
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators Matrix

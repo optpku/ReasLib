@@ -22,25 +22,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
-    (f h : M → ℝ) (x : M)
-    (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
-    (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
-    (hgf : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g f)) x)
-    (hgh : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g h)) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g (fun y => f y * h y))) x := by
-  have hr := mdifferentiableAt_add_section
-    (hf.self_of_nhds.smul_section hgh)
-    (hh.self_of_nhds.smul_section hgf)
-  apply hr.congr_of_eventuallyEq
-  filter_upwards [hf, hh] with y hfy hhy
-  exact congrArg (fun z => (⟨y, z⟩ : TotalSpace E (TangentSpace I)))
-    (gradientFun_mul g hfy hhy)
-
-private theorem gradient_const_mul_local (g : SmoothRiemannianMetric I M)
+protected theorem Internal.gradient_const_mul (g : SmoothRiemannianMetric I M)
     (f : M → ℝ) (x : M) (a : ℝ)
     (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
     (hg : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
@@ -95,15 +77,15 @@ theorem parabolic_clock_cutoff_pair_le
     linarith only [hA, heL]
   have hqtime := F.time_diff.mul F.time_diff
   have hqspace := F.space_diff_nhds.mono fun y hy => hy.mul hy
-  have hqgrad := gradient_product_local (G.metric t) (φ t) (φ t) x
+  have hqgrad := Internal.gradient_product_local (G.metric t) (φ t) (φ t) x
     F.space_diff_nhds F.space_diff_nhds F.grad_diff F.grad_diff
   have hUtime := hqtime.mul hu_time
   have hVtime := F.time_diff.mul hv_time
   have hUspace := hqspace.and hu_space |>.mono fun y hy => hy.1.mul hy.2
   have hVspace := F.space_diff_nhds.and hv_space |>.mono fun y hy => hy.1.mul hy.2
-  have hUgrad := gradient_product_local (G.metric t) (q t) (u t) x
+  have hUgrad := Internal.gradient_product_local (G.metric t) (q t) (u t) x
     hqspace hu_space hqgrad hu_grad
-  have hVgrad := gradient_product_local (G.metric t) (φ t) (v t) x
+  have hVgrad := Internal.gradient_product_local (G.metric t) (φ t) (v t) x
     F.space_diff_nhds hv_space F.grad_diff hv_grad
   have hq := parabolic_mul_local G T (fun _ _ => 0) φ φ t x
     F.time_diff F.time_diff F.space_diff_nhds F.space_diff_nhds
@@ -182,11 +164,11 @@ theorem parabolic_clock_cutoff_pair_le
     differentiableWithinAt_id.mul hUtime
   have hclockspace := hUspace.mono fun y hy =>
     (mdifferentiableAt_const (c := t)).mul hy
-  have hclockgrad := gradient_const_mul_local (G.metric t) (U t) x t hUspace hUgrad
+  have hclockgrad := Internal.gradient_const_mul (G.metric t) (U t) x t hUspace hUgrad
   have hAtime := hVtime.const_mul A
   have hAspace := hVspace.mono fun y hy =>
     (mdifferentiableAt_const (c := A)).mul hy
-  have hAgrad := gradient_const_mul_local (G.metric t) (V t) x A hVspace hVgrad
+  have hAgrad := Internal.gradient_const_mul (G.metric t) (V t) x A hVspace hVgrad
   have hsum := parabolic_add_local G T (fun _ _ => 0)
     (fun s y => s * U s y) (fun s y => A * V s y) t x
     hclocktime hAtime hclockspace hAspace hclockgrad hAgrad

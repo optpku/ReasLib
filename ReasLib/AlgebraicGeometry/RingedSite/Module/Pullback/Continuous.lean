@@ -44,8 +44,8 @@ variable (φ : OX ⟶ (F.sheafPushforwardContinuous CommRingCat.{w} JX JY).obj O
 presentation. -/
 @[stacks 03D6 "continuous presentation"]
 def moduleStructureMap :
-    ringSheaf JX OX ⟶
-      (F.sheafPushforwardContinuous RingCat.{w} JX JY).obj (ringSheaf JY OY) :=
+    Sheaf.ringSheafOfComm OX ⟶
+      (F.sheafPushforwardContinuous RingCat.{w} JX JY).obj (Sheaf.ringSheafOfComm OY) :=
   (sheafCompose JX (forget₂ CommRingCat.{w} RingCat.{w})).map φ
 
 /-- Direct image of module sheaves associated to a continuous presentation. -/

@@ -33,7 +33,7 @@ theorem isPolyhedralConvexSet_iff_is_polyhedron {n : ℕ} (C : Set (Fin n → �
   have system (m : ℕ) (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) :
       (⋂ i, {x : Fin n → ℝ | x ⬝ᵥ A i ≤ b i}) = primal_feasible_region A b := by
     ext x
-    simp only [Set.mem_iInter, Set.mem_setOf_eq, mem_primal_feasible_region_iff]
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq, mem_primal_feasible_region_iff]
     change (∀ i, x ⬝ᵥ A i ≤ b i) ↔ ∀ i, A i ⬝ᵥ x ≤ b i
     simp_rw [dotProduct_comm x]
   constructor

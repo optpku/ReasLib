@@ -85,7 +85,7 @@ theorem sphere2_greatCircle_rescaled_speed
       (c (L * t)) (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c (L * t) 1)
       (mfderiv 𝓘(ℝ, ℝ) (𝓡 2) c (L * t) 1) = 1 :=
     greatCircle_speed p v hv hpv (L * t)
-  exact (gInner_smul_self _ _ L _).trans
+  exact (SmoothRiemannianMetric.metric_inner_smul_self _ _ L _).trans
     ((congrArg (fun a : ℝ => L ^ 2 * a) hspeed).trans (mul_one _))
 
 theorem sphere2_exists_short_constant_speed_curve (p q : SpatialNeckSphere) :

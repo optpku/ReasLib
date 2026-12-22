@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
 
-
 set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle Manifold
@@ -72,7 +71,7 @@ theorem closure_riemannianBallOf [I.Boundaryless] [NeZero (Module.finrank ℝ E)
     have hfinite : riemannianEDist I p x ≠ ⊤ :=
       ne_top_of_le_ne_top ENNReal.ofReal_ne_top hx
     obtain ⟨v, hv, hlen⟩ :=
-      hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top g hEnorm p x hfinite
+      minExp_of_ne_top g hEnorm p x hfinite
     have hvclosed : v ∈ Metric.closedBall (0 : TangentSpace I p) R := by
       rw [Metric.mem_closedBall, dist_zero_right, hnorm, hlen]
       exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hx).trans_eq
@@ -109,7 +108,6 @@ theorem tensor02CovDerivNormWith_eq_on_closure
   exact heq.closure
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv A gcov a)))
     (Real.continuous_sqrt.comp (normSq0S_cont gnorm (tensor02CovDeriv B gcov a)))
-
 
 theorem tensor02CovDerivNormWith_eq_on_riemannianClosedBall
     [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]

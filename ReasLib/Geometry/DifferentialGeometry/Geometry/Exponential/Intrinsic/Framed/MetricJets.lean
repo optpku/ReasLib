@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.IteratedDerivativ
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Polarization
 import Mathlib.Analysis.Analytic.IteratedFDeriv
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
 
 set_option autoImplicit false
 
@@ -186,21 +187,6 @@ theorem intrinsicMetric_line
     (fun v : TangentSpace I p => intrinsicGeodesic (I := I) g hMetric p v 1)
     hbase.symm using 1
 
-private theorem metricJet_pascal (n : Nat) (q : Nat → Real) :
-    (∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * q (i + 1)) +
-        (∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * q i) =
-      ∑ i ∈ Finset.range (n + 2), ((n + 1).choose i : Real) * q i := by
-  rw [Finset.sum_range_succ'
-      (fun i => ((n + 1).choose i : Real) * q i) (n + 1),
-    Finset.sum_range_succ' (fun i => (n.choose i : Real) * q i) n]
-  simp only [Nat.choose_succ_succ, Nat.cast_add, Nat.choose_zero_right,
-    Nat.cast_one, add_mul, one_mul, Finset.sum_add_distrib]
-  rw [Finset.sum_range_succ
-      (fun i => (n.choose (i + 1) : Real) * q (i + 1)) n,
-    Nat.choose_eq_zero_of_lt (Nat.lt_succ_self n)]
-  simp only [Nat.cast_zero, zero_mul, add_zero]
-  ring
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [ConnectedSpace M] [CompleteSpace E]
@@ -275,7 +261,7 @@ theorem intrinsicMetricJet_deriv
             (n.choose i : Real) * q (i + 1)) +
           ∑ i ∈ Finset.range (n + 1), (n.choose i : Real) * q i) r := by
     simpa only [mul_add, Finset.sum_add_distrib] using hsumRaw
-  rw [metricJet_pascal n q] at hsum
+  rw [CheegerGromovCompactness.pascal_sum n q] at hsum
   simpa only [intrinsicMetricJet, intrinsicLaunchJet, q, f, V, Nat.add_assoc] using hsum
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

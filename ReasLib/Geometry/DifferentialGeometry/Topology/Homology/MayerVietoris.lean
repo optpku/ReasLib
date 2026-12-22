@@ -19,20 +19,6 @@ namespace DifferentialGeometry.Homology
 variable {k : Type u} [Ring k] (R : ModuleCat.{u} k)
   (X : TopCat.{u}) (s t : Set X)
 
-private theorem twoSetFamily_open (hs : IsOpen s) (ht : IsOpen t) :
-    ∀ b, IsOpen (twoSetFamily X s t b) := by
-  intro b
-  cases b
-  · exact ht
-  · exact hs
-
-private theorem twoSetFamily_cover (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) :
-    ∀ x : X, ∃ b, x ∈ twoSetFamily X s t b := by
-  intro x
-  rcases hcover x with h | h
-  · exact ⟨true, h⟩
-  · exact ⟨false, h⟩
-
 def singularMayerVietorisConnectingMap
     (hs : IsOpen s) (ht : IsOpen t) (hcover : ∀ x : X, x ∈ s ∨ x ∈ t) (n : ℕ) :
     ((TopCat.toSSet.obj X).chainComplex R).homology (n + 1) ⟶

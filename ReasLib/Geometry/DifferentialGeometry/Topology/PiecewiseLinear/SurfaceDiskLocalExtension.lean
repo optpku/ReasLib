@@ -57,7 +57,7 @@ theorem exists_homeomorph_extending_closedBall_embedding
       exact ⟨s.1, s.2, hF s⟩
   have hFB : F '' closedBall (0 : Plane) 1 = range g := by
     have h1 : F '' closure (inside (sphere (0 : Plane) 1)) = range g := by
-      rw [F.image_closure, image_inside, hFS, ← hfr,
+      rw [F.image_closure, Schoenflies.image_inside_homeomorph, hFS, ← hfr,
         closure_inside_frontier_eq_of_homeomorphClosedBall φC]
     rw [← h1, hball]
   have hFnot : ∀ z, z ∉ closedBall (0 : Plane) 1 → F z ∉ range g := by

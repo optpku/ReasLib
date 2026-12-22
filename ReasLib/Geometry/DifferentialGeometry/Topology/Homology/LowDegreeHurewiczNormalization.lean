@@ -20,11 +20,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-theorem hurewiczTwoMultiplicative_of_squareSphereFundamentalClass
-    (hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) :
-    HurewiczTwoMultiplicative X :=
-  fun x c hc a b => hurewicz_two_mul x hgen c hc a b
-
 theorem sphereHurewiczTwoCanonical_iff_sphereCriterion_of_squareSphereFundamentalClass
     [SimplyConnectedSpace X]
     (hgen : IsSphereHomologyGenerator.{u} 1 squareSphereFundamentalClass.{u}) (x₀ : X) :
@@ -32,8 +27,9 @@ theorem sphereHurewiczTwoCanonical_iff_sphereCriterion_of_squareSphereFundamenta
       HurewiczTwoSphereGeneration X ∧ HurewiczTwoSphereNullhomotopic X := by
   rw [sphereHurewiczTwoCanonical_iff_sphereCriterion x₀]
   exact ⟨fun h => ⟨h.2.1, h.2.2⟩,
-    fun h => ⟨hurewiczTwoMultiplicative_of_squareSphereFundamentalClass (X := X) hgen,
-      h.1, h.2⟩⟩
+    fun h =>
+      ⟨hurewiczTwoMultiplicative_of_squareSphereFundamentalClass_isGenerator (X := X) hgen,
+        h.1, h.2⟩⟩
 
 theorem sphereHurewiczThreeCanonical_iff_sphereCriterion_of_cubeSphereFundamentalClass
     [SimplyConnectedSpace X]

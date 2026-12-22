@@ -56,9 +56,9 @@ theorem finite [Finite R] [CompactSpace G] (hS : S.Finite) :
     Finite (span R G M S) := by
   have horbit : ∀ s : S, (MulAction.orbit G s.val).Finite := by
     intro s
-    letI : Finite (G ⧸ MulAction.stabilizer G s.val) :=
+    let : Finite (G ⧸ MulAction.stabilizer G s.val) :=
       Subgroup.quotient_finite_of_isOpen _ (M.property s.val)
-    letI : Finite (MulAction.orbit G s.val) :=
+    let : Finite (MulAction.orbit G s.val) :=
       Finite.of_equiv (G ⧸ MulAction.stabilizer G s.val)
         (MulAction.orbitEquivQuotientStabilizer G s.val).symm
     exact Set.toFinite _
@@ -73,7 +73,7 @@ theorem finite [Finite R] [CompactSpace G] (hS : S.Finite) :
       · rintro ⟨s, g, h⟩
         exact ⟨(g, s), h⟩
     rw [heq]
-    letI : Finite S := hS.to_subtype
+    let : Finite S := hS.to_subtype
     exact Set.finite_iUnion horbit
   exact (hgen.submoduleSpan R).to_subtype
 

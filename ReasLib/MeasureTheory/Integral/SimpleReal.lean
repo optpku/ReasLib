@@ -169,7 +169,7 @@ lemma helperForLemma_8_2_pairwiseDisjoint_fiberSets {n N : ℕ} {Ω : Set (Fin n
     simpa [hzSub] using hzVal
   have hcoeff : c i = c j := by
     calc
-      c i = f y := by simpa [hfi]
+      c i = f y := by simp [hfi]
       _ = c j := hfj
   exact hij (hc_inj hcoeff)
 
@@ -185,7 +185,7 @@ lemma helperForLemma_8_2_pointwise_sum_representation {n N : ℕ} {Ω : Set (Fin
               (fun _ : Fin n → ℝ => (1 : ℝ)) x) := by
   let i0 : Fin N := e.symm ⟨f ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
   have hi0_eq : e i0 = ⟨f ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-    simpa [i0] using e.apply_symm_apply ⟨f ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+    simp [i0]
   have hi0_val : (e i0).1 = f ⟨x, hx⟩ := congrArg Subtype.val hi0_eq
   have hi0_mem :
       x ∈ (((↑) : Ω → Fin n → ℝ) '' (f ⁻¹' {(e i0).1})) := by
@@ -250,7 +250,7 @@ theorem lemma_8_2 {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : Ω → ℝ}
   rcases hf with ⟨_, hf_meas, hf_fin⟩
   classical
   -- Local instance justification (noncanonical choice): finite-range enumeration is proof-local data used to construct the explicit Finite index representation.
-  letI : Fintype (Set.range f) := hf_fin.fintype
+  let : Fintype (Set.range f) := hf_fin.fintype
   let N : ℕ := Fintype.card (Set.range f)
   let e : Fin N ≃ Set.range f := (Fintype.equivFin (Set.range f)).symm
   let c : Fin N → ℝ := fun i : Fin N => (e i).1
@@ -262,7 +262,7 @@ theorem lemma_8_2 {n : ℕ} {Ω : Set (Fin n → ℝ)} {f : Ω → ℝ}
     simpa [E] using hE.1 i
   · have hE := helperForLemma_8_2_fiberSets_measurable_subset (f := f) hΩ hf_meas c
     intro i
-    simpa [E] using hE.2 i
+    simp [E]
   · have hc_inj : Function.Injective c := by
       dsimp [c]
       exact helperForLemma_8_2_coeffIndexing_injective (f := f) e
@@ -345,7 +345,7 @@ lemma helperForProposition_8_1_1_nonzeroImage_subset_iUnion_posFibers {n : ℕ}
   have hrfilter : r ∈ ((f.2.1.2.2.toFinset).filter (fun t : ℝ => 0 < t)) :=
     Finset.mem_filter.mpr ⟨hrmem, hrpos⟩
   have hxfiber : x ∈ f.1 ⁻¹' {r} := by
-    simpa [r, Set.mem_preimage, Set.mem_singleton_iff]
+    simp [r, Set.mem_preimage, Set.mem_singleton_iff]
   exact Set.mem_iUnion.2 ⟨r, Set.mem_iUnion.2 ⟨hrfilter, ⟨x, hxfiber, rfl⟩⟩⟩
 
 /-- a finite union has zero volume when each indexed piece has
@@ -595,7 +595,7 @@ lemma helperForLemma_8_4_value_pos_fiber_iff_exists_index {n N : ℕ}
       have hr_zero : r = 0 := by
         linarith [hsumEq, hsumZero]
       have hr_not_pos : ¬ 0 < r := by
-        simpa [hr_zero]
+        simp [hr_zero]
       exact False.elim (hr_not_pos hr_pos)
   · rintro ⟨i, hxi, hci⟩
     have hsumEq :
@@ -665,7 +665,7 @@ lemma helperForLemma_8_4_measure_pos_fiber_as_filtered_sum {n N : ℕ}
   calc
     MeasureTheory.volume (((↑) : Ω → Fin n → ℝ) '' (f.1 ⁻¹' {r}))
         = MeasureTheory.volume (⋃ i ∈ s, E i) := by
-            simpa [hset]
+            simp [hset]
     _ = ∑ i ∈ s, MeasureTheory.volume (E i) :=
       MeasureTheory.measure_biUnion_finset hpair (fun i hi => hE_meas i)
     _ = (Finset.univ.filter (fun i : Fin N => c i = r)).sum
@@ -821,7 +821,7 @@ lemma helperForLemma_8_4_reindex_double_sum_to_index_sum {n N : ℕ}
     _ = S.sum (fun r : ℝ => (T r).sum (fun i : Fin N => F i)) := hrewrite
     _ = (S.biUnion T).sum F := hbiUnion
     _ = (Finset.univ.filter (fun i : Fin N => 0 < c i)).sum F := by
-          simpa [hbiUnionEq]
+          simp [hbiUnionEq]
     _ = (Finset.univ : Finset (Fin N)).sum F := hremoveFilter
     _ = (Finset.univ : Finset (Fin N)).sum
           (fun i : Fin N => ENNReal.ofReal (c i) * MeasureTheory.volume (E i)) := by
@@ -895,7 +895,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
   have hg_fin : (Set.range g.1).Finite := g.2.1.2.2
 
   -- Local instance justification (noncanonical choice): finite-range enumeration is proof-local data used to construct an explicit finite index representation.
-  letI : Fintype (Set.range f.1) := hf_fin.fintype
+  let : Fintype (Set.range f.1) := hf_fin.fintype
   let Nf : ℕ := Fintype.card (Set.range f.1)
   let ef : Fin Nf ≃ Set.range f.1 := (Fintype.equivFin (Set.range f.1)).symm
   let cf : Fin Nf → ℝ := fun i : Fin Nf => (ef i).1
@@ -903,7 +903,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
     fun i : Fin Nf => (((↑) : Ω → Fin n → ℝ) '' (f.1 ⁻¹' {cf i}))
 
   -- Local instance justification (noncanonical choice): finite-range enumeration is proof-local data used to construct an explicit finite index representation.
-  letI : Fintype (Set.range g.1) := hg_fin.fintype
+  let : Fintype (Set.range g.1) := hg_fin.fintype
   let Ng : ℕ := Fintype.card (Set.range g.1)
   let eg : Fin Ng ≃ Set.range g.1 := (Fintype.equivFin (Set.range g.1)).symm
   let cg : Fin Ng → ℝ := fun j : Fin Ng => (eg j).1
@@ -999,9 +999,9 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
     let j0 : Fin Ng := eg.symm ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
     let p0 : Fin P := eProd.symm (i0, j0)
     have hi0_eq : ef i0 = ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [i0] using ef.apply_symm_apply ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [i0]
     have hj0_eq : eg j0 = ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [j0] using eg.apply_symm_apply ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [j0]
     have hi0_val : cF p0 = f.1 ⟨x, hx⟩ := by
       simpa [cF, cf, p0] using congrArg Subtype.val hi0_eq
     have hj0_val : cG p0 = g.1 ⟨x, hx⟩ := by
@@ -1021,7 +1021,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
       helperForLemma_8_4_sum_indicator_eq_coeff_of_mem (hE_disjoint := hH_disjoint) cF
         (hxi := hxHp0)
     calc
-      f.1 ⟨x, hx⟩ = cF p0 := by simpa [hi0_val]
+      f.1 ⟨x, hx⟩ = cF p0 := by simp [hi0_val]
       _ = (Finset.univ : Finset (Fin P)).sum
             (fun p : Fin P =>
               cF p * Set.indicator (H p) (fun _ : Fin n → ℝ => (1 : ℝ)) x) := by
@@ -1038,9 +1038,9 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
     let j0 : Fin Ng := eg.symm ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
     let p0 : Fin P := eProd.symm (i0, j0)
     have hi0_eq : ef i0 = ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [i0] using ef.apply_symm_apply ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [i0]
     have hj0_eq : eg j0 = ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [j0] using eg.apply_symm_apply ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [j0]
     have hi0_mem : x ∈ Ef i0 := by
       have hi0_val : cf i0 = f.1 ⟨x, hx⟩ := by
         simpa [cf] using congrArg Subtype.val hi0_eq
@@ -1060,7 +1060,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
       helperForLemma_8_4_sum_indicator_eq_coeff_of_mem (hE_disjoint := hH_disjoint) cG
         (hxi := hxHp0)
     calc
-      g.1 ⟨x, hx⟩ = cG p0 := by simpa [hj0_val]
+      g.1 ⟨x, hx⟩ = cG p0 := by simp [hj0_val]
       _ = (Finset.univ : Finset (Fin P)).sum
             (fun p : Fin P =>
               cG p * Set.indicator (H p) (fun _ : Fin n → ℝ => (1 : ℝ)) x) := by
@@ -1077,9 +1077,9 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
     let j0 : Fin Ng := eg.symm ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
     let p0 : Fin P := eProd.symm (i0, j0)
     have hi0_eq : ef i0 = ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [i0] using ef.apply_symm_apply ⟨f.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [i0]
     have hj0_eq : eg j0 = ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩ := by
-      simpa [j0] using eg.apply_symm_apply ⟨g.1 ⟨x, hx⟩, ⟨⟨x, hx⟩, rfl⟩⟩
+      simp [j0]
     have hi0_val : cF p0 = f.1 ⟨x, hx⟩ := by
       simpa [cF, cf, p0] using congrArg Subtype.val hi0_eq
     have hj0_val : cG p0 = g.1 ⟨x, hx⟩ := by
@@ -1101,7 +1101,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
     calc
       (NonnegSimpleFunction.add f g).1 ⟨x, hx⟩ = f.1 ⟨x, hx⟩ + g.1 ⟨x, hx⟩ := by
         simp [NonnegSimpleFunction.add]
-      _ = cF p0 + cG p0 := by simpa [hi0_val, hj0_val]
+      _ = cF p0 + cG p0 := by simp [hi0_val, hj0_val]
       _ = cFG p0 := by simp [cFG]
       _ = (Finset.univ : Finset (Fin P)).sum
             (fun p : Fin P =>
@@ -1153,7 +1153,7 @@ theorem lebesgueIntegralNonnegSimple_add {n : ℕ} {Ω : Set (Fin n → ℝ)}
               ENNReal.ofReal (cG p) * MeasureTheory.volume (H p)) := by
               refine Finset.sum_congr rfl ?_
               intro p hp
-              simpa [add_mul]
+              simp [add_mul]
       _ =
         (Finset.univ : Finset (Fin P)).sum
           (fun p : Fin P => ENNReal.ofReal (cF p) * MeasureTheory.volume (H p))
@@ -1193,7 +1193,7 @@ theorem lebesgueIntegralNonnegSimple_constMul {n : ℕ} {Ω : Set (Fin n → ℝ
   have hf_fin : (Set.range f.1).Finite := f.2.1.2.2
 
   -- Local instance justification (noncanonical choice): finite-range enumeration is proof-local data used to construct an explicit finite index representation.
-  letI : Fintype (Set.range f.1) := hf_fin.fintype
+  let : Fintype (Set.range f.1) := hf_fin.fintype
   let N : ℕ := Fintype.card (Set.range f.1)
   let e : Fin N ≃ Set.range f.1 := (Fintype.equivFin (Set.range f.1)).symm
   let cf : Fin N → ℝ := fun i : Fin N => (e i).1
@@ -1207,7 +1207,7 @@ theorem lebesgueIntegralNonnegSimple_constMul {n : ℕ} {Ω : Set (Fin n → ℝ
   have hEf_subset : ∀ i : Fin N, Ef i ⊆ Ω := by
     have hE := helperForLemma_8_2_fiberSets_measurable_subset (f := f.1) hΩ hf_meas cf
     intro i
-    simpa [Ef] using hE.2 i
+    simp [Ef]
   have hcf_inj : Function.Injective cf := by
     dsimp [cf]
     exact helperForLemma_8_2_coeffIndexing_injective (f := f.1) e
@@ -1363,9 +1363,7 @@ theorem lebesgueIntegralNonnegSimple_mono {n : ℕ} {Ω : Set (Fin n → ℝ)}
   have hle :
       lebesgueIntegralNonnegSimple f
         ≤ lebesgueIntegralNonnegSimple f + lebesgueIntegralNonnegSimple h := by
-    simpa [add_zero] using
-      (add_le_add_left (a := lebesgueIntegralNonnegSimple f)
-        (b := (0 : ENNReal)) (c := lebesgueIntegralNonnegSimple h) bot_le)
+    simp
   calc
     lebesgueIntegralNonnegSimple f
         ≤ lebesgueIntegralNonnegSimple f + lebesgueIntegralNonnegSimple h := hle
@@ -1437,10 +1435,3 @@ lemma helperForProposition_8_2_holdsOnUniv_iff_aeEqZero {α : Type*} [Measurable
   constructor
   · exact helperForProposition_8_2_aeEqZero_of_holdsOnUniv
   · exact helperForProposition_8_2_holdsOnUniv_of_aeEqZero hf
-
-/-- A measurable ENNReal function has zero integral exactly when it vanishes almost everywhere. -/
-theorem proposition_8_2_lintegral_eq_zero_iff_holdsForAlmostEverywhereOn
-    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) {f : α → ENNReal}
-    (hf : Measurable f) :
-    (∫⁻ x, f x ∂ μ) = 0 ↔ f =ᵐ[μ] 0 := by
-  simpa using MeasureTheory.lintegral_eq_zero_iff hf

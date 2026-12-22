@@ -59,17 +59,6 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_initialScal
     (fun i => (H.coreEvent i).toMetricCutCapEvent_coreInclusionIsSmoothEmbedding)
     hctrl hempty
 
-theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    K.stage 0 = H.stage 0 := by
-  have hh := h.presentation.stage_eq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
-
-private theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
-    HEq (K.initialMetric 0) (H.initialMetric 0) := by
-  have hh := h.presentation.initialMetric_heq 0
-  simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero,
-    ObservedHistory.restrict_stage_zero] using hh
-
 theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_volume_debit
     {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]
     {g : P.Metric} (H : RetainedCoreHistory.{u})
@@ -114,7 +103,7 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
         -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
     intro K hK i t ht x
     let A' := A.ofStageZero (prefix_initial_stage (hprefix K hK))
-      (prefix_initial_metric (hprefix K hK))
+      (Internal.prefix_initial_metric (hprefix K hK))
     have hstage := DifferentialGeometry.PDE.RicciFlow.stageInitial_scalarLowerBound_of_history
       (records K hK) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
@@ -138,11 +127,11 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
     H.exists_closedSlab_extension_to_horizon_of_volume_debit S hH (by positivity : 0 ≤ 3 / (2 * c)) hv hprefix hhorizon
       hend hscalar hdebit hproduce
   · let A' := A.ofStageZero (prefix_initial_stage (hprefix J hJ))
-      (prefix_initial_metric (hprefix J hJ))
+      (Internal.prefix_initial_metric (hprefix J hJ))
     exact J.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (records J hJ) (hbfr J hJ) (hctrl J hJ) hc hscalar0 (hJB ▸ hthr)
   · let K := J.extendHorizon B hB G hG
-    let A' := A.ofStageZero (prefix_initial_stage hp) (prefix_initial_metric hp)
+    let A' := A.ofStageZero (prefix_initial_stage hp) (Internal.prefix_initial_metric hp)
     exact K.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (fun i => GeometricCutoffRecord.extendHorizon B hB G hG (records J hJ i))
       (hbfr J hJ) (hctrl J hJ) hc hscalar0 hthr

@@ -63,37 +63,6 @@ theorem intrinsic_geodesic_and_jacobi_eventually_eq_radial
     congrArg (fun z : TangentBundle I M => (z.snd : E))
       (congrFun (intrinsicJacobi_eq_radialJacobiField (I := I) g hEnorm p u w) t)⟩
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [PseudoEMetricSpace M]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem linIndep_of_ortho
-    {ι : Type*} [DecidableEq ι]
-    (g : SmoothRiemannianMetric I M) (p : M)
-    (v : ι → TangentSpace I p)
-    (hON : ∀ i j, g.inner p (v i) (v j) = if i = j then 1 else 0) :
-    LinearIndependent Real v := by
-  classical
-  rw [linearIndependent_iff']
-  intro s c hc j hj
-  have hpair := congrArg (fun z : E => g.inner p z (v j)) hc
-  change g.inner p (∑ i ∈ s, c i • v i) (v j) =
-    g.inner p 0 (v j) at hpair
-  rw [map_sum, sum_apply, map_zero,
-    zero_apply] at hpair
-  have hsummand : ∀ i ∈ s,
-      g.inner p (c i • v i) (v j) =
-        c i * (if i = j then 1 else 0) := by
-    intro i _
-    rw [ContinuousLinearMap.map_smul, smul_apply,
-      smul_eq_mul, hON i j]
-  rw [Finset.sum_congr rfl hsummand] at hpair
-  rw [Finset.sum_eq_single_of_mem j hj] at hpair
-  · simpa only [ite_eq_left, mul_one] using hpair
-  · intro i _ hij
-    rw [ite_eq_right (by simpa using hij), mul_zero]
-
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsic_geodesic_tangent_variation_smooth
     (g : SmoothRiemannianMetric I M)
@@ -147,40 +116,6 @@ private theorem intrinsicJacobi_diff
     rw [hbase, hfield] at h
     exact h
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M]
-  [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] [PseudoEMetricSpace M]
-  [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
-  [IsRiemannianManifold I M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-private theorem curveVelocity_comp_mul
-    (γ : Real → M) (c t : Real)
-    (hγ : MDifferentiableAt 𝓘(Real, Real) I γ (c * t)) :
-    curveVelocity (I := I) (fun s => γ (c * s)) t =
-      c • curveVelocity (I := I) γ (c * t) := by
-  let a : Real → Real := fun s => c * s
-  have ha : MDifferentiableAt 𝓘(Real, Real) 𝓘(Real, Real) a t := by
-    have haInf : ContMDiff 𝓘(Real, Real) 𝓘(Real, Real) ∞ a :=
-      contMDiff_const.mul contMDiff_id
-    exact haInf.mdifferentiableAt (by simp)
-  have hcomp := mfderiv_comp_apply (f := a) (g := γ) (x := t)
-    hγ ha (1 : Real)
-  have ha_one :
-      mfderiv 𝓘(Real, Real) 𝓘(Real, Real) a t (1 : Real) = c := by
-    rw [mfderiv_eq_fderiv]
-    have hfd : HasDerivAt a c t := by
-      simpa only [a] using hasDerivAt_const_mul (x := t) c
-    rw [hfd.hasFDerivAt.fderiv]
-    exact ContinuousLinearMap.toSpanSingleton_apply_one Real c
-  change mfderiv 𝓘(Real, Real) I (γ ∘ a) t (1 : Real) =
-    c • mfderiv 𝓘(Real, Real) I γ (a t) (1 : Real)
-  rw [hcomp, ha_one]
-  apply eq_of_heq
-  have h := map_smul (mfderiv 𝓘(Real, Real) I γ (a t)) c (1 : Real)
-  have hc : c • (1 : Real) = c := by
-    rw [smul_eq_mul, mul_one]
-  rw [hc] at h
-  exact heq_of_eq h
-
 omit [T2Space (TangentBundle I M)] in
 private theorem intrinsicVelocity_smul
     (g : SmoothRiemannianMetric I M)
@@ -207,7 +142,7 @@ private theorem intrinsicVelocity_smul
       MDifferentiableAt 𝓘(Real, Real) I γ (c * 1) :=
     ((intrinsicGeodesic_contMDiffOn (I := I) g hEnorm p u).contMDiffAt
       (Filter.univ_mem)).mdifferentiableAt (by norm_num)
-  have hvel := curveVelocity_comp_mul (I := I) γ c 1 hγ
+  have hvel := Exponential.Internal.curveVelocity_comp_mul (I := I) γ c 1 hγ
   change
     (curveVelocity (I := I)
       (fun s => intrinsicGeodesic (I := I) g hEnorm p (c • u) s) 1 : E) =
@@ -429,18 +364,6 @@ private theorem intrinsicWronsk_zero
     wronskian_zero_on (I := I) (n := (2 : WithTop ℕ∞)) (by norm_num)
       g γ J K hγ hJdiff hKdiff hDJdiff hDKdiff hJacobianJ hJacobianK hJ0 hK0
 
-omit [T2Space (TangentBundle I M)] in
-private theorem intrinsicJacobi_li
-    {ι : Type*}
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (u : TangentSpace I p) (v : ι → TangentSpace I p)
-    (hv : LinearIndependent Real v) {t : Real} (ht : t ≠ 0)
-    (hno : ¬ IsConjVec (I := I) g hEnorm p (t • (u : E))) :
-    LinearIndependent Real fun i =>
-      intrinsicJacobi (I := I) g hEnorm p u (v i) t :=
-  linearIndependent_intrinsicJacobi_of_not_isConjVec g hEnorm p u v hv ht hno
-
 theorem exists_intrMean
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -491,7 +414,7 @@ theorem exists_intrMean
       rw [g.symm p u (v i)]
       exact hperp' i
     have hv : LinearIndependent Real v :=
-      linIndep_of_ortho (I := I) g p v hON
+      SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g v hON
     refine ⟨v, hv, hperp, ?_⟩
     let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
     let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
@@ -547,7 +470,8 @@ theorem exists_intrMean
         LinearIndependent Real fun i => V i t := by
       intro t ht
       simpa only [γ, V] using
-        intrinsicJacobi_li (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+        Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
+          (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
     have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
         jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
       intro t ht i j
@@ -662,7 +586,7 @@ theorem exists_intrRatio
     rw [g.symm p u (v i)]
     exact hperp' i
   have hv : LinearIndependent Real v :=
-    linIndep_of_ortho (I := I) g p v hON
+    SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g v hON
   refine ⟨v, hv, hperp, ?_⟩
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
@@ -718,7 +642,8 @@ theorem exists_intrRatio
       LinearIndependent Real fun i => V i t := by
     intro t ht
     simpa only [γ, V] using
-      intrinsicJacobi_li (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+      Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
+        (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
   have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
     intro t ht i j
@@ -811,7 +736,7 @@ theorem intrinsicRatioOfFrame
   classical
   let d : Nat := Module.finrank Real E - 1
   have hv : LinearIndependent Real v :=
-    linIndep_of_ortho (I := I) g p v hON
+    SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g v hON
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
     intrinsicJacobi (I := I) g hEnorm p u (v i)
@@ -866,7 +791,8 @@ theorem intrinsicRatioOfFrame
       LinearIndependent Real fun i => V i t := by
     intro t ht
     simpa only [γ, V] using
-      intrinsicJacobi_li (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
+      Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
+        (I := I) g hEnorm p u v hv ht.1.ne' (hno t ht)
   have hW : ∀ t ∈ Set.Ioo (0 : Real) b, ∀ i j,
       jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
     intro t ht i j
@@ -971,7 +897,7 @@ theorem intrinsicRatioOfFrame_on
   classical
   let d : Nat := Module.finrank Real E - 1
   have hv : LinearIndependent Real v :=
-    linIndep_of_ortho (I := I) g p v hON
+    SmoothRiemannianMetric.linearIndependent_of_orthonormal (I := I) g v hON
   let γ : Real → M := intrinsicGeodesic (I := I) g hEnorm p u
   let V : Fin d → ∀ t, TangentSpace I (γ t) := fun i =>
     intrinsicJacobi (I := I) g hEnorm p u (v i)

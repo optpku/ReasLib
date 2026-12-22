@@ -49,6 +49,7 @@ namespace LineSearch.Wolfe
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable (f : E → ℝ) (m M : ℝ) (xk xkp1 dk : E) (αk ρ σ : ℝ)
 
+omit [CompleteSpace E] in
 private theorem step_displacement_eq_smul_direction
     (hStep : xkp1 = xk + αk • dk) :
     xkp1 - xk = αk • dk := by

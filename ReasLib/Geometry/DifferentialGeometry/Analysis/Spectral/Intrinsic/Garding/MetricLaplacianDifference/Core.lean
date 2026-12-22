@@ -49,7 +49,7 @@ abbrev ScalarH2Core (g : SmoothRiemannianMetric I M) :=
 
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
+protected theorem Internal.toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
     Tensor0SSpace.toRS0 (A - B) =
       Tensor0SSpace.toRS0 A - Tensor0SSpace.toRS0 B := by
   apply ContinuousLinearMap.ext
@@ -93,7 +93,7 @@ theorem lapDiffSec_apply
       (reprScalar0_smooth (I := I) (M := M) v.1 v.2) x,
     laplacian_levi_eq (I := I) g
       (reprScalar0_smooth (I := I) (M := M) v.1 v.2) x]
-  rw [← toRS0_sub]
+  rw [← Internal.toRS0_sub]
   rw [map_sub]
 
 noncomputable def lapDiffCore

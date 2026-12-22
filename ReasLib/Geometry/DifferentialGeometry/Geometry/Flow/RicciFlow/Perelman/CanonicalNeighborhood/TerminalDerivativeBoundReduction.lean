@@ -82,7 +82,7 @@ theorem metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have huInner : Inner.inner ℝ u u = 1 := by
     calc Inner.inner ℝ u u = D.inner u u := MetricFiberData.toCore_inner D u u
-      _ = g.inner x u u := TangentMetricData.inner_eq (tangentMetricData (I := I) g x) u u
+      _ = g.inner x u u := (tangentMetricData (I := I) g x).realizes_inner u u
       _ = 1 := hu
   have huON : Orthonormal ℝ ((↑) : ({u} : Set (TangentSpace I x)) → TangentSpace I x) := by
     rw [orthonormal_iff_ite]
@@ -98,7 +98,7 @@ theorem metricRicciAt_le_scalar_of_unit_of_ricci_nonnegative
   have hbu : basis iu = u := by rw [hbasis]
   have hON : ∀ i j, g.inner x (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner]
     change D.inner (basis i) (basis j) = _
     rw [← MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j

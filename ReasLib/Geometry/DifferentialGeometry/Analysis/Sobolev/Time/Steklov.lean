@@ -123,7 +123,7 @@ theorem ae_tendsto_steklovAverage [CompleteSpace X]
     ∀ᵐ t, Tendsto (fun h => steklovAverage h f t) (𝓝[≠] 0) (𝓝 (f t)) := by
   have hfint (a b : ℝ) : IntervalIntegrable f volume a b :=
     (hf.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
-  filter_upwards [locallyIntegrable_ae_hasDerivAt_integral hf] with t ht
+  filter_upwards [LocallyIntegrable.ae_hasDerivAt_integral hf] with t ht
   have hlim := (ht 0).tendsto_slope_zero
   simpa only [intervalIntegral.integral_interval_sub_left
     (hfint 0 (t + _)) (hfint 0 t), steklovAverage] using hlim

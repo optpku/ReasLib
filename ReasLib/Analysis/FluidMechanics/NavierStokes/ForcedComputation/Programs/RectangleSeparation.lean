@@ -15,7 +15,7 @@ namespace ForcedComputation.Radix
 open ShearFlows Set
 
 def pairOfPlane (x : Plane) : ℝ × ℝ :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   (x 0, x 1)
 
 theorem plane_pair (x : Plane) : planeOfPair (pairOfPlane x) = x := by
@@ -109,8 +109,8 @@ theorem sourceBox_gap {N : ℕ} (l a l' a' : Fin N) (hne : (l, a) ≠ (l', a')) 
   have hp : (0 : ℝ) < rationalBase N := lt_of_lt_of_le zero_lt_one (rationalBase_ge_one N)
   by_cases hl : l = l'
   · have ha : a ≠ a' := by intro h; exact hne (by simp [hl, h])
-    exact ⟨1, cylinder_separated hp (rationalDigit_gap ha) _ hx'.2 _ hy'.2⟩
-  · exact ⟨0, cylinder_separated hp (rationalDigit_gap hl) _ hx'.1 _ hy'.1⟩
+    exact ⟨1, cylinder_separated hp (rationalDigit_gap ha) hx'.2 hy'.2⟩
+  · exact ⟨0, cylinder_separated hp (rationalDigit_gap hl) hx'.1 hy'.1⟩
 
 theorem targetBox_gap {N : ℕ} (l b l' b' : Fin N) (m : HeadMove)
     (hne : (l, b) ≠ (l', b')) :
@@ -124,19 +124,19 @@ theorem targetBox_gap {N : ℕ} (l b l' b' : Fin N) (m : HeadMove)
   have hy' := (targetBox_pair_mem hp _ 0 _ m (pairOfPlane y)).mp (by simpa only [plane_pair] using hy)
   cases m with
   | left =>
-    exact ⟨1, twoSymbol_separated l l' b b' hne _ hx'.2 _ hy'.2⟩
+    exact ⟨1, twoSymbol_separated l l' b b' hne hx'.2 hy'.2⟩
   | right =>
     have hne' : (b, l) ≠ (b', l') := by
       intro he
       exact hne (Prod.ext (congrArg Prod.snd he) (congrArg Prod.fst he))
-    exact ⟨0, twoSymbol_separated b b' l l' hne' _ hx'.1 _ hy'.1⟩
+    exact ⟨0, twoSymbol_separated b b' l l' hne' hx'.1 hy'.1⟩
   | stay =>
     have hrecip : 1 / (rationalBase N : ℝ) ^ 2 ≤ 1 / (rationalBase N : ℝ) :=
       one_div_le_one_div_of_le hpr (by nlinarith [rationalBase_ge_one N])
     by_cases hl : l = l'
     · have hb : b ≠ b' := by intro h; exact hne (by simp [hl, h])
-      exact ⟨1, hrecip.trans (cylinder_separated hpr (rationalDigit_gap hb) _ hx'.2 _ hy'.2)⟩
-    · exact ⟨0, hrecip.trans (cylinder_separated hpr (rationalDigit_gap hl) _ hx'.1 _ hy'.1)⟩
+      exact ⟨1, hrecip.trans (cylinder_separated hpr (rationalDigit_gap hb) hx'.2 hy'.2)⟩
+    · exact ⟨0, hrecip.trans (cylinder_separated hpr (rationalDigit_gap hl) hx'.1 hy'.1)⟩
 
 end ForcedComputation.Radix
 

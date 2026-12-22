@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureBounds.NonflatTerminalSlice
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureBounds.PositiveCurvature
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,18 +28,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance threeBoundedTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.klimCurvatureTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance threeBoundedCharted : ChartedSpace H F.M := F.charted
-local instance threeBoundedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance threeBoundedT2 : T2Space F.M := F.t2
-local instance threeBoundedSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-attribute [local instance] terminalTrichotomyInhabited
-  terminalTrichotomyLocallyPathConnected
-  terminalTrichotomySemilocallySimplyConnected
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+  DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -52,7 +49,6 @@ theorem KLim.three_terminal_scalar_bddAbove_of_rankOne {kappa : ℝ}
   · exact absurd hflat (hK.not_terminal_flat F hdim)
   · exact hprod.elim hrankOne
 
-
 theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (hrankOne : ∀ _P : TerminalSurfaceProduct (I := I) (F.S.base.metric 0),
@@ -61,7 +57,6 @@ theorem KLim.scalar_bounded_of_rankOne {kappa : ℝ}
   obtain ⟨C, hC⟩ :=
     hK.three_terminal_scalar_bddAbove_of_rankOne F hdim hrankOne
   exact ⟨C, hK.scalarBounded_of_terminal_bound fun x => hC (Set.mem_range_self x)⟩
-
 
 theorem KLim.isAncientKappaSolution_of_rankOne {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)

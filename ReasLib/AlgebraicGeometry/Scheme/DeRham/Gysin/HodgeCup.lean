@@ -64,7 +64,7 @@ namespace Gysin
 
 /-- The coefficient ringed space underlying relative Hodge cohomology. -/
 abbrev hodgeCoefficientSpace (f : X ⟶ S) : RingedSpace.{u} :=
-  (RingedSpace.DeRham.coefficients f.toLRSHom.toShHom).toRingedSpace
+  (RingedSpace.pullbackCoefficients f.toLRSHom.toShHom).toRingedSpace
 
 end Gysin
 

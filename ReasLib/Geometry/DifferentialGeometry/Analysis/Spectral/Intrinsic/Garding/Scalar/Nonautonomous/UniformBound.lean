@@ -270,7 +270,7 @@ theorem scalarLapDiff_jet_bounds
         ccTensorBilinSymm q (P s) y v w := by
     intro s hs y v w
     simp only [P]
-    rw [metricDifference_bilin]
+    rw [metricDifference_symVal]
     ring
   have hsmall : ∀ s, s ∈ A →
       metricCauchySchwarzBound q
@@ -359,7 +359,7 @@ theorem scalarLapDiff_galerkin_uniform
       ∀ i x, riemannianFiberNormSq q 0 (2 + i) x
         ((iteratedCovGrad q 0 2 i (metricDifferenceCcTensor q (gm t))).toSection x) ≤ J i) (n : ℕ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ t ∈ A,
-      ∀ (S : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx q 0 0))
+      ∀ (S : Finset (Parabolic.TensorSpectral.TensorEigenIdx q 0 0))
         (v : TensorHs q 0 0 0) (hv : (Function.support v.coeff).Finite), hv.toFinset ⊆ S →
         2 * ∑ i ∈ S, tensorSobolevWeight i (n : ℝ) *
           (v.coeff i * tensorL2Coeff (tensorResolventL2_isCompactOperator q 0 0)
@@ -388,7 +388,7 @@ theorem scalarLapDiff_galerkin_uniform
   refine ⟨D, hD, fun t ht S v hv hsub => hfinite S v hv hsub _ ?_⟩
   have hp := metricSlotPairing_le q (gm t)
     (ccTensorBilinSymm q (metricDifferenceCcTensor q (gm t)))
-    (fun y v w => by rw [metricDifference_bilin]; ring)
+    (fun y v w => by rw [metricDifference_symVal]; ring)
     (by norm_num : (1 / 4 : ℝ) < 1) (by norm_num) (hdata t ht).1 0 n (tensorHsSmoothRepr v hv)
   rw [show ((1 : ℝ) / 4) / (1 - 1 / 4) = 1 / 3 by norm_num] at hp
   exact (sub_le_iff_le_add'.mp ((le_abs_self _).trans (hcomm t ht _))).trans
@@ -404,7 +404,7 @@ theorem cc_a2_uniform
       ∀ n : ℕ, ∃ Cmid : ℝ, 0 ≤ Cmid ∧
         ∀ s ∈ Set.Icc (0 : ℝ) tau,
           ∀ (F : Finset
-              (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
                 (I := I) (M := M) (g_fam (T : ℝ)) 0 0))
             (v : TensorHs (I := I) (M := M) (g_fam (T : ℝ)) 0 0 0)
             (hv : (Function.support v.coeff).Finite),

@@ -36,7 +36,7 @@ variable {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {g : Y' ⟶ Y}
 square of schemes. -/
 noncomputable def coefficientMap (sq : CommSq g' f' f g) :
     RingedSpace.NaiveCotangent.Tower.source g'.toShHom f.toShHom ⟶
-      RingedSpace.NaiveCotangent.Tower.middle f'.toShHom :=
+      RingedSpace.pullbackCoefficients f'.toShHom :=
   let shSq :=
     (sq.map (_root_.AlgebraicGeometry.Scheme.forgetToLocallyRingedSpace ⋙
       LocallyRingedSpace.forgetToSheafedSpace) :

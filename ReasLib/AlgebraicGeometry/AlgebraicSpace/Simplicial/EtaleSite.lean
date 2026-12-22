@@ -25,8 +25,6 @@ algebraic spaces over the corresponding structure map of `U`. Coverings are the
 identity-degree étale covers.
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u

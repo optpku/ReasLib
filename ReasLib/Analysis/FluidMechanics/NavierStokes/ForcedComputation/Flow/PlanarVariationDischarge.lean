@@ -4,7 +4,9 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Flow/PlanarVariationDischarge.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.PlanarFlowSmooth
-import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Flow.FlowVariational
+import ReasLib.Analysis.Calculus.PartialDeriv.MixedTimeSpace
+import ReasLib.Analysis.ODE.Flow.Variational
+import Batteries.Tactic.Alias
 
 namespace OAI
 
@@ -30,9 +32,9 @@ theorem variations_of_joint_smooth (V : ℝ → Plane → Plane)
   · intro a t
     exact (ha a).comp (contDiff_const.prodMk contDiff_id)
   · intro a x v t
-    exact Flow.first_variation (ha a) (hV a) (hΩ.ode a) t x v
+    exact ODE.Flow.first_variation (ha a) (hV a) (hΩ.ode a) t x v
   · intro a x v w t
-    exact Flow.second_variation (ha a) (hV a) (hΩ.ode a) t x v w
+    exact ODE.Flow.second_variation (ha a) (hV a) (hΩ.ode a) t x v w
 
 theorem planarTransition_variations {H : FieldExpr} (hH : H.Valid)
     (hT : SpatialExpression.NoTime H) {Ω : ℝ → ℝ → Plane → Plane}

@@ -88,12 +88,7 @@ private lemma finSum_eq_head_add_tail
     (∑ t : Fin k, f t) =
       f 0 + Finset.sum (Finset.univ.erase (0 : Fin k)) f := by
   -- Peel off the distinguished index `0` from the finite sum.
-  simpa [add_comm] using
-    (Finset.sum_erase_add
-      (s := Finset.univ)
-      (a := (0 : Fin k))
-      (f := f)
-      (Finset.mem_univ (0 : Fin k))).symm
+  simp
 
 /-- Averaging the tail terms of a `Fin k`-family of points in the
 nonnegative rational polyhedron stays inside that polyhedron. -/
@@ -170,7 +165,7 @@ private lemma eq_head_add_tailAverage_of_smul_eq_sum
   ext j
   have hsum_split :
       (∑ t : Fin k, y t j) = y 0 j + Finset.sum tail (fun t ↦ y t j) := by
-    simpa [tail] using finSum_eq_head_add_tail (f := fun t : Fin k ↦ y t j)
+    simp [tail]
   have hcoord :
       (((k : ℕ) : ℝ) * x j) = y 0 j + Finset.sum tail (fun t ↦ y t j) := by
     -- Split the cleared-denominator identity into the head summand and the remaining tail terms.
@@ -239,7 +234,7 @@ private lemma exists_integer_point_of_ratPoint_in_extremeFace
       -- Evaluate the decomposition identity coordinatewise; on `Fin 1` the sum has one term.
       have hsub : Subsingleton (Fin kp) := by
         apply Fintype.card_le_one_iff_subsingleton.mp
-        simpa [kp, hk_one]
+        simp [kp, hk_one]
       have huniv : (Finset.univ : Finset (Fin kp)) = {0} := by
         ext t
         simp [hsub.elim t 0]
@@ -410,10 +405,7 @@ theorem exists_integer_point_of_exposedFace_of_idp
       EncodingSize.rational (baug i) ≤
           ∑ i' : Fin p, EncodingSize.rational (baug i') := hi
       _ ≤ L := by
-          simpa [L, add_comm, add_left_comm, add_assoc] using
-            (Nat.le_add_left
-              (∑ i' : Fin p, ∑ j : Fin n, EncodingSize.rational (Aaug i' j))
-              (∑ i' : Fin p, EncodingSize.rational (baug i')))
+          simp [L, add_comm, add_assoc]
   rcases
       hπ Aaug baug L hAenc hbenc x
         (by
@@ -518,12 +510,12 @@ private lemma exists_idp_summands_of_totallyUnimodular
               (mem_nonnegative_matrix_polyhedron_iff.mp hxP).1 i
             have hxAx_i : (AReal *ᵥ x) i = ((t + 1 + 1 : ℝ) * (AReal *ᵥ xP) i) := by
               rw [← hxEq]
-              simpa [AReal, Matrix.mulVec_smul, Pi.smul_apply]
+              simp [AReal, Matrix.mulVec_smul, Pi.smul_apply]
             have hAxz_i : (AReal *ᵥ x) i = ((A *ᵥ xz) i : ℝ) := by
               simpa using congrArg (fun f : Fin m → ℝ ↦ f i) hAxz
             have hc_i :
                 (c i : ℝ) = ((A *ᵥ xz) i : ℝ) - ((t + 1 : ℝ) * (b i : ℝ)) := by
-              simp [c, Int.cast_sub, Int.cast_mul, mul_comm, mul_left_comm, mul_assoc]
+              simp [c, Int.cast_sub, Int.cast_mul, mul_comm]
             change (c i : ℝ) ≤ (AReal *ᵥ xP) i
             rw [hc_i]
             nlinarith
@@ -587,9 +579,8 @@ private lemma exists_idp_summands_of_totallyUnimodular
                     field_simp [hden_pos.ne']
             have hzTail_i :
                 (AReal *ᵥ zTail) i = ((AReal *ᵥ (x - y)) i) / ((t + 1 : ℝ)) := by
-              simpa [zTail, AReal, Matrix.mulVec_smul, Pi.smul_apply, div_eq_mul_inv,
-                mul_comm, mul_left_comm, mul_assoc]
-                using congrArg (fun f : Fin m → ℝ ↦ f i) (Matrix.mulVec_smul AReal (1 / ((t + 1 : ℕ) : ℝ)) (x - y))
+              simp [zTail, AReal, Matrix.mulVec_smul, Pi.smul_apply, div_eq_mul_inv,
+                mul_comm]
             rw [hzTail_i]
             exact hdiv_i
           · intro j
@@ -633,7 +624,7 @@ private lemma exists_idp_summands_of_totallyUnimodular
               ring
             _ = y j + ∑ s : Fin (t + 1), z s j := by rw [hsum]
             _ = ∑ s : Fin (t + 2), Fin.cases y z s j := by
-                simpa [Fin.sum_univ_succ]
+                simp [Fin.sum_univ_succ]
   let t : ℕ := k - 1
   have hk_eq : t + 1 = (k : ℕ) := by
     dsimp [t]

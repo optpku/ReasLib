@@ -34,7 +34,7 @@ private theorem odd_half_planes (p : (ℝ × ℝ) × ℝ) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem cone_union (p : E) (X Y : Set E) :
+protected theorem Internal.cone_union (p : E) (X Y : Set E) :
     coneSet p (X ∪ Y) = coneSet p X ∪ coneSet p Y := by
   ext x
   simp only [mem_coneSet_iff, mem_union, exists_or, or_and_right]
@@ -95,11 +95,11 @@ theorem derived_cell_inter_crossing_sheets_eq_cones
     simp only [mem_union, hread x (hCW hx)]
     exact ⟨hh.1.trans (even_half_planes _).symm, hh.2.trans (odd_half_planes _).symm⟩
   constructor
-  · rw [cone_union, ← hcone 0, ← hcone 2, ← inter_union_distrib_left]
+  · rw [Internal.cone_union, ← hcone 0, ← hcone 2, ← inter_union_distrib_left]
     ext x
     exact ⟨fun h => ⟨h.1, (hlocal x h.1).1.mp h.2⟩,
       fun h => ⟨h.1, (hlocal x h.1).1.mpr h.2⟩⟩
-  · rw [cone_union, ← hcone 1, ← hcone 3, ← inter_union_distrib_left]
+  · rw [Internal.cone_union, ← hcone 1, ← hcone 3, ← inter_union_distrib_left]
     ext x
     exact ⟨fun h => ⟨h.1, (hlocal x h.1).2.mp h.2⟩,
       fun h => ⟨h.1, (hlocal x h.1).2.mpr h.2⟩⟩

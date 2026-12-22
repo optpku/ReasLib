@@ -76,8 +76,6 @@ theorem memW1pWitness_sub_const_unitBall_weakGrad
   rfl
 
 /-- Jensen's inequality in the former real-valued formulation. -/
-@[deprecated_arg hp_top _hp_top (since := "2026-12-15"),
-  deprecated_arg hf _hf (since := "2026-12-15")]
 theorem eLpNorm_const_average_le
     {α : Type*} [MeasurableSpace α] {μ : Measure α} [IsFiniteMeasure μ]
     {p : ℝ≥0∞} (hp : 1 ≤ p) (_hp_top : p ≠ ⊤)

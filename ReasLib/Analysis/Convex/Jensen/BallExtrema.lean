@@ -199,7 +199,7 @@ lemma ERealFunction.convexFunction_of_jensenConvexOn_univ {n : ℕ}
     f (a • p.1 + b • q.1) ≤ (a : EReal) * f p.1 + (b : EReal) * f q.1 := hJensen
     _ ≤ (a : EReal) * (p.2 : EReal) + (b : EReal) * (q.2 : EReal) := hHeight
     _ = (((a • p + b • q).2 : ℝ) : EReal) := by
-      simp [smul_eq_mul, EReal.coe_add, EReal.coe_mul, add_comm, add_left_comm, add_assoc]
+      simp [smul_eq_mul, EReal.coe_add, EReal.coe_mul]
 
 /-- A global `ConvexFunction` immediately yields the local Jensen
 predicate on `Set.univ` as soon as `⊥` never occurs. -/
@@ -261,7 +261,7 @@ lemma ERealFunction.exists_lt_of_iInf_ball_eq_bot {n : ℕ}
   intro z hz
   let wx : {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨x, by simpa using ε.2⟩
   -- Local instance justification (proof-local temporary data): the center witnesses this open ball.
-  letI : Nonempty {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨wx⟩
+  let : Nonempty {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨wx⟩
   -- Rewrite the `⊥`-valued local infimum as a strict inequality and extract a point from
   -- `iInf_lt_iff`.
   have hlt :
@@ -305,7 +305,7 @@ lemma ERealFunction.iInf_ball_combo_eq_bot_of_witness {n : ℕ}
     exact le_bot_iff.mp hLeBot
   have hInfLeBot :
       (⨅ z : {z : Fin n → ℝ // ‖z - (a • x + b • y)‖ < ε.1}, f z.1) ≤ (⊥ : EReal) := by
-    exact le_trans hPoint (by simpa [zCombo, hComboBot])
+    exact le_trans hPoint (by simp [zCombo, hComboBot])
   exact le_antisymm hInfLeBot bot_le
 
 open Classical in
@@ -378,7 +378,7 @@ lemma ERealFunction.isJensenConvexOn_extend_top {n : ℕ}
           (a : EReal) * (if x ∈ C then f x else ⊤) +
             (b : EReal) * (if y ∈ C then f y else ⊤) = ⊤ := by
         rw [hLeftTop]
-        exact EReal.top_add_of_ne_bot (by simpa [hRightTop])
+        exact EReal.top_add_of_ne_bot (by simp [hRightTop])
       by_cases hxyC : a • x + b • y ∈ C
       · calc
           (if a • x + b • y ∈ C then f (a • x + b • y) else ⊤)
@@ -479,7 +479,7 @@ lemma ERealFunction.iInf_ball_combo_eq_bot_of_mixed {n : ℕ}
       exact le_trans hUniformLower (by simpa [hBallEq] using hAffineLower)
     have hImpossible : ¬ ((m : ℝ) : EReal) ≤ (⊥ : EReal) := by
       simp
-    exact hImpossible (by simpa [hLocalInfXBot] using hLocalInfLower)
+    exact hImpossible (by simp [hLocalInfXBot] at hLocalInfLower)
   rcases hBotWitness with ⟨w, hwBall, hwBot⟩
   exact
     ERealFunction.iInf_ball_combo_eq_bot_of_witness
@@ -543,9 +543,9 @@ lemma ERealFunction.isJensenConcaveOn_iSup_ball {n : ℕ}
   let wx : {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨x, by simpa using ε.2⟩
   let wy : {w : Fin n → ℝ // ‖w - y‖ < ε.1} := ⟨y, by simpa using ε.2⟩
   -- Local instance justification (proof-local temporary data): the center witnesses this open ball.
-  letI : Nonempty {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨wx⟩
+  let : Nonempty {w : Fin n → ℝ // ‖w - x‖ < ε.1} := ⟨wx⟩
   -- Local instance justification (proof-local temporary data): the center witnesses this open ball.
-  letI : Nonempty {w : Fin n → ℝ // ‖w - y‖ < ε.1} := ⟨wy⟩
+  let : Nonempty {w : Fin n → ℝ // ‖w - y‖ < ε.1} := ⟨wy⟩
   have hProduct :
       ((a : EReal) * (⨆ w : {w : Fin n → ℝ // ‖w - x‖ < ε.1}, f w.1)) +
           ((b : EReal) * (⨆ w : {w : Fin n → ℝ // ‖w - y‖ < ε.1}, f w.1)) ≤

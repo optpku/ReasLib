@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Probability.Distributions.FairCoin
+import all ReasLib.Probability.Distributions.FairCoin
 public import ReasLib.Probability.JointPMF
 public import Mathlib.Probability.Distributions.Binomial
 import Mathlib.Tactic.NormNum
@@ -40,20 +41,6 @@ open scoped BigOperators ENNReal ProbabilityTheory
 
 namespace ProbabilityTheory.ThreeFairCoins
 
-/-- `ENNReal.ofReal` sends the real number `1 / 2` to `1 / 2` in `ℝ≥0∞`. -/
-private theorem ennrealHalf :
-    ENNReal.ofReal (1 / 2 : ℝ) = (1 / 2 : ℝ≥0∞) := by
-  rw [one_div, ENNReal.ofReal_inv_of_pos]
-  · norm_num
-  · norm_num
-
-/-- `ENNReal.ofReal` sends the real number `1 / 4` to `1 / 4` in `ℝ≥0∞`. -/
-private theorem ennrealQuarter :
-    ENNReal.ofReal (1 / 4 : ℝ) = (1 / 4 : ℝ≥0∞) := by
-  rw [one_div, ENNReal.ofReal_inv_of_pos]
-  · norm_num
-  · norm_num
-
 /-- `ENNReal.ofReal` sends the real number `1 / 8` to `1 / 8` in `ℝ≥0∞`. -/
 private theorem ennrealEighth :
     ENNReal.ofReal (1 / 8 : ℝ) = (1 / 8 : ℝ≥0∞) := by
@@ -72,14 +59,14 @@ private theorem ennrealThreeEighths :
 /-- One eighth plus one quarter is three eighths. -/
 private theorem eighthMassAddQuarter :
     (1 / 8 : ℝ≥0∞) + (1 / 4 : ℝ≥0∞) = (3 / 8 : ℝ≥0∞) := by
-  rw [← ennrealThreeEighths, ← ennrealQuarter, ← ennrealEighth,
+  rw [← ennrealThreeEighths, ← FairCoin.ennrealQuarter, ← ennrealEighth,
     ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
   norm_num
 
 /-- Three eighths plus one eighth is one half. -/
 private theorem threeEighthMassAddEighth :
     (3 / 8 : ℝ≥0∞) + (1 / 8 : ℝ≥0∞) = (1 / 2 : ℝ≥0∞) := by
-  rw [← ennrealHalf, ← ennrealEighth, ← ennrealThreeEighths,
+  rw [← FairCoin.ennrealHalf, ← ennrealEighth, ← ennrealThreeEighths,
     ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
   norm_num
 
@@ -103,7 +90,7 @@ private theorem jointMassTotal :
         (1 : ℝ≥0∞).toReal := by
     rw [ENNReal.toReal_add (by simp) (by simp), ENNReal.toReal_add (by simp) (by simp),
       ENNReal.toReal_add (by simp) (by simp), ENNReal.toReal_add (by simp) (by simp),
-      ENNReal.toReal_add (by simp) (by simp), ← ennrealEighth, ← ennrealQuarter]
+      ENNReal.toReal_add (by simp) (by simp), ← ennrealEighth, ← FairCoin.ennrealQuarter]
     norm_num
   exact (ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)).mp hreal
 
@@ -323,21 +310,9 @@ private theorem eighthMassDivHalf :
     (1 / 8 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞) = (1 / 4 : ℝ≥0∞) := by
   have hreal :
       ((1 / 8 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)).toReal = ((1 / 4 : ℝ≥0∞)).toReal := by
-    rw [ENNReal.toReal_div, ← ennrealEighth, ← ennrealHalf, ← ennrealQuarter]
+    rw [ENNReal.toReal_div, ← ennrealEighth, ← FairCoin.ennrealHalf, ← FairCoin.ennrealQuarter]
     norm_num
   have hfinite : ((1 / 8 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)) < ∞ := by
-    rw [div_eq_mul_inv]
-    exact ENNReal.mul_lt_top (by simp) (by simp)
-  exact (ENNReal.toReal_eq_toReal_iff' (ne_of_lt hfinite) (by simp)).mp hreal
-
-/-- Dividing a quarter mass by the half-mass marginal gives a half. -/
-private theorem quarterMassDivHalf :
-    (1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞) = (1 / 2 : ℝ≥0∞) := by
-  have hreal :
-      ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)).toReal = ((1 / 2 : ℝ≥0∞)).toReal := by
-    rw [ENNReal.toReal_div, ← ennrealQuarter, ← ennrealHalf]
-    norm_num
-  have hfinite : ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)) < ∞ := by
     rw [div_eq_mul_inv]
     exact ENNReal.mul_lt_top (by simp) (by simp)
   exact (ENNReal.toReal_eq_toReal_iff' (ne_of_lt hfinite) (by simp)).mp hreal
@@ -355,7 +330,7 @@ theorem condSndGivenFst_zero_apply (y : ℕ) :
       simpa using eighthMassDivHalf
   | 1 =>
       rw [condSndGivenFst_apply, joint_apply, fstMarginal_zero]
-      simpa using quarterMassDivHalf
+      simpa using FairCoin.quarterMassDivHalf
   | 2 =>
       rw [condSndGivenFst_apply, joint_apply, fstMarginal_zero]
       simpa using eighthMassDivHalf
@@ -372,15 +347,15 @@ theorem condSndGivenFst_zero_toMeasure_eq_binomial :
   match y with
   | 0 =>
       rw [condSndGivenFst_zero_apply, ProbabilityTheory.binomial_singleton]
-      rw [FairCoin.coe_fairProb, ← ennrealQuarter]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealQuarter]
       norm_num
   | 1 =>
       rw [condSndGivenFst_zero_apply, ProbabilityTheory.binomial_singleton]
-      rw [FairCoin.coe_fairProb, ← ennrealHalf]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealHalf]
       norm_num
   | 2 =>
       rw [condSndGivenFst_zero_apply, ProbabilityTheory.binomial_singleton]
-      rw [FairCoin.coe_fairProb, ← ennrealQuarter]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealQuarter]
       norm_num
   | y + 3 =>
       rw [condSndGivenFst_zero_apply]
@@ -414,7 +389,7 @@ theorem condSndGivenFst_one_apply (y : ℕ) :
       simpa using eighthMassDivHalf
   | 2 =>
       rw [condSndGivenFst_apply, joint_apply, fstMarginal_one]
-      simpa using quarterMassDivHalf
+      simpa using FairCoin.quarterMassDivHalf
   | 3 =>
       rw [condSndGivenFst_apply, joint_apply, fstMarginal_one]
       simpa using eighthMassDivHalf

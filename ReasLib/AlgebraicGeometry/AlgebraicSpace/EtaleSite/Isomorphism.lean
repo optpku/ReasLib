@@ -32,11 +32,10 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 variable {S : Scheme.{u}}
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The inverse of an étale isomorphism of algebraic spaces is étale. -/
 instance instEtale_inv_of_isIso {X Y : AlgebraicSpace S} (φ : X ⟶ Y)
     [IsIso φ] [Etale φ] : Etale (inv φ) := by
-  letI : IsIso (C := (Over S)ᵒᵖ ⥤ Type u)
+  let : IsIso (C := (Over S)ᵒᵖ ⥤ Type u)
       (CategoryTheory.inv (C := AlgebraicSpace S) φ) :=
     ⟨⟨φ, IsIso.inv_hom_id (C := AlgebraicSpace S) φ,
       IsIso.hom_inv_id (C := AlgebraicSpace S) φ⟩⟩
@@ -47,7 +46,6 @@ instance instEtale_inv_of_isIso {X Y : AlgebraicSpace S} (φ : X ⟶ Y)
     (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf ψ
       (CategoryTheory.inv (C := AlgebraicSpace S) φ)).mpr hψ
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The identity chart maps respect the structure maps after cancelling inverse restriction. -/
 private lemma etaleRestriction_comp_inv_w {X Y : AlgebraicSpace S} (φ : X ⟶ Y) [IsIso φ] [Etale φ] (U : smallEtaleSite X) :
     (ofOverFunctor S).map (𝟙 U.left) ≫ U.hom = ((etaleRestriction φ ⋙ etaleRestriction (inv φ)).obj U).hom ≫ 𝟙 X :=
@@ -79,7 +77,6 @@ def etaleRestriction_comp_inv {X Y : AlgebraicSpace S} (φ : X ⟶ Y) [IsIso φ]
     etaleRestriction φ ⋙ etaleRestriction (inv φ) ≅ 𝟭 (smallEtaleSite X) :=
   NatIso.ofComponents (etaleRestriction_comp_invComponent φ) (fun k => etaleRestriction_comp_inv_naturality φ k)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The identity chart maps respect the structure maps after cancelling inverse restriction. -/
 private lemma etaleRestriction_inv_comp_w {X Y : AlgebraicSpace S} (φ : X ⟶ Y) [IsIso φ] [Etale φ] (U : smallEtaleSite Y) :
     (ofOverFunctor S).map (𝟙 U.left) ≫ U.hom = ((etaleRestriction (inv φ) ⋙ etaleRestriction φ).obj U).hom ≫ 𝟙 Y :=

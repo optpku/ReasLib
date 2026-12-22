@@ -185,7 +185,7 @@ theorem liftingFunction_nonneg
   classical
   by_cases hz0 : z = 0
   · -- At the origin the lifting function is exactly `0`.
-    simpa [hz0, liftingFunction_zero]
+    simp [hz0, liftingFunction_zero]
   · -- Away from the origin, the supremum is taken over a set containing the value `0`.
     have hmem :
         (0 : ℝ) ∈
@@ -300,10 +300,10 @@ theorem liftingFunction_eq_of_mem_flatPiece
   let ρ := rho a lam
   have hμsucc : ∀ k : ℕ, μ (k + 1) = μ k + a k := by
     intro k
-    simpa [μ] using prefixSum_succ a k
+    simp [μ]
   have hρ_nonneg : ∀ k : ℕ, 0 ≤ ρ k := by
     intro k
-    simpa [ρ] using rho_nonneg a lam k
+    simp [ρ]
   have hz_left : μ h - lam < z := by
     have : μ h - lam + ρ h < z := hz.1
     linarith [hρ_nonneg h]
@@ -325,7 +325,7 @@ theorem liftingFunction_eq_of_mem_flatPiece
         simpa using hkMem
       by_cases hkh : k = h
       · subst k
-        simpa [μ, ρ, pieceValue, hz]
+        simp [μ, ρ, pieceValue, hz]
       · by_cases hlt : k < h
         · have hk_stage : μ (k + 1) ≤ μ h :=
             prefixSum_le_of_le ha_nonneg (Nat.succ_le_of_lt hlt) (Nat.le_of_lt hh)
@@ -336,7 +336,7 @@ theorem liftingFunction_eq_of_mem_flatPiece
               linarith
             · have hk_lt0 : a k - (a 0 - lam) < 0 := lt_of_not_ge hk_nonneg
               have hak_nonneg : 0 ≤ a k := ha_nonneg hk
-              simp [ρ, rho, hk_lt0.le]
+              simp [ρ, hk_lt0.le]
               exact hak_nonneg
           have hz_not_mem_S : z ∉ affinePiece μ ρ lam k := by
             intro hzS
@@ -355,8 +355,7 @@ theorem liftingFunction_eq_of_mem_flatPiece
                 linarith
               exact le_trans hzF.2 this
             linarith
-          simpa [pieceValue, hz_not_mem_F, hz_not_mem_S] using
-            (Nat.cast_nonneg h : (0 : ℝ) ≤ h)
+          simp [pieceValue, hz_not_mem_F, hz_not_mem_S]
         · have hgt : h < k := lt_of_le_of_ne (Nat.le_of_not_gt hlt) (by
             intro hEq
             apply hkh
@@ -374,8 +373,7 @@ theorem liftingFunction_eq_of_mem_flatPiece
               have hρk_nonneg : 0 ≤ ρ k := hρ_nonneg k
               linarith [hzF.1]
             exact not_lt_of_ge hz_stage hz_lower
-          simpa [pieceValue, hz_not_mem_F, hz_not_mem_S] using
-            (Nat.cast_nonneg h : (0 : ℝ) ≤ h)
+          simp [pieceValue, hz_not_mem_F, hz_not_mem_S]
   simpa [liftingFunction, hz0] using hsSup_le
 
 /-- For descending nonnegative prefix weights with `λ ≤ a₀` and `ρ₁ > 0`, the lifting value
@@ -402,10 +400,10 @@ theorem liftingFunction_eq_of_mem_affinePiece
   let ρ := rho a lam
   have hμsucc : ∀ k : ℕ, μ (k + 1) = μ k + a k := by
     intro k
-    simpa [μ] using prefixSum_succ a k
+    simp [μ]
   have hρ_nonneg : ∀ k : ℕ, 0 ≤ ρ k := by
     intro k
-    simpa [ρ] using rho_nonneg a lam k
+    simp [ρ]
   have hρ_le_weight : ∀ ⦃k : ℕ⦄, k < t → ρ k ≤ a k := by
     intro k hk
     by_cases hk_nonneg : 0 ≤ a k - (a 0 - lam)
@@ -414,7 +412,7 @@ theorem liftingFunction_eq_of_mem_affinePiece
       linarith
     · have hk_lt0 : a k - (a 0 - lam) < 0 := lt_of_not_ge hk_nonneg
       have hak_nonneg : 0 ≤ a k := ha_nonneg hk
-      simp [ρ, rho, hk_lt0.le]
+      simp [ρ, hk_lt0.le]
       exact hak_nonneg
   have hρh_le : ρ h ≤ ρ 1 := by
     simpa [ρ] using rho_antitone ha_desc h1 hh
@@ -455,7 +453,7 @@ theorem liftingFunction_eq_of_mem_affinePiece
         simpa using hkMem
       by_cases hkh : k = h
       · subst k
-        simpa [μ, ρ, pieceValue, hz_not_mem_F_h, h1, hz]
+        simp [μ, ρ, pieceValue, hz_not_mem_F_h, h1, hz]
       · by_cases hlt : k < h
         · have hk_stage : μ (k + 1) ≤ μ h :=
             prefixSum_le_of_le ha_nonneg (Nat.succ_le_of_lt hlt) (Nat.le_of_lt hh)
@@ -466,7 +464,7 @@ theorem liftingFunction_eq_of_mem_affinePiece
               linarith
             · have hk_lt0 : a k - (a 0 - lam) < 0 := lt_of_not_ge hk_nonneg
               have hak_nonneg : 0 ≤ a k := ha_nonneg hk
-              simp [ρ, rho, hk_lt0.le]
+              simp [ρ, hk_lt0.le]
               exact hak_nonneg
           have hz_not_mem_S : z ∉ affinePiece μ ρ lam k := by
             intro hzS
@@ -558,8 +556,7 @@ theorem stageStart_add_le
       prefixSum a (k + 1) - a 0 :=
     prefixSum_tail_le_shifted ha_desc h1 hkt
   have hρ_lower : a k - (a 0 - lam) ≤ rho a lam k := by
-    simpa [rho] using
-      (le_max_right (0 : ℝ) (a k - (a 0 - lam)))
+    simp [rho]
   -- Rewrite the shifted block and absorb the `a k - (a₀ - λ)` term into `ρ k`.
   rw [prefixSum_succ a k] at htail
   linarith
@@ -658,7 +655,7 @@ theorem mem_piece_of_Ioc
     subst j
     left
     have hρ0 : ρ 0 = lam := by
-      simp [ρ, rho, hlam_pos.le]
+      simp [ρ, hlam_pos.le]
     -- The first piece starts at `0` because `ρ₀ = λ`.
     have hz_lower : μ 0 - lam + ρ 0 < z := by
       simpa [μ, hρ0] using hz0
@@ -858,8 +855,7 @@ theorem stageStart_add_rho1_le
       (t := t) (a := a) (lam := lam) ha_desc h1 k1 hkt
   have hρ_lower : a k - (a 0 - lam) ≤ rho a lam k := by
     -- The stage-`k` correction dominates the raw shifted weight by definition.
-    simpa [rho] using
-      (le_max_right (0 : ℝ) (a k - (a 0 - lam)))
+    simp [rho]
   -- Rewrite the shifted prefix endpoint and absorb the remaining scalar term into `ρ_k`.
   rw [prefixSum_succ a k] at htail
   linarith
@@ -1028,7 +1024,7 @@ theorem exists_stage_representation
     · have hcut_le :
           μ h - lam + ρ h ≤ μ (h + 1) - lam := by
         have hμsucc : μ (h + 1) = μ h + a h := by
-          simpa [μ] using prefixSum_succ a h
+          simp [μ]
         rw [hμsucc]
         linarith [rho_le_weight (t := t) (a := a) (lam := lam) ha_nonneg hlam_le_a0 hh]
       have hgS :
@@ -1243,18 +1239,16 @@ theorem liftingFunction_superadditive_on_Icc
     dsimp [lam, coverExcess]
     linarith
   have hρ0 : ρ 0 = lam := by
-    simp [ρ, rho, hlam_pos.le]
+    simp [ρ, hlam_pos.le]
   have hmu1_lam_pos : 0 < μ 1 - lam := by
     exact lt_of_lt_of_le hrho1_pos hmu1'
   intro u v hu hv huv
   by_cases hu0 : u = 0
   · -- The origin branch is immediate because `g 0 = 0`.
-    simpa [hu0, liftingFunction_zero, add_comm, add_left_comm, add_assoc] using
-      (le_rfl : liftingFunction t μ ρ lam v ≤ liftingFunction t μ ρ lam v)
+    simp [hu0, liftingFunction_zero, add_comm]
   by_cases hv0 : v = 0
   · -- The symmetric origin branch is the same calculation with `u` and `v` swapped.
-    simpa [hv0, liftingFunction_zero, add_comm, add_left_comm, add_assoc] using
-      (le_rfl : liftingFunction t μ ρ lam u ≤ liftingFunction t μ ρ lam u)
+    simp [hv0, liftingFunction_zero, add_comm]
   rcases
       exists_stage_representation
         (t := t) (a := a) (b := b) ht0 ha_nonneg ha_desc hlam_le_a0 hcover_sum hrho1_pos hu hu0 with

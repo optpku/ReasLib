@@ -208,6 +208,7 @@ public theorem wassersteinDistance_eq_sSup_lipschitz_of_integrableDist
 
 variable [BoundedSpace E]
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a bounded space, a real-valued `1`-Lipschitz function is
 uniformly bounded by its value at one anchor plus the diameter of the space. -/
 private theorem lipschitz_norm_le_anchor_add_diam
@@ -233,6 +234,7 @@ private theorem lipschitz_norm_le_anchor_add_diam
     _ = ‖f x₀‖ + Metric.diam (Set.univ : Set E) := by
       simp [C, add_comm]
 
+omit [MeasurableSpace E] [BorelSpace E] [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a bounded space, every real-valued `1`-Lipschitz function has
 bounded range. -/
 private theorem lipschitz_isBounded_range
@@ -250,6 +252,7 @@ private def boundedContinuousOfLipschitz
     (x₀ : E) (f : E → ℝ) (hf : LipschitzWith 1 f) : E →ᵇ ℝ :=
   ⟨⟨f, hf.continuous⟩, Metric.isBounded_range_iff.1 (lipschitz_isBounded_range x₀ hf)⟩
 
+omit [CompleteSpace E] [SecondCountableTopology E] in
 /-- On a bounded space, every real-valued `1`-Lipschitz function is
 integrable against every probability measure. -/
 private theorem lipschitz_integrable_of_boundedSpace
@@ -341,7 +344,7 @@ public theorem wassersteinDistance_eq_sSup_lipschitz
             ∫ x, f x ∂(P : Measure E) - ∫ x, f x ∂(Q : Measure E) := by
         linarith
       exact ⟨g, by simp [g], hgLip, hdiff.symm⟩
-  simpa [hset]
+  simp [hset]
 
 /-- The bounded-continuous-function version of the
 Kantorovich--Rubinstein dual formula on a bounded Polish metric space. -/
@@ -369,6 +372,6 @@ public theorem wassersteinDistance_eq_sSup_boundedContinuous_lipschitz
       exact ⟨g, by simpa [g, boundedContinuousOfLipschitz] using hfLip, rfl⟩
     · rintro ⟨f, hfLip, rfl⟩
       exact ⟨fun x ↦ f x, by simpa using hfLip, rfl⟩
-  simpa [hset]
+  simp [hset]
 
 end ProbabilityTheory

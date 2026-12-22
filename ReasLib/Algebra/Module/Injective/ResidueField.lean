@@ -106,12 +106,12 @@ over its residue field. -/
 instance instFiniteDimensionalLinearMapResidueFieldSelf
     [IsArtinianRing A] [Module.Injective A A] :
     FiniteDimensional (ResidueField A) (ResidueField A →ₗ[A] A) := by
-  letI : IsScalarTower A (ResidueField A) (ResidueField A →ₗ[A] A) :=
+  let : IsScalarTower A (ResidueField A) (ResidueField A →ₗ[A] A) :=
     ⟨fun a c f ↦ by
       ext x
       change f ((a • c) * x) = a • f (c * x)
       rw [smul_mul_assoc, map_smul]⟩
-  haveI : Module.Finite A (ResidueField A →ₗ[A] A) := inferInstance
+  have : Module.Finite A (ResidueField A →ₗ[A] A) := inferInstance
   exact Module.Finite.of_restrictScalars_finite A (ResidueField A) _
 
 /-- The residue-field dual of a self-injective Artinian local ring has dimension one
@@ -120,7 +120,7 @@ theorem finrank_linearMap_residueField_self_eq_one
     [IsArtinianRing A] [Module.Injective A A] :
     Module.finrank (ResidueField A) (ResidueField A →ₗ[A] A) = 1 := by
   obtain ⟨I, hI⟩ := IsAtomic.exists_atom (α := Submodule A A)
-  haveI : IsSimpleModule A I := isSimpleModule_iff_isAtom.mpr hI
+  have : IsSimpleModule A I := isSimpleModule_iff_isAtom.mpr hI
   obtain ⟨m, hm, ⟨e⟩⟩ := isSimpleModule_iff_quot_maximal.mp
     (inferInstance : IsSimpleModule A I)
   have hm' : m = maximalIdeal A := eq_maximalIdeal hm

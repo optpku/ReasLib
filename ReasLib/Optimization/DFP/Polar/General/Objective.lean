@@ -34,10 +34,6 @@ theorem norm_point_sq (p : Parameters) (k : ℕ) : ‖p.point k‖ ^ 2 = p.radiu
   rw [p.point_def, norm_smul, Real.norm_eq_abs, PointGeometry.polarUnit_norm,
     mul_one, sq_abs]
 
-/-- The actual point norm is its positive
-tail-product radius. -/
-alias norm_point := _root_.DFP.Polar.General.Parameters.point_norm
-
 /-- Interpolation at the unchanged actual
 points realizes the exact prescribed objective values, gradients and Hessians. -/
 theorem objective_endpoints (p : Parameters) (κ : ℝ)
@@ -415,10 +411,6 @@ theorem ObjectiveEstimates.no_higherHolder_initialLevelSet {p : Parameters} {κ 
     hc hU hβ' hβ'nonneg (evenStep_pos p κ h.geometry) hupper p.correction_even hcoefficient
   rwa [← p.objective_def] at hnot
 
-/-- The actual polar points coincide
-with the generic geometric points at their unchanged radii and angles. -/
-alias points_eq_geometry := _root_.DFP.Polar.General.ActualGeometry.point_eq_polarPoint
-
 /-- The perturbation Hessian norm equals
 the actual objective's Hessian deviation from identity. -/
 theorem norm_perturbationHessian_eq (p : Parameters) (κ : ℝ)
@@ -552,7 +544,7 @@ theorem gradientNorm_tendsto_one {p : Parameters} {j0 : ℕ} {N M B K c U κ ε 
         (p.withStartIndex j0).zeta k * (p.withStartIndex j0).radius k := by
     rw [(hobjective.endpoints k).2.1, Parameters.gradients_def, norm_smul,
       Real.norm_eq_abs, abs_of_pos ((p.withStartIndex j0).zeta_pos k),
-      norm_point _ k (zero_lt_one.trans (hr.radii.above_one k)).le]
+      Parameters.point_norm _ k (zero_lt_one.trans (hr.radii.above_one k)).le]
   simpa only [funext hnorm, one_mul] using hzeta.mul hr.radii.tendsto_one
 
 /-- The actual geometric separation and
@@ -582,9 +574,9 @@ theorem interpolationGeometry_of_source_separation (p : Parameters)
     exact Geometry.supportBalls_disjoint_of_separation
       (fun k ↦ scale_nonneg p.beta p.startIndex (k / 2)) hκ.le hκsep hsepDistance
   · exact hradius.congr' (Filter.Eventually.of_forall
-      (fun k ↦ (norm_point p k (zero_le_one.trans (hr k))).symm))
+      (fun k ↦ (p.point_norm k (zero_le_one.trans (hr k))).symm))
   · intro k
-    rw [p.supportRadius_def, norm_point p k (zero_le_one.trans (hr k))]
+    rw [p.supportRadius_def, p.point_norm k (zero_le_one.trans (hr k))]
     exact Geometry.radius_margin_of_power_lower hβ hstart hκ.le hκmargin hradial k
   · simp only [p.supportRadius_def]
     exact Geometry.coefficient_div_radius_tendsto_zero

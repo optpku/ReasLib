@@ -92,9 +92,9 @@ private theorem meridianLongitude_norm_mul_cos (x : (Metric.sphere (0 : Euclidea
   dsimp
   by_cases hα : Complex.arg (x.1 0 + x.1 1 * Complex.I) < 0
   · rw [meridianLongitude, ite_eq_left hα, Real.cos_add_pi]
-    simpa [hα] using Complex.norm_mul_cos_arg (x.1 0 + x.1 1 * Complex.I)
+    simp [hα]
   · rw [meridianLongitude, ite_eq_right hα]
-    simpa [hα] using Complex.norm_mul_cos_arg (x.1 0 + x.1 1 * Complex.I)
+    simp [hα]
 
 /-- The longitude branch only flips the planar sine by a sign. -/
 private theorem meridianLongitude_norm_mul_sin (x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
@@ -106,9 +106,9 @@ private theorem meridianLongitude_norm_mul_sin (x : (Metric.sphere (0 : Euclidea
   dsimp
   by_cases hα : Complex.arg (x.1 0 + x.1 1 * Complex.I) < 0
   · rw [meridianLongitude, ite_eq_left hα, Real.sin_add_pi]
-    simpa [hα] using Complex.norm_mul_sin_arg (x.1 0 + x.1 1 * Complex.I)
+    simp [hα]
   · rw [meridianLongitude, ite_eq_right hα]
-    simpa [hα] using Complex.norm_mul_sin_arg (x.1 0 + x.1 1 * Complex.I)
+    simp [hα]
 
 /-- The longitude-normalized meridian projection equals the signed
 planar norm. -/
@@ -123,13 +123,12 @@ private theorem meridianProjection_eq_signed_norm (x : (Metric.sphere (0 : Eucli
   let z : ℂ := x.1 0 + x.1 1 * Complex.I
   let α : ℝ := Complex.arg z
   have hx0 : x.1 0 = ‖z‖ * Real.cos α := by
-    simpa [z, α] using (Complex.norm_mul_cos_arg z).symm
+    simp [z, α]
   have hx1 : x.1 1 = ‖z‖ * Real.sin α := by
-    simpa [z, α] using (Complex.norm_mul_sin_arg z).symm
+    simp [z, α]
   have hz :
       ((‖z‖ * Real.cos α : ℝ) : ℂ) + (‖z‖ * Real.sin α : ℝ) * Complex.I = z := by
-    simpa [z, α, mul_add, add_comm, add_left_comm, add_assoc, mul_comm, mul_left_comm, mul_assoc]
-      using (Complex.norm_mul_cos_add_sin_mul_I z)
+    simp [z, α, add_comm, mul_comm]
   have hznorm :
       ‖((↑(‖z‖ * Real.cos α) : ℂ) + (↑(‖z‖ * Real.sin α) : ℂ) * Complex.I)‖ = ‖z‖ := by
     simpa using congrArg norm hz
@@ -165,7 +164,7 @@ private theorem signedMeridianComplex_norm_one (x : (Metric.sphere (0 : Euclidea
   -- `x₀^2 + x₁^2 + x₂^2 = 1`, then compute the complex norm square directly.
   dsimp
   have hsphere : ‖(x : (EuclideanSpace ℝ (Fin 3)))‖ = 1 := by
-    simpa [Metric.mem_sphere, dist_eq_norm, sub_zero] using x.2
+    simp
   have hsum : x.1 0 ^ 2 + x.1 1 ^ 2 + x.1 2 ^ 2 = 1 := by
     have hnormsq : ‖(x : (EuclideanSpace ℝ (Fin 3)))‖ ^ 2 = 1 := by
       nlinarith [hsphere]
@@ -237,12 +236,12 @@ private theorem meridianLatitude_trig (x : (Metric.sphere (0 : EuclideanSpace �
     simpa [w, z, α] using signedMeridianComplex_norm_one x
   constructor
   · have hcos : ‖w‖ * Real.cos (Complex.arg w) = if α < 0 then -‖z‖ else ‖z‖ := by
-      simpa [w, Complex.add_re, Complex.mul_re, Complex.I_re] using Complex.norm_mul_cos_arg w
+      simp [w, Complex.add_re, Complex.mul_re, Complex.I_re]
     rw [hlat]
     rw [hnorm, one_mul] at hcos
     simpa [z, α] using hcos
   · have hsin : ‖w‖ * Real.sin (Complex.arg w) = x.1 2 := by
-      simpa [w, Complex.add_im, Complex.mul_im, Complex.I_im] using Complex.norm_mul_sin_arg w
+      simp [w, Complex.add_im, Complex.mul_im, Complex.I_im]
     rw [hlat]
     rw [hnorm, one_mul] at hsin
     simpa [z, α] using hsin
@@ -360,7 +359,7 @@ private theorem ofLongitudeLatitude_equatorialComplex (θ φ : ℝ) :
       (Real.cos φ : ℂ) * (Real.cos θ + Real.sin θ * Complex.I) := by
   -- Proof comment: unfold the coordinate formula once and collect the real and imaginary parts of
   -- the equatorial projection into the standard `cos θ + sin θ * I` factor.
-  simp [ofLongitudeLatitude, mul_add, add_mul, mul_comm, mul_left_comm, mul_assoc]
+  simp [ofLongitudeLatitude, mul_add, mul_comm, mul_left_comm]
 
 /-- The negative-`cos φ` branch of the equatorial complex is the same
 chart, rewritten with meridian angle `θ - π`. -/
@@ -377,7 +376,7 @@ private theorem ofLongitudeLatitude_equatorialComplex_sub_pi (θ φ : ℝ) :
         = (Real.cos φ : ℂ) * (Real.cos θ + Real.sin θ * Complex.I) := by
             rw [ofLongitudeLatitude_equatorialComplex]
     _ = (-Real.cos φ : ℂ) * (Real.cos (θ - Real.pi) + Real.sin (θ - Real.pi) * Complex.I) := by
-          simp [Real.cos_sub, Real.sin_sub, mul_add, add_mul, mul_comm, mul_left_comm, mul_assoc]
+          simp [Real.cos_sub, Real.sin_sub, mul_add, mul_comm, mul_left_comm]
 
 /-- Once the longitude is fixed to `θ`, the meridian complex reduces
 to the standard `cos φ + sin φ * I` normal form. -/
@@ -492,8 +491,7 @@ theorem injOn_meridianConeMap :
   have hp0 : 0 < p 0 := hp.1.1
   have hq0 : 0 < q 0 := hq.1.1
   have hnormEarthPoint (u v : ℝ) : ‖(ofLongitudeLatitude u v : (EuclideanSpace ℝ (Fin 3)))‖ = 1 := by
-    simpa [Metric.mem_sphere, dist_eq_norm, sub_zero] using
-      (ofLongitudeLatitude u v).2
+    simp
   have hpNorm : ‖meridianConeMap p‖ = p 0 := by
     rw [meridianConeMap, norm_smul, hnormEarthPoint]
     simp [Real.norm_eq_abs, abs_of_pos hp0]
@@ -713,36 +711,30 @@ theorem hasFDerivAt_meridianConeMap (p : (EuclideanSpace ℝ (Fin 3))) :
       have hcoord :
           ((Matrix.toEuclideanLin (meridianConeJacobian p) q).ofLp 0) =
             Matrix.mulVec (meridianConeJacobian p) q.ofLp 0 := by
-        simpa using
-          congrArg (fun x : Fin 3 → ℝ ↦ x 0)
-            (Matrix.ofLp_toEuclideanLin_apply (meridianConeJacobian p) q)
+        simp
       rw [hcoord]
       dsimp [rows, coord]
-      simp [meridianConeJacobian, Matrix.mulVec, Fin.sum_univ_three, Matrix.vecHead,
+      simp [meridianConeJacobian, Matrix.mulVec, Matrix.vecHead,
         Matrix.vecTail]
       ring_nf
     · change rows 1 q = ((Matrix.toEuclideanLin (meridianConeJacobian p) q).ofLp 1)
       have hcoord :
           ((Matrix.toEuclideanLin (meridianConeJacobian p) q).ofLp 1) =
             Matrix.mulVec (meridianConeJacobian p) q.ofLp 1 := by
-        simpa using
-          congrArg (fun x : Fin 3 → ℝ ↦ x 1)
-            (Matrix.ofLp_toEuclideanLin_apply (meridianConeJacobian p) q)
+        simp
       rw [hcoord]
       dsimp [rows, coord]
-      simp [meridianConeJacobian, Matrix.mulVec, Fin.sum_univ_three, Matrix.vecHead,
+      simp [meridianConeJacobian, Matrix.mulVec, Matrix.vecHead,
         Matrix.vecTail]
       ring_nf
     · change rows 2 q = ((Matrix.toEuclideanLin (meridianConeJacobian p) q).ofLp 2)
       have hcoord :
           ((Matrix.toEuclideanLin (meridianConeJacobian p) q).ofLp 2) =
             Matrix.mulVec (meridianConeJacobian p) q.ofLp 2 := by
-        simpa using
-          congrArg (fun x : Fin 3 → ℝ ↦ x 2)
-            (Matrix.ofLp_toEuclideanLin_apply (meridianConeJacobian p) q)
+        simp
       rw [hcoord]
       dsimp [rows, coord]
-      simp [meridianConeJacobian, Matrix.mulVec, Fin.sum_univ_three, Matrix.vecHead,
+      simp [meridianConeJacobian, Matrix.mulVec, Matrix.vecHead,
         Matrix.vecTail]
   exact hChart ▸ hDerivEq ▸
     ((e.symm : (Fin 3 → ℝ) →L[ℝ] (EuclideanSpace ℝ (Fin 3))).hasFDerivAt.comp p hDerivG)
@@ -759,9 +751,7 @@ theorem abs_det_toEuclideanLin_meridianConeJacobian (p : (EuclideanSpace ℝ (Fi
       (meridianConeJacobian p).det
     rw [Matrix.toEuclideanLin, Matrix.toLpLin_eq_toLin (p := (2 : ℝ≥0∞)) (q := (2 : ℝ≥0∞))
       (R := ℝ)]
-    simpa using
-      (LinearMap.det_toLin (PiLp.basisFun (2 : ℝ≥0∞) ℝ (Fin 3))
-        (f := meridianConeJacobian p))
+    simp
   rw [hdet, abs_det_meridianConeJacobian]
 
 end

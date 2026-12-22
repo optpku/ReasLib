@@ -251,7 +251,7 @@ theorem heatD2Convolution_comm (t : ℝ) (v w : V) (f : V → F) (x : V) :
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
   [BorelSpace V] [Nontrivial V] [NormedSpace ℝ F] [CompleteSpace F] in
-private theorem holder_half_bound {K : ℝ≥0} {f : V → F}
+protected theorem Internal.heatKernel_holder_half_bound {K : ℝ≥0} {f : V → F}
     (hf : HolderWith K (1 / 2 : ℝ≥0) f) (x y : V) :
     ‖f (x - y) - f x‖ ≤ (K : ℝ) * Real.sqrt ‖y‖ := by
   have hxy : dist (x - y) x = ‖y‖ := by
@@ -273,7 +273,7 @@ private theorem cancel_bound {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
         = ‖heatD2 t v w y‖ * ‖f (x - y) - f x‖ := by
           rw [norm_smul, Real.norm_eq_abs]
     _ ≤ ‖heatD2 t v w y‖ * ((K : ℝ) * Real.sqrt ‖y‖) :=
-      mul_le_mul_of_nonneg_left (holder_half_bound hf x y) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (Internal.heatKernel_holder_half_bound hf x y) (norm_nonneg _)
     _ ≤ (‖v‖ * ‖w‖ * heatD2Maj t y) *
         ((K : ℝ) * Real.sqrt ‖y‖) := by
       gcongr

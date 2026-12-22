@@ -343,7 +343,7 @@ theorem maximumIndepSet_card_eq_minimumEdgeCover_card [Finite V]
       exact_mod_cast hNatEnat
     calc
       M.edgeSet.ncard = ((↑S : Set V)ᶜ).ncard := hNat
-      _ = Nat.card V - S.card := by simpa using Set.ncard_compl (↑S : Set V)
+      _ = Nat.card V - S.card := by simp
   have hCandidate_le_S :
       (edgeFamilySubgraph G (completionEdgeFamily M hNoIsolated)).edgeSet.ncard ≤ S.card := by
     rw [hCandidateCard]

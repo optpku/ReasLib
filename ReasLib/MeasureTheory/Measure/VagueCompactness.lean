@@ -253,9 +253,9 @@ theorem isSeqCompact_subprobability_vague :
   -- Add the missing mass at infinity, extract a weakly convergent subsequence, and pull back
   -- the limit. Compactly supported tests extend continuously by zero at infinity.
   -- Local instance justification (defeq pin): the encoding and recovery share the exact Borel σ-algebra of this compactification.
-  letI : MeasurableSpace (OnePoint E) := borel (OnePoint E)
+  let : MeasurableSpace (OnePoint E) := borel (OnePoint E)
   -- Local instance justification (defeq pin): the chosen σ-algebra is definitionally Borel for the given compactification topology.
-  letI : BorelSpace (OnePoint E) := ⟨rfl⟩
+  let : BorelSpace (OnePoint E) := ⟨rfl⟩
   let Qs : ℕ → ProbabilityMeasure (OnePoint E) :=
     fun n ↦ subProbabilityToOnePointProbability (μs n) (hμs_subprob n)
   obtain ⟨Q, φ, hφ, hQφ⟩ := SeqCompactSpace.tendsto_subseq Qs

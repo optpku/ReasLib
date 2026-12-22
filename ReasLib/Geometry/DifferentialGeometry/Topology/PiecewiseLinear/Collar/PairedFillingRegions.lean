@@ -27,7 +27,7 @@ theorem paired_filling_model_regions_of_cell_contacts
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
     (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![J₀, J₁] k)
     (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
       u '' C k ∩ As)

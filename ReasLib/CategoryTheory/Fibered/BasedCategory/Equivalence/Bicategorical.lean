@@ -111,10 +111,7 @@ theorem isEquivalence_iff_exists_equivalence (F : X ⥤ᵇ Y) :
 /- The forward witness uses mathlib's unit-preserving adjointification; the reverse direction
 forgets the triangle identity through `hom.isEquivalence`. -/
 
-/-- Typeclass bridge from a bicategorical equivalence to the property carried by its forward
-`1`-morphism. -/
-instance homIsEquivalence (e : X ≌ Y) :
-    e.hom.IsEquivalence := hom.isEquivalence e
+attribute [instance] CategoryTheory.BasedFunctor.hom.isEquivalence
 
 /-- Typeclass bridge from a bicategorical equivalence to the property carried by its inverse
 `1`-morphism. -/

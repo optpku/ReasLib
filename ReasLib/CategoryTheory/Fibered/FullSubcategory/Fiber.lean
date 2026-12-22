@@ -31,7 +31,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.ObjectProperty.Fiber
 
-open Functor
+open _root_.CategoryTheory.Functor
 open Functor.Fiber
 
 variable {C : Type u₁} {X : Type u₂} [Category.{v₁} C] [Category.{v₂} X]

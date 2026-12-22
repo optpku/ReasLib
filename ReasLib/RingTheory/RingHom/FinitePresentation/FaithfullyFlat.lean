@@ -147,7 +147,7 @@ theorem presentation_dimension : (presentation R P).dimension = P.dimension := b
 omit [Algebra R A] [Algebra R B] [IsScalarTower R A B] in
 /-- Dimension zero supplies genuine native étaleness and its finite presentation. -/
 theorem etale (hP : P.dimension = 0) : Etale (CoefficientRing R P) (Model R P) := by
-  letI := (presentation R P).isStandardSmoothOfRelativeDimension
+  let := (presentation R P).isStandardSmoothOfRelativeDimension
     ((presentation_dimension R P).trans hP)
   infer_instance
 
@@ -163,21 +163,21 @@ private theorem mem_range_comap_baseChange
     p ∈ Set.range (PrimeSpectrum.comap (algebraMap S (S ⊗[T] D))) := by
   let r := PrimeSpectrum.comap (algebraMap T S) p
   let e := Ideal.ResidueField.mapₐ r.asIdeal p.asIdeal (Algebra.ofId T S) rfl
-  letI : Algebra r.asIdeal.ResidueField p.asIdeal.ResidueField := e.toAlgebra
-  letI : IsScalarTower T r.asIdeal.ResidueField p.asIdeal.ResidueField :=
+  let : Algebra r.asIdeal.ResidueField p.asIdeal.ResidueField := e.toAlgebra
+  let : IsScalarTower T r.asIdeal.ResidueField p.asIdeal.ResidueField :=
     IsScalarTower.of_algebraMap_eq' e.comp_algebraMap.symm
-  letI : Nontrivial (r.asIdeal.ResidueField ⊗[T] D) :=
+  let : Nontrivial (r.asIdeal.ResidueField ⊗[T] D) :=
     (PrimeSpectrum.nontrivial_iff_mem_rangeComap r).mpr hp
-  letI : Module.FaithfullyFlat r.asIdeal.ResidueField p.asIdeal.ResidueField := inferInstance
-  letI : Nontrivial
+  let : Module.FaithfullyFlat r.asIdeal.ResidueField p.asIdeal.ResidueField := inferInstance
+  let : Nontrivial
       (p.asIdeal.ResidueField ⊗[r.asIdeal.ResidueField] (r.asIdeal.ResidueField ⊗[T] D)) :=
     inferInstance
   let e₁ := Algebra.TensorProduct.cancelBaseChange T r.asIdeal.ResidueField
     p.asIdeal.ResidueField p.asIdeal.ResidueField D
-  letI : Nontrivial (p.asIdeal.ResidueField ⊗[T] D) := e₁.symm.toEquiv.nontrivial
+  let : Nontrivial (p.asIdeal.ResidueField ⊗[T] D) := e₁.symm.toEquiv.nontrivial
   let e₂ := Algebra.TensorProduct.cancelBaseChange T S
     p.asIdeal.ResidueField p.asIdeal.ResidueField D
-  letI : Nontrivial (p.asIdeal.ResidueField ⊗[S] (S ⊗[T] D)) := e₂.toEquiv.nontrivial
+  let : Nontrivial (p.asIdeal.ResidueField ⊗[S] (S ⊗[T] D)) := e₂.toEquiv.nontrivial
   exact (PrimeSpectrum.nontrivial_iff_mem_rangeComap p).mp inferInstance
 
 private abbrev GoodElement (T D : Type*) [CommRing T] [CommRing D] [Algebra T D] :=
@@ -326,17 +326,17 @@ private theorem finitePresentation_of_faithfulTensor
   let γ : D →ₐ[R] B :=
     (e.toAlgHom.restrictScalars R).comp
       ((Algebra.TensorProduct.includeRight (R := T) (A := A) (B := D)).restrictScalars R)
-  letI : Algebra D B := γ.toAlgebra
-  letI : IsScalarTower R D B := IsScalarTower.of_algebraMap_eq' γ.comp_algebraMap.symm
+  let : Algebra D B := γ.toAlgebra
+  let : IsScalarTower R D B := IsScalarTower.of_algebraMap_eq' γ.comp_algebraMap.symm
   let eD : D ⊗[T] A ≃ₐ[D] B :=
     AlgEquiv.ofRingEquiv
       (f := (Algebra.TensorProduct.comm T D A).toRingEquiv.trans e.toRingEquiv)
       (by intro d; rfl)
-  letI : Algebra.FinitePresentation D B :=
+  let : Algebra.FinitePresentation D B :=
     Algebra.FinitePresentation.of_restrict_scalars_finitePresentation R D B
-  letI : Algebra.FinitePresentation D (D ⊗[T] A) :=
+  let : Algebra.FinitePresentation D (D ⊗[T] A) :=
     Algebra.FinitePresentation.equiv eD.symm
-  letI : Algebra.FinitePresentation T A :=
+  let : Algebra.FinitePresentation T A :=
     Algebra.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat D
   exact Algebra.FinitePresentation.trans R T A
 

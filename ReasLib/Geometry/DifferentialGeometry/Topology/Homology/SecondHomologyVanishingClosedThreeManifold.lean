@@ -84,8 +84,6 @@ theorem
         x h,
     fun h => noncompactPoincareDualityTwoOne_of_subsingleton⟩
 
-alias subsingleton_integralSingularHomology_two_sphereThree_of_noncompactPoincareDuality := _root_.DifferentialGeometry.Topology.subsingleton_integralSingularHomology_two_sphereThree
-
 theorem not_subsingleton_integralSingularHomology_two_sphereTwoTimesCircleModelCopy :
     ¬ Subsingleton (integralSingularHomology 2 sphereTwoTimesCircleModelCopy.Q) := by
   intro h

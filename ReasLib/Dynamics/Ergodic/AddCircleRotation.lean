@@ -95,7 +95,7 @@ private theorem iterate_precompose_apply {τ : C(UnitAddCircle, UnitAddCircle)}
       -- Proof comment: one more precomposition step just appends one more iterate of `τ`.
       rw [Function.iterate_succ_apply', ContinuousMap.comp_apply]
       rw [iterate_precompose_apply (τ := τ) f k]
-      simpa using congrArg f ((Function.Commute.self_iterate τ k).eq x).symm
+      simp
 
 /-- The function-space Birkhoff averages for precomposition by `τ`
 evaluate to the usual scalar Birkhoff averages along the orbit of `τ`. -/
@@ -136,7 +136,7 @@ private theorem tendsto_geomAverage_zero_of_ne_one {ζ : ℂ} (hζ : ζ ≠ 1) (
   · calc
       ‖((Finset.sum (Finset.range N) fun i ↦ ζ ^ i) / (N : ℂ))‖
           = ‖Finset.sum (Finset.range N) (fun i ↦ ζ ^ i)‖ / N := by
-              simp [norm_div]
+              simp
       _ ≤ (2 * ‖(ζ - 1)⁻¹‖) / N := by
             refine div_le_div_of_nonneg_right ?_ (by positivity)
             calc
@@ -208,7 +208,7 @@ private theorem birkhoffAverage_precompose_smul {τ : C(UnitAddCircle, UnitAddCi
             ext x
             simp [Function.iterate_succ_apply', ih]
       rw [birkhoffAverage, birkhoffAverage, birkhoffSum, birkhoffSum]
-      simpa [Finset.smul_sum, hIterSmul, smul_smul, mul_comm, mul_left_comm, mul_assoc]
+      simp [Finset.smul_sum, hIterSmul, smul_smul, mul_comm]
 
 /-- For an irrational right translation of the unit circle, the Birkhoff averages
 of each Fourier mode converge in the continuous-map norm to its constant mean. -/
@@ -251,8 +251,8 @@ private theorem tendsto_birkhoffAverage_fourier {α : ℝ}
       intro N
       have hFourierZero : fourier (T := (1 : ℝ)) 0 = (1 : C(UnitAddCircle, ℂ)) := by
         ext x
-        simp [fourier_zero]
-      simpa [hFourierZero]
+        simp
+      simp [hFourierZero]
     exact (tendsto_congr' (Filter.Eventually.of_forall hFormula)).2 <| by
       rw [hmean]
       exact hfixed.tendsto_birkhoffAverage ℂ id
@@ -261,7 +261,7 @@ private theorem tendsto_birkhoffAverage_fourier {α : ℝ}
     have hζ : ζ ≠ 1 := fourier_step_ne_one_of_irrational hα hn
     have hζ_norm : ‖ζ‖ ≤ 1 := by
       rw [show ζ = Complex.exp (((2 * Real.pi * Complex.I) * ((n : ℝ) * α))) by
-          simp [ζ, fourier_coe_apply, mul_assoc, mul_left_comm, mul_comm]]
+          simp [ζ, mul_assoc, mul_left_comm, mul_comm]]
       simpa [mul_assoc, mul_left_comm, mul_comm] using
         (Complex.norm_exp_ofReal_mul_I (2 * Real.pi * ((n : ℝ) * α))).le
     have hFormula :
@@ -354,18 +354,17 @@ theorem tendsto_birkhoffAverage_rotation_complex {α : ℝ}
           | zero =>
               rfl
           | succ k ih =>
-              simpa [Function.iterate_succ_apply', ih]
+              simp [Function.iterate_succ_apply', ih]
         intro N
         rw [birkhoffAverage, birkhoffSum]
         by_cases hN : N = 0
         · simp [hN]
-        · simp [hIterZero, hN]
+        · simp [hIterZero]
       have hlimit_zero : limitMap 0 = 0 := by
         ext x
         simp [limitMap, mean]
       exact (tendsto_congr' (Filter.Eventually.of_forall hbirkhoff_zero)).2 <| by
-        simpa [hlimit_zero] using
-          (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (0 : C(UnitAddCircle, ℂ))) atTop (𝓝 0))
+        simp [hlimit_zero]
     add_mem' := by
       intro g h hg hh
       -- Proof comment: linearity in the initial condition lets us add convergent Birkhoff
@@ -421,7 +420,7 @@ theorem tendsto_birkhoffAverage_rotation_complex {α : ℝ}
         simpa [diffB, dist_eq_norm] using
           (BoundedContinuousFunction.norm_mkOfCompact (g - h))
       _ ≤ 1 * dist g h := by
-        simpa
+        simp
   have hlimit_cont : Continuous limitMap := by
     -- Proof comment: the limit function is the continuous constant-function embedding applied to
     -- the continuous mean functional.
@@ -447,7 +446,7 @@ theorem tendsto_birkhoffAverage_rotation_complex {α : ℝ}
       span_fourier_closure_eq_top (T := (1 : ℝ))
     simpa [hspan_top] using hclosure
   have hf_good : f ∈ good := by
-    simpa [hgood_top] using (show f ∈ (⊤ : Submodule ℂ C(UnitAddCircle, ℂ)) by simp)
+    simp [hgood_top]
   -- Proof comment: the closed-submodule argument gives the desired norm convergence directly in the
   -- ambient continuous-function space.
   simpa [good, limitMap] using hf_good

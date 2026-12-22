@@ -10,9 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -169,39 +167,8 @@ lemma covDeriv_unit_eval_eq_three
         (fun y : M =>
           (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace 3 I y from σ y)
             (unitZeroSec (I := I) (M := M) y))
-        x v := by
-  classical
-  rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 3
-    (LeviCivita (I := I) g) σ (unitZeroSec (I := I) (M := M)) x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitZeroSec (I := I) (M := M) y) x v) = 0 from
-    tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
-  rw [map_zero, sub_zero]
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma covDeriv_unit_eval_eq
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (σ : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun y : M => TensorRSSpace 0 s I y)⟯)
-    (x : M) (v : TangentSpace I x) :
-    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
-        tensorRSCovariantDerivative I M 0 s (LeviCivita (I := I) g)
-          (fun y : M => σ y) x v)
-        (unitZeroSec (I := I) (M := M) x) =
-      Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
-        (fun y : M =>
-          (show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace s I y from σ y)
-            (unitZeroSec (I := I) (M := M) y))
-        x v := by
-  classical
-  rw [tensorRSCovariantDerivative_apply (I := I) (M := M) 0 s
-    (LeviCivita (I := I) g) σ (unitZeroSec (I := I) (M := M)) x v]
-  rw [show (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g)
-        (fun y : M => unitZeroSec (I := I) (M := M) y) x v) = 0 from
-    tensor0SCovariantDerivative_unitZero_eq_zero (I := I) (M := M)
-      (LeviCivita (I := I) g) x v]
-  rw [map_zero, sub_zero]
+        x v :=
+  tensorRSCovariantDerivative_zeroS_unit_eval g 3 σ x v
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -460,7 +427,7 @@ lemma covApply_unit_eval_eq
             (unitZeroSec (I := I) (M := M) y)) := by
   funext y
   rw [covApply_apply, covApply_apply]
-  exact covDeriv_unit_eval_eq (I := I) (M := M) g t σ y (X y)
+  exact Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g t σ y (X y)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 lemma tensorSecondCovDeriv_covGrad_unit_eval
@@ -482,14 +449,14 @@ lemma tensorSecondCovDeriv_covGrad_unit_eval
   rw [tensorSecondCovDeriv_def]
   rw [sub_apply]
   congr 1
-  · have h1 := covDeriv_unit_eval_eq (I := I) (M := M) g (s + 1)
+  · have h1 := Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g (s + 1)
       (covApplyCovGradSectionCovariantTensor (I := I) (M := M) g s S hB) x (B x)
     simp only [covApplyCovGradSectionCovariantTensor_apply] at h1
     rw [h1]
     rw [covApply_unit_eval_eq (I := I) (M := M) g (s + 1)
       (covGrad (I := I) (M := M) g 0 s S).toSection B]
     rfl
-  · exact covDeriv_unit_eval_eq (I := I) (M := M) g (s + 1)
+  · exact Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g (s + 1)
       (covGrad (I := I) (M := M) g 0 s S).toSection x ((LeviCivita (I := I) g).toFun B x (B x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -527,7 +494,8 @@ theorem tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
     rw [tensorCovDerivAt_def (I := I) (M := M) g 0 (s + 1) GS x
       (tangentSpaceModelContinuousLinearEquiv (I := I) x (X x)),
       (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm_apply_apply]
-    exact covDeriv_unit_eval_eq (I := I) (M := M) g (s + 1) GS.toSection x (X x)]
+    exact Connection.tensorRSCovariantDerivative_zeroS_unit_eval
+      (I := I) (M := M) g (s + 1) GS.toSection x (X x)]
   rw [show Tensor0SSpace.eval
         ((Tensor0SNabla.tensor0SCovariantDerivative I M (s + 1) (LeviCivita (I := I) g)).toFun
           (unitGradFieldCovariantTensor (I := I) (M := M) g s S) x (X x))
@@ -576,7 +544,7 @@ theorem tensorSecondCovDeriv_eq_covGrad_succ_twoSlotEval
         covApply (tensorCov (I := I) g 0 s) Y (fun z : M => S.toSection z) y := fun y => rfl
     rw [show (covApply (tensorCov (I := I) g 0 s) Y (fun y : M => S.toSection y)) =
         (fun y : M => σ y) from funext (fun y => (hσapp y).symm)]
-    rw [covDeriv_unit_eval_eq (I := I) (M := M) g s σ x (X x)]
+    rw [Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g s σ x (X x)]
     refine congrArg (fun F : Π z : M, Tensor0SSpace s I z =>
       (Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)).toFun F x (X x)) ?_
     funext y

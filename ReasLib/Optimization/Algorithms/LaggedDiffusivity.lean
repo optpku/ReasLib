@@ -43,16 +43,6 @@ universe u v
 
 namespace LaggedDiffusivity
 
-/-- A sequence of lagged-diffusivity iterates starts at the prescribed vector `f0`. -/
-abbrev IsInitialized {ι : Type u} (f0 : ι → ℝ) (f : ℕ → ι → ℝ) : Prop :=
-  _root_.Optimization.IsInitialized f0 f
-
-/-- The zeroth iterate of a sequence initialized at `f0` equals `f0`. -/
-theorem IsInitialized.init_eq {ι : Type u} {f0 : ι → ℝ} {f : ℕ → ι → ℝ}
-    (h : IsInitialized f0 f) :
-    f 0 = f0 :=
-  h
-
 /-- At each iterate `f v`, the stored diffusion matrix `Lv v` equals the value of the
 diffusion rule `L` at `f v`. -/
 abbrev HasDiffusionAssignment {ι : Type u}

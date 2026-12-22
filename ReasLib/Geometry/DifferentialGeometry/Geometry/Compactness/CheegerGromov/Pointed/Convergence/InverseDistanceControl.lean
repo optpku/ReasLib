@@ -24,7 +24,7 @@ universe u uE uH
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem quadratic_comparison_of_relative_error
+protected theorem Internal.quadratic_comparison_of_relative_error
     {a b epsilon : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hepsilon : 0 < epsilon)
     (herror : |b - a| ≤ epsilon / (1 + epsilon) * a) :
     b ≤ (1 + epsilon) ^ 2 * a ∧ a ≤ (1 + epsilon) ^ 2 * b := by
@@ -126,13 +126,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-local instance pointedInverseDistanceTopology : TopologicalSpace L.M := L.topology
-local instance pointedInverseDistanceCharted : ChartedSpace H L.M := L.charted
-local instance pointedInverseDistanceSmooth : IsManifold I ∞ L.M := L.smooth
-local instance pointedInverseDistanceT2 : T2Space L.M := L.t2
-local instance pointedInverseDistanceSigmaCompact : SigmaCompactSpace L.M := L.sigmaCompact
-local instance pointedInverseDistanceTangentT2 : T2Space (TangentBundle I L.M) :=
-  L.t2TangentBundle
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2TangentBundle
 
 theorem exists_pointed_inverse_distance_control
     (C : MetricConvergenceData (I := I) Φ)
@@ -199,7 +198,7 @@ theorem exists_pointed_inverse_distance_control
       by_cases hv : mfderiv I I (F : L.M → (X.obj (subseq k)).M) x v = 0
       · simp [hv]
       · exact ((X.obj (subseq k)).metric.pos (F x) _ hv).le
-    exact quadratic_comparison_of_relative_error ha hb hepsilon ((hk0 k hk).2 x hx v)
+    exact Internal.quadratic_comparison_of_relative_error ha hb hepsilon ((hk0 k hk).2 x hx v)
   have hcomparison := inverse_distance_control_on_buffered_metric_ball
     L.metric (X.obj (subseq k)).metric F L.basepoint
     (by linarith : 1 ≤ 1 + epsilon) hrho (hcompact _) (hk0 k hk).1

@@ -29,8 +29,6 @@ variable [IsManifold I ∞ M]
 
 variable [IsManifold I 1 M]
 
-
-
 structure ShiSelfCoupledCutoff
     (G : MetricConnectionFamily (I := I) (M := M) Real)
     (T A B Dcoef : Real) (Theta : Real → M → Real) where
@@ -165,7 +163,7 @@ theorem bernstein_quadratic_le_at_max_of_selfCoupled_lowerSupport
       (fun y : M => low.phi t₀ y * F t₀ y) x₀ = 0 := by
     have hneg : gradientFun (I := I) (G.metric t₀)
         (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ = 0 :=
-      gradientFun_eq_zero_at_spatial_min (I := I) (G.metric t₀)
+      gradientFun_eq_zero_of_isLocalMin (I := I) (G.metric t₀)
         hspace_max.neg hprod_sp.self_of_nhds.neg
     have hrw : gradientFun (I := I) (G.metric t₀)
         (fun y : M => -(low.phi t₀ y * F t₀ y)) x₀ =
@@ -430,7 +428,6 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
       simp [hsupp]
     rw [cut.support_zero x hx, zero_mul]
     exact hZ0
-
 
 theorem bernstein_maximum_sq_of_selfCoupled_cutoff
     {G : MetricConnectionFamily (I := I) (M := M) Real}

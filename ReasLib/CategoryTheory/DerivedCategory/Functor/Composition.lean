@@ -109,12 +109,10 @@ noncomputable def mapHomotopyCategoryIso
   inv := NatTrans.mapHomotopyCategory e.inv (up ℤ)
   hom_inv_id := by
     rw [← NatTrans.mapHomotopyCategory_comp]
-    simpa using
-      congrArg (fun α ↦ NatTrans.mapHomotopyCategory α (up ℤ)) (Iso.hom_inv_id e)
+    simp
   inv_hom_id := by
     rw [← NatTrans.mapHomotopyCategory_comp]
-    simpa using
-      congrArg (fun α ↦ NatTrans.mapHomotopyCategory α (up ℤ)) (Iso.inv_hom_id e)
+    simp
 
 end HomotopyCategoryComp
 

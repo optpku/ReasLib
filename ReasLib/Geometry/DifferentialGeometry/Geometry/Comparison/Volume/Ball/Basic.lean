@@ -342,7 +342,6 @@ theorem coordBall_vol_ge
   rw [hA_image] at hge
   simpa [φ] using hge
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem coordBall_vol_ge_sc
     (g : SmoothRiemannianMetric I M) (p : M)
@@ -581,28 +580,9 @@ theorem exists_metricBall_vol_ge_sc_local
     (hsmall domainRadius_pos hR tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt hdens)
     (MeasureTheory.measure_mono (smallNormalBall_subset_metricBall (I := I) (M := M)))
 
-omit [T2Space M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma norm_le_sqrt_div_sqrt_coercive
-    (g : SmoothRiemannianMetric I M) (p : M) (x : E) :
-    ‖x‖ ≤ Real.sqrt (g.inner p x x) / Real.sqrt (metricCoerciveConst (I := I) g p) := by
-  have hc_pos : 0 < metricCoerciveConst (I := I) g p := metricCoerciveConst_pos (I := I) g p
-  have hsc_pos : 0 < Real.sqrt (metricCoerciveConst (I := I) g p) := Real.sqrt_pos.mpr hc_pos
-  have hcoerc : metricCoerciveConst (I := I) g p * ‖x‖ ^ 2 ≤ g.inner p x x :=
-    metricCoerciveConst_le (I := I) g p x
-  have hkey : Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ ≤
-      Real.sqrt (g.inner p x x) := by
-    have hlhs_eq : Real.sqrt (metricCoerciveConst (I := I) g p) * ‖x‖ =
-        Real.sqrt (metricCoerciveConst (I := I) g p * ‖x‖ ^ 2) := by
-      rw [Real.sqrt_mul hc_pos.le, Real.sqrt_sq (norm_nonneg x)]
-    rw [hlhs_eq]
-    exact Real.sqrt_le_sqrt hcoerc
-  rw [le_div_iff₀ hsc_pos, mul_comm]
-  exact hkey
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma sqrt_inner_le_opNorm_const
+protected lemma Internal.sqrt_inner_le_opNorm_const
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) :
     Real.sqrt (g.inner p x x) ≤
       (Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) * ‖x‖ := by
@@ -671,7 +651,8 @@ private lemma exists_basis_upper_const
   have hsqrt_nonneg :
       0 ≤ Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ :=
     Real.sqrt_nonneg _
-  exact (sqrt_inner_le_opNorm_const (I := I) g p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)).trans
+  exact (Internal.sqrt_inner_le_opNorm_const (I := I) g p
+    ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)).trans
     (mul_le_mul_of_nonneg_left (norm_basis_le_supBV (E := E) k)
       (by nlinarith))
 
@@ -690,7 +671,7 @@ private lemma exists_metric_upper_launch_const
   have hsqrt_nonneg :
       0 ≤ Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ :=
     Real.sqrt_nonneg _
-  exact (sqrt_inner_le_opNorm_const (I := I) g p w).trans
+  exact (Internal.sqrt_inner_le_opNorm_const (I := I) g p w).trans
     (mul_le_mul_of_nonneg_left hw_norm_le (by nlinarith))
 
 private lemma exists_pos_lt_mul_sq_le {S κ ρ : ℝ}
@@ -798,7 +779,7 @@ theorem metricBall_chartCtrl
           Real.sqrt (g.inner p w w) / Real.sqrt (metricCoerciveConst (I := I) g p) < R := by
         rw [hw_def]
         exact (div_lt_div_of_pos_right hv_sqrt_lt_s hsc_pos).trans hs_div_R
-      exact lt_of_le_of_lt (norm_le_sqrt_div_sqrt_coercive (I := I) g p w) hw_sqrt_div_lt
+      exact lt_of_le_of_lt (Internal.norm_le_sqrt_inner_div_sqrt_coercive (I := I) g p w) hw_sqrt_div_lt
     have hv_sqrt_lt_ρ₀ :
         Real.sqrt (g.inner p (v : E) (v : E)) < ρ₀ := by
       exact lt_trans hv_sqrt_lt_s (lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _))
@@ -880,7 +861,6 @@ theorem metricBall_vol_scale [PseudoMetricSpace M]
           (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
   simpa [modelHaar_ball (E := E) domainRadius_pos] using
     metricBall_vol_le (I := I) g p hB hR hball_meas hball_source hball_coord hJ
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricBall_vol_scale_density [PseudoMetricSpace M]
@@ -1077,7 +1057,6 @@ structure RadialCurveExtension
   eqOn : ∀ w ∈ Metric.ball (0 : E) R,
     Set.EqOn (gamma w) (radialCurve (I := I) g p w) (Set.Icc 0 b)
 
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma nonempty_radialCurveExtension
     (g : SmoothRiemannianMetric I M) (p : M) {R b : ℝ}
@@ -1137,7 +1116,6 @@ lemma radialCurveExtension_eventuallyEq
     ⟨by linarith [ht.1, heps], by linarith [ht.2, heps]⟩
   filter_upwards [isOpen_Ioo.mem_nhds htopen] with u hu
   exact D.eqOnNeighborhood w hw ⟨le_of_lt hu.1, le_of_lt hu.2⟩
-
 
 structure ExtendedRadialFrame
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -1231,7 +1209,6 @@ def radialFrameOfExt
     else 0
   else 0
 
-
 structure RadialFrameFamily
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M) (R b : ℝ) where
@@ -1255,7 +1232,6 @@ def radialFrameFamilyOfExtension
   decidableEq := Fd.decidableEq
   nonempty := Fd.nonempty
   frame := fun w i t => radialFrameOfExt (I := I) g D Fd w i t
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
@@ -1453,7 +1429,6 @@ lemma exists_radialFrameFamily_of_contMDiffAt
     simpa [D] using (hF w hw).2.2.2 t ht i.down j.down
   · intro w hw i t ht
     exact (hF w hw).2.1 i.down t ht
-
 
 structure RadialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
@@ -1925,7 +1900,6 @@ lemma exists_rm04_scale
     ∃ a : ℝ, RadialVolumeComparisonBounds (I := I) g p D ρ a K Rm Vb A B s := by
   obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
   exact ⟨a, H a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius⟩
-
 
 omit [T2Space M] [SigmaCompactSpace M] in
 lemma exists_rm04_pair_scale

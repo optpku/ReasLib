@@ -47,7 +47,7 @@ abbrev IsSquareZero (π : A ⟶ Q) : Prop :=
   ∀ U : Cᵒᵖ, sectionIdeal π U ^ 2 = ⊥
 
 /-- Restriction of the kernel ideal along a lift `l : B ⟶ A`, regarded as a `B`-module sheaf. -/
-abbrev restrict (π : A ⟶ Q) (l : B ⟶ A) : SheafOfModules (ringSheaf J B) :=
+abbrev restrict (π : A ⟶ Q) (l : B ⟶ A) : SheafOfModules (Sheaf.ringSheafOfComm B) :=
   (restrictionAlong l).obj (sheaf π)
 
 /-- The kernel-ideal inclusion after restriction of scalars along `l`. -/
@@ -104,10 +104,10 @@ unit-module sheaves. -/
 @[stacks 01UP "underlying additive difference",
   stacks 04BP "underlying additive difference"]
 noncomputable def additiveDifference (l l' : B ⟶ A) :
-    (SheafOfModules.toSheaf (ringSheaf J B)).obj (unitModule J B) ⟶
-      (SheafOfModules.toSheaf (ringSheaf J A)).obj (unitModule J A) :=
-  SheafOfModules.unitUnderlyingMap (ringSheafMap l') -
-    SheafOfModules.unitUnderlyingMap (ringSheafMap l)
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm B)).obj (unitModule J B) ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (unitModule J A) :=
+  SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap l') -
+    SheafOfModules.unitUnderlyingMap (Sheaf.ringSheafOfCommMap l)
 
 /-- The underlying additive difference acts sectionwise by subtraction in the target ring. -/
 @[simp, stacks 01UP "underlying additive difference on sections",
@@ -125,7 +125,7 @@ factors through the kernel ideal. -/
 theorem additiveDifference_comp_kernelMap (l l' : B ⟶ A) (π : A ⟶ Q)
     (h : l ≫ π = l' ≫ π) :
     additiveDifference l l' ≫
-        (SheafOfModules.toSheaf (ringSheaf J A)).map (KernelIdeal.map π) = 0 := by
+        (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).map (KernelIdeal.map π) = 0 := by
   ext U x
   let xB : B.obj.obj U := x
   change π.hom.app U ((additiveDifference l l').hom.app U xB) = 0
@@ -189,8 +189,8 @@ through the kernel ideal. -/
 noncomputable def differenceToKernel
     {α : R ⟶ B} {β : R ⟶ A} {π : A ⟶ Q} {f : B ⟶ Q}
     (l l' : Lift α β π f) :
-    (SheafOfModules.toSheaf (ringSheaf J B)).obj (unitModule J B) ⟶
-      (SheafOfModules.toSheaf (ringSheaf J A)).obj (KernelIdeal.sheaf π) :=
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm B)).obj (unitModule J B) ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm A)).obj (KernelIdeal.sheaf π) :=
   KernelIdeal.additiveLift π (additiveDifference l.hom l'.hom)
     (additiveDifference_comp_kernelMap l.hom l'.hom π
       (l.2.1.trans l'.2.1.symm))
@@ -202,12 +202,12 @@ lift. -/
 noncomputable def differenceAdd
     {α : R ⟶ B} {β : R ⟶ A} {π : A ⟶ Q} {f : B ⟶ Q}
     (l l' : Lift α β π f) :
-    (SheafOfModules.toSheaf (ringSheaf J B)).obj (unitModule J B) ⟶
-      (SheafOfModules.toSheaf (ringSheaf J B)).obj
+    (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm B)).obj (unitModule J B) ⟶
+      (SheafOfModules.toSheaf (Sheaf.ringSheafOfComm B)).obj
         (KernelIdeal.restrict π l.hom) :=
   l.differenceToKernel l' ≫
     ((SheafOfModules.restrictScalarsCompToSheaf.{w}
-      (ringSheafMap l.hom)).app (KernelIdeal.sheaf π)).inv
+      (Sheaf.ringSheafOfCommMap l.hom)).app (KernelIdeal.sheaf π)).inv
 
 /-- The value of the restricted additive difference on a local section, with its canonical
 module-valued codomain exposed. -/

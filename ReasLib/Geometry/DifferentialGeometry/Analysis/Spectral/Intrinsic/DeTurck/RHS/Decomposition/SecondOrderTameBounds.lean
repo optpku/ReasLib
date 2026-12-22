@@ -144,17 +144,6 @@ private theorem edgePair_smul
   rw [edgePair_eq_mono, edgePair_eq_mono,
     decompositionMono_smul]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem bilin_smul
-    (g : SmoothRiemannianMetric I M) (a : Real)
-    (A : SmoothCcTensor g 0 2) (x : M)
-    (v w : TangentSpace I x) :
-    ccTensorBilin (I := I) g (a • A) x v w =
-      a * ccTensorBilin (I := I) g A x v w := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorModel_smul,
-    smul_apply, smul_eq_mul]
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 private theorem h2_add_le
@@ -521,8 +510,8 @@ theorem exists_deTurckLieEdgePairingFamily_secondOrder_tame_bound
         ccTensorBilin (I := I) g P x w v := by
     intro x v w
     dsimp only [P]
-    rw [bilin_smul (I := I) (M := M),
-      bilin_smul (I := I) (M := M), hTsymm x v w]
+    rw [Internal.bilin_smul (I := I) (M := M),
+      Internal.bilin_smul (I := I) (M := M), hTsymm x v w]
   have hs_abs : |s| <= 1 := by
     rw [abs_of_nonneg hs.1]
     exact hs.2
@@ -900,7 +889,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_apply] using htie y v w
+    simpa only [Ps, symmetricBilinearForm_of_tensorSymmetrization_eq_self] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
@@ -1070,7 +1059,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_apply] using htie y v w
+    simpa only [Ps, symmetricBilinearForm_of_tensorSymmetrization_eq_self] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
@@ -1442,8 +1431,8 @@ theorem exists_rhsDecompositionZero_secondOrder_tame_bound
         ccTensorBilin (I := I) g P x w v := by
     intro x v w
     dsimp only [P]
-    rw [bilin_smul (I := I) (M := M),
-      bilin_smul (I := I) (M := M), hTsymm x v w]
+    rw [Internal.bilin_smul (I := I) (M := M),
+      Internal.bilin_smul (I := I) (M := M), hTsymm x v w]
   have hs_abs : |s| <= 1 := by
     rw [abs_of_nonneg hs.1]
     exact hs.2

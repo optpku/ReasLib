@@ -21,13 +21,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-theorem finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph
-    (L : List (ConnectedClosedOrientedManifold.{u} 3)) :
-    Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-      (finiteConnectedSum (L ++ [standardThreeSphereLift.{u}])).toClosedOrientedManifold
-      (finiteConnectedSum L).toClosedOrientedManifold) :=
-  finiteConnectedSum_append_standardThreeSphereLift L
-
 theorem not_forall_length_eq_of_orientedDiffeomorph_finiteConnectedSum :
     ¬ (∀ (L L' : List (ConnectedClosedOrientedManifold.{u} 3)),
       Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
@@ -52,7 +45,7 @@ theorem not_forall_append_length_eq_of_orientedDiffeomorph_finiteConnectedSum :
     h [] [standardThreeSphereLift.{u}] []
       (by
         simpa using
-          finiteConnectedSum_append_standardThreeSphereLift_orientedDiffeomorph
+          finiteConnectedSum_append_standardThreeSphereLift
             ([] : List (ConnectedClosedOrientedManifold.{u} 3)))
   simp only [List.length_nil, List.length_singleton] at hnil
   exact absurd hnil (by decide)

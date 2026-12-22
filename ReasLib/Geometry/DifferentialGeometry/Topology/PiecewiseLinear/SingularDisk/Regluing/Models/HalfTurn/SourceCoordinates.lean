@@ -127,7 +127,7 @@ private theorem original_mem_tube {p : ℝ × ℝ} (hp : p ∈ twistedSourceRect
     have hy := congrArg (fun w : (ℝ × ℝ) × ℝ => w.1.2) hn
     change (q.1.1 - q.1.2) / 16 = p.1 + (n : ℝ) at hx
     change -1 / 2 + (q.1.1 + q.1.2) / 16 = (-1 : ℝ) ^ n * (p.1 - 1 / 2) at hy
-    have hsq := mem_spliceSquare.mp hq.1
+    have hsq := Set.mem_symmetricUnitSquare.mp hq.1
     have hnlo : (-2 : ℤ) < n := by
       have h : (-2 : ℝ) < n := by linarith [hsq.1.1, hsq.2.2, hp.1.2]
       exact_mod_cast h
@@ -141,14 +141,14 @@ private theorem original_mem_tube {p : ℝ × ℝ} (hp : p ∈ twistedSourceRect
       exact Or.inr ⟨⟨by linarith [hsq.1.1], by linarith [hsq.1.2]⟩, hp.2⟩
   · rintro (hp' | hp')
     · refine ⟨((0, 16 * (1 - p.1)), 1 - p.2), ⟨?_, ?_⟩, ?_⟩
-      · exact mem_spliceSquare.mpr ⟨by norm_num,
+      · exact Set.mem_symmetricUnitSquare.mpr ⟨by norm_num,
           ⟨by linarith [hp'.1.2], by linarith [hp'.1.1]⟩⟩
       · exact ⟨by linarith [hp'.2.2], by linarith [hp'.2.1]⟩
       · rw [twistedTubeChart_vertical]
         congr 1
         ext <;> dsimp <;> ring
     · refine ⟨((16 * p.1, 0), p.2), ⟨?_, hp'.2⟩, ?_⟩
-      · exact mem_spliceSquare.mpr
+      · exact Set.mem_symmetricUnitSquare.mpr
           ⟨⟨by linarith [hp'.1.1], by linarith [hp'.1.2]⟩, by norm_num⟩
       · rw [twistedTubeChart_horizontal]
         congr 1

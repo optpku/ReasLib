@@ -147,10 +147,10 @@ instance properBaseChangeMapIsProper
     (iY : Y' ⟶ X₂) (qY : Y' ⟶ Z')
     (squareY : IsPullback iY.left qY.left f.left g.left) :
     IsProper (properBaseChangeMap f g iX qX squareX iY qY squareY).left := by
-  haveI : IsIso qX.left := squareX.isIso_snd_of_isIso
-  haveI : IsProper qY.left :=
+  have : IsIso qX.left := squareX.isIso_snd_of_isIso
+  have : IsProper qY.left :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback squareY inferInstance
-  haveI : IsProper
+  have : IsProper
       ((properBaseChangeMap f g iX qX squareX iY qY squareY).left ≫ qX.left) := by
     rw [properBaseChangeMap_snd]
     infer_instance

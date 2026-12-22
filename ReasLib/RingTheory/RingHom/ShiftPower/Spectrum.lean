@@ -69,26 +69,6 @@ private lemma hom_ext_of_isReduced
   rw [show Subring.closure ((f.range : Set S) ∪ generators f) = ⊤ from hgen]
   trivial
 
-private lemma integral_of_isGenerated (f : R →+* S) (hgen : IsGenerated f) :
-    f.IsIntegral := by
-  cases subsingleton_or_nontrivial S
-  · intro x
-    exact ⟨Polynomial.X, Polynomial.monic_X, Subsingleton.elim _ _⟩
-  · intro x
-    apply IsIntegral.of_mem_closure'' ((f.range : Set S) ∪ generators f) ?_ x
-    · rw [show Subring.closure ((f.range : Set S) ∪ generators f) = ⊤ from hgen]
-      trivial
-    · rintro y (hy | hy)
-      · obtain ⟨r, rfl⟩ := hy
-        exact f.isIntegralElem_map
-      · obtain ⟨n, hn, P, hP⟩ := hy
-        obtain ⟨Q, hQ, _, hQmonic⟩ := Polynomial.lifts_and_natDegree_eq_and_monic
-          (show (Polynomial.X - Polynomial.C y) ^ n ∈ Polynomial.lifts f from ⟨P, hP⟩)
-          ((Polynomial.monic_X_sub_C y).pow n)
-        exact ⟨Q, hQmonic, by
-          rw [Polynomial.eval₂_eq_eval_map, hQ]
-          simp [hn.ne']⟩
-
 private lemma generated_tensorProduct
     {R' : Type w} [CommRing R'] [Algebra R S] [Algebra R R']
     (hgen : IsGenerated (algebraMap R S)) :
@@ -138,8 +118,8 @@ private lemma generated_tensorProduct
 private lemma generated_baseChange
     {R' : Type w} [CommRing R'] (f : R →+* S) (g : R →+* R')
     (hgen : IsGenerated f) : IsGenerated (f.baseChange g) := by
-  letI := f.toAlgebra
-  letI := g.toAlgebra
+  let := f.toAlgebra
+  let := g.toAlgebra
   exact generated_tensorProduct hgen
 
 private lemma field_mem_range_of_shift_power
@@ -162,7 +142,7 @@ private lemma field_exists_prime_power
     (hP : Polynomial.map φ P = (Polynomial.X - Polynomial.C y) ^ n) :
     ∃ k : ℕ, y ^ (p ^ k) ∈ φ.range := by
   have hp : p.Prime := Fact.out
-  letI : CharP A p := charP_of_injective_ringHom φ.injective p
+  let : CharP A p := charP_of_injective_ringHom φ.injective p
   obtain ⟨k, m, hmp, hnm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn.ne' p hp.ne_one
   have he : Polynomial.expand A (p ^ k) ((Polynomial.X - Polynomial.C (y ^ (p ^ k))) ^ m) =
       (Polynomial.X - Polynomial.C y) ^ (p ^ k * m) := by
@@ -183,9 +163,9 @@ lemma Field.exists_pow_mem
   cases subsingleton_or_nontrivial A
   · intro x
     exact ⟨1, zero_lt_one, 0, Subsingleton.elim _ _⟩
-  · letI := φ.toAlgebra
+  · let := φ.toAlgebra
     obtain hzero | ⟨p, hp, hchar⟩ := CharP.exists' K
-    · letI := hzero
+    · let := hzero
       have hle : Subring.closure ((φ.range : Set A) ∪ generators φ) ≤ φ.range := by
         apply Subring.closure_le.2
         rintro y (hy | hy)
@@ -198,9 +178,9 @@ lemma Field.exists_pow_mem
       apply hle
       rw [show Subring.closure ((φ.range : Set A) ∪ generators φ) = ⊤ from hgen]
       trivial
-    · letI := hp
-      letI := hchar
-      letI : CharP A p := charP_of_injective_ringHom φ.injective p
+    · let := hp
+      let := hchar
+      let : CharP A p := charP_of_injective_ringHom φ.injective p
       have hle : Subring.closure ((φ.range : Set A) ∪ generators φ) ≤
           (Subalgebra.perfectClosure K A p).toSubring := by
         apply Subring.closure_le.2
@@ -226,10 +206,10 @@ theorem comap_injective
   let i₁ := Ideal.ResidueField.map p.asIdeal q₁.asIdeal f rfl
   let i₂ := Ideal.ResidueField.map p.asIdeal q₂.asIdeal f
     (congrArg PrimeSpectrum.asIdeal heq)
-  letI := i₁.toAlgebra
-  letI := i₂.toAlgebra
+  let := i₁.toAlgebra
+  let := i₂.toAlgebra
   let T := q₁.asIdeal.ResidueField ⊗[p.asIdeal.ResidueField] q₂.asIdeal.ResidueField
-  haveI : Nontrivial T :=
+  have : Nontrivial T :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain
       p.asIdeal.ResidueField _ _ (RingHom.injective _) (RingHom.injective _)
   obtain ⟨t⟩ := (inferInstance : Nonempty (PrimeSpectrum T))
@@ -273,7 +253,7 @@ theorem comap_bijective
   refine ⟨comap_injective f hgen, ?_⟩
   have hdense := (PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical (f := f)).2 hker
   have hclosed := (PrimeSpectrum.isClosedMap_comap_of_isIntegral f
-    (integral_of_isGenerated f hgen)) _ isClosed_univ
+    (isIntegral f hgen)) _ isClosed_univ
   rw [Set.image_univ] at hclosed
   have hrange : Set.range (comap f) = Set.univ := by
     rw [← hclosed.closure_eq, hdense.closure_range]
@@ -287,8 +267,8 @@ theorem residueField_isPurelyInseparable
   intro q
   let p := comap f q
   let i := Ideal.ResidueField.map p.asIdeal q.asIdeal f rfl
-  letI := i.toAlgebra
-  letI : Nonempty (q.asIdeal.ResidueField →+* AlgebraicClosure q.asIdeal.ResidueField) :=
+  let := i.toAlgebra
+  let : Nonempty (q.asIdeal.ResidueField →+* AlgebraicClosure q.asIdeal.ResidueField) :=
     ⟨algebraMap _ _⟩
   change IsPurelyInseparable p.asIdeal.ResidueField q.asIdeal.ResidueField
   apply IsPurelyInseparable.of_injective_comp_algebraMap
@@ -324,10 +304,10 @@ private lemma ker_tensorProduct_isLocallyNilpotent
   let i₁ := Ideal.ResidueField.map p.asIdeal p'.asIdeal g rfl
   let i₂ := Ideal.ResidueField.map p.asIdeal q.asIdeal f
     (congrArg PrimeSpectrum.asIdeal hq).symm
-  letI := i₁.toAlgebra
-  letI := i₂.toAlgebra
+  let := i₁.toAlgebra
+  let := i₂.toAlgebra
   let T := p'.asIdeal.ResidueField ⊗[p.asIdeal.ResidueField] q.asIdeal.ResidueField
-  haveI : Nontrivial T :=
+  have : Nontrivial T :=
     Algebra.TensorProduct.nontrivial_of_algebraMap_injective_of_isDomain
       p.asIdeal.ResidueField _ _ (RingHom.injective _) (RingHom.injective _)
   obtain ⟨t⟩ := (inferInstance : Nonempty (PrimeSpectrum T))
@@ -349,8 +329,8 @@ private lemma ker_tensorProduct_isLocallyNilpotent
     exact congrArg (algebraMap T t.asIdeal.ResidueField)
       (DFunLike.congr_fun (Algebra.TensorProduct.includeLeftRingHom_comp_algebraMap
         (R := p.asIdeal.ResidueField)) (algebraMap R p.asIdeal.ResidueField r))
-  letI : Algebra R t.asIdeal.ResidueField := (a.comp g).toAlgebra
-  haveI : IsScalarTower R R t.asIdeal.ResidueField :=
+  let : Algebra R t.asIdeal.ResidueField := (a.comp g).toAlgebra
+  have : IsScalarTower R R t.asIdeal.ResidueField :=
     IsScalarTower.of_algebraMap_eq (fun _ ↦ rfl)
   let a' : R' →ₐ[R] t.asIdeal.ResidueField := { a with commutes' _ := rfl }
   let b' : S →ₐ[R] t.asIdeal.ResidueField :=
@@ -375,8 +355,8 @@ theorem ker_isLocallyNilpotent
     (hker : (RingHom.ker f).IsLocallyNilpotent)
     (hgen : IsGenerated f) :
     (RingHom.ker (f.baseChange g)).IsLocallyNilpotent := by
-  letI := f.toAlgebra
-  letI := g.toAlgebra
+  let := f.toAlgebra
+  let := g.toAlgebra
   exact ker_tensorProduct_isLocallyNilpotent hker hgen
 
 /-- Ambient-algebra specialization of the base-change kernel theorem. -/
@@ -385,7 +365,7 @@ theorem ker_isLocallyNilpotent_algebraMap
     (f : R →+* S) (hker : (RingHom.ker f).IsLocallyNilpotent)
     (hgen : IsGenerated f) :
     (RingHom.ker (f.baseChangeAlgebraMap (R' := R'))).IsLocallyNilpotent := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   exact ker_tensorProduct_isLocallyNilpotent hker hgen
 
 /-- The spectral homeomorphism persists after tensor-product base change along an arbitrary ring
@@ -400,7 +380,7 @@ theorem isHomeomorph_comap
   have hgen' := generated_baseChange f g hgen
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.2
     ⟨continuous_comap _, PrimeSpectrum.isClosedMap_comap_of_isIntegral (f.baseChange g)
-      (integral_of_isGenerated _ hgen'),
+      (isIntegral _ hgen'),
       comap_bijective _ (ker_isLocallyNilpotent f g hker hgen) hgen'⟩
 
 /-- Ambient-algebra specialization of the base-change spectral homeomorphism theorem. -/
@@ -409,11 +389,11 @@ theorem isHomeomorph_comap_algebraMap
     (f : R →+* S) (hker : (RingHom.ker f).IsLocallyNilpotent)
     (hgen : IsGenerated f) :
     IsHomeomorph (comap (f.baseChangeAlgebraMap (R' := R'))) := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   have hgen' := generated_tensorProduct (R' := R') hgen
   exact isHomeomorph_iff_continuous_isClosedMap_bijective.2
     ⟨continuous_comap _, PrimeSpectrum.isClosedMap_comap_of_isIntegral _
-      (integral_of_isGenerated _ hgen'),
+      (isIntegral _ hgen'),
       comap_bijective _ (ker_isLocallyNilpotent_algebraMap f hker hgen) hgen'⟩
 
 /-- Purely inseparable residue-field maps persist after tensor-product base change along an
@@ -430,7 +410,7 @@ theorem residueField_isPurelyInseparable_algebraMap
     {R' : Type w} [CommRing R'] [Algebra R R']
     (f : R →+* S) (hgen : IsGenerated f) :
     ResidueField.MapsPurelyInseparable (f.baseChangeAlgebraMap (R' := R')) := by
-  letI := f.toAlgebra
+  let := f.toAlgebra
   exact Spectrum.residueField_isPurelyInseparable _ (generated_tensorProduct hgen)
 
 end BaseChange

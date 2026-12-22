@@ -31,12 +31,6 @@ open scoped ArithmeticFunction.omega ArithmeticFunction.Moebius ArithmeticFuncti
 
 namespace ArithmeticFunction.IsMultiplicative
 
-theorem apply_eq_zero_of_dvd_squarefree {R : Type*} [MonoidWithZero R]
-    {f : ArithmeticFunction R} (hf : f.IsMultiplicative) {m n : ℕ} (hn : Squarefree n)
-    (hmn : m ∣ n) (h : f m = 0) : f n = 0 := by
-  obtain ⟨k, rfl⟩ := hmn
-  rw [hf.map_mul_of_coprime (coprime_of_squarefree_mul hn), h, zero_mul]
-
 theorem map_div_of_dvd_squarefree {R : Type*} [GroupWithZero R]
     {f : ArithmeticFunction R} (hf : f.IsMultiplicative) {m n : ℕ} (hn : Squarefree n)
     (hmn : m ∣ n) (h : f m ≠ 0) : f (n / m) = f n / f m := by

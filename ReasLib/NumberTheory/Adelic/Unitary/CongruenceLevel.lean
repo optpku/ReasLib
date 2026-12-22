@@ -57,7 +57,8 @@ lemma isUnit_algebraMap_finAdele (h : a ≠ 0) : IsUnit (a : 𝔸f E) :=
 |a|_u at every finite place u dividing a. -/
 lemma mem_span_iff_valuation_le {y} : y ∈ Ô E ∙ ↑a ↔ y ∈ Ô E ∧ ∀ u, a ∈ u.1 → v (y u) ≤
   u.intValuation a := by
-  simp [↓exists_eq_mul_iff_v_le, mem_Ô, ← forall_and]; peel with u
+  simp [↓exists_eq_mul_iff_v_le, mem_Ô, ← forall_and]
+  refine forall_congr' fun u ↦ ?_
   erw [v_algebraMap_eq_intValuation a]; grind [u.intValuation_le_one a, u.intValuation_eq_one_iff]
 
 variable [IsCMField E] (n a) {f : Ô E →+* S}

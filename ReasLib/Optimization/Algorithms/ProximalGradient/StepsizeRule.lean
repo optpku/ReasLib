@@ -130,7 +130,7 @@ theorem ProximalGradient.SublinearRateRule.alpha_pos
         f g Lf hg_proper hg_closed hg_convex x L htraj α) :
     0 < α := by
   rcases hrule with ⟨hα, _⟩ | ⟨hLf, s, η, hα, _⟩
-  · simpa [hα]
+  · simp [hα]
   · rw [hα]
     exact lt_of_lt_of_le (div_pos s.prop hLf) (le_max_right _ _)
 

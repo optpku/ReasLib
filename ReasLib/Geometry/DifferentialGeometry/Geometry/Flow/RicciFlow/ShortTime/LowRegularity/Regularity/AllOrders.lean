@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Energy.HigherOrder
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 noncomputable section
 
@@ -222,8 +223,8 @@ private theorem coord_eq_smoothN
       ((hf_smooth i).continuous.continuousOn) ?_
     · exact MeasureTheory.ae_restrict_of_ae_restrict_of_subset
         (μ := MeasureTheory.volume) Set.Ico_subset_Icc_self (hae i)
-    · exact (coeffCLM (I := I) (M := M) (g := g) (r := 0) (s := 2)
-        (σ := (1 : ℝ)) i).continuous.comp_continuousOn
+    · exact (tensorHsCoeffL (I := I) (M := M) (g := g) (r := 0) (s := 2)
+        (a := (1 : ℝ)) i).continuous.comp_continuousOn
         (hΨ_cont.mono Set.Ico_subset_Icc_self)
   have hnorm_cont : ContinuousOn (fun t => ‖timeH1.toFun u t‖)
       (Set.Icc (0 : ℝ) T) :=

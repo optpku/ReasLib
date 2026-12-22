@@ -541,4 +541,18 @@ theorem IsWalk.deleteEdges {F : Set β} (h : G.IsWalk u W v) (hW : ∀ f ∈ W, 
   h.anti deleteEdges_le (by simpa using h.left_mem)
     fun f hf ↦ mem_edgeSet_deleteEdges_iff.2 ⟨h.edge_mem hf, hW f hf⟩
 
+/-- A walk avoiding a vertex is still a walk after that vertex is deleted. -/
+theorem IsWalk.deleteVerts_singleton (h : G.IsWalk u W v) (hx : x ∉ G.walkVertices u W) :
+    (G.deleteVerts {x}).IsWalk u W v := by
+  have hux : u ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_self)
+  have hu : u ∈ V(G.deleteVerts {x}) := by
+    rw [vertexSet_deleteVerts]
+    exact ⟨h.left_mem, hux⟩
+  refine h.anti deleteVerts_le hu fun g hg ↦ ?_
+  obtain ⟨c, d, hcd⟩ := exists_isLink_of_mem_edgeSet (h.edge_mem hg)
+  have hc : c ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_of_mem_covered ⟨g, hg, hcd.inc_left⟩)
+  have hd : d ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_of_mem_covered ⟨g, hg, hcd.inc_right⟩)
+  rw [edgeSet_deleteVerts]
+  exact ⟨c, d, hcd, by simpa using hc, by simpa using hd⟩
+
 end Graph

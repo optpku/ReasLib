@@ -64,19 +64,19 @@ private theorem boundaryForward_radicand (m : ℕ) (e : Fin (m + 1) ≃ Fin (m +
 
 private theorem boundaryForward_left_inv (m : ℕ) (e : Fin (m + 1) ≃ Fin (m + 1))
     (σ : Bool) (x : EuclideanSpace ℝ (Fin (m + 1)))
-    (hx : 0 < closedCellSign σ * closedCellPermute e x 0) :
-    closedCellBoundaryInvValue m e (closedCellSign σ) (boundaryForward m e x) = x := by
+    (hx : 0 < Bool.realSign σ * closedCellPermute e x 0) :
+    closedCellBoundaryInvValue m e (Bool.realSign σ) (boundaryForward m e x) = x := by
   unfold closedCellBoundaryInvValue
-  rw [boundaryForward_radicand, Real.sqrt_sq_eq_abs, closedCellSign_mul_abs hx]
+  rw [boundaryForward_radicand, Real.sqrt_sq_eq_abs, Bool.realSign_mul_abs hx]
   simp only [boundaryForward, closedCellCons_tail]
   rw [closedCellCons_split, closedCellPermute_left_inv]
 
 private theorem boundaryForward_right_inv (m : ℕ) (e : Fin (m + 1) ≃ Fin (m + 1))
     (σ : Bool) (y : EuclideanSpace ℝ (Fin (m + 1)))
     (hy : 0 < 1 - y 0 - ‖closedCellTail m y‖ ^ 2) :
-    boundaryForward m e (closedCellBoundaryInvValue m e (closedCellSign σ) y) = y := by
+    boundaryForward m e (closedCellBoundaryInvValue m e (Bool.realSign σ) y) = y := by
   unfold boundaryForward
-  rw [closedCellBoundaryInvValue_norm_sq e (closedCellSign_sq σ) y hy]
+  rw [closedCellBoundaryInvValue_norm_sq e (Bool.realSign_sq σ) y hy]
   simp only [closedCellBoundaryInvValue, closedCellPermute_right_inv, closedCellCons_tail]
   rw [show 1 - (1 - y 0) = y 0 by ring, closedCellCons_split]
 
@@ -85,16 +85,16 @@ private def boundaryAmbientChart (m : ℕ) (i : Fin (m + 1)) (σ : Bool) :
       (EuclideanSpace ℝ (Fin (m + 1))) := by
   let e := Equiv.swap i (0 : Fin (m + 1))
   refine
-    { source := {x | 0 < closedCellSign σ * closedCellPermute e x 0}
+    { source := {x | 0 < Bool.realSign σ * closedCellPermute e x 0}
       target := {y | 0 < 1 - y 0 - ‖closedCellTail m y‖ ^ 2}
       toFun := boundaryForward m e
-      invFun := closedCellBoundaryInvValue m e (closedCellSign σ)
+      invFun := closedCellBoundaryInvValue m e (Bool.realSign σ)
       map_source' := ?_
       map_target' := ?_
       left_inv' := boundaryForward_left_inv m e σ
       right_inv' := boundaryForward_right_inv m e σ
       continuousOn_toFun := (boundaryForward_contDiff m e).continuous.continuousOn
-      continuousOn_invFun := (closedCellBoundaryInvValue_contDiffOn e (closedCellSign σ)).continuousOn
+      continuousOn_invFun := (closedCellBoundaryInvValue_contDiffOn e (Bool.realSign σ)).continuousOn
       open_source := ?_
       open_target := ?_ }
   · intro x hx
@@ -102,10 +102,10 @@ private def boundaryAmbientChart (m : ℕ) (i : Fin (m + 1)) (σ : Bool) :
     rw [boundaryForward_radicand]
     exact sq_pos_of_ne_zero (closedCellPermute_coord_ne_zero e hx)
   · intro y hy
-    change 0 < closedCellSign σ *
-      closedCellPermute e (closedCellBoundaryInvValue m e (closedCellSign σ) y) 0
+    change 0 < Bool.realSign σ *
+      closedCellPermute e (closedCellBoundaryInvValue m e (Bool.realSign σ) y) 0
     simp only [closedCellBoundaryInvValue, closedCellPermute_right_inv, closedCellCons_apply_zero]
-    rw [← mul_assoc, closedCellSign_mul_self, one_mul]
+    rw [← mul_assoc, Bool.realSign_mul_self, one_mul]
     exact Real.sqrt_pos.mpr hy
   · exact isOpen_lt continuous_const
       (continuous_const.mul ((PiLp.continuous_apply 2 (fun _ : Fin (m + 1) => ℝ) 0).comp
@@ -119,7 +119,7 @@ private theorem boundaryAmbientChart_mem_maximalAtlas (m : ℕ) (i : Fin (m + 1)
       (EuclideanSpace ℝ (Fin (m + 1))) := by
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
   · exact (boundaryForward_contDiff m (Equiv.swap i 0)).contMDiff.contMDiffOn
-  · exact (closedCellBoundaryInvValue_contDiffOn (Equiv.swap i 0) (closedCellSign σ)).contMDiffOn
+  · exact (closedCellBoundaryInvValue_contDiffOn (Equiv.swap i 0) (Bool.realSign σ)).contMDiffOn
 
 private def interiorAmbientChart (m : ℕ) :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin (m + 1)))

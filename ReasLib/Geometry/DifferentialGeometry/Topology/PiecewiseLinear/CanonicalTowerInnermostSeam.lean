@@ -17,12 +17,6 @@ def evenTorusSeams (T'' : ℤ → Set E3) (i : ℤ) : Set (Set E3) :=
   traceCircles (T'' (2 * i - 1)) (T'' (2 * i)) ∪
     traceCircles (T'' (2 * i)) (T'' (2 * i + 1))
 
-private theorem traceCircles_pairwiseDisjoint {L T : Set E3} :
-    (traceCircles L T).PairwiseDisjoint id := by
-  rintro C ⟨x, -, rfl, -⟩ D ⟨y, -, rfl, -⟩ hne
-  refine disjoint_left.mpr fun z hzx hzy => ?_
-  exact hne ((connectedComponentIn_eq hzx).trans (connectedComponentIn_eq hzy).symm)
-
 variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → Set E3}
   {Dimg Dbdimg W I : Set E3} {P' : E3}
 
@@ -57,10 +51,10 @@ theorem IsCanonicalTower.evenTorusSeams_pairwiseDisjoint
     · exact ((traceCircles_subset hH).trans inter_subset_right).trans
         (htw.boundary_subset_solid _)
   rcases hC with hC | hC <;> rcases hD with hD | hD
-  · exact traceCircles_pairwiseDisjoint hC hD hne
+  · exact pairwiseDisjoint_traceCircles _ _ hC hD hne
   · exact hcross hC hD
   · exact (hcross hD hC).symm
-  · exact traceCircles_pairwiseDisjoint hC hD hne
+  · exact pairwiseDisjoint_traceCircles _ _ hC hD hne
 
 theorem IsCanonicalTower.center_notMem_interior_outer
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :

@@ -242,13 +242,12 @@ private theorem meridianConeMap_mem_rectangleCone_iff
   change meridianConeMap p ∈ Set.Ioo (0 : ℝ) 1 • (Subtype.val '' A) ↔ p 1 ∈ s ∧ p 2 ∈ t
   have hcoords := meridianCoordinates_ofLongitudeLatitude_of_cos_ne_zero hp1 hp2 hcos
   have hnormSphere : ‖(ofLongitudeLatitude (p 1) (p 2) : (EuclideanSpace ℝ (Fin 3)))‖ = 1 := by
-    simpa [Metric.mem_sphere, dist_eq_norm, sub_zero] using
-      (ofLongitudeLatitude (p 1) (p 2)).2
+    simp
   constructor
   · intro hpCone
     rcases hpCone with ⟨r, hr, y, ⟨x, hxA, rfl⟩, hyEq⟩
     have hxNorm : ‖(x : (EuclideanSpace ℝ (Fin 3)))‖ = 1 := by
-      simpa [Metric.mem_sphere, dist_eq_norm, sub_zero] using x.2
+      simp
     have hr_eq : r = p 0 := by
       have hnorm := congrArg norm hyEq
       rw [norm_smul, hxNorm, Real.norm_eq_abs, abs_of_pos hr.1, meridianConeMap,
@@ -298,15 +297,13 @@ private theorem longitudeIndicator_lintegral_eq_pi_mul_apply
       meridianLongitudeMeasure s =
         ENNReal.ofReal (1 / Real.pi) * volume (s ∩ Set.Icc (0 : ℝ) Real.pi) := by
     rw [meridianLongitudeMeasure_eq_withDensity, withDensity_apply _ hs, ← lintegral_indicator hs]
-    simp [Set.indicator_indicator, hs, measurableSet_Icc, Set.inter_assoc, Set.inter_left_comm,
-      Set.inter_comm, hMeasIndicator, Real.pi_pos.ne']
+    simp [Set.indicator_indicator, hs, measurableSet_Icc, Set.inter_comm]
   calc
     (∫⁻ θ in Set.Ioo (0 : ℝ) Real.pi,
         Set.indicator s (fun _ ↦ (1 : ℝ≥0∞)) θ ∂volume)
         = volume (s ∩ Set.Ioo (0 : ℝ) Real.pi) := by
             rw [← lintegral_indicator measurableSet_Ioo]
-            simp [Set.indicator_indicator, hs, measurableSet_Ioo, Set.inter_assoc,
-              Set.inter_left_comm, Set.inter_comm]
+            simp [Set.indicator_indicator, hs, measurableSet_Ioo, Set.inter_comm]
     _ = volume (s ∩ Set.Icc (0 : ℝ) Real.pi) := hRestr
     _ = ENNReal.ofReal Real.pi * meridianLongitudeMeasure s := by
           rw [hMeasure]
@@ -372,7 +369,7 @@ private theorem latitudeWeightedIntegral_eq_four_mul_apply
             rw [← lintegral_indicator ht]
             refine lintegral_congr ?_
             intro φ
-            simp [Set.indicator_indicator, Set.inter_comm, Set.inter_left_comm, Set.inter_assoc]
+            simp [Set.indicator_indicator]
     _ = ∫⁻ φ,
           Set.indicator (t ∩ Set.Ioo (-Real.pi) Real.pi)
             (fun φ ↦ ENNReal.ofReal |Real.cos φ|) φ ∂volume := by
@@ -387,18 +384,18 @@ private theorem latitudeWeightedIntegral_eq_four_mul_apply
                   (φ ∈ Set.Icc (-Real.pi) Real.pi) from hφ]
               by_cases hIcc : φ ∈ Set.Icc (-Real.pi) Real.pi
               · have hIoo : φ ∈ Set.Ioo (-Real.pi) Real.pi := hiff.mp hIcc
-                simp [Set.indicator_indicator, Set.mem_inter_iff, htφ, hIcc, hIoo]
+                simp [Set.mem_inter_iff, htφ, hIcc, hIoo]
               · have hIoo : φ ∉ Set.Ioo (-Real.pi) Real.pi := by
                   intro hIoo
                   exact hIcc (hiff.mpr hIoo)
-                simp [Set.indicator_indicator, Set.mem_inter_iff, htφ, hIcc, hIoo]
+                simp [Set.mem_inter_iff, htφ, hIcc, hIoo]
             · simp [htφ]
     _ = ∫⁻ φ in Set.Ioo (-Real.pi) Real.pi,
           Set.indicator t (fun φ ↦ ENNReal.ofReal |Real.cos φ|) φ ∂volume := by
             rw [← lintegral_indicator measurableSet_Ioo]
             refine lintegral_congr ?_
             intro φ
-            simp [Set.indicator_indicator, Set.inter_comm, Set.inter_left_comm, Set.inter_assoc]
+            simp [Set.indicator_indicator, Set.inter_comm]
 
 /-- Each Cartesian coordinate hyperplane in three-dimensional Euclidean space has zero Lebesgue
 measure. -/
@@ -606,7 +603,7 @@ private theorem lintegral_finThree_prod
       ∫⁻ y : Fin 2 → ℝ, g y ∂volume = (∫⁻ θ, f1 θ ∂volume) * ∫⁻ φ, f2 φ ∂volume := by
     rw [← hsplit1.lintegral_comp_emb (MeasurableEquiv.measurableEmbedding _)]
     -- Proof comment: the remaining two coordinates are exactly an `ℝ × ℝ` product.
-    simp [MeasurableEquiv.piFinTwo_symm_apply, Fin.cons, g]
+    simp [MeasurableEquiv.piFinTwo_symm_apply, g]
     rw [show (volume : Measure (ℝ × ℝ)) = (volume : Measure ℝ).prod volume by rfl]
     rw [lintegral_prod_mul hf1.aemeasurable hf2.aemeasurable]
   rw [htail]
@@ -782,7 +779,7 @@ private theorem meridianRectangleCone_volume
       Set.inter_left_comm, Set.inter_comm] using latitudeWeightedIntegral_eq_four_mul_apply t ht
   have hball :
       volume (Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1) = ENNReal.ofReal (Real.pi * 4 / 3) := by
-    simpa using EuclideanSpace.volume_ball_fin_three (x := (0 : (EuclideanSpace ℝ (Fin 3)))) (r := (1 : ℝ))
+    simp
   have hconst :
       ENNReal.ofReal (1 / 3 : ℝ) * (ENNReal.ofReal Real.pi) * 4 =
         ENNReal.ofReal (Real.pi * 4 / 3) := by
@@ -825,7 +822,7 @@ private theorem uniformUnitSphereThree_map_meridianCoordinates_apply_prod
     exact (hs.prod ht).preimage measurable_meridianCoordinates
   have hνmeasure_ne : ((ν : FiniteMeasure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) ≠ 0 := by
     -- Proof comment: the spherical surface measure of a nontrivial Euclidean space is nonzero.
-    simpa [ν] using (Measure.toSphere_ne_zero (μ := (volume : Measure (EuclideanSpace ℝ (Fin 3)))))
+    simp [ν]
   have hνne : ν ≠ 0 := by
     intro hν
     exact hνmeasure_ne (by simpa using congrArg (fun μ : FiniteMeasure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ↦
@@ -836,7 +833,7 @@ private theorem uniformUnitSphereThree_map_meridianCoordinates_apply_prod
     rw [FiniteMeasure.ennreal_mass]
     change ((volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere) Set.univ =
       3 * volume (Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1)
-    simpa using (Measure.toSphere_apply_univ (μ := (volume : Measure (EuclideanSpace ℝ (Fin 3)))))
+    simp
   have hnormalize :
       ((uniformUnitSphereThree : ProbabilityMeasure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) =
         ν.mass⁻¹ • ((volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere) := by
@@ -848,7 +845,7 @@ private theorem uniformUnitSphereThree_map_meridianCoordinates_apply_prod
     exact fun hmass0 ↦ hνne ((MeasureTheory.FiniteMeasure.mass_zero_iff ν).mp hmass0)
   have hmass_lt_top : ν.mass < ∞ := by
     rw [FiniteMeasure.ennreal_mass]
-    simpa using (show ((ν : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) Set.univ) < ∞ from measure_univ_lt_top)
+    simp
   calc
     ((uniformUnitSphereThree : ProbabilityMeasure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)).map
         (fun x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ↦ (meridianLongitude x, meridianLatitude x))
@@ -861,7 +858,7 @@ private theorem uniformUnitSphereThree_map_meridianCoordinates_apply_prod
           rfl
     _ = ν.mass⁻¹ * ((volume : Measure (EuclideanSpace ℝ (Fin 3))).toSphere A) := by
           rw [hnormalize, Measure.smul_apply]
-          simp [smul_eq_mul]
+          simp
     _ = ν.mass⁻¹ * (3 * volume (Set.Ioo (0 : ℝ) 1 • (Subtype.val '' A))) := by
           -- Proof comment: `toSphere_apply'` turns the spherical surface mass into the cone volume
           -- of the same rectangle in the ambient Euclidean space.
@@ -950,7 +947,7 @@ private theorem condDistrib_latitude_given_longitude_of_pair_law
     condDistrib Φ Θ P =ᵐ[meridianLongitudeMeasure]
       Kernel.const ℝ meridianLatitudeMeasure := by
   -- Local instance justification (proof-local temporary data): the product law supplies finiteness of P for conditional-kernel uniqueness.
-  letI : IsFiniteMeasure P := hΘΦ.isFiniteMeasure
+  let : IsFiniteMeasure P := hΘΦ.isFiniteMeasure
   have hΘ :
       HasLaw Θ meridianLongitudeMeasure P :=
     let hfst : HasLaw Prod.fst meridianLongitudeMeasure
@@ -1003,7 +1000,7 @@ private theorem condDistrib_longitude_given_latitude_of_pair_law
     condDistrib Θ Φ P =ᵐ[meridianLatitudeMeasure]
       Kernel.const ℝ meridianLongitudeMeasure := by
   -- Local instance justification (proof-local temporary data): the product law supplies finiteness of P for conditional-kernel uniqueness.
-  letI : IsFiniteMeasure P := hΘΦ.isFiniteMeasure
+  let : IsFiniteMeasure P := hΘΦ.isFiniteMeasure
   have hΦ :
       HasLaw Φ meridianLatitudeMeasure P :=
     let hsnd : HasLaw Prod.snd meridianLatitudeMeasure

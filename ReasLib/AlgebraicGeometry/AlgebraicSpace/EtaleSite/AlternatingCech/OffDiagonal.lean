@@ -20,7 +20,8 @@ public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sheafification
 public import ReasLib.Algebra.Category.ModuleCat.ExteriorPower.RestrictScalars
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.IntegerComparison
 public import Mathlib.Algebra.Homology.Additive
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.RingTheory.Sequence.Koszul.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.OffDiagonal
 
 /-! # Exterior powers and off-diagonal sign-semi-invariant sections -/

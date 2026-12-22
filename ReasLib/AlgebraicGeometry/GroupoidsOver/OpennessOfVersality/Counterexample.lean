@@ -49,15 +49,15 @@ namespace AlgebraicGeometry.ArtinVersalityCounterexample
 variable (k : Type u) [Field k]
 
 /-- The morphism `Spec(k') ⟶ Spec(Λ)` associated to a finite type `Λ`-field `k'`. -/
-def fieldToBase (k' : Type u) [Field k'] [Algebra (coordRing k) k']
-    [Module.Finite (coordRing k) k'] :
+def fieldToBase (k' : Type u) [Field k'] [Algebra (MvPolynomial (Fin 2) k) k']
+    [Module.Finite (MvPolynomial (Fin 2) k) k'] :
     Spec (CommRingCat.of k') ⟶ baseScheme k :=
-  (specOver (𝟙 (baseScheme k)) (ArtinianLocalAlgCat.residue (coordRing k) k')).hom
+  (specOver (𝟙 (baseScheme k)) (ArtinianLocalAlgCat.residue (MvPolynomial (Fin 2) k) k')).hom
 
 /-- The identity chart `Spec(Λ) ⟶ Spec(Λ)` factors the residue morphism of `k'`. -/
-theorem fieldToBase_factor (k' : Type u) [Field k'] [Algebra (coordRing k) k']
-    [Module.Finite (coordRing k) k'] :
-    Spec.map (CommRingCat.ofHom (algebraMap (coordRing k) k')) ≫ 𝟙 (baseScheme k) =
+theorem fieldToBase_factor (k' : Type u) [Field k'] [Algebra (MvPolynomial (Fin 2) k) k']
+    [Module.Finite (MvPolynomial (Fin 2) k) k'] :
+    Spec.map (CommRingCat.ofHom (algebraMap (MvPolynomial (Fin 2) k) k')) ≫ 𝟙 (baseScheme k) =
       fieldToBase k k' :=
   rfl
 

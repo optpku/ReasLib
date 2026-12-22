@@ -309,7 +309,6 @@ theorem dualMultilinearLinearEquivAt_apply (r : ℕ) (x : B)
 
 end Bundle.continuousMultilinearMap
 
-
 open Set ContinuousLinearMap
 
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -455,9 +454,6 @@ theorem dualBundle_triv_symmL_eq_comp (x₀ x : B)
   exact h_fwd.symm
 
 end Bundle.continuousMultilinearMap
-
-
-
 
 namespace Bundle.continuousMultilinearMap
 
@@ -767,14 +763,12 @@ variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace
 variable {n : WithTop ℕ∞} [ContMDiffVectorBundle n F E IB]
 variable {r : ℕ}
 
-local instance : NormedAddCommGroup
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) := inferInstance
-local instance : NormedSpace 𝕜
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) := inferInstance
-local instance : NormedAddCommGroup
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜) := inferInstance
-local instance : NormedSpace 𝕜
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜 →L[𝕜] 𝕜) := inferInstance
+attribute [local instance]
+  DifferentialGeometry.MultilinearSection.dualMultilinearInstNormedAddCommGroup
+attribute [local instance] DifferentialGeometry.MultilinearSection.dualMultilinearInstNormedSpace
+attribute [local instance]
+  DifferentialGeometry.MultilinearSection.dualOfMultilinearInstNormedAddCommGroup
+attribute [local instance] DifferentialGeometry.MultilinearSection.dualOfMultilinearInstNormedSpace
 
 noncomputable def dualMultilinearFiberwiseEquiv (r : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜] 𝕜) ≃ₗ[𝕜]
@@ -1044,7 +1038,6 @@ private theorem contMDiff_mkPiAlgebra_bundle (k : ℕ) (n : WithTop ℕ∞) :
     rw [heq]
     exact contMDiffAt_const
   exact hT
-
 
 theorem ContMDiffWithinAt.tensorOfDualLinearForms_bundle (k : ℕ)
     (α : Fin k → ∀ x, V x →L[𝕜] 𝕜) {n : WithTop ℕ∞} {s : Set M} {x : M}

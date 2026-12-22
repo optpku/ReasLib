@@ -13,15 +13,6 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology.Compactness
 
-theorem exists_injOn_prod_nhds
-    {X Y Z : Type*} [TopologicalSpace X] [CompactSpace X]
-    [TopologicalSpace Y] [TopologicalSpace Z] [T2Space Z]
-    {f : X × Y → Z} {y₀ : Y}
-    (hf : Continuous f) (hzero : Function.Injective (fun x ↦ f (x, y₀)))
-    (hlocal : ∀ x, ∃ U ∈ 𝓝 (x, y₀), InjOn f U) :
-    ∃ V ∈ 𝓝 y₀, InjOn f (univ ×ˢ V) :=
-  DifferentialGeometry.Topology.exists_injOn_prod_nhds_of_compact hf hzero hlocal
-
 set_option backward.isDefEq.respectTransparency false in
 theorem exists_isClosedEmbedding_on_Icc
     {X Z : Type*} [TopologicalSpace X] [CompactSpace X]
@@ -34,7 +25,7 @@ theorem exists_isClosedEmbedding_on_Icc
       IsClosedEmbedding (fun z : X × Icc (0 : ℝ) ε ↦
         f (z.1, ⟨z.2.1, z.2.2.1, z.2.2.2.trans hερ.le⟩)) := by
   let t₀ : Icc (0 : ℝ) ρ := ⟨0, le_rfl, hρ.le⟩
-  obtain ⟨V, hV, hinj⟩ := exists_injOn_prod_nhds hf hzero hlocal
+  obtain ⟨V, hV, hinj⟩ := exists_injOn_prod_nhds_of_compact hf hzero hlocal
   have hV' : V ∈ comap (Subtype.val : Icc (0 : ℝ) ρ → ℝ) (𝓝 0) := by
     simpa only [t₀, nhds_subtype_eq_comap] using hV
   obtain ⟨A, hA, hAV⟩ := mem_comap.mp hV'

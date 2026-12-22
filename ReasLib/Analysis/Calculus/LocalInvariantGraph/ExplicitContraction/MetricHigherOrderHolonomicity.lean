@@ -206,8 +206,7 @@ theorem metricReservedTopCoefficient_sub_linear_hasCompactSupport
     intro hmem
     apply hxKζ
     refine ⟨d.centerMap ζ x, hmem, ?_⟩
-    rw [d.inverseCenter_eq ζ]
-    exact Function.leftInverse_invFun (d.centerMap_bijective ζ).1 x
+    exact d.inverseCenter_centerMap ζ x
   have hgraph_continuous :
       Continuous (fun y : ℝ ↦ (y, (ζ : ℝ → X) y)) :=
     continuous_id.prodMk hζ_one.continuous
@@ -249,19 +248,18 @@ theorem metricReservedTopCoefficient_sub_linear_hasCompactSupport
     apply ContinuousLinearMap.ext
     intro w
     rw [derivFiber_apply, hR_fderiv]
-    simp only [zero_apply, Prod.fst_zero, Prod.snd_zero]
+    simp only [zero_apply, Prod.snd_zero]
   have hderivCenterFiber_zero : derivCenterFiber d ζ x = 0 := by
     apply ContinuousLinearMap.ext
     intro w
     rw [derivCenterFiber_apply, hR_fderiv]
-    simp only [zero_apply, Prod.fst_zero, Prod.snd_zero]
+    simp only [zero_apply, Prod.fst_zero]
   rw [metricReservedTopCoefficient.eq_1, hcenter_deriv,
     hderivFiber_zero, hderivCenterFiber_zero, hζ_deriv]
   apply ContinuousLinearMap.ext
   intro w
   simp only [sub_apply, ContinuousLinearMap.smulRight_apply,
-    zero_apply, inv_one, one_pow, one_smul, zero_smul,
-    smul_zero, add_zero, sub_zero, sub_self]
+    zero_apply, inv_one, one_pow, one_smul, smul_zero, add_zero, sub_zero, sub_self]
 
 /-- Supporting fact: the derivative of the reserved-top coefficient has compact
 support because subtracting its exterior constant value does not change its derivative. -/
@@ -529,16 +527,6 @@ theorem metricReservedTopDerivativeForcingSection_apply
       metricReservedTopDerivativeForcing d ζ m x := by
   rfl
 
-/-- Supporting fact: the inverse center map cancels the center map in source
-coordinates. -/
-theorem metricInverseCenter_centerMap
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope)
-    (x : ℝ) :
-    d.inverseCenter ζ (d.centerMap ζ x) = x := by
-  rw [d.inverseCenter_eq ζ]
-  exact Function.leftInverse_invFun (d.centerMap_bijective ζ).1 x
-
 /-- Supporting fact: the output-coordinate value of the differentiated
 predecessor affine operator. -/
 def metricReservedTopDerivativeOperatorValue
@@ -711,7 +699,7 @@ theorem metricReservedTopDerivativeOperator_apply_centerMap
       metricReservedTopCoefficient d ζ (m + 1) x (b x) +
         metricReservedTopDerivativeForcing d ζ m x := by
   rw [metricReservedTopDerivativeOperator_apply,
-    metricInverseCenter_centerMap]
+    d.inverseCenter_centerMap]
 
 /-- Supporting fact: the differentiated affine operator has the successor
 reserved-top contraction factor pointwise. -/
@@ -956,7 +944,7 @@ def metricReservedTopRawDefect
 theorem metricReservedTopRawDefect_zero
     (ζ : ℝ → X) (m : ℕ) (sectionFn : ℝ → X) (y : ℝ) :
     metricReservedTopRawDefect ζ m sectionFn y 0 = 0 := by
-  simp only [metricReservedTopRawDefect, add_zero, sub_self, zero_smul, sub_zero]
+  simp only [metricReservedTopRawDefect, add_zero, sub_self, zero_smul]
 
 /-- Supporting fact: the remainder block in the affine-cocycle decomposition of
 the higher-order raw defect. -/
@@ -1038,16 +1026,6 @@ theorem norm_metricReservedTopAffineRemainder_le_four_mul
     _ ≤ 4 * q := by
       linarith
 
-/-- Supporting fact: the center map cancels the inverse center map in output
-coordinates. -/
-theorem metricCenterMap_inverseCenter
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope)
-    (y : ℝ) :
-    d.centerMap ζ (d.inverseCenter ζ y) = y := by
-  rw [d.inverseCenter_eq ζ]
-  exact Function.rightInverse_invFun (d.centerMap_bijective ζ).2 y
-
 /-- Supporting fact: any section satisfying the differentiated affine equation
 gives the exact affine-cocycle decomposition of the predecessor raw defect. -/
 theorem metricReservedTopRawDefect_decomposition_of_sourceEquation
@@ -1084,8 +1062,7 @@ theorem metricReservedTopRawDefect_decomposition_of_sourceEquation
   have hcenter :
       d.centerMap ζ (u + delta) = d.centerMap ζ u + s := by
     rw [hdelta]
-    exact metricCenterMap_inverseCenter d ζ
-      (d.centerMap ζ u + s)
+    exact d.centerMap_inverseCenter ζ (d.centerMap ζ u + s)
   have hsource_target :
       iteratedDeriv m (ζ : ℝ → X) (d.centerMap ζ u + s) =
         metricReservedTopCoefficient d ζ m (u + delta)
@@ -1285,7 +1262,7 @@ theorem uniformFirstOrderRemainder_of_uniformContinuous_deriv
           ContinuousLinearMap.toSpanSingleton ℝ (deriv f z) -
               ContinuousLinearMap.toSpanSingleton ℝ (deriv f p) =
             ContinuousLinearMap.toSpanSingleton ℝ (deriv f z - deriv f p) := by
-        ext v
+        ext
         simp only [sub_apply,
           ContinuousLinearMap.toSpanSingleton_apply]
         rw [one_smul, one_smul, one_smul]
@@ -1313,18 +1290,6 @@ theorem uniformFirstOrderRemainder_of_uniformContinuous_deriv
   dsimp only [q, p] at hmean
   rw [hpq_norm] at hmean
   exact hmean
-
-/-- Supporting fact: every iterated derivative of a compactly supported scalar
-curve remains compactly supported. -/
-theorem iteratedDeriv_hasCompactSupport
-    {f : ℝ → X} (hf : HasCompactSupport f) (m : ℕ) :
-    HasCompactSupport (iteratedDeriv m f) := by
-  induction m with
-  | zero =>
-      simpa only [iteratedDeriv_zero] using hf
-  | succ m ih =>
-      rw [iteratedDeriv_succ]
-      exact ih.deriv
 
 /-- Supporting fact: the predecessor iterated derivative on a fixed graph has a
 global norm bound. -/
@@ -1554,7 +1519,7 @@ theorem abs_metricInverseCenterIncrement_le
   have hbound :=
     (d.inverseCenter_lipschitzWith ζ).dist_le_mul
       (d.centerMap ζ u + s) (d.centerMap ζ u)
-  rw [metricInverseCenter_centerMap] at hbound
+  rw [d.inverseCenter_centerMap] at hbound
   simpa only [dist_eq_norm, Real.norm_eq_abs, add_sub_cancel_left,
     NNReal.coe_inv] using hbound
 
@@ -1572,7 +1537,7 @@ theorem metricCenterMap_add_inverseCenterIncrement
         d.inverseCenter ζ (d.centerMap ζ u + s) := by
     ring
   rw [hsum]
-  exact metricCenterMap_inverseCenter d ζ (d.centerMap ζ u + s)
+  exact d.centerMap_inverseCenter ζ (d.centerMap ζ u + s)
 
 /-- Supporting fact: the affine remainder in the differentiated reserved-top
 cocycle is uniformly little compared with the output increment. -/
@@ -1947,7 +1912,7 @@ theorem metricReservedTopDerivativeFixedSection_rawDefect_inverseRecurrence
   let u := d.inverseCenter ζ y
   have hcenter : d.centerMap ζ u = y := by
     dsimp only [u]
-    exact metricCenterMap_inverseCenter d ζ y
+    exact d.centerMap_inverseCenter ζ y
   have ht_abs : |t| < rho := by
     simpa only [Real.norm_eq_abs] using ht
   have hsmall := hremainder u t ht_abs
@@ -2086,6 +2051,5 @@ theorem metricFixedGraph_higherOrderDerivativeSection
   refine ⟨v, v.continuous, ?_⟩
   exact metricIteratedDeriv_hasDerivAt_higherOrder
     d ζ hfixed hm hmν hprev h_bunching
-
 
 end LocalInvariantGraph

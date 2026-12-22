@@ -120,14 +120,14 @@ theorem convexHull_eq_roundedHalfspace
     exact hprimitive
   -- The original row is the gcd times the normalized split row.
   have hscale (x : Fin n → ℝ) :
-      (fun i ↦ (a i : ℝ)) ⬝ᵥ x = (g : ℝ) * split_dot s.π x := by
+      (fun i ↦ (a i : ℝ)) ⬝ᵥ x = (g : ℝ) * Int.realDotProduct s.π x := by
     exact split_dot_eq_gcd_mul_ediv a ha_nonzero x
   -- Rewrite the source-facing set as the canonical primitive mixed-integer halfspace.
   have hleft :
       set a c =
         {x : Fin n → ℝ |
           (∀ j ∈ (Finset.univ : Finset (Fin n)), ∃ z : ℤ, x j = (z : ℝ)) ∧
-            split_dot s.π x ≤ c / g} := by
+            Int.realDotProduct s.π x ≤ c / g} := by
     ext x
     constructor
     · intro hx
@@ -152,16 +152,16 @@ theorem convexHull_eq_roundedHalfspace
       · have hg_real_pos : (0 : ℝ) < g := by
           exact_mod_cast hg_pos
         rw [hscale x]
-        have hmul : split_dot s.π x * g ≤ c := (le_div_iff₀ hg_real_pos).1 hx_le
+        have hmul : Int.realDotProduct s.π x * g ≤ c := (le_div_iff₀ hg_real_pos).1 hx_le
         simpa [mul_comm] using hmul
   -- Apply the canonical primitive rounded-halfspace hull theorem and unfold back to the target.
   calc
     convexHull ℝ (set a c)
         = convexHull ℝ {x : Fin n → ℝ |
             (∀ j ∈ (Finset.univ : Finset (Fin n)), ∃ z : ℤ, x j = (z : ℝ)) ∧
-              split_dot s.π x ≤ c / g} := by
+              Int.realDotProduct s.π x ≤ c / g} := by
             rw [hleft]
-    _ = {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor (c / g) : ℝ)} := by
+    _ = {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor (c / g) : ℝ)} := by
       exact Split.convexHull_eq_floor_halfspace Finset.univ s (c / g) hs_primitive
     _ = roundedHalfspace a c := by
       rfl

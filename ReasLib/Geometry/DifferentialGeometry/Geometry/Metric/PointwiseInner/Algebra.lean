@@ -14,7 +14,6 @@ import Mathlib.LinearAlgebra.Multilinear.Basis
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.Real.Sqrt
 
-
 noncomputable section
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
@@ -22,7 +21,6 @@ open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -210,7 +208,7 @@ theorem tensorInnerPointwise_0s_zero_arity_eq_zero_iff
     rw [h]
     simp
 
-private lemma tensorInnerPointwise_0s_sum_left
+protected lemma Internal.tensorInnerPointwise_0s_sum_left
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     {ι : Type*} (A : Finset ι)
     (a : ι → ℝ)
@@ -230,7 +228,7 @@ private lemma tensorInnerPointwise_0s_sum_left
           tensorInnerPointwise_0s_smul_left,
           ih, Finset.sum_insert hi]
 
-private lemma tensorInnerPointwise_0s_sum_right
+protected lemma Internal.tensorInnerPointwise_0s_sum_right
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     {ι : Type*} (A : Finset ι)
     (a : ι → ℝ)
@@ -250,7 +248,7 @@ private lemma tensorInnerPointwise_0s_sum_right
           tensorInnerPointwise_0s_smul_right,
           ih, Finset.sum_insert hi]
 
-private lemma tensorInnerPointwise_0s_sum_sum
+protected lemma Internal.tensorInnerPointwise_0s_sum_sum
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     {ι₁ ι₂ : Type*}
     (A : Finset ι₁) (B : Finset ι₂)
@@ -262,10 +260,10 @@ private lemma tensorInnerPointwise_0s_sum_sum
       ∑ i ∈ A, ∑ j ∈ B,
         a i * b j *
           covariantTensorInnerPointwise (I := I) (M := M) s g x (φ i) (ψ j) := by
-  rw [tensorInnerPointwise_0s_sum_left]
+  rw [Internal.tensorInnerPointwise_0s_sum_left]
   refine Finset.sum_congr rfl ?_
   intro i _
-  rw [tensorInnerPointwise_0s_sum_right, Finset.mul_sum]
+  rw [Internal.tensorInnerPointwise_0s_sum_right, Finset.mul_sum]
   refine Finset.sum_congr rfl ?_
   intro j _
   ring
@@ -343,7 +341,7 @@ theorem tensorInnerPointwise_0s_nonneg
                     covariantTensorInnerPointwise (I := I) (M := M) s g x
                       (Sfam i) (Sfam j) :=
           fun k => by
-            rw [tensorInnerPointwise_0s_sum_sum (g := g) (x := x) (s := s)
+            rw [Internal.tensorInnerPointwise_0s_sum_sum (g := g) (x := x) (s := s)
                   Finset.univ Finset.univ (fun i => U i k) (fun j => U j k)
                   Sfam Sfam]
         have hRHS :
@@ -477,7 +475,7 @@ theorem tensorInnerPointwise_0s_eq_zero_iff
                       (Sfam i) (Sfam j) := by
           intro k
           simp only [hW_def]
-          rw [tensorInnerPointwise_0s_sum_sum (g := g) (x := x) (s := s)
+          rw [Internal.tensorInnerPointwise_0s_sum_sum (g := g) (x := x) (s := s)
                 Finset.univ Finset.univ (fun i => U i k) (fun j => U j k)
                 Sfam Sfam]
         have hRHS :

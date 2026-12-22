@@ -177,7 +177,6 @@ theorem hasDerivAt_eval {x : Fin n → ℝ} (e : Expr n) (h : e.Valid x) (i : Fi
     first | rfl | simp only [Function.update_eq_self,diff,eval]
   | inv a ha =>
     convert! (ha h.1).inv (by simpa only [Function.update_eq_self] using h.2) using 1
-    try rfl
     simp only [diff,eval,Function.update_eq_self]
     ring
   | flat p a ha =>

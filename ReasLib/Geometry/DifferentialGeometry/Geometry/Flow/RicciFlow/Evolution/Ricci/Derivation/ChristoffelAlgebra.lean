@@ -113,7 +113,6 @@ def nablaGammaDtFromNabla2RicInFrame
 
 section CoordinateConnectionVariation
 
-
 section RaisedContractAlgebra
 
 variable {ι : Type*} [Fintype ι]
@@ -437,41 +436,6 @@ end RaisedContractAlgebra
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-private theorem ricci_mdiffAt_finset_sum
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(Real, Real) (fun _ : M => (0 : Real)) x
-      exact mdifferentiableAt_const
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-alias ricci_mvfderiv_finset_sum := _root_.DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem ricci_mvfderiv_mul
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y * g y) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x :=
-  _root_.DifferentialGeometry.Geometry.Operator.mvfderiv_mul v hf hg
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
 theorem ricci_mvfderiv_add
     {f g : M -> Real} {x : M} (v : TangentSpace I x)
     (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
@@ -492,14 +456,6 @@ theorem ricci_mvfderiv_neg
   change mvfderiv (I := I) (-f) x v = _
   have hneg := congrArg (fun L => L v) (mvfderiv_neg (I := I) (g := f) (x := x))
   exact hneg
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-alias ricci_mvfderiv_sub := _root_.DifferentialGeometry.Tensor.RicciIdentity.mvfderiv_sub_at
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-alias ricci_mvfderiv_congr_eventually := _root_.DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
@@ -555,7 +511,7 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
       ext y
       simp
     rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
+    rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
       (t := (Finset.univ : Finset Idx))
       (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y k j l)
       (x := x) (v := frame d x)]
@@ -567,14 +523,14 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
+      rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y k j l)
         (x := x) (v := frame d x)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
+        rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (v := frame d x)
           (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y k j l)
+          (h := fun y : M => nablaRic t y k j l)
           (hginv_mdiff k l) (hN_mdiff k j l)]
         simp [G, dG, N, dN]
         ring
@@ -588,7 +544,7 @@ theorem contractedTrace13CovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
+      exact Tensor.Coordinates.mdiffAt_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y k j l)
         (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff k j l))
@@ -675,7 +631,7 @@ theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
       ext y
       simp
     rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
+    rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
       (t := (Finset.univ : Finset Idx))
       (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l)
       (x := x) (v := frame d x)]
@@ -687,14 +643,14 @@ theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
+      rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y j k l)
         (x := x) (v := frame d x)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
+        rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (v := frame d x)
           (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y j k l)
+          (h := fun y : M => nablaRic t y j k l)
           (hginv_mdiff k l) (hN_mdiff j k l)]
         simp [G, dG, N, dN]
         ring
@@ -708,7 +664,7 @@ theorem contractedTrace23CovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
+      exact Tensor.Coordinates.mdiffAt_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y j k l)
         (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))
@@ -797,7 +753,7 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
       ext y
       simp
     rw [hsumfun]
-    rw [ricci_mvfderiv_finset_sum (I := I)
+    rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
       (t := (Finset.univ : Finset Idx))
       (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y l k j)
       (x := x) (v := frame d x)]
@@ -809,14 +765,14 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      rw [ricci_mvfderiv_finset_sum (I := I)
+      rw [Tensor.Coordinates.mvfderiv_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y l k j)
         (x := x) (v := frame d x)]
       · refine Finset.sum_congr rfl fun l _ => ?_
-        rw [ricci_mvfderiv_mul (I := I) (v := frame d x)
+        rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (v := frame d x)
           (f := fun y : M => gInv t y k l)
-          (g := fun y : M => nablaRic t y l k j)
+          (h := fun y : M => nablaRic t y l k j)
           (hginv_mdiff k l) (hN_mdiff l k j)]
         simp [G, dG, N, dN, B, dB]
         ring
@@ -830,7 +786,7 @@ theorem contractedTraceBianchiCovDeriv_eq_nabla2RicTrace
         ext y
         simp
       rw [hsumfun_l]
-      exact ricci_mdiffAt_finset_sum (I := I)
+      exact Tensor.Coordinates.mdiffAt_finset_sum_real (I := I)
         (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv t y k l * nablaRic t y l k j)
         (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff l k j))
@@ -887,7 +843,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun]
-  refine ricci_mdiffAt_finset_sum (I := I)
+  refine Tensor.Coordinates.mdiffAt_finset_sum_real (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) ?_
   intro k _hk
@@ -898,7 +854,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun_l]
-  exact ricci_mdiffAt_finset_sum (I := I)
+  exact Tensor.Coordinates.mdiffAt_finset_sum_real (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun l y => gInv t y k l * nablaRic t y j k l)
     (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))

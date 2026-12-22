@@ -22,7 +22,7 @@ variable {X : Type u} [TopologicalSpace X]
 /-- The original relative complex of B modulo B ∩ A maps to the SAME
 two-set small complex modulo the original chains on A. -/
 def integralExcisionSmallMap (A B : Set X) :
-    integralRelativeChains (subspaceIntersection A B) ⟶ integralSmallRelativeChains (twoSetCover A B) false :=
+    integralRelativeChains (Set.subspaceIntersection A B) ⟶ integralSmallRelativeChains (twoSetCover A B) false :=
   cokernel.map _ _
     (integralSingularChainMap (singularPairRestriction (singularSubspaceInclusion B)
       (subspaceIntersection_mapsTo A B)))
@@ -65,7 +65,7 @@ theorem integralExcisionSmallMap_comparison (A B : Set X) :
     integralExcisionSmallMap A B ≫ integralSmallRelativeComparison (twoSetCover A B) false =
       integralRelativeChainMap (singularSubspaceInclusion B) (subspaceIntersection_mapsTo A B) := by
   apply (cancel_epi (cokernel.π (integralSingularChainMap
-    (singularSubspaceInclusion (subspaceIntersection A B))))).mp
+    (singularSubspaceInclusion (Set.subspaceIntersection A B))))).mp
   simp only [Category.assoc, integralExcisionSmallMap, integralSmallRelativeComparison,
     integralRelativeChainMap, cokernel.π_desc_assoc, cokernel.π_desc]
   rw [← Category.assoc, integralSingularChainToSmall_inclusion]

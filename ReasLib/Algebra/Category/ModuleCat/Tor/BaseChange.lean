@@ -12,6 +12,7 @@ public import ReasLib.Algebra.Category.ModuleCat.ChangeOfRings.Tensor
 public import ReasLib.Algebra.Category.ModuleCat.Tor.TensorAction
 public import ReasLib.RingTheory.Algebra.TensorProduct.RightAlgebra
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Flat Base Change for `Tor` over Tensor-Product Algebras
@@ -44,31 +45,29 @@ variable [CommRing A'] [CommRing B']
 variable [Algebra R R'] [Algebra R A] [Algebra R B]
 variable [Algebra R' A'] [Algebra R' B']
 
-/-- The tensor-product algebra acting on the source `Tor` object. -/
-@[stacks 08HW "source tensor-product algebra for Tor base change"]
-abbrev sourceRing := A ⊗[R] B
+add_to_stacks 08HW "source tensor-product algebra for Tor base change" TensorProduct
 
-/-- The tensor-product algebra acting on the target `Tor` object. -/
-@[stacks 08HW "target tensor-product algebra for Tor base change"]
-abbrev targetRing := A' ⊗[R'] B'
+run_cmd do
+  Mathlib.CrossRef.addTagEntry ``TensorProduct .stacks "08HW"
+    "target tensor-product algebra for Tor base change"
 
 /-- The canonical map `R → A' ⊗[R'] B'` through `R'`. -/
 @[stacks 08HW "base-ring map for the target Tor algebra"]
-noncomputable def targetBaseRingHom : R →+* targetRing (R' := R') (A' := A') (B' := B') :=
-  (algebraMap R' (targetRing (R' := R') (A' := A') (B' := B'))).comp (algebraMap R R')
+noncomputable def targetBaseRingHom : R →+* (A' ⊗[R'] B') :=
+  (algebraMap R' (A' ⊗[R'] B')).comp (algebraMap R R')
 
 /-- The map `A → A' ⊗[R'] B'` induced by `A ⊗[R] R' → A'`. -/
 @[stacks 08HW "left-factor map for Tor base change"]
 noncomputable def leftRingHom (aMap : A ⊗[R] R' →ₐ[R'] A') :
-    A →+* targetRing (R' := R') (A' := A') (B' := B') :=
-  (includeLeft : A' →ₐ[R'] targetRing (R' := R') (A' := A') (B' := B')).toRingHom.comp <|
+    A →+* (A' ⊗[R'] B') :=
+  (includeLeft : A' →ₐ[R'] (A' ⊗[R'] B')).toRingHom.comp <|
     aMap.toRingHom.comp (includeLeft : A →ₐ[R] A ⊗[R] R').toRingHom
 
 /-- The map `B → A' ⊗[R'] B'` induced by `R' ⊗[R] B → B'`. -/
 @[stacks 08HW "right-factor map for Tor base change"]
 noncomputable def rightRingHom (bMap : R' ⊗[R] B →ₐ[R'] B') :
-    B →+* targetRing (R' := R') (A' := A') (B' := B') :=
-  (includeRight : B' →ₐ[R'] targetRing (R' := R') (A' := A') (B' := B')).toRingHom.comp <|
+    B →+* (A' ⊗[R'] B') :=
+  (includeRight : B' →ₐ[R'] (A' ⊗[R'] B')).toRingHom.comp <|
     bMap.toRingHom.comp (includeRight : B →ₐ[R] R' ⊗[R] B).toRingHom
 
 /-- The first-variable map after flat extension from `R` to `R'`. -/

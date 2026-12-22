@@ -81,12 +81,12 @@ theorem isSourceTrackedBranchTube_of_cylinder {M : Type u} [TopologicalSpace M]
     (hτ : hD.IsBranchDeckInvolution c J τ)
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)}
     {R Lc : Geometry.SimplicialComplex ℝ E} (hRfin : R.faces.Finite) (hRL : IsSubdivision R L)
-    {Pc : Geometry.SimplicialComplex ℝ (ℝ × ℝ)} [Finite Pc.faces] (hPc : Pc.space = spliceSquare)
+    {Pc : Geometry.SimplicialComplex ℝ (ℝ × ℝ)} [Finite Pc.faces] (hPc : Pc.space = Set.symmetricUnitSquare)
     {φ : (ℝ × ℝ) × ℝ → E} {u : ℝ × ℝ → ℝ × ℝ} {σ : Fin 4 → Fin 4}
     {α : Fin 4 → EuclideanSpace ℝ (Fin 2)} {v : Fin 4 → ℝ}
-    (hcyl : IsCylindricalDiagram φ spliceSquare (derivedNeighborhood R Lc).space)
-    (hu : IsPLHomeomorphOn u spliceSquare spliceSquare)
-    (hseam : ∀ x ∈ spliceSquare, φ (x, 0) = φ (u x, 1)) (hu0 : u 0 = 0)
+    (hcyl : IsCylindricalDiagram φ Set.symmetricUnitSquare (derivedNeighborhood R Lc).space)
+    (hu : IsPLHomeomorphOn u Set.symmetricUnitSquare Set.symmetricUnitSquare)
+    (hseam : ∀ x ∈ Set.symmetricUnitSquare, φ (x, 0) = φ (u x, 1)) (hu0 : u 0 = 0)
     (huσ : ∀ i, u (fourSpokeModelLeaf i) = fourSpokeModelLeaf (σ i))
     (hcore : φ '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) =
       ι '' hD.singularSet.branchCarrier c)
@@ -99,7 +99,7 @@ theorem isSourceTrackedBranchTube_of_cylinder {M : Type u} [TopologicalSpace M]
       fourSpokeModelLeaf := by
   obtain ⟨hpre, -, -, hτmaps, -, hτfix, -, hDτ, hDiff⟩ := hτ
   have : Finite R.faces := hRfin.to_subtype
-  have hrmem : ∀ i, fourSpokeModelLeaf i ∈ spliceSquare :=
+  have hrmem : ∀ i, fourSpokeModelLeaf i ∈ Set.symmetricUnitSquare :=
     fun i => (fourSpokeModelLeaf_mem_spliceSquareBoundary i).1
   have hσinj : Function.Injective σ := by
     intro i j hij
@@ -122,7 +122,7 @@ theorem isSourceTrackedBranchTube_of_cylinder {M : Type u} [TopologicalSpace M]
     · rw [hα1, hDτ _ (hαJ 0)]
     · rw [hα2]
     · rw [hα3, hα1, hDτ _ (hαJ 0)]
-  have hcont : ContinuousOn φ (spliceSquare ×ˢ Icc (0 : ℝ) 1) :=
+  have hcont : ContinuousOn φ (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) :=
     hcyl.isPiecewiseAffineOn.continuousOn
   have : Finite (hD.singularSet.branchComplex c).faces :=
     (hD.singularSet.branchComplex_faces_finite c).to_subtype

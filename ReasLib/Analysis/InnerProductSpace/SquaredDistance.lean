@@ -62,11 +62,9 @@ theorem halfSqInfDistRemainderBound [FiniteDimensional ℝ E] (x h : E) :
   let r : ℝ := (infDist (x + h) C) ^ (2 : ℕ) / 2 - (infDist x C) ^ (2 : ℕ) / 2 -
     inner ℝ (x - p) h
   have hp : p ∈ C := by
-    simpa [p, projectionPoint] using
-      (metricProjection C hC_nonempty hC_closed hC_convex x).property
+    simp [p, projectionPoint]
   have hp' : p' ∈ C := by
-    simpa [p', projectionPoint] using
-      (metricProjection C hC_nonempty hC_closed hC_convex (x + h)).property
+    simp [p', projectionPoint]
   have hA : inner ℝ a d ≤ 0 := by
     -- The optimality condition at `x` controls the projection displacement `d`.
     simpa [a, d, p] using

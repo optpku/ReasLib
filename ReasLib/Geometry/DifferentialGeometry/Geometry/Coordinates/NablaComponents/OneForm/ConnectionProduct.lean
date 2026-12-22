@@ -23,7 +23,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
 theorem oneForm_covariantDerivative_coordFrame_product_rule
@@ -113,7 +112,7 @@ theorem oneForm_covariantDerivative_coordFrame_product_rule
               (hframe_diff j) (hdiff_z j)) (X x₀))
             have hzj : zfun j x₀ = z j := by
               rw [hz j]
-              exact oneForm_coordinateFrame_coeff_at_base_eq_coord (I := I) x₀ (Z x₀) j
+              exact coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (Z x₀) j
             have hdzj : mvfderiv (I := I) (zfun j) x₀ (X x₀) = dz j := by
               exact (hdz j).symm
             simpa [term, zfun, hzj, hdzj, add_comm] using hleib

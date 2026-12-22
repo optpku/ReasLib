@@ -154,7 +154,7 @@ private lemma mem_deletedRootInducedEdgeFinset_iff
   -- Rewrite induced-edge membership through the canonical endpoint presentation of `e`.
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
+      simp [e.1.out_eq]
     exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
   rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
   simp [SimpleGraph.Subgraph.induce, hadj]
@@ -178,9 +178,9 @@ private lemma mem_rootCutEdgeFinset_iff
     · exact Or.inr ⟨by simpa using hu, by simpa using hv⟩
   · rintro (⟨h₁, h₂⟩ | ⟨h₁, h₂⟩)
     · exact (G.mem_cutEdgeFinset_iff (S := ({root} : Set V)) (e := e)).2
-        ⟨e.1.out.1, by simpa [h₁], e.1.out.2, by simpa [h₂], e.1.out_eq⟩
+        ⟨e.1.out.1, by simp [h₁], e.1.out.2, by simp [h₂], e.1.out_eq⟩
     · exact (G.mem_cutEdgeFinset_iff (S := ({root} : Set V)) (e := e)).2
-        ⟨e.1.out.2, by simpa [h₁], e.1.out.1, by simpa [h₂],
+        ⟨e.1.out.2, by simp [h₁], e.1.out.1, by simp [h₂],
           Sym2.eq_swap.trans e.1.out_eq⟩
 
 /-- Every ambient edge belongs to exactly one of the root-cut and
@@ -192,7 +192,7 @@ private lemma mem_deletedRootInducedEdgeFinset_iff_not_mem_rootCut
   -- root cut is to avoid the root entirely.
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
+      simp [e.1.out_eq]
     exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
   have hneq : e.1.out.1 ≠ e.1.out.2 := G.ne_of_adj hadj
   constructor
@@ -221,7 +221,7 @@ private lemma mem_rootCutEdgeFinset_iff_mem_root
     e ∈ G.cutEdgeFinset ({root} : Set V) ↔ root ∈ (e : Sym2 V) := by
   have hadj : G.Adj e.1.out.1 e.1.out.2 := by
     have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
+      simp [e.1.out_eq]
     exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
   have hneq : e.1.out.1 ≠ e.1.out.2 := G.ne_of_adj hadj
   constructor
@@ -286,6 +286,7 @@ private abbrev deletedRootVertexEmbedding :
     {v : V // v ≠ root} ↪ V :=
   ⟨Subtype.val, Subtype.val_injective⟩
 
+omit [Fintype V] in
 /-- Mapping a deleted-root subtype finset to ambient vertices does not
 introduce the distinguished root. -/
 private theorem root_not_mem_map_subtypeVal
@@ -330,25 +331,12 @@ private theorem deletedRootSubsetInequality_of_mem_oneTreeLinearRelaxation
     exact Finset.card_pos.mp hcardS'
   have hrootS' : root ∉ S' := by
     -- The mapped ambient vertex set still avoids `root`.
-    simpa [S'] using root_not_mem_map_subtypeVal (root := root) S
+    simp [S']
   have hineq := hx_subtour S' hS' hrootS'
   -- Finish by rewriting the mapped ambient vertex count back to the subtype cardinality.
   rw [show (S.card - 1 : ℝ) = (S'.card - 1 : ℝ) by
     simp [S']]
   exact hineq
-
-/-- An induced-edge membership test can be read directly on the
-canonical endpoints of the ambient edge. -/
-private theorem mem_inducedEdgeFinset_endpoints_iff
-    {W : Type*} {H : SimpleGraph W} [Fintype W] {S : Set W} {e : H.edgeSet} :
-    e ∈ H.inducedEdgeCoordFinset S ↔ e.1.out.1 ∈ S ∧ e.1.out.2 ∈ S := by
-  -- Rewrite induced-edge membership through the concrete endpoint presentation of `e`.
-  have hadj : H.Adj e.1.out.1 e.1.out.2 := by
-    have he : s(e.1.out.1, e.1.out.2) ∈ H.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
-    exact (SimpleGraph.mem_edgeSet (G := H) (v := e.1.out.1) (w := e.1.out.2)).1 he
-  rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
-  simp [SimpleGraph.Subgraph.induce, hadj]
 
 /-- The graph induced on all vertices other than the distinguished root. -/
 private abbrev deletedRootGraph : SimpleGraph {v : V // v ≠ root} :=
@@ -360,6 +348,7 @@ private def deletedRootEdgeEmbedding :
     (deletedRootGraph (G := G) (root := root)).edgeSet ↪ G.edgeSet :=
   (SimpleGraph.Embedding.induce ({root}ᶜ : Set V)).mapEdgeSet
 
+omit [Fintype V] in
 /-- The ambient edge obtained from a deleted-root induced edge still
 avoids the distinguished root. -/
 private lemma deletedRootEdgeEmbedding_avoids_root
@@ -385,10 +374,11 @@ private noncomputable def ambientEdgeAvoidingRootToDeletedRootEdge :
   refine ⟨s(a, b), ?_⟩
   -- The same unordered pair is an edge in the induced deleted-root graph.
   have hab : G.Adj e.1.1.out.1 e.1.1.out.2 := by
-    exact G.mem_edgeSet.mp (by simpa [e.1.1.out_eq] using e.1.2)
+    exact G.mem_edgeSet.mp (by simp [e.1.1.out_eq])
   exact ((deletedRootGraph (G := G) (root := root)).mem_edgeSet).2 <| by
     exact hab
 
+omit [Fintype V] in
 /-- Embedding an edge back into the ambient coordinates after restricting it to the deleted-root
 graph recovers the original edge. -/
 private lemma deletedRootEdgeEmbedding_ambientEdgeAvoidingRootToDeletedRootEdge
@@ -429,6 +419,7 @@ private def deletedRootRestriction
     (deletedRootGraph (G := G) (root := root)).edgeSet → ℝ :=
   fun e ↦ x (deletedRootEdgeEmbedding (G := G) (root := root) e)
 
+omit [Fintype V] in
 /-- The ambient image of a deleted-root edge is the same unordered
 pair of endpoints, now viewed in the ambient vertex type. -/
 private lemma coe_deletedRootEdgeEmbedding_eq_pair
@@ -461,14 +452,14 @@ private theorem mem_deletedRootInducedEdgeFinset_iff_mem_mappedAmbientInducedEdg
     have heEdge :
         s(e.1.out.1, e.1.out.2) ∈
           (deletedRootGraph (G := G) (root := root)).edgeSet := by
-      simpa [e.1.out_eq] using e.prop
+      simp [e.1.out_eq]
     have hDeletedAdj :
         (deletedRootGraph (G := G) (root := root)).Adj e.1.out.1 e.1.out.2 :=
       ((deletedRootGraph (G := G) (root := root)).mem_edgeSet).1 heEdge
     exact hDeletedAdj
   -- Rewrite both induced-edge owners to the same endpoint pair in ambient coordinates.
   rw [mem_inducedEdgeFinset_endpoints_iff
-    (H := deletedRootGraph (G := G) (root := root)) (S := (S : Set _)) (e := e)]
+    (G := deletedRootGraph (G := G) (root := root)) (S := (S : Set _)) (e := e)]
   rw [SimpleGraph.mem_inducedEdgeCoordFinset_iff,
     coe_deletedRootEdgeEmbedding_eq_pair (G := G) (root := root) e,
     SimpleGraph.Subgraph.mem_edgeSet]
@@ -525,7 +516,7 @@ private theorem deletedRootInducedSum_eq_mappedAmbientSum
             e.1.out.2 ∈ (S.map (deletedRootVertexEmbedding (root := root))) := by
         simpa [Finset.mem_coe] using
           (mem_inducedEdgeFinset_endpoints_iff
-            (H := G)
+            (G := G)
             (S := ((((S.map (deletedRootVertexEmbedding (root := root))) : Finset V) : Set V)))
             (e := e)).1 he
       have hAvoid : root ∉ (e : Sym2 V) := by
@@ -601,7 +592,7 @@ private theorem deletedRootRestriction_mem_spanningTreePolytope
         · simp
         · have hadj : G0.Adj e.1.out.1 e.1.out.2 := by
             have heEdge : s(e.1.out.1, e.1.out.2) ∈ G0.edgeSet := by
-              simpa [e.1.out_eq] using e.prop
+              simp [e.1.out_eq]
             exact (SimpleGraph.mem_edgeSet (G := G0) (v := e.1.out.1) (w := e.1.out.2)).1 heEdge
           rw [← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
           simp [SimpleGraph.Subgraph.induce_adj, hadj]
@@ -628,7 +619,7 @@ private theorem deletedRootRestriction_mem_spanningTreePolytope
               (G := G) (root := root) hx
       _ = (Fintype.card {v : V // v ≠ root} - 1 : ℝ) := by
             have hcardSubtype : Fintype.card {v : V // v ≠ root} = Fintype.card V - 1 := by
-              simpa using Set.card_ne_eq (α := V) root
+              simp
             have hcardV_pos : 1 ≤ Fintype.card V := by
               exact Fintype.card_pos_iff.mpr ⟨root⟩
             have hcardSubtypeReal :
@@ -860,7 +851,7 @@ private theorem rootCutSlice_bounds_of_mem_oneTreeLinearRelaxation
   rcases ((G.mem_oneTreeLinearRelaxation_iff root).1 hx).1 e with ⟨hx_nonneg, hx_le_one⟩
   by_cases hcut : e ∈ G.cutEdgeFinset ({root} : Set V)
   · simpa [rootCutSlice, hcut] using ⟨hx_nonneg, hx_le_one⟩
-  · simpa [rootCutSlice, hcut]
+  · simp [rootCutSlice, hcut]
 
 /-- The root-cut slice keeps the defining root-degree sum of a
 feasible relaxation point. -/
@@ -1138,6 +1129,7 @@ private theorem rootPair_add_liftedTrees_subset_oneTrees :
   rw [hIncidence] at hExtensionMem
   exact hExtensionMem
 
+omit [Fintype V] in
 /-- The deleted-root subgraph has the same native edge set as the
 subgraph induced on the complement of `{root}`. -/
 private theorem deleteVerts_edgeSet_eq_induce_compl_singleton
@@ -1228,9 +1220,9 @@ private theorem rootCutIncidenceSum_eq_degree
       rootCutInH.card = (H.spanningCoe.incidenceFinset root).card := by
         simpa using congrArg Finset.card hmap
       _ = H.spanningCoe.degree root := by
-        simpa using H.spanningCoe.card_incidenceFinset_eq_degree root
+        simp
       _ = H.degree root := by
-        simpa using (Subgraph.degree_spanningCoe (G' := H) root)
+        simp
   calc
     (G.cutEdgeFinset ({root} : Set V)).sum (H.edgeIncidenceVector ℝ) = (rootCutInH.card : ℝ) := hsum
     _ = H.degree root := by
@@ -1367,6 +1359,7 @@ private theorem natCard_coe_edgeSet_eq_natCard_edgeSet
     _ = L.edgeSet.ncard := by
           rw [L.image_coe_edgeSet_coe]
 
+omit [Fintype V] in
 /-- If a vertex subset avoids the distinguished root, then inducing
 after deleting the root has the same ambient edge set as inducing directly. -/
 private theorem induce_edgeSet_eq_deleteVerts_induce_edgeSet_of_root_not_mem
@@ -1468,7 +1461,7 @@ private theorem deletedRootVertexSet_card_eq
     calc
       Fintype.card U = Fintype.card {v : V // v ∈ (S : Set V)} := Fintype.card_congr e
       _ = S.card := by
-            simpa using (Fintype.card_subtype fun v : V ↦ v ∈ (S : Set V))
+            simp
   rw [← Nat.card_eq_fintype_card] at hUCard ⊢
   exact hUCard
 

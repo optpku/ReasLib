@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessMovingNorm
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessModelRecenter
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
@@ -31,7 +30,7 @@ private local instance strictNormC1 : IsManifold I 1 M :=
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
-private theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
+protected theorem Internal.scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
     {c : ℝ} (hc : 0 < c) (p : M) (R : ℝ) :
     riemannianClosedBallOf (scaleMetric c hc g) p R =
       riemannianClosedBallOf g p (R / Real.sqrt c) := by
@@ -43,7 +42,7 @@ private theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
+protected theorem Internal.scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
     (center y : ℕ → M) {p y₀ : M}
     (hcenter : Tendsto center atTop (𝓝 p)) (hy : Tendsto y atTop (𝓝 y₀))
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) {c₀ : ℝ} (hc₀ : 0 < c₀)
@@ -53,7 +52,7 @@ private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
   have hbound (n : ℕ) : riemannianEDistOf g p (y n) ≤
       riemannianEDistOf g p (center n) + ENNReal.ofReal (R / Real.sqrt (c n)) := by
     have hh := hball n
-    rw [scaled_closedBall_eq] at hh
+    rw [Internal.scaled_closedBall_eq] at hh
     change riemannianEDistOf g (center n) (y n) ≤ ENNReal.ofReal (R / Real.sqrt (c n)) at hh
     let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     exact (Manifold.riemannianEDist_triangle (I := I) (x := p) (y := center n) (z := y n)).trans
@@ -68,9 +67,8 @@ private theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
   have hle := le_of_tendsto_of_tendsto hleft (hcenter'.add hradius)
     (Filter.Eventually.of_forall hbound)
   rw [riemannianEDistOf_self, zero_add] at hle
-  rw [scaled_closedBall_eq]
+  rw [Internal.scaled_closedBall_eq]
   exact hle
-
 
 theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (g : ℝ → SmoothRiemannianMetric I M)
@@ -138,7 +136,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball
     (continuous_fst.tendsto w).comp hwlim
   have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
     (continuous_snd.tendsto w).comp hwlim
-  have hwball := scaled_closedBall_mem_of_limit (g 0) (fun n => center (pick n))
+  have hwball := Internal.scaled_closedBall_mem_of_limit (g 0) (fun n => center (pick n))
     (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
     (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
   obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2

@@ -16,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_normalizedDatum_insertedMetric_ball_error_bound
     (A : ℝ) (hA : 0 < A) (D : ℝ) (hD : 0 ≤ D) (m : ℕ) :

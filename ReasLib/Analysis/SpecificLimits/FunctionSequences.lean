@@ -69,9 +69,9 @@ theorem pow_iterated_limits_on_Ico_zero_one :
         (𝓝 (1 : ℝ))) ∧
     (∀ x ∈ Set.Ico (0 : ℝ) 1,
       Filter.Tendsto (fun n : ℕ => x ^ n) Filter.atTop (𝓝 (0 : ℝ))) ∧
-    (Filter.Tendsto (fun x : ℝ => (0 : ℝ)) (𝓝[Set.Ico (0 : ℝ) 1] (1 : ℝ))
+    (Filter.Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[Set.Ico (0 : ℝ) 1] (1 : ℝ))
         (𝓝 (0 : ℝ))) ∧
-    (¬ Filter.Tendsto (fun x : ℝ => (0 : ℝ)) (𝓝[Set.Ico (0 : ℝ) 1] (1 : ℝ))
+    (¬ Filter.Tendsto (fun _ : ℝ => (0 : ℝ)) (𝓝[Set.Ico (0 : ℝ) 1] (1 : ℝ))
         (𝓝 (1 : ℝ))) := by
   refine And.intro ?h1 ?hrest
   · intro n
@@ -86,10 +86,7 @@ theorem pow_iterated_limits_on_Ico_zero_one :
       simpa using (tendsto_pow_atTop_nhds_zero_of_abs_lt_one (r := x) hxabs)
     · refine And.intro ?h3 ?h4
       ·
-        simpa using
-          (tendsto_const_nhds :
-            Filter.Tendsto (fun _ : ℝ => (0 : ℝ))
-              (𝓝[Set.Ico (0 : ℝ) 1] (1 : ℝ)) (𝓝 (0 : ℝ)))
+        simp
       · intro h
         have hEq : (0 : ℝ) = (1 : ℝ) :=
           tendsto_nhds_unique'
@@ -144,8 +141,7 @@ theorem tendstoUniformly_div_nat_on_Icc_zero_one :
   obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
   refine Filter.eventually_atTop.2 ?_
   refine ⟨N + 1, ?_⟩
-  intro n hn
-  intro x
+  intro n hn x
   have hdist :
       dist (0 : ℝ) ((x : ℝ) / (n : ℝ)) ≤ 1 / (n : ℝ) :=
     dist_zero_div_nat_le_one_div_nat x n

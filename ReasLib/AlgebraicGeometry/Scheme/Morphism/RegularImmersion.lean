@@ -57,7 +57,7 @@ theorem isRegularClosedImmersion_iff (i : Z ⟶ X) :
   · intro h
     exact ⟨h.toIsClosedImmersion, h.idealSheaf_isRegular⟩
   · rintro ⟨hi, hI⟩
-    letI : IsClosedImmersion i := hi
+    let : IsClosedImmersion i := hi
     exact ⟨hI⟩
 
 /-- A regular closed immersion exposes its closedness and regular ideal-sheaf conditions. -/
@@ -72,11 +72,7 @@ section ClosedImmersionCompanions
 
 variable {X Z : Scheme.{u}} (i : Z ⟶ X)
 
-/-- A regular closed immersion supplies a regularity instance for its canonical ideal sheaf. -/
-instance instIsRegularIdealSheafClosedImmersionIdealSubobject
-    [h : IsRegularClosedImmersion i] :
-    IsRegularIdealSheaf i.kernelIdealSubobject := by
-  exact h.idealSheaf_isRegular
+attribute [instance] AlgebraicGeometry.IsRegularClosedImmersion.idealSheaf_isRegular
 
 end ClosedImmersionCompanions
 
@@ -101,7 +97,7 @@ theorem isRegularImmersion_iff (i : Z ⟶ X) :
   · intro h
     exact ⟨h.toIsImmersion, h.exists_isRegularClosedImmersion⟩
   · rintro ⟨hi, hrest⟩
-    letI : IsImmersion i := hi
+    let : IsImmersion i := hi
     exact ⟨hrest⟩
 
 /-- A regular immersion exposes its immersion condition and local regular closed presentation. -/
@@ -112,16 +108,5 @@ theorem IsRegularImmersion.source_spec
   exact ⟨h.toIsImmersion, h.exists_isRegularClosedImmersion⟩
 
 end ImmersionRegularity
-
-section ImmersionCompanions
-
-variable {X Z : Scheme.{u}} (i : Z ⟶ X)
-
-/-- A regular immersion has a regular closed-immersion presentation over an open subscheme. -/
-theorem exists_restrict_isRegularClosedImmersion [h : IsRegularImmersion i] :
-    ∃ U : X.Opens, ∃ j : Z ⟶ U.toScheme, IsRegularClosedImmersion j ∧ j ≫ U.ι = i := by
-  exact h.exists_isRegularClosedImmersion
-
-end ImmersionCompanions
 
 end AlgebraicGeometry

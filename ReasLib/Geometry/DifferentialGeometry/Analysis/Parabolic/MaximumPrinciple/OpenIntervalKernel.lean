@@ -6,37 +6,10 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.PositiveSystem
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+import ReasLib.Topology.Order.Connected
 
 open Bundle CovariantDerivative Set
 open scoped Manifold ContDiff Topology InnerProductSpace
-
-private theorem exists_Ioo_mem_subset_of_isOpen_ordConnected
-    {J : Set ℝ} (hopen : IsOpen J) (hJ : J.OrdConnected)
-    {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
-    ∃ a b, s ∈ Ioo a b ∧ t ∈ Ioo a b ∧ Ioo a b ⊆ J := by
-  have hmin : min s t ∈ J := by
-    rcases le_total s t with h | h
-    · simpa only [min_eq_left h] using hs
-    · simpa only [min_eq_right h] using ht
-  have hmax : max s t ∈ J := by
-    rcases le_total s t with h | h
-    · simpa only [max_eq_right h] using ht
-    · simpa only [max_eq_left h] using hs
-  obtain ⟨δ, hδ, hδJ⟩ := Metric.mem_nhds_iff.mp (hopen.mem_nhds hmin)
-  obtain ⟨ε, hε, hεJ⟩ := Metric.mem_nhds_iff.mp (hopen.mem_nhds hmax)
-  let a := min s t - δ / 2
-  let b := max s t + ε / 2
-  have ha : a ∈ J := hδJ (by
-    rw [Metric.mem_ball, Real.dist_eq, abs_of_nonpos]
-    · dsimp only [a]; linarith
-    · dsimp only [a]; linarith)
-  have hb : b ∈ J := hεJ (by
-    rw [Metric.mem_ball, Real.dist_eq, abs_of_nonneg]
-    · dsimp only [b]; linarith
-    · dsimp only [b]; linarith)
-  refine ⟨a, b, ⟨?_, ?_⟩, ⟨?_, ?_⟩, Ioo_subset_Icc_self.trans (hJ.out ha hb)⟩
-  all_goals dsimp only [a, b]; linarith [min_le_left s t, min_le_right s t,
-    le_max_left s t, le_max_right s t]
 
 namespace PositiveSystem
 
@@ -172,24 +145,24 @@ theorem kernel_rigidity_on_open_interval
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro p hp
     obtain ⟨a, b, ht, _, hsub⟩ :=
-      exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ hp.1 hp.1
+      IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ hp.1 hp.1
     obtain ⟨U, w, hU, hpU, hUW, hw⟩  := (hrig a b hsub).1 p ⟨ht, hp.2⟩
     exact ⟨U, w, hU, hpU, hUW.trans (Set.prod_mono hsub Set.Subset.rfl), hw⟩
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
-      exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
+      IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ ht ht
     simpa only [heq t ht] using (hrig a b hsub).2.1 t hat
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
-      exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
+      IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ ht ht
     simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.1 t hat
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
-      exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
+      IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ ht ht
     simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.2.1 t hat
   · intro t ht
     obtain ⟨a, b, hat, _, hsub⟩ :=
-      exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ ht ht
+      IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ ht ht
     simpa only [reaction', ite_eq_left ht] using (hrig a b hsub).2.2.2.2 t hat
 
 theorem exists_smooth_parallel_kernel_on_open_interval
@@ -363,7 +336,7 @@ theorem kernel_time_constant_on_open_interval
       (x := y) (fun t (ht : t ∈ J) => ⟨ht, mem_univ y⟩)
     simpa only [hw] using htime.of_le (show (1 : WithTop ℕ∞) ≤ ∞ by simp)
   obtain ⟨a, b, has, hbt, hsub⟩ :=
-    exists_Ioo_mem_subset_of_isOpen_ordConnected hJopen hJ hs ht
+    IsOpen.Internal.exists_Ioo_cover_pair hJopen hJ hs ht
   exact kernel_time_constant_of_constant_range_rank g cov' hcov' A
     (hAspace.mono (Set.prod_mono hsub Set.Subset.rfl))
     (fun y => (hA_time y).mono hsub) q (fun u hu => hrange u (hsub hu))

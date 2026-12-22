@@ -111,10 +111,10 @@ theorem FactorsThroughFiniteProjective.add {f g : M →ₗ[R] N}
     (f + g).FactorsThroughFiniteProjective := by
   rcases hf with ⟨F⟩
   rcases hg with ⟨G⟩
-  letI : Module.Finite R F.mid := F.finite
-  letI : Module.Finite R G.mid := G.finite
-  letI : Module.Projective R F.mid := F.projective
-  letI : Module.Projective R G.mid := G.projective
+  let : Module.Finite R F.mid := F.finite
+  let : Module.Finite R G.mid := G.finite
+  let : Module.Projective R F.mid := F.projective
+  let : Module.Projective R G.mid := G.projective
   refine ⟨Factorisation.FiniteProjective.ofMaps (F.mid × G.mid)
     ⟨inferInstance, inferInstance⟩ (F.fromSource.prod G.fromSource)
     (F.toTarget.coprod G.toTarget) ?_⟩

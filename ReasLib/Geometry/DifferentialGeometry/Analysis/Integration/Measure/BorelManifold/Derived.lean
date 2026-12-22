@@ -16,9 +16,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable
 
-
 noncomputable section
-
 
 open Set MeasureTheory Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff
@@ -108,20 +106,6 @@ theorem measurable_of_continuousOn_chart_source
     (hf_φ n).isOpen_inter_preimage (hopen_source n) hU
   exact MeasurableSet.inter hopen.measurableSet (hsmeas n)
 
-private lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun x : M => TensorRSSpace r s I x) α).baseSet =
-      (chartAt H α).source := by
-  change ((trivializationAt (Tensor0SModel r ℝ E)
-              (fun x : M => Tensor0SSpace r I x) α).baseSet) ∩
-      ((trivializationAt (Tensor0SModel s ℝ E)
-              (fun x : M => Tensor0SSpace s I x) α).baseSet) =
-        (chartAt H α).source
-  change (trivializationAt E (TangentSpace I) α).baseSet ∩
-        (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source
-  rw [Set.inter_self]
-  rfl
-
 private lemma contMDiffOn_trivProj
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
@@ -137,7 +121,7 @@ private lemma contMDiffOn_trivProj
   let : ContMDiffVectorBundle ∞ (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) I :=
     tensorRSBundle_smooth (n := ∞) r s
-  have hbase := rs_baseSet_eq_chart_source' (I := I) (M := M) α r s
+  have hbase := Tensor0SBundle.tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=

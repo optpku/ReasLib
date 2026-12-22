@@ -150,13 +150,8 @@ theorem hasLimitsOfSize_of_univLE [UnivLE.{v, w}] :
         { cone := limitCone F
           isLimit := limitConeIsLimit F } } }
 
-/-- The category of commutative `R`-algebras has limits indexed by every category whose object
-universe is bounded by the algebra universe.  The lower priority leaves mathlib's same-universe
-instance canonical when both apply. -/
-@[stacks 0CS6 "limits of commutative algebras"]
-instance (priority := 90) hasLimitsOfSize [UnivLE.{v, w}] :
-    HasLimitsOfSize.{t, v} (CommAlgCat.{w} R) :=
-  hasLimitsOfSize_of_univLE
+attribute [stacks 0CS6 "limits of commutative algebras"] CommAlgCat.hasLimitsOfSize_of_univLE
+attribute [instance 90] CommAlgCat.hasLimitsOfSize_of_univLE
 
 /-- The forgetful functor from commutative algebras to commutative rings preserves limits when
 the algebra universe bounds the indexing category's object universe. -/
@@ -168,12 +163,7 @@ theorem forgetToCommRing_preservesLimitsOfSize_of_univLE [UnivLE.{v, w}] :
         preservesLimit_of_preserves_limit_cone (limitConeIsLimit K)
           (forget₂CommRingLimitConeIsLimit K) }
 
-/-- The forgetful functor from commutative `R`-algebras to commutative rings preserves limits of
-every size bounded by the algebra universe. -/
-@[stacks 0CS6 "limits of underlying rings of commutative algebras"]
-instance forget₂CommRing_preservesLimitsOfSize [UnivLE.{v, w}] :
-    PreservesLimitsOfSize.{t, v}
-      (forget₂ (CommAlgCat.{w} R) CommRingCat.{w}) :=
-  forgetToCommRing_preservesLimitsOfSize_of_univLE
+attribute [stacks 0CS6 "limits of underlying rings of commutative algebras"] CommAlgCat.forgetToCommRing_preservesLimitsOfSize_of_univLE
+attribute [instance] CommAlgCat.forgetToCommRing_preservesLimitsOfSize_of_univLE
 
 end CommAlgCat

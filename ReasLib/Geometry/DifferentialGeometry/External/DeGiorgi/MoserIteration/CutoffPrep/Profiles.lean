@@ -431,7 +431,6 @@ theorem moserExactLeftTransition_contDiff
       ((contDiff_const : ContDiff ℝ (⊤ : ℕ∞) fun _ : ℝ => 2 / ε).mul contDiff_id).add
         contDiff_const
   convert Real.smoothTransition.contDiff.comp hlin using 1
-  try rfl
   ext t
   simp only [moserExactLeftTransition, Function.comp_apply, add_comm]
 

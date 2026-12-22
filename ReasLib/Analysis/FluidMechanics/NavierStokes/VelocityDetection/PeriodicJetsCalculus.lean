@@ -16,24 +16,6 @@ open Set Function Filter MeasureTheory
 open scoped Topology ContDiff BigOperators BoundedContinuousFunction
 open scoped Topology ContDiff ZeroAtInfty BigOperators
 
-private theorem init_cons {α : Type*} {k : ℕ} (i : α) (w : Fin (k + 1) → α) :
-    Fin.init (Fin.cons (α := fun _ => α) i w) = Fin.cons (α := fun _ => α) i (Fin.init w) := by
-  funext j
-  refine Fin.cases ?_ (fun j => ?_) j
-  · simp [Fin.init]
-  · simp [Fin.init]
-
-private theorem snoc_cons {α : Type*} {k : ℕ} (i j : α) (w : Fin k → α) :
-    Fin.snoc (α := fun _ => α) (Fin.cons (α := fun _ => α) i w) j =
-      Fin.cons (α := fun _ => α) i (Fin.snoc (α := fun _ => α) w j) := by
-  funext l
-  refine Fin.lastCases ?_ (fun l => ?_) l
-  · simp
-  · refine Fin.cases ?_ (fun l => ?_) l
-    · simp
-    · rw [Fin.snoc_castSucc, Fin.cons_succ, ← Fin.succ_castSucc,
-        Fin.cons_succ, Fin.snoc_castSucc]
-
 def differentiate {n a : ℕ} (i : Fin n) (J : compatibleJets n (a + 1)) : compatibleJets n a :=
   ⟨fun ⟨k,w⟩ => entry J (k.val + 1) (by omega) (Fin.snoc w i), by
     intro k w X
@@ -43,7 +25,7 @@ def differentiate {n a : ℕ} (i : Fin n) (J : compatibleJets n (a + 1)) : compa
     · unfold gradient
       apply Finset.sum_congr rfl
       intro j _
-      simp only [entry, snoc_cons]
+      simp only [entry, ← Fin.cons_snoc_eq_snoc_cons]
       rfl⟩
 
 @[simp] theorem differentiate_entry {n a : ℕ} (i : Fin n) (J : compatibleJets n (a + 1))
@@ -109,7 +91,7 @@ def glue {n a : ℕ} (v : compatible n) (D : Fin n → compatibleJets n a)
       · unfold gradient
         apply Finset.sum_congr rfl
         intro i _
-        simp [glueData, entry, init_cons]⟩
+        simp [glueData, entry, VelocityDetection.init_cons]⟩
 
 @[simp] theorem glue_value {n a : ℕ} (v : compatible n) (D : Fin n → compatibleJets n a)
     (hd : ∀ X, HasFDerivAt (fun Y => realLift v Y) (firstGradient D X) X) :

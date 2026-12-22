@@ -142,7 +142,7 @@ theorem basic_split_cut_system_eq_ite_of_unique_multiplier
       else
         primal_feasible_region A b := by
   by_cases hgap : (π0 : ℝ) < u ⬝ᵥ b ∧ u ⬝ᵥ b < (π0 : ℝ) + 1
-  · rw [if_pos hgap]
+  · rw [ite_eq_left hgap]
     ext x
     rw [mem_basic_split_cut_system_iff]
     constructor
@@ -153,7 +153,7 @@ theorem basic_split_cut_system_eq_ite_of_unique_multiplier
       intro v hv _hleft _hright
       rw [hu_unique v hv]
       exact hcut
-  · rw [if_neg hgap]
+  · rw [ite_eq_right hgap]
     ext x
     rw [mem_basic_split_cut_system_iff]
     constructor
@@ -254,12 +254,12 @@ lemma splitCutRowSlackGap_eq_rhsGap
     (x : Fin n → ℝ) :
     row_multiplier_pos u ⬝ᵥ (b - A *ᵥ x) -
         row_multiplier_neg u ⬝ᵥ (b - A *ᵥ x) =
-      u ⬝ᵥ b - split_dot π x := by
+      u ⬝ᵥ b - Int.realDotProduct π x := by
   have hdecomp : row_multiplier_pos u - row_multiplier_neg u = u :=
     row_multiplier_pos_sub_neg_eq u
-  have hAu : u ⬝ᵥ (A *ᵥ x) = split_dot π x := by
+  have hAu : u ⬝ᵥ (A *ᵥ x) = Int.realDotProduct π x := by
     -- Rewrite the row action `u A` into the split coefficients `π`.
-    rw [Matrix.dotProduct_mulVec, huπ, split_dot]
+    rw [Matrix.dotProduct_mulVec, huπ, Int.realDotProduct]
   calc
     row_multiplier_pos u ⬝ᵥ (b - A *ᵥ x) -
         row_multiplier_neg u ⬝ᵥ (b - A *ᵥ x)
@@ -269,7 +269,7 @@ lemma splitCutRowSlackGap_eq_rhsGap
           rw [hdecomp]
     _ = u ⬝ᵥ b - u ⬝ᵥ (A *ᵥ x) := by
           rw [dotProduct_sub]
-    _ = u ⬝ᵥ b - split_dot π x := by
+    _ = u ⬝ᵥ b - Int.realDotProduct π x := by
           rw [hAu]
 
 /-- The split-cut value is affine on convex combinations of points. -/
@@ -349,7 +349,7 @@ private lemma one_le_splitCutValue_of_mem_split_branch_lower
         intro i
         simp [row_multiplier_neg])
       hr_nonneg
-  have hgap_eq : s1 - s2 = u ⬝ᵥ b - split_dot π x := by
+  have hgap_eq : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct π x := by
     simpa [r, s1, s2] using splitCutRowSlackGap_eq_rhsGap A b u π huπ x
   have hf_pos : 0 < u ⬝ᵥ b - (π0 : ℝ) := by
     linarith
@@ -394,9 +394,9 @@ private lemma one_le_splitCutValue_of_mem_split_branch_upper
         intro i
         simp [row_multiplier_pos])
       hr_nonneg
-  have hgap_eq : s1 - s2 = u ⬝ᵥ b - split_dot π x := by
+  have hgap_eq : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct π x := by
     simpa [r, s1, s2] using splitCutRowSlackGap_eq_rhsGap A b u π huπ x
-  have hgap_eq' : s2 - s1 = split_dot π x - u ⬝ᵥ b := by
+  have hgap_eq' : s2 - s1 = Int.realDotProduct π x - u ⬝ᵥ b := by
     linarith
   have hf_pos : 0 < u ⬝ᵥ b - (π0 : ℝ) := by
     linarith
@@ -568,13 +568,13 @@ private lemma upperPointThresholdFeasible_iff
       rw [hEq, hRhs] at hrow
       exact hrow
     rcases (upperPointAuxPrimalFeasible_iff A b δ rbar x).1 hxRaw with ⟨hxPoly, hxSlack⟩
-    have hupper : (s.π0 : ℝ) + 1 ≤ split_dot s.π x := by
+    have hupper : (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π x := by
       have hzero :
           (LinearProgramming.objective_threshold_matrix stackedA (fun j : Fin n ↦ (s.π j : ℝ)) *ᵥ x) 0 ≤
             LinearProgramming.objective_threshold_rhs stackedb ((s.π0 : ℝ) + 1) 0 :=
         hx 0
-      have hneg : -split_dot s.π x ≤ -((s.π0 : ℝ) + 1) := by
-        simpa [split_dot_eq_sum, Matrix.mulVec, dotProduct, neg_mul,
+      have hneg : -Int.realDotProduct s.π x ≤ -((s.π0 : ℝ) + 1) := by
+        simpa [Int.realDotProduct_eq_sum, Matrix.mulVec, dotProduct, neg_mul,
           Finset.sum_neg_distrib] using hzero
       linarith
     exact ⟨(mem_split_branch_upper_iff).2 ⟨hxPoly, hupper⟩, hxSlack⟩
@@ -593,9 +593,9 @@ private lemma upperPointThresholdFeasible_iff
       rw [hEq, hRhs]
       exact hrow
     refine Fin.cases ?_ ?_
-    · have hneg : -split_dot s.π x ≤ -((s.π0 : ℝ) + 1) := by
+    · have hneg : -Int.realDotProduct s.π x ≤ -((s.π0 : ℝ) + 1) := by
         linarith
-      simpa [split_dot_eq_sum, Matrix.mulVec, dotProduct, neg_mul,
+      simpa [Int.realDotProduct_eq_sum, Matrix.mulVec, dotProduct, neg_mul,
         Finset.sum_neg_distrib] using hneg
     · intro i
       simpa only [Matrix.mulVec, dotProduct, LinearProgramming.objective_threshold_matrix_succ,
@@ -760,14 +760,14 @@ private lemma strictSignedObjective_of_nonnegDualPair
     (huPos_nonneg : 0 ≤ uPos)
     (huNeg_nonneg : 0 ≤ uNeg)
     (hxbar_poly : xbar ∈ primal_feasible_region A b)
-    (hδ_pos : 0 < split_dot s.π xbar - (s.π0 : ℝ))
+    (hδ_pos : 0 < Int.realDotProduct s.π xbar - (s.π0 : ℝ))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     ((uPos - uNeg) ⬝ᵥ b) +
         (row_multiplier_neg (uPos - uNeg) ⬝ᵥ (b - A *ᵥ xbar)) /
-            (split_dot s.π xbar - (s.π0 : ℝ)) <
+            (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
       (s.π0 : ℝ) + 1 := by
   let r : Fin m → ℝ := b - A *ᵥ xbar
   have hr_nonneg : 0 ≤ r := by
@@ -783,8 +783,8 @@ private lemma strictSignedObjective_of_nonnegDualPair
     -- Dot-product monotonicity transfers the coordinatewise bound to the residual term.
     exact dotProduct_le_dotProduct_of_nonneg_right hneg_le hr_nonneg
   have hdiv_le :
-      (row_multiplier_neg (uPos - uNeg) ⬝ᵥ r) / (split_dot s.π xbar - (s.π0 : ℝ)) ≤
-        (uNeg ⬝ᵥ r) / (split_dot s.π xbar - (s.π0 : ℝ)) := by
+      (row_multiplier_neg (uPos - uNeg) ⬝ᵥ r) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) ≤
+        (uNeg ⬝ᵥ r) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) := by
     exact div_le_div_of_nonneg_right hdot_le hδ_pos.le
   -- Only the residual term changes under compression, so the strict pair bound remains strict.
   dsimp [r] at hdiv_le
@@ -805,9 +805,9 @@ private lemma existsStrictViolatingDualPair_of_not_memSplitPolyhedron
         0 ≤ uNeg ∧
           (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) ∧
             ((uPos - uNeg) ⬝ᵥ b) +
-                (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+                (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
               (s.π0 : ℝ) + 1 := by
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let rbar : Fin m → ℝ := b - A *ᵥ xbar
   let rawA : Matrix (Fin m ⊕ Fin m) (Fin n) ℝ := Matrix.fromRows A (-A)
   let stackedA : Matrix (Fin (m + m)) (Fin n) ℝ :=
@@ -905,8 +905,7 @@ private lemma existsStrictViolatingDualPair_of_not_memSplitPolyhedron
           = (Sum.elim uPos uNeg) ⬝ᵥ rawb := by
               rw [sumElim_dotProduct_sumElim]
       _ = w ⬝ᵥ stackedb := by
-            simpa [uPos, uNeg, wRaw, stackedb, rawb, Function.comp] using
-              (comp_equiv_symm_dotProduct w rawb finSumFinEquiv.symm).symm
+            simp [uPos, uNeg, wRaw, stackedb, rawb]
   have hstrict :
       ((uPos - uNeg) ⬝ᵥ b) + (uNeg ⬝ᵥ rbar) / δ < (s.π0 : ℝ) + 1 := by
     have hsplit : uPos ⬝ᵥ b + uNeg ⬝ᵥ (δ⁻¹ • rbar - b) < (s.π0 : ℝ) + 1 := by
@@ -1011,19 +1010,15 @@ private lemma dualPairCancellation_nonneg
   constructor <;> intro j
   · by_cases hji : j = i
     · subst hji
-      simpa [dualPairCancelPos, dualPairCancellationAmount, Pi.sub_apply, Pi.smul_apply,
-        Pi.single_apply, smul_eq_mul] using
-        (sub_nonneg.mpr (min_le_left (uPos i) (uNeg i)))
-    · simp [dualPairCancelPos, Pi.sub_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, hji,
-        Pi.single_eq_of_ne hji] at *
+      simp [dualPairCancelPos, dualPairCancellationAmount, Pi.sub_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · simp [dualPairCancelPos, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hji] at *
       exact huPos_nonneg j
   · by_cases hji : j = i
     · subst hji
-      simpa [dualPairCancelNeg, dualPairCancellationAmount, Pi.sub_apply, Pi.smul_apply,
-        Pi.single_apply, smul_eq_mul] using
-        (sub_nonneg.mpr (min_le_right (uPos i) (uNeg i)))
-    · simp [dualPairCancelNeg, Pi.sub_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, hji,
-        Pi.single_eq_of_ne hji] at *
+      simp [dualPairCancelNeg, dualPairCancellationAmount, Pi.sub_apply, Pi.smul_apply,
+        smul_eq_mul]
+    · simp [dualPairCancelNeg, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, hji] at *
       exact huNeg_nonneg j
 
 /-- Canceling the same mass from both blocks leaves the signed multiplier
@@ -1066,7 +1061,7 @@ private lemma dualPairCancellation_objective_le
         exact le_min (huPos_nonneg j) (huNeg_nonneg j)
       simpa [vNeg, dualPairCancelNeg, ε, dualPairCancellationAmount, Pi.sub_apply,
         Pi.smul_apply, Pi.single_apply, smul_eq_mul] using sub_le_self (uNeg j) hε_nonneg
-    · simp [vNeg, dualPairCancelNeg, Pi.sub_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul,
+    · simp [vNeg, dualPairCancelNeg, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
         hji]
   have hvNeg_dot_le : vNeg ⬝ᵥ r ≤ uNeg ⬝ᵥ r :=
     dotProduct_le_dotProduct_of_nonneg_right hvNeg_le hr_nonneg
@@ -1091,16 +1086,16 @@ private lemma dualPairCancellation_preservesStrictObjective
     (huPos_nonneg : 0 ≤ uPos)
     (huNeg_nonneg : 0 ≤ uNeg)
     (hxbar_poly : xbar ∈ primal_feasible_region A b)
-    (hδ_pos : 0 < split_dot s.π xbar - (s.π0 : ℝ))
+    (hδ_pos : 0 < Int.realDotProduct s.π xbar - (s.π0 : ℝ))
     (i : Fin m)
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     let vPos := dualPairCancelPos uPos uNeg i
     let vNeg := dualPairCancelNeg uPos uNeg i
     ((vPos - vNeg) ⬝ᵥ b) +
-        (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+        (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
       (s.π0 : ℝ) + 1 := by
   have hr_nonneg : 0 ≤ b - A *ᵥ xbar := by
     -- Feasibility of `xbar` makes the residual vector coordinatewise nonnegative.
@@ -1172,14 +1167,14 @@ private lemma existsBlockSupportMinimalStrictViolatingDualPair
     (huπ : (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     ∃ uPos' uNeg' : Fin m → ℝ,
       0 ≤ uPos' ∧
         0 ≤ uNeg' ∧
           (uPos' - uNeg') ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) ∧
             ((uPos' - uNeg') ⬝ᵥ b) +
-                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
               (s.π0 : ℝ) + 1 ∧
                 ∀ vPos vNeg : Fin m → ℝ,
                   0 ≤ vPos →
@@ -1187,7 +1182,7 @@ private lemma existsBlockSupportMinimalStrictViolatingDualPair
                       (vPos - vNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) →
                         ((vPos - vNeg) ⬝ᵥ b) +
                             (vNeg ⬝ᵥ (b - A *ᵥ xbar)) /
-                                (split_dot s.π xbar - (s.π0 : ℝ)) <
+                                (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
                           (s.π0 : ℝ) + 1 →
                             dualPairBlockSupportCard uPos' uNeg' ≤
                               dualPairBlockSupportCard vPos vNeg := by
@@ -1198,7 +1193,7 @@ private lemma existsBlockSupportMinimalStrictViolatingDualPair
         0 ≤ uNeg' ∧
           (uPos' - uNeg') ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) ∧
             ((uPos' - uNeg') ⬝ᵥ b) +
-                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
               (s.π0 : ℝ) + 1 ∧
                 dualPairBlockSupportCard uPos' uNeg' = t
   have hP : ∃ t, P t := by
@@ -1225,14 +1220,14 @@ private lemma dualPairDisjoint_of_blockSupportMinimalStrict
     (s : Split I)
     {xbar : Fin n → ℝ}
     (hxbar_poly : xbar ∈ primal_feasible_region A b)
-    (hδ_pos : 0 < split_dot s.π xbar - (s.π0 : ℝ))
+    (hδ_pos : 0 < Int.realDotProduct s.π xbar - (s.π0 : ℝ))
     {uPos uNeg : Fin m → ℝ}
     (huPos_nonneg : 0 ≤ uPos)
     (huNeg_nonneg : 0 ≤ uNeg)
     (huπ : (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1)
     (hminimal :
       ∀ vPos vNeg : Fin m → ℝ,
@@ -1240,7 +1235,7 @@ private lemma dualPairDisjoint_of_blockSupportMinimalStrict
           0 ≤ vNeg →
             (vPos - vNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) →
               ((vPos - vNeg) ⬝ᵥ b) +
-                  (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+                  (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
                 (s.π0 : ℝ) + 1 →
                   dualPairBlockSupportCard uPos uNeg ≤ dualPairBlockSupportCard vPos vNeg) :
     ∀ i : Fin m, ¬ (0 < uPos i ∧ 0 < uNeg i) := by
@@ -1260,7 +1255,7 @@ private lemma dualPairDisjoint_of_blockSupportMinimalStrict
       _ = (fun j : Fin n ↦ (s.π j : ℝ)) := huπ
   have hvstrict :
       ((vPos - vNeg) ⬝ᵥ b) +
-          (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (vNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1 := by
     -- The positive strip width makes the residual term monotone under cancellation.
     simpa [vPos, vNeg] using dualPairCancellation_preservesStrictObjective
@@ -1315,13 +1310,13 @@ private lemma rowMultiplierHasIndependentSupportRows_of_packedSupportLinearIndep
       · have hEq : (Sum.inl i.1 : Fin m ⊕ Fin m) = Sum.inr j.1 := by
           have hjPosZero : uPos j.1 = 0 := by
             simpa using hjPos
-          simpa [liftIndex, hiPos, hjPosZero] using hval
+          simp [liftIndex, hiPos, hjPosZero] at hval
         cases hEq
     · by_cases hjPos : uPos j.1 ≠ 0
       · have hEq : (Sum.inr i.1 : Fin m ⊕ Fin m) = Sum.inl j.1 := by
           have hiPosZero : uPos i.1 = 0 := by
             simpa using hiPos
-          simpa [liftIndex, hiPosZero, hjPos] using hval
+          simp [liftIndex, hiPosZero, hjPos] at hval
         cases hEq
       · have hEq : (Sum.inr i.1 : Fin m ⊕ Fin m) = Sum.inr j.1 := by
           have hiPosZero : uPos i.1 = 0 := by
@@ -1476,7 +1471,7 @@ private lemma strictViolation_of_strictSignedRowMultiplier
     (huπ : u ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       (u ⬝ᵥ b) +
-          (row_multiplier_neg u ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (row_multiplier_neg u ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     (s.π0 : ℝ) < u ⬝ᵥ b ∧
       u ⬝ᵥ b < (s.π0 : ℝ) + 1 ∧
@@ -1484,7 +1479,7 @@ private lemma strictViolation_of_strictSignedRowMultiplier
   let r : Fin m → ℝ := b - A *ᵥ xbar
   let s1 : ℝ := row_multiplier_pos u ⬝ᵥ r
   let s2 : ℝ := row_multiplier_neg u ⬝ᵥ r
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let f : ℝ := u ⬝ᵥ b - (s.π0 : ℝ)
   rcases mem_split_strip_iff.mp hxbar_strip with ⟨hδ_pos, hδ_lt_top⟩
   have hδ_pos' : 0 < δ := by
@@ -1513,7 +1508,7 @@ private lemma strictViolation_of_strictSignedRowMultiplier
         intro i
         simp [row_multiplier_neg])
       hr_nonneg
-  have hgap0 : s1 - s2 = u ⬝ᵥ b - split_dot s.π xbar := by
+  have hgap0 : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct s.π xbar := by
     -- This is the row-slack identity for the signed multiplier itself.
     simpa [r, s1, s2] using splitCutRowSlackGap_eq_rhsGap A b u s.π huπ xbar
   have hgap : s1 - s2 = f - δ := by
@@ -1590,9 +1585,9 @@ private lemma existsStackedStrictDualWitness_of_strictDualPair
     (huπ : (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
-    let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+    let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
     let rbar : Fin m → ℝ := b - A *ᵥ xbar
     let rawA : Matrix (Fin m ⊕ Fin m) (Fin n) ℝ := Matrix.fromRows A (-A)
     let stackedA : Matrix (Fin (m + m)) (Fin n) ℝ :=
@@ -1602,7 +1597,7 @@ private lemma existsStackedStrictDualWitness_of_strictDualPair
     ∃ w : Fin (m + m) → ℝ,
       w ∈ dual_feasible_region stackedA (fun j : Fin n ↦ (s.π j : ℝ)) ∧
         w ⬝ᵥ stackedb < (s.π0 : ℝ) + 1 := by
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let rbar : Fin m → ℝ := b - A *ᵥ xbar
   let rawA : Matrix (Fin m ⊕ Fin m) (Fin n) ℝ := Matrix.fromRows A (-A)
   let stackedA : Matrix (Fin (m + m)) (Fin n) ℝ :=
@@ -1658,8 +1653,7 @@ private lemma existsStackedStrictDualWitness_of_strictDualPair
       wRaw ⬝ᵥ rawb = (w ∘ finSumFinEquiv) ⬝ᵥ rawb := by
           rw [hw_comp]
       _ = w ⬝ᵥ stackedb := by
-            simpa [stackedb, rawb, Function.comp] using
-              comp_equiv_symm_dotProduct w rawb finSumFinEquiv.symm
+            simp [stackedb, rawb]
   have hw_obj :
       w ⬝ᵥ stackedb =
         ((uPos - uNeg) ⬝ᵥ b) + (uNeg ⬝ᵥ rbar) / δ := by
@@ -1680,7 +1674,7 @@ private lemma existsStackedStrictDualWitness_of_strictDualPair
           ((uPos - uNeg) ⬝ᵥ b) + (uNeg ⬝ᵥ rbar) / δ := hw_obj
       _ =
           ((uPos - uNeg) ⬝ᵥ b) +
-            (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) := by
+            (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) := by
               simp [δ, rbar]
       _ < (s.π0 : ℝ) + 1 := hstrict
 
@@ -1918,14 +1912,10 @@ private lemma packedPositiveSupportLinearIndependent_of_supportMinimalOptimalWit
     -- Optimality on the symmetric perturbations forces the objective slope along `d` to vanish.
     have hplus_eval :
         (wStar + ε • d) ⬝ᵥ stackedb = wStar ⬝ᵥ stackedb + ε * (d ⬝ᵥ stackedb) := by
-      simpa [smul_eq_mul] using congrArg id (show
-        (wStar + ε • d) ⬝ᵥ stackedb = wStar ⬝ᵥ stackedb + ε • (d ⬝ᵥ stackedb) by
-          rw [add_dotProduct, smul_dotProduct])
+      simp [smul_eq_mul]
     have hminus_eval :
         (wStar - ε • d) ⬝ᵥ stackedb = wStar ⬝ᵥ stackedb - ε * (d ⬝ᵥ stackedb) := by
-      simpa [smul_eq_mul] using congrArg id (show
-        (wStar - ε • d) ⬝ᵥ stackedb = wStar ⬝ᵥ stackedb - ε • (d ⬝ᵥ stackedb) by
-          rw [sub_dotProduct, smul_dotProduct])
+      simp [smul_eq_mul]
     rw [hplus_eval] at hplus_opt
     rw [hminus_eval] at hminus_opt
     nlinarith [hε_pos, hplus_opt, hminus_opt]
@@ -2063,19 +2053,19 @@ private lemma existsIndependentSupportStrictViolatingDualPair
     (huπ : (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     ∃ uPos' uNeg' : Fin m → ℝ,
       0 ≤ uPos' ∧
         0 ≤ uNeg' ∧
           (uPos' - uNeg') ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) ∧
             ((uPos' - uNeg') ⬝ᵥ b) +
-                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+                (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
               (s.π0 : ℝ) + 1 ∧
                 RowMultiplierHasIndependentSupportRows A (uPos' - uNeg') := by
   classical
   -- Minimize active support among packed dual optimizers before transporting to `A`.
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let rbar : Fin m → ℝ := b - A *ᵥ xbar
   let rawA : Matrix (Fin m ⊕ Fin m) (Fin n) ℝ := Matrix.fromRows A (-A)
   let stackedA : Matrix (Fin (m + m)) (Fin n) ℝ :=
@@ -2177,7 +2167,7 @@ private lemma existsIndependentSupportStrictViolatingDualPair
             rw [hneg]
             ring
       _ = (wRaw ᵥ* rawA) j := by
-            simpa [uPos', uNeg', wRaw, hwRaw_split, rawA, Matrix.vecMul_fromRows, add_assoc]
+            simp [uPos', uNeg', wRaw, rawA, Matrix.vecMul_fromRows]
       _ = (s.π j : ℝ) := congrFun hw_rawEq j
   have hw_rhs : wRaw ⬝ᵥ rawb = wStar ⬝ᵥ stackedb := by
     -- The objective dot product is unchanged by the same reindexing used for the stacked owner.
@@ -2185,11 +2175,10 @@ private lemma existsIndependentSupportStrictViolatingDualPair
       wRaw ⬝ᵥ rawb = (wStar ∘ finSumFinEquiv) ⬝ᵥ rawb := by
           rfl
       _ = wStar ⬝ᵥ stackedb := by
-            simpa [stackedb, rawb, Function.comp] using
-              comp_equiv_symm_dotProduct wStar rawb finSumFinEquiv.symm
+            simp [stackedb, rawb]
   have hstrict' :
       ((uPos' - uNeg') ⬝ᵥ b) +
-          (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg' ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1 := by
     have hsplit_raw : wRaw ⬝ᵥ rawb < (s.π0 : ℝ) + 1 := by
       rw [hw_rhs]
@@ -2248,7 +2237,7 @@ private lemma existsIndependentSupportStrictViolatingDualPair
       cases hsum : j.1 with
       | inl i =>
           have hrow : finSumFinEquiv.symm (Fin.castAdd m i) = Sum.inl i := by
-            simpa using (finSumFinEquiv.symm_apply_apply (Sum.inl i))
+            simp
           simp [packIndex, stackedA, rawA, Matrix.reindex_apply, hsum,
             Matrix.fromRows_apply_inl, Matrix.fromCols_apply_inl, hrow]
       | inr i =>
@@ -2283,7 +2272,7 @@ private lemma strictViolation_of_disjointDualPair
     (huπ : (uPos - uNeg) ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)))
     (hstrict :
       ((uPos - uNeg) ⬝ᵥ b) +
-          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (uNeg ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1) :
     let u : Fin m → ℝ := uPos - uNeg
     (s.π0 : ℝ) < u ⬝ᵥ b ∧
@@ -2294,7 +2283,7 @@ private lemma strictViolation_of_disjointDualPair
   let r : Fin m → ℝ := b - A *ᵥ xbar
   let s1 : ℝ := uPos ⬝ᵥ r
   let s2 : ℝ := uNeg ⬝ᵥ r
-  let δ : ℝ := split_dot s.π xbar - (s.π0 : ℝ)
+  let δ : ℝ := Int.realDotProduct s.π xbar - (s.π0 : ℝ)
   let f : ℝ := u ⬝ᵥ b - (s.π0 : ℝ)
   rcases mem_split_strip_iff.mp hxbar_strip with ⟨hδ_pos, hδ_lt_top⟩
   have hδ_pos' : 0 < δ := by
@@ -2318,7 +2307,7 @@ private lemma strictViolation_of_disjointDualPair
   rcases hparts with ⟨hpos_part, hneg_part⟩
   have huπ' : u ᵥ* A = (fun j : Fin n ↦ (s.π j : ℝ)) := by
     simpa [u] using huπ
-  have hgap0 : s1 - s2 = u ⬝ᵥ b - split_dot s.π xbar := by
+  have hgap0 : s1 - s2 = u ⬝ᵥ b - Int.realDotProduct s.π xbar := by
     -- This is the row-slack identity from the already-proved split-gap lemma.
     have hgap0' := splitCutRowSlackGap_eq_rhsGap A b u s.π huπ' xbar
     rw [hpos_part, hneg_part] at hgap0'
@@ -2399,7 +2388,7 @@ lemma existsBasicViolatingRowMultiplier_of_not_memSplitPolyhedron
             split_cut_value A b u s.π0 xbar < 1 := by
   have hxbar_strip : xbar ∈ split_strip s.π s.π0 :=
     memSplitStrip_of_polyhedron_not_memSplitPolyhedron A b s hxbar_poly hxbar_not
-  have hδ_pos : 0 < split_dot s.π xbar - (s.π0 : ℝ) := by
+  have hδ_pos : 0 < Int.realDotProduct s.π xbar - (s.π0 : ℝ) := by
     simpa using (mem_split_strip_iff.mp hxbar_strip).1
   obtain ⟨uPos, uNeg, huPos_nonneg, huNeg_nonneg, huπ, hstrict⟩ :=
     existsStrictViolatingDualPair_of_not_memSplitPolyhedron A b s hxbar_poly hxbar_not
@@ -2409,7 +2398,7 @@ lemma existsBasicViolatingRowMultiplier_of_not_memSplitPolyhedron
   let u : Fin m → ℝ := uPos' - uNeg'
   have hstrictSigned :
       (u ⬝ᵥ b) +
-          (row_multiplier_neg u ⬝ᵥ (b - A *ᵥ xbar)) / (split_dot s.π xbar - (s.π0 : ℝ)) <
+          (row_multiplier_neg u ⬝ᵥ (b - A *ᵥ xbar)) / (Int.realDotProduct s.π xbar - (s.π0 : ℝ)) <
         (s.π0 : ℝ) + 1 := by
     -- Compress the packed dual pair to its signed multiplier before applying the final strip
     -- normalization argument.

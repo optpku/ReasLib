@@ -753,7 +753,7 @@ theorem support_function_nonneg_smul_dual
   · -- The zero scalar collapses both sides to `0`.
     subst hα0
     -- Local instance justification (proof-local temporary data): the zero-scalar simp proof needs a subtype inhabitant.
-    letI : Nonempty C := hC.to_subtype
+    let : Nonempty C := hC.to_subtype
     simp
   · have hα_pos : 0 < α := lt_of_le_of_ne hα (Ne.symm hα0)
     calc
@@ -860,5 +860,3 @@ theorem support_function_minkowski_sum_eq_add (A B : Set E) :
 end SupportFunction
 
 end
-
-

@@ -13,7 +13,6 @@ open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 
@@ -238,40 +237,8 @@ private lemma covDerivLowerOrderCoeff_contDiffAt (g : SmoothRiemannianMetric I M
   (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α m Idx Idx'
     Jdx Jdx').contDiffAt ((chartTargetEuclid_isOpen (I := I) (M := M) α).mem_nhds hy)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_iteratedFDeriv_norm_bound_on_compact
-    {f : EuclN → ℝ} {s : Set EuclN} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s)
-    {K : Set EuclN} (hK : IsCompact K) (hKs : K ⊆ s) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ l ≤ N, ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ l f y‖ ≤ C := by
-  classical
-  have h_uniq : UniqueDiffOn ℝ s := hs.uniqueDiffOn
-  have h_per_order : ∀ l : ℕ, ∃ Cl : ℝ, 0 ≤ Cl ∧ ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ l f y‖ ≤ Cl := by
-    intro l
-    by_cases hKne : K.Nonempty
-    · have h_iter_contOn : ContinuousOn (fun y => iteratedFDerivWithin ℝ l f s y) s :=
-        hf.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) h_uniq
-      have h_iter_K : ContinuousOn (iteratedFDerivWithin ℝ l f s) K :=
-        h_iter_contOn.mono hKs
-      have h_norm_K : ContinuousOn (fun y => ‖iteratedFDerivWithin ℝ l f s y‖) K :=
-        continuous_norm.comp_continuousOn h_iter_K
-      obtain ⟨y₀, _, hy₀_max⟩ := hK.exists_isMaxOn hKne h_norm_K
-      refine ⟨‖iteratedFDerivWithin ℝ l f s y₀‖, norm_nonneg _, fun y hy => ?_⟩
-      have h₁ : ‖iteratedFDerivWithin ℝ l f s y‖ ≤
-          ‖iteratedFDerivWithin ℝ l f s y₀‖ := hy₀_max hy
-      rwa [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := f) l hs (hKs hy)] at h₁
-    · exact ⟨0, le_refl _, fun y hy => absurd ⟨y, hy⟩ hKne⟩
-  choose Cl hCl_nn hCl using h_per_order
-  refine ⟨(Finset.range (N + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos N)⟩ Cl, ?_, ?_⟩
-  · exact le_trans (hCl_nn 0)
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (Nat.succ_pos N)))
-  · intro l hl y hy
-    exact (hCl l y hy).trans
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (by omega)))
-
 omit [BoundarylessManifold I M] in
-private lemma exists_lowerOrderCoeff_uniform_bound
+lemma exists_lowerOrderCoeff_uniform_boundR
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (m : Fin (Module.finrank ℝ E))
@@ -299,7 +266,7 @@ private lemma exists_lowerOrderCoeff_uniform_bound
         ‖iteratedFDeriv ℝ l
           (covDerivLowerOrderCoeff (I := I) (M := M) g r s α w.1 w.2.1
             w.2.2.2.1 w.2.2.1 w.2.2.2.2) y‖ ≤ Cw :=
-    fun w => exists_iteratedFDeriv_norm_bound_on_compact
+    fun w => exists_iteratedFDeriv_norm_bound_on_compactR
       (covDerivLowerOrderCoeff_contDiffOn (I := I) (M := M) g r s α w.1 w.2.1
         w.2.2.2.1 w.2.2.1 w.2.2.2.2)
       h_open hK_compact hK_sub N
@@ -388,26 +355,6 @@ private lemma lowerOrderTerm_iteratedFDeriv_norm_le
         l h_open hy,
       iteratedFDerivWithin_of_isOpen (𝕜 := ℝ)
         (f := rawPull (I := I) (M := M) g r s T α p.1 p.2) (j - l) h_open hy]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma pouPull_eq_zero_off_kernel (α : M) (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
-    (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  by_contra hne
-  have hb_support : b ∈ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    subset_tsupport _ (by simpa [Function.mem_support] using hne)
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have h_round : (extChartAt I α) b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  apply hy_off
-  refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
-  rw [h_round]; simp
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
@@ -867,28 +814,8 @@ private lemma covGrad_pointwise_integrand_le
           mul_le_mul_of_nonneg_left h_LHSsum_le hρ_nn
       _ = combinedConst E r s σ Γbd * (ρ * R) := by ring
   · have hρ0 : ρ = 0 :=
-      pouPull_eq_zero_off_kernel (I := I) (M := M) α y hy hyK
+      Chart.chartAtlasPOU_eq_zero_off_chartCutoffSupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma pouPullCont (α : M) :
-    ContinuousOn
-      (fun y : EuclN =>
-        (chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
-  have hSymmCont : ContinuousOn ((extChartAt I α).symm) (extChartAt I α).target :=
-    continuousOn_extChartAt_symm α
-  have h_inner : ContinuousOn
-      (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hSymmCont.comp (toEuclidean (E := E)).symm.continuous.continuousOn ?_
-    intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  exact hPOU_cont.comp_continuousOn h_inner
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -927,7 +854,7 @@ private lemma rawPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (pouPullCont (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (Tensor.Internal.continuousOn_chartAtlasPOU_pullback (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 
@@ -1281,7 +1208,7 @@ theorem exists_covGrad_tensorPouSobolevHsNorm_le
         ∀ l ≤ 2 * σ, ∀ z ∈ chartCutoffSupport (I := I) (M := M) α,
           ‖iteratedFDeriv ℝ l
             (covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx0 p.1 Jdx0 p.2) z‖ ≤ Γ :=
-    fun α => exists_lowerOrderCoeff_uniform_bound (I := I) (M := M) g r s α (2 * σ)
+    fun α => exists_lowerOrderCoeff_uniform_boundR (I := I) (M := M) g r s α (2 * σ)
   choose Γfun hΓfun_nn hΓfun using hΓexists
   set actF : Finset M := chartAtlasPOUActiveFinset I M with hactF_def
   set Γmax : ℝ := ∑ α ∈ actF, Γfun α with hΓmax_def

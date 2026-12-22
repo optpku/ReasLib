@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -22,7 +20,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -49,22 +46,22 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 noncomputable def lowerOrderRotationLOCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
-    (l : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s)
+    (l : Fin (Module.finrank ℝ E)) (Q : TensorCompIdx (E := E) r s) :
     EuclN → ℝ :=
   fun y =>
-    ∑ p : CompIdx E r s,
+    ∑ p : TensorCompIdx (E := E) r s,
       covDerivLowerOrderCoeff (I := I) (M := M) g r s α l Q.1 p.1 Q.2 p.2 y *
         covChartMetricGramInv (I := I) (M := M) g r s α y p P₀
 
 noncomputable def covLowerOrderRotationGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y =>
-    ∑ P : CompIdx E r s,
-      ∑ Q : CompIdx E r s,
+    ∑ P : TensorCompIdx (E := E) r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           ∑ k : Fin (Module.finrank ℝ E),
             chartInvGramEuclid (I := I) g α k l y *
@@ -76,11 +73,11 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covLowerOrderRotationGradCoeff_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) (y : EuclN) :
     covLowerOrderRotationGradCoeff (I := I) (M := M) g r s T α P₀ l y =
-      ∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ k : Fin (Module.finrank ℝ E),
               chartInvGramEuclid (I := I) g α k l y *
@@ -90,10 +87,10 @@ lemma covLowerOrderRotationGradCoeff_def
 noncomputable def covLowerOrderRotationValueCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) : EuclN → ℝ :=
+    (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   fun y =>
-    ∑ P : CompIdx E r s,
-      ∑ Q : CompIdx E r s,
+    ∑ P : TensorCompIdx (E := E) r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
@@ -117,10 +114,10 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covLowerOrderRotationValueCoeff_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) (y : EuclN) :
+    (P₀ : TensorCompIdx (E := E) r s) (y : EuclN) :
     covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀ y =
-      ∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
@@ -142,12 +139,12 @@ lemma covLowerOrderRotationValueCoeff_def
 
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma covDerivLowerOrderTerm_rotatedTestSection_eq
+protected lemma Internal.covDerivLowerOrderTerm_rotatedTestSection_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
-    (l : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s)
+    (l : Fin (Module.finrank ℝ E)) (Q : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     covDerivLowerOrderTerm (I := I) (M := M) g r s
         (rotatedTestSection (I := I) (M := M) g r s α P₀ χ hχs hχt)
@@ -165,7 +162,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covLowerOrderIntegrand_rotated_collapse
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (hχs : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ χ (chartAt H α).source)
     (hχt : tsupport χ ⊆ (chartAt H α).source)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
@@ -179,7 +176,7 @@ theorem covLowerOrderIntegrand_rotated_collapse
   classical
   rw [covLowerOrderIntegrand_def, covLowerOrderRotationValueCoeff_def]
   unfold covLowerOrderRotationGradCoeff
-  have hleibniz : ∀ Q : CompIdx E r s, ∀ l : Fin (Module.finrank ℝ E),
+  have hleibniz : ∀ Q : TensorCompIdx (E := E) r s, ∀ l : Fin (Module.finrank ℝ E),
       euclidPartial (E := E) l
           (chartPushedRaw I α
             (tensorChartComponentRaw (I := I) (M := M) g r s
@@ -192,7 +189,7 @@ theorem covLowerOrderIntegrand_rotated_collapse
           euclidPartial (E := E) l (chartPushedRaw I α χ) y := fun Q l =>
     euclidPartial_chartPushedRaw_rotatedTestSection_eqOn (I := I) (M := M)
       g r s α P₀ hχs hχt Q l hy
-  have hsummand : ∀ P Q : CompIdx E r s, ∀ k l : Fin (Module.finrank ℝ E),
+  have hsummand : ∀ P Q : TensorCompIdx (E := E) r s, ∀ k l : Fin (Module.finrank ℝ E),
       chartInvGramEuclid (I := I) g α k l y *
           (euclidPartial (E := E) k
                 (chartPushedRaw I α
@@ -230,13 +227,13 @@ theorem covLowerOrderIntegrand_rotated_collapse
               covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
             euclidPartial (E := E) l (chartPushedRaw I α χ) y := by
     intro P Q k l
-    rw [covDerivLowerOrderTerm_rotatedTestSection_eq (I := I) (M := M)
+    rw [Internal.covDerivLowerOrderTerm_rotatedTestSection_eq (I := I) (M := M)
       g r s α P₀ hχs hχt l Q hy, hleibniz Q l]
     ring
   rw [Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl (fun Q _ => by
     rw [Finset.sum_congr rfl (fun k _ => Finset.sum_congr rfl
       (fun l _ => hsummand P Q k l))]))]
-  have hsplit : ∀ P Q : CompIdx E r s,
+  have hsplit : ∀ P Q : TensorCompIdx (E := E) r s,
       (∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           (chartInvGramEuclid (I := I) g α k l y *
@@ -298,7 +295,7 @@ theorem covLowerOrderIntegrand_rotated_collapse
     refine Finset.sum_congr rfl (fun Q _ => ?_)
     rw [mul_assoc]
   · have hLHS :
-        (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+        (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ l : Fin (Module.finrank ℝ E),
               (∑ k : Fin (Module.finrank ℝ E),
@@ -307,15 +304,15 @@ theorem covLowerOrderIntegrand_rotated_collapse
                     g r s T α k P.1 P.2 y *
                   covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀) *
                 euclidPartial (E := E) l (chartPushedRaw I α χ) y) =
-          ∑ l : Fin (Module.finrank ℝ E), ∑ P : CompIdx E r s,
-            ∑ Q : CompIdx E r s, ∑ k : Fin (Module.finrank ℝ E),
+          ∑ l : Fin (Module.finrank ℝ E), ∑ P : TensorCompIdx (E := E) r s,
+            ∑ Q : TensorCompIdx (E := E) r s, ∑ k : Fin (Module.finrank ℝ E),
               covChartMetricGram (I := I) (M := M) g r s α P Q y *
                 (chartInvGramEuclid (I := I) g α k l y *
                   covDerivLowerOrderTerm (I := I) (M := M)
                     g r s T α k P.1 P.2 y *
                   covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀) *
                 euclidPartial (E := E) l (chartPushedRaw I α χ) y := by
-      have h1 : ∀ P Q : CompIdx E r s,
+      have h1 : ∀ P Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ∑ l : Fin (Module.finrank ℝ E),
                 (∑ k : Fin (Module.finrank ℝ E),
@@ -337,13 +334,13 @@ theorem covLowerOrderIntegrand_rotated_collapse
         rw [← mul_assoc, Finset.mul_sum, Finset.sum_mul]
       rw [Finset.sum_congr rfl (fun P _ => Finset.sum_congr rfl
         (fun Q _ => h1 P Q))]
-      rw [Finset.sum_congr rfl (fun P (_ : P ∈ (Finset.univ : Finset (CompIdx E r s))) =>
-        Finset.sum_comm (s := (Finset.univ : Finset (CompIdx E r s)))
+      rw [Finset.sum_congr rfl (fun P (_ : P ∈ (Finset.univ : Finset (TensorCompIdx (E := E) r s))) =>
+        Finset.sum_comm (s := (Finset.univ : Finset (TensorCompIdx (E := E) r s)))
           (t := (Finset.univ : Finset (Fin (Module.finrank ℝ E)))))]
       rw [Finset.sum_comm]
     have hRHS :
         (∑ l : Fin (Module.finrank ℝ E),
-          (∑ P : CompIdx E r s, ∑ Q : CompIdx E r s,
+          (∑ P : TensorCompIdx (E := E) r s, ∑ Q : TensorCompIdx (E := E) r s,
             covChartMetricGram (I := I) (M := M) g r s α P Q y *
               ∑ k : Fin (Module.finrank ℝ E),
                 chartInvGramEuclid (I := I) g α k l y *
@@ -351,8 +348,8 @@ theorem covLowerOrderIntegrand_rotated_collapse
                     g r s T α k P.1 P.2 y *
                   covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀) *
             euclidPartial (E := E) l (chartPushedRaw I α χ) y) =
-          ∑ l : Fin (Module.finrank ℝ E), ∑ P : CompIdx E r s,
-            ∑ Q : CompIdx E r s, ∑ k : Fin (Module.finrank ℝ E),
+          ∑ l : Fin (Module.finrank ℝ E), ∑ P : TensorCompIdx (E := E) r s,
+            ∑ Q : TensorCompIdx (E := E) r s, ∑ k : Fin (Module.finrank ℝ E),
               covChartMetricGram (I := I) (M := M) g r s α P Q y *
                 (chartInvGramEuclid (I := I) g α k l y *
                   covDerivLowerOrderTerm (I := I) (M := M)
@@ -367,14 +364,12 @@ theorem covLowerOrderIntegrand_rotated_collapse
       rw [Finset.mul_sum, Finset.sum_mul]
     rw [hLHS, hRHS]
 
-alias euclidPartial_contDiffOn_target := euclidPartial_contDiffOn_chartTarget
-
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma lowerOrderRotationLOCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (P₀ : CompIdx E r s)
-    (l : Fin (Module.finrank ℝ E)) (Q : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s)
+    (l : Fin (Module.finrank ℝ E)) (Q : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (lowerOrderRotationLOCoeff (I := I) (M := M) g r s α P₀ l Q)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -403,7 +398,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covLowerOrderRotationGradCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
       (covLowerOrderRotationGradCoeff (I := I) (M := M) g r s T α P₀ l)
@@ -422,7 +417,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covLowerOrderRotationValueCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞
       (covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -450,17 +445,17 @@ theorem covLowerOrderRotationValueCoeff_contDiffOn
       (euclidPartial (E := E) l
         (gramInvEntry (I := I) (M := M) g r s α Q P₀))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    euclidPartial_contDiffOn_target (I := I) (M := M) α l
+    euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
       (covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α Q P₀)
   exact ((hdkT.mul hloVc).add (hloT.mul hdlGinv)).add (hloT.mul hloVc)
 
 noncomputable def covPrincipalRotationCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) : EuclN → ℝ :=
+    (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
   fun y =>
-    ∑ P : CompIdx E r s,
-      ∑ Q : CompIdx E r s,
+    ∑ P : TensorCompIdx (E := E) r s,
+      ∑ Q : TensorCompIdx (E := E) r s,
         covChartMetricGram (I := I) (M := M) g r s α P Q y *
           ∑ k : Fin (Module.finrank ℝ E),
             ∑ l : Fin (Module.finrank ℝ E),
@@ -477,10 +472,10 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covPrincipalRotationCoeff_def
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) (y : EuclN) :
+    (P₀ : TensorCompIdx (E := E) r s) (y : EuclN) :
     covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y =
-      ∑ P : CompIdx E r s,
-        ∑ Q : CompIdx E r s,
+      ∑ P : TensorCompIdx (E := E) r s,
+        ∑ Q : TensorCompIdx (E := E) r s,
           covChartMetricGram (I := I) (M := M) g r s α P Q y *
             ∑ k : Fin (Module.finrank ℝ E),
               ∑ l : Fin (Module.finrank ℝ E),
@@ -497,7 +492,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma covPrincipalRotationRemainder_eq_coeff_mul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {χ : M → ℝ} (y : EuclN) :
     covPrincipalRotationRemainder (I := I) (M := M) g r s T α P₀ χ y =
       covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y *
@@ -540,7 +535,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem covPrincipalRotationCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) :
+    (P₀ : TensorCompIdx (E := E) r s) :
     ContDiffOn ℝ ∞ (covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -551,13 +546,13 @@ theorem covPrincipalRotationCoeff_contDiffOn
   refine ((chartInvGramEuclid_contDiffOn (I := I) g α k l).mul ?_).mul ?_
   · exact euclidPartial_chartPushedRaw_contDiffOn (I := I) (M := M)
       g r s T α k P.1 P.2
-  · exact euclidPartial_contDiffOn_target (I := I) (M := M) α l
+  · exact euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
       (covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α Q P₀)
 
 noncomputable def weightedGradCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   fun y => densityOnEuclid (I := I) g α y *
     covLowerOrderRotationGradCoeff (I := I) (M := M) g r s T α P₀ l y
@@ -567,7 +562,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma weightedGradCoeff_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) :
     weightedGradCoeff (I := I) (M := M) g r s T α P₀ l =
       (fun y => densityOnEuclid (I := I) g α y *
@@ -579,7 +574,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem weightedGradCoeff_contDiffOn
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (l : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞ (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l)
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -590,7 +585,7 @@ theorem weightedGradCoeff_contDiffOn
 noncomputable def tensorComponentWeakRHS
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s) : EuclN → ℝ := by
+    (P₀ : TensorCompIdx (E := E) r s) : EuclN → ℝ := by
   classical
   exact fun y =>
     if y ∈ chartTargetEuclid (I := I) (M := M) α then
@@ -610,7 +605,7 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma tensorComponentWeakRHS_apply_of_mem
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y =
       densityOnEuclid (I := I) g α y *
@@ -630,27 +625,11 @@ omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Bound
 lemma tensorComponentWeakRHS_apply_of_notMem
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     {y : EuclN} (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y = 0 := by
   unfold tensorComponentWeakRHS
   rw [ite_eq_right hy]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_of_contDiffOn_zero_off_closed_local
-    {P : EuclN → ℝ} {U C : Set EuclN}
-    (hU : IsOpen U) (hC : IsClosed C) (hCU : C ⊆ U)
-    (hP : ContDiffOn ℝ ∞ P U) (hzero : ∀ y, y ∉ C → P y = 0) :
-    ContDiff ℝ ∞ P := by
-  classical
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : y ∈ U
-  · exact hP.contDiffAt (hU.mem_nhds hy)
-  · have hyC : y ∉ C := fun hyC => hy (hCU hyC)
-    have hy_nhds : Cᶜ ∈ 𝓝 y := hC.isOpen_compl.mem_nhds hyC
-    refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [hy_nhds] with z hz using hzero z hz
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 private lemma euclidPartial_eq_zero_off_closed
@@ -682,7 +661,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 private lemma tensorComponentEuclid_eq_zero_off_image
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
-    (P : CompIdx E r s)
+    (P : TensorCompIdx (E := E) r s)
     {y : EuclN}
     (hy : y ∉ toEuclidean '' ((extChartAt I α) '' tsupport S.toFun)) :
     tensorComponentEuclid (I := I) (M := M) g r s S α P y = 0 := by
@@ -734,7 +713,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorComponentWeakRHS_contDiff
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T F : SmoothCcTensor g r s) (α : M)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source) :
     ContDiff ℝ ∞
@@ -779,7 +758,7 @@ theorem tensorComponentWeakRHS_contDiff
             (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l))
           (chartTargetEuclid (I := I) (M := M) α) := by
       intro l
-      refine euclidPartial_contDiffOn_target (I := I) (M := M) α l ?_
+      refine euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l ?_
       exact hdensity.mul (covLowerOrderRotationGradCoeff_contDiffOn
         (I := I) (M := M) g r s T α P₀ l)
     refine (((hdensity.mul (sourcePairingCoeff_contDiffOn
@@ -894,7 +873,7 @@ theorem tensorComponentWeakRHS_contDiff
       exact Finset.sum_eq_zero (fun l _ => hGrad0 l)
     · exact tensorComponentWeakRHS_apply_of_notMem (I := I) (M := M)
         g r s T F α P₀ hyT
-  exact contDiff_of_contDiffOn_zero_off_closed_local (E := E) hopen
+  exact Internal.contDiff_of_contDiffOn_zero_off_closed (E := E) hopen
     hK'_compact.isClosed hK'_target hcontDiffOn hzero
 
 end TensorRegularity

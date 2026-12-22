@@ -456,7 +456,7 @@ theorem eventually_pullback_inner_le_on_compact
     {Q : ℝ} (hQ : 1 < Q) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       K ⊆ Φ.source k ∧
-      let D := canonicalMetricSourceData (I := I) Φ k
+      let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
       letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
       letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
       letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
@@ -477,7 +477,7 @@ theorem eventually_pullback_inner_le_on_compact
     hksrc k (le_trans (Nat.le_max_left _ _) hk)
   refine ⟨hsrc, ?_⟩
   dsimp only
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -495,7 +495,7 @@ theorem eventually_pullback_inner_le_on_compact
     have hdn' :=
       derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
         (le_refl 0) D.pullbackMetric D.limitMetric D.referenceMetric hx'
-    rw [canonicalMetricSourceData_reference_eq_limit (I := I) Φ k] at hdn'
+    rw [DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric (I := I) Φ k] at hdn'
     change metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
         D.limitMetric x ≤
       metricDerivNormSupOn (I := I)
@@ -548,7 +548,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
     {Q : ℝ} (hQ : 1 < Q) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       K ⊆ Φ.source k ∧
-      let D := canonicalMetricSourceData (I := I) Φ k
+      let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
       letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
       letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
       letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
@@ -572,7 +572,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
     hksrc k (le_trans (Nat.le_max_left _ _) hk)
   refine ⟨hsrc, ?_⟩
   dsimp only
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -590,7 +590,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
     have hdn' :=
       derivNorm_le_sup (I := I) hKsrcCompact (a := 0) (p := 0)
         (le_refl 0) D.pullbackMetric D.limitMetric D.referenceMetric hx'
-    rw [canonicalMetricSourceData_reference_eq_limit (I := I) Φ k] at hdn'
+    rw [DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric (I := I) Φ k] at hdn'
     change metricDerivNorm (I := I) 0 D.pullbackMetric D.limitMetric
         D.limitMetric x ≤
       metricDerivNormSupOn (I := I)
@@ -655,7 +655,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
     (hbuffer : Real.sqrt Q * s < r)
     (hcapture : pointedClosedBall (I := I) (X.obj (subseq k)) s ⊆ Φ.map k '' K)
     (hinner :
-      let D := canonicalMetricSourceData (I := I) Φ k
+      let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
       letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
       letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
       letI : IsManifold I ∞ (MetricSourceDomain (I := I) Φ k) := D.smooth
@@ -667,7 +667,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
         (pointedOpenBall (I := I) (X.obj (subseq k)) s) ⊆
       metricSourceSet (I := I) Φ k (pointedOpenBall (I := I) L r) := by
   let Y := X.obj (subseq k)
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
   let : T2Space L.M := L.t2
@@ -860,7 +860,7 @@ theorem pointedEmbeddingPreimage_openBall_subset_limitOpenBall_of_capture
       Variation.arcLength (I := I) L.metric valγ 0 1 :=
     arcLength_restrictOpen_eq (I := I) L.metric
       (metricSourceOpenSubset (I := I) Φ k) zero_le_one hγ
-  have hed := edistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
+  have hed := riemannianEDistOf_le_arcLength (I := I) L.metric zero_le_one hvalγ
   change riemannianEDistOf (I := I) L.metric L.basepoint (x : L.M) < ENNReal.ofReal r
   have hval0 : valγ 0 = L.basepoint := by
     simp only [valγ, Function.comp_apply, hγ0, baseS]
@@ -952,7 +952,7 @@ theorem eventually_pullback_volume_le_on_compact
     {Q : ℝ} (hQ : 1 < Q) :
     ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k →
       K ⊆ Φ.source k ∧
-      let D := canonicalMetricSourceData (I := I) Φ k
+      let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
       letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
       letI : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
       letI : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -974,7 +974,7 @@ theorem eventually_pullback_volume_le_on_compact
   obtain ⟨hsrc, hinner⟩ := hk0 k hk
   refine ⟨hsrc, ?_⟩
   dsimp only
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace (MetricSourceDomain (I := I) Φ k) := D.topology
   let : ChartedSpace H (MetricSourceDomain (I := I) Φ k) := D.charted
   let : T2Space (MetricSourceDomain (I := I) Φ k) := D.t2
@@ -995,7 +995,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
     {subseq : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
-    let D := canonicalMetricSourceData (I := I) Φ k
+    let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
     let Y := X.obj (subseq k)
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -1023,7 +1023,7 @@ theorem riemannianVolumeMeasure_map_pointedEmbedding
       (riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric).restrict
         (Φ.target k) := by
   dsimp only
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let Y := X.obj (subseq k)
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -1116,7 +1116,7 @@ theorem riemannianVolumeMeasure_pointedEmbedding_preimage
         borel (X.obj (subseq k)).M
       MeasurableSet A)
     (hAtarget : A ⊆ Φ.target k) :
-    let D := canonicalMetricSourceData (I := I) Φ k
+    let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
     let Y := X.obj (subseq k)
     letI : TopologicalSpace L.M := L.topology
     letI : ChartedSpace H L.M := L.charted
@@ -1143,7 +1143,7 @@ theorem riemannianVolumeMeasure_pointedEmbedding_preimage
         (pointedEmbeddingPreimage (I := I) Φ k A) =
       riemannianVolumeMeasure (I := I) (M := Y.M) Y.metric A := by
   dsimp only
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let Y := X.obj (subseq k)
   let : TopologicalSpace L.M := L.topology
   let : ChartedSpace H L.M := L.charted
@@ -1234,7 +1234,7 @@ theorem eventually_captured_ball_volume_le
     (le_trans (Nat.le_max_right _ _) (le_trans (Nat.le_max_right _ _) hk))
   dsimp only
   let Y := X.obj (subseq k)
-  let D := canonicalMetricSourceData (I := I) Φ k
+  let D := CanonicalMetricCompactness.canonicalSourceData (I := I) Φ k
   let : TopologicalSpace Y.M := Y.topology
   let : ChartedSpace H Y.M := Y.charted
   let : T2Space Y.M := Y.t2

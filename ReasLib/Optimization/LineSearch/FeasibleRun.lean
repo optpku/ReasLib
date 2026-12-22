@@ -95,23 +95,11 @@ theorem terminatedAt_iff
           method.objective (method.iterate k) method.feasibleSet d :=
   Iff.rfl
 
-/-- The initial point recorded by `method` lies in the feasible set of `method`. -/
-theorem initialPoint_mem_feasibleSet
-    (method : FeasibleRun n) :
-    method.initialPoint ∈ method.feasibleSet :=
-  method.initialPoint_mem
-
-/-- The first iterate of `method` is the recorded initial point `x₁`. -/
-theorem iterate_one_eq_initialPoint
-    (method : FeasibleRun n) :
-    method.iterate 1 = method.initialPoint :=
-  method.iterate_one
-
 /-- The initial iterate of `method` is the recorded feasible initial point. -/
 theorem iterate_one_mem_feasibleSet
     (method : FeasibleRun n) :
     method.iterate 1 ∈ method.feasibleSet := by
-  simpa [method.iterate_one_eq_initialPoint] using method.initialPoint_mem_feasibleSet
+  simpa [method.iterate_one] using method.initialPoint_mem
 
 /-- The initial stage continues exactly when the first iterate admits a feasible gradient
 descent direction. -/

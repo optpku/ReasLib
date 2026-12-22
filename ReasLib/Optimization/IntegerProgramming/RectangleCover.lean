@@ -151,25 +151,25 @@ theorem is_rectangle_matrix_iff_zero_one_and_rank_eq_one
         have hentry_ne : R i j ≠ 0 := mem_matrix_support_iff.mp hmem
         rcases hzero_one i j with hzero | hone
         · exact False.elim (hentry_ne hzero)
-        · simpa [Matrix.vecMulVec_apply, hi, hj, hone]
+        · simp [Matrix.vecMulVec_apply, hi, hj, hone]
       · have hzero : R i j = 0 := by
           by_contra hentry_ne
           have hmem : (i, j) ∈ matrix_support R := mem_matrix_support_iff.mpr hentry_ne
           rw [hsupport] at hmem
           exact hj hmem.2
-        simpa [Matrix.vecMulVec_apply, hj, hzero]
+        simp [Matrix.vecMulVec_apply, hj, hzero]
       · have hzero : R i j = 0 := by
           by_contra hentry_ne
           have hmem : (i, j) ∈ matrix_support R := mem_matrix_support_iff.mpr hentry_ne
           rw [hsupport] at hmem
           exact hi hmem.1
-        simpa [Matrix.vecMulVec_apply, hi, hj, hzero]
+        simp [Matrix.vecMulVec_apply, hi, hj, hzero]
       · have hzero : R i j = 0 := by
           by_contra hentry_ne
           have hmem : (i, j) ∈ matrix_support R := mem_matrix_support_iff.mpr hentry_ne
           rw [hsupport] at hmem
           exact hi hmem.1
-        simpa [Matrix.vecMulVec_apply, hi, hj, hzero]
+        simp [Matrix.vecMulVec_apply, hi, hj, hzero]
     have hrank_le : Matrix.rank R ≤ 1 := by
       rw [hvec]
       exact Matrix.rank_vecMulVec_le _ _
@@ -196,7 +196,7 @@ theorem is_rectangle_matrix_iff_zero_one_and_rank_eq_one
     have hmatrix_ne_zero : R ≠ 0 := by
       intro hzero
       have hrank_zero : Matrix.rank (0 : Matrix m n K) = 0 := Matrix.rank_zero
-      have : Matrix.rank R = 0 := by simpa [hzero] using hrank_zero
+      have : Matrix.rank R = 0 := by simp [hzero]
       exact zero_ne_one (this.symm.trans hrank)
     have hrow_exists : ∃ i, R.row i ≠ 0 := by
       by_contra hrows
@@ -258,7 +258,7 @@ theorem is_rectangle_matrix_iff_zero_one_and_rank_eq_one
       have hrow_eq : R.row i = R.row i₀ := by
         calc
           R.row i = c • R.row i₀ := by simpa using hcrow.symm
-          _ = R.row i₀ := by simpa [hc_one]
+          _ = R.row i₀ := by simp [hc_one]
       have hrowi_ne : R.row i ≠ 0 := by
         intro hrow_zero
         exact hij_ne (by simpa [Matrix.row] using congrArg (fun f : n → K ↦ f j) hrow_zero)
@@ -297,12 +297,12 @@ theorem is_rectangle_matrix_iff_zero_one_and_rank_eq_one
       have hrow_eq : R.row i = R.row i₀ := by
         calc
           R.row i = c • R.row i₀ := by simpa using hcrow.symm
-          _ = R.row i₀ := by simpa [hc_one]
+          _ = R.row i₀ := by simp [hc_one]
       have hi₀j_one : R i₀ j = 1 := by
         simpa [J] using hj_mem
       have hij_one : R i j = 1 := by
         simpa [Matrix.row, hi₀j_one] using congrArg (fun f : n → K ↦ f j) hrow_eq
-      exact mem_matrix_support_iff.mpr (by simpa [hij_one])
+      exact mem_matrix_support_iff.mpr (by simp [hij_one])
 
 /-- A rectangle cover of `S` is a finite family of rectangle matrices whose supports
 cover the support of `S`. -/
@@ -442,7 +442,7 @@ theorem exists_rectangle_cover
         mem_matrix_support_rectangle_indicator_iff.mp ht'
       have hsingle' : i = (e.symm t).1.1 ∧ j = (e.symm t).1.2 := by simpa using hsingle
       rcases hsingle' with ⟨hi, hj⟩
-      simpa [hi, hj] using (e.symm t).2
+      simp [hi, hj]
 
 /-- The admissible sizes of finite rectangle covers of `S` form a nonempty set when the row and
 column index types are finite. -/

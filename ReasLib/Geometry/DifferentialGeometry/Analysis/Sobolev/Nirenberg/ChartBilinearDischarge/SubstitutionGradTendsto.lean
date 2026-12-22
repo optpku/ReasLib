@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionSmoothApprox
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -186,83 +185,6 @@ private lemma diffQuot_dx_chi_uChart_vanishes
           ((fderiv ℝ χ z) (EuclideanSpace.single j 1) * D.uChart z +
             (χ z - 1) * D.weakPartial j z)) / h) = 0
     rw [h1, h2, sub_zero, zero_div, mul_zero]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_translate_eq_local
-    (k : Fin (Module.finrank ℝ E)) (h : ℝ) (F : EuclN → ℝ) :
-    eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-      (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) =
-      eLpNorm F 2 (volume : Measure EuclN) := by
-  set τ : EuclN ≃ₜ EuclN :=
-    Homeomorph.addRight (h • EuclideanSpace.single k 1) with hτ_def
-  have hMP : MeasurePreserving τ volume volume := by
-    rw [show (τ : EuclN → EuclN) = fun x => x + h • EuclideanSpace.single k 1
-      from rfl]
-    exact measurePreserving_add_right volume _
-  have hτ_emb : MeasurableEmbedding τ := τ.measurableEmbedding
-  have h_eq :
-      DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F = F ∘ (τ : EuclN → EuclN) := rfl
-  rw [h_eq]
-  rw [show eLpNorm F 2 (volume : Measure EuclN) =
-      eLpNorm F 2 (Measure.map τ volume) from by rw [hMP.map_eq]]
-  exact (hτ_emb.eLpNorm_map_measure (g := F) (p := 2)).symm
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma eLpNorm_diffQuot_le_local
-    (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) {F : EuclN → ℝ} :
-    eLpNorm (DifferentialGeometry.Analysis.Sobolev.diffQuot
-      (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) ≤
-      (2 / ENNReal.ofReal |h|) * eLpNorm F 2 (volume : Measure EuclN) := by
-  have h_dq_eq : DifferentialGeometry.Analysis.Sobolev.diffQuot
-      (d := Module.finrank ℝ E) k h F =
-      fun x => h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F x - F x) := by
-    funext x
-    rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne
-      (d := Module.finrank ℝ E) k hh F x]
-    change (F (x + h • EuclideanSpace.single k 1) - F x) / h =
-      h⁻¹ * (F (x + h • EuclideanSpace.single k 1) - F x)
-    field_simp
-  rw [h_dq_eq]
-  have h_eq_pi : (fun x => h⁻¹ * (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F x - F x)) =
-      h⁻¹ • (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F - F) := by
-    funext x
-    simp [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  rw [h_eq_pi]
-  rw [eLpNorm_const_smul h⁻¹]
-  have h_minkowski :
-      eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-        (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN) ≤
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h F) 2 (volume : Measure EuclN) +
-          eLpNorm F 2 (volume : Measure EuclN) :=
-    eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-  rw [eLpNorm_translate_eq_local k h F] at h_minkowski
-  have h_step : eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-      (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN) ≤
-      2 * eLpNorm F 2 (volume : Measure EuclN) := by
-    rw [two_mul]; exact h_minkowski
-  have h_inv_abs : |h⁻¹| = |h|⁻¹ := abs_inv _
-  have habs_h_pos : 0 < |h| := abs_pos.mpr hh
-  have h_ofReal_inv :
-      ENNReal.ofReal |h⁻¹| = (ENNReal.ofReal |h|)⁻¹ := by
-    rw [h_inv_abs]
-    exact ENNReal.ofReal_inv_of_pos habs_h_pos
-  have h_enorm_abs : (‖(h⁻¹ : ℝ)‖ₑ : ℝ≥0∞) = ENNReal.ofReal |h⁻¹| := by
-    rw [Real.enorm_eq_ofReal_abs]
-  rw [h_enorm_abs, h_ofReal_inv]
-  calc (ENNReal.ofReal |h|)⁻¹ *
-        eLpNorm (DifferentialGeometry.Analysis.Sobolev.translate
-          (d := Module.finrank ℝ E) k h F - F) 2 (volume : Measure EuclN)
-      ≤ (ENNReal.ofReal |h|)⁻¹ *
-          (2 * eLpNorm F 2 (volume : Measure EuclN)) := by gcongr
-    _ = 2 / ENNReal.ofReal |h| * eLpNorm F 2 (volume : Measure EuclN) := by
-        rw [← mul_assoc]
-        congr 1
-        rw [ENNReal.div_eq_inv_mul]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma eLpNorm_mul_bounded
@@ -707,7 +629,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
         (2 / ENNReal.ofReal |h|) *
           eLpNorm (fun y => uSeq n y - χ y * D.uChart y) 2
             (volume : Measure EuclN) :=
-      eLpNorm_diffQuot_le_local k hh
+      SubstitutionDischargeSmoothApprox.Internal.eLpNorm_diffQuot_le_local k hh
     calc eLpNorm (fun z =>
         2 * η z * (fderiv ℝ η z) (EuclideanSpace.single j 1) *
         DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -763,7 +685,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
             (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1) -
               ((fderiv ℝ χ y) (EuclideanSpace.single j 1) * D.uChart y +
                 χ y * D.weakPartial j y)) 2 (volume : Measure EuclN) :=
-      eLpNorm_diffQuot_le_local k hh
+      SubstitutionDischargeSmoothApprox.Internal.eLpNorm_diffQuot_le_local k hh
     calc eLpNorm (fun z =>
         (η z)^2 *
           DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -796,7 +718,7 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
     intro n
     have h_neg_h_ne : -h ≠ 0 := neg_ne_zero.mpr hh
     have habs_neg_h : |(-h)| = |h| := by rw [abs_neg]
-    have := eLpNorm_diffQuot_le_local k h_neg_h_ne (F := F_n n - B)
+    have := SubstitutionDischargeSmoothApprox.Internal.eLpNorm_diffQuot_le_local k h_neg_h_ne (F := F_n n - B)
     rw [habs_neg_h] at this
     exact this
   have h_FB_bound : ∀ n,

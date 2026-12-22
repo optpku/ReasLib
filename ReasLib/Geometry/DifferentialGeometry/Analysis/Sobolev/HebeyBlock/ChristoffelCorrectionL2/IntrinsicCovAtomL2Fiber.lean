@@ -6,12 +6,11 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChristoffelCorrectionL2.FiberNormGradientDecomp
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -46,19 +45,6 @@ private local instance intrinsicCovAtomTensorRSRiemannianNormedAddCommGroup
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covAtom_pouTsupport_isCompact (α : M) :
-    IsCompact (tsupport (fun x : M =>
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).isCompact
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma covAtom_pouTsupport_subset_chartSource (α : M) :
-    tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
-      (chartAt H α).source :=
-  chartAtlasPOU_isSubordinate (I := I) (M := M) α
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
@@ -109,12 +95,12 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
   have hK_compact :
       IsCompact (tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-    covAtom_pouTsupport_isCompact (I := I) (M := M) α
+    Parabolic.TensorSpectral.pouTsupport_isCompact (I := I) (M := M) α
   have hK_sub :
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
-    covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+    Internal.chartAtlasPOU_tsupport_subset_chartSource (I := I) (M := M) α
   obtain ⟨Cop, hCop_pos, hCop_bound⟩ :=
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
@@ -287,12 +273,12 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
     rw [h_indicator, aestronglyMeasurable_indicator_iff
       (isClosed_tsupport _).measurableSet]
     refine ContinuousOn.aestronglyMeasurable_of_isCompact ?_
-      (covAtom_pouTsupport_isCompact (I := I) (M := M) α)
+      (Parabolic.TensorSpectral.pouTsupport_isCompact (I := I) (M := M) α)
       (isClosed_tsupport _).measurableSet
     have hsub : tsupport ρ ⊆ (chartAt H α).source := by
       rw [show ρ = fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x by rfl]
-      exact covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+      exact Internal.chartAtlasPOU_tsupport_subset_chartSource (I := I) (M := M) α
     have h_pou : ContinuousOn ρ (tsupport ρ) := by
       exact ((chartAtlasPOU I M α).contMDiff.continuous).continuousOn
     have h_sumsq : ContinuousOn

@@ -48,7 +48,7 @@ probability measures is tight when viewed as a family of ordinary measures. -/
 theorem isTightMeasureSet_of_isCompact {C : Set (ProbabilityMeasure E)} (hC : IsCompact C) :
     IsTightMeasureSet (ProbabilityMeasure.toMeasure '' C) := by
   -- Local instance justification (noncanonical choice): Prokhorov needs a complete metric inducing the given Polish topology.
-  letI := TopologicalSpace.upgradeIsCompletelyMetrizable E
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable E
   exact isTightMeasureSet_of_isCompact_closure hC.closure
 
 /-- A compact family of probability measures on `E` admits one compact

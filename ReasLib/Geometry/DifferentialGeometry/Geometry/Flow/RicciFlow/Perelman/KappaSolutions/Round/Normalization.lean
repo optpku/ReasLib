@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Round.Homothety
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -31,13 +30,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance normalizedRoundTopology : TopologicalSpace F.M := F.topology
-local instance normalizedRoundCharted : ChartedSpace H F.M := F.charted
-local instance normalizedRoundSmooth : IsManifold I ∞ F.M := F.smooth
-local instance normalizedRoundC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance normalizedRoundT2 : T2Space F.M := F.t2
-local instance normalizedRoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
-
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem round_of_curvatureNormalizedFlow_round
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)

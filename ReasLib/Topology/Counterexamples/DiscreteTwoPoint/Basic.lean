@@ -23,15 +23,8 @@ open CategoryTheory
 
 namespace TopCat.Counterexample.DiscreteTwoPoint
 
-/-- The discrete topological space on two points. -/
-abbrev space : TopCat := TopCat.discrete.obj (Fin 2)
-
-/-- The one-point discrete topological space. -/
-abbrev point : TopCat := TopCat.discrete.obj PUnit
-
-/-- The continuous map collapsing both points of `space` to the unique point
-of `point`. -/
-def collapse : space ⟶ point :=
+/-- Collapse the two-point discrete space to the one-point space. -/
+def collapse : TopCat.discrete.obj (Fin 2) ⟶ TopCat.discrete.obj PUnit :=
   TopCat.discrete.map (TypeCat.ofHom (fun _ : Fin 2 ↦ PUnit.unit))
 
 end TopCat.Counterexample.DiscreteTwoPoint

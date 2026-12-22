@@ -72,6 +72,7 @@ private theorem binarySplitting_condExp_martingale
       (ProbabilityTheory.binaryModelTruncations_stronglyMeasurable hY_binary)
   exact (martingale_condExp X ℱY μ).congr hY_adapted (fun n ↦ (hY_condExp' n).symm)
 
+omit [IsProbabilityMeasure μ] in
 /-- The conditional-expectation realization of the binary process is
 uniformly bounded in `L²` by the `L²` norm of `X`. -/
 private theorem binarySplitting_condExp_l2Bound
@@ -96,6 +97,7 @@ private theorem binarySplitting_condExp_l2Bound
     _ = (eLpNorm X (ENNReal.ofReal 2) μ).toNNReal := by
           rw [ENNReal.coe_toNNReal (by simpa using hX_sq.eLpNorm_lt_top.ne)]
 
+omit [IsProbabilityMeasure μ] in
 /-- Expose the same conditional-expectation `L²` bound in the literal
 exponent spelling `2`. -/
 private theorem binarySplitting_condExp_l2Bound_two
@@ -231,6 +233,7 @@ private lemma splitSignOfStep_self_sub_one (x : ℝ) :
   have hx : ¬ x ≤ x - 1 := by linarith
   simp [splitSignOfStep, hx]
 
+omit mΩ in
 /-- Comparing two real-valued stages and then coercing the sign back to
 `ℝ` is a measurable operation. -/
 private lemma measurable_splitSignOfStep
@@ -242,6 +245,7 @@ private lemma measurable_splitSignOfStep
   refine Measurable.ite ?_ measurable_const measurable_const
   exact measurableSet_le hf hg
 
+omit mΩ in
 /-- Comparing two real-valued stages and then coercing the sign back to
 `ℝ` is a measurable operation. -/
 private lemma measurable_coe_splitSignOfStep
@@ -264,6 +268,7 @@ private lemma splitSignHistory_measurable
   -- finite-coordinate measurability reduces to coordinatewise measurability.
   exact measurable_pi_iff.2 fun i ↦ hD_meas i.1
 
+omit mΩ in
 /-- Append the latest sign to the shorter innovation history. -/
 @[simp] private lemma splitSignHistory_succ
     (D : ℕ → Ω → splitSignValue) (n : ℕ) (ω : Ω) :
@@ -275,6 +280,7 @@ private lemma splitSignHistory_measurable
   · simp [splitSignHistory]
   · simp [splitSignHistory]
 
+omit mΩ in
 /-- Any recursively defined finite-history process with the same
 successor step as `splitSignHistory` is exactly the canonical split-sign history. -/
 private lemma prefixHistory_eq_splitSignHistory
@@ -368,6 +374,7 @@ private lemma restrictSplitSignHistory_measurable {k n : ℕ} (hkn : k ≤ n) :
   classical
   exact measurable_of_finite _
 
+omit mΩ in
 /-- The shorter sign history factors through any longer history by the
 deterministic prefix map. -/
 private lemma splitSignHistory_factor_through_prefix
@@ -379,6 +386,7 @@ private lemma splitSignHistory_factor_through_prefix
   funext i
   rfl
 
+omit mΩ in
 /-- Any real random variable measurable with respect to the stage-`n`
 split-sign σ-algebra factors exactly through the length-`n` sign history. -/
 private theorem exists_splitSignFiltrationStage_factorization
@@ -391,6 +399,7 @@ private theorem exists_splitSignFiltrationStage_factorization
   -- sign-history map, so the Doob-Dynkin lemma provides an exact measurable factorization.
   simpa [splitSignFiltrationStage] using hf.exists_eq_measurable_comp
 
+omit [IsProbabilityMeasure μ] in
 /-- The stagewise conditional expectation of `X` with respect to the
 split-sign filtration admits an exact finite-history representative. -/
 private theorem splitStage_condExp_factorization
@@ -405,6 +414,7 @@ private theorem splitStage_condExp_factorization
     (f := μ[X | splitSignFiltrationStage (Ω := Ω) D n])
     (n := n) stronglyMeasurable_condExp.measurable
 
+omit [IsProbabilityMeasure μ] in
 /-- Conditional expectation with respect to any finite split-sign
 history admits an exact deterministic representative on that history space. -/
 private theorem prefixCondExp_factorization
@@ -421,6 +431,7 @@ private theorem prefixCondExp_factorization
     stronglyMeasurable_condExp.measurable
   simpa using hcond_meas.exists_eq_measurable_comp
 
+omit [IsProbabilityMeasure μ] in
 /-- If a conditional expectation is constant on one measurable history
 atom, then integrating over that atom collapses to the atom mass times the frozen value. -/
 private theorem atomwiseSetIntegral_of_condExp_const
@@ -502,6 +513,7 @@ private noncomputable def patchedNextRepresentative
     else
       gNext0 z
 
+omit [IsProbabilityMeasure μ] in
 /-- The explicit null-fiber patch is measurable because the successor
 history space is finite. -/
 private lemma measurable_patchedNextRepresentative
@@ -513,6 +525,7 @@ private lemma measurable_patchedNextRepresentative
   classical
   exact measurable_of_finite _
 
+omit [IsProbabilityMeasure μ] in
 /-- If the raw next-stage representative already has the correct sign
 on every non-null successor fiber, then the explicit null-fiber patch keeps that sign relation on
 all successor histories and only changes the representative on a null set. -/
@@ -541,7 +554,7 @@ private theorem patchedNextRepresentative_of_rawRepresentative
           restrictSplitSignHistory_succ_snoc, splitSignOfStep_self_sub_one]
       · simp [patchedNextRepresentative, hμ, restrictSplitSignHistory_succ_snoc,
           splitSignOfStep_self_add_one]
-    · simp [patchedNextRepresentative, hμ, hRaw hist s hμ, restrictSplitSignHistory_succ_snoc]
+    · simp [patchedNextRepresentative, hμ, hRaw hist s hμ]
   · let Hnext : Ω → Fin (n + 1) → splitSignValue :=
       nextSplitSignHistory (Ω := Ω) (Xm := Xm) H g
     let badFibers : (Fin (n + 1) → splitSignValue) → Set Ω :=
@@ -564,6 +577,7 @@ private theorem patchedNextRepresentative_of_rawRepresentative
     -- outside the union of null fibers, the patch uses the raw representative.
     simp [Function.comp, patchedNextRepresentative, Hnext, hωnonnull]
 
+omit mΩ in
 /-- On every non-null successor history atom, the raw conditional-
 expectation representative already chooses the correct comparison sign. -/
 private lemma mem_nextSplitSignHistoryAtom_iff
@@ -620,8 +634,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
     refine MeasurableSpace.measurableSet_comap.2 ?_
     let z : Fin (n + 1) → splitSignValue := Fin.snoc hist s
     refine ⟨({z} : Set (Fin (n + 1) → splitSignValue)), ?_, ?_⟩
-    · simpa [z] using
-        (measurableSet_singleton z : MeasurableSet ({z} : Set (Fin (n + 1) → splitSignValue)))
+    · simp [z]
     · simp [A, z]
   have hA_meas : MeasurableSet A := hm _ hA_meas_comap
   have hμreal_pos : 0 < μ.real A := by
@@ -674,7 +687,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
           exact splitSignMinus_ne_splitSignPlus this.symm
         have hlt : Xm ω < g hist := lt_of_not_ge hnotle
         refine ⟨?_, hω⟩
-        simp [u, sub_eq_zero, ne_of_gt (sub_pos.mpr hlt)]
+        simp [u, ne_of_gt (sub_pos.mpr hlt)]
       exact lt_of_lt_of_le (show 0 < μ A by exact pos_iff_ne_zero.2 hμ) (measure_mono hsubset)
     have hu_integral_pos : 0 < ∫ ω in A, u ω ∂μ := by
       -- a nonnegative integrable function that is strictly positive on a set of
@@ -689,7 +702,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
         _ = ∫ ω in A, g hist ∂μ - ∫ ω in A, Xm ω ∂μ := by
           exact integral_sub (integrableOn_const (μ := μ) (s := A)) hXm_int.integrableOn
         _ = μ.real A * g hist - μ.real A * c := by
-          simp [MeasureTheory.setIntegral_const, hAtomIntegral, smul_eq_mul]
+          simp [hAtomIntegral, smul_eq_mul]
         _ = μ.real A * (g hist - c) := by ring
     have hlt : c < g hist := by
       have hscaled : 0 < μ.real A * (g hist - c) := by
@@ -698,7 +711,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
     have hnotle : ¬ g hist ≤ c := not_le.mpr hlt
     -- strict negativity of the averaged increment forces the recovered sign to be
     -- the negative branch.
-    simpa [splitSignOfStep, c, hnotle]
+    simp [splitSignOfStep, c, hnotle]
   · have hIntegralNonneg : 0 ≤ ∫ ω in A, (Xm ω - g hist) ∂μ := by
       -- on the positive branch atom, every target value lies at or above
       -- `g hist`.
@@ -719,7 +732,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
         ∫ ω in A, (Xm ω - g hist) ∂μ = ∫ ω in A, Xm ω ∂μ - ∫ ω in A, g hist ∂μ := by
           exact integral_sub hXm_int.integrableOn (integrableOn_const (μ := μ) (s := A))
         _ = μ.real A * c - μ.real A * g hist := by
-          simp [hAtomIntegral, MeasureTheory.setIntegral_const, smul_eq_mul]
+          simp [hAtomIntegral, smul_eq_mul]
         _ = μ.real A * (c - g hist) := by ring
     have hle : g hist ≤ c := by
       have hscaled : 0 ≤ μ.real A * (c - g hist) := by
@@ -727,7 +740,7 @@ private theorem rawRepresentative_sign_on_nonnullNextFiber
       nlinarith
     -- nonnegativity of the averaged increment forces the recovered sign to be the
     -- positive branch.
-    simpa [splitSignOfStep, c, hle]
+    simp [splitSignOfStep, c, hle]
 
 /-- One finite split-sign history step extends to the next stage while
 preserving the exact sign recursion and the conditional-expectation factorization up to
@@ -771,6 +784,7 @@ private noncomputable def recoveredSplitSignHistory (x0 : ℝ) {n : ℕ} (hist :
     Fin n → splitSignValue :=
   fun i ↦ splitSignOfStep (previousPriceInHistory x0 hist i) (hist i)
 
+omit mΩ in
 /-- If the sign at each step is recovered by comparing consecutive
 process values, then the whole innovation history can be reconstructed from the positive-time
 price history. -/
@@ -854,7 +868,7 @@ private theorem binaryTruncation_isBinaryModel_of_factorization
           exact ProbabilityTheory.binaryModelHistory_apply _ _ _ _
         rw [hHistory]
         exact recoveredSplitSignHistory_eq_actual (Ω := Ω) hY0 hRecover n.1 ω
-      simpa [hg_eq (n.1 + 1), splitSignHistory_succ, hRec]
+      simp [hg_eq (n.1 + 1), splitSignHistory_succ, hRec]
 
 /-- If each stage `Y k` factors through the first `k` split signs, then
 the natural filtration of `Y` up to time `n` is contained in the split-sign filtration at time
@@ -1030,6 +1044,7 @@ private theorem signedError_integral_eq_zero
     _ = ∫ ω, (0 : ℝ) ∂μ := integral_congr_ae hProd_cond_zero
     _ = 0 := by simp
 
+omit [IsProbabilityMeasure μ] in
 /-- Almost-sure convergence to a measurable modification transports back
 to the original target along an almost-everywhere equality. -/
 private lemma aeTendsto_congr_target
@@ -1203,6 +1218,7 @@ private theorem measurableTarget_process_package_of_splitSignData
         (Ω := Ω) (μ := μ) (X := Xm) (Y := Y) (D := D)
         hY_binary hD_meas hFactor hStageCondExp n
 
+omit [IsProbabilityMeasure μ] in
 /-- Once the binary martingale limit exists, the signed stage errors
 converge almost surely to the absolute terminal error. -/
 private lemma signedError_tendsto_absLimit
@@ -1232,7 +1248,7 @@ private lemma signedError_tendsto_absLimit
         filter_upwards [hω_tendsto.eventually (Ioi_mem_nhds hlt)] with n hn
         have hD : D n ω = splitSignMinus := by
           have hnotle : ¬ Y n ω ≤ Xm ω := not_le.mpr hn
-          simpa [hTargetCompare n ω, splitSignOfStep, hnotle]
+          simp [hTargetCompare n ω, splitSignOfStep, hnotle]
         simp [hD, splitSignMinus]
       have hSub :
           Tendsto (fun n ↦ Y (n + 1) ω - Xm ω) atTop (𝓝 (L ω - Xm ω)) :=
@@ -1246,7 +1262,7 @@ private lemma signedError_tendsto_absLimit
         filter_upwards [hω_tendsto.eventually (Iio_mem_nhds hgt)] with n hn
         have hD : D n ω = splitSignPlus := by
           have hle : Y n ω ≤ Xm ω := le_of_lt hn
-          simpa [hTargetCompare n ω, splitSignOfStep, hle]
+          simp [hTargetCompare n ω, splitSignOfStep, hle]
         simp [hD, splitSignPlus]
       have hSub :
           Tendsto (fun n ↦ Xm ω - Y (n + 1) ω) atTop (𝓝 (Xm ω - L ω)) :=
@@ -1279,6 +1295,7 @@ private theorem binarySplitting_stageMemLp_two
   intro n
   exact lt_of_le_of_lt (hC n) ENNReal.coe_lt_top
 
+omit [IsProbabilityMeasure μ] in
 /-- Multiplying by a split sign does not change the `L²` norm. -/
 private theorem signedError_eLpNorm_eq_diff_two
     {Xm : Ω → ℝ} {Y : ℕ → Ω → ℝ} {D : ℕ → Ω → splitSignValue}
@@ -1292,6 +1309,7 @@ private theorem signedError_eLpNorm_eq_diff_two
   exact Filter.Eventually.of_forall fun ω ↦ by
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_coe_splitSignValue, one_mul]
 
+omit [IsProbabilityMeasure μ] in
 /-- If the `L²` seminorm of `g` is bounded by `C`, the seminorm of `f - g` is bounded by
 the sum of the finite seminorm of `f` and `C`, taken in `ℝ≥0`. -/
 private theorem eLpNorm_sub_le_toNNReal_add

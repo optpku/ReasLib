@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.Distan
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.BonnetMyers.Diameter
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CollarDiameter
 
 set_option autoImplicit false
 noncomputable section
@@ -32,20 +33,6 @@ private instance neckOuterSphereDimension : Fact (Module.finrank ℝ ThreeSpace 
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M]
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_comm (g : SmoothRiemannianMetric I3 M) (x y : M) :
-    riemannianEDistOf g x y = riemannianEDistOf g y x := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_comm (I := I3) (x := x) (y := y)
-
-attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem neck_outer_edist_triangle (g : SmoothRiemannianMetric I3 M) (x y z : M) :
-    riemannianEDistOf g x z ≤ riemannianEDistOf g x y + riemannianEDistOf g y z := by
-  let : Bundle.RiemannianBundle (TangentSpace I3 : M → Type _) := ⟨g.toRiemannianMetric⟩
-  exact Manifold.riemannianEDist_triangle (I := I3) (x := x) (y := y) (z := z)
 
 private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
     {S : SolutionOn (I := I3) (M := M) D} {eps : ℝ} {x : M} {t : ℝ}
@@ -82,7 +69,6 @@ private theorem neck_outer_transverse_edist_le {D : RealTimeInterval}
   exact hdist.trans (hupper.trans ((mul_le_mul' le_rfl hb).trans_eq (by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
-
 private theorem spatial_neck_transverse_edist_le
     {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p q : Sphere 2) :
@@ -118,7 +104,6 @@ private theorem spatial_neck_transverse_edist_le
   exact hdist.trans (hupper.trans ((mul_le_mul' le_rfl hb).trans_eq (by
     rw [← ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm])))
 
-
 theorem SpatialNeck.edist_same_fiber_le
     {g : SmoothRiemannianMetric I3 M} {eps a b : ℝ} {x : M}
     (nk : SpatialNeck g eps x) (p : Sphere 2)
@@ -140,7 +125,6 @@ theorem SpatialNeck.edist_same_fiber_le
       (Real.sqrt (1 + eps) * |a - b| / Real.sqrt (metricScalarAt g x)) =
       Real.sqrt (1 + eps) * |a - b| := by field_simp
   rwa [heq]
-
 
 theorem SpatialNeck.image_slab_subset_closedBall
     {g : SmoothRiemannianMetric I3 M} {eps r : ℝ} {x : M}
@@ -232,13 +216,13 @@ theorem StrongNeck.region_subset_ball {D : RealTimeInterval}
     nk.eps_pos.le (by norm_num) nk.domain hslab p hz.2
   have htrans := neck_outer_transverse_edist_le nk nk.center p
   let g := rescaledMetric S t (S.scalar t x) nk.Q_pos 0
-  have htri := neck_outer_edist_triangle g (nk.map (nk.center, 0)) (nk.map (p, 0)) (nk.map (p, z))
+  have htri := PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collarEDist_triangle g (nk.map (nk.center, 0)) (nk.map (p, 0)) (nk.map (p, z))
   rw [nk.center_eq] at htri htrans
   have hb : riemannianEDistOf g x (nk.map (p, z)) ≤
       ENNReal.ofReal (16 * Real.sqrt (1 + eps)) := by
     have hax : riemannianEDistOf g (nk.map (p, 0)) (nk.map (p, z)) ≤
         ENNReal.ofReal (10 * Real.sqrt (1 + eps)) := by
-      rw [neck_outer_edist_comm]
+      rw [PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Internal.collar_metric_edist_comm]
       exact haxis.trans (ENNReal.ofReal_le_ofReal (by
         have habs : |z| ≤ 10 := abs_le.mpr hz.2
         nlinarith [Real.sqrt_nonneg (1 + eps)]))
@@ -270,7 +254,7 @@ theorem SpatialNeck.ball_subset_image_slab
       univ ×ˢ Icc (-r : ℝ) r := by
     simpa only [zero_sub, zero_add] using
       nk.cylinder.closedBall_subset_slab (nk.center, 0) hr.le
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (DifferentialGeometry.scaleMetric (metricScalarAt g x) nk.Q_pos g) nk.map (nk.center, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) hr (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall (nk.center, 0) hr.le)
@@ -304,7 +288,7 @@ theorem StrongNeck.ball_subset_region {eps : ℝ} {x : M} {t : ℝ}
       univ ×ˢ Icc (-10 : ℝ) 10 := by
     simpa only [zero_sub, zero_add] using
       nk.cylinder.closedBall_subset_slab (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10)
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (rescaledMetric S t (S.scalar t x) nk.Q_pos 0) nk.map (nk.center, 0)
     (L := (Real.sqrt (1 - eps))⁻¹) (by norm_num : (0 : ℝ) < 10) (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall (nk.center, 0) (by norm_num : (0 : ℝ) ≤ 10))

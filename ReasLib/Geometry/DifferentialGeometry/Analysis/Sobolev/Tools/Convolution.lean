@@ -52,7 +52,7 @@ lemma lipschitz_of_contDiff_compactSupport
   exact hdist
 
 omit [NeZero d] in
-private lemma measurePreserving_constSub (z : E) :
+protected lemma Internal.measurePreserving_constSub (z : E) :
     MeasurePreserving (fun t : E => z - t) volume volume := by
   have h_neg : MeasurePreserving (fun t : E => -t) volume volume :=
     Measure.measurePreserving_neg volume
@@ -74,7 +74,7 @@ theorem convolution_sup_le_holder
   classical
   have hη_meas_sub :
       AEStronglyMeasurable (fun t : E => η (x - t)) volume :=
-    hη_meas.comp_measurePreserving (measurePreserving_constSub (d := d) x)
+    hη_meas.comp_measurePreserving (Internal.measurePreserving_constSub (d := d) x)
   have hpt : ∀ t : E, ‖f t • η (x - t)‖ ≤ M * ‖f t‖ := by
     intro t
     rw [norm_smul, mul_comm M ‖f t‖]
@@ -126,7 +126,7 @@ theorem convolution_lipschitz_with
   have hη_meas : AEStronglyMeasurable η volume := hη_cont.aestronglyMeasurable
   have hη_meas_sub : ∀ z : E,
       AEStronglyMeasurable (fun t : E => η (z - t)) volume := fun z =>
-    hη_meas.comp_measurePreserving (measurePreserving_constSub (d := d) z)
+    hη_meas.comp_measurePreserving (Internal.measurePreserving_constSub (d := d) z)
   have hint_smul : ∀ z : E,
       Integrable (fun t : E => f t • η (z - t)) volume := by
     intro z

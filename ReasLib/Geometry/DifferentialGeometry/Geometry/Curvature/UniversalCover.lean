@@ -7,11 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.PositiveSectional
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import ReasLib.Geometry.DifferentialGeometry.Topology.Covering.UniversalCover.LocalDiffeomorph
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Pullback.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
-
-
 
 noncomputable section
 open Bundle Manifold
@@ -26,15 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
-
-omit [SigmaCompactSpace M] [ConnectedSpace M] in
-theorem universalCover_liftedMetric_eq_localPull (g : SmoothRiemannianMetric I M) :
-    UniversalCover.liftedMetric g = localPullMetric g UniversalCover.proj
-      (UniversalCover.proj_localDiffeo (I := I)) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rw [localPullMetric_inner, (UniversalCover.hasMFDerivAt_proj (I := I) x).mfderiv]
-  rfl
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem HasPositiveSectionalCurvature.universalCoverMetric

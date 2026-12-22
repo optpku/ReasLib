@@ -180,7 +180,7 @@ theorem openArc_eq_diff (hi : InjOn f I) : openArc f = f '' I \ {f 0, f 1} := by
     · rintro ⟨⟨h0, h1⟩, hne0, hne1⟩; exact ⟨h0.lt_of_ne' hne0, h1.lt_of_ne hne1⟩
   have hpair : f '' ({0, 1} : Set ℝ) = {f 0, f 1} := image_pair f 0 1
   rw [openArc, hIoo, hi.image_sdiff_subset (by
-        rintro t (rfl | rfl); exacts [zero_mem_I, one_mem_I]), hpair]
+        rintro t (rfl | rfl); exacts [unitInterval.zero_mem, unitInterval.one_mem]), hpair]
 
 /-- The open arc of a subarc is the arc restricted to the *open* subinterval. -/
 theorem openArc_subarc (hab : a ≠ b) : openArc (subarc f a b) = f '' uIoo a b := by
@@ -252,14 +252,24 @@ theorem IsArcBetween.left_mem_closure_diff {A : Set Plane} {p q : Plane}
     rw [← himg, ← h0, ← h1, ← openArc_eq_diff hi, openArc]
   -- The endpoint is the limit of the interior as the parameter tends to `0`.
   rw [hEq, ← h0]
-  refine ((hc 0 zero_mem_I).mono Ioo_subset_I).mem_closure_image ?_
+  refine ((hc 0 unitInterval.zero_mem).mono Ioo_subset_I).mem_closure_image ?_
   rw [closure_Ioo (by norm_num : (0 : ℝ) ≠ 1)]
-  exact zero_mem_I
+  exact unitInterval.zero_mem
 
 theorem IsArcBetween.right_mem_closure_diff {A : Set Plane} {p q : Plane}
     (h : IsArcBetween A p q) : q ∈ closure (A \ {p, q}) := by
   rw [Set.pair_comm]
   exact h.reverse.left_mem_closure_diff
+
+/-- **The closure of an open arc is the closed arc.** -/
+theorem IsArcBetween.closure_diff_eq {A : Set Plane} {p q : Plane} (h : IsArcBetween A p q) :
+    closure (A \ {p, q}) = A := by
+  refine subset_antisymm (h.isArc.isClosed.closure_subset_iff.2 sdiff_subset) fun z hz => ?_
+  by_cases hzp : z = p
+  · exact hzp ▸ h.left_mem_closure_diff
+  · by_cases hzq : z = q
+    · exact hzq ▸ h.right_mem_closure_diff
+    · exact subset_closure ⟨hz, by simp [hzp, hzq]⟩
 
 /-! ### A parametrisation is an open map onto its arc -/
 

@@ -239,7 +239,7 @@ theorem exists_subseq_of_tendsto_moments
     | zero =>
         -- Proof comment: the zeroth absolute moment is the constant function `1`, integrable
         -- under every probability measure.
-        simpa using (integrable_const (1 : ℝ) : Integrable (fun _ : ℝ ↦ (1 : ℝ)) (μ : Measure ℝ))
+        simp
     | succ k =>
         let j : ℕ := k + 1
         obtain ⟨Nj, _hNjInt, hNjBound⟩ :=
@@ -249,7 +249,7 @@ theorem exists_subseq_of_tendsto_moments
           simpa only [Nat.add_comm Nj] using tendsto_add_atTop_nat Nj
         have hνjtendsto : Tendsto νj atTop (𝓝 μ) := hφtendsto.comp hshift
         have hjPosNat : 0 < j := by
-          simpa [j] using Nat.succ_pos k
+          simp [j]
         have hjPos : 0 < (j : ℝ) := by
           exact_mod_cast hjPosNat
         have hjLt : (j : ℝ) < (2 * j : ℝ) := by
@@ -286,7 +286,7 @@ theorem exists_subseq_of_tendsto_moments
         have hshiftAtTop : Tendsto (fun n : ℕ ↦ φ (Nj + n)) atTop atTop :=
           φ.strictMono.tendsto_atTop.comp hshift
         have hjPosNat : 0 < j := by
-          simpa [j] using Nat.succ_pos k
+          simp [j]
         have hjLt : (j : ℝ) < (2 * j : ℝ) := by
           nlinarith [show (0 : ℝ) < j by exact_mod_cast hjPosNat]
         let idEmb : ℕ ↪o ℕ := OrderEmbedding.ofStrictMono id (fun _ _ h ↦ h)

@@ -30,7 +30,7 @@ namespace DifferentialGeometry.PDE.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private abbrev source (R : ℝ) : TopologicalSpace.Opens E3 :=
   ⟨Metric.ball 0 (R + 1), Metric.isOpen_ball⟩
 private abbrev target (north : S3) (R : ℝ) : TopologicalSpace.Opens S3 :=

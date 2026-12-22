@@ -43,9 +43,9 @@ variable {O₁ O₂ : Sheaf J CommRingCat.{w}}
 canonical presheaf of Kähler differentials. -/
 @[stacks 04BN, stacks 08RP "topological-space specialization"]
 abbrev relativeDifferentials (φ : O₁ ⟶ O₂) :
-    SheafOfModules (ringSheaf J O₂) :=
+    SheafOfModules (Sheaf.ringSheafOfComm O₂) :=
   (PresheafOfModules.sheafification
-    (𝟙 (ringSheaf J O₂).obj)).obj (relativeDifferentials' φ.hom)
+    (𝟙 (Sheaf.ringSheafOfComm O₂).obj)).obj (relativeDifferentials' φ.hom)
 
 @[inherit_doc relativeDifferentials]
 scoped[SheafOfModules.RingedSite] notation:max "Ω(" φ ")" =>
@@ -59,15 +59,15 @@ def relativeDifferential (φ : O₁ ⟶ O₂) :
     Der[φ ; Ω(φ)] :=
   (derivation' φ.hom).postcomp
     ((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (ringSheaf J O₂).obj)).unit.app
+      (𝟙 (Sheaf.ringSheafOfComm O₂).obj)).unit.app
       (relativeDifferentials' φ.hom))
 
 /-- The morphism from `Ω(φ)` induced by a target `φ`-derivation. -/
 def relativeDifferentialDesc (φ : O₁ ⟶ O₂)
-    {F : SheafOfModules (ringSheaf J O₂)} (D : Der[φ ; F]) :
+    {F : SheafOfModules (Sheaf.ringSheafOfComm O₂)} (D : Der[φ ; F]) :
     Ω(φ) ⟶ F :=
   (PresheafOfModules.sheafificationHomEquiv
-    (𝟙 (ringSheaf J O₂).obj)).symm ((isUniversal' φ.hom).desc D)
+    (𝟙 (Sheaf.ringSheafOfComm O₂).obj)).symm ((isUniversal' φ.hom).desc D)
 
 namespace RelativeDifferentials
 

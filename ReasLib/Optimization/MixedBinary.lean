@@ -228,8 +228,7 @@ private lemma mem_multiplier_rationalMixedPolyhedron_iff
   -- After the rowwise normalization, the mixed-polyhedron membership is exactly the displayed
   -- family of multiplier inequalities.
   constructor
-  · intro hxy
-    intro s
+  · intro hxy s
     have hs := hxy s
     have hInt_s := congrFun hInt s
     have hReal_s := congrFun hReal s
@@ -242,8 +241,7 @@ private lemma mem_multiplier_rationalMixedPolyhedron_iff
                 rw [dotProduct_add, ← hInt_s, ← hReal_s]
       _ ≤ (fun i ↦ (U i s : ℝ)) ⬝ᵥ (fun i ↦ (rhs i : ℝ)) := by
             simpa [hRhs_s] using hs
-  · intro hxy
-    intro s
+  · intro hxy s
     have hs := hxy s
     have hInt_s := congrFun hInt s
     have hReal_s := congrFun hReal s
@@ -256,7 +254,7 @@ private lemma mem_multiplier_rationalMixedPolyhedron_iff
                 rw [hInt_s, hReal_s, dotProduct_add]
       _ ≤ (fun i ↦ (U i s : ℝ)) ⬝ᵥ (fun i ↦ (rhs i : ℝ)) := hs
       _ = (fun i ↦ (((U.transpose *ᵥ rhs) i : ℚ) : ℝ)) s := by
-            simpa [hRhs_s]
+            simp [hRhs_s]
 
 /-- Every fixed Boolean slice is the mixed-integer points of a rational
 mixed polyhedron with one common left-hand-side matrix family. -/

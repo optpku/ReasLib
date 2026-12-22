@@ -51,14 +51,6 @@ theorem level_set_decay_iterate
           _ = ENNReal.ofReal ratio ^ (n + 1) * μ (levelSet level) := by
             ring)
 
-theorem ennreal_of_real_pow (ratio : ℝ) (hratio : 0 ≤ ratio) (n : ℕ) :
-    ENNReal.ofReal ratio ^ n = ENNReal.ofReal (ratio ^ n) := by
-  induction n with
-  | zero =>
-      simp
-  | succ n ih =>
-      rw [pow_succ, ih, pow_succ, ← ENNReal.ofReal_mul (pow_nonneg hratio n)]
-
 theorem geometric_decay_exponential_bound
     (ratio level step : ℝ)
     (hratio_pos : 0 < ratio) (hratio_lt : ratio < 1)
@@ -130,7 +122,7 @@ theorem level_set_exponential_decay
     _ ≤ ENNReal.ofReal ratio ^ n * μ base := by
       gcongr
     _ = ENNReal.ofReal (ratio ^ n) * μ base := by
-      rw [ennreal_of_real_pow ratio (le_of_lt hratio_pos) n]
+      rw [← ENNReal.ofReal_pow hratio_pos.le n]
     _ ≤ (ENNReal.ofReal (1 / ratio) *
           ENNReal.ofReal
             (Real.exp (-level * (-Real.log ratio / step)))) * μ base := by

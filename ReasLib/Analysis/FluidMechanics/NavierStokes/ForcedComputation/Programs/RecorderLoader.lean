@@ -19,7 +19,7 @@ def initialCoordinatesQ (I : Alternating.MachineInput) (hI : Alternating.ValidIn
     finiteCode (radixBase I.1) (radixDigit I.1) (initialRightWord I hI) (recorderBlank I.1))
 
 def initialPointQ (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) : Fin 2 → ℚ :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   fun j => stateOffset I.1 (finiteInitializedRecorder I hI).control j + bandScale I.1 *
     (if j = 0 then (initialCoordinatesQ I hI).1 else (initialCoordinatesQ I hI).2)
 

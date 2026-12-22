@@ -109,7 +109,7 @@ def RicciNormLaplacianComponentsOn
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormLaplacianComponentsOn_of_bochner
     (ricciNormLap roughLapInner nablaRicNormSq : Real -> M -> Real)
-    (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormLaplacianComponentsInFrame
+    (h_lap : DifferentialGeometry.Geometry.Curvature.TensorNormBochnerComponentsInFrame
       (M := M) (Time := Real) ricciNormLap roughLapInner nablaRicNormSq) :
     RicciNormLaplacianComponentsOn ricciNormLap roughLapInner nablaRicNormSq :=
   h_lap
@@ -315,34 +315,6 @@ structure IsSmoothSolutionOn
               (coordInv (I := I) S x)
               (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x) t x +
           2 * ricciGradSq (I := I) S t x
-
-namespace IsSmoothSolutionOn
-
-omit [SigmaCompactSpace M] in
-theorem toIsSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    IsSolutionOn (I := I) S :=
-  hS.isSolution
-
-omit [SigmaCompactSpace M] in
-theorem scalarCont
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    ScalarSTContOn (I := I) (M := M) S :=
-  hS.scalarSTCont
-
-omit [SigmaCompactSpace M] in
-theorem scalarRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    CanonicalScalarRegularOn (I := I) (M := M) S :=
-  hS.scalarRegular
-
-end IsSmoothSolutionOn
 
 section RicciNormAssembly
 

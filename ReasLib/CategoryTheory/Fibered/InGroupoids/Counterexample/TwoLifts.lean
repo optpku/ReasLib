@@ -21,7 +21,7 @@ make arbitrary lift data into a category fibred in groupoids.
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 namespace Functor.IsFibered.InGroupoids.Counterexample
 

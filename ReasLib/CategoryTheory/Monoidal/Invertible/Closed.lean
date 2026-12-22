@@ -149,21 +149,21 @@ instance evaluationIsIso [BraidedCategory C]
   let i : inverse X ≅ (ihom X).obj (𝟙_ C) :=
     MonoidalClosed.RightInverse.isoIhomUnit X (inverse X) e
   -- Local instance justification (proof-local temporary data): the explicit pairing evaluation is transported through the chosen inverse equivalence.
-  haveI hp : IsIso p.evaluation' := by
+  have hp : IsIso p.evaluation' := by
     rw [show p.evaluation' =
       ExactPairing.TensorInverse.evaluation e (β_ (inverse X) X ≪≫ e) from
         MonoidalClosed.RightInverse.pairing_evaluation X (inverse X) e]
     dsimp [ExactPairing.TensorInverse.evaluation]
     infer_instance
   -- Local instance justification (proof-local temporary data): the swapped pairing evaluation is the second transported evaluation map used below.
-  haveI hq : IsIso q.evaluation' := by
+  have hq : IsIso q.evaluation' := by
     change IsIso ((β_ X (inverse X)).hom ≫ p.evaluation')
     infer_instance
   have hcomp : X ◁ i.hom ≫ (ihom.ev X).app (𝟙_ C) = q.evaluation' := by
     rw [← MonoidalClosed.uncurry_eq]
     exact MonoidalClosed.RightInverse.uncurry_isoIhomUnit_hom X (inverse X) e
   -- Local instance justification (proof-local temporary data): the displayed composite is identified with `q.evaluation'` and is used by the final cancellation step.
-  haveI : IsIso (X ◁ i.hom ≫ (ihom.ev X).app (𝟙_ C)) := by
+  have : IsIso (X ◁ i.hom ≫ (ihom.ev X).app (𝟙_ C)) := by
     rw [hcomp]
     exact hq
   exact IsIso.of_isIso_comp_left

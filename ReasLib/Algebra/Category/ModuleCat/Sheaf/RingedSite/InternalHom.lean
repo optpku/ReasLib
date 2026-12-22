@@ -33,7 +33,7 @@ sheafification.  The final section compares that construction with the canonical
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
-open SheafOfModules.RingedSite (ringSheaf ringedSiteModuleCategory)
+open SheafOfModules.RingedSite (ringedSiteModuleCategory)
 open scoped CategoryTheory.MonoidalClosed
 
 noncomputable section
@@ -96,9 +96,9 @@ noncomputable def restrictFun
     (F G : ringedSiteModuleCategory J O) {U V : Cᵒᵖ} (i : U ⟶ V) :
     LocalHom O F G U → LocalHom O F G V :=
   fun f ↦
-    (SheafOfModules.overFunctorMap (ringSheaf J O) i.unop).inv.app F ≫
-      (SheafOfModules.overMap (ringSheaf J O) i.unop).map f ≫
-        (SheafOfModules.overFunctorMap (ringSheaf J O) i.unop).hom.app G
+    (SheafOfModules.overFunctorMap (Sheaf.ringSheafOfComm O) i.unop).inv.app F ≫
+      (SheafOfModules.overMap (Sheaf.ringSheafOfComm O) i.unop).map f ≫
+        (SheafOfModules.overFunctorMap (Sheaf.ringSheafOfComm O) i.unop).hom.app G
 
 /-- Postcompose a local morphism with the restriction of a global module-sheaf morphism. -/
 noncomputable def postFun

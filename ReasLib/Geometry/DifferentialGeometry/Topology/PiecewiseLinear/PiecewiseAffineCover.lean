@@ -47,8 +47,8 @@ theorem eqOn_of_affineMap_eq_of_mem_segment {A B : E →ᵃ[ℝ] F} {p q : E}
       rw [ha']
       module
     have h2 : C.linear (a • p + b • q - p) = C (a • p + b • q) - C p := by
-      simpa using C.linearMap_vsub (a • p + b • q) p
-    have h3 : C.linear (q - p) = C q - C p := by simpa using C.linearMap_vsub q p
+      simpa using C.linear_apply_vsub (a • p + b • q) p
+    have h3 : C.linear (q - p) = C q - C p := by simpa using C.linear_apply_vsub q p
     rw [h1, LinearMap.map_smul, h3] at h2
     rw [← h2.symm]
     abel

@@ -15,8 +15,6 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-alias boundaryAttachmentIsotopic_smaleMunkresSphereIsotopy := _root_.DifferentialGeometry.Topology.boundaryAttachmentIsotopic_holds
-
 theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_collarExtension
     {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
     (c c' : OrientedBallChart M.toClosedOrientedManifold)
@@ -27,6 +25,6 @@ theorem nonempty_orientedDiffeomorph_smoothConnectedSum_of_collarExtension
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold
       (smoothConnectedSum M N c' d' a').toConnectedClosedOrientedManifold.toClosedOrientedManifold) :=
   nonempty_orientedDiffeomorph_smoothConnectedSum_of_charts_and_attachment c c' d d'
-    (boundaryAttachmentIsotopic_smaleMunkresSphereIsotopy a a') hsmooth
+    (boundaryAttachmentIsotopic_holds a a') hsmooth
 
 end DifferentialGeometry.Topology

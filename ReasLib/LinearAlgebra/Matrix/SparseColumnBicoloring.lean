@@ -202,10 +202,10 @@ private lemma restrictedRowBicoloring_balance
       rcases hentry with hone' | hneg'
       · right
         right
-        simpa [hone']
+        simp [hone']
       · right
         left
-        simpa [hneg']
+        simp [hneg']
   · let supportM : Finset m := Finset.univ.filter fun i ↦ A i j ≠ 0
     have hsubset : support.image row ⊆ supportM := by
       intro i hi
@@ -259,8 +259,7 @@ lemma is_equitable_row_bicoloring.submatrix_of_columnSupport_le_two
       red' ∪ blue'
           = (red ∪ blue).preimage row row.injective.injOn := by
               symm
-              simpa [red', blue'] using
-                (Finset.preimage_union (f := row) (s := red) (t := blue) row.injective.injOn)
+              simp [red', blue']
       _ = Finset.univ := by
             rw [hCover, Finset.preimage_univ]
   · -- The balance condition is exactly the restricted-balance lemma above.

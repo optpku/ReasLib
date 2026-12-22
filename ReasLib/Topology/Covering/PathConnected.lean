@@ -142,7 +142,6 @@ theorem restrict {U : Set B}
   · let S : Set (p ⁻¹' U) := { x | (H x).1.1 ∈ V }
     have hSOpen : IsOpen S := by
       have hcont₁ : Continuous fun x : p ⁻¹' U ↦ (H x).1 := by
-        change Continuous (fun x : p ⁻¹' U ↦ Prod.fst (H x))
         exact continuous_fst.comp H.continuous
       have hcont : Continuous fun x : p ⁻¹' U ↦ (H x).1.1 :=
         continuous_subtype_val.comp hcont₁

@@ -6,7 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Affine
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Coordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence

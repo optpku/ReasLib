@@ -161,18 +161,12 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
   (F : PointedFlowData.{0, 0, uHF} (I := I) D)
 
-local instance terminalRankBoundaryLimitProducerTopology : TopologicalSpace F.M := F.topology
-local instance terminalRankBoundaryLimitProducerCharted : ChartedSpace H F.M := F.charted
-local instance terminalRankBoundaryLimitProducerSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalRankBoundaryLimitProducerC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankBoundaryLimitProducerC2 : IsManifold I 2 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankBoundaryLimitProducerC3 : IsManifold I 3 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance terminalRankBoundaryLimitProducerT2 : T2Space F.M := F.t2
-local instance terminalRankBoundaryLimitProducerSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance terminalRankBoundaryLimitProducerInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 local instance terminalRankBoundaryLimitProducerFiniteDimensional (x : F.M) :
     FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)

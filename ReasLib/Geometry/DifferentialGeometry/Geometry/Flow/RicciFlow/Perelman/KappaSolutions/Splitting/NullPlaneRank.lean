@@ -30,29 +30,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientSplittingFrontierTopology : TopologicalSpace F.M := F.topology
-local instance ancientSplittingFrontierCharted : ChartedSpace H F.M := F.charted
-local instance ancientSplittingFrontierSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientSplittingFrontierC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance ancientSplittingFrontierC2 : IsManifold I ((∞ : WithTop ℕ∞) + 1) F.M := by
-  change IsManifold I ∞ F.M
-  infer_instance
-local instance ancientSplittingFrontierT2 : T2Space F.M := F.t2
-local instance ancientSplittingFrontierSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientSplittingFrontierT2TangentBundle :
-    T2Space (TangentBundle I F.M) := F.t2TangentBundle
-local instance ancientSplittingFrontierInhabited : Inhabited F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.upstreamAncientSplittingInhabited F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance ancientSplittingFrontierLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance ancientSplittingFrontierSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def NullPlaneUniversalCoverSplitting : Prop :=
   ∀ (t₀ : ℝ), t₀ ≤ 0 →

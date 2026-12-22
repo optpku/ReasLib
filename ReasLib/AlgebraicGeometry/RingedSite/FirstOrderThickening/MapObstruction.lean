@@ -41,8 +41,6 @@ open scoped CategoryTheory.Sheaf.FreeAlgebra
 
 noncomputable section
 
-set_option backward.privateInPublic true
-
 universe u v w
 
 namespace SheafOfModules.RingedSite.FirstOrderThickening
@@ -73,9 +71,9 @@ namespace MapObstructionConstruction
 
 /-- The degree-zero single functor on `𝒪₁`-modules used by `NaiveCotangent.differentialsComplex`. -/
 private abbrev homOmegaSingleFunctor :
-    SheafOfModules (ringSheaf J O1) ⥤
-      CochainComplex (SheafOfModules (ringSheaf J O1)) ℤ :=
-  HomologicalComplex.single (SheafOfModules (ringSheaf J O1)) (ComplexShape.up ℤ) 0
+    SheafOfModules (Sheaf.ringSheafOfComm O1) ⥤
+      CochainComplex (SheafOfModules (Sheaf.ringSheafOfComm O1)) ℤ :=
+  HomologicalComplex.single (SheafOfModules (Sheaf.ringSheafOfComm O1)) (ComplexShape.up ℤ) 0
 
 end MapObstructionConstruction
 

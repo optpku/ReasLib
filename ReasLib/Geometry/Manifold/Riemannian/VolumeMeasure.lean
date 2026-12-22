@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.MeasureTheory.Measure.Hausdorff
@@ -35,8 +36,8 @@ namespace Geometry
 namespace Manifold
 namespace Riemannian
 
-open Set Filter Manifold MeasureTheory Bundle
-open scoped ENNReal MeasureTheory Topology Manifold
+open Set Filter _root_.RellichKondrachov.Geometry.Manifold MeasureTheory Bundle
+open scoped ENNReal MeasureTheory Topology _root_.RellichKondrachov.Geometry.Manifold
 
 local notation "n∞" => (⊤ : WithTop ℕ∞)
 
@@ -51,8 +52,8 @@ variable
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T3Space M]
 
-local instance : MeasurableSpace M := borel M
-local instance : BorelSpace M := ⟨rfl⟩
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 /-- The “Riemannian volume measure” as Hausdorff measure at the manifold dimension.
 

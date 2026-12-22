@@ -32,7 +32,7 @@ namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C]
 variable {S : Type u₂} [Category.{v₂} S]
 
-open Functor Fiber
+open _root_.CategoryTheory.Functor Fiber
 
 namespace Functor
 
@@ -58,13 +58,11 @@ variable {p : S ⥤ C} {x : S} {V : C} {f : V ⟶ p.obj x}
 /-- The source of a strongly cartesian lift lies over the domain of its base arrow. -/
 @[simp]
 theorem sourceObj (l : StronglyCartesianLift p f) : p.obj l.source = V := by
-  letI := l.isStronglyCartesian
+  let := l.isStronglyCartesian
   exact IsHomLift.domain_eq p f l.hom
 /- Proof strategy: use the `IsHomLift` instance inherited from `l.isStronglyCartesian` and apply
 `IsHomLift.domain_eq p f l.hom`. -/
 
-set_option backward.privateInPublic true in
-set_option backward.privateInPublic.warn false in
 /-- The chosen pullback object and arrow of a fibred projection form a strongly cartesian lift. -/
 noncomputable def ofIsFibered (p : S ⥤ C) [p.IsFibered]
     {x : S} {V : C} (f : V ⟶ p.obj x) : StronglyCartesianLift p f where
@@ -122,7 +120,7 @@ theorem nonempty_iff_isFibered (p : S ⥤ C) :
   · rintro ⟨χ⟩
     exact χ.isFibered
   · intro hp
-    letI := hp
+    let := hp
     exact ⟨ofIsFibered p⟩
 /- Proof strategy: in the forward direction, choose the cleavage and apply `Cleavage.isFibered`;
 in the reverse direction, install the supplied `p.IsFibered` proof and use

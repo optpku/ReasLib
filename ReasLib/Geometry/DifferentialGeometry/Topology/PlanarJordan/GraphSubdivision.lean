@@ -57,12 +57,12 @@ theorem IsDrawing.subdivision {β : Type*} {G : Graph Plane β}
     have htI := Icc_sample_subset_I (Nat.succ_le_of_lt d.2.isLt) ht
     have hxA : drawing d.1 t ∈ edgeArc drawing d.1 := mem_image_of_mem _ htI
     rcases h.vertex_mem_edgeArc (h.edge_param d.1.2).2.2 hxV hxA with h0 | h1
-    · have ht0 := (h.edge_param d.1.2).2.1 htI zero_mem_I h0
+    · have ht0 := (h.edge_param d.1.2).2.1 htI unitInterval.zero_mem h0
       have ha : sample (n d.1) d.2 = 0 := by linarith [(hleft d).1, ht.1]
       left
       change drawing d.1 t = subarc (drawing d.1) _ _ 0
       rw [subarc_zero, ha, ht0]
-    · have ht1 := (h.edge_param d.1.2).2.1 htI one_mem_I h1
+    · have ht1 := (h.edge_param d.1.2).2.1 htI unitInterval.one_mem h1
       have hb : sample (n d.1) (d.2 + 1) = 1 := by linarith [(hright d).2, ht.2]
       right
       change drawing d.1 t = subarc (drawing d.1) _ _ 1
@@ -111,9 +111,9 @@ theorem pointSet_subdivisionDrawing {β : Type*} {G : Graph Plane β}
   · rintro x (((hx | ⟨d, rfl⟩) | ⟨d, rfl⟩) | hx)
     · exact vertexSet_subset_pointSet hx
     · exact edgeArc_subset_pointSet d.1.2 (edgeArc_subdivisionDrawing_subset d
-        (mem_image_of_mem (f d) zero_mem_I))
+        (mem_image_of_mem (f d) unitInterval.zero_mem))
     · exact edgeArc_subset_pointSet d.1.2 (edgeArc_subdivisionDrawing_subset d
-        (mem_image_of_mem (f d) one_mem_I))
+        (mem_image_of_mem (f d) unitInterval.one_mem))
     · obtain ⟨d, _, hd⟩ := mem_iUnion₂.mp hx
       exact edgeArc_subset_pointSet d.1.2 (edgeArc_subdivisionDrawing_subset d hd)
   · rintro x (hx | hx)

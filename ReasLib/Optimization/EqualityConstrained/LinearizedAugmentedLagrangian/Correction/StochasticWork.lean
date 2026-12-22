@@ -58,35 +58,6 @@ variable {h : EqualityConstrained.Regularity f c}
 variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : Parameters h x₀ multiplier₀}
 
-/-- Among the first `K` indices, at most `q` are
-divisible by `q` when `K ≤ q ^ 2`. -/
-private lemma refreshIndexCard_le
-    (K q : ℕ) (hq : 0 < q) (hKq : K ≤ q * q) :
-    ((Finset.range K).filter (fun k ↦ k % q = 0)).card ≤ q := by
-  -- Division by `q` injects the refresh indices into `Finset.range q`.
-  have hcard :
-      ((Finset.range K).filter (fun k ↦ k % q = 0)).card ≤
-        (Finset.range q).card := by
-    apply Finset.card_le_card_of_injOn (fun k ↦ k / q)
-    · intro k hk
-      have hk' := Finset.mem_filter.mp hk
-      apply Finset.mem_range.mpr
-      rw [Nat.div_lt_iff_lt_mul hq]
-      exact lt_of_lt_of_le (Finset.mem_range.mp hk'.1) hKq
-    · intro x hx y hy hxy
-      change x / q = y / q at hxy
-      have hx' := Finset.mem_filter.mp hx
-      have hy' := Finset.mem_filter.mp hy
-      have hxrepr := Nat.div_add_mod x q
-      have hyrepr := Nat.div_add_mod y q
-      calc
-        x = q * (x / q) + x % q := hxrepr.symm
-        _ = q * (x / q) := by rw [hx'.2, Nat.add_zero]
-        _ = q * (y / q) := by rw [hxy]
-        _ = q * (y / q) + y % q := by rw [hy'.2, Nat.add_zero]
-        _ = y := hyrepr
-  simpa only [Finset.card_range] using hcard
-
 /-- The corrected scheduled inner batch is bounded by
 its real linear expression in the refresh period. -/
 private lemma innerBatchSize_le_linear
@@ -127,8 +98,9 @@ theorem gradientEvaluationCount_le_schedule
   -- Count refresh indices and then bound every nonrefresh transition uniformly.
   have hq : 0 < (SPIDER.refreshPeriod K : ℕ) :=
     (SPIDER.refreshPeriod K).pos
-  have hrefreshCard := refreshIndexCard_le K (SPIDER.refreshPeriod K)
-    hq (SPIDER.iteration_le_refreshPeriod_sq K hK)
+  have hrefreshCard :=
+    (SPIDER.Internal.refreshIndexCard_le_ceilDiv K K (SPIDER.refreshPeriod K) hq le_rfl).trans
+      (SPIDER.ceilDiv_le_refreshPeriod K hK)
   calc
     run.gradientEvaluationCount K =
         ∑ k ∈ Finset.range K,

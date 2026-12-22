@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.RankKernel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -29,23 +28,20 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitT2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.terminalTrichotomyInhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.terminalRankFrontierLocallyPathConnected
-
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.terminalRankFrontierSemilocallySimplyConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def KLimTerminalKernelAnnihilation (F : PointedFlowData.{u, uE, uH} (I := I) D) : Prop :=
   ∀ x : F.M, ∀ a : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ,
@@ -53,14 +49,12 @@ def KLimTerminalKernelAnnihilation (F : PointedFlowData.{u, uE, uH} (I := I) D) 
       DimensionThree.curvatureOperatorReactionEndomorphism3
         (terminalCurvatureEndomorphismAt (I := I) F x).toLinearMap a = 0
 
-
 omit [I.Boundaryless] in
 theorem terminalCurvatureRankAt_ne_two_of_terminalKernelAnnihilation
     {kappa : ℝ} (hann : KLimTerminalKernelAnnihilation (I := I) F)
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3) :
     ∀ x : F.M, terminalCurvatureRankAt (I := I) F x ≠ 2 :=
   terminalCurvatureRankAt_ne_two_of_kernelAnnihilation F hK hdim hann
-
 
 theorem terminalNullPlaneSplitting_of_terminalKernelAnnihilation {kappa : ℝ}
     (hann : KLimTerminalKernelAnnihilation (I := I) F)
@@ -71,7 +65,6 @@ theorem terminalNullPlaneSplitting_of_terminalKernelAnnihilation {kappa : ℝ}
     TerminalNullPlaneSplitting (I := I) F :=
   terminalNullPlaneSplitting_of_terminalRankFrontier F hK hdim
     (terminalCurvatureRankAt_ne_two_of_terminalKernelAnnihilation F hann hK hdim) hG3 hsplit
-
 
 theorem klim_terminal_curvature_trichotomy_of_terminalKernelAnnihilation {kappa : ℝ}
     (hann : KLimTerminalKernelAnnihilation (I := I) F)
@@ -84,7 +77,6 @@ theorem klim_terminal_curvature_trichotomy_of_terminalKernelAnnihilation {kappa 
       Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) :=
   klim_terminal_curvature_trichotomy_of_nullPlaneSplitting F
     (terminalNullPlaneSplitting_of_terminalKernelAnnihilation F hann hK hdim hG3 hsplit) hK hdim
-
 
 theorem posSemidef_rank_two_kernel_not_annihilated :
     ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 2 ∧
@@ -111,7 +103,6 @@ theorem posSemidef_rank_two_kernel_not_annihilated :
       decide
     exact curvatureOperator_rank_two_reaction_annihilation_impossible hA hrank hann
 
-
 theorem exists_posSemidef_rank_zero_kernel_annihilated :
     ∃ A : Matrix (Fin 3) (Fin 3) ℝ, A.PosSemidef ∧ A.rank = 0 ∧
       (∀ v : Fin 3 → ℝ, Matrix.mulVec A v = 0 →
@@ -119,7 +110,6 @@ theorem exists_posSemidef_rank_zero_kernel_annihilated :
   refine ⟨0, Matrix.PosSemidef.zero, Matrix.rank_zero, ?_⟩
   intro v _
   simp [curvatureOperatorReaction3]
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

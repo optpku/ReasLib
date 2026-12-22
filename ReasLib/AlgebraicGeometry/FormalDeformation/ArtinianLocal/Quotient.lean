@@ -83,8 +83,8 @@ theorem quotient_spec (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
 theorem quotientMk_isLocalHom (B : ArtinianLocalAlgCat Λ k) (J : Ideal B.carrier)
     (hJ : J ≤ maximalIdeal B.carrier) :
     IsLocalHom (Ideal.Quotient.mkₐ Λ J : algebraHom B (B.quotient J hJ)) := by
-  letI := nontrivial_quotient B J hJ
-  haveI := IsLocalHom.of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
+  let := nontrivial_quotient B J hJ
+  have := IsLocalHom.of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
   exact ⟨fun x hx ↦ isUnit_of_map_unit (Ideal.Quotient.mk J) x hx⟩
 
 /-- The canonical quotient map respects the induced residue identification. -/

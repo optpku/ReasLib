@@ -33,7 +33,7 @@ def ERealFunction.realHypograph {α : Type*} (g : α → EReal) : Set (α × ℝ
     p ∈ realHypograph g ↔ (p.2 : EReal) ≤ g p.1 :=
   Iff.rfl
 
-/-- The effective domain of a concave extended-real function consists of points where its
-value is strictly greater than negative infinity. -/
-def extendedRealEffectiveDomain {α : Type*} (g : α → EReal) : Set α :=
-  {x | (⊥ : EReal) < g x}
+/-- The effective domain of a concave extended-real-valued function consists of
+the points where the value is strictly above negative infinity. -/
+def ERealConvex.concaveDomain {X : Type*} (g : X → EReal) : Set X :=
+  {x | ⊥ < g x}

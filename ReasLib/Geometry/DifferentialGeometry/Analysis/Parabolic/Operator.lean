@@ -99,7 +99,7 @@ theorem parabolic_add_nhds
   rw [derivWithin_fun_add hu_time hv_time, hlap, hdrift]
   ring
 
-private theorem sum_regularity_nhds
+protected theorem Internal.sum_regularity_nhds
     {G : MetricConnectionFamily (I := I) (M := M) Real}
     {κ : Type*} (s : Finset κ)
     (u : κ → Real → M → Real) (T t : Real) (x : M)
@@ -177,7 +177,7 @@ theorem parabolic_sum_nhds
       have hatime := htime a (Finset.mem_insert_self a s)
       have haspace := hspace a (Finset.mem_insert_self a s)
       have hagrad := hgrad a (Finset.mem_insert_self a s)
-      have hsreg := sum_regularity_nhds (I := I) (G := G) s u T t x
+      have hsreg := Internal.sum_regularity_nhds (I := I) (G := G) s u T t x
         (fun i hi => htime i (Finset.mem_insert_of_mem hi))
         (fun i hi => hspace i (Finset.mem_insert_of_mem hi))
         (fun i hi => hgrad i (Finset.mem_insert_of_mem hi))

@@ -8,6 +8,7 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.ChangeOfRings
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
@@ -43,30 +44,14 @@ abbrev ringedSiteModuleCategory.{uC, vC, zM, wR}
     (𝒪 : Sheaf J CommRingCat.{wR}) :=
   SheafOfModules.{zM} (CategoryTheory.Sheaf.ringSheafOfComm 𝒪)
 
-/-- A commutative ring sheaf, viewed through its underlying ring sheaf. -/
-abbrev ringSheaf {C : Type u} [Category.{v} C]
-    (J : GrothendieckTopology C)
-    [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-    (𝒪 : Sheaf J CommRingCat.{w}) :=
-  CategoryTheory.Sheaf.ringSheafOfComm 𝒪
-
-/-- The underlying ring-sheaf morphism induced by a morphism of commutative ring sheaves. -/
-abbrev ringSheafMap {C : Type u} [Category.{v} C]
-    {J : GrothendieckTopology C}
-    [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-    {𝒪 𝒪' : Sheaf J CommRingCat.{w}} (α : 𝒪 ⟶ 𝒪') :
-    ringSheaf J 𝒪 ⟶ ringSheaf J 𝒪' :=
-  CategoryTheory.Sheaf.ringSheafOfCommMap α
-
 /-- The same-site structure morphism written with an identity pushforward target. -/
 abbrev ringedSiteStructureMap {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C}
     [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     {𝒪 𝒪' : Sheaf J CommRingCat.{w}} (α : 𝒪 ⟶ 𝒪') :
-    ringSheaf J 𝒪 ⟶ ((𝟭 C).sheafPushforwardContinuous RingCat.{w} J J).obj
-      (ringSheaf J 𝒪') :=
-  ringSheafMap α ≫
-    (Functor.sheafPushforwardContinuousId RingCat.{w} J).inv.app (ringSheaf J 𝒪')
+    Sheaf.ringSheafOfComm 𝒪 ⟶ ((𝟭 C).sheafPushforwardContinuous RingCat.{w} J J).obj
+      (Sheaf.ringSheafOfComm 𝒪') :=
+  ChangeOfRings.homOverId (Sheaf.ringSheafOfCommMap α)
 
 /-- Restriction of scalars along a morphism of commutative ring sheaves on one site. -/
 abbrev restrictionAlong.{uC, vC, wR, zM}
@@ -76,7 +61,7 @@ abbrev restrictionAlong.{uC, vC, wR, zM}
     {𝒪 𝒪' : Sheaf J CommRingCat.{wR}} (α : 𝒪 ⟶ 𝒪') :
     ringedSiteModuleCategory.{uC, vC, zM, wR} J 𝒪' ⥤
       ringedSiteModuleCategory.{uC, vC, zM, wR} J 𝒪 :=
-  SheafOfModules.restrictScalars (ringSheafMap α)
+  SheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap α)
 
 /-- The structure ring sheaf, regarded as a module over itself. -/
 abbrev unitModule {C : Type u} [Category.{v} C]
@@ -84,6 +69,6 @@ abbrev unitModule {C : Type u} [Category.{v} C]
     [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (𝒪 : Sheaf J CommRingCat.{w}) :
     ringedSiteModuleCategory J 𝒪 :=
-  SheafOfModules.unit (ringSheaf J 𝒪)
+  SheafOfModules.unit (Sheaf.ringSheafOfComm 𝒪)
 
 end SheafOfModules.RingedSite

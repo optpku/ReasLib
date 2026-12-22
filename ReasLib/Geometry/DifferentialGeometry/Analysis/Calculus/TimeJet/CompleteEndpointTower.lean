@@ -52,20 +52,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem gradient_product_local (g : SmoothRiemannianMetric I M)
-    (f h : M → ℝ) (x : M)
-    (hf : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y)
-    (hh : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y)
-    (hgf : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g f)) x)
-    (hgh : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (gradientFun (I := I) g h)) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (T% (gradientFun (I := I) g (fun y => f y * h y))) x := by
-  have hr := mdifferentiableAt_add_section
-    (hf.self_of_nhds.smul_section hgh) (hh.self_of_nhds.smul_section hgf)
-  apply hr.congr_of_eventuallyEq
-  filter_upwards [hf, hh] with y hfy hhy
-  exact congrArg (fun w => (⟨y, w⟩ : TotalSpace E (TangentSpace I))) (gradientFun_mul g hfy hhy)
-
 private theorem pair_regular (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (T ε t : ℝ) (χ : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (u v : ℝ → M → ℝ)
@@ -85,14 +71,14 @@ private theorem pair_regular (G : MetricConnectionFamily (I := I) (M := M) ℝ)
   let V := fun s y => φ s y * v s y
   have hqtime := F.time_diff.mul F.time_diff
   have hqspace := F.space_diff_nhds.mono fun y hy => hy.mul hy
-  have hqgrad := gradient_product_local (G.metric t) (φ t) (φ t) x
+  have hqgrad := Internal.gradient_product_local (G.metric t) (φ t) (φ t) x
     F.space_diff_nhds F.space_diff_nhds F.grad_diff F.grad_diff
   have hUtime := hqtime.mul hu_time
   have hVtime := F.time_diff.mul hv_time
   have hUspace := hqspace.and hu_space |>.mono fun y hy => hy.1.mul hy.2
   have hVspace := F.space_diff_nhds.and hv_space |>.mono fun y hy => hy.1.mul hy.2
-  have hUgrad := gradient_product_local (G.metric t) (q t) (u t) x hqspace hu_space hqgrad hu_grad
-  have hVgrad := gradient_product_local (G.metric t) (φ t) (v t) x F.space_diff_nhds hv_space F.grad_diff hv_grad
+  have hUgrad := Internal.gradient_product_local (G.metric t) (q t) (u t) x hqspace hu_space hqgrad hu_grad
+  have hVgrad := Internal.gradient_product_local (G.metric t) (φ t) (v t) x F.space_diff_nhds hv_space F.grad_diff hv_grad
   have h18space := hVspace.mono fun y hy => (mdifferentiableAt_const (c := (18 : ℝ))).mul hy
   have h18grad : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (T% (gradientFun (I := I) (G.metric t) (fun y => 18 * V t y))) x := by

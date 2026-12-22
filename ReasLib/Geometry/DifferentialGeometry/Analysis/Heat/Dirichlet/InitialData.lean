@@ -79,7 +79,7 @@ theorem dirichletHeatSemigroup_initial_data
   have hzero' := congrArg
     (fun L : (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
       Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) => L u₀) hzero
-  simpa using hzero'
+  simp
 
 theorem dirichletHeatSemigroup_initial_data_smooth
     (g : SmoothRiemannianMetric (I_half n) M)

@@ -275,22 +275,13 @@ theorem closure_convexConeHull_eq_iInter_homogeneous_halfspaces (n : Nat)
             {x : Fin n → Real | x ⬝ᵥ b ≤ 0} := by
           simpa using hswap.symm
 
-/-- In positive dimension, there exists a nonzero vector in `ℝ^n` (as functions `Fin n → ℝ`). -/
-private lemma exists_nonzero_coordinate_vector {n : Nat} (hn : 0 < n) :
-    ∃ b : Fin n → Real, b ≠ 0 := by
-  let i : Fin n := ⟨0, hn⟩
-  refine ⟨Pi.single i 1, ?_⟩
-  intro h
-  have h10 : (1 : ℝ) = 0 := by
-    simpa using congrFun h i
-  exact one_ne_zero h10
-
 /-- If `K = ∅` in positive dimension, then `K` lies in a homogeneous closed half-space
 `{x | x ⬝ᵥ b ≤ 0}` with `b ≠ 0`. -/
 private lemma exists_homogeneous_halfspace_of_eq_empty {n : Nat} (hn : 0 < n) (K : Set (Fin n → Real))
     (hKempty : K = ∅) :
     ∃ b : Fin n → Real, b ≠ 0 ∧ K ⊆ {x : Fin n → Real | x ⬝ᵥ b ≤ 0} := by
-  rcases exists_nonzero_coordinate_vector (n := n) hn with ⟨b, hb0⟩
+  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  rcases exists_ne (0 : Fin n → ℝ) with ⟨b, hb0⟩
   refine ⟨b, hb0, ?_⟩
   simp [hKempty]
 

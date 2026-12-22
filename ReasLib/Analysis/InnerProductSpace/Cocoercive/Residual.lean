@@ -39,16 +39,6 @@ universe u
 
 variable {H : Type u} [NormedAddCommGroup H]
 
-/-- On a subtype domain, `LipschitzWith 1` is exactly the pairwise nonexpansive norm inequality. -/
-private lemma lipschitzWith_one_iff_pairwise_norm_sub_le {D : Set H} {T : D → H} :
-    LipschitzWith 1 T ↔ ∀ x y : D, ‖T x - T y‖ ≤ ‖(x : H) - y‖ := by
-  rw [lipschitzWith_iff_dist_le_mul]
-  simp only [NNReal.coe_one, one_mul, Subtype.dist_eq, dist_eq_norm]
-
-/-- Comparing squared norms is equivalent to comparing norms. -/
-private lemma norm_sq_le_norm_sq_iff {a b : H} : ‖a‖ ^ 2 ≤ ‖b‖ ^ 2 ↔ ‖a‖ ≤ ‖b‖ :=
-  sq_le_sq₀ (norm_nonneg a) (norm_nonneg b)
-
 section
 
 variable [InnerProductSpace ℝ H]
@@ -82,20 +72,20 @@ private lemma residualMap_cocoerciveOn_half_iff_pairwise_norm_sub_le {D : Set H}
     have hsq :
         ‖T x - T y‖ ^ 2 ≤ ‖((x : H) - y)‖ ^ 2 := by
       exact (residual_quadratic_expansion T x y).mp (h.ineq x y)
-    exact (norm_sq_le_norm_sq_iff).mp hsq
+    exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
   · intro h
     refine ⟨by norm_num, ?_⟩
     intro x y
     have hsq :
         ‖T x - T y‖ ^ 2 ≤ ‖((x : H) - y)‖ ^ 2 := by
-      exact (norm_sq_le_norm_sq_iff).mpr (h x y)
+      exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr (h x y)
     exact (residual_quadratic_expansion T x y).mpr hsq
 
 /-- A map on a subset of a real inner product space is nonexpansive exactly
 when its residual map `Id - T` is `1 / 2`-cocoercive. -/
 public theorem lipschitzWith_one_iff_residualMap_half {D : Set H} (T : D → H) :
     LipschitzWith 1 T ↔ CocoerciveOn (1 / 2 : ℝ) D (residualMap D T) := by
-  rw [lipschitzWith_one_iff_pairwise_norm_sub_le,
+  rw [LipschitzWith.one_iff_norm_sub_le_subtype,
     residualMap_cocoerciveOn_half_iff_pairwise_norm_sub_le]
 
 /-- For `β > 0`, a map `T` on a subset of a real inner product space is `β`-cocoercive

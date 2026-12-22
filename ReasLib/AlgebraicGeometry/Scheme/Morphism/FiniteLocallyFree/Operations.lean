@@ -45,22 +45,22 @@ private theorem exists_affine_finiteFree_of_isFiniteLocallyFree
     ∃ (V : S.affineOpens) (U : X.affineOpens) (_ : x ∈ (U : X.Opens))
       (e : U ≤ f ⁻¹ᵁ V), (f.appLE V U e).hom.FiniteFree := by
   classical
-  letI : IsFiniteLocallyFree f := h
-  letI : ∀ U : S.Opens,
+  let : IsFiniteLocallyFree f := h
+  let : ∀ U : S.Opens,
       HasWeakSheafify ((Opens.grothendieckTopology S).over U)
         AddCommGrpCat.{u} := fun U ↦ inferInstance
-  letI : ∀ U : S.Opens,
+  let : ∀ U : S.Opens,
       ((Opens.grothendieckTopology S).over U).WEqualsLocallyBijective
         AddCommGrpCat.{u} := fun U ↦ inferInstance
   obtain ⟨q, hfree, hfinite⟩ := h.pushforward_isFiniteLocallyFree.exists_data
-  letI := hfree
+  let := hfree
   have hcover : (⨆ i, q.X i) = ⊤ := by
     simpa only [Opens.coversTop_iff, IsOpenCover] using q.coversTop
   have hx : f x ∈ ⨆ i, q.X i := by rw [hcover]; trivial
   obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hx
   obtain ⟨V, hV, hxV, hVi⟩ := exists_isAffineOpen_mem_and_subset hi
-  letI := hfinite.isFiniteType i
-  letI : Algebra (Γ(S, V)) (Γ(X, f ⁻¹ᵁ V)) := (f.app V).hom.toAlgebra
+  let := hfinite.isFiniteType i
+  let : Algebra (Γ(S, V)) (Γ(X, f ⁻¹ᵁ V)) := (f.app V).hom.toAlgebra
   let b := (q.generators i).basis (Opposite.op (Over.mk (homOfLE hVi)))
   have hmap : (f.app V).hom.FiniteFree :=
     ⟨Module.Finite.of_basis b, Module.Free.of_basis b⟩
@@ -71,18 +71,17 @@ set_option backward.isDefEq.respectTransparency false in
 /-- A finite locally free morphism is finite. Local finite bases evaluate to finite bases
 of section algebras on an affine cover; finiteness then descends along that cover. -/
 theorem IsFiniteLocallyFree.isFinite
-    (h : IsFiniteLocallyFree f) :
+    [h : IsFiniteLocallyFree f] :
     IsFinite f := by
   classical
-  letI : IsFiniteLocallyFree f := h
-  letI : ∀ U : S.Opens,
+  let : ∀ U : S.Opens,
       HasWeakSheafify ((Opens.grothendieckTopology S).over U)
         AddCommGrpCat.{u} := fun U ↦ inferInstance
-  letI : ∀ U : S.Opens,
+  let : ∀ U : S.Opens,
       ((Opens.grothendieckTopology S).over U).WEqualsLocallyBijective
         AddCommGrpCat.{u} := fun U ↦ inferInstance
   obtain ⟨q, hfree, hfinite⟩ := h.pushforward_isFiniteLocallyFree.exists_data
-  letI := hfree
+  let := hfree
   let T := {V : S.affineOpens // ∃ i : q.I, (V : S.Opens) ≤ q.X i}
   have hqcover : (⨆ i, q.X i) = ⊤ := by
     simpa only [Opens.coversTop_iff, IsOpenCover] using q.coversTop
@@ -96,15 +95,14 @@ theorem IsFiniteLocallyFree.isFinite
   apply HasAffineProperty.of_iSup_eq_top (P := @IsFinite) (fun V : T ↦ V.1) hcover
   intro V
   obtain ⟨i, hVi⟩ := V.2
-  letI := hfinite.isFiniteType i
-  letI : Algebra (Γ(S, V.1)) (Γ(X, f ⁻¹ᵁ V.1)) := (f.app V.1).hom.toAlgebra
+  let := hfinite.isFiniteType i
+  let : Algebra (Γ(S, V.1)) (Γ(X, f ⁻¹ᵁ V.1)) := (f.app V.1).hom.toAlgebra
   let b := (q.generators i).basis (Opposite.op (Over.mk (homOfLE hVi)))
   have hmap : (f.app V.1).hom.Finite := Module.Finite.of_basis b
   refine ⟨V.1.2.preimage f, ?_⟩
   have htop : (f ∣_ V.1).appTop =
       V.1.1.topIso.hom ≫ f.app V.1 ≫ (f ⁻¹ᵁ V.1).topIso.inv := by
-    simpa [Scheme.Hom.resLE, Scheme.Hom.app_eq_appLE] using
-      (Scheme.Hom.resLE_app_top f (U := V.1) (V := f ⁻¹ᵁ V.1) le_rfl)
+    simp [Scheme.Hom.app_eq_appLE]
   rw [htop, CommRingCat.hom_comp, CommRingCat.hom_comp]
   exact (RingHom.Finite.of_surjective _
     (ConcreteCategory.bijective_of_isIso (f ⁻¹ᵁ V.1).topIso.inv).2).comp
@@ -113,7 +111,7 @@ theorem IsFiniteLocallyFree.isFinite
 
 /-- A finite locally free morphism is flat. -/
 theorem IsFiniteLocallyFree.flat
-    (h : IsFiniteLocallyFree f) :
+    [h : IsFiniteLocallyFree f] :
     Flat f := by
   apply (HasRingHomProperty.iff_exists_appLE (P := @Flat)
     (RingHom.Flat.stableUnderComposition.stableUnderCompositionWithLocalizationAway
@@ -121,13 +119,13 @@ theorem IsFiniteLocallyFree.flat
   intro x
   obtain ⟨V, U, hx, e, hfree⟩ := exists_affine_finiteFree_of_isFiniteLocallyFree h x
   refine ⟨V, U, hx, e, ?_⟩
-  letI := (f.appLE V U e).hom.toAlgebra
-  letI := hfree.2
+  let := (f.appLE V U e).hom.toAlgebra
+  let := hfree.2
   exact (inferInstance : Module.Flat (Γ(S, V)) (Γ(X, U)))
 
 /-- A finite locally free morphism is locally of finite presentation. -/
 theorem IsFiniteLocallyFree.locallyOfFinitePresentation
-    (h : IsFiniteLocallyFree f) :
+    [h : IsFiniteLocallyFree f] :
     LocallyOfFinitePresentation f := by
   apply (HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFinitePresentation)
     (RingHom.finitePresentation_stableUnderComposition.stableUnderCompositionWithLocalizationAway
@@ -135,38 +133,28 @@ theorem IsFiniteLocallyFree.locallyOfFinitePresentation
   intro x
   obtain ⟨V, U, hx, e, hfree⟩ := exists_affine_finiteFree_of_isFiniteLocallyFree h x
   refine ⟨V, U, hx, e, ?_⟩
-  letI := (f.appLE V U e).hom.toAlgebra
-  letI : Module.Finite (Γ(S, V)) (Γ(X, U)) := hfree.1
-  letI := hfree.2
-  letI := Module.finitePresentation_of_projective (Γ(S, V)) (Γ(X, U))
+  let := (f.appLE V U e).hom.toAlgebra
+  let : Module.Finite (Γ(S, V)) (Γ(X, U)) := hfree.1
+  let := hfree.2
+  let := Module.finitePresentation_of_projective (Γ(S, V)) (Γ(X, U))
   exact (inferInstance : Algebra.FinitePresentation (Γ(S, V)) (Γ(X, U)))
 
-/-- Finite local freeness supplies finiteness to typeclass search. -/
-instance instIsFiniteOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
-    IsFinite f := IsFiniteLocallyFree.isFinite inferInstance
+attribute [instance] IsFiniteLocallyFree.isFinite
 
-/-- Finite local freeness supplies flatness to typeclass search. -/
-instance instFlatOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
-    Flat f := IsFiniteLocallyFree.flat inferInstance
+attribute [instance] IsFiniteLocallyFree.flat
 
-/-- Finite local freeness supplies local finite presentation to typeclass search. -/
-instance instLocallyOfFinitePresentationOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
-    LocallyOfFinitePresentation f := IsFiniteLocallyFree.locallyOfFinitePresentation inferInstance
+attribute [instance] IsFiniteLocallyFree.locallyOfFinitePresentation
 
 /-- A finite locally free morphism satisfies the affine-local finite-free ring-map condition. -/
 theorem IsFiniteLocallyFree.locallyOfType_ringHomFiniteFree
-    (h : IsFiniteLocallyFree f) :
+    [h : IsFiniteLocallyFree f] :
     LocallyOfType RingHom.FiniteFree f := by
   constructor
   intro x
   obtain ⟨V, U, hx, e, hfree⟩ := exists_affine_finiteFree_of_isFiniteLocallyFree h x
   exact ⟨U, hx, V, e, hfree⟩
 
-/-- Finite local freeness supplies the affine-local finite-free ring-map condition to typeclass
-search. -/
-instance instLocallyOfTypeRingHomFiniteFreeOfIsFiniteLocallyFree [IsFiniteLocallyFree f] :
-    LocallyOfType RingHom.FiniteFree f :=
-  IsFiniteLocallyFree.locallyOfType_ringHomFiniteFree inferInstance
+attribute [instance] IsFiniteLocallyFree.locallyOfType_ringHomFiniteFree
 
 end
 

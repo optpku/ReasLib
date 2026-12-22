@@ -29,16 +29,6 @@ open MatDecompFormal.Framework
 
 variable {𝕜 : Type v} [RCLike 𝕜]
 
-/-- Row tail index obtained by removing the distinguished head row. -/
-abbrev BidiagonalRowTail
-    (m : Type u) [Fintype m] [DecidableEq m] [LinearOrder m] [Nonempty m] :=
-  { i : m // i ≠ headElem (α := m) }
-
-/-- Column tail index obtained by removing the distinguished head column. -/
-abbrev BidiagonalColTail
-    (n : Type u) [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n] :=
-  { j : n // j ≠ headElem (α := n) }
-
 /-- Removing the minimum index on each axis strictly decreases the smaller
 of the row and column cardinalities. -/
 theorem bidiagonal_tail_min_card_lt
@@ -47,21 +37,21 @@ theorem bidiagonal_tail_min_card_lt
     [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n]
     (_hm : 0 < Fintype.card m) (_hn : 0 < Fintype.card n) :
     Nat.min
-      (Fintype.card (BidiagonalRowTail m))
-      (Fintype.card (BidiagonalColTail n)) <
+      (Fintype.card (TailIdx m))
+      (Fintype.card (TailIdx n)) <
     Nat.min (Fintype.card m) (Fintype.card n) := by
   have hrow :
-      Fintype.card (BidiagonalRowTail m) < Fintype.card m :=
+      Fintype.card (TailIdx m) < Fintype.card m :=
     headTail_card_lt (α := m)
   have hcol :
-      Fintype.card (BidiagonalColTail n) < Fintype.card n :=
+      Fintype.card (TailIdx n) < Fintype.card n :=
     headTail_card_lt (α := n)
   have hmin_row :
-      Nat.min (Fintype.card (BidiagonalRowTail m)) (Fintype.card (BidiagonalColTail n)) <
+      Nat.min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
         Fintype.card m :=
     lt_of_le_of_lt (Nat.min_le_left _ _) hrow
   have hmin_col :
-      Nat.min (Fintype.card (BidiagonalRowTail m)) (Fintype.card (BidiagonalColTail n)) <
+      Nat.min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
         Fintype.card n :=
     lt_of_le_of_lt (Nat.min_le_right _ _) hcol
   exact lt_min hmin_row hmin_col
@@ -73,8 +63,8 @@ def BidiagonalizationReady
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n]
     (A : Matrix m n 𝕜) : Prop :=
   let A' := Matrix.reindex (headTailLexEquiv (α := m)) (headTailLexEquiv (α := n)) A
-  (∀ i : BidiagonalRowTail m, A'.toBlocks₂₁ i () = 0) ∧
-    ∀ j : BidiagonalColTail n,
+  (∀ i : TailIdx m, A'.toBlocks₂₁ i () = 0) ∧
+    ∀ j : TailIdx n,
       A'.toBlocks₁₂ () j = 0
 
 /-- Block readiness is equivalent to vanishing in the head column below the
@@ -84,8 +74,8 @@ theorem bidiagonalizationReady_iff
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n]
     (A : Matrix m n 𝕜) :
     BidiagonalizationReady m n A ↔
-      (∀ i : BidiagonalRowTail m, A i (headElem (α := n)) = 0) ∧
-        ∀ j : BidiagonalColTail n, A (headElem (α := m)) j = 0 := by
+      (∀ i : TailIdx m, A i (headElem (α := n)) = 0) ∧
+        ∀ j : TailIdx n, A (headElem (α := m)) j = 0 := by
   rfl
 
 /--
@@ -98,9 +88,9 @@ def BidiagonalizationBoundaryReady
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n]
     (A : Matrix m n 𝕜) : Prop :=
   let A' := Matrix.reindex (headTailLexEquiv (α := m)) (headTailLexEquiv (α := n)) A
-  (∀ i : BidiagonalRowTail m, A'.toBlocks₂₁ i () = 0) ∧
-    ∀ j : BidiagonalColTail n,
-      0 < finiteOrderRank (BidiagonalColTail n) j → A'.toBlocks₁₂ () j = 0
+  (∀ i : TailIdx m, A'.toBlocks₂₁ i () = 0) ∧
+    ∀ j : TailIdx n,
+      0 < finiteOrderRank (TailIdx n) j → A'.toBlocks₁₂ () j = 0
 
 /-- Boundary readiness is equivalent to vanishing below the head in the head
 column and at every positive tail rank in the head row. -/
@@ -109,9 +99,9 @@ theorem bidiagonalizationBoundaryReady_iff
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n]
     (A : Matrix m n 𝕜) :
     BidiagonalizationBoundaryReady m n A ↔
-      (∀ i : BidiagonalRowTail m, A i (headElem (α := n)) = 0) ∧
-        ∀ j : BidiagonalColTail n,
-          0 < finiteOrderRank (BidiagonalColTail n) j → A (headElem (α := m)) j = 0 := by
+      (∀ i : TailIdx m, A i (headElem (α := n)) = 0) ∧
+        ∀ j : TailIdx n,
+          0 < finiteOrderRank (TailIdx n) j → A (headElem (α := m)) j = 0 := by
   rfl
 
 /-- Classical decidability of vanishing in both off-diagonal head-tail blocks. -/
@@ -205,7 +195,7 @@ noncomputable def bidiagonalizationHeadTailReduction
     (𝕜 : Type v) [RCLike 𝕜]
     (m n : Type u) [Fintype m] [LinearOrder m] [Nonempty m]
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n] :
-    ReductionMethod m n (BidiagonalRowTail m) (BidiagonalColTail n) 𝕜 :=
+    ReductionMethod m n (TailIdx m) (TailIdx n) 𝕜 :=
   SubmatrixMethod
     (headTailLexEquiv (α := m))
     (headTailLexEquiv (α := n))
@@ -216,7 +206,7 @@ noncomputable def bidiagonalizationBoundaryHeadTailReduction
     (𝕜 : Type v) [RCLike 𝕜]
     (m n : Type u) [Fintype m] [LinearOrder m] [Nonempty m]
     [DecidableEq m] [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n] :
-    ReductionMethod m n (BidiagonalRowTail m) (BidiagonalColTail n) 𝕜 :=
+    ReductionMethod m n (TailIdx m) (TailIdx n) 𝕜 :=
   SubmatrixMethod
     (headTailLexEquiv (α := m))
     (headTailLexEquiv (α := n))
@@ -231,8 +221,8 @@ noncomputable def bidiagonalization_strategy_core
         [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
         BidiagonalizationStepOracle 𝕜 m n) :
     RectStrategyCore 𝕜 where
-  RowSliceIdx := fun {m n} fm dm om nm _ _ _ _ => @BidiagonalRowTail m fm dm om nm
-  ColSliceIdx := fun {m n} _ _ _ _ fn dn on nn => @BidiagonalColTail n fn dn on nn
+  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @TailIdx m fm om nm
+  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @TailIdx n fn on nn
   rowSliceFintype := by
     intro m n fm dm om nm fn dn on nn
     infer_instance
@@ -261,7 +251,7 @@ noncomputable def bidiagonalization_strategy_core
         goal_is_sliceable := rfl
         μ := fun _ => Nat.min (Fintype.card m) (Fintype.card n)
         μ_slice := fun _ =>
-          Nat.min (Fintype.card (BidiagonalRowTail m)) (Fintype.card (BidiagonalColTail n))
+          Nat.min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n))
         μ_mono := by
           intro A t
           simp
@@ -287,8 +277,8 @@ noncomputable def bidiagonalization_boundary_strategy_core
         [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
         BidiagonalizationBoundaryStepOracle 𝕜 m n) :
     RectStrategyCore 𝕜 where
-  RowSliceIdx := fun {m n} fm dm om nm _ _ _ _ => @BidiagonalRowTail m fm dm om nm
-  ColSliceIdx := fun {m n} _ _ _ _ fn dn on nn => @BidiagonalColTail n fn dn on nn
+  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @TailIdx m fm om nm
+  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @TailIdx n fn on nn
   rowSliceFintype := by
     intro m n fm dm om nm fn dn on nn
     infer_instance
@@ -317,7 +307,7 @@ noncomputable def bidiagonalization_boundary_strategy_core
         goal_is_sliceable := rfl
         μ := fun _ => Nat.min (Fintype.card m) (Fintype.card n)
         μ_slice := fun _ =>
-          Nat.min (Fintype.card (BidiagonalRowTail m)) (Fintype.card (BidiagonalColTail n))
+          Nat.min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n))
         μ_mono := by
           intro A t
           simp

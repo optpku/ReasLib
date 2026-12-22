@@ -79,17 +79,17 @@ theorem restriction_tmul {U V : Cᵒᵖ} (i : U ⟶ V)
     restrictionAdd α M i (r ⊗ₜ[R.obj U] m) =
       (R'.map i).hom r ⊗ₜ[R.obj V] (show M.obj V from M.map i m) := by
   -- Local instance justification (defeq pin): Use the scalar action induced by the supplied coefficient map α at U in this tensor product and its generator formula.
-  letI := (α.app U).hom.toAlgebra
+  let := (α.app U).hom.toAlgebra
   -- Local instance justification (defeq pin): Use the scalar action induced by the supplied coefficient map α at V, the target of the semilinear restriction map.
-  letI := (α.app V).hom.toAlgebra
+  let := (α.app V).hom.toAlgebra
   exact TensorProduct.map_tmul _ _ r m
 
 set_option backward.isDefEq.respectTransparency false in
 /-- This property concerns the displayed tensor map; it introduces no new map data. -/
 theorem restriction_smul {U V : Cᵒᵖ} (i : U ⟶ V) (r : R'.obj U) (m : value α M U) :
     restrictionAdd α M i (r • m) = (R'.map i).hom r • restrictionAdd α M i m := by
-  letI := (α.app U).hom.toAlgebra
-  letI := (α.app V).hom.toAlgebra
+  let := (α.app U).hom.toAlgebra
+  let := (α.app V).hom.toAlgebra
   change R'.obj U ⊗[R.obj U] M.obj U at m
   induction m using TensorProduct.inductionOn with
   | tmul s n =>
@@ -120,7 +120,7 @@ def presheaf : PresheafOfModules.{max w z} (ringPresheafOfComm R') where
   obj := value α M
   map := restriction α M
   map_id U := by
-    letI := (α.app U).hom.toAlgebra
+    let := (α.app U).hom.toAlgebra
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x
@@ -135,9 +135,9 @@ def presheaf : PresheafOfModules.{max w z} (ringPresheafOfComm R') where
     | add x y hx hy => simp only [map_add, hx, hy]
   map_comp := by
     intro U V W i j
-    letI := (α.app U).hom.toAlgebra
-    letI := (α.app V).hom.toAlgebra
-    letI := (α.app W).hom.toAlgebra
+    let := (α.app U).hom.toAlgebra
+    let := (α.app V).hom.toAlgebra
+    let := (α.app W).hom.toAlgebra
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x
@@ -172,8 +172,8 @@ def map {M N : PresheafOfModules.{max w z} (ringPresheafOfComm R)} (f : M ⟶ N)
   app U := mapApp α f U
   naturality := by
     intro U V i
-    letI := (α.app U).hom.toAlgebra
-    letI := (α.app V).hom.toAlgebra
+    let := (α.app U).hom.toAlgebra
+    let := (α.app V).hom.toAlgebra
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x
@@ -252,8 +252,8 @@ def toRestriction {M : PresheafOfModules.{max w z} (ringPresheafOfComm R)}
   app U := toRestrictionApp α f U
   naturality := by
     intro U V i
-    letI := (α.app U).hom.toAlgebra
-    letI := (α.app V).hom.toAlgebra
+    let := (α.app U).hom.toAlgebra
+    let := (α.app V).hom.toAlgebra
     ext m
     change toRestrictionApp α f V (M.map i m) =
       N.map i (toRestrictionApp α f U m)
@@ -271,8 +271,8 @@ def fromRestriction {M : PresheafOfModules.{max w z} (ringPresheafOfComm R)}
   app U := fromRestrictionApp α f U
   naturality := by
     intro U V i
-    letI := (α.app U).hom.toAlgebra
-    letI := (α.app V).hom.toAlgebra
+    let := (α.app U).hom.toAlgebra
+    let := (α.app V).hom.toAlgebra
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro x

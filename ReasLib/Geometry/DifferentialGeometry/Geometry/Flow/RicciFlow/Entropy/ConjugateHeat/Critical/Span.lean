@@ -45,7 +45,7 @@ theorem scalar_crit_span
           ∃ Cmid : ℕ → Real, (∀ n, 0 ≤ Cmid n) ∧
             ∀ (n : ℕ) s, s ∈ Set.Icc (0 : Real) h →
               ∀ (F : Finset
-                  (DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+                  (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
                     (I := I) (M := M) (S.family.metric (T : Real)) 0 0))
                 (v : TensorHs (I := I) (M := M)
                   (S.family.metric (T : Real)) 0 0 0)

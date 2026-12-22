@@ -12,7 +12,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
@@ -388,6 +387,14 @@ theorem norm_sq_eq_tsum
       ∑' i, tensorSobolevWeight (I := I) (M := M) i σ *
         (T.coeff i) ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, inner_self_eq]
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma weight_mul_coeff_sq_le_normSq
+    (T : TensorHs (I := I) (M := M) g r s σ)
+    (i : TensorEigenIdx (I := I) (M := M) g r s) :
+    tensorSobolevWeight (I := I) (M := M) i σ * (T.coeff i) ^ 2 ≤ ‖T‖ ^ 2 := by
+  exact (coordinates (I := I) (g := g) (r := r) (s := s) (σ := σ)).weighted_sq_le_norm_sq
+    norm_sq_eq_tsum T i
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem norm_eq_sqrt_tsum

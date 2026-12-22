@@ -29,6 +29,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Algebra.MvPolynomial.Equiv
+import ReasLib.Data.Finset.RealGaps
 
 /-!
 # Semialgebraic selection and regularity near zero
@@ -51,60 +52,6 @@ public section
 
 open Filter SignType
 open scoped Topology Polynomial
-
-/-- A finite anchor set admits a canonical finite collection
-of samples meeting each gap, including both unbounded gaps. -/
-private lemma Finset.existsSampleInAnchorGap (A : Finset ℝ) {x : ℝ} (hx : x ∉ A) :
-    ∃ t : ℝ, (t = 0 ∨ ∃ a ∈ A, t = a - 1 ∨ t = a + 1 ∨ ∃ b ∈ A, t = (a + b) / 2) ∧
-      ∀ z ∈ Set.uIcc x t, z ∉ A := by
-  classical
-  let L := A.filter (· < x)
-  let U := A.filter (x < ·)
-  -- A gap is determined by the two neighboring anchors, when they exist.
-  by_cases hL : L.Nonempty
-  · let a := L.max' hL
-    have ha := Finset.mem_filter.mp (L.max'_mem hL)
-    have hlower (z : ℝ) (hz : z ∈ A) (hzx : z < x) : z ≤ a :=
-      L.le_max' z (Finset.mem_filter.mpr ⟨hz, hzx⟩)
-    by_cases hU : U.Nonempty
-    · let b := U.min' hU
-      have hb := Finset.mem_filter.mp (U.min'_mem hU)
-      have hab : a < b := ha.2.trans hb.2
-      refine ⟨(a + b) / 2, Or.inr ⟨a, ha.1, Or.inr (Or.inr ⟨b, hb.1, rfl⟩)⟩, ?_⟩
-      have ht : (a + b) / 2 ∈ Set.Ioo a b := ⟨left_lt_add_div_two.mpr hab, add_div_two_lt_right.mpr hab⟩
-      intro z hz hzA
-      have hz' : z ∈ Set.Ioo a b := (convex_Ioo a b).ordConnected.uIcc_subset ⟨ha.2, hb.2⟩ ht hz
-      rcases lt_trichotomy z x with hn | rfl | hp
-      · exact hz'.1.not_ge (hlower z hzA hn)
-      · exact hx hzA
-      · exact hz'.2.not_ge (U.min'_le z (Finset.mem_filter.mpr ⟨hzA, hp⟩))
-    · -- With no upper anchor, a point one unit above the last anchor suffices.
-      refine ⟨a + 1, Or.inr ⟨a, ha.1, Or.inr (Or.inl rfl)⟩, ?_⟩
-      have ht : a < a + 1 := lt_add_of_pos_right _ zero_lt_one
-      intro z hz hzA
-      have haz : a < z := (convex_Ioi a).ordConnected.uIcc_subset ha.2 ht hz
-      rcases lt_trichotomy z x with hn | rfl | hp
-      · exact haz.not_ge (hlower z hzA hn)
-      · exact hx hzA
-      · exact hU ⟨z, Finset.mem_filter.mpr ⟨hzA, hp⟩⟩
-  · by_cases hU : U.Nonempty
-    · -- With no lower anchor, use the point one unit below the first anchor.
-      let b := U.min' hU
-      have hb := Finset.mem_filter.mp (U.min'_mem hU)
-      refine ⟨b - 1, Or.inr ⟨b, hb.1, Or.inl rfl⟩, ?_⟩
-      have ht : b - 1 < b := sub_lt_self _ zero_lt_one
-      intro z hz hzA
-      have hzb : z < b := (convex_Iio b).ordConnected.uIcc_subset hb.2 ht hz
-      rcases lt_trichotomy z x with hn | rfl | hp
-      · exact hL ⟨z, Finset.mem_filter.mpr ⟨hzA, hn⟩⟩
-      · exact hx hzA
-      · exact hzb.not_ge (U.min'_le z (Finset.mem_filter.mpr ⟨hzA, hp⟩))
-    · -- An empty anchor set has only one gap, sampled by zero.
-      refine ⟨0, Or.inl rfl, fun z _ hz ↦ ?_⟩
-      rcases lt_trichotomy z x with hn | rfl | hp
-      · exact hL ⟨z, Finset.mem_filter.mpr ⟨hz, hn⟩⟩
-      · exact hx hz
-      · exact hU ⟨z, Finset.mem_filter.mpr ⟨hz, hp⟩⟩
 
 namespace Set
 
@@ -502,7 +449,7 @@ private lemma isSemialgebraicSectionPolynomial {κ : Type*} [Finite κ]
         (isSemialgebraicEval_lt t (MvPolynomial.C u)) And
   convert isSemialgebraic_binary hInterval hProjected And using 1
   ext z
-  simp only [scalarGraphOn, mem_ofPred_eq, inGraph, mem_preimage, val, coord,
+  simp only [scalarGraphOn, mem_ofPred_eq, val, coord,
     MvPolynomial.eval_X, MvPolynomial.eval_rename, Function.comp_def, Sum.elim_inl, Sum.elim_inr]
   refine and_congr_right fun hz ↦ ?_
   have hRelabel (w : κ → ℝ) : Sum.elim z w ∘ e = Sum.elim (fun _ ↦ z (Sum.inl ())) w := by
@@ -1140,7 +1087,7 @@ private lemma isSemialgebraicAffineRootAlongScalarGraph {f g : ℝ → ℝ} {s :
     rcases i with i | i <;> cases i <;> rfl
   convert hProjected using 1
   ext z
-  simp only [mem_ofPred_eq, inGraph, mem_preimage, map_add, map_mul, map_zero, root,
+  simp only [mem_ofPred_eq, map_add, map_mul, map_zero, root,
     MvPolynomial.eval_X, MvPolynomial.eval_rename, hVal, Sum.elim_inl]
   constructor
   · intro hz

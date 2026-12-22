@@ -320,8 +320,8 @@ lemma int_mem_cone_iff
       · exact_mod_cast hx1_nonneg
       · ext i
         fin_cases i
-        · simp [g0, g1, h0, generators, hx0_zero]
-        · simp [g0, g1, h0, generators]
+        · simp [h0, generators, hx0_zero]
+        · simp [h0, generators]
     · have hk : 0 < k := Nat.pos_of_ne_zero h0
       have hkR : (0 : ℝ) < (k : ℝ) := by
         exact_mod_cast hk
@@ -353,7 +353,7 @@ lemma int_mem_cone_iff
         simpa [g0, g1, generators, mul_comm, mul_left_comm, mul_assoc] using
           hβk.symm
       · dsimp [α]
-        simp [g0, g1, generators, β]
+        simp [generators, β]
 
 /-- Every height-one candidate vector lies in the cone. -/
 lemma basis_vector_mem_cone
@@ -362,8 +362,7 @@ lemma basis_vector_mem_cone
   -- The candidate vector `(i, 1)` satisfies the strip inequalities `0 ≤ i ≤ k`.
   refine int_mem_cone_iff.mpr ?_
   refine ⟨by simp [basisFamily], ?_, ?_⟩
-  · simpa [basisFamily] using
-      (show (0 : ℤ) ≤ (i : ℤ) by exact_mod_cast Nat.zero_le i)
+  · simp [basisFamily]
   have hi_le : (i : ℤ) ≤ (k : ℤ) := by
     exact_mod_cast (Nat.le_of_lt_succ i.2)
   simpa [basisFamily] using hi_le
@@ -460,7 +459,7 @@ private lemma basis_finsupp_sum_coordinate
   -- Project first, then each supported term becomes scalar multiplication in `ℚ`.
   classical
   rw [Finsupp.sum, Finsupp.sum]
-  simp [smul_eq_mul]
+  simp
 
 /-- The counted witness attached to `t : Fin b → Fin (k + 1)` records
 the total height and first-coordinate sum of the chosen height-one generators. -/
@@ -594,8 +593,7 @@ private lemma strip_of_basis_hull_witness
   have hsupp_first_nonneg : ∀ {y : Fin 2 → ℚ}, y ∈ c.support → 0 ≤ y 0 := by
     intro y hy
     rcases hc_support hy with ⟨i, rfl⟩
-    simpa [basisFamily] using
-      (show (0 : ℚ) ≤ (i : ℚ) by exact_mod_cast Nat.zero_le i)
+    simp [basisFamily]
   have hsupp_first_le : ∀ {y : Fin 2 → ℚ}, y ∈ c.support → y 0 ≤ (k : ℚ) * y 1 := by
     intro y hy
     rcases hc_support hy with ⟨i, rfl⟩
@@ -617,7 +615,7 @@ private lemma strip_of_basis_hull_witness
     refine Finset.sum_nonneg ?_
     intro y hy
     have hy1_nonneg : 0 ≤ y 1 := by
-      simpa [hsupp_second hy] using (show (0 : ℚ) ≤ 1 by norm_num)
+      simp [hsupp_second hy]
     exact mul_nonneg (hc_nonneg y) hy1_nonneg
   have hz0_nonneg_q : 0 ≤ (z 0 : ℚ) := by
     -- Every support vector has nonnegative first coordinate, so the first coordinate sum is also

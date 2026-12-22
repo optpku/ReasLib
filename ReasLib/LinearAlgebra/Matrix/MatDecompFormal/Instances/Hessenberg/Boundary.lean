@@ -35,13 +35,6 @@ lemma posHessenbergBoundaryUniverse_nonempty {R : Type*}
   classical
   exact Fintype.card_pos_iff.mp x_sub.2
 
-/-- Head-tail view of a boundary-universe matrix. -/
-noncomputable def hessenbergBoundaryHeadTailMatrix
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} (A : Matrix ι ι R) :
-    Matrix (Unit ⊕ HessenbergTailIdx ι) (Unit ⊕ HessenbergTailIdx ι) R :=
-  Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-
 /--
 The boundary column passed to the tail subproblem: the lower-left head-tail
 block of the current matrix.
@@ -49,45 +42,8 @@ block of the current matrix.
 noncomputable def hessenbergBoundaryLowerLeftColumn
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
     {R : Type*} (A : Matrix ι ι R) :
-    Matrix (HessenbergTailIdx ι) Unit R :=
-  (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₂₁
-
-/-- The recursive tail slice is the lower-right head-tail block. -/
-theorem hessenbergTailSlice_eq_boundaryLowerRightBlock
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} (A : Matrix ι ι R) :
-    hessenbergTailSlice ι A =
-      (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₂₂ := by
-  rfl
-
-/-- Lexicographic head-tail reindexing factors through the plain head-tail block view. -/
-theorem hessenbergBoundaryHeadTailMatrix_reindex_sumToLex
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} (A : Matrix ι ι R) :
-    Matrix.reindex (sumToLexEquiv Unit (HessenbergTailIdx ι))
-        (sumToLexEquiv Unit (HessenbergTailIdx ι))
-        (hessenbergBoundaryHeadTailMatrix ι A) =
-      Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A := by
-  simpa [hessenbergBoundaryHeadTailMatrix, headTailLexEquiv] using
-    (reindex_reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι))
-      (sumToLexEquiv Unit (HessenbergTailIdx ι))
-      (sumToLexEquiv Unit (HessenbergTailIdx ι)) A)
-
-/-- The lexicographic head-tail view is the block matrix of the plain head-tail blocks. -/
-theorem hessenbergBoundaryHeadTailLex_fromBlocks
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} (A : Matrix ι ι R) :
-    Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A =
-      (fromBlocks
-        (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₁₁
-        (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₁₂
-        (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₂₁
-        (hessenbergBoundaryHeadTailMatrix ι A).toBlocks₂₂ :
-          Matrix (Unit ⊕ₗ HessenbergTailIdx ι) (Unit ⊕ₗ HessenbergTailIdx ι) R) := by
-  rw [← hessenbergBoundaryHeadTailMatrix_reindex_sumToLex]
-  rw [← reindex_sumToLex_fromBlocks]
-  congr
-  exact (fromBlocks_toBlocks (hessenbergBoundaryHeadTailMatrix ι A)).symm
+    Matrix (TailIdx ι) Unit R :=
+  (headTailMatrix ι A).toBlocks₂₁
 
 /-- The concrete recursive boundary subproblem for a positive boundary universe. -/
 noncomputable def hessenbergBoundarySliceSub
@@ -97,7 +53,7 @@ noncomputable def hessenbergBoundarySliceSub
   -- Positive dimension supplies the nonemptiness used to define the tail index.
   letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
   exact HessenbergBoundaryUniverse.ofMatrixColumn
-    (hessenbergTailSlice x_sub.1.ι x_sub.1.A)
+    (tailSlice x_sub.1.ι x_sub.1.A)
     (hessenbergBoundaryLowerLeftColumn x_sub.1.ι x_sub.1.A)
 
 /-- Removing the head index strictly decreases the boundary-universe measure. -/
@@ -107,11 +63,11 @@ theorem hessenbergBoundarySliceProgress
     hessenbergBoundaryμ (hessenbergBoundarySliceSub x_sub) <
       hessenbergBoundaryμ (x_sub : HessenbergBoundaryUniverse.{u} R) := by
   -- Positive dimension supplies the least index excluded by the tail cardinality lemma.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
-  have hlt : Fintype.card (HessenbergTailIdx x_sub.1.ι) <
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  have hlt : Fintype.card (TailIdx x_sub.1.ι) <
       Fintype.card x_sub.1.ι :=
     headTail_card_lt (α := x_sub.1.ι)
-  change Fintype.card (HessenbergTailIdx x_sub.1.ι) < Fintype.card x_sub.1.ι
+  change Fintype.card (TailIdx x_sub.1.ι) < Fintype.card x_sub.1.ι
   exact hlt
 
 /-- Block-diagonal extension by a one-dimensional head block. -/
@@ -128,8 +84,8 @@ theorem hasMatrixInverse_blockDiagOne
       (hessenbergBlockDiagOne P : Matrix (Unit ⊕ β) (Unit ⊕ β) R)
       (hessenbergBlockDiagOne Pinv : Matrix (Unit ⊕ β) (Unit ⊕ β) R) := by
   constructor
-  · simpa [hessenbergBlockDiagOne, Matrix.fromBlocks_multiply, hInv.1]
-  · simpa [hessenbergBlockDiagOne, Matrix.fromBlocks_multiply, hInv.2]
+  · simp [hessenbergBlockDiagOne, Matrix.fromBlocks_multiply, hInv.1]
+  · simp [hessenbergBlockDiagOne, Matrix.fromBlocks_multiply, hInv.2]
 
 /-- Explicit inverse witnesses are preserved by simultaneous reindexing. -/
 theorem hasMatrixInverse_reindex
@@ -449,7 +405,7 @@ theorem tail_ne_head_of_sumLex_lowerLeft_hessenberg_rank
   subst hi
   rw [finiteOrderRank_sumLex_inl_unit, finiteOrderRank_sumLex_inr_head] at h
   have hbad : 1 < 1 := by
-    simpa using h
+    simp at h
   exact (Nat.lt_irrefl 1 hbad).elim
 
 /--
@@ -766,18 +722,18 @@ theorem hessenbergBoundary_lift_from_ready
     HessenbergBoundary_P (x_sub : HessenbergBoundaryUniverse.{u} R) := by
   intro hxNonempty
   -- The boundary predicate supplies parent nonemptiness for the head-tail reindexing.
-  letI : Nonempty x_sub.1.ι := hxNonempty
-  let β := HessenbergTailIdx x_sub.1.ι
+  let : Nonempty x_sub.1.ι := hxNonempty
+  let β := TailIdx x_sub.1.ι
   let Aplain : Matrix (Unit ⊕ β) (Unit ⊕ β) R :=
-    hessenbergBoundaryHeadTailMatrix x_sub.1.ι x_sub.1.A
+    headTailMatrix x_sub.1.ι x_sub.1.A
   let cblk : Matrix (Unit ⊕ₗ β) Unit R :=
     Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι)) (Equiv.refl Unit) x_sub.1.c
   by_cases hβ : Nonempty β
   · -- This branch supplies tail nonemptiness for the least tail index in the block lift.
-    letI : Nonempty β := hβ
+    let : Nonempty β := hβ
     have hTailBoundary : HasHessenbergBoundary Aplain.toBlocks₂₂ Aplain.toBlocks₂₁ := by
       have hP := hTail hβ
-      simpa [hessenbergBoundarySliceSub, hessenbergTailSlice_eq_boundaryLowerRightBlock,
+      simpa [hessenbergBoundarySliceSub, tailSlice_eq_lowerRightBlock,
         hessenbergBoundaryLowerLeftColumn, Aplain] using! hP
     have hcblk : ∀ i : β, cblk (Sum.inrₗ i) () = 0 := by
       intro i
@@ -794,7 +750,7 @@ theorem hessenbergBoundary_lift_from_ready
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A =
         (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
           Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) R) := by
-      simpa [Aplain, β] using hessenbergBoundaryHeadTailLex_fromBlocks x_sub.1.ι x_sub.1.A
+      simpa [Aplain, β] using headTailLex_fromBlocks x_sub.1.ι x_sub.1.A
     have hLex : HasHessenbergBoundary
         (Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι))
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A)
@@ -963,7 +919,7 @@ noncomputable def hessenbergBoundaryProofDataOfStepOracle
         hessenbergBoundaryμ (y_sub : HessenbergBoundaryUniverse.{u} R) ≤
           hessenbergBoundaryμ (x_sub : HessenbergBoundaryUniverse.{u} R) := by
       simp [y_sub, hessenbergBoundaryStepObject, hessenbergBoundarySimilarityObject,
-        hessenbergBoundaryμ] <;> exact Nat.le_refl _
+        hessenbergBoundaryμ]; exact Nat.le_refl _
     exact
       ⟨y_sub, hslice, rfl,
         lt_of_lt_of_le (hessenbergBoundarySliceProgress y_sub) hmono⟩

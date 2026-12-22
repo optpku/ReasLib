@@ -17,13 +17,13 @@ namespace ForcedComputation
 open ShearFlows Set Radix
 
 def stationaryObserver : Set Space :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   letI := ShearFlows.thirtyTwoAtLeastTwo
-  letI := ShearFlows.eightAtLeastTwo
+  letI := Numerals.eightAtLeastTwo
   {x | 1 / 32 < x 1 ∧ x 1 < 1 / 8}
 
 def stationaryStartingPoint : Space :=
-  letI := ShearFlows.fourAtLeastTwo
+  letI := Numerals.fourAtLeastTwo
   ![1 / 4, 1 / 4, 0]
 
 namespace Recorder.Planar
@@ -34,19 +34,19 @@ theorem shifted_suspension_observation (I : Alternating.MachineInput)
     (hΦ : IsMaterialFlow 1 (fun y => W y.2) Φ)
     (hone : ∀ {C D : Configuration (State I.1) (Alphabet I.1)},
       Step (finiteMachine I.1 hI.1) C D →
-      Φ 1 (atHeight (shiftPoint δ (point I.1 hI.1 C)) 0) =
-        atHeight (shiftPoint δ (point I.1 hI.1 D)) 1)
+      Φ 1 (atHeight (translatedPoint δ (point I.1 hI.1 C)) 0) =
+        atHeight (translatedPoint δ (point I.1 hI.1 D)) 1)
     (hsafe : ∀ {C D : Configuration (State I.1) (Alphabet I.1)},
       Step (finiteMachine I.1 hI.1) C D →
       recorderHalting I.1 C.control = false → recorderHalting I.1 D.control = false →
       ∀ s ∈ Icc (0 : ℝ) 1,
-        3 / 16 ≤ Φ s (atHeight (shiftPoint δ (point I.1 hI.1 C)) 0) 1) :
+        3 / 16 ≤ Φ s (atHeight (translatedPoint δ (point I.1 hI.1 C)) 0) 1) :
     Reaches (fun t => Φ t
-      (atHeight (shiftPoint δ (point I.1 hI.1 (finiteInitializedRecorder I hI))) 0))
+      (atHeight (translatedPoint δ (point I.1 hI.1 (finiteInitializedRecorder I hI))) 0))
       stationaryObserver ↔ Alternating.Halts I := by
   let C₀ := finiteInitializedRecorder I hI
   let code : Configuration (State I.1) (Alphabet I.1) → Plane :=
-    fun C => shiftPoint δ (point I.1 hI.1 C)
+    fun C => translatedPoint δ (point I.1 hI.1 C)
   have hperiod : TimePeriodic (fun y => W y.2) := fun _ _ => rfl
   constructor
   · rintro ⟨t, ht, hobs⟩
@@ -109,15 +109,15 @@ theorem normalized_suspension_observation (I : Alternating.MachineInput)
     (hΦ : IsMaterialFlow 1 (fun y => W y.2) Φ)
     (hone : ∀ {C D : Configuration (State (freshMachine I.1)) (Alphabet (freshMachine I.1))},
       Step (finiteMachine (freshMachine I.1) (freshInput_valid hI).1) C D →
-      Φ 1 (atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+      Φ 1 (atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
         (point (freshMachine I.1) (freshInput_valid hI).1 C)) 0) =
-      atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+      atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
         (point (freshMachine I.1) (freshInput_valid hI).1 D)) 1)
     (hsafe : ∀ {C D : Configuration (State (freshMachine I.1)) (Alphabet (freshMachine I.1))},
       Step (finiteMachine (freshMachine I.1) (freshInput_valid hI).1) C D →
       recorderHalting (freshMachine I.1) C.control = false →
       recorderHalting (freshMachine I.1) D.control = false → ∀ s ∈ Icc (0 : ℝ) 1,
-      3 / 16 ≤ Φ s (atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+      3 / 16 ≤ Φ s (atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
         (point (freshMachine I.1) (freshInput_valid hI).1 C)) 0) 1) :
     Reaches (fun t => Φ t stationaryStartingPoint) stationaryObserver ↔ Alternating.Halts I := by
   have hb := initialShift_small (freshInput I) (freshInput_valid hI)

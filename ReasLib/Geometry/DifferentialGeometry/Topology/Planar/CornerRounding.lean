@@ -592,7 +592,7 @@ private theorem normalized_corner_common_direction
     (ha : e a = Plane.mk (-1) 0) (hb : e b = Plane.mk r r) (hc : e c = 0) :
     e.linear ((a - c) + (b - c)) = Plane.mk (r - 1) r := by
   have hv (q : Plane) : e.linear (q - c) = e q - e c :=
-    e.toAffineMap.linearMap_vsub q c
+    e.toAffineMap.linear_apply_vsub q c
   rw [map_add, hv, hv, ha, hb, hc, sub_zero, sub_zero]
   ext i
   fin_cases i <;> simp [PiLp.add_apply, Plane.mk]
@@ -765,9 +765,9 @@ private theorem normalized_corner_face_coordinates
     (e₁ p) 1 = (r₁ / r₀) * (e₀ p) 1 ∧
       (e₁ p) 1 - (e₁ p) 0 = (e₀ p) 1 - (e₀ p) 0 := by
   have hv₀ (q : Plane) : e₀.linear (q - c) = e₀ q - e₀ c :=
-    e₀.toAffineMap.linearMap_vsub q c
+    e₀.toAffineMap.linear_apply_vsub q c
   have hv₁ (q : Plane) : e₁.linear (q - c) = e₁ q - e₁ c :=
-    e₁.toAffineMap.linearMap_vsub q c
+    e₁.toAffineMap.linear_apply_vsub q c
   have hva₀ : e₀.linear (a - c) = Plane.mk (-1) 0 := by
     rw [hv₀, ha₀, hc₀, sub_zero]
   have hvb₀ : e₀.linear (b - c) = Plane.mk r₀ r₀ := by
@@ -1611,9 +1611,9 @@ private theorem normalized_corner_straight_of_straight
     (ha₁ : e₁ a = Plane.mk (-1) 0) (hb₁ : e₁ b = Plane.mk r₁ (d * r₁))
     (hc₁ : e₁ c = 0) : d = 0 := by
   have hv₀ (q : Plane) : e₀.linear (q - c) = e₀ q - e₀ c :=
-    e₀.toAffineMap.linearMap_vsub q c
+    e₀.toAffineMap.linear_apply_vsub q c
   have hv₁ (q : Plane) : e₁.linear (q - c) = e₁ q - e₁ c :=
-    e₁.toAffineMap.linearMap_vsub q c
+    e₁.toAffineMap.linear_apply_vsub q c
   have hline : b - c = (-r₀) • (a - c) := by
     apply e₀.linear.injective
     rw [map_smul, hv₀, hv₀, ha₀, hb₀, hc₀, sub_zero, sub_zero]

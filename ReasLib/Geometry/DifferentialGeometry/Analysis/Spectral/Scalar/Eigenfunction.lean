@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.MaximalRegularit
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Laplacian
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 set_option autoImplicit false
 

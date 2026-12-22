@@ -56,11 +56,11 @@ theorem HasFiniteRefinement.finite_refinement_of_family
   obtain ⟨S, hS, hfin, hfactor⟩ := hU.finite_refinement 𝒰.toPresieve h𝒰
   let 𝒲 : SemiRepresentableFamily.Over.{max u v} U :=
     ⟨S.uncurry, fun i ↦ CategoryTheory.Over.mk i.1.2⟩
-  letI : Finite 𝒲.index := hfin.to_subtype
+  let : Finite 𝒲.index := hfin.to_subtype
   let 𝒱 : SemiRepresentableFamily.Over.{w} U := ofArrows
     (fun i : ULift.{w} (finReindex 𝒲).index ↦ ((finReindex 𝒲).obj i.down).left)
     (fun i ↦ ((finReindex 𝒲).obj i.down).hom)
-  letI : Finite 𝒱.index := by
+  let : Finite 𝒱.index := by
     change Finite (ULift.{w} (Fin (Nat.card 𝒲.index)))
     infer_instance
   have h𝒱 : 𝒱.toPresieve = S := by
@@ -94,7 +94,7 @@ theorem HasFiniteSubcover.toFiniteRefinement
     K.HasFiniteRefinement U := by
   refine ⟨fun R hR ↦ ?_⟩
   obtain ⟨T, hfin, hT⟩ := hU.finite_subcover R hR
-  letI := hfin.to_subtype
+  let := hfin.to_subtype
   refine ⟨R.subfamily T, hT, ?_, ?_⟩
   · show (R.subfamily T).uncurry.Finite
     rw [Presieve.uncurry_ofArrows]
@@ -116,7 +116,7 @@ theorem HasFiniteRefinement.quasiCompact
     obtain ⟨W, f, g, hg, hfg⟩ := hfactor i.2
     exact ⟨⟨⟨W, g⟩, hg⟩, f, hfg⟩
   choose α f hf using hcomponent
-  letI := hfin.to_subtype
+  let := hfin.to_subtype
   refine ⟨S, hS, Set.range α, Set.finite_range α, ?_⟩
   intro Z g hg
   let i : S.uncurry := ⟨⟨Z, g⟩, hg⟩
@@ -166,7 +166,7 @@ theorem HasFiniteSubcover.toFiniteRefinement
     HasFiniteRefinement J U := by
   refine ⟨fun R hR ↦ ?_⟩
   obtain ⟨T, hfin, hT⟩ := hU.finite_subcover R hR
-  letI := hfin.to_subtype
+  let := hfin.to_subtype
   refine ⟨ofArrows (fun i : T ↦ i.1.1.1) (fun i ↦ i.1.1.2),
     (by change Finite T; infer_instance), hT, ?_⟩
   apply (Sieve.generate_le_iff _ _).2
@@ -180,7 +180,7 @@ theorem HasFiniteRefinement.quasiCompact
   intro S
   obtain ⟨𝒱, hfin, h𝒱, hle⟩ := hU.finite_refinement (S : Sieve U).arrows
     (by simpa only [Sieve.generate_sieve] using S.condition)
-  letI := hfin
+  let := hfin
   have hle' : 𝒱.toSieve ≤ (S : Sieve U) := by
     simpa only [Sieve.generate_sieve] using hle
   let α : 𝒱.index → S.Arrow := fun i ↦
@@ -208,11 +208,11 @@ theorem of_finite_cover_lifts
   intro X R hR x
   obtain ⟨𝒱, hfin, h𝒱, hle⟩ := (hJ X).finite_refinement R.arrows
     (by simpa only [Sieve.generate_sieve] using hR)
-  letI := hfin
+  let := hfin
   let 𝒲 : SemiRepresentableFamily.Over.{w'} X := ofArrows
     (fun i : ULift.{w'} (finReindex 𝒱).index ↦ ((finReindex 𝒱).obj i.down).left)
     (fun i ↦ ((finReindex 𝒱).obj i.down).hom)
-  letI : Finite 𝒲.index := by
+  let : Finite 𝒲.index := by
     change Finite (ULift.{w'} (Fin (Nat.card 𝒱.index)))
     infer_instance
   have h𝒲 : 𝒲.toSieve = 𝒱.toSieve := by

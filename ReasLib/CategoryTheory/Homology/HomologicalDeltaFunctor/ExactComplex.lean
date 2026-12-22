@@ -58,8 +58,8 @@ theorem map_shortExact [PreservesFiniteLimits K] [PreservesFiniteColimits K]
 theorem map_shortExact_of_exact (hK : exactFunctor A (ChainComplex B ℕ) K)
     {S : ShortComplex A} (hS : S.ShortExact) :
     (S.map K).ShortExact := by
-  letI : PreservesFiniteLimits K := hK.1
-  letI : PreservesFiniteColimits K := hK.2
+  let : PreservesFiniteLimits K := hK.1
+  let : PreservesFiniteColimits K := hK.2
   exact map_shortExact K hS
 
 /-- The connecting morphism in homology of the image of a short exact sequence. -/

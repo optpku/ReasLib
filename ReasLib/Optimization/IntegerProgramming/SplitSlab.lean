@@ -58,14 +58,14 @@ the restriction of `x` to its first `p` coordinates. -/
     (hpn : p ≤ n)
     (π : Fin p → ℤ)
     (x : Fin n → ℝ) : ℝ :=
-  split_dot π (fun i ↦ x (Fin.castLE hpn i))
+  Int.realDotProduct π (fun i ↦ x (Fin.castLE hpn i))
 
 /-- The strip `K = {x ∈ ℝ^p : π₀ ≤ πx ≤ π₀ + 1}` cut out by an integral split pair
 `(π, π₀)`. -/
 @[expose] def slab
     (π : Fin p → ℤ)
     (π0 : ℤ) : Set (Fin p → ℝ) :=
-  {x | (π0 : ℝ) ≤ split_dot π x ∧ split_dot π x ≤ (π0 : ℝ) + 1}
+  {x | (π0 : ℝ) ≤ Int.realDotProduct π x ∧ Int.realDotProduct π x ≤ (π0 : ℝ) + 1}
 
 /-- Membership in `slab π π0` is exactly the displayed double inequality
 `π₀ ≤ πx ≤ π₀ + 1`. -/
@@ -74,7 +74,7 @@ theorem mem_slab_iff
     (π0 : ℤ)
     (x : Fin p → ℝ) :
     x ∈ slab π π0 ↔
-      (π0 : ℝ) ≤ split_dot π x ∧ split_dot π x ≤ (π0 : ℝ) + 1 :=
+      (π0 : ℝ) ≤ Int.realDotProduct π x ∧ Int.realDotProduct π x ≤ (π0 : ℝ) + 1 :=
   Iff.rfl
 
 /-- The split set `C = K × ℝ^(n - p)` written directly in `ℝ^n` by using the split inequality on
@@ -121,9 +121,9 @@ theorem dot_smul_add
     (π : Fin p → ℤ)
     (a b : ℝ)
     (x y : Fin p → ℝ) :
-    split_dot π (a • x + b • y) =
-      a * split_dot π x + b * split_dot π y := by
-  simp only [split_dot, dotProduct_add, dotProduct_smul, smul_eq_mul]
+    Int.realDotProduct π (a • x + b • y) =
+      a * Int.realDotProduct π x + b * Int.realDotProduct π y := by
+  simp only [Int.realDotProduct, dotProduct_add, dotProduct_smul, smul_eq_mul]
 
 /-- The prefix split linear form distributes over translated ray
 directions. -/
@@ -134,7 +134,7 @@ theorem prefixDot_add_smul
     (t : ℝ) :
     prefixDot hpn π (x + t • r) =
       prefixDot hpn π x + t * prefixDot hpn π r := by
-  change split_dot π ((fun i ↦ x (Fin.castLE hpn i)) + t • (fun i ↦ r (Fin.castLE hpn i))) = _
+  change Int.realDotProduct π ((fun i ↦ x (Fin.castLE hpn i)) + t • (fun i ↦ r (Fin.castLE hpn i))) = _
   simpa only [prefixDot, one_smul, one_mul] using
     dot_smul_add π 1 t (fun i ↦ x (Fin.castLE hpn i)) (fun i ↦ r (Fin.castLE hpn i))
 
@@ -145,20 +145,20 @@ theorem dot_add_smul_single
     (x : Fin p → ℝ)
     (i : Fin p)
     (t : ℝ) :
-    split_dot π (x + t • Pi.single i (1 : ℝ)) =
-      split_dot π x + t * (π i : ℝ) := by
+    Int.realDotProduct π (x + t • Pi.single i (1 : ℝ)) =
+      Int.realDotProduct π x + t * (π i : ℝ) := by
   -- Only the `i`th summand survives the `Pi.single` perturbation.
-  have hsingle : split_dot π (Pi.single i (1 : ℝ)) = (π i : ℝ) := by
-    rw [split_dot_eq_sum, Finset.sum_eq_single i]
+  have hsingle : Int.realDotProduct π (Pi.single i (1 : ℝ)) = (π i : ℝ) := by
+    rw [Int.realDotProduct_eq_sum, Finset.sum_eq_single i]
     · simp
     · intro j _ hj
       simp [hj]
     · simp
   calc
-    split_dot π (x + t • Pi.single i (1 : ℝ)) =
-        split_dot π x + t * split_dot π (Pi.single i (1 : ℝ)) := by
+    Int.realDotProduct π (x + t • Pi.single i (1 : ℝ)) =
+        Int.realDotProduct π x + t * Int.realDotProduct π (Pi.single i (1 : ℝ)) := by
           simpa using dot_smul_add π 1 t x (Pi.single i (1 : ℝ))
-    _ = split_dot π x + t * (π i : ℝ) := by rw [hsingle]
+    _ = Int.realDotProduct π x + t * (π i : ℝ) := by rw [hsingle]
 
 /-- Perturbing a split-set point along one prefix coordinate changes the
 prefix split linear form by that coordinate's coefficient times the step size. -/
@@ -180,7 +180,7 @@ theorem prefixDot_add_smul_single
     · have hcast : Fin.castLE hpn j ≠ Fin.castLE hpn i :=
         fun heq ↦ hji (Fin.castLE_injective hpn heq)
       simp [Pi.single_eq_of_ne hji, Pi.single_eq_of_ne hcast]
-  change split_dot π ((fun j ↦ x (Fin.castLE hpn j)) +
+  change Int.realDotProduct π ((fun j ↦ x (Fin.castLE hpn j)) +
       t • (fun j ↦ (Pi.single (Fin.castLE hpn i) (1 : ℝ) : Fin n → ℝ) (Fin.castLE hpn j))) = _
   rw [hrestrict]
   exact dot_add_smul_single π (fun j ↦ x (Fin.castLE hpn j)) i t
@@ -193,8 +193,8 @@ lemma not_mem_interior_slab_of_boundary
     (π0 : ℤ)
     (x : Fin p → ℝ)
     (hx :
-      split_dot π x = (π0 : ℝ) ∨
-        split_dot π x = (π0 : ℝ) + 1) :
+      Int.realDotProduct π x = (π0 : ℝ) ∨
+        Int.realDotProduct π x = (π0 : ℝ) + 1) :
     x ∉ interior (slab π π0) := by
   intro hxint
   classical
@@ -226,10 +226,10 @@ lemma not_mem_interior_slab_of_boundary
           exact half_lt_self hεpos
       rw [mem_slab_iff] at hy_mem
       have hlt :
-          split_dot π (x + δ • Pi.single i (1 : ℝ)) < (π0 : ℝ) := by
+          Int.realDotProduct π (x + δ • Pi.single i (1 : ℝ)) < (π0 : ℝ) := by
         calc
-          split_dot π (x + δ • Pi.single i (1 : ℝ)) =
-              split_dot π x + δ * (π i : ℝ) := by
+          Int.realDotProduct π (x + δ • Pi.single i (1 : ℝ)) =
+              Int.realDotProduct π x + δ * (π i : ℝ) := by
                 rw [dot_add_smul_single]
           _ = (π0 : ℝ) + δ * (π i : ℝ) := by rw [hx]
           _ < (π0 : ℝ) := by nlinarith
@@ -240,10 +240,10 @@ lemma not_mem_interior_slab_of_boundary
           simpa [δ] using half_lt_self hεpos
       rw [mem_slab_iff] at hy_mem
       have hlt :
-          split_dot π (x + (-δ) • Pi.single i (1 : ℝ)) < (π0 : ℝ) := by
+          Int.realDotProduct π (x + (-δ) • Pi.single i (1 : ℝ)) < (π0 : ℝ) := by
         calc
-          split_dot π (x + (-δ) • Pi.single i (1 : ℝ)) =
-              split_dot π x + (-δ) * (π i : ℝ) := by
+          Int.realDotProduct π (x + (-δ) • Pi.single i (1 : ℝ)) =
+              Int.realDotProduct π x + (-δ) * (π i : ℝ) := by
                 rw [dot_add_smul_single]
           _ = (π0 : ℝ) + (-δ) * (π i : ℝ) := by rw [hx]
           _ < (π0 : ℝ) := by nlinarith
@@ -256,10 +256,10 @@ lemma not_mem_interior_slab_of_boundary
       rw [mem_slab_iff] at hy_mem
       have hgt :
           (π0 : ℝ) + 1 <
-            split_dot π (x + (-δ) • Pi.single i (1 : ℝ)) := by
+            Int.realDotProduct π (x + (-δ) • Pi.single i (1 : ℝ)) := by
         calc
-          split_dot π (x + (-δ) • Pi.single i (1 : ℝ)) =
-              split_dot π x + (-δ) * (π i : ℝ) := by
+          Int.realDotProduct π (x + (-δ) • Pi.single i (1 : ℝ)) =
+              Int.realDotProduct π x + (-δ) * (π i : ℝ) := by
                 rw [dot_add_smul_single]
           _ = ((π0 : ℝ) + 1) + (-δ) * (π i : ℝ) := by rw [hx]
           _ > (π0 : ℝ) + 1 := by nlinarith
@@ -272,10 +272,10 @@ lemma not_mem_interior_slab_of_boundary
       rw [mem_slab_iff] at hy_mem
       have hgt :
           (π0 : ℝ) + 1 <
-            split_dot π (x + δ • Pi.single i (1 : ℝ)) := by
+            Int.realDotProduct π (x + δ • Pi.single i (1 : ℝ)) := by
         calc
-          split_dot π (x + δ • Pi.single i (1 : ℝ)) =
-              split_dot π x + δ * (π i : ℝ) := by
+          Int.realDotProduct π (x + δ • Pi.single i (1 : ℝ)) =
+              Int.realDotProduct π x + δ * (π i : ℝ) := by
                 rw [dot_add_smul_single]
           _ = ((π0 : ℝ) + 1) + δ * (π i : ℝ) := by rw [hx]
           _ > (π0 : ℝ) + 1 := by nlinarith
@@ -399,19 +399,19 @@ theorem convex_slab
   have hyUpper := mul_le_mul_of_nonneg_left hy.2 hb
   have hsumLower :
       a * (π0 : ℝ) + b * (π0 : ℝ) ≤
-        a * split_dot π x + b * split_dot π y :=
+        a * Int.realDotProduct π x + b * Int.realDotProduct π y :=
     add_le_add hxLower hyLower
   have hsumUpper :
-      a * split_dot π x + b * split_dot π y ≤
+      a * Int.realDotProduct π x + b * Int.realDotProduct π y ≤
         a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) :=
     add_le_add hxUpper hyUpper
   constructor
   · calc
       (π0 : ℝ) = (a + b) * (π0 : ℝ) := by rw [hab, one_mul]
       _ = a * (π0 : ℝ) + b * (π0 : ℝ) := by ring
-      _ ≤ a * split_dot π x + b * split_dot π y := hsumLower
+      _ ≤ a * Int.realDotProduct π x + b * Int.realDotProduct π y := hsumLower
   · calc
-      a * split_dot π x + b * split_dot π y
+      a * Int.realDotProduct π x + b * Int.realDotProduct π y
           ≤ a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) := hsumUpper
       _ = (a + b) * ((π0 : ℝ) + 1) := by ring
       _ = (π0 : ℝ) + 1 := by rw [hab, one_mul]
@@ -428,8 +428,8 @@ theorem is_lattice_free_slab
   -- The split value at an integer point is itself an integer, so only the boundary values are
   -- possible inside the width-one slab.
   have hvalue :
-      split_dot π (Int.cast ∘ z) = ((∑ i : Fin p, π i * z i : ℤ) : ℝ) := by
-    simp only [split_dot_eq_sum, Function.comp_apply]
+      Int.realDotProduct π (Int.cast ∘ z) = ((∑ i : Fin p, π i * z i : ℤ) : ℝ) := by
+    simp only [Int.realDotProduct_eq_sum, Function.comp_apply]
     exact_mod_cast (rfl : (∑ i : Fin p, π i * z i : ℤ) = ∑ i : Fin p, π i * z i)
   intro hzint
   have hzmem : (Int.cast ∘ z) ∈ slab π π0 := interior_subset hzint
@@ -437,11 +437,11 @@ theorem is_lattice_free_slab
   let m : ℤ := ∑ i : Fin p, π i * z i
   have hm_lowerR : (π0 : ℝ) ≤ (m : ℝ) := by
     calc
-      (π0 : ℝ) ≤ split_dot π (Int.cast ∘ z) := hzmem.1
+      (π0 : ℝ) ≤ Int.realDotProduct π (Int.cast ∘ z) := hzmem.1
       _ = (m : ℝ) := by simpa [m] using hvalue
   have hm_upperR : (m : ℝ) ≤ (π0 : ℝ) + 1 := by
     calc
-      (m : ℝ) = split_dot π (Int.cast ∘ z) := by simpa [m] using hvalue.symm
+      (m : ℝ) = Int.realDotProduct π (Int.cast ∘ z) := by simpa [m] using hvalue.symm
       _ ≤ (π0 : ℝ) + 1 := hzmem.2
   have hm_lower : (π0 : ℤ) ≤ m := by
     exact_mod_cast hm_lowerR
@@ -455,8 +455,8 @@ theorem is_lattice_free_slab
       have hmge : π0 + 1 ≤ m := Int.add_one_le_iff.mpr hmgt
       exact le_antisymm hm_upper hmge
   have hboundary :
-      split_dot π (Int.cast ∘ z) = (π0 : ℝ) ∨
-        split_dot π (Int.cast ∘ z) = (π0 : ℝ) + 1 := by
+      Int.realDotProduct π (Int.cast ∘ z) = (π0 : ℝ) ∨
+        Int.realDotProduct π (Int.cast ∘ z) = (π0 : ℝ) + 1 := by
     rcases hm_cases with hm | hm
     · left
       simp [hvalue, m, hm]
@@ -471,16 +471,16 @@ lemma mem_interior_slab_of_strict
     (π0 : ℤ)
     (x : Fin p → ℝ)
     (hinside :
-      (π0 : ℝ) < split_dot π x ∧
-        split_dot π x < (π0 : ℝ) + 1) :
+      (π0 : ℝ) < Int.realDotProduct π x ∧
+        Int.realDotProduct π x < (π0 : ℝ) + 1) :
     x ∈ interior (slab π π0) := by
   let U : Set (Fin p → ℝ) :=
-    {y | (π0 : ℝ) < split_dot π y ∧
-        split_dot π y < (π0 : ℝ) + 1}
+    {y | (π0 : ℝ) < Int.realDotProduct π y ∧
+        Int.realDotProduct π y < (π0 : ℝ) + 1}
   have hU_open : IsOpen U := by
     -- The strict strip is the preimage of an open interval under a continuous linear form.
-    have hcont : Continuous fun y : Fin p → ℝ ↦ split_dot π y := by
-      simp only [split_dot_eq_sum]
+    have hcont : Continuous fun y : Fin p → ℝ ↦ Int.realDotProduct π y := by
+      simp only [Int.realDotProduct_eq_sum]
       continuity
     dsimp [U]
     exact (isOpen_lt continuous_const hcont).inter (isOpen_lt hcont continuous_const)
@@ -496,9 +496,9 @@ maximal lattice-free. Relatively prime coefficients supply such points at both i
 theorem is_maximal_lattice_free_slab_of_boundary
     (π : Fin p → ℤ)
     (π0 : ℤ)
-    (hlower : ∃ z : Fin p → ℤ, split_dot π (Int.cast ∘ z) = (π0 : ℝ))
+    (hlower : ∃ z : Fin p → ℤ, Int.realDotProduct π (Int.cast ∘ z) = (π0 : ℝ))
     (hupper :
-      ∃ z : Fin p → ℤ, split_dot π (Int.cast ∘ z) = (π0 : ℝ) + 1) :
+      ∃ z : Fin p → ℤ, Int.realDotProduct π (Int.cast ∘ z) = (π0 : ℝ) + 1) :
     is_maximal_lattice_free (slab π π0) := by
   classical
   obtain ⟨zlower, hzlower⟩ := hlower
@@ -506,7 +506,7 @@ theorem is_maximal_lattice_free_slab_of_boundary
   have hπ : π ≠ 0 := by
     -- The two distinct boundary values force the split normal to be nonzero.
     intro hzero
-    simp [split_dot_eq_sum, hzero] at hzlower hzupper
+    simp [Int.realDotProduct_eq_sum, hzero] at hzlower hzupper
     linarith
   rw [is_maximal_lattice_free_iff]
   refine ⟨convex_slab π π0, is_lattice_free_slab π hπ π0, ?_⟩
@@ -516,10 +516,10 @@ theorem is_maximal_lattice_free_slab_of_boundary
   rw [mem_slab_iff]
   by_contra hxslab
   have hxoutside :
-      split_dot π x < (π0 : ℝ) ∨ (π0 : ℝ) + 1 < split_dot π x := by
-    by_cases hlower : (π0 : ℝ) ≤ split_dot π x
+      Int.realDotProduct π x < (π0 : ℝ) ∨ (π0 : ℝ) + 1 < Int.realDotProduct π x := by
+    by_cases hlower : (π0 : ℝ) ≤ Int.realDotProduct π x
     · right
-      have hupper_not : ¬ split_dot π x ≤ (π0 : ℝ) + 1 := by
+      have hupper_not : ¬ Int.realDotProduct π x ≤ (π0 : ℝ) + 1 := by
         intro hupper
         exact hxslab ⟨hlower, hupper⟩
       exact lt_of_not_ge hupper_not
@@ -531,8 +531,8 @@ theorem is_maximal_lattice_free_slab_of_boundary
       rw [mem_slab_iff]
       constructor <;> linarith [hzlower]
     have hzlower_mem_L : (Int.cast ∘ zlower) ∈ L := hKL hzlower_mem
-    let δ : ℝ := 1 / (2 * ((π0 : ℝ) - split_dot π x))
-    have hgap : 0 < (π0 : ℝ) - split_dot π x := by
+    let δ : ℝ := 1 / (2 * ((π0 : ℝ) - Int.realDotProduct π x))
+    have hgap : 0 < (π0 : ℝ) - Int.realDotProduct π x := by
       linarith
     have hδpos : 0 < δ := by
       dsimp [δ]
@@ -540,28 +540,28 @@ theorem is_maximal_lattice_free_slab_of_boundary
       nlinarith
     let y : Fin p → ℝ := (Int.cast ∘ zlower) + δ • ((Int.cast ∘ zlower) - x)
     have hsub :
-        split_dot π ((Int.cast ∘ zlower) - x) =
-          split_dot π (Int.cast ∘ zlower) - split_dot π x := by
+        Int.realDotProduct π ((Int.cast ∘ zlower) - x) =
+          Int.realDotProduct π (Int.cast ∘ zlower) - Int.realDotProduct π x := by
       -- Rewrite the difference as an affine combination so linearity applies directly.
       simpa [sub_eq_add_neg, one_smul] using
         dot_smul_add π 1 (-1) (Int.cast ∘ zlower) x
-    have hy_value : split_dot π y = (π0 : ℝ) + 1 / 2 := by
+    have hy_value : Int.realDotProduct π y = (π0 : ℝ) + 1 / 2 := by
       -- The chosen `δ` lands exactly halfway between the two split hyperplanes.
       calc
-        split_dot π y
-            = split_dot π (Int.cast ∘ zlower) +
-                δ * split_dot π ((Int.cast ∘ zlower) - x) := by
+        Int.realDotProduct π y
+            = Int.realDotProduct π (Int.cast ∘ zlower) +
+                δ * Int.realDotProduct π ((Int.cast ∘ zlower) - x) := by
                   dsimp [y]
                   simpa [one_smul] using
                     dot_smul_add π 1 δ (Int.cast ∘ zlower) ((Int.cast ∘ zlower) - x)
-        _ = (π0 : ℝ) + δ * ((π0 : ℝ) - split_dot π x) := by
+        _ = (π0 : ℝ) + δ * ((π0 : ℝ) - Int.realDotProduct π x) := by
               rw [hsub, hzlower]
         _ = (π0 : ℝ) + 1 / 2 := by
               dsimp [δ]
-              have hgap_ne : (π0 : ℝ) - split_dot π x ≠ 0 := by linarith
+              have hgap_ne : (π0 : ℝ) - Int.realDotProduct π x ≠ 0 := by linarith
               field_simp [hgap_ne]
     have hy_between :
-        (π0 : ℝ) < split_dot π y ∧ split_dot π y < (π0 : ℝ) + 1 := by
+        (π0 : ℝ) < Int.realDotProduct π y ∧ Int.realDotProduct π y < (π0 : ℝ) + 1 := by
       constructor <;> rw [hy_value] <;> norm_num
     have hy_int_slab : y ∈ interior (slab π π0) := by
       -- Interior points are exactly those lying strictly between the two supporting hyperplanes.
@@ -587,8 +587,8 @@ theorem is_maximal_lattice_free_slab_of_boundary
       rw [mem_slab_iff]
       constructor <;> linarith [hzupper]
     have hzupper_mem_L : (Int.cast ∘ zupper) ∈ L := hKL hzupper_mem
-    let δ : ℝ := 1 / (2 * (split_dot π x - ((π0 : ℝ) + 1)))
-    have hgap : 0 < split_dot π x - ((π0 : ℝ) + 1) := by
+    let δ : ℝ := 1 / (2 * (Int.realDotProduct π x - ((π0 : ℝ) + 1)))
+    have hgap : 0 < Int.realDotProduct π x - ((π0 : ℝ) + 1) := by
       linarith
     have hδpos : 0 < δ := by
       dsimp [δ]
@@ -596,30 +596,30 @@ theorem is_maximal_lattice_free_slab_of_boundary
       nlinarith
     let y : Fin p → ℝ := (Int.cast ∘ zupper) + δ • ((Int.cast ∘ zupper) - x)
     have hsub :
-        split_dot π ((Int.cast ∘ zupper) - x) =
-          split_dot π (Int.cast ∘ zupper) - split_dot π x := by
+        Int.realDotProduct π ((Int.cast ∘ zupper) - x) =
+          Int.realDotProduct π (Int.cast ∘ zupper) - Int.realDotProduct π x := by
       -- Rewrite the difference as an affine combination so linearity applies directly.
       simpa [sub_eq_add_neg, one_smul] using
         dot_smul_add π 1 (-1) (Int.cast ∘ zupper) x
-    have hy_value : split_dot π y = (π0 : ℝ) + 1 / 2 := by
+    have hy_value : Int.realDotProduct π y = (π0 : ℝ) + 1 / 2 := by
       -- The chosen `δ` lands exactly halfway between the two split hyperplanes.
       calc
-        split_dot π y
-            = split_dot π (Int.cast ∘ zupper) +
-                δ * split_dot π ((Int.cast ∘ zupper) - x) := by
+        Int.realDotProduct π y
+            = Int.realDotProduct π (Int.cast ∘ zupper) +
+                δ * Int.realDotProduct π ((Int.cast ∘ zupper) - x) := by
                   dsimp [y]
                   simpa [one_smul] using
                     dot_smul_add π 1 δ (Int.cast ∘ zupper) ((Int.cast ∘ zupper) - x)
         _ = ((π0 : ℝ) + 1) +
-              δ * (((π0 : ℝ) + 1) - split_dot π x) := by
+              δ * (((π0 : ℝ) + 1) - Int.realDotProduct π x) := by
                 rw [hsub, hzupper]
         _ = (π0 : ℝ) + 1 / 2 := by
               dsimp [δ]
-              have hgap_ne : split_dot π x - ((π0 : ℝ) + 1) ≠ 0 := by linarith
+              have hgap_ne : Int.realDotProduct π x - ((π0 : ℝ) + 1) ≠ 0 := by linarith
               field_simp [hgap_ne]
               ring
     have hy_between :
-        (π0 : ℝ) < split_dot π y ∧ split_dot π y < (π0 : ℝ) + 1 := by
+        (π0 : ℝ) < Int.realDotProduct π y ∧ Int.realDotProduct π y < (π0 : ℝ) + 1 := by
       constructor <;> rw [hy_value] <;> norm_num
     have hy_int_slab : y ∈ interior (slab π π0) := by
       -- Interior points are exactly those lying strictly between the two supporting hyperplanes.
@@ -657,14 +657,14 @@ theorem is_maximal_lattice_free_slab_of_coprime
   refine is_maximal_lattice_free_slab_of_boundary π π0 ?_ ?_
   · obtain ⟨z, hz⟩ := integer_points_on_coprime_hyperplane hp π hcoprime π0
     refine ⟨z, ?_⟩
-    have hz' : split_dot π (Int.cast ∘ z) = ((π0 : ℤ) : ℝ) := by
-      simp only [split_dot_eq_sum, Function.comp_apply]
+    have hz' : Int.realDotProduct π (Int.cast ∘ z) = ((π0 : ℤ) : ℝ) := by
+      simp only [Int.realDotProduct_eq_sum, Function.comp_apply]
       exact_mod_cast hz
     simpa using hz'
   · obtain ⟨z, hz⟩ := integer_points_on_coprime_hyperplane hp π hcoprime (π0 + 1)
     refine ⟨z, ?_⟩
-    have hz' : split_dot π (Int.cast ∘ z) = ((π0 + 1 : ℤ) : ℝ) := by
-      simp only [split_dot_eq_sum, Function.comp_apply]
+    have hz' : Int.realDotProduct π (Int.cast ∘ z) = ((π0 + 1 : ℤ) : ℝ) := by
+      simp only [Int.realDotProduct_eq_sum, Function.comp_apply]
       exact_mod_cast hz
     simpa using hz'
 
@@ -701,7 +701,7 @@ theorem disjoint_interior_prefixSlab
     calc
       prefixDot hpn π x =
           ∑ i : Fin p, (π i : ℝ) * ((z i : ℤ) : ℝ) := by
-            rw [prefixDot, split_dot_eq_sum]
+            rw [prefixDot, Int.realDotProduct_eq_sum]
             refine Finset.sum_congr rfl ?_
             intro i hi
             rw [hz i]
@@ -777,7 +777,7 @@ theorem exists_strict_split_of_fractional_prefix
   refine ⟨Pi.single i 1, Int.floor ξ, ?_⟩
   have hform : prefixDot hpn (Pi.single i 1) xbar = ξ := by
     -- Choosing `π = Pi.single i 1` isolates the fractional prefix coordinate.
-    rw [prefixDot, split_dot_eq_sum, Finset.sum_eq_single i]
+    rw [prefixDot, Int.realDotProduct_eq_sum, Finset.sum_eq_single i]
     · simp [ξ]
     · intro j _ hj
       have hcast : Fin.castLE hpn j ≠ Fin.castLE hpn i := by
@@ -813,7 +813,7 @@ theorem mem_interior_prefixSlab_of_strict
   have hU_open : IsOpen U := by
     -- The strict strip is the preimage of an open interval under a continuous linear form.
     have hcont : Continuous fun x : Fin n → ℝ ↦ prefixDot hpn π x := by
-      simp only [prefixDot, split_dot_eq_sum]
+      simp only [prefixDot, Int.realDotProduct_eq_sum]
       continuity
     dsimp [U]
     exact (isOpen_lt continuous_const hcont).inter (isOpen_lt hcont continuous_const)

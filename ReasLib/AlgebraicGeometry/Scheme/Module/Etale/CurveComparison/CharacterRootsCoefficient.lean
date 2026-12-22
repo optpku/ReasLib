@@ -19,34 +19,20 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Comp
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 /-!
-# Roots-of-unity values for finite coefficient characters
+# Roots of unity for finite coefficient characters
 
-For a finite coefficient ring `Λ` and a field `k`, `ActualCharacterRoots.RootValues`
-is the additive form of the group of roots of unity of order dividing the
-cardinality of `Λ` in an algebraic closure of `k`. The additive convention
-allows these roots to serve as the target of additive characters.
+Only the cardinality of the coefficients is needed to specify the roots of unity.
+Both commutative and noncommutative coefficients have the same group of values.
 -/
 
 @[expose] public section
-open CategoryTheory CategoryTheory.Action.ModuleCat
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField
-open AlgebraicGeometry.Scheme.Etale
-noncomputable section
+
 universe u
 
-namespace ActualCharacterRoots
-variable {k : Type u} [Field k]
-variable (Λ : Type (u + 1)) [CommRing Λ] [Finite Λ]
-variable (hΛ : IsUnit (Nat.card Λ : k))
+namespace AlgebraicGeometry.SchemeOverField
 
-abbrev RootValues := Additive (rootsOfUnity (Nat.card Λ) (AlgebraicClosure k))
+/-- Roots of unity in the algebraic closure, written additively. -/
+abbrev characterRootValues {k : Type u} [Field k] (Λ : Type (u + 1)) :=
+  Additive (rootsOfUnity (Nat.card Λ) (AlgebraicClosure k))
 
-variable (M : ModuleCat.{u + 1} Λ)
-
-variable (X : SchemeOverField k)
-variable [ConnectedSpace X.left] [ConnectedSpace (geometricBaseChange X)]
-variable [ConnectedSpace (Spec (CommRingCat.of k))]
-variable [CompactSpace X.left] [QuasiSeparatedSpace X.left]
-variable (ηbar : GeometricPoint (geometricBaseChange X))
-
-end ActualCharacterRoots
+end AlgebraicGeometry.SchemeOverField

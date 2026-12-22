@@ -14,7 +14,9 @@ import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Ru
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedTransition
 import ReasLib.Optimization.Algorithms.SPIDER.BatchMoments
 import ReasLib.Probability.Independence.IntegralBound
+import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.StoppedAttempt
 public import Mathlib.Probability.Independence.Integration
+import all ReasLib.Optimization.Algorithms.SPIDER
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.GCongr
@@ -22,6 +24,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Data.Finset.BlockPrefixes
 
 /-!
 # Exit probability for scheduled corrected LALM attempts
@@ -217,14 +220,6 @@ private lemma initialStepBound_pos
   exact Base.initialStepBound_pos_of_mem_region h params
     (h_region.thickening_subset (Metric.self_subset_cthickening X initial_mem))
 
-/-- The coefficient transferring estimator error to
-step energy is strictly positive. -/
-private lemma errorStepConstant_pos : 0 < Base.errorStepConstant h params := by
-  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
-  have hlyapunovError := Base.lyapunovErrorConstant_pos h params
-  rw [Base.errorStepConstant_def]
-  positivity
-
 /-- The scheduled total estimator-error allowance is
 strictly positive under the localization hypotheses. -/
 private lemma errorAverageConstant_pos
@@ -234,7 +229,8 @@ private lemma errorAverageConstant_pos
           (Base.initialStepBound h params) (Base.errorStepConstant h params) := by
   -- Its initial-energy quotient is positive, independently of the oracle noise.
   have hinitial := initialStepBound_pos X initial_mem h_region
-  have hcoefficient : 0 < Base.errorStepConstant h params := errorStepConstant_pos
+  have hcoefficient : 0 < Base.errorStepConstant h params :=
+    LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params
   rw [StochasticComplexity.errorAverageConstant_def]
   positivity
 
@@ -667,7 +663,7 @@ private lemma activeStepEnergyReal_le
       (sq_le_sq₀ (norm_nonneg _) (NNReal.coe_nonneg _)).2 hstep
     have hgap := initialPotentialGap_nonneg X initial_mem h_region
     have hcoefficient : 0 ≤ Base.errorStepConstant h params :=
-      (errorStepConstant_pos (h := h) (params := params)).le
+      (LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params).le
     have herrorNonneg : 0 ≤ ‖run.gradientError 0 ω‖ ^ 2 := sq_nonneg _
     have hgapContribution :
         0 ≤ 4 * (Base.initialPotentialBound h params -
@@ -1407,18 +1403,6 @@ private lemma indepFun_localizedPreBatchState_freshBatch
   -- Finally replace both measurable versions by the actual run fields.
   exact hindependent.congr hstateAE hbatchIdentity
 
-/-- Subtracting a constant inside a positive-size
-batch average subtracts that constant from the average. -/
-private lemma batchAverage_sub
-    (batch : ℕ+) (value : ℕ → EuclideanSpace ℝ (Fin n))
-    (a : EuclideanSpace ℝ (Fin n)) :
-    (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, (value i - a) =
-      (batch : ℝ)⁻¹ • ∑ i ∈ Finset.range batch, value i - a := by
-  -- Pull the constant through the finite average and cancel the positive size.
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, smul_sub]
-  have hbatch : (batch : ℝ) ≠ 0 := by positivity
-  rw [← Nat.cast_smul_eq_nsmul ℝ, ← mul_smul, inv_mul_cancel₀ hbatch, one_smul]
-
 /-- The actual localized state has an almost-everywhere
 measurable representative obtained from the finite past sample history. -/
 private lemma aemeasurable_localizedPreBatchState
@@ -1652,7 +1636,7 @@ private lemma activeRawGradientError_refresh
         activeRawGradientErrorIntegrand]
       rw [SPIDER.rawEstimate_of_refresh oracle run.point run.sample Q B b k omega
           hrefresh,
-        batchAverage_sub]
+        SPIDER.batchAverage_sub]
     · simp only [phi, state, freshBatch, localizedPreBatchState,
         Set.indicator_of_notMem hsurvival, activeRawGradientErrorIntegrand]
       simp
@@ -1959,7 +1943,7 @@ private lemma activeRawGradientError_update
       rw [← hkPredSucc,
         SPIDER.rawEstimate_of_update oracle run.point run.sample Q B b (k - 1)
           omega hnonrefreshPred,
-        batchAverage_sub]
+        SPIDER.batchAverage_sub]
       simp only [hkPredSucc]
       apply congrArg (fun z : EuclideanSpace ℝ (Fin n) ↦ ‖z‖ ^ 2)
       module
@@ -2048,64 +2032,6 @@ private lemma activeRawGradientError_update
             ∫ omega, activeStepSquareIntegrand run X (k - 1) omega ∂ℙ :=
       add_le_add hpreviousIntegralLe
         (mul_le_mul_of_nonneg_left hstepIntegralLe hcoefficientNonnegative)
-
-/-- Summing prefixes since the latest refresh counts
-each nonnegative summand at most the refresh period many times. -/
-private lemma sum_lastRefresh_le (a : ℕ → ℝ) (ha : ∀ j, 0 ≤ a j)
-    (q K : ℕ) (hq : 0 < q) :
-    ∑ k ∈ Finset.range K, ∑ j ∈ Finset.Ico (k - k % q) k, a j ≤
-      q * ∑ j ∈ Finset.range K, a j := by
-  classical
-  -- Put every block prefix over the common horizon before interchanging the
-  -- two finite sums.
-  have interval_eq_filter (k : ℕ) (hk : k ∈ Finset.range K) :
-      Finset.Ico (k - k % q) k =
-        (Finset.range K).filter (fun j ↦ j ∈ Finset.Ico (k - k % q) k) := by
-    have hk' : k < K := Finset.mem_range.mp hk
-    ext j
-    simp only [Finset.mem_Ico, Finset.mem_filter, Finset.mem_range]
-    omega
-  calc
-    ∑ k ∈ Finset.range K, ∑ j ∈ Finset.Ico (k - k % q) k, a j =
-        ∑ k ∈ Finset.range K, ∑ j ∈ Finset.range K,
-          if j ∈ Finset.Ico (k - k % q) k then a j else 0 := by
-      apply Finset.sum_congr rfl
-      intro k hk
-      calc
-        ∑ j ∈ Finset.Ico (k - k % q) k, a j =
-            ∑ j ∈ (Finset.range K).filter
-              (fun j ↦ j ∈ Finset.Ico (k - k % q) k), a j :=
-          congrArg (fun s : Finset ℕ ↦ ∑ j ∈ s, a j) (interval_eq_filter k hk)
-        _ = ∑ j ∈ Finset.range K,
-              if j ∈ Finset.Ico (k - k % q) k then a j else 0 :=
-          Finset.sum_filter (fun j ↦ j ∈ Finset.Ico (k - k % q) k) a
-    _ = ∑ j ∈ Finset.range K, ∑ k ∈ Finset.range K,
-          if j ∈ Finset.Ico (k - k % q) k then a j else 0 := by
-      rw [Finset.sum_comm]
-    _ ≤ ∑ j ∈ Finset.range K, q * a j := by
-      apply Finset.sum_le_sum
-      intro j hj
-      have hsubset :
-          (Finset.range K).filter (fun k ↦ j ∈ Finset.Ico (k - k % q) k) ⊆
-            Finset.Ioc j (j + q) := by
-        intro k hk
-        simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico,
-          Finset.mem_Ioc] at hk ⊢
-        have hmod : k % q < q := Nat.mod_lt k hq
-        omega
-      have hcard :
-          ((Finset.range K).filter
-            (fun k ↦ j ∈ Finset.Ico (k - k % q) k)).card ≤ q := by
-        calc
-          ((Finset.range K).filter
-              (fun k ↦ j ∈ Finset.Ico (k - k % q) k)).card ≤
-              (Finset.Ioc j (j + q)).card := Finset.card_le_card hsubset
-          _ = q := by simp
-      rw [← Finset.sum_filter]
-      simp only [Finset.sum_const, nsmul_eq_mul]
-      exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 hcard) (ha j)
-    _ = q * ∑ j ∈ Finset.range K, a j := by
-      rw [Finset.mul_sum]
 
 /-- The active raw SPIDER error accumulates update
 variance only since its most recent refresh. -/
@@ -2283,7 +2209,7 @@ private lemma stoppedGradientErrorEnergy_le
       h_region k
     exact (activeGradientError_le_activeRawGradientError X hX initial_mem run
       h_region k hraw.1).trans hraw.2
-  have hblockCount := sum_lastRefresh_le (activeStepMoment run X)
+  have hblockCount := Finset.sum_blockPrefixes_le (activeStepMoment run X)
     (activeStepMoment_nonneg run X) Q K Q.pos
   have hcoefficientNonnegative :
       0 ≤ (oracle.meanSquareLipschitz : ℝ) ^ 2 / (b : ℝ) := by
@@ -2342,52 +2268,6 @@ private lemma stoppedEnergyCoupling
   exact ⟨stoppedStepEnergy_le K hK X hX initial_mem run h_region,
     stoppedGradientErrorEnergy_le K X hX initial_mem run h_region⟩
 
-/-- The scheduled inner batch makes the coupled
-error-step coefficient at most one half. -/
-private lemma scheduledErrorStepCoefficient_le_half (K : ℕ) :
-    Base.errorStepConstant h params *
-        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 /
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ)) ≤
-      (1 : ℝ) / 2 := by
-  -- Unpack the schedule's sufficient-batch certificate and divide by its size.
-  have hbatch := (SPIDER.sufficientInnerBatchSize_iff (Base.errorStepConstant h params)
-    oracle.meanSquareLipschitz (SPIDER.refreshPeriod K)
-    (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-      oracle.meanSquareLipschitz (SPIDER.refreshPeriod K))).mp
-      (SPIDER.roundedInnerBatchSize_isSufficient (Base.errorStepConstant h params)
-        oracle.meanSquareLipschitz (SPIDER.refreshPeriod K))
-  have hb : 0 < (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ) := by positivity
-  have hdivided :
-      (2 * Base.errorStepConstant h params * (SPIDER.refreshPeriod K : ℝ) *
-          oracle.meanSquareLipschitz ^ 2) /
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ) ≤ 1 := by
-    calc
-      (2 * Base.errorStepConstant h params * (SPIDER.refreshPeriod K : ℝ) *
-          oracle.meanSquareLipschitz ^ 2) /
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ) ≤
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ) /
-            (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ) :=
-        (div_le_div_iff_of_pos_right hb).2 hbatch
-      _ = 1 := div_self hb.ne'
-  have htwoNonneg : (0 : ℝ) ≤ 2 := by norm_num
-  calc
-    Base.errorStepConstant h params *
-        ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 /
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ)) =
-        ((2 * Base.errorStepConstant h params * (SPIDER.refreshPeriod K : ℝ) *
-          oracle.meanSquareLipschitz ^ 2) /
-          (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)
-            oracle.meanSquareLipschitz (SPIDER.refreshPeriod K) : ℝ)) / 2 := by
-      ring
-    _ ≤ (1 : ℝ) / 2 := div_le_div_of_nonneg_right hdivided htwoNonneg
-
 /-- The prescribed SPIDER schedule bounds both stopped
 estimator-error and stopped primal-step energies by their canonical allowances. -/
 theorem scheduledStoppedEnergyBounds
@@ -2412,7 +2292,8 @@ theorem scheduledStoppedEnergyBounds
       (K : ℝ) * oracle.noiseLevel ^ 2 / K = oracle.noiseLevel ^ 2 := by
     field_simp [hKzero]
   rw [hvariance] at herrors
-  have hDpos : 0 < Base.errorStepConstant h params := errorStepConstant_pos
+  have hDpos : 0 < Base.errorStepConstant h params :=
+    LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params
   have hDzero : Base.errorStepConstant h params ≠ 0 := hDpos.ne'
   have hD0pos := initialStepBound_pos X initial_mem h_region
   have hD0nonneg : 0 ≤ Base.initialStepBound h params := hD0pos.le
@@ -2432,8 +2313,9 @@ theorem scheduledStoppedEnergyBounds
             (Base.initialStepBound h params +
               Base.errorStepConstant h params * stoppedErrorEnergy run X K) :=
     herrors.trans (add_le_add (le_refl _) hstepsScaled)
-  have habsorb := scheduledErrorStepCoefficient_le_half
-    (h := h) (oracle := oracle) (params := params) K
+  have habsorb :=
+    LALM.FiniteStopped.StoppedAttemptAnalysis.baseScheduleErrorStepCoefficient_le_half
+      h oracle params K
   have habsorbCommuted :
       ((SPIDER.refreshPeriod K : ℝ) * oracle.meanSquareLipschitz ^ 2 /
           (SPIDER.roundedInnerBatchSize (Base.errorStepConstant h params)

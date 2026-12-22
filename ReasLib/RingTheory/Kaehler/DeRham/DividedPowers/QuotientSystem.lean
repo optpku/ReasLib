@@ -25,10 +25,6 @@ at that shifted stage and the corresponding quotient map from `D`.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-set_option backward.isDefEq.respectTransparency false
-
 noncomputable section
 
 open CategoryTheory KaehlerDifferential.DeRham

@@ -362,14 +362,6 @@ theorem fejer_integrand_periodic (f : ℝ → ℝ) (hf_per : Function.Periodic f
   simp only [hf, fejer_kernel, hD]
 
 /-
-Alternative integral representation of Fejér sum: sigma_n(x) = (1/pi) * integral_{-pi}^{pi} f(x-t) K_n(t) dt.
--/
-theorem fejer_sum_eq_integral_alt_v2 {f : ℝ → ℝ} (hf_int : IntervalIntegrable f MeasureTheory.volume (-Real.pi) Real.pi)
-    (hf_per : Function.Periodic f (2 * Real.pi)) (n : ℕ) (x : ℝ) :
-    fejer_sum f n x = (1 / Real.pi) * ∫ t in (-Real.pi)..Real.pi, f (x - t) * fejer_kernel n t := by
-      convert fejer_sum_eq_integral_alt hf_int hf_per n x using 1
-
-/-
 Lemma: Difference between Fejér sum and function as an integral.
 -/
 theorem fejer_sum_sub_f_eq_integral {f : ℝ → ℝ} (hf_int : IntervalIntegrable f MeasureTheory.volume (-Real.pi) Real.pi)
@@ -377,7 +369,7 @@ theorem fejer_sum_sub_f_eq_integral {f : ℝ → ℝ} (hf_int : IntervalIntegrab
     fejer_sum f n x - f x = (1 / Real.pi) * ∫ t in (-Real.pi)..Real.pi, (f (x - t) - f x) * fejer_kernel n t := by
       -- By definition of Fejér sum, we have
       have h_def : fejer_sum f n x = (1 / Real.pi) * ∫ t in (-Real.pi)..Real.pi, f (x - t) * fejer_kernel n t := by
-        convert fejer_sum_eq_integral_alt_v2 hf_int hf_per n x using 1;
+        convert fejer_sum_eq_integral_alt hf_int hf_per n x using 1;
       simp +decide [ h_def, sub_mul ];
       rw [ intervalIntegral.integral_sub ] <;> norm_num;
       · field_simp;
@@ -390,14 +382,6 @@ theorem fejer_sum_sub_f_eq_integral {f : ℝ → ℝ} (hf_int : IntervalIntegrab
         apply_rules [ Continuous.mul, continuous_const, continuous_const ];
         refine' continuous_finsetSum _ fun i hi => _;
         exact continuous_const.add <| continuous_finsetSum _ fun j hj => Real.continuous_cos.comp <| by continuity;
-
-/-
-Lemma: Difference between Fejér sum and function as an integral.
--/
-theorem fejer_sum_sub_f_eq_integral_v2 {f : ℝ → ℝ} (hf_int : IntervalIntegrable f MeasureTheory.volume (-Real.pi) Real.pi)
-    (hf_per : Function.Periodic f (2 * Real.pi)) (n : ℕ) (x : ℝ) :
-    fejer_sum f n x - f x = (1 / Real.pi) * ∫ t in (-Real.pi)..Real.pi, (f (x - t) - f x) * fejer_kernel n t := by
-      convert fejer_sum_sub_f_eq_integral hf_int hf_per n x using 1
 
 /-
 Lemma: The integral of |f(x-t)| over [-pi, pi] is equal to the integral of |f(t)| over [-pi, pi].
@@ -596,7 +580,7 @@ lemma fejer_sum_diff_eq_set_integral {f : ℝ → ℝ} {n : ℕ} {x : ℝ}
     (hf_int : IntervalIntegrable f MeasureTheory.volume (-Real.pi) Real.pi)
     (hf_per : Function.Periodic f (2 * Real.pi)) :
     fejer_sum f n x - f x = (1 / Real.pi) * ∫ t in Set.Icc (-Real.pi) Real.pi, (f (x - t) - f x) * fejer_kernel n t := by
-      convert fejer_sum_sub_f_eq_integral_v2 hf_int hf_per n x using 1;
+      convert fejer_sum_sub_f_eq_integral hf_int hf_per n x using 1;
       rw [ MeasureTheory.integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le ( by linarith [ Real.pi_pos ] ) ]
 
 /-
@@ -655,7 +639,6 @@ lemma fejer_sum_diff_bound_split {f : ℝ → ℝ} {n : ℕ} {x δ : ℝ}
     set_integral_union_ae_split ae_disjoint_central_tail measurableSet_Icc
       (measurableSet_Icc.union measurableSet_Icc) hint, mul_add]
   exact abs_add_le _ _
-
 
 /-
 Fejér's Theorem Part (i): If f is continuous on a closed interval I, then the Fejér sums converge uniformly to f on I.

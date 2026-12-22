@@ -29,32 +29,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-local instance metricRicciDifferenceConvergenceOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
-local instance metricRicciDifferenceConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
-
-omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] in
-private theorem metricRicciDifference_inner_abs (g : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  let D := (tangentMetricData (I := I) g x).metric
-  let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
-  let _ : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
-  let _ : InnerProductSpace ℝ (TangentSpace I x) :=
-    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
-  have hi (a b : TangentSpace I x) : g.inner x a b = inner ℝ a b := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
-    exact (MetricFiberData.toCore_inner D a b).symm
-  simp only [hi, real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
-  exact abs_real_inner_le_norm v w
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 omit [BoundarylessManifold I M] in
-private theorem metricRicciDifference_equivalent_two
+protected theorem Internal.metricRicciDifference_equivalent_two
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (hsmall : (Module.finrank ℝ E : ℝ) * delta ≤ 1 / 2)
     (hzero : metricDerivNorm (I := I) 0 h g g x ≤ delta) :
@@ -76,7 +54,7 @@ private theorem metricRicciDifference_equivalent_two
   exact ht
 
 omit [BoundarylessManifold I M] in
-private theorem metricRicciDifference_derivNorm_succ
+protected theorem Internal.metricRicciDifference_derivNorm_succ
     (g h : SmoothRiemannianMetric I M) (x : M) (a : ℕ) :
     metricDerivNorm (I := I) (a + 1) h g g x =
       metricCovDerivNorm (I := I) (a + 1) h g x := by
@@ -98,10 +76,10 @@ private theorem ricci_difference_le_two_jets
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
-    rw [← metricRicciDifference_derivNorm_succ g h x 0]
+    rw [← Internal.metricRicciDifference_derivNorm_succ g h x 0]
     exact hjet 1 (by norm_num)
   have h2 : metricCovDerivNorm (I := I) 2 h g x ≤ delta := by
-    rw [← metricRicciDifference_derivNorm_succ g h x 1]
+    rw [← Internal.metricRicciDifference_derivNorm_succ g h x 1]
     exact hjet 2 (by norm_num)
   have hv : 0 ≤ g.inner x v v :=
     DifferentialGeometry.metric_inner_self_nonneg g x v
@@ -120,7 +98,7 @@ private theorem ricci_difference_le_two_jets
     have hbi : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
     have hr := riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
     simp only [hbi, Real.sqrt_one, mul_one] at hr
-    have hc := metricRicciDifference_inner_abs g x
+    have hc := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x
       ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i)) (b i)
     rw [hbi, Real.sqrt_one, mul_one] at hc
     change |g.inner x
@@ -151,7 +129,7 @@ theorem metricRicci_difference_le_relative_two_jets
     (v : TangentSpace I x) :
     |ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v| ≤
       (Module.finrank ℝ E : ℝ) * (432 * delta) * g.inner x v v := by
-  have heq := metricRicciDifference_equivalent_two g h x hsmall (hjet 0 (by norm_num))
+  have heq := Internal.metricRicciDifference_equivalent_two g h x hsmall (hjet 0 (by norm_num))
   have hb := ricci_difference_le_two_jets g h x heq hjet v
   have hd : delta ^ 2 ≤ delta := by nlinarith
   have hc : 48 * delta + 384 * delta ^ 2 ≤ 432 * delta := by linarith

@@ -25,11 +25,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientPrefixTopology : TopologicalSpace F.M := F.topology
-local instance ancientPrefixCharted : ChartedSpace H F.M := F.charted
-local instance ancientPrefixSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientPrefixT2 : T2Space F.M := F.t2
-local instance ancientPrefixSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem redLength_prefix_le_of_ancient_action_eq_lCost
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

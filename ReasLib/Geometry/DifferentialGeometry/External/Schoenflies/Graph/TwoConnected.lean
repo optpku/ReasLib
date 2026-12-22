@@ -137,18 +137,6 @@ theorem deleteVerts_mono (h : G ≤ H) (X : Set α) : G.deleteVerts X ≤ H.dele
 
 /-! ### Walks across a vertex deletion -/
 
-/-- **A walk that never visits `x` survives the deletion of `x`.** Its edges need no separate
-argument: the two ends of an edge the walk takes are vertices the walk visits. -/
-theorem IsWalk.deleteVerts_singleton (h : G.IsWalk u W v) (hx : x ∉ G.walkVertices u W) :
-    (G.deleteVerts {x}).IsWalk u W v := by
-  have hux : u ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_self)
-  refine h.anti deleteVerts_le (mem_deleteVerts_singleton_of_ne h.left_mem hux) fun g hg ↦ ?_
-  obtain ⟨c, d, hcd⟩ := exists_isLink_of_mem_edgeSet (h.edge_mem hg)
-  have hc : c ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_of_mem_covered ⟨g, hg, hcd.inc_left⟩)
-  have hd : d ≠ x := fun hh ↦ hx (hh ▸ mem_walkVertices_of_mem_covered ⟨g, hg, hcd.inc_right⟩)
-  rw [edgeSet_deleteVerts]
-  exact ⟨c, d, hcd, by simpa using hc, by simpa using hd⟩
-
 /-- **A walk in `G - x` never takes an edge at `x`** — there are none left to take. -/
 theorem IsWalk.notMem_of_inc_of_deleteVerts (h : (G.deleteVerts {x}).IsWalk u W v)
     (hx : G.Inc e x) : e ∉ W := by
@@ -228,6 +216,23 @@ theorem IsTwoConnected.deleteVerts_connected' (h : G.IsTwoConnected) (x : α) :
   by_cases hx : x ∈ V(G)
   · exact h.deleteVerts_connected hx
   · exact h.connected.deleteVerts_singleton_of_notMem hx
+
+/-- **2-connectivity passes up to a graph with the same vertices.** -/
+theorem IsTwoConnected.of_le_of_vertexSet_subset (hH : H.IsTwoConnected) (hHK : H ≤ K)
+    (hV : V(K) ⊆ V(H)) : K.IsTwoConnected where
+  hasThreeVertices := hH.hasThreeVertices.mono hHK.vertexSet_mono
+  connected := by
+    obtain ⟨u, hu⟩ := hH.connected.nonempty
+    exact Connected.of_hub (hHK.vertexSet_mono hu) fun x hx =>
+      (hH.connected.reaches hu (hV hx)).mono hHK
+  deleteVerts_connected := by
+    intro x _
+    have hdel := deleteVerts_mono hHK ({x} : Set α)
+    obtain ⟨u, hu⟩ := (hH.deleteVerts_connected' x).nonempty
+    exact Connected.of_hub (hdel.vertexSet_mono hu) fun y hy =>
+      ((hH.deleteVerts_connected' x).reaches hu (by
+        rw [vertexSet_deleteVerts] at hy ⊢
+        exact ⟨hV hy.1, hy.2⟩)).mono hdel
 
 /-- With this convention a 2-connected graph has no cut vertex. -/
 theorem IsTwoConnected.no_cut_vertex (h : G.IsTwoConnected) (x : α) : ¬ G.IsCutVertex x :=

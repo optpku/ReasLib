@@ -30,8 +30,8 @@ theorem triangularVelocity_vertically_periodic (a : ℝ → Plane → Plane)
 
 theorem planeTemporalDerivative_component {a : ℝ → Plane → Plane}
     (ha : ContDiff ℝ ∞ (Function.uncurry a)) (t : ℝ) (x : Plane) (j : Fin 2) :
-    planeTemporalDerivative (fun s y => a s y j) t x = deriv (fun s => a s x) t j := by
-  have hscalar := planeTemporalDerivative_hasDerivAt (F := fun s y => a s y j)
+    partialTimeDerivative (fun s y => a s y j) t x = deriv (fun s => a s x) t j := by
+  have hscalar := partialTimeDerivative_hasDerivAt (u := fun s y => a s y j)
     ((contDiff_apply ℝ (fun _ => ℝ) j).comp ha) t x
   have hvector : HasDerivAt (fun s => a s x) (deriv (fun s => a s x) t) t :=
     ((ha.comp (contDiff_id.prodMk contDiff_const)).differentiable
@@ -45,7 +45,7 @@ theorem GlobalPlaneScalarSolution.initialTimeDerivative_horizontal {ν : ℝ}
     (ha : ContDiff ℝ ∞ (Function.uncurry a)) {t : ℝ} (ht : 0 ≤ t)
     (x : Space) (j : Fin 2) :
     ShearFlows.initialTimeDerivative (triangularVelocity a w) t x j.castSucc =
-      planeTemporalDerivative (fun s y => a s y j) t (horizontalLinear x) := by
+      partialTimeDerivative (fun s y => a s y j) t (horizontalLinear x) := by
   rw [hw.initialTimeDerivative ha ht, planeTemporalDerivative_component ha]
   fin_cases j <;> simp [triangularLift, planeInclusion, basis]
 
@@ -85,10 +85,10 @@ theorem CylinderCInH2.congr_slices {F G : ℝ → Space → ℝ} {S : Set ℝ}
 theorem cylinderCInH1_zero (S : Set ℝ) : CylinderCInH1 (fun _ _ => 0) S := by
   refine ⟨cylinderContinuousL2_zero S, ?_⟩
   intro j
-  have hz : scalarSpatialD j (fun _ : Space => (0 : ℝ)) = fun _ => 0 := by
+  have hz : scalarD j (fun _ : Space => (0 : ℝ)) = fun _ => 0 := by
     funext x
-    simp [scalarSpatialD]
-  change CylinderContinuousL2 (fun t => cylinderPullback (scalarSpatialD j (fun _ => 0))) S
+    simp [scalarD]
+  change CylinderContinuousL2 (fun t => cylinderPullback (scalarD j (fun _ => 0))) S
   rw [hz]
   exact cylinderContinuousL2_zero S
 

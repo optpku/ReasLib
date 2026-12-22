@@ -193,25 +193,6 @@ section Trace
 
 variable [I.Boundaryless] [J.Boundaryless]
 
-private theorem metricRm04StandardAt_eq_inner_riemannOp_local
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (X Y Z W : TangentSpace I x) :
-    metricRm04StandardAt (I := I) g x X Y Z W =
-      g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  rw [metricRm04StandardAt_apply,
-    show metricRm04At (I := I) g x =
-        riemannCurvature04At g (metricCov (I := I) g)
-          (metricCov_smooth (I := I) g) x from rfl,
-    riemannCurvature04At_apply_const]
-  have : CovariantDerivative.ContMDiffCovariantDerivative
-      (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
-  rw [DifferentialGeometry.connectionRiemannCurvatureField_tangentConst_eq_riemannOp
-      (metricCov (I := I) g) (metricCov_smooth (I := I) g) x X Y Z,
-    show riemannOp (cov := metricCov (I := I) g) x X Y Z =
-        riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
-
 theorem ricciTensor_localPull
     (g : SmoothRiemannianMetric J N) (Phi : M → N)
     (hPhi : IsLocalDiffeomorph I J ∞ Phi)
@@ -220,6 +201,8 @@ theorem ricciTensor_localPull
         (localPullMetric (I := I) (J := J) g Phi hPhi) x v w =
       ricciTensor (I := J) g (Phi x)
         (mfderiv I J Phi x v) (mfderiv I J Phi x w) := by
+  let _ : CompleteSpace E := FiniteDimensional.complete Real E
+  let _ : CompleteSpace F := FiniteDimensional.complete Real F
   classical
   obtain ⟨basis, hON⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
@@ -270,12 +253,12 @@ theorem ricciTensor_localPull
           (cov := LeviCivita (I := I)
             (localPullMetric (I := I) (J := J) g Phi hPhi))
           x (basis i) v w) (basis i),
-      ← metricRm04StandardAt_eq_inner_riemannOp_local
+      ← CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
         (I := I) (localPullMetric (I := I) (J := J) g Phi hPhi)
         x (basis i) v w (basis i),
       metricRm04StandardAt_localPullMetric
         (I := I) (J := J) g Phi hPhi x (basis i) v w (basis i),
-      metricRm04StandardAt_eq_inner_riemannOp_local
+      CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
         (I := J) g (Phi x) (mfderiv I J Phi x (basis i))
         (mfderiv I J Phi x v) (mfderiv I J Phi x w)
         (mfderiv I J Phi x (basis i)),

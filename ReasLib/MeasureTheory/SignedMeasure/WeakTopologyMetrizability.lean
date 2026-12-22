@@ -956,8 +956,7 @@ private lemma obstructionNodeMap_shifted_even {C : ℕ → ℝ} (hC_pos : ∀ n,
     apply Nat.not_odd_iff_even.mpr
     rw [Nat.even_mul]
     exact Or.inl (by decide)
-  simpa [obstructionNodeMap_shifted, hnotOdd] using
-    obstructionNodeMap_shifted (C := C) hC_pos (2 * n)
+  simp [obstructionNodeMap_shifted, hnotOdd]
 
 /-- Odd shifted dyadic nodes receive the inverse square-root values
 used in the sparse blow-up computation. -/
@@ -1006,7 +1005,7 @@ private lemma continuousAt_obstructionNodeMap_of_ne_zero {C : ℕ → ℝ} (hC_p
     have hyx : y = x := by
       apply Subtype.ext
       simpa using hySingleton
-    simpa [hyx]
+    simp [hyx]
   -- Eventual constancy near an isolated point gives continuity.
   exact hEventually.continuousAt
 
@@ -1192,7 +1191,7 @@ theorem exists_obstructingTest_of_tendsto_atTop
     have hEvenIndex : Tendsto (fun n : ℕ ↦ 2 * n) atTop atTop := by
       -- The even subsequence still tends to infinity because it dominates the identity.
       refine tendsto_atTop_mono (fun n ↦ ?_) tendsto_id
-      simpa [two_mul] using (Nat.le_add_left n n)
+      simp [two_mul]
     have hSparse :
         Tendsto (fun n : ℕ ↦ shiftedDyadicSubsequenceIndex (2 * n)) atTop atTop :=
       shiftedDyadicSubsequenceIndex_tendsto_atTop.comp hEvenIndex

@@ -391,7 +391,7 @@ theorem continuousOn_prod_of_intrinsicInterior_eq_of_dense {T : Type*}
   let A := affineSpan ℝ C
   let p : A := ⟨x₀, subset_affineSpan ℝ C hx₀⟩
   -- Local instance justification (proof-local temporary data): the base point inhabits the affine span, supplying the torsor instance for its isometric chart.
-  haveI : Nonempty A := ⟨p⟩
+  have : Nonempty A := ⟨p⟩
   let φ := AffineIsometryEquiv.constVSub ℝ p
   let g : A.direction →ᵃ[ℝ] E := A.subtype.comp φ.symm.toAffineEquiv.toAffineMap
   have hg : Isometry g := isometry_subtype_coe.comp φ.symm.isometry

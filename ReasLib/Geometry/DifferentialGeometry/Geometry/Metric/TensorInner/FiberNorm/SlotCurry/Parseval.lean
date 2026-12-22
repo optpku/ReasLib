@@ -37,6 +37,18 @@ lemma tensor0SAsRS_apply {s : ℕ} (x : M) (C : Tensor0SSpace s I x)
   change ((tensor00Scalar (I := I) (M := M) x).smulRight C) τ = _
   rw [ContinuousLinearMap.smulRight_apply]
 
+protected lemma Internal.tensor0SToTensorRS_add {s : ℕ} (x : M) (C D : Tensor0SSpace s I x) :
+    tensor0SToTensorRS (I := I) (M := M) x (C + D) =
+      tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D := by
+  apply ContinuousLinearMap.ext
+  intro u
+  change (tensor00Scalar (I := I) (M := M) x u) • (C + D) =
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from tensor0SToTensorRS (I := I) (M := M) x
+      C) u +
+    (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from tensor0SToTensorRS (I := I) (M := M) x
+      D) u
+  rw [tensor0SAsRS_apply, tensor0SAsRS_apply, smul_add]
+
 theorem sq_unit_eval_le
     (g : SmoothRiemannianMetric I M) (x : M)
     (W : TensorRSSpace 0 1 I x) (X : TangentSpace I x) :

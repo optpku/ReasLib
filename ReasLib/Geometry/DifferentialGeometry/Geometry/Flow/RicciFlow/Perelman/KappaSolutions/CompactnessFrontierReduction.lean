@@ -194,22 +194,14 @@ section AncientSplittingFrontierAt
 
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance compactnessFrontierReductionTopology : TopologicalSpace F.M := F.topology
-local instance compactnessFrontierReductionCharted : ChartedSpace H F.M := F.charted
-local instance compactnessFrontierReductionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance compactnessFrontierReductionC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance compactnessFrontierReductionT2 : T2Space F.M := F.t2
-local instance compactnessFrontierReductionSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance compactnessFrontierReductionInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance compactnessFrontierReductionLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance compactnessFrontierReductionSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 def NullPlaneUniversalCoverSplittingAt (t₀ : ℝ) : Prop :=
   t₀ ≤ 0 →
@@ -314,11 +306,11 @@ section ShrinkerMass
 
 variable (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
-local instance compactnessFrontierReductionManifoldTopology : TopologicalSpace L.M := L.topology
-local instance compactnessFrontierReductionManifoldCharted : ChartedSpace H L.M := L.charted
-local instance compactnessFrontierReductionManifoldSmooth : IsManifold I ∞ L.M := L.smooth
-local instance compactnessFrontierReductionManifoldT2 : T2Space L.M := L.t2
-local instance compactnessFrontierReductionManifoldSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem normalized_nonflat_three_shrinker_noncompact_mass_dichotomy

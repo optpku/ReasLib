@@ -30,7 +30,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev C := S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem exists_uniform_standard_radial_sphere_tangent_sectional_lower_bound
     {theta : ℝ} (htheta : 0 ≤ theta) (htheta1 : theta < 1) :

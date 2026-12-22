@@ -21,7 +21,7 @@ def slowEvaluationBalls {y : SpaceTime} (loader body : Input)
     (hl : ValidInput loader) (hb : ValidInput body) (a : ℕ → ℚ)
     (b : ℕ → RationalSpaceTime) (hy : -(1 / (2 : ℕ) : ℝ) < y.1)
     (hname : IsFastName b y) (α : List (Fin 4)) (N : ℕ) (j : Fin 3) : RatBall :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   let c := clockPointName b (slowClockTime_pos hy) hname
   let n := (timeSpaceWord α).1
   let β := (timeSpaceWord α).2

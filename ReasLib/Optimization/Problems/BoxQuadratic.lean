@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.InnerProductSpace.Euclidean.UnitCube
 public import ReasLib.Optimization.Problems.QuadraticProgram
 public import ReasLib.Optimization.ScalarQuadratic
 import Mathlib.Order.Interval.Set.ProjIcc
@@ -49,16 +50,6 @@ def constraintMatrix : Matrix (Fin (n + n)) (Fin n) ℝ :=
 /-- The right-hand side for both blocks of unit-cube inequalities is constantly `-1`. -/
 def constraintBound : EuclideanSpace ℝ (Fin (n + n)) :=
   (EuclideanSpace.equiv (Fin (n + n)) ℝ).symm fun _ ↦ (-1 : ℝ)
-
-/-- The unit cube `[-1, 1]^n` consists of points with each coordinate bounded in absolute value
-by one. -/
-def feasibleSet : Set (EuclideanSpace ℝ (Fin n)) :=
-  {x | ∀ i : Fin n, |x i| ≤ 1}
-
-/-- A point lies in the unit cube exactly when every coordinate has absolute value at most one. -/
-@[simp] theorem mem_feasibleSet_iff (x : EuclideanSpace ℝ (Fin n)) :
-    x ∈ feasibleSet ↔ ∀ i : Fin n, |x i| ≤ 1 :=
-  Iff.rfl
 
 /-- The quadratic program with diagonal Hessian specified by `h`, linear term `g`, no equality
 constraints, and the two inequality blocks of the unit cube. -/
@@ -108,9 +99,9 @@ private theorem addNat_eq_natAdd (j : Fin n) : j.addNat n = Fin.natAdd n j := by
 
 /-- The feasible set of the diagonal program is the unit cube. -/
 theorem feasibleSet_eq_problem_feasibleSet (h g : EuclideanSpace ℝ (Fin n)) :
-    feasibleSet = (problem h g).feasibleSet := by
+    EuclideanSpace.closedUnitCube n = (problem h g).feasibleSet := by
   ext x
-  rw [Box.mem_feasibleSet_iff, QuadraticProgram.mem_feasibleSet_iff]
+  rw [EuclideanSpace.mem_closedUnitCube_iff, QuadraticProgram.mem_feasibleSet_iff]
   constructor
   · intro hx
     constructor
@@ -153,8 +144,8 @@ theorem objective_eq_sum (h g x : EuclideanSpace ℝ (Fin n)) :
 
 /-- Every coordinate of the clipped point lies in `[-1, 1]` for all coefficients `h` and `g`. -/
 theorem clippedPoint_mem_feasibleSet (h g : EuclideanSpace ℝ (Fin n)) :
-    clippedPoint h g ∈ feasibleSet := by
-  refine (Box.mem_feasibleSet_iff _).2 fun i ↦ abs_le.mpr ?_
+    clippedPoint h g ∈ EuclideanSpace.closedUnitCube n := by
+  refine (EuclideanSpace.mem_closedUnitCube_iff _).2 fun i ↦ abs_le.mpr ?_
   have hIcc : (-1 : ℝ) ≤ 1 := by norm_num
   rw [clippedPoint_apply, ← Set.coe_projIcc _ _ hIcc]
   exact (Set.projIcc (-1) 1 hIcc (-g i / h i)).property
@@ -163,7 +154,7 @@ theorem clippedPoint_mem_feasibleSet (h g : EuclideanSpace ℝ (Fin n)) :
 diagonal quadratic objective over the unit cube. -/
 theorem isMinOn_clippedPoint (h g : EuclideanSpace ℝ (Fin n))
     (h_pos : ∀ i : Fin n, 0 < h i) :
-    IsMinOn (problem h g).objective feasibleSet (clippedPoint h g) := by
+    IsMinOn (problem h g).objective (EuclideanSpace.closedUnitCube n) (clippedPoint h g) := by
   rw [isMinOn_iff]
   intro y hy
   rw [objective_eq_sum, objective_eq_sum]
@@ -171,6 +162,6 @@ theorem isMinOn_clippedPoint (h g : EuclideanSpace ℝ (Fin n))
   intro i _
   simpa only [clippedPoint_apply] using
     ReasLib.scalarQuadratic_le_atClippedPoint (r := 1) (h i) (g i) (y i)
-      (h_pos i) ((Box.mem_feasibleSet_iff y).1 hy i)
+      (h_pos i) ((EuclideanSpace.mem_closedUnitCube_iff y).1 hy i)
 
 end QuadraticProgram.Box

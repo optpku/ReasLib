@@ -144,8 +144,8 @@ lemma arborescence_card [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
     (T : WideSubquiver V) [Arborescence T] :
     Fintype.card (Quiver.Total T) = Fintype.card V - 1 := by
   classical
-  letI : Fintype T := Fintype.ofEquiv V (Equiv.refl _)
-  letI : Fintype {b : T // b ≠ root T} :=
+  let : Fintype T := Fintype.ofEquiv V (Equiv.refl _)
+  let : Fintype {b : T // b ≠ root T} :=
     Fintype.subtype (Finset.univ.filter fun b => b ≠ root T) (by simp)
   rw [Fintype.card_congr (treeEdgeEquiv T)]
   rw [Fintype.card_subtype_compl]
@@ -193,10 +193,10 @@ lemma symEdgeForgetInv_forget (T : WideSubquiver (Symmetrify V)) [Arborescence T
   cases f with
   | inl f =>
       have h : T a b (Sum.inl f) := hf
-      simp [symEdgeForget, symEdgeForgetInv, h, id] <;> rfl
+      simp [symEdgeForget, symEdgeForgetInv, h, id]
   | inr f =>
       have hn : ¬T b a (Sum.inl f) := fun h => no_reverse_edges T f h hf
-      simp [symEdgeForget, symEdgeForgetInv, hn, id] <;> rfl
+      simp [symEdgeForget, symEdgeForgetInv, hn, id]
 
 lemma symEdgeForget_forgetInv (T : WideSubquiver (Symmetrify V)) [Arborescence T]
     (e : Quiver.Total (wideSubquiverSymmetrify T)) :
@@ -207,12 +207,14 @@ lemma symEdgeForget_forgetInv (T : WideSubquiver (Symmetrify V)) [Arborescence T
   · have hinv : symEdgeForgetInv T ⟨a, b, ⟨f, hf⟩⟩ =
         ⟨a, b, ⟨Sum.inl f, h⟩⟩ := by
       simp [symEdgeForgetInv, h, id]
-    rw [hinv] <;> rfl
+    rw [hinv]
+    rfl
   · have h' := hf.resolve_left h
     have hinv : symEdgeForgetInv T ⟨a, b, ⟨f, hf⟩⟩ =
         ⟨b, a, ⟨Sum.inr f, h'⟩⟩ := by
       simp [symEdgeForgetInv, h, id]
-    rw [hinv] <;> rfl
+    rw [hinv]
+    rfl
 
 def symEdgeEquiv (T : WideSubquiver (Symmetrify V)) [Arborescence T] :
     Quiver.Total T ≃ Quiver.Total (wideSubquiverSymmetrify T) where
@@ -225,8 +227,8 @@ lemma symmetrified_tree_card [Fintype V] [∀ a b : V, Fintype (a ⟶ b)]
     (T : WideSubquiver (Symmetrify V)) [Arborescence T] :
     Fintype.card (Quiver.Total (wideSubquiverSymmetrify T)) = Fintype.card V - 1 := by
   classical
-  letI : Fintype (Symmetrify V) := Fintype.ofEquiv V (Equiv.refl _)
-  letI : ∀ a b : Symmetrify V,
+  let : Fintype (Symmetrify V) := Fintype.ofEquiv V (Equiv.refl _)
+  let : ∀ a b : Symmetrify V,
       Fintype (@Quiver.Hom (Symmetrify V) (Quiver.symmetrifyQuiver V) a b) :=
     fun a b => by
       letI : Fintype (@Quiver.Hom V _ a b) := ‹∀ x y : V, Fintype (x ⟶ y)› a b
@@ -445,12 +447,12 @@ lemma graphGeneratorSet_card {V : Type u} [Quiver.{u} V]
   let T := graphTree root
   let S : Set (Quiver.Total G) :=
     wideSubquiverEquivSetTotal (wideSubquiverSymmetrify T)
-  letI : Fintype S := setSubtypeFintype S
-  letI : Fintype (Sᶜ : Set (Quiver.Total G)) := setSubtypeFintype Sᶜ
+  let : Fintype S := setSubtypeFintype S
+  let : Fintype (Sᶜ : Set (Quiver.Total G)) := setSubtypeFintype Sᶜ
   have hGcard : Fintype.card G = Fintype.card V :=
     Fintype.card_congr generatorObjEquiv
   have hS : Fintype.card S = Fintype.card V - 1 := by
-    letI : Arborescence T := graphTreeArborescence root
+    let : Arborescence T := graphTreeArborescence root
     have hS' := symmetrified_tree_set_card T
     rw [hGcard] at hS'
     simpa [S, T] using hS'

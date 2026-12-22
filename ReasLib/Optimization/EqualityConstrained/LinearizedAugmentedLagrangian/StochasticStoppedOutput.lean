@@ -20,6 +20,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Data.Finset.AdjacentSums
 
 /-!
 # Uniform stochastic output conditioned on survival
@@ -41,7 +42,7 @@ open scoped BigOperators ENNReal InnerProductSpace LALM NNReal
 
 namespace LALM.StochasticRun.UniformOutput
 
-open Localization
+open _root_.LALM.StochasticRun.Localization
 
 universe u v
 
@@ -56,94 +57,6 @@ variable {h : EqualityConstrained.Regularity f c}
 variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : LALM.Parameters h x₀ multiplier₀}
 variable {confidence : ℝ}
-
-/-- The stochastic KKT comparison constant is
-nonnegative. -/
-private lemma stochasticResidualConstant_nonneg :
-    0 ≤ LALM.stochasticResidualConstant h params.delta params.beta params.rho
-      params.multiplierBound := by
-  -- The second branch of the defining maximum is nonnegative.
-  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
-  have hmultiplierError : 0 ≤ LALM.multiplierErrorConstant h := by
-    rw [LALM.multiplierErrorConstant_def]
-    positivity
-  have hsecond :
-      (0 : ℝ) ≤ 2 + LALM.multiplierErrorConstant h / params.rho ^ 2 := by
-    positivity
-  rw [LALM.stochasticResidualConstant_def]
-  exact hsecond.trans (le_max_right _ _)
-
-/-- Adjacent pairs of a nonnegative sequence are
-bounded by twice its full prefix sum. -/
-private lemma sumAdjacent_le_two_range (a : ℕ → ℝ) (K : ℕ) (hK : 2 ≤ K)
-    (ha : ∀ k, 0 ≤ a k) :
-    (∑ k ∈ Finset.Icc 1 (K - 1), (a k + a (k - 1))) ≤
-      2 * ∑ k ∈ Finset.range K, a k := by
-  -- Replace the closed output interval by the half-open prefix interval.
-  have hinterval : Finset.Icc 1 (K - 1) = Finset.Ico 1 K := by
-    ext k
-    simp only [Finset.mem_Icc, Finset.mem_Ico]
-    omega
-  have hshift :
-      (∑ k ∈ Finset.Icc 1 (K - 1), a (k - 1)) =
-        ∑ k ∈ Finset.range (K - 1), a k := by
-    rw [hinterval, Finset.sum_Ico_eq_sum_range]
-    apply Finset.sum_congr rfl
-    intro k hk
-    congr 1
-    omega
-  -- Both shifted copies are bounded by the same nonnegative prefix sum.
-  have hrangeIndex : K - 1 ≤ K := by omega
-  have hrange :
-      (∑ k ∈ Finset.range (K - 1), a k) ≤ ∑ k ∈ Finset.range K, a k := by
-    exact Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.range_mono hrangeIndex) (fun k _ _ ↦ ha k)
-  have honeLeK : 1 ≤ K := by omega
-  have hrangeSplit :
-      (∑ k ∈ Finset.range K, a k) =
-        a 0 + ∑ k ∈ Finset.Icc 1 (K - 1), a k := by
-    rw [hinterval, Finset.sum_range_eq_add_Ico a honeLeK]
-  rw [Finset.sum_add_distrib, hshift, hrangeSplit]
-  linarith [ha 0]
-
-/-- Restricting a product integral with a finite
-uniform first coordinate is bounded by the uniform average of its sections. -/
-private lemma setLIntegral_uniform_le_sum
-    (K : ℕ) (hK : 2 ≤ K) (S : Set Ω) (g : ℕ × Ω → ℝ≥0∞) :
-    ∫⁻ output in Set.univ ×ˢ S, g output ∂measure K hK ℙ ≤
-      (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
-        (Finset.Icc 1 (K - 1)).card := by
-  -- Tonelli's inequality reduces the restricted product integral to sections.
-  let s := Finset.Icc 1 (K - 1)
-  let p := indexLaw K hK
-  change (∫⁻ output in Set.univ ×ˢ S, g output ∂p.toMeasure.prod ℙ) ≤ _
-  rw [← Measure.prod_restrict]
-  calc
-    (∫⁻ output, g output ∂
-        (p.toMeasure.restrict Set.univ).prod (ℙ.restrict S)) ≤
-        ∫⁻ k in Set.univ, ∫⁻ ω in S, g (k, ω) ∂ℙ ∂p.toMeasure :=
-      lintegral_prod_le g
-    _ = ∑' k, (∫⁻ ω in S, g (k, ω) ∂ℙ) * p.toMeasure {k} := by
-      rw [Measure.restrict_univ, lintegral_countable']
-    _ = ∑ k ∈ s, (∫⁻ ω in S, g (k, ω) ∂ℙ) * (s.card : ℝ≥0∞)⁻¹ := by
-      have hp (k : ℕ) :
-          p.toMeasure {k} =
-            if k ∈ s then (s.card : ℝ≥0∞)⁻¹ else 0 := by
-        rw [PMF.toMeasure_apply_singleton p k (MeasurableSet.singleton k)]
-        change (PMF.uniformOnFinset s _) k = _
-        by_cases hk : k ∈ s
-        · simp only [PMF.uniformOnFinset_apply, ite_eq_left hk]
-        · simp only [PMF.uniformOnFinset_apply, ite_eq_right hk]
-      simp_rw [hp]
-      rw [tsum_eq_sum (s := s)]
-      · apply Finset.sum_congr rfl
-        intro k hk
-        rw [ite_eq_left hk]
-      · intro k hk
-        rw [ite_eq_right hk, mul_zero]
-    _ = (∑ k ∈ Finset.Icc 1 (K - 1), ∫⁻ ω in S, g (k, ω) ∂ℙ) /
-        (Finset.Icc 1 (K - 1)).card := by
-      rw [ENNReal.div_eq_inv_mul, mul_comm, Finset.sum_mul]
 
 /-- On survival through `K`, a fixed residual is
 bounded by the adjacent step and estimator-error energies. -/
@@ -230,7 +143,9 @@ private lemma survivalRestrictedResidualSection_le
       hsubsetPrev
   have hmoments : IntegrableOn moments (survivalEvent run X K) ℙ :=
     ((hstepK.add hstepPrev).add herrorK).add herrorPrev
-  have hC : 0 ≤ C := stochasticResidualConstant_nonneg
+  have hC : 0 ≤ C :=
+    LALM.stochasticResidualConstant_nonneg h params.delta params.beta params.rho
+      params.multiplierBound
   have hright : IntegrableOn (fun ω ↦ C * moments ω)
       (survivalEvent run X K) ℙ := hmoments.const_mul C
   have hmomentsNonneg (ω : Ω) : 0 ≤ moments ω := by
@@ -335,7 +250,9 @@ private lemma survivalRestrictedResidualLIntegral_le
   let a : ℕ → ℝ := fun k ↦
     (∫ ω in S, ‖run.step k ω‖ ^ 2 ∂ℙ) +
       ∫ ω in S, ‖run.gradientError k ω‖ ^ 2 ∂ℙ
-  have hC : 0 ≤ C := stochasticResidualConstant_nonneg
+  have hC : 0 ≤ C :=
+    LALM.stochasticResidualConstant_nonneg h params.delta params.beta params.rho
+      params.multiplierBound
   have ha (k : ℕ) : 0 ≤ a k := by
     dsimp only [a]
     exact add_nonneg (integral_nonneg fun ω ↦ sq_nonneg _)
@@ -384,7 +301,7 @@ private lemma survivalRestrictedResidualLIntegral_le
           (Base.initialStepBound h params) (Base.errorStepConstant h params) + StochasticComplexity.errorAverageConstant oracle.noiseLevel
           (Base.initialStepBound h params) (Base.errorStepConstant h params) :=
     htotalRange.trans (add_le_add hstopped.2 hstopped.1)
-  have hadjacent := sumAdjacent_le_two_range a K hK ha
+  have hadjacent := Finset.sum_adjacent_le_two_mul_sum_range a K hK ha
   have htwoNonneg : (0 : ℝ) ≤ 2 := by norm_num
   have hrealSum :
       (∑ k ∈ Finset.Icc 1 (K - 1), C * (a k + a (k - 1))) ≤

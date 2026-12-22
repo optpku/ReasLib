@@ -253,7 +253,7 @@ theorem mem_nonnegativeIntegerFeasibleSet_iff_floor
     {A : Matrix (Fin m) (Fin n) ℤ} {b : Fin m → ℝ} {x : Fin n → ℝ} :
     x ∈ nonnegativeIntegerFeasibleSet A b ↔
       x ∈ nonnegative_matrix_polyhedron A (fun i ↦ ⌊b i⌋) ∩ integerVectors n := by
-  rw [nonnegativeIntegerFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_setOf_eq,
+  rw [nonnegativeIntegerFeasibleSet, Set.mem_inter_iff, Set.mem_inter_iff, Set.mem_ofPred_eq,
     mem_nonnegative_matrix_polyhedron_iff]
   constructor
   · rintro ⟨hxint, hxnonneg, hAx⟩

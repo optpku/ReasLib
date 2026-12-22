@@ -296,7 +296,7 @@ dot product with every point of the set is at most one. -/
 theorem coordinate_sublevel_one_eq_polarSet {C : Set (Fin n → ℝ)} :
     {p | coordinate C p ≤ (1 : EReal)} = {p | ∀ x ∈ C, dotProduct x p ≤ 1} := by
   ext p
-  simpa only [Set.mem_setOf_eq, EReal.coe_one] using coordinate_le_coe_iff C p 1
+  simpa only [Set.mem_ofPred_eq, EReal.coe_one] using coordinate_le_coe_iff C p 1
 
 /-- Coordinate support is below positive infinity exactly when the directional dot
 products have a real upper bound. -/

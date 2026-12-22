@@ -36,7 +36,7 @@ private local instance terminalVolumeLimitCharted : ChartedSpace H F.M := F.char
 private local instance terminalVolumeLimitSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance terminalVolumeLimitT2 : T2Space F.M := F.t2
 private local instance terminalVolumeLimitSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance terminalVolumeLimitMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance terminalVolumeLimitBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_reducedVolume_tendsto_terminal
@@ -102,14 +102,13 @@ theorem ancient_reducedVolume_upperSemicontinuousWithinAt_terminal
     ancient_reducedVolume_tendsto_terminal F hF htau p
   exact hcont.upperSemicontinuousWithinAt
 
-
 theorem ancient_reducedVolume_antitone
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :
     AntitoneOn (intrinsicReducedVolume F.S 0 p) (Ioi 0) := by
   have hdim : Module.finrank ℝ E ≠ 0 := by
     intro hzero
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    have hb := ancientKappa_rmNormLeScalar_finrank F hF t ht x
+    have hb := hF.rmNorm_le_scalar t ht x
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
@@ -127,6 +126,5 @@ theorem ancient_reducedVolume_antitone
   filter_upwards [self_mem_nhdsWithin] with T hT
   exact (ancient_reducedVolume_antitone_of_regular_base F hF p
     (T := T) hT) h₁ h₂ h₁₂
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

@@ -77,7 +77,6 @@ theorem standardTetrahedronSimplex_face_succ_mem_positiveDiagonalRayComplement
   exact positiveTetrahedron_face_ne_zero
     ((coordinateHomeomorph ℝ _).symm (orientedSimplexFace j.succ q)) j.succ hzero he
 
-
 def puncturedPositiveRayComplement : Set puncturedThreeSpace.{u} :=
   {x | x.val ∈ positiveDiagonalRayComplement}
 
@@ -89,16 +88,6 @@ private def tetrahedronFaceMap (i : Fin 4) :
   ⟨fun q => ⟨standardTetrahedronSimplex (orientedSimplexFace i q),
       standardTetrahedronSimplex_face_ne_zero i q⟩,
     (standardTetrahedronSimplex.continuous.comp (orientedSimplexFace i).continuous).subtype_mk _⟩
-
-private theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
-    (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
-    integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
-      integralSimplexChain n (f.comp σ) :=
-  SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of X))
-    (TopCat.toSSet.obj (TopCat.of Y)) (TopCat.toSSet.map (TopCat.ofHom f))
-    integralSingularCoefficients
-    ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
-      (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
 private def tetrahedronPositiveFace (i : Fin 3) :
     C(coordinateSet ℝ (Fin 3), puncturedPositiveRayComplement.{u}) :=
@@ -129,10 +118,10 @@ theorem tetrahedronFaceChain_split :
   have hpos (i : Fin 3) :
       integralSimplexChain 2 (tetrahedronPositiveFace.{u} i) ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedPositiveRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := integralSimplexChain_comp _ _ _
   have hneg : tetrahedronNegativeFaceChain ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedNegativeRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap 0) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap 0) := integralSimplexChain_comp _ _ _
   rw [tetrahedronPositiveFaceChain, Preadditive.sum_comp]
   simp only [Linear.smul_comp, hpos]
   rw [hneg, euclideanStandardSimplexBoundaryChain, puncturedSimplexBoundary]
@@ -144,7 +133,6 @@ theorem tetrahedronFaceChain_split :
   simp only [pow_zero, one_smul]
   exact add_comm _ _
 
-
 private theorem split_boundary_mem_intersection {X : Type u} [TopologicalSpace X]
     (A B : Set X) (n : ℕ)
     (z : integralSingularCoefficients ⟶ (integralSingularChains X).X (n + 2))
@@ -154,7 +142,7 @@ private theorem split_boundary_mem_intersection {X : Type u} [TopologicalSpace X
     (hsplit : zA ≫ (integralSingularChainMap (singularSubspaceInclusion A)).f (n + 2) +
       zB ≫ (integralSingularChainMap (singularSubspaceInclusion B)).f (n + 2) = z) :
     (integralSingularChains B).d (n + 2) (n + 1) (zB (ULift.up 1)) ∈
-      integralSingularChainsIn (n + 1) (subspaceIntersection A B) := by
+      integralSingularChainsIn (n + 1) (Set.subspaceIntersection A B) := by
   rw [integralSingularChainsIn_subspace_iff, integralSingularChainsIn_eq_range]
   refine ⟨-((integralSingularChains A).d (n + 2) (n + 1) (zA (ULift.up 1))), ?_⟩
   have h := congrArg (fun k : integralSingularCoefficients ⟶
@@ -174,14 +162,14 @@ private theorem split_boundary_mem_intersection {X : Type u} [TopologicalSpace X
 theorem tetrahedronNegativeFaceChain_boundary_mem :
     (integralSingularChains puncturedNegativeRayComplement.{u}).d 2 1
         (tetrahedronNegativeFaceChain (ULift.up 1)) ∈
-      integralSingularChainsIn 1 (subspaceIntersection puncturedPositiveRayComplement
+      integralSingularChainsIn 1 (Set.subspaceIntersection puncturedPositiveRayComplement
         puncturedNegativeRayComplement) :=
   split_boundary_mem_intersection _ _ 0 euclideanStandardSimplexBoundaryChain
     euclideanStandardSimplexBoundaryChain_boundary tetrahedronPositiveFaceChain
     tetrahedronNegativeFaceChain tetrahedronFaceChain_split
 
 def tetrahedronFaceBoundaryChain :
-    (integralSingularChains (subspaceIntersection puncturedPositiveRayComplement.{u}
+    (integralSingularChains (Set.subspaceIntersection puncturedPositiveRayComplement.{u}
       puncturedNegativeRayComplement)).X 1 :=
   integralSingularChainRestriction 1 _
     ⟨(integralSingularChains puncturedNegativeRayComplement.{u}).d 2 1
@@ -189,22 +177,21 @@ def tetrahedronFaceBoundaryChain :
 
 theorem tetrahedronFaceBoundaryChain_inclusion :
     (integralSingularChainMap (singularSubspaceInclusion
-      (subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement))).f 1
+      (Set.subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement))).f 1
         tetrahedronFaceBoundaryChain =
       (integralSingularChains puncturedNegativeRayComplement.{u}).d 2 1
         (tetrahedronNegativeFaceChain (ULift.up 1)) :=
   integralSingularChainRestriction_inclusion 1 _ _
 
 theorem tetrahedronFaceBoundaryChain_boundary :
-    (integralSingularChains (subspaceIntersection puncturedPositiveRayComplement.{u}
+    (integralSingularChains (Set.subspaceIntersection puncturedPositiveRayComplement.{u}
       puncturedNegativeRayComplement)).d 1 0 tetrahedronFaceBoundaryChain = 0 := by
   apply integralSingularChainInclusion_injective 0
-    (subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement)
+    (Set.subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement)
   rw [← integralSingularChainMap_d, tetrahedronFaceBoundaryChain_inclusion, map_zero]
   exact LinearMap.congr_fun (congrArg ModuleCat.Hom.hom
     ((integralSingularChains puncturedNegativeRayComplement).d_comp_d 2 1 0))
       (tetrahedronNegativeFaceChain (ULift.up 1))
-
 
 private def diagonalVector : liftedSphereSpace.{u} 1 :=
   ULift.up (WithLp.toLp 2 (fun _ : Fin 3 => (1 : ℝ)))
@@ -288,7 +275,6 @@ theorem puncturedPositiveRayComplement_contractibleSpace :
     exact contractibleSpace_compl_nonpositive_ray (-diagonalVector) (neg_ne_zero.mpr diagonalVector_ne_zero)
   exact positiveRayPuncturedHomeomorph.contractibleSpace
 
-
 private theorem isClosed_diagonal :
     IsClosed (Set.ofPred fun x : liftedSphereSpace.{u} 1 =>
       ∀ i : Fin 3, x.down i = x.down 0) := by
@@ -354,11 +340,10 @@ theorem puncturedRayComplements_cover :
   ext i
   exact (hx i).trans hr0
 
-
 private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
     integralChainHom 1 tetrahedronFaceBoundaryChain.{u} ≫
       (integralSingularChainMap (singularSubspaceInclusion
-        (subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement))).f 1 =
+        (Set.subspaceIntersection puncturedPositiveRayComplement puncturedNegativeRayComplement))).f 1 =
       tetrahedronNegativeFaceChain ≫
         (integralSingularChains puncturedNegativeRayComplement).d 2 1 := by
   rw [integralChainHom_comp_map, tetrahedronFaceBoundaryChain_inclusion, ← integralChainHom_d]
@@ -369,7 +354,7 @@ private theorem tetrahedronFaceBoundaryChain_inclusion_hom :
 def tetrahedronBoundaryConnectingEquiv :
     integralSingularHomology 2 puncturedThreeSpace.{u} ≃ₗ[ℤ]
       integralSingularHomology 1
-        (subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) := by
+        (Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) := by
   have : ContractibleSpace puncturedPositiveRayComplement.{u} :=
     puncturedPositiveRayComplement_contractibleSpace
   have : ContractibleSpace puncturedNegativeRayComplement.{u} :=
@@ -394,7 +379,6 @@ theorem tetrahedronBoundaryConnectingEquiv_euclideanStandardSimplexBoundaryClass
     (integralChainHom 1 tetrahedronFaceBoundaryChain)
     (by rw [integralChainHom_d, tetrahedronFaceBoundaryChain_boundary, integralChainHom_zero])
     tetrahedronFaceBoundaryChain_inclusion_hom
-
 
 def tetrahedronProjection : C(liftedSphereSpace.{u} 1, liftedSphereSpace.{u} 0) where
   toFun x := ULift.up (WithLp.toLp 2 ![x.down 0 - x.down 2, x.down 1 - x.down 2])
@@ -442,7 +426,7 @@ theorem tetrahedronProjection_face_zero :
     ring
 
 private theorem tetrahedronProjection_ne_zero
-    (x : subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) :
+    (x : Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) :
     tetrahedronProjection x.val.val.val ≠ 0 := by
   intro h
   have h0 := congrArg (fun y : liftedSphereSpace.{u} 0 => y.down 0) h
@@ -459,7 +443,7 @@ private theorem tetrahedronProjection_ne_zero
   · exact x.val.property ⟨x.val.val.val.down 2, hn, he⟩
 
 def tetrahedronOverlapProjection :
-    C(subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement,
+    C(Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement,
       ({(0 : liftedSphereSpace.{u} 0)}ᶜ : Set (liftedSphereSpace.{u} 0))) :=
   ⟨fun x => ⟨tetrahedronProjection x.val.val.val, tetrahedronProjection_ne_zero x⟩,
     (tetrahedronProjection.continuous.comp
@@ -474,7 +458,7 @@ private def tetrahedronNegativeProjection :
 private theorem tetrahedronNegativeProjection_chain :
     tetrahedronNegativeFaceChain ≫ (integralSingularChainMap tetrahedronNegativeProjection).f 2 =
       integralSimplexChain 2 standardTriangleSimplex.{u} := by
-  rw [tetrahedronNegativeFaceChain, simplexChain_comp]
+  rw [tetrahedronNegativeFaceChain, integralSimplexChain_comp]
   have he : tetrahedronNegativeProjection.comp tetrahedronNegativeFace = standardTriangleSimplex.{u} :=
     tetrahedronProjection_face_zero
   rw [he]
@@ -484,7 +468,7 @@ private theorem tetrahedronOverlapProjection_square :
         tetrahedronOverlapProjection =
       tetrahedronNegativeProjection.comp
         (singularSubspaceInclusion
-          (subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement)) := rfl
+          (Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement)) := rfl
 
 def standardTriangleChain : (integralSingularChains (liftedSphereSpace.{u} 0)).X 2 :=
   integralSimplexChain 2 standardTriangleSimplex (ULift.up 1)
@@ -498,20 +482,19 @@ theorem tetrahedronOverlapProjection_faceBoundaryChain :
   simp only [integralSingularChainMap_comp, HomologicalComplex.comp_f] at hsq
   have he := congrArg (fun φ :
       (integralSingularChains
-        (subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement)).X 1 ⟶
+        (Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement)).X 1 ⟶
         (integralSingularChains (liftedSphereSpace.{u} 0)).X 1 => φ tetrahedronFaceBoundaryChain) hsq
   change (integralSingularChainMap
       (singularSubspaceInclusion ({(0 : liftedSphereSpace.{u} 0)}ᶜ : Set (liftedSphereSpace.{u} 0)))).f 1
       ((integralSingularChainMap tetrahedronOverlapProjection).f 1 tetrahedronFaceBoundaryChain) =
     (integralSingularChainMap tetrahedronNegativeProjection).f 1
       ((integralSingularChainMap (singularSubspaceInclusion
-        (subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement))).f 1
+        (Set.subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement))).f 1
           tetrahedronFaceBoundaryChain) at he
   rw [he, tetrahedronFaceBoundaryChain_inclusion, ← integralSingularChainMap_d]
   have hh := congrArg (fun φ : integralSingularCoefficients ⟶
     (integralSingularChains (liftedSphereSpace.{u} 0)).X 2 => φ (ULift.up 1)) tetrahedronNegativeProjection_chain
   exact congrArg ((integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1) hh
-
 
 theorem standardTriangleChain_boundary_mem :
     (integralSingularChains (liftedSphereSpace.{u} 0)).d 2 1 standardTriangleChain ∈

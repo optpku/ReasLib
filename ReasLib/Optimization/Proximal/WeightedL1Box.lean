@@ -9,9 +9,12 @@ module
 
 public import ReasLib.Analysis.Convex.WeightedL1Box
 public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValueBox
+import Mathlib.Data.EReal.BigOperators
+import all ReasLib.Optimization.Proximal.Scalar.AbsoluteValueBox
 public import ReasLib.Optimization.Proximal.Separable
 public import ReasLib.Optimization.Proximal.Operators.TwoSidedSoftThresholding
 public import ReasLib.Optimization.LevelSetProjection
+import all ReasLib.Optimization.Proximal.Operators.SoftThresholding
 
 /-!
 # Weighted ℓ¹ proximal mappings and box-constrained projections
@@ -32,35 +35,6 @@ nonincreasing constraint residual gives the multiplier for the thresholds.
 
 open scoped TwoSidedSoftThreshold
 
-private theorem extendedIndicator_abs_eq_box_indicator
-    (α : ENNReal) (t : ℝ) :
-    extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} |t| =
-      extendedIndicator {y : ℝ | ENNReal.ofReal |y| ≤ α} t := by
-  -- Both indicators are controlled by the same scalar box-membership condition.
-  by_cases ht : ENNReal.ofReal |t| ≤ α
-  · have hmem :
-        |t| ∈ {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} := by
-      refine ⟨abs_nonneg t, ?_⟩
-      have hmemE : (((ENNReal.ofReal |t| : ENNReal) : EReal)) ≤ (α : EReal) := by
-        exact_mod_cast ht
-      simpa using hmemE
-    calc
-      extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} |t| = 0 :=
-        extendedIndicator_of_mem hmem
-      _ = extendedIndicator {y : ℝ | ENNReal.ofReal |y| ≤ α} t := by
-        simp [extendedIndicator, ht]
-  · have hnot_mem :
-        |t| ∉ {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} := by
-      intro hmem
-      have hmemE : (((ENNReal.ofReal |t| : ENNReal) : EReal)) ≤ (α : EReal) := by
-        simpa using hmem.2
-      exact ht (by exact_mod_cast hmemE)
-    calc
-      extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} |t| = ⊤ :=
-        extendedIndicator_of_not_mem hnot_mem
-      _ = extendedIndicator {y : ℝ | ENNReal.ofReal |y| ≤ α} t := by
-        simp [extendedIndicator, ht]
-
 private theorem truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty
     (μ : NNReal) (α : ENNReal) :
     truncated_linear_penalty (μ : ℝ) α ∘ abs =
@@ -68,38 +42,7 @@ private theorem truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty
   funext t
   -- Unfold both scalar owners and rewrite the interval indicator through `abs`.
   simp [absoluteValueBoxPenalty, truncated_linear_penalty, Function.comp_apply,
-    extendedIndicator_abs_eq_box_indicator, add_comm]
-
-private theorem signTypeSignCoe_eq_realSign (x : ℝ) :
-    (((SignType.sign x : SignType) : ℝ)) = Real.sign x := by
-  -- Compare the three scalar sign regimes directly.
-  obtain hxneg | hzero | hxpos := lt_trichotomy x 0
-  · rw [_root_.sign_neg hxneg, SignType.coe_neg_one, Real.sign_of_neg hxneg]
-  · simp [hzero, Real.sign_zero]
-  · rw [_root_.sign_pos hxpos, SignType.coe_one, Real.sign_of_pos hxpos]
-
-private theorem absSoftThresholding_eq_posPart_sub
-    (lam : NNReal) (x : ℝ) :
-    |soft_thresholding (lam : ℝ) x| = max (|x| - (lam : ℝ)) 0 := by
-  by_cases hx : x = 0
-  · -- At the origin, soft-thresholding vanishes.
-    simp [hx, soft_thresholding_apply]
-  · -- Away from the origin, the sign factor has absolute value one.
-    have hsign : |(((SignType.sign x : SignType) : ℝ))| = 1 := by
-      obtain hxneg | hxpos := lt_or_gt_of_ne hx
-      · rw [signTypeSignCoe_eq_realSign]
-        simp [Real.sign_of_neg hxneg]
-      · rw [signTypeSignCoe_eq_realSign]
-        simp [Real.sign_of_pos hxpos]
-    calc
-      |soft_thresholding (lam : ℝ) x| = |(|x| - (lam : ℝ))⁺ * (((SignType.sign x : SignType) : ℝ))| := by
-        simp [soft_thresholding_apply]
-      _ = |(|x| - (lam : ℝ))⁺| * |(((SignType.sign x : SignType) : ℝ))| := by
-        rw [abs_mul]
-      _ = (|x| - (lam : ℝ))⁺ := by
-        rw [hsign, mul_one, abs_of_nonneg (by positivity)]
-      _ = max (|x| - (lam : ℝ)) 0 := by
-        simp [posPart]
+    extendedIndicator_nonnegativeIntervalAbs_eq_absoluteValueBoxIndicator, add_comm]
 
 private theorem softThresholding_eq_abs_mul_realSign
     (lam : NNReal) (x : ℝ) :
@@ -109,16 +52,14 @@ private theorem softThresholding_eq_abs_mul_realSign
     soft_thresholding (lam : ℝ) x = (|x| - (lam : ℝ))⁺ * (((SignType.sign x : SignType) : ℝ)) := by
       simp [soft_thresholding_apply]
     _ = max (|x| - (lam : ℝ)) 0 * Real.sign x := by
-      rw [signTypeSignCoe_eq_realSign]
+      rw [signType_sign_coe_eq_real_sign]
       simp [posPart]
     _ = |soft_thresholding (lam : ℝ) x| * Real.sign x := by
-      rw [← absSoftThresholding_eq_posPart_sub]
+      rw [← Real.abs_soft_thresholding]
 
 section
 
 variable {ι : Type*} [Fintype ι]
-
-
 
 /-- The weighted absolute-value penalty constrained to a coordinatewise symmetric box is the finite separable sum of scalar absolute-value box penalties. -/
 theorem weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty
@@ -133,7 +74,7 @@ theorem weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty
   · have hsum :
         (((∑ i, (ω i : ℝ) * |x i| : ℝ) : EReal)) =
           ∑ i, (((ω i : ℝ) * |x i| : ℝ) : EReal) := by
-      simpa using ereal_coe_sum (s := Finset.univ) (φ := fun i : ι ↦ (ω i : ℝ) * |x i|)
+      exact EReal.coe_finsetSum (s := Finset.univ) (f := fun i : ι ↦ (ω i : ℝ) * |x i|)
     have hbox :
         extendedIndicator {y : EuclideanSpace ℝ ι | ∀ i, ENNReal.ofReal |y i| ≤ α i} x = 0 :=
       extendedIndicator_of_mem hx
@@ -215,6 +156,7 @@ theorem weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty
 
 section
 
+omit [Fintype ι] in
 private theorem twoSidedSoftThreshold_apply_eq_scalar_box_display
     (ω : ι → NNReal) (α : ι → ENNReal) (x : EuclideanSpace ℝ ι) (i : ι) :
     𝓢[ω, α] x i =
@@ -252,6 +194,7 @@ private theorem twoSidedSoftThreshold_apply_eq_scalar_box_display
             min |soft_thresholding (ω i : ℝ) (x i)| (α i).toReal * Real.sign (x i) := by
         simp [hα]
 
+omit [Fintype ι] in
 private theorem prox_coordinate_truncated_linear_penalty_comp_abs_eq_singleton
     (ω : ι → NNReal) (α : ι → ENNReal) (x : EuclideanSpace ℝ ι) (i : ι) :
     prox[truncated_linear_penalty (ω i) (α i) ∘ abs] (x i) =
@@ -318,7 +261,6 @@ theorem prox_weighted_l1_box_penalty_eq_singleton_twoSidedSoftThreshold
 
 end
 
-
 variable {ι : Type*} [Fintype ι]
 
 lemma smul_weighted_l1_box_penalty_eq_scaled_weights_of_pos
@@ -337,9 +279,8 @@ lemma smul_weighted_l1_box_penalty_eq_scaled_weights_of_pos
     simp [extendedIndicator, hy]
     simpa [EReal.coe_mul] using!
       congrArg (fun r : ℝ ↦ ((r : ℝ) : EReal)) hsum_real
-  · simp [extendedIndicator, hy]
+  · simp [extendedIndicator, hy, -EReal.coe_finsetSum]
     simpa using! EReal.coe_mul_top_of_pos (show 0 < (lam : ℝ) by exact_mod_cast hlam)
-
 
 noncomputable section
 
@@ -601,6 +542,5 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_piecewise
     simpa [hres] using
       projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root
         (ω := ω) (α := α) (β := β) x lam hactive (hroot hactive)
-
 
 end

@@ -7,12 +7,10 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.LieDerivative.Tensor
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
-
 namespace DifferentialGeometry
 namespace TensorLieDeriv
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter
     DifferentialGeometry.Tensor0SBundle Function
@@ -369,18 +367,6 @@ def covariantDerivTensorRSModelWithin (r s : ℕ)
     TensorRSModel r s 𝕜 E :=
   covariantDerivTensorRSModelAt (𝕜 := 𝕜) (E := E) r s
     (fderivWithin 𝕜 T u x (X x)) (ΓX x) (T x)
-
-omit [CompleteSpace 𝕜] in
-lemma covariantSlotCorrection_modelProduct (s q : ℕ) (ΓX : E →L[𝕜] E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
-    (β : Tensor0SModel (𝕜 := 𝕜) (E := E) q) :
-    lieDerivCorrection (s + q) ΓX
-        (Bundle.continuousMultilinearMap.modelProduct s q α β) =
-      Bundle.continuousMultilinearMap.modelProduct s q
-          (lieDerivCorrection s ΓX α) β +
-        Bundle.continuousMultilinearMap.modelProduct s q
-          α (lieDerivCorrection q ΓX β) :=
-  lieDeriv_correction_modelProduct (𝕜 := 𝕜) (E := E) s q ΓX α β
 
 end ModelCovariantDerivative
 
@@ -857,7 +843,6 @@ end TensorLieDeriv
 namespace Tensor0SBundle
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap VectorField Filter Function
     DifferentialGeometry.TensorLieDeriv

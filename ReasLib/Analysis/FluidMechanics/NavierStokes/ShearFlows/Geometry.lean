@@ -34,7 +34,7 @@ theorem positiveMinimum_le_of_mem {xs : List ℚ} {x : ℚ} (hx : x ∈ xs) :
     · exact (min_le_right _ _).trans (ih hx)
 
 def boxGap (R S : RationalBox 2) : ℚ :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   max (max (R.lower 0 - S.upper 0) (S.lower 0 - R.upper 0))
     (max (R.lower 1 - S.upper 1) (S.lower 1 - R.upper 1))
 
@@ -72,7 +72,7 @@ theorem boxGap_pos_of_separated (R S : RationalBox 2)
   exact (not_le_of_gt hε) hbad
 
 def boxChartGap (A B : Fin 2 → ℚ) (R : RationalBox 2) : ℚ :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   min (min (R.lower 0 - A 0) (B 0 - R.upper 0))
     (min (R.lower 1 - A 1) (B 1 - R.upper 1))
 

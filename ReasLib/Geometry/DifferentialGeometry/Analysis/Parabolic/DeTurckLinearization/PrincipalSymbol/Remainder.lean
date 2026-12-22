@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearizati
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function
@@ -30,7 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-
 def chartDeTurckCorrectionHessBlock (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (d a b k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
   (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
@@ -49,7 +47,6 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [Boundary
           (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (h l b)) y +
            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) b (h l a)) y -
            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y) := rfl
-
 
 def chartDeTurckCorrectionGramDerivBlock (g : SmoothRiemannianMetric I M) (α : M)
     (h : ChartMetricPerturbation E) (d a b k : Fin (Module.finrank ℝ E)) (y : E) : ℝ :=
@@ -433,24 +430,6 @@ private lemma partialDeriv_zero_apply
   rw [hconst, partialDeriv_const]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_add_apply
-    (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b) =
-      fun y' => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b) y' +
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b) y' := by
-    funext y'
-    have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
-    rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
-          (h₁.differentiableAt a b y') (h₂.differentiableAt a b y')]
-  rw [hinner, partialDeriv_add (E := E)
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₂ a b))
-        (partialDeriv_perturbation_differentiableAt h₁ q a b y)
-        (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_add_apply
     (h₁ h₂ : ChartMetricPerturbation E) (p a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p ((h₁ + h₂) a b) y =
@@ -458,20 +437,6 @@ private lemma partialDeriv_add_apply
   have heq : ((h₁ + h₂) a b) = fun y'' => h₁ a b y'' + h₂ a b y'' := rfl
   rw [heq, partialDeriv_add (E := E) (h₁ a b) (h₂ a b)
         (h₁.differentiableAt a b y) (h₂.differentiableAt a b y)]
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partialDeriv_partialDeriv_smul_apply
-    (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
-      c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by
-  have hinner : DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b) =
-      fun y' => c • DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b) y' := by
-    funext y'
-    have heq : ((c • h) a b) = fun y'' => c • h a b y'' := rfl
-    rw [heq, partialDeriv_const_smul (E := E) c (h a b) (h.differentiableAt a b y')]
-  rw [hinner, partialDeriv_const_smul (E := E) c
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b))
-        (partialDeriv_perturbation_differentiableAt h q a b y), smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma partialDeriv_smul_apply
@@ -517,9 +482,9 @@ lemma chartDeTurckCorrectionHessBlock_add
     chartDeTurckCorrectionHessBlock_def, ← mul_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [partialDeriv_partialDeriv_add_apply h₁ h₂ d a l b y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d b l a y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d l a b y]
+  rw [RicciLinearization.Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ d a l b y,
+    RicciLinearization.Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ d b l a y,
+    RicciLinearization.Internal.partialDeriv_partialDeriv_add_apply h₁ h₂ d l a b y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -542,9 +507,9 @@ lemma chartDeTurckCorrectionHessBlock_smul
            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y) from by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [partialDeriv_partialDeriv_smul_apply c h d a l b y,
-      partialDeriv_partialDeriv_smul_apply c h d b l a y,
-      partialDeriv_partialDeriv_smul_apply c h d l a b y]
+    rw [RicciLinearization.Internal.partialDeriv_partialDeriv_smul_apply c h d a l b y,
+      RicciLinearization.Internal.partialDeriv_partialDeriv_smul_apply c h d b l a y,
+      RicciLinearization.Internal.partialDeriv_partialDeriv_smul_apply c h d l a b y]
     ring]
   ring
 

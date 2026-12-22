@@ -26,6 +26,12 @@ theorem stageDomain_subset (j : Fin (H.eventCount + 1)) :
     simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
     exact ⟨(H.time_nonneg _).trans ht.1, ht.2.le.trans (H.time_le_horizon_at _)⟩
 
+theorem first_le_stage_of_time_lt
+    {first : Fin (H.eventCount + 1)} {a : ℝ}
+    (hstart : H.time first ≤ a) (j : Fin H.eventCount)
+    (ha : a < H.time j.succ) : first ≤ j.castSucc :=
+  Fin.le_castSucc_iff.mpr (H.time_strictMono.lt_iff_lt.mp (hstart.trans_lt ha))
+
 theorem mem_stageDomain_iff (t : Icc (0 : ℝ) H.horizon)
     (j : Fin (H.eventCount + 1)) : t.1 ∈ H.stageDomain j ↔ H.activeStage t = j := by
   constructor
@@ -38,13 +44,7 @@ theorem mem_stageDomain_iff (t : Icc (0 : ℝ) H.horizon)
       simp only [stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
       apply H.activeStage_eq_of_maximal t i.castSucc ht.1
       intro k hk
-      by_contra hki
-      have hnext : i.succ ≤ k := by
-        change i.val + 1 ≤ k.val
-        have hlt := lt_of_not_ge hki
-        change i.val < k.val at hlt
-        omega
-      exact (not_le_of_gt ht.2) ((H.time_strictMono.monotone hnext).trans hk)
+      exact H.first_le_stage_of_time_lt hk i ht.2
   · intro he
     rw [← he]
     exact H.activeStage_mem t

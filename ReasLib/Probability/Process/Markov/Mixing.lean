@@ -82,8 +82,7 @@ private theorem integral_nStepLaw_eq_integral_kernel
   let κn : Kernel E E := discreteMatrixKernel p ^ n
   let κμ : Kernel Unit E := ProbabilityTheory.Kernel.const Unit (μ : Measure E)
   have hcomp : κn ∘ₘ (μ : Measure E) = (κn ∘ₖ κμ) () := by
-    simpa [κμ] using
-      (MeasureTheory.Measure.comp_eq_comp_const_apply (κ := κn) (μ := (μ : Measure E)))
+    simp [κμ]
   have hint : Integrable f ((κn ∘ₖ κμ) ()) := by
     -- The evolved law is a kernel composition over `Unit`.
     rw [← hcomp]
@@ -101,6 +100,7 @@ private theorem integral_nStepLaw_eq_integral_kernel
     _ = ∫ x, ∫ z, f z ∂((discreteMatrixKernel p ^ n) x) ∂(μ : Measure E) := by
           simp [κn, κμ]
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- The real probability of disagreement at time `n` under the starting law `P (x, y)`
 is at most `1`. -/
 private theorem disagreementProbReal_le_one
@@ -211,7 +211,7 @@ private theorem averagedTestFunctionDifference_le_twoMul_disagreementAverage
     exact ENNReal.toReal_nonneg
   have hD_le_one : ∀ x y, D x y ≤ 1 := by
     intro x y
-    simpa [D] using disagreementProbReal_le_one (P := P) (Z := Z) n x y
+    simp [D]
   have hInnerAvgInt :
       ∀ x, Integrable (fun y ↦ 2 * D x y) (ν : Measure E) := by
     intro x
@@ -367,7 +367,7 @@ theorem nStepTotalVariationDistance_tendsto_zero_of_hasSuccessfulCoupling
     exact ENNReal.toReal_nonneg
   have hD_le_one : ∀ n x y, D n x y ≤ 1 := by
     intro n x y
-    simpa [D] using disagreementProbReal_le_one (P := P) (Z := Z) n x y
+    simp [D]
   have hD_tendsto : ∀ x y, Tendsto (fun n : ℕ ↦ D n x y) atTop (𝓝 0) := by
     intro x y
     simpa [D, Measure.real] using

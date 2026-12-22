@@ -168,9 +168,9 @@ theorem IsArcBetween.exists_split {A : Set Plane} {p q z : Plane} (h : IsArcBetw
   have hsub₁ : Icc (0 : ℝ) r ⊆ I := Icc_subset_Icc le_rfl hr.2
   have hsub₂ : Icc r (1 : ℝ) ⊆ I := Icc_subset_Icc hr.1 le_rfl
   refine ⟨f '' Icc 0 r, f '' Icc r 1, ?_, ?_, ?_, ?_⟩
-  · have := isArcBetween_subarc_of_injOn_I hc hi zero_mem_I hr hr0
+  · have := isArcBetween_subarc_of_injOn_I hc hi unitInterval.zero_mem hr hr0
     rwa [uIcc_of_le hr.1] at this
-  · have := isArcBetween_subarc_of_injOn_I hc hi hr one_mem_I hr1
+  · have := isArcBetween_subarc_of_injOn_I hc hi hr unitInterval.one_mem hr1
     rwa [uIcc_of_le hr.2] at this
   · rw [← image_union, Icc_union_Icc_eq_Icc hr.1 hr.2]
   · rw [← hi.image_inter hsub₁ hsub₂, Icc_inter_Icc, max_eq_right hr.1, min_eq_left hr.2,
@@ -413,8 +413,8 @@ theorem not_isPreconnected_compl_of_coord {C : Set Plane} (hC : IsJordanCurve C)
     obtain ⟨g, -, hgi, hgim, hg0, hg1⟩ := hL₅arc
     have hhalf : (1 / 2 : ℝ) ∈ I := ⟨by norm_num, by norm_num⟩
     refine ⟨g (1 / 2), by rw [← hgim]; exact mem_image_of_mem g hhalf, ?_, ?_⟩
-    · rw [← hg0]; intro hcon; have := hgi hhalf zero_mem_I hcon; norm_num at this
-    · rw [← hg1]; intro hcon; have := hgi hhalf one_mem_I hcon; norm_num at this
+    · rw [← hg0]; intro hcon; have := hgi hhalf unitInterval.zero_mem hcon; norm_num at this
+    · rw [← hg1]; intro hcon; have := hgi hhalf unitInterval.one_mem hcon; norm_num at this
   obtain ⟨cpt, hcptOpen⟩ : ∃ c : Plane, c ∈ openSegment ℝ a b :=
     ⟨_, ⟨2⁻¹, 2⁻¹, by norm_num, by norm_num, by norm_num, rfl⟩⟩
   have hcptSeg : cpt ∈ segment ℝ a b := openSegment_subset_segment ℝ a b hcptOpen
@@ -434,7 +434,7 @@ theorem not_isPreconnected_compl_of_coord {C : Set Plane} (hC : IsJordanCurve C)
     have hcl : IsClosed (I ∩ f ⁻¹' segment ℝ a b) :=
       hfc.preimage_isClosed_of_isClosed isClosed_Icc hL₄closed
     have h0 : (0 : ℝ) ∈ I ∩ f ⁻¹' segment ℝ a b :=
-      ⟨zero_mem_I, by rw [mem_preimage, hf0]; exact hcptSeg⟩
+      ⟨unitInterval.zero_mem, by rw [mem_preimage, hf0]; exact hcptSeg⟩
     have hbdd : BddAbove (I ∩ f ⁻¹' segment ℝ a b) := ⟨1, fun t ht => ht.1.2⟩
     obtain ⟨h1, h2⟩ := hcl.csSup_mem ⟨0, h0⟩ hbdd
     exact ⟨_, h1, h2, fun t ht hmem => le_csSup hbdd ⟨ht, hmem⟩⟩
@@ -584,7 +584,7 @@ theorem IsJordanCurve.exists_ne {C : Set Plane} (hC : IsJordanCurve C) :
   obtain ⟨g, hg, rfl⟩ := hC
   have h0 : (0 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨le_rfl, by norm_num⟩
   have hh : (1 / 2 : ℝ) ∈ Ico (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
-  refine ⟨g 0, mem_image_of_mem g zero_mem_I, g (1 / 2),
+  refine ⟨g 0, mem_image_of_mem g unitInterval.zero_mem, g (1 / 2),
     mem_image_of_mem g ⟨by norm_num, by norm_num⟩, fun hcon => ?_⟩
   have := hg.injOn h0 hh hcon
   norm_num at this
@@ -648,13 +648,13 @@ theorem exists_unique_unbounded_connectedComponentIn_compl {C : Set Plane} (hC :
   -- single component named by any of its points.
   have hsub : beyondSquare r ⊆ connectedComponentIn Cᶜ base :=
     (isConnected_beyondSquare r).isPreconnected.subset_connectedComponentIn hbase hbeyond
-  refine ⟨base, hbeyond hbase, fun hb => Graph.not_isBounded_beyondSquare r (hb.subset hsub), ?_⟩
+  refine ⟨base, hbeyond hbase, fun hb => Schoenflies.Plane.not_isBounded_beyondSquare r (hb.subset hsub), ?_⟩
   intro z hz hzu
   -- An unbounded component escapes the square, so it meets the outside, so it is that one.
   obtain ⟨w, hw1, hw2⟩ : ∃ w, w ∈ connectedComponentIn Cᶜ z ∧ w ∈ beyondSquare r := by
     by_contra hcon
     push Not at hcon
-    refine hzu ((Graph.isBounded_closedSquare r).subset fun w hw => ?_)
+    refine hzu ((Schoenflies.Plane.isBounded_closedSquare 0 r).subset fun w hw => ?_)
     by_contra hout
     exact hcon w hw (by rw [beyondSquare_eq_compl]; exact hout)
   rw [connectedComponentIn_eq hw1, connectedComponentIn_eq (hsub hw2)]

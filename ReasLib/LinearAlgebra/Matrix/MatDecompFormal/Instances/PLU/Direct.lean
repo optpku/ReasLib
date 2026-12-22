@@ -68,7 +68,7 @@ private lemma isPermutation_blockDiag_one
         (fromBlocks (1 : Matrix Unit Unit R) 0 0 ((Equiv.toPEquiv σ).toMatrix) :
           Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) R) := by
     ext i j
-    cases i <;> cases j <;> rfl
+    cases i; cases j; rfl
   have hlex :
       IsPermutation (Aplain.reindex (sumToLexEquiv Unit β) (sumToLexEquiv Unit β)) :=
     (isPermutation_reindex (e := sumToLexEquiv Unit β) (A := Aplain)).1 hplain
@@ -85,39 +85,39 @@ omit [DecidableEq ι] in
 private lemma pivotLowerFactor_mul_headBlock
     [DivisionRing R]
     (A : Matrix ι ι R)
-    (hPivot : PLUPivotReady ι A) :
-    let A' := pluHeadTailPlain ι A
-    pluPivotLowerFactor ι A * A'.toBlocks₁₁ = A'.toBlocks₂₁ := by
+    (hPivot : headPivotReady ι A) :
+    let A' := headTailMatrix ι A
+    headLowerFactor ι A * A'.toBlocks₁₁ = A'.toBlocks₂₁ := by
   classical
   ext i j
   cases j
   have h_inv :
       (A (headElem (α := ι)) (headElem (α := ι)))⁻¹ * A (headElem (α := ι)) (headElem (α := ι)) = 1 :=
     inv_mul_cancel₀ hPivot
-  simp [pluPivotLowerFactor, pluHeadTailPlain, pluHeadInv, Matrix.mul_apply,
+  simp [headLowerFactor, headTailMatrix, headPivotInv, Matrix.mul_apply,
     Matrix.toBlocks₂₁, Matrix.toBlocks₁₁, Matrix.reindex_apply, h_inv, mul_assoc]
 
 private lemma pivotReady_plain_equation
     [DivisionRing R]
     (A : Matrix ι ι R)
-    (hPivot : PLUPivotReady ι A)
-    {P' L' U' : Matrix (PLUTailIdx ι) (PLUTailIdx ι) R}
-    (hEq' : P' * pluSchurSlice ι A = L' * U') :
-    let Aplain := pluHeadTailPlain ι A
-    let l := pluPivotLowerFactor ι A
-    let L21 : Matrix (PLUTailIdx ι) Unit R := P' * l
-    let Pplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+    (hPivot : headPivotReady ι A)
+    {P' L' U' : Matrix (TailIdx ι) (TailIdx ι) R}
+    (hEq' : P' * headSchurSlice ι A = L' * U') :
+    let Aplain := headTailMatrix ι A
+    let l := headLowerFactor ι A
+    let L21 : Matrix (TailIdx ι) Unit R := P' * l
+    let Pplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
       fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-    let Lplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+    let Lplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
       fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
-    let Uplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+    let Uplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
       fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ 0 U'
     Pplain * Aplain = Lplain * Uplain := by
   classical
   dsimp
-  let Aplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := pluHeadTailPlain ι A
-  let l : Matrix (PLUTailIdx ι) Unit R := pluPivotLowerFactor ι A
-  let L21 : Matrix (PLUTailIdx ι) Unit R := P' * l
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := headTailMatrix ι A
+  let l : Matrix (TailIdx ι) Unit R := headLowerFactor ι A
+  let L21 : Matrix (TailIdx ι) Unit R := P' * l
   have hlA11 : l * Aplain.toBlocks₁₁ = Aplain.toBlocks₂₁ := by
     simpa [l, Aplain] using pivotLowerFactor_mul_headBlock A hPivot
   have hA21_factor : L21 * Aplain.toBlocks₁₁ = P' * Aplain.toBlocks₂₁ := by
@@ -126,30 +126,30 @@ private lemma pivotReady_plain_equation
         rw [Matrix.mul_assoc]
       _ = P' * Aplain.toBlocks₂₁ := by
         rw [hlA11]
-  have hSchur_restore : pluSchurSlice ι A + l * Aplain.toBlocks₁₂ = Aplain.toBlocks₂₂ := by
-    dsimp [pluSchurSlice, pluPivotLowerFactor, pluHeadTailPlain, l, Aplain]
+  have hSchur_restore : headSchurSlice ι A + l * Aplain.toBlocks₁₂ = Aplain.toBlocks₂₂ := by
+    dsimp [headSchurSlice, headLowerFactor, headTailMatrix, l, Aplain]
     abel
   have hA22_factor : L21 * Aplain.toBlocks₁₂ + L' * U' = P' * Aplain.toBlocks₂₂ := by
     calc
-      (P' * l) * Aplain.toBlocks₁₂ + L' * U' = (P' * l) * Aplain.toBlocks₁₂ + P' * pluSchurSlice ι A := by
+      (P' * l) * Aplain.toBlocks₁₂ + L' * U' = (P' * l) * Aplain.toBlocks₁₂ + P' * headSchurSlice ι A := by
         rw [hEq']
-      _ = P' * (l * Aplain.toBlocks₁₂) + P' * pluSchurSlice ι A := by
+      _ = P' * (l * Aplain.toBlocks₁₂) + P' * headSchurSlice ι A := by
         rw [Matrix.mul_assoc]
-      _ = P' * (l * Aplain.toBlocks₁₂ + pluSchurSlice ι A) := by
+      _ = P' * (l * Aplain.toBlocks₁₂ + headSchurSlice ι A) := by
         rw [← Matrix.mul_add]
       _ = P' * Aplain.toBlocks₂₂ := by
         rw [add_comm, hSchur_restore]
-  let Pplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Pplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-  let Lplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Lplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
-  let Uplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Uplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ 0 U'
   calc
     Pplain * Aplain
         = Pplain *
             (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
-              Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R) := by
+              Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R) := by
               simpa using congrArg (fun M => Pplain * M) (fromBlocks_toBlocks Aplain).symm
     _ = fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂
           (P' * Aplain.toBlocks₂₁) (P' * Aplain.toBlocks₂₂) := by
@@ -188,18 +188,18 @@ theorem zeroColumn_pluHeadTailSubmatrixLift
     (hP :
       HasPLU
         (A.submatrix
-          (fun i : PLUTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : PLUTailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
     HasPLU A := by
   classical
-  let e0 : ι ≃ Unit ⊕ PLUTailIdx ι := headTailEquiv (α := ι)
-  let s : Unit ⊕ PLUTailIdx ι ≃ Unit ⊕ₗ PLUTailIdx ι := sumToLexEquiv Unit (PLUTailIdx ι)
-  let e : ι ≃ Unit ⊕ₗ PLUTailIdx ι := headTailLexEquiv (α := ι)
-  let Aplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := Matrix.reindex e0 e0 A
+  let e0 : ι ≃ Unit ⊕ TailIdx ι := headTailEquiv (α := ι)
+  let s : Unit ⊕ TailIdx ι ≃ Unit ⊕ₗ TailIdx ι := sumToLexEquiv Unit (TailIdx ι)
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := Matrix.reindex e0 e0 A
   have hSlice :
       A.submatrix
-          (fun i : PLUTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : PLUTailIdx ι => headTailEquiv.symm (Sum.inr j)) =
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)) =
         Aplain.toBlocks₂₂ := by
     simpa [Aplain, e0] using
       (submatrix_inr_inr_eq_toBlocks₂₂ e0 e0 A)
@@ -214,18 +214,18 @@ theorem zeroColumn_pluHeadTailSubmatrixLift
   rw [← hAblk] at hBlocks
   obtain ⟨hA11, hA21⟩ : Aplain.toBlocks₁₁ = 0 ∧ Aplain.toBlocks₂₁ = 0 := hBlocks
   rcases hPplain with ⟨⟨P', L', U'⟩, ⟨hPerm', hL', hU'⟩, hEq'⟩
-  let Pplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Pplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-  let Lplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Lplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 L'
-  let Uplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
+  let Uplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (0 : Matrix Unit Unit R) Aplain.toBlocks₁₂ 0 U'
   have hPlainEq : Pplain * Aplain = Lplain * Uplain := by
     calc
       Pplain * Aplain
           = Pplain *
               (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
-                Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R) := by
+                Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R) := by
                 simpa using congrArg (fun M => Pplain * M) (fromBlocks_toBlocks Aplain).symm
       _ = fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂
             (P' * Aplain.toBlocks₂₁) (P' * Aplain.toBlocks₂₂) := by
@@ -248,11 +248,11 @@ theorem zeroColumn_pluHeadTailSubmatrixLift
                 (L' := L')
                 (U₁₂ := Aplain.toBlocks₁₂)
                 (U' := U'))
-  let Pblk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R :=
+  let Pblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-  let Lblk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R :=
+  let Lblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 L'
-  let Ublk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R :=
+  let Ublk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (0 : Matrix Unit Unit R) (Matrix.reindex s s Aplain).toBlocks₁₂ 0 U'
   have hUblk_def :
       Ublk = fromBlocks (0 : Matrix Unit Unit R) (Matrix.reindex e e A).toBlocks₁₂ 0 U' := by
@@ -319,24 +319,24 @@ theorem nontrivial_pivotReady_pluHeadTailSchurLift
     {ι : Type} [DivisionRing R] (fι : Fintype ι) (dι : DecidableEq ι) (oι : LinearOrder ι) (nι : Nonempty ι)
     [Nontrivial ι]
     (A : Matrix ι ι R)
-    (hPivot : PLUPivotReady ι A)
-    (hP : HasPLU (pluSchurSlice ι A)) :
+    (hPivot : headPivotReady ι A)
+    (hP : HasPLU (headSchurSlice ι A)) :
     HasPLU A := by
   classical
   rcases hP with ⟨⟨P', L', U'⟩, ⟨hPerm', hL', hU'⟩, hEq'⟩
-  let e0 : ι ≃ Unit ⊕ PLUTailIdx ι := headTailEquiv (α := ι)
-  let s : Unit ⊕ PLUTailIdx ι ≃ Unit ⊕ₗ PLUTailIdx ι := sumToLexEquiv Unit (PLUTailIdx ι)
-  let e : ι ≃ Unit ⊕ₗ PLUTailIdx ι := headTailLexEquiv (α := ι)
-  let Aplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := pluHeadTailPlain ι A
-  let Ablk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R := Matrix.reindex e e A
-  let l : Matrix (PLUTailIdx ι) Unit R := pluPivotLowerFactor ι A
-  let L21 : Matrix (PLUTailIdx ι) Unit R := P' * l
-  let Pplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-  let Lplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
-  let Uplain : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R := fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ 0 U'
-  let Pblk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
-  let Lblk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
-  let Ublk : Matrix (Unit ⊕ₗ PLUTailIdx ι) (Unit ⊕ₗ PLUTailIdx ι) R := fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 U'
+  let e0 : ι ≃ Unit ⊕ TailIdx ι := headTailEquiv (α := ι)
+  let s : Unit ⊕ TailIdx ι ≃ Unit ⊕ₗ TailIdx ι := sumToLexEquiv Unit (TailIdx ι)
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := headTailMatrix ι A
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := Matrix.reindex e e A
+  let l : Matrix (TailIdx ι) Unit R := headLowerFactor ι A
+  let L21 : Matrix (TailIdx ι) Unit R := P' * l
+  let Pplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
+  let Lplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
+  let Uplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R := fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ 0 U'
+  let Pblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 0 P'
+  let Lblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := fromBlocks (1 : Matrix Unit Unit R) 0 L21 L'
+  let Ublk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 U'
   have hPlainEq := pivotReady_plain_equation A hPivot hEq'
   have hAblk : Matrix.reindex s s Aplain = Ablk := by
     exact reindex_reindex e0 e0 s s A
@@ -369,7 +369,7 @@ theorem nontrivial_pivotReady_pluHeadTailSchurLift
       (U_blk := Ublk)
       hBlkEq
   have hPermBlk : IsPermutation Pblk := by
-    exact isPermutation_blockDiag_one (β := PLUTailIdx ι) hPerm'
+    exact isPermutation_blockDiag_one (β := TailIdx ι) hPerm'
   have hLblk : Components.Properties.IsUnitLowerTriangular Lblk := by
     apply (Matrix.isUnitLowerTriangular_iff_transpose Lblk).1
     exact Matrix.IsUnitLowerTriangular.fromBlocks_sumLex L21
@@ -415,12 +415,12 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
   intro ι fι dι oι nι A hA hP
   by_cases h_sub : Subsingleton ι
   · exact @base_plu_subsingleton ι R fι dι oι _ h_sub A
-  · by_cases hPivot : PLUPivotReady ι A
+  · by_cases hPivot : headPivotReady ι A
     · have hslice :
           ((pluHeadTailSubmatrixStrategyCore.strategy fι dι oι nι).reduction.slice A hA) =
-            pluSchurSlice ι A := by
+            headSchurSlice ι A := by
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
-          pluPivotSchurReduction, pluZeroColumnReduction,
+          pluPivotSchurReduction, headSchurReductionWith, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
         exact dite_eq_left hPivot
       exact @nontrivial_pivotReady_pluHeadTailSchurLift _ _ _ fι dι oι nι
@@ -429,10 +429,10 @@ theorem pluHeadTailSubmatrixLift [DivisionRing R] :
       have hslice :
           ((pluHeadTailSubmatrixStrategyCore.strategy fι dι oι nι).reduction.slice A hA) =
             A.submatrix
-              (fun i : PLUTailIdx ι => headTailEquiv.symm (Sum.inr i))
-              (fun j : PLUTailIdx ι => headTailEquiv.symm (Sum.inr j)) := by
+              (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+              (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)) := by
         dsimp [pluHeadTailSubmatrixStrategyCore, pluHeadTailReduction,
-          pluPivotSchurReduction, pluZeroColumnReduction,
+          pluPivotSchurReduction, headSchurReductionWith, pluZeroColumnReduction,
           MatDecompFormal.Abstractions.ReductionMethod.try_else]
         exact dite_eq_right hPivot
       exact zeroColumn_pluHeadTailSubmatrixLift A hZero (hslice ▸ hP)

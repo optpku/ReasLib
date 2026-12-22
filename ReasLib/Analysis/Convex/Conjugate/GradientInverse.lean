@@ -17,6 +17,7 @@ public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinea
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Tactic.Module
+import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 /-!
 # The gradient of a conjugate as an inverse gradient
@@ -66,28 +67,6 @@ private lemma inner_sub_pos_of_approximates_identity
   rw [inner_sub_left]
   nlinarith
 
-/-- The derivative of a smooth function along an affine line is its gradient paired with
-the line direction. -/
-private lemma hasDerivAt_along_affine_line
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
-    {H : E → ℝ} (hH : Differentiable ℝ H) (z d : E) (t : ℝ) :
-    HasDerivAt (fun s : ℝ ↦ H (z + s • d))
-      ⟪gradient H (z + t • d), d⟫_ℝ t := by
-  -- Differentiate the affine parametrization and then compose with `H`.
-  have h_line_raw := (hasDerivAt_const t z).add ((hasDerivAt_id t).smul_const d)
-  have h_line_fun :
-      (fun s : ℝ ↦ z) + (fun s : ℝ ↦ id s • d) = fun s : ℝ ↦ z + s • d := by
-    funext s
-    rfl
-  have h_line : HasDerivAt (fun s : ℝ ↦ z + s • d) d t := by
-    rw [← h_line_fun]
-    simpa only [zero_add, one_smul] using h_line_raw
-  have h_comp := hH.differentiableAt.hasGradientAt.hasFDerivAt.comp_hasDerivAt t h_line
-  have h_comp_fun :
-      H ∘ (fun s : ℝ ↦ z + s • d) = fun s : ℝ ↦ H (z + s • d) := rfl
-  rw [← h_comp_fun]
-  simpa only [toDual_apply_apply] using h_comp
-
 /-- Along every nonconstant affine line, a differentiable potential whose gradient approximates
 the identity is strictly convex. -/
 private lemma strictConvexOn_affine_line_of_gradient_approximates_identity
@@ -99,7 +78,7 @@ private lemma strictConvexOn_affine_line_of_gradient_approximates_identity
   have h_line_deriv (t : ℝ) :
       HasDerivAt (fun s : ℝ ↦ H (z + s • d))
         ⟪gradient H (z + t • d), d⟫_ℝ t :=
-    hasDerivAt_along_affine_line h_H_diff z d t
+    Differentiable.hasDerivAt_line_inner_gradient h_H_diff z d t
   have h_deriv_strict : StrictMono (deriv fun t : ℝ ↦ H (z + t • d)) := by
     intro a b hab
     rw [(h_line_deriv a).deriv, (h_line_deriv b).deriv]
@@ -139,7 +118,7 @@ theorem isGreatest_pairing_sub_at_inv_gradient
     have hd : y - z ≠ 0 := sub_ne_zero.mpr hy
     have h_line_convex := strictConvexOn_affine_line_of_gradient_approximates_identity
       H c h_H_diff h_approx hc z (y - z) hd
-    have h_line_deriv := hasDerivAt_along_affine_line h_H_diff z (y - z) 0
+    have h_line_deriv := Differentiable.hasDerivAt_line_inner_gradient h_H_diff z (y - z) 0
     have h_slope := h_line_convex.lt_slope_of_hasDerivAt
       (Set.mem_univ 0) (Set.mem_univ 1) zero_lt_one h_line_deriv
     have h_endpoint : z + (1 : ℝ) • (y - z) = y := by

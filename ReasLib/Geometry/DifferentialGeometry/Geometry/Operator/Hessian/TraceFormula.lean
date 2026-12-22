@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.Cha
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -1168,15 +1167,6 @@ theorem laplacian_sq_le_dim_mul_frobenius_sq_of_orthonormal
       (I := I) g x hx_target j
   exact laplacian_sq_le_dim_mul_frobenius_sq_of_chartContractedChristoffelOn
     (I := I) g hf x hcc h_orth
-
-alias chartHessTrace_eq_laplacian_pointwise := _root_.DifferentialGeometry.Geometry.Operator.chartHessTrace_eq_laplacian
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem chartHessTrace_eq_laplacian_pointwise_of_boundaryless
-    [I.Boundaryless] [T2Space M] (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
-    chartHessTrace (I := I) g f x = ΔG (I := I) g ⟨_, hf⟩ x :=
-  _root_.DifferentialGeometry.Geometry.Operator.chartHessTrace_eq_laplacian_of_boundaryless g hf x
 
 end Operator
 end Geometry

@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Toponogov.SquaredDistanceConvexity
 
 noncomputable section
 open Bundle Filter Manifold Set
@@ -78,7 +79,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 private theorem metric_inner_sq_le_one (g : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) (hu : g.inner x u u = 1) (hv : g.inner x v v = 1) :
     (g.inner x u v) ^ 2 ≤ 1 := by
-  have h := gInner_self_nonneg (I := I) g x (v - (g.inner x u v) • u)
+  have h := metric_inner_self_nonneg (I := I) g x (v - (g.inner x u v) • u)
   simp only [map_sub, map_smul, sub_apply,
     smul_apply, smul_eq_mul] at h
   rw [hu, hv, g.symm x v u] at h
@@ -87,25 +88,6 @@ private theorem metric_inner_sq_le_one (g : SmoothRiemannianMetric I M) (x : M)
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-private theorem unit_intrinsic_dist_le_abs
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (q : M) (u : TangentSpace I q) (hu : g.inner q u u = 1) (s t : ℝ) :
-    (riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm q u s)
-      (intrinsicGeodesic (I := I) g hEnorm q u t)).toReal ≤ |t - s| := by
-  have hbound : riemannianEDist I
-      (intrinsicGeodesic (I := I) g hEnorm q u s)
-      (intrinsicGeodesic (I := I) g hEnorm q u t) ≤ ENNReal.ofReal |t - s| := by
-    rcases le_total s t with hst | hts
-    · simpa only [hu, Real.sqrt_one, one_mul, abs_of_nonneg (sub_nonneg.mpr hst)] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hst
-    · rw [riemannianEDist_comm]
-      simpa only [hu, Real.sqrt_one, one_mul,
-        abs_of_nonpos (sub_nonpos.mpr hts), neg_sub] using
-        intrinsicGeodesic_riemannianEDist_le (I := I) g hEnorm q u hts
-  have h := ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
-  rwa [ENNReal.toReal_ofReal (abs_nonneg _)] at h
-
 
 theorem cosh_distance_upper_support_of_sectional_lower_bound_on_minimizing_lens
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -144,7 +126,7 @@ theorem cosh_distance_upper_support_of_sectional_lower_bound_on_minimizing_lens
       rw [abs_mul, abs_mul, abs_of_nonneg (ENNReal.toReal_nonneg)]
       apply mul_le_mul_of_nonneg_left _ (abs_nonneg k)
       rw [hpx]
-      exact unit_intrinsic_dist_le_abs g hEnorm q u hu x t
+      exact Geometry.Comparison.Toponogov.Internal.unit_intrinsic_dist_le_abs g hEnorm q u hu x t
     · have hd : deriv (fun t => Real.cosh (k * (t - x))) =
           fun t => Real.sinh (k * (t - x)) * k := by
         funext t

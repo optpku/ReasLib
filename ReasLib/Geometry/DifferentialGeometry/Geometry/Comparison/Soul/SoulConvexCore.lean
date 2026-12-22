@@ -25,10 +25,8 @@ section Metric
 
 variable {X : Type*} [MetricSpace X]
 
-
 def rayBusemannSublevel (p : X) (a : ℝ) : Set X :=
   {x | ∀ c : ℝ≥0 → X, Isometry c → c 0 = p → busemann c x ≤ a}
-
 
 theorem isClosed_rayBusemannSublevel (p : X) (a : ℝ) :
     IsClosed (rayBusemannSublevel p a) := by
@@ -36,18 +34,15 @@ theorem isClosed_rayBusemannSublevel (p : X) (a : ℝ) :
   exact isClosed_iInter fun c => isClosed_iInter fun hc =>
     isClosed_iInter fun _ => isClosed_le (lipschitzWith_busemann hc).continuous continuous_const
 
-
 theorem rayBusemannSublevel_mono (p : X) : Monotone (rayBusemannSublevel p) := by
   intro a b hab x hx c hc hc0
   exact (hx c hc hc0).trans hab
-
 
 theorem self_mem_rayBusemannSublevel (p : X) {a : ℝ} (ha : 0 ≤ a) :
     p ∈ rayBusemannSublevel p a := by
   intro c hc hc0
   have h := busemann_ray hc 0
   simpa only [hc0, NNReal.coe_zero] using h.le.trans ha
-
 
 theorem closedBall_subset_rayBusemannSublevel (p : X) (a : ℝ) :
     Metric.closedBall p a ⊆ rayBusemannSublevel p a := by
@@ -56,14 +51,12 @@ theorem closedBall_subset_rayBusemannSublevel (p : X) (a : ℝ) :
   rw [hc0] at h
   exact h.trans hx
 
-
 theorem iUnion_rayBusemannSublevel (p : X) :
     (⋃ n : ℕ, rayBusemannSublevel p (n : ℝ)) = univ := by
   apply eq_univ_of_forall
   intro x
   obtain ⟨n, hn⟩ := exists_nat_ge (dist x p)
   exact mem_iUnion.2 ⟨n, closedBall_subset_rayBusemannSublevel p n hn⟩
-
 
 theorem rayBusemannSublevel_subset_interior (p : X) {a b : ℝ} (hab : a < b) :
     rayBusemannSublevel p a ⊆ interior (rayBusemannSublevel p b) := by
@@ -93,14 +86,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 theorem convexOn_busemann_intrinsicGeodesic_unit
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
@@ -114,7 +99,7 @@ theorem convexOn_busemann_intrinsicGeodesic_unit
   have hF (t : ℝ≥0) : ConvexOn ℝ D (F t) := by
     have h := convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
       (I := I) g hEnorm hsec (c t) q u hu hD
-    simp only [riemannian_toReal_eq_dist (I := I)] at h
+    simp only [riemannianEDist_toReal_eq_dist (I := I)] at h
     exact (h.add_const ((t : ℝ) ^ 2)).smul (by positivity)
   have hlim (s : ℝ) : Tendsto (fun t => F t s) atTop (𝓝 (busemann c (gamma s))) := by
     have hB := tendsto_busemannApprox hc (gamma s)
@@ -156,8 +141,8 @@ theorem convexOn_busemann_intrinsicGeodesic
   let u : TangentSpace I q := L⁻¹ • v
   have hu : g.inner q u u = 1 := by
     dsimp only [u]
-    rw [gInner_smul_self]
-    have hsq : g.inner q v v = L ^ 2 := (Real.sq_sqrt (gInner_self_nonneg g q v)).symm
+    rw [SmoothRiemannianMetric.metric_inner_smul_self]
+    have hsq : g.inner q v v = L ^ 2 := (Real.sq_sqrt (metric_inner_self_nonneg g q v)).symm
     rw [hsq, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLu : L • u = v := by simp [u, smul_smul, hL.ne']
   have h := convexOn_busemann_intrinsicGeodesic_unit
@@ -213,14 +198,14 @@ private theorem isCompact_rayBusemannSublevel_nonneg
   choose v hunit hend using fun n => soul_unit_minimizing_initial (I := I) g hEnorm p (x n) (hdpos n)
   have hmin (n : ℕ) : (riemannianEDist I p
       (intrinsicGeodesic (I := I) g hEnorm p (v n) (d n))).toReal = d n := by
-    rw [hend n, riemannian_toReal_eq_dist (I := I)]
+    rw [hend n, riemannianEDist_toReal_eq_dist (I := I)]
   obtain ⟨u, hu, phi, hphi, hlim, hray⟩ :=
     exists_minimizing_ray_subsequence (I := I) g hEnorm p v d hunit hdpos hmin hdiv
   let gamma : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p u
   have hzero : gamma 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p u
   have hLip : LipschitzWith 1 gamma := lipschitzWith_one_intrinsicGeodesic g hEnorm p u hu
   have hrad (s : ℝ) (hs : 0 ≤ s) : dist (gamma 0) (gamma s) = s := by
-    rw [hzero, ← riemannian_toReal_eq_dist (I := I), hray s hs, ENNReal.toReal_ofReal hs]
+    rw [hzero, ← riemannianEDist_toReal_eq_dist (I := I), hray s hs, ENNReal.toReal_ofReal hs]
   have hiso : Isometry (fun s : ℝ≥0 => gamma (s : ℝ)) := by
     apply Isometry.of_dist_eq
     intro s t
@@ -264,7 +249,7 @@ theorem isCompact_rayBusemannSublevel
       (isClosed_rayBusemannSublevel p k) (rayBusemannSublevel_mono p (le_of_not_ge hk))
 
 omit [ConnectedSpace M] in
-private theorem geodesicSegment_eqOn_intrinsic
+protected theorem Internal.geodesicSegment_eqOn_intrinsic
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
     (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
@@ -319,7 +304,7 @@ theorem isTotallyConvex_rayBusemannSublevel
   rcases hab.eq_or_lt with rfl | hab
   · have ht' : t = a := le_antisymm ht.2 ht.1
     simpa only [ht'] using ha
-  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ := Internal.geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
   rw [heq ht]
   apply intrinsicGeodesic_mem_rayBusemannSublevel (I := I) g hEnorm hsec p q v
     (a := a - r) (b := b - r) ⟨sub_le_sub_right ht.1 r, sub_le_sub_right ht.2 r⟩

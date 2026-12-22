@@ -25,7 +25,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.Sobolev
 
@@ -844,37 +843,6 @@ theorem rawTensorConnLap_chartα_raw_eq_T₀_linear_formula_on_goodSet
         invGram_reorder_zeroth (E := E) IG GC0 R]
     abel
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_iteratedFDeriv_norm_bound_on_compact
-    {f : EuclN → ℝ} {sset : Set EuclN} (hf : ContDiffOn ℝ ∞ f sset) (hs : IsOpen sset)
-    {K : Set EuclN} (hK : IsCompact K) (hKs : K ⊆ sset) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ l ≤ N, ∀ y ∈ K, ‖iteratedFDeriv ℝ l f y‖ ≤ C := by
-  classical
-  have h_uniq : UniqueDiffOn ℝ sset := hs.uniqueDiffOn
-  have h_per_order : ∀ l : ℕ, ∃ Cl : ℝ, 0 ≤ Cl ∧ ∀ y ∈ K,
-      ‖iteratedFDeriv ℝ l f y‖ ≤ Cl := by
-    intro l
-    by_cases hKne : K.Nonempty
-    · have h_iter_contOn : ContinuousOn (fun y => iteratedFDerivWithin ℝ l f sset y) sset :=
-        hf.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) h_uniq
-      have h_iter_K : ContinuousOn (iteratedFDerivWithin ℝ l f sset) K :=
-        h_iter_contOn.mono hKs
-      have h_norm_K : ContinuousOn (fun y => ‖iteratedFDerivWithin ℝ l f sset y‖) K :=
-        continuous_norm.comp_continuousOn h_iter_K
-      obtain ⟨y₀, _, hy₀_max⟩ := hK.exists_isMaxOn hKne h_norm_K
-      refine ⟨‖iteratedFDerivWithin ℝ l f sset y₀‖, norm_nonneg _, fun y hy => ?_⟩
-      have h₁ : ‖iteratedFDerivWithin ℝ l f sset y‖ ≤
-          ‖iteratedFDerivWithin ℝ l f sset y₀‖ := hy₀_max hy
-      rwa [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := f) l hs (hKs hy)] at h₁
-    · exact ⟨0, le_refl _, fun y hy => absurd ⟨y, hy⟩ hKne⟩
-  choose Cl hCl_nn hCl using h_per_order
-  refine ⟨(Finset.range (N + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos N)⟩ Cl, ?_, ?_⟩
-  · exact le_trans (hCl_nn 0)
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (Nat.succ_pos N)))
-  · intro l hl y hy
-    exact (hCl l y hy).trans
-      (Finset.le_sup' Cl (Finset.mem_range.mpr (by omega)))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartTargetEuclid_preimage_mem_goodSet
@@ -956,7 +924,7 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
         ‖iteratedFDeriv ℝ i (C_2 k' l') y‖ ≤ C := by
     have h_each : ∀ p : Fin n × Fin n, ∃ C : ℝ, 0 ≤ C ∧ ∀ i ≤ 2 * k, ∀ y ∈ K,
         ‖iteratedFDeriv ℝ i (C_2 p.1 p.2) y‖ ≤ C := fun p =>
-      exists_iteratedFDeriv_norm_bound_on_compact (hC2cd p.1 p.2) h_open hK_compact hK_sub (2 * k)
+      exists_iteratedFDeriv_norm_bound_on_compactR (hC2cd p.1 p.2) h_open hK_compact hK_sub (2 * k)
     choose Cf hCf_nn hCf using h_each
     refine ⟨(Finset.univ : Finset (Fin n × Fin n)).sup' Finset.univ_nonempty Cf, ?_, ?_⟩
     · obtain ⟨p₀, _⟩ := Finset.univ_nonempty (α := Fin n × Fin n)
@@ -970,7 +938,7 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
     have h_each : ∀ p : (Fin r → Fin n) × (Fin s → Fin n) × Fin n,
         ∃ C : ℝ, 0 ≤ C ∧ ∀ i ≤ 2 * k, ∀ y ∈ K,
           ‖iteratedFDeriv ℝ i (C_1 p.1 p.2.1 p.2.2) y‖ ≤ C := fun p =>
-      exists_iteratedFDeriv_norm_bound_on_compact (hC1cd p.1 p.2.1 p.2.2)
+      exists_iteratedFDeriv_norm_bound_on_compactR (hC1cd p.1 p.2.1 p.2.2)
         h_open hK_compact hK_sub (2 * k)
     choose Cf hCf_nn hCf using h_each
     refine ⟨(Finset.univ : Finset ((Fin r → Fin n) × (Fin s → Fin n) × Fin n)).sup'
@@ -987,7 +955,7 @@ private lemma exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsCon
     have h_each : ∀ p : (Fin r → Fin n) × (Fin s → Fin n),
         ∃ C : ℝ, 0 ≤ C ∧ ∀ i ≤ 2 * k, ∀ y ∈ K,
           ‖iteratedFDeriv ℝ i (C_0 p.1 p.2) y‖ ≤ C := fun p =>
-      exists_iteratedFDeriv_norm_bound_on_compact (hC0cd p.1 p.2) h_open hK_compact hK_sub (2 * k)
+      exists_iteratedFDeriv_norm_bound_on_compactR (hC0cd p.1 p.2) h_open hK_compact hK_sub (2 * k)
     choose Cf hCf_nn hCf using h_each
     refine ⟨(Finset.univ : Finset ((Fin r → Fin n) × (Fin s → Fin n))).sup'
         Finset.univ_nonempty Cf, ?_, ?_⟩
@@ -1356,46 +1324,6 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
     rw [h_tsupp_empty] at hx_support
     exact hx_support
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ chartCutoffSupport (I := I) (M := M) α) :
-    (chartAtlasPOU I M α : M → ℝ)
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) = 0 := by
-  classical
-  set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hb_def
-  by_contra hne
-  have hb_support : b ∈ tsupport ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-    subset_tsupport _ (by simpa [Function.mem_support] using hne)
-  have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have h_round : (extChartAt I α) b = (toEuclidean (E := E)).symm y := by
-    rw [hb_def]; exact (extChartAt I α).right_inv hy_pre
-  apply hy_off
-  refine ⟨(extChartAt I α) b, ⟨b, hb_support, rfl⟩, ?_⟩
-  rw [h_round]; simp
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private lemma rawConnLapPouPullCont (α : M) :
-    ContinuousOn
-      (fun y : EuclN =>
-        (chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have hPOU_cont : Continuous fun x : M => (chartAtlasPOU I M α : M → ℝ) x :=
-    ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff).continuous
-  have hSymmCont : ContinuousOn ((extChartAt I α).symm) (extChartAt I α).target :=
-    continuousOn_extChartAt_symm α
-  have h_inner : ContinuousOn
-      (fun y : EuclN => (extChartAt I α).symm ((toEuclidean (E := E)).symm y))
-      (chartTargetEuclid (I := I) (M := M) α) := by
-    refine hSymmCont.comp (toEuclidean (E := E)).symm.continuous.continuousOn ?_
-    intro y hy
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  exact hPOU_cont.comp_continuousOn h_inner
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma rawConnLapPullIntegrand_aemeasurable
@@ -1433,7 +1361,7 @@ private lemma rawConnLapPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (rawConnLapPouPullCont (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (Tensor.Internal.continuousOn_chartAtlasPOU_pullback (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 
@@ -1770,7 +1698,7 @@ private lemma rawConnLap_pointwise_integrand_le
     calc ρ * LHSsum ≤ ρ * (Ccomb * R) := mul_le_mul_of_nonneg_left h_LHSsum_le hρ_nn
       _ = Ccomb * (ρ * R) := by ring
   · have hρ0 : ρ = 0 :=
-      rawConnLapPouPull_eq_zero_off_kernel (I := I) (M := M) α y hy hyK
+      Chart.chartAtlasPOU_eq_zero_off_chartCutoffSupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
 
 omit [CompactSpace M] in
@@ -2043,23 +1971,6 @@ theorem exists_rawConnLapIter_toHs_le_toHs
               (k + (i + 1)) T‖ := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem toHs_norm_mono (g : SmoothRiemannianMetric I M) {r s : ℕ} {m n : ℕ} (hmn : m ≤ n)
-    (T : Integral.L2.SmoothCcTensor g r s) :
-    ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := r) (s := s) m T‖ ≤
-      ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := r) (s := s) n T‖ := by
-  rw [tensorPouSobolevHilbert_norm_eq, tensorPouSobolevHilbert_norm_eq]
-  refine ENNReal.toReal_mono (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g n T).ne ?_
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hmn
-  clear hmn
-  induction d with
-  | zero => simp
-  | succ d ihd =>
-      refine le_trans ihd ?_
-      have : m + d + 1 = m + (d + 1) := by ring
-      rw [← this]
-      exact tensorPouSobolevHsNorm_le_succ (I := I) (M := M) g (m + d) T
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem SmoothCcTensor.toHs_add {g : SmoothRiemannianMetric I M} {r s : ℕ} (k : ℕ)
     (R₁ R₂ : Integral.L2.SmoothCcTensor g r s) :
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs (g := g) (r := r) (s := s) k (R₁ + R₂)
@@ -2092,7 +2003,6 @@ variable
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 open DifferentialGeometry.Tensor0SBundle
-
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 

@@ -10,7 +10,20 @@ module
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.BaseChange
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import Mathlib.CategoryTheory.Elements
+public import Mathlib.CategoryTheory.Whiskering
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 
 /-!
 # Geometry of the represented big-versus-small étale comparison

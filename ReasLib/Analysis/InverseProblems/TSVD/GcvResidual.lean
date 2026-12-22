@@ -670,16 +670,11 @@ private lemma optimalIndex_residualGap_lowerBound
       have hsum_const :
           Finset.sum (Finset.Icc (m + 1) β) (fun _ ↦ 2 * σ ^ 2) =
             (((Finset.Icc (m + 1) β).card : ℕ) : ℝ) * (2 * σ ^ 2) := by
-        simpa [nsmul_eq_mul] using
-          (Finset.sum_eq_card_nsmul
-            (s := Finset.Icc (m + 1) β)
-            (f := fun _ : ℕ ↦ 2 * σ ^ 2)
-            (b := 2 * σ ^ 2)
-            (fun _ _ ↦ rfl))
+        simp [nsmul_eq_mul]
       have hcard_nat : (Finset.Icc (m + 1) β).card = β + 1 - (m + 1) := by
         simp
       rw [hsum_const, hcard_nat]
-      simp [hcard, mul_comm, mul_left_comm, mul_assoc]
+      simp [mul_comm, mul_assoc]
     have hscaled :
         Finset.sum (Finset.Icc (m + 1) β) (fun j ↦ (n : ℝ) ^ 2 * stepTerm j) =
           (n : ℝ) ^ 2 * Finset.sum (Finset.Icc (m + 1) β) stepTerm := by
@@ -801,16 +796,11 @@ lemma residualGap_lowerBound_of_le_optimalIndex
       have hsum_const :
           Finset.sum (Finset.Icc (m + 1) k) (fun _ ↦ 2 * σ ^ 2) =
             (((Finset.Icc (m + 1) k).card : ℕ) : ℝ) * (2 * σ ^ 2) := by
-        simpa [nsmul_eq_mul] using
-          (Finset.sum_eq_card_nsmul
-            (s := Finset.Icc (m + 1) k)
-            (f := fun _ : ℕ ↦ 2 * σ ^ 2)
-            (b := 2 * σ ^ 2)
-            (fun _ _ ↦ rfl))
+        simp [nsmul_eq_mul]
       have hcard_nat : (Finset.Icc (m + 1) k).card = k + 1 - (m + 1) := by
         simp
       rw [hsum_const, hcard_nat]
-      simp [hcard, mul_comm, mul_left_comm, mul_assoc]
+      simp [mul_comm, mul_left_comm]
     have hscaled :
         Finset.sum (Finset.Icc (m + 1) k) (fun j ↦ (n : ℝ) ^ 2 * stepTerm j) =
           (n : ℝ) ^ 2 * Finset.sum (Finset.Icc (m + 1) k) stepTerm := by
@@ -968,16 +958,11 @@ lemma residualToDataSize_eq_noiseWindow_addSignalTail
         have hsum_const :
             Finset.sum (Finset.Icc (k + 1) n) (fun _ ↦ σ ^ 2) =
               (((Finset.Icc (k + 1) n).card : ℕ) : ℝ) * σ ^ 2 := by
-          simpa [nsmul_eq_mul] using
-            (Finset.sum_eq_card_nsmul
-              (s := Finset.Icc (k + 1) n)
-              (f := fun _ : ℕ ↦ σ ^ 2)
-              (b := σ ^ 2)
-              (fun _ _ ↦ rfl))
+          simp [nsmul_eq_mul]
         have hcard_nat : (Finset.Icc (k + 1) n).card = n + 1 - (k + 1) := by
           simp
         rw [hsum_const, hcard_nat]
-        simp [hcard, mul_comm, mul_left_comm, mul_assoc]
+        simp
       -- Clear the common `n^-2` factor once and split the resulting sum into
       -- its signal and constant-noise pieces.
       calc
@@ -1121,16 +1106,11 @@ lemma optimalIndex_residual_upperBound
       have hsum_const :
           Finset.sum (Finset.Icc (β + 1) n) (fun _ ↦ σ ^ 2) =
             (((Finset.Icc (β + 1) n).card : ℕ) : ℝ) * σ ^ 2 := by
-        simpa [nsmul_eq_mul] using
-          (Finset.sum_eq_card_nsmul
-            (s := Finset.Icc (β + 1) n)
-            (f := fun _ : ℕ ↦ σ ^ 2)
-            (b := σ ^ 2)
-            (fun _ _ ↦ rfl))
+        simp [nsmul_eq_mul]
       have hcard_nat : (Finset.Icc (β + 1) n).card = n + 1 - (β + 1) := by
         simp
       rw [hsum_const, hcard_nat]
-      simp [hcard, mul_comm, mul_left_comm, mul_assoc]
+      simp [mul_comm]
     -- Sum the pointwise tail estimate over the whole benchmark tail window.
     calc
       (n : ℝ) *

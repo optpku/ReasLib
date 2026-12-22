@@ -110,11 +110,11 @@ theorem preservesLimitsOfShape {C : Cat.{u, v}} {F : C ⥤ Scheme.{u}}
     (M : SchAlphaPresentation C F) (hM : M.IsValid)
     (J : Type) [SmallCategory J] [CountableCategory J] :
     Limits.PreservesLimitsOfShape J F := by
-  letI : Limits.PreservesLimitsOfShape J (vonNeumannStage M.ordinal).ι := {
+  let : Limits.PreservesLimitsOfShape J (vonNeumannStage M.ordinal).ι := {
     preservesLimit := fun {K} ↦ Limits.PreservesLimit.mk' fun hK ↦ by
-      letI := hK
-      haveI := (hM.2.hasLimit_iff K).mp hK
-      haveI := hM.2.isIso_limit_post K
+      let := hK
+      have := (hM.2.hasLimit_iff K).mp hK
+      have := hM.2.isIso_limit_post K
       exact preservesLimit_of_isIso_post _ _ }
   exact Limits.preservesLimitsOfShape_of_natIso M.toSchemeIso
 
@@ -123,11 +123,11 @@ theorem preservesColimitsOfShape {C : Cat.{u, v}} {F : C ⥤ Scheme.{u}}
     (M : SchAlphaPresentation C F) (hM : M.IsValid)
     (J : Type) [SmallCategory J] [CountableCategory J] :
     Limits.PreservesColimitsOfShape J F := by
-  letI : Limits.PreservesColimitsOfShape J (vonNeumannStage M.ordinal).ι := {
+  let : Limits.PreservesColimitsOfShape J (vonNeumannStage M.ordinal).ι := {
     preservesColimit := fun {K} ↦ Limits.PreservesColimit.mk' fun hK ↦ by
-      letI := hK
-      haveI := (hM.2.hasColimit_iff K).mp hK
-      haveI := hM.2.isIso_colimit_post K
+      let := hK
+      have := (hM.2.hasColimit_iff K).mp hK
+      have := hM.2.isIso_colimit_post K
       exact preservesColimit_of_isIso_post _ _ }
   exact Limits.preservesColimitsOfShape_of_natIso M.toSchemeIso
 
@@ -136,9 +136,9 @@ cannot be empty, even when no seed schemes were selected. -/
 theorem exists_iso_specZ {C : Cat.{u, v}} {F : C ⥤ Scheme.{u}}
     (M : SchAlphaPresentation C F) (hM : M.IsValid) :
     ∃ X : C, Nonempty (F.obj X ≅ Spec (CommRingCat.of (ULift.{u} ℤ))) := by
-  haveI : Limits.HasTerminal C :=
+  have : Limits.HasTerminal C :=
     ⟨fun K ↦ (M.hasLimit_iff hM K).mpr inferInstance⟩
-  letI := M.preservesLimitsOfShape hM (Discrete PEmpty)
+  let := M.preservesLimitsOfShape hM (Discrete PEmpty)
   exact ⟨Limits.terminal C,
     ⟨(Limits.IsTerminal.isTerminalObj F _ Limits.terminalIsTerminal).uniqueUpToIso
       specULiftZIsTerminal⟩⟩
@@ -147,7 +147,7 @@ theorem exists_iso_specZ {C : Cat.{u, v}} {F : C ⥤ Scheme.{u}}
 theorem nonempty {C : Cat.{u, v}} {F : C ⥤ Scheme.{u}}
     (M : SchAlphaPresentation C F) (hM : M.IsValid) : Nonempty C := by
   let K := Functor.empty.{0} (vonNeumannStage M.ordinal).FullSubcategory
-  haveI : Limits.HasColimit K := (hM.2.hasColimit_iff K).mpr inferInstance
+  have : Limits.HasColimit K := (hM.2.hasColimit_iff K).mpr inferInstance
   exact ⟨M.equivalence.inverse.obj (Limits.colimit K)⟩
 
 end SchAlphaPresentation
@@ -182,7 +182,7 @@ theorem stageFppfCovering_iff (α : Ordinal.{u})
     rw [h𝒰]
     exact 𝒰.mem₀
   · intro hR
-    letI := hsmall
+    let := hsmall
     let e := (equivShrink.{u} R.uncurry).symm
     have hR' : R = Presieve.ofArrows (fun i : R.uncurry ↦ i.1.1)
         (fun i ↦ i.1.2) := by
@@ -213,9 +213,9 @@ def stageFppfPretopology (α : Ordinal.{u})
   letI : Limits.PreservesLimitsOfShape Limits.WalkingCospan
       (Scheme.vonNeumannStage α).ι := {
     preservesLimit := fun {K} ↦ Limits.PreservesLimit.mk' fun hK ↦ by
-      letI := hK
-      haveI := (hα.hasLimit_iff K).mp hK
-      haveI := hα.isIso_limit_post K
+      let := hK
+      have := (hα.hasLimit_iff K).mp hK
+      have := hα.isIso_limit_post K
       exact preservesLimit_of_isIso_post _ _ }
   letI : Scheme.fppfPrecoverage.HasIsos := by
     constructor

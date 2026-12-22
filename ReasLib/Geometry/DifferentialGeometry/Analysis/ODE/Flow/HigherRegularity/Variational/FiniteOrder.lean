@@ -115,7 +115,6 @@ theorem continuousOn_fderiv_along_flow_joint
 variable [FiniteDimensional ℝ E]
 
 omit [CompleteSpace E] in
-@[deprecated_arg hρ_nonneg _hρ_nonneg (since := "2026-12-15")]
 theorem exists_norm_fderiv_le_along_flow_joint
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
@@ -382,10 +381,6 @@ theorem IsLocalFlow.exists_variationalProjection (hΦ : IsLocalFlow f t₀ x₀ 
       (by have := min_le_right (t₀ - tmin) (tmax - t₀); unfold T; linarith))
   exact ⟨T, r, hT, hr, _, hΦ.variationalProjection hT hi n hf⟩
 
-@[deprecated_arg hM _hM (since := "2026-12-15"),
-  deprecated_arg hMT_mid _hMT_mid (since := "2026-12-15"),
-  deprecated_arg hρ_mid_lt_out _hρ_mid_lt_out (since := "2026-12-15"),
-  deprecated_arg hA_bd _hA_bd (since := "2026-12-15")]
 theorem fderiv_flow_eq_coprod_spatialPiece
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
@@ -1207,7 +1202,6 @@ section Headline
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-@[deprecated_arg hn _hn (since := "2026-12-15")]
 theorem exists_contDiffOn_flow_Cnat
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     {n : ℕ} (_hn : 1 ≤ n) (hf : ContDiffOn ℝ (n : ℕ∞) (uncurry f) (Set.univ : Set (ℝ × E)))
@@ -1258,7 +1252,6 @@ theorem contDiffOn_flow_infty_of_spatial_smooth_all
     hρ_lt_mid hρ_mid_lt_out hρρ' hρ_out_le_r hA_bd k hf_Ck (fun _ => spatialPieceFn Φ)
     (fun j _ => hLsp_smooth j) (fun _ _ => hLsp_eq)
 
-@[deprecated_arg hLsp _hLsp (since := "2026-12-15")]
 theorem exists_contDiffOn_flow_smooth
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ ∞ (uncurry f) (Set.univ : Set (ℝ × E)))

@@ -37,7 +37,7 @@ theorem IsPLCellOn.exists_annular_band_with_filling_trace {M : Type*}
   obtain ⟨P, r, u, hr, hu, -, hB⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hfront : frontier P ⊆ P := hP.isPolyhedron.isClosed.frontier_subset
-  rw [hr.image_stdSimplexBoundary_eq_frontier] at hB
+  rw [hr.image_stdSimplexBoundary] at hB
   have hAP : A ⊆ u '' P := hAB.trans (hB ▸ image_mono hfront)
   let τ := Function.invFunOn u P
   have hleft : LeftInvOn τ u P := hu.injOn.leftInvOn_invFunOn
@@ -119,8 +119,8 @@ theorem IsPLCellOn.exists_annular_band_with_filling_trace {M : Type*}
       (hXA : X ⊆ A) (hXD : τ '' X ⊆ D) : X ⊆ u '' D :=
     hback X hXA ▸ image_mono hXD
   have hout : (u '' D₀ \ C).Nonempty ∧ (u '' D₁ \ C).Nonempty := by
-    obtain ⟨x, hx⟩ := hA.ends_nonempty.1
-    obtain ⟨y, hy⟩ := hA.ends_nonempty.2
+    obtain ⟨x, hx⟩ := hA.boundaries_nonempty.1
+    obtain ⟨y, hy⟩ := hA.boundaries_nonempty.2
     have hxC : x ∉ C := fun hxC => disjoint_left.mp hCends hxC (Or.inl hx)
     have hyC : y ∉ C := fun hyC => disjoint_left.mp hCends hyC (Or.inr hy)
     rcases hends with ⟨h₀, h₁⟩ | ⟨h₀, h₁⟩

@@ -44,6 +44,19 @@ namespace ProbabilityTheory
 variable {E : Type*} [MeasurableSpace E]
 variable {Ω : Type*} [MeasurableSpace Ω]
 
+/-- A real observable of bounded range sampled along a coordinatewise measurable process
+on a discrete measurable state space is integrable under each starting probability law. -/
+private lemma integrable_comp_process_of_boundedRange [DiscreteMeasurableSpace E]
+    {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E} {f : E → ℝ}
+    (hX_meas : ∀ n : ℕ, Measurable (X n))
+    (hf_bdd : Bornology.IsBounded (Set.range f)) (x : E) :
+    ∀ n, Integrable (fun ω ↦ f (X n ω)) (P x : Measure Ω) := by
+  intro n
+  obtain ⟨R, hR⟩ := hf_bdd.exists_norm_le
+  refine Integrable.of_bound
+    ((Measurable.of_discrete.comp (hX_meas n)).aestronglyMeasurable) R ?_
+  exact ae_of_all _ fun ω ↦ hR (f (X n ω)) ⟨X n ω, rfl⟩
+
 /-- Evaluating a kernel composition against a restricted pushforward is
 the same as integrating the kernel row over the restricted source event. -/
 private lemma kernelComp_restrictMap_real_eq_setIntegral

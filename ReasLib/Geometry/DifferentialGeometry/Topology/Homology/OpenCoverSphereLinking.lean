@@ -174,8 +174,8 @@ theorem openCoverLinkingRealization_of_sphereGluingRealization (n : ℕ) (A B : 
 
 theorem openCoverSphereGluingRealization_of_subsingleton_linking (n : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
-    (z : ↥(subspaceIntersection A B))
-    (hI : Subsingleton (integralSingularHomology n ↥(subspaceIntersection A B))) :
+    (z : ↥(Set.subspaceIntersection A B))
+    (hI : Subsingleton (integralSingularHomology n ↥(Set.subspaceIntersection A B))) :
     OpenCoverSphereGluingRealization n A B hA hB hcover := by
   intro y
   refine ⟨ContinuousMap.const _ ⟨z.1.1, z.2⟩, ContinuousMap.const _ z.1, ?_,
@@ -206,7 +206,7 @@ theorem openCoverLinkingRealization_of_hurewiczThreeSphereGeneration (A B : Set 
 
 theorem openCoverLinkingRealization_of_subsingleton_linking [Nonempty X] (n : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
-    (hI : Subsingleton (integralSingularHomology n ↥(subspaceIntersection A B))) :
+    (hI : Subsingleton (integralSingularHomology n ↥(Set.subspaceIntersection A B))) :
     OpenCoverLinkingRealization n A B hA hB hcover := by
   intro y
   exact ⟨ContinuousMap.const _ (Classical.arbitrary X), Subsingleton.elim _ _⟩
@@ -215,7 +215,7 @@ theorem openCoverLinkingRealization_and_not_hurewiczThreeSphereGeneration
     [PathConnectedSpace X] (x : X) (hpi : Subsingleton (HomotopyGroup (Fin 3) X x))
     (hnh : ¬ Subsingleton (integralSingularHomology 3 X)) (A B : Set X) (hA : IsOpen A)
     (hB : IsOpen B) (hcover : A ∪ B = univ)
-    (hI : Subsingleton (integralSingularHomology 2 ↥(subspaceIntersection A B))) :
+    (hI : Subsingleton (integralSingularHomology 2 ↥(Set.subspaceIntersection A B))) :
     OpenCoverLinkingRealization 2 A B hA hB hcover ∧ ¬ HurewiczThreeSphereGeneration X :=
   ⟨openCoverLinkingRealization_of_subsingleton_linking 2 A B hA hB hcover hI,
     not_hurewiczThreeSphereGeneration_of_subsingleton_homotopyGroup_of_not_subsingleton_homology
@@ -227,7 +227,7 @@ def openCoverBoundaryMap (k : ℕ) (A B : Set X)
     (h : ∀ q : sphere (0 : EuclideanSpace ℝ (Fin (k + 2))) 1,
       (u (sphereBallBoundaryInclusion (k + 2) q) : X) =
         (v (sphereBallBoundaryInclusion (k + 2) q) : X)) :
-    C(sphere (0 : EuclideanSpace ℝ (Fin (k + 2))) 1, ↥(subspaceIntersection A B)) :=
+    C(sphere (0 : EuclideanSpace ℝ (Fin (k + 2))) 1, ↥(Set.subspaceIntersection A B)) :=
   ⟨fun q => ⟨⟨(u (sphereBallBoundaryInclusion (k + 2) q)).1,
       (h q).symm ▸ (v (sphereBallBoundaryInclusion (k + 2) q)).2⟩,
     (u (sphereBallBoundaryInclusion (k + 2) q)).2⟩,
@@ -235,7 +235,7 @@ def openCoverBoundaryMap (k : ℕ) (A B : Set X)
       (sphereBallBoundaryInclusion (k + 2)).continuous)).subtype_mk _).subtype_mk _⟩
 
 theorem exists_boundary_agreeing_ballMaps (k : ℕ) (A B : Set X)
-    (z : ↥(subspaceIntersection A B)) :
+    (z : ↥(Set.subspaceIntersection A B)) :
     ∃ (u : C(closedBall (0 : EuclideanSpace ℝ (Fin (k + 2))) 1, ↥A))
       (v : C(closedBall (0 : EuclideanSpace ℝ (Fin (k + 2))) 1, ↥B)),
       ∀ q : sphere (0 : EuclideanSpace ℝ (Fin (k + 2))) 1,
@@ -259,7 +259,7 @@ def OpenCoverGluedSphereLinking (k : ℕ) (A B : Set X) (hA : IsOpen A) (hB : Is
 
 theorem openCoverGluedSphereLinking_of_subsingleton_linking (k : ℕ) (A B : Set X)
     (hA : IsOpen A) (hB : IsOpen B) (hcover : A ∪ B = univ)
-    (hI : Subsingleton (integralSingularHomology (k + 1) ↥(subspaceIntersection A B))) :
+    (hI : Subsingleton (integralSingularHomology (k + 1) ↥(Set.subspaceIntersection A B))) :
     OpenCoverGluedSphereLinking k A B hA hB hcover :=
   fun _ _ _ => Subsingleton.elim _ _
 

@@ -361,7 +361,7 @@ private lemma tikhonovBiasCore_normalForm
           = ((c * (i : ℝ) ^ (-p)) ^ (2 : ℝ))⁻¹ := by
               rw [hApow2]
       _ = (c * (i : ℝ) ^ (-p)) ^ (-(2 : ℝ)) := by
-              simpa using (Real.rpow_neg hA_pos.le (2 : ℝ)).symm
+              simp
       _ = c ^ (-(2 : ℝ)) * ((i : ℝ) ^ (-p)) ^ (-(2 : ℝ)) := by
             rw [Real.mul_rpow hc.le (Real.rpow_nonneg hi_pos.le (-p))]
       _ = c ^ (-(2 : ℝ)) * (i : ℝ) ^ (2 * p) := by

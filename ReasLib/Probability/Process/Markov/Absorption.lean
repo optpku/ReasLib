@@ -81,7 +81,7 @@ lemma stepMatrix_isStochastic
     · intro w hw
       simp [stepMatrix, hw]
   · -- Proof comment: every row away from `a` is unchanged, so stochasticity transfers directly.
-    simpa only [stepMatrix, if_neg hz] using hq z
+    simpa only [stepMatrix, ite_eq_right hz] using hq z
 
 /-- The event that the process has endpoint `w` at time `n` and avoids `a` at every time from zero through `n`. -/
 @[expose] def avoidUntilWithEndpoint {Ωq : Type*}

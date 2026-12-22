@@ -141,15 +141,13 @@ lemma pairRelation_dioph :
     · rintro ⟨e, f, u, v, hEquations⟩
       refine ⟨e, f, u, v, ?_⟩
       change _ at hEquations
-      convert hEquations using 1 <;>
-        simp only [Set.mem_ofPred_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
-          and_assoc] <;> rfl
+      convert hEquations using 1;
+        simp only [Fin2.ofNat', and_assoc]; rfl
     · rintro ⟨e, f, u, v, hEquations⟩
       refine ⟨e, f, u, v, ?_⟩
       change _ at hEquations
-      convert hEquations using 1 <;>
-        simp only [Set.mem_ofPred_eq, Fin2.ofNat', Vector3.cons_fz, Vector3.cons_fs,
-          and_assoc] <;> rfl)
+      convert hEquations using 1;
+        simp only [Fin2.ofNat', and_assoc]; rfl)
 
 /-- The standard pairing function is Diophantine as a binary natural function. -/
 lemma natPair_diophFn :
@@ -270,16 +268,16 @@ lemma natBeta_diophFn :
   have dIndex : Dioph.DiophFn (fun x : Vector3 ℕ 2 ↦ x (Fin2.ofNat' 1)) :=
     Dioph.proj_dioph _
   have dLeft : Dioph.DiophFn (fun x : Vector3 ℕ 2 ↦ (x (Fin2.ofNat' 0)).unpair.1) := by
-    convert diophFn_compUnary natUnpairLeft_diophFn dCode using 1 <;> rfl
+    convert diophFn_compUnary natUnpairLeft_diophFn dCode using 1; rfl
   have dRight : Dioph.DiophFn (fun x : Vector3 ℕ 2 ↦ (x (Fin2.ofNat' 0)).unpair.2) := by
-    convert diophFn_compUnary natUnpairRight_diophFn dCode using 1 <;> rfl
+    convert diophFn_compUnary natUnpairRight_diophFn dCode using 1; rfl
   -- Assemble the beta denominator and use Diophantine closure under remainder.
   have dDenominator : Dioph.DiophFn (fun x : Vector3 ℕ 2 ↦
       (x (Fin2.ofNat' 1) + 1) * (x (Fin2.ofNat' 0)).unpair.2 + 1) :=
     Dioph.add_dioph
       (Dioph.mul_dioph (Dioph.add_dioph dIndex (Dioph.const_dioph 1)) dRight)
       (Dioph.const_dioph 1)
-  convert Dioph.mod_dioph dLeft dDenominator using 1 <;> rfl
+  convert Dioph.mod_dioph dLeft dDenominator using 1; rfl
 
 /-- Applying Gödel beta lookup to Diophantine code and index functions gives a Diophantine function. -/
 lemma natBeta_comp_diophFn {α : Type} {code index : (α → ℕ) → ℕ}

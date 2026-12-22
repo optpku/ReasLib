@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
-
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.LinearAlgebra.Determinant
@@ -40,6 +39,12 @@ theorem addHaar_chartModelBasis_prod_real :
     ((chartModelBasis (E × ℝ)).reindex (finrankProdRealEquiv (E := E)))
   rw [Module.Basis.addHaar_reindex, Module.Basis.prod_addHaar] at h
   exact h
+
+theorem cast_measure_apply {X : Type*} {m₁ m₂ : MeasurableSpace X}
+    (hm : m₁ = m₂) (μ : @Measure X m₁) (S : Set X) :
+    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ) S = μ S := by
+  cases hm
+  rfl
 
 theorem cast_smul_measure {X : Type*} {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
     (c : ℝ≥0∞) (μ : @Measure X m₁) :

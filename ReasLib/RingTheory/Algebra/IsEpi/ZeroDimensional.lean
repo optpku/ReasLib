@@ -231,7 +231,7 @@ private theorem srcToTgt_component_one_eq_zero (p : MvPolynomial SrcVar k) :
   have hp : ∀ m ∈ (srcToTgt k p).support, Finsupp.weight tgtDeg m ≤ 0 := by
     induction p using MvPolynomial.induction_on with
     | C c =>
-      simpa [srcToTgt] using hhom (isWeightedHomogeneous_C tgtDeg c) le_rfl
+      simp [srcToTgt]
     | add p q hp hq =>
       rw [map_add]
       intro m hm
@@ -296,7 +296,7 @@ private theorem quotient_local_zeroDim_of_nilpotent_vars {σ : Type*}
       simp [hc]
     · intro a ha
       exact RingHom.mem_ker.mpr ((show IsNilpotent a from ha).map f).eq_zero
-  haveI : (nilradical A).IsMaximal := hker ▸ RingHom.ker_isMaximal_of_surjective f hf
+  have : (nilradical A).IsMaximal := hker ▸ RingHom.ker_isMaximal_of_surjective f hf
   exact ⟨IsLocalRing.of_isMaximal_nilradical A, Ring.KrullDimLE.of_isMaximal_nilradical A⟩
 
 private theorem src_local_zeroDim : IsLocalRing (Src k) ∧ Ring.KrullDimLE 0 (Src k) := by
@@ -433,7 +433,7 @@ theorem tgtY_one_ne_zero : tgtY k 1 ≠ 0 := by
 
 /-- The comparison map is not surjective. -/
 theorem not_surjective : ¬ Function.Surjective (hom k) := by
-  letI := weightedGradedAlgebra k tgtDeg
+  let := weightedGradedAlgebra k tgtDeg
   have hhom : (tgtIdeal k).IsHomogeneous (weightedHomogeneousSubmodule k tgtDeg) := by
     apply Ideal.homogeneous_span
     rintro p (⟨i, rfl⟩ | ⟨i, rfl⟩)

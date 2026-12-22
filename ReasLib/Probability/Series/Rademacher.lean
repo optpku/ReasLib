@@ -18,6 +18,7 @@ public import ReasLib.MeasureTheory.Function.LpConvergence
 public import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
+import all ReasLib.MeasureTheory.Function.L2
 
 /-!
 # Rademacher series in `L²`
@@ -307,25 +308,6 @@ private theorem finiteWeightedCoordinate_sum_eq_toLp
                 rw [Finset.sum_insert hi]
                 rfl
 
-/-- The squared `L²` norm of a real `Lp` class is the second moment of
-any representative. -/
-private theorem toLpNormSq_eq_integral_sq {P : Measure Ω} {f : Ω → ℝ} (hf : MemLp f 2 P) :
-    ‖hf.toLp f‖ ^ 2 = P[fun ω ↦ (f ω) ^ 2] := by
-  -- Proof comment: identify the `L²` norm with the square root of the second moment, then square
-  -- back using nonnegativity of the integral of `f²`.
-  have hnorm : ‖hf.toLp f‖ = Real.sqrt (∫ ω, (f ω) ^ 2 ∂P) := by
-    rw [Lp.norm_toLp]
-    rw [show eLpNorm f 2 P = ENNReal.ofReal (Real.sqrt (∫ ω, (f ω) ^ 2 ∂P)) by
-      simpa [Real.sqrt_eq_rpow, one_div, sq_abs] using
-        (MemLp.eLpNorm_eq_integral_rpow_norm two_ne_zero ENNReal.ofNat_ne_top hf)]
-    rw [ENNReal.toReal_ofReal]
-    positivity
-  calc
-    ‖hf.toLp f‖ ^ 2 = (Real.sqrt (∫ ω, (f ω) ^ 2 ∂P)) ^ 2 := by rw [hnorm]
-    _ = P[fun ω ↦ (f ω) ^ 2] := by
-          rw [Real.sq_sqrt]
-          positivity
-
 /-- The variance of a finite weighted Rademacher sum is the sum of the
 squared coefficients. -/
 private theorem finiteWeightedRademacherSum_variance_eq_sum_sq
@@ -451,7 +433,7 @@ theorem isometry_rademacherSeriesOnFiniteSupport
         = ‖hmem.toLp (fun ω ↦ ∑ n ∈ s, ((h : ℓ²(ℕ, ℝ)) n) * X n ω)‖ ^ 2 := by
             rw [htoLp]
     _ = P[fun ω ↦ (∑ n ∈ s, ((h : ℓ²(ℕ, ℝ)) n) * X n ω) ^ 2] := by
-          exact toLpNormSq_eq_integral_sq hmem
+          exact MeasureTheory.L2.toLp_norm_sq_eq_integral_sq hmem
     _ = Var[(fun ω ↦ ∑ n ∈ s, ((h : ℓ²(ℕ, ℝ)) n) * X n ω); P] := by
           symm
           exact ProbabilityTheory.variance_of_integral_eq_zero hmem.aemeasurable hmean

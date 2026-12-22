@@ -14,31 +14,6 @@ open scoped ENNReal
 
 namespace DifferentialGeometry.Analysis
 
-theorem integral_norm_sub_average_sq_le_integral_norm_sub_sq
-    {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
-    {f : X → F} (hf : MemLp f 2 μ) (c : F) :
-    (∫ x, ‖f x - ⨍ y, f y ∂μ‖ ^ 2 ∂μ) ≤ ∫ x, ‖f x - c‖ ^ 2 ∂μ := by
-  exact hf.integral_norm_sub_average_sq_le c
-
-theorem integral_norm_sub_const_sq_le_two_difference_add
-    {X F : Type*} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
-    [NormedAddCommGroup F] {f g : X → F}
-    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) (c : F) :
-    (∫ x, ‖f x - c‖ ^ 2 ∂μ) ≤
-      2 * (∫ x, ‖f x - g x‖ ^ 2 ∂μ) + 2 * ∫ x, ‖g x - c‖ ^ 2 ∂μ := by
-  exact hf.integral_norm_sub_sq_le_two_difference_add hg c
-
-end DifferentialGeometry.Analysis
-
-end
-
-noncomputable section
-open MeasureTheory
-open scoped ENNReal
-
-namespace DifferentialGeometry.Analysis
-
 theorem monotoneOn_integral_norm_sub_average_sq_ball
     {X F : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
     {μ : Measure X}
@@ -63,10 +38,9 @@ theorem monotoneOn_integral_norm_sub_average_sq_ball
   have hfr := hf.mono_measure (Measure.restrict_mono_set μ hrR)
   have hfs := hf.mono_measure (Measure.restrict_mono_set μ hsR)
   let m := ⨍ y in Metric.ball c s, f y ∂μ
-  apply (integral_norm_sub_average_sq_le_integral_norm_sub_sq hfr m).trans
+  apply (hfr.integral_norm_sub_average_sq_le m).trans
   exact setIntegral_mono_set (hfs.sub (memLp_const m)).norm.integrable_sq
     (Filter.Eventually.of_forall fun x => sq_nonneg _) (Filter.Eventually.of_forall hrs')
-
 
 end DifferentialGeometry.Analysis
 
@@ -86,7 +60,7 @@ theorem integral_component_sub_average_sq_le_vector_variance
   let m := ⨍ y, f y ∂μ
   have hfi : MemLp (fun x => f x i) 2 μ :=
     (PiLp.proj (𝕜 := ℝ) 2 (fun _ : ι => ℝ) i).comp_memLp' hf
-  have hh := integral_norm_sub_average_sq_le_integral_norm_sub_sq hfi (m i)
+  have hh := hfi.integral_norm_sub_average_sq_le (m i)
   simp only [Real.norm_eq_abs, sq_abs] at hh
   apply hh.trans
   apply integral_mono_ae (hfi.sub (memLp_const (m i))).integrable_sq

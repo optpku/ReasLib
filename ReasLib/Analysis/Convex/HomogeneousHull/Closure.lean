@@ -20,6 +20,7 @@ import ReasLib.Analysis.Convex.FunctionClosure.RelativeInterior
 import ReasLib.Analysis.Convex.RecessionCone.Epigraph
 import ReasLib.Analysis.Convex.RecessionCone.Hull
 import ReasLib.Data.EReal.RealBounds
+import ReasLib.Data.EReal.PositiveScaling
 
 /-!
 # Closure of a positively homogeneous convex hull
@@ -162,7 +163,7 @@ lemma image_convexConeGeneratedEpigraph_eq_cone {n : Nat}
     rcases hp' with rfl | ⟨lam, hlam, hp⟩
     · have hmem : (0 : Fin (n + 1) → Real) ∈ insert 0 (ConvexCone.hull ℝ C : Set _) := by
         exact (Set.mem_insert_iff).2 (Or.inl rfl)
-      simpa using hmem
+      simp
     · rcases hp with ⟨q, hq, rfl⟩
       have hqC : (prodLinearEquiv_append_coord (n := n)) q ∈ C := ⟨q, hq, rfl⟩
       have hmem :
@@ -222,7 +223,7 @@ lemma closure_convexConeGeneratedEpigraph_eq_union {n : Nat}
       epigraph (Set.univ : Set (Fin n → Real)) f0_plus := by
   classical
   let e := prodLinearEquiv_append_coord (n := n)
-  let hhome := e.toAffineEquiv.toHomeomorphOfFiniteDimensional
+  let hhome := e.toContinuousLinearEquiv.toHomeomorph
   ext p
   have hmem_closure :
       p ∈ closure (convexConeGeneratedEpigraph f) ↔
@@ -237,7 +238,7 @@ lemma closure_convexConeGeneratedEpigraph_eq_union {n : Nat}
       have hp'' :
           hhome p ∈ closure (hhome '' convexConeGeneratedEpigraph f) := by
         simpa [himage] using hp'
-      simpa [hhome, AffineEquiv.coe_toHomeomorphOfFiniteDimensional] using hp''
+      exact hp''
     · intro hp
       have himage_symm :
           hhome.symm '' closure (hhome '' convexConeGeneratedEpigraph f) =
@@ -247,7 +248,7 @@ lemma closure_convexConeGeneratedEpigraph_eq_union {n : Nat}
       have hp' :
           p ∈ hhome.symm '' closure (hhome '' convexConeGeneratedEpigraph f) := by
         refine ⟨hhome p, ?_, by simp⟩
-        simpa [hhome, AffineEquiv.coe_toHomeomorphOfFiniteDimensional] using hp
+        exact hp
       simpa [himage_symm] using hp'
   have hmem_union :
       e p ∈
@@ -390,11 +391,11 @@ theorem posHomGenerated_closure_infimum {n : Nat}
     have hclosed_epi :
         IsClosed (epigraph (Set.univ : Set (Fin n → Real)) f) :=
       (lowerSemicontinuous_iff_closed_sublevel_iff_closed_epigraph (f := f)).2.mp hclosed_sub
-    let hhome := (prodLinearEquiv_append_coord (n := n)).toAffineEquiv.toHomeomorphOfFiniteDimensional
+    let hhome := (prodLinearEquiv_append_coord (n := n)).toContinuousLinearEquiv.toHomeomorph
     have hclosed' :
         IsClosed ((hhome : _ → _) '' epigraph (Set.univ : Set (Fin n → Real)) f) :=
       (hhome.isClosed_image (s := epigraph (Set.univ : Set (Fin n → Real)) f)).2 hclosed_epi
-    simpa [C, hhome, AffineEquiv.coe_toHomeomorphOfFiniteDimensional] using hclosed'
+    exact hclosed'
   have hCconv : Convex Real C := by
     have hconv_epi :
         Convex Real (epigraph (Set.univ : Set (Fin n → Real)) f) := by
@@ -736,7 +737,7 @@ theorem posHomGenerated_closure_infimum {n : Nat}
                     rw [hdiv]
               _ = (-1 : EReal) := by
                     simpa [← EReal.coe_inv, ← EReal.coe_add, ← EReal.coe_one] using
-                      (ereal_mul_inv_smul (t := t) (ht := ht) (x := (-1 : EReal)))
+                      EReal.coe_mul_coe_inv_mul_cancel_of_pos ht (-1)
           have hmul' :
               ((t : Real) : EReal) * rightScalarMultiple f s x ≤ ((-1 : Real) : EReal) := by
             calc
@@ -970,7 +971,7 @@ theorem posHomGenerated_closure_infimum {n : Nat}
                           rw [hdiv]
                     _ = (-1 : EReal) := by
                           simpa [← EReal.coe_inv, ← EReal.coe_add, ← EReal.coe_one] using
-                            (ereal_mul_inv_smul (t := t) (ht := ht) (x := (-1 : EReal)))
+                            EReal.coe_mul_coe_inv_mul_cancel_of_pos ht (-1)
                 have hmul' :
                     ((t : Real) : EReal) * rightScalarMultiple f s x ≤
                       ((-1 : Real) : EReal) := by
@@ -1498,8 +1499,7 @@ theorem posHomGenerated_closure_infimum {n : Nat}
                                 rw [he]
                                 exact EReal.inv_inv (EReal.coe_ne_bot _) (EReal.coe_ne_top _)
                               simpa [one_div, EReal.coe_inv, EReal.coe_add, mul_assoc, hfin] using
-                                (ereal_mul_inv_smul (t := (1 : Real) / (m + 1)) (ht := hpos')
-                                  (x := (-1 : EReal)))
+                                EReal.coe_mul_coe_inv_mul_cancel_of_pos hpos' (-1)
                     have hmul' :
                         ((1 : Real) / (m + 1) : EReal) * rightScalarMultiple f s x ≤
                           ((-1 : Real) : EReal) := by
@@ -1848,8 +1848,7 @@ theorem posHomGenerated_closure_infimum {n : Nat}
                                 rw [he]
                                 exact EReal.inv_inv (EReal.coe_ne_bot _) (EReal.coe_ne_top _)
                               simpa [one_div, EReal.coe_inv, EReal.coe_add, mul_assoc, hfin] using
-                                (ereal_mul_inv_smul (t := (1 : Real) / (m + 1)) (ht := hpos')
-                                  (x := (-1 : EReal)))
+                                EReal.coe_mul_coe_inv_mul_cancel_of_pos hpos' (-1)
                     calc
                       ((1 : Real) / (m + 1) : EReal) * rightScalarMultiple f s x ≤
                           ((1 : Real) / (m + 1) : EReal) *

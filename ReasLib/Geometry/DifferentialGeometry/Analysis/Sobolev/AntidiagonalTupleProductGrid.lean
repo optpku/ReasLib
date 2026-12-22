@@ -291,38 +291,72 @@ lemma one_le_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b 
   rw [← antidiagonalTupleGrid_zero b]
   exact antidiagonalTupleGrid_le_window b hb hw
 
+lemma single_le_antidiagonalTupleGridPartialSum (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) (hj : 1 ≤ j) :
+    b j ≤ Combinatorics.antidiagonalTupleGrid b j := by
+  classical
+  have hmem : (fun _ : Fin 1 => j) ∈ Finset.Nat.antidiagonalTuple 1 j := by
+    rw [Finset.Nat.mem_antidiagonalTuple]
+    simp
+  have hprod : b j = ∏ m : Fin 1, b ((fun _ : Fin 1 => j) m) := by
+    rw [Fin.prod_univ_one]
+  rw [hprod, Combinatorics.antidiagonalTupleGrid]
+  have h1 : (∏ m : Fin 1, b ((fun _ : Fin 1 => j) m)) ≤
+      ∑ e ∈ Finset.Nat.antidiagonalTuple 1 j, ∏ m : Fin 1, b (e m) :=
+    Finset.single_le_sum (f := fun e : Fin 1 → ℕ => ∏ m : Fin 1, b (e m))
+      (fun e _ => Finset.prod_nonneg fun m _ => hb _) hmem
+  refine le_trans h1 ?_
+  exact Finset.single_le_sum
+    (f := fun n : ℕ => ∑ e ∈ Finset.Nat.antidiagonalTuple n j, ∏ m : Fin n, b (e m))
+    (fun n _ => Finset.sum_nonneg fun e _ => Finset.prod_nonneg fun m _ => hb _)
+    (Finset.mem_range.mpr (by omega : (1 : ℕ) < j + 1))
+
+noncomputable def antidiagonalTuplePairCount (m1 m2 : ℕ) : ℝ :=
+  ∑ k1 ∈ Finset.range m1, ∑ k2 ∈ Finset.range m2, antidiagonalTupleGridCount k1 *
+    antidiagonalTupleGridCount k2
+
+lemma antidiagonalTuplePairCount_nonneg (m1 m2 : ℕ) : 0 ≤ antidiagonalTuplePairCount m1 m2 :=
+  Finset.sum_nonneg fun k1 _ => Finset.sum_nonneg fun k2 _ =>
+    mul_nonneg (antidiagonalTupleGridCount_nonneg k1) (antidiagonalTupleGridCount_nonneg k2)
+
+lemma antidiagonalTupleGridWindow_mul_le_of_add_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3 : ℕ)
+    (h3 : m1 + m2 ≤ m3 + 1) :
+    antidiagonalTupleGridWindow b m1 * antidiagonalTupleGridWindow b m2 ≤
+      antidiagonalTuplePairCount m1 m2 * antidiagonalTupleGridWindow b m3 := by
+  classical
+  have hG_nn : ∀ k, 0 ≤ Combinatorics.antidiagonalTupleGrid b k :=
+    fun k => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
+  rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindow, Finset.sum_mul]
+  rw [antidiagonalTuplePairCount, Finset.sum_mul]
+  refine Finset.sum_le_sum fun k1 hk1 => ?_
+  calc Combinatorics.antidiagonalTupleGrid b k1 *
+        ∑ k ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k
+      = ∑ k2 ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k1 *
+          Combinatorics.antidiagonalTupleGrid b k2 := by rw [Finset.mul_sum]
+    _ ≤ ∑ k2 ∈ Finset.range m2, (antidiagonalTupleGridCount k1 * antidiagonalTupleGridCount k2) *
+          antidiagonalTupleGridWindow b m3 := by
+        refine Finset.sum_le_sum fun k2 hk2 => ?_
+        refine le_trans (antidiagonalTupleGrid_mul_le b hb k1 k2) ?_
+        refine mul_le_mul_of_nonneg_left ?_
+          (mul_nonneg (antidiagonalTupleGridCount_nonneg k1) (antidiagonalTupleGridCount_nonneg k2))
+        refine antidiagonalTupleGrid_le_window b hb ?_
+        rw [Finset.mem_range] at hk1 hk2
+        omega
+    _ = (∑ k2 ∈ Finset.range m2, antidiagonalTupleGridCount k1 * antidiagonalTupleGridCount k2) *
+          antidiagonalTupleGridWindow b m3 := by
+        rw [Finset.sum_mul]
+
+/-- The pair count for windows that include both upper endpoints. -/
 noncomputable def antidiagonalTupleGridWindowMulConst (a c : ℕ) : ℝ :=
-  ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-    antidiagonalTupleGridCount j * antidiagonalTupleGridCount k
+  antidiagonalTuplePairCount (a + 1) (c + 1)
 
 lemma antidiagonalTupleGridWindowMulConst_nonneg (a c : ℕ) :
     0 ≤ antidiagonalTupleGridWindowMulConst a c :=
-  Finset.sum_nonneg (fun j _ => Finset.sum_nonneg (fun k _ =>
-    mul_nonneg (antidiagonalTupleGridCount_nonneg j) (antidiagonalTupleGridCount_nonneg k)))
+  antidiagonalTuplePairCount_nonneg (a + 1) (c + 1)
 
 theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (a c : ℕ) :
     antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1) ≤
-      antidiagonalTupleGridWindowMulConst a c * antidiagonalTupleGridWindow b (a + c + 1) := by
-  calc antidiagonalTupleGridWindow b (a + 1) * antidiagonalTupleGridWindow b (c + 1)
-      = ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          antidiagonalTupleGrid b j * antidiagonalTupleGrid b k := by
-        rw [antidiagonalTupleGridWindow, antidiagonalTupleGridWindow, Finset.sum_mul]
-        exact Finset.sum_congr rfl (fun j _ => by rw [Finset.mul_sum])
-    _ ≤ ∑ j ∈ Finset.range (a + 1), ∑ k ∈ Finset.range (c + 1),
-          (antidiagonalTupleGridCount j * antidiagonalTupleGridCount k) *
-            antidiagonalTupleGridWindow b (a + c + 1) := by
-        refine Finset.sum_le_sum (fun j hj => Finset.sum_le_sum (fun k hk => ?_))
-        refine le_trans (antidiagonalTupleGrid_mul_le b hb j k) ?_
-        refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (antidiagonalTupleGridCount_nonneg j)
-            (antidiagonalTupleGridCount_nonneg k))
-        refine antidiagonalTupleGrid_le_window b hb ?_
-        rw [Finset.mem_range] at hj hk
-        omega
-    _ = antidiagonalTupleGridWindowMulConst a c *
-          antidiagonalTupleGridWindow b (a + c + 1) := by
-        rw [antidiagonalTupleGridWindowMulConst, Finset.sum_mul]
-        exact Finset.sum_congr rfl (fun j _ => by rw [Finset.sum_mul])
+      antidiagonalTupleGridWindowMulConst a c * antidiagonalTupleGridWindow b (a + c + 1) :=
+  antidiagonalTupleGridWindow_mul_le_of_add_le b hb (a + 1) (c + 1) (a + c + 1) (by omega)
 
 end Combinatorics
 end DifferentialGeometry

@@ -7,9 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.ChartL2Convergence
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix ENNReal NNReal
@@ -19,7 +17,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -76,7 +73,7 @@ lemma principalRotationFactor_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
   ((covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).mul
       (chartInvGramEuclid_contDiffOn (I := I) g α k l)).mul
-    (euclidPartial_contDiffOn_target (I := I) (M := M) α l
+    (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
       (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀))
 
 omit [CompactSpace M] in
@@ -261,7 +258,7 @@ lemma euclidPartial_weightedGradFactor_contDiffOn
       (euclidPartial (E := E) l
         (weightedGradFactor (I := I) (M := M) g r s α P₀ l P Q k p))
       (chartTargetEuclid (I := I) (M := M) α) :=
-  euclidPartial_contDiffOn_target (I := I) (M := M) α l
+  euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
     (weightedGradFactor_contDiffOn (I := I) (M := M) g r s α P₀ l P Q k p)
 
 def valuePartialFactor
@@ -311,7 +308,7 @@ lemma valueComponentFactor_contDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
   (((covChartMetricGram_contDiffOn (I := I) (M := M) g r s α P Q).mul
         (chartInvGramEuclid_contDiffOn (I := I) g α k l)).mul
-      ((euclidPartial_contDiffOn_target (I := I) (M := M) α l
+      ((euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
           (gramInvEntry_contDiffOn (I := I) (M := M) g r s α Q P₀)).add
         (lowerOrderRotationLOCoeff_contDiffOn (I := I) (M := M)
           g r s α P₀ l Q))).mul

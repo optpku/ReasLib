@@ -121,6 +121,7 @@ structure CuttingPlaneMethod (n : ℕ) where
   initialPoint_mem : initialPoint ∈ feasibleSet
   subgradient_mem {k : ℕ} (hk : 1 ≤ k) :
     subgradient k ∈ innerProductSubdifferentialAt objective (iterate k)
+  /-- The next lower bound and iterate solve the linear program for the first `k` affine cuts. -/
   linearProgram_step {k : ℕ} (hk : 1 ≤ k) :
     isCuttingPlaneSubproblemSolution
       objective
@@ -153,32 +154,11 @@ theorem solutionPairAt_eq
     method.solutionPairAt k = (method.lowerValue (k + 1), method.iterate (k + 1)) :=
   rfl
 
-/-- At every stage `k ≥ 1`, the chosen vector `g_k` is a Euclidean subgradient of
-`method.objective` at the iterate `x_k`. -/
-theorem subgradient_mem_at
-    (method : CuttingPlaneMethod n) {k : ℕ} (hk : 1 ≤ k) :
-    method.subgradient k ∈ innerProductSubdifferentialAt method.objective (method.iterate k) :=
-  method.subgradient_mem hk
-
-/-- If `k ≥ 1`, the recorded pair `(v_(k+1), x_(k+1))` solves the cutting-plane linear
-program determined by the first `k` affine cuts. -/
-theorem linearProgram_step_at
-    (method : CuttingPlaneMethod n) {k : ℕ} (hk : 1 ≤ k) :
-    isCuttingPlaneSubproblemSolution
-      method.objective
-      method.feasibleSet
-      method.iterate
-      method.subgradient
-      k
-      (method.lowerValue (k + 1))
-      (method.iterate (k + 1)) :=
-  method.linearProgram_step hk
-
 /-- If `k ≥ 1`, the next iterate `x_(k+1)` remains in the feasible set `S`. -/
 theorem iterate_succ_mem_feasibleSet
     (method : CuttingPlaneMethod n) {k : ℕ} (hk : 1 ≤ k) :
     method.iterate (k + 1) ∈ method.feasibleSet :=
-  (method.linearProgram_step_at hk).1.1
+  (method.linearProgram_step hk).1.1
 
 /-- The optimal value `f*` of a cutting-plane method is the infimum of the objective on its
 feasible set `S`. -/

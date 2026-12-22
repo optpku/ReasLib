@@ -29,20 +29,16 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry.DTwoModule
 
-/-- The affine scheme `Spec ℤ`. -/
-abbrev specInt : Scheme :=
-  Spec (CommRingCat.of ℤ)
-
 /-- The generic point of `Spec ℤ`. -/
-def generic : specInt :=
-  genericPoint specInt
+def generic : (Spec (.of ℤ)) :=
+  genericPoint (Spec (.of ℤ))
 
 /-- The closed point `(2)` of `Spec ℤ`. -/
-def two : specInt :=
+def two : (Spec (.of ℤ)) :=
   (Spec.map (CommRingCat.ofHom (Int.castRingHom (ZMod 2)))) default
 
 /-- The basic open `D(2) ⊆ Spec ℤ`. -/
-def dTwo : specInt.Opens :=
-  specInt.basicOpen (2 : Γ(specInt, ⊤))
+def dTwo : (Spec (.of ℤ)).Opens :=
+  (Spec (.of ℤ)).basicOpen (2 : Γ((Spec (.of ℤ)), ⊤))
 
 end AlgebraicGeometry.DTwoModule

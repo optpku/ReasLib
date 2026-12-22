@@ -111,23 +111,7 @@ instance alternating_minimization_trajectory_zero_fact
     Fact (x 0 ∈ effective_domain F) where
   out := h.zero_mem_effective_domain
 
-/-- An alternating-minimization trajectory starts from a point of `dom(F)`. -/
-@[simp] theorem is_alternating_minimization_trajectory_zero
-    {F : ((i : Fin p) → Ei i) → EReal} {x : ℕ → (i : Fin p) → Ei i}
-    (h : is_alternating_minimization_trajectory F x) :
-    x 0 ∈ effective_domain F := by
-  exact h.zero_mem_effective_domain
-
-/-- At each outer iteration and each block, an alternating-minimization trajectory chooses the
-next block value from the argmin set of the corresponding mixed block objective. -/
-theorem is_alternating_minimization_trajectory_step
-    {F : ((i : Fin p) → Ei i) → EReal} {x : ℕ → (i : Fin p) → Ei i}
-    (h : is_alternating_minimization_trajectory F x) (k : ℕ) (i : Fin p) :
-    IsMinOn
-      (alternating_minimization_block_objective F (x k) (x (k + 1)) i)
-      Set.univ
-      (x (k + 1) i) := by
-  exact h.step_isMinOn k i
+attribute [simp] is_alternating_minimization_trajectory.zero_mem_effective_domain
 
 /-- The set of minimizers of the coordinate objective obtained by fixing every other coordinate at the base point. -/
 abbrev alternating_minimization_argmin
@@ -190,7 +174,6 @@ lemma alternating_minimization_block_real_sublevel_bounded
   have himage : Bornology.IsBounded ((fun x ↦ x i) '' S) := by
     simpa using (hlevel α).image_eval i
   exact himage.subset hsubset
-
 
 end
 

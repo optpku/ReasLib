@@ -84,9 +84,9 @@ lemma invertibleMatrix_reindex
     InvertibleMatrix (Matrix.reindex e e P) := by
   exact (Matrix.isUnit_submatrix_equiv e.symm e.symm).2 hP
 
-/-- Adjoining a one-dimensional identity block to an invertible matrix gives an
-invertible block diagonal matrix indexed by the ordinary sum. -/
-lemma invertibleMatrix_blockDiag_one_plain
+/-- Adjoining a one-dimensional identity block preserves invertibility. This applies to
+both the ordinary sum and the lexicographic sum of the index types. -/
+lemma invertibleMatrix_blockDiag_one
     {K β : Type*} [Field K] [Fintype β] [DecidableEq β]
     {P : Matrix β β K} (hP : InvertibleMatrix P) :
     InvertibleMatrix
@@ -119,31 +119,6 @@ lemma isUnitaryMatrix_blockDiag_one_lex
   rw [← hreindex]
   exact isUnitaryMatrix_reindex s hplain
 
-/-- Adjoining a one-dimensional identity block to an invertible matrix gives an
-invertible block diagonal matrix indexed by the lexicographic sum. -/
-lemma invertibleMatrix_blockDiag_one
-    {K β : Type*} [Field K] [Fintype β] [DecidableEq β]
-    {P : Matrix β β K} (hP : InvertibleMatrix P) :
-    InvertibleMatrix
-      (fromBlocks (1 : Matrix Unit Unit K) 0 0 P :
-        Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) K) := by
-  let s : Unit ⊕ β ≃ Unit ⊕ₗ β := sumToLexEquiv Unit β
-  have hplain :
-      InvertibleMatrix
-        (fromBlocks (1 : Matrix Unit Unit K) 0 0 P :
-          Matrix (Unit ⊕ β) (Unit ⊕ β) K) :=
-    invertibleMatrix_blockDiag_one_plain hP
-  have hreindex :
-      Matrix.reindex s s
-        (fromBlocks (1 : Matrix Unit Unit K) 0 0 P :
-          Matrix (Unit ⊕ β) (Unit ⊕ β) K) =
-        (fromBlocks (1 : Matrix Unit Unit K) 0 0 P :
-          Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) K) := by
-    exact reindex_sumToLex_fromBlocks
-      (A₁₁ := (1 : Matrix Unit Unit K)) (A₁₂ := 0) (A₂₁ := 0) (A₂₂ := P)
-  rw [← hreindex]
-  exact invertibleMatrix_reindex s hplain
-
 /-- On the ordinary sum of a singleton and a linear order, a block matrix with
 an upper triangular tail and zero lower-left block is upper triangular. -/
 lemma isUpperTriangular_schurBlock_plain
@@ -156,7 +131,7 @@ lemma isUpperTriangular_schurBlock_plain
   intro i j hij
   rcases i with (_ | i)
   · rcases j with (_ | j)
-    · simpa using hij
+    · simp at hij
     · exfalso
       exact Sum.not_inr_lt_inl hij
   · rcases j with (_ | j)
@@ -174,17 +149,16 @@ theorem schur_lift_from_ready
       ((Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A).toBlocks₂₂)) :
     HasSchur A := by
   classical
-  let e0 : ι ≃ Unit ⊕ SchurTailIdx ι := headTailEquiv (α := ι)
-  let s : Unit ⊕ SchurTailIdx ι ≃ Unit ⊕ₗ SchurTailIdx ι :=
-    sumToLexEquiv Unit (SchurTailIdx ι)
-  let e : ι ≃ Unit ⊕ₗ SchurTailIdx ι := headTailLexEquiv (α := ι)
-  let Aplain : Matrix (Unit ⊕ SchurTailIdx ι) (Unit ⊕ SchurTailIdx ι) K :=
+  let e0 : ι ≃ Unit ⊕ TailIdx ι := headTailEquiv (α := ι)
+  let s : Unit ⊕ TailIdx ι ≃ Unit ⊕ₗ TailIdx ι :=
+    sumToLexEquiv Unit (TailIdx ι)
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) K :=
     Matrix.reindex e0 e0 A
-  let Ablk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K :=
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) K :=
     Matrix.reindex e e A
   have hAblk : Matrix.reindex s s Aplain = Ablk := by
-    simpa [Aplain, Ablk, e0, e, s, headTailLexEquiv] using
-      (reindex_reindex e0 e0 s s A)
+    simp [Aplain, Ablk, e0, e, s, headTailLexEquiv]
   have hA21 : Ablk.toBlocks₂₁ = 0 := by
     have hplain : Aplain.toBlocks₂₁ = 0 := by
       simpa [SchurDescentReady, Aplain, e0] using hready
@@ -196,17 +170,17 @@ theorem schur_lift_from_ready
   rcases (show HasSchur Ablk.toBlocks₂₂ by
       simpa [Aplain] using hA22blk ▸ hTail) with
     ⟨P', T', hP', hT', hEq'⟩
-  let Pblk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K :=
+  let Pblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) K :=
     fromBlocks (1 : Matrix Unit Unit K) 0 0 P'
-  let Tblk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K :=
+  let Tblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) K :=
     fromBlocks Ablk.toBlocks₁₁ (Ablk.toBlocks₁₂ * P') 0 T'
   have hPblk : InvertibleMatrix Pblk := by
-    exact invertibleMatrix_blockDiag_one (β := SchurTailIdx ι) hP'
+    exact invertibleMatrix_blockDiag_one (β := TailIdx ι) hP'
   have hPdet : IsUnit P'.det := P'.isUnit_iff_isUnit_det.mp hP'
   have hPblk_inv :
       Pblk⁻¹ =
         (fromBlocks (1 : Matrix Unit Unit K) 0 0 P'⁻¹ :
-          Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K) := by
+          Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) K) := by
     apply Matrix.inv_eq_right_inv
     have hPlain : fromBlocks (1 : Matrix Unit Unit K) 0 0 P' *
         fromBlocks (1 : Matrix Unit Unit K) 0 0 P'⁻¹ = 1 := by
@@ -218,7 +192,7 @@ theorem schur_lift_from_ready
     have hfrom :
         Ablk =
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
-            Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) K) := by
+            Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) K) := by
       exact (fromBlocks_toBlocks Ablk).symm.trans
         (congrArg (fun B ↦ fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ B Ablk.toBlocks₂₂) hA21)
     rw [hfrom, hA22, hPblk_inv]
@@ -256,17 +230,16 @@ theorem unitarySchur_lift_from_ready
       ((Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A).toBlocks₂₂)) :
     HasUnitarySchur A := by
   classical
-  let e0 : ι ≃ Unit ⊕ SchurTailIdx ι := headTailEquiv (α := ι)
-  let s : Unit ⊕ SchurTailIdx ι ≃ Unit ⊕ₗ SchurTailIdx ι :=
-    sumToLexEquiv Unit (SchurTailIdx ι)
-  let e : ι ≃ Unit ⊕ₗ SchurTailIdx ι := headTailLexEquiv (α := ι)
-  let Aplain : Matrix (Unit ⊕ SchurTailIdx ι) (Unit ⊕ SchurTailIdx ι) ℂ :=
+  let e0 : ι ≃ Unit ⊕ TailIdx ι := headTailEquiv (α := ι)
+  let s : Unit ⊕ TailIdx ι ≃ Unit ⊕ₗ TailIdx ι :=
+    sumToLexEquiv Unit (TailIdx ι)
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) ℂ :=
     Matrix.reindex e0 e0 A
-  let Ablk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ :=
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℂ :=
     Matrix.reindex e e A
   have hAblk : Matrix.reindex s s Aplain = Ablk := by
-    simpa [Aplain, Ablk, e0, e, s, headTailLexEquiv] using
-      (reindex_reindex e0 e0 s s A)
+    simp [Aplain, Ablk, e0, e, s, headTailLexEquiv]
   have hA21 : Ablk.toBlocks₂₁ = 0 := by
     have hplain : Aplain.toBlocks₂₁ = 0 := by
       simpa [SchurDescentReady, Aplain, e0] using hready
@@ -278,19 +251,19 @@ theorem unitarySchur_lift_from_ready
   rcases (show HasUnitarySchur Ablk.toBlocks₂₂ by
       simpa [Aplain] using hA22blk ▸ hTail) with
     ⟨Q', T', hQ', hT', hEq'⟩
-  let Qblk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ :=
+  let Qblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℂ :=
     fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q'
-  let Tblk : Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ :=
+  let Tblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℂ :=
     fromBlocks Ablk.toBlocks₁₁ (Ablk.toBlocks₁₂ * Q') 0 T'
   have hQblk : IsUnitaryMatrix Qblk := by
-    exact isUnitaryMatrix_blockDiag_one_lex (β := SchurTailIdx ι) hQ'
+    exact isUnitaryMatrix_blockDiag_one_lex (β := TailIdx ι) hQ'
   have hA22 : Ablk.toBlocks₂₂ = Q' * T' * Q'ᴴ := by
     simpa using hEq'
   have hAblkEq : Ablk = Qblk * Tblk * Qblkᴴ := by
     have hfrom :
         Ablk =
           (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 Ablk.toBlocks₂₂ :
-            Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
+            Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℂ) := by
       exact (fromBlocks_toBlocks Ablk).symm.trans
         (congrArg (fun B ↦ fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ B Ablk.toBlocks₂₂) hA21)
     have htop : Ablk.toBlocks₁₂ * Q' * Q'ᴴ = Ablk.toBlocks₁₂ := by
@@ -302,9 +275,9 @@ theorem unitarySchur_lift_from_ready
     have hQblk_conj :
         Qblkᴴ =
           (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q'ᴴ :
-            Matrix (Unit ⊕ₗ SchurTailIdx ι) (Unit ⊕ₗ SchurTailIdx ι) ℂ) := by
+            Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) ℂ) := by
       change (fromBlocks (1 : Matrix Unit Unit ℂ) 0 0 Q' :
-        Matrix (Unit ⊕ SchurTailIdx ι) (Unit ⊕ SchurTailIdx ι) ℂ)ᴴ = _
+        Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) ℂ)ᴴ = _
       simp only [Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_one, Matrix.conjTranspose_zero]
     rw [hfrom, hA22, hQblk_conj]
     have hPlain : fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 (Q' * T' * Q'ᴴ) =

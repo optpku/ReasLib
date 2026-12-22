@@ -144,13 +144,6 @@ theorem acceptedStep_pos
     0 < backtrackingArmijoStepSizes l ωs ωs.length :=
   backtrackingArmijoStepSizes_pos h.l_pos h.shrinkFactors_mem ωs.length
 
-/-- The accepted trial satisfies the Armijo sufficient-decrease inequality. -/
-theorem accepts
-    {f : E → ℝ} {xk gk dk : E} {ρ l u : ℝ} {ωs : List ℝ}
-    (h : IsBacktrackingArmijoLineSearchStep f xk gk dk ρ l u ωs) :
-    armijoBacktrackingAccepts f ρ xk gk dk (backtrackingArmijoStepSizes l ωs ωs.length) :=
-  h.accepted
-
 /-- Every earlier recorded trial step fails the Armijo sufficient-decrease test. -/
 theorem not_accepts_of_lt
     {f : E → ℝ} {xk gk dk : E} {ρ l u : ℝ} {ωs : List ℝ} {n : ℕ}
@@ -166,7 +159,7 @@ theorem isLeastAcceptedIndex
     IsLeast
       {m : ℕ | armijoBacktrackingAccepts f ρ xk gk dk (backtrackingArmijoStepSizes l ωs m)}
       ωs.length := by
-  simpa using h.toIsBacktrackingLineSearchStep.isLeastAcceptedIndex
+  simpa using h.toIsBacktrackingLineSearchStep.acceptedIndex_isLeast
 
 end IsBacktrackingArmijoLineSearchStep
 
@@ -328,7 +321,7 @@ theorem isLeastAcceptedExponent
     {f : E → ℝ} {xk dk gk : E} {β ρ τ : ℝ} {mk : ℕ}
     (h : IsArmijoIndex f xk dk gk β ρ τ mk) :
     IsLeast {m : ℕ | armijoAcceptsAtExponent f xk dk gk β ρ τ m} mk := by
-  simpa [armijoAcceptsAtExponent] using h.toIsBacktrackingLineSearchStep.isLeastAcceptedIndex
+  simpa [armijoAcceptsAtExponent] using h.toIsBacktrackingLineSearchStep.acceptedIndex_isLeast
 
 /-- Admissible parameters and a least accepted exponent certify a geometric Armijo
 backtracking index. -/

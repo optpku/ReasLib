@@ -162,8 +162,7 @@ lemma mem_negFirstSliceSubgradient_iff
     SatisfiesSubgradientInequality (fun x : Fin m → ℝ => -K x v) u (dotProductEquiv ℝ (Fin m) (-uStar)) ↔
       uStar ∈ firstSupergradients K u v := by
   constructor
-  · intro hSub
-    intro z
+  · intro hSub z
     let S : EReal := (((∑ i : Fin m, uStar i * (z i - u i) : ℝ)) : EReal)
     -- Rewrite the subgradient inequality on the negated slice into the original saddle inequality.
     have hPair :
@@ -184,8 +183,7 @@ lemma mem_negFirstSliceSubgradient_iff
       simpa [hRewrite] using hSlice
     have hOrig : K z v ≤ K u v + S := (EReal.neg_le_neg_iff).mp hNeg
     simpa [S, ← ereal_sum_coe] using hOrig
-  · intro hMem
-    intro z
+  · intro hMem z
     let S : EReal := (((∑ i : Fin m, uStar i * (z i - u i) : ℝ)) : EReal)
     -- The saddle inequality is equivalent to the subgradient inequality after negation.
     have hOrig : K z v ≤ K u v + S := by

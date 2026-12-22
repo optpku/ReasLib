@@ -412,8 +412,7 @@ theorem prox_positive_origin_spike_eq_piecewise (lam : ℝ) (hlam : 0 < lam) (x 
               show proximal_objective (hardThresholdPenalty (-lam)) x y =
                   (((lam + (1 / 2 : ℝ) * x ^ (2 : ℕ)) : ℝ) : EReal) by
                     subst y
-                    simpa [sub_neg_eq_add, add_comm] using
-                      (proximal_objective_hardThresholdPenalty_at_zero (-lam) x)]
+                    simp]
             have hy_nonneg' : 0 ≤ lam + (1 / 2 : ℝ) * x ^ (2 : ℕ) := by
               positivity
             exact_mod_cast hy_nonneg'

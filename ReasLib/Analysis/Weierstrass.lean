@@ -78,7 +78,7 @@ private lemma coeff_eq (n : ℕ) :
     ((4 : ℝ) ^ (n + 1))⁻¹ = (1 / 4 : ℝ) ^ (n + 1) := by
   calc
     ((4 : ℝ) ^ (n + 1))⁻¹ = ((4 : ℝ)⁻¹) ^ (n + 1) := by
-      simpa using (inv_pow (4 : ℝ) (n + 1)).symm
+      simp
     _ = (1 / 4 : ℝ) ^ (n + 1) := by norm_num [one_div]
 
 /-- The geometric majorant with ratio one quarter is summable. -/
@@ -107,7 +107,7 @@ lemma norm_term_le (n : ℕ) (x : ℝ) :
     _ ≤ ‖(1 / 4 : ℝ) ^ (n + 1)‖ * 1 :=
           mul_le_mul_of_nonneg_left hcos (norm_nonneg _)
     _ = (1 / 4 : ℝ) ^ (n + 1) := by
-          simp [Real.norm_eq_abs, abs_of_nonneg hpow_nonneg]
+          simp
 
 /-- The Weierstrass cosine series defines a continuous real function. -/
 theorem continuous : Continuous function :=
@@ -315,7 +315,7 @@ lemma cos_shift_eq_of_lt
     calc
       ((32 : ℝ) ^ (n + 1)) * Real.pi * scale x N
           = ((32 : ℝ) ^ ((N + 1) + (k + 1))) * Real.pi *
-              scale x N := by simpa [hn1]
+              scale x N := by simp [hn1]
       _ = ((32 : ℝ) ^ (N + 1) * (32 : ℝ) ^ (k + 1)) * Real.pi *
             scale x N := by rw [pow_add]
       _ = (((phaseIndex x N : ℝ) * (32 : ℝ) ^ (k + 1)) *
@@ -366,11 +366,11 @@ lemma abs_term_differenceQuotient_le
   have hterm_xh :
       term n (x + h) =
         ((4 : ℝ) ^ (n + 1))⁻¹ * Real.cos (c * (x + h)) := by
-    simp [term, c, mul_assoc, mul_left_comm, mul_comm]
+    simp [term, c, mul_left_comm, mul_comm]
   have hterm_x :
       term n x =
         ((4 : ℝ) ^ (n + 1))⁻¹ * Real.cos (c * x) := by
-    simp [term, c, mul_assoc, mul_left_comm, mul_comm]
+    simp [term, c, mul_comm]
   have hterm_diff :
       term n (x + h) - term n x =
         ((4 : ℝ) ^ (n + 1))⁻¹ * (Real.cos (c * (x + h)) - Real.cos (c * x)) := by
@@ -505,7 +505,7 @@ private lemma differenceQuotient_split (x : ℝ) (N : ℕ) :
                   (term n (x + h) -
                     term n x)) := by
               funext n
-              simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+              simp [div_eq_mul_inv, mul_comm]
         rw [hpoint]
         calc
           (∑' n : ℕ,
@@ -521,7 +521,7 @@ private lemma differenceQuotient_split (x : ℝ) (N : ℕ) :
               ((∑' n : ℕ,
                   (term n (x + h) -
                     term n x)) / h) := by
-                simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+                simp [div_eq_mul_inv, mul_comm]
   have htail_zero :
       ∀ m : ℕ,
         ((term (m + (N + 1)) (x + h) -
@@ -558,7 +558,7 @@ private lemma differenceQuotient_split (x : ℝ) (N : ℕ) :
           ∑ n ∈ Finset.range N,
             ((term n (x + h) - term n x) /
               h)) := by
-    simpa [Finset.sum_range_succ, add_comm, add_left_comm, add_assoc]
+    simp [Finset.sum_range_succ, add_comm]
   calc
     ((function (x + h) - function x) / h)
         =

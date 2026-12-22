@@ -395,7 +395,7 @@ theorem SublinearRateRule.alpha_pos
     (hrule : hproblem.NonEuclideanSublinearRateStepsizeRule hω x L α) :
     0 < α := by
   rcases hrule with ⟨hα, _⟩ | ⟨_, _, η, hα, _⟩
-  · simpa [hα]
+  · simp [hα]
   · rw [hα]
     have hη_pos : 0 < (η : ℝ) := lt_trans zero_lt_one η.2
     exact lt_of_lt_of_le hη_pos (le_max_left _ _)
@@ -409,7 +409,7 @@ theorem SublinearRateRule.stepsize_le
     (L n : ℝ) ≤ α * (Lf : ℝ) := by
   rcases hrule with ⟨hα, hLconst⟩ | ⟨hLf, s, η, hα, hB5⟩
   · -- In the constant branch, every curvature estimate equals `L_f`.
-    simpa [hα, hLconst n]
+    simp [hα, hLconst n]
   · have hglobal :
         (L n : ℝ) ≤ max ((η : ℝ) * (Lf : ℝ)) (s : ℝ) := by
       induction n with

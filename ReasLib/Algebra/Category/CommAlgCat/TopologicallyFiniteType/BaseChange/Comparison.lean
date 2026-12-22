@@ -94,9 +94,9 @@ private def quotientTensorOverEquiv {R B D : Type u}
   let left := (tensorOverIncludeLeft f g).comp (Ideal.Quotient.mk _)
   have hj : left.comp (algebraMap R B) = (tensorOverIncludeRight f g).comp (algebraMap R D) := by
       -- Local instance justification (noncanonical choice): balancing uses the explicit quotient structure map f.
-      letI := f.toAlgebra
+      let := f.toAlgebra
       -- Local instance justification (noncanonical choice): balancing uses the supplied scalar map g.
-      letI := g.toAlgebra
+      let := g.toAlgebra
       ext a
       have he := RingHom.congr_fun
         (Algebra.TensorProduct.includeLeftRingHom_comp_algebraMap (R := R ⧸ I)
@@ -134,9 +134,9 @@ private def quotientTensorOverEquiv {R B D : Type u}
       rfl
   ·
     -- Local instance justification (noncanonical choice): tensor extensionality uses the explicit scalar map f.
-    letI := f.toAlgebra
+    let := f.toAlgebra
     -- Local instance justification (noncanonical choice): tensor extensionality uses the supplied scalar map g.
-    letI := g.toAlgebra
+    let := g.toAlgebra
     apply Algebra.TensorProduct.ringHom_ext
     · apply Ideal.Quotient.ringHom_ext
       ext b

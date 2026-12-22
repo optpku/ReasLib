@@ -97,7 +97,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
   intro X D S t R hR hS hRdef hX hleft W h hsolh hid f hf P F hPc hcap V N hV hVF φ hφ hφF G
     hG hG0 ψ hψ hconv κ hanc hbase o
   set T : ℝ := δ⁻¹
-  set rad : ℝ := modelRadius δ
+  set rad : ℝ := Real.invSqrt δ
   have hT : 0 < T := inv_pos.mpr hδ
   have hrad : 0 < rad := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
   have hθ : (0 : ℝ) ≤ T + 1 := by positivity
@@ -241,7 +241,7 @@ theorem eventually_exists_canonicalWitness_survivor_of_ancient_pointed_flow_limi
       change riemannianEDistOf _ _ _ ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le)
-    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (modelRadius δ - 1) ⊆
+    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (Real.invSqrt δ - 1) ⊆
         (E i) '' (E i).source := by
       rw [hh0]
       intro w hw

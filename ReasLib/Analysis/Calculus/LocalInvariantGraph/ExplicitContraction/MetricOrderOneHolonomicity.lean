@@ -59,7 +59,7 @@ theorem metricOrderOneRawDefect_zero
         (d.lower : ℝ)⁻¹ < 1)
     (y : ℝ) :
     metricOrderOneRawDefect d zeta h_bunching y 0 = 0 := by
-  simp only [metricOrderOneRawDefect, add_zero, sub_self, zero_smul, sub_zero]
+  simp only [metricOrderOneRawDefect, add_zero, sub_self, zero_smul]
 
 /-- The raw defect splits into the denominator-cancelled slope
 difference and the two components of the graph Taylor remainder. -/

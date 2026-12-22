@@ -65,5 +65,4 @@ lemma properConvexFunctionOn_precomp_linearMap_of_mem_effectiveDomain {n m : ℕ
     ProperConvexFunctionOn Set.univ (fun z => f (A z)) := by
   refine ⟨convexFunctionOn_precomp_linearMap A f hf.1, ?_, fun z _ => hf.2.2 (A z) (by simp)⟩
   refine ⟨(x, (f (A x)).toReal), (mem_epigraph_univ_iff (f := fun z => f (A z))).2 ?_⟩
-  change f (A x) ≤ ((f (A x)).toReal : EReal)
   rw [EReal.coe_toReal (mem_effectiveDomain_imp_ne_top hx) (hf.2.2 (A x) (by simp))]

@@ -21,6 +21,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Convex.LogConvexSequence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.CrossScale
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.EnergyCrossTerm
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_nonneg)
@@ -56,39 +57,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma iteratedCovGrad_slotExtend_norm_le (g₀ : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : SmoothCcTensor g₀ r s) :
-    ‖iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g₀ r s Φ)‖ ≤
-      Real.sqrt (Module.finrank ℝ E) * ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ := by
-  classical
-  set F : M → ℝ := fun x => (Module.finrank ℝ E : ℝ) *
-    riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-      ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x) with hF
-  have hFint : MeasureTheory.Integrable F
-      (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) := by
-    rw [hF]
-    exact (integrable_riemannianFiberNormSq_toSection (I := I) (M := M) g₀ r (s + i)
-      (iteratedCovGrad (I := I) g₀ r s i Φ)).const_mul _
-  have hpt : ∀ x, riemannianFiberNormSq (I := I) (M := M) g₀ (r + 1) ((s + 1) + i) x
-      ((iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-        (slotExtend (I := I) (M := M) g₀ r s Φ)).toSection x) ≤ F x :=
-    fun x => riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ r s Φ i x
-  have hsq := normSq_le_integral_of_pointwise_fiberNormSq_le_rs (I := I) (M := M) g₀ (r + 1)
-    ((s + 1) + i) (iteratedCovGrad (I := I) g₀ (r + 1) (s + 1) i
-      (slotExtend (I := I) (M := M) g₀ r s Φ)) F hFint hpt
-  have hint_eq : ∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) x
-        ((iteratedCovGrad (I := I) g₀ r s i Φ).toSection x)
-        ∂(DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure (I := I) (M := M) g₀) =
-      ‖iteratedCovGrad (I := I) g₀ r s i Φ‖ ^ 2 := by
-    rw [SmoothCcTensor.norm_def,
-      tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ r (s + i)]
-  rw [hF, MeasureTheory.integral_const_mul, hint_eq] at hsq
-  refine le_of_sq_le_sq ?_ (mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _))
-  rw [mul_pow, Real.sq_sqrt (by positivity : (0:ℝ) ≤ (Module.finrank ℝ E : ℝ))]
-  exact hsq
-
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -100,14 +68,6 @@ private lemma coeffContraction_secondCovGrad_sub (g₀ : SmoothRiemannianMetric 
         operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C
           (iteratedCovGrad (I := I) g₀ 0 2 2 v) := by
   rw [iteratedCovGrad_sub, operatorFieldApplication_sub_right]
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
-    (S : SmoothCcTensor g₀ 0 2) :
-    rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =
-      oneMinusConnLapSmooth (I := I) g₀ 0 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
-  rw [oneMinusConnLapSmooth, oneMinusConnLapSmooth, rawTensorConnLapSmooth_sub]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma coeffContraction_slotExtend_l2_le_of_pointwise (g₀ : SmoothRiemannianMetric I M)
@@ -956,7 +916,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
         (covGrad (I := I) (M := M) g₀ (2 + 2) 2 C₂)‖ =
         ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 (1 + i) C₂‖ :=
       Analysis.Sobolev.norm_iteratedCovGrad_comp g₀ (2 + 2) 2 1 i C₂
-    refine le_trans (iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) (2 + 1) i
+    refine le_trans (Spectral.iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) (2 + 1) i
       (covGrad (I := I) (M := M) g₀ (2 + 2) 2 C₂)) ?_
     rw [hcomp, mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
@@ -979,7 +939,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
       Analysis.Sobolev.norm_iteratedCovGrad_comp g₀ (2 + 2 + 1) (2 + 1) 1 i
         (slotExtend (I := I) (M := M) g₀ (2 + 2) 2 C₂)
     rw [hcomp]
-    have hslot := iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) 2 (1 + i) C₂
+    have hslot := Spectral.iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) 2 (1 + i) C₂
     refine le_trans hslot ?_
     rw [mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
@@ -1493,7 +1453,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
       have hih := ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)
         (by obtain ⟨p, hp⟩ := hSfam
             exact ⟨p + 1, by rw [hp, oneMinusConnLapSmoothIter_succ]⟩)
-      have hcommΔ := rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
+      have hcommΔ := Spectral.Internal.rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
       have hA3Δ := ccTensorToHs_add_two_mul_norm_eq_oneMinusIter (I := I) (M := M) g₀ i 1
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)
       have hprinc : ‖ccTensorToHs (I := I) (M := M) g₀ 2 ((i : ℕ) : ℝ)

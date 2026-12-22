@@ -528,35 +528,11 @@ private theorem sum_four_sub {Idx : Type*} [Fintype Idx]
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l)
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, h i j k l))
 
-private theorem sum_four_neg {Idx : Type*} [Fintype Idx]
+protected theorem Internal.sum_four_neg {Idx : Type*} [Fintype Idx]
     (f : Idx → Idx → Idx → Idx → Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, -f i j k l) =
       -(∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l) := by
-  calc
-    _ = ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, -(∑ l : Idx, f i j k l) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        apply Finset.sum_congr rfl
-        intro j _
-        apply Finset.sum_congr rfl
-        intro k _
-        simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
-          (fun l : Idx => f i j k l))
-    _ = ∑ i : Idx, ∑ j : Idx, -(∑ k : Idx, ∑ l : Idx, f i j k l) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        apply Finset.sum_congr rfl
-        intro j _
-        simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
-          (fun k : Idx => ∑ l : Idx, f i j k l))
-    _ = ∑ i : Idx, -(∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
-          (fun j : Idx => ∑ k : Idx, ∑ l : Idx, f i j k l))
-    _ = _ := by
-      simpa only using (Finset.sum_neg_distrib (s := Finset.univ)
-        (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l))
+  simp only [Finset.sum_neg_distrib]
 
 theorem inner0S_two_metricCompatible_coord_DU_first
     {Idx : Type*} [Fintype Idx]
@@ -593,7 +569,7 @@ theorem inner0S_two_metricCompatible_coord_DU_first
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           (∑ a : Idx, Γ a k * U i a) * U j l * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [Tensor0SBundle.Internal.sum_four_neg]
 
 theorem inner0S_two_metricCompatible_coord_DU_second
     {Idx : Type*} [Fintype Idx]
@@ -630,7 +606,7 @@ theorem inner0S_two_metricCompatible_coord_DU_second
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * (∑ a : Idx, Γ a l * U j a) * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [Tensor0SBundle.Internal.sum_four_neg]
 
 theorem inner0S_two_metricCompatible_coord_NA_sum
     {Idx : Type*} [Fintype Idx]
@@ -889,11 +865,11 @@ theorem deriv4sum
           U x i k * U x j l *
             ((mvfderiv (I := I) (fun y : M => A y i j) x v) * B x k l +
               A x i j * (mvfderiv (I := I) (fun y : M => B y k l) x v)) := by
-    have hUU := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hUU := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v (hU i k) (hU j l)
-    have hAB := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hAB := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v (hA i j) (hB k l)
-    have hAll := DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    have hAll := DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) v ((hU i k).mul (hU j l)) ((hA i j).mul (hB k l))
     have hUUfun : (fun y : M => U y i k * U y j l) =
         (fun y : M => U y i k) * (fun y : M => U y j l) := rfl

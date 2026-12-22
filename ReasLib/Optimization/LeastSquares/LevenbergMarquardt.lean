@@ -128,18 +128,6 @@ def nextJacobian
     (iter : Iteration r J xk Δk Dk) : Matrix (Fin m) (Fin n) ℝ :=
   J iter.xNext
 
-/-- The current scaling matrix `D_k` is diagonal with strictly positive entries. -/
-theorem currentScalingMatrix_posDef
-    (iter : Iteration r J xk Δk Dk) :
-    IsPositiveDefiniteDiagonalMatrix Dk :=
-  iter.scalingMatrix_posDef
-
-/-- The next scaling matrix `D_(k + 1)` is diagonal with strictly positive entries. -/
-theorem nextScalingMatrix_posDef
-    (iter : Iteration r J xk Δk Dk) :
-    IsPositiveDefiniteDiagonalMatrix iter.scalingMatrixNext :=
-  iter.scalingMatrixNext_posDef
-
 /-- Acceptance is equivalent to the Euclidean residual norm being at most its current value. -/
 theorem accepted_iff (iter : Iteration r J xk Δk Dk) :
     iter.Accepted ↔ ‖r (xk + iter.step)‖ ≤ ‖r xk‖ :=

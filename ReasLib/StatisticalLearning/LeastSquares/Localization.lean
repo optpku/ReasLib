@@ -383,7 +383,7 @@ lemma localGaussianComplexity_integrand_integrable (n : ℕ) (H : Set (X → ℝ
       funext w
       simp only [Nat.cast_zero, inv_zero, zero_mul, abs_zero]
       conv_lhs => rw [show (fun g => ⨆ (_ : g ∈ localizedBall H δ x), (0 : ℝ)) = fun _ => 0 from by
-        ext g; by_cases hg : g ∈ localizedBall H δ x <;> simp [ciSup_neg, *]]
+        ext g; by_cases hg : g ∈ localizedBall H δ x <;> simp [*]]
       exact Real.iSup_const_zero
     rw [hfun]
     exact

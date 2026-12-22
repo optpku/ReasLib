@@ -36,14 +36,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance translatedChartTopology : TopologicalSpace F.M := F.topology
 private local instance translatedChartCharted : ChartedSpace H F.M := F.charted
 private local instance translatedChartSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance translatedChartInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 private local instance translatedChartT2 : T2Space F.M := F.t2
-private local instance translatedChartLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-private local instance translatedChartSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 namespace ShrinkingCylinderCover
 

@@ -101,8 +101,9 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : I
     ext; exact ψ.injective (by simp_all [π, fun t i ↦ (by induction t <;> simp [*, e, add_mul,
       χ, ← sum_smul, -map_mul] : ψ (e t i) = ∑ τ : Gal(k'/k), χ 0 (map τ.toAlgHom
       (.id k L) (t * finBasis k k' i ⊗ₜ 1))), ← b.sum_comp]))) (by simp [*])
-  peel 3 exists_torus_induced_descendsTo _ _ _ hn (N.val.comp (χ 0))
-  refine this _ fun B ↦ .trans (by simp; ac_rfl) ((H B).trans (finMean_equiv ((mapEquiv ⟨E.toEquiv,
+  refine (exists_torus_induced_descendsTo _ _ _ hn (N.val.comp (χ 0))).imp
+    fun _ ↦ .imp_right (.imp_right fun h ↦ ?_)
+  refine h _ fun B ↦ .trans (by simp; ac_rfl) ((H B).trans (finMean_equiv ((mapEquiv ⟨E.toEquiv,
     map_mul π⟩).trans .piUnits) fun t ↦
     .symm congr($(?_) * B $(simClassOf_eq_of_equiv E (map_mul π _)))))
   simp_rw [← b.prod_comp, map_prod, AlgHom.comp_apply, I, Fintype.prod_prod_type]; congr!

@@ -31,23 +31,6 @@ namespace LeftDifferentialGradedModule
 variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra R}
 
-/-- Transport along an equality of degrees preserves addition. -/
-private theorem opposite_cast_add (X : ℤ → ModuleCat.{v} R) {p q : ℤ} (h : p = q)
-    (x y : X p) :
-    cast (congrArg (fun n ↦ (X n : Type v)) h) (x + y) =
-      cast (congrArg (fun n ↦ (X n : Type v)) h) x +
-        cast (congrArg (fun n ↦ (X n : Type v)) h) y := by
-  cases h
-  rfl
-
-/-- Transport along an equality of degrees preserves scalar multiplication. -/
-private theorem opposite_cast_smul (X : ℤ → ModuleCat.{v} R) {p q : ℤ} (h : p = q)
-    (r : R) (x : X p) :
-    cast (congrArg (fun n ↦ (X n : Type v)) h) (r • x) =
-      r • cast (congrArg (fun n ↦ (X n : Type v)) h) x := by
-  cases h
-  rfl
-
 /-- Transporting a scalar multiple back along the same equality cancels the transports. -/
 private theorem opposite_cast_smul_cancel (X : ℤ → ModuleCat.{v} R)
     {p q : ℤ} (h : p = q) (r : R) (x : X p) :
@@ -64,18 +47,6 @@ private theorem opposite_map_cast (X Y : ℤ → ModuleCat.{v} R)
       cast (congrArg (fun n ↦ (Y n : Type v)) h) (f p x) := by
   cases h
   rfl
-
-/-- The two Koszul signs in a double handedness change cancel. -/
-private theorem opposite_sign_smul_twice {X : Type v} [AddCommMonoid X] [Module R X]
-    (i p : ℤ) (x : X) :
-    CochainDGAlgebra.oppositeSign R i p •
-      (CochainDGAlgebra.oppositeSign R i p • x) = x := by
-  have h : CochainDGAlgebra.oppositeSign R i p *
-      CochainDGAlgebra.oppositeSign R i p = (1 : R) := by
-    simpa only [CochainDGAlgebra.oppositeSign, Units.val_mul, Int.cast_mul,
-      Units.val_one, Int.cast_one] using
-      congrArg (fun z : ℤˣ ↦ ((z : ℤ) : R)) (Int.units_mul_self (i * p).negOnePow)
-  rw [smul_smul, h, one_smul]
 
 namespace Hom
 

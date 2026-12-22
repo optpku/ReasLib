@@ -138,7 +138,7 @@ theorem kernelInclusion_point_mul (T : Over S) (n : ℕ) :
     ∀ x y : T ⟶ multiplicationKernel G n,
       (x * y) ≫ kernelInclusion G n =
         (x ≫ kernelInclusion G n) * (y ≫ kernelInclusion G n) := by
-  letI := multiplicationKernelGrpObj G n
+  let := multiplicationKernelGrpObj G n
   intro x y
   exact congrArg Subtype.val
     ((torsionSubgroupMulEquivKernelPoints G T n).symm.map_mul x y)
@@ -147,7 +147,7 @@ theorem kernelInclusion_point_mul (T : Over S) (n : ℕ) :
 theorem kernelInclusion_point_one (T : Over S) (n : ℕ) :
     letI := multiplicationKernelGrpObj G n
     (1 : T ⟶ multiplicationKernel G n) ≫ kernelInclusion G n = 1 := by
-  letI := multiplicationKernelGrpObj G n
+  let := multiplicationKernelGrpObj G n
   exact congrArg Subtype.val
     (torsionSubgroupMulEquivKernelPoints G T n).symm.map_one
 
@@ -155,7 +155,7 @@ theorem kernelInclusion_point_one (T : Over S) (n : ℕ) :
 instance kernelInclusion_isMonHom (n : ℕ) :
     letI := multiplicationKernelGrpObj G n
     IsMonHom (kernelInclusion G n) := by
-  letI := multiplicationKernelGrpObj G n
+  let := multiplicationKernelGrpObj G n
   exact IsMonHom.of_pointwise (kernelInclusion G n)
     (fun T => kernelInclusion_point_one G T n)
     (fun T x y => kernelInclusion_point_mul G T n x y)

@@ -47,9 +47,9 @@ instance (priority := 90) preservesLimitsOfShape
     (F : C ⥤ D) [PreservesFiniteConnectedLimits F]
     (J : Type w) [SmallCategory J] [FinCategory J] [IsConnected J] :
     PreservesLimitsOfShape J F := by
-  letI : IsConnected (FinCategory.AsType J) :=
+  let : IsConnected (FinCategory.AsType J) :=
     isConnected_of_equivalent (FinCategory.equivAsType J).symm
-  letI := PreservesFiniteConnectedLimits.out (F := F) (FinCategory.AsType J)
+  let := PreservesFiniteConnectedLimits.out (F := F) (FinCategory.AsType J)
   exact preservesLimitsOfShape_of_equiv (FinCategory.equivAsType J) F
 
 /-- Preservation of all finite limits implies preservation of finite connected limits. -/
@@ -83,9 +83,9 @@ theorem ofSize
       PreservesLimitsOfShape J F) :
     PreservesFiniteConnectedLimits F := by
   refine ⟨fun J _ _ _ ↦ ?_⟩
-  letI : IsConnected (ULiftHom.{w} (ULift.{w} J)) :=
+  let : IsConnected (ULiftHom.{w} (ULift.{w} J)) :=
     isConnected_of_equivalent (ULiftHomULiftCategory.equiv J)
-  letI := h (ULiftHom.{w} (ULift.{w} J))
+  let := h (ULiftHom.{w} (ULift.{w} J))
   exact preservesLimitsOfShape_of_equiv (ULiftHomULiftCategory.equiv J).symm F
 
 /-- A functor preserves finite connected limits if and only if it preserves every finite connected
@@ -118,9 +118,9 @@ instance (priority := 90) preservesColimitsOfShape
     (F : C ⥤ D) [PreservesFiniteConnectedColimits F]
     (J : Type w) [SmallCategory J] [FinCategory J] [IsConnected J] :
     PreservesColimitsOfShape J F := by
-  letI : IsConnected (FinCategory.AsType J) :=
+  let : IsConnected (FinCategory.AsType J) :=
     isConnected_of_equivalent (FinCategory.equivAsType J).symm
-  letI := PreservesFiniteConnectedColimits.out (F := F) (FinCategory.AsType J)
+  let := PreservesFiniteConnectedColimits.out (F := F) (FinCategory.AsType J)
   exact preservesColimitsOfShape_of_equiv (FinCategory.equivAsType J) F
 
 /-- Preservation of all finite colimits implies preservation of finite connected colimits. -/
@@ -154,9 +154,9 @@ theorem ofSize
       PreservesColimitsOfShape J F) :
     PreservesFiniteConnectedColimits F := by
   refine ⟨fun J _ _ _ ↦ ?_⟩
-  letI : IsConnected (ULiftHom.{w} (ULift.{w} J)) :=
+  let : IsConnected (ULiftHom.{w} (ULift.{w} J)) :=
     isConnected_of_equivalent (ULiftHomULiftCategory.equiv J)
-  letI := h (ULiftHom.{w} (ULift.{w} J))
+  let := h (ULiftHom.{w} (ULift.{w} J))
   exact preservesColimitsOfShape_of_equiv (ULiftHomULiftCategory.equiv J).symm F
 
 /-- A functor preserves finite connected colimits if and only if it preserves every finite
@@ -224,4 +224,3 @@ theorem unop (F : Cᵒᵖ ⥤ Dᵒᵖ) [PreservesFiniteConnectedLimits F] :
 end PreservesFiniteConnectedLimits
 
 end CategoryTheory.Limits
-

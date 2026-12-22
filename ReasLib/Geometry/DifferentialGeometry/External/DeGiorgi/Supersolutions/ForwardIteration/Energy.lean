@@ -28,8 +28,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => AmbientSpace d
 
-@[deprecated_arg hp _hp (since := "2026-12-15"),
-  deprecated_arg hpInt _hpInt (since := "2026-12-15")]
 theorem superPowerCutoffFwd_energy_bound_reg
     (_hd : 2 < (d : ℝ))
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))
@@ -93,8 +91,6 @@ theorem superExactFwd_energy_mainBall
       hpInt hη hη_bound hη_grad_bound hη_sub_ball
   exact (w.integral_weakGrad_sq_eq Metric.isOpen_ball v).trans_le hv
 
-@[deprecated_arg hd _hd (since := "2026-12-15"),
-  deprecated_arg hp _hp (since := "2026-12-15")]
 theorem superPowerCutoffFwd_memW1p_energy_of_supersolution_core
     (_hd : 2 < (d : ℝ))
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))

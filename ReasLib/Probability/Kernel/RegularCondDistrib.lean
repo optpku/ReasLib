@@ -214,7 +214,7 @@ theorem exists_isRegularCondDistrib
   by_cases hΩ : Nonempty Ω
   · obtain ⟨ω⟩ := hΩ
     -- Local instance justification (proof-local temporary data): condDistrib and its laws require Nonempty E, supplied by Y ω in this branch.
-    letI : Nonempty E := ⟨Y ω⟩
+    let : Nonempty E := ⟨Y ω⟩
     have hX : Measurable[mΩ, m] (id : Ω → Ω) := measurable_id'' hm
     let κ : Kernel[m, mE] Ω E := condDistrib Y (id : Ω → Ω) P
     refine ⟨κ, { toIsMarkovKernel := inferInstance

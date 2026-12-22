@@ -45,7 +45,7 @@ private def smoothGradient
     ContMDiffSection I E ((⊤ : ℕ∞) : WithTop ℕ∞)
       (TangentSpace I : M → Type _) :=
   ⟨fun x : M ↦ gradFun (I := I) g b x,
-    gradFun_contMDiff_total_section (I := I) g hb⟩
+    Geometry.Operator.gradFun_contMDiff_total (I := I) g hb⟩
 
 private theorem exists_isMIntegralCurve_gradFun_busemann
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
@@ -137,7 +137,7 @@ theorem busemannFlow_add
       (fun y : M ↦
         (⟨y, gradFun (I := I) g (busemann (I := I) γ) y⟩ :
           TangentBundle I M)) :=
-    (gradFun_contMDiff_total_section (I := I) g hb).of_le (by simp)
+    (Geometry.Operator.gradFun_contMDiff_total (I := I) g hb).of_le (by simp)
   simpa only [busemannFlow] using
     curveAt_add
       (fun y : M ↦ gradFun (I := I) g (busemann (I := I) γ) y)
@@ -161,7 +161,7 @@ theorem contMDiff_busemannFlow
       (fun y : M ↦
         (⟨y, gradFun (I := I) g (busemann (I := I) γ) y⟩ :
           TangentBundle I M)) :=
-    gradFun_contMDiff_total_section (I := I) g hb
+    Geometry.Operator.gradFun_contMDiff_total (I := I) g hb
   simpa only [busemannFlow] using
     contMDiff_curveAt
       (fun y : M ↦ gradFun (I := I) g (busemann (I := I) γ) y)
@@ -292,7 +292,7 @@ theorem busemannFlow_neg_apply_line
       dsimp only [q]
       change mfderiv I 𝓘(ℝ, ℝ) b (γ s)
         (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) = _
-      exact (Geometry.Connection.gradFun_metricDual (I := I) g b (γ s)
+      exact (Geometry.Operator.inner_gradFun (I := I) g b (γ s)
         (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ))).symm
     have hgrad_vel :
         g.inner (γ s) (X (γ s)) (mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) = -1 := by
@@ -358,7 +358,7 @@ theorem busemannFlow_neg_apply_line
   have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) (1 : WithTop ℕ∞)
       (fun y : M ↦ (⟨y, X y⟩ : TangentBundle I M)) := by
     simpa only [X] using
-      (gradFun_contMDiff_total_section (I := I) g hb).of_le (by simp)
+      (Geometry.Operator.gradFun_contMDiff_total (I := I) g hb).of_le (by simp)
   have heq := integralCurve_eq_of_agree_zero X hX hflow hrev (by
     rw [busemannFlow_zero (I := I) g hEnorm hγ hd hRic]
     simp)

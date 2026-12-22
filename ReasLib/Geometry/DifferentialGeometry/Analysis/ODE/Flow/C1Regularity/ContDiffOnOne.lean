@@ -308,11 +308,6 @@ lemma uniformly_close_fderiv_in_x
   rw [← dist_eq_norm]
   exact hb hz s hs
 
-@[deprecated_arg hM _hM (since := "2026-12-15"),
-  deprecated_arg hMT_mid _hMT_mid (since := "2026-12-15"),
-  deprecated_arg hr' _hr' (since := "2026-12-15"),
-  deprecated_arg hρρ' _hρρ' (since := "2026-12-15"),
-  deprecated_arg hA_bd _hA_bd (since := "2026-12-15")]
 theorem continuousOn_fderiv_flow_of_isLocalFlow
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))

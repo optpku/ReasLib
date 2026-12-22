@@ -382,8 +382,8 @@ theorem deTurckSmoothN_incl (g₀ g_bg : SmoothRiemannianMetric I M)
     tensorHsInclusion (I := I) (M := M) (g := g₀) (r := 0) (s := 2) hab
         (deTurckSmoothN (I := I) (M := M) g₀ g_bg b S hδ_lt hδ) =
       deTurckSmoothN (I := I) (M := M) g₀ g_bg a S hδ_lt hδ := by
-  rw [smoothN_eq_embed (I := I) (M := M) g₀ g_bg b S hδ_lt hδ,
-    smoothN_eq_embed (I := I) (M := M) g₀ g_bg a S hδ_lt hδ,
+  rw [deTurckSmoothN_eq (I := I) (M := M) g₀ g_bg b S hδ_lt hδ,
+    deTurckSmoothN_eq (I := I) (M := M) g₀ g_bg a S hδ_lt hδ,
     tensorHsInclusion_ccTensorToHs (I := I) (M := M) g₀ 2 hab]
 
 theorem coreNAt_incl (g₀ g_bg : SmoothRiemannianMetric I M) {R δ : ℝ}

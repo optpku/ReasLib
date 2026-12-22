@@ -12,6 +12,7 @@ public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.ExtendScalars
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.Canonical
 public import ReasLib.RingTheory.DirectLimit.Algebra
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Directed limits of canonical naive cotangent complexes
@@ -64,15 +65,7 @@ noncomputable def complex (i : I) :
 
 end Stage
 
-/-- The ring homomorphism induced on direct limits by a compatible family of stage maps. -/
-@[stacks 07BQ "direct-limit algebra map"]
-noncomputable abbrev limitHom
-    (hcomm :
-      ∀ ⦃i j : I⦄ (h : i ≤ j),
-        (algebraMap (R j) (S j)).comp (ρ i j h) =
-          (σ i j h).comp (algebraMap (R i) (S i))) :
-    Rlim →+* Slim :=
-  Ring.DirectLimit.map (fun i ↦ algebraMap (R i) (S i)) fun _ _ h ↦ hcomm h
+add_to_stacks 07BQ "direct-limit algebra map" Ring.DirectLimit.Algebra.mapOfAlgebras
 
 /-- The canonical naive cotangent complex of the direct-limit algebra map. -/
 @[stacks 07BQ "direct-limit naive cotangent target"]
@@ -82,7 +75,7 @@ noncomputable def targetComplex
         (algebraMap (R j) (S j)).comp (ρ i j h) =
           (σ i j h).comp (algebraMap (R i) (S i))) :
     ChainComplex (ModuleCat.{u} Slim) ℕ :=
-  RingHom.naiveCotangent (limitHom (ρ := ρ) (σ := σ) hcomm)
+  RingHom.naiveCotangent (Ring.DirectLimit.Algebra.mapOfAlgebras (ρ := ρ) (σ := σ) hcomm)
 
 namespace Stage
 
@@ -118,7 +111,7 @@ noncomputable abbrev h1Cotangent
         (algebraMap (R j) (S j)).comp (ρ i j h) =
           (σ i j h).comp (algebraMap (R i) (S i))) : Type u :=
   @Algebra.H1Cotangent Rlim Slim _ _
-    (limitHom (ρ := ρ) (σ := σ) hcomm).toAlgebra
+    (Ring.DirectLimit.Algebra.mapOfAlgebras (ρ := ρ) (σ := σ) hcomm).toAlgebra
 
 namespace H1
 

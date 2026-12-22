@@ -116,26 +116,6 @@ lemma unitModel_add_two_apply (g₀ : SmoothRiemannianMetric I M)
   rw [unitModel_add_two, add_apply]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma ccTensorBilin_sub_two (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2) (b : M) (p q : TangentSpace I b) :
-    smoothCcTensorBilinForm (I := I) g₀ (T - T') b p q =
-      smoothCcTensorBilinForm (I := I) g₀ T b p q - smoothCcTensorBilinForm (I := I) g₀ T' b p
-        q := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply]
-  have hmulti : (ccTensorMultilinear (I := I) g₀ (T - T') b : Tensor0SBundle.Tensor0SSpace 2 I b) =
-      (ccTensorMultilinear (I := I) g₀ T b : Tensor0SBundle.Tensor0SSpace 2 I b)
-        - (ccTensorMultilinear (I := I) g₀ T' b : Tensor0SBundle.Tensor0SSpace 2 I b) := by
-    unfold ccTensorMultilinear
-    rw [SmoothCcTensor.toSection_sub]
-    rfl
-  have hmodel : ccTensorModel (I := I) g₀ (T - T') b =
-      ccTensorModel (I := I) g₀ T b - ccTensorModel (I := I) g₀ T' b := by
-    unfold ccTensorModel
-    rw [hmulti, Tensor0SBundle.Tensor0SSpace.toModel_sub]
-  rw [hmodel, sub_apply]
-
 end NormedVelocitySecondCovGrad
 
 private lemma zero_mem_metricPerturbationPathDomain' {δ δ' : ℝ} (hδ'_lt : δ' < 1) :
@@ -146,59 +126,13 @@ private lemma zero_mem_metricPerturbationPathDomain' {δ δ' : ℝ} (hδ'_lt : �
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma dualToCotangent_smul_c {x : M} (c : ℝ) (α : Module.Dual ℝ (TangentSpace I x)) :
-    dualToCotangent (I := I) (x := x) (c • α)
-      = c • dualToCotangent (I := I) (x := x) α := by
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  rw [map_smul, cotangentToDualLinear_apply, cotangentToDualLinear_apply,
-    cotangentToDual_dualToCotangent, cotangentToDual_dualToCotangent]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma ccTensorBilin_smul_c (g : SmoothRiemannianMetric I M) (c : ℝ)
-    (S : SmoothCcTensor g 0 2) (b : M) (p q : TangentSpace I b) :
-    smoothCcTensorBilinForm (I := I) g (c • S) b p q = c * smoothCcTensorBilinForm (I := I) g S b p
-      q := by
-  rw [ccTensorBilin_apply, ccTensorBilin_apply]
-  have hmulti : (ccTensorMultilinear (I := I) g (c • S) b : Tensor0SBundle.Tensor0SSpace 2 I b) =
-      c • (ccTensorMultilinear (I := I) g S b : Tensor0SBundle.Tensor0SSpace 2 I b) := by
-    unfold ccTensorMultilinear
-    rw [SmoothCcTensor.toSection_smul]
-    rfl
-  have hmodel : ccTensorModel (I := I) g (c • S) b = c • ccTensorModel (I := I) g S b := by
-    unfold ccTensorModel
-    rw [hmulti, Tensor0SBundle.Tensor0SSpace.toModel_smul]
-  rw [hmodel, smul_apply, smul_eq_mul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_smul_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
-    (c : ℝ) (W : SmoothCcTensor g 0 n) (x : M) :
-    unitModel (I := I) (M := M) g n (c • W) x =
-      c • unitModel (I := I) (M := M) g n W x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
-    smul_apply, Tensor0SBundle.Tensor0SSpace.toModel_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_sub_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
-    (S S' : SmoothCcTensor g 0 n) (x : M) :
-    unitModel (I := I) (M := M) g n (S - S') x =
-      unitModel (I := I) (M := M) g n S x - unitModel (I := I) (M := M) g n S' x := by
-  simp only [unitModel]
-  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    sub_apply, Tensor0SBundle.Tensor0SSpace.toModel_sub]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModelTangent_smul_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
     (c : ℝ) (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) :
     unitModelTangent (I := I) (M := M) g n (c • W) x v =
       c * unitModelTangent (I := I) (M := M) g n W x v := by
   change unitModel (I := I) (M := M) g n (c • W) x
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) = _
-  rw [unitModel_smul_gen, smul_apply, smul_eq_mul]
+  rw [unitModel_smul, smul_apply, smul_eq_mul]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -210,7 +144,7 @@ private lemma unitModelTangent_sub_gen (g : SmoothRiemannianMetric I M) {n : ℕ
         unitModelTangent (I := I) (M := M) g n S' x v := by
   change unitModel (I := I) (M := M) g n (S - S') x
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) = _
-  rw [unitModel_sub_gen, sub_apply]
+  rw [unitModel_sub, sub_apply]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -307,7 +241,7 @@ private lemma koszulPair_eq_smul_dual_linearizedKoszul
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 0) b _)) z = _
     rw [map_smul, smul_apply,
       DifferentialGeometry.Geometry.Operator.inner_metricSharp]
-  rw [hlm, dualToCotangent_smul_c]
+  rw [hlm, dualToCotangent_smulC]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -562,7 +496,7 @@ private theorem cotangentCov_linearizedKoszul_eval
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 0).inner b u w -
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s).inner b u w := by
     intro b u w
-    rw [ccTensorBilin_smul_c,
+    rw [ccTensorBilin_smul,
       realizedVelocityCc_bilin (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' s b u w]
     have haff := metricPerturbationPath_inner_affine (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       (s₀ := s) (s := 0) hsmem h0mem b u w
@@ -798,107 +732,6 @@ private lemma velocity_secondCovGrad_swap23
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma lkc_eq_endpoint_flat
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1)
-    (b : M) (u ζ : TangentSpace I b) :
-    linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-        (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b u ζ =
-      (1 - s)⁻¹ •
-        ((metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1).inner b
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b u ζ)).toLinearMap := by
-  classical
-  have h1mem : (1 : ℝ) ∈ metricPerturbationPathDomain δ δ' :=
-    one_mem_metricPerturbationPathDomain hδ_lt
-  have hsmem : s ∈ metricPerturbationPathDomain δ δ' :=
-    Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt (Set.mem_Icc_of_Ioo hs)
-  have hne : (1 : ℝ) - s ≠ 0 := sub_ne_zero.mpr (ne_of_gt hs.2)
-  ext z
-  have hkey := connectionDifference_metricPerturbationPath_eq_smul_sharp (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
-    hsmem h1mem b u ζ
-  have hinner : (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1).inner b
-      (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b u ζ) z =
-      (1 - s) *
-        linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-          (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b u ζ z := by
-    rw [hkey, map_smul, smul_apply, smul_eq_mul,
-      DifferentialGeometry.Geometry.Operator.inner_metricSharp]
-  rw [LinearMap.smul_apply]
-  rw [show (((metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1).inner b
-      (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b u ζ)).toLinearMap) z =
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1).inner b
-        (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b u ζ) z from rfl]
-  rw [hinner, smul_eq_mul]
-  field_simp
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lkc_basis_contMDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ'_lt : δ' < 1)
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1)
-    (Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (α : M) (j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M =>
-        linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-          (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
-      (chartAt H α).source := by
-  classical
-  have hΛ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
-        (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-          (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b))) :=
-    PDE.DeTurck.connectionDifference_contMDiff (I := I)
-      (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-      Z.contMDiff Y.contMDiff
-  have hflat : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel 1 ℝ E)) ∞
-      (fun b : M => TotalSpace.mk' (Tensor0SBundle.Tensor0SModel 1 ℝ E)
-        (E := fun z : M => Tensor0SBundle.Tensor0SSpace 1 I z) b
-        (g0FlatCLM (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1) b
-          (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-            (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b)))) :=
-    ContMDiff.clm_bundle_apply (b := id)
-      (g0FlatField_contMDiff (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)) hΛ
-  set Kf : Cₛ^∞⟮I; Tensor0SBundle.Tensor0SModel 1 ℝ E,
-      (fun z : M => Tensor0SBundle.Tensor0SSpace 1 I z)⟯ :=
-    ⟨fun b : M => g0FlatCLM (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1) b
-      (PDE.DeTurck.connectionDifference (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1)
-        (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b)), hflat⟩ with hKf
-  have hbase := cotangentSection_chartComponent_contMDiffOn (I := I) Kf α j
-  have heq : ∀ b ∈ (chartAt H α).source,
-      linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-          (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b)
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
-        (1 - s)⁻¹ *
-          Tensor0SBundle.Tensor0SSpace.toModel (Kf b)
-            (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) := by
-    intro b _
-    rw [lkc_eq_endpoint_flat (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs b (Z b) (Y b)]
-    rw [LinearMap.smul_apply, smul_eq_mul]
-    congr 1
-  have hcomb : ContMDiffOn I 𝓘(ℝ) ∞
-      (fun b : M => (1 - s)⁻¹ *
-        Tensor0SBundle.Tensor0SSpace.toModel (Kf b)
-          (fun _ : Fin 1 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b))
-      (chartAt H α).source :=
-    contMDiffOn_const.mul hbase
-  exact hcomb.congr heq
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma metricSharp_linearizedKoszulCovec_contMDiff
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -918,7 +751,7 @@ private lemma metricSharp_linearizedKoszulCovec_contMDiff
       linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b))
   intro α j
-  exact lkc_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
+  exact Internal.linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

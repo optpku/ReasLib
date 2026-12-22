@@ -595,15 +595,6 @@ private lemma augmented_objective_stage_succ_feasible_iff_exists_last
               (fourier_stage_rhs M d k)
               (Fin.snoc (α := fun _ ↦ ℝ) (Fin.cons z x) t)
 
-/-- When one more primal coordinate remains, the tail length at stage `k`
-is the successor of the tail length at stage `k + 1`. -/
-private lemma augmented_objective_tail_succ_eq
-    {n k : ℕ}
-    (hk : k < n) :
-    n - k = (n - (k + 1)) + 1 := by
-  -- This is the arithmetic normalization needed to split a stage-`k` tail witness by `Fin.snoc`.
-  omega
-
 /-- Casting a `Fin.cons` vector across a tail-length equality is the same
 as fixing the first coordinate and casting only the tail. -/
 private lemma cast_fin_cons_eq
@@ -651,7 +642,7 @@ private lemma augmented_objective_stage_feasible_iff_original
       have hklt : k < n := Nat.lt_of_succ_le hk
       have hkle : k ≤ n := Nat.le_of_lt hklt
       have htail : n - k = (n - (k + 1)) + 1 :=
-        augmented_objective_tail_succ_eq hklt
+        FourierMotzkin.tail_length_succ_eq hklt
       constructor
       · rintro ⟨x, hx⟩
         have hx' :

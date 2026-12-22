@@ -51,9 +51,9 @@ conductance `c i`. -/
 def pathConductance {n : ℕ} (c : Fin n → ℝ≥0∞) : Fin (n + 1) → Fin (n + 1) → ℝ≥0∞
   | i, j =>
       if hij : i.1 + 1 = j.1 then
-        c ⟨i.1, Nat.lt_of_succ_lt_succ <| by simpa [hij] using j.2⟩
+        c ⟨i.1, Nat.lt_of_succ_lt_succ <| by simp [hij]⟩
       else if hji : j.1 + 1 = i.1 then
-        c ⟨j.1, Nat.lt_of_succ_lt_succ <| by simpa [hji] using i.2⟩
+        c ⟨j.1, Nat.lt_of_succ_lt_succ <| by simp [hji]⟩
       else
         0
 

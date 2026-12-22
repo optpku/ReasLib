@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Probability.Process.AlleleFrequency
 public import ReasLib.Probability.Process.Markov.FiniteState
 public import ReasLib.Probability.Martingale.SquareVariation
 public import ReasLib.Probability.TransitionMatrix
@@ -44,18 +45,14 @@ namespace ProbabilityTheory
 
 variable (N : ℕ+)
 
-/-- The type-`A` gene frequency corresponding to the Moran count state `i ∈ {0, ..., N}`. -/
-@[expose] def moranFrequency (i : Fin (N + 1)) : ℝ :=
-  (i : ℝ) / N
-
 /-- The one-step move probability `x (1 - x)` of the Moran model, written in terms of the
 current frequency `x = i / N`. -/
 @[expose] def moranMoveProb : Fin (N + 1) → ℝ≥0∞ :=
-  fun i ↦ ENNReal.ofReal <| moranFrequency N i * (1 - moranFrequency N i)
+  fun i ↦ ENNReal.ofReal <| alleleFrequency N i * (1 - alleleFrequency N i)
 
 /-- The probability of staying at the same count in the discrete Moran model. -/
 @[expose] def moranStayProb : Fin (N + 1) → ℝ≥0∞ :=
-  fun i ↦ ENNReal.ofReal <| (moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ)
+  fun i ↦ ENNReal.ofReal <| (alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ)
 
 /-- The discrete Moran model has state space
 `Fin (N + 1)`, representing the frequencies `{0, 1 / N, ..., 1}`, and one-step transition matrix
@@ -68,52 +65,17 @@ probability `x^2 + (1 - x)^2`, where `x = i / N`. -/
       else if (i : ℕ) = (j : ℕ) + 1 then moranMoveProb N i
       else 0
 
-/-- The Moran frequency at state `0` is `0`. -/
-theorem moranFrequency_zero :
-    moranFrequency N 0 = 0 := by
-  -- The zero count state has zero frequency by definition.
-  simp [moranFrequency]
-
-/-- The Moran frequency at the maximal state is `1`. -/
-theorem moranFrequency_last :
-    moranFrequency N (Fin.last N) = 1 := by
-  -- The maximal count state has count `N`, so dividing by `N` gives frequency `1`.
-  have hN : (N : ℝ) ≠ 0 := by
-    exact_mod_cast N.ne_zero
-  simp [moranFrequency, hN]
-
-/-- Every Moran frequency is nonnegative. -/
-theorem moranFrequency_nonneg (i : Fin (N + 1)) :
-    0 ≤ moranFrequency N i := by
-  -- The count `i` and the population size `N` are both nonnegative.
-  have hN : (0 : ℝ) < N := by
-    exact_mod_cast N.pos
-  exact div_nonneg (by positivity) hN.le
-
-/-- Every Moran frequency is at most `1`. -/
-theorem moranFrequency_le_one (i : Fin (N + 1)) :
-    moranFrequency N i ≤ 1 := by
-  -- The count coordinate satisfies `i ≤ N`, and division by the positive size `N` preserves
-  -- That bound.
-  have hN : (0 : ℝ) < N := by
-    exact_mod_cast N.pos
-  have hi : (i : ℝ) ≤ N := by
-    exact_mod_cast (Nat.lt_succ_iff.mp i.2)
-  have hdiv : (i : ℝ) / N ≤ N / N := by
-    exact div_le_div_of_nonneg_right hi hN.le
-  simpa [moranFrequency, hN.ne'] using hdiv
-
 /-- The Moran move probability vanishes at state `0`. -/
 private theorem moranMoveProb_zero :
     moranMoveProb N 0 = 0 := by
   -- At frequency `0`, the factor `x` in `x (1 - x)` vanishes.
-  simp [moranMoveProb, moranFrequency_zero]
+  simp [moranMoveProb, alleleFrequency_zero]
 
 /-- The Moran move probability vanishes at the maximal state. -/
 private theorem moranMoveProb_last :
     moranMoveProb N (Fin.last N) = 0 := by
   -- At frequency `1`, the factor `(1 - x)` in `x (1 - x)` vanishes.
-  simp [moranMoveProb, moranFrequency_last]
+  simp [moranMoveProb, alleleFrequency_last]
 
 /-- Each Moran row entry splits into the mutually exclusive successor,
 self, and predecessor contributions. -/
@@ -157,10 +119,10 @@ private theorem moranSuccessorMass (i : Fin (N + 1)) :
 move probability. -/
 theorem moranMoveProb_toReal (i : Fin (N + 1)) :
     (moranMoveProb N i).toReal =
-      moranFrequency N i * (1 - moranFrequency N i) := by
-  have hnonneg : 0 ≤ moranFrequency N i * (1 - moranFrequency N i) := by
-    exact mul_nonneg (moranFrequency_nonneg (N := N) i)
-      (sub_nonneg.mpr (moranFrequency_le_one (N := N) i))
+      alleleFrequency N i * (1 - alleleFrequency N i) := by
+  have hnonneg : 0 ≤ alleleFrequency N i * (1 - alleleFrequency N i) := by
+    exact mul_nonneg (alleleFrequency_nonneg (N := N) i)
+      (sub_nonneg.mpr (alleleFrequency_le_one (N := N) i))
   -- The Moran move probability is an `ENNReal.ofReal` of a nonnegative quantity.
   simp [moranMoveProb, ENNReal.toReal_ofReal, hnonneg]
 
@@ -168,41 +130,12 @@ theorem moranMoveProb_toReal (i : Fin (N + 1)) :
 stay probability. -/
 theorem moranStayProb_toReal (i : Fin (N + 1)) :
     (moranStayProb N i).toReal =
-      (moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ) := by
+      (alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ) := by
   have hnonneg :
-      0 ≤ (moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ) := by
+      0 ≤ (alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ) := by
     positivity
   -- The stay mass is also an `ENNReal.ofReal`, now of the textbook polynomial `x^2 + (1-x)^2`.
   simp [moranStayProb, ENNReal.toReal_ofReal, hnonneg]
-
-/-- Moving to the successor state raises the Moran frequency by `1 / N`.
--/
-theorem moranFrequency_succ (i : Fin (N + 1)) (h : (i : ℕ) + 1 < N + 1) :
-    moranFrequency N ⟨(i : ℕ) + 1, h⟩ = moranFrequency N i + 1 / N := by
-  -- Rewrite both sides to the same rational expression in the count coordinate.
-  calc
-    moranFrequency N ⟨(i : ℕ) + 1, h⟩ = ((((i : ℕ) + 1 : ℕ) : ℝ) / N) := by
-      rw [moranFrequency]
-    _ = (((i : ℝ) + 1) / N) := by
-      rw [Nat.cast_add, Nat.cast_one]
-    _ = moranFrequency N i + 1 / N := by
-      rw [moranFrequency]
-      ring
-
-/-- Moving to the predecessor state lowers the Moran frequency by
-`1 / N`. -/
-theorem moranFrequency_pred (i : Fin (N + 1)) (h : (i : ℕ) ≠ 0) :
-    moranFrequency N ⟨(i : ℕ) - 1, by omega⟩ = moranFrequency N i - 1 / N := by
-  have hi : 1 ≤ (i : ℕ) := Nat.succ_le_of_lt (Nat.pos_of_ne_zero h)
-  -- Rewrite both sides to the same linear expression in the count coordinate.
-  calc
-    moranFrequency N ⟨(i : ℕ) - 1, by omega⟩ = ((((i : ℕ) - 1 : ℕ) : ℝ) / N) := by
-      rw [moranFrequency]
-    _ = (((i : ℝ) - 1) / N) := by
-      rw [Nat.cast_sub hi, Nat.cast_one]
-    _ = moranFrequency N i - 1 / N := by
-      rw [moranFrequency]
-      ring
 
 /-- The predecessor contribution in a Moran row always reduces to the
 move probability itself, because the missing boundary case has move mass `0`. -/
@@ -220,20 +153,20 @@ private theorem moranPredecessorMass (i : Fin (N + 1)) :
 /-- The three possible one-step masses from state `i` add up to `1`. -/
 private theorem moranLocalMass_sum_one (i : Fin (N + 1)) :
     moranMoveProb N i + moranStayProb N i + moranMoveProb N i = 1 := by
-  have hmove_nonneg : 0 ≤ moranFrequency N i * (1 - moranFrequency N i) := by
-    exact mul_nonneg (moranFrequency_nonneg (N := N) i)
-      (sub_nonneg.mpr (moranFrequency_le_one (N := N) i))
+  have hmove_nonneg : 0 ≤ alleleFrequency N i * (1 - alleleFrequency N i) := by
+    exact mul_nonneg (alleleFrequency_nonneg (N := N) i)
+      (sub_nonneg.mpr (alleleFrequency_le_one (N := N) i))
   have hstay_nonneg :
-      0 ≤ (moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ) := by
+      0 ≤ (alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ) := by
     positivity
   have hsum_nonneg :
-      0 ≤ moranFrequency N i * (1 - moranFrequency N i) +
-        ((moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ)) := by
+      0 ≤ alleleFrequency N i * (1 - alleleFrequency N i) +
+        ((alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ)) := by
     exact add_nonneg hmove_nonneg hstay_nonneg
   have hpoly :
-      moranFrequency N i * (1 - moranFrequency N i) +
-        ((moranFrequency N i) ^ (2 : ℕ) + (1 - moranFrequency N i) ^ (2 : ℕ)) +
-        moranFrequency N i * (1 - moranFrequency N i) = 1 := by
+      alleleFrequency N i * (1 - alleleFrequency N i) +
+        ((alleleFrequency N i) ^ (2 : ℕ) + (1 - alleleFrequency N i) ^ (2 : ℕ)) +
+        alleleFrequency N i * (1 - alleleFrequency N i) = 1 := by
     ring
   -- Rewrite the three masses to a single `ENNReal.ofReal` and apply the polynomial identity.
   rw [moranMoveProb, moranStayProb]
@@ -336,12 +269,6 @@ theorem moranTransitionMatrix_isStochasticMatrix :
             moranSuccessorMass, moranPredecessorMass]
           ring
     _ = 1 := moranLocalMass_sum_one (N := N) i
-
-/-- The range of the Moran frequency map is bounded. -/
-private theorem moranFrequency_isBounded :
-    Bornology.IsBounded (Set.range (moranFrequency N)) := by
-  -- The Moran state space is finite, so the frequency image is automatically bounded.
-  simpa using (Set.toFinite (Set.range (moranFrequency N))).isBounded
 
 /-- The real mass of a Moran row entry is the corresponding real-valued
 successor/self/predecessor branch. -/
@@ -503,69 +430,69 @@ private theorem moranLocalMass_sum_one_toReal (i : Fin (N + 1)) :
 returns the current frequency. -/
 theorem moranFrequencyMeanStep (i : Fin (N + 1)) :
     Finset.sum Finset.univ (fun j : Fin (N + 1) ↦
-      moranFrequency N j * (moranTransitionMatrix N i j).toReal) =
-      moranFrequency N i := by
+      alleleFrequency N j * (moranTransitionMatrix N i j).toReal) =
+      alleleFrequency N i := by
   by_cases hzero : (i : ℕ) = 0
   · have hi : i = 0 := Fin.ext hzero
     have hsucc : (i : ℕ) + 1 < N + 1 := by
       simp [hzero]
     -- At the absorbing state `0`, both the move mass and the frequency vanish.
-    simp [moranWeightedRowToReal, hi, moranFrequency_zero, moranMoveProb_zero,
+    simp [moranWeightedRowToReal, hi, alleleFrequency_zero, moranMoveProb_zero,
       moranStayProb_toReal]
   · by_cases hsucc : (i : ℕ) + 1 < N + 1
     · -- In the interior, the successor and predecessor shifts cancel and only the local mass sum
       -- Remains.
       calc
         Finset.sum Finset.univ (fun j : Fin (N + 1) ↦
-          moranFrequency N j * (moranTransitionMatrix N i j).toReal)
-          = (moranFrequency N i + 1 / N) * (moranMoveProb N i).toReal +
-              (moranFrequency N i * (moranStayProb N i).toReal +
-                (moranFrequency N i - 1 / N) * (moranMoveProb N i).toReal) := by
-              simp [moranWeightedRowToReal, hzero, hsucc, moranFrequency_succ, moranFrequency_pred]
-        _ = moranFrequency N i *
+          alleleFrequency N j * (moranTransitionMatrix N i j).toReal)
+          = (alleleFrequency N i + 1 / N) * (moranMoveProb N i).toReal +
+              (alleleFrequency N i * (moranStayProb N i).toReal +
+                (alleleFrequency N i - 1 / N) * (moranMoveProb N i).toReal) := by
+              simp [moranWeightedRowToReal, hzero, hsucc, alleleFrequency_succ, alleleFrequency_pred]
+        _ = alleleFrequency N i *
               ((moranMoveProb N i).toReal + (moranStayProb N i).toReal +
                 (moranMoveProb N i).toReal) := by ring
-        _ = moranFrequency N i * 1 := by
+        _ = alleleFrequency N i * 1 := by
               rw [moranLocalMass_sum_one_toReal]
-        _ = moranFrequency N i := by ring
+        _ = alleleFrequency N i := by ring
     · have hiVal : (i : ℕ) = N := by omega
       have hi : i = Fin.last N := Fin.ext hiVal
       -- At the absorbing state `1`, the move mass vanishes and only the stay term remains.
-      simp [moranWeightedRowToReal, hi, moranFrequency_last, moranMoveProb_last,
+      simp [moranWeightedRowToReal, hi, alleleFrequency_last, moranMoveProb_last,
         moranStayProb_toReal]
 
 /-- The one-step squared frequency increment has rowwise mean
 `(2 / N^2) * x * (1 - x)`. -/
 theorem moranSquaredIncrementMeanStep (i : Fin (N + 1)) :
     Finset.sum Finset.univ (fun j : Fin (N + 1) ↦
-      (moranFrequency N j - moranFrequency N i) ^ (2 : ℕ) *
+      (alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ) *
         (moranTransitionMatrix N i j).toReal) =
-      ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i) := by
+      ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i) := by
   by_cases hzero : (i : ℕ) = 0
   · have hi : i = 0 := Fin.ext hzero
     have hsucc : (i : ℕ) + 1 < N + 1 := by
       simp [hzero]
     -- At the bottom boundary, the chain does not move, so the squared increment is zero.
-    simp [moranWeightedRowToReal, hi, moranFrequency_zero, moranMoveProb_zero,
+    simp [moranWeightedRowToReal, hi, alleleFrequency_zero, moranMoveProb_zero,
       moranStayProb_toReal]
   · by_cases hsucc : (i : ℕ) + 1 < N + 1
     · -- In the interior, only the two neighboring states contribute, each with squared increment
       -- `(1 / N)^2`.
       calc
         Finset.sum Finset.univ (fun j : Fin (N + 1) ↦
-          (moranFrequency N j - moranFrequency N i) ^ (2 : ℕ) *
+          (alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ) *
             (moranTransitionMatrix N i j).toReal)
           = ((1 / N : ℝ) ^ (2 : ℕ)) * (moranMoveProb N i).toReal +
               (0 * (moranStayProb N i).toReal +
                 ((1 / N : ℝ) ^ (2 : ℕ)) * (moranMoveProb N i).toReal) := by
-              simp [moranWeightedRowToReal, hzero, hsucc, moranFrequency_succ, moranFrequency_pred]
-        _ = ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i) := by
+              simp [moranWeightedRowToReal, hzero, hsucc, alleleFrequency_succ, alleleFrequency_pred]
+        _ = ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i) := by
               rw [moranMoveProb_toReal]
               ring
     · have hiVal : (i : ℕ) = N := by omega
       have hi : i = Fin.last N := Fin.ext hiVal
       -- At the top boundary, the chain again stays put almost surely.
-      simp [moranWeightedRowToReal, hi, moranFrequency_last, moranMoveProb_last,
+      simp [moranWeightedRowToReal, hi, alleleFrequency_last, moranMoveProb_last,
         moranStayProb_toReal]
 
 /-- The cumulative sum of the variance contributions (2 / N²) x (1 - x) along a Moran count
@@ -574,7 +501,7 @@ process, where x is the frequency at each time strictly before the evaluation ti
     (X : ℕ → Ω → Fin (N + 1)) : ℕ → Ω → ℝ :=
   fun n ω ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) *
     Finset.sum (Finset.range n) (fun i ↦
-      moranFrequency N (X i ω) * (1 - moranFrequency N (X i ω)))
+      alleleFrequency N (X i ω) * (1 - alleleFrequency N (X i ω)))
 
 /-- The Moran compensator at the next time equals its current value plus the variance
 contribution of the current frequency. -/
@@ -583,7 +510,7 @@ theorem moranPredictableQuadraticVariation_succ {Ω : Type u}
     moranPredictableQuadraticVariation N X (n + 1) =
       moranPredictableQuadraticVariation N X n +
         fun ω ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) *
-          moranFrequency N (X n ω) * (1 - moranFrequency N (X n ω)) := by
+          alleleFrequency N (X n ω) * (1 - alleleFrequency N (X n ω)) := by
   -- Split the finite sum at the last index and factor out the constant prefactor.
   ext ω
   simp [moranPredictableQuadraticVariation, Finset.sum_range_succ]
@@ -607,99 +534,99 @@ the current square plus the explicit compensator density. -/
 theorem moranFrequencySquareMeanStep
     (i : Fin (N + 1)) :
     ∑ j : Fin (N + 1),
-        (moranFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N i j).toReal =
-      moranFrequency N i ^ (2 : ℕ) +
-        ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i) := by
+        (alleleFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N i j).toReal =
+      alleleFrequency N i ^ (2 : ℕ) +
+        ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i) := by
   have hCenteredMean :
       ∑ j : Fin (N + 1),
-          (moranFrequency N j - moranFrequency N i) *
+          (alleleFrequency N j - alleleFrequency N i) *
             (moranTransitionMatrix N i j).toReal = 0 := by
     -- Center the first moment around the current state and use the row-mean and row-sum formulas.
     calc
       ∑ j : Fin (N + 1),
-          (moranFrequency N j - moranFrequency N i) *
+          (alleleFrequency N j - alleleFrequency N i) *
             (moranTransitionMatrix N i j).toReal
         = ∑ j : Fin (N + 1),
-            (moranFrequency N j * (moranTransitionMatrix N i j).toReal -
-              moranFrequency N i * (moranTransitionMatrix N i j).toReal) := by
+            (alleleFrequency N j * (moranTransitionMatrix N i j).toReal -
+              alleleFrequency N i * (moranTransitionMatrix N i j).toReal) := by
               refine Finset.sum_congr rfl ?_
               intro j _
               ring
       _ = ∑ j : Fin (N + 1),
-            moranFrequency N j * (moranTransitionMatrix N i j).toReal -
+            alleleFrequency N j * (moranTransitionMatrix N i j).toReal -
           ∑ j : Fin (N + 1),
-            moranFrequency N i * (moranTransitionMatrix N i j).toReal := by
+            alleleFrequency N i * (moranTransitionMatrix N i j).toReal := by
               rw [Finset.sum_sub_distrib]
-      _ = moranFrequency N i - moranFrequency N i *
+      _ = alleleFrequency N i - alleleFrequency N i *
             (∑ j : Fin (N + 1), (moranTransitionMatrix N i j).toReal) := by
               rw [moranFrequencyMeanStep, ← Finset.mul_sum]
-      _ = moranFrequency N i - moranFrequency N i * 1 := by
+      _ = alleleFrequency N i - alleleFrequency N i * 1 := by
               rw [moranTransitionMatrix_rowSum_toReal]
       _ = 0 := by ring
   have hLinearTerm :
       ∑ j : Fin (N + 1),
-          (2 * moranFrequency N i * (moranFrequency N j - moranFrequency N i)) *
+          (2 * alleleFrequency N i * (alleleFrequency N j - alleleFrequency N i)) *
             (moranTransitionMatrix N i j).toReal = 0 := by
     -- The linear centered term vanishes because the centered first moment is zero.
     calc
       ∑ j : Fin (N + 1),
-          (2 * moranFrequency N i * (moranFrequency N j - moranFrequency N i)) *
+          (2 * alleleFrequency N i * (alleleFrequency N j - alleleFrequency N i)) *
             (moranTransitionMatrix N i j).toReal
         = ∑ j : Fin (N + 1),
-            (2 * moranFrequency N i) *
-              ((moranFrequency N j - moranFrequency N i) *
+            (2 * alleleFrequency N i) *
+              ((alleleFrequency N j - alleleFrequency N i) *
                 (moranTransitionMatrix N i j).toReal) := by
               refine Finset.sum_congr rfl ?_
               intro j _
               ring
-      _ = (2 * moranFrequency N i) *
+      _ = (2 * alleleFrequency N i) *
             ∑ j : Fin (N + 1),
-              (moranFrequency N j - moranFrequency N i) *
+              (alleleFrequency N j - alleleFrequency N i) *
                 (moranTransitionMatrix N i j).toReal := by
               rw [Finset.mul_sum]
       _ = 0 := by rw [hCenteredMean]; ring
   have hConstantTerm :
       ∑ j : Fin (N + 1),
-          (moranFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal =
-        moranFrequency N i ^ (2 : ℕ) := by
+          (alleleFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal =
+        alleleFrequency N i ^ (2 : ℕ) := by
     -- The constant contribution is the current square times the row mass `1`.
     calc
       ∑ j : Fin (N + 1),
-          (moranFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal
-        = moranFrequency N i ^ (2 : ℕ) *
+          (alleleFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal
+        = alleleFrequency N i ^ (2 : ℕ) *
             ∑ j : Fin (N + 1), (moranTransitionMatrix N i j).toReal := by
               rw [← Finset.mul_sum]
-      _ = moranFrequency N i ^ (2 : ℕ) * 1 := by
+      _ = alleleFrequency N i ^ (2 : ℕ) * 1 := by
             rw [moranTransitionMatrix_rowSum_toReal]
-      _ = moranFrequency N i ^ (2 : ℕ) := by ring
+      _ = alleleFrequency N i ^ (2 : ℕ) := by ring
   -- Expand the square into centered quadratic, linear, and constant pieces.
   calc
     ∑ j : Fin (N + 1),
-        (moranFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N i j).toReal
+        (alleleFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N i j).toReal
       = ∑ j : Fin (N + 1),
-          (((moranFrequency N j - moranFrequency N i) ^ (2 : ℕ)) +
-              (2 * moranFrequency N i * (moranFrequency N j - moranFrequency N i)) +
-              moranFrequency N i ^ (2 : ℕ)) *
+          (((alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ)) +
+              (2 * alleleFrequency N i * (alleleFrequency N j - alleleFrequency N i)) +
+              alleleFrequency N i ^ (2 : ℕ)) *
             (moranTransitionMatrix N i j).toReal := by
             refine Finset.sum_congr rfl ?_
             intro j _
             ring
     _ = ∑ j : Fin (N + 1),
-          (moranFrequency N j - moranFrequency N i) ^ (2 : ℕ) *
+          (alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ) *
             (moranTransitionMatrix N i j).toReal +
         (∑ j : Fin (N + 1),
-            (2 * moranFrequency N i * (moranFrequency N j - moranFrequency N i)) *
+            (2 * alleleFrequency N i * (alleleFrequency N j - alleleFrequency N i)) *
               (moranTransitionMatrix N i j).toReal +
           ∑ j : Fin (N + 1),
-            (moranFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal) := by
+            (alleleFrequency N i ^ (2 : ℕ)) * (moranTransitionMatrix N i j).toReal) := by
             simp_rw [add_mul]
             rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
             ring
-    _ = ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i) +
-        (0 + moranFrequency N i ^ (2 : ℕ)) := by
+    _ = ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i) +
+        (0 + alleleFrequency N i ^ (2 : ℕ)) := by
           rw [moranSquaredIncrementMeanStep, hLinearTerm, hConstantTerm]
-    _ = moranFrequency N i ^ (2 : ℕ) +
-        ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i) := by
+    _ = alleleFrequency N i ^ (2 : ℕ) +
+        ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i) := by
           ring
 
 end
@@ -743,13 +670,13 @@ private theorem integrable_comp_process_of_boundedRange_realization
 realization law, because the state space is finite and the frequency stays in `[0, 1]`. -/
 private theorem moranFrequency_squareIntegrable
     (i : Fin (N + 1)) :
-    ∀ n, Integrable (fun ω ↦ moranFrequency N (X n ω) ^ (2 : ℕ)) (P i : Measure Ω) := by
-  let f : Fin (N + 1) → ℝ := fun x ↦ moranFrequency N x ^ (2 : ℕ)
+    ∀ n, Integrable (fun ω ↦ alleleFrequency N (X n ω) ^ (2 : ℕ)) (P i : Measure Ω) := by
+  let f : Fin (N + 1) → ℝ := fun x ↦ alleleFrequency N x ^ (2 : ℕ)
   have hf_bdd : Bornology.IsBounded (Set.range f) := by
     -- The state space is finite, so every real-valued observable on it has bounded range.
     simpa [f] using (Set.toFinite (Set.range f)).isBounded
   -- Repackage the squared frequency coordinate as a bounded observable sampled along the chain.
-  change ∀ n, Integrable (fun ω ↦ moranFrequency N (X n ω) ^ (2 : ℕ)) (P i : Measure Ω)
+  change ∀ n, Integrable (fun ω ↦ alleleFrequency N (X n ω) ^ (2 : ℕ)) (P i : Measure Ω)
   simpa [f] using
     (integrable_comp_process_of_boundedRange_realization
       (N := N) (P := P) (X := X) hf_bdd i)
@@ -757,20 +684,20 @@ private theorem moranFrequency_squareIntegrable
 /-- Any realization of the discrete Moran chain makes the gene-frequency process a martingale. -/
 theorem moranFrequency_martingale
     (i : Fin (N + 1)) :
-    Martingale (fun k ω ↦ moranFrequency N (X k ω)) (processFiltration X) (P i : Measure Ω) := by
+    Martingale (fun k ω ↦ alleleFrequency N (X k ω)) (processFiltration X) (P i : Measure Ω) := by
   let ℱ := processFiltration X
-  let M : ℕ → Ω → ℝ := fun k ω ↦ moranFrequency N (X k ω)
+  let M : ℕ → Ω → ℝ := fun k ω ↦ alleleFrequency N (X k ω)
   have hMsm : ∀ n, StronglyMeasurable (M n) := by
     let hReal :
         IsMarkovProcessRealization
           (fun n : ℕ ↦ discreteMatrixKernel (moranTransitionMatrix N) ^ n) P X := inferInstance
-    have hmoran : Measurable (moranFrequency N) := Measurable.of_discrete
+    have hmoran : Measurable (alleleFrequency N) := Measurable.of_discrete
     intro n
     -- The frequency coordinate is a discrete measurable function of the Markov state.
-    change StronglyMeasurable (fun ω ↦ moranFrequency N (X n ω))
+    change StronglyMeasurable (fun ω ↦ alleleFrequency N (X n ω))
     exact (hmoran.comp (hReal.measurable_process n)).stronglyMeasurable
   have hMad : StronglyAdapted ℱ M := by
-    have hmoran : Measurable (moranFrequency N) := Measurable.of_discrete
+    have hmoran : Measurable (alleleFrequency N) := Measurable.of_discrete
     have hXad : Adapted (processFiltration X) X :=
       adapted_processFiltration_of_realization (N := N) (P := P) (X := X)
     have hMadapted : Adapted ℱ M := by
@@ -782,7 +709,7 @@ theorem moranFrequency_martingale
     simpa using
       (integrable_comp_process_of_boundedRange_realization
         (N := N) (P := P) (X := X)
-        (f := moranFrequency N) (moranFrequency_isBounded (N := N)) i)
+        (f := alleleFrequency N) (alleleFrequency_isBounded (N := N)) i)
   have hCondZero :
       ∀ n, (P i : Measure Ω)[fun ω ↦ M (n + 1) ω - M n ω | ℱ n] =ᵐ[(P i : Measure Ω)] 0 := by
     intro n
@@ -793,12 +720,12 @@ theorem moranFrequency_martingale
             exact condExp_sub (hMint (n + 1)) (hMint n) (ℱ n)
       _ =ᵐ[(P i : Measure Ω)]
           (fun ω ↦ ∑ j : Fin (N + 1),
-            moranFrequency N j * (moranTransitionMatrix N (X n ω) j).toReal) -
+            alleleFrequency N j * (moranTransitionMatrix N (X n ω) j).toReal) -
             (P i : Measure Ω)[M n | ℱ n] := by
               exact
                 (condExp_next_eq_matrix_sum
                   (p := moranTransitionMatrix N) (P := P) (X := X)
-                  inferInstance i n (moranFrequency N)).sub
+                  inferInstance i n (alleleFrequency N)).sub
                   Filter.EventuallyEq.rfl
       _ =ᵐ[(P i : Measure Ω)] M n - (P i : Measure Ω)[M n | ℱ n] := by
             refine (Filter.EventuallyEq.of_eq <| by
@@ -818,12 +745,12 @@ theorem moranFrequency_martingale
 equals the variance contribution of the current frequency. -/
 private theorem moranSquaredIncrement_condExp
     (i : Fin (N + 1)) (n : ℕ) :
-    (P i : Measure Ω)[fun ω ↦ (moranFrequency N (X (n + 1) ω) - moranFrequency N (X n ω)) ^ (2 : ℕ) |
+    (P i : Measure Ω)[fun ω ↦ (alleleFrequency N (X (n + 1) ω) - alleleFrequency N (X n ω)) ^ (2 : ℕ) |
         processFiltration X n] =ᵐ[(P i : Measure Ω)]
-      fun ω ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N (X n ω) *
-        (1 - moranFrequency N (X n ω)) := by
+      fun ω ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N (X n ω) *
+        (1 - alleleFrequency N (X n ω)) := by
   let ℱ := processFiltration X
-  let M : ℕ → Ω → ℝ := fun k ω ↦ moranFrequency N (X k ω)
+  let M : ℕ → Ω → ℝ := fun k ω ↦ alleleFrequency N (X k ω)
   have hMmart : Martingale M ℱ (P i : Measure Ω) :=
     moranFrequency_martingale (N := N) (P := P) (X := X) i
   have hMsq : ∀ k, Integrable (fun ω ↦ M k ω ^ (2 : ℕ)) (P i : Measure Ω) :=
@@ -841,11 +768,11 @@ private theorem moranSquaredIncrement_condExp
     calc
       (P i : Measure Ω)[fun ω ↦ M (n + 1) ω ^ (2 : ℕ) | ℱ n] =ᵐ[(P i : Measure Ω)]
           fun ω ↦ ∑ j : Fin (N + 1),
-            (moranFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N (X n ω) j).toReal := by
+            (alleleFrequency N j) ^ (2 : ℕ) * (moranTransitionMatrix N (X n ω) j).toReal := by
               simpa using
                 condExp_next_eq_matrix_sum
                   (p := moranTransitionMatrix N) (P := P) (X := X) inferInstance i n
-                  (fun j ↦ moranFrequency N j ^ (2 : ℕ))
+                  (fun j ↦ alleleFrequency N j ^ (2 : ℕ))
       _ =ᵐ[(P i : Measure Ω)]
           fun ω ↦ M n ω ^ (2 : ℕ) +
             ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * M n ω * (1 - M n ω) := by
@@ -880,12 +807,12 @@ private theorem moranSquaredIncrement_condExp
           exact Filter.EventuallyEq.of_eq <| by
             funext ω
             change
-              (moranFrequency N (X n ω) ^ (2 : ℕ) +
-                  ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N (X n ω) *
-                    (1 - moranFrequency N (X n ω)) -
-                moranFrequency N (X n ω) ^ (2 : ℕ)) =
-                ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N (X n ω) *
-                  (1 - moranFrequency N (X n ω))
+              (alleleFrequency N (X n ω) ^ (2 : ℕ) +
+                  ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N (X n ω) *
+                    (1 - alleleFrequency N (X n ω)) -
+                alleleFrequency N (X n ω) ^ (2 : ℕ)) =
+                ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N (X n ω) *
+                  (1 - alleleFrequency N (X n ω))
             ring
 
 /-- For a realization of the discrete Moran chain, the explicit cumulative variance is a
@@ -893,10 +820,10 @@ square-variation process for the frequency martingale under each starting law. -
 theorem moranPredictableQuadraticVariation_isSquareVariationProcess
     (i : Fin (N + 1)) :
     IsSquareVariationProcess (processFiltration X) (P i : Measure Ω)
-      (fun k ω ↦ moranFrequency N (X k ω)) (moranPredictableQuadraticVariation N X) :=
+      (fun k ω ↦ alleleFrequency N (X k ω)) (moranPredictableQuadraticVariation N X) :=
   by
     let ℱ := processFiltration X
-    let M : ℕ → Ω → ℝ := fun k ω ↦ moranFrequency N (X k ω)
+    let M : ℕ → Ω → ℝ := fun k ω ↦ alleleFrequency N (X k ω)
     let A : ℕ → Ω → ℝ := moranPredictableQuadraticVariation N X
     let density : ℕ → Ω → ℝ :=
       fun n ω ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * M n ω * (1 - M n ω)
@@ -907,13 +834,13 @@ theorem moranPredictableQuadraticVariation_isSquareVariationProcess
       let hReal :
           IsMarkovProcessRealization
             (fun n : ℕ ↦ discreteMatrixKernel (moranTransitionMatrix N) ^ n) P X := inferInstance
-      have hmoran : Measurable (moranFrequency N) := Measurable.of_discrete
+      have hmoran : Measurable (alleleFrequency N) := Measurable.of_discrete
       intro n
       -- The frequency process is a discrete measurable function of the chain state.
-      change StronglyMeasurable (fun ω ↦ moranFrequency N (X n ω))
+      change StronglyMeasurable (fun ω ↦ alleleFrequency N (X n ω))
       exact (hmoran.comp (hReal.measurable_process n)).stronglyMeasurable
     have hMad : StronglyAdapted ℱ M := by
-      have hmoran : Measurable (moranFrequency N) := Measurable.of_discrete
+      have hmoran : Measurable (alleleFrequency N) := Measurable.of_discrete
       have hXad : Adapted (processFiltration X) X :=
         adapted_processFiltration_of_realization (N := N) (P := P) (X := X)
       have hMadapted : Adapted ℱ M := by
@@ -958,7 +885,7 @@ theorem moranPredictableQuadraticVariation_isSquareVariationProcess
       exact (hATimeStrong n).add (hDensityStrong n)
     have hAad : StronglyAdapted ℱ A := hATimeStrong
     let densityState : Fin (N + 1) → ℝ :=
-      fun x ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N x * (1 - moranFrequency N x)
+      fun x ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N x * (1 - alleleFrequency N x)
     have hDensityStateBdd : Bornology.IsBounded (Set.range densityState) := by
       -- Any real-valued function on the finite Moran state space has bounded range.
       simpa [densityState] using (Set.toFinite (Set.range densityState)).isBounded
@@ -1048,7 +975,7 @@ the frequency martingale agrees almost everywhere at each fixed time with the cu
 Moran variance. -/
 theorem moranPredictableQuadraticVariation_eq
     (i : Fin (N + 1)) (n : ℕ) :
-    squareVariation (fun k ω ↦ moranFrequency N (X k ω)) (processFiltration X)
+    squareVariation (fun k ω ↦ alleleFrequency N (X k ω)) (processFiltration X)
         (P i : Measure Ω) n =ᵐ[(P i : Measure Ω)]
       moranPredictableQuadraticVariation N X n := by
   -- The square-variation witness identifies the canonical square variation with the explicit Moran
@@ -1065,20 +992,7 @@ end
 /-- The conditional variance of the one-step frequency increment in the Moran model,
 expressed in terms of the current frequency and population size. -/
 @[expose] def moranSquareVariationDensity (N : ℕ+) : Fin (N + 1) → ℝ :=
-  fun i ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * moranFrequency N i * (1 - moranFrequency N i)
-
-/-- The Moran frequency map is injective because all states are scaled
-by the same positive population size `N`. -/
-private lemma moranFrequency_injective (N : ℕ+) :
-    Function.Injective (moranFrequency N) := by
-  intro i j hij
-  apply Fin.ext
-  have hmul := congrArg (fun t : ℝ ↦ t * (N : ℝ)) hij
-  have hcast : (i : ℝ) = (j : ℝ) := by
-    -- Proof comment: multiplying by the common nonzero denominator `N` recovers the underlying
-    -- count coordinates.
-    simpa [moranFrequency, N.ne_zero] using hmul
-  exact_mod_cast hcast
+  fun i ↦ ((2 : ℝ) / (N : ℝ) ^ (2 : ℕ)) * alleleFrequency N i * (1 - alleleFrequency N i)
 
 /-- Every nonzero Moran row entry lies at the successor, the current
 state, or the predecessor. -/
@@ -1180,42 +1094,42 @@ theorem moranTransitionMatrix_row_of_squareVariationFormula
     (h_support : ∀ j : Fin (N + 1), p i j ≠ 0 →
       (j : ℕ) = (i : ℕ) + 1 ∨ j = i ∨ (i : ℕ) = (j : ℕ) + 1)
     (hd :
-      ∑' j : Fin (N + 1), ((moranFrequency N j - moranFrequency N i) * (p i j).toReal) = 0)
+      ∑' j : Fin (N + 1), ((alleleFrequency N j - alleleFrequency N i) * (p i j).toReal) = 0)
     (hf :
       ∑' j : Fin (N + 1),
-        (((moranFrequency N j - moranFrequency N i) ^ (2 : ℕ)) * (p i j).toReal) =
+        (((alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ)) * (p i j).toReal) =
           moranSquareVariationDensity N i) :
     p i = moranTransitionMatrix N i := by
   let q : Fin (N + 1) → Fin (N + 1) → ℝ≥0∞ := moranTransitionMatrix N
   have hq : IsStochasticMatrix q := by
     simpa [q] using moranTransitionMatrix_isStochasticMatrix (N := N)
   have hpRaw :
-      (∑' j : Fin (N + 1), moranFrequency N j * (p i j).toReal = moranFrequency N i) ∧
-        (∑' j : Fin (N + 1), (moranFrequency N j) ^ (2 : ℕ) * (p i j).toReal =
-          moranFrequency N i ^ (2 : ℕ) + moranSquareVariationDensity N i) := by
+      (∑' j : Fin (N + 1), alleleFrequency N j * (p i j).toReal = alleleFrequency N i) ∧
+        (∑' j : Fin (N + 1), (alleleFrequency N j) ^ (2 : ℕ) * (p i j).toReal =
+          alleleFrequency N i ^ (2 : ℕ) + moranSquareVariationDensity N i) := by
     -- Proof comment: the hypotheses `hd` and `hf` are centered moments, so first recover the
     -- corresponding raw first and second moments of the unknown row.
     exact
       centeredRowMoments_to_rawMoments
         (hr := hp.tsum_toReal_eq_one i)
-        (φ := moranFrequency N) (c := moranFrequency N i) (v := moranSquareVariationDensity N i)
+        (φ := alleleFrequency N) (c := alleleFrequency N i) (v := moranSquareVariationDensity N i)
         hd hf
   have hqRaw :
-      (∑' j : Fin (N + 1), moranFrequency N j * (q i j).toReal = moranFrequency N i) ∧
-        (∑' j : Fin (N + 1), (moranFrequency N j) ^ (2 : ℕ) * (q i j).toReal =
-          moranFrequency N i ^ (2 : ℕ) + moranSquareVariationDensity N i) := by
+      (∑' j : Fin (N + 1), alleleFrequency N j * (q i j).toReal = alleleFrequency N i) ∧
+        (∑' j : Fin (N + 1), (alleleFrequency N j) ^ (2 : ℕ) * (q i j).toReal =
+          alleleFrequency N i ^ (2 : ℕ) + moranSquareVariationDensity N i) := by
     exact ⟨by simpa [q, tsum_fintype] using moranFrequencyMeanStep N i,
       by simpa [q, tsum_fintype, moranSquareVariationDensity] using
         moranFrequencySquareMeanStep (N := N) i⟩
   rcases hpRaw with ⟨hpMean, hpSq⟩
   rcases hqRaw with ⟨hqMean, hqSq⟩
   have hMeanEq :
-      ∑' j : Fin (N + 1), moranFrequency N j * (p i j).toReal =
-        ∑' j : Fin (N + 1), moranFrequency N j * (q i j).toReal := by
+      ∑' j : Fin (N + 1), alleleFrequency N j * (p i j).toReal =
+        ∑' j : Fin (N + 1), alleleFrequency N j * (q i j).toReal := by
     exact hpMean.trans hqMean.symm
   have hSqEq :
-      ∑' j : Fin (N + 1), (moranFrequency N j) ^ (2 : ℕ) * (p i j).toReal =
-        ∑' j : Fin (N + 1), (moranFrequency N j) ^ (2 : ℕ) * (q i j).toReal := by
+      ∑' j : Fin (N + 1), (alleleFrequency N j) ^ (2 : ℕ) * (p i j).toReal =
+        ∑' j : Fin (N + 1), (alleleFrequency N j) ^ (2 : ℕ) * (q i j).toReal := by
     exact hpSq.trans hqSq.symm
   by_cases hzero : (i : ℕ) = 0
   · let jsucc : Fin (N + 1) := ⟨(i : ℕ) + 1, by simp [hzero]⟩
@@ -1235,7 +1149,7 @@ theorem moranTransitionMatrix_row_of_squareVariationFormula
     -- `{i, i+1}`, and the finished reconstruction lemma handles that duplicate automatically.
     simpa [q] using
       (row_eq_of_threePointSupport_of_moments_eq
-        (φ := moranFrequency N) (moranFrequency_injective N) hp hq hpAx hqAx hMeanEq hSqEq)
+        (φ := alleleFrequency N) (alleleFrequency_injective N) hp hq hpAx hqAx hMeanEq hSqEq)
   · by_cases hsucc : (i : ℕ) + 1 < N + 1
     · let jsucc : Fin (N + 1) := ⟨(i : ℕ) + 1, hsucc⟩
       let jpred : Fin (N + 1) := ⟨(i : ℕ) - 1, by omega⟩
@@ -1257,7 +1171,7 @@ theorem moranTransitionMatrix_row_of_squareVariationFormula
       -- successor triple, so the three-moment reconstruction lemma applies directly.
       simpa [q] using
         (row_eq_of_threePointSupport_of_moments_eq
-          (φ := moranFrequency N) (moranFrequency_injective N) hp hq hpAx hqAx hMeanEq
+          (φ := alleleFrequency N) (alleleFrequency_injective N) hp hq hpAx hqAx hMeanEq
           hSqEq)
     · have hiVal : (i : ℕ) = N := by omega
       have hi : i = Fin.last N := Fin.ext hiVal
@@ -1280,7 +1194,7 @@ theorem moranTransitionMatrix_row_of_squareVariationFormula
       -- duplicate-aware reconstruction lemma again handles automatically.
       simpa [q, hi] using
         (row_eq_of_threePointSupport_of_moments_eq
-          (φ := moranFrequency N) (moranFrequency_injective N) hp hq hpAx hqAx hMeanEq
+          (φ := alleleFrequency N) (alleleFrequency_injective N) hp hq hpAx hqAx hMeanEq
           hSqEq)
 
 -- Proof sketch: apply the rowwise Moran uniqueness statement at each state `i`.
@@ -1293,11 +1207,11 @@ theorem moranTransitionMatrix_eq_of_squareVariationFormula
         (j : ℕ) = (i : ℕ) + 1 ∨ j = i ∨ (i : ℕ) = (j : ℕ) + 1)
     (hd :
       ∀ i : Fin (N + 1),
-        ∑' j : Fin (N + 1), ((moranFrequency N j - moranFrequency N i) * (p i j).toReal) = 0)
+        ∑' j : Fin (N + 1), ((alleleFrequency N j - alleleFrequency N i) * (p i j).toReal) = 0)
     (hf :
       ∀ i : Fin (N + 1),
         ∑' j : Fin (N + 1),
-          (((moranFrequency N j - moranFrequency N i) ^ (2 : ℕ)) * (p i j).toReal) =
+          (((alleleFrequency N j - alleleFrequency N i) ^ (2 : ℕ)) * (p i j).toReal) =
             moranSquareVariationDensity N i) :
     p = moranTransitionMatrix N := by
   -- Proof comment: the rowwise Moran characterization already identifies each row `p i`.

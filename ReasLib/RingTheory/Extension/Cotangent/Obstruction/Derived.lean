@@ -20,7 +20,6 @@ public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.SquareZeroComp
 
 @[expose] public section
 
-set_option backward.privateInPublic true
 open CategoryTheory Algebra Algebra.Generators Algebra.Extension MvPolynomial
 open scoped NaiveCotangent
 noncomputable section

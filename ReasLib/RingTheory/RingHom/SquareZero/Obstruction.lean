@@ -60,9 +60,9 @@ theorem liftPoly_coeff (π : A₁' →+* A₁) [hπ : π.IsSquareZeroExtension]
   classical
   constructor
   · intro hd
-    simp [liftPoly, coeff_sum, coeff_monomial, hd]
+    simp [liftPoly, coeff_monomial, hd]
   · intro hd
-    simp [liftPoly, coeff_sum, coeff_monomial, hd]
+    simp [liftPoly, coeff_monomial, hd]
 
 /-- The coefficientwise section projects back to the original polynomial. -/
 theorem liftPoly_map (π : A₁' →+* A₁) [hπ : π.IsSquareZeroExtension]
@@ -94,8 +94,8 @@ def generatorLiftFront :
 /-- The chosen front generator lift projects to the original generator. -/
 theorem generatorLiftFront_spec (b : B₁) :
     S₁.toB (generatorLiftFront b) = b := by
-  letI := S₁.commRing
-  letI := S₁.isSquareZero
+  let := S₁.commRing
+  let := S₁.isSquareZero
   change S₁.toB (Function.surjInv S₁.isSquareZero.surjective b) = b
   exact Function.rightInverse_surjInv S₁.isSquareZero.surjective b
 
@@ -113,8 +113,8 @@ def generatorLiftBack (D : RelativeDiagram S₁ S₂) :
 /-- The chosen back generator lift projects to its connecting image. -/
 theorem generatorLiftBack_spec (D : RelativeDiagram S₁ S₂) (b : B₁) :
     S₂.toB (generatorLiftBack D b) = D.g b := by
-  letI := S₂.commRing
-  letI := S₂.isSquareZero
+  let := S₂.commRing
+  let := S₂.isSquareZero
   change S₂.toB (Function.surjInv S₂.isSquareZero.surjective (D.g b)) = D.g b
   exact Function.rightInverse_surjInv S₂.isSquareZero.surjective (D.g b)
 
@@ -143,8 +143,8 @@ theorem evalFront_lift_mem_ker (D : RelativeDiagram S₁ S₂)
     letI := S₁.commRing
     S₁.toB (evalFront (liftPoly π₁
       (Function.surjInv Cotangent.mk_surjective f).1)) = 0 := by
-  letI := S₁.commRing
-  letI := S₁.isSquareZero
+  let := S₁.commRing
+  let := S₁.isSquareZero
   let x := Function.surjInv Cotangent.mk_surjective f
   let p' := liftPoly π₁ x.1
   have hx : MvPolynomial.aeval (R := A₁) (Generators.self A₁ B₁).val x.1 = 0 :=
@@ -168,8 +168,8 @@ theorem evalBack_lift_mem_ker (D : RelativeDiagram S₁ S₂)
     letI := S₂.commRing
     S₂.toB (evalBack D (liftPoly π₁
       (Function.surjInv Cotangent.mk_surjective f).1)) = 0 := by
-  letI := S₂.commRing
-  letI := S₂.isSquareZero
+  let := S₂.commRing
+  let := S₂.isSquareZero
   let x := Function.surjInv Cotangent.mk_surjective f
   let p' := liftPoly π₁ x.1
   have hx : MvPolynomial.aeval (R := A₁) (Generators.self A₁ B₁).val x.1 = 0 :=

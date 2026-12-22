@@ -68,7 +68,7 @@ noncomputable abbrev restriction {C : Type u} [Category.{v} C]
     (O : Sheaf J CommRingCat.{max u v}) {U : C} (V : Over U) :
     ringedSiteModuleCategory (J.over U) (O.over U) ⥤
       ringedSiteModuleCategory ((J.over U).over V) ((O.over U).over V) :=
-  SheafOfModules.overFunctor ((ringSheaf J O).over U) V
+  SheafOfModules.overFunctor ((Sheaf.ringSheafOfComm O).over U) V
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable [J.HasSheafCompose (forget₂ CommRingCat RingCat)]

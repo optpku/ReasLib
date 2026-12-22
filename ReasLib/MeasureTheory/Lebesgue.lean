@@ -477,7 +477,7 @@ public theorem tendsto_volume_iUnion_atTop
   let _ := h_measurable
   have h_mono : Monotone A := monotone_nat_of_le_succ h_step
   convert (MeasureTheory.tendsto_measure_iUnion_atTop
-      (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))) h_mono) using 1 <;> rfl
+      (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))) h_mono) using 1; rfl
 
 /-- Continuity from above for completed Lebesgue volume along a decreasing measurable sequence.-/
 public theorem tendsto_volume_completion_iInter_atTop
@@ -505,7 +505,7 @@ public theorem tendsto_volume_completion_iInter_atTop
       (μ := (MeasureTheory.volume.completion : MeasureTheory.Measure
         (MeasureTheory.NullMeasurableSpace (Fin n → ℝ)
           (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ)))))
-      h_null h_antitone h_exists_finite) using 1 <;> rfl
+      h_null h_antitone h_exists_finite) using 1; rfl
 
 /-- Closed inverse-power box volume for an integer side parameter.-/
 public theorem volume_Icc_pi_inv_int (n : ℕ) (q : ℤ) (hq : 1 < q) :

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Cover.FamilyPointMap
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 
 /-!
@@ -26,16 +27,6 @@ namespace AlgebraicGeometry.Scheme
 
 variable {T : Scheme.{u}} {ι : Type v}
 
-/-- The map on points induced by an indexed family of schemes over `T`. -/
-abbrev fppfCoveringPointMap (family : ι → Over T) : (Σ i, (family i).left) → T :=
-  fun p ↦ (family p.1).hom.base p.2
-
-/-- The point map of an indexed fppf family evaluates by its structure map. -/
-@[simp]
-theorem fppfCoveringPointMap_apply
-    (family : ι → Over T) (p : Σ i, (family i).left) :
-    fppfCoveringPointMap family p = (family p.1).hom.base p.2 := rfl
-
 /-- An indexed family over `T` is fppf-covering when its arrows form a cover
 for the canonical fppf precoverage. -/
 abbrev FppfCovering (family : ι → Over T) : Prop :=
@@ -54,26 +45,21 @@ theorem fppfCovering_iff (family : ι → Over T) :
     FppfCovering family ↔
       (∀ i : ι, Flat (family i).hom) ∧
         (∀ i : ι, LocallyOfFinitePresentation (family i).hom) ∧
-          Function.Surjective (fppfCoveringPointMap family) := by
+          Function.Surjective (coveringPointMap family) := by
   rw [FppfCovering, fppfPrecoverage, ofArrows_mem_precoverage_iff]
+  rw [surjective_coveringPointMap_iff]
   constructor
   · rintro ⟨hcover, hprop⟩
-    refine ⟨fun i ↦ (hprop i).1, fun i ↦ (hprop i).2, ?_⟩
-    intro x
-    obtain ⟨i, y, hy⟩ := hcover x
-    exact ⟨⟨i, y⟩, hy⟩
-  · rintro ⟨hflat, hlfp, hsurj⟩
-    refine ⟨?_, fun i ↦ ⟨hflat i, hlfp i⟩⟩
-    intro x
-    obtain ⟨⟨i, y⟩, hy⟩ := hsurj x
-    exact ⟨i, y, hy⟩
+    exact ⟨fun i ↦ (hprop i).1, fun i ↦ (hprop i).2, hcover⟩
+  · rintro ⟨hflat, hlfp, hcover⟩
+    exact ⟨hcover, fun i ↦ ⟨hflat i, hlfp i⟩⟩
 
 /-- An fppf covering family supplies flatness, local finite presentation, and
 joint surjectivity. -/
 theorem FppfCovering.source_spec {family : ι → Over T} (h : FppfCovering family) :
     (∀ i : ι, Flat (family i).hom) ∧
       (∀ i : ι, LocallyOfFinitePresentation (family i).hom) ∧
-        Function.Surjective (fppfCoveringPointMap family) :=
+        Function.Surjective (coveringPointMap family) :=
   (fppfCovering_iff family).mp h
 
 /-- Every member of an fppf covering family is flat. -/
@@ -89,13 +75,13 @@ theorem FppfCovering.locallyOfFinitePresentation
 
 /-- The point map of an fppf covering family is surjective. -/
 theorem FppfCovering.surjective_pointMap {family : ι → Over T} (h : FppfCovering family) :
-    Function.Surjective (fppfCoveringPointMap family) :=
+    Function.Surjective (coveringPointMap family) :=
   h.source_spec.2.2
 
 /-- Every point of the target has a preimage in an fppf covering family. -/
 theorem FppfCovering.exists_preimage
     {family : ι → Over T} (h : FppfCovering family) (x : T) :
-    ∃ p : Σ i, (family i).left, fppfCoveringPointMap family p = x :=
+    ∃ p : Σ i, (family i).left, coveringPointMap family p = x :=
   h.surjective_pointMap x
 
 /-- The arrows of an fppf covering family generate an fppf covering presieve. -/

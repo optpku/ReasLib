@@ -42,24 +42,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a : ℝ} {T : ℝ}
 
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma abs_coeff_le_norm {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    |T.coeff i| ≤ (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))⁻¹ * ‖T‖ := by
-  exact (TensorHs.coordinates (g := g) (r := r) (s := s) (σ := σ)).abs_coeff_le
-    TensorHs.norm_sq_eq_tsum T i
-
-def coeffCLM {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    TensorHs (I := I) (M := M) g r s σ →L[ℝ] ℝ :=
-  (TensorHs.coordinates (g := g) (r := r) (s := s) (σ := σ)).evalCLM
-    TensorHs.norm_sq_eq_tsum i
-
-omit [NeZero (Module.finrank ℝ E)] in
-@[simp] lemma coeffCLM_apply {σ : ℝ} (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) i T = T.coeff i := rfl
-
 theorem sq_eq_base_add_integral_of_indefinite
     {c d : ℝ → ℝ} {t₀ t : ℝ}
     (hd : IntervalIntegrable d volume t₀ t)
@@ -91,21 +73,21 @@ lemma coeffFun_eq_integral (i : TensorEigenIdx (I := I) (M := M) g r s)
       u.lowRegularity.initial.coeff i + ∫ s in (0 : ℝ)..t, (u.lowRegularity.deriv s).coeff i := by
   have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, le_trans ht.1 ht.2⟩
   have hcomm : ∫ s in (0 : ℝ)..t, (u.lowRegularity.deriv s).coeff i =
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+      (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
         (∫ s in (0 : ℝ)..t, u.lowRegularity.deriv s) := by
     rw [← ContinuousLinearMap.intervalIntegral_comp_comm
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+      (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
       (u.lowRegularity.intervalIntegrable_deriv h0 ht)]
     rfl
   have hval : u.coeffFun i t =
-      (coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i) (u.lowRegularity.toFun t) := rfl
+      (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i) (u.lowRegularity.toFun t) := rfl
   rw [hval, timeH1.toFun_apply, map_add, hcomm]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma continuousOn_coeffFun (i : TensorEigenIdx (I := I) (M := M) g r s) :
     ContinuousOn (u.coeffFun i) (Icc (0 : ℝ) T) := by
-  exact (coeffCLM (σ := a) i).continuous.comp_continuousOn u.lowRegularity.continuousOn_toFun
+  exact (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (a := a) i).continuous.comp_continuousOn u.lowRegularity.continuousOn_toFun
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma ae_coeffFun_eq_hiL2 :
@@ -133,12 +115,12 @@ lemma intervalIntegrable_deriv_coeffFun
   have hbase : IntervalIntegrable (fun τ => u.lowRegularity.deriv τ) volume t₀ t :=
     u.lowRegularity.intervalIntegrable_deriv ht₀ ht
   have hcomp : IntervalIntegrable
-      (fun τ => coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a)
+      (fun τ => DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a)
         i (u.lowRegularity.deriv τ)) volume t₀ t :=
     intervalIntegrable_iff.mpr
-      ((coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i).integrable_comp
+      ((DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i).integrable_comp
         (intervalIntegrable_iff.mp hbase))
-  simpa only [coeffCLM_apply] using hcomp
+  simpa only [DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL_apply] using hcomp
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma coeffFun_sq_eq (i : TensorEigenIdx (I := I) (M := M) g r s)

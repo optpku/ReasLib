@@ -30,17 +30,6 @@ variable {d : ℕ} [NeZero d]
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma eucl_norm_le_sum (v : EuclN) :
-    ‖v‖ ≤ ∑ i : Fin d, ‖v i‖ := by
-  classical
-  have hv : v = ∑ i : Fin d, EuclideanSpace.single i (v i) := by
-    ext j
-    simp [Finset.sum_apply]
-  conv_lhs => rw [hv]
-  refine (norm_sum_le _ _).trans ?_
-  exact Finset.sum_le_sum fun i _ => by simp
-
-omit [NeZero d] in
 private theorem chosen_cont_ae
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set EuclN} (hΩ : IsOpen Ω)
     {u : EuclN → ℝ} (huC1 : ContDiff ℝ 1 u)
@@ -81,9 +70,9 @@ private theorem weak2_norm_le
     iteratedWeakSobolevNorm (d := d) 1 p (iterWeakPartial (d := d) p 2 β u Ω) Ω ≤
       iteratedWeakSobolevNorm (d := d) 3 p u Ω := by
   rw [iterWeakPartial_succ, iterWeakPartial_succ, iterWeakPartial_zero]
-  exact (wkpNorm_chosenWeakPartial_le (d := d) 1
+  exact (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) 1
     (chosenWeakPartialOrZero p (β 0) u Ω) (β (Fin.succ 0))).trans
-      (wkpNorm_chosenWeakPartial_le (d := d) 2 u (β 0))
+      (wkpNorm_chosenWeakPartial_le_wkpNorm_succ (d := d) 2 u (β 0))
 
 omit [NeZero d] in
 private theorem weakGrad_real_le
@@ -111,7 +100,7 @@ private theorem weakGrad_real_le
     intro x
     rw [Real.norm_of_nonneg (norm_nonneg _),
       Real.norm_of_nonneg (Finset.sum_nonneg fun i _ => norm_nonneg _)]
-    exact eucl_norm_le_sum (d := d) (hw.weakGrad x)
+    exact Analysis.Sobolev.EuclideanMorrey.euclidean_norm_le_sum_norms (d := d) (hw.weakGrad x)
   have hsum : eLpNorm (fun x => ∑ i : Fin d, ‖hw.weakGrad x i‖) p
       (volume.restrict Ω) ≤
       ∑ i : Fin d, eLpNorm (fun x => ‖hw.weakGrad x i‖) p

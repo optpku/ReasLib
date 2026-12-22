@@ -392,6 +392,12 @@ end LinearOrderRing
 
 namespace FourierMotzkin
 
+/-- Before the last elimination step, the current tail has one more coordinate
+than the next tail. -/
+private lemma tail_length_succ_eq {k t : ℕ} (ht : t < k) :
+    k - t = (k - (t + 1)) + 1 := by
+  omega
+
 /-- Transporting the column dimension of a matrix evaluates by casting the column index back. -/
 private lemma cast_matrix_entry_eq
     {ι : Type*} {p q : ℕ}

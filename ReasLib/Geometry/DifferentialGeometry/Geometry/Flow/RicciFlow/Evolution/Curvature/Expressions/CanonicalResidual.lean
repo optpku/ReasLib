@@ -18,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
+protected theorem Internal.tensor_deriv_of_basis {ι : Type*} [Finite ι] {s : ℕ} {x : M}
     (basis : Module.Basis ι ℝ (TangentSpace I x))
     (T : ℝ → Tensor0SSpace s I x) (Tdot : Tensor0SSpace s I x) (J : Set ℝ) (t : ℝ)
     (h : ∀ m : Fin s → ι, HasDerivWithinAt (fun r => component0S basis (T r) m)
@@ -89,7 +89,7 @@ theorem hasDerivWithinAt_curvature_canonical_residual {D : RealTimeInterval}
     (nablaKRm04Field S (t : ℝ) (k + 2) x)
   have hd : HasDerivWithinAt (fun r => nablaKRm04Field S r k x)
       (L + rmResidualField S t k x) D.carrier (t : ℝ) := by
-    apply tensor_deriv_of_basis basis
+    apply Internal.tensor_deriv_of_basis basis
     intro m
     have hh := hevol k x hx m
     simp only [component0S_apply, tensor0SComponent, L, basis, hf.toBasisAt_coe hx] at hh ⊢

@@ -95,21 +95,6 @@ theorem isProperExtendedRealFunction_conjugate_function
   rcases hxsub with ⟨g, hg⟩
   exact ⟨g, mem_effective_domain_conjugate_function_of_mem_subdifferential f hproper hg⟩
 
-/-- Compatibility theorem exposing properness of the conjugate with an explicit properness input. -/
-theorem instIsProperExtendedRealFunctionConjugateFunction
-    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    (f : E → EReal) [hproper : IsProperExtendedRealFunction f]
-    (hconvex : is_convex_function f) :
-    IsProperExtendedRealFunction (conjugate_function f) :=
-  isProperExtendedRealFunction_conjugate_function f hproper hconvex
-
-/-- The Fenchel conjugate of a proper extended-real-valued function never equals bottom. -/
-theorem conjugate_function_ne_bot
-    {E : Type u} [AddCommGroup E] [Module ℝ E]
-    (f : E → EReal) (hproper : IsProperExtendedRealFunction f) (y : Module.Dual ℝ E) :
-    conjugate_function f y ≠ ⊥ :=
-  _root_.conjugate_function_ne_bot_of_proper f hproper y
-
 /-- The effective domain of the conjugate of a proper convex function is nonempty in finite
 -dimensional real normed spaces. -/
 theorem conjugate_function_effective_domain_nonempty
@@ -127,7 +112,7 @@ theorem conjugate_function_primal_proper_of_proper_convex
     (hf_convex : is_convex_function f) :
     IsProperExtendedRealFunction (conjugate_function_primal f) := by
   -- Local instance justification (proof-local temporary data): ProperSpace E yields local compactness and hence FiniteDimensional ℝ E, needed by the finite-dimensional subdifferential existence theorem and Riesz surjectivity; keep it proof-local.
-  letI : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
+  let : FiniteDimensional ℝ E := FiniteDimensional.of_locallyCompactSpace ℝ
   have hconj_ne_bot (y : Module.Dual ℝ E) : conjugate_function f y ≠ ⊥ := by
     rcases hf_proper.effective_domain_nonempty with ⟨z, hz⟩
     lift f z to ℝ using ⟨hz.ne, hf_proper.ne_bot z⟩ with fz hfz

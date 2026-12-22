@@ -6,7 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Dilation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.AffineComposition
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Affine
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 import Mathlib.Tactic.Ring

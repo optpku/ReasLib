@@ -140,7 +140,7 @@ lemma coord_sum_le_one_of_pair_infeasible
   have hcard : ({i, j} : Finset (Fin n)).card = 2 := by
     have hi : i ∉ ({j} : Finset (Fin n)) := by simpa using hij
     rw [Finset.card_insert_of_notMem hi, Finset.card_singleton]
-  rw [coverIndicator_dot_eq_sum, Finset.sum_pair hij, cover_inequality_rhs_eq, hcard] at hvalid
+  rw [Finset.indicatorVector_dotProduct, Finset.sum_pair hij, cover_inequality_rhs_eq, hcard] at hvalid
   norm_num at hvalid
   exact hvalid
 
@@ -406,14 +406,10 @@ theorem upper_facet_iff
   · intro hfacet i hij
     by_contra hpair
     have hfacetFace : is_facet P (oneFace a b j) := by
-      simpa [P, oneFace] using
-        facet_defining_inequality_is_facet hfacet
+      simpa [P, oneFace] using hfacet.facet
     have hzeroProper : is_proper_face P (zeroFace a b i) := by
       -- The lower coordinate inequality defines a facet, hence a proper face.
-      exact is_facet_to_is_proper_face <| by
-        simpa [P, zeroFace] using
-          facet_defining_inequality_is_facet
-            (lower_facet a b ha_le_b i)
+      simpa [P, zeroFace] using (lower_facet a b ha_le_b i).facet.isProper
     have hsubset :
         oneFace a b j ⊆
           zeroFace a b i := by

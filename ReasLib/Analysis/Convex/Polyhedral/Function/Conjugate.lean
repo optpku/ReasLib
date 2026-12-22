@@ -10,6 +10,7 @@ module
 public import ReasLib.Analysis.Convex.Polyhedral.Function.EpigraphRepresentations
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
 public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
+import all ReasLib.Analysis.InnerProductSpace.EuclideanSpace.Blocks.DotProduct
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
 import ReasLib.Algebra.Order.AffineBounds
 import Mathlib.Tactic
@@ -677,62 +678,6 @@ private lemma mem_packedConjugateEpigraph_iff_bounds
     refine ⟨q, hq_epi, ?_⟩
     simp [q]
 
-/-- The dot product with the packed normal `(a i, -1)` is the dot product with `a i` minus the
-last coordinate. -/
-private lemma dot_packed_pointNormal
-    {n m : ℕ} {a : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ))) =
-      dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
-        ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
-  let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm y
-  have hy : prodLinearEquiv_append_coord (n := n) q = y := by
-    simp [q]
-  calc
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ)))
-        = dotProduct (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ))) y := by
-            simp [dotProduct_comm]
-    _ = dotProduct
-          (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ)))
-          (prodLinearEquiv_append_coord (n := n) q) := by
-            simp [hy]
-    _ = dotProduct (a i) q.1 + (-1 : ℝ) * q.2 := by
-          simpa using
-            dotProduct_prodLinearEquiv_append_coord
-              (n := n) (p := (a i, (-1 : ℝ))) (q := q)
-    _ = dotProduct (a i) q.1 - q.2 := by
-          ring
-    _ = dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
-          ((prodLinearEquiv_append_coord (n := n)).symm y).2 := by
-            simp [q]
-
-/-- The dot product with the packed normal `(a i, 0)` is the dot product of the vector part with
-`a i`. -/
-private lemma dot_packed_directionNormal
-    {n m : ℕ} {a : Fin m → Fin n → ℝ} (i : Fin m)
-    (y : Fin (n + 1) → ℝ) :
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ))) =
-      dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
-  let q : (Fin n → ℝ) × ℝ := (prodLinearEquiv_append_coord (n := n)).symm y
-  have hy : prodLinearEquiv_append_coord (n := n) q = y := by
-    simp [q]
-  calc
-    dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ)))
-        = dotProduct (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ))) y := by
-            simp [dotProduct_comm]
-    _ = dotProduct
-          (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ)))
-          (prodLinearEquiv_append_coord (n := n) q) := by
-            simp [hy]
-    _ = dotProduct (a i) q.1 + (0 : ℝ) * q.2 := by
-          simpa using
-            dotProduct_prodLinearEquiv_append_coord
-              (n := n) (p := (a i, (0 : ℝ))) (q := q)
-    _ = dotProduct (a i) q.1 := by
-          ring
-    _ = dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 := by
-          simp [q]
-
 /-- The packed pairs satisfying all point-generator bounds form a polyhedral convex set. -/
 private lemma isPolyhedral_packedPointBounds
     {n k m : ℕ} {a : Fin m → Fin n → ℝ} {α : Fin m → ℝ} :
@@ -782,7 +727,7 @@ private lemma isPolyhedral_packedPointBounds
               dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ))) =
                 dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
                   ((prodLinearEquiv_append_coord (n := n)).symm y).2 :=
-            dot_packed_pointNormal (n := n) (m := m) (a := a) i y
+            prodLinearEquiv_append_coord.dotProduct_neg_one (a i) y
           have hbound' :
               dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
                   ((prodLinearEquiv_append_coord (n := n)).symm y).2 ≤ α i := by
@@ -800,7 +745,7 @@ private lemma isPolyhedral_packedPointBounds
           dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (-1 : ℝ))) =
             dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
               ((prodLinearEquiv_append_coord (n := n)).symm y).2 :=
-        dot_packed_pointNormal (n := n) (m := m) (a := a) i y
+        prodLinearEquiv_append_coord.dotProduct_neg_one (a i) y
       have hineq' :
           dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 -
             ((prodLinearEquiv_append_coord (n := n)).symm y).2 ≤ α i := by
@@ -885,7 +830,7 @@ private lemma isPolyhedral_packedDirectionBounds
           have hdecoded :
               dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ))) =
                 dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 :=
-            dot_packed_directionNormal (n := n) (m := m) (a := a) i y
+            prodLinearEquiv_append_coord.dotProduct_zero (a i) y
           have hbound' :
               dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 ≤ α i := by
             linarith
@@ -901,7 +846,7 @@ private lemma isPolyhedral_packedDirectionBounds
       have hdecoded :
           dotProduct y (prodLinearEquiv_append_coord (n := n) (a i, (0 : ℝ))) =
             dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 :=
-        dot_packed_directionNormal (n := n) (m := m) (a := a) i y
+        prodLinearEquiv_append_coord.dotProduct_zero (a i) y
       have hineq' :
           dotProduct (a i) ((prodLinearEquiv_append_coord (n := n)).symm y).1 ≤ α i := by
         simpa [hdecoded] using hineq

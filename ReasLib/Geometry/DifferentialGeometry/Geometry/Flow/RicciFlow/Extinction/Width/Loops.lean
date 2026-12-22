@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveVariation.Length
 import ReasLib.Geometry.DifferentialGeometry.Topology.LoopSpace.Continuous
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
@@ -552,7 +553,7 @@ theorem continuous_regularLoop_iff {K : Type*} [TopologicalSpace K] {N : ℕ}
         exact congrArg (fun z => e.map ((Γ k).toContinuousLoop z))
           (AddCircle.coe_add_period (1 : ℝ) s)
       simpa only [iteratedDeriv_one] using
-        DifferentialGeometry.Topology.periodic_iteratedDeriv (n := 1) (T := 1) hp t
+        Function.Periodic.iteratedDeriv (k := 1) (c := 1) hp t
   · rintro ⟨hv, hd⟩
     rw [regularLoop_topology_eq_embedding (I := I) (Q := Q) e]
     refine continuous_induced_rng.mpr ?_
@@ -1106,15 +1107,6 @@ theorem regularFamily_uniform_bounds
       _ = V := by simp
 
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-private theorem sqrt_metric_smul_tangent (g : SmoothRiemannianMetric I Q) (p : Q) (c : ℝ)
-    (v : TangentSpace I p) :
-    Real.sqrt (g.inner p (c • v) (c • v)) = |c| * Real.sqrt (g.inner p v v) := by
-  have h : g.inner p (c • v) (c • v) = c ^ 2 * g.inner p v v := by
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    ring
-  rw [h, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
-
-omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 private theorem exists_compact_source_metric_mfderiv_bound {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (g : SmoothRiemannianMetric I Q) {r : F → Q} {U S : Set F}
@@ -1159,7 +1151,7 @@ private theorem exists_compact_source_metric_mfderiv_bound {F : Type*} [NormedAd
       conv_lhs => rw [hnorm]
       rw [show mfderiv 𝓘(ℝ, F) I r x (‖v‖ • w) =
         ‖v‖ • mfderiv 𝓘(ℝ, F) I r x w from map_smul _ _ _,
-        sqrt_metric_smul_tangent, abs_of_pos hvn]
+        SmoothRiemannianMetric.gNorm_smul, abs_of_pos hvn]
     _ ≤ ‖v‖ * C := mul_le_mul_of_nonneg_left (hC x hx w hw.le) hvn.le
     _ = C * ‖v‖ := mul_comm _ _
 

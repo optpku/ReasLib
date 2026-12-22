@@ -16,6 +16,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 public import ReasLib.Probability.Distributions.Gaussian
 public import ReasLib.Probability.LargeDeviations.Basic
+import all ReasLib.Probability.LargeDeviations.Basic
 public import ReasLib.Probability.LargeDeviations.RateFunction
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Topology.Instances.EReal.Lemmas
@@ -357,23 +358,6 @@ private theorem gaussianSmallVarianceLogMass_Icc_le_liminf {x δ : ℝ} (hδ : 0
           (𝓝[>] (0 : ℝ)) :=
         liminf_le_liminf hEventuallyCompare
 
-/-- A closed set in `ℝ` missing `0` stays a positive distance away
-from the origin. -/
-private theorem exists_pos_le_abs_of_isClosed_of_zero_not_mem {F : Set ℝ} (hF : IsClosed F)
-    (h0 : (0 : ℝ) ∉ F) :
-    ∃ r > 0, ∀ x ∈ F, r ≤ |x| := by
-  have hnhds : Fᶜ ∈ 𝓝 (0 : ℝ) := hF.isOpen_compl.mem_nhds (by simpa using h0)
-  rw [Metric.mem_nhds_iff] at hnhds
-  rcases hnhds with ⟨r, hrpos, hrsub⟩
-  refine ⟨r, hrpos, ?_⟩
-  intro x hx
-  -- Proof comment: any point of `F` cannot lie in the open ball around `0` that avoids `F`,
-  -- so its absolute value is at least the chosen radius.
-  by_contra hxlt
-  have hxball : x ∈ Metric.ball (0 : ℝ) r := by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_sub_comm] using hxlt
-  exact (hrsub hxball) hx
-
 /-- Any strict upper-bound test value above
 `-sInf (gaussianRateEReal '' F)` can be converted into a symmetric tail cutoff
 for the closed set `F`. -/
@@ -714,7 +698,7 @@ theorem gaussian_ldp_upperBound_strictAtZero :
 
 /-- Evaluating `gaussianStddevFamily` at `ε` gives the centered Gaussian law with variance
 `ε²`. -/
-theorem gaussianStddevFamily_apply (ε : PositiveParameter) :
+theorem gaussianStddevFamily_apply (ε : PosReal) :
     (gaussianStddevFamily ε : Measure ℝ) =
       gaussianReal 0 ⟨(ε : ℝ) ^ 2, sq_nonneg (ε : ℝ)⟩ := by
   -- The family was defined by this exact Gaussian formula.
@@ -731,7 +715,7 @@ theorem zeroDiracRate_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
   simp [zeroDiracRate, hx]
 
 /-- Every `μ_ε` assigns mass `1 / 2` to the positive half-line. -/
-private theorem gaussianStddevFamily_positiveHalfline_mass (ε : PositiveParameter) :
+private theorem gaussianStddevFamily_positiveHalfline_mass (ε : PosReal) :
     (gaussianStddevFamily ε : Measure ℝ) (Set.Ioi (0 : ℝ)) = (1 / 2 : ℝ≥0∞) := by
   rw [gaussianStddevFamily_apply]
   let v : ℝ≥0 := ⟨(ε : ℝ) ^ 2, sq_nonneg (ε : ℝ)⟩
@@ -749,7 +733,7 @@ private theorem gaussianStddevFamily_positiveHalfline_mass (ε : PositiveParamet
 /-- Outside a fixed ball, `μ_ε` is bounded by an explicit Gaussian tail
 estimate at variance `ε²`. -/
 private theorem gaussianStddevFamily_tailMass_complBall_le {r : ℝ} (hr : 0 < r)
-    {ε : PositiveParameter} (_hεr : (ε : ℝ) ≤ r) :
+    {ε : PosReal} (_hεr : (ε : ℝ) ≤ r) :
     (gaussianStddevFamily ε : Measure ℝ) ((Metric.ball 0 r)ᶜ) ≤
       ENNReal.ofReal (2 * Real.exp (-(r ^ 2) / (2 * (ε : ℝ) ^ 2))) := by
   have hTailSet : ((Metric.ball 0 r)ᶜ : Set ℝ) = Set.Iic (-r) ∪ Set.Ici r := by
@@ -786,7 +770,7 @@ private theorem gaussianStddevFamily_tailMass_complBall_le {r : ℝ} (hr : 0 < r
 /-- The explicit tail estimate turns into a logarithmic upper bound on
 the scaled mass outside a fixed ball. -/
 private theorem gaussianStddevFamily_scaledLogMass_tail_le {r : ℝ}
-    (hr : 0 < r) {ε : PositiveParameter} (hεr : (ε : ℝ) ≤ r) :
+    (hr : 0 < r) {ε : PosReal} (hεr : (ε : ℝ) ≤ r) :
     scaledLogMassAlong
         (fun ε ↦ (gaussianStddevFamily ε : Measure ℝ)) id ((Metric.ball 0 r)ᶜ) ε ≤
       (((((ε : ℝ) * Real.log 2 - r ^ 2 / (2 * (ε : ℝ))) : ℝ)) : EReal) := by
@@ -820,28 +804,6 @@ private theorem gaussianStddevFamily_scaledLogMass_tail_le {r : ℝ}
       field_simp [hεne]
       ring_nf
 
-/-- If a probability measure puts less than `1 / 2` mass on the
-complement of a measurable set, then the set itself carries at least `1 / 2` mass. -/
-private theorem one_half_le_measure_of_compl_lt_half
-    (μ : Measure ℝ) [IsProbabilityMeasure μ] {s : Set ℝ} (hs : MeasurableSet s)
-    (hcompl : μ sᶜ < (1 / 2 : ℝ≥0∞)) :
-    (1 / 2 : ℝ≥0∞) ≤ μ s := by
-  have hsum : μ s + μ sᶜ = 1 := by
-    simpa using prob_add_prob_compl (μ := μ) hs
-  have hsum_real :
-      (μ s).toReal + (μ sᶜ).toReal = 1 := by
-    simpa [ENNReal.toReal_add, measure_ne_top μ _] using congrArg ENNReal.toReal hsum
-  have hcompl_real : (μ sᶜ).toReal < (1 / 2 : ℝ) := by
-    have hcompl' : μ sᶜ < ENNReal.ofReal (1 / 2 : ℝ) := by
-      simpa using hcompl
-    simpa using
-      (ENNReal.toReal_lt_toReal (measure_ne_top μ _) ENNReal.ofReal_ne_top).2 hcompl'
-  have hset_real : (1 / 2 : ℝ) ≤ (μ s).toReal := by
-    linarith
-  have hset : ENNReal.ofReal (1 / 2 : ℝ) ≤ μ s := by
-    exact (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top μ _)).2 hset_real
-  simpa using hset
-
 /-- If a set contains `0`, then the image of the zero-Dirac rate
 function on that set has infimum `0`. -/
 private theorem zeroDiracRate_sInf_eq_zero {s : Set ℝ}
@@ -871,7 +833,7 @@ private theorem zeroDiracRate_sInf_eq_top {s : Set ℝ}
 
 /-- Every logarithmic mass term is nonpositive because the
 underlying family consists of probability measures. -/
-private theorem gaussianStddevFamily_scaledLogMass_nonpos (s : Set ℝ) (ε : PositiveParameter) :
+private theorem gaussianStddevFamily_scaledLogMass_nonpos (s : Set ℝ) (ε : PosReal) :
     scaledLogMassAlong (fun ε ↦ (gaussianStddevFamily ε : Measure ℝ)) id s ε ≤ 0 := by
   rw [scaledLogMassAlong_def]
   have hmass :
@@ -889,29 +851,6 @@ private theorem gaussianStddevFamily_scaledLogMass_nonpos (s : Set ℝ) (ε : Po
         ≤ ((ε : ℝ) : EReal) * 0 := by
             exact mul_le_mul_of_nonneg_left hlog hε
     _ = 0 := by simp
-
-/-- The lower comparison term `ε log (1 / 2)` is eventually above any
-strictly negative test value along the positive-parameter filter. -/
-private theorem eventually_lt_scaledLogHalf {y : EReal} (hy : y < 0) :
-    ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
-      y < ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞) := by
-  have hbase :
-      Tendsto (fun ε : ℝ ↦ (ε : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
-        (𝓝[>] (0 : ℝ)) (nhds (0 : EReal)) :=
-    ENNReal.tendsto_smallNoiseLogConst (b := (1 / 2 : ℝ≥0∞)) (by norm_num) (by simp)
-  have hcoe :
-      Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
-    rw [positiveParameterFilter]
-    exact Filter.map_comap_le
-  have htendsto :
-      Tendsto
-        (fun ε : PositiveParameter => ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
-        positiveParameterFilter (nhds (0 : EReal)) := by
-    -- Proof comment: reindex the standard small-noise limit along the positive-parameter filter.
-    exact hbase.comp hcoe
-  -- Proof comment: `Ioi y` is a neighborhood of `0`, so eventual membership gives the desired
-  -- strict inequality against every negative comparison value.
-  exact htendsto (Ioi_mem_nhds hy)
 
 /-- The complement-ball logarithmic mass has limsup `⊥`. -/
 private theorem gaussianStddevFamily_scaledLogTail_limsup_bot {r : ℝ} (hr : 0 < r) :
@@ -940,11 +879,11 @@ private theorem gaussianStddevFamily_scaledLogTail_limsup_bot {r : ℝ} (hr : 0 
       dsimp [δ]
       positivity
     have hcoe :
-        Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
+        Tendsto ((↑) : PosReal → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
       rw [positiveParameterFilter]
       exact Filter.map_comap_le
     have hEventuallySmall :
-        ∀ᶠ ε : PositiveParameter in positiveParameterFilter, (ε : ℝ) < δ := by
+        ∀ᶠ ε : PosReal in positiveParameterFilter, (ε : ℝ) < δ := by
       -- Proof comment: all three cutoffs are enforced by choosing `ε` in a sufficiently small
       -- right-neighborhood of `0`.
       exact hcoe (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hδPos))
@@ -1002,7 +941,7 @@ private theorem gaussianStddevFamily_scaledLogTail_limsup_bot {r : ℝ} (hr : 0 
 /-- Eventually the escape mass from a fixed ball is smaller than
 `1 / 2`. -/
 private theorem gaussianStddevFamily_eventually_tailMass_lt_half {r : ℝ} (hr : 0 < r) :
-    ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+    ∀ᶠ ε : PosReal in positiveParameterFilter,
       (gaussianStddevFamily ε : Measure ℝ) ((Metric.ball 0 r)ᶜ) < (1 / 2 : ℝ≥0∞) := by
   have hConst : 2 * Real.exp (-2 : ℝ) < (1 / 2 : ℝ) := by
     have hExpTwo : (4 : ℝ) < Real.exp 2 := by
@@ -1023,11 +962,11 @@ private theorem gaussianStddevFamily_eventually_tailMass_lt_half {r : ℝ} (hr :
   have hConstENN : ENNReal.ofReal (2 * Real.exp (-2 : ℝ)) < (1 / 2 : ℝ≥0∞) := by
     simpa using (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 hConst
   have hcoe :
-      Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
+      Tendsto ((↑) : PosReal → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
     rw [positiveParameterFilter]
     exact Filter.map_comap_le
   have hEventuallySmall :
-      ∀ᶠ ε : PositiveParameter in positiveParameterFilter, (ε : ℝ) < r / 2 := by
+      ∀ᶠ ε : PosReal in positiveParameterFilter, (ε : ℝ) < r / 2 := by
     -- Proof comment: the Gaussian tail estimate becomes uniform once `ε` is much smaller than
     -- the fixed radius `r`.
     exact hcoe (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (show (0 : ℝ) < r / 2 by positivity)))
@@ -1118,10 +1057,10 @@ theorem gaussianStddevFamily_hasLDPWithGoodRate :
       intro y hy
       rcases Metric.isOpen_iff.mp hU 0 h0 with ⟨r, hr, hBallSub⟩
       have hHalfMass :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             (1 / 2 : ℝ≥0∞) ≤ (gaussianStddevFamily ε : Measure ℝ) U := by
         have hTail :
-            ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+            ∀ᶠ ε : PosReal in positiveParameterFilter,
               (gaussianStddevFamily ε : Measure ℝ) Uᶜ < (1 / 2 : ℝ≥0∞) := by
           filter_upwards [gaussianStddevFamily_eventually_tailMass_lt_half hr] with ε hε
           have hComplSub : Uᶜ ⊆ (Metric.ball 0 r)ᶜ := by
@@ -1132,7 +1071,7 @@ theorem gaussianStddevFamily_hasLDPWithGoodRate :
         exact one_half_le_measure_of_compl_lt_half
           (μ := (gaussianStddevFamily ε : Measure ℝ)) (s := U) hU.measurableSet hε
       have hCompare :
-          ∀ᶠ ε : PositiveParameter in positiveParameterFilter,
+          ∀ᶠ ε : PosReal in positiveParameterFilter,
             ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞) ≤
               scaledLogMassAlong
                 (fun ε ↦ (gaussianStddevFamily ε : Measure ℝ)) id U ε := by
@@ -1201,7 +1140,7 @@ theorem gaussianStddevFamily_ldp_lowerBound_strict :
   exact lt_of_lt_of_le (by simp) hNonneg
 
 /-- The Gaussian law with mean `m` and variance `ε > 0`. -/
-private noncomputable def shiftedGaussianFamily (m : ℝ) (ε : PositiveParameter) : Measure ℝ :=
+private noncomputable def shiftedGaussianFamily (m : ℝ) (ε : PosReal) : Measure ℝ :=
   gaussianReal m (Real.toNNReal (ε : ℝ))
 
 /-- The quadratic Gaussian rate `x ↦ (x - m)^2 / 2`, valued in `ℝ≥0∞`. -/
@@ -1209,23 +1148,12 @@ private noncomputable def shiftedGaussianFamily (m : ℝ) (ε : PositiveParamete
   ENNReal.ofReal (((x - m) ^ (2 : ℕ)) / 2)
 
 /-- The scaled logarithmic correction `ε log (1 / 2)` for a half-weight branch. -/
-private noncomputable def halfWeightCorrection (ε : PositiveParameter) : EReal :=
+private noncomputable def halfWeightCorrection (ε : PosReal) : EReal :=
   ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞)
-
-/-- Forgetting the positivity subtype sends the positive-parameter
-filter back to the standard right-neighborhood filter at `0`. -/
-private theorem map_positiveParameterFilter :
-    Filter.map ((↑) : PositiveParameter → ℝ) positiveParameterFilter = 𝓝[>] (0 : ℝ) := by
-  -- Proof comment: `positiveParameterFilter` is defined as the comap of the subtype coercion, and
-  -- the coercion range is exactly `(0, ∞)`, which is a member of `𝓝[>] 0`.
-  rw [positiveParameterFilter]
-  refine Filter.map_comap_of_mem ?_
-  simpa only [PositiveParameter, Subtype.range_coe] using
-    (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
 
 /-- The Gaussian-mixture family
 `μ_ε = (1 / 2) N(-1, ε) + (1 / 2) N(1, ε)`, indexed by `ε > 0`. -/
-@[expose] noncomputable def gaussianMixtureMeasure (ε : PositiveParameter) : Measure ℝ :=
+@[expose] noncomputable def gaussianMixtureMeasure (ε : PosReal) : Measure ℝ :=
   (1 / 2 : ℝ≥0∞) • gaussianReal (-1) (Real.toNNReal ε) +
     (1 / 2 : ℝ≥0∞) • gaussianReal 1 (Real.toNNReal ε)
 
@@ -1236,7 +1164,7 @@ private theorem map_positiveParameterFilter :
 
 /-- Expanding `gaussianMixtureMeasure` gives the explicit symmetric mixture of the
 two Gaussian laws centered at `-1` and `1` with variance parameter `ε`. -/
-theorem gaussianMixtureMeasure_apply (ε : PositiveParameter) :
+theorem gaussianMixtureMeasure_apply (ε : PosReal) :
     gaussianMixtureMeasure ε =
       (1 / 2 : ℝ≥0∞) • gaussianReal (-1) (Real.toNNReal ε) +
         (1 / 2 : ℝ≥0∞) • gaussianReal 1 (Real.toNNReal ε) := by
@@ -1244,7 +1172,7 @@ theorem gaussianMixtureMeasure_apply (ε : PositiveParameter) :
   rfl
 
 /-- Each Gaussian mixture `μ_ε` is a probability measure. -/
-instance instIsProbabilityMeasureGaussianMixture (ε : PositiveParameter) :
+instance instIsProbabilityMeasureGaussianMixture (ε : PosReal) :
     IsProbabilityMeasure (gaussianMixtureMeasure ε) := by
   refine ⟨by
     simp [gaussianMixtureMeasure, one_div, ENNReal.inv_two_add_inv_two]
@@ -1316,8 +1244,8 @@ theorem twoWellGaussianRate_sublevel_eq_union_Icc (a : ℝ≥0) :
 /-- Reindexing the centered exponent by positive parameters is just
 composition with the subtype coercion. -/
 private theorem centeredGaussianPositiveExponent_eq (s : Set ℝ) :
-    scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id s =
-      gaussianSmallVarianceLogMass s ∘ ((↑) : PositiveParameter → ℝ) := by
+    scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id s =
+      gaussianSmallVarianceLogMass s ∘ ((↑) : PosReal → ℝ) := by
   -- Proof comment: both sides expand to the same term `ε * log μ_ε(s)` once the subtype coercion
   -- is unfolded.
   funext ε
@@ -1327,26 +1255,26 @@ private theorem centeredGaussianPositiveExponent_eq (s : Set ℝ) :
 positive-parameter filter. -/
 private theorem centeredGaussianPositive_openLowerBound {U : Set ℝ} (hU : IsOpen U) :
     -sInf (gaussianRateEReal '' U) ≤
-      Filter.liminf (scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id U)
+      Filter.liminf (scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id U)
         positiveParameterFilter := by
   rw [centeredGaussianPositiveExponent_eq]
-  rw [Filter.liminf_comp, map_positiveParameterFilter]
+  rw [Filter.liminf_comp, positiveParameterFilter_map_coe]
   exact gaussian_ldp_lowerBound U hU
 
 /-- The centered Gaussian closed-set LDP upper bound rewritten on the
 positive-parameter filter. -/
 private theorem centeredGaussianPositive_closedUpperBound {C : Set ℝ} (hC : IsClosed C) :
-    Filter.limsup (scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id C)
+    Filter.limsup (scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id C)
         positiveParameterFilter ≤
       -sInf (gaussianRateEReal '' C) := by
   rw [centeredGaussianPositiveExponent_eq]
-  rw [Filter.limsup_comp, map_positiveParameterFilter]
+  rw [Filter.limsup_comp, positiveParameterFilter_map_coe]
   exact gaussian_ldp_upperBound C hC
 
 /-- The shifted Gaussian branch is the translated centered branch on
 measurable events. -/
 private theorem shiftedGaussianFamily_apply_eq_centeredPreimage (m : ℝ) {s : Set ℝ}
-    (hs : MeasurableSet s) (ε : PositiveParameter) :
+    (hs : MeasurableSet s) (ε : PosReal) :
     shiftedGaussianFamily m ε s =
       centeredGaussianReal (ε : ℝ) (((fun x : ℝ ↦ x + m) ⁻¹' s)) := by
   -- Proof comment: rewrite `N(m, ε)` as the pushforward of `N(0, ε)` under `x ↦ x + m`, then
@@ -1387,11 +1315,11 @@ private theorem shiftedGaussian_openLowerBound (m : ℝ) {U : Set ℝ} (hU : IsO
     simpa [V] using hU.preimage (continuous_id.add_const m)
   have hCentered :
       -sInf (gaussianRateEReal '' V) ≤
-        Filter.liminf (scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id V)
+        Filter.liminf (scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id V)
           positiveParameterFilter :=
     centeredGaussianPositive_openLowerBound hV
   have hMass :
-      scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id V =
+      scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id V =
         scaledLogMassAlong (shiftedGaussianFamily m) id U := by
     funext ε
     rw [scaledLogMassAlong_def, scaledLogMassAlong_def,
@@ -1412,12 +1340,12 @@ private theorem shiftedGaussian_closedUpperBound (m : ℝ) {C : Set ℝ} (hC : I
   have hV : IsClosed V := by
     simpa [V] using hC.preimage (continuous_id.add_const m)
   have hCentered :
-      Filter.limsup (scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id V)
+      Filter.limsup (scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id V)
         positiveParameterFilter ≤
       -sInf (gaussianRateEReal '' V) :=
     centeredGaussianPositive_closedUpperBound hV
   have hMass :
-      scaledLogMassAlong (fun ε : PositiveParameter ↦ centeredGaussianReal ε) id V =
+      scaledLogMassAlong (fun ε : PosReal ↦ centeredGaussianReal ε) id V =
         scaledLogMassAlong (shiftedGaussianFamily m) id C := by
     funext ε
     rw [scaledLogMassAlong_def, scaledLogMassAlong_def,
@@ -1600,11 +1528,11 @@ private theorem halfWeightCorrection_tendsto_zero :
       Tendsto (fun ε : ℝ ↦ (ε : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
         (𝓝[>] (0 : ℝ)) (nhds (0 : EReal)) :=
     ENNReal.tendsto_smallNoiseLogConst (b := (1 / 2 : ℝ≥0∞)) (by norm_num) (by simp)
-  have hcoe : Tendsto ((↑) : PositiveParameter → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
+  have hcoe : Tendsto ((↑) : PosReal → ℝ) positiveParameterFilter (𝓝[>] (0 : ℝ)) := by
     show Filter.map _ _ ≤ _
-    rw [map_positiveParameterFilter]
+    rw [positiveParameterFilter_map_coe]
   change Tendsto
-    (fun ε : PositiveParameter => ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
+    (fun ε : PosReal => ((ε : ℝ) : EReal) * ENNReal.log (1 / 2 : ℝ≥0∞))
     positiveParameterFilter (nhds (0 : EReal))
   exact hbase.comp hcoe
 
@@ -1612,7 +1540,7 @@ private theorem halfWeightCorrection_tendsto_zero :
 vanishing logarithmic correction from its weight `1 / 2`. -/
 private theorem branchExponent_add_halfWeightCorrection_le_mixture (m : ℝ)
     (hm : m = -1 ∨ m = 1) {s : Set ℝ} :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       scaledLogMassAlong (shiftedGaussianFamily m) id s ε + halfWeightCorrection ε ≤
         scaledLogMassAlong (fun ε ↦ gaussianMixtureMeasure ε) id s ε := by
   intro ε
@@ -1646,7 +1574,7 @@ private theorem branchExponent_add_halfWeightCorrection_le_mixture (m : ℝ)
 /-- The mixture exponent is pointwise bounded above by the maximum of
 the two branch exponents. -/
 private theorem mixtureExponent_le_maxBranches {s : Set ℝ} :
-    ∀ ε : PositiveParameter,
+    ∀ ε : PosReal,
       scaledLogMassAlong (fun ε ↦ gaussianMixtureMeasure ε) id s ε ≤
         max (scaledLogMassAlong (shiftedGaussianFamily (-1)) id s ε)
           (scaledLogMassAlong (shiftedGaussianFamily 1) id s ε) := by
@@ -1706,7 +1634,7 @@ private theorem gaussianMixture_openLowerBound {U : Set ℝ} (hU : IsOpen U) :
               rw [hCorrection, add_zero, add_zero]
               exact (gaussianReal_smallVariance_hasLDP (-1)).open_lower_bound hU
       _ ≤ Filter.liminf
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               scaledLogMassAlong (shiftedGaussianFamily (-1)) id U ε +
                 halfWeightCorrection ε)
             positiveParameterFilter := by
@@ -1736,7 +1664,7 @@ private theorem gaussianMixture_openLowerBound {U : Set ℝ} (hU : IsOpen U) :
               rw [hCorrection, add_zero, add_zero]
               exact (gaussianReal_smallVariance_hasLDP 1).open_lower_bound hU
       _ ≤ Filter.liminf
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               scaledLogMassAlong (shiftedGaussianFamily 1) id U ε +
                 halfWeightCorrection ε)
             positiveParameterFilter := by
@@ -1779,7 +1707,7 @@ private theorem gaussianMixture_closedUpperBound {C : Set ℝ} (hC : IsClosed C)
     Filter.limsup (scaledLogMassAlong
       (fun ε ↦ gaussianMixtureMeasure ε) id C) positiveParameterFilter
         ≤ Filter.limsup
-            (fun ε : PositiveParameter ↦
+            (fun ε : PosReal ↦
               max (scaledLogMassAlong (shiftedGaussianFamily (-1)) id C ε)
                 (scaledLogMassAlong (shiftedGaussianFamily 1) id C ε))
             positiveParameterFilter := by

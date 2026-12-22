@@ -8,9 +8,7 @@ import ReasLib.MeasureTheory.Function.LpSpace.Multiplier
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransitionTransport
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -94,7 +92,7 @@ private lemma boundedPouMulLpCLM_coeFn
   exact Lp.coeFn_smulOfBound _ _ f
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pou_smul_eq_pou_smul_cutoff_smul
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.Tensor.pouCutoffMul
     (α : M) (x : M) (v : ℝ) :
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * v =
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
@@ -122,7 +120,7 @@ private lemma tensorChartComponentPou_eq_pou_mul_cutoffComponentScalar
         cutoffComponentScalar (I := I) (M := M) g r s S α P₀.1 P₀.2 x := by
   classical
   unfold tensorChartComponentPou cutoffComponentScalar
-  exact pou_smul_eq_pou_smul_cutoff_smul (I := I) (M := M) α x
+  exact Sobolev.Tensor.pouCutoffMul (I := I) (M := M) α x
     (tensorChartComponentRaw (I := I) (M := M) g r s S α P₀.1 P₀.2 x)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in

@@ -1194,7 +1194,6 @@ private lemma branchingHistoryFiber_ae_eq_measurableRepresentativeFiber
   -- Proof comment: pointwise equality of the two history maps identifies membership in the same
   -- singleton fiber.
   filter_upwards [hH_ae] with ω hω
-  change (H ω = h) = (H' ω = h)
   exact congrArg (fun t : Fin (n + 1) → ℕ ↦ t = h) hω
 
 /-- Replacing the next-state map by an a.e.-equal measurable

@@ -137,8 +137,7 @@ theorem exists_measurable_offspring_modification
           simpa [hZn] using hsucc n ω
         simp [offspringMeas, hω, hZn, hnext_zero]
       · obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hZn
-        simpa [offspringMeas, hω, hk] using
-          (sum_range_fallbackRow_eq (a := Z (n + 1) ω) k).symm
+        simp [offspringMeas, hω, hk]
   have hagree :
       ∀ᵐ ω ∂μ, ∀ n i, offspringMeas n i ω = offspring n i ω := by
     filter_upwards [hgood_ae] with ω hω n i

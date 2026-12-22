@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -21,9 +22,6 @@ namespace Analysis
 section PdIter
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-
-private lemma inftyW_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 :=
-  WithTop.coe_ne_zero.mpr ENat.top_ne_zero
 
 noncomputable def dirDeriv (v : X) (u : X → ℝ) : X → ℝ := fun y => fderiv ℝ u y v
 
@@ -62,11 +60,6 @@ lemma pdIter_contDiffOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
   induction L generalizing u with
   | nil => exact hu
   | cons v L ih => exact ih (pdDir_contDiffOn hV hu v)
-
-lemma differentiableAt_of_contDiffOn_isOpen {V : Set X} (hV : IsOpen V) {u : X → ℝ}
-    (hu : ContDiffOn ℝ ∞ u V) {y : X} (hy : y ∈ V) : DifferentiableAt ℝ u y := by
-  have hdo : DifferentiableOn ℝ u V := hu.differentiableOn inftyW_ne_zero
-  exact (hdo y hy).differentiableAt (hV.mem_nhds hy)
 
 lemma pdDir_add_eqOn {V : Set X} (hV : IsOpen V) {u₁ u₂ : X → ℝ}
     (hu₁ : ContDiffOn ℝ ∞ u₁ V) (hu₂ : ContDiffOn ℝ ∞ u₂ V) (v : X) :

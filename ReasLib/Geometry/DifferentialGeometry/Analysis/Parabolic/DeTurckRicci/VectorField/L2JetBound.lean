@@ -252,7 +252,7 @@ private lemma wOmega_toSection_unit_eq_flat (g₀ g₁ g_bg : SmoothRiemannianMe
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma tensor0SCovariantDerivative01_consEval_leibnizDefect
+protected lemma Internal.tensor0SCovariantDerivative01_consEval_leibnizDefect
     (g₀ : SmoothRiemannianMetric I M) (V : Π b : M, Tensor0SSpace 1 I b) {x : M}
     (hV : TensorSectionMDiffAt (I := I) 1 V x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
@@ -375,7 +375,7 @@ lemma deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm_unitMode
     (tangentSpaceModelContinuousLinearEquiv (I := I) x w),
     ContinuousLinearEquiv.symm_apply_apply]
   rw [show unitTensor (I := I) (M := M) x = unitZeroSec (I := I) (M := M) x from rfl]
-  rw [covDeriv_unit_eval_eq (I := I) (M := M) g₀ 1
+  rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ 1
     (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg).toSection x w]
   have hV : TensorSectionMDiffAt (I := I) 1
       (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)) x :=
@@ -393,7 +393,7 @@ lemma deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm_unitMode
     funext k
     refine Fin.cases ?_ (fun j => j.elim0) k
     rw [hYx]; rfl]
-  rw [tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
+  rw [Internal.tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
     (unitEvalSection (I := I) (M := M) g₀ 1 (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)) hV Y w]
   have hscal : (fun b : M =>
       Tensor0SSpace.toModel
@@ -501,17 +501,6 @@ private lemma wEndo_eq_covDeriv_add_connectionDifference (g₀ g₁ g_bg : Smoot
   rw [hEndo, hcd]
   abel
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-lemma cotangentToDual_slotInsertEndoFib (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (om : Tensor0SSpace 1 I x)
-    (w : TangentSpace I x) :
-    cotangentToDual (I := I)
-        (slotInsertEndomorphism (I := I) (M := M) 1 0 x Λ om) w =
-      cotangentToDual (I := I) om (Λ w) :=
-  _root_.DifferentialGeometry.Geometry.Connection.cotangent_slot_apply x Λ om w
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 lemma cotangentToDual_cometricRaiseSlot0_apply
@@ -587,7 +576,7 @@ theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsert_eq_cometricRaise
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x) om =
       slotInsertEndomorphism (I := I) (M := M) 1 0 x
         (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om from rfl]
-  rw [cotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om w]
   rw [wEndo_eq_covDeriv_add_connectionDifference (I := I) (M := M) g₀ g₁ g_bg x w]
   rw [deTurckVectorFieldCovariantDerivativeEndomorphismBilin, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.unitModel_add, add_apply,

@@ -140,9 +140,7 @@ theorem zero_eq_id
             simp
       _ = ∫ y, Real.exp (-((lam : ℝ) * (y : ℝ)))
             ∂((diracProba x : ProbabilityMeasure NNReal) : Measure NNReal) := by
-            simpa [MeasureTheory.diracProba] using
-              (integral_dirac
-                (f := fun y : NNReal ↦ Real.exp (-((lam : ℝ) * (y : ℝ)))) (a := x)).symm
+            simp [MeasureTheory.diracProba]
   have hmeasure : κ 0 x = Measure.dirac x := by
     exact congrArg (fun ρ : FiniteMeasure NNReal ↦ (ρ : Measure NNReal)) hfinite
   simpa [Kernel.id_apply] using hmeasure
@@ -196,7 +194,7 @@ theorem comp_integral_exp
             rw [hlam']
             have hdenom : (((lam : ℝ) * (t : ℝ)) + 1) ≠ 0 := by
               positivity
-            field_simp [hdenom] <;> ring
+            field_simp [hdenom]
     _ = Real.exp (-((lam' : ℝ) * (x : ℝ)) / (((lam' : ℝ) * (s : ℝ)) + 1)) := by
           exact hκ x s lam'
     _ = Real.exp (-((lam : ℝ) * (x : ℝ)) / (((lam : ℝ) * ((s + t : NNReal) : ℝ)) + 1)) := by
@@ -208,7 +206,8 @@ theorem comp_integral_exp
               ((((lam : ℝ) / (((lam : ℝ) * (t : ℝ)) + 1)) * (s : ℝ)) + 1) ≠ 0 := by
             positivity
           rw [NNReal.coe_add]
-          field_simp [hdenom, hstdenom] <;> ring
+          field_simp [hdenom, hstdenom]
+          ring
 
 /-- The Feller branching Laplace transform identity for the composed row uniquely
 identifies it with the row of `κ (s + t)`. -/

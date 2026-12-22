@@ -4,27 +4,13 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.Section34AnnularFillingGenerators
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
 
 open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
-
-private theorem int_endomorphism_injective_of_surjective (f : ℤ →+ ℤ)
-    (hf : Function.Surjective f) : Function.Injective f := by
-  have heq (z : ℤ) : f z = z * f 1 := by
-    conv_lhs => rw [show z = z • (1 : ℤ) by simp]
-    rw [map_zsmul]
-    simp
-  obtain ⟨n, hn⟩ := hf 1
-  have hne : f 1 ≠ 0 := by
-    intro h
-    rw [heq, h, mul_zero] at hn
-    exact zero_ne_one hn
-  intro a b hab
-  rw [heq a, heq b] at hab
-  exact mul_right_cancel₀ hne hab
 
 theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {S : Set X} {T : Set Y}
@@ -43,7 +29,7 @@ theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
   have hgi : Function.Injective g := by
     intro a b hab
     apply Multiplicative.toAdd.injective
-    exact int_endomorphism_injective_of_surjective ga hga
+    exact Internal.int_add_endomorphism_injective_of_surjective ga hga
       (congrArg Multiplicative.toAdd hab)
   refine ⟨fun a b hab => eS.injective (hgi ?_), hf⟩
   simpa [g] using congrArg eT hab
@@ -93,7 +79,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {Sp Tp : Section34EdgeIndex 𝒦 𝒦' → Set M₂} {cnt : Section34EdgeIndex 𝒦 𝒦' → ℕ}
   {Pg : Section34EdgeIndex 𝒦 𝒦' → ℕ → Set M₂}
   {G : Section34VertexIndex 𝒦 𝒦' → M₁ → M₂}
-
 
 theorem section34_essential_trace_generates_solid_filling
     (hprep : Section34VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁

@@ -336,7 +336,7 @@ private lemma zeroFaceAsPinnedIntervalBox
           have hDiffZero : z j - xF j = 0 := by
             exact (mul_eq_zero.mp hTermZero).resolve_left hj
           linarith
-        simpa [IFace, zeroFacePinnedIntervalFamily, hj, hzj]
+        simp [zeroFacePinnedIntervalFamily, hj, hzj]
 
 /-- if a weak separator is strictly positive somewhere on the box,
 then some active coordinate was not already forced to a singleton interval. -/
@@ -398,15 +398,13 @@ private lemma pinnedIntervalFamilyFreeCoordCountLt
         simpa [IFace, zeroFacePinnedIntervalFamily, hkc] using hkFace
       exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hkI⟩
     · have hkSingleton : Set.Subsingleton (IFace k) := by
-        simpa [IFace, zeroFacePinnedIntervalFamily, hkc] using
-          (Set.subsingleton_singleton : Set.Subsingleton ({xF k} : Set ℝ))
+        simp [IFace, zeroFacePinnedIntervalFamily, hkc]
       exact (hkFace hkSingleton).elim
   have hj_mem_s : j ∈ s := by
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hjfree⟩
   have hj_not_mem_sFace : j ∉ sFace := by
     have hjSingleton : Set.Subsingleton (IFace j) := by
-      simpa [IFace, zeroFacePinnedIntervalFamily, hjc] using
-        (Set.subsingleton_singleton : Set.Subsingleton ({xF j} : Set ℝ))
+      simp [IFace, zeroFacePinnedIntervalFamily, hjc]
     intro hjMem
     exact (Finset.mem_filter.mp hjMem).2 hjSingleton
   have hsFace_ssubset : sFace ⊂ s := by

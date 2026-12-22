@@ -131,7 +131,7 @@ theorem totalQuotientToFractionRingPi_bijective [IsReduced R]
     · exact bot_le
   · classical
     -- Local instance justification (proof-local temporary data): enumerate the finite minimal-prime set to form the separating finite sums and products.
-    letI : Fintype (minimalPrimes R) := hfinite.fintype
+    let : Fintype (minimalPrimes R) := hfinite.fintype
     intro y
     choose as has using fun q : minimalPrimes R ↦
       IsLocalization.surj (nonZeroDivisors (R ⧸ q.1)) (y q)

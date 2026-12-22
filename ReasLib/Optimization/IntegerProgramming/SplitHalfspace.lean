@@ -39,18 +39,18 @@ open scoped BigOperators IntegerVectorNotation Matrix
 
 variable {n : ℕ}
 
-/-- If `c = t • π` at the integer level, then `split_dot c`
-is the real scalar multiple `(t : ℝ) * split_dot π`. -/
+/-- If `c = t • π` at the integer level, then `Int.realDotProduct c`
+is the real scalar multiple `(t : ℝ) * Int.realDotProduct π`. -/
 private lemma Split.dot_eq_intMul_of_coeff_eq
     (π c : Fin n → ℤ)
     (t : ℤ)
     (hc : c = fun j ↦ t * π j)
     (x : Fin n → ℝ) :
-    split_dot c x = (t : ℝ) * split_dot π x := by
+    Int.realDotProduct c x = (t : ℝ) * Int.realDotProduct π x := by
   have hcast : (fun j ↦ (c j : ℝ)) = (t : ℝ) • (fun j ↦ (π j : ℝ)) := by
     funext j
     simp [hc, Int.cast_mul, Pi.smul_apply, smul_eq_mul]
-  simp only [split_dot, hcast, smul_dotProduct, smul_eq_mul]
+  simp only [Int.realDotProduct, hcast, smul_dotProduct, smul_eq_mul]
 
 /-- Primitive split coefficients admit an integer Bézout
 combination equal to `1`. -/
@@ -115,8 +115,8 @@ lemma Split.dot_le_floor_of_integral_coordinates
     (δ : ℝ)
     {x : Fin n → ℝ}
     (hx_int : ∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ))
-    (hxδ : split_dot s.π x ≤ δ) :
-    split_dot s.π x ≤ (Int.floor δ : ℝ) := by
+    (hxδ : Int.realDotProduct s.π x ≤ δ) :
+    Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ) := by
   obtain ⟨z, hz⟩ := split_dot_integral_of_integral_coordinates I s hx_int
   have hz_real : (z : ℝ) ≤ δ := by
     simpa [hz] using hxδ
@@ -137,7 +137,7 @@ lemma Split.exists_mixed_integer_point_on_floor_hyperplane
     ∃ y : Fin n → ℝ,
       (∀ j ∈ I, ∃ z : ℤ, y j = (z : ℝ)) ∧
       (∀ j ∈ Iᶜ, y j = x j) ∧
-      split_dot s.π y = (Int.floor δ : ℝ) := by
+      Int.realDotProduct s.π y = (Int.floor δ : ℝ) := by
   obtain ⟨z, hz⟩ :=
     Split.exists_int_on_level I s hprimitive (Int.floor δ)
   let y : Fin n → ℝ := fun j ↦ if hj : j ∈ I then (z j : ℝ) else x j
@@ -151,8 +151,8 @@ lemma Split.exists_mixed_integer_point_on_floor_hyperplane
       exact_mod_cast hz
     -- The split ignores the continuous coordinates because its coefficients vanish there.
     calc
-      split_dot s.π y = ∑ j : Fin n, (s.π j : ℝ) * y j := by
-        rw [split_dot_eq_sum]
+      Int.realDotProduct s.π y = ∑ j : Fin n, (s.π j : ℝ) * y j := by
+        rw [Int.realDotProduct_eq_sum]
       _ = ∑ j : Fin n, (s.π j : ℝ) * (z j : ℝ) := by
         refine Finset.sum_congr rfl ?_
         intro j hj
@@ -173,70 +173,70 @@ lemma Split.exists_nonneg_int_objective_multiple
     (c : Fin n → ℤ)
     (z : ℝ)
     (hz : IsGreatest
-      (((Int.cast ∘ c) ⬝ᵥ ·) '' {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)}) z) :
+      (((Int.cast ∘ c) ⬝ᵥ ·) '' {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)}) z) :
     ∃ t : ℤ, 0 ≤ t ∧ c = fun j ↦ t * s.π j := by
   obtain ⟨y, hy_int, hy_cont, hy_eq⟩ :=
     Split.exists_mixed_integer_point_on_floor_hyperplane I s δ hprimitive (fun _ ↦ 0)
-  have hy_mem : y ∈ {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+  have hy_mem : y ∈ {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
     simp [hy_eq]
   have hkernel :
       ∀ i j : Fin n, c i * s.π j = c j * s.π i := by
     intro i j
     let d : Fin n → ℝ :=
       Pi.single i (s.π j : ℝ) - Pi.single j (s.π i : ℝ)
-    have hd_split : split_dot s.π d = 0 := by
+    have hd_split : Int.realDotProduct s.π d = 0 := by
       -- The chosen direction lies in the kernel of the defining split functional.
       rw [show d = Pi.single i (s.π j : ℝ) + (-1 : ℝ) • Pi.single j (s.π i : ℝ) by
         ext k
         simp [d, sub_eq_add_neg]]
-      rw [integerDot_add_smul]
-      simp only [split_dot, dotProduct_single]
+      rw [Int.realDotProduct_add_smul]
+      simp only [Int.realDotProduct, dotProduct_single]
       ring
     have hshift_mem :
-        ∀ a : ℝ, y + a • d ∈ {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+        ∀ a : ℝ, y + a • d ∈ {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
       intro a
       -- Kernel directions preserve the rounded halfspace.
-      change split_dot s.π (y + a • d) ≤ (Int.floor δ : ℝ)
+      change Int.realDotProduct s.π (y + a • d) ≤ (Int.floor δ : ℝ)
       calc
-        split_dot s.π (y + a • d) = split_dot s.π y + a * split_dot s.π d := by
-          simpa using integerDot_add_smul s.π y d a
-        _ = split_dot s.π y := by rw [hd_split]; ring
+        Int.realDotProduct s.π (y + a • d) = Int.realDotProduct s.π y + a * Int.realDotProduct s.π d := by
+          simpa using Int.realDotProduct_add_smul s.π y d a
+        _ = Int.realDotProduct s.π y := by rw [hd_split]; ring
         _ = (Int.floor δ : ℝ) := hy_eq
         _ ≤ (Int.floor δ : ℝ) := le_rfl
     have hbound :
-        ∀ a : ℝ, split_dot c (y + a • d) ≤ z := by
+        ∀ a : ℝ, Int.realDotProduct c (y + a • d) ≤ z := by
       intro a
       exact hz.2 ⟨y + a • d, hshift_mem a, rfl⟩
-    let v : ℝ := split_dot c y
-    let m : ℝ := split_dot c d
+    let v : ℝ := Int.realDotProduct c y
+    let m : ℝ := Int.realDotProduct c d
     have h1 : v + m ≤ z := by
-      have h1raw : split_dot c (y + (1 : ℝ) • d) ≤ z := hbound 1
+      have h1raw : Int.realDotProduct c (y + (1 : ℝ) • d) ≤ z := hbound 1
       calc
-        v + m = split_dot c (y + (1 : ℝ) • d) := by
+        v + m = Int.realDotProduct c (y + (1 : ℝ) • d) := by
           dsimp [v, m]
-          rw [integerDot_add_smul]
+          rw [Int.realDotProduct_add_smul]
           ring
         _ ≤ z := h1raw
     have h2 : v + (2 : ℝ) * m ≤ z := by
-      have h2raw : split_dot c (y + (2 : ℝ) • d) ≤ z := hbound 2
+      have h2raw : Int.realDotProduct c (y + (2 : ℝ) • d) ≤ z := hbound 2
       calc
-        v + (2 : ℝ) * m = split_dot c (y + (2 : ℝ) • d) := by
+        v + (2 : ℝ) * m = Int.realDotProduct c (y + (2 : ℝ) • d) := by
           dsimp [v, m]
-          rw [integerDot_add_smul]
+          rw [Int.realDotProduct_add_smul]
         _ ≤ z := h2raw
     have hneg1 : v + (-1 : ℝ) * m ≤ z := by
-      have hneg1raw : split_dot c (y + (-1 : ℝ) • d) ≤ z := hbound (-1)
+      have hneg1raw : Int.realDotProduct c (y + (-1 : ℝ) • d) ≤ z := hbound (-1)
       calc
-        v + (-1 : ℝ) * m = split_dot c (y + (-1 : ℝ) • d) := by
+        v + (-1 : ℝ) * m = Int.realDotProduct c (y + (-1 : ℝ) • d) := by
           dsimp [v, m]
-          rw [integerDot_add_smul]
+          rw [Int.realDotProduct_add_smul]
         _ ≤ z := hneg1raw
     have hneg2 : v + (-2 : ℝ) * m ≤ z := by
-      have hneg2raw : split_dot c (y + (-2 : ℝ) • d) ≤ z := hbound (-2)
+      have hneg2raw : Int.realDotProduct c (y + (-2 : ℝ) • d) ≤ z := hbound (-2)
       calc
-        v + (-2 : ℝ) * m = split_dot c (y + (-2 : ℝ) • d) := by
+        v + (-2 : ℝ) * m = Int.realDotProduct c (y + (-2 : ℝ) • d) := by
           dsimp [v, m]
-          rw [integerDot_add_smul]
+          rw [Int.realDotProduct_add_smul]
         _ ≤ z := hneg2raw
     have hm_nonpos : m ≤ 0 := by
       by_contra hm_pos
@@ -244,13 +244,13 @@ lemma Split.exists_nonneg_int_objective_multiple
       obtain ⟨N, hN⟩ := exists_nat_gt ((z - v) / m)
       have hN' : z - v < (N : ℝ) * m := by
         exact (div_lt_iff₀ hm_pos').mp hN
-      have hNbound : split_dot c (y + (N : ℝ) • d) ≤ z := hbound N
-      have hNlarge : z < split_dot c (y + (N : ℝ) • d) := by
+      have hNbound : Int.realDotProduct c (y + (N : ℝ) • d) ≤ z := hbound N
+      have hNlarge : z < Int.realDotProduct c (y + (N : ℝ) • d) := by
         calc
           z < v + (N : ℝ) * m := by linarith
-          _ = split_dot c (y + (N : ℝ) • d) := by
+          _ = Int.realDotProduct c (y + (N : ℝ) • d) := by
                 dsimp [v, m]
-                rw [integerDot_add_smul]
+                rw [Int.realDotProduct_add_smul]
       exact (not_lt_of_ge hNbound hNlarge).elim
     have hm_nonneg : 0 ≤ m := by
       by_contra hm_neg
@@ -259,13 +259,13 @@ lemma Split.exists_nonneg_int_objective_multiple
       obtain ⟨N, hN⟩ := exists_nat_gt ((z - v) / (-m))
       have hN' : z - v < (N : ℝ) * (-m) := by
         exact (div_lt_iff₀ hminus_pos).mp hN
-      have hNbound : split_dot c (y + (-(N : ℝ)) • d) ≤ z := hbound (-(N : ℝ))
-      have hNlarge : z < split_dot c (y + (-(N : ℝ)) • d) := by
+      have hNbound : Int.realDotProduct c (y + (-(N : ℝ)) • d) ≤ z := hbound (-(N : ℝ))
+      have hNlarge : z < Int.realDotProduct c (y + (-(N : ℝ)) • d) := by
         calc
           z < v + (N : ℝ) * (-m) := by linarith
-          _ = split_dot c (y + (-(N : ℝ)) • d) := by
+          _ = Int.realDotProduct c (y + (-(N : ℝ)) • d) := by
                 dsimp [v, m]
-                rw [integerDot_add_smul]
+                rw [Int.realDotProduct_add_smul]
                 ring
       exact (not_lt_of_ge hNbound hNlarge).elim
     have hm : m = 0 := by
@@ -276,8 +276,8 @@ lemma Split.exists_nonneg_int_objective_multiple
       rw [show d = Pi.single i (s.π j : ℝ) + (-1 : ℝ) • Pi.single j (s.π i : ℝ) by
         ext k
         simp [d, sub_eq_add_neg]]
-      rw [integerDot_add_smul]
-      simp only [split_dot, dotProduct_single]
+      rw [Int.realDotProduct_add_smul]
+      simp only [Int.realDotProduct, dotProduct_single]
       norm_num
       ring
     have hint_zero : c i * s.π j - c j * s.π i = 0 := by
@@ -314,39 +314,39 @@ lemma Split.exists_nonneg_int_objective_multiple
   obtain ⟨xmax, hxmax_mem, hxmax_eq⟩ := hz.1
   obtain ⟨wz, hwz⟩ := Split.exists_int_on_level I s hprimitive 1
   let w : Fin n → ℝ := Int.cast ∘ wz
-  have hw_split : split_dot s.π w = 1 := by
+  have hw_split : Int.realDotProduct s.π w = 1 := by
     have hw_split_sum : ∑ j : Fin n, (s.π j : ℝ) * (wz j : ℝ) = 1 := by
       exact_mod_cast hwz
-    simpa [w, split_dot_eq_sum] using hw_split_sum
-  have hw_obj : split_dot c w = (t : ℝ) := by
+    simpa [w, Int.realDotProduct_eq_sum] using hw_split_sum
+  have hw_obj : Int.realDotProduct c w = (t : ℝ) := by
     -- The proportionality description reduces the objective on `w` to the split value `1`.
     simpa [hw_split] using Split.dot_eq_intMul_of_coeff_eq s.π c t hc w
   have ht_nonneg : 0 ≤ t := by
     by_contra ht_neg
-    have hxmax_le : split_dot s.π xmax ≤ (Int.floor δ : ℝ) := hxmax_mem
-    have hxshift_mem : xmax - w ∈ {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+    have hxmax_le : Int.realDotProduct s.π xmax ≤ (Int.floor δ : ℝ) := hxmax_mem
+    have hxshift_mem : xmax - w ∈ {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
       -- Moving one unit in the negative split direction preserves feasibility.
-      change split_dot s.π (xmax - w) ≤ (Int.floor δ : ℝ)
+      change Int.realDotProduct s.π (xmax - w) ≤ (Int.floor δ : ℝ)
       calc
-        split_dot s.π (xmax - w) = split_dot s.π xmax + (-1 : ℝ) * split_dot s.π w := by
+        Int.realDotProduct s.π (xmax - w) = Int.realDotProduct s.π xmax + (-1 : ℝ) * Int.realDotProduct s.π w := by
           simpa [sub_eq_add_neg] using
-            (show split_dot s.π (xmax + (-1 : ℝ) • w) =
-                split_dot s.π xmax + (-1 : ℝ) * split_dot s.π w by
-              rw [integerDot_add_smul])
-        _ = split_dot s.π xmax - 1 := by rw [hw_split]; ring
+            (show Int.realDotProduct s.π (xmax + (-1 : ℝ) • w) =
+                Int.realDotProduct s.π xmax + (-1 : ℝ) * Int.realDotProduct s.π w by
+              rw [Int.realDotProduct_add_smul])
+        _ = Int.realDotProduct s.π xmax - 1 := by rw [hw_split]; ring
         _ ≤ (Int.floor δ : ℝ) := by linarith [hxmax_le]
-    have hxshift_val : split_dot c (xmax - w) = z - (t : ℝ) := by
+    have hxshift_val : Int.realDotProduct c (xmax - w) = z - (t : ℝ) := by
       -- The shifted point improves the objective by `-t`.
-      have hxmax_split : split_dot c xmax = z := by
+      have hxmax_split : Int.realDotProduct c xmax = z := by
         exact hxmax_eq
       calc
-        split_dot c (xmax - w) = split_dot c xmax + (-1 : ℝ) * split_dot c w := by
+        Int.realDotProduct c (xmax - w) = Int.realDotProduct c xmax + (-1 : ℝ) * Int.realDotProduct c w := by
           simpa [sub_eq_add_neg] using
-            (show split_dot c (xmax + (-1 : ℝ) • w) =
-                split_dot c xmax + (-1 : ℝ) * split_dot c w by
-              rw [integerDot_add_smul])
+            (show Int.realDotProduct c (xmax + (-1 : ℝ) • w) =
+                Int.realDotProduct c xmax + (-1 : ℝ) * Int.realDotProduct c w by
+              rw [Int.realDotProduct_add_smul])
         _ = z - (t : ℝ) := by rw [hxmax_split, hw_obj]; ring
-    have hcontra : z < split_dot c (xmax - w) := by
+    have hcontra : z < Int.realDotProduct c (xmax - w) := by
       rw [hxshift_val]
       have ht_neg_real : (t : ℝ) < 0 := by
         exact_mod_cast (lt_of_not_ge ht_neg : t < 0)
@@ -364,34 +364,34 @@ private lemma Split.int_maximum_on_floor_halfspace
     (c : Fin n → ℤ)
     (z : ℝ)
     (hz : IsGreatest
-      (((Int.cast ∘ c) ⬝ᵥ ·) '' {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)}) z) :
+      (((Int.cast ∘ c) ⬝ᵥ ·) '' {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)}) z) :
     ∃ k : ℤ, z = k := by
   obtain ⟨t, ht_nonneg, hc⟩ :=
     Split.exists_nonneg_int_objective_multiple I s δ hprimitive c z hz
   obtain ⟨wz, hwz⟩ :=
     Split.exists_int_on_level I s hprimitive (Int.floor δ)
   let w : Fin n → ℝ := Int.cast ∘ wz
-  have hw_split : split_dot s.π w = (Int.floor δ : ℝ) := by
+  have hw_split : Int.realDotProduct s.π w = (Int.floor δ : ℝ) := by
     have hw_split_sum : ∑ j : Fin n, (s.π j : ℝ) * (wz j : ℝ) = (Int.floor δ : ℝ) := by
       exact_mod_cast hwz
-    simpa [w, split_dot_eq_sum] using hw_split_sum
-  have hw_mem : w ∈ {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+    simpa [w, Int.realDotProduct_eq_sum] using hw_split_sum
+  have hw_mem : w ∈ {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
     simp [hw_split]
-  have hw_obj : split_dot c w = ((t * Int.floor δ : ℤ) : ℝ) := by
+  have hw_obj : Int.realDotProduct c w = ((t * Int.floor δ : ℤ) : ℝ) := by
     -- On the rounded boundary, the proportional objective evaluates to the corresponding integer.
     calc
-      split_dot c w = (t : ℝ) * split_dot s.π w := by
+      Int.realDotProduct c w = (t : ℝ) * Int.realDotProduct s.π w := by
         simpa using Split.dot_eq_intMul_of_coeff_eq s.π c t hc w
       _ = (t : ℝ) * (Int.floor δ : ℝ) := by rw [hw_split]
       _ = ((t * Int.floor δ : ℤ) : ℝ) := by exact_mod_cast rfl
   obtain ⟨xmax, hxmax_mem, hxmax_eq⟩ := hz.1
-  have hxmax_split : split_dot c xmax = z := by
+  have hxmax_split : Int.realDotProduct c xmax = z := by
     exact hxmax_eq
   have hz_le : z ≤ ((t * Int.floor δ : ℤ) : ℝ) := by
-    -- Nonnegative proportional objectives are maximized on the boundary `split_dot s.π x = ⌊δ⌋`.
+    -- Nonnegative proportional objectives are maximized on the boundary `Int.realDotProduct s.π x = ⌊δ⌋`.
     calc
-      z = split_dot c xmax := hxmax_split.symm
-      _ = (t : ℝ) * split_dot s.π xmax := by
+      z = Int.realDotProduct c xmax := hxmax_split.symm
+      _ = (t : ℝ) * Int.realDotProduct s.π xmax := by
             simpa using Split.dot_eq_intMul_of_coeff_eq s.π c t hc xmax
       _ ≤ (t : ℝ) * (Int.floor δ : ℝ) := by
             have ht_nonneg_real : 0 ≤ (t : ℝ) := by exact_mod_cast ht_nonneg
@@ -399,7 +399,7 @@ private lemma Split.int_maximum_on_floor_halfspace
       _ = ((t * Int.floor δ : ℤ) : ℝ) := by exact_mod_cast rfl
   have hz_ge : ((t * Int.floor δ : ℤ) : ℝ) ≤ z := by
     -- The boundary lattice point attains that upper bound.
-    have hw_bound : split_dot c w ≤ z := hz.2 ⟨w, hw_mem, rfl⟩
+    have hw_bound : Int.realDotProduct c w ≤ z := hz.2 ⟨w, hw_mem, rfl⟩
     simpa [hw_obj] using hw_bound
   refine ⟨t * Int.floor δ, ?_⟩
   exact le_antisymm hz_le hz_ge
@@ -409,7 +409,7 @@ private lemma Split.floor_halfspace_is_rational_polyhedron
     (I : Finset (Fin n))
     (s : Split I)
     (δ : ℝ) :
-    is_rational_polyhedron {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+    is_rational_polyhedron {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
   let A : Matrix (Fin 1) (Fin n) ℚ := Matrix.of fun _ j ↦ s.π j
   let b : Fin 1 → ℚ := fun _ ↦ Int.floor δ
   refine is_rational_polyhedron_iff.mpr ⟨1, A, b, ?_⟩
@@ -419,12 +419,12 @@ private lemma Split.floor_halfspace_is_rational_polyhedron
     apply (mem_rational_matrix_polyhedron A b x).mpr
     intro i
     fin_cases i
-    simpa [A, b, split_dot_eq_sum, Matrix.mulVec, Matrix.map_apply, dotProduct]
+    simpa [A, b, Int.realDotProduct_eq_sum, Matrix.mulVec, Matrix.map_apply, dotProduct]
       using hx
   · intro hx
-    change split_dot s.π x ≤ (Int.floor δ : ℝ)
+    change Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)
     have hx0 := ((mem_rational_matrix_polyhedron A b x).mp hx) 0
-    simpa [A, b, split_dot_eq_sum, Matrix.mulVec, Matrix.map_apply, dotProduct]
+    simpa [A, b, Int.realDotProduct_eq_sum, Matrix.mulVec, Matrix.map_apply, dotProduct]
       using hx0
 
 /-- Every integer point of the rounded split halfspace is a
@@ -433,9 +433,9 @@ private lemma Split.integer_points_floor_halfspace_subset
     (I : Finset (Fin n))
     (s : Split I)
     (δ : ℝ) :
-    ({x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} ∩ ℤ^n) ⊆
+    ({x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} ∩ ℤ^n) ⊆
       {x : Fin n → ℝ |
-        (∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ)) ∧ split_dot s.π x ≤ δ} := by
+        (∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ)) ∧ Int.realDotProduct s.π x ≤ δ} := by
   intro x hx
   rcases (mem_integerVectors_iff_forall).mp hx.2 with hx_int
   refine ⟨?_, le_trans hx.1 (Int.floor_le δ)⟩
@@ -454,23 +454,23 @@ theorem Split.convexHull_eq_floor_halfspace
     (hprimitive : s.IsPrimitive) :
     convexHull ℝ
       {x : Fin n → ℝ |
-        (∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ)) ∧ split_dot s.π x ≤ δ} =
-      {x : Fin n → ℝ | split_dot s.π x ≤ (Int.floor δ : ℝ)} := by
+        (∀ j ∈ I, ∃ z : ℤ, x j = (z : ℝ)) ∧ Int.realDotProduct s.π x ≤ δ} =
+      {x : Fin n → ℝ | Int.realDotProduct s.π x ≤ (Int.floor δ : ℝ)} := by
   apply Set.Subset.antisymm
   · -- Every generator satisfies the rounded inequality, and convexity preserves that inclusion.
     refine convexHull_min ?_
       (by
-        simpa only [split_dot, dotProductBilin_apply_apply] using
+        simpa only [Int.realDotProduct, dotProductBilin_apply_apply] using
           convex_halfSpace_le
             (dotProductBilin ℝ ℝ (fun j ↦ (s.π j : ℝ))).isLinear (Int.floor δ : ℝ))
     intro x hx
     exact Split.dot_le_floor_of_integral_coordinates I s δ hx.1 hx.2
   · intro x hx
     let roundedHalfspace : Set (Fin n → ℝ) :=
-      {y : Fin n → ℝ | split_dot s.π y ≤ (Int.floor δ : ℝ)}
+      {y : Fin n → ℝ | Int.realDotProduct s.π y ≤ (Int.floor δ : ℝ)}
     let mixedHalfspace : Set (Fin n → ℝ) :=
       {y : Fin n → ℝ |
-        (∀ j ∈ I, ∃ z : ℤ, y j = (z : ℝ)) ∧ split_dot s.π y ≤ δ}
+        (∀ j ∈ I, ∃ z : ℤ, y j = (z : ℝ)) ∧ Int.realDotProduct s.π y ≤ δ}
     have hrounded_rational :
         is_rational_polyhedron roundedHalfspace :=
       Split.floor_halfspace_is_rational_polyhedron I s δ

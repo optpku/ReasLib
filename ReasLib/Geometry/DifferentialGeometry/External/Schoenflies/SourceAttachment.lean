@@ -732,13 +732,13 @@ theorem graph_finite : w.graph.Finite where
       _root_.Graph.vertexSet_relabelEdges]
     exact ((P.str.finite_vertexSet.subset P.str.outerGraph_le.vertexSet_mono).image
       P.src.pos).union
-      (_root_.Graph.finite_vertexSet (Q.crosscutOverlay J p s epsilon extra))
+      (_root_.Graph.Finite.finite_vertexSet (G := Q.crosscutOverlay J p s epsilon extra))
   finite_edgeSet := by
     rw [graph, _root_.Graph.edgeSet_union, outerGraph, _root_.Graph.edgeSet_map,
       _root_.Graph.edgeSet_relabelEdges]
     exact (P.str.finite_edgeSet.subset P.str.outerGraph_le.edgeSet_mono).union
-      ((_root_.Graph.finite_edgeSet
-        (Q.crosscutOverlay J p s epsilon extra)).image w.name)
+      ((_root_.Graph.Finite.finite_edgeSet
+        (G := Q.crosscutOverlay J p s epsilon extra)).image w.name)
 
 /-- The mixed graph occupies the wild outer curve, old compact core, auxiliary crosscut, and
 local grid. -/

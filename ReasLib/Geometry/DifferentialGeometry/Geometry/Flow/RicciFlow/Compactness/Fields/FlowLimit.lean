@@ -51,7 +51,6 @@ theorem FlowMetricConvergenceData.metric_convergence
   convert FlowMetricConvergenceData.metric_convergence_at (I := I) Φ R bf hsrc htgt β ψ co
     (hcarrier ht) x v w using 1
 
-
 theorem FlowMetricConvergenceData.scalar_convergence
     {X : PointedFlowSeq (I := I)}
     {P : PointedRiemannianManifold (I := I)}
@@ -169,7 +168,6 @@ theorem FlowMetricConvergenceData.ricci_convergence
   simp only [Function.comp_apply, PointedCGHMaps.compSubseq_map]
   exact FlowMetricConvergenceData.ricci_convergence_at (I := I) Φ R bf hsrc htgt β ψ cLow hcLow hbound
     hcovTail co (hcarrier ht) x v w
-
 
 theorem FlowMetricConvergenceData.ricNorm_convergence
     {X : PointedFlowSeq (I := I)}
@@ -1131,7 +1129,7 @@ theorem flowLimit_of_regularity
       co x v w htIcc).hasDerivAt hIcc
   have hsol : IsSolutionOn (I := I)
       ({ base := { metric := co.gInf } } : SolutionOn (I := I) (M := mc.limit.M) X.D) :=
-    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity
+    DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_reg
       (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime hricciCont hrm04Cont
   have hzero : co.gInf 0 = mc.limit.metric :=
     endgameCo_zero Φ₀ R bf hsrc htgt β ψ hβψ hwin gRefT B Crel Bmax hBmax

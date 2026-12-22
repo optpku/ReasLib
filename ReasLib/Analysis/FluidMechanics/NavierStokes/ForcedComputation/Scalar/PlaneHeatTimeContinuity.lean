@@ -67,10 +67,6 @@ private theorem timeMoment_integrable {b : ℝ} (hb : 0 < b) :
   simpa only [Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _), timeCore] using
     (integrable_mul_exp_neg_mul_sq (by positivity : 0 < (4 * b)⁻¹)).norm
 
-theorem product_integrable (f g : ℝ → ℝ) (hf : Integrable f) (hg : Integrable g) :
-    Integrable (fun y : Plane => f (y 0) * g (y 1)) :=
-  (volume_preserving_finTwoArrow ℝ).integrable_comp_of_integrable (hf.mul_prod hg)
-
 theorem timeEnvelope_integrable (a : ℝ) {b : ℝ} (hb : 0 < b) :
     Integrable (timeEnvelope a b) :=
   (product_integrable (timeCore b) (timeCore b) (timeCore_integrable hb)

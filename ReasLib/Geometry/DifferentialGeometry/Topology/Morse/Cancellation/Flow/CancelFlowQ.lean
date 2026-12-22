@@ -426,7 +426,7 @@ theorem qDampingCoefficient_pos {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 
       unfold bq; exact div_pos hu0 (by linarith [sq_nonneg ‖posPart c.d.hk y‖])
     have hb' : c.bq y * morseNorm n y ^ 2 = ‖negPart c.d.hk y‖ ^ 2 := by
       unfold bq; rw [hsum]; field_simp
-    have hθy := theta_mul_sq_le c.d.hr₀ y
+    have hθy := MorseNormalChart.theta_mul_sq_le_one c.d.hr₀ y
     have hy2 : 0 < morseNorm n y ^ 2 := by rw [hsum]; positivity
     have hC0 := k.qReversalWeight_nonneg y
     have hC1 := k.qReversalWeight_le_one y
@@ -804,25 +804,21 @@ section Flow
 variable {x : M} {t₀ t₁ : ℝ} (hq : ∀ s ∈ Icc t₀ t₁, k.cancellationFlow s x ∈ c.qBall')
 include hq
 
-theorem hasDerivAt_symm_cancellationFlow_q_Icc' :
-    ∀ s ∈ Icc t₀ t₁, HasDerivAt (fun s => c.d.χ.symm (k.cancellationFlow s x)) (k.qCancellationField (c.d.χ.symm (k.cancellationFlow s x))) s :=
-  k.hasDerivAt_symm_cancellationFlow_q_Icc hq
-
 theorem symm_cancellationFlow_q_sq_lt_Icc : ∀ s ∈ Icc t₀ t₁, morseNorm n (c.d.χ.symm (k.cancellationFlow s x)) ^ 2 < 3 * c.ε :=
   fun s hs => k.symm_cancellationFlow_q_sq_lt (hq s hs)
 
 theorem antitoneOn_normSq_posPart_cancellationFlow :
     AntitoneOn (fun s => ‖posPart c.d.hk (c.d.χ.symm (k.cancellationFlow s x))‖ ^ 2) (Icc t₀ t₁) :=
-  k.antitoneOn_normSq_posPart_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq)
+  k.antitoneOn_normSq_posPart_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq)
 
 theorem antitoneOn_qNormProductSq_cancellationFlow (hσ : ∀ s ∈ Icc t₀ t₁, 0 ≤ c.σ * uq c.d.hk c.hkq (c.d.χ.symm (k.cancellationFlow s x))) :
     AntitoneOn (fun s => c.qNormProductSq (c.d.χ.symm (k.cancellationFlow s x))) (Icc t₀ t₁) :=
-  k.antitoneOn_qNormProductSq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hσ
+  k.antitoneOn_qNormProductSq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hσ
 
 theorem σ_uq_nonpos_cancellationFlow (h0 : c.σ * uq c.d.hk c.hkq (c.d.χ.symm (k.cancellationFlow t₀ x)) ≤ 0) :
     ∀ s ∈ Icc t₀ t₁, c.σ * uq c.d.hk c.hkq (c.d.χ.symm (k.cancellationFlow s x)) ≤ 0 := by
   obtain ⟨Kθ, -, hKθ⟩ := c.exists_theta_le_q
-  exact k.σ_uq_nonpos_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq)
+  exact k.σ_uq_nonpos_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq)
     (fun s hs => hKθ _ (k.symm_cancellationFlow_q_sq_lt (hq s hs)).le) h0
 
 theorem σ_uq_pos_of_pos_end (hpos : 0 < c.σ * uq c.d.hk c.hkq (c.d.χ.symm (k.cancellationFlow t₁ x))) :
@@ -839,7 +835,7 @@ theorem qAxialDefect_le_cancellationFlow (hk : k.Good)
     (hQ : c.qNormProductSq (c.d.χ.symm (k.cancellationFlow t₀ x)) ≤ k.qNormProductBound) :
     ∀ s ∈ Icc t₀ t₁, c.qAxialDefect (c.d.χ.symm (k.cancellationFlow s x)) ≤ c.qAxialDefect (c.d.χ.symm (k.cancellationFlow t₀ x)) := by
   obtain ⟨Kθ, -, hKθ⟩ := c.exists_theta_le_q
-  exact k.qAxialDefect_le_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hk
+  exact k.qAxialDefect_le_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hk
     (fun s hs => hKθ _ (k.symm_cancellationFlow_q_sq_lt (hq s hs)).le) hσ hQ
 
 theorem qAxialDefect_lt_cancellationFlow (hk : k.Good)
@@ -849,7 +845,7 @@ theorem qAxialDefect_lt_cancellationFlow (hk : k.Good)
     (hlt : c.qNormProductSq (c.d.χ.symm (k.cancellationFlow s x)) < c.qNormProductSq (c.d.χ.symm (k.cancellationFlow t₀ x))) :
     c.qAxialDefect (c.d.χ.symm (k.cancellationFlow s x)) < c.qAxialDefect (c.d.χ.symm (k.cancellationFlow t₀ x)) := by
   obtain ⟨Kθ, -, hKθ⟩ := c.exists_theta_le_q
-  exact k.qAxialDefect_lt_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hk
+  exact k.qAxialDefect_lt_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hq) (k.symm_cancellationFlow_q_sq_lt_Icc hq) hk
     (fun s hs => hKθ _ (k.symm_cancellationFlow_q_sq_lt (hq s hs)).le) hσ hQ hQ0 hs hlt
 
 end Flow
@@ -857,21 +853,21 @@ end Flow
 theorem hasDerivAt_qNormProductSq_cancellationFlow {x : M} {s : ℝ} (hs : k.cancellationFlow s x ∈ c.qBall') :
     HasDerivAt (fun s => c.qNormProductSq (c.d.χ.symm (k.cancellationFlow s x))) (k.qNormProductRate (c.d.χ.symm (k.cancellationFlow s x))) s := by
   obtain ⟨ε, hε, hO⟩ := k.exists_Icc_cancellationFlow_mem_open c.isOpen_qBall' hs
-  exact k.hasDerivAt_qNormProductSq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hO) (k.symm_cancellationFlow_q_sq_lt_Icc hO)
+  exact k.hasDerivAt_qNormProductSq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hO) (k.symm_cancellationFlow_q_sq_lt_Icc hO)
     ⟨by linarith, by linarith⟩
 
 theorem hasDerivAt_normSq_posPart_cancellationFlow {x : M} {s : ℝ} (hs : k.cancellationFlow s x ∈ c.qBall') :
     HasDerivAt (fun s => ‖posPart c.d.hk (c.d.χ.symm (k.cancellationFlow s x))‖ ^ 2)
       (-(2 * k.qDampingCoefficient (c.d.χ.symm (k.cancellationFlow s x))) * ‖posPart c.d.hk (c.d.χ.symm (k.cancellationFlow s x))‖ ^ 2) s := by
   obtain ⟨ε, hε, hO⟩ := k.exists_Icc_cancellationFlow_mem_open c.isOpen_qBall' hs
-  exact k.hasDerivAt_normSq_posPart_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hO)
+  exact k.hasDerivAt_normSq_posPart_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hO)
     (k.symm_cancellationFlow_q_sq_lt_Icc hO) ⟨by linarith, by linarith⟩
 
 theorem hasDerivAt_uq_cancellationFlow {x : M} {s : ℝ} (hs : k.cancellationFlow s x ∈ c.qBall') :
     HasDerivAt (fun s => uq c.d.hk c.hkq (c.d.χ.symm (k.cancellationFlow s x)))
       (uq c.d.hk c.hkq (k.qCancellationField (c.d.χ.symm (k.cancellationFlow s x)))) s := by
   obtain ⟨ε, hε, hO⟩ := k.exists_Icc_cancellationFlow_mem_open c.isOpen_qBall' hs
-  exact k.hasDerivAt_uq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc' hO) ⟨by linarith, by linarith⟩
+  exact k.hasDerivAt_uq_qCancellationField (k.hasDerivAt_symm_cancellationFlow_q_Icc hO) ⟨by linarith, by linarith⟩
 
 def qCoordinateRegion : Set (Fin n → ℝ) :=
   {y | -(2 * k.δ) ≤ c.σ * uq c.d.hk c.hkq y ∧

@@ -72,7 +72,7 @@ def differentialsEvaluationUnit {O₁ O₂ : Sheaf J CommRingCat.{u}} (ψ : O₁
     CommRingCat.KaehlerDifferential (ψ.hom.app X) ⟶
       (relativeDifferentials ψ).val.obj X :=
   ((PresheafOfModules.sheafificationAdjunction
-      (𝟙 (ringSheaf J O₂).obj)).unit.app
+      (𝟙 (Sheaf.ringSheafOfComm O₂).obj)).unit.app
     (relativeDifferentials' ψ.hom)).app X
 
 end SheafOfModules.RingedSite.CotangentComplex.Homology

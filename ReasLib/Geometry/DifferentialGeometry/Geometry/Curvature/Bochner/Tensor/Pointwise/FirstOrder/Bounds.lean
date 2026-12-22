@@ -105,100 +105,6 @@ private lemma riemannianFiberNormSq_succ_eq_sum_slot0Curry_smoothOrthoFrame
   exact riemannianFiberNormSq_succ_eq_sum_slot0Curry_of_frame (I := I) (M := M) g s x e
     (fun k : Fin 0 => k.elim0) hreprS hreprSucc T
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] in
-private lemma tensor0S_eq_of_toModel_eq' {t : ℕ} {x : M} {T T' : Tensor0SSpace t I x}
-    (h : ∀ v : Fin t → E, Tensor0SSpace.toModel T v = Tensor0SSpace.toModel T' v) : T = T' :=
-  Tensor0SSpace.toModel_injective (ContinuousMultilinearMap.ext h)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] in
-lemma tensor00Scalar_unitZeroSec (x : M) :
-    tensor00Scalar (I := I) (M := M) x (unitZeroSec (I := I) (M := M) x) = 1 := by
-  rw [tensor00Scalar_apply (I := I) (M := M) x _ (fun k : Fin 0 => k.elim0)]
-  rw [show ((unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) : ℝ) =
-      Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) (fun k : Fin 0 => k.elim0) from rfl]
-  rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
-    ContinuousMultilinearMap.constOfIsEmpty_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] in
-lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
-    τ = tensor00Scalar (I := I) (M := M) x τ • unitZeroSec (I := I) (M := M) x := by
-  apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
-  intro v
-  rw [show v = (fun k : Fin 0 => k.elim0) from funext (fun k => k.elim0)]
-  rw [Tensor0SSpace.toModel_smul, smul_apply]
-  rw [show Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x)
-      (fun k : Fin 0 => k.elim0) = 1 from by
-    rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
-      ContinuousMultilinearMap.constOfIsEmpty_apply]]
-  rw [show Tensor0SSpace.toModel τ (fun k : Fin 0 => k.elim0) =
-      tensor00Scalar (I := I) (M := M) x τ from
-    (tensor00Scalar_apply (I := I) (M := M) x τ (fun k : Fin 0 => k.elim0)).symm]
-  rw [smul_eq_mul, mul_one]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] in
-lemma tensor0SAsRS_unit_recover (t : ℕ) (x : M) (W : TensorRSSpace 0 t I x) :
-    tensor0SToTensorRS (I := I) (M := M) x
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-          (unitZeroSec (I := I) (M := M) x)) = W := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
-  intro τ
-  rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
-        tensor0SToTensorRS (I := I) (M := M) x
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-            (unitZeroSec (I := I) (M := M) x))) τ =
-      tensor00Scalar (I := I) (M := M) x τ •
-        ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
-          (unitZeroSec (I := I) (M := M) x)) from
-    tensor0SAsRS_apply (I := I) (M := M) x _ τ]
-  conv_rhs => rw [tensor0S_zero_span (I := I) (M := M) x τ]
-  rw [ContinuousLinearMap.map_smul]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-lemma tensor0SAsRS_sub (t : ℕ) (x : M) (C D : Tensor0SSpace t I x) :
-    tensor0SToTensorRS (I := I) (M := M) x (C - D) =
-      tensor0SToTensorRS (I := I) (M := M) x C - tensor0SToTensorRS (I := I) (M := M) x D := by
-  have h : (tensor0SToTensorRS (I := I) (M := M) x (C - D) :
-        Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) =
-      (tensor0SToTensorRS (I := I) (M := M) x C :
-        Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) -
-        (tensor0SToTensorRS (I := I) (M := M) x D :
-          Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) := by
-    apply ContinuousLinearMap.ext
-    intro τ
-    change tensor00Scalar (I := I) (M := M) x τ • (C - D) =
-      tensor00Scalar (I := I) (M := M) x τ • C - tensor00Scalar (I := I) (M := M) x τ • D
-    apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
-    intro v
-    rw [Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_sub,
-      Tensor0SSpace.toModel_smul, Tensor0SSpace.toModel_smul]
-    simp only [smul_apply, sub_apply,
-      smul_eq_mul]
-    ring
-  exact h
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] in
-private lemma tensor0SAsRS_add' (t : ℕ) (x : M) (C D : Tensor0SSpace t I x) :
-    tensor0SToTensorRS (I := I) (M := M) x (C + D) =
-      tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D := by
-  have h : (tensor0SToTensorRS (I := I) (M := M) x (C + D) :
-        Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) =
-      (tensor0SToTensorRS (I := I) (M := M) x C :
-        Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) +
-        (tensor0SToTensorRS (I := I) (M := M) x D :
-          Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x) := by
-    apply ContinuousLinearMap.ext
-    intro τ
-    change tensor00Scalar (I := I) (M := M) x τ • (C + D) =
-      tensor00Scalar (I := I) (M := M) x τ • C + tensor00Scalar (I := I) (M := M) x τ • D
-    rw [smul_add]
-  exact h
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] in
 private lemma tensor0SAsRS_sum' {ι : Type*} (s_dummy : Finset ι) (t : ℕ) (x : M)
@@ -436,7 +342,7 @@ private lemma slot0Curry_secondCovDeriv_sub_eq_commutatorSum
             (unitZeroSec (I := I) (M := M) x)) (X x) =
       secondCovDerivCommutatorSum (I := I) (M := M) g s S V X x := by
   classical
-  apply tensor0S_eq_of_toModel_eq' (I := I) (M := M)
+  apply Internal.tensor0S_eq_of_toModel_eq (I := I) (M := M)
   intro m
   rw [Tensor0SSpace.toModel_sub]
   rw [secondCovDerivCommutatorSum]
@@ -467,7 +373,9 @@ private lemma wrap_carrierSevenInner_eq
           (fun y : M => S.toSection y) x := by
   rw [secondCovDerivCommutatorSum]
   rw [tensor0SAsRS_sub, tensor0SAsRS_sub, tensor0SAsRS_sub,
-    tensor0SAsRS_add', tensor0SAsRS_add', tensor0SAsRS_add']
+    TensorMetric.Internal.tensor0SToTensorRS_add,
+    TensorMetric.Internal.tensor0SToTensorRS_add,
+    TensorMetric.Internal.tensor0SToTensorRS_add]
   rw [tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover,
     tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover, tensor0SAsRS_unit_recover,
     tensor0SAsRS_unit_recover]
@@ -884,7 +792,7 @@ lemma nablaTensorCurvSec_tensorRSCov_unitEval
   rw [nablaTensorCurvSec_def, nablaTensor0SCurv_def]
   rw [sub_apply, sub_apply, sub_apply]
   refine congrArg₂ HSub.hSub (congrArg₂ HSub.hSub (congrArg₂ HSub.hSub ?_ ?_) ?_) ?_
-  · have h1 := covDeriv_unit_eval_eq (I := I) (M := M) g s Rsec x (X x)
+  · have h1 := Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g s Rsec x (X x)
     have hRsec_app : ∀ b, Rsec b = riemannSec (tensorCov (I := I) g 0 s)
         (fun b' => Y b') (fun b' => Z b') (fun b' => τ b') b := fun b => rfl
     simp only [hRsec_app] at h1

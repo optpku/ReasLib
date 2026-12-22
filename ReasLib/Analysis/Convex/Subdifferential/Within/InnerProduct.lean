@@ -25,7 +25,7 @@ open Set InnerProductSpace
 
 /-- The vector support set is the Riesz-map preimage of the continuous-dual within support set.
 Completeness is not needed in this direction. -/
-@[expose] def innerProductSubdifferentialWithinAt {E : Type*}
+def innerProductSubdifferentialWithinAt {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (f : E → ℝ) (s : Set E) (x : E) : Set E :=
   (toDualMap ℝ E) ⁻¹' subdifferentialWithinAt f s x

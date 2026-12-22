@@ -91,7 +91,8 @@ lemma piCongrLeft_orderEmb_eq_restrict [LinearOrder I] [MeasurableSpace E]
   change (Equiv.piCongrLeft (fun _ : J ↦ E) (J.orderIsoOfFin rfl).toEquiv)
       (fun k ↦ y (J.orderEmbOfFin rfl k)) ((J.orderIsoOfFin rfl).toEquiv i) =
     J.restrict y ((J.orderIsoOfFin rfl).toEquiv i)
-  rw [Equiv.piCongrLeft_apply_apply] <;> rfl
+  rw [Equiv.piCongrLeft_apply_apply]
+  rfl
 
 section CoordinateRestriction
 

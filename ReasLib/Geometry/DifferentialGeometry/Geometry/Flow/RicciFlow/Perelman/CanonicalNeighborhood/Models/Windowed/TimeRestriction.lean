@@ -70,10 +70,10 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
   have htimes : Set.Icc (-modelDepth eps) 0 ⊆ Set.Icc (-modelDepth delta) 0 :=
     Set.Icc_subset_Icc (by linarith) le_rfl
   have hball : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius eps) ⊆
+      W.model.basepoint (Real.invSqrt eps) ⊆
         riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius delta) :=
-    riemannianClosedBallOf_mono _ _ (modelRadius_anti W.eps_pos hde)
+          W.model.basepoint (Real.invSqrt delta) :=
+    riemannianClosedBallOf_mono _ _ (Real.invSqrt_anti W.eps_pos hde)
   refine
     { eps_pos := heps
       eps_lt_one := he
@@ -102,8 +102,8 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     intro s hs
     exact W.window_mem ⟨by linarith [hs.1], hs.2⟩
   · exact (riemannianClosedBallOf_mono _ _
-      (show modelRadius eps + 1 ≤ modelRadius delta + 1 by
-        linarith [modelRadius_anti W.eps_pos hde])).trans W.buffered_ball
+      (show Real.invSqrt eps + 1 ≤ Real.invSqrt delta + 1 by
+        linarith [Real.invSqrt_anti W.eps_pos hde])).trans W.buffered_ball
   · intro k s hs y hy v
     rcases hde.eq_or_lt with heq | hlt
     · subst eps
@@ -136,13 +136,24 @@ def WindowedModelWitness.monoOfRegular {D : RealTimeInterval}
     exact (hpull.sub hmodel).congr (fun a _ => W.comparison.jet_zero a y v)
   · intro s hs y hy v
     obtain ⟨hl, hu⟩ := W.comparison.equivalence s (htimes hs) y (hball hy) v
-    have hn := inner_self_nonneg (I := I3) (W.model.S.base.metric s) y v
+    have hn := metric_inner_self_nonneg (I := I3) (W.model.S.base.metric s) y v
     constructor <;> nlinarith
   · intro a b hab s hs y hy
     exact (W.comparison.close a b (hab.trans (modelOrder_anti W.eps_pos hde))
       s (htimes hs) y (hball hy)).trans hde
   · exact (riemannianBallOf_mono _ _
-      (sub_le_sub_right (modelRadius_anti W.eps_pos hde) 1)).trans W.source_capture
+      (sub_le_sub_right (Real.invSqrt_anti W.eps_pos hde) 1)).trans W.source_capture
+
+theorem orientedWitness_mono_of_regular {D : RealTimeInterval}
+    {S : SolutionOn (I := I3) (M := M) D}
+    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
+    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1) {x : M} {t : ℝ}
+    (hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
+      parabolicTime t (S.scalar t x) s ∈ D.regular)
+    (hw : OrientedWitness S o delta kappa x t) :
+    OrientedWitness S o eps kappa x t := by
+  obtain ⟨W, oN, hO⟩ := hw
+  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
 
 theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closed 0 T hT))
@@ -150,21 +161,18 @@ theorem orientedWitness_mono_closed {T : ℝ} {hT : 0 ≤ T}
     {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
     {x : M} {t : ℝ} (hw : OrientedWitness S o delta kappa x t) :
     OrientedWitness S o eps kappa x t := by
-  obtain ⟨W, oN, hO⟩ := hw
+  refine orientedWitness_mono_of_regular hS o hde he ?_ hw
+  obtain ⟨W, -⟩ := hw
   have hstart : 0 ≤ t - (delta * S.scalar t x)⁻¹ := by
     exact (W.window_mem ⟨le_rfl, sub_le_self _
       (inv_nonneg.mpr (mul_nonneg W.eps_pos.le W.scalar_pos.le))⟩).1
   have hstart' : 0 ≤ t + (-modelDepth delta) / S.scalar t x := by
     simpa only [modelDepth, mul_inv, div_eq_mul_inv, neg_mul, sub_eq_add_neg] using hstart
-  have hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
-      parabolicTime t (S.scalar t x) s ∈
-        (RealTimeInterval.closed 0 T hT).regular := by
-    intro s hs
-    have hl := div_lt_div_of_pos_right hs.1 W.scalar_pos
-    have hr := div_neg_of_neg_of_pos hs.2 W.scalar_pos
-    have ht := W.time_mem.2
-    exact ⟨by change 0 < t + s / S.scalar t x; linarith,
-      by change t + s / S.scalar t x < T; linarith⟩
-  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
+  intro s hs
+  have hl := div_lt_div_of_pos_right hs.1 W.scalar_pos
+  have hr := div_neg_of_neg_of_pos hs.2 W.scalar_pos
+  have ht := W.time_mem.2
+  exact ⟨by change 0 < t + s / S.scalar t x; linarith,
+    by change t + s / S.scalar t x < T; linarith⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def cuttingAnnulus (L δ : ℝ) : Opens E3 :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth δ},
@@ -45,7 +45,7 @@ def cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool
 theorem cuttingAnnulusCylinderMap_val {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
     (cuttingAnnulusCylinderMap hL hδ b x).val =
-      ((cuttingAnnulusCollar hL x).1, cuttingSign b + cuttingSign b * (‖x.val‖ - L)) := rfl
+      ((cuttingAnnulusCollar hL x).1, Bool.realSign b + Bool.realSign b * (‖x.val‖ - L)) := rfl
 
 theorem contMDiff_cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ) (b : Bool) :
     ContMDiff (𝓡 3) IC ∞ (cuttingAnnulusCylinderMap hL hδ b) := by
@@ -64,7 +64,7 @@ theorem contMDiff_cuttingAnnulusCylinderMap {L δ : ℝ} (hL : 0 < L) (hδ : 0 <
   exact hang.prodMk (contMDiff_const.add (contMDiff_const.mul (hn.sub contMDiff_const)))
 
 def cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) (q : bufferedCylinder δ) : E3 :=
-  (L + cuttingSign b * q.val.2 - 1) • q.val.1.val
+  (L + Bool.realSign b * q.val.2 - 1) • q.val.1.val
 
 theorem contMDiff_cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) :
     ContMDiff IC (𝓡 3) ∞ (cuttingCylinderRadialMap L δ b) := by
@@ -75,14 +75,14 @@ theorem contMDiff_cuttingCylinderRadialMap (L δ : ℝ) (b : Bool) :
 theorem cuttingCylinderRadialMap_annulus {L δ : ℝ} (hL : 0 < L) (hδ : 0 < δ)
     (b : Bool) (x : cuttingAnnulus L δ) :
     cuttingCylinderRadialMap L δ b (cuttingAnnulusCylinderMap hL hδ b x) = x.val := by
-  change (L + cuttingSign b * (cuttingSign b + cuttingSign b * (‖x.val‖ - L)) - 1) •
+  change (L + Bool.realSign b * (Bool.realSign b + Bool.realSign b * (‖x.val‖ - L)) - 1) •
     (cuttingAnnulusCollar hL x).1.val = x.val
-  have he : L + cuttingSign b * (cuttingSign b + cuttingSign b * (‖x.val‖ - L)) - 1 =
+  have he : L + Bool.realSign b * (Bool.realSign b + Bool.realSign b * (‖x.val‖ - L)) - 1 =
       L + (cuttingAnnulusCollar hL x).2.val := by
     rw [cuttingAnnulusCollar_radius]
     calc
-      _ = L + cuttingSign b ^ 2 + cuttingSign b ^ 2 * (‖x.val‖ - L) - 1 := by ring
-      _ = _ := by rw [cuttingSign_sq]; ring
+      _ = L + Bool.realSign b ^ 2 + Bool.realSign b ^ 2 * (‖x.val‖ - L) - 1 := by ring
+      _ = _ := by rw [Bool.realSign_sq]; ring
   rw [he]
   exact cuttingAnnulusCollar_radial hL x
 

@@ -49,7 +49,7 @@ theorem fenchelPairing_iSup_restrict {n : Nat}
         simpa [concaveDomain, bot_lt_iff_ne_bot] using hxStar
       have hfx_ne_bot : f x.1 ≠ (⊥ : EReal) := hf x.1
       have hterm : concaveConjugateOnDomain g x.1 - f x.1 = (⊥ : EReal) := by
-        simpa [hbot] using (EReal.bot_sub hfx_ne_bot)
+        simp [hbot]
       rw [hterm]
       exact bot_le
   · refine iSup_le ?_
@@ -86,7 +86,7 @@ theorem fenchelPairing_iInf_restrict {n : Nat}
       have hgy_ne_top : g y.1 ≠ (⊤ : EReal) := by
         intro hgy_top
         have hneg_ne_bot : -g y.1 ≠ (⊥ : EReal) := hg y.1
-        exact hneg_ne_bot (by simpa [hgy_top])
+        exact hneg_ne_bot (by simp [hgy_top])
       have hterm : convexConjugateOnDomain f y.1 - g y.1 = (⊤ : EReal) := by
         simpa [htop] using (EReal.top_sub hgy_ne_top)
       rw [hterm]

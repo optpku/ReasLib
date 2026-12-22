@@ -45,20 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private lemma riemRiemannianFiberNormSq_iteratedCovGrad_neg
-    (g : SmoothRiemannianMetric I M) (r s i : ℕ)
-    (Φ : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i (-Φ)).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-        ((iteratedCovGrad (I := I) g r s i Φ).toSection x) := by
-  rw [iteratedCovGrad_neg]
-  change riemannianFiberNormSq (I := I) (M := M) g r (s + i) x
-      (-((iteratedCovGrad (I := I) g r s i Φ).toSection x)) = _
-  exact DifferentialGeometry.TensorMetric.riemannianFiberNormSq_neg (I := I) (M := M) g r (s + i) x _
-
 omit [SigmaCompactSpace M] in
 private lemma riemPass_riemannianFiberNormSq
     (hDim : Module.finrank ℝ E = 3)
@@ -122,7 +108,8 @@ private lemma riemPass_riemannianFiberNormSq
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i Y).toSection x) := by
         rw [hpass]
-        exact riemRiemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g 2 4 i Y x
+        exact Analysis.Spectral.Internal.riemannianFiberNormSq_iteratedCovGrad_neg
+          (I := I) (M := M) g 2 4 i Y x
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x
           ((iteratedCovGrad (I := I) g 2 4 i X).toSection x) := hperm
     _ = riemannianFiberNormSq (I := I) (M := M) g 2 (4 + i) x

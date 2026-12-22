@@ -83,7 +83,7 @@ noncomputable def globalSectionAction
     (LinearMap.lsmul (O.obj.obj U) (M.val.obj U) (ExtendedCech.sectionValue s U))
   val.naturality {U V} g := by
     ext x
-    have hs : (ringSheaf J O).obj.map g (ExtendedCech.sectionValue s U) =
+    have hs : (Sheaf.ringSheafOfComm O).obj.map g (ExtendedCech.sectionValue s U) =
         ExtendedCech.sectionValue s V := PresheafOfModules.sections_property s g
     exact hs ▸ (M.val.map_smul g (ExtendedCech.sectionValue s U) x).symm
 

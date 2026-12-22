@@ -274,7 +274,7 @@ public theorem Supermartingale.exists_integrable_bound_predictablePart
   have hM0 : M 0 = X 0 := by
     -- At time `0`, the predictable part vanishes.
     ext ω
-    simp [M, martingalePart, predictablePart_zero]
+    simp [M]
   have hA_int : ∀ n, Integrable (A n) μ := by
     intro n
     -- Each deterministic predictable value is a finite sum of conditional expectations.
@@ -283,7 +283,7 @@ public theorem Supermartingale.exists_integrable_bound_predictablePart
         (fun ω ↦ ∑ i ∈ Finset.range n, μ[X (i + 1) - X i | ℱ i] ω) by
       ext ω
       simp [Finset.sum_apply]]
-    exact integrable_finset_sum (Finset.range n) fun i _ ↦ (integrable_condExp : Integrable
+    exact integrable_finsetSum (Finset.range n) fun i _ ↦ (integrable_condExp : Integrable
       (μ[X (i + 1) - X i | ℱ i]) μ)
   have hB_int : ∀ n, Integrable (fun ω ↦ -A n ω) μ := by
     intro n

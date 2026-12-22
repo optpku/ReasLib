@@ -29,52 +29,6 @@ open scoped Matrix Topology Nat ContDiff
 
 namespace DFP.FirstLeg
 
-/-- Every entry of the canceled first-leg output metric is real analytic at the common base
-point. -/
-theorem outputMetricEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
-    (fun x : ℝ × ℝ × ℝ ↦ outputMetric x.1 x.2.1 x.2.2 i j) (0, 2, 1) := by
-  have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
-  have hp : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.2.1) (0, 2, 1) :=
-    analyticAt_fst.comp analyticAt_snd
-  have hh : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.2.2) (0, 2, 1) :=
-    analyticAt_snd.comp analyticAt_snd
-  fin_cases i
-  · fin_cases j
-    · unfold outputMetric
-      dsimp
-      fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-    · unfold outputMetric
-      dsimp
-      fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-  · fin_cases j
-    · unfold outputMetric
-      dsimp
-      fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-    · unfold outputMetric
-      dsimp
-      fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-
-/-- Every coordinate of the canceled first-leg output gradient is real analytic at the common
-base point. -/
-theorem outputGradientEntry_analyticAt (i : Fin 2) : AnalyticAt ℝ
-    (fun x : ℝ × ℝ × ℝ ↦ outputGradient x.1 x.2.1 x.2.2 i) (0, 2, 1) := by
-  have hε : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.1) (0, 2, 1) := analyticAt_fst
-  have hp : AnalyticAt ℝ (fun x : ℝ × ℝ × ℝ ↦ x.2.1) (0, 2, 1) :=
-    analyticAt_fst.comp analyticAt_snd
-  fin_cases i
-  · unfold outputGradient
-    dsimp
-    fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-  · unfold outputGradient
-    dsimp
-    fun_prop (disch := norm_num) [Prod.fst, Prod.snd]
-
-/-- The upper-triangular entries of the first-leg output metric. -/
-private def metricEntriesForAnalyticity (x : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
-  (outputMetric x.1 x.2.1 x.2.2 0 0,
-    outputMetric x.1 x.2.1 x.2.2 0 1,
-    outputMetric x.1 x.2.1 x.2.2 1 1)
-
 /-- The entries `(0, 0)`, `(0, 1)`, and `(1, 1)` of the canceled first-leg output
 metric are jointly real analytic at `(0, 2, 1)`. -/
 theorem outputMetricTriple_analyticAt :
@@ -87,25 +41,6 @@ theorem outputMetricTriple_analyticAt :
   exact (outputMetricEntry_analyticAt 0 0).prod
     ((outputMetricEntry_analyticAt 0 1).prod
       (outputMetricEntry_analyticAt 1 1))
-
-/-- The first-leg output metric has entry triple `(0, 0, 1)` at `(0, 2, 1)`. -/
-private lemma metricEntriesForAnalyticity_base :
-    metricEntriesForAnalyticity (0, 2, 1) = ((0, 0, 1) : ℝ × ℝ × ℝ) := by
-  norm_num [metricEntriesForAnalyticity, outputMetric]
-
-/-- Every entry of the canonical first-leg eigenframe is real analytic at the common base
-point. -/
-theorem frameEntry_analyticAt (i j : Fin 2) : AnalyticAt ℝ
-    (fun x : ℝ × ℝ × ℝ ↦ frame x.1 x.2.1 x.2.2 i j) (0, 2, 1) := by
-  have houter := RealSymmetric2.analyticOnNhd_frame i j
-    ((0, 0, 1) : ℝ × ℝ × ℝ) RealSymmetric2.diag_mem_lowChart
-  rw [← metricEntriesForAnalyticity_base] at houter
-  have hmetric : AnalyticAt ℝ metricEntriesForAnalyticity (0, 2, 1) :=
-    outputMetricTriple_analyticAt
-  have hcomp := houter.comp hmetric
-  apply hcomp.congr
-  filter_upwards [] with x
-  rfl
 
 /-- The complete pair of first-leg gradient coordinates in the canonical frame is real analytic
 at the common base point. -/

@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Schauder.Holder.Basic
 
 noncomputable section
 
-
 open Filter Set Topology
 open scoped NNReal
 
@@ -81,7 +80,7 @@ theorem arzela_ascoli_subseq_tendsto_locally_uniformly_of_locally_holderOnWith
   have hequi : Equicontinuous f :=
     equicontinuous_of_locally_holderOnWith f hr hholder
   let fc : Nat → C(X, F) := fun n => ⟨f n, hequi.continuous n⟩
-  rcases arzela_ascoli_subseq_tendsto_locally_uniformly fc hequi hbdd with
+  rcases CheegerGromovCompactness.arzelaAscoli_subseq_vec fc hequi hbdd with
     ⟨phi, g, hphi, hconv⟩
   refine ⟨phi, g, hphi, g.continuous, ?_⟩
   intro K hK

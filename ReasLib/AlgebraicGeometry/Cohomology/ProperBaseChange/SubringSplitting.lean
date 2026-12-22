@@ -45,7 +45,8 @@ lemma IsAIC.isLocalization_away (a : IsAIC S) (x : S) {y : K} (m : y ∈ T) (e :
   [sub_mem, *]) : Away x T := let φ := Localization.awayLift _ x (.of_mul_eq_one y e)
   .mk _ (.of_mul_eq_one ⟨y, m⟩ (Subtype.ext e)) (H ((a.of_isLocalization (.powers x)).of_surjective
   φ.rangeRestrict_surjective) (⟨_, lift_eq x _ ⟨·, ·⟩⟩) ⟨invSelf x, (lift_mk'_spec ..).2 e.symm⟩ ·.2
-  |>.elim (by peel surj x ·; ext; simpa [·, φ] using! congr(φ $this))) (by rintro ⟨⟩ ⟨⟩ ⟨⟩; simp)
+  |>.elim (fun z hz ↦ (surj x z).imp fun _ h ↦ h.imp fun _ h ↦ by
+    ext; simpa [hz, φ] using! congr(φ $h))) (by rintro ⟨⟩ ⟨⟩ ⟨⟩; simp)
 
 /-- Let K be algebraically closed, divisibility in D total, ℓ ∈ D^× prime, B in
 `aicSubrings` γ not a valuation ring of K. There are B₁, B₂ ⊋ B generating B₃, all in

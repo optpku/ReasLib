@@ -43,7 +43,7 @@ theorem isPolyhedralConvexSet_cone {m : ℕ} {T : Set (Fin m → ℝ)} (hT : T.F
   refine ⟨Fin k, inferInstance, A, 0, ?_⟩
   rw [cone_eq_pointedConeHull, hA]
   ext x
-  simp only [Set.mem_iInter, Set.mem_setOf_eq, mem_primal_feasible_region_iff]
+  simp only [Set.mem_iInter, Set.mem_ofPred_eq, mem_primal_feasible_region_iff]
   exact forall_congr' fun i => by simp [Matrix.mulVec, dotProduct_comm]
 
 /-- A mixed convex hull of finitely many generators is polyhedral. -/

@@ -64,8 +64,8 @@ theorem startup_bundle_with_flow {L ν : ℝ} (hL : 0 < L) (hν : 0 ≤ ν)
       ∃ Φ : ℝ → Space → Space,
         IsMaterialFlow L (fun y => W y.2) Φ ∧
         IsMaterialFlow L (rampVelocity startupRamp W)
-          (fun t x => Φ (accumulatedClock startupRamp t) x) ∧
-        ∀ x O, Reaches (fun t => Φ (accumulatedClock startupRamp t) x) O ↔
+          (fun t x => Φ (intervalIntegral.fromZero startupRamp t) x) ∧
+        ∀ x O, Reaches (fun t => Φ (intervalIntegral.fromZero startupRamp t) x) O ↔
           Reaches (fun t => Φ t x) O :=
   ⟨startup_bundle hL hν hW hp hd hm, startup_materialFlow hL hW hp⟩
 

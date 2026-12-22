@@ -15,6 +15,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Bounds.RicciOper
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import Mathlib.Topology.Compactification.OnePoint.Basic
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.RicciDifference
 
 noncomputable section
 
@@ -166,7 +167,6 @@ private theorem abs_metricScalarAt_sub_bound_on_chart
       ring
     _ ≤ (nR ^ 2 * Ct + 1) * S := by nlinarith
 
-
 theorem exists_abs_metricScalarAt_sub_le
     (gRef : SmoothRiemannianMetric I M)
     {K : Set M} (hK : IsCompact K)
@@ -228,7 +228,6 @@ theorem exists_abs_metricScalarAt_sub_le
   exact hloc.trans <| mul_le_mul_of_nonneg_right
     (hCαle.trans (le_add_of_nonneg_right zero_le_one)) hD0
 
-
 end DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -251,34 +250,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-local instance compactScalarConvergenceOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
-local instance compactScalarConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
-
-omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] in
-private theorem compactScalar_inner_abs (g : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    |g.inner x v w| ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by
-  let D := (tangentMetricData (I := I) g x).metric
-  let _ : InnerProductSpace.Core ℝ (TangentSpace I x) := D.toCore
-  let _ : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup ℝ (TangentSpace I x) _ _ _ D.toCore
-  let _ : InnerProductSpace ℝ (TangentSpace I x) :=
-    @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
-  have hi (a b : TangentSpace I x) : g.inner x a b = inner ℝ a b := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
-    exact (MetricFiberData.toCore_inner D a b).symm
-  simp only [hi, real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
-  exact abs_real_inner_le_norm v w
-
-private theorem compactScalar_diagonal_sum {Idx : Type*} [Fintype Idx]
-    [DecidableEq Idx] (mu : Idx → ℝ) (i : Idx) (f : Idx → ℝ) :
-    (∑ j, diagonalInvMetric mu i j * f j) = mu i * f i := by
-  simp [diagonalInvMetric]
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 private theorem compactScalar_trace_diagonal {Idx : Type*} [Fintype Idx]
     [DecidableEq Idx] (g : SmoothRiemannianMetric I M) {x : M}
@@ -290,41 +262,7 @@ private theorem compactScalar_trace_diagonal {Idx : Type*} [Fintype Idx]
       (metricRicciAt (I := I) g x)]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp_rw [metricRicciAt_apply_eq_ricciTensor]
-  exact compactScalar_diagonal_sum mu i (fun j => ricciTensor (I := I) g x (b i) (b j))
-
-omit [BoundarylessManifold I M] in
-private theorem compactScalar_equivalent_two
-    (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
-    (hsmall : (Module.finrank ℝ E : ℝ) * delta ≤ 1 / 2)
-    (hzero : metricDerivNorm (I := I) 0 h g g x ≤ delta) :
-    MetricUniformEquivalentOn (I := I) {x} g h 2 := by
-  have hquad (v : TangentSpace I x) :
-      |h.inner x v v - g.inner x v v| ≤ (1 / 2 : ℝ) * g.inner x v v := by
-    have ht := metricQuadFormDiff_le_metricDerivNorm (I := I) h g g x v
-    have hc : (Module.finrank ℝ E : ℝ) * metricDerivNorm (I := I) 0 h g g x ≤
-        1 / 2 :=
-      (mul_le_mul_of_nonneg_left hzero (Nat.cast_nonneg _)).trans hsmall
-    exact ht.trans (mul_le_mul_of_nonneg_right hc
-      (DifferentialGeometry.metric_inner_self_nonneg g x v))
-  have ht := metricUniformEquivalentOn_of_quadFormDiff (I := I)
-    (K := {x}) (g := g) (h := h) (δ := 1 / 2) (by norm_num) (by norm_num)
-    (fun y hy v => by
-      rcases Set.mem_singleton_iff.mp hy with rfl
-      exact hquad v)
-  norm_num at ht
-  exact ht
-
-omit [BoundarylessManifold I M] in
-private theorem compactScalar_derivNorm_succ
-    (g h : SmoothRiemannianMetric I M) (x : M) (a : ℕ) :
-    metricDerivNorm (I := I) (a + 1) h g g x =
-      metricCovDerivNorm (I := I) (a + 1) h g x := by
-  unfold metricDerivNorm metricDiffCovDerivAt
-  rw [covDeriv_self_succ]
-  change Real.sqrt (normSq0S (I := I) g x (a + 1 + 2)
-    (CheegerGromovCompactness.metricCovDeriv (I := I) h g (a + 1) x - 0)) = _
-  rw [sub_zero]
-  rfl
+  exact Tensor0SBundle.Internal.sum_diagonalInvMetric_mul mu i (fun j => ricciTensor (I := I) g x (b i) (b j))
 
 private theorem compactScalar_ricci_unit_difference
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
@@ -337,10 +275,10 @@ private theorem compactScalar_ricci_unit_difference
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 0]
+    rw [← Internal.metricRicciDifference_derivNorm_succ g h x 0]
     exact hjet 1 (by norm_num)
   have h2 : metricCovDerivNorm (I := I) 2 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 1]
+    rw [← Internal.metricRicciDifference_derivNorm_succ g h x 1]
     exact hjet 2 (by norm_num)
   have hsplit : ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
@@ -357,7 +295,7 @@ private theorem compactScalar_ricci_unit_difference
     have hbi : g.inner x (b i) (b i) = 1 := by simpa only [ite_true] using hb i i
     have hr := riemannOp_difference_le_metric_jets heq h1 h2 (b i) v v
     simp only [hbi, hv, Real.sqrt_one, mul_one] at hr
-    have hc := compactScalar_inner_abs g x
+    have hc := Geometry.Riemannian.abs_inner_le_sqrt_mul_sqrt g x
       ((ricciEndo (I := I) h x v v - ricciEndo (I := I) g x v v) (b i)) (b i)
     rw [hbi, Real.sqrt_one, mul_one] at hc
     change |g.inner x
@@ -389,7 +327,7 @@ theorem metricScalar_difference_le_relative_two_jets
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have heq := compactScalar_equivalent_two g h x hsmall (hjet 0 (by norm_num))
+  have heq := Internal.metricRicciDifference_equivalent_two g h x hsmall (hjet 0 (by norm_num))
   obtain ⟨mu, b, hginv, hhinv, hmu0, hmu2⟩ :=
     exists_diagInv_of_metricUniformEquivalentOn (I := I) heq (Set.mem_singleton x)
   have hgi : MetricInverseInBasis (I := I) g x b
@@ -398,7 +336,7 @@ theorem metricScalar_difference_le_relative_two_jets
   have hb (i j : Fin (Module.finrank ℝ (TangentSpace I x))) :
       g.inner x (b i) (b j) = if i = j then (1 : ℝ) else 0 := by
     have ht := (hgi i j).1
-    rw [compactScalar_diagonal_sum] at ht
+    rw [Tensor0SBundle.Internal.sum_diagonalInvMetric_mul] at ht
     simpa using ht
   have hbii (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       g.inner x (b i) (b i) = 1 := by
@@ -406,7 +344,7 @@ theorem metricScalar_difference_le_relative_two_jets
   have hmu (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       mu i * h.inner x (b i) (b i) = 1 := by
     have ht := (hhi i i).1
-    rw [compactScalar_diagonal_sum] at ht
+    rw [Tensor0SBundle.Internal.sum_diagonalInvMetric_mul] at ht
     simpa using ht
   have hmuerr (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       |mu i - 1| ≤ 2 * n * delta := by

@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/ExpandingGateGeometry.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Algebra.Order.Ring.Abs
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Detector.ExpandingAddresses
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Model
 
@@ -21,16 +22,6 @@ def gateCenter (S T : ℝ) (k target : ℕ) (terminal : Bool)
     -(1 - θ₁) * S + (θ₁ - θ₃) * (-((k : ℝ) + 2) * S) +
       θ₃ * (if terminal then T else -T)]
 
-theorem natural_spacing {a b : ℕ} (hab : a ≠ b) :
-    1 ≤ |(a : ℝ) - b| := by
-  rcases lt_or_gt_of_ne hab with h | h
-  · have hs : (a : ℝ) + 1 ≤ b := by exact_mod_cast Nat.add_one_le_iff.mpr h
-    rw [abs_of_nonpos (by linarith)]
-    linarith
-  · have hs : (b : ℝ) + 1 ≤ a := by exact_mod_cast Nat.add_one_le_iff.mpr h
-    rw [abs_of_nonneg (by linarith)]
-    linarith
-
 theorem gateCenter_initial (S T : ℝ) (k target : ℕ) (terminal : Bool) :
     gateCenter S T k target terminal 0 0 0 = ![S * k, -S] := by
   simp [gateCenter]
@@ -47,8 +38,8 @@ theorem gateCenter_separated {S T : ℝ} (hS : 0 ≤ S) (hST : S ≤ T)
       (θ₁ = 1 ∧ θ₂ = 1)) :
     ∃ j : Fin 2, S ≤ |gateCenter S T a a' ha θ₁ θ₂ θ₃ j -
       gateCenter S T b b' hb θ₁ θ₂ θ₃ j| := by
-  have hs := natural_spacing hab
-  have ht := natural_spacing htarget
+  have hs := Nat.one_le_abs_cast_sub_cast hab
+  have ht := Nat.one_le_abs_cast_sub_cast htarget
   rcases hslot with h | h | h
   · refine ⟨0, ?_⟩
     simp only [gateCenter, Matrix.cons_val_zero, h.1, sub_zero, zero_mul, add_zero,

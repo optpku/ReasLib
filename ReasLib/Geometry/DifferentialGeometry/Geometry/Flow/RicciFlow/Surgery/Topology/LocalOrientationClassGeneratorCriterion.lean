@@ -36,7 +36,8 @@ theorem injective_zsmul_iff_apply_ne_zero (e : A ≃ₗ[ℤ] ℤ) (c : A) :
 
 theorem bijective_zsmul_iff_apply_eq_one_or_eq_neg_one (e : A ≃ₗ[ℤ] ℤ) (c : A) :
     Function.Bijective (fun z : ℤ => z • c) ↔ e c = 1 ∨ e c = -1 := by
-  rw [← isUnit_apply_iff_bijective_zsmul e c, Int.isUnit_iff]
+  rw [← DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt e c,
+    Int.isUnit_iff]
 
 theorem bijective_zsmul_iff_exists_dualBasis (c : A) :
     Function.Bijective (fun z : ℤ => z • c) ↔

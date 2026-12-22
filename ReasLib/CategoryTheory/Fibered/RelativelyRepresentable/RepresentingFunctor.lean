@@ -27,7 +27,7 @@ universe u v w vS
 
 namespace CategoryTheory
 
-open Functor Opposite
+open _root_.CategoryTheory.Functor Opposite
 open scoped Bicategory
 
 variable {C : Type u} [Category.{v} C]

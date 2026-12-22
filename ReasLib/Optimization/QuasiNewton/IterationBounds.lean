@@ -159,8 +159,7 @@ theorem relativeScaleIterationBound_lt_uniformBound
     _ = relativeScaleUniformBound δ L R fStar := by
       rw [relativeScaleUniformBound_def]
       dsimp [C]
-      field_simp [hδ.1.ne', hscale.ne', hfStar.ne'] <;>
-        simp [pow_two, mul_assoc, mul_left_comm, mul_comm]
+      field_simp [hδ.1.ne', hscale.ne', hfStar.ne']
 
 /-- Let `fStar > 0` and `δ ∈ (0, 1 / 2)`. If the mixed scalar estimate bounds
 `(1 - δ) (f xkStar - fStar) fStar` by `δ fStar² / 2` plus the exponential remainder

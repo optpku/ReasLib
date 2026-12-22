@@ -124,70 +124,6 @@ theorem endomorphismTermField_metricPerturbationPath_covariantJetJointSmoothness
       (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ p.2) g_bg).symm
   rw [hsplit, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_iteratedCovGrad_riemannianFiberNormSq_bound (g₀ : SmoothRiemannianMetric I M)
-    (r s : ℕ) (F : SmoothCcTensor g₀ r s) :
-    ∃ c : ℕ → ℝ, (∀ j, 0 ≤ c j) ∧ ∀ (j : ℕ) (x : M),
-      riemannianFiberNormSq (I := I) (M := M) g₀ r (s + j) x
-        ((iteratedCovGrad (I := I) g₀ r s j F).toSection x) ≤ c j :=
-  _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.exists_backgroundJet_riemannianFiberNormSq_bound g₀ r s F
-
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma palatiniRiemannianFiberNormSq_iteratedCovGrad_add_le (g : SmoothRiemannianMetric I M) (r s : ℕ) (j : ℕ)
-    (A B : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-        ((iteratedCovGrad (I := I) g r s j (A + B)).toSection x) ≤
-      2 * riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-          ((iteratedCovGrad (I := I) g r s j A).toSection x) +
-        2 * riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
-          ((iteratedCovGrad (I := I) g r s j B).toSection x) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.riemannianFiberNormSq_iteratedCovGrad_add_le_deTurckLieConnectionDifferenceDerivative g r s j A B x
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private lemma palatiniOperatorFieldComposition_sub_right (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g b c) (W₁ W₂ : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c Φ (W₁ - W₂) =
-      ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ - ccOperatorFieldComp (I := I) (M := M) g a
-        b c Φ W₂ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁ -
-        ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂).toSection x) =
-      (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁).toSection x -
-        (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [sub_apply]
-  rw [show ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ (W₁ - W₂)).toSection x) D =
-      ((show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
-        ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from (W₁ - W₂).toSection x) D))
-      from by
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [show ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₁).toSection x) D =
-      ((show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
-        ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W₁.toSection x) D)) from by
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [show ((ccOperatorFieldComp (I := I) (M := M) g a b c Φ W₂).toSection x) D =
-      ((show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
-        ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W₂.toSection x) D)) from by
-    rw [operatorFieldComposition_toSection]
-    rfl]
-  rw [show ((W₁ - W₂).toSection x) = W₁.toSection x - W₂.toSection x from by
-    rw [SmoothCcTensor.toSection_sub]; rfl]
-  rw [show ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from
-      W₁.toSection x - W₂.toSection x) D) =
-      (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W₁.toSection x) D -
-        (show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace b I x from W₂.toSection x) D from rfl]
-  rw [map_sub]
-
 private def palatiniVFSec (g₁ gA gB : SmoothRiemannianMetric I M) :
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   (PDE.DeTurck.deTurckVF (I := I) g₁ gA : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) -
@@ -220,40 +156,10 @@ omit [I.Boundaryless] in
 private lemma palatiniOmega_eq_sub (g₀ g₁ g_bg : SmoothRiemannianMetric I M) :
     palatiniOmega (I := I) (M := M) g₀ g₁ g_bg =
       palatiniOmegaAtConnectionMetric (I := I) (M := M) g₀ g₁ g_bg - palatiniOmegaAtConnectionMetric (I := I) (M := M) g₀ g₁ g₀ := by
-  rw [palatiniOmegaAtConnectionMetric, palatiniOmegaAtConnectionMetric, ← palatiniOperatorFieldComposition_sub_right, palatiniOmega]
+  rw [palatiniOmegaAtConnectionMetric, palatiniOmegaAtConnectionMetric, ← Spectral.operatorFieldComposition_sub_right, palatiniOmega]
   congr 1
   rw [palatiniXiFix]
   abel
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma palatiniConnectionDifferenceLoweredCc_unitModel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
-    unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
-      Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector (I := I) g₀ g₁ x) := by
-  rw [unitModel]
-  rw [show (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x (unitTensor (I := I) (M := M) x) =
-      (MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceField (I := I) g₀ g₁ x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
-      from rfl]
-  rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-    ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rfl
-
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-lemma palatiniConnectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
-    (m : Fin 3 → E) :
-    unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x m =
-      g₀.inner x
-        (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
-          ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [palatiniConnectionDifferenceLoweredCc_unitModel]
-  rfl
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -268,7 +174,7 @@ private lemma unitModel_metricLoweredConnectionDifferenceCoefficient_sub_apply (
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
   rw [unitModel_sub, sub_apply,
-    palatiniConnectionDifferenceLoweredCc_unitModel_apply, palatiniConnectionDifferenceLoweredCc_unitModel_apply]
+    connectionDifferenceLoweredCc_unitModel_apply, connectionDifferenceLoweredCc_unitModel_apply]
   rw [show g₀.inner x
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
@@ -420,53 +326,6 @@ def palatiniAlphaB (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTenso
 def palatiniAlpha (g₀ g₁ g_bg : SmoothRiemannianMetric I M) : SmoothCcTensor g₀ 0 2 :=
   palatiniAlphaA (I := I) (M := M) g₀ g₁ g_bg + palatiniAlphaB (I := I) (M := M) g₀ g₁ g_bg
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma palatiniTensor0SCovDeriv01_consEval_leibnizDefect
-    (g₀ : SmoothRiemannianMetric I M) (V : Π b : M, Tensor0SSpace 1 I b) {x : M}
-    (hV : TensorSectionMDiffAt (I := I) 1 V x)
-    (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (v : TangentSpace I x) :
-    Tensor0SSpace.toModel
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀) V x v)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x (Y x))
-          (fun i => Fin.elim0 i)) =
-      directionalDeriv (I := I)
-          (fun b : M =>
-            Tensor0SSpace.toModel (V b)
-              (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-                (fun i => Fin.elim0 i))) x v
-        - Tensor0SSpace.toModel (V x)
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-                ((LeviCivita (I := I) g₀).toFun (fun b => Y b) x v))
-              (fun i => Fin.elim0 i)) := by
-  classical
-  have hpeel := tensor0SCovariantDerivative_succ_consEval_peel
-    (I := I) (M := M) g₀ 0 V hV Y v (fun i => Fin.elim0 i)
-  have hbase : Tensor0SSpace.toModel
-      (Tensor0SNabla.tensor0SCovariantDerivative I M 0 (LeviCivita (I := I) g₀)
-        (fun y : M => Tensor0SNabla.curriedSection I M V y (Y y)) x v)
-      (fun i => Fin.elim0 i) =
-      directionalDeriv (I := I)
-        (fun b : M =>
-          Tensor0SSpace.toModel (V b)
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-              (fun i => Fin.elim0 i))) x v := by
-    rw [tensor0SCovariantDerivative_zero_toModel_apply (I := I) (M := M) g₀
-      (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) x v]
-    have hfun : Tensor0SNabla.scalarFn I M
-        (fun b : M => Tensor0SNabla.curriedSection I M V b (Y b)) =
-        (fun b : M =>
-          Tensor0SSpace.toModel (V b)
-            (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Y b))
-              (fun i => Fin.elim0 i))) := by
-      funext b
-      rw [scalarFn_eq_toModel_elim0 (I := I) (M := M)]
-      rw [Tensor0SNabla.curriedSection_apply (s := 0) (T := V)]
-      rw [TensorMultilinear.tensor0S_curry_toModel_apply_tangent (I := I) (M := M)
-        (T := V b) (v0 := Y b) (vs := (fun i => Fin.elim0 i))]
-    rw [hfun]
-  rw [hpeel, hbase]
-
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
   (g0FlatCLM cotangentToDual_g0FlatCLM inverseMetricSharpFib_g0FlatCLM) in
 omit [I.Boundaryless] in
@@ -575,7 +434,7 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
     (tangentSpaceModelContinuousLinearEquiv (I := I) x w)]
   rw [ContinuousLinearEquiv.symm_apply_apply]
   rw [show unitTensor (I := I) (M := M) x = unitZeroSec (I := I) (M := M) x from rfl]
-  rw [covDeriv_unit_eval_eq (I := I) (M := M) g₀ 1
+  rw [Geometry.Connection.tensorRSCovariantDerivative_zeroS_unit_eval (I := I) (M := M) g₀ 1
     (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg).toSection x w]
   have hV : TensorSectionMDiffAt (I := I) 1
       (unitEvalSection (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg)) x :=
@@ -593,7 +452,7 @@ private lemma palatiniAlphaA_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
     funext k
     refine Fin.cases ?_ (fun j => j.elim0) k
     rw [hYx]; rfl]
-  rw [palatiniTensor0SCovDeriv01_consEval_leibnizDefect (I := I) (M := M) g₀
+  rw [PDE.RicciFlow.Internal.tensor0SCovariantDerivative01_consEval_leibnizDefect (I := I) (M := M) g₀
     (unitEvalSection (I := I) (M := M) g₀ 1 (palatiniOmega (I := I) (M := M) g₀ g₁ g_bg)) hV Y w]
   have hscal : (fun b : M =>
       Tensor0SSpace.toModel
@@ -677,7 +536,7 @@ private lemma palatiniAlphaB_unitModel_apply (g₀ g₁ g_bg : SmoothRiemannianM
         tangentSpaceModelContinuousLinearEquiv (I := I) x w,
         tangentSpaceModelContinuousLinearEquiv (I := I) x u] from by
     funext i; fin_cases i <;> simp [Equiv.swap_apply_def]]
-  rw [palatiniConnectionDifferenceLoweredCc_unitModel_apply]
+  rw [connectionDifferenceLoweredCc_unitModel_apply]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
     Matrix.cons_val_two, Matrix.tail_cons, ContinuousLinearEquiv.symm_apply_apply]
 
@@ -769,17 +628,6 @@ private lemma palatiniWEndo_sub_eq (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     rw [palatiniVFSec_apply, map_sub, sub_apply]
   rw [hLC, hcd]
   abel
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] in
-lemma palatiniCotangentToDual_slotInsertEndoFib (x : M)
-    (Λ : TangentSpace I x →L[ℝ] TangentSpace I x) (om : Tensor0SSpace 1 I x)
-    (w : TangentSpace I x) :
-    cotangentToDual (I := I)
-        (slotInsertEndomorphism (I := I) (M := M) 1 0 x Λ om) w =
-      cotangentToDual (I := I) om (Λ w) :=
-  _root_.DifferentialGeometry.Geometry.Connection.cotangent_slot_apply x Λ om w
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma palatiniCotangentToDual_cometricRaise_bdAlpha
@@ -878,9 +726,9 @@ theorem palatiniWEndoInsert_sub_eq_cometricRaise
               (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om) from rfl]
     rw [map_sub]
     rfl]
-  rw [palatiniCotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x) om w]
-  rw [palatiniCotangentToDual_slotInsertEndoFib (I := I) (M := M) x
+  rw [cotangent_slot_apply (I := I) (M := M) x
     (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x) om w]
   rw [show cotangentToDual (I := I) om (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g_bg x w) -
         cotangentToDual (I := I) om (deTurckVectorFieldCovariantDerivativeEndomorphism (I := I) g₁ g₀ x w) =

@@ -7,7 +7,11 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Differentials.BaseChange
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
+public import Mathlib.CategoryTheory.CommSq
 public import ReasLib.Algebra.Category.ModuleCat.Presheaf.SheafificationAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Differentials
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationAdjunction
@@ -39,18 +43,11 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {O₁ O₂ : Cᵒᵖ ⥤ CommRingCat.{max u v}}
 
-/-- The morphism of commutative-ring sheaves obtained by sheafifying a
-morphism of commutative-ring presheaves. -/
-abbrev ringMap (phi : O₁ ⟶ O₂) :
-    PresheafOfModules.commRingSheafification J O₁ ⟶
-      PresheafOfModules.commRingSheafification J O₂ :=
-  PresheafOfModules.commRingSheafificationMap J phi
-
 /-- The relative-differentials sheaf formed after sheafifying the two ring
 presheaves. -/
 abbrev afterSheafification (phi : O₁ ⟶ O₂) :
     ringedSiteModuleCategory J
       (PresheafOfModules.commRingSheafification J O₂) :=
-  relativeDifferentials (ringMap J phi)
+  relativeDifferentials (PresheafOfModules.commRingSheafificationMap J phi)
 
 end SheafOfModules.RingedSite.RelativeDifferentials.Sheafification

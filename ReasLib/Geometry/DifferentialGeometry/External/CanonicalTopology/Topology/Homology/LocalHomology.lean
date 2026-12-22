@@ -27,9 +27,9 @@ omit [TopologicalSpace X] in
 /-- Removing the SAME point in an original subspace is exactly the
 preimage of the ambient point complement. -/
 theorem subspaceIntersection_point_complement (x : X) (U : Set X) (hx : x ∈ U) :
-    subspaceIntersection ({x}ᶜ : Set X) U = ({(⟨x, hx⟩ : U)}ᶜ : Set U) := by
+    Set.subspaceIntersection ({x}ᶜ : Set X) U = ({(⟨x, hx⟩ : U)}ᶜ : Set U) := by
   ext y
-  simp [subspaceIntersection, Subtype.ext_iff]
+  simp [Set.subspaceIntersection, Subtype.ext_iff]
 
 /-- The original neighborhood inclusion is a map of the SAME punctured pairs. -/
 theorem neighborhoodPointComplement_mapsTo (x : X) (U : Set X) (hx : x ∈ U) :
@@ -50,7 +50,7 @@ theorem integralLocalChainMap_quasiIso [T1Space X] (x : X) (U : Set X)
     · exact Or.inr (hy.symm ▸ hx)
     · exact Or.inl hy
   have h := integralRelativeChainMap_openExcision ({x}ᶜ : Set X) U isClosed_singleton.isOpen_compl hU hc
-  have H : ∀ hf : MapsTo (singularSubspaceInclusion U) (subspaceIntersection ({x}ᶜ : Set X) U) ({x}ᶜ : Set X),
+  have H : ∀ hf : MapsTo (singularSubspaceInclusion U) (Set.subspaceIntersection ({x}ᶜ : Set X) U) ({x}ᶜ : Set X),
       QuasiIso (integralRelativeChainMap (singularSubspaceInclusion U) hf) := fun _ => h
   rw [subspaceIntersection_point_complement x U hx] at H
   exact H _

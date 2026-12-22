@@ -39,6 +39,6 @@ namespace AlgebraicGeometry.GroupoidsOver
 def fromResidueExtension {U : Scheme.{u}} (u0 : U) (l : Type u) [Field l]
     [Algebra (residueFieldType u0) l] :
     Spec (CommRingCat.of l) ⟶ U :=
-  Predeformation.residueHom (residueFieldType u0) l ≫ fromResidueField u0
+  Scheme.AffineBaseChange.specMap (residueFieldType u0) l ≫ fromResidueField u0
 
 end AlgebraicGeometry.GroupoidsOver

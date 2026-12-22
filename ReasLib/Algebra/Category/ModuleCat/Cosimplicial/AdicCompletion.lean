@@ -62,12 +62,6 @@ theorem ofFamily_obj {A : CosimplicialObject CommRingCat.{u}}
     (ofFamily obj map_mem).obj n = obj n :=
   rfl
 
-/-- The image of an element of a cosimplicial ideal belongs to the target ideal. -/
-theorem mem_map {A : CosimplicialObject CommRingCat.{u}} (I : CosimplicialIdeal A)
-    {n m : SimplexCategory} (σ : n ⟶ m) {x : A.obj n} (hx : x ∈ I.obj n) :
-    (A.map σ).hom x ∈ I.obj m :=
-  I.map_mem σ hx
-
 /-- The ideal at a double-opposite degree of the ring presheaf. -/
 def ideal {A : CosimplicialObject CommRingCat.{u}} (I : CosimplicialIdeal A)
     (X : (SimplexCategoryᵒᵖ)ᵒᵖ) : Ideal ((cosimplicialCommRing A).obj X) :=

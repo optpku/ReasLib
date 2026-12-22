@@ -21,7 +21,6 @@ import Mathlib.Topology.Order.LiminfLimsup
 public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
@@ -206,6 +205,7 @@ scoped[ClarkeDirectionalDerivative] notation:max f:max "ᵒ(" x "; " d ")" =>
 
 open scoped Topology ClarkeDirectionalDerivative
 
+omit [NormedSpace ℝ X] in
 /-- A locally Lipschitz function at `x` is locally Lipschitz at `x` relative to the whole space. -/
 private theorem locallyLipschitzWithinAt_univ_of_locallyLipschitzAt
     {f : X → ℝ} {x : X} (h_local : LocallyLipschitzAt f x) :
@@ -488,6 +488,7 @@ lemma wholeSpaceClarkePair_tendsto_shift (x e : E) :
   · filter_upwards [self_mem_nhdsWithin] with p hp
     simpa using hp
 
+omit [NormedSpace ℝ E] in
 /-- Rescaling the positive time variable by a positive scalar
 preserves the normalized whole-space Clarke pair filter. -/
 private lemma wholeSpaceClarkePair_tendsto_rescale (x : E) {lam : ℝ} (h_lam : 0 < lam) :
@@ -783,7 +784,7 @@ theorem clarkeDirectionalDerivative_posHomogeneous
             exact Filter.limsup_congr hq0
           _ = 0 := @Filter.limsup_const EReal (E × ℝ) _ l hl_ne 0
       rw [clarkeDirectionalDeriv_eq_limsup]
-      simpa [l, wholeSpaceClarkePairDomain_eq_positiveTimes] using hzero_limsup
+      simp [l, wholeSpaceClarkePairDomain_eq_positiveTimes]
     simpa using hzero
   · have h_lam_pos : 0 < lam := lt_of_le_of_ne h_lam (by simpa [eq_comm] using h_zero)
     let l : Filter (E × ℝ) := nhdsWithin ((x : E), (0 : ℝ)) {p : E × ℝ | 0 < p.2}
@@ -1415,7 +1416,6 @@ theorem clarkeDirectionalDerivative_neg_direction
             (h_local := h_lipschitz)
   exact le_antisymm hle hge
 
-
 /-- If two scalar fields agree on a closed ball around `x`,
 then their Clarke directional derivatives at `x` coincide in every direction. -/
 theorem clarkeDirectionalDeriv_eq_of_eqOn_closedBall
@@ -1461,7 +1461,7 @@ theorem constantBaseQuotient_limsup_le_clarkeDirectionalDeriv
   have hv :
       Tendsto (fun t : ℝ ↦ (x, t)) (nhdsWithin (0 : ℝ) (Set.Ioi 0))
         (nhdsWithin (x, (0 : ℝ)) (clarkeDirectionalDerivWithinDomain Set.univ d)) := by
-    simpa only [Set.mem_univ, Set.setOf_true, Set.inter_univ] using
+    simpa only [Set.mem_univ, Set.ofPred_true, Set.inter_univ] using
       (constantBasePair_tendsto_clarkeDirectionalDerivWithinDomain
         (Y := Set.univ) (x := ⟨x, Set.mem_univ x⟩) (d := d))
   rw [clarkeDirectionalDeriv_eq_limsup]
@@ -1520,7 +1520,7 @@ lemma clarkeDirectionalDerivReal_add_le_of_locallyLipschitzAt
             exact EReal.limsup_add_le (Or.inl hqu_ne_bot) (Or.inl hqu_ne_top)
       _ = uᵒ(x; d) + vᵒ(x; d) := by rw [hqu_limsup, hqv_limsup]
   have huv : LocallyLipschitzAt (fun y ↦ u y + v y) x :=
-    LocallyLipschitzAt.add_real hu hv
+    LocallyLipschitzAt.add hu hv
   -- Convert the canonical `EReal` inequality back to the real-valued textbook surface.
   have hsum_real :
       (((clarkeDirectionalDerivReal (fun y ↦ u y + v y) x d : ℝ)) : EReal) ≤
@@ -1670,28 +1670,3 @@ theorem smul_clarkeDirectionalDerivReal_le_of_locallyLipschitzAt
         _ = clarkeDirectionalDerivReal f x (a • d) + (-a) * clarkeDirectionalDerivReal f x d := by
           rw [hneg]
     linarith
-
-section
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- The real-valued Clarke directional derivative of a sum of
-two locally Lipschitz scalar maps is bounded by the sum of the two support values. -/
-lemma clarkeDirectionalDerivReal_add_le_add
-    (u v : E → ℝ) (x d : E)
-    (hu : LocallyLipschitzAt u x) (hv : LocallyLipschitzAt v x) :
-    clarkeDirectionalDerivReal (fun y ↦ u y + v y) x d ≤
-      clarkeDirectionalDerivReal u x d + clarkeDirectionalDerivReal v x d :=
-  clarkeDirectionalDerivReal_add_le_of_locallyLipschitzAt u v x d hu hv
-
-/-- The real-valued Clarke directional derivative of a finite
-sum is bounded by the sum of their support values when each summand is locally Lipschitz
-at the base point. -/
-lemma clarkeDirectionalDerivReal_finsetSum_le_sum
-    {ι : Type*} (s : Finset ι) (f : ι → E → ℝ) (x d : E)
-    (h_local : ∀ i ∈ s, LocallyLipschitzAt (f i) x) :
-    clarkeDirectionalDerivReal (fun y ↦ s.sum fun i ↦ f i y) x d ≤
-      s.sum (fun i ↦ clarkeDirectionalDerivReal (f i) x d) :=
-  clarkeDirectionalDerivReal_finsetSum_le_of_locallyLipschitzAt s f x d h_local
-
-end

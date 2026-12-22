@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Set Function Filter Manifold Bundle
@@ -83,7 +82,7 @@ private lemma christoffelCorrection_eq_chartChristoffelContraction
   rw [hLHS, hRHS]
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma chartRepAt_restrict_eq_comp
+protected lemma Internal.chartRepAt_restrict_eq_comp
     (γ : ℝ → M) (X : ∀ y : M, TangentSpace I y) (r₀ : ℝ) :
     chartRepAt (I := I) γ (fun r => X (γ r)) r₀ =
       chartESectionRepr (I := I) (γ r₀) X ∘ γ := by
@@ -270,7 +269,7 @@ theorem covDerivAlong_restrict_eq_leviCivita
   rw [LeviCivita_chart_apply (I := I) g α hgood hXmd v]
   rw [chartLeviCivita_apply (I := I) g α X hgood v]
   rw [covDerivAlong_def, chartCovDerivAlong_def]
-  rw [chartRepAt_restrict_eq_comp (I := I) γ X r₀]
+  rw [Internal.chartRepAt_restrict_eq_comp (I := I) γ X r₀]
   rw [show (trivializationAt E (TangentSpace I) α).symmL ℝ α = trivFromE (I := I) α α from rfl]
   congr 1
   have hchris :

@@ -8,8 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.SectionAlongReg
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Variation.FirstVariation.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
 
-
-
 noncomputable section
 
 open Set Function Bundle Manifold DifferentialGeometry
@@ -23,8 +21,6 @@ open DifferentialGeometry.Geometry.Riemannian.Variation
 variable {A E : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-
 
 def sourceSectionCovariantDerivative (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (U : A → M) (W : ∀ z, TangentSpace 𝓘(ℝ, E) (U z)) (z v : A) :
@@ -53,8 +49,6 @@ theorem contDiffOn_sourceSectionPairing
     · exact hW z hz
     · exact hZ z hz
   exact (contMDiffWithinAt_totalSpace.mp h).2.contDiffWithinAt
-
-
 
 theorem fderiv_sourceSectionPairing
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : A → M} {s : Set A}
@@ -160,7 +154,7 @@ theorem sourceSectionCovariantDerivative_chart
   have hcov := covDerivAlong_chartCoord g (U ∘ line) (fun t => W (line t)) 0
   have hself (p : M) (X : TangentSpace 𝓘(ℝ, E) p) :
       (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p).continuousLinearMapAt ℝ p X = X :=
-    (trivToE_basepoint p X).trans (tangentSpaceModelContinuousLinearEquiv_apply p X)
+    (trivToE_self_apply_tangentSpaceModel p X).trans (tangentSpaceModelContinuousLinearEquiv_apply p X)
   rw [hself] at hcov ⊢
   refine hcov.trans ?_
   rw [chartCovDerivAlong_def, hd.deriv, hrep.eq_of_nhds]

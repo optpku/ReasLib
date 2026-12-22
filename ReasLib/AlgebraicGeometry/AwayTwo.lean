@@ -26,20 +26,16 @@ open CategoryTheory AlgebraicGeometry
 
 namespace AlgebraicGeometry.AwayTwo
 
-/-- The affine scheme `Spec ℤ`. -/
-abbrev source : Scheme :=
-  Spec (CommRingCat.of ℤ)
-
 /-- The affine scheme `Spec (Localization.Away (2 : ℤ))`. -/
 abbrev target : Scheme :=
   Spec (CommRingCat.of (Localization.Away (2 : ℤ)))
 
 /-- The canonical open immersion `Spec (Localization.Away (2 : ℤ)) ⟶ Spec ℤ`. -/
-abbrev inclusion : target ⟶ source :=
+abbrev inclusion : target ⟶ (Spec (.of ℤ)) :=
   Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (2 : ℤ))))
 
 /-- The open subscheme `D(2) ⊆ Spec ℤ`, as the image of `inclusion`. -/
-abbrev openSubscheme : source.Opens :=
+abbrev openSubscheme : (Spec (.of ℤ)).Opens :=
   inclusion.opensRange
 
 /-- The inverse of `inclusion` as a morphism from the open subscheme to `target`. -/

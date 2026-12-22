@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivale
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
 
 noncomputable section
 
@@ -39,35 +40,6 @@ private local instance : MeasurableSpace EuN' :=
   WithLp.measurableSpace 2 (Fin (Module.finrank ℝ EuN) → ℝ)
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
-    (α : M) (f : M → ℝ) :
-    DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
-        (I := I_hs) (M := M) α f =
-      fun y => chartSmoothExt (n := n) (M := M) α f
-        ((toEuclidean (E := EuN)).symm y) := by
-  classical
-  funext y
-  have hy_iff : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-        (I := I_hs) (M := M) α ↔
-      (toEuclidean (E := EuN)).symm y ∈ (extChartAt I_hs α).target := by
-    unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      simpa using hz
-    · intro hy
-      exact ⟨(toEuclidean (E := EuN)).symm y, hy,
-        (toEuclidean (E := EuN)).apply_symm_apply y⟩
-  by_cases hy : (toEuclidean (E := EuN)).symm y ∈ (extChartAt I_hs α).target
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_mem
-      (I := I_hs) (M := M) α f (hy_iff.mpr hy)]
-    unfold chartSmoothExt
-    rw [ite_eq_left hy]
-  · rw [DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw_apply_of_notMem
-      (I := I_hs) (M := M) α f (hy_iff.not.mpr hy)]
-    unfold chartSmoothExt
-    rw [ite_eq_right hy]
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
 private lemma exists_eLpNorm_chartSmoothExt_le_const_mul_chartPushedRaw
@@ -103,7 +75,7 @@ private lemma exists_eLpNorm_chartSmoothExt_le_const_mul_chartPushedRaw
       (I := I_hs) (M := M) α f
   let ext : EuN → ℝ := chartSmoothExt (n := n) (M := M) α f
   have hraw : raw = fun y => ext (e.symm y) :=
-    chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
+    Internal.chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
       (n := n) (M := M) α f
   have he : MeasurableEmbedding (e.symm : EuN' → EuN) :=
     e.symm.toHomeomorph.measurableEmbedding
@@ -563,7 +535,7 @@ private lemma exists_abs_fderiv_chartSmoothExt_pou_mul_le_indicator
   rw [hderiv]
   by_cases hxK : x ∈ Kα
   · have hCS :=
-      DifferentialGeometry.Analysis.Sobolev.EquivalenceReverse.abs_g_inner_le_sqrt_mul_sqrt
+      DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic
         (I := I_hs) g x
           (DifferentialGeometry.Geometry.Operator.gradFun (I := I_hs) g f x)
           (chartTargetUnitFiber (n := n) (M := M) α i x)

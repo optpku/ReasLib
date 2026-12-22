@@ -43,10 +43,10 @@ instance finiteProjective.isClosedUnderIsomorphisms :
   of_iso {X Y} e hX := by
     -- Local instance justification (proof-local temporary data): expose the finite predicate
     -- component of the supplied finite-projective evidence to the equivalence theorem.
-    letI : Module.Finite R X := hX.1
+    let : Module.Finite R X := hX.1
     -- Local instance justification (proof-local temporary data): expose the projective predicate
     -- component of the supplied finite-projective evidence to the equivalence theorem.
-    letI : Module.Projective R X := hX.2
+    let : Module.Projective R X := hX.2
     exact ⟨Module.Finite.equiv e.toLinearEquiv,
       Module.Projective.of_equiv' e.toLinearEquiv⟩
 
@@ -56,7 +56,7 @@ theorem finiteProjective_of_subsingleton (M : ModuleCat.{v} R) [Subsingleton M] 
     finiteProjective.{u, v} R M := by
   -- Local instance justification (proof-local temporary data): provide the free-module evidence
   -- needed by the canonical theorem converting free modules to projective modules.
-  letI : Module.Free R M := Module.Free.of_subsingleton R M
+  let : Module.Free R M := Module.Free.of_subsingleton R M
   exact ⟨ModuleCat.isFG_of_subsingleton R M, Module.Projective.of_free⟩
 
 /-- The full subcategory of finite projective `R`-modules. -/

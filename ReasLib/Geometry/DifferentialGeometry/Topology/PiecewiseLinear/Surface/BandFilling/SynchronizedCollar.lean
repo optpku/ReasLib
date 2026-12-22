@@ -33,7 +33,7 @@ theorem exists_synchronized_collared_filling_avoiding
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {α β : Fin 2 → Bool}
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
     (hfirstF : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C k ∩ As)
     (hsecondF : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C k ∩ Bs)
     (hquad : ∀ k, f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R)
@@ -234,7 +234,7 @@ theorem exists_synchronized_collared_filling
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     {α β : Fin 2 → Bool}
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
     (hfirstF : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C k ∩ As)
     (hsecondF : ∀ k, u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C k ∩ Bs)
     (hquad : ∀ k, f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R)

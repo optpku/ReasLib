@@ -158,7 +158,7 @@ theorem IsSetRing.traceOn (A : Set Ω) (C : Set (Set Ω)) (hC : IsSetRing C) :
 -- Proof sketch: combine preservation of the ring-of-sets axioms under pullback with preservation
 -- of countable unions.
 /-- Restricting a sigma-ring of sets `C` to any subset `A` yields a sigma-ring on the subtype `A`. -/
-theorem IsSetSigmaRing.traceOn (A : Set Ω) (C : Set (Set Ω)) (hC : IsSetSigmaRing C) :
+theorem IsSetSigmaRing.traceOn (A : Set Ω) (C : Set (Set Ω)) [hC : IsSetSigmaRing C] :
     IsSetSigmaRing (Set.traceOn C A) := by
   refine
     { IsSetRing.traceOn A C hC.toIsSetRing with
@@ -169,9 +169,6 @@ theorem IsSetSigmaRing.traceOn (A : Set Ω) (C : Set (Set Ω)) (hC : IsSetSigmaR
     ext x
     simp [hts]⟩
 
-/-- The trace on any subset of a family with a sigma-ring instance is a sigma-ring. -/
-instance IsSetSigmaRing.instTraceOn (A : Set Ω) (C : Set (Set Ω)) [hC : IsSetSigmaRing C] :
-    IsSetSigmaRing (Set.traceOn C A) :=
-  IsSetSigmaRing.traceOn A C hC
+attribute [instance] IsSetSigmaRing.traceOn
 
 end MeasureTheory

@@ -16,7 +16,6 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-
 namespace DifferentialGeometry
 namespace Geometry
 namespace Connection
@@ -36,35 +35,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_continuous_riemannianFiberNormSq_homSection_clm_le
-    (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
-    (hΨ : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)
-        (E := fun z : M => TensorRSSpace r a I z →L[ℝ] TensorRSSpace r c I z) x (Ψ x))) :
-    ∃ Cop : M → ℝ, Continuous Cop ∧ (∀ x : M, 0 ≤ Cop x) ∧
-      ∀ (x : M) (v : TensorRSSpace r a I x),
-        riemannianFiberNormSq (I := I) (M := M) g r c x (Ψ x v) ≤
-          Cop x * riemannianFiberNormSq (I := I) (M := M) g r a x v :=
-  exists_continuous_riemannianFiberNormSq_homTensorRS_section_clm_le
-    (g := g) (r := r) (a := a) (c := c) (Ψ := Ψ) (hΨ := hΨ)
-
-omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem exists_uniform_riemannianFiberNormSq_homSection_clm_le
-    (g : SmoothRiemannianMetric I M) (r a c : ℕ)
-    (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
-    (hΨ : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)) ∞
-      (fun x : M => TotalSpace.mk' (TensorRSModel r a ℝ E →L[ℝ] TensorRSModel r c ℝ E)
-        (E := fun z : M => TensorRSSpace r a I z →L[ℝ] TensorRSSpace r c I z) x (Ψ x))) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (x : M) (v : TensorRSSpace r a I x),
-      riemannianFiberNormSq (I := I) (M := M) g r c x (Ψ x v) ≤
-        C * riemannianFiberNormSq (I := I) (M := M) g r a x v :=
-  exists_uniform_riemannianFiberNormSq_homTensorRS_section_clm_le
-    (g := g) (r := r) (a := a) (c := c) (Ψ := Ψ) (hΨ := hΨ)
-
-omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_uniform_riemannianFiberNormSq_homTensorRSApply_le
     (g : SmoothRiemannianMetric I M) (r a c : ℕ)
     (Ψ : Π x : M, TensorRSSpace r a I x →L[ℝ] TensorRSSpace r c I x)
@@ -76,7 +46,8 @@ theorem exists_uniform_riemannianFiberNormSq_homTensorRSApply_le
           ((homTensorRSApply (I := I) (M := M) g r a c Ψ hΨ W).toSection x) ≤
         C * riemannianFiberNormSq (I := I) (M := M) g r a x (W.toSection x) := by
   obtain ⟨C, hC_nn, hC⟩ :=
-    exists_uniform_riemannianFiberNormSq_homSection_clm_le (I := I) (M := M) g r a c Ψ hΨ
+    Analysis.Spectral.exists_uniform_riemannianFiberNormSq_homTensorRS_section_clm_le
+      (I := I) (M := M) g r a c Ψ hΨ
   refine ⟨C, hC_nn, fun W x => ?_⟩
   rw [homTensorRSApply_toSection (I := I) (M := M) g r a c Ψ hΨ W x]
   exact hC x (W.toSection x)

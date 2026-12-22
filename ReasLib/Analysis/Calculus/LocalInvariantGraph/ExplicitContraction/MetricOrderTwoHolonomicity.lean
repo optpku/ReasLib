@@ -433,7 +433,7 @@ theorem orderedFinpartition_two_residual_filter_eq_empty :
     have hbound : c.length ≤ 2 := c.length_le
     omega
   · intro hc
-    exact False.elim (by simpa using hc)
+    exact False.elim (by simp at hc)
 
 /-- Supporting fact: along the fixed graph, differentiating the frozen
 first derivative of `R` produces its diagonal second derivative. -/
@@ -748,7 +748,7 @@ theorem metricOrderTwoRawDefect_zero
         (d.lower : ℝ)⁻¹ ^ 2 < 1)
     (y : ℝ) :
     metricOrderTwoRawDefect d zeta hfixed h_bunching_one h_bunching_two y 0 = 0 := by
-  simp only [metricOrderTwoRawDefect, add_zero, sub_self, zero_smul, sub_zero]
+  simp only [metricOrderTwoRawDefect, add_zero, sub_self, zero_smul]
 
 /-- Supporting fact: the order-two raw defect is uniformly bounded on a fixed
 neighborhood of the zero increment. -/
@@ -1208,7 +1208,7 @@ theorem metricOrderTwoBaseVariation_uniform
         hpartial hparameterAt (by simp)
     simpa only [Function.comp_def, derivativeFamily, add_zero] using hcomposition
   obtain ⟨deltaDerivative, hdeltaDerivative, hDerivative⟩ :=
-    FiniteTaylorJet.compactValueOscillation
+    IsCompact.exists_pos_forall_norm_sub_lt
       hsourceCompact hderivativeFamily (half_pos he)
   obtain ⟨deltaSlope, hdeltaSlope, hSlope⟩ :=
     Metric.uniformContinuous_iff.mp
@@ -1739,7 +1739,7 @@ theorem metricOrderTwoResidual_error_decomposition
   let s := metricOrderOneSourceIncrement d zeta y t
   let translated := metricOrderTwoTranslatedSlope d b s
   have hbase : d.centerMap zeta u = y :=
-    centerMap_inverseCenter d zeta y
+    d.centerMap_inverseCenter zeta y
   have hequation :=
     metricOrderTwoFixedSection_centerDerivativeEquation
       d zeta hfixed h_bunching_one h_bunching_two u
@@ -1886,7 +1886,7 @@ theorem metricOrderTwoResidual_uniform
   have hcenterRaw :=
     hCenter u s hsCenter
   have hbaseMap : d.centerMap zeta u = y :=
-    centerMap_inverseCenter d zeta y
+    d.centerMap_inverseCenter zeta y
   have hnextMap : d.centerMap zeta (u + s) = y + t := by
     exact centerMap_add_metricOrderOneSourceIncrement d zeta y t
   have hcenterError :
@@ -2035,7 +2035,7 @@ theorem metricOrderTwoRawDefect_decomposition
   let u := d.inverseCenter zeta y
   let s := metricOrderOneSourceIncrement d zeta y t
   let translated := metricOrderTwoTranslatedSlope d b s
-  have hbase : d.centerMap zeta u = y := centerMap_inverseCenter d zeta y
+  have hbase : d.centerMap zeta u = y := d.centerMap_inverseCenter zeta y
   have hnext : d.centerMap zeta (u + s) = y + t := by
     exact centerMap_add_metricOrderOneSourceIncrement d zeta y t
   have hbFixed : metricOrderOneSlopeOperator d zeta b = b :=
@@ -2045,7 +2045,7 @@ theorem metricOrderTwoRawDefect_decomposition
   rw [hbase, hnext] at hincrement
   rw [metricOrderTwoRawDefect, metricOrderTwoRawDefect,
     metricOrderTwoResidual, hincrement]
-  simp only [b, a, u, s, translated]
+  simp only [b, u, s]
   simp only [map_sub, map_smul]
   module
 

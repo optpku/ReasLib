@@ -83,7 +83,7 @@ theorem smulCommClassBase :
     -- Local instance justification (defeq pin): the class is indexed by this scoped right-factor action.
     letI : Module S (X ⊗[R] Y) := rightModule
     SMulCommClass R S (X ⊗[R] Y) := by
-  letI : Module S (X ⊗[R] Y) := rightModule
+  let : Module S (X ⊗[R] Y) := rightModule
   refine ⟨fun r s z ↦ ?_⟩
   induction z using TensorProduct.inductionOn with
   | tmul x y =>

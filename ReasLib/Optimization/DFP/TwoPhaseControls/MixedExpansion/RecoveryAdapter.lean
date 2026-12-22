@@ -93,8 +93,4 @@ theorem independentRadiusRecoveryFactors_analyticAt_of_secondFactors
   rw [hEq]
   exact hGeneric
 
-/-- Supporting Lemma: the independent-radius normal form is finite-smooth after
-the second-factor analytic declarations have been established. -/
-alias independentRadiusNormalForm_contDiffAt_of_secondFactors := _root_.DFP.TwoLeg.Mixed.independentRadiusNormalForm_contDiffAt
-
 end DFP.TwoLeg.Mixed

@@ -78,7 +78,7 @@ lemma evenParitySupport_even_card
   let I : Finset (Fin n) := Finset.univ.filter fun i ↦ c i < 0
   by_cases hEvenI : Even I.card
   · -- If the negative-cost support already has even size, nothing is toggled.
-    simpa [evenParitySupport, I, hEvenI]
+    simp [evenParitySupport, I, hEvenI]
   · have hOddI : Odd I.card := Nat.not_even_iff_odd.mp hEvenI
     by_cases hjI : j ∈ I
     · -- Removing one negative-cost coordinate flips odd cardinality to even.
@@ -213,7 +213,7 @@ lemma negativeCostSupport_sum_add_minAbs_le_of_even
       by_contra hiI
       have : i ∈ T \ I := by simp [hiT, hiI]
       rw [hTIEmpty] at this
-      simpa using this
+      simp at this
     have hITNonempty : (I \ T).Nonempty := by
       by_contra hIT
       apply hTneI
@@ -226,7 +226,7 @@ lemma negativeCostSupport_sum_add_minAbs_le_of_even
           intro hiI
           have : i ∈ I \ T := by simp [hiI, hiT]
           rw [hITEmpty] at this
-          simpa using this
+          simp at this
         simp [hiT, hiI]
     rcases hITNonempty with ⟨k, hk⟩
     have hkNeg : c k < 0 := (Finset.mem_filter.mp (show k ∈ I from (Finset.mem_sdiff.mp hk).1)).2

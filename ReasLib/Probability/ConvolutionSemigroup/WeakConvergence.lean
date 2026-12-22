@@ -23,6 +23,8 @@ import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Order.Filter.AtTopBot.Map
+import ReasLib.Analysis.Complex.UnitDisk
+import all ReasLib.Topology.Order.LimitAtInfinity
 
 /-!
 # Weak convergence at subdivision times of convolution semigroups
@@ -47,18 +49,6 @@ open scoped Topology MeasureTheory ComplexConjugate
 namespace IsConvolutionSemigroup
 
 variable {d : ℕ}
-
-/-- Reindexing a `ℕ+`-sequence along `Nat.succPNat` preserves its
-`atTop` limit. -/
-private theorem tendsto_pnat_atTop_iff_succPNat {β : Type*} [TopologicalSpace β]
-    {f : ℕ+ → β} {l : Filter β} :
-    Tendsto f atTop l ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
-  -- The order isomorphism `ℕ ≃o ℕ+` transports the filter `atTop`.
-  calc
-    Tendsto f atTop l ↔ Tendsto f (map OrderIso.pnatIsoNat.symm atTop) l := by
-      rw [OrderIso.map_atTop]
-    _ ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
-      rw [tendsto_map'_iff, OrderIso.pnatIsoNat_symm_apply, Function.comp_def]
 
 /-- Semigroup slices at times `t / (m * n)` are exact `m`th
 convolution roots of the slice at time `t / n`. -/
@@ -481,24 +471,6 @@ private theorem sliceTargetCharFun_nonzero
   intro hzero
   simp [μ, hzero] at hnormsq_pos
 
-/-- On the closed unit disk, the squared distance to `1` is
-controlled by the real-part defect. -/
-private theorem sqNormSubOne_le_two_mul_one_sub_re {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    ‖z - 1‖ ^ 2 ≤ 2 * (1 - Complex.re z) := by
-  have hzsq : Complex.normSq z ≤ 1 := by
-    rw [Complex.normSq_eq_norm_sq]
-    nlinarith [hz, norm_nonneg z]
-  -- Proof comment: expand `‖z - 1‖²` through `normSq` and use the closed-unit-disk bound
-  -- `‖z‖² ≤ 1`.
-  calc
-    ‖z - 1‖ ^ 2 = Complex.normSq (z - 1) := by rw [← Complex.normSq_eq_norm_sq]
-    _ = Complex.normSq z + 1 - 2 * Complex.re z := by
-      rw [Complex.normSq_sub]
-      simp
-    _ ≤ 1 + 1 - 2 * Complex.re z := by
-      nlinarith
-    _ = 2 * (1 - Complex.re z) := by ring
-
 /-- A Nat-indexed closed-unit-disk sequence whose shifted exact-root
 exponential limit is nonzero must converge to `1`. -/
 private theorem unitDiskExpLimit_tendstoOne_shifted
@@ -564,7 +536,7 @@ private theorem unitDiskExpLimit_tendstoOne_shifted
     · filter_upwards with n
       exact sq_nonneg ‖z n - 1‖
     · filter_upwards with n
-      exact sqNormSubOne_le_two_mul_one_sub_re (hz n)
+      exact Complex.norm_sub_one_sq_le_two_mul_one_sub_re (hz n)
   have hnormSub : Tendsto (fun n : ℕ ↦ ‖z n - 1‖) atTop (𝓝 0) := by
     refine tendsto_order.2 ⟨?_, ?_⟩
     · intro a ha
@@ -597,7 +569,7 @@ private theorem unitDiskExpLimit_tendstoOne
         (𝓝 c) := by
     -- Proof comment: reindex the `ℕ+`-sequence along `Nat.succPNat` so the shifted Nat lemma
     -- applies.
-    simpa [Nat.succPNat_coe] using (tendsto_pnat_atTop_iff_succPNat.1 hexp)
+    simpa [Nat.succPNat_coe] using (Filter.tendsto_pnat_atTop_iff_succPNat.1 hexp)
   have hNat :
       Tendsto (fun n : ℕ ↦ z (Nat.succPNat n)) atTop (𝓝 (1 : ℂ)) :=
     unitDiskExpLimit_tendstoOne_shifted
@@ -607,7 +579,7 @@ private theorem unitDiskExpLimit_tendstoOne
       hc
       hNatExp
   -- Proof comment: transfer the Nat-indexed convergence back to the original `ℕ+` sequence.
-  exact (tendsto_pnat_atTop_iff_succPNat).2 hNat
+  exact (Filter.tendsto_pnat_atTop_iff_succPNat).2 hNat
 
 /-- The zero-free target characteristic-function path on
 `Set.uIcc 0 u` admits a continuous logarithmic lift normalized to vanish at `0`. -/
@@ -786,7 +758,7 @@ private theorem oneDimensionalSemigroupSliceCharFun_tendsto_one
     simpa [div_eq_mul_inv, Complex.ofReal_inv] using tendsto_const_nhds.mul hinv
   have hdiv :
       Tendsto (fun n : ℕ+ ↦ ψ endpoint / (n : ℂ)) atTop (𝓝 0) := by
-    refine (tendsto_pnat_atTop_iff_succPNat).2 ?_
+    refine (Filter.tendsto_pnat_atTop_iff_succPNat).2 ?_
     simpa [Nat.succPNat_coe] using hdivNat
   have hexpLimit :
       Tendsto (fun n : ℕ+ ↦ Complex.exp (ψ endpoint / (n : ℂ))) atTop (𝓝 1) := by
@@ -824,7 +796,7 @@ public theorem tendsto_div_pnat_diracProba_zero
   -- Proof comment: after the scalar slice theorem and the projected dual-characteristic-function
   -- rewrite are in place, Lévy's continuity theorem closes this exactly as in the earlier generic
   -- root-based proof.
-  apply (tendsto_pnat_atTop_iff_succPNat).2
+  apply (Filter.tendsto_pnat_atTop_iff_succPNat).2
   apply ProbabilityMeasure.tendsto_iff_tendsto_charFun.2
   intro x
   have hdual :
@@ -838,7 +810,7 @@ public theorem tendsto_div_pnat_diracProba_zero
     -- Proof comment: reindex the `ℕ+`-limit from the projected slice theorem to a standard
     -- `ℕ`-sequence.
     exact
-      (tendsto_pnat_atTop_iff_succPNat).1
+      (Filter.tendsto_pnat_atTop_iff_succPNat).1
         (projectedDivCharFunDual_tendsto_one
           ν t (InnerProductSpace.toDualMap ℝ (EuclideanSpace ℝ (Fin d)) x))
   have hdirac :

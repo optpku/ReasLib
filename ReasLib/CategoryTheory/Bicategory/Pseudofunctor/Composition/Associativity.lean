@@ -38,9 +38,6 @@ variable {C : Type uC} [Bicategory.{wC, vC} C]
 variable {D : Type uD} [Bicategory.{wD, vD} D]
 variable {E : Type uE} [Bicategory.{wE, vE} E]
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- The naturality isomorphism of the associativity comparison between the two
 bracketings of a composite of three pseudofunctors. -/
 private def compAssocStrongTransNaturality

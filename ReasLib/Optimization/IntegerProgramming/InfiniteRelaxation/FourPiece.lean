@@ -353,7 +353,7 @@ theorem unshifted_eq_fract
   -- Rewrite the input as an integer translate of its fractional part and remove that translate by
   -- periodicity.
   have hr : r = (Int.floor r : ℝ) + Int.fract r := by
-    simpa [add_comm] using (Int.fract_add_floor r).symm
+    simp [add_comm]
   rw [hr]
   simpa [one_mul, add_comm, add_left_comm, add_assoc] using
     (example_6_23_pi2_periodic t f).int_mul (Int.floor r) (Int.fract r)
@@ -556,7 +556,7 @@ theorem unshifted_symmetry
     have hrewrite : (-Int.floor r : ℝ) + (-f - u) = -f - r := by
       dsimp [u]
       have hr' : r = Int.fract r + (Int.floor r : ℝ) := by
-        simpa [add_comm] using (Int.fract_add_floor r).symm
+        simp
       linarith
     calc
       example_6_23_pi2 t f (-f - r) = example_6_23_pi2 t f ((-Int.floor r : ℝ) + (-f - u)) := by
@@ -626,7 +626,7 @@ private theorem unshiftedRaw_continuous
     simpa [α] using hu
   subst huα
   have hαβ : α ≤ β := (unshifted_breakpointOrder ht hft hf).2.1.le
-  simp [unshiftedRaw, g₁, g₂, α, β, hαβ, unshifted_leftBranchMatch ht hft hf]
+  simp [α, β, hαβ, unshifted_leftBranchMatch ht hft hf]
 
 /-- The raw unit-interval formula for `π₂` takes the expected endpoint values `0` and `0`. -/
 private theorem unshiftedRaw_endpoints
@@ -638,7 +638,7 @@ private theorem unshiftedRaw_endpoints
   rcases unshifted_breakpointOrder ht hft hf with ⟨hα_pos, hαβ, hβγ, hγ_lt_one⟩
   have hzero : unshiftedRaw t f 0 = 0 := by
     -- At `0`, the first affine branch is active.
-    simp [unshiftedRaw, α, hα_pos.le]
+    simp [unshiftedRaw, hα_pos.le]
   have h1α : ¬ (1 : ℝ) ≤ α := by
     exact not_le.mpr (lt_trans hαβ (lt_trans hβγ hγ_lt_one))
   have h1β : ¬ (1 : ℝ) ≤ β := by
@@ -679,7 +679,7 @@ theorem unshifted_nonneg
   let β : ℝ := pi2MiddleLeftBreakpoint t f
   let γ : ℝ := pi2MiddleRightBreakpoint t f
   have hu0 : 0 ≤ u := by
-    simpa [u] using Int.fract_nonneg r
+    simp [u]
   have hu1 : u < 1 := by
     simpa [u] using Int.fract_lt_one r
   rcases unshifted_parameterFacts ht hft hf with ⟨_, _, h1f, h2f, _⟩
@@ -972,16 +972,16 @@ private theorem unshifted_subadditiveAtLocallyConvexBreakpoints
   have hperiodic := example_6_23_pi2_periodic t f
   rcases unshifted_locallyConvexBreakpoint_cases ht hft hf ha hconv_a with
     rfl | rfl | rfl
-  · simpa [hzero]
+  · simp [hzero]
   · rcases unshifted_locallyConvexBreakpoint_cases ht hft hf hb hconv_b with
       rfl | rfl | rfl
-    · simpa [hzero] using le_of_eq (hperiodic 0)
+    · simp [hzero]
     · simpa [hone] using le_of_eq (hperiodic 1)
     · simpa [add_comm, hone] using
         le_of_eq (hperiodic (pi2MiddleLeftBreakpoint t f))
   · rcases unshifted_locallyConvexBreakpoint_cases ht hft hf hb hconv_b with
       rfl | rfl | rfl
-    · simpa [hzero]
+    · simp [hzero]
     · simpa [hone] using le_of_eq (hperiodic (pi2MiddleLeftBreakpoint t f))
     · have hβγ := unshifted_two_mul_middleLeft_le_middleRight ht hft hf
       have hβ_nonneg : 0 ≤ pi2MiddleLeftBreakpoint t f :=
@@ -1013,7 +1013,7 @@ theorem unshifted_subadditive
     (unshifted_nonneg ht hft hf) (unshifted_keyValues ht hft hf).1
     (unshifted_piecewiseOnUnitInterval ht hft hf)
     (unshifted_symmetry ht hft hf)
-    (fun {a b} ha hb hconv_a hconv_b ↦
+    (fun {_ _} ha hb hconv_a hconv_b ↦
       unshifted_subadditiveAtLocallyConvexBreakpoints
         ht hft hf ha hb hconv_a hconv_b)
 

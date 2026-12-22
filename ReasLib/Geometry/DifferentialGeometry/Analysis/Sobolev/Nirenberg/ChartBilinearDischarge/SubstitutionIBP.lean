@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionIBPExpand
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
@@ -81,15 +80,6 @@ private lemma exists_bound_partial_eta
     h_partial_eta_cs
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma exists_bound_weightedInvGram
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |weightedInvGramOnEuclid (I := I) g α i j y| ≤ C :=
-  weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j hK hK_in
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma F_ij_memLp_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -108,7 +98,7 @@ private lemma F_ij_memLp_restrict
   have h_thick_meas : MeasurableSet (Metric.cthickening |h| K_0) :=
     h_thick_compact.measurableSet
   obtain ⟨C, hC_nn, hC_bd⟩ :=
-    exists_bound_weightedInvGram (I := I) (M := M) g α i j h_thick_compact h_thick
+    Analysis.Sobolev.SubstitutionNonSmoothChartBilinear.weightedInvGramOnEuclid_bounded_on_compact (I := I) (M := M) g α i j h_thick_compact h_thick
   have hwp_lp : MemLp (D.weakPartial i) 2
       ((volume : Measure EuclN).restrict (Metric.cthickening |h| K_0)) :=
     D.weak_partial_locally_memLp i (Metric.cthickening |h| K_0) h_thick_compact
@@ -172,7 +162,7 @@ private lemma F_ij_extended_memLp
     (F_ij_memLp_restrict (I := I) (M := M) D hK_0_compact h_thick i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma u_chart_indicator_memLp
+protected lemma Internal.u_chart_indicator_memLp
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -192,7 +182,7 @@ private lemma u_chart_indicator_memLp
     D.u_chart_memLp_weighted h_thick_compact h_thick_meas h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma weak_partial_indicator_memLp
+protected lemma Internal.weak_partial_indicator_memLp
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -213,7 +203,7 @@ private lemma weak_partial_indicator_memLp
     h_thick_compact h_thick
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma memLp_diffQuot_of_memLp
+protected lemma Internal.memLp_diffQuot_of_memLp
     {F : EuclN → ℝ} (hF_lp : MemLp F 2 (volume : Measure EuclN))
     (k : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) :
     MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -295,22 +285,22 @@ private lemma testFactorExtended_memLp_two
   have h_partial_eta_cont : Continuous
       (fun z : EuclN => (fderiv ℝ η z) (EuclideanSpace.single j 1)) :=
     (hη.continuous_fderiv h_top_ne_zero).clm_apply continuous_const
-  have hu_ext_lp := u_chart_indicator_memLp (I := I) (M := M) D
+  have hu_ext_lp := Internal.u_chart_indicator_memLp (I := I) (M := M) D
     hK_0_compact h_thick
-  have hwp_ext_lp := weak_partial_indicator_memLp (I := I) (M := M) D
+  have hwp_ext_lp := Internal.weak_partial_indicator_memLp (I := I) (M := M) D
     hK_0_compact h_thick j
   have hdq_u_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h
         ((Metric.cthickening |h| K_0).indicator D.uChart)) 2
       (volume : Measure EuclN) :=
-    memLp_diffQuot_of_memLp hu_ext_lp k hh
+    Internal.memLp_diffQuot_of_memLp hu_ext_lp k hh
   have hdq_wp_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h
         ((Metric.cthickening |h| K_0).indicator (D.weakPartial j))) 2
       (volume : Measure EuclN) :=
-    memLp_diffQuot_of_memLp hwp_ext_lp k hh
+    Internal.memLp_diffQuot_of_memLp hwp_ext_lp k hh
   unfold testFactorExtended
   have ht1'_pt_bd : ∀ z, ‖(η z)^2 *
       DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -576,7 +566,7 @@ theorem chartBilinear_factor_integrable
         (d := Module.finrank ℝ E) k (-h)
         (testFactor (I := I) (M := M) D η k h j)) 2
         (volume : Measure EuclN) :=
-    memLp_diffQuot_of_memLp h_test_lp_global k hnh
+    Internal.memLp_diffQuot_of_memLp h_test_lp_global k hnh
   have h_dq_test_lp_restrict :
       MemLp (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k (-h)
@@ -653,7 +643,7 @@ theorem chartBilinear_factor_integrable_after
         (d := Module.finrank ℝ E) k h
         (F_ij_extended (I := I) (M := M) D (h := h) K_0 i j)) 2
       (volume : Measure EuclN) :=
-    memLp_diffQuot_of_memLp hF_ext_lp k hh
+    Internal.memLp_diffQuot_of_memLp hF_ext_lp k hh
   have h_test_lp : MemLp (testFactor (I := I) (M := M) D η k h j) 2
       (volume : Measure EuclN) :=
     testFactor_memLp_two (I := I) (M := M) D hK_0_compact hη hη_support
@@ -1067,7 +1057,6 @@ theorem chartBilinear_diffQuot_ibp_per_ij
     rw [Set.indicator_of_mem hy_thick]
   rw [← h_rhs_eq, ← h_lhs_eq]
   linarith
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem variational_identity_after_ibp_of_compact_support

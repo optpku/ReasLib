@@ -56,6 +56,12 @@ abbrev Distance
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) : Type _ :=
   ∀ k : Nat, (X.obj k).M → (X.obj k).M → Real
 
+/-- The topology on the carrier of the `i`-th pointed manifold in a sequence. -/
+@[implicit_reducible] def objTopology
+    (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (i : Nat) :
+    TopologicalSpace (X.obj i).M :=
+  (X.obj i).topology
+
 def basepoint (X : PointedRiemannianSeq.{u, uE, uH} (I := I)) (i : Nat) :
     (X.obj i).M :=
   (X.obj i).basepoint

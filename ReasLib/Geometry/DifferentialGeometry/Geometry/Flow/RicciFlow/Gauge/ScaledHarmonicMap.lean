@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
 
-
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
@@ -18,7 +17,6 @@ open Bundle Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.PDE.RicciFlow.Pullback
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.PDE.DeTurck
@@ -119,7 +117,8 @@ theorem ricci_pullback_drift
   have h_metric := hRF_deriv t ht_Ico ((Φ_fam t : M → M) x)
     (mfderiv I I (Φ_fam t : M → M) x v)
     (mfderiv I I (Φ_fam t : M → M) x w)
-  have h_push := flow_slot_pos (I := I) (g_RF t) Y T Φ_fam hYode hjoint
+  have h_push := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    (I := I) (g_RF t) Y T Φ_fam hYode hjoint
     t ht x v w
   obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_RF T Φ_fam hjoint hgram_RF
     t ht x v w
@@ -216,7 +215,8 @@ theorem fixed_pullback_drift
         (Diffeomorph.pushforward (Φ_fam s) (Z s) ((Φ_fam s : M → M) z)))
     exact hΦode z s hs
   intro t ht x v w
-  have h_slot := flow_slot_pos (I := I) q Y T Φ_fam hYode hjoint
+  have h_slot := Geometry.Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt
+    (I := I) q Y T Φ_fam hYode hjoint
     t ht x v w
   have h_lie :
       lieDerivMetric (I := I)

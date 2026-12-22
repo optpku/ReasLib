@@ -246,7 +246,7 @@ theorem implicitFunctionTheorem
         simp [M, Fin.castSucc_ne_last]
     have hLone : L 1 = (fderiv ℝ f (Fin.snoc y' yLast)) (Pi.single (Fin.last n) 1) := by
       calc
-        L 1 = ((fderiv ℝ f (Fin.snoc y' yLast)).comp M) 1 := by simpa [hLMEq]
+        L 1 = ((fderiv ℝ f (Fin.snoc y' yLast)).comp M) 1 := by simp [hLMEq]
         _ = (fderiv ℝ f (Fin.snoc y' yLast)) (M 1) := rfl
         _ = (fderiv ℝ f (Fin.snoc y' yLast)) (Pi.single (Fin.last n) 1) := by
           simp [hMone]
@@ -435,7 +435,7 @@ theorem implicitFunctionTheorem
           Fin.snoc (Fin.init x) (g (Fin.init x)) = Fin.snoc (Fin.init x) (x (Fin.last n)) := by
             simp [hgInit]
           _ = x := by
-            simpa using (Fin.snoc_init_self x)
+            simp
       · rintro ⟨x', hxU, rfl⟩
         have hxTarget : (x', 0) ∈ e.target := by
           simpa [U] using hxU
@@ -647,7 +647,7 @@ theorem implicitFunctionTheorem
           HasFDerivWithinAt (fun z : Fin n → ℝ => f (H z))
             (0 : (Fin n → ℝ) →L[ℝ] ℝ) U1 x' := by
         exact hDerivZeroConst.congr_of_eventuallyEq hConstraintEvent (by
-          simpa [hConstraintOnU1 x' hxU1])
+          simp [hConstraintOnU1 x' hxU1])
       have hDerivCompEq :
           fderivWithin ℝ (fun z : Fin n → ℝ => f (H z)) U1 x' =
             (fderivWithin ℝ f E (H x')).comp DG1 :=
@@ -897,7 +897,7 @@ theorem regularLevelSetAsLocalGraph
       have hΨEq : Ψ (j.insertNth (g x') x') = Fin.snoc x' (g x') := by
         calc
           Ψ (j.insertNth (g x') x') = Ψ (Φ (Fin.snoc x' (g x'))) := by
-            simpa [hΦSnoc x' (g x')]
+            simp [hΦSnoc x' (g x')]
           _ = Fin.snoc x' (g x') := hΨΦ (Fin.snoc x' (g x'))
       have hxW : j.insertNth (g x') x' ∈ W := by
         simpa [W, hΨEq] using hyV'
@@ -925,7 +925,7 @@ public theorem HasStrictFDerivAt.exists_curve_lift {E F : Type*} [NormedAddCommG
       ∀ᶠ t : ℝ in 𝓝 0, f (γ t) = f x + t • A v := by
   -- Finite dimensionality supplies the canonical completeness required by the inverse-function
   -- construction; keeping this synthesis inside the proof preserves the public assumptions.
-  letI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let : CompleteSpace F := FiniteDimensional.complete ℝ F
   let hker := A.ker_closedComplemented_of_finiteDimensional_range
   let projection := Classical.choose hker
   let φ : ImplicitFunctionData ℝ E F A.ker := {

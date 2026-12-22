@@ -63,8 +63,8 @@ instance residueEquiv_symmToInvPair
 private theorem moduleLength_eq
     (hκ : Function.Bijective (IsLocalRing.ResidueField.map f)) (M : ModuleCat.{v} R) :
     Module.length R' ((ModuleCat.restrictScalars f).obj M) = Module.length R M := by
-  letI : Algebra R' R := f.toAlgebra
-  letI : IsScalarTower R' R ((ModuleCat.restrictScalars f).obj M) :=
+  let : Algebra R' R := f.toAlgebra
+  let : IsScalarTower R' R ((ModuleCat.restrictScalars f).obj M) :=
     ⟨fun r s m ↦ mul_smul (f r) s (m : M)⟩
   have hres : Module.length (IsLocalRing.ResidueField R') (IsLocalRing.ResidueField R) = 1 := by
     rw [Module.length_eq_of_surjective (show Function.Surjective
@@ -164,7 +164,7 @@ theorem sequence_isAdmissible
     (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) (s : Symbol R M hM) :
     IsAdmissible R' ((ModuleCat.restrictScalars f).obj M)
       (isFiniteLength f hκ M hM) (sequence f hκ M hM s) := by
-  letI : Module R' M := Module.compHom M f
+  let : Module R' M := Module.compHom M f
   intro i r hr
   have hm : f r ∈ IsLocalRing.maximalIdeal R := map_nonunit f r hr
   have hx := mem_prefixSpan_restrict f hκ M s.1 s.2
@@ -246,7 +246,7 @@ private theorem mem_prefixSpan_symbol
     x ∈ prefixSpan R' ((ModuleCat.restrictScalars f).obj M)
       (symbol f hκ M hM s).1
       ((finCongr (length_eq f hκ M hM)).symm i) := by
-  letI : Module R' M := Module.compHom M f
+  let : Module R' M := Module.compHom M f
   have hx' := mem_prefixSpan_restrict f hκ M s.1 s.2 i hx
   change x ∈ prefixSpan R' ((ModuleCat.restrictScalars f).obj M)
     (sequence f hκ M hM s)
@@ -260,7 +260,7 @@ theorem relationSubmodule_le_ker
     (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) :
     Module.FiniteLengthDeterminant.relationSubmodule R M hM ≤
       LinearMap.ker (freeHom f hκ M hM) := by
-  letI : Module R' M := Module.compHom M f
+  let : Module R' M := Module.compHom M f
   let c := finCongr (length_eq f hκ M hM)
   have kill : ∀ t, Relation R' ((ModuleCat.restrictScalars f).obj M)
       (isFiniteLength f hκ M hM) t →
@@ -402,10 +402,10 @@ private theorem exactSequence_restrict
         (isFiniteLength f hκ S.X₃ h₃) = 0) ↔ length R S.X₃ h₃ = 0 := by
     rw [hl₃]
   by_cases hi : (finCongr (length_eq f hκ S.X₂ h₂) i).val < length R S.X₁ h₁
-  · rw [dite_eq_left hi, dite_eq_left (hleft.mpr hi), symbol_coe, sequence_apply] <;> rfl
+  · rw [dite_eq_left hi, dite_eq_left (hleft.mpr hi), symbol_coe, sequence_apply]; rfl
   · rw [dite_eq_right hi, dite_eq_right (mt hleft.mp hi)]
     by_cases hzero : length R S.X₃ h₃ = 0
-    · rw [dite_eq_left hzero, dite_eq_left (hright.mpr hzero)] <;> rfl
+    · rw [dite_eq_left hzero, dite_eq_left (hright.mpr hzero)]; rfl
     · rw [dite_eq_right hzero, dite_eq_right (mt hright.mp hzero), symbol_coe, sequence_apply]
       refine congrArg (fun j ↦ Function.invFun (⇑S.g.hom) (e₃.1 j)) (Fin.ext ?_)
       simp only [finCongr_apply_coe, Fin.val_ofNat, hl₁, hl₃]

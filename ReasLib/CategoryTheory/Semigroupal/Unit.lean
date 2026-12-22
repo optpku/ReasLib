@@ -64,12 +64,6 @@ structure UnitSeed (C : Type u) [Category.{v} C] [SemigroupalCategory C] where
   /-- Right tensoring by the object is an equivalence. -/
   tensorRight_isEquivalence : (tensorRight obj).IsEquivalence
 
-/-- The unitors of a unit satisfy the triangle identity. -/
-theorem Unit.spec (unit : Unit C) :
-    ∀ X Y : C,
-      (associator X unit.obj Y).hom ≫ whiskerLeft X (unit.leftUnitor.hom.app Y) =
-        whiskerRight (unit.rightUnitor.hom.app X) Y := unit.triangle
-
 /-- Constructing a unit preserves its object, unitors, and triangle identity. -/
 theorem Unit.mk_spec (unitObj : C) (left : tensorLeft unitObj ≅ 𝟭 C)
     (right : tensorRight unitObj ≅ 𝟭 C)

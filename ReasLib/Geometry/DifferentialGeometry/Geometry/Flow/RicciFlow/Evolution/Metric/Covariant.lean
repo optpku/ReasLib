@@ -46,7 +46,7 @@ def inverseMetricCovDerivCompInFrame
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [Fintype Idx] in
-private theorem metric_localFrame_mdiffAt
+protected theorem Internal.metric_localFrame_mdiffAt
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
@@ -77,8 +77,8 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
           metricCompInFrame (I := I) S frame t x a p) := by
   classical
   subst hg
-  have ha := metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
-  have hb := metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
+  have ha := Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx a
+  have hb := Internal.metric_localFrame_mdiffAt (I := I) frame hframe hu hx b
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) hmc (frame d x) ha hb
@@ -95,37 +95,6 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
   rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d a]
   rw [covariantDerivative_eq_sum_christoffel (I := I) cov frame hframe hx d b]
   simp [metricCompInFrame, map_sum]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-alias metric_mdiffAt_finset_sum := _root_.DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-alias metric_mvfderiv_finset_sum := _root_.DifferentialGeometry.Tensor.Coordinates.mvfderiv_finset_sum_real
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-theorem metric_mvfderiv_mul
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hg : MDifferentiableAt I 𝓘(Real, Real) g x) :
-    mvfderiv (I := I) (fun y : M => f y * g y) x v =
-      f x * mvfderiv (I := I) g x v +
-        mvfderiv (I := I) f x v * g x :=
-  _root_.DifferentialGeometry.Geometry.Operator.mvfderiv_mul v hf hg
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-private theorem metric_mvfderiv_congr_eventually
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
 
 omit [SigmaCompactSpace M] in
 theorem inverseMetric_derivative_row_eq
@@ -191,8 +160,6 @@ theorem inverseMetric_derivative_row_eq
   have h1 := hlhs.derivWithin (hunique t)
   have h0 := hconst.derivWithin (hunique t)
   exact h1.symm.trans h0
-
-alias inverseMetric_derivative_solve := _root_.DifferentialGeometry.Tensor.Coordinates.inverseMetric_derivative_solve
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem inverseMetricCovDerivCompInFrame_eq_zero
@@ -262,14 +229,14 @@ theorem inverseMetricCovDerivCompInFrame_eq_zero
     have hsum :
         mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) =
           ∑ a : Idx, mvfderiv (I := I) (F a) x (frame d x) := by
-      simpa using metric_mvfderiv_finset_sum
+      simpa using Tensor.Coordinates.mvfderiv_finset_sum_real
         (I := I) (t := (Finset.univ : Finset Idx)) F (frame d x) hF_mdiff
     have hprod : ∀ a : Idx,
         mvfderiv (I := I) (F a) x (frame d x) =
           gInv t x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        metric_mvfderiv_mul (I := I) (x := x) (frame d x)
+        DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (x := x) (frame d x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hconst :
         (fun y : M => ∑ a : Idx,
@@ -283,8 +250,7 @@ theorem inverseMetricCovDerivCompInFrame_eq_zero
             gInv t y k a * metricCompInFrame (I := I) S frame t y a m)
           x (frame d x) = 0 := by
       have hderiv :=
-        metric_mvfderiv_congr_eventually (I := I) (x := x)
-          (v := frame d x) hconst
+        PDE.RicciFlow.mvfderiv_eventuallyEq_congr (I := I) (x := x) (V := frame d x) hconst
       calc
         _ = mvfderiv (I := I) (fun _ : M => if k = m then 1 else 0)
             x (frame d x) := hderiv
@@ -308,7 +274,7 @@ theorem inverseMetricCovDerivCompInFrame_eq_zero
               rw [hprod a]
       _ = mvfderiv (I := I) ((Finset.univ : Finset Idx).sum F) x (frame d x) := hsum.symm
       _ = 0 := hzero
-  have hsolve := inverseMetric_derivative_solve
+  have hsolve := Tensor.Coordinates.inverseMetric_derivative_solve
     (metric := G)
     (ric := fun a b : Idx => (-1 / 2 : Real) * DG a b)
     (gInv := U)
@@ -494,8 +460,6 @@ theorem inverseMetricCovDerivCompInFrame_eq_zero
       (∑ a : Idx, Γ a l * U k a) = 0
   rw [hDU]
   ring
-
-alias invCovZeroLocal := _root_.DifferentialGeometry.PDE.RicciFlow.inverseMetricCovDerivCompInFrame_eq_zero
 
 end Components
 

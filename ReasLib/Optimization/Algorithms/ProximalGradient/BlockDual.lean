@@ -112,24 +112,6 @@ def dual_block_proximal_gradient_dual_trajectory_step_law
       y (k + 1) ∈ dual_block_proximal_gradient_dual_step G grad_f_conj σ (block_choice k) (y k) :=
   fun k => h.step k
 
-/-- A dual block proximal-gradient trajectory starts from its prescribed initialization. -/
-theorem is_dual_block_proximal_gradient_dual_trajectory_zero
-    {p : ℕ} {G : Fin p → E → EReal} {grad_f_conj : E → E} {σ : PosReal}
-    {block_choice : ℕ → Fin p} {y0 : Fin p → E} {y : ℕ → Fin p → E}
-    (h : is_dual_block_proximal_gradient_dual_trajectory
-      G grad_f_conj σ block_choice y0 y) :
-    y 0 = y0 := h.zero
-
-/-- At iteration `k`, a dual block proximal-gradient trajectory satisfies the update selected by
-the block choice `block_choice k`. -/
-theorem is_dual_block_proximal_gradient_dual_trajectory_step
-    {p : ℕ} {G : Fin p → E → EReal} {grad_f_conj : E → E} {σ : PosReal}
-    {block_choice : ℕ → Fin p} {y0 : Fin p → E} {y : ℕ → Fin p → E}
-    (h : is_dual_block_proximal_gradient_dual_trajectory
-      G grad_f_conj σ block_choice y0 y)
-    (k : ℕ) :
-    y (k + 1) ∈ dual_block_proximal_gradient_dual_step G grad_f_conj σ (block_choice k) (y k) := h.step k
-
 section
 variable {E : Type u}
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -207,7 +189,7 @@ theorem DualBlockProximalGradient.mem_primalYStep_iff
     -- Specialize Lemma 12.5 on the active block and transport it through the normalized owner.
     exact hdual.trans <| by
       simpa [xTilde, gradFStar, fStarReal, hshift] using
-        (dual_based_proximal_gradient_dual_step_iff_mem_dual_proximal_gradient_primal_y_step
+        (DualProximalGradient.mem_primalYStep_iff
           σ f (g i) (LinearMap.id) shift hf_proper hf_closed hf_strong
           (hg_proper i) (hg_closed i) (hg_convex i) yiNext (v i) σ⁻¹)
   change yNext ∈ (fun yiNext ↦ block_coordinate_update v i (yiNext - v i)) ''
@@ -228,8 +210,6 @@ theorem DualBlockProximalGradient.mem_primalYStep_iff
     exact ⟨yiNext, (hstep yiNext).mp hyiNext, rfl⟩
   · rintro ⟨yiNext, hyiNext, rfl⟩
     exact ⟨yiNext, (hstep yiNext).mpr hyiNext, rfl⟩
-
-alias dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step := DualBlockProximalGradient.mem_primalYStep_iff
 
 -- Proof sketch: unfold `dual_block_proximal_gradient_primal_y_step` and then expand the active
 -- one-block owner `dual_proximal_gradient_primal_y_step` at the canonical value `L = σ⁻¹`.
@@ -260,7 +240,7 @@ theorem dual_block_proximal_gradient_dual_step_iff_mem_update_image_scaled_prox
       (block_coordinate_update_eq_update v i (yiNext - v i))
   simpa [dual_block_proximal_gradient_primal_y_step, dual_proximal_gradient_primal_y_step, hσ,
     hupdate] using
-    dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step
+    DualBlockProximalGradient.mem_primalYStep_iff
       f g σ hf_proper hf_closed hf_strong hg_proper hg_closed hg_convex i yNext v
 
 omit hf_proper hf_closed hf_strong hg_proper hg_closed hg_convex

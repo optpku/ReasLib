@@ -232,7 +232,7 @@ theorem gradientNormLinear_error {p : Parameters} {D : Fin 2 → ℝ} {K c B A E
       (3 * (D 0 + D 1) + K + A) * p.scale (k / 2) := by
   have hnorm : |‖p.gradient k‖ - p.radius k| ≤ A * p.scale (k / 2) ^ 3 := by
     have hreverse := abs_norm_sub_norm_le (p.gradient k) (p.point k)
-    rw [PhysicalRealization.point_norm p k (zero_lt_one.trans (hr.above_one k)).le] at hreverse
+    rw [PointGeometry.point_norm p k (zero_lt_one.trans (hr.above_one k)).le] at hreverse
     have hcoefficient : ‖p.gradient k - p.point k‖ ≤ A * p.scale (k / 2) ^ 3 := by
       simpa only [InterpolationSum.polarCoefficient_apply] using hc.norm_le k
     exact hreverse.trans hcoefficient
@@ -447,7 +447,7 @@ theorem polarGradientNormOscillation :
   have hD := RadiusExpansions.radiusCoefficients_pos νStar hparameter
   have hDzero := hD.1
   have hDone := hD.2
-  have ha := ActualObjective.baseAngle_pos
+  have ha := AngularGeometry.baseAngle_pos
   have hν : 0 < νStar := ha.trans hnear.1
   have hL : 0 < L := by
     dsimp only [L]
@@ -618,7 +618,7 @@ theorem inverseHessian_det_phase (p : Parameters) (hstart : 0 < p.startIndex)
 above the base angle makes the limiting Xu jump strictly larger than four. -/
 theorem xuJumpLimit_gt_four (ν : ℝ) (hparameter : ν ∈ TwoCycle.parameterSet)
     (hν : baseAngle < ν) : 4 < 2 * cycleW ν / cycleZ ν := by
-  have ha := ActualObjective.baseAngle_pos
+  have ha := AngularGeometry.baseAngle_pos
   have hνpos : 0 < ν := ha.trans hν
   have hden : 0 < 2 * ν - baseAngle := by linarith
   have hthree : (0 : ℝ) < 3 := by norm_num
@@ -770,7 +770,7 @@ theorem polarNormalizedPhaseLimits :
           Tendsto (fun j ↦ (StageFeasibility.stateMatrix (phaseState p j i)).det)
             atTop (𝓝 (cycleK νStar)) := by
   obtain ⟨η₀, hη₀, hactual⟩ := Continuation.polarLimits
-  have ha := ActualObjective.baseAngle_pos
+  have ha := AngularGeometry.baseAngle_pos
   have hquarter : 0 < baseAngle / 4 := by positivity
   refine ⟨min η₀ (baseAngle / 4), lt_min hη₀ hquarter, ?_⟩
   intro νStar hnear
@@ -1087,9 +1087,8 @@ theorem xuScalar_phase_tendsto {p : Parameters} {D : Fin 2 → ℝ} {K c B : ℝ
   have hproduct := ((((hζ.mul hradius).mul hradiusNext).mul hsin).mul hσ).mul hratio
   have hnormalized (j : ℕ) := xuScalar_phase_normalization p hstart j i
     (hfeasible _).1 (hfeasible _).2.1 (hfeasible _).2.2.2 (hr.recurrence _)
-  simpa only [hnormalized, Pi.div_def, Function.comp_def, WolfeRatios.sinFactor_zero,
+  simpa only [hnormalized, Pi.div_def, Function.comp_def, Normalized.sinFactor_at_zero,
     one_mul, mul_one] using hproduct
-
 
 /-- the actual step length and physical
 secant pairing make Xu's scalar positive at every index. -/
@@ -1245,7 +1244,7 @@ theorem polarScalarAsymptotics :
     simpa only [Set.mem_Ioi] using (TwoCycle.cycleFamily_mapsTo_positive hparameter).2.2
   have hZstar : 0 < cycleZ νStar := by
     simpa only [Set.mem_Ioi] using (TwoCycle.cycleFamily_mapsTo_positive hparameter).2.1
-  have ha := ActualObjective.baseAngle_pos
+  have ha := AngularGeometry.baseAngle_pos
   have hLeadingPositive (i : Fin 2) : 0 < xuLeadingCoefficient νStar i := by
     fin_cases i
     · have h : 0 < 2 * baseAngle * cycleW νStar := by positivity

@@ -45,24 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLow_self_zero
-    (g : SmoothRiemannianMetric I M) :
-    metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
-  intro x
-  apply ContinuousMultilinearMap.ext
-  intro m
-  change unitModel (I := I) (M := M) g 3
-      (metricLoweredConnectionDifferenceCoefficient (I := I) g g) x m = 0
-  rw [show m = fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m i)) by
-    funext i
-    exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply (m i)]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.connectionDifferenceLoweredCc_unitModel_apply_tangent]
-  rw [PDE.DeTurck.connectionDifference_self]
-  simp
-
 theorem connSec_h1_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 ≤ Λ)
@@ -175,7 +157,7 @@ theorem insert_h1_uniform
         (Equiv.refl _) R hR hP
   have hFixEq : Fix = metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
     dsimp only [Fix]
-    rw [connLow_self_zero (I := I) g₀, sub_zero]
+    rw [Internal.connLow_self_zero (I := I) g₀, sub_zero]
   have hFix : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ F ^ 2 := by
     rw [hFixEq]

@@ -33,7 +33,7 @@ when it admits a subgradient satisfying this condition.
 
 open scoped BigOperators
 
--- Proof sketch: unfold `stdSimplex`; its defining predicate is exactly the conjunction of
+-- Proof sketch: unfold `standardSimplex`; its defining predicate is exactly the conjunction of
 -- coordinatewise nonnegativity and the condition that the finite sum of the coordinates is `1`.
 /-- Membership in the unit simplex means coordinatewise nonnegativity and coordinate sum `1`. -/
 theorem mem_unitSimplex_iff (n : ℕ) {x : Fin n → ℝ} :
@@ -222,7 +222,7 @@ theorem isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier
       IsMinOn f (standardSimplex ℝ (Fin n)) xStar ↔
         ∃ g' : Module.Dual ℝ (Fin n → ℝ),
           g' ∈ ∂ f(xStar) ∧ -g' ∈ normal_cone (standardSimplex ℝ (Fin n)) xStar :=
-    isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper (f := f) hf hconv hΔ
+    isMinOn_iff_exists_subgradient_neg_mem_normal_cone (f := f) hf hconv hΔ
       (by simpa [Set.inter_comm] using hri) hxStar
   constructor
   · intro hxmin

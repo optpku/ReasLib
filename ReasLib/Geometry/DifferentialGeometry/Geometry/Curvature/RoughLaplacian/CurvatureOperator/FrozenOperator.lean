@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.DifferentialOperatorProportionalBounds
@@ -256,128 +257,6 @@ noncomputable def pureRFrozenDiffOp
         castCcTensorRank g 0 (by omega : (r + 1) + p = r + (p + 1))
           (pureRFrozenDiffOp g B hB p (r + 1) (covGrad (I := I) (M := M) g 0 r W))
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M) (S : TensorRSSpace 0 s I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x)
-    (hn : n = Module.finrank ℝ (TangentSpace I x))
-    (horth : ∀ i j : Fin n, g.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
-      ∑ K : Fin 0 → Fin n, ∑ J : Fin s → Fin n,
-        fiberNormSqSummand (I := I) (M := M) g x 0 s S n e K J := by
-  classical
-  subst hn
-  have : Nonempty (Fin (Module.finrank ℝ (TangentSpace I x))) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))⟩⟩
-  have he_li : LinearIndependent ℝ e := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g.inner x (e k) (∑ j ∈ fs, c j • e j) = 0 := by rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g.inner x (e k) (c j • e j) = c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g.inner x (e k)).map_smul (c j) (e j), smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk; rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ (TangentSpace I x))) =
-      Module.finrank ℝ (TangentSpace I x) := Fintype.card_fin _
-  set bse : Module.Basis (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse_eq : ∀ i, bse i = e i := by
-    intro i; rw [hbse_def]; exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard)
-      i
-  have hbse_orth : ∀ i j, g.inner x (bse i) (bse j) = if i = j then (1 : ℝ) else 0 := by
-    intro i j; rw [hbse_eq i, hbse_eq j]; exact horth i j
-  have hstep : riemannianFiberNormSq (I := I) (M := M) g 0 s x S =
-      ∑ ψ : Fin s → Fin (Module.finrank ℝ (TangentSpace I x)),
-        Tensor0SSpace.toModel
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from S)
-              (unitZeroSec (I := I) (M := M) x))
-            (fun k => e (ψ k)) ^ 2 := by
-    rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g 0 s x S]
-    rw [show tensorInnerPointwise (I := I) (M := M) g 0 s x
-          (TensorRSSpace.toModel S) (TensorRSSpace.toModel S) =
-        covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
-          (lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel S))
-          (lowerAllUpperIndices (I := I) (M := M) g 0 s x (TensorRSSpace.toModel S)) from rfl]
-    rw [tensorInnerPointwise_0s_eq_diag_sum_orthoFrame (I := I) (M := M) g x (0 + s)
-      bse hbse_orth _ _]
-    have hkey : ∀ ξ : Fin (0 + s) → Fin (Module.finrank ℝ (TangentSpace I x)),
-        lowerAllUpperIndices (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel S) (fun k => bse (ξ k)) =
-          Tensor0SSpace.toModel
-              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from S)
-                (unitZeroSec (I := I) (M := M) x))
-              (fun j : Fin s => bse (ξ (Fin.natAdd 0 j))) := by
-      intro ξ
-      rw [lowerAllUpperIndices_apply (I := I) (M := M) g 0 s x (TensorRSSpace.toModel S)
-        (fun k => bse (ξ k))]
-      rw [toModel_tensorRS_apply (I := I) (M := M) 0 s x S (unitZeroSec (I := I) (M := M) x)]
-      rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel]
-      rw [separableFormAt_zero (I := I) (M := M) g x
-        (fun i : Fin 0 => (fun k => bse (ξ k)) (Fin.castAdd s i))]
-    have hstep2 : ∀ ξ : Fin (0 + s) → Fin (Module.finrank ℝ (TangentSpace I x)),
-        lowerAllUpperIndices (I := I) (M := M) g 0 s x
-              (TensorRSSpace.toModel S) (fun k => bse (ξ k)) *
-            lowerAllUpperIndices (I := I) (M := M) g 0 s x
-              (TensorRSSpace.toModel S) (fun k => bse (ξ k)) =
-          Tensor0SSpace.toModel
-              ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from S)
-                (unitZeroSec (I := I) (M := M) x))
-              (fun k => e (ξ (Fin.natAdd 0 k))) ^ 2 := by
-      intro ξ
-      rw [hkey ξ, ← pow_two]
-      congr 2
-      funext k
-      rw [hbse_eq]
-    refine Eq.trans (Finset.sum_congr rfl (fun ξ _ => hstep2 ξ)) ?_
-    refine Fintype.sum_bijective
-      (fun ξ : Fin (0 + s) → Fin (Module.finrank ℝ (TangentSpace I x)) =>
-        fun k : Fin s => ξ (Fin.natAdd 0 k))
-      ?_ _ _ (fun ξ => rfl)
-    refine ⟨fun ξ₁ ξ₂ h => ?_, fun φ => ⟨fun k => φ (Fin.cast (Nat.zero_add s) k), ?_⟩⟩
-    · funext k
-      have hk : k = Fin.natAdd 0 (Fin.cast (Nat.zero_add s) k) := by ext; simp
-      rw [hk]; exact congrFun h (Fin.cast (Nat.zero_add s) k)
-    · funext k
-      change φ (Fin.cast (Nat.zero_add s) (Fin.natAdd 0 k)) = φ k
-      have : Fin.cast (Nat.zero_add s) (Fin.natAdd 0 k) = k := by ext; simp
-      rw [this]
-  rw [hstep]
-  rw [Finset.sum_eq_single (fun k : Fin 0 => k.elim0)]
-  · refine Finset.sum_congr rfl (fun J _ => ?_)
-    rw [fiberNormSqSummand_eq_component_sq]
-    have hweight : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-        (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
-        unitZeroSec (I := I) (M := M) x := by
-      have hcf : ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun k => g.inner x (e ((fun k : Fin 0 => k.elim0) k))) : Tensor0SSpace 0 I x) =
-          coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0) := rfl
-      rw [hcf]
-      apply Tensor0SSpace.toModel_injective
-      apply ContinuousMultilinearMap.ext
-      intro mm
-      have hL : Tensor0SSpace.toModel (coframeS (I := I) (M := M) g x 0 e
-          (fun k : Fin 0 => k.elim0)) mm = 1 := by
-        have h1 : Tensor0SSpace.toModel (coframeS (I := I) (M := M) g x 0 e
-            (fun k : Fin 0 => k.elim0)) mm =
-            coframeS (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)
-              (fun k : Fin 0 => k.elim0) := by
-          apply congrArg; funext k; exact k.elim0
-        rw [h1, coframeS_apply (I := I) (M := M) g x 0 e (fun k : Fin 0 => k.elim0)
-          (fun k : Fin 0 => k.elim0)]
-        simp
-      have hR : Tensor0SSpace.toModel (unitZeroSec (I := I) (M := M) x) mm = 1 := by
-        rw [unitZeroSec_apply (I := I) (M := M) x, Tensor0SSpace.toModel_ofModel,
-          ContinuousMultilinearMap.constOfIsEmpty_apply]
-      rw [hL, hR]
-    rw [fiberNormSqComponent, hweight]
-    rfl
-  · intro K _ hK; exact absurd (Subsingleton.elim K (fun k : Fin 0 => k.elim0)) hK
-  · intro h; exact absurd (Finset.mem_univ (fun k : Fin 0 => k.elim0)) h
-
 omit [SigmaCompactSpace M] in
 private lemma exists_uniform_riemannOp_tensorCov_proportional
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
@@ -476,97 +355,6 @@ private lemma pureRFrozenEndoFib_slot0Curry_riemannianFiberNormSq_eq
   rw [pureRFrozenEndoFib]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma covGradBundleEquiv_symm_reading_riemannianFiberNormSq_le
-    (g : SmoothRiemannianMetric I M) (m : ℕ) (x : M)
-    (T : TensorRSSpace 0 (m + 1) I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (K₀ : Fin 0 → Fin n)
-    (hreprS : ∀ S : TensorRSSpace 0 m I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 m x S =
-        ∑ K : Fin 0 → Fin n, ∑ J : Fin m → Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x 0 m S n e K J)
-    (hreprSucc : ∀ S : TensorRSSpace 0 (m + 1) I x,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x S =
-        ∑ K : Fin 0 → Fin n, ∑ J : Fin (m + 1) → Fin n,
-          fiberNormSqSummand (I := I) (M := M) g x 0 (m + 1) S n e K J)
-    (a : Fin n) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 m x
-        ((covariantSlotBundleEquiv (I := I) (M := M) 0 m x).symm T (e a)) ≤
-      riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x T := by
-  classical
-  have heq : riemannianFiberNormSq (I := I) (M := M) g 0 m x
-        ((covariantSlotBundleEquiv (I := I) (M := M) 0 m x).symm T (e a)) =
-      riemannianFiberNormSq (I := I) (M := M) g 0 m x
-        (slot0Curry (I := I) (M := M) g x m e K₀ T a) := by
-    rw [riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x m e hreprS _ K₀,
-      riemannianFiberNormSq_eq_sum_componentS_sq (I := I) (M := M) g x m e hreprS _ K₀]
-    refine Finset.sum_congr rfl (fun J _ => ?_)
-    congr 1
-    unfold fiberNormSqComponent
-    set ωK : Tensor0SSpace 0 I x :=
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 0 x).symm
-        ((ContinuousMultilinearMap.mkPiAlgebra ℝ (Fin 0) ℝ).compContinuousLinearMap
-          (fun k => g.inner x (e (K₀ k)))) with hωK
-    have hslot : (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace m I x from
-            slot0Curry (I := I) (M := M) g x m e K₀ T a) ωK =
-          tensor0SCurry (I := I) (M := M) m x
-            ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from T) ωK) (e a) := by
-      rw [slot0Curry_apply (I := I) (M := M) g x m e K₀ T a ωK]
-      have hcoframe : coframeS (I := I) (M := M) g x 0 e K₀ = ωK := by
-        rw [hωK]
-        rfl
-      have hscalar : tensor00Scalar (I := I) (M := M) x ωK = 1 := by
-        rw [tensor00Scalar_apply (I := I) (M := M) x ωK (fun k : Fin 0 => k.elim0)]
-        change Tensor0SSpace.eval ωK (fun k : Fin 0 => k.elim0) = 1
-        rw [hωK, Tensor0SSpace.eval_fiber_equiv_symm,
-          ContinuousMultilinearMap.compContinuousLinearMap_apply,
-          ContinuousMultilinearMap.mkPiAlgebra_apply]
-        simp
-      rw [hcoframe, hscalar, one_smul]
-    rw [covariantSlotBundleEquiv_symm_apply_eval
-      (I := I) (M := M) 0 m x T (e a) ωK (fun k => e (J k))]
-    rw [hslot]
-    rw [TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-      (T := (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from T) ωK)
-      (v0 := e a) (vs := fun k => e (J k))]
-  rw [heq]
-  exact riemannianFiberNormSq_slot0Curry_le_of_frame (I := I) (M := M) g m x e K₀
-    hreprS hreprSucc T a
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma covGradBundleEquiv_symm_reading_riemannianFiberNormSq_le_centreFrame
-    (g : SmoothRiemannianMetric I M) (m : ℕ) (x₀ : M)
-    (T : TensorRSSpace 0 (m + 1) I x₀)
-    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
-    (hBorth : ∀ i j : Fin (Module.finrank ℝ E),
-      g.inner x₀ (B i x₀) (B j x₀) = if i = j then (1 : ℝ) else 0)
-    (i : Fin (Module.finrank ℝ E)) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 m x₀
-        ((covariantSlotBundleEquiv (I := I) (M := M) 0 m x₀).symm T (B i x₀)) ≤
-      riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x₀ T := by
-  classical
-  set eC : Fin (Module.finrank ℝ E) → TangentSpace I x₀ := fun j => B j x₀ with heC_def
-  have hnC : Module.finrank ℝ E = Module.finrank ℝ (TangentSpace I x₀) := rfl
-  have horthC : ∀ a b : Fin (Module.finrank ℝ E),
-      g.inner x₀ (eC a) (eC b) = if a = b then (1 : ℝ) else 0 := fun a b => hBorth a b
-  set K₀ : Fin 0 → Fin (Module.finrank ℝ E) := fun k => k.elim0 with hK₀
-  have hreprS : ∀ S : TensorRSSpace 0 m I x₀,
-      riemannianFiberNormSq (I := I) (M := M) g 0 m x₀ S =
-        ∑ K : Fin 0 → Fin (Module.finrank ℝ E), ∑ J : Fin m → Fin (Module.finrank ℝ E),
-          fiberNormSqSummand (I := I) (M := M) g x₀ 0 m S (Module.finrank ℝ E) eC K J :=
-    fun S => riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g m x₀ S eC hnC horthC
-  have hreprSucc : ∀ S : TensorRSSpace 0 (m + 1) I x₀,
-      riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x₀ S =
-        ∑ K : Fin 0 → Fin (Module.finrank ℝ E), ∑ J : Fin (m + 1) → Fin (Module.finrank ℝ E),
-          fiberNormSqSummand (I := I) (M := M) g x₀ 0 (m + 1) S (Module.finrank ℝ E) eC K J :=
-    fun S => riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (m + 1) x₀ S eC hnC
-      horthC
-  have h := covGradBundleEquiv_symm_reading_riemannianFiberNormSq_le (I := I) (M := M) g m x₀ T eC K₀
-    hreprS hreprSucc i
-  rwa [heC_def] at h
-
 omit [SigmaCompactSpace M] in
 theorem exists_proportional_pureRFrozenFrameDiffOp_orderZero
     (g : SmoothRiemannianMetric I M) :
@@ -611,13 +399,13 @@ theorem exists_proportional_pureRFrozenFrameDiffOp_orderZero
           riemannianFiberNormSq (I := I) (M := M) g 0 m x₀ S =
             ∑ K : Fin 0 → Fin n, ∑ J : Fin m → Fin n,
               fiberNormSqSummand (I := I) (M := M) g x₀ 0 m S n e K J :=
-        fun S => riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g m x₀ S e
+        fun S => Analysis.Elliptic.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g m x₀ S e
           (by rw [hn]) horth
       have hreprSucc : ∀ S : TensorRSSpace 0 (m + 1) I x₀,
           riemannianFiberNormSq (I := I) (M := M) g 0 (m + 1) x₀ S =
             ∑ K : Fin 0 → Fin n, ∑ J : Fin (m + 1) → Fin n,
               fiberNormSqSummand (I := I) (M := M) g x₀ 0 (m + 1) S n e K J :=
-        fun S => riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (m + 1) x₀ S e
+        fun S => Analysis.Elliptic.riemannianFiberNormSq_eq_sum_fiberNormSqSummand_of_orthoFrame (I := I) (M := M) g (m + 1) x₀ S e
           (by rw [hn]) horth
       rw [show (pureRFrozenEndo0 (I := I) (M := M) g B
             (fun i => smoothOrthoFrame_smooth (I := I) g x₀ i) (m + 1) W).toSection x₀ =
@@ -661,7 +449,8 @@ theorem exists_proportional_pureRFrozenFrameDiffOp_orderZero
           rw [hgB, hge, mul_one, mul_one, ← hCsm_def] at hbound
           refine le_trans hbound ?_
           refine mul_le_mul_of_nonneg_left ?_ (by rw [hCsm_def]; exact hCsup_nonneg m)
-          exact covGradBundleEquiv_symm_reading_riemannianFiberNormSq_le_centreFrame (I := I) (M := M) g m x₀
+          exact Analysis.Elliptic.riemannianFiberNormSq_covGradBundleEquiv_symm_reading_le
+            (I := I) (M := M) g m x₀
             (W.toSection x₀) B hBorth i
         refine le_trans (Finset.sum_le_sum (fun i _ => hsummand i)) ?_
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hcard_le]

@@ -585,7 +585,7 @@ private theorem branchHess_perp_le_of_minimizing
     (I := I) g hEnorm p u w L hL hu huw hmin hsec
   have huL_pos : 0 < g.inner p uL uL := by
     dsimp only [uL]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hroot : Real.sqrt (g.inner p uL uL) = L := by
     dsimp only [uL]
@@ -611,7 +611,7 @@ private theorem branchHess_perp_le_of_minimizing
   rw [← hJLone, hshape, hleft, hright]
   exact hindex
 
-private theorem branchHess_perp_radial_eq_zero
+protected theorem Internal.branchHess_perp_radial_eq_zero
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p)
@@ -661,7 +661,7 @@ private theorem branchHess_perp_radial_eq_zero
   rw [← hw]
   simpa only [γ, J] using hshape
 
-private theorem branchHess_symm
+protected theorem Internal.branchHess_symm
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p)
@@ -724,7 +724,7 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
   let Hess := hessFun (I := I) g (branchRadius (I := I) g B) q
   have hv : 0 < g.inner p v v := by
     dsimp only [v]
-    rw [gInner_smul_self (I := I) g p L u, hu]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu]
     positivity
   have hVsq : g.inner q V V = L ^ 2 := by
     calc
@@ -733,7 +733,7 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
           intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
       _ = L ^ 2 := by
         dsimp only [v]
-        rw [gInner_smul_self (I := I) g p L u, hu, mul_one]
+        rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L u, hu, mul_one]
   have hVpos : 0 < g.inner q V V := hVsq.symm ▸ sq_pos_of_pos hL
   let a : Real := g.inner q V Y / L ^ 2
   let Z : TangentSpace I q := Y - a • V
@@ -765,10 +765,10 @@ theorem branchHess_le_of_minimizing_of_sectional_curvature_nonnegative
         hL hu hsrc hmin hsec' Z hZperp
   have hZV : Hess Z V = 0 := by
     simpa only [Hess, q, γ, v, V] using
-      branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
+      Internal.branchHess_perp_radial_eq_zero (I := I) g hEnorm p v B hv hsrc Z hZperp
   have hsymm : Hess Z V = Hess V Z := by
     simpa only [Hess, q, γ, v, V] using
-      branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
+      Internal.branchHess_symm (I := I) g hEnorm p v B hv hsrc Z V
   have hVZ : Hess V Z = 0 := hsymm.symm.trans hZV
   have hsrcv : (v : E) ∈ B.hom.source := by
     with_unfolding_all exact hsrc

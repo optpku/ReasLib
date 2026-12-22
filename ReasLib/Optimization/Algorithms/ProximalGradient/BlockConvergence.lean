@@ -191,7 +191,7 @@ lemma rbpgIterateObjective_eq_coeToReal
           hproblem.toIsBlockProximalGradientProblem
           hxn_g)
   have hsep_ne_bot : separableSum g xn ≠ ⊥ :=
-    (separableSum_proper g hproblem.block_g_proper).ne_bot xn
+    (separableSum_proper g (hf_proper := hproblem.block_g_proper)).ne_bot xn
   have hobj_ne_top :
       (f + separableSum g) xn ≠ ⊤ := by
     rw [Pi.add_apply]
@@ -703,7 +703,7 @@ lemma rbpgObjective_eq_coeToReal_of_mem_effective_domain
           hproblem.toIsBlockProximalGradientProblem
           hxPoint)
   have hsep_ne_bot : separableSum g xPoint ≠ ⊥ :=
-    (separableSum_proper g hproblem.block_g_proper).ne_bot xPoint
+    (separableSum_proper g (hf_proper := hproblem.block_g_proper)).ne_bot xPoint
   have hobj_ne_top :
       (f + separableSum g) xPoint ≠ ⊤ := by
     rw [Pi.add_apply]
@@ -782,11 +782,7 @@ lemma rbpgFrozenHistoryNextIterate_eq_blockUpdate
           (Li i : ℝ) •
             (xk i - hproblem.toIsBlockProximalGradientProblem.prox_point (Li i) i xk) := by
       -- Rewrite the randomized block residual to the owner-level scaled prox displacement.
-      simpa using
-        randomized_block_gradient_mapping_apply_def
-          (h := hproblem.toIsBlockProximalGradientProblem)
-          (x := xk)
-          (i := i)
+      simp
     have hLi_ne : (Li i : ℝ) ≠ 0 := ne_of_gt (PosReal.coe_pos (Li i))
     -- Solve the scaled residual identity for the actual active-block displacement.
     calc
@@ -926,7 +922,7 @@ lemma rbpgSeparableSum_toRealDiff_blockCoordinateUpdate
                   dsimp [y]
                   rw [block_coordinate_update_apply_same]
                   abel
-                simpa [hyi]
+                simp [hyi]
               · refine Finset.sum_congr rfl ?_
                 intro j hj
                 have hji : j ≠ i := (Finset.mem_erase.mp hj).1
@@ -1589,7 +1585,7 @@ lemma rbpgRawFDerivCompBlockInsertion_eq_blockToDual
       by_cases hij : i = j
       · subst i
         simp [block_coordinate_update]
-      · simp [block_coordinate_update, hij]
+      · simp [block_coordinate_update]
     have hambientAtUpdate :
         HasFDerivAt
           (fun y : (i : ι) → Ei i ↦ (f y).toReal)
@@ -1823,7 +1819,7 @@ lemma rbpgFrozenHistoryOneBlockProxSupportRearranged
           inner ℝ (gi - block_gradient i xk)
             ((xStar i - xk i) + (1 / (Li i : ℝ)) • gi) := by
               congr 2
-              simp [yi, sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+              simp [yi, sub_eq_add_neg, add_left_comm, add_comm]
       _ =
           inner ℝ (gi - block_gradient i xk) (xStar i - xk i) +
             inner ℝ (gi - block_gradient i xk) ((1 / (Li i : ℝ)) • gi) := by
@@ -1970,7 +1966,7 @@ lemma rbpgOneBlockCompositeObjectiveUpper
             inner ℝ (block_gradient i xk - gi) (xStar i - xk i) -
             ((1 : ℝ) / (2 * (Li i : ℝ))) * ‖gi‖ ^ (2 : ℕ) := by
       have hsum0 := add_le_add hdescent hsupport''
-      convert! hsum0 using 1 <;> (try field_simp [hLi_pos.ne']) <;> ring
+      convert! hsum0 using 1; (try field_simp [hLi_pos.ne']) <;> ring
     dsimp [extra]
     linarith [hsum]
   have hreal' :
@@ -2075,7 +2071,7 @@ lemma rbpgCompositeSupportGapAtOptimizer
       FOpt = (f xStar).toReal + (separableSum g xStar).toReal := by
     calc
       FOpt = ((f + separableSum g) xStar).toReal := by
-        simpa [rbpgObjective_eq_optimal_value_of_mem_optimal_set hproblem hxStar]
+        simp [rbpgObjective_eq_optimal_value_of_mem_optimal_set hproblem hxStar]
       _ = (f xStar).toReal + (separableSum g xStar).toReal := by
         rw [rbpgObjective_eq_real_sum_of_mem_effective_domain hproblem hxStar_g, EReal.toReal_coe,
           hsep_xStar]

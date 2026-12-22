@@ -62,17 +62,17 @@ private lemma mem_split_hull_of_segment
   exact (segment_subset_convexHull hx hy) hz
 
 /-- The strict upper split halfspace
-`{x | split_dot π x < π₀ + 1}` is convex. -/
+`{x | Int.realDotProduct π x < π₀ + 1}` is convex. -/
 private lemma split_dot_strict_upper_halfspace_convex
     {n : ℕ}
     (π : Fin n → ℤ)
     (π0 : ℤ) :
-    Convex ℝ {x : Fin n → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+    Convex ℝ {x : Fin n → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
   intro x hx y hy a b ha hb hab
   -- Rewrite the split functional on the affine combination and keep one strict inequality.
   have hsplit :
-      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := by
-    rw [split_dot_eq_sum, split_dot_eq_sum, split_dot_eq_sum]
+      Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := by
+    rw [Int.realDotProduct_eq_sum, Int.realDotProduct_eq_sum, Int.realDotProduct_eq_sum]
     calc
       ∑ j : Fin n, (π j : ℝ) * (a * x j + b * y j)
           = ∑ j : Fin n, (a * ((π j : ℝ) * x j) + b * ((π j : ℝ) * y j)) := by
@@ -85,12 +85,12 @@ private lemma split_dot_strict_upper_halfspace_convex
   · have hb_one : b = 1 := by linarith
     simpa [ha_zero, hb_one, hsplit] using hy
   · have ha_pos : 0 < a := lt_of_le_of_ne ha (Ne.symm ha_zero)
-    have hx' : a * split_dot π x < a * ((π0 : ℝ) + 1) := by
+    have hx' : a * Int.realDotProduct π x < a * ((π0 : ℝ) + 1) := by
       exact mul_lt_mul_of_pos_left hx ha_pos
-    have hy' : b * split_dot π y ≤ b * ((π0 : ℝ) + 1) := by
+    have hy' : b * Int.realDotProduct π y ≤ b * ((π0 : ℝ) + 1) := by
       exact mul_le_mul_of_nonneg_left hy.le hb
     calc
-      split_dot π (a • x + b • y) = a * split_dot π x + b * split_dot π y := hsplit
+      Int.realDotProduct π (a • x + b • y) = a * Int.realDotProduct π x + b * Int.realDotProduct π y := hsplit
       _ < a * ((π0 : ℝ) + 1) + b * ((π0 : ℝ) + 1) := by
             exact add_lt_add_of_lt_of_le hx' hy'
       _ = (π0 : ℝ) + 1 := by
@@ -378,25 +378,25 @@ private def rightBoundaryPoint (q : ℕ) : Fin 2 → ℝ :=
 /-- The split value of the origin is always `0`. -/
 private lemma split_dot_origin
     (π : Fin 2 → ℤ) :
-    split_dot π origin = 0 := by
+    Int.realDotProduct π origin = 0 := by
   -- Only zero coordinates contribute at the origin.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [origin]
 
 /-- The split value at `(1,0)` is the first split coefficient. -/
 private lemma split_dot_x0AxisVertex
     (π : Fin 2 → ℤ) :
-    split_dot π x0AxisVertex = (π 0 : ℝ) := by
+    Int.realDotProduct π x0AxisVertex = (π 0 : ℝ) := by
   -- Only the first coordinate survives on the `x₀`-axis vertex.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [x0AxisVertex]
 
 /-- The split value at `(0,1)` is the second split coefficient. -/
 private lemma split_dot_x1AxisVertex
     (π : Fin 2 → ℤ) :
-    split_dot π x1AxisVertex = (π 1 : ℝ) := by
+    Int.realDotProduct π x1AxisVertex = (π 1 : ℝ) := by
   -- Only the second coordinate survives on the `x₁`-axis vertex.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [x1AxisVertex]
 
 /-- The split value at the top vertex depends only on the coefficient
@@ -404,10 +404,10 @@ sum `π₀ + π₁`. -/
 private lemma split_dot_topVertex
     (π : Fin 2 → ℤ)
     (q : ℕ) :
-    split_dot π (topVertex q) =
+    Int.realDotProduct π (topVertex q) =
       ((q : ℝ) * ((π 0 + π 1 : ℤ) : ℝ)) / ((q : ℝ) - 1) := by
   -- The two equal top coordinates collapse the dot product to the coefficient sum.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [topVertex]
   ring
 
@@ -416,12 +416,12 @@ formula with denominator `q² - q - 1`. -/
 private lemma split_dot_leftBoundaryPoint
     (π : Fin 2 → ℤ)
     (q : ℕ) :
-    split_dot π (leftBoundaryPoint q) =
+    Int.realDotProduct π (leftBoundaryPoint q) =
       ((π 0 : ℝ) * (q : ℝ) * ((q : ℝ) - 1) +
           (π 1 : ℝ) * ((q : ℝ) ^ 2 - 2)) /
         ((q : ℝ) ^ 2 - (q : ℝ) - 1) := by
   -- Expand the dot product against the explicit boundary-point coordinates.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [leftBoundaryPoint]
   ring
 
@@ -430,12 +430,12 @@ formula with denominator `q² - q - 1`. -/
 private lemma split_dot_rightBoundaryPoint
     (π : Fin 2 → ℤ)
     (q : ℕ) :
-    split_dot π (rightBoundaryPoint q) =
+    Int.realDotProduct π (rightBoundaryPoint q) =
       ((π 0 : ℝ) * ((q : ℝ) ^ 2 - 2) +
           (π 1 : ℝ) * (q : ℝ) * ((q : ℝ) - 1)) /
         ((q : ℝ) ^ 2 - (q : ℝ) - 1) := by
   -- The symmetric boundary-point coordinates give the mirrored formula.
-  rw [split_dot_eq_sum, Fin.sum_univ_two]
+  rw [Int.realDotProduct_eq_sum, Fin.sum_univ_two]
   simp [rightBoundaryPoint]
   ring
 
@@ -1021,22 +1021,22 @@ private lemma upperWitness_forces_axisUpper
         x0AxisVertex ∈ split_branch_upper (layer q) π π0
     · exact Or.inl hx0Upper
     · have horigin_strict :
-          origin ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          origin ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- The lower branch bound is strictly below the upper split threshold.
-        change split_dot π origin < (π0 : ℝ) + 1
+        change Int.realDotProduct π origin < (π0 : ℝ) + 1
         linarith
       have hx0_strict :
-          x0AxisVertex ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          x0AxisVertex ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- If the axis vertex were not strictly below `π₀ + 1`, it would already be upper.
-        have hx0_not_upper_ineq : ¬ (π0 : ℝ) + 1 ≤ split_dot π x0AxisVertex := by
+        have hx0_not_upper_ineq : ¬ (π0 : ℝ) + 1 ≤ Int.realDotProduct π x0AxisVertex := by
           intro hx0_upper_ineq
           exact hx0Upper ((mem_split_branch_upper_iff).2 ⟨hx0Layer, hx0_upper_ineq⟩)
         exact lt_of_not_ge hx0_not_upper_ineq
       have htop_strict :
-          topVertex q ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          topVertex q ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         exact htop_upper_strict
       have hy_strict :
-          y ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          y ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- Convexity of the strict halfspace propagates the vertex inequalities to the witness.
         refine convexHull_min ?_ (split_dot_strict_upper_halfspace_convex π π0) hyTri
         rintro z ⟨i, rfl⟩
@@ -1044,28 +1044,28 @@ private lemma upperWitness_forces_axisUpper
         · exact horigin_strict
         · exact hx0_strict
         · exact htop_strict
-      have hy_upper_strict : split_dot π y < (π0 : ℝ) + 1 := hy_strict
+      have hy_upper_strict : Int.realDotProduct π y < (π0 : ℝ) + 1 := hy_strict
       linarith
   · by_cases hx1Upper :
         x1AxisVertex ∈ split_branch_upper (layer q) π π0
     · exact Or.inr hx1Upper
     · have horigin_strict :
-          origin ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          origin ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- The origin remains strictly below the upper split threshold.
-        change split_dot π origin < (π0 : ℝ) + 1
+        change Int.realDotProduct π origin < (π0 : ℝ) + 1
         linarith
       have hx1_strict :
-          x1AxisVertex ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          x1AxisVertex ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- If the other axis vertex were not strict, it would already be an upper witness.
-        have hx1_not_upper_ineq : ¬ (π0 : ℝ) + 1 ≤ split_dot π x1AxisVertex := by
+        have hx1_not_upper_ineq : ¬ (π0 : ℝ) + 1 ≤ Int.realDotProduct π x1AxisVertex := by
           intro hx1_upper_ineq
           exact hx1Upper ((mem_split_branch_upper_iff).2 ⟨hx1Layer, hx1_upper_ineq⟩)
         exact lt_of_not_ge hx1_not_upper_ineq
       have htop_strict :
-          topVertex q ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          topVertex q ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         exact htop_upper_strict
       have hy_strict :
-          y ∈ {x : Fin 2 → ℝ | split_dot π x < (π0 : ℝ) + 1} := by
+          y ∈ {x : Fin 2 → ℝ | Int.realDotProduct π x < (π0 : ℝ) + 1} := by
         -- The symmetric triangle argument forces the witness below `π₀ + 1`.
         refine convexHull_min ?_ (split_dot_strict_upper_halfspace_convex π π0) hyTri
         rintro z ⟨i, rfl⟩
@@ -1073,7 +1073,7 @@ private lemma upperWitness_forces_axisUpper
         · exact horigin_strict
         · exact hx1_strict
         · exact htop_strict
-      have hy_upper_strict : split_dot π y < (π0 : ℝ) + 1 := hy_strict
+      have hy_upper_strict : Int.realDotProduct π y < (π0 : ℝ) + 1 := hy_strict
       linarith
 
 /-- The strip condition forces a quotient-remainder normal form for the
@@ -1503,17 +1503,17 @@ private lemma nextTopVertex_mem_twoSideSplitHullOfStripCase
       -- Negating the split data preserves strip membership after rewriting both strict bounds.
       rcases (mem_split_strip_iff).1 htop_strip with ⟨htop_lower, htop_upper⟩
       refine (mem_split_strip_iff).2 ?_
-      rw [split_dot_neg]
+      rw [Int.realDotProduct_neg]
       constructor
       · have hcast : (((-s.π0 - 1 : ℤ) : ℝ)) = -((s.π0 : ℝ) + 1) := by
           norm_num
           ring
-        have hlower : -((s.π0 : ℝ) + 1) < -split_dot s.π (topVertex q) := by
+        have hlower : -((s.π0 : ℝ) + 1) < -Int.realDotProduct s.π (topVertex q) := by
           linarith
         simpa [hcast] using hlower
       · have hcast : (((-s.π0 - 1 : ℤ) : ℝ) + 1) = -(s.π0 : ℝ) := by
           norm_num
-        have hupper : -split_dot s.π (topVertex q) < -(s.π0 : ℝ) := by
+        have hupper : -Int.realDotProduct s.π (topVertex q) < -(s.π0 : ℝ) := by
           linarith
         simpa [hcast] using hupper
     have hupper_nonempty_neg :
@@ -1589,10 +1589,10 @@ lemma nextTopVertex_mem_twoSideSplitHull
           topVertex q ∈ split_strip s.π s.π0 := by
         -- Outside the lower and upper branches, the current top vertex must lie in the strip.
         refine (mem_split_strip_iff).2 ?_
-        have hnot_lower_ineq : ¬ split_dot s.π (topVertex q) ≤ (s.π0 : ℝ) := by
+        have hnot_lower_ineq : ¬ Int.realDotProduct s.π (topVertex q) ≤ (s.π0 : ℝ) := by
           intro hle
           exact htop_lower ((mem_split_branch_lower_iff).2 ⟨htopLayer, hle⟩)
-        have hnot_upper_ineq : ¬ (s.π0 : ℝ) + 1 ≤ split_dot s.π (topVertex q) := by
+        have hnot_upper_ineq : ¬ (s.π0 : ℝ) + 1 ≤ Int.realDotProduct s.π (topVertex q) := by
           intro hge
           exact htop_upper ((mem_split_branch_upper_iff).2 ⟨htopLayer, hge⟩)
         exact ⟨lt_of_not_ge hnot_lower_ineq, lt_of_not_ge hnot_upper_ineq⟩
@@ -1675,7 +1675,7 @@ private lemma mem_leftFutureFacet_of_leftSplitHull
       ⟨hy0, hy1, hyUpperFacet, hyRightFacet⟩
     have hyLowerExplicit : ((q : ℝ) - 1) * y 0 - y 1 ≤ (q : ℝ) - 2 := by
       -- Expand the left split functional so the branch inequality becomes a scalar inequality.
-      simpa [split_dot_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
+      simpa [Int.realDotProduct_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
         add_assoc, add_left_comm, add_comm]
         using hyLowerIneq
     have hscaled : (q ^ 2 - 2 : ℝ) * y 0 ≤ (q ^ 2 - 2 : ℝ) + y 1 := by
@@ -1705,7 +1705,7 @@ private lemma mem_leftFutureFacet_of_leftSplitHull
     have hyUpperExplicit : (q : ℝ) - 1 ≤ ((q : ℝ) - 1) * y 0 - y 1 := by
       -- The upper branch of the left separating split has the complementary scalar form.
       have hyUpperExpanded : (q : ℝ) + (1 + (-2 + y 1)) ≤ ((q : ℝ) + -1) * y 0 := by
-        simpa [split_dot_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
+        simpa [Int.realDotProduct_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
           add_assoc, add_left_comm, add_comm]
           using hyUpperIneq
       nlinarith
@@ -1785,7 +1785,7 @@ private lemma mem_rightFutureFacet_of_rightSplitHull
       ⟨hy0, hy1, hyUpperFacet, hyRightFacet⟩
     have hyLowerExplicit : -y 0 + ((q : ℝ) - 1) * y 1 ≤ (q : ℝ) - 2 := by
       -- Expand the right split functional on the lower branch.
-      simpa [split_dot_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
+      simpa [Int.realDotProduct_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
         add_assoc, add_left_comm, add_comm]
         using hyLowerIneq
     have hscaled : (q ^ 2 - 2 : ℝ) * y 1 ≤ (q ^ 2 - 2 : ℝ) + y 0 := by
@@ -1815,7 +1815,7 @@ private lemma mem_rightFutureFacet_of_rightSplitHull
     have hyUpperExplicit : (q : ℝ) - 1 ≤ -y 0 + ((q : ℝ) - 1) * y 1 := by
       -- The upper branch again becomes an explicit scalar inequality after expansion.
       have hyUpperExpanded : (q : ℝ) + (1 + (-2 + y 0)) ≤ ((q : ℝ) + -1) * y 1 := by
-        simpa [split_dot_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
+        simpa [Int.realDotProduct_eq_sum, Fin.sum_univ_two, Int.cast_sub, sub_eq_add_neg,
           add_assoc, add_left_comm, add_comm]
           using hyUpperIneq
       nlinarith

@@ -22,7 +22,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem shifted_curvature_norm {D : RealTimeInterval}
+protected theorem Internal.shifted_curvature_norm {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (a t : ℝ) (k : ℕ) (x : M) :
     nablaKRm04NormSqIntrinsic (S.timeShift a) k t x =
       nablaKRm04NormSqIntrinsic S k (t + a) x := by
@@ -31,7 +31,7 @@ private theorem shifted_curvature_norm {D : RealTimeInterval}
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] in
-private theorem shifted_parabolic_operator {D : RealTimeInterval}
+protected theorem Internal.shifted_parabolic_operator {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (F : ℝ → M → ℝ)
     {T η t : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (ht : t ∈ Ioc 0 T)
     (hF : ∀ x : M, DifferentiableAt ℝ (fun s => F s x) (t + η)) (x : M) :
@@ -53,7 +53,7 @@ private theorem shifted_parabolic_operator {D : RealTimeInterval}
     SolutionOn.timeShift, SolutionFamily.timeShift, SolutionFamily.connection,
     add_neg_cancel_right, map_zero, zero_apply, add_zero]
 
-private theorem shifted_bernstein_reaction
+protected theorem Internal.shifted_bernstein_reaction
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T η Astar : ℝ} (hT : 0 < T) (hη : 0 ≤ η) (hAstar : 1 ≤ Astar)
     (m : ℕ) {t : ℝ} (ht : t ∈ Ioc 0 T) (hreg : t ∈ D.regular) (x : M)
@@ -73,17 +73,17 @@ private theorem shifted_bernstein_reaction
     fun y => differentiableAt_shiHigherBernsteinQuantity (S.timeShift (-η))
       (isSolutionOn_timeShift hS (-η)) m (shiHigherShift Astar) hreg' y
   dsimp only
-  rw [shifted_parabolic_operator S F hT hη ht hd x]
+  rw [Internal.shifted_parabolic_operator S F hT hη ht hd x]
   apply parabolicOperatorWithDrift_shiHigherBernsteinQuantity_sq_le
     (S.timeShift (-η)) (isSolutionOn_timeShift hS (-η))
     (add_pos_of_pos_of_nonneg hT hη) hAstar m
     (show t + η ∈ Icc 0 (T + η) from ⟨by linarith [ht.1], by linarith [ht.2]⟩)
     (by linarith [ht.1]) hreg' x
-  · simpa only [shifted_curvature_norm, add_neg_cancel_right] using hu0
+  · simpa only [Internal.shifted_curvature_norm, add_neg_cancel_right] using hu0
   · intro j hj hjm
-    simpa only [shifted_curvature_norm, add_neg_cancel_right] using hIH j hj hjm
+    simpa only [Internal.shifted_curvature_norm, add_neg_cancel_right] using hIH j hj hjm
 
-private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
+protected theorem Internal.shifted_tpow_curvature_derivative_bound_of_fixedCutoff
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T η Astar eps A : ℝ} (hT : 0 < T) (hη : 0 < η) (hAstar : 1 ≤ Astar)
     (m : ℕ) (cut : ShiFixedCutoff (flowG S) T eps)
@@ -112,7 +112,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       (a + (t + η) ^ m * nablaKRm04NormSqIntrinsic S m t x) *
         ((t + η) ^ (m + 1) * nablaKRm04NormSqIntrinsic S (m + 1) t x) := by
     simp only [F, shiHigherBernsteinQuantity, shiWeightedNormSq,
-      shifted_curvature_norm, add_neg_cancel_right]
+      Internal.shifted_curvature_norm, add_neg_cancel_right]
   have hnonneg : ∀ t ∈ Icc 0 T, ∀ x : M, 0 ≤ F t x := by
     intro t ht x
     exact shiHigherBernsteinQuantity_nonneg (S.timeShift (-η)) m
@@ -179,7 +179,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
     hnonneg hinitF hcont hd
     (fun t _ _ x => (hspace t).contMDiffAt.mdifferentiableAt (by simp))
     (fun t _ _ x => gradientFun_mdiffAt ((flowG S).metric t) (hspace t) x)
-    (fun t ht hp x hx => shifted_bernstein_reaction S hS hT hη.le hAstar m
+    (fun t ht hp x hx => Internal.shifted_bernstein_reaction S hS hT hη.le hAstar m
       ⟨hp, ht.2⟩ (hreg ⟨hp, ht.2⟩) x (hu0 t ht x (hmem t ht x hx))
       (fun j hj hjm => hIH j hj hjm t ht x (hmem t ht x hx)))
   intro t ht x hx
@@ -277,7 +277,7 @@ theorem exists_uniform_curvature_derivative_bound_on_closed_interval_of_fixedCut
           (pow_le_pow_left₀ (zero_le_one.trans hB) (le_max_left _ _) 2)
       · have he : k = m+1 := by omega
         subst k
-        have hlocal := shifted_tpow_curvature_derivative_bound_of_fixedCutoff S hS hT
+        have hlocal := Internal.shifted_tpow_curvature_derivative_bound_of_fixedCutoff S hS hT
           (η := 1) zero_lt_one hB m (fc ⟨m, by omega⟩) hreg hgram (hsupp ⟨m, by omega⟩)
           (hone ⟨m, by omega⟩)
           (fun s hs y hy => hu0 s hs y (hΩ0 m (by omega) hy))

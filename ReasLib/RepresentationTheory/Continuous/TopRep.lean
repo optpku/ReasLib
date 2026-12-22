@@ -65,8 +65,8 @@ theorem adicModule_isTopologicalAddGroup {Λ : Type u} [CommRing Λ] (I : Ideal 
 theorem adicModule_continuousSMul_int {Λ : Type u} [CommRing Λ] (I : Ideal Λ)
     (M : Type u) [AddCommGroup M] [Module Λ M] :
     @ContinuousSMul ℤ M _ _ (Ideal.adicModuleTopology I M) := by
-  letI : TopologicalSpace M := Ideal.adicModuleTopology I M
-  letI : IsTopologicalAddGroup M := adicModule_isTopologicalAddGroup I M
+  let : TopologicalSpace M := Ideal.adicModuleTopology I M
+  let : IsTopologicalAddGroup M := adicModule_isTopologicalAddGroup I M
   infer_instance
 
 /-- The topological representation associated to a profinite continuous module. -/
@@ -99,7 +99,7 @@ theorem adicAction_continuous (G : Type u) [Group G] [TopologicalSpace G]
     [hcont : @ContinuousSMul G M _ _ (Ideal.adicModuleTopology I M)] (g : G) :
     @Continuous M M (Ideal.adicModuleTopology I M) (Ideal.adicModuleTopology I M)
       (DistribSMul.toAddMonoidHom M g) := by
-  letI : TopologicalSpace M := Ideal.adicModuleTopology I M
+  let : TopologicalSpace M := Ideal.adicModuleTopology I M
   change Continuous (fun x : M ↦ g • x)
   exact continuous_const_smul g
 
@@ -190,8 +190,8 @@ theorem adicScalar_continuous (G : Type u) [Group G] [TopologicalSpace G]
     [hcont : @ContinuousSMul G M _ _ (Ideal.adicModuleTopology I M)] (r : Λ) :
     @Continuous M M (Ideal.adicModuleTopology I M) (Ideal.adicModuleTopology I M)
       (DistribSMul.toAddMonoidHom M r) := by
-  letI : TopologicalSpace Λ := I.adicTopology
-  letI : TopologicalSpace M := Ideal.adicModuleTopology I M
+  let : TopologicalSpace Λ := I.adicTopology
+  let : TopologicalSpace M := Ideal.adicModuleTopology I M
   change Continuous (fun x : M ↦ r • x)
   exact continuous_const_smul r
 

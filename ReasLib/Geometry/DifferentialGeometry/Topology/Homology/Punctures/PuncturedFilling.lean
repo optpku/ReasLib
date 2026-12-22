@@ -129,9 +129,9 @@ theorem isZero_relativeHomology_puncturedFilling (he : isChartDisk e) (hD : rang
     (relativeHomologyPuncturedFillingIso R he hD k)
 
 theorem relHomologyVanishes_puncturedFilling (he : isChartDisk e) (hD : range e ⊆ B)
-    (hB : acyclic integerCoefficients.{u} (TopCat.of B)) :
+    (hB : acyclic integralSingularCoefficients.{u} (TopCat.of B)) :
     relHomologyVanishes (B \ e '' diskInterior n : Set M) (Subtype.val ⁻¹' (e '' diskSphere n)) :=
-  isZero_relativeHomology_puncturedFilling integerCoefficients he hD hB
+  isZero_relativeHomology_puncturedFilling integralSingularCoefficients he hD hB
 
 end SingularPair
 

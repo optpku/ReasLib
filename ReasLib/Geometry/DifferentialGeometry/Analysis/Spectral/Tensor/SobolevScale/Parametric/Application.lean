@@ -143,7 +143,7 @@ theorem app_hs_const
           (operatorFieldApply (I := I) (M := M) g b c Φ W)‖ ≤
         Real.sqrt (diagonalGridGrowthFactor (E := E) j) * Real.sqrt Bsum * Jin := by
     have hjn : j ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
-    have hsq := app_jet_sq_le (I := I) (M := M) g b c j Φ W B
+    have hsq := operatorFieldApplication_jet_l2Sq_le (I := I) (M := M) g b c j Φ W B
       (fun i hi => hB_nn i (hi.trans hjn))
       (fun i hi x => hB i (hi.trans hjn) x)
     have hsmallB :

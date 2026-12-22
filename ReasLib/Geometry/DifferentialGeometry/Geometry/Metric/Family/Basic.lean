@@ -19,7 +19,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 open DifferentialGeometry.Geometry.Curvature
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -73,7 +72,6 @@ end MetricConnectionFamily
 
 namespace MetricConnectionFamilyOn
 
-
 def toFlowTimeFamily
     {D : RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D) :
@@ -81,7 +79,6 @@ def toFlowTimeFamily
   metric := fun t => G.metric (t : Real)
   connection := fun t => G.connection (t : Real)
   metricCompatible := fun t => G.metricCompatible t
-
 
 def toRegularTimeFamily
     {D : RealTimeInterval}
@@ -91,14 +88,12 @@ def toRegularTimeFamily
   connection := fun t => G.connection (t : Real)
   metricCompatible := fun t => G.metricCompatible (RealTimeInterval.regularToFlow t)
 
-
 def metricAt
     {D : RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
     (t : RealTimeInterval.FlowTime D) :
     SmoothRiemannianMetric I M :=
   G.metric (t : Real)
-
 
 def connectionAt
     {D : RealTimeInterval}
@@ -121,7 +116,6 @@ def connectionAt
     G.connectionAt t = G.connection (t : Real) := by
   rfl
 
-
 theorem metricCompatibleAt
     {D : RealTimeInterval}
     (G : MetricConnectionFamilyOn (I := I) (M := M) D)
@@ -129,7 +123,6 @@ theorem metricCompatibleAt
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) (G.connectionAt t)
       (G.metricAt t) := by
   exact G.metricCompatible t
-
 
 theorem metricCompatibleAt_regular
     {D : RealTimeInterval}
@@ -170,7 +163,6 @@ structure SmoothTwoTensorFamilyOnSet
 
 namespace tensor0SFamilyContinuousOnSet
 
-
 theorem mono
     {s : Nat} {K L : Set Real}
     {A : (t : Real) -> (x : M) ->
@@ -188,7 +180,6 @@ theorem mono
     dsimp [incl]
     exact htime.prodMk continuous_snd
   exact hA.comp hincl
-
 
 theorem comp_time
     {s : Nat} {K L : Set Real}
@@ -262,7 +253,6 @@ theorem congr
   refine hA.congr (fun q => ?_)
   rw [hAB q.1.1 q.1.2 q.2]
 
-
 theorem const_smul
     {s : Nat} {K : Set Real}
     {A : (t : Real) -> (x : M) ->
@@ -288,7 +278,6 @@ theorem const_smul
   refine (hAq.2.const_smul c).congr_of_eventuallyEq ?_
   filter_upwards [hbase] with x hx
   exact (e.linear Real hx).map_smul c (A x.1.1 x.2)
-
 
 theorem add
     {s : Nat} {K : Set Real}
@@ -457,34 +446,6 @@ structure MetricFamilySmoothOn
             (g_fam p.1).inner p.2 (frame i p.2) (frame j p.2))
           (D.regular ×ˢ u)
 
-
-theorem metric_smooth_coeff_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (x : M) (X Y : TangentSpace I x) :
-    ContDiffOn Real ∞ (fun t : Real => (g_fam t).inner x X Y) D.regular :=
-  hG.coeff x X Y
-
-
-theorem metric_coeff_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (x : M) (X Y : TangentSpace I x) :
-    ContinuousOn (fun t : Real => (g_fam t).inner x X Y) D.carrier :=
-  hG.coeff_cont x X Y
-
-
-theorem metricTensor_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
-      (fun t x => metricTensorField (I := I) (g_fam t) x) :=
-  hG.metricTensor_cont
-
-
 theorem metricTensor_cont_restrict_of_metricFamilySmoothOn
     {D : RealTimeInterval} {K : Set Real}
     (g_fam : ℝ → SmoothRiemannianMetric I M)
@@ -494,7 +455,6 @@ theorem metricTensor_cont_restrict_of_metricFamilySmoothOn
       (fun t x => metricTensorField (I := I) (g_fam t) x) :=
   tensor0SFamilyContinuousOnSet.mono (I := I) (M := M)
     hG.metricTensor_cont hK
-
 
 theorem metricTensor_tangentBundle_cont_of_metricFamilySmoothOn
     {D : RealTimeInterval} {K : Set Real}
@@ -523,7 +483,6 @@ theorem metricTimeBundleQuad_cont_of_metricFamilySmoothOn
   let h : Continuous
       (metricTimeBundleQuad (I := I) (M := M) g_fam K) := hquad
   exact h
-
 
 noncomputable def metricCoeff
     (g_fam : ℝ → SmoothRiemannianMetric I M)

@@ -156,7 +156,8 @@ lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [
     (by simp) m) (t · ▸ congr((x * $u).trace)), .id, fun η e V O n ↦
     (chebotarev O n he.2).elim fun y ⟨_, p, _, a, _, v, f, _⟩ ↦ ((hρ (y.q + m)).2.2.2 η e _ (O.inter
     (ho (y.q + m))) ⟨_, v, (L a hp).2.2 (isSplit_of_q_prime p) f.1⟩).imp fun O ⟨a, b⟩ ↦ ⟨fun _ h ↦
-    (a h).1, by peel b; simpa [k ⟨_, (a ‹_›).2⟩, Y] using this _ rfl⟩⟩, fun _ R f A a ↦
+    (a h).1, b.1, b.2.1, b.2.2.mono fun w hw A s p o f hs ↦ by
+      simpa [k ⟨_, (a hs).2⟩, Y] using hw A s p o f hs _ rfl⟩⟩, fun _ R f A a ↦
     match hR 0 R A, L a hp with | ⟨i, j, y⟩, ⟨U, g, D⟩ => (hu a hp (hr ..) f).imp (isGoodAt_iff.2 <|
     isGoodAt_iff.1 · |>.imp i fun x s h ↦ (y ⟨s, g h⟩).2 _ (x _ h)) (.imp (j _) fun x hw P d s h ↦
     (y ⟨s, inv_mem (D hw h.1)⟩).2 _
@@ -212,7 +213,9 @@ lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Fie
     convert U.2.1 b₁ ·; simp [jumps, Multiset.range, *]; lia) fun c ↦ ?_)
   simp [h₁]; grind [Φ_eq_or σ, congr(inducedPrime $(NumberField.IsCMField.isConj_complexConj E
     _)).trans (placeOfEmb_comp_star (ιℓ.toRingHom.comp _))]
-  peel c with s m hm hs x v _ k
+  intro s m hm hs
+  obtain ⟨x, v, hx, k⟩ := c s m hm hs
+  refine ⟨x, v, hx, ?_⟩
   refine U.2.2 (.of_dvd ?_ (Polynomial.dvd_iff_isRoot (a :=
     ιℓ (θ₁.1.1 (locIdele w x))).2 (by simp))) k
   interval_cases m

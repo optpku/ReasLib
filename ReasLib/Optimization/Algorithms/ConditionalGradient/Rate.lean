@@ -48,7 +48,7 @@ lemma conditional_gradient_predefined_diminishing_stepsize_mem_Icc
     have htwo_le : (2 : ℝ) ≤ (k + 2 : ℝ) := by
       exact_mod_cast (show 2 ≤ k + 2 by omega)
     have hmul : 2 ≤ 1 * (k + 2 : ℝ) := by
-      simpa using htwo_le
+      simp
     exact (div_le_iff₀ hden_pos).2 hmul
 
 
@@ -84,7 +84,7 @@ lemma adaptive_stepsize_upper_model_value_le_of_mem_Icc
     have hq_ne : q ≠ y := by
       intro hq
       apply hnorm_ne
-      simpa [hq]
+      simp [hq]
     have hLf_ne : Lf ≠ 0 := by
       intro hLf
       exact hdeg (Or.inr hLf)
@@ -122,5 +122,3 @@ lemma adaptive_stepsize_upper_model_value_le_of_mem_Icc
           linarith [halpha.2]
         nlinarith
       nlinarith [hD_pos.le, hsq]
-
-

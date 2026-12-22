@@ -166,12 +166,19 @@ lemma cycleGraph_adj_iff_finRotate {n : ℕ} (hcycle_len : 3 ≤ n) (i j : Fin n
       have hsub : finRotate (3 + m) i - i = (1 : Fin (3 + m)) := by
         rw [sub_eq_iff_eq_add]
         simp [add_comm, finRotate_apply]
-      simpa [Nat.mod_eq_of_lt (by omega : 1 < 3 + m)] using congrArg Fin.val hsub
+      simp [Nat.mod_eq_of_lt (by omega : 1 < 3 + m)]
     · rw [SimpleGraph.cycleGraph_adj']
       left
       have hsub : finRotate (3 + m) j - j = (1 : Fin (3 + m)) := by
         rw [sub_eq_iff_eq_add]
         simp [add_comm, finRotate_apply]
-      simpa [Nat.mod_eq_of_lt (by omega : 1 < 3 + m)] using congrArg Fin.val hsub
+      simp [Nat.mod_eq_of_lt (by omega : 1 < 3 + m)]
+
+/-- Every stable set of `C₅` has cardinality at most `2`. -/
+lemma cycleGraph_five_indep_card_le_two
+    (s : Finset (Fin 5)) (hs : (cycleGraph 5).IsIndepSet s) :
+    s.card ≤ 2 := by
+  revert hs s
+  decide
 
 end SimpleGraph

@@ -133,7 +133,7 @@ theorem Factorization.one_mul (F : Factorization j) :
     _ = (η[G] ⊗ₘ j) ≫ μ[G] := by
           rw [F.one_hom]
     _ = (λ_ H).hom ≫ j := by
-          simpa using MonObj.one_mul_hom (M := G) (f := j)
+          simp
 
 /-- The lifted operations satisfy the right unit law because `j` is a monomorphism. -/
 theorem Factorization.mul_one (F : Factorization j) :
@@ -148,7 +148,7 @@ theorem Factorization.mul_one (F : Factorization j) :
     _ = (j ⊗ₘ η[G]) ≫ μ[G] := by
           rw [F.one_hom]
     _ = (ρ_ H).hom ≫ j := by
-          simpa using MonObj.mul_one_hom (M := G) (f := j)
+          simp
 
 /-- The lifted multiplication is associative because `j` is a monomorphism. -/
 theorem Factorization.mul_assoc (F : Factorization j) :
@@ -162,8 +162,7 @@ theorem Factorization.mul_assoc (F : Factorization j) :
     _ = ((j ⊗ₘ j) ⊗ₘ j) ≫ (μ[G] ▷ G) ≫ μ[G] := by
           rw [tensorHom_comp_whiskerRight_assoc]
     _ = ((j ⊗ₘ j) ⊗ₘ j) ≫ (α_ G G G).hom ≫ (G ◁ μ[G]) ≫ μ[G] := by
-          simpa [Category.assoc] using
-            congrArg (fun k ↦ ((j ⊗ₘ j) ⊗ₘ j) ≫ k) (MonObj.mul_assoc (X := G))
+          simp [Category.assoc]
     _ = (α_ H H H).hom ≫ (j ⊗ₘ ((j ⊗ₘ j) ≫ μ[G])) ≫ μ[G] := by
           symm
           simpa [Category.assoc] using
@@ -197,7 +196,7 @@ theorem Factorization.left_inv (F : Factorization j) :
     _ = lift (j ≫ ι[G]) j ≫ μ[G] := by
           rw [F.inv_hom, Category.id_comp]
     _ = toUnit H ≫ η[G] := by
-          simpa using GrpObj.lift_comp_inv_left (f := j)
+          simp
     _ = (toUnit H ≫ F.one) ≫ j := by
           rw [Category.assoc, F.one_hom]
 
@@ -214,7 +213,7 @@ theorem Factorization.right_inv (F : Factorization j) :
     _ = lift j (j ≫ ι[G]) ≫ μ[G] := by
           rw [F.inv_hom, Category.id_comp]
     _ = toUnit H ≫ η[G] := by
-          simpa using GrpObj.lift_comp_inv_right (f := j)
+          simp
     _ = (toUnit H ≫ F.one) ≫ j := by
           rw [Category.assoc, F.one_hom]
 

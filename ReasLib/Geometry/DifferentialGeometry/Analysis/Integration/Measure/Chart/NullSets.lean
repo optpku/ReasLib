@@ -20,15 +20,6 @@ section Atlas
 variable {H : Type*} [TopologicalSpace H]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem finite_chart_cover [CompactSpace M] :
-    ∃ s : Finset M, (⋃ x ∈ s, (chartAt H x).source) = (Set.univ : Set M) := by
-  classical
-  obtain ⟨s, hs⟩ := IsCompact.elim_finite_subcover (isCompact_univ (X := M))
-    (fun x : M => (chartAt H x).source) (fun x => (chartAt H x).open_source)
-    (by rw [iUnion_source_chartAt])
-  refine ⟨s, Set.eq_univ_of_univ_subset ?_⟩
-  simpa only using hs
-
 variable [MeasurableSpace M]
 
 theorem null_of_chart_cover

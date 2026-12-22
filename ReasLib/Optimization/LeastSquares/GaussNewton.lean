@@ -65,23 +65,6 @@ private theorem gaussNewtonGradient_eq_zero_of_localMin
   rw [← gradient_nonlinearLeastSquaresObjective r xStar hr, gradient,
     hLocalMin.fderiv_eq_zero, map_zero]
 
-/-- Applying the inverse matrix action to the original
-matrix action returns the starting vector. -/
-private theorem toEuclideanLin_inv_toEuclideanCLM_apply
-    (A : Matrix (Fin n) (Fin n) ℝ)
-    (hA : IsUnit A)
-    (v : EuclideanSpace ℝ (Fin n)) :
-    Matrix.toEuclideanLin (A⁻¹)
-      (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A) v) = v := by
-  have hdet : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp hA
-  change Matrix.toEuclideanLin (A⁻¹)
-    (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A : _ →ₗ[ℝ] _) v) = v
-  rw [Matrix.coe_toEuclideanCLM_eq_toEuclideanLin, Matrix.toEuclideanLin_mul_apply,
-    Matrix.nonsing_inv_mul _ hdet]
-  apply WithLp.ofLp_injective
-  change (1 : Matrix (Fin n) (Fin n) ℝ) *ᵥ v.ofLp = v.ofLp
-  exact Matrix.one_mulVec _
-
 /-- Inverting one Gauss-Newton normal equation rewrites the
 next error as the inverse normal matrix applied to `A(y) (y - xStar) - g(y)`. -/
 private theorem gaussNewtonUpdateError_eq_inverseStepResidual
@@ -104,7 +87,7 @@ private theorem gaussNewtonUpdateError_eq_inverseStepResidual
               (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A)
                 (yNext - y)) := by
               simpa [A] using
-                (toEuclideanLin_inv_toEuclideanCLM_apply (A := A) hAy (yNext - y)).symm
+                (Matrix.toEuclideanLin_inv_toEuclideanCLM_apply A hAy (yNext - y)).symm
       _ = Matrix.toEuclideanLin (A⁻¹) (-g[r](y)) := by
             change Matrix.toEuclideanLin (A⁻¹)
               (Matrix.toEuclideanLin A (yNext - y)) = _
@@ -117,14 +100,11 @@ private theorem gaussNewtonUpdateError_eq_inverseStepResidual
     _ = Matrix.toEuclideanLin (A⁻¹)
           (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A) (y - xStar)) +
         Matrix.toEuclideanLin (A⁻¹) (-g[r](y)) := by
-          rw [toEuclideanLin_inv_toEuclideanCLM_apply (A := A) hAy (y - xStar)]
+          rw [Matrix.toEuclideanLin_inv_toEuclideanCLM_apply A hAy (y - xStar)]
           ac_rfl
     _ = Matrix.toEuclideanLin (A⁻¹)
           (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A) (y - xStar) - g[r](y)) := by
-          simpa [sub_eq_add_neg] using
-            ((Matrix.toEuclideanLin (A⁻¹)).map_add
-              (((Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)) A) (y - xStar))
-              (-g[r](y))).symm
+          simp [sub_eq_add_neg]
 
 /-- The perturbation term `A(y)⁻¹ G(y) - A(xStar)⁻¹ G(xStar)`
 is bounded linearly by the separate Lipschitz bounds for `G` and `A⁻¹`. -/
@@ -593,7 +573,7 @@ private theorem jacobianClm_eq_fderiv
         (v₂ := (EuclideanSpace.basisFun (Fin m) ℝ).toBasis)
         ((fderiv ℝ r x).toLinearMap))
   exact congrArg (fun z : EuclideanSpace ℝ (Fin m) => z i)
-    (by simpa [Matrix.toEuclideanLin_eq_toLin_orthonormal] using hToLin :
+    (by simp [Matrix.toEuclideanLin_eq_toLin_orthonormal] :
       Matrix.toEuclideanLin (J[r](x)) v = fderiv ℝ r x v)
 
 /-- The explicit Gauss–Newton update subtracts the inverse normal matrix applied to the
@@ -1132,7 +1112,7 @@ private theorem exists_ball_normalMatrix_inverse_bound
                 (2 * α * γ + 1) * εPert = τ := by
               dsimp [εPert]
               field_simp
-            exact le_trans hmul (by simpa [hscale])
+            exact le_trans hmul (by simp [hscale])
   have hLower :
       ∀ u : EuclideanSpace ℝ (Fin n),
         (lam / c) * ‖u‖ ^ (2 : ℕ) ≤
@@ -1295,7 +1275,7 @@ theorem exists_linearConvergence_of_smallestEigenvalueGap
     let y : EuclideanSpace ℝ (Fin n) := xStar + (ρ / 2) • e
     have he_norm : ‖e‖ = 1 := by
       dsimp [e]
-      simpa using (EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one i
+      simp
     have hyNorm : ‖y - xStar‖ = ρ / 2 := by
       calc
         ‖y - xStar‖ = ‖(ρ / 2) • e‖ := by
@@ -1571,7 +1551,7 @@ theorem exists_quadraticConvergence_of_zeroResidual
         ext i
         exact (hNonempty ⟨i⟩).elim
       refine ⟨fun _ : ℕ ↦ xStar, ?_, ?_, ?_, ?_⟩
-      · simpa [hx0_eq]
+      · simp [hx0_eq]
       · exact fun _ ↦ hxStar
       · intro k
         -- In the zero-dimensional branch the orbit is constant, so the normal equation is trivial.

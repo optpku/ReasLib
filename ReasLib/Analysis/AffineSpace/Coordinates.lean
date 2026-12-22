@@ -327,9 +327,7 @@ private lemma affineHull_zero_union_range_basis (n m : Nat)
           Set (Fin n → Real)) := by
     dsimp [affineHull]
     rw [hset]
-    simpa using
-      (affineSpan_insert_zero (k:=Real)
-        (s:=Set.range (fun i : Fin m => (v i : Fin n → Real))))
+    simp
   simpa [hspan] using hspan_set
 
 /-- From a basis of a submodule and a base point, build affinely independent points spanning
@@ -423,8 +421,7 @@ private lemma image_translate_prodEquiv_eq_const_graph (n : Nat)
         calc
           x0 = Φ.symm (Φ x0) := (Φ.symm_apply_apply x0).symm
           _ = (Φ x0).1 + (Φ x0).2 := by
-            simpa [Φ] using
-              (Submodule.coe_prodEquivOfIsCompl' (p:=L) (q:=W) (h:=hLW) (Φ x0))
+            simp [Φ]
       have hcalc : Φ.symm p = (p.1 : Fin n → Real) - (Φ x0).1 + x0 := by
         calc
           Φ.symm p = (p.1 : Fin n → Real) + p.2 := by

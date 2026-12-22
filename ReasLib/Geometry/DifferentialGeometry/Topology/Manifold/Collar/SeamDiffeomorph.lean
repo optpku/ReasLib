@@ -15,7 +15,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Manifold.Collar.seamIntervalFact
 
 private def seamParameterDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -51,17 +51,6 @@ theorem norm_sub_le_two_mul_div_of_lipschitzOnWith
     simpa [dist_eq_norm_sub, add_comm] using hLip.le_add_mul hx₀ hxStar_mem
   exact norm_sub_le_two_mul_div_of_growth_bounds hμ M.2 hquad hLip'
 
-/-- A positive strong-convexity modulus `μ` and a Lipschitz constant `M` on `Q` bound the
-distance from each point of `Q` to a minimizer in `Q` by `2 * M / μ`. -/
-theorem norm_sub_le_two_mul_lipschitzOnWith_div_of_isMinOn_of_mem
-    {Q : Set E} {f : E → ℝ} {μ : ℝ} {M : NNReal} {x₀ xStar : E}
-    (hf : StrongConvexOn Q μ f) (hμ : 0 < μ)
-    (hLip : LipschitzOnWith M f Q)
-    (hxStar_mem : xStar ∈ Q) (hxStar : IsMinOn f Q xStar)
-    (hx₀ : x₀ ∈ Q) :
-    ‖x₀ - xStar‖ ≤ 2 * (M : ℝ) / μ :=
-  hf.norm_sub_le_two_mul_div_of_lipschitzOnWith hμ hLip hxStar_mem hxStar hx₀
-
 /-- If `f` is globally `μ`-strongly convex with `μ > 0` and globally `M`-Lipschitz,
 then every point is within distance `2 * M / μ` of any global minimizer. -/
 theorem norm_sub_le_two_mul_div_of_lipschitzWith

@@ -336,7 +336,8 @@ theorem subdifferential_pushforward_value_le_clarkeDirectionalDerivReal_comp
           clarkeDirectionalDerivReal correction x d := by
     -- Compare the minorant support value with the sum of the composite term and its correction.
     simpa [minorant] using
-      clarkeDirectionalDerivReal_add_le_add (h ∘ f) correction x d h_local_comp h_correction_local
+      clarkeDirectionalDerivReal_add_le_of_locallyLipschitzAt
+        (h ∘ f) correction x d h_local_comp h_correction_local
   have h_correction_eval :
       clarkeDirectionalDerivReal correction x d = -ξ ((fderiv ℝ f x) d) := by
     -- The smooth scalar correction differentiates to the pushed-forward linear form with a sign.

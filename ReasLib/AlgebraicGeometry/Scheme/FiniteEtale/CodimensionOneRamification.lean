@@ -126,16 +126,9 @@ theorem isScalarTower (m : MaximalSpectrum (boundaryFiber Y Z)) :
     @IsScalarTower (X.presheaf.stalk Z.genericPoint)
       (FractionRing (X.presheaf.stalk Z.genericPoint)) (ring Y Z m)
       inferInstance (fractionAlgebra Y Z m).toSMul (baseAlgebra Y Z m).toSMul := by
-  letI := fractionAlgebra Y Z m
-  letI := baseAlgebra Y Z m
+  let := fractionAlgebra Y Z m
+  let := baseAlgebra Y Z m
   exact IsScalarTower.of_algebraMap_eq (fun _ ↦ rfl)
-
-/-- The named quotient field and algebra maps form a usable boundary branch with scalar tower. -/
-theorem spec (m : MaximalSpectrum (boundaryFiber Y Z)) :
-    @IsScalarTower (X.presheaf.stalk Z.genericPoint)
-      (FractionRing (X.presheaf.stalk Z.genericPoint)) (ring Y Z m)
-      inferInstance (fractionAlgebra Y Z m).toSMul (baseAlgebra Y Z m).toSMul :=
-  isScalarTower Y Z m
 
 end Branch
 end BoundaryFiber
@@ -215,12 +208,12 @@ theorem IsUnramifiedInCodimensionOne.isTamelyRamified
     (hY : IsUnramifiedInCodimensionOne U hU Y) :
     IsTamelyRamifiedInCodimensionOne U hU Y := by
   intro Z hZ m
-  letI := h.boundaryStalk_domain Z hZ
-  letI := h.boundaryStalk_dvr Z hZ
-  letI := BoundaryFiber.Branch.field Y Z m
-  letI := BoundaryFiber.Branch.baseAlgebra Y Z m
-  letI := BoundaryFiber.Branch.fractionAlgebra Y Z m
-  letI := BoundaryFiber.Branch.isScalarTower Y Z m
+  let := h.boundaryStalk_domain Z hZ
+  let := h.boundaryStalk_dvr Z hZ
+  let := BoundaryFiber.Branch.field Y Z m
+  let := BoundaryFiber.Branch.baseAlgebra Y Z m
+  let := BoundaryFiber.Branch.fractionAlgebra Y Z m
+  let := BoundaryFiber.Branch.isScalarTower Y Z m
   refine ⟨?_, ?_⟩
   · intro P hP hOver
     exact (hY Z hZ m).residueField_separable P

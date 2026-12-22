@@ -39,12 +39,12 @@ homomorphism of local rings. -/
 theorem iff_tensorProduct_of_flat_localHom [IsLocalRing R] [IsLocalRing S]
     [IsLocalHom (algebraMap R S)] [Module.Flat R S] :
     Module.FiniteProjective R M ↔ Module.FiniteProjective S (S ⊗[R] M) := by
-  letI : Module.FaithfullyFlat R S := Module.FaithfullyFlat.of_flat_of_isLocalHom
+  let : Module.FaithfullyFlat R S := Module.FaithfullyFlat.of_flat_of_isLocalHom
   constructor
   · exact Module.FiniteProjective.baseChange
   · intro hM
-    letI := hM.finite
-    letI := hM.projective
+    let := hM.finite
+    let := hM.projective
     have hfinite : Module.Finite R M :=
       Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
     have hflat : Module.Flat R M := Module.Flat.of_flat_tensorProduct R M S

@@ -58,7 +58,7 @@ theorem exists_eventually_spatialNeck_scalar_upper_bound :
   have hreference : ∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric := by
     intro k
     rw [hcanonical k]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric Phi k
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric Phi k
   obtain ⟨hK, k0, hk0⟩ := KappaSolutions.exists_pointed_inverse_capture_at C hreference
     hcomplete L.basepoint hrho (show (0 : ℝ) < 1 by norm_num)
   let K := riemannianClosedBallOf L.metric L.basepoint ((1 + 1) * rho)
@@ -140,7 +140,7 @@ theorem metricScalarAt_le_of_eventually_comparable_spatialNeck
   have href : ∀ i, (conv.domain i).referenceMetric = (conv.domain i).limitMetric := by
     intro i
     rw [hcanonical i]
-    exact canonicalSourceData_referenceMetric_eq_limitMetric F i
+    exact DifferentialGeometry.CheegerGromovCompactness.CanonicalMetricCompactness.canonicalSourceData_referenceMetric_eq_limitMetric F i
   intro x
   by_cases hx : metricScalarAt L.metric x ≤ A
   · exact hx.trans (le_max_left _ _)

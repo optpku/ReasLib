@@ -26,7 +26,7 @@ theorem support_laplacian {n : ℕ} {K : Set (Coord n)} (hK : IsClosed K)
     ∀ t X, laplacian f t X ≠ 0 → X ∈ K := by
   intro t X h
   obtain ⟨i,_,hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-  exact support_spatialD hK (TailSpace.Jets.contDiff_uncurry_spatialD hf i)
+  exact support_spatialD hK (contDiff_uncurry_spatialD hf i)
     (support_spatialD hK hf hs i) i t X hi
 
 end VelocityDetection.Periodization

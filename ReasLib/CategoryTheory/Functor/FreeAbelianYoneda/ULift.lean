@@ -49,9 +49,9 @@ noncomputable abbrev map {U V : C} (f : U ⟶ V) : obj.{u, v, w} U ⟶ obj V :=
 instance functor_preservesMonomorphisms :
     (functor (C := C)).PreservesMonomorphisms where
   preserves {U V} f _ := by
-    haveI (X : Cᵒᵖ) : Mono ((functor.map f).app X) := by
+    have (X : Cᵒᵖ) : Mono ((functor.map f).app X) := by
       change Mono (AddCommGrpCat.free.map ((uliftYoneda.map f).app X))
-      haveI : Mono ((uliftYoneda.map f).app X) := by
+      have : Mono ((uliftYoneda.map f).app X) := by
         rw [mono_iff_injective]
         intro a b h
         apply ULift.ext

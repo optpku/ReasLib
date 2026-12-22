@@ -49,9 +49,6 @@ apex of the 2-fibre product of `pairComparison` against `diagonalAlpha`.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open CategoryTheory AlgebraicGeometry Bicategory
 open FiberedCategoryOver.Groupoids
 open scoped Bicategory CategoryTheory.MonObj Pseudofunctor.StrongTrans

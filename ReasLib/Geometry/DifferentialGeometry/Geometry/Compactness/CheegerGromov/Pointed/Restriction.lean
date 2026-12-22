@@ -24,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (X : PointedRiemannianManifold I)
 
-local instance : TopologicalSpace X.M := X.topology
+attribute [local instance] PointedRiemannianManifold.topology
 local instance : ChartedSpace H X.M := X.charted
 local instance : IsManifold I ∞ X.M := X.smooth
 local instance : SigmaCompactSpace X.M := X.sigmaCompact
@@ -81,10 +81,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (X : PointedRiemannianManifold I)
 
-local instance : TopologicalSpace X.M := X.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.topology
 local instance : ChartedSpace H X.M := X.charted
 local instance : IsManifold I ∞ X.M := X.smooth
-local instance : IsManifold I 1 X.M := IsManifold.of_le (n := ∞) (by decide)
 local instance : SigmaCompactSpace X.M := X.sigmaCompact
 local instance : T2Space X.M := X.t2
 
@@ -143,7 +142,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (S : PointedRiemannianSeq I)
 
-local instance (i : ℕ) : TopologicalSpace (S.obj i).M := (S.obj i).topology
+attribute [local instance] PointedRiemannianSeq.objTopology
 
 def restrictOpen (U : ∀ i, TopologicalSpace.Opens (S.obj i).M)
     (hp : ∀ i, (S.obj i).basepoint ∈ U i) : PointedRiemannianSeq I where

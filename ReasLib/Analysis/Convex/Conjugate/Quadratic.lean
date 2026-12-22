@@ -552,7 +552,7 @@ theorem fenchelConjugate_quadraticHalfLinear_pseudoinverse (n : Nat)
   unfold ERealConvex.fenchelConjugate
   by_cases hxStar : xStar ∈ L
   · -- On `L`, complete the square to get the exact value.
-    rw [if_pos hxStar]
+    rw [ite_eq_left hxStar]
     refine le_antisymm ?_ ?_
     · -- Upper bound by the completed-square inequality.
       refine sSup_le ?_
@@ -592,7 +592,7 @@ theorem fenchelConjugate_quadraticHalfLinear_pseudoinverse (n : Nat)
                 simp [quadraticHalfLinear, a, dotProduct_comm]
       simpa [hterm] using hle
   · -- Off `L`, the range term is unbounded above.
-    rw [if_neg hxStar]
+    rw [ite_eq_right hxStar]
     -- Reduce to showing the supremum is `⊤` by real upper bounds.
     refine
       EReal.eq_of_forall_le_coe_iff (a := _) (b := (⊤ : EReal)) (fun μ => ?_)

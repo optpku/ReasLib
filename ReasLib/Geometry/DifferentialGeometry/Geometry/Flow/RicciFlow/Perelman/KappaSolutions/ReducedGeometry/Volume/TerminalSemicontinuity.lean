@@ -24,15 +24,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalSemicontinuityTopology : TopologicalSpace F.M := F.topology
-local instance terminalSemicontinuityCharted : ChartedSpace H F.M := F.charted
-local instance terminalSemicontinuitySmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalSemicontinuityC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance terminalSemicontinuityT2 : T2Space F.M := F.t2
-local instance terminalSemicontinuityTangentT2 : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
-local instance terminalSemicontinuitySigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def TerminalReducedVolumeLowerSemicontinuous (p : F.M) : Prop :=
   ∀ tau ∈ Set.Ioi 0,

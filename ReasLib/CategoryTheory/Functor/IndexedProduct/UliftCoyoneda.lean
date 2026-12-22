@@ -57,7 +57,7 @@ def eval {X : C} {V : Eᵒᵖ ⥤ C}
 def ofMap (V : Eᵒᵖ ⥤ C) {X : C} (f : V.obj (op e) ⟶ X) :
     indexedProd.HomFamily
       (CategoryTheory.uliftCoyoneda.{w}.obj (op e)) V ((Functor.const Eᵒᵖ).obj X) :=
-  fun Delta g ↦ V.map (Opposite.op g.down) ≫ f
+  fun _ g ↦ V.map (Opposite.op g.down) ≫ f
 
 end HomFamily
 

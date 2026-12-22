@@ -45,7 +45,7 @@ section Canonical
 variable [UnivLE.{max u v, w}]
 
 private theorem presheafAugmentation_epi
-    (G : CochainComplex (PresheafOfModules.{w} (ringSheaf J O).obj) ℤ) (n : ℤ) :
+    (G : CochainComplex (PresheafOfModules.{w} (Sheaf.ringSheafOfComm O).obj) ℤ) (n : ℤ) :
     Epi ((PresheafOfModules.CellReplacement.augmentation G).f n) := by
   apply PresheafOfModules.epi_of_surjective
   intro U x

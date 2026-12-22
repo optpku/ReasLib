@@ -137,7 +137,7 @@ theorem fiberPointsContainedInAffineOpen_of_quasiAffineHom
   intro s
   obtain ⟨U, hU, hsU, _⟩ := exists_isAffineOpen_mem_and_subset
     (show s ∈ (⊤ : S.Opens) from trivial)
-  haveI : (Over.mk (X.hom ∣_ U)).left.IsQuasiAffine := hf ⟨U, hU⟩
+  have : (Over.mk (X.hom ∣_ U)).left.IsQuasiAffine := hf ⟨U, hU⟩
   exact ⟨U, hsU, fiberPointsContainedInAffineOpen_of_isQuasiAffine
     (Over.mk (X.hom ∣_ U)) d⟩
 

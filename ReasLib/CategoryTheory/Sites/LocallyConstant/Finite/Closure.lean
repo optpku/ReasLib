@@ -46,7 +46,7 @@ namespace finiteLocallyConstant
 instance isClosedUnderIsomorphisms :
     (finiteLocallyConstant J).IsClosedUnderIsomorphisms where
   of_iso {X Y} e hF := by
-    letI : IsFiniteLocallyConstant X := hF
+    let : IsFiniteLocallyConstant X := hF
     refine ⟨?_⟩
     intro U
     obtain ⟨I, U', hU', hchart⟩ :=

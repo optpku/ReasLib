@@ -91,7 +91,7 @@ theorem awayToAwayAlgHom_algebraMap
 @[simp, stacks 01HS "principal-open localization algebra identity"]
 theorem awayToAwayAlgHom_self :
     awayToAwayAlgHom f f le_rfl = AlgHom.id R (Localization.Away f) := by
-  letI : Subsingleton (Localization.Away f →ₐ[R] Localization.Away f) :=
+  let : Subsingleton (Localization.Away f →ₐ[R] Localization.Away f) :=
     IsLocalization.algHom_subsingleton (Submonoid.powers f)
   exact Subsingleton.elim _ _
 
@@ -102,7 +102,7 @@ theorem awayToAwayAlgHom_comp
     {q : R} (hfg : basicOpen g ≤ basicOpen f) (hgq : basicOpen q ≤ basicOpen g) :
     (awayToAwayAlgHom g q hgq).comp (awayToAwayAlgHom f g hfg) =
       awayToAwayAlgHom f q (hgq.trans hfg) := by
-  letI : Subsingleton (Localization.Away f →ₐ[R] Localization.Away q) :=
+  let : Subsingleton (Localization.Away f →ₐ[R] Localization.Away q) :=
     IsLocalization.algHom_subsingleton (Submonoid.powers f)
   exact Subsingleton.elim _ _
 
@@ -119,7 +119,7 @@ theorem awayToAwayAlgHom_unique
   apply AlgHom.toRingHom_injective
   apply IsLocalization.ringHom_ext (Submonoid.powers f)
   ext r
-  simpa using hphi r
+  simp
 
 /-- The localization comparison ring homomorphism `R_f → R_g` attached to
 `D(g) ≤ D(f)`. -/

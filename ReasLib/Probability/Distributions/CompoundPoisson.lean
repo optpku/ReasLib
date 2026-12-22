@@ -17,6 +17,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Tactic.Ring
+import all ReasLib.MeasureTheory.Measure.CharacteristicFunction.Mixture
 
 /-!
 # Compound Poisson measures
@@ -179,15 +180,6 @@ theorem compoundPoissonMeasure_smul_eq (r : ℝ) (hr : 0 ≤ r) (ν : Measure �
   rw [div_eq_mul_inv, div_eq_mul_inv]
   ring
 
-/-- The Fourier kernel `x ↦ exp (t * x * I)` is integrable against
-every finite measure on `ℝ`. -/
-private theorem integrable_complexExpKernel (μ : Measure ℝ) [IsFiniteMeasure μ] (t : ℝ) :
-    Integrable (fun x : ℝ ↦ Complex.exp (t * x * Complex.I)) (μ := μ) := by
-  -- Proof comment: the Fourier kernel has constant norm `1`, so a finite measure integrates it.
-  refine Integrable.of_bound (by fun_prop) 1 ?_
-  exact Filter.Eventually.of_forall fun x ↦ by
-    exact le_of_eq (by simpa using (Complex.norm_exp_ofReal_mul_I (t * x)))
-
 /-- The characteristic function of the raw Poisson series is the
 Poisson-weighted exponential series in `charFun ν t`. -/
 private theorem charFun_compoundPoissonMeasureData_eq_series
@@ -196,7 +188,7 @@ private theorem charFun_compoundPoissonMeasureData_eq_series
       Complex.exp (-ν.real Set.univ) * ∑' n, charFun ν t ^ n / n.factorial := by
   have hkernel : Integrable (fun x : ℝ ↦ Complex.exp (t * x * Complex.I))
       (compoundPoissonMeasureData ν) :=
-    integrable_complexExpKernel (μ := (compoundPoissonMeasure ν : Measure ℝ)) t
+    integrableFourierKernel (μ := (compoundPoissonMeasure ν : Measure ℝ)) t
   -- Proof comment: move the characteristic-function integral through the countable measure sum and
   -- rewrite each summand via the convolution-power characteristic function.
   rw [MeasureTheory.charFun_apply_real, compoundPoissonMeasureData]
@@ -248,7 +240,7 @@ theorem charFun_compoundPoissonMeasure (ν : Measure ℝ) [IsFiniteMeasure ν] (
   have hsub :
       ∫ x, (Complex.exp (t * x * Complex.I) - 1) ∂ν =
         ∫ x, Complex.exp (t * x * Complex.I) ∂ν - ∫ x, (1 : ℂ) ∂ν :=
-    integral_sub (integrable_complexExpKernel (μ := ν) t) (integrable_const (1 : ℂ))
+    integral_sub (integrableFourierKernel (μ := ν) t) (integrable_const (1 : ℂ))
   have hcentered :
       (-ν.real Set.univ : ℂ) + charFun ν t =
         ∫ x, (Complex.exp (t * x * Complex.I) - 1) ∂ν := by
@@ -299,7 +291,7 @@ theorem compoundPoissonMeasure_map_restrictNeZero (ν : FiniteMeasure ℝ) :
   funext t
   let f : ℝ → ℂ := fun x ↦ Complex.exp (t * x * Complex.I) - 1
   have hfInt : Integrable f (μ := (ν : Measure ℝ)) :=
-    (integrable_complexExpKernel (μ := (ν : Measure ℝ)) t).sub (integrable_const (1 : ℂ))
+    (integrableFourierKernel (μ := (ν : Measure ℝ)) t).sub (integrable_const (1 : ℂ))
   have hfIntCompl : Integrable f (μ := ((ν : Measure ℝ).restrict ({0}ᶜ : Set ℝ))) :=
     hfInt.mono_measure Measure.restrict_le_self
   have hfIntZero : Integrable f (μ := ((ν : Measure ℝ).restrict ({0} : Set ℝ))) :=
@@ -345,7 +337,7 @@ theorem charFun_compoundPoissonMeasure_real_smul_probability
         charFun (ρ : Measure ℝ) t - 1 := by
     -- The nonconstant part is the characteristic function, and the constant part
     -- contributes the total mass `1`.
-    rw [integral_sub (integrable_complexExpKernel (μ := (ρ : Measure ℝ)) t)
+    rw [integral_sub (integrableFourierKernel (μ := (ρ : Measure ℝ)) t)
       (integrable_const (1 : ℂ)), MeasureTheory.charFun_apply_real]
     simp
   rw [charFun_compoundPoissonMeasure]
@@ -382,9 +374,9 @@ theorem compoundPoissonMeasure_add (μ ν : Measure ℝ) [IsFiniteMeasure μ] [I
   apply Measure.ext_of_charFun
   funext t
   have hμint : Integrable (fun x : ℝ ↦ Complex.exp (t * x * Complex.I) - 1) (μ := μ) :=
-    (integrable_complexExpKernel (μ := μ) t).sub (integrable_const (1 : ℂ))
+    (integrableFourierKernel (μ := μ) t).sub (integrable_const (1 : ℂ))
   have hνint : Integrable (fun x : ℝ ↦ Complex.exp (t * x * Complex.I) - 1) (μ := ν) :=
-    (integrable_complexExpKernel (μ := ν) t).sub (integrable_const (1 : ℂ))
+    (integrableFourierKernel (μ := ν) t).sub (integrable_const (1 : ℂ))
   -- Proof comment: the Lévy exponents add under `μ + ν`, and convolution multiplies
   -- characteristic functions.
   rw [MeasureTheory.ProbabilityMeasure.toMeasure_mul, MeasureTheory.charFun_conv,

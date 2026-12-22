@@ -623,6 +623,7 @@ lemma hasSum_theta_mixedTerm : HasSum (fun x ↦ V₀.θ (D.mixedTerm (toAdele �
 the vacuum of V₀, for all x in 𝔸^p; here f[x] is the mixed model and e = `vacuumFn`. -/
 lemma IsAdapted.mixedTerm_omega_vacElem {g t} (h : D.IsAdapted g t) : ∃ c ≠ (0 : ℂ), ∀ x,
   D.mixedTerm x (V.ω g V.vacElem) = (c * ‖vacuumFn (t.1ᴴ *ᵥ x)‖ ^ 2) • V₀.vacElem := by
-  peel h.exists_omega_vacElem_of_isMixedLaw D.isMixedLaw_mixedTerm
-  use (by simpa [·, *, ← (D.hasSum_theta_mixedTerm _).tsum_eq, dataInner_eq_quotMean,
-    ← θ_ϱ, -θ_apply] using (V.dataInner_omega g ..).trans V.dataInner_vacElem_vacElem)
+  refine (h.exists_omega_vacElem_of_isMixedLaw D.isMixedLaw_mixedTerm).imp
+    fun _ hc ↦ ⟨fun h₀ ↦ ?_, hc⟩
+  simpa [h₀, *, ← (D.hasSum_theta_mixedTerm _).tsum_eq, dataInner_eq_quotMean,
+    ← θ_ϱ, -θ_apply] using (V.dataInner_omega g ..).trans V.dataInner_vacElem_vacElem

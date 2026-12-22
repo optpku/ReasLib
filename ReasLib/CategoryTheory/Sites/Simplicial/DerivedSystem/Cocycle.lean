@@ -8,7 +8,14 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedSystem
-public import ReasLib.CategoryTheory.Sites.Simplicial.FaceDescent
+public import ReasLib.CategoryTheory.Sites.Simplicial.Operators
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.CategoryTheory.Equivalence
+public import Mathlib.CategoryTheory.Adjunction.CompositionIso
+public import ReasLib.CategoryTheory.Sites.Topos.Composition
+public import ReasLib.CategoryTheory.Limits.FiniteConnected.Preserves
+public import ReasLib.CategoryTheory.Sites.Simplicial.DerivedMorphism
+public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact.Composition
 
 /-!
 # Cartesian derived systems from a coface cocycle
@@ -141,13 +148,13 @@ theorem cocycleRight_eq {K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{
 def ofCocycleObj (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
     (n : SimplexCategory) :
     DerivedCategory (Sheaf (J n) AddCommGrpCat.{w}) :=
-  ((fInv (Sheaf.vertexOp n)).mapDerivedCategory).obj K0
+  ((fInv (vertexOp n)).mapDerivedCategory).obj K0
 
 /-- `ofCocycleObj K0 n` is the vertex pullback `f_{τ^n_n}⁻¹ K_0`. -/
 theorem ofCocycleObj_eq (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCat.{w}))
     (n : SimplexCategory) :
     ofCocycleObj J fInv K0 n =
-      ((fInv (Sheaf.vertexOp n)).mapDerivedCategory).obj K0 :=
+      ((fInv (vertexOp n)).mapDerivedCategory).obj K0 :=
   rfl
 
 /-- The edge-pullback transition isomorphism `K_φ : f_φ⁻¹ K_m ≅ K_n`, obtained by recoding along
@@ -158,22 +165,22 @@ def ofCocycleTransitionIso (K0 : DerivedCategory (Sheaf (J ⦋0⦌) AddCommGrpCa
     {m n : SimplexCategory} (φ : m ⟶ n) :
     ((fInv φ).mapDerivedCategory).obj (ofCocycleObj J fInv K0 m) ≅
       ofCocycleObj J fInv K0 n :=
-  (derivedInverseImageCompIso J fInv (Sheaf.vertexOp m) φ
-      (compIso (Sheaf.vertexOp m) φ)).symm.app K0 ≪≫
-    (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left (Sheaf.vertexOp m ≫ φ)
-        (SimplexCategory.δ (1 : Fin 2) ≫ Sheaf.edgeOp φ)))).app K0 ≪≫
+  (derivedInverseImageCompIso J fInv (vertexOp m) φ
+      (compIso (vertexOp m) φ)).symm.app K0 ≪≫
+    (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left (vertexOp m ≫ φ)
+        (SimplexCategory.δ (1 : Fin 2) ≫ edgeOp φ)))).app K0 ≪≫
     (derivedInverseImageCompIso J fInv
-      (SimplexCategory.δ (1 : Fin 2)) (Sheaf.edgeOp φ)
+      (SimplexCategory.δ (1 : Fin 2)) (edgeOp φ)
       (compIso (SimplexCategory.δ (1 : Fin 2))
-        (Sheaf.edgeOp φ))).app K0 ≪≫
-    ((fInv (Sheaf.edgeOp φ)).mapDerivedCategory).mapIso α ≪≫
+        (edgeOp φ))).app K0 ≪≫
+    ((fInv (edgeOp φ)).mapDerivedCategory).mapIso α ≪≫
     (derivedInverseImageCompIso J fInv
-      (SimplexCategory.δ (0 : Fin 2)) (Sheaf.edgeOp φ)
+      (SimplexCategory.δ (0 : Fin 2)) (edgeOp φ)
       (compIso (SimplexCategory.δ (0 : Fin 2))
-        (Sheaf.edgeOp φ))).symm.app K0 ≪≫
+        (edgeOp φ))).symm.app K0 ≪≫
     (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left
-        (SimplexCategory.δ (0 : Fin 2) ≫ Sheaf.edgeOp φ)
-        (Sheaf.vertexOp n)))).app K0
+        (SimplexCategory.δ (0 : Fin 2) ≫ edgeOp φ)
+        (vertexOp n)))).app K0
 
 /-- The forward map of `ofCocycleTransitionIso` is the edge-pullback formula for `K_φ`. -/
 theorem ofCocycleTransitionIso_hom
@@ -182,22 +189,22 @@ theorem ofCocycleTransitionIso_hom
       ((fInv (SimplexCategory.δ (0 : Fin 2))).mapDerivedCategory).obj K0)
     {m n : SimplexCategory} (φ : m ⟶ n) :
     (ofCocycleTransitionIso J fInv compIso K0 α φ).hom =
-      ((derivedInverseImageCompIso J fInv (Sheaf.vertexOp m) φ
-          (compIso (Sheaf.vertexOp m) φ)).symm.app K0 ≪≫
-        (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left (Sheaf.vertexOp m ≫ φ)
-            (SimplexCategory.δ (1 : Fin 2) ≫ Sheaf.edgeOp φ)))).app K0 ≪≫
+      ((derivedInverseImageCompIso J fInv (vertexOp m) φ
+          (compIso (vertexOp m) φ)).symm.app K0 ≪≫
+        (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left (vertexOp m ≫ φ)
+            (SimplexCategory.δ (1 : Fin 2) ≫ edgeOp φ)))).app K0 ≪≫
         (derivedInverseImageCompIso J fInv
-          (SimplexCategory.δ (1 : Fin 2)) (Sheaf.edgeOp φ)
+          (SimplexCategory.δ (1 : Fin 2)) (edgeOp φ)
           (compIso (SimplexCategory.δ (1 : Fin 2))
-            (Sheaf.edgeOp φ))).app K0 ≪≫
-        ((fInv (Sheaf.edgeOp φ)).mapDerivedCategory).mapIso α ≪≫
+            (edgeOp φ))).app K0 ≪≫
+        ((fInv (edgeOp φ)).mapDerivedCategory).mapIso α ≪≫
         (derivedInverseImageCompIso J fInv
-          (SimplexCategory.δ (0 : Fin 2)) (Sheaf.edgeOp φ)
+          (SimplexCategory.δ (0 : Fin 2)) (edgeOp φ)
           (compIso (SimplexCategory.δ (0 : Fin 2))
-            (Sheaf.edgeOp φ))).symm.app K0 ≪≫
+            (edgeOp φ))).symm.app K0 ≪≫
         (eqToIso (congrArg (fun t ↦ (fInv t).mapDerivedCategory) (SimplexCategory.Hom.ext_zero_left
-            (SimplexCategory.δ (0 : Fin 2) ≫ Sheaf.edgeOp φ)
-            (Sheaf.vertexOp n)))).app K0).hom :=
+            (SimplexCategory.δ (0 : Fin 2) ≫ edgeOp φ)
+            (vertexOp n)))).app K0).hom :=
   rfl
 
 end DerivedSystem

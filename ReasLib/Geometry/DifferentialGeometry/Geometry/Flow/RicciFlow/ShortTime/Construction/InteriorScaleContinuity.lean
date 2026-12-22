@@ -17,7 +17,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Char
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
-
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -48,17 +48,6 @@ variable
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem heatTraceWeighted_summable_of_tailSummable
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (htail : EigenvalueTailSummable (I := I) (M := M) g r s)
-    (σ : ℝ) (hσ : 0 ≤ σ) {ε : ℝ} (hε : 0 < ε) :
-    Summable (fun i : TensorEigenIdx (I := I) (M := M) g r s =>
-      tensorSobolevWeight (I := I) (M := M) i σ *
-        Real.exp (-(2 * (TensorEigenIdx.lambda (I := I) (M := M) i) * ε))) := by
-  exact Analysis.Spectral.summable_weighted_heat_trace htail σ hσ hε
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem hom_integral_eq
     {g : SmoothRiemannianMetric I M} {a : ℝ} {T : ℝ}
     (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
@@ -82,17 +71,17 @@ private theorem coeffFun_u_eq
         + ∫ τ in (0:ℝ)..s, (derivModeCoeff (I := I) (M := M) (a := a) hT.le gforce i) τ := by
   have h0 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T := ⟨le_rfl, hs.1.trans hs.2⟩
   set u := maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce with hu_def
-  have hcomm : (coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i)
+  have hcomm : (tensorHsCoeffL (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (a := a) i)
         (∫ τ in (0:ℝ)..s, u.deriv τ)
       = ∫ τ in (0:ℝ)..s, (u.deriv τ).coeff i := by
     rw [← ContinuousLinearMap.intervalIntegral_comp_comm
-      (coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i)
+      (tensorHsCoeffL (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (a := a) i)
       (u.intervalIntegrable_deriv h0 hs)]
     rfl
   have hval : (timeH1.toFun u s).coeff i =
       (u.initial).coeff i + ∫ τ in (0:ℝ)..s, (u.deriv τ).coeff i := by
     have he : (timeH1.toFun u s).coeff i =
-        (coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i) (timeH1.toFun u s) :=
+        (tensorHsCoeffL (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (a := a) i) (timeH1.toFun u s) :=
           rfl
     rw [he, timeH1.toFun_apply, map_add, hcomm]
     rfl
@@ -169,7 +158,8 @@ private theorem hom_majorant_summable
     Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ)
         * Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * ε) * |u₀.coeff i|) := by
-  have hheat := heatTraceWeighted_summable_of_tailSummable (I := I) (M := M) htail σ hσ hε
+  have hheat :=
+    Analysis.Spectral.summable_weighted_heat_trace (I := I) (M := M) htail σ hσ hε
   have hu0 := u0_coeff_sq_summable (I := I) (M := M) ha2 u₀
   have hmaj : Summable (fun i : TensorEigenIdx (I := I) (M := M) g 0 2 =>
       (1/2 : ℝ) * (tensorSobolevWeight (I := I) (M := M) i σ
@@ -276,17 +266,17 @@ private theorem tsum_singleModeCLM_coeff
       i := by
   classical
   have hmap := ContinuousLinearMap.map_tsum
-    (coeffCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) i) hsum
+    (tensorHsCoeffL (I := I) (M := M) (g := g) (r := 0) (s := 2) (a := σ) i) hsum
   have hlhs : (∑' j, singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j
     (c j)).coeff i
-      = (coeffCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) i)
+      = (tensorHsCoeffL (I := I) (M := M) (g := g) (r := 0) (s := 2) (a := σ) i)
           (∑' j, singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j (c j)) := rfl
   rw [hlhs, hmap]
-  have hterm : ∀ j, (coeffCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) i)
+  have hterm : ∀ j, (tensorHsCoeffL (I := I) (M := M) (g := g) (r := 0) (s := 2) (a := σ) i)
       (singleModeCLM (I := I) (M := M) (g := g) (r := 0) (s := 2) (σ := σ) j (c j))
       = (if j = i then c j else 0) := by
     intro j
-    rw [coeffCLM_apply, singleModeCLM_coeff]
+    rw [tensorHsCoeffL_apply, singleModeCLM_coeff]
     by_cases h : j = i
     · rw [ite_eq_left h, ite_eq_left h.symm]
     · rw [ite_eq_right h, ite_eq_right (fun hc => h hc.symm)]
@@ -300,13 +290,13 @@ private theorem continuousOn_coeffFun_u
     (i : TensorEigenIdx (I := I) (M := M) g_bg 0 2) :
     ContinuousOn (fun s => (timeH1.toFun u s).coeff i) (Set.Icc (0:ℝ) T) := by
   have hcomp : ContinuousOn
-      (fun s => coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a) i
+      (fun s => tensorHsCoeffL (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (a := a) i
         (timeH1.toFun u s))
       (Set.Icc (0:ℝ) T) :=
-    (coeffCLM (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (σ := a)
+    (tensorHsCoeffL (I := I) (M := M) (g := g_bg) (r := 0) (s := 2) (a := a)
       i).continuous.comp_continuousOn
       u.continuousOn_toFun
-  simpa only [coeffCLM_apply] using hcomp
+  simpa only [tensorHsCoeffL_apply] using hcomp
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

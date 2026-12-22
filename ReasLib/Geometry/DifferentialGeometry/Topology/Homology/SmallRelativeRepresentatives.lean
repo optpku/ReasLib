@@ -190,10 +190,10 @@ theorem exists_relative_subspace_cycle_of_small
     (z : LinearMap.ker ((integralRelativeChains A).sc n).g.hom)
     (hc : (integralRelativeChainSequence A).g.f n c = z.val) :
     ∃ a : (integralSingularChains W).X n,
-      ∃ w : LinearMap.ker ((integralRelativeChains (subspaceIntersection A W)).sc n).g.hom,
-        (integralRelativeChainSequence (subspaceIntersection A W)).g.f n a = w.val ∧
+      ∃ w : LinearMap.ker ((integralRelativeChains (Set.subspaceIntersection A W)).sc n).g.hom,
+        (integralRelativeChainSequence (Set.subspaceIntersection A W)).g.f n a = w.val ∧
         (integralRelativeChainMap (singularSubspaceInclusion W)
-          (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+          (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
             fun _ hx => hx)).f n w.val = z.val ∧
         c - (integralSingularChainMap (singularSubspaceInclusion W)).f n a ∈
           integralSingularChainsIn n A := by
@@ -209,10 +209,10 @@ theorem exists_relative_subspace_cycle_of_small
     rw [he, integralSingularChainsIn_eq_range]
     exact ⟨b, rfl⟩
   let πA : integralSingularChains X ⟶ integralRelativeChains A := (integralRelativeChainSequence A).g
-  let πW : integralSingularChains W ⟶ integralRelativeChains (subspaceIntersection A W) := (integralRelativeChainSequence (subspaceIntersection A W)).g
+  let πW : integralSingularChains W ⟶ integralRelativeChains (Set.subspaceIntersection A W) := (integralRelativeChainSequence (Set.subspaceIntersection A W)).g
   change πA.f n c = z.val at hc
   let f := integralRelativeChainMap (singularSubspaceInclusion W)
-    (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+    (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
       fun _ hx => hx)
   have hrem0 : πA.f n (c - (integralSingularChainMap (singularSubspaceInclusion W)).f n a) = 0 := by
     apply (chainCokernelπ_eq_zero_iff _ n _).2
@@ -223,7 +223,7 @@ theorem exists_relative_subspace_cycle_of_small
   have hf : f.f n (πW.f n a) = z.val := by
     have h := congrArg (fun g : integralSingularChains W ⟶ integralRelativeChains A => g.f n a)
       (integralRelativeChainMap_π (singularSubspaceInclusion W)
-        (show MapsTo (singularSubspaceInclusion W) (subspaceIntersection A W) A from
+        (show MapsTo (singularSubspaceInclusion W) (Set.subspaceIntersection A W) A from
           fun _ hx => hx))
     exact h.trans ha
   let j := (ComplexShape.down ℕ).next n
@@ -238,7 +238,7 @@ theorem exists_relative_subspace_cycle_of_small
     rw [integralSingularChainsIn_eq_range]
     exact (chainCokernelπ_eq_zero_iff _ j _).1 hdz
   have hda : (integralSingularChains W).d n j a ∈
-      integralSingularChainsIn j (subspaceIntersection A W) := by
+      integralSingularChainsIn j (Set.subspaceIntersection A W) := by
     rw [integralSingularChainsIn_subspace_iff]
     have h := congrArg (fun g : (integralSingularChains W).X n ⟶
       (integralSingularChains X).X j => g a)
@@ -262,15 +262,15 @@ theorem exists_relative_subspace_cycle_of_small
         (integralSingularChains X).d n j
           ((integralSingularChainMap (singularSubspaceInclusion W)).f n a) := by abel
     exact he ▸ hs
-  have hw : πW.f n a ∈ LinearMap.ker ((integralRelativeChains (subspaceIntersection A W)).sc n).g.hom := by
-    change (integralRelativeChains (subspaceIntersection A W)).d n j (πW.f n a) = 0
+  have hw : πW.f n a ∈ LinearMap.ker ((integralRelativeChains (Set.subspaceIntersection A W)).sc n).g.hom := by
+    change (integralRelativeChains (Set.subspaceIntersection A W)).d n j (πW.f n a) = 0
     have h := congrArg (fun g : (integralSingularChains W).X n ⟶
-      (integralRelativeChains (subspaceIntersection A W)).X j => g a) (πW.comm n j)
-    change (integralRelativeChains (subspaceIntersection A W)).d n j (πW.f n a) =
+      (integralRelativeChains (Set.subspaceIntersection A W)).X j => g a) (πW.comm n j)
+    change (integralRelativeChains (Set.subspaceIntersection A W)).d n j (πW.f n a) =
       πW.f j ((integralSingularChains W).d n j a) at h
     refine h.trans ?_
     apply (chainCokernelπ_eq_zero_iff _ j _).2
-    exact (integralSingularChainsIn_eq_range j (subspaceIntersection A W)).le hda
+    exact (integralSingularChainsIn_eq_range j (Set.subspaceIntersection A W)).le hda
   exact ⟨a, ⟨πW.f n a, hw⟩, rfl, hf, hrem⟩
 
 end DifferentialGeometry.Topology

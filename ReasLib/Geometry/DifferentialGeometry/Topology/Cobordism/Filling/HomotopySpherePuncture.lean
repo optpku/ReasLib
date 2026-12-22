@@ -26,7 +26,7 @@ structure SmoothSpherePuncture (n : ℕ) (M : Type u) [TopologicalSpace M]
   positive_eq_range : g ⁻¹' Ici 0 = range e
   negative_nonempty : (g ⁻¹' Iio 0).Nonempty
   simplyConnected_base : SimplyConnectedSpace (RoundedDouble.base g)
-  acyclic_base : SingularPair.acyclic SingularPair.integerCoefficients.{u} (TopCat.of (RoundedDouble.base g))
+  acyclic_base : SingularPair.acyclic integralSingularCoefficients.{u} (TopCat.of (RoundedDouble.base g))
   levelHomeomorph : (g ⁻¹' {0}) ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin n)) 1
 
 theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
@@ -35,7 +35,7 @@ theorem exists_smoothSpherePuncture {n : ℕ} (hn : 3 ≤ n) {M : Type u}
     (hSphere : M ≃ₕ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     Nonempty (SmoothSpherePuncture n M) := by
   have : SimplyConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :=
-    simplyConnectedSpace_sphere (by omega)
+    simplyConnectedSpace_sphere_of_two_le (by omega)
   have : Nonempty M := nonempty_of_homotopyEquiv hSphere
   obtain ⟨e₀, e, f, he₀, he, -, hf, hf₀, hf₁, -, hfi, -, hfz, hreg⟩ :=
     exists_chartDisks_and_strip (M := M) (by omega : 1 ≤ n)

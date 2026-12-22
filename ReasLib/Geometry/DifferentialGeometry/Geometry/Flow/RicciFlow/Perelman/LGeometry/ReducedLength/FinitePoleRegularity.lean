@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Prefix
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Nonconjugacy
 
-
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman
@@ -28,50 +27,6 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
   {D : RealTimeInterval}
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem rm_bound_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x) :
-    ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
-  have hdom := ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hsigma := lMinDomain_pos S T x Z sigma hmin
-  apply hRm sigma hsigma
-  intro t ht
-  have ht0 : 0 ≤ T - t := sub_nonneg.mpr ht.2
-  have htS : T - t ≤ sigma := by linarith only [ht.1]
-  have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-    ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt htS⟩
-  have h := lExpPosDom_regularity S T x Z hdom hsqrt
-  have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
-  simpa only [heq] using h
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinDomain_down_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    (Z : E) {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hrho : 0 < rho) (hle : rho ≤ sigma) : (Z, rho) ∈ lMinDomain S T x := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem lMinimizingVector_nconj_lt_of_slab_bounds
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
-    (hle : rho < sigma) : ¬ IsLConjugate S T x Z rho := by
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
-  exact lMinVec_nconj_lt_of_rm S hS K T x hmin hle hK
-
 theorem lCost_eq_branch_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
@@ -100,7 +55,7 @@ theorem lCost_eq_branch_of_rm
   let W : TangentSpace I x := hloc.localInverse y
   obtain ⟨sigma, hsigma, hWmin⟩ := hyInj
   have hWminTau : (W, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm W hWmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hWmin htau hsigma.le
   have hright : lExp S T x W tau = y :=
     hloc.localInverse_right_inv hySource
   have hleft : hloc.localInverse (lExp S T x W tau) = W := by
@@ -132,11 +87,11 @@ theorem lCost_smooth_of_rm
         (fun y : M ↦ lCost S T x y tau) U := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm Z hmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hmin htau hsigma.le
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hconj : ¬ IsLConjugate S T x Z tau :=
-    lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
+    Internal.lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
   obtain ⟨U, hUopen, hyU, hsmooth⟩ :=
     lActBranch_smooth S hS T x Z tau hdom hconj
   have heq := lCost_eq_branch_of_rm S hS T hg x hRm
@@ -164,11 +119,11 @@ theorem lCost_hasMFD_of_rm
             (Real.sqrt tau)))) := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm Z hmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hmin htau hsigma.le
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hconj : ¬ IsLConjugate S T x Z tau :=
-    lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
+    Internal.lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
   exact (lActBranch_hasMFD S hS T x Z tau hdom hconj).congr_of_eventuallyEq
     (lCost_eq_branch_of_rm S hS T hg x hRm ⟨sigma, hsigma, hmin⟩ hdom hconj)
 
@@ -228,7 +183,6 @@ theorem lCost_grad_of_rm
         (lCost S T x (lExp S T x Z tau) tau)) hcast
     _ = _ := ContinuousLinearEquiv.apply_symm_apply _ _
 
-
 theorem redLength_smooth_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (hg : RiemannianMetricComplete (S.base.metric T)) (x : M)
@@ -250,7 +204,6 @@ theorem redLength_smooth_of_rm
   change lCost S T x y tau / (2 * Real.sqrt tau) =
     (2 * Real.sqrt tau)⁻¹ * lCost S T x y tau
   rw [div_eq_mul_inv, mul_comm]
-
 
 theorem redLength_hasMFD_of_rm
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
@@ -332,11 +285,11 @@ theorem lCost_hasDeriv_of_rm
           lSpeedSq S T (fun r : Real ↦ lExp S T x Z r) tau)) tau := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
-    lMinDomain_down_of_slab_bounds S hS T x hRm Z hmin htau hsigma.le
+    Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hmin htau hsigma.le
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
     ((mem_lMinDomain S T x Z tau).1 hminTau).1
   have hconj : ¬ IsLConjugate S T x Z tau :=
-    lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
+    Internal.lMinimizingVector_nconj_lt_of_slab_bounds S hS T x hRm hmin hsigma
   let J := (modelWithCornersSelf Real E).prod
     (modelWithCornersSelf Real Real)
   let K := I.prod (modelWithCornersSelf Real Real)
@@ -523,7 +476,7 @@ theorem lCost_hasDeriv_of_rm
     obtain ⟨theta, hRhoTheta, hWmin⟩ := hpr
     have hrt : r ≤ theta := (hrRho.trans hRhoTheta).le
     have hWminr : ((p r).1, r) ∈ lMinDomain S T x :=
-      lMinDomain_down_of_slab_bounds S hS T x hRm (p r).1 hWmin hrpos hrt
+      Internal.lMinDomain_down_of_slab_bounds S hS T x hRm hWmin hrpos hrt
     have hcost := ((mem_lMinDomain S T x (p r).1 r).1 hWminr).2
     change lRegularizedAction S T (lRegularizedCurve S T x (p r).1) 0
         (Real.sqrt (p r).2) = lCost S T x y r
@@ -612,6 +565,5 @@ theorem redLength_HJ_of_rm
   rw [redLength_grad_ray_of_rm S hS T hg x hRm htau hZ]
   simp only [lSpeedSq]
   ring
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman

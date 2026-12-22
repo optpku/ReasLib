@@ -74,7 +74,7 @@ lemma exists_finite_submodule_cone_generators
     have hxrepr :
         Finset.sum Finset.univ (fun i : Fin (Module.finrank ℝ L) =>
           (b.repr xL) i • (b i : L)) = xL := by
-      simpa using (b.sum_repr xL)
+      simp
     have hxrepr' :
         (∑ i : Fin (Module.finrank ℝ L), (b.repr xL) i • (b i : Fin n → ℝ)) = x := by
       have hcoe :
@@ -86,7 +86,7 @@ lemma exists_finite_submodule_cone_generators
       have hxrepr'' :
           ((∑ i : Fin (Module.finrank ℝ L), (b.repr xL) i • b i : L) : Fin n → ℝ) = x := by
         have hxrepr''' := congrArg (fun z : L => (z : Fin n → ℝ)) hxrepr
-        simpa [xL] using hxrepr'''
+        simp [xL]
       simpa [hcoe] using hxrepr''
     have hterm :
         ∀ i : Fin (Module.finrank ℝ L), (b.repr xL) i • (b i : Fin n → ℝ) ∈ cone n SL := by

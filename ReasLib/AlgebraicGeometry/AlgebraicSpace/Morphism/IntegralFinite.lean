@@ -67,12 +67,12 @@ theorem of_isPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
     exact hpb.isoIsPullback_hom_snd _ _ (hf.isPullback g)
   have he' : e.hom.left ≫ (hf.snd g).left = snd.left :=
     congrArg (fun k : W ⟶ Z ↦ k.left) he
-  haveI : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
-  haveI : IsIntegralHom (hf.snd g).left := (h g hZ).2
-  haveI : IsIntegralHom snd.left := by
+  have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
+  have : IsIntegralHom (hf.snd g).left := (h g hZ).2
+  have : IsIntegralHom snd.left := by
     rw [← he']
     infer_instance
-  letI := hZ
+  let := hZ
   exact ⟨isAffine_of_isAffineHom snd.left, inferInstance⟩
 
 end affineAndIntegralOnAffineSchemes
@@ -112,12 +112,12 @@ theorem of_isPullback {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
     exact hpb.isoIsPullback_hom_snd _ _ (hf.isPullback g)
   have he' : e.hom.left ≫ (hf.snd g).left = snd.left :=
     congrArg (fun k : W ⟶ Z ↦ k.left) he
-  haveI : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
-  haveI : IsFinite (hf.snd g).left := (h g hZ).2
-  haveI : IsFinite snd.left := by
+  have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget S).map e.hom))
+  have : IsFinite (hf.snd g).left := (h g hZ).2
+  have : IsFinite snd.left := by
     rw [← he']
     infer_instance
-  letI := hZ
+  let := hZ
   exact ⟨isAffine_of_isAffineHom snd.left, inferInstance⟩
 
 end affineAndFiniteOnAffineSchemes
@@ -132,8 +132,8 @@ theorem integralHom_presheaf_iff_affineAndIntegralOnAffineSchemes
       affineAndIntegralOnAffineSchemes hf := by
   constructor
   · intro h Z g hZ
-    haveI : IsIntegralHom (hf.snd g).left := h.property g _ _ (hf.isPullback g)
-    letI := hZ
+    have : IsIntegralHom (hf.snd g).left := h.property g _ _ (hf.isPullback g)
+    let := hZ
     exact ⟨isAffine_of_isAffineHom (hf.snd g).left, inferInstance⟩
   · intro h
     refine ⟨hf, ?_⟩
@@ -191,8 +191,8 @@ theorem finite_presheaf_iff_affineAndFiniteOnAffineSchemes
       affineAndFiniteOnAffineSchemes hf := by
   constructor
   · intro h Z g hZ
-    haveI : IsFinite (hf.snd g).left := h.property g _ _ (hf.isPullback g)
-    letI := hZ
+    have : IsFinite (hf.snd g).left := h.property g _ _ (hf.isPullback g)
+    let := hZ
     exact ⟨isAffine_of_isAffineHom (hf.snd g).left, inferInstance⟩
   · intro h
     refine ⟨hf, ?_⟩

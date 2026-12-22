@@ -201,9 +201,9 @@ theorem algebraMap_eq :
 
 /-- Addition and multiplication are continuous on the inverse-limit topology. -/
 instance instIsTopologicalRing : IsTopologicalRing (weakIdealCompletion A A') := by
-  letI : ∀ I : {I : Ideal A // Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal A // Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // Ideal.IsWeakIdealOfDefinition I},
       @DiscreteTopology (A' ⧸ I.1.map (algebraMap A A')) (inferInstance : TopologicalSpace _) :=
     fun _ => ⟨rfl⟩
   let e : weakIdealCompletion A A' →+*
@@ -238,9 +238,9 @@ theorem continuous_eval {I : Ideal A} (hI : Ideal.IsWeakIdealOfDefinition I) :
 of the kernels of its discrete stage projections. -/
 instance instIsLinearTopology :
     IsLinearTopology (weakIdealCompletion A A') (weakIdealCompletion A A') := by
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       DiscreteTopology (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⟨rfl⟩
   have hn : 𝓝 (0 : weakIdealCompletion A A') =
       ⨅ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
@@ -263,9 +263,9 @@ instance instIsLinearTopology :
 
 /-- Distinct compatible families are separated by a discrete stage projection. -/
 instance instT2Space : T2Space (weakIdealCompletion A A') := by
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       DiscreteTopology (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⟨rfl⟩
   exact (show IsEmbedding (fun x : weakIdealCompletion A A' => x.val) from
     ⟨⟨rfl⟩, Subtype.val_injective⟩).t2Space
@@ -274,13 +274,13 @@ instance instT2Space : T2Space (weakIdealCompletion A A') := by
 quotients, hence are complete for the canonical additive uniformity. -/
 theorem completeSpace : @CompleteSpace (weakIdealCompletion A A')
     (IsTopologicalAddGroup.rightUniformSpace (weakIdealCompletion A A')) := by
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       UniformSpace (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       DiscreteUniformity (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⟨rfl⟩
-  letI : UniformSpace (weakIdealCompletion A A') :=
+  let : UniformSpace (weakIdealCompletion A A') :=
     IsTopologicalAddGroup.rightUniformSpace _
-  letI : IsUniformAddGroup (weakIdealCompletion A A') :=
+  let : IsUniformAddGroup (weakIdealCompletion A A') :=
     isUniformAddGroup_of_addCommGroup
   let e := RingHom.pi (fun I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I} =>
     weakIdealCompletion.eval A A' I.property)
@@ -308,12 +308,12 @@ uses the weak-ideal property of the chosen base stage. -/
 theorem eval_ker_isWeakIdealOfDefinition {J : Ideal A}
     (hJ : TopologicalRing.Ideal.IsWeakIdealOfDefinition J) :
     TopologicalRing.Ideal.IsWeakIdealOfDefinition (RingHom.ker (eval A A' hJ)) := by
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       TopologicalSpace (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⊥
-  letI : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
+  let : ∀ I : {I : Ideal A // TopologicalRing.Ideal.IsWeakIdealOfDefinition I},
       DiscreteTopology (A' ⧸ I.1.map (algebraMap A A')) := fun _ => ⟨rfl⟩
-  letI : TopologicalSpace (A' ⧸ J.map (algebraMap A A')) := ⊥
-  letI : DiscreteTopology (A' ⧸ J.map (algebraMap A A')) := ⟨rfl⟩
+  let : TopologicalSpace (A' ⧸ J.map (algebraMap A A')) := ⊥
+  let : DiscreteTopology (A' ⧸ J.map (algebraMap A A')) := ⟨rfl⟩
   constructor
   · change IsOpen ((weakIdealCompletion.eval A A' hJ) ⁻¹' {0})
     exact (isOpen_discrete _).preimage (weakIdealCompletion.continuous_eval A A' hJ)

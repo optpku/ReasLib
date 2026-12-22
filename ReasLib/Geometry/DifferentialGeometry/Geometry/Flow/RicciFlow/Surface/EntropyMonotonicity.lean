@@ -49,10 +49,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-local instance surfaceFlowMeasurable : MeasurableSpace M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.surfaceEntropyMeasurable
+attribute [local instance] borel
 
-local instance surfaceFlowBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] BorelSpace.of_borel
 
 omit [CompactSpace M] in
 theorem surfaceFlow_chartGram_continuousOn

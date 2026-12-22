@@ -333,7 +333,7 @@ lemma signalScale_le_noiseScale_of_optimalIndex_lt
     _ = (σ ^ 2) / ((n : ℝ) * (n : ℝ)) := by
           ring
     _ = (σ ^ 2) / (n : ℝ) ^ 2 := by
-          simpa [pow_two]
+          simp [pow_two]
 
 /-- Every signal term at or below the floor-defined
 benchmark dominates the benchmark noise scale. -/

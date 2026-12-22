@@ -27,15 +27,15 @@ variable (shift : I → B → ℕ → B) (q : (A × B) × ℕ → ℚ)
 omit [Primcodable A] [Primcodable B] [Primcodable I] in
 theorem difference_bound (V : List I → A → B → ℝ) (a : A) (L : ℕ) (K : ℝ)
     (hK : 1 ≤ K)
-    (hbase : ∀ b n, |V [] a b - (q ((a,b),n) : ℝ)| ≤ error n)
+    (hbase : ∀ b n, |V [] a b - (q ((a,b),n) : ℝ)| ≤ Real.invSucc n)
     (htaylor : ∀ i w, (i::w).length ≤ L → ∀ b n,
-      |V (i::w) a b - (V w a (shift i b n) - V w a b) / error n| ≤ K * error n)
+      |V (i::w) a b - (V w a (shift i b n) - V w a b) / Real.invSucc n| ≤ K * Real.invSucc n)
     (w : List I) (hw : w.length ≤ L) (b : B) (n : ℕ) :
-    |V w a b - (difference shift q w a b n : ℝ)| ≤ K * 3^w.length * error n := by
+    |V w a b - (difference shift q w a b n : ℝ)| ≤ K * 3^w.length * Real.invSucc n := by
   induction w generalizing b n with
   | nil =>
     simpa only [List.length_nil, pow_zero, mul_one, difference] using
-      (hbase b n).trans (le_mul_of_one_le_left (error_pos n).le hK)
+      (hbase b n).trans (le_mul_of_one_le_left (Real.invSucc_pos n).le hK)
   | cons i w ih =>
     have ht := htaylor i w hw b n
     have ha := ih (by simpa using Nat.le_of_succ_le hw) (shift i b n) (refinePrecision n)
@@ -43,35 +43,35 @@ theorem difference_bound (V : List I → A → B → ℝ) (a : A) (L : ℕ) (K :
     rw [error_refine] at ha hb
     have hp : (1 : ℝ) ≤ 3^w.length := one_le_pow₀ (by norm_num)
     have hcoeff : 0 ≤ K * 3^w.length := mul_nonneg (by linarith) (by positivity)
-    have hdiff : |(V w a (shift i b n) - V w a b) / error n -
-        (difference shift q (i::w) a b n : ℝ)| ≤ 2*(K*3^w.length)*error n ^ 2 := by
+    have hdiff : |(V w a (shift i b n) - V w a b) / Real.invSucc n -
+        (difference shift q (i::w) a b n : ℝ)| ≤ 2*(K*3^w.length)*Real.invSucc n ^ 2 := by
       simp only [difference, Rat.cast_div, Rat.cast_sub, cast_qerror]
-      have heq : (V w a (shift i b n) - V w a b) / error n -
+      have heq : (V w a (shift i b n) - V w a b) / Real.invSucc n -
           ((difference shift q w a (shift i b n) (refinePrecision n) : ℝ) -
-            (difference shift q w a b (refinePrecision n) : ℝ)) / error n =
+            (difference shift q w a b (refinePrecision n) : ℝ)) / Real.invSucc n =
           ((V w a (shift i b n) - (difference shift q w a (shift i b n) (refinePrecision n) : ℝ)) -
-            (V w a b - (difference shift q w a b (refinePrecision n) : ℝ))) / error n := by ring
-      rw [heq, abs_div, abs_of_pos (error_pos n)]
-      apply (div_le_div_of_nonneg_right ((abs_sub _ _).trans (add_le_add ha hb)) (error_pos n).le).trans_eq
-      field_simp [(error_pos n).ne']
+            (V w a b - (difference shift q w a b (refinePrecision n) : ℝ))) / Real.invSucc n := by ring
+      rw [heq, abs_div, abs_of_pos (Real.invSucc_pos n)]
+      apply (div_le_div_of_nonneg_right ((abs_sub _ _).trans (add_le_add ha hb)) (Real.invSucc_pos n).le).trans_eq
+      field_simp [(Real.invSucc_pos n).ne']
       ring
     calc
-      _ ≤ |V (i::w) a b - (V w a (shift i b n) - V w a b) / error n| +
-          |(V w a (shift i b n) - V w a b) / error n - (difference shift q (i::w) a b n : ℝ)| := abs_sub_le _ _ _
-      _ ≤ K * error n + 2*(K*3^w.length)*error n ^ 2 := add_le_add ht hdiff
-      _ ≤ (K*3^w.length)*error n + 2*(K*3^w.length)*error n := by
+      _ ≤ |V (i::w) a b - (V w a (shift i b n) - V w a b) / Real.invSucc n| +
+          |(V w a (shift i b n) - V w a b) / Real.invSucc n - (difference shift q (i::w) a b n : ℝ)| := abs_sub_le _ _ _
+      _ ≤ K * Real.invSucc n + 2*(K*3^w.length)*Real.invSucc n ^ 2 := add_le_add ht hdiff
+      _ ≤ (K*3^w.length)*Real.invSucc n + 2*(K*3^w.length)*Real.invSucc n := by
         apply add_le_add
-        · exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (by linarith) hp) (error_pos n).le
-        · exact mul_le_mul_of_nonneg_left (by nlinarith [error_le_one n, error_pos n] : error n ^ 2 ≤ error n) (by positivity)
-      _ = K*3^(i::w).length*error n := by simp only [List.length_cons, pow_succ]; ring
+        · exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (by linarith) hp) (Real.invSucc_pos n).le
+        · exact mul_le_mul_of_nonneg_left (by nlinarith [Real.invSucc_le_one n, Real.invSucc_pos n] : Real.invSucc n ^ 2 ≤ Real.invSucc n) (by positivity)
+      _ = K*3^(i::w).length*Real.invSucc n := by simp only [List.length_cons, pow_succ]; ring
 
 theorem effective_words (V : List I → A → B → ℝ)
     (hs : Primrec (fun p : I × B × ℕ => shift p.1 p.2.1 p.2.2))
     (hbase : Effective (fun p : A × B => V [] p.1 p.2))
     (K : A × ℕ → ℕ) (hK : Computable K)
     (htaylor : ∀ a i w L, (i::w).length ≤ L → ∀ b n,
-      |V (i::w) a b - (V w a (shift i b n) - V w a b) / error n| ≤
-        ((K (a,L) : ℝ)+1) * error n) :
+      |V (i::w) a b - (V w a (shift i b n) - V w a b) / Real.invSucc n| ≤
+        ((K (a,L) : ℝ)+1) * Real.invSucc n) :
     Effective (fun p : A × List I × B => V p.2.1 p.1 p.2.2) := by
   obtain ⟨q,hq,bq⟩ := hbase
   apply of_enclosures (q := fun p => difference shift q p.1.2.1 p.1.1 p.1.2.2 p.2)
@@ -88,10 +88,11 @@ theorem effective_words (V : List I → A → B → ℝ)
         (by exact le_add_of_nonneg_left (Nat.cast_nonneg _)) (fun b n => bq (p.1,b) n)
         (fun i w hw => htaylor p.1 i w p.2.1.length hw) p.2.1 le_rfl p.2.2 n
   · intro p
+    have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
     simpa only [Rat.cast_mul, Rat.cast_add, Rat.cast_natCast, Rat.cast_one, Rat.cast_pow,
       Rat.cast_ofNat, cast_qerror, mul_zero] using
-      (tendsto_const_nhds.mul error_tendsto :
-        Tendsto (fun n => (((K (p.1,p.2.1.length) : ℝ)+1)*3^p.2.1.length)*error n) atTop (𝓝 _))
+      (tendsto_const_nhds.mul hscale :
+        Tendsto (fun n => (((K (p.1,p.2.1.length) : ℝ)+1)*3^p.2.1.length)*Real.invSucc n) atTop (𝓝 _))
 end StencilBounds
 
 theorem quotient_error {f f' f'' : ℝ → ℝ} {h K : ℝ} (hh : 0 < h)
@@ -148,10 +149,10 @@ theorem biLine_nonneg (i : Bool) {t s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) (y : 
 
 theorem biShift_value (i : Bool) (p : BiPoint) (n : ℕ) (F : ℝ → ℝ → ℝ) :
     biValue F (biShift i p n) =
-      F (biLine i (time p.1) p.2 (error n)).1 (biLine i (time p.1) p.2 (error n)).2 := by
+      F (biLine i (time p.1) p.2 (Real.invSucc n)).1 (biLine i (time p.1) p.2 (Real.invSucc n)).2 := by
   cases i
   · simp [biShift, biValue, biLine]
-  · have h : 0 ≤ max (p.1 : ℝ) 0 + error n := add_nonneg (le_max_right _ _) (error_pos n).le
+  · have h : 0 ≤ max (p.1 : ℝ) 0 + Real.invSucc n := add_nonneg (le_max_right _ _) (Real.invSucc_pos n).le
     simp [biShift, biValue, biLine, max_eq_left h]
 
 theorem biLine_deriv {F : ℝ → ℝ → ℝ} (hF : ContDiff ℝ ∞ (Function.uncurry F))
@@ -175,7 +176,7 @@ theorem bi_words {F : Input → ℝ → ℝ → ℝ} (hF : BiCertificate F)
     exact hF.recursive.comp (g := fun dn : ValidInput × ℕ => (dn.1.1,dn.2+1,0)) (by fun_prop)
   intro d i w L hw p n
   have hs := wordD_contDiff (hF.smooth d.1) w
-  have he := quotient_error (error_pos n)
+  have he := quotient_error (Real.invSucc_pos n)
     (biLine_deriv hs i (time p.1) p.2)
     (biLine_deriv (partial_contDiff hs i) i (time p.1) p.2)
     (K := (hF.budget (d.1,L+1,0) : ℝ)) (fun s hs => by
@@ -187,7 +188,7 @@ theorem bi_words {F : Input → ℝ → ℝ → ℝ} (hF : BiCertificate F)
   rw [biShift_value]
   dsimp only [biValue, wordD_cons]
   simp only [biLine_zero] at he
-  exact he.trans (mul_le_mul_of_nonneg_right (by linarith) (error_pos n).le)
+  exact he.trans (mul_le_mul_of_nonneg_right (by linarith) (Real.invSucc_pos n).le)
 end EffectiveFields
 namespace CertifiedReal
 open Filter Topology RecursiveArithmetic
@@ -266,7 +267,7 @@ theorem integral {f : A → ℝ → ℝ} (hv : Effective (fun p : A × ℚ => f 
   · intro a n
     let S : ℝ := (∑ i ∈ Finset.range (n+1), f a ((i:ℝ)/(n+1)))/(n+1)
     have h1 := quadrature_bound (hc a) (K a) (hlip a) (n+1) (Nat.succ_pos _)
-    have h2 : |S-(q (a,n):ℝ)| ≤ error n := by
+    have h2 : |S-(q (a,n):ℝ)| ≤ Real.invSucc n := by
       dsimp [S,q]
       push_cast
       rw [← sub_div,abs_div,abs_of_pos (by positivity : (0:ℝ)<n+1), ← Finset.sum_sub_distrib]
@@ -274,15 +275,16 @@ theorem integral {f : A → ℝ → ℝ} (hv : Effective (fun p : A × ℚ => f 
       calc
         _ ≤ ∑ i ∈ Finset.range (n+1), |f a ((i:ℝ)/(n+1)) - (v ((a,(i:ℚ)/(n+1)),n):ℝ)| := by
           exact Finset.abs_sum_le_sum_abs _ _
-        _ ≤ ∑ i ∈ Finset.range (n+1), error n := Finset.sum_le_sum (fun i _ => by simpa using herr (a,(i:ℚ)/(n+1)) n)
+        _ ≤ ∑ i ∈ Finset.range (n+1), Real.invSucc n := Finset.sum_le_sum (fun i _ => by simpa using herr (a,(i:ℚ)/(n+1)) n)
         _ = _ := by simp; ring
     calc
       _ ≤ |(∫ s in (0:ℝ)..1, f a s)-S| + |S-(q (a,n):ℝ)| := abs_sub_le _ _ _
-      _ ≤ (K a:ℝ)/(n+1) + error n := add_le_add (by simpa only [Nat.cast_add,Nat.cast_one] using h1) h2
-      _ = (e (a,n):ℝ) := by simp [e,error]; ring
+      _ ≤ (K a:ℝ)/(n+1) + Real.invSucc n := add_le_add (by simpa only [Nat.cast_add,Nat.cast_one] using h1) h2
+      _ = (e (a,n):ℝ) := by simp [e,Real.invSucc]; ring
   · intro a
+    have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
     simpa only [e,Rat.cast_mul,Rat.cast_add,Rat.cast_natCast,Rat.cast_one,cast_qerror,mul_zero] using
-      error_tendsto.const_mul ((K a:ℝ)+1)
+      hscale.const_mul ((K a:ℝ)+1)
 end CertifiedReal
 
 end

@@ -141,9 +141,9 @@ theorem entropy_map_eq_of_injective {α : Type*} {β : Type*} [Finite α] [Finit
     entropy (PMF.map f p) = entropy p := by
   classical
   -- Local instance justification (proof-local temporary data): The finite entropy sum enumerates the source alphabet using its given finiteness.
-  letI : Fintype α := Fintype.ofFinite α
+  let : Fintype α := Fintype.ofFinite α
   -- Local instance justification (proof-local temporary data): The finite entropy sum enumerates the target alphabet using its given finiteness.
-  letI : Fintype β := Fintype.ofFinite β
+  let : Fintype β := Fintype.ofFinite β
   let φ : β → ℝ := fun b ↦ ((PMF.map f p) b).toReal * Real.log (((PMF.map f p) b).toReal)
   have hmap : ∀ a : α, PMF.map f p (f a) = p a := by
     intro a
@@ -208,89 +208,6 @@ theorem entropy_map_eq_of_injective {α : Type*} {β : Type*} [Finite α] [Finit
     _ = ((-(Finset.univ.sum fun a : α ↦ (p a).toReal * Real.log ((p a).toReal)) : ℝ) : EReal) := by
       simpa using congrArg (fun t : ℝ ↦ ((-t : ℝ) : EReal)) hpointwise
 
-/-- Merging two nonnegative masses cannot increase their Shannon contribution. -/
-private theorem negMulLog_add_le
-    {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    Real.negMulLog (x + y) ≤ Real.negMulLog x + Real.negMulLog y := by
-  by_cases hxy : x + y = 0
-  · -- Proof comment: if the total mass is zero, both summands already vanish.
-    have hx0 : x = 0 := by linarith
-    have hy0 : y = 0 := by linarith
-    simp [hx0, hy0]
-  · -- Proof comment: otherwise normalize by the total mass and use the multiplicative formula for
-    -- `Real.negMulLog`.
-    set s : ℝ := x + y
-    have hxy' : x + y ≠ 0 := by
-      simpa [s] using hxy
-    have hs : 0 < s := by
-      dsimp [s]
-      exact lt_of_le_of_ne (add_nonneg hx hy) (by simpa [ne_comm] using hxy')
-    have hs_nonneg : 0 ≤ s := le_of_lt hs
-    have hs_ne : s ≠ 0 := ne_of_gt hs
-    have hxs : x = s * (x / s) := by
-      field_simp [s, hs_ne]
-    have hys : y = s * (y / s) := by
-      field_simp [s, hs_ne]
-    have hx_div_nonneg : 0 ≤ x / s := by positivity
-    have hy_div_nonneg : 0 ≤ y / s := by positivity
-    have hx_div_le_one : x / s ≤ 1 := by
-      have hle : x ≤ s := by
-        dsimp [s]
-        linarith
-      field_simp [hs_ne]
-      linarith
-    have hy_div_le_one : y / s ≤ 1 := by
-      have hle : y ≤ s := by
-        dsimp [s]
-        linarith
-      field_simp [hs_ne]
-      linarith
-    have hsum_div : x / s + y / s = 1 := by
-      field_simp [s, hs_ne]
-      ring
-    have hsplit :
-        Real.negMulLog s + (s * Real.negMulLog (x / s) + s * Real.negMulLog (y / s)) =
-          ((x / s) * Real.negMulLog s + s * Real.negMulLog (x / s)) +
-            ((y / s) * Real.negMulLog s + s * Real.negMulLog (y / s)) := by
-      calc
-        Real.negMulLog s + (s * Real.negMulLog (x / s) + s * Real.negMulLog (y / s)) =
-            ((x / s + y / s) * Real.negMulLog s) +
-              (s * Real.negMulLog (x / s) + s * Real.negMulLog (y / s)) := by
-          rw [hsum_div]
-          ring
-        _ =
-            ((x / s) * Real.negMulLog s + s * Real.negMulLog (x / s)) +
-              ((y / s) * Real.negMulLog s + s * Real.negMulLog (y / s)) := by
-          ring
-    have hnegMulLog_x :
-        Real.negMulLog x = (x / s) * Real.negMulLog s + s * Real.negMulLog (x / s) := by
-      calc
-        Real.negMulLog x = Real.negMulLog (s * (x / s)) := by
-          exact congrArg Real.negMulLog hxs
-        _ = (x / s) * Real.negMulLog s + s * Real.negMulLog (x / s) := by
-          rw [Real.negMulLog_mul]
-    have hnegMulLog_y :
-        Real.negMulLog y = (y / s) * Real.negMulLog s + s * Real.negMulLog (y / s) := by
-      calc
-        Real.negMulLog y = Real.negMulLog (s * (y / s)) := by
-          exact congrArg Real.negMulLog hys
-        _ = (y / s) * Real.negMulLog s + s * Real.negMulLog (y / s) := by
-          rw [Real.negMulLog_mul]
-    calc
-      Real.negMulLog (x + y) = Real.negMulLog s := by simp [s]
-      _ ≤ Real.negMulLog s + (s * Real.negMulLog (x / s) + s * Real.negMulLog (y / s)) := by
-        have hx_term_nonneg : 0 ≤ s * Real.negMulLog (x / s) := by
-          exact mul_nonneg hs_nonneg (Real.negMulLog_nonneg hx_div_nonneg hx_div_le_one)
-        have hy_term_nonneg : 0 ≤ s * Real.negMulLog (y / s) := by
-          exact mul_nonneg hs_nonneg (Real.negMulLog_nonneg hy_div_nonneg hy_div_le_one)
-        linarith
-      _ =
-          ((x / s) * Real.negMulLog s + s * Real.negMulLog (x / s)) +
-            ((y / s) * Real.negMulLog s + s * Real.negMulLog (y / s)) := by
-        exact hsplit
-      _ = Real.negMulLog x + Real.negMulLog y := by
-        rw [hnegMulLog_x, hnegMulLog_y]
-
 /-- The Shannon contribution of a finite sum of nonnegative masses is
 bounded by the sum of the individual contributions. -/
 private theorem negMulLog_sum_le_sum_negMulLog
@@ -313,7 +230,7 @@ private theorem negMulLog_sum_le_sum_negMulLog
             Real.negMulLog (w a + Finset.sum s w) := by
           simp
         _ ≤ Real.negMulLog (w a) + Real.negMulLog (Finset.sum s w) :=
-          negMulLog_add_le hwa hsum_nonneg
+          Real.negMulLog_add_le hwa hsum_nonneg
         _ ≤ Real.negMulLog (w a) + Finset.sum s (fun i ↦ Real.negMulLog (w i)) := by
           gcongr
           exact ih hws
@@ -327,9 +244,9 @@ theorem entropy_map_le
     entropy (PMF.map Φ p) ≤ entropy p := by
   classical
   -- Local instance justification (proof-local temporary data): The finite entropy sum enumerates the source alphabet using its given finiteness.
-  letI : Fintype α := Fintype.ofFinite α
+  let : Fintype α := Fintype.ofFinite α
   -- Local instance justification (proof-local temporary data): The finite entropy sum enumerates the target alphabet using its given finiteness.
-  letI : Fintype β := Fintype.ofFinite β
+  let : Fintype β := Fintype.ofFinite β
   have hmap_apply (b : β) :
       ((PMF.map Φ p) b).toReal =
         Finset.sum (Finset.univ.filter (fun a : α ↦ Φ a = b)) fun a ↦ (p a).toReal := by
@@ -409,7 +326,7 @@ theorem entropy_option_le {β : Type*} [Fintype β] (p : PMF (Option β)) :
     -- Proof comment: split the finite entropy sum into the `none` atom and the `some` atoms.
     rw [entropy_eq_sum]
     congr 1
-    simp [Fintype.sum_option, Real.negMulLog_def, add_comm, add_left_comm, add_assoc]
+    simp [Fintype.sum_option, Real.negMulLog_def, add_comm]
   by_cases hq : 1 - (p none).toReal = 0
   · have hpnone : (p none).toReal = 1 := by
       linarith

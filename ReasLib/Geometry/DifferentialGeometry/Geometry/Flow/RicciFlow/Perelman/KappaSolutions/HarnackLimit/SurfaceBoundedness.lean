@@ -28,14 +28,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance surfaceBoundedTopology : TopologicalSpace F.M := F.topology
-local instance surfaceBoundedCharted : ChartedSpace H F.M := F.charted
-local instance surfaceBoundedSmooth : IsManifold I ∞ F.M := F.smooth
-local instance surfaceBoundedC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance surfaceBoundedSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance surfaceBoundedT2 : T2Space F.M := F.t2
-local instance surfaceBoundedTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 variable {kappa : ℝ} [NeZero (Module.finrank ℝ E)]
 

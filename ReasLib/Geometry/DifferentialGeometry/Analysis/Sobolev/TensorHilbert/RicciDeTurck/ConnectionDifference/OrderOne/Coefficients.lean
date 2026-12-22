@@ -228,7 +228,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciOrderOneKernel_le
     ContMDiffSection.coe_add, ContMDiffSection.coe_neg, Pi.add_apply, Pi.neg_apply]
   apply fiberNormSq_neg_add_five_le
   all_goals simp only [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq,
-    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection]
+    riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq]
 
 theorem norm_sq_iteratedCovGrad_ricciOrderOneKernel_le (g : SmoothRiemannianMetric I M)
     (Q : SmoothCcTensor g 3 4) (i : ℕ) :

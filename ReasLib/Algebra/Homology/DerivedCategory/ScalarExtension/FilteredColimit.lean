@@ -8,6 +8,7 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.HomDiagram
 public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Composition
 public import ReasLib.Algebra.Homology.DerivedCategory.PseudoCoherent.Relative.Basic
@@ -25,6 +26,7 @@ public import ReasLib.Algebra.Homology.DerivedCategory.ScalarExtension.Pushout.C
 public import ReasLib.CategoryTheory.DerivedCategory.Functor.Exact
 public import Mathlib.RingTheory.FinitePresentation
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Filtered scalar-extension descent
@@ -121,15 +123,12 @@ namespace Rooted
 
 variable {D : RelativeDiagram.{u, v, w} (I := I)} (S : D.Rooted)
 
-/-- Universe-aligned derived category for modules over rings in the ring universe. -/
-@[stacks 0DHX "universe-aligned derived module category"]
-abbrev DMod (A : Type u) [CommRing A] :=
-  DerivedCategory (ModuleCat.{u, u} A)
+add_to_stacks 0DHX "universe-aligned derived module category" ModuleCat.alignedDerivedCategory
 
 /-- The derived category of the source algebra `A₀`. -/
 @[stacks 0DHX "source derived module category"]
 abbrev source (S : D.Rooted) :=
-  DMod (D.algebra.obj S.origin)
+  _root_.ModuleCat.alignedDerivedCategory (D.algebra.obj S.origin)
 
 /- Proof strategy: apply `congrArg CommRingCat.Hom.hom` to `D.algebra.map_comp` and rewrite the
 indexing equality with `S.toStage_natural f`. -/

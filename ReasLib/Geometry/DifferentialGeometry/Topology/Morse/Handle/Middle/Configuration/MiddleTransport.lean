@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 namespace DifferentialGeometry.Topology
 
@@ -247,7 +247,7 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
     obtain ⟨l, hl0, -, -, hscale⟩ := CrossField.model_flow_scaling D hp hy'rm hmem
     refine ⟨hx₀ ▸ hmem (-t) right_mem_uIcc, ?_⟩
     rw [hx₀, hscale]
-    simp only [ModelField.scaledNegativePart, ModelField.negPart_recombine, ModelField.posPart_recombine, norm_smul,
+    simp only [ModelField.scaledNegativePart, negPart_recombine, posPart_recombine, norm_smul,
       Real.norm_eq_abs, abs_inv, abs_of_pos hl0, smul_smul]
     congr 1
     field_simp
@@ -302,9 +302,9 @@ theorem sardAgree_of_rescale {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 
       rw [← hy₀L, hy₀eq]
       exact hs
     obtain ⟨s₂, hs₂⟩ := hOR w hw s
-    have hz'u : negPart (D.chart p hp).hk z' = 0 := ModelField.negPart_recombine _ _ _
+    have hz'u : negPart (D.chart p hp).hk z' = 0 := negPart_recombine _ _ _
     have hz'v : ‖posPart (D.chart p hp).hk z'‖ ^ 2 = 2 * ε' := by
-      rw [hz', ModelField.posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
+      rw [hz', posPart_recombine, norm_smul, hê1, mul_one, Real.norm_eq_abs,
         sq_abs, Real.sq_sqrt (by linarith only [hε'])]
     have hz'n : morseNorm n z' ^ 2 = 2 * ε' := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart

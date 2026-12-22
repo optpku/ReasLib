@@ -89,34 +89,6 @@ private lemma riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
   rw [hv, Real.sqrt_one, mul_one] at hsqrt
   exact (Real.sqrt_le_iff.mp hsqrt).2
 
-omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma metricPrincipalDefect_metricPerturbationPath_eq_lie_sub_lichnerowicz
-    (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
-      δ')
-    (s : ℝ) :
-    deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) =
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieSecondOrderPrincipalCoeff
-          (I := I) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
-        - (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s
-            + linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s) := by
-  rw [deTurckMetricPrincipalDefectTotal, linearizedRicciSecondOrderFieldLichnerowicz]
-  set X : SmoothCcTensor g₀ 4 2 :=
-    ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) with hX
-  set Y : SmoothCcTensor g₀ 4 2 :=
-    traceHessianCoeff (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) with hY
-  have hhalf : (1 / 2 : ℝ) • Y + (1 / 2 : ℝ) • Y = Y := by
-    rw [← add_smul]
-    norm_num
-  have hgrp : (X - (1 / 2 : ℝ) • Y) + (X - (1 / 2 : ℝ) • Y) =
-      (X + X) - ((1 / 2 : ℝ) • Y + (1 / 2 : ℝ) • Y) := by abel
-  rw [hgrp, hhalf]
-  abel
-
 set_option backward.isDefEq.respectTransparency false in
 private lemma metricPerturbationPath_ratio_le (t δ : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1)
     (hδ0 : 0 ≤ δ) (hδ_lt : δ < 1) :

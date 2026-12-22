@@ -144,8 +144,6 @@ theorem block_coordinate_update_eq_sub_block_partial_gradient_mapping
             simp [block_coordinate_update, add_comm]
       _ = hproblem.prox_point (Li ik) ik xk := sub_add_cancel _ _
       _ = xk ik - (1 / (Li ik : ℝ)) • (hproblem.gradient_mapping (Li ik) ik xk) := by
-            change hproblem.prox_point (Li ik) ik xk =
-              xk ik - (1 / (Li ik : ℝ)) • hproblem.gradient_mapping (Li ik) ik xk
             rw [hproblem.gradient_mapping_def, smul_smul, hinv_mul, one_smul]
             exact (sub_sub_cancel (xk ik) (hproblem.prox_point (Li ik) ik xk)).symm
       _ = (xk - (1 / (Li ik : ℝ)) • 𝒰[ik] (hproblem.gradient_mapping (Li ik) ik xk)) ik := by

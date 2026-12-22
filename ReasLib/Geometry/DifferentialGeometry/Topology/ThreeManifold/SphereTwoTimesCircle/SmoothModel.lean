@@ -20,9 +20,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-private theorem finrank_euclideanSpace_three :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by simp
-
 private abbrev sumArrowProdContinuousLinearEquiv :
     ((Fin 2 → ℝ) × (Fin 1 → ℝ)) ≃L[ℝ] (Fin 2 ⊕ Fin 1 → ℝ) :=
   (LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 1) ℝ ℝ).symm.toContinuousLinearEquiv
@@ -84,7 +81,7 @@ noncomputable def sphereTwoTimesCircleLiftSmoothOrientation :
 noncomputable def sphereTwoTimesCircleLiftOrientation :
     ManifoldOrientation (𝓡 3) sphereTwoTimesCircleModelCopy.Q 3 :=
   OrientationAssembly.reindexManifoldOrientation (𝓡 3)
-    (finCongr finrank_euclideanSpace_three)
+    (finCongr PDE.RicciFlow.Surgery.Topology.finrank_threeSpace_eq_three)
     (Classical.choose
       (Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
         (𝓡 3) sphereTwoTimesCircleLiftSmoothOrientation))

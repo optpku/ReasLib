@@ -21,7 +21,7 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem memLp_cutoff_mul
+protected theorem Internal.memLp_cutoff_mul
     {Ω : Set E} (hΩ : IsOpen Ω) {u χ : E → ℝ}
     (hu : MemLp u 2 (volume.restrict Ω))
     (hχ : Continuous χ) (hχc : HasCompactSupport χ) (hχs : tsupport χ ⊆ Ω) :
@@ -69,12 +69,12 @@ theorem hasWeakPartialDeriv_nirenbergTestFunction_local
     exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := |h|)) hΩ hηs
   let v := fun x => χ x * u x
   let w := fun x => χ x * g x + fderiv ℝ χ x (EuclideanSpace.single j 1) * u x
-  have hv : MemLp v 2 volume := memLp_cutoff_mul hΩ hu hχ.continuous hχc hχs
+  have hv : MemLp v 2 volume := Internal.memLp_cutoff_mul hΩ hu hχ.continuous hχc hχs
   have hDχ := (hχ.continuous_fderiv (by simp)).clm_apply
     (continuous_const : Continuous (fun _ : E => EuclideanSpace.single j (1 : ℝ)))
   have hw : MemLp w 2 volume :=
-    (memLp_cutoff_mul hΩ hg hχ.continuous hχc hχs).add
-      (memLp_cutoff_mul hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
+    (Internal.memLp_cutoff_mul hΩ hg hχ.continuous hχc hχs).add
+      (Internal.memLp_cutoff_mul hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
         ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j 1)).trans hχs))
   have hvu : EqOn v u (cthickening |h| (tsupport η)) := by
     intro x hx
@@ -108,12 +108,12 @@ theorem memLp_nirenbergTestFunction_partial_local
     exists_smooth_cutoff_with_neighborhood (hηc.cthickening (r := |h|)) hΩ hηs
   let v := fun x => χ x * u x
   let w := fun x => χ x * g x + fderiv ℝ χ x (EuclideanSpace.single j 1) * u x
-  have hv : MemLp v 2 volume := memLp_cutoff_mul hΩ hu hχ.continuous hχc hχs
+  have hv : MemLp v 2 volume := Internal.memLp_cutoff_mul hΩ hu hχ.continuous hχc hχs
   have hDχ := (hχ.continuous_fderiv (by simp)).clm_apply
     (continuous_const : Continuous (fun _ : E => EuclideanSpace.single j (1 : ℝ)))
   have hw : MemLp w 2 volume :=
-    (memLp_cutoff_mul hΩ hg hχ.continuous hχc hχs).add
-      (memLp_cutoff_mul hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
+    (Internal.memLp_cutoff_mul hΩ hg hχ.continuous hχc hχs).add
+      (Internal.memLp_cutoff_mul hΩ hu hDχ (hχc.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
         ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j 1)).trans hχs))
   have hvu : EqOn v u (cthickening |h| (tsupport η)) := by
     intro x hx

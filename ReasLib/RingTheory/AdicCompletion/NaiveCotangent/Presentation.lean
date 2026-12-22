@@ -164,7 +164,7 @@ theorem compToAlgHom_surjective (Q : Presentation B C (I.map (algebraMap A B)) �
     change π (Q.toAlgHom q) ∈ (π.comp f).range
     rw [hzero]
     exact hpoly p
-  letI : IsAdicComplete I D :=
+  let : IsAdicComplete I D :=
     (IsAdicComplete.map_algebraMap_iff (R := A) (S := MvPolynomial (κ ⊕ ι) A)
       (M := D) I).mp
       (AdicCompletion.isAdicComplete
@@ -287,7 +287,7 @@ theorem ofComp_surjective (Q : Presentation B C (I.map (algebraMap A B)) κ)
     (P : Presentation A B I ι) : Function.Surjective (ofComp Q P) := by
   let D := polynomialCompletion A I (κ ⊕ ι)
   let T := polynomialCompletion B (I.map (algebraMap A B)) κ
-  letI := polynomialCompletion_tower_isAdicComplete_map (I := I) (B := B) κ
+  let := polynomialCompletion_tower_isAdicComplete_map (I := I) (B := B) κ
   let f := ofComp Q P
   let π := Ideal.Quotient.mkₐ A (I.map (algebraMap A T))
   let inc : polynomialCompletion A I ι →ₐ[A] D :=
@@ -331,9 +331,9 @@ theorem ofComp_surjective (Q : Presentation B C (I.map (algebraMap A B)) κ)
     change π t ∈ (π.comp f).range
     rw [hzero]
     exact hpoly p
-  letI : IsAdicComplete I T :=
+  let : IsAdicComplete I T :=
     (IsAdicComplete.map_algebraMap_iff (R := A) (S := T) (M := T) I).mp inferInstance
-  letI : IsAdicComplete I D :=
+  let : IsAdicComplete I D :=
     (IsAdicComplete.map_algebraMap_iff (R := A) (S := MvPolynomial (κ ⊕ ι) A)
       (M := D) I).mp
       (AdicCompletion.isAdicComplete

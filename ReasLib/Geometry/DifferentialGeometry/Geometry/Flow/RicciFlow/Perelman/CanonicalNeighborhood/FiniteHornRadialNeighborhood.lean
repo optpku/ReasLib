@@ -19,7 +19,7 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold I3 ∞ W]
 
-local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+open scoped EuclideanSpace
 
 omit [IsManifold I3 ∞ W] in
 theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :

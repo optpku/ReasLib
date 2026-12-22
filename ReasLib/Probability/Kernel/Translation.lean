@@ -100,6 +100,7 @@ instance isMarkovKernel_translate (μ : Measure E) [IsProbabilityMeasure μ] :
   exact Kernel.IsMarkovKernel.map _ measurable_add
 
 
+omit [MeasurableAdd₂ E] in
 private theorem translate_pow_isSFiniteKernel (μ : Measure E) [SFinite μ] (n : ℕ) :
     IsSFiniteKernel (translate μ ^ n) := by
   induction n with
@@ -113,6 +114,7 @@ private theorem translate_pow_isSFiniteKernel (μ : Measure E) [SFinite μ] (n :
       infer_instance
     exact @IsSFiniteKernel.comp E E E _ _ _ (translate μ) htranslate (translate μ ^ n) ih
 
+omit [MeasurableAdd₂ E] in
 private theorem translate_pow_sFinite (μ : Measure E) [SFinite μ] (n : ℕ) (x : E) :
     SFinite ((translate μ ^ n) x) :=
   @IsSFiniteKernel.sfinite E E _ _ (translate μ ^ n) (translate_pow_isSFiniteKernel μ n) x

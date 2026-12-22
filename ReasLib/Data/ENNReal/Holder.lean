@@ -30,13 +30,9 @@ variable {p q : ENNReal}
 
 namespace ENNReal.HolderConjugate
 
-/-- A Hölder-conjugate pair canonically supplies the lower bound `1 ≤ p`. -/
-theorem oneLeLeft (hpq : ENNReal.HolderConjugate p q) : 1 ≤ p :=
-  @ENNReal.HolderConjugate.one_le p q hpq
-
 /-- A Hölder-conjugate pair canonically supplies `Fact (1 ≤ p)`. -/
 abbrev factOneLeLeft (hpq : ENNReal.HolderConjugate p q) : Fact (1 ≤ p) :=
-  ⟨oneLeLeft hpq⟩
+  ⟨@ENNReal.HolderConjugate.one_le p q hpq⟩
 
 /-- A Hölder-conjugate pair canonically supplies the lower bound `1 ≤ q`. -/
 theorem oneLeRight (hpq : ENNReal.HolderConjugate p q) : 1 ≤ q :=

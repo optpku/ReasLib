@@ -132,7 +132,7 @@ theorem isPolyhedral_absSum (n : ℕ) :
         rcases hr with ⟨σ, hrEq⟩
         have hi : ((e σ : Fin m) : ℕ) < k := by
           have hi_lt_m : ((e σ : Fin m) : ℕ) < m := (e σ).is_lt
-          simpa [k] using hi_lt_m
+          simp [k]
         have hvalue :
             (∑ j, x j * (if σ j then (1 : ℝ) else -1)) =
               (∑ j, x j * b (e σ) j) - β (e σ) := by
@@ -238,7 +238,7 @@ theorem isPolyhedral_coordinateSupNorm (n : ℕ) :
         have hS_nonempty : S.Nonempty := by
           refine ⟨x i0, ?_⟩
           refine ⟨(i0, true), ?_⟩
-          simp [S]
+          simp
         have hA_nonempty : A.Nonempty := by
           refine ⟨|x i0|, ?_⟩
           refine ⟨i0, rfl⟩
@@ -263,8 +263,8 @@ theorem isPolyhedral_coordinateSupNorm (n : ℕ) :
           have hle_abs :
               x p.1 * (if p.2 then (1 : ℝ) else -1) ≤ |x p.1| := by
             cases hsign : p.2
-            · simp [hsign, neg_le_abs]
-            · simp [hsign, le_abs_self]
+            · simp [neg_le_abs]
+            · simp [le_abs_self]
           have hmemA : |x p.1| ∈ A := by
             refine ⟨p.1, rfl⟩
           exact le_trans hle_abs (le_csSup hA_bddAbove hmemA)
@@ -275,14 +275,14 @@ theorem isPolyhedral_coordinateSupNorm (n : ℕ) :
           by_cases hxi : 0 ≤ x i
           · have hmemS : x i ∈ S := by
               refine ⟨(i, true), ?_⟩
-              simp [S]
+              simp
             calc
               |x i| = x i := abs_of_nonneg hxi
               _ ≤ sSup S := le_csSup hS_bddAbove hmemS
           · have hxi_lt : x i < 0 := lt_of_not_ge hxi
             have hmemSneg : -x i ∈ S := by
               refine ⟨(i, false), ?_⟩
-              simp [S]
+              simp
             calc
               |x i| = -x i := abs_of_neg hxi_lt
               _ ≤ sSup S := le_csSup hS_bddAbove hmemSneg
@@ -311,7 +311,7 @@ theorem isPolyhedral_coordinateSupNorm (n : ℕ) :
         rcases hr with ⟨p, hrEq⟩
         have hi : ((e p : Fin m) : ℕ) < k := by
           have hi_lt_m : ((e p : Fin m) : ℕ) < m := (e p).is_lt
-          simpa [k] using hi_lt_m
+          simp [k]
         have hvalue :
             (∑ j, x j * b (e p) j) - β (e p) =
               x p.1 * (if p.2 then (1 : ℝ) else -1) := by

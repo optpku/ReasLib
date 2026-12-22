@@ -50,8 +50,8 @@ theorem exists_filling_seam_neighborhood_of_fixed_vertex_ball_germs
     {O : Set M₂} (hO : IsOpen O) (hJO : Pg e i ⊆ O) :
     ∃ (C : Set (EuclideanSpace ℝ (Fin 3)))
       (f : (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (a b : Bool),
-      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f spliceSquare C ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
+      IsPolyhedron C ∧ C ⊆ interior P ∧ IsCylindricalDiagram f Set.symmetricUnitSquare C ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
       u '' (f '' section34MarkedAxis) = Pg e i ∧
       u '' (f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C ∩ G (ends e).1 '' CpBd (ends e).1 ∧

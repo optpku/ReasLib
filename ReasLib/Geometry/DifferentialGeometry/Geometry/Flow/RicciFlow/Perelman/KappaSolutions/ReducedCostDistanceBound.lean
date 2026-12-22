@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -26,21 +25,6 @@ open scoped _root_.Manifold ContDiff
 universe u uE uH
 
 section Numeric
-
-private theorem integral_rpow_neg_three_quarters :
-    (∫ s in (0 : ℝ)..1, s ^ (-(3 / 4) : ℝ)) = 4 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(3 / 4)))]
-  norm_num
-
-private theorem integral_rpow_neg_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ (-(1 / 4) : ℝ)) = 4 / 3 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < -(1 / 4)))]
-  norm_num
-
-private theorem integral_rpow_one_quarter :
-    (∫ s in (0 : ℝ)..1, s ^ ((1 / 4) : ℝ)) = 4 / 5 := by
-  rw [integral_rpow (Or.inl (by norm_num : (-1 : ℝ) < (1 / 4)))]
-  norm_num
 
 private def growthMajor : ℝ := (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5)
 
@@ -57,32 +41,6 @@ private theorem intervalIntegrable_growthSum :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _)
 
-private theorem integral_growthSum :
-    (∫ s in (0 : ℝ)..1, (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) =
-      (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
-  have h1 : IntervalIntegrable (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _
-  have h2 : IntervalIntegrable (fun s : ℝ => 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ))
-      volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _
-  have h3 : IntervalIntegrable (fun s : ℝ => 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    (intervalIntegral.intervalIntegrable_rpow'
-      (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _
-  rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_const_mul, integral_rpow_neg_three_quarters,
-    integral_rpow_neg_one_quarter, integral_rpow_one_quarter]
-
-private theorem integral_growthTail {LM : ℝ} :
-    (∫ s in (0 : ℝ)..1, Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) =
-      Real.sqrt 3 * 4 * Real.sqrt (LM + 1) := by
-  rw [intervalIntegral.integral_mul_const, intervalIntegral.integral_const_mul,
-    integral_rpow_neg_three_quarters]
-
 private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     (∫ s in (0 : ℝ)..1,
         ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) + 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) +
@@ -94,7 +52,8 @@ private theorem integral_growthIntegrand_dimThree {Lm LM : ℝ} :
     ((intervalIntegral.intervalIntegrable_rpow'
       (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _).mul_const _
   rw [intervalIntegral.integral_add (intervalIntegrable_growthSum.mul_const _) htail,
-    intervalIntegral.integral_mul_const, integral_growthTail, integral_growthSum]
+    intervalIntegral.integral_mul_const, Internal.integral_reducedCostGrowth_tail,
+    Internal.integral_reducedCostGrowth_sum]
   simp only [growthMajor, growthMinor]
 
 private theorem growthMajor_sq_add_growthMinor_sq_le :
@@ -198,11 +157,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance boundTopology : TopologicalSpace F.M := F.topology
-local instance boundCharted : ChartedSpace H F.M := F.charted
-local instance boundSmooth : IsManifold I ∞ F.M := F.smooth
-local instance boundT2 : T2Space F.M := F.t2
-local instance boundSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def ReducedCostDistanceEikonal
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
@@ -246,7 +205,7 @@ def ReducedCostAdditiveBound
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
+protected theorem Internal.intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
     IntervalIntegrable (fun s : ℝ =>
       ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
@@ -301,41 +260,9 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
         Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
           Real.sqrt (redLength F.S 0 x a tau + 1) :=
     intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (a := 0) (b := 1)
-      (by norm_num) hint.abs intervalIntegrable_growthIntegrand
+      (by norm_num) hint.abs Internal.intervalIntegrable_growthIntegrand
       (fun s hs => hbound s ⟨hs.1, hs.2.le⟩)
   simpa only [hU1] using hnormsq.trans hmono
-
-private theorem scalar_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    {tau : ℝ} :
-    ∀ s ∈ Icc 0 tau, ∀ y : F.M, 0 ≤ F.S.scalar (0 - s) y := by
-  obtain ⟨C, hC⟩ := hF.globalScalarBound
-  intro s hs y
-  have hmem : -s ∈ ancientTimeInterval.carrier := by
-    rw [ancientTimeInterval_carrier]
-    exact Set.mem_Iic.mpr (by linarith [hs.1])
-  simpa only [zero_sub] using (hC (-s) hmem y).1
-
-private theorem redLength_nonneg_of_ancient {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (x y : F.M) {tau : ℝ} (htau : 0 < tau) :
-    0 ≤ redLength F.S 0 x y tau := by
-  rw [redLength]
-  exact div_nonneg
-    (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le (scalar_nonneg_of_ancient (I := I) F hF) x y)
-    (by positivity)
-
-private theorem self_le_of_near_regime {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) {c : ℝ}
-    (hnear : c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau ≤
-      1 + lCost F.S 0 p p tau / (2 * Real.sqrt tau)) :
-    c * ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-        lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-      lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
-  have hother : 0 ≤ lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-    div_nonneg
-      (lCost_nonneg_of_scalar_nonneg F.S 0 htau.le
-        (scalar_nonneg_of_ancient (I := I) F hF) p q)
-      (by positivity)
-  linarith
 
 theorem reducedCostDistanceBound_of_eikonal
     (h : ReducedCostDistanceEikonal (I := I) F) : ReducedCostDistanceBound (I := I) F := by
@@ -376,8 +303,8 @@ theorem reducedCostDistanceBound_of_eikonal
       (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal :=
     mul_nonneg (by positivity) (by positivity)
   have hsq := sq_le_of_growthBound hDnn
-    (redLength_nonneg_of_ancient (I := I) F hF x b htau)
-    (redLength_nonneg_of_ancient (I := I) F hF x a htau) hbound
+    (Internal.ancient_reduced_length_nonneg (I := I) F hF x b htau)
+    (Internal.ancient_reduced_length_nonneg (I := I) F hF x a htau) hbound
   have hscale : tau * ((Real.sqrt tau)⁻¹ *
       (riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 =
       ((riemannianEDistOf (F.S.base.metric (-tau)) a b).toReal) ^ 2 := by
@@ -469,7 +396,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
           ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
   · by_cases hfar : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
         ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau
     · have hfar' : 1 + redLength F.S 0 p p tau < collapsedVolumeChi *
@@ -493,7 +420,7 @@ theorem ancientKappaThree_reducedCost_two_point_of_distanceBound
           ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
           redLength F.S 0 p p tau ≤ redLength F.S 0 p q tau := by linarith [hkey]
       simpa only [redLength] using hmain
-    · exact self_le_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
+    · exact reducedCost_two_point_of_near_regime (I := I) F hF p q htau (le_of_not_gt hfar)
 
 end DistanceGrowth
 

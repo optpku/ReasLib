@@ -44,9 +44,9 @@ private theorem fittingIdeal_eq_top_of_subsingleton (R N : Type u) [CommRing R]
     fittingIdeal R N k = ⊤ := by
   classical
   by_cases hR : Subsingleton R
-  · letI := hR
+  · let := hR
     exact Subsingleton.elim _ _
-  · letI : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
+  · let : Nontrivial R := not_subsingleton_iff_nontrivial.mp hR
     apply top_unique
     refine le_sInf ?_
     rintro J ⟨⟨n, π, hπ⟩, rfl⟩

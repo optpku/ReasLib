@@ -39,6 +39,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import ReasLib.Topology.Order.LimitAtInfinity
 import Mathlib.Tactic
 
 /-!
@@ -177,16 +178,6 @@ theorem positiveLowerBoundOfCorrectedLog
   have hexp := Real.exp_le_exp.mpr hlogLower
   rwa [Real.exp_log (hlam k)] at hexp
 
-/-- a positive eventual lower bound is
-incompatible with the degeneration of the free secant coefficient to zero. -/
-theorem not_tendsto_zero_of_eventually_positive_lower_bound
-    {lam : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ)
-    (hlower : ∀ᶠ k in atTop, δ ≤ lam k) :
-    ¬ Tendsto lam atTop (𝓝 0) := by
-  intro hzero
-  have hle : δ ≤ 0 := ge_of_tendsto hzero hlower
-  exact (not_le_of_gt hδ) hle
-
 /-- the logarithm has a uniform quadratic
 remainder on the half-unit interval. -/
 theorem logOneAddQuadraticRemainder {r : ℝ} (hr : |r| ≤ 1 / 2) :
@@ -312,7 +303,7 @@ theorem not_summable_correctedLogIncrements
   have hnonnegative : ∀ᶠ k in atTop, 0 ≤ lam k :=
     Eventually.of_forall (fun k ↦ (hlam k).le)
   have hzero := freeCoefficientTendstoZero ha hell hnonnegative henergy
-  exact not_tendsto_zero_of_eventually_positive_lower_bound hδ hlower hzero
+  exact Real.not_tendsto_zero_of_eventually_ge_pos hδ hlower hzero
 
 /-- a global positive Hessian lower
 bound supplies an explicit global lower bound for the objective. -/
@@ -1064,20 +1055,6 @@ theorem normalizedOrbitCurvatureLowerBound {n : ℕ}
   exact inner_gradient_sub_ge_of_hessian_lower_bound iteration.objective μ hf hμ
     hHessian (iteration.point k) (iteration.point (k + 1))
 
-/-- the first column of the canonical
-oriented planar frame is its defining vector. -/
-theorem planarFrameFirstColumn (u : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
-    EuclideanPlane.frame u i 0 = u i := by
-  have hcolumn := congrFun (EuclideanPlane.frame_mulVec u 1 0) i
-  simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using hcolumn
-
-/-- the second column of the canonical
-oriented planar frame is the positively rotated defining vector. -/
-theorem planarFrameSecondColumn (u : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
-    EuclideanPlane.frame u i 1 = EuclideanPlane.perp u i := by
-  have hcolumn := congrFun (EuclideanPlane.frame_mulVec u 0 1) i
-  simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using hcolumn
-
 /-- coordinates in the canonical
 planar frame are the two inner products with its columns. -/
 theorem planarFrameCoordinates (u v : EuclideanSpace ℝ (Fin 2)) :
@@ -1086,10 +1063,12 @@ theorem planarFrameCoordinates (u v : EuclideanSpace ℝ (Fin 2)) :
   ext i
   fin_cases i
   · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-      Matrix.transpose_apply, planarFrameFirstColumn, EuclideanSpace.inner_eq_star_dotProduct]
+      Matrix.transpose_apply, EuclideanPlane.frame_apply_zero,
+      EuclideanSpace.inner_eq_star_dotProduct]
     ring
   · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-      Matrix.transpose_apply, planarFrameSecondColumn, EuclideanSpace.inner_eq_star_dotProduct]
+      Matrix.transpose_apply, EuclideanPlane.frame_apply_one,
+      EuclideanSpace.inner_eq_star_dotProduct]
     ring
 
 /-- normalizing a nonzero step gives
@@ -1118,7 +1097,7 @@ theorem planarSecantFrameSpecification
     rw [← planarFrameCoordinates, Matrix.mulVec_mulVec, hcancel, Matrix.one_mulVec]
   have hfirst : EuclideanPlane.frame u *ᵥ ![1, 0] = WithLp.ofLp u := by
     ext i
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using planarFrameFirstColumn u i
+    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two] using EuclideanPlane.frame_apply_zero u i
   have hsource : H *ᵥ (EuclideanPlane.frame u *ᵥ
       ![inner ℝ u v, inner ℝ (EuclideanPlane.perp u) v]) =
         EuclideanPlane.frame u *ᵥ ![1, 0] := by
@@ -3428,7 +3407,7 @@ theorem tendstoMinimizerOfLocallyLipschitzHessian
     obtain ⟨δ, hδ, hlower⟩ := positiveLowerBoundOfCorrectedLog hpositive hgradient hupper
       hcorrection hincrements
     have hzero := orbitFreeCoefficientTendstoZero iteration hf hμ hHessian hStep hWolfe hmin hnot
-    exact not_tendsto_zero_of_eventually_positive_lower_bound hδ hlower hzero
+    exact Real.not_tendsto_zero_of_eventually_ge_pos hδ hlower hzero
   have hfOrder : ContDiff ℝ ((1 : ℕ∞) + 1) iteration.objective := by
     convert hf using 1
     norm_num
@@ -3754,8 +3733,6 @@ theorem armijoDescentOfHessianLowerBound
   have hproduct := mul_pos (sub_pos.mpr hc₁) (lt_of_not_ge hpositive)
   nlinarith
 
-
-
 /-! The next interface records the exact two-dimensional residual geometry used in
 the manuscript's Hölder sharpness argument. -/
 
@@ -3796,7 +3773,6 @@ theorem abstractSecantResidualNorm
   rw [hvec]
   simpa only [WithLp.ofLp_toLp] using
     planarSecantResidualNorm ε (WithLp.toLp 2 z.displacement)
-
 
 /-- a planar secant residual of size
 `εₖ‖sₖ‖`, together with `‖sₖ‖/εₖ² → C > 0`, cannot satisfy a Hölder remainder
@@ -4406,7 +4382,6 @@ theorem holder_of_disjoint_finsum_hessian
         (mul_nonneg (mul_nonneg (by norm_num) hL)
           (Real.rpow_nonneg (norm_nonneg _) _))
 
-
 /-- the endpoint-bump family has a uniform local
 square-root Hessian modulus after combining its scale and inverse-scale estimates. -/
 theorem endpointBumpHessianHolder (curve : DFP.TwoLeg.SlowCurve) :
@@ -4507,7 +4482,6 @@ theorem endpointBumpHessianHolder (curve : DFP.TwoLeg.SlowCurve) :
       dsimp only [L]
       simp only [Real.sqrt_eq_rpow]
 
-
 /-- the Euclidean-plane Hessian norm of a difference
 agrees with the norm of the corresponding difference of second Fréchet derivatives. -/
 theorem norm_euclideanHessian_sub_eq_norm_secondFDeriv_sub
@@ -4536,7 +4510,6 @@ theorem norm_euclideanHessian_sub_eq_norm_secondFDeriv_sub
   rw [hcomp]
   exact LinearIsometry.norm_toContinuousLinearMap_comp
     (InnerProductSpace.toDual ℝ E).symm.toLinearIsometry
-
 
 /-- the full endpoint-bump correction has a global
 one-half Hölder Hessian modulus after zero-extension across the limit circle. -/
@@ -4783,7 +4756,6 @@ theorem bumpCorrectionHessianHolder (curve : DFP.TwoLeg.SlowCurve) :
     _ ≤ 2 * Llocal * ‖u - v‖ ^ (1 / 2 : ℝ) := hgeneric
     _ = L * ‖u - v‖ ^ (1 / 2 : ℝ) := by rfl
 
-
 /-- adding the translated quadratic preserves the
 one-half Hölder modulus of the concrete endpoint-bump Hessian. -/
 theorem realizedObjectiveHessianHolder (curve : DFP.TwoLeg.SlowCurve) :
@@ -4850,7 +4822,6 @@ theorem realizedObjectiveHessianHolder (curve : DFP.TwoLeg.SlowCurve) :
   simpa only [add_sub_add_left_eq_sub] using
     (hHolder ε₀ hεHolder Clim hClim Glim hGlim hGlimTendsto u v)
 
-
 /-- the canonical invariant slow curve supplied
 by the two-phase construction admits the concrete global one-half Hölder Hessian
 bound for its realized objective. -/
@@ -4872,6 +4843,5 @@ theorem existsRealizedObjectiveHessianHolder :
   let curve := DFP.TwoLeg.SlowCurve.ofAsymptotics p h hpJet hhJet hInvariant
   obtain ⟨εbar, hεbar, L, hL, hHolder⟩ := realizedObjectiveHessianHolder curve
   exact ⟨curve, εbar, hεbar, L, hL, hHolder⟩
-
 
 end DFP.PlanarConvergence

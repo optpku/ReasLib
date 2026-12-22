@@ -30,21 +30,6 @@ open MatDecompFormal.Components.Properties
 variable {ι : Type*}
 variable {R : Type*}
 
-section SliceHelpers
-
-/-- Deleting the least row and column gives the lower-right block in the
-lexicographic head-tail reindexing. -/
-lemma qr_headTailSlice_eq_tailBlock
-    {ι : Type*} {R : Type*} [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι R) :
-    A.submatrix
-        (fun i : QRTailIdx ι => headTailEquiv.symm (Sum.inr i))
-        (fun j : QRTailIdx ι => headTailEquiv.symm (Sum.inr j)) =
-      (Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A).toBlocks₂₂ := by
-  exact submatrix_inr_inr_eq_toBlocks₂₂ headTailEquiv headTailEquiv A
-
-end SliceHelpers
-
 section BlockHelpers
 
 variable [Semiring R]
@@ -62,7 +47,7 @@ lemma isUpperTriangular_qrUpper
   intro i j hij
   rcases i with (_ | i)
   · rcases j with (_ | j)
-    · simpa using hij
+    · simp at hij
     · exfalso
       exact Sum.not_inr_lt_inl hij
   · rcases j with (_ | j)
@@ -83,25 +68,25 @@ theorem qrReady_headTailSubmatrixLift
     (hP :
       HasQR
         (A.submatrix
-          (fun i : QRTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : QRTailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
     HasQR A := by
   classical
-  let e : ι ≃ Unit ⊕ₗ QRTailIdx ι := headTailLexEquiv (α := ι)
-  let Ablk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R := Matrix.reindex e e A
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := Matrix.reindex e e A
   have hSlice :
       A.submatrix
-          (fun i : QRTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : QRTailIdx ι => headTailEquiv.symm (Sum.inr j)) =
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)) =
         Ablk.toBlocks₂₂ := by
-    simpa [Ablk, e] using qr_headTailSlice_eq_tailBlock A
+    exact tailSlice_eq_lowerRightBlock _ A
   have hA21 : Ablk.toBlocks₂₁ = 0 := by
     exact hA
   rcases (show HasQR Ablk.toBlocks₂₂ by rwa [hSlice] at hP) with
     ⟨⟨Q', R'⟩, hProp', hEq'⟩
-  let Qblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R :=
+  let Qblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 Q'
-  let Rblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R :=
+  let Rblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 R'
   have hEqA :
       A =

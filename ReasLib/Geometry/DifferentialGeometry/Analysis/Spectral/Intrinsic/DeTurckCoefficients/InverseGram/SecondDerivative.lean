@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.Norm
 open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -40,21 +41,11 @@ private lemma abs_mul5_le {a b c d e A B C D F : ℝ}
   exact mul_le_mul habcd he (abs_nonneg _)
     (mul_nonneg (mul_nonneg (mul_nonneg hA_nn hB_nn) hC_nn) hD_nn)
 
-private lemma abs_sum_le_card {J : Type*} [Fintype J]
-    (f : J → ℝ) {C : ℝ} (h : ∀ j, |f j| ≤ C) :
-    |∑ j, f j| ≤ (Fintype.card J : ℝ) * C := by
-  classical
-  calc
-    |∑ j, f j| ≤ ∑ j, |f j| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _j : J, C := Finset.sum_le_sum fun j _ => h j
-    _ = (Fintype.card J : ℝ) * C := by
-      simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-
 private lemma abs_sum2_le {J : Type*} [Fintype J]
     (f : J → J → ℝ) {C : ℝ} (h : ∀ i j, |f i j| ≤ C) :
     |∑ i, ∑ j, f i j| ≤ (Fintype.card J : ℝ) ^ 2 * C := by
-  have hraw := abs_sum_le_card (fun i => ∑ j, f i j)
-    (fun i => abs_sum_le_card (f i) (h i))
+  have hraw := Tensor0SBundle.abs_sum_le_card_mul_of_bound (fun i => ∑ j, f i j) _
+    (fun i => Tensor0SBundle.abs_sum_le_card_mul_of_bound (f i) C (h i))
   calc
     _ ≤ (Fintype.card J : ℝ) * ((Fintype.card J : ℝ) * C) := hraw
     _ = (Fintype.card J : ℝ) ^ 2 * C := by ring
@@ -63,10 +54,10 @@ private lemma abs_sum4_le {J : Type*} [Fintype J]
     (f : J → J → J → J → ℝ) {C : ℝ}
     (h : ∀ i j k l, |f i j k l| ≤ C) :
     |∑ i, ∑ j, ∑ k, ∑ l, f i j k l| ≤ (Fintype.card J : ℝ) ^ 4 * C := by
-  have hraw := abs_sum_le_card (fun i => ∑ j, ∑ k, ∑ l, f i j k l)
-    (fun i => abs_sum_le_card (fun j => ∑ k, ∑ l, f i j k l)
-      (fun j => abs_sum_le_card (fun k => ∑ l, f i j k l)
-        (fun k => abs_sum_le_card (f i j k) (h i j k))))
+  have hraw := Tensor0SBundle.abs_sum_le_card_mul_of_bound (fun i => ∑ j, ∑ k, ∑ l, f i j k l) _
+    (fun i => Tensor0SBundle.abs_sum_le_card_mul_of_bound (fun j => ∑ k, ∑ l, f i j k l) _
+      (fun j => Tensor0SBundle.abs_sum_le_card_mul_of_bound (fun k => ∑ l, f i j k l) _
+        (fun k => Tensor0SBundle.abs_sum_le_card_mul_of_bound (f i j k) C (h i j k))))
   calc
     _ ≤ (Fintype.card J : ℝ) * ((Fintype.card J : ℝ) *
         ((Fintype.card J : ℝ) * ((Fintype.card J : ℝ) * C))) := hraw

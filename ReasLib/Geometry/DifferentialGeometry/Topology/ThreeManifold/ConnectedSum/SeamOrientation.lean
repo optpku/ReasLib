@@ -18,7 +18,7 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 namespace ConnectedSumQuotient
 
-private local instance csFact : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem hasFDerivAt_norm_aux {y : csModel} (hy : y ≠ 0) :
     HasFDerivAt (fun x : csModel => ‖x‖) (innerSL ℝ ((‖y‖)⁻¹ • y)) y := by

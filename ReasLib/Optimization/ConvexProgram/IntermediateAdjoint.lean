@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.ConvexProgram.Intermediate
 public import ReasLib.Analysis.Convex.ProperFunction
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.InfimalConvolution.Indicator
 import ReasLib.Data.EReal.Infimum
 import ReasLib.Data.EReal.Infimum.Separable
@@ -72,7 +73,7 @@ lemma dualObjective_ne_top_of_nonneg
       EReal.coe_ne_top _
     rw [sub_eq_add_neg]
     refine EReal.add_ne_top ?_ ?_
-    · simpa [EReal.coe_add] using hfinite_head
+    · simp
     simpa [EReal.neg_eq_top_iff] using hhead_ne_bot
   have htail_term_ne_top :
       ∀ i : Fin m,
@@ -317,7 +318,7 @@ lemma adjoint_eq_bot_of_not_dualFeasible_of_balance
     adjoint data xStar wStar = (⊥ : EReal) := by
   have hneg : ∃ i : Fin m, wStar.vStar i < 0 := by
     by_contra hneg
-    push_neg at hneg
+    push Not at hneg
     -- Once the balance identity is fixed, infeasibility can only come from a negative
     -- multiplier coordinate.
     exact hnotfeas ((dualFeasible_iff data xStar wStar).mpr ⟨hneg, hbalance⟩)
@@ -454,7 +455,7 @@ lemma translationLinearTerms_collect
               (x ⬝ᵥ
                 ((wStar.vStar i) • data.aStar i + (data.A i).transpose.mulVec (wStar.p i)) :
                   ℝ) : ℝ)) : ℝ) : EReal) := by
-    exact (ereal_coe_sum Finset.univ _).symm
+    exact (EReal.coe_finsetSum Finset.univ _).symm
   have hsumDot :
       (∑ i : Fin m,
           (x ⬝ᵥ
@@ -880,7 +881,7 @@ private lemma tailBlock_iInf
                         (⊤ : EReal))) +
                   ∑ i : Fin m, (((v i * wStar.vStar i : ℝ) : EReal)) +
                   ∑ i : Fin m, (((p i ⬝ᵥ wStar.p i : ℝ) : EReal)) := by
-                    rw [ereal_coe_sum]
+                    rw [EReal.coe_finsetSum]
               _ =
                 (∑ i : Fin m,
                     ((if data.h i ((data.A i).mulVec x + data.a i - p i) +
@@ -1060,7 +1061,7 @@ lemma iInf_parameter_eq_linear_add_dualObjective
     -- the outer subtraction `-⟪x, x*⟫`.
     rw [bifunction, dualPairing, hIndicator, sub_eq_add_neg]
     rw [EReal.coe_add, EReal.coe_add]
-    rw [ereal_coe_sum]
+    rw [EReal.coe_finsetSum]
     simp [p0Block, tailBlock, add_assoc, add_left_comm, add_comm]
   have hswap_p0 :
       (⨅ v : Fin m → ℝ,

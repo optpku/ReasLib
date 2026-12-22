@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.FamilyDependenceFrontier
 
 noncomputable section
 
@@ -82,33 +83,6 @@ theorem rampFamilyWindowExtension_zero
   rampFamilyWindowExtension_of_forall_not_isRampOn (I := I) (Q := Q) (D := D) (a := a) (b := b)
     B e 0 omega homega fun c hc => ProductCurve.not_isRampOn_zero c B.family.metric hc.2
 
-private theorem min_add_window_min {w x d : ℝ} (hw : 0 ≤ w) :
-    min d (min d x + w) = min d (x + w) := by
-  rcases le_total x d with h | h
-  · rw [min_eq_right h]
-  · rw [min_eq_left h]
-    rcases le_total (x + w) d with h2 | h2
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_right h2]
-      linarith
-    · rw [min_eq_left (le_add_of_nonneg_right hw), min_eq_left h2]
-
-private theorem continuousAt_of_eq_subtype_val {X α : Type*} [tX : TopologicalSpace X]
-    [tα : TopologicalSpace α] {s : Set α} (hs : IsOpen s) (sol : s → X)
-    (hcont : Continuous sol)
-    {y : α} (hy : y ∈ s) {F : α → X} (hFy : F y = sol ⟨y, hy⟩)
-    (hFs : ∀ (x : α) (hx : x ∈ s), F x = sol ⟨x, hx⟩) : ContinuousAt F y := by
-  rw [ContinuousAt, Filter.tendsto_def]
-  intro W hW
-  rw [hFy] at hW
-  have h1 : sol ⁻¹' W ∈ 𝓝 (⟨y, hy⟩ : s) := hcont.continuousAt.preimage_mem_nhds hW
-  rw [nhds_subtype] at h1
-  obtain ⟨Z, hZ, hZsub⟩ := Filter.mem_comap.mp h1
-  refine Filter.mem_of_superset (Filter.inter_mem hZ (hs.mem_nhds hy)) ?_
-  intro z hz
-  simp only [Set.mem_preimage] at hz ⊢
-  rw [hFs z hz.2]
-  exact hZsub (a := ⟨z, hz.2⟩) hz.1
-
 theorem rampFamilyInput_of_windowExtension
     (B : RicciBackground (I := I) (M := Q) D a b) {d : ℕ}
     (e : SmoothLoopEmbedding (I := I) (Q := Q) d) (lambda omega : ℝ)
@@ -159,7 +133,7 @@ theorem rampFamilyInput_of_windowExtension
             have hrw : a + ((n : ℝ) + 1) * omega + omega =
                 a + (n : ℝ) * omega + omega + omega := by ring
             rw [hrw, hTeq]
-            exact min_add_window_min homega.le
+            exact CurveShortening.Internal.min_add_window_min homega.le
           have hgoal : min b (a + ((n : ℝ) + 1) * omega + omega) =
               min b (a + ((n + 1 : ℕ) : ℝ) * omega + omega) := by
             congr 1
@@ -201,7 +175,8 @@ theorem rampFamilyInput_of_windowExtension
           RampInitialData (I := I) (Q := Q) (D := D) (a := a) (b := b) B lambda) ∈ U
         then sols ⟨_, h⟩ else Classical.choose (K.exists_solution c hs hr)
     refine ⟨sol, ?_, ?_⟩
-    · refine continuousAt_of_eq_subtype_val (tX := smoothProductCylinderTopology e (Icc a b))
+    · refine CurveShortening.Internal.continuousAt_of_eq_subtype_val
+        (tX := smoothProductCylinderTopology e (Icc a b))
         hU sols hcont hxU ?_ ?_
       · simp only [sol, dite_eq_left hxU]
       · intro x hx

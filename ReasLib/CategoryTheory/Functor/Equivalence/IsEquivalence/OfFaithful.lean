@@ -34,10 +34,10 @@ exactness assumptions are needed for this categorical criterion. -/
 theorem essSurj (F : A ⥤ B) (G : B ⥤ A)
     [F.Faithful] [G.EssSurj] (counitIso : G ⋙ F ≅ 𝟭 B) :
     F.IsEquivalence := by
-  haveI : G.Full := Full.of_comp_faithful_iso counitIso
-  haveI : G.Faithful := Faithful.of_comp_iso counitIso
-  haveI : G.IsEquivalence := {}
-  haveI : (G ⋙ F).IsEquivalence := isEquivalence_of_iso counitIso.symm
+  have : G.Full := Full.of_comp_faithful_iso counitIso
+  have : G.Faithful := Faithful.of_comp_iso counitIso
+  have : G.IsEquivalence := {}
+  have : (G ⋙ F).IsEquivalence := isEquivalence_of_iso counitIso.symm
   exact isEquivalence_of_comp_left G F
 
 namespace comparison
@@ -52,7 +52,6 @@ noncomputable def app (F : A ⥤ B) (G : B ⥤ A)
     G.mapIso (counitIso.app (G.objPreimage X)) ≪≫
       G.objObjPreimageIso X
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The quasi-inverse comparison components are natural in the source object. -/
 @[stacks 019F "naturality of the supplied quasi-inverse comparison"]
 theorem naturality (F : A ⥤ B) (G : B ⥤ A)

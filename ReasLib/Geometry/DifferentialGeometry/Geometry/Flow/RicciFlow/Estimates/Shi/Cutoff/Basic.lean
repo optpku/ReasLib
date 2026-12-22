@@ -32,7 +32,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology Bundle
 
-private theorem cutoff_par_bound
+protected theorem Internal.cutoff_par_bound
     (a U c Q Cη E r P ep epp G : Real)
     (ha0 : 0 ≤ a)
     (hU : 0 ≤ U) (hc : 0 ≤ c) (hQ : 0 ≤ Q) (hCη : 0 ≤ Cη)
@@ -410,7 +410,7 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
             deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x) * G2 := by
           rw [hcomp, hpar_u]
         _ ≤ Cη * (2 * (d - 1) * a ^ 2 * U ^ 2 + a * U * Q + a ^ 2 * U ^ 2) := by
-          exact cutoff_par_bound a U (d - 1) Q Cη e r0 Pρ
+          exact Internal.cutoff_par_bound a U (d - 1) Q Cη e r0 Pρ
             (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x))
             (deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x)) G2
             ha hU hc hQ hCη (Real.exp_pos _).le heU hr0 hactive hparρ

@@ -15,9 +15,9 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.LinearAlgebra.Basis.Defs
 import Mathlib.LinearAlgebra.Dimension.Free
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.Frame.Chart
 
 noncomputable section
-
 
 open Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff
@@ -30,28 +30,23 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [Module.Finite ℝ E] in
-private lemma tangent_baseSet_eq (α : M) :
-    (trivializationAt E (TangentSpace I) α).baseSet = (chartAt H α).source :=
-  TangentBundle.trivializationAt_baseSet (𝕜 := ℝ) (I := I) α
-
-omit [Module.Finite ℝ E] in
-private lemma tangent_symmL_self_eq_one (α : M) :
-    (trivializationAt E (TangentSpace I) α).symmL ℝ α = (1 : E →L[ℝ] E) := by
+lemma _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartJinv_self (b : M) :
+    (trivializationAt E (TangentSpace I) b).symmL ℝ b = (1 : E →L[ℝ] E) := by
   rw [TangentBundle.symmL_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := α) (b := α) (mem_chart_source H α)]
+    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
   ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H α) α
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H α) v
+  exact (tangentBundleCore I M).coordChange_self (achart H b) b
+    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
 
 omit [Module.Finite ℝ E] in
-private lemma tangent_clmAt_self_eq_one (α : M) :
-    (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ α =
+lemma _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartJ_self (b : M) :
+    (trivializationAt E (TangentSpace I) b).continuousLinearMapAt ℝ b =
       (1 : E →L[ℝ] E) := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (𝕜 := ℝ) (I := I) (b₀ := α) (b := α) (mem_chart_source H α)]
+    (𝕜 := ℝ) (I := I) (b₀ := b) (b := b) (mem_chart_source H b)]
   ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H α) α
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H α) v
+  exact (tangentBundleCore I M).coordChange_self (achart H b) b
+    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H b) v
 
 omit [Module.Finite ℝ E] in
 private lemma contMDiffOn_coordChangeL_tangent (α β : M) :
@@ -63,7 +58,7 @@ private lemma contMDiffOn_coordChangeL_tangent (α β : M) :
     (E := (TangentSpace I : M → Type _))
     (trivializationAt E (TangentSpace I) α)
     (trivializationAt E (TangentSpace I) β)
-  rw [tangent_baseSet_eq, tangent_baseSet_eq] at h
+  rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source, DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source] at h
   exact h
 
 omit [Module.Finite ℝ E] in
@@ -75,9 +70,9 @@ private lemma coordChangeL_apply_eq_clmAt_symmL
       (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
         ((trivializationAt E (TangentSpace I) α).symmL ℝ b v) := by
   have hbα' : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
-    rw [tangent_baseSet_eq]; exact hbα
+    rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbα
   have hbβ' : b ∈ (trivializationAt E (TangentSpace I) β).baseSet := by
-    rw [tangent_baseSet_eq]; exact hbβ
+    rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source]; exact hbβ
   change ((trivializationAt E (TangentSpace I) α).coordChangeL ℝ
       (trivializationAt E (TangentSpace I) β) b) v =
     (trivializationAt E (TangentSpace I) β).continuousLinearMapAt ℝ b
@@ -151,7 +146,7 @@ theorem tangentCoordChangeL_entry_eq_symmL_entry_self
         ((trivializationAt E (TangentSpace I) α).symmL ℝ b₀ w)) =
     φ
       ((trivializationAt E (TangentSpace I) α).symmL ℝ b₀ w) := by
-  have h := tangent_clmAt_self_eq_one (I := I) b₀
+  have h := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartJ_self (I := I) b₀
   rw [h]
   rfl
 
@@ -180,7 +175,7 @@ theorem tangentCoordChangeL_entry_eq_continuousLinearMapAt_entry_self
         ((trivializationAt E (TangentSpace I) b₀).symmL ℝ b₀ w)) =
     φ
       ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b₀ w) := by
-  have h := tangent_symmL_self_eq_one (I := I) b₀
+  have h := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.chartJinv_self (I := I) b₀
   rw [h]
   rfl
 

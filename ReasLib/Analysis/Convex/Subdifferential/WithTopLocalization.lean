@@ -81,10 +81,10 @@ lemma mem_subdifferential_topExtension_iff_mem_constrainedSubdifferential
         simpa [hxQ, hyQ] using hminorant hyExt
       · have hytop : f y = ⊤ := top_unique (le_of_not_gt hyDom)
         -- Outside `dom f`, the constrained inequality is automatic because the function is `⊤`.
-        simp [hxQ, hyQ, hytop]
+        simp [hytop]
     · -- If the extension were finite at `x`, then `x` would have to belong to `Q`.
       exfalso
-      simpa [hxQ] using hxExt
+      simp [hxQ] at hxExt
   · rintro ⟨hxQ, hxDom, hminorant⟩
     refine ⟨?_, ?_⟩
     · simpa [hxQ] using hxDom
@@ -92,7 +92,7 @@ lemma mem_subdifferential_topExtension_iff_mem_constrainedSubdifferential
       have hyQ : y ∈ Q := by
         by_contra hyQ
         exfalso
-        simpa [hyQ] using hyExt
+        simp [hyQ] at hyExt
       have hyDom : y ∈ dom f := by
         simpa [hyQ] using hyExt
       -- On the effective domain of the extension, the constrained inequality is exactly the
@@ -127,7 +127,7 @@ lemma constrainedSubdifferential_eq_of_mem_interior
     intro y hy
     by_cases hyx : y = x
     · subst hyx
-      simp [hxDom]
+      simp
     rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hxQ) with ⟨rQ, hrQ, hrQsub⟩
     rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hx) with ⟨rD, hrD, hrDsub⟩
     let r : ℝ := min rQ rD
@@ -139,7 +139,7 @@ lemma constrainedSubdifferential_eq_of_mem_interior
     have hnorm_ne : ‖y - x‖ ≠ 0 := by
       intro hnorm
       have hinner : inner ℝ (y - x) (y - x) = 0 := by
-        simpa [hnorm] using real_inner_self_eq_norm_sq (y - x)
+        simp [hnorm]
       have hzero : y - x = 0 := inner_self_eq_zero.mp hinner
       exact hyx (sub_eq_zero.mp hzero)
     have hnorm_pos : 0 < ‖y - x‖ := lt_of_le_of_ne (norm_nonneg (y - x)) hnorm_ne.symm
@@ -229,7 +229,7 @@ lemma constrainedSubdifferential_zero_eq_singleton
     have hnorm_ne : ‖g‖ ≠ 0 := by
       intro hnorm
       have hinner : inner ℝ g g = 0 := by
-        simpa [hnorm] using real_inner_self_eq_norm_sq g
+        simp [hnorm]
       have hzero : g = 0 := inner_self_eq_zero.mp hinner
       exact hg_zero hzero
     have hnorm_pos : 0 < ‖g‖ := lt_of_le_of_ne (norm_nonneg g) hnorm_ne.symm

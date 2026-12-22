@@ -15,9 +15,6 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtl
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ConnectedInterior
 import ReasLib.Geometry.DifferentialGeometry.Topology.Embedding.Frontier
 
-open private exists_ambient_spherical_region from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSmoothSphericalRegion
-
 noncomputable section
 
 open Set Manifold
@@ -119,7 +116,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
       rw [← hbound] at hyf
       obtain ⟨z, hz, hzy⟩ := hyf
       exact Subtype.ext hzy ▸ hz
-  obtain ⟨S, label, hS, hlabels⟩ := exists_ambient_spherical_region
+  obtain ⟨S, label, hS, hlabels⟩ := Internal.exists_ambient_spherical_region
     U V hVcompact hVconn atlas.isSmoothEmbedding_subtype_val
     (by rw [hint]; exact hVint) sphere (fun i => hsmooth i.val) hdisj hboundary
   refine ⟨S, label, hS, ?_, hlabels, hfrontV, ?_⟩
@@ -160,7 +157,6 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
           U.isOpenEmbedding', Subtype.val_injective.mem_set_image]
       rw [hmap, hmem]
       exact hinside' p.1 p.2 ht
-
 
 theorem exists_smoothSphericalRegion_union_compact_exterior_component
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
@@ -230,7 +226,6 @@ theorem exists_smoothSphericalRegion_union_compact_exterior_component
   exact exists_smoothSphericalRegion_of_filled_neck_frontier U g point neck level hlevel
     hdisjoint hCclosed hVcompact hVconn hregular (by
       simpa only [heq, zero_add, C, mem_ofPred_eq] using hfront)
-
 
 theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
     (U : TopologicalSpace.Opens P.Carrier) (g : SmoothRiemannianMetric ThreeModel U)
@@ -324,7 +319,6 @@ theorem exists_smoothSphericalRegion_of_compact_bridging_exterior_components
       (neck i.val).map (q, level i.val) := Subtype.ext (hlabels i q)
   rw [heq]
   exact hscalar i.val q
-
 
 theorem exists_smoothSphericalRegion_of_spatial_neck_exterior_tolerance :
     ∃ eta : ℝ, 0 < eta ∧ ∀ eps : ℝ, eps ≤ eta →

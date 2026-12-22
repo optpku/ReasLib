@@ -36,11 +36,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-noncomputable local instance {R : Real} :
-    SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen
-      𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+attribute [local instance] intrinsicPullBallSigmaCompact
 
 theorem exists_short_scale
     {R a K : Real} (h4aR : 4 * a < R)
@@ -169,7 +165,6 @@ theorem intrinsicCore_min_regular
     ¬ IsConjVec
       (I := 𝓘(Real, E)) gExt hExt (pt : E) (u : E) at hnot
   exact hnot
-
 
 theorem intrinsicExt_minVec_mem
     (g : SmoothRiemannianMetric I M)

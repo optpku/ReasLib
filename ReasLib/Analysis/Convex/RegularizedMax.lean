@@ -175,8 +175,7 @@ minus the grouped dual penalty `b u + B u u` and the regularization term `μ * d
     (B : E →L[ℝ] StrongDual ℝ E) (Q : Set E) (b : StrongDual ℝ E) (d : E → ℝ) (μ : ℝ) (x : E) :
     primalFormSmoothedObjective B Q b d μ x =
       sSup ((fun u : E ↦ B x u - (b u + B u u) - μ * d u) '' Q) := by
-  simpa [primalFormSmoothedObjective, smoothedPrimalObjectiveMaximand] using
-    smoothedPrimalObjective_apply B Q (0 : E → ℝ) (fun u : E ↦ b u + B u u) d μ x
+  simp [primalFormSmoothedObjective, smoothedPrimalObjectiveMaximand]
 
 /-- The smoothed objective at `x` is the supremum over `Q` of
 `B x u - μ * d u - b u - B u u`. This supremum equals the maximum when

@@ -10,6 +10,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Geometry.Euclidean.Triangle
+public import ReasLib.Analysis.InnerProductSpace.NormAlongLine
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -125,15 +126,6 @@ theorem sq_mul_norm_sq_sub_norm_sq_inv_affine_eq_norm_sub
       rw [norm_sub_sq_real]
       field_simp [hα0]
       ring
-
-/-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
-`4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2)`. -/
-theorem norm_sq_sub_norm_sq_reflection_eq_four_mul_inner_sub_norm_sq
-    (x y : H) :
-    ‖x‖ ^ 2 - ‖(2 : ℝ) • y - x‖ ^ 2 = 4 * (⟪x, y⟫_ℝ - ‖y‖ ^ 2) := by
-  rw [norm_sub_sq_real, real_inner_smul_left, real_inner_comm x y, norm_smul,
-    Real.norm_eq_abs, mul_pow, sq_abs]
-  ring
 
 /-- The difference `‖x‖² - ‖2 • y - x‖²` for reflection about `y` equals
 `4 * ⟪x - y, y⟫_ℝ`. -/

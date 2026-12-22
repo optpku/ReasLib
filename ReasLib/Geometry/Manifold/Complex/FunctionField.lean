@@ -9,7 +9,7 @@ module
 
 public import ReasLib.Geometry.Manifold.Complex.CompactRiemannSurface
 public import ReasLib.Geometry.Manifold.Complex.MeromorphicFunctionField
-public import ReasLib.Geometry.Manifold.Complex.MeromorphicFunctionField.Pullback
+public import Mathlib.RingTheory.Congruence.Hom
 public import ReasLib.FieldTheory.Extension.Category
 public import ReasLib.FieldTheory.Transcendence.OneVariable
 public import Mathlib.CategoryTheory.Equivalence
@@ -45,7 +45,7 @@ theorem transcendentalOfNotMemRange
   have hbot : (ℂ⟮f⟯ : IntermediateField ℂ (ℂ(X))) = ⊥ := by
     -- Local instance justification (proof-local temporary data): the algebraic simple extension
     -- is used with the algebraically closed constant field only in this contradiction.
-    letI : Algebra.IsAlgebraic ℂ ℂ⟮f⟯ := isAlgebraic_adjoin_simple hf_alg.isIntegral
+    let : Algebra.IsAlgebraic ℂ ℂ⟮f⟯ := isAlgebraic_adjoin_simple hf_alg.isIntegral
     simpa using eq_bot_of_isAlgClosed_of_isAlgebraic (ℂ⟮f⟯ : IntermediateField ℂ (ℂ(X)))
   exact hf <| mem_bot.mp <| adjoin_simple_eq_bot_iff.mp hbot
 

@@ -21,7 +21,6 @@ The cotangent Hom cokernel, evaluation obstruction classes, and changes of coeff
 
 @[expose] public section
 
-set_option backward.privateInPublic true
 open CategoryTheory Algebra Algebra.Generators Algebra.Extension MvPolynomial
 noncomputable section
 universe u

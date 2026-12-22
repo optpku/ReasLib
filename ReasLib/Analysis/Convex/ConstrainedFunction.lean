@@ -131,7 +131,6 @@ theorem realEpigraph_constrained_problem_objective
   ext p
   by_cases hp : p.1 ∈ C <;> simp [constrained_problem_objective, hp]
 
-
 /-- If the feasible set meets the effective domain, global minimizers of the constrained
 objective are exactly the feasible minimizers of the original objective. -/
 theorem unconstrained_problem_solutions_constrained_problem_objective_eq
@@ -151,15 +150,6 @@ theorem unconstrained_solutions_add_extendedIndicator_eq
       constrained_problem_solutions f C := by
   rw [← constrained_problem_objective_eq_add_extendedIndicator f C h_ne_bot]
   exact unconstrained_problem_solutions_constrained_problem_objective_eq f C hC_dom
-
-/-- Compatibility alias for the extended-indicator solution-set equality. -/
-theorem unconstrained_problem_solutions_composite_indicator_eq
-    (f : E → EReal) (C : Set E) (hC_dom : (C ∩ effective_domain f).Nonempty)
-    (h_ne_bot : ∀ y ∉ C, f y ≠ ⊥) :
-    unconstrained_problem_solutions (f + extendedIndicator C) =
-      constrained_problem_solutions f C :=
-  unconstrained_solutions_add_extendedIndicator_eq f C hC_dom h_ne_bot
-
 
 end
 

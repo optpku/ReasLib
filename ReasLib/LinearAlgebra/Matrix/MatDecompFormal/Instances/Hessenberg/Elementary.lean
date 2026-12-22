@@ -182,10 +182,7 @@ lemma hessenbergPlainStep_inverse
       have hswap :
           (S * c) (Sum.inl ()) () =
             c (hessenbergFirstNonzeroOrHead c) () := by
-        simpa [S] using
-          (Matrix.swap_mul_apply_left
-            (i := Sum.inl ()) (j := hessenbergFirstNonzeroOrHead c)
-            (a := ()) (g := c))
+        simp [S]
       exact hswap.trans_ne (hessenbergFirstNonzeroOrHead_ne_zero c hc)
     have hclear := hessenbergColumnClear_inverse cs hhead
     constructor
@@ -232,10 +229,7 @@ lemma hessenbergPlainStep_ready
       have hswap :
           (S * c) (Sum.inl ()) () =
             c (hessenbergFirstNonzeroOrHead c) () := by
-        simpa [S] using
-          (Matrix.swap_mul_apply_left
-            (i := Sum.inl ()) (j := hessenbergFirstNonzeroOrHead c)
-            (a := ()) (g := c))
+        simp [S]
       exact hswap.trans_ne (hessenbergFirstNonzeroOrHead_ne_zero c hc)
     intro i
     simpa [hessenbergPlainStepPinv, hc, S, cs, Matrix.mul_assoc] using
@@ -273,7 +267,7 @@ lemma hessenbergBoundaryStep_inverse
     HasMatrixInverse (hessenbergBoundaryStepP x_sub)
       (hessenbergBoundaryStepPinv x_sub) := by
   -- Positive cardinality supplies the nonemptiness needed to define the least index and its tail.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
   let e := headTailEquiv (α := x_sub.1.ι)
   simpa [hessenbergBoundaryStepP, hessenbergBoundaryStepPinv, e] using
     hasMatrixInverse_reindex e.symm
@@ -290,9 +284,9 @@ lemma hessenbergBoundaryStep_ready
         (hessenbergBoundaryStepP x_sub) (hessenbergBoundaryStepPinv x_sub)) := by
   intro _h i hi
   -- Positive cardinality supplies the nonemptiness needed to define the least index and its tail.
-  letI : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
+  let : Nonempty x_sub.1.ι := posHessenbergBoundaryUniverse_nonempty x_sub
   let e := headTailEquiv (α := x_sub.1.ι)
-  let cplain : Matrix (Unit ⊕ HessenbergTailIdx x_sub.1.ι) Unit R :=
+  let cplain : Matrix (Unit ⊕ TailIdx x_sub.1.ι) Unit R :=
     Matrix.reindex e (Equiv.refl Unit) x_sub.1.c
   have hplain := hessenbergPlainStep_ready cplain ⟨i, hi⟩
   have hmul := reindex_mul_column e (hessenbergPlainStepPinv cplain) x_sub.1.c
@@ -343,15 +337,6 @@ theorem exists_hessenberg_reduction_divisionRing
     HasHessenberg A :=
   exists_hessenberg_reduction_boundary_framework
     (hessenbergBoundaryStepOracle_divisionRing R) A
-
-/-- Every square matrix on a finite linearly ordered index type over a division ring,
-in particular over a field, is similar to a matrix in upper Hessenberg form. -/
-theorem exists_hessenberg_reduction
-    {R : Type v} [DivisionRing R]
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι R) :
-    HasHessenberg A :=
-  exists_hessenberg_reduction_divisionRing A
 
 end BoundaryStep
 

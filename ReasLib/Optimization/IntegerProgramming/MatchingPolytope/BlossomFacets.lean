@@ -82,7 +82,7 @@ private lemma blossomFace_isExposed
         calc
           l y = blossomVector G U ⬝ᵥ y := dotProductStrongDual_apply (G.blossomVector U) y
           _ ≤ blossomRhs U := hvalid hyP
-          _ = blossomVector G U ⬝ᵥ x := by simpa [hxEq]
+          _ = blossomVector G U ⬝ᵥ x := by simp [hxEq]
           _ = l x := (dotProductStrongDual_apply (G.blossomVector U) x).symm
       · intro hx
         refine (mem_blossomFace_iff (G := G) (U := U) (x := x)).2 ⟨hx.1, ?_⟩
@@ -794,7 +794,7 @@ theorem exists_blossomFacet_of_not_isBipartite
         have hreal : (3 : ℝ) ≤ U.ncard := by exact_mod_cast hUthree
         nlinarith
       have hbval : b j = blossomRhs U := by
-        simp [A, b, j, matchingConstraintRhs, matchingConstraintOddRow]
+        simp [b, j, matchingConstraintRhs, matchingConstraintOddRow]
       have hzeroEval : (A *ᵥ (0 : Fin (Fintype.card G.edgeSet) → ℝ)) j = 0 := by
         simp [A]
       rw [hzeroEval, hbval] at hz_eq

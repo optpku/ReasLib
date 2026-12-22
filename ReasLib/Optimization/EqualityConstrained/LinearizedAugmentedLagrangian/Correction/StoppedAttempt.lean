@@ -47,7 +47,7 @@ variable {h : EqualityConstrained.Regularity f c}
 variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : Parameters h x₀ multiplier₀}
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 /-- A finite corrected stochastic attempt keeps an infinite iid
 sample supply but applies algorithmic transitions only through its prescribed

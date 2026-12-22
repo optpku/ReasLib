@@ -29,16 +29,16 @@ theorem exists_homeomorph_polygonal_subarcs_at_interior
   have htI : t ∈ unitInterval := ⟨ht.1.le, ht.2.le⟩
   have hleft : IsArcBetween (f '' Icc 0 t) (f 0) (f t) := by
     simpa only [uIcc_of_le ht.1.le] using
-      isArcBetween_subarc_of_injOn_I hf hi zero_mem_I htI ht.1.ne
+      isArcBetween_subarc_of_injOn_I hf hi unitInterval.zero_mem htI ht.1.ne
   have hright : IsArcBetween (f '' Icc t 1) (f t) (f 1) := by
     simpa only [uIcc_of_le ht.2.le] using
-      isArcBetween_subarc_of_injOn_I hf hi htI one_mem_I ht.2.ne
+      isArcBetween_subarc_of_injOn_I hf hi htI unitInterval.one_mem ht.2.ne
   have hZ : IsClosed ({f 0, f 1} : Set Plane) :=
     ((finite_singleton (f 1)).insert (f 0)).isClosed
   have htZ : f t ∉ ({f 0, f 1} : Set Plane) := by
     rintro (h0 | h1)
-    · exact ht.1.ne' (hi htI zero_mem_I h0)
-    · exact ht.2.ne (hi htI one_mem_I h1)
+    · exact ht.1.ne' (hi htI unitInterval.zero_mem h0)
+    · exact ht.2.ne (hi htI unitInterval.one_mem h1)
   obtain ⟨ρ, hρ, hball⟩ := Metric.mem_nhds_iff.mp
     (Filter.inter_mem hN (hZ.isOpen_compl.mem_nhds htZ))
   let r := ρ / 2
@@ -202,8 +202,8 @@ theorem exists_homeomorph_polygonal_subarcs_of_strictAnti
   have hZ : IsClosed Z := ((finite_singleton (f 1)).insert (f 0)).isClosed
   have htZ (n : ℕ) : f (t n) ∉ Z := by
     rintro (h0 | h1)
-    · exact (ht n).1.ne' (hi (htI n) zero_mem_I h0)
-    · exact (ht n).2.ne (hi (htI n) one_mem_I h1)
+    · exact (ht n).1.ne' (hi (htI n) unitInterval.zero_mem h0)
+    · exact (ht n).2.ne (hi (htI n) unitInterval.one_mem h1)
   have hN' (n : ℕ) : N n ∩ Zᶜ ∈ 𝓝 (f (t n)) :=
     Filter.inter_mem (hN n) (hZ.isOpen_compl.mem_nhds (htZ n))
   have hδ : ∀ n : ℕ, 0 < (1 / 2 : ℝ) ^ n := fun n => pow_pos (by norm_num) n

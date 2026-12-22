@@ -219,9 +219,9 @@ theorem connectedSumBasedFreeProduct_of_open_cover
   letI := hUVsconn
   refine ((DifferentialGeometry.Topology.VanKampen.fundamentalGroupEquivFreeProductOfHomotopyEquivOfConnectors
       U V hU hV hUV (chosenPoint (connectedSum M N)) hx k₀ l₀ eU
-      (PathConnectedSpace.joined (VanKampen.leftBasepoint U (chosenPoint (connectedSum M N)) hx.1)
+      (PathConnectedSpace.joined (VanKampen.subsetBasepoint U (chosenPoint (connectedSum M N)) hx.1)
         (eU k₀)).somePath eV
-      (PathConnectedSpace.joined (VanKampen.rightBasepoint V (chosenPoint (connectedSum M N)) hx.2)
+      (PathConnectedSpace.joined (VanKampen.subsetBasepoint V (chosenPoint (connectedSum M N)) hx.2)
         (eV l₀)).somePath).symm.trans
     ((ThreeManifold.fundamentalGroupSourceFreeProductEquivCoprod k₀ l₀).trans
       ((BM.fundamentalGroupComplementEquiv k₀).coprodCongr
@@ -242,7 +242,7 @@ theorem connectedSumBasedFreeProduct_of_neck_realization
       connectedSumBasedFreeProduct M N := by
   intro M N
   obtain ⟨BM, BN, glue, ⟨φ⟩⟩ := h M N
-  let b : CellBoundary 3 := ThreeManifold.connectedSumNeckBoundaryBasepoint
+  let b : CellBoundary 3 := DifferentialGeometry.Topology.CellAttachment.cellBoundaryThreeNorth
   refine ⟨(FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
       (φ (ThreeManifold.connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b))
       (chosenPoint (connectedSum M N))).symm.trans

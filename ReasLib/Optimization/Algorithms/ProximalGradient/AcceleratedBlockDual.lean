@@ -220,7 +220,7 @@ on the finite block L² product, with
 nonsmooth term `PiLp.separableSum g`, duplication operator `dual_block_duplication E p`, and
 constant parameter `p / σ`. -/
 theorem IsFastDualBlockProximalGradientPrimalTrajectory.toFastDualProximalGradientPrimalTrajectory
-    (h : IsFastDualBlockProximalGradientPrimalTrajectory f g σ y0 u y w t) :
+    [h : IsFastDualBlockProximalGradientPrimalTrajectory f g σ y0 u y w t] :
     IsFastDualProximalGradientPrimalTrajectory
       f (PiLp.separableSum g) (dual_block_duplication E p).toLinearMap σ
       (dual_block_proximal_gradient_stepsize_parameter E p σ)
@@ -276,19 +276,8 @@ theorem IsFastDualBlockProximalGradientPrimalTrajectory.toFastDualProximalGradie
 
 namespace IsFastDualBlockProximalGradientPrimalTrajectory
 
-/-- A fast dual block trajectory canonically induces the accelerated dual trajectory on the
-duplicated block-product model. -/
-instance instIsFastDualProximalGradientPrimalTrajectory
-    [h : IsFastDualBlockProximalGradientPrimalTrajectory f g σ y0 u y w t] :
-    IsFastDualProximalGradientPrimalTrajectory
-      f (PiLp.separableSum g) (dual_block_duplication E p).toLinearMap σ
-      (dual_block_proximal_gradient_stepsize_parameter E p σ)
-      (WithLp.toLp 2 y0)
-      u
-      (fun k ↦ WithLp.toLp 2 (y k))
-      (fun k ↦ WithLp.toLp 2 (w k))
-      t :=
-  h.toFastDualProximalGradientPrimalTrajectory
+attribute [instance]
+  IsFastDualBlockProximalGradientPrimalTrajectory.toFastDualProximalGradientPrimalTrajectory
 
 end IsFastDualBlockProximalGradientPrimalTrajectory
 

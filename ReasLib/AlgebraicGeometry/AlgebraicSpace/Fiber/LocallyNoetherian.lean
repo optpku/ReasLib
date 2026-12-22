@@ -128,13 +128,6 @@ class IsLocallyNoetherianFiber {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   /-- Some field-valued representative of `y` has locally Noetherian fibre. -/
   existsField : LocallyNoetherianFiber.existsField f y
 
-/-- The fibre of `f` over `y` is locally Noetherian if and only if some
-field-valued representative of `y` has locally Noetherian fibre. -/
-theorem isLocallyNoetherianFiber_iff_existsField {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} (f : X ⟶ Y) (y : Points Y) :
-    IsLocallyNoetherianFiber f y ↔ LocallyNoetherianFiber.existsField f y :=
-  ⟨fun h ↦ h.existsField, fun h ↦ ⟨h⟩⟩
-
 namespace IsLocallyNoetherianFiber
 
 /-- A field-valued representative with locally Noetherian fibre witnesses that
@@ -143,13 +136,6 @@ theorem of {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y} {y : Points Y
     (h : LocallyNoetherianFiber.existsField f y) :
     IsLocallyNoetherianFiber f y :=
   ⟨h⟩
-
-/-- If the fibre of `f` over `y` is locally Noetherian, then some field-valued
-representative of `y` has locally Noetherian fibre. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} (f : X ⟶ Y)
-    (y : Points Y) [IsLocallyNoetherianFiber f y] :
-    LocallyNoetherianFiber.existsField f y :=
-  IsLocallyNoetherianFiber.existsField
 
 end IsLocallyNoetherianFiber
 
@@ -161,12 +147,7 @@ class LocallyNoetherianFibers {S : Scheme.{u}} {X Y : AlgebraicSpace S}
   /-- The fibre of `f` over every point of `Points Y` is locally Noetherian. -/
   fiber : ∀ y : Points Y, IsLocallyNoetherianFiber f y
 
-/-- If the fibres of `f` are locally Noetherian, then the fibre over any point
-of the target is locally Noetherian. -/
-instance IsLocallyNoetherianFiber.ofFibers {S : Scheme.{u}}
-    {X Y : AlgebraicSpace S} {f : X ⟶ Y} [h : LocallyNoetherianFibers f]
-    {y : Points Y} : IsLocallyNoetherianFiber f y :=
-  h.fiber y
+attribute [instance] AlgebraicGeometry.AlgebraicSpace.LocallyNoetherianFibers.fiber
 
 namespace LocallyNoetherianFibers
 
@@ -180,7 +161,7 @@ instance id {S : Scheme.{u}} {X : AlgebraicSpace S} :
     intro p
     refine ⟨⟨p, rfl, ?_⟩⟩
     let q := fieldFiberToSpec (𝟙 X) p
-    letI : IsIso q := (fieldFiber_isPullback (𝟙 X) p).isIso_snd_of_isIso
+    let : IsIso q := (fieldFiber_isPullback (𝟙 X) p).isIso_snd_of_isIso
     let e₀ : fieldFiber (𝟙 X) p ≅ ofOver p.overObj := asIso q
     let e : (fieldFiber (𝟙 X) p).functorOfPoints ≅ yoneda.obj p.overObj :=
       { hom := e₀.hom
@@ -188,8 +169,8 @@ instance id {S : Scheme.{u}} {X : AlgebraicSpace S} :
         hom_inv_id := e₀.hom_inv_id
         inv_hom_id := e₀.inv_hom_id }
     let j := e.inv
-    letI : IsIso j := e.isIso_inv
-    letI : AlgebraicGeometry.IsLocallyNoetherian p.overObj.left := by
+    let : IsIso j := e.isIso_inv
+    let : AlgebraicGeometry.IsLocallyNoetherian p.overObj.left := by
       change AlgebraicGeometry.IsLocallyNoetherian (Spec (.of p.K))
       have : IsNoetherianRing (CommRingCat.of p.K) := inferInstanceAs (IsNoetherianRing p.K)
       infer_instance

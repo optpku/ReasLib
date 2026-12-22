@@ -80,7 +80,9 @@ lemma sylvester_law_of_inertia {s t} (e : hᴴ * signMatrix s * h = signMatrix t
   absurd (PosDef.one.posSemidef_add h.posSemidef_conjTranspose_mul_self).det_pos
   rw [← signMatrix_mul_self, ← e, mul_assoc, mul_assoc, ← mul_add, det_mul, mul_comm, det_apply',
     sum_eq_zero] <;> simp [prod_eq_zero_iff]
-  peel this; simp_all [signMatrix, field, sq, ← Int.cast_mul]
+  intro σ
+  refine (this σ).imp fun _ _ ↦ ?_
+  simp_all [signMatrix, field, sq, ← Int.cast_mul]
 
 variable {n : Type*} {F} [Field F] [Valued F ℤᵐ⁰] [Fintype n]
 

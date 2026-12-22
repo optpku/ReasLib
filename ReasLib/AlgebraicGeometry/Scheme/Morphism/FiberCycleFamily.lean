@@ -9,6 +9,7 @@ module
 
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Fiber.FiniteType
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.DimensionFunction
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import ReasLib.RingTheory.Catenary.Universally
@@ -29,18 +30,9 @@ noncomputable section
 
 universe u
 
-namespace AlgebraicGeometry
-
-/-- The structure morphism of a scheme-theoretic fibre is locally of finite type when the
-ambient morphism is. -/
-instance instLocallyOfFiniteTypeFiberToSpecResidueField
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (s : S) :
-    LocallyOfFiniteType (f.fiberToSpecResidueField s) :=
-  inferInstanceAs (LocallyOfFiniteType (pullback.snd f (S.fromSpecResidueField s)))
-
-end AlgebraicGeometry
-
 namespace AlgebraicGeometry.Scheme.Hom
+
+attribute [instance] instLocallyOfFiniteType_fiberToSpecResidueField
 
 /-- The dimension function on a scheme-theoretic fibre, obtained by pulling back the
 constant-zero dimension function along the morphism to `Spec κ(s)`. -/

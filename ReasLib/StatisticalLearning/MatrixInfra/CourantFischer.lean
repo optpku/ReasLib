@@ -9,6 +9,7 @@ import ReasLib.Analysis.Matrix.Spectrum
 import ReasLib.Analysis.InnerProductSpace.OrthogonalProjection
 import ReasLib.Analysis.InnerProductSpace.EigenvalueComparison
 import ReasLib.LinearAlgebra.FiniteDimensional.Submodule
+import ReasLib.Analysis.InnerProductSpace.SpectralSubspace
 
 /-!
 # Courant–Fischer variational principles
@@ -484,20 +485,6 @@ theorem re_inner_apply_self_eq_sum_eigenvalues_mul_norm_sq_repr {n : ℕ}
       rw [norm_mul, OrthonormalBasis.repr_apply_apply]
       rw [← inner_conj_symm x (b i), RCLike.norm_conj]
       ring
-
-/--
-Parseval identity in the self-adjoint eigenbasis, stated with the same coordinates used in the
-Rayleigh-numerator expansion.
--/
-theorem norm_sq_eq_sum_norm_sq_repr {n : ℕ} (hT : T.IsSymmetric)
-    (hn : Module.finrank 𝕜 E = n) (x : E) :
-    ‖x‖ ^ 2 = ∑ i : Fin n, ‖(hT.eigenvectorBasis hn).repr x i‖ ^ 2 := by
-  let b := hT.eigenvectorBasis hn
-  calc
-    ‖x‖ ^ 2 = ‖b.repr x‖ ^ 2 := by
-      rw [b.repr.norm_map]
-    _ = ∑ i : Fin n, ‖b.repr x i‖ ^ 2 := by
-      rw [EuclideanSpace.norm_sq_eq]
 
 /--
 Vectors in the leading spectral subspace have zero eigenbasis coordinates from index `k` onward.

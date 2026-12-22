@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Algebra.Category.CommRingCat.Under.Algebra
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Homology.Embedding.Basic
 public import Mathlib.Algebra.Homology.Embedding.Extend
@@ -87,14 +88,9 @@ open CommRingCat.Under.FreeAlgebra (adjunction generator )
 
 variable {A B ι σ : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
-/-- The object of `Under A` associated to the algebra `B`. -/
-def under (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] :
-    Under (CommRingCat.of A) :=
-  Under.mk (CommRingCat.ofHom (algebraMap A B))
-
 /-- The object of `Under A` associated to the polynomial ring of a presentation. -/
 def underPoly (P : Presentation A B ι σ) : Under (CommRingCat.of A) :=
-  Under.mk (CommRingCat.ofHom (algebraMap A P.Ring))
+  CommRingCat.Under.ofAlgebra A P.Ring
 
 /-- The `P.Ring`-linear combination map `F ⟶ I` on the relation generators. -/
 def relationCombination (P : Presentation A B ι σ) : free P →ₗ[P.Ring] P.ker :=

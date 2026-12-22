@@ -423,7 +423,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
             (potentialPath s0) potentialVariation metricVariationTrace
             (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
               (gradPotentialNormSqPath s0))
-            (fFunctionalBracketVariation scalarCurvatureVariation
+            (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
               gradPotentialNormSqVariation) x
           ∂(volumeMeasureFamily (I := I) (M := M) G s0))
     (hmeas_near :
@@ -441,7 +441,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
               (volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s))) =
         ∫ x,
-          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
           ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure
               (volumeMeasureFamily (I := I) (M := M) G s)
@@ -479,7 +479,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s) x)
         s0)
     (hpotential0 : potentialPath s0 = potential)
@@ -487,7 +487,7 @@ theorem fFunctionalFirstVariationFormula_of_metric_connection_family
     (hlap0 : lapPotentialPath s0 = lapPotential)
     (hclosed_variation :
       ∀ x : M,
-        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation x =
           -metricVariationRicciHess x +
             christoffelWeightedDivergenceTrace (I := I) (G.metric s0)

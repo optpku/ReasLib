@@ -97,7 +97,7 @@ private theorem powerSeriesX_ne_zero (k : Type u) [Field k] (i : Fin 2) :
     (X i : PowerSeriesRing k) ≠ 0 := by
   intro h
   have hcoeff := congrArg (MvPowerSeries.coeff (Finsupp.single i 1)) h
-  simpa using hcoeff
+  simp at hcoeff
 
 private theorem quotient_mul_factor (k : Type u) [Field k]
     (a b : PowerSeriesRing k) (ha : a ≠ 0) (hab : relation k = a * b)
@@ -150,11 +150,6 @@ theorem mulY_comp_mulX (k : Type u) [Field k] : mulY k ≫ mulX k = 0 := by
   change x k * (y k * z) = 0
   rw [← mul_assoc, x_mul_y, zero_mul]
 
-/-- Related degrees in the downward natural-number complex have opposite parity. -/
-theorem ambientResolutionParity (i j : ℕ) (h : (ComplexShape.down ℕ).Rel i j) :
-    Odd (i + j) :=
-  _root_.ComplexShape.down_nat_odd_add h
-
 /-- The explicit periodic chain complex
 `⋯ ⟶ A ⟶[y] A ⟶[x] A ⟶[y] A` resolving `A / (y)`. -/
 @[stacks 0EH2 "ambient periodic resolution complex"]
@@ -162,7 +157,7 @@ noncomputable def ambientResolutionComplex (k : Type u) [Field k] :
     ChainComplex (ModuleCat (Ring k)) ℕ :=
   HomologicalComplex.alternatingConst (regularModule k)
     (mulX_comp_mulY k) (mulY_comp_mulX k)
-    ambientResolutionParity
+    @ComplexShape.down_nat_odd_add
 
 private theorem ambientResolution_d_one_zero (k : Type u) [Field k] :
     (ambientResolutionComplex k).d 1 0 = mulY k := by
@@ -170,7 +165,8 @@ private theorem ambientResolution_d_one_zero (k : Type u) [Field k] :
     rintro ⟨n, hn⟩
     omega
   unfold ambientResolutionComplex
-  simp [HomologicalComplex.alternatingConst_d, ComplexShape.down_Rel, h1] <;> rfl
+  simp [HomologicalComplex.alternatingConst_d, ComplexShape.down_Rel, h1]
+  rfl
 
 private theorem ambientYX_exact (k : Type u) [Field k] :
     (ShortComplex.mk (mulY k) (mulX k) (mulY_comp_mulX k)).Exact := by
@@ -190,11 +186,11 @@ private theorem ambientExactAtSucc (k : Type u) [Field k] (n : ℕ) :
   by_cases hn : Even (n + 1)
   · exact (ShortComplex.exact_iff_of_iso
       (HomologicalComplex.alternatingConstScIsoEven (regularModule k)
-        (mulX_comp_mulY k) (mulY_comp_mulX k) ambientResolutionParity
+        (mulX_comp_mulY k) (mulY_comp_mulX k) @ComplexShape.down_nat_odd_add
         (i := n + 2) (j := n + 1) (k := n) rfl rfl hn)).mpr (ambientYX_exact k)
   · exact (ShortComplex.exact_iff_of_iso
       (HomologicalComplex.alternatingConstScIsoOdd (regularModule k)
-        (mulX_comp_mulY k) (mulY_comp_mulX k) ambientResolutionParity
+        (mulX_comp_mulY k) (mulY_comp_mulX k) @ComplexShape.down_nat_odd_add
         (i := n + 2) (j := n + 1) (k := n) rfl rfl (Nat.not_even_iff_odd.mp hn))).mpr
       (ambientXY_exact k)
 

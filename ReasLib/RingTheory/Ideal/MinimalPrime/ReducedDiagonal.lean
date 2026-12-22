@@ -104,7 +104,7 @@ theorem localized_surjective_of_finite
       obtain ⟨r, hr⟩ := Ideal.Quotient.mk_surjective (m q)
       -- Local instance justification (proof-local temporary data): enumerate the finite set of
       -- minimal primes in order to form a denominator isolating the chosen component.
-      letI : Fintype (_root_.minimalPrimes R) := hfinite.fintype
+      let : Fintype (_root_.minimalPrimes R) := hfinite.fintype
       let P := Finset.univ.erase q
       have hchoose (p : _root_.minimalPrimes R) (hp : p ∈ P) :
           ∃ a : R, a ∈ p.1 ∧ a ∉ q.1 := by

@@ -49,10 +49,10 @@ structure GradedBimodule
   /-- The left graded `A`-action on local sections. -/
   leftMul :
     ∀ n m (U : Cᵒᵖ),
-      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+      letI : CommRing ((Sheaf.ringSheafOfComm 𝒪).obj.obj U) :=
         inferInstanceAs (CommRing (𝒪.obj.obj U))
-      (A.obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
-        (toRightModule.obj m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
+      (A.obj n).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U]
+        (toRightModule.obj m).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U]
           (toRightModule.obj (n + m)).val.obj U
   /-- The left action commutes with restriction. -/
   map_leftMul :
@@ -93,7 +93,7 @@ namespace GradedBimodule
 def toGradedObject
     {A B : GradedAlgebraSheaf 𝒪 ι}
     (M : Mod(A, B)) :
-    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) :=
+    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)) :=
   M.toRightModule.obj
 
 /-- The degree-`n` local sections of a graded bimodule sheaf. -/

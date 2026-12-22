@@ -19,28 +19,6 @@ open scoped Topology ContDiff ZeroAtInfty BigOperators
 open scoped Topology
 open SpatialCalculus
 
-theorem contDiff_partialD_infty {n : ℕ} {f : Coord n → ℝ}
-    (hf : ContDiff ℝ ∞ f) (i : Fin n) : ContDiff ℝ ∞ (partialD i f) := by
-  have he : partialD i f = JointCalculus.dAlong (Pi.single i 1) f :=
-    funext (partialD_eq_fderiv i (hf.differentiable (by simp)))
-  rw [he]
-  exact JointCalculus.contDiff_dAlong _ hf
-
-theorem contDiff_wordPartial {n k : ℕ} {f : Coord n → ℝ}
-    (hf : ContDiff ℝ ∞ f) (w : Fin k → Fin n) : ContDiff ℝ ∞ (wordPartial w f) := by
-  induction k with
-  | zero => exact hf
-  | succ k ih => exact contDiff_partialD_infty (ih (Fin.tail w)) (w 0)
-
-theorem compactSupport_wordPartial {n k : ℕ} {f : Coord n → ℝ}
-    (hf : ContDiff ℝ ∞ f) (hs : HasCompactSupport f) (w : Fin k → Fin n) :
-    HasCompactSupport (wordPartial w f) := by
-  induction k with
-  | zero => exact hs
-  | succ k ih =>
-    exact compactSupport_partialD (w 0)
-      ((contDiff_wordPartial hf (Fin.tail w)).differentiable (by simp)) (ih (Fin.tail w))
-
 def ofSmoothCompact {n : ℕ} (a : ℕ) (f : Coord n → ℝ)
     (hf : ContDiff ℝ ∞ f) (hs : HasCompactSupport f) : compatibleJets n a :=
   ⟨fun ⟨_,w⟩ => ofCompact (wordPartial w f)
@@ -67,23 +45,6 @@ def ofSmoothCompact {n : ℕ} (a : ℕ) (f : Coord n → ℝ)
     (w : Fin k → Fin n) :
     entry (ofSmoothCompact a f hf hs) k hk w = ofCompact (wordPartial w f)
       (contDiff_wordPartial hf w).continuous (compactSupport_wordPartial hf hs w) := rfl
-
-theorem contDiff_uncurry_spatialD {n : ℕ} {f : ScalarField n}
-    (hf : ContDiff ℝ ∞ (uncurry f)) (i : Fin n) :
-    ContDiff ℝ ∞ (uncurry (spatialD i f)) := by
-  have he : uncurry (spatialD i f) = JointCalculus.dAlong (0, Pi.single i 1) (uncurry f) :=
-    funext (fun p => JointCalculus.spatialD_eq hf i p.1 p.2)
-  rw [he]
-  exact JointCalculus.contDiff_dAlong _ hf
-
-theorem contDiff_uncurry_wordPartial {n k : ℕ} {f : ScalarField n}
-    (hf : ContDiff ℝ ∞ (uncurry f)) (w : Fin k → Fin n) :
-    ContDiff ℝ ∞ (fun p : ℝ × Coord n => wordPartial w (f p.1) p.2) := by
-  induction k with
-  | zero => exact hf
-  | succ k ih =>
-    exact contDiff_uncurry_spatialD (f := fun t => wordPartial (Fin.tail w) (f t))
-      (ih (Fin.tail w)) (w 0)
 
 theorem localSupport_wordPartial {k : ℕ} {f : ScalarField 2}
     (hf : ContDiff ℝ ∞ (uncurry f)) (hs : LocalHorizontalSupport f) (w : Fin k → Fin 2) :

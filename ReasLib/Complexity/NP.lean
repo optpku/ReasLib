@@ -41,9 +41,13 @@ structure NPWitnessSystem (D : DecisionProblem) where
       (fun x ↦ D.encodingSize x.1 + certificateEncodingSize x.1 x.2)
       (fun _ ↦ (1 : ℕ))
   certificateBound : Polynomial ℕ
+  /-- The certificate-size control of an NP witness system is given by its declared polynomial
+  bound. -/
   certificateEncodingSize_le :
     ∀ i : D.Instance, ∀ c : Certificate i,
       certificateEncodingSize i c ≤ certificateBound.eval (D.encodingSize i)
+  /-- Evaluating the verifier of an NP witness system characterizes the positive instances of the
+  underlying decision problem. -/
   accepts_iff :
     ∀ i : D.Instance,
       D.answer i = true ↔ ∃ c : Certificate i, verify.toFun ⟨i, c⟩ = true
@@ -77,23 +81,6 @@ def ofVerifier
   certificateBound := certificateBound
   certificateEncodingSize_le := certificateEncodingSize_le
   accepts_iff := accepts_iff
-
-/-- Evaluating the verifier of an NP witness system characterizes the positive instances of the
-underlying decision problem. -/
-theorem verify_iff
-    (A : NPWitnessSystem D)
-    (i : D.Instance) :
-    D.answer i = true ↔ ∃ c : A.Certificate i, A.verify.toFun ⟨i, c⟩ = true :=
-  A.accepts_iff i
-
-/-- The certificate-size control of an NP witness system is given by its declared polynomial
-bound. -/
-theorem certificateEncodingSize_le_bound
-    (A : NPWitnessSystem D)
-    (i : D.Instance)
-    (c : A.Certificate i) :
-    A.certificateEncodingSize i c ≤ A.certificateBound.eval (D.encodingSize i) :=
-  A.certificateEncodingSize_le i c
 
 /-- An NP witness system packages both the polynomial certificate-size bound and the verifier
 characterization of positive instances. -/

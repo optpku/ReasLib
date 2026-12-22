@@ -378,61 +378,6 @@ theorem ricciRightActionCompInFrame_eq_quadratic_at
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
-private theorem rightActAt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (t : Real) (x : M) (i j : Idx)
-    (hInv : forall a b : Idx, gInv t x a b = gInv t x b a)
-    (hRic : forall a b : Idx,
-      ricciCompInFrame (I := I) S frame t x a b =
-        ricciCompInFrame (I := I) S frame t x b a) :
-    ricciRightActionCompInFrame (I := I) S gInv frame
-        (ricciCompInFrame (I := I) S frame) t x i j =
-      ricciQuadraticCompInFrame (I := I) S gInv frame t x i j := by
-  unfold ricciRightActionCompInFrame ricciQuadraticCompInFrame ricciOneUpCompInFrame
-  calc
-    (∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x j a) *
-          ricciCompInFrame (I := I) S frame t x k i)
-        =
-      ∑ k : Idx, ∑ a : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [Finset.sum_mul]
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [hRic j a, hRic k i]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x k a *
-          ricciCompInFrame (I := I) S frame t x a j *
-          ricciCompInFrame (I := I) S frame t x i k := by
-          rw [Finset.sum_comm]
-    _ = ∑ a : Idx, ∑ k : Idx,
-        gInv t x a k *
-          ricciCompInFrame (I := I) S frame t x i k *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          refine Finset.sum_congr rfl fun k _ => ?_
-          rw [hInv k a]
-          ring
-    _ = ∑ a : Idx,
-        (∑ k : Idx,
-          gInv t x a k * ricciCompInFrame (I := I) S frame t x i k) *
-          ricciCompInFrame (I := I) S frame t x a j := by
-          refine Finset.sum_congr rfl fun a _ => ?_
-          rw [Finset.sum_mul]
-    _ = ∑ k : Idx,
-        (∑ a : Idx,
-          gInv t x k a * ricciCompInFrame (I := I) S frame t x i a) *
-          ricciCompInFrame (I := I) S frame t x k j := by
-          rfl
-
-omit [DecidableEq Idx] in
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciLichnerowiczSpecializesInFrame_of_actions
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -729,7 +674,7 @@ theorem evolution_ricci_lichnerowicz_coordFrameAt_of_christoffelEvolution_nabla2
           (t : Real) x₀ i j =
         ricciQuadraticCompInFrame (I := I) S gInv (coordinateFrameAt (I := I) x₀)
           (t : Real) x₀ i j :=
-    rightActAt (I := I) S gInv (coordinateFrameAt (I := I) x₀)
+    ricciRightActionCompInFrame_eq_quadratic_at (I := I) S gInv (coordinateFrameAt (I := I) x₀)
       (t : Real) x₀ i j hInvAt (fun a b => hRic (t : Real) x₀ a b)
   have hSpecAt :
       lichnerowiczRHSInFrame (I := I) S Rm04 gInv (coordinateFrameAt (I := I) x₀)

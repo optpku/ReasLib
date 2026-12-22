@@ -244,7 +244,8 @@ theorem alternating_minimization_two_block_half_step_sufficient_decrease
     hcore.mem_interior_effective_domain_of_mem_g_effective_domain hxHalf_eff
   have hF_xHalf_ne_bot : (f + separableSum g) xHalf ≠ ⊥ := by
     rw [Pi.add_apply, EReal.add_ne_bot_iff]
-    exact ⟨hcore.f_ne_bot xHalf, (separableSum_proper g hcore.block_g_proper).ne_bot xHalf⟩
+    exact ⟨hcore.f_ne_bot xHalf,
+      (separableSum_proper g (hf_proper := hcore.block_g_proper)).ne_bot xHalf⟩
   have hF_xHalf_ne_top : (f + separableSum g) xHalf ≠ ⊤ := by
     rw [Pi.add_apply]
     exact
@@ -308,7 +309,8 @@ theorem alternating_minimization_two_block_next_step_sufficient_decrease
     hcore.mem_interior_effective_domain_of_mem_g_effective_domain hxHalf_eff
   have hF_xNext_ne_bot : (f + separableSum g) xNext ≠ ⊥ := by
     rw [Pi.add_apply, EReal.add_ne_bot_iff]
-    exact ⟨hcore.f_ne_bot xNext, (separableSum_proper g hcore.block_g_proper).ne_bot xNext⟩
+    exact ⟨hcore.f_ne_bot xNext,
+      (separableSum_proper g (hf_proper := hcore.block_g_proper)).ne_bot xNext⟩
   have hF_xHalf_ne_top : (f + separableSum g) xHalf ≠ ⊤ := by
     rw [Pi.add_apply]
     exact

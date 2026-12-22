@@ -7,14 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 
-
-
-
-
-
-
-
-
 open Bundle Manifold DifferentialGeometry Set Filter
 open DifferentialGeometry.Geometry.Riemannian
 open AlongCurve CovariantDerivativeAlong Geodesic
@@ -27,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem tangent_trivialization_open
+protected theorem Internal.tangent_trivialization_open
     (U : TopologicalSpace.Opens M) (a x : U)
     (hx : (x : M) ∈ (chartAt H (a : M)).source) :
     (trivializationAt E (TangentSpace I (M := U)) a).continuousLinearMapAt ℝ x =
@@ -49,9 +41,6 @@ private theorem tangent_symm_trivialization_open
     TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (a : M)),
     tangentCoordChange_opens a a a (mem_chart_source H (a : M))]
 
-
-
-
 theorem covDerivAlong_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (γ : ℝ → U) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ)
@@ -64,7 +53,7 @@ theorem covDerivAlong_restrictOpen
       (continuous_subtype_val.continuousAt.comp hγ).eventually
         ((chartAt H (γ t : M)).open_source.mem_nhds (mem_chart_source H (γ t : M)))
     filter_upwards [hn] with s hs
-    exact congrArg (fun L => L (V s)) (tangent_trivialization_open U (γ t) (γ s) hs)
+    exact congrArg (fun L => L (V s)) (Internal.tangent_trivialization_open U (γ t) (γ s) hs)
   unfold covDerivAlong
   erw [tangent_symm_trivialization_open]
   congr 1

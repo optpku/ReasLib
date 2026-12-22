@@ -27,7 +27,7 @@ global morphism from the sheaf condition.
 
 open CategoryTheory Opposite
 open CategoryTheory.Sheaf.InternalModule
-open SheafOfModules.RingedSite (ringSheaf ringedSiteModuleCategory)
+open SheafOfModules.RingedSite (ringedSiteModuleCategory)
 
 noncomputable section
 

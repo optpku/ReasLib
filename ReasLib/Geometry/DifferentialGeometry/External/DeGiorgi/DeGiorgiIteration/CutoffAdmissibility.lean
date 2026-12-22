@@ -187,7 +187,6 @@ theorem deGiorgiCutoffTest_memW01p
   exact deGiorgiCutoffTest_memW01p_of_truncWitness hΩ (hw.posPartSub hΩ (by norm_num) k)
     hη hC₀ hC₁ hη_bound hη_grad_bound hη_comp hη_sub
 
-@[deprecated_arg happroxShift _happroxShift (since := "2026-12-16")]
 theorem deGiorgiCutoffTest_memW01p_of_posPartApprox
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
     (hΩ : IsOpen Ω)
@@ -244,7 +243,6 @@ theorem deGiorgiCutoffTest_memW01p_on_ball
     hη (by norm_num) hCη hη_bound hη_grad_bound
     (hasCompactSupport_of_tsupport_subset_ball hη_sub_ball) hη_sub_ball
 
-@[deprecated_arg happroxBallShift _happroxBallShift (since := "2026-12-16")]
 theorem deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPartApprox
     {u η : E → ℝ} {x₀ : E} {s Cη : ℝ}
     (_hs : 0 < s)
@@ -260,7 +258,6 @@ theorem deGiorgiCutoffTest_memW01p_on_ball_of_ballPosPartApprox
     MemW01p 2 (deGiorgiCutoffTestGeneral η u k) (Metric.ball x₀ s) := by
   exact deGiorgiCutoffTest_memW01p_on_ball hw hη hη_bound hCη hη_grad_bound hη_sub_ball k
 
-@[deprecated_arg happroxBallShift _happroxBallShift (since := "2026-12-16")]
 noncomputable def positivePartSubMemW1pWitnessOnBall
     {u : E → ℝ} {x₀ : E} {s : ℝ}
     (_hs : 0 < s)

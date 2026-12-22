@@ -30,11 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private theorem tendsto_add_const_atTop_nat (N : ℕ) :
-    Filter.Tendsto (fun n : ℕ => n + N) Filter.atTop Filter.atTop := by
-  refine Filter.tendsto_atTop_atTop.mpr (fun b => ⟨b, fun x hx => ?_⟩)
-  exact le_trans (Nat.le_add_right b N) (Nat.add_le_add_right hx N)
-
 theorem highCurvatureFlowSequence_scalar_le_one_of_pastMaximum {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I3) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
@@ -204,7 +199,7 @@ theorem maximal_point_singularity_model_of_atPastMaximum
   have hposN : ∀ i : ℕ, 0 < S.scalar (t (i + N)) (x (i + N)) :=
     fun i => hN (i + N) (Nat.le_add_left N i)
   have hscalarN : Filter.Tendsto (fun i => S.scalar (t (i + N)) (x (i + N)))
-      Filter.atTop Filter.atTop := hscalar.comp (tendsto_add_const_atTop_nat N)
+      Filter.atTop Filter.atTop := hscalar.comp (Filter.tendsto_add_atTop_nat N)
   have htposN : ∀ i : ℕ, 0 < t (i + N) := fun i => htheta.trans_le (htmem (i + N)).1
   have htmem0N : ∀ i : ℕ, t (i + N) ∈ Set.Ico (0 : ℝ) T :=
     fun i => ⟨le_trans htheta.le (htmem (i + N)).1, (htmem (i + N)).2⟩

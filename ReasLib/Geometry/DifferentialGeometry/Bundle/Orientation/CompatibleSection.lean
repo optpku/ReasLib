@@ -6,8 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Bundle.Orientation.Section
 
-
-
 noncomputable section
 open Bundle Set Filter
 open scoped Topology
@@ -17,7 +15,7 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B E J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 attribute [local instance] orientationTopology
-local instance compatibleSectionDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.VectorBundle.orientationDiscreteTopology
 
 theorem continuous_section_of_compatibleOrientation (Z : VectorBundleCore ℝ B E J)
     (hdim : Module.finrank ℝ E = n)

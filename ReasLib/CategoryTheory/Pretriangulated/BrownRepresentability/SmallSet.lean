@@ -239,7 +239,7 @@ private theorem towerElement_ι (n : ℕ) :
     H.map (Sigma.ι (tower.{w} H S).obj n).op (towerElement.{w} H S) = stageElement.{w} H S n := by
   -- Local instance justification (proof-local temporary data): the same countable
   -- product-preservation instance used to assemble the tower element.
-  letI : PreservesLimitsOfShape (Discrete ℕ) H := preservesNatProducts H
+  let : PreservesLimitsOfShape (Discrete ℕ) H := preservesNatProducts H
   exact coproductElement_ι H (tower.{w} H S).obj (stageElement.{w} H S) n
 
 set_option backward.isDefEq.respectTransparency false in
@@ -247,7 +247,7 @@ set_option backward.privateInPublic true in
 private theorem telescope_zero : H.map (telescope.{w} H S).op (towerElement.{w} H S) = 0 := by
   -- Local instance justification (proof-local temporary data): use preserved countable
   -- products to test equality at every stage.
-  letI : PreservesLimitsOfShape (Discrete ℕ) H := preservesNatProducts H
+  let : PreservesLimitsOfShape (Discrete ℕ) H := preservesNatProducts H
   apply Concrete.isLimit_ext _ (coproductElementsIsLimit H (tower.{w} H S).obj)
   intro n
   change H.map (Sigma.ι (tower.{w} H S).obj n.as).op

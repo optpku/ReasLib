@@ -58,7 +58,7 @@ theorem gaussianReal_odd_moments_eq_zero (hY : HasLaw Y (gaussianReal 0 1) P') :
     calc
       ∫ x, x ^ (2 * k + 1) ∂γ
           = ∫ x, x ^ (2 * k + 1) ∂Measure.map (fun x : ℝ ↦ -x) γ := by
-              simpa [hsymm]
+              simp [hsymm]
       _ = ∫ x, (-x) ^ (2 * k + 1) ∂γ := by
             rw [MeasureTheory.integral_map (by fun_prop) (by fun_prop)]
   have hNeg :

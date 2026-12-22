@@ -10,9 +10,9 @@ import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Defs
 import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentSpace
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentCoordChange.MatrixEntries
 
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators
@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma achart_eq_of_chartAt_eq {b b₀ : M}
+protected lemma Internal.achart_eq_of_chartAt_eq {b b₀ : M}
     (h_chart : chartAt H b = chartAt H b₀) :
     achart H b = achart H b₀ :=
   Subtype.ext h_chart
@@ -40,7 +40,7 @@ private lemma tangent_trivb₀_symmL_eq_id_of_chartAt_eq
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm.toContinuousLinearMap := by
   rw [TangentBundle.symmL_trivializationAt_eq_core (𝕜 := ℝ) (I := I)
     (b₀ := b₀) (b := b) hb]
-  rw [achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
+  rw [Internal.achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
   ext v
   apply (tangentBundleCore I M).coordChange_self (achart H b₀) b
   rw [tangentBundleCore_baseSet, coe_achart]
@@ -54,16 +54,11 @@ private lemma tangent_trivb₀_clmAt_eq_id_of_chartAt_eq
       (tangentSpaceModelContinuousLinearEquiv (I := I) b).toContinuousLinearMap := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
     (𝕜 := ℝ) (I := I) (b₀ := b₀) (b := b) hb]
-  rw [achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
+  rw [Internal.achart_eq_of_chartAt_eq (H := H) (M := M) h_chart]
   ext v
   apply (tangentBundleCore I M).coordChange_self (achart H b₀) b
   rw [tangentBundleCore_baseSet, coe_achart]
   exact hb
-
-omit [FiniteDimensional ℝ E] in
-private lemma tangent_trivializationAt_baseSet (b₀ : M) :
-    (trivializationAt E (TangentSpace I) b₀).baseSet = (chartAt H b₀).source :=
-  TangentBundle.trivializationAt_baseSet (𝕜 := ℝ) (I := I) b₀
 
 theorem triv_continuousLinearMapAt_eq_compContinuousLinearMap
     {s : ℕ} (b₀ b : M)
@@ -100,7 +95,7 @@ theorem multilinear_trivAt_symmL_apply_eq_self_of_chartAt_eq
         (Bundle.continuousMultilinearMap ℝ s E (TangentSpace I)) b₀).symmL ℝ b T :
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) = T := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [tangent_trivializationAt_baseSet (I := I) b₀]
+    rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_clmAt_id := tangent_trivb₀_clmAt_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source
@@ -123,7 +118,7 @@ theorem multilinear_trivAt_continuousLinearMapAt_apply_eq_self_of_chartAt_eq
         ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) =
       (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) := by
   have h_base : b ∈ (trivializationAt E (TangentSpace I) b₀).baseSet := by
-    rw [tangent_trivializationAt_baseSet (I := I) b₀]
+    rw [DifferentialGeometry.Tensor.Coordinates.trivializationAt_baseSet_eq_chartAt_source (I := I) b₀]
     exact h_source
   have h_symmL_id := tangent_trivb₀_symmL_eq_id_of_chartAt_eq (I := I) (M := M)
     h_chart h_source

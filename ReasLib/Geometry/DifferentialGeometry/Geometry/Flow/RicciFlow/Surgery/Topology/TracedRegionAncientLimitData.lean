@@ -112,17 +112,6 @@ private theorem exists_isScaledSurvivorData_of_isTracedRegion (H : ObservedHisto
     change scaleMetric R hR (S.base.metric ((t : ℝ) + s / R)) = _
     rw [hmetric j _ (ObservedHistory.mem_Icc_of_mem_window hR ha hs) hdom]
 
-private theorem trace_normSq_eq_of_index_eq {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (A : BackwardPointTrace K first last hle x) {j k : Fin (K.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) (v : ℝ) :
-    normSq0S (K.stageMetric j v) (A.point j hj hjl) 4
-      (metricRm04At (K.stageMetric j v) (A.point j hj hjl)) =
-    normSq0S (K.stageMetric k v) (A.point k hk hkl) 4
-      (metricRm04At (K.stageMetric k v) (A.point k hk hkl)) := by
-  subst hjk
-  rfl
-
 private theorem pow_four_mul_le_one_of_scaled {r r'' R N : ℝ} (hR : 0 < R) (hr'' : 0 ≤ r'')
     (hle : r'' ≤ r / Real.sqrt R) (hN : 0 ≤ N) (h : r ^ 4 * (R⁻¹ ^ (0 + 2) * N) ≤ 1) :
     r'' ^ 4 * N ≤ 1 := by
@@ -219,7 +208,7 @@ private theorem isParabolicallyRmControlledBall_of_isScaledSurvivorData
   have hbT : b ≤ vT := hIoc.1.le
   have hTv : vT ≤ vI := hIoc.2
   have hb := hslab vT hbT hTv
-  rw [trace_normSq_eq_of_index_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
+  rw [RetainedCoreHistory.Internal.trace_normSq_eq_of_stage_eq A havT (H.activeStage_mono hbT) (H.activeStage_mono hTv)
     (hf'.trans (Fin.castSucc_lt_succ (i := i)).le) hl] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨A.point i.castSucc hf' (i.castSucc_lt_succ.le.trans hl),

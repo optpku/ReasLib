@@ -106,7 +106,7 @@ def pullbackTensor02FieldCross (Phi : M ≃ₘ⟮I, J⟯ N)
   have hPi : ContMDiffAt I
       𝓘(ℝ, (Fin 2 → Fin (Module.finrank ℝ E)) → ℝ) ∞
       (fun x => eval0SCLE (E := E) 2 (coords x)) x0 :=
-    contMDiffAt_pi_space.mpr hcoords
+    contMDiffAt_pi_module_iff.mpr hcoords
   have hresult := (eval0SCLE (E := E) 2).symm.toContinuousLinearMap.contMDiffAt.comp x0 hPi
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.symm_apply_apply] using hresult

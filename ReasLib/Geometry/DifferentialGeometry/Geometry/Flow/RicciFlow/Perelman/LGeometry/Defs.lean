@@ -31,6 +31,19 @@ noncomputable def lVelocity (gamma : Real -> M) (tau : Real) :
   (mfderiv 𝓘(Real, Real) I gamma tau :
     Real →L[Real] TangentSpace I (gamma tau)) (1 : Real)
 
+theorem lVelocity_comp_of_isLocalDiffeomorph
+    {E F H G M N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace H] [TopologicalSpace G]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N]
+    {f : M → N} (hf : IsLocalDiffeomorph I J ∞ f)
+    {γ : ℝ → M} {s : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ s) :
+    lVelocity (I := J) (f ∘ γ) s = mfderiv I J f (γ s) (lVelocity (I := I) γ s) := by
+  unfold lVelocity
+  rw [mfderiv_comp s ((hf (γ s)).mdifferentiableAt (by simp)) hγ]
+  rfl
+
 noncomputable def lSpeedSq
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (gamma : Real -> M)
     (tau : Real) : Real :=
@@ -46,6 +59,34 @@ theorem lSpeedSq_nonneg
   · simp [hv]
   · exact ((S.base.metric (T - tau)).pos (gamma tau)
       (lVelocity (I := I) gamma tau) hv).le
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+omit [IsManifold I ∞ M] in
+protected theorem Internal.lVelocity_comp_mul_of_mdifferentiableAt
+    (alpha : ℝ → M) (c s : ℝ)
+    (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (c * s)) :
+    lVelocity (I := I) (fun r => alpha (c * r)) s =
+      c • lVelocity (I := I) alpha (c * s) := by
+  let A : TangentSpace 𝓘(ℝ, ℝ) s →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (c * s) :=
+    modelLinearMapToTangent
+      (x := s) (y := c * s) (A := c • ContinuousLinearMap.id ℝ ℝ)
+  have hscale : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
+      (fun r : ℝ => c * r) s A :=
+    HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id s).const_mul c)
+  have hcomp := halpha.hasMFDerivAt.comp s hscale
+  have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
+  rw [tangentLinearMapToModel_comp] at hmodel
+  have hA : tangentLinearMapToModel A = c • ContinuousLinearMap.id ℝ ℝ :=
+    tangentLinearMapToModel_modelLinearMapToTangent
+  rw [hA] at hmodel
+  have happ := congrArg (fun L : ℝ →L[ℝ] E => L 1) hmodel
+  apply (tangentSpaceModelContinuousLinearEquiv (I := I) (alpha (c * s))).injective
+  simpa only [lVelocity, tangentLinearMapToModel_apply,
+    tangentSpaceModelContinuousLinearEquiv_apply,
+    tangentSpaceModelContinuousLinearEquiv_symm_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
+    Function.comp_def, smul_apply, id_eq, map_smul] using happ
 
 variable [FiniteDimensional Real E]
 variable [IsManifold I 1 M]

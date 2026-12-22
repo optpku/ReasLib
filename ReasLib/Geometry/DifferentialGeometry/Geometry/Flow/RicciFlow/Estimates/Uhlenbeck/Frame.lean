@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
 
-
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 
@@ -319,12 +318,13 @@ def uhlenbeckPullbackRmInFrame
     iota t x a i * iota t x b j * iota t x c k * iota t x d l *
       Rm04 t x i j k l
 
-def UhlenbeckPullbackRmComponents
+/-- Componentwise pullback of a covariant four-tensor in a moving frame. -/
+def UhlenbeckPullbackFourComponents
     (iota : MatrixComp M Idx)
-    (Rm04 pulledRm : FourComp M Idx) : Prop :=
+    (T pull : FourComp M Idx) : Prop :=
   forall (t : Real) (x : M) (a b c d : Idx),
-    pulledRm t x a b c d =
-      uhlenbeckPullbackRmInFrame iota Rm04 t x a b c d
+    pull t x a b c d =
+      uhlenbeckPullbackRmInFrame iota T t x a b c d
 
 def uhlenbeckBTensorInFrame
     (hInv : MatrixComp M Idx)
@@ -339,13 +339,6 @@ def UhlenbeckBTensorComponents
     (pulledRm B : FourComp M Idx) : Prop :=
   forall (t : Real) (x : M) (a b c d : Idx),
     B t x a b c d = uhlenbeckBTensorInFrame hInv pulledRm t x a b c d
-
-def UhlenbeckPullbackBComponents
-    (iota : MatrixComp M Idx)
-    (Borig Bpull : FourComp M Idx) : Prop :=
-  forall (t : Real) (x : M) (a b c d : Idx),
-    Bpull t x a b c d =
-      uhlenbeckPullbackRmInFrame iota Borig t x a b c d
 
 def UhlenbeckLaplacianPullbackComponents
     (iota : MatrixComp M Idx)
@@ -463,7 +456,7 @@ private theorem sum4_swap34
       ∑ l : Idx, ∑ k : Idx, F i j k l)
 
 omit [DecidableEq Idx] in
-private theorem sum4_swap23
+protected theorem Internal.sum4_swap23
     (F : Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l) =
       (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i k j l) := by
@@ -483,7 +476,7 @@ private theorem sum4_cycle234
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l)
         =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i k j l :=
-        sum4_swap23 (Idx := Idx) F
+        Internal.sum4_swap23 (Idx := Idx) F
     _ =
       ∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i l j k :=
         sum4_swap34 (Idx := Idx) (fun i j k l => F i k j l)
@@ -781,7 +774,7 @@ private theorem pullbackDerivRHS_eq_evolutionRHS
     (Rm04 roughLapRm04 roughLapD Borig Bpull : FourComp M Idx)
     (Rup : MatrixComp M Idx)
     (hlap : UhlenbeckLaplacianPullbackComponents iota roughLapRm04 roughLapD)
-    (hB : UhlenbeckPullbackBComponents iota Borig Bpull)
+    (hB : UhlenbeckPullbackFourComponents iota Borig Bpull)
     (t : Real) (x : M) (a b c d : Idx) :
     uhlenbeckPullbackRmDerivRHSInFrame iota Rm04 roughLapRm04 Borig Rup
         t x a b c d =
@@ -917,7 +910,7 @@ private theorem pullbackDerivRHS_eq_evolutionRHS
             (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
               iota t x a i * iota t x c j * iota t x b k *
                 iota t x d l * Borig t x i j k l)
-        convert (sum4_swap23 (Idx := Idx)
+        convert (Internal.sum4_swap23 (Idx := Idx)
           (fun i j k l =>
             iota t x a i * iota t x c j * iota t x b k *
               iota t x d l * Borig t x i j k l)).symm using 5
@@ -968,9 +961,9 @@ theorem uhlenbeckCurvatureEvolutionInFrameOn_of_ricciFlow
     (Rm04 pulledRm roughLapRm04 roughLapD Borig Bpull : FourComp M Idx)
     (ricciOneUp : MatrixComp M Idx)
     (hiota : BundleIsomorphismODEInFrameOn (D := D) iota ricciOneUp)
-    (hpull : UhlenbeckPullbackRmComponents iota Rm04 pulledRm)
+    (hpull : UhlenbeckPullbackFourComponents iota Rm04 pulledRm)
     (hlap : UhlenbeckLaplacianPullbackComponents iota roughLapRm04 roughLapD)
-    (hB : UhlenbeckPullbackBComponents iota Borig Bpull)
+    (hB : UhlenbeckPullbackFourComponents iota Borig Bpull)
     (hrm : Riemann04BTensorWithRicciDriftEvolutionInFrameOn
       (D := D) Rm04 roughLapRm04 Borig ricciOneUp) :
     UhlenbeckCurvatureEvolutionInFrameOn
@@ -1067,7 +1060,7 @@ abbrev UhlenbeckPullbackRmComponentsOfSolution
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (pulledRm : FourComp M Idx) : Prop :=
-  UhlenbeckPullbackRmComponents iota
+  UhlenbeckPullbackFourComponents iota
     (solutionRm04CompInFrame (I := I) Rm04 frame) pulledRm
 
 abbrev Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
@@ -1095,7 +1088,7 @@ theorem uhlenbeckCurvatureEvolution_of_solution_components
     (hpull : UhlenbeckPullbackRmComponentsOfSolution
       (I := I) iota Rm04 frame pulledRm)
     (hlap : UhlenbeckLaplacianPullbackComponents iota roughLapRm04 roughLapD)
-    (hB : UhlenbeckPullbackBComponents iota Borig Bpull)
+    (hB : UhlenbeckPullbackFourComponents iota Borig Bpull)
     (hrm : Riemann04BTensorWithRicciDriftEvolutionInSolutionFrameOn
       (I := I) S gInv frame Rm04 roughLapRm04 Borig) :
     UhlenbeckCurvatureEvolutionInFrameOn (D := D) pulledRm roughLapD Bpull :=

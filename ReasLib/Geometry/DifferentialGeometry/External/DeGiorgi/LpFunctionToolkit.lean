@@ -31,7 +31,6 @@ section General
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-@[deprecated_arg hp _hp (since := "2026-12-15")]
 theorem memLp_of_tendsto_eLpNorm
     {p : ℝ≥0∞} (_hp : 1 ≤ p)
     {f : ℕ → α → E} {g : α → E}
@@ -53,7 +52,6 @@ theorem ae_eq_of_tendsto_eLpNorm_sub
     (tendstoInMeasure_of_tendsto_eLpNorm hp₀ h2)
 
 /-- Completeness expressed directly in terms of representatives. -/
-@[deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem scalar_cauchy_to_limit
     [SecondCountableTopology E] [CompleteSpace E]
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (_hp_top : p ≠ ⊤)
@@ -166,7 +164,6 @@ theorem tendsto_eLpNorm_pi_component
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hG_tendsto (fun _ => zero_le) hle
 
 /-- Product-valued convergence includes convergence of every coordinate. -/
-@[deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem exists_pi_limit_of_cauchy_eLpNorm
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (_hp_top : p ≠ ⊤)
     {G : ℕ → α → (Fin d → ℝ)}

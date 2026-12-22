@@ -4,6 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 Source: https://github.com/qinz1yang/differential-geometry
 -/
+
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+-/
+
+import ReasLib.Data.Real.SymmetricUnitSquare
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.PLPath
@@ -13,36 +20,30 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-def spliceSquare : Set (ℝ × ℝ) := Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1
-
-theorem mem_spliceSquare {p : ℝ × ℝ} :
-    p ∈ spliceSquare ↔ (-1 ≤ p.1 ∧ p.1 ≤ 1) ∧ (-1 ≤ p.2 ∧ p.2 ≤ 1) := by
-  simp only [spliceSquare, Set.mem_prod, Set.mem_Icc]
-
-def spliceCylinder : Set ((ℝ × ℝ) × ℝ) := spliceSquare ×ˢ Icc (0 : ℝ) 1
+def spliceCylinder : Set ((ℝ × ℝ) × ℝ) := Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1
 
 theorem mem_spliceCylinder {p : (ℝ × ℝ) × ℝ} :
-    p ∈ spliceCylinder ↔ p.1 ∈ spliceSquare ∧ p.2 ∈ Icc (0 : ℝ) 1 := Set.mem_prod
+    p ∈ spliceCylinder ↔ p.1 ∈ Set.symmetricUnitSquare ∧ p.2 ∈ Icc (0 : ℝ) 1 := Set.mem_prod
 
-theorem isHPolytope_spliceSquare : IsHPolytope spliceSquare :=
+theorem isHPolytope_spliceSquare : IsHPolytope Set.symmetricUnitSquare :=
   isHPolytope_Icc.prod isHPolytope_Icc
 
 theorem isHPolytope_spliceCylinder : IsHPolytope spliceCylinder :=
   isHPolytope_spliceSquare.prod isHPolytope_Icc
 
-theorem interior_spliceSquare_nonempty : (interior spliceSquare).Nonempty := by
+theorem interior_spliceSquare_nonempty : (interior Set.symmetricUnitSquare).Nonempty := by
   refine ⟨(0, 0), ?_⟩
-  rw [spliceSquare]
+  rw [Set.symmetricUnitSquare]
   simp only [interior_prod_eq, interior_Icc, Set.mem_prod, Set.mem_Ioo]
   norm_num
 
 theorem interior_spliceCylinder_nonempty : (interior spliceCylinder).Nonempty := by
   refine ⟨((0, 0), 1 / 2), ?_⟩
-  rw [spliceCylinder, spliceSquare]
+  rw [spliceCylinder, Set.symmetricUnitSquare]
   simp only [interior_prod_eq, interior_Icc, Set.mem_prod, Set.mem_Ioo]
   norm_num
 
-theorem isPLBall_spliceSquare : IsPLBall 2 spliceSquare := by
+theorem isPLBall_spliceSquare : IsPLBall 2 Set.symmetricUnitSquare := by
   have h := isHPolytope_spliceSquare.isPLBall interior_spliceSquare_nonempty
   rwa [show Module.finrank ℝ (ℝ × ℝ) = 2 by simp] at h
 
@@ -51,17 +52,17 @@ theorem isPLBall_spliceCylinder : IsPLBall 3 spliceCylinder := by
   rwa [show Module.finrank ℝ ((ℝ × ℝ) × ℝ) = 3 by simp] at h
 
 def spliceSquareBoundary : Set (ℝ × ℝ) :=
-  {p ∈ spliceSquare | p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1}
+  {p ∈ Set.symmetricUnitSquare | p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1}
 
 theorem mem_spliceSquareBoundary {p : ℝ × ℝ} :
     p ∈ spliceSquareBoundary ↔
-      p ∈ spliceSquare ∧ (p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1) := Iff.rfl
+      p ∈ Set.symmetricUnitSquare ∧ (p.1 = -1 ∨ p.1 = 1 ∨ p.2 = -1 ∨ p.2 = 1) := Iff.rfl
 
-theorem spliceSquareBoundary_eq_frontier : spliceSquareBoundary = frontier spliceSquare := by
+theorem spliceSquareBoundary_eq_frontier : spliceSquareBoundary = frontier Set.symmetricUnitSquare := by
   have hle : (-1 : ℝ) ≤ 1 := by norm_num
-  rw [spliceSquare, frontier_prod_eq, closure_Icc, frontier_Icc hle]
+  rw [Set.symmetricUnitSquare, frontier_prod_eq, closure_Icc, frontier_Icc hle]
   ext p
-  simp only [spliceSquareBoundary, spliceSquare, Set.mem_prod, Set.mem_Icc,
+  simp only [spliceSquareBoundary, Set.symmetricUnitSquare, Set.mem_prod, Set.mem_Icc,
     Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]
   constructor
   · rintro ⟨⟨⟨h1, h2⟩, h3, h4⟩, h⟩
@@ -121,13 +122,13 @@ theorem eq_of_spliceRel_of_snd_ne {p q : (ℝ × ℝ) × ℝ} (h0 : p.2 ≠ 0) (
   · exact absurd hp0 h0
   · exact absurd hp1 h1
 
-def crossingArcX : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 = 0}
+def crossingArcX : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.1 = 0}
 
-def crossingArcY : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.2 = 0}
+def crossingArcY : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.2 = 0}
 
-def spliceArcPos : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 - p.2 = 1}
+def spliceArcPos : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.1 - p.2 = 1}
 
-def spliceArcNeg : Set (ℝ × ℝ) := {p ∈ spliceSquare | p.1 - p.2 = -1}
+def spliceArcNeg : Set (ℝ × ℝ) := {p ∈ Set.symmetricUnitSquare | p.1 - p.2 = -1}
 
 def crossingSheetX : Set ((ℝ × ℝ) × ℝ) := crossingArcX ×ˢ Icc (0 : ℝ) 1
 
@@ -145,6 +146,13 @@ def spliceCore : Set ((ℝ × ℝ) × ℝ) := ({((0 : ℝ), (0 : ℝ))} : Set (�
 
 def spliceEnds : Set (ℝ × ℝ) := {(0, 1), (0, -1), (1, 0), (-1, 0)}
 
+protected theorem Internal.mem_crossingFigure_iff {p : (ℝ × ℝ) × ℝ} :
+    p ∈ crossingFigure ↔ p ∈ spliceCylinder ∧ (p.1.1 = 0 ∨ p.1.2 = 0) := by
+  change ((p.1 ∈ Set.symmetricUnitSquare ∧ p.1.1 = 0) ∨
+    (p.1 ∈ Set.symmetricUnitSquare ∧ p.1.2 = 0)) ∧ p.2 ∈ Icc (0 : ℝ) 1 ↔
+      (p.1 ∈ Set.symmetricUnitSquare ∧ p.2 ∈ Icc (0 : ℝ) 1) ∧ (p.1.1 = 0 ∨ p.1.2 = 0)
+  tauto
+
 theorem mem_crossingSheetX {p : (ℝ × ℝ) × ℝ} :
     p ∈ crossingSheetX ↔ p.1 ∈ crossingArcX ∧ p.2 ∈ Icc (0 : ℝ) 1 := Set.mem_prod
 
@@ -159,7 +167,7 @@ theorem mem_spliceSheetNeg {p : (ℝ × ℝ) × ℝ} :
 
 theorem crossingArcX_eq : crossingArcX = ({0} : Set ℝ) ×ˢ Icc (-1 : ℝ) 1 := by
   ext p
-  simp only [crossingArcX, mem_spliceSquare, Set.mem_prod, Set.mem_singleton_iff,
+  simp only [crossingArcX, Set.mem_symmetricUnitSquare, Set.mem_prod, Set.mem_singleton_iff,
     Set.mem_Icc]
   constructor
   · rintro ⟨⟨-, h2⟩, h⟩
@@ -169,7 +177,7 @@ theorem crossingArcX_eq : crossingArcX = ({0} : Set ℝ) ×ˢ Icc (-1 : ℝ) 1 :
 
 theorem crossingArcY_eq : crossingArcY = Icc (-1 : ℝ) 1 ×ˢ ({0} : Set ℝ) := by
   ext p
-  simp only [crossingArcY, mem_spliceSquare, Set.mem_prod, Set.mem_singleton_iff,
+  simp only [crossingArcY, Set.mem_symmetricUnitSquare, Set.mem_prod, Set.mem_singleton_iff,
     Set.mem_Icc]
   constructor
   · rintro ⟨⟨h1, -⟩, h⟩
@@ -179,7 +187,7 @@ theorem crossingArcY_eq : crossingArcY = Icc (-1 : ℝ) 1 ×ˢ ({0} : Set ℝ) :
 
 theorem spliceArcPos_eq : spliceArcPos = (fun t : ℝ => (t, t - 1)) '' Icc (0 : ℝ) 1 := by
   ext p
-  simp only [spliceArcPos, mem_spliceSquare, Set.mem_image, Set.mem_Icc]
+  simp only [spliceArcPos, Set.mem_symmetricUnitSquare, Set.mem_image, Set.mem_Icc]
   constructor
   · rintro ⟨⟨⟨h1, h2⟩, h3, h4⟩, h⟩
     exact ⟨p.1, ⟨by linarith, h2⟩, Prod.ext rfl (by simp; linarith)⟩
@@ -188,7 +196,7 @@ theorem spliceArcPos_eq : spliceArcPos = (fun t : ℝ => (t, t - 1)) '' Icc (0 :
 
 theorem spliceArcNeg_eq : spliceArcNeg = (fun t : ℝ => (t - 1, t)) '' Icc (0 : ℝ) 1 := by
   ext p
-  simp only [spliceArcNeg, mem_spliceSquare, Set.mem_image, Set.mem_Icc]
+  simp only [spliceArcNeg, Set.mem_symmetricUnitSquare, Set.mem_image, Set.mem_Icc]
   constructor
   · rintro ⟨⟨⟨h1, h2⟩, h3, h4⟩, h⟩
     exact ⟨p.2, ⟨by linarith, h4⟩, Prod.ext (by simp; linarith) rfl⟩
@@ -204,7 +212,7 @@ theorem crossingArcX_inter_crossingArcY :
   · rintro ⟨⟨-, h1⟩, -, h2⟩
     exact Prod.ext h1 h2
   · rintro rfl
-    refine ⟨⟨?_, rfl⟩, ⟨?_, rfl⟩⟩ <;> simp only [mem_spliceSquare] <;> norm_num
+    refine ⟨⟨?_, rfl⟩, ⟨?_, rfl⟩⟩ <;> simp only [Set.mem_symmetricUnitSquare] <;> norm_num
 
 theorem crossingSheetX_inter_crossingSheetY :
     crossingSheetX ∩ crossingSheetY = spliceCore := by
@@ -231,8 +239,8 @@ theorem disjoint_spliceSheetPos_spliceSheetNeg : Disjoint spliceSheetPos spliceS
   exact Set.disjoint_left.mp disjoint_spliceArcPos_spliceArcNeg
     (mem_spliceSheetPos.mp hp).1 (mem_spliceSheetNeg.mp hq).1
 
-theorem swap_mem_spliceSquare {p : ℝ × ℝ} (hp : p ∈ spliceSquare) : p.swap ∈ spliceSquare := by
-  rw [mem_spliceSquare] at hp ⊢
+theorem swap_mem_spliceSquare {p : ℝ × ℝ} (hp : p ∈ Set.symmetricUnitSquare) : p.swap ∈ Set.symmetricUnitSquare := by
+  rw [Set.mem_symmetricUnitSquare] at hp ⊢
   exact ⟨hp.2, hp.1⟩
 
 theorem swap_mem_crossingArcY_of_mem_crossingArcX {p : ℝ × ℝ} (hp : p ∈ crossingArcX) :
@@ -273,7 +281,7 @@ theorem swap_image_spliceArcPos : Prod.swap '' spliceArcPos = spliceArcNeg := by
 
 theorem crossingArcX_ne_crossingArcY : crossingArcX ≠ crossingArcY := by
   intro h
-  have hmem : ((0 : ℝ), (1 : ℝ)) ∈ crossingArcX := ⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩
+  have hmem : ((0 : ℝ), (1 : ℝ)) ∈ crossingArcX := ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩
   rw [h] at hmem
   exact absurd hmem.2 (by norm_num)
 
@@ -281,9 +289,9 @@ theorem spliceArcPos_ne_spliceArcNeg : spliceArcPos ≠ spliceArcNeg := by
   intro h
   exact Set.disjoint_left.mp disjoint_spliceArcPos_spliceArcNeg
     (show ((1 : ℝ), (0 : ℝ)) ∈ spliceArcPos from
-      ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩)
+      ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩)
     (h ▸ (show ((1 : ℝ), (0 : ℝ)) ∈ spliceArcPos from
-      ⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩))
+      ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩))
 
 theorem spliceMk_crossing_bottom_eq_top {a : ℝ × ℝ} (ha : a ∈ crossingArcX) :
     spliceMk (a, 0) = spliceMk (a.swap, 1) ∧ a.swap ∈ crossingArcY :=
@@ -338,10 +346,10 @@ theorem crossingArcX_inter_spliceSquareBoundary :
     · exact Or.inr (Prod.ext hx h)
     · exact Or.inl (Prod.ext hx h)
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
 
 theorem crossingArcY_inter_spliceSquareBoundary :
     crossingArcY ∩ spliceSquareBoundary = {((1 : ℝ), (0 : ℝ)), ((-1 : ℝ), (0 : ℝ))} := by
@@ -354,44 +362,44 @@ theorem crossingArcY_inter_spliceSquareBoundary :
     · rw [hy] at h; norm_num at h
     · rw [hy] at h; norm_num at h
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inl rfl⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, rfl⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inl rfl⟩⟩
 
 theorem spliceArcPos_inter_spliceSquareBoundary :
     spliceArcPos ∩ spliceSquareBoundary = {((1 : ℝ), (0 : ℝ)), ((0 : ℝ), (-1 : ℝ))} := by
   ext p
   constructor
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
-    rw [mem_spliceSquare] at hsq
+    rw [Set.mem_symmetricUnitSquare] at hsq
     rcases hb with h | h | h | h
     · exfalso; rw [h] at hd; linarith [hsq.2.1]
     · exact Or.inl (Prod.ext h (by linarith [hd, h]))
     · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
     · exfalso; rw [h] at hd; linarith [hsq.1.2]
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inl rfl)⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inl rfl))⟩⟩
 
 theorem spliceArcNeg_inter_spliceSquareBoundary :
     spliceArcNeg ∩ spliceSquareBoundary = {((-1 : ℝ), (0 : ℝ)), ((0 : ℝ), (1 : ℝ))} := by
   ext p
   constructor
   · rintro ⟨⟨hsq, hd⟩, -, hb⟩
-    rw [mem_spliceSquare] at hsq
+    rw [Set.mem_symmetricUnitSquare] at hsq
     rcases hb with h | h | h | h
     · exact Or.inl (Prod.ext h (by linarith [hd, h]))
     · exfalso; rw [h] at hd; linarith [hsq.2.2]
     · exfalso; rw [h] at hd; linarith [hsq.1.1]
     · exact Or.inr (Prod.ext (by linarith [hd, h]) h)
   · rintro (rfl | rfl)
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inl rfl⟩⟩
-    · exact ⟨⟨by simp only [mem_spliceSquare]; norm_num, by norm_num⟩,
-        ⟨by simp only [mem_spliceSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inl rfl⟩⟩
+    · exact ⟨⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, by norm_num⟩,
+        ⟨by simp only [Set.mem_symmetricUnitSquare]; norm_num, Or.inr (Or.inr (Or.inr rfl))⟩⟩
 
 theorem crossingArc_inter_spliceSquareBoundary :
     (crossingArcX ∪ crossingArcY) ∩ spliceSquareBoundary = spliceEnds := by
@@ -460,14 +468,14 @@ theorem spliceMk_upper_ne_lower {a b : ℝ × ℝ} {s t : ℝ}
 
 theorem spliceRel_iff_of_isCylindricalDiagram {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : (ℝ × ℝ) × ℝ → F} {S : Set F}
-    (hf : IsCylindricalDiagram f spliceSquare S)
-    (hend : ∀ a ∈ spliceSquare, f (a, 0) = f (a.swap, 1))
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare S)
+    (hend : ∀ a ∈ Set.symmetricUnitSquare, f (a, 0) = f (a.swap, 1))
     {p q : (ℝ × ℝ) × ℝ} (hp : p ∈ spliceCylinder) (hq : q ∈ spliceCylinder) :
     f p = f q ↔ SpliceRel p q := by
-  have hp1 : p.1 ∈ spliceSquare := (mem_spliceCylinder.mp hp).1
-  have hq1 : q.1 ∈ spliceSquare := (mem_spliceCylinder.mp hq).1
-  have hpc : p ∈ spliceSquare ×ˢ Icc (0 : ℝ) 1 := hp
-  have hqc : q ∈ spliceSquare ×ˢ Icc (0 : ℝ) 1 := hq
+  have hp1 : p.1 ∈ Set.symmetricUnitSquare := (mem_spliceCylinder.mp hp).1
+  have hq1 : q.1 ∈ Set.symmetricUnitSquare := (mem_spliceCylinder.mp hq).1
+  have hpc : p ∈ Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1 := hp
+  have hqc : q ∈ Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1 := hq
   constructor
   · intro h
     rcases hf.eq_or_endpoints p hpc q hqc h with heq | ⟨h0, h1⟩ | ⟨h1, h0⟩

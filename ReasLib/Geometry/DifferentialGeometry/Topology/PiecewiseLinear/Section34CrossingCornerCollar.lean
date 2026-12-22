@@ -98,8 +98,8 @@ theorem IsCylindricalDiagram.exists_collar_of_base_embedding
 
 theorem IsCylindricalDiagram.exists_crossing_corner_collar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) (a b : Bool) :
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1)) (a b : Bool) :
     let L := section34CornerBase a b
     let B := f '' (L ×ˢ Icc (0 : ℝ) 1)
     let Q := section34CornerPush a b '' (L ×ˢ Icc (0 : ℝ) 1)

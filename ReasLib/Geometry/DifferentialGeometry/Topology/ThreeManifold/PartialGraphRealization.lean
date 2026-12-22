@@ -18,10 +18,8 @@ universe u
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S2 × Set.Icc (-2 : ℝ) 2
 
-local instance partialGraphClosedCellCharted : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
-  Handle.closedCellChartedSpaceSucc 2
-local instance partialGraphClosedCellIsManifold : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
-  Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 structure MarkedBall (N : ClosedOrientedManifold.{u} 3) where
   ball : ClosedCell 3 → N.Carrier

@@ -161,7 +161,7 @@ lemma absolute_value_log_sum_exp_smoothing_deriv_hasDerivAt
   rw [hfun]
   convert hquot using 1
   field_simp [pow_two, Real.cosh_sq_sub_sinh_sq, (PosReal.coe_pos μ).ne']
-  simpa using (Real.cosh_sq_sub_sinh_sq (x / (μ : ℝ))).symm
+  simp
 
 /-- The second derivative of the shifted two-term log-sum-exp smoothing at `x` is
 `μ⁻¹ / cosh (x / μ)^2`. -/

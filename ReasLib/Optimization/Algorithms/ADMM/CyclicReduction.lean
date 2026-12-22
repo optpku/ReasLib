@@ -1168,7 +1168,7 @@ theorem existsCyclicReduction {N : ℕ} {E : Type u}
   have hNne : N ≠ 0 := by
     omega
   -- Local instance justification (proof-local temporary data): hN supplies the nonzero period required by the finite ZMod product.
-  letI : NeZero N := ⟨hNne⟩
+  let : NeZero N := ⟨hNne⟩
   have hγne : γ ≠ 0 := ne_of_gt hγ
   let η₀ : ZMod N → PiLp 2 (fun _ : ZMod N ↦ E) := centeredProduct y
   let ν₀ : ZMod N → PiLp 2 (fun _ : ZMod N ↦ E) := centeredProduct dual

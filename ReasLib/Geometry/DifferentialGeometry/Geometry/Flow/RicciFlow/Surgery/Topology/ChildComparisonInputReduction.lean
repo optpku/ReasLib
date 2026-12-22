@@ -66,8 +66,8 @@ namespace SmoothCutCapTransition
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
 theorem puncturedCoreCutChainProducer_iff_middleSphereCuttingSeparation :
-    E.PuncturedCoreCutChainProducer ↔ E.middleSphereCuttingSeparation :=
-  ⟨E.middleSphereCuttingSeparation_of_cutChainProducer, fun h c hpar =>
+    E.PuncturedCoreCutChainProducer ↔ E.ComponentwisePuncturedCoreOfParent :=
+  ⟨E.componentwisePuncturedCoreOfParent_of_cutChainProducer, fun h c hpar =>
     ⟨TubeSystem.PuncturedCoreCutChain.ofSimplyConnectedComponent E.trace.tubes
       (E.childCoreComponent c) (h c hpar), h c hpar⟩⟩
 
@@ -94,7 +94,7 @@ theorem not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ
     (not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ E c hne huniv)
 
 theorem not_nonempty_childCarrierCollaredStarCover_of_middleSphereCuttingSeparation
-    (hmiddle : E.middleSphereCuttingSeparation) (c : ConnectedComponents Q.Carrier)
+    (hmiddle : E.ComponentwisePuncturedCoreOfParent) (c : ConnectedComponents Q.Carrier)
     [SimplyConnectedSpace (P.component (E.childParent c)).toClosedOrientedManifold.Carrier]
     {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
     (huniv : (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) = Set.univ) :

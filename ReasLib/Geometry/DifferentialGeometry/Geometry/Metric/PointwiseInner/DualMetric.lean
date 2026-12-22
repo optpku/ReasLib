@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
@@ -12,16 +13,13 @@ import Mathlib.Analysis.Matrix.PosDef
 import Mathlib.LinearAlgebra.Multilinear.Basis
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
-
 noncomputable section
-
 
 open Manifold Set Filter Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
 namespace TensorMetric
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -180,18 +178,11 @@ private noncomputable def lowerAllUpperIndicesFn
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-private lemma castAdd_ne_natAdd {r s : ℕ} (i : Fin r) (j : Fin s) :
-    Fin.castAdd s i ≠ Fin.natAdd r j := by
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
 private lemma natAdd_ne_castAdd {r s : ℕ} (j : Fin s) (i : Fin r) :
-    Fin.natAdd r j ≠ Fin.castAdd s i := fun h => castAdd_ne_natAdd i j h.symm
+    Fin.natAdd r j ≠ Fin.castAdd s i := fun h => Fin.Internal.castAdd_ne_natAdd i j h.symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_castAdd_first
+protected lemma Internal.update_castAdd_first
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun k : Fin r => Function.update v (Fin.castAdd s i) c (Fin.castAdd s k)) =
       Function.update (fun k : Fin r => v (Fin.castAdd s k)) i c := by
@@ -206,7 +197,7 @@ private lemma update_castAdd_first
     exact hk (Fin.castAdd_injective r s h.symm).symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_castAdd_first_noop_last
+protected lemma Internal.update_castAdd_first_noop_last
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun j : Fin s => Function.update v (Fin.castAdd s i) c (Fin.natAdd r j)) =
       (fun j : Fin s => v (Fin.natAdd r j)) := by
@@ -216,17 +207,17 @@ private lemma update_castAdd_first_noop_last
   rw [ite_eq_right (natAdd_ne_castAdd j i)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_natAdd_last_noop_first
+protected lemma Internal.update_natAdd_last_noop_first
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin r => Function.update v (Fin.natAdd r j) c (Fin.castAdd s k)) =
       (fun k : Fin r => v (Fin.castAdd s k)) := by
   classical
   funext k
   rw [Function.update_apply]
-  rw [ite_eq_right (castAdd_ne_natAdd k j)]
+  rw [ite_eq_right (Fin.Internal.castAdd_ne_natAdd k j)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma update_natAdd_last
+protected lemma Internal.update_natAdd_last
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin s => Function.update v (Fin.natAdd r j) c (Fin.natAdd r k)) =
       Function.update (fun k : Fin s => v (Fin.natAdd r k)) j c := by
@@ -315,40 +306,40 @@ private noncomputable def lowerAllUpperIndicesML
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [Internal.update_castAdd_first_noop_last,
+          Internal.update_castAdd_first_noop_last,
+          Internal.update_castAdd_first_noop_last,
+          Internal.update_castAdd_first,
+          Internal.update_castAdd_first,
+          Internal.update_castAdd_first]
       rw [separableFormAt_update_add,
           ContinuousLinearMap.map_add,
           add_apply]
     · intro j'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [Internal.update_natAdd_last_noop_first,
+          Internal.update_natAdd_last_noop_first,
+          Internal.update_natAdd_last_noop_first,
+          Internal.update_natAdd_last,
+          Internal.update_natAdd_last,
+          Internal.update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_add]
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [Internal.update_castAdd_first_noop_last,
+          Internal.update_castAdd_first_noop_last,
+          Internal.update_castAdd_first,
+          Internal.update_castAdd_first]
       rw [separableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
     · intro j'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [Internal.update_natAdd_last_noop_first,
+          Internal.update_natAdd_last_noop_first,
+          Internal.update_natAdd_last,
+          Internal.update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]

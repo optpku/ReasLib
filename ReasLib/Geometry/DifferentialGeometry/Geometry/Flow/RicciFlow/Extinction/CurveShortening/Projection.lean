@@ -36,33 +36,6 @@ namespace ProductCurve
 variable (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem inner_X_self (x t : ℝ) :
-    c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
-      (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
-          (c.projection.X (I := I) x t) +
-        lambda ^ 2 * (deriv (fun z => c.y z t) x) ^ 2 := by
-  rw [inner]
-  simp only [X]
-  ring
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem inner_X_self_nonneg (x t : ℝ) :
-    0 ≤ c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) := by
-  rw [inner_X_self]
-  have h1 : 0 ≤ (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
-      (c.projection.X (I := I) x t) := by
-    rcases eq_or_ne (c.projection.X (I := I) x t) 0 with h | h
-    · simp only [h, map_zero]; rfl
-    · exact ((g t).pos (c.projection.lift x t) _ h).le
-  nlinarith [sq_nonneg (deriv (fun z => c.y z t) x), sq_nonneg lambda]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem speed_sq (x t : ℝ) :
-    c.speed g lambda x t ^ 2 =
-      c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
-  Real.sq_sqrt (inner_X_self_nonneg c g lambda x t)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem projection_speed_sq (x t : ℝ) :
     c.projection.speed g x t ^ 2 =
       (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
@@ -72,17 +45,6 @@ theorem projection_speed_sq (x t : ℝ) :
     rcases eq_or_ne (c.projection.X (I := I) x t) 0 with h | h
     · simp only [h, map_zero]; rfl
     · exact ((g t).pos (c.projection.lift x t) _ h).le)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem angle_eq (x t : ℝ) :
-    c.angle g lambda x t =
-      lambda * (c.speed g lambda x t)⁻¹ * deriv (fun z => c.y z t) x := by
-  rw [angle, inner, unitTangent, verticalUnit]
-  simp only [X, Prod.smul_fst, Prod.smul_snd, map_zero, smul_eq_mul]
-  rcases eq_or_ne lambda 0 with h | h
-  · rw [h]; simp
-  · field_simp
-    ring
 
 omit [TopologicalSpace M] [CompleteSpace E] in
 theorem deriv_y_add_period (t x : ℝ) :
@@ -273,38 +235,6 @@ theorem unitTangent_fst_eq {J : Set ℝ} (hlambda : 0 < lambda)
   field_simp
   rw [heq]
   ring
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem angle_sq_le_one (x t : ℝ) : c.angle g lambda x t ^ 2 ≤ 1 := by
-  rcases eq_or_ne (c.speed g lambda x t) 0 with h0 | h0
-  · have hang : c.angle g lambda x t = 0 := by
-      rw [angle_eq c g lambda x t, h0]
-      simp
-    rw [hang]
-    norm_num
-  · have hang : c.angle g lambda x t * c.speed g lambda x t =
-        lambda * deriv (fun z => c.y z t) x := by
-      rw [angle_eq c g lambda x t]
-      field_simp
-    have hsp2 : c.speed g lambda x t ^ 2 =
-        c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
-      speed_sq c g lambda x t
-    have hinner : c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
-        (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
-            (c.projection.X (I := I) x t) +
-          lambda ^ 2 * deriv (fun z => c.y z t) x ^ 2 :=
-      inner_X_self c g lambda x t
-    have hsq : (c.angle g lambda x t * c.speed g lambda x t) ^ 2 ≤
-        c.speed g lambda x t ^ 2 := by
-      rw [hang, mul_pow, hsp2, hinner]
-      nlinarith [DifferentialGeometry.metric_inner_self_nonneg (g t) (c.projection.lift x t)
-        (c.projection.X (I := I) x t)]
-    have hpos : 0 < c.speed g lambda x t ^ 2 := by positivity
-    have heq : c.angle g lambda x t ^ 2 =
-        (c.angle g lambda x t * c.speed g lambda x t) ^ 2 / c.speed g lambda x t ^ 2 := by
-      field_simp
-    rw [heq]
-    exact (div_le_one hpos).mpr hsq
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem horizontalSpeedFraction_sq (x t : ℝ) :

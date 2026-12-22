@@ -298,21 +298,21 @@ lemma initialControlConsistent :
         fin_cases i <;> fin_cases j <;> simp [initialStage]
       · intro i j hi hj
         exfalso
-        simpa [initialStage] using hi
+        simp [initialStage] at hi
     · -- Evaluating the stored objective at `(0, 3, 1)` gives `-5`.
       rw [objective_apply]
       simp [initialStage, initialPoint]
       norm_num
     · -- No constraint lies in the empty working set.
       intro i hi
-      simpa [initialStage] using hi
+      simp [initialStage] at hi
     · -- The active-row annihilation condition is vacuous for the empty working set.
       intro entering i hi
-      simpa [initialStage] using hi
+      simp [initialStage] at hi
   · -- The zero multiplier is supported on the empty working set.
     rw [dualMethodMultiplierSupported_iff]
     intro i hi
-    simpa [initialControlState, initialStage]
+    simp [initialControlState, initialStage]
 
 /-- Recording row zero leaves the initial stage consistent, with the multiplier still zero. -/
 private lemma selectedFirstConstraintControlConsistent :
@@ -351,7 +351,7 @@ lemma afterFirstFullStepControlConsistent :
       · intro i hi
         fin_cases i
         · exfalso
-          simpa [afterFirstFullStepStage] using hi
+          simp [afterFirstFullStepStage] at hi
         · ext j
           fin_cases j <;>
             norm_num [afterFirstFullStepStage, firstAStar]
@@ -360,13 +360,12 @@ lemma afterFirstFullStepControlConsistent :
         · fin_cases j
           · simp [afterFirstFullStepStage, problem,
               firstAStar, constraintMatrix,
-              DualMethodProblem.constraintTranspose, Matrix.mul_apply, Fin.sum_univ_three,
-              vecHead, vecTail]
+              DualMethodProblem.constraintTranspose, Matrix.mul_apply, Fin.sum_univ_three]
             norm_num
           · exfalso
-            simpa [afterFirstFullStepStage] using hj
+            simp [afterFirstFullStepStage] at hj
         · exfalso
-          simpa [afterFirstFullStepStage] using hi
+          simp [afterFirstFullStepStage] at hi
     · -- Evaluating the objective at `x₂ = (-1, 2, 0)` gives the stored value `-7 / 2`.
       rw [objective_apply]
       simp [afterFirstFullStepStage, firstIterate]
@@ -378,7 +377,7 @@ lemma afterFirstFullStepControlConsistent :
           DualMethodProblem.residual_apply, constraintBound,
           constraintMatrix, firstIterate]
       · exfalso
-        simpa [afterFirstFullStepStage] using hi
+        simp [afterFirstFullStepStage] at hi
     · -- Every direction `Ĝ₂ a_i` is annihilated by the active first row.
       intro entering i hi
       fin_cases i
@@ -387,10 +386,10 @@ lemma afterFirstFullStepControlConsistent :
             constraintMatrix, firstHatG,
             DualMethodProblem.constraint, DualMethodProblem.constraintTranspose,
             Matrix.mulVec, dotProduct, Fin.sum_univ_two, Fin.sum_univ_three,
-            EuclideanSpace.single, Matrix.toEuclideanLin, vecHead, vecTail]
+            EuclideanSpace.single, Matrix.toEuclideanLin]
         all_goals norm_num
       · exfalso
-        simpa [afterFirstFullStepStage] using hi
+        simp [afterFirstFullStepStage] at hi
   · -- The multiplier `(1, 0)` is supported on the singleton working set `{0}`.
     rw [dualMethodMultiplierSupported_iff]
     intro i hi
@@ -440,13 +439,12 @@ lemma afterSecondFullStepControlConsistent :
       constructor
       · intro i hi
         exfalso
-        fin_cases i <;> simpa [afterSecondFullStepStage] using hi
+        fin_cases i <;> simp [afterSecondFullStepStage] at hi
       · intro i j hi hj
         fin_cases i <;> fin_cases j <;>
           simp [afterSecondFullStepStage, problem,
             secondAStar, constraintMatrix,
-            DualMethodProblem.constraintTranspose, Matrix.mul_apply, Fin.sum_univ_three,
-            vecHead, vecTail]
+            DualMethodProblem.constraintTranspose, Matrix.mul_apply, Fin.sum_univ_three]
         all_goals norm_num
     · -- The stored terminal objective value agrees with the displayed solution value.
       rw [objective_apply]
@@ -468,8 +466,7 @@ lemma afterSecondFullStepControlConsistent :
           constraintMatrix, secondHatG,
           DualMethodProblem.constraint, DualMethodProblem.constraintTranspose,
           Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-          Fin.sum_univ_three, EuclideanSpace.single, Matrix.toEuclideanLin,
-          vecHead, vecTail]
+          Fin.sum_univ_three, EuclideanSpace.single, Matrix.toEuclideanLin]
       all_goals norm_num
   · -- The final working set is all of `Fin 2`, so the support condition is vacuous.
     rw [dualMethodMultiplierSupported_iff]
@@ -496,7 +493,7 @@ theorem initStep :
   · -- The initialization objective identity evaluates to `-5`.
     simp [initialStage, problem,
       initialPoint, linearTerm, point,
-      dotProduct, Fin.sum_univ_three, vecHead, vecTail]
+      dotProduct, Fin.sum_univ_three]
     norm_num
 
 /-- The first constraint enters at the initial point, where it has the largest positive residual. -/

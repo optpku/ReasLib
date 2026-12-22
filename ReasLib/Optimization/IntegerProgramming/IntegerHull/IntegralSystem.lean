@@ -413,7 +413,8 @@ private theorem exists_rational_row_orthogonal_to_recession
     -- presentation of `P`.
     calc
       recessionCone ℝ P = recessionCone ℝ (primal_feasible_region B (fun i ↦ (b i : ℝ))) := by
-        simp [B, hP_eq] <;> rfl
+        simp [B, hP_eq]
+        rfl
       _ = {r : Fin n → ℝ | B *ᵥ r ≤ 0} := by
         rw [polyhedron_recessionCone_eq_homogeneous_solution_set B (fun i ↦ (b i : ℝ))
           hP_nonempty_poly]

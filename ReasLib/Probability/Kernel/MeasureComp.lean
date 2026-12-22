@@ -96,8 +96,7 @@ theorem comp_real_singleton_eq_sum
     -- Proof comment: singleton masses stay in `[0,1]`, so the row-mass function is integrable.
     refine Integrable.of_bound Measurable.of_discrete.aestronglyMeasurable 1 (ae_of_all _ ?_)
     intro x
-    simpa [Real.norm_eq_abs, abs_of_nonneg MeasureTheory.measureReal_nonneg] using
-      (MeasureTheory.measureReal_le_one (μ := κ x) (s := ({y} : Set E)))
+    simp [Real.norm_eq_abs, abs_of_nonneg MeasureTheory.measureReal_nonneg]
   -- Proof comment: evaluate the composed law on `{y}` and rewrite the resulting integral as a
   -- finite sum over the discrete initial distribution.
   calc

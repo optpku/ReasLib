@@ -81,9 +81,7 @@ private theorem equivIco_modOneDoubling_iterate_eq_fract_pow_mul
   rw [iterate_doubling]
   dsimp only
   rw [← AddCircle.coe_zsmul]
-  simpa [zsmul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using
-    (AddCircle.coe_equivIco_mk_apply
-      (p := (1 : ℝ)) (x := (((2 : ℤ) ^ n) • (x : ℝ))))
+  simp [zsmul_eq_mul, mul_comm]
 
 /-- The parity of `⌊2 y⌋` records whether the fractional part of `y`
 lies in the right half of `[0,1)`. -/
@@ -109,7 +107,7 @@ private theorem finTwoEquiv_floorTwoMul_eq_true_iff_fract_mem_rightHalf {y : ℝ
     -- natural floor, since `hy` keeps the floor of `y` nonnegative.
     calc
       y = Int.fract y + (⌊y⌋ : ℤ) := by
-        simpa [add_comm] using (Int.fract_add_floor y).symm
+        simp
       _ = Int.fract y + (⌊y⌋₊ : ℝ) := by
         congr 1
         exact_mod_cast (Int.natCast_floor_eq_floor hy).symm
@@ -235,7 +233,7 @@ private theorem modOneDoublingBinaryCode_eq_chartDigits (z : UnitAddCircle) :
       -- the current branch assumption.
       cases hbool : finTwoEquiv (Real.digits (x : ℝ) 2 n) with
       | false =>
-          simpa using hbool
+          simp
       | true =>
           exfalso
           exact hmem (by
@@ -264,7 +262,7 @@ private theorem volume_singleton_zero_unitAddCircle :
     (volume : Measure UnitAddCircle) ({(0 : UnitAddCircle)} : Set UnitAddCircle) =
         (volume : Measure UnitAddCircle)
           ((AddCircle.equivIoc (1 : ℝ) 0) ⁻¹' ({y} : Set (Set.Ioc (0 : ℝ) ((0 : ℝ) + 1)))) := by
-      simpa [hpre]
+      simp [hpre]
     _ = (Measure.map (AddCircle.equivIoc (1 : ℝ) 0) (volume : Measure UnitAddCircle))
           ({y} : Set (Set.Ioc (0 : ℝ) ((0 : ℝ) + 1))) := by
       symm
@@ -392,7 +390,7 @@ private theorem modOneDoublingBinaryCode_eq_canonicalBinaryDigits_chart
       ((AddCircle.equivIco (1 : ℝ) 0 z : Set.Ico (0 : ℝ) ((0 : ℝ) + 1)) : ℝ) ≠ 1 := by
     exact ne_of_lt (by simpa using (AddCircle.equivIco (1 : ℝ) 0 z).2.2)
   funext n
-  simpa [Real.binaryDigits, modOneDoublingChartToUnitInterval, hne]
+  simp [Real.binaryDigits, modOneDoublingChartToUnitInterval, hne]
 
 /-- Decoding the binary orbit code and taking its class modulo one recovers the original
 circle point. -/
@@ -512,7 +510,7 @@ private theorem modOneDoublingChartStep_eq_two_mul_sub_one_of_half_le
   rw [equivIco_modOneDoubling_iterate_eq_fract_pow_mul 1 x]
   calc
     Int.fract (2 * (x : ℝ)) = Int.fract (2 * (x : ℝ) - 1) := by
-      simpa using (Int.fract_sub_natCast (2 * (x : ℝ)) 1).symm
+      simp
     _ = 2 * (x : ℝ) - 1 := by
       simpa using (Int.fract_eq_self.2 hmem)
 
@@ -711,7 +709,7 @@ private theorem canonicalPrefixFiber_ae_eq_binaryPrefixInterval (n : ℕ) (w : F
           (x : ℝ) < binaryPrefixLeftEndpoint n w + (1 / 2 : ℝ) ^ n} := by
   have hne_one : ∀ᵐ x : unitInterval ∂volume, (x : ℝ) ≠ 1 := by
     rw [ae_iff]
-    simpa using (measure_singleton (1 : unitInterval))
+    simp
   filter_upwards [hne_one] with x hx1
   let xIco : Set.Ico (0 : ℝ) ((0 : ℝ) + 1) := ⟨(x : ℝ), by
     constructor
@@ -860,7 +858,7 @@ theorem halfPartition_isGenerator_doubling :
   have hA : A ∈ halfPartition.parts := (mem_parts_halfPartition_iff A).2 (Or.inl rfl)
   let mGenerated : MeasurableSpace UnitAddCircle := MeasurableSpace.generateFrom G
   have hcode : Measurable[mGenerated, inferInstance] doublingBinaryCode := by
-    letI : MeasurableSpace UnitAddCircle := mGenerated
+    let : MeasurableSpace UnitAddCircle := mGenerated
     refine Measurable.of_eval ?_
     intro n
     let s : Set UnitAddCircle := (doubling^[n]) ⁻¹' rightHalf

@@ -70,7 +70,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
     conv_lhs => rw [doubleCoset, ← smul_coe_set hu, smul_mul_assoc, smul_mul_assoc,
       ← Set.image_smul, tsum_image (S.schurWeight c' · _) (by simp)]
     simp [schurWeight, ratToInf_mem_besselU0 hu.2, doubleCoset]) (ball 0 1) (by
-    repeat refine (Measure.pi_ball _ _ one_pos).ge.trans' (one_le_prod'' fun _ ↦ ?_)
+    repeat refine (Measure.pi_ball _ _ one_pos).ge.trans' (one_le_prod fun _ _ ↦ ?_)
     simpa using! one_le_two.trans two_le_pi) fun u hu y hy ↦ ?_]; rotate_right
   set X := @ball _ (_) _ 1
   choose G _ O T using terms_of_class_spec hk h
@@ -84,7 +84,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   choose K _ iK hK using fun v ↦ exists_kernel_frameVolume_le (hy v).2 e (R v) (by simp [R, o.ne'])
     ((D v).trans_ne (by simp [h.2]))
     (frameX₀Part ((u v)⁻¹ * S.ratToInf p₀ v) * inclMatrix ℂ (castLE j.is_le))
-  apply (mul_le_mul_right ((lintegral_pi_prod ..).trans_le (prod_mono' iK)) _).trans'
+  apply (mul_le_mul_right ((lintegral_pi_prod ..).trans_le (prod_mono iK)) _).trans'
   have := IsOpen.measurableSet (s := X) isOpen_ball
   grw [← volume_pi, ← lintegral_const_mul, ← tsum_congr fun p ↦
     (lintegral_sub_right_eq_self _ (L _)).trans (lintegral_indicator ‹_› _), ← lintegral_tsum]

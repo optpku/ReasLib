@@ -34,6 +34,6 @@ theorem coe_le_sub_one_of_succ_le {a : ℕ} {b : ℕ∞}
 /-- Adding one to an extended natural is always at least one. -/
 @[stacks 00N0 "extended-natural unit lower bound"]
 theorem one_le_add_one (a : ℕ∞) : (1 : ℕ∞) ≤ a + 1 := by
-  simpa [add_comm] using (le_self_add : (1 : ℕ∞) ≤ 1 + a)
+  simp
 
 end ENat

@@ -47,7 +47,7 @@ private theorem exists_closedBallSubsetSuperlevel_of_lowerSemicontinuous
   exact hδsubset (Metric.closedBall_subset_ball (half_lt_self hδpos) hy)
 
 variable {E : Type*} [MeasurableSpace E] [PseudoMetricSpace E]
-variable {ι : Type*} {μ : ι → ProbabilityMeasure E} {ε : ι → PositiveParameter}
+variable {ι : Type*} {μ : ι → ProbabilityMeasure E} {ε : ι → PosReal}
   {l : Filter ι} [l.NeBot] {I J : E → ENNReal}
 
 /-- Every finite strict cutoff below `J x` is at most `I x` when both rates satisfy the large

@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
 
-
 set_option autoImplicit false
 noncomputable section
 open Set
@@ -24,7 +23,6 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-
 theorem derivWithin_add_of_eq {f₁ f₂ : ℝ → ℝ} {T : Set ℝ} {s d₁ d₂ : ℝ}
     (h₁ : derivWithin f₁ T s = d₁) (h₂ : derivWithin f₂ T s = d₂)
     (hdiff : UniqueDiffWithinAt ℝ T s →
@@ -37,7 +35,6 @@ theorem derivWithin_add_of_eq {f₁ f₂ : ℝ → ℝ} {T : Set ℝ} {s d₁ d�
       derivWithin_zero_of_not_uniqueDiffWithinAt (f := f) hu
     rw [e0, ← h₁, ← h₂, e0, e0, add_zero]
 
-
 section TensorAlgebra
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -45,14 +42,12 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-
 theorem tensor02CovDeriv_add
     (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
     (gRef : SmoothRiemannianMetric J N) (a : ℕ) :
     tensor02CovDeriv (I := J) (A + B) gRef a =
       tensor02CovDeriv (I := J) A gRef a + tensor02CovDeriv (I := J) B gRef a := by
   rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_add]
-
 
 theorem tensor02CovDerivNormWith_add_le (a : ℕ)
     (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
@@ -67,7 +62,6 @@ theorem tensor02CovDerivNormWith_add_le (a : ℕ)
 
 end TensorAlgebra
 
-
 section Restriction
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
@@ -77,7 +71,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [T2Space N] [SigmaCompactSpace N]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
 
 def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : N → M} {U U' : Set N} {times : Set ℝ}
@@ -92,7 +85,7 @@ def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
   jet_succ b s hs y hy := C.jet_succ b s hs y (hU hy)
   equivalence := by
     intro s hs y hy v
-    have hnn : 0 ≤ (h s).inner y v v := inner_self_nonneg (h s) y v
+    have hnn : 0 ≤ (h s).inner y v v := metric_inner_self_nonneg (h s) y v
     obtain ⟨hlo, hhi⟩ := C.equivalence s hs y (hU hy) v
     refine ⟨le_trans ?_ hlo, le_trans hhi ?_⟩
     · exact mul_le_mul_of_nonneg_right (by linarith) hnn
@@ -101,7 +94,6 @@ def MetricComparisonOn.mono {h : ℝ → SmoothRiemannianMetric J N}
     le_trans (C.close a b (hab.trans horder) s hs y (hU hy)) heps
 
 end Restriction
-
 
 section Composition
 
@@ -120,7 +112,6 @@ private local instance comparisonCompositionC1 : IsManifold J 1 N :=
 private local instance comparisonCompositionMidC1 : IsManifold I3 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 
-
 structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric I3 P}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {times' : Set ℝ}
     {order' : ℕ} {eps : ℝ} (c : MetricComparisonOn k g F V times' order' eps)
@@ -136,7 +127,6 @@ structure TransportedErrorTower {k : ℝ → SmoothRiemannianMetric I3 P}
       DifferentiableWithinAt ℝ (fun a => tower b a y v) times s
   close : ∀ a b, a + 2 * b ≤ order → ∀ s ∈ times, ∀ y ∈ U,
     tensor02CovDerivNormWith (I := J) a (tower b s) (h s) (h s) y ≤ K * eps
-
 
 def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3 P}
     {g : ℝ → SmoothRiemannianMetric I3 M} {F : P → M} {V : Set P} {times : Set ℝ}
@@ -179,7 +169,6 @@ def TransportedErrorTower.ofPullbackCross {k : ℝ → SmoothRiemannianMetric I3
     rw [tensor02CovDerivNormWith_pullbackTensor02FieldCross (k s) (k s) Phi (c.jet b s) a y]
     exact mul_le_mul_of_nonneg_left
       (c.close a b (hab.trans horder) s hs (Phi y) (hV y hy)) hK
-
 
 def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
     {k : ℝ → SmoothRiemannianMetric I3 P} {g : ℝ → SmoothRiemannianMetric I3 M}
@@ -258,7 +247,6 @@ def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
 
 end Composition
 
-
 section PartialTrans
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
@@ -270,7 +258,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {A : Type*} [TopologicalSpace A] [ChartedSpace H₁ A]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H₂ B]
   {C : Type*} [TopologicalSpace C] [ChartedSpace H₃ C]
-
 
 def partialDiffeomorphTransMixed
     (Φ : PartialDiffeomorph I₁ I₂ A B ∞) (Ψ : PartialDiffeomorph I₂ I₃ B C ∞) :
@@ -315,7 +302,6 @@ theorem source_partialDiffeomorphTransMixed
 
 end PartialTrans
 
-
 section NeckTransport
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -329,7 +315,6 @@ theorem neck_window_subset {alpha : ℝ} (halpha : 0 < alpha) :
       Set.univ ×ˢ Set.Ioo (-alpha⁻¹) alpha⁻¹ := by
   have hinv : (2 * alpha)⁻¹ ≤ alpha⁻¹ := inv_anti₀ halpha (by linarith)
   exact Set.prod_mono (subset_refl _) (Set.Ioo_subset_Ioo (by linarith) hinv)
-
 
 def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M := P) Dm}
     {p : P} {D : RealTimeInterval} {S : SolutionOn (I := I3) (M := M) D} {x : M} {t : ℝ}
@@ -377,7 +362,6 @@ def StrongNeck.transport {Dm : RealTimeInterval} {Sm : SolutionOn (I := I3) (M :
     exact ((nk.comparison.mono hsub horder le_rfl).trans cmp T hcore hmapdiff
       (fun y hy => Fmap.mdifferentiableAt (by simp) (hVsource (hcore y hy))) hjet).mono
       (subset_refl _) le_rfl (by linarith)
-
 
 def SpatialNeck.transport {gm : SmoothRiemannianMetric I3 P} {p : P}
     {g : SmoothRiemannianMetric I3 M} {x : M} {alpha eps K : ℝ} {V : Set P}

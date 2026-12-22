@@ -39,7 +39,6 @@ def LeviCivitaConnectionUniqueOnSmooth
                 forall v : TangentSpace I x,
                   cov Y x v = cov' Y x v
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivita_inner_eq_half_koszul
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -136,8 +135,8 @@ theorem coordinateFrame_christoffel_formula_point_of_isLeviCivita
   have hcoord :
       basis.coord k A =
         ∑ l : CoordinateIdx (𝕜 := Real) E, gInv k l * g.inner x (basis l) A :=
-    coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) g basis gInv hinv k A
+    Tensor0SBundle.coord_eq_sum_inverseMetric_mul_inner
+      (I := I) g x basis gInv hinv k A
   have hinner :
       ∀ l : CoordinateIdx (𝕜 := Real) E,
         g.inner x (basis l) A =
@@ -215,7 +214,6 @@ theorem leviCivita_apply_eq_of_smooth
   rw [hZx] at hleft hright
   exact hleft.trans hright.symm
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivita_apply_eq_of_smooth_direction
     {cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -236,7 +234,6 @@ theorem leviCivita_apply_eq_of_smooth_direction
     rw [tangentConstAt_self]
   rw [hXx] at h
   exact h
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionUniqueOnSmooth

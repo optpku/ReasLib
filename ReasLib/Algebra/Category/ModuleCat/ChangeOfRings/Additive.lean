@@ -35,7 +35,7 @@ instance additive
     (ModuleCat.extendScalars.{u, v, w} f).Additive where
   map_add {X Y} g h := by
     -- Local instance justification (defeq pin): the base-change map uses the algebra induced by `f`.
-    letI := f.toAlgebra
+    let := f.toAlgebra
     apply ModuleCat.hom_ext
     exact LinearMap.baseChange_add (A := S) g.hom h.hom
 

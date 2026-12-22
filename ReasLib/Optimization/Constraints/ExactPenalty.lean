@@ -77,11 +77,11 @@ theorem mem_feasibleSet_of_kernel_eq_zero
 kernel agrees with the original objective at each feasible point. -/
 theorem exactPenalty_eq_objective_of_mem
     (problem : MixedConstraintProblem n m) (h : EuclideanSpace ℝ (Fin m) → ℝ)
-    [IsStrongDistanceFunction h] (σ : ℝ) {x : EuclideanSpace ℝ (Fin n)}
+    [hh : IsStrongDistanceFunction h] (σ : ℝ) {x : EuclideanSpace ℝ (Fin n)}
     (hx : x ∈ problem.feasibleSet) :
     problem.nonsmoothExactPenalty h σ x = problem.objective x := by
   rw [problem.nonsmoothExactPenalty_apply, (problem.mem_iff_constraintViolation_eq_zero x).mp hx,
-    IsStrongDistanceFunction.apply_zero h, mul_zero, add_zero]
+    hh.map_zero, mul_zero, add_zero]
 
 /-- A local minimizer on the whole decision space of the nonsmooth exact penalty objective
 at any real weight also locally minimizes the original objective on the feasible set if the
@@ -94,7 +94,7 @@ theorem isLocalMinOn_objective_of_exactPenalty
     IsLocalMinOn problem.objective problem.feasibleSet xBar := by
   have hxBar := problem.mem_feasibleSet_of_kernel_eq_zero h h_zero
   have h_localMin_feasible :=
-    h_localMin.on_subset (Set.subset_univ problem.feasibleSet)
+    h_localMin.mono (Set.subset_univ problem.feasibleSet)
   refine h_localMin_feasible.congr ?_ hxBar
   exact Filter.mem_of_superset self_mem_nhdsWithin fun x hx ↦
     problem.exactPenalty_eq_objective_of_mem h σ hx
@@ -162,7 +162,7 @@ theorem isMinOn_objective_of_isMinOn_nonsmoothExactPenalty
       (problem.mem_nonsmoothExactPenaltySublevelSet h _ x).mp hx
     exact mul_le_mul_of_nonneg_left hle hσ
   have hmin : IsMinOn (problem.nonsmoothExactPenalty h σ) s xσ :=
-    hxσ.on_subset (Set.subset_univ s)
+    hxσ.of_subset (Set.subset_univ s)
   simpa only [nonsmoothExactPenalty_apply, penalty, add_sub_cancel_right] using hmin.sub hpenalty
 
 end MixedConstraintProblem

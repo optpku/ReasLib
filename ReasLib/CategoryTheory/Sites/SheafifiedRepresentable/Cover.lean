@@ -127,7 +127,7 @@ locally surjective. -/
 theorem sheafifiedRepresentableCoverMap_isLocallySurjective
     [HasWeakSheafify J (Type (max u v))] :
     Sheaf.IsLocallySurjective (sheafifiedRepresentableCoverMap J S) := by
-  letI := sheafifiedRepresentableCoverMap_epi S
+  let := sheafifiedRepresentableCoverMap_epi S
   exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
 
 end

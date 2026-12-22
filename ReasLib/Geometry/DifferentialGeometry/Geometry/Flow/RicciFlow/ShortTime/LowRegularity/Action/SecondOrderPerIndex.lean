@@ -54,7 +54,7 @@ theorem operatorFieldApplicationPerIdxL2 (g₀ : SmoothRiemannianMetric I M) (b�
               ‖iteratedCovGrad (I := I) g₀ 0 b₀ l W‖ ^ 2 := by
   refine ⟨diagonalGridGrowthFactor (E := E) q, diagonalGridGrowthFactor_nonneg (E := E) q, ?_⟩
   intro Φ W Λ hsup
-  exact app_jet_sq_le (I := I) (M := M) g₀ b₀ s₀ q Φ W (fun i => Λ i ^ 2)
+  exact operatorFieldApplication_jet_l2Sq_le (I := I) (M := M) g₀ b₀ s₀ q Φ W (fun i => Λ i ^ 2)
     (fun i _ => sq_nonneg (Λ i)) (fun i _ x => hsup i x)
 
 omit [CompactSpace M] in

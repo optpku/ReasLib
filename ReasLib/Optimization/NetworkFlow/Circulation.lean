@@ -90,35 +90,17 @@ public theorem IsSimpleCircuit.sum_tail_eq_sum_head
     _ = ∑ v ∈ C.image head, f v := by rw [htail_image, hhead_image]
     _ = ∑ a ∈ C, f (head a) := Finset.sum_image hhead_inj
 
-/-- The outgoing flow of the characteristic vector of `C` equals the number of arcs
-of `C` leaving the given vertex. -/
-public theorem outgoing_circuitCharacteristicVector_eq_arcCount
-    {V A : Type*} [Fintype A] (tail : A → V) (C : Finset A) (v : V) :
-    outgoing tail (circuitCharacteristicVector C) v = (outgoingArcCount tail C v : ℝ) := by
+/-- The characteristic vector of a circuit counts its arcs at the specified endpoint. -/
+public theorem flowAt_circuitCharacteristicVector
+    {V A : Type*} [Fintype A] (endpoint : A → V) (C : Finset A) (v : V) :
+    flowAt endpoint (circuitCharacteristicVector C) v = (arcCountAt endpoint C v : ℝ) := by
   classical
   have hsupp : ∀ a, a ∉ C → circuitCharacteristicVector C a = 0 := by
     intro a ha
     simp [circuitCharacteristicVector_apply, ha]
-  rw [outgoing_eq_sum_filter_of_eq_zero_offSupport hsupp, outgoingArcCount_eq_card_filter]
+  rw [flowAt_eq_sum_filter_of_eq_zero_offSupport hsupp, arcCountAt_eq_card_filter]
   calc
-    _ = ∑ _a ∈ C.filter (fun a ↦ tail a = v), (1 : ℝ) := by
-      apply Finset.sum_congr rfl
-      intro a ha
-      simp [circuitCharacteristicVector_apply, (Finset.mem_filter.mp ha).1]
-    _ = _ := by simp
-
-/-- The incoming flow of the characteristic vector of `C` equals the number of arcs
-of `C` entering the given vertex. -/
-public theorem incoming_circuitCharacteristicVector_eq_arcCount
-    {V A : Type*} [Fintype A] (head : A → V) (C : Finset A) (v : V) :
-    incoming head (circuitCharacteristicVector C) v = (incomingArcCount head C v : ℝ) := by
-  classical
-  have hsupp : ∀ a, a ∉ C → circuitCharacteristicVector C a = 0 := by
-    intro a ha
-    simp [circuitCharacteristicVector_apply, ha]
-  rw [incoming_eq_sum_filter_of_eq_zero_offSupport hsupp, incomingArcCount_eq_card_filter]
-  calc
-    _ = ∑ _a ∈ C.filter (fun a ↦ head a = v), (1 : ℝ) := by
+    _ = ∑ _a ∈ C.filter (fun a ↦ endpoint a = v), (1 : ℝ) := by
       apply Finset.sum_congr rfl
       intro a ha
       simp [circuitCharacteristicVector_apply, (Finset.mem_filter.mp ha).1]
@@ -147,8 +129,8 @@ public theorem circuitCharacteristicVector_mem_circulationCone
     have hsupp : ∀ a, a ∉ C → circuitCharacteristicVector C a = 0 := by
       intro a ha
       simp [circuitCharacteristicVector_apply, ha]
-    rw [incoming_eq_sum_filter_of_eq_zero_offSupport hsupp,
-      outgoing_eq_sum_filter_of_eq_zero_offSupport hsupp]
+    rw [flowAt_eq_sum_filter_of_eq_zero_offSupport hsupp,
+      flowAt_eq_sum_filter_of_eq_zero_offSupport hsupp]
     have hsubset_in : C.filter (fun a ↦ head a = v) ⊆ C := by
       intro a ha
       exact (Finset.mem_filter.mp ha).1
@@ -175,7 +157,7 @@ public theorem circuitCharacteristicVector_mem_circulationCone
         _ = _ := by simp
     rw [hsum_in, hsum_out]
     have hbalanced := hC.balanced v
-    rw [incomingArcCount_eq_card_filter, outgoingArcCount_eq_card_filter] at hbalanced
+    rw [arcCountAt_eq_card_filter, arcCountAt_eq_card_filter] at hbalanced
     exact congrArg (fun n : ℕ ↦ (n : ℝ)) hbalanced
   · intro a
     by_cases ha : a ∈ C
@@ -193,32 +175,32 @@ public theorem eq_nonneg_smul_circuitCharacteristicVector_of_support
   rw [mem_circulationCone_iff, isCirculation_iff] at hx
   rcases hx with ⟨hflow, hnonneg⟩
   have hout {v : V} (hv : v ∈ circuitVertexSet tail head C) {a : A}
-      (ha : a ∈ C) (htail : tail a = v) : outgoing tail x v = x a := by
+      (ha : a ∈ C) (htail : tail a = v) : flowAt tail x v = x a := by
     rcases hC.existsUnique_outgoingArc v hv with ⟨b, _, hb⟩
     have hfiber : C.filter (fun e ↦ tail e = v) = {a} := by
       ext e
       rw [Finset.mem_filter, Finset.mem_singleton]
       exact ⟨fun he ↦ (hb e he).trans (hb a ⟨ha, htail⟩).symm,
         fun he ↦ he.symm ▸ ⟨ha, htail⟩⟩
-    rw [outgoing_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
+    rw [flowAt_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
   have hin {v : V} (hv : v ∈ circuitVertexSet tail head C) {a : A}
-      (ha : a ∈ C) (hhead : head a = v) : incoming head x v = x a := by
+      (ha : a ∈ C) (hhead : head a = v) : flowAt head x v = x a := by
     rcases hC.existsUnique_incomingArc v hv with ⟨b, _, hb⟩
     have hfiber : C.filter (fun e ↦ head e = v) = {a} := by
       ext e
       rw [Finset.mem_filter, Finset.mem_singleton]
       exact ⟨fun he ↦ (hb e he).trans (hb a ⟨ha, hhead⟩).symm,
         fun he ↦ he.symm ▸ ⟨ha, hhead⟩⟩
-    rw [incoming_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
+    rw [flowAt_eq_sum_filter_of_eq_zero_offSupport hsupp, hfiber, Finset.sum_singleton]
   let G := (arcInducedDigraph tail head C).toSimpleGraphInclusive.induce
     (circuitVertexSet tail head C)
   -- Conservation makes outgoing flow agree at the endpoints of each circuit arc.
   have hstep {u v : circuitVertexSet tail head C} {a : A}
       (ha : a ∈ C) (htail : tail a = u.1) (hhead : head a = v.1) :
-      outgoing tail x u.1 = outgoing tail x v.1 :=
+      flowAt tail x u.1 = flowAt tail x v.1 :=
     (hout u.2 ha htail).trans ((hin v.2 ha hhead).symm.trans (hflow v.1))
   have hadj {u v : circuitVertexSet tail head C} (huv : G.Adj u v) :
-      outgoing tail x u.1 = outgoing tail x v.1 := by
+      flowAt tail x u.1 = flowAt tail x v.1 := by
     dsimp only [G] at huv
     rw [SimpleGraph.induce_adj, Digraph.toSimpleGraphInclusive, SimpleGraph.fromRel_adj] at huv
     rcases huv with ⟨_, huv | huv⟩
@@ -227,7 +209,7 @@ public theorem eq_nonneg_smul_circuitCharacteristicVector_of_support
     · rcases (arcInducedDigraph_adj_iff tail head C v.1 u.1).mp huv with ⟨a, ha, ht, hh⟩
       exact (hstep (u := v) (v := u) ha ht hh).symm
   have hwalk {u v : circuitVertexSet tail head C} (p : G.Walk u v) :
-      outgoing tail x u.1 = outgoing tail x v.1 := by
+      flowAt tail x u.1 = flowAt tail x v.1 := by
     induction p with
     | nil => rfl
     | cons h _ ih => exact (hadj h).trans ih
@@ -254,12 +236,12 @@ public theorem smul_mem_circulationCone
   refine ⟨?_, ?_⟩
   · intro v
     calc
-      incoming head (μ • x) v = μ * incoming head x v := by
-        simp [incoming_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
-      _ = μ * outgoing tail x v := by
+      flowAt head (μ • x) v = μ * flowAt head x v := by
+        simp [flowAt_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      _ = μ * flowAt tail x v := by
         rw [hflow v]
-      _ = outgoing tail (μ • x) v := by
-        simp [outgoing_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      _ = flowAt tail (μ • x) v := by
+        simp [flowAt_def, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
   · intro a
     simpa [Pi.smul_apply, smul_eq_mul] using mul_nonneg hμ (hnonneg a)
 
@@ -563,10 +545,7 @@ private theorem exists_supportWalk_of_directedWalk
       have hq' : ∀ x, x ∈ q'.support ↔ x ∈ walkVerticesFrom head (head a) p := by
         intro x
         have hsupport : q'.support = q.support := by
-          simpa [q'] using
-            (SimpleGraph.Walk.support_mapLe_eq_support
-              (p := q)
-              (h := supportGraph_mono (tail := tail) (head := head) hsubset))
+          simp [q']
         rw [hsupport]
         exact hq x
       by_cases hloop : u = head a
@@ -727,7 +706,7 @@ private theorem incomingArcCount_one_of_closedWalk_tailNodup
     (hc_ne : c ≠ []) (hc_walk : IsDirectedWalkFromTo tail head w w c)
     (hc_nodup : (walkVerticesFrom head w c).tail.Nodup) :
     ∀ v ∈ circuitVertexSet tail head (@List.toFinset A (Classical.decEq A) c),
-      incomingArcCount head (@List.toFinset A (Classical.decEq A) c) v = 1 := by
+      arcCountAt head (@List.toFinset A (Classical.decEq A) c) v = 1 := by
   classical
   intro v hv
   have hheadNodup : (c.map head).Nodup := by
@@ -744,7 +723,7 @@ private theorem incomingArcCount_one_of_closedWalk_tailNodup
       exact ⟨b, List.mem_toFinset.mpr hb, rfl⟩
     · exact ⟨a, haC, hhead⟩
   rcases hexists with ⟨a, haC, hheada⟩
-  rw [incomingArcCount_eq_card_filter, Finset.card_eq_one]
+  rw [arcCountAt_eq_card_filter, Finset.card_eq_one]
   refine ⟨a, ?_⟩
   ext b
   constructor
@@ -766,7 +745,7 @@ private theorem outgoingArcCount_one_of_closedWalk_tailNodup
     (hc_ne : c ≠ []) (hc_walk : IsDirectedWalkFromTo tail head w w c)
     (hc_nodup : (walkVerticesFrom head w c).tail.Nodup) :
     ∀ v ∈ circuitVertexSet tail head (@List.toFinset A (Classical.decEq A) c),
-      outgoingArcCount tail (@List.toFinset A (Classical.decEq A) c) v = 1 := by
+      arcCountAt tail (@List.toFinset A (Classical.decEq A) c) v = 1 := by
   classical
   intro v hv
   have htailNodup : (c.map tail).Nodup :=
@@ -783,7 +762,7 @@ private theorem outgoingArcCount_one_of_closedWalk_tailNodup
       rcases List.mem_map.mp htail_mem with ⟨b, hb, rfl⟩
       exact ⟨b, List.mem_toFinset.mpr hb, rfl⟩
   rcases hexists with ⟨a, haC, htaila⟩
-  rw [outgoingArcCount_eq_card_filter, Finset.card_eq_one]
+  rw [arcCountAt_eq_card_filter, Finset.card_eq_one]
   refine ⟨a, ?_⟩
   ext b
   constructor
@@ -823,22 +802,22 @@ private theorem exists_positive_outgoing_arc_of_positive_incoming_circulation
     (hz : IsCirculation tail head z) {v : V}
     (hin : ∃ a, head a = v ∧ 0 < z a) :
     ∃ a, tail a = v ∧ 0 < z a := by
-  have hin_pos : 0 < incoming head z v := by
+  have hin_pos : 0 < flowAt head z v := by
     rcases hin with ⟨a, ha, hza⟩
-    rw [incoming_def]
-    have ha_mem : a ∈ incomingArcs head v := by
+    rw [flowAt_def]
+    have ha_mem : a ∈ arcsAt head v := by
       simp [ha]
     have hle :
-        z a ≤ Finset.sum (incomingArcs head v) z := by
+        z a ≤ Finset.sum (arcsAt head v) z := by
       exact Finset.single_le_sum (fun b hb ↦ hz.nonneg b) ha_mem
     exact lt_of_lt_of_le hza hle
-  have hout_pos : 0 < outgoing tail z v := by
+  have hout_pos : 0 < flowAt tail z v := by
     rw [← hz.flow_conservation v]
     exact hin_pos
-  rw [outgoing_def] at hout_pos
+  rw [flowAt_def] at hout_pos
   rcases (Finset.sum_pos_iff_of_nonneg (fun a _ ↦ hz.nonneg a)).mp hout_pos with
     ⟨a, ha, hza⟩
-  exact ⟨a, mem_outgoingArcs_iff.mp ha, hza⟩
+  exact ⟨a, mem_arcsAt_iff.mp ha, hza⟩
 
 /-- A circulation with a positive arc contains a positive closed walk whose internal visited
 vertices are pairwise distinct. -/
@@ -927,9 +906,11 @@ private theorem positiveSupportClosedWalk_of_circulation
         simp at hle
       exact False.elim this
 
+end
+
 /-- Every nonzero circulation contains a simple circuit inside its positive support. -/
-private theorem exists_simpleCircuit_subset_positiveSupport
-    [Fintype A] {tail head : A → V} {x : A → ℝ}
+public theorem existsSimpleCircuitSubsetPositiveSupport
+    {V A : Type*} [Fintype A] {tail head : A → V} {x : A → ℝ}
     (hx : x ∈ circulationCone tail head) (hx_ne : x ≠ 0) :
     ∃ C : Finset A, IsSimpleCircuit tail head C ∧ ∀ a ∈ C, 0 < x a := by
   classical
@@ -953,44 +934,17 @@ private theorem exists_simpleCircuit_subset_positiveSupport
   intro a haC
   exact hc_pos a haC
 
-end
-
-/-- Every nonzero circulation contains a simple circuit inside its positive support. -/
-public theorem existsSimpleCircuitSubsetPositiveSupport
-    {V A : Type*} [Fintype A] {tail head : A → V} {x : A → ℝ}
-    (hx : x ∈ circulationCone tail head) (hx_ne : x ≠ 0) :
-    ∃ C : Finset A, IsSimpleCircuit tail head C ∧ ∀ a ∈ C, 0 < x a := by
-  classical
-  exact exists_simpleCircuit_subset_positiveSupport hx hx_ne
-
-/-- Summing incoming flow over all vertices counts each arc exactly once. -/
-public theorem sum_incoming_eq_total
+/-- Summing flow at either choice of endpoint over all vertices counts each arc once. -/
+public theorem sum_flowAt
     {V A : Type*} [Fintype V] [Fintype A]
-    (head : A → V) (x : A → ℝ) :
-    (∑ v : V, incoming head x v) = ∑ a : A, x a := by
+    (endpoint : A → V) (x : A → ℝ) :
+    (∑ v : V, flowAt endpoint x v) = ∑ a : A, x a := by
   classical
-  -- Each arc contributes to the incoming sum exactly at its head.
-  change (∑ v : V, (Finset.univ.filter fun a ↦ head a = v).sum x) = ∑ a : A, x a
+  -- Each arc contributes to the sum exactly at its chosen endpoint.
+  change (∑ v : V, (Finset.univ.filter fun a ↦ endpoint a = v).sum x) = ∑ a : A, x a
   calc
-    (∑ v : V, (Finset.univ.filter fun a ↦ head a = v).sum x)
-        = ∑ a : A, ∑ v : V, if head a = v then x a else 0 := by
-            simp [Finset.sum_comm, Finset.sum_filter]
-    _ = ∑ a : A, x a := by
-          refine Finset.sum_congr rfl ?_
-          intro a ha
-          simp
-
-/-- Summing outgoing flow over all vertices counts each arc exactly once. -/
-public theorem sum_outgoing_eq_total
-    {V A : Type*} [Fintype V] [Fintype A]
-    (tail : A → V) (x : A → ℝ) :
-    (∑ v : V, outgoing tail x v) = ∑ a : A, x a := by
-  classical
-  -- Each arc contributes to the outgoing sum exactly at its tail.
-  change (∑ v : V, (Finset.univ.filter fun a ↦ tail a = v).sum x) = ∑ a : A, x a
-  calc
-    (∑ v : V, (Finset.univ.filter fun a ↦ tail a = v).sum x)
-        = ∑ a : A, ∑ v : V, if tail a = v then x a else 0 := by
+    (∑ v : V, (Finset.univ.filter fun a ↦ endpoint a = v).sum x)
+        = ∑ a : A, ∑ v : V, if endpoint a = v then x a else 0 := by
             simp [Finset.sum_comm, Finset.sum_filter]
     _ = ∑ a : A, x a := by
           refine Finset.sum_congr rfl ?_
@@ -1001,44 +955,44 @@ public theorem sum_outgoing_eq_total
 public theorem balance_at_root_of_balance_off_root
     {A : Type*} [Fintype A]
     {n : ℕ} (root : Fin n) (tail head : A → Fin n) (u : A → ℝ)
-    (hbal : ∀ v : {v : Fin n // v ≠ root}, incoming head u v.1 = outgoing tail u v.1) :
-    incoming head u root = outgoing tail u root := by
+    (hbal : ∀ v : {v : Fin n // v ≠ root}, flowAt head u v.1 = flowAt tail u v.1) :
+    flowAt head u root = flowAt tail u root := by
   classical
-  have hin_total : (∑ v : Fin n, incoming head u v) = ∑ a : A, u a :=
-    sum_incoming_eq_total head u
-  have hout_total : (∑ v : Fin n, outgoing tail u v) = ∑ a : A, u a :=
-    sum_outgoing_eq_total tail u
+  have hin_total : (∑ v : Fin n, flowAt head u v) = ∑ a : A, u a :=
+    sum_flowAt head u
+  have hout_total : (∑ v : Fin n, flowAt tail u v) = ∑ a : A, u a :=
+    sum_flowAt tail u
   have hin_split :=
     Fintype.sum_subtype_add_sum_subtype (p := fun v : Fin n ↦ v = root)
-      (fun v : Fin n ↦ incoming head u v)
+      (fun v : Fin n ↦ flowAt head u v)
   have hout_split :=
     Fintype.sum_subtype_add_sum_subtype (p := fun v : Fin n ↦ v = root)
-      (fun v : Fin n ↦ outgoing tail u v)
+      (fun v : Fin n ↦ flowAt tail u v)
   have hroot (v : {v : Fin n // v = root}) : (v : Fin n) = root := v.property
   rw [hin_total] at hin_split
   rw [hout_total] at hout_split
   have hin_split' :
-      incoming head u root +
-        ∑ v : {v : Fin n // v ≠ root}, incoming head u v.1 = ∑ a : A, u a := by
+      flowAt head u root +
+        ∑ v : {v : Fin n // v ≠ root}, flowAt head u v.1 = ∑ a : A, u a := by
     simpa [hroot] using hin_split
   have hout_split' :
-      outgoing tail u root +
-        ∑ v : {v : Fin n // v ≠ root}, outgoing tail u v.1 = ∑ a : A, u a := by
+      flowAt tail u root +
+        ∑ v : {v : Fin n // v ≠ root}, flowAt tail u v.1 = ∑ a : A, u a := by
     simpa [hroot] using hout_split
   have hnonroot :
-      ∑ v : {v : Fin n // v ≠ root}, incoming head u v.1 =
-        ∑ v : {v : Fin n // v ≠ root}, outgoing tail u v.1 := by
+      ∑ v : {v : Fin n // v ≠ root}, flowAt head u v.1 =
+        ∑ v : {v : Fin n // v ≠ root}, flowAt tail u v.1 := by
     refine Finset.sum_congr rfl ?_
     intro v hv
     exact hbal v
   calc
-    incoming head u root = ∑ a : A, u a -
-        ∑ v : {v : Fin n // v ≠ root}, incoming head u v.1 := by
+    flowAt head u root = ∑ a : A, u a -
+        ∑ v : {v : Fin n // v ≠ root}, flowAt head u v.1 := by
           linarith [hin_split']
     _ = ∑ a : A, u a -
-        ∑ v : {v : Fin n // v ≠ root}, outgoing tail u v.1 := by
+        ∑ v : {v : Fin n // v ≠ root}, flowAt tail u v.1 := by
           rw [hnonroot]
-    _ = outgoing tail u root := by
+    _ = flowAt tail u root := by
           linarith [hout_split']
 
 /-- A simple circuit has as many arcs as incident vertices. -/
@@ -1128,12 +1082,12 @@ public theorem exists_circuit_subtraction_of_ne_zero
     refine ⟨?_, ?_⟩
     · intro v
       calc
-        incoming head y v = incoming head x v - incoming head z v := by
-          simp [y, NetworkFlow.incoming_def, Finset.sum_sub_distrib]
-        _ = outgoing tail x v - outgoing tail z v := by
+        flowAt head y v = flowAt head x v - flowAt head z v := by
+          simp [y, NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
+        _ = flowAt tail x v - flowAt tail z v := by
           simp only [hx_circ.flow_conservation v, hz_circ.flow_conservation v]
-        _ = outgoing tail y v := by
-          simp [y, NetworkFlow.outgoing_def, Finset.sum_sub_distrib]
+        _ = flowAt tail y v := by
+          simp [y, NetworkFlow.flowAt_def, Finset.sum_sub_distrib]
     · intro a
       by_cases ha : a ∈ C
       · have hsub_nonneg : 0 ≤ x a - μ := sub_nonneg.mpr (hμ_le a ha)

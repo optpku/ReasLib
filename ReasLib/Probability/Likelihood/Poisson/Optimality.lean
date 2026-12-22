@@ -129,10 +129,9 @@ private theorem scaledSinglePerturb_mem_logLikelihoodConstraintSet
                               refine Finset.sum_congr rfl fun i _ ↦ ?_
                               have hsingle :
                                   K.mulVec (EuclideanSpace.single j (1 : ℝ)).ofLp i = K i j := by
-                                simpa [Matrix.col_apply] using
-                                  congrArg (fun v : Fin m → ℝ ↦ v i) (Matrix.mulVec_single_one K j)
+                                simp [Matrix.col_apply]
                               rw [Matrix.mulVec_smul]
-                              simp [Pi.smul_apply, hsingle, mul_comm]
+                              simp [Pi.smul_apply]
                       _ = t * ∑ i : Fin m, K i j := by
                             rw [Finset.mul_sum]
               _ = ∑ i : Fin m, d i + t * RichardsonLucy.columnSum K j := by

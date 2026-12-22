@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.NumberTheory.Padics.RingHoms
+public import ReasLib.NumberTheory.Padics.Reduction
 public import ReasLib.RingTheory.Localization.AtPrime.Int
 
 /-!
@@ -49,12 +50,6 @@ instance instAlgebraLocalizationAtPrime (p : ℕ) [Fact p.Prime] :
     Algebra (Int.LocalizationAtPrime p) ℤ_[p] :=
   (fromLocalization p).toAlgebra
 
-/-- Reduction `ℤ_[p] → ZMod p` is the structure map of an algebra. -/
-instance instAlgebraZMod (p : ℕ) [Fact p.Prime] : Algebra ℤ_[p] (ZMod p) :=
-  PadicInt.toZMod.toAlgebra
-
-/-- The algebra map `ℤ_[p] → ZMod p` is `PadicInt.toZMod`. -/
-theorem algebraMap_toZMod (p : ℕ) [Fact p.Prime] :
-    algebraMap ℤ_[p] (ZMod p) = PadicInt.toZMod := rfl
+attribute [instance] instAlgebraZMod
 
 end PadicInt

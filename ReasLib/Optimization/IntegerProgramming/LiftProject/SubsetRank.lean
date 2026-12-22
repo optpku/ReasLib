@@ -486,7 +486,7 @@ private lemma binaryPrefixHull_inter_coordinateOne
     have hxi :
         x (Fin.castLE hp i) = 0 ∨ x (Fin.castLE hp i) = 1 :=
       (mem_binary_prefix_points_on_subset_iff hp P L x).mp hx |>.2 i hi
-    rcases hxi with hxi | hxi <;> simpa [πi, LinearMap.proj_apply, hxi]
+    rcases hxi with hxi | hxi <;> simp [πi, hxi]
   -- The upper boundary slice is handled by the same owner theorem at level `1`.
   calc
     convexHull ℝ (binary_prefix_points_on_subset hp P L) ∩
@@ -961,7 +961,7 @@ private lemma binaryPrefixHull_predecessorFamilyStep
   let B := convexHull ℝ (binary_prefix_points_on_subset hp P L)
   refine Set.Subset.antisymm ?_ ?_
   · intro x hx
-    have hLpos : 0 < L.card := by simpa [hL]
+    have hLpos : 0 < L.card := by simp [hL]
     obtain ⟨i, hi⟩ := Finset.card_pos.mp hLpos
     have hxAll :
         ∀ j : {j : Fin p // j ∈ L},
@@ -1011,10 +1011,10 @@ private lemma coordinateLiftProjectHull_inter_coordinateZero
     intro x hx
     rcases hx with hx | hx
     · have hxi0 : x i = 0 := by simpa using hx.2
-      have hxi_nonneg : 0 ≤ x i := by simpa [hxi0]
+      have hxi_nonneg : 0 ≤ x i := by simp [hxi0]
       simpa [πi, LinearMap.proj_apply] using neg_nonpos.mpr hxi_nonneg
     · have hxi1 : x i = 1 := by simpa using hx.2
-      have hxi_nonneg : 0 ≤ x i := by simpa [hxi1]
+      have hxi_nonneg : 0 ≤ x i := by simp [hxi1]
       simpa [πi, LinearMap.proj_apply] using neg_nonpos.mpr hxi_nonneg
   -- Reduce the slice to a hyperplane section of the generating boundary union.
   calc
@@ -1060,10 +1060,10 @@ private lemma coordinateLiftProjectHull_inter_coordinateOne
     intro x hx
     rcases hx with hx | hx
     · have hxi0 : x i = 0 := by simpa using hx.2
-      have hxi_le_one : x i ≤ 1 := by simpa [hxi0]
+      have hxi_le_one : x i ≤ 1 := by simp [hxi0]
       simpa [πi, LinearMap.proj_apply] using hxi_le_one
     · have hxi1 : x i = 1 := by simpa using hx.2
-      have hxi_le_one : x i ≤ 1 := by simpa [hxi1]
+      have hxi_le_one : x i ≤ 1 := by simp [hxi1]
       simpa [πi, LinearMap.proj_apply] using hxi_le_one
   -- The upper boundary slice is handled by the same hyperplane-section theorem at level `1`.
   calc

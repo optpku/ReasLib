@@ -28,7 +28,7 @@ theorem continuousOn_driftKernel_apply {S : Set ℝ} {H : ℝ → ι → E →L[
     (hB : ∀ i, Continuous (B i)) :
     ContinuousOn (fun p : ℝ × ℝ × E => (-∑ i, (H p.1 i).comp (B i p.2.1)) p.2.2)
       (S ×ˢ univ) := by
-  simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.sum_apply,
+  simp only [neg_apply, sum_apply,
     ContinuousLinearMap.comp_apply]
   apply ContinuousOn.neg
   apply continuousOn_finsetSum
@@ -44,7 +44,7 @@ theorem norm_driftKernel_apply_le {H B : ι → E →L[ℝ] E} {c b : ι → ℝ
     (hH : ∀ i x, ‖H i x‖ ≤ c i * d * ‖x‖)
     (hB : ∀ i x, ‖B i x‖ ≤ b i * ‖x‖) (x : E) :
     ‖(-∑ i, (H i).comp (B i)) x‖ ≤ (∑ i, c i * b i) * d * ‖x‖ := by
-  simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.sum_apply,
+  simp only [neg_apply, sum_apply,
     ContinuousLinearMap.comp_apply, norm_neg, Finset.sum_mul]
   apply (norm_sum_le _ _).trans
   apply Finset.sum_le_sum

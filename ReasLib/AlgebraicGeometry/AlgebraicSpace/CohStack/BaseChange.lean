@@ -12,9 +12,11 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.CohStack.Fiber
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.FinitePresentation
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Flat
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Fppf.Big
+public import Mathlib.AlgebraicGeometry.Sites.Fpqc
+public import Mathlib.CategoryTheory.Sites.Over
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Smooth.Big
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Syntomic.Affine
 public import ReasLib.AlgebraicGeometry.Scheme.ZariskiSite.Pullback
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.Support
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Stalk
@@ -63,20 +65,20 @@ variable {S : Scheme.{u}} {X B B' : AlgebraicSpace S}
 
 /-- The canonical identification `(X ×_B B') ×_{B'} T ≅ X ×_B T`. -/
 @[expose]
-def fiberIso (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemesOver B') :
+def fiberIso (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemeOver B') :
     fiber (pullback.snd f g) σ ≅ fiber f ((CostructuredArrow.map g).obj σ) :=
   pullbackLeftPullbackSndIso f g σ.hom
 
 /-- The first projection of `fiberIso.hom` is the composite of the projections to `X`. -/
 @[expose]
-def fiberIso_fst (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemesOver B') :
+def fiberIso_fst (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemeOver B') :
     (fiberIso f g σ).hom ≫ pullback.fst f ((CostructuredArrow.map g).obj σ).hom =
       pullback.fst (pullback.snd f g) σ.hom ≫ pullback.fst f g :=
   pullbackLeftPullbackSndIso_hom_fst f g σ.hom
 
 /-- The second projection of `fiberIso.hom` recovers the projection to `T`. -/
 @[expose]
-def fiberIso_snd (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemesOver B') :
+def fiberIso_snd (f : X ⟶ B) (g : B' ⟶ B) (σ : SchemeOver B') :
     (fiberIso f g σ).hom ≫ pullback.snd f ((CostructuredArrow.map g).obj σ).hom =
       pullback.snd (pullback.snd f g) σ.hom :=
   pullbackLeftPullbackSndIso_hom_snd f g σ.hom

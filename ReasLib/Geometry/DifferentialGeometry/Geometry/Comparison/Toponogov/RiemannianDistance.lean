@@ -33,27 +33,11 @@ theorem riemannianDistance_nonneg (g : SmoothRiemannianMetric I M)
     (x y : M) : 0 ≤ riemannianDistance (I := I) g x y :=
   ENNReal.toReal_nonneg
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-alias riemannianEDistOf_comm := _root_.DifferentialGeometry.riemannianEDistOf_comm
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-alias riemannianEDistOf_triangle := _root_.DifferentialGeometry.riemannianEDistOf_triangle
-
 @[simp] theorem riemannianDistance_self (g : SmoothRiemannianMetric I M)
     (x : M) : riemannianDistance (I := I) g x x = 0 := by
   unfold riemannianDistance
   rw [riemannianEDistOf_self]
   rfl
-
-
-theorem riemannianDistance_comm (g : SmoothRiemannianMetric I M)
-    (x y : M) :
-    riemannianDistance (I := I) g x y =
-      riemannianDistance (I := I) g y x := by
-  unfold riemannianDistance
-  exact congrArg ENNReal.toReal (riemannianEDistOf_comm (I := I) g x y)
 
 theorem riemannianDistance_triangle (g : SmoothRiemannianMetric I M)
     {x y z : M}
@@ -65,7 +49,7 @@ theorem riemannianDistance_triangle (g : SmoothRiemannianMetric I M)
   unfold riemannianDistance
   rw [← ENNReal.toReal_add hxy hyz]
   exact ENNReal.toReal_mono ((ENNReal.add_ne_top).2 ⟨hxy, hyz⟩)
-    (riemannianEDistOf_triangle (I := I) g x y z)
+    (DifferentialGeometry.riemannianEDistOf_triangle (I := I) g x y z)
 
 theorem riemannianComparisonAngle_sideInequalities
     (g : SmoothRiemannianMetric I M) (x o y : M)
@@ -79,10 +63,10 @@ theorem riemannianComparisonAngle_sideInequalities
         riemannianDistance (I := I) g o x +
           riemannianDistance (I := I) g o y := by
   have hxo : riemannianEDistOf (I := I) g x o ≠ ⊤ := by
-    rw [riemannianEDistOf_comm (I := I) g x o]
+    rw [DifferentialGeometry.riemannianEDistOf_comm (I := I) g x o]
     exact hox
   have hyx : riemannianEDistOf (I := I) g y x ≠ ⊤ := by
-    rw [riemannianEDistOf_comm (I := I) g y x]
+    rw [DifferentialGeometry.riemannianEDistOf_comm (I := I) g y x]
     exact hxy
   have hleft := riemannianDistance_triangle (I := I) g hoy hyx
   have hright := riemannianDistance_triangle (I := I) g hox hxy
@@ -164,7 +148,7 @@ def RealizedMinimizingConnector.reverse
     simp only [curveVelocity, neg_one_smul, map_neg, neg_apply, neg_neg]
     convert c.unitSpeed ((-1 : ℝ) * t + c.length) htime using 1
   realizes := by
-    rw [riemannianEDistOf_comm (I := I) g q p]
+    rw [DifferentialGeometry.riemannianEDistOf_comm (I := I) g q p]
     exact c.realizes
 
 end Connectors

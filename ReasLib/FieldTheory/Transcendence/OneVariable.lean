@@ -45,7 +45,7 @@ theorem ratFuncTrdegEqOne (k : Type u) [Field k] :
     Algebra.trdeg k (RatFunc k) = 1 := by
   let e : RatFunc k ≃ₐ[k] FractionRing (Polynomial k) := RatFunc.toFractionRingAlgEquiv k k
   -- Local instance justification (proof-local temporary data): the fraction field is algebraic over the polynomial ring when computing the tower's transcendence degree.
-  letI : Algebra.IsAlgebraic (Polynomial k) (FractionRing (Polynomial k)) := by
+  let : Algebra.IsAlgebraic (Polynomial k) (FractionRing (Polynomial k)) := by
     exact (IsFractionRing.comap_isAlgebraic_iff (A := Polynomial k)
       (K := FractionRing (Polynomial k)) (C := FractionRing (Polynomial k))).2 inferInstance
   have hfrac : Algebra.trdeg (Polynomial k) (FractionRing (Polynomial k)) = 0 := by
@@ -66,7 +66,7 @@ theorem trdegEqOneOfFiniteDimensionalOverRatFunc
     [FiniteDimensional (RatFunc k) K] :
     Algebra.trdeg k K = 1 := by
   -- Local instance justification (proof-local temporary data): finite dimensionality makes the upper layer algebraic, so it contributes zero transcendence degree.
-  letI : Algebra.IsAlgebraic (RatFunc k) K := Algebra.IsAlgebraic.of_finite (RatFunc k) K
+  let : Algebra.IsAlgebraic (RatFunc k) K := Algebra.IsAlgebraic.of_finite (RatFunc k) K
   have htop : Algebra.trdeg (RatFunc k) K = 0 := by
     simpa using (trdeg_eq_zero : Algebra.trdeg (RatFunc k) K = 0)
   have hsum := lift_trdeg_add_eq k (RatFunc k) K
@@ -93,7 +93,7 @@ theorem trdegEqOneOfTranscendentalIsAlgebraicOverAdjoinSimple
   have halg' : Algebra.IsAlgebraic (Algebra.adjoin k (Set.range x)) K := by
     exact IntermediateField.isAlgebraic_adjoin_iff_top.mp halgField
   -- Local instance justification (proof-local temporary data): this is the algebraicity witness required by the transcendence-basis constructor for the singleton family.
-  letI : Algebra.IsAlgebraic (Algebra.adjoin k (Set.range x)) K := halg'
+  let : Algebra.IsAlgebraic (Algebra.adjoin k (Set.range x)) K := halg'
   have hbasis : IsTranscendenceBasis k x := by
     refine AlgebraicIndependent.isTranscendenceBasis_of_trdeg_le_of_finite
       (R := k) (A := K) (ι := ULift.{v} (Fin 1)) (x := x) hx ?_
@@ -142,7 +142,7 @@ theorem existsNotMemRangeAlgebraMapOfTrdegEqOne
       exact isAlgebraic_algebraMap (A := K) c⟩
   have hzero : Algebra.trdeg k K = 0 := by
     -- Local instance justification (proof-local temporary data): the assumed surjectivity of the base map makes the whole extension algebraic.
-    letI : Algebra.IsAlgebraic k K := h_alg
+    let : Algebra.IsAlgebraic k K := h_alg
     simpa using (trdeg_eq_zero : Algebra.trdeg k K = 0)
   rw [htrdeg] at hzero
   exact one_ne_zero hzero

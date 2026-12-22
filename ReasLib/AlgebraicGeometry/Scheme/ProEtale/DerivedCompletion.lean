@@ -153,9 +153,9 @@ variable [∀ U : C, Abelian (Sheaf (J.over U) (ModuleCat.{w} Λ))]
 /-- The completed-constant functor preserves zero morphisms. -/
 instance constantAdicCompletionFunctor_preservesZeroMorphisms :
     (constantAdicCompletionFunctor J I).PreservesZeroMorphisms := by
-  letI : (presheafToSheaf J (ModuleCat.{w} Λ)).PreservesZeroMorphisms :=
+  let : (presheafToSheaf J (ModuleCat.{w} Λ)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_isLeftAdjoint _
-  letI : (constantSheaf J (ModuleCat.{w} Λ)).PreservesZeroMorphisms :=
+  let : (constantSheaf J (ModuleCat.{w} Λ)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_comp (Functor.const Cᵒᵖ) _
   refine ⟨?_⟩
   intro M N

@@ -81,8 +81,8 @@ comparison coefficient plus the multiplier–primal coefficient divided by the s
 theorem residualComparisonConstant_def (h : EqualityConstrained.Regularity f c)
     (delta beta rho multiplierBound : ℝ) :
     residualComparisonConstant h delta beta rho multiplierBound =
-      Uncorrected.primalComparisonConstant h delta beta rho multiplierBound ^ 2 +
-        Uncorrected.multiplierPrimalConstant h delta beta rho multiplierBound / rho ^ 2 := rfl
+      LALM.primalComparisonConstant h delta beta rho multiplierBound ^ 2 +
+        LALM.multiplierPrimalConstant h delta beta rho multiplierBound / rho ^ 2 := rfl
 
 /-- The deterministic squared KKT-residual coefficient is nonnegative for all
 real radius, proximal, penalty, and multiplier-bound parameters. -/
@@ -90,7 +90,7 @@ theorem residualComparisonConstant_nonneg (h : EqualityConstrained.Regularity f 
     (delta beta rho multiplierBound : ℝ) :
     0 ≤ residualComparisonConstant h delta beta rho multiplierBound := by
   rw [residualComparisonConstant_def]
-  unfold Uncorrected.multiplierPrimalConstant
+  unfold LALM.multiplierPrimalConstant
   positivity
 
 namespace Run
@@ -109,7 +109,7 @@ private lemma norm_stationarity_succ_le_of_step_bound
     (hstep : ‖run.step k‖ ≤ Δ)
     (hmultiplier : ‖run.multiplier (k + 1)‖ ≤ Λ) :
     ‖KKT.stationarity f c (run.point (k + 1)) (run.multiplier (k + 1))‖ ≤
-      Uncorrected.primalComparisonConstant h Δ β ρ Λ * ‖run.step k‖ := by
+      LALM.primalComparisonConstant h Δ β ρ Λ * ‖run.step k‖ := by
   have hxCurrent : run.point k ∈ h.region :=
     hsegment (left_mem_segment ℝ _ _)
   have hxNext : run.point (k + 1) ∈ h.region :=
@@ -185,7 +185,7 @@ private lemma norm_stationarity_succ_le_of_step_bound
       ‖-β • run.step k +
           ρ •
             EqualityConstrained.constraintGradient c (run.point k) (run.error k)‖ ≤
-        Uncorrected.primalConstant h Δ β ρ * ‖run.step k‖ := by
+        LALM.primalConstant h Δ β ρ * ‖run.step k‖ := by
     calc
       ‖-β • run.step k +
           ρ •
@@ -201,8 +201,8 @@ private lemma norm_stationarity_succ_le_of_step_bound
       _ ≤ β * ‖run.step k‖ +
           ρ * h.constraintGradientBound * linearizationConstant h * Δ *
             ‖run.step k‖ := add_le_add_right herror _
-      _ = Uncorrected.primalConstant h Δ β ρ * ‖run.step k‖ := by
-        unfold Uncorrected.primalConstant
+      _ = LALM.primalConstant h Δ β ρ * ‖run.step k‖ := by
+        unfold LALM.primalConstant
         ring
   -- Apply the three termwise estimates and collect their named coefficients.
   rw [hstationarityIdentity]
@@ -235,12 +235,12 @@ private lemma norm_stationarity_succ_le_of_step_bound
           EqualityConstrained.constraintGradient c (run.point k))
             (run.multiplier (k + 1)))
       linarith
-    _ ≤ Uncorrected.primalConstant h Δ β ρ * ‖run.step k‖ +
+    _ ≤ LALM.primalConstant h Δ β ρ * ‖run.step k‖ +
         h.gradientLipschitz * ‖run.step k‖ +
         h.constraintGradientLipschitz * Λ * ‖run.step k‖ :=
       add_le_add (add_le_add hproximalError hgradientDifference) hoperatorApplied
-    _ = Uncorrected.primalComparisonConstant h Δ β ρ Λ * ‖run.step k‖ := by
-      unfold Uncorrected.primalComparisonConstant
+    _ = LALM.primalComparisonConstant h Δ β ρ Λ * ‖run.step k‖ := by
+      unfold LALM.primalComparisonConstant
       ring
 
 /-- The squared feasibility residual at the next iterate equals the squared
@@ -276,10 +276,10 @@ theorem residual_sq_le_of_step_bounds
     norm_stationarity_succ_le_of_step_bound h run Δ Λ hsegmentCurrent hstepCurrent
       hmultiplierNext
   have hcomparisonNonneg :
-      0 ≤ Uncorrected.primalComparisonConstant h Δ β ρ Λ := by
+      0 ≤ LALM.primalComparisonConstant h Δ β ρ Λ := by
     have hΔ : 0 ≤ Δ := (norm_nonneg _).trans hstepCurrent
     have hΛ : 0 ≤ Λ := (norm_nonneg _).trans hmultiplierNext
-    unfold Uncorrected.primalComparisonConstant Uncorrected.primalConstant
+    unfold LALM.primalComparisonConstant LALM.primalConstant
     exact add_nonneg
       (add_nonneg
         (add_nonneg run.beta_pos.le
@@ -290,14 +290,14 @@ theorem residual_sq_le_of_step_bounds
       (mul_nonneg h.constraintGradientLipschitz.coe_nonneg hΛ)
   have hstationaritySquare :
       ‖KKT.stationarity f c (run.point (k + 1)) (run.multiplier (k + 1))‖ ^ 2 ≤
-        Uncorrected.primalComparisonConstant h Δ β ρ Λ ^ 2 * ‖run.step k‖ ^ 2 := by
+        LALM.primalComparisonConstant h Δ β ρ Λ ^ 2 * ‖run.step k‖ ^ 2 := by
     have hsquared :=
       (sq_le_sq₀ (norm_nonneg _)
         (mul_nonneg hcomparisonNonneg (norm_nonneg _))).2 hstationarity
     simpa only [mul_pow] using hsquared
   have hstationarityExpanded :
       ‖KKT.stationarity f c (run.point (k + 1)) (run.multiplier (k + 1))‖ ^ 2 ≤
-        Uncorrected.primalComparisonConstant h Δ β ρ Λ ^ 2 *
+        LALM.primalComparisonConstant h Δ β ρ Λ ^ 2 *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) :=
     hstationaritySquare.trans
       (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (sq_nonneg _)) (sq_nonneg _))
@@ -307,16 +307,16 @@ theorem residual_sq_le_of_step_bounds
       hsegmentPrevious hstepCurrent hstepPrevious hmultiplierCurrent
   have hfeasibility :
       ‖c (run.point (k + 1))‖ ^ 2 ≤
-        Uncorrected.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
+        LALM.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by
     calc
       ‖c (run.point (k + 1))‖ ^ 2 =
           ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 / ρ ^ 2 :=
         constraint_norm_sq_eq_multiplier_increment_norm_sq_div run k
-      _ ≤ (Uncorrected.multiplierPrimalConstant h Δ β ρ Λ *
+      _ ≤ (LALM.multiplierPrimalConstant h Δ β ρ Λ *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2)) / ρ ^ 2 :=
         div_le_div_of_nonneg_right hmultiplier (sq_nonneg _)
-      _ = Uncorrected.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
+      _ = LALM.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by ring
   -- Expose the two residual components, add their estimates, and factor the sum.
   calc
@@ -325,9 +325,9 @@ theorem residual_sq_le_of_step_bounds
           ‖c (run.point (k + 1))‖ ^ 2 := by
       rw [KKT.residual_def,
         Real.sq_sqrt (add_nonneg (sq_nonneg _) (sq_nonneg _))]
-    _ ≤ Uncorrected.primalComparisonConstant h Δ β ρ Λ ^ 2 *
+    _ ≤ LALM.primalComparisonConstant h Δ β ρ Λ ^ 2 *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) +
-        Uncorrected.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
+        LALM.multiplierPrimalConstant h Δ β ρ Λ / ρ ^ 2 *
           (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) :=
       add_le_add hstationarityExpanded hfeasibility
     _ = residualComparisonConstant h Δ β ρ Λ *

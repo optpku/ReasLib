@@ -103,8 +103,9 @@ lemma Grading.IsAdaptedAt.exists_mem_besselFin {E X ι} [Field E] [CMType E] [Fi
   let P {g} (h : g ∈ intGL ι (Ô E)) : IsPrimitiveMatrix (Ô E) (submatrix (Units.inv g) id f) :=
     (mem_intGL.1 h).symm.imp (by tauto) fun H ↦ ⟨g.1.submatrix f id, fun i ↦ H (f i),
       (g.3 ▸ submatrix_one f (by aesop_cat) : (g.1 * g.inv).submatrix f f = 1)⟩
-  peel witt_Ô (P h.2) (P h'.2) (by ext; erw [h.gram_string_entry,
-    h'.gram_string_entry] <;> grind) with g n e
+  obtain ⟨g, n, e⟩ := witt_Ô (P h.2) (P h'.2) (by
+    ext; erw [h.gram_string_entry, h'.gram_string_entry] <;> grind)
+  refine ⟨g, n, ?_⟩
   refine Y.mem_besselGroup_iff_sub_one.2 (Y.indexEquiv.surjective.forall₂.2 fun _ _ _ _ ↦ ?_)
   have q {i} c : (V.ratCoordMatrixFin (x' * g * x⁻¹) * b) i (f c) = b' i (f c) := by
     simpa [submatrix_mul (e₂ := id), ratCoordMatrixFin] using! congr(((V.xFin * x').1 * $e) i _)

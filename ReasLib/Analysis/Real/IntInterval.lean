@@ -94,17 +94,21 @@ def IntInterval.sum (boxes : List IntInterval) : IntInterval :=
 /-- The zero endpoint pair converts to the rational point interval at zero for any denominator. -/
 @[simp] theorem IntInterval.toRat_zero (s : ℤ) :
     IntInterval.zero.toRat s = RatInterval.point 0 := by
-  apply congrArg₂ RatInterval.mk <;> simp [IntInterval.zero, toRat, RatInterval.point]
+  apply congrArg₂ RatInterval.mk <;> simp [IntInterval.zero]
 
 /-- Conversion at a common denominator commutes with endpointwise addition. -/
 theorem IntInterval.toRat_add (A B : IntInterval) (s : ℤ) :
     (A.add B).toRat s = (A.toRat s).add (B.toRat s) := by
-  apply congrArg₂ RatInterval.mk <;> simp [IntInterval.add, toRat, RatInterval.add, IntInterval.lower, IntInterval.upper, RatInterval.lower, RatInterval.upper, add_div]
+  apply congrArg₂ RatInterval.mk <;>
+    simp [IntInterval.add, toRat, IntInterval.lower, IntInterval.upper,
+      RatInterval.lower, RatInterval.upper, add_div]
 
 /-- Conversion commutes with interval negation for any denominator. -/
 theorem IntInterval.toRat_neg (A : IntInterval) (s : ℤ) :
     A.neg.toRat s = (A.toRat s).neg := by
-  apply congrArg₂ RatInterval.mk <;> simp [IntInterval.neg, toRat, RatInterval.neg, IntInterval.lower, IntInterval.upper, RatInterval.lower, RatInterval.upper, neg_div]
+  apply congrArg₂ RatInterval.mk <;>
+    simp [IntInterval.neg, toRat, IntInterval.lower, IntInterval.upper,
+      RatInterval.lower, RatInterval.upper, neg_div]
 
 /-- Conversion at a common denominator commutes with interval subtraction. -/
 theorem IntInterval.toRat_sub (A B : IntInterval) (s : ℤ) :

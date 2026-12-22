@@ -26,11 +26,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance reducedCostPoleBoundTopology : TopologicalSpace F.M := F.topology
-local instance reducedCostPoleBoundCharted : ChartedSpace H F.M := F.charted
-local instance reducedCostPoleBoundSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reducedCostPoleBoundT2 : T2Space F.M := F.t2
-local instance reducedCostPoleBoundSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def ReducedCostPoleBound
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
@@ -62,17 +62,6 @@ theorem ancientKappaThree_reducedCost_two_point_of_poleBound
         lCost F.S 0 p q tau / (2 * Real.sqrt tau) := by
   have hkey := h hF hdim p q htau
   linarith
-
-omit [I.Boundaryless] in
-theorem ancientKappaThree_reducedCost_two_point_of_growth
-    (h : ReducedCostDistanceGrowth (I := I) F)
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (hdim : Module.finrank ℝ E = 3)
-    (p q : F.M) {tau : ℝ} (htau : 0 < tau) :
-    collapsedVolumeChi *
-        ((riemannianEDistOf (F.S.base.metric (-tau)) p q).toReal) ^ 2 / tau - 1 -
-      lCost F.S 0 p p tau / (2 * Real.sqrt tau) ≤
-        lCost F.S 0 p q tau / (2 * Real.sqrt tau) :=
-  ancientKappaThree_reducedCost_two_point_of_distanceGrowth (I := I) F h hF hdim p q htau
 
 omit [I.Boundaryless] in
 theorem reducedCost_poleBound_self {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

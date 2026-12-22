@@ -22,7 +22,7 @@ theorem contMDiff_embeddedSphereHeightTangent {e : SphereTwo → EuclideanThree}
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, EuclideanThree) ∞
       (embeddedSphereHeightTangent e) := by
   apply e3coord.symm.contDiff.contMDiff.comp
-  rw [contMDiff_pi_space]
+  rw [contMDiff_pi_module_iff]
   intro i
   fin_cases i
   · exact (EuclideanSpace.proj 1).contMDiff.comp (contMDiff_embeddedSphereAdjugateNormal he)

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.FinsetPrefix
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import ReasLib.Order.Submodular
@@ -92,22 +93,11 @@ section Greedy
 
 variable {n : ℕ}
 
-/-- The `j`-th greedy prefix set on `Fin n`, namely the indices whose zero-based value is `< j`.
-These sets form the chain of initial segments starting at the empty set. -/
-@[expose] def submodularGreedyPrefix (n : ℕ) (j : ℕ) : Finset (Fin n) :=
-  Finset.univ.filter fun i ↦ i.1 < j
-
-/-- Membership in `submodularGreedyPrefix n j` means exactly that the index lies among the first
-`j` coordinates. -/
-@[simp] theorem mem_submodularGreedyPrefix_iff (n : ℕ) (j : ℕ) (i : Fin n) :
-    i ∈ submodularGreedyPrefix n j ↔ i.1 < j := by
-  simp [submodularGreedyPrefix]
-
 /-- The integer greedy vector takes successive differences of an integer-valued set function
 on the chain of prefixes. -/
 @[expose] def submodularGreedySolutionInt (f : Finset (Fin n) → ℤ) : Fin n → ℤ :=
   fun j ↦
-    f (submodularGreedyPrefix n (j.1 + 1)) - f (submodularGreedyPrefix n j.1)
+    f (Finset.finPrefix (n := n) (j.1 + 1)) - f (Finset.finPrefix (n := n) j.1)
 
 /-- The real-valued greedy vector is the canonical coercion of the integer greedy increments. -/
 abbrev submodularGreedySolution (f : Finset (Fin n) → ℤ) : Fin n → ℝ :=
@@ -115,7 +105,7 @@ abbrev submodularGreedySolution (f : Finset (Fin n) → ℤ) : Fin n → ℝ :=
 
 /-- Each greedy prefix is obtained from the previous one by inserting its new endpoint. -/
 lemma SubmodularPolyhedron.prefix_succ_eq_insert (i : Fin n) :
-    submodularGreedyPrefix n (i.1 + 1) = insert i (submodularGreedyPrefix n i.1) := by
+    Finset.finPrefix (n := n) (i.1 + 1) = insert i (Finset.finPrefix (n := n) i.1) := by
   -- Compare membership coordinatewise, separating the newly inserted endpoint.
   ext j
   constructor
@@ -124,13 +114,13 @@ lemma SubmodularPolyhedron.prefix_succ_eq_insert (i : Fin n) :
     · simp [hji]
     · apply Finset.mem_insert.mpr
       right
-      rw [mem_submodularGreedyPrefix_iff] at hj ⊢
+      rw [Finset.mem_finPrefix] at hj ⊢
       have hval : j.1 ≠ i.1 := fun h ↦ hji (Fin.ext h)
       omega
   · intro hj
     rcases Finset.mem_insert.1 hj with rfl | hj'
-    · simp [mem_submodularGreedyPrefix_iff]
-    · rw [mem_submodularGreedyPrefix_iff] at hj' ⊢
+    · simp [Finset.mem_finPrefix]
+    · rw [Finset.mem_finPrefix] at hj' ⊢
       omega
 
 /-- For a real-valued submodular set function, adding an element outside the larger of two
@@ -178,53 +168,53 @@ on each prefix of length at most the dimension. -/
 lemma SubmodularPolyhedron.sum_greedyIncrements_prefix (g : Finset (Fin n) → ℝ)
     (h_empty : g ∅ = 0) :
     ∀ r : ℕ, r ≤ n →
-      Finset.sum (submodularGreedyPrefix n r)
-        (fun i ↦ g (submodularGreedyPrefix n (i.1 + 1)) - g (submodularGreedyPrefix n i.1)) =
-          g (submodularGreedyPrefix n r) := by
+      Finset.sum (Finset.finPrefix (n := n) r)
+        (fun i ↦ g (Finset.finPrefix (n := n) (i.1 + 1)) - g (Finset.finPrefix (n := n) i.1)) =
+          g (Finset.finPrefix (n := n) r) := by
   intro r hr
   induction r with
   | zero =>
     -- The empty prefix starts the telescoping identity at the normalization value.
-    simp [submodularGreedyPrefix, h_empty]
+    simp [Finset.finPrefix, h_empty]
   | succ r ihr =>
     have hrlt : r < n := Nat.lt_of_lt_of_le (Nat.lt_succ_self r) hr
     let i : Fin n := ⟨r, hrlt⟩
     have hprefix :
-        submodularGreedyPrefix n (r + 1) = insert i (submodularGreedyPrefix n r) := by
+        Finset.finPrefix (n := n) (r + 1) = insert i (Finset.finPrefix (n := n) r) := by
       simpa [i] using SubmodularPolyhedron.prefix_succ_eq_insert i
-    have hi_not_mem : i ∉ submodularGreedyPrefix n r := by
-      rw [mem_submodularGreedyPrefix_iff]
+    have hi_not_mem : i ∉ Finset.finPrefix (n := n) r := by
+      rw [Finset.mem_finPrefix]
       exact lt_irrefl r
     -- Peel off the endpoint, invoke the shorter prefix, and cancel its value.
     calc
-      Finset.sum (submodularGreedyPrefix n (r + 1))
-          (fun j ↦ g (submodularGreedyPrefix n (j.1 + 1)) - g (submodularGreedyPrefix n j.1))
+      Finset.sum (Finset.finPrefix (n := n) (r + 1))
+          (fun j ↦ g (Finset.finPrefix (n := n) (j.1 + 1)) - g (Finset.finPrefix (n := n) j.1))
           =
-          (g (submodularGreedyPrefix n (r + 1)) - g (submodularGreedyPrefix n r)) +
-            Finset.sum (submodularGreedyPrefix n r)
-              (fun j ↦ g (submodularGreedyPrefix n (j.1 + 1)) -
-                g (submodularGreedyPrefix n j.1)) := by
+          (g (Finset.finPrefix (n := n) (r + 1)) - g (Finset.finPrefix (n := n) r)) +
+            Finset.sum (Finset.finPrefix (n := n) r)
+              (fun j ↦ g (Finset.finPrefix (n := n) (j.1 + 1)) -
+                g (Finset.finPrefix (n := n) j.1)) := by
             rw [hprefix, Finset.sum_insert hi_not_mem]
             simp [i, hprefix]
-      _ = (g (submodularGreedyPrefix n (r + 1)) - g (submodularGreedyPrefix n r)) +
-            g (submodularGreedyPrefix n r) := by
+      _ = (g (Finset.finPrefix (n := n) (r + 1)) - g (Finset.finPrefix (n := n) r)) +
+            g (Finset.finPrefix (n := n) r) := by
             rw [ihr (Nat.le_of_succ_le hr)]
-      _ = g (submodularGreedyPrefix n (r + 1)) := by
+      _ = g (Finset.finPrefix (n := n) (r + 1)) := by
             ring
 
 /-- One greedy increment is at most its marginal over an arbitrary restricted subset. -/
 private lemma greedyCoordinate_le_restrictedMarginal
     (g : Finset (Fin n) → ℝ) (hg : Submodular g)
     (S : Finset (Fin n)) (i : Fin n) :
-    g (submodularGreedyPrefix n (i.1 + 1)) - g (submodularGreedyPrefix n i.1) ≤
+    g (Finset.finPrefix (n := n) (i.1 + 1)) - g (Finset.finPrefix (n := n) i.1) ≤
       g (insert i (S.filter fun j ↦ j.1 < i.1)) - g (S.filter fun j ↦ j.1 < i.1) := by
   let Slt : Finset (Fin n) := S.filter fun j ↦ j.1 < i.1
-  have hSlt_subset : Slt ⊆ submodularGreedyPrefix n i.1 := by
+  have hSlt_subset : Slt ⊆ Finset.finPrefix (n := n) i.1 := by
     intro j hj
-    rw [mem_submodularGreedyPrefix_iff]
+    rw [Finset.mem_finPrefix]
     exact (Finset.mem_filter.1 hj).2
-  have hi_not_mem : i ∉ submodularGreedyPrefix n i.1 := by
-    rw [mem_submodularGreedyPrefix_iff]
+  have hi_not_mem : i ∉ Finset.finPrefix (n := n) i.1 := by
+    rw [Finset.mem_finPrefix]
     exact lt_irrefl i.1
   -- Diminishing returns compares the restricted subset with the full prefix.
   simpa [Slt, SubmodularPolyhedron.prefix_succ_eq_insert] using
@@ -259,7 +249,7 @@ private lemma eraseMax'_eq_filter_lt (S : Finset (Fin n)) (hS : S.Nonempty) :
 lemma SubmodularPolyhedron.greedyPoint_mem
     (g : Finset (Fin n) → ℝ) (hg : Submodular g) (h_empty : g ∅ = 0) :
     (fun j ↦
-      g (submodularGreedyPrefix n (j.1 + 1)) - g (submodularGreedyPrefix n j.1)) ∈
+      g (Finset.finPrefix (n := n) (j.1 + 1)) - g (Finset.finPrefix (n := n) j.1)) ∈
         submodularPolyhedron g := by
   rw [mem_submodularPolyhedron_iff]
   intro S
@@ -274,11 +264,11 @@ lemma SubmodularPolyhedron.greedyPoint_mem
     let m : Fin n := S.max' hS_nonempty
     have hm_mem : m ∈ S := Finset.max'_mem S hS_nonempty
     have hgm :
-        g (submodularGreedyPrefix n (m.1 + 1)) - g (submodularGreedyPrefix n m.1) ≤
+        g (Finset.finPrefix (n := n) (m.1 + 1)) - g (Finset.finPrefix (n := n) m.1) ≤
           g S - g (S.erase m) := by
       -- Bound the maximal coordinate by its actual marginal inside `S`.
       calc
-        g (submodularGreedyPrefix n (m.1 + 1)) - g (submodularGreedyPrefix n m.1) ≤
+        g (Finset.finPrefix (n := n) (m.1 + 1)) - g (Finset.finPrefix (n := n) m.1) ≤
             g (insert m (S.filter fun j ↦ j.1 < m.1)) -
               g (S.filter fun j ↦ j.1 < m.1) := by
               simpa [m] using greedyCoordinate_le_restrictedMarginal g hg S m
@@ -286,20 +276,20 @@ lemma SubmodularPolyhedron.greedyPoint_mem
               rw [← eraseMax'_eq_filter_lt S hS_nonempty, Finset.insert_erase hm_mem]
     have hIH :
         Finset.sum (S.erase m)
-          (fun i ↦ g (submodularGreedyPrefix n (i.1 + 1)) -
-            g (submodularGreedyPrefix n i.1)) ≤ g (S.erase m) := by
+          (fun i ↦ g (Finset.finPrefix (n := n) (i.1 + 1)) -
+            g (Finset.finPrefix (n := n) i.1)) ≤ g (S.erase m) := by
       exact IH (S.erase m) (Finset.erase_ssubset hm_mem)
     -- Add the maximal-coordinate bound to the induction hypothesis.
     calc
       Finset.sum S
-          (fun i ↦ g (submodularGreedyPrefix n (i.1 + 1)) -
-            g (submodularGreedyPrefix n i.1))
+          (fun i ↦ g (Finset.finPrefix (n := n) (i.1 + 1)) -
+            g (Finset.finPrefix (n := n) i.1))
           =
-            (g (submodularGreedyPrefix n (m.1 + 1)) -
-              g (submodularGreedyPrefix n m.1)) +
+            (g (Finset.finPrefix (n := n) (m.1 + 1)) -
+              g (Finset.finPrefix (n := n) m.1)) +
               Finset.sum (S.erase m)
-                (fun i ↦ g (submodularGreedyPrefix n (i.1 + 1)) -
-                  g (submodularGreedyPrefix n i.1)) := by
+                (fun i ↦ g (Finset.finPrefix (n := n) (i.1 + 1)) -
+                  g (Finset.finPrefix (n := n) i.1)) := by
             rw [← Finset.insert_erase hm_mem, Finset.sum_insert (Finset.notMem_erase _ _)]
             simp
       _ ≤ (g S - g (S.erase m)) + g (S.erase m) := add_le_add hgm hIH
@@ -309,24 +299,24 @@ lemma SubmodularPolyhedron.greedyPoint_mem
 /-- Summing over a greedy prefix agrees with summing over its canonical `Fin` indexing. -/
 lemma SubmodularPolyhedron.sum_prefix_eq_sum_fin
     (x : Fin n → ℝ) {r : ℕ} (hr : r ≤ n) :
-    Finset.sum (submodularGreedyPrefix n r) x = ∑ j : Fin r, x (Fin.castLE hr j) := by
+    Finset.sum (Finset.finPrefix (n := n) r) x = ∑ j : Fin r, x (Fin.castLE hr j) := by
   classical
   let emb : Fin r ↪ Fin n := Fin.castLEEmb hr
-  have hmap : (Finset.univ : Finset (Fin r)).map emb = submodularGreedyPrefix n r := by
+  have hmap : (Finset.univ : Finset (Fin r)).map emb = Finset.finPrefix (n := n) r := by
     ext i
     constructor
     · intro hi
       rcases Finset.mem_map.1 hi with ⟨j, -, rfl⟩
-      simp [emb, mem_submodularGreedyPrefix_iff]
+      simp [emb, Finset.mem_finPrefix]
     · intro hi
       have hir : i.1 < r := by
-        simpa [mem_submodularGreedyPrefix_iff] using hi
+        simpa [Finset.mem_finPrefix] using hi
       refine Finset.mem_map.2 ⟨⟨i.1, hir⟩, Finset.mem_univ _, ?_⟩
       ext
       simp [emb]
   -- Transport the sum across the canonical embedding of the smaller `Fin` type.
   calc
-    Finset.sum (submodularGreedyPrefix n r) x =
+    Finset.sum (Finset.finPrefix (n := n) r) x =
         Finset.sum ((Finset.univ : Finset (Fin r)).map emb) x := by
       rw [hmap.symm]
     _ = ∑ j : Fin r, x (Fin.castLE hr j) := by
@@ -340,8 +330,8 @@ lemma SubmodularPolyhedron.dotProduct_le_of_prefixDominance
     (hNonneg : ∀ j : Fin n, 0 ≤ c j)
     (hPrefix :
       ∀ r : ℕ, r ≤ n →
-        Finset.sum (submodularGreedyPrefix n r) x ≤
-          Finset.sum (submodularGreedyPrefix n r) y) :
+        Finset.sum (Finset.finPrefix (n := n) r) x ≤
+          Finset.sum (Finset.finPrefix (n := n) r) y) :
     c ⬝ᵥ x ≤ c ⬝ᵥ y := by
   cases n with
   | zero =>
@@ -380,7 +370,7 @@ lemma SubmodularPolyhedron.dotProduct_le_of_prefixDominance
       have hxPrefixRange :
           ∀ r : ℕ, ∀ hr : r ≤ n + 1,
             Finset.sum (Finset.range r) bx =
-              Finset.sum (submodularGreedyPrefix (n + 1) r) x := by
+              Finset.sum (Finset.finPrefix (n := (n + 1)) r) x := by
         intro r hr
         -- Reindex each initial range as the corresponding greedy prefix.
         calc
@@ -392,12 +382,12 @@ lemma SubmodularPolyhedron.dotProduct_le_of_prefixDominance
             have hin : i < n + 1 := lt_of_lt_of_le hi_lt hr
             have hi_le : i ≤ n := Nat.lt_succ_iff.mp hin
             simp [bx, hi_lt, hi_le]
-          _ = Finset.sum (submodularGreedyPrefix (n + 1) r) x := by
+          _ = Finset.sum (Finset.finPrefix (n := (n + 1)) r) x := by
             simpa using (SubmodularPolyhedron.sum_prefix_eq_sum_fin x hr).symm
       have hyPrefixRange :
           ∀ r : ℕ, ∀ hr : r ≤ n + 1,
             Finset.sum (Finset.range r) bY =
-              Finset.sum (submodularGreedyPrefix (n + 1) r) y := by
+              Finset.sum (Finset.finPrefix (n := (n + 1)) r) y := by
         intro r hr
         calc
           Finset.sum (Finset.range r) bY = ∑ j : Fin r, y (Fin.castLE hr j) := by
@@ -408,7 +398,7 @@ lemma SubmodularPolyhedron.dotProduct_le_of_prefixDominance
             have hin : i < n + 1 := lt_of_lt_of_le hi_lt hr
             have hi_le : i ≤ n := Nat.lt_succ_iff.mp hin
             simp [bY, hi_lt, hi_le]
-          _ = Finset.sum (submodularGreedyPrefix (n + 1) r) y := by
+          _ = Finset.sum (Finset.finPrefix (n := (n + 1)) r) y := by
             simpa using (SubmodularPolyhedron.sum_prefix_eq_sum_fin y hr).symm
       have hxParts :
           Finset.sum (Finset.range (n + 1)) (fun i ↦ a i * bx i) =
@@ -562,28 +552,28 @@ theorem submodularGreedySolution_optimal
       exact_mod_cast h_nonneg j
     have h_prefix :
         ∀ r : ℕ, ∀ hr : r ≤ n,
-          Finset.sum (submodularGreedyPrefix n r) x ≤
-            Finset.sum (submodularGreedyPrefix n r)
+          Finset.sum (Finset.finPrefix (n := n) r) x ≤
+            Finset.sum (Finset.finPrefix (n := n) r)
               (fun j ↦
-                (f (submodularGreedyPrefix n (j.1 + 1)) : ℝ) -
-                  (f (submodularGreedyPrefix n j.1) : ℝ)) := by
+                (f (Finset.finPrefix (n := n) (j.1 + 1)) : ℝ) -
+                  (f (Finset.finPrefix (n := n) j.1) : ℝ)) := by
       intro r hr
       -- Feasibility bounds each prefix, while greedy increments are tight on it.
       calc
-        Finset.sum (submodularGreedyPrefix n r) x ≤
-            (f (submodularGreedyPrefix n r) : ℝ) := hx (submodularGreedyPrefix n r)
-        _ = Finset.sum (submodularGreedyPrefix n r)
+        Finset.sum (Finset.finPrefix (n := n) r) x ≤
+            (f (Finset.finPrefix (n := n) r) : ℝ) := hx (Finset.finPrefix (n := n) r)
+        _ = Finset.sum (Finset.finPrefix (n := n) r)
               (fun j ↦
-                (f (submodularGreedyPrefix n (j.1 + 1)) : ℝ) -
-                  (f (submodularGreedyPrefix n j.1) : ℝ)) := by
+                (f (Finset.finPrefix (n := n) (j.1 + 1)) : ℝ) -
+                  (f (Finset.finPrefix (n := n) j.1) : ℝ)) := by
             symm
             exact SubmodularPolyhedron.sum_greedyIncrements_prefix
               (fun S ↦ (f S : ℝ)) h_empty_real r hr
     have h_weighted := SubmodularPolyhedron.dotProduct_le_of_prefixDominance
       (fun j ↦ (c j : ℝ)) x
       (fun j ↦
-        (f (submodularGreedyPrefix n (j.1 + 1)) : ℝ) -
-          (f (submodularGreedyPrefix n j.1) : ℝ))
+        (f (Finset.finPrefix (n := n) (j.1 + 1)) : ℝ) -
+          (f (Finset.finPrefix (n := n) j.1) : ℝ))
       h_antitone_real h_nonneg_real h_prefix
     -- Unfold the dot products and identify real differences with cast integer increments.
     simpa [dotProduct, submodularGreedySolution, submodularGreedySolutionInt,

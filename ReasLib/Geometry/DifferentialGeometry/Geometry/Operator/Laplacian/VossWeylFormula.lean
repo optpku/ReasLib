@@ -8,7 +8,6 @@ import ReasLib.Analysis.Calculus.ContDiff.Matrix
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 
-
 noncomputable section
 
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -245,10 +244,6 @@ theorem voss_weyl_laplacian_formula_of_closed
   rw [Δ_g_def]
   rw [voss_weyl_divergence_formula (I := I) g α (gradG (I := I) g fSmooth) hx]
   exact localDivergence_grad_g_eq_chartVossWeylLaplacian (I := I) g α hf hx
-
-alias laplacian_eq_chartVossWeyl_of_sigmaCompact := _root_.DifferentialGeometry.Geometry.Operator.voss_weyl_laplacian_formula_of_closed
-
-alias voss_weyl_laplacian_formula_pointwise := _root_.DifferentialGeometry.Geometry.Operator.voss_weyl_laplacian_formula_of_closed
 
 end Operator
 end Geometry

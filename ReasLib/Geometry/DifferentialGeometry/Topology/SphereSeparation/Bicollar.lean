@@ -8,7 +8,7 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Topology.Order.IntermediateValue
 import ReasLib.Geometry.DifferentialGeometry.Topology.SphereSeparation.LocalSides
-import ReasLib.Geometry.DifferentialGeometry.Topology.SphereSeparation.SameDimension
+import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.ImmersionRange
 import ReasLib.Geometry.DifferentialGeometry.Topology.SphereSeparation.StandardSphere
 
 set_option autoImplicit false
@@ -21,35 +21,45 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 def AxialInterval (a : ℝ) : TopologicalSpace.Opens ℝ :=
   ⟨Ioo (-a) a, isOpen_Ioo⟩
 
+theorem isCompact_axialIcc {a : ℝ}
+    (s t : AxialInterval a) :
+    IsCompact (Icc s t : Set (AxialInterval a)) := by
+  let f : Icc (s : ℝ) (t : ℝ) → AxialInterval a := fun r =>
+    ⟨r.1, lt_of_lt_of_le s.2.1 r.2.1,
+      lt_of_le_of_lt r.2.2 t.2.2⟩
+  have hf : Continuous f := by fun_prop
+  have hrange : Set.range f = Icc s t := by
+    ext r
+    constructor
+    · rintro ⟨q, rfl⟩
+      exact q.2
+    · intro hr
+      exact ⟨⟨r.1, hr⟩, Subtype.ext rfl⟩
+  rw [← hrange]
+  exact isCompact_range hf
 
 def axialZero {a : ℝ} (ha : 0 < a) : AxialInterval a :=
   ⟨0, neg_lt_zero.mpr ha, ha⟩
-
 
 def negativeHalfDomain {a : ℝ} (ha : 0 < a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Iio (axialZero ha)
 
-
 def zeroSliceDomain {a : ℝ} (ha : 0 < a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ {axialZero ha}
-
 
 def positiveHalfDomain {a : ℝ} (ha : 0 < a) :
     Set (SphereTwo × AxialInterval a) :=
   Set.univ ×ˢ Ioi (axialZero ha)
 
-
 def negativeHalfImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
   Φ '' negativeHalfDomain ha
 
-
 def zeroSliceImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
   Φ '' zeroSliceDomain ha
-
 
 def positiveHalfImage {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (ha : 0 < a) : Set N :=
@@ -157,7 +167,7 @@ theorem bicollar_halves_opposite
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hzeroNonempty : (zeroSliceImage Φ ha).Nonempty := by

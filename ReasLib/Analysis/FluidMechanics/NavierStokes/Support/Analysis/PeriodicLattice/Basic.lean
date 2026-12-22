@@ -3,19 +3,15 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/Analysis/PeriodicLattice/Basic.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 
 namespace OAI
 
 /-! Finite machines, computable names, torus fields and the lattice conclusion. -/
 
 namespace PeriodicLattice
-
-theorem neZeroThree : NeZero 3 := ⟨Nat.succ_ne_zero 2⟩
-theorem twoAtLeastTwo : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
-theorem threeAtLeastTwo : Nat.AtLeastTwo 3 := ⟨by decide⟩
-theorem fourAtLeastTwo : Nat.AtLeastTwo 4 := ⟨by decide⟩
-theorem eightAtLeastTwo : Nat.AtLeastTwo 8 := ⟨by decide⟩
 
 local instance finiteFunctionEncodingBasic {n : ℕ} {A : Type*} [Encodable A] :
     Encodable (Fin n → A) := Encodable.finArrow
@@ -105,8 +101,6 @@ abbrev Torus := UnitAddTorus (Fin 3)
 abbrev Field (A : Type*) := ℝ → Torus → A
 abbrev VectorField := Field Space
 abbrev ScalarField := Field ℝ
-abbrev MultiIndex := Fin 3 → ℕ
-
 noncomputable section
 
 def torusMk (x : Space) : Torus := fun i => (x i : UnitAddCircle)
@@ -199,10 +193,8 @@ def MaterialEvent (X : ℝ → Space) : Prop :=
   ∃ t : ℝ, 0 ≤ t ∧ torusMk (X t) ∈ detector
 
 abbrev Program := Nat.Partrec.Code
-abbrev RationalPoint := ℚ × (Fin 3 → ℚ)
-
 def accuracy (n : ℕ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   (2 : ℝ) ^ (-(n : ℤ))
 
 def ComputableReal (x : ℝ) : Prop :=
@@ -217,7 +209,7 @@ def UniformlyEffective (F : Input → VectorField) : Prop :=
     ∀ d : Input, d.WellFormed →
     ∀ (r : ℕ) (α : MultiIndex) (T n : ℕ),
       ∃ m : ℕ, m ∈ modulus.eval (Encodable.encode (d, r, α, T, n)) ∧
-        ∀ a : RationalPoint, ∃ b : Fin 3 → ℚ,
+        ∀ a : RationalSpaceTime, ∃ b : Fin 3 → ℚ,
           Encodable.encode b ∈ evaluate.eval (Encodable.encode (d, r, α, T, n, a)) ∧
           ∀ (t : ℝ) (x : Space), 0 ≤ t → t ≤ (T : ℝ) →
             |t - (a.1 : ℝ)| ≤ accuracy m →

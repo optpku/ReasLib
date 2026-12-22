@@ -70,13 +70,13 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪 : Sheaf J CommRingCat.{max u v}}
 variable [∀ U : C,
-  (SheafOfModules.Localization.restriction (ringSheaf J 𝒪) U).IsRightAdjoint]
+  (SheafOfModules.Localization.restriction (Sheaf.ringSheafOfComm 𝒪) U).IsRightAdjoint]
 
 /-- The object property of being a coproduct of localized structure modules `j![𝒪, U]`. -/
 @[stacks 05NI "localized generator coproducts"]
 def localizedGeneratorCoproducts
     (𝒪 : Sheaf J CommRingCat.{max u v})
-    [∀ U : C, (SheafOfModules.Localization.restriction (ringSheaf J 𝒪) U).IsRightAdjoint] :
+    [∀ U : C, (SheafOfModules.Localization.restriction (Sheaf.ringSheafOfComm 𝒪) U).IsRightAdjoint] :
     ObjectProperty (ringedSiteModuleCategory J 𝒪) :=
   fun ℱ ↦ ∃ (I : Type (max u v)) (U : I → C),
     Nonempty (ℱ ≅ ∐ fun i ↦ localizedStructureModuleExtensionByZero 𝒪 (U i))

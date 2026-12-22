@@ -36,15 +36,12 @@ section LocalOperators
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
+protected theorem Internal.eventually_mdifferentiable_of_smooth {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) :
     ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) f y := by
   have h : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 f y :=
     (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hf.of_le (by simp))
   exact h.mono fun _ hy => hy.mdifferentiableAt (by simp)
-
-
-alias laplacian_sub_of_contMDiffAt := _root_.DifferentialGeometry.Geometry.Operator.laplacian_sub_at_of_contMDiffAt
 
 theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f h : M → ℝ} {x : M}
@@ -64,9 +61,9 @@ theorem laplacian_le_of_smooth_upper_support [I.Boundaryless]
   have hnonneg := laplacian_nonneg_at_spatial_min_of_metricCompatible
     (I := I) (LeviCivita (I := I) g) g hmc hmin
     ((hh.sub hf).mdifferentiableAt (by simp))
-    (eventually_mdifferentiable_of_smooth (hh.sub hf))
+    (Internal.eventually_mdifferentiable_of_smooth (hh.sub hf))
     ((gradientFun_contMDiffAt (I := I) g (hh.sub hf)).mdifferentiableAt (by simp))
-  rw [laplacian_sub_of_contMDiffAt (I := I) _ g hh hf] at hnonneg
+  rw [Operator.laplacian_sub_at_of_contMDiffAt (I := I) _ g hh hf] at hnonneg
   exact sub_nonneg.mp hnonneg
 
 end LocalOperators
@@ -79,14 +76,6 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
 
 private theorem calabi_tail_laplacian_le
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -132,12 +121,12 @@ theorem laplacian_dist_le_of_ricci_nonneg
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top p x
   obtain ⟨v, hexp, hlen⟩ := minExp_of_ne_top (I := I) g hEnorm p x hfin
-  rw [riemannian_toReal_eq_dist (I := I)] at hlen
+  rw [riemannianEDist_toReal_eq_dist (I := I)] at hlen
   have hbound (s : ℝ) (hs : 0 < s) (hs_half : s ≤ 1 / 2) :
       laplacian (I := I) (LeviCivita (I := I) g) g (fun y => dist p y) x ≤
         ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / ((1 - s) * dist p x) := by
     obtain ⟨tail, _, hell⟩ := exists_calabiTail_fraction (I := I) g hEnorm v hexp hlen
-      hr (riemannian_toReal_eq_dist (I := I) p x).symm s hs hs_half
+      hr (riemannianEDist_toReal_eq_dist (I := I) p x).symm s hs hs_half
     obtain ⟨hrho, hcontact, hupper, _, _, _, _⟩ :=
       calabi_support_of_tail (I := I) g hEnorm 0 le_rfl tail (by
         intro _
@@ -145,7 +134,7 @@ theorem laplacian_dist_le_of_ricci_nonneg
         intro t _
         simpa using hRic _ _)
     have hle := laplacian_le_of_smooth_upper_support (I := I) g hd hrho
-      hcontact.symm (by simpa only [riemannian_toReal_eq_dist (I := I)] using hupper)
+      hcontact.symm (by simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hupper)
     have hsharp := calabi_tail_laplacian_le (I := I) g hEnorm hRic tail
     rw [hell] at hsharp
     exact hle.trans hsharp
@@ -199,7 +188,7 @@ theorem intrinsic_ray_support_laplacian_ge
   have hcompare := laplacian_dist_le_of_ricci_nonneg (I := I) g hEnorm hRic hqp
     (by rw [hfun]; exact hd)
   rw [hfun, dist_comm (intrinsicGeodesic (I := I) g hEnorm p u s) p, hdist] at hcompare
-  rw [laplacian_sub_of_contMDiffAt (I := I) _ g contMDiffAt_const hd, laplacian_const]
+  rw [Operator.laplacian_sub_at_of_contMDiffAt (I := I) _ g contMDiffAt_const hd, laplacian_const]
   linarith
 
 theorem exists_busemann_support_laplacian_gt

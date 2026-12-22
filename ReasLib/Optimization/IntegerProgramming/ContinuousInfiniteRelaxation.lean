@@ -54,16 +54,6 @@ class IsContinuousInfiniteRelaxationFeasible
   /-- The weighted balance equation for a feasible assignment lands in the embedded lattice. -/
   lattice_balance : continuous_infinite_balance f y ∈ ℤ^q
 
-namespace IsContinuousInfiniteRelaxationFeasible
-
-/-- A feasible point has lattice-valued shifted balance in the canonical vector form. -/
-theorem balance_mem_integerVectors {f : Fin q → ℝ} {y : (Fin q → ℝ) →₀ NNReal}
-    (hy : IsContinuousInfiniteRelaxationFeasible f y) :
-    continuous_infinite_balance f y ∈ ℤ^q :=
-  hy.lattice_balance
-
-end IsContinuousInfiniteRelaxationFeasible
-
 /-- The feasible set `R_f` of the continuous infinite relaxation
 consists of the finitely supported nonnegative coefficient families `y` on `ℝ^q`, encoded as
 `NNReal` assignments, such that `f + ∑ r, r * y_r` belongs to the embedded lattice

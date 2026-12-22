@@ -394,13 +394,13 @@ theorem poissonMeasure_absolutelyContinuous_iff (α β : NNReal) :
     · refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
       -- Positive-rate Poisson laws have only the empty set as a null set.
       have hs_empty := poissonMeasure_nullSet_eq_empty_of_pos β hβ hs
-      simpa [hs_empty]
+      simp [hs_empty]
     · subst hα_zero
       by_cases hβ : 0 < β
       · refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
         -- Positive-rate Poisson laws have only the empty set as a null set.
         have hs_empty := poissonMeasure_nullSet_eq_empty_of_pos β hβ hs
-        simpa [hs_empty]
+        simp [hs_empty]
       · have hβ_zero : β = 0 := le_antisymm (le_of_not_gt hβ) bot_le
         subst hβ_zero
         -- Equal measures are absolutely continuous.

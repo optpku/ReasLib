@@ -4,16 +4,12 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
-
-
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Mixed.Field
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Mixed.DualFiber
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Mixed.Naturality
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Product.Section
 
-
 namespace DifferentialGeometry.Tensor.Mixed
-
 
 noncomputable section
 
@@ -33,10 +29,7 @@ variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-
-local instance (r : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional r
-local instance (r : ℕ) : FiniteDimensional 𝕜
+local instance finiteDimensionalDualMultilinearMap (r : ℕ) : FiniteDimensional 𝕜
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) :=
   continuousMultilinearMap_finiteDimensional r
 

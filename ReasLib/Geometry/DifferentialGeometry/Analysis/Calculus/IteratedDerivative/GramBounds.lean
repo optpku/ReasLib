@@ -19,12 +19,6 @@ variable {D E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-local instance formNormedAdd : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance formNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 private noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
   (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
 

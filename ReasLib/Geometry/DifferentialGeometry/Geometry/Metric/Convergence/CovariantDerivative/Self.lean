@@ -31,8 +31,7 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
 
 omit [SigmaCompactSpace M] in
 private theorem covDeriv_self_one (g : SmoothRiemannianMetric I M) :

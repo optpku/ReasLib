@@ -9,7 +9,6 @@ open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
@@ -98,15 +97,6 @@ lemma twoSlotPeel_smul (r t : ℕ) (x : M) (c : ℝ) (T : TensorRSSpace r (t + 2
     map_smul ((covariantSlotBundleEquiv (I := I) (M := M) r (t + 1) x).symm) c T,
     ContinuousLinearMap.comp_smul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-omit [IsManifold I ∞ M] in
-include finiteDimensionalE in
-lemma tangentSpaceFiniteDimensional {x : M} :
-    FiniteDimensional ℝ (TangentSpace I x) := by
-  unfold TangentSpace
-  exact finiteDimensionalE
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [IsManifold I ∞ M] in
@@ -114,26 +104,10 @@ omit finiteDimensionalE in
 lemma tangentSpaceT2 [T2Space E] {x : M} : T2Space (TangentSpace I x) := by
   exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).toHomeomorph.symm.t2Space
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma tensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
-    FiniteDimensional ℝ (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  infer_instance
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma tensorRSSpaceT2 {r t : ℕ} {x : M} : T2Space (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  infer_instance
-
 noncomputable def tangentBilinFlip {r t : ℕ} {x : M}
     (P : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TensorRSSpace r t I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TensorRSSpace r t I x :=
-  haveI : FiniteDimensional ℝ (TangentSpace I x) :=
-    tangentSpaceFiniteDimensional (I := I) (M := M)
   haveI : T2Space (TangentSpace I x) := tangentSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun a => LinearMap.toContinuousLinearMap
         { toFun := fun b => P b a
@@ -207,9 +181,6 @@ lemma swapTwoCurryFib_apply (r t : ℕ) (x : M)
 
 noncomputable def swapTwoFib (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r (t + 2) I x :=
-  haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
-    tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun T =>
         covariantSlotBundleEquiv (I := I) (M := M) r (t + 1) x

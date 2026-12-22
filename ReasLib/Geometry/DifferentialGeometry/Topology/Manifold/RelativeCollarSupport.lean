@@ -15,40 +15,6 @@ noncomputable section
 open Set Filter Topology Manifold
 open scoped Manifold ContDiff
 
-private theorem contMDiffOn_deriv_snd_supported
-    {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
-    {S : Set (N × ℝ)} (hS : IsOpen S) {Φ : N × ℝ → E}
-    (hΦ : ContMDiffOn (J.prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ Φ S) :
-    ContMDiffOn (J.prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞
-      (fun p => deriv (fun t => Φ (p.1, t)) p.2) S := by
-  intro p hp
-  have hΦp := hΦ.contMDiffAt (hS.mem_nhds hp)
-  have hf : ContMDiffAt ((J.prod 𝓘(ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞
-      (fun q : (N × ℝ) × ℝ => Φ (q.1.1, q.2)) (p, p.2) :=
-    hΦp.comp (p, p.2) (contMDiffAt_fst.fst.prodMk contMDiffAt_snd)
-  have hv := hf.mfderiv_apply (m := ∞)
-    (fun q : N × ℝ => fun t : ℝ => Φ (q.1, t))
-    (fun q : N × ℝ => q.2) (fun q : N × ℝ => q) (fun _ : N × ℝ => (1 : ℝ))
-    contMDiffAt_snd contMDiffAt_id contMDiffAt_const (by simp)
-  apply ContMDiffAt.contMDiffWithinAt
-  convert hv using 1
-  funext q
-  simp only [inTangentCoordinates, mfderiv_eq_fderiv]
-  dsimp only [ContinuousLinearMap.inCoordinates]
-  simp only [TangentBundle.continuousLinearMapAt_model_space,
-    TangentBundle.symmL_model_space]
-  change deriv (fun t => Φ (q.1, t)) q.2 =
-    (NormedSpace.fromTangentSpace (𝕜 := ℝ) (Φ (q.1, q.2)))
-      ((NormedSpace.fromTangentSpace (𝕜 := ℝ) (Φ (q.1, q.2))).symm
-        (fderiv ℝ (fun t => Φ (q.1, t)) q.2
-          ((NormedSpace.fromTangentSpace (𝕜 := ℝ) q.2)
-            ((NormedSpace.fromTangentSpace (𝕜 := ℝ) q.2).symm 1))))
-  simp only [ContinuousLinearEquiv.apply_symm_apply]
-  rfl
-
 namespace OpenPartialHomeomorph
 
 theorem exists_contDiff_vector_field_eq_collar_velocity_supported
@@ -70,7 +36,7 @@ theorem exists_contDiff_vector_field_eq_collar_velocity_supported
           (fun x => deriv (fun t => Φ ((Φ.symm x).1, t)) (Φ.symm x).2) W := by
   let X := fun x : E => deriv (fun t => Φ ((Φ.symm x).1, t)) (Φ.symm x).2
   have hX : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ X Φ.target :=
-    (contMDiffOn_deriv_snd_supported Φ.open_source hΦ).comp hi (fun _ hx => Φ.map_target hx)
+    (Internal.contMDiffOn_deriv_snd Φ.open_source hΦ).comp hi (fun _ hx => Φ.map_target hx)
   let K := Φ '' (A ×ˢ Set.Icc (-ε) ε)
   have hK : IsCompact K :=
     (hA.prod isCompact_Icc).image_of_continuousOn (hΦ.continuousOn.mono hw)

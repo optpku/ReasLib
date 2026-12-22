@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Detector/CylinderMeasure.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.MeasureTheory.Measure.UnitInterval
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ShearFlows.Model
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Prod
@@ -15,14 +16,8 @@ noncomputable section
 namespace ForcedComputation.VelocityDetector
 open ShearFlows MeasureTheory Set
 
-def verticalPeriodMeasure : Measure ℝ := volume.restrict (Icc 0 1)
-
-instance : IsProbabilityMeasure verticalPeriodMeasure := by
-  constructor
-  simp [verticalPeriodMeasure, Real.volume_Icc]
-
 def cylinderMeasure : Measure (Plane × ℝ) :=
-  (volume : Measure Plane).prod verticalPeriodMeasure
+  (volume : Measure Plane).prod MeasureTheory.volumeUnitInterval
 
 abbrev CylinderL2 := Lp ℝ 2 cylinderMeasure
 

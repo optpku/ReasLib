@@ -206,8 +206,7 @@ theorem measurable_paddedFiniteStickBreaking (n : ℕ) :
     -- Below the cutoff the map is exactly the finite stick-breaking coordinate.
     simpa [paddedFiniteStickBreaking_apply, hk] using hBranch
   · -- Above the cutoff the coordinate is constantly zero.
-    simpa [paddedFiniteStickBreaking_apply, hk] using
-      (measurable_const : Measurable fun _ : Fin n → ℝ ↦ (0 : ℝ))
+    simp [paddedFiniteStickBreaking_apply, hk]
 
 /-- Extend `v : Fin n → ℝ` to a sequence by adjoining `1` at coordinate `n` and padding the
 remaining coordinates with zeros. -/
@@ -256,11 +255,9 @@ theorem measurable_padStickBreakingInput (n : ℕ) :
     simpa [padStickBreakingInput, hk] using hcoord
   · by_cases hkn : k = n
     · -- the terminal coordinate is the constant `1`.
-      simpa [padStickBreakingInput, hk, hkn] using
-        (measurable_const : Measurable fun _ : Fin n → ℝ ↦ (1 : ℝ))
+      simp [padStickBreakingInput, hkn]
     · -- the tail coordinates are constantly `0`.
-      simpa [padStickBreakingInput, hk, hkn] using
-        (measurable_const : Measurable fun _ : Fin n → ℝ ↦ (0 : ℝ))
+      simp [padStickBreakingInput, hk, hkn]
 
 /-- If every finite input coordinate lies in `[0,1]`, then the embedded
 sequence lies in the compact cube `Set.pi Set.univ (fun _ : ℕ ↦ Set.Icc (0 : ℝ) 1)`. -/
@@ -275,7 +272,7 @@ theorem padStickBreakingInput_mem_unitCube
   by_cases hlt : k < n
   · simpa [padStickBreakingInput, hlt] using hv ⟨k, hlt⟩
   · by_cases hkn : k = n
-    · simpa [padStickBreakingInput, hlt, hkn]
-    · simpa [padStickBreakingInput, hlt, hkn]
+    · simp [padStickBreakingInput, hkn]
+    · simp [padStickBreakingInput, hlt, hkn]
 
 end ProbabilityTheory

@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Top
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabEndpoints
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDerivativeBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabUniqueness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSlabCapBall
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabPullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.GradientPullback
 
@@ -86,8 +87,6 @@ private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.exis
   · have h := (div_lt_iff₀ hC).mp hBq
     have hp : q ≤ q ^ 2 := le_self_pow₀ hq1 (by decide)
     exact h.trans_le (by nlinarith [mul_le_mul_of_nonneg_left hp hC.le])
-
-
 
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.exists_uniform_initial_scalar_derivative_bounds
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
@@ -242,7 +241,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem incoming_metric_cast_initial_time
+protected theorem Internal.incoming_metric_cast_initial_time
     {P : OrientedThreeStage.{u}} {a b finish : ℝ} (h : a = b)
     (G : P.IncomingSlab a finish) :
     (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
@@ -292,7 +291,7 @@ theorem exists_uniform_initial_scalar_and_derivative_bounds_of_initialIdentifica
   subst last
   have hz : H.time 0 = 0 := H.time_zero
   let F : (H.stage 0).IncomingSlab 0 finish := hz ▸ G
-  have hFmetric : F.flow.base.metric = G.flow.base.metric := incoming_metric_cast_initial_time hz G
+  have hFmetric : F.flow.base.metric = G.flow.base.metric := Internal.incoming_metric_cast_initial_time hz G
   have hFscalar : F.flow.scalar = G.flow.scalar := by
     funext r y
     change metricScalarAt (F.flow.base.metric r) y = metricScalarAt (G.flow.base.metric r) y

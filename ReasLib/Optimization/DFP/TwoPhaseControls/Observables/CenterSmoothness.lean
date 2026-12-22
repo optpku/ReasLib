@@ -16,6 +16,7 @@ public import ReasLib.Analysis.Calculus.ContDiff.MatrixMulVec
 public import ReasLib.Analysis.Calculus.ContDiff.MatrixDiagonal
 public import ReasLib.Analysis.Calculus.ContDiff.MatrixOf
 public import ReasLib.Analysis.Calculus.ContDiff.VecCons
+import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.Smoothness
@@ -136,16 +137,6 @@ private theorem secondDisplacement_eq_raw (ε p h : ℝ) :
     · field_simp [hε]
       ring
 
-private theorem firstSpectralFactors_base :
-    DFP.FirstLeg.spectralFactors 0 2 1 = (2, 1) := by
-  simpa only [DFP.FirstLeg.factors] using
-    congrArg Prod.fst DFP.FirstLeg.factorsBase
-
-private theorem firstGradientFactors_base :
-    DFP.FirstLeg.gradientFactors 0 2 1 = (1, 1) := by
-  simpa only [DFP.FirstLeg.factors] using
-    congrArg (fun y ↦ y.2.1) DFP.FirstLeg.factorsBase
-
 private theorem firstSpectralFactors_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ k
     (fun x : ℝ × ℝ × ℝ ↦ DFP.FirstLeg.spectralFactors x.1 x.2.1 x.2.2)
     (0, 2, 1) := by
@@ -173,8 +164,8 @@ theorem firstDisplacement_contDiffAt (k : ℕ∞ω) : ContDiffAt ℝ k
 
 /-- At the base parameters (0, 2, 1), the second energy factor equals 1. -/
 theorem secondEnergyFactor_base : secondEnergyFactor 0 2 1 = 1 := by
-  norm_num [secondEnergyFactor, firstSpectralFactors_base,
-    firstGradientFactors_base]
+  norm_num [secondEnergyFactor, DFP.FirstLeg.spectralFactors_base,
+    DFP.FirstLeg.gradientFactors_base]
 
 /-- The second energy factor is ContDiffAt of every order at the base point (0, 2, 1). -/
 @[fun_prop]
@@ -236,7 +227,9 @@ def canceledFullCenterDisplacement (x : ℝ × ℝ × ℝ) : EuclideanSpace ℝ 
     WithLp.toLp 2 (F₁ *ᵥ secondDisplacement ε p h)
   s₀ + s₁ - (g₂ - g₀)
 
-private theorem centerDisplacements_eventuallyEq :
+/-- Near the canceled base state, the original half- and full-center observables
+agree simultaneously with their nonsingular canceled representatives. -/
+theorem centerDisplacements_eventuallyEq_canceled :
     (fun x : ℝ × ℝ × ℝ ↦
       ((DFP.TwoLeg.observableMap x).halfCenterDisplacement,
         (DFP.TwoLeg.observableMap x).fullCenterDisplacement)) =ᶠ[𝓝 (0, 2, 1)]
@@ -314,7 +307,7 @@ theorem halfCenterDisplacement_contDiffAt (k : ℕ∞ω) (i : Fin 2) :
       (fun x : ℝ × ℝ × ℝ ↦ (DFP.TwoLeg.observableMap x).halfCenterDisplacement i)
       (0, 2, 1) := by
   apply (canceledHalfCenterDisplacement_contDiffAt k i).congr_of_eventuallyEq
-  filter_upwards [centerDisplacements_eventuallyEq] with x hx
+  filter_upwards [centerDisplacements_eventuallyEq_canceled] with x hx
   exact congrArg (fun y ↦ y.1 i) hx
 
 /-- Each original full-center observable coordinate is smooth after removal of both line-search
@@ -325,7 +318,7 @@ theorem fullCenterDisplacement_contDiffAt (k : ℕ∞ω) (i : Fin 2) :
       (fun x : ℝ × ℝ × ℝ ↦ (DFP.TwoLeg.observableMap x).fullCenterDisplacement i)
       (0, 2, 1) := by
   apply (canceledFullCenterDisplacement_contDiffAt k i).congr_of_eventuallyEq
-  filter_upwards [centerDisplacements_eventuallyEq] with x hx
+  filter_upwards [centerDisplacements_eventuallyEq_canceled] with x hx
   exact congrArg (fun y ↦ y.2 i) hx
 
 /-- The factor left after extracting `ε²` from the first displacement. It is nonzero at
@@ -418,7 +411,7 @@ private theorem secondFramedDisplacementFactor_base_ne :
   intro h
   have hcoord := congrArg (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 1) h
   norm_num [secondDisplacementFactor, secondEnergyFactor,
-    firstSpectralFactors_base, firstGradientFactors_base,
+    DFP.FirstLeg.spectralFactors_base, DFP.FirstLeg.gradientFactors_base,
     DFP.FirstLeg.frame, DFP.FirstLeg.outputMetric,
     RealSymmetric2.lowVector, RealSymmetric2.lowRaw, RealSymmetric2.lowDenom,
     RealSymmetric2.low, RealSymmetric2.gap, EuclideanPlane.frame,

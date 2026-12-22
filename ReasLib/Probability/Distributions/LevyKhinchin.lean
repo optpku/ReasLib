@@ -134,7 +134,7 @@ lemma canonicalMeasureCover_spanning :
 
 /-- For a canonical measure on `ℝ`, σ-finiteness is a derived consequence of the no-atom and
 truncated-second-moment conditions. -/
-theorem sigmaFinite {ν : Measure ℝ} (hν : IsCanonicalMeasure ν) : SigmaFinite ν := by
+theorem sigmaFinite {ν : Measure ℝ} [hν : IsCanonicalMeasure ν] : SigmaFinite ν := by
   let cover : Set (Set ℝ) :=
     Set.insert ({0} : Set ℝ) (Set.range canonicalMeasureCoverSet)
   have hcount : cover.Countable := by
@@ -168,9 +168,7 @@ theorem sigmaFinite {ν : Measure ℝ} (hν : IsCanonicalMeasure ν) : SigmaFini
         exact Or.inr ⟨n, rfl⟩
   exact Measure.sigmaFinite_of_countable hcount hfinite hcover
 
-/-- A canonical measure is σ-finite. -/
-instance instSigmaFinite (ν : Measure ℝ) [hν : IsCanonicalMeasure ν] : SigmaFinite ν :=
-  hν.sigmaFinite
+attribute [instance] sigmaFinite
 
 end IsCanonicalMeasure
 

@@ -32,6 +32,11 @@ theorem mem_segment_zero_prod_iff {a p : ℝ × ℝ} :
     refine ⟨1 - t, t, by linarith, ht0, by ring, ?_⟩
     refine Prod.ext ?_ ?_ <;> simp [h1, h2]
 
+theorem fourSpokeModelLeaf_dot_self (i : Fin 4) :
+    (fourSpokeModelLeaf i).1 * (fourSpokeModelLeaf i).1 +
+      (fourSpokeModelLeaf i).2 * (fourSpokeModelLeaf i).2 = 1 := by
+  rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
+
 theorem fourSpokeModelLeaf_ne_zero (i : Fin 4) : fourSpokeModelLeaf i ≠ (0 : ℝ × ℝ) := by
   rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
     simp [fourSpokeModelLeaf, Prod.ext_iff]
@@ -44,16 +49,16 @@ theorem fourSpokeModelLeaf_injective : Function.Injective fourSpokeModelLeaf := 
       norm_num [fourSpokeModelLeaf, Prod.ext_iff]
 
 theorem segment_zero_fourSpokeModelLeaf_subset (i : Fin 4) :
-    segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ spliceSquare := by
+    segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ Set.symmetricUnitSquare := by
   intro p hp
   obtain ⟨t, ht0, ht1, h1, h2⟩ := mem_segment_zero_prod_iff.mp hp
-  rw [mem_spliceSquare]
+  rw [Set.mem_symmetricUnitSquare]
   rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
     · norm_num [fourSpokeModelLeaf] at h1 h2
       refine ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
 theorem eq_of_mem_frontier_spliceSquare_of_snd_eq_zero {p : ℝ × ℝ}
-    (hp : p ∈ frontier spliceSquare) (h : p.2 = 0) : p = (1, 0) ∨ p = (-1, 0) := by
+    (hp : p ∈ frontier Set.symmetricUnitSquare) (h : p.2 = 0) : p = (1, 0) ∨ p = (-1, 0) := by
   rw [← spliceSquareBoundary_eq_frontier, mem_spliceSquareBoundary] at hp
   rcases hp.2 with h1 | h1 | h1 | h1
   · exact Or.inr (Prod.ext h1 h)
@@ -62,7 +67,7 @@ theorem eq_of_mem_frontier_spliceSquare_of_snd_eq_zero {p : ℝ × ℝ}
   · rw [h] at h1; norm_num at h1
 
 theorem segment_zero_fourSpokeModelLeaf_inter_frontier (i : Fin 4) :
-    segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ∩ frontier spliceSquare =
+    segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ∩ frontier Set.symmetricUnitSquare =
       {fourSpokeModelLeaf i} := by
   rw [← spliceSquareBoundary_eq_frontier]
   refine Subset.antisymm ?_ ?_
@@ -102,7 +107,7 @@ theorem segment_zero_fourSpokeModelLeaf_inter_frontier (i : Fin 4) :
     refine ⟨right_mem_segment ℝ _ _, ?_⟩
     rw [mem_spliceSquareBoundary]
     rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
-      refine ⟨?_, ?_⟩ <;> norm_num [fourSpokeModelLeaf, mem_spliceSquare]
+      refine ⟨?_, ?_⟩ <;> norm_num [fourSpokeModelLeaf, Set.mem_symmetricUnitSquare]
 
 theorem segment_zero_fourSpokeModelLeaf_inter {i j : Fin 4} (hij : i ≠ j) :
     segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ∩
@@ -142,7 +147,7 @@ theorem image_segment_fourSpokePlaneEquiv (a b : ℝ × ℝ) :
     exact ⟨s • a + t • b, ⟨s, t, hs, ht, hst, rfl⟩, by rw [map_add, map_smul, map_smul]⟩
 
 noncomputable def fourSpokeSquare : Set (EuclideanSpace ℝ (Fin 2)) :=
-  fourSpokePlaneEquiv '' spliceSquare
+  fourSpokePlaneEquiv '' Set.symmetricUnitSquare
 
 noncomputable def fourSpokeCentre : EuclideanSpace ℝ (Fin 2) := fourSpokePlaneEquiv 0
 
@@ -164,9 +169,9 @@ theorem isPLBall_fourSpokeSquare : IsPLBall 2 fourSpokeSquare :=
     (isPLHomeomorphOn_fourSpokePlaneEquiv isPLBall_spliceSquare.isPolyhedron)
 
 theorem frontier_fourSpokeSquare :
-    frontier fourSpokeSquare = fourSpokePlaneEquiv '' frontier spliceSquare := by
+    frontier fourSpokeSquare = fourSpokePlaneEquiv '' frontier Set.symmetricUnitSquare := by
   simpa [fourSpokeSquare] using
-    (fourSpokePlaneEquiv.toHomeomorph.image_frontier spliceSquare).symm
+    (fourSpokePlaneEquiv.toHomeomorph.image_frontier Set.symmetricUnitSquare).symm
 
 theorem isPLBall_fourSpokeArm (i : Fin 4) : IsPLBall 1 (fourSpokeArm i) :=
   isPLBall_segment (fourSpokeCentre_ne_leaf i)
@@ -301,10 +306,10 @@ theorem fourSpokeFlip_apply (x : ℝ × ℝ) :
     fourSpokeFlip (fourSpokePlaneEquiv x) = fourSpokePlaneEquiv (Prod.swap x) := by
   simp [fourSpokeFlip, Prod.swap]
 
-theorem image_swap_spliceSquare : Prod.swap '' spliceSquare = spliceSquare := by
-  have hiff : ∀ p : ℝ × ℝ, Prod.swap p ∈ spliceSquare ↔ p ∈ spliceSquare := by
+theorem image_swap_spliceSquare : Prod.swap '' Set.symmetricUnitSquare = Set.symmetricUnitSquare := by
+  have hiff : ∀ p : ℝ × ℝ, Prod.swap p ∈ Set.symmetricUnitSquare ↔ p ∈ Set.symmetricUnitSquare := by
     intro p
-    simp only [mem_spliceSquare, Prod.fst_swap, Prod.snd_swap]
+    simp only [Set.mem_symmetricUnitSquare, Prod.fst_swap, Prod.snd_swap]
     tauto
   refine Subset.antisymm ?_ fun p hp => ⟨Prod.swap p, (hiff p).mpr hp, Prod.swap_swap p⟩
   rintro x ⟨y, hy, rfl⟩

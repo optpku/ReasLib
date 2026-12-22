@@ -32,7 +32,7 @@ theorem box_ext {R S : RationalBox 2} (hl : R.lower = S.lower) (hu : R.upper = S
   ring
 
 def horizontalCenter (R : RationalBox 2) (x : ℚ) : Fin 2 → ℚ :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ![x, centerQ R 1]
 
 theorem horizontalTube_eq_rightSweep (R : RationalBox 2) {x : ℚ}

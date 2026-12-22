@@ -69,8 +69,7 @@ theorem cylinderCover_exists_diffeomorph_of_injective
       ∀ p : SphereTwo × ℝ, d p = UniversalCover.proj (Psi p) := by
   have hlocal : IsLocalDiffeomorph CylinderI I ∞
       (fun p : SphereTwo × ℝ => UniversalCover.proj (Psi p)) :=
-    isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I) (M := M))
-      Psi.isLocalDiffeomorph
+    UniversalCover.proj_comp_localDiffeo Psi
   exact ⟨hlocal.diffeomorphOfBijective ⟨hinjective, hsurjective⟩, fun _ => rfl⟩
 
 theorem cylinderCover_exists_fixed_metric_diffeomorph

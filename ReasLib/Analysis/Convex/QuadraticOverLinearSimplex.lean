@@ -104,7 +104,7 @@ theorem sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex
     rcases hbad with ⟨i, hlam_zero, hxi_ne⟩
     have hphi_top : quadratic_over_linear (x i, lam i) = ⊤ := by
       refine quadratic_over_linear_of_nonpos_of_ne_origin ?_ ?_
-      · simpa [hlam_zero]
+      · simp [hlam_zero]
       · intro hpair
         have hxi_zero : x i = 0 := by
           simpa using congrArg Prod.fst hpair

@@ -9,6 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.Algebra.Polynomial.Eval.Defs
+import ReasLib.Algebra.Polynomial.NatEval
 
 /-!
 # Polynomial-time maps
@@ -40,15 +41,6 @@ structure PolynomialTimeMap
 
 namespace PolynomialTimeMap
 
-private lemma polynomialEvalNatMonotone (p : Polynomial ℕ) :
-    Monotone p.eval := by
-  refine Polynomial.induction_on' p ?_ ?_
-  · intro q r hq hr x y hxy
-    simpa [Polynomial.eval_add] using add_le_add (hq hxy) (hr hxy)
-  · intro n a x y hxy
-    simpa [Polynomial.eval_monomial, Nat.mul_comm] using
-      mul_le_mul_left (pow_le_pow_left' hxy n) a
-
 /-- The runtime bound for composition of polynomial-time maps. -/
 theorem compRuntimeLe
     {α β γ : Type}
@@ -67,7 +59,7 @@ theorem compRuntimeLe
   have hfTimeMonotone :
       f.timeBound.eval (middleEncodingSize (g.toFun a)) ≤
         f.timeBound.eval (g.outputSizeBound.eval (inputEncodingSize a)) :=
-    polynomialEvalNatMonotone f.timeBound hgOutput
+    Polynomial.monotone_nat_eval f.timeBound hgOutput
   calc
     g.runtime a + f.runtime (g.toFun a) ≤
         g.timeBound.eval (inputEncodingSize a) +
@@ -97,7 +89,7 @@ theorem compOutputSizeLe
   have hfOutputMonotone :
       f.outputSizeBound.eval (middleEncodingSize (g.toFun a)) ≤
         f.outputSizeBound.eval (g.outputSizeBound.eval (inputEncodingSize a)) :=
-    polynomialEvalNatMonotone f.outputSizeBound hgOutput
+    Polynomial.monotone_nat_eval f.outputSizeBound hgOutput
   calc
     outputEncodingSize (f.toFun (g.toFun a)) ≤
         f.outputSizeBound.eval (middleEncodingSize (g.toFun a)) := by

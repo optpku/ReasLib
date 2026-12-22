@@ -56,7 +56,7 @@ instance diracProba_isInfinitelyDivisible (x : ℝ) :
 theorem IsInfinitelyDivisible.mul
     {A : Type u} [AddCommMonoid A] [MeasurableSpace A] [MeasurableAdd₂ A]
     {μ ν : ProbabilityMeasure A}
-    (hμ : IsInfinitelyDivisible μ) (hν : IsInfinitelyDivisible ν) :
+    [hμ : IsInfinitelyDivisible μ] [hν : IsInfinitelyDivisible ν] :
     IsInfinitelyDivisible (μ * ν) := by
   refine ⟨fun n ↦ ?_⟩
   obtain ⟨μroot, hμroot⟩ := hμ.exists_root n
@@ -66,11 +66,6 @@ theorem IsInfinitelyDivisible.mul
     rw [toMeasure_mul, toMeasure_mul, Measure.conv_comm]
   exact ⟨μroot * νroot, by rw [hcomm.mul_pow, hμroot, hνroot]⟩
 
-/-- The convolution of two infinitely divisible probability laws is infinitely divisible. -/
-instance instIsInfinitelyDivisibleMul
-    {A : Type u} [AddCommMonoid A] [MeasurableSpace A] [MeasurableAdd₂ A]
-    (μ ν : ProbabilityMeasure A) [hμ : IsInfinitelyDivisible μ] [hν : IsInfinitelyDivisible ν] :
-    IsInfinitelyDivisible (μ * ν) :=
-  hμ.mul hν
+attribute [instance] IsInfinitelyDivisible.mul
 
 end MeasureTheory.ProbabilityMeasure

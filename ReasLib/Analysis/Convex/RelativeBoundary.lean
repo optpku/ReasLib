@@ -49,7 +49,7 @@ open scoped Matrix Pointwise
 lemma euclideanRelativeBoundary_eq_diff_of_isClosed {n : ℕ}
     {C : Set (EuclideanSpace ℝ (Fin n))} (hC : IsClosed C) :
     euclideanRelativeBoundary n C = C \ euclideanRelativeInterior n C := by
-  simpa [euclideanRelativeBoundary, hC.closure_eq]
+  simp [euclideanRelativeBoundary]
 
 /-- Relative boundary in `Fin n → ℝ`, transported via `EuclideanSpace.equiv`. -/
 @[expose] noncomputable def euclideanRelativeBoundary_fin (n : ℕ) (C : Set (Fin n → ℝ)) : Set (Fin n → ℝ) :=
@@ -171,7 +171,7 @@ lemma exists_two_rb_points_with_ri_point_on_openSegment {n : ℕ}
     have hzmem : z ∈ ({x₁} : Set (EuclideanSpace ℝ (Fin n))) := by
       have : z ∈ openSegment ℝ x₁ x₁ := by simpa using hzseg
       have hopen : openSegment ℝ x₁ x₁ = ({x₁} : Set (EuclideanSpace ℝ (Fin n))) := by
-        simpa using (openSegment_same (𝕜 := ℝ) x₁)
+        simp
       simpa [hopen] using this
     have : z ∈ D := by
       have : z = x₁ := by simpa using hzmem
@@ -261,8 +261,7 @@ lemma exists_relativeBoundary_mem_openSegment {n : ℕ}
     have ht1img :
         g t1 ∈ (fun z => y + z) '' (ε • euclideanUnitBall n) := by
       refine ⟨t1 • v, ht1ball, ?_⟩
-      simp [g, v, AffineMap.lineMap_apply_module', add_comm, add_left_comm, add_assoc,
-        sub_eq_add_neg]
+      simp [g, v, AffineMap.lineMap_apply_module', add_comm, sub_eq_add_neg]
     exact hsub ⟨ht1img, ht1aff⟩
   have ht1S : t1 ∈ S := ⟨ht1C, ht1Icc⟩
   have ht0pos : 0 < t0 := by
@@ -278,7 +277,7 @@ lemma exists_relativeBoundary_mem_openSegment {n : ℕ}
     · linarith [ht0lt1]
     · exact ht0pos
     · linarith
-    · simpa [z, g, AffineMap.lineMap_apply_module] using (rfl : g t0 = g t0)
+    · simp [z, g, AffineMap.lineMap_apply_module]
   have hz_not_ri : z ∉ euclideanRelativeInterior n C := by
     intro hzri
     rcases hzri with ⟨hz_aff', εz, hεz, hzsub⟩
@@ -315,16 +314,15 @@ lemma exists_relativeBoundary_mem_openSegment {n : ℕ}
         refine ⟨δ • v, hδball, by simp⟩
       exact hzsub ⟨hzimg, hzplus_aff⟩
     have hz_eq : z = y + t0 • v := by
-      simp [z, g, v, AffineMap.lineMap_apply_module', add_comm, add_left_comm, add_assoc]
+      simp [z, g, v, AffineMap.lineMap_apply_module', add_comm]
     have htdir : g (t0 + δ) = z + δ • v := by
       calc
         g (t0 + δ) = y + (t0 + δ) • v := by
-          simp [g, v, AffineMap.lineMap_apply_module', add_comm, add_left_comm, add_assoc]
+          simp [g, v, AffineMap.lineMap_apply_module', add_comm]
         _ = y + t0 • v + δ • v := by
-          simp [add_smul, add_assoc, add_left_comm, add_comm]
+          simp [add_smul, add_assoc]
         _ = z + δ • v := by
-          simpa [hz_eq, add_assoc, add_comm, add_left_comm] using
-            (rfl : y + t0 • v + δ • v = y + t0 • v + δ • v)
+          simp [hz_eq, add_assoc]
     have ht0δIcc : t0 + δ ∈ Set.Icc (0 : ℝ) 1 := by
       refine ⟨?_, ?_⟩
       · linarith [hδnonneg, ht0S.2.1]
@@ -363,7 +361,7 @@ lemma euclideanRelativeBoundary_nonempty_of_isClosed_convex_of_not_affine {n : �
         exists_relativeBoundary_mem_openSegment (n := n) (C := C) hCclosed
           (y := y) (x := x) hyri hxaff hxC with ⟨z, hzrb, _hzseg⟩
     have : z ∈ (euclideanRelativeBoundary n C) := hzrb
-    simpa [hDempty] using hzrb
+    simp [hDempty] at hzrb
   have hCeq :
       (affineSpan ℝ C : Set (EuclideanSpace ℝ (Fin n))) = C :=
     Set.Subset.antisymm hsubset (subset_affineSpan ℝ C)
@@ -429,7 +427,7 @@ lemma exists_supportingHyperplane_of_convex_relativeBoundary {n : ℕ}
   have hf0 : f ≠ 0 := by
     intro hf
     have hzero : b ⬝ᵥ b = 0 := by
-      have : f (e.symm b) = 0 := by simpa [hf]
+      have : f (e.symm b) = 0 := by simp [hf]
       simpa [f, dotProductLinear] using this
     have hb' : b = 0 := (dotProduct_self_eq_zero (v := b)).1 hzero
     exact hb0 hb'
@@ -488,7 +486,7 @@ lemma not_convex_euclideanRelativeBoundary_of_not_affine_not_closedHalf {n : ℕ
     have hfy0 : f y0 ≤ a := hC_le y0 hy0C
     have hfy :
         f y = (1 - (1 / 2 : ℝ)) * f y0 + (1 / 2 : ℝ) * f x0 := by
-      simp [y, map_add, map_smul, mul_add, add_comm, add_left_comm, add_assoc]
+      simp [y, map_add, map_smul, add_comm]
     have hhalf : (1 - (2⁻¹ : ℝ)) = (2⁻¹ : ℝ) := by norm_num
     have hfy' :
         f y = (1 / 2 : ℝ) * f y0 + (1 / 2 : ℝ) * f x0 := by
@@ -505,7 +503,7 @@ lemma not_convex_euclideanRelativeBoundary_of_not_affine_not_closedHalf {n : ℕ
           (y := y) (x := x) hyri hxaff hxC with ⟨z, hzrb, hzseg⟩
     rcases hzseg with ⟨s, t, hs, ht, hst, rfl⟩
     have hfz : f (s • y + t • x) = s * f y + t * f x := by
-      simp [map_add, map_smul, mul_add, add_comm, add_left_comm, add_assoc]
+      simp [map_add, map_smul, add_comm]
     have hfz_lt : f (s • y + t • x) < a := by
       calc
         f (s • y + t • x) = s * f y + t * f x := hfz
@@ -514,11 +512,11 @@ lemma not_convex_euclideanRelativeBoundary_of_not_affine_not_closedHalf {n : ℕ
                 add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left hfy_lt hs)
                   (mul_le_mul_of_nonneg_left hxfle (le_of_lt ht))
         _ = (s + t) * a := by ring
-        _ = a := by simpa [hst]
+        _ = a := by simp [hst]
     have hfz_eq : f (s • y + t • x) = a := by
       exact hD_eq _ hzrb
     have : f (s • y + t • x) < f (s • y + t • x) := by
-      simpa [hfz_eq] using hfz_lt
+      simp [hfz_eq] at hfz_lt
     exact (lt_irrefl _ this)
   have hCeq :
       C = (affineSpan ℝ C : Set (EuclideanSpace ℝ (Fin n))) ∩ {x | f x ≤ a} := by
@@ -601,13 +599,12 @@ lemma isBounded_inter_line_of_relativeBoundary_endpoints {n : ℕ}
                       = ((1 - t) * b) • v + (t * s) • v := by
                           simp [smul_smul]
                   _ = ((1 - t) * b + t * s) • v := by
-                          simpa [add_smul] using
-                            (add_smul ((1 - t) * b) (t * s) v).symm
+                          simp [add_smul]
               simp [hx1, hv]
     have hcomb' (t : ℝ) :
         (1 - t) • y + t • z = x₁ + ((1 - t) * b + t * s) • v := by
       have h1 : (1 - t) + t = 1 := by
-        simpa using (sub_add_cancel 1 t)
+        simp
       simpa [h1] using hcomb t
     have hs0 : 0 ≤ s := by
       by_contra hs0
@@ -657,8 +654,7 @@ lemma isBounded_inter_line_of_relativeBoundary_endpoints {n : ℕ}
         field_simp [hden]
         ring
       have hx1v : x₁ + v = x₂ := by
-        simpa [v, sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-          (add_sub_cancel_left x₁ x₂)
+        simp [v, sub_eq_add_neg]
       have hx2eq : (1 - t) • y + t • z = x₂ := by
         have htmp : (1 - t) • y + t • z = x₁ + (1 : ℝ) • v := by
           simpa [hcoef] using hcomb' t
@@ -768,7 +764,7 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
   have hvinner : 0 < inner ℝ v v := by
     have hnonneg : 0 ≤ inner ℝ v v := by
       have : 0 ≤ ‖v‖ ^ 2 := by nlinarith
-      simpa [real_inner_self_eq_norm_sq] using this
+      simp
     have hneq : inner ℝ v v ≠ 0 := by
       intro h
       apply hv0
@@ -780,11 +776,9 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
   have hy_le : f y ≤ f x := hymin' x hxK
   have hz_ge : f x ≤ f z := hzmax' x hxK
   have hfy : f y = f x + ty * inner ℝ v v := by
-    simp [f, hy_eq, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-      mul_assoc, add_comm, add_left_comm, add_assoc]
+    simp [f, hy_eq, inner_add_left, inner_smul_left]
   have hfz : f z = f x + tz * inner ℝ v v := by
-    simp [f, hz_eq, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-      mul_assoc, add_comm, add_left_comm, add_assoc]
+    simp [f, hz_eq, inner_add_left, inner_smul_left]
   have hty_le : ty ≤ 0 := by
     nlinarith [hy_le, hfy, hvinner]
   have htz_ge : 0 ≤ tz := by
@@ -815,14 +809,12 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
   have hty_lt : ty < 0 := by
     have hmin' : f y ≤ f (x - ε • v) := hymin' (x - ε • v) hxminusK
     have hfxminus : f (x - ε • v) = f x - ε * inner ℝ v v := by
-      simp [f, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-        mul_assoc, add_comm, add_left_comm, add_assoc, sub_eq_add_neg]
+      simp [f, inner_add_left, inner_smul_left, sub_eq_add_neg]
     nlinarith [hmin', hfy, hfxminus, hvinner, hεpos]
   have htz_gt : 0 < tz := by
     have hmax' : f (x + ε • v) ≤ f z := hzmax' (x + ε • v) hxplusK
     have hfxplus : f (x + ε • v) = f x + ε * inner ℝ v v := by
-      simp [f, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-        mul_assoc, add_comm, add_left_comm, add_assoc]
+      simp [f, inner_add_left, inner_smul_left]
     nlinarith [hmax', hfz, hfxplus, hvinner, hεpos]
   set lam : ℝ := (-ty) / (tz - ty)
   have hden : 0 < tz - ty := by linarith [hty_lt, htz_gt]
@@ -856,7 +848,7 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
           _ =
               ((1 - lam) • x + (1 - lam) • (ty • v)) +
                 (lam • x + lam • (tz • v)) := by
-                  simp [smul_add, add_assoc, add_left_comm, add_comm]
+                  simp [smul_add, add_assoc, add_comm]
           _ =
               ((1 - lam) • x + lam • x) +
                 ((1 - lam) • (ty • v) + lam • (tz • v)) := by
@@ -871,18 +863,17 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
                   calc
                     (1 - lam) • (ty • v) + lam • (tz • v)
                         = ((1 - lam) * ty) • v + (lam * tz) • v := by
-                            simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+                            simp [smul_smul, mul_comm]
                     _ = ((1 - lam) * ty + lam * tz) • v := by
-                            simpa [add_smul] using
-                              (add_smul ((1 - lam) * ty) (lam * tz) v).symm
-                simpa [hx, hv]
+                            simp [add_smul]
+                simp [hx, hv]
           _ = x + ((1 - lam) * ty + lam * tz) • v := by
                 simp
       calc
         (1 - lam) • y + lam • z
             = x + ((1 - lam) * ty + lam * tz) • v := hxeq
         _ = x := by
-            simpa [hcoeff]
+            simp [hcoeff]
   have hyC : y ∈ C := hyK.2
   have hzC : z ∈ C := hzK.2
   have hy_not_ri : y ∉ euclideanRelativeInterior n C := by
@@ -902,8 +893,7 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
     have hyminusK : y - ε' • v ∈ K := ⟨hyminusLx, hyminus⟩
     have hmin' : f y ≤ f (y - ε' • v) := hymin' (y - ε' • v) hyminusK
     have hfyminus : f (y - ε' • v) = f y - ε' * inner ℝ v v := by
-      simp [f, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-        mul_assoc, add_comm, add_left_comm, add_assoc, sub_eq_add_neg]
+      simp [f, inner_add_left, inner_smul_left, sub_eq_add_neg]
     nlinarith [hmin', hfyminus, hvinner, hε'pos]
   have hz_not_ri : z ∉ euclideanRelativeInterior n C := by
     intro hzri
@@ -922,8 +912,7 @@ lemma exists_boundary_segment_of_bounded_parallel_slice {n : ℕ}
     have hzplusK : z + ε' • v ∈ K := ⟨hzplusLx, hzplus⟩
     have hmax' : f (z + ε' • v) ≤ f z := hzmax' (z + ε' • v) hzplusK
     have hfzplus : f (z + ε' • v) = f z + ε' * inner ℝ v v := by
-      simp [f, inner_add_left, inner_smul_left, inner_smul_right, mul_comm, mul_left_comm,
-        mul_assoc, add_comm, add_left_comm, add_assoc]
+      simp [f, inner_add_left, inner_smul_left]
     nlinarith [hmax', hfzplus, hvinner, hε'pos]
   have hyrb : y ∈ euclideanRelativeBoundary n C := by
     have : y ∈ C \ euclideanRelativeInterior n C := ⟨hyC, hy_not_ri⟩
@@ -986,7 +975,7 @@ theorem exists_boundary_segment_of_mem_relativeInterior
     ·
       have : x₂ - x₁ ∈ Submodule.span ℝ ({x₂ - x₁} : Set (EuclideanSpace ℝ (Fin n))) :=
         Submodule.subset_span (by simp)
-      simpa [M] using this
+      simp [M]
     ·
       have hx₁A : x₁ ∈ affineSpan ℝ C := (subset_affineSpan (k := ℝ) (s := C)) hx₁C
       have hx₂A : x₂ ∈ affineSpan ℝ C := (subset_affineSpan (k := ℝ) (s := C)) hx₂C

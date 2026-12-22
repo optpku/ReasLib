@@ -77,7 +77,7 @@ theorem hasDerivAt_heat_source_of_jets {ν t : ℝ} (hν : 0 < ν) (ht : 0 < t)
       (BoundedSpatialJets.truncate Plane F 1 3 (by omega) (J s)) y = _
     rw [BoundedSpatialJets.function_truncate, hJ]
   have hL (s : ℝ) : LipschitzWith ⟨B, hB0⟩ (g s) := by
-    have hl := (BoundedSpatialJets.valueMap Plane F).lipschitz.comp
+    have hl := (BoundedSpatialJets.valueMap Plane F).lipschitzWith.comp
       (jet_lipschitz F 0 (P (J s)) 0)
     have he : (fun y => BoundedSpatialJets.valueMap Plane F ((P (J s)).val 0 y)) = g s := by
       exact hP s

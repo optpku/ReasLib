@@ -29,8 +29,8 @@ private theorem mem_corner_of_small_of_zero {a b : Bool} {p : ℝ × ℝ}
 theorem IsCylindricalDiagram.crossing_corner_base_mem_nhdsSetWithin
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : (ℝ × ℝ) × ℝ → E} {C X Y R : Set E}
-    (hf : IsCylindricalDiagram f spliceSquare C)
-    (hends : ∀ p ∈ spliceSquare, f (p, 0) = f (p, 1)) (a b : Bool)
+    (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
+    (hends : ∀ p ∈ Set.symmetricUnitSquare, f (p, 0) = f (p, 1)) (a b : Bool)
     (hfirst : f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X)
     (hsecond : f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y)
     (hpages : ∀ i : Fin 4, f '' section34MarkedRibbon i = C ∩
@@ -42,7 +42,7 @@ theorem IsCylindricalDiagram.crossing_corner_base_mem_nhdsSetWithin
     f '' (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) ∈
       𝓝ˢ[frontier R] (f '' section34MarkedAxis) := by
   let V := Ioo (-1 / 2 : ℝ) (1 / 2) ×ˢ Ioo (-1 / 2 : ℝ) (1 / 2)
-  let Z := (spliceSquare \ V) ×ˢ Icc (0 : ℝ) 1
+  let Z := (Set.symmetricUnitSquare \ V) ×ˢ Icc (0 : ℝ) 1
   have hV : IsOpen V := isOpen_Ioo.prod isOpen_Ioo
   have hZ : IsCompact Z :=
     ((isCompact_Icc.prod isCompact_Icc).diff hV).prod isCompact_Icc

@@ -99,7 +99,7 @@ theorem SubgradientMethod.geometric_sq_distance_recurrence
   have hstep_nonneg : 0 ≤ α0 * q ^ k := le_of_lt (by
     simpa [h_step k] using method.stepSize_pos (k + 1) hk)
   have hmem : method.subgradient (k + 1) ∈ subdifferentialAt f (method.iterateValue (k + 1)) := by
-    simpa [SubgradientMethod.iterateValue_eq, h_objective] using method.subgradient_mem_at hk
+    simpa [SubgradientMethod.iterateValue_eq, h_objective] using method.subgradient_mem (k + 1) hk
   have hangle :
       δ₁ * ‖method.subgradient (k + 1)‖ * ‖method.iterateValue (k + 1) - xStar‖ ≤
         method.subgradient (k + 1) (method.iterateValue (k + 1) - xStar) :=
@@ -216,6 +216,7 @@ private lemma geometric_envelope_parameter_exists
   dsimp [β]
   nlinarith [hs_sq]
 
+omit [InnerProductSpace ℝ E] [CompleteSpace E] in
 /-- If `0 < β ≤ δ₁` and `α0` exceeds `δ₁ * ‖x1 - xStar‖ + 1`, the initial
 distance is bounded by `α0 / β`. -/
 private lemma initial_distance_le_alpha0_div_beta

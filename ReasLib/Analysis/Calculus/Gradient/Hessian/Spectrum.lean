@@ -34,10 +34,9 @@ divided by the squared norm of `y`. -/
 theorem rayleighQuotient_hessianAt_eq
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {f : E → ℝ} {z y : E} :
-    ContinuousLinearMap.rayleighQuotient (hessianAt f z) y =
+    ContinuousLinearMap.rayleighQuotient (hessian f z) y =
       hessianQuadraticAt f z y / ‖y‖ ^ 2 := by
-  rw [ContinuousLinearMap.rayleighQuotient, hessianQuadraticAt_eq_reApplyInnerSelf,
-    hessianAt_eq_hessian]
+  rw [ContinuousLinearMap.rayleighQuotient, hessianQuadraticAt_eq_reApplyInnerSelf]
 
 universe u
 
@@ -66,41 +65,40 @@ theorem leastEigenvalue_mul_normSq_le_hessianQuadraticAt
     (hy : y ≠ 0)
     (hC2z : ContDiffAt ℝ 2 f z)
     (hLeast :
-      IsLeast {μ : ℝ | Module.End.HasEigenvalue (hessianAt f z).toLinearMap μ} lambda) :
+      IsLeast {μ : ℝ | Module.End.HasEigenvalue (hessian f z).toLinearMap μ} lambda) :
     lambda * ‖y‖ ^ (2 : ℕ) ≤ hessianQuadraticAt f z y := by
   have hNontrivial : Nontrivial E := ⟨⟨y, 0, hy⟩⟩
   have hSymm :
-      ((hessianAt f z).toLinearMap).IsSymmetric := by
-    rw [hessianAt_eq_hessian]
+      ((hessian f z).toLinearMap).IsSymmetric := by
     exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (hessian_isSelfAdjoint hC2z)
   have hBddBelow :
       BddBelow
         (Set.range
           (fun x : {x : E // x ≠ 0} ↦
-            ContinuousLinearMap.rayleighQuotient (hessianAt f z) x)) := by
-    refine ⟨-‖hessianAt f z‖, ?_⟩
+            ContinuousLinearMap.rayleighQuotient (hessian f z) x)) := by
+    refine ⟨-‖hessian f z‖, ?_⟩
     intro r hr
     rcases hr with ⟨v, rfl⟩
-    -- The Rayleigh quotient is uniformly bounded below by `-‖hessianAt f z‖`.
-    have hv := (hessianAt f z).rayleighQuotient_le_norm v
+    -- The Rayleigh quotient is uniformly bounded below by `-‖hessian f z‖`.
+    have hv := (hessian f z).rayleighQuotient_le_norm v
     have habs := abs_le.mp hv
     linarith
   have hInfEigen :
       Module.End.HasEigenvalue
-        (hessianAt f z).toLinearMap
+        (hessian f z).toLinearMap
         (⨅ x : {x : E // x ≠ 0},
-          ContinuousLinearMap.rayleighQuotient (hessianAt f z) x) := by
+          ContinuousLinearMap.rayleighQuotient (hessian f z) x) := by
     -- Symmetry identifies the Rayleigh infimum as an eigenvalue.
     simpa [ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply] using
       (@LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional
-        ℝ _ E _ _ _ (hessianAt f z).toLinearMap hNontrivial hSymm)
+        ℝ _ E _ _ _ (hessian f z).toLinearMap hNontrivial hSymm)
   have hRay :
-      lambda ≤ ContinuousLinearMap.rayleighQuotient (hessianAt f z) y := by
+      lambda ≤ ContinuousLinearMap.rayleighQuotient (hessian f z) y := by
     calc
       lambda ≤
           ⨅ x : {x : E // x ≠ 0},
-            ContinuousLinearMap.rayleighQuotient (hessianAt f z) x := hLeast.2 hInfEigen
-      _ ≤ ContinuousLinearMap.rayleighQuotient (hessianAt f z) y := ciInf_le hBddBelow ⟨y, hy⟩
+            ContinuousLinearMap.rayleighQuotient (hessian f z) x := hLeast.2 hInfEigen
+      _ ≤ ContinuousLinearMap.rayleighQuotient (hessian f z) y := ciInf_le hBddBelow ⟨y, hy⟩
   have hy_sq_pos : 0 < ‖y‖ ^ (2 : ℕ) := by
     exact pow_pos (norm_pos_iff.mpr hy) 2
   have hScaled :
@@ -115,24 +113,23 @@ theorem exists_isLeast_hessianAt_eigenvalue
     [Nontrivial E] {f : E → ℝ} {z : E}
     (hC2z : ContDiffAt ℝ 2 f z) :
     ∃ lambda : ℝ,
-      IsLeast {μ : ℝ | Module.End.HasEigenvalue (hessianAt f z).toLinearMap μ} lambda := by
+      IsLeast {μ : ℝ | Module.End.HasEigenvalue (hessian f z).toLinearMap μ} lambda := by
   let lambda : ℝ :=
     ⨅ x : {x : E // x ≠ 0},
-      ContinuousLinearMap.rayleighQuotient (hessianAt f z) x
+      ContinuousLinearMap.rayleighQuotient (hessian f z) x
   have hSymm :
-      ((hessianAt f z).toLinearMap).IsSymmetric := by
-    rw [hessianAt_eq_hessian]
+      ((hessian f z).toLinearMap).IsSymmetric := by
     exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp (hessian_isSelfAdjoint hC2z)
   have hBddBelow :
       BddBelow
         (Set.range
           (fun x : {x : E // x ≠ 0} ↦
-            ContinuousLinearMap.rayleighQuotient (hessianAt f z) x)) := by
-    refine ⟨-‖hessianAt f z‖, ?_⟩
+            ContinuousLinearMap.rayleighQuotient (hessian f z) x)) := by
+    refine ⟨-‖hessian f z‖, ?_⟩
     intro r hr
     rcases hr with ⟨v, rfl⟩
     -- The operator norm bounds every Rayleigh quotient from below.
-    have hv := (hessianAt f z).rayleighQuotient_le_norm v
+    have hv := (hessian f z).rayleighQuotient_le_norm v
     have habs := abs_le.mp hv
     linarith
   refine ⟨lambda, ?_⟩
@@ -141,16 +138,16 @@ theorem exists_isLeast_hessianAt_eigenvalue
     simpa [lambda, ContinuousLinearMap.rayleighQuotient, ContinuousLinearMap.reApplyInnerSelf_apply]
       using
         (LinearMap.IsSymmetric.hasEigenvalue_iInf_of_finiteDimensional
-          (T := (hessianAt f z).toLinearMap) hSymm)
+          (T := (hessian f z).toLinearMap) hSymm)
   · intro μ hμ
     rcases hμ.exists_hasEigenvector with ⟨u, hu⟩
     have hu_sq_ne : ‖u‖ ^ (2 : ℕ) ≠ 0 :=
       pow_ne_zero 2 (norm_ne_zero_iff.mpr hu.2)
     have hRayleighEq :
-        ContinuousLinearMap.rayleighQuotient (hessianAt f z) u = μ := by
+        ContinuousLinearMap.rayleighQuotient (hessian f z) u = μ := by
       -- Evaluate the Rayleigh quotient on the eigenvector itself.
       calc
-        ContinuousLinearMap.rayleighQuotient (hessianAt f z) u =
+        ContinuousLinearMap.rayleighQuotient (hessian f z) u =
             hessianQuadraticAt f z u / ‖u‖ ^ (2 : ℕ) := by
               rw [rayleighQuotient_hessianAt_eq]
         _ = (μ * ‖u‖ ^ (2 : ℕ)) / ‖u‖ ^ (2 : ℕ) := by
@@ -158,6 +155,6 @@ theorem exists_isLeast_hessianAt_eigenvalue
         _ = μ := by
               rw [div_eq_mul_inv, mul_assoc, mul_inv_cancel₀ hu_sq_ne, mul_one]
     calc
-      lambda ≤ ContinuousLinearMap.rayleighQuotient (hessianAt f z) u := by
+      lambda ≤ ContinuousLinearMap.rayleighQuotient (hessian f z) u := by
         exact ciInf_le hBddBelow ⟨u, hu.2⟩
       _ = μ := hRayleighEq

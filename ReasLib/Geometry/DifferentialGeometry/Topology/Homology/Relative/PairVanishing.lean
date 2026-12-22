@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Topology
 open SingularPair
 
 def relHomologyVanishes (X : Type u) [TopologicalSpace X] (A : Set X) : Prop :=
-  ∀ n, IsZero (relativeHomology integerCoefficients (TopCat.of X) A n)
+  ∀ n, IsZero (relativeHomology integralSingularCoefficients (TopCat.of X) A n)
 
 theorem relHomologyVanishes.congr {X : Type u} [TopologicalSpace X] {B B' A A' : Set X}
     (hB : B = B') (hA : A = A') (h : relHomologyVanishes B (Subtype.val ⁻¹' A)) :
@@ -45,21 +45,21 @@ theorem isHomotopyEquivInclusion.relHomologyVanishes {X : Type u} [TopologicalSp
   have hincl : TopCat.ofHom e'.toFun = incl (TopCat.of B) (Subtype.val ⁻¹' A) := by
     ext x
     exact he _
-  have hiso : ∀ n, IsIso (inclMap integerCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n) := fun n => by
+  have hiso : ∀ n, IsIso (inclMap integralSingularCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n) := fun n => by
     rw [inclMap_eq_singularHomologyMap, ← hincl]
-    exact isIso_singularHomologyMap_of_homotopyEquiv integerCoefficients e' n
-  have hπ : ∀ n, relπ integerCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n = 0 := fun n =>
-    (les_exact₂ integerCoefficients _ _ n).epi_f_iff.1 (haveI := hiso n; inferInstance)
-  have hδ : ∀ n, δ integerCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n = 0 := fun n =>
-    (les_exact₁ integerCoefficients _ _ n).mono_g_iff.1 (haveI := hiso n; inferInstance)
+    exact isIso_singularHomologyMap_of_homotopyEquiv integralSingularCoefficients e' n
+  have hπ : ∀ n, relπ integralSingularCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n = 0 := fun n =>
+    (les_exact₂ integralSingularCoefficients _ _ n).epi_f_iff.1 (haveI := hiso n; inferInstance)
+  have hδ : ∀ n, δ integralSingularCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) n = 0 := fun n =>
+    (les_exact₁ integralSingularCoefficients _ _ n).mono_g_iff.1 (haveI := hiso n; inferInstance)
   intro n
   cases n with
   | zero =>
     let : HasCoproducts.{u} (ModuleCat.{u} ℤ) := fun _ => inferInstance
-    have : Epi (relπ integerCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) 0) :=
-      inferInstanceAs (Epi ((pair (TopCat.of B) (Subtype.val ⁻¹' A)).homologyπ integerCoefficients 0))
+    have : Epi (relπ integralSingularCoefficients (TopCat.of B) (Subtype.val ⁻¹' A) 0) :=
+      inferInstanceAs (Epi ((pair (TopCat.of B) (Subtype.val ⁻¹' A)).homologyπ integralSingularCoefficients 0))
     exact IsZero.of_epi_eq_zero _ (hπ 0)
-  | succ n => exact (les_exact₃ integerCoefficients _ _ n).isZero_X₂ (hπ (n + 1)) (hδ n)
+  | succ n => exact (les_exact₃ integralSingularCoefficients _ _ n).isZero_X₂ (hπ (n + 1)) (hδ n)
 
 end DifferentialGeometry.Topology
 

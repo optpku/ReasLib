@@ -14,13 +14,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-private theorem cone_union (p : E) (X Y : Set E) :
-    coneSet p (X ∪ Y) = coneSet p X ∪ coneSet p Y := by
-  ext x
-  simp only [mem_coneSet_iff, mem_union, exists_or, or_and_right]
-  aesop
-
 open Classical in
 theorem exists_marked_derived_crossing_cell
     (R Γ : Geometry.SimplicialComplex ℝ E) [Finite R.faces]
@@ -69,7 +62,7 @@ theorem exists_marked_derived_crossing_cell
         (derivedNeighborhoodCell R s).space ∩ P i) ∧
       G '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) =
         (derivedNeighborhoodCell R s).space ∩ Γ.space ∧
-      (∀ j : Fin 2, G '' (spliceSquare ×ˢ ({(j : ℝ)} : Set ℝ)) = D j) ∧
+      (∀ j : Fin 2, G '' (Set.symmetricUnitSquare ×ˢ ({(j : ℝ)} : Set ℝ)) = D j) ∧
       (∀ j : Fin 2, ∀ i, G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ
         ({(j : ℝ)} : Set ℝ)) = D j ∩ P i) ∧
       (∀ j : Fin 2, ∀ i, D j ∩ P i =
@@ -121,7 +114,7 @@ theorem exists_marked_derived_crossing_cell
     simpa only [tubeMeridianParam_quarter] using hGδ i (1 / 4) (by norm_num)
   have hleaf1 (i : Fin 4) : G (fourSpokeModelLeaf i, 1) = δ i (3 / 4) := by
     simpa only [tubeMeridianParam_threeQuarter] using hGδ i (3 / 4) (by norm_num)
-  have hfaces (j : Fin 2) : G '' (spliceSquare ×ˢ ({(j : ℝ)} : Set ℝ)) = D j := by
+  have hfaces (j : Fin 2) : G '' (Set.symmetricUnitSquare ×ˢ ({(j : ℝ)} : Set ℝ)) = D j := by
     fin_cases j
     · simpa using hG0
     · simpa using hG1
@@ -130,15 +123,15 @@ theorem exists_marked_derived_crossing_cell
       G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({(j : ℝ)} : Set ℝ)) =
         D j ∩ P i := by
     have hrib : segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1 ⊆
-        spliceCylinder := prod_mono (segment_fourSpokeModelLeaf_subset_spliceSquare i) subset_rfl
-    have hface : spliceSquare ×ˢ ({(j : ℝ)} : Set ℝ) ⊆ spliceCylinder :=
+        spliceCylinder := prod_mono (segment_zero_fourSpokeModelLeaf_subset i) subset_rfl
+    have hface : Set.symmetricUnitSquare ×ˢ ({(j : ℝ)} : Set ℝ) ⊆ spliceCylinder :=
       prod_mono subset_rfl (singleton_subset_iff.mpr (hjI j))
     have heq : (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) ∩
-        (spliceSquare ×ˢ ({(j : ℝ)} : Set ℝ)) =
+        (Set.symmetricUnitSquare ×ˢ ({(j : ℝ)} : Set ℝ)) =
           segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({(j : ℝ)} : Set ℝ) := by
       ext p
       exact ⟨fun h => ⟨h.1.1, h.2.2⟩, fun h =>
-        ⟨⟨h.1, h.2 ▸ hjI j⟩, segment_fourSpokeModelLeaf_subset_spliceSquare i h.1, h.2⟩⟩
+        ⟨⟨h.1, h.2 ▸ hjI j⟩, segment_zero_fourSpokeModelLeaf_subset i h.1, h.2⟩⟩
     rw [← heq, hG'.bijOn.injOn.image_inter hrib hface, hGr', hfaces]
     ext p
     exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨(hD j ▸ h.1).1, h.2⟩, h.1⟩⟩
@@ -170,9 +163,9 @@ theorem exists_marked_derived_crossing_cell
     · have hh := hb1 i
       rw [← hleaf1 i] at hh
       simpa using hh
-  · rw [image_union, hGr 0, hGr 2, ← cone_union]
+  · rw [image_union, hGr 0, hGr 2, ← Internal.cone_union]
     exact hwhole.1.symm
-  · rw [image_union, hGr 1, hGr 3, ← cone_union]
+  · rw [image_union, hGr 1, hGr 3, ← Internal.cone_union]
     exact hwhole.2.symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

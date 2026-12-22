@@ -90,21 +90,21 @@ private theorem weightedIterates_bounded (L : Module.End ℝ E) (q : NNReal)
   let e := b.equivFun
   -- Local instance justification (construction): the algebraic complexification has no canonical
   -- norm, so coordinates supply one solely for applying the finite-dimensional Gelfand formula.
-  letI : NormedAddCommGroup V := NormedAddCommGroup.induced V _ e e.injective
+  let : NormedAddCommGroup V := NormedAddCommGroup.induced V _ e e.injective
   -- Local instance justification (construction): the transported coordinate norm is compatible
   -- with complex scalar multiplication by construction.
-  letI : NormedSpace ℂ V := NormedSpace.induced ℂ V _ e
+  let : NormedSpace ℂ V := NormedSpace.induced ℂ V _ e
   -- Local instance justification (canonical tensor action): fixing the tensor product's real
   -- module before its normed structure prevents the scalar actions from diverging.
-  letI : Module ℝ V := TensorProduct.leftModule
+  let : Module ℝ V := TensorProduct.leftModule
   -- Local instance justification (restriction of scalars): the comparison maps are real-linear,
   -- so the canonical tensor-product module is equipped with the restricted complex norm.
-  letI : NormedSpace ℝ V :=
+  let : NormedSpace ℝ V :=
     { (TensorProduct.leftModule : Module ℝ V) with
       norm_smul_le := (NormedSpace.restrictScalars ℝ ℂ V).norm_smul_le }
   -- Local instance justification (restriction of scalars): finite dimension over ℂ and the
   -- two-dimensional real structure of ℂ make the complexification finite-dimensional over ℝ.
-  letI : FiniteDimensional ℝ V := FiniteDimensional.trans ℝ ℂ V
+  let : FiniteDimensional ℝ V := FiniteDimensional.trans ℝ ℂ V
   let j : E →ₗ[ℝ] V := TensorProduct.mk ℝ ℂ E 1
   let p : V →ₗ[ℝ] E := TensorProduct.lift ((LinearMap.lsmul ℝ E).comp Complex.reLm)
   let T : V →L[ℂ] V := (Module.End.toContinuousLinearMap V) (L.baseChange ℂ)
@@ -123,7 +123,7 @@ private theorem weightedIterates_bounded (L : Module.End ℝ E) (q : NNReal)
     rwa [hspectrum]
   -- Local instance justification (completeness): the operator space is finite-dimensional over
   -- ℂ, hence complete for its operator norm.
-  letI : CompleteSpace (V →L[ℂ] V) := FiniteDimensional.complete ℂ (V →L[ℂ] V)
+  let : CompleteSpace (V →L[ℂ] V) := FiniteDimensional.complete ℂ (V →L[ℂ] V)
   have hroot : ∀ᶠ (n : ℕ) in Filter.atTop,
       (‖T ^ n‖₊ : ENNReal) ^ (1 / n : ℝ) < (q : ENNReal) :=
     (tendsto_order.1 (spectrum.gelfand_formula T)).2 _ hTρ

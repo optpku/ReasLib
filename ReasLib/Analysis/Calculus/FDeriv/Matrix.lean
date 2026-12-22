@@ -145,11 +145,7 @@ public theorem compositeNonsmoothDirectionalValue_eq_subgradientEval_fderiv
   have hA_toEuclidean :
       Matrix.toEuclideanLin A = (fderiv ℝ f x).toLinearMap := by
     -- Recover the Fréchet derivative from its orthonormal-basis matrix.
-    simpa [A, Matrix.toEuclideanLin_eq_toLin_orthonormal] using
-      (Matrix.toLin_toMatrix
-        (v₁ := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
-        (v₂ := (EuclideanSpace.basisFun (Fin m) ℝ).toBasis)
-        ((fderiv ℝ f x).toLinearMap))
+    simp [A, Matrix.toEuclideanLin_eq_toLin_orthonormal]
   have hAdj :
       LinearMap.adjoint (Matrix.toEuclideanLin A) = Matrix.toEuclideanLin A.transpose := by
     simpa [Matrix.conjTranspose_eq_transpose_of_trivial] using

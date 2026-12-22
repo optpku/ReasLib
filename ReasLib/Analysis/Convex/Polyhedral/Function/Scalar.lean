@@ -47,17 +47,6 @@ private lemma rayRecessionConeAppendedEpigraph
     (fun _ => recessionFunctionEReal_eq_sSup_unrestricted f) 0
   rw [Set.rayRecessionCone_image_linearEquiv, hrec]
 
-/-- A proper convex function takes a value below `⊤`. -/
-private lemma existsNonTopValueOfProper
-    {n : ℕ} {f : (Fin n → ℝ) → EReal}
-    (hproper : ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f) :
-    ∃ x, f x ≠ (⊤ : EReal) := by
-  rcases properConvexFunctionOn_exists_finite_point (n := n) (f := f) hproper with
-    ⟨x0, r0, hx0⟩
-  refine ⟨x0, ?_⟩
-  rw [hx0]
-  exact EReal.coe_ne_top r0
-
 /-- At positive scale, the right scalar multiple of a proper polyhedral convex
 function has a polyhedral appended epigraph. -/
 private lemma polyhedralAppendedEpigraphRightScalarMultipleOfPos
@@ -76,7 +65,8 @@ private lemma polyhedralRightScalarMultipleZero
     (hfpoly : IsPolyhedralConvexFunction n f)
     (hproper : ProperConvexFunctionOn (Set.univ : Set (Fin n → ℝ)) f) :
     IsPolyhedralConvexFunction n (rightScalarMultiple f 0) := by
-  rw [rightScalarMultiple_zero_eq_extendedIndicator hfpoly.1 (existsNonTopValueOfProper hproper)]
+  rw [rightScalarMultiple_zero_eq_extendedIndicator hfpoly.1
+    (exists_point_ne_top_of_proper hproper)]
   exact (isPolyhedralConvexSet_singleton_zero (m := n)).extendedIndicator
 
 /-- Each nonnegative right scalar multiple of a proper polyhedral convex function is polyhedral. -/

@@ -132,7 +132,7 @@ private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_of_map_disk
     hf.bijOn.injOn.image_sdiff_subset hAS, hf.image_eq, hfA,
     hS'.inter_closure_sdiff_eq_image_stdSimplexBoundary hq' hA'S']
 
-private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_side_of_complex
+theorem IsPLHomeomorphOn.capped_prism_boundary
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hK : IsPLBall 2 K.space)
     {r : (Fin 3 → ℝ) → E}
     (hr : IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) K.space)
@@ -190,7 +190,6 @@ private theorem IsPLHomeomorphOn.image_stdSimplexBoundary_prism_bottom_union_sid
   have h := hS.inter_closure_sdiff_eq_image_stdSimplexBoundary hq hAS
   rw [hcl, hmeet] at h
   exact h.symm
-
 open Classical in
 theorem exists_isPLHomeomorphOn_centered_prism_map_boundary_circles
     {P : Set E} {r : (Fin 3 → ℝ) → E}
@@ -279,7 +278,7 @@ theorem exists_isPLHomeomorphOn_centered_prism_map_boundary_circles
           Icc (-1 : ℝ) (-1 / 2 : ℝ)) := by
       simpa only [A₀, J, hLspace] using hp₀
     simpa only [J] using
-      (hLspace.symm ▸ hr).image_stdSimplexBoundary_prism_bottom_union_side_of_complex L hL
+      (hLspace.symm ▸ hr).capped_prism_boundary L hL
         (by norm_num : (-1 : ℝ) < -1 / 2) hp₀'
   have hA₀S : A₀ ⊆ S₀ := by
     change A₀ ⊆ (boundaryComplex 3 R₀).space
@@ -305,7 +304,7 @@ theorem exists_isPLHomeomorphOn_centered_prism_map_boundary_circles
           Icc (0 : ℝ) (1 / 2 : ℝ)) := by
       simpa only [B₁, J, hLspace] using hb₁
     simpa only [J] using
-      (hLspace.symm ▸ hr).image_stdSimplexBoundary_prism_bottom_union_side_of_complex L hL
+      (hLspace.symm ▸ hr).capped_prism_boundary L hL
         (by norm_num : (0 : ℝ) < 1 / 2) hb₁'
   have hB₁S : B₁ ⊆ S₁ := by
     change B₁ ⊆ (boundaryComplex 3 R₁).space

@@ -74,7 +74,9 @@ cosets and sends v to ∑_{q∈s} f(θq)π(θq)v. -/
 lemma heckeFun_eq_sum_pullback s (θ : _ → G) (hθ : ∀ g, f g ≠ 0 → ∃ x, (θ x : G ⧸ K) = g)
     (H : ∀ a b, (θ a)⁻¹ * θ b ∈ K ↔ a⁻¹ * b ∈ J) (hs : ∀ q ∉ s, f (θ (q : _ ⧸ J).out) = 0) :
     HasFiniteCosets K f ∧ heckeFun π K f v = ∑ q ∈ s, f (θ q.out) • π (θ q.out) v := by
-  apply heckeFun_eq_sum hf <;> simp_all [← QuotientGroup.eq, exists_mk]; peel hθ
+  apply heckeFun_eq_sum hf <;> simp_all [← QuotientGroup.eq, exists_mk]
+  intro g hg
+  refine (hθ g hg).imp fun _ _ ↦ ?_
   grind [@QuotientGroup.eq _ _ K, mul_inv_cancel_left, Quotient.out_eq]
 
 /-- Let a : G' → G be surjective, a⁻¹(K) = J, f(gk) = f(g) and π(k)v = v for k in K, and F = f∘a

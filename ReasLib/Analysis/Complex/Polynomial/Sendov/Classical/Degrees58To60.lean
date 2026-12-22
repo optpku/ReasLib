@@ -38,18 +38,6 @@ open Polynomial.Int
 
 namespace B58_60
 
-/-- The degree parameter `M` equals 57 at degree 58. -/
-private lemma M_lo : M 58 = 57 := by norm_num [M]
-
-/-- The degree parameter `M` equals 59 at degree 60. -/
-private lemma M_hi : M 60 = 59 := by norm_num [M]
-
-/-- The quadratic coefficient `A 58 α` equals `1 - 2 * α / 57`. -/
-private lemma A_lo (α : ℝ) : A 58 α = 1 - 2 * α / 57 := by rw [A, M]; push_cast; ring
-
-/-- The quadratic coefficient `A 60 α` equals `1 - 2 * α / 59`. -/
-private lemma A_hi (α : ℝ) : A 60 α = 1 - 2 * α / 59 := by rw [A, M]; push_cast; ring
-
 /-- The rational form of the coefficient parameter `c 58 α` for nonnegative `α`. -/
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 58 α = (342 + 51 * α - 2 * α ^ 2) / (114 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
@@ -258,7 +246,7 @@ public theorem finite_range_58_60 {n : ℕ} (h0 : 58 ≤ n) (h1 : n ≤ 60) {α 
   rw [show ((58 : ℕ) : ℝ) - 4 = 54 by norm_num] at hb
   rw [show (54 : ℝ) / 2 = ((27 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [integral_lo α hα, M_lo, M_hi, A_hi] at hb
+  rw [integral_lo α hα, M_succ 57, M_succ 59, A_succ 59] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 57) + 1 / (4 * 57 * (3 + α))
       + (1 - 2 * α / 59) ^ 2 * 60 * 59 * (60 - 2) / (4 * (3 + α))

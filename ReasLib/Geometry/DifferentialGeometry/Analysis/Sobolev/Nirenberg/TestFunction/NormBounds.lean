@@ -21,18 +21,6 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem eLpNorm_translate_two_eq (k : Fin d) (h : ℝ) (u : E → ℝ) :
-    eLpNorm (translate k h u) 2 volume = eLpNorm u 2 volume := by
-  let τ : E ≃ₜ E := Homeomorph.addRight (h • EuclideanSpace.single k 1)
-  have hMP : MeasurePreserving τ volume volume := by
-    change MeasurePreserving (fun x : E => x + h • EuclideanSpace.single k 1) volume volume
-    exact measurePreserving_add_right volume _
-  change eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 volume
-  calc
-    eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 (Measure.map τ volume) :=
-      (τ.measurableEmbedding.eLpNorm_map_measure (g := u) (p := 2)).symm
-    _ = eLpNorm u 2 volume := by rw [hMP.map_eq]
-
 private theorem eLpNorm_diffQuot_le_inv
     (k : Fin d) (h : ℝ) {u : E → ℝ} :
     eLpNorm (diffQuot k h u) 2 volume ≤
@@ -43,7 +31,7 @@ private theorem eLpNorm_diffQuot_le_inv
     funext x
     simp only [diffQuot_apply_of_ne k hh, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
       translate, div_eq_mul_inv, mul_comm]
-  have hnorm := eLpNorm_translate_two_eq k h u
+  have hnorm := NirenbergTestFunction.Internal.eLpNorm_translate_eq k h u
   rw [heq, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs]
   calc
     ENNReal.ofReal |h⁻¹| * eLpNorm (translate k h u - u) 2 volume ≤
@@ -189,7 +177,6 @@ theorem exists_wkpNorm_nirenbergTestFunction_le_local
       simp only [mul_assoc]
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
 
 namespace DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction
 

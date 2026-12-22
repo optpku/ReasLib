@@ -9,19 +9,23 @@ Source: https://github.com/openai/math
 The factorial and bounded-search proofs are adapted from the OpenAI Navier–Stokes
 formalization, openai/math at adc7f1241b42e322a6451854ab7e4b4c146bf78a
 (lean/OAI/Analysis/PeriodicLattice/{Arithmetic,RationalArithmetic}.lean, Apache 2.0).
+The bounded sum proof comes from lean/OAI/MathematicalPhysics/AlternatingFlow/EffectiveProfiles.lean
+in the same revision.
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Computability.Primrec.Basic
 public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.Nat.GCD.Basic
 
 /-!
-# Primitive recursive exponentiation
+# Primitive recursive functions on natural numbers
 
 Natural-number exponentiation is primitive recursive as a function of the base and
 exponent. `Primrec.nat_pow` obtains the two-argument formulation by unpairing
-Mathlib's `Nat.Primrec.pow`.
+Mathlib's `Nat.Primrec.pow`. Primitive recursion on the upper limit also yields
+closure under finite sums of natural numbers.
 -/
 
 @[expose] public section
@@ -68,3 +72,16 @@ theorem nat_coprime : PrimrecRel Nat.Coprime :=
   (Primrec.eq.comp nat_gcd (const 1)).of_eq (fun _ => Iff.rfl)
 
 end Primrec
+
+/-- The partial sums of a primitive recursive family of natural numbers are primitive recursive. -/
+theorem Primrec₂.sum_range {A : Type*} [Primcodable A] {f : A → ℕ → ℕ} (hf : Primrec₂ f) :
+    Primrec₂ (fun a n => ∑ i ∈ Finset.range n, f a i) := by
+  have hs : Primrec₂ (fun a : A => fun z : ℕ × ℕ => z.2 + f a z.1) :=
+    Primrec.nat_add.comp (Primrec.snd.comp Primrec.snd)
+      (hf.comp Primrec.fst (Primrec.fst.comp Primrec.snd))
+  have h := Primrec.nat_rec (Primrec.const (0 : ℕ) : Primrec (fun _ : A => (0 : ℕ))) hs
+  refine h.of_eq ?_
+  intro a n
+  induction n with
+  | zero => simp
+  | succ n ih => simp only [Finset.sum_range_succ, ih]

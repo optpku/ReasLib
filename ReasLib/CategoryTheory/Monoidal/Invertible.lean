@@ -90,7 +90,7 @@ private theorem existsInverseOfLeft (X : C)
     (h : (tensorLeft X).IsEquivalence) :
     ∃ Y : C, Nonempty (X ⊗ Y ≅ 𝟙_ C) ∧ Nonempty (Y ⊗ X ≅ 𝟙_ C) := by
   -- Local instance justification (proof-local temporary data): the supplied equivalence is needed to access its inverse and unit/counit isomorphisms.
-  letI := h
+  let := h
   let Y := (tensorLeft X).asEquivalence.inverse.obj (𝟙_ C)
   let right : X ⊗ Y ≅ 𝟙_ C :=
     (tensorLeft X).asEquivalence.counitIso.app (𝟙_ C)
@@ -107,7 +107,7 @@ private theorem existsInverseOfRight (X : C)
     (h : (tensorRight X).IsEquivalence) :
     ∃ Y : C, Nonempty (X ⊗ Y ≅ 𝟙_ C) ∧ Nonempty (Y ⊗ X ≅ 𝟙_ C) := by
   -- Local instance justification (proof-local temporary data): the supplied equivalence is needed to access its inverse and unit/counit isomorphisms.
-  letI := h
+  let := h
   let Y := (tensorRight X).asEquivalence.inverse.obj (𝟙_ C)
   let left : Y ⊗ X ≅ 𝟙_ C :=
     (tensorRight X).asEquivalence.counitIso.app (𝟙_ C)
@@ -236,9 +236,9 @@ instance isMonoidal : ObjectProperty.IsMonoidal (isInvertibleObject (C := C)) wh
     Functor.isEquivalence_of_iso (leftUnitorNatIso C).symm
   prop_tensor X Y hX hY := by
     -- Local instance justification (proof-local temporary data): the two supplied object-property proofs are consumed as equivalence instances for tensoring.
-    letI := hX
+    let := hX
     -- Local instance justification (proof-local temporary data): the two supplied object-property proofs are consumed as equivalence instances for tensoring.
-    letI := hY
+    let := hY
     exact Functor.isEquivalence_of_iso (tensorLeftTensor X Y).symm
 
 /-- Tensor-invertibility is invariant under isomorphism. -/
@@ -246,7 +246,7 @@ instance isClosedUnderIsomorphisms :
     ObjectProperty.IsClosedUnderIsomorphisms (isInvertibleObject (C := C)) where
   of_iso e hX := by
     -- Local instance justification (proof-local temporary data): the supplied invertibility proof is required to transport the tensor-left equivalence across `e`.
-    letI := hX
+    let := hX
     exact Functor.isEquivalence_of_iso ((tensoringLeft C).mapIso e)
 
 /-- The monoidal unit is tensor-invertible. -/

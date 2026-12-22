@@ -103,11 +103,6 @@ end PrincipalIdeal
 
 variable [IsDedekindDomain R]
 
-/-- A nonzero fractional ideal is the product `∏ v ^ (count v)` over the height one primes. -/
-theorem prod_count {I : FractionalIdeal R⁰ K} (hI : I ≠ 0) :
-    ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ count K v I = I :=
-  _root_.FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI
-
 /-- The prime `v` as a unit of the group of fractional ideals. -/
 noncomputable def unitOfPrime (v : HeightOneSpectrum R) : (FractionalIdeal R⁰ K)ˣ :=
   Units.mk0 (v.asIdeal : FractionalIdeal R⁰ K) (coeIdeal_ne_zero.mpr v.ne_bot)
@@ -143,7 +138,8 @@ lemma count_injective {I J : (FractionalIdeal R⁰ K)ˣ}
     (h : ∀ v, count K v (I : FractionalIdeal R⁰ K) = count K v (J : FractionalIdeal R⁰ K)) :
     I = J := by
   apply Units.ext
-  rw [← prod_count (Units.ne_zero I), ← prod_count (Units.ne_zero J)]
+  rw [← finprod_heightOneSpectrum_factorization' K (Units.ne_zero I),
+      ← finprod_heightOneSpectrum_factorization' K (Units.ne_zero J)]
   exact finprod_congr fun v ↦ by rw [h v]
 
 /-- **The group of nonzero fractional ideals of a Dedekind domain is free abelian on the height

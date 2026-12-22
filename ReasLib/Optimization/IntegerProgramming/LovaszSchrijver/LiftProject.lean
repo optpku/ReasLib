@@ -190,7 +190,7 @@ theorem subset_coordinate_lift_project_hull
             (Y *ᵥ (Pi.single 0 1 - Pi.single j.succ 1)) =
           (Y *ᵥ Pi.single 0 1) := by
       ext k
-      simp [Matrix.mulVec_sub, Matrix.mulVec_single_one, Matrix.col_apply]
+      simp [Matrix.mulVec_sub, Matrix.col_apply]
     have hcomb :
         x = (x j) • xOne + (1 - x j) • xZero := by
       have hsumVec :

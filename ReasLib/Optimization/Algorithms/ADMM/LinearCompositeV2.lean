@@ -45,7 +45,6 @@ variable {X : Type u} {ι : Type v}
 variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
 variable [Fintype ι]
 
-
 /-- The explicit continuous linear-composite `x`-update:
 `x^(k+1) = (I + Aᵀ A)⁻¹ (Aᵀ (z^k - (1 / ρ) y₁^k) + x^k)`. -/
 public def admm_linear_composite_v2_x_update
@@ -208,9 +207,9 @@ public lemma admmLinearCompositeV2_xUpdate_objective_center_add_error
           (1 / 2 : ℝ) * ‖A (x - u)‖ ^ (2 : ℕ)) := by
             simp [δ]
 
-/-- The resolvent the explicit resolvent point globally minimizes the quadratic
-`x`-subproblem from the specialized ADMM update. -/
-public lemma admmLinearCompositeV2_xUpdate_isMinOnCore
+/-- The linear-composite ADMM `x`-update minimizes the quadratic objective with
+proximal tether centered at `xk`. -/
+public theorem admm_linear_composite_v2_x_update_isMinOn_zero
     (ρ : PosReal) (A : X →L[ℝ] EuclideanSpace ℝ ι) (zk y1k : EuclideanSpace ℝ ι) (xk : X) :
     IsMinOn
       (fun x : X ↦
@@ -295,26 +294,10 @@ public theorem admm_linear_composite_v2_x_update_mem_argmin_zero
         0
         zk
         ((1 / (ρ : ℝ)) • y1k) := by
-  -- Rewrite the ADMM `x`-argmin set to the specialized quadratic objective from the core lemma.
+  -- Rewrite the ADMM `x`-argmin set to the specialized quadratic objective for the resolvent step.
   rw [mem_admm_x_update_argmin_iff, admmLinearCompositeV2_xUpdate_argminObjective_eq]
   simpa
-    using admmLinearCompositeV2_xUpdate_isMinOnCore
-      (ρ := ρ) (A := A) (zk := zk) (y1k := y1k) (xk := xk)
-
-/-- The specialized `x`-solve is exactly the displayed linear-composite ADMM
-minimizer with the quadratic proximal tether centered at `x^k`. -/
-public theorem admm_linear_composite_v2_x_update_isMinOn_zero
-    (ρ : PosReal) (A : X →L[ℝ] EuclideanSpace ℝ ι) (zk y1k : EuclideanSpace ℝ ι) (xk : X) :
-    IsMinOn
-      (fun x : X ↦
-        ((((1 / 2 : ℝ) * ‖x - xk‖ ^ (2 : ℕ) : ℝ) : EReal)) +
-          ((((1 / 2 : ℝ) * ‖A x - zk + (1 / (ρ : ℝ)) • y1k‖ ^ (2 : ℕ) : ℝ) : EReal)))
-      Set.univ
-      (admm_linear_composite_v2_x_update ρ A zk y1k xk) := by
-  -- The public statement is exactly the specialized core minimization statement.
-  simpa using
-    admmLinearCompositeV2_xUpdate_isMinOnCore
+    using admm_linear_composite_v2_x_update_isMinOn_zero
       (ρ := ρ) (A := A) (zk := zk) (y1k := y1k) (xk := xk)
 
 end
-

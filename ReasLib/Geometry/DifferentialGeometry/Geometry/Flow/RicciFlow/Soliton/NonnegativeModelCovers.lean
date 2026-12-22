@@ -9,10 +9,8 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.C
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ProductCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ModelChange
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.ModelChange
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelChange
 
 set_option autoImplicit false
 noncomputable section
@@ -100,7 +98,6 @@ theorem gradientRicciSoliton_hasCurvatureSurfaceProductSplitting_of_nonnegative_
     exact hscalar _
 end DifferentialGeometry.Geometry
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -172,23 +169,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [ConnectedSpace M]
 
-omit [ConnectedSpace M] in
-private theorem normalized_morse_model_change
-    {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
-    (h : normalizedGradientRicciSoliton (I := I) g f)
-    (L : E ≃L[ℝ] DifferentialGeometry.Topology.Morse.MorseModel 3) :
-    normalizedGradientRicciSoliton (g.transContinuousLinearEquiv L)
-      (f.comp (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L).symm.toContMDiffMap) := by
-  let Phi := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M L).symm
-  refine ⟨RiemannianMetricComplete.pullbackCross g Phi h.1,
-    gradientRicciSoliton_pullbackCross h.2.1 Phi, ?_⟩
-  intro x
-  change metricScalarAt (g.transContinuousLinearEquiv L) x +
-    normGradSqFun (g.transContinuousLinearEquiv L) f x = f x
-  rw [metricScalarAt_transContinuousLinearEquiv,
-    normGradSqFun_transContinuousLinearEquiv g L f x (f.contMDiff.mdifferentiableAt (by simp))]
-  exact h.2.2 x
-
 theorem exists_roundThreeCylinder_solitonModelCovering_of_nonnegative_of_rank_one
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -207,7 +187,8 @@ theorem exists_roundThreeCylinder_solitonModelCovering_of_nonnegative_of_rank_on
   let Phi : M ≃ₘ⟮I, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
   let k : SmoothRiemannianMetric J M := g.transContinuousLinearEquiv L
   let u : C^∞⟮J, M; ℝ⟯ := f.comp Phi.symm.toContMDiffMap
-  have hu : normalizedGradientRicciSoliton k u := normalized_morse_model_change h L
+  have hu : normalizedGradientRicciSoliton k u :=
+    normalizedGradientRicciSoliton.transContinuousLinearEquiv h L
   have hrankk : metricCurvatureOperatorRankAt k x₀ (by
       change Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) = 3
       simp [DifferentialGeometry.Topology.Morse.MorseModel]) = 1 := by
@@ -267,23 +248,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [ConnectedSpace M]
 
-omit [ConnectedSpace M] in
-private theorem normalized_euclidean_model_change
-    {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
-    (h : normalizedGradientRicciSoliton (I := I) g f)
-    (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) :
-    normalizedGradientRicciSoliton (g.transContinuousLinearEquiv L)
-      (f.comp (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L).symm.toContMDiffMap) := by
-  let Phi := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M L).symm
-  refine ⟨RiemannianMetricComplete.pullbackCross g Phi h.1,
-    gradientRicciSoliton_pullbackCross h.2.1 Phi, ?_⟩
-  intro x
-  change metricScalarAt (g.transContinuousLinearEquiv L) x +
-    normGradSqFun (g.transContinuousLinearEquiv L) f x = f x
-  rw [metricScalarAt_transContinuousLinearEquiv,
-    normGradSqFun_transContinuousLinearEquiv g L f x (f.contMDiff.mdifferentiableAt (by simp))]
-  exact h.2.2 x
-
 theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three_of_nonnegative
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -300,7 +264,8 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three_of_nonnegativ
   let Phi : M ≃ₘ⟮I, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
   let k : SmoothRiemannianMetric J M := g.transContinuousLinearEquiv L
   let u : C^∞⟮J, M; ℝ⟯ := f.comp Phi.symm.toContMDiffMap
-  have hu : normalizedGradientRicciSoliton k u := normalized_euclidean_model_change h L
+  have hu : normalizedGradientRicciSoliton k u :=
+    normalizedGradientRicciSoliton.transContinuousLinearEquiv h L
   have hrankk : ∀ x : M, metricCurvatureOperatorRankAt k x (by change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3; simp) = 3 := by
     intro x
     have hrankg := (gradientRicciSoliton_metricCurvatureOperatorRankAt_eq_of_nonnegative g f 1

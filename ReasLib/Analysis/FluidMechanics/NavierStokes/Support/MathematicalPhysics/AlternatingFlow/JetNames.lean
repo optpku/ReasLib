@@ -20,19 +20,19 @@ noncomputable def direction (i : Fin 4) : ℝ × Space :=
 lemma direction_norm (i : Fin 4) : ‖direction i‖ ≤ 1 := by
   fin_cases i <;> simp [direction, Prod.norm_def, Bounds.norm_e]
 
-def shift (i : Fin 4) (h : ℚ) (q : RationalPoint) : RationalPoint :=
+def shift (i : Fin 4) (h : ℚ) (q : RationalSpaceTimeTuple) : RationalSpaceTimeTuple :=
   if i = 0 then (q.1+h,q.2) else
   if i = 1 then (q.1,q.2.1+h,q.2.2) else
   if i = 2 then (q.1,q.2.1,q.2.2.1+h,q.2.2.2) else
   (q.1,q.2.1,q.2.2.1,q.2.2.2+h)
 
-lemma shift_computable : Computable (fun z : Fin 4 × ℚ × RationalPoint => shift z.1 z.2.1 z.2.2) := by
-  have h0 : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.2.1) := Computable.fst.comp (Computable.snd.comp Computable.snd)
-  have h1 : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.2.2.1) := Computable.fst.comp (Computable.snd.comp (Computable.snd.comp Computable.snd))
-  have h2 : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.2.2.2.1) := Computable.fst.comp (Computable.snd.comp (Computable.snd.comp (Computable.snd.comp Computable.snd)))
-  have h3 : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.2.2.2.2) := Computable.snd.comp (Computable.snd.comp (Computable.snd.comp (Computable.snd.comp Computable.snd)))
-  have hh : Computable (fun z : Fin 4 × ℚ × RationalPoint => z.2.1) := Computable.fst.comp Computable.snd
-  have hi (i : Fin 4) : Computable (fun z : Fin 4 × ℚ × RationalPoint => decide (z.1 = i)) :=
+lemma shift_computable : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => shift z.1 z.2.1 z.2.2) := by
+  have h0 : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => z.2.2.1) := Computable.fst.comp (Computable.snd.comp Computable.snd)
+  have h1 : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => z.2.2.2.1) := Computable.fst.comp (Computable.snd.comp (Computable.snd.comp Computable.snd))
+  have h2 : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => z.2.2.2.2.1) := Computable.fst.comp (Computable.snd.comp (Computable.snd.comp (Computable.snd.comp Computable.snd)))
+  have h3 : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => z.2.2.2.2.2) := Computable.snd.comp (Computable.snd.comp (Computable.snd.comp (Computable.snd.comp Computable.snd)))
+  have hh : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => z.2.1) := Computable.fst.comp Computable.snd
+  have hi (i : Fin 4) : Computable (fun z : Fin 4 × ℚ × RationalSpaceTimeTuple => decide (z.1 = i)) :=
     Primrec.eq.decide.to_comp.comp Computable.fst (Computable.const i)
   have hadd := Primrec.rat_add.to_comp
   exact (Computable.cond (hi 0) ((hadd.comp h0 hh).pair (h1.pair (h2.pair h3)))
@@ -40,9 +40,9 @@ lemma shift_computable : Computable (fun z : Fin 4 × ℚ × RationalPoint => sh
       (Computable.cond (hi 2) (h0.pair (h1.pair ((hadd.comp h2 hh).pair h3)))
         (h0.pair (h1.pair (h2.pair (hadd.comp h3 hh))))))).of_eq (by rintro ⟨i,h,q⟩; fin_cases i <;> rfl)
 
-lemma shift_cast (i : Fin 4) (h : ℚ) (q : RationalPoint) :
+lemma shift_cast (i : Fin 4) (h : ℚ) (q : RationalSpaceTimeTuple) :
     rationalPoint (shift i h q) = rationalPoint q + (h:ℝ) • direction i := by
-  fin_cases i <;> ext j <;> simp [shift, rationalPoint, rationalVector, direction, e,
+  fin_cases i <;> ext j <;> simp [shift, rationalPoint, RationalTriple.toEuclidean, direction, e,
     EuclideanSpace.equiv] <;> fin_cases j <;> simp
 
 noncomputable def wordJet {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -100,16 +100,16 @@ lemma difference_error {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [← abs_neg, neg_sub, div_sub' hh.ne', abs_div, abs_of_pos hh, div_le_iff₀ hh]
   simpa only [one_mul, mul_comm] using hmv'
 
-lemma tolerance_add (m n : ℕ) : (tolerance (m+n) : ℝ) = (tolerance m : ℝ)*(tolerance n : ℝ) := by
-  simp [tolerance, pow_add]
+lemma tolerance_add (m n : ℕ) : (dyadicTolerance (m+n) : ℝ) = (dyadicTolerance m : ℝ)*(dyadicTolerance n : ℝ) := by
+  simp [dyadicTolerance, pow_add]
 
-lemma nat_mul_tolerance (n : ℕ) : (n:ℝ)*(tolerance n:ℝ) ≤ 1 := by
+lemma nat_mul_tolerance (n : ℕ) : (n:ℝ)*(dyadicTolerance n:ℝ) ≤ 1 := by
   have hn : (n:ℝ) ≤ 2^n := by exact_mod_cast n.lt_two_pow_self.le
   calc
-    _ ≤ (2:ℝ)^n * (tolerance n:ℝ) := mul_le_mul_of_nonneg_right hn (tolerance_pos n).le
-    _ = 1 := by simp [tolerance]
+    _ ≤ (2:ℝ)^n * (dyadicTolerance n:ℝ) := mul_le_mul_of_nonneg_right hn (tolerance_pos n).le
+    _ = 1 := by simp [dyadicTolerance]
 
-lemma difference_precision (C k : ℕ) : (C:ℝ)*(tolerance (k+1+C):ℝ) ≤ tolerance (k+1) := by
+lemma difference_precision (C k : ℕ) : (C:ℝ)*(dyadicTolerance (k+1+C):ℝ) ≤ dyadicTolerance (k+1) := by
   rw [tolerance_add, mul_left_comm]
   exact mul_le_of_le_one_right (tolerance_pos _).le (nat_mul_tolerance C)
 

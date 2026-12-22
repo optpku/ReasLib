@@ -63,7 +63,7 @@ theorem inclusion_mem
       (ModuleCat.of A (term f K i))) :
     inclusionLinear (B := B) f K i x ∈
       term (algebraMap A B f) ((scalarExtension (A := A) (B := B)).obj K) i := by
-  letI := (algebraMap A B).toAlgebra
+  let := (algebraMap A B).toAlgebra
   revert x
   change ∀ x : B ⊗[A] term f K i, ∃ y : B ⊗[A] K.X (i + 1),
     algebraMap A B f • y = (K.d i (i + 1)).hom.baseChange B
@@ -126,8 +126,8 @@ theorem IsTermwiseTorsionFree.scalarExtension [Module.Flat A B] {f : A}
     IsTermwiseTorsionFree (algebraMap A B f)
       ((BaseChange.scalarExtension (A := A) (B := B)).obj K) := by
   have hflat := restrictScalars_flat (A := A) (B := B)
-  letI := (algebraMap A B).toAlgebra
-  letI : Module.Flat A B := hflat
+  let := (algebraMap A B).toAlgebra
+  let : Module.Flat A B := hflat
   intro i
   change Function.Injective (fun x : B ⊗[A] K.X i ↦ algebraMap A B f • x)
   have hinj := Module.Flat.lTensor_preserves_injective_linearMap (M := B)
@@ -165,8 +165,8 @@ theorem termLinear_bijective [Module.Flat A B]
     (f : A) (K : CochainComplex (ModuleCat.{max v w} A) ℤ) (i : ℤ) :
     Function.Bijective (termLinear (B := B) f K i) := by
   have hflat := restrictScalars_flat (A := A) (B := B)
-  letI := (algebraMap A B).toAlgebra
-  letI : Module.Flat A B := hflat
+  let := (algebraMap A B).toAlgebra
+  let : Module.Flat A B := hflat
   constructor
   · intro x y h
     apply Module.Flat.lTensor_preserves_injective_linearMap (M := B)

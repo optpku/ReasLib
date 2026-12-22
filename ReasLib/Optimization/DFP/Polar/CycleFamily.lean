@@ -40,6 +40,11 @@ theorem baseAngle_def :
   -- Unfolding `baseAngle` exposes the prescribed angle directly.
   rfl
 
+/-- The fixed angle `a = 2π/9` is positive. -/
+theorem AngularGeometry.baseAngle_pos : 0 < baseAngle := by
+  rw [baseAngle_def]
+  exact div_pos (mul_pos zero_lt_two Real.pi_pos) (by norm_num)
+
 /-- The first rational coordinate `z(ν)` of the limiting two-cycle family. -/
 def cycleZ (ν : ℝ) : ℝ :=
   ν * (2 * baseAngle - ν) / (2 * ν - baseAngle)

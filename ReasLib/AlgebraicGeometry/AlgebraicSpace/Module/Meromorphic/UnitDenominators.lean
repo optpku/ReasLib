@@ -7,7 +7,17 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Meromorphic.Sheafification
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.WeakSheafification
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Sheafification
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.InternalHom
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
+public import ReasLib.AlgebraicGeometry.RingedSite.Module.Basic
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.StructureSheaf
+public import ReasLib.Algebra.Category.Ring.Sheaf.Localization
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.GlobalSections.Linear
+public import ReasLib.AlgebraicGeometry.RingedSpace.Module.RegularSection
 
 /-! # Canonical elimination of invertible denominators
 
@@ -48,7 +58,7 @@ def collapse : LocalizedModule D M ≃ₗ[R] M := by
 
 theorem collapse_mk_one (m : M) : collapse D M hD (LocalizedModule.mk m 1) = m := by
   -- Local instance justification (proof-local temporary data): Since every supplied denominator is a unit, the fixed identity map on M has the stated localization property and its canonical comparison is invertible.
-  letI := identity_isLocalized D M hD
+  let := identity_isLocalized D M hD
   exact IsLocalizedModule.iso_mk_one D (LinearMap.id : M →ₗ[R] M) m
 
 /-- The inverse is exactly the denominator-one constructor. -/
@@ -70,9 +80,8 @@ end Algebra
 
 section Space
 
-variable {S : Scheme.{u}} (X : AlgebraicSpace S) 
+variable {S : Scheme.{u}} (X : AlgebraicSpace S)
 
 end Space
 
 end AlgebraicGeometry.AlgebraicSpace.MeromorphicConstruction.UnitDenominators
-

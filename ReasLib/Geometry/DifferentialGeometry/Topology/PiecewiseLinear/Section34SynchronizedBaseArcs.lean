@@ -42,7 +42,7 @@ theorem IsPLHomeomorphOn.square_seam_base_arc {θ : ℝ × ℝ → ℝ × ℝ}
 
 theorem IsCylindricalDiagram.mapsTo_carrier_of_signed_seam_formula
     {E B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f spliceSquare C)
+    {f : (ℝ × ℝ) × ℝ → E} {C : Set E} (hf : IsCylindricalDiagram f Set.symmetricUnitSquare C)
     {g : B × ℝ → E} {γ : ℝ → B} {ν : (Fin 3 → ℝ) → (Fin 3 → ℝ)}
     (hν : MapsTo ν (stdSimplexBoundary 2) (stdSimplexBoundary 2)) {a b : Bool} {e : ℝ}
     (he : e ≤ 1)
@@ -58,7 +58,7 @@ theorem IsCylindricalDiagram.mapsTo_carrier_of_signed_seam_formula
   obtain ⟨q, hq, heq⟩ := stdTriangleLoop_image.symm.subset
     (hν (stdTriangleLoop_image.subset (mem_image_of_mem _ hs)))
   have hspoke (r : ℝ) (hr : r ∈ Icc (0 : ℝ) 1) (k : Fin 4) :
-      r • fourSpokeModelLeaf k ∈ spliceSquare := by
+      r • fourSpokeModelLeaf k ∈ Set.symmetricUnitSquare := by
     apply segment_zero_fourSpokeModelLeaf_subset k
     rw [segment_eq_image]
     exact ⟨r, hr, by simp⟩
@@ -78,7 +78,7 @@ theorem synchronized_base_arcs
       (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)) (hcore : ∀ k, θ k (1 / 2, 0) = a k)
     (he : ∀ k, 0 < e k) (he1 : ∀ k, e k ≤ 1 / 2)
     (hν : ∀ k, MapsTo (ν k) (stdSimplexBoundary 2) (stdSimplexBoundary 2))
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k)) (hdis : Disjoint (C 0) (C 1))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k)) (hdis : Disjoint (C 0) (C 1))
     (hpos : ∀ k, ∀ s ∈ Icc (0 : ℝ) 1, ∀ q ∈ Icc (0 : ℝ) 1,
       ν k (stdTriangleLoop s) = stdTriangleLoop q → ∀ t ∈ Icc (0 : ℝ) (e k),
         g (θ k (t / 2 + 1 / 2, 0), s) =

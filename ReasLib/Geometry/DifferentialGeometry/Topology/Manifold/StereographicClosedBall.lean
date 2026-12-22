@@ -16,12 +16,6 @@ open Set Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
 
-theorem stereographic_symm_zero (p : Metric.sphere (0 : E) 1) :
-    (stereographic' n p).symm 0 = -p := by
-  apply Subtype.ext
-  change ((stereographic' n p).symm 0 : E) = -(p : E)
-  norm_num [stereographic'_symm_apply, smul_smul]
-
 theorem mem_antipodal_stereographic_symm_closedBall
     (p : Metric.sphere (0 : E) 1) {r : ℝ} (hr : 0 < r)
     (x : EuclideanSpace ℝ (Fin n)) :

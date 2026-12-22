@@ -42,11 +42,6 @@ namespace DFP.Polar.RadiusExpansions
 
 open Normalized StageFeasibility
 
-/-- the fixed angle is positive. -/
-private theorem baseAngle_pos : 0 < baseAngle := by
-  rw [baseAngle_def]
-  positivity
-
 /-- the even and odd limiting
 slopes evaluated at the selected parameter. -/
 def referenceSlope (ν : ℝ) : Fin 2 → ℝ :=
@@ -101,12 +96,12 @@ are strictly positive near `baseAngle`, in fact on the selected interval. -/
 theorem radiusCoefficients_pos (ν : ℝ) (hν : ν ∈ TwoCycle.parameterSet) :
     0 < radiusCoefficient ν 0 ∧ 0 < radiusCoefficient ν 1 := by
   have hQ := referenceSlopes_gt ν hν
-  have hprodEven := mul_pos (mul_pos zero_lt_two baseAngle_pos) (sub_pos.mpr hQ.1)
-  have hprodOdd := mul_pos baseAngle_pos (sub_pos.mpr hQ.2)
+  have hprodEven := mul_pos (mul_pos zero_lt_two AngularGeometry.baseAngle_pos) (sub_pos.mpr hQ.1)
+  have hprodOdd := mul_pos AngularGeometry.baseAngle_pos (sub_pos.mpr hQ.2)
   rw [radiusCoefficient_even, radiusCoefficient_odd]
   constructor
-  · nlinarith [sq_pos_of_pos baseAngle_pos]
-  · nlinarith [sq_pos_of_pos baseAngle_pos]
+  · nlinarith [sq_pos_of_pos AngularGeometry.baseAngle_pos]
+  · nlinarith [sq_pos_of_pos AngularGeometry.baseAngle_pos]
 
 /-- each phase's radius coefficient
 is positive on the selected parameter interval. -/
@@ -167,17 +162,6 @@ to zero with the scale. -/
 theorem stageAngle_tendsto_zero (i : Fin 2) : Tendsto (stageAngle i) (𝓝 0) (𝓝 0) := by
   simpa [ContinuousAt, stageAngle_def] using
     (stageAngle_analyticAt i).continuousAt
-
-/-- the actual stage angle has quadratic
-scale order, following its fifth-order remainder. -/
-theorem stageAngle_isBigO_sq (i : Fin 2) :
-    (stageAngle i) =O[𝓝 0] (fun t : ℝ ↦ t ^ 2) := by
-  have horder : (2 : ℕ) < 5 := by norm_num
-  have hsmall : (fun t : ℝ ↦ t ^ 5) =O[𝓝 0] (fun t : ℝ ↦ t ^ 2) :=
-    (Asymptotics.isLittleO_pow_pow horder).isBigO
-  have hmain := (Asymptotics.isBigO_refl (fun t : ℝ ↦ t ^ 2) (𝓝 0)).const_mul_left
-    (limitAngle i)
-  simpa only [sub_add_cancel] using ((stageAngle_expansion i).trans hsmall).add hmain
 
 /-- analytic trigonometric cofactors along
 the actual quadratic angle give the corresponding doubled scale order. -/
@@ -321,77 +305,6 @@ theorem radiusEstimateOfSlopeBound (i : Fin 2) (Q B : ℝ) (hB : 0 ≤ B) :
     _ ≤ A * t ^ 5 + (B * S) * t ^ 5 := add_le_add hmodelAbs hvariable
     _ = (A + B * S) * t ^ 5 := by ring
 
-/-- slope preserves analytic state
-germs with nonzero limiting off-diagonal entry. -/
-theorem slopeAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {X : E → ℝ × ℝ × ℝ} {z : E} (hX : AnalyticAt ℝ X z) (hC : (X z).2.1 ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ slope (X y)) z := by
-  have hCV : AnalyticAt ℝ (fun y ↦ (X y).2) z := analyticAt_snd.comp hX
-  have hC' : AnalyticAt ℝ (fun y ↦ (X y).2.1) z := analyticAt_fst.comp hCV
-  have hV : AnalyticAt ℝ (fun y ↦ (X y).2.2) z := analyticAt_snd.comp hCV
-  simp only [slope_def]
-  exact hV.div hC' hC
-
-/-- the actual normalized stage
-preserves regular analytic scale, state, and multiplier germs. -/
-theorem stageAlong_analyticAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (i : Fin 2) {τ : E → ℝ} {X : E → ℝ × ℝ × ℝ} {ζ η : E → ℝ} {z : E}
-    (hτ : AnalyticAt ℝ τ z) (hX : AnalyticAt ℝ X z)
-    (hζ : AnalyticAt ℝ ζ z) (hη : AnalyticAt ℝ η z)
-    (hSlope : AnalyticAt ℝ (fun y ↦ slope (X y)) z) (hτ0 : τ z = 0)
-    (hσ : stageSigma i (τ z) (X z) (ζ z) (η z) ≠ 0) :
-    AnalyticAt ℝ (fun y ↦ stage i (τ y) (X y) (ζ y) (η y)) z := by
-  have hA : AnalyticAt ℝ (fun y ↦ (X y).1) z := analyticAt_fst.comp hX
-  have hCV : AnalyticAt ℝ (fun y ↦ (X y).2) z := analyticAt_snd.comp hX
-  have hC : AnalyticAt ℝ (fun y ↦ (X y).2.1) z := analyticAt_fst.comp hCV
-  have hV : AnalyticAt ℝ (fun y ↦ (X y).2.2) z := analyticAt_snd.comp hCV
-  have hAngle := (stageAngle_analyticAt i).comp_of_eq hτ hτ0
-  have hSin := (sinFactor_analyticAt i).comp_of_eq hτ hτ0
-  have hCot := (cotFactor_analyticAt i).comp_of_eq hτ hτ0
-  have hv0 : AnalyticAt ℝ (fun y ↦ stepV (X y) 0) z := by
-    simp only [stepV_def, Fin.isValue, Matrix.cons_val_zero]
-    exact hSlope.neg
-  have hv1 : AnalyticAt ℝ (fun y ↦ stepV (X y) 1) z := by
-    simp only [stepV_def, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    exact analyticAt_const
-  have hw : AnalyticAt ℝ (fun y ↦ stepW i (τ y) (X y) (ζ y) (η y)) z := by
-    apply analyticAt_pi_iff.mpr
-    intro j
-    fin_cases j
-    · simp only [stepW_def, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
-      fun_prop
-    · simpa only [stepW_def, Fin.mk_one, Fin.isValue, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one] using hη
-  have hR : AnalyticAt ℝ (fun y ↦ fun r c : Fin 2 ↦ rotation i (τ y) r c) z := by
-    apply analyticAt_pi_iff.mpr
-    intro r
-    apply analyticAt_pi_iff.mpr
-    intro c
-    fin_cases r
-    all_goals fin_cases c
-    all_goals simp only [rotation_def, Matrix.of_apply, Fin.zero_eta, Fin.mk_one,
-      Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-    all_goals fun_prop
-  have hw0 := analyticAt_pi_iff.mp hw 0
-  have hw1 := analyticAt_pi_iff.mp hw 1
-  have hR0 := analyticAt_pi_iff.mp hR 0
-  have hR1 := analyticAt_pi_iff.mp hR 1
-  have hR00 := analyticAt_pi_iff.mp hR0 0
-  have hR01 := analyticAt_pi_iff.mp hR0 1
-  have hR10 := analyticAt_pi_iff.mp hR1 0
-  have hR11 := analyticAt_pi_iff.mp hR1 1
-  have hSecant : AnalyticAt ℝ
-      (fun y ↦ stageSigma i (τ y) (X y) (ζ y) (η y)) z := by
-    simp only [stageSigma_scalar]
-    fun_prop
-  have hInv := hSecant.inv hσ
-  simp only [stage_apply, stageMatrix_def, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.transpose_apply, Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply,
-    Matrix.vecMulVec_apply, Matrix.one_apply, Matrix.of_apply, smul_eq_mul,
-    RealSymmetric2.matrix_eq, Fin.isValue, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  fun_prop
-
 /-- the computed first cycle stage is
 jointly analytic in scale and its original boundary state. -/
 theorem firstStage_joint_analyticAt (L κ : ℝ) (x : ℝ × ℝ × ℝ)
@@ -405,10 +318,10 @@ theorem firstStage_joint_analyticAt (L κ : ℝ) (x : ℝ × ℝ × ℝ)
       (fun z : ℝ × (ℝ × ℝ × ℝ) ↦ feedback L κ z.1 z.2) (0, x) := by
     simp only [feedback_def]
     fun_prop (disch := assumption)
-  have hSlope := slopeAlong_analyticAt hX hC
+  have hSlope := DFP.Polar.Normalized.slopeAlong_analyticAt hX hC
   have hfb0 : feedback L κ 0 x = 1 := by simp [feedback_def]
   have hSecant : stageSigma 0 0 x 1 (feedback L κ 0 x) ≠ 0 := by
-    rw [hfb0, stageSigma_zero_unit]
+    rw [hfb0, Normalized.stageSigma_at_zero]
     exact one_ne_zero
   simpa only [cycleStage_even_apply] using
     stageAlong_analyticAt 0 hτ hX analyticAt_const hfb hSlope rfl hSecant
@@ -436,9 +349,9 @@ theorem cycleSlope_joint_analyticAt (L κ : ℝ) (i : Fin 2) (x : ℝ × ℝ × 
     exact hCNext
   fin_cases i
   · simpa only [cycleSlope_def, Fin.zero_eta, Fin.isValue, cycleInput_zero] using
-      slopeAlong_analyticAt hX hC
+      DFP.Polar.Normalized.slopeAlong_analyticAt hX hC
   · simpa only [cycleSlope_def, Fin.mk_one, Fin.isValue, cycleInput_one] using
-      slopeAlong_analyticAt hfirst hfirstC
+      DFP.Polar.Normalized.slopeAlong_analyticAt hfirst hfirstC
 
 /-- the exact limiting slopes of the
 actual alternating cycle are the original `Q_E` and `Q_O`. -/

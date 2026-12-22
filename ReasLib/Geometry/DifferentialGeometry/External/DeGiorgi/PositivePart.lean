@@ -235,8 +235,6 @@ abbrev HasW1pApproximation (Ω : Set E) (u : E → ℝ) (g : E → E) (p : ℝ�
       atTop (nhds 0)
 
 /-- Compatibility constructor for callers carrying auxiliary data. -/
-@[deprecated_arg hzero _hzero (since := "2026-12-16"),
-  deprecated_arg happrox _happrox (since := "2026-12-16")]
 noncomputable def MemW1pWitness.posPartOfAux
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
     (hΩ : IsOpen Ω) {u : E → ℝ}
@@ -248,7 +246,6 @@ noncomputable def MemW1pWitness.posPartOfAux
   exact hw.positivePart hΩ (by norm_num)
 
 /-- Compatibility constructor with a prescribed approximation. -/
-@[deprecated_arg happrox _happrox (since := "2026-12-16")]
 noncomputable def MemW1pWitness.posPart
     {Ω : Set E} [IsFiniteMeasure (volume.restrict Ω)]
     (hΩ : IsOpen Ω) {u : E → ℝ}

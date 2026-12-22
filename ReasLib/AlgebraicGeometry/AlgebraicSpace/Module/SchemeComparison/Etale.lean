@@ -16,7 +16,6 @@ public import Mathlib.CategoryTheory.Adjunction.Unique
 
 @[expose] public section
 
-set_option backward.privateInPublic true
 set_option maxHeartbeats 1600000
 
 open CategoryTheory Opposite Functor

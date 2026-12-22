@@ -31,7 +31,7 @@ noncomputable section
 
 namespace CategoryTheory.FiberedCategoryOver.Groupoids
 
-open Functor
+open _root_.CategoryTheory.Functor
 open Fiber
 
 variable {C : Type u} [Category.{v} C]

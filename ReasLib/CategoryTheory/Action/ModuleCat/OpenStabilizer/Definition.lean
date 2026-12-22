@@ -53,7 +53,7 @@ instance containsZero : (openStabilizer R G).ContainsZero where
   exists_zero := by
     let Z : Action (ModuleCat.{max u v} R) G :=
       Action.trivial G (ModuleCat.of R PUnit.{max u v + 1})
-    letI : Subsingleton Z.V := inferInstanceAs (Subsingleton PUnit.{max u v + 1})
+    let : Subsingleton Z.V := inferInstanceAs (Subsingleton PUnit.{max u v + 1})
     refine ⟨Z, ?_, ?_⟩
     · show IsZero Z
       apply (IsZero.iff_id_eq_zero Z).2

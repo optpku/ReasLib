@@ -10,7 +10,7 @@ module
 public import ReasLib.Probability.Martingale.SquareVariation
 public import ReasLib.Probability.Martingale.OptionalStopping
 public import ReasLib.MeasureTheory.Function.LpConvergence
-import ReasLib.MeasureTheory.Function.L2
+import all ReasLib.MeasureTheory.Function.L2
 public import Mathlib.Probability.Process.HittingTime
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -144,6 +144,7 @@ private lemma stoppedValue_truncated_eq_eval {β : Type*} (u : ℕ → Ω → β
   rw [htime]
   exact stoppedValue_coe_eq_eval u _
 
+omit [IsFiniteMeasure μ] in
 /-- The expected product of the values at two ordered bounded stops equals the second moment
 at the earlier stop. -/
 private lemma boundedStoppedCrossTerm_eq_stoppedSquare
@@ -292,6 +293,7 @@ private lemma boundedStoppedSqIncrement_eq_squareVariationDiff
     (fun ω ↦ min_le_min_left _ (show (n : ℕ∞) ≤ m by exact_mod_cast hnm))
     (fun ω ↦ min_le_right (τ ω : ℕ∞) m)
 
+omit [IsFiniteMeasure μ] [SigmaFiniteFiltration μ ℱ] in
 /-- Every bounded truncation of the stopped canonical square
 variation is almost surely dominated by the full stopped square variation at `τ`. -/
 private lemma stoppedSquareVariation_truncation_ae_le
@@ -317,6 +319,7 @@ private lemma truncatedStoppingTime_eventuallyEq (ω : Ω) :
   refine ⟨τ ω, fun n hn ↦ ?_⟩
   simp [truncatedStoppingTime, show ((τ ω : ℕ∞) ≤ n) by exact_mod_cast hn]
 
+omit [IsFiniteMeasure μ] in
 /-- Stopping a process at the truncations `τ ∧ n` is eventually
 constant along every path, hence converges almost surely to the stop at `τ`. -/
 private lemma stoppedValue_truncation_ae_tendsto {β : Type*} [TopologicalSpace β] (u : ℕ → Ω → β) :
@@ -334,6 +337,7 @@ private lemma stoppedValue_truncation_ae_tendsto {β : Type*} [TopologicalSpace 
     simp [stoppedValue, hn]
   exact Filter.Tendsto.congr' hStoppedEq.symm tendsto_const_nhds
 
+omit [IsFiniteMeasure μ] [SigmaFiniteFiltration μ ℱ] in
 /-- The expectations of the stopped canonical square variation along
 the bounded truncations converge to the expectation at `τ`. -/
 private lemma truncatedSquareVariation_expectation_tendsto
@@ -398,6 +402,7 @@ private lemma truncatedStoppedCenteredSquare_expectation_eq
   simpa [hStoppedZero, hVariationZero] using
     (boundedStoppedSqIncrement_eq_squareVariationDiff hX hXsq hτ (Nat.zero_le n))
 
+omit [IsFiniteMeasure μ] [SigmaFiniteFiltration μ ℱ] in
 /-- Each centered bounded truncation belongs to `L²(μ)`. -/
 private lemma truncatedStoppedCentered_memLpTwo
     (hX : Martingale X ℱ μ) (hXsq : ∀ n, Integrable (fun ω ↦ (X n ω) ^ 2) μ)
@@ -414,6 +419,7 @@ private lemma truncatedStoppedCentered_memLpTwo
     exact memLp_stoppedValue hσn hX_memLp hσn_le
   exact hStopped.sub (hX_memLp 0)
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- The centered bounded truncations converge in measure to the
 centered stopped value at the finite stopping time `τ`. -/
 private lemma centeredStoppedTruncation_tendstoInMeasure
@@ -440,6 +446,7 @@ private lemma centeredStoppedTruncation_tendstoInMeasure
   -- The pathwise stabilization of the truncations upgrades directly to convergence in measure.
   exact tendstoInMeasure_of_tendsto_ae hMeas hAe
 
+omit [IsFiniteMeasure μ] [SigmaFiniteFiltration μ ℱ] in
 /-- The truncated stopped square-variation expectations are bounded
 above by the expectation at the full stopping time `τ`. -/
 private lemma truncatedSquareVariation_expectation_le
@@ -723,13 +730,6 @@ private lemma truncatedStoppedCentered_tendstoInL1
   · intro n
     exact hBound n
 
-/-- The squared `L²(μ)` norm of a real `Lp` class is the expectation
-of the squared representative. -/
-private lemma toLpNormSq_eq_integral_sq {f : Ω → ℝ} (hf : MemLp f 2 μ) :
-    ‖hf.toLp f‖ ^ 2 = μ[fun ω ↦ (f ω) ^ 2] := by
-  rw [MeasureTheory.L2.norm_sq_eq_integral_sq]
-  exact integral_congr_ae (hf.coeFn_toLp.pow_const 2)
-
 /-- The second moments of the centered bounded truncations converge
 to the second moment at the true finite stopping time. -/
 private lemma truncatedStoppedCenteredSquare_expectation_tendsto
@@ -756,13 +756,14 @@ private lemma truncatedStoppedCenteredSquare_expectation_tendsto
       (fun n ↦ ‖(hMemLp n).toLp (fSeq n)‖ ^ 2) =
         fun n ↦ μ[fun ω ↦ (fSeq n ω) ^ 2] := by
     funext n
-    exact toLpNormSq_eq_integral_sq (hMemLp n)
+    exact MeasureTheory.L2.toLp_norm_sq_eq_integral_sq (hMemLp n)
   have hLimit_eq : ‖hf.toLp f‖ ^ 2 = μ[fun ω ↦ (f ω) ^ 2] :=
-    toLpNormSq_eq_integral_sq hf
+    MeasureTheory.L2.toLp_norm_sq_eq_integral_sq hf
   -- The owner-level `Lp` convergence now matches the scalar second-moment statement exactly.
   rw [hNormSq_eq, hLimit_eq] at hNormSq
   simpa [fSeq, f] using hNormSq
 
+omit [IsFiniteMeasure μ] in
 /-- Every centered bounded truncation has expectation `0`. -/
 private lemma truncatedStoppedCentered_integral_eq_zero
     (hX : Martingale X ℱ μ) (hτ : IsStoppingTime ℱ (fun ω ↦ (τ ω : ℕ∞))) (n : ℕ) :

@@ -236,7 +236,7 @@ noncomputable def hessPairingSmoothOnEuclid
     (g : SmoothRiemannianMetric I M) (α : M)
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) (y : EuclN) : ℝ :=
   hessPairingChart (I := I) g φ
-    (smoothScalarToContMDiffMap (I := I) (g := g) v)
+    (SmoothScalar.toContMDiffMap (I := I) (g := g) v)
     ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -246,7 +246,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
     (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g) (y : EuclN) :
     hessPairingSmoothOnEuclid (I := I) (M := M) g α φ v y =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -273,7 +273,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_globalHypothesis
         (u_h := smoothToH1Compl (I := I) (M := M) g v)
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
         hessPairingChart (I := I) g φ
-          (smoothScalarToContMDiffMap (I := I) (g := g) v)) :
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
         (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by
@@ -312,11 +312,11 @@ lemma hessPairingMOnLapDom_eq_pointwise_at
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
         (chartAtlasPOU I M α : M → ℝ) x *
           hessPairingChart (I := I) g φ
-            (smoothScalarToContMDiffMap (I := I) (g := g) v) x) :
+            (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x) :
     hessPairingMOnLapDom (I := I) (M := M) g φ
         (u_h := smoothToH1Compl (I := I) (M := M) g v) x =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
   rw [hessPairingMOnLapDom_def, Finset.sum_congr rfl h_per_chart_at_x,
     ← Finset.sum_mul, DifferentialGeometry.Analysis.Sobolev.Chart.chartAtlasPOU_finset_sum_eq_one,
     one_mul]
@@ -329,7 +329,7 @@ theorem hessPairingLpOnLapDom_eq_hessPairingSmoothLp_of_per_chart_ae
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
         (fun x : M => (chartAtlasPOU I M α : M → ℝ) x *
           hessPairingChart (I := I) g φ
-            (smoothScalarToContMDiffMap (I := I) (g := g) v) x)) :
+            (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x)) :
     hessPairingLpOnLapDom (I := I) (M := M) g φ
         (smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) v) =
       hessPairingSmoothLp (I := I) (M := M) g φ v := by

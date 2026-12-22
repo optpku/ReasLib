@@ -28,10 +28,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Tail index obtained by removing the distinguished head element. -/
-abbrev NormalTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { a : ι // a ≠ headElem (α := ι) }
-
 /--
 The block-ready state for the normal-matrix descent step: after reindexing by
 the head-tail equivalence, both off-diagonal blocks vanish.
@@ -703,7 +699,7 @@ noncomputable def normalUnitarySimilarityTransform
 /-- Reduction to the lower-right head-tail block for matrices that are nonnormal or block ready. -/
 noncomputable def normalHeadTailReduction
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :
-    ReductionMethod ι ι (NormalTailIdx ι) (NormalTailIdx ι) ℂ :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) ℂ :=
   SubmatrixMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
@@ -718,7 +714,7 @@ noncomputable def normal_strategy_core
       ∀ {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         NormalSimilarityOracle ι) :
     SquareStrategyCore ℂ where
-  SliceIdx := fun {ι} fι dι oι nι => @NormalTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -735,7 +731,7 @@ noncomputable def normal_strategy_core
         reduction := normalHeadTailReduction ι
         goal_is_sliceable := rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (NormalTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := by
           intro A t
           simp

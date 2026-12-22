@@ -256,7 +256,7 @@ lemma harmonic_power_series_behavior (x : ℝ) :
         simpa only [HasSum, SummationFilter.conditional_filter_eq_map_Iic,
           Filter.tendsto_map'_iff, one_pow] using hl
       have hIic_range : ∀ n : ℕ, Finset.Iic n = Finset.range (n + 1) := by
-        intro n; ext i; simp [Nat.lt_succ_iff]
+        intro n; ext i; simp
       have hpartial :
           Filter.Tendsto
             (fun n : ℕ => ∑ i ∈ Finset.range (n + 1), (1 : ℝ) / (i + 1))
@@ -362,7 +362,7 @@ lemma harmonic_power_series_behavior (x : ℝ) :
         simpa only [HasSum, SummationFilter.conditional_filter_eq_map_Iic,
           Filter.tendsto_map'_iff, f] using hl
       have hIic_range : ∀ n : ℕ, Finset.Iic n = Finset.range (n + 1) := by
-        intro n; ext i; simp [Nat.lt_succ_iff]
+        intro n; ext i; simp
       have hpartial :
           Filter.Tendsto
             (fun n : ℕ => ∑ i ∈ Finset.range (n + 1), f i)

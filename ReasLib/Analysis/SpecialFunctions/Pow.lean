@@ -656,9 +656,9 @@ lemma dualPower_mul {q : ℝ} (hq : 1 < q) (t : ℝ) :
     dualPower q t * t = ‖t‖ ^ q := by
   have h : dualPower q t * t = ‖t‖ ^ (q - 1) * ‖t‖ := by
     by_cases ht : t < 0
-    · simp only [dualPower, if_pos ht, Real.norm_of_nonpos ht.le]
+    · simp only [dualPower, ite_eq_left ht, Real.norm_of_nonpos ht.le]
       ring
-    · simp only [dualPower, if_neg ht, Real.norm_of_nonneg (le_of_not_gt ht)]
+    · simp only [dualPower, ite_eq_right ht, Real.norm_of_nonneg (le_of_not_gt ht)]
   rw [h]
   by_cases ht : t = 0
   · subst t

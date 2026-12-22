@@ -104,64 +104,6 @@ private lemma pair_cons2_sum {n : Nat}
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [← h1 (u c)]
 
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma pair_frame_repr (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) :
-    v = ∑ i : Fin (Module.finrank Real E),
-      g.inner x (smoothOrthoFrame (I := I) g x i x) v •
-        smoothOrthoFrame (I := I) g x i x := by
-  classical
-  have : FiniteDimensional Real (TangentSpace I x) :=
-    inferInstanceAs (FiniteDimensional Real E)
-  have : Nonempty (Fin (Module.finrank Real E)) :=
-    ⟨⟨0, Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))⟩⟩
-  set B : Fin (Module.finrank Real E) → TangentSpace I x :=
-    fun i => smoothOrthoFrame (I := I) g x i x with hB_def
-  have horth : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : Real) else 0 :=
-    fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
-  have hlin : LinearIndependent Real B := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc j
-    have hpair : g.inner x (∑ i, c i • B i) (B j) = 0 := by
-      rw [hc]
-      simp
-    rw [map_sum, sum_apply] at hpair
-    have hsimp : ∀ i, g.inner x (c i • B i) (B j) =
-        c i * (if i = j then (1 : Real) else 0) := by
-      intro i
-      rw [map_smul, smul_apply, smul_eq_mul, horth i j]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)] at hpair
-    have hcol : (∑ i, c i * (if i = j then (1 : Real) else 0)) = c j := by simp
-    rw [hcol] at hpair
-    exact hpair
-  have hcard : Fintype.card (Fin (Module.finrank Real E)) =
-      Module.finrank Real (TangentSpace I x) := by
-    rw [Fintype.card_fin]
-    rfl
-  set bB : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x) :=
-    basisOfLinearIndependentOfCardEqFinrank hlin hcard with hbB_def
-  have hbB_coe : ∀ i, bB i = B i := by
-    intro i
-    rw [hbB_def]
-    change (basisOfLinearIndependentOfCardEqFinrank hlin hcard :
-        Fin (Module.finrank Real E) → TangentSpace I x) i = B i
-    rw [coe_basisOfLinearIndependentOfCardEqFinrank]
-  have hrepr : ∀ (w : TangentSpace I x) (j : Fin (Module.finrank Real E)),
-      bB.repr w j = g.inner x (B j) w := by
-    intro w j
-    conv_rhs => rw [← bB.sum_repr w]
-    rw [map_sum]
-    have hsimp : ∀ i, g.inner x (B j) (bB.repr w i • bB i) =
-        bB.repr w i * (if j = i then (1 : Real) else 0) := by
-      intro i
-      rw [map_smul, smul_eq_mul, hbB_coe i, horth j i]
-    rw [Finset.sum_congr rfl (fun i _ => hsimp i)]
-    simp
-  conv_lhs => rw [← bB.sum_repr v]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrepr v i, hbB_coe i]
-
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
@@ -238,7 +180,7 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
               (smoothOrthoFrame (I := I) gm x c x) •
             (smoothOrthoFrame (I := I) gm x c x : E) := by
     intro a
-    have h1 := pair_frame_repr (I := I) (M := M) gm x
+    have h1 := Geometry.Connection.smoothOrthoFrame_sum_inner (I := I) (M := M) gm x
       (metricComparisonEndomorphism (I := I) g gm x (smoothOrthoFrame (I := I) g x a x))
     rw [show (show E from metricComparisonEndomorphism (I := I) g gm x
         (smoothOrthoFrame (I := I) g x a x)) =
@@ -304,7 +246,7 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
             (smoothOrthoFrame (I := I) gm x c x))
           (fun a => (smoothOrthoFrame (I := I) g x a x : E)) mm
         rw [← hsum]
-        have hrep0 := pair_frame_repr (I := I) (M := M) g x
+        have hrep0 := Geometry.Connection.smoothOrthoFrame_sum_inner (I := I) (M := M) g x
           (smoothOrthoFrame (I := I) gm x c x)
         have hrepModel :
             (∑ a : Fin (Module.finrank Real E),
@@ -391,25 +333,6 @@ private lemma pair_extend_cons
         Φ.toSection x) D
       (tangentSpaceModelContinuousLinearEquiv (I := I) x v0) vs
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)]
-  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [T2Space M] [SigmaCompactSpace M] in
-private lemma pair_rank0_decomp (x : M) (t : Tensor0SSpace 0 I x) :
-    t = (Tensor0SSpace.toModel t (fun i : Fin 0 => i.elim0)) •
-      unitTensor (I := I) (M := M) x := by
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro v
-  beta_reduce
-  rw [Tensor0SSpace.toModel_smul, smul_apply,
-    smul_eq_mul]
-  have hunit : Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) v =
-      (1 : Real) := rfl
-  rw [hunit, mul_one]
-  congr 1
-  funext i
-  exact i.elim0
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
@@ -478,7 +401,7 @@ private lemma pair_extend2_eval (g : SmoothRiemannianMetric I M)
     rw [ContinuousLinearEquiv.symm_apply_apply] at hfirst hsecond
     rw [hfirst, hsecond]
     congr 1
-  have hdecomp := pair_rank0_decomp (I := I) (M := M) x t
+  have hdecomp := CurvatureCoefficientDifferenceJetTower.tensor0S_zero_rank_decomp (I := I) (M := M) x t
   rw [htval] at hdecomp
   rw [hdecomp, map_smul]
   rw [Tensor0SSpace.toModel_smul, smul_apply,

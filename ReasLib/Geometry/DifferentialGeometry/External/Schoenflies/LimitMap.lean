@@ -222,16 +222,6 @@ theorem cell_disjoint_biUnion (h : R.IsCellDecomposition D) (hσ : σ ∈ S.cell
   rw [Set.disjoint_iUnion₂_right]
   exact fun κ hκ => h.disjoint hσ (hK hκ) fun hcon => hnot (hcon ▸ hκ)
 
-/-- **An open 2-cell never meets the realized skeleton.** -/
-theorem cell_disjoint_skeletonSet (h : R.IsCellDecomposition D) {F : γ} (hF : F ∈ S.faces) :
-    Disjoint (R.cell F) R.skeletonSet := by
-  rw [R.skeletonSet_eq_iUnion_cell]
-  refine h.cell_disjoint_biUnion (S.mem_cells_of_mem_faces hF) (fun κ hκ => ?_) ?_
-  · rcases hκ with hv | he
-    exacts [S.mem_cells_of_mem_vertexSet hv, S.mem_cells_of_mem_edgeSet he]
-  · rintro (hv | he)
-    exacts [S.faces_ne_vertexSet hF hv rfl, S.faces_ne_edgeSet hF he rfl]
-
 /-- The realized skeleton lies in the closed domain. -/
 theorem skeletonSet_subset_domain (h : R.IsCellDecomposition D) : R.skeletonSet ⊆ D := by
   rw [R.skeletonSet_eq_iUnion_cell]
@@ -808,7 +798,8 @@ theorem F_mem_cell_of_mem_cell_face (n : ℕ) {σ : γ} (hσ : σ ∈ (L.str n).
     exact Set.mem_image_of_mem _ (by rwa [L.srcOuterSet n])
   have hwx : w = x := L.injOn_F hwr hxr (by
     rw [F_eq_skelHomeo hwskel hwr.1, hwF])
-  exact Set.disjoint_left.1 ((L.srcDecomp n).cell_disjoint_skeletonSet hσ) hx (hwx ▸ hwskel)
+  exact Set.disjoint_left.1 ((L.src n).disjoint_cell_skeletonSet (L.srcDecomp n) hσ)
+    hx (hwx ▸ hwskel)
 
 /-- **`lem:exact-cell-correspondence`**: `F` carries each nonboundary open cell of the stage-`n`
 source decomposition **onto** the corresponding open cell of the target decomposition. For a 0- or
@@ -834,7 +825,7 @@ theorem image_cell (n : ℕ) {σ : γ} (hσ : σ ∈ (L.str n).cells)
   have hρface : ρ ∈ (L.str n).faces := by
     refine mem_faces_of_notMem_skel hρc fun hmem => ?_
     -- a skeleton carrier would put `F w` on the target skeleton, which misses the open 2-cell
-    refine Set.disjoint_left.1 ((L.tgtDecomp n).cell_disjoint_skeletonSet hface) hy ?_
+    refine Set.disjoint_left.1 ((L.tgt n).disjoint_cell_skeletonSet (L.tgtDecomp n) hface) hy ?_
     rw [F_eq_skelHomeo (Realization.cell_subset_skeletonSet hmem
       ((L.srcDecomp n).mem_cell_carrier hwr.1)) hwr.1]
     refine Realization.cell_subset_skeletonSet hmem ?_

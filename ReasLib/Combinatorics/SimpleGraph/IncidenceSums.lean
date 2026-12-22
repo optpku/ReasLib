@@ -65,20 +65,11 @@ of edge coordinates of `G`. -/
 private def oddSetIncidentEdgeFinset (S : Finset V) : Finset G.edgeSet :=
   Finset.univ.filter fun e : G.edgeSet ↦ ∃ v ∈ S, (e : Sym2 V) ∈ G.incidenceFinset v
 
-/-- The endpoint finset of an edge-coordinate is its unordered pair of
-canonical `Sym2.out` endpoints. -/
-private lemma edge_toFinset_eq_pair (e : G.edgeSet) :
-    ((e : Sym2 V).toFinset) = {e.1.out.1, e.1.out.2} := by
-  -- Rewrite the edge through its canonical `Sym2.out` endpoints.
-  calc
-    ((e : Sym2 V).toFinset) = (s(e.1.out.1, e.1.out.2)).toFinset := by
-      simpa [e.1.out_eq]
-    _ = {e.1.out.1, e.1.out.2} := Sym2.toFinset_mk_eq
-
+omit [Fintype V] in
 /-- Filtering the two-point endpoint finset `{a, b}` by membership in
 `S` has cardinality `2`, `1`, or `0` according as both, one, or none of the endpoints lie in `S`.
 -/
-private lemma pair_filter_card_of_ne
+protected lemma Internal.pair_filter_card_of_ne
     (a b : V) (hab : a ≠ b) (S : Finset V) :
     (((({a, b} : Finset V).filter fun v ↦ v ∈ (S : Set V)).card : ℕ) : ℝ) =
       if a ∈ (S : Set V) ∧ b ∈ (S : Set V) then 2
@@ -137,7 +128,7 @@ private lemma pair_filter_card_of_ne
             have hv' : v = b := by simpa using hv
             subst hv'
             refine Finset.mem_filter.mpr ⟨?_, ?_⟩
-            · simp [hab]
+            · simp
             · simpa using hb
       rw [hfilter]
       simp [ha, hb]
@@ -154,26 +145,13 @@ private lemma pair_filter_card_of_ne
               subst hvb'
               exact (hb (by simpa using hvS)).elim
           · intro hv
-            simpa using hv
+            simp at hv
       rw [hfilter]
       simp [ha, hb]
 
-/-- An induced edge is characterized by both canonical endpoints lying
-in the chosen vertex set. -/
-lemma mem_inducedEdgeFinset_endpoints_iff
-    (S : Set V) (e : G.edgeSet) :
-    e ∈ (G.inducedEdgeCoordFinset S) ↔ e.1.out.1 ∈ S ∧ e.1.out.2 ∈ S := by
-  have hadj : G.Adj e.1.out.1 e.1.out.2 := by
-    have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-      simpa [e.1.out_eq] using e.prop
-    exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
-  -- Rewrite induced-edge membership through the canonical endpoint presentation of `e`.
-  rw [mem_inducedEdgeCoordFinset_iff, ← e.1.out_eq, SimpleGraph.Subgraph.mem_edgeSet]
-  simp [SimpleGraph.Subgraph.induce, hadj]
-
 /-- A cut edge is characterized by the two canonical endpoints lying on
 opposite sides of the chosen vertex set. -/
-private lemma mem_cutEdgeFinset_endpoints_iff
+lemma mem_cutEdgeFinset_endpoints_iff
     (S : Set V) (e : G.edgeSet) :
     e ∈ (G.cutEdgeFinset S) ↔
       (e.1.out.1 ∈ S ∧ e.1.out.2 ∉ S) ∨ (e.1.out.2 ∈ S ∧ e.1.out.1 ∉ S) := by
@@ -194,7 +172,7 @@ private lemma mem_cutEdgeFinset_endpoints_iff
 
 /-- An induced edge cannot simultaneously lie in the cut of the same
 vertex set. -/
-private lemma not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset
+protected lemma Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset
     {S : Set V} {e : G.edgeSet} (he : e ∈ (G.inducedEdgeCoordFinset S)) :
     e ∉ (G.cutEdgeFinset S) := by
   rcases (mem_inducedEdgeFinset_endpoints_iff (G := G) S e).1 he with ⟨h₁, h₂⟩
@@ -276,22 +254,20 @@ private lemma oddSetIncidentEdgeFinset_sum_eq_induced_add_cut
   have hDisj : Disjoint (G.inducedEdgeCoordFinset (S : Set V)) (G.cutEdgeFinset (S : Set V)) := by
     rw [Finset.disjoint_left]
     intro e he hind
-    exact not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) he hind
+    exact Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) he hind
   -- Split the incident-edge sum along the disjoint induced/cut partition.
   rw [hUnion, Finset.sum_union hDisj]
 
+omit [Fintype V] in
 /-- Filtering the vertices of `S` that lie on an edge agrees with
 filtering the endpoint finset of that edge by membership in `S`. -/
-private lemma edge_filter_eq_endpoint_filter
+protected lemma Internal.edge_filter_eq_endpoint_filter
     (S : Finset V) (e : G.edgeSet) :
     S.filter (fun v ↦ v ∈ (e : Sym2 V)) =
       ((e : Sym2 V).toFinset.filter fun v ↦ v ∈ (S : Set V)) := by
   -- Both sides describe the finite intersection `S ∩ ((e : Sym2 V).toFinset)`.
   ext v
-  simpa [Finset.mem_filter, and_comm] using
-    (show v ∈ S.filter (fun w ↦ w ∈ (e : Sym2 V)) ↔
-      v ∈ ((e : Sym2 V).toFinset.filter fun w ↦ w ∈ (S : Set V)) by
-        simp [Finset.mem_filter, Sym2.mem_toFinset])
+  simp [Finset.mem_filter, and_comm]
 
 /-- The filtered endpoint cardinality of an edge is the sum of the
 incident-edge indicator and the induced-edge indicator. -/
@@ -303,11 +279,11 @@ private lemma endpoint_filter_card_eq_incident_add_induced
   have hne : e.1.out.1 ≠ e.1.out.2 := by
     have hadj : G.Adj e.1.out.1 e.1.out.2 := by
       have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-        simpa [e.1.out_eq] using e.prop
+        simp [e.1.out_eq]
       exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
     exact G.ne_of_adj hadj
   -- Compute the filtered endpoint cardinality by case-splitting on the two endpoints.
-  rw [edge_toFinset_eq_pair (G := G) e, pair_filter_card_of_ne _ _ hne]
+  rw [edge_toFinset_eq_pair (G := G) e, Internal.pair_filter_card_of_ne _ _ hne]
   by_cases h₁ : e.1.out.1 ∈ (S : Set V)
   · by_cases h₂ : e.1.out.2 ∈ (S : Set V)
     · norm_num [h₁, h₂, mem_oddSetIncidentEdgeFinset_iff, mem_inducedEdgeFinset_endpoints_iff]
@@ -352,7 +328,7 @@ private lemma sumIncidenceOnFinset_eq_oddSetIncident_add_induced
                 S.filter (fun v ↦ v ∈ (e : Sym2 V)) := by
             ext v
             simp [G.edge_mem_incidenceSet_iff]
-          rw [hfilter, edge_filter_eq_endpoint_filter (G := G) S e, Finset.sum_const]
+          rw [hfilter, Internal.edge_filter_eq_endpoint_filter (G := G) S e, Finset.sum_const]
           simp [nsmul_eq_mul]
     _ = ∑ e : G.edgeSet,
           (((if e ∈ oddSetIncidentEdgeFinset (G := G) S then 1 else 0) +
@@ -584,9 +560,9 @@ private lemma pair_filter_card_of_ne_nat (a b : V) (hab : a ≠ b) (S : Set V) :
         · intro hv
           refine Finset.mem_filter.mpr ⟨hv, ?_⟩
           rcases Finset.mem_insert.mp hv with rfl | hv'
-          · simpa [ha]
+          · simp [ha]
           · rw [Finset.mem_singleton.mp hv']
-            simpa [hb]
+            simp [hb]
       rw [hfilter]
       simp [ha, hb, hab]
     · have hfilter :
@@ -692,7 +668,7 @@ lemma sum_degrees_eq_two_mul_induced_add_cut [DecidableRel G.Adj] (S : Set V) :
                 = (S.toFinset.filter fun v : V ↦ v ∈ (e : Sym2 V)).card := by
                     rw [← Finset.sum_filter, Finset.card_eq_sum_ones]
             _ = ((e : Sym2 V).toFinset.filter fun v : V ↦ v ∈ S).card := by
-                  rw [G.edge_filter_eq_endpoint_filter S.toFinset e]
+                  rw [Internal.edge_filter_eq_endpoint_filter (G := G) S.toFinset e]
                   simp
     _ = Finset.sum Finset.univ
           (fun e : G.edgeSet ↦ if e ∈ (G.inducedEdgeCoordFinset S) then 2 else if e ∈ (G.cutEdgeFinset S) then 1 else 0) := by
@@ -707,7 +683,7 @@ lemma sum_degrees_eq_two_mul_induced_add_cut [DecidableRel G.Adj] (S : Set V) :
           intro e he
           by_cases hind : e ∈ (G.inducedEdgeCoordFinset S)
           · have hnotCut : e ∉ (G.cutEdgeFinset S) :=
-              not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hind
+              Internal.not_mem_cutEdgeFinset_of_mem_inducedEdgeFinset (G := G) hind
             simp [hind, hnotCut]
           · by_cases hcut : e ∈ (G.cutEdgeFinset S)
             · simp [hind, hcut]

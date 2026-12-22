@@ -22,8 +22,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-
-
 theorem integral_annulus_eq_polar
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : ℂ → E) {r R : ℝ} (hr : 0 < r) :
@@ -72,7 +70,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
+protected theorem Internal.integral_Icc_comp_circle_parameter (g : ℝ → ℝ) :
     (∫ θ in Icc (-Real.pi) Real.pi, g θ) =
       (2 * Real.pi) * ∫ t in Icc (0 : ℝ) 1, g (2 * Real.pi * t - Real.pi) := by
   have h := intervalIntegral.smul_integral_comp_mul_sub (a := 0) (b := 1)
@@ -99,7 +97,7 @@ theorem integral_annulus_eq_integral_normalized_polar
   rw [← Icc_prod_Icc]
   rw [Measure.volume_eq_prod] at ⊢ hraw hnorm
   rw [setIntegral_prod _ hraw, setIntegral_prod _ hnorm]
-  simp_rw [integral_const_mul, integral_Icc_comp_circle_parameter]
+  simp_rw [integral_const_mul, Internal.integral_Icc_comp_circle_parameter]
   rw [← integral_const_mul]
   congr 1
   funext ρ
@@ -162,7 +160,6 @@ private theorem polarCoord_symm_eq_circleMap (p : ℝ × ℝ) :
     Complex.polarCoord.symm p = circleMap 0 p.1 p.2 := by
   simp [Complex.polarCoord_symm_apply, circleMap, Complex.exp_mul_I]
 
-
 private theorem continuous_circle_parameter :
     Continuous (fun p : ℝ × ℝ => circleMap 0 p.1 (2 * Real.pi * p.2 - Real.pi)) := by
   unfold circleMap
@@ -197,7 +194,7 @@ theorem integral_annulus_eq_integral_circleMap (g : ℂ → ℝ) (hg : Continuou
   rw [integral_annulus_eq_polar g hr]
   simp_rw [polarCoord_symm_eq_circleMap, smul_eq_mul]
   rw [← Icc_prod_Icc, Measure.volume_eq_prod, setIntegral_prod _ hi]
-  simp_rw [integral_const_mul, integral_Icc_comp_circle_parameter]
+  simp_rw [integral_const_mul, Internal.integral_Icc_comp_circle_parameter]
   rw [← integral_const_mul]
   congr 1
   funext ρ
@@ -266,9 +263,6 @@ open scoped Topology NNReal
 
 namespace DifferentialGeometry.Analysis
 
-
-
-
 private theorem integral_annulus_eq_integral_circleMap_of_integrable
     (g : ℂ → ℝ) {r R : ℝ} (hr : 0 < r)
     (hi : IntegrableOn (fun p : ℝ × ℝ => p.1 * g (circleMap 0 p.1 p.2))
@@ -281,7 +275,7 @@ private theorem integral_annulus_eq_integral_circleMap_of_integrable
   rw [integral_annulus_eq_polar g hr]
   simp_rw [hp, smul_eq_mul]
   rw [← Icc_prod_Icc, Measure.volume_eq_prod, setIntegral_prod _ hi]
-  simp_rw [integral_const_mul, integral_Icc_comp_circle_parameter]
+  simp_rw [integral_const_mul, Internal.integral_Icc_comp_circle_parameter]
   rw [← integral_const_mul]
   congr 1
   funext ρ

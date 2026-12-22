@@ -24,17 +24,7 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCom
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-
-private theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
-    C.metric 0 = Geometry.Metric.roundCylinderMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  have hC := C.inner_eq 0 le_rfl z v w
-  apply hC.trans
-  rw [Geometry.Metric.roundCylinderMetric_inner]
-  simp only [sub_zero, mul_one]
-  rfl
+open scoped EuclideanSpace
 
 theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ v : ℝ, 0 < v ∧
@@ -69,7 +59,7 @@ theorem exists_pos_le_spatialNeck_normalized_ball_volume {ρ : ℝ} (hρ : 0 < �
   rw [hdim] at hge
   have hreference : ENNReal.ofReal v ≤ riemannianVolumeMeasure IC Cylinder h K := by
     have hh := hvol z
-    rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
+    rw [← Internal.cylinderReference_zero_eq_round nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (ρ / 4) ⊆ K from
       by
         intro y hy
@@ -187,7 +177,7 @@ theorem exists_pos_mul_cube_le_spatialNeck_normalized_ball_volume :
   rw [hdim] at hge
   have hreference : ENNReal.ofReal (ν * (r / 4) ^ 3) ≤ riemannianVolumeMeasure IC Cylinder h K := by
     have hh := hvol z (r / 4) (by positivity) (by linarith)
-    rw [← cylinder_metric_zero_eq_round nk.cylinder] at hh
+    rw [← Internal.cylinderReference_zero_eq_round nk.cylinder] at hh
     exact hh.trans (measure_mono (show riemannianBallOf (nk.cylinder.metric 0) z (r / 4) ⊆ K from
       by
         intro y hy
@@ -270,7 +260,6 @@ theorem exists_pos_mul_cube_le_normalizedNeck_ball_volume :
     have hzabs : |z.2| ≤ 2*a := abs_le.mpr hz.2
     linarith)
   simpa only [← N.scale_scalar] using hh
-
 
 open DifferentialGeometry.Tensor0SBundle
 

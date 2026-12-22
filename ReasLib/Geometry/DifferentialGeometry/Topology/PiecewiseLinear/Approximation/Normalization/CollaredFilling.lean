@@ -70,8 +70,8 @@ theorem exists_collared_annular_filling
         (f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (α β : Fin 2 → Bool),
         Disjoint (C 0) (C 1) ∧ Disjoint (u '' C 0) (u '' C 1) ∧ (∀ k,
           IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
-          IsCylindricalDiagram (f k) spliceSquare (C k) ∧
-          (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
+          IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k) ∧
+          (∀ x ∈ Set.symmetricUnitSquare, f k (x, 0) = f k (x, 1)) ∧
           u '' (f k '' section34MarkedAxis) = ![(Pg e i), (Pg e j)] k ∧
           u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C k ∩ (G (ends e).1 '' CpBd (ends e).1) ∧
           u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C k ∩ (G (ends e).2 '' CpBd (ends e).2) ∧
@@ -188,8 +188,8 @@ theorem exists_collared_annular_filling
       hcell R hR hsolid hRP hT hfront hfirst hsecond hseams isOpen_interior hJO
   have hfamily : ∀ k,
       IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
-      IsCylindricalDiagram (f k) spliceSquare (C k) ∧
-      (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
+      IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f k (x, 0) = f k (x, 1)) ∧
       u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k ∧
       u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧
@@ -278,8 +278,8 @@ theorem exists_collared_annular_filling_of_transported_sheet
         (f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)) (α β : Fin 2 → Bool),
         Disjoint (C 0) (C 1) ∧ Disjoint (u '' C 0) (u '' C 1) ∧ (∀ k,
           IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
-          IsCylindricalDiagram (f k) spliceSquare (C k) ∧
-          (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
+          IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k) ∧
+          (∀ x ∈ Set.symmetricUnitSquare, f k (x, 0) = f k (x, 1)) ∧
           u '' (f k '' section34MarkedAxis) = ![(Pg e i), (Pg e j)] k ∧
           u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) = u '' C k ∩ (G (ends e).1 '' CpBd (ends e).1) ∧
           u '' (f k '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3)) = u '' C k ∩ (Ψ '' (G (ends e).2 '' CpBd (ends e).2)) ∧
@@ -400,8 +400,8 @@ theorem exists_collared_annular_filling_of_transported_sheet
       isOpen_interior hJO
   have hfamily : ∀ k,
       IsPolyhedron (C k) ∧ C k ⊆ interior P ∧
-      IsCylindricalDiagram (f k) spliceSquare (C k) ∧
-      (∀ x ∈ spliceSquare, f k (x, 0) = f k (x, 1)) ∧
+      IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k) ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f k (x, 0) = f k (x, 1)) ∧
       u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k ∧
       u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
         u '' C k ∩ G (ends e).1 '' CpBd (ends e).1 ∧

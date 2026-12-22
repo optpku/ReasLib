@@ -14,11 +14,11 @@ namespace ForcedComputation.BalancedExpressions
 open ShearFlows
 
 def evaluateCoefficient₀ (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
-    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   evaluate I hI α (fun _ => 0) b ε hε
 
 def evaluateCoefficient₁ (I : Alternating.MachineInput) (hI : Alternating.ValidInput I)
-    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   evaluate I hI α (fun _ => 1) b (ε/2) (by positivity) -
     evaluate I hI α (fun _ => 0) b (ε/2) (by positivity)
 

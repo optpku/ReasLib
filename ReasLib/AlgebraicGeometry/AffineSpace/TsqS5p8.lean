@@ -50,7 +50,7 @@ theorem mem_curve_iff (p : Fin 2 → ℂ) : p ∈ curve ↔ eval p equation = 0 
     · intro h f hf
       rw [Ideal.mem_span_singleton'] at hf
       obtain ⟨q, hq⟩ := hf
-      simpa [← hq, h]
+      simp [← hq, h]
 
 /-- The point `x = (1, 3)` on the curve, with `s`-coordinate `1` and
 `t`-coordinate `3`. -/

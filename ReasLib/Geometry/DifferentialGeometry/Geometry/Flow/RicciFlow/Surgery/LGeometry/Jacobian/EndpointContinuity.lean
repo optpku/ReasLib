@@ -19,8 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc
-  IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end from
+open private eq_of_mem_Ioo_of_mem_Icc IsHistoryLGeodesicPrefix HasPrefixFamily hasPrefixFamily_end from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private LWindowChain.exists_contMDiff_eqOn from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
@@ -80,7 +79,7 @@ private theorem exists_end_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T
     have := hηW ⟨hr.1, by linarith [hr.2]⟩
     exact Wv.nonneg.trans this.1.le
   rw [eqOn_historyLCurve hw ⟨Z, hVdom Z hZ⟩ (hmem Z hZ).1 (hmem Z hZ).2 ⟨first, le_rfl, hle⟩
-    (mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ⟨hrk.1.le, hrk.2.le⟩)]
+    (Internal.mem_regularizedStage_Icc le_rfl ⟨hr0, hr.2⟩ ⟨hrk.1.le, hrk.2.le⟩)]
   exact hAβ Z hZ r hr
 
 theorem paramDensity_eq_lJacobianDensity_sq {X : Type*} [TopologicalSpace X]
@@ -135,7 +134,7 @@ theorem continuousWithinAt_historyReducedJacobianAlong {B₀ : ℝ}
   have hwI : w ∈ Ioo (w - η) (w + η) := ⟨by linarith, by linarith⟩
   have hpiece : ∀ r ∈ Ioo (w - η) (w + η),
       r ∈ Ioo (H.regularizedStageStart T Wv.a first) (H.regularizedStageEnd T Wv.b first) :=
-    fun r hr => mem_regularizedStage_Ioo Wv.nonneg (hηW hr) (hηk r hr)
+    fun r hr => Internal.mem_regularizedStage_Ioo Wv.nonneg (hηW hr) (hηk r hr)
   have hLc := continuousAt_lJacobianDensity_sq (Z₀ := Z₀) hV hZ₀V isOpen_Ioo hηW hβ hgeo hwI
   have hHd1 : ∀ r ∈ K₁, H.historyLJacobianDensity hle T w p Z₀ ⟨first, le_rfl, hle⟩ r =
       lJacobianDensity Wv.S T (fun q => β (Z₀.1, Real.sqrt q))

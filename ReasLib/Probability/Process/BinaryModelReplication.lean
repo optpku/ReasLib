@@ -56,6 +56,7 @@ value. -/
 @[simp] private lemma currentPriceFromHistory_succ (x0 : ℝ) (n : ℕ) (hist : Fin (n + 1) → ℝ) :
     currentPriceFromHistory x0 (n + 1) hist = hist (Fin.last n) := rfl
 
+omit [MeasurableSpace Ω] in
 /-- The current price can be read off from the corresponding positive-time
 price history. -/
 private lemma currentPriceFromHistory_priceHistory
@@ -97,6 +98,7 @@ private lemma solveTwoBranchLinearSystem
     field_simp [hx]
     ring
 
+omit [MeasurableSpace Ω] in
 /-- A real-valued function that factors through the empty history is
 constant. -/
 private lemma factorsThrough_emptyHistory_eq_const
@@ -331,6 +333,7 @@ private lemma backwardStep_replication_terminal
             Hlast ω * (Y (Fin.last (n + 1)) ω - Y (Fin.castSucc (Fin.last n)) ω) := by
         simp [Vprev, Hlast, hist, hLastValue, hPrevPrice]
 
+omit [MeasurableSpace Ω] in
 /-- Extending a truncated hedge by `Fin.lastCases` splits the full gain
 sum into the truncated gain and the terminal increment term. -/
 private lemma gainSum_finLastCases

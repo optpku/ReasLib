@@ -23,6 +23,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SigmaCompact
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
 import Mathlib.Geometry.Manifold.Instances.Sphere
+import ReasLib.Topology.Order.LimitAtInfinity
 
 set_option autoImplicit false
 
@@ -73,7 +74,7 @@ private abbrev SphereShrinkAmbient := EuclideanSpace ℝ (Fin 4)
 
 private abbrev SphereShrinkSpace := Metric.sphere (0 : SphereShrinkAmbient) 1
 
-private local instance : Fact (Module.finrank ℝ SphereShrinkAmbient = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def roundSphereShrinkScale (t : ℝ) : ℝ := if t < 1 / 4 then 1 - 4 * t else 3 / 4
 
@@ -433,7 +434,6 @@ private theorem counterCurvatureConstant_pos : 0 < counterCurvatureConstant := b
   simp only [counterCurvatureConstant]
   linarith
 
-
 private noncomputable def counterLimitMetric (u : ℝ) :
     SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) (EuclideanSpace ℝ (Fin 3)) :=
   counterGlobalSolution.base.metric u
@@ -509,19 +509,12 @@ private theorem counterBallSolution_limitFlowConclusion :
   rw [hzero]
   exact hε.le
 
-private theorem not_tendsto_zero_of_eventually_ge {w : ℕ → ℝ} {c : ℝ} (hc : 0 < c)
-    (h : ∀ᶠ i in atTop, c ≤ w i) : ¬ Tendsto w atTop (𝓝 0) := by
-  intro ht
-  have hlt : ∀ᶠ i in atTop, w i < c := ht.eventually (Iio_mem_nhds hc)
-  obtain ⟨i, h1, h2⟩ := (h.and hlt).exists
-  exact absurd h1 (not_le.mpr h2)
-
 private theorem counterBallSolution_not_conclusion :
     ¬ localStabilityConclusion counterBallRadius counterTime counterTime_pos
       counterReferenceMetric counterBallSolution := by
   intro h
   have htend := h ({0} : Set (EuclideanSpace ℝ (Fin 3))) isCompact_singleton 4 (by norm_num)
-  refine not_tendsto_zero_of_eventually_ge (c := Real.sqrt 3 / 2) (by positivity) ?_ htend
+  refine Real.not_tendsto_zero_of_eventually_ge_pos (δ := Real.sqrt 3 / 2) (by positivity) ?_ htend
   filter_upwards [counterTimeLowerBound] with i hi
   obtain ⟨u, hu, hle⟩ := hi
   exact hle.trans (le_csSup

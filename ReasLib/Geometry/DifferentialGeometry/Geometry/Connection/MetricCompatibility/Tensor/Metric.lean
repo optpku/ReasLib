@@ -19,7 +19,6 @@ namespace Tensor0SBundle
 
 noncomputable section
 
-
 open scoped Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -216,22 +215,6 @@ theorem zero_realizes_metric
   change (0 : Real) = 0
   rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mvfderiv_mul_real
-    {f h : M -> Real} {x : M} (v : TangentSpace I x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) (fun y : M => f y * h y) x v =
-      f x * mvfderiv (I := I) h x v +
-        mvfderiv (I := I) f x v * h x := by
-  have hfun : (fun y : M => f y * h y) = f * h := by
-    funext y
-    rfl
-  rw [hfun]
-  have hprod := congrArg (fun L : TangentSpace I x →L[ℝ] ℝ => L v)
-    (mvfderiv_mul (I := I) hf hh)
-  simpa only [_root_.add_apply, _root_.smul_apply, smul_eq_mul, mul_comm] using hprod
-
 theorem nabla_smul_metric
     [T2Space M] [IsManifold I 1 M] [IsManifold I 2 M]
     [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
@@ -280,7 +263,7 @@ theorem nabla_smul_metric
       mvfderiv (I := I) (fun y : M => f y * mfun y) x (X x) =
         f x * mvfderiv (I := I) mfun x (X x) +
           mvfderiv (I := I) f x (X x) * mfun x := by
-    exact mvfderiv_mul_real (I := I) (f := f) (h := mfun) (X x) hf_at hm
+    exact Geometry.Operator.mvfderiv_mul (I := I) (f := f) (h := mfun) (X x) hf_at hm
   have hmetricReal :
       TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         2 cov metricSec

@@ -287,7 +287,7 @@ private theorem indicatorZeroOnChartHom_compatible
       · exact ⟨leOfHom a, leOfHom b⟩
       · exact ⟨leOfHom b, leOfHom a⟩
       · exact (hij rfl).elim
-    letI := twoPointSheaf_subsingleton k hW.1 hW.2
+    let := twoPointSheaf_subsingleton k hW.1 hW.2
     ext m
     exact Subsingleton.elim _ _
 

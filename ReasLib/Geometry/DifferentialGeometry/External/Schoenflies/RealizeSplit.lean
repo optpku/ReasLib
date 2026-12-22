@@ -311,22 +311,6 @@ theorem skeletonSet_subset_cellUnion :
       rw [R.cell_edge hl]
       exact ⟨hxf, hxab⟩
 
-/-- **An open 2-cell misses the drawn skeleton.** Immediate from the disjointness clause of
-assertion (i): the skeleton is covered by cells of lower dimension. -/
-theorem disjoint_cell_skeletonSet {D : Set Plane} (hcd : R.IsCellDecomposition D) {F : γ}
-    (hF : F ∈ S.faces) : Disjoint (R.cell F) R.skeletonSet := by
-  refine Set.disjoint_right.2 fun x hx hxF => ?_
-  obtain ⟨σ, hσ, hxσ⟩ := mem_cellUnion_iff.1 (R.skeletonSet_subset_cellUnion hx)
-  have hne : F ≠ σ := by
-    rintro rfl
-    rcases hσ with hσ | hσ
-    exacts [Set.disjoint_left.1 S.disjoint_faces_vertexSet hF hσ,
-      Set.disjoint_left.1 S.disjoint_faces_edgeSet hF hσ]
-  have hσc : σ ∈ S.cells := by
-    rcases hσ with hσ | hσ
-    exacts [S.mem_cells_of_mem_vertexSet hσ, S.mem_cells_of_mem_edgeSet hσ]
-  exact Set.disjoint_left.1 (hcd.disjoint (S.mem_cells_of_mem_faces hF) hσc hne) hxF hxσ
-
 end Realization
 
 /-! ## The ear, drawn

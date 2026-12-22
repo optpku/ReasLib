@@ -10,6 +10,7 @@ module
 
 public import Mathlib.Order.DirectedInverseSystem
 public import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Tails of directed systems
@@ -24,16 +25,7 @@ recover them without rebuilding local instance proofs at every use site.
 
 universe u v
 
-namespace Set.Ici
-
-variable {I : Type u} [Preorder I]
-
-/-- The tail above a specified index is canonically inhabited by that index. -/
-@[stacks 00QV "direct-limit tail"]
-instance nonempty (i0 : I) : Nonempty (Set.Ici i0) :=
-  ⟨⟨i0, le_rfl⟩⟩
-
-end Set.Ici
+add_to_stacks 00QV "direct-limit tail" Set.nonempty_Ici_subtype
 
 namespace Set.Ici
 

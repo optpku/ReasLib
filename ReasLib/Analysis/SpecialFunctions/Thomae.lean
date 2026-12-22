@@ -9,11 +9,12 @@ module
 
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Sequences
+import Mathlib.Analysis.SpecificLimits.Basic
 public import ReasLib.NumberTheory.Rational.Denominator
 public import Mathlib.Tactic.NormNum
 
 /-!
-# Thomae's function
+# Thomae's function (the popcorn function)
 
 `Real.thomae` takes a rational real number to the reciprocal of its reduced
 denominator and vanishes at irrational numbers. On the open unit interval its
@@ -63,6 +64,39 @@ lemma thomae_value_irrational {x : ℝ} (hx : Irrational x) :
     simpa [Irrational] using hx
   simp [thomae, hx']
 
+/-- Approximate every real number by irrationals with an explicit error at each step. -/
+private lemma irrational_sequence_with_error (c : ℝ) :
+    ∃ u : ℕ → ℝ, Tendsto u atTop (𝓝 c) ∧ ∀ n, Irrational (u n) ∧ dist (u n) c < 1 / (n.succ : ℝ) := by
+  let ε : ℕ → ℝ := fun n => (1 : ℝ) / (n.succ : ℝ)
+  have ε_pos : ∀ n, 0 < ε n := fun n => by
+    have : 0 < (n.succ : ℝ) := by exact_mod_cast Nat.succ_pos n
+    simpa [ε] using one_div_pos.2 this
+  have bound : ∀ n, c - ε n < c + ε n := fun n => by
+    have hpos := ε_pos n
+    exact (sub_lt_self c hpos).trans (lt_add_of_pos_right c hpos)
+  have irr_seq :
+      ∀ n, ∃ r, Irrational r ∧ c - ε n < r ∧ r < c + ε n := fun n =>
+    exists_irrational_btwn (bound n)
+  classical
+  choose u hu using irr_seq
+  have hu_dist (n : ℕ) : dist (u n) c < ε n := by
+    have hleft : -(ε n) < u n - c := by
+      simpa [sub_eq_add_neg] using add_lt_add_left (hu n).2.1 (-c)
+    have hright : u n - c < ε n := by
+      simpa [sub_eq_add_neg] using add_lt_add_left (hu n).2.2 (-c)
+    simpa [Real.dist_eq] using abs_lt.2 ⟨hleft, hright⟩
+  have hu_nonneg : ∀ n, 0 ≤ dist (u n) c := fun _ => dist_nonneg
+  have hu_bound : ∀ n, dist (u n) c ≤ ε n := fun n => (hu_dist n).le
+  have hε_lim :
+      Tendsto (fun n : ℕ => ε n) atTop (𝓝 (0 : ℝ)) := by
+    simpa [ε, Nat.cast_succ, add_comm, add_left_comm, add_assoc] using
+      tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  have hdist_lim :
+      Tendsto (fun n => dist (u n) c) atTop (𝓝 (0 : ℝ)) :=
+    Filter.Tendsto.squeeze tendsto_const_nhds hε_lim hu_nonneg hu_bound
+  exact ⟨u, tendsto_iff_dist_tendsto_zero.mpr hdist_lim,
+    fun n => ⟨(hu n).1, hu_dist n⟩⟩
+
 /-- The Thomae function is discontinuous at every rational point strictly between zero and one. -/
 lemma not_continuousAt_thomae_of_rational {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
     (hc : ∃ q : ℚ, (q : ℝ) = c) : ¬ ContinuousAt thomae c := by
@@ -70,11 +104,10 @@ lemma not_continuousAt_thomae_of_rational {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
   intro hcont
   have hc_between : c ∈ Set.Ioo (0 : ℝ) 1 := ⟨hc0, hc1⟩
   obtain ⟨q, hq⟩ := hc
-  obtain ⟨u, hu_irr, hu_tend⟩ :=
-    mem_closure_iff_seq_limit.1 (dense_irrational c)
+  obtain ⟨u, hu_tend, hu⟩ := irrational_sequence_with_error c
   have hconst : ∀ n, thomae (u n) = 0 := by
     intro n
-    have hirr : Irrational (u n) := hu_irr n
+    have hirr : Irrational (u n) := (hu n).1
     simpa using thomae_value_irrational hirr
   have hcomp := hcont.tendsto.comp hu_tend
   have hlim_zero :

@@ -11,7 +11,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.Compactness
 
-private theorem exists_pos_uniform_finite {ι : Type*} [Finite ι]
+protected theorem Internal.exists_pos_uniform_finite {ι : Type*} [Finite ι]
     (P : ι → ℝ → Prop)
     (hP : ∀ i, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P i δ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ i δ, 0 < δ → δ < ε → P i δ := by
@@ -81,7 +81,7 @@ theorem exists_perturbation_radius_preserving_containment_pairwise_disjoint
     obtain ⟨ε, hε, hεU⟩ := (hA i).exists_thickening_subset_open hU (hAU i)
     exact ⟨ε, hε, fun δ _ hδε => (Metric.thickening_mono hδε.le _).trans hεU⟩
   obtain ⟨εU, hεU, hinside⟩ :=
-    exists_pos_uniform_finite (fun i δ => Metric.thickening δ (A i) ⊆ U) hinside
+    Internal.exists_pos_uniform_finite (fun i δ => Metric.thickening δ (A i) ⊆ U) hinside
   let P := {p : ι × ι // p.1 ≠ p.2}
   have hseparate (p : P) :
       ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε →
@@ -91,7 +91,7 @@ theorem exists_perturbation_radius_preserving_containment_pairwise_disjoint
       (hdis p.2).exists_thickenings (hA p.1.1) (hA p.1.2).isClosed
     exact ⟨ε, hε, fun δ _ hδε => hεdis.mono
       (Metric.thickening_mono hδε.le _) (Metric.thickening_mono hδε.le _)⟩
-  obtain ⟨εD, hεD, hseparate⟩ := exists_pos_uniform_finite
+  obtain ⟨εD, hεD, hseparate⟩ := Internal.exists_pos_uniform_finite
     (fun p : P => fun δ => Disjoint (Metric.thickening δ (A p.1.1))
       (Metric.thickening δ (A p.1.2))) hseparate
   let δ := min εU εD / 2

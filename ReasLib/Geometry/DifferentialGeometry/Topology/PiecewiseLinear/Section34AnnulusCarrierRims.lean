@@ -99,9 +99,9 @@ theorem IsAnnulusOn.disjoint_ends_of_cell_in_solid_torus {M : Type*}
   obtain ⟨h₀, h₁⟩ := hA.carriesFundamentalGroupOnto_ends_of_subset hAT hJA hne hcarry
   apply disjoint_union_right.mpr
   exact ⟨hT.disjoint_cell_of_carrier_boundary_avoidance hC hCT hA.isPreconnected_ends.1
-      hA.ends_nonempty.1 h₀ (hdis.mono_right subset_union_left),
+      hA.boundaries_nonempty.1 h₀ (hdis.mono_right subset_union_left),
     hT.disjoint_cell_of_carrier_boundary_avoidance hC hCT hA.isPreconnected_ends.2
-      hA.ends_nonempty.2 h₁ (hdis.mono_right subset_union_right)⟩
+      hA.boundaries_nonempty.2 h₁ (hdis.mono_right subset_union_right)⟩
 
 universe u
 

@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/BalancedTransport/UniversalInput.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Programs.TuringInputEncoding
 import ReasLib.Analysis.FluidMechanics.NavierStokes.BalancedTransport.FiniteSimulator
 
 namespace OAI
@@ -15,41 +16,6 @@ open scoped Classical
 instance : Fintype K' := ⟨{.main,.rev,.aux,.stack}, by intro k; cases k <;> simp⟩
 
 instance : Primcodable Γ' := Primcodable.ofEquiv (Fin (Fintype.card Γ')) (Fintype.equivFin Γ')
-
-lemma trNat_rec (n : ℕ) : trNat n =
-    if n = 0 then [] else (if n % 2 = 0 then Γ'.bit0 else Γ'.bit1) :: trNat (n / 2) := by
-  have h (p : Num) : trNat (p : ℕ) =
-      if (p : ℕ) = 0 then [] else
-        (if (p : ℕ) % 2 = 0 then Γ'.bit0 else Γ'.bit1) :: trNat ((p : ℕ) / 2) := by
-    cases p with
-    | zero => simp [trNat,trNum]
-    | pos p =>
-      have hp := PosNum.to_nat_pos p
-      cases p with
-      | one => norm_num [trNat,trNum,trPosNum]
-      | bit0 p =>
-        have hp := PosNum.to_nat_pos p
-        have he : ((Num.pos (PosNum.bit0 p) : Num) : ℕ) = (p : ℕ) + (p : ℕ) := rfl
-        rw [he]
-        have hdiv : ((p : ℕ) + (p : ℕ)) / 2 = (p : ℕ) := by omega
-        have hmod : ((p : ℕ) + (p : ℕ)) % 2 = 0 := by omega
-        rw [ite_eq_right (by omega),ite_eq_left hmod,hdiv]
-        change trNum (((Num.pos (PosNum.bit0 p) : Num) : ℕ) : Num) =
-          Γ'.bit0 :: trNum (((Num.pos p : Num) : ℕ) : Num)
-        rw [Num.of_to_nat, Num.of_to_nat]
-        rfl
-      | bit1 p =>
-        have hp := PosNum.to_nat_pos p
-        have he : ((Num.pos (PosNum.bit1 p) : Num) : ℕ) = (p : ℕ) + (p : ℕ) + 1 := rfl
-        rw [he]
-        have hdiv : ((p : ℕ) + (p : ℕ) + 1) / 2 = (p : ℕ) := by omega
-        have hmod : ((p : ℕ) + (p : ℕ) + 1) % 2 ≠ 0 := by omega
-        rw [ite_eq_right (by omega),ite_eq_right hmod,hdiv]
-        change trNum (((Num.pos (PosNum.bit1 p) : Num) : ℕ) : Num) =
-          Γ'.bit1 :: trNum (((Num.pos p : Num) : ℕ) : Num)
-        rw [Num.of_to_nat, Num.of_to_nat]
-        rfl
-  simpa using h (n : Num)
 
 lemma computable_trNat : Computable trNat := by
   let g : Unit → List (List Γ') → Option (List Γ') := fun _ l =>
@@ -76,7 +42,7 @@ lemma computable_trNat : Computable trNat := by
     · rw [ite_eq_right hn, List.getD_eq_getElem?_getD,
         List.getElem?_map, List.getElem?_range (by omega : n / 2 < n)]
       simp only [Option.map_some,Option.getD_some]
-      rw [trNat_rec n,ite_eq_right hn])
+      rw [OAI.ForcedComputation.FiniteMachine.trNat_rec n, ite_eq_right hn])
   exact hh.to_comp.comp (Computable.const ()) Computable.id
 
 abbrev StackAlphabet := TM2to1.Γ' K' (fun _ => Γ')

@@ -80,29 +80,6 @@ private lemma exists_coeff_ge
     simpa only [one_mul, mul_comm] using hone')
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartCoeff_sum
-    (w : E) :
-    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) = w := by
-  let b :=
-    (EuclideanSpace.basisFun (Fin (Module.finrank ℝ E)) ℝ).toBasis
-  have hsum :
-      toEuclidean (E := E) w =
-        ∑ i, (toEuclidean (E := E) w) i •
-          EuclideanSpace.single i (1 : ℝ) := by
-    simpa [b, EuclideanSpace.basisFun_apply] using
-      (b.sum_repr (toEuclidean (E := E) w)).symm
-  calc
-    (∑ i, (toEuclidean (E := E) w) i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
-        (toEuclidean (E := E)).symm
-          (∑ i, (toEuclidean (E := E) w) i •
-            EuclideanSpace.single i (1 : ℝ)) := by
-      rw [map_sum]
-      simp only [map_smul, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply]
-    _ = (toEuclidean (E := E)).symm (toEuclidean (E := E) w) :=
-      congrArg (toEuclidean (E := E)).symm hsum.symm
-    _ = w := (toEuclidean (E := E)).symm_apply_apply w
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma abs_quad_sub_le
     {ι : Type*} [Fintype ι]
     (A B : Matrix ι ι ℝ) (c : EuclideanSpace ℝ ι) (hc : ‖c‖ = 1) :
@@ -451,7 +428,7 @@ theorem radialRatio_basis
       simpa only [d, w] using familyCoeffMap_apply (E := E) v c
     have hdsum : (∑ j, d j • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) = w := by
       rw [hd]
-      exact chartCoeff_sum (E := E) w
+      exact Tensor.Coordinates.sum_toEuclidean_smul_chartModelBasis (E := E) w
     have hdu : d = ‖d‖ • u := by
       dsimp only [u]
       rw [smul_smul]

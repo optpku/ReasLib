@@ -27,13 +27,6 @@ open scoped Asymptotics Topology
 
 namespace DFP.TwoPhaseOrbit
 
-private theorem slowCurveOrbitScale_eq (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ) :
-    ((ofSlowCurve p h ε₀).state j).ε =
-      (DFP.TwoLeg.stateMap^[j] (ε₀, p ε₀, h ε₀)).1 := by
-  have hcoordinates := ofSlowCurve_coordinates p h ε₀ j
-  rw [State.coordinates_def] at hcoordinates
-  exact congrArg Prod.fst hcoordinates
-
 /-- For a sufficiently small orbit on a locally invariant slow curve with the prescribed
 coordinate jets and fifth-order remainders, the unwrapped frame angle eventually
 decreases strictly at each step. -/
@@ -79,10 +72,12 @@ theorem slowCurveFrameAngleEventuallyStrictlyDecreases (p h : ℝ → ℝ)
     simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
       DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hscale ε₀ hε₀Scale
   have hεzero : Tendsto (fun j : ℕ ↦ (orbit.state j).ε) atTop (𝓝 0) :=
-    hiterZero.congr' (Eventually.of_forall (fun j ↦ (slowCurveOrbitScale_eq p h ε₀ j).symm))
+    hiterZero.congr' (Eventually.of_forall (fun j ↦
+      (ReasLib.Optimization.DFP.CenterManifold.orbitScale_eq_iterate p h ε₀ j).symm))
   have hεpos (j : ℕ) : 0 < (orbit.state j).ε := by
     have horbit := hgraph ε₀ hε₀Graph j
-    rw [show (orbit.state j).ε = _ from slowCurveOrbitScale_eq p h ε₀ j]
+    rw [show (orbit.state j).ε = _ from
+      ReasLib.Optimization.DFP.CenterManifold.orbitScale_eq_iterate p h ε₀ j]
     exact horbit.2.1
   have hrotationOrbit (j : ℕ) :
       |orbit.frameAngle (j + 1) - orbit.frameAngle j +
@@ -152,7 +147,8 @@ theorem slowCurveFrameAngleDecreaseTendstoZero (p h : ℝ → ℝ)
     simpa only [curve, DFP.TwoLeg.SlowCurve.ofAsymptotics_shape,
       DFP.TwoLeg.SlowCurve.ofAsymptotics_high] using hscale ε₀ hε₀Scale
   have hεzero : Tendsto (fun j : ℕ ↦ (orbit.state j).ε) atTop (𝓝 0) :=
-    hiterZero.congr' (Eventually.of_forall (fun j ↦ (slowCurveOrbitScale_eq p h ε₀ j).symm))
+    hiterZero.congr' (Eventually.of_forall (fun j ↦
+      (ReasLib.Optimization.DFP.CenterManifold.orbitScale_eq_iterate p h ε₀ j).symm))
   have hrotationOrbit (j : ℕ) :
       |orbit.frameAngle (j + 1) - orbit.frameAngle j +
           3 * (orbit.state j).ε ^ 2| ≤ Cφ * (orbit.state j).ε ^ 4 := by

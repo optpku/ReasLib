@@ -376,7 +376,7 @@ private lemma mixed_linear_objective_rat_fin_one
     mixed_linear_objective (fun i ↦ (c i : ℝ)) (fun j ↦ (d j : ℝ)) xy =
       (c 0 : ℝ) * xy.1 0 + (d 0 : ℝ) * xy.2 0 := by
   -- Collapse both finite sums to their unique coordinate.
-  simp [mixed_linear_objective_def, dotProduct, Fin.sum_univ_one]
+  simp [mixed_linear_objective_def, dotProduct]
 
 /-- Membership in the explicit polyhedron is equivalent to the three
 scalar inequalities defining the triangle. -/

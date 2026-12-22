@@ -57,7 +57,7 @@ end ProductCurve
 
 namespace ProductCurve
 
-private theorem inner_X_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem inner_X_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
@@ -69,7 +69,7 @@ private theorem inner_X_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   simp only [X]
   ring
 
-private theorem inner_X_self_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem inner_X_self_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
@@ -82,7 +82,7 @@ private theorem inner_X_self_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSp
     · exact ((g t).pos (c.projection.lift x t) _ h).le
   nlinarith [sq_nonneg (deriv (fun z => c.y z t) x), sq_nonneg lambda]
 
-private theorem speed_sq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem speed_sq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
@@ -90,7 +90,7 @@ private theorem speed_sq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
   Real.sq_sqrt (inner_X_self_nonneg c g lambda x t)
 
-private theorem angle_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem angle_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
@@ -112,7 +112,7 @@ private theorem slice_slice_contDiffOn {M : Type*}
   have h := hc.comp hz (fun z _ => ⟨mem_univ z, ht⟩)
   simpa [Function.comp_def] using h
 
-private theorem ramp_angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ProductCurve.angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
@@ -147,12 +147,12 @@ private theorem ramp_angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedS
     rw [heq]
     exact (div_le_one hpos).mpr hsq
 
-private theorem ramp_speed_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem ProductCurve.speed_pos_of_immersed {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) {J : Set ℝ} (hc : c.ImmersedOn (I := I) J)
-    {x t : ℝ} (ht : t ∈ J) : 0 < c.speed g lambda x t := by
+    (x t : ℝ) (ht : t ∈ J) : 0 < c.speed g lambda x t := by
   have hX : c.X (I := I) x t ≠ 0 := hc x t ht
   rw [ProductCurve.speed, Real.sqrt_pos, ProductCurve.inner_X_self]
   rcases eq_or_ne (c.projection.X (I := I) x t) 0 with h | h
@@ -177,7 +177,7 @@ private theorem ramp_deriv_y_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace
     {x t : ℝ} (ht : t ∈ J) (hangle : 0 < c.angle g lambda x t) :
     0 < deriv (fun z => c.y z t) x := by
   have hsp : 0 < c.speed g lambda x t :=
-    ramp_speed_pos c g lambda hlambda hc.immersed ht
+    ProductCurve.speed_pos_of_immersed c g lambda hlambda hc.immersed x t ht
   have key : deriv (fun z => c.y z t) x =
       c.angle g lambda x t * c.speed g lambda x t / lambda := by
     rw [ProductCurve.angle_eq c g lambda x t]
@@ -364,7 +364,6 @@ private theorem ramp_slice_isEmbedding {E : Type*} [NormedAddCommGroup E] [Norme
   (Continuous.isClosedEmbedding (ramp_slice_continuous c g lambda hc ht)
     (ramp_slice_injective c g lambda hlambda hc hangle hdegree ht)).isEmbedding
 
-
 def productEmbeddedCoordinates {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -459,8 +458,6 @@ private theorem productCylinder_continuousAt_congr {E : Type*} [NormedAddCommGro
   filter_upwards [hg _ ⟨c, m, ε, hε, rfl⟩ hgs, h] with q hq hqeq
   exact ((productCylinder_generateFrom_congr e hqeq) _ ⟨c, m, ε, hε, rfl⟩).mpr hq
 
-
-
 private theorem continuousAt_comp {α β X : Type*} (tα : TopologicalSpace α)
     (tβ : TopologicalSpace β) (tX : TopologicalSpace X) {f : α → β} {g : β → X} {x : α}
     (hg : @ContinuousAt β X tβ tX g (f x)) (hf : @ContinuousAt α β tα tβ f x) :
@@ -479,10 +476,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace M] [hT2 : T2Space M] [hCompact : CompactSpace M]
     [hNonempty : Nonempty M] [hBoundary : I.Boundaryless]
 
-
-
 variable {D : RealTimeInterval} {a b s v : ℝ}
-
 
 structure RampAngleInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E] {H : Type*} [TopologicalSpace H]
@@ -567,7 +561,7 @@ structure RampFamilyInput {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
           (sol c hs hr).IsRampOn B.family.metric lambda (Icc a b) ∧
           ∀ z, (sol c hs hr).map z a = c.map z a
 
-private theorem ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+protected theorem Internal.ramp_initialMinAngle_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda a : ℝ)
@@ -608,7 +602,7 @@ theorem rfs_csf_ramp_angle (B : RicciBackground (I := I) (M := M) D a b)
   · intro x t ht
     exact ⟨K.comparison c u₀ hu₀ hc hinit x t ht,
       (abs_le.mp ((sq_le_one_iff_abs_le_one _).mp
-        (ramp_angle_sq_le_one c B.family.metric lambda x t))).2⟩
+        (ProductCurve.angle_sq_le_one c B.family.metric lambda x t))).2⟩
   · intro t ht
     exact productCurve_integral_angle c B.family.metric lambda hlambda hc ht
   · exact ramp_degree_pos c B.family.metric lambda hlambda ⟨le_rfl, hsv.le⟩ hc hpos
@@ -630,7 +624,7 @@ theorem ramp_curvature_bound (B : RicciBackground (I := I) (M := M) D a b)
   let _ := haT
   let _ := hTb
   let _ := hJ
-  exact ⟨ramp_initialMinAngle_pos c B.family.metric lambda a
+  exact ⟨Internal.ramp_initialMinAngle_pos c B.family.metric lambda a
       (K.slice_continuous_at_start c hc hramp) hramp,
     K.curvature_envelope c hc hramp⟩
 

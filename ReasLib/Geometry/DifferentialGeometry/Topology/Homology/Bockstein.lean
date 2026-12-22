@@ -53,19 +53,19 @@ abbrev modularCoefficients (d : ℕ) : ModuleCat.{u} ℤ := ModuleCat.of ℤ (UL
 
 instance (d : ℕ) [NeZero d] : Finite (modularCoefficients.{u} d) := inferInstanceAs (Finite (ULift (ZMod d)))
 
-def mulD (d : ℕ) : integerCoefficients.{u} ⟶ integerCoefficients.{u} := ModuleCat.ofHom ((d : ℤ) • LinearMap.id)
+def mulD (d : ℕ) : integralSingularCoefficients.{u} ⟶ integralSingularCoefficients.{u} := ModuleCat.ofHom ((d : ℤ) • LinearMap.id)
 
-def redD (d : ℕ) : integerCoefficients.{u} ⟶ modularCoefficients.{u} d :=
+def redD (d : ℕ) : integralSingularCoefficients.{u} ⟶ modularCoefficients.{u} d :=
   ModuleCat.ofHom (ULift.moduleEquiv.symm.toLinearMap ∘ₗ
     (Int.castAddHom (ZMod d)).toIntLinearMap ∘ₗ ULift.moduleEquiv.toLinearMap)
 
-lemma mulD_eq (d : ℕ) : mulD.{u} d = (d : ℤ) • 𝟙 integerCoefficients.{u} := by
+lemma mulD_eq (d : ℕ) : mulD.{u} d = (d : ℤ) • 𝟙 integralSingularCoefficients.{u} := by
   ext x
   simp [mulD]
 
-lemma mulD_hom_apply (d : ℕ) (x : integerCoefficients.{u}) : (mulD d).hom x = ULift.up ((d : ℤ) * x.down) := rfl
+lemma mulD_hom_apply (d : ℕ) (x : integralSingularCoefficients.{u}) : (mulD d).hom x = ULift.up ((d : ℤ) * x.down) := rfl
 
-lemma redD_hom_apply (d : ℕ) (x : integerCoefficients.{u}) : (redD d).hom x = ULift.up (x.down : ZMod d) := rfl
+lemma redD_hom_apply (d : ℕ) (x : integralSingularCoefficients.{u}) : (redD d).hom x = ULift.up (x.down : ZMod d) := rfl
 
 lemma mulD_comp_redD (d : ℕ) : mulD.{u} d ≫ redD d = 0 := by
   ext x
@@ -106,8 +106,8 @@ def bocksteinSC : ShortComplex (ChainComplex (ModuleCat.{u} ℤ) ℕ) :=
     (((singularChainComplexFunctor (ModuleCat.{u} ℤ)).map (redD d)).app X)
     (by rw [← NatTrans.comp_app, ← CategoryTheory.Functor.map_comp, mulD_comp_redD]; simp)
 
-@[simp] lemma bocksteinSC_X₁ : (bocksteinSC d X).X₁ = singularChains integerCoefficients X := rfl
-@[simp] lemma bocksteinSC_X₂ : (bocksteinSC d X).X₂ = singularChains integerCoefficients X := rfl
+@[simp] lemma bocksteinSC_X₁ : (bocksteinSC d X).X₁ = singularChains integralSingularCoefficients X := rfl
+@[simp] lemma bocksteinSC_X₂ : (bocksteinSC d X).X₂ = singularChains integralSingularCoefficients X := rfl
 @[simp] lemma bocksteinSC_X₃ : (bocksteinSC d X).X₃ = singularChains (modularCoefficients d) X := rfl
 
 @[simp] lemma bocksteinSC_f :
@@ -130,7 +130,7 @@ theorem bocksteinSC_shortExact [NeZero d] : (bocksteinSC d X).ShortExact := by
   rw [bocksteinSC_map_eval]
   exact (coefSC_shortExact d).map_of_exact _
 
-def bocksteinδ [NeZero d] (k : ℕ) : singularHomology (modularCoefficients d) X (k + 1) ⟶ singularHomology integerCoefficients X k :=
+def bocksteinδ [NeZero d] (k : ℕ) : singularHomology (modularCoefficients d) X (k + 1) ⟶ singularHomology integralSingularCoefficients X k :=
   (bocksteinSC_shortExact d X).δ (k + 1) k rfl
 
 theorem bockstein_exact₁ [NeZero d] (k : ℕ) :
@@ -149,15 +149,15 @@ theorem bockstein_exact₃ [NeZero d] (k : ℕ) :
   (bocksteinSC_shortExact d X).homology_exact₃ (k + 1) k rfl
 
 theorem homologyMap_bockstein_f (k : ℕ) :
-    homologyMap (bocksteinSC d X).f k = (d : ℤ) • 𝟙 (singularHomology integerCoefficients X k) := by
+    homologyMap (bocksteinSC d X).f k = (d : ℤ) • 𝟙 (singularHomology integralSingularCoefficients X k) := by
   change homologyMap (((singularChainComplexFunctor (ModuleCat.{u} ℤ)).map (mulD d)).app X) k = _
   rw [mulD_eq, CategoryTheory.Functor.map_zsmul, NatTrans.app_zsmul,
     CategoryTheory.Functor.map_id, NatTrans.id_app]
   exact ((homologyFunctor (ModuleCat.{u} ℤ) (ComplexShape.down ℕ) k).map_zsmul).trans
     (by rw [CategoryTheory.Functor.map_id]; rfl)
 
-theorem exists_smul_eq_of_isZero [NeZero d] (k : ℕ) (h : IsZero (singularHomology (modularCoefficients d) X k)) (g : singularHomology integerCoefficients X k) :
-    ∃ g' : singularHomology integerCoefficients X k, (d : ℤ) • g' = g := by
+theorem exists_smul_eq_of_isZero [NeZero d] (k : ℕ) (h : IsZero (singularHomology (modularCoefficients d) X k)) (g : singularHomology integralSingularCoefficients X k) :
+    ∃ g' : singularHomology integralSingularCoefficients X k, (d : ℤ) • g' = g := by
   have hepi : Epi (homologyMap (bocksteinSC d X).f k) :=
     (bockstein_exact₂ d X k).epi_f (h.eq_zero_of_tgt _)
   obtain ⟨g', hg'⟩ := (ModuleCat.epi_iff_surjective _).1 hepi g

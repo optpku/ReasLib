@@ -94,7 +94,7 @@ instance isTriangulated
       ((RΓ U).map_isZero (isZero_zero D)) _⟩
   isStableUnderShiftBy n := ⟨by
     intro X hX U V f
-    haveI : IsIso ((comparison f).app X) := hX f
+    have : IsIso ((comparison f).app X) := hX f
     change IsIso ((comparison f).app (X⟦n⟧))
     rw [NatTrans.app_shift (comparison f) n]
     refine IsIso.comp_isIso' ?_ (IsIso.comp_isIso' ?_ ?_)
@@ -159,9 +159,9 @@ instance isClosedUnderColimitsOfShape (J : Type uJ) [Category.{vJ} J]
     IsClosedUnderColimitsOfShape (property RΓ restrict comparison) J where
   colimitsOfShape_le := by
     rintro X ⟨h⟩ U V f
-    haveI : ∀ j, IsIso ((Functor.whiskerLeft h.diag (comparison f)).app j) :=
+    have : ∀ j, IsIso ((Functor.whiskerLeft h.diag (comparison f)).app j) :=
       fun j ↦ h.prop_diag_obj j f
-    haveI : IsIso (Functor.whiskerLeft h.diag (comparison f)) := NatIso.isIso_of_isIso_app _
+    have : IsIso (Functor.whiskerLeft h.diag (comparison f)) := NatIso.isIso_of_isIso_app _
     exact isIso_app_coconePt_of_preservesColimit h.diag (comparison f) _ h.isColimit
 
 /-- If all section and restriction functors preserve `ι`-indexed coproducts, then so does the

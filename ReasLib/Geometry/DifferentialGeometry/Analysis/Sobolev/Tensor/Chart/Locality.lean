@@ -6,9 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tensor.Basic
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -126,19 +124,6 @@ theorem MemWtwokTwo.memWkp_chartComp_finset
       (chartTargetEuclid (I := I) (M := M) α) :=
   hT α Idx Jdx
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem MemWtwokTwo.memWkp_chartComp
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {k : ℕ}
-    {T : SmoothCcTensor g r s}
-    (hT : MemWtwokTwo (I := I) (M := M) g k T)
-    (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    MemWkp (d := Module.finrank ℝ E) (2 * k) 2
-      (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Tensor.MemWtwokTwo.memWkp_chartComp_finset hT Idx Jdx
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNorm_eq_finset_sum
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -245,18 +230,6 @@ theorem wkpNorm_tensorChartComp_le_wtwokTwoNorm
     (fun Jdx _ => zero_le) (Finset.mem_univ Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorChartComp_reconstruct
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : SmoothCcTensor g r s) (α : M)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    tensorChartPushed (I := I) (M := M) g r s T α y =
-      ∑ Idx : Fin r → Fin (Module.finrank ℝ E),
-        ∑ Jdx : Fin s → Fin (Module.finrank ℝ E),
-          tensorChartComp (I := I) (M := M) g r s T α Idx Jdx y •
-            tensorChartBasisElement (E := E) r s Idx Jdx :=
-  tensorChartPushed_eq_sum_tensorChartComp (I := I) (M := M) g r s T α y
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartPushed_eqOn_zero_of_tensorChartComp_eqOn_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
@@ -268,7 +241,7 @@ theorem tensorChartPushed_eqOn_zero_of_tensorChartComp_eqOn_zero
       (fun _ => (0 : TensorRSModel r s ℝ E))
       (chartTargetEuclid (I := I) (M := M) α) := by
   intro y hy
-  rw [tensorChartComp_reconstruct (I := I) (M := M) g r s T α y]
+  rw [tensorChartPushed_eq_sum_tensorChartComp (I := I) (M := M) g r s T α y]
   refine Finset.sum_eq_zero ?_
   intro Idx _
   refine Finset.sum_eq_zero ?_

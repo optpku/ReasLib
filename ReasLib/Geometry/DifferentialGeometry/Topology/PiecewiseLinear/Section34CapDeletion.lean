@@ -15,17 +15,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsPLCellOn.subset_closure_interior {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {S B : Set M} (h : IsPLCellOn 3 S B) :
-    S ⊆ closure (interior S) := by
-  obtain ⟨P, r, u, hr, hu, rfl, -⟩ := h
-  have hball : IsPLBall 3 P := ⟨r, hr⟩
-  have hcl : closure (interior P) = P := hball.closure_interior
-  calc u '' P = u '' closure (interior P) := by rw [hcl]
-    _ ⊆ closure (u '' interior P) :=
-        ContinuousOn.image_closure (by rw [hcl]; exact hu.continuousOn)
-    _ = closure (interior (u '' P)) := by rw [hu.image_interior]
-
 theorem IsPLHomeomorphInto.isPLSphere_invFunOn_image {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] {m : ℕ} {P : Set (EuclideanSpace ℝ (Fin 3))}
     {u : EuclideanSpace ℝ (Fin 3) → M} (hu : IsPLHomeomorphInto 3 u P) {C : Set M}

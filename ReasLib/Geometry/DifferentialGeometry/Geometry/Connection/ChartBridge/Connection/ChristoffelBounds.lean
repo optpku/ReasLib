@@ -306,7 +306,7 @@ theorem partialDeriv_chartChristoffel_sub_abs_le
     ring
   · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, le_refl]
 
-private lemma abs_add_sub_le (A B C : ℝ) :
+protected lemma Internal.abs_add_sub_le (A B C : ℝ) :
     |A + B - C| ≤ |A| + |B| + |C| := by
   calc
     |A + B - C| = |A + B + (-C)| := by ring_nf
@@ -322,7 +322,7 @@ theorem chartChristoffelBracket_abs_le
     (i j l : Fin (Module.finrank ℝ E)) :
     |chartChristoffelBracket (I := I) g α i j l y| ≤ 3 * Q := by
   unfold chartChristoffelBracket
-  exact (abs_add_sub_le _ _ _).trans <| by
+  exact (Internal.abs_add_sub_le _ _ _).trans <| by
     calc
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j) y| +
             |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (chartGramOnE (I := I) g α l i) y| +
@@ -370,7 +370,7 @@ theorem chartChristoffelBracketDeriv_abs_le
     (c i j l : Fin (Module.finrank ℝ E)) :
     |chartChristoffelBracketDeriv (I := I) g α c i j l y| ≤ 3 * Q := by
   unfold chartChristoffelBracketDeriv
-  exact (abs_add_sub_le _ _ _).trans <| by
+  exact (Internal.abs_add_sub_le _ _ _).trans <| by
     calc
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c
             (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (chartGramOnE (I := I) g α l j)) y| +

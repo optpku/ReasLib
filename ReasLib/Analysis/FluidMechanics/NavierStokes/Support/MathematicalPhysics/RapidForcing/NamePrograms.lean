@@ -76,7 +76,7 @@ lemma partrec_evalName : Partrec (fun p : NameArgs d =>
 lemma partrec_readReal : Partrec (fun p : Program × ℕ => readReal p.1 p.2) := by
   exact (partrec_runTyped (B := ℚ)).of_eq (fun _ => by simp [runTyped, readReal])
 lemma partrec_readPoint : Partrec (fun p : Program × ℕ => readPoint p.1 p.2) := by
-  exact (partrec_runTyped (B := RationalPoint)).of_eq (fun _ => by simp [runTyped, readPoint])
+  exact (partrec_runTyped (B := RationalSpaceTimeTuple)).of_eq (fun _ => by simp [runTyped, readPoint])
 
 lemma partrec_coordinateName : Partrec (fun p : (Program × Program) × ℕ =>
     coordinateName p.1.1 p.1.2 p.2) := by
@@ -84,7 +84,7 @@ lemma partrec_coordinateName : Partrec (fun p : (Program × Program) × ℕ =>
     (p.1.1, p.2)) by fun_prop)
   have hq := partrec_readPoint.comp (show Computable (fun p : ((Program × Program) × ℕ) × ℚ =>
     (p.1.1.2, p.1.2)) by fun_prop)
-  have h : Computable (fun p : (((Program × Program) × ℕ) × ℚ) × RationalPoint =>
+  have h : Computable (fun p : (((Program × Program) × ℕ) × ℚ) × RationalSpaceTimeTuple =>
       ![p.2.1, p.2.2.1, p.2.2.2.1, p.2.2.2.2, p.1.2]) := by
     apply computable_fin_lambda
     intro i

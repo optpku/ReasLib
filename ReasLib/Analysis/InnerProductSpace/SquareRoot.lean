@@ -350,7 +350,7 @@ private theorem sum_antidiagonal_mul_of_halfPowerRecurrence
         ∑ p ∈ Finset.antidiagonal n,
           (1 / 2 - (p.1 : ℝ)) * (c p.1 * c p.2) := by
     rw [Finset.Nat.sum_antidiagonal_succ]
-    simp only [Prod.fst_zero, Nat.cast_zero, zero_mul, zero_add]
+    simp only [Nat.cast_zero, zero_mul, zero_add]
     apply Finset.sum_congr rfl
     intro p hp
     have hr := hrec p.1
@@ -361,7 +361,7 @@ private theorem sum_antidiagonal_mul_of_halfPowerRecurrence
         ∑ p ∈ Finset.antidiagonal n,
           (1 / 2 - (p.2 : ℝ)) * (c p.1 * c p.2) := by
     rw [Finset.Nat.sum_antidiagonal_succ']
-    simp only [Prod.snd_zero, Nat.cast_zero, zero_mul, zero_add]
+    simp only [Nat.cast_zero, zero_mul, zero_add]
     apply Finset.sum_congr rfl
     intro p hp
     have hr := hrec p.2
@@ -402,19 +402,18 @@ private theorem sum_antidiagonal_sqrtOneAddCoeff_mul (n : ℕ) :
   -- Use the recurrence for the convolution and cancel the positive successor factor.
   induction n with
   | zero =>
-      simp [Finset.Nat.antidiagonal_zero, sqrtOneAddCoeff]
+      simp [sqrtOneAddCoeff]
   | succ n ih =>
       by_cases hn : n = 0
       · subst n
-        simp [Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero,
-          sqrtOneAddCoeff, sqrtOneAddCoeff_succ_mul]
+        simp [Finset.Nat.sum_antidiagonal_succ, sqrtOneAddCoeff]
         norm_num
       · have hrec := sum_antidiagonal_mul_of_halfPowerRecurrence sqrtOneAddCoeff
           sqrtOneAddCoeff_succ_mul n
         have hne : (n + 1 : ℝ) ≠ 0 := by positivity
         by_cases hn1 : n = 1
         · subst n
-          simp only [ite_eq_right (by norm_num : (2 : ℕ) ≠ 0), ite_eq_left rfl]
+          simp only [ite_eq_right (by norm_num : (2 : ℕ) ≠ 0)]
           have hzero :
               (∑ p ∈ Finset.antidiagonal 2,
                 sqrtOneAddCoeff p.1 * sqrtOneAddCoeff p.2) = 0 := by
@@ -554,12 +553,12 @@ theorem exists_selfAdjoint_sqrt_of_loewner_lowerBound
   | inl hE =>
       -- Local instance justification: the branch hypothesis supplies the canonical space-level
       -- instance needed by the subsingleton helper.
-      letI : Subsingleton E := hE
+      let : Subsingleton E := hE
       exact exists_selfAdjoint_sqrt_of_loewner_lowerBound_subsingleton
   | inr hE =>
       -- Local instance justification: the nontrivial branch supplies the norm witness required
       -- by the forthcoming normalization argument.
-      letI : Nontrivial E := hE
+      let : Nontrivial E := hE
       -- Construct the square root from the convergent half-power series near the identity.
       -- Normalize by the operator norm, whose positivity follows from invertibility.
       have hunit : IsUnit H := isUnit_of_loewner_lowerBound hm lower
@@ -573,15 +572,15 @@ theorem exists_selfAdjoint_sqrt_of_loewner_lowerBound
         have hres := normalizedResidual_norm_lt_one selfAdjoint hm lower
         have hneg : K = -(1 - ‖H‖⁻¹ • H) := by
           ext x
-          simp [K, sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+          simp [K, sub_eq_add_neg, add_comm]
         rw [hneg, norm_neg]
         exact hres
       obtain ⟨R, hR, hRR⟩ := exists_selfAdjoint_sqrt_one_add_of_norm_lt_one hKadj hKnorm
       have hscale : ‖H‖ • (1 + K) = H := by
         ext x
-        simp [K, smul_add, smul_sub, smul_smul, hM.ne', one_apply_eq_self]
+        simp [K, smul_smul, hM.ne']
       have hsqrt : Real.sqrt ‖H‖ * Real.sqrt ‖H‖ = ‖H‖ := by
-        simpa [pow_two] using Real.sq_sqrt hM.le
+        simp
       refine ⟨Real.sqrt ‖H‖ • R, (IsSelfAdjoint.all _).smul hR, ?_⟩
       calc
         (Real.sqrt ‖H‖ • R) * (Real.sqrt ‖H‖ • R) =

@@ -405,38 +405,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local3
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem ccTensorBilinSymm_ccTensor02Symm_app
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
-    (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) x v w =
-      ccTensorBilinSymm (I := I) g₀ T x v w := by
-  rw [ccTensorBilinSymm_apply, smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm,
-    ccTensorBilinSymm_symm (I := I) g₀ T x w v, ccTensorBilinSymm_apply]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T)
-      δ) :
-    metricCauchySchwarzBound (I := I) (M := M) g₀
-      (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ := by
-  intro x v w
-  rw [ccTensorBilinSymm_ccTensor02Symm_app (I := I) g₀ T x v w]
-  exact hδ x v w
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem smoothCcTensorBilinForm_ccTensor02Symm_symm
-    (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) x v w =
-      smoothCcTensorBilinForm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) x w v := by
-  rw [smoothCcTensorBilinForm_ccTensor02Symm, smoothCcTensorBilinForm_ccTensor02Symm, ccTensorBilinSymm_symm]
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -449,10 +417,9 @@ theorem tensorSectionRealizeMetric_ccTensor02Symm_eq
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ₁) :
     tensorSectionRealizeMetric (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁ =
       tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-  refine DifferentialGeometry.PDE.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
-    _ _ (fun b u z => ?_)
+  refine SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
   rw [tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
-    ccTensorBilinSymm_ccTensor02Symm_app (I := I) g₀ T b u z]
+    symmetricBilinearForm_of_tensorSymmetrization_eq_self (I := I) g₀ T b u z]
 
 end NormedSpaceModel
 

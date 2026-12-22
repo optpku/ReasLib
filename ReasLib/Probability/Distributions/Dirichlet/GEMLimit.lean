@@ -206,7 +206,7 @@ private theorem map_restrict_paddedInput_eq_pi
     Measure.map (fun v : Fin n → ℝ ↦ I.restrict (padStickBreakingInput n v))
         (Measure.pi (fun j ↦ (μ j : Measure ℝ))) =
       (Measure.pi (fun j ↦ (μ j : Measure ℝ))).map (fun v : Fin n → ℝ ↦ fun i : I => v (g i)) := by
-        simpa [hrestrict]
+        simp [hrestrict]
     _ = Measure.pi (fun i : I ↦ (Measure.pi (fun j ↦ (μ j : Measure ℝ))).map (fun v : Fin n → ℝ ↦ v (g i))) := hmap
     _ = Measure.pi (fun i : I ↦ (μ (g i) : Measure ℝ)) := by
         congr 1
@@ -317,7 +317,7 @@ private theorem unitIntervalClampPow_apply_of_mem_Icc
     unitIntervalClampPow p x = x ^ p := by
   -- On `[0,1]` the clamp collapses to the identity, so the bounded test becomes
   -- The ordinary power function.
-  simp [unitIntervalClampPow, hx.1, hx.2, max_eq_right hx.1, min_eq_left hx.2]
+  simp [unitIntervalClampPow, hx.1, hx.2]
 
 /-- Every finite measure supported on `[0,1]` has finite absolute
 natural moments. -/
@@ -348,7 +348,7 @@ private theorem integral_unitIntervalClampPow_eq_moment_of_ae_mem_Icc
   rw [moment]
   refine integral_congr_ae ?_
   filter_upwards [hμ] with x hx
-  simpa [Function.comp, unitIntervalClampPow_apply_of_mem_Icc p hx]
+  simp [unitIntervalClampPow_apply_of_mem_Icc p hx]
 
 /-- For a fixed selected coordinate, the shifted Beta tail ratio tends
 to `1`. -/

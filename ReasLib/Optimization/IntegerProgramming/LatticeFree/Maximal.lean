@@ -122,7 +122,7 @@ private lemma crossedFacetIntegerPoint_mem_interior_of_enlargement
     simp [dotProductStrongDual_apply, vsub_eq_sub, hxHEq, hzEq]
   rcases mem_intrinsicInterior.mp hzFace with ⟨zAff, hzAffInterior, hzAffEq⟩
   -- Local instance justification (proof-local temporary data): The integer contact point zAff witnesses nonemptiness of the span of this equality face.
-  letI : Nonempty ↥(affineSpan ℝ (face_set K c δ)) := ⟨zAff⟩
+  let : Nonempty ↥(affineSpan ℝ (face_set K c δ)) := ⟨zAff⟩
   let xHAff : affineSpan ℝ (face_set K c δ) := ⟨xH, hxHAff⟩
   have hextrapolate :
       ∀ᶠ a in nhdsWithin (1 : ℝ) (Ioi (1 : ℝ)),
@@ -243,7 +243,7 @@ private lemma maximalLatticeFree_of_polyhedralFacetWitnesses
               Matrix.mulVec (implicit_equality_matrix A' b') u =
                 implicit_equality_rhs A' b'} : Set (Fin p → ℝ)) = Set.univ := by
         rw [← LinearProgramming.affineSpan_primal_eq_implicit_eq_set A' b']
-        simpa [hPfull]
+        simp [hPfull]
       have hP_eq_remaining :
           primal_feasible_region A' b' =
             {u : Fin p → ℝ |

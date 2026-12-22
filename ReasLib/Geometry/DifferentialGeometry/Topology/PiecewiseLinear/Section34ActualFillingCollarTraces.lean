@@ -51,7 +51,7 @@ theorem exists_section34_actual_filling_collar_traces
     {C : Fin 2 → Set (EuclideanSpace ℝ (Fin 3))}
     {f : Fin 2 → (ℝ × ℝ) × ℝ → EuclideanSpace ℝ (Fin 3)}
     (hC : ∀ k, IsPolyhedron (C k)) (hCP : ∀ k, C k ⊆ interior P)
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
     (haxis : ∀ k, u '' (f k '' section34MarkedAxis) = ![Pg e i, Pg e j] k)
     (hfirst : ∀ k, u '' (f k '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2)) =
       u '' C k ∩ G (ends e).1 '' CpBd (ends e).1)
@@ -63,7 +63,7 @@ theorem exists_section34_actual_filling_collar_traces
         G (ends e).1 '' CpBd (ends e).1 \ interior (G (ends e).2 '' Cp (ends e).2),
         G (ends e).2 '' CpBd (ends e).2 \ interior (G (ends e).1 '' Cp (ends e).1)] l)
     (hJC : ∀ k, ![Pg e i, Pg e j] k ⊆ interior (u '' C k))
-    (hends : ∀ k, ∀ p ∈ spliceSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
+    (hends : ∀ k, ∀ p ∈ Set.symmetricUnitSquare, f k (p, 0) = f k (p, 1)) (a b : Fin 2 → Bool)
     (hquad : ∀ k, f k '' (section34CrossingQuadrant (a k) (b k) ×ˢ Icc (0 : ℝ) 1) =
       C k ∩ R.space) (hdis : Disjoint (C 0) (C 1)) :
     let J := (f 0 '' section34MarkedAxis) ∪ (f 1 '' section34MarkedAxis)

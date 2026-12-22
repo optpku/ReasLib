@@ -42,7 +42,7 @@ theorem exists_homeomorph_image_closure_inside_eq_closedBall {J : Set Schoenflie
   have hJe : e '' J = sphere 0 1 := by
     rw [← PlanarJordan.frontier_closure_inside hJ, e.image_frontier, he, hfr]
   refine ⟨e, hJe, he, ?_⟩
-  rw [PlanarJordan.image_inside, hJe, hint]
+  rw [Schoenflies.image_inside_homeomorph, hJe, hint]
 
 theorem isConnected_setOf_one_lt_norm_lt {ε : ℝ} (hε : 0 < ε) :
     IsConnected {z : Schoenflies.Plane | 1 < ‖z‖ ∧ ‖z‖ < 1 + ε} := by
@@ -151,7 +151,7 @@ theorem exists_continuousOn_mapsTo_closure_inside_of_nullhomotopic {Y : Type*}
     (hb.comp_left k)
   have hJne : J.Nonempty := by
     obtain ⟨f, -, hfJ⟩ := hJ
-    exact ⟨f 0, hfJ ▸ mem_image_of_mem f Schoenflies.zero_mem_I⟩
+    exact ⟨f 0, hfJ ▸ mem_image_of_mem f unitInterval.zero_mem⟩
   obtain ⟨j₀, hj₀⟩ := hJne
   have hmem : ∀ x ∈ closure (Schoenflies.inside J), e x ∈ closedBall (0 : Schoenflies.Plane) 1 :=
     fun x hx => hDe ▸ mem_image_of_mem e hx

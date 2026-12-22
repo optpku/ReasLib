@@ -19,13 +19,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
 
-omit [BoundarylessManifold I M] in
-private theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (x : U) (v w : TangentSpace I x) :
-    (g.restrictOpen U).inner x v w = g.inner (x : M)
-      (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
-  rw [SmoothRiemannianMetric.restrictOpen_inner, mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
-
 theorem least_ricci_eigenpair_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (μ : ℝ) (w : TangentSpace I x)
@@ -49,12 +42,12 @@ theorem least_ricci_eigenpair_restrictOpen
     simpa only [he] using ricciSharp_restrictOpen g U x z
   have heu : ricciSharp g (x : M) (e w) = μ • e w := by rw [← hi, heigen, map_smul]
   change g.inner (x : M) (mfderiv I I (Subtype.val : U → M) x w) (mfderiv I I (Subtype.val : U → M) x w) = 1 ∧ _
-  refine ⟨by rwa [← restrict_inner], ?_, ?_, ?_⟩
+  refine ⟨by rwa [← Internal.restrict_inner], ?_, ?_, ?_⟩
   · simpa only [he] using heu
   · intro z hz
     obtain ⟨v, rfl⟩ := e.surjective z
     have hv : (g.restrictOpen U).inner x v v = 1 := by
-      rwa [restrict_inner, ← he]
+      rwa [Internal.restrict_inner, ← he]
     simpa only [ricciTensor_restrictOpen, ← he] using hmin v hv
   · apply le_antisymm
     · intro z hz

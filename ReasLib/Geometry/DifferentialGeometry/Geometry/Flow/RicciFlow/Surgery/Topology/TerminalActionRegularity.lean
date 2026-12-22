@@ -29,51 +29,6 @@ open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
-open DifferentialGeometry.Topology.ClosedOrientedManifold
-open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
-
-universe u
-variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
-
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.closedSolution_lagrangian_ae_eq_of_projection
-    (L : G.TerminalLimitMetric) (W : TopologicalSpace.Opens G.terminalRegularOpen)
-    {c T u d : ℝ} (hcs : c ≤ s) (hu : 0 ≤ u) (hTu : T - u ^ 2 = s)
-    (η : ℝ → W) (γ : ℝ → P.Carrier)
-    (hdiff : ∀ᵐ r ∂volume.restrict (Icc u d), MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel η r)
-    (hproj : EqOn (fun r => (η r).val.val) γ (Icc u d)) :
-    lRegularizedLagrangian (L.closedSolution W hcs) T η =ᵐ[volume.restrict (Icc u d)]
-      lRegularizedLagrangian G.flow T γ := by
-  rw [← restrict_Ioo_eq_restrict_Icc] at hdiff ⊢
-  filter_upwards [hdiff, ae_restrict_mem measurableSet_Ioo] with r hdr hr
-  have hr0 : 0 ≤ r := hu.trans hr.1.le
-  have htr : T - r ^ 2 < s := by nlinarith [sq_lt_sq₀ hu hr0 |>.2 hr.1]
-  let p : W → P.Carrier := fun z => z.val.val
-  let hp := isLocalDiffeomorph_comp
-    (isLocalDiffeomorph_subtype_val (I := ThreeModel) G.terminalRegularOpen)
-    (isLocalDiffeomorph_subtype_val (I := ThreeModel) W)
-  have hm : (L.closedSolution W hcs).base.metric (T - r ^ 2) =
-      (G.flow.localPullback p hp).base.metric (T - r ^ 2) := by
-    change (L.closedSolution W hcs).base.metric (T - r ^ 2) =
-      localPullMetric (G.flow.base.metric (T - r ^ 2)) p hp
-    rw [L.closedSolution_before W hcs htr,
-      ← localPullMetric_subtype_val, ← localPullMetric_subtype_val, localPullMetric_comp]
-    rfl
-  have heq : p ∘ η =ᶠ[𝓝 r] γ := by
-    filter_upwards [Ioo_mem_nhds hr.1 hr.2] with x hx
-    exact hproj ⟨hx.1.le, hx.2.le⟩
-  have hvel : lVelocity (I := ThreeModel) (p ∘ η) r = lVelocity (I := ThreeModel) γ r := by
-    exact congrArg (fun L => L (1 : ℝ))
-      (heq.mfderiv_eq (I := 𝓘(ℝ, ℝ)) (I' := ThreeModel))
-  calc
-    _ = lRegularizedLagrangian (G.flow.localPullback p hp) T η r := by
-      unfold lRegularizedLagrangian SolutionOn.scalar SolutionFamily.scalar
-      rw [hm]
-    _ = lRegularizedLagrangian G.flow T (p ∘ η) r :=
-      lRegularizedLagrangian_localPullback G.flow p hp T hdr
-    _ = _ := by
-      simp only [lRegularizedLagrangian]
-      rw [heq.self_of_nhds, hvel]
-
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
 end
@@ -87,86 +42,6 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology Interval
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
-
-open DifferentialGeometry.Topology.ClosedOrientedManifold
-open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
-
-universe uIncomingC1
-variable {P : OrientedThreeStage.{uIncomingC1}} {a s : ℝ} {G : P.IncomingSlab a s}
-
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.exists_contMDiffOn_one_terminal_collar_of_action_minimal
-    (L : G.TerminalLimitMetric) {T u v : ℝ} {α : ℝ → P.Carrier}
-    (hu : 0 ≤ u) (huv : u < v) (hTu : T - u ^ 2 = s) (ha : a ≤ T - v ^ 2)
-    (hα : Manifold.absolutelyContinuousOnInterval ThreeModel α u v)
-    (hint : IntervalIntegrable (lRegularizedLagrangian G.flow T α) volume u v)
-    (hterminal : α u ∈ G.terminalRegularOpen)
-    (hmin : ∀ β : ℝ → P.Carrier,
-      Manifold.absolutelyContinuousOnInterval ThreeModel β u v →
-      IntervalIntegrable (lRegularizedLagrangian G.flow T β) volume u v →
-      β u = α u → β v = α v →
-      lRegularizedAction G.flow T α u v ≤ lRegularizedAction G.flow T β u v) :
-    ∃ d ∈ Ioo u v, ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 α (Icc u d) := by
-  obtain ⟨d, hd, hds, η, hη, hproj, had, hS, hclock, _, hact, _, hηint⟩ :=
-    L.exists_absolutelyContinuous_closedSolution_collar hu huv hTu ha hα hterminal
-  let W : TopologicalSpace.Opens G.terminalRegularOpen := ⊤
-  let S := L.closedSolution W hds.le
-  let : SigmaCompactSpace G.terminalRegularOpen :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-  let : SigmaCompactSpace W :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
-  let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
-  have hreg (r : ℝ) (hr : r ∈ Ioo u d) :
-      T - r ^ 2 ∈ (RealTimeInterval.closed (T - d ^ 2) s hds.le).regular := by
-    change T - d ^ 2 < T - r ^ 2 ∧ T - r ^ 2 < s
-    have hr0 := hu.trans hr.1.le
-    constructor
-    · nlinarith [sq_lt_sq₀ hr0 (hr0.trans hr.2.le) |>.2 hr.2]
-    · nlinarith [sq_lt_sq₀ hu hr0 |>.2 hr.1]
-  have hg := L.extendedMetric_restrictOpen_jointContMDiffOn W had hds
-  have hminη : ∀ δ : ℝ → W, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 δ →
-      δ u = η u → δ d = η d →
-      lRegularizedAction S T η u d ≤ lRegularizedAction S T δ u d := by
-    intro δ hδ hδu hδd
-    let β : ℝ → P.Carrier := fun r => (δ r).val.val
-    have hβ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 β :=
-      contMDiff_subtype_val.comp (contMDiff_subtype_val.comp hδ)
-    have hδint : IntervalIntegrable (lRegularizedLagrangian S T δ) volume u d := by
-      have hc := lRegularizedLagrangian_continuousOn_carrier S hS δ hδ
-      exact (hc.comp (f := fun r : ℝ => (T, r))
-        (continuous_const.prodMk continuous_id).continuousOn hclock).intervalIntegrable_of_Icc hd.1.le
-    have hlag := closedSolution_lagrangian_ae_eq_of_projection L W (d := d) hds.le hu hTu δ β
-      (Filter.Eventually.of_forall fun r => hδ.mdifferentiable one_ne_zero r)
-      (fun _ _ => rfl)
-    have hlag' : lRegularizedLagrangian S T δ =ᵐ[volume.restrict (Ι u d)]
-        lRegularizedLagrangian G.flow T β := by
-      rw [uIoc_of_le hd.1.le]
-      exact ae_mono (Measure.restrict_mono_set volume Ioc_subset_Icc_self) hlag
-    have hβint := (intervalIntegrable_congr_ae hlag').mp hδint
-    have hδact : lRegularizedAction S T δ u d = lRegularizedAction G.flow T β u d :=
-      intervalIntegral.integral_congr_ae_restrict hlag'
-    have hβu : β u = α u := by
-      dsimp only [β]
-      rw [hδu]
-      exact hproj ⟨le_rfl, hd.1.le⟩
-    have hβd : β d = α d := by
-      dsimp only [β]
-      rw [hδd]
-      exact hproj ⟨hd.1.le, le_rfl⟩
-    rw [hact, hδact]
-    exact lRegularizedAction_minimal_on_subinterval_of_absolutelyContinuousOnInterval
-      G.flow T u u d v le_rfl hd.1.le hd.2.le α hα hint hmin β
-      (Manifold.absolutelyContinuousOnInterval_of_contMDiffOn hβ.contMDiffOn)
-      hβint hβu hβd
-  have hηC1 := lMinCurve_c1_of_absolutelyContinuousOnInterval_of_jointContMDiffOn_metric
-    S hS T u d hd.1 η hη (hηint hint) (Icc (T - d ^ 2) s)
-    Subset.rfl hclock hreg hg hminη
-  have hprojC1 : ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1
-      (fun r => (η r).val.val) (Icc u d) :=
-    contMDiff_subtype_val.comp_contMDiffOn
-      (contMDiff_subtype_val.comp_contMDiffOn hηC1)
-  exact ⟨d, hd, hprojC1.congr hproj.symm⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -241,7 +116,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
       lRegularizedAction G.flow T alpha u v ≤ lRegularizedAction G.flow T beta u v) :
     ContMDiffOn 𝓘(ℝ, ℝ) ThreeModel 1 alpha (Icc u v) := by
   obtain ⟨d, hd, hprefix⟩ :=
-    L.exists_contMDiffOn_one_terminal_collar_of_action_minimal hu huv hTu ha halpha hint hterminal hmin
+    L.exists_contMDiffOn_one_collar_of_action_minimal hu huv hTu ha halpha hint hterminal hmin
   obtain ⟨c, huc, hcd⟩ := exists_between hd.1
   have hcv : c < v := hcd.trans hd.2
   have hclock (r : ℝ) (hr : r ∈ Icc c v) : T - r ^ 2 ∈ Ico a s := by

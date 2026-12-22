@@ -86,7 +86,7 @@ theorem fixed_positive_region_uniform_margin (A : ℝ) :
   intro x hx u v hplane
   exact sectionalCurvature_round_region ((hx.trans_lt hp).trans_le hhalf) u v hplane
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :

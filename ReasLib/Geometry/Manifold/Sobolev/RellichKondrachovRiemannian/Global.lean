@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.RellichKondrachov
 import ReasLib.Geometry.Manifold.Sobolev.RellichKondrachovRiemannian.Chartwise
 
@@ -24,15 +25,13 @@ namespace Manifold
 namespace Sobolev
 
 open Set Filter Topology
-open scoped BigOperators ENNReal MeasureTheory Manifold NNReal
+open scoped BigOperators ENNReal MeasureTheory _root_.RellichKondrachov.Geometry.Manifold NNReal
 open MeasureTheory
 open _root_.Manifold _root_.Bundle
 
 local notation "n∞" => (⊤ : WithTop ℕ∞)
 
 noncomputable section
-
-set_option linter.unnecessarySimpa false
 
 variable
   {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -46,16 +45,8 @@ variable
   [T3Space M]
   [T2Space M] [CompactSpace M]
 
-local instance instMeasurableSpaceM_SobolevRellichKondrachovRiemannian_Global :
-    MeasurableSpace M := borel M
-local instance instBorelSpaceM_SobolevRellichKondrachovRiemannian_Global : BorelSpace M := ⟨rfl⟩
-
-local instance instMeasurableSpaceE_SobolevRellichKondrachovRiemannian_Global :
-    MeasurableSpace E := borel E
-local instance instBorelSpaceE_SobolevRellichKondrachovRiemannian_Global : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_SobolevRellichKondrachovRiemannian_Global :
-    OpensMeasurableSpace E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 -- On compact manifolds, the Riemannian volume measure is finite.
 attribute [local instance] RellichKondrachov.Geometry.Manifold.Sobolev.instIsFiniteMeasure_riemannianVolumeMeasure

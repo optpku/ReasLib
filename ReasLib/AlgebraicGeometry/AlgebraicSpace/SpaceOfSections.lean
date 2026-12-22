@@ -54,7 +54,7 @@ structure Point (π : Z ⟶ U) (f : W ⟶ ofOver (Over.mk π)) (T : Over U) : Ty
   value : W.functorOfPoints.obj (op (zOver π T))
   /-- The represented morphism is a section over `Z`. -/
   is_section : (yonedaEquiv.symm value : ofOver (zOver π T) ⟶ W) ≫ f =
-    SchemeRealization.ofOverMap (zProj π T)
+    AlgebraicSpace.ofOverMap (zProj π T)
 
 /-- The morphism `Z_T ⟶ W` represented by a section. -/
 def Point.σ {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
@@ -64,7 +64,7 @@ def Point.σ {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
 /-- Construct a section from a morphism `Z_T ⟶ W` over `Z`. -/
 def Point.of {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
     (σ : ofOver (zOver π T) ⟶ W)
-    (h : σ ≫ f = SchemeRealization.ofOverMap (zProj π T)) : Point π f T where
+    (h : σ ≫ f = AlgebraicSpace.ofOverMap (zProj π T)) : Point π f T where
   value := yonedaEquiv (σ : yoneda.obj (zOver π T) ⟶ W.functorOfPoints)
   is_section := by
     have hσ := (yonedaEquiv (X := zOver π T) (F := W.functorOfPoints)).symm_apply_apply
@@ -73,7 +73,7 @@ def Point.of {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
 
 /-- The morphism represented by a section lies over `Z`. -/
 theorem Point.spec {π : Z ⟶ U} {f : W ⟶ ofOver (Over.mk π)} {T : Over U}
-    (p : Point π f T) : p.σ ≫ f = SchemeRealization.ofOverMap (zProj π T) :=
+    (p : Point π f T) : p.σ ≫ f = AlgebraicSpace.ofOverMap (zProj π T) :=
   p.is_section
 
 /-- The functor-of-points element underlying a section. -/

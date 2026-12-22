@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 
 noncomputable section
 
@@ -44,10 +45,10 @@ private theorem tensorHeatMildSolutionHs_coeff
   dsimp only
   rw [tensorHeatSemigroupHsExt_coeff ht]
   congr 1
-  change (QuasiLinear.coeffCLM (I := I) (M := M) (g := g) (r := r) (s := s) (σ := a) i)
+  change (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M) (g := g) (r := r) (s := s) (a := a) i)
     (∫ q in (0 : ℝ)..t, tensorHeatSemigroupHsExt (I := I) (M := M) g r s a (t - q) (F q)) = _
-  rw [← (QuasiLinear.coeffCLM (I := I) (M := M)
-    (g := g) (r := r) (s := s) (σ := a) i).intervalIntegral_comp_comm
+  rw [← (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M)
+    (g := g) (r := r) (s := s) (a := a) i).intervalIntegral_comp_comm
     (tensorHeatMildSolutionHs_integrable (I := I) (M := M) g r s a hF ht)]
   unfold perModeConvolution
   apply intervalIntegral.integral_congr
@@ -120,8 +121,8 @@ theorem maximalRegularityDuhamelMap_toFun_eq_tensorHeatMildSolutionHs
   have hcoord : ∀ j : TensorEigenIdx (I := I) (M := M) g r s,
       ContinuousOn (fun q => (F q).coeff j) (Icc (0 : ℝ) d) := by
     intro j
-    exact (coeffCLM (I := I) (M := M)
-      (g := g) (r := r) (s := s) (σ := a) j).continuous.comp_continuousOn hF
+    exact (DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.tensorHsCoeffL (I := I) (M := M)
+      (g := g) (r := r) (s := s) (a := a) j).continuous.comp_continuousOn hF
   rw [carrier_toFun_coeff_eq_perModeConvolution_IccExtend_restrict hT hd hdT h_compact
     force hcoord hrep i ht,
     tensorHeatMildSolutionHs_coeff_of_continuousOn g r s a 0 hF ht i,

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.SpecMap
 public import Mathlib.RingTheory.Etale.QuasiFinite
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Pullbacks
@@ -34,15 +35,11 @@ namespace AlgebraicGeometry.Scheme.QuasiFinite.AffineFiniteOpen
 
 variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The affine structure morphism, with the same tensor order as native 00UJ. -/
-abbrev baseMap : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R) :=
-  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S))
-
 /-- A finite open in the affine base change, including the actual residue inverse.
 The fibre condition is an ordinary point-fibre condition. -/
 structure Data (p : PrimeSpectrum R) (q : PrimeSpectrum S) where
   N : EtaleNeighborhood.Elementary (Spec (CommRingCat.of R)) p
-  V : (pullback (baseMap (R := R) (S := S)) N.obj.toEtale.hom).Opens
+  V : (pullback (Scheme.AffineBaseChange.specMap R S) N.obj.toEtale.hom).Opens
   v : V
   finite : IsFinite (V.ι ≫ pullback.snd _ _)
   pV_point : (V.ι ≫ pullback.snd _ _) v = N.obj.point

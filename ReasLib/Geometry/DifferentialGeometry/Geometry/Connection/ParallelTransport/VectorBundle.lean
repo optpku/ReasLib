@@ -196,7 +196,7 @@ private theorem exists_parallel_transport_in_trivialization_on_Icc_of_lt
       hD.derivWithin (uniqueDiffOn_Icc hab t ht), hcoord t ht]
     simp only [A, neg_apply, neg_add_cancel, map_zero]
 
-private theorem exists_parallel_transport_in_trivialization_on_closed_interval
+theorem exists_parallel_transport_in_trivialization_on_Icc
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
     [MemTrivializationAtlas e] {γ : ℝ → P → M} {a b t₀ : ℝ}
@@ -264,7 +264,6 @@ private theorem exists_parallel_transport_in_trivialization_on_closed_interval
       exact cov.derivAlongWithin_singleton (fun s => γ s p) (fun s => T s p v) a
 
 end CovariantDerivative
-
 
 namespace CovariantDerivative
 
@@ -572,7 +571,7 @@ private theorem exists_parallel_transport_on_Icc_of_left_endpoint
           (fun q : ℝ × ℝ => γ q.1) (Icc (τ n : ℝ) (τ (n + 1) : ℝ) ×ˢ univ) :=
         (hγ.mono hsub).comp contMDiffOn_fst (fun _ hq => hq.1)
       obtain ⟨S, hS₀, hSsmooth, _, hSpar⟩ :=
-        cov.exists_parallel_transport_in_trivialization_on_closed_interval
+        cov.exists_parallel_transport_in_trivialization_on_Icc
           (IP := 𝓘(ℝ, ℝ)) (γ := fun t (_ : ℝ) => γ t) hcov e (left_mem_Icc.mpr hle)
           hγprod (fun t ht _ => he t ht)
       let R (t : ℝ) : V (γ a) ≃L[ℝ] V (γ t) := (T (τ n)).trans (S t 0)
@@ -669,7 +668,7 @@ private theorem contMDiffOn_parallel_section_in_trivialization
       (fun q : ℝ × P => (⟨γ q.1 q.2, Z q.1 q.2⟩ : TotalSpace F V))
       (Icc a b ×ˢ univ) := by
   obtain ⟨S, hS₀, hSsmooth, _, hSpar⟩ :=
-    cov.exists_parallel_transport_in_trivialization_on_closed_interval hcov e ht₀ hγ he
+    cov.exists_parallel_transport_in_trivialization_on_Icc hcov e ht₀ hγ he
   have hzcoord : ContMDiff IP 𝓘(ℝ, F) ∞
       (fun p => e.continuousLinearMapAt ℝ (γ t₀ p) (Z t₀ p)) := by
     have h := e.contMDiffOn.comp (hinit.contMDiffOn (s := (univ : Set P)))
@@ -757,7 +756,6 @@ private theorem exists_contMDiffOn_parallel_section_in_trivialization
   have hreg := contMDiffOn_parallel_section_in_trivialization cov hcov e ht₀ hγU heU
     (fun p : U => hZ p) (fun p : U => hZpar p) hinitU
   exact ⟨U, hp₀U, hreg⟩
-
 
 private theorem exists_contMDiffOn_parallel_section_endpoint
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -880,7 +878,6 @@ private theorem exists_contMDiffOn_parallel_section_slice
   rcases le_total t t₀ with htt₀ | ht₀t
   · exact (hpair htt₀ ht ht₀).mp hinit
   · exact (hpair ht₀t ht₀ ht).mpr hinit
-
 
 theorem contMDiffOn_parallel_section
     (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -1186,33 +1183,6 @@ theorem exists_parallel_transport_on_Icc
       ∀ p : P, ∀ v : V (γ t₀ p), ∀ t ∈ Icc a b,
         cov.derivAlongWithin (fun s => γ s p) (fun s => T s p v) (Icc a b) t = 0 :=
   cov.exists_parallel_transport_on_interval hcov ordConnected_Icc ht₀ hγ
-
-theorem exists_parallel_transport_in_trivialization_on_Icc
-    (cov : CovariantDerivative I F V) (hcov : ContMDiffCovariantDerivative cov ∞)
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
-    [MemTrivializationAtlas e] {γ : ℝ → P → M} {a b t₀ : ℝ}
-    (ht₀ : t₀ ∈ Icc a b)
-    (hγ : ContMDiffOn (𝓘(ℝ, ℝ).prod IP) I ∞
-      (fun p : ℝ × P => γ p.1 p.2) (Icc a b ×ˢ univ))
-    (he : ∀ t ∈ Icc a b, ∀ p : P, γ t p ∈ e.baseSet) :
-    ∃ T : ∀ t : ℝ, ∀ p : P, V (γ t₀ p) ≃L[ℝ] V (γ t p),
-      (∀ p : P, ∀ v : V (γ t₀ p), T t₀ p v = v) ∧
-      ContMDiffOn ((𝓘(ℝ, ℝ).prod IP).prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, F)) ∞
-        (fun q : (ℝ × P) × F =>
-          (⟨γ q.1.1 q.1.2, T q.1.1 q.1.2 (e.symmL ℝ (γ t₀ q.1.2) q.2)⟩ :
-            TotalSpace F V)) ((Icc a b ×ˢ univ) ×ˢ univ) ∧
-      ContMDiffOn ((𝓘(ℝ, ℝ).prod IP).prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, F)) ∞
-        (fun q : (ℝ × P) × F =>
-          (⟨γ t₀ q.1.2, (T q.1.1 q.1.2).symm
-            (e.symmL ℝ (γ q.1.1 q.1.2) q.2)⟩ : TotalSpace F V))
-        ((Icc a b ×ˢ univ) ×ˢ univ) ∧
-      ∀ p : P, ∀ v : V (γ t₀ p), ∀ t ∈ Icc a b,
-        cov.derivAlongWithin (fun s => γ s p) (fun s => T s p v) (Icc a b) t = 0 := by
-  obtain ⟨T, hT₀, hTforward, hTinverse, hTpar⟩ :=
-    cov.exists_parallel_transport_on_Icc hcov ht₀ hγ
-  exact ⟨T, hT₀,
-    (hTforward e).mono (fun q hq => ⟨hq.1.1, he t₀ ht₀ q.1.2⟩),
-    (hTinverse e).mono (fun q hq => ⟨hq.1.1, he q.1.1 hq.1.1 q.1.2⟩), hTpar⟩
 
 end CovariantDerivative
 

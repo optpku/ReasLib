@@ -1,8 +1,10 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
+Copyright (c) 2026 Zichen Wang, Zaiwen Wen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yifan Bai, Wanli Ma, Zichen Wang, Guangxuan Pan, Siyuan Shao, Zaiwen Wen
 Project repository: https://github.com/optpku/ReasLib
+Mathematical reference: https://stacks.math.columbia.edu/
 -/
 
 module
@@ -27,6 +29,12 @@ by skipping the updated index using `Fin.succAbove`.
 public section
 
 namespace Fin
+
+/-- The successor of a tail index lies in the ambient finite coordinate type. -/
+@[stacks 0G8R "finite-variable tail index bound"]
+theorem tailIndex_lt (n : ℕ) (i : Fin (n - 1)) : i.1 + 1 < n := by
+  have hi := i.isLt
+  omega
 
 /-- If the successor of `i` equals the embedded index `j`, the successor of `j`
 cannot equal the embedded index `i`. -/
@@ -65,3 +73,25 @@ lemma range_update_eq_insert_range_succAbove {α : Type*} {m : ℕ} (b : Fin (m 
       exact ⟨j.succAbove i, by simp [Function.update, Fin.succAbove_ne]⟩
 
 end Fin
+
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ziyu Wang, Zaiwen Wen
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-- A link index `k : Fin (n - 1)` is also a valid leg index in `Fin n`. -/
+theorem AsymmetricTravelingSalesmanProblem.LegIndexed.linkLeg_isLt
+    {n : ℕ} (k : Fin (n - 1)) :
+    k.1 < n := by
+  -- The link index is below `n - 1`, and `n - 1 ≤ n`.
+  exact lt_of_lt_of_le k.is_lt (Nat.sub_le _ _)
+
+/-- The first index of a consecutive pair in a finite sequence. -/
+@[expose] def Fin.leftIndex {n : ℕ} (k : Fin (n - 1)) : Fin n :=
+  ⟨k.1, AsymmetricTravelingSalesmanProblem.LegIndexed.linkLeg_isLt k⟩
+
+/-- Including the first component of a pair preserves its value. -/
+@[simp] theorem Fin.leftIndex_val {n : ℕ} (k : Fin (n - 1)) :
+    (Fin.leftIndex k : ℕ) = k.1 := rfl

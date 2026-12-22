@@ -1,7 +1,8 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: the contributors to this file
+Authors: the contributors to this file, Xuanzhi Ren, Zichen Wang, ReasBook Team
+Integration reference: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
@@ -31,6 +32,16 @@ Taking reciprocals relates a right-hand limit at zero to a limit at positive inf
 
 open Filter
 open scoped Topology
+
+/-- Reindexing a positive-natural sequence along `Nat.succPNat` preserves convergence
+from `atTop` to any target filter. -/
+private theorem Filter.tendsto_pnat_atTop_iff_succPNat {β : Type*}
+    {f : ℕ+ → β} {l : Filter β} :
+    Tendsto f atTop l ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
+  have hmap := Filter.tendsto_map'_iff
+    (f := f) (g := OrderIso.pnatIsoNat.symm) (x := atTop) (y := l)
+  rw [OrderIso.pnatIsoNat.symm.map_atTop] at hmap
+  simpa only [OrderIso.pnatIsoNat_symm_apply, Function.comp_def] using hmap
 
 namespace Real
 
@@ -204,6 +215,21 @@ lemma tendsto_subtype_atTop_atTop_iff {S : Set ℝ} {f : S → ℝ}
     have hle : N + 1 ≤ f x := hsub (hM (x : ℝ) hx)
     have hNlt : N < N + 1 := by linarith
     exact hNlt.trans_le hle
+
+/-- A sequence eventually bounded below by a positive constant cannot converge to zero. -/
+theorem not_tendsto_zero_of_eventually_ge_pos
+    {lam : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ)
+    (hlower : ∀ᶠ k in atTop, δ ≤ lam k) :
+    ¬ Tendsto lam atTop (𝓝 0) := by
+  intro hzero
+  have hle : δ ≤ 0 := ge_of_tendsto hzero hlower
+  exact (not_le_of_gt hδ) hle
+
+/-- Multiplication by a positive scalar preserves convergence to zero from the right. -/
+protected theorem Internal.tendsto_mul_right_nhdsGT_zero {R : ℝ} (hR : 0 < R) :
+    Tendsto (fun r : ℝ ↦ r * R) (𝓝[>] 0) (𝓝[>] 0) := by
+  simp_rw [mul_comm _ R]
+  exact tendsto_iff_comap.mpr (comap_mulLeft_nhdsGT_zero hR).ge
 
 /-- A map converges along the positive side of zero if and only if composing it with
 reciprocal gives convergence to the same filter at positive infinity. -/

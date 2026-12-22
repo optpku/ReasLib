@@ -38,7 +38,7 @@ private theorem fiberObjectMap_reindexObj_val
       (Functor.IsDiscreteFibration.reindexObj Y.p f
         ⟨F.toFunctor.obj x.1, (F.w_obj x.1).trans x.2⟩).1 := by
   let l := Functor.IsDiscreteFibration.lift X.p (f ≫ eqToHom x.2.symm)
-  letI : X.p.IsHomLift f l.hom :=
+  let : X.p.IsHomLift f l.hom :=
     (IsHomLift.lift_comp_eqToHom_iff X.p f l.hom x.2.symm).mp l.isHomLift
   let y : Y.p.Fiber U := ⟨F.toFunctor.obj x.1, (F.w_obj x.1).trans x.2⟩
   let m : Functor.HomLift Y.p (f ≫ eqToHom y.2.symm) :=

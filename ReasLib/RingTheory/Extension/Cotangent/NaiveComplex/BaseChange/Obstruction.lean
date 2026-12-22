@@ -16,7 +16,9 @@ public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.BaseChange.Derived
 public import ReasLib.Algebra.Homology.DerivedCategory.ModuleCat.Restriction.Single
 public import ReasLib.RingTheory.Extension.Cotangent.NaiveComplex.ExtendScalars
-public import ReasLib.RingTheory.RingHom.SquareZero.Fiber
+public import Mathlib.Algebra.Algebra.Tower
+public import Mathlib.Logic.Equiv.Basic
+public import ReasLib.RingTheory.RingHom.SquareZero.Functoriality
 
 /-!
 # Connecting Ext classes for square-zero extensions
@@ -57,10 +59,10 @@ variable {N : Type u} [AddCommGroup N] [Module B N] [Module A N] [IsScalarTower 
 /-- The underived base change `NL{A⁄A'} ⊗[A] B`, as an object of `D(ModuleCat B)`. -/
 def underivedTensorObject :
     -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-    letI := algebraOfSquareZero π
+    letI := π.toAlgebra
     DerivedCategory (ModuleCat B) :=
   -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-  letI := algebraOfSquareZero π
+  letI := π.toAlgebra
   Q.obj ((NaiveCotangent.BaseChange.tensorModel
       (Generators.self A' A).toExtension).extend embeddingDownNat)
 
@@ -69,18 +71,17 @@ explicit connecting morphism `γ : NL{B⁄A} ⟶ (NL{A⁄A'} ⊗[A] B)⟦1⟧`. 
 def connectingExtTwo
     (γ :
       -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-      letI := algebraOfSquareZero π
+      letI := π.toAlgebra
       Algebra.naiveCotangentObject A B ⟶ (underivedTensorObject π B)⟦(1 : ℤ)⟧)
     (ξ :
       -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-      letI := algebraOfSquareZero π
+      letI := π.toAlgebra
       Ext⁽(1 : ℤ)⁾(underivedTensorObject π B,
         (singleFunctor (ModuleCat B) (0 : ℤ)).obj (ModuleCat.of B N))) :
     Ext⁽(2 : ℤ)⁾(Algebra.naiveCotangentObject A B,
       (singleFunctor (ModuleCat B) (0 : ℤ)).obj (ModuleCat.of B N)) :=
   ShiftedHom.comp γ ξ rfl
 
-set_option backward.privateInPublic true in
 /-- The identity-on-carriers comparison between `N` as an `A`-module and the
 restriction of scalars of `N` along `A → B`. -/
 private def restrictCoeffIso :
@@ -100,13 +101,13 @@ private def restrictCoeffIso :
 private def extOne_cotangentHom_one
     (f :
       -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-      letI := algebraOfSquareZero π
+      letI := π.toAlgebra
       (Generators.self A' A).toExtension.Cotangent →ₗ[A] N) :
     -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-    letI := algebraOfSquareZero π
+    letI := π.toAlgebra
     (Algebra.naiveCotangent A' A).X 1 ⟶ ModuleCat.of A N :=
   -- Local instance justification (noncanonical choice): Algebra A' A is determined by the explicit square-zero π; a global instance cannot infer π among competing ring homs.
-  letI := algebraOfSquareZero π
+  letI := π.toAlgebra
   let P := (Generators.self A' A).toExtension
   (componentOneIso P).hom ≫
     ModuleCat.ofHom

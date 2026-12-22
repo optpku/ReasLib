@@ -93,23 +93,11 @@ theorem operator_linear_part_norm_le
           exact mul_le_mul hpow_le hLw (norm_nonneg _) hlower_inv_pow_nonneg
     _ = ((d.linearRate : ℝ) * (d.lower : ℝ)⁻¹ ^ m) * ‖w‖ := by ring
 
-/-! ## Continuity of the center map and its reciprocal-power coefficient.
+/-! ## Continuity and boundedness of the reciprocal-power coefficient
 
 The bounded-section operator `𝒯` composes its argument with `Φ = centerMap ζ` and scales by the
-coefficient `a u := (Φ′u)⁻ᵐ`.  For `𝒯` to land in `ℝ →ᵇ X` we need `Φ` continuous (always, since
-`ζ` is continuous and `Φ = id + c` with `c` continuous) and `a` continuous and bounded.  We record
-these here. -/
-
-/-- The center map `Φ = centerMap ζ` is continuous (it is `id + c` with `c` the continuous center
-remainder coordinate; `ζ` is continuous). -/
-theorem centerMap_continuous
-    (d : MetricGraphTransformData X)
-    (ζ : SmallLipschitzGraph X d.radius d.slope) :
-    Continuous (d.centerMap ζ) := by
-  rw [centerMap_eq_add_remainder]
-  have hc : Continuous (fun u : ℝ ↦ (d.R (u, (ζ : ℝ → X) u)).1) :=
-    (centerRemainder_lipschitz d ζ).continuous
-  exact continuous_id.add hc
+coefficient `a u := (Φ′u)⁻ᵐ`. The center map is continuous by `centerMap_continuous`.
+For `𝒯` to land in `ℝ →ᵇ X` we also need `a` continuous and bounded. -/
 
 /-- The reciprocal-power coefficient `a u := (deriv Φ u)⁻ᵐ` is bounded by `lower⁻ᵐ` in absolute
 value.  Uses the lower bound `lower ≤ Φ′u` (`centerMap_deriv_lower_bound`, needs `ζ ∈ C¹`). -/
@@ -572,7 +560,7 @@ theorem iteratedDeriv_fixedGraph_reservedTop_affine_split
         Finset.univ.filter
           (fun c : OrderedFinpartition r ↦ c.length ≠ r ∧ c.length ≠ 1) := by
     ext c
-    simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and]
+    simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor
     · rintro ⟨hne, hlen⟩
       refine ⟨hlen, ?_⟩
@@ -725,8 +713,6 @@ theorem norm_metricReservedTopCoefficient_le [CompleteSpace X]
   intro w
   exact metricReservedTopCoefficient_apply_norm_le d ζ hζ1 hfixed m u w
 
-
-
 /-! ## Compact-support localization of the derivative obligation.
 
 The fixed graph `ζ` has compact support (`fixedGraph_hasCompactSupport`), so off the closed set
@@ -830,24 +816,18 @@ theorem subtracted_cocycle_changeOfVariables
           - (deriv (d.centerMap ζ) (d.inverseCenter ζ y'))⁻¹ ^ m •
             d.L (iteratedDeriv m (ζ : ℝ → X) (d.inverseCenter ζ y')))
         + (Rem (d.inverseCenter ζ y) - Rem (d.inverseCenter ζ y')) := by
-  -- `Φ (Ψ y) = y` and `Φ (Ψ y') = y'` (right inverse of the bijective center map).
-  have hΨ_def : d.inverseCenter ζ = Function.invFun (d.centerMap ζ) := d.inverseCenter_eq ζ
-  have hΦΨ : ∀ z : ℝ, d.centerMap ζ (d.inverseCenter ζ z) = z := by
-    intro z
-    rw [hΨ_def]
-    exact Function.rightInverse_invFun (d.centerMap_bijective ζ).2 z
   -- Rewrite `W y` and `W y'` through `Φ (Ψ ·) = ·`, then apply the cocycle at `w = Ψ y, Ψ y'`.
   have hy : iteratedDeriv m (ζ : ℝ → X) y
       = (deriv (d.centerMap ζ) (d.inverseCenter ζ y))⁻¹ ^ m •
           d.L (iteratedDeriv m (ζ : ℝ → X) (d.inverseCenter ζ y))
         + Rem (d.inverseCenter ζ y) := by
-    conv_lhs => rw [← hΦΨ y]
+    conv_lhs => rw [← d.centerMap_inverseCenter ζ y]
     exact hcocycle (d.inverseCenter ζ y)
   have hy' : iteratedDeriv m (ζ : ℝ → X) y'
       = (deriv (d.centerMap ζ) (d.inverseCenter ζ y'))⁻¹ ^ m •
           d.L (iteratedDeriv m (ζ : ℝ → X) (d.inverseCenter ζ y'))
         + Rem (d.inverseCenter ζ y') := by
-    conv_lhs => rw [← hΦΨ y']
+    conv_lhs => rw [← d.centerMap_inverseCenter ζ y']
     exact hcocycle (d.inverseCenter ζ y')
   rw [hy, hy']
   abel

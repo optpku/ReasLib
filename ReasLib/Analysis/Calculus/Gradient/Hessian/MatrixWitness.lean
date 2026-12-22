@@ -20,7 +20,7 @@ public import ReasLib.Analysis.Calculus.Gradient.Hessian.Curvature
 `HasHessianMatrixAt f x H` asserts that the Euclidean operator represented by `H`
 is the Fréchet derivative of the gradient of `f` at `x`. Such a witness implies
 differentiability of the gradient. Uniqueness of the derivative identifies the
-witness with `ConvexAnalysis.hessian f x` and its operator with `hessianAt f x`.
+witness with `ConvexAnalysis.hessian f x` and its operator with `hessian f x`.
 
 ## References
 
@@ -58,21 +58,21 @@ theorem eq_hessianMatrixAt {f : Point → ℝ} {x : Point} {H : MatrixN}
     (h : HasHessianMatrixAt f x H) :
     H = ConvexAnalysis.hessian f x := by
   have hunique :
-      ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point) H) = hessianAt f x := by
-    simpa [HasHessianMatrixAt, hessianAt] using
+      ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point) H) = hessian f x := by
+    simpa [HasHessianMatrixAt, hessian_def] using
       (show HasFDerivAt (gradient f)
         ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point) H) x from h).unique
         (h.differentiableAt.hasFDerivAt)
   rw [ConvexAnalysis.hessian]
-  simpa using congrArg
+  simpa [hessian_def] using congrArg
     (Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point).symm hunique
 
 /-- Converting the Hessian matrix witness back to a continuous linear map recovers the canonical
-Hessian owner `hessianAt f x`. -/
+Hessian owner `hessian f x`. -/
 theorem toEuclideanCLM_eq_hessianAt {f : Point → ℝ} {x : Point} {H : MatrixN}
     (h : HasHessianMatrixAt f x H) :
-    ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point) H) = hessianAt f x := by
-  rw [h.eq_hessianMatrixAt]
+    ((Matrix.toEuclideanCLM : MatrixN ≃⋆ₐ[ℝ] Point →L[ℝ] Point) H) = hessian f x := by
+  rw [h.eq_hessianMatrixAt, hessian_def]
   exact ConvexAnalysis.toEuclideanCLM_hessian f x
 
 end HasHessianMatrixAt

@@ -24,7 +24,7 @@ universe u v w
 
 namespace ModuleCat.DualNumber
 
-open scoped DualNumber
+open scoped _root_.ModuleCat.DualNumber
 
 variable {R : Type u} [CommRing R]
 variable {F₁ : Type v} {F₀ : Type w}

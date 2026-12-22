@@ -63,7 +63,6 @@ noncomputable def comp {T : Scheme.{u}} (cover : StandardFpqcCover T)
       obtain ⟨j, z, hz⟩ := (refinement i).cover y
       obtain ⟨k, hk⟩ := e.surjective ⟨i, j⟩
       refine ⟨k, ?_⟩
-      change t ∈ Set.range ((refinement (e k).1).map (e k).2 ≫ cover.map (e k).1)
       rw [hk]
       exact ⟨z, by rw [Scheme.Hom.comp_apply, hz, hy]⟩ }
 
@@ -79,7 +78,7 @@ noncomputable def pullback {T T' : Scheme.{u}} [IsAffine T']
       @Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine T' (cover.U i) T f (cover.map i)
         inferInstance (cover.isAffine i) cover.isAffineTarget
     flat := fun i ↦ by
-      letI : Flat (cover.map i) := cover.flat i
+      let : Flat (cover.map i) := cover.flat i
       exact inferInstanceAs (Flat (Limits.pullback.fst f (cover.map i)))
     cover := by
       intro t

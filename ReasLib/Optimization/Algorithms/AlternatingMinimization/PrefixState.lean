@@ -140,7 +140,7 @@ theorem alternating_minimization_prefix_state_mem_effective_domain_and_le
           F (alternating_minimization_partial_state (x k) (x (k + 1)) i (x (k + 1) i)) ≤
             F (alternating_minimization_partial_state (x k) (x (k + 1)) i (x k i)) := by
         simpa [alternating_minimization_block_objective_apply] using
-          (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj k i))
+          (isMinOn_iff.mp (htraj.step_isMinOn k i))
             (x k i) (by simp)
       have hnew_dom :
           alternating_minimization_partial_state (x k) (x (k + 1)) i (x (k + 1) i) ∈
@@ -169,7 +169,7 @@ theorem alternating_minimization_iterate_mem_effective_domain
   intro k
   induction k with
   | zero =>
-      simpa using is_alternating_minimization_trajectory_zero htraj
+      simpa using htraj.zero_mem_effective_domain
   | succ k ih =>
       simpa using
         (alternating_minimization_prefix_state_mem_effective_domain_and_le
@@ -236,7 +236,7 @@ theorem alternating_minimization_trajectory_range_bounded
           Bornology.IsBounded (Set.range x) := by
     intro p Ei _ F x hlevel htraj
     have hx0_dom : x 0 ∈ effective_domain F :=
-      is_alternating_minimization_trajectory_zero htraj
+      htraj.zero_mem_effective_domain
     have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
     refine (hlevel (F (x 0)).toReal).subset ?_
     rintro _ ⟨k, rfl⟩
@@ -356,7 +356,7 @@ lemma alternating_minimization_initial_sublevel_compact
     (htraj : is_alternating_minimization_trajectory F x) :
     IsCompact {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
   have hx0_dom : x 0 ∈ effective_domain F :=
-    is_alternating_minimization_trajectory_zero htraj
+    htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
@@ -378,7 +378,7 @@ lemma alternating_minimization_prefix_state_mem_initial_sublevel
   have hxk_dom : x k ∈ effective_domain F :=
     alternating_minimization_iterate_mem_effective_domain F x htraj k
   have hx0_dom : x 0 ∈ effective_domain F :=
-    is_alternating_minimization_trajectory_zero htraj
+    htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hprefix_le :
       F (alternating_minimization_prefix_state x k n) ≤ F (x k) :=
@@ -406,7 +406,7 @@ lemma alternating_minimization_step_isMinOn_initial_sublevel_fiber
   intro u hu
   rcases hu with ⟨_, hu_update⟩
   have hstep :=
-    (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj k i))
+    (isMinOn_iff.mp (htraj.step_isMinOn k i))
       (u i) (by simp)
   have hstep' :
       F (alternating_minimization_prefix_state x k (i.1 + 1)) ≤
@@ -449,7 +449,7 @@ theorem alternating_minimization_prefix_state_succ_objective_le
   rw [alternating_minimization_prefix_state_new_eq_partial_state x k i,
     alternating_minimization_prefix_state_old_eq_partial_state x k i]
   exact
-    (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj k i))
+    (isMinOn_iff.mp (htraj.step_isMinOn k i))
       (x k i) (by simp)
 
 omit [∀ i, PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)] in
@@ -643,7 +643,7 @@ lemma alternating_minimization_prefix_state_step_compare_with_fixed_competitor
         F (Function.update (alternating_minimization_prefix_state x (ψ m) i.1) i zi) := by
   intro m
   have hstep :=
-    (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj (ψ m) i))
+    (isMinOn_iff.mp (htraj.step_isMinOn (ψ m) i))
       zi (by simp)
   simpa [alternating_minimization_prefix_state_new_eq_partial_state,
     alternating_minimization_partial_state_eq_update_prefix_state,
@@ -855,7 +855,7 @@ lemma alternating_minimization_limit_block_compare_with_recovered_competitor
             (ziSeq m)) := by
     intro m
     have hstep :=
-      (isMinOn_iff.mp (is_alternating_minimization_trajectory_step htraj (ψ m) i))
+      (isMinOn_iff.mp (htraj.step_isMinOn (ψ m) i))
         (ziSeq m) (by simp)
     simpa [alternating_minimization_prefix_state_new_eq_partial_state,
       alternating_minimization_partial_state_eq_update_prefix_state,
@@ -883,7 +883,7 @@ lemma stage_succ_has_convergent_refinement
         Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ (φ m)) (n + 1))
           atTop (𝓝 y) := by
   have hx0_dom : x 0 ∈ effective_domain F :=
-    is_alternating_minimization_trajectory_zero htraj
+    htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   let C : Set ((i : Fin p) → Ei i) := {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)}
   have hC_closed : IsClosed C := by
@@ -971,7 +971,7 @@ lemma alternating_minimization_prefix_state_limit_mem_initial_sublevel
       Tendsto (fun m ↦ alternating_minimization_prefix_state x (ψ m) n) atTop (𝓝 u)) :
     u ∈ {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by
   have hx0_dom : x 0 ∈ effective_domain F :=
-    is_alternating_minimization_trajectory_zero htraj
+    htraj.zero_mem_effective_domain
   have hx0_top : F (x 0) ≠ ⊤ := (mem_effective_domain.mp hx0_dom).ne
   have hsublevel_closed :
       IsClosed {z | F z ≤ (((F (x 0)).toReal : ℝ) : EReal)} := by

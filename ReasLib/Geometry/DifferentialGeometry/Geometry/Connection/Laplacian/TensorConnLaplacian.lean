@@ -11,13 +11,10 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSecti
 
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -389,8 +386,6 @@ theorem rawTensorConnLap_neg
   have h := rawTensorConnLap_smul (I := I) g r s (T := T) (c := -1) hT hcovT x
   simp only [neg_smul, one_smul, neg_smul] at h
   exact h
-
-alias rawTensorConnLap_frame_trace := _root_.DifferentialGeometry.Geometry.Connection.rawTensorConnLap_def
 
 section CompactSupport
 

@@ -43,7 +43,6 @@ namespace SheafOfModules.IsFiniteLocallyFree
 variable {X : RingedSpace.{u}}
 
 open CategoryTheory.MonoidalCategory CategoryTheory.MonoidalClosed
-open SheafOfModules.RingedSite (ringSheaf)
 
 /- The following maps are the finite-coordinate construction used below.  In particular, the
    reverse arrow is not obtained from the generic finite-free-retract duality theorem. -/
@@ -62,20 +61,17 @@ variable [∀ U : C, ∀ V : Over U,
 
 noncomputable def coordinateFunctional
     (I : Type u) [Finite I] (i : I) :
-    (SheafOfModules.free (R := ringSheaf J O) I) ⟶
-      SheafOfModules.unit (ringSheaf J O) := by
+    (SheafOfModules.free (R := Sheaf.ringSheafOfComm O) I) ⟶
+      SheafOfModules.unit (Sheaf.ringSheafOfComm O) := by
   classical
-  exact (SheafOfModules.freeHomEquiv (SheafOfModules.unit (ringSheaf J O))).symm
+  exact (SheafOfModules.freeHomEquiv (SheafOfModules.unit (Sheaf.ringSheafOfComm O))).symm
     (fun j => if j = i then
-      (SheafOfModules.unit (ringSheaf J O)).unitHomEquiv (𝟙 _) else
-      (SheafOfModules.unit (ringSheaf J O)).unitHomEquiv
-        (0 : SheafOfModules.unit (ringSheaf J O) ⟶
-          SheafOfModules.unit (ringSheaf J O)))
+      (SheafOfModules.unit (Sheaf.ringSheafOfComm O)).unitHomEquiv (𝟙 _) else
+      (SheafOfModules.unit (Sheaf.ringSheafOfComm O)).unitHomEquiv
+        (0 : SheafOfModules.unit (Sheaf.ringSheafOfComm O) ⟶
+          SheafOfModules.unit (Sheaf.ringSheafOfComm O)))
 
 end FiniteCoordinate
-
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 private noncomputable def chartCoordinateCovector
     {E : X.Modules} (q : E.LocalGeneratorsData) [q.IsLocallyFreeData]

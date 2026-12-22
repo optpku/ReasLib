@@ -38,13 +38,6 @@ private theorem cap_cocycle_boundary_signed (k m : ℕ)
   · simpa only [hk.neg_one_pow, one_zsmul] using hp
   · simpa only [hk.neg_one_pow, neg_one_zsmul, neg_neg] using congrArg Neg.neg hp
 
-private theorem connecting_cocycle_closed (k : ℕ)
-    (φ : LinearMap.ker ((integralSingularCochains X).sc k).g.hom) :
-    integralSingularCoboundary X k (k + 1) φ.val = 0 := by
-  have h := φ.property
-  change integralSingularCoboundary X k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
-  rwa [CochainComplex.next] at h
-
 theorem integralRelativeCohomologyCapProduct_connecting (A : Set X) (k m : ℕ)
     (α : integralSingularCohomology k X) (c : integralRelativeHomology (k + (m + 1)) A) :
     integralRelativeConnecting m A (integralRelativeCohomologyCapProduct A k (m + 1) α c) =
@@ -58,7 +51,7 @@ theorem integralRelativeCohomologyCapProduct_connecting (A : Set X) (k m : ℕ)
   let P := (HomologicalComplex.shortComplexFunctor (ModuleCat.{u} ℤ) (ComplexShape.up ℕ) k).map
     (integralSingularCochainMap (singularSubspaceInclusion A))
   let ψ := moduleCycleMap P φ
-  let ac := integralSingularCapCycleMap k m ψ.val (connecting_cocycle_closed k ψ) a
+  let ac := integralSingularCapCycleMap k m ψ.val (Internal.integralSingularCocycle_closed k ψ) a
   let bc := integralSingularCapProduct k (m + 1) φ.val b
   let cc := integralRelativeCapCycleMap A k (m + 1) φ c
   have hφ : integralSingularCohomologyMap k (singularSubspaceInclusion A)
@@ -86,7 +79,7 @@ theorem integralRelativeCohomologyCapProduct_connecting (A : Set X) (k m : ℕ)
     change (integralSingularChainMap (singularSubspaceInclusion A)).f m
       ((-1 : ℤ) ^ k • ac.val) = _
     erw [map_zsmul, hnatural, ha]
-    exact cap_cocycle_boundary_signed k m φ.val (connecting_cocycle_closed k φ) b
+    exact cap_cocycle_boundary_signed k m φ.val (Internal.integralSingularCocycle_closed k φ) b
   have hδcap : integralRelativeConnecting m A
       (moduleHomologyClass ((integralRelativeChains A).sc (m + 1)) cc) =
       moduleHomologyClass ((integralSingularChains A).sc m) ((-1 : ℤ) ^ k • ac) :=

@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.ClosedHalfLineContinuity
 import Mathlib.Topology.UniformSpace.UniformApproximation
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -21,7 +20,7 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.Diverge
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-private theorem continuousOn_of_uniform_time_sequences
+protected theorem Internal.continuousOn_of_uniform_time_sequences
     {E F : Type*} [NormedAddCommGroup E] [LocallyCompactSpace E]
     [NormedAddCommGroup F] {U : Set E} (hU : IsOpen U) {J : Set ℝ}
     {f : ℝ → E → F}
@@ -55,7 +54,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-
 theorem solution_chartChristoffel_jets_continuousOn_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -68,7 +66,7 @@ theorem solution_chartChristoffel_jets_continuousOn_carrier
       (chartChristoffel (I := I) (S.base.metric t) p i j k) (extChartAt I p).target := by
     simpa only [hW.interior_eq] using
       chartChristoffel_contDiffOn_interior (I := I) (S.base.metric t) p i j k
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Internal.continuousOn_of_uniform_time_sequences hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
       (chartChristoffel (I := I) (S.base.metric t) p i j k) y)
   · intro t _ y hy
@@ -81,7 +79,6 @@ theorem solution_chartChristoffel_jets_continuousOn_carrier
       (fun n => S.base.metric (τ n)) (S.base.metric t) p hW (fun _ hx => hx) hgram i j k
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hchr
       (fun n => hs (τ n)) (hs t) r
-
 
 theorem exists_uniform_chartChristoffel_jet_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -112,7 +109,6 @@ theorem exists_uniform_chartChristoffel_jet_bound
     _ ≤ C := hC ⟨(t, y), ⟨ht, hy⟩, rfl⟩
     _ ≤ max C 0 := le_max_left _ _
 
-
 theorem solution_chartInvGram_jets_continuousOn_carrier
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b : ℝ} (hcarrier : D.carrier = Iic b) (hregular : D.regular = Iio b)
@@ -125,7 +121,7 @@ theorem solution_chartInvGram_jets_continuousOn_carrier
       (chartInvGramOnE (I := I) (S.base.metric t) p i j) (extChartAt I p).target :=
     DifferentialGeometry.Geometry.Operator.chartInvGramOnE_contDiffOn
       (I := I) (S.base.metric t) p i j
-  apply continuousOn_of_uniform_time_sequences hW (J := Iic b)
+  apply Internal.continuousOn_of_uniform_time_sequences hW (J := Iic b)
     (f := fun t y => iteratedFDeriv ℝ r
       (chartInvGramOnE (I := I) (S.base.metric t) p i j) y)
   · intro t _ y hy
@@ -145,7 +141,6 @@ theorem solution_chartInvGram_jets_continuousOn_carrier
         (fun y _ => (jet2_chartGram_invGram (S.base.metric t) p y i j).symm)
     exact MapCInfConvergenceOnCompacts.tendstoUniformlyOn_iteratedFDeriv hW hK hKW hconv
       (fun n => hs (τ n)) (hs t) r
-
 
 theorem exists_uniform_chartInvGram_jet_bound
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

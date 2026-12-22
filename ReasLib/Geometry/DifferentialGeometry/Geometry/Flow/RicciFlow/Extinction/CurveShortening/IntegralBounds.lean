@@ -26,7 +26,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 variable [hBoundary : I.Boundaryless] {D : RealTimeInterval} {a b s u : ℝ}
 include hBoundary
 
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem continuousOn_integral_of_continuousOn {F : ℝ → ℝ → ℝ}
     (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2) ((univ : Set ℝ) ×ˢ Icc s u)) :
@@ -86,7 +85,6 @@ private theorem contDiffOn_paramIntervalIntegral_Icc {s u : ℝ} (hsu : s < u) {
   rw [contDiffOn_iff_forall_nat_le]
   intro m _
   exact key m hF
-
 
 private theorem ricciTangent_ge_neg (B : RicciBackground (I := I) (M := M) D a b)
     (hwindow : Icc s u ⊆ Icc a b)
@@ -384,12 +382,6 @@ private theorem hasDerivWithinAt_Ioi_of_Icc {A B : ℝ} {f : ℝ → ℝ} {x c :
   rw [nhdsWithin_Ioo_eq_nhdsGT hxB] at h1
   exact (hasDerivWithinAt_iff_tendsto_slope' (by simp : x ∉ Ioi x)).mpr h1
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem integral_exp_mul_sub (B : ℝ) (hB : B ≠ 0) (r t : ℝ) :
-    (∫ v in r..t, Real.exp (B * (v - r))) = (Real.exp (B * (t - r)) - 1) / B := by
-  exact intervalIntegral.integral_exp_mul_sub hB r t
-
 omit [SigmaCompactSpace M] hBoundary in
 private theorem length_nonneg (B : RicciBackground (I := I) (M := M) D a b)
     (c : CurveMap M) (t : ℝ) : 0 ≤ c.length B.family.metric t := by
@@ -468,7 +460,7 @@ private theorem energy_integral_le (B : RicciBackground (I := I) (M := M) D a b)
       rw [hb, zero_mul, add_zero] at h
       exact h
     linarith [hmain'', hLt_nn]
-  · have hexp := integral_exp_mul_sub B.B₀ hb r t
+  · have hexp := intervalIntegral.integral_exp_mul_sub hb r t
     have hstep : B.B₀ * (c.length B.family.metric r *
         ∫ v in r..t, Real.exp (B.B₀ * (v - r))) =
         c.length B.family.metric r * (Real.exp (B.B₀ * (t - r)) - 1) := by
@@ -594,9 +586,6 @@ private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
   have h10 : ψ 1 = ψ 0 := by simpa using hψper 0
   rw [h10, sub_self]
 
-
-
-
 private theorem regularizedCurvature_joint (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (hε : 0 < ε) :
@@ -690,10 +679,6 @@ private theorem hasDerivWithinAt_integral_regularizedCurvature
     continuousOn_const continuousOn_const
     (fun _ _ τ _ => hasDerivWithinAt_const τ (Icc s u) 1)
   simpa only [zero_mul, zero_add, one_mul, CurveMap.integral] using hd
-
-
-
-
 
 theorem weighted_regularized_total_curvature_derivWithin_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1064,7 +1049,6 @@ theorem weighted_total_curvature_le_of_sqrt_cutoff_bound
     ring
   exact h.trans_eq (by rw [hi])
 
-
 private theorem derivWithin_length_le (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b)
     (c : CurveMap M) (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -1209,7 +1193,6 @@ private theorem regularizedTotalCurvature_derivWithin_le
   simp only [CurveMap.integral, CurveMap.length, one_mul]
   exact le_of_eq (by ring)
 
-
 private theorem derivWithin_integral_regularizedCurvature
     (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
@@ -1317,10 +1300,6 @@ private theorem regularizedTotalCurvature_sub_le_integral
         ⟨hr.1.trans hv.1, hv.2.le.trans ht.2⟩)
   linarith [hmain]
 
-
-
-
-
 private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M := M) D a b)
     (hsu : s < u) (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u))
@@ -1402,10 +1381,6 @@ private theorem totalCurvature_sub_le_integral (B : RicciBackground (I := I) (M 
     rw [hfun3]
     rw [intervalIntegral.integral_const_mul]
   linarith [hstar, hcmp_t, hcmp_r, hint_mono, hsplit3.le, hεsmall]
-
-
-
-
 
 private theorem exp_neg_mul_regularizedTotalCurvature_add_length_le
     (B : RicciBackground (I := I) (M := M) D a b)
@@ -1691,46 +1666,6 @@ theorem totalCurvature_upper_right_slope
 section MaxPrincipleHelpers
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem mp_velocity_contMDiff (γ : ℝ → M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
-    ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (mfderiv 𝓘(ℝ, ℝ) I γ x (1 : ℝ))) := by
-  have hunit : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ).tangent ∞
-      (fun x : ℝ => TotalSpace.mk' ℝ
-        (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ)) := by
-    intro x
-    rw [contMDiffAt_totalSpace]
-    refine ⟨contMDiffAt_id, ?_⟩
-    simpa only [trivializationAt_model_space_apply] using
-      (contMDiffAt_const (c := (1 : ℝ)))
-  change ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-    (tangentMap 𝓘(ℝ, ℝ) I γ ∘ fun x : ℝ =>
-      TotalSpace.mk' ℝ (E := (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)) x (1 : ℝ))
-  exact (hγ.contMDiff_tangentMap (le_refl _)).comp hunit
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
-private theorem mp_inner_contDiff (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V W : ∀ x, TangentSpace I (γ x))
-    (hg : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
-    (hV : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (V x)))
-    (hW : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun x => TotalSpace.mk' E (γ x) (W x))) :
-    ContDiff ℝ ∞ (fun x => g.inner (γ x) (V x) (W x)) := by
-  have htotal : ContMDiff 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun x => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ)
-        (γ x) (g.inner (γ x) (V x) (W x))) := by
-    apply ContMDiff.clm_bundle_apply₂ (F₁ := E) (F₂ := E)
-    · exact g.contMDiff.comp hg
-    · exact hV
-    · exact hW
-  apply contMDiff_iff_contDiff.mp
-  intro x
-  have hx := htotal x
-  simp only [contMDiffAt_totalSpace] at hx
-  exact hx.2
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] hBoundary in
 private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (hi : c.ImmersedOn (I := I) (Icc s u)) (hc : c.SmoothOn (I := I) (Icc s u))
     (t : ℝ) (ht : t ∈ Icc s u) :
@@ -1739,15 +1674,15 @@ private theorem mp_speed_contDiff (c : CurveMap M) (g : ℝ → SmoothRiemannian
     contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c (Icc s u) hc t ht)
   have hX : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.lift x t) (c.X (I := I) x t)) := by
-    have h := mp_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
+    have h := Internal.slice_velocity_contMDiff (I := I) (fun x => c.lift x t) hγ
     simpa only [CurveMap.X] using h
-  have hinner := mp_inner_contDiff (I := I) (g t) (fun x => c.lift x t)
+  have hinner := Internal.contDiff_metric_inner_slice (I := I) (g t) (fun x => c.lift x t)
     (fun x => c.X x t) (fun x => c.X x t) hγ hX hX
   exact hinner.sqrt (fun x => ne_of_gt ((g t).pos (c.lift x t) (c.X x t) (hi x t ht)))
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] hBoundary in
-private theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
+protected theorem Internal.deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
     (hmax : IsLocalMax G x₀) (hG : ContDiffAt ℝ 2 G x₀) :
     deriv (deriv G) x₀ ≤ 0 := by
   by_contra hcon
@@ -1804,7 +1739,7 @@ private theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : �
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] hBoundary in
-private theorem mp_deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
+protected theorem Internal.mp_deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
     (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
     (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
     deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by
@@ -2009,7 +1944,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
       (WithTop.coe_le_coe.mpr le_top))
   have hderiv0 : deriv (fun x => f.lift x p₀.2) p₀.1 = 0 := hlocmaxf.deriv_eq_zero
   have hsecond : deriv (deriv (fun x => f.lift x p₀.2)) p₀.1 ≤ 0 :=
-    mp_deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
+    Internal.deriv_deriv_nonpos_of_isLocalMax hlocmaxf hslice2
   have hds0 : c.ds g f.lift p₀.1 p₀.2 = 0 := by
     simp only [CurveMap.ds, hderiv0, mul_zero]
   have hdsds : c.ds g (c.ds g f.lift) p₀.1 p₀.2 ≤ 0 := by
@@ -2020,7 +1955,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
         (deriv (deriv (fun z => f.lift z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := mp_deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := Internal.mp_deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g (c.ds g f.lift) p₀.1 p₀.2 =
         (c.speed g p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g y p₀.2)⁻¹ * deriv (fun z => f.lift z p₀.2) y) p₀.1 :=

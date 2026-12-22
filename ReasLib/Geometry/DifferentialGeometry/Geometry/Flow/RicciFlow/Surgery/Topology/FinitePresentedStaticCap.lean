@@ -143,9 +143,9 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent (hD : 
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -255,9 +255,9 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent (hD : 0 < D) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -379,9 +379,9 @@ theorem exists_presentedStaticCap_neck_heq_window_eq_of_finiteMetricEvent_termin
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -448,9 +448,9 @@ theorem exists_presentedStaticCap_neck_heq_of_finiteMetricEvent_terminal (hD : 0
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -515,9 +515,9 @@ def finitePresentedStaticCaps (hD : 0 < D) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -588,9 +588,9 @@ def finitePresentedStaticCapsOfTerminal (hD : 0 < D) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -668,7 +668,7 @@ theorem finite_presented_static_cap_inclusion_cap (hD : 0 < D) :
         (d₀ : ∀ i, normalizedDatum E.terminal.metric (x₀ i) (precision i) (order i))
         (k' : Bidx → ℕ)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx),
@@ -730,7 +730,7 @@ theorem finite_presented_static_cap_inclusion_cap_terminal (hD : 0 < D) :
         (d₀ : ∀ i, normalizedDatum L.metric (x₀ i) (precision i) (order i))
         (k' : Bidx → ℕ)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
         ∀ (e : E.RetainedBoundaryIndex ≃ Bidx),
@@ -824,9 +824,9 @@ theorem exists_metricCutCapEvent_presentedStaticCap_neck_heq (hD : 0 < D) :
       (k' : Bidx → ℕ)
       (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
       (d : ∀ b : Bidx, normalizedDatum L.metric
-        ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+        ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
       (hmap : ∀ b : Bidx, (d b).map =
-        (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+        (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
       (hside : ∀ b : Bidx, (d b).retainedSide = true)
       (w : ∀ b : Bidx,
         CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -965,9 +965,9 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent (hD : 0 < D) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum E.terminal.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -1071,9 +1071,9 @@ theorem exists_presentedStaticCap_of_finiteMetricEvent_terminal (hD : 0 < D) :
         (k' : Bidx → ℕ)
         (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : Bidx, normalizedDatum L.metric
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
         (hmap : ∀ b : Bidx, (d b).map =
-          (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : Bidx, (d b).retainedSide = true)
         (w : ∀ b : Bidx,
           CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),
@@ -1165,9 +1165,9 @@ theorem exists_metricCutCapEvent_presentedStaticCap (hD : 0 < D) :
       (k' : Bidx → ℕ)
       (hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
       (d : ∀ b : Bidx, normalizedDatum L.metric
-        ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+        ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
       (hmap : ∀ b : Bidx, (d b).map =
-        (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+        (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
       (hside : ∀ b : Bidx, (d b).retainedSide = true)
       (w : ∀ b : Bidx,
         CanonicalStaticInsertionWitness (d b) fixed.collarLength fixed.collar_pos D m ε),

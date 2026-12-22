@@ -268,7 +268,7 @@ private lemma inverseSqrtPrefixSum_le_Lf_mulStepsizePrefixSum
     _ ≤ Finset.sum (Finset.range (k + 1)) (fun n ↦ h_bound.L_f * t n) := by
           exact Finset.sum_le_sum hterm
     _ = h_bound.L_f * T[t](k) := by
-          simpa [projected_subgradient_stepsize_prefix_sum] using
+          simpa [Finset.sumThrough] using
             (Finset.mul_sum (Finset.range (k + 1)) (fun n ↦ t n) h_bound.L_f).symm
 
 /-- Dividing the squared initial distance plus the weighted squared selected-vector norms by the
@@ -422,7 +422,7 @@ theorem projected_subgradient_best_and_average_value_gap_le_of_dynamic_stepsize
               calc
                 (T[t](k)) * bestGap =
                     (Finset.sum (Finset.range (k + 1)) fun n ↦ t n) * bestGap := by
-                      simp [projected_subgradient_stepsize_prefix_sum]
+                      simp [Finset.sumThrough]
                 _ = Finset.sum (Finset.range (k + 1)) (fun n ↦ t n * bestGap) := by
                       exact Finset.sum_mul (Finset.range (k + 1)) (fun n ↦ t n) bestGap
         _ ≤ Finset.sum (Finset.range (k + 1)) (fun n ↦ t n * ((f (
@@ -503,7 +503,7 @@ theorem projected_subgradient_best_and_average_value_gap_le_of_dynamic_stepsize
             Finset.sum (Finset.range (k + 1)) (fun n ↦ t n * (f (
               projected_subgradient_method_iterate C h_problem.feasible_nonempty h_problem.feasible_closed
                 h_problem.feasible_convex g t x0 n)).toReal) := by
-              simp [Finset.centerMass, projected_subgradient_stepsize_prefix_sum, smul_eq_mul]
+              simp [Finset.centerMass, Finset.sumThrough, smul_eq_mul]
   have hWeightedGapAsAverage :
       (f (x^[h_problem, g, t, x0](k))).toReal - fOpt ≤
         ((1 / 2 : ℝ) * ‖x0 - xStar‖ ^ (2 : ℕ) + (1 / 2 : ℝ) * weightedNormSum) / (T[t](k)) := by
@@ -514,7 +514,7 @@ theorem projected_subgradient_best_and_average_value_gap_le_of_dynamic_stepsize
             (Finset.sum (Finset.range (k + 1)) fun n ↦ t n) * fOpt := by
               exact (Finset.sum_mul (Finset.range (k + 1)) (fun n ↦ t n) fOpt).symm
         _ = (T[t](k)) * fOpt := by
-              simp [projected_subgradient_stepsize_prefix_sum]
+              simp [Finset.sumThrough]
     have hConstantAverage :
         (T[t](k))⁻¹ * Finset.sum (Finset.range (k + 1)) (fun n ↦ t n * fOpt) = fOpt := by
       calc

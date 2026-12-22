@@ -270,26 +270,6 @@ theorem deTurckLieTraceCoeff_operatorFieldApplication_eq (g₀ g₁ : SmoothRiem
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem traceHessianCoeff_operatorFieldApplication_eq_local
-    (g₀ g₁ : SmoothRiemannianMetric I M) (W : SmoothCcTensor g₀ 0 4)
-    (x : M) (v : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2
-        (operatorFieldApply (I := I) (M := M) g₀ 4 2
-          (traceHessianCoeff (I := I) (M := M) g₀ g₁) W) x v =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-            (Tensor0SBundle.Tensor0SSpace.toModel
-              ((show Tensor0SBundle.Tensor0SSpace 0 I x →L[ℝ]
-                  Tensor0SBundle.Tensor0SSpace 4 I x from W.toSection x)
-                (unitTensor (I := I) (M := M) x)))
-            (Fin.cons (cometricLmodel (I := I) g₁ x
-                (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
-                  ((Module.finBasis ℝ E).cDualBasis k)))
-              (Fin.cons ((Module.finBasis ℝ E) k) v)) := by
-  exact traceHessianCoeff_apply_eq (I := I) (M := M) g₀ g₁ W x v
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
 theorem deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     (D : SmoothCcTensor g₀ 0 4) (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g₀ 2
@@ -320,7 +300,7 @@ theorem deTurckLieSecondOrderPrincipalCoeff_operatorFieldApplication_eq (g₀ g�
     operatorFieldApplication_add_left,
     unitModel_sub2_apply_local, unitModel_add2_apply_local,
     deTurckLieTraceCoeff_operatorFieldApplication_eq, deTurckLieTraceCoeff_operatorFieldApplication_eq,
-    traceHessianCoeff_operatorFieldApplication_eq_local]
+    traceHessianCoeff_apply_eq]
   congr 1
   · congr 1
     · refine Finset.sum_congr rfl fun k _ => ?_

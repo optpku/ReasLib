@@ -429,7 +429,7 @@ private lemma finsuppMatrixQuadratic_eq {ι : Type u} [Fintype ι]
     simp
 
 /-- Scalar quadratic storage is linear in its matrix argument. -/
-private lemma quadraticStorage_affine {ℓ : ℕ} (a b : ℝ)
+protected theorem Internal.quadraticStorage_affine {ℓ : ℕ} (a b : ℝ)
     (P Q : Matrix (Fin (ℓ + 1) × Fin 2) (Fin (ℓ + 1) × Fin 2) ℝ)
     (Z : (Fin (ℓ + 1) × Fin 2) → ℝ) :
     quadraticStorage (a • P + b • Q) Z =
@@ -460,7 +460,7 @@ private lemma quadraticStorage_affine {ℓ : ℕ} (a b : ℝ)
       rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
 
 /-- Graph normals are affine in the scalar parameter. -/
-private lemma graphNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
+protected theorem Internal.graphNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
     (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
     (block : Block) (Z : (Fin (ℓ + 2) × Fin 2) → ℝ) (j : Fin (ℓ + 1)) :
     graphNormal gamma block Z j =
@@ -496,7 +496,7 @@ private lemma graphNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
             b * (upper * Z (j.succ, 1) + residual Z j) := by ring
 
 /-- The scalar supply is affine in the algorithmic parameter. -/
-private lemma supply_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : ℝ)
+protected theorem Internal.supply_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : ℝ)
     (lagMinus lagPlus : Block → Fin ℓ → NNReal)
     (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
     (Z : (Fin (ℓ + 2) × Fin 2) → ℝ) :
@@ -509,7 +509,7 @@ private lemma supply_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : �
       graphNormal gamma block Z j =
         a * graphNormal lower block Z j +
           b * graphNormal upper block Z j :=
-    graphNormal_affine a b gamma lower upper coefficient_sum gamma_eq block Z j
+    Internal.graphNormal_affine a b gamma lower upper coefficient_sum gamma_eq block Z j
   have residualAffine :
       epsilon * ‖residual Z 0‖ ^ 2 =
         a * (epsilon * ‖residual Z 0‖ ^ 2) +
@@ -565,7 +565,7 @@ private lemma supply_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : �
   linear_combination residualAffine
 
 /-- Interpolation normals are affine in the scalar parameter. -/
-private lemma interpolationNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
+protected theorem Internal.interpolationNormal_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
     (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
     (block : Block) (i : Option (Fin ℓ)) (Z : (Fin (ℓ + 1) × Fin 2) → ℝ) :
     interpolationNormal gamma block i Z =
@@ -628,12 +628,12 @@ private lemma gapMatrix_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
           (interpolationPosition block i Z -
             interpolationPosition block j Z)) := by
     funext Z
-    rw [interpolationNormal_affine a b gamma lower upper coefficient_sum gamma_eq]
+    rw [Internal.interpolationNormal_affine a b gamma lower upper coefficient_sum gamma_eq]
     ring
   rw [expression_eq, Matrix.ofQuadraticEvaluation_linearCombination]
 
 /-- The weighted sum of all directed gaps is affine in the scalar parameter. -/
-private lemma gapSum_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
+protected theorem Internal.gapSum_affine {ℓ : ℕ} (a b gamma lower upper : ℝ)
     (coefficient_sum : a + b = 1) (gamma_eq : gamma = a * lower + b * upper)
     (mu : Block → Option (Fin ℓ) → Option (Fin ℓ) → NNReal) :
     (∑ block : Block, ∑ i : Option (Fin ℓ), ∑ j : Option (Fin ℓ),
@@ -674,8 +674,8 @@ theorem descentMatrix_affine {ℓ : ℕ} (a b gamma lower upper omega epsilon : 
         b * descentExpression upper omega epsilon lagMinus lagPlus Q Z := by
     funext Z
     simp only [descentExpression_apply]
-    rw [quadraticStorage_affine, quadraticStorage_affine,
-      supply_affine a b gamma lower upper omega epsilon lagMinus lagPlus hab hgamma]
+    rw [Internal.quadraticStorage_affine, Internal.quadraticStorage_affine,
+      Internal.supply_affine a b gamma lower upper omega epsilon lagMinus lagPlus hab hgamma]
     ring
   unfold descentMatrix
   rw [hexpr, Matrix.ofQuadraticEvaluation_linearCombination]
@@ -689,7 +689,7 @@ theorem lowerMatrix_affine {ℓ : ℕ} (a b gamma lower upper zeta : ℝ)
     lowerMatrix gamma zeta (a • P + b • Q) mu =
       a • lowerMatrix lower zeta P mu + b • lowerMatrix upper zeta Q mu := by
   unfold lowerMatrix
-  rw [gapSum_affine a b gamma lower upper hab hgamma mu]
+  rw [Internal.gapSum_affine a b gamma lower upper hab hgamma mu]
   ext p q
   simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
   linear_combination (zeta * currentMatrix p q) * hab
@@ -824,7 +824,6 @@ noncomputable def interpolate {ℓ : ℕ} {gammaMinus gammaPlus gamma : ℝ}
   · rw [lowerMatrix_affine _ _ _ _ _ _ _ _ _ hsum hgamma]
     refine Matrix.PosSemidef.nonneg_smul_add _ _ _ _ cMinus.lower_psd ?_ hone htheta
     simpa only [← hZeta, ← hMu] using cPlus.lower_psd
-
 
 end Certificate
 

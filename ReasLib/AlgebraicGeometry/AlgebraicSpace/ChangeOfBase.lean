@@ -47,8 +47,8 @@ private instance etaleOverRespectsIso {S : Scheme.{u}} :
   refine @MorphismProperty.respectsIso_of_isStableUnderComposition (Over S) _ _
     (etaleOverIsMultiplicative (S := S)).toIsStableUnderComposition ?_
   intro T U f hf
-  letI : IsIso f := hf
-  letI : IsIso f.left := inferInstanceAs (IsIso ((Over.forget S).map f))
+  let : IsIso f := hf
+  let : IsIso f.left := inferInstanceAs (IsIso ((Over.forget S).map f))
   change Etale f.left
   infer_instance
 

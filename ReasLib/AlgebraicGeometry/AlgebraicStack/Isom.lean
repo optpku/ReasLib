@@ -30,11 +30,10 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Basic
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.Flat
 
 /-!
-# Isomorphism algebraic spaces of an algebraic stack
+# Vertical arrows of an algebraic stack
 
-For fibre objects `x, y` of an algebraic stack `X` over a scheme `T`, the
-isomorphism presheaf `Isom_X(x, y)` is transported along the iterated slice
-equivalence to an algebraic space over `T`.
+In a category fibred in groupoids, a morphism in one fibre is invertible.
+The proof compares Cartesian lifts of the identity.
 -/
 
 @[expose] public section
@@ -49,10 +48,6 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicStack.Isom
 
-/-- The scheme `T` viewed as an algebraic space over itself. -/
-abbrev selfSpace {S : Scheme.{u}} (T : Over S) : AlgebraicSpace T.left :=
-  AlgebraicSpace.ofOver (Over.mk (𝟙 T.left))
-
 /-- A vertical arrow is invertible by the Cartesian universal property. -/
 private theorem fiberHom_isIso {S : Scheme.{u}} {X : GroupoidsOver S}
     {U : Over S} {a b : X.p.Fiber U} (φ : a ⟶ b) : IsIso φ := by
@@ -61,14 +56,14 @@ private theorem fiberHom_isIso {S : Scheme.{u}} {X : GroupoidsOver S}
     intro R T c d f g h
     cases h
     exact Functor.IsFibered.InGroupoids.all_isCartesian g
-  letI : X.p.IsHomLift (𝟙 U) φ.val := φ.property
-  letI : X.p.IsCartesian (𝟙 U) φ.val := cartesianAt _ _ φ.property
-  letI : X.p.IsHomLift (𝟙 U) (𝟙 b.val) := IsHomLift.id b.property
+  let : X.p.IsHomLift (𝟙 U) φ.val := φ.property
+  let : X.p.IsCartesian (𝟙 U) φ.val := cartesianAt _ _ φ.property
+  let : X.p.IsHomLift (𝟙 U) (𝟙 b.val) := IsHomLift.id b.property
   let e := Functor.IsCartesian.domainUniqueUpToIso X.p (𝟙 U) (𝟙 b.val) φ.val
   have he : e.hom = φ.val := by
     exact (Category.comp_id _).symm.trans
       (Functor.IsCartesian.fac X.p (𝟙 U) (𝟙 b.val) φ.val)
-  letI : IsIso φ.val := he ▸ e.isIso_hom
+  let : IsIso φ.val := he ▸ e.isIso_hom
   refine ⟨⟨⟨inv φ.val, IsHomLift.lift_id_inv_isIso X.p U φ.val⟩, ?_, ?_⟩⟩
   · apply Subtype.ext
     exact IsIso.hom_inv_id φ.val

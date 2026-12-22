@@ -75,12 +75,4 @@ private theorem exists_terminal_derivative_bound_on_prefix
     · exact (hC i hlt y).trans (le_max_left _ _)
     · exact (hK y).trans (le_max_right _ _)
 
-theorem terminalDerivativeBounds_of_boundedAtDistance
-    {kappa : ℝ} (hkappa : 0 < kappa) :
-    ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
-      ∀ sigma : ℝ, 0 < sigma → ∀ Phi : ℝ → ℝ, AdmissiblePinchingFunction Phi →
-        ∀ X : NormalizedSequence.{u} eps kappa sigma Phi,
-          BoundedAtDistance X → TerminalDerivativeBounds X :=
-  exists_terminalDerivativeBounds_of_boundedAtDistance hkappa
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

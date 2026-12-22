@@ -20,11 +20,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H} [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-theorem boundary_extChartAt_eq_projE (x y : BoundaryManifold I M)
-    (hy : y.1 ∈ (chartAt H x.1).source) :
-    extChartAt hI.boundaryI x y = hI.projE (extChartAt I x.1 y.1) :=
-  _root_.DifferentialGeometry.Manifold.Boundary.extChartAt_boundary_eq_proj x y hy
-
 variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace G] [TopologicalSpace N] [ChartedSpace G N]
   {J : ModelWithCorners ℝ F G}
@@ -45,8 +40,8 @@ theorem contMDiffWithinAt_boundaryInclusion_comp_iff
     refine ⟨hc, hp.congr_of_eventuallyEq ?_ ?_⟩
     · filter_upwards [hf.continuousWithinAt.preimage_mem_nhdsWithin
         ((chartAt H (f x).1).open_source.mem_nhds (mem_chart_source H (f x).1))] with y hy
-      exact boundary_extChartAt_eq_projE (f x) (f y) hy
-    · exact boundary_extChartAt_eq_projE (f x) (f x) (mem_chart_source H (f x).1)
+      exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f y) hy
+    · exact Manifold.Boundary.extChartAt_boundary_eq_proj (f x) (f x) (mem_chart_source H (f x).1)
   · intro hf
     exact boundaryInclusion_contMDiff.contMDiffAt.comp_contMDiffWithinAt x hf
 

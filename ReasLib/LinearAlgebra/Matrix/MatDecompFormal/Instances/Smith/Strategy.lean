@@ -27,14 +27,6 @@ open MatDecompFormal.Abstractions
 open MatDecompFormal.Components.Reductions
 open MatDecompFormal.Framework
 
-/-- Row tail index for Smith descent: non-head indices of the row type `m`. -/
-abbrev SmithTailRowIdx (m : Type*) [Fintype m] [LinearOrder m] [Nonempty m] :=
-  { i : m // i ≠ headElem (α := m) }
-
-/-- Column tail index for Smith descent: non-head indices of the column type `n`. -/
-abbrev SmithTailColIdx (n : Type*) [Fintype n] [LinearOrder n] [Nonempty n] :=
-  { j : n // j ≠ headElem (α := n) }
-
 /-- `SmithDescentReady R m n A` holds when, after reindexing by `headTailEquiv`, the
 matrix `A` has a scalar pivot `d` in the `(1,1)` block, zero off-diagonal blocks, and
 `d` divides every entry of the lower-right tail block. -/
@@ -56,9 +48,9 @@ theorem smithDescentReady_iff
     [Fintype n] [LinearOrder n] [Nonempty n]
     (A : Matrix m n R) :
     SmithDescentReady R m n A ↔
-      (∀ j : SmithTailColIdx n, A (headElem (α := m)) j = 0) ∧
-      (∀ i : SmithTailRowIdx m, A i (headElem (α := n)) = 0) ∧
-      (∀ (i : SmithTailRowIdx m) (j : SmithTailColIdx n),
+      (∀ j : TailIdx n, A (headElem (α := m)) j = 0) ∧
+      (∀ i : TailIdx m, A i (headElem (α := n)) = 0) ∧
+      (∀ (i : TailIdx m) (j : TailIdx n),
         A (headElem (α := m)) (headElem (α := n)) ∣ A i j) := by
   unfold SmithDescentReady
   constructor
@@ -206,7 +198,7 @@ noncomputable def smithHeadTailReduction
     (R : Type v) [CommSemiring R]
     (m n : Type u) [Fintype m] [LinearOrder m] [Nonempty m]
     [Fintype n] [LinearOrder n] [Nonempty n] :
-    ReductionMethod m n (SmithTailRowIdx m) (SmithTailColIdx n) R :=
+    ReductionMethod m n (TailIdx m) (TailIdx n) R :=
   SubmatrixMethod
     (headTailEquiv (α := m))
     (headTailEquiv (α := n))
@@ -221,8 +213,8 @@ noncomputable def smith_strategy_core
         [Fintype n] [DecidableEq n] [LinearOrder n] [Nonempty n],
         SmithStepOracle R m n) :
     RectStrategyCore R where
-  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @SmithTailRowIdx m fm om nm
-  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @SmithTailColIdx n fn on nn
+  RowSliceIdx := fun {m n} fm _ om nm _ _ _ _ => @TailIdx m fm om nm
+  ColSliceIdx := fun {m n} _ _ _ _ fn _ on nn => @TailIdx n fn on nn
   rowSliceFintype := by
     intro m n fm dm om nm fn dn on nn
     infer_instance
@@ -249,22 +241,22 @@ noncomputable def smith_strategy_core
         goal_is_sliceable := rfl
         μ := fun _ => min (Fintype.card m) (Fintype.card n)
         μ_slice := fun _ =>
-          min (Fintype.card (SmithTailRowIdx m)) (Fintype.card (SmithTailColIdx n))
+          min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n))
         μ_mono := by
           intro A t
           simp
         slice_progress := by
           intro A hA
-          have hrow : Fintype.card (SmithTailRowIdx m) < Fintype.card m :=
+          have hrow : Fintype.card (TailIdx m) < Fintype.card m :=
             headTail_card_lt (α := m)
-          have hcol : Fintype.card (SmithTailColIdx n) < Fintype.card n :=
+          have hcol : Fintype.card (TailIdx n) < Fintype.card n :=
             headTail_card_lt (α := n)
           have hmin_row :
-              min (Fintype.card (SmithTailRowIdx m)) (Fintype.card (SmithTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card m :=
             lt_of_le_of_lt (Nat.min_le_left _ _) hrow
           have hmin_col :
-              min (Fintype.card (SmithTailRowIdx m)) (Fintype.card (SmithTailColIdx n)) <
+              min (Fintype.card (TailIdx m)) (Fintype.card (TailIdx n)) <
                 Fintype.card n :=
             lt_of_le_of_lt (Nat.min_le_right _ _) hcol
           exact lt_min hmin_row hmin_col }

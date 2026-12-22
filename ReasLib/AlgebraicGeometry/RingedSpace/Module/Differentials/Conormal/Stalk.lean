@@ -41,11 +41,6 @@ variable [(Opens.grothendieckTopology X).HasSheafCompose
 variable [HasWeakSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]
 variable [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
-/-- The morphism on stalk rings induced by a morphism of commutative-ring sheaves. -/
-abbrev ringMap (α : O₂ ⟶ O₃) (x : X) :
-    O₂.presheaf.stalk x ⟶ O₃.presheaf.stalk x :=
-  PresheafOfModules.KernelCotangent.Stalk.ringMap α.hom x
-
 /-- The kernel-cotangent module of the morphism induced on stalk rings. -/
 abbrev algebraic (α : O₂ ⟶ O₃) (x : X) :
     ModuleCat (O₂.presheaf.stalk x) :=
@@ -54,14 +49,14 @@ abbrev algebraic (α : O₂ ⟶ O₃) (x : X) :
 /-- The algebraic kernel-cotangent module, extended to the target stalk ring. -/
 abbrev extendedAlgebraic (α : O₂ ⟶ O₃) (x : X) :
     ModuleCat (O₃.presheaf.stalk x) :=
-  (ModuleCat.extendScalars (ringMap α x).hom).obj (algebraic α x)
+  (ModuleCat.extendScalars (PresheafOfModules.stalkRingMap α.hom x).hom).obj (algebraic α x)
 
 /-- The stalk-ring differential module for `φ`, extended along the induced morphism from the
 middle stalk ring to the target stalk ring. -/
 abbrev tensorAlgebraic {O₁ : X.Sheaf CommRingCat.{u}}
     (φ : O₁ ⟶ O₂) (α : O₂ ⟶ O₃) (x : X) :
     ModuleCat (O₃.presheaf.stalk x) :=
-  (ModuleCat.extendScalars (ringMap α x).hom).obj
+  (ModuleCat.extendScalars (PresheafOfModules.stalkRingMap α.hom x).hom).obj
     (TopCat.Sheaf.RelativeDifferentials.Stalk.target φ x)
 
 end TopCat.Sheaf.Conormal.Stalk

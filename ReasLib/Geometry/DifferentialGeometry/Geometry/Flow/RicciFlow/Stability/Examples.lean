@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Model
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Stability.Local
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
@@ -191,11 +192,8 @@ theorem flatBallRescale_ne_one (i : ℕ) : flatBallRescale i ≠ 1 := by
   simp only [flatBallRescale] at h
   linarith
 
-theorem finrank_threeSpace : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := by
-  rw [finrank_euclideanSpace_fin]
-
 theorem finrank_threeSpace_pos : 0 < (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) : ℝ) := by
-  rw [finrank_threeSpace]
+  rw [finrank_threeSpace_eq_three]
   norm_num
 
 theorem tendsto_flatBallRescale_abs_sub_one :
@@ -407,7 +405,5 @@ theorem exists_flatBall_localStability_hypotheses :
   · exact isSolutionOn_flatBallSolution
   · exact curvatureNormSq_flatBallSolution_le
   · exact flatBall_metricDerivNormSupOn_tendsto_zero
-
-alias exists_flatBallScaled_localStability_hypotheses := _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_flatBall_localStability_hypotheses
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

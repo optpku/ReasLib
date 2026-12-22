@@ -43,14 +43,6 @@ variable {ι : Type*} [Fintype ι]
 -- Local declaration justification (source-local notation): keeps repeated EuclideanSpace ℝ ι binders readable while preserving explicit public types.
 local notation "E" => EuclideanSpace ℝ ι
 
-private theorem l1Norm_convexOn : ConvexOn ℝ Set.univ (fun y : E ↦ EuclideanSpace.l1Norm y) := by
-  let l1Map : E →ₗ[ℝ] WithLp (1 : ENNReal) (ι → ℝ) :=
-    ((WithLp.linearEquiv (1 : ENNReal) ℝ (ι → ℝ)).symm.toLinearMap).comp
-      ((WithLp.linearEquiv (2 : ENNReal) ℝ (ι → ℝ)).toLinearMap)
-  have hconv : ConvexOn ℝ Set.univ (fun y : E ↦ ‖l1Map y‖) := by
-    simpa using! convexOn_univ_norm.comp_linearMap l1Map
-  simpa [EuclideanSpace.l1Norm, l1Map] using hconv
-
 /-- A point `x` is stationary for the `ℓ₁`-regularized
 problem `min_y f y + λ EuclideanSpace.l1Norm y` when the chapter stationary-point predicate
 is specialized to the nonsmooth term `y ↦ ((lam * EuclideanSpace.l1Norm y : ℝ) : EReal)`.
@@ -89,7 +81,7 @@ theorem is_l1_regularized_stationary_point_iff_smul_subdifferentialAt
   have hscaled :
       subdifferentialAt (fun y : E ↦ lam * EuclideanSpace.l1Norm y) x =
         lam • subdifferentialAt (fun y : E ↦ EuclideanSpace.l1Norm y) x :=
-    subdifferentialAt_const_mul_eq_smul_subdifferentialAt lam hlam l1Norm_convexOn
+    subdifferentialAt_const_mul_eq_smul_subdifferentialAt lam hlam convexOn_univ_euclidean_l1_norm
   rw [is_l1_regularized_stationary_point_iff]
   constructor
   · rintro ⟨hdiff, hsub⟩

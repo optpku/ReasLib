@@ -35,7 +35,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private theorem normalChartDensity_eq_curveDensity_intrinsicJacobi_at_one
+theorem normalChartDensity_eq_curveDensity_intrinsicJacobi
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (p : M) {x : E}
     (hx : ‖x‖ < expMapC2Radius g p) :
     normalChartDensity g p x =
@@ -85,20 +85,8 @@ theorem curveDensity_intrinsicJacobi_eq_normalChartDensity
       |t| ^ Module.finrank ℝ E * normalChartDensity g p (t • x) := by
   rw [transDens_scale g hEnorm p (show TangentSpace I p from x)
     (fun i => (show TangentSpace I p from chartModelBasis E i)) t]
-  rw [normalChartDensity_eq_curveDensity_intrinsicJacobi_at_one g hEnorm p htx]
+  rw [normalChartDensity_eq_curveDensity_intrinsicJacobi g hEnorm p htx]
   rfl
-
-theorem normalChartDensity_eq_curveDensity_intrinsicJacobi
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g) (p : M) {x : E}
-    (hx : ‖x‖ < expMapC2Radius g p) :
-    normalChartDensity g p x =
-      curveDensity g (intrinsicGeodesic g hEnorm p (show TangentSpace I p from x))
-        (fun i : Fin (Module.finrank ℝ E) =>
-          intrinsicJacobi g hEnorm p (show TangentSpace I p from x)
-            (show TangentSpace I p from chartModelBasis E i)) 1 := by
-  have h := curveDensity_intrinsicJacobi_eq_normalChartDensity g hEnorm p x
-    (t := 1) (by simpa only [one_smul] using hx)
-  simpa only [abs_one, one_pow, one_smul, one_mul] using h.symm
 
 theorem hasDerivAt_normalChartDensity_radial_one
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}

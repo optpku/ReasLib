@@ -82,7 +82,7 @@ theorem tendsto_of_setwise_tendsto
       simp [hsEmpty]
     exact hμ hzero
   -- Local instance justification (proof-local temporary data): normalization is defined on a nonempty base, which follows here from the nonzero limit.
-  letI : Nonempty E := hE
+  let : Nonempty E := hE
   have hmass :
       Tendsto (fun n ↦ (μs n).mass) atTop (𝓝 μ.mass) := by
     have hmassEN :
@@ -173,7 +173,7 @@ private theorem probabilityMeasure_polish_of_compact
     [CompactSpace X] [PolishSpace X] :
     PolishSpace (MeasureTheory.ProbabilityMeasure X) := by
   -- Local instance justification (defeq pin): the compatible metric on the compact probability space supplies a uniformity for completeness while preserving its weak topology.
-  letI : MetricSpace (MeasureTheory.ProbabilityMeasure X) :=
+  let : MetricSpace (MeasureTheory.ProbabilityMeasure X) :=
     TopologicalSpace.metrizableSpaceMetric _
   -- Proof comment: on a compact base space, Prokhorov compactness plus metrizability upgrades the
   -- probability-measure weak topology to a Polish space.
@@ -222,17 +222,20 @@ private def cemeteryExtendedTest (f : E →ᵇ ℝ) : (E ⊕ Unit) →ᵇ ℝ :=
         simpa using hyx
       · simp)
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The cemetery extension agrees with the original test function on the
 `Sum.inl` copy of `E`. -/
 @[simp] private theorem cemeteryExtendedTest_inl (f : E →ᵇ ℝ) (x : E) :
     cemeteryExtendedTest f (Sum.inl x) = f x :=
   by simp [cemeteryExtendedTest]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- The cemetery extension vanishes at the added cemetery point. -/
 @[simp] private theorem cemeteryExtendedTest_inr (f : E →ᵇ ℝ) (u : Unit) :
     cemeteryExtendedTest f (Sum.inr u) = 0 :=
   by simp [cemeteryExtendedTest]
 
+omit [MeasurableSpace E] [BorelSpace E] in
 /-- Restricting the cemetery extension back to `E` recovers the original
 test function. -/
 @[simp] private theorem inlRestrictedTest_cemeteryExtendedTest (f : E →ᵇ ℝ) :
@@ -617,7 +620,7 @@ private theorem encodedCompactClosure_ofSequentialCompactFamily [PolishSpace E]
       ∃ μ : FiniteMeasure E, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (μs ∘ φ) atTop (𝓝 μ)) :
     IsCompact (closure (encodedFamily ℱ hℱ)) := by
   -- Local instance justification (defeq pin): the distance argument uses a metric inducing the given weak topology.
-  letI : MetricSpace (ProbabilityMeasure (E ⊕ Unit)) := TopologicalSpace.metrizableSpaceMetric _
+  let : MetricSpace (ProbabilityMeasure (E ⊕ Unit)) := TopologicalSpace.metrizableSpaceMetric _
   -- Proof comment: the encoded family is sequentially precompact by hypothesis, and metric spaces
   -- turn this into compactness of the closure.
   refine isCompact_closure_of_subsequence_property (s := encodedFamily ℱ hℱ) ?_
@@ -633,7 +636,7 @@ private theorem tightMeasureView_of_isCompactClosure [PolishSpace E]
   -- Proof comment: this is exactly the owner compact-closure-to-tightness theorem on
   -- `ProbabilityMeasure (E ⊕ Unit)`.
   -- Local instance justification (defeq pin): the probability tightness theorem needs a complete metric inducing the given Polish sum topology.
-  letI := TopologicalSpace.upgradeIsCompletelyMetrizable (E ⊕ Unit)
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable (E ⊕ Unit)
   exact MeasureTheory.isTightMeasureSet_of_isCompact_closure (S := T) hcompactT
 
 /-- Compact control on the cemetery-encoded family pulls back along
@@ -763,7 +766,7 @@ theorem exists_tendsto_subseq_of_isTightMeasureSet
     exact isCompact_setOfPred_probabilityMeasure_mass_eq_compl_isCompact_le
       (u := u) hu hAcompact (Or.inr hAmono)
   -- Local instance justification (proof-local temporary data): separability of the closed support supplies weak metrizability for the subsequence extraction.
-  letI : TopologicalSpace.SeparableSpace S := hS_sep.separableSpace
+  let : TopologicalSpace.SeparableSpace S := hS_sep.separableSpace
   obtain ⟨π, hπ_mem, φ, hφ, hπ_tendsto⟩ := hcompact.tendsto_subseq hπs_mem
   let ν : FiniteMeasure S := π.toFiniteMeasure.comap Sum.inl
   have hν_tendsto : Tendsto (νs ∘ φ) atTop (𝓝 ν) := by
@@ -920,12 +923,7 @@ private theorem finiteMeasureCemeteryProbability_apply_inl_image
         = (((ENNReal.ofNNReal (μ.mass + 1))⁻¹) •
               Measure.map (Sum.inl : E → E ⊕ Unit) (μ : Measure E)) (Sum.inl '' s) +
             (((ENNReal.ofNNReal (μ.mass + 1))⁻¹) • Measure.dirac (Sum.inr ())) (Sum.inl '' s) := by
-              simpa using
-                (Measure.add_apply
-                  (((ENNReal.ofNNReal (μ.mass + 1))⁻¹) •
-                    Measure.map (Sum.inl : E → E ⊕ Unit) (μ : Measure E))
-                  (((ENNReal.ofNNReal (μ.mass + 1))⁻¹) • Measure.dirac (Sum.inr ()))
-                  hs')
+              simp
     _ = ((ENNReal.ofNNReal (μ.mass + 1))⁻¹) * (μ : Measure E) s +
           ((ENNReal.ofNNReal (μ.mass + 1))⁻¹) * 0 := by
             rw [Measure.smul_apply, Measure.smul_apply, hmap, hdirac]
@@ -1079,7 +1077,7 @@ private theorem finiteMeasureCemeteryEmbedding_inducing :
         Continuous (fun μ : MeasureTheory.FiniteMeasure E ↦
           ∫ x, inlRestrictedTest g x ∂((μ : Measure E))) :=
       FiniteMeasure.continuous_integral_boundedContinuousFunction (inlRestrictedTest g)
-    simp only [integral_finiteMeasureCemeteryProbability, Function.comp_apply]
+    simp only [integral_finiteMeasureCemeteryProbability]
     exact hMassInv.mul (hIntegral.add continuous_const)
   have hEmbeddingContinuous : Continuous emb := by
     -- Proof comment: the mass coordinate is already continuous, so continuity reduces to the
@@ -1165,8 +1163,8 @@ private theorem integral_finiteMeasureCemeteryRecovery
     rw [← integral_indicator measurableEmbedding_sumInl.measurableSet_range]
     refine integral_congr_ae <| Filter.Eventually.of_forall fun z ↦ ?_
     rcases z with z | u
-    · simp [measurableEmbedding_sumInl.measurableSet_range]
-    · simp [measurableEmbedding_sumInl.measurableSet_range, cemeteryExtendedTest]
+    · simp
+    · simp [cemeteryExtendedTest]
   -- Proof comment: map the comap measure back to the `Sum.inl` copy, then remove the redundant
   -- range restriction because the test extension is already zero at the cemetery point.
   calc
@@ -1213,7 +1211,7 @@ private theorem continuous_finiteMeasureCemeteryProbability :
       Continuous (fun μ : MeasureTheory.FiniteMeasure E ↦
         ∫ x, inlRestrictedTest g x ∂((μ : Measure E))) :=
     FiniteMeasure.continuous_integral_boundedContinuousFunction (inlRestrictedTest g)
-  simp only [integral_finiteMeasureCemeteryProbability, Function.comp_apply]
+  simp only [integral_finiteMeasureCemeteryProbability]
   exact hMassInv.mul (hIntegral.add continuous_const)
 
 /-- The cemetery recovery map is continuous because bounded-continuous
@@ -1294,7 +1292,7 @@ private theorem finiteMeasure_weakTopology_polish_of_compact
     [CompactSpace E] [PolishSpace E] :
     PolishSpace (MeasureTheory.FiniteMeasure E) := by
   -- Local instance justification (proof-local temporary data): the compact-base result supplies Polishness of the probability factor in this closed embedding.
-  letI : PolishSpace (MeasureTheory.ProbabilityMeasure (E ⊕ Unit)) := probabilityMeasure_polish_of_compact
+  let : PolishSpace (MeasureTheory.ProbabilityMeasure (E ⊕ Unit)) := probabilityMeasure_polish_of_compact
   exact finiteMeasureCemeteryEmbedding_isClosedEmbedding.polishSpace
 
 /-- The disjoint sum of locally compact spaces is locally compact. -/
@@ -1490,7 +1488,7 @@ private theorem probabilityMeasure_map_coe_apply_infty_eq_zero
   -- Proof comment: the preimage of `∞` under the canonical embedding is empty.
   rw [probabilityMeasureMapCoe, MeasureTheory.ProbabilityMeasure.map_apply' P
     hf.measurable.aemeasurable OnePoint.isClosed_infty.measurableSet]
-  simpa [OnePoint.coe_preimage_infty]
+  simp [OnePoint.coe_preimage_infty]
 
 /-- The zero-mass-at-`∞` locus inside
 `ProbabilityMeasure (OnePoint X)`. -/
@@ -1641,7 +1639,7 @@ private theorem onePoint_polish
     {X : Type u} [TopologicalSpace X] [LocallyCompactSpace X] [PolishSpace X] :
     PolishSpace (OnePoint X) := by
   -- Local instance justification (defeq pin): the compactification needs a compatible metric to apply compact metric completeness with its given topology.
-  letI : MetricSpace (OnePoint X) := TopologicalSpace.metrizableSpaceMetric _
+  let : MetricSpace (OnePoint X) := TopologicalSpace.metrizableSpaceMetric _
   -- Proof comment: compactness plus the metrizable structure obtained from Urysohn's theorem
   -- upgrades the one-point compactification to a Polish space.
   infer_instance
@@ -1657,7 +1655,7 @@ private theorem continuous_probabilityMeasureRecoverFromOnePoint
       (probabilityMeasureRecoverFromOnePoint :
         zeroMassAtInftySubtype X → MeasureTheory.ProbabilityMeasure X) := by
   -- Local instance justification (proof-local temporary data): the compactification Polish result supplies the topological hypotheses for weak probability convergence here.
-  letI : PolishSpace (OnePoint X) := onePoint_polish
+  let : PolishSpace (OnePoint X) := onePoint_polish
   change Continuous
     (probabilityMeasureRecoverFromOnePoint :
       {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) //
@@ -1669,7 +1667,7 @@ private theorem continuous_probabilityMeasureRecoverFromOnePoint
         MeasureTheory.ProbabilityMeasure X :=
     probabilityMeasureRecoverFromOnePoint
   -- Local instance justification (proof-local temporary data): the raw subtype inherits a metrizable topology through its embedding, enabling the sequential continuity criterion.
-  letI :
+  let :
       TopologicalSpace.MetrizableSpace
         {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) //
           ((Q : Measure (OnePoint X)) {OnePoint.infty}) = 0} :=
@@ -1731,7 +1729,7 @@ private theorem probabilityMeasureMapCoe_zeroMass_isClosedEmbedding
         MeasureTheory.ProbabilityMeasure X :=
     probabilityMeasureRecoverFromOnePoint
   -- Local instance justification (proof-local temporary data): the compactification Polish result supplies the topological hypotheses for weak probability convergence here.
-  letI : PolishSpace (OnePoint X) := onePoint_polish
+  let : PolishSpace (OnePoint X) := onePoint_polish
   -- Proof comment: once both directions are continuous, the explicit inverse package upgrades the
   -- one-point model from a set-theoretic identification to a closed embedding.
   exact Function.LeftInverse.isClosedEmbedding
@@ -1751,7 +1749,7 @@ private theorem probabilityMeasure_inftyMass_lt_isOpen
     IsOpen {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) |
       ((Q : Measure (OnePoint X)) {OnePoint.infty}) < r} := by
   -- Local instance justification (proof-local temporary data): the compactification Polish result supplies the topological hypotheses for weak probability convergence here.
-  letI : PolishSpace (OnePoint X) := onePoint_polish
+  let : PolishSpace (OnePoint X) := onePoint_polish
   let s : Set (MeasureTheory.ProbabilityMeasure (OnePoint X)) :=
     {Q | r ≤ ((Q : Measure (OnePoint X)) {OnePoint.infty})}
   have hsSeqClosed : IsSeqClosed s := by
@@ -1787,7 +1785,7 @@ private theorem ennreal_eq_zero_of_forall_lt_inv_nat_succ {a : ℝ≥0∞}
   obtain ⟨n, hn⟩ := ENNReal.exists_inv_nat_lt hne
   cases n with
   | zero =>
-      simpa using hn
+      simp at hn
   | succ k =>
       exact (not_le_of_gt hn) (ha k).le
 
@@ -1800,14 +1798,14 @@ private theorem zeroMassAtInftySubtype_polish
     [LocallyCompactSpace X] [PolishSpace X] :
     PolishSpace (zeroMassAtInftySubtype X) := by
   -- Local instance justification (proof-local temporary data): the compactification Polish result supplies the topological hypotheses for weak probability convergence here.
-  letI : PolishSpace (OnePoint X) := onePoint_polish
+  let : PolishSpace (OnePoint X) := onePoint_polish
   -- Local instance justification (proof-local temporary data): the compact-base result supplies Polishness of the ambient probability space used to form the countable product of open sublevels.
-  letI : PolishSpace (MeasureTheory.ProbabilityMeasure (OnePoint X)) := probabilityMeasure_polish_of_compact
+  let : PolishSpace (MeasureTheory.ProbabilityMeasure (OnePoint X)) := probabilityMeasure_polish_of_compact
   let U : ℕ → Set (MeasureTheory.ProbabilityMeasure (OnePoint X)) := fun n ↦
     {Q | ((Q : Measure (OnePoint X)) {OnePoint.infty}) < ((n + 1 : ℕ) : ℝ≥0∞)⁻¹}
   let Y : Type u := (n : ℕ) → {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) // U n Q}
   -- Local instance justification (proof-local temporary data): each open sublevel has its own Polish proof, needed to synthesize the dependent product topology’s Polish structure.
-  letI : ∀ n : ℕ, PolishSpace {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) // U n Q} :=
+  let : ∀ n : ℕ, PolishSpace {Q : MeasureTheory.ProbabilityMeasure (OnePoint X) // U n Q} :=
     fun n ↦
       (probabilityMeasure_inftyMass_lt_isOpen (X := X) (r := ((n + 1 : ℕ) : ℝ≥0∞)⁻¹)
         (by simp)).polishSpace
@@ -1902,11 +1900,11 @@ instance ProbabilityMeasure.instPolishSpace
     PolishSpace (MeasureTheory.ProbabilityMeasure X) := by
   -- The auxiliary compactification uses its Borel σ-algebra for the pushforward and comap.
   -- Local instance justification (defeq pin): pushforward and comap must share the Borel measurable space on the compactification.
-  letI : MeasurableSpace (OnePoint X) := borel (OnePoint X)
+  let : MeasurableSpace (OnePoint X) := borel (OnePoint X)
   -- Local instance justification (defeq pin): this certifies the exact compactification σ-algebra fixed for the pushforward and comap.
-  letI : BorelSpace (OnePoint X) := ⟨rfl⟩
+  let : BorelSpace (OnePoint X) := ⟨rfl⟩
   -- Local instance justification (proof-local temporary data): the compactification Polish result supplies the topological hypotheses for weak probability convergence here.
-  letI : PolishSpace (OnePoint X) := onePoint_polish
+  let : PolishSpace (OnePoint X) := onePoint_polish
   let hEmbed :
       IsClosedEmbedding
         (probabilityMeasureMapCoe_zeroMass :
@@ -1936,7 +1934,7 @@ instance FiniteMeasure.instPolishSpace
     [LocallyCompactSpace E] [PolishSpace E] :
     PolishSpace (MeasureTheory.FiniteMeasure E) := by
   -- Local instance justification (proof-local temporary data): the local compactness proof of the sum supplies the hypothesis for probability Polishness on the cemetery base.
-  letI : LocallyCompactSpace (E ⊕ Unit) := sumLocallyCompactSpace
+  let : LocallyCompactSpace (E ⊕ Unit) := sumLocallyCompactSpace
   -- Proof comment: once the ambient probability-measure factor is Polish, the closed cemetery
   -- embedding transfers Polishness to finite measures.
   exact finiteMeasureCemeteryEmbedding_isClosedEmbedding.polishSpace
@@ -1972,7 +1970,7 @@ private theorem FiniteMeasure.isClosed_zeroMassOnOpen
       simp [hzeroSeq]
     apply le_antisymm
     · refine le_trans hliminf ?_
-      simpa [hliminfZero]
+      simp [hliminfZero]
     · exact bot_le
   rw [finiteMeasureCemeteryProbability_apply_inl_image (μ := μ) hU.measurableSet] at hzeroProb
   have hfactor_ne : ((ENNReal.ofNNReal (μ.mass + 1))⁻¹ : ℝ≥0∞) ≠ 0 := by
@@ -2043,6 +2041,7 @@ private theorem allBoundedContinuous_isSeparatingFamilyForSubprobabilities :
         hInt (by exact ⟨g, Set.mem_univ g, rfl⟩) (g.integrable (μ' : Measure E))
           (g.integrable (ν' : Measure E))
 
+omit [PolishSpace E] in
 /-- A weak limit of subprobability finite measures is again a
 subprobability. -/
 private theorem limitMass_le_one_of_tendsto_subprobability
@@ -2055,6 +2054,7 @@ private theorem limitMass_le_one_of_tendsto_subprobability
   -- Proof comment: the subprobability condition is closed because mass is continuous.
   exact hS_closed.mem_of_tendsto hν hS_eventually
 
+omit [PolishSpace E] in
 /-- A weak subsequential limit agreeing with `μ` on a separating family
 must equal `μ`. -/
 private theorem limit_eq_of_tendsto_on_separatingFamily
@@ -2104,7 +2104,7 @@ theorem tendsto_iff_isTightMeasureSet_and_exists_separating_tests
               Tendsto (fun n ↦ ∫ x, f x ∂(μs n : Measure E)) atTop
                 (𝓝 (∫ x, f x ∂(μ : Measure E))) := by
   -- Local instance justification (noncanonical choice): the metric Prokhorov lemmas require a compatible metric inducing the given Polish topology.
-  letI := TopologicalSpace.upgradeIsCompletelyMetrizable E
+  let := TopologicalSpace.upgradeIsCompletelyMetrizable E
   have hRangeMass : ∀ η ∈ Set.range μs, η.mass ≤ 1 := by
     intro η hη
     rcases hη with ⟨n, rfl⟩

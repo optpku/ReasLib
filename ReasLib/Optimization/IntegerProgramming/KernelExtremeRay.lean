@@ -158,7 +158,7 @@ lemma mem_nonnegativeKernelConstraintPolyhedron_iff
               apply finSumFinEquiv.injective
               simp
             ext j
-            simpa [nonnegativeKernelConstraintMatrix, houter, hinner]
+            simp [nonnegativeKernelConstraintMatrix, hinner]
           have hrow_eq :
               (((nonnegativeKernelConstraintMatrix A).map (Int.castRingHom ℝ)) *ᵥ x)
                   (Fin.castAdd n (Fin.natAdd m i)) =
@@ -202,7 +202,7 @@ lemma mem_nonnegativeKernelConstraintPolyhedron_iff
             by_cases hjk : j = k
             · subst hjk
               simp [nonnegativeKernelConstraintMatrix, houter]
-            · simp [nonnegativeKernelConstraintMatrix, houter, Matrix.one_apply, hjk]
+            · simp [nonnegativeKernelConstraintMatrix, houter, hjk]
           have hcoord_eq :
               (((nonnegativeKernelConstraintMatrix A).map (Int.castRingHom ℝ)) *ᵥ x)
                   (Fin.natAdd (m + m) j) =
@@ -215,7 +215,7 @@ lemma mem_nonnegativeKernelConstraintPolyhedron_iff
                 = -((((1 : Matrix (Fin n) (Fin n) ℤ).map (Int.castRingHom ℝ)) *ᵥ x) j) := by
                     simpa using hcoord_eq
             _ = -x j := by
-                  simpa using congrArg Neg.neg (congrFun (Matrix.one_mulVec x) j)
+                  simp
         rw [hneg_coord] at hj_le
         exact hj_le
       have hxj_nonneg : 0 ≤ x j := by
@@ -251,7 +251,7 @@ lemma mem_nonnegativeKernelConstraintPolyhedron_iff
             by_cases hjk : j = k
             · subst hjk
               simp [nonnegativeKernelConstraintMatrix, houter]
-            · simp [nonnegativeKernelConstraintMatrix, houter, Matrix.one_apply, hjk]
+            · simp [nonnegativeKernelConstraintMatrix, houter, hjk]
           have hcoord_eq :
               (((nonnegativeKernelConstraintMatrix A).map (Int.castRingHom ℝ)) *ᵥ x) i =
                 -(((1 : Matrix (Fin n) (Fin n) ℝ) *ᵥ x) j) := by
@@ -262,7 +262,7 @@ lemma mem_nonnegativeKernelConstraintPolyhedron_iff
                 = -((((1 : Matrix (Fin n) (Fin n) ℤ).map (Int.castRingHom ℝ)) *ᵥ x) j) := by
                     simpa using hcoord_eq
             _ = -x j := by
-                  simpa using congrArg Neg.neg (congrFun (Matrix.one_mulVec x) j)
+                  simp
         rw [hneg_coord]
         exact hnegx
 
@@ -583,7 +583,7 @@ lemma abs_subdet_le_of_kernelConstraintMatrix
                 intro hy_eq
                 apply hy
                 exact selectedCols.injective (hy_eq.symm.trans hx.symm)
-              simp [M, stacked, hrowi, hy_ne, Matrix.one_apply]
+              simp [M, stacked, hrowi, hy_ne]
             have hdet_expand := Matrix.det_succ_row M i
             rw [Fintype.sum_eq_single x] at hdet_expand
             · calc
@@ -601,7 +601,7 @@ lemma abs_subdet_le_of_kernelConstraintMatrix
                 intro hy_eq
                 exact hcol ⟨y, hy_eq.symm⟩
               -- If the selected `-I` row misses every chosen column, it becomes a zero row.
-              simp [M, stacked, hrowi, hy_ne, Matrix.one_apply]
+              simp [M, stacked, hrowi, hy_ne]
             have hdet_zero : M.det = 0 :=
               Matrix.det_eq_zero_of_row_eq_zero i hzero_row
             simpa [M, hdet_zero] using Matrix.IsLargestAbsSubdeterminant.nonneg A Δ hΔ
@@ -706,8 +706,8 @@ lemma exists_boundedIntegralKernelWitness_of_selectedRows
             intro t₁ t₂ hcols
             by_cases ht₁ : t₁ = s
             · by_cases ht₂ : t₂ = s
-              · simpa [ht₁, ht₂]
-              · have : pivot = pivot.succAbove t₂ := by simpa [colsFun, ht₁, ht₂] using hcols
+              · simp [ht₁, ht₂]
+              · have : pivot = pivot.succAbove t₂ := by simp [colsFun, ht₁, ht₂] at hcols
                 exact False.elim (Fin.succAbove_ne pivot t₂ this.symm)
             · by_cases ht₂ : t₂ = s
               · have : pivot = pivot.succAbove t₁ := by simpa [colsFun, ht₁, ht₂] using hcols.symm
@@ -888,8 +888,7 @@ theorem exists_boundedIntegral_extremeRay_representatives
         rw [← hzs_range]
         exact ⟨t, rfl⟩
       exact ht_mem.2.2.2
-    · intro s t hst
-      intro hsame
+    · intro s t hst hsame
       -- Same-ray primitive nonnegative generators must coincide, contradicting injectivity.
       have hs_mem : zs s ∈ primitiveExtremeBox := by
         rw [← hzs_range]

@@ -15,8 +15,6 @@ namespace DifferentialGeometry.Toponogov
 export DifferentialGeometry.Geometry.Comparison.Toponogov
   (comparisonCosine comparisonAngle metricComparisonAngle)
 
-alias comparisonAngle_mem_Icc := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc
-
 theorem comparisonCosine_mem_Icc {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hca : |a - b| ≤ c) (hac : c ≤ a + b) : comparisonCosine a b c ∈ Icc (-1) 1 :=
   Geometry.Comparison.Toponogov.comparison_cosine_mem_Icc ha hb hca hac
@@ -25,16 +23,6 @@ theorem cos_comparisonAngle {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hca : |a - b| ≤ c) (hac : c ≤ a + b) :
     Real.cos (comparisonAngle a b c) = comparisonCosine a b c :=
   Geometry.Comparison.Toponogov.cos_comparisonAngle ha hb hca hac
-
-alias comparisonCosine_scale := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonCosine_scale
-
-theorem comparisonAngle_scale {a b c scale : ℝ} (hscale : 0 < scale) :
-    comparisonAngle (scale * a) (scale * b) (scale * c) = comparisonAngle a b c :=
-  Geometry.Comparison.Toponogov.comparisonAngle_scale a b c hscale
-
-alias comparisonCosine_comm := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonCosine_comm
-
-alias comparisonAngle_comm := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_comm
 
 theorem comparisonSideInequalities_limit {a b c : ℕ → ℝ} {a₀ b₀ c₀ : ℝ}
     (ha : Tendsto a atTop (nhds a₀)) (hb : Tendsto b atTop (nhds b₀))
@@ -61,18 +49,12 @@ theorem comparisonAngle_tendsto_of_sideInequalities {a b c : ℕ → ℝ} {a₀ 
   ⟨comparisonSideInequalities_limit ha hb hc hca hac,
     comparisonAngle_tendsto ha hb hc ha₀ hb₀⟩
 
-alias comparisonAngle_abs_sub := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_abs_sub
-
-alias comparisonAngle_add := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_add
-
-alias metricComparisonAngle_sideInequalities := _root_.DifferentialGeometry.Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities
-
 theorem metricComparisonCosine_mem_Icc {X : Type*} [MetricSpace X] {x o y : X}
     (hxo : x ≠ o) (hyo : y ≠ o) :
     comparisonCosine (dist o x) (dist o y) (dist x y) ∈ Icc (-1) 1 :=
   comparisonCosine_mem_Icc (dist_pos.mpr hxo.symm) (dist_pos.mpr hyo.symm)
-    (metricComparisonAngle_sideInequalities x o y).1
-    (metricComparisonAngle_sideInequalities x o y).2
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y).1
+    (Geometry.Comparison.Toponogov.metricComparisonAngle_sideInequalities x o y).2
 
 theorem cos_metricComparisonAngle {X : Type*} [MetricSpace X] {x o y : X}
     (hxo : x ≠ o) (hyo : y ≠ o) :
@@ -84,6 +66,6 @@ theorem cos_metricComparisonAngle {X : Type*} [MetricSpace X] {x o y : X}
     (hxo : x ≠ o) : metricComparisonAngle x o x = 0 := by
   have hpos : 0 < dist o x := dist_pos.mpr hxo.symm
   simpa only [metricComparisonAngle, dist_self, sub_self, abs_zero] using
-    (comparisonAngle_abs_sub hpos hpos)
+    (Geometry.Comparison.Toponogov.comparisonAngle_abs_sub hpos hpos)
 
 end DifferentialGeometry.Toponogov

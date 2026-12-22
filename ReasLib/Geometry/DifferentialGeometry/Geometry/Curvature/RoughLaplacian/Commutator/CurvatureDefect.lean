@@ -160,11 +160,18 @@ theorem frame_trace_thirdW_eq_covGrad_rawConnLap_sub_residual_add_curv
       rw [covGrad_rawConnLap_curry_eq_swap_add_residual (I := I) (M := M) g T₀ x w]
       rw [add_sub_cancel_right]]
 
-noncomputable def covGradRoughLapCurvCovariantTensor
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (T₀ : SmoothCcTensor g 0 s) :
+noncomputable def pointwiseTensorCurv
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     SmoothCcTensor g 0 (s + 1) :=
-  rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s T₀) -
-    covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s T₀)
+  rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) -
+    covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S)
+
+omit [CompactSpace M] in
+theorem pointwiseTensorCurv_def
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
+    pointwiseTensorCurv (I := I) (M := M) g s S =
+      rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) -
+        covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S) := rfl
 
 omit [CompactSpace M] in
 lemma covGrad_rawConnLap_unit_eval_curry_covariantTensor

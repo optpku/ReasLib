@@ -72,7 +72,7 @@ lemma odd_cut_card_ge_three_of_bridgeless_cubic
     odd_cut_card_of_odd_of_cubic (G := G) hcubic S hoddS
   have hneZero : (G.cutEdgeFinset S).card ≠ 0 := by
     intro hzero
-    simpa [hzero] using hoddCut
+    simp [hzero] at hoddCut
   have hneOne : (G.cutEdgeFinset S).card ≠ 1 := by
     intro hone
     rcases Finset.card_eq_one.mp hone with ⟨e, he⟩

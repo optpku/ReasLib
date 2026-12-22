@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.RiemannOperatorDifferenceBounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
@@ -202,40 +203,13 @@ omit [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless]
   [BoundarylessManifold I M]
   in
-theorem metricDifference_ccBilin (gBase g₀ : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) gBase
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
-      g₀.inner x v w - gBase.inner x v w := by
-  have h : metricDifferenceCcTensor (I := I) (M := M) gBase g₀ =
-      metricCcTensor (I := I) (M := M) gBase g₀ -
-        metricCcTensor (I := I) (M := M) gBase gBase := rfl
-  rw [h, ccTensorBilin_sub, metricCcTensor_apply, metricCcTensor_apply]
-
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [BoundarylessManifold I M]
-  in
-theorem metricDifference_ccBilinSymm (gBase g₀ : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) gBase
-        (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w =
-      g₀.inner x v w - gBase.inner x v w := by
-  rw [ccTensorBilinSymm_apply, metricDifference_ccBilin gBase g₀ x v w,
-    metricDifference_ccBilin gBase g₀ x w v, gBase.symm x w v, g₀.symm x w v]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless]
-  [BoundarylessManifold I M]
-  in
 theorem metricDifference_tie (gBase g₀ : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x) :
     g₀.inner x v w =
       gBase.inner x v w +
         ccTensorBilinSymm (I := I) gBase
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x v w := by
-  rw [metricDifference_ccBilinSymm]; ring
+  rw [metricDifference_symVal]; ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] in
@@ -345,7 +319,7 @@ theorem metricDifference_gFibreOpBound (gBase g₀ : SmoothRiemannianMetric I M)
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x u u| ≤
         (Λ - 1) * gBase.inner x u u := by
     intro u
-    rw [metricDifference_ccBilinSymm]
+    rw [metricDifference_symVal]
     exact metricDifference_diag_le (I := I) (M := M) gBase g₀ hΛ hcomp x u
   exact clm_offdiag_le_of_diag (I := I) (M := M) gBase
     (ccTensorBilinSymm (I := I) gBase
@@ -423,7 +397,7 @@ theorem metricDifference_order0_bound (gBase g₀ : SmoothRiemannianMetric I M) 
         ccTensorBilinSymm (I := I) gBase
           (metricDifferenceCcTensor (I := I) (M := M) gBase g₀) x
           (basis (slots 0)) (basis (slots 1)) := by
-      rw [metricDifference_ccBilin, metricDifference_ccBilinSymm]
+      rw [smoothCcTensorBilinForm_metricDifferenceCcTensor, metricDifference_symVal]
     rw [heq]
     have hbound := metricDifference_gFibreOpBound (I := I) (M := M) gBase g₀ hΛ hcomp
       x (basis (slots 0)) (basis (slots 1))

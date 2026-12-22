@@ -486,23 +486,6 @@ private lemma OrderIso.exists_movePointInIoo {l r x y : ℝ}
     refine ⟨φ.symm, φ.symm_apply_eq.mpr hφ.symm, fun t ht ↦ ?_⟩
     exact φ.symm_apply_eq.mpr (hfixed ht).symm
 
-/-- Two points in an open order-connected set lie inside a bounded
-open interval contained in that set. -/
-private lemma IsOpen.exists_Ioo_cover_pair {S : Set ℝ} (hS : IsOpen S)
-    (hOrd : Set.OrdConnected S) {x y : ℝ} (hx : x ∈ S) (hy : y ∈ S) :
-    ∃ l r, x ∈ Set.Ioo l r ∧ y ∈ Set.Ioo l r ∧ Set.Ioo l r ⊆ S := by
-  -- Choose interior bounds outside the smaller and larger of the two points.
-  have hMin : min x y ∈ S := (min_choice x y).elim (·.symm ▸ hx) (·.symm ▸ hy)
-  have hMax : max x y ∈ S := (max_choice x y).elim (·.symm ▸ hx) (·.symm ▸ hy)
-  obtain ⟨a, _, ha, hsub₁⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hS.mem_nhds hMin)
-  obtain ⟨_, b, hb, hsub₂⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hS.mem_nhds hMax)
-  obtain ⟨l, hal, hl⟩ := exists_between ha.1
-  obtain ⟨r, hr, hrb⟩ := exists_between hb.2
-  refine ⟨l, r, ⟨hl.trans_le (min_le_left _ _), (le_max_left _ _).trans_lt hr⟩,
-    ⟨hl.trans_le (min_le_right _ _), (le_max_right _ _).trans_lt hr⟩, ?_⟩
-  exact Set.Ioo_subset_Icc_self.trans
-    (hOrd.out (hsub₁ ⟨hal, hl.trans ha.2⟩) (hsub₂ ⟨hb.1.trans hr, hrb⟩))
-
 /-- At most one point per gap of `A` can be moved independently
 within its corresponding image gap while retaining the prescribed images of `A`. -/
 private lemma Finset.exists_alignPointsInGaps (A T : Finset ℝ) (e : ℝ ≃o ℝ) (v : ℝ → ℝ)
@@ -539,8 +522,9 @@ private lemma Finset.exists_alignPointsInGaps (A T : Finset ℝ) (e : ℝ ≃o �
     have hEq : E '' C = e '' C := Finset.imageOrdConnectedComponentCompl_eq_of_eqOn hxA hEA
     have hv : v x ∈ E '' C := hEq.symm ▸ hImage x hxT
     have hOpenImage : IsOpen (E '' C) := E.toHomeomorph.isOpenMap C hOpen
-    obtain ⟨l, r, hxI, hvI, hI⟩ := hOpenImage.exists_Ioo_cover_pair (Set.ordConnected_image E)
-      (Set.mem_image_of_mem E hxC) hv
+    obtain ⟨l, r, hxI, hvI, hI⟩ :=
+      IsOpen.Internal.exists_Ioo_cover_pair hOpenImage (Set.ordConnected_image E)
+        (Set.mem_image_of_mem E hxC) hv
     obtain ⟨φ, hφ, hfixed⟩ := OrderIso.exists_movePointInIoo hxI hvI
     have unaltered {z : ℝ} (hz : z ∉ C) : φ (E z) = E z := by
       refine hfixed (fun hzI ↦ ?_)

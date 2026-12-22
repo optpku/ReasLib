@@ -10,14 +10,11 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionD
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter FiberBundle
 open scoped Manifold Topology ContDiff BigOperators
 open DifferentialGeometry.Tensor0SBundle
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -88,10 +85,10 @@ theorem inverseMetricSharpField_covGrad_eq_zero (g : SmoothRiemannianMetric I M)
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private theorem dualToCotangent_add' {x : M}
-    (a b : Module.Dual ℝ (TangentSpace I x)) :
-    dualToCotangent (I := I) (a + b) =
-      dualToCotangent (I := I) a + dualToCotangent (I := I) b := by
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.dualToCotangent_addC {x : M}
+    (α β : Module.Dual ℝ (TangentSpace I x)) :
+    dualToCotangent (I := I) (α + β) =
+      dualToCotangent (I := I) α + dualToCotangent (I := I) β := by
   apply cotangentToDualLinear_injective (I := I) (x := x)
   rw [map_add]
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDualLinear_apply]
@@ -189,7 +186,7 @@ theorem covGrad_inverseMetricSharpFib_cross
                 (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap)
           + inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I) D.toLinearMap) := by
-    rw [hbridge, dualToCotangent_add', map_add]
+    rw [hbridge, Analysis.Parabolic.TensorSpectral.dualToCotangent_addC, map_add]
   rw [hg₀, hpar, hsharp_split, hX, hD]
   abel
 

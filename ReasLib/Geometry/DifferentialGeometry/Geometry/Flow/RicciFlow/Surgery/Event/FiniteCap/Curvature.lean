@@ -89,12 +89,12 @@ theorem exists_uniform_metricCutCapEvent_curvature_preserving :
         (finiteCapRetained_discarded_compactSpace transitionEnd_pos hδ f hf hdisj R).2
       ∃ hrec : ∀ b : Bidx, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹,
       ∃ d : ∀ b : Bidx, normalizedDatum L.metric
-        ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
+        ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (m + 4),
       ∃ hmap : ∀ b : Bidx, (d b).map =
-        (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b),
+        (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b),
       ∃ hside : ∀ b : Bidx, (d b).retainedSide = true,
       ∃ w : ∀ b : Bidx, CanonicalStaticInsertionWitness (d b) A hA D m ε,
-        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+        (∀ b : Bidx, |metricScalarAt L.metric ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
           metricScalarAt L.metric (x₀ b.val.1) - 1| ≤ c * precision b.val.1) ∧
         (∀ b : Bidx, StaticInsertionAdditionalProperties C (w b)) ∧
       ∃ (oQ : SmoothOrientation ThreeModel Q) (oRet : SmoothOrientation ThreeModel Ret)

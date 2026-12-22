@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Analysis.Normed.Operator.Rank
 import ReasLib.Geometry.DifferentialGeometry.Bundle.RightInverse
 
 noncomputable section
@@ -15,11 +16,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F]
 
-private theorem finrank_dual (E : Type*) [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
-    Module.finrank ℝ E = Module.finrank ℝ (E →L[ℝ] ℝ) :=
-  Subspace.dual_finrank_eq.symm.trans LinearMap.toContinuousLinearMap.finrank_eq
-
 private theorem invertible_of_injective {A : E →L[ℝ] F}
     (hinj : Function.Injective A) (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
     A.IsInvertible := by
@@ -29,7 +25,7 @@ private theorem invertible_of_injective {A : E →L[ℝ] F}
 
 private theorem metric_invertible (G : E →L[ℝ] E →L[ℝ] ℝ)
     (hpos : ∀ v : E, v ≠ 0 → 0 < G v v) : G.IsInvertible := by
-  apply invertible_of_injective _ (finrank_dual E)
+  apply invertible_of_injective _ (ContinuousLinearMap.Internal.finrank_eq_real_dual E)
   apply (LinearMap.ker_eq_bot).mp
   apply LinearMap.ker_eq_bot'.mpr
   intro v hv
@@ -47,7 +43,7 @@ private theorem normal_operator_invertible (G : E →L[ℝ] E →L[ℝ] ℝ)
     (A : E →L[ℝ] F) (hsurj : Function.Surjective A) :
     (A.comp (G.inverse.comp (transpose A))).IsInvertible := by
   have hG := metric_invertible G hpos
-  apply invertible_of_injective _ (finrank_dual F).symm
+  apply invertible_of_injective _ (ContinuousLinearMap.Internal.finrank_eq_real_dual F).symm
   apply (LinearMap.ker_eq_bot).mp
   apply LinearMap.ker_eq_bot'.mpr
   intro ξ hξ

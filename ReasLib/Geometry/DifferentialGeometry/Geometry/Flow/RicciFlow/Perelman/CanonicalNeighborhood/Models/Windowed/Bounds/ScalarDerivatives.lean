@@ -10,7 +10,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.GoodPointDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Estimates.CurvatureBounds
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
@@ -30,11 +29,9 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-
 def windowedGoodPointConstant (K : ℝ) : ℝ :=
   max (9 * |windowedShiConstant K 1|)
     (3 ^ 6 * |windowedShiConstant K 2| + 2 * 3 ^ 4 * windowedShiConstant K 0 ^ 2) + 1
-
 
 theorem windowedGoodPointConstant_pos (K : ℝ) : 0 < windowedGoodPointConstant K := by
   have hh := le_max_left (9 * |windowedShiConstant K 1|)
@@ -49,7 +46,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance goodPointC1 : IsManifold I3 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 theorem WindowedModelWitness.scalar_gradient_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -95,7 +91,6 @@ theorem WindowedModelWitness.scalar_gradient_bound
         (Real.sqrt_nonneg _)
     _ = _ := by ring
 
-
 theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t) (heps4 : eps ≤ 1 / 4) (hK : 0 ≤ K)
@@ -113,7 +108,7 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
   have hd := (scalar_curvature_evolution P hP ⟨r, hreg⟩ x).hasDerivAt
     ((parabolicInterval D t (S.scalar t x) W.time_mem).regular_mem_nhds hreg)
   have h2 := W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 2 hr
-  have h0 := le_sq_of_sqrt_le (normSq0S_nonneg (I := I3) _ _ _ _)
+  have h0 := DifferentialGeometry.Analysis.le_sq_of_sqrt_le (normSq0S_nonneg (I := I3) _ _ _ _)
     (W.normalized_interior_curvature_derivative_bound hS heps4 hK hregular hmodel 0 hr)
   have hlap := abs_laplacian_scalar_le_second_curvature P r x
   have hric := ricciSq_le_rm04 (I := I3) (P.base.metric r) (P.base.metric r) x
@@ -138,7 +133,6 @@ theorem WindowedModelWitness.normalized_interior_scalar_derivative_bound
     _ ≤ windowedGoodPointConstant K := by
       dsimp [windowedGoodPointConstant]
       linarith
-
 
 theorem WindowedModelWitness.scalar_left_derivative_bound
     (hS : IsSolutionOn S) {eps kappa K : ℝ} {x : M} {t : ℝ}
@@ -188,7 +182,6 @@ theorem WindowedModelWitness.scalar_left_derivative_bound
   rw [hc] at hh
   simpa only [mul_comm] using hh
 
-
 theorem good_point_derivatives_of_modelCurvatureBound
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
@@ -219,7 +212,6 @@ theorem good_point_derivatives_of_modelCurvatureBound
   exact ⟨fun v => W.scalar_gradient_bound hS heps hK hwindow hmodel' v,
     W.scalar_left_derivative_bound hS heps hK hwindow hmodel'⟩
 
-
 theorem good_point_derivatives_closed_interval
     {kappa : ℝ} (hmod : ModelCurvatureBoundNearBase.{u, 0, 0} I3 kappa) :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧
@@ -238,7 +230,6 @@ theorem good_point_derivatives_closed_interval
   intro M _ _ _ _ _ a b hab S hS
   exact hbound M (RealTimeInterval.closed a b hab) S hS
     (by simp only [RealTimeInterval.closed, interior_Icc, Subset.rfl])
-
 
 theorem exists_windowedModelWitness_scalar_derivative_bounds :
     ∃ C : ℝ, 0 < C ∧
@@ -265,7 +256,6 @@ theorem exists_windowedModelWitness_scalar_derivative_bounds :
     exact hmodel kappa W.model W.model_ancient W.model_scalar_base 2 y hy s hs.2
   exact ⟨fun v => W.scalar_gradient_bound hS heps (Real.sqrt_nonneg _) hregular hbound v,
     W.scalar_left_derivative_bound hS heps (Real.sqrt_nonneg _) hregular hbound⟩
-
 
 theorem canonical_neighborhood_good_point_derivatives {kappa : ℝ} :
     ∃ epsStar C : ℝ, 0 < epsStar ∧ 0 < C ∧

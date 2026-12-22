@@ -26,6 +26,7 @@ import ReasLib.Optimization.FeasibleRegion
 import all ReasLib.Optimization.LinearProgramming
 import ReasLib.Optimization.LinearProgramming.Duality
 import ReasLib.Set.FunctionLaws
+import all ReasLib.Analysis.Convex.ProjectionCone
 
 /-!
 # Benders cuts for linear subproblems
@@ -510,18 +511,6 @@ lemma Benders.Affine.projectionSet_subset_feasibilityCutSet_of_extremeRays
   intro j
   exact hx_all (r j) ((hrays.1 j).mem)
 
-/-- The row `-e_i` evaluates a vector `u` to `-u_i`. -/
-private lemma Benders.negSingleDotProduct_eq_neg
-    (u : Fin m → ℝ)
-    (i : Fin m) :
-    (fun j ↦ -Pi.single i (1 : ℝ) j) ⬝ᵥ u = -u i := by
-  -- Only the `i`th coordinate survives in the dot product against the negated singleton row.
-  rw [dotProduct, Finset.sum_eq_single i]
-  · simp
-  · intro j _ hji
-    simp [hji]
-  · simp
-
 /-- The Benders dual cone is closed under nonnegative scaling. -/
 lemma Benders.smul_mem_dualCone
     (G : Matrix (Fin m) (Fin p) ℝ)
@@ -578,7 +567,7 @@ lemma Benders.dualCone_isPolyhedralCone
           (M *ᵥ u) (Fin.castAdd m j) = ((-Gᵀ) *ᵥ u) j := by
             simp [M, Matrix.mulVec, Fin.addCases_left]
           _ = -((u ᵥ* G) j) := by
-            simpa [Matrix.neg_mulVec, Matrix.mulVec_transpose]
+            simp [Matrix.neg_mulVec, Matrix.mulVec_transpose]
       rw [hrow]
       exact neg_nonpos.mpr hj
     · intro i
@@ -588,7 +577,7 @@ lemma Benders.dualCone_isPolyhedralCone
           (M *ᵥ u) (Fin.natAdd p i)
               = (fun j ↦ -Pi.single i (1 : ℝ) j) ⬝ᵥ u := by
                   simp [M, Matrix.mulVec, Fin.addCases_right]
-          _ = -u i := Benders.negSingleDotProduct_eq_neg u i
+          _ = -u i := Matrix.neg_single_one_dotProduct u i
       rw [hrow]
       exact neg_nonpos.mpr (hu_nonneg i)
   · intro hu
@@ -601,7 +590,7 @@ lemma Benders.dualCone_isPolyhedralCone
           (M *ᵥ u) (Fin.natAdd p i)
               = (fun j ↦ -Pi.single i (1 : ℝ) j) ⬝ᵥ u := by
                   simp [M, Matrix.mulVec, Fin.addCases_right]
-          _ = -u i := Benders.negSingleDotProduct_eq_neg u i
+          _ = -u i := Matrix.neg_single_one_dotProduct u i
       rw [hrow] at hi
       exact neg_nonpos.mp hi
     · intro j
@@ -612,7 +601,7 @@ lemma Benders.dualCone_isPolyhedralCone
           (M *ᵥ u) (Fin.castAdd m j) = ((-Gᵀ) *ᵥ u) j := by
             simp [M, Matrix.mulVec, Fin.addCases_left]
           _ = -((u ᵥ* G) j) := by
-            simpa [Matrix.neg_mulVec, Matrix.mulVec_transpose]
+            simp [Matrix.neg_mulVec, Matrix.mulVec_transpose]
       rw [hrow] at hj
       exact neg_nonpos.mp hj
 
@@ -697,7 +686,7 @@ private lemma Benders.zero_mem_extremePoints_dualCone
     have hβz_zero : β' * z i = 0 := by
       simpa using hcoord
     exact (mul_eq_zero.mp hβz_zero).resolve_left hβ_pos.ne'
-  simpa [hy_zero, hz_zero]
+  simp [hy_zero]
 
 /-- Every extreme point of the Benders dual cone is the origin. -/
 private lemma Benders.extremePoint_eq_zero_of_mem_dualCone
@@ -1258,8 +1247,7 @@ private lemma Benders.stackedDualObjectiveValues_eq_dualPolyhedronImage
       -- The lower block of the right-hand side is zero, so only the `v` block contributes.
       calc
         w ⬝ᵥ stackedb = (w ∘ finSumFinEquiv) ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := by
-          simpa [wRaw, stackedb, Function.comp] using
-            (comp_equiv_symm_dotProduct w (Sum.elim rhs (fun _ ↦ 0)) finSumFinEquiv.symm).symm
+          simp [stackedb]
         _ = wRaw ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := by rw [hwComp]
         _ = (Sum.elim v μ) ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := by rw [hwRaw_split.symm]
         _ = v ⬝ᵥ rhs + μ ⬝ᵥ (fun _ ↦ 0) := by rw [sumElim_dotProduct_sumElim]
@@ -1328,8 +1316,7 @@ private lemma Benders.stackedDualObjectiveValues_eq_dualPolyhedronImage
         simp [w, wRaw]
       calc
         w ⬝ᵥ stackedb = (w ∘ finSumFinEquiv) ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := by
-          simpa [w, wRaw, stackedb, Function.comp] using
-            (comp_equiv_symm_dotProduct w (Sum.elim rhs (fun _ ↦ 0)) finSumFinEquiv.symm).symm
+          simp [w, wRaw, stackedb]
         _ = wRaw ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := by rw [hwComp]
         _ = (Sum.elim v μ) ⬝ᵥ Sum.elim rhs (fun _ ↦ 0) := rfl
         _ = v ⬝ᵥ rhs + μ ⬝ᵥ (fun _ ↦ 0) := by rw [sumElim_dotProduct_sumElim]
@@ -1548,7 +1535,7 @@ lemma Benders.Affine.subproblemValue_eq_optimalityCutValue_of_extremePoints
       have hk_mem :
           u k ∈ Benders.dualPolyhedron G h :=
         (mem_extremePoints_iff_left.mp (hpoints.1 k)).1
-      simpa [hQempty] using hk_mem
+      simp [hQempty] at hk_mem
     have hOptTop : Benders.Affine.optimalityCutValue A b u x = ⊤ := by
       subst hqK_zero
       have hCuts :

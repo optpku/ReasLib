@@ -1315,7 +1315,7 @@ theorem rm13MetricSkewAt_of_leviCivita_realizes
     (rm04OutputSkewAt_of_leviCivita_realizes (I := I) g Rm04 hRm04)
 
 omit [IsManifold I 3 M] [SigmaCompactSpace M] in
-private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
+theorem oneFormThirdCovDerivCommAt_of_leviCivita
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))
     (alphaSec : OneFormSection (I := I) (M := M))
@@ -1609,28 +1609,6 @@ private theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
           (fun p : M => VectorField.mlieBracket I Xf Yf p) f x := by
     linarith
   linarith
-
-omit [IsManifold I 3 M] [SigmaCompactSpace M] in
-theorem oneFormThirdCovDerivCommAt_of_leviCivita
-    (g : SmoothRiemannianMetric I M)
-    (Rm13 : Tensor13Section (I := I) (M := M))
-    (alphaSec : OneFormSection (I := I) (M := M))
-    (nablaAlphaSec : TwoTensorSection (I := I) (M := M))
-    {x : M}
-    (alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x)
-    (nabla2Alpha :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (hRm13 : rm13RealizesConnection (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) Rm13)
-    (halpha : alphaSec x = alpha)
-    (hnabla2 : Nabla2OneFormRealizesAt (I := I)
-      (leviCivitaConnectionOfMetric (I := I) g) alphaSec nablaAlphaSec x
-      nabla2Alpha) :
-    OneFormThirdCovDerivCommAt (I := I) Rm13 alpha nabla2Alpha :=
-  oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
-    (I := I) g Rm13 alphaSec nablaAlphaSec alpha nabla2Alpha hRm13
-    halpha hnabla2
 
 omit [IsManifold I 3 M] in
 omit [SigmaCompactSpace M] in

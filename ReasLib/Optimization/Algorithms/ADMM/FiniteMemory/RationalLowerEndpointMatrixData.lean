@@ -16,6 +16,7 @@ public import ReasLib.Optimization.Algorithms.ADMM.FiniteMemory.RationalMatrixAs
 /-! Exact rational matrix and interpolation weight candidates at the lower endpoints of the
 memory-eight ADMM certificate intervals `[187/100, 47/25]` and `[47/25, 377/200]`,
 and exact rational matrix candidates at the memory-two lower endpoint `3/2`.
+The interpolation weights for both memory-eight cases come from their shared tables.
 The memory-eight data at `187/100` and `47/25` include the full descent candidates. -/
 
 @[expose] public section
@@ -170,16 +171,6 @@ def literalPData : List (List ℚ) := [
 ]
 
 
-/-- The exact 9-by-9 candidate interpolation weight table for block F, with the origin first. -/
-def literalMuFData : List (List ℚ) :=
-  RationalCertificates.CaseFour.InterpolationWeights.literalMuFData
-
-
-/-- The exact 9-by-9 candidate interpolation weight table for block J, with the origin first. -/
-def literalMuJData : List (List ℚ) :=
-  RationalCertificates.CaseFour.InterpolationWeights.literalMuJData
-
-
 /-- The candidate supply matrix on ten paired coordinates. -/
 def literalQ : Matrix (Fin 10 × Fin 2) (Fin 10 × Fin 2) ℚ :=
   pairedMatrixOfRows literalQData
@@ -207,11 +198,6 @@ def literalT : Matrix (Fin 8 × Fin 2) (Fin 2) ℚ :=
 /-- The candidate terminal storage block on two scalar coordinates. -/
 def literalW : Matrix (Fin 2) (Fin 2) ℚ :=
   Computation.scalarMatrixOfRows literalWData
-
-/-- The candidate interpolation weight for the selected block, with the origin indexed by zero. -/
-def literalMu (b : Block) (i j : Option (Fin 8)) : ℚ :=
-  Computation.blockEntryOfRows literalMuFData literalMuJData b
-    (Computation.optionIndex i).val (Computation.optionIndex j).val
 
 /-- Exact rational rows of the 20-by-20 descent candidate for memory-eight ADMM
 at the lower endpoint `47/25`, in scalar coordinate order. -/

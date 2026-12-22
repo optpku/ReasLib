@@ -79,7 +79,7 @@ theorem cutsAt_iff
     cut.cutsAt S xy0 ↔ cut.validFor S ∧ cut.rhs < cut.eval xy0 := by
   constructor
   · intro hcut
-    exact ⟨hcut.valid, by simpa [MixedCut.eval] using hcut.cutsOff⟩
+    exact ⟨hcut.validOnSet, by simpa [MixedCut.eval] using hcut.strictViolation⟩
   · rintro ⟨hvalid, hcutsOff⟩
     exact isCuttingPlaneAt.ofConditions S xy0 cut.xCoeff cut.yCoeff cut.rhs hvalid <|
       by simpa [MixedCut.eval] using hcutsOff
@@ -91,7 +91,7 @@ theorem cutsAt_valid
     {xy0 : MixedRealPoint n p}
     (hcut : cut.cutsAt S xy0) :
     cut.validFor S :=
-  hcut.valid
+  hcut.validOnSet
 
 /-- A mixed cut that cuts at `xy0` is strictly violated by `xy0`. -/
 theorem cutsAt_cutsOff
@@ -100,7 +100,7 @@ theorem cutsAt_cutsOff
     {xy0 : MixedRealPoint n p}
     (hcut : cut.cutsAt S xy0) :
     cut.rhs < cut.eval xy0 := by
-  simpa [MixedCut.eval] using hcut.cutsOff
+  simpa [MixedCut.eval] using hcut.strictViolation
 
 /-- A mixed cut that cuts at `xy0` excludes `xy0` from the feasible set `S`. -/
 theorem cutsAt_not_mem

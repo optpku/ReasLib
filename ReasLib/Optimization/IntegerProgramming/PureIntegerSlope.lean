@@ -193,18 +193,11 @@ structure Problem where
   ha₂_pos : 0 < a₂
   hu_pos : 0 < u
   xStar : ℤ × ℤ
+  /-- The distinguished point is optimal for the slope-maximization problem. -/
   hxStar_opt : isOptimalPoint a₁ a₂ u xStar
   hxStar_reduced : Nat.Coprime xStar.2.natAbs xStar.1.natAbs
 
 namespace Problem
-
-/-- The distinguished point `xStar` in a `PureIntegerSlope.Problem` is optimal for the associated
-slope-maximization problem. -/
-theorem xStar_isOptimalPoint
-    (E : Problem) :
-    isOptimalPoint E.a₁ E.a₂ E.u E.xStar := by
-  -- Project the optimality certificate stored in the problem data.
-  exact E.hxStar_opt
 
 /-- The distinguished lattice point `E.xStar` attains the greatest admissible slope,
 and the absolute values of its coordinates are coprime. -/
@@ -554,7 +547,6 @@ theorem boundaryPoint_isPositiveSlopeBoundaryEndpoint
       simpa only [hcross, sub_self, mul_zero, add_zero] using hcut
     exact mem_segment_zero_boundaryPoint_iff E |>.mpr
       ⟨hp₁_nonneg, hp₂_nonneg, hcross, hp₁_le⟩
-
 
 /-- The real point at first coordinate `E.u` on the ray from the origin through `E.xStar`. -/
 noncomputable def positiveSlopeEndpoint (E : Problem) : ℝ × ℝ :=

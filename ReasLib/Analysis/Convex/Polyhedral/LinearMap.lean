@@ -242,13 +242,13 @@ lemma IsPolyhedralConvexSet.translate {n : ℕ}
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    simp only [Set.mem_iInter, Set.mem_setOf_eq] at hx ⊢
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq] at hx ⊢
     intro i
     simpa only [add_dotProduct, add_comm (v ⬝ᵥ b i)] using
       add_le_add_right (hx i) (v ⬝ᵥ b i)
   · intro hy
     refine ⟨y - v, ?_, by simp⟩
-    simp only [Set.mem_iInter, Set.mem_setOf_eq] at hy ⊢
+    simp only [Set.mem_iInter, Set.mem_ofPred_eq] at hy ⊢
     intro i
     rw [sub_dotProduct, sub_le_iff_le_add]
     exact hy i

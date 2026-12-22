@@ -76,7 +76,7 @@ lemma mem_mixedConvexHull_range_iff_exists_coeffs
                   (Finset.sum_filter (s := (Finset.univ : Finset (Fin k')))
                     (p := fun u : Fin k' => ip u = i) (f := fun t : Fin k' => a' t))
         _ = ∑ t, ∑ i, (if ip t = i then a' t else 0) := by
-              simpa [Finset.sum_comm]
+              simp [Finset.sum_comm]
         _ = ∑ t, a' t := by
               refine Finset.sum_congr rfl ?_
               intro t ht
@@ -104,7 +104,7 @@ lemma mem_mixedConvexHull_range_iff_exists_coeffs
                   (p := fun u : Fin k' => ip u = i)
                   (f := fun t : Fin k' => a' t • p i))
         _ = ∑ t, ∑ i, (if ip t = i then a' t • p i else 0) := by
-              simpa [Finset.sum_comm]
+              simp [Finset.sum_comm]
         _ = ∑ t, a' t • p (ip t) := by
               refine Finset.sum_congr rfl ?_
               intro t ht
@@ -131,7 +131,7 @@ lemma mem_mixedConvexHull_range_iff_exists_coeffs
                   (p := fun u : Fin m' => id u = j)
                   (f := fun t : Fin m' => b' t • d j))
         _ = ∑ t, ∑ j, (if id t = j then b' t • d j else 0) := by
-              simpa [Finset.sum_comm]
+              simp [Finset.sum_comm]
         _ = ∑ t, b' t • d (id t) := by
               refine Finset.sum_congr rfl ?_
               intro t ht
@@ -140,12 +140,12 @@ lemma mem_mixedConvexHull_range_iff_exists_coeffs
         (∑ t, a' t • p (ip t)) = (∑ t, a' t • p' t) := by
       refine Finset.sum_congr rfl ?_
       intro t ht
-      simpa [hip t]
+      simp [hip t]
     have hsum_dirs' :
         (∑ t, b' t • d (id t)) = (∑ t, b' t • d' t) := by
       refine Finset.sum_congr rfl ?_
       intro t ht
-      simpa [hid t]
+      simp [hid t]
     refine ⟨a, b, ha_nonneg, hb_nonneg, hsum_a, ?_⟩
     calc
       y = (∑ t, a' t • p' t) + (∑ t, b' t • d' t) := hy'

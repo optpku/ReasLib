@@ -22,7 +22,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 /-- The actual intersection of the two pole complements is homotopy
  equivalent to the unit sphere in the pole's orthogonal hyperplane. -/
 def spherePoleIntersectionHomotopyEquiv (v : sphere (0 : E) 1) :
-    subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ ≃ₕ
+    Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ ≃ₕ
       sphere (0 : (ℝ ∙ ((-v : sphere (0 : E) 1) : E))ᗮ) 1 :=
   (sphereDoublePunctureHomeomorph v).toHomotopyEquiv.trans
     (puncturedSpaceSphereHomotopyEquiv _)
@@ -45,7 +45,7 @@ def integralSphereHomologyOneKernelEquiv [PathConnectedSpace (sphere (0 : E) 1)]
     (v : sphere (0 : E) 1) :
     integralSingularHomology 1 (sphere (0 : E) 1) ≃ₗ[ℤ]
       LinearMap.ker (integralSingularHomologyMap 0
-        (singularSubspaceInclusion (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ))) := by
+        (singularSubspaceInclusion (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ))) := by
   letI := spherePuncture_contractible v
   letI := spherePuncture_contractible (-v)
   exact integralHomologyOneContractibleCoverEquiv {v}ᶜ {-v}ᶜ

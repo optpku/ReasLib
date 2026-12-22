@@ -216,7 +216,7 @@ theorem upperSpliceBoundary_union_lowerSpliceBoundary :
 
 theorem mk_mem_upperSpliceBoundary {x y : ℝ} (hx : -1 ≤ x) (hx' : x ≤ 1) (hy : 0 ≤ y)
     (hy' : y ≤ 1) (h : x = -1 ∨ x = 1 ∨ y = 1) : (x, y) ∈ upperSpliceBoundary := by
-  refine ⟨⟨mem_spliceSquare.mpr ⟨⟨hx, hx'⟩, ⟨by linarith, hy'⟩⟩, ?_⟩, hy⟩
+  refine ⟨⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨hx, hx'⟩, ⟨by linarith, hy'⟩⟩, ?_⟩, hy⟩
   rcases h with h | h | h
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
@@ -224,7 +224,7 @@ theorem mk_mem_upperSpliceBoundary {x y : ℝ} (hx : -1 ≤ x) (hx' : x ≤ 1) (
 
 theorem mk_mem_lowerSpliceBoundary {x y : ℝ} (hx : -1 ≤ x) (hx' : x ≤ 1) (hy : -1 ≤ y)
     (hy' : y ≤ 0) (h : x = -1 ∨ x = 1 ∨ y = -1) : (x, y) ∈ lowerSpliceBoundary := by
-  refine ⟨⟨mem_spliceSquare.mpr ⟨⟨hx, hx'⟩, ⟨hy, by linarith⟩⟩, ?_⟩, hy'⟩
+  refine ⟨⟨Set.mem_symmetricUnitSquare.mpr ⟨⟨hx, hx'⟩, ⟨hy, by linarith⟩⟩, ?_⟩, hy'⟩
   rcases h with h | h | h
   · exact Or.inl h
   · exact Or.inr (Or.inl h)
@@ -410,7 +410,7 @@ theorem bijOn_upperSpliceArc : BijOn upperSpliceArc (Icc (0 : ℝ) 1) upperSplic
       rcases upperSpliceArc_cases s with ⟨-, es⟩ | ⟨-, -, es⟩ | ⟨-, es⟩ <;>
       rw [et, es, Prod.mk.injEq] at hts <;> obtain ⟨u1, u2⟩ := hts <;> linarith
   · rintro p ⟨hb, h0⟩
-    obtain ⟨⟨hx1, hx2⟩, hy1, hy2⟩ := mem_spliceSquare.mp hb.1
+    obtain ⟨⟨hx1, hx2⟩, hy1, hy2⟩ := Set.mem_symmetricUnitSquare.mp hb.1
     rcases hb.2 with h | h | h | h
     · refine ⟨1 - p.2 / 4, ⟨by linarith, by linarith⟩, ?_⟩
       rw [upperSpliceArc_of_ge (by linarith), Prod.ext_iff]
@@ -447,7 +447,7 @@ theorem bijOn_lowerSpliceArc : BijOn lowerSpliceArc (Icc (0 : ℝ) 1) lowerSplic
       rcases lowerSpliceArc_cases s with ⟨-, es⟩ | ⟨-, -, es⟩ | ⟨-, es⟩ <;>
       rw [et, es, Prod.mk.injEq] at hts <;> obtain ⟨u1, u2⟩ := hts <;> linarith
   · rintro p ⟨hb, h0⟩
-    obtain ⟨⟨hx1, hx2⟩, hy1, hy2⟩ := mem_spliceSquare.mp hb.1
+    obtain ⟨⟨hx1, hx2⟩, hy1, hy2⟩ := Set.mem_symmetricUnitSquare.mp hb.1
     rcases hb.2 with h | h | h | h
     · refine ⟨1 + p.2 / 4, ⟨by linarith, by linarith⟩, ?_⟩
       rw [lowerSpliceArc_of_ge (by linarith), Prod.ext_iff]
@@ -498,9 +498,9 @@ theorem not_isPLCirclePositive_spliceSquareBoundary_swap :
   rw [upperSpliceArc_zero] at h0
   rw [upperSpliceArc_one] at hhalf
   have hup : ((0 : ℝ), (1 : ℝ)) ∈ upperSpliceBoundary :=
-    ⟨⟨mem_spliceSquare.mpr (by norm_num), Or.inr (Or.inr (Or.inr rfl))⟩, by norm_num⟩
+    ⟨⟨Set.mem_symmetricUnitSquare.mpr (by norm_num), Or.inr (Or.inr (Or.inr rfl))⟩, by norm_num⟩
   have hdown : ((0 : ℝ), (-1 : ℝ)) ∈ spliceSquareBoundary :=
-    ⟨mem_spliceSquare.mpr (by norm_num), Or.inr (Or.inr (Or.inl rfl))⟩
+    ⟨Set.mem_symmetricUnitSquare.mpr (by norm_num), Or.inr (Or.inr (Or.inl rfl))⟩
   obtain ⟨θ, ⟨b, hb, rfl⟩, hgb1⟩ := hA.symm.subset hup
   obtain ⟨η, -, hgd⟩ := hgb.surjOn hdown
   obtain ⟨d, hd, rfl⟩ := exists_lift_mem_Ico η
@@ -541,7 +541,7 @@ theorem not_isPLCirclePositive_spliceSquareBoundary_swap :
     hconf (by rw [Prod.swap_swap])
 
 theorem isPLHomeomorphOn_swap_spliceSquare :
-    IsPLHomeomorphOn Prod.swap spliceSquare spliceSquare :=
+    IsPLHomeomorphOn Prod.swap Set.symmetricUnitSquare Set.symmetricUnitSquare :=
   isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_spliceSquare.isPolyhedron
     (isPiecewiseAffineOn_of_affine_of_isHPolytope
       ((LinearMap.snd ℝ ℝ ℝ).prod (LinearMap.fst ℝ ℝ ℝ)).toAffineMap isHPolytope_spliceSquare)
@@ -551,7 +551,7 @@ theorem isPLHomeomorphOn_swap_spliceSquare :
 theorem not_isCylindricalDiagram_swap_of_isOrientable {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] {f : (ℝ × ℝ) × ℝ → F}
     (D : Geometry.SimplicialComplex ℝ (ℝ × ℝ)) (M : Geometry.SimplicialComplex ℝ F)
-    [Finite D.faces] [Finite M.faces] (hD : D.space = spliceSquare)
+    [Finite D.faces] [Finite M.faces] (hD : D.space = Set.symmetricUnitSquare)
     (hM : IsCombinatorialManifoldWithBoundary 3 M) (hor : IsOrientable 3 M)
     (hf : IsCylindricalDiagram f D.space M.space)
     (hfu : ∀ x ∈ D.space, f (x, 0) = f (Prod.swap x, 1)) : False := by

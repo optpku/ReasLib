@@ -48,7 +48,7 @@ theorem of_bijective_localRingHom
     Algebra.QuasiFiniteAt R q := by
   -- Local instance justification (proof-local temporary data): the algebra action is induced by
   -- the explicit local-ring map whose bijectivity is assumed in `hlocal`.
-  letI : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
+  let : Algebra (Localization.AtPrime p) (Localization.AtPrime q) :=
     (Localization.localRingHom p q (algebraMap R S) hq.over).toAlgebra
   have hlocal' :
       Function.Bijective

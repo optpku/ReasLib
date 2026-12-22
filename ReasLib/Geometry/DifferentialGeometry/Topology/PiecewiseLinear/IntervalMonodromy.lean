@@ -32,7 +32,7 @@ private theorem endpoints_of_continuousOn_bijOn_Icc {u : ℝ → ℝ}
     rw [hus] at hright
     exact Or.inr ⟨le_antisymm hu0.2 hleft, le_antisymm hright hu1.1⟩
 
-private theorem isPLHomeomorphOn_one_sub :
+theorem isPLHomeomorphOn_one_sub_Icc :
     IsPLHomeomorphOn (fun x : ℝ => 1 - x) (Icc 0 1) (Icc 0 1) := by
   refine isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn isHPolytope_Icc.isPolyhedron
     (isPiecewiseAffineOn_of_affine_of_isHPolytope
@@ -53,7 +53,7 @@ theorem IsCylindricalDiagram.exists_isPLHomeomorphOn_mobiusComplex_of_reversing_
     (hfu : ∀ x ∈ Icc 0 1, f (x, 0) = f (u x, 1)) (hu0 : u 0 = 1) (hu1 : u 1 = 0) :
     ∃ j : (Fin 5 → ℝ) → E, IsPLHomeomorphOn j mobiusComplex.space S := by
   let w := u ∘ fun x : ℝ => 1 - x
-  have hw : IsPLHomeomorphOn w (Icc 0 1) (Icc 0 1) := isPLHomeomorphOn_one_sub.trans hu
+  have hw : IsPLHomeomorphOn w (Icc 0 1) (Icc 0 1) := isPLHomeomorphOn_one_sub_Icc.trans hu
   have hw0 : w 0 = 0 := by simpa only [w, Function.comp_apply, sub_zero] using hu1
   have hw1 : w 1 = 1 := by simpa only [w, Function.comp_apply, sub_self] using hu0
   obtain ⟨Ψ, hΨ, hΨ0, hΨ1, _, _⟩ :=

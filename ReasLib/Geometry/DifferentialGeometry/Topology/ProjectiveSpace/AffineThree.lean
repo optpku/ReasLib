@@ -21,8 +21,7 @@ open private realProjectiveThreeSplit realProjectiveThreeScalarLine
   realProjectiveThreeScalarLine_smul
   from ReasLib.Geometry.DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
+attribute [local instance] DifferentialGeometry.projectiveThreeFinrankFact
 
 private def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
     EuclideanSpace Real (Fin 4) :=

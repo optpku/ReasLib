@@ -40,18 +40,18 @@ variable (𝒪 : Sheaf J CommRingCat.{w})
 along the identity of its underlying ring presheaf. -/
 noncomputable abbrev moduleSheafificationRightAdjoint :
     ringedSiteModuleCategory.{u, v, z, w} J 𝒪 ⥤
-      PresheafOfModules.{z} (ringSheaf J 𝒪).obj :=
-  SheafOfModules.forget.{z} (ringSheaf J 𝒪) ⋙
-    PresheafOfModules.restrictScalars.{z} (𝟙 (ringSheaf J 𝒪).obj)
+      PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj :=
+  SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪) ⋙
+    PresheafOfModules.restrictScalars.{z} (𝟙 (Sheaf.ringSheafOfComm 𝒪).obj)
 
 /-- The canonical adjunction from module presheaves over a fixed ring sheaf to module sheaves. -/
 noncomputable abbrev moduleSheafificationAdjunction :
     moduleSheafification 𝒪 ⊣ moduleSheafificationRightAdjoint 𝒪 :=
-  PresheafOfModules.sheafificationAdjunction.{z} (𝟙 (ringSheaf J 𝒪).obj)
+  PresheafOfModules.sheafificationAdjunction.{z} (𝟙 (Sheaf.ringSheafOfComm 𝒪).obj)
 
 /-- The unit of the fixed-ring module-sheafification adjunction. -/
 noncomputable abbrev moduleSheafificationUnit :
-    𝟭 (PresheafOfModules.{z} (ringSheaf J 𝒪).obj) ⟶
+    𝟭 (PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj) ⟶
       moduleSheafification 𝒪 ⋙ moduleSheafificationRightAdjoint 𝒪 :=
   (moduleSheafificationAdjunction 𝒪).unit
 
@@ -150,18 +150,18 @@ namespace ValRestriction
 scalars along the identity of the underlying ring presheaf. -/
 @[stacks 03L6 "underlying presheaf identity restriction"]
 noncomputable def natIso :
-    SheafOfModules.forget.{z} (ringSheaf J 𝒪) ≅
+    SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪) ≅
       moduleSheafificationRightAdjoint 𝒪 :=
-  (SheafOfModules.forget.{z} (ringSheaf J 𝒪)).rightUnitor.symm ≪≫
+  (SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪)).rightUnitor.symm ≪≫
     Functor.isoWhiskerLeft
-      (SheafOfModules.forget.{z} (ringSheaf J 𝒪))
-      (PresheafOfModules.Restriction.idIso (ringSheaf J 𝒪).obj)
+      (SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪))
+      (PresheafOfModules.Restriction.idIso (Sheaf.ringSheafOfComm 𝒪).obj)
 
 /-- The forward natural transformation from the ordinary underlying module presheaf to its
 identity-restricted presentation. -/
 @[stacks 03L6 "underlying presheaf identity-restriction comparison"]
 noncomputable def natTrans :
-    SheafOfModules.forget.{z} (ringSheaf J 𝒪) ⟶
+    SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪) ⟶
       moduleSheafificationRightAdjoint 𝒪 :=
   (natIso 𝒪).hom
 
@@ -170,7 +170,7 @@ ordinary underlying module presheaf. -/
 @[stacks 03L6 "inverse underlying presheaf identity-restriction comparison"]
 noncomputable def natTransInv :
     moduleSheafificationRightAdjoint 𝒪 ⟶
-      SheafOfModules.forget.{z} (ringSheaf J 𝒪) :=
+      SheafOfModules.forget.{z} (Sheaf.ringSheafOfComm 𝒪) :=
   (natIso 𝒪).inv
 
 /-- Naturality of the underlying-presheaf identity-restriction comparison. -/
@@ -259,7 +259,7 @@ end ValRestriction
 ordinary underlying module presheaf of the target sheaf. -/
 @[stacks 03L6 "hom equivalence for module sheafification"]
 noncomputable def moduleSheafificationHomEquiv
-    (P : PresheafOfModules.{z} (ringSheaf J 𝒪).obj)
+    (P : PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj)
     (H : ringedSiteModuleCategory.{u, v, z, w} J 𝒪) :
     ((moduleSheafification 𝒪).obj P ⟶ H) ≃ (P ⟶ H.val) :=
   ((moduleSheafificationAdjunction 𝒪).homEquiv P H).trans
@@ -268,7 +268,7 @@ noncomputable def moduleSheafificationHomEquiv
 /-- The sheafification unit, transported from the identity-restricted underlying presheaf back
 to the ordinary underlying module presheaf. -/
 noncomputable def moduleSheafificationUnitToVal
-    (ℱ : PresheafOfModules.{z} (ringSheaf J 𝒪).obj) :
+    (ℱ : PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj) :
     ℱ ⟶ ((moduleSheafification 𝒪).obj ℱ).val :=
   (moduleSheafificationUnit 𝒪).app ℱ ≫
     (valRestrictionIso 𝒪 ((moduleSheafification 𝒪).obj ℱ)).inv
@@ -284,15 +284,15 @@ noncomputable def moduleSheafificationValIso
 /-- Forgetting module structure after fixed-ring module sheafification agrees with sheafification
 of the underlying additive presheaf. -/
 noncomputable abbrev moduleSheafificationCompToSheaf :
-    moduleSheafification 𝒪 ⋙ SheafOfModules.toSheaf.{z} (ringSheaf J 𝒪) ≅
-      PresheafOfModules.toPresheaf.{z} (ringSheaf J 𝒪).obj ⋙
+    moduleSheafification 𝒪 ⋙ SheafOfModules.toSheaf.{z} (Sheaf.ringSheafOfComm 𝒪) ≅
+      PresheafOfModules.toPresheaf.{z} (Sheaf.ringSheafOfComm 𝒪).obj ⋙
         presheafToSheaf J AddCommGrpCat.{z} :=
-  PresheafOfModules.sheafificationCompToSheaf (𝟙 (ringSheaf J 𝒪).obj)
+  PresheafOfModules.sheafificationCompToSheaf (𝟙 (Sheaf.ringSheafOfComm 𝒪).obj)
 
 /-- Under strong sheafification, fixed-ring module sheafification is exact. -/
 theorem moduleSheafificationExact [HasSheafify J AddCommGrpCat.{z}] :
     exactFunctor
-      (PresheafOfModules.{z} (ringSheaf J 𝒪).obj)
+      (PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj)
       (ringedSiteModuleCategory.{u, v, z, w} J 𝒪)
       (moduleSheafification 𝒪) := by
   rw [exactFunctor_iff]

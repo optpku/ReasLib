@@ -46,6 +46,7 @@ universe u
 variable {Ω : Type u} [MeasurableSpace Ω]
 variable {P : Measure Ω} [IsProbabilityMeasure P] {X : ℕ → Ω → ℝ}
 
+omit [IsProbabilityMeasure P] in
 /-- The mixed moment attached to a finite word factors through the
 coordinate moments indexed by its multiplicities. -/
 private theorem tupleMoment_eq_prodIntegrals
@@ -74,6 +75,7 @@ private theorem tupleMoment_eq_prodIntegrals
           simpa [Xfin] using hindepFin.integral_fun_prod_comp
             (X := Xfin) hmeas hpowMeas
 
+omit [IsProbabilityMeasure P] in
 /-- If one coordinate appears exactly once in a tuple word, the
 corresponding centered mixed moment vanishes. -/
 private theorem tupleMoment_eq_zero_of_tupleMultiplicity_eq_one
@@ -89,7 +91,7 @@ private theorem tupleMoment_eq_zero_of_tupleMultiplicity_eq_one
     -- Proof comment: the singled-out coordinate has first moment `0` by identical distribution.
     calc
       ∫ ω, X i ω ^ Fin.wordHistogram u i ∂P = ∫ ω, X i ω ∂P := by
-        simpa [hi]
+        simp [hi]
       _ = ∫ ω, X 0 ω ∂P := by
         simpa using ((hident i).integral_eq)
       _ = 0 := h0
@@ -111,6 +113,7 @@ private theorem two_mul_card_nonzero_tupleMultiplicity_le
   exact Fin.two_mul_card_nonzero_profile_le (Fin.wordHistogram u) (Fin.sum_wordHistogram u)
     h_no_one
 
+omit [IsProbabilityMeasure P] in
 /-- A profile-indexed mixed moment factors into the product of the
 coordinate moments. -/
 private theorem profileMoment_eq_prodCoordinateMoments
@@ -132,6 +135,7 @@ private theorem profileMoment_eq_prodCoordinateMoments
   simpa [Xfin] using hindepFin.integral_fun_prod_comp
     (X := Xfin) hmeas hpowMeas
 
+omit [IsProbabilityMeasure P] in
 /-- If a profile has a coordinate with exponent `1`, then the
 corresponding mixed moment vanishes because the common mean is `0`. -/
 private theorem profileMoment_eq_zero_of_hasExponentOne
@@ -147,7 +151,7 @@ private theorem profileMoment_eq_zero_of_hasExponentOne
     -- the singled-out coordinate.
     calc
       ∫ ω, X i ω ^ a i ∂P = ∫ ω, X i ω ∂P := by
-        simpa [hi]
+        simp [hi]
       _ = ∫ ω, X 0 ω ∂P := by
         simpa using (hident i).integral_eq
       _ = 0 := h0
@@ -185,8 +189,7 @@ private theorem pairProfileMoment_eq_secondMoment_pow
               · simp [Fin.pairProfile, hi_mem]
               · simp [Fin.pairProfile, hi_mem]
       _ = Finset.prod s (fun i ↦ ∫ ω, X i ω ^ 2 ∂P) := by
-            simpa using
-              (Finset.prod_ite_mem (s := s) (f := fun i : Fin n ↦ ∫ ω, X i ω ^ 2 ∂P))
+            simp
   have hconst :
       ∀ i ∈ s, ∫ ω, X i ω ^ 2 ∂P = ∫ ω, X 0 ω ^ 2 ∂P := by
     intro i hi
@@ -225,7 +228,7 @@ private theorem pairProfilesContribution_eq_chooseMainTerm
     rw [Fin.multinomial_pairProfile hsA,
       pairProfileMoment_eq_secondMoment_pow (X := X) (P := P) hindep hident hsA]
   have hcard : A.card = n.choose k := by
-    simpa [A] using (Finset.card_powersetCard k (Finset.univ : Finset (Fin n)))
+    simp [A]
   have hsum :
       Finset.sum A (fun s ↦
         (Nat.multinomial (Finset.univ : Finset (Fin n)) (Fin.pairProfile s) : ℝ) *
@@ -388,9 +391,7 @@ private theorem absTupleMoment_le_degreeEnvelope
                     exact hi_mem (by simp [s, hne])
                   simp [hi_mem, hi0]
       _ = Finset.prod s (fun i ↦ |∫ ω, X i ω ^ Fin.wordHistogram u i ∂P|) := by
-            simpa using
-              (Finset.prod_ite_mem
-                (s := s) (f := fun i : Fin n ↦ |∫ ω, X i ω ^ Fin.wordHistogram u i ∂P|))
+            simp
   have hcoord_bound :
       ∀ i ∈ s, |∫ ω, X i ω ^ Fin.wordHistogram u i ∂P| ≤
         degreeMomentEnvelope (X := X) (P := P) m := by
@@ -415,7 +416,7 @@ private theorem absTupleMoment_le_degreeEnvelope
       | @insert a t ha ih =>
           have ht_sub : t ⊆ s := by
             intro i hi
-            exact ht (by simp [hi, ha])
+            exact ht (by simp [hi])
           have ha_mem : a ∈ s := ht (by simp [ha])
           have hfa_le : f a ≤ E := by
             simpa [f, E] using hcoord_bound a ha_mem
@@ -537,6 +538,7 @@ private theorem monomialAbs_le_sumAbsPow_of_sum_eq
     _ ≤ ∑ i : Fin n, ((a i : ℝ) / m) * |z i| ^ m := hgeom
     _ ≤ ∑ i : Fin n, |z i| ^ m := hright
 
+omit [IsProbabilityMeasure P] in
 /-- A tuple-word product of positive length is integrable once the
 common absolute moment of the same degree is integrable. -/
 private theorem integrable_tupleWordProduct_of_positive
@@ -645,7 +647,7 @@ theorem exists_odd_moment_bounds_of_iid_centered
         -- whole mixed moment vanishes.
         exact tupleMoment_eq_zero_of_tupleMultiplicity_eq_one
           (X := X) (P := P) hindep hident h0 u hi
-      simp [E, hu, hzero, hE_nonneg]
+      simp [E, hu, hzero]
   have hintegrable :
       ∀ u ∈ (Finset.univ : Finset (Fin m → Fin n)),
         Integrable (fun ω ↦ ∏ j : Fin m, X (u j) ω) P := by
@@ -697,6 +699,7 @@ theorem exists_odd_moment_bounds_of_iid_centered
             ring
   simpa [m] using hmain
 
+omit [IsProbabilityMeasure P] in
 /-- A profile-indexed product of positive total degree is integrable
 once the common absolute moment of the same degree is integrable. -/
 private theorem integrable_profileProduct_of_positive
@@ -773,8 +776,7 @@ private theorem absProfileMoment_le_degreeEnvelope
                   exact hi_mem (by simp [s, hne])
                 simp [hi_mem, hi0]
       _ = Finset.prod s (fun i ↦ |∫ ω, X i ω ^ a i ∂P|) := by
-            simpa using
-              (Finset.prod_ite_mem (s := s) (f := fun i : Fin n ↦ |∫ ω, X i ω ^ a i ∂P|))
+            simp
   have hcoord_bound :
       ∀ i ∈ s, |∫ ω, X i ω ^ a i ∂P| ≤ degreeMomentEnvelope (X := X) (P := P) m := by
     intro i hi
@@ -798,7 +800,7 @@ private theorem absProfileMoment_le_degreeEnvelope
       | @insert b t hb ih =>
           have ht_sub : t ⊆ s := by
             intro i hi
-            exact ht (by simp [hi, hb])
+            exact ht (by simp [hi])
           have hb_mem : b ∈ s := ht (by simp [hb])
           have hfb_le : f b ≤ E := by
             simpa [f, E] using hcoord_bound b hb_mem
@@ -964,7 +966,7 @@ theorem exists_even_moment_expansion_bounds_of_iid_centered
     refine Finset.sum_eq_zero ?_
     intro a ha
     rcases (Finset.mem_filter.mp ha).2 with ⟨i, hi⟩
-    simp [summand, profileMoment_eq_zero_of_hasExponentOne
+    simp [profileMoment_eq_zero_of_hasExponentOne
       (X := X) (P := P) hindep hident h0 (a := a) hi]
   have hsplitNoOne :
       Finset.sum A summand = Finset.sum (A.filter noOne) summand := by

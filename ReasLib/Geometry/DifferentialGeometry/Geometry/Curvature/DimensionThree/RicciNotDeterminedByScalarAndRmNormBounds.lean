@@ -38,11 +38,6 @@ theorem standardScalar3_standardRmDiag3_roundSphere :
   rw [standardScalar3_standardRmDiag3]
   norm_num
 
-theorem standardRmNormSq3_standardRmDiag3_roundSphere :
-    standardRmNormSq3 (standardRmDiag3 (1 / 3) (1 / 3) (1 / 3)) = 1 / 3 := by
-  rw [standardRmNormSq3_standardRmDiag3]
-  norm_num
-
 theorem standardScalar3_standardRmDiag3_saddle :
     standardScalar3 (standardRmDiag3 (1 / 5) (-(1 / 10)) (-(1 / 10))) = 0 := by
   rw [standardScalar3_standardRmDiag3]

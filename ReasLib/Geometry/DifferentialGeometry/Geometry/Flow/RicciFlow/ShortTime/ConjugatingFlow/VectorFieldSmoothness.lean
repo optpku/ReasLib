@@ -32,7 +32,6 @@ open Set Function
 omit [CompactSpace M] in
 omit [I.Boundaryless] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg h_gram0 _h_gram0 (since := "2026-12-15")]
 theorem deturck_vf_chartFrame_continuousOn
     (g_DT : ℝ → SmoothRiemannianMetric I M) (g_bg : SmoothRiemannianMetric I M)
     (T : ℝ)

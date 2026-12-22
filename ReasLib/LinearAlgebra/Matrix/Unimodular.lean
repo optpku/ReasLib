@@ -65,13 +65,6 @@ theorem IsUnimodular.width_le {A : Matrix (Fin m) (Fin n) ℤ}
     m = A.rank := hA.rank_eq.symm
     _ ≤ n := Matrix.rank_le_width A
 
-/-- Every maximal column minor of a unimodular integer matrix has determinant in
-the range of `SignType.cast`. -/
-theorem IsUnimodular.det_mem {A : Matrix (Fin m) (Fin n) ℤ}
-    (hA : A.IsUnimodular) (cols : Fin m ↪ Fin n) :
-    (A.submatrix id cols).det ∈ Set.range (SignType.cast : SignType → ℤ) := by
-  exact hA.det_submatrix_mem cols
-
 /-- For a square integer matrix, unimodularity is equivalent to having a unit determinant. -/
 theorem isUnimodular_iff_isUnit_det (A : Matrix (Fin n) (Fin n) ℤ) :
     A.IsUnimodular ↔ IsUnit A.det := by
@@ -94,7 +87,7 @@ theorem isUnimodular_iff_isUnit_det (A : Matrix (Fin n) (Fin n) ℤ) :
     have hDetMem : A.det ∈ Set.range (SignType.cast : SignType → ℤ) := by
       simpa only [Matrix.submatrix_apply, Function.Embedding.coe_refl, id_eq,
         Matrix.submatrix_id_id] using
-        hA.det_mem (Function.Embedding.refl (Fin n))
+        hA.det_submatrix_mem (Function.Embedding.refl (Fin n))
     obtain ⟨s, hs⟩ := hDetMem
     cases s with
     | zero =>

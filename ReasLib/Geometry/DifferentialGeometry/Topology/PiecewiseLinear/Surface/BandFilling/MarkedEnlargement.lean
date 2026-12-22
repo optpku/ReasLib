@@ -43,8 +43,8 @@ theorem isPLAnnulusWithEnds_collared_sheet_traces
     (hA₀ : A₀ ⊆ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)
     (hA₁ : A₁ ⊆ Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1)
     (haxis : ∀ k, g '' ({a k} ×ˢ Icc (0 : ℝ) 1) = f k '' section34MarkedAxis)
-    (hf : ∀ k, IsCylindricalDiagram (f k) spliceSquare (C k))
-    (hfends : ∀ k, ∀ z ∈ spliceSquare, f k (z, 0) = f k (z, 1))
+    (hf : ∀ k, IsCylindricalDiagram (f k) Set.symmetricUnitSquare (C k))
+    (hfends : ∀ k, ∀ z ∈ Set.symmetricUnitSquare, f k (z, 0) = f k (z, 1))
     (hCP : ∀ k, C k ⊆ P) (hCdis : Disjoint (C 0) (C 1))
     (hquad : ∀ k,
       f k '' (section34CrossingQuadrant (α k) (β k) ×ˢ Icc (0 : ℝ) 1) = C k ∩ R)

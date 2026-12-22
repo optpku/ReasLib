@@ -95,32 +95,32 @@ branch-independent Galois invariant. -/
 theorem ramificationIdxIn_dvd :
     Ideal.ramificationIdxIn (IsLocalRing.maximalIdeal A) (integralClosure A L) ∣
       Ideal.ramificationIdxIn (IsLocalRing.maximalIdeal A) (integralClosure A M) := by
-  letI : Algebra (integralClosure A L) (integralClosure A M) :=
+  let : Algebra (integralClosure A L) (integralClosure A M) :=
     algebra (A := A) (L := L) (M := M)
-  letI : IsScalarTower A (integralClosure A L) (integralClosure A M) :=
+  let : IsScalarTower A (integralClosure A L) (integralClosure A M) :=
     IsScalarTower.of_algebraMap_eq fun x =>
       ((towerMap (A := A) (L := L) (M := M)).commutes x).symm
-  letI : IsDedekindDomain (integralClosure A L) :=
+  let : IsDedekindDomain (integralClosure A L) :=
     integralClosure.isDedekindDomain A K L
-  letI : Module.IsTorsionFree (integralClosure A L) (integralClosure A M) :=
+  let : Module.IsTorsionFree (integralClosure A L) (integralClosure A M) :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (by
       intro x y h
       apply Subtype.ext
       exact (algebraMap L M).injective (congrArg Subtype.val h))
-  letI : IsFractionRing (integralClosure A L) L :=
+  let : IsFractionRing (integralClosure A L) L :=
     IsIntegralClosure.isFractionRing_of_finite_extension A K L (integralClosure A L)
-  letI : IsFractionRing (integralClosure A M) M :=
+  let : IsFractionRing (integralClosure A M) M :=
     IsIntegralClosure.isFractionRing_of_finite_extension A K M (integralClosure A M)
-  letI : IsGaloisGroup Gal(L/K) A (integralClosure A L) :=
+  let : IsGaloisGroup Gal(L/K) A (integralClosure A L) :=
     IsGaloisGroup.of_isFractionRing Gal(L/K) A (integralClosure A L) K L
-  letI : IsGaloisGroup Gal(M/K) A (integralClosure A M) :=
+  let : IsGaloisGroup Gal(M/K) A (integralClosure A M) :=
     IsGaloisGroup.of_isFractionRing Gal(M/K) A (integralClosure A M) K M
-  letI : Module.IsTorsionFree A M := Module.IsTorsionFree.trans_faithfulSMul A K M
+  let : Module.IsTorsionFree A M := Module.IsTorsionFree.trans_faithfulSMul A K M
   obtain ⟨r⟩ := (inferInstance :
     Nonempty ((IsLocalRing.maximalIdeal A).primesOver (integralClosure A M)))
   let q := r.1.under (integralClosure A L)
-  letI : r.1.LiesOver q := Ideal.over_under r.1
-  letI : q.LiesOver (IsLocalRing.maximalIdeal A) :=
+  let : r.1.LiesOver q := Ideal.over_under r.1
+  let : q.LiesOver (IsLocalRing.maximalIdeal A) :=
     Ideal.LiesOver.tower_bot r.1 q (IsLocalRing.maximalIdeal A)
   rw [Ideal.ramificationIdxIn_eq_ramificationIdx (IsLocalRing.maximalIdeal A) q Gal(L/K),
     Ideal.ramificationIdxIn_eq_ramificationIdx (IsLocalRing.maximalIdeal A) r.1 Gal(M/K)]

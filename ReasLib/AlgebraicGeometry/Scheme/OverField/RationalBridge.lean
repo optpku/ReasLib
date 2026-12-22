@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Component
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.FieldTheory.SeparableDegree
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
@@ -28,10 +29,9 @@ public import ReasLib.RingTheory.PowerSeries.Multicross
 /-!
 # Component intersections for rational bridges
 
-For an irreducible component of a scheme over a field, this module constructs the
-component with its reduced closed subscheme structure and the scheme-theoretic
-closure of its open complement. It forms their scheme-theoretic intersection
-from the sum of their ideal sheaves and gives the two canonical inclusions.
+For an irreducible component of a scheme over a field, the reduced component, the closure of
+its complement and their intersection are constructed in `SchemeOverField.Component`.
+This module records the degree condition on the section algebras of a rational bridge.
 
 The predicate `SectionDegreeTwo` expresses that the target's global sections
 form a field and that the induced algebra on the source's global sections has
@@ -49,61 +49,6 @@ universe u
 
 namespace AlgebraicGeometry
 namespace RationalBridge
-
-/-- The reduced component subscheme associated to an irreducible component. -/
-noncomputable abbrev componentScheme
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk (X.left.irreducibleComponentSubschemeι Z ≫ X.hom)
-
-/-- The open complement of the chosen reduced component. -/
-noncomputable def complement
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : X.left.Opens :=
-  closedImmersionComplement (X.left.irreducibleComponentSubschemeι Z)
-
-/-- The scheme-theoretic closure of the complement of the chosen component. -/
-noncomputable abbrev complementScheme
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk (schemeTheoreticClosureι (complement X Z) ≫ X.hom)
-
-/-- The vanishing ideal sheaf of the chosen reduced component. -/
-noncomputable def componentIdeal
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : X.left.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal (X.left.irreducibleComponentClosed Z)
-
-/-- The ideal sheaf defining the scheme-theoretic closure of the component complement. -/
-noncomputable def complementIdeal
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : X.left.IdealSheafData :=
-  schemeTheoreticClosureIdeal (complement X Z)
-
-/-- The scheme-theoretic intersection of the component with its complementary closure. -/
-noncomputable abbrev intersectionScheme
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk
-    (Scheme.IdealSheafData.inclusion
-      (le_sup_left : componentIdeal X Z ≤ componentIdeal X Z ⊔ complementIdeal X Z) ≫
-      X.left.irreducibleComponentSubschemeι Z ≫ X.hom)
-
-/-- The canonical inclusion of the intersection into the component. -/
-noncomputable def intersectionToComponent
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) :
-    (intersectionScheme X Z).left ⟶ (componentScheme X Z).left :=
-  Scheme.IdealSheafData.inclusion
-    (le_sup_left : componentIdeal X Z ≤ componentIdeal X Z ⊔ complementIdeal X Z)
-
-/-- The canonical inclusion of the intersection into the complementary closure. -/
-noncomputable def intersectionToComplement
-    {k : Type u} [Field k] (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) :
-    (intersectionScheme X Z).left ⟶ (complementScheme X Z).left :=
-  Scheme.IdealSheafData.inclusion
-    (le_sup_right : complementIdeal X Z ≤ componentIdeal X Z ⊔ complementIdeal X Z)
 
 /-- The explicit algebra on global sections induced by a scheme morphism. -/
 noncomputable abbrev sectionAlgebra
@@ -131,14 +76,6 @@ def SectionDegreeTwo.ofMap
     (base_isField : IsField (Scheme.globalSectionsRing C.left))
     (degree : sectionRank C D i = 2) : SectionDegreeTwo C D i :=
   { base_isField := base_isField, degree := degree }
-
-end RationalBridge
-
-namespace RationalBridge
-
-variable {k : Type u} [Field k] (X : SchemeOverField k) [h_proper : IsProper X.hom]
-  (h_dimension : topologicalKrullDim X.left = 1)
-  (hΓ : Function.Bijective (Scheme.Hom.globalSectionsMap X.hom))
 
 end RationalBridge
 end AlgebraicGeometry

@@ -88,8 +88,8 @@ noncomputable def tensorObj (A B : category R T) : category R T where
     (Algebra.TensorProduct.lift A.obj.hom.hom B.obj.hom.hom
       (fun _ _ ↦ Commute.all _ _)))
   property := by
-    letI : Algebra.Etale R A.obj.left := (RingHom.etale_algebraMap).mp A.property
-    letI : Algebra.Etale R B.obj.left := (RingHom.etale_algebraMap).mp B.property
+    let : Algebra.Etale R A.obj.left := (RingHom.etale_algebraMap).mp A.property
+    let : Algebra.Etale R B.obj.left := (RingHom.etale_algebraMap).mp B.property
     exact (RingHom.etale_algebraMap).mpr
       (Algebra.Etale.comp R A.obj.left (A.obj.left ⊗[R] B.obj.left))
 

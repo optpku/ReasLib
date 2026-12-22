@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -35,16 +35,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
-
-theorem controlledImage_controlledChart_symm_edist (d : normalizedDatum g x₀ δ k)
-    (p q : d.controlledImage) :
-    riemannianEDistOf d.controlledMetric (d.controlledChart.symm p) (d.controlledChart.symm q) =
-      ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀)) *
-        riemannianEDistOf (g.restrictOpen d.controlledImage) p q := by
-  rw [← DifferentialGeometry.riemannianEDistOf_pullbackMetricCross d.controlledMetric d.controlledChart.symm p q,
-    pullback_controlledMetric_controlledChart_symm,
-    DifferentialGeometry.edistOf_scale (metricScalarAt g x₀) d.scalar_pos
-      (g.restrictOpen d.controlledImage) p q]
 
 theorem positiveSideCollapseMap_riemannianEDistOf_le (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (p q : d.controlledImage) :

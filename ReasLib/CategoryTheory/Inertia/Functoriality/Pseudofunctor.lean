@@ -31,9 +31,6 @@ namespace Inertia
 
 section PseudofunctorImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-- The bundled inertia category attached to an object of Cat. -/
 private def objOwner (C : Cat.{v, u}) : Cat.{v, max u v} :=
   Cat.of (Inertia C)

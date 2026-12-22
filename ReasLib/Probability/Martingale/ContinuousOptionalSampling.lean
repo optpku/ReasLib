@@ -56,6 +56,7 @@ variable {μ : Measure Ω}
 variable {ℱ : Filtration NNReal mΩ} [SigmaFiniteFiltration μ ℱ]
 variable {X Y : NNReal → Ω → ℝ}
 
+omit mΩ in
 /-- Right continuity transports right-sided time approximations to the
 corresponding stopped values. -/
 private lemma stoppedValue_tendsto_of_rightTimeApprox
@@ -84,6 +85,7 @@ private lemma stoppedValue_tendsto_of_rightTimeApprox
   simp_rw [hEval, hLimit]
   exact (hX_right_cont ω (ρ ω)).tendsto.comp hWithin
 
+omit mΩ in
 /-- A deterministic bound for the larger stopping time `τ` also bounds
 the smaller stopping time `σ` whenever `σ ≤ τ`. -/
 private lemma exists_bound_of_le_of_exists_bound
@@ -95,6 +97,7 @@ private lemma exists_bound_of_le_of_exists_bound
   intro ω
   exact (hστ ω).trans (hT ω)
 
+omit mΩ in
 /-- One bounded horizon controls every dyadic ceiling approximation
 of a stopping time after enlarging the horizon by `1`. -/
 private lemma exists_uniform_bound_dyadicCeilApprox
@@ -112,6 +115,7 @@ private lemma exists_uniform_bound_dyadicCeilApprox
       dyadicCeilApprox_le_add_mesh n hT ω
     _ ≤ T + 1 := by gcongr
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- A dyadic ceiling approximation of a bounded stopping time takes
 only finitely many deterministic values, so the corresponding stopped value is integrable. -/
 private lemma integrable_stoppedValue_dyadicCeilApprox
@@ -131,7 +135,8 @@ private lemma integrable_stoppedValue_dyadicCeilApprox
     have hcτ_le :
         (((c * τ ω : NNReal) : ℝ)) ≤ (((c * T : NNReal) : ℝ)) := by
       exact_mod_cast (show c * τ ω ≤ c * T by
-        gcongr <;> exact hT ω)
+        gcongr
+        exact hT ω)
     have hceil_le :
         Nat.ceil (((c * τ ω : NNReal) : ℝ)) ≤ Nat.ceil (((c * T : NNReal) : ℝ)) := by
       exact Nat.ceil_le.2 (hcτ_le.trans (Nat.le_ceil _))
@@ -179,6 +184,7 @@ private theorem dyadicRow_sigmaFinite (n : ℕ) :
   change SigmaFinite (μ.trim (ℱ.le (dyadicTime n k)))
   infer_instance
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- Each dyadic sampled row of a supermartingale is a discrete
 supermartingale. -/
 private theorem dyadicRow_supermartingale
@@ -193,6 +199,7 @@ private theorem dyadicRow_supermartingale
 private noncomputable def dyadicCeilIndex (n : ℕ) (σ : Ω → NNReal) : Ω → ℕ∞ :=
   fun ω ↦ (Nat.ceil (((((2 : NNReal) ^ n) * σ ω : NNReal) : ℝ)) : ℕ∞)
 
+omit mΩ in
 /-- The dyadic ceiling index stops exactly when the original stopping
 time is below the corresponding dyadic mesh point. -/
 private lemma dyadicCeilIndex_event_le
@@ -321,7 +328,7 @@ private lemma dyadicCeilIndex_measurableSpace_eq
     have hfloor :
         Nat.floor ((((2 : NNReal) ^ n) * dyadicTime n k : NNReal) : ℝ) = k := by
       rw [hmul]
-      simpa using Nat.floor_natCast k
+      simp
     have hEvent :
         {ω | (dyadicCeilApprox n σ ω : ENNReal) ≤ dyadicTime n k} =
           {ω | dyadicCeilIndex n σ ω ≤ k} := by
@@ -354,6 +361,7 @@ private lemma dyadicCeilIndex_measurableSpace_eq
         (congrArg (fun u : Set Ω ↦ ω ∈ s ∩ u) hEvent).symm
     exact hs_index
 
+omit mΩ in
 /-- A deterministic natural horizon for `σ` induces a deterministic
 natural horizon for the dyadic ceiling index. -/
 private lemma dyadicCeilIndex_le_of_natBound
@@ -374,6 +382,7 @@ private lemma dyadicCeilIndex_le_of_natBound
   change (Nat.ceil (((((2 : NNReal) ^ n) * σ ω : NNReal) : ℝ)) : ℕ∞) ≤ 2 ^ n * N
   exact_mod_cast hceil_nat
 
+omit mΩ in
 /-- Stopping the dyadic sampled row at the dyadic ceiling index
 rewrites to the ambient stopped value at `dyadicCeilApprox`. -/
 private lemma dyadicRow_stoppedValue_eq_dyadicCeilApprox
@@ -394,6 +403,7 @@ private lemma dyadicRow_stoppedValue_eq_dyadicCeilApprox
   rw [htime]
   simp [dyadicRowProcess, dyadicCeilIndex, dyadicTime, dyadicCeilApprox]
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- Bounded stopping-time expectation identities imply the
 deterministic-time set-integral equalities needed to reconstruct a martingale. -/
 private lemma setIntegralEq_ofExpectedStoppedValueEqInitial_piecewise
@@ -492,6 +502,7 @@ private lemma martingale_of_expectedStoppedValueEqInitial_piecewise
         setIntegralEq_ofExpectedStoppedValueEqInitial_piecewise hZ_int hstop hst hu)
       ((hZ_adapted.stronglyAdapted s).aestronglyMeasurable)).symm
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- For a bounded stopping time `σ`, the dyadic stopped values `X_{σ^n}`
 converge almost surely to `X_σ`. -/
 private theorem dyadic_stoppedValue_tendsto_ae :
@@ -512,6 +523,7 @@ private theorem dyadic_stoppedValue_tendsto_ae :
       (fun n ω' ↦ self_le_dyadicCeilApprox n σ ω')
       (dyadicCeilApprox_tendsto σ) ω
 
+omit mΩ in
 /-- A bounded stopping time is controlled by an integer horizon. -/
 private lemma exists_nat_bound_of_exists_bound
     {σ : Ω → NNReal} (hσ_bdd : ∃ T : NNReal, ∀ ω, σ ω ≤ T) :
@@ -549,7 +561,8 @@ private lemma dyadicExpectedStoppedValue_mono
         ((((2 : NNReal) ^ m) * σ ω : NNReal) : ℝ) ≤
           ((((2 : NNReal) ^ m) * τ ω : NNReal) : ℝ) := by
       exact_mod_cast (show ((2 : NNReal) ^ m) * σ ω ≤ ((2 : NNReal) ^ m) * τ ω by
-        gcongr <;> exact hστ ω)
+        gcongr
+        exact hστ ω)
     exact_mod_cast Nat.ceil_le_ceil hreal
   have hτ_idx_bdd : ∀ ω, dyadicCeilIndex m τ ω ≤ 2 ^ m * N :=
     dyadicCeilIndex_le_of_natBound (n := m) (N := N) hτ_le_N
@@ -563,6 +576,7 @@ private lemma dyadicExpectedStoppedValue_mono
     dyadicRow_stoppedValue_eq_dyadicCeilApprox (X := X) (n := m) (σ := σ)] at hdisc
   exact hdisc
 
+omit mΩ in
 /-- Dyadic ceiling indices are monotone in the stopped time. -/
 private lemma dyadicCeilIndex_mono
     {σ τ : Ω → NNReal} (hστ : σ ≤ τ) (n : ℕ) :
@@ -575,9 +589,11 @@ private lemma dyadicCeilIndex_mono
       ((((2 : NNReal) ^ n) * σ ω : NNReal) : ℝ) ≤
         ((((2 : NNReal) ^ n) * τ ω : NNReal) : ℝ) := by
     exact_mod_cast (show ((2 : NNReal) ^ n) * σ ω ≤ ((2 : NNReal) ^ n) * τ ω by
-      gcongr <;> exact hστ ω)
+      gcongr
+      exact hστ ω)
   exact_mod_cast Nat.ceil_le_ceil hreal
 
+omit mΩ in
 /-- Dyadic ceiling approximation fixes deterministic integer horizons.
 -/
 private lemma dyadicCeilApprox_constNatCast
@@ -602,6 +618,7 @@ private lemma dyadicCeilApprox_constNatCast
   rw [div_eq_iff hpow_pos.ne']
   norm_num [Nat.cast_mul, mul_comm, mul_left_comm, mul_assoc]
 
+omit mΩ in
 /-- Once a stopping time has been rounded to the dyadic mesh
 `2^{-m}`, any finer dyadic ceiling leaves it unchanged. -/
 private lemma dyadicCeilApprox_dyadicCeilApprox
@@ -754,7 +771,7 @@ private lemma expectedStoppedValue_eq_initial_of_martingale_of_boundedStoppingTi
     intro m
     -- Proof comment: the same countable-range optional-sampling identity also holds at the
     -- integer terminal horizon `N`, which bounds every dyadic ceiling approximation uniformly.
-    letI : SigmaFinite (μ.trim ((hτm_stop m).measurableSpace_le_of_le (hτm_le_N m))) :=
+    let : SigmaFinite (μ.trim ((hτm_stop m).measurableSpace_le_of_le (hτm_le_N m))) :=
       (hτm_stop m).sigmaFinite_stopping_time_of_le (hτm_le_N m)
     exact hX.stoppedValue_ae_eq_condExp_of_le_const_of_countable_range
       (hτm_stop m) (hτm_le_N m) (hτm_count m)
@@ -797,7 +814,7 @@ private lemma expectedStoppedValue_eq_initial_of_martingale_of_boundedStoppingTi
         = ∫ ω, μ[X N | hσ.measurableSpace] ω ∂μ := by
             exact integral_congr_ae hStoppedEqCond
     _ = μ[X N] := by
-          letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+          let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
           simpa using
             (integral_condExp (μ := μ) (m := hσ.measurableSpace)
               (f := X N) hσ.measurableSpace_le)
@@ -921,7 +938,7 @@ private theorem dyadicAligned_optionalSampling
       intro ω
       by_cases hω : ω ∈ A
       · simpa [ρ, Set.piecewise, hω] using hστ ω
-      · simp [ρ, Set.piecewise, hω]
+      · simp [ρ, hω]
     have hρ_bdd : ∃ T : NNReal, ∀ ω, ρ ω ≤ T := by
       rcases hτ_bdd with ⟨T, hT⟩
       refine ⟨T, ?_⟩
@@ -946,8 +963,8 @@ private theorem dyadicAligned_optionalSampling
       -- Proof comment: the glued stop evaluates to `τ` on `A` and to `σ` on `Aᶜ`.
       ext ω
       by_cases hω : ω ∈ A
-      · simp [rhoInf, ρ, sigmaInf, tauInf, Set.piecewise, stoppedValue, hω]
-      · simp [rhoInf, ρ, sigmaInf, tauInf, Set.piecewise, stoppedValue, hω]
+      · simp [rhoInf, ρ, tauInf, Set.piecewise, stoppedValue, hω]
+      · simp [rhoInf, ρ, sigmaInf, Set.piecewise, stoppedValue, hω]
     have hρ_split :
         μ[stoppedValue X rhoInf] =
           ∫ ω in A, stoppedValue X tauInf ω ∂μ +
@@ -986,7 +1003,7 @@ private theorem dyadicAligned_optionalSampling
                 symm
                 exact MeasureTheory.setIntegral_trim hσ.measurableSpace_le hCondMeas hA
         _ = ∫ ω in A, stoppedValue X tauInf ω ∂μ := by
-              letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+              let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
               simpa [tauInf] using
                 (MeasureTheory.setIntegral_condExp hσ.measurableSpace_le hτ_int hA)
     have hRightTrim :
@@ -1158,8 +1175,8 @@ private lemma dyadicStoppedValueDefect_condExp_ae_le
         μ[X N | hσ.measurableSpace] := by
     -- Proof comment: conditioning first on `𝓕_{σⁿ}` and then on the smaller `𝓕_σ`
     -- collapses by the tower property.
-    letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
-    letI : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
+    let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+    let : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
     exact condExp_condExp_of_le hMeas_le hσn.measurableSpace_le
   -- Proof comment: linearity of conditional expectation rewrites the defect, after which the
   -- stopped-value inequality and the tower identity compare the two sides termwise.
@@ -1255,7 +1272,7 @@ private lemma dyadicStoppedValueDefect_expectationBound_noRightContinuousFiltrat
       sigmaN ω = dyadicCeilApprox n σ ω := rfl
       _ ≤ dyadicCeilApprox n (fun _ : Ω ↦ (N : NNReal)) ω :=
         dyadicCeilApprox_mono n hσ_le_N ω
-      _ = N := by simpa [dyadicCeilApprox_constNatCast]
+      _ = N := by simp [dyadicCeilApprox_constNatCast]
   have hσn_bdd : ∃ T : NNReal, ∀ ω, sigmaN ω ≤ T := ⟨N, hσn_le_N⟩
   have hCondLeStopped :
       μ[X N | hσn.measurableSpace] ≤ᵐ[μ] stoppedValue X sigmaNInf := by
@@ -1314,7 +1331,7 @@ private lemma dyadicStoppedValueDefect_expectationBound_noRightContinuousFiltrat
               ∫ ω, μ[X N | hσn.measurableSpace] ω ∂μ := by
                 simp [defect, integral_sub hSigmaNInt hCondInt]
       _ = μ[stoppedValue X sigmaNInf] - μ[X N] := by
-            letI : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
+            let : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
             rw [integral_condExp (μ := μ) (m := hσn.measurableSpace) (f := X N)
               hσn.measurableSpace_le]
   have hBound : μ[defect] ≤ μ[X 0] - μ[X N] := by
@@ -1452,7 +1469,7 @@ private lemma dyadicStoppedValue_expectation_tendsto
       μ[Dₙ n]
           = ∫ ω, μ[Dₙ n | hσ.measurableSpace] ω ∂μ := by
               symm
-              letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+              let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
               exact integral_condExp (μ := μ) (m := hσ.measurableSpace) (f := Dₙ n)
                 hσ.measurableSpace_le
       _ ≤ μ[D] := by
@@ -1524,9 +1541,9 @@ private lemma dyadicStoppedValue_expectation_tendsto
     calc
       μ[A] = μ[D] + ∫ ω, B ω ∂μ := by
         rw [← integral_add hD_int hB_int]
-        simpa [hA_eq]
+        simp [hA_eq]
       _ = μ[D] + μ[X N] := by
-        letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+        let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
         rw [integral_condExp (μ := μ) (m := hσ.measurableSpace) (f := X N)
           hσ.measurableSpace_le]
   have hAIntegral_n :
@@ -1540,7 +1557,7 @@ private lemma dyadicStoppedValue_expectation_tendsto
         funext ω
         simp [Dₙ]
       _ = μ[Dₙ n] + μ[X N] := by
-        letI : SigmaFinite (μ.trim (dyadicCeilApprox_isStoppingTime hσ n).measurableSpace_le) :=
+        let : SigmaFinite (μ.trim (dyadicCeilApprox_isStoppingTime hσ n).measurableSpace_le) :=
           (dyadicCeilApprox_isStoppingTime hσ n).sigmaFinite_stopping_time
         rw [integral_condExp (μ := μ)
           (m := (dyadicCeilApprox_isStoppingTime hσ n).measurableSpace) (f := X N)
@@ -1661,7 +1678,7 @@ private lemma dyadicStoppedValueDefect_tendsto_L1 :
       μ[Dₙ n]
           = ∫ ω, μ[Dₙ n | hσ.measurableSpace] ω ∂μ := by
               symm
-              letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+              let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
               exact integral_condExp (μ := μ) (m := hσ.measurableSpace) (f := Dₙ n)
                 hσ.measurableSpace_le
       _ ≤ μ[D] := by
@@ -1846,6 +1863,7 @@ an `NNReal`-valued stopping time. -/
 private def clippedStoppingTimeNNReal (τ : Ω → ENNReal) (t : NNReal) : Ω → NNReal :=
   fun ω ↦ ENNReal.toNNReal (min (τ ω) (t : ENNReal))
 
+omit mΩ in
 /-- Coercing the bounded `NNReal` clip back to `ENNReal` recovers the
 original clipped stopping time `τ ∧ t`. -/
 private lemma clippedStoppingTimeNNReal_coe
@@ -1867,6 +1885,7 @@ private lemma clippedStoppingTimeNNReal_isStoppingTime
   rw [clippedStoppingTimeNNReal_coe]
   exact hτ.min_const t
 
+omit mΩ in
 /-- The bounded `NNReal` clip never exceeds the clipping constant. -/
 private lemma clippedStoppingTimeNNReal_le_const
     {τ : Ω → ENNReal} {t : NNReal} :
@@ -1875,8 +1894,9 @@ private lemma clippedStoppingTimeNNReal_le_const
   -- Proof comment: after coercing back to `ENNReal`, the bound is the obvious estimate
   -- `min (τ ω) t ≤ t`.
   exact ENNReal.coe_le_coe.mp <| by
-    simp [clippedStoppingTimeNNReal, ENNReal.coe_toNNReal, min_le_right]
+    simp [clippedStoppingTimeNNReal, ENNReal.coe_toNNReal]
 
+omit mΩ in
 /-- Evaluating `stoppedValue` at the bounded `NNReal` clip recovers
 the stopped-process slice. -/
 private lemma stoppedValue_clippedStoppingTimeNNReal_eq_stoppedProcess
@@ -1995,7 +2015,7 @@ theorem Supermartingale.condExp_stoppedValue_le_of_bounded :
       intro ω
       by_cases hω : ω ∈ A
       · simpa [ρ, Set.piecewise, hω] using hστ ω
-      · simp [ρ, Set.piecewise, hω]
+      · simp [ρ, hω]
     have hρ_bdd : ∃ T : NNReal, ∀ ω, ρ ω ≤ T := by
       rcases hτ_bdd with ⟨T, hT⟩
       refine ⟨T, ?_⟩
@@ -2012,8 +2032,8 @@ theorem Supermartingale.condExp_stoppedValue_le_of_bounded :
       -- Proof comment: on `A` the glued stop is `τ`, and off `A` it is `σ`.
       ext ω
       by_cases hω : ω ∈ A
-      · simp [rhoInf, ρ, sigmaInf, tauInf, Set.piecewise, stoppedValue, hω]
-      · simp [rhoInf, ρ, sigmaInf, tauInf, Set.piecewise, stoppedValue, hω]
+      · simp [rhoInf, ρ, tauInf, Set.piecewise, stoppedValue, hω]
+      · simp [rhoInf, ρ, sigmaInf, Set.piecewise, stoppedValue, hω]
     have hρ_split :
         μ[stoppedValue X rhoInf] =
           ∫ ω in A, stoppedValue X tauInf ω ∂μ +
@@ -2054,7 +2074,7 @@ theorem Supermartingale.condExp_stoppedValue_le_of_bounded :
                 symm
                 exact MeasureTheory.setIntegral_trim hσ.measurableSpace_le hCondMeas hA
         _ = ∫ ω in A, stoppedValue X tauInf ω ∂μ := by
-              letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+              let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
               simpa [tauInf] using
                 (MeasureTheory.setIntegral_condExp hσ.measurableSpace_le hτ_int hA)
     have hRightTrim :
@@ -2171,8 +2191,7 @@ private lemma setIntegralClippedStopsLeOfFiniteTestSet
     refine integral_congr_ae ?_
     filter_upwards [ae_restrict_mem hu] with ω hω
     have hσ_le_n : (σ ω : ENNReal) ≤ (tNN : ENNReal) := by exact_mod_cast hω.2
-    simp [u, sigmaClip, clippedStoppingTimeNNReal, stoppedValue, ENNReal.coe_toNNReal,
-      hσ_le_n, min_eq_left hσ_le_n]
+    simp [sigmaClip, clippedStoppingTimeNNReal, stoppedValue, hσ_le_n]
   have hSetLe :
       ∫ ω in u, μ[stoppedValue X (fun ω ↦ (tauClip ω : ENNReal)) | hσclip.measurableSpace] ω ∂μ
         ≤
@@ -2229,6 +2248,7 @@ theorem martingale_iff_integral_stoppedValue_eq_initial_nnreal :
     -- reconstruction lemma proved above.
     exact martingale_of_expectedStoppedValueEqInitial_piecewise hY_adapted hY_int hstop
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- On a finite test set, the exact stopped value restricted to the
 event `{ρ ≤ n}` converges in integral to the unrestricted exact stopped value. -/
 private lemma restrictedIntegralStoppedValue_tendstoOnFiniteTestSet
@@ -2299,6 +2319,7 @@ private lemma restrictedIntegralStoppedValue_tendstoOnFiniteTestSet
   -- almost surely to the exact stopped value and remains uniformly integrable.
   simpa [rhoInf, hSeqEq] using hLimit
 
+omit [SigmaFiniteFiltration μ ℱ] in
 /-- On a finite test set, the clipped stopped-process integrals
 converge to the exact stopped-value integral. -/
 private lemma restrictedIntegralClippedStop_tendstoOnFiniteTestSet
@@ -2522,7 +2543,7 @@ private theorem optionalSampling_finite_of_integrableStoppedValues
                     (s := {ω | (σ ω : ENNReal) ≤ (n : ENNReal) ∧ (n : ENNReal) < (τ ω : ENNReal)})
                     (hBandMeas n)]
                   rw [Measure.restrict_restrict (hBandMeas n)]
-                  simp [Set.inter_assoc, Set.inter_left_comm, Set.inter_comm]
+                  simp [Set.inter_comm]
         calc
           ∫ ω in s ∩ {ω | (σ ω : ENNReal) ≤ (n : ENNReal)},
               stoppedProcess X tauInf n ω ∂μ
@@ -2954,7 +2975,7 @@ theorem Supermartingale.stoppedProcess_rightContinuous :
       exact ENNReal.coe_le_coe.mpr (hσs_le_τt ω)
     have hρ : IsStoppingTime ℱ fun ω ↦ (ρ ω : ENNReal) := by
       have hσs_ms : hσs.measurableSpace = ℱ s := by
-        simpa [σs] using IsStoppingTime.measurableSpace_const ℱ s
+        simp [σs]
       have hB₂_meas_hσ : MeasurableSet[hσs.measurableSpace] B₂ := by
         rw [hσs_ms]
         exact hB₂_meas_fs
@@ -2983,7 +3004,7 @@ theorem Supermartingale.stoppedProcess_rightContinuous :
     have hStopLe :
         μ[stoppedValue X (fun ω ↦ (ρ ω : ENNReal)) | ℱ s] ≤ᵐ[μ] X s := by
       have hσs_ms : hσs.measurableSpace = ℱ s := by
-        simpa [σs] using IsStoppingTime.measurableSpace_const ℱ s
+        simp [σs]
       have hRaw :=
         Supermartingale.condExp_stoppedValue_le_of_bounded hX hXrc hσs hρ hσs_le_ρ hρ_bdd
       rw [hσs_ms] at hRaw
@@ -3005,7 +3026,7 @@ theorem Supermartingale.stoppedProcess_rightContinuous :
           refine ENNReal.coe_le_coe.mp ?_
           have hmin_eq :
               (clippedStoppingTimeNNReal τ t ω : ENNReal) = min (τ ω) (t : ENNReal) := by
-            simpa [clippedStoppingTimeNNReal, ENNReal.coe_toNNReal]
+            simp [clippedStoppingTimeNNReal, ENNReal.coe_toNNReal]
           rw [hmin_eq]
           exact le_min hωτ.le (show (s : ENNReal) ≤ (t : ENNReal) from by exact_mod_cast hst)
         have hclip : clippedStoppingTimeNNReal τ t ω = max (clippedStoppingTimeNNReal τ t ω) s := by

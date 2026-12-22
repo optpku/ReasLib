@@ -14,11 +14,9 @@ import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 open DifferentialGeometry.Tensor.Multilinear
 
-
 namespace DifferentialGeometry
 namespace Tensor0SBundle
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 
@@ -61,11 +59,7 @@ noncomputable instance tangentSpaceNormedSpace (x : M) :
     unfold TangentSpace at v ⊢
     exact norm_smul_le c v
 
-omit [IsManifold I 1 M] in
-instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional 𝕜 (TangentSpace I x) := by
-  change FiniteDimensional 𝕜 E
-  infer_instance
+attribute [instance] tangentSpace_finiteDimensional
 
 omit [IsManifold I 1 M] in
 instance tangentSpace_moduleFree (x : M) :

@@ -62,18 +62,16 @@ theorem timePartial_supported {f : ℝ × Plane → F} (hf : ContDiff ℝ ∞ f)
 
 namespace CoefficientTimeJets
 
-abbrev Jet (k : ℕ) := BoundedSpatialJets.Space Plane ℝ k
-
 /-- Constant continuation is used only to state derivatives within the closed time slab. -/
-def extend {T : ℝ} (hT : 0 ≤ T) {k : ℕ} (J : C(Icc (0 : ℝ) T, Jet k))
-    (t : ℝ) : Jet k := J (projIcc 0 T hT t)
+def extend {T : ℝ} (hT : 0 ≤ T) {k : ℕ} (J : C(Icc (0 : ℝ) T, PlaneJet k))
+    (t : ℝ) : PlaneJet k := J (projIcc 0 T hT t)
 
 theorem continuous_extend {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
-    (J : C(Icc (0 : ℝ) T, Jet k)) : Continuous (extend hT J) :=
+    (J : C(Icc (0 : ℝ) T, PlaneJet k)) : Continuous (extend hT J) :=
   J.continuous.comp continuous_projIcc
 
 theorem extend_eq {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
-    (J : C(Icc (0 : ℝ) T, Jet k)) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
+    (J : C(Icc (0 : ℝ) T, PlaneJet k)) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     extend hT J t = J ⟨t,ht⟩ := by
   unfold extend
   rw [projIcc_of_mem hT ht]
@@ -81,7 +79,7 @@ theorem extend_eq {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
 /-- The next actual coefficient derivative supplies the derivative of its jet curve. -/
 theorem hasDerivWithinAt_extend {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f) (n : ℕ)
-    (J J' : C(Icc (0 : ℝ) T, Jet k))
+    (J J' : C(Icc (0 : ℝ) T, PlaneJet k))
     (hJ : ∀ t x, BoundedSpatialJets.function Plane ℝ k (J t) x = timePartial n f (t.val,x))
     (hJ' : ∀ t x, BoundedSpatialJets.function Plane ℝ k (J' t) x = timePartial (n+1) f (t.val,x))
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
@@ -101,7 +99,7 @@ theorem hasDerivWithinAt_extend {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
 /-- A continuous hierarchy of actual time derivatives gives all time regularity, at endpoints too. -/
 theorem smooth_extend_of_representatives {T : ℝ} (hT : 0 < T) {k : ℕ}
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f)
-    (J : ℕ → C(Icc (0 : ℝ) T, Jet k))
+    (J : ℕ → C(Icc (0 : ℝ) T, PlaneJet k))
     (hJ : ∀ n t x, BoundedSpatialJets.function Plane ℝ k (J n t) x = timePartial n f (t.val,x))
     (n : ℕ) : ContDiffOn ℝ ∞ (extend hT.le (J n)) (Icc (0 : ℝ) T) := by
   have hd (i : ℕ) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T) :=
@@ -126,7 +124,7 @@ theorem smooth_extend_of_representatives {T : ℝ} (hT : 0 < T) {k : ℕ}
 theorem exists_periodic {T : ℝ} (hT : 0 < T) (k : ℕ)
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f)
     (hp : ∀ t, PlanePeriodic (fun x => f (t,x))) :
-    ∃ J : ℕ → C(Icc (0 : ℝ) T, Jet k),
+    ∃ J : ℕ → C(Icc (0 : ℝ) T, PlaneJet k),
       (∀ n t x, BoundedSpatialJets.function Plane ℝ k (J n t) x = timePartial n f (t.val,x)) ∧
       (∀ n, ContDiffOn ℝ ∞ (extend hT.le (J n)) (Icc (0 : ℝ) T)) := by
   have he (n : ℕ) := exists_periodic_jet_curve (timePartial_smooth hf n)
@@ -138,7 +136,7 @@ theorem exists_periodic {T : ℝ} (hT : 0 < T) (k : ℕ)
 theorem exists_supported {T : ℝ} (hT : 0 < T) (k : ℕ)
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f) {K : Set Plane} (hK : IsCompact K)
     (hs : ∀ t ∈ Icc (0 : ℝ) T, ∀ x ∉ K, f (t,x) = 0) :
-    ∃ J : ℕ → C(Icc (0 : ℝ) T, Jet k),
+    ∃ J : ℕ → C(Icc (0 : ℝ) T, PlaneJet k),
       (∀ n t x, BoundedSpatialJets.function Plane ℝ k (J n t) x = timePartial n f (t.val,x)) ∧
       (∀ n, ContDiffOn ℝ ∞ (extend hT.le (J n)) (Icc (0 : ℝ) T)) := by
   have he (n : ℕ) := exists_supported_jet_curve (timePartial_smooth hf n) hK T
@@ -147,7 +145,7 @@ theorem exists_supported {T : ℝ} (hT : 0 < T) (k : ℕ)
   exact ⟨J, hJ, smooth_extend_of_representatives hT hf J hJ⟩
 
 private theorem extend_eq_of_representatives {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
-    (J J' : C(Icc (0 : ℝ) T, Jet k))
+    (J J' : C(Icc (0 : ℝ) T, PlaneJet k))
     (he : ∀ t x, BoundedSpatialJets.function Plane ℝ k (J t) x =
       BoundedSpatialJets.function Plane ℝ k (J' t) x) : extend hT J = extend hT J' := by
   funext t
@@ -160,7 +158,7 @@ private theorem extend_eq_of_representatives {T : ℝ} (hT : 0 ≤ T) {k : ℕ}
 theorem periodic_curve_smooth {T : ℝ} (hT : 0 < T) {k : ℕ}
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f)
     (hp : ∀ t, PlanePeriodic (fun x => f (t,x)))
-    (J : C(Icc (0 : ℝ) T, Jet k))
+    (J : C(Icc (0 : ℝ) T, PlaneJet k))
     (hJ : ∀ t x, BoundedSpatialJets.function Plane ℝ k (J t) x = f (t.val,x)) :
     ContDiffOn ℝ ∞ (extend hT.le J) (Icc (0 : ℝ) T) := by
   obtain ⟨A,hA,hAs⟩ := exists_periodic hT k hf hp
@@ -171,7 +169,7 @@ theorem periodic_curve_smooth {T : ℝ} (hT : 0 < T) {k : ℕ}
 theorem supported_curve_smooth {T : ℝ} (hT : 0 < T) {k : ℕ}
     {f : ℝ × Plane → ℝ} (hf : ContDiff ℝ ∞ f) {K : Set Plane} (hK : IsCompact K)
     (hs : ∀ t ∈ Icc (0 : ℝ) T, ∀ x ∉ K, f (t,x) = 0)
-    (J : C(Icc (0 : ℝ) T, Jet k))
+    (J : C(Icc (0 : ℝ) T, PlaneJet k))
     (hJ : ∀ t x, BoundedSpatialJets.function Plane ℝ k (J t) x = f (t.val,x)) :
     ContDiffOn ℝ ∞ (extend hT.le J) (Icc (0 : ℝ) T) := by
   obtain ⟨A,hA,hAs⟩ := exists_supported hT k hf hK hs

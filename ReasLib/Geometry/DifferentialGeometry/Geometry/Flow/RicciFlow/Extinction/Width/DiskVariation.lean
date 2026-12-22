@@ -110,7 +110,7 @@ private theorem sqrt_exp_two_mul (a : ℝ) : Real.sqrt (Real.exp (2 * a)) = Real
     ring
   rw [h, Real.sqrt_sq (Real.exp_nonneg _)]
 
-private theorem diskMapPartial_self (z v : ℂ) :
+theorem _root_.DifferentialGeometry.Geometry.diskMapPartial_id_self (z v : ℂ) :
     diskMapPartial id z v = v := by
   rw [diskMapPartial]
   have h : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) id z = ContinuousLinearMap.id ℝ ℂ :=
@@ -123,20 +123,20 @@ private theorem circleMap_conformalCoefficient (F : ℂ → ℝ) (hF : ContDiff 
   have hcoeff : diskMapConformalCoefficient (conformalEuclideanMetric F hF) id z =
       (conformalEuclideanMetric F hF).inner z (1 : ℂ) (1 : ℂ) := by
     rw [diskMapConformalCoefficient]
-    congr 2 <;> exact diskMapPartial_self z _
+    congr 2 <;> exact Geometry.diskMapPartial_id_self z _
   rw [hcoeff, conformalEuclideanMetric_inner]
   simp
 
 private theorem circleMap_inwardConormal (F : ℂ → ℝ) (hF : ContDiff ℝ ∞ F) (z : ℂ) :
     diskMapInwardConormal (conformalEuclideanMetric F hF) id z = conformalCircleNormal F z := by
   rw [diskMapInwardConormal, conformalCircleNormal]
-  rw [diskMapPartial_self, circleMap_conformalCoefficient F hF z, sqrt_exp_two_mul, Real.exp_neg]
+  rw [Geometry.diskMapPartial_id_self, circleMap_conformalCoefficient F hF z, sqrt_exp_two_mul, Real.exp_neg]
   rfl
 
 private theorem circleMap_conformalAt (F : ℂ → ℝ) (hF : ContDiff ℝ ∞ F) (z : ℂ) :
     DiskMapConformalAt (conformalEuclideanMetric F hF) id z := by
-  have hpartial1 : diskMapPartial id z (1 : ℂ) = (1 : ℂ) := diskMapPartial_self z _
-  have hpartialI : diskMapPartial id z Complex.I = Complex.I := diskMapPartial_self z _
+  have hpartial1 : diskMapPartial id z (1 : ℂ) = (1 : ℂ) := Geometry.diskMapPartial_id_self z _
+  have hpartialI : diskMapPartial id z Complex.I = Complex.I := Geometry.diskMapPartial_id_self z _
   constructor
   · rw [hpartial1, hpartialI, conformalEuclideanMetric_inner]
     simp

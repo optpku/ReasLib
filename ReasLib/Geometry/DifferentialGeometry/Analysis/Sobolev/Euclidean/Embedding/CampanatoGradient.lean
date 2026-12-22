@@ -43,7 +43,6 @@ local notation "V" => EuclideanSpace ℝ (Fin 2)
 
 /-- Use the full excess in the Hilbert direct sum of all target spaces.
 The same constant applies to every projection. -/
-@[deprecated_arg hα1 _hα1 (since := "2026-12-15")]
 theorem exists_holder_representative_of_gradient_excess_bound
     {ι : Type*} [Fintype ι] {G : ι → V → V} {x₀ : V} {R α K : ℝ}
     (hR : 0 < R) (hα : 0 < α) (_hα1 : α ≤ 1) (hK : 0 ≤ K)
@@ -85,7 +84,6 @@ theorem exists_holder_representative_of_gradient_excess_bound
 variable {ι : Type*} [Fintype ι]
 local notation "F" => EuclideanSpace ℝ ι
 
-@[deprecated_arg hα1 _hα1 (since := "2026-12-15")]
 theorem exists_holder_bound_of_continuous_weak_gradient_power_bound
     {z : V → F} {x₀ : V} {R α K : ℝ} (hR : 0 < R) (hα : 0 < α) (_hα1 : α ≤ 1)
     (hz : ∀ i, DeGiorgi.MemW1pWitness 2 (fun x => z x i) (Metric.ball x₀ R))

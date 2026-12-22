@@ -30,9 +30,9 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.canonical_domain_subset_comparison_ball
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) :
     K.domain.carrier ⊆ riemannianClosedBallOf (I := I3)
-      (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta) := by
+      (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta) := by
   have hscalar : W.model.S.scalar 0 W.model.basepoint = 1 := W.model_scalar_base
   have hr : K.radius ≤ C1 := by
     simpa only [hscalar, Real.sqrt_one, div_one] using K.radius_upper
@@ -44,18 +44,18 @@ omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.canonical_domain_subset_source
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) :
     K.domain.carrier ⊆ W.embedding.source := by
   exact (W.canonical_domain_subset_comparison_ball K hbuffer).trans
     ((riemannianClosedBallOf_mono (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
+      W.model.basepoint (by linarith : Real.invSqrt delta ≤ Real.invSqrt delta + 1)).trans
       W.buffered_ball)
 
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem WindowedModelWitness.mem_interior_image_canonical_domain
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) :
     x ∈ interior (W.embedding '' K.domain.carrier) := by
   rw [← K.domain.image_interior W.embedding (W.canonical_domain_subset_source K hbuffer)]
   exact ⟨W.model.basepoint, K.center_inside, W.base_map⟩
@@ -64,21 +64,21 @@ omit [SigmaCompactSpace M] in
 def WindowedModelWitness.canonicalDomainImage
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) : CompactDomain M :=
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) : CompactDomain M :=
   K.domain.map W.embedding (W.canonical_domain_subset_source K hbuffer)
 
 omit [SigmaCompactSpace M] in
 @[simp] theorem WindowedModelWitness.canonicalDomainImage_carrier
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) :
     (W.canonicalDomainImage K hbuffer).carrier = W.embedding '' K.domain.carrier := rfl
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.mem_interior_canonicalDomainImage
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hbuffer : 2 * C1 ≤ modelRadius delta) :
+    (hbuffer : 2 * C1 ≤ Real.invSqrt delta) :
     x ∈ interior (W.canonicalDomainImage K hbuffer).carrier :=
   W.mem_interior_image_canonical_domain K hbuffer
 

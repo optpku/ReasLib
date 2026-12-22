@@ -255,9 +255,9 @@ theorem iInf_threshold_add_mul_of_finite
   refine le_antisymm ((iInf_le _ a.toReal).trans ?_) (le_iInf fun u => ?_)
   · simp [EReal.coe_mul, mul_comm]
   · by_cases hu : (a.toReal : EReal) ≤ (u : EReal)
-    · rw [if_pos hu, zero_add, ← EReal.coe_mul, mul_comm lam]
+    · rw [ite_eq_left hu, zero_add, ← EReal.coe_mul, mul_comm lam]
       exact EReal.coe_le_coe (mul_le_mul_of_nonneg_right (EReal.coe_le_coe_iff.mp hu) hlam)
-    · rw [if_neg hu, EReal.top_add_coe]
+    · rw [ite_eq_right hu, EReal.top_add_coe]
       exact le_top
 
 end EReal

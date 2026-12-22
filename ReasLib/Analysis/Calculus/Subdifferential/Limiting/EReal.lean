@@ -111,7 +111,7 @@ theorem strongLimitingSubdifferential_eq_weakStarLimitingSubdifferential_of_fini
     strongLimitingSubdifferential f x = weakStarLimitingSubdifferential f x := by
   apply Subset.antisymm (strongLimitingSubdifferential_subset_weakStarLimitingSubdifferential f x)
   rintro p ⟨r,hr,u,hu,hfu,q,hq,hm⟩
-  letI : FiniteDimensional ℝ (WeakDual ℝ E) :=
+  let : FiniteDimensional ℝ (WeakDual ℝ E) :=
     FiniteDimensional.of_injective WeakDual.toStrongDual.toLinearMap
       WeakDual.toStrongDual.injective
   have hc : Continuous (WeakDual.toStrongDual (𝕜 := ℝ) (E := E)) :=

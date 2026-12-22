@@ -129,13 +129,6 @@ instance instCoeFun :
                   (x (k + 1) - x k)) where
   coe htraj := htraj.step
 
-/-- Along an MFISTA trajectory, the initialization clause is `y 0 = x 0`. -/
-theorem y_zero
-    (htraj : is_mfista_trajectory f g x y z L) :
-    y 0 = x 0 := by
-  -- The initialization clause is stored directly in the trajectory owner.
-  exact htraj.init
-
 /-- Along an MFISTA trajectory, `z k` is the canonical prox-gradient point `T[L k; f, g] (y k)`.
 -/
 theorem z_eq
@@ -189,7 +182,7 @@ theorem is_mfista_trajectory_iff :
   constructor
   · intro htraj
     -- Read the owner through its public companion projections.
-    refine ⟨is_mfista_trajectory.y_zero htraj, ?_, ?_, ?_⟩
+    refine ⟨is_mfista_trajectory.init htraj, ?_, ?_, ?_⟩
     · intro k
       -- Each prox-gradient point is recovered from the step projection.
       exact is_mfista_trajectory.z_eq htraj k

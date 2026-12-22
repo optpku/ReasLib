@@ -61,9 +61,6 @@ end CategoricalPullback.DiagonalModel
 `(G₁ ⊡ G₂) ×[(C × C)] C`. The construction below changes only the presentation of this
 specified model; it does not use a bilimit hypothesis. -/
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace CategoricalPullback.DiagonalModel.Implementation
 
 /-- The canonical square presenting the diagonal model `C ×[(S × S)] S`. -/

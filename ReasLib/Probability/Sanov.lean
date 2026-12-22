@@ -1038,14 +1038,7 @@ theorem sanov_empiricalMeasure_largeDeviations
           (klDiv (ν : Measure S) (μ : Measure S) : EReal)) '' s) = ⊤
     · -- Proof comment: if the open-set rate infimum is `⊤`, then the lower bound is immediate
       -- because the left-hand side is `-⊤ = ⊥`.
-      simpa [hRateTop] using
-        (bot_le :
-          (⊥ : EReal) ≤
-            Filter.liminf
-              (fun n : ℕ ↦
-                ((n + 1 : ℝ) : EReal)⁻¹ *
-                  (((empiricalMeasureLaw P X hX n : Measure (ProbabilityMeasure S)) s).log))
-              atTop)
+      simp [hRateTop]
     · -- Proof comment: the nontrivial open branch reduces to approximation. The
       -- support-preserving approximation step is provided by the empirical
       -- empirical approximation theorem, so the lower bound becomes a standard liminf witness
@@ -1158,7 +1151,7 @@ theorem sanov_empiricalMeasure_largeDeviations
           (EReal.continuousAt_add
             (p := (0, -((klDiv (ν : Measure S) (μ : Measure S) : EReal))))
             (Or.inl (by simp))
-            (Or.inl (by simpa using hRateFinite))).tendsto
+            (Or.inl (by simp))).tendsto
         have hSum := hAdd.comp hPair
         change Tendsto
           (fun n : ℕ ↦

@@ -90,10 +90,10 @@ private theorem secondCountable_of_separable
   -- weak convergence is already metrizable on separable Borel spaces, so the
   -- remaining input for second countability is exactly separability of the measure space itself.
   -- Local instance justification (defeq pin): the countably generated uniformity must induce the existing weak topology.
-  letI : UniformSpace (ProbabilityMeasure E) :=
+  let : UniformSpace (ProbabilityMeasure E) :=
     TopologicalSpace.pseudoMetrizableSpaceUniformity (ProbabilityMeasure E)
   -- Local instance justification (proof-local temporary data): the transfer uses countable generation of this chosen uniformity.
-  letI :
+  let :
       (uniformity (ProbabilityMeasure E)).IsCountablyGenerated :=
     TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated
       (ProbabilityMeasure E)
@@ -121,7 +121,7 @@ private theorem exists_countable_net_map_simpleFunc (F : MeasureTheory.SimpleFun
               y ≤ ε := by
   classical
   -- Local instance justification (noncanonical choice): enumerate the finite range by a discrete Fin type.
-  letI : Fintype (Set.range F) := F.finite_range.fintype
+  let : Fintype (Set.range F) := F.finite_range.fintype
   let e := Fintype.equivFin (Set.range F)
   let toAmbient : Fin (Fintype.card (Set.range F)) → E := fun y ↦ (e.symm y).1
   have htoAmbient : Continuous toAmbient := continuous_of_discreteTopology
@@ -243,7 +243,7 @@ instance instSecondCountableTopology :
   by_cases hE : Nonempty E
   ·
     -- Local instance justification (proof-local temporary data): this branch supplies the nonemptiness needed for a dense sequence.
-    letI : Nonempty E := hE
+    let : Nonempty E := hE
     have hLP :
         SecondCountableTopology (LevyProkhorov (ProbabilityMeasure E)) := by
       refine Metric.secondCountable_of_almost_dense_set fun ε hε ↦ ?_
@@ -281,13 +281,13 @@ instance instSecondCountableTopology :
             ring
       exact hdist.le
     -- Local instance justification (proof-local temporary data): transfer through the homeomorphism uses second countability of the Lévy–Prokhorov model.
-    letI : SecondCountableTopology (LevyProkhorov (ProbabilityMeasure E)) := hLP
+    let : SecondCountableTopology (LevyProkhorov (ProbabilityMeasure E)) := hLP
     exact (LevyProkhorov.probabilityMeasureHomeomorph (Ω := E)).isEmbedding.secondCountableTopology
   · have hEmpty : IsEmpty (ProbabilityMeasure E) := by
       refine ⟨fun P ↦ ?_⟩
       exact hE P.nonempty
     -- Local instance justification (proof-local temporary data): in the empty branch the probability space has an empty countable basis.
-    letI : IsEmpty (ProbabilityMeasure E) := hEmpty
+    let : IsEmpty (ProbabilityMeasure E) := hEmpty
     infer_instance
 
 end MeasureTheory.ProbabilityMeasure

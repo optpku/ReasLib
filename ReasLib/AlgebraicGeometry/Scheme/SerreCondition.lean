@@ -59,7 +59,7 @@ theorem satisfiesSerreConditionR.of_stalkwise_serreConditionR {X : Scheme.{u}} {
   intro x hx
   let A := X.presheaf.stalk x
   -- Local instance justification (proof-local temporary data): install the explicit stalkwise proof only to invoke the ring-level class API.
-  letI : SerreConditionR A k := hX x
+  let : SerreConditionR A k := hX x
   exact SerreConditionR.isRegularLocalRing_of_ringKrullDim_le A hx
 
 end AlgebraicGeometry.Scheme

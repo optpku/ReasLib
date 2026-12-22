@@ -55,6 +55,7 @@ local instance (priority := 2000) alternatingStationarityRawTupleSeminormedAddCo
 attribute [local instance 2000] rawTupleNormedAddCommGroup rawTupleNormedSpace
   rawTupleInnerProductSpace rawTupleCompleteSpace
 
+omit [FiniteDimensional ℝ ((i : Fin p) → Ei i)] in
 /-- A coordinatewise minimum of a composite model lies in the effective domain of its
 block-separable penalty because the smooth term avoids bottom. -/
 private lemma memEffectiveDomainSeparableSum_of_coordinatewiseMinimum
@@ -107,12 +108,12 @@ private lemma blockCoordinateSlice_hasFDerivAt_ambientGradient
       block_coordinate_slice f x i =
         fun d : Ei i ↦ (f (Function.update x i (x i + d))).toReal := by
     funext d
-    simp [block_coordinate_slice_apply, block_coordinate_update_eq_update, add_assoc, add_comm,
-      add_left_comm]
+    simp [block_coordinate_slice_apply, block_coordinate_update_eq_update, add_comm]
   -- Express the displacement slice as a translated coordinate update.
   rw [hslice]
   exact hcoord
 
+omit [FiniteDimensional ℝ ((i : Fin p) → Ei i)] in
 /-- Replacing a block of a feasible tuple by another feasible block value gives an interior
 finite-domain point of the resulting smooth one-block slice. -/
 private lemma memInteriorFiniteDomain_updateSlice_of_mem_effectiveDomain

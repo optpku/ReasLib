@@ -115,7 +115,6 @@ theorem harmonicBernoulli_tendstoInMeasure_zero_and_ae_limsup_eq_one
         have hEvent :
             {ω | ε ≤ ‖Y n ω‖} =ᵐ[P] {ω | Y n ω = 1} := by
           filter_upwards [hY_support n] with ω hω
-          change (ε ≤ ‖Y n ω‖) = (Y n ω = 1)
           rcases hω with h0 | h1
           · simp [h0, not_le.mpr hε]
           · simp [h1, hε1]
@@ -130,7 +129,6 @@ theorem harmonicBernoulli_tendstoInMeasure_zero_and_ae_limsup_eq_one
         funext n
         have hEvent : {ω | ε ≤ ‖Y n ω‖} =ᵐ[P] (∅ : Set Ω) := by
           filter_upwards [hY_support n] with ω hω
-          change (ε ≤ ‖Y n ω‖) = (ω ∈ (∅ : Set Ω))
           rcases hω with h0 | h1
           · simp [h0, not_le.mpr hε]
           · simp [h1, not_le.mpr hε_gt]

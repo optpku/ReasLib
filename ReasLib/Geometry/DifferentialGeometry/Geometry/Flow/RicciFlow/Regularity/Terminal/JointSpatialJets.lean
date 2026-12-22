@@ -17,7 +17,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 
 open DifferentialGeometry.Tensor.Coordinates
 
-private theorem continuousWithinAt_terminal_of_uniform
+protected theorem Internal.continuousWithinAt_terminal_of_uniform
     {Y Z : Type*} [TopologicalSpace Y] [PseudoMetricSpace Z]
     {F : ℝ → Y → Z} {W : Set Y} {b : ℝ} {y : Y}
     (hF : TendstoUniformlyOn F (F b) (𝓝[<] b) W)
@@ -45,12 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
-
-local instance terminalJointSpatialJetsC1 : IsManifold I 1 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC1
-
-local instance terminalJointSpatialJetsC2 : IsManifold I 2 M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.terminalMetricTimeC2
 
 private theorem chartGram_jets_tendsto_terminal_near_chart_point
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
@@ -142,7 +136,7 @@ theorem solution_chartGram_jets_continuousOn_closed
       ((chartGramOnE_contDiffOn (I := I) (S.base.metric b) p i j).contDiffAt
         ((isOpen_extChartAt_target (I := I) p).mem_nhds hy)).continuousAt_iteratedFDeriv
         (by exact_mod_cast le_top)
-    have hlocal := continuousWithinAt_terminal_of_uniform (hlim r i j)
+    have hlocal := Internal.continuousWithinAt_terminal_of_uniform (hlim r i j)
       hspatial.continuousWithinAt
     have hfull : ContinuousWithinAt (fun q : ℝ × E => iteratedFDeriv ℝ r
         (chartGramOnE (I := I) (S.base.metric q.1) p i j) q.2)

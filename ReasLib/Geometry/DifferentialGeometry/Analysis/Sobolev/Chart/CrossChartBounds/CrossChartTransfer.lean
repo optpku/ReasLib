@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -145,7 +144,6 @@ lemma pouCoeffPushed_contDiffOn
   have h_contDiffOn : ContDiffOn ℝ ∞ Φ (chartTargetEuclid (I := I) (M := M) β) :=
     (contMDiffOn_iff_contDiffOn).mp h_comp
   exact h_contDiffOn.congr hEqOn
-
 
 theorem crossChart_transfer_bound
     [I.Boundaryless] (ρ : SmoothPartitionOfUnity M I M Set.univ) (β α : M) (k : ℕ)
@@ -459,23 +457,6 @@ theorem crossChart_transfer_bound
       ≤ ∑ i ∈ Finset.range (j + 1),
           (j.choose i : ℝ) * B * (((j - i)! : ℝ) * S * D ^ (j - i)) := h_sum_bound
     _ ≤ C * S := h_RHS_le
-
-theorem crossChart_transfer_bound_const
-    [I.Boundaryless] (ρ : SmoothPartitionOfUnity M I M Set.univ) (β α : M) (k : ℕ)
-    {K_M : Set M} (hK_compact : IsCompact K_M)
-    (hK_β : K_M ⊆ (chartAt H β).source)
-    (hK_α : K_M ⊆ (chartAt H α).source) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (u : M → ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-        ∀ j ∈ Finset.range (k + 1),
-        ∀ x ∈ K_M,
-          ‖iteratedFDeriv ℝ j (chartPushed (I := I) (M := M) ρ β u)
-              ((toEuclidean (E := E)) (extChartAt I β x))‖ ≤
-            C * ∑ i ∈ Finset.range (j + 1),
-              ‖iteratedFDeriv ℝ i (chartPushedRaw I α u)
-                (chartTransitionEuclid (I := I) (M := M) β α
-                  ((toEuclidean (E := E)) (extChartAt I β x)))‖ :=
-  crossChart_transfer_bound (I := I) (M := M) ρ β α k hK_compact hK_β hK_α
 
 end Chart
 end Sobolev

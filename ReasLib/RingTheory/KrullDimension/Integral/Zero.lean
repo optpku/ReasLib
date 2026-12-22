@@ -37,7 +37,7 @@ theorem krullDimLE_zero
     Ring.KrullDimLE 0 S :=
   Ring.KrullDimLE.mk₀ fun I hI ↦ by
     -- Local instance justification (proof-local temporary data): the Going-Up API requires the available primality proof as an instance.
-    letI : I.IsPrime := hI
+    let : I.IsPrime := hI
     exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap f hf I
       (Ideal.isMaximal_of_isPrime (I.comap f))
 

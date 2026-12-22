@@ -7,12 +7,17 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Sheaf.SectionSupport
 public import ReasLib.RingTheory.GradedAlgebra.GeneratedBy
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Affine
 public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Restriction
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.StructureSheaf.CommRing
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Monoidal.Adjunction.ProjectionFormula
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Inverse
 public import Mathlib.CategoryTheory.GradedObject.Braiding
@@ -43,21 +48,6 @@ noncomputable section
 universe u
 namespace AlgebraicGeometry.AlgebraicSpace.RelativeProj
 variable {S : Scheme.{u}} {X : AlgebraicSpace S}
-
-/-- The scheme over `S` obtained by viewing a Zariski open of an object of `X_étale` as an
-open subscheme. -/
-def openImmersionOver (U : smallEtaleSite X) (W : U.left.left.Opens) : Over S :=
-  Over.mk (W.ι ≫ U.left.hom)
-
-/-- The open immersion of a Zariski open of `U`, as a morphism of schemes over `S`. -/
-def openImmersionMap (U : smallEtaleSite X) (W : U.left.left.Opens) :
-    openImmersionOver U W ⟶ U.left :=
-  Over.homMk W.ι
-
-/-- The open immersion of a Zariski open of `U`, as a morphism of algebraic spaces over `S`. -/
-def openImmersionι (U : smallEtaleSite X) (W : U.left.left.Opens) :
-    ofOver (openImmersionOver U W) ⟶ ofOver U.left :=
-  ofOverMap (openImmersionMap U W)
 
 /-! The section ring is formed before choosing any small graded-ring model. -/
 namespace EtaleSectionRing
@@ -166,7 +156,6 @@ theorem chartFibreCoverHom_eq {S : Scheme.{u}} {X : AlgebraicSpace S}
       ofOverMap (chartFibreOverHom localπ V) ≫ localCoverHom :=
   rfl
 
-set_option backward.privateInPublic true in
 /-- The projection of an affine-chart fibre to its affine base open, over the ground scheme. -/
 @[expose] private def fibreBaseHom {atlas : smallEtaleSite X} {localScheme : Scheme.{u}}
     (localπ : localScheme ⟶ atlas.left.left) (V : atlas.left.left.affineOpens) :

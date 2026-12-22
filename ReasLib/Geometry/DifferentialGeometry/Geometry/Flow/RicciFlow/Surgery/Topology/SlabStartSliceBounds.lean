@@ -102,7 +102,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   exact curvNormSq_eq (solutionOfMetric (D := RealTimeInterval.univ 0) G.flow.base.metric) k
     z.1 z.2
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier → ℝ}
+protected theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.tendsto_nhdsGT_of_continuousWithinAt_start {f : ℝ × P.Carrier → ℝ}
     {T : Set ℝ} (hT : T ∈ 𝓝[>] a) (y : P.Carrier)
     (hf : ContinuousWithinAt f (T ×ˢ univ) (a, y)) :
     Tendsto (fun t => f (t, y)) (𝓝[>] a) (𝓝 (f (a, y))) := by
@@ -118,10 +118,10 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
         2 * (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
           curvDerivNormSq 0 (G.flow.base.metric a) y := by
   have hIoo : Ioo a s ∈ 𝓝[>] a := Ioo_mem_nhdsGT G.lt
-  have hL := tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
+  have hL := DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.tendsto_nhdsGT_of_continuousWithinAt_start (self_mem_nhdsWithin (s := Ioi a)) y
     ((G.continuousWithinAt_derivWithin_Ici_scalar_at_start y).mono
       (prod_mono Ioi_subset_Ici_self subset_rfl))
-  have hJ (k : ℕ) := tendsto_nhdsGT_of_continuousWithinAt_start
+  have hJ (k : ℕ) := DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.tendsto_nhdsGT_of_continuousWithinAt_start
     (mem_of_superset hIoo Ioo_subset_Ico_self) y
     ((G.curvDerivNormSq_continuousOn k) (a, y) ⟨⟨le_rfl, G.lt⟩, mem_univ y⟩)
   refine le_of_tendsto_of_tendsto hL.abs

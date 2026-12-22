@@ -21,7 +21,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-
 private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     (u : E → ℝ) (g : Fin d → E → ℝ)
@@ -47,7 +46,7 @@ private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M := by
       have hCD : ContDiff ℝ 1 (fun y : E => B.a y i j) :=
-        (B.contDiff_a i j).of_le (by norm_cast)
+        (B.smooth_a i j).of_le (by norm_cast)
       exact abs_diffQuot_a_le_of_bound_on_set (d := d) hCD k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)
@@ -196,7 +195,7 @@ private lemma diffQuot_a_continuous
     Continuous (fun x : E =>
       DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y : E => B.a y i j) x) :=
-  continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+  continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
 
 private lemma integrable_cross_3_summand_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -344,7 +343,6 @@ private lemma integral_const_indicator_g_sq_eq
     · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx]; ring
     · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]; ring]
   rw [MeasureTheory.integral_indicator (isClosed_tsupport η).measurableSet]
-
 
 theorem diffQuot_coeff_cutoff_gradient_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -723,7 +721,6 @@ theorem diffQuot_coeff_cutoff_gradient_bound_nonsmooth_quantitative
             ∂(volume : Measure E) from by ring]
     rw [← h_C_eq]
   exact h_total_bound
-
 
 theorem diffQuot_coeff_cutoff_gradient_bound_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

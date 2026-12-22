@@ -49,15 +49,6 @@ theorem mk_coreInclusion_eq_of_mem_componentSet_of_cutIndices_eq_empty
     ← Continuous.connectedComponentsMap_mk E.capping.coreInclusion.continuous x',
     E.mk_eq_of_mem_componentSet_of_cutIndices_eq_empty C hC hx hx']
 
-theorem cutIndices_nonempty_of_preconnectedSpace [PreconnectedSpace M.Carrier]
-    [Nonempty E.tubes.Index] (C : ConnectedComponents M.Carrier) :
-    E.cutIndices C ≠ ∅ := by
-  obtain ⟨a⟩ := ‹Nonempty E.tubes.Index›
-  refine Finset.nonempty_iff_ne_empty.mp ⟨a, ?_⟩
-  rw [E.mem_cutIndices_iff_exists_tube_mem_componentSet C a]
-  exact ⟨(⟨EuclideanSpace.single 0 1, by simp⟩, ⟨0, by norm_num⟩),
-    (ClosedOrientedManifold.componentSet_eq_univ_of_preconnectedSpace M C ▸ Set.mem_univ _)⟩
-
 theorem noTubeRealization_of_preconnectedSpace [PreconnectedSpace M.Carrier]
     [Nonempty E.tubes.Index] : E.NoTubeRealization :=
   E.noTubeRealization_of_forall_cutIndices_ne_empty fun C =>

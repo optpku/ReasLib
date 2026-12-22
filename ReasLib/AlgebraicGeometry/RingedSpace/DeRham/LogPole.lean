@@ -53,15 +53,15 @@ noncomputable def differentialSpan {S X : Scheme.{u}} (f : X ⟶ S)
     (x : X) (a : X.presheaf.stalk x) :
     ModuleCat.of (X.presheaf.stalk x) (X.presheaf.stalk x) ⟶
       TopCat.Sheaf.RelativeDifferentials.Stalk.target
-        (RingedSpace.DeRham.structureMap f.toLRSHom.toShHom) x :=
+        (RingedSpace.Hom.inverseImageStructureSheafHomComm f.toLRSHom.toShHom) x :=
   @ModuleCat.ofHom (X.presheaf.stalk x) inferInstance
     (X.presheaf.stalk x)
     (TopCat.Sheaf.RelativeDifferentials.Stalk.target
-      (RingedSpace.DeRham.structureMap f.toLRSHom.toShHom) x)
+      (RingedSpace.Hom.inverseImageStructureSheafHomComm f.toLRSHom.toShHom) x)
     inferInstance inferInstance inferInstance (ModuleCat.isModule _)
     (@LinearMap.toSpanSingleton (X.presheaf.stalk x)
       (TopCat.Sheaf.RelativeDifferentials.Stalk.target
-        (RingedSpace.DeRham.structureMap f.toLRSHom.toShHom) x)
+        (RingedSpace.Hom.inverseImageStructureSheafHomComm f.toLRSHom.toShHom) x)
       inferInstance inferInstance (ModuleCat.isModule _)
       (CommRingCat.KaehlerDifferential.d a))
 

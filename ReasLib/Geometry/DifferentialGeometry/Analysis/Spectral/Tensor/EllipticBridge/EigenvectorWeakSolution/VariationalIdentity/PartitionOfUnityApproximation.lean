@@ -13,9 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -82,19 +80,6 @@ def eigenvectorPouApprox
   pouSmul (I := I) (M := M) g r s α
     (eigenvectorSmoothApprox (I := I) (M := M)
       g r s i n).toCcTensor
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma euclidPartial_zero_off_tsupport
-    {u : EuclN → ℝ} (l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ tsupport u) :
-    euclidPartial (E := E) l u y = 0 := by
-  classical
-  have hopen_c : IsOpen (tsupport u)ᶜ := (isClosed_tsupport u).isOpen_compl
-  have hu_evt : u =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem (hopen_c.mem_nhds hy)
-      (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
-    fderiv_const_apply, zero_apply]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -583,7 +568,6 @@ private lemma principalIntegrand_eigenvectorPouApprox_eqOn
       rw [hu_partial_zero k]; ring
     rw [hLHS_zero, hRHS_zero]
 
-
 omit [CompleteSpace E] in
 private lemma bilin_eigenvectorPouApprox_eq_sum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -859,7 +843,6 @@ private lemma bilin_eigenvectorPouApprox_eq_sum
       ring
     rw [hdouble_split]
   rw [hbilin_eq, hPI_volume_to_target, hPI_target_eq, hreorg]
-
 
 omit [CompleteSpace E] in
 lemma bilin_eigenvectorPouApprox_tendsto

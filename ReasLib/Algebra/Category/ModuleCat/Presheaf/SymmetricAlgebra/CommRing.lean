@@ -29,7 +29,7 @@ namespace PresheafOfModules.SymmetricAlgebra
 
 variable {C : Type u} [Category.{v} C]
 variable (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
-variable (F : PresheafOfModules.{w} (RingPresheaf 𝒪))
+variable (F : PresheafOfModules.{w} (ringPresheaf 𝒪))
 
 /-- The commutative symmetric algebra of the module of sections over one object. -/
 abbrev commRingObj (U : Cᵒᵖ) : CommRingCat.{w} :=

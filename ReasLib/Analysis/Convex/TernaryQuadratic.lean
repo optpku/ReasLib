@@ -42,13 +42,6 @@ public lemma ternaryQuadratic_eq_sum_squares (x : EuclideanSpace ℝ (Fin 3)) :
   unfold ternaryQuadratic
   ring
 
-/-- The weighted sum-of-squares identity in the `WithLp` coordinates used by the projections. -/
-private lemma ternaryQuadratic_eq_sum_squares_ofLp (x : EuclideanSpace ℝ (Fin 3)) :
-    ternaryQuadratic x =
-      (x.ofLp 0 - x.ofLp 1 + x.ofLp 2) ^ (2 : ℕ) + 2 * (x.ofLp 1 + 2 * x.ofLp 2) ^ (2 : ℕ) := by
-  -- The `EuclideanSpace` coordinates and `ofLp` coordinates are definitionally the same.
-  simpa using ternaryQuadratic_eq_sum_squares x
-
 /-- The ternary quadratic equals the weighted sum of squared linear forms as a function
 on Euclidean space. -/
 private lemma ternaryQuadratic_as_sum_squares_ofLp :
@@ -58,7 +51,7 @@ private lemma ternaryQuadratic_as_sum_squares_ofLp :
   -- Packaging the pointwise identity as a function equality lets the final `simpa` rewrite the
   -- target `ConvexOn` statement directly.
   funext x
-  exact ternaryQuadratic_eq_sum_squares_ofLp x
+  exact ternaryQuadratic_eq_sum_squares x
 
 /-- The square of a real linear form is convex on its whole domain. -/
 private lemma convexOn_sq_comp_linearMap {E : Type*} [AddCommMonoid E] [Module ℝ E]

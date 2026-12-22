@@ -33,7 +33,7 @@ theorem isArcBetween_insert_iUnion_of_tendsto
     exact mem_image_of_mem _ ⟨(hfrac t ht).1, (hfrac t ht).2.le⟩
   have hgend (t : ℝ) (ht : 0 ≤ t) : g t ≠ p (⌊t⌋₊ + 1) := by
     intro heq
-    have ht1 := hi ⌊t⌋₊ ⟨(hfrac t ht).1, (hfrac t ht).2.le⟩ one_mem_I
+    have ht1 := hi ⌊t⌋₊ ⟨(hfrac t ht).1, (hfrac t ht).2.le⟩ unitInterval.one_mem
       (heq.trans (hf1 ⌊t⌋₊).symm)
     exact (hfrac t ht).2.ne ht1
   have hglt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hlt : ⌊x⌋₊ < ⌊y⌋₊) : g x ≠ g y := by
@@ -101,7 +101,7 @@ theorem isArcBetween_insert_iUnion_of_tendsto
       · have ht' : t ∈ Ioc (0 : ℝ) 1 := ⟨lt_of_le_of_ne ht.1 (Ne.symm ht0), ht.2⟩
         exact Or.inr (hgrange.subset ⟨t⁻¹ - 1, hparam ht', (heq t ht').symm⟩)
     · rintro x (rfl | hx)
-      · exact ⟨0, zero_mem_I, h0⟩
+      · exact ⟨0, unitInterval.zero_mem, h0⟩
       obtain ⟨t, ht, rfl⟩ := hgrange.symm.subset hx
       change 0 ≤ t at ht
       have ht1 : 0 < t + 1 := by linarith

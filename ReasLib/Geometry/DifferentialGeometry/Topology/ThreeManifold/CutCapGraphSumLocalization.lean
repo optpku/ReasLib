@@ -16,23 +16,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private theorem forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor
-    {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) :
-    ∀ {K : List (ConnectedClosedOrientedManifold.{u} 3)},
-      (∀ F ∈ K, isSphereTwoTimesCircleFactor F) →
-      List.Forall₂ (fun (A B : ConnectedClosedOrientedManifold.{u} 3) =>
-        Nonempty (ClosedOrientedManifold.OrientedDiffeomorph
-          A.toClosedOrientedManifold B.toClosedOrientedManifold)) K
-        (List.replicate K.length S)
-  | [], _ => by simp
-  | a :: t, h => by
-    simp only [List.length_cons, List.replicate_succ]
-    exact List.Forall₂.cons
-      (nonempty_orientedDiffeomorph_of_isSphereTwoTimesCircleFactor (h a (by simp)) hS)
-      (forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS
-        fun F hF => h F (by simp [hF]))
-
-private theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate
+protected theorem Internal.exists_orientedDiffeomorph_finiteConnectedSum_replicate
     {L K : List (ConnectedClosedOrientedManifold.{u} 3)}
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S)
     (hKfac : ∀ F ∈ K, isSphereTwoTimesCircleFactor F) :
@@ -42,7 +26,7 @@ private theorem exists_orientedDiffeomorph_finiteConnectedSum_replicate
   finiteConnectedSum_congr
     (List.rel_append (List.forall₂_same.mpr fun _ _ =>
       ⟨ClosedOrientedManifold.OrientedDiffeomorph.refl _⟩)
-      (forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS hKfac))
+      (Internal.forall₂_replicate_of_forall_mem_isSphereTwoTimesCircleFactor hS hKfac))
 
 private theorem forall_mem_replicate_isSphereTwoTimesCircleFactor
     {S : ConnectedClosedOrientedManifold.{u} 3} (hS : isSphereTwoTimesCircleFactor S) (b : ℕ) :
@@ -82,7 +66,7 @@ theorem cutComponentCanonicalGluing_iff_sphericalSummandCompletion
   constructor
   · intro h C hC
     obtain ⟨K, hKfac, hdiff⟩ := h C hC
-    obtain ⟨σ⟩ := exists_orientedDiffeomorph_finiteConnectedSum_replicate hS hKfac
+    obtain ⟨σ⟩ := Internal.exists_orientedDiffeomorph_finiteConnectedSum_replicate hS hKfac
     exact ⟨K.length, hdiff.map fun ρ => ρ.trans σ⟩
   · intro h C hC
     obtain ⟨b, hdiff⟩ := h C hC
@@ -97,7 +81,7 @@ theorem cutCapSummandCanonicalCount_iff_sphericalSummandExponentDetermined
       (forall_mem_replicate_isSphereTwoTimesCircleFactor hS b) hdiff
     simpa using hlen
   · intro h C K hKfac hdiff
-    obtain ⟨σ⟩ := exists_orientedDiffeomorph_finiteConnectedSum_replicate hS hKfac
+    obtain ⟨σ⟩ := Internal.exists_orientedDiffeomorph_finiteConnectedSum_replicate hS hKfac
     have hlen := h C K.length (hdiff.map fun ρ => ρ.trans σ)
     simpa using hlen
 

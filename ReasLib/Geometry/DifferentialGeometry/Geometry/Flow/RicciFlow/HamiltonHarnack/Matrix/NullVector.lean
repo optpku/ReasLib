@@ -154,37 +154,6 @@ private def hamiltonSkewProjection
   fun a b => (U a b - U b a) / 2
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem hamilton_sum_swap_four
-    {A : Type*} [Fintype A]
-    (F : A -> A -> A -> A -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ b, ∑ a, ∑ c, ∑ d, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro b _
-      rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro b _
-      apply Finset.sum_congr rfl
-      intro c _
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ b, ∑ d, ∑ a, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ b, ∑ a, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro c _
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      apply Finset.sum_congr rfl
-      intro c _
-      apply Finset.sum_congr rfl
-      intro d _
-      rw [Finset.sum_comm]
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamilton_sum_four_mul_skew_projection_first
     {A : Type*} [Fintype A]
     (F : A -> A -> A -> A -> Real)
@@ -250,7 +219,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
   calc
     (∑ a, ∑ b, ∑ c, ∑ d, F a b c d * U a b * V c d) =
         ∑ c, ∑ d, ∑ a, ∑ b, F a b c d * U a b * V c d :=
-      hamilton_sum_swap_four _
+      PDE.RicciFlow.Internal.sum4Swap _
     _ = ∑ c, ∑ d, ∑ a, ∑ b,
         F a b c d * U a b * hamiltonSkewProjection V c d := by
       simpa only [mul_assoc, mul_left_comm, mul_comm] using
@@ -258,7 +227,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
           (fun c d a b => F a b c d) V U (fun c d a b => hF a b c d)
     _ = ∑ a, ∑ b, ∑ c, ∑ d,
         F a b c d * U a b * hamiltonSkewProjection V c d :=
-      (hamilton_sum_swap_four _).symm
+      (PDE.RicciFlow.Internal.sum4Swap _).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamiltonBlockQuadratic_skew_projection

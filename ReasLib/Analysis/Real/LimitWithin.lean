@@ -9,6 +9,7 @@ module
 
 public import Mathlib
 public import ReasLib.Analysis.MetricSpace.LimitAlongSet
+import ReasLib.Algebra.Order.Ring.Abs
 
 /-!
 # Limits within subsets of the real line
@@ -181,18 +182,6 @@ lemma exists_mem_near_cluster {S : Set ℝ} {c δ : ℝ}
     simpa [sub_eq_add_neg] using (abs_lt.2 ⟨hleft', hright'⟩ :
       |x - c| < δ)
 
-/-- A quantitative triangle inequality specialized to halving an epsilon. -/
-private lemma abs_sub_lt_of_add {a b c ε : ℝ} (h₁ : |a - b| < ε / 2)
-    (h₂ : |b - c| < ε / 2) : |a - c| < ε := by
-  have htriangle : |a - c| ≤ |a - b| + |b - c| := by
-    have := abs_add_le (a - b) (b - c)
-    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
-  have hsum : |a - b| + |b - c| < ε := by
-    have := add_lt_add h₁ h₂
-    have hhalf : ε / 2 + ε / 2 = ε := by ring
-    simpa [hhalf] using this
-  exact lt_of_le_of_lt htriangle hsum
-
 /-- Membership in `S \ {c}` means membership in `S` and inequality to `c`. -/
 lemma mem_diff_singleton_iff {S : Set ℝ} {x c : ℝ} :
     x ∈ S \ {c} ↔ x ∈ S ∧ x ≠ c := by
@@ -259,7 +248,7 @@ lemma limitWithin_unique (S : Set ℝ) (f : ℝ → ℝ) (c L₁ L₂ : ℝ)
     have h₁bound : |f x - L₁| < ε / 2 := hδ₁ hxS hx_ne hx_lt₁
     have h₂bound : |f x - L₂| < ε / 2 := hδ₂ hxS hx_ne hx_lt₂
     have h₁bound' : |L₁ - f x| < ε / 2 := by simpa [abs_sub_comm] using h₁bound
-    exact abs_sub_lt_of_add h₁bound' h₂bound
+    exact Real.abs_sub_lt_of_add h₁bound' h₂bound
   have hzero : |L₁ - L₂| = 0 := by
     by_contra hpos
     have hpos' : 0 < |L₁ - L₂| :=
@@ -437,7 +426,6 @@ private lemma seq_limit_le {a b : ℕ → ℝ} {L₁ L₂ : ℝ}
   have hcontr : ¬ a N ≤ b N :=
     not_le_of_gt ((lt_trans hlt' hgt))
   exact hcontr (hmono N)
-
 
 /-- If `c` is a cluster point of `S ⊆ ℝ`, `f, g : ℝ → ℝ`
 have limits `L_f, L_g` as `x → c` within `S`, and `f x ≤ g x` for all
@@ -679,11 +667,6 @@ lemma clusterPoint_iff_of_local_agree
       · exact hx_ne
     exact ⟨x, hset⟩
 
-/-- The ε–δ condition for the limit within `S` implies the corresponding
-condition within `A` provided the sets coincide on a punctured neighborhood of
-`c`. -/
-alias limitWithin_imp_of_local_agree := _root_.LimitAlongSet.limitWithin_imp_of_local_agree
-
 /-- Proposition 3.1.15(ii): Under the same local agreement near `c` and assuming
 `c` is a cluster point of `S`, the limit of `f` along `S` at `c` equals that of
 its restriction to `A`. -/
@@ -703,8 +686,8 @@ lemma limitWithin_iff_of_local_agree
         (∀ ⦃ε : ℝ⦄, 0 < ε → ∃ δ > 0,
           ∀ ⦃x : ℝ⦄, x ∈ A → x ≠ c → |x - c| < δ → |f x - L| < ε) := by
     constructor
-    · exact limitWithin_imp_of_local_agree hα hA
-    · exact limitWithin_imp_of_local_agree hα hA.symm
+    · exact LimitAlongSet.limitWithin_imp_of_local_agree hα hA
+    · exact LimitAlongSet.limitWithin_imp_of_local_agree hα hA.symm
   exact and_congr h_cluster h_tendsto
 
 /-- For a function `f : ℝ → ℝ`, the right-hand limit of `f`
@@ -789,7 +772,6 @@ lemma limitWithin_iff_left_right {S : Set ℝ} {c L : ℝ} {f : ℝ → ℝ}
               have hdist' : |x - c| < δr := lt_of_lt_of_le hdist (min_le_right _ _)
               exact hδr hxs_right hxc hdist'⟩⟩
   exact ⟨hSc, by simpa [LeftLimitWithin, RightLimitWithin] using limit_iff⟩
-
 
 end RealLimit
 end

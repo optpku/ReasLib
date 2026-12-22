@@ -354,7 +354,7 @@ private theorem isSubProbabilityMeasure_of_mass_le_one (μ : FiniteMeasure ℝ)
 private theorem finiteCdf_defective_of_mass_le_one
     (μ : FiniteMeasure ℝ) (hμ : μ.mass ≤ 1) :
     IsDefectiveDistributionFunction (finiteCdf μ) :=
-  isDefectiveDistributionFunction_finiteCdf μ
+  @instIsDefectiveDistributionFunction_finiteCdf μ
     (isSubProbabilityMeasure_of_mass_le_one μ hμ)
 
 /-- The endpoint value of the finite CDF is the total mass of the measure. -/

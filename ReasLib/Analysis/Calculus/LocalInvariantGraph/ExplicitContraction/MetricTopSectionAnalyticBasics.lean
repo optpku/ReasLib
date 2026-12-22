@@ -69,15 +69,7 @@ theorem centerMap_antilipschitz
   -- The inverse is `lower⁻¹`-Lipschitz; apply it to the center images and cancel.
   have hlip := (d.inverseCenter_lipschitzWith ζ).dist_le_mul
     (d.centerMap ζ u) (d.centerMap ζ v)
-  have hleft : d.inverseCenter ζ (d.centerMap ζ u) = u := by
-    rw [d.inverseCenter_eq ζ]
-    exact Function.leftInverse_invFun (d.centerMap_bijective ζ).1 u
-  have hright : d.inverseCenter ζ (d.centerMap ζ v) = v := by
-    rw [d.inverseCenter_eq ζ]
-    exact Function.leftInverse_invFun (d.centerMap_bijective ζ).1 v
-  rw [hleft, hright] at hlip
-  -- `hlip : dist u v ≤ lower⁻¹ * dist (centerMap u) (centerMap v)`.
-  simpa only [NNReal.coe_inv] using hlip
+  simpa only [d.inverseCenter_centerMap, NNReal.coe_inv] using hlip
 
 /-! ## Center-map derivative control (self-contained port).
 
@@ -221,7 +213,6 @@ theorem bunching_change_of_variables_pos
     (0 : ℝ) < (d.lower : ℝ)⁻¹ :=
   inv_pos.mpr (by exact_mod_cast d.hlower_pos)
 
-
 /-! ## Step 3 scaffolding: definitional bridges.
 
 The order-`r` obligation is `HasFDerivAt (fun y ↦ (ftaylorSeries ℝ ζ y) (r-1)) ((a u).curryLeft) u`.
@@ -239,6 +230,5 @@ theorem ftaylorSeries_eq_iteratedFDeriv (ζ : ℝ → X) (m : ℕ) (y : ℝ) :
 multilinear iterated derivative. -/
 theorem iteratedDeriv_eq_iteratedFDeriv_ones (ζ : ℝ → X) (m : ℕ) (y : ℝ) :
     iteratedDeriv m ζ y = (iteratedFDeriv ℝ m ζ y) (fun _ : Fin m => (1 : ℝ)) := rfl
-
 
 end LocalInvariantGraph

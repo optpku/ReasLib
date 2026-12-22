@@ -68,13 +68,6 @@ theorem common_denominator_scaled_vector_eq_smul_real {n : ℕ} (v : Fin n → �
     (rational_vector_common_denominator v : ℝ) * (v i : ℝ)
   exact_mod_cast hi
 
-private lemma natSizeMul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := by
-  refine Nat.size_le.2 ?_
-  calc
-    a * b < 2 ^ Nat.size a * 2 ^ Nat.size b :=
-      Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self a) (Nat.lt_size_self b)
-    _ = 2 ^ (Nat.size a + Nat.size b) := by rw [pow_add]
-
 private lemma natSizeFinsetProd_le_sum {α : Type*} (s : Finset α) (f : α → ℕ)
     (hs : s.Nonempty) : Nat.size (∏ i ∈ s, f i) ≤ ∑ i ∈ s, Nat.size (f i) := by
   classical
@@ -84,7 +77,7 @@ private lemma natSizeFinsetProd_le_sum {α : Type*} (s : Finset α) (f : α → 
       by_cases hNonempty : s.Nonempty
       · simp only [Finset.prod_insert ha, Finset.sum_insert ha]
         exact
-          (natSizeMul_le (f a) (∏ i ∈ s, f i)).trans
+          (Nat.size_mul_le (f a) (∏ i ∈ s, f i)).trans
             (Nat.add_le_add_left (ih hNonempty) _)
       · rw [Finset.not_nonempty_iff_eq_empty.mp hNonempty]
         simp
@@ -139,7 +132,7 @@ private lemma scaledCoordinateEncoding_le_rationalVector {n : ℕ} (v : Fin n �
       (Finset.mem_univ i)
   have hDenSum := commonDenominatorSize_le_sumDenSizes v i
   have hProductSize : Nat.size (k * (v i).num.natAbs) ≤
-      Nat.size k + Nat.size (v i).num.natAbs := natSizeMul_le _ _
+      Nat.size k + Nat.size (v i).num.natAbs := Nat.size_mul_le _ _
   simp only [EncodingSize.integer_eq, EncodingSize.rationalVector_eq_sum,
     EncodingSize.rational_eq, hCoordinate, Int.natAbs_mul, Int.natAbs_natCast,
     Finset.sum_add_distrib]

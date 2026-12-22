@@ -39,16 +39,16 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem secondMetricPairTraceOperator_joint
+theorem RicciDeTurckPairing.cometricDoublePairTraceCoefficient_metricPerturbationPath_jointlySmooth
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    {delta : Real}
-    (hdelta : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) delta)
-    (hdeltaZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
-    JointlySmoothCcTensorFamily g 6 2 (metricPerturbationPathDomain delta delta)
+    {δ : Real}
+    (hδ : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g T) δ)
+    (hδZ : gFibreOpBound (I := I) (M := M) g
+      (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) δ) :
+    JointlySmoothCcTensorFamily g 6 2 (metricPerturbationPathDomain δ δ)
       (fun t => cometricDoublePairTraceCoefficient g
-        (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t)) := by
+        (metricPerturbationPath (I := I) g T 0 hδ hδZ t)) := by
   rw [JointlySmoothCcTensorFamily]
   have hCLM := contMDiffOn_clm_section_of_apply (I := I) (M := M)
     (F₁ := Tensor0SModel 6 Real E)
@@ -58,24 +58,24 @@ private theorem secondMetricPairTraceOperator_joint
     (φ := fun p : M × Real =>
       (show Tensor0SSpace 6 I p.1 →L[Real] Tensor0SSpace 2 I p.1 from
         (cometricDoublePairTraceCoefficient g
-          (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2)).toSection p.1))
-    (S := metricPerturbationPathDomain delta delta)
+          (metricPerturbationPath (I := I) g T 0 hδ hδZ p.2)).toSection p.1))
+    (S := metricPerturbationPathDomain δ δ)
     (fun Y => by
       have hY : ContMDiffOn (I.prod 𝓘(Real, Real))
           (I.prod 𝓘(Real, Tensor0SModel 6 Real E)) ∞
           (fun p : M × Real => TotalSpace.mk' (Tensor0SModel 6 Real E)
             (E := fun z : M => Tensor0SSpace 6 I z) p.1 (Y p.1))
           ((Set.univ : Set M) ×ˢ
-            metricPerturbationPathDomain delta delta) :=
+            metricPerturbationPathDomain δ δ) :=
         Y.contMDiff.comp_contMDiffOn contMDiffOn_fst
       have h4 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn
-        (I := I) (p := 4) g T 0 hdelta hdeltaZ
+        (I := I) (p := 4) g T 0 hδ hδZ
         (fun p : M × Real => Y p.1) hY
       have h2 := cometricDoubleTraceFib_metricPerturbationPath_jointContMDiffOn
-        (I := I) (p := 2) g T 0 hdelta hdeltaZ
+        (I := I) (p := 2) g T 0 hδ hδZ
         (fun p : M × Real =>
           cometricDoubleTraceFib (I := I)
-            (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ p.2) 4 p.1
+            (metricPerturbationPath (I := I) g T 0 hδ hδZ p.2) 4 p.1
             (Y p.1)) h4
       refine h2.congr (fun p _ => ?_)
       refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 Real E)
@@ -99,7 +99,8 @@ theorem edgePairMono_joint
       (fun t => topOrderPairingCoefficient (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G sigma) := by
   have h := JointlySmoothCcTensorFamily.comp g
-    (secondMetricPairTraceOperator_joint (I := I) (M := M) g T hdelta hdeltaZ)
+    (RicciDeTurckPairing.cometricDoublePairTraceCoefficient_metricPerturbationPath_jointlySmooth
+      (I := I) (M := M) g T hdelta hdeltaZ)
     (JointlySmoothCcTensorFamily.const g
       (rsDomDomCongrSection (I := I) (M := M) g 2 6 pairTracePermutation
         (slotExtendIter (I := I) (M := M) g 0 4 2
@@ -155,7 +156,7 @@ theorem edgeLiePair_joint
   simpa only [Fin.sum_univ_three] using hscaled
 
 omit [SigmaCompactSpace M] in
-private theorem ricciHalf_joint
+protected theorem Internal.ricciHalf_joint
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -179,7 +180,7 @@ private theorem ricciHalf_joint
   simpa only [ricciPalatiniHalfCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff] using hsum
 
 omit [SigmaCompactSpace M] in
-private theorem ricciDecomposition0_joint
+protected theorem Internal.ricciDecomposition0_joint
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -246,7 +247,7 @@ private theorem endo_joint
     JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain delta delta)
       (fun t => deTurckLieEndoTermField (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) g_bg) := by
-  have hall := deTurckLieCoeffField_metricPerturbationPath_jointSmooth
+  have hall := deTurckLieCoeffField_metricPerturbationPath_jointContMDiff
     (I := I) (M := M) g T 0 hdelta hdeltaZ g_bg
   have hcov := covDeriv_joint (I := I) (M := M)
     g g_bg T hdelta hdeltaZ
@@ -281,9 +282,9 @@ theorem rhsDecomposition0_joint
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta) :
     JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain delta delta)
       (rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ) := by
-  have hRicci := ricciHalf_joint (I := I) (M := M)
+  have hRicci := Internal.ricciHalf_joint (I := I) (M := M)
     g T hdelta hdeltaZ
-  have hDecomposition := ricciDecomposition0_joint (I := I) (M := M)
+  have hDecomposition := Internal.ricciDecomposition0_joint (I := I) (M := M)
     g T hdelta hdeltaZ
   have hLie := lieDecomposition_joint (I := I) (M := M)
     g g_bg T hdelta hdeltaZ

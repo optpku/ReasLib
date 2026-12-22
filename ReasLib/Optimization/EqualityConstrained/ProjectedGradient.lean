@@ -239,6 +239,7 @@ structure Run (ambientDim constraintDim tangentDim : ℕ) where
     ∀ k, 1 ≤ k → active k → DifferentiableAt ℝ objective (iterate k)
   constraintDifferentiableAt :
     ∀ k, 1 ≤ k → active k → DifferentiableAt ℝ constraint (iterate k)
+  /-- The QR factorization at the current iterate satisfies `∇ C(x_k)ᵀ = Y_k R_k`. -/
   qrFactorization :
     ∀ k, 1 ≤ k → active k →
       jacobianTranspose constraint (iterate k) =
@@ -263,18 +264,21 @@ structure Run (ambientDim constraintDim tangentDim : ℕ) where
   rFactor_nonsingular :
     ∀ k, 1 ≤ k → active k →
       IsUnit (Matrix.det (rFactor k))
+  /-- The reduced gradient is `ḡ_k = Z_kᵀ ∇ f(x_k)`. -/
   reducedGradient_eq :
     ∀ k, 1 ≤ k → active k →
       reducedGradient k =
         NullSpace.reducedGradient
           (zFactor k)
           (gradient objective (iterate k))
+  /-- At a continuing stage the search direction is `d_k = -Z_k ḡ_k`. -/
   direction_eq :
     ∀ k, 1 ≤ k → active (k + 1) →
       direction k =
         NullSpace.direction (zFactor k) (reducedGradient k)
   initialStep_pos :
     ∀ k, 1 ≤ k → active (k + 1) → 0 < initialStep k
+  /-- Each round of backtracking halves the preceding trial step. -/
   stepSize_eq :
     ∀ k, 1 ≤ k → active (k + 1) →
       stepSize k = initialStep k / (2 : ℝ) ^ backtrackingCount k
@@ -368,13 +372,6 @@ theorem terminatedAt_iff
     method.terminatedAt k ↔ ‖method.reducedGradient k‖ ≤ method.tolerance :=
   Iff.rfl
 
-/-- The initial point belongs to the zero set of the constraint. -/
-theorem initialPoint_mem_feasibleSet
-    (method : Run ambientDim constraintDim tangentDim)
-    :
-    method.initialPoint ∈ feasibleSet method.constraint :=
-  method.initialPoint_mem
-
 /-- The constraint vanishes at the initial point. -/
 theorem constraint_initialPoint_eq_zero
     (method : Run ambientDim constraintDim tangentDim) :
@@ -397,68 +394,12 @@ theorem active_of_active_succ
     method.active k :=
   (method.active_succ_iff_not_terminatedAt hk).1 hactive |>.1
 
-/-- At each active stage `k ≥ 1`, the objective is differentiable at `x_k`. -/
-theorem objectiveDifferentiableAt_of_active
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    DifferentiableAt ℝ method.objective (method.iterate k) :=
-  method.objectiveDifferentiableAt k hk hactive
-
-/-- At each active stage `k ≥ 1`, the constraint is differentiable at `x_k`. -/
-theorem constraintDifferentiableAt_of_active
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    DifferentiableAt ℝ method.constraint (method.iterate k) :=
-  method.constraintDifferentiableAt k hk hactive
-
-/-- The QR factor `R_k` is upper triangular at every active stage `k ≥ 1`. -/
-theorem rFactor_upperTriangular_of_active
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    (method.rFactor k).BlockTriangular id :=
-  method.rFactor_upperTriangular k hk hactive
-
-/-- At each active stage `k ≥ 1`, the transposed constraint Jacobian factors as
-`∇ C(x_k)ᵀ = Y_k R_k`. -/
-theorem qrFactorization_of_active
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    jacobianTranspose method.constraint (method.iterate k) =
-      method.yFactor k * method.rFactor k :=
-  method.qrFactorization k hk hactive
-
-/-- At each active stage `k ≥ 1`, the reduced gradient is `ḡ_k = Z_kᵀ ∇ f(x_k)`. -/
-theorem reducedGradient_eq_of_active
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    method.reducedGradient k =
-      NullSpace.reducedGradient
-        (method.zFactor k)
-        (gradient method.objective (method.iterate k)) :=
-  method.reducedGradient_eq k hk hactive
-
 /-- For `k ≥ 1` with stage `k + 1` active, the correction factor `R_k` is nonsingular. -/
 theorem rFactor_nonsingular_of_active_succ
     (method : Run ambientDim constraintDim tangentDim)
     {k : ℕ} (hk : 1 ≤ k) (hactive : method.active (k + 1)) :
     IsUnit (Matrix.det (method.rFactor k)) :=
   method.rFactor_nonsingular k hk (method.active_of_active_succ hk hactive)
-
-/-- For `k ≥ 1` with stage `k + 1` active, the search direction is `d_k = -Z_k ḡ_k`. -/
-theorem direction_eq_of_active_succ
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active (k + 1)) :
-    method.direction k =
-      NullSpace.direction (method.zFactor k) (method.reducedGradient k) :=
-  method.direction_eq k hk hactive
-
-/-- For `k ≥ 1` with stage `k + 1` active, the accepted step size is the initial trial
-step divided by two to the recorded backtracking exponent. -/
-theorem stepSize_eq_initialStep_div_pow
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active (k + 1)) :
-    method.stepSize k = method.initialStep k / (2 : ℝ) ^ method.backtrackingCount k :=
-  method.stepSize_eq k hk hactive
 
 /-- For `k ≥ 1` with stage `k + 1` active, every earlier dyadic trial step fails to
 produce an accepted point within the correction bound. -/
@@ -596,13 +537,6 @@ theorem acceptedTrial_correctionAccepted
       (method.iterate k)
       (method.acceptedTrial k) := by
   exact (method.acceptedTrial_spec_iff k).mp (method.acceptedTrial_isAccepted hk hactive) |>.2.2.2.2
-
-/-- For `k ≥ 1` with stage `k + 1` active, the next iterate equals the accepted trial point. -/
-theorem iterate_succ_eq_acceptedTrial
-    (method : Run ambientDim constraintDim tangentDim)
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active (k + 1)) :
-    method.iterate (k + 1) = method.acceptedTrial k :=
-  method.iterate_succ k hk hactive
 
 end Run
 

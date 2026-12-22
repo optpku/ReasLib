@@ -13,7 +13,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
@@ -339,62 +338,6 @@ private lemma christoffelTrace_proj_eq_wCoord_sum
   refine Finset.sum_congr rfl (fun l _ => ?_)
   rw [hInvGramEval k l, hChristEval k l m]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chartα_proj_covRS_chartBasis_eq_euclidPartial_plus_lower
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T₀ : SmoothCcTensor g r s)
-    (m : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    tensorChartComponentProjection (E := E) r s Idx Jdx
-        ((trivializationAt (TensorRSModel r s ℝ E)
-            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-          ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
-            (fun z : M => T₀.toSection z) b
-            (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))) =
-      euclidPartial (E := E) m
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
-            (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx))
-          ((toEuclidean (E := E)) ((extChartAt I α) b)) +
-        covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx
-          ((toEuclidean (E := E)) ((extChartAt I α) b)) := by
-  classical
-  set y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
-    (toEuclidean (E := E)) ((extChartAt I α) b) with hy_def
-  have hb_source : b ∈ (extChartAt I α).source :=
-    chartLeviCivitaGoodSet_mem_extChartAt_source (I := I) hb
-  have hb_target : (extChartAt I α) b ∈ (extChartAt I α).target :=
-    (extChartAt I α).map_source hb_source
-  have hy_mem : y ∈ DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M)
-    α :=
-    ⟨(extChartAt I α) b, hb_target, rfl⟩
-  have hsymm_te : (toEuclidean (E := E)).symm y = (extChartAt I α) b := by
-    rw [hy_def]; exact (toEuclidean (E := E)).symm_apply_apply _
-  have hleft_inv : (extChartAt I α).symm ((extChartAt I α) b) = b :=
-    (extChartAt I α).left_inv hb_source
-  have hb_eq : (extChartAt I α).symm ((toEuclidean (E := E)).symm y) = b := by
-    rw [hsymm_te, hleft_inv]
-  have hLHS_eq :
-      (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)).toFun
-        (fun z : M => T₀.toSection z) b
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b) =
-      chartTensorRSCovariantDerivative (I := I) r s g α T₀.toSection
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m) b := by
-    have htdef := tensorCovDerivAt_def (I := I) (M := M) g r s T₀ b
-      (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)
-    have hagree := tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
-      (I := I) (M := M) g r s T₀ α m hb
-    exact htdef.symm.trans hagree
-  rw [hLHS_eq]
-  have hB1 := covDerivComponent_eq_euclidPartial_add_lowerOrder
-    (I := I) (M := M) g r s T₀ α m Idx Jdx hy_mem
-  rw [hb_eq] at hB1
-  rw [hB1]
-
 private noncomputable def christoffelTracePrincipalCoeff
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -534,7 +477,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α Idx Jdx)) y +
               covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
       refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [chartα_proj_covRS_chartBasis_eq_euclidPartial_plus_lower
+      rw [Internal.chartProjection_covRS_chartBasis_eq_partial_add_lower
         (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
     rw [hStep2]
     have hStep3 :
@@ -602,7 +545,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
                 DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y := by
         intro m
-        rw [covDerivComponent_lowerOrder_eq_linearCombination
+        rw [covDerivLowerOrderTerm_def
           (I := I) (M := M) g r s T₀ α m Idx Jdx y]
         rw [← Finset.sum_product']
         refine Finset.sum_congr rfl (fun p _ => ?_)

@@ -17,7 +17,7 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem finite_circle_lift_inter_compact
+theorem finite_circle_lift_inter_compact
     {K : Set loopCircle} (hK : K.Finite) {C : Set ℝ} (hC : IsCompact C) :
     (((↑) : ℝ → loopCircle) ⁻¹' K ∩ C).Finite := by
   have hd : IsDiscrete (((↑) : ℝ → loopCircle) ⁻¹' K) :=
@@ -26,7 +26,7 @@ private theorem finite_circle_lift_inter_compact
   exact (hC.inter_left (hK.isClosed.preimage (AddCircle.continuous_mk' 1))).finite
     (hd.mono inter_subset_left)
 
-private theorem surjective_fundamentalGroup_map_homeomorph
+theorem surjective_fundamentalGroup_map_homeomorph
     {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] (e : Y ≃ₜ Z) (y : Y) :
     Function.Surjective (FundamentalGroup.map (e : C(Y, Z)) y) := by
   have h := (fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
@@ -40,7 +40,7 @@ private theorem surjective_fundamentalGroup_map_homeomorph
     rfl
   rwa [heq] at h
 
-private theorem product_fiber_mem_iff
+protected theorem product_fiber_mem_iff
     {E : Type*} [TopologicalSpace E] {M Q X : Set E}
     (φ : (M × Q) ≃ₜ X) (q : Q) (x : X) :
     (x : E) ∈ range (fun m : M => (φ (m, q) : E)) ↔ (φ.symm x).2 = q := by
@@ -54,7 +54,7 @@ private theorem product_fiber_mem_iff
     change (φ ((φ.symm x).1, q) : E) = (x : E)
     rw [heq, φ.apply_symm_apply]
 
-private theorem surjective_fundamentalGroup_circle_conjugate
+protected theorem Internal.surjective_fundamentalGroup_circle_conjugate
     {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
     (eY : loopCircle ≃ₜ Y) (eZ : loopCircle ≃ₜ Z) (f : C(Y, Z))
     (hf : ∀ y, Function.Surjective (FundamentalGroup.map f y)) :
@@ -74,7 +74,7 @@ private theorem surjective_fundamentalGroup_circle_conjugate
     rw [hz, hw, hv]
   exact congrArg (fun a => FundamentalGroup.toPath a) hmap
 
-private theorem exists_ordered_lifts_of_same_mark
+theorem exists_ordered_lifts_of_same_mark
     (ρ : C(loopCircle, loopCircle)) {K : Set loopCircle}
     (hmore : ∃ x y : loopCircle, x ≠ y ∧ ρ x = ρ y ∧ ρ x ∈ K) :
     ∃ a b : ℝ, a < b ∧ b < a + 1 ∧ ρ (a : loopCircle) = ρ (b : loopCircle) ∧
@@ -92,7 +92,7 @@ private theorem exists_ordered_lifts_of_same_mark
     · simpa only [hax, hby] using hρ.symm
     · simpa only [hby, ← hρ] using hxK
 
-private theorem exists_returning_arc_of_circle_interval
+protected theorem Internal.exists_returning_arc_of_circle_interval
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {ι : Type*} {J M Q X : Set E} (hJ : IsPLSphere 1 J)
     (e : loopCircle ≃ₜ J) (φ : (M × Q) ≃ₜ X) (hJX : J ⊆ X) (q : ι → Q)
@@ -108,9 +108,9 @@ private theorem exists_returning_arc_of_circle_interval
   obtain ⟨γ, hγ, hγ0, hγ1⟩ :=
     hJ.exists_isPLHomeomorphOn_Icc_image_circleInterval e hab hba
   have hga : g a ∈ range (fun m : M => (φ (m, q i) : E)) :=
-    (product_fiber_mem_iff φ (q i) _).mpr ha
+    (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mpr ha
   have hgb : g b ∈ range (fun m : M => (φ (m, q i) : E)) :=
-    (product_fiber_mem_iff φ (q i) _).mpr hb
+    (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mpr hb
   refine ⟨g '' Icc a b, γ, hγ, ?_, ?_, ?_⟩
   · rintro _ ⟨t, -, rfl⟩
     exact (e _).property
@@ -130,7 +130,7 @@ private theorem exists_returning_arc_of_circle_interval
         exact mem_insert_of_mem _ rfl
       obtain ⟨k, hk⟩ := mem_iUnion.mp htf
       exact (havoid t ⟨lt_of_le_of_ne ht.1 (Ne.symm hta), lt_of_le_of_ne ht.2 htb⟩ k
-        ((product_fiber_mem_iff φ (q k) _).mp hk)).elim
+        ((PiecewiseLinear.product_fiber_mem_iff φ (q k) _).mp hk)).elim
     · intro y hy
       rcases mem_insert_iff.mp hy with hy | hy
       · subst y
@@ -161,7 +161,7 @@ theorem exists_returning_arc_of_primitive_longitude
   let ρ : C(loopCircle, loopCircle) :=
     (eQ.symm : C(Q, loopCircle)).comp (π.comp (eJ : C(loopCircle, J)))
   have hρonto : Function.Surjective (FundamentalGroup.map ρ 0) :=
-    surjective_fundamentalGroup_circle_conjugate eJ eQ π honto
+    Internal.surjective_fundamentalGroup_circle_conjugate eJ eQ π honto
   obtain ⟨F, hlift, hperiod⟩ := exists_primitive_real_lift ρ hρonto
   let K : Set loopCircle := eQ ⁻¹' range q
   let P : Set ℝ := ((↑) : ℝ → loopCircle) ⁻¹' K
@@ -182,7 +182,7 @@ theorem exists_returning_arc_of_primitive_longitude
     have hcoord : π (eJ (t : loopCircle)) = q i := (hFproj t).symm.trans hi.symm
     have hfiber : (eJ (t : loopCircle) : E) ∈
         range (fun m : M => (φ (m, q i) : E)) :=
-      (product_fiber_mem_iff φ (q i) _).mpr hcoord
+      (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mpr hcoord
     have hc := hcross i _ ⟨(eJ (t : loopCircle)).property, hfiber⟩
     have hn := HasPLCurveCrossingOnAt.not_isLocalExtr_longitude_lift φ hJX eJ eQ
       F F.continuous hFproj hi.symm hc
@@ -191,8 +191,8 @@ theorem exists_returning_arc_of_primitive_longitude
     obtain ⟨i, p, hp, s, hs, hps⟩ := hmore
     let u : J := ⟨p, hp.1⟩
     let v : J := ⟨s, hs.1⟩
-    have hu : π u = q i := (product_fiber_mem_iff φ (q i) _).mp hp.2
-    have hv : π v = q i := (product_fiber_mem_iff φ (q i) _).mp hs.2
+    have hu : π u = q i := (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mp hp.2
+    have hv : π v = q i := (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mp hs.2
     refine ⟨eJ.symm u, eJ.symm v, ?_, ?_, ?_⟩
     · intro huv
       exact hps (congrArg Subtype.val (eJ.symm.injective huv))
@@ -221,7 +221,7 @@ theorem exists_returning_arc_of_primitive_longitude
     change eQ (F t : loopCircle) ∈ range q
     exact ⟨k, ((hFproj t).trans he).symm⟩
   obtain ⟨B, γ, hγ, hBJ, hend, hinter⟩ :=
-    exists_returning_arc_of_circle_interval hJ eJ φ hJX q hcd hdc i hc hd hav
+    Internal.exists_returning_arc_of_circle_interval hJ eJ φ hJX q hcd hdc i hc hd hav
   exact ⟨i, B, γ, hγ, hBJ, hend, hinter⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

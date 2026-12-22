@@ -10,6 +10,7 @@ module
 public import ReasLib.Analysis.Convex.MatrixPolyhedron.ActiveRows
 public import ReasLib.Geometry.Convex.Conic
 public import ReasLib.Optimization.IntegerProgramming.SmallRationalSolution
+import ReasLib.Algebra.Polynomial.NatEval
 import ReasLib.Analysis.Convex.MatrixPolyhedron.Homogenization
 import ReasLib.Analysis.Convex.MatrixPolyhedron.MinkowskiWeyl
 import ReasLib.Analysis.Convex.MinkowskiWeyl
@@ -35,22 +36,6 @@ vertex–ray and inequality presentations.
 public section
 
 open scoped BigOperators Matrix Pointwise
-
-/-- Evaluation of a polynomial
-with natural coefficients is monotone. -/
-private lemma polynomialNatEval_monotone (p : Polynomial ℕ) : Monotone p.eval := by
-  -- Split into constants, sums, and positive-degree monomials.
-  refine Polynomial.induction_on p ?_ ?_ ?_
-  · intro c a b hab
-    -- A constant polynomial takes the same value at both inputs.
-    simp
-  · intro q r hq hr a b hab
-    -- Addition preserves the two induction inequalities.
-    simpa only [Polynomial.eval_add] using Nat.add_le_add (hq hab) (hr hab)
-  · intro k c _ a b hab
-    -- Powers preserve order, and multiplication by the coefficient preserves it again.
-    simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
-    exact Nat.mul_le_mul_left c (Nat.pow_le_pow_left hab (k + 1))
 
 /-- An entrywise bound controls
 the encoding size of a finite rational linear system. -/
@@ -227,7 +212,7 @@ theorem rational_vertices_have_polynomially_bounded_encoding_size
   refine ⟨v, hx_eq, hv_size.trans ?_⟩
   calc
     p.eval (EncodingSize.rationalLinearSystemEncodingSize B c) ≤ p.eval ((n + L + 3) ^ 3) :=
-      polynomialNatEval_monotone p hsystem_size
+      Polynomial.monotone_nat_eval p hsystem_size
     _ = (p.comp ((Polynomial.X + 3) ^ 3)).eval (n + L) := by
       simp [Polynomial.eval_comp]
 
@@ -392,7 +377,7 @@ theorem rational_extreme_rays_have_polynomially_bounded_rescaled_encoding_size
       refine ⟨t, ht_pos, r', hr'_eq, hr'_size.trans ?_⟩
       calc
         p.eval (EncodingSize.rationalLinearSystemEncodingSize B c) ≤
-            p.eval ((k + 1 + L + 3) ^ 3) := polynomialNatEval_monotone p hsystem_size
+            p.eval ((k + 1 + L + 3) ^ 3) := Polynomial.monotone_nat_eval p hsystem_size
         _ = (p.comp ((Polynomial.X + 3) ^ 3)).eval (k + 1 + L) := by
           simp [Polynomial.eval_comp]
 

@@ -231,9 +231,8 @@ section
 variable {m : ℕ}
 local notation "EuN" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin (m + 1)))))
-local instance : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
-  closedCellChartedSpaceSucc m
-local instance : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) := closedCellIsManifold m
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private def closedCellCoordinateEquiv
     (e : EuclideanSpace ℝ (Fin (m + 1)) ≃ᴬ[ℝ] EuclideanSpace ℝ (Fin (m + 1))) :
@@ -640,7 +639,6 @@ theorem contDiffOn_of_homogeneous_metric_divergence_equation
       ContDiffOn ℝ (⊤ : ℕ∞) U (Ioo a b ×ˢ Ω) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
   exact contDiffOn_of_metric_equation_succ hG hreg α hΩ hΩs
-
 
 theorem metric_divergence_eq_of_homogeneous_weak_equation
     {H M : Type*} [TopologicalSpace H]

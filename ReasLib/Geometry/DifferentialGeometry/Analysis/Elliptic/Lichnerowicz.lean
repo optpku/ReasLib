@@ -18,11 +18,9 @@ import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 
@@ -40,7 +38,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
-
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -526,7 +523,7 @@ private theorem ricciTensor_grad_grad_contMDiff
         (gradFun (I := I) g f b) (gradFun (I := I) g f b)) := by
   classical
   have hRic := ricciTensor_contMDiff (I := I) g
-  have hG := gradFun_contMDiff_total_section (I := I) g hf
+  have hG := Geometry.Operator.gradFun_contMDiff_total (I := I) g hf
   have happ :
       ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
         (fun m : M => (⟨m,

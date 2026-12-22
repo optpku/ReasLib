@@ -458,18 +458,6 @@ private theorem slotdiffReduce
   · rw [Finset.sum_comm]
     rw [← slotdiffStarB (I := I) S (t : Real) k q basis horth' I0]
 
-private theorem sumDiag {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (X : Idx → Idx → Real) :
-    (∑ i : Idx, ∑ j : Idx, identityInvMetric (Idx := Idx) i j * X i j)
-      = ∑ i : Idx, X i i := by
-  classical
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.sum_eq_single i]
-  · rw [identityInvMetric_apply_self, one_mul]
-  · intro j _ hj
-    rw [identityInvMetric, diagonalInvMetric_eq_zero_of_ne (fun h => hj h.symm), zero_mul]
-  · intro h; exact absurd (Finset.mem_univ i) h
-
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem curvRoute
@@ -530,7 +518,6 @@ def commStarField
         starBaseField (I := I) S (t : Real) (k + 1) (k + 1) 0 0
           (sigmaCurvPos k q hq))
   (-1 : Real) • (TA + TB + TC)
-
 
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -746,7 +733,7 @@ private theorem commStarField_data
                 (Fin.cons (basis i) (fun l : Fin (4 + k) => basis (I0 l.succ)))) := by
       have hraw := spatialComm_nablaKRm_split (I := I) S t k basis
         (identityInvMetric (Idx := Idx)) hinvId (basis (I0 0)) tail
-      rw [sumDiag] at hraw
+      rw [Internal.sumIdentityDiag] at hraw
       simpa [tail, hslots, hslots'] using hraw
     rw [hsplit]
     rw [Finset.sum_add_distrib]

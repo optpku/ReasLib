@@ -50,7 +50,7 @@ theorem isPLPath_of_forall_eq {x y : S} (γ : Path x y) {z : E}
 
 def segmentPath (x y : S) (h : segment ℝ (x : E) y ⊆ S) : Path x y where
   toFun t := ⟨(1 - (t : ℝ)) • (x : E) + (t : ℝ) • (y : E),
-    h ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
+    h ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩⟩
   continuous_toFun := by fun_prop
   source' := Subtype.ext (by simp)
   target' := Subtype.ext (by simp)
@@ -111,11 +111,6 @@ variable (K : Geometry.SimplicialComplex ℝ E)
 theorem starConvex_closedStar {v : E} : StarConvex ℝ v (closedStar K v) :=
   starConvex_iUnion fun _ => starConvex_iUnion fun hs => (convex_convexHull ℝ _).starConvex hs.2
 
-theorem mem_closedStar_of_singleton_mem {v : E} (hv : {v} ∈ K.faces) : v ∈ closedStar K v :=
-  mem_biUnion (x := ({v} : Finset E))
-    ⟨hv, subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v))⟩
-    (subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_singleton_self v)))
-
 theorem segment_subset_closedStar {v z : E} (hz : z ∈ closedStar K v) :
     segment ℝ z v ⊆ closedStar K v := by
   obtain ⟨s, ⟨hs, hvs⟩, hzs⟩ := mem_iUnion₂.mp hz
@@ -125,7 +120,7 @@ theorem segment_subset_closedStar {v z : E} (hz : z ∈ closedStar K v) :
 theorem simplyConnectedSpace_closedStar {v : E} (hv : {v} ∈ K.faces) :
     SimplyConnectedSpace (closedStar K v) := by
   have : ContractibleSpace (closedStar K v) :=
-    (starConvex_closedStar K).contractibleSpace ⟨v, mem_closedStar_of_singleton_mem K hv⟩
+    (starConvex_closedStar K).contractibleSpace ⟨v, mem_closedStar_self K hv⟩
   infer_instance
 
 theorem homotopic_of_forall_mem_closedStar {v : E} (hv : {v} ∈ K.faces) {x y : K.space}
@@ -235,7 +230,7 @@ section Main
 
 theorem forall_mem_of_segmentPath {S : Set E} (x y : S) (h : segment ℝ (x : E) y ⊆ S) (t : I) :
     ((segmentPath x y h t : S) : E) ∈ segment ℝ (x : E) y :=
-  ⟨1 - t, t, one_minus_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
+  ⟨1 - t, t, one_sub_nonneg t, nonneg t, sub_add_cancel 1 (t : ℝ), rfl⟩
 
 omit [NormedSpace ℝ E] in
 theorem forall_mem_trans {S : Set E} {x y z : S} (α : Path x y) (β : Path y z) {C : Set E}

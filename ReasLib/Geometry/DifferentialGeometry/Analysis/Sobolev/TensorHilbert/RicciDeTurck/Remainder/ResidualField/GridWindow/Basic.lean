@@ -295,13 +295,13 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
   refine ⟨fun i => 4 * (diagonalGridGrowthFactor (E := E) i *
       ∑ u ∈ Finset.range (i + 1), CPT u *
         ∑ w ∈ Finset.range (i + 1 - u),
-          CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)),
+          CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)),
     fun i => by
       refine mul_nonneg (by norm_num)
         (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
           (Finset.sum_nonneg fun u _ => mul_nonneg (hCPT_nn u)
             (Finset.sum_nonneg fun w _ => mul_nonneg (hCX_nn w)
-              (Combinatorics.windowPairCellCount_nonneg _ _)))), ?_⟩
+              (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
@@ -553,7 +553,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
     _ ≤ 4 * ((diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
-              CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+              CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
         rw [mul_assoc]
@@ -569,25 +569,25 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
                 (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
                   Combinatorics.boundedFactorGridWindow b (i + 1)
                     ((u + 1) + (w + 3) - 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn (i + 1) (u + 1)
                 (w + 3) (by omega) (by omega)
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
               exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = CPT u * (CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+          _ = CPT u * (CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) *
                 Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
     _ = (4 * (diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
-              CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3))) *
+              CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3))) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
 
 theorem
@@ -630,13 +630,13 @@ theorem
   refine ⟨fun i => (1 / 4 : ℝ) * (diagonalGridGrowthFactor (E := E) i *
       ∑ u ∈ Finset.range (i + 1), CPT u *
         ∑ w ∈ Finset.range (i + 1 - u),
-          CX w * Combinatorics.windowPairCellCount (u + 1) (w + 1)),
+          CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1)),
     fun i => by
       refine mul_nonneg (by norm_num)
         (mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
           (Finset.sum_nonneg fun u _ => mul_nonneg (hCPT_nn u)
             (Finset.sum_nonneg fun w _ => mul_nonneg (hCX_nn w)
-              (Combinatorics.windowPairCellCount_nonneg _ _)))), ?_⟩
+              (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
@@ -792,7 +792,7 @@ theorem
     _ ≤ (1 / 4 : ℝ) * ((diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
-              CX w * Combinatorics.windowPairCellCount (u + 1) (w + 1)) *
+              CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1)) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
         rw [mul_assoc]
@@ -808,42 +808,25 @@ theorem
                 (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (w + 1)) := by ring
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 1) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) ((u + 1) + (w + 1) - 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn (i + 1) (u + 1)
                 (w + 1) (by omega) (by omega)
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 1) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
               exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = CPT u * (CX w * Combinatorics.windowPairCellCount (u + 1) (w + 1)) *
+          _ = CPT u * (CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1)) *
                 Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
     _ = ((1 / 4 : ℝ) * (diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
-              CX w * Combinatorics.windowPairCellCount (u + 1) (w + 1))) *
+              CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 1))) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
-private theorem operatorFieldComposition_smul_left_local (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (k : ℝ) (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c (k • Φ) W =
-      k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x) =
-      k • (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x from by
-    rw [SmoothCcTensor.toSection_smul]; rfl]
-  rw [operatorFieldComposition_toSection, operatorFieldComposition_toSection]
-  rw [show ((k • Φ).toSection x : TensorRSSpace b c I x) = k • Φ.toSection x from by
-    rw [SmoothCcTensor.toSection_smul]; rfl]
-  rw [ContinuousLinearMap.smul_comp]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
@@ -1046,7 +1029,7 @@ theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_
                 (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)
             - ricciContractionRemainderField (I := I) (M := M) g₀ g₁
                 (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁) from rfl]
-      simp only [operatorFieldComposition_sub_left, operatorFieldComposition_add_left, operatorFieldComposition_smul_left_local,
+      simp only [operatorFieldComposition_sub_left, operatorFieldComposition_add_left, Spectral.operatorFieldComposition_smul_left,
         operatorFieldComposition_ccSlotSwapField_involutive]
       abel
     rw [hsubject]
@@ -1429,11 +1412,11 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffFiel
   refine ⟨fun i => diagonalGridGrowthFactor (E := E) i *
       ∑ u ∈ Finset.range (i + 1), CPT u *
         ∑ w ∈ Finset.range (i + 1 - u),
-          CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3),
+          CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3),
     fun i => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) i)
       (Finset.sum_nonneg fun u _ => mul_nonneg (hCPT_nn u)
         (Finset.sum_nonneg fun w _ => mul_nonneg (hCX_nn w)
-          (Combinatorics.windowPairCellCount_nonneg _ _))), ?_⟩
+          (Combinatorics.antidiagonalTuplePairCount_nonneg _ _))), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hbound i x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l P).toSection x) with hb_def
@@ -1570,7 +1553,7 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffFiel
     _ ≤ (diagonalGridGrowthFactor (E := E) i *
           ∑ u ∈ Finset.range (i + 1), CPT u *
             ∑ w ∈ Finset.range (i + 1 - u),
-              CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+              CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) *
           Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) i)
@@ -1585,20 +1568,20 @@ lemma exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffFiel
                 (Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3)) := by ring
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
                   Combinatorics.boundedFactorGridWindow b (i + 1)
                     ((u + 1) + (w + 3) - 1)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               exact Combinatorics.boundedFactorGridWindow_mul_le b hb_nn (i + 1) (u + 1)
                 (w + 3) (by omega) (by omega)
           _ ≤ (CPT u * CX w) *
-                (Combinatorics.windowPairCellCount (u + 1) (w + 3) *
+                (Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3) *
                   Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3)) := by
               refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCPT_nn u) (hCX_nn w))
               refine mul_le_mul_of_nonneg_left ?_
-                (Combinatorics.windowPairCellCount_nonneg _ _)
+                (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
               exact Combinatorics.boundedFactorGridWindow_mono b hb_nn (le_refl _) (by omega)
-          _ = CPT u * (CX w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
+          _ = CPT u * (CX w * Combinatorics.antidiagonalTuplePairCount (u + 1) (w + 3)) *
                 Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) := by ring
 
 end NormedQCommConversion

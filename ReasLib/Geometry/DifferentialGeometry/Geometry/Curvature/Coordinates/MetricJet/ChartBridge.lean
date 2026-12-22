@@ -40,6 +40,25 @@ omit [NeZero (Module.finrank ℝ E)] in
     (l m : Fin (Module.finrank ℝ E)) :
     chartGramPi (I := I) g α w l m = chartGramOnE (I := I) g α l m w := rfl
 
+open DifferentialGeometry.Tensor.Coordinates in
+omit [NeZero (Module.finrank ℝ E)] in
+protected theorem Internal.chartGramPi_det_ne_zero
+    (g : SmoothRiemannianMetric I M) (p : M) {y : E}
+    (hy : y ∈ (extChartAt I p).target) :
+    (Matrix.of (jet2 (chartGramPi (I := I) g p) y).1).det ≠ 0 := by
+  let : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have hbase : (extChartAt I p).symm y ∈
+      (trivializationAt E (TangentSpace I) p).baseSet := by
+    rw [trivializationAt_baseSet_eq_chartAt_source]
+    have hs := (extChartAt I p).map_target hy
+    rwa [extChartAt_source_eq_chartAt_source (I := I)] at hs
+  have heq : Matrix.of (jet2 (chartGramPi (I := I) g p) y).1 =
+      chartGramMatrix (I := I) g p ((extChartAt I p).symm y) := by
+    ext i j
+    rfl
+  rw [heq]
+  exact (chartGramMatrix_det_pos (I := I) g p hbase).ne'
+
 omit [NeZero (Module.finrank ℝ E)] in
 theorem jet2_chartGram_d1 (g : SmoothRiemannianMetric I M) (α : M) {y : E}
     (hG : DifferentiableAt ℝ (chartGramPi (I := I) g α) y)

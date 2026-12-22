@@ -273,8 +273,7 @@ theorem l1SquareProxWeight_nonneg
     (ρ μ : ℝ) (x : EuclideanSpace ℝ ι) (i : ι) :
     0 ≤ l1SquareProxWeight ρ μ x i := by
   -- The coordinate weight is literally a positive-part value.
-  simpa [l1SquareProxWeight] using
-    (posPart_nonneg (Real.sqrt ρ * |x i| / Real.sqrt μ - 2 * ρ))
+  simp [l1SquareProxWeight]
 
 -- Proof sketch: the inner affine term is antitone in `μ` on `(0,∞)` because `μ ↦ 1 / √μ`
 -- decreases there. Applying monotonicity of the positive-part operation preserves the

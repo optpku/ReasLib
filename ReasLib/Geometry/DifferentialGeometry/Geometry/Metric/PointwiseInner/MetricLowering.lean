@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
@@ -18,9 +19,7 @@ import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open DifferentialGeometry.Tensor0SBundle
@@ -68,42 +67,13 @@ private lemma evalAtBasisLinear_injective (n : ℕ) :
   intro v
   exact congr_fun h v
 
-private lemma finrank_tensor0SModel (n : ℕ) :
-    Module.finrank ℝ (Tensor0SModel n ℝ E) =
-      (Module.finrank ℝ E) ^ n := by
-  induction n with
-  | zero =>
-      rw [pow_zero]
-      rw [(continuousMultilinearCurryFin0 ℝ E ℝ).toLinearEquiv.finrank_eq]
-      exact Module.finrank_self ℝ
-  | succ n ih =>
-      rw [(continuousMultilinearCurryLeftEquiv ℝ
-        (fun _ : Fin (n + 1) => E) ℝ).toLinearEquiv.finrank_eq]
-      let φ : (E →L[ℝ] Tensor0SModel n ℝ E) ≃ₗ[ℝ]
-          (E →ₗ[ℝ] Tensor0SModel n ℝ E) :=
-        { toFun := fun f => f.toLinearMap
-          invFun := fun f => LinearMap.toContinuousLinearMap f
-          left_inv := fun _ => rfl
-          right_inv := fun _ => rfl
-          map_add' := fun _ _ => rfl
-          map_smul' := fun _ _ => rfl }
-      rw [φ.finrank_eq, Module.finrank_linearMap, ih]
-      ring
-
-omit [Module.Finite ℝ E] in
-private lemma finrank_basis_pi (n : ℕ) :
-    Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) =
-      (Module.finrank ℝ E) ^ n := by
-  rw [Module.finrank_pi, Fintype.card_pi]
-  simp [Fintype.card_fin]
-
 private lemma evalAtBasisLinear_bijective (n : ℕ) :
     Function.Bijective (evalAtBasisLinear (E := E) n) := by
   have h_inj := evalAtBasisLinear_injective (E := E) n
   refine ⟨h_inj, ?_⟩
   have h_eq : Module.finrank ℝ (Tensor0SModel n ℝ E) =
       Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) := by
-    rw [finrank_tensor0SModel, finrank_basis_pi]
+    rw [Tensor.Coordinates.Internal.finrank_tensor0SModel, Tensor.Coordinates.Internal.finrank_basis_pi]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_eq).mp h_inj
 
 private noncomputable def evalAtBasisCLE (n : ℕ) :
@@ -134,29 +104,7 @@ private lemma continuousOn_into_tensor0SModel_of_eval_basis
   intro b _
   exact ((evalAtBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
 
-omit [IsManifold I ∞ M] in
-private lemma contMDiffOn_into_tensor0SModel_of_eval_basis
-    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
-    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
-        Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
-    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun b : M => evalAtBasisCLE (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
-    intro φ
-    exact h φ
-  have hsymm_smooth :
-      ContMDiff 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ)
-        𝓘(ℝ, Tensor0SModel n ℝ E) ∞
-        (evalAtBasisCLE (E := E) n).symm :=
-    (evalAtBasisCLE (E := E) n).symm.toContinuousLinearMap.contMDiff
-  have hcomp := hsymm_smooth.comp_contMDiffOn hpi
-  refine hcomp.congr ?_
-  intro b _
-  exact ((evalAtBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
-
-private lemma loweredCompose_at_basis_tuple
+protected lemma Internal.loweredCompose_at_basis_tuple
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T : TensorRSModel r s ℝ E)
     (φ : Fin (r + s) → Fin (Module.finrank ℝ E)) :
@@ -241,7 +189,7 @@ private lemma contMDiffOn_separableFormBundleSection
         (fun k : Fin r => chartBasisModelAt (I := I) α b (φ_first k))))
   rw [hbaseSet_eq] at h_iff
   refine h_iff.mpr ?_
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Tensor.Coordinates.Internal.contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
   intro ψ
   have h_prod_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ∏ k : Fin r,
@@ -357,10 +305,10 @@ theorem contMDiffOn_loweredCompose
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Tensor.Coordinates.Internal.contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
+    (Internal.loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel (S b)) φ).symm)
   exact contMDiffOn_lower_at_chartBasis r s g α S φ
 
@@ -375,10 +323,10 @@ theorem contMDiffOn_loweredCompose_of_section_contMDiffOn
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
+  refine Tensor.Coordinates.Internal.contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
+    (Internal.loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel (S b)) φ).symm)
   exact contMDiffOn_lower_at_chartBasis_aux (I := I) (M := M) r s g α S hS φ
 

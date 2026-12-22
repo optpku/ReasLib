@@ -311,9 +311,7 @@ theorem iterate_mem_searchSpace
       rcases hPrev with ⟨β, hβ⟩
       refine ⟨Fin.snoc β (A.α (i + 1)), ?_⟩
       -- Append the new step coefficient to the previously accumulated affine coordinates.
-      simpa [hUpdate, hβ, Fin.sum_univ_castSucc, add_assoc] using
-        (rfl : A.x0 + ∑ j : Fin (i + 2), (Fin.snoc β (A.α (i + 1)) j) • A.d j =
-          A.x0 + ∑ j : Fin (i + 2), (Fin.snoc β (A.α (i + 1)) j) • A.d j)
+      simp [hUpdate, hβ, Fin.sum_univ_castSucc, add_assoc]
 
 /-- For a quadratic objective with positive-definite Hessian `G`,
 the conjugate direction method has terminated by stage `n`, and the iterate `A.x n` is a global
@@ -330,7 +328,7 @@ theorem terminates
   have hSpanUnderlying :
       Submodule.span ℝ (Set.range (fun i : Fin n ↦ (A.d i).ofLp)) = ⊤ := by
     refine hLinInd.span_eq_top_of_card_eq_finrank' ?_
-    simpa using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := n)).symm
+    simp
   have hSpan :
       Submodule.span ℝ (Set.range (fun i : Fin n ↦ A.d i)) = ⊤ := by
     rw [eq_top_iff]

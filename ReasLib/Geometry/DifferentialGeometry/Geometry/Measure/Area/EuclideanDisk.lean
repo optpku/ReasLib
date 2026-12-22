@@ -76,7 +76,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
+local instance unitDiskFiniteVolume :
+    IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
   isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
 
 theorem integrable_euclideanDiskAreaDensity {u : closedDisk → E} {C : ℝ≥0}

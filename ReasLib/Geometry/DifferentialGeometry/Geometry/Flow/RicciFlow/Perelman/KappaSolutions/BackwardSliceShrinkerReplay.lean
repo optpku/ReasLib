@@ -5,7 +5,9 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormedSpaceGeneralization
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.Inputs
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.TerminalSemicontinuity
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerReduction
 
 set_option autoImplicit false
 
@@ -27,17 +29,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitTopology
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitCharted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSmooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitT2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
 
-attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.harnackLimitSigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
-local instance backwardSliceShrinkerReplayTangentT2 :
-    T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 def backwardSliceLimitRigidity (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
     (q : ℕ → F.M) : Prop :=
@@ -56,12 +57,10 @@ def backwardSliceLimitRigidity (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
      (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
      ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1)
 
-
 def backwardSliceShrinkerFrontier {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) : Prop :=
   ∃ q : ℕ → F.M, backwardSliceApproximateMetricCompactness F hF tau htau q ∧
     backwardSliceLimitRigidity F tau htau q
-
 
 theorem exists_backward_slice_asymptotic_shrinker_of_compactness_rigidity
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -88,7 +87,6 @@ theorem exists_backward_slice_asymptotic_shrinker_of_compactness_rigidity
   obtain ⟨hnonflat, hsoliton⟩ := hrigid phi L hphi Phi C hdomain hcomplete hconnected
   exact ⟨q, L, phi, hphi, Phi, C, hdomain, hreference, hcomplete,
     hconnected, hnonflat, hsoliton⟩
-
 
 theorem backwardSliceShrinkerFrontier_of_asymptoticShrinkerInput
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

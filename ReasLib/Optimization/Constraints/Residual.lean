@@ -61,14 +61,6 @@ abbrev affine_equality_residual_vector
     EuclideanSpace ℝ (Fin p) :=
   toLp 2 (A *ᵥ x + b)
 
-/-- An inequality multiplier family bundled in its Euclidean multiplier space. -/
-abbrev inequality_multiplier_vector (y : Fin m → ℝ) : EuclideanSpace ℝ (Fin m) :=
-  toLp 2 y
-
-/-- An equality multiplier family bundled in its Euclidean multiplier space. -/
-abbrev equality_multiplier_vector (z : Fin p → ℝ) : EuclideanSpace ℝ (Fin p) :=
-  toLp 2 z
-
 /-- The positive-part EReal residual vector has norm at most that of the full constraint vector. -/
 theorem ereal_positive_part_constraint_vector_norm_le
     (g : Fin m → (Fin n → ℝ) → EReal) (x : Fin n → ℝ) :

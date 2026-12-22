@@ -300,7 +300,7 @@ private theorem setIntegral_truncatedStops_eq
     change MeasurableSet[hσn.measurableSpace] (s ∩ {ω | (σ ω : ℕ∞) ≤ n})
     exact (hσ.measurableSet_inter_le_const_iff s n).1 ht_hσ
   have ht_meas : MeasurableSet t := hσn.measurableSpace_le _ ht_hσn
-  letI : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
+  let : SigmaFinite (μ.trim hσn.measurableSpace_le) := hσn.sigmaFinite_stopping_time
   have hτn_int : Integrable (stoppedValue X τn) μ := by
     exact integrable_stoppedValue ℕ hτn hX.integrable fun ω ↦ min_le_right _ _
   have hbounded :
@@ -580,7 +580,7 @@ public theorem Martingale.condExp_stoppedValue_eq_of_ui
         Measurable[hσ.measurableSpace] (stoppedValue X (fun ω ↦ (σ ω : ℕ∞))) :=
       measurable_stoppedValue hX.stronglyAdapted.isStronglyProgressive_of_discrete hσ
     exact hmeas.stronglyMeasurable.aestronglyMeasurable
-  letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+  let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
   -- Identify the conditional expectation by uniqueness on finite-measure test sets.
   refine ⟨hτ_int, ?_⟩
   exact
@@ -640,7 +640,7 @@ public theorem Supermartingale.condExp_stoppedValue_le_of_ui
     refine hg_int.mono' hAσ_meas ?_
     filter_upwards [hAσ_dom] with ω hω
     exact hω
-  letI : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
+  let : SigmaFinite (μ.trim hσ.measurableSpace_le) := hσ.sigmaFinite_stopping_time
   have hA_stop :
       μ[stoppedValue A (fun ω ↦ (τ ω : ℕ∞)) | hσ.measurableSpace] ≤ᵐ[μ] stoppedValue A (fun ω ↦ (σ ω : ℕ∞)) := by
     have hmono :
@@ -688,7 +688,7 @@ public theorem Martingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → ℕ} {X
     (hX : Martingale X ℱ μ) (hUI : UniformIntegrable X 1 μ) :
     Martingale (fun n ↦ stoppedValue X (fun ω ↦ (τ n ω : ℕ∞)))
       (ℱ.ofStoppingTimes (fun i ω ↦ (τ i ω : ℕ∞)) hτ
-        (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω))) μ := by
+        (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω))) μ := by
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
     (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω)), ?_⟩
   intro m n hmn
@@ -702,7 +702,7 @@ public theorem Supermartingale.stoppedValue_of_ui_finite {τ : ℕ → Ω → �
     (hX : Supermartingale X ℱ μ) (hUI : UniformIntegrable X 1 μ) :
     Supermartingale (fun n ↦ stoppedValue X (fun ω ↦ (τ n ω : ℕ∞)))
       (ℱ.ofStoppingTimes (fun i ω ↦ (τ i ω : ℕ∞)) hτ
-        (fun {_ _} hij ω ↦ ENat.coe_le_coe.mpr (hmono hij ω))) μ := by
+        (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω))) μ := by
   refine ⟨hX.stronglyAdapted.stoppedValue_of_monotone hτ
     (fun {_ _} hij ω ↦ ENat.natCast_le_natCast.mpr (hmono hij ω)), ?_, ?_⟩
   · intro m n hmn

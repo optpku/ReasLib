@@ -35,6 +35,8 @@ structure PolynomialTimeQuerySolver
   solve : (query : Query) → Answer query
   runtime : Query → ℕ
   time_bound : Polynomial ℕ
+  /-- The runtime recorded by a polynomial-time query solver is bounded by its polynomial time bound
+  evaluated on the query encoding size. -/
   runtime_le (query : Query) :
     runtime query ≤ time_bound.eval (encodingSize query)
 
@@ -53,14 +55,6 @@ def toFun (solver : PolynomialTimeQuerySolver Query Answer encodingSize) :
     (query : Query) :
     solver.toFun query = solver.solve query :=
   rfl
-
-/-- The runtime recorded by a polynomial-time query solver is bounded by its polynomial time bound
-evaluated on the query encoding size. -/
-theorem runtime_le_eval
-    (solver : PolynomialTimeQuerySolver Query Answer encodingSize)
-    (query : Query) :
-    solver.runtime query ≤ solver.time_bound.eval (encodingSize query) :=
-  solver.runtime_le query
 
 end PolynomialTimeQuerySolver
 

@@ -42,7 +42,7 @@ private theorem restrictionPreservesFiniteLimits
     {S : Sheaf J RingCat.{u}} {R : Sheaf K RingCat.{u}}
     (ψ : S ⟶ (T.sheafPushforwardContinuous RingCat.{u} J K).obj R) :
     PreservesFiniteLimits (SheafOfModules.pushforward.{u} ψ) := by
-  letI : PreservesFiniteLimits (SheafOfModules.pushforward.{u} ψ ⋙
+  let : PreservesFiniteLimits (SheafOfModules.pushforward.{u} ψ ⋙
       SheafOfModules.forget S) := by
     constructor
     intro A _ _

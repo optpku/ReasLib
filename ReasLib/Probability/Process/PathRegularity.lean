@@ -126,12 +126,6 @@ class IsCadlag (f : ℝ≥0 → E) : Prop where
     Tendsto f (nhdsWithin (t : ℝ≥0) (Set.Iio (t : ℝ≥0)))
       (𝓝 (Function.leftLim f (t : ℝ≥0)))
 
-/-- A càdlàg path is right continuous. -/
-theorem IsCadlag.hasRightContinuous {f : ℝ≥0 → E} (hf : IsCadlag f) :
-    ∀ t : ℝ≥0, ContinuousWithinAt f (Set.Ici t) t :=
-  match hf with
-  | ⟨right_continuous, _⟩ => right_continuous
-
 /-- A process indexed by nonnegative time has càdlàg paths if each sample path is càdlàg. -/
 @[expose] def HasCadlagPaths (X : ℝ≥0 → Ω → E) : Prop :=
   ∀ ω : Ω, IsCadlag (fun t ↦ X t ω)
@@ -144,7 +138,7 @@ theorem hasCadlagPaths_iff (X : ℝ≥0 → Ω → E) :
 /-- A process with càdlàg paths has right-continuous paths. -/
 theorem HasCadlagPaths.hasRightContinuousPaths {X : ℝ≥0 → Ω → E}
     (hX : HasCadlagPaths X) : HasRightContinuousPaths X :=
-  fun ω t ↦ (hX ω).hasRightContinuous t
+  fun ω t ↦ (hX ω).right_continuous t
 
 /-- Constant paths are càdlàg. -/
 instance instIsCadlag_const (c : E) : IsCadlag (fun _ ↦ c) := by

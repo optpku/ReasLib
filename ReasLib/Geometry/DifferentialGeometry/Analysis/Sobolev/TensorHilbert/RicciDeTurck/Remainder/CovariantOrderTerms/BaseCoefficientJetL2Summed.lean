@@ -35,25 +35,6 @@ private lemma norm_sq_le_two_sub {X : Type*} [SeminormedAddCommGroup X] (x y : X
   nlinarith [h, norm_nonneg x, norm_nonneg (x - y), norm_nonneg y,
     sq_nonneg (‖x - y‖ - ‖y‖)]
 
-private lemma sum_shift_le (g : ℕ → ℝ) (hg : ∀ j, 0 ≤ g j) (m c : ℕ) :
-    ∑ i ∈ Finset.range m, g (i + c) ≤ ∑ j ∈ Finset.range (m + c), g j := by
-  classical
-  have hsub :
-      (Finset.range m).map ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩ ⊆
-        Finset.range (m + c) := by
-    intro j hj
-    rw [Finset.mem_map] at hj
-    obtain ⟨i, hi, rfl⟩ := hj
-    rw [Finset.mem_range] at hi ⊢
-    change i + c < m + c
-    omega
-  calc ∑ i ∈ Finset.range m, g (i + c)
-      = ∑ j ∈ (Finset.range m).map
-          ⟨fun i => i + c, fun _ _ h => Nat.add_right_cancel h⟩, g j := by
-        rw [Finset.sum_map]; rfl
-    _ ≤ ∑ j ∈ Finset.range (m + c), g j :=
-        Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hg j)
-
 private lemma jetL2_sum_of_perOrder
     (a p : ℕ) (Ktop : ℝ) (hKtop : 0 ≤ Ktop) (Kc : ℕ → ℝ) (hKc : ∀ i, 0 ≤ Kc i)
     (f w : ℕ → ℝ) (hw : ∀ j, 0 ≤ w j)
@@ -71,7 +52,7 @@ private lemma jetL2_sum_of_perOrder
         = 2 * Ktop * ∑ i ∈ Finset.range (a + 1), w (i + p) := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun i _ => by ring)
     rw [hrw]
-    exact mul_le_mul_of_nonneg_left (sum_shift_le w hw (a + 1) p) (by linarith)
+    exact mul_le_mul_of_nonneg_left (Internal.sum_shift_le_range w hw (a + 1) p) (by linarith)
   have hA : (∑ i ∈ Finset.range (a + 1), 2 * (Kc i * (1 + ∑ j ∈ Finset.range (i + p), w j))) ≤
       2 * (∑ i ∈ Finset.range (a + 1), Kc i) * (1 + ∑ j ∈ Finset.range (a + p), w j) := by
     have hmono : ∀ i ∈ Finset.range (a + 1),

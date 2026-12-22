@@ -35,7 +35,6 @@ theorem riemannianMeasure_lintegral_eq_chartLocalMeasure_of_hasCompactSupport
   exact riemannianMeasure_lintegral_eq_chartLocalMeasure_of_countable g ρ hρ α hF
     (ρ.locallyFinite.finite_nonempty_inter_compact hFc).countable hFs
 
-@[deprecated_arg hK _hK (since := "2026-12-15")]
 theorem riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) {K : Set M}
@@ -64,8 +63,6 @@ theorem ae_chartInverseEuclidean [T2Space M] [SigmaCompactSpace M]
   (measurePreserving_chartTargetEuclid (I := I) α).quasiMeasurePreserving.ae
     (DifferentialGeometry.Geometry.Measure.ae_extChartAt_symm_of_riemannianVolumeMeasure g α hP)
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15"),
-  deprecated_arg hΩc _hΩc (since := "2026-12-15")]
 theorem ae_chartInverse_of_ae
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) {Ω : Set EuStd}
@@ -78,7 +75,6 @@ theorem ae_chartInverse_of_ae
     (Measure.restrict_mono_set _ (subset_closure.trans hΩs))).ae_le
     (ae_chartInverseEuclidean g α hP)
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 def chartRestrictionLp
     [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (α : M) {Ω : Set EuStd}

@@ -436,9 +436,16 @@ private lemma toDualMap_mem_subdifferential_of_mem_euclideanSubdifferentialAt_to
     h_problem.toIsProperExtendedRealFunction hy
     (mem_strongDualSubdifferential.mp (mem_euclideanSubdifferentialAt_iff.mp hv))
 
-/-- Every selected subgradient of a constrained mirror-descent trajectory has norm at most
-the uniform subgradient norm cap `h_bound.L_f` on the feasible set. -/
-private lemma mirrorDescentSelectedSubgradient_norm_le
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-- Every selected Euclidean subgradient of a constrained mirror-descent trajectory has norm
+at most the uniform bound on subgradients of the objective over the feasible set. -/
+theorem ReasLib.Optimization.Algorithms.MirrorDescent.selected_subgradient_norm_le
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
     (h_bound : SubgradientNormBoundOn f C)
     (h_traj :
@@ -559,7 +566,7 @@ private lemma mirrorDescentNormCorrection_le_uniformBound
     refine Finset.sum_le_sum ?_
     intro n hn
     have hnorm_le :=
-      mirrorDescentSelectedSubgradient_norm_le
+      MirrorDescent.selected_subgradient_norm_le
         (f := f) (ω := ω) (C := C) (XStar := XStar) (fOpt := fOpt)
         (x := x) (g := g) (t := t) h_problem h_bound h_traj n
     have hsq_le : ‖g n‖ ^ (2 : ℕ) ≤ h_bound.L_f ^ (2 : ℕ) := by

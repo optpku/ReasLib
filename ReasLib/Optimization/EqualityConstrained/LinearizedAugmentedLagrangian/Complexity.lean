@@ -15,6 +15,7 @@ public import Mathlib.Data.Finset.Lattice.Fold
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.RunLocalization
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Residual
 public import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.Trace
+import ReasLib.Analysis.Asymptotics.NatCeil
 import ReasLib.Optimization.EqualityConstrained.LinearizedAugmentedLagrangian.PrefixBounds
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Tactic.FieldSimp
@@ -23,6 +24,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Data.Finset.AdjacentSums
 
 /-!
 # Deterministic residual complexity of LALM
@@ -132,84 +134,6 @@ theorem residualIterationBudget_spec
 
 end Run
 
-/-- Adjoining the preceding terms of a nonnegative
-sequence costs at most its initial term and one further copy of the sampled sum. -/
-private lemma sumAdjacent_le (a : ℕ → ℝ) (K : ℕ) (hK : 2 ≤ K)
-    (ha : ∀ k, 0 ≤ a k) :
-    (∑ k ∈ Finset.Icc 1 (K - 1), (a k + a (k - 1))) ≤
-      a 0 + 2 * ∑ k ∈ Finset.Icc 1 (K - 1), a k := by
-  -- Rewrite the closed interval as the half-open interval used by range sums.
-  have hinterval : Finset.Icc 1 (K - 1) = Finset.Ico 1 K := by
-    ext k
-    simp only [Finset.mem_Icc, Finset.mem_Ico]
-    omega
-  have hshift :
-      (∑ k ∈ Finset.Icc 1 (K - 1), a (k - 1)) =
-        ∑ k ∈ Finset.range (K - 1), a k := by
-    rw [hinterval, Finset.sum_Ico_eq_sum_range]
-    apply Finset.sum_congr rfl
-    intro k hk
-    congr 1
-    omega
-  -- Nonnegativity lets the shorter range embed in the range ending at `K`.
-  have hrangeIndex : K - 1 ≤ K := by omega
-  have hrange :
-      (∑ k ∈ Finset.range (K - 1), a k) ≤ ∑ k ∈ Finset.range K, a k := by
-    exact Finset.sum_le_sum_of_subset_of_nonneg
-      (Finset.range_mono hrangeIndex) (fun k _ _ ↦ ha k)
-  have honeLeK : 1 ≤ K := by omega
-  have hrangeSplit :
-      (∑ k ∈ Finset.range K, a k) =
-        a 0 + ∑ k ∈ Finset.Icc 1 (K - 1), a k := by
-    rw [hinterval, Finset.sum_range_eq_add_Ico a honeLeK]
-  -- Split the adjacent sum and apply the shifted-range estimate.
-  rw [Finset.sum_add_distrib, hshift]
-  linarith
-
-/-- A ceiling of a fixed multiple of `ε⁻²`, with a
-fixed additive overhead, is `O(ε⁻²)` as `ε → 0⁺`. -/
-private lemma natCeilQuadraticBudget_isBigO (C : ℝ) :
-    (fun ε : ℝ≥0 ↦ ((Nat.ceil (C * (ε : ℝ)⁻¹ ^ 2) + 2 : ℕ) : ℝ))
-      =O[nhdsWithin 0 (Set.Ioi 0)] fun ε : ℝ≥0 ↦ (ε : ℝ)⁻¹ ^ 2 := by
-  -- On the right neighborhood `0 < ε < 1`, the comparison function is at least one.
-  refine Asymptotics.IsBigO.of_bound (|C| + 3) ?_
-  have hzeroLtOne : (0 : ℝ≥0) < 1 := by norm_num
-  filter_upwards [self_mem_nhdsWithin,
-    mem_nhdsWithin_of_mem_nhds
-      (Iio_mem_nhds hzeroLtOne)] with ε hεpos hεone
-  have hεreal : 0 < (ε : ℝ) := by
-    exact_mod_cast hεpos
-  have hεrealOne : (ε : ℝ) ≤ 1 := by
-    exact_mod_cast hεone.le
-  have hinverse : 1 ≤ (ε : ℝ)⁻¹ := (one_le_inv₀ hεreal).2 hεrealOne
-  have hinverseSq : 1 ≤ (ε : ℝ)⁻¹ ^ 2 := by
-    nlinarith
-  have hinverseSqNonneg : 0 ≤ (ε : ℝ)⁻¹ ^ 2 := sq_nonneg _
-  -- For nonnegative `C`, the ceiling estimate is absorbed by `(|C| + 3) ε⁻²`.
-  by_cases hC : 0 ≤ C
-  · have hargument : 0 ≤ C * (ε : ℝ)⁻¹ ^ 2 :=
-      mul_nonneg hC hinverseSqNonneg
-    have hceiling := Nat.ceil_lt_add_one hargument
-    rw [Real.norm_eq_abs,
-      abs_of_nonneg (Nat.cast_nonneg _), Nat.cast_add, Nat.cast_ofNat,
-      Real.norm_eq_abs, abs_of_nonneg hinverseSqNonneg, abs_of_nonneg hC]
-    have hcoefficient : 0 ≤ C + 3 := by positivity
-    nlinarith [mul_nonneg hcoefficient (sub_nonneg.mpr hinverseSq)]
-  -- For negative `C`, the natural ceiling vanishes and only the fixed overhead remains.
-  · have hargument : C * (ε : ℝ)⁻¹ ^ 2 ≤ 0 :=
-      mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hC) hinverseSqNonneg
-    have hceiling : Nat.ceil (C * (ε : ℝ)⁻¹ ^ 2) = 0 :=
-      Nat.ceil_eq_zero.mpr hargument
-    have htwo : (0 : ℝ) ≤ 2 := by norm_num
-    rw [hceiling, Nat.zero_add, Nat.cast_ofNat, Real.norm_eq_abs,
-      abs_of_nonneg htwo, Real.norm_eq_abs, abs_of_nonneg hinverseSqNonneg]
-    have hcoefficient : 0 ≤ |C| + 3 := by positivity
-    calc
-      (2 : ℝ) ≤ |C| + 3 := by linarith [abs_nonneg C]
-      _ = (|C| + 3) * 1 := (mul_one _).symm
-      _ ≤ (|C| + 3) * (ε : ℝ)⁻¹ ^ 2 :=
-        mul_le_mul_of_nonneg_left hinverseSq hcoefficient
-
 namespace Run
 
 /-- Lyapunov descent telescopes to a bound on all
@@ -315,7 +239,7 @@ private lemma sumResidualSq_le_residualComplexityConstant
       (hsegments k hklt) (hsegments (k - 1) hkPrevious)
       (hbounds.1 k hklt) (hbounds.1 (k - 1) hkPrevious)
       (hbounds.2 k hklt.le) (hbounds.2 (k + 1) (by omega))
-  have hadjacent := sumAdjacent_le (fun k ↦ ‖run.step k‖ ^ 2) K hK
+  have hadjacent := Finset.sum_adjacent_le_first_add_two_mul (fun k ↦ ‖run.step k‖ ^ 2) K hK
     (fun k ↦ sq_nonneg ‖run.step k‖)
   have hsteps := summedStepSq_le_lyapunovGap h params run K hK h_prefix
   have hdeltaNonneg : 0 ≤ (params.delta : ℝ) := by positivity
@@ -458,7 +382,7 @@ theorem iterationCount_at_residualIterationBudget_isBigO
       =O[nhdsWithin 0 (Set.Ioi 0)] fun ε : ℝ≥0 ↦ (ε : ℝ)⁻¹ ^ 2 := by
   -- The operational specification identifies the count with the shared ceiling budget.
   simpa only [iterationCount_spec, residualIterationBudget_def] using
-    natCeilQuadraticBudget_isBigO (residualComplexityConstant h params run)
+    Asymptotics.natCeil_mul_inv_sq_add_two_isBigO (residualComplexityConstant h params run)
 
 /-- At the deterministic budget, for fixed parameters and the
 classical multiplier update, the exact-gradient first-order oracle evaluation
@@ -471,7 +395,7 @@ theorem firstOrderOracleEvaluationCount_at_residualIterationBudget_isBigO
       =O[nhdsWithin 0 (Set.Ioi 0)] fun ε : ℝ≥0 ↦ (ε : ℝ)⁻¹ ^ 2 := by
   -- One exact gradient evaluation is recorded at each transition in the shared budget.
   simpa only [firstOrderOracleEvaluationCount_spec, residualIterationBudget_def] using
-    natCeilQuadraticBudget_isBigO (residualComplexityConstant h params run)
+    Asymptotics.natCeil_mul_inv_sq_add_two_isBigO (residualComplexityConstant h params run)
 
 /-- At the deterministic budget, for fixed parameters and the
 classical multiplier update, the exact Jacobian-induced linear-system solve
@@ -484,7 +408,7 @@ theorem jacobianLinearSystemSolveCount_at_residualIterationBudget_isBigO
       =O[nhdsWithin 0 (Set.Ioi 0)] fun ε : ℝ≥0 ↦ (ε : ℝ)⁻¹ ^ 2 := by
   -- One certified Jacobian-induced solve is recorded at each transition in the budget.
   simpa only [jacobianLinearSystemSolveCount_spec, residualIterationBudget_def] using
-    natCeilQuadraticBudget_isBigO (residualComplexityConstant h params run)
+    Asymptotics.natCeil_mul_inv_sq_add_two_isBigO (residualComplexityConstant h params run)
 
 end Run
 

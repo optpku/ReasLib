@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Analysis.Convex.Perspective.FiniteSum
 public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+import Mathlib.Data.EReal.BigOperators
 
 /-!
 # Hellinger entropy and divergence
@@ -191,7 +192,7 @@ theorem hellingerDivergence_eq_coordinatePerspectiveSum (N : ℕ) :
       calc
         ((∑ i, |Real.sqrt (x i) - Real.sqrt (y i)| ^ 2 : ℝ) : EReal) =
             ∑ i, ((|Real.sqrt (x i) - Real.sqrt (y i)| ^ 2 : ℝ) : EReal) :=
-          ereal_coe_sum Finset.univ _
+          EReal.coe_finsetSum Finset.univ _
         _ = ∑ i, (y i : EReal) * hellingerEntropy (x i / y i) := by
           refine Finset.sum_congr rfl ?_
           intro i _

@@ -170,7 +170,7 @@ theorem sevenFields_mean_zero {n : ℕ}
 namespace Input
 
 def spatialFields (d : Input) : Fin 7 → Space → Space :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   sevenFields (fun i => (d.sources i).center) (fun i => (d.targets i).center)
     (fun i => (d.instructions.get i).factor) (fun i => d.privateHeight i) d.codingHeight
     d.sourceMask d.targetMask d.heightMask

@@ -65,10 +65,6 @@ def of (A : ArtinianLocalAlgCat Λ k) (P : Type u) [CommRing P] [isAlgebra : Alg
     [isFlat : Module.Flat A.carrier P] : FlatAlgebraCat Λ k :=
   ⟨A, CommAlgCat.of A.carrier P, inferInstance⟩
 
-/-- A flat-algebra object is flat over its stored base. -/
-theorem spec (X : FlatAlgebraCat Λ k) : Module.Flat X.base.carrier X.algebra :=
-  X.isFlat
-
 namespace Hom
 
 end Hom

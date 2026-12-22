@@ -336,7 +336,7 @@ theorem posSemidef_of_isSymm_of_nonneg_det_principal_submatrix
           exact lt_of_le_of_ne hLeadingNonneg (fun h ↦ ha0 h.symm)
         have haposDef : a.PosDef := posDefFinOneOfPos hLeadingPos
         -- Local instance justification (proof-local temporary data): the Schur complement requires the pivot inverse only within this proof branch.
-        letI : Invertible a := haposDef.isUnit.invertible
+        let : Invertible a := haposDef.isUnit.invertible
         have hSsymm : (C - B.toBlocks₂₁ * ⅟a * b).IsSymm := by
           -- The Schur complement keeps the symmetry needed for the induction hypothesis.
           simpa [a, b, C] using (isSymm_schurComplement_toBlocks₁₁ (B := B) hBsymm)

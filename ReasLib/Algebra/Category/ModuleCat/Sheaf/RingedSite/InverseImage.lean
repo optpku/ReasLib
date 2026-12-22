@@ -42,6 +42,19 @@ abbrev ringPullback
     Sheaf J CommRingCat.{max u v} ⥤ Sheaf K CommRingCat.{max u v} :=
   F.sheafPullback CommRingCat J K
 
+/-- The inverse image of a morphism of commutative ring sheaves. -/
+@[stacks 08TM "inverse-image ring-sheaf morphism"]
+abbrev ringPullbackMap
+    {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D]
+    {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+    (F : C ⥤ D) [F.IsContinuous J K]
+    [HasWeakSheafify K CommRingCat.{max u v}]
+    [∀ P : Cᵒᵖ ⥤ CommRingCat.{max u v}, F.op.HasLeftKanExtension P]
+    {O₁ O₂ : Sheaf J CommRingCat.{max u v}} (f : O₁ ⟶ O₂) :
+    (ringPullback (J := J) (K := K) F).obj O₁ ⟶
+      (ringPullback (J := J) (K := K) F).obj O₂ :=
+  (ringPullback (J := J) (K := K) F).map f
+
 /-- The inverse image of the underlying ring sheaf, formed directly in `RingCat`. -/
 abbrev underlyingRingPullback
     {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D]
@@ -51,7 +64,7 @@ abbrev underlyingRingPullback
     [HasWeakSheafify K RingCat.{max u v}]
     [∀ P : Cᵒᵖ ⥤ RingCat.{max u v}, F.op.HasLeftKanExtension P]
     (O : Sheaf J CommRingCat.{max u v}) : Sheaf K RingCat.{max u v} :=
-  (F.sheafPullback RingCat.{max u v} J K).obj (ringSheaf J O)
+  (F.sheafPullback RingCat.{max u v} J K).obj (Sheaf.ringSheafOfComm O)
 
 /-- The unit of commutative-ring sheaf inverse image along a continuous functor of sites. -/
 abbrev ringUnit
@@ -74,10 +87,10 @@ abbrev underlyingRingUnit
     [HasWeakSheafify K RingCat.{max u v}]
     [∀ P : Cᵒᵖ ⥤ RingCat.{max u v}, F.op.HasLeftKanExtension P]
     (O : Sheaf J CommRingCat.{max u v}) :
-    ringSheaf J O ⟶
+    Sheaf.ringSheafOfComm O ⟶
       (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj
         (underlyingRingPullback (J := J) (K := K) F O) :=
-  (F.sheafAdjunctionContinuous RingCat.{max u v} J K).unit.app (ringSheaf J O)
+  (F.sheafAdjunctionContinuous RingCat.{max u v} J K).unit.app (Sheaf.ringSheafOfComm O)
 
 /-- Transpose an adjoint-side morphism of commutative ring sheaves to the inverse-image side. -/
 noncomputable def adjointMap
@@ -101,8 +114,8 @@ abbrev underlyingMap
     [K.HasSheafCompose (forget₂ CommRingCat RingCat.{max u v})]
     {O : Sheaf J CommRingCat.{max u v}} {O' : Sheaf K CommRingCat.{max u v}}
     (g : O ⟶ (F.sheafPushforwardContinuous CommRingCat.{max u v} J K).obj O') :
-    ringSheaf J O ⟶
-      (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj (ringSheaf K O') :=
+    Sheaf.ringSheafOfComm O ⟶
+      (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj (Sheaf.ringSheafOfComm O') :=
   (sheafCompose J (forget₂ CommRingCat RingCat.{max u v})).map g
 
 /-- Naturality of the inverse-image unit gives the canonical adjoint-side square for a
@@ -155,9 +168,9 @@ abbrev structureMap
     [HasWeakSheafify K CommRingCat.{max u v}]
     [∀ P : Cᵒᵖ ⥤ CommRingCat.{max u v}, F.op.HasLeftKanExtension P]
     (O : Sheaf J CommRingCat.{max u v}) :
-    ringSheaf J O ⟶
+    Sheaf.ringSheafOfComm O ⟶
       (F.sheafPushforwardContinuous RingCat.{max u v} J K).obj
-        (ringSheaf K ((ringPullback (J := J) (K := K) F).obj O)) :=
+        (Sheaf.ringSheafOfComm ((ringPullback (J := J) (K := K) F).obj O)) :=
   (sheafCompose J (forget₂ CommRingCat RingCat.{max u v})).map
     (ringUnit (J := J) (K := K) F O)
 
@@ -207,7 +220,7 @@ noncomputable def ringSheafPullbackIso
     [(forget₂ CommRingCat RingCat.{max u v}).PreservesLeftKanExtensions F.op]
     [K.PreservesSheafification (forget₂ CommRingCat RingCat.{max u v})]
     (O : Sheaf J CommRingCat.{max u v}) :
-    ringSheaf K ((ringPullback (J := J) (K := K) F).obj O) ≅
+    Sheaf.ringSheafOfComm ((ringPullback (J := J) (K := K) F).obj O) ≅
       underlyingRingPullback (J := J) (K := K) F O :=
   (Functor.sheafPullback.compSheafComposeIso F
     (forget₂ CommRingCat RingCat.{max u v}) J K).app O
@@ -228,7 +241,7 @@ variable {O' : Sheaf K CommRingCat.{max u v}}
 @[stacks 03D6 "underlying adjoint coefficient map"]
 noncomputable abbrev underlyingAdjointMap
     (g : O ⟶ (F.sheafPushforwardContinuous CommRingCat.{max u v} J K).obj O') :
-    ringSheaf K ((ringPullback (J := J) (K := K) F).obj O) ⟶ ringSheaf K O' :=
+    Sheaf.ringSheafOfComm ((ringPullback (J := J) (K := K) F).obj O) ⟶ Sheaf.ringSheafOfComm O' :=
   (sheafCompose K (forget₂ CommRingCat RingCat.{max u v})).map
     (adjointMap (J := J) (K := K) F g)
 

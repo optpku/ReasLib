@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.NumberTheory.Padics.RingHoms
+public import ReasLib.NumberTheory.Padics.Reduction
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.RingTheory.Flat.Basic
@@ -42,9 +43,7 @@ open Matrix Matrix.GeneralLinearGroup IsLocalRing
 
 namespace Deformation
 
-/-- The canonical `ℤ_[ℓ]`-algebra structure on `ZMod ℓ` via `PadicInt.toZMod`. -/
-instance instAlgebraZMod (ℓ : ℕ) [Fact ℓ.Prime] : Algebra ℤ_[ℓ] (ZMod ℓ) :=
-  RingHom.toAlgebra PadicInt.toZMod
+attribute [instance] PadicInt.instAlgebraZMod
 
 /-- A commutative local `ℤ_[ℓ]`-algebra is `ℓ`-adic when its structure map is local and identifies residue fields with `ZMod ℓ`. -/
 class IsLAdicAlgebra (ℓ : ℕ) [Fact ℓ.Prime] (R : Type u)
@@ -95,10 +94,6 @@ theorem isLAdicAlgebra_iff {ℓ : ℕ} [Fact ℓ.Prime] (R : Type u)
     exact ⟨h.isLocalHom, h.residueBijective⟩
   · rintro ⟨h, hb⟩
     exact ⟨h, hb⟩
-
-/-- The structure map `ℤ_[ℓ] →+* ZMod ℓ` is `PadicInt.toZMod`. -/
-theorem algebraMap_zmod (ℓ : ℕ) [Fact ℓ.Prime] :
-    algebraMap ℤ_[ℓ] (ZMod ℓ) = PadicInt.toZMod := rfl
 
 /-- The residue field of an `ℓ`-adic algebra is canonically identified with `ZMod ℓ`. -/
 def residueFieldEquiv {ℓ : ℕ} [Fact ℓ.Prime] (R : Type u)

@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.MeasureTheory.Function.FiniteCoordinateSum
 public import ReasLib.Probability.Process.PartialSum
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 public import Mathlib.Probability.Independence.Basic
@@ -81,18 +82,13 @@ lemma measurable_prefixVec (k j : ℕ) :
   · simpa [hij] using measurable_pi_apply i
   · simp [hij]
 
-/-- The tuple-level future block sum. -/
-@[expose] def futureVecSum (m : ℕ) (z : Fin m → ℝ) : ℝ :=
-  ∑ i : Fin m, z i
-
 -- Proof sketch: rewrite the future tuple as the `Ico k n` block and appeal to the tail-sum lemma.
 /-- Summing the future `n - k` tuple coordinates gives the tail increment
 `Sₙ - Sₖ`. -/
 lemma futureVecSum_eq_tail_increment (X : ℕ → Ω → ℝ) {k n : ℕ} (hk : k ≤ n) (ω : Ω) :
-    futureVecSum (n - k) (fun i : Fin (n - k) ↦ X (k + i) ω) =
+    (∑ i : Fin (n - k), X (k + i) ω) =
       partialSum X n ω - partialSum X k ω := by
   -- Reindex the future tuple sum as the `Ico k n` block appearing in `partialSum_sub_eq_sum_Ico`.
-  rw [futureVecSum]
   calc
     ∑ i : Fin (n - k), X (k + i) ω
       = ∑ i ∈ Finset.range (n - k), X (k + i) ω := by
@@ -102,15 +98,6 @@ lemma futureVecSum_eq_tail_increment (X : ℕ → Ω → ℝ) {k n : ℕ} (hk : 
     _ = partialSum X n ω - partialSum X k ω := by
           symm
           exact partialSum_sub_eq_sum_Ico X hk ω
-
-/-- Summing the coordinates of a finite future block is measurable. -/
-lemma measurable_futureVecSum (m : ℕ) :
-    Measurable (fun z : Fin m → ℝ ↦ futureVecSum m z) := by
-  -- Unfold the finite sum and use measurability of each coordinate projection.
-  unfold futureVecSum
-  refine Finset.measurable_sum Finset.univ ?_
-  intro i hi
-  exact measurable_pi_apply i
 
 /-- For independent, a.e.-measurable increments on the first `n` coordinates, the tuple of the
 first `k` increments is independent of the tuple of the remaining `n - k` increments. -/

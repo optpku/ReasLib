@@ -10,7 +10,7 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 open scoped ContDiff Topology Manifold
 
-private theorem contMDiffOn_deriv_snd
+protected theorem Internal.contMDiffOn_deriv_snd
     {F E : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
@@ -63,7 +63,7 @@ theorem exists_contDiff_vector_field_eq_collar_velocity
           (fun x => deriv (fun t => Φ ((Φ.symm x).1, t)) (Φ.symm x).2) W := by
   let X := fun x : E => deriv (fun t => Φ ((Φ.symm x).1, t)) (Φ.symm x).2
   have hX : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ X Φ.target :=
-    (contMDiffOn_deriv_snd Φ.open_source hΦ).comp hi (fun _ hx => Φ.map_target hx)
+    (Internal.contMDiffOn_deriv_snd Φ.open_source hΦ).comp hi (fun _ hx => Φ.map_target hx)
   let K := Φ '' (A ×ˢ Set.Icc (-ε) ε)
   have hK : IsCompact K :=
     (hA.prod isCompact_Icc).image_of_continuousOn (hΦ.continuousOn.mono hw)

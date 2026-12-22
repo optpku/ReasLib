@@ -49,11 +49,8 @@ universe u
 
 namespace FormalSectionsSharpness
 
-/-- The coefficient ring `k[x, y]` in the formal-sections example. -/
-abbrev CoefficientRing (k : Type u) [CommRing k] := MvPolynomial (Fin 2) k
-
 /-- The ambient ring `k[x, y][[s, t]]`, represented by multivariable power series. -/
-abbrev AmbientRing (k : Type u) [CommRing k] := MvPowerSeries (Fin 2) (CoefficientRing k)
+abbrev AmbientRing (k : Type u) [CommRing k] := MvPowerSeries (Fin 2) (MvPolynomial (Fin 2) k)
 
 /-- The coefficient variable `x` in `k[x, y]`, embedded into the power-series ring. -/
 abbrev x₀ (k : Type u) [CommRing k] : AmbientRing k :=
@@ -246,8 +243,8 @@ theorem rationalSectionNeighborhood_containsIdealSupport (k : Type u) [Field k] 
     not_not.mp ((not_congr (PrimeSpectrum.mem_basicOpen (x k) _)).mp hxnot)
   have hymem : y k ∈ ((puncturedOpen k).ι p).asIdeal :=
     not_not.mp ((not_congr (PrimeSpectrum.mem_basicOpen (y k) _)).mp hynot)
-  have hsmem := hsupport (s k) (by exact Ideal.subset_span (by simp [idealI]))
-  have htmem := hsupport (t k) (by exact Ideal.subset_span (by simp [idealI]))
+  have hsmem := hsupport (s k) (by exact Ideal.subset_span (by simp))
+  have htmem := hsupport (t k) (by exact Ideal.subset_span (by simp))
   have hdelIdeal : deletedIdeal k ≤ ((puncturedOpen k).ι p).asIdeal := by
     apply (Ideal.span_le).2
     intro z hz

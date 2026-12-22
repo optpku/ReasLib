@@ -172,10 +172,10 @@ theorem rTensor_injective_of_mod_maximalIdeal_injective
       (R := R) f (maximalIdeal R)] using hf
   have hTensorReduce : Function.Injective
       ((((f.reduceModIdeal (maximalIdeal R)).lTensor Q)).restrictScalars R) := by
-    letI : Field (R ⧸ maximalIdeal R) := Ideal.Quotient.field (maximalIdeal R)
-    letI : Module.Free (R ⧸ maximalIdeal R) Q :=
+    let : Field (R ⧸ maximalIdeal R) := Ideal.Quotient.field (maximalIdeal R)
+    let : Module.Free (R ⧸ maximalIdeal R) Q :=
       Module.Free.of_divisionRing (R ⧸ maximalIdeal R) Q
-    letI : Module.Flat (R ⧸ maximalIdeal R) Q := Module.Flat.of_free
+    let : Module.Flat (R ⧸ maximalIdeal R) Q := Module.Flat.of_free
     exact Module.Flat.lTensor_preserves_injective_linearMap
       ((f.reduceModIdeal (maximalIdeal R))) hReduce
   have hTensor : Function.Injective (f.lTensor Q) :=
@@ -316,7 +316,7 @@ theorem injective_of_maximalIdeal_pow
         (Submodule.Quotient.mk (f x) :
           M ⧸ (((maximalIdeal R) ^ n) • (⊤ : Submodule R M))) =
         Submodule.Quotient.mk (f y) := by
-      simpa [hxy]
+      simp [hxy]
     have hmk :
         (Submodule.Quotient.mk x :
           N ⧸ (((maximalIdeal R) ^ n) • (⊤ : Submodule R N))) =

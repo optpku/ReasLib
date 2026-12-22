@@ -55,7 +55,7 @@ def SpatialNeck.cylindricalChart (nk : SpatialNeck g eps p) :
     (z : nk.cylindricalChart.target) :
     (nk.cylindricalChart.chart.symm z : Cylinder) = nk.map.symm z := rfl
 
-private theorem cylinderReference_zero_eq_round (C : CylinderReference) :
+protected theorem Internal.cylinderReference_zero_eq_round (C : CylinderReference) :
     C.metric 0 = Geometry.Metric.roundCylinderMetric := by
   apply SmoothRiemannianMetric.ext_inner
   intro z v w
@@ -89,7 +89,7 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
     erw [PartialDiffeomorph.mfderiv_toOpensDiffeo, PartialDiffeomorph.mfderiv_toOpensDiffeo]
   intro z _ a ha
   have href : Geometry.Metric.roundCylinderMetric = h :=
-    (cylinderReference_zero_eq_round nk.cylinder).symm
+    (Internal.cylinderReference_zero_eq_round nk.cylinder).symm
   change metricDerivNorm a G _ _ z ≤ eps
   rw [href, ← tensor02CovDerivNormWith_metricTensorField_sub_eq_metricDerivNorm,
     herror, KappaSolutions.tensor02CovDerivNormWith_restrictOpen0S]
@@ -100,7 +100,6 @@ theorem SpatialNeck.cylindricalChart_metricCloseOn (nk : SpatialNeck g eps p) :
     linarith [nk.eps_small]
   have hceil : 2 ≤ Nat.ceil eps⁻¹ := by exact_mod_cast hinv.trans (Nat.le_ceil eps⁻¹)
   simpa only [add_zero, mul_zero] using ha.trans hceil
-
 
 omit [T2Space M] in
 @[simp] theorem SpatialNeck.cylindricalChart_region_univ (nk : SpatialNeck g eps p) :

@@ -189,7 +189,7 @@ theorem forcePrefix_germ {V : ℝ → Plane → Plane}
 def evaluateUnitForce {V : ℝ → Plane → Plane}
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (components V))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → RationalSpaceTime)
-    (ε : ℚ) (hε : 0 < ε) : RationalVector := fun j =>
+    (ε : ℚ) (hε : 0 < ε) : RationalVector3 := fun j =>
   let N := forcePrefixLength (a 0).1
   DetectorExpr.evaluate o (components_smooth hV) ((forcePrefix C L N j).diffWord α)
     ((forcePrefix C L N j).valid_diffWord (forcePrefix_valid C L N j) α) a ε hε

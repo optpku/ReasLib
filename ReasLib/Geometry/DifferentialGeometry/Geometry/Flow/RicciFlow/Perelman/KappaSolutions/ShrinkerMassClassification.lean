@@ -19,7 +19,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.LeviCivit
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.ProjectiveSpace.RoundMetric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Classification.Cylinder.Metric
 
 set_option autoImplicit false
 noncomputable section
@@ -41,12 +41,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
-local instance massLimitTopology : TopologicalSpace L.M := L.topology
-local instance massLimitCharted : ChartedSpace H L.M := L.charted
-local instance massLimitSmooth : IsManifold I ∞ L.M := L.smooth
-local instance massLimitT2 : T2Space L.M := L.t2
-local instance massLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
-
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 private theorem round_three_shrinker_scalar_of_innerProductSpace
     {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -275,6 +274,16 @@ theorem normalizedShrinkerMass_pullbackMetricCross
     (g := (e.symm : L.M → N)) hmeas e.symm.contMDiff.continuous.measurable]
   refine MeasureTheory.lintegral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [Diffeomorph.apply_symm_apply]
+
+protected theorem Internal.scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker :
+    scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
+  apply SmoothRiemannianMetric.ext_inner
+  rintro ⟨y, z⟩ ⟨v, a⟩ ⟨w, b⟩
+  erw [scalarOneShrinkingCylinderMetric_inner]
+  unfold roundThreeCylinderShrinkerMetric roundTwoSphereShrinkerMetric roundSphereShrinkerMetric
+  erw [SmoothRiemannianMetric.prod_inner, scaleMetric_inner, euclideanMetric_inner]
+  simp [mul_comm]
+  exact mul_comm a b
 
 def NoncompactShrinkerIsometryModels
     (g : SmoothRiemannianMetric I L.M) (f : C^∞⟮I, L.M; ℝ⟯) : Prop :=

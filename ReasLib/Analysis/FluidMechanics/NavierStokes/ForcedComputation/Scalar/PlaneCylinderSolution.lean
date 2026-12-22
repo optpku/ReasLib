@@ -48,7 +48,7 @@ theorem GlobalPlaneScalarSolution.cylinder_c1 (hE : PlaneScalarExistence)
     (hh : ContDiff ℝ ∞ (Function.uncurry h)) (hc : CompactPlaneCoefficients a h)
     (hpos : ∀ t, 0 ≤ t → ∀ x, 0 ≤ h t x)
     (haL2 : ∀ T, 0 ≤ T → ∀ j, PlaneC1L2 (fun t x => a t x j)
-      (planeTemporalDerivative (fun t x => a t x j)) (Icc 0 T))
+      (partialTimeDerivative (fun t x => a t x j)) (Icc 0 T))
     (T : ℝ) (hT : 0 ≤ T) (i : Fin 3) :
     CylinderC1L2
       (fun t => cylinderPullback (fun x => triangularVelocity a w (t, x) i))
@@ -89,7 +89,7 @@ theorem GlobalPlaneScalarSolution.cylinder_solution (hE : PlaneScalarExistence)
     (ha0 : ∀ x, a 0 x = 0)
     (haL2 : ∀ T, 0 ≤ T → ∀ j,
       PlaneCInH2 (fun t x => a t x j) (Icc 0 T) ∧
-      PlaneC1L2 (fun t x => a t x j) (planeTemporalDerivative (fun t x => a t x j)) (Icc 0 T)) :
+      PlaneC1L2 (fun t x => a t x j) (partialTimeDerivative (fun t x => a t x j)) (Icc 0 T)) :
     IsCylinderClassicalSolution ν (triangularForce ν a h)
       (triangularVelocity a w) (fun _ => 0) where
   regularity := hw.classicalRegularity ha hh

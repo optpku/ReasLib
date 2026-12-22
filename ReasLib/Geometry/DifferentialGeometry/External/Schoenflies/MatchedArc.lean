@@ -30,23 +30,6 @@ namespace Schoenflies
 
 /-! ## The inverse of a compact parametrisation -/
 
-/-- A continuous injection of a compact set has a continuous `invFunOn` on its image. -/
-theorem continuousOn_invFunOn_image' {f : ℝ → Plane} {s : Set ℝ} (hs : IsCompact s)
-    (hf : ContinuousOn f s) (hinj : InjOn f s) :
-    ContinuousOn (Function.invFunOn f s) (f '' s) := by
-  rw [continuousOn_iff_isClosed]
-  intro F hF
-  refine ⟨f '' (F ∩ s), (hs.inter_left hF).image_of_continuousOn (hf.mono inter_subset_right)
-    |>.isClosed, ?_⟩
-  ext y
-  constructor
-  · rintro ⟨hy, x, hx, rfl⟩
-    rw [mem_preimage, hinj.leftInvOn_invFunOn hx] at hy
-    exact ⟨⟨x, ⟨hy, hx⟩, rfl⟩, ⟨x, hx, rfl⟩⟩
-  · rintro ⟨⟨x, ⟨hxF, hxs⟩, rfl⟩, -⟩
-    exact ⟨by rw [mem_preimage, hinj.leftInvOn_invFunOn hxs]; exact hxF,
-      ⟨x, hxs, rfl⟩⟩
-
 /-! ## A subarc of a polygonal arc is polygonal -/
 
 /-- An arc contained in another arc is the unique closed subarc between its two endpoints.
@@ -57,7 +40,7 @@ theorem IsArcBetween.eq_of_subset_arc {A B C : Set Plane} {p q r s : Plane}
   obtain ⟨f, hfc, hfi, rfl, -, -⟩ := hC
   let inv : Plane → ℝ := Function.invFunOn f I
   have hinv : ContinuousOn inv (f '' I) :=
-    continuousOn_invFunOn_image' isCompact_I hfc hfi
+    continuousOn_invFunOn_image isCompact_I hfc hfi
   have hmaps : MapsTo inv (f '' I) I := by
     rintro _ ⟨t, ht, rfl⟩
     change Function.invFunOn f I (f t) ∈ I
@@ -91,9 +74,9 @@ theorem IsArcBetween.eq_of_subset_arc {A B C : Set Plane} {p q r s : Plane}
     have hkimage : k '' I = uIcc (k 0) (k 1) := by
       rcases hkc.strictMonoOn_of_injOn_Icc' zero_le_one hki with hmono | hanti
       · rw [hkc.image_Icc_of_monotoneOn zero_le_one hmono.monotoneOn,
-          uIcc_of_le (hmono.monotoneOn zero_mem_I one_mem_I zero_le_one)]
+          uIcc_of_le (hmono.monotoneOn unitInterval.zero_mem unitInterval.one_mem zero_le_one)]
       · rw [hkc.image_Icc_of_antitoneOn zero_le_one hanti.antitoneOn,
-          uIcc_of_ge (hanti.antitoneOn zero_mem_I one_mem_I zero_le_one)]
+          uIcc_of_ge (hanti.antitoneOn unitInterval.zero_mem unitInterval.one_mem zero_le_one)]
     calc
       inv '' K = k '' I := by rw [← hgim, Set.image_image]; rfl
       _ = uIcc (k 0) (k 1) := hkimage
@@ -121,7 +104,7 @@ theorem IsArcBetween.isPolygonal_of_subset_arc {A C : Set Plane} {p q r s : Plan
   have hpq : p ≠ q := by
     obtain ⟨f, -, hi, -, h0, h1⟩ := hA
     intro hpq'
-    exact zero_ne_one (hi zero_mem_I one_mem_I (by simpa [h0, h1] using hpq'))
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem (by simpa [h0, h1] using hpq'))
   obtain ⟨vs, hvs, -, -, hsub, hvsArc⟩ :=
     exists_simple_poly_of_isPolygonal hpoly hC.isArc.isConnected.isPreconnected hpq
       (hAC hA.left_mem) (hAC hA.right_mem)
@@ -177,10 +160,10 @@ theorem exists_arcHomeo {A B : Set Plane} {a b c d : Plane}
   let invFun : Plane → Plane := f ∘ gi
   have hfiC : ContinuousOn fi A := by
     rw [← hfim]
-    exact continuousOn_invFunOn_image' isCompact_I hfc hfi
+    exact continuousOn_invFunOn_image isCompact_I hfc hfi
   have hgiC : ContinuousOn gi B := by
     rw [← hgim]
-    exact continuousOn_invFunOn_image' isCompact_I hgc hgi
+    exact continuousOn_invFunOn_image isCompact_I hgc hgi
   have hfiMap : MapsTo fi A I := by
     rw [← hfim]
     rintro _ ⟨t, ht, rfl⟩
@@ -220,9 +203,9 @@ theorem exists_arcHomeo {A B : Set Plane} {a b c d : Plane}
       refine ⟨f t, hfim ▸ Set.mem_image_of_mem f ht, ?_⟩
       simp [toFun, fi, hfi.leftInvOn_invFunOn ht]
   · rw [← hf0, ← hg0]
-    simp [toFun, fi, hfi.leftInvOn_invFunOn zero_mem_I]
+    simp [toFun, fi, hfi.leftInvOn_invFunOn unitInterval.zero_mem]
   · rw [← hf1, ← hg1]
-    simp [toFun, fi, hfi.leftInvOn_invFunOn one_mem_I]
+    simp [toFun, fi, hfi.leftInvOn_invFunOn unitInterval.one_mem]
 
 /-! ## Transporting a plane drawing along an arc homeomorphism -/
 

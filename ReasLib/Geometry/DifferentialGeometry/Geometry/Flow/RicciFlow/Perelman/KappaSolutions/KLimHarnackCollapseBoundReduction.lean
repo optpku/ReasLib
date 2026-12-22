@@ -49,13 +49,11 @@ private local instance productionMeasurable {D : RealTimeInterval}
 private local instance productionBorel {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : BorelSpace F.M := ⟨rfl⟩
 
-
 def KLimNormalizedSeedVolumeBound (kappa : ℝ) : Prop :=
   ∃ v : ℝ, 0 < v ∧
     ∀ F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval,
       KLim (I := I) kappa F → F.S.scalar 0 F.basepoint = 1 →
         ENNReal.ofReal v ≤ seedTerminalUnitVolume F
-
 
 omit [I.Boundaryless] in
 theorem kLimSeedVolumeBound_of_normalizedSeedVolumeBound {kappa : ℝ}
@@ -85,7 +83,6 @@ theorem kLimSeedVolumeBound_of_normalizedSeedVolumeBound {kappa : ℝ}
   rw [parabolicTime_zero, hmetric] at h
   exact h
 
-
 omit [I.Boundaryless] in
 theorem kLimSeedVolumeBound_iff_normalizedSeedVolumeBound {kappa : ℝ} :
     KLimSeedVolumeBound.{u, uE, uH} (I := I) kappa ↔
@@ -95,7 +92,6 @@ theorem kLimSeedVolumeBound_iff_normalizedSeedVolumeBound {kappa : ℝ} :
   refine ⟨v, hv, ?_⟩
   intro F hK hbase
   exact hbound ancientTimeInterval F hK F.basepoint hbase
-
 
 def KLimSeedAncientLimit (kappa : ℝ) : Prop :=
   ∀ (X : PointedFlowSeq.{u, uE, uH} (I := I)),
@@ -121,7 +117,6 @@ def KLimSeedAncientLimit (kappa : ℝ) : Prop :=
               let _ : IsManifold I ∞
                 (MetricSourceDomain (I := I) (Phi.atTime (L := L) t) k) := D.smooth
               D.referenceMetric = D.limitMetric)
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -180,7 +175,6 @@ private theorem seedAncientLimit_not_seed_unit_volume
     ENNReal.toReal_pos (euclideanUnitBallVolume_pos 3).ne' (euclideanUnitBallVolume_ne_top 3)
   linarith
 
-
 theorem kLimNormalizedSeedVolumeBound_of_seedAncientLimit
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (h : KLimSeedAncientLimit.{u, uE, uH} (I := I) kappa) :
@@ -209,14 +203,12 @@ theorem kLimNormalizedSeedVolumeBound_of_seedAncientLimit
     (seedRescaledFlowSeq (seedFlowTail X N) (fun i => hK (i + N)) delta hdelta)
     rfl hY hYvolume hYbase
 
-
 theorem kLimSeedVolumeBound_of_seedAncientLimit
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (h : KLimSeedAncientLimit.{u, uE, uH} (I := I) kappa) :
     KLimSeedVolumeBound.{u, uE, uH} (I := I) kappa :=
   kLimSeedVolumeBound_of_normalizedSeedVolumeBound (I := I)
     (kLimNormalizedSeedVolumeBound_of_seedAncientLimit (I := I) hdim h)
-
 
 def KLimThreeCollapseRadius (kappa : ℝ) : Prop :=
   ∀ epsilon : ℝ, 0 < epsilon →
@@ -228,7 +220,6 @@ def KLimThreeCollapseRadius (kappa : ℝ) : Prop :=
         riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
             (riemannianBallOf (I := I) (F.S.base.metric 0) F.basepoint A) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal (A ^ 3)
-
 
 def KLimAlmostAncientCollapse (kappa : ℝ) : Prop :=
   ∀ epsilon : ℝ, 0 < epsilon →
@@ -242,7 +233,6 @@ def KLimAlmostAncientCollapse (kappa : ℝ) : Prop :=
         riemannianVolumeMeasure (I := I) (M := F.M) (F.S.base.metric 0)
             (riemannianBallOf (I := I) (F.S.base.metric 0) x (A / Real.sqrt Q)) ≤
           ENNReal.ofReal epsilon * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)
-
 
 omit [I.Boundaryless] in
 theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
@@ -336,7 +326,6 @@ theorem kLimAlmostAncientCollapse_of_threeCollapseRadius
       hvolume
     _ = ENNReal.ofReal (Real.sqrt Q) ^ 3 *
         (ENNReal.ofReal epsilon * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3)) := by ac_rfl
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -476,14 +465,12 @@ theorem kLimAnchoredScalarBound_of_almostAncientCollapse
   rw [hepsilon_value] at hbadReal
   linarith only [hbadReal, hv]
 
-
 theorem kLimAnchoredScalarBound_of_threeCollapseRadius
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (h : KLimThreeCollapseRadius.{u, uE, uH} (I := I) kappa) :
     KLimAnchoredScalarBound.{u, uE, uH} (I := I) kappa :=
   kLimAnchoredScalarBound_of_almostAncientCollapse (I := I) hdim
     (kLimAlmostAncientCollapse_of_threeCollapseRadius (I := I) hdim h)
-
 
 theorem kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_almostAncientCollapse
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
@@ -492,7 +479,6 @@ theorem kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_almostAncientC
     KLimHarnackCollapseBound.{u, uE, uH} (I := I) kappa :=
   ⟨kLimSeedVolumeBound_of_normalizedSeedVolumeBound (I := I) hseed,
     kLimAnchoredScalarBound_of_almostAncientCollapse (I := I) hdim hcollapse⟩
-
 
 theorem kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
@@ -503,7 +489,6 @@ theorem kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseR
     (I := I) hdim hseed
     (kLimAlmostAncientCollapse_of_threeCollapseRadius (I := I) hdim hcollapse)
 
-
 theorem kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (hseed : KLimNormalizedSeedVolumeBound.{u, uE, uH} (I := I) kappa)
@@ -512,7 +497,6 @@ theorem kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRa
   kLimLocalCurvatureBound_of_harnackCollapseBound (I := I) hdim
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
       (I := I) hdim hseed hcollapse)
-
 
 theorem kLimHarnackCollapseBound_of_seedAncientLimit_and_threeCollapseRadius
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
@@ -523,7 +507,6 @@ theorem kLimHarnackCollapseBound_of_seedAncientLimit_and_threeCollapseRadius
     (I := I) hdim (kLimNormalizedSeedVolumeBound_of_seedAncientLimit (I := I) hdim hseed)
     hcollapse
 
-
 theorem kLimLocalCurvatureBound_of_seedAncientLimit_and_threeCollapseRadius
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ}
     (hseed : KLimSeedAncientLimit.{u, uE, uH} (I := I) kappa)
@@ -532,14 +515,12 @@ theorem kLimLocalCurvatureBound_of_seedAncientLimit_and_threeCollapseRadius
   kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius (I := I) hdim
     (kLimNormalizedSeedVolumeBound_of_seedAncientLimit (I := I) hdim hseed) hcollapse
 
-
 omit [I.Boundaryless] in
 theorem kLimNormalizedSeedVolumeBound_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
     KLimNormalizedSeedVolumeBound.{u, uE, uH} (I := I) kappa := by
   refine ⟨1, one_pos, ?_⟩
   intro F hK
   exact absurd hK.kappa_pos (not_lt.mpr h)
-
 
 omit [I.Boundaryless] in
 theorem kLimThreeCollapseRadius_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
@@ -549,7 +530,6 @@ theorem kLimThreeCollapseRadius_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
   intro F hK
   exact absurd hK.kappa_pos (not_lt.mpr h)
 
-
 omit [I.Boundaryless] in
 theorem kLimAlmostAncientCollapse_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
     KLimAlmostAncientCollapse.{u, uE, uH} (I := I) kappa := by
@@ -558,14 +538,12 @@ theorem kLimAlmostAncientCollapse_of_nonpos {kappa : ℝ} (h : kappa ≤ 0) :
   intro D F hK
   exact absurd hK.kappa_pos (not_lt.mpr h)
 
-
 theorem kLimHarnackCollapseBound_of_nonpos
     (hdim : Module.finrank ℝ E = 3) {kappa : ℝ} (h : kappa ≤ 0) :
     KLimHarnackCollapseBound.{u, uE, uH} (I := I) kappa :=
   kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     (I := I) hdim (kLimNormalizedSeedVolumeBound_of_nonpos (I := I) h)
     (kLimThreeCollapseRadius_of_nonpos (I := I) h)
-
 
 omit [I.Boundaryless] in
 theorem one_le_of_anchoredScalarBound {kappa : ℝ}
@@ -583,18 +561,13 @@ theorem one_le_of_anchoredScalarBound {kappa : ℝ}
   exact ⟨max C 1, lt_max_of_lt_left hC, le_max_right C 1,
     fun T F hK p hp q hq => (hbound T F hK p hp q hq).trans (le_max_left C 1)⟩
 
-
-private theorem productionThreeSpaceFinrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
-
 theorem
     kLimLocalCurvatureBound_threeSpace_of_normalizedSeedVolumeBound_and_threeCollapseRadius
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
     (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := I3) universalKappaConstant) :
     KLimLocalCurvatureBound.{u, 0, 0} (I := I3) universalKappaConstant :=
   kLimLocalCurvatureBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-    (I := I3) productionThreeSpaceFinrank hseed hcollapse
+    (I := I3) finrank_threeSpace_eq_three hseed hcollapse
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

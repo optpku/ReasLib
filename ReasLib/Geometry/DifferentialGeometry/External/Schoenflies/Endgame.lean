@@ -77,8 +77,8 @@ shape of `Schoenflies.exterior_extension`, which composes.
 
 * `Schoenflies.SquareExtension` — the **`thm:square-extension`** interface, discharged in
   `Schoenflies/JordanSchoenflies.lean`.
-* `Schoenflies.square_reduction` — `prop:square-reduction`.
-* `Schoenflies.closed_interior_extension` — **`thm:closed-interior-extension`**.
+* `Schoenflies.closed_interior_extension` — `prop:square-reduction` and
+  **`thm:closed-interior-extension`**.
 * `Schoenflies.pointed_extension` — `prop:pointed-extension`; it proves
   `Schoenflies.PointedInteriorExtension` of `Schoenflies/Inversion.lean`.
 * `Schoenflies.exterior_extension_of_squareExtension` — `prop:exterior-extension`, restated
@@ -295,10 +295,11 @@ theorem image_outside_eq {F G f : Plane → Plane}
 The blueprint's proof verbatim: choose `h : C' → S` by `lem:jordan-circle`, extend `h ∘ f` and
 `h` over the two closed discs by `thm:square-extension`, and take `Ψ⁻¹ ∘ Φ`. -/
 
-/-- **`prop:square-reduction` (reduction to the square).** If every boundary homeomorphism from
+/-- **`thm:closed-interior-extension`** via **`prop:square-reduction`**.
+If every boundary homeomorphism from
 a Jordan curve to `S` has a closed-interior extension, then every homeomorphism `f : C → C'`
 between Jordan curves extends to a homeomorphism `C ∪ Int(C) → C' ∪ Int(C')`. -/
-theorem square_reduction (hsq : SquareExtension) {f g : Plane → Plane} (hC : IsJordanCurve C)
+theorem closed_interior_extension (hsq : SquareExtension) {f g : Plane → Plane} (hC : IsJordanCurve C)
     (hC' : IsJordanCurve C') (hfg : IsHomeoOn f g C C') :
     ∃ F G : Plane → Plane, IsHomeoOn F G (C ∪ inside C) (C' ∪ inside C') ∧ EqOn F f C := by
   obtain ⟨e⟩ := hC'.homeomorph_modelCurve
@@ -312,16 +313,6 @@ theorem square_reduction (hsq : SquareExtension) {f g : Plane → Plane} (hC : I
   change Ψ' (h (f z)) = f z
   rw [← hΨeq h1]
   exact hΨ.invOn.1 (Set.mem_union_left _ h1)
-
-/-- **`thm:closed-interior-extension` (closed-interior extension).** Every homeomorphism
-`f : C → C'` between Jordan curves extends to a homeomorphism of the closed interiors.
-
-Under the standing assumption `SquareExtension` this is literally `prop:square-reduction`; it
-is recorded under its own name because everything downstream cites it by that name. -/
-theorem closed_interior_extension (hsq : SquareExtension) {f g : Plane → Plane}
-    (hC : IsJordanCurve C) (hC' : IsJordanCurve C') (hfg : IsHomeoOn f g C C') :
-    ∃ F G : Plane → Plane, IsHomeoOn F G (C ∪ inside C) (C' ∪ inside C') ∧ EqOn F f C :=
-  square_reduction hsq hC hC' hfg
 
 /-! ### `prop:pointed-extension`
 
@@ -339,7 +330,7 @@ This is `Schoenflies.PointedInteriorExtension`, the hypothesis of
 theorem pointed_extension (hsq : SquareExtension) : PointedInteriorExtension := by
   intro C C' f g a b hC hC' hfg ha hb
   -- The unpointed extension, and a square chart of the target disc.
-  obtain ⟨Φ, Φ', hΦ, hΦeq⟩ := square_reduction hsq hC hC' hfg
+  obtain ⟨Φ, Φ', hΦ, hΦeq⟩ := closed_interior_extension hsq hC hC' hfg
   obtain ⟨e⟩ := hC'.homeomorph_modelCurve
   obtain ⟨h, k, hhk, -⟩ := exists_isHomeoOn_of_homeomorph e
   obtain ⟨Θ, Θ', hΘ, hΘeq⟩ := hsq C' h k hC' hhk

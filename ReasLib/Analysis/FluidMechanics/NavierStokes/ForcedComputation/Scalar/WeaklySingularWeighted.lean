@@ -21,7 +21,7 @@ variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Any integrable nonnegative kernel majorant bounds the path operator norm. -/
 theorem norm_integralOperator_le_integral {T : ℝ} (hT : 0 ≤ T)
     (K : ℝ → E →L[ℝ] E) (hK : ContinuousOn K (Ioi 0))
-    (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r)
+    (C : ℝ) (hC : 0 ≤ C) (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r)
     (b : ℝ → ℝ) (hbi : IntervalIntegrable b volume 0 T)
     (hb : ∀ r ∈ Icc 0 T, 0 ≤ b r) (hKb : ∀ r ∈ Icc 0 T, ‖K r‖ ≤ b r) :
     ‖integralOperator E hT K hK C hC hbound‖ ≤ ∫ r in 0..T, b r := by
@@ -54,10 +54,10 @@ theorem norm_integralOperator_le_integral {T : ℝ} (hT : 0 ≤ T)
         ((ae_restrict_mem measurableSet_Ioc).mono fun r hr => hb r ⟨hr.1.le, hr.2⟩) hbi
 
 /-- The scalar majorant after exponential time weighting. -/
-def weightedProfile (rate r : ℝ) : ℝ := Real.exp (-rate * r) * ReasLib.Volterra.inverseSqrt r
+def weightedProfile (rate r : ℝ) : ℝ := Real.exp (-rate * r) * Real.invSqrt r
 
 theorem weightedProfile_nonneg (rate r : ℝ) : 0 ≤ weightedProfile rate r :=
-  mul_nonneg (Real.exp_pos _).le (ReasLib.Volterra.inverseSqrt_nonneg r)
+  mul_nonneg (Real.exp_pos _).le (Real.invSqrt_nonneg r)
 
 theorem weightedProfile_integrable {T : ℝ} (hT : 0 ≤ T) (rate : ℝ) :
     IntervalIntegrable (weightedProfile rate) volume 0 T :=
@@ -65,11 +65,11 @@ theorem weightedProfile_integrable {T : ℝ} (hT : 0 ≤ T) (rate : ℝ) :
     ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn)
 
 theorem weightedProfile_le {rate r : ℝ} (hrate : 0 ≤ rate) (hr : 0 ≤ r) :
-    weightedProfile rate r ≤ ReasLib.Volterra.inverseSqrt r := by
+    weightedProfile rate r ≤ Real.invSqrt r := by
   unfold weightedProfile
   exact (mul_le_mul_of_nonneg_right
     (Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hrate) hr))
-    (ReasLib.Volterra.inverseSqrt_nonneg r)).trans_eq (one_mul _)
+    (Real.invSqrt_nonneg r)).trans_eq (one_mul _)
 
 /-- On every finite interval the exponentially weighted singular mass tends to zero. -/
 theorem weightedProfile_integral_tendsto {T : ℝ} (hT : 0 ≤ T) :
@@ -77,7 +77,7 @@ theorem weightedProfile_integral_tendsto {T : ℝ} (hT : 0 ≤ T) :
   have hh := intervalIntegral.tendsto_integral_filter_of_dominated_convergence
     (a := (0 : ℝ)) (b := T) (μ := volume) (l := atTop)
     (F := fun rate r : ℝ => weightedProfile rate r) (f := fun _ => (0 : ℝ))
-    ReasLib.Volterra.inverseSqrt
+    Real.invSqrt
     (Eventually.of_forall fun rate =>
       (weightedProfile_integrable hT rate).aestronglyMeasurable_restrict_uIoc)
     (by
@@ -92,7 +92,7 @@ theorem weightedProfile_integral_tendsto {T : ℝ} (hT : 0 ≤ T) :
       have he : Tendsto (fun rate : ℝ => Real.exp (-rate * r)) atTop (𝓝 0) := by
         simpa only [neg_mul, Function.comp_def, id_eq] using Real.tendsto_exp_neg_atTop_nhds_zero.comp
           ((tendsto_id : Tendsto (fun rate : ℝ => rate) atTop atTop).atTop_mul_const hr.1)
-      simpa only [weightedProfile, zero_mul] using he.mul_const (ReasLib.Volterra.inverseSqrt r))
+      simpa only [weightedProfile, zero_mul] using he.mul_const (Real.invSqrt r))
   simpa only [intervalIntegral.integral_zero] using hh
 
 /-- Exponential conjugation changes only the time kernel. -/
@@ -104,20 +104,20 @@ theorem weightedKernel_continuous (rate : ℝ) (K : ℝ → E →L[ℝ] E)
   ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.smul hK)
 
 theorem weightedKernel_bound {rate C : ℝ} (hrate : 0 ≤ rate) (hC : 0 ≤ C)
-    (K : ℝ → E →L[ℝ] E) (hK : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r) :
-    ∀ r, 0 ≤ r → ‖weightedKernel E rate K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r := by
+    (K : ℝ → E →L[ℝ] E) (hK : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r) :
+    ∀ r, 0 ≤ r → ‖weightedKernel E rate K r‖ ≤ C * Real.invSqrt r := by
   intro r hr
   calc
     _ = Real.exp (-rate * r) * ‖K r‖ := by
       rw [weightedKernel, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    _ ≤ Real.exp (-rate * r) * (C * ReasLib.Volterra.inverseSqrt r) :=
+    _ ≤ Real.exp (-rate * r) * (C * Real.invSqrt r) :=
       mul_le_mul_of_nonneg_left (hK r hr) (Real.exp_pos _).le
     _ = C * weightedProfile rate r := by unfold weightedProfile; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (weightedProfile_le hrate hr) hC
 
 theorem norm_weightedIntegralOperator_le {T rate C : ℝ} (hT : 0 ≤ T) (hrate : 0 ≤ rate)
     (K : ℝ → E →L[ℝ] E) (hK : ContinuousOn K (Ioi 0)) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r) :
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r) :
     ‖integralOperator E hT (weightedKernel E rate K) (weightedKernel_continuous E rate K hK)
       C hC (weightedKernel_bound E hrate hC K hbound)‖ ≤
       C * ∫ r in 0..T, weightedProfile rate r := by
@@ -129,14 +129,14 @@ theorem norm_weightedIntegralOperator_le {T rate C : ℝ} (hT : 0 ≤ T) (hrate 
   calc
     _ = Real.exp (-rate * r) * ‖K r‖ := by
       rw [weightedKernel, norm_smul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    _ ≤ Real.exp (-rate * r) * (C * ReasLib.Volterra.inverseSqrt r) :=
+    _ ≤ Real.exp (-rate * r) * (C * Real.invSqrt r) :=
       mul_le_mul_of_nonneg_left (hbound r hr.1) (Real.exp_pos _).le
     _ = _ := by unfold weightedProfile; ring
 
 /-- Weighting makes the Volterra operator arbitrarily small without shortening the interval. -/
 theorem exists_weightedIntegralOperator_norm_lt {T C : ℝ} (hT : 0 ≤ T)
     (K : ℝ → E →L[ℝ] E) (hK : ContinuousOn K (Ioi 0)) (hC : 0 ≤ C)
-    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * ReasLib.Volterra.inverseSqrt r) {q : ℝ} (hq : 0 < q) :
+    (hbound : ∀ r, 0 ≤ r → ‖K r‖ ≤ C * Real.invSqrt r) {q : ℝ} (hq : 0 < q) :
     ∃ rate : ℝ, ∃ hrate : 0 ≤ rate,
       ‖integralOperator E hT (weightedKernel E rate K) (weightedKernel_continuous E rate K hK)
         C hC (weightedKernel_bound E hrate hC K hbound)‖ < q := by

@@ -76,8 +76,6 @@ theorem exteriorComparisonProductLift_comp (s : S.Splitting)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  change ((ModuleCat.Hom.hom (exteriorComparisonProductLift s dL dM)) x : S.X₁ × S.X₃) =
-    (ModuleCat.Hom.hom (dL ≫ s.prodIso.inv) x : S.X₁ × S.X₃)
   apply Prod.ext
   · have hcomp : exteriorComparisonProductLift s dL dM ≫
         ModuleCat.ofHom (LinearMap.fst R S.X₁ S.X₃) =

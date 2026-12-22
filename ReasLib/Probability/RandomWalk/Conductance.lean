@@ -56,12 +56,6 @@ class IsRandomWalkWithWeights (p C : E → E → ℝ≥0∞) : Prop where
   /-- The transition matrix is obtained by normalizing the conductances rowwise. -/
   transition_eq : ∀ x y : E, p x y = C x y / conductance C x
 
-/-- A random walk with weights has a stochastic transition matrix. -/
-theorem IsRandomWalkWithWeights.isStochasticMatrix
-    {p C : E → E → ℝ≥0∞} (h : IsRandomWalkWithWeights p C) :
-    IsStochasticMatrix p :=
-  h.isStochastic
-
 -- Proof sketch: if `conductance C x = ∞`, then `transition_eq` forces every entry in the `x`-row
 -- of `p` to vanish, so its row sum is `0`, contradicting the stochasticity condition
 -- `∑' y, p x y = 1`.

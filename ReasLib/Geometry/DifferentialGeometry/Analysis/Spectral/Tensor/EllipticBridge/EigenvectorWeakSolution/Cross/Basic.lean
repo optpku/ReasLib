@@ -150,7 +150,7 @@ theorem tensorCovDerivCrossLeft_integral_eq_chartPull
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫ y in chartTargetEuclid (I := I) (M := M) α,
         densityOnEuclid (I := I) g α y *
-          (∑ P : CompIdx E r (s + 1), ∑ Q : CompIdx E r (s + 1),
+          (∑ P : TensorCompIdx (E := E) r (s + 1), ∑ Q : TensorCompIdx (E := E) r (s + 1),
             covChartMetricGram (I := I) (M := M) g r (s + 1) α P Q y *
               ((tensorL2ChartComponentCutoff (I := I) (M := M) g r (s + 1)
                   (tensorCovGradL2 (I := I) (M := M) g r s w) α P :
@@ -241,7 +241,7 @@ theorem tensorCovGradL2_eigenvectorSmoothApprox_tendsto
 def crossLeftLimitComponent
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : CompIdx E r (s + 1)) :
+    (α : M) (P : TensorCompIdx (E := E) r (s + 1)) :
     Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α) :=
   tensorL2ChartComponentCutoff (I := I) (M := M) g r (s + 1)
     (tensorCovGradL2Compl (I := I) (M := M) g r s
@@ -251,7 +251,7 @@ def crossLeftLimitComponent
 theorem crossLeftComponent_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : CompIdx E r (s + 1)) :
+    (α : M) (P : TensorCompIdx (E := E) r (s + 1)) :
     Filter.Tendsto
       (fun n => tensorL2ChartComponentCutoff (I := I) (M := M) g r (s + 1)
         (tensorCovGradL2 (I := I) (M := M) g r s

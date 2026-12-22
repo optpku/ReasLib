@@ -23,6 +23,19 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.EuclideanMorrey.euclidean_norm_le_sum_norms (v : E) :
+    ‖v‖ ≤ ∑ i : Fin d, ‖v i‖ := by
+  classical
+  have h_v_sum :
+      v = ∑ i : Fin d, EuclideanSpace.single i (v i) := by
+    ext j
+    simp [Finset.sum_apply]
+  conv_lhs => rw [h_v_sum]
+  refine (norm_sum_le _ _).trans ?_
+  apply Finset.sum_le_sum
+  intro i _
+  simp
+
 def chosenWeakPartialOrZero (p : ℝ≥0∞) (i : Fin d) (u : E → ℝ) (Ω : Set E) : E → ℝ := by
   classical
   exact
@@ -108,11 +121,6 @@ def MemWkp : ℕ → ℝ≥0∞ → (E → ℝ) → Set E → Prop
     MemWkp (d := d) (k + 1) p u Ω ↔
       DeGiorgi.MemW1p p u Ω ∧
         ∀ i : Fin d, MemWkp (d := d) k p (chosenWeakPartialOrZero p i u Ω) Ω := Iff.rfl
-
-theorem MemWkp.zero_iff_memLp
-    {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
-    MemWkp (d := d) 0 p u Ω ↔ MemLp u p (volume.restrict Ω) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_zero p u Ω
 
 theorem MemWkp.one_iff_memW1p
     {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
@@ -233,7 +241,6 @@ theorem iterWeakPartial_memLp_of_memWkp
     MemLp (iterWeakPartial (d := d) p j α u Ω) p (volume.restrict Ω) := by
   exact ((show MemWkp (0 + j) p u Ω by simpa using h).iterWeakPartial_mem α).memLp
 
-@[deprecated_arg hΩ _hΩ (since := "2026-12-15")]
 theorem hasWeakPartialDeriv_congr_ae
     {Ω : Set E} (_hΩ : IsOpen Ω)
     (i : Fin d) {g u v : E → ℝ}
@@ -408,7 +415,6 @@ theorem MemWkp.add
         ih (hu.2 i) (hv.2 i)
       exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr hSum
 
-@[deprecated_arg hp _hp (since := "2026-12-15")]
 theorem MemW1p.const_smul
     {p : ℝ≥0∞} (_hp : 1 ≤ p) {Ω : Set E}
     {u : E → ℝ} (hu : DeGiorgi.MemW1p p u Ω) (c : ℝ) :

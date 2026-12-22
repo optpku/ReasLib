@@ -48,7 +48,7 @@ abbrev genericResidueField (k : Type u) [Field k] [CharZero k] : Type u :=
 
 /-- The structure morphism of the generic residue-field spectrum to the base. -/
 def genericStructure (k : Type u) [Field k] [CharZero k] :
-    Spec (CommRingCat.of (genericResidueField k)) ⟶ AffineLineQuotient.base k :=
+    Spec (CommRingCat.of (genericResidueField k)) ⟶ (Spec (.of k)) :=
   (AffineLineQuotient.cover k).left.fromSpecResidueField
       (genericPoint (AffineLineQuotient.cover k).left) ≫ (AffineLineQuotient.cover k).hom
 
@@ -61,7 +61,7 @@ instance instAlgebra_genericResidueField (k : Type u) [Field k] [CharZero k] :
 
 /-- The generic residue-field spectrum as an object over the base. -/
 abbrev genericOver (k : Type u) [Field k] [CharZero k] :
-    Over (AffineLineQuotient.base k) :=
+    Over (Spec (.of k)) :=
   specOver (genericStructure k)
 
 /-- The generic point of the affine line as a morphism over the base. -/
@@ -78,7 +78,7 @@ theorem genericToCover_left (k : Type u) [Field k] [CharZero k] :
 
 /-- The coproduct of generic residue-field spectra indexed by the acting group. -/
 def genericCoproduct (k : Type u) [Field k] [CharZero k] :
-    Over (AffineLineQuotient.base k) :=
+    Over (Spec (.of k)) :=
   ∐ fun _ : group ↦ genericOver k
 
 /-- The second projection from the indexed coproduct to the generic spectrum. -/

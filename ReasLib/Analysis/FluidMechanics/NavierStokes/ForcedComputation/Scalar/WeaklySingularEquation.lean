@@ -87,7 +87,7 @@ variable {ι : Type*} [Fintype ι]
 def familyOperator {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (rate : ℝ) (hrate : 0 ≤ rate) :
     Path E T →L[ℝ] Path E T :=
   ∑ i, (integralOperator E hT (weightedKernel E rate (K i))
@@ -97,7 +97,7 @@ def familyOperator {T : ℝ} (hT : 0 ≤ T)
 theorem familyOperator_apply {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (rate : ℝ) (hrate : 0 ≤ rate)
     (u : Path E T) (t : Icc (0 : ℝ) T) :
     familyOperator E hT K hK C hC hbound A rate hrate u t =
@@ -116,7 +116,7 @@ theorem familyOperator_apply {T : ℝ} (hT : 0 ≤ T)
 theorem familyOperator_zero_apply {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (u : Path E T) (t : Icc (0 : ℝ) T) :
     familyOperator E hT K hK C hC hbound A 0 le_rfl u t =
       ∑ i, ∫ s in 0..t.val,
@@ -127,7 +127,7 @@ theorem familyOperator_zero_apply {T : ℝ} (hT : 0 ≤ T)
 theorem norm_familyOperator_le {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (rate : ℝ) (hrate : 0 ≤ rate) :
     ‖familyOperator E hT K hK C hC hbound A rate hrate‖ ≤
       (∑ i, C i * ‖A i‖) * ∫ r in 0..T, weightedProfile rate r := by
@@ -146,7 +146,7 @@ theorem norm_familyOperator_le {T : ℝ} (hT : 0 ≤ T)
 theorem exists_familyOperator_contraction {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) :
     ∃ rate : ℝ, ∃ hrate : 0 ≤ rate,
       ‖familyOperator E hT K hK C hC hbound A rate hrate‖ < 1 := by
@@ -160,7 +160,7 @@ theorem exists_familyOperator_contraction {T : ℝ} (hT : 0 ≤ T)
 theorem weight_familyOperator {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (rate : ℝ) (hrate : 0 ≤ rate)
     (u : Path E T) :
     weightOperator E T (-rate) (familyOperator E hT K hK C hC hbound A 0 le_rfl u) =
@@ -190,7 +190,7 @@ variable [CompleteSpace E]
 theorem exists_unique_family_equation {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (a : Path E T) :
     ∃! u : Path E T, u = a + familyOperator E hT K hK C hC hbound A 0 le_rfl u := by
   obtain ⟨rate, hrate, hcontract⟩ := exists_familyOperator_contraction E hT K hK C hC hbound A
@@ -218,7 +218,7 @@ theorem exists_unique_family_equation {T : ℝ} (hT : 0 ≤ T)
 theorem exists_unique_integral_equation {T : ℝ} (hT : 0 ≤ T)
     (K : ι → ℝ → E →L[ℝ] E) (hK : ∀ i, ContinuousOn (K i) (Ioi 0))
     (C : ι → ℝ) (hC : ∀ i, 0 ≤ C i)
-    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * ReasLib.Volterra.inverseSqrt r)
+    (hbound : ∀ i r, 0 ≤ r → ‖K i r‖ ≤ C i * Real.invSqrt r)
     (A : ι → C(Icc (0 : ℝ) T, E →L[ℝ] E)) (a : Path E T) :
     ∃! u : Path E T, ∀ t : Icc (0 : ℝ) T, u t = a t +
       ∑ i, ∫ s in 0..t.val,

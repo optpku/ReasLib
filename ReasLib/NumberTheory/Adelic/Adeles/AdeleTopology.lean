@@ -38,8 +38,9 @@ lemma isOpen_v_lt γ : IsOpen {x : LocField w | v x < γ} := isOpen_lt continuou
 lemma exists_int_approx (x : LocInt w) n : ∃ a : 𝓞 E, v (algebraMap E _ a - x.1) < exp n := by
   have ⟨y, hy, h⟩ := (w.denseRange_algebraMap E).exists_mem_open (((isOpen_v_lt w (exp n)).preimage
     (continuous_sub_right ↑x)).inter (isOpen_integer _)) ⟨x, by aesop⟩
-  peel w.exists_valuation_sub_lt_of_integer ((v_algebraMap_eq_valuation _).ge.trans h) (expEquiv _)
-  simpa using v.map_add_lt ((v_algebraMap_eq_valuation _).substr this) hy
+  refine (w.exists_valuation_sub_lt_of_integer ((v_algebraMap_eq_valuation _).ge.trans h)
+    (expEquiv n)).imp fun _ ha ↦ ?_
+  simpa using v.map_add_lt ((v_algebraMap_eq_valuation _).substr ha) hy
 
 lemma algebraMap_ResField_surjective : (⇑(algebraMap (𝓞 E) (ResField w))).Surjective := Quot.ind
     (exists_int_approx w · 0 |>.imp fun _ ↦ residue_eq_iff_valuation_sub_lt_one.2)
@@ -128,12 +129,13 @@ element of O_E (Chinese remainder theorem). -/
 lemma exists_dvd_sub_algebraMap (h : a ≠ 0) x : ∃ b,
   algebraMap _ (Ô E) a ∣ algebraMap (𝓞 E) _ b - x := by
   choose c A using (exists_int_approx _ ⟨_, mem_Ô.1 x.2 ·⟩ _)
-  peel IsDedekindDomain.exists_forall_sub_mem_ideal (s := (Ideal.finite_factors (I := .span {a})
-    (by simpa)).toFinset) asIdeal _ (by simp [prime]) (by grind +extAll) (c ·)
+  refine (IsDedekindDomain.exists_forall_sub_mem_ideal (s := (Ideal.finite_factors (I := .span {a})
+    (by simpa)).toFinset) asIdeal (fun w ↦ multiplicity w.asIdeal (.span {a}))
+    (by simp [prime]) (by grind +extAll) (c ·)).imp fun _ hb ↦ ?_
   simpa [dvd_def, Subtype.ext_iff, exists_eq_mul_iff_v_le, intValuation_eq_exp_neg_multiplicity, h,
     valuation_of_algebraMap] using! fun w ↦
     v.map_add_le (A w).le ((v_algebraMap_eq_intValuation (_ - _)).substr
-    ((intValuation_le_pow_iff_mem ..).2 (by_cases (this w)
+    ((intValuation_le_pow_iff_mem ..).2 (by_cases (hb w)
       (by simp_all [multiplicity_eq_zero_of_not_dvd]))))
 
 lemma dense_Ô : DenseRange (algebraMap (𝓞 E) (Ô E)) := fun x ↦ by

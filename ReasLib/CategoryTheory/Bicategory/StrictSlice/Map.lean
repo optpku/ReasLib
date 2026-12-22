@@ -24,9 +24,6 @@ individual layers without unpacking the bundled pseudofunctor.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 universe wC vC uC wD vD uD
 
 namespace CategoryTheory

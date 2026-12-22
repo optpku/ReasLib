@@ -23,7 +23,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
+protected theorem Internal.le_two_mul_of_abs_inv_max_sub_le {M R Rt Δ : ℝ} {C : ℝ≥0} (hM : 0 < M)
     (hRt : Rt ≤ M) (hrec : |(max M R)⁻¹ - (max M Rt)⁻¹| ≤ C * Δ)
     (htime : C * M * Δ ≤ 1 / 2) : R ≤ 2 * M := by
   rw [max_eq_left hRt] at hrec
@@ -78,7 +78,7 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   have hlip := G.lipschitzOnWith_inv_max_scalar_of_derivativeBoundBefore hM hqcan hts hG y
   have hd := hlip.dist_le_mul v ⟨hau.trans huv, hvt⟩ t ⟨hau.trans (huv.trans hvt), le_rfl⟩
   rw [Real.dist_eq, Real.dist_eq, abs_sub_comm v t, abs_of_nonneg (sub_nonneg.mpr hvt)] at hd
-  refine le_two_mul_of_abs_inv_max_sub_le hM hscalar hd ?_
+  refine Internal.le_two_mul_of_abs_inv_max_sub_le hM hscalar hd ?_
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith
 
@@ -160,7 +160,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem lt_time_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.horizon)
+protected theorem Internal.lt_time_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.horizon)
     (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
     (t : ℝ) < H.time i.succ := by
   have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
@@ -195,11 +195,11 @@ theorem scalar_le_two_mul_of_backwardPointTrace_of_derivative_bounds
   intro v huv hvt
   have hrec := A.inv_max_stageMetric_scalar_sub_le_of_derivativeBoundBefore hM hqcan
     (H.toHistory.activeStage_time_le t)
-    (fun i hi => H.lt_time_succ_of_activeStage_eq t i hi) t.2.2 hslabs hcurrent hfinal
+    (fun i hi => Internal.lt_time_succ_of_activeStage_eq H t i hi) t.2.2 hslabs hcurrent hfinal
     (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
     (H.toHistory.activeStage_mono hvt) (H.toHistory.activeStage_time_le v)
-    (fun i hi => H.lt_time_succ_of_activeStage_eq v i hi) hvt
-  refine le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
+    (fun i hi => Internal.lt_time_succ_of_activeStage_eq H v i hi) hvt
+  refine Internal.le_two_mul_of_abs_inv_max_sub_le hM hscalar hrec ?_
   have huv' : (u : ℝ) ≤ v := huv
   have hC : 0 ≤ (Ctime : ℝ) * M := mul_nonneg Ctime.coe_nonneg hM.le
   nlinarith

@@ -79,7 +79,7 @@ theorem rationalCanonicalMatrixPolynomialModule_torsion
     rw [Module.AEval.of_symm_smul]
     have hEnd : aeval (Matrix.toLin' A) p = 0 := by
       simpa [p] using LinearMap.aeval_self_charpoly (Matrix.toLin' A)
-    simpa [hEnd]
+    simp [hEnd]
   simp [p] at hpzero ⊢
   exact hpzero
 
@@ -290,7 +290,7 @@ theorem RationalCanonicalSelectedCyclicSummand.quotientEquivCyclicFactorAdjoinRo
   have he :
       eKX ((Polynomial.X : K[X]) • x) =
         (Polynomial.X : K[X]) • eKX x := by
-    simpa using eKX.map_smul (Polynomial.X : K[X]) x
+    simp
   have hp :
       quotient_span_singleton_equiv_adjoinRoot_restrictScalars p
           ((Polynomial.X : K[X]) • (eKX x)) =
@@ -492,8 +492,7 @@ theorem rationalCanonicalSelectedRawAmbientSplit_tail_X_smul
         ((rationalCanonicalSelectedRawAmbientSplit selected m).2 :
           RationalCanonicalSelectedTailModule selected)) := by
   classical
-  simpa using congrArg Prod.snd
-    ((rationalCanonicalSelectedRawAmbientSplit selected).map_smul (Polynomial.X : K[X]) m)
+  simp
 
 /--
 The raw selected quotient component is invariant under the `X` action because
@@ -513,8 +512,7 @@ theorem rationalCanonicalSelectedRawAmbientSplit_head_X_smul
             K[X] ∙ decomposition.prime selected.selected ^
               decomposition.exponent selected.selected)) := by
   classical
-  simpa using congrArg Prod.fst
-    ((rationalCanonicalSelectedRawAmbientSplit selected).map_smul (Polynomial.X : K[X]) m)
+  simp
 
 /--
 The selected `AdjoinRoot` head component of the ambient split turns the `X`
@@ -888,8 +886,8 @@ theorem rationalCanonicalSelectedSquareBasisMatrix_inverse
   let bSel := rationalCanonicalSelectedReindexedBasis selected
   change HasMatrixInverse (bStd.toMatrix bSel) (bSel.toMatrix bStd)
   constructor
-  · simpa using (Module.Basis.toMatrix_mul_toMatrix bSel bStd bSel)
-  · simpa using (Module.Basis.toMatrix_mul_toMatrix bStd bSel bStd)
+  · simp
+  · simp
 
 /--
 Matrix of `Matrix.toLin' A` in the selected/tail basis.  The following theorem
@@ -1283,9 +1281,8 @@ theorem rationalCanonicalSelectedSplitBlockEquation_of_certificate
     rationalCanonicalBlockDiagLex M.toBlocks₁₁ M.toBlocks₂₂
   rw [← Matrix.fromBlocks_toBlocks M]
   rw [certificate.toBlocks₁₂_zero, certificate.toBlocks₂₁_zero]
-  ext i j <;> cases i <;> cases j <;>
-    simp [rationalCanonicalBlockDiagLex, sumToLexEquiv, Matrix.reindex_apply,
-      Matrix.submatrix_apply, Function.comp_def] <;> rfl
+  ext i j; cases i <;> cases j <;>
+    simp [rationalCanonicalBlockDiagLex, sumToLexEquiv, Matrix.reindex_apply] <;> rfl
 
 /--
 The selected head block is the matrix of multiplication by the adjoined root
@@ -1797,7 +1794,7 @@ structure RationalCanonicalModuleStepData
     Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι))
         (Pinv * A * P) =
       rationalCanonicalBlockDiagLex head
-        (rationalCanonicalTailSlice ι (Pinv * A * P))
+        (tailSlice ι (Pinv * A * P))
 
 /--
 The `Unit`-head block equation gives head-tail readiness for the conjugated

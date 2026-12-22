@@ -564,9 +564,7 @@ private lemma sum_singletonMass_eq_one_finite
   calc
     ∑ a : α, (ν : Measure α) {a} = (ν : Measure α) Set.univ := by
       symm
-      simpa using
-        (measure_apply_eq_sum_indicator_singleton
-          (μ := (ν : Measure α)) (s := Set.univ))
+      simp
     _ = 1 := by simp
 
 /-- On a finite probability space, the real value of the mass of a set
@@ -587,8 +585,7 @@ private lemma measure_apply_toReal_eq_sum_indicator_singleton_toReal
     · simp [Set.indicator, hs]
   · intro a ha
     by_cases hs : a ∈ s
-    · simpa [Set.indicator, hs] using
-        (measure_ne_top (μ := (ν : Measure α)) ({a} : Set α))
+    · simp [Set.indicator, hs]
     · simp [Set.indicator, hs]
 
 /-- On a finite probability space, the real singleton masses also sum
@@ -621,7 +618,7 @@ private lemma sum_singletonMass_toReal_mul_indicator
           refine Finset.sum_congr rfl ?_
           intro a ha
           by_cases hs : a ∈ s
-          · simp [Set.indicator, hs, mul_assoc, mul_left_comm, mul_comm]
+          · simp [Set.indicator, hs, mul_comm]
           · simp [Set.indicator, hs]
     _ = (∑ a : α, s.indicator (fun a ↦ ((ν : Measure α) {a}).toReal) a) * c := by
           rw [Finset.sum_mul]
@@ -703,18 +700,14 @@ private lemma monotoneExpectationLE_of_upperSetLE_finiteReal
       measure_Ioc_lt_top.ne
     · exact htail_meas1.aestronglyMeasurable
     · exact Filter.Eventually.of_forall fun t ↦ by
-        simpa [tail1, Real.norm_eq_abs, abs_of_nonneg measureReal_nonneg] using
-          (measureReal_mono (Set.subset_univ {a : α | t ≤ gShift a})
-            (measure_ne_top (μ := (ν1 : Measure α)) Set.univ))
+        simp [tail1, Real.norm_eq_abs]
   have htail_int2 : IntegrableOn tail2 (Set.Ioc 0 M) := by
     -- Proof comment: the same bounded-tail argument applies to the second law.
     apply Measure.integrableOn_of_bounded (M := (ν2 : Measure α).real Set.univ)
       measure_Ioc_lt_top.ne
     · exact htail_meas2.aestronglyMeasurable
     · exact Filter.Eventually.of_forall fun t ↦ by
-        simpa [tail2, Real.norm_eq_abs, abs_of_nonneg measureReal_nonneg] using
-          (measureReal_mono (Set.subset_univ {a : α | t ≤ gShift a})
-            (measure_ne_top (μ := (ν2 : Measure α)) Set.univ))
+        simp [tail2, Real.norm_eq_abs]
   have htail_le :
       tail1 ≤ᵐ[volume.restrict (Set.Ioc 0 M)] tail2 := by
     -- Proof comment: every positive shifted superlevel set is an upper set, so `hUpper`
@@ -829,7 +822,7 @@ lemma hallCondition_of_upperSetLE_finite
     -- Proof comment: finite atomicity rewrites the mass of `A` as the sum of its singleton masses.
     let p : PMF α := ((ν1 : Measure α)).toPMF
     have hp : p.toMeasure = (ν1 : Measure α) := by
-      simpa [p] using (Measure.toPMF_toMeasure (μ := (ν1 : Measure α)))
+      simp [p]
     calc
       Finset.sum A (fun a ↦ (ν1 : Measure α) {a}) = ∑ a ∈ A, p a := by
         simp [p, Measure.toPMF_apply]

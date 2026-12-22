@@ -156,10 +156,7 @@ private lemma reindexedEdgeIncMatrix_rowSum_eq_degree (v : V) :
               rw [hsym2])
     -- A sum of `0/1` indicators is exactly the cardinality of the filtered edge set.
     _ = ((Finset.univ.filter fun e : G.edgeSet ↦ v ∈ (e : Sym2 V)).card : ℤ) := by
-          simpa using
-            (Finset.sum_boole (R := ℤ)
-              (p := fun e : G.edgeSet ↦ v ∈ (e : Sym2 V))
-              (s := Finset.univ))
+          simp
     _ = G.degree v := by
           exact congrArg (fun n : ℕ ↦ (n : ℤ)) (incidentEdgeFilterCard_eq_degree (G := G) v)
 
@@ -207,7 +204,7 @@ private lemma columnColorSum_edgeIncMatrix_eq_incidentColorCount
             by_cases hjc : κ j = c <;>
               by_cases hv :
                 v ∈ ((((Finite.equivFin G.edgeSet).symm j : G.edgeSet) : Sym2 V)) <;>
-                simp [hjc, hv, and_assoc, and_left_comm, and_comm]
+                simp [hjc, and_comm]
     -- Reindex the filtered sum from `Fin` back to the actual edge set.
     _ =
       (∑ e : G.edgeSet,
@@ -241,11 +238,7 @@ private lemma columnColorSum_edgeIncMatrix_eq_incidentColorCount
     -- The remaining `0/1` sum is the desired filtered cardinality.
     _ = ((Finset.univ.filter fun e : G.edgeSet ↦
         v ∈ (e : Sym2 V) ∧ κ ((Finite.equivFin G.edgeSet) e) = c).card : ℤ) := by
-          simpa using
-            (Finset.sum_boole (R := ℤ)
-              (p := fun e : G.edgeSet ↦
-                v ∈ (e : Sym2 V) ∧ κ ((Finite.equivFin G.edgeSet) e) = c)
-              (s := Finset.univ))
+          simp
 
 /-- The sum of `1`s over all colors other than `c` is `k - 1`. -/
 private lemma sum_ones_erase_fin
@@ -259,8 +252,7 @@ private lemma sum_ones_erase_fin
       simp
     _ = (k : ℤ) - 1 := by
       have hcard : (Finset.univ.erase c).card = k - 1 := by
-        simpa [Finset.card_univ, hk.ne'] using
-          Finset.card_erase_of_mem (s := (Finset.univ : Finset (Fin k))) (by simp : c ∈ Finset.univ)
+        simp [Finset.card_univ]
       rw [hcard]
       have hk' : (1 : ℤ) ≤ k := by
         exact_mod_cast hk
@@ -284,7 +276,7 @@ private lemma one_le_of_balancedCounts_of_card_le_sum
   have hall : ∀ d : Fin k, a d ≤ 1 := by
     intro d
     by_cases hdc : d = c
-    · simpa [hdc, hc0]
+    · simp [hdc, hc0]
     · have habs : |a d - a c| ≤ 1 := by
         rw [Int.abs_eq_natAbs]
         exact_mod_cast hbal d c
@@ -294,8 +286,7 @@ private lemma one_le_of_balancedCounts_of_card_le_sum
         Finset.sum (Finset.univ.erase c) (fun _ : Fin k ↦ (1 : ℤ)) := by
     exact Finset.sum_le_sum fun d hd ↦ hall d
   have hsplit : (∑ d : Fin k, a d) = a c + Finset.sum (Finset.univ.erase c) a := by
-    simpa [add_comm] using
-      (Finset.sum_erase_add (s := Finset.univ) (a := c) (f := a) (by simp)).symm
+    simp
   have hsmall : ∑ d : Fin k, a d ≤ (k : ℤ) - 1 := by
     rw [hsplit, hc0, zero_add]
     calc
@@ -346,8 +337,7 @@ lemma isProperEdgeLabeling_of_equitableIncidenceColoring
     EdgeLabeling.IsProper (G := G) (fun e ↦ κ ((Finite.equivFin G.edgeSet) e)) := by
   let A : Matrix (Fin (Nat.card V)) (Fin (Nat.card G.edgeSet)) ℤ :=
     Matrix.reindex (Finite.equivFin V) (Finite.equivFin G.edgeSet) (G.edgeIncMatrix ℤ)
-  intro c
-  intro v hv
+  intro c v hv
   change ∃ w, (EdgeLabeling.labelSubgraph (G := G) (fun e ↦ κ ((Finite.equivFin G.edgeSet) e)) c).Adj v w at hv
   rcases hv with ⟨w₀, hw₀⟩
   refine ⟨w₀, hw₀, ?_⟩

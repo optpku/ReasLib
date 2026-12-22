@@ -34,7 +34,7 @@ universe w v u v' u'
 
 namespace CategoryTheory.Limits.FormalCoproduct.Over
 
-open Opposite Functor
+open Opposite _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {X : C}
 

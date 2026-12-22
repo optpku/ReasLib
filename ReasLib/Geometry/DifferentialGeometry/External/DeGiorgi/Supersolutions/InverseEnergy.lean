@@ -88,7 +88,6 @@ theorem superExactInv_energy_mainBall
       hη hη_bound hη_grad_bound hη_sub_ball
   exact (w.integral_weakGrad_sq_eq Metric.isOpen_ball v).trans_le hv
 
-@[deprecated_arg hd _hd (since := "2026-12-15")]
 theorem superPowerCutoff_memW1p_energy_of_supersolution_core
     (_hd : 2 < (d : ℝ))
     (A : NormalizedEllipticCoeff d (Metric.ball (0 : E) 1))

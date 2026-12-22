@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.DistancePullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.DiagonalQuotient.TranslatedNeck
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.DiagonalQuotient.NeckChain
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerMassClassification
 
 section
 noncomputable section
@@ -243,6 +244,7 @@ open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
 
+omit [T2Space M] in
 private theorem diagonal_metric_edist_eq
     (g : SmoothRiemannianMetric I3 M)
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
@@ -256,6 +258,7 @@ private theorem diagonal_metric_edist_eq
   rw [hmetric] at h
   exact h.symm
 
+omit [T2Space M] in
 private theorem diagonal_tube_distance_lower
     (g : SmoothRiemannianMetric I3 M)
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
@@ -270,6 +273,7 @@ private theorem diagonal_tube_distance_lower
   have hwL : L ≤ w.2 := hw.2.1
   linarith [le_abs_self w.2, neg_le_abs (|p.2| - |w.2|)]
 
+omit [T2Space M] in
 private theorem diagonal_ball_subset_slab
     (g : SmoothRiemannianMetric I3 M)
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮IC, I3⟯ M)
@@ -381,20 +385,6 @@ open KappaSolutions
 private local instance sphereTwoDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private theorem scalarOneShrinkingCylinderMetric_zero_eq_roundThreeCylinderShrinkerMetric :
-    scalarOneShrinkingCylinderMetric 0 (by norm_num) = roundThreeCylinderShrinkerMetric := by
-  apply SmoothRiemannianMetric.ext_inner
-  rintro ⟨y, s⟩ ⟨v, a⟩ ⟨w, b⟩
-  erw [scalarOneShrinkingCylinderMetric_inner, roundThreeCylinderShrinkerMetric,
-    SmoothRiemannianMetric.prod_inner]
-  simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric,
-    roundSphereShrinkerRadius_sq (by decide : 2 ≤ 2), sub_zero, mul_one]
-  norm_num
-  erw [scaleMetric_inner]
-  change 2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + a * b =
-    2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner y v w + inner ℝ a b
-  rw [Real.inner_apply]
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M]
 
@@ -409,7 +399,7 @@ theorem pullbackMetric_diagonal_at_zero
     Diffeomorph.pullbackMetricCross (S.base.metric 0) d = cylinderDiagonalQuotientMetric := by
   apply localPullMetric_injective_of_surjective cylinderDiagonalQuotientMap
     cylinderDiagonalQuotientMap_isLocalDiffeomorph cylinderDiagonalQuotientMap_surjective
-  rw [hmetric 0 le_rfl, scalarOneShrinkingCylinderMetric_zero_eq_roundThreeCylinderShrinkerMetric,
+  rw [hmetric 0 le_rfl, KappaSolutions.Internal.scalarOneShrinkingCylinderMetric_zero_eq_roundShrinker,
     localPullMetric_cylinderDiagonalQuotientMetric]
 
 theorem scalar_eq_one_of_diagonal_shrinking_model

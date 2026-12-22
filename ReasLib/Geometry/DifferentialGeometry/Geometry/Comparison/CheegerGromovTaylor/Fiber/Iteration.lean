@@ -37,11 +37,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-noncomputable local instance {R : Real} :
-    SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen
-      𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+attribute [local instance] intrinsicPullBallSigmaCompact
 
 noncomputable def loopRadial
     (g : SmoothRiemannianMetric I M)
@@ -570,7 +566,6 @@ private theorem transport_eq
       ⟨hOld.mapsTo ht, (hOld.2.2 t ht).2.trans (DFunLike.congr_fun hpath t)⟩⟩
   exact hOld'.eqOn zero_le_one Metric.isOpen_ball
     (by rw [framed_exp_eq g hEnorm p]; exact hloc) hNew ⟨zero_le_one, le_rfl⟩
-
 
 private theorem pull_metric_eq
     (g : SmoothRiemannianMetric I M)

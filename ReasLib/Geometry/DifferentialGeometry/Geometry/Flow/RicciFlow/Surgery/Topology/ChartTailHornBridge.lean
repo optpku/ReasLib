@@ -20,23 +20,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem abs_ratio_sub_one_le_of_common_scale
-    (R Q₀ Q₁ η : ℝ) (hQ₀ : 0 < Q₀) (hQ₁ : 0 < Q₁) (hη : η ≤ 1 / 2)
-    (h₀ : |R / Q₀ - 1| ≤ η) (h₁ : |R / Q₁ - 1| ≤ η) :
-    |Q₀ / Q₁ - 1| ≤ 4 * η := by
-  have hlow : 1 / 2 ≤ R / Q₀ := by
-    have h := (abs_le.mp h₀).1
-    linarith only [h, hη]
-  have hid : (R / Q₀) * (Q₀ / Q₁ - 1) = (R / Q₁ - 1) - (R / Q₀ - 1) := by
-    field_simp
-    ring
-  have hdiff : |(R / Q₀) * (Q₀ / Q₁ - 1)| ≤ 2 * η := by
-    rw [hid]
-    exact (abs_sub _ _).trans (by linarith only [h₀, h₁])
-  rw [abs_mul, abs_of_pos (lt_of_lt_of_le (by norm_num) hlow)] at hdiff
-  have hprod := mul_le_mul_of_nonneg_right hlow (abs_nonneg (Q₀ / Q₁ - 1))
-  linarith only [hdiff, hprod]
-
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 

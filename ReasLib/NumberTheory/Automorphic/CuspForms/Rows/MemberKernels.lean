@@ -189,7 +189,7 @@ lemma exists_reduceAt_mul_incl_eq : ∃ k, ↑k ∈ Gf.supportedOn n O.places �
   choose A a using (exists_GL_mul_inclMatrix O.incl <| hY ·)
   choose B b using (exists_GL_mul_inclMatrix e <| inclMatrix_mulVecLin_injective O.incl <|
     ResField <| O.twistPlace ·)
-  peel exists_reduceFamily_eq (Sum.rec A (transposeGL <| B ·))
+  refine (exists_reduceFamily_eq (Sum.rec A (transposeGL <| B ·))).imp fun _ ↦ .imp_right fun _ ↦ ?_
   simp_all [_root_.funext_iff, Kf.reduceFamily]; tauto
 
 /-- The point form: v ↦ `deltaForm` of v at hk, for a chosen k in K₀ with columns `O.incl` equal to

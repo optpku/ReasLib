@@ -18,15 +18,9 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance sphericalCollarFactNegTwoLtTwo : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : Fact ((0 : ℝ) < 1) := ⟨by norm_num⟩
-local instance closedCellChartedSpaceThree :
-    ChartedSpace (EuclideanHalfSpace 3)
-      (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
-local instance closedCellIsManifoldThree :
-    IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 theorem neckPoint_apply_last (u : Sphere 2) (t : ℝ) : neckPoint u t (Fin.last 3) = t / 4 := by
   rw [neckPoint, WithLp.ofLp_toLp]
@@ -67,11 +61,6 @@ def collarHeight (r : Icc (0 : ℝ) 1) : Icc (-2 : ℝ) 2 :=
   ⟨4 * (r : ℝ) - 2, by
     obtain ⟨h0, h1⟩ := r.2
     constructor <;> linarith⟩
-
-private theorem norm_sphere_eq_one (u : Sphere 2) : ‖(u : ThreeSpace)‖ = 1 := by
-  have h := u.2
-  rw [Metric.mem_sphere, dist_eq_norm, sub_zero] at h
-  exact h
 
 private theorem norm_ne_zero_of_punctured (x : PuncturedClosedCell) :
     ‖(x.1 : ThreeSpace)‖ ≠ 0 := norm_ne_zero_iff.mpr x.2
@@ -199,7 +188,7 @@ theorem range_collarPolarCoordinates :
     have hrpos : 0 < r := hz
     have hrle : r ≤ 1 := by rw [hr]; exact z.2.2.2
     have hnorm : ‖r • (z.1 : ThreeSpace)‖ = r := by
-      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
+      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_eq_of_mem_sphere z.1, mul_one]
     have hv0 : r • (z.1 : ThreeSpace) ≠ 0 := by
       rw [← norm_ne_zero_iff, hnorm]
       exact hrpos.ne'
@@ -236,7 +225,7 @@ theorem range_collarFilling :
     have hrpos : 0 < r := by rw [hr]; linarith
     have hrle : r ≤ 1 := by rw [hr]; linarith
     have hnorm : ‖r • (z.1 : ThreeSpace)‖ = r := by
-      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_sphere_eq_one z.1, mul_one]
+      rw [norm_smul, Real.norm_of_nonneg hrpos.le, norm_eq_of_mem_sphere z.1, mul_one]
     have hv0 : r • (z.1 : ThreeSpace) ≠ 0 := by
       rw [← norm_ne_zero_iff, hnorm]
       exact hrpos.ne'
@@ -319,7 +308,7 @@ private def sphereToPunctured (z : Sphere 2) : PuncturedClosedCell :=
   ⟨DifferentialGeometry.Topology.sphereToClosedCell z, by
     intro h
     have h1 : (z : ThreeSpace) = 0 := h
-    have h2 : ‖(z : ThreeSpace)‖ = 1 := norm_sphere_eq_one z
+    have h2 : ‖(z : ThreeSpace)‖ = 1 := norm_eq_of_mem_sphere z
     rw [h1, norm_zero] at h2
     exact one_ne_zero h2.symm⟩
 
@@ -329,11 +318,11 @@ theorem collarFilling_sphereToClosedCell (z : Sphere 2) :
   · refine Subtype.ext ?_
     rw [collarFilling_fst]
     have hcoe : ((sphereToPunctured z).1 : ThreeSpace) = (z : ThreeSpace) := rfl
-    rw [hcoe, norm_sphere_eq_one z, inv_one, one_smul]
+    rw [hcoe, norm_eq_of_mem_sphere z, inv_one, one_smul]
   · refine Subtype.ext ?_
     rw [collarFilling_snd]
     have hcoe : ((sphereToPunctured z).1 : ThreeSpace) = (z : ThreeSpace) := rfl
-    rw [hcoe, norm_sphere_eq_one z]
+    rw [hcoe, norm_eq_of_mem_sphere z]
     norm_num
 
 theorem range_collarFilling_sphereToClosedCell :
@@ -423,7 +412,7 @@ theorem not_continuous_extension_collarFilling
   have hkey : ∀ u : Sphere 2,
       F (DifferentialGeometry.Topology.closedCellCenter 3) = (u, collarHeight rayBase) := by
     intro u
-    have hu : ‖(u : ThreeSpace)‖ = 1 := norm_sphere_eq_one u
+    have hu : ‖(u : ThreeSpace)‖ = 1 := norm_eq_of_mem_sphere u
     have hray : Tendsto (fun n : ℕ => rayPoint (u : ThreeSpace) hu n) atTop
         (𝓝 (DifferentialGeometry.Topology.closedCellCenter 3)) := tendsto_rayPoint _ hu
     have hlimF : Tendsto (fun n : ℕ => F (rayPoint (u : ThreeSpace) hu n)) atTop

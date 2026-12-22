@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Tensor.Multilinear.Bundle.Evaluatio
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Scalar.Calculus
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantTwoTensor
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
 
@@ -63,7 +64,6 @@ def inner02
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor02At (I := I) x) : Real :=
   Tensor0SBundle.inner0S (I := I) (M := M) g x 2 A B
-
 
 def normSq02
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -154,7 +154,6 @@ private theorem norm02_event
             fin_cases q <;>
               simp [basis, DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
 
-
 theorem norm02_smooth
     (g : SmoothRiemannianMetric I M)
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -199,13 +198,11 @@ theorem norm02_smooth
           (fun q : Fin 2 => if q = 0 then k else l))
   exact hRhs.congr_of_eventuallyEq (norm02_event (I := I) g A x₀)
 
-
 def tensorNormSq02
     (G : MetricConnectionFamily (I := I) (M := M) Time)
     (A : Tensor02Field (I := I) (M := M) Time) :
     Time -> M -> Real :=
   fun t x => normSq02 (I := I) (G.metric t) x (A t x)
-
 
 def tensor02Comp
     {Idx : Type*}
@@ -281,7 +278,6 @@ theorem inner02_eq_coord
           (B t x) (vec2 (frame k x) (frame l x)) at h
   exact h
 
-
 theorem normSq02_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     {u : Set M}
@@ -326,7 +322,6 @@ omit [TopologicalSpace M] in
       ∑ I : Comp, weight t x I * component t x I * component t x I := by
   rfl
 
-
 def roughLapTensorInnerInFrame
     (weight roughLap component : Time -> M -> Comp -> Real) :
     Time -> M -> Real :=
@@ -368,12 +363,10 @@ def ScalarLaplacianRealizesTensorNormBochnerInFrame
         (∑ a : Dir, ∑ I : Comp,
           2 * (weight t x I * nablaComponent t x a I * nablaComponent t x a I))
 
-
 def TensorNormBochnerComponentsInFrame
     (lapNormSq roughLapInner nablaNormSq : Time -> M -> Real) : Prop :=
   forall (t : Time) (x : M),
     lapNormSq t x = 2 * roughLapInner t x + 2 * nablaNormSq t x
-
 
 omit [TopologicalSpace M] in
 theorem tensorNormBochnerComponentsInFrame_of_coordinate_expansion
@@ -409,7 +402,6 @@ theorem tensorNormBochnerComponentsInFrame_of_coordinate_expansion
     intro a _
     rw [Finset.mul_sum]
   rw [hrough, hnabla]
-
 
 omit [TopologicalSpace M] in
 theorem tensor_norm_laplacian_eq_of_bochner_components
@@ -467,7 +459,6 @@ omit [IsManifold I ∞ M] in
           raisedRicciComponentsInFrame (I := I) Ric gInv frame t x i j := by
   rfl
 
-
 def roughLapRicciInnerInFrame
     (roughLapRic : Time -> M -> Idx -> Idx -> Real)
     (Ric : Time -> RawTwoTensorField (I := I) (M := M))
@@ -515,40 +506,6 @@ omit [TopologicalSpace M] in
 section Tensor02Product
 
 variable [FiniteDimensional Real E]
-
-omit [FiniteDimensional ℝ E] in
-private theorem tensor0S_curry_apply_cons_local
-    {x : M} (s : ℕ)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (s + 1) x)
-    (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
-      A (Fin.cons X tail) := by
-  exact Tensor0SBundle.tensor0S_curry_apply_cons (I := I) s A X tail
-
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem fin_cons_vec2_eq_vec3
-    {x : M} (X Y Z : TangentSpace I x) :
-    Fin.cons X (vec2 (I := I) Y Z) =
-      vec3 (I := I) X Y Z := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem fin_cons_vec3_eq_vec4
-    {x : M} (X Y Z W : TangentSpace I x) :
-    Fin.cons X (vec3 (I := I) Y Z W) =
-      vec4 (I := I) X Y Z W := by
-  funext a
-  fin_cases a <;> rfl
-
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] in
-private theorem metricTraceInput_vec2_eq_vec4
-    {x : M} (X Y Z W : TangentSpace I x) :
-    metricTraceInput (I := I) X Y (vec2 (I := I) Z W) =
-      vec4 (I := I) X Y Z W := by
-  funext a
-  fin_cases a <;> rfl
 
 private theorem sum_six_rotate_two
     {Idx A : Type*} [Fintype Idx] [AddCommMonoid A]
@@ -655,7 +612,6 @@ private theorem sum_trace_tensor02_nabla
   simp_rw [Finset.mul_sum]
   simp [mul_left_comm, mul_comm]
 
-
 def tensor02RoughInnerCoord
     {Idx : Type*} [Fintype Idx]
     {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -666,7 +622,6 @@ def tensor02RoughInnerCoord
       (∑ k : Idx, ∑ l : Idx,
         gInv i k * gInv j l *
           A (vec2 (I := I) (basis k) (basis l)))
-
 
 def tensor02NablaNormCoord
     {Idx : Type*} [Fintype Idx]
@@ -698,7 +653,6 @@ theorem inner02_rough
   refine Finset.sum_congr rfl fun l _ => ?_
   ring
 
-
 def tensor02FreezeNabla
     {x : M}
     (nablaA : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
@@ -725,9 +679,9 @@ theorem tensor02FreezeNabla_eq_curry
   have hv : v = vec2 (I := I) (v 0) (v 1) := by
     funext a
     fin_cases a <;> rfl
-  rw [hv, tensor02FreezeNabla_apply, tensor0S_curry_apply_cons_local]
+  rw [hv, tensor02FreezeNabla_apply, Tensor0SBundle.tensor0S_curry_apply_cons]
   congr 1
-  exact (fin_cons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
+  exact (Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) X (v 0) (v 1)).symm
 
 noncomputable def freeze02Field
     (nablaA :
@@ -817,7 +771,6 @@ theorem tensor02_inner_mvfderiv_eq_inner_nabla
           (nablaB x) (X x) :=
     tensor02FreezeNabla_eq_curry (I := I) (nablaB x) (X x)
   simpa [inner02, hfreezeA, hfreezeB] using h
-
 
 theorem inner02_symm
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -934,7 +887,6 @@ theorem du_norm02
             (tensor02FreezeNabla (I := I) (nablaA x) W)]
           ring
 
-
 def tensor02FreezeNabla2
     {x : M}
     (nabla2A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x)
@@ -957,7 +909,7 @@ omit [FiniteDimensional ℝ E] in
     Tensor0SSpace.eval nabla2A (vec4 (I := I) X Y Z W)
   rw [TensorMultilinear.tensor0S_curry_apply_eval]
   congr 1
-  exact fin_cons_vec3_eq_vec4 (I := I) X Y Z W
+  exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) X Y Z W
 
 theorem freeze02_deriv
     [T2Space M]
@@ -1016,7 +968,7 @@ theorem freeze02_deriv
             exact (TotalNabla0SRealizes.apply (I := I) hA X x v).symm
       _ = tensor02FreezeNabla (I := I) (nablaA x) (X x) v := by
             rw [tensor02FreezeNabla_eq_curry]
-            simp [tensor0S_curry_apply_cons_local]
+            simp [Tensor0SBundle.tensor0S_curry_apply_cons]
   have hBderiv :
       nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X B x =
@@ -1063,13 +1015,13 @@ theorem freeze02_deriv
     have hDfree :
         mvfderiv (I := I)
             (fun p : M => B p (fun a : Fin 2 => V2 a p)) x (X x) = D := by
-      exact DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds
+      exact DifferentialGeometry.PDE.RicciFlow.mvfderiv_eventuallyEq_congr
         (I := I) (X x)
         (by
           filter_upwards with p
           dsimp [B, D, V3, freeze02Field_apply]
           rw [freeze02Field_apply]
-          rw [tensor02FreezeNabla_eq_curry, tensor0S_curry_apply_cons_local]
+          rw [tensor02FreezeNabla_eq_curry, Tensor0SBundle.tensor0S_curry_apply_cons]
           congr 1
           funext a
           cases a using Fin.cases <;> simp [Fin.cons_zero, Fin.cons_succ])
@@ -1088,12 +1040,12 @@ theorem freeze02_deriv
               funext a
               fin_cases a <;> rfl
         _ = vec3 (I := I) (Y x) (v 0) (v 1) :=
-              fin_cons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
+              Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3 (I := I) (Y x) (v 0) (v 1)
     have h4 :
         Fin.cons (X x) (fun a : Fin 3 => V3 a x) =
           vec4 (I := I) (X x) (Y x) (v 0) (v 1) := by
       rw [hV3x]
-      exact fin_cons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
+      exact Tensor.RSTensor.metricTrace_finCons_vec3_eq_vec4 (I := I) (X x) (Y x) (v 0) (v 1)
     have hfree :
         (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             2 cov X B x) v = D - (CZ + CW) := by
@@ -1101,7 +1053,7 @@ theorem freeze02_deriv
       have h := hfree_raw
       rw [hDfree] at h
       simp [B, freeze02Field_apply,
-        tensor02FreezeNabla_eq_curry, tensor0S_curry_apply_cons_local,
+        tensor02FreezeNabla_eq_curry, Tensor0SBundle.tensor0S_curry_apply_cons,
         Fin.sum_univ_two, V2] at h
       have hZupd :
           Function.update
@@ -1176,12 +1128,12 @@ theorem freeze02_deriv
         tensor02FreezeNabla (I := I) (nablaA x)
             ((cov (fun y : M => Y y) x) (X x)) v = CY := by
       rw [hv]
-      rw [tensor02FreezeNabla_eq_curry, tensor0S_curry_apply_cons_local]
+      rw [tensor02FreezeNabla_eq_curry, Tensor0SBundle.tensor0S_curry_apply_cons]
       change
         nablaA x
             (Fin.cons ((cov (fun y : M => Y y) x) (X x))
               (vec2 (I := I) (v 0) (v 1))) = CY
-      rw [fin_cons_vec2_eq_vec3]
+      rw [Tensor.RSTensor.metricTrace_finCons_vec2_eq_vec3]
     calc
       (nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X B x) v = D - (CZ + CW) := hfree
@@ -1371,7 +1323,6 @@ def Tensor02NormSecondProductInBasis
       (tensor02RoughInnerCoord (I := I) basis gInv A roughA +
         tensor02NablaNormCoord (I := I) basis gInv nablaA)
 
-
 omit [FiniteDimensional ℝ E] in
 theorem Tensor02NormSecondProductInBasis.of_hessian_product
     {Idx : Type*} [Fintype Idx]
@@ -1441,7 +1392,7 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
             congr 1
             rw [tensor02FreezeNabla2_apply]
             congr 1
-            exact metricTraceInput_vec2_eq_vec4 (I := I)
+            exact Tensor.RSTensor.metricTrace_input_vec2_eq_vec4 (I := I)
               (basis i) (basis j) (basis p) (basis q)
           let R : Real :=
             ∑ i : Idx, ∑ j : Idx,
@@ -1490,7 +1441,6 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
                   tensor02NablaNormCoord (I := I) basis gInv nablaA) := by
                   rw [hR, hN]
 
-
 theorem second_norm02_mc
     [T2Space M]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -1533,7 +1483,6 @@ theorem second_norm02_mc
       (hess_norm02 (I := I) cov g hmc basis gInv hinv X hfields A
         nablaA nabla2A hA h2 du normSecond hdu hHess)
       hrough
-
 
 def Tensor02NormProductRuleInBasis
     {Idx : Type*} [Fintype Idx]
@@ -1757,11 +1706,6 @@ def RicciNormTimeDerivativeComponentsInFrame
   forall (t : Time) (x : M),
     ricciNormDt t x = 2 * roughLapInner t x + 4 * reaction t x
 
-def RicciNormLaplacianComponentsInFrame
-    (ricciNormLap roughLapInner nablaRicNormSq : Time -> M -> Real) : Prop :=
-  forall (t : Time) (x : M),
-    ricciNormLap t x = 2 * roughLapInner t x + 2 * nablaRicNormSq t x
-
 omit [IsManifold I ∞ M] in
 theorem ricciNormLaplacianComponentsInFrame_of_normSq_laplacian_expansion
     (ricciNormLap : Time -> M -> Real)
@@ -1772,7 +1716,7 @@ theorem ricciNormLaplacianComponentsInFrame_of_normSq_laplacian_expansion
     (nablaRic : Time -> M -> Idx -> Idx -> Idx -> Real)
     (h_lap : RicciNormScalarLaplacianExpansionInFrame
       (I := I) ricciNormLap roughLapRic Ric gInv frame nablaRic) :
-    RicciNormLaplacianComponentsInFrame
+    DifferentialGeometry.Geometry.Curvature.TensorNormBochnerComponentsInFrame
       ricciNormLap
       (roughLapRicciInnerInFrame (I := I) roughLapRic Ric gInv frame)
       (nablaRicciNormSqInFrame (M := M) nablaRic gInv) := by
@@ -1785,7 +1729,7 @@ theorem ricci_norm_heat_eq_of_bochner_components
     (ricciNormDt ricciNormLap roughLapInner nablaRicNormSq reaction : Time -> M -> Real)
     (h_dt : RicciNormTimeDerivativeComponentsInFrame
       ricciNormDt roughLapInner reaction)
-    (h_lap : RicciNormLaplacianComponentsInFrame
+    (h_lap : DifferentialGeometry.Geometry.Curvature.TensorNormBochnerComponentsInFrame
       ricciNormLap roughLapInner nablaRicNormSq) :
     forall (t : Time) (x : M),
       ricciNormDt t x - ricciNormLap t x =

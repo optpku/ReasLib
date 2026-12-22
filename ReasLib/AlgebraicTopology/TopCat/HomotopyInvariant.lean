@@ -14,7 +14,7 @@ public import Mathlib.Topology.Homotopy.TopCat.Basic
 
 `CategoryTheory.Functor.IsHomotopyInvariant` expresses that a functor from topological
 spaces to a category sends homotopic continuous maps to equal morphisms.
-`CategoryTheory.Functor.map_eq_of_homotopy` gives this equality from a specified homotopy.
+`CategoryTheory.Functor.IsHomotopyInvariant.map_eq` gives this equality from a specified homotopy.
 
 ## References
 
@@ -36,12 +36,5 @@ sends homotopic maps to the same morphism. -/
 class IsHomotopyInvariant (A : TopCat ⥤ C) : Prop where
   /-- Homotopic maps have equal images under a homotopy-invariant functor. -/
   map_eq {X Y : TopCat} {p q : X ⟶ Y} (H : TopCat.Homotopy p q) : A.map p = A.map q
-
-/-- A homotopy-invariant functor sends homotopic maps to equal morphisms. -/
-theorem map_eq_of_homotopy
-    {A : TopCat ⥤ C} [A.IsHomotopyInvariant] {X Y : TopCat}
-    {p q : X ⟶ Y} (H : TopCat.Homotopy p q) :
-    A.map p = A.map q :=
-  IsHomotopyInvariant.map_eq H
 
 end CategoryTheory.Functor

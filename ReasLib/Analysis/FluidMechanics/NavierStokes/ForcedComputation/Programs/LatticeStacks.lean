@@ -35,7 +35,7 @@ theorem stackValue_lt {b : ℕ} (_hb : 0 < b) (d : ℕ) {a : ℕ → ℕ}
   | zero => simp only [stackValue, pow_zero]; omega
   | succ d ih =>
       have ht := ih (a := fun i => a (i + 1)) (fun i hi => ha (i + 1) (by omega))
-      simpa only [stackValue, pow_succ, Nat.mul_comm] using prepend_lt (ha 0 (by omega)) ht
+      simpa only [stackValue, pow_succ, Nat.mul_comm] using Nat.radix_pair_lt (ha 0 (by omega)) ht
 
 theorem stackValue_head {b d : ℕ} {a : ℕ → ℕ} (ha : a 0 < b) :
     stackValue b (d + 1) a % b = a 0 := by

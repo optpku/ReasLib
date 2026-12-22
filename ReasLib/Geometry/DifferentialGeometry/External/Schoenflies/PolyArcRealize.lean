@@ -401,11 +401,11 @@ theorem exists_preArc_of_isArcBetween {P : Set Plane} {a b : Plane}
   obtain ⟨f, hcont, hinj, hfP, hf0, hf1⟩ := hP
   have hIco : ∀ s ∈ Ico (0 : ℝ) 1, s ∈ I := fun s hs => ⟨hs.1, hs.2.le⟩
   have hmemP : ∀ s ∈ I, f s ∈ P := fun s hs => hfP ▸ ⟨s, hs, rfl⟩
-  have haP : a ∈ P := by rw [← hf0]; exact hmemP 0 zero_mem_I
-  have hbP : b ∈ P := by rw [← hf1]; exact hmemP 1 one_mem_I
+  have haP : a ∈ P := by rw [← hf0]; exact hmemP 0 unitInterval.zero_mem
+  have hbP : b ∈ P := by rw [← hf1]; exact hmemP 1 unitInterval.one_mem
   have hab : a ≠ b := by
     rw [← hf0, ← hf1]
-    exact fun he => absurd (hinj zero_mem_I one_mem_I he) (by norm_num)
+    exact fun he => absurd (hinj unitInterval.zero_mem unitInterval.one_mem he) (by norm_num)
   -- Both endpoints of the arc are forced to be ends of pieces.
   obtain ⟨Q, hQ, hextra⟩ := exists_isClean hpoly haP hbP hab [a, b]
   obtain ⟨Ra, hRa, hRaend⟩ := hextra a (by simp) haP
@@ -600,7 +600,7 @@ theorem exists_preArc_of_isArcBetween {P : Set Plane} {a b : Plane}
     have hlast : ∀ i < n, vf i ≠ vf n := by
       intro i hi he
       rw [hvflt i hi, hvfn, ← hf1] at he
-      have h1 := hinj (hIco _ (hTle _ (par_mem hcard ⟨i, hi⟩))) one_mem_I he
+      have h1 := hinj (hIco _ (hTle _ (par_mem hcard ⟨i, hi⟩))) unitInterval.one_mem he
       exact absurd (h1 ▸ (hTle _ (par_mem hcard ⟨i, hi⟩)).2) (lt_irrefl 1)
     intro i hi j hj he
     rcases Nat.lt_or_ge i n with hi' | hi'

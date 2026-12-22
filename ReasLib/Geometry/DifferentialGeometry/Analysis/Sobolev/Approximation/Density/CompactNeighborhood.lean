@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Analysis.Calculus.SmoothCutoff
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
 
-
 noncomputable section
 
 open MeasureTheory Set Filter Topology Bundle Manifold Function
@@ -94,13 +93,6 @@ lemma etaEuclid_apply_of_notMem (α : M) (η_M : M → ℝ)
   simp [hy]
 
 omit [IsManifold I ∞ M] in
-lemma chartImage_isCompact_of_compact_in_source (α : M)
-    {S : Set M} (hS_compact : IsCompact S)
-    (hS_chart : S ⊆ (chartAt H α).source) :
-    IsCompact ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' S) :=
-  _root_.DifferentialGeometry.Analysis.Sobolev.Chart.kEuclid_compact α hS_compact hS_chart
-
-omit [IsManifold I ∞ M] in
 lemma chartImage_tsupport_subset_chartTargetEuclid (α : M) (η_M : M → ℝ)
     (h_tsupp_chart : tsupport η_M ⊆ (chartAt H α).source) :
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) ''
@@ -150,7 +142,7 @@ lemma tsupport_etaEuclid_subset_chartImage (α : M) (η_M : M → ℝ)
   classical
   have h_image_compact : IsCompact
       ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' tsupport η_M) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M)
+    kEuclid_compact (I := I) (M := M)
       α h_tsupp_compact h_tsupp_chart
   have h_image_closed : IsClosed _ := h_image_compact.isClosed
   have h_support_in : Function.support (chartCutoffEuclidean (I := I) (M := M) α η_M) ⊆
@@ -176,7 +168,7 @@ lemma contDiff_etaEuclid [I.Boundaryless] (α : M) (η_M : M → ℝ)
     (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' tsupport η_M
     with hSα_def
   have hSα_compact : IsCompact Sα :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M)
+    kEuclid_compact (I := I) (M := M)
       α hη_compact h_tsupp_chart
   have hSα_closed : IsClosed Sα := hSα_compact.isClosed
   have hSα_subset_target : Sα ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -327,7 +319,7 @@ lemma hasCompactSupport_etaEuclid (α : M) (η_M : M → ℝ)
     HasCompactSupport (chartCutoffEuclidean (I := I) (M := M) α η_M) := by
   have h_tsupp_compact_image : IsCompact
       ((fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' tsupport η_M) :=
-    chartImage_isCompact_of_compact_in_source (I := I) (M := M) α
+    kEuclid_compact (I := I) (M := M) α
       hη_compact h_tsupp_chart
   have hf_support_in : tsupport (chartCutoffEuclidean (I := I) (M := M) α η_M) ⊆
       (fun x : M => (toEuclidean (E := E)) (extChartAt I α x)) '' tsupport η_M :=
@@ -357,3 +349,44 @@ end Chart
 end Sobolev
 end Analysis
 end DifferentialGeometry
+
+namespace DifferentialGeometry.Analysis.Sobolev
+
+open scoped ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+lemma exists_iteratedFDeriv_norm_bound_on_compactR
+    {f : EuclN → ℝ} {s : Set EuclN} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s)
+    {K : Set EuclN} (hK : IsCompact K) (hKs : K ⊆ s) (N : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ l ≤ N, ∀ y ∈ K,
+      ‖iteratedFDeriv ℝ l f y‖ ≤ C := by
+  classical
+  have h_uniq : UniqueDiffOn ℝ s := hs.uniqueDiffOn
+  have h_per_order : ∀ l : ℕ, ∃ Cl : ℝ, 0 ≤ Cl ∧ ∀ y ∈ K,
+      ‖iteratedFDeriv ℝ l f y‖ ≤ Cl := by
+    intro l
+    by_cases hKne : K.Nonempty
+    · have h_iter_contOn : ContinuousOn (fun y => iteratedFDerivWithin ℝ l f s y) s :=
+        hf.continuousOn_iteratedFDerivWithin (by exact_mod_cast le_top) h_uniq
+      have h_iter_K : ContinuousOn (iteratedFDerivWithin ℝ l f s) K :=
+        h_iter_contOn.mono hKs
+      have h_norm_K : ContinuousOn (fun y => ‖iteratedFDerivWithin ℝ l f s y‖) K :=
+        continuous_norm.comp_continuousOn h_iter_K
+      obtain ⟨y₀, _, hy₀_max⟩ := hK.exists_isMaxOn hKne h_norm_K
+      refine ⟨‖iteratedFDerivWithin ℝ l f s y₀‖, norm_nonneg _, fun y hy => ?_⟩
+      have h₁ : ‖iteratedFDerivWithin ℝ l f s y‖ ≤
+          ‖iteratedFDerivWithin ℝ l f s y₀‖ := hy₀_max hy
+      rwa [iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := f) l hs (hKs hy)] at h₁
+    · exact ⟨0, le_refl _, fun y hy => absurd ⟨y, hy⟩ hKne⟩
+  choose Cl hCl_nn hCl using h_per_order
+  refine ⟨(Finset.range (N + 1)).sup' ⟨0, Finset.mem_range.mpr (Nat.succ_pos N)⟩ Cl, ?_, ?_⟩
+  · exact le_trans (hCl_nn 0)
+      (Finset.le_sup' Cl (Finset.mem_range.mpr (Nat.succ_pos N)))
+  · intro l hl y hy
+    exact (hCl l y hy).trans
+      (Finset.le_sup' Cl (Finset.mem_range.mpr (by omega)))
+
+end DifferentialGeometry.Analysis.Sobolev

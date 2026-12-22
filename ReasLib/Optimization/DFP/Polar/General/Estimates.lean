@@ -36,7 +36,7 @@ theorem stage_zero_first_formula (a : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ)
           (Normalized.stepW a 0 x ζ η 0 / Normalized.stageSigma a 0 x ζ η) ^ 2 +
         Normalized.stepW a 0 x ζ η 0 ^ 2 / Normalized.stageSigma a 0 x ζ η := by
   simp only [Normalized.stage_apply, Normalized.stageMatrix_def,
-    Normalized.rotation_def, Normalized.stageAngle_def, Normalized.stepV_def,
+    Normalized.rotation_def, Normalized.stageAngle_def, DFP.Polar.Normalized.stepV_def,
     mul_zero, Real.cos_zero, one_mul, mul_one,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.smul_apply,
     Matrix.sub_apply, Matrix.add_apply, Matrix.vecMulVec_apply, Matrix.one_apply,
@@ -87,7 +87,7 @@ theorem stageSigma_zero_formula (a : ℝ) (x : ℝ × ℝ × ℝ) (ζ η : ℝ) 
     Normalized.stageSigma a 0 x ζ η =
       -DFP.Polar.Normalized.slope x * ((η - ζ) / a) + η := by
   rw [Normalized.stageSigma_def]
-  simp only [dotProduct, Fin.sum_univ_two, Normalized.stepV_def,
+  simp only [dotProduct, Fin.sum_univ_two, DFP.Polar.Normalized.stepV_def,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   rw [stepW_zero_first]
   simp only [Normalized.stepW_def, Matrix.cons_val_one, Matrix.cons_val_fin_one, one_mul]

@@ -36,7 +36,6 @@ variable {B : Type u'} [Category.{v'} B] [Abelian B]
 variable (L : A ⥤ B) [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
 variable {X : A} (I : InjectiveResolution X) (J : InjectiveResolution (L.obj X))
 
-set_option backward.privateInPublic true in
 set_option backward.isDefEq.respectTransparency false in
 /-- The augmentation of the target resolution extends across the mapped source augmentation. -/
 private def zero : L.obj (I.cocomplex.X 0) ⟶ J.cocomplex.X 0 :=

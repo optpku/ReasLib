@@ -16,7 +16,7 @@ noncomputable section
 open Bundle ContinuousLinearMap Filter
 open scoped Topology
 
-private lemma exists_one_lt_mul_sq_lt {c L : ℝ} (h : c < L) :
+protected lemma DifferentialGeometry.Geometry.Metric.Internal.exists_one_lt_mul_sq_lt {c L : ℝ} (h : c < L) :
     ∃ r : ℝ, 1 < r ∧ c * r ^ 2 < L := by
   have htend : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 c) := by
     have h1 : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 (c * (1 : ℝ) ^ 2)) :=
@@ -153,7 +153,7 @@ theorem ContinuousWithinAt.hom_bundle_opNorm
   rw [tendsto_order]
   refine ⟨?_, ?_⟩
   · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
+    obtain ⟨r, hr1, hrlt⟩ := DifferentialGeometry.Geometry.Metric.Internal.exists_one_lt_mul_sq_lt hc
     have hev1 : ∀ᶠ y in 𝓝[s] z₀, c * r ^ 2 < ‖Ψtil y‖ :=
       hnormtil_lim.eventually (lt_mem_nhds hrlt)
     filter_upwards [hev1, hfwd hr1] with y hy1 hy2
@@ -164,7 +164,7 @@ theorem ContinuousWithinAt.hom_bundle_opNorm
         _ = ‖Ψ y‖ * r ^ 2 := by ring
     exact lt_of_mul_lt_mul_right hchain (le_of_lt hr2pos)
   · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
+    obtain ⟨r, hr1, hrlt⟩ := DifferentialGeometry.Geometry.Metric.Internal.exists_one_lt_mul_sq_lt hc
     have hlim2 : Tendsto (fun y => r ^ 2 * ‖Ψtil y‖) (𝓝[s] z₀) (𝓝 (r ^ 2 * ‖Ψ z₀‖)) :=
       hnormtil_lim.const_mul _
     have hlt2 : r ^ 2 * ‖Ψ z₀‖ < c := by rw [mul_comm]; exact hrlt

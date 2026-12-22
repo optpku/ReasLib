@@ -17,13 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem castAdd_ne_natAdd {s q : ℕ} (a : Fin s) (b : Fin q) :
-    Fin.castAdd q a ≠ Fin.natAdd s b := by
-  intro h
-  have hh := Fin.val_eq_of_eq h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at hh
-  omega
-
 omit [FiniteDimensional ℝ E] in
 private theorem product_eval {s q : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (B : Tensor0SSpace q I x)
@@ -44,7 +37,7 @@ theorem hasDerivWithinAt_tensor0S_product {s q : ℕ} {x : M}
   apply hasDerivWithinAt_tensor0S_of_eval (I := I)
   intro v
   have hh := (hA (v ∘ Fin.castAdd q)).mul (hB (v ∘ Fin.natAdd s))
-  convert hh using 1 <;> try rfl
+  convert hh using 1
   · funext r
     exact product_eval (A r) (B r) v
   · exact (Tensor0SSpace.add_apply (s + q) x
@@ -72,10 +65,11 @@ theorem ricciTimeCorrection_product {s q : ℕ} {x : M}
     · apply Finset.sum_congr rfl
       intro a _
       rw [Function.update_comp_eq_of_injective v (Fin.castAdd_injective s q),
-        Function.update_comp_eq_of_forall_ne v _ (fun b => Ne.symm (castAdd_ne_natAdd a b))]
+        Function.update_comp_eq_of_forall_ne v _
+          (fun b => Ne.symm (Fin.Internal.castAdd_ne_natAdd a b))]
     · apply Finset.sum_congr rfl
       intro b _
-      rw [Function.update_comp_eq_of_forall_ne v _ (fun a => castAdd_ne_natAdd a b),
+      rw [Function.update_comp_eq_of_forall_ne v _ (fun a => Fin.Internal.castAdd_ne_natAdd a b),
         Function.update_comp_eq_of_injective v (Fin.natAdd_injective q s)]
   have he := ricciTimeCorrection_apply g (productFun (F := E) (E := TangentSpace I) A B) v
   have hs := Finset.sum_congr (s₁ := Finset.univ) (s₂ := Finset.univ) rfl

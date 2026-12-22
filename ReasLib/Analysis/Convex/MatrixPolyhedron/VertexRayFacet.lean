@@ -599,7 +599,7 @@ private lemma insertNth_sum_smul_eq_sum_anchored_differences
           refine Finset.sum_congr rfl ?_
           intro t ht
           rw [sub_eq_add_neg, smul_add, smul_neg, smul_smul]
-          simp [mul_comm, mul_left_comm, mul_assoc, add_comm, add_left_comm, add_assoc]
+          simp [mul_comm, add_comm]
 
 /-- After anchoring the selected lifted rows at a selected vertex row,
 deleting the last coordinate along the canonical `succAbove` complement preserves linear
@@ -929,8 +929,7 @@ private lemma pair_ne_zero_of_facet_defining_inequality
     (α, β) ≠ 0 := by
   have hssubset :
       face_set P α β ⊂ P :=
-    (is_proper_face_iff.mp
-      (is_facet_to_is_proper_face (facet_defining_inequality_is_facet hfacet))).2.2
+    (is_proper_face_iff.mp hfacet.facet.isProper).2.2
   intro hzero
   cases hzero
   -- The zero inequality exposes the whole polyhedron, contradicting facet properness.
@@ -954,7 +953,7 @@ private lemma valid_inequality_smul_nonneg
   -- Multiply the original inequality by the nonnegative scalar `t`.
   calc
     (t • c) ⬝ᵥ x = t * (c ⬝ᵥ x) := by
-      simp [dotProduct, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+      simp [dotProduct, Finset.mul_sum, mul_left_comm, mul_comm]
     _ ≤ t * δ := mul_le_mul_of_nonneg_left ((is_valid_inequality_iff.mp hvalid) hx) ht
 
 /-- If a nonzero valid inequality defines a face containing a facet,
@@ -971,7 +970,7 @@ private lemma facet_face_eq_of_subset_of_valid_inequality_nonzero
     (hsub : face_set P c δ ⊆ face_set P d ε) :
     face_set P d ε = face_set P c δ := by
   obtain ⟨xF, hxF⟩ :=
-    (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet)).2.1
+    (is_proper_face_iff.mp hfacet.isProper).2.1
   have hface_nonempty : (face_set P d ε).Nonempty := ⟨xF, hsub hxF⟩
   have hproper :
       is_proper_face P (face_set P d ε) :=
@@ -1008,8 +1007,8 @@ private lemma decomposition_summand_faces_eq_facet
     (hdecomp : (α, β) = μ₁ • u₁ + μ₂ • u₂) :
     face_set P (μ₁ • u₁.1) (μ₁ * u₁.2) = face_set P α β ∧
       face_set P (μ₂ • u₂.1) (μ₂ * u₂.2) = face_set P α β := by
-  have hvalid : is_valid_inequality P α β := facet_defining_inequality_valid hfacet
-  have hfacet_face : is_facet P (face_set P α β) := facet_defining_inequality_is_facet hfacet
+  have hvalid : is_valid_inequality P α β := hfacet.valid
+  have hfacet_face : is_facet P (face_set P α β) := hfacet.facet
   have hvalid_u₁ : is_valid_inequality P u₁.1 u₁.2 :=
     validInequality_of_mem_vertexRayDualCone
       hpolyhedron hfull hpointed hvertices hrays h_extreme_rep hu₁
@@ -1084,8 +1083,8 @@ private lemma decomposition_summands_sameRay_of_facet
     (hμ₂ : 0 < μ₂)
     (hdecomp : (α, β) = μ₁ • u₁ + μ₂ • u₂) :
     SameRay ℝ u₁ (α, β) ∧ SameRay ℝ u₂ (α, β) := by
-  have hvalid : is_valid_inequality P α β := facet_defining_inequality_valid hfacet
-  have hfacet_face : is_facet P (face_set P α β) := facet_defining_inequality_is_facet hfacet
+  have hvalid : is_valid_inequality P α β := hfacet.valid
+  have hfacet_face : is_facet P (face_set P α β) := hfacet.facet
   have hαβ_ne : (α, β) ≠ 0 := pair_ne_zero_of_facet_defining_inequality hfacet
   have hvalid_u₁ : is_valid_inequality P u₁.1 u₁.2 :=
     validInequality_of_mem_vertexRayDualCone
@@ -1164,15 +1163,10 @@ theorem facet_defining_iff_vertexRayDual_extremeRay_and_tight
         ∃ i : Fin p, (α ᵥ* V) i = β := by
   constructor
   · intro hfacet
-    have hvalid : is_valid_inequality P α β := facet_defining_inequality_valid hfacet
     have hdual : (α, β) ∈ vertexRayDualCone V R :=
-      mem_vertexRayDualCone_of_validInequality
-        hfull hvertices hrays hvalid
-    have hfacet_face : is_facet P (face_set P α β) :=
-      facet_defining_inequality_is_facet hfacet
+      mem_vertexRayDualCone_of_validInequality hfull hvertices hrays hfacet.valid
     have hαβ_ne : (α, β) ≠ 0 := pair_ne_zero_of_facet_defining_inequality hfacet
-    obtain ⟨xF, hxF⟩ :=
-      (is_proper_face_iff.mp (is_facet_to_is_proper_face hfacet_face)).2.1
+    obtain ⟨xF, hxF⟩ := (is_proper_face_iff.mp hfacet.facet.isProper).2.1
     have htight : ∃ i : Fin p, (α ᵥ* V) i = β :=
       exists_tightVertex_of_faceSet_point
         V R hpolyhedron hfull hpointed hvertices hrays h_extreme_rep hxF hdual

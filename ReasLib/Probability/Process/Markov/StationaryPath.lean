@@ -83,6 +83,7 @@ theorem stationaryLaw_eq_sum
 variable {p : E → E → ℝ≥0∞} {P : E → ProbabilityMeasure Ω} {X : ℕ → Ω → E}
 variable [IsMarkovProcessRealization (fun n : ℕ ↦ discreteMatrixKernel p ^ n) P X]
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [Countable E] [MeasurableSpace Ω] in
 /-- Pulling a shifted path event back along the trajectory map is the
 same as pulling back the explicit shifted trajectory event. -/
 private lemma trajectoryPreimage_iterateTail_eq_futurePathPreimage
@@ -307,9 +308,7 @@ lemma stationaryLaw_history_future_real_eq_integral
     intro ω
     have hnonneg : 0 ≤ rowMass ω := MeasureTheory.measureReal_nonneg
     have hle : rowMass ω ≤ 1 := by
-      simpa [rowMass] using
-        (MeasureTheory.measureReal_le_one
-          (μ := realizationPathKernel (p := p) P X (X N ω)) (s := C))
+      simp [rowMass]
     simpa [Real.norm_of_nonneg hnonneg] using hle
   have hrowMass_int {ν : Measure Ω} [IsFiniteMeasure ν] : Integrable rowMass ν := by
     -- Proof comment: the row-mass observable is bounded by `1`, so it is integrable under every
@@ -401,9 +400,7 @@ lemma stationaryLaw_history_future_real_eq_integral
           ((π : Measure E) ({x} : Set E)).toReal *
             ∫ ω, leftIndicator ω ∂(P x : Measure Ω) := by
               refine tsum_congr fun x ↦ ?_
-              simpa [smul_eq_mul] using
-                (MeasureTheory.integral_smul_measure
-                  (f := leftIndicator) (((π : Measure E) ({x} : Set E))) (μ := (P x : Measure Ω)))
+              simp [smul_eq_mul]
     _ =
         ∑' x : E,
           ((π : Measure E) ({x} : Set E)).toReal *
@@ -415,9 +412,7 @@ lemma stationaryLaw_history_future_real_eq_integral
           ∫ ω, rightIndicator ω ∂((((π : Measure E) ({x} : Set E)) • (P x : Measure Ω))) := by
               refine tsum_congr fun x ↦ ?_
               symm
-              simpa [smul_eq_mul] using
-                (MeasureTheory.integral_smul_measure
-                  (f := rightIndicator) (((π : Measure E) ({x} : Set E))) (μ := (P x : Measure Ω)))
+              simp [smul_eq_mul]
     _ =
         ∫ ω, rightIndicator ω
           ∂(Measure.sum fun x ↦ ((π : Measure E) ({x} : Set E)) • (P x : Measure Ω)) := by
@@ -429,7 +424,7 @@ lemma stationaryLaw_history_future_real_eq_integral
                 (by simpa [μ, stationaryLaw_eq_sum (P := P) (π := π)] using
                   hrightIndicator_int_μ))
     _ = ∫ ω, rightIndicator ω ∂μ := by
-          simpa [μ, stationaryLaw_eq_sum (P := P) (π := π)]
+          simp [μ, stationaryLaw_eq_sum (P := P) (π := π)]
     _ = ∫ ω in AΩ, rowMass ω ∂μ := by
           simpa [μ, rightIndicator] using
             (MeasureTheory.integral_indicator (μ := μ) (f := rowMass) hAΩ_ambient)
@@ -541,9 +536,7 @@ lemma stationaryProcessPathLaw_map_tail_eq_self
     exact Filter.Eventually.of_forall fun y ↦ by
       have hnonneg : 0 ≤ rowMass y := MeasureTheory.measureReal_nonneg
       have hle : rowMass y ≤ 1 := by
-        simpa [rowMass] using
-          (MeasureTheory.measureReal_le_one
-            (μ := realizationPathKernel (p := p) P X y) (s := B))
+        simp [rowMass]
       simpa [Real.norm_of_nonneg hnonneg] using hle
   have hright_real :
       Q.real B = ∫ y, rowMass y ∂(π : Measure E) := by

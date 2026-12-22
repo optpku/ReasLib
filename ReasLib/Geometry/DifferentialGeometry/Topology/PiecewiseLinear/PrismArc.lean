@@ -139,7 +139,7 @@ theorem exists_isPiecewiseAffineOn_prism_of_isPLSphere_one {J : Set E} (hJ : IsP
       (∀ (S : Set F), Convex ℝ S → MapsTo f J S → MapsTo g J S →
         MapsTo Φ (J ×ˢ Icc (0 : ℝ) 1) S) := by
   classical
-  obtain ⟨p, hp, q, hq, hpq⟩ := exists_ne_mem_of_isPLSphere_one hJ
+  obtain ⟨p, hp, q, hq, hpq⟩ := exists_pair_ne_of_isPLSphere_one hJ
   obtain ⟨A, B, γ, δ, hγ, hδ, hγ0, hγ1, hδ0, hδ1, hunion, hinter⟩ :=
     exists_arc_decomposition_of_isPLSphere_one hJ hp hq hpq
   have hone : (0 : ℝ) < 1 := by norm_num

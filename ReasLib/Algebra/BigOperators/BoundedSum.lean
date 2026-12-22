@@ -5,6 +5,12 @@ Authors: Ziyu Wang, Zaiwen Wen, Zichen Wang
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -32,6 +38,15 @@ public section
 
 open scoped BigOperators
 
+protected theorem Fin.Internal.abs_sum_le_mul
+    (n : ℕ) {f : Fin n → ℝ} {C : ℝ} (h : ∀ i, |f i| ≤ C) :
+    |∑ i, f i| ≤ (n : ℝ) * C := by
+  calc
+    |∑ i, f i| ≤ ∑ i, |f i| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _i : Fin n, C := Finset.sum_le_sum fun i _ => h i
+    _ = (n : ℝ) * C := by
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
 /-- A nonnegative finite weight vector with total at least `d` contains a
 bounded nonnegative subvector summing exactly to `d`. -/
 theorem Fin.exists_bounded_sum_eq
@@ -53,7 +68,7 @@ theorem Fin.exists_bounded_sum_eq
         exact Fin.elim0 i
       · intro i
         exact Fin.elim0 i
-      · simpa [hd_zero]
+      · simp [hd_zero]
   | succ t ih =>
       intro d hd_nonneg hd_le
       let front : Fin t → ℝ := fun i ↦ w i.castSucc

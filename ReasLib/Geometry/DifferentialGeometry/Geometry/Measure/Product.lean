@@ -187,7 +187,6 @@ theorem chartDensity_prod_eq
     Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs, Real.sqrt_mul hHpos.le]
   ring
 
-
 end Gram
 
 section Volume
@@ -199,13 +198,6 @@ private local instance upstreamRiemannianProductBorel : BorelSpace M := ⟨rfl�
 private local instance upstreamRiemannianProductModelMeasurable : MeasurableSpace (E × ℝ) :=
   borel (E × ℝ)
 private local instance upstreamRiemannianProductModelBorel : BorelSpace (E × ℝ) := ⟨rfl⟩
-
-private theorem riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    (riemannianVolumeMeasure (I := I) (M := M) g).restrict (chartAt H α).source =
-      (chartLocalMeasure (I := I) g α).restrict (chartAt H α).source := by
-  rw [riemannianVolumeMeasure_restrict_chartSource g α,
-    Measure.restrict_eq_self_of_ae_mem (ae_chartLocalMeasure_mem_source g α)]
 
 private theorem cast_measure_restrict {X : Type*} {m₁ m₂ : MeasurableSpace X}
     (hm : m₁ = m₂) (μ : @Measure X m₁) (s : Set X) :
@@ -442,13 +434,15 @@ theorem riemannianVolumeMeasure_product_real_of_inner_eq
     have hsfQ₂ : SFinite (chartLocalMeasure (I := 𝓘(ℝ, ℝ)) (euclideanMetric (E := ℝ)) α.2) := by
       rw [chartLocalMeasure_euclideanMetric]
       infer_instance
-    rw [riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict
+    rw [riemannianVolumeMeasure_restrict_chartSource
         (I := I.prod 𝓘(ℝ, ℝ)) gP α,
+      ← Measure.restrict_eq_self_of_ae_mem (ae_chartLocalMeasure_mem_source gP α),
       cast_measure_restrict (BorelSpace.measurable_eq (α := M × ℝ))
         ((riemannianVolumeMeasure (I := I) (M := M) h).prod (volume : Measure ℝ))
         (chartAt (ModelProd H ℝ) α).source,
       hU, ← Measure.prod_restrict,
-      riemannianVolumeMeasure_restrict_chartAt_source_eq_chartLocalMeasure_restrict (I := I) h α.1,
+      riemannianVolumeMeasure_restrict_chartSource (I := I) h α.1,
+      ← Measure.restrict_eq_self_of_ae_mem (ae_chartLocalMeasure_mem_source h α.1),
       ← chartLocalMeasure_euclideanMetric (E := ℝ) (x₀ := α.2),
       Measure.prod_restrict,
       ← cast_measure_restrict (BorelSpace.measurable_eq (α := M × ℝ))

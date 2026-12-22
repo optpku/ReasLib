@@ -7,8 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
 
-
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory
@@ -258,19 +256,6 @@ theorem rfs_family_deformation_of_projected_frontier
     (preparedFamilyFlowData_of_ramp_frontiers B e L₀ Theta₀ hcontinuous hexists hfamily hbounds
       hprojected)
     halt
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace Q] hCompact hConnected
-  hBoundary hT2 in
-theorem not_isRampOn_zero_of_nonempty (c : ProductCurve Q) (g : ℝ → SmoothRiemannianMetric I Q)
-    {J : Set ℝ} (hJ : J.Nonempty) : ¬ c.IsRampOn g 0 J := by
-  rintro ⟨-, hangle⟩
-  obtain ⟨t, ht⟩ := hJ
-  have hzero : c.angle g 0 0 t = 0 := by
-    simp [ProductCurve.angle, ProductCurve.inner, ProductCurve.unitTangent,
-      ProductCurve.verticalUnit]
-  have hpos := hangle 0 t ht
-  rw [hzero] at hpos
-  exact lt_irrefl 0 hpos
 
 omit [SigmaCompactSpace Q] hCompact hConnected hBoundary in
 theorem rampFamilyProjectedDeformation_zero

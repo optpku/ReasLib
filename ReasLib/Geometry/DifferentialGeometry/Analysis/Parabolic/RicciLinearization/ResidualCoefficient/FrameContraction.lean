@@ -739,22 +739,13 @@ theorem decompositionKernelContractionField_zero_argument (g₀ g₁ : SmoothRie
   rw [decompositionKernelContractionField, hmono σ₁, hmono σ₂, hmono σ₃, hmono σ₄]
   rw [show (0 : SmoothCcTensor g₀ 2 2) + 0 - 0 - 0 = 0 from by abel, smul_zero]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma residual_iteratedCovGrad_zero_arg (g₀ : SmoothRiemannianMetric I M) (r s j : ℕ) :
-    iteratedCovGrad (I := I) g₀ r s j (0 : SmoothCcTensor g₀ r s) = 0 := by
-  rw [show (0 : SmoothCcTensor g₀ r s) = (0 : ℝ) • (0 : SmoothCcTensor g₀ r s) from
-      (zero_smul ℝ _).symm,
-    DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, zero_smul]
-
 omit [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 theorem decompositionKernelContractionField_zero_weight (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ₁ σ₂ σ₃ σ₄ : Equiv.Perm (Fin 4)) :
     decompositionKernelContractionField (I := I) (M := M) g₀ g₁
       (iteratedCovGrad (I := I) g₀ 0 2 2 (0 : SmoothCcTensor g₀ 0 2)) σ₁ σ₂ σ₃ σ₄ = 0 := by
-  rw [residual_iteratedCovGrad_zero_arg (I := I) (M := M) g₀ 0 2 2,
+  rw [Analysis.Sobolev.iteratedCovGrad_zero_section (I := I) (M := M) g₀ 0 2 2,
     decompositionKernelContractionField_zero_argument]
 
 omit [SigmaCompactSpace M] in

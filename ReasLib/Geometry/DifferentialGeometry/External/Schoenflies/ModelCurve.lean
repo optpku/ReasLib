@@ -312,8 +312,6 @@ definition above is the intended one. The only content is that a point of sup no
 is *not* interior to the square: scaling it out by a factor `1 + δ` leaves the square while
 moving an arbitrarily small distance. -/
 
-theorem smul_coord (a : ℝ) (x : Plane) (i : Fin 2) : (a • x) i = a * x i := by simp
-
 theorem mem_closedSquare_zero_one {x : Plane} :
     x ∈ Plane.closedSquare 0 1 ↔ Plane.supNorm x ≤ 1 := by
   simp [Plane.closedSquare]
@@ -355,12 +353,12 @@ theorem notMem_interior_closedSquare {x : Plane} (hx : Plane.supNorm x = 1) :
     · have h0 : |x 0| = 1 := by rw [← hm]; exact hx'
       calc 1 + δ = |(1 + δ) * x 0| := by
             rw [abs_mul, h0, abs_of_pos (by linarith), mul_one]
-        _ = |((1 + δ) • x) 0| := by rw [smul_coord]
+        _ = |((1 + δ) • x) 0| := by rw [Plane.smul_apply]
         _ ≤ Plane.supNorm ((1 + δ) • x) := Plane.abs_zero_le_supNorm _
     · have h1 : |x 1| = 1 := by rw [← hm]; exact hx'
       calc 1 + δ = |(1 + δ) * x 1| := by
             rw [abs_mul, h1, abs_of_pos (by linarith), mul_one]
-        _ = |((1 + δ) • x) 1| := by rw [smul_coord]
+        _ = |((1 + δ) • x) 1| := by rw [Plane.smul_apply]
         _ ≤ Plane.supNorm ((1 + δ) • x) := Plane.abs_one_le_supNorm _
   linarith
 

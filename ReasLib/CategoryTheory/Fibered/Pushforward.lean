@@ -67,7 +67,7 @@ abbrev pushforwardSource (u : C ⥤ D) (p : S ⥤ C) :=
 /-- Notation: `u ₚₚ p` for the prelocalized pushforward source. -/
 scoped infixr:100 " ₚₚ " => pushforwardSource
 
-open scoped Functor
+open scoped _root_.CategoryTheory.Functor
 
 namespace Pushforward
 

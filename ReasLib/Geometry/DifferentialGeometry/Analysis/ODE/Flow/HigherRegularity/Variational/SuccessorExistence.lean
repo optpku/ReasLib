@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderSmoothness
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -19,15 +18,10 @@ namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
-
 section SuccStepWitness
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-@[deprecated_arg ht₀_a_Ioo _ht₀_a_Ioo (since := "2026-12-15"),
-  deprecated_arg hR_aug_pos _hR_aug_pos (since := "2026-12-15"),
-  deprecated_arg hY_ih _hY_ih (since := "2026-12-15")]
 theorem exists_isVariationalFlowProjection_succ_C_step
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (ht₀_Ioo : t₀ ∈ Ioo tmin tmax)

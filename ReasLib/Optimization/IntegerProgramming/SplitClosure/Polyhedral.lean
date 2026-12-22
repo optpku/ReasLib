@@ -53,7 +53,7 @@ theorem is_polyhedron.split_hull
     (π0 : ℤ) :
     is_polyhedron (P^(π, π0)) := by
   rcases hP_polyhedron with ⟨m, A, b, rfl⟩
-  simpa [split_hull, split_branch_lower, split_branch_upper, split_dot,
+  simpa [split_hull, split_branch_lower, split_branch_upper, Int.realDotProduct,
     split_polyhedron_left, split_polyhedron_right] using!
     convexHull_split_polyhedra_is_polyhedron
       A b (fun j : Fin n ↦ (π j : ℝ)) (π0 : ℝ) ((π0 : ℝ) + 1)
@@ -91,21 +91,21 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
   rcases hseg with ⟨t, ht, rfl⟩
   have hconvHull :
       Convex ℝ (convexHull ℝ (L ∪ U)) := convex_convexHull ℝ _
-  by_cases hs_zero : split_dot π (a • r) = 0
+  by_cases hs_zero : Int.realDotProduct π (a • r) = 0
   · -- When the split functional is constant along the recession step, both branches remain stable.
     have hq1sL : q1 + a • r ∈ L := by
       have hq1sP : q1 + a • r ∈ P := (mem_recessionCone_iff.mp hr) hq1P a ha
       refine (mem_split_branch_lower_iff).2 ⟨hq1sP, ?_⟩
-      have hs_zero' : a * split_dot π r = 0 := by
-        simpa [split_dot, dotProduct_smul, smul_eq_mul] using hs_zero
-      rw [split_dot_apply_add_smul, hs_zero']
+      have hs_zero' : a * Int.realDotProduct π r = 0 := by
+        simpa [Int.realDotProduct, dotProduct_smul, smul_eq_mul] using hs_zero
+      rw [Int.realDotProduct_add_smul, hs_zero']
       simpa using (mem_split_branch_lower_iff.mp hq1).2
     have hq2sU : q2 + a • r ∈ U := by
       have hq2sP : q2 + a • r ∈ P := (mem_recessionCone_iff.mp hr) hq2P a ha
       refine (mem_split_branch_upper_iff).2 ⟨hq2sP, ?_⟩
-      have hs_zero' : a * split_dot π r = 0 := by
-        simpa [split_dot, dotProduct_smul, smul_eq_mul] using hs_zero
-      rw [split_dot_apply_add_smul, hs_zero']
+      have hs_zero' : a * Int.realDotProduct π r = 0 := by
+        simpa [Int.realDotProduct, dotProduct_smul, smul_eq_mul] using hs_zero
+      rw [Int.realDotProduct_add_smul, hs_zero']
       simpa using (mem_split_branch_upper_iff.mp hq2).2
     have hline :
         AffineMap.lineMap (q1 + a • r) (q2 + a • r) t =
@@ -118,20 +118,20 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
     have h2 : q2 + a • r ∈ convexHull ℝ (L ∪ U) := subset_convexHull ℝ _ (Or.inr hq2sU)
     simpa [AffineMap.lineMap_apply_module] using
       hconvHull h1 h2 (sub_nonneg.mpr ht.2) ht.1 (by linarith)
-  · by_cases hs_neg : split_dot π (a • r) < 0
+  · by_cases hs_neg : Int.realDotProduct π (a • r) < 0
     · by_cases ht_one : t = 1
       · -- If the convex combination is already on the upper branch, move it far enough to hit the
         -- lower branch and recover the translated point on the resulting segment.
         have hq_eq : AffineMap.lineMap q1 q2 t = q2 := by simp [ht_one]
-        let β : ℝ := (split_dot π q2 - (π0 : ℝ)) / (-split_dot π (a • r)) + 1
+        let β : ℝ := (Int.realDotProduct π q2 - (π0 : ℝ)) / (-Int.realDotProduct π (a • r)) + 1
         have hβ_ge_one : 1 ≤ β := by
           dsimp [β]
-          have hnum_nonneg : 0 ≤ split_dot π q2 - (π0 : ℝ) := by
+          have hnum_nonneg : 0 ≤ Int.realDotProduct π q2 - (π0 : ℝ) := by
             have hupper := (mem_split_branch_upper_iff.mp hq2).2
             linarith
-          have hden_pos : 0 < -split_dot π (a • r) := by linarith
+          have hden_pos : 0 < -Int.realDotProduct π (a • r) := by linarith
           have hfrac_nonneg :
-              0 ≤ (split_dot π q2 - (π0 : ℝ)) / (-split_dot π (a • r)) := by
+              0 ≤ (Int.realDotProduct π q2 - (π0 : ℝ)) / (-Int.realDotProduct π (a • r)) := by
             exact div_nonneg hnum_nonneg hden_pos.le
           linarith
         have hβ_nonneg : 0 ≤ β := by linarith
@@ -140,11 +140,11 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
           refine (mem_split_branch_lower_iff).2
             ⟨(mem_recessionCone_iff.mp hs) hq2P β hβ_nonneg, ?_⟩
           have hcalc :
-              split_dot π q2 + β * split_dot π (a • r) = (π0 : ℝ) + split_dot π (a • r) := by
+              Int.realDotProduct π q2 + β * Int.realDotProduct π (a • r) = (π0 : ℝ) + Int.realDotProduct π (a • r) := by
             dsimp [β]
             field_simp [hs_zero]
             ring
-          rw [show q2 + β • (a • r) = q2 + β • (a • r) by rfl, split_dot_apply_add_smul, hcalc]
+          rw [show q2 + β • (a • r) = q2 + β • (a • r) by rfl, Int.realDotProduct_add_smul, hcalc]
           linarith
         have hparam : 1 - 1 / β ∈ Set.Icc (0 : ℝ) 1 := by
           constructor
@@ -176,10 +176,10 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
         have hq1αL : q1 + α • (a • r) ∈ L := by
           refine (mem_split_branch_lower_iff).2
             ⟨(mem_recessionCone_iff.mp hs) hq1P α hα_nonneg, ?_⟩
-          rw [split_dot_apply_add_smul]
+          rw [Int.realDotProduct_add_smul]
           have hlower := (mem_split_branch_lower_iff.mp hq1).2
-          have hmul_nonpos : α * split_dot π (a • r) ≤ 0 := by
-            have hs_le : split_dot π (a • r) ≤ 0 := le_of_lt hs_neg
+          have hmul_nonpos : α * Int.realDotProduct π (a • r) ≤ 0 := by
+            have hs_le : Int.realDotProduct π (a • r) ≤ 0 := le_of_lt hs_neg
             exact mul_nonpos_of_nonneg_of_nonpos hα_nonneg hs_le
           linarith
         have hline :
@@ -194,9 +194,9 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
         have h2 : q2 ∈ convexHull ℝ (L ∪ U) := subset_convexHull ℝ _ (Or.inr hq2)
         simpa [AffineMap.lineMap_apply_module] using
           hconvHull h1 h2 (sub_nonneg.mpr ht.2) ht.1 (by linarith)
-    · have hs_pos : 0 < split_dot π (a • r) := by
-        have hs_le : 0 ≤ split_dot π (a • r) := le_of_not_gt hs_neg
-        have hs_zero' : (0 : ℝ) ≠ split_dot π (a • r) := by
+    · have hs_pos : 0 < Int.realDotProduct π (a • r) := by
+        have hs_le : 0 ≤ Int.realDotProduct π (a • r) := le_of_not_gt hs_neg
+        have hs_zero' : (0 : ℝ) ≠ Int.realDotProduct π (a • r) := by
           intro hs_eq
           apply hs_zero
           simpa using hs_eq.symm
@@ -205,14 +205,14 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
       · -- If the convex combination is already on the lower branch, move it far enough to hit the
         -- upper branch and recover the translated point on the resulting segment.
         have hq_eq : AffineMap.lineMap q1 q2 t = q1 := by simp [ht_zero]
-        let β : ℝ := (((π0 : ℝ) + 1) - split_dot π q1) / split_dot π (a • r) + 1
+        let β : ℝ := (((π0 : ℝ) + 1) - Int.realDotProduct π q1) / Int.realDotProduct π (a • r) + 1
         have hβ_ge_one : 1 ≤ β := by
           dsimp [β]
-          have hnum_nonneg : 0 ≤ ((π0 : ℝ) + 1) - split_dot π q1 := by
+          have hnum_nonneg : 0 ≤ ((π0 : ℝ) + 1) - Int.realDotProduct π q1 := by
             have hlower := (mem_split_branch_lower_iff.mp hq1).2
             linarith
           have hfrac_nonneg :
-              0 ≤ (((π0 : ℝ) + 1) - split_dot π q1) / split_dot π (a • r) := by
+              0 ≤ (((π0 : ℝ) + 1) - Int.realDotProduct π q1) / Int.realDotProduct π (a • r) := by
             exact div_nonneg hnum_nonneg hs_pos.le
           linarith
         have hβ_nonneg : 0 ≤ β := by linarith
@@ -221,11 +221,11 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
           refine (mem_split_branch_upper_iff).2
             ⟨(mem_recessionCone_iff.mp hs) hq1P β hβ_nonneg, ?_⟩
           have hcalc :
-              split_dot π q1 + β * split_dot π (a • r) = (π0 : ℝ) + 1 + split_dot π (a • r) := by
+              Int.realDotProduct π q1 + β * Int.realDotProduct π (a • r) = (π0 : ℝ) + 1 + Int.realDotProduct π (a • r) := by
             dsimp [β]
             field_simp [hs_zero]
             ring
-          rw [split_dot_apply_add_smul, hcalc]
+          rw [Int.realDotProduct_add_smul, hcalc]
           linarith
         have hparam : (1 / β : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
           constructor
@@ -253,9 +253,9 @@ lemma mem_recessionCone_split_hull_of_branches_nonempty
         have hq2αU : q2 + α • (a • r) ∈ U := by
           refine (mem_split_branch_upper_iff).2
             ⟨(mem_recessionCone_iff.mp hs) hq2P α hα_nonneg, ?_⟩
-          rw [split_dot_apply_add_smul]
+          rw [Int.realDotProduct_add_smul]
           have hupper := (mem_split_branch_upper_iff.mp hq2).2
-          have hmul_nonneg : 0 ≤ α * split_dot π (a • r) := by
+          have hmul_nonneg : 0 ≤ α * Int.realDotProduct π (a • r) := by
             exact mul_nonneg hα_nonneg hs_pos.le
           linarith
         have hline :
@@ -421,12 +421,12 @@ lemma exists_exposedFace_subset_split_strip_of_not_mem_split_hull
     have hvalid : is_valid_inequality (primal_feasible_region A b) c (-(π0 : ℝ)) := by
       apply is_valid_inequality_iff.mpr
       intro y hyP
-      have hy_not_lower : ¬ split_dot π y ≤ (π0 : ℝ) := by
+      have hy_not_lower : ¬ Int.realDotProduct π y ≤ (π0 : ℝ) := by
         intro hyLower
         have hyLowerMem : y ∈ L := (mem_split_branch_lower_iff).2 ⟨hyP, hyLower⟩
         simp [L, hL_empty] at hyLowerMem
       change (-(fun j ↦ (π j : ℝ))) ⬝ᵥ y ≤ -(π0 : ℝ)
-      rw [neg_dotProduct, ← split_dot]
+      rw [neg_dotProduct, ← Int.realDotProduct]
       linarith
     have hDual_nonempty : Set.Nonempty (dual_feasible_region A c) := by
       refine
@@ -456,7 +456,7 @@ lemma exists_exposedFace_subset_split_strip_of_not_mem_split_hull
       rcases mem_face_set_iff.mp hyE with ⟨hyP, hyEq⟩
       rw [mem_split_strip_iff]
       constructor
-      · have hy_not_lower : ¬ split_dot π y ≤ (π0 : ℝ) := by
+      · have hy_not_lower : ¬ Int.realDotProduct π y ≤ (π0 : ℝ) := by
           intro hyLower
           have hyLowerMem : y ∈ L := (mem_split_branch_lower_iff).2 ⟨hyP, hyLower⟩
           simp [L, hL_empty] at hyLowerMem
@@ -465,9 +465,9 @@ lemma exists_exposedFace_subset_split_strip_of_not_mem_split_hull
         change (-(fun j ↦ (π j : ℝ))) ⬝ᵥ x ≤ (-(fun j ↦ (π j : ℝ))) ⬝ᵥ xStar at hx_le
         change (-(fun j ↦ (π j : ℝ))) ⬝ᵥ y = (-(fun j ↦ (π j : ℝ))) ⬝ᵥ xStar at hyEq
         simp only [neg_dotProduct] at hx_le hyEq
-        change -split_dot π x ≤ -split_dot π xStar at hx_le
-        change -split_dot π y = -split_dot π xStar at hyEq
-        have hy_le_x : split_dot π y ≤ split_dot π x := by linarith
+        change -Int.realDotProduct π x ≤ -Int.realDotProduct π xStar at hx_le
+        change -Int.realDotProduct π y = -Int.realDotProduct π xStar at hyEq
+        have hy_le_x : Int.realDotProduct π y ≤ Int.realDotProduct π x := by linarith
         exact lt_of_le_of_lt hy_le_x (mem_split_strip_iff.mp hx_strip).2
     exact ⟨E, hE_nonempty, hE_exposed, hE_strip⟩
   · by_cases hU_empty : U = ∅
@@ -475,11 +475,11 @@ lemma exists_exposedFace_subset_split_strip_of_not_mem_split_hull
       have hvalid : is_valid_inequality (primal_feasible_region A b) c ((π0 : ℝ) + 1) := by
         apply is_valid_inequality_iff.mpr
         intro y hyP
-        have hy_not_upper : ¬ (π0 : ℝ) + 1 ≤ split_dot π y := by
+        have hy_not_upper : ¬ (π0 : ℝ) + 1 ≤ Int.realDotProduct π y := by
           intro hyUpper
           have hyUpperMem : y ∈ U := (mem_split_branch_upper_iff).2 ⟨hyP, hyUpper⟩
           simp [U, hU_empty] at hyUpperMem
-        change split_dot π y ≤ (π0 : ℝ) + 1
+        change Int.realDotProduct π y ≤ (π0 : ℝ) + 1
         linarith
       have hDual_nonempty : Set.Nonempty (dual_feasible_region A c) := by
         refine
@@ -510,12 +510,12 @@ lemma exists_exposedFace_subset_split_strip_of_not_mem_split_hull
         rw [mem_split_strip_iff]
         constructor
         · have hx_le : c ⬝ᵥ x ≤ c ⬝ᵥ xStar := hGreatest.2 ⟨x, hxP, rfl⟩
-          change split_dot π x ≤ split_dot π xStar at hx_le
-          change split_dot π y = split_dot π xStar at hyEq
-          have hx_le_y : split_dot π x ≤ split_dot π y := by
+          change Int.realDotProduct π x ≤ Int.realDotProduct π xStar at hx_le
+          change Int.realDotProduct π y = Int.realDotProduct π xStar at hyEq
+          have hx_le_y : Int.realDotProduct π x ≤ Int.realDotProduct π y := by
             linarith
           exact lt_of_lt_of_le (mem_split_strip_iff.mp hx_strip).1 hx_le_y
-        · have hy_not_upper : ¬ (π0 : ℝ) + 1 ≤ split_dot π y := by
+        · have hy_not_upper : ¬ (π0 : ℝ) + 1 ≤ Int.realDotProduct π y := by
             intro hyUpper
             have hyUpperMem : y ∈ U := (mem_split_branch_upper_iff).2 ⟨hyP, hyUpper⟩
             simp [U, hU_empty] at hyUpperMem
@@ -659,13 +659,6 @@ theorem split_hull_ssubset_iff_exists_minimalFace_subset_split_strip
       have hxP : x ∈ P := (IsMinimalFaceOf.subset (𝕜 := ℝ) hF_min) hxF
       exact hx_not_splitHull (hEq.symm ▸ hxP)
 
-/-- The integer lattice in the coordinate space is the range of the componentwise cast. -/
-private theorem integerVectors_eq_castRange :
-    ℤ^n = Set.range (fun z : Fin n → ℤ ↦ Int.cast ∘ z) := by
-  ext x
-  simp only [mem_integerVectors_iff, Set.mem_range]
-  exact exists_congr fun _ ↦ eq_comm
-
 /-- The pure-integer split closure of a rational polyhedron is a proper subset if and only
 if the convex hull of its lattice points is a proper subset. -/
 theorem split_closure_ssubset_iff_integer_hull_ssubset
@@ -692,7 +685,7 @@ theorem split_closure_ssubset_iff_integer_hull_ssubset
       exact hSplitHull.2 hP_subset_splitHull
   · intro hIntegerHull
     have h_not_integral : ¬ is_integral P := by
-      rw [is_integral_iff, ← integerVectors_eq_castRange]
+      rw [is_integral_iff, ← IntegerVectors.Internal.eq_castRange]
       intro hEq
       have hP_subset_integerHull : P ⊆ convexHull ℝ (P ∩ ℤ^n) := by
         intro x hxP
@@ -729,8 +722,8 @@ theorem split_closure_ssubset_iff_integer_hull_ssubset
       refine Set.eq_empty_iff_forall_notMem.2 ?_
       intro y hyUpper
       rcases mem_split_branch_upper_iff.mp hyUpper with ⟨hyP, hyUpperBound⟩
-      have hy_le : split_dot c y ≤ z := by
-        simpa [split_dot] using! hGreatest.2 ⟨y, hyP, rfl⟩
+      have hy_le : Int.realDotProduct c y ≤ z := by
+        simpa [Int.realDotProduct] using! hGreatest.2 ⟨y, hyP, rfl⟩
       have hz_lt_upper : z < (Int.floor z : ℝ) + 1 := Int.lt_floor_add_one z
       linarith
     have hLowerConvex : Convex ℝ (split_branch_lower P c (Int.floor z)) :=
@@ -741,8 +734,8 @@ theorem split_closure_ssubset_iff_integer_hull_ssubset
     have hxStar_not_lower : xStar ∉ split_branch_lower P c (Int.floor z) := by
       intro hxLower
       rcases mem_split_branch_lower_iff.mp hxLower with ⟨_, hxLowerBound⟩
-      have hxStarVal : split_dot c xStar = z := by
-        simpa [split_dot] using! hxStarObj
+      have hxStarVal : Int.realDotProduct c xStar = z := by
+        simpa [Int.realDotProduct] using! hxStarObj
       linarith
     have hxStar_not_splitHull : xStar ∉ P^(c, Int.floor z) := by
       rw [hsplitHull_eq_lower]
@@ -763,7 +756,7 @@ theorem split_closure_ssubset_iff_not_is_integral
     (hP_rational : is_rational_polyhedron P) :
     P^split ⊂ P ↔ ¬ is_integral P := by
   rw [split_closure_ssubset_iff_integer_hull_ssubset P hP_rational, is_integral_iff,
-    ← integerVectors_eq_castRange, Set.ssubset_iff_subset_ne]
+    ← IntegerVectors.Internal.eq_castRange, Set.ssubset_iff_subset_ne]
   constructor
   · intro hss h_integral
     exact hss.2 h_integral.symm

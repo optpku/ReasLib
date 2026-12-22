@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Geometry.Neck
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem orientation_image_le (δ σ : ℝ) (hσ : σ ^ 2 = 1) :
     cylinderAxialImage (I := 𝓡 2) 0 σ hσ (bufferedCylinder δ) ≤ bufferedCylinder δ := by

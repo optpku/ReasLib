@@ -133,33 +133,6 @@ private theorem contractible_neighborhood_id_homotopic_basepoint_const
       {⟨underTopBasepoint (X i), hxV i⟩} := by
   exact hbase i
 
-/-- Each leg of the van Kampen cocone is the inclusion map on
-fundamental groups for the corresponding open-cover member. -/
-private theorem fundamental_group_cover_cocone_app_eq_map_inclusion
-    {X : Type u} [TopologicalSpace X]
-    {ι : Type v}
-    (O : ι → TopologicalSpace.Opens (TopCat.of X))
-    (x : X) (hx : ∀ i, x ∈ O i)
-    (i : TopologicalSpace.IsOpenCover.Index O) :
-    ((FundamentalGroup.openCoverCocone O x hx).ι.app i).hom =
-      FundamentalGroup.map (TopologicalSpace.Opens.inclusion' (O i)).hom ⟨x, hx i⟩ := by
-  exact (FundamentalGroup.mapOfEq_rfl
-    (f := (TopologicalSpace.Opens.inclusion' (O i)).hom) ⟨x, hx i⟩).symm
-
-/-- Each morphism in the van Kampen diagram is the induced
-map on fundamental groups for the corresponding inclusion between cover members. -/
-private theorem fundamental_group_cover_diagram_map_eq_map_of_inclusion
-    {X : Type u} [TopologicalSpace X]
-    {ι : Type v}
-    (O : ι → TopologicalSpace.Opens (TopCat.of X))
-    (x : X) (hx : ∀ i, x ∈ O i)
-    {i j : TopologicalSpace.IsOpenCover.Index O} (f : i ⟶ j) :
-    ((FundamentalGroup.openCoverDiagram O x hx).map f).hom =
-      FundamentalGroup.map (((TopologicalSpace.Opens.toTopCat (TopCat.of X)).map f.hom).hom)
-        ⟨x, hx i⟩ := by
-  exact (FundamentalGroup.mapOfEq_rfl
-    (f := ((TopologicalSpace.Opens.toTopCat (TopCat.of X)).map f.hom).hom) ⟨x, hx i⟩).symm
-
 /-- A family of summand opens containing every wedge basepoint
 descends to an ambient open subset of the wedge with the prescribed pullbacks. -/
 private theorem wide_pushout_open_of_compatible_pullbacks
@@ -477,7 +450,7 @@ private theorem wedge_star_cover_inf_none
         change (((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV none) ∧
             ((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV none)) ↔
           ((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV none)
-        simpa [mem_wedge_star_cover_none_pullback_iff]
+        simp [mem_wedge_star_cover_none_pullback_iff]
     | some i =>
         by_cases hji : j = i
         · subst j
@@ -537,7 +510,7 @@ private theorem wedge_star_cover_inf_some_same
       change (((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV (some i)) ∧
           ((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV (some i))) ↔
         ((Sigma.ι X j).right y ∈ wedge_star_cover X V hxV (some i))
-      simpa [mem_wedge_star_cover_some_ne_pullback_iff X V hxV hji y]
+      simp [mem_wedge_star_cover_some_ne_pullback_iff X V hxV hji y]
 
 /-- Intersecting two distinct starred summands collapses to the
 common core. -/
@@ -640,15 +613,14 @@ private theorem wedge_star_cover_closed_under_nonempty_finite_intersections
                 by_cases hij : i = j
                 · refine ⟨some i, ?_⟩
                   rw [hinsert, ho]
-                  simpa [hij] using wedge_star_cover_inf_some_same X V hxV i
+                  simp [hij]
                 · refine ⟨none, ?_⟩
                   rw [hinsert, ho]
                   simpa using wedge_star_cover_inf_some_ne X V hxV hij
       · have hsEmpty : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hs
         subst hsEmpty
         refine ⟨a, ?_⟩
-        simpa using
-          (Finset.inf'_singleton (f := wedge_star_cover X V hxV) (b := a))
+        simp
 
 /-- The `Option ι` star family really covers the whole wedge. -/
 private theorem wedge_star_cover_isOpenCover
@@ -691,7 +663,7 @@ private theorem wedge_star_cover_isOpenCover
             change y ∈ (TopologicalSpace.Opens.map ((∐ X).hom)).obj
               (wedge_star_cover X V hxV none)
             rw [wedge_star_cover_head_pullback X V hxV none]
-            simpa using hyTop
+            simp
           simpa [c] using! hy'
         change (c.ι.app none) y ∈ iSup (wedge_star_cover X V hxV)
         exact (TopologicalSpace.Opens.mem_iSup).2 ⟨none, hy⟩
@@ -722,7 +694,7 @@ private theorem wedge_head_eq_basepoint
       rfl
     have := congrArg (TopCat.terminalIsoPUnit.inv : PUnit → ⊤_ TopCat.{u}) hunit
     simpa using this
-  simpa [underTopBasepoint, hu]
+  simp [underTopBasepoint, hu]
 
 /-- The wedge basepoint belongs to every star-cover member. -/
 private theorem wedge_star_cover_basepoint_mem
@@ -746,7 +718,7 @@ private theorem under_hom_eq_basepoint
       cases TopCat.terminalIsoPUnit.hom u
       rfl
     simpa using congrArg (TopCat.terminalIsoPUnit.inv : PUnit → ⊤_ TopCat.{u}) hunit
-  simpa [underTopBasepoint, hu]
+  simp [underTopBasepoint, hu]
 
 /-- The wedge basepoint viewed as a point of any star member. -/
 private noncomputable def wedge_star_cover_basepoint
@@ -1361,7 +1333,8 @@ private noncomputable def open_subtype_wide_pushout_is_colimit_type
             open_subtype_wide_pushout_extension_branch X W U hhead hsummand s j y.1 at hfac
         change Φ ((Sigma.ι X j).right y.1) = s.ι.app (some j) y
         refine hfac.trans ?_
-        rw [open_subtype_wide_pushout_extension_branch, dite_eq_left y.2] <;> rfl
+        rw [open_subtype_wide_pushout_extension_branch, dite_eq_left y.2]
+        rfl
   refine ⟨TypeCat.ofHom desc, hdescFac, ?_⟩
   intro m hm
   -- Uniqueness is now the map-ext principle for functions out of `W`.
@@ -1604,7 +1577,7 @@ private noncomputable def pathspace_map_homotopy_rel
     -- At the fixed point, the descended path family is literally the constant path at `y₀`.
     change d a t = f₀ a
     have hconst : d a t = y₀ := by
-      simpa [hdconst]
+      simp [hdconst]
     exact hconst.trans hf₀.symm
 
 /-- The distinguished branch basepoint maps to the subtype
@@ -1703,7 +1676,7 @@ private noncomputable def open_subtype_wide_pushout_desc_homotopy_rel
             congrArg (fun m : TopCat.of (U j) ⟶ TopCat.of (C(I, Y)) ↦ m y 0)
               (hcolim.fac S (some j))
           have hbranch₀ : homotopyRel_pathspace_map (H j) y 0 = f₀branch j y := by
-            simpa [homotopyRel_pathspace_map_apply] using (H j).apply_zero y
+            simp [homotopyRel_pathspace_map_apply]
           have htarget :
               f₀branch j y = f₀ (open_subtype_wide_pushout_branch_leg X W U hsummand j y) := by
             simpa using (congrArg (fun g : C(U j, Y) => g y) (hf₀branch j)).symm
@@ -1729,7 +1702,7 @@ private noncomputable def open_subtype_wide_pushout_desc_homotopy_rel
             congrArg (fun m : TopCat.of (U j) ⟶ TopCat.of (C(I, Y)) ↦ m y 1)
               (hcolim.fac S (some j))
           have hbranch₁ : homotopyRel_pathspace_map (H j) y 1 = f₁branch j y := by
-            simpa [homotopyRel_pathspace_map_apply] using (H j).apply_one y
+            simp [homotopyRel_pathspace_map_apply]
           have htarget :
               f₁branch j y = f₁ (open_subtype_wide_pushout_branch_leg X W U hsummand j y) := by
             simpa using (congrArg (fun g : C(U j, Y) => g y) (hf₁branch j)).symm
@@ -1783,7 +1756,7 @@ private theorem wedge_star_member_forward_branch_fun_continuous
   · subst j
     -- On the distinguished branch, the forward map is just the subtype projection.
     unfold wedge_star_member_forward_branch_fun
-    simp only [dite_eq_left rfl]
+    simp only
     exact continuous_subtype_val
   · -- Away from the distinguished branch, the forward map is constant at the basepoint.
     unfold wedge_star_member_forward_branch_fun
@@ -2049,7 +2022,7 @@ private theorem wedge_star_member_forward_map_comp_some_ne_leg
   ext z
   let zU : U j := by
     refine ⟨z.1, ?_⟩
-    simpa [U, wedge_star_some_family, hji] using z.2
+    simp [U, wedge_star_some_family, hji]
   have hfac :=
     congrArg
       (fun m : TopCat.of (U j) ⟶ (X i).right ↦ m zU)

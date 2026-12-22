@@ -47,11 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private lemma termResidual_vecTail_cons {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
-    Matrix.vecTail (Fin.cons a w) = w := by
-  funext j
-  simp [Matrix.vecTail, Fin.cons_succ]
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma termResidual_toModel_sum {s : ℕ} (b : M) {ι : Type*} (fs : Finset ι)
@@ -88,72 +83,6 @@ private lemma termResidual_model_slot1_linear {s : ℕ} {ι : Type*} (fs : Finse
       ((continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (s + 1 + 1) => E) ℝ) T a)
       c f rest]
   exact Finset.sum_congr rfl fun j _ => by rw [hcur]
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma termResidual_orthoFrame_expansion (g₀ : SmoothRiemannianMetric I M) (b : M)
-    (u : TangentSpace I b) :
-    u = ∑ i : Fin (Module.finrank ℝ E),
-      g₀.inner b u (smoothOrthoFrame (I := I) g₀ b i b) •
-        smoothOrthoFrame (I := I) g₀ b i b := by
-  classical
-  have horth : ∀ a c : Fin (Module.finrank ℝ E),
-      g₀.inner b (smoothOrthoFrame (I := I) g₀ b a b)
-        (smoothOrthoFrame (I := I) g₀ b c b) = if a = c then 1 else 0 :=
-    fun a c => smoothOrthoFrame_orthonormal_at_center (I := I) g₀ b a c
-  have he_li : LinearIndependent ℝ (fun i => smoothOrthoFrame (I := I) g₀ b i b) := by
-    rw [linearIndependent_iff']
-    intro fs c hsum k hk_mem
-    have h_zero : g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)
-        (∑ j ∈ fs, c j • smoothOrthoFrame (I := I) g₀ b j b) = 0 := by
-      rw [hsum]; simp
-    rw [map_sum] at h_zero
-    have h_pull : ∀ j ∈ fs, g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)
-        (c j • smoothOrthoFrame (I := I) g₀ b j b) =
-        c j * (if k = j then (1 : ℝ) else 0) := by
-      intro j _
-      rw [(g₀.inner b (smoothOrthoFrame (I := I) g₀ b k b)).map_smul (c j),
-        smul_eq_mul, horth k j]
-    rw [Finset.sum_congr rfl h_pull, Finset.sum_eq_single_of_mem k hk_mem] at h_zero
-    · rwa [ite_eq_left rfl, mul_one] at h_zero
-    · intro j _ hjk
-      rw [ite_eq_right (fun h => hjk h.symm), mul_zero]
-  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ E :=
-    Fintype.card_fin _
-  set bse := basisOfLinearIndependentOfCardEqFinrank he_li hcard with hbse_def
-  have hbse : ∀ i, bse i = smoothOrthoFrame (I := I) g₀ b i b :=
-    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i
-  have hcoeff : ∀ j : Fin (Module.finrank ℝ E),
-      g₀.inner b u (smoothOrthoFrame (I := I) g₀ b j b) = bse.repr u j := by
-    intro j
-    rw [g₀.symm b u (smoothOrthoFrame (I := I) g₀ b j b)]
-    conv_lhs => rw [← bse.sum_repr u]
-    rw [map_sum]
-    rw [Finset.sum_congr rfl (fun i (_ : i ∈ Finset.univ) => by
-      rw [(g₀.inner b (smoothOrthoFrame (I := I) g₀ b j b)).map_smul (bse.repr u i),
-        smul_eq_mul, hbse i, horth j i])]
-    rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j)]
-    · rw [ite_eq_left rfl, mul_one]
-    · intro i _ hij
-      rw [ite_eq_right (fun h => hij h.symm), mul_zero]
-  calc u = ∑ i : Fin (Module.finrank ℝ E), bse.repr u i • bse i := (bse.sum_repr u).symm
-    _ = ∑ i : Fin (Module.finrank ℝ E),
-        g₀.inner b u (smoothOrthoFrame (I := I) g₀ b i b) •
-          smoothOrthoFrame (I := I) g₀ b i b := by
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [hcoeff i, hbse i]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma termResidual_toModel_contract_covariant (s : ℕ) (b : M) (v : TangentSpace I b)
-    (A : TensorRSSpace 0 (s + 1) I b) (D : Tensor0SSpace 0 I b) (m : Fin s → E) :
-    Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace s I b from
-          Tensor0SBundle.contractCovariant 0 s b v A) D) m =
-      Tensor0SSpace.toModel
-        ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (s + 1) I b from A) D)
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b v) m) :=
-  rfl
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetric I M)
@@ -233,7 +162,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
     fun a c => metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ b a c
   have hexp : ∀ v : TangentSpace I b,
       v = ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) • e j :=
-    fun v => termResidual_orthoFrame_expansion (I := I) (M := M) g₀ b v
+    fun v => Geometry.Connection.smoothOrthoFrame_sum_inner_right (I := I) (M := M) g₀ b v
   have hexpM : ∀ v : TangentSpace I b,
       tangentSpaceModelContinuousLinearEquiv (I := I) b v =
         ∑ j : Fin (Module.finrank ℝ E), g₀.inner b v (e j) •
@@ -343,7 +272,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   set ei : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b with hei
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set Λf := metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛf
-  rw [termResidual_toModel_contract_covariant (I := I) (M := M) 2 b ei _ D m]
+  rw [Elliptic.Internal.contract_toModel_apply (I := I) (M := M) 2 b ei _ D m]
   have hderiv := tensorCovDerivAt_operatorFieldComposition_eq g₀ 0 (2 + 1) (2 + 1)
     (slotInsertEndoCc (I := I) (M := M) g₀ 2 Λf) Du b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)

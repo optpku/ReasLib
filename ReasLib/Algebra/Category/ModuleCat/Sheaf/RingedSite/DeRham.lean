@@ -8,7 +8,9 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.DeRham
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.CommRing
+public import ReasLib.RingTheory.Kaehler.DeRham.Map
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.SheafificationBaseChange
 
 /-!

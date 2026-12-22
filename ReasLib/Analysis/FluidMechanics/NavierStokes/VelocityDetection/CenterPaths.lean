@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/CenterPaths.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Algebra.Order.Ring.Abs
 import ReasLib.Analysis.FluidMechanics.NavierStokes.VelocityDetection.TranslationGates
 
 namespace OAI
@@ -70,17 +71,10 @@ theorem center_third_slot {a T S S' σ t : ℝ} (k l : ℕ)
   have h1 : theta a T 1 t = 1 := ramp_one (by norm_num only [Nat.cast_ofNat, Nat.cast_zero]; linarith)
   simp [center, h1]
 
-theorem nat_gap {k l : ℕ} (hkl : k ≠ l) : (1 : ℝ) ≤ |(k : ℝ) - l| := by
-  rcases lt_or_gt_of_ne hkl with h | h
-  · have h' : (k : ℝ) + 1 ≤ l := by exact_mod_cast Nat.succ_le_of_lt h
-    exact le_abs.mpr (Or.inr (by linarith))
-  · have h' : (l : ℝ) + 1 ≤ k := by exact_mod_cast Nat.succ_le_of_lt h
-    exact le_abs.mpr (Or.inl (by linarith))
-
 theorem scaled_nat_gap {S : ℝ} (hS : 0 ≤ S) {k l : ℕ} (hkl : k ≠ l) :
     S ≤ |S * k - S * l| := by
   rw [← mul_sub, abs_mul, abs_of_nonneg hS]
-  simpa using mul_le_mul_of_nonneg_left (nat_gap hkl) hS
+  simpa using mul_le_mul_of_nonneg_left (Nat.one_le_abs_cast_sub_cast hkl) hS
 
 theorem separated {S S' : ℝ} (hS : 0 ≤ S) (hSS : S ≤ S')
     (a T σ τ t : ℝ) {k l k' l' : ℕ} (hkl : k ≠ l) (hkl' : k' ≠ l') :

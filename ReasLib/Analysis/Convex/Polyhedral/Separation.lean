@@ -12,9 +12,9 @@ public import ReasLib.Analysis.Convex.Polyhedral.FiniteGeneration
 public import ReasLib.Analysis.Convex.SupportFunction.Separation
 
 import ReasLib.Analysis.AffineSpace.Hyperplane
-import ReasLib.Analysis.AffineSpace.Matrix
 import ReasLib.Analysis.Convex.Cone.Separation
 import ReasLib.Analysis.Convex.MixedHull.Directions
+import ReasLib.Analysis.Convex.Polyhedral.AffineSubspace
 import ReasLib.Analysis.Convex.Polyhedral.ConeHull
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateFaces
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
@@ -59,7 +59,7 @@ lemma exists_properSeparation_not_subset_right_of_no_contains_right
     have hxC₁ : x ∈ C₁ := intrinsicInterior_subset hxriC₁
     have hxInter : x ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hxC₁, hxriC₂⟩
     have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-      simpa [hleftRiEmpty] using hxInter
+      simp [hleftRiEmpty] at hxInter
     exact hxEmpty.elim
   have hSepExists : ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ := by
     exact
@@ -110,7 +110,7 @@ private lemma exists_mem_ri_not_mem_left
     intro hxRC₁
     have hxInter : xR ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hxRC₁, hxRri⟩
     have hxEmpty : xR ∈ (∅ : Set (Fin n → ℝ)) := by
-      simpa [hleftRiEmpty] using hxInter
+      simp [hleftRiEmpty] at hxInter
     exact hxEmpty.elim
   exact ⟨xR, hxRri, hxRnotC₁⟩
 
@@ -161,7 +161,7 @@ private lemma exists_proper_not_subset_right_of_strong
         have hyEq : yC₂ ⬝ᵥ b = β := by
           simpa [hHdef] using hyH
         have hyGt : β < yC₂ ⬝ᵥ b := hC₂ThickGt hyC₂Thick
-        exact (lt_irrefl β) (by simpa [hyEq] using hyGt)
+        exact (lt_irrefl β) (by simp [hyEq] at hyGt)
       exact ⟨H, ⟨hSep, by
         intro hBoth
         exact hC₂notSubsetH hBoth.2⟩, hC₂notSubsetH⟩
@@ -187,7 +187,7 @@ private lemma exists_proper_not_subset_right_of_strong
         have hyEq : yC₂ ⬝ᵥ b = β := by
           simpa [hHdef] using hyH
         have hyLt : yC₂ ⬝ᵥ b < β := hC₂ThickLt hyC₂Thick
-        exact (lt_irrefl β) (by simpa [hyEq] using hyLt)
+        exact (lt_irrefl β) (by simp [hyEq] at hyLt)
       exact ⟨H, ⟨hSep, by
         intro hBoth
         exact hC₂notSubsetH hBoth.2⟩, hC₂notSubsetH⟩
@@ -213,7 +213,7 @@ private lemma disjoint_inter_ri_of_left_disjoint
   have hxC₁ : x ∈ C₁ := hxInter.1
   have hxLeftRi : x ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hxC₁, hxri⟩
   have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-    simpa [hleftRiEmpty] using hxLeftRi
+    simp [hleftRiEmpty] at hxLeftRi
   exact hxEmpty.elim
 
 /-- If `C₁` lies in the closed half-space
@@ -277,7 +277,7 @@ private lemma polyhedral_level_of_ge
       _ = a * β + c * β := by
         simp [hxEq, hyEq]
       _ = (a + c) * β := by ring
-      _ = β := by simpa [hac]
+      _ = β := by simp [hac]
   exact
     polyhedralConvexSet_face (n := n)
       (C := C₁) (F := C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b = β}) hC₁poly hFace hFconv
@@ -309,7 +309,7 @@ private lemma exists_oriented_separator_on_affineSpan
     have hxD : x ∈ D := intrinsicInterior_subset hxriD
     have hxInter : x ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hxD.1, hxriC₂⟩
     have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-      simpa [hleftRiEmpty] using hxInter
+      simp [hleftRiEmpty] at hxInter
     exact hxEmpty.elim
   rcases
       (exists_hyperplaneSeparatesProperly_iff_disjoint_intrinsicInterior
@@ -333,50 +333,10 @@ private lemma exists_oriented_separator_on_affineSpan
     have hyRne : yR ⬝ᵥ c ≠ γ := by
       intro hyReq
       apply hyRnotH
-      simpa [hHdef, hyReq]
+      simp [hHdef, hyReq]
     have hyRle : yR ⬝ᵥ c ≤ γ := hC₂le yR hyRC₂
     exact ⟨yR, hyRC₂, lt_of_le_of_ne hyRle hyRne⟩
   exact ⟨c, γ, hc0, hC₂le, hyRstrict, by simpa [D] using hDge⟩
-
-/-- Affine subsets of `ℝ^n` are polyhedral convex sets. -/
-private lemma polyhedral_of_affineSet
-    {n : ℕ} {M : Set (Fin n → ℝ)}
-    (hMaff : IsAffineSet n M) :
-    IsPolyhedralConvexSet n M := by
-  rcases (affineSet_iff_eq_mulVec (m := 0) (n := n) (b := (0 : Fin 0 → ℝ)) (B := 0)).2
-      M hMaff with
-    ⟨m, b, B, hMrepr⟩
-  have hFiberEq :
-      {x : Fin n → ℝ | B.mulVec x = b} =
-        {x : Fin n → ℝ | ∀ i : Fin m, x ⬝ᵥ B i = b i} := by
-    ext x
-    constructor
-    · intro hx i
-      have hxi := congrArg (fun f : Fin m → ℝ => f i) hx
-      simpa [Matrix.mulVec, dotProduct_comm] using hxi
-    · intro hx
-      ext i
-      simpa [Matrix.mulVec, dotProduct_comm] using hx i
-  have hFiberPoly :
-      IsPolyhedralConvexSet n {x : Fin n → ℝ | B.mulVec x = b} := by
-    have hEqPoly :
-        IsPolyhedralConvexSet n {x : Fin n → ℝ | ∀ i : Fin m, x ⬝ᵥ B i = b i} := by
-      simpa using
-        (polyhedralConvexSet_solutionSet_linearEq_and_inequalities
-          n m 0 (fun i : Fin m => B i) b
-          (fun j : Fin 0 => (0 : Fin n → ℝ)) (fun j : Fin 0 => (0 : ℝ)))
-    simpa [hFiberEq] using hEqPoly
-  simpa [hMrepr] using hFiberPoly
-
-/-- The affine span of any subset of `ℝ^n` is polyhedral convex. -/
-private lemma polyhedral_affineSpan
-    {n : ℕ} (C : Set (Fin n → ℝ)) :
-    IsPolyhedralConvexSet n (affineSpan ℝ C : Set (Fin n → ℝ)) := by
-  exact
-    polyhedral_of_affineSet
-      (n := n)
-      ((isAffineSet_iff_affineSubspace n (affineSpan ℝ C : Set (Fin n → ℝ))).2
-        ⟨affineSpan ℝ C, rfl⟩)
 
 /-- A nonempty polyhedral set disjoint from the affine span of a nonempty right set
 admits a proper separator from the right set that misses some right point. -/
@@ -388,7 +348,7 @@ private lemma exists_separator_of_disjoint_affineSpan
     ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H := by
   let A : Set (Fin n → ℝ) := (affineSpan ℝ C₂ : Set (Fin n → ℝ))
   have hApoly : IsPolyhedralConvexSet n A := by
-    simpa [A] using polyhedral_affineSpan (n := n) C₂
+    simpa [A] using isPolyhedralConvexSet_affineSpan (n := n) C₂
   have hAne : A.Nonempty := by
     simpa [A] using (affineSpan_nonempty (k := ℝ) (s := C₂)).2 hC₂ne
   have hC₁disjA : Disjoint C₁ A := by
@@ -480,7 +440,7 @@ private lemma exists_oriented_face_point_separator
   have hx0ne : x0 ⬝ᵥ c ≠ γ := by
     intro hxEq
     apply hx0notHs
-    simpa [hHsdef, hxEq]
+    simp [hHsdef, hxEq]
   have hx0lt : x0 ⬝ᵥ c < γ := lt_of_le_of_ne hx0le hx0ne
   exact ⟨c, γ, hc0, hFace_ge, hx0lt⟩
 
@@ -551,7 +511,7 @@ private lemma ray_mem_halfspace_of_boundary_and_pos
         _ = m0 ⬝ᵥ a + t0 * (v ⬝ᵥ a) := by
           simp [smul_dotProduct]
         _ = t0 * (v ⬝ᵥ a) := by
-          simpa [hm0zero]
+          simp [hm0zero]
     have hmulLe : t0 * (v ⬝ᵥ a) ≤ 0 := by
       simpa [hyEq] using hyLe
     nlinarith
@@ -564,7 +524,7 @@ private lemma ray_mem_halfspace_of_boundary_and_pos
       _ = m ⬝ᵥ a + t * (v ⬝ᵥ a) := by
         simp [smul_dotProduct]
       _ = t * (v ⬝ᵥ a) := by
-        simpa [hmzero]
+        simp [hmzero]
   nlinarith [hxEq, hvLe, ht]
 
 /-- If a homogeneous closed half-space has every base point on its boundary and
@@ -607,7 +567,7 @@ private lemma ray_mem_level_halfspace_of_boundary_and_pos
           simp [add_dotProduct]
         _ = m0 ⬝ᵥ a + t0 * (v ⬝ᵥ a) := by
           simp [smul_dotProduct]
-        _ = γ + t0 * (v ⬝ᵥ a) := by simpa [hm0level]
+        _ = γ + t0 * (v ⬝ᵥ a) := by simp [hm0level]
     have hmulLe : t0 * (v ⬝ᵥ a) ≤ 0 := by
       have : γ + t0 * (v ⬝ᵥ a) ≤ γ := by simpa [hyEq] using hyLe
       linarith
@@ -620,7 +580,7 @@ private lemma ray_mem_level_halfspace_of_boundary_and_pos
         simp [add_dotProduct]
       _ = m ⬝ᵥ a + t * (v ⬝ᵥ a) := by
         simp [smul_dotProduct]
-      _ = γ + t * (v ⬝ᵥ a) := by simpa [hmlevel]
+      _ = γ + t * (v ⬝ᵥ a) := by simp [hmlevel]
   have htvLe : t * (v ⬝ᵥ a) ≤ 0 := by nlinarith [hvLe, ht]
   linarith [hxEq, htvLe]
 
@@ -660,7 +620,7 @@ private lemma exists_level_ray_decomposition
               simp [sub_eq_add_neg, add_dotProduct]
       _ = x ⬝ᵥ b - (x ⬝ᵥ b) * (v ⬝ᵥ b) := by
             simp [smul_dotProduct]
-      _ = x ⬝ᵥ b - (x ⬝ᵥ b) * 1 := by simpa [hv]
+      _ = x ⬝ᵥ b - (x ⬝ᵥ b) * 1 := by simp [hv]
       _ = 0 := by ring
   · abel
 
@@ -712,7 +672,7 @@ private lemma closed_half_eq_nonneg_rays
       have hmEq : m = z - t • u := by
         calc
           m = m + t • u - t • u := by abel
-          _ = z - t • u := by simpa [hzEq]
+          _ = z - t • u := by simp [hzEq]
       rw [hmEq]
       exact A.sub_mem hzA (A.smul_mem t huA)
     have hmLevelC : m ⬝ᵥ c = 0 := by
@@ -773,7 +733,7 @@ private lemma strict_half_eq_pos_rays
       have hmEq : m = z - t • u := by
         calc
           m = m + t • u - t • u := by abel
-          _ = z - t • u := by simpa [hzEq]
+          _ = z - t • u := by simp [hzEq]
       rw [hmEq]
       exact A.sub_mem hzA (A.smul_mem t huA)
     have hmLevelC : m ⬝ᵥ c = 0 := by
@@ -1024,7 +984,7 @@ private lemma add_preimage_translate
       simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hmM
     · calc
         k + (m - mBase) = (k + m) - mBase := by abel
-        _ = (z + mBase) - mBase := by simpa [hzEq]
+        _ = (z + mBase) - mBase := by simp [hzEq]
         _ = z := by abel
   · intro hz
     rcases hz with ⟨k, hkK, m, hmShift, hzEq⟩
@@ -1032,7 +992,7 @@ private lemma add_preimage_translate
     · simpa using hmShift
     · calc
         k + (m + mBase) = (k + m) + mBase := by abel
-        _ = z + mBase := by simpa [hzEq]
+        _ = z + mBase := by simp [hzEq]
 
 /-- Subtracting a boundary direction (zero `u`-level and zero `v`-level) preserves
 membership in the strict translated half `{x | x ⬝ᵥ u = 0 ∧ x ⬝ᵥ v < 0}`. -/
@@ -1045,11 +1005,11 @@ private lemma sub_mem_zero_and_strict_levels
   · calc
       (x - m) ⬝ᵥ u = x ⬝ᵥ u - m ⬝ᵥ u := by
         simp [sub_eq_add_neg, add_dotProduct]
-      _ = 0 := by simpa [hx.1, hm.1]
+      _ = 0 := by simp [hx.1, hm.1]
   · calc
       (x - m) ⬝ᵥ v = x ⬝ᵥ v - m ⬝ᵥ v := by
         simp [sub_eq_add_neg, add_dotProduct]
-      _ = x ⬝ᵥ v := by simpa [hm.2]
+      _ = x ⬝ᵥ v := by simp [hm.2]
       _ < 0 := hx.2
 
 /-- If `0 ∈ C`, `Ri` is stable under positive rescaling, and `C` is disjoint from `Ri`,
@@ -1228,7 +1188,7 @@ private lemma disjoint_shifted_cone_of_boundary_face
         calc
           (z + mBase) ⬝ᵥ b0 = z ⬝ᵥ b0 + mBase ⬝ᵥ b0 := by
             simp [add_dotProduct]
-          _ = β0 := by simpa [hzb0, hmBaseb0]
+          _ = β0 := by simp [hzb0, hmBaseb0]
       have hzmc_ge : γ ≤ (z + mBase) ⬝ᵥ c := hFace_ge (z + mBase) hFaceMem
       have hzc_ge : 0 ≤ z ⬝ᵥ c := by
         calc
@@ -1274,7 +1234,7 @@ private lemma disjoint_shifted_cone_of_boundary_face
             (zFace + t • k + mBase) ⬝ᵥ b0
                 = zFace ⬝ᵥ b0 + t * (k ⬝ᵥ b0) + mBase ⬝ᵥ b0 := by
                     simp [add_dotProduct, smul_dotProduct]
-            _ = β0 := by simpa [hzFaceb0, hkb0, hmBaseb0]
+            _ = β0 := by simp [hzFaceb0, hkb0, hmBaseb0]
         have hzStepFace :
             zFace + t • k + mBase ∈ (C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0}) :=
           ⟨hzStepC₁, hzStepb0⟩
@@ -1324,7 +1284,7 @@ private lemma level_eq_of_reflective_subset_halfspace
         ((2 : ℝ) • m0 - m) ⬝ᵥ a
             = (2 : ℝ) * (m0 ⬝ᵥ a) - m ⬝ᵥ a := by
                 simp [sub_eq_add_neg, add_dotProduct, smul_dotProduct]
-        _ = (2 : ℝ) * β - m ⬝ᵥ a := by simpa [hm0Boundary]
+        _ = (2 : ℝ) * β - m ⬝ᵥ a := by simp [hm0Boundary]
     have hcalc : (2 : ℝ) * β - m ⬝ᵥ a ≤ β := by
       simpa [hreflectEq] using hreflectLe
     linarith
@@ -1344,14 +1304,14 @@ private lemma affine_combo_mem_inter_level
           = m1 ⬝ᵥ u + t * ((m2 - m1) ⬝ᵥ u) := by
               simp [add_dotProduct, smul_dotProduct]
       _ = α + t * (α - α) := by
-            simpa [sub_eq_add_neg, add_dotProduct, hm1.1, hm2.1]
+            simp [sub_eq_add_neg, add_dotProduct, hm1.1, hm2.1]
       _ = α := by ring
   · calc
       (m1 + t • (m2 - m1)) ⬝ᵥ v
           = m1 ⬝ᵥ v + t * ((m2 - m1) ⬝ᵥ v) := by
               simp [add_dotProduct, smul_dotProduct]
       _ = β + t * (β - β) := by
-            simpa [sub_eq_add_neg, add_dotProduct, hm1.2, hm2.2]
+            simp [sub_eq_add_neg, add_dotProduct, hm1.2, hm2.2]
       _ = β := by ring
 
 /-- From two right points on opposite sides of the level `x ⬝ᵥ c = γ`, construct the
@@ -1497,7 +1457,7 @@ private lemma exists_positive_tilt
       intro x hxC₁ hxL
       have hxFace : x ∈ C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0} := ⟨hxC₁, hxL⟩
       have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-        simpa [hFempty] using hxFace
+        simp [hFempty] at hxFace
       exact hxEmpty.elim
     have hStrongC₁L : ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ L := by
       exact
@@ -1876,7 +1836,7 @@ private lemma exists_separator_of_meets_affineSpan
   let C₂closed : Set (Fin n → ℝ) :=
     {x : Fin n → ℝ | x ∈ (A : Set (Fin n → ℝ)) ∧ x ⬝ᵥ c ≤ γ}
   have hApoly : IsPolyhedralConvexSet n (A : Set (Fin n → ℝ)) := by
-    simpa [A] using polyhedral_affineSpan (n := n) C₂
+    simpa [A] using isPolyhedralConvexSet_affineSpan (n := n) C₂
   have hHalfPoly : IsPolyhedralConvexSet n {x : Fin n → ℝ | x ⬝ᵥ c ≤ γ} := by
     let b : Fin 1 → Fin n → ℝ := fun _ => c
     let β : Fin 1 → ℝ := fun _ => γ
@@ -1915,7 +1875,7 @@ private lemma exists_separator_of_meets_affineSpan
       intro x hxC₁ hxC₂closed
       have hxInter : x ∈ C₁ ∩ C₂closed := ⟨hxC₁, hxC₂closed⟩
       have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-        simpa [hClosedInter] using hxInter
+        simp [hClosedInter] at hxInter
       exact hxEmpty.elim
     have hStrongC₁C₂closed :
         ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ C₂closed := by
@@ -2082,7 +2042,7 @@ private lemma exists_separator_of_meets_affineSpan
       · simp
     have hC1primeNe : C1prime.Nonempty := by
       refine ⟨0, ?_⟩
-      exact ⟨0, h0K, 0, h0Mshift, by simp [C1prime]⟩
+      exact ⟨0, h0K, 0, h0Mshift, by simp⟩
     have hMeetImpliesContainsAll :
         ∀ {a : Fin n → ℝ},
           a ≠ 0 →
@@ -2096,12 +2056,12 @@ private lemma exists_separator_of_meets_affineSpan
         rcases hm with ⟨hmDir, hmcEq⟩
         constructor
         · exact A.direction.neg_mem hmDir
-        · simp [dotProduct_neg, hmcEq]
+        · simp [hmcEq]
       have hMshiftSub :
           Mshift ⊆ {x : Fin n → ℝ | x ⬝ᵥ a ≤ 0} := by
         intro m hmM
         have hmPrime : m ∈ C1prime := by
-          exact ⟨0, h0K, m, hmM, by simp [C1prime]⟩
+          exact ⟨0, h0K, m, hmM, by simp⟩
         exact hC1primeSub hmPrime
       have hBoundaryEq :
           ∀ m : Fin n → ℝ, m ∈ Mshift → m ⬝ᵥ a = 0 :=
@@ -2133,12 +2093,12 @@ private lemma exists_separator_of_meets_affineSpan
       rcases hm with ⟨hmDir, hmcEq⟩
       constructor
       · exact A.direction.neg_mem hmDir
-      · simp [dotProduct_neg, hmcEq]
+      · simp [hmcEq]
     have hMshiftSubA :
         Mshift ⊆ {x : Fin n → ℝ | x ⬝ᵥ a ≤ 0} := by
       intro m hmM
       have hmPrime : m ∈ C1prime := by
-        exact ⟨0, h0K, m, hmM, by simp [C1prime]⟩
+        exact ⟨0, h0K, m, hmM, by simp⟩
       exact hC1primeSub hmPrime
     have hBoundaryZeroMshift :
         ∀ m : Fin n → ℝ, m ∈ Mshift → m ⬝ᵥ a = 0 :=
@@ -2150,13 +2110,12 @@ private lemma exists_separator_of_meets_affineSpan
       intro x hxC₁
       have hxShift : x - mBase ∈ Cshift := by
         dsimp [Cshift]
-        change (x - mBase) + mBase ∈ C₁
         simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using hxC₁
       have hxConv : x - mBase ∈ insert 0 (ConvexCone.hull ℝ Cshift : Set (Fin n → ℝ)) := by
         exact Set.mem_insert_of_mem _ (ConvexCone.subset_hull hxShift)
       have hxK : x - mBase ∈ K := subset_closure hxConv
       have hxPrime : x - mBase ∈ C1prime := by
-        exact ⟨x - mBase, hxK, 0, h0Mshift, by simp [C1prime]⟩
+        exact ⟨x - mBase, hxK, 0, h0Mshift, by simp⟩
       have hxLe0 : (x - mBase) ⬝ᵥ a ≤ 0 := hC1primeSub hxPrime
       calc
         x ⬝ᵥ a = (x - mBase) ⬝ᵥ a + mBase ⬝ᵥ a := by
@@ -2308,7 +2267,7 @@ private lemma exists_global_oriented_data_of_face
       have hyRne : yR ⬝ᵥ cτ ≠ γτ := by
         intro hyReq
         apply hyRnotH
-        simpa [hHdef, hyReq]
+        simp [hHdef, hyReq]
       have hyRle : yR ⬝ᵥ cτ ≤ γτ := hC₂leτ yR hyRC₂
       exact ⟨yR, hyRC₂, lt_of_le_of_ne hyRle hyRne⟩
     exact ⟨cτ, γτ, hcτ0, hC₂leτ, hyRstrictτ, hC₁geτ⟩
@@ -2329,14 +2288,14 @@ private lemma exists_global_oriented_data_of_face
         have hycLe : y ⬝ᵥ c ≤ γ := hC₂_le y hyC₂
         calc
           y ⬝ᵥ (b0 + ε • c) = y ⬝ᵥ b0 + ε * (y ⬝ᵥ c) := by
-            simp [add_dotProduct, smul_dotProduct]
+            simp
           _ ≤ β0 + ε * γ := by
             nlinarith [hyb0, hycLe, hεpos]
       · refine ⟨xR, hxRC₂, ?_⟩
         have hxRb0 : xR ⬝ᵥ b0 = β0 := hC₂eqLevel0 hxRC₂
         calc
           xR ⬝ᵥ (b0 + ε • c) = xR ⬝ᵥ b0 + ε * (xR ⬝ᵥ c) := by
-            simp [add_dotProduct, smul_dotProduct]
+            simp
           _ < β0 + ε * γ := by
             nlinarith [hxRb0, hxRlt, hεpos]
     have hChooseEps :
@@ -2395,7 +2354,7 @@ private lemma exists_global_separator_of_face_point
           intro hx0C₁
           have hxInter : x0 ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hx0C₁, hx0ri⟩
           have hxEmpty : x0 ∈ (∅ : Set (Fin n → ℝ)) := by
-            simpa [hleftRiEmpty] using hxInter
+            simp [hleftRiEmpty] at hxInter
           exact hxEmpty.elim
         have hx0notF : x0 ∉ F := by
           intro hx0F
@@ -2429,7 +2388,7 @@ private lemma exists_global_separator_of_face_point
             intro x hxC₁ hxL
             have hxFace : x ∈ F := ⟨hxC₁, hxL⟩
             have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-              simpa [hFempty] using hxFace
+              simp [hFempty] at hxFace
             exact hxEmpty.elim
           have hStrongC₁L : ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ L := by
             exact
@@ -2493,7 +2452,7 @@ private lemma exists_global_separator_of_face_point
       have hyRHτ : yR ∈ Hτ := hC₂subsetHτ hyRC₂
       have hyReqτ : yR ⬝ᵥ cτ = γτ := by
         simpa [Hτ] using hyRHτ
-      exact (lt_irrefl γτ) (by simpa [hyReqτ] using hyRltτ)
+      exact (lt_irrefl γτ) (by simp [hyReqτ] at hyRltτ)
     have hProperτ : HyperplaneSeparatesProperly n Hτ C₁ C₂ := by
       refine ⟨hSepτ, ?_⟩
       intro hBoth
@@ -2542,43 +2501,6 @@ private lemma exists_global_separator_of_singleton_separator
           hx0lt
     exact (False.elim (hSep hSepExists))
 
-/-- In the absence of a proper separator missing a right point, the oriented
-strong face-separation hypotheses and a right point above the face-separating
-level imply the existence of a proper separator missing a right point. -/
-private lemma exists_separator_of_crossing
-    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
-    (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
-    (hC₂conv : Convex ℝ C₂)
-    (hC₁poly : IsPolyhedralConvexSet n C₁)
-    (hleftRiEmpty : C₁ ∩ intrinsicInterior ℝ C₂ = (∅ : Set (Fin n → ℝ)))
-    (hContainsRight :
-      ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ C₂ ⊆ H)
-    (hNoNoncontainment :
-      ¬ ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H)
-    {b0 c : Fin n → ℝ} {β0 γ : ℝ}
-    (hC₁ge0 : ∀ x : Fin n → ℝ, x ∈ C₁ → β0 ≤ x ⬝ᵥ b0)
-    (hC₂eqLevel0 : C₂ ⊆ {y : Fin n → ℝ | y ⬝ᵥ b0 = β0})
-    (hFace_ge :
-      ∀ x : Fin n → ℝ,
-        x ∈ (C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0}) → γ ≤ x ⬝ᵥ c)
-    {xR : Fin n → ℝ}
-    (hxRri : xR ∈ intrinsicInterior ℝ C₂)
-    (hxRlt : xR ⬝ᵥ c < γ)
-    (hStrongFace :
-      ∃ Hs : Set (Fin n → ℝ),
-        HyperplaneSeparatesStrongly n Hs
-          (C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0})
-          ({xR} : Set (Fin n → ℝ)))
-    {y : Fin n → ℝ}
-    (hyC₂ : y ∈ C₂)
-    (hyGt : γ < y ⬝ᵥ c) :
-    False := by
-  exact
-    right_side_of_no_separator
-      (n := n) (C₁ := C₁) (C₂ := C₂)
-      hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hContainsRight
-      hNoNoncontainment hC₁ge0 hC₂eqLevel0 hFace_ge hxRri hxRlt hStrongFace hyC₂ hyGt
-
 /-- If no proper separator misses a right point, the oriented strong separation
 of a supporting face from a right intrinsic-interior point bounds the whole
 right set on the corresponding side. -/
@@ -2611,7 +2533,7 @@ private lemma right_side_of_crossing_exclusion
   by_contra hyNotLe
   have hyGt : γ < y ⬝ᵥ c := lt_of_not_ge hyNotLe
   have hFalse : False :=
-    exists_separator_of_crossing
+    right_side_of_no_separator
       (n := n) (C₁ := C₁) (C₂ := C₂)
       hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hContainsRight hNoNoncontainment
       hC₁ge0 hC₂eqLevel0 hFace_ge hxRri hxRlt hStrongFace hyC₂ hyGt
@@ -2777,7 +2699,7 @@ private lemma exists_separator_of_strong_face_separator
         have hyRHτ : yR ∈ Hτ := hC₂subsetHτ hyRC₂
         have hyReqτ : yR ⬝ᵥ cτ = γτ := by
           simpa [Hτ] using hyRHτ
-        exact (lt_irrefl γτ) (by simpa [hyReqτ] using hyRltτ)
+        exact (lt_irrefl γτ) (by simp [hyReqτ] at hyRltτ)
       have hProperτ : HyperplaneSeparatesProperly n Hτ C₁ C₂ := by
         refine ⟨hSepτ, ?_⟩
         intro hBoth
@@ -2849,7 +2771,7 @@ private lemma exists_separator_of_contains_right
           intro x hxC₁ hxL
           have hxFace : x ∈ C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0} := ⟨hxC₁, hxL⟩
           have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-            simpa [hFempty] using hxFace
+            simp [hFempty] at hxFace
           exact hxEmpty.elim
         have hStrongC₁L : ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ L := by
           exact
@@ -2925,7 +2847,7 @@ private lemma exists_global_data_of_nonempty_boundary_face
       have hyRne : yR ⬝ᵥ cτ ≠ γτ := by
         intro hyReq
         apply hyRnotH
-        simpa [hHdef, hyReq]
+        simp [hHdef, hyReq]
       have hyRle : yR ⬝ᵥ cτ ≤ γτ := hC₂leτ yR hyRC₂
       exact ⟨yR, hyRC₂, lt_of_le_of_ne hyRle hyRne⟩
     exact ⟨cτ, γτ, hcτ0, hC₂leτ, hyRstrictτ, hC₁geτ⟩
@@ -2959,7 +2881,7 @@ private lemma exists_global_data_of_nonempty_boundary_face
         intro x hxC₁ hxL
         have hxFace : x ∈ C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0} := ⟨hxC₁, hxL⟩
         have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-          simpa [hFempty] using hxFace
+          simp [hFempty] at hxFace
         exact hxEmpty.elim
       have hStrongC₁L : ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ L := by
         exact
@@ -3004,7 +2926,7 @@ private lemma exists_global_data_of_nonempty_boundary_face
           intro hxRC₁
           have hxInter : xR ∈ C₁ ∩ intrinsicInterior ℝ C₂ := ⟨hxRC₁, hxRri⟩
           have hxEmpty : xR ∈ (∅ : Set (Fin n → ℝ)) := by
-            simpa [hleftRiEmpty] using hxInter
+            simp [hleftRiEmpty] at hxInter
           exact hxEmpty.elim
         have hxRnotF : xR ∉ (C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0}) := by
           intro hxRF
@@ -3094,7 +3016,7 @@ private lemma exists_separator_of_oriented_containment
     have hxLne : xL ⬝ᵥ b0 ≠ β0 := by
       intro hxEq
       apply hxLnotH0
-      simpa [hH0def, hxEq]
+      simp [hH0def, hxEq]
     have hxLgt : β0 < xL ⬝ᵥ b0 := by
       exact lt_of_le_of_ne (hC₁ge0 xL hxLC₁) (by simpa [eq_comm] using hxLne)
     exact ⟨xL, hxLC₁, hxLgt⟩
@@ -3112,14 +3034,13 @@ private lemma exists_separator_of_oriented_containment
             ({xR} : Set (Fin n → ℝ)) ∧
           ¬ ({xR} : Set (Fin n → ℝ)) ⊆ Hs) := by
     constructor
-    · intro hFempty
-      intro x hxC₁
+    · intro hFempty x hxC₁
       have hxGe : β0 ≤ x ⬝ᵥ b0 := hC₁ge0 x hxC₁
       have hxNe : x ⬝ᵥ b0 ≠ β0 := by
         intro hxEq
         have hxFace : x ∈ C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0} := ⟨hxC₁, hxEq⟩
         have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-          simpa [hFempty] using hxFace
+          simp [hFempty] at hxFace
         exact hxEmpty.elim
       exact lt_of_le_of_ne hxGe (by simpa [eq_comm] using hxNe)
     · intro hStrongFace
@@ -3175,8 +3096,7 @@ private lemma exists_separator_of_oriented_containment
           · intro hx
             have hx0 : x ⬝ᵥ a 0 = α 0 := hx 0
             simpa [L, a, α] using hx0
-          · intro hx
-            intro i
+          · intro hx i
             have hi0 : i = 0 := Subsingleton.elim i 0
             subst hi0
             simpa [L, a, α] using hx
@@ -3189,7 +3109,7 @@ private lemma exists_separator_of_oriented_containment
         intro x hxC₁ hxL
         have hxFace : x ∈ C₁ ∩ {x : Fin n → ℝ | x ⬝ᵥ b0 = β0} := ⟨hxC₁, hxL⟩
         have hxEmpty : x ∈ (∅ : Set (Fin n → ℝ)) := by
-          simpa [hFempty] using hxFace
+          simp [hFempty] at hxFace
         exact hxEmpty.elim
       have hStrongC₁L : ∃ Hs : Set (Fin n → ℝ), HyperplaneSeparatesStrongly n Hs C₁ L := by
         exact
@@ -3235,7 +3155,7 @@ private lemma exists_separator_of_oriented_containment
       have hxRne : xR ⬝ᵥ c ≠ γ := by
         intro hxReq
         apply hxRnotHs
-        simpa [hHsdef, hxReq]
+        simp [hHsdef, hxReq]
       have hxRlt : xR ⬝ᵥ c < γ := lt_of_le_of_ne hxRle hxRne
       have hGlobalSeparatorData :
           ∃ cτ : Fin n → ℝ, ∃ γτ : ℝ,
@@ -3262,7 +3182,7 @@ private lemma exists_separator_of_oriented_containment
         have hyRHτ : yR ∈ Hτ := hC₂subsetHτ hyRC₂
         have hyReqτ : yR ⬝ᵥ cτ = γτ := by
           simpa [Hτ] using hyRHτ
-        exact (lt_irrefl γτ) (by simpa [hyReqτ] using hyRltτ)
+        exact (lt_irrefl γτ) (by simp [hyReqτ] at hyRltτ)
       have hProperτ : HyperplaneSeparatesProperly n Hτ C₁ C₂ := by
         refine ⟨hSepτ, ?_⟩
         intro hBoth
@@ -3297,43 +3217,6 @@ private lemma exists_separator_of_oriented_full_data
       (n := n) (C₁ := C₁) (C₂ := C₂)
       hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hContainsRightBridge
 
-/-- If a proper separator contains the right set on its oriented supporting level,
-there is a proper separator missing a right point under the polyhedral and
-intrinsic-interior disjointness hypotheses. -/
-private lemma exists_separator_of_oriented_right_level
-    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
-    (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
-    (hC₂conv : Convex ℝ C₂)
-    (hC₁poly : IsPolyhedralConvexSet n C₁)
-    (hleftRiEmpty : C₁ ∩ intrinsicInterior ℝ C₂ = (∅ : Set (Fin n → ℝ)))
-    {b : Fin n → ℝ} {β : ℝ}
-    (hb0 : b ≠ 0)
-    (hData :
-      (∃ x : Fin n → ℝ, x ∈ C₁ ∧ β < x ⬝ᵥ b) ∧
-      (∀ y : Fin n → ℝ, y ∈ C₂ → y ⬝ᵥ b = β)) :
-    ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H := by
-  exact
-    exists_separator_of_oriented_full_data
-      (n := n) (C₁ := C₁) (C₂ := C₂)
-      hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hb0 hData
-
-/-- When the nonempty left set is polyhedral and avoids the intrinsic interior of the
-nonempty convex right set, a proper separator containing the right set implies
-there is one missing some right point. -/
-private lemma exists_separator_of_ri_disjoint_of_contains_right
-    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
-    (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
-    (hC₂conv : Convex ℝ C₂)
-    (hC₁poly : IsPolyhedralConvexSet n C₁)
-    (hleftRiEmpty : C₁ ∩ intrinsicInterior ℝ C₂ = (∅ : Set (Fin n → ℝ)))
-    (hContainsRight :
-      ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ C₂ ⊆ H) :
-    ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H := by
-  exact
-    exists_separator_of_contains_right
-      (n := n) (C₁ := C₁) (C₂ := C₂)
-      hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hContainsRight
-
 /-- A nonempty polyhedral left set avoiding the intrinsic interior of a nonempty
 convex right set admits a proper separator missing some right point. -/
 private lemma exists_separator_of_ri_disjoint
@@ -3354,7 +3237,7 @@ private lemma exists_separator_of_ri_disjoint
           ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ C₂ ⊆ H :=
         of_not_not hNoContainsRight
       exact
-        exists_separator_of_ri_disjoint_of_contains_right
+        exists_separator_of_contains_right
           (n := n) (C₁ := C₁) (C₂ := C₂)
           hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty hContainsRight
   · have hDempty : C₁ ∩ (affineSpan ℝ C₂ : Set (Fin n → ℝ)) = (∅ : Set (Fin n → ℝ)) :=
@@ -3363,20 +3246,6 @@ private lemma exists_separator_of_ri_disjoint
       exists_separator_of_disjoint_affineSpan
         (n := n) (C₁ := C₁) (C₂ := C₂)
         hC₁ne hC₂ne hC₁poly hDempty
-
-/-- If a nonempty polyhedral left set is disjoint from the intrinsic interior of a
-nonempty convex right set, a proper separator exists that misses some right point. -/
-private lemma exists_proper_not_subset_right_of_inter_ri_empty
-    {n : ℕ} {C₁ C₂ : Set (Fin n → ℝ)}
-    (hC₁ne : C₁.Nonempty) (hC₂ne : C₂.Nonempty)
-    (hC₂conv : Convex ℝ C₂)
-    (hC₁poly : IsPolyhedralConvexSet n C₁)
-    (hleftRiEmpty : C₁ ∩ intrinsicInterior ℝ C₂ = (∅ : Set (Fin n → ℝ))) :
-    ∃ H : Set (Fin n → ℝ), HyperplaneSeparatesProperly n H C₁ C₂ ∧ ¬ C₂ ⊆ H := by
-  exact
-    exists_separator_of_ri_disjoint
-      (n := n) (C₁ := C₁) (C₂ := C₂)
-      hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty
 
 end PolyhedralSeparation
 
@@ -3397,7 +3266,7 @@ theorem exists_properSeparation_not_subset_right_iff
         (C₂ := C₂) (hC₂conv := hC₂conv) hsep
   · intro hleftRiEmpty
     exact
-      PolyhedralSeparation.exists_proper_not_subset_right_of_inter_ri_empty
+      PolyhedralSeparation.exists_separator_of_ri_disjoint
         hC₁ne hC₂ne hC₂conv hC₁poly hleftRiEmpty
 
 namespace PolyhedralSeparation
@@ -3493,8 +3362,6 @@ theorem inter_ri_nonempty_iff_support_imp_eq
         ∀ xStar : Fin n → ℝ,
           SupportFunction.coordinate C₁ xStar ≤ -SupportFunction.coordinate C₂ (-xStar) →
             SupportFunction.coordinate C₁ xStar = SupportFunction.coordinate C₂ xStar := by
-          simpa using
-            (forall_coordinate_imp_iff_no_counterexample
-              (n := n) (C₁ := C₁) (C₂ := C₂)).symm
+          simp
 
 end PolyhedralSeparation

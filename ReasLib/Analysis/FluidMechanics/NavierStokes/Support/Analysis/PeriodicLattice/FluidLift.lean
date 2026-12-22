@@ -52,10 +52,10 @@ open scoped ContDiff
 open TorusCalculus
 
 def eta (z : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   Real.sin (2 * Real.pi * (z - 1 / 2)) / (2 * Real.pi)
 def slope (z : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   Real.cos (2 * Real.pi * (z - 1 / 2))
 
 theorem eta_contDiff : ContDiff ℝ ∞ eta :=
@@ -114,8 +114,8 @@ theorem bdy_periodic (d : Input) (t : ℝ) : Function.Periodic (bdy d t) 1 :=
   (b_periodic d t).deriv
 
 def velocity (d : Input) : VectorField :=
-  letI := twoAtLeastTwo
-  letI := neZeroThree
+  letI := Numerals.twoAtLeastTwo
+  letI := Numerals.neZeroThree
   fun t q => WithLp.toLp 2
     ![slope_periodic.lift (q 2) * (a_periodic d t).lift (q 1),
       slope_periodic.lift (q 2) * (b_periodic d t).lift (q 1),

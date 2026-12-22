@@ -46,7 +46,7 @@ def detectingMap (X : C) (S : Subobject X) : generator C ⟶ X :=
         (show IsSeparator (generator C) from isSeparator_separator C).def _ _
           (fun f ↦ by simpa only [Limits.comp_zero] using h f)
       -- Local instance justification (proof-local temporary data): Cancellation for this subobject uses the epimorphism just proved from its zero cokernel.
-      haveI : Epi S.arrow := Abelian.epi_of_cokernel_π_eq_zero _ hz
+      have : Epi S.arrow := Abelian.epi_of_cokernel_π_eq_zero _ hz
       have hi : IsIso S.arrow := isIso_of_mono_of_epi S.arrow
       exact hS ((Subobject.isIso_arrow_iff_eq_top S).mp hi)
     existsMap.choose
@@ -97,7 +97,7 @@ instance presentation_epi (X : C) (hX : Subobject.smallCardinal.{w} X ≤ bound 
       exact (congrArg (fun a ↦ Sigma.ι (fun _ : (bound C).out ↦ generator C)
         (subobjectIndex C X hX (equivShrink (Subobject X) S)) ≫ a) hz).trans Limits.comp_zero)
   -- Local instance justification (proof-local temporary data): The image inclusion of this presentation is invertible because its image was proved to be the top subobject.
-  haveI : IsIso S.arrow := (Subobject.isIso_arrow_iff_eq_top S).mpr htop
+  have : IsIso S.arrow := (Subobject.isIso_arrow_iff_eq_top S).mpr htop
   rw [← imageSubobject_arrow_comp (presentation C X hX)]
   exact epi_comp _ _
 
@@ -140,7 +140,7 @@ def encodedTermIso (X : C) (hX : Subobject.smallCardinal.{w} X ≤ bound C) :
   inv := encodedTermInv C X hX
   hom_inv_id := by
     apply (cancel_epi (cokernel.π (termSubobject C (encodeTerm C X hX)).arrow)).mp
-    simp [encodedTermHom, encodedTermInv, Category.assoc, Abelian.comp_epiDesc]
+    simp [encodedTermHom, encodedTermInv, Abelian.comp_epiDesc]
     exact (Category.comp_id _).symm
   inv_hom_id := by
     apply (cancel_epi (presentation C X hX)).mp
@@ -208,9 +208,7 @@ lemma boundedNullHomotopy_hom (K N : CochainComplex C ℤ)
         (testNullHomotopy C K (encodeTest C N hN) ((encodedTestIso C N hN).hom ≫ f)).hom p q := by
   simp [boundedNullHomotopy]
 
-/-- The actual replacement has injective terms, as proved by its generator lifting property. -/
-instance replacement_injective (K : CochainComplex C ℤ) (n : ℤ) :
-    Injective (((replacement C).obj K).X n) := replacement_term_injective C K n
+attribute [instance] CochainComplex.KInjectiveResolution.Construction.replacement_term_injective
 
 /-- A supplied reduction tower gives the actual nullhomotopy of every map to the replacement. -/
 def nullHomotopyOfReduction (K M : CochainComplex C ℤ)

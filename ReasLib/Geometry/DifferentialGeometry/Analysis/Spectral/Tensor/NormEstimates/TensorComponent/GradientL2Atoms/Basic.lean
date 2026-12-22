@@ -28,9 +28,7 @@ open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -45,7 +43,6 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-
 section RawAtoms
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -58,40 +55,6 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [CompactSpace M] in
-private lemma scalarOnE_raw_eq_raw_on_pouTsupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    {b : M} (hb : b ∈ tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :
-    scalarOnE (I := I) α
-        (tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
-        (extChartAt I α b) =
-      tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx b := by
-  apply scalarOnE_extChartAt
-  rw [extChartAt_source_eq_chartAt_source (I := I)]
-  exact pouTsupport_subset_baseSet (I := I) α hb
-
-lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
 
 lemma eLpNorm_two_le_ofReal_sqrt
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
@@ -127,9 +90,8 @@ theorem exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
   dsimp only
   by_cases hb : b ∈ tsupport (fun x : M => (chartAtlasPOU I M α) x)
   · rw [Set.indicator_of_mem hb, Set.indicator_of_mem hb]
-    exact scalarOnE_raw_eq_raw_on_pouTsupport g r s α S.toCcTensor Idx Jdx hb
+    exact Internal.scalarOnE_raw_eq_raw_on_pouTsupport_meas g r s α S.toCcTensor Idx Jdx hb
   · rw [Set.indicator_of_notMem hb, Set.indicator_of_notMem hb]
-
 
 end RawAtoms
 

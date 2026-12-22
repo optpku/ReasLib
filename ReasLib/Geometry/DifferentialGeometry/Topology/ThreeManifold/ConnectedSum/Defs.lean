@@ -99,12 +99,6 @@ end SmoothConnectedSum
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem orientation_map_trans {A F G : Type*} [AddCommGroup A] [Module ℝ A]
-    [AddCommGroup F] [Module ℝ F] [AddCommGroup G] [Module ℝ G]
-    (e : A ≃ₗ[ℝ] F) (f : F ≃ₗ[ℝ] G) (o : Orientation ℝ A (Fin 3)) :
-    Orientation.map (Fin 3) (e.trans f) o = Orientation.map (Fin 3) f (Orientation.map (Fin 3) e o) := by
-  induction o using Module.Ray.ind with | h v hv => rfl
-
 theorem orientation_map_symm_map {M N : Type*} [AddCommGroup M] [Module ℝ M]
     [AddCommGroup N] [Module ℝ N] (e : M ≃ₗ[ℝ] N) (o : Orientation ℝ M (Fin 3)) :
     Orientation.map (Fin 3) e.symm (Orientation.map (Fin 3) e o) = o := by

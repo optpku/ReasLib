@@ -29,11 +29,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalFiniteTopology : TopologicalSpace F.M := F.topology
-local instance terminalFiniteCharted : ChartedSpace H F.M := F.charted
-local instance terminalFiniteSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalFiniteT2 : T2Space F.M := F.t2
-local instance terminalFiniteSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 
@@ -49,7 +49,7 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
   have hdim' : Module.finrank ℝ E ≠ 0 := by
     intro hzero
     obtain ⟨t, ht, x, hx⟩ := hF.notFlat
-    have hb := ancientKappa_rmNormLeScalar_finrank F hF t ht x
+    have hb := hF.rmNorm_le_scalar t ht x
     rw [hzero, Nat.cast_zero] at hb
     norm_num at hb
     have hn : 0 ≤ F.rmNormSq (I := I) t x := by
@@ -128,6 +128,5 @@ theorem ancient_lintegral_terminal_gaussian_ne_top
               (Module.finrank ℝ E) decay 0)) := by
       exact smul_le_smul_left _ hAint
     _ = _ := by simp only [smul_eq_mul]
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions

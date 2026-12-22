@@ -130,36 +130,6 @@ theorem totalIterations_eq_top
     totalIterations restart ω = ⊤ := by
   exact accumulatedCost_eq_top restart restart.attemptIterations ω hcount
 
-/-- For a positive period `q`, a prefix of length `L ≤ K` contains at most
-`K ⌈/⌉ q` multiples of `q`, including zero when the prefix is nonempty. -/
-private lemma refreshIndexCard_le_ceilDiv
-    (L K q : ℕ) (hq : 0 < q) (hLK : L ≤ K) :
-    ((Finset.range L).filter (fun k ↦ k % q = 0)).card ≤ K ⌈/⌉ q := by
-  have hKq : K ≤ (K ⌈/⌉ q) * q := by
-    simpa only [mul_comm] using
-      (ceilDiv_le_iff_le_mul hq).mp (le_refl (K ⌈/⌉ q))
-  have hcard : ((Finset.range L).filter (fun k ↦ k % q = 0)).card ≤
-      (Finset.range (K ⌈/⌉ q)).card := by
-    apply Finset.card_le_card_of_injOn (fun k ↦ k / q)
-    · intro k hk
-      have hk' := Finset.mem_filter.mp hk
-      apply Finset.mem_range.mpr
-      rw [Nat.div_lt_iff_lt_mul hq]
-      exact lt_of_lt_of_le (lt_of_lt_of_le (Finset.mem_range.mp hk'.1) hLK) hKq
-    · intro a ha b hb hab
-      change a / q = b / q at hab
-      have ha' := Finset.mem_filter.mp ha
-      have hb' := Finset.mem_filter.mp hb
-      have harepr := Nat.div_add_mod a q
-      have hbrepr := Nat.div_add_mod b q
-      calc
-        a = q * (a / q) + a % q := harepr.symm
-        _ = q * (a / q) := by rw [ha'.2, Nat.add_zero]
-        _ = q * (b / q) := by rw [hab]
-        _ = q * (b / q) + b % q := by rw [hb'.2, Nat.add_zero]
-        _ = b := hbrepr
-  simpa only [Finset.card_range] using hcard
-
 /-- Stochastic-gradient work for a stopped attempt, charging one refresh batch at
 executed refresh indices (including zero when executed) and two inner batches
 at the other executed indices. -/
@@ -203,7 +173,7 @@ theorem attemptGradientEvaluationCount_le
       have hkS := Finset.mem_filter.mp hk
       exact Finset.mem_filter.mpr ⟨hS hkS.1, hkS.2⟩
     exact (Finset.card_le_card hfilter).trans
-      (refreshIndexCard_le_ceilDiv K K (SPIDER.refreshPeriod K : ℕ) hq le_rfl)
+      (SPIDER.Internal.refreshIndexCard_le_ceilDiv K K (SPIDER.refreshPeriod K : ℕ) hq le_rfl)
   have hScard : S.card ≤ K :=
     (Finset.card_le_card hS).trans_eq (Finset.card_range K)
   unfold attemptGradientEvaluationCount

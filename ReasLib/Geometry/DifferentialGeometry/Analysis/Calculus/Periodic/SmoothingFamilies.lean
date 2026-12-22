@@ -7,14 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 import Mathlib.Analysis.Calculus.Deriv.Support
-
-
-
-
-
-
-
-
+import ReasLib.Analysis.Calculus.IteratedDeriv
 
 noncomputable section
 
@@ -24,8 +17,6 @@ open scoped Topology ContDiff Convolution
 namespace DifferentialGeometry.Analysis
 
 variable {F K : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace K]
-
-
 
 theorem continuous_convolution_family {k : ℝ → ℝ} (hk : Continuous k)
     (hks : HasCompactSupport k) {f : K × ℝ → F} (hf : Continuous f) :
@@ -44,13 +35,6 @@ theorem continuous_convolution_family {k : ℝ → ℝ} (hk : Continuous k)
   have hi := continuousOn_integral_of_compact_support hks hG.continuousOn hzero (μ := volume)
   simpa only [continuousOn_univ, G, convolution_def, lsmul_apply] using hi
 
-theorem hasCompactSupport_iteratedDeriv {k : ℝ → ℝ} (hk : HasCompactSupport k) (n : ℕ) :
-    HasCompactSupport (iteratedDeriv n k) := by
-  induction n with
-  | zero => simpa only [iteratedDeriv_zero] using hk
-  | succ n ih => simpa only [iteratedDeriv_succ] using ih.deriv
-
-
 theorem iteratedDeriv_convolution_left {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k)
     (hks : HasCompactSupport k) {f : ℝ → F} (hf : Continuous f) (n : ℕ) :
     iteratedDeriv n (k ⋆[lsmul ℝ ℝ, volume] f) =
@@ -63,9 +47,8 @@ theorem iteratedDeriv_convolution_left {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ 
     have hkn : ContDiff ℝ ∞ (iteratedDeriv n k) := by
       rw [iteratedDeriv_eq_iterate]
       exact hk.iterate_deriv n
-    exact ((hasCompactSupport_iteratedDeriv hks n).hasDerivAt_convolution_left
+    exact ((LocalInvariantGraph.iteratedDeriv_hasCompactSupport hks n).hasDerivAt_convolution_left
       (lsmul ℝ ℝ) (hkn.of_le (by simp)) hf.locallyIntegrable x).deriv
-
 
 theorem continuous_iteratedDeriv_smoothPeriodic (φ : ContDiffBump (0 : ℝ))
     {f : K × ℝ → F} (hf : Continuous f) (n : ℕ) :
@@ -76,7 +59,8 @@ theorem continuous_iteratedDeriv_smoothPeriodic (φ : ContDiffBump (0 : ℝ))
     iteratedDeriv_convolution_left φ.contDiff_normed φ.hasCompactSupport_normed
       (hf.comp (continuous_const.prodMk continuous_id)) n
   simp_rw [heq]
-  apply continuous_convolution_family _ (hasCompactSupport_iteratedDeriv φ.hasCompactSupport_normed n) hf
+  apply continuous_convolution_family _
+    (LocalInvariantGraph.iteratedDeriv_hasCompactSupport φ.hasCompactSupport_normed n) hf
   have hk : ContDiff ℝ ∞ (iteratedDeriv n (φ.normed volume)) := by
     rw [iteratedDeriv_eq_iterate]
     exact φ.contDiff_normed.iterate_deriv n

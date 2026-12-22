@@ -18,9 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.Fini
 
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-open private exists_minimizingArm_of_edist_ne_top from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
-
 universe u
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
@@ -50,7 +47,7 @@ private theorem exists_arm_mem_connectedComponentIn_compl_centralSphere
       rw [DifferentialGeometry.riemannianEDistOf_self, ENNReal.toReal_zero]
     rw [h0, mul_zero] at hy
     linarith
-  obtain ⟨a, hlen, hend⟩ := exists_minimizingArm_of_edist_ne_top g hg hxy hfin
+  obtain ⟨a, hlen, hend⟩ := Internal.exists_minimizingArm_of_edist_ne_top g hg hxy hfin
   set ell := D / sQ with hell
   have hell0 : 0 ≤ ell := div_nonneg (by linarith) hsQ.le
   have hellLen : ell ≤ a.length := by

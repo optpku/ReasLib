@@ -30,25 +30,6 @@ theorem adjacentPositionSwap_apply {n : ℕ}
     adjacentPositionSwap σ i j = σ (Equiv.swap i.castSucc i.succ j) :=
   rfl
 
-theorem adjacent_swap_le_iff_of_ne {n : ℕ}
-    (i : Fin (n + 1)) (k a : Fin (n + 2)) (hk : k ≠ i.castSucc) :
-    Equiv.swap i.castSucc i.succ a ≤ k ↔ a ≤ k := by
-  rw [Equiv.swap_apply_def]
-  split_ifs with ha hia
-  · subst a
-    constructor
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-  · subst a
-    constructor
-    · intro h
-      simpa only [Fin.orderSucc_castSucc] using
-        Order.succ_le_of_lt (lt_of_le_of_ne h hk.symm)
-    · exact fun h => (Fin.castSucc_le_succ i).trans h
-  · rfl
-
 theorem barycentricPrefix_adjacentPositionSwap_of_ne {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 2))) (i : Fin (n + 1))
     (k : Fin (n + 2)) (hk : k ≠ i.castSucc) :

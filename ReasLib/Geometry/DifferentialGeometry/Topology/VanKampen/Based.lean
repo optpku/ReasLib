@@ -284,25 +284,20 @@ theorem fundamentalGroupMapOfEq_to_pointedDeloopingInverse_comp
 abbrev overlapBasepoint {X : Type u} (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) : ↑(U ∩ V) :=
   ⟨x₀, hx₀⟩
 
-abbrev leftBasepoint {X : Type u} (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) : U := ⟨x₀, hx₀⟩
-
-abbrev rightBasepoint {X : Type u} (V : Set X) (x₀ : X) (hx₀ : x₀ ∈ V) : V := ⟨x₀, hx₀⟩
+/-- A basepoint of the ambient space viewed in a subset containing it. -/
+abbrev subsetBasepoint {X : Type u} (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) : U := ⟨x₀, hx₀⟩
 
 theorem interToLeft_overlapBasepoint {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    (interToLeft U V) (overlapBasepoint U V x₀ hx₀) = leftBasepoint U x₀ hx₀.1 := rfl
+    (interToLeft U V) (overlapBasepoint U V x₀ hx₀) = subsetBasepoint U x₀ hx₀.1 := rfl
 
 theorem interToRight_overlapBasepoint {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    (interToRight U V) (overlapBasepoint U V x₀ hx₀) = rightBasepoint V x₀ hx₀.2 := rfl
+    (interToRight U V) (overlapBasepoint U V x₀ hx₀) = subsetBasepoint V x₀ hx₀.2 := rfl
 
-theorem leftBasepoint_toAmbient {X : Type u} [TopologicalSpace X]
+theorem subsetBasepoint_toAmbient {X : Type u} [TopologicalSpace X]
     (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) :
-    (subsetToAmbient U) (leftBasepoint U x₀ hx₀) = x₀ := rfl
-
-theorem rightBasepoint_toAmbient {X : Type u} [TopologicalSpace X]
-    (V : Set X) (x₀ : X) (hx₀ : x₀ ∈ V) :
-    (subsetToAmbient V) (rightBasepoint V x₀ hx₀) = x₀ := rfl
+    (subsetToAmbient U) (subsetBasepoint U x₀ hx₀) = x₀ := rfl
 
 theorem fundamentalGroup_mapOfEq_heq_map
     {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]
@@ -326,57 +321,51 @@ private theorem fundamentalGroup_mapOfEq_toPath_heq_map
 noncomputable def fundamentalGroupInterToLeft {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     GrpCat.of (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀)) ⟶
-      GrpCat.of (FundamentalGroup U (leftBasepoint U x₀ hx₀.1)) :=
+      GrpCat.of (FundamentalGroup U (subsetBasepoint U x₀ hx₀.1)) :=
   GrpCat.ofHom (FundamentalGroup.mapOfEq (interToLeft U V)
     (interToLeft_overlapBasepoint U V x₀ hx₀))
 
 noncomputable def fundamentalGroupInterToRight {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     GrpCat.of (FundamentalGroup (↑(U ∩ V)) (overlapBasepoint U V x₀ hx₀)) ⟶
-      GrpCat.of (FundamentalGroup V (rightBasepoint V x₀ hx₀.2)) :=
+      GrpCat.of (FundamentalGroup V (subsetBasepoint V x₀ hx₀.2)) :=
   GrpCat.ofHom (FundamentalGroup.mapOfEq (interToRight U V)
     (interToRight_overlapBasepoint U V x₀ hx₀))
 
-noncomputable def fundamentalGroupLeftToAmbient {X : Type u} [TopologicalSpace X]
+/-- The map on fundamental groups induced by inclusion of a pointed subset. -/
+noncomputable def fundamentalGroupToAmbient {X : Type u} [TopologicalSpace X]
     (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) :
-    GrpCat.of (FundamentalGroup U (leftBasepoint U x₀ hx₀)) ⟶
+    GrpCat.of (FundamentalGroup U (subsetBasepoint U x₀ hx₀)) ⟶
       GrpCat.of (FundamentalGroup X x₀) :=
   GrpCat.ofHom (FundamentalGroup.mapOfEq (subsetToAmbient U)
-    (leftBasepoint_toAmbient U x₀ hx₀))
-
-noncomputable def fundamentalGroupRightToAmbient {X : Type u} [TopologicalSpace X]
-    (V : Set X) (x₀ : X) (hx₀ : x₀ ∈ V) :
-    GrpCat.of (FundamentalGroup V (rightBasepoint V x₀ hx₀)) ⟶
-      GrpCat.of (FundamentalGroup X x₀) :=
-  GrpCat.ofHom (FundamentalGroup.mapOfEq (subsetToAmbient V)
-    (rightBasepoint_toAmbient V x₀ hx₀))
+    (subsetBasepoint_toAmbient U x₀ hx₀))
 
 theorem fundamentalGroup_coverSquare_commutes {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     fundamentalGroupInterToLeft U V x₀ hx₀ ≫
-        fundamentalGroupLeftToAmbient U x₀ hx₀.1 =
+        fundamentalGroupToAmbient U x₀ hx₀.1 =
       fundamentalGroupInterToRight U V x₀ hx₀ ≫
-        fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+        fundamentalGroupToAmbient V x₀ hx₀.2 := by
   apply GrpCat.ext
   intro p
   let hLU := interToLeft_overlapBasepoint U V x₀ hx₀
   let hRV := interToRight_overlapBasepoint U V x₀ hx₀
-  let hUX := leftBasepoint_toAmbient U x₀ hx₀.1
-  let hVX := rightBasepoint_toAmbient V x₀ hx₀.2
+  let hUX := subsetBasepoint_toAmbient U x₀ hx₀.1
+  let hVX := subsetBasepoint_toAmbient V x₀ hx₀.2
   have hInterL := fundamentalGroup_mapOfEq_toPath_heq_map
     (interToLeft U V) (overlapBasepoint U V x₀ hx₀)
-      (leftBasepoint U x₀ hx₀.1) hLU p
+      (subsetBasepoint U x₀ hx₀.1) hLU p
   have hLeft := fundamentalGroup_mapOfEq_toPath_heq_map
-    (subsetToAmbient U) (leftBasepoint U x₀ hx₀.1) x₀ hUX
+    (subsetToAmbient U) (subsetBasepoint U x₀ hx₀.1) x₀ hUX
       (FundamentalGroup.mapOfEq (interToLeft U V) hLU p)
   have hLeftMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient U))
     (congrArg FundamentalGroupoid.mk hLU.symm)
     (congrArg FundamentalGroupoid.mk hLU.symm) hInterL
   have hInterR := fundamentalGroup_mapOfEq_toPath_heq_map
     (interToRight U V) (overlapBasepoint U V x₀ hx₀)
-      (rightBasepoint V x₀ hx₀.2) hRV p
+      (subsetBasepoint V x₀ hx₀.2) hRV p
   have hRight := fundamentalGroup_mapOfEq_toPath_heq_map
-    (subsetToAmbient V) (rightBasepoint V x₀ hx₀.2) x₀ hVX
+    (subsetToAmbient V) (subsetBasepoint V x₀ hx₀.2) x₀ hVX
       (FundamentalGroup.mapOfEq (interToRight U V) hRV p)
   have hRightMap := Functor.map_heq (FundamentalGroupoid.map (subsetToAmbient V))
     (congrArg FundamentalGroupoid.mk hRV.symm)
@@ -390,142 +379,111 @@ def basedGroupSquareIsPushoutStatement {X : Type u} [TopologicalSpace X]
   IsPushout
     (fundamentalGroupInterToLeft U V x₀ hx₀)
     (fundamentalGroupInterToRight U V x₀ hx₀)
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1)
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2)
+    (fundamentalGroupToAmbient U x₀ hx₀.1)
+    (fundamentalGroupToAmbient V x₀ hx₀.2)
 
 theorem selectedIn_singleton_mem {X : Type u} (B : Set X) (x₀ : X) (hx₀ : x₀ ∈ B) :
-    leftBasepoint B x₀ hx₀ ∈ selectedIn ({x₀} : Set X) B := by
+    subsetBasepoint B x₀ hx₀ ∈ Set.subspaceIntersection ({x₀} : Set X) B := by
   rfl
 
 theorem eq_basepoint_of_mem_selectedIn_singleton {X : Type u}
     (B : Set X) (x₀ : X) (hx₀ : x₀ ∈ B) (y : B)
-    (hy : y ∈ selectedIn ({x₀} : Set X) B) : y = leftBasepoint B x₀ hx₀ := by
+    (hy : y ∈ Set.subspaceIntersection ({x₀} : Set X) B) : y = subsetBasepoint B x₀ hx₀ := by
   apply Subtype.ext
   exact hy
 
 theorem selectedIn_singleton_isRepresentative {X : Type u} [TopologicalSpace X]
     (B : Set X) [PathConnectedSpace B] (x₀ : X) (hx₀ : x₀ ∈ B) :
-    IsRepresentative (selectedIn ({x₀} : Set X) B) := by
+    IsRepresentative (Set.subspaceIntersection ({x₀} : Set X) B) := by
   intro y
-  exact ⟨leftBasepoint B x₀ hx₀, selectedIn_singleton_mem B x₀ hx₀,
+  exact ⟨subsetBasepoint B x₀ hx₀, selectedIn_singleton_mem B x₀ hx₀,
     PathConnectedSpace.joined _ _⟩
 
 theorem selectedInterToLeft_comp_pointedDelooping {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     selectedInterToLeft ({x₀} : Set X) U V ⋙
-        pointedDeloopingFunctor (selectedIn ({x₀} : Set X) U)
-          (leftBasepoint U x₀ hx₀.1) (selectedIn_singleton_mem U x₀ hx₀.1)
+        pointedDeloopingFunctor (Set.subspaceIntersection ({x₀} : Set X) U)
+          (subsetBasepoint U x₀ hx₀.1) (selectedIn_singleton_mem U x₀ hx₀.1)
           (fun y hy => eq_basepoint_of_mem_selectedIn_singleton U x₀ hx₀.1 y hy) =
-      pointedDeloopingFunctor (selectedIn ({x₀} : Set X) (U ∩ V))
+      pointedDeloopingFunctor (Set.subspaceIntersection ({x₀} : Set X) (U ∩ V))
           (overlapBasepoint U V x₀ hx₀) (selectedIn_singleton_mem (U ∩ V) x₀ hx₀)
           (fun y hy => eq_basepoint_of_mem_selectedIn_singleton
             (U ∩ V) x₀ hx₀ y hy) ⋙
         (FundamentalGroup.mapOfEq (interToLeft U V)
           (interToLeft_overlapBasepoint U V x₀ hx₀)).toFunctor := by
   exact fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
-    (selectedIn ({x₀} : Set X) (U ∩ V)) (selectedIn ({x₀} : Set X) U)
+    (Set.subspaceIntersection ({x₀} : Set X) (U ∩ V)) (Set.subspaceIntersection ({x₀} : Set X) U)
     (overlapBasepoint U V x₀ hx₀) (selectedIn_singleton_mem (U ∩ V) x₀ hx₀)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton (U ∩ V) x₀ hx₀ y hy)
-    (leftBasepoint U x₀ hx₀.1) (selectedIn_singleton_mem U x₀ hx₀.1)
+    (subsetBasepoint U x₀ hx₀.1) (selectedIn_singleton_mem U x₀ hx₀.1)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton U x₀ hx₀.1 y hy)
     (interToLeft U V) (fun _ h => h) (interToLeft_overlapBasepoint U V x₀ hx₀)
 
 theorem selectedInterToRight_comp_pointedDelooping {X : Type u} [TopologicalSpace X]
     (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
     selectedInterToRight ({x₀} : Set X) U V ⋙
-        pointedDeloopingFunctor (selectedIn ({x₀} : Set X) V)
-          (rightBasepoint V x₀ hx₀.2) (selectedIn_singleton_mem V x₀ hx₀.2)
+        pointedDeloopingFunctor (Set.subspaceIntersection ({x₀} : Set X) V)
+          (subsetBasepoint V x₀ hx₀.2) (selectedIn_singleton_mem V x₀ hx₀.2)
           (fun y hy => eq_basepoint_of_mem_selectedIn_singleton V x₀ hx₀.2 y hy) =
-      pointedDeloopingFunctor (selectedIn ({x₀} : Set X) (U ∩ V))
+      pointedDeloopingFunctor (Set.subspaceIntersection ({x₀} : Set X) (U ∩ V))
           (overlapBasepoint U V x₀ hx₀) (selectedIn_singleton_mem (U ∩ V) x₀ hx₀)
           (fun y hy => eq_basepoint_of_mem_selectedIn_singleton
             (U ∩ V) x₀ hx₀ y hy) ⋙
         (FundamentalGroup.mapOfEq (interToRight U V)
           (interToRight_overlapBasepoint U V x₀ hx₀)).toFunctor := by
   exact fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
-    (selectedIn ({x₀} : Set X) (U ∩ V)) (selectedIn ({x₀} : Set X) V)
+    (Set.subspaceIntersection ({x₀} : Set X) (U ∩ V)) (Set.subspaceIntersection ({x₀} : Set X) V)
     (overlapBasepoint U V x₀ hx₀) (selectedIn_singleton_mem (U ∩ V) x₀ hx₀)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton (U ∩ V) x₀ hx₀ y hy)
-    (rightBasepoint V x₀ hx₀.2) (selectedIn_singleton_mem V x₀ hx₀.2)
+    (subsetBasepoint V x₀ hx₀.2) (selectedIn_singleton_mem V x₀ hx₀.2)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton V x₀ hx₀.2 y hy)
     (interToRight U V) (fun _ h => h) (interToRight_overlapBasepoint U V x₀ hx₀)
 
-theorem selectedLeftToAmbient_comp_pointedDelooping {X : Type u} [TopologicalSpace X]
+/-- Delooping commutes with inclusion of pointed subsets. -/
+theorem selectedToAmbient_comp_pointedDelooping {X : Type u} [TopologicalSpace X]
     (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) :
-    selectedLeftToAmbient ({x₀} : Set X) U ⋙
+    selectedToAmbient ({x₀} : Set X) U ⋙
         pointedDeloopingFunctor ({x₀} : Set X) x₀ (Set.mem_singleton x₀)
           (fun _ hy => hy) =
-      pointedDeloopingFunctor (selectedIn ({x₀} : Set X) U)
-          (leftBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
+      pointedDeloopingFunctor (Set.subspaceIntersection ({x₀} : Set X) U)
+          (subsetBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
           (fun y hy => eq_basepoint_of_mem_selectedIn_singleton U x₀ hx₀ y hy) ⋙
         (FundamentalGroup.mapOfEq (subsetToAmbient U)
-          (leftBasepoint_toAmbient U x₀ hx₀)).toFunctor := by
+          (subsetBasepoint_toAmbient U x₀ hx₀)).toFunctor := by
   exact fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
-    (selectedIn ({x₀} : Set X) U) ({x₀} : Set X)
-    (leftBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
+    (Set.subspaceIntersection ({x₀} : Set X) U) ({x₀} : Set X)
+    (subsetBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton U x₀ hx₀ y hy)
     x₀ (Set.mem_singleton x₀) (fun _ hy => hy)
-    (subsetToAmbient U) (fun _ h => h) (leftBasepoint_toAmbient U x₀ hx₀)
+    (subsetToAmbient U) (fun _ h => h) (subsetBasepoint_toAmbient U x₀ hx₀)
 
-theorem selectedRightToAmbient_comp_pointedDelooping {X : Type u} [TopologicalSpace X]
-    (V : Set X) (x₀ : X) (hx₀ : x₀ ∈ V) :
-    selectedRightToAmbient ({x₀} : Set X) V ⋙
-        pointedDeloopingFunctor ({x₀} : Set X) x₀ (Set.mem_singleton x₀)
-          (fun _ hy => hy) =
-      pointedDeloopingFunctor (selectedIn ({x₀} : Set X) V)
-          (rightBasepoint V x₀ hx₀) (selectedIn_singleton_mem V x₀ hx₀)
-          (fun y hy => eq_basepoint_of_mem_selectedIn_singleton V x₀ hx₀ y hy) ⋙
-        (FundamentalGroup.mapOfEq (subsetToAmbient V)
-          (rightBasepoint_toAmbient V x₀ hx₀)).toFunctor := by
-  exact fundamentalGroupoidMapOn_comp_pointedDeloopingFunctorOfEq
-    (selectedIn ({x₀} : Set X) V) ({x₀} : Set X)
-    (rightBasepoint V x₀ hx₀) (selectedIn_singleton_mem V x₀ hx₀)
-    (fun y hy => eq_basepoint_of_mem_selectedIn_singleton V x₀ hx₀ y hy)
-    x₀ (Set.mem_singleton x₀) (fun _ hy => hy)
-    (subsetToAmbient V) (fun _ h => h) (rightBasepoint_toAmbient V x₀ hx₀)
-
-theorem fundamentalGroupLeftToAmbient_comp_pointedDeloopingInverse
+theorem fundamentalGroupToAmbient_comp_pointedDeloopingInverse
     {X : Type u} [TopologicalSpace X] (U : Set X) (x₀ : X) (hx₀ : x₀ ∈ U) :
     (FundamentalGroup.mapOfEq (subsetToAmbient U)
-        (leftBasepoint_toAmbient U x₀ hx₀)).toFunctor ⋙
+        (subsetBasepoint_toAmbient U x₀ hx₀)).toFunctor ⋙
         pointedDeloopingInverse ({x₀} : Set X) x₀ (Set.mem_singleton x₀) =
-      pointedDeloopingInverse (selectedIn ({x₀} : Set X) U)
-          (leftBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀) ⋙
-        selectedLeftToAmbient ({x₀} : Set X) U := by
+      pointedDeloopingInverse (Set.subspaceIntersection ({x₀} : Set X) U)
+          (subsetBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀) ⋙
+        selectedToAmbient ({x₀} : Set X) U := by
   exact fundamentalGroupMapOfEq_to_pointedDeloopingInverse_comp
-    (selectedIn ({x₀} : Set X) U) ({x₀} : Set X)
-    (leftBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
+    (Set.subspaceIntersection ({x₀} : Set X) U) ({x₀} : Set X)
+    (subsetBasepoint U x₀ hx₀) (selectedIn_singleton_mem U x₀ hx₀)
     (fun y hy => eq_basepoint_of_mem_selectedIn_singleton U x₀ hx₀ y hy)
     x₀ (Set.mem_singleton x₀) (fun _ hy => hy)
-    (subsetToAmbient U) (fun _ h => h) (leftBasepoint_toAmbient U x₀ hx₀)
-
-theorem fundamentalGroupRightToAmbient_comp_pointedDeloopingInverse
-    {X : Type u} [TopologicalSpace X] (V : Set X) (x₀ : X) (hx₀ : x₀ ∈ V) :
-    (FundamentalGroup.mapOfEq (subsetToAmbient V)
-        (rightBasepoint_toAmbient V x₀ hx₀)).toFunctor ⋙
-        pointedDeloopingInverse ({x₀} : Set X) x₀ (Set.mem_singleton x₀) =
-      pointedDeloopingInverse (selectedIn ({x₀} : Set X) V)
-          (rightBasepoint V x₀ hx₀) (selectedIn_singleton_mem V x₀ hx₀) ⋙
-        selectedRightToAmbient ({x₀} : Set X) V := by
-  exact fundamentalGroupMapOfEq_to_pointedDeloopingInverse_comp
-    (selectedIn ({x₀} : Set X) V) ({x₀} : Set X)
-    (rightBasepoint V x₀ hx₀) (selectedIn_singleton_mem V x₀ hx₀)
-    (fun y hy => eq_basepoint_of_mem_selectedIn_singleton V x₀ hx₀ y hy)
-    x₀ (Set.mem_singleton x₀) (fun _ hy => hy)
-    (subsetToAmbient V) (fun _ h => h) (rightBasepoint_toAmbient V x₀ hx₀)
+    (subsetToAmbient U) (fun _ h => h) (subsetBasepoint_toAmbient U x₀ hx₀)
 
 theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V)
     [PathConnectedSpace U] [PathConnectedSpace V] [PathConnectedSpace (↑(U ∩ V))] :
     basedGroupSquareIsPushoutStatement U V x₀ hx₀ := by
-  let AW := selectedIn ({x₀} : Set X) (U ∩ V)
-  let AU := selectedIn ({x₀} : Set X) U
-  let AV := selectedIn ({x₀} : Set X) V
+  let AW := Set.subspaceIntersection ({x₀} : Set X) (U ∩ V)
+  let AU := Set.subspaceIntersection ({x₀} : Set X) U
+  let AV := Set.subspaceIntersection ({x₀} : Set X) V
   let AX : Set X := {x₀}
   let w₀ := overlapBasepoint U V x₀ hx₀
-  let u₀ := leftBasepoint U x₀ hx₀.1
-  let v₀ := rightBasepoint V x₀ hx₀.2
+  let u₀ := subsetBasepoint U x₀ hx₀.1
+  let v₀ := subsetBasepoint V x₀ hx₀.2
   have hw₀ : w₀ ∈ AW := selectedIn_singleton_mem (U ∩ V) x₀ hx₀
   have hu₀ : u₀ ∈ AU := selectedIn_singleton_mem U x₀ hx₀.1
   have hv₀ : v₀ ∈ AV := selectedIn_singleton_mem V x₀ hx₀.2
@@ -549,9 +507,9 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
   let mWV := (FundamentalGroup.mapOfEq (interToRight U V)
     (interToRight_overlapBasepoint U V x₀ hx₀)).toFunctor
   let mUX := (FundamentalGroup.mapOfEq (subsetToAmbient U)
-    (leftBasepoint_toAmbient U x₀ hx₀.1)).toFunctor
+    (subsetBasepoint_toAmbient U x₀ hx₀.1)).toFunctor
   let mVX := (FundamentalGroup.mapOfEq (subsetToAmbient V)
-    (rightBasepoint_toAmbient V x₀ hx₀.2)).toFunctor
+    (subsetBasepoint_toAmbient V x₀ hx₀.2)).toFunctor
   have hselected := seifertVanKampenOn ({x₀} : Set X) U V hU hV hcover
     (selectedIn_singleton_isRepresentative U x₀ hx₀.1)
     (selectedIn_singleton_isRepresentative V x₀ hx₀.2)
@@ -564,45 +522,45 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
     let Pφ := DX ⋙ φ.hom.toFunctor ⋙ upT
     let Pφ' := DX ⋙ φ'.hom.toFunctor ⋙ upT
     have hUfun : mUX ⋙ φ.hom.toFunctor = mUX ⋙ φ'.hom.toFunctor := by
-      simpa only [mUX, fundamentalGroupLeftToAmbient, GrpCat.hom_ofHom,
+      simpa only [mUX, fundamentalGroupToAmbient, GrpCat.hom_ofHom,
         GrpCat.hom_comp, MonoidHom.comp_toFunctor] using
         congrArg (fun k => k.hom.toFunctor) hφU
     have hVfun : mVX ⋙ φ.hom.toFunctor = mVX ⋙ φ'.hom.toFunctor := by
-      simpa only [mVX, fundamentalGroupRightToAmbient, GrpCat.hom_ofHom,
+      simpa only [mVX, fundamentalGroupToAmbient, GrpCat.hom_ofHom,
         GrpCat.hom_comp, MonoidHom.comp_toFunctor] using
         congrArg (fun k => k.hom.toFunctor) hφV
     have hleft :
-        selectedLeftToAmbient ({x₀} : Set X) U ⋙ Pφ =
-          selectedLeftToAmbient ({x₀} : Set X) U ⋙ Pφ' := by
+        selectedToAmbient ({x₀} : Set X) U ⋙ Pφ =
+          selectedToAmbient ({x₀} : Set X) U ⋙ Pφ' := by
       calc
-        selectedLeftToAmbient ({x₀} : Set X) U ⋙ Pφ =
-            (selectedLeftToAmbient ({x₀} : Set X) U ⋙ DX) ⋙
+        selectedToAmbient ({x₀} : Set X) U ⋙ Pφ =
+            (selectedToAmbient ({x₀} : Set X) U ⋙ DX) ⋙
               φ.hom.toFunctor ⋙ upT := rfl
         _ = (DU ⋙ mUX) ⋙ φ.hom.toFunctor ⋙ upT := by
-          rw [selectedLeftToAmbient_comp_pointedDelooping U x₀ hx₀.1]
+          rw [selectedToAmbient_comp_pointedDelooping U x₀ hx₀.1]
         _ = DU ⋙ (mUX ⋙ φ.hom.toFunctor) ⋙ upT := rfl
         _ = DU ⋙ (mUX ⋙ φ'.hom.toFunctor) ⋙ upT := by rw [hUfun]
         _ = (DU ⋙ mUX) ⋙ φ'.hom.toFunctor ⋙ upT := rfl
-        _ = (selectedLeftToAmbient ({x₀} : Set X) U ⋙ DX) ⋙
+        _ = (selectedToAmbient ({x₀} : Set X) U ⋙ DX) ⋙
               φ'.hom.toFunctor ⋙ upT := by
-          rw [selectedLeftToAmbient_comp_pointedDelooping U x₀ hx₀.1]
-        _ = selectedLeftToAmbient ({x₀} : Set X) U ⋙ Pφ' := rfl
+          rw [selectedToAmbient_comp_pointedDelooping U x₀ hx₀.1]
+        _ = selectedToAmbient ({x₀} : Set X) U ⋙ Pφ' := rfl
     have hright :
-        selectedRightToAmbient ({x₀} : Set X) V ⋙ Pφ =
-          selectedRightToAmbient ({x₀} : Set X) V ⋙ Pφ' := by
+        selectedToAmbient ({x₀} : Set X) V ⋙ Pφ =
+          selectedToAmbient ({x₀} : Set X) V ⋙ Pφ' := by
       calc
-        selectedRightToAmbient ({x₀} : Set X) V ⋙ Pφ =
-            (selectedRightToAmbient ({x₀} : Set X) V ⋙ DX) ⋙
+        selectedToAmbient ({x₀} : Set X) V ⋙ Pφ =
+            (selectedToAmbient ({x₀} : Set X) V ⋙ DX) ⋙
               φ.hom.toFunctor ⋙ upT := rfl
         _ = (DV ⋙ mVX) ⋙ φ.hom.toFunctor ⋙ upT := by
-          rw [selectedRightToAmbient_comp_pointedDelooping V x₀ hx₀.2]
+          rw [selectedToAmbient_comp_pointedDelooping V x₀ hx₀.2]
         _ = DV ⋙ (mVX ⋙ φ.hom.toFunctor) ⋙ upT := rfl
         _ = DV ⋙ (mVX ⋙ φ'.hom.toFunctor) ⋙ upT := by rw [hVfun]
         _ = (DV ⋙ mVX) ⋙ φ'.hom.toFunctor ⋙ upT := rfl
-        _ = (selectedRightToAmbient ({x₀} : Set X) V ⋙ DX) ⋙
+        _ = (selectedToAmbient ({x₀} : Set X) V ⋙ DX) ⋙
               φ'.hom.toFunctor ⋙ upT := by
-          rw [selectedRightToAmbient_comp_pointedDelooping V x₀ hx₀.2]
-        _ = selectedRightToAmbient ({x₀} : Set X) V ⋙ Pφ' := rfl
+          rw [selectedToAmbient_comp_pointedDelooping V x₀ hx₀.2]
+        _ = selectedToAmbient ({x₀} : Set X) V ⋙ Pφ' := rfl
     have hP : Pφ = Pφ' := hselected.hom_ext
       (W := Grpd.of (ULift.{u} (SingleObj T))) hleft hright
     have hup : φ.hom.toFunctor ⋙ upT = φ'.hom.toFunctor ⋙ upT := by
@@ -650,8 +608,8 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
         _ = selectedInterToRight ({x₀} : Set X) U V ⋙ FV := rfl
     obtain ⟨L, hUL, hVL⟩ := hselected.exists_desc
       (W := Grpd.of (ULift.{u} (SingleObj T))) FU FV hcompat
-    change selectedLeftToAmbient ({x₀} : Set X) U ⋙ L = FU at hUL
-    change selectedRightToAmbient ({x₀} : Set X) V ⋙ L = FV at hVL
+    change selectedToAmbient ({x₀} : Set X) U ⋙ L = FU at hUL
+    change selectedToAmbient ({x₀} : Set X) V ⋙ L = FV at hVL
     let L₀ := EX ⋙ L ⋙ ULift.downFunctor
     let lhom := (SingleObj.mapHom _ _).symm L₀
     let l : GrpCat.of (FundamentalGroup X x₀) ⟶ T := GrpCat.ofHom lhom
@@ -659,10 +617,10 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
     have hUfactorFun : mUX ⋙ L₀ = a.hom.toFunctor := by
       calc
         mUX ⋙ L₀ = (mUX ⋙ EX) ⋙ L ⋙ ULift.downFunctor := rfl
-        _ = (EU ⋙ selectedLeftToAmbient ({x₀} : Set X) U) ⋙ L ⋙
+        _ = (EU ⋙ selectedToAmbient ({x₀} : Set X) U) ⋙ L ⋙
               ULift.downFunctor := by
-          rw [fundamentalGroupLeftToAmbient_comp_pointedDeloopingInverse U x₀ hx₀.1]
-        _ = EU ⋙ (selectedLeftToAmbient ({x₀} : Set X) U ⋙ L) ⋙
+          rw [fundamentalGroupToAmbient_comp_pointedDeloopingInverse U x₀ hx₀.1]
+        _ = EU ⋙ (selectedToAmbient ({x₀} : Set X) U ⋙ L) ⋙
               ULift.downFunctor := rfl
         _ = EU ⋙ FU ⋙ ULift.downFunctor :=
           congrArg (fun F => EU ⋙ F ⋙ ULift.downFunctor) hUL
@@ -673,10 +631,10 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
     have hVfactorFun : mVX ⋙ L₀ = b.hom.toFunctor := by
       calc
         mVX ⋙ L₀ = (mVX ⋙ EX) ⋙ L ⋙ ULift.downFunctor := rfl
-        _ = (EV ⋙ selectedRightToAmbient ({x₀} : Set X) V) ⋙ L ⋙
+        _ = (EV ⋙ selectedToAmbient ({x₀} : Set X) V) ⋙ L ⋙
               ULift.downFunctor := by
-          rw [fundamentalGroupRightToAmbient_comp_pointedDeloopingInverse V x₀ hx₀.2]
-        _ = EV ⋙ (selectedRightToAmbient ({x₀} : Set X) V ⋙ L) ⋙
+          rw [fundamentalGroupToAmbient_comp_pointedDeloopingInverse V x₀ hx₀.2]
+        _ = EV ⋙ (selectedToAmbient ({x₀} : Set X) V ⋙ L) ⋙
               ULift.downFunctor := rfl
         _ = EV ⋙ FV ⋙ ULift.downFunctor :=
           congrArg (fun F => EV ⋙ F ⋙ ULift.downFunctor) hVL
@@ -687,12 +645,12 @@ theorem fundamentalGroup_isPushout {X : Type u} [TopologicalSpace X]
     refine ⟨l, ?_, ?_⟩
     · apply GrpCat.hom_ext
       apply (SingleObj.mapHom _ _).injective
-      simpa only [mUX, fundamentalGroupLeftToAmbient, l, lhom,
+      simpa only [mUX, fundamentalGroupToAmbient, l, lhom,
         GrpCat.hom_comp, GrpCat.hom_ofHom,
         MonoidHom.comp_toFunctor, Equiv.apply_symm_apply] using hUfactorFun
     · apply GrpCat.hom_ext
       apply (SingleObj.mapHom _ _).injective
-      simpa only [mVX, fundamentalGroupRightToAmbient, l, lhom,
+      simpa only [mVX, fundamentalGroupToAmbient, l, lhom,
         GrpCat.hom_comp, GrpCat.hom_ofHom,
         MonoidHom.comp_toFunctor, Equiv.apply_symm_apply] using hVfactorFun
 

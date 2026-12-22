@@ -407,15 +407,6 @@ theorem biUnion_list_cons {α : Type*} (f : α → Set Plane) (x : α) (l : List
     · exact ⟨x, Or.inl rfl, hz⟩
     · exact ⟨y, Or.inr hy, hz⟩
 
-/-- `Schoenflies.cover_flatMap`, over an arbitrary index list rather than a list of pieces.
-Belongs beside it in `Schoenflies/Subdivide.lean`; it is here because that module is on
-`main`. -/
-theorem cover_flatMap_list {α : Type*} (f : α → List Piece) (l : List α) :
-    cover (l.flatMap f) = ⋃ x ∈ l, cover (f x) := by
-  induction l with
-  | nil => simp
-  | cons x l ih => rw [List.flatMap_cons, cover_append, ih, biUnion_list_cons]
-
 /-- A preconnected set with two distinct points absorbs finitely many stray points: it cannot
 be a closed set together with finitely many extra points, since each extra point would be
 clopen in it. -/

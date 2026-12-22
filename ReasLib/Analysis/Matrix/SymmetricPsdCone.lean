@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.Matrix.SymmetricSpace
 public import ReasLib.Analysis.Matrix.SymmetricFrobenius
 public import ReasLib.Analysis.Matrix.PosSemidefCone
 public import ReasLib.LinearAlgebra.Matrix.PosSemidef.Trace
@@ -23,21 +24,6 @@ open scoped BigOperators Matrix MatrixOrder
 namespace RealSymmetricMatrixSpace
 
 variable {n : ℕ}
-
-/-- The real symmetric matrices, with the identity-induced Frobenius geometry. -/
-abbrev Space (n : ℕ) : Type :=
-  ↥(selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ))
-
-/-- The rank-one matrix `u uᵀ` is symmetric. -/
-lemma isSymm_vecMulVec_self (u : Fin n → ℝ) :
-    (Matrix.vecMulVec u u).IsSymm := by
-  -- Each entry is `u i * u j`, so commutativity swaps the indices.
-  refine Matrix.IsSymm.ext fun i j ↦ ?_
-  simp [Matrix.vecMulVec_apply, mul_comm]
-
-/-- The canonical symmetric rank-one generator `u uᵀ`. -/
-def rankOne (u : Fin n → ℝ) : Space n :=
-  ⟨Matrix.vecMulVec u u, mem_iff_isSymm.mpr (isSymm_vecMulVec_self u)⟩
 
 /-- Multiplying by the rank-one matrix `u uᵀ` and taking the trace
 recovers the quadratic form `uᵀ X u`. -/

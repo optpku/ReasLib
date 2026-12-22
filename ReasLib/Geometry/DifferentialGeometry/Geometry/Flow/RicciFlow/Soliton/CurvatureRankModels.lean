@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Cur
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.PositiveModelCoverRankThree
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianModelCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.ModelChange
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.ModelChange
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelChange
 
 set_option autoImplicit false
 
@@ -29,23 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [ConnectedSpace M]
 
-omit [ConnectedSpace M] in
-private theorem normalized_model_change
-    {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
-    (h : normalizedGradientRicciSoliton (I := I) g f)
-    (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) :
-    normalizedGradientRicciSoliton (g.transContinuousLinearEquiv L)
-      (f.comp (ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L).symm.toContMDiffMap) := by
-  let Phi := (ContinuousLinearEquiv.toTransContinuousLinearEquiv (n := ∞) I M L).symm
-  refine ⟨RiemannianMetricComplete.pullbackCross g Phi h.1,
-    gradientRicciSoliton_pullbackCross h.2.1 Phi, ?_⟩
-  intro x
-  change metricScalarAt (g.transContinuousLinearEquiv L) x +
-    normGradSqFun (g.transContinuousLinearEquiv L) f x = f x
-  rw [metricScalarAt_transContinuousLinearEquiv,
-    normGradSqFun_transContinuousLinearEquiv g L f x (f.contMDiff.mdifferentiableAt (by simp))]
-  exact h.2.2 x
-
 theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -60,7 +41,8 @@ theorem exists_roundThreeSphere_solitonModelCovering_of_rank_three
   let Phi : M ≃ₘ⟮I, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
   let k : SmoothRiemannianMetric J M := g.transContinuousLinearEquiv L
   let u : C^∞⟮J, M; ℝ⟯ := f.comp Phi.symm.toContMDiffMap
-  have hu : normalizedGradientRicciSoliton k u := normalized_model_change h L
+  have hu : normalizedGradientRicciSoliton k u :=
+    normalizedGradientRicciSoliton.transContinuousLinearEquiv h L
   have hrankk : ∀ x : M, metricCurvatureOperatorRankAt k x (by change Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3; simp) = 3 := by
     intro x
     have hrankg := (gradientRicciSoliton_metricCurvatureOperatorRankAt_eq g f (show (0 : ℝ) ≤ 1 by norm_num)
@@ -117,7 +99,8 @@ private theorem gaussian_cover_of_scalar_zero
   let Phi : M ≃ₘ⟮I, J⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
   let k : SmoothRiemannianMetric J M := g.transContinuousLinearEquiv L
   let u : C^∞⟮J, M; ℝ⟯ := f.comp Phi.symm.toContMDiffMap
-  have hu : normalizedGradientRicciSoliton k u := normalized_model_change h L
+  have hu : normalizedGradientRicciSoliton k u :=
+    normalizedGradientRicciSoliton.transContinuousLinearEquiv h L
   have hz : metricScalarAt k x₀ = 0 :=
     (metricScalarAt_transContinuousLinearEquiv g L x₀).trans hscalar
   obtain ⟨cover, hcover⟩ :=

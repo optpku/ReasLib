@@ -39,10 +39,6 @@ open scoped Topology
 
 namespace DFP.TwoLeg
 
-private theorem eqModPow_congr_right {n : ℕ} {f g k : ℝ → ℝ}
-    (h : EqModPow n f g) (hg : ∀ ε, k ε = g ε) : EqModPow n f k := by
-  exact EqModPow.congr h (fun _ => rfl) hg
-
 private theorem pureScale_path_analytic :
     AnalyticAt ℝ (fun ε : ℝ => ((ε, 2, 1) : ℝ × ℝ × ℝ)) 0 := by
   fun_prop
@@ -56,7 +52,7 @@ theorem radiusFactor_pureScaleJet :
   have hradius' :
       EqModPow 5 (fun ε : ℝ => radiusFactor ε 2 1)
         (fun ε => 1 - (300 / 18) * ε ^ 3 + (54 / 18) * ε ^ 4) := by
-    apply eqModPow_congr_right hradius
+    refine EqModPow.congr hradius (fun _ => rfl) ?_
     intro ε
     ring
   apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ
@@ -79,7 +75,7 @@ theorem stateMap_shape_pureScaleJet :
   have hshape' :
       EqModPow 5 (fun ε : ℝ => (stateMap (ε, 2, 1)).2.1)
         (fun ε => 2 + (348 / 9) * ε ^ 3 - (18 / 9) * ε ^ 4) := by
-    apply eqModPow_congr_right hshape
+    refine EqModPow.congr hshape (fun _ => rfl) ?_
     intro ε
     ring
   apply FiniteTaylorJet.ofFunction_eq_of_sub_isBigO_succ

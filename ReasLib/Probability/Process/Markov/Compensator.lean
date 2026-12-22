@@ -14,6 +14,7 @@ public import ReasLib.Probability.Martingale.SquareVariation
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Tactic.Ring
+import all ReasLib.Probability.Martingale.PartialSum
 
 /-!
 # Drift compensation for matrix Markov chains
@@ -326,21 +327,6 @@ theorem condExp_next_eq_rowIntegral_of_threePointSupport
     _ = ∫ ω in B, g (X (n + 1) ω) ∂μ := hNextMapIntegral
 
 variable [Coe E ℝ]
-
-/-- Finite partial sums belong to `L²` once each summand has an
-integrable square. -/
-private lemma partialSum_memLp_two
-    {μ : Measure Ω} {Y : ℕ → Ω → ℝ}
-    (hY_meas : ∀ n, Measurable (Y n))
-    (hY_sq_int : ∀ n, Integrable (fun ω ↦ (Y n ω) ^ (2 : ℕ)) μ) :
-    ∀ n, MemLp (partialSum Y n) 2 μ := by
-  intro n
-  -- Proof comment: expand the partial sum over `Finset.range n` and sum the `L²` bounds for the
-  -- individual terms.
-  change MemLp (fun ω ↦ ∑ i ∈ Finset.range n, Y i ω) 2 μ
-  exact MeasureTheory.memLp_finsetSum (Finset.range n) fun i _ ↦
-    (MeasureTheory.memLp_two_iff_integrable_sq
-      ((hY_meas i).stronglyMeasurable.aestronglyMeasurable)).2 (hY_sq_int i)
 
 /-- The compensated chain is square integrable at each fixed time
 under the deterministic start law. -/

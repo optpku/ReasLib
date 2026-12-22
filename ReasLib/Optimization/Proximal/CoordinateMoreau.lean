@@ -212,7 +212,6 @@ lemma effectiveDomain_negConcaveConjugate_negTranslatedQuadratic
     simp
   · intro _
     simp [effectiveDomain_eq]
-    change -concaveConjugate (fun x ↦ -quadraticHalfInner n (z - x)) xStar < ⊤
     rw [hvalue]
     let t : ℝ :=
       (dotProduct (z - xStar) (z - xStar)) / 2 - (dotProduct z z) / 2
@@ -254,7 +253,7 @@ lemma fenchelDualObjective_negTranslatedQuadratic {n : ℕ}
         -fenchelConjugate f xStar =
       quadraticHalfInner n z +
         (-fenchelConjugate f xStar - quadraticHalfInner n (z - xStar)) := by
-          simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+          simp [sub_eq_add_neg, add_assoc, add_comm]
     _ = quadraticHalfInner n z +
           -(fenchelConjugate f xStar + quadraticHalfInner n (z - xStar)) := by
           rw [hneg]

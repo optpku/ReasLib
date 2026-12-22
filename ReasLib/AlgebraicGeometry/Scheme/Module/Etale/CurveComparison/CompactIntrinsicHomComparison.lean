@@ -6,7 +6,17 @@ Project repository: https://github.com/optpku/ReasLib
 -/
 
 module
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommArithmeticDualStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteDualStalkComparison
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.IntrinsicDualStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommFiniteCoefficient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LinearHomStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CharacterRootsCoefficient
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactResidualHomology
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import ReasLib.Algebra.Homology.DerivedCategory.Ext.Adjunction
+public import ReasLib.CategoryTheory.Action.ModuleCat.OpenStabilizer.ChangeOfScalars
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommCompletedAction
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CompactDegreePlacement
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommIntrinsicDualTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FiniteThreeTermModel
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.NoncommGroupAlgebraModule
@@ -15,7 +25,9 @@ public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.Resi
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.OpenHomRestrictionComparison
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.LocalHomDerivedTranspose
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.BoundedInjectiveSectionsMap
-public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldTraceStalkResolution
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldFiniteHomStalk
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.InjectiveTargetAugmentation
+public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ResidualNormalizedRootsTrace
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.GeometricScalarRestriction
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.ExactDerivedCochainTransport
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.FieldLocalHomCharacter
@@ -82,9 +94,6 @@ variable [∀ {Y Z : Scheme.{u}} (f : Y ⟶ Z) (F : Z.Etaleᵒᵖ ⥤ ModuleCat.
   (smallEtalePullback f).op.HasLeftKanExtension F]
 variable [HasDerivedCategory (ModuleCat.{u + 1}
   (completedGroupRing R Gal(AlgebraicClosure k/k)))]
-
-/-- The coefficient cardinality is nonzero. -/
-instance card_neZero : NeZero (Nat.card R) := ⟨Nat.ne_of_gt (NoncommFiniteCoefficient.card_pos R)⟩
 
 variable [∀ Y : Scheme.{u}, HasWeakSheafify Y.smallEtaleTopology (ModuleCat.{u + 1} Rᵐᵒᵖᵐᵒᵖ)]
 variable [∀ {Y Z : Scheme.{u}} (f : Y ⟶ Z) (F : Z.Etaleᵒᵖ ⥤ ModuleCat.{u + 1} Rᵐᵒᵖᵐᵒᵖ),

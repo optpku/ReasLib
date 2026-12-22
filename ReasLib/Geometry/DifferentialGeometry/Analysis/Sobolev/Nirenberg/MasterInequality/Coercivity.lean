@@ -340,7 +340,7 @@ theorem nirenberg_principal_decomposition
   have h_diffQuot_a_cont : ∀ i j : Fin d,
       Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y : E => B.a y i j)) :=
-    fun i j => continuous_diffQuot_of_contDiff (d := d) (B.contDiff_a i j) k h
+    fun i j => continuous_diffQuot_of_contDiff (d := d) (B.smooth_a i j) k h
   have h_diffQuot_u_cont :
       Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u) :=
     continuous_diffQuot_of_contDiff (d := d) hu k h
@@ -612,7 +612,6 @@ private theorem principal_pointwise_bound
   · have hη_zero : η x = 0 := image_eq_zero_of_notMem_tsupport hx
     rw [hη_zero]
     simp
-
 
 theorem principal_term_ge_lambda_norm_sq
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

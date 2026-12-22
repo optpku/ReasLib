@@ -51,7 +51,6 @@ def piMapComponent (H : ∀ t, Homotopy (a t) (b t)) {n : ℕ} (i : Fin (n + 1))
 
 namespace piMapComponent
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem evaluation_hom_π (F : T → SimplicialObject C)
     [FunctorCategory.HasPointwiseProduct F] (k : SimplexCategoryᵒᵖ) (t : T) :
     (FunctorCategory.evaluation.piIso F k).hom ≫
@@ -221,7 +220,7 @@ maps. -/
 theorem piMap (hab : ∀ t, Homotopic (a t) (b t)) :
     Homotopic (Limits.Pi.map a) (Limits.Pi.map b) := by
   classical
-  letI := Fintype.ofFinite T
+  let := Fintype.ofFinite T
   have single (c : ∀ t, X t ⟶ Y t) (t : T) {f g : X t ⟶ Y t}
       (hfg : Homotopic f g) :
       Homotopic (Limits.Pi.map (Function.update c t f))

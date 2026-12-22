@@ -32,7 +32,7 @@ theorem isOpenImmersion_of_isClosedImmersion
     IsOpenImmersion f := by
   -- Local instance justification (proof-local temporary data): temporarily register `hf`
   -- so closed-immersion-derived APIs can use the explicit hypothesis.
-  letI : IsClosedImmersion f := hf
+  let : IsClosedImmersion f := hf
   exact IsOpenImmersion.of_flat_of_mono f
 
 /-- The image of a flat closed immersion of finite presentation is open and closed. -/
@@ -43,10 +43,10 @@ theorem isClopen_range_of_flat_closedImmersion
     IsOpen (Set.range f.base) ∧ IsClosed (Set.range f.base) := by
   -- Local instance justification (proof-local temporary data): temporarily register `hf`
   -- so closed-immersion-derived APIs can use the explicit hypothesis.
-  letI : IsClosedImmersion f := hf
+  let : IsClosedImmersion f := hf
   -- Local instance justification (proof-local temporary data): temporarily register the derived
   -- open-immersion proof so the canonical `isOpenEmbedding` API is available.
-  haveI : IsOpenImmersion f := IsOpenImmersion.of_flat_of_mono f
+  have : IsOpenImmersion f := IsOpenImmersion.of_flat_of_mono f
   exact ⟨f.isOpenEmbedding.isOpen_range, f.isClosedEmbedding.isClosed_range⟩
 
 end AlgebraicGeometry

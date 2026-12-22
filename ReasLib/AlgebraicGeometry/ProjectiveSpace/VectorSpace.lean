@@ -77,7 +77,7 @@ noncomputable def gradedAlgebraGenerator :
     V →ₗ[k] DirectSum ℕ (fun i ↦ ↥(grading k V i)) :=
   DirectSum.lof k ℕ (fun i ↦ ↥(grading k V i)) 1 ∘ₗ
     (SymmetricAlgebra.ι k V).codRestrict _ fun v ↦ by
-      simpa [grading] using LinearMap.mem_range_self (SymmetricAlgebra.ι k V) v
+      simp [grading]
 
 /-- The explicit homogeneous decomposition map for the symmetric algebra. -/
 noncomputable def gradedAlgebraDecompose :

@@ -49,9 +49,9 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
         have h := congrArg (fun z ↦ t ≫ z) hab
         exact (Category.assoc t a (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints)).trans
           (h.trans (Category.assoc t b (q.hom : yoneda.obj q.overObj ⟶ X.functorOfPoints)).symm))
-  haveI : Subsingleton p.overObj.left :=
+  have : Subsingleton p.overObj.left :=
     inferInstanceAs (Subsingleton (Spec (.of p.K)))
-  haveI : IsIntegral p.overObj.left :=
+  have : IsIntegral p.overObj.left :=
     inferInstanceAs (IsIntegral (Spec (.of p.K)))
   -- Represent the fibre product of the two field spectra over `X`.
   let hr := Functor.relativelyRepresentable.of_diag X.representableDiagonal q.hom
@@ -60,9 +60,9 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
   let b : R ⟶ p.overObj := hr.snd p.hom
   have hR : IsPullback (yoneda.map a) (yoneda.map b) q.hom p.hom :=
     hr.isPullback' p.hom
-  haveI : Mono (yoneda.map b) := hR.mono_snd_of_mono hmono
-  haveI : Mono b := yoneda.mono_of_mono_map inferInstance
-  haveI : Mono b.left := inferInstance
+  have : Mono (yoneda.map b) := hR.mono_snd_of_mono hmono
+  have : Mono b := yoneda.mono_of_mono_map inferInstance
+  have : Mono b.left := inferInstance
   -- The common extension supplies a point of this fibre product.
   let i : e.point.overObj ⟶ q.overObj :=
     Over.homMk e.right.schemeHom e.right.fac_structure
@@ -72,18 +72,18 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
     e.right.fac_hom.trans e.left.fac_hom.symm
   let lift : e.point.overObj ⟶ R := hr.lift' i j hij
   let x : R.left := lift.left (default : Spec (.of e.point.K))
-  haveI : Subsingleton R.left :=
+  have : Subsingleton R.left :=
     ⟨fun x y ↦ b.left.injective (Subsingleton.elim _ _)⟩
-  haveI : CompactSpace R.left := inferInstance
-  haveI : Surjective b.left := ⟨fun y ↦ ⟨x, Subsingleton.elim _ _⟩⟩
-  haveI : Flat b.left := inferInstance
-  haveI : QuasiCompact b.left := inferInstance
+  have : CompactSpace R.left := inferInstance
+  have : Surjective b.left := ⟨fun y ↦ ⟨x, Subsingleton.elim _ _⟩⟩
+  have : Flat b.left := inferInstance
+  have : QuasiCompact b.left := inferInstance
   -- A nonempty monomorphism into a field spectrum is an isomorphism.
-  haveI : IsIso b.left := Flat.isIso_of_surjective_of_mono b.left
-  haveI : IsIso ((Over.forget S).map b) := by
+  have : IsIso b.left := Flat.isIso_of_surjective_of_mono b.left
+  have : IsIso ((Over.forget S).map b) := by
     change IsIso b.left
     infer_instance
-  haveI : IsIso b := isIso_of_reflects_iso b (Over.forget S)
+  have : IsIso b := isIso_of_reflects_iso b (Over.forget S)
   let f : p.overObj ⟶ q.overObj := inv b ≫ a
   refine ⟨⟨f.left, Over.w f, ?_⟩⟩
   change yoneda.map (inv b ≫ a) ≫ q.hom =
@@ -109,7 +109,7 @@ theorem Factorization.nonempty_of_commonExtension_of_mono {S : Scheme.{u}}
 /-- Factorizations through a monomorphic field-valued point are unique. -/
 theorem Factorization.subsingleton_of_mono {S : Scheme.{u}} {X : AlgebraicSpace S}
     {p q : FieldValuedPoint X} (hq : Mono q.hom) : Subsingleton (p.Factorization q) := by
-  letI : Mono q.hom := hq
+  let : Mono q.hom := hq
   refine ⟨fun φ ψ ↦ ?_⟩
   rcases φ with ⟨f, hf, hfx⟩
   rcases ψ with ⟨g, hg, hgx⟩

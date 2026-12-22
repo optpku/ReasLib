@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.L
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.MixedDerivativeH5Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CurvatureCommutatorH5Bounds
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopKernelBounds
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceSecondDerivativePairingBounds
 
 set_option autoImplicit false
 
@@ -39,36 +40,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private theorem abs_add_sub_sub_sub_sub_le
-    (a b c d e f : ℝ) :
-    |a + b - c - d - e - f| ≤ |a| + |b| + |c| + |d| + |e| + |f| := by
-  calc
-    |a + b - c - d - e - f| ≤ |a + b - c - d - e| + |f| := abs_sub _ _
-    _ ≤ (|a + b - c - d| + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ ((|a + b - c| + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a + b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_sub _ _
-    _ ≤ (((|a| + |b| + |c|) + |d|) + |e|) + |f| := by
-      gcongr
-      exact abs_add_le a b
-
-private theorem two_mul_le_eps {eta x y : ℝ} (heta : 0 < eta) :
-    2 * x * y ≤ eta * x ^ 2 + eta⁻¹ * y ^ 2 := by
-  have hinv : 0 ≤ eta⁻¹ := inv_nonneg.mpr heta.le
-  have hs := mul_nonneg hinv (sq_nonneg (eta * x - y))
-  have hexpand :
-      eta⁻¹ * (eta * x - y) ^ 2 =
-        eta * x ^ 2 - 2 * x * y + eta⁻¹ * y ^ 2 := by
-    field_simp [ne_of_gt heta]
-    ring
-  rw [hexpand] at hs
-  linarith
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] in
@@ -113,7 +84,7 @@ private theorem center_sum_h5
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11L.toFun| +
           |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun P11R.toFun| := by
     rw [hinner]
-    exact abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
+    exact Internal.abs_add_sub_sub_sub_sub_le _ _ _ _ _ _
   calc
     2 * |tensorL2Inner (I := I) (M := M) g 0 2 V.toFun
         (J + Cross).toFun| ≤
@@ -396,7 +367,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
         e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
       calc
         2 * Cmix * y * z * q = 2 * z * (Cmix * y * q) := by ring
-        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_eps he
+        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_add_mul_sq he
         _ = e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
           dsimp only [Gmix]
           ring
@@ -442,7 +413,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
     calc
       _ ≤ Gk * y * q * z := hk'
       _ = 2 * z * ((Gk * y * q) / 2) := by ring
-      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_eps he
+      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_add_mul_sq he
       _ ≤ e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2 := by
         refine add_le_add le_rfl ?_
         calc

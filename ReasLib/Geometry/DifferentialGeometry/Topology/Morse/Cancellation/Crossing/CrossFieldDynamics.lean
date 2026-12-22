@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 open DifferentialGeometry
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 noncomputable section
 
@@ -1165,9 +1165,9 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
   set x := (D.chart r hr).χ y with hx
   have hr₀ := (D.chart r hr).hr₀
   have hneg_y : negPart (D.chart r hr).hk y = t • e :=
-    ModelField.negPart_recombine (D.chart r hr).hk _ _
+    negPart_recombine (D.chart r hr).hk _ _
   have hpos_y : posPart (D.chart r hr).hk y = 0 :=
-    ModelField.posPart_recombine (D.chart r hr).hk _ _
+    posPart_recombine (D.chart r hr).hk _ _
   have hnorm_te : ‖t • e‖ = t := by
     rw [norm_smul, he, mul_one, Real.norm_eq_abs, abs_of_pos ht]
   have hny : morseNorm n y = t := by
@@ -1264,14 +1264,14 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     refine (D.chart r hr).χ.left_inv ((D.chart r hr).hsrc _ ?_)
     have h1 := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
       (D.chart r hr).hk (recombine (D.chart r hr).hk (τ • e) 0)
-    rw [ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, norm_smul, he,
+    rw [negPart_recombine, posPart_recombine, norm_zero, norm_smul, he,
       mul_one, Real.norm_eq_abs, abs_of_pos hτ.1] at h1
     have h2 : morseNorm n (recombine (D.chart r hr).hk (τ • e) 0) ≤ t :=
       MorseNormalChart.morseNorm_le_of_sq_le ht.le (by nlinarith [hτ.2, hτ.1])
     exact (h2.trans htr.le).trans (D.hrm r hr).2
   have hττ : τ = t' := by
     simp only at hσeq
-    rw [hγσ, ModelField.negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
+    rw [hγσ, negPart_recombine, norm_smul, he, mul_one, Real.norm_eq_abs,
       abs_of_pos hτ.1] at hσeq
     exact hσeq
   rw [neg_neg, hτeq, hττ]

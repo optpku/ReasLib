@@ -9,7 +9,9 @@ module
 
 public import ReasLib.CategoryTheory.Sites.Family.CoverLifting
 public import ReasLib.CategoryTheory.Sites.Point.OrderedRefinement.Basic
-public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.EssentiallySmall
+public import ReasLib.CategoryTheory.Sites.Point.EssentiallySmallFiber.Basic
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.Fiber
+public import ReasLib.CategoryTheory.Sites.Point.Reindexing.OrderEmbedding.Basic
 
 /-!
 # Finite-cover requests along refinements

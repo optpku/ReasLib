@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.Section34FaceBallVocabulary
 import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
@@ -421,13 +422,6 @@ section CurveCrossing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-def HasPLSurfaceCurveCrossingAt (S A B : Set E) (x : E) : Prop :=
-  ∃ (U V : Set E) (φ : E → E) (T P Q : Submodule ℝ E),
-    IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ IsPLHomeomorphOn φ U V ∧ φ x = 0 ∧
-      Module.finrank ℝ T = 2 ∧ Module.finrank ℝ P = 1 ∧ Module.finrank ℝ Q = 1 ∧
-      P ≤ T ∧ Q ≤ T ∧ P ⊓ Q = ⊥ ∧ ∀ᶠ y in 𝓝 x,
-        (y ∈ S ↔ φ y ∈ T) ∧ (y ∈ A ↔ φ y ∈ P) ∧ (y ∈ B ↔ φ y ∈ Q)
-
 end CurveCrossing
 
 section FirstHomology
@@ -532,7 +526,7 @@ def Section34CompactFaceBallInvariants
     HasPLCrossingAt (fblBd s) (frontier (⋃ w, tgtV w)) y) ∧
   (∀ (s : Section34CompactSimplexIndex K 3) (e : Section34CompactEdgeIndex K K'),
     ∀ y ∈ fblBd s ∩ tgtEBd e,
-      HasPLSurfaceCurveCrossingAt (frontier (⋃ w, tgtV w))
+      HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w))
         (fblBd s ∩ frontier (⋃ w, tgtV w)) (tgtEBd e) y) ∧
   (∀ s, CarriesIntegralFirstHomologyOnto
     (fblBd s ∩ frontier (section34CompactFaceTorus tgtV s)) (section34CompactFaceTorus tgtV s)) ∧

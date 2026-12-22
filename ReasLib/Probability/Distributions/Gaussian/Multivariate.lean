@@ -365,8 +365,8 @@ theorem HasMultivariateNormalLaw.of_charFun_eq
       (funext fun t ↦ (hchar t).trans (charFun_multivariateGaussian hC.posSemidef t).symm)
   have hX_meas : AEMeasurable X P := by
     rcases isEmpty_or_nonempty ι with hι | ⟨⟨i⟩⟩
-    · letI := hι
-      letI : Subsingleton (EuclideanSpace ℝ ι) :=
+    · let := hι
+      let : Subsingleton (EuclideanSpace ℝ ι) :=
         ⟨fun _ _ ↦ PiLp.ext fun j ↦ isEmptyElim j⟩
       exact aemeasurable_of_subsingleton_codomain
     · by_contra hX

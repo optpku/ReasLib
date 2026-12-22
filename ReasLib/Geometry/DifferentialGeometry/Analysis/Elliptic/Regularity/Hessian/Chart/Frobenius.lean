@@ -111,18 +111,6 @@ private lemma clm_bilinear_expand_two_sums
   intro j _
   ring
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma g_inner_bilinear_expand_two_sums
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (n : ℕ)
-    (c : Fin n → ℝ) (d : Fin n → ℝ)
-    (u w : Fin n → TangentSpace I x) :
-    g.inner x (∑ i : Fin n, c i • u i) (∑ j : Fin n, d j • w j) =
-      ∑ i : Fin n, ∑ j : Fin n,
-        c i * d j * g.inner x (u i) (w j) :=
-  clm_bilinear_expand_two_sums (I := I) (g.inner x) n c d u w
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma chartGramMatrix_alpha_eq_PGPt
@@ -830,7 +818,7 @@ theorem smoothTensorPairingChart_eq_hessPairingChart_pullback
     {y : EuclN} (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     smoothTensorPairingChart (I := I) (M := M) g α φ v y =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v)
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
   classical
   set x_y : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_y_def

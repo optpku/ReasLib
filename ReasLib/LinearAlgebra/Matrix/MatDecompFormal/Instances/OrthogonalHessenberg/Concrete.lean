@@ -74,7 +74,7 @@ lemma boundaryColumnBasis_head
     boundaryColumnBasis c (headElem (α := ι)) =
       normalizedBoundaryColumn c hc := by
   classical
-  simpa only [boundaryColumnBasis, dif_neg hc] using
+  simpa only [boundaryColumnBasis, dite_eq_right hc] using
     (EuclideanSpace.orthonormalBasisWithVector (headElem (α := ι))
       (normalizedBoundaryColumn c hc) (normalizedBoundaryColumn_norm c hc)).2
 

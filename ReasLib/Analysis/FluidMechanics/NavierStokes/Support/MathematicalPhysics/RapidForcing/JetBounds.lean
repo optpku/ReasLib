@@ -11,9 +11,6 @@ open scoped BigOperators Topology ENNReal ContDiff
 open Set Filter
 namespace RapidForcing
 
-lemma finite_order (k : ℕ) : (k : ℕ∞ω) ≤ (⊤ : ℕ∞) := by
-  exact_mod_cast (le_top : (k : ℕ∞) ≤ ⊤)
-
 section JetEstimates
 variable {E F G : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -21,12 +18,14 @@ lemma jet_sum_le {ι : Type} (s : Finset ι) (f : ι → E → F)
     (hf : ∀ i ∈ s, ContDiff ℝ (⊤ : ℕ∞) (f i)) (k : ℕ) (x : E) :
     ‖iteratedFDeriv ℝ k (fun y => ∑ i ∈ s, f i y) x‖ ≤
       ∑ i ∈ s, ‖iteratedFDeriv ℝ k (f i) x‖ := by
-  rw [iteratedFDeriv_fun_sum_apply (fun i hi => ((hf i hi).of_le (finite_order k)).contDiffAt)]
+  rw [iteratedFDeriv_fun_sum_apply (fun i hi =>
+    ((hf i hi).of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl k)).contDiffAt)]
   exact norm_sum_le _ _
 lemma jet_postcomp_le (L : F →L[ℝ] G) {f : E → F}
     (hf : ContDiff ℝ (⊤ : ℕ∞) f) (k : ℕ) (x : E) (C : ℝ) (hC : ‖L‖ ≤ C) :
     ‖iteratedFDeriv ℝ k (fun y => L (f y)) x‖ ≤ C * ‖iteratedFDeriv ℝ k f x‖ :=
-  (L.norm_iteratedFDeriv_comp_left hf.contDiffAt (finite_order k)).trans
+  (L.norm_iteratedFDeriv_comp_left hf.contDiffAt
+    (ENat.natCast_le_of_coe_top_le_withTop le_rfl k)).trans
     (mul_le_mul_of_nonneg_right hC (norm_nonneg _))
 lemma jet_smul_const_le {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     (v : F) (k : ℕ) (x : E) :

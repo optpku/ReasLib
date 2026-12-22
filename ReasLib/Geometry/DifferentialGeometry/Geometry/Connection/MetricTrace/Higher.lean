@@ -93,7 +93,7 @@ private theorem headFreezeNabla
         funext a
         fin_cases a <;> rfl
       rw [hV2p, hV3p]
-      simp [B, metricTrace_tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
+      simp [B, Tensor0SBundle.tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
     rw [hfun]
   have hBcorr :
       (∑ a : Fin 2,
@@ -213,7 +213,7 @@ theorem nabla2Trace02
         B p (vec2 (I := I) (basisp (slots 0)) (basisp (slots 1))) =
           nablaA p (vec3 (I := I) (Ysec p)
             (basisp (slots 0)) (basisp (slots 1))) := by
-      simp [B, metricTrace_tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
+      simp [B, Tensor0SBundle.tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
     rw [hcurry]
     simpa [metricTrace_finCons_vec2_eq_vec3 (I := I)] using hreal
   have hdu_fun :

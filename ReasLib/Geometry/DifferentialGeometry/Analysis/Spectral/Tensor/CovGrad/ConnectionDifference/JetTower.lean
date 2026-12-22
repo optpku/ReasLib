@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Laplacian.Musical
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.FibreBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CotangentCovariantDerivative
@@ -144,56 +145,6 @@ omit [I.Boundaryless]
       TensorRSSpace.ofCLM
         ((g0FlatCLM (I := I) g₀ x).comp (inverseMetricSharpFib (I := I) g₁ x)) := rfl
 
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_add' (x : M) (om : Tensor0SSpace 1 I x)
-    (a b : TangentSpace I x) :
-    om (fun _ : Fin 1 => a + b) = om (fun _ : Fin 1 => a) + om (fun _ : Fin 1 => b) := by
-  let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
-    (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-  have ha : (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ : Fin 1 => a) = φ a := by rfl
-  have hb : (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ : Fin 1 => b) = φ b := by rfl
-  have hab : (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ : Fin 1 => a + b) = φ (a + b) := by rfl
-  change (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ => a + b) = _
-  rw [hab, ha, hb, map_add]
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_smul' (x : M) (om : Tensor0SSpace 1 I x)
-    (c : ℝ) (a : TangentSpace I x) :
-    om (fun _ : Fin 1 => c • a) = c • om (fun _ : Fin 1 => a) := by
-  let φ := continuousMultilinearCurryFin1 ℝ (TangentSpace I x) ℝ
-    (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-  have ha : (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ : Fin 1 => a) = φ a := by rfl
-  have hca : (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ : Fin 1 => c • a) = φ (c • a) := by rfl
-  change (om : ContinuousMultilinearMap ℝ (fun _ : Fin 1 => TangentSpace I x) ℝ)
-      (fun _ => c • a) = _
-  rw [hca, ha, map_smul]
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_neg' (x : M) (om : Tensor0SSpace 1 I x)
-    (a : TangentSpace I x) :
-    om (fun _ : Fin 1 => -a) = -om (fun _ : Fin 1 => a) := by
-  have h := tensor0SOne_apply_smul' (I := I) x om (-1) a
-  simp only [neg_smul, one_smul] at h
-  exact h
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma tensor0SOne_apply_sub' (x : M) (om : Tensor0SSpace 1 I x)
-    (a b : TangentSpace I x) :
-    om (fun _ : Fin 1 => a - b) = om (fun _ : Fin 1 => a) - om (fun _ : Fin 1 => b) := by
-  rw [show (fun _ : Fin 1 => a - b) = (fun _ : Fin 1 => a + (-b)) from by
-    funext _; rw [sub_eq_add_neg]]
-  rw [tensor0SOne_apply_add' (I := I) x om, tensor0SOne_apply_neg' (I := I) x om, sub_eq_add_neg]
-
 def sharpFlatRaiseEndo (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   (inverseMetricSharpFib (I := I) g₀ x).comp (g0FlatCLM (I := I) g₁ x)
@@ -249,7 +200,7 @@ def raisedKoszulPairing (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               raisedKoszulVec_apply, add_apply, map_add]
-            rw [tensor0SOne_apply_add' (I := I) x om]
+            rw [Geometry.Curvature.Internal.tensor0SOne_apply_add (I := I) x om]
       map_update_smul' := by
         have hne10 : (1 : Fin 2) ≠ 0 := by decide
         have hne01 : (0 : Fin 2) ≠ 1 := by decide
@@ -258,7 +209,7 @@ def raisedKoszulPairing (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
           · simp only [Fin.isValue, Fin.mk_zero, Fin.mk_one, Function.update_self,
               Function.update_of_ne, ne_eq, hne10, hne01, not_false_eq_true,
               raisedKoszulVec_apply, smul_apply, map_smul]
-            rw [tensor0SOne_apply_smul' (I := I) x om]
+            rw [Geometry.Curvature.Internal.tensor0SOne_apply_smul (I := I) x om]
       cont := by
         have hpair : Continuous (fun YZ : Fin 2 → TangentSpace I x => (YZ 0, YZ 1)) :=
           (continuous_apply 0).prodMk (continuous_apply 1)
@@ -466,17 +417,6 @@ private lemma connectionDifferencePairing_eq_raisedKoszul_sharpFlat (g₀ g₁ :
   rw [hPinner, cotangentToDual_g0FlatCLM (I := I) g₁ x D u]
   rw [g₁.symm x D u, hu]
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [BoundarylessManifold I M] in
-omit [T2Space M] [SigmaCompactSpace M] in
-private lemma connectionDifferenceVec_eq_invSharp_koszul
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x (Y x) (X x) =
-      inverseMetricSharpFib (I := I) g₁ x
-        (koszulCovGradCovec (I := I) (M := M) g₀ g₁ X Y x) :=
-  connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X Y x
-
 omit [SigmaCompactSpace M] in
 theorem connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -576,7 +516,7 @@ theorem covDerivConnectionDifference_g1inner_eq_secondCovGrad_lowerTerms
         smoothExtensionTangent_contMDiff (I := I) x ζ⟩
         : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x = ζ :=
       smoothExtensionTangent_eq (I := I) x ζ
-    have h := connectionDifferenceVec_eq_invSharp_koszul (I := I) (M := M) g₀ g₁ X
+    have h := connectionDifference_eq_operatorFieldApplication_invGram_covGrad (I := I) (M := M) g₀ g₁ X
       ⟨smoothExtensionTangent (I := I) x ζ,
         smoothExtensionTangent_contMDiff (I := I) x ζ⟩ x
     rw [hζfx] at h
@@ -628,21 +568,13 @@ def dualCotangentCLM (x : M) :
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma cotangentToCLM_apply_vec (x : M) (α : Tensor0SSpace 1 I x) (w : TangentSpace I x) :
-    cotangentToCLM (I := I) α w = α (fun _ : Fin 1 => w) := by
-  have h := cotangentToDual_apply (I := I) α w
-  rw [show cotangentToDual (I := I) α w = cotangentToCLM (I := I) α w from rfl] at h
-  exact h
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma cotangentToCLM_add (x : M) (om om' : Tensor0SSpace 1 I x) :
     cotangentToCLM (I := I) (om + om') =
       cotangentToCLM (I := I) om + cotangentToCLM (I := I) om' := by
   apply ContinuousLinearMap.ext
   intro w
-  rw [add_apply, cotangentToCLM_apply_vec, cotangentToCLM_apply_vec,
-    cotangentToCLM_apply_vec, add_apply]
+  rw [add_apply, Geometry.Connection.Internal.cotCLM_apply, Geometry.Connection.Internal.cotCLM_apply,
+    Geometry.Connection.Internal.cotCLM_apply, add_apply]
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -650,18 +582,8 @@ private lemma cotangentToCLM_smul (x : M) (c : ℝ) (om : Tensor0SSpace 1 I x) :
     cotangentToCLM (I := I) (c • om) = c • cotangentToCLM (I := I) om := by
   apply ContinuousLinearMap.ext
   intro w
-  rw [smul_apply, cotangentToCLM_apply_vec, cotangentToCLM_apply_vec,
+  rw [smul_apply, Geometry.Connection.Internal.cotCLM_apply, Geometry.Connection.Internal.cotCLM_apply,
     smul_apply]
-
-omit [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma cotangentToCLM_sub (x : M) (om om' : Tensor0SSpace 1 I x) :
-    cotangentToCLM (I := I) (om - om') =
-      cotangentToCLM (I := I) om - cotangentToCLM (I := I) om' := by
-  apply ContinuousLinearMap.ext
-  intro w
-  rw [sub_apply, cotangentToCLM_apply_vec, cotangentToCLM_apply_vec,
-    cotangentToCLM_apply_vec, sub_apply]
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -895,7 +817,7 @@ private lemma flatTermCovec_eval (g₀ g₁ : SmoothRiemannianMetric I M) (x : M
   change (-(cotangentToCLM (I := I) om))
       (((PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x).flip v0) w) = _
   rw [neg_apply, ContinuousLinearMap.flip_apply]
-  rw [cotangentToCLM_apply_vec]
+  rw [Geometry.Connection.Internal.cotCLM_apply]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1265,47 +1187,6 @@ private lemma tensorSectionMDiffAt_raisedKoszulPairing
     (v := fun y : M => om y) hτ hw
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-theorem cotangentToCLMField_contMDiff
-    (Dsec : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞ (fun x : M => Tensor0SSpace 1 I x)) :
-    ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun z : M => TangentSpace I z →L[ℝ] ℝ) b
-        (cotangentToCLM (I := I) (Dsec b))) := by
-  classical
-  apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
-    (F₁ := E) (V₁ := fun z : M => TangentSpace I z)
-    (F₂ := ℝ) (V₂ := fun _ : M => ℝ)
-    (φ := fun b : M => cotangentToCLM (I := I) (Dsec b))
-  intro Z
-  have hscalar : ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun b : M => Tensor0SSpace.toModel (Dsec b) (fun _ : Fin 1 => Z b)) :=
-    TensorMultilinear.contMDiff_section_apply (n := 1)
-      (fun b : M => Dsec b) Dsec.contMDiff
-      (fun _ : Fin 1 => fun b : M => Z b) (fun _ => Z.contMDiff)
-  have hmk : ContMDiff I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun b : M => TotalSpace.mk' ℝ (E := Bundle.Trivial M ℝ) b
-        (Tensor0SSpace.toModel (Dsec b) (fun _ : Fin 1 => Z b))) := by
-    intro x
-    exact (contMDiffAt_section (F := ℝ) (E := Bundle.Trivial M ℝ) x).mpr (hscalar x)
-  refine hmk.congr (fun b => ?_)
-  change (⟨b, Tensor0SSpace.toModel (Dsec b) (fun _ : Fin 1 => Z b)⟩ :
-      TotalSpace ℝ (Bundle.Trivial M ℝ))
-    = TotalSpace.mk' ℝ (E := fun _ : M => ℝ) b (cotangentToCLM (I := I) (Dsec b) (Z b))
-  rw [cotangentToCLM_apply_vec]
-  rfl
-
-omit [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private lemma sharpFlatEndoCc_apply_covec (g₀ g₁ : SmoothRiemannianMetric I M) (y : M)
-    (D : Tensor0SSpace 1 I y) :
-    (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 1 I y from
-        (sharpFlatEndoCc (I := I) g₀ g₁).toSection y) D =
-      g0FlatCLM (I := I) g₀ y (inverseMetricSharpFib (I := I) g₁ y D) := by
-  rw [sharpFlatEndoCc_toSection]
-  rfl
-
-omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma cotangentToCLM_eq_metricFlat_g0Flat_sharp
     (g₀ g₁ : SmoothRiemannianMetric I M) (y : M) (D : Tensor0SSpace 1 I y) :
@@ -1315,54 +1196,8 @@ private lemma cotangentToCLM_eq_metricFlat_g0Flat_sharp
         (fun b : M => inverseMetricSharpFib (I := I) g₁ b D) y := by
   apply ContinuousLinearMap.ext
   intro u
-  rw [cotangentToCLM_apply_vec, ← cotangentToDual_apply,
+  rw [Geometry.Connection.Internal.cotCLM_apply, ← cotangentToDual_apply,
     cotangentToDual_g0FlatCLM, DifferentialGeometry.Geometry.Connection.metricFlat_apply]
-
-omit [CompactSpace M] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private lemma tensor0SDeriv_one_D_eq_dualToCotangent_cotangentCov
-    (g₀ : SmoothRiemannianMetric I M)
-    (Dsec : ContMDiffSection I (Tensor0SModel 1 ℝ E) ∞ (fun x : M => Tensor0SSpace 1 I x))
-    (x : M) (v0 : TangentSpace I x) :
-    Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
-        (fun y : M => Dsec y) x v0 =
-      dualToCotangent (I := I)
-        ((cotangentCov (LeviCivita (I := I) g₀)).toFun
-          (fun b : M => cotangentToCLM (I := I) (Dsec b)) x v0) := by
-  classical
-  apply cotangentToDualLinear_injective (I := I) (x := x)
-  apply LinearMap.ext
-  intro u
-  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply, cotangentToDual_dualToCotangent]
-  obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
-    (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x u
-  have hDmd : DifferentialGeometry.Geometry.Connection.TensorSectionMDiffAt (I := I) 1
-    (fun y : M => Dsec y) x :=
-    (Dsec.contMDiff x).mdifferentiableAt (by norm_num)
-  have hbridge := tensor0SCovariantDerivative_one_cotangentToCLM
-    (I := I) g₀ (fun y : M => Dsec y) hDmd Y v0
-  have hθmd : MDiffAtCotangent (I := I) (fun b : M => cotangentToCLM (I := I) (Dsec b)) x := by
-    have h1 : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-        (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
-          (E := fun z : M => TangentSpace I z →L[ℝ] ℝ) b
-          (cotangentToCLM (I := I) (Dsec b))) :=
-      cotangentToCLMField_contMDiff (I := I) Dsec
-    exact (h1 x).mdifferentiableAt (by norm_num)
-  have hYmd : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  have hpair := cotangentCov_dualPairing (LeviCivita (I := I) g₀)
-    (θ := fun b : M => cotangentToCLM (I := I) (Dsec b)) hθmd (Y := fun b : M => Y b) hYmd v0
-  rw [show cotangentToDual (I := I)
-        (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
-          (fun y : M => Dsec y) x v0) u
-      = cotangentToCLM (I := I)
-          (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
-            (fun y : M => Dsec y) x v0) u from rfl]
-  rw [← hYx]
-  rw [hbridge, hpair]
-  simp only [add_sub_cancel_right, ContinuousLinearMap.coe_coe]
-
 omit [SigmaCompactSpace M] in
 private lemma cotangentToCLM_tensorCovDerivAt_sharpFlatEndoCc_eq
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
@@ -1383,7 +1218,7 @@ private lemma cotangentToCLM_tensorCovDerivAt_sharpFlatEndoCc_eq
     (LeviCivita (I := I) g₀) τ.toSection Dsec x v0
   have hτD : ∀ y : M, (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 1 I y from τ.toSection y)
       (Dsec y) = g0FlatCLM (I := I) g₀ y (inverseMetricSharpFib (I := I) g₁ y (Dsec y)) :=
-    fun y => sharpFlatEndoCc_apply_covec (I := I) g₀ g₁ y (Dsec y)
+    fun y => sharpFlatEndoCc_toSection_apply (I := I) g₀ g₁ y (Dsec y)
   have hmain :
       Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
           (fun y : M => (show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 1 I y from τ.toSection y)
@@ -1463,10 +1298,10 @@ private lemma cotangentToCLM_tensorCovDerivAt_sharpFlatEndoCc_eq
           (dualToCotangent (I := I)
             ((cotangentCov (LeviCivita (I := I) g₀)).toFun
               (fun b : M => cotangentToCLM (I := I) (Dsec b)) x v0))) w := by
-    rw [sharpFlatEndoCc_apply_covec (I := I) g₀ g₁ x
+    rw [sharpFlatEndoCc_toSection_apply (I := I) g₀ g₁ x
       (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀) Dsec x v0)]
-    rw [tensor0SDeriv_one_D_eq_dualToCotangent_cotangentCov (I := I) g₀ Dsec x v0]
-    rw [cotangentToCLM_apply_vec]
+    rw [Internal.tensor0SDeriv_one_D_eq_dualToCotangent_cotangentCov (I := I) g₀ Dsec x v0]
+    rw [Geometry.Connection.Internal.cotCLM_apply]
     rw [← cotangentToDual_g0FlatCLM (I := I) g₀ x
       (inverseMetricSharpFib (I := I) g₁ x
         (dualToCotangent (I := I)
@@ -1495,7 +1330,7 @@ private lemma cotangentToCLM_tensorCovDerivAt_sharpFlatEndoCc_eq
         - (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from τ.toSection x)
             (Tensor0SNabla.tensor0SCovariantDerivative I M 1 (LeviCivita (I := I) g₀)
               Dsec x v0) from hLeibniz]
-  rw [cotangentToCLM_sub, sub_apply, hflatpar, hsecondterm]
+  rw [Geometry.Connection.Internal.cotCLM_sub, sub_apply, hflatpar, hsecondterm]
   have hXfun : X = fun b : M => inverseMetricSharpFib (I := I) g₁ b (Dsec b) := rfl
   rw [show (LeviCivita (I := I) g₀).toFun X x v0
         = (LeviCivita (I := I) g₀).toFun
@@ -1553,7 +1388,7 @@ private lemma toModel_tensor0SOne_eq_cotangentToCLM (x : M)
     (α : Tensor0SSpace 1 I x) (w : Fin 1 → E) :
     Tensor0SSpace.toModel α w = cotangentToCLM (I := I) α
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)) := by
-  rw [Tensor0SSpace.toModel_apply_model_vector, cotangentToCLM_apply_vec]
+  rw [Tensor0SSpace.toModel_apply_model_vector, Geometry.Connection.Internal.cotCLM_apply]
   congr 1
   funext i; fin_cases i; rfl
 
@@ -1862,7 +1697,8 @@ theorem raisedKoszul_covGrad_eq_covDerivRaisedKoszulVec
             - raisedKoszulVec (I := I) g₀ g₁ x (Y x)
                 ((LeviCivita (I := I) g₀).toFun (fun b => Z b) x (X x)))
       from by funext k; rw [hvec]]
-  rw [tensor0SOne_apply_sub' (I := I) x (om x), tensor0SOne_apply_sub' (I := I) x (om x)]
+  rw [Geometry.Curvature.Internal.tensor0SOne_apply_sub (I := I) x (om x),
+    Geometry.Curvature.Internal.tensor0SOne_apply_sub (I := I) x (om x)]
   ring
 
 omit [SigmaCompactSpace M] in

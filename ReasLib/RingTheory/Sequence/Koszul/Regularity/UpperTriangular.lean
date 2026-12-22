@@ -8,6 +8,7 @@ Mathematical reference: https://stacks.math.columbia.edu/
 
 module
 
+public import ReasLib.Data.Fin.Triangle
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
@@ -16,6 +17,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 public import Mathlib.RingTheory.Regular.RegularSequence
 public import ReasLib.RingTheory.Sequence.Koszul.Family
 import Mathlib.Tactic.CrossRefAttribute
+import ReasLib.Tactic.StacksAttribute
 
 /-!
 # Universal upper-triangular changes of a finite family
@@ -36,16 +38,14 @@ open MvPolynomial
 
 namespace RingTheory.Sequence.UpperTriangular
 
-/-- The pairs `(i, j)` with `i ≤ j` indexing an upper-triangular matrix. -/
-@[stacks 068Q "upper-triangular matrix indices"]
-abbrev Index (n : ℕ) := { ij : Fin n × Fin n // ij.1 ≤ ij.2 }
+add_to_stacks 068Q "upper-triangular matrix indices" Fin.UpperTriangle
 
 /-- The polynomial algebra in the upper-triangular entries, localized at the product of the
 diagonal variables. -/
 @[stacks 068Q "universal upper-triangular base-change ring"]
 abbrev Ring (R : Type u) [CommRing R] (n : ℕ) :=
   Localization.Away
-    (∏ i : Fin n, (X ⟨(i, i), le_rfl⟩ : MvPolynomial (Index n) R))
+    (∏ i : Fin n, (X ⟨(i, i), le_rfl⟩ : MvPolynomial (Fin.UpperTriangle n) R))
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 
@@ -54,7 +54,7 @@ variable {R : Type u} [CommRing R] {n : ℕ}
 noncomputable def matrix : Matrix (Fin n) (Fin n) (Ring R n) :=
   Matrix.of fun i j ↦
     if hij : i ≤ j then
-      algebraMap (MvPolynomial (Index n) R) (Ring R n) (X ⟨(i, j), hij⟩)
+      algebraMap (MvPolynomial (Fin.UpperTriangle n) R) (Ring R n) (X ⟨(i, j), hij⟩)
     else 0
 
 /-- The family obtained by multiplying `f` by the universal upper-triangular matrix. -/

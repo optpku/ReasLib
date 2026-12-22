@@ -50,7 +50,6 @@ private theorem mdifferentiableWithinAt_tangentBundle_prod {γ : ℝ → M} {γ'
     (Set.subset_univ s)
   exact hcomp.congr (fun u _ => rfl) rfl
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ F] [IsManifold I' ∞ N] in
 private theorem derivWithin_pair {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {Y' : Type*} [NormedAddCommGroup Y'] [NormedSpace ℝ Y']
@@ -65,17 +64,6 @@ private theorem derivWithin_pair {Y : Type*} [NormedAddCommGroup Y] [NormedSpace
       fderivWithin_zero_of_not_uniqueDiffWithinAt hU]
     rfl
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem mfderivWithin_zero_of_not_uniqueDiffWithinAt
-    {γ : ℝ → M} {s : Set ℝ} {x : ℝ} (h : ¬ UniqueDiffWithinAt ℝ s x) :
-    mfderivWithin 𝓘(ℝ, ℝ) I γ s x = 0 := by
-  by_cases hd : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s x
-  · exact hd.mfderivWithin.trans
-      (fderivWithin_zero_of_not_uniqueDiffWithinAt
-        (f := writtenInExtChartAt 𝓘(ℝ, ℝ) I x γ)
-        (fun h' : UniqueMDiffWithinAt 𝓘(ℝ, ℝ) s x => h h'.uniqueDiffWithinAt))
-  · exact mfderivWithin_zero_of_not_mdifferentiableWithinAt hd
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ F] [IsManifold I' ∞ N] in
 private theorem mfderivWithin_prodMk_apply {γ : ℝ → M} {γ' : ℝ → N}
     {s : Set ℝ} {x : ℝ}
@@ -85,9 +73,10 @@ private theorem mfderivWithin_prodMk_apply {γ : ℝ → M} {γ' : ℝ → N}
       (mfderivWithin 𝓘(ℝ, ℝ) I γ s x).prod (mfderivWithin 𝓘(ℝ, ℝ) I' γ' s x) := by
   by_cases hU : UniqueDiffWithinAt ℝ s x
   · exact mfderivWithin_prodMk hγ hγ' hU.uniqueMDiffWithinAt
-  · rw [mfderivWithin_zero_of_not_uniqueDiffWithinAt (I := I.prod I') hU,
-      mfderivWithin_zero_of_not_uniqueDiffWithinAt (I := I) hU,
-      mfderivWithin_zero_of_not_uniqueDiffWithinAt (I := I') hU]
+  · rw [CovariantDerivative.Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt
+      (I := I.prod I') _ hU,
+      CovariantDerivative.Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I) _ hU,
+      CovariantDerivative.Internal.mfderivWithin_curve_eq_zero_of_not_uniqueDiffWithinAt (I := I') _ hU]
     rfl
 
 theorem derivAlongWithin_prod [T2Space M] [T2Space N]

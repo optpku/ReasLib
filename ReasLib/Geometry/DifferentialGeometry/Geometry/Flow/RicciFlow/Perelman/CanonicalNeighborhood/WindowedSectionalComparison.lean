@@ -60,7 +60,7 @@ private theorem windowed_metric_inner_sub_le
     {s : ℝ} (hs : s ∈ Icc (-modelDepth delta) 0)
     {y : sourceOpen W.embedding}
     (hy : (y : W.model.M) ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v w : TangentSpace I3 y) :
+      W.model.basepoint (Real.invSqrt delta)) (v w : TangentSpace I3 y) :
     |(witnessPullbackMetric W.embedding (rescaledMetric S t (S.scalar t x) W.scalar_pos) s).inner
         y v w - (witnessModelMetric W.embedding W.model.S.base.metric s).inner y v w| ≤
       delta * Real.sqrt ((W.model.S.base.metric s).inner (y : W.model.M) v v) *
@@ -91,7 +91,7 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : (1 + delta) * witnessRiemannC delta + delta * C2 ≤ C2⁻¹ / 2) :
     SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)
@@ -106,7 +106,7 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
-  have hR : 0 < modelRadius delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have horder : 2 ≤ modelOrder delta := by
     have hh := five_le_modelOrder W.eps_pos hdelta
     omega
@@ -178,7 +178,7 @@ theorem WindowedModelWitness.sectional_lower_bound_on_canonical_domain_of_small
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hsec : SecLower (W.model.S.base.metric 0) C2⁻¹ K.domain.carrier)
     (hsmall : 2 * C2 * (25 + C2) * delta ≤ 1) :
     SecLower (S.base.metric t) ((8 * C2)⁻¹ * S.scalar t x)

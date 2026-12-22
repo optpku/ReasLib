@@ -51,7 +51,6 @@ private theorem freezeAllButSlots_apply
   · subst hi; simp [freezeAllButSlots]
   · simp [freezeAllButSlots, Function.update_of_ne hi]
 
-
 noncomputable def freezeAllBut04Field
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 4)
@@ -386,16 +385,6 @@ theorem rmFrozenSlotField_apply_vec
       S.base.rm04 t x (Function.update (fun i : Fin 4 => Y i x) q W) :=
   freezeAllBut04Field_apply_vec (I := I) (M := M) (S.base.rm04 t) q Y x W
 
-omit [I.Boundaryless] [IsManifold I 2 M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem rmFrozen_connSmoothInf
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (S.family.connection t) (∞ : WithTop ℕ∞) := by
-  simpa [SolutionFamily.connection, metricCov] using
-    metricCov_smooth (I := I) (M := M) (S.base.metric t)
-
 def nablaRmFrozenSlotField
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (q : Fin 4)
@@ -406,7 +395,7 @@ def nablaRmFrozenSlotField
   totalNabla0S (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (rmFrozen_connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (connSmoothInf (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] in
@@ -422,7 +411,7 @@ theorem nablaRmFrozenSlotField_realizes
   totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.family.connection t) (rmFrozenSlotField (I := I) S t q Y)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.family.connection t) (rmFrozen_connSmoothInf (I := I) S t)
+      1 (S.family.connection t) (connSmoothInf (I := I) S t)
       (rmFrozenSlotField (I := I) S t q Y))
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in

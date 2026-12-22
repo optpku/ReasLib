@@ -321,9 +321,9 @@ private lemma abs_mixedTaylorRemainder_le
         fderiv ℝ f x (h • basis j) +
         (1 / 2 : ℝ) * (iteratedFDeriv ℝ 2 f x) ![h • basis j, h • basis j])
   have he_norm_i : ‖basis i‖ = 1 := by
-    simpa [basis] using (EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one i
+    simp [basis]
   have he_norm_j : ‖basis j‖ = 1 := by
-    simpa [basis] using (EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one j
+    simp [basis]
   have hstep_norm : ‖h • basis i + h • basis j‖ ≤ 2 * h := by
     -- Bound the mixed step by the sum of the two coordinate steps.
     calc

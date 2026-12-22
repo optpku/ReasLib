@@ -341,7 +341,7 @@ private theorem exists_min_of_finitePolyhedralRecessionControl
       have hxBadTop : f₀ xBad ≠ (⊤ : EReal) := by
         intro hxTop
         have : (⊤ : EReal) ≤ (0 : EReal) := by
-          simpa [hxTop] using hxBadAtZero
+          simp [hxTop] at hxBadAtZero
         exact (not_top_le_coe 0) this
       let a : ℝ := (f₀ xBad).toReal
       let k : ℕ := Nat.ceil (-a) + 1

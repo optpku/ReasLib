@@ -104,7 +104,7 @@ theorem coordInvCovZero
       (S.family.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
       (t : Real) x₀ d k l = 0 := by
-  exact invCovZeroLocal
+  exact inverseMetricCovDerivCompInFrame_eq_zero
     (I := I) S (coordInv (I := I) S x₀)
     (S.family.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
@@ -128,7 +128,7 @@ theorem coordInvCovZeroOn
       (S.family.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
       (t : Real) x d k l = 0 := by
-  exact invCovZeroLocal
+  exact inverseMetricCovDerivCompInFrame_eq_zero
     (I := I) S (coordInv (I := I) S x₀)
     (S.family.connection (t : Real)) (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
@@ -989,7 +989,7 @@ theorem coordGammaEvolution
       (coordinateFrameAt (I := I) x₀)
       (coordinateFrameAt_isLocalFrame_one (I := I) x₀)
       (nablaRicComp (I := I) S (coordinateFrameAt (I := I) x₀)) := by
-  exact gammaEvolutionLocal
+  exact gammaEvolutionOfInv
     (I := I) S (coordInv (I := I) S x₀)
     (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀)

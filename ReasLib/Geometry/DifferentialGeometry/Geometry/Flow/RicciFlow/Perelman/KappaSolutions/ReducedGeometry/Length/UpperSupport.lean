@@ -29,11 +29,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientReferenceSupportTopology : TopologicalSpace F.M := F.topology
-local instance ancientReferenceSupportCharted : ChartedSpace H F.M := F.charted
-local instance ancientReferenceSupportSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientReferenceSupportT2 : T2Space F.M := F.t2
-local instance ancientReferenceSupportSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_uniform_redLength_upper_support_norm_bounds_of_ancient :
     ∃ C : ℝ, 0 < C ∧

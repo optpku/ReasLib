@@ -25,7 +25,7 @@ def spatialD (j : Fin 2) (H : Plane → ℝ) (x : Plane) : ℝ :=
   fderiv ℝ H x (basis j)
 
 def field (H : Plane → ℝ) (x : Plane) : Plane :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   spatialD 1 H x • basis 0 - spatialD 0 H x • basis 1
 
 def divergence (V : Plane → Plane) (x : Plane) : ℝ :=
@@ -121,7 +121,7 @@ theorem field_cutoff_plateau (G χ : Plane → ℝ) {x : Plane}
   simp [hy]
 
 def translationPotential (v : Plane) (x : Plane) : ℝ :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   v 0 * x 1 - v 1 * x 0
 
 theorem translationPotential_smooth (v : Plane) : ContDiff ℝ ∞ (translationPotential v) := by
@@ -158,13 +158,13 @@ theorem translationPath_endpoints {θ : ℝ → ℝ} {a b : ℝ}
 /-- Polynomial Hamiltonians for the elementary shears. The coefficients are
 rational whenever the instruction and parking point are rational. -/
 def horizontalPotential (c : Plane) (a : ℝ) (x : Plane) : ℝ :=
-  letI := ShearFlows.neZeroTwo
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.neZeroTwo
+  letI := Numerals.twoAtLeastTwo
   (a / 2) * (x 1 - c 1) ^ 2
 
 def verticalPotential (c : Plane) (a : ℝ) (x : Plane) : ℝ :=
-  letI := ShearFlows.neZeroTwo
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.neZeroTwo
+  letI := Numerals.twoAtLeastTwo
   show ℝ from -(a / 2) * (x 0 - c 0) ^ 2
 
 theorem horizontalPotential_smooth (c : Plane) (a : ℝ) :

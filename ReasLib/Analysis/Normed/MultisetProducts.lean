@@ -38,7 +38,7 @@ theorem norm_prod_le_one {R : Type*} [SeminormedCommRing R] [NormOneClass R] (s 
     have hv := hs v (Multiset.mem_cons_self v t)
     have ht : ∀ u ∈ t, ‖u‖ ≤ 1 := fun u hu => hs u (Multiset.mem_cons_of_mem hu)
     rw [Multiset.prod_cons]
-    exact (norm_mul_le v t.prod).trans (mul_le_one₀ hv (norm_nonneg _) (ih ht))
+    exact (norm_mul_le v t.prod).trans ((mul_le_of_le_one_left (norm_nonneg _) hv).trans (ih ht))
 
 /-- When a multiset of closed unit ball entries in a normed field has product
 zero, the erasure sum has norm at most one. At most one erasure contributes a
@@ -53,7 +53,7 @@ theorem norm_sumEraseProd_le_one_of_prod_eq_zero {K : Type*} [NormedField K] (s 
     rw [sumEraseProd_cons]
     rcases eq_or_ne t.prod 0 with ht0 | ht0
     · rw [ht0, zero_add, norm_mul]
-      exact mul_le_one₀ hv (norm_nonneg _) (ih ht ht0)
+      exact (mul_le_of_le_one_left (norm_nonneg _) hv).trans (ih ht ht0)
     · have hv0 : v = 0 := by
         rw [Multiset.prod_cons] at hp
         exact (mul_eq_zero.1 hp).resolve_right ht0

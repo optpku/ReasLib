@@ -763,7 +763,6 @@ theorem hasVanishingSecondFundamentalForm_id
       h.normalSpaceAt x := Subtype.property _
   exact (Submodule.eq_bot_iff (h.normalSpaceAt x)).mp hbot _ hmem
 
-
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)]
     [I.Boundaryless] in
 theorem covariantAcceleration_chartCoord_of_contMDiffAt
@@ -962,19 +961,6 @@ theorem hasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp_
     gN gM gamma t (hiota.contMDiffAt.of_le (by decide : (2 : ℕ∞ω) ≤ ∞)) hgamma] at hz
   exact sub_eq_zero.mp hz
 
-
 end PointwiseGaussDefect
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
-
-@[reducible] alias HasVanishingSecondFundamentalForm := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm
-end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
-
-namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm
-
-alias along_curves := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.along_curves
-alias hasGeodesicEquationAt_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
-alias isGeodesic_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.isGeodesic_comp
-end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm

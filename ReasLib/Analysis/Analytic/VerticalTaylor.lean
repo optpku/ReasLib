@@ -346,7 +346,7 @@ private lemma verticalDifferenceCoeff_mul {E : Type*}
       coeff.toMultilinearMap (slot.insertNth (base + point.2 • (0, 1)) (rest slot)) -
         coeff.toMultilinearMap (slot.insertNth base (rest slot))
     rw [coeff.toMultilinearMap.map_insertNth_add, coeff.toMultilinearMap.map_insertNth_smul]
-    simp only [RingHom.id_apply, smul_eq_mul, add_sub_cancel_left]
+    simp only [smul_eq_mul, add_sub_cancel_left]
   have hTerm (slot : Fin (n + 1)) :
       (fun j ↦ (if (slot.succAbove j).val < slot.val then ContinuousLinearMap.id ℝ (E × ℝ)
         else verticalZeroSection E) point) = rest slot := by

@@ -13,6 +13,7 @@ public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.Analysis.Convex.PositiveHomogeneous
 public import ReasLib.Data.EReal.SMul
 import ReasLib.Data.EReal.RealBounds
+import ReasLib.Data.EReal.PositiveScaling
 import Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set
 
 /-!
@@ -640,7 +641,8 @@ lemma epigraph_rightScalarMultiple_eq_smul {n : Nat} {f : (Fin n → Real) → E
     have hmul' :=
       ereal_mul_le_mul_of_pos_left_general (t := (lam⁻¹ : Real)) (ht := hpos') hmul
     have hle'' : f (lam⁻¹ • x) ≤ ((lam⁻¹ : Real) : EReal) * (μ : EReal) := by
-      rwa [mul_left_comm ((lam⁻¹ : Real) : EReal), ereal_mul_inv_smul hlam] at hmul'
+      rwa [mul_left_comm ((lam⁻¹ : Real) : EReal),
+        EReal.coe_mul_coe_inv_mul_cancel_of_pos hlam] at hmul'
     have hle' : f (lam⁻¹ • x) ≤ ((μ / lam : Real) : EReal) := by
       have hle''' : f (lam⁻¹ • x) ≤ ((μ * lam⁻¹ : Real) : EReal) := by
         simpa [mul_comm] using hle''
@@ -659,7 +661,7 @@ lemma epigraph_rightScalarMultiple_eq_smul {n : Nat} {f : (Fin n → Real) → E
         simpa [div_eq_mul_inv] using hmul'
       have hright :
           (lam : EReal) * ((μ * lam⁻¹ : Real) : EReal) = (μ : EReal) := by
-        rw [mul_comm μ, EReal.coe_mul, ereal_mul_inv_smul hlam]
+        rw [mul_comm μ, EReal.coe_mul, EReal.coe_mul_coe_inv_mul_cancel_of_pos hlam]
       calc
         (lam : EReal) * f (lam⁻¹ • x) ≤ (lam : EReal) * ((μ * lam⁻¹ : Real) : EReal) := hmul''
         _ = (μ : EReal) := hright

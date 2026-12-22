@@ -280,7 +280,7 @@ private theorem skyscraper_isIsomorphic_constantSheaf_of_specializes
     let s := (TopCat.Sheaf.Skyscraper.stalkIsoOfSpecializes y A (hy x)).hom
     -- Local instance justification (proof-local temporary data): sheafification preserves the
     -- stalk of the constant presheaf.
-    letI : IsIso a := by
+    let : IsIso a := by
       dsimp only [a]
       exact TopCat.Presheaf.stalkFunctor_map_unit_toSheafify_isIso
         x C ((Functor.const (Opens Y)ᵒᵖ).obj A)
@@ -293,7 +293,7 @@ private theorem skyscraper_isIsomorphic_constantSheaf_of_specializes
         Y C A y x (hy x)
     -- Local instance justification (proof-local temporary data): transport isomorphy across the
     -- proved comparison with the constant-presheaf stalk isomorphism.
-    letI : IsIso (a ≫ b ≫ s) := by
+    let : IsIso (a ≫ b ≫ s) := by
       rw [habs]
       exact (constantPresheafStalkIso Y C A x).isIso_hom
     -- Cancel the sheafification comparison from the left.
@@ -301,7 +301,7 @@ private theorem skyscraper_isIsomorphic_constantSheaf_of_specializes
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ b s hs hbs
   -- Local instance justification (proof-local temporary data): register the proved stalkwise
   -- isomorphisms solely to apply the stalkwise isomorphism criterion.
-  letI (x : Y) : IsIso ((TopCat.Presheaf.stalkFunctor C x).map c.hom) :=
+  let (x : Y) : IsIso ((TopCat.Presheaf.stalkFunctor C x).map c.hom) :=
     hc_stalk x
   have hc : IsIso c := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso c
   exact ⟨(asIso c).symm⟩
@@ -358,7 +358,7 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
   let F := X.meromorphicFunctionSheaf
   -- Local instance justification (proof-local temporary data): use the proved localization
   -- description at the generic point to form its canonical comparison with the function field.
-  letI : IsLocalization (nonZeroDivisors X.functionField) (F.presheaf.stalk η) := by
+  let : IsLocalization (nonZeroDivisors X.functionField) (F.presheaf.stalk η) := by
     exact meromorphicFunctionStalk_isLocalization X η
   let eη : F.presheaf.stalk η ≃ₐ[X.functionField] X.functionField :=
     IsLocalization.algEquiv (nonZeroDivisors X.functionField)
@@ -375,7 +375,7 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
       F.presheaf.stalkSpecializes h ≫ fη
     -- Local instance justification (proof-local temporary data): use the proved localization
     -- description of the meromorphic stalk at `x`.
-    letI : IsLocalization (nonZeroDivisors (X.presheaf.stalk x))
+    let : IsLocalization (nonZeroDivisors (X.presheaf.stalk x))
         (F.presheaf.stalk x) := meromorphicFunctionStalk_isLocalization X x
     have hg_bijective : Function.Bijective g := by
       apply IsLocalization.bijective (nonZeroDivisors (X.presheaf.stalk x)) g.hom
@@ -399,7 +399,7 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
       exact eη.commutes _
     -- Local instance justification (proof-local temporary data): a bijective morphism in
     -- `CommRingCat` is an isomorphism.
-    letI hg : IsIso g := by
+    let hg : IsIso g := by
       rw [ConcreteCategory.isIso_iff_bijective]
       exact hg_bijective
     let s :=
@@ -422,11 +422,11 @@ theorem meromorphicFunctionSheaf_isIsomorphic_constantFunctionField :
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ s hs hφs
   -- Local instance justification (proof-local temporary data): register the stalkwise
   -- isomorphisms solely for the stalkwise sheaf-isomorphism criterion.
-  letI (x : X.toTopCat) : IsIso
+  let (x : X.toTopCat) : IsIso
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map φ.hom) := hφ_stalk x
   -- Local instance justification (proof-local temporary data): package the stalkwise result as
   -- an isomorphism of sheaves for the ensuing explicit comparison.
-  letI hφ : IsIso φ := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso φ
+  let hφ : IsIso φ := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso φ
   obtain ⟨e⟩ := skyscraper_isIsomorphic_constantSheaf_of_specializes
     X.toTopCat CommRingCat X.functionField η
       (fun x ↦ (genericPoint_spec X).specializes trivial)

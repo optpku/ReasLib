@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Reductions.HeadSchur
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.HeadTail
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Abstractions.ReductionCombinators
@@ -29,16 +30,6 @@ open MatDecompFormal.Components.Transformations.Elementary
 
 variable {R : Type*}
 
-/-- Tail index type obtained by removing the distinguished head element. -/
-abbrev PLUTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { a : ι // a ≠ headElem (α := ι) }
-
-/-- Pivot-ready branch: the head pivot is nonzero, so recurse on the Schur complement. -/
-def PLUPivotReady
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Zero R]
-    (A : Matrix ι ι R) : Prop :=
-  A (headElem (α := ι)) (headElem (α := ι)) ≠ 0
-
 /-- Zero-column branch: the whole head column vanishes. -/
 def PLUZeroColumnReady
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Zero R]
@@ -49,82 +40,20 @@ def PLUZeroColumnReady
 def PLUSliceable
     (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Zero R]
     (A : Matrix ι ι R) : Prop :=
-  PLUPivotReady ι A ∨ PLUZeroColumnReady ι A
-
-/-- Reindex both axes of `A` so that the minimum index is the singleton head
-and all other indices form the tail. -/
-noncomputable def pluHeadTailPlain
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    (A : Matrix ι ι R) : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
-  Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-
-/-- The one-entry matrix obtained by applying the supplied scalar inverse
-operation to the head diagonal entry of `A`. -/
-noncomputable def pluHeadInv
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Inv R]
-    (A : Matrix ι ι R) : Matrix Unit Unit R :=
-  fun _ _ => (A (headElem (α := ι)) (headElem (α := ι)))⁻¹
-
-/-- Multiply the lower-left block of the head-tail split of `A` on the right
-by the one-entry matrix of the supplied scalar inverse of the head pivot. -/
-noncomputable def pluPivotLowerFactor
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Semiring R] [Inv R]
-    (A : Matrix ι ι R) : Matrix (PLUTailIdx ι) Unit R :=
-  let A' := pluHeadTailPlain ι A
-  A'.toBlocks₂₁ * pluHeadInv ι A
-
-/-- The tail Schur slice of `A` is its lower-right block minus
-`(A₂₁ * H) * A₁₂`, where `H` is the one-entry matrix formed with the supplied
-scalar inverse operation on the head pivot. -/
-noncomputable def pluSchurSlice
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Ring R] [Inv R]
-    (A : Matrix ι ι R) : Matrix (PLUTailIdx ι) (PLUTailIdx ι) R :=
-  let A' := pluHeadTailPlain ι A
-  A'.toBlocks₂₂ - pluPivotLowerFactor ι A * A'.toBlocks₁₂
+  headPivotReady ι A ∨ PLUZeroColumnReady ι A
 
 /-- Pivot-ready Schur-complement reduction. -/
 noncomputable def pluPivotSchurReduction
     (ι : Type)
     [Fintype ι] [LinearOrder ι] [Nonempty ι] [Ring R] [Inv R] :
-    ReductionMethod ι ι (PLUTailIdx ι) (PLUTailIdx ι) R where
-  IsSliceable := PLUPivotReady ι
-  slice := fun A _hA => pluSchurSlice ι A
-  reconstruct := fun A _hA slice_sol =>
-    let A' := pluHeadTailPlain ι A
-    let A₁₁ := A'.toBlocks₁₁
-    let A₁₂ := A'.toBlocks₁₂
-    let A₂₁ := A'.toBlocks₂₁
-    let L₂₁ := pluPivotLowerFactor ι A
-    let A₂₂ := slice_sol + L₂₁ * A₁₂
-    (fromBlocks A₁₁ A₁₂ A₂₁ A₂₂).reindex (headTailEquiv (α := ι)).symm (headTailEquiv (α := ι)).symm
-  reconstruct_slice_eq := by
-    intro A hA
-    classical
-    let A' : Matrix (Unit ⊕ PLUTailIdx ι) (Unit ⊕ PLUTailIdx ι) R :=
-      Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-    let Hinv : Matrix Unit Unit R := pluHeadInv ι A
-    have h_reconstructed_eq_A' :
-        fromBlocks A'.toBlocks₁₁ A'.toBlocks₁₂ A'.toBlocks₂₁
-          (A'.toBlocks₂₂ - (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ + (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂) = A' := by
-      have h22 :
-          A'.toBlocks₂₂ - (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ + (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ =
-            A'.toBlocks₂₂ := by
-        abel
-      rw [h22]
-      exact fromBlocks_toBlocks A'
-    change
-      (fromBlocks A'.toBlocks₁₁ A'.toBlocks₁₂ A'.toBlocks₂₁
-        (A'.toBlocks₂₂ - A'.toBlocks₂₁ * Hinv * A'.toBlocks₁₂ + A'.toBlocks₂₁ * Hinv * A'.toBlocks₁₂)).reindex
-          (headTailEquiv (α := ι)).symm (headTailEquiv (α := ι)).symm = A
-    rw [h_reconstructed_eq_A']
-    ext i j
-    simp [A']
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) R :=
+  headSchurReductionWith ι (headPivotReady ι)
 
 /-- Zero-column lower-right block reduction. -/
 noncomputable def pluZeroColumnReduction
     (ι : Type)
     [Fintype ι] [LinearOrder ι] [Nonempty ι] [Zero R] :
-    ReductionMethod ι ι (PLUTailIdx ι) (PLUTailIdx ι) R :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) R :=
   ZeroColumnMethod
     (headTailEquiv (α := ι))
     (headTailEquiv (α := ι))
@@ -133,7 +62,7 @@ noncomputable def pluZeroColumnReduction
 noncomputable def pluHeadTailReduction
     (ι : Type)
     [Fintype ι] [LinearOrder ι] [Nonempty ι] [Ring R] [Inv R] :
-    ReductionMethod ι ι (PLUTailIdx ι) (PLUTailIdx ι) R :=
+    ReductionMethod ι ι (TailIdx ι) (TailIdx ι) R :=
   ReductionMethod.try_else
     (pluPivotSchurReduction ι)
     (pluZeroColumnReduction ι)
@@ -144,7 +73,7 @@ Slice to the Schur complement at a nonzero head pivot or to the lower-right
 block at a zero head column. The number of indices is fixed by a row swap
 and strictly decreases on slicing to the tail. -/
 noncomputable def pluHeadTailSubmatrixStrategyCore [Ring R] [Inv R] : SquareStrategyCore R where
-  SliceIdx := fun {ι} fι dι oι nι => @PLUTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -176,14 +105,14 @@ noncomputable def pluHeadTailSubmatrixStrategyCore [Ring R] [Inv R] : SquareStra
                 simpa [pluZeroColumnReduction, ZeroColumnMethod,
                   Framework.headTailEquiv_symm_apply_inl] using h)
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (PLUTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       simp
     · intro A hA
-      have hlt : Fintype.card (PLUTailIdx ι) < Fintype.card ι := by
-        simpa [PLUTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι))

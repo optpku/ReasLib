@@ -70,8 +70,6 @@ private theorem squareTriangleCenter_mem_cubeInterior :
   rw [cubeInterior_eq_compl_boundary]
   exact squareTriangleCenter_not_mem_boundary.{u}
 
-
-
 private theorem squareTriangleCoordinate_lower :
     (squareTriangleCoordinate.{u}.comp liftedSquareUp).comp
       (squareAffineMap 2 ![squareOrigin, squareEast, squareNorthEast]) =
@@ -148,19 +146,6 @@ private theorem squareTriangleCoordinate_fundamentalChain_relative :
     squareTriangleCoordinate_lower_chain,
     integralRelativeProjection_eq_zero_of_mem 2 _ _ squareTriangleCoordinate_upper_mem, sub_zero]
 
-
-
-private theorem integralCoefficients_hom_ext {M : ModuleCat.{u} ℤ}
-    {f g : integralSingularCoefficients ⟶ M}
-    (h : f (ULift.up (1 : ℤ)) = g (ULift.up (1 : ℤ))) : f = g := by
-  apply ModuleCat.hom_ext
-  apply LinearMap.ext
-  rintro ⟨k⟩
-  have hk : (ULift.up k : ULift.{u} ℤ) = k • (ULift.up (1 : ℤ) : ULift.{u} ℤ) := by
-    ext
-    simp
-  rw [hk, map_zsmul, map_zsmul, h]
-
 private theorem squareBoundary_avoids_triangleCenter :
     liftedSquareBoundary.{u} ⊆ ({squareTriangleCenter}ᶜ : Set liftedSquare) := by
   intro x hx h
@@ -184,7 +169,7 @@ private theorem squareTriangleLocalChain_boundary :
       (integralRelativeChains ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))).d 2 1 = 0 := by
   rw [squareTriangleLocalChain, Category.assoc, HomologicalComplex.Hom.comm,
     ← Category.assoc, integralChainHom_d]
-  apply integralCoefficients_hom_ext
+  apply integralSingularCoefficients_hom_ext
   rw [ModuleCat.comp_apply, SimplexDegree.integralChainHom_apply_one,
     integralRelativeProjection_eq_zero_of_mem 1 _ _
       liftedSquareFundamentalChain_boundary_mem_triangleCenter_compl]
@@ -200,7 +185,7 @@ private theorem squareTriangleCoordinate_localChain :
         SimplexDegree.standardTriangleRelativeChain.{u} := by
   rw [squareTriangleLocalChain, Category.assoc, integralRelativeProjection_chainMap_component,
     ← Category.assoc, integralChainHom_comp_map, SimplexDegree.standardTriangleRelativeChain]
-  apply integralCoefficients_hom_ext
+  apply integralSingularCoefficients_hom_ext
   rw [ModuleCat.comp_apply, ModuleCat.comp_apply,
     SimplexDegree.integralChainHom_apply_one, SimplexDegree.integralChainHom_apply_one]
   exact squareTriangleCoordinate_fundamentalChain_relative
@@ -213,8 +198,6 @@ private theorem squareTriangleCoordinate_localClass :
     (by rw [squareTriangleCoordinate_localChain]; exact
       SimplexDegree.standardTriangleRelativeChain_boundary)).trans ?_
   exact integralRelativeClassOf_congr 1 _ squareTriangleCoordinate_localChain
-
-
 
 private theorem squareTriangleCollapse_mapsTo :
     MapsTo liftedSquareCollapse ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))
@@ -287,6 +270,5 @@ theorem isSphereHomologyGenerator_squareSphereFundamentalClass :
     IsSphereHomologyGenerator 1 squareSphereFundamentalClass.{u} :=
   (isSphereHomologyGenerator_iff_exists_functional 1 _).mpr
     ⟨squareSphereLocalDegree, squareSphereLocalDegree_squareSphereFundamentalClass⟩
-
 
 end DifferentialGeometry.Topology

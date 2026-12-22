@@ -306,7 +306,7 @@ theorem equivalences_iff_exists_inverse (r : HomRel C) [Congruence r]
 theorem equivalences.isomorphisms_le (r : HomRel C) :
     MorphismProperty.isomorphisms C ≤ equivalences r := by
   intro X Y f hf
-  letI : IsIso f := hf
+  let : IsIso f := hf
   change IsIso ((Quotient.functor r).map f)
   infer_instance
 
@@ -321,7 +321,7 @@ instance equivalences.isMappedBy {D : Type u'} [Category.{v'} D]
   let G : CategoryTheory.Quotient r ⥤ CategoryTheory.Quotient s :=
     Quotient.lift r (F ⋙ Quotient.functor s) (fun _ _ _ _ h ↦
       Quotient.sound s (IsMappedBy.map_rel (r := r) (F := F) (s := s) h))
-  letI : IsIso ((Quotient.functor r).map f) := hf
+  let : IsIso ((Quotient.functor r).map f) := hf
   change IsIso (G.map ((Quotient.functor r).map f))
   infer_instance
 

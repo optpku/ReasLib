@@ -38,6 +38,7 @@ namespace SheafOfModules.Indiscrete
 variable {X : TopCat.{w}} [IndiscreteTopology X]
 variable {R : TopCat.Sheaf RingCat.{u} X}
 
+omit [IndiscreteTopology ↑X] in
 private theorem subsingleton_bot (G : SheafOfModules.{v} R) :
     Subsingleton (G.val.obj (op (⊥ : Opens X))) := by
   exact AddCommGrpCat.subsingleton_of_isZero
@@ -81,7 +82,7 @@ theorem homOfTopApp_naturality
   · have hVbot : V = op (⊥ : Opens X) :=
       congrArg op (V.unop.eq_bot_or_top.resolve_right (fun h ↦ hV (congrArg op h)))
     subst V
-    letI : Subsingleton ((ModuleCat.restrictScalars (R.obj.map i).hom).obj
+    let : Subsingleton ((ModuleCat.restrictScalars (R.obj.map i).hom).obj
         (H.val.obj (op (⊥ : Opens X)))) :=
       ⟨fun x y ↦ (subsingleton_bot H).allEq x y⟩
     ext x
@@ -130,7 +131,7 @@ theorem homOfTop_app_top_leftInverse
   · have hUbot : U = op (⊥ : Opens X) :=
       congrArg op (U.unop.eq_bot_or_top.resolve_right (fun h ↦ hU (congrArg op h)))
     subst U
-    haveI := subsingleton_bot H
+    have := subsingleton_bot H
     ext x
     exact Subsingleton.elim _ _
 
@@ -257,6 +258,7 @@ theorem ofTopObj_op_bot
     fun h ↦ bot_ne_top (congrArg unop h)
   simp [ofTopObj, h]
 
+omit [IndiscreteTopology ↑X] [Nonempty ↑X] in
 private theorem subsingleton_ofTopObj
     (M : ModuleCat.{v} (R.obj.obj (op (⊤ : Opens X))))
     {U : (Opens X)ᵒᵖ} (hU : U ≠ op (⊤ : Opens X)) :
@@ -328,7 +330,7 @@ theorem ofTopMap_id
   by_cases hU : U = op (⊤ : Opens X)
   · subst U
     simp [ofTopMapTop]
-  · haveI := subsingleton_ofTopObj M hU
+  · have := subsingleton_ofTopObj M hU
     ext x
     have hx : x = 0 := Subsingleton.elim _ _
     subst x
@@ -360,8 +362,8 @@ theorem ofTopMap_comp
     ext x
     simp [ofTopMapTop]
     exact ModuleCat.restrictScalarsId'App_inv_apply _ _ _ x
-  · haveI : Subsingleton (ofTopObj M W) := subsingleton_ofTopObj M hW
-    letI : Subsingleton ((ModuleCat.restrictScalars (R.obj.map (i ≫ j)).hom).obj
+  · have : Subsingleton (ofTopObj M W) := subsingleton_ofTopObj M hW
+    let : Subsingleton ((ModuleCat.restrictScalars (R.obj.map (i ≫ j)).hom).obj
         (ofTopObj M W)) :=
       ⟨fun x y ↦ (inferInstance : Subsingleton (ofTopObj M W)).allEq x y⟩
     ext x
@@ -380,10 +382,10 @@ public noncomputable def ofTopPresheaf
 theorem ofTopPresheaf_isSheaf
     (M : ModuleCat.{v} (R.obj.obj (op (⊤ : Opens X)))) :
     Presheaf.IsSheaf (Opens.grothendieckTopology X) (ofTopPresheaf M).presheaf := by
-  haveI : Subsingleton (ofTopObj M (op (⊥ : Opens X))) := by
+  have : Subsingleton (ofTopObj M (op (⊥ : Opens X))) := by
     rw [ofTopObj_op_bot]
     exact ModuleCat.subsingleton_of_isZero terminalIsTerminal.isZero
-  letI : Subsingleton ((ofTopPresheaf M).presheaf.obj (op (⊥ : Opens X))) :=
+  let : Subsingleton ((ofTopPresheaf M).presheaf.obj (op (⊥ : Opens X))) :=
     ⟨fun x y ↦ (inferInstance :
       Subsingleton (ofTopObj M (op (⊥ : Opens X)))).allEq x y⟩
   exact TopCat.Presheaf.isSheaf_of_isTerminal_of_indiscrete
@@ -620,9 +622,9 @@ theorem counitIsoApp_naturality
     ((ofTopFunctor R).obj ((topEvaluation R).obj G)) G
       (topValueIso ((topEvaluation R).obj G))
   rw [show (counitIsoApp H).hom.val.app (op ⊤) =
-      (topValueIso ((topEvaluation R).obj H)).hom by simpa [counitIsoApp] using hH]
+      (topValueIso ((topEvaluation R).obj H)).hom by simp [counitIsoApp]]
   rw [show (counitIsoApp G).hom.val.app (op ⊤) =
-      (topValueIso ((topEvaluation R).obj G)).hom by simpa [counitIsoApp] using hG]
+      (topValueIso ((topEvaluation R).obj G)).hom by simp [counitIsoApp]]
   exact ofTopHom_app_top (f.val.app (op ⊤))
 
 /-- The forward counit components form the natural transformation of the indiscrete equivalence. -/

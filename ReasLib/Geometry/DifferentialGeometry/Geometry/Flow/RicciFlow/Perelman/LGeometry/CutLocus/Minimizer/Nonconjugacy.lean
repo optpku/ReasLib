@@ -142,4 +142,14 @@ theorem lMinVec_nconj_lt_of_rm
     (by simpa only [Real.sq_sqrt hsigma.le] using hRm)
     x (lExp S T x Z sigma)
 
+protected theorem Perelman.Internal.lMinimizingVector_nconj_lt_of_slab_bounds
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ) (x : M)
+    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
+      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
+        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
+    {Z : E} {sigma rho : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x)
+    (hle : rho < sigma) : ¬ IsLConjugate S T x Z rho := by
+  obtain ⟨K, hK⟩ := Perelman.Internal.rm_bound_of_mem_lMinDomain S T x hRm hmin
+  exact lMinVec_nconj_lt_of_rm S hS K T x hmin hle hK
+
 end DifferentialGeometry.PDE.RicciFlow

@@ -18,44 +18,6 @@ namespace DifferentialGeometry.Topology
 
 universe u v u' v'
 
-private theorem isLocalDiffeomorphAt_of_eventuallyEq
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : WithTop ℕ∞}
-    {f g : M → N} {x : M} (h : f =ᶠ[𝓝 x] g)
-    (hg : IsLocalDiffeomorphAt I J n g x) : IsLocalDiffeomorphAt I J n f x := by
-  obtain ⟨φ, hx, hφ⟩ := hg
-  obtain ⟨W, hWsub, hWopen, hxW⟩ := mem_nhds_iff.mp h
-  have hsm : ∀ y ∈ φ.toPartialEquiv.source ∩ W, f y = φ.toPartialEquiv.toFun y :=
-    fun y hy => (hWsub hy.2).trans (hφ hy.1)
-  refine ⟨{ toFun := f
-            invFun := φ.toPartialEquiv.invFun
-            source := φ.toPartialEquiv.source ∩ W
-            target := φ.toPartialEquiv.toFun '' (φ.toPartialEquiv.source ∩ W)
-            map_source' := fun y hy => ⟨y, hy, (hsm y hy).symm⟩
-            map_target' := fun y hy => by
-              obtain ⟨z, hz, rfl⟩ := hy
-              rw [φ.toPartialEquiv.left_inv' hz.1]
-              exact hz
-            left_inv' := fun y hy => by
-              rw [hsm y hy]
-              exact φ.toPartialEquiv.left_inv' hy.1
-            right_inv' := fun y hy => by
-              obtain ⟨z, hz, rfl⟩ := hy
-              rw [φ.toPartialEquiv.left_inv' hz.1]
-              exact hsm z hz
-            open_source := φ.open_source.inter hWopen
-            open_target := φ.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-              (φ.open_source.inter hWopen) inter_subset_left
-            contMDiffOn_toFun := (φ.contMDiffOn_toFun.mono inter_subset_left).congr
-              (fun y hy => hsm y hy)
-            contMDiffOn_invFun := φ.contMDiffOn_invFun.mono
-              (by rintro z ⟨w, hw, rfl⟩; exact φ.map_source hw.1) },
-    ⟨hx, hxW⟩, fun y hy => rfl⟩
-
 section SubtypeMap
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace csModel M] [IsManifold (𝓡 3) ∞ M]
@@ -202,16 +164,6 @@ theorem symm_map_mem_interior'
       _ = c'.chart w := hΦ w hw2
   exact y.2 ⟨w, hw, hyw.symm⟩
 
-theorem map_mem_interior_right'
-    (hΨ : ∀ x : csModel, x ∈ Metric.closedBall (0 : csModel) 2 → Ψ (d.chart x) = d'.chart x)
-    (x : d.interior) : Ψ (x : N) ∈ d'.interior :=
-  _root_.DifferentialGeometry.Topology.map_mem_interior' d d' Ψ hΨ x
-
-theorem symm_map_mem_interior_right'
-    (hΨ : ∀ x : csModel, x ∈ Metric.closedBall (0 : csModel) 2 → Ψ (d.chart x) = d'.chart x)
-    (y : d'.interior) : Ψ.symm (y : N') ∈ d.interior :=
-  _root_.DifferentialGeometry.Topology.symm_map_mem_interior' d d' Ψ hΨ y
-
 omit [T2Space N] [T2Space N'] in
 theorem csTransport_interiorLeft
     (hΦ : ∀ x : csModel, x ∈ Metric.closedBall (0 : csModel) 2 → Φ (c.chart x) = c'.chart x)
@@ -229,7 +181,7 @@ theorem csTransport_interiorRight
     (hΨ : ∀ x : csModel, x ∈ Metric.closedBall (0 : csModel) 2 → Ψ (d.chart x) = d'.chart x)
     (x : d.interior) :
     csTransport c c' d d' aD Φ Ψ hΦ hΨ (interiorRight c d aD x)
-      = interiorRight c' d' aD ⟨Ψ (x : N), map_mem_interior_right' d d' Ψ hΨ x⟩ := by
+      = interiorRight c' d' aD ⟨Ψ (x : N), map_mem_interior' d d' Ψ hΨ x⟩ := by
   rw [interiorRight, Function.comp_apply, csTransport_inr]
   refine congrArg (inr c' d' aD.toHomeomorph) (Subtype.ext ?_)
   rfl
@@ -275,7 +227,6 @@ theorem csTransport_collarMap
       linarith [t.2.1]
     rw [puncturedHomeomorphOfImage_val]
     exact hΨ _ hmem
-
 
 end Collar
 
@@ -384,22 +335,22 @@ theorem isLocalDiffeomorph_csTransport :
     have hΨint : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun x : d.toBallChart.interior =>
           (⟨Ψd.toHomeomorph (x : N.Carrier),
-            map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
+            map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
               d'.toBallChart.interior)) v :=
       isLocalDiffeomorph_subtypeMap Ψd d.toBallChart.interior d'.toBallChart.interior
-        (map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ)
-        (symm_map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ) v
+        (map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ)
+        (symm_map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ) v
     have hcomposite : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞
         (fun x : d.toBallChart.interior =>
           interiorRight c'.toBallChart d'.toBallChart a.1
             (⟨Ψd.toHomeomorph (x : N.Carrier),
-              map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
+              map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
                 d'.toBallChart.interior)) v :=
       hΨint.comp (K := 𝓡 3)
         (P := ConnectedSumQuotient c'.toBallChart d'.toBallChart a.1.toHomeomorph)
         ((smoothConnectedSum M' N' c' d' a).interiorRight_localDiffeomorph
           (⟨Ψd.toHomeomorph (v : N.Carrier),
-            map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ v⟩ :
+            map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ v⟩ :
               d'.toBallChart.interior))
     have hEq : (fun x : d.toBallChart.interior =>
         csTransport c.toBallChart c'.toBallChart d.toBallChart d'.toBallChart a.1
@@ -408,7 +359,7 @@ theorem isLocalDiffeomorph_csTransport :
         = fun x : d.toBallChart.interior =>
           interiorRight c'.toBallChart d'.toBallChart a.1
             (⟨Ψd.toHomeomorph (x : N.Carrier),
-              map_mem_interior_right' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
+              map_mem_interior' d.toBallChart d'.toBallChart Ψd.toHomeomorph hΨ x⟩ :
                 d'.toBallChart.interior) := by
       funext x
       exact csTransport_interiorRight c.toBallChart c'.toBallChart d.toBallChart d'.toBallChart

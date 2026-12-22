@@ -47,7 +47,7 @@ private theorem reciprocalSucc_pos (n : ℕ) : 0 < ((n + 1 : ℝ)⁻¹) := by
   simpa using inv_pos.mpr hn
 
 /-- The positive reciprocal scale `(n + 1)⁻¹` for logarithmic masses at speed `n + 1`. -/
-@[expose] def reciprocalSuccScale (n : ℕ) : PositiveParameter :=
+@[expose] def reciprocalSuccScale (n : ℕ) : PosReal :=
   ⟨((n + 1 : ℝ)⁻¹), by exact reciprocalSucc_pos n⟩
 
 /-- An a.e.-measurable independent sequence with common law `μ` admits
@@ -187,9 +187,9 @@ theorem cramer_finiteAlphabet {Ω : Type u} [MeasurableSpace Ω]
   intro hindep hLaw
   classical
   -- Local instance justification (proof-local temporary data): Sanov's bounds use the weak topology on probability measures of a discrete alphabet.
-  letI : TopologicalSpace α := ⊥
+  let : TopologicalSpace α := ⊥
   -- Local instance justification (proof-local temporary data): The weak-topology results require a discreteness witness for the chosen alphabet topology.
-  letI : DiscreteTopology α := ⟨rfl⟩
+  let : DiscreteTopology α := ⟨rfl⟩
   obtain ⟨Y, hYmeas, hXY, hYindep, hYlaw⟩ :=
     measurableIndependentVersionWithLaw P μ X hXmeas hindep hLaw
   have hYae : ∀ n, AEMeasurable (Y n) (P : Measure Ω) := fun n ↦ (hYmeas n).aemeasurable

@@ -183,20 +183,6 @@ theorem isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
       exact h y hy
     exact (EReal.addLECancellable_coe c).add_le_add_iff_right.mp hshift
 
-/-- On the finite domain of the potential, a candidate minimizes the linearized Mirror-C
-objective exactly when it minimizes the Bregman-form objective. -/
-theorem isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form_of_mem
-    (g ω : E → EReal) (xk xNext : E) (s : StrongDual ℝ E) (t : ℝ)
-    (hxNext : xNext ∈ finite_domain ω) :
-    IsMinOn (mirror_c_update_objective g ω xk s t) (finite_domain ω) xNext ↔
-      IsMinOn
-        (fun x ↦ Real.toEReal (t * s x) + (t : EReal) * g x + Real.toEReal (B[ω] x xk))
-        (finite_domain ω) xNext := by
-  
-  simpa using
-    isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
-      (g := g) (ω := ω) (xk := xk) (xNext := xNext) (s := s) (t := t) hxNext
-
 variable {f g ω : E → EReal} {XStar : Set E} {FOpt σ : ℝ}
 variable {x : ℕ → E} {s : ℕ → StrongDual ℝ E} {t : ℕ → ℝ}
 
@@ -214,7 +200,7 @@ lemma mirrorCThreePointAddForm
 
 /-- The penalty in the Bregman form of a Mirror-C step, obtained by scaling `g` by the step
 and adding the lifted linear functional `u ↦ step * sn u`. -/
-@[expose] def mirrorCLinearPenalty (g : E → EReal) (sn : StrongDual ℝ E) (step : ℝ) : E → EReal :=
+def mirrorCLinearPenalty (g : E → EReal) (sn : StrongDual ℝ E) (step : ℝ) : E → EReal :=
   fun u ↦ (((step * sn u : ℝ) : EReal) + (step : EReal) * g u)
 
 /-- The Mirror-C penalty evaluates to the sum of the lifted scaled linear term and the

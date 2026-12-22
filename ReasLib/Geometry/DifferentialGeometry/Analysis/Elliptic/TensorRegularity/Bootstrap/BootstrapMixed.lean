@@ -25,7 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -152,7 +151,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "EE" => EuclideanSpace ℝ (Fin d)
 
-
 theorem perturbedSource_memWkp_of_source_memWkp
     (B : SmoothEllipticBilinearForm d (Set.univ : Set EE)) (m : ℕ)
     {Ω : Set EE} (hΩ_open : IsOpen Ω) (hΩ_compact_closure : IsCompact (closure Ω))
@@ -177,7 +175,7 @@ theorem perturbedSource_memWkp_of_source_memWkp
   have h_dla_smooth : ∀ i j : Fin d, ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    fun i j => contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    fun i j => contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_pair_data : ∀ i j : Fin d, ∃ K' : ℝ, 0 ≤ K' ∧
       ∀ {w : EE → ℝ}, MemWkp (d := d) (m + 1) 2 w Ω →
         MemWkp (d := d) (m + 1) 2
@@ -417,7 +415,7 @@ theorem contDiff_perturbedSource
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     contDiff_partial_eta (d := d) hu i
@@ -461,7 +459,7 @@ theorem tensorComponent_iterated_partial_isSmoothWeakSolution
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)

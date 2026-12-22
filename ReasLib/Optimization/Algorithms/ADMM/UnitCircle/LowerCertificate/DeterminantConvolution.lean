@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.DeterminantLaurent
 public import ReasLib.Algebra.Polynomial.IntLaurent
 public import ReasLib.Optimization.Algorithms.ADMM.UnitCircle.LowerCertificate.LaurentNumerators
 import Mathlib.Data.Rat.Cast.CharZero
@@ -129,16 +130,6 @@ theorem determinantVector_eq_of_coefficients {r a b c : List ℤ}
   apply List.ext_getD r _ 0 1025 hr (determinantVector_length ha hb hc)
   intro i
   exact (h i).trans (directDeterminantCoefficient_eq ha hb hc hA hB hC i.val)
-
-/-- Dense rational Laurent expression for the start endpoint determinant,
-with exponents starting at −512. -/
-def startDeterminantLaurent : Laurent :=
-  ofIntCoefficients (-512) determinantDenominator startDeterminantNumerators
-
-/-- Dense rational Laurent expression for the lower endpoint determinant,
-with exponents starting at −512. -/
-def lowerDeterminantLaurent : Laurent :=
-  ofIntCoefficients (-512) determinantDenominator lowerDeterminantNumerators
 
 /-- The fixed integer margin divided by the common denominator equals κ. -/
 lemma kappa_ratio_complex : (kappaNumerator : ℂ) / (Leaves.diagonalDenominator : ℂ) =

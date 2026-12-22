@@ -39,9 +39,7 @@ lemma toDual_mem_polar_cone_iff (s : Set H) (y : H) :
     ((InnerProductSpace.toDual ℝ H y : StrongDual ℝ H) : Module.Dual ℝ H) ∈
         (polar_cone s : Set (Module.Dual ℝ H)) ↔
       ∀ x, x ∈ s → ⟪y, x⟫_ℝ ≤ 0 := by
-  simpa [InnerProductSpace.toDual_apply_apply] using
-    (mem_polarCone_iff (E := H) (K := s)
-      (φ := ((InnerProductSpace.toDual ℝ H y : StrongDual ℝ H) : Module.Dual ℝ H)))
+  simp [InnerProductSpace.toDual_apply_apply]
 
 /-- In a real inner product space, the polar cone condition for `toDual y` is equivalent to
 membership of `-y` in the inner dual cone of the set. -/

@@ -291,7 +291,7 @@ theorem recessionConeEReal_eq_zeroSublevel_of_subadd {F : Type*} [AddCommGroup F
   · intro hy
     have h0dom : (0 : F) ∈ effective_domain g := by
       simp [mem_effective_domain, hg0]
-    simpa only [Set.mem_setOf_eq, hg0] using
+    simpa only [Set.mem_ofPred_eq, hg0] using
       (le_at_zero_of_mem_recessionConeEReal g hy h0dom)
   · intro hy
     refine (mem_recessionConeEReal_iff g y).2 ?_

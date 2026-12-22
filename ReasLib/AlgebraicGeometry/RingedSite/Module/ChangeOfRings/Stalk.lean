@@ -68,19 +68,19 @@ extension-of-scalars functor. -/
 noncomputable def constructionToExtension (p : O ⟶ O')
     (F : SheafOfModules.{u} (ringSheafOfComm O)) :
     construction p F ⟶
-      (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (ringSheafMap p)).obj F :=
+      (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (Sheaf.ringSheafOfCommMap p)).obj F :=
   (@SheafOfModules.pullbackIso.{u} _ _ _ _ _ _
     (𝟭 (Opens X)) (ringSheafOfComm O) (ringSheafOfComm O') _
     (ringedSiteStructureMap p) (constructionPresheafPushforwardIsRightAdjoint p) _ _).inv.app F ≫
-    (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (ringSheafMap p)).hom.app F
+    (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (Sheaf.ringSheafOfCommMap p)).hom.app F
 
 /-- The explicit inverse from the chosen extension-of-scalars functor to its pullback
 construction. -/
 noncomputable def constructionToExtensionInv (p : O ⟶ O')
     (F : SheafOfModules.{u} (ringSheafOfComm O)) :
-    (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (ringSheafMap p)).obj F ⟶
+    (SheafOfModules.ChangeOfRings.extendScalars.{u, u, u, u} (Sheaf.ringSheafOfCommMap p)).obj F ⟶
       construction p F :=
-  (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (ringSheafMap p)).inv.app F ≫
+  (SheafOfModules.ChangeOfRings.pullbackIso.{u, u, u, u} (Sheaf.ringSheafOfCommMap p)).inv.app F ≫
     (@SheafOfModules.pullbackIso.{u} _ _ _ _ _ _
       (𝟭 (Opens X)) (ringSheafOfComm O) (ringSheafOfComm O') _
       (ringedSiteStructureMap p) (constructionPresheafPushforwardIsRightAdjoint p) _ _).hom.app F

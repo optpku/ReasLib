@@ -27,13 +27,12 @@ namespace CategoryTheory
 variable {C : Type u₁} [Category.{v₁} C]
 variable {S : Type u₂} [Category.{v₂} S]
 
-open Functor Fiber
+open _root_.CategoryTheory.Functor Fiber
 
 namespace Functor.Cleavage
 
 variable {p : S ⥤ C}
 
-set_option backward.privateInPublic true in
 /-- The ambient total-category arrow selected by cartesian factorization when reindexing a fiber
 morphism. This private owner supplies the non-Prop payload of `reindexMap`. -/
 private noncomputable def reindexMapHom (chi : p.Cleavage)

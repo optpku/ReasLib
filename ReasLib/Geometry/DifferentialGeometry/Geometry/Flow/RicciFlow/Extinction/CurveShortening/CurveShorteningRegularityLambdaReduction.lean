@@ -105,12 +105,6 @@ theorem curveShorteningRegularityLambda_zero_field_bound (c : ProductCurve M)
   rw [hz]
   exact le_of_lt (mul_pos hA (zpow_pos (by linarith : (0 : ℝ) < t - tstar) _))
 
-theorem curveShorteningRegularityLambda_zpow_neg_anti {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y)
-    (n : ℕ) : y ^ (-(n : ℤ)) ≤ x ^ (-(n : ℤ)) := by
-  rw [zpow_neg, zpow_neg]
-  exact (inv_le_inv₀ (pow_pos (lt_of_lt_of_le hx hxy) n) (pow_pos hx n)).2
-    (pow_le_pow_left₀ hx.le hxy n)
-
 theorem curveShorteningRegularityLambda_zpow_neg_add_one_anti {x y : ℝ} (hx : 0 < x)
     (hxy : x ≤ y) (m : ℕ) : y ^ (-((m : ℤ) + 1)) ≤ x ^ (-((m : ℤ) + 1)) := by
   simpa only [Nat.cast_add, Nat.cast_one] using

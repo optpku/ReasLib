@@ -187,7 +187,7 @@ lemma subGaussianPsi2Norm_le_maxFamilySubGaussianPsi2Norm {ι Ω : Type*}
     subGaussianPsi2Norm (X i) μ ≤ maxFamilySubGaussianPsi2Norm X μ := by
   classical
   unfold maxFamilySubGaussianPsi2Norm
-  rw [dif_pos (show (Finset.univ : Finset ι).Nonempty from ⟨i, Finset.mem_univ i⟩)]
+  rw [dite_eq_left (show (Finset.univ : Finset ι).Nonempty from ⟨i, Finset.mem_univ i⟩)]
   exact Finset.le_sup' (f := fun i => subGaussianPsi2Norm (X i) μ) (Finset.mem_univ i)
 
 end ProbabilityTheory
@@ -274,7 +274,7 @@ lemma HasSubgaussianMGF.measure_abs_ge_le {μ : Measure Ω} [IsProbabilityMeasur
   change HasSubgaussianMGF X ⟨σ ^ 2, pow_nonneg hσ.le 2⟩ μ at hX
   have h_subset : {ω | u ≤ |X ω|} ⊆ {ω | u ≤ X ω} ∪ {ω | u ≤ -X ω} := by
     intro ω hω
-    simp only [Set.mem_setOf_eq, Set.mem_union] at hω ⊢
+    simp only [Set.mem_ofPred_eq, Set.mem_union] at hω ⊢
     rcases le_or_gt 0 (X ω) with hω_nonneg | hω_neg
     · left
       simpa [abs_of_nonneg hω_nonneg] using hω

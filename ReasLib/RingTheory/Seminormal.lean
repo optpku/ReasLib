@@ -44,24 +44,19 @@ theorem seminormalRing_iff :
 
 namespace SeminormalRing
 
-/-- A compatible square-cube pair in a seminormal ring has a unique common root. -/
-theorem existsUnique_of_cube_eq_sq [SeminormalRing A] {x y : A} (h : x ^ 3 = y ^ 2) :
-    ∃! a : A, x = a ^ 2 ∧ y = a ^ 3 :=
-  SeminormalRing.existsUnique_sq_cube_of_cube_eq_sq h
-
 /-- Seminormality of commutative rings is preserved under ring isomorphisms. -/
 instance isClosedUnderIsomorphisms :
     CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
       (fun A : CommRingCat.{u} ↦ SeminormalRing A) where
   of_iso {R S} i hR := by
     let e := i.commRingCatIsoToRingEquiv
-    letI : SeminormalRing R := hR
+    let : SeminormalRing R := hR
     constructor
     intro x y hxy
     have hxy' : (e.symm x) ^ 3 = (e.symm y) ^ 2 := by
       simpa only [map_pow] using congrArg e.symm hxy
     simpa only [← map_pow, e.symm.injective.eq_iff] using
-      e.symm.bijective.existsUnique_iff.mp (existsUnique_of_cube_eq_sq R hxy')
+      e.symm.bijective.existsUnique_iff.mp (existsUnique_sq_cube_of_cube_eq_sq hxy')
 
 end SeminormalRing
 
@@ -90,19 +85,13 @@ theorem absolutelyWeaklyNormalRing_iff :
 
 namespace AbsolutelyWeaklyNormalRing
 
-/-- The prime-power root condition holds in every absolutely weakly normal ring. -/
-theorem existsUnique_of_prime_pow_mul_eq_pow [AbsolutelyWeaklyNormalRing A]
-    {p : ℕ} (hp : Nat.Prime p) {x y : A} (h : ((p : A) ^ p) * x = y ^ p) :
-    ∃! a : A, x = a ^ p ∧ y = (p : A) * a :=
-  AbsolutelyWeaklyNormalRing.existsUnique_pow_of_prime_pow_mul_eq_pow hp h
-
 /-- Absolute weak normality of commutative rings is preserved under ring isomorphisms. -/
 instance isClosedUnderIsomorphisms :
     CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms
       (fun A : CommRingCat.{u} ↦ AbsolutelyWeaklyNormalRing A) where
   of_iso {R S} i hR := by
     let e := i.commRingCatIsoToRingEquiv
-    letI : AbsolutelyWeaklyNormalRing R := hR
+    let : AbsolutelyWeaklyNormalRing R := hR
     refine {
       toSeminormalRing := CategoryTheory.ObjectProperty.prop_of_iso
         (fun A : CommRingCat.{u} ↦ SeminormalRing A) i hR.toSeminormalRing
@@ -112,7 +101,7 @@ instance isClosedUnderIsomorphisms :
       simpa only [map_mul, map_pow, map_natCast] using congrArg e.symm hxy
     simpa only [← map_pow, ← map_natCast e.symm, ← map_mul, e.symm.injective.eq_iff] using
       e.symm.bijective.existsUnique_iff.mp
-        (existsUnique_of_prime_pow_mul_eq_pow R hp hxy')
+        (existsUnique_pow_of_prime_pow_mul_eq_pow hp hxy')
 
 end AbsolutelyWeaklyNormalRing
 
@@ -126,7 +115,7 @@ theorem isReduced_of_seminormalRing [SeminormalRing A] :
   have hx2 : x ^ 2 = 0 := hx
   have hx3 : x ^ 3 = 0 := by
     rw [pow_succ, hx2, zero_mul]
-  exact (SeminormalRing.existsUnique_of_cube_eq_sq A
+  exact (SeminormalRing.existsUnique_sq_cube_of_cube_eq_sq (A := A)
     (x := 0) (y := 0) (by simp)).unique ⟨hx2.symm, hx3.symm⟩ (by simp)
 
 /-- Every absolutely weakly normal ring is reduced. -/

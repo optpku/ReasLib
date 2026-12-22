@@ -18,6 +18,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Convex.Set
 
 /-!
 # Gauges and Minkowski functionals
@@ -510,46 +511,13 @@ private theorem convex_combo_mem_smul (C : Set H) (hC : Convex ℝ C) {x y : H} 
       _ = α • (ξ • u) + (1 - α) • (η • v) := by
             rw [smul_smul, smul_smul]
 
-/-- For a convex set containing `0`, increasing the positive scalar only
-enlarges the scaled set. -/
-private theorem smul_set_mono_of_convex_zero_mem (C : Set H) (hC : Convex ℝ C)
-    (h0C : (0 : H) ∈ C) {μ lam : ℝ} (hμ : 0 < μ) (hμlam : μ ≤ lam) :
-    μ • C ⊆ lam • C := by
-  -- Express a point of `μ • C` as a convex combination inside `λ • C`.
-  intro x hx
-  rcases hx with ⟨y, hy, rfl⟩
-  by_cases hlam : lam = 0
-  · have : False := by
-      linarith
-    exact False.elim this
-  · have hlampos : 0 < lam := by
-      linarith
-    refine ⟨(μ / lam) • y, ?_, ?_⟩
-    · have hμlam_nonneg : 0 ≤ μ / lam := by
-        positivity
-      have hμlam_le_one : μ / lam ≤ 1 := by
-        have hdiv : μ ≤ 1 * lam := by
-          simpa using hμlam
-        have hquot : μ / lam ≤ 1 := (div_le_iff₀ hlampos).2 hdiv
-        simpa using hquot
-      have hsum : μ / lam + (1 - μ / lam) = 1 := by
-        ring
-      simpa [smul_add, add_comm, add_left_comm, add_assoc, one_smul, sub_eq_add_neg, smul_smul] using
-        hC hy h0C hμlam_nonneg (sub_nonneg.mpr hμlam_le_one) hsum
-    · calc
-        lam • ((μ / lam) • y) = (lam * (μ / lam)) • y := by
-          rw [smul_smul]
-        _ = μ • y := by
-          congr 1
-          field_simp [hlam]
-
 /-- A strict upper bound on the gauge forces membership in the
 corresponding scaled set when `C` is convex and contains `0`. -/
 private theorem mem_smul_of_erealGauge_lt_aux (C : Set H) (hC : Convex ℝ C)
     (h0C : (0 : H) ∈ C) {x : H} {a : ℝ} (ha : erealGauge C x < (a : EReal)) :
     x ∈ a • C := by
   obtain ⟨ξ, hξ, hξa, hxξ⟩ := exists_mem_smul_of_erealGauge_lt C ha
-  exact smul_set_mono_of_convex_zero_mem C hC h0C hξ hξa.le hxξ
+  exact hC.smul_set_subset_smul_set_of_zero_mem h0C hξ hξa.le hxξ
 
 /-- The extended-real Minkowski gauge of a convex set has a convex real-height epigraph. -/
 theorem convex_realEpigraph_erealGauge (C : Set H) (hC : Convex ℝ C) :

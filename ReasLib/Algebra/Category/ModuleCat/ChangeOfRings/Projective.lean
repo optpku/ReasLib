@@ -33,7 +33,7 @@ commutative rings. -/
 instance preservesProjectiveObjects
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) :
     (ModuleCat.extendScalars.{u, u, u} f).PreservesProjectiveObjects := by
-  letI : (ModuleCat.restrictScalars.{u, u, u} f).PreservesEpimorphisms :=
+  let : (ModuleCat.restrictScalars.{u, u, u} f).PreservesEpimorphisms :=
     { preserves := fun g hg ↦ by
         rw [ModuleCat.epi_iff_surjective] at hg ⊢
         exact hg }

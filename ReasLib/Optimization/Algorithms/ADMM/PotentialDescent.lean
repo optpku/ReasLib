@@ -155,6 +155,6 @@ theorem potential_descent {rho tau : ℝ} (hrho : 0 < rho) (htau : 0 < tau)
     have hC : 1 - tau ≤ 1 - tau⁻¹ := by linarith
     rw [min_eq_right hD, min_eq_right hR, max_eq_right hC]
     have h := energy_large_relaxation hrho hl (Z₁ - Z₀) R₀ R₁ hbase
-    convert h using 1 <;> (try simp only [div_eq_mul_inv]) <;> ring
+    convert h using 1; (try simp only [div_eq_mul_inv]) <;> ring
 
 end ADMM

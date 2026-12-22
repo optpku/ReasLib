@@ -42,8 +42,6 @@ theorem IsPLBall.isPLSphere_frontier {n : ℕ}
     (IsPLBall.isCombinatorialManifoldWithBoundary (n := n) (K := K) hP)]
   exact isPLSphere_boundaryComplex_space_of_isPLBall (n := n) K hP
 
-alias IsPLHomeomorphOn.image_stdSimplexBoundary_eq_frontier := _root_.DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphOn.image_stdSimplexBoundary
-
 theorem IsPLBall.interior_nonempty {n : ℕ}
     {P : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hP : IsPLBall (n + 1) P) :
     (interior P).Nonempty := by

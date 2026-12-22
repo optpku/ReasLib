@@ -144,7 +144,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.TubeSystem
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem isSmoothEmbedding_boundarySphere (b : T.Boundary)

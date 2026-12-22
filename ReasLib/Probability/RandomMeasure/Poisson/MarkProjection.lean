@@ -191,46 +191,46 @@ theorem kernelColoredRandomMeasure_apply_lt_top_ae
     measurable_kernelColoredRandomMeasure_apply P Xi hXi.1 hA
   have hLeft :
       Filter.Tendsto
-        (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω)
+        (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω)
           ∂(P : Measure Omega))
         Filter.atTop (nhds ((P : Measure Omega) B).toReal) := by
     simpa [Y, B] using
       PoissonPointProcess.tendsto_integral_expNeg_invSucc (μ := (P : Measure Omega)) hYMeas
-  have hsNonneg : ∀ n, 0 ≤ PoissonPointProcess.invSuccScale n := by
+  have hsNonneg : ∀ n, 0 ≤ Real.invSucc n := by
     intro n
     have hn : 0 ≤ (n : ℝ) + 1 := by
       positivity
-    simpa [PoissonPointProcess.invSuccScale] using one_div_nonneg.mpr hn
-  have hCoeffNonneg : ∀ n, 0 ≤ 1 - Real.exp (-(PoissonPointProcess.invSuccScale n)) := by
+    simpa [Real.invSucc] using one_div_nonneg.mpr hn
+  have hCoeffNonneg : ∀ n, 0 ≤ 1 - Real.exp (-(Real.invSucc n)) := by
     intro n
-    have hExpLeOne : Real.exp (-(PoissonPointProcess.invSuccScale n)) ≤ 1 := by
+    have hExpLeOne : Real.exp (-(Real.invSucc n)) ≤ 1 := by
       refine Real.exp_le_one_iff.mpr ?_
       linarith [hsNonneg n]
     linarith
   have hScaledEq :
       ∀ n,
         ((1 - ENNReal.ofReal
-            (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)))) *
+            (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)))) *
           (kappa ∘ₘ mu) A) =
           ENNReal.ofReal
-            ((1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) *
+            ((1 - Real.exp (-(Real.invSucc n))) *
               ((kappa ∘ₘ mu) A).toReal) := by
     intro n
-    have hExpNonneg : 0 ≤ Real.exp (-(PoissonPointProcess.invSuccScale n)) := Real.exp_nonneg _
+    have hExpNonneg : 0 ≤ Real.exp (-(Real.invSucc n)) := Real.exp_nonneg _
     have hCoeffEq :
-        1 - ENNReal.ofReal (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n))) =
-          ENNReal.ofReal (1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) := by
+        1 - ENNReal.ofReal (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n))) =
+          ENNReal.ofReal (1 - Real.exp (-(Real.invSucc n))) := by
       have hExpEval :
-          PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)) =
-            Real.exp (-(PoissonPointProcess.invSuccScale n)) := by
+          PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)) =
+            Real.exp (-(Real.invSucc n)) := by
         rw [PoissonPointProcess.expNeg]
         simp [hsNonneg n]
       calc
-        1 - ENNReal.ofReal (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)))
-            = ENNReal.ofReal 1 - ENNReal.ofReal (Real.exp (-(PoissonPointProcess.invSuccScale n))) := by
+        1 - ENNReal.ofReal (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)))
+            = ENNReal.ofReal 1 - ENNReal.ofReal (Real.exp (-(Real.invSucc n))) := by
                 rw [hExpEval]
                 simp
-        _ = ENNReal.ofReal (1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) := by
+        _ = ENNReal.ofReal (1 - Real.exp (-(Real.invSucc n))) := by
               simpa using (ENNReal.ofReal_sub 1 hExpNonneg).symm
     rw [hCoeffEq]
     rw [ENNReal.ofReal_mul (hCoeffNonneg n), ENNReal.ofReal_toReal hMuKappaFinite]
@@ -239,16 +239,16 @@ theorem kernelColoredRandomMeasure_apply_lt_top_ae
         (fun n : ℕ ↦
           PoissonPointProcess.expNeg
             (((1 - ENNReal.ofReal
-                (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)))) *
+                (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)))) *
               (kappa ∘ₘ mu) A)))
         Filter.atTop (nhds 1) := by
-    have hs : Filter.Tendsto PoissonPointProcess.invSuccScale Filter.atTop (nhds 0) := by
+    have hs : Filter.Tendsto Real.invSucc Filter.atTop (nhds 0) := by
       change Filter.Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) Filter.atTop (nhds 0)
       exact tendsto_one_div_add_atTop_nhds_zero_nat
     have hKernelLimit :
         Filter.Tendsto
           (fun n : ℕ ↦
-            (1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) *
+            (1 - Real.exp (-(Real.invSucc n))) *
               ((kappa ∘ₘ mu) A).toReal)
           Filter.atTop (nhds 0) := by
       have hCont :
@@ -260,17 +260,17 @@ theorem kernelColoredRandomMeasure_apply_lt_top_ae
         (fun n : ℕ ↦
           PoissonPointProcess.expNeg
             (((1 - ENNReal.ofReal
-                (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)))) *
+                (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)))) *
               (kappa ∘ₘ mu) A))) =
           (fun n : ℕ ↦
             Real.exp
-              (-((1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) *
+              (-((1 - Real.exp (-(Real.invSucc n))) *
                 ((kappa ∘ₘ mu) A).toReal))) := by
       funext n
       rw [hScaledEq n, PoissonPointProcess.expNeg]
       have hProdNonneg :
           0 ≤
-            (1 - Real.exp (-(PoissonPointProcess.invSuccScale n))) *
+            (1 - Real.exp (-(Real.invSucc n))) *
               ((kappa ∘ₘ mu) A).toReal :=
         mul_nonneg (hCoeffNonneg n) ENNReal.toReal_nonneg
       simp [hProdNonneg]
@@ -280,19 +280,19 @@ theorem kernelColoredRandomMeasure_apply_lt_top_ae
     simpa [Function.comp_def] using hContExp.continuousAt.tendsto.comp hKernelLimit
   have hLaplaceScaled :
       ∀ n,
-        ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω)
+        ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω)
           ∂(P : Measure Omega) =
           PoissonPointProcess.expNeg
             (((1 - ENNReal.ofReal
-                (PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n)))) *
+                (PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n)))) *
               (kappa ∘ₘ mu) A)) := by
     intro n
     simpa [Y] using
       kernelColoredRandomMeasure_apply_laplace
-        P mu kappa Xi hXi hA (ENNReal.ofReal (PoissonPointProcess.invSuccScale n))
+        P mu kappa Xi hXi hA (ENNReal.ofReal (Real.invSucc n))
   have hLeftOne :
       Filter.Tendsto
-        (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (PoissonPointProcess.invSuccScale n) * Y ω)
+        (fun n : ℕ ↦ ∫ ω, PoissonPointProcess.expNeg (ENNReal.ofReal (Real.invSucc n) * Y ω)
           ∂(P : Measure Omega))
         Filter.atTop (nhds 1) := by
     simpa [hLaplaceScaled] using hRight

@@ -140,7 +140,7 @@ theorem expectedSqErrorAlong_isEquivalent_of_optimalIndexWindow
   apply (h.congr_left ?_).trans_eventuallyEq ?_
   · filter_upwards [hvar] with n hn
     rw [expectedSqErrorAlong_apply,
-      expectedSqErrorObjective_eq_nullspace_add_tail_add_sum μ K S hlen f hq η R hR hLp hs hf hn] <;>
+      expectedSqErrorObjective_eq_nullspace_add_tail_add_sum μ K S hlen f hq η R hR hLp hs hf hn];
       rfl
   · exact Eventually.of_forall (fun n ↦ (optimalErrorBenchmark_apply K f b c p q σ n).symm)
 

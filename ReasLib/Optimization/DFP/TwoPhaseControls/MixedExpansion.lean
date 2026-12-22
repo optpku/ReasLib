@@ -312,21 +312,21 @@ lemma independentMapRaw_input_eq_map (θ : ℝ × ℝ × ℝ) (r : ℝ) (hr : r 
 lemma independentRadiusNormalForm_radius_contDiffAt (m : ℕ) (θ : ℝ × ℝ × ℝ) :
     ContDiffAt ℝ m
       (Function.uncurry (fun θ r ↦ (independentRadiusNormalForm θ r).1)) (θ, 0) := by
-  exact (independentRadiusNormalForm_contDiffAt_of_secondFactors m θ).fst
+  exact (independentRadiusNormalForm_contDiffAt m θ).fst
 
 /-- The shape projection of the independent-radius normal form is finitely smooth at
     every zero-radius base point. -/
 lemma independentRadiusNormalForm_shape_contDiffAt (m : ℕ) (θ : ℝ × ℝ × ℝ) :
     ContDiffAt ℝ m
       (Function.uncurry (fun θ r ↦ (independentRadiusNormalForm θ r).2.1)) (θ, 0) := by
-  exact (independentRadiusNormalForm_contDiffAt_of_secondFactors m θ).snd.fst
+  exact (independentRadiusNormalForm_contDiffAt m θ).snd.fst
 
 /-- The high-scale projection of the independent-radius normal form is finitely smooth at
     every zero-radius base point. -/
 lemma independentRadiusNormalForm_scale_contDiffAt (m : ℕ) (θ : ℝ × ℝ × ℝ) :
     ContDiffAt ℝ m
       (Function.uncurry (fun θ r ↦ (independentRadiusNormalForm θ r).2.2)) (θ, 0) := by
-  exact (independentRadiusNormalForm_contDiffAt_of_secondFactors m θ).snd.snd
+  exact (independentRadiusNormalForm_contDiffAt m θ).snd.snd
 
 /- The zero-radius values and the first radius coefficient are independent of the
    two-leg transport calculation. -/
@@ -398,21 +398,6 @@ lemma independentRadiusNormalForm_scale_constantCoeff (θ : ℝ × ℝ × ℝ) :
   rw [independentRadiusNormalForm_zero]
   norm_num
 
-/-- The normalized second-leg spectral pair has the stated first derivative at zero. -/
-lemma independentRadiusSecondSpectral_hasDerivAt (θ : ℝ × ℝ × ℝ) :
-    HasDerivAt
-      (fun r ↦ independentRadiusSecondSpectral (θ, r))
-      (θ.1 * (2 * θ.2.2 + θ.2.1 - 12), 8 * θ.1) 0 := by
-  -- Reuse the denominator-normalized spectral calculation from the concrete jet interface.
-  exact independentRadiusSecondSpectralJet θ
-
-/-- The normalized second-leg gradient pair has the stated first derivative at zero. -/
-lemma independentRadiusSecondGradient_hasDerivAt (θ : ℝ × ℝ × ℝ) :
-    HasDerivAt
-      (fun r ↦ independentRadiusSecondGradient (θ, r))
-      (0, 4 * θ.1 * (3 * θ.2.2 + θ.2.1 + 12) / 9) 0 :=
-  independentRadiusSecondGradientJet θ
-
 /-- The independent-radius second-leg spectral and gradient factors have the displayed
     first derivative at the canonical zero-radius base. -/
 lemma independentRadiusRecoveryFactors_hasDerivAt (θ : ℝ × ℝ × ℝ) :
@@ -420,8 +405,8 @@ lemma independentRadiusRecoveryFactors_hasDerivAt (θ : ℝ × ℝ × ℝ) :
       (θ.1 * (6 * θ.2.2 + 5 * θ.2.1 - 300) / 18,
         (θ.1 * (6 * θ.2.2 - θ.2.1 + 348) / 9, 8 * θ.1)) 0 := by
   -- The corrected component jets feed the recovery quotient adapter directly.
-  have hS := independentRadiusSecondSpectral_hasDerivAt θ
-  have hG := independentRadiusSecondGradient_hasDerivAt θ
+  have hS := independentRadiusSecondSpectralJet θ
+  have hG := independentRadiusSecondGradientJet θ
   have hrec := independentRadiusRecoveryFactors_hasDerivAt_corrected θ
     (θ.1 * (2 * θ.2.2 + θ.2.1 - 12)) (8 * θ.1) 0
     (4 * θ.1 * (3 * θ.2.2 + θ.2.1 + 12) / 9) hS hG
@@ -565,11 +550,6 @@ lemma independentRadiusControlMatricesPosDef (b : ℝ) (hb : |b| < (1 / 4 : ℝ)
       simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
       nlinarith [sq_nonneg (x 0 + x 1), sq_nonneg (x 0 - x 1)]
 
-/-- Negating the defining vector negates both columns of its positively oriented planar frame. -/
-lemma euclideanPlane_frame_neg (e : EuclideanSpace ℝ (Fin 2)) :
-    EuclideanPlane.frame (-e) = -EuclideanPlane.frame e :=
-  euclideanPlane_frame_neg_of_vector e
-
 /-- A gradient-oriented eigenframe is the fixed low-eigenvector frame up to one global sign. -/
 lemma orientedEigenframe_eq_fixed_or_neg (a b d : ℝ)
     (g : EuclideanSpace ℝ (Fin 2)) :
@@ -581,7 +561,7 @@ lemma orientedEigenframe_eq_fixed_or_neg (a b d : ℝ)
   unfold OrientedEigenframe.frame OrientedEigenframe.lowVector
   split_ifs
   · exact Or.inl rfl
-  · exact Or.inr (euclideanPlane_frame_neg _)
+  · exact Or.inr (euclideanPlane_frame_neg_of_vector _)
 
 /-- The transpose of the fixed low-eigenvector frame gives the two explicit normalized
 gradient coordinates of a planar vector. -/

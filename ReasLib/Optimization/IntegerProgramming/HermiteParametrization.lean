@@ -50,7 +50,7 @@ private lemma Matrix.mulVec_eq_head_of_reindex_eq_fromCols
     M *ᵥ z = D *ᵥ (fun i ↦ z (e.symm (Sum.inl i))) := by
   classical
   -- Local instance justification (proof-local temporary data): block multiplication needs an enumeration of the finite summand.
-  letI : Fintype κ₂ := Fintype.ofFinite κ₂
+  let : Fintype κ₂ := Fintype.ofFinite κ₂
   -- Pull the vector through the column equivalence before using the block equation.
   have hreindex :=
     Matrix.submatrix_mulVec_equiv M (z ∘ e.symm) (Equiv.refl ι).symm e.symm

@@ -12,6 +12,7 @@ public import ReasLib.Analysis.Convex.Conjugate.AdjointImage
 public import ReasLib.Analysis.Convex.FunctionClosure.PolyhedralSum
 public import ReasLib.Analysis.Convex.InfimalConvolution
 public import ReasLib.Analysis.Convex.Polyhedral.Function
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.Conjugate.Envelope
 import ReasLib.Analysis.Convex.Function.MixedDomain
 import ReasLib.Analysis.Convex.Function.Pointwise
@@ -132,7 +133,7 @@ private lemma conjugate_sum_eq_infConv_of_binary_split
       have hdot :
           x ⬝ᵥ xStar = ∑ i, x ⬝ᵥ xStarFamily i := by
         calc
-          x ⬝ᵥ xStar = x ⬝ᵥ (∑ i, xStarFamily i) := by simpa [hsumFamily]
+          x ⬝ᵥ xStar = x ⬝ᵥ (∑ i, xStarFamily i) := by simp [hsumFamily]
           _ = ∑ i, x ⬝ᵥ xStarFamily i := by
                 simpa using
                   (dotProduct_sum (u := x) (s := (Finset.univ : Finset (Fin m)))
@@ -145,8 +146,8 @@ private lemma conjugate_sum_eq_infConv_of_binary_split
             simp [hdot]
           _ = ∑ i, (((x ⬝ᵥ xStarFamily i : ℝ) : EReal)) := by
             exact
-              ereal_coe_sum (s := Finset.univ)
-                (φ := fun i : Fin m => x ⬝ᵥ xStarFamily i)
+              EReal.coe_finsetSum (s := Finset.univ)
+                (f := fun i : Fin m => x ⬝ᵥ xStarFamily i)
       have hbot_i : ∀ i : Fin m, f i x ≠ (⊥ : EReal) := by
         intro i
         exact (hproper i).2.2 x (by simp)
@@ -369,7 +370,7 @@ theorem conjugate_add_eq_infConv_of_polyhedral_left
       · calc
           h x + q x = (((0 : EReal) + p x) + q x) := by
             have hind : indM x = (0 : EReal) := by simp [indM, hxM]
-            simp [h, hind, add_assoc]
+            simp [h, hind]
           _ = p x + q x := by simp
       · have hxQtop : q x = (⊤ : EReal) := by
           by_contra hxQtop
@@ -388,7 +389,7 @@ theorem conjugate_add_eq_infConv_of_polyhedral_left
         calc
           h x + q x = (⊤ : EReal) + q x := by rw [hhTop]
           _ = (⊤ : EReal) := by
-                simpa [hxQtop] using (EReal.top_add_of_ne_bot (x := q x) hqbot)
+                simp [hxQtop]
           _ = p x + q x := by
                 simpa [hxQtop] using (EReal.add_top_of_ne_bot (x := p x) hpbot).symm
     let fH : Fin 2 → (Fin n → ℝ) → EReal := fun i => Fin.cases indM (fun _ => p) i
@@ -635,7 +636,7 @@ theorem conjugate_add_eq_infConv_of_polyhedral_left
       calc
         fenchelConjugate q =
             fenchelConjugate (fun x => indM x + q x) := by
-              simpa [hindM_add_q_eq_q]
+              simp [hindM_add_q_eq_q]
         _ =
             infimal_convolution (fenchelConjugate indM) (fenchelConjugate q) := by
               exact (ERealConvex.conjugate_add_eq_infConv_of_common_ri
@@ -1008,7 +1009,7 @@ private lemma conjugate_sum_eq_infConv_attained_of_split_prefix
         Finset.univ.filter (fun i : Fin m => ¬ i.1 < k) =
           Finset.univ.filter (fun i : Fin m => k ≤ i.1) := by
       ext i
-      simp [Nat.not_lt]
+      simp
     calc
       ∑ i : Fin m, f i x =
           (∑ i ∈ Finset.univ.filter (fun i : Fin m => i.1 < k), f i x) +

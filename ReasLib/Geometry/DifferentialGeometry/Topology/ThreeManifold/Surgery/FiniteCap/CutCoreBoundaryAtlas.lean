@@ -18,7 +18,7 @@ private abbrev CoreE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev CoreE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev CoreIH := ModelProd CoreE2 (EuclideanHalfSpace 1)
 private abbrev CoreS2 := Metric.sphere (0 : CoreE3) 1
-private local instance : Fact (Module.finrank ℝ CoreE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M]

@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderAffineRegularity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.FirstOrderBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nonautonomous.L2.CrossEstimate
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.LowOrderCoefficientRegularity
 
 noncomputable section
 
@@ -90,26 +91,6 @@ private theorem zeroData_a1
   simp only [zeroData, LowerScaleActionCoefficients.firstOrderAction, ← operatorFieldComposition_zero_eq_operatorFieldApply,
     operatorFieldComposition_zero_left, zero_add]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iter_zero
-    (g : SmoothRiemannianMetric I M) (r s j : ℕ) :
-    iteratedCovGrad (I := I) g r s j
-        (0 : SmoothCcTensor g r s) = 0 := by
-  have h := iteratedCovGrad_smul (I := I) (M := M) g r s j
-    (0 : ℝ) (0 : SmoothCcTensor g r s)
-  simpa only [zero_smul] using h
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem lowJet_zero
-    (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    covariantJetNormSq (I := I) (M := M) g m
-        (0 : SmoothCcTensor g r s) = 0 := by
-  simp only [covariantJetNormSq, iter_zero (I := I) (M := M), norm_zero,
-    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
-    Finset.sum_const_zero]
-
 private theorem zeroData_pair
     (g : SmoothRiemannianMetric I M) :
     ‖(zeroData (I := I) (M := M) g).firstOrderActionThirdToSecondOrder (I := I) (M := M)‖ = 0 ∧
@@ -121,7 +102,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 3 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      Internal.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   have hLo : ∀ W : SmoothCcTensor g 0 2,
@@ -130,7 +111,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 2 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      Internal.covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   obtain ⟨hHiNorm, hLoNorm, _⟩ := hpair
@@ -142,22 +123,6 @@ private theorem zeroData_pair
   · exact le_antisymm (by simpa only [Real.sqrt_zero, mul_zero] using hLoNorm)
       (norm_nonneg
         ((zeroData (I := I) (M := M) g).firstOrderActionSecondToFirstOrder (I := I) (M := M)))
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem zero_fb
-    (g : SmoothRiemannianMetric I M) {δ : ℝ} (hδ : 0 ≤ δ) :
-    gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ := by
-  intro x u v
-  refine
-    (gFibreOpBound_ccTensorBilinSymm_zero
-      (I := I) (M := M) g x u v).trans ?_
-  simp only [zero_mul]
-  exact mul_nonneg
-    (mul_nonneg hδ (Real.sqrt_nonneg _))
-    (Real.sqrt_nonneg _)
 
 theorem firstOrderBackgroundCoefficient_affine_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -280,7 +245,7 @@ private theorem firstOrderCoefficient_core_pairing
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fb (I := I) (M := M) g hδ0
+    RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0
   have hStop :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤ r0 := by
     have hrad := lowRadialH3_le (I := I) (M := M) g hρ
@@ -475,7 +440,7 @@ private theorem firstOrderCoefficient_core_pairing
             (lowerScaleActionCoefficients (I := I) (M := M) g gB V
               (lt_of_le_of_lt hδ_le (by norm_num)) hVδ hZδ).firstOrderCoefficient := by
       rw [hAT, hAU]
-    rw [hzero, lowJet_zero (I := I) (M := M), zero_add, hfirst]
+    rw [hzero, Internal.covariantJetNormSq_zero (I := I) (M := M), zero_add, hfirst]
     exact hcoeffBound
   have hop := hact AT AU (K0 * D) (mul_nonneg hK0 hD) hcoeffAct
   change
@@ -536,7 +501,7 @@ private theorem firstOrderCoefficient_core_affine
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g
           (0 : SmoothCcTensor g 0 2)) δ :=
-    zero_fb (I := I) (M := M) g hδ0
+    RicciDeTurckPairing.gFibreOpBound_zero (I := I) (M := M) g hδ0
   have hS3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) S‖ ≤
         ‖ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) T‖ := by
@@ -561,7 +526,7 @@ private theorem firstOrderCoefficient_core_affine
         covariantJetNormSq (I := I) (M := M) g 2
           (A.firstOrderCoefficient - (zeroData (I := I) (M := M) g).firstOrderCoefficient) ≤ R ^ 2 := by
     simpa only [A, c1Part, zeroData, lowCoreActionCoefficientsBackground, S, sub_zero,
-      lowJet_zero (I := I) (M := M), zero_add] using hcoeffRaw
+      Internal.covariantJetNormSq_zero (I := I) (M := M), zero_add] using hcoeffRaw
   have hop := hact A (zeroData (I := I) (M := M) g) R hR hcoeffAct
   have hz := zeroData_pair (I := I) (M := M) g
   have hzHi :

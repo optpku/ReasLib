@@ -25,25 +25,6 @@ variable {M N : Type u} [TopologicalSpace M] [TopologicalSpace N]
   [ChartedSpace ThreeSpace M] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N]
 
-private theorem exists_tetrahedron_radius_mem {U : Set ThreeSpace} (hU : IsOpen U)
-    {y : ThreeSpace} (hy : y ∈ U) :
-    ∃ r : ℝ, 0 < r ∧ ∀ q : Convexity.StdSimplex ℝ (Fin 4),
-      y + r • positiveTetrahedron q ∈ U := by
-  have h := eventually_singleton_add_smul_subset
-    (𝕜 := ℝ) (x := y) (s := range positiveTetrahedron)
-    ((isCompact_range positiveTetrahedron.continuous).isBounded)
-    (hU.mem_nhds hy)
-  obtain ⟨ε, hε, hεmem⟩ := Metric.eventually_nhds_iff_ball.mp h
-  refine ⟨ε / 2, half_pos hε, ?_⟩
-  intro q
-  have hsubset := hεmem (ε / 2) (by
-    simpa only [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hε)]
-      using half_lt_self hε)
-  apply hsubset
-  exact Set.add_mem_add (mem_singleton y)
-    (Set.smul_mem_smul_set (mem_range_self q))
-
-
 theorem exists_orientedChartSimplex_chart_source_subset (o : TangentOrientationSection M)
     (x : M) {U : Set M} (hU : U ∈ 𝓝 x) :
     ∃ S : OrientedChartSimplex o x, S.chart.source ⊆ U := by
@@ -51,7 +32,7 @@ theorem exists_orientedChartSimplex_chart_source_subset (o : TangentOrientationS
   obtain ⟨S⟩ := exists_orientedChartSimplex o x
   let e := S.chart.restrOpen V hV
   have hx : x ∈ e.source := ⟨S.center_mem, hxV⟩
-  obtain ⟨r, hr, hins⟩ := exists_tetrahedron_radius_mem e.open_target (e.map_source hx)
+  obtain ⟨r, hr, hins⟩ := Internal.exists_tetrahedron_radius e.open_target (e.map_source hx)
   refine ⟨{
     chart := e
     center_mem := hx

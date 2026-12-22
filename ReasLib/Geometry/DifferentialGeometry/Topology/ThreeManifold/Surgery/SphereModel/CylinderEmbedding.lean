@@ -23,7 +23,7 @@ open DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 
 open private neckCylDomain neckCylMap isSmoothEmbedding_neckCylMap neckCylPoint neckCylPoint_eq_neckPoint

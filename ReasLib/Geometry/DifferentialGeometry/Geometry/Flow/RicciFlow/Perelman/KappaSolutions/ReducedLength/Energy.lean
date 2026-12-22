@@ -18,18 +18,16 @@ open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance terminalEnergyTopology : TopologicalSpace F.M := F.topology
-local instance terminalEnergyCharted : ChartedSpace H F.M := F.charted
-local instance terminalEnergySmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalEnergyC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance terminalEnergyT2 : T2Space F.M := F.t2
-local instance terminalEnergySigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 private theorem lagrangian_continuousOn_terminal_interval
     (alpha : ℝ → F.M) (halpha : ContMDiff 𝓘(ℝ, ℝ) I 1 alpha) (a b : ℝ) :
@@ -115,7 +113,6 @@ theorem exists_compact_range_of_ancient_action_le
   rw [hstart n] at hdist
   exact hdist.trans (ENNReal.ofReal_le_ofReal
     (mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt (by linarith [hr.2])) (Real.sqrt_nonneg _)))
-
 
 theorem exists_uniform_subseq_of_ancient_action_le_of_tendsto_endpoint
     [I.Boundaryless]

@@ -33,12 +33,12 @@ section BackwardSliceBlowdown
 
 variable {kappa : ℝ} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance blowdownSourceTopology : TopologicalSpace F.M := F.topology
-local instance blowdownSourceCharted : ChartedSpace H F.M := F.charted
-local instance blowdownSourceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance blowdownSourceT2 : T2Space F.M := F.t2
-local instance blowdownSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance blowdownSourceTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 def backwardSliceApproximateMetricCompactness (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) : Prop :=
@@ -46,7 +46,6 @@ def backwardSliceApproximateMetricCompactness (hF : IsAncientKappaSolution kappa
     (fun k => properMetricOn (I := I) ((backwardSliceSequence F tau htau q).obj k)
       ((backwardSliceSequence_complete F hF tau htau q).complete k)
       (backwardSliceSequence_connected F hF tau htau q k))
-
 
 def backwardSliceLimitGradientShrinker
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (p : F.M) : Prop :=
@@ -65,7 +64,6 @@ def backwardSliceLimitGradientShrinker
        ConnectedSpace L.M →
        (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
        ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1)
-
 
 theorem exists_backward_slice_pointed_limit
     (hF : IsAncientKappaSolution kappa F)
@@ -99,7 +97,6 @@ theorem exists_backward_slice_pointed_limit
     exact CC.canonical.reference_eq_limit k
   · exact CC.canonical.compactness.limit_complete
   · exact CC.connected
-
 
 theorem exists_backward_slice_asymptotic_shrinker_of_blowdownInput
     (hF : IsAncientKappaSolution kappa F)

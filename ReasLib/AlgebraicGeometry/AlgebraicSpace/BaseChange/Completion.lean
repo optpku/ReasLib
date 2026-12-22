@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.BaseChange.SpecMap
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
@@ -30,44 +31,30 @@ universe u
 
 namespace AlgebraicGeometry.AlgebraicSpace
 
-/-- The morphism `Spec(A^∧) ⟶ Spec(A)` induced by the maximal-ideal-adic
-completion of a local ring `A`. -/
-def specAdicCompletionSchemeHom (A : Type u) [CommRing A] [IsLocalRing A] :
-    Spec (.of (AdicCompletion (maximalIdeal A) A)) ⟶ Spec (.of A) :=
-  Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion (maximalIdeal A) A)))
-
-/-- `specAdicCompletionSchemeHom A` is `Spec.map` of the structure map of the
-`m`-adic completion. -/
-theorem specAdicCompletionSchemeHom_eq (A : Type u) [CommRing A] [IsLocalRing A] :
-    specAdicCompletionSchemeHom A =
-      Spec.map (CommRingCat.ofHom
-        (algebraMap A (AdicCompletion (maximalIdeal A) A))) :=
-  rfl
-
 /-- The spectrum of the `m`-adic completion of `A`, as an algebraic space over
 `Spec(A)`. -/
 abbrev specAdicCompletion (A : Type u) [CommRing A] [IsLocalRing A] :
     AlgebraicSpace (Spec (.of A)) :=
-  ofOver (Over.mk (specAdicCompletionSchemeHom A))
+  ofOver (Over.mk (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A)))
 
 /-- `specAdicCompletion A` is `ofOver` of `Spec(A^∧)` over `Spec(A)`. -/
 theorem specAdicCompletion_eq (A : Type u) [CommRing A] [IsLocalRing A] :
-    specAdicCompletion A = ofOver (Over.mk (specAdicCompletionSchemeHom A)) :=
+    specAdicCompletion A = ofOver (Over.mk (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A))) :=
   rfl
 
 /-- The structure morphism `Spec(A^∧) ⟶ Spec(A)` of algebraic spaces over
 `Spec(A)`. -/
 def specAdicCompletionHom (A : Type u) [CommRing A] [IsLocalRing A] :
     specAdicCompletion A ⟶ ofOver (Over.mk (𝟙 (Spec (.of A)))) :=
-  ofOverHomMk (specAdicCompletionSchemeHom A)
-    (Category.comp_id (specAdicCompletionSchemeHom A))
+  ofOverHomMk (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A))
+    (Category.comp_id (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A)))
 
 /-- `specAdicCompletionHom A` is `ofOverHomMk` of the scheme morphism
 `Spec(A^∧) ⟶ Spec(A)`. -/
 theorem specAdicCompletionHom_eq (A : Type u) [CommRing A] [IsLocalRing A] :
     specAdicCompletionHom A =
-      ofOverHomMk (specAdicCompletionSchemeHom A)
-        (Category.comp_id (specAdicCompletionSchemeHom A)) :=
+      ofOverHomMk (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A))
+        (Category.comp_id (Scheme.AffineBaseChange.specMap A (AdicCompletion (maximalIdeal A) A))) :=
   rfl
 
 namespace completionBaseChange

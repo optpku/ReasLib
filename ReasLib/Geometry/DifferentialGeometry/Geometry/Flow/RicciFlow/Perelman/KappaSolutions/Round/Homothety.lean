@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Ancient.Curvature.SphericalSpaceFormRigidity
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -28,12 +27,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance pastHomothetyTopology : TopologicalSpace F.M := F.topology
-local instance pastHomothetyCharted : ChartedSpace H F.M := F.charted
-local instance pastHomothetySmooth : IsManifold I ∞ F.M := F.smooth
-local instance pastHomothetyC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance pastHomothetyT2 : T2Space F.M := F.t2
-local instance pastHomothetySigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 omit [I.Boundaryless] in
 theorem backward_homothetic_ricci
@@ -92,7 +90,6 @@ theorem backward_homothetic_einstein3
   rw [hscalar]
   convert hcoef v w using 1
   ring
-
 
 theorem ancient_sphericalSpaceFormFlow_of_backward_homothety
     (hdim : Module.finrank ℝ E = 3) (hconn : ConnectedSpace F.M)

@@ -17,7 +17,7 @@ open scoped ContDiff
 
 theorem euclideanFlowBound_one_le (H : FieldExpr) : 1 ≤ euclideanFlowBound H := by
   have hp := planarVariationCoefficient_pos H
-  unfold euclideanFlowBound euclideanVariationCoefficient
+  unfold euclideanFlowBound doubledPlanarVariationCoefficient
   omega
 
 theorem euclidean_field_bounds {H : FieldExpr} (hH : H.Valid)
@@ -26,10 +26,10 @@ theorem euclidean_field_bounds {H : FieldExpr} (hH : H.Valid)
     ‖fderiv ℝ (fderiv ℝ (euclideanMap (planarSlice H s))) x‖ ≤
       (euclideanFlowBound H : ℝ) := by
   have hb := planar_euclidean_derivative_bounds hH hT s x
-  have hle : (euclideanVariationCoefficient H : ℝ) ≤ (euclideanFlowBound H : ℝ) := by
+  have hle : (doubledPlanarVariationCoefficient H : ℝ) ≤ (euclideanFlowBound H : ℝ) := by
     unfold euclideanFlowBound
     push_cast
-    nlinarith [show (0 : ℝ) ≤ euclideanVariationCoefficient H from Nat.cast_nonneg _]
+    nlinarith [show (0 : ℝ) ≤ doubledPlanarVariationCoefficient H from Nat.cast_nonneg _]
   exact ⟨hb.1.trans hle, hb.2.trans hle⟩
 
 theorem planar_euclidean_flow_estimates {H : FieldExpr} (hH : H.Valid)

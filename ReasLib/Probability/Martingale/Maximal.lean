@@ -169,6 +169,7 @@ public theorem measurable_absRunningMax {X : ℕ → Ω → ℝ} {n : ℕ}
 variable {ℱ : Filtration ℕ m0} {μ : Measure Ω} [IsFiniteMeasure μ]
 variable {X : ℕ → Ω → ℝ}
 
+omit [IsFiniteMeasure μ] in
 /-- Almost surely, the absolute running maximum of a real submartingale is at most the
 absolute running maximum of its martingale part plus its terminal predictable part. -/
 private lemma absRunningMax_le_martingalePart_add_predictablePart

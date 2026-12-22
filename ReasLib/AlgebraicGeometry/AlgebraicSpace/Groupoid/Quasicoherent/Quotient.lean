@@ -19,7 +19,6 @@ public import ReasLib.AlgebraicGeometry.GroupoidsOver.Module.LocalEquivalence.Ex
 /-! # Equivariant quasi-coherent modules and quotient stacks -/
 
 @[expose] public section
-set_option backward.privateInPublic true
 open AlgebraicGeometry CategoryTheory Opposite
 open AlgebraicGeometry.GroupoidsOver AlgebraicGeometry.GroupoidAlgebraicSpace
 open AlgebraicGeometry.AlgebraicSpace

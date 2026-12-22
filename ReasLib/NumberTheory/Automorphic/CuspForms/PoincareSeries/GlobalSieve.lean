@@ -82,7 +82,7 @@ lemma sum_frequencies_le [WeilData E] [T.StarStable]
   · gcongr 1; simp [field, prod_pow, div_pow, mul_pow, *]
   · grw [pow_mul _ 2 3, (hx v).1, (hx v).2, min_def]; gcongr
     clear * - w hB; split <;> simp [*, field] at * <;> nlinarith [norm_nonneg (Φ v y)]
-  grw [← submoduleIndex_colLattice_div, div_nat_le_self_of_nonnneg (by simp), ← e, Nat.cast_le]
+  grw [← submoduleIndex_colLattice_div, div_nat_le_self_of_nonneg (by simp), ← e, Nat.cast_le]
   exact Nat.le_of_dvd u ((relIndex_dvd_of_le_left _ fun z ↦ by simp_all [preimageLattice, mem_Ô_iff
     T, -e]).trans (dvd_of_eq ((inf_relIndex_right ..).trans ((relIndex_comap _ (.mk' (evalPlaces
     T <| · 0) (by simp)) _).trans

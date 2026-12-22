@@ -56,8 +56,8 @@ def constructibleProjectiveStalkComplex
     (P : CochainComplex (Sheaf X.smallEtaleTopology (ModuleCat.{u} Λ)) ℤ) : Prop :=
   (∃ a b : ℤ, a ≤ b ∧ P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
     (∀ i : ℤ, Sheaf.IsConstructibleEtaleModule
-      (fun {Y} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
-      (fun {Y} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) (P.X i)) ∧
+      (fun {_} f ↦ (Sheaf.smallEtaleInverseImage f (ModuleCat.{u} Λ)).obj)
+      (fun {_} G ↦ Sheaf.IsFiniteTypeLocallyConstantModule G) (P.X i)) ∧
     (∀ (i : ℤ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (CommRingCat.of Ω) ⟶ X),
       Module.Projective Λ

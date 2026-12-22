@@ -28,9 +28,6 @@ import ReasLib.Geometry.DifferentialGeometry.External.ClassificationOfSurfaces.P
 
 /-! Triangle Mesh Geometric Free. -/
 
-
-
-
 open LeanEval.Topology.ClassificationOfSurfaces.Moise (TriangleMesh)
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
@@ -123,49 +120,6 @@ private theorem TriangleMesh.exists_edge_neighbor_of_isPreconnected_interior (M 
     (hallInside hqInside) hqU
 
 end LeanEval.Topology.ClassificationOfSurfaces.Moise
-
-namespace Schoenflies
-
-/-- Removing finitely many forbidden points from a relatively dense subset of a Jordan curve
-leaves it relatively dense.  The proof works in the curve subtype, which is a nontrivial
-connected T₁ space and therefore has no isolated points. -/
-private theorem IsJordanCurve.subset_closure_sdiff_finite
-    {C eligible forbidden : Set Plane} (hC : IsJordanCurve C)
-    (heligible : eligible ⊆ C) (hdense : C ⊆ closure eligible)
-    (hforbidden : forbidden.Finite) : C ⊆ closure (eligible \ forbidden) := by
-  let eligible' : Set C := {x | x.1 ∈ eligible}
-  let forbidden' : Set C := {x | x.1 ∈ forbidden}
-  have heligibleImage : ((↑) : C → Plane) '' eligible' = eligible := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact hy
-    · intro hx
-      exact ⟨⟨x, heligible hx⟩, hx, rfl⟩
-  have heligibleDense : Dense eligible' := by
-    rw [Subtype.dense_iff, heligibleImage]
-    exact hdense
-  have hforbiddenFinite : forbidden'.Finite := by
-    apply hforbidden.preimage
-    exact Set.injOn_of_injective Subtype.val_injective
-  have : ConnectedSpace C := Subtype.connectedSpace hC.isConnected
-  have : Nontrivial C := by
-    obtain ⟨x, hx, y, hy, hxy⟩ := hC.exists_ne
-    exact ⟨⟨⟨x, hx⟩, ⟨y, hy⟩, fun h => hxy (congrArg Subtype.val h)⟩⟩
-  have hcleanDense : Dense (eligible' \ forbidden') :=
-    heligibleDense.sdiff_finite hforbiddenFinite
-  rw [Subtype.dense_iff] at hcleanDense
-  have hcleanImage : ((↑) : C → Plane) '' (eligible' \ forbidden') =
-      eligible \ forbidden := by
-    ext x
-    constructor
-    · rintro ⟨y, ⟨hyEligible, hyForbidden⟩, rfl⟩
-      exact ⟨hyEligible, hyForbidden⟩
-    · rintro ⟨hxEligible, hxForbidden⟩
-      exact ⟨⟨x, heligible hxEligible⟩, ⟨hxEligible, hxForbidden⟩, rfl⟩
-  rwa [hcleanImage] at hcleanDense
-
-end Schoenflies
 
 namespace LeanEval.Topology.ClassificationOfSurfaces.Moise
 
@@ -304,19 +258,6 @@ end LeanEval.Topology.ClassificationOfSurfaces.Moise
 
 namespace Schoenflies
 
-private theorem bad_free_crosscut_interior_closure {C : Set Plane}
-    (hC : IsSeparating C) : interior (closure (inside C)) = inside C := by
-  have hd₀ : Disjoint (closure (inside C)) (outside C) :=
-    disjoint_inside_outside.closure_left hC.isOpen_outside
-  have hd : Disjoint (interior (closure (inside C))) (closure (outside C)) :=
-    (hd₀.mono_left interior_subset).closure_right isOpen_interior
-  apply Set.Subset.antisymm ?_ hC.isOpen_inside.subset_interior_closure
-  intro x hx
-  have hxC : x ∉ C := fun hxc => Set.disjoint_left.mp hd hx
-    ((IsRegionOf.outside C).subset_closure hC hxc)
-  have hxSplit : x ∈ inside C ∪ outside C := (inside_union_outside C).symm ▸ hxC
-  exact hxSplit.resolve_right fun hxo => Set.disjoint_left.mp hd hx (subset_closure hxo)
-
 private theorem exists_mesh_crosscut_of_bad_free_triangle
     (M : TriangleMesh) {C : Set Plane} (hC : IsJordanCurve C)
     (hsupport : M.toPlaneComplex.support = closure (inside C))
@@ -342,7 +283,7 @@ private theorem exists_mesh_crosscut_of_bad_free_triangle
     exact hs.elim (fun h => hvb h.2) (fun h => hab h.1)
   have havInterior := M.edgeCarrier_diff_vertices_subset_interior_support
     T.2 havCard havT havNotBoundary
-  rw [hsupport, bad_free_crosscut_interior_closure (jordan_curve_theorem hC)] at havInterior
+  rw [hsupport, interior_closure_inside_of_separating (jordan_curve_theorem hC)] at havInterior
   have habMem : ({a, b} : Finset M.Vertex) ∈ M.boundaryEdges T.1 := by
     rw [hboundary]; simp
   have habBoundary := (M.mem_boundaryEdges_iff.mp habMem).2.2
@@ -448,17 +389,6 @@ end Schoenflies
 
 namespace Schoenflies
 
-private theorem frontier_closure_inside_eq_curve {C : Set Plane}
-    (hC : IsSeparating C) : frontier (closure (inside C)) = C := by
-  apply Set.Subset.antisymm (frontier_closure_subset.trans_eq hC.frontier_inside)
-  intro x hx
-  apply (mem_frontier_iff_notMem_interior ((IsRegionOf.inside C).subset_closure hC hx)).mpr
-  intro hxi
-  have hd : Disjoint (interior (closure (inside C))) (closure (outside C)) :=
-    ((disjoint_inside_outside.closure_left hC.isOpen_outside).mono_left
-      interior_subset).closure_right isOpen_interior
-  exact Set.disjoint_left.mp hd hxi ((IsRegionOf.outside C).subset_closure hC hx)
-
 private theorem triangle_inter_crosscut_subset_endpoints
     (M : TriangleMesh) {a b : M.Vertex} (he : ({a, b} : Finset M.Vertex) ∈ M.edges)
     {t : Finset M.Vertex} (ht : t ∈ M.triangles) (hchord : ¬({a, b} : Finset M.Vertex) ⊆ t) :
@@ -561,8 +491,8 @@ private theorem frontier_inter_triangleCarrier_crosscut_side
   have htrace : closure (inside (A₁ ∪ E)) ∩ C = A₁ := hcross.2.2.2.2.2.2.2.2.1
   change frontier M.toPlaneComplex.support ∩ M.triangleCarrier t =
     frontier N.toPlaneComplex.support ∩ M.triangleCarrier t
-  rw [hsupport, hs, frontier_closure_inside_eq_curve (jordan_curve_theorem h.curve),
-    frontier_closure_inside_eq_curve (jordan_curve_theorem (h.isJordanCurve_union hcut))]
+  rw [hsupport, hs, IsSeparating.frontier_closure_inside (jordan_curve_theorem h.curve),
+    IsSeparating.frontier_closure_inside (jordan_curve_theorem (h.isJordanCurve_union hcut))]
   ext x
   constructor
   · rintro ⟨hxC, hxT⟩
@@ -607,7 +537,7 @@ end Schoenflies
 
 namespace Schoenflies
 
-private theorem closure_inside_crosscut_sides_inter
+protected theorem Internal.closure_inside_crosscut_sides_inter
     {C E A R : Set Plane} {a b : Plane}
     (h : IsCrosscut C E a b) (hcut : IsCutPair C a b A R) :
     closure (inside (R ∪ E)) ∩ closure (inside (A ∪ E)) = E := by
@@ -637,7 +567,6 @@ private theorem closure_inside_crosscut_sides_inter
   · intro x hx
     exact ⟨(IsRegionOf.inside (R ∪ E)).subset_closure hsep₂ (Or.inr hx),
       (IsRegionOf.inside (A ∪ E)).subset_closure hsep₁ (Or.inr hx)⟩
-
 
 open scoped Classical in
 private theorem exists_geometricallyFreeTriangle_of_crosscut_side_card_one
@@ -732,7 +661,7 @@ private theorem exists_geometricallyFreeTriangle_of_crosscut_side_card_one
         exact Set.mem_iUnion_of_mem u <| Set.mem_iUnion_of_mem hu₂ <|
           convexHull_mono (Set.image_mono huData.2) hxD
       have hxE : x ∈ segment ℝ p q :=
-        closure_inside_crosscut_sides_inter h hcut ▸ ⟨hx₂, hx₁⟩
+        Internal.closure_inside_crosscut_sides_inter h hcut ▸ ⟨hx₂, hx₁⟩
       have hde : d = e := M.edge_eq_of_nonvertex_mem_edgeCarriers hdEdge he
         hxD (by rwa [hcarrier]) hxv
       exact hdne hde
@@ -777,10 +706,10 @@ theorem exists_two_geometrically_free_triangles_of_jordan_support
   induction hcardM : M.triangles.card using Nat.strong_induction_on generalizing M C with
   | h n ih =>
     have hfrontier : IsJordanCurve (frontier M.toPlaneComplex.support) := by
-      rw [hsupport, frontier_closure_inside_eq_curve (jordan_curve_theorem hC)]
+      rw [hsupport, IsSeparating.frontier_closure_inside (jordan_curve_theorem hC)]
       exact hC
     have hconnected : IsPreconnected (interior M.toPlaneComplex.support) := by
-      rw [hsupport, bad_free_crosscut_interior_closure (jordan_curve_theorem hC)]
+      rw [hsupport, interior_closure_inside_of_separating (jordan_curve_theorem hC)]
       exact (jordan_curve_theorem hC).isConnected_inside.isPreconnected
     obtain ⟨T, U, hTU, hTfree, hUfree⟩ :=
       M.exists_two_free_triangles_of_isJordanCurve_frontier hfrontier hmore

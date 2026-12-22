@@ -104,7 +104,7 @@ lemma readA_scaled (M : A → Machine) (N : A → ℕ) (hM : Computable M) :
     ((readB_scaled M N hM).smul (fun a => Bounds.readScale_nonneg _ _) _
       (fun _ => 1) (Computable.const 1) (fun a n => by simpa using Bounds.inverse_power_bound (M a) (Scales.K (N a) n)))
 
-lemma updates_scaled (M : A → Machine) (N a l : A → ℕ) (r : A → Rule)
+lemma updates_scaled (M : A → Machine) (N a l : A → ℕ) (r : A → TapeInstruction)
     (hM : Computable M) (ha : Computable a) (hl : Computable l) (hr : Computable r) :
     Scaled (fun p => Bounds.readScale (M p) (N p))
       (fun p n D => LocalRule.updateLeft (M p).base (a p) (l p) (r p)
@@ -136,7 +136,7 @@ lemma updates_scaled (M : A → Machine) (N a l : A → ℕ) (r : A → Rule)
   · exact hLeft.congr (by intro p n x; dsimp [LocalRule.updateLeft]; push_cast; split_ifs <;> rfl)
   · exact hRight.congr (by intro p n x; dsimp [LocalRule.updateRight]; push_cast; split_ifs <;> rfl)
 
-lemma branchNumerator_scaled (M : A → Machine) (N a l : A → ℕ) (r : A → Rule)
+lemma branchNumerator_scaled (M : A → Machine) (N a l : A → ℕ) (r : A → TapeInstruction)
     (hM : Computable M) (ha : Computable a) (hl : Computable l) (hr : Computable r) :
     Scaled (fun p => Bounds.readScale (M p) (N p))
       (fun p n D => LocalRule.branchNumerator (M p).base (Scales.K (N p) (n+1)) (a p) (l p) (r p)

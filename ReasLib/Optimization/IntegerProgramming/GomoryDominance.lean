@@ -229,7 +229,7 @@ lemma supportedGomoryMixedCoefficient_eq_pure_of_mem
     gomory_mixed_integer_inequality_coefficient_eq,
     gomory_mixed_integer_inequality_coefficient_eq]
   simp only [hj, Finset.mem_univ, ite_true, tableauSupportCoefficients,
-    Finset.piecewise_eq_of_mem, tableauCoefficientsReal] <;> rfl
+    Finset.piecewise_eq_of_mem, tableauCoefficientsReal]; rfl
 
 /-- At each index in the tableau support `N`, the supported mixed Gomory coefficient is at most
 the ratio of the tableau coefficient's fractional part to the positive fractional part of the

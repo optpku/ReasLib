@@ -868,7 +868,7 @@ private theorem CalabiFlowCore.scale
           (gradientFun (I := I) (S.base.metric t) (rho t) x)
           (gradientFun (I := I) (S.base.metric t) (rho t) x) ≤
         Real.exp (2 * Λ * t) := by
-    rw [hgrad_x, gInner_smul_self (I := I) (S.base.metric t) x,
+    rw [hgrad_x, SmoothRiemannianMetric.metric_inner_smul_self (I := I) (S.base.metric t) x,
       C.grad_sq, mul_one, hexp_sq]
   have huniq :=
     uniqueDiffOn_Icc hT t ht

@@ -27,7 +27,7 @@ open private ObservedHistory.scaleMetric_restrictOpen
 
 universe u
 
-private theorem closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
+protected theorem Internal.closedBall_one_subset_of_ball_eq {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (b : M) (W : TopologicalSpace.Opens M) (k : ℕ)
     (hW : (W : Set M) = riemannianBallOf g b ((k + 3 : ℕ) : ℝ)) (z : M)
@@ -266,7 +266,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule
       rw [h0eq 0 ⟨neg_nonpos.mpr (hτ k).le, le_rfl⟩ hdom, zero_div, add_zero,
         ObservedHistory.scaleMetric_restrictOpen]
       exact ObservedHistory.isCompact_riemannianClosedBallOf_restrictOpen _ _ _ _
-        (closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
+        (Internal.closedBall_one_subset_of_ball_eq _ _ _ k hWset _ hz)
     have hsmall : Real.exp 1 * (max (2 * |C1|) C2 + (D + 2 * eps⁻¹) *
         Real.sqrt (max (2 * |C1|) C2)) < Real.sqrt (metricScalarAt (h k m (σ₀ m)) z) := by
       refine lt_of_le_of_lt ?_ ((Real.lt_sqrt hxnn).mpr (hqWsq.trans_lt hqz))

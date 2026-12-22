@@ -410,15 +410,11 @@ lemma add_homogeneous_block_mem_balas_x_projection
     have hsumParts' :
         (∑ j : Fin k, xParts' j) t =
           (xParts' i) t + Finset.sum (Finset.univ.erase i) (fun j : Fin k ↦ (xParts' j) t) := by
-      simpa using
-        (Finset.add_sum_erase (s := Finset.univ) (a := i)
-          (f := fun j : Fin k ↦ xParts' j t) (by simp)).symm
+      simp
     have hsumParts :
         (∑ j : Fin k, xParts j) t =
           xParts i t + Finset.sum (Finset.univ.erase i) (fun j : Fin k ↦ (xParts j) t) := by
-      simpa using
-        (Finset.add_sum_erase (s := Finset.univ) (a := i)
-          (f := fun j : Fin k ↦ xParts j t) (by simp)).symm
+      simp
     have hsumErase :
         Finset.sum (Finset.univ.erase i) (fun j : Fin k ↦ (xParts' j) t) =
           Finset.sum (Finset.univ.erase i) (fun j : Fin k ↦ (xParts j) t) := by
@@ -473,7 +469,7 @@ lemma add_global_ray_hull_mem_balas_x_projection
         have hy_support : y ∈ c.support := hs_subset (by simp)
         have hs_subset' : s ⊆ c.support := by
           intro z hz
-          exact hs_subset (by simp [hz, hy_notin])
+          exact hs_subset (by simp [hz])
         rcases hc_support hy_support with ⟨i, hyR⟩
         have hyLocal : y ∈ (PointedCone.hull ℝ (R i : Set (Fin n → ℝ)) : Set (Fin n → ℝ)) := by
           exact PointedCone.subset_hull hyR
@@ -539,7 +535,7 @@ private lemma positive_delta_block_decomposition
   calc
     xParts i = δ i • ((δ i)⁻¹ • xParts i) := by
       symm
-      simpa [smul_smul, hδ.ne', mul_inv_cancel₀, one_smul]
+      simp [smul_smul, hδ.ne', mul_inv_cancel₀, one_smul]
     _ = δ i • (v + r) := by
       rw [← hzEq]
     _ = δ i • v + δ i • r := by
@@ -1598,7 +1594,7 @@ theorem closure_convexHull_iUnion_matrix_polyhedra_eq_balas_x_projection_iff
       have hHullEmpty : convexHull ℝ (Vactive j0 : Set (Fin n → ℝ)) = ∅ := by
         simp [Finset.not_nonempty_iff_eq_empty.mp hEmpty]
       rw [hHullEmpty] at hv
-      simpa using hv
+      simp at hv
     rcases hVj0_nonempty with ⟨v0, hv0⟩
     exact ⟨v0, Finset.mem_biUnion.2 ⟨j0, by simp, hv0⟩⟩
   constructor

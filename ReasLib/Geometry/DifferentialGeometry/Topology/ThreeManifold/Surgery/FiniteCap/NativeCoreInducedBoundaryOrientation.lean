@@ -22,7 +22,7 @@ private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Collar (B : ℝ) := S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : HasSmoothBoundary ER IH IR := productHalfSpaceBoundaryModel
 private local instance : Nonempty (HasSmoothBoundary.boundaryH IR) := show Nonempty E2 from inferInstance
 private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace IH X] [IsManifold IR ∞ X] :

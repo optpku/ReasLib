@@ -60,8 +60,8 @@ instance smallEtaleTopology_hasWeakSheafify_integerModuleCat (X : AlgebraicSpace
 biproducts. -/
 instance smallEtaleTopology_hasBinaryBiproducts_integerModuleCat (X : AlgebraicSpace S) :
     HasBinaryBiproducts (Sheaf (smallEtaleTopology X) IntegerModuleCat.{v, w}) := by
-  letI : HasBinaryProducts IntegerModuleCat.{v, w} := ModuleCat.hasLimitsOfShape
-  letI : HasBinaryProducts (Sheaf (smallEtaleTopology X) IntegerModuleCat.{v, w}) :=
+  let : HasBinaryProducts IntegerModuleCat.{v, w} := ModuleCat.hasLimitsOfShape
+  let : HasBinaryProducts (Sheaf (smallEtaleTopology X) IntegerModuleCat.{v, w}) :=
     Sheaf.instHasLimitsOfShape
   exact HasBinaryBiproducts.of_hasBinaryProducts
 

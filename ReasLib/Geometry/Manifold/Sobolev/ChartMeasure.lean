@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Geometry.Manifold.Sobolev.ChartData
 import Mathlib.MeasureTheory.Measure.AEMeasurable
 import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
@@ -27,7 +28,7 @@ namespace Geometry
 namespace Manifold
 namespace Sobolev
 
-open scoped Manifold MeasureTheory Topology
+open scoped _root_.RellichKondrachov.Geometry.Manifold MeasureTheory Topology
 open MeasureTheory
 
 section
@@ -37,12 +38,8 @@ variable {H : Type*} [TopologicalSpace H]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ E H} [IsManifold I (⊤ : WithTop ℕ∞) M]
 
-local instance : MeasurableSpace M := borel M
-local instance : BorelSpace M := ⟨rfl⟩
-
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
-local instance : OpensMeasurableSpace E := by infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 /-- Any finite measure is finite on compact sets. -/
 lemma isFiniteMeasureOnCompacts_of_isFiniteMeasure {α : Type*} [TopologicalSpace α]
@@ -83,8 +80,8 @@ lemma aemeasurable_extChartAt (μ : Measure M) (i : d.ι) :
       MeasurableSet (extChartAt I (d.center i)).source :=
     (isOpen_extChartAt_source (I := I) (x := d.center i)).measurableSet
   have hcont :
-      Continuous ((extChartAt I (d.center i)).source.restrict (extChartAt I (d.center i))) :=
-    (continuousOn_iff_continuous_restrict).1 (continuousOn_extChartAt (I := I) (x := d.center i))
+      Continuous ((extChartAt I (d.center i)).source.domRestrict (extChartAt I (d.center i))) :=
+    (continuousOn_iff_continuous_domRestrict).1 (continuousOn_extChartAt (I := I) (x := d.center i))
   exact aemeasurable_restrict_of_measurable_subtype (μ := μ) hs hcont.measurable
 
 end

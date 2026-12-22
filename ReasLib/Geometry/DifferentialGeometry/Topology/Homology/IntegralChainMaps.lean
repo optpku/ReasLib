@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
 import Mathlib.Algebra.Category.ModuleCat.Abelian
 import Mathlib.Algebra.Category.ModuleCat.Colimits
 import Mathlib.Algebra.Module.ULift
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -20,13 +22,11 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-def integralCoefficients : ModuleCat.{u} ℤ := ModuleCat.of ℤ (ULift.{u} ℤ)
-
 def integralChainsFunctor : TopCat.{u} ⥤ ChainComplex (ModuleCat.{u} ℤ) ℕ :=
-  (singularChainComplexFunctor (ModuleCat.{u} ℤ)).obj integralCoefficients
+  (singularChainComplexFunctor (ModuleCat.{u} ℤ)).obj integralSingularCoefficients
 
 def integralHomologyFunctor (n : ℕ) : TopCat.{u} ⥤ ModuleCat.{u} ℤ :=
-  (singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj integralCoefficients
+  (singularHomologyFunctor (ModuleCat.{u} ℤ) n).obj integralSingularCoefficients
 
 variable (X : Type u) [TopologicalSpace X]
 
@@ -41,7 +41,7 @@ def integralHomologyMap (n : ℕ) (f : C(X, Y)) :
   (integralHomologyFunctor n).map (TopCat.ofHom f)
 
 def singularSimplexChain {n : ℕ} (f : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X)) :
-    integralCoefficients ⟶ (IntegralChains X).X n :=
+    integralSingularCoefficients ⟶ (IntegralChains X).X n :=
   (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm f)
 

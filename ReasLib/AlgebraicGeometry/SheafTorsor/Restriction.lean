@@ -176,7 +176,7 @@ theorem inverseImageTorsor_isPretransitive
     @MulAction.IsPretransitive (((restrictGrp U).obj 𝒢).obj.obj (op V))
       (((inverseImage f).obj P.carrier).obj.obj (op V))
       (inverseImageTorsorMulAction f P V).toSMul := by
-  letI := inverseImageTorsorMulAction f P V
+  let := inverseImageTorsorMulAction f P V
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨γ, hγ⟩ := (P.isPretransitive ((Over.map f.left).obj V)).exists_smul_eq x y
   let e : ↑(((restrictGrp U').obj 𝒢).obj.obj (op ((Over.map f.left).obj V))) ≃*
@@ -194,7 +194,7 @@ theorem inverseImageTorsor_isCancelSMul
     @IsCancelSMul (((restrictGrp U).obj 𝒢).obj.obj (op V))
       (((inverseImage f).obj P.carrier).obj.obj (op V))
       (inverseImageTorsorMulAction f P V).toSMul := by
-  letI := inverseImageTorsorMulAction f P V
+  let := inverseImageTorsorMulAction f P V
   refine { left_cancel' := ?_, right_cancel' := ?_ }
   · intro γ x y h
     exact (P.isCancelSMul ((Over.map f.left).obj V)).left_cancel' _ _ _ h

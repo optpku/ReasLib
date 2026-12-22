@@ -108,8 +108,8 @@ noncomputable def rightSequence (S₁ S₂ : ShortComplex C) : ShortComplex C :=
 @[stacks 00O3 "first stabilized Schanuel row is exact"]
 theorem leftSequence_shortExact (h₁ : S₁.ShortExact) :
     (leftSequence S₁ S₂).ShortExact := by
-  letI := h₁.mono_f
-  letI := h₁.epi_g
+  let := h₁.mono_f
+  let := h₁.epi_g
   refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
   · apply (leftSequence S₁ S₂).exact_of_f_is_kernel
     refine KernelFork.IsLimit.ofι _ _
@@ -128,7 +128,7 @@ theorem leftSequence_shortExact (h₁ : S₁.ShortExact) :
       change m ≫ biprod.map S₁.f (𝟙 S₂.X₂) = k at hm
       refine hm.trans ?_
       symm
-      apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc]
+      apply biprod.hom_ext <;> simp [Category.assoc]
   · change Mono (biprod.map S₁.f (𝟙 S₂.X₂))
     infer_instance
   · change Epi (biprod.desc S₁.g (0 : S₂.X₂ ⟶ S₁.X₃))
@@ -139,8 +139,8 @@ theorem leftSequence_shortExact (h₁ : S₁.ShortExact) :
 @[stacks 00O3 "second stabilized Schanuel row is exact"]
 theorem rightSequence_shortExact (h₂ : S₂.ShortExact) :
     (rightSequence S₁ S₂).ShortExact := by
-  letI := h₂.mono_f
-  letI := h₂.epi_g
+  let := h₂.mono_f
+  let := h₂.epi_g
   refine { exact := ?_, mono_f := ?_, epi_g := ?_ }
   · apply (rightSequence S₁ S₂).exact_of_f_is_kernel
     refine KernelFork.IsLimit.ofι _ _
@@ -160,7 +160,7 @@ theorem rightSequence_shortExact (h₂ : S₂.ShortExact) :
       change m ≫ biprod.map (𝟙 S₁.X₂) S₂.f = k at hm
       refine hm.trans ?_
       symm
-      apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc]
+      apply biprod.hom_ext <;> simp [Category.assoc]
   · change Mono (biprod.map (𝟙 S₁.X₂) S₂.f)
     infer_instance
   · change Epi (biprod.desc (0 : S₁.X₂ ⟶ S₂.X₃) S₂.g)
@@ -226,7 +226,7 @@ noncomputable def diagramOfLifts
         change m ≫ biprod.map S₁.f (𝟙 S₂.X₂) = k at hm
         refine hm.trans ?_
         symm
-        apply biprod.hom_ext <;> simp [leftSequence, leftInclusion, Category.assoc])
+        apply biprod.hom_ext <;> simp [Category.assoc])
   let rightIsKernel : IsLimit
       (KernelFork.ofι (rightSequence S₁ S₂).f (rightSequence S₁ S₂).zero) :=
     KernelFork.IsLimit.ofι _ _
@@ -244,7 +244,7 @@ noncomputable def diagramOfLifts
         change m ≫ biprod.map (𝟙 S₁.X₂) S₂.f = k at hm
         refine hm.trans ?_
         symm
-        apply biprod.hom_ext <;> simp [rightSequence, rightInclusion, Category.assoc])
+        apply biprod.hom_ext <;> simp [Category.assoc])
   have w : e₂.hom ≫ (rightSequence S₁ S₂).g =
       (leftSequence S₁ S₂).g ≫ e₃.hom := shear_comp_rightProjection e₃ a b ha hb
   let e₁ := KernelFork.mapIsoOfIsLimit leftIsKernel rightIsKernel (Arrow.isoMk e₂ e₃ w)

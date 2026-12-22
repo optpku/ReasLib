@@ -20,34 +20,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem lVelocity_mul_of_mdifferentiableAt
-    (alpha : ℝ → M) (c s : ℝ)
-    (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (c * s)) :
-    lVelocity (I := I) (fun r => alpha (c * r)) s =
-      c • lVelocity (I := I) alpha (c * s) := by
-  let A : TangentSpace 𝓘(ℝ, ℝ) s →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (c * s) :=
-    modelLinearMapToTangent
-      (x := s) (y := c * s) (A := c • ContinuousLinearMap.id ℝ ℝ)
-  have hscale : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
-      (fun r : ℝ => c * r) s A :=
-    HasFDerivAt.hasMFDerivAt_model ((hasFDerivAt_id s).const_mul c)
-  have hcomp := halpha.hasMFDerivAt.comp s hscale
-  have hmodel := congrArg tangentLinearMapToModel hcomp.mfderiv
-  rw [tangentLinearMapToModel_comp] at hmodel
-  have hA : tangentLinearMapToModel A = c • ContinuousLinearMap.id ℝ ℝ :=
-    tangentLinearMapToModel_modelLinearMapToTangent
-  rw [hA] at hmodel
-  have happ := congrArg (fun L : ℝ →L[ℝ] E => L 1) hmodel
-  apply (tangentSpaceModelContinuousLinearEquiv (I := I) (alpha (c * s))).injective
-  simpa only [lVelocity, tangentLinearMapToModel_apply,
-    tangentSpaceModelContinuousLinearEquiv_apply,
-    tangentSpaceModelContinuousLinearEquiv_symm_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    Function.comp_def, smul_apply, id_eq, map_smul] using happ
-
 theorem lRegularizedAction_mul_le_of_metric_comparison
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {b c C a : ℝ} (ha : 0 ≤ a) (hc : 1 ≤ c) (hC : 1 ≤ C)
@@ -88,7 +60,7 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
   have hpoint (s : ℝ) (hs : s ∈ Icc 0 a) :
       lRegularizedLagrangian S b (fun r => alpha (c * r)) s ≤
         (C * c ^ 2) * lRegularizedLagrangian S 0 alpha (c * s) := by
-    have hv := lVelocity_mul_of_mdifferentiableAt alpha c s
+    have hv := Internal.lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.base.metric (b - s ^ 2)).inner (alpha (c * s))
@@ -181,7 +153,7 @@ theorem lRegularizedAction_mul_le_add_of_metric_antitone
       nlinarith only [hscaled]
     have htarget : -(s ^ 2) ≤ 0 := neg_nonpos.mpr (sq_nonneg s)
     have hsource : b - (c * s) ^ 2 ≤ 0 := horder.trans htarget
-    have hv := lVelocity_mul_of_mdifferentiableAt alpha c s
+    have hv := Internal.lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.base.metric (-(s ^ 2))).inner (alpha (c * s))

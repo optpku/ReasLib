@@ -140,7 +140,8 @@ public theorem Convex.lineMap_mem_of_one_le_of_le
   rw [AffineMap.lineMap_lineMap_left] at h
   have hparam : 1 - (1 - t) * (1 - μ₀) = μ := by
     dsimp [t]
-    field_simp [hden.ne'] <;> ring
+    field_simp [hden.ne']
+    ring
   rwa [hparam] at h
 
 open Filter in
@@ -526,7 +527,7 @@ public lemma isBounded_segment {n : ℕ} (x₁ x₂ : EuclideanSpace ℝ (Fin n)
   have h12 : Bornology.IsBounded
       (({x₁} : Set (EuclideanSpace ℝ (Fin n))) ∪ {x₂}) := h1.union h2
   have hpair : Bornology.IsBounded ({x₁, x₂} : Set (EuclideanSpace ℝ (Fin n))) := by
-    simpa [Set.union_singleton, Set.pair_comm] using h12
+    simp [Set.pair_comm]
   have hconv :
       Bornology.IsBounded (convexHull ℝ ({x₁, x₂} : Set (EuclideanSpace ℝ (Fin n)))) :=
     (isBounded_convexHull

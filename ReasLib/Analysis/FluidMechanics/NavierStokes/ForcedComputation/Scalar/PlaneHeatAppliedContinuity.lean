@@ -46,7 +46,7 @@ theorem norm_appliedHeat_le (r : ℝ) (x : Plane) : ‖appliedHeat F r x‖ ≤ 
 theorem appliedHeat_time_continuous (J : BoundedSpatialJets.Space Plane F 1) (x : Plane) :
     Continuous (fun r => appliedHeat F r x J) := by
   have hL : LipschitzWith ‖J‖₊ (BoundedSpatialJets.function Plane F 1 J) := by
-    have h := (BoundedSpatialJets.valueMap Plane F).lipschitz.comp
+    have h := (BoundedSpatialJets.valueMap Plane F).lipschitzWith.comp
       (jet_lipschitz F 0 J 0)
     convert! h using 1
     simp only [one_mul]

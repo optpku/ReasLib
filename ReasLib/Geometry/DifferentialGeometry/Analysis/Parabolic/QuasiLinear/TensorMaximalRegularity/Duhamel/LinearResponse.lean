@@ -44,7 +44,7 @@ def maximalRegularitySolutionFieldL (a : ℝ) {T : ℝ} (hT : 0 ≤ T) :
       map_add' := maximalRegularitySolutionField_add hT
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
       map_smul' := solution_field_smul hT }
-    (1 + T) (maximalRegularitySolutionField_norm_le
+    (1 + T) (MaximalRegularity.maximalRegularityOp_norm_Ha2_le_of_nonneg
       (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) hT)
 
 @[simp] theorem maximalRegularitySolutionFieldL_apply (hT : 0 ≤ T)

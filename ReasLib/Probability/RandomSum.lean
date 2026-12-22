@@ -88,7 +88,7 @@ theorem measurable_natRandomSum (T : Ω → ℕ) (hT_meas : Measurable T) (X : �
           natRandomSum T X ω = Finset.sum (Finset.range (T ω)) (fun i ↦ X i ω) := by
             rw [natRandomSum_apply]
           _ = Finset.sum (Finset.range n) (fun i ↦ X i ω) := by
-            simpa [hnT']
+            simp [hnT']
       have hsum : ∑ i : Fin n, X i ω = natRandomSum T X ω := by
         exact hsum_range.trans hnat.symm
       exact hsum.symm.trans hnk'

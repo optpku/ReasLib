@@ -74,11 +74,8 @@ def structureSheafMap : structureSheaf A B ⟶ constantRingSheaf A B :=
       ((ObjectProperty.Over.forgetCocone (Algebra.isPolynomialOver A B)).whisker
         (unopUnop (Algebra.PolynomialOver A B)))).ι
 
-/-- The point category `*` as `Discrete PUnit`. -/
-abbrev pointSite : Type (u + 1) := Discrete PUnit.{u + 2}
-
 /-- The chaotic topology on the point category. -/
-abbrev pointTopology : GrothendieckTopology (pointSite) := ⊥
+abbrev pointTopology : GrothendieckTopology RingedSite.pointSite := ⊥
 
 /-- The constant sheaf of rings `B` on the point. -/
 def pointRingSheaf : Sheaf (pointTopology) CommRingCat.{u + 1} :=

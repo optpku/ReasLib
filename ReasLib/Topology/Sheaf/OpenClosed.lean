@@ -76,11 +76,11 @@ private theorem stalk_isIso_of_pullback_map_isIso {Y : TopCat.{u}} (f : Y ⟶ X)
     {F G : X.Sheaf AddCommGrpCat.{u}} (φ : F ⟶ G)
     [IsIso ((TopCat.Sheaf.pullback AddCommGrpCat.{u} f).map φ)] (x : Y) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map φ.hom) := by
-  haveI : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
+  have : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((TopCat.Sheaf.pullback AddCommGrpCat.{u} f).map φ).hom) :=
     Functor.map_isIso (TopCat.Sheaf.forget AddCommGrpCat.{u} Y ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) _
-  haveI : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map φ.hom ≫
+  have : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map φ.hom ≫
       (TopCat.Sheaf.stalkPullbackIso f G x).hom) := by
     rw [TopCat.Sheaf.stalkPullbackIso_hom_naturality]
     infer_instance

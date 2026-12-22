@@ -592,10 +592,7 @@ private lemma tsum_tailIndicators_eq_countTailMass
             (tsum_subtype {n : ℕ | (n : ℕ∞) < iteratedEntranceTime X x 1 ω}
               (fun _ : ℕ ↦ (1 : ℝ≥0∞))).symm
     _ = ENat.card {n : ℕ | (n : ℕ∞) < iteratedEntranceTime X x 1 ω} := by
-          simpa using
-            (ENNReal.tsum_one :
-              ∑' _ : {n : ℕ | (n : ℕ∞) < iteratedEntranceTime X x 1 ω}, (1 : ℝ≥0∞) =
-                ENat.card {n : ℕ | (n : ℕ∞) < iteratedEntranceTime X x 1 ω})
+          simp
     _ = ({n : ℕ | (n : ℕ∞) < iteratedEntranceTime X x 1 ω}).encard := by
           rw [ENat.card_coe_set_eq]
 

@@ -1502,8 +1502,6 @@ end CancelConsts
 theorem dot_eq_sum (y z : Fin n → ℝ) : dot y z = ∑ i, y i * z i := by
   simp [dot, PiLp.inner_apply, mul_comm]
 
-alias theta_mul_sq_le := _root_.DifferentialGeometry.Topology.MorseNormalChart.theta_mul_sq_le_one
-
 theorem modelField_ne_zero {k : ℕ} (hk : k ≤ n) {r₀ : ℝ} (hr₀ : 0 < r₀)
     {y : Fin n → ℝ} (hy : y ≠ 0) : ModelField.modelField k r₀ y ≠ 0 := by
   intro h
@@ -1886,7 +1884,7 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
         have hsum := morseNorm_sq_eq_negPart_add_posPart c.d.hk y
         have hb' : b * morseNorm n y ^ 2 = ‖negPart c.d.hk y‖ ^ 2 := by
           rw [hb, hsum]; field_simp
-        have hθy := theta_mul_sq_le c.d.hr₀ y
+        have hθy := MorseNormalChart.theta_mul_sq_le_one c.d.hr₀ y
         have hy2 : 0 < morseNorm n y ^ 2 := by
           have := (c.normSq_negPart_of_mem hyR hT.1).2
           rw [hsum]; positivity
@@ -2023,13 +2021,14 @@ theorem posPart_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheet v) = v := by
   unfold sheet
   rw [ModelField.posPart_add, ModelField.posPart_smul, c.posPart_e₀', smul_zero, zero_add,
-    ModelField.posPart_recombine]
+    Morse.CellAttachment.posPart_recombine]
 
 theorem negPart_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheet v) =
       (c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2)) • negPart c.d.hk c.e₀' := by
   unfold sheet
-  rw [ModelField.negPart_add, ModelField.negPart_smul, ModelField.negPart_recombine, add_zero]
+  rw [ModelField.negPart_add, ModelField.negPart_smul,
+    Morse.CellAttachment.negPart_recombine, add_zero]
 
 theorem uq_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheet v) = c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2) := by
@@ -2463,7 +2462,7 @@ theorem axialDefectDeriv_smul {e₁ : Fin n → ℝ} {t : ℝ} (ht : 0 < t) {y :
     (w : Fin n → ℝ) : axialDefectDeriv e₁ (t • y) (t • w) = axialDefectDeriv e₁ y w := by
   have hρ := morseNorm_pos hy
   rw [axialDefectDeriv_apply, axialDefectDeriv_apply, axial_smul, dot_smul_left, dot_smul_right, dot_smul_right,
-    morseNorm_smul, abs_of_pos ht]
+    ModelField.morseNorm_smul, abs_of_pos ht]
   field_simp
 
 theorem exists_dB_neg_level : ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ v : EuclideanSpace ℝ (Fin (n - c.d.k)),

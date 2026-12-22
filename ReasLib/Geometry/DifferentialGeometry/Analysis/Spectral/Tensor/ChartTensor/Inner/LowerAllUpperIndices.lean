@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Coordinates.BasisEvaluation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
 import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Defs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
@@ -13,9 +14,7 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 
-
 noncomputable section
-
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
@@ -127,61 +126,6 @@ private def chartLowerAllUpperIndices_modelFn
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_castAdd_first {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
-    (fun k : Fin r => Function.update v (Fin.castAdd s i) c (Fin.castAdd s k)) =
-      Function.update (fun k : Fin r => v (Fin.castAdd s k)) i c := by
-  classical
-  funext k
-  rw [Function.update_apply, Function.update_apply]
-  by_cases hk : k = i
-  · subst hk; simp
-  · rw [ite_eq_right hk, ite_eq_right]
-    intro h
-    exact hk (Fin.castAdd_injective r s h.symm).symm
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_castAdd_first_noop_last
-    {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
-    (fun j : Fin s => Function.update v (Fin.castAdd s i) c (Fin.natAdd r j)) =
-      (fun j : Fin s => v (Fin.natAdd r j)) := by
-  classical
-  funext j
-  rw [Function.update_apply]
-  rw [ite_eq_right]
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_natAdd_last_noop_first
-    {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
-    (fun k : Fin r => Function.update v (Fin.natAdd r j) c (Fin.castAdd s k)) =
-      (fun k : Fin r => v (Fin.castAdd s k)) := by
-  classical
-  funext k
-  rw [Function.update_apply]
-  rw [ite_eq_right]
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-private lemma upd_natAdd_last
-    {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
-    (fun k : Fin s => Function.update v (Fin.natAdd r j) c (Fin.natAdd r k)) =
-      Function.update (fun k : Fin s => v (Fin.natAdd r k)) j c := by
-  classical
-  funext k
-  rw [Function.update_apply, Function.update_apply]
-  by_cases hk : k = j
-  · subst hk; simp
-  · rw [ite_eq_right hk, ite_eq_right]
-    intro h
-    exact hk (Fin.natAdd_injective s r h.symm).symm
-
 private noncomputable def chartLowerAllUpperIndices_modelML
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
@@ -193,40 +137,40 @@ private noncomputable def chartLowerAllUpperIndices_modelML
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first,
-          upd_castAdd_first,
-          upd_castAdd_first]
+      rw [TensorMetric.Internal.update_castAdd_first_noop_last,
+          TensorMetric.Internal.update_castAdd_first_noop_last,
+          TensorMetric.Internal.update_castAdd_first_noop_last,
+          TensorMetric.Internal.update_castAdd_first,
+          TensorMetric.Internal.update_castAdd_first,
+          TensorMetric.Internal.update_castAdd_first]
       rw [chartSeparableFormAt_update_add,
           ContinuousLinearMap.map_add,
           add_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last,
-          upd_natAdd_last,
-          upd_natAdd_last]
+      rw [TensorMetric.Internal.update_natAdd_last_noop_first,
+          TensorMetric.Internal.update_natAdd_last_noop_first,
+          TensorMetric.Internal.update_natAdd_last_noop_first,
+          TensorMetric.Internal.update_natAdd_last,
+          TensorMetric.Internal.update_natAdd_last,
+          TensorMetric.Internal.update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_add]
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_castAdd_first_noop_last,
-          upd_castAdd_first_noop_last,
-          upd_castAdd_first,
-          upd_castAdd_first]
+      rw [TensorMetric.Internal.update_castAdd_first_noop_last,
+          TensorMetric.Internal.update_castAdd_first_noop_last,
+          TensorMetric.Internal.update_castAdd_first,
+          TensorMetric.Internal.update_castAdd_first]
       rw [chartSeparableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [upd_natAdd_last_noop_first,
-          upd_natAdd_last_noop_first,
-          upd_natAdd_last,
-          upd_natAdd_last]
+      rw [TensorMetric.Internal.update_natAdd_last_noop_first,
+          TensorMetric.Internal.update_natAdd_last_noop_first,
+          TensorMetric.Internal.update_natAdd_last,
+          TensorMetric.Internal.update_natAdd_last]
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]
@@ -390,7 +334,6 @@ lemma chartLowerAllUpperIndices_model_smul
 
 section Smoothness
 
-
 private noncomputable def chartLowerEvalBasisLinear (n : ℕ) :
     Tensor0SModel n ℝ E →ₗ[ℝ]
       ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) where
@@ -416,42 +359,13 @@ private lemma chartLowerEvalBasisLinear_injective (n : ℕ) :
   intro v
   exact congr_fun h v
 
-private lemma chartLower_finrank_tensor0SModel (n : ℕ) :
-    Module.finrank ℝ (Tensor0SModel n ℝ E) =
-      (Module.finrank ℝ E) ^ n := by
-  induction n with
-  | zero =>
-      rw [pow_zero]
-      rw [(continuousMultilinearCurryFin0 ℝ E ℝ).toLinearEquiv.finrank_eq]
-      exact Module.finrank_self ℝ
-  | succ n ih =>
-      rw [(continuousMultilinearCurryLeftEquiv ℝ
-        (fun _ : Fin (n + 1) => E) ℝ).toLinearEquiv.finrank_eq]
-      let φ : (E →L[ℝ] Tensor0SModel n ℝ E) ≃ₗ[ℝ]
-          (E →ₗ[ℝ] Tensor0SModel n ℝ E) :=
-        { toFun := fun f => f.toLinearMap
-          invFun := fun f => LinearMap.toContinuousLinearMap f
-          left_inv := fun _ => rfl
-          right_inv := fun _ => rfl
-          map_add' := fun _ _ => rfl
-          map_smul' := fun _ _ => rfl }
-      rw [φ.finrank_eq, Module.finrank_linearMap, ih]
-      ring
-
-omit [Module.Finite ℝ E] in
-private lemma chartLower_finrank_basis_pi (n : ℕ) :
-    Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) =
-      (Module.finrank ℝ E) ^ n := by
-  rw [Module.finrank_pi, Fintype.card_pi]
-  simp [Fintype.card_fin]
-
 private lemma chartLowerEvalBasisLinear_bijective (n : ℕ) :
     Function.Bijective (chartLowerEvalBasisLinear (E := E) n) := by
   have h_inj := chartLowerEvalBasisLinear_injective (E := E) n
   refine ⟨h_inj, ?_⟩
   have h_eq : Module.finrank ℝ (Tensor0SModel n ℝ E) =
       Module.finrank ℝ ((Fin n → Fin (Module.finrank ℝ E)) → ℝ) := by
-    rw [chartLower_finrank_tensor0SModel, chartLower_finrank_basis_pi]
+    rw [Tensor.Coordinates.Internal.finrank_tensor0SModel, Tensor.Coordinates.Internal.finrank_basis_pi]
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank h_eq).mp h_inj
 
 private noncomputable def chartLowerEvalBasisCLE (n : ℕ) :
@@ -465,28 +379,6 @@ private noncomputable def chartLowerEvalBasisCLE (n : ℕ) :
     (φ : Fin n → Fin (Module.finrank ℝ E)) :
     chartLowerEvalBasisCLE (E := E) n Φ φ =
       Φ (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)) := rfl
-
-omit [IsManifold I ∞ M] in
-private lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
-    {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
-    (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
-      ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
-        Φ b (fun k : Fin n => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k))) U) :
-    ContMDiffOn I 𝓘(ℝ, Tensor0SModel n ℝ E) ∞ Φ U := by
-  have hpi : ContMDiffOn I 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ) ∞
-      (fun b : M => chartLowerEvalBasisCLE (E := E) n (Φ b)) U := by
-    rw [contMDiffOn_pi_space]
-    intro φ
-    exact h φ
-  have hsymm_smooth :
-      ContMDiff 𝓘(ℝ, (Fin n → Fin (Module.finrank ℝ E)) → ℝ)
-        𝓘(ℝ, Tensor0SModel n ℝ E) ∞
-        (chartLowerEvalBasisCLE (E := E) n).symm :=
-    (chartLowerEvalBasisCLE (E := E) n).symm.toContinuousLinearMap.contMDiff
-  have hcomp := hsymm_smooth.comp_contMDiffOn hpi
-  refine hcomp.congr ?_
-  intro b _
-  exact ((chartLowerEvalBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
 
 private lemma chartGramBilin_basis_basis
     (g : SmoothRiemannianMetric I M) (α b : M)
@@ -583,7 +475,7 @@ private lemma chartSeparableFormAt_basis_contMDiffOn
       (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r
         (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine Tensor.Coordinates.Internal.contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
   intro ψ
   have heq :
       (fun b : M =>
@@ -606,7 +498,7 @@ theorem chartLowerAllUpperIndices_model_contMDiffOn
       (fun b : M => chartLowerAllUpperIndicesModel
         (I := I) (M := M) r s g α b T)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine Tensor.Coordinates.Internal.contMDiffOn_into_tensor0SModel_of_eval_basis _ ?_
   intro φ
   set v_first : Fin r → E :=
     fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)) with hv_first

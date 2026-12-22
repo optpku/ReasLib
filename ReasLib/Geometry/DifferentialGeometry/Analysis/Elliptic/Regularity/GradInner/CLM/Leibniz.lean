@@ -12,7 +12,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.Regularity.Laplac
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter Topology Function
@@ -192,16 +191,6 @@ private lemma leibnizCLM_agree_on_smooth
   exact gradInner_leibniz_smooth_Lp (I := I) (M := M) g ρα v
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma denseRange_smoothToH1Compl_aux
-    (g : SmoothRiemannianMetric I M) :
-    DenseRange (smoothToH1Compl (I := I) (M := M) g) := by
-  unfold smoothToH1Compl
-  rw [show (UniformSpace.Completion.toComplL : SmoothScalar g → H1Compl g) =
-      ((↑) : SmoothScalar g → UniformSpace.Completion (SmoothScalar g)) from
-      UniformSpace.Completion.coe_toComplL]
-  exact UniformSpace.Completion.denseRange_coe
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem leibnizLhsCLM_eq_leibnizRhsCLM
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     leibnizLhsCLM (I := I) (M := M) g ρα =
@@ -222,7 +211,7 @@ theorem leibnizLhsCLM_eq_leibnizRhsCLM
         H1Compl g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) =
       (leibnizRhsCLM (I := I) (M := M) g ρα :
         H1Compl g → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) := by
-    apply DenseRange.equalizer (denseRange_smoothToH1Compl_aux
+    apply DenseRange.equalizer (H1ComplWeakPartialLimit.Internal.denseRange_smoothToH1Compl
       (I := I) (M := M) g) (leibnizLhsCLM (I := I) (M := M) g ρα).continuous
       (leibnizRhsCLM (I := I) (M := M) g ρα).continuous
     funext v

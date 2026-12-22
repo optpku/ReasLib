@@ -69,7 +69,7 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
   /-- The `𝒪(U)`-module structure on the sections over `U`. -/
   module (i : ℤ) (U : C) :
     letI := addCommGroup i U
-    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op U)) (carrier i U)
+    Module ((CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪).obj.obj (op U)) (carrier i U)
   /-- Restriction of sections along `f : U ⟶ V`. -/
   restrict (i : ℤ) {U V : C} (f : U ⟶ V) :
     letI := addCommGroup i V
@@ -79,12 +79,12 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
   restrict_comp (i : ℤ) {U V W : C} (f : U ⟶ V) (g : V ⟶ W) (x : carrier i W) :
     restrict i (f ≫ g) x = restrict i f (restrict i g x)
   restrict_smul (i : ℤ) {U V : C} (f : U ⟶ V)
-      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op V)) (x : carrier i V) :
+      (r : (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪).obj.obj (op V)) (x : carrier i V) :
     letI := addCommGroup i V
     letI := addCommGroup i U
     letI := module i V
     letI := module i U
-    restrict i f (r • x) = (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.map f.op r •
+    restrict i f (r • x) = (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪).obj.map f.op r •
       restrict i f x
   /-- The differential in degree `i` over `U`. -/
   diff (i : ℤ) (U : C) :
@@ -92,7 +92,7 @@ structure SectionComplexData (X : Type (max (max u v) w)) where
     letI := addCommGroup (i + 1) U
     carrier i U →+ carrier (i + 1) U
   diff_smul (i : ℤ) (U : C)
-      (r : (ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj (op U)) (x : carrier i U) :
+      (r : (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪).obj.obj (op U)) (x : carrier i U) :
     letI := addCommGroup i U
     letI := addCommGroup (i + 1) U
     letI := module i U
@@ -119,12 +119,12 @@ def presheaf (i : ℤ) : Cᵒᵖ ⥤ AddCommGrpCat.{max (max u v) w} where
   map_comp f g := AddCommGrpCat.ext (fun x ↦ d.restrict_comp i g.unop f.unop x)
 
 instance (i : ℤ) (U : Cᵒᵖ) :
-    Module ((ringSheaf (⊥ : GrothendieckTopology C) 𝒪).obj.obj U) ((d.presheaf i).obj U) :=
+    Module ((CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪).obj.obj U) ((d.presheaf i).obj U) :=
   d.module i U.unop
 
 /-- The degree-`i` term, a sheaf of `𝒪`-modules (every presheaf is a sheaf for the chaotic
 topology). -/
-def term (i : ℤ) : SheafOfModules.{max (max u v) w} (ringSheaf (⊥ : GrothendieckTopology C) 𝒪) where
+def term (i : ℤ) : SheafOfModules.{max (max u v) w} (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪) where
   val := PresheafOfModules.ofPresheaf (d.presheaf i)
     (fun _ _ f r x ↦ d.restrict_smul i f.unop r x)
   isSheaf := Presheaf.isSheaf_bot _
@@ -145,7 +145,7 @@ def termDiff (i : ℤ) : d.term i ⟶ d.term (i + 1) where
 /-- The cochain complex of `𝒪`-modules described by the data. -/
 def complex :
     _root_.CochainComplex
-      (SheafOfModules.{max (max u v) w} (ringSheaf (⊥ : GrothendieckTopology C) 𝒪)) ℤ :=
+      (SheafOfModules.{max (max u v) w} (CategoryTheory.Sheaf.ringSheafOfComm (J := (⊥ : GrothendieckTopology C)) 𝒪)) ℤ :=
   CochainComplex.of d.term d.termDiff (fun i ↦ by
     apply SheafOfModules.hom_ext
     apply PresheafOfModules.hom_ext

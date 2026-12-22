@@ -18,6 +18,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 /-!
 # Regularized power barriers
@@ -124,12 +125,6 @@ private theorem regularizedPowerBarrier_contDiffAt
     simpa using regularizedPowerBarrier_eq_quadratic_add_scaled_inverse_power (p := p) hy
   exact hmodel.congr_of_eventuallyEq hEq
 
-/-- The affine scalar slice `t ↦ u t + x` has derivative `u`. -/
-private theorem affineLine_hasDerivAt (u x t : ℝ) :
-    HasDerivAt (fun s : ℝ ↦ u * s + x) u t := by
-  simpa [mul_comm, add_comm, add_left_comm, add_assoc] using
-    (((hasDerivAt_id t).mul_const u).add_const x)
-
 /-- Positivity of the affine slice persists in a neighborhood of a
 positive point. -/
 private theorem affineLine_eventually_pos
@@ -156,7 +151,7 @@ private theorem regularizedPowerBarrier_directionalSlice_deriv
     simpa [model, directionalSlice, mul_comm, add_comm, add_left_comm, add_assoc] using
       regularizedPowerBarrier_eq_quadratic_add_scaled_inverse_power (p := p) hs
   rw [Filter.EventuallyEq.deriv_eq hEq]
-  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := affineLine_hasDerivAt u x t
+  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := Real.hasDerivAt_affine u x t
   have hquad :
       HasDerivAt (fun s : ℝ ↦ (1 / 2 : ℝ) * (u * s + x) ^ (2 : ℕ))
         (u * (u * t + x)) t := by
@@ -202,7 +197,7 @@ private theorem regularizedPowerBarrier_directionalSlice_second_deriv
     {p x u t : ℝ} (hxt : 0 < u * t + x) :
     deriv (fun s : ℝ ↦ u * ((u * s + x) - (u * s + x) ^ (-p - 1))) t =
       u ^ (2 : ℕ) * (1 + (p + 1) * (u * t + x) ^ (-p - 2)) := by
-  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := affineLine_hasDerivAt u x t
+  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := Real.hasDerivAt_affine u x t
   -- Differentiate the affine part and the inverse-power correction separately.
   have hpow :
       HasDerivAt (fun s : ℝ ↦ (u * s + x) ^ (-p - 1))
@@ -225,7 +220,7 @@ private theorem regularizedPowerBarrier_directionalSlice_third_deriv
     {p x u t : ℝ} (hxt : 0 < u * t + x) :
     deriv (fun s : ℝ ↦ u ^ (2 : ℕ) * (1 + (p + 1) * (u * s + x) ^ (-p - 2))) t =
       -((p + 1) * (p + 2)) * u ^ (3 : ℕ) * (u * t + x) ^ (-p - 3) := by
-  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := affineLine_hasDerivAt u x t
+  have hlin : HasDerivAt (fun s : ℝ ↦ u * s + x) u t := Real.hasDerivAt_affine u x t
   -- Only the inverse-power correction contributes at third order.
   have hpow :
       HasDerivAt (fun s : ℝ ↦ (u * s + x) ^ (-p - 2))

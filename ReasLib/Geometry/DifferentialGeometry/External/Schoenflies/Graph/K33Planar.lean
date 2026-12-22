@@ -134,7 +134,7 @@ theorem x_succ_mem_arcA (h : IsK33Config G x y e) (hd : IsDrawing G drawing) (s 
   refine ⟨mem_arcA_iff.2 ⟨(s + 1, s), by simp [arcAPairs],
     (hd.edge_isArcBetween (h.isLink (s + 1) s)).left_mem⟩, ?_⟩
   rintro (hc | hc)
-  exacts [h.x_ne_x (hs1 s) hc, h.x_ne_y _ _ hc]
+  exacts [h.x_ne_x (hs1 s) hc, h.ne _ _ hc]
 
 /-- The far end of the next remaining edge is interior to the second arc. -/
 theorem y_succ_mem_arcB (h : IsK33Config G x y e) (hd : IsDrawing G drawing) (s : Fin 3) :

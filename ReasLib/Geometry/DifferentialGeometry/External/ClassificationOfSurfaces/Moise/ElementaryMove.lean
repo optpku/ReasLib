@@ -50,7 +50,7 @@ theorem diamondFanPosition_injective {a : ℝ} (ha0 : -2 < a) (ha1 : a < 2) :
   fin_cases i <;> fin_cases j <;> simp [diamondFanPosition, planePoint] at hij ⊢
   all_goals linarith
 
-private theorem affineIndependent_finset_of_range {V : Type}
+protected theorem Internal.affineIndependent_finset_of_range {V : Type}
     (position : V → Plane) {t : Finset V} (p : Fin 3 → V)
     (hp : AffineIndependent ℝ (position ∘ p)) (hrange : Set.range p = (t : Set V)) :
     AffineIndependent ℝ fun v : t => position v := by
@@ -79,7 +79,7 @@ theorem diamondFan_affineIndependent {a : ℝ} (ha0 : -2 < a) (ha2 : a < 2)
     AffineIndependent ℝ fun v : t => diamondFanPosition a v := by
   simp only [diamondFanTriangles, Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl | rfl | rfl
-  · apply affineIndependent_finset_of_range (diamondFanPosition a) ![0, 4, 2]
+  · apply Internal.affineIndependent_finset_of_range (diamondFanPosition a) ![0, 4, 2]
     · have h : AffineIndependent ℝ ![diamondFanPosition a 0,
           diamondFanPosition a 4, diamondFanPosition a 2] := by
         apply affineIndependent_plane_triple_of_det_ne_zero
@@ -90,7 +90,7 @@ theorem diamondFan_affineIndependent {a : ℝ} (ha0 : -2 < a) (ha2 : a < 2)
       convert h using 1; funext i; fin_cases i <;> rfl
     · ext v
       fin_cases v <;> simp
-  · apply affineIndependent_finset_of_range (diamondFanPosition a) ![1, 2, 4]
+  · apply Internal.affineIndependent_finset_of_range (diamondFanPosition a) ![1, 2, 4]
     · have h : AffineIndependent ℝ ![diamondFanPosition a 1,
           diamondFanPosition a 2, diamondFanPosition a 4] := by
         apply affineIndependent_plane_triple_of_det_ne_zero
@@ -101,7 +101,7 @@ theorem diamondFan_affineIndependent {a : ℝ} (ha0 : -2 < a) (ha2 : a < 2)
       convert h using 1; funext i; fin_cases i <;> rfl
     · ext v
       fin_cases v <;> simp
-  · apply affineIndependent_finset_of_range (diamondFanPosition a) ![0, 3, 4]
+  · apply Internal.affineIndependent_finset_of_range (diamondFanPosition a) ![0, 3, 4]
     · have h : AffineIndependent ℝ ![diamondFanPosition a 0,
           diamondFanPosition a 3, diamondFanPosition a 4] := by
         apply affineIndependent_plane_triple_of_det_ne_zero
@@ -112,7 +112,7 @@ theorem diamondFan_affineIndependent {a : ℝ} (ha0 : -2 < a) (ha2 : a < 2)
       convert h using 1; funext i; fin_cases i <;> rfl
     · ext v
       fin_cases v <;> simp
-  · apply affineIndependent_finset_of_range (diamondFanPosition a) ![1, 4, 3]
+  · apply Internal.affineIndependent_finset_of_range (diamondFanPosition a) ![1, 4, 3]
     · have h : AffineIndependent ℝ ![diamondFanPosition a 1,
           diamondFanPosition a 4, diamondFanPosition a 3] := by
         apply affineIndependent_plane_triple_of_det_ne_zero

@@ -86,6 +86,7 @@ noncomputable def localSum (U : FiniteOpen M s) :
     ((∐ M).val.obj (op U.toOpens)) :=
   ∑ i ∈ U.active, (sectionsMap (Sigma.ι M i) (s i)).val (op U.toOpens)
 
+omit [HasCoproduct M] in
 private theorem component_eval_eq_zero (i : ι) (U : Opens X)
     (h : ¬ (sectionSupport (s i) ∩ (U : Set X)).Nonempty) :
     (s i).val (op U) = 0 := by

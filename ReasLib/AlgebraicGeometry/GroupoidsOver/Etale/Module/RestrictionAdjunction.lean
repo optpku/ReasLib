@@ -7,7 +7,20 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.SmallEtaleComparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Etale.Module
+public import Mathlib.CategoryTheory.Elements
+public import Mathlib.CategoryTheory.Whiskering
+public import Mathlib.CategoryTheory.Limits.ExactFunctor
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.TwoCell
+public import ReasLib.CategoryTheory.Fibered.Groupoids.Hom.Equivalence
+public import ReasLib.CategoryTheory.Sites.MorphismOfSites
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous
+public import ReasLib.CategoryTheory.Sites.Topos.Cocontinuous.SheafCompose
+public import ReasLib.CategoryTheory.Sites.Topos.Continuous
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
+public import ReasLib.CategoryTheory.Fibered.DiscreteFibration.PresheafEquivalence.OfPresheaf
+public import ReasLib.AlgebraicGeometry.GroupoidsOver.Topology
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.CategoryTheory.Sites.Pushforward.SmallSectionsRing
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Monoidal.Ringed
@@ -26,8 +39,6 @@ public import Mathlib.CategoryTheory.Adjunction.Restrict
 /-! # Module inverse image from a representing small étale site -/
 
 @[expose] public section
-
-set_option backward.privateInPublic true
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
   CategoryTheory.Limits Opposite

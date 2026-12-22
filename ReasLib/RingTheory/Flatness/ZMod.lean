@@ -36,7 +36,7 @@ theorem modulus_rTensor_not_injective (n : ℕ) (hn : 1 < n) :
   let z : ℤ ⊗[ℤ] ZMod n := (TensorProduct.lid ℤ (ZMod n)).symm 1
   intro h
   -- `ZMod.nontrivial` is deliberately indexed by this explicit bound.
-  letI : Fact (1 < n) := ⟨hn⟩ -- proof-local temporary data
+  let : Fact (1 < n) := ⟨hn⟩ -- proof-local temporary data
   have hz : z ≠ 0 := by
     intro hz
     have hh := congrArg (TensorProduct.lid ℤ (ZMod n)) hz

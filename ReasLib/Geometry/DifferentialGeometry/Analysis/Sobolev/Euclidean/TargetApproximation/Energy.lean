@@ -14,6 +14,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Euclid
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.Analysis.Calculus.FDeriv.Equiv
 import Mathlib.Analysis.Normed.Operator.NormedSpace
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
 
 noncomputable section
 
@@ -169,39 +170,6 @@ private theorem tendsto_integral_norm_sq_of_tendsto_eLpNorm
     real_inner_self_eq_norm_sq y
   simpa only [heq] using hq
 
-private theorem norm_plane_map_sq_le_columns
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] F) :
-    ‖A‖ ^ 2 ≤ 2 * (‖A (EuclideanSpace.single 0 1)‖ ^ 2 +
-      ‖A (EuclideanSpace.single 1 1)‖ ^ 2) := by
-  have hA : ‖A‖ ≤ ‖A (EuclideanSpace.single 0 1)‖ +
-      ‖A (EuclideanSpace.single 1 1)‖ := by
-    apply A.opNorm_le_bound (add_nonneg (norm_nonneg _) (norm_nonneg _))
-    intro x
-    have hx : x = x 0 • EuclideanSpace.single 0 (1 : ℝ) +
-        x 1 • EuclideanSpace.single 1 (1 : ℝ) := by
-      ext i
-      fin_cases i <;> simp
-    have h0 : |x 0| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 0
-    have h1 : |x 1| ≤ ‖x‖ := by simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le x 1
-    calc
-      ‖A x‖ = ‖x 0 • A (EuclideanSpace.single 0 1) +
-          x 1 • A (EuclideanSpace.single 1 1)‖ := by
-        apply congrArg norm
-        simpa only [map_add, map_smul] using congrArg A hx
-      _ ≤ |x 0| * ‖A (EuclideanSpace.single 0 1)‖ +
-          |x 1| * ‖A (EuclideanSpace.single 1 1)‖ := by
-        simpa only [norm_smul, Real.norm_eq_abs] using norm_add_le
-          (x 0 • A (EuclideanSpace.single 0 1)) (x 1 • A (EuclideanSpace.single 1 1))
-      _ ≤ (‖A (EuclideanSpace.single 0 1)‖ +
-          ‖A (EuclideanSpace.single 1 1)‖) * ‖x‖ := by
-        nlinarith [mul_le_mul_of_nonneg_right h0 (norm_nonneg (A (EuclideanSpace.single 0 1))),
-          mul_le_mul_of_nonneg_right h1 (norm_nonneg (A (EuclideanSpace.single 1 1)))]
-  have hAsq := (sq_le_sq₀ (norm_nonneg A)
-    (add_nonneg (norm_nonneg _) (norm_nonneg _))).mpr hA
-  nlinarith [hAsq,
-    sq_nonneg (‖A (EuclideanSpace.single 0 1)‖ - ‖A (EuclideanSpace.single 1 1)‖)]
-
 variable {ι : Type*} [Fintype ι]
 local notation "E" => EuclideanSpace ℝ (Fin 2)
 local notation "F" => EuclideanSpace ℝ ι
@@ -319,7 +287,7 @@ theorem exists_globally_lipschitz_target_approximation_tendsto_energy_on_ball
       _ ≤ ∫ x, 2 * (‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 +
           ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2) ∂μ :=
         integral_mono hdLp.integrable_sq ((hj0.add hj1).const_mul 2)
-          (fun x => norm_plane_map_sq_le_columns _)
+          (fun x => Internal.norm_plane_map_sq_le_columns _)
       _ = 2 * ((∫ x, ‖fderiv ℝ (v n) x (EuclideanSpace.single 0 1)‖ ^ 2 ∂μ) +
           ∫ x, ‖fderiv ℝ (v n) x (EuclideanSpace.single 1 1)‖ ^ 2 ∂μ) := by
         rw [integral_const_mul, integral_add hj0 hj1]
@@ -344,7 +312,6 @@ open scoped ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
 local notation "E" => EuclideanSpace ℝ (Fin 2)
-
 
 private theorem plane_repr_direction (j : Fin 2) :
     Complex.orthonormalBasisOneI.repr (Complex.orthonormalBasisOneI j) =

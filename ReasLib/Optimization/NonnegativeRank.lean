@@ -95,9 +95,8 @@ theorem has_nonnegative_rank_factorization_self
   · have hrew :
         (S : Matrix m n R).reindex (Equiv.refl _) e * (1 : Matrix n n R).reindex e (Equiv.refl _)
           = S := by
-        simpa [e, Matrix.reindex_apply] using
-          (Matrix.submatrix_mul_equiv (S : Matrix m n R) (1 : Matrix n n R) id e.symm id)
-    simpa using hrew.symm
+        simp [e, Matrix.reindex_apply]
+    simp
 
 /-- The set of admissible factorization sizes is nonempty for an entrywise-nonnegative matrix. -/
 theorem has_nonnegative_rank_factorization_nonempty

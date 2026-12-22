@@ -66,15 +66,15 @@ theorem isAlgebraicStructure_iff :
           F.ReflectsIsomorphisms := by
   constructor
   · intro h
-    letI := h
+    let := h
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩
   · rintro ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩
-    letI := h₁
-    letI := h₂
-    letI := h₃
-    letI := h₄
-    letI := h₅
-    letI := h₆
+    let := h₁
+    let := h₂
+    let := h₃
+    let := h₄
+    let := h₅
+    let := h₆
     exact isAlgebraicStructureOfProperties F
 
 set_option synthInstance.checkSynthOrder false in
@@ -117,10 +117,10 @@ theorem subobjectFactorsOfRangeSubset
     refine ⟨e.symm ⟨⟨a, d⟩, hd.symm⟩, ?_⟩
     exact PullbackCone.IsLimit.equivPullbackObj_symm_apply_fst
       (isLimitOfHasPullbackOfPreservesLimit F f g) ⟨⟨a, d⟩, hd.symm⟩
-  haveI : IsIso (F.map (pullback.fst f g)) :=
+  have : IsIso (F.map (pullback.fst f g)) :=
     (CategoryTheory.isIso_iff_bijective _).2
       ⟨(CategoryTheory.mono_iff_injective _).1 inferInstance, hsurj⟩
-  haveI : IsIso (pullback.fst f g) := isIso_of_reflects_iso _ F
+  have : IsIso (pullback.fst f g) := isIso_of_reflects_iso _ F
   change ∃ t : A ⟶ D, t ≫ g = f
   refine ⟨inv (pullback.fst f g) ≫ pullback.snd f g, ?_⟩
   rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]
@@ -135,8 +135,8 @@ theorem morphism_factors_through_of_range_subset_of_injective
     (hg_injective : Function.Injective (F.map g))
     (hfg : Set.range (F.map f) ⊆ Set.range (F.map g)) :
     ∃ t : A ⟶ D, f = t ≫ g := by
-  haveI : Mono (F.map g) := (CategoryTheory.mono_iff_injective _).2 hg_injective
-  haveI : Mono g := F.mono_of_mono_map inferInstance
+  have : Mono (F.map g) := (CategoryTheory.mono_iff_injective _).2 hg_injective
+  have : Mono g := F.mono_of_mono_map inferInstance
   obtain ⟨t, ht⟩ := (Subobject.mk_factors_iff g f).1
     (subobjectFactorsOfRangeSubset F f g hfg)
   exact ⟨t, ht.symm⟩
@@ -151,7 +151,7 @@ theorem morphism_factors_through_of_range_subset_of_injective
     (hg_injective : Function.Injective (F.map g))
     (hfg : Set.range (F.map f) ⊆ Set.range (F.map g)) :
     ∃ t : A ⟶ D, f = t ≫ g := by
-  letI := algebraicStructureHasFiniteLimits F
+  let := algebraicStructureHasFiniteLimits F
   exact _root_.morphism_factors_through_of_range_subset_of_injective F f g hg_injective hfg
 
 end IsAlgebraicStructure

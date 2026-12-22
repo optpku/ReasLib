@@ -280,7 +280,7 @@ lemma innerMulGauge.add_le {n : ℕ} {J : Set (Fin n → ℝ)} (j : J → EReal)
         have hμz_bot : μz ≠ (⊥ : EReal) :=
           ne_bot_of_le_ne_bot (hb := by simp) (hab := hμz_mem.1)
         have htop : ((b + ε / 2 : ℝ) : EReal) ≠ ⊤ := by
-          simpa using (EReal.coe_ne_top (b + ε / 2))
+          simp
         exact
           EReal.add_lt_add_of_lt_of_le hμx_lt (le_of_lt hμz_lt) hμz_bot htop
       have hsumE :

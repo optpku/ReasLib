@@ -589,21 +589,6 @@ theorem
         g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mpr
         hmin_scaled_finite
 
-/-- For a Bregman potential and a differentiable base point in `dom(g) ∩ dom(∂ω)`, a next
-iterate is admissible exactly when it lies in `dom(g)` and globally minimizes the textbook
-model. -/
-theorem non_euclidean_proximal_gradient_step_iff_textbook_model_argmin
-    {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
-    (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
-    (hfxk : is_differentiable_at f xk)
-    (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω) :
-    non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
-      xNext ∈ effective_domain g ∧
-        IsMinOn (non_euclidean_textbook_model f g ω xk Lk) Set.univ xNext := by
-  exact
-    non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ
-      hω hfxk hxk
-
 /-- under the Bregman-potential and current-iterate hypotheses, every
 admissible non-Euclidean proximal-gradient step lands in `effective_domain g`. -/
 theorem non_euclidean_proximal_gradient_step.mem_effective_domain
@@ -633,11 +618,6 @@ theorem non_euclidean_proximal_gradient_step.isMinOn_textbook_model_univ
     ((non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ
       (f := f) (g := g) (ω := ω) (xk := xk) (xNext := xNext) (Lk := Lk)
       hω hstep.differentiable_at hxk).mp hstep).2
-
-/-- For a Bregman potential and a differentiable base point in `dom(g) ∩ dom(∂ω)`, a next
-iterate is admissible exactly when it lies in `dom(g)` and globally minimizes the textbook
-model. -/
-alias non_euclidean_proximal_gradient_step_iff_textbook_model_univ := _root_.non_euclidean_proximal_gradient_step_iff_textbook_model_argmin
 
 /-- Under the same Bregman-potential and current-iterate domain hypotheses, the non-Euclidean proximal-gradient method can
 equivalently be used through the unconstrained canonical Bregman-form objective:
@@ -681,38 +661,6 @@ theorem
         g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mpr
         hscaled_finite
 
-
-/-- At a differentiability point of `f`, an admissible step is exactly a minimizer of the
-textbook model on the finite domain of `ω` that belongs to that domain. -/
-theorem NonEuclideanGradient.step_iff_textbook
-    {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
-    (hfxk : is_differentiable_at f xk) :
-    non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
-      xNext ∈ finite_domain ω ∧
-        IsMinOn (non_euclidean_textbook_model f g ω xk Lk) (finite_domain ω) xNext :=
-  non_euclidean_proximal_gradient_step_iff_isMinOn_textbook_model hfxk
-
-/-- At a differentiability point of `f`, a candidate in the finite domain of `ω` minimizes
-the reciprocal-curvature Mirror-C objective there exactly when it minimizes the textbook model. -/
-theorem NonEuclideanGradient.mirrorC_iff_textbook
-    (f g ω : E → EReal) (xk xNext : E) (Lk : PosReal)
-    (hfxk : is_differentiable_at f xk) (hxNext : xNext ∈ finite_domain ω) :
-    IsMinOn (mirror_c_update_objective g ω xk
-      (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹))
-      (finite_domain ω) xNext ↔
-      IsMinOn (non_euclidean_textbook_model f g ω xk Lk) (finite_domain ω) xNext :=
-  isMinOn_mirror_c_update_iff_isMinOn_textbook_model f g ω xk xNext Lk hfxk hxNext
-
-/-- At a differentiability point of `f`, the step relation is equivalent to membership in
-the finite domain of `ω` and minimization of the textbook model on that domain. -/
-alias non_euclidean_proximal_gradient_step_iff_isMinOn_non_euclidean_proximal_gradient_model :=
-  NonEuclideanGradient.step_iff_textbook
-
-/-- For a candidate in the finite domain of `ω` at a differentiable base point, minimization
-of the specialized Mirror-C objective and of the textbook model agree on that domain. -/
-alias isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model :=
-  NonEuclideanGradient.mirrorC_iff_textbook
-
 end
 
 section
@@ -736,7 +684,7 @@ lemma mirror_c_step_objective_eq_scaled_auxiliary_objective
   -- Expand both owner definitions once and normalize the reciprocal curvature spelling.
   funext x
   have hInv : ((Lk : ℝ)⁻¹) = ((1 / Lk : PosReal) : ℝ) := by
-    simpa using (PosReal.coe_inv Lk).symm
+    simp
   rw [mirror_c_update_objective_apply, Pi.smul_apply, smul_eq_mul, hInv]
 
 variable [FiniteDimensional ℝ E]
@@ -818,7 +766,7 @@ lemma existsUnique_scaledBacktrackingAuxiliaryMinimizer_mem_effectiveDomain
   let aω : StrongDual ℝ E := InnerProductSpace.toDual ℝ E (-∇ (fun z ↦ (ω z).toReal) xk)
   have haω_apply : ∀ x : E, (aω x : ℝ) = -inner ℝ (∇ (fun z ↦ (ω z).toReal) xk) x := by
     intro x
-    simpa [aω, InnerProductSpace.toDual_apply_apply]
+    simp [aω]
   have hψb_proper :
       IsProperExtendedRealFunction (affinePerturbedPenalty ψ ω xk) := by
     -- The normalized affine perturbation preserves properness.
@@ -919,7 +867,7 @@ lemma scaledBacktrackingAuxiliaryMinimizer_mem_subdifferentialDomain
       secondProxObjective ψ ω xk = scaled_bregman_objective f g ω xk Lk := by
     funext x
     have hInv : ((((Lk : ℝ)⁻¹ : ℝ) : EReal)) = (((1 / Lk : PosReal) : EReal)) := by
-      simpa using congrArg (fun t : ℝ ↦ (t : EReal)) (PosReal.coe_inv Lk)
+      simp
     have hEInv : ((Lk : EReal)⁻¹) = ((((Lk : ℝ)⁻¹ : ℝ) : EReal)) := by
       simpa using (EReal.coe_inv (Lk : ℝ)).symm
     simp [SecondProxObjective.apply, s, ψ, scaled_bregman_objective, Pi.smul_apply,

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Geometry.DifferentialGeometry.Topology.Morse.NormalForm.Derivative
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -55,12 +56,10 @@ def posPartCLM {n k : ℕ} (hk : k ≤ n) : MorseModel n →L[ℝ] EuclideanSpac
 def negBasis {n k : ℕ} (hk : k ≤ n) (i : Fin k) : MorseModel n :=
   fun r => if r = negIdx hk i then (1 : ℝ) else 0
 
-def negUnit {k : ℕ} (i : Fin k) : EuclideanSpace ℝ (Fin k) :=
-  WithLp.toLp (p := 2) (fun j : Fin k => if j = i then (1 : ℝ) else 0)
-
 theorem negPart_negBasis {n k : ℕ} (hk : k ≤ n) (i : Fin k) :
-    negPart hk (negBasis hk i) = negUnit i := by
+    negPart hk (negBasis hk i) = EuclideanSpace.single i (1 : ℝ) := by
   ext j
+  rw [EuclideanSpace.single, PiLp.single_apply]
   change (if negIdx hk j = negIdx hk i then (1 : ℝ) else 0) =
       (if j = i then (1 : ℝ) else 0)
   by_cases h : i = j
@@ -87,9 +86,6 @@ theorem posPart_negBasis {n k : ℕ} (hk : k ≤ n) (i : Fin k) :
 def posBasis {n k : ℕ} (hk : k ≤ n) (j : Fin (n - k)) : MorseModel n :=
   fun r => if r = posIdx hk j then (1 : ℝ) else 0
 
-def posUnit {m : ℕ} (j : Fin m) : EuclideanSpace ℝ (Fin m) :=
-  WithLp.toLp (p := 2) (fun i : Fin m => if i = j then (1 : ℝ) else 0)
-
 def modifiedNormalForm {n k : ℕ} (hk : k ≤ n) (c ε δ : ℝ) (y : MorseModel n) : ℝ :=
   morseNormalForm hk c y - modMu ε (‖negPart hk y‖ ^ 2) * modGamma δ (‖posPart hk y‖)
 
@@ -109,9 +105,9 @@ theorem negPart_posBasis {n k : ℕ} (hk : k ≤ n) (j : Fin (n - k)) :
   rfl
 
 theorem posPart_posBasis {n k : ℕ} (hk : k ≤ n) (j : Fin (n - k)) :
-    posPart hk (posBasis hk j) = posUnit j := by
+    posPart hk (posBasis hk j) = EuclideanSpace.single j (1 : ℝ) := by
   ext i
-  simp only [posPart, posBasis, posUnit]
+  simp only [posPart, posBasis, EuclideanSpace.single, PiLp.single_apply]
   by_cases h : i = j
   · have hz : posIdx hk j = posIdx hk i := by rw [h]
     rw [ite_eq_left hz.symm, ite_eq_left h]
@@ -124,12 +120,12 @@ theorem posPart_posBasis {n k : ℕ} (hk : k ≤ n) (j : Fin (n - k)) :
 
 lemma posPart_add_smul_pos {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) (h : ℝ)
     (j : Fin (n - k)) :
-    posPart hk (y + h • posBasis hk j) = posPart hk y + h • posUnit j := by
+    posPart hk (y + h • posBasis hk j) = posPart hk y + h • EuclideanSpace.single j (1 : ℝ) := by
   change posPartCLM hk (y + h • posBasis hk j) =
-      posPartCLM hk y + h • posUnit j
+      posPartCLM hk y + h • EuclideanSpace.single j (1 : ℝ)
   rw [map_add, map_smul]
-  have hpos : posPartCLM hk (posBasis hk j) = posUnit j := by
-    change posPart hk (posBasis hk j) = posUnit j
+  have hpos : posPartCLM hk (posBasis hk j) = EuclideanSpace.single j (1 : ℝ) := by
+    change posPart hk (posBasis hk j) = EuclideanSpace.single j (1 : ℝ)
     exact posPart_posBasis hk j
   rw [hpos]
 
@@ -426,34 +422,19 @@ lemma hasDerivAt_modifiedNormalForm_posCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
   let e : MorseModel n := posBasis hk j
   have hu : ∀ h : ℝ, negPart hk (y + h • e) = negPart hk y :=
     fun h => by simpa [e] using (negPart_add_smul_pos hk y h j)
-  have hp : ∀ h : ℝ, posPart hk (y + h • e) = posPart hk y + h • posUnit j :=
+  have hp : ∀ h : ℝ, posPart hk (y + h • e) = posPart hk y + h • EuclideanSpace.single j (1 : ℝ) :=
     fun h => by simpa [e] using (posPart_add_smul_pos hk y h j)
-  have hlin : HasDerivAt (fun h : ℝ => posPart hk y + h • posUnit j)
-      (posUnit j : EuclideanSpace ℝ (Fin (n - k))) 0 := by
-    exact hasDerivAt_const_add_smul (posPart hk y) (posUnit j)
+  have hlin : HasDerivAt (fun h : ℝ => posPart hk y + h • EuclideanSpace.single j (1 : ℝ))
+      (EuclideanSpace.single j (1 : ℝ) : EuclideanSpace ℝ (Fin (n - k))) 0 := by
+    exact hasDerivAt_const_add_smul (posPart hk y) (EuclideanSpace.single j (1 : ℝ))
   have hsq : HasDerivAt (fun h : ℝ => ‖posPart hk (y + h • e)‖ ^ 2) (2 * posPart hk y j) 0 := by
     have h' := hlin.norm_sq
     have hfun : (fun h : ℝ => ‖posPart hk (y + h • e)‖ ^ 2) =
-        (fun h : ℝ => ‖posPart hk y + h • posUnit j‖ ^ 2) := by
+        (fun h : ℝ => ‖posPart hk y + h • EuclideanSpace.single j (1 : ℝ)‖ ^ 2) := by
       funext h
       rw [hp h]
-    have hval : 2 * inner ℝ (posPart hk y) (posUnit j) = 2 * posPart hk y j := by
-      have hin : inner ℝ (posPart hk y) (posUnit j) = posPart hk y j := by
-        rw [PiLp.inner_apply]
-        rw [Finset.sum_eq_single j]
-        · have hfiber : inner ℝ (posPart hk y j) (1 : ℝ) = posPart hk y j := by
-            rw [real_inner_eq_re_inner]
-            rw [RCLike.inner_apply']
-            simp
-          simp [posUnit]
-        · intro i hi hij
-          have hzero : inner ℝ (posPart hk y i) (0 : ℝ) = 0 := by
-            rw [real_inner_eq_re_inner, RCLike.inner_apply']
-            simp
-          simp [hij, posUnit]
-        · intro hj
-          exact False.elim (hj (Finset.mem_univ j))
-      rw [hin]
+    have hval : 2 * inner ℝ (posPart hk y) (EuclideanSpace.single j (1 : ℝ)) = 2 * posPart hk y j := by
+      simp [EuclideanSpace.inner_single_right]
     rw [hfun]
     simpa [hval] using h'
   have hf : HasDerivAt (fun h : ℝ => morseNormalForm hk c (y + h • e)) (posPart hk y j) 0 := by
@@ -479,16 +460,16 @@ lemma hasDerivAt_modifiedNormalForm_posCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
     exact (hadd.congr_deriv (by rw [hval]; simp)).congr_of_eventuallyEq
       (Filter.Eventually.of_forall fun h => by simp only [Pi.add_apply])
   have hga : HasDerivAt (fun h : ℝ => modGamma δ ‖posPart hk (y + h • e)‖)
-      (deriv (modGamma δ) ‖posPart hk y‖ * (inner ℝ (posPart hk y) (posUnit j) / ‖posPart hk y‖)) 0 := by
-    have hnorm : HasDerivAt (fun h : ℝ => ‖posPart hk y + h • posUnit j‖)
-        (inner ℝ (posPart hk y) (posUnit j) / ‖posPart hk y‖) 0 := by
+      (deriv (modGamma δ) ‖posPart hk y‖ * (inner ℝ (posPart hk y) (EuclideanSpace.single j (1 : ℝ)) / ‖posPart hk y‖)) 0 := by
+    have hnorm : HasDerivAt (fun h : ℝ => ‖posPart hk y + h • EuclideanSpace.single j (1 : ℝ)‖)
+        (inner ℝ (posPart hk y) (EuclideanSpace.single j (1 : ℝ)) / ‖posPart hk y‖) 0 := by
       exact hasDerivAt_norm_add_smul hpos
     have hfun : (fun h : ℝ => ‖posPart hk (y + h • e)‖) =
-        (fun h : ℝ => ‖posPart hk y + h • posUnit j‖) := by
+        (fun h : ℝ => ‖posPart hk y + h • EuclideanSpace.single j (1 : ℝ)‖) := by
       funext h
       rw [hp h]
     have hnorm' : HasDerivAt (fun h : ℝ => ‖posPart hk (y + h • e)‖)
-        (inner ℝ (posPart hk y) (posUnit j) / ‖posPart hk y‖) 0 := by
+        (inner ℝ (posPart hk y) (EuclideanSpace.single j (1 : ℝ)) / ‖posPart hk y‖) 0 := by
       rw [hfun]
       exact hnorm
     have hg : HasDerivAt (modGamma δ) (deriv (modGamma δ) ‖posPart hk y‖) ‖posPart hk y‖ :=
@@ -502,21 +483,8 @@ lemma hasDerivAt_modifiedNormalForm_posCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
       rfl
     rw [hfuneq]
     exact hcomp
-  have hval : inner ℝ (posPart hk y) (posUnit j) = posPart hk y j := by
-    rw [PiLp.inner_apply]
-    rw [Finset.sum_eq_single j]
-    · have hfiber : inner ℝ (posPart hk y j) (1 : ℝ) = posPart hk y j := by
-        rw [real_inner_eq_re_inner]
-        rw [RCLike.inner_apply']
-        simp
-      simp [posUnit]
-    · intro i hi hij
-      have hzero : inner ℝ (posPart hk y i) (0 : ℝ) = 0 := by
-        rw [real_inner_eq_re_inner, RCLike.inner_apply']
-        simp
-      simp [hij, posUnit]
-    · intro hj
-      exact False.elim (hj (Finset.mem_univ j))
+  have hval : inner ℝ (posPart hk y) (EuclideanSpace.single j (1 : ℝ)) = posPart hk y j := by
+    simp [EuclideanSpace.inner_single_right]
   have hgaval : deriv (modGamma δ) ‖posPart hk y‖ * (posPart hk y j / ‖posPart hk y‖) =
       (posPart hk y j) * (deriv (modGamma δ) ‖posPart hk y‖ / ‖posPart hk y‖) := by
     ring
@@ -551,12 +519,12 @@ lemma hasDerivAt_modifiedNormalForm_posCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
 lemma negPart_add_smul {n k : ℕ} (hk : k ≤ n) (y : MorseModel n) (h : ℝ)
     (i : Fin k) :
     negPart hk (y + h • negBasis hk i) =
-      negPart hk y + h • negUnit i := by
+      negPart hk y + h • EuclideanSpace.single i (1 : ℝ) := by
   change negPartCLM hk (y + h • negBasis hk i) =
-      negPartCLM hk y + h • negUnit i
+      negPartCLM hk y + h • EuclideanSpace.single i (1 : ℝ)
   rw [map_add, map_smul]
-  have hneg : negPartCLM hk (negBasis hk i) = negUnit i := by
-    change negPart hk (negBasis hk i) = negUnit i
+  have hneg : negPartCLM hk (negBasis hk i) = EuclideanSpace.single i (1 : ℝ) := by
+    change negPart hk (negBasis hk i) = EuclideanSpace.single i (1 : ℝ)
     exact negPart_negBasis hk i
   rw [hneg]
 
@@ -579,33 +547,21 @@ lemma hasDerivAt_modifiedNormalForm_negCoord {n k : ℕ} (hk : k ≤ n) (c ε δ
       (-(negPart hk y i) * (1 + 2 * deriv (modMu ε) (‖negPart hk y‖ ^ 2) * modGamma δ ‖posPart hk y‖)) 0 := by
   let e : MorseModel n := negBasis hk i
   have hu : ∀ h : ℝ, negPart hk (y + h • e) =
-      negPart hk y + h • negUnit i :=
+      negPart hk y + h • EuclideanSpace.single i (1 : ℝ) :=
     fun h => by simpa [e] using (negPart_add_smul hk y h i)
   have hp : ∀ h : ℝ, posPart hk (y + h • e) = posPart hk y :=
     fun h => by simpa [e] using (posPart_add_smul hk y h i)
-  have hlin : HasDerivAt (fun h : ℝ => negPart hk y + h • negUnit i)
-      (negUnit i : EuclideanSpace ℝ (Fin k)) 0 := by
-    exact hasDerivAt_const_add_smul (negPart hk y) (negUnit i)
+  have hlin : HasDerivAt (fun h : ℝ => negPart hk y + h • EuclideanSpace.single i (1 : ℝ))
+      (EuclideanSpace.single i (1 : ℝ) : EuclideanSpace ℝ (Fin k)) 0 := by
+    exact hasDerivAt_const_add_smul (negPart hk y) (EuclideanSpace.single i (1 : ℝ))
   have ht : HasDerivAt (fun h : ℝ => ‖negPart hk (y + h • e)‖ ^ 2) (2 * negPart hk y i) 0 := by
     have h' := hlin.norm_sq
     have hfun : (fun h : ℝ => ‖negPart hk (y + h • e)‖ ^ 2) =
-        (fun h : ℝ => ‖negPart hk y + h • negUnit i‖ ^ 2) := by
+        (fun h : ℝ => ‖negPart hk y + h • EuclideanSpace.single i (1 : ℝ)‖ ^ 2) := by
       funext h
       rw [hu h]
-    have hval : 2 * inner ℝ (negPart hk y) (negUnit i) = 2 * negPart hk y i := by
-      have hin : inner ℝ (negPart hk y) (negUnit i) = negPart hk y i := by
-        rw [PiLp.inner_apply]
-        rw [Finset.sum_eq_single i]
-        · have hfiber : inner ℝ (negPart hk y i) (1 : ℝ) = negPart hk y i := by
-            rw [real_inner_eq_re_inner]
-            rw [RCLike.inner_apply']
-            simp
-          simp [negUnit, negPart]
-        · intro j hj hji
-          simp [hji, negUnit, negPart]
-        · intro hi
-          exact False.elim (hi (Finset.mem_univ i))
-      rw [hin]
+    have hval : 2 * inner ℝ (negPart hk y) (EuclideanSpace.single i (1 : ℝ)) = 2 * negPart hk y i := by
+      simp [EuclideanSpace.inner_single_right]
     rw [hfun]
     simpa [hval] using h'
   have hf : HasDerivAt (fun h : ℝ => morseNormalForm hk c (y + h • e)) (-(negPart hk y i)) 0 := by

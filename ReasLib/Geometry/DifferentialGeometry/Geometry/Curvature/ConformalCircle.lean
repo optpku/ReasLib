@@ -6,12 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ConformalEuclidean
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-
-
-
-
-
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 
 noncomputable section
 
@@ -22,28 +17,17 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 
-
-
 def conformalCircleTangent (f : ℂ → ℝ) (z : ℂ) : ℂ :=
   Real.exp (-f z) • (Complex.I * z)
 
-
 def conformalCircleNormal (f : ℂ → ℝ) (z : ℂ) : ℂ :=
   -Real.exp (-f z) • z
-
 
 def conformalCircleGeodesicCurvature (f : ℂ → ℝ) (hf : ContDiff ℝ ∞ f) (z : ℂ) : ℝ :=
   (conformalEuclideanMetric f hf).inner z
     (LeviCivita (conformalEuclideanMetric f hf)
       (conformalCircleTangent f) z (conformalCircleTangent f z))
     (conformalCircleNormal f z)
-
-private theorem conformal_exp_cancel (r : ℝ) :
-    Real.exp (2 * r) * Real.exp (-r) ^ 2 = 1 := by
-  rw [← Real.exp_nat_mul, ← Real.exp_add]
-  ring_nf
-  exact Real.exp_zero
-
 
 theorem conformalCircleTangent_unit {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
     {z : ℂ} (hz : ‖z‖ = 1) :
@@ -54,8 +38,7 @@ theorem conformalCircleTangent_unit {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
   erw [real_inner_smul_left, real_inner_smul_right]
   simp only [
     real_inner_self_eq_norm_sq, norm_mul, Complex.norm_I, hz, one_pow, mul_one]
-  nlinarith [conformal_exp_cancel (f z)]
-
+  nlinarith [Metric.Internal.conformal_exp_cancel (f z)]
 
 theorem conformalCircleNormal_unit {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
     {z : ℂ} (hz : ‖z‖ = 1) :
@@ -66,8 +49,7 @@ theorem conformalCircleNormal_unit {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
   erw [real_inner_smul_left, real_inner_smul_right]
   simp only [
     real_inner_self_eq_norm_sq, hz, one_pow, mul_one]
-  nlinarith [conformal_exp_cancel (f z)]
-
+  nlinarith [Metric.Internal.conformal_exp_cancel (f z)]
 
 theorem conformalCircle_orthogonal {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (z : ℂ) :
     (conformalEuclideanMetric f hf).inner z
@@ -90,7 +72,6 @@ private theorem fderiv_conformalCircleTangent {f : ℂ → ℝ} {z : ℂ}
     ContinuousLinearMap.id_apply, _root_.neg_apply, smul_eq_mul, mul_neg, neg_smul,
     sub_eq_add_neg]
   rfl
-
 
 theorem conformalCircleGeodesicCurvature_eq {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
     {z : ℂ} (hz : ‖z‖ = 1) :
@@ -119,8 +100,7 @@ theorem conformalCircleGeodesicCurvature_eq {f : ℂ → ℝ} (hf : ContDiff ℝ
   calc
     _ = (Real.exp (2 * f z) * Real.exp (-f z) ^ 2) *
         Real.exp (-f z) * (1 + fderiv ℝ f z z) := by ring
-    _ = _ := by rw [conformal_exp_cancel, one_mul]
-
+    _ = _ := by rw [Metric.Internal.conformal_exp_cancel, one_mul]
 
 theorem conformalCircle_arclengthDensity {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
     {z : ℂ} (hz : ‖z‖ = 1) :
@@ -131,8 +111,6 @@ theorem conformalCircle_arclengthDensity {f : ℂ → ℝ} (hf : ContDiff ℝ �
   simp only [one_pow, mul_one]
   rw [show 2 * f z = f z + f z by ring, Real.exp_add]
   exact Real.sqrt_mul_self (Real.exp_pos _).le
-
-
 
 theorem conformalCircleGeodesicCurvature_mul_arclength {f : ℂ → ℝ}
     (hf : ContDiff ℝ ∞ f) {z : ℂ} (hz : ‖z‖ = 1) :

@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck Dif
 open scoped Manifold ContDiff BigOperators ENNReal
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
 theorem exists_normalizedDatum_insertedMetric_cap_derivative_bounds :

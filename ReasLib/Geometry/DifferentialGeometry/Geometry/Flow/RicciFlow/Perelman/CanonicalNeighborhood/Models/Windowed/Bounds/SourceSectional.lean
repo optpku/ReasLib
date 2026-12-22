@@ -39,7 +39,7 @@ private local instance sourceSectionalC1 : IsManifold I3 1 M :=
 theorem WindowedModelWitness.source_closedBall_compact_secLower
     {eps kappa R r K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness eps kappa S x t)
-    (heps : eps ≤ 1 / 4) (hR : 0 < R) (hRfull : R + 1 ≤ modelRadius eps)
+    (heps : eps ≤ 1 / 4) (hR : 0 < R) (hRfull : R + 1 ≤ Real.invSqrt eps)
     (hr : r < Real.sqrt (1 - eps) * R) (hK : 0 ≤ K)
     (hrm : ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
       W.model.basepoint (R + 1), W.model.rmNormSq 0 y ≤ K ^ 2) :
@@ -63,7 +63,7 @@ theorem WindowedModelWitness.source_closedBall_compact_secLower
       ENNReal.ofReal (R + 1) at hy
     exact hy.le
   have hUA : (U : Set W.model.M) ⊆ riemannianClosedBallOf (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius eps) :=
+      W.model.basepoint (Real.invSqrt eps) :=
     hUball.trans (riemannianClosedBallOf_mono _ _ hRfull)
   have hUsource : (U : Set W.model.M) ⊆ W.embedding.source :=
     hUA.trans ((riemannianClosedBallOf_mono _ _ (le_add_of_nonneg_right zero_le_one)).trans
@@ -109,9 +109,9 @@ theorem exists_source_closedBall_compact_secLower_tolerance
   have hepsR : eps ≤ R⁻¹ ^ 2 := heps.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hepsK : eps ≤ eta / (4 * (360 + K)) :=
     heps.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hRfull : R ≤ modelRadius eps := by
-    have hh := modelRadius_anti W.eps_pos hepsR
-    rwa [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv] at hh
+  have hRfull : R ≤ Real.invSqrt eps := by
+    have hh := Real.invSqrt_anti W.eps_pos hepsR
+    rwa [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hR.le), inv_inv] at hh
   have hsqrt : (1 / 2 : ℝ) < Real.sqrt (1 - eps) := by
     apply (Real.lt_sqrt (by norm_num)).mpr
     linarith

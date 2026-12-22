@@ -41,7 +41,6 @@ property. The proof uses the internal-Hom adjunction and the sheafification adju
 
 -- Match the Mathlib module-presheaf elaboration settings on both supported pins.
 set_option backward.defeqAttrib.useBackward true
-set_option backward.isDefEq.respectTransparency false
 
 universe u
 
@@ -96,7 +95,7 @@ lemma isIso_unit_app_of_isSheaf (N : PMod 𝒪) (hN : Presheaf.IsSheaf J N.presh
 
 lemma isIso_shf_map_unit_whiskerRight (d d' : PMod 𝒪) :
     IsIso ((shf 𝒪 R α).map (((adj 𝒪 R α).unit.app d) ▷ d')) := by
-  letI : MonoidalClosed (PMod 𝒪) :=
+  let : MonoidalClosed (PMod 𝒪) :=
     PresheafOfModules.monoidalClosed (R := 𝒪)
   have h := (Monoidal.Reflective.isIso_tfae (adj 𝒪 R α)).out 1 3
   refine (h.mp ?_) d d'

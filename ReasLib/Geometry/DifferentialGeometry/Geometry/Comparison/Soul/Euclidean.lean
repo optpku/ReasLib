@@ -104,7 +104,7 @@ theorem GeodesicPreservingSoul.range_eq_singleton_and_diffeomorphic_euclidean
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : GeodesicPreservingSoul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) (x0 : N)
     (Phi : TangentSpace I (iota x0) ≃ₘ⟮𝓘(ℝ, TangentSpace I (iota x0)), I⟯ M)
     (hzero : Phi 0 = iota x0) :
@@ -127,7 +127,7 @@ theorem GeodesicPreservingSoul.range_eq_singleton_and_diffeomorphic_euclidean_th
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : GeodesicPreservingSoul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : Module.finrank ℝ E = 3) (x0 : N)
     (Phi : TangentSpace I (iota x0) ≃ₘ⟮𝓘(ℝ, TangentSpace I (iota x0)), I⟯ M)
     (hzero : Phi 0 = iota x0) :
@@ -150,7 +150,7 @@ theorem Soul.range_eq_singleton_and_diffeomorphic_euclidean
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : Soul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) (x0 : N)
     (Phi : TangentSpace I (iota x0) ≃ₘ⟮𝓘(ℝ, TangentSpace I (iota x0)), I⟯ M)
     (hzero : Phi 0 = iota x0) :
@@ -173,7 +173,7 @@ theorem Soul.range_eq_singleton_and_diffeomorphic_euclidean_three
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (soul : Soul gN gM iota)
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : Module.finrank ℝ E = 3) (x0 : N)
     (Phi : TangentSpace I (iota x0) ≃ₘ⟮𝓘(ℝ, TangentSpace I (iota x0)), I⟯ M)
     (hzero : Phi 0 = iota x0) :
@@ -200,7 +200,7 @@ theorem Soul.range_eq_singleton_and_diffeomorphic_euclidean_of_normalBundle_diff
     [FiberBundle F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)]
     [VectorBundle ℝ F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)]
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : 2 ≤ Module.finrank ℝ E) (x0 : N)
     (Phi : Bundle.TotalSpace F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)
       ≃ₘ⟮IN.prod 𝓘(ℝ, F), I⟯ M)
@@ -227,7 +227,7 @@ theorem Soul.range_eq_singleton_and_diffeomorphic_euclidean_three_of_normalBundl
     [FiberBundle F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)]
     [VectorBundle ℝ F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)]
     (hcomplete : RiemannianMetricComplete (I := I) gM)
-    (hsec : hasPositiveSectionalCurvature (I := I) gM)
+    (hsec : HasPositiveSectionalCurvature (I := I) gM)
     (hdimM : Module.finrank ℝ E = 3) (x0 : N)
     (Phi : Bundle.TotalSpace F (fun x ↦ soul.isometricImmersion.normalSpaceAt x)
       ≃ₘ⟮IN.prod 𝓘(ℝ, F), I⟯ M)
@@ -260,7 +260,7 @@ variable {E H M : Type*}
 theorem exists_point_soul_and_tangentSpace_diffeomorph_of_cheegerGromoll
     (hCG : cheegerGromollSoulTheorem g)
     (hcomplete : RiemannianMetricComplete g)
-    (hsec : hasPositiveSectionalCurvature g)
+    (hsec : HasPositiveSectionalCurvature g)
     (hdim : 2 ≤ Module.finrank ℝ E) :
     ∃ p : M, isSoul g {p} ∧
       ∃ Phi : TangentSpace I p ≃ₘ⟮𝓘(ℝ, TangentSpace I p), I⟯ M, Phi 0 = p := by
@@ -288,7 +288,7 @@ theorem exists_point_soul_and_tangentSpace_diffeomorph_of_cheegerGromoll
 theorem diffeomorphic_euclidean_of_cheegerGromoll
     (hCG : cheegerGromollSoulTheorem g)
     (hcomplete : RiemannianMetricComplete g)
-    (hsec : hasPositiveSectionalCurvature g)
+    (hsec : HasPositiveSectionalCurvature g)
     (hdim : 2 ≤ Module.finrank ℝ E) :
     Nonempty (M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))⟯
       EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) := by
@@ -299,7 +299,7 @@ theorem diffeomorphic_euclidean_of_cheegerGromoll
 theorem diffeomorphic_euclidean_three_of_cheegerGromoll
     (hCG : cheegerGromollSoulTheorem g)
     (hcomplete : RiemannianMetricComplete g)
-    (hsec : hasPositiveSectionalCurvature g)
+    (hsec : HasPositiveSectionalCurvature g)
     (hdim : Module.finrank ℝ E = 3) :
     Nonempty (M ≃ₘ⟮I, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ EuclideanSpace ℝ (Fin 3)) := by
   have hdimTwo : 2 ≤ Module.finrank ℝ E := by omega
@@ -310,17 +310,3 @@ theorem diffeomorphic_euclidean_three_of_cheegerGromoll
 end CheegerGromollConsequences
 
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.GeodesicPreservingSoulData
-
-alias range_eq_singleton_and_diffeomorphic_euclidean := DifferentialGeometry.Geometry.GeodesicPreservingSoul.range_eq_singleton_and_diffeomorphic_euclidean
-alias range_eq_singleton_and_diffeomorphic_euclidean_three := DifferentialGeometry.Geometry.GeodesicPreservingSoul.range_eq_singleton_and_diffeomorphic_euclidean_three
-end DifferentialGeometry.Geometry.GeodesicPreservingSoulData
-
-namespace DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData
-
-alias range_eq_singleton_and_diffeomorphic_euclidean := DifferentialGeometry.Geometry.Soul.range_eq_singleton_and_diffeomorphic_euclidean
-alias range_eq_singleton_and_diffeomorphic_euclidean_three := DifferentialGeometry.Geometry.Soul.range_eq_singleton_and_diffeomorphic_euclidean_three
-alias range_eq_singleton_and_diffeomorphic_euclidean_of_normalBundle_diffeomorph := DifferentialGeometry.Geometry.Soul.range_eq_singleton_and_diffeomorphic_euclidean_of_normalBundle_diffeomorph
-alias range_eq_singleton_and_diffeomorphic_euclidean_three_of_normalBundle_diffeomorph := DifferentialGeometry.Geometry.Soul.range_eq_singleton_and_diffeomorphic_euclidean_three_of_normalBundle_diffeomorph
-end DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData

@@ -40,7 +40,7 @@ lemma sliceWitness_mem_typeOne_face_of_mem
           simp at hrev
       | cons last revTail =>
           have hfrac_nonneg : 0 ≤ mixingFractionalPart b i :=
-            (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b i : ℚ) : ℝ))
+            (by simp [mixingFractionalPart_eq_fract])
           have hfrac_lt_one : mixingFractionalPart b i < 1 := by
             rw [mixingFractionalPart_eq_fract]
             exact Int.fract_lt_one (((b i : ℚ) : ℝ))
@@ -115,7 +115,7 @@ lemma sliceWitness_mem_typeTwo_face_of_mem
           simp at hrev
       | cons last revTail =>
           have hfrac_nonneg : 0 ≤ mixingFractionalPart b i :=
-            (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b i : ℚ) : ℝ))
+            (by simp [mixingFractionalPart_eq_fract])
           have hfrac_lt_one : mixingFractionalPart b i < 1 := by
             rw [mixingFractionalPart_eq_fract]
             exact Int.fract_lt_one (((b i : ℚ) : ℝ))
@@ -394,7 +394,7 @@ private lemma firstSliceStep_succSum_eq_of_offSupportZero
       -d first.succ := by
   rcases hs with ⟨hfirst_pos, _, hfracChain⟩
   have hfrac_nonneg : 0 ≤ mixingFractionalPart b first :=
-    (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b first : ℚ) : ℝ))
+    (by simp [mixingFractionalPart_eq_fract])
   have hfrac_lt_one : mixingFractionalPart b first < 1 := by
     rw [mixingFractionalPart_eq_fract]
     exact Int.fract_lt_one (((b first : ℚ) : ℝ))
@@ -505,9 +505,9 @@ private lemma adjacentSliceStep_succSum_eq_of_offSupportZero
         rcases hs with ⟨_, _, hfracChain⟩
         exact hfracChain
   have hprev_nonneg : 0 ≤ mixingFractionalPart b prev :=
-    (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b prev : ℚ) : ℝ))
+    (by simp [mixingFractionalPart_eq_fract])
   have hcurr_nonneg : 0 ≤ mixingFractionalPart b curr :=
-    (by simpa [mixingFractionalPart_eq_fract] using Int.fract_nonneg ((b curr : ℚ) : ℝ))
+    (by simp [mixingFractionalPart_eq_fract])
   have hprev_lt_one : mixingFractionalPart b prev < 1 := by
     rw [mixingFractionalPart_eq_fract]
     exact Int.fract_lt_one (((b prev : ℚ) : ℝ))
@@ -958,10 +958,7 @@ lemma typeOne_face_eq_of_subset_proper_face
                     (-d 0) *
                       (mixingInequalityTypeOneCoeff b (first :: tail) ⬝ᵥ
                         sliceWitness b 0) := by
-                          simpa [smul_eq_mul] using
-                            (smul_dotProduct (-d 0)
-                              (mixingInequalityTypeOneCoeff b (first :: tail))
-                              (sliceWitness b 0))
+                          simp [smul_eq_mul]
                 _ = (-d 0) * mixingInequalityTypeOneRhs b (first :: tail) := by
                       rw [(mem_face_set_iff.mp hxZeroFace).2]
             -- Repackage `G` as the same nonzero scaling of the target face.
@@ -1267,10 +1264,7 @@ private lemma typeTwoContainingFaceFunctional_eq_smulCoeff
               (-d 0) *
                 (mixingInequalityTypeTwoCoeff b (first :: tail) ⬝ᵥ
                   exercise_3_29_ray (0 : Fin (n + 1))) := by
-                    simpa [smul_eq_mul] using
-                      (smul_dotProduct (-d 0)
-                        (mixingInequalityTypeTwoCoeff b (first :: tail))
-                        (exercise_3_29_ray (0 : Fin (n + 1))))
+                    simp [smul_eq_mul]
           _ = 0 := by rw [hc_ray_zero, mul_zero]
       have hsum_rest :
           ∑ k : Fin n,
@@ -1388,10 +1382,7 @@ lemma typeTwo_face_eq_of_subset_proper_face
                     (-d 0) *
                       (mixingInequalityTypeTwoCoeff b (first :: tail) ⬝ᵥ
                         sliceWitness b (mixingFractionalPart b first)) := by
-                          simpa [smul_eq_mul] using
-                            (smul_dotProduct (-d 0)
-                              (mixingInequalityTypeTwoCoeff b (first :: tail))
-                              (sliceWitness b (mixingFractionalPart b first)))
+                          simp [smul_eq_mul]
                 _ = (-d 0) * mixingInequalityTypeTwoRhs b (first :: tail) := by
                       rw [(mem_face_set_iff.mp hxFirstFace).2]
             -- Repackage `G` as the same nonzero scaling of the target face.

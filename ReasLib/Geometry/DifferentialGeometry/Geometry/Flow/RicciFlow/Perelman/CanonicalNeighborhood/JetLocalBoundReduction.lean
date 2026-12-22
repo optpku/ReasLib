@@ -116,9 +116,6 @@ theorem exists_jetLocalBound_of_harnackCollapse (a b : ℕ)
     highCurvatureModelReduction_of_harnackCollapse a b hcollapse hgap heta hpb
   exact high_curvature_derivatives_of_modelReduction a b hC heta' hred
 
-private theorem jetLocalThreeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
     (hcollapse : KLimThreeCollapseRadius.{u, 0, 0} (I := I3) universalKappaConstant)
@@ -126,7 +123,7 @@ theorem exists_ancientModelMixedBound_of_seedCollapse (a b : ℕ)
     ∃ C : ℝ, 0 < C ∧ AncientModelMixedBound.{u} a b C :=
   exists_ancientModelMixedBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := I3) jetLocalThreeSpace_finrank hseed hcollapse) hgap
+      (I := I3) finrank_threeSpace_eq_three hseed hcollapse) hgap
 
 theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     (hseed : KLimNormalizedSeedVolumeBound.{u, 0, 0} (I := I3) universalKappaConstant)
@@ -136,7 +133,7 @@ theorem exists_jetLocalBound_of_seedCollapse (a b : ℕ)
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧ JetLocalBound.{u} a b C eta :=
   exists_jetLocalBound_of_harnackCollapse a b
     (kLimHarnackCollapseBound_of_normalizedSeedVolumeBound_and_threeCollapseRadius
-      (I := I3) jetLocalThreeSpace_finrank hseed hcollapse) hgap heta hpb
+      (I := I3) finrank_threeSpace_eq_three hseed hcollapse) hgap heta hpb
 
 theorem highCurvatureDerivativePullback_of_scalar_nonpositive (a b : ℕ) {eta : ℝ}
     (heta : 0 < eta)

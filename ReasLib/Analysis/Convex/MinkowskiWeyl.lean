@@ -188,7 +188,7 @@ private lemma lifted_fourier_stage_rhs_eq_zero
 
 /-- The terminal Fourier–Motzkin stage of the lifted cone system, with its rows enumerated
 and its columns reindexed by the visible coordinates. -/
-@[expose] noncomputable abbrev terminal_lifted_matrix
+noncomputable abbrev terminal_lifted_matrix
     {n k : ℕ} (R : Matrix (Fin n) (Fin k) ℝ) :
     Matrix (Fin (fourier_stage_rows (liftedConeMatrix R) k)) (Fin n) ℝ :=
   let rowEquiv :

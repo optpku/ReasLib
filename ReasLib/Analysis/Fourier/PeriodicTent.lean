@@ -119,7 +119,7 @@ theorem oddCosineSeries_eq_tent_of_mem_Ico {t : ℝ}
       HasSum (fun n : ℕ =>
         if Odd n then 8 / (Real.pi ^ 2 * (n : ℝ) ^ 2) * Real.cos ((n : ℝ) * t) else 0)
         (1 - 2 * |t| / Real.pi) := by
-    convert (hxsum.sub hysum).mul_left (4 / Real.pi ^ 2) using 1 <;> try rfl
+    convert (hxsum.sub hysum).mul_left (4 / Real.pi ^ 2) using 1
     · funext n
       have hcosAbs : Real.cos ((n : ℝ) * |t|) = Real.cos ((n : ℝ) * t) := by
         calc
@@ -131,14 +131,14 @@ theorem oddCosineSeries_eq_tent_of_mem_Ico {t : ℝ}
           Real.cos (2 * Real.pi * n * x) = Real.cos ((n : ℝ) * |t|) := by
             dsimp [x]
             congr 1
-            field_simp [Real.pi_ne_zero] <;> ring
+            field_simp [Real.pi_ne_zero]
           _ = Real.cos ((n : ℝ) * t) := hcosAbs
       have hcosy : Real.cos (2 * Real.pi * n * y) = (-1 : ℝ) ^ n * Real.cos ((n : ℝ) * t) := by
         calc
           Real.cos (2 * Real.pi * n * y) = Real.cos ((n : ℝ) * |t| + n * Real.pi) := by
             dsimp [y, x]
             congr 1
-            field_simp [Real.pi_ne_zero] <;> ring
+            field_simp [Real.pi_ne_zero]
           _ = (-1 : ℝ) ^ n * Real.cos ((n : ℝ) * |t|) := Real.cos_add_nat_mul_pi _ n
           _ = (-1 : ℝ) ^ n * Real.cos ((n : ℝ) * t) := by rw [hcosAbs]
       by_cases hn : Odd n

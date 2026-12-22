@@ -28,16 +28,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientRoundFlowTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance ancientRoundFlowCharted : ChartedSpace H F.M := F.charted
-local instance ancientRoundFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientRoundFlowC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance ancientRoundFlowT2 : T2Space F.M := F.t2
-local instance ancientRoundFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientRoundFlowNonempty : Nonempty F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientEntropyLimitNonempty
 
 theorem ancientKappaSurface_entropy_minimum_and_scalar_constant
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

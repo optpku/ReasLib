@@ -51,7 +51,7 @@ theorem euclideanStandardSimplexClass_generator_iff_puncturedBoundaryClass_gener
           (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1) 2
           euclideanStandardSimplexBoundaryClass.{u}) :=
   (euclideanStandardSimplexClass_generator_iff_isUnit_boundaryClass).trans
-    (isUnit_apply_iff_bijective_zsmul
+    (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt
       (DifferentialGeometry.Topology.integralSphereTopHomologyEquiv 1
         (DifferentialGeometry.Topology.liftedSphereSpace.{u} 1)
         (DifferentialGeometry.Topology.liftedSphereSpace_finrank 1))

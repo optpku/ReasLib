@@ -28,11 +28,11 @@ theorem IsPLCellOn.inter_eq_annulus_of_carrier_ends {M : Type*}
   have hJess : ¬ ∃ D : Set M, IsPLCellOn 2 D J ∧ D ⊆ A := by
     rintro ⟨D, hD, hDA⟩
     exact hT.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD
-      (hDA.trans hAT) hF.ends_nonempty.1 hD.boundary_subset hJcarry
+      (hDA.trans hAT) hF.boundaries_nonempty.1 hD.boundary_subset hJcarry
   have hLess : ¬ ∃ D : Set M, IsPLCellOn 2 D L ∧ D ⊆ A := by
     rintro ⟨D, hD, hDA⟩
     exact hT.not_carriesFundamentalGroupOnto_of_subset_isPLCellOn hD
-      (hDA.trans hAT) hF.ends_nonempty.2 hD.boundary_subset hLcarry
+      (hDA.trans hAT) hF.boundaries_nonempty.2 hD.boundary_subset hLcarry
   obtain ⟨P, u, φ, -, hu, hφ, hφP, hband, hzero, hone, hcert⟩ :=
     hS.exists_annular_band_with_carrier_trace hA hAB hJ hL hJA hLA hJL hJend hLend
       hT hAT hJcarry hLcarry

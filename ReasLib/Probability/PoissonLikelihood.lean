@@ -17,7 +17,7 @@ import Mathlib.Basic.ENNReal.BigOperators
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-import ReasLib.Probability.Likelihood.Poisson
+public import ReasLib.Probability.Likelihood.Poisson
 
 /-!
 # Likelihood for a vector of Poisson counts
@@ -154,12 +154,6 @@ lemma convexOn_coordinateObjective
     _ = α * (x - a * Real.log x) + β * (y - a * Real.log y) := by
       ring
 
-/-- For a positive weight `a`, the scalar Poisson objective `b - a * log b` attains its
-minimum over positive `b` at `b = a`. -/
-lemma coordinateObjective_le_of_pos {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
-    a - a * Real.log a ≤ b - a * Real.log b :=
-  PoissonInverse.poissonTerm_self_le ha hb
-
 /-- When every observed count is positive, each coordinate contribution to the Poisson
 negative log-likelihood at the observed counts is at most its value at any positive rate vector. -/
 lemma coordinateObjective_le_at_observedCount
@@ -171,7 +165,7 @@ lemma coordinateObjective_le_at_observedCount
     exact_mod_cast hposd i
   have hlambdai : 0 < lambda i :=
     (mem_positiveOrthant_iff lambda).1 hlambda i
-  exact coordinateObjective_le_of_pos hdi hlambdai
+  exact PoissonInverse.poissonTerm_self_le hdi hlambdai
 
 /-- The scalar Poisson mass at count `k` is maximized at rate `k` over all nonnegative rates,
 including zero. -/
@@ -197,7 +191,7 @@ private lemma massFactor_le_at_count (k : ℕ) (r : ℝ≥0) :
       have hobjective :
           -(r : ℝ) + (k : ℝ) * Real.log (r : ℝ) ≤
             -(k : ℝ) + (k : ℝ) * Real.log (k : ℝ) := by
-        have hmin := coordinateObjective_le_of_pos hkReal hr
+        have hmin := PoissonInverse.poissonTerm_self_le hkReal hr
         linarith
       have hprod :
           Real.exp (-(r : ℝ)) * (r : ℝ) ^ k ≤

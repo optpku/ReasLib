@@ -34,7 +34,6 @@ variable {A B ι σ : Type u} [CommRing A] [CommRing B] [Algebra A B]
 noncomputable section
 
 /-- The module of syzygies among the chosen relations `f_t`. -/
-@[expose]
 abbrev Rel (P : Presentation A B ι σ) : Submodule P.Ring (σ →₀ P.Ring) :=
   LinearMap.ker (Finsupp.linearCombination P.Ring P.relation)
 
@@ -47,15 +46,12 @@ inductive Vars (P : Presentation A B ι σ) : Type u where
   | w (t t' : σ) : Vars P
 
 /-- The degree-zero polynomial algebra `P0 = A[u_i]`. -/
-@[expose]
 abbrev term0 (P : Presentation A B ι σ) := P.Ring
 
 /-- The degree-one polynomial algebra `P1 = A[u_i, x_t]`. -/
-@[expose]
 abbrev term1 (P : Presentation A B ι σ) := MvPolynomial (ι ⊕ σ) A
 
 /-- The degree-two polynomial algebra `P2 = A[u_i, y_t, z_t, v_r, w_{t,t'}]`. -/
-@[expose]
 abbrev term2 (P : Presentation A B ι σ) := MvPolynomial (Vars P) A
 
 /-- The generator `x_t` of `P1`. -/

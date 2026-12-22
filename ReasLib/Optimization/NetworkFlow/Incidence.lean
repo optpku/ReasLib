@@ -40,13 +40,13 @@ outgoing sum at each vertex, with loops contributing to both sums. -/
 theorem digraphIncidence_mulVec_apply
     {V A : Type} {R : Type*} [Fintype A] [Ring R]
     (tail head : A → V) (x : A → R) (v : V) :
-    (digraph_incidence_matrix R tail head *ᵥ x) v = incoming head x v - outgoing tail x v := by
+    (digraph_incidence_matrix R tail head *ᵥ x) v = flowAt head x v - flowAt tail x v := by
   classical
-  have hhead : (∑ e, if v = head e then x e else 0) = incoming head x v := by
-    rw [incoming_def, incomingArcs, Finset.sum_filter]
+  have hhead : (∑ e, if v = head e then x e else 0) = flowAt head x v := by
+    rw [flowAt_def, arcsAt, Finset.sum_filter]
     simp only [eq_comm]
-  have htail : (∑ e, if v = tail e then x e else 0) = outgoing tail x v := by
-    rw [outgoing_def, outgoingArcs, Finset.sum_filter]
+  have htail : (∑ e, if v = tail e then x e else 0) = flowAt tail x v := by
+    rw [flowAt_def, arcsAt, Finset.sum_filter]
     simp only [eq_comm]
   calc
     (digraph_incidence_matrix R tail head *ᵥ x) v =
@@ -55,7 +55,7 @@ theorem digraphIncidence_mulVec_apply
       apply Finset.sum_congr rfl
       intro e _
       simp only [digraph_incidence_matrix, sub_mul, ite_mul, one_mul, zero_mul]
-    _ = incoming head x v - outgoing tail x v := by
+    _ = flowAt head x v - flowAt tail x v := by
       rw [Finset.sum_sub_distrib, hhead, htail]
 
 

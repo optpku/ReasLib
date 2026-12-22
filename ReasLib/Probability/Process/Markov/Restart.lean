@@ -155,6 +155,7 @@ time `n`. -/
 private def tailNoHit (Y : ℕ → Ω → E) (y : E) (n : ℕ) : Set Ω :=
   ⋂ M : ℕ, noHitHorizon Y y n M
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- Membership in the tail no-hit event is equivalent to avoiding `y`
 at every strictly positive time after the reference time. -/
 private lemma mem_tailNoHit_iff
@@ -166,10 +167,10 @@ private lemma mem_tailNoHit_iff
     exact hM m hm le_rfl
   · intro hω
     refine Set.mem_iInter.mpr ?_
-    intro M
-    intro m hm hmM
+    intro M m hm hmM
     exact hω m hm
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The future-hit event after time `n` is the complement of the tail
 no-hit event. -/
 private lemma tailNoHit_compl_eq_futureHitEvent
@@ -186,6 +187,7 @@ private lemma tailNoHit_compl_eq_futureHitEvent
   · rintro ⟨m, hm, hmy⟩ htail
     exact (mem_tailNoHit_iff Y y n ω).1 htail m hm hmy
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- From time `0`, never hitting `y` again is the complement of the
 usual positive-time ever-hit event. -/
 private lemma tailNoHit_zero_eq_compl_everHitsEvent
@@ -227,6 +229,7 @@ private lemma measurableSet_futurePrefixEvent
   change MeasurableSet ((X (n + (i : ℕ))) ⁻¹' ({f i} : Set E))
   exact (hReal.measurable_process (n + (i : ℕ))) (MeasurableSet.singleton (f i))
 
+omit [MeasurableSpace Ω] in
 /-- A finite future-prefix event is measurable with respect to the
 history sigma-algebra at its terminal time. -/
 private lemma measurableSet_futurePrefixEvent_generated
@@ -272,6 +275,7 @@ private lemma measurableSet_tailNoHit
   refine MeasurableSet.iInter fun M ↦ ?_
   exact measurableSet_noHitHorizon (κ := κ) (P := P) (X := X) (y := y) n M
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- At horizon `0`, a finite future-prefix event is just a singleton
 state event at the reference time. -/
 private lemma futurePrefixEvent_zero_eq_stateEvent
@@ -280,6 +284,7 @@ private lemma futurePrefixEvent_zero_eq_stateEvent
   ext ω
   simp [futurePrefixEvent]
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- A longer exact future-prefix event splits into its shorter prefix
 and the terminal one-step event. -/
 private lemma futurePrefixEvent_succ_eq
@@ -302,6 +307,7 @@ private lemma futurePrefixEvent_succ_eq
     · obtain ⟨j, rfl⟩ := Fin.eq_castSucc_of_ne_last hi
       simpa [futurePrefixEvent] using hωPrefix j
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- An exact future-prefix event determines the terminal state at its
 last indexed time. -/
 private lemma futurePrefixEvent_terminal_subset
@@ -310,6 +316,7 @@ private lemma futurePrefixEvent_terminal_subset
   intro ω hω
   simpa [futurePrefixEvent] using hω (Fin.last M)
 
+omit [MeasurableSingletonClass E] in
 /-- Under the restricted law on a history event at time `n`, the
 successor future tuple splits into its prefix tuple and one final step from the last prefix state.
 -/
@@ -444,7 +451,7 @@ private lemma restrictMap_futureTupleSucc_eq_compProd
         ∫ ω, ((κ 1) (X (n + m) ω)).real C ∂((μ.restrict A).restrict prefixEvent) =
           ∫ ω in histEvent, ((κ 1) (X (n + m) ω)).real C ∂μ
       rw [Measure.restrict_restrict hprefixEventMeas]
-      simp [μ, histEvent, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm]
+      simp [μ, histEvent, Set.inter_comm]
     have hproductRect :
         productSplitMeasure.real (B ×ˢ C) =
           ∫ z in B, (stepKernel z).real C ∂prefixMeasure := by
@@ -491,7 +498,7 @@ private lemma restrictMap_futureTupleSucc_eq_compProd
               rw [MeasureTheory.measureReal_restrict_apply (μ := μ) (s := A)
                 (t := prefixEvent ∩ lastEvent) hsplitEventMeas]
         _ = μ.real (histEvent ∩ lastEvent) := by
-              simp [histEvent, Set.inter_assoc, Set.inter_left_comm, Set.inter_comm]
+              simp [histEvent, Set.inter_left_comm, Set.inter_comm]
         _ = ∫ ω in histEvent, ((κ 1) (X (n + m) ω)).real C ∂μ := hrect
         _ = ∫ z in B, (stepKernel z).real C ∂prefixMeasure := hpush.symm
     have hrectMeas :
@@ -519,6 +526,7 @@ private lemma restrictMap_futureTupleSucc_eq_compProd
   simpa [μ, μA, prefixTuple, splitTuple, prefixMeasure, stepKernel,
     realizedSplitMeasure, productSplitMeasure] using hsplit
 
+omit [MeasurableSingletonClass E] in
 /-- If a history event at time `n` already pins the present state to
 `y`, then the restricted present-state law is the Dirac mass at `y` scaled by the history-event
 mass. -/
@@ -597,7 +605,8 @@ theorem map_restrict_futureTuple_eq_smul
         rw [Measure.map_map (show Measurable constantTuple by fun_prop) (hReal.measurable_process n)]
         congr 1
         funext ω i
-        fin_cases i <;> simp [constantTuple, tupleN, Function.comp_apply]
+        fin_cases i
+        simp [constantTuple, tupleN, Function.comp_apply]
       have htuple0 :
           (μy.map (X 0)).map constantTuple = μy.map tuple0 := by
         -- Proof comment: the time-zero singleton tuple is the present-state map at time `0`
@@ -605,7 +614,8 @@ theorem map_restrict_futureTuple_eq_smul
         rw [Measure.map_map (show Measurable constantTuple by fun_prop) (hReal.measurable_process 0)]
         congr 1
         funext ω i
-        fin_cases i <;> simp [constantTuple, tuple0, Function.comp_apply]
+        fin_cases i
+        simp [constantTuple, tuple0, Function.comp_apply]
       have hinitTuple : μy.map tuple0 = Measure.dirac (constantTuple y) := by
         -- Proof comment: under `P y`, the time-zero state is deterministically `y`, so the full
         -- length-one tuple is the Dirac mass at the constant singleton tuple.
@@ -827,8 +837,9 @@ private lemma measurableSet_noHitBlock
   · simpa [positiveCoord, hi] using
       (((measurable_pi_apply i) (MeasurableSet.singleton y)).compl :
         MeasurableSet (((fun f : Fin (M + 1) → E ↦ f i) ⁻¹' ({y} : Set E))ᶜ))
-  · simpa [positiveCoord, hi]
+  · simp [positiveCoord, hi]
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [MeasurableSingletonClass E] in
 /-- The finite-horizon no-hit event is exactly the preimage of the
 tuple-space no-hit block under the corresponding future tuple map. -/
 private lemma noHitHorizon_eq_futureTuple_preimage
@@ -837,11 +848,9 @@ private lemma noHitHorizon_eq_futureTuple_preimage
       {ω | (fun i : Fin (M + 1) ↦ Y (n + (i : ℕ)) ω) ∈ noHitBlock y M} := by
   ext ω
   constructor
-  · intro hω
-    intro i hi
+  · intro hω i hi
     exact hω i hi (Nat.le_of_lt_succ i.2)
-  · intro hω
-    intro m hm hmM
+  · intro hω m hm hmM
     exact hω ⟨m, Nat.lt_succ_of_le hmM⟩ hm
 
 /-- Once a history event pins down the state at time `n`, intersecting
@@ -862,8 +871,7 @@ private lemma measure_inter_prefix_futurePrefixEvent_eq_mul
         futurePrefixEvent X n f := by
     ext ω
     constructor
-    · intro hω
-      intro i
+    · intro hω i
       simpa [hω] using congrFun hω i
     · intro hω
       funext i
@@ -873,8 +881,7 @@ private lemma measure_inter_prefix_futurePrefixEvent_eq_mul
         futurePrefixEvent X 0 f := by
     ext ω
     constructor
-    · intro hω
-      intro i
+    · intro hω i
       simpa [Nat.zero_add, hω] using congrFun hω i
     · intro hω
       funext i
@@ -937,14 +944,12 @@ private lemma measure_inter_prefix_tailNoHit_eq_mul
       exact (Set.mem_iInter.1 hω M).2
   have hleft_antitone : Antitone (fun M : ℕ ↦ A ∩ noHitHorizon X z n M) := by
     -- Proof comment: enlarging the horizon only strengthens the no-hit requirement.
-    intro M N hMN
-    intro ω hω
+    intro M N hMN ω hω
     refine ⟨hω.1, ?_⟩
     exact fun m hm hmM ↦ hω.2 m hm (hmM.trans hMN)
   have hright_antitone : Antitone (fun M : ℕ ↦ noHitHorizon X z 0 M) := by
     -- Proof comment: the same monotonicity holds at time `0` for the restarted chain from `y`.
-    intro M N hMN
-    intro ω hω m hm hmM
+    intro M N hMN ω hω m hm hmM
     exact hω m hm (hmM.trans hMN)
   have hleft_tendsto :
       Filter.Tendsto (fun M ↦ μx (A ∩ noHitHorizon X z n M)) Filter.atTop

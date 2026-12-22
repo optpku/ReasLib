@@ -402,16 +402,11 @@ lemma leftScaledComparison_residualGapLowerBound
       have hsum_const :
           Finset.sum (Finset.Icc (m + 1) k) (fun _ ↦ gainδ * σ ^ 2) =
             (((Finset.Icc (m + 1) k).card : ℕ) : ℝ) * (gainδ * σ ^ 2) := by
-        simpa [nsmul_eq_mul] using
-          (Finset.sum_eq_card_nsmul
-            (s := Finset.Icc (m + 1) k)
-            (f := fun _ : ℕ ↦ gainδ * σ ^ 2)
-            (b := gainδ * σ ^ 2)
-            (fun _ _ ↦ rfl))
+        simp [nsmul_eq_mul]
       have hcard_nat : (Finset.Icc (m + 1) k).card = k + 1 - (m + 1) := by
         simp
       rw [hsum_const, hcard_nat]
-      simp [hcard, gainδ, mul_assoc, mul_comm, mul_left_comm]
+      simp [gainδ, mul_assoc, mul_comm]
     have hscaled :
         Finset.sum (Finset.Icc (m + 1) k) (fun j ↦ (n : ℝ) ^ 2 * stepTerm j) =
           (n : ℝ) ^ 2 * Finset.sum (Finset.Icc (m + 1) k) stepTerm := by
@@ -655,16 +650,11 @@ private lemma leftScaledComparison_initialTailUpperBound_eventually
     have hsum_const :
         Finset.sum (Finset.Icc (k + 1) β) (fun _ ↦ C * σ ^ 2) =
           (((Finset.Icc (k + 1) β).card : ℕ) : ℝ) * (C * σ ^ 2) := by
-      simpa [nsmul_eq_mul] using
-        (Finset.sum_eq_card_nsmul
-          (s := Finset.Icc (k + 1) β)
-          (f := fun _ : ℕ ↦ C * σ ^ 2)
-          (b := C * σ ^ 2)
-          (fun _ _ ↦ rfl))
+      simp [nsmul_eq_mul]
     have hcard_nat : (Finset.Icc (k + 1) β).card = β + 1 - (k + 1) := by
       simp
     rw [hsum_const, hcard_nat]
-    simp [hcard, mul_assoc, mul_left_comm, mul_comm]
+    simp [mul_assoc, mul_comm]
   -- Sum the pointwise comparison term over the whole buffered window.
   calc
     (n : ℝ) *

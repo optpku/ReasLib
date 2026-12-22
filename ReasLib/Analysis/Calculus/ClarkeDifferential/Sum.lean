@@ -8,7 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
-import ReasLib.Analysis.LocallyConvex.WeakDual
+import ReasLib.Analysis.LocallyConvex.WeakDualSeparation
 public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Tactic.Linarith
@@ -119,7 +119,7 @@ theorem clarkeDifferential_finsetSum_subset
     intro t hts
     induction t using Finset.induction_on with
     | empty =>
-        simpa using isCompact_singleton (0 : WeakDual ℝ E)
+        simp
     | @insert i t hi ht =>
         have his : i ∈ s := hts (by simp)
         have htts : t ⊆ s := by
@@ -136,7 +136,7 @@ theorem clarkeDifferential_finsetSum_subset
     simpa [S] using h_compact_sum s (by intro i hi; exact hi)
   have h_closed : IsClosed S := h_compact.isClosed
   have hξ_image : StrongDual.toWeakDual ξ ∈ S := by
-    rw [WeakDual.mem_closedConvex_iff_eval_le h_conv h_closed]
+    rw [WeakDual.mem_closedConvex_iff_eval h_conv h_closed]
     intro d
     obtain ⟨η, hηS, hηeval⟩ :=
       exists_mem_toWeakDual_image_finsetSum_clarkeDifferential_eval_eq s f x d h_local
@@ -156,7 +156,7 @@ theorem clarkeDifferential_finsetSum_subset
       (StrongDual.toWeakDual ξ) d = ξ d := by rfl
       _ ≤ clarkeDirectionalDerivReal (fun y ↦ s.sum fun i ↦ f i y) x d := hξ_support
       _ ≤ s.sum (fun i ↦ clarkeDirectionalDerivReal (f i) x d) := by
-          exact clarkeDirectionalDerivReal_finsetSum_le_sum s f x d h_local
+          exact clarkeDirectionalDerivReal_finsetSum_le_of_locallyLipschitzAt s f x d h_local
       _ = η d := hηeval.symm
   rcases (Set.mem_finsetSum (t := s)
       (f := fun i ↦ StrongDual.toWeakDual '' (∂ᶜ (f i)) x)

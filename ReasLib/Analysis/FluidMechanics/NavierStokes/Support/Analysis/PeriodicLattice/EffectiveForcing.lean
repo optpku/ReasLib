@@ -29,11 +29,11 @@ theorem tensor_base {F : Input → ScalarField} {B : Input → ℝ → ℝ → �
     (hb : Effective (fun p : ValidInput × BiPoint => biValue (B p.1.1) p.2))
     (hh : Effective (fun z : ℚ => h z))
     (heq : ∀ d t x, F d t (torusMk x) = h (x 2) * B d t (x 1)) :
-    Effective (fun p : ValidInput × RationalPoint => fieldValue (F p.1.1) p.2) := by
-  have ha : Computable (fun p : ValidInput × RationalPoint => (p.1,p.2.1,p.2.2 1)) :=
+    Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (F p.1.1) p.2) := by
+  have ha : Computable (fun p : ValidInput × RationalSpaceTime => (p.1,p.2.1,p.2.2 1)) :=
     (Primrec.fst.pair ((Primrec.fst.comp Primrec.snd).pair
       (Primrec.fin_app.comp (Primrec.snd.comp Primrec.snd) (Primrec.const 1)))).to_comp
-  have hz : Computable (fun p : ValidInput × RationalPoint => p.2.2 2) :=
+  have hz : Computable (fun p : ValidInput × RationalSpaceTime => p.2.2 2) :=
     (Primrec.fin_app.comp (Primrec.snd.comp Primrec.snd) (Primrec.const 2)).to_comp
   exact ((hh.comp hz).mul (hb.comp ha)).congr (fun p => by
     dsimp only [fieldValue,biValue]
@@ -60,8 +60,8 @@ theorem velocity_effective : ComponentsEffective FluidLift.velocity := by
   · exact tensor_base (F := fun d t q => FluidLift.velocity d t q 1) b_base slope_effective (fun d t x => by simp)
   · exact tensor_base (F := fun d t q => FluidLift.velocity d t q 2) (h := fun z => -FluidLift.eta z) bdy_base eta_effective.neg (fun d t x => by simp)
 
-theorem potential_effective : Effective (fun p : ValidInput × RationalPoint => fieldValue (FluidLift.potential p.1.1) p.2) := by
-  have hbase : Effective (fun p : ValidInput × RationalPoint =>
+theorem potential_effective : Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (FluidLift.potential p.1.1) p.2) := by
+  have hbase : Effective (fun p : ValidInput × RationalSpaceTime =>
       fieldValue (PeriodicInverse.horizontal (FluidLift.pressureBase p.1.1) (FluidLift.pressureBase_periodic p.1.1)) p.2) :=
     tensor_base (F := fun d => PeriodicInverse.horizontal (FluidLift.pressureBase d) (FluidLift.pressureBase_periodic d)) (h := fun _ => 1) pressureBase_base (by simpa only [Rat.cast_one] using (constant (A := ℚ) 1)) (fun d t x => by simp)
   exact hbase.add (tensor_base pressureMode_base doubleSlope_effective FluidLift.pressureOsc_cover)
@@ -81,7 +81,7 @@ theorem ComponentsEffective.transport {F : Input → VectorField} (hf : Componen
       simp only [advection,Fin.sum_univ_three,PiLp.add_apply,PiLp.smul_apply,smul_eq_mul,coordD])
 
 theorem ComponentsEffective.gradient {F : Input → ScalarField}
-    (hf : Effective (fun p : ValidInput × RationalPoint => fieldValue (F p.1.1) p.2))
+    (hf : Effective (fun p : ValidInput × RationalSpaceTime => fieldValue (F p.1.1) p.2))
     (hF : FieldCertificate F) : ComponentsEffective (fun d => gradient (F d)) :=
   fun i => field_diff hF hf (some i)
 
@@ -99,8 +99,8 @@ open RecursiveArithmetic
 
 theorem accuracy_as_inv (n : ℕ) : accuracy n = ((2:ℝ)^n)⁻¹ := by simp [accuracy,zpow_neg]
 
-theorem accuracy_le_error (n : ℕ) : accuracy n ≤ error n := by
-  rw [accuracy_as_inv,error,one_div]
+theorem accuracy_le_error (n : ℕ) : accuracy n ≤ Real.invSucc n := by
+  rw [accuracy_as_inv,Real.invSucc,one_div]
   apply inv_le_inv₀ (by positivity) (by positivity) |>.mpr
   exact_mod_cast Nat.succ_le_of_lt (Nat.lt_two_pow_self (n := n))
 
@@ -169,7 +169,7 @@ theorem field_distance {F : Field A} (hF : ContDiff ℝ ∞ (lifted F))
     _ = _ := by ring
 
 theorem fieldWord_nearby {F : Input → Field A} (hF : FieldCertificate F)
-    (d : ValidInput) (w : List (Option (Fin 3))) (a : RationalPoint)
+    (d : ValidInput) (w : List (Option (Fin 3))) (a : RationalSpaceTime)
     {δ t : ℝ} (ht : 0 ≤ t) (x : Space)
     (hΔt : |t-(a.1:ℝ)| ≤ δ) (hΔx : ∀ i, |x i-(a.2 i:ℝ)| ≤ δ) :
     ‖fieldWord w (F d.1) t (torusMk x) - fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2))‖ ≤
@@ -182,24 +182,24 @@ theorem fieldWord_nearby {F : Input → Field A} (hF : FieldCertificate F)
 end Distance
 
 theorem word_evaluator {F : Input → VectorField} (hF : FieldCertificate F) (hf : ComponentsEffective F) :
-    ∃ Q : (ValidInput × List (Option (Fin 3)) × RationalPoint) × ℕ → Fin 3 → ℚ,
+    ∃ Q : (ValidInput × List (Option (Fin 3)) × RationalSpaceTime) × ℕ → Fin 3 → ℚ,
       Computable Q ∧ ∀ (d : ValidInput) w a n,
-        ‖fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (Q ((d,w,a),n))‖ ≤ 3*error n := by
+        ‖fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (Q ((d,w,a),n))‖ ≤ 3*Real.invSucc n := by
   have he (i : Fin 3) := field_words (hF.component i) (hf i)
   choose q hq bq using he
-  let Q : (ValidInput × List (Option (Fin 3)) × RationalPoint) × ℕ → Fin 3 → ℚ := fun an i => q i an
+  let Q : (ValidInput × List (Option (Fin 3)) × RationalSpaceTime) × ℕ → Fin 3 → ℚ := fun an i => q i an
   have hQ : Computable Q := (Primrec.vector_get'.to_comp.comp (Computable.vector_ofFn hq)).of_eq (fun an => by
     funext i
     simp only [List.Vector.get_ofFn]
     rfl)
   refine ⟨Q,hQ,fun d w a n => ?_⟩
   have hcoord (i : Fin 3) :
-      ‖(fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (Q ((d,w,a),n))) i‖ ≤ error n := by
-    change |fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) i - (q i ((d,w,a),n):ℝ)| ≤ error n
+      ‖(fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (Q ((d,w,a),n))) i‖ ≤ Real.invSucc n := by
+    change |fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) i - (q i ((d,w,a),n):ℝ)| ≤ Real.invSucc n
     simpa only [fieldValue,fieldWord_component (hF.smooth d.1)] using bq i (d,w,a) n
   calc
     _ ≤ ∑ i : Fin 3, ‖(fieldWord w (F d.1) (time a.1) (torusMk (rationalVector a.2)) - rationalVector (Q ((d,w,a),n))) i‖ := norm_le_sum_components _
-    _ ≤ ∑ _i : Fin 3, error n := Finset.sum_le_sum (fun i _ => hcoord i)
+    _ ≤ ∑ _i : Fin 3, Real.invSucc n := Finset.sum_le_sum (fun i _ => hcoord i)
     _ = _ := by simp
 
 end EffectiveFields
@@ -210,8 +210,8 @@ theorem accuracy_pos (n : ℕ) : 0 < accuracy n := by unfold accuracy; positivit
 theorem accuracy_add (n k : ℕ) : accuracy (n+k) = accuracy n * accuracy k := by
   simp only [accuracy_as_inv,pow_add,mul_inv]
 
-theorem error_pow (n : ℕ) : error (2^n) ≤ accuracy n := by
-  rw [error,accuracy_as_inv,one_div]
+theorem error_pow (n : ℕ) : Real.invSucc (2^n) ≤ accuracy n := by
+  rw [Real.invSucc,accuracy_as_inv,one_div]
   apply (inv_le_inv₀ (by positivity) (by positivity)).mpr
   simp only [Nat.cast_pow,Nat.cast_ofNat]
   linarith
@@ -223,7 +223,7 @@ theorem accuracy_budget (K : ℕ) : (K:ℝ)*accuracy K ≤ 1 := by
   exact_mod_cast (Nat.lt_two_pow_self (n := K)).le
 
 theorem evaluation_tolerance (n K : ℕ) :
-    4*(K:ℝ)*accuracy (n+K+6) + 3*error (2^(n+6)) ≤ accuracy n := by
+    4*(K:ℝ)*accuracy (n+K+6) + 3*Real.invSucc (2^(n+6)) ≤ accuracy n := by
   have he : accuracy 6 = 1/64 := by norm_num [accuracy]
   have hK := mul_le_mul_of_nonneg_left (accuracy_budget K) (accuracy_pos n).le
   have hp : 0 < accuracy n := accuracy_pos n

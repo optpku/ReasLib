@@ -51,7 +51,7 @@ variable {S : Scheme.{u}} (X : Over S) (U : X.left.Opens) (s : Γ(X.left, U)ˣ)
 
 /-- The affine-line morphism whose coordinate is the section `s` on `U`. -/
 noncomputable def affineMap :
-    U.toScheme ⟶ ProjectiveLine.affineLine (ULift.{u} ℤ) :=
+    U.toScheme ⟶ Scheme.affineSpaceOfRing 1 (ULift.{u} ℤ) :=
   AffineSpace.homOfVector (specULiftZIsTerminal.from U.toScheme)
     (fun _ ↦ U.topIso.inv (s : Γ(X.left, U)))
 

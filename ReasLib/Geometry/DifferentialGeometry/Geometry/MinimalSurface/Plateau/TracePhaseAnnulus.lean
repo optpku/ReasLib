@@ -24,13 +24,7 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-private theorem periodic_lift_continuous {f : ℝ → ℝ}
-    (hf : Function.Periodic f 1) (hc : Continuous f) : Continuous hf.lift := by
-  apply isQuotientMap_quotient_mk'.continuous_iff.mpr
-  change Continuous (fun x : ℝ => hf.lift (x : loopCircle))
-  simpa only [Function.Periodic.lift_coe] using hc
-
-private theorem periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
+protected theorem Internal.periodic_smooth_lift_lipschitz {f : ℝ → ℝ}
     (hf : ContDiff ℝ ∞ f) (hp : Function.Periodic f 1) :
     ∃ L : ℝ≥0, LipschitzWith L hp.lift := by
   have hderiv := hf.continuous_deriv (by simp)
@@ -94,7 +88,7 @@ theorem IsSmoothPositiveCircleMap.exists_lipschitz_displacement {σ : C(loopCirc
   refine ⟨hper.lift, ?_, ?_⟩
   · intro t
     exact hper.lift_coe t
-  · exact periodic_smooth_lift_lipschitz (hψ.sub contDiff_id) hper
+  · exact Internal.periodic_smooth_lift_lipschitz (hψ.sub contDiff_id) hper
 
 omit [FiniteDimensional ℝ E] in
 theorem riemannianAreaDensity_phaseLift_eq_zero
@@ -161,7 +155,6 @@ omit [FiniteDimensional ℝ E] [TopologicalSpace M] in
 theorem tracePhaseAnnulus_one {γ : loopCircle → M} {δ : loopCircle → ℝ} (θ : loopCircle) :
     tracePhaseAnnulus γ δ (1, θ) = γ θ := by
   simp [tracePhaseAnnulus]
-
 
 def tracePhaseAnnulusStrip (γ : loopCircle → M) (δ : loopCircle → ℝ) (p : ℝ × loopCircle) : M :=
   tracePhaseAnnulus γ δ (projIcc 0 1 zero_le_one p.1, p.2)
@@ -398,6 +391,5 @@ theorem exists_spanningDiskCompetitor_of_tracePhase_lipschitz [T3Space M]
     attachDiskAnnulus_area g hUlip hHlipC hglue,
     cylinderArea_tracePhaseAnnulusStrip_eq_zero g hγ hψ hδ]
   simp [riemannianDiskArea, U]
-
 
 end DifferentialGeometry.Geometry

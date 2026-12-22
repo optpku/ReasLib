@@ -119,12 +119,6 @@ theorem oddReference_def :
   -- Read the prescribed odd reference coordinates.
   rfl
 
-/-- The limiting-cycle angle is positive. -/
-private lemma baseAnglePos : 0 < baseAngle := by
-  -- The prescribed angle is a positive multiple of π.
-  rw [baseAngle_def]
-  positivity
-
 /-- All rational-family factors
 are positive throughout the closed parameter interval. -/
 private lemma parameterClosureBounds (ν : ℝ)
@@ -134,10 +128,10 @@ private lemma parameterClosureBounds (ν : ℝ)
   -- The endpoint inequalities keep ν away from each denominator zero.
   rcases hν with ⟨hlo, hhi⟩
   refine ⟨?_, ?_, ?_, ?_⟩
-  · linarith [baseAnglePos]
-  · linarith [baseAnglePos]
-  · linarith [baseAnglePos]
-  · linarith [baseAnglePos]
+  · linarith [AngularGeometry.baseAngle_pos]
+  · linarith [AngularGeometry.baseAngle_pos]
+  · linarith [AngularGeometry.baseAngle_pos]
+  · linarith [AngularGeometry.baseAngle_pos]
 
 /-- The rational-family factors
 are positive on the selected open parameter interval. -/
@@ -181,7 +175,7 @@ theorem kZero_eq :
     kZero = 1 / (2 * baseAngle ^ 2) := by
   -- Evaluate the explicit rational normalization at the base angle.
   rw [kZero_def, cycleK_def]
-  field_simp [baseAnglePos.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne']
   all_goals ring
 
 /-- Away from its poles,
@@ -219,17 +213,17 @@ theorem hasDerivAt_cycleK_baseAngle :
     HasDerivAt cycleK (3 / (4 * baseAngle ^ 3)) baseAngle := by
   -- Specialize the quotient derivative and normalize its coefficient.
   have hleft : 2 * baseAngle - baseAngle ≠ 0 := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hright : baseAngle + baseAngle ≠ 0 := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hd := (hasStrictDerivAt_cycleK_of_ne baseAngle
-    baseAnglePos.ne' hleft hright).hasDerivAt
+    AngularGeometry.baseAngle_pos.ne' hleft hright).hasDerivAt
   have hvalue :
       (2 * baseAngle ^ 3 + 2 * baseAngle ^ 2 * baseAngle -
         5 * baseAngle * baseAngle ^ 2 + 4 * baseAngle ^ 3) /
         (baseAngle * (2 * baseAngle - baseAngle) *
           (baseAngle + baseAngle)) ^ 2 = 3 / (4 * baseAngle ^ 3) := by
-    field_simp [baseAnglePos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
     all_goals ring
   exact hd.congr_deriv hvalue
 
@@ -239,18 +233,18 @@ theorem hasStrictDerivAt_cycleK_baseAngle :
     HasStrictDerivAt cycleK (3 / (4 * baseAngle ^ 3)) baseAngle := by
   -- The rational derivative is strict; uniqueness identifies its coefficient.
   have hleft : 2 * baseAngle - baseAngle ≠ 0 := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hright : baseAngle + baseAngle ≠ 0 := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hd := hasStrictDerivAt_cycleK_of_ne baseAngle
-    baseAnglePos.ne' hleft hright
+    AngularGeometry.baseAngle_pos.ne' hleft hright
   exact hd.congr_deriv (hd.hasDerivAt.unique hasDerivAt_cycleK_baseAngle)
 
 /-- The derivative coefficient of `cycleK` at `baseAngle` is positive. -/
 theorem cycleK_derivCoefficient_pos :
     0 < 3 / (4 * baseAngle ^ 3) := by
   -- The base angle and all powers in the derivative denominator are positive.
-  have ha := baseAnglePos
+  have ha := AngularGeometry.baseAngle_pos
   positivity
 
 /-- The selected parameter interval is a neighborhood of `baseAngle`. -/
@@ -259,9 +253,9 @@ theorem parameterSet_mem_nhds :
   -- The base angle lies strictly between the chosen endpoints.
   rw [parameterSet_def]
   have hleft : 3 * baseAngle / 4 < baseAngle := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   have hright : baseAngle < 5 * baseAngle / 4 := by
-    linarith [baseAnglePos]
+    linarith [AngularGeometry.baseAngle_pos]
   exact Ioo_mem_nhds hleft hright
 
 /-- `cycleK` is continuous
@@ -297,7 +291,7 @@ private lemma cycleKStrictMonoOnParameterClosure :
         4 * (ν - 3 * baseAngle / 4) ^ 3 := by
     ring
   rw [hpoly]
-  have ha := baseAnglePos
+  have ha := AngularGeometry.baseAngle_pos
   apply div_pos
   · positivity
   · exact sq_pos_of_pos (mul_pos (mul_pos hb.1 hb.2.1) hb.2.2.1)
@@ -457,8 +451,8 @@ theorem inverseParameter_kZero :
   have hbase : baseAngle ∈ parameterSet := by
     rw [parameterSet_def]
     constructor
-    · linarith [baseAnglePos]
-    · linarith [baseAnglePos]
+    · linarith [AngularGeometry.baseAngle_pos]
+    · linarith [AngularGeometry.baseAngle_pos]
   exact inverseParameter_invOn.1 hbase
 
 /-- At `kZero`, the selected `cycleZ` coordinate equals `baseAngle`. -/
@@ -466,14 +460,14 @@ theorem cycleZ_inverseParameter_kZero :
     cycleZ (inverseParameter kZero) = baseAngle := by
   -- At the reference parameter the rational z coordinate reduces to a.
   rw [inverseParameter_kZero, cycleZ_def]
-  field_simp [baseAnglePos.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne']
 
 /-- At `kZero`, the selected `cycleW` coordinate equals `2 * baseAngle`. -/
 theorem cycleW_inverseParameter_kZero :
     cycleW (inverseParameter kZero) = 2 * baseAngle := by
   -- At the reference parameter the rational w coordinate reduces to 2a.
   rw [inverseParameter_kZero, cycleW_def]
-  field_simp [baseAnglePos.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne']
   all_goals ring
 
 /-- The even state at `kZero` is `evenReference`. -/
@@ -483,9 +477,9 @@ theorem evenState_kZero :
   rw [evenState_apply, cycleW_inverseParameter_kZero, evenReference_def]
   refine Prod.ext rfl (Prod.ext ?_ ?_)
   · rw [kZero_eq]
-    field_simp [baseAnglePos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
   · rw [kZero_eq]
-    field_simp [baseAnglePos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
     all_goals ring
 
 /-- The odd state at `kZero` is `oddReference`. -/
@@ -495,9 +489,9 @@ theorem oddState_kZero :
   rw [oddState_apply, cycleZ_inverseParameter_kZero, oddReference_def]
   refine Prod.ext rfl (Prod.ext ?_ ?_)
   · rw [kZero_eq]
-    field_simp [baseAnglePos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
   · rw [kZero_eq]
-    field_simp [baseAnglePos.ne']
+    field_simp [AngularGeometry.baseAngle_pos.ne']
     all_goals ring
 
 /-- The slope of `evenReference` is `3 * baseAngle`. -/
@@ -506,7 +500,7 @@ theorem slope_evenReference :
   -- Evaluate the quotient of the two explicit even reference coordinates.
   rw [Normalized.slope_def, evenReference_def]
   dsimp only
-  field_simp [baseAnglePos.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne']
 
 /-- The slope of `oddReference` is `3 * baseAngle`. -/
 theorem slope_oddReference :
@@ -514,6 +508,6 @@ theorem slope_oddReference :
   -- Evaluate the quotient of the two explicit odd reference coordinates.
   rw [Normalized.slope_def, oddReference_def]
   dsimp only
-  field_simp [baseAnglePos.ne']
+  field_simp [AngularGeometry.baseAngle_pos.ne']
 
 end DFP.Polar.TwoCycle

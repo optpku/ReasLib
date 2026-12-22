@@ -43,11 +43,7 @@ class IsUniversalFirstOrder {X : Scheme.{u}} (T : Thickening.Over X) : Prop wher
 
 namespace IsUniversalFirstOrder
 
-/-- A universal first-order thickening has a first-order defining morphism. -/
-instance instIsFirstOrderThickening {X : Scheme.{u}} (T : Thickening.Over X)
-    [hT : IsUniversalFirstOrder T] :
-    IsFirstOrderThickening ((CategoryTheory.Over.forget X).map T.hom) :=
-  hT.isFirstOrder
+attribute [instance] AlgebraicGeometry.Thickening.IsUniversalFirstOrder.isFirstOrder
 
 /-- The chosen extension of a map on the closed part to a morphism of universal
 first-order thickenings. -/

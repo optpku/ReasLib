@@ -49,10 +49,10 @@ private theorem finiteDiscreteSheafHasColimit (n : ℕ)
     (D : Discrete (Fin n) ⥤ Sheaf (topology X) (ModuleCat.{w} Λ)) :
     HasColimit D := by
   -- Local instance justification (search instability): Pin canonical additive-group colimits for this finite shape before constructing module colimits, avoiding the previously timing-out generic search.
-  letI : HasColimitsOfShape (Discrete (Fin n)) AddCommGrpCat.{w} :=
+  let : HasColimitsOfShape (Discrete (Fin n)) AddCommGrpCat.{w} :=
     AddCommGrpCat.hasColimitsOfShape
   -- Local instance justification (search instability): Pin canonical module colimits for this finite shape before constructing sheaf colimits, avoiding the previously timing-out generic search.
-  letI : HasColimitsOfShape (Discrete (Fin n)) (ModuleCat.{w} Λ) :=
+  let : HasColimitsOfShape (Discrete (Fin n)) (ModuleCat.{w} Λ) :=
     ModuleCat.hasColimitsOfShape (R := Λ) (J := Discrete (Fin n))
   have h : HasColimitsOfShape (Discrete (Fin n))
       (Sheaf (topology X) (ModuleCat.{w} Λ)) :=

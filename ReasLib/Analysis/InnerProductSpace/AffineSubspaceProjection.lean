@@ -74,11 +74,11 @@ public theorem eq_projectionPoint_iff_mem_and_inner_sub_eq_zero {x p : 𝓗} :
       p ∈ (C : Set 𝓗) ∧
         ∀ y ∈ (C : Set 𝓗), ∀ z ∈ (C : Set 𝓗), ⟪y - z, x - p⟫_ℝ = 0 := by
   -- Local instance justification (proof-local temporary data): hC_nonempty supplies the subtype nonemptiness required by orthogonalProjection.
-  letI : Nonempty C := nonempty_subtype.mpr hC_nonempty
+  let : Nonempty C := nonempty_subtype.mpr hC_nonempty
   have hdir_closed : IsClosed (C.direction : Set 𝓗) :=
     (AffineSubspace.isClosed_direction_iff C).mpr hC_closed
   -- Local instance justification (proof-local temporary data): hC_closed yields the direction projection required by orthogonalProjection.
-  letI : C.direction.HasOrthogonalProjection :=
+  let : C.direction.HasOrthogonalProjection :=
     @Submodule.HasOrthogonalProjection.ofCompleteSpace ℝ 𝓗 _ _ _ C.direction
       hdir_closed.completeSpace_coe
   rw [projectionPoint_eq_orthogonalProjection hC_nonempty hC_closed, eq_comm]
@@ -97,11 +97,11 @@ public theorem projectionPoint_lineMap (x₁ x₂ : 𝓗) (t : ℝ) :
       t • projectionPoint (C : Set 𝓗)
         (isChebyshev_of_nonempty_isClosed_convex hC_nonempty hC_closed C.convex) x₂ := by
   -- Local instance justification (proof-local temporary data): hC_nonempty supplies the subtype nonemptiness required by orthogonalProjection.
-  letI : Nonempty C := nonempty_subtype.mpr hC_nonempty
+  let : Nonempty C := nonempty_subtype.mpr hC_nonempty
   have hdir_closed : IsClosed (C.direction : Set 𝓗) :=
     (AffineSubspace.isClosed_direction_iff C).mpr hC_closed
   -- Local instance justification (proof-local temporary data): hC_closed yields the direction projection required by orthogonalProjection.
-  letI : C.direction.HasOrthogonalProjection :=
+  let : C.direction.HasOrthogonalProjection :=
     @Submodule.HasOrthogonalProjection.ofCompleteSpace ℝ 𝓗 _ _ _ C.direction
       hdir_closed.completeSpace_coe
   simp only [projectionPoint_eq_orthogonalProjection hC_nonempty hC_closed]

@@ -34,7 +34,7 @@ theorem penaltyParameter_eq_pow_mul_initial_of_reached {n m : ℕ} (method : Run
   induction k, hk using Nat.le_induction with
   | base => simpa using method.penaltyParameter_one
   | succ k hk ih =>
-      have hp := method.reached_of_reached_succ hk hreached
+      have hp := method.reached_pred k hk hreached
       have ha := (method.reached_succ_iff_not_terminatedAt hk hp).1 hreached
       rw [method.penaltyParameter_update_eq hk hp ha, ih hp]
       have hindex : k + 1 - 1 = (k - 1) + 1 := by omega

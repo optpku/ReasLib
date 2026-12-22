@@ -34,7 +34,7 @@ theorem lyapunov_pow_le (F : α → ℝ) (hF_nn : ∀ᵐ x ∂μ, 0 ≤ F x)
     ∫ x, F x ^ c ∂μ ≤
       (∫ x, F x ^ a ∂μ) ^ lam * (∫ x, F x ^ b ∂μ) ^ (1 - lam) := by
   rw [hc]
-  exact integral_rpow_le_interpolation ha hb hFa hFb hF_nn hlam0 hlam1
+  exact MeasureTheory.Holder.integral_rpow_le_interpolation ha hb hFa hFb hF_nn hlam0 hlam1
 
 end ScalarHolder
 
@@ -194,16 +194,6 @@ theorem holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
 
 end Connection
 
-namespace L2
-
-alias holder_integral_prod_riemannianFiberNormSq_le :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le
-alias holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
-alias holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
-
-end L2
 end Integral
 end DifferentialGeometry
 

@@ -25,16 +25,13 @@ instance.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory
 
 universe v u
 
 namespace CategoryTheory
 
-open Bicategory
+open _root_.CategoryTheory.Bicategory
 open Limits
 open Limits.CategoricalPullback
 open scoped Pseudofunctor.StrongTrans

@@ -42,54 +42,6 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- Permutation matrices over `ℝ` lie in the orthogonal group. -/
-private lemma fan_permMatrix_mem_orthogonalGroup (σ : Equiv.Perm (Fin n)) :
-    σ.permMatrix ℝ ∈ Matrix.orthogonalGroup (Fin n) ℝ := by
-  -- Orthogonality reduces to the permutation matrix times its transpose being the identity.
-  refine
-    (Matrix.mem_orthogonalGroup_iff
-      (A := (σ.permMatrix ℝ : Matrix (Fin n) (Fin n) ℝ)) (R := ℝ)).2 ?_
-  rw [Matrix.transpose_permMatrix, ← Matrix.permMatrix_mul]
-  simp
-
-/-- Conjugating a reindexed matrix by the permutation matrix of the
-reindexing permutation recovers the original matrix. -/
-private lemma fan_permMatrix_conj_reindex
-    (σ : Equiv.Perm (Fin n)) (A : Matrix (Fin n) (Fin n) ℝ) :
-    (σ.permMatrix ℝ) * Matrix.reindex σ σ A * ((σ.permMatrix ℝ)ᵀ) = A := by
-  have hleft :
-      (σ.permMatrix ℝ) * Matrix.reindex σ σ A = (Matrix.reindex σ σ A).submatrix σ id := by
-    simpa [Equiv.Perm.permMatrix] using
-      (PEquiv.toMatrix_toPEquiv_mul (α := ℝ) (f := σ) (M := Matrix.reindex σ σ A))
-  -- Multiply once on the left and once on the right to undo both reindexings.
-  rw [show (σ.permMatrix ℝ) * Matrix.reindex σ σ A * ((σ.permMatrix ℝ)ᵀ) =
-      ((σ.permMatrix ℝ) * Matrix.reindex σ σ A) * ((σ⁻¹).permMatrix ℝ) by
-        simp]
-  rw [hleft]
-  ext i j
-  rw [PEquiv.mul_toMatrix_apply,
-    show ((Equiv.toPEquiv (σ⁻¹)).symm j) = some (σ j) by rfl]
-  simp [Matrix.reindex_apply]
-
-/-- Conjugating a diagonal matrix by a permutation matrix reindexes the
-diagonal entries by that permutation. -/
-private lemma fan_permMatrix_conj_diagonal
-    (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ) :
-    (σ.permMatrix ℝ) * diagonal x * ((σ.permMatrix ℝ)ᵀ) = diagonal (x ∘ σ) := by
-  have hleft :
-      (σ.permMatrix ℝ) * diagonal x = (diagonal x).submatrix σ id := by
-    simpa [Equiv.Perm.permMatrix] using
-      (PEquiv.toMatrix_toPEquiv_mul (α := ℝ) (f := σ) (M := diagonal x))
-  -- The permutation matrix just reindexes the diagonal labels.
-  rw [show (σ.permMatrix ℝ) * diagonal x * ((σ.permMatrix ℝ)ᵀ) =
-      ((σ.permMatrix ℝ) * diagonal x) * ((σ⁻¹).permMatrix ℝ) by
-        simp]
-  rw [hleft]
-  ext i j
-  rw [PEquiv.mul_toMatrix_apply,
-    show ((Equiv.toPEquiv (σ⁻¹)).symm j) = some (σ j) by rfl]
-  simp [Matrix.diagonal]
-
 /-- After conjugating the permutation support by the common reindexing
 that identifies the Hermitian `eigenvalues` with the ordered `eigenvalues₀` coordinates,
 every positive-weight permutation remains a rearrangement equality case in the ordered basis. -/
@@ -237,7 +189,7 @@ private lemma ordered_zero_pattern_to_prefix_projector_off_block_zero
   · have hne_ij : i ≠ j := by
         intro hEq
         apply hij
-        simpa [hEq]
+        simp [hEq]
     have hji : j < i := lt_of_le_of_ne (le_of_not_gt hij_lt) (Ne.symm hne_ij)
     obtain ⟨r, hr, hjr, hri, hgapX⟩ :=
       antitone_distinct_values_have_strict_cut_between hxOrd hji hij.symm
@@ -330,7 +282,7 @@ private lemma ordered_prefix_projector_trace_eq_prefix_sum
               ((diagonal xOrd * (QOrd * diagonal e * QOrdᵀ)) i i) by rfl,
             hmul, hentry]
     _ = dotProduct xOrd (((fun i j : Fin n => (QOrd i j) ^ 2 : Matrix (Fin n) (Fin n) ℝ) *ᵥ e)) := by
-          simp [Matrix.mulVec, dotProduct, e, mul_assoc, Finset.mul_sum]
+          simp [Matrix.mulVec, dotProduct, e, Finset.mul_sum]
     _ = dotProduct xOrd ((((∑ π, wOrd π • π.permMatrix ℝ : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) *ᵥ e)) := by
           rw [hPOrd]
     _ = dotProduct xOrd e := hIndicatorEqOrd m hm hgapY
@@ -432,22 +384,22 @@ private lemma ordered_transport_common_diagonalization_to_theorem_coordinates
       (X : Matrix (Fin n) (Fin n) ℝ) = (V : Matrix (Fin n) (Fin n) ℝ) * diagonal hX.eigenvalues * (V : Matrix (Fin n) (Fin n) ℝ)ᵀ ∧
         (Y : Matrix (Fin n) (Fin n) ℝ) = (V : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * (V : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
   let Pmat : Matrix (Fin n) (Fin n) ℝ := σ₀.permMatrix ℝ
-  let Pperm : Matrix.orthogonalGroup (Fin n) ℝ := ⟨Pmat, fan_permMatrix_mem_orthogonalGroup σ₀⟩
+  let Pperm : Matrix.orthogonalGroup (Fin n) ℝ := ⟨Pmat, permMatrix_mem_orthogonalGroup σ₀⟩
   let T : Matrix.orthogonalGroup (Fin n) ℝ := Pperm * SOrd * Pperm⁻¹
   let V : Matrix.orthogonalGroup (Fin n) ℝ := W * T
   have hPmat_diagX : Pmat * diagonal xOrd * Pmatᵀ = diagonal hX.eigenvalues := by
     -- The theorem-order diagonal is the permutation conjugate of the ordered one.
-    simpa [Pmat, hX_reindex, Function.comp_apply] using fan_permMatrix_conj_diagonal σ₀ xOrd
+    simpa [Pmat, hX_reindex, Function.comp_apply] using permMatrix_conj_diagonal σ₀ xOrd
   have hPmat_diagY : Pmat * diagonal yOrd * Pmatᵀ = diagonal hY.eigenvalues := by
     -- The same permutation transport identifies the theorem-order `Y` diagonal.
-    simpa [Pmat, hY_reindex, Function.comp_apply] using fan_permMatrix_conj_diagonal σ₀ yOrd
+    simpa [Pmat, hY_reindex, Function.comp_apply] using permMatrix_conj_diagonal σ₀ yOrd
   have hPmat_QOrd : Pmat * QOrd * Pmatᵀ = (Q : Matrix (Fin n) (Fin n) ℝ) := by
     -- Conjugating the reindexed relative orthogonal matrix returns the original `Q`.
-    simpa [Pmat, hQOrd_def] using fan_permMatrix_conj_reindex σ₀ (Q : Matrix (Fin n) (Fin n) ℝ)
+    simpa [Pmat, hQOrd_def] using permMatrix_conj_reindex σ₀ (Q : Matrix (Fin n) (Fin n) ℝ)
   have hPmat_QOrd_t : Pmat * QOrdᵀ * Pmatᵀ = (Q : Matrix (Fin n) (Fin n) ℝ)ᵀ := by
     -- The same permutation transport applies to the transposed relative matrix.
     simpa [Pmat, hQOrd_def, Matrix.transpose_submatrix] using
-      fan_permMatrix_conj_reindex σ₀ ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)
+      permMatrix_conj_reindex σ₀ ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)
   have hT_matrix : (T : Matrix (Fin n) (Fin n) ℝ) = Pmat * (SOrd : Matrix (Fin n) (Fin n) ℝ) * Pmatᵀ := by
     -- Unfold the orthogonal-group conjugation into the underlying matrix product.
     simp [T, Pperm, Pmat, Matrix.star_eq_conjTranspose, Matrix.transpose_permMatrix,
@@ -474,7 +426,7 @@ private lemma ordered_transport_common_diagonalization_to_theorem_coordinates
       _ = (W : Matrix (Fin n) (Fin n) ℝ)ᵀ * ((U : Matrix (Fin n) (Fin n) ℝ) * diagonal hX.eigenvalues * (U : Matrix (Fin n) (Fin n) ℝ)ᵀ) * (W : Matrix (Fin n) (Fin n) ℝ) := by
             simp [Matrix.mul_assoc]
       _ = (W : Matrix (Fin n) (Fin n) ℝ)ᵀ * (X : Matrix (Fin n) (Fin n) ℝ) * (W : Matrix (Fin n) (Fin n) ℝ) := by
-            simpa [hdiagX]
+            simp [hdiagX]
   have hTdiagY :
       diagonal hY.eigenvalues = (T : Matrix (Fin n) (Fin n) ℝ) * diagonal hY.eigenvalues * ((T : Matrix (Fin n) (Fin n) ℝ)ᵀ) := by
     -- Transport the ordered `Y` diagonalization through the fixed theorem-order permutation.

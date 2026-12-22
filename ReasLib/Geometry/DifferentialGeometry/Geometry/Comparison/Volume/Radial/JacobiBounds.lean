@@ -113,7 +113,7 @@ theorem exists_unitCoeff_ge
   refine ⟨B, div_pos hc_pos hden_pos, ?_⟩
   intro v hv
   have hanti :=
-    (ContinuousLinearEquiv.antilipschitz ((toEuclidean (E := E)).symm)).le_mul_dist v 0
+    (ContinuousLinearEquiv.antilipschitzWith ((toEuclidean (E := E)).symm)).le_mul_dist v 0
   have hunit_le :
       1 ≤ K * ‖coeffModelCLM (E := E) v‖ := by
     simp only [map_zero, dist_zero_right] at hanti

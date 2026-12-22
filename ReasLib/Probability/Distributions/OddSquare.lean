@@ -53,7 +53,7 @@ private theorem oddNatSquareMassReal_hasSum :
       HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2 * Real.cos (2 * Real.pi * n * (1 / 2 : ℝ)))
         (Real.pi ^ 2 * ((1 / 2 : ℝ) ^ 2 - 1 / 2 + 1 / 6)) :=
     Real.hasSum_cos_div_sq (x := 1 / 2) (by constructor <;> norm_num)
-  convert (hzero.sub hhalf).mul_left (2 / Real.pi ^ 2) using 1 <;> try rfl
+  convert (hzero.sub hhalf).mul_left (2 / Real.pi ^ 2) using 1
   · funext n
     by_cases hn : Odd n
     · -- Proof comment: on odd indices the cosine difference is `1 - (-1) = 2`.

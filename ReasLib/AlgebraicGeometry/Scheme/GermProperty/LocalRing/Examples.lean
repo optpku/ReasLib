@@ -65,13 +65,13 @@ private theorem isGorensteinLocalRing_of_ringEquiv {R S : Type u} [CommRing R] [
     [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) [h : IsGorensteinLocalRing R] :
     IsGorensteinLocalRing S := by
   let F := ModuleCat.restrictScalars e.toRingHom
-  letI : HasExt.{u} (ModuleCat.{u} R) := hasExt_of_enoughInjectives _
-  letI : HasExt.{u} (ModuleCat.{u} S) := hasExt_of_enoughInjectives _
+  let : HasExt.{u} (ModuleCat.{u} R) := hasExt_of_enoughInjectives _
+  let : HasExt.{u} (ModuleCat.{u} S) := hasExt_of_enoughInjectives _
   refine ⟨isNoetherianRing_of_ringEquiv R e, ?_⟩
   obtain ⟨n, hn⟩ := (injectiveDimension_ne_top_iff (ModuleCat.of R R)).mp
     h.finiteSelfInjectiveDimension
-  letI := hn
-  haveI : HasInjectiveDimensionLE (F.obj (ModuleCat.of S S)) n :=
+  let := hn
+  have : HasInjectiveDimensionLE (F.obj (ModuleCat.of S S)) n :=
     hasInjectiveDimensionLT_of_iso (ModuleCat.restrictScalarsIsoOfEquiv e).symm (n + 1)
   refine (injectiveDimension_ne_top_iff (ModuleCat.of S S)).mpr ⟨n, ?_⟩
   apply HasInjectiveDimensionLT.mk

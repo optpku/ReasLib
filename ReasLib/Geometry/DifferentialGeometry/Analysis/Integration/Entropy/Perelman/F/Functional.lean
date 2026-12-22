@@ -66,18 +66,12 @@ theorem integral_expNegPotentialWeightedMeasure_eq_zero_of_integral_eq_zero [Mea
     hmeas]
   exact hbase
 
-def fFunctionalBracket (scalarCurvature gradPotentialNormSq : M -> Real) :
+/-- Pointwise sum used in Perelman's functional and its first variation.
+The potential term may be written using the gradient norm or, on closed manifolds,
+the Laplacian. -/
+def fFunctionalBracket (scalarCurvature potentialTerm : M -> Real) :
     M -> Real :=
-  fun x => scalarCurvature x + gradPotentialNormSq x
-
-def fFunctionalClosedBracket (scalarCurvature lapPotential : M -> Real) :
-    M -> Real :=
-  fun x => scalarCurvature x + lapPotential x
-
-def fFunctionalClosedBracketVariation
-    (scalarCurvatureVariation lapPotentialVariation : M -> Real) :
-    M -> Real :=
-  fun x => scalarCurvatureVariation x + lapPotentialVariation x
+  fun x => scalarCurvature x + potentialTerm x
 
 def fFunctional [MeasurableSpace M] (mu : Measure M)
     (scalarCurvature gradPotentialNormSq potential : M -> Real) : Real :=

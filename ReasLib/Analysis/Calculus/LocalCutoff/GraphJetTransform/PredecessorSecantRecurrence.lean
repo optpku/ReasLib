@@ -132,7 +132,7 @@ theorem PredecessorSecantRecurrence.step_iterate_eq
   | zero =>
       rfl
   | succ n ih =>
-      simpa only [Function.iterate_succ_apply', certificate.step_eq, ih]
+      simp only [Function.iterate_succ_apply', certificate.step_eq]
 
 /-- If the increment norms on `K` have a uniform nonnegative radius bound and
 the defect norm after `steps` successor steps is uniformly bounded there, the

@@ -567,9 +567,9 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
   set u := negPart c.dq.hk y with hudef
   have hyu : y = recombine c.dq.hk u 0 := by
     rw [← hv]; exact (DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose c.dq.hk y).symm
-  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y)
+  have hmn0 : 0 ≤ morseNorm n y := le_trans (norm_nonneg _) (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y)
   have hmn : morseNorm n y < c.D.rm q hq := by nlinarith
-  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.norm_negPart_le_morseNorm c.dq.hk y) hmn
+  have hurm : ‖u‖ < c.D.rm q hq := lt_of_le_of_lt (DifferentialGeometry.Topology.Morse.CellAttachment.negPart_norm_le_morseNorm c.dq.hk y) hmn
   have hupos : 0 < ‖u‖ := norm_pos_iff.2 hu
   set e := ‖u‖⁻¹ • u with hedef
   have he : ‖e‖ = 1 := by
@@ -642,7 +642,7 @@ theorem mem_arc_of_unstable {x : M} (hcap : x ∈ c.D.captured p (mem_pair_left 
         ⟨by rw [h1]; exact ⟨by linarith [hpI.1], by linarith [hqI.2]⟩,
           fun p' hp' => c.hlev _ (by rw [h1]; exact ⟨le_rfl, by linarith⟩) p' hp'⟩
     obtain ⟨t, ht, ht0⟩ :=
-      ((GradientLikeStrip.eventually_f_flow_lt hfs hunit).and
+      ((GradientLikeStrip.eventually_f_flow_lt_of_dfV_eq_neg_one hfs hunit).and
         (Ioo_mem_nhdsGT (sub_pos.2 h12))).exists
     have hanti := GradientLikeStrip.f_flow_antitone (D := c.D) hfs z
       (show s₁ + t ≤ s₂ by linarith [ht0.2])

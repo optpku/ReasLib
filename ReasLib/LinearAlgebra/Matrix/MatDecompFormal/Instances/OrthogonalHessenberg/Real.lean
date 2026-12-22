@@ -307,19 +307,19 @@ theorem orthogonalHessenbergBoundary_lift_from_ready
     OrthogonalHessenbergBoundary_P (x_sub : HessenbergBoundaryUniverse.{u} ℝ) := by
   intro hxNonempty
   -- The head-tail reindexing uses the least parent index supplied by the boundary predicate.
-  letI : Nonempty x_sub.1.ι := hxNonempty
-  let β := HessenbergTailIdx x_sub.1.ι
+  let : Nonempty x_sub.1.ι := hxNonempty
+  let β := TailIdx x_sub.1.ι
   let Aplain : Matrix (Unit ⊕ β) (Unit ⊕ β) ℝ :=
-    hessenbergBoundaryHeadTailMatrix x_sub.1.ι x_sub.1.A
+    headTailMatrix x_sub.1.ι x_sub.1.A
   let cblk : Matrix (Unit ⊕ₗ β) Unit ℝ :=
     Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι)) (Equiv.refl Unit) x_sub.1.c
   by_cases hβ : Nonempty β
   · -- The block lift uses the least tail index in the transported boundary equation.
-    letI : Nonempty β := hβ
+    let : Nonempty β := hβ
     have hTailBoundary :
         HasOrthogonalHessenbergBoundary Aplain.toBlocks₂₂ Aplain.toBlocks₂₁ := by
       have hP := hTail hβ
-      simpa [hessenbergBoundarySliceSub, hessenbergTailSlice_eq_boundaryLowerRightBlock,
+      simpa [hessenbergBoundarySliceSub, tailSlice_eq_lowerRightBlock,
         hessenbergBoundaryLowerLeftColumn, Aplain] using hP
     have hcblk : ∀ i : β, cblk (Sum.inrₗ i) () = 0 := by
       intro i
@@ -336,7 +336,7 @@ theorem orthogonalHessenbergBoundary_lift_from_ready
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A =
         (fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₂₁ Aplain.toBlocks₂₂ :
           Matrix (Unit ⊕ₗ β) (Unit ⊕ₗ β) ℝ) := by
-      simpa [Aplain, β] using hessenbergBoundaryHeadTailLex_fromBlocks x_sub.1.ι x_sub.1.A
+      simpa [Aplain, β] using headTailLex_fromBlocks x_sub.1.ι x_sub.1.A
     have hLex : HasOrthogonalHessenbergBoundary
         (Matrix.reindex (headTailLexEquiv (α := x_sub.1.ι))
           (headTailLexEquiv (α := x_sub.1.ι)) x_sub.1.A)
@@ -572,7 +572,7 @@ lemma real_orthonormal_singleton_head_const
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
     (v : EuclideanSpace ℝ ι) (hv : ‖v‖ = 1) :
     Orthonormal ℝ
-      (({headElem (α := ι)} : Set ι).restrict (fun _ : ι => v)) := by
+      (({headElem (α := ι)} : Set ι).domRestrict (fun _ : ι => v)) := by
   exact (@_root_.orthonormal_subsingleton_iff _ _ _ _ _ ({headElem (α := ι)} : Set ι)
     Set.subsingleton_singleton.coe_sort _).2 (fun _ => hv)
 
@@ -598,7 +598,7 @@ lemma realBoundaryColumnBasis_head
     realBoundaryColumnBasis c (headElem (α := ι)) =
       normalizedRealBoundaryColumn c hc := by
   classical
-  simpa only [realBoundaryColumnBasis, dif_neg hc] using
+  simpa only [realBoundaryColumnBasis, dite_eq_right hc] using
     (EuclideanSpace.orthonormalBasisWithVector (headElem (α := ι))
       (normalizedRealBoundaryColumn c hc) (normalizedRealBoundaryColumn_norm c hc)).2
 
@@ -679,7 +679,8 @@ lemma orthogonalBoundaryStepQ_ready
   classical
   intro hne i hi
   by_cases hc : x_sub.1.c = 0
-  · simp [orthogonalHessenbergBoundarySimilarityObject, hc] <;> rfl
+  · simp [orthogonalHessenbergBoundarySimilarityObject, hc]
+    rfl
   · let b : OrthonormalBasis x_sub.1.ι ℝ (EuclideanSpace ℝ x_sub.1.ι) :=
       realBoundaryColumnBasis (hne := hne) x_sub.1.c
     let head : x_sub.1.ι := @headElem x_sub.1.ι _ _ hne
@@ -774,15 +775,5 @@ theorem exists_householder_hessenberg_with_product_trace
     ⟨Q, H, hQprod, hQ, hH, hEq⟩
   rcases hQprod with ⟨steps, hsteps, hprod⟩
   exact ⟨steps, Q, H, hsteps, hprod, hQ, hH, hEq⟩
-
-/--
-Compatibility name for the final-factor product trace.
-Prefer `exists_householder_hessenberg_with_product_trace` in new code.
--/
-theorem exists_householder_hessenberg_with_trace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) :
-    HouseholderHessenbergTrace A :=
-  exists_householder_hessenberg_with_product_trace A
 
 end MatDecompFormal.Instances

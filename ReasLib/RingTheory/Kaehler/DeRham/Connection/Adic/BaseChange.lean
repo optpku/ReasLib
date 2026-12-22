@@ -29,8 +29,6 @@ and relate completed scalar extensions along identity and composite ring maps.
 
 noncomputable section
 
-set_option backward.privateInPublic true
-
 open CategoryTheory KaehlerDifferential.DeRham DPPolynomial.DeRham
 open scoped TensorProduct
 
@@ -70,9 +68,6 @@ end DifferentialMaps
 section ScalarExtension
 
 variable {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
-
-/-- The scalar action selected by a specified extension homomorphism. -/
-@[implicit_reducible] def scalarExtensionAlgebra : Algebra R S := f.toAlgebra
 
 /-- Extension of scalars of a bundled module along a specified ring homomorphism. -/
 def scalarExtensionTensor (M : ModuleCat.{u} R) : ModuleCat.{u} S :=

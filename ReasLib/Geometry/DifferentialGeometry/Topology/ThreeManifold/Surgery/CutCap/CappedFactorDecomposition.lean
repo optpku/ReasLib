@@ -31,12 +31,6 @@ namespace SphericalCutCapTransition
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
-private theorem cappedCutComponents_finite' (C : ConnectedComponents M.Carrier) :
-    (E.cappedCutComponents C).Finite := by
-  let _ : Finite (ConnectedComponents E.capped.Carrier) :=
-    ClosedOrientedManifold.finite_components E.capped
-  exact Set.toFinite _
-
 noncomputable def cappedCutOutputComponent (C : ConnectedComponents M.Carrier)
     (D : E.cappedCutComponents C) :
     ConnectedComponents (Q.Carrier ⊕ E.discarded.Carrier) :=
@@ -64,7 +58,7 @@ theorem ncard_cappedCutOutputComponents (C : ConnectedComponents M.Carrier) :
 theorem exists_cappedCutPieceEnumeration (C : ConnectedComponents M.Carrier) :
     ∃ L : List (E.cappedCutComponents C), (∀ D, D ∈ L) ∧ L.Nodup := by
   classical
-  let _ : Fintype (E.cappedCutComponents C) := (E.cappedCutComponents_finite' C).fintype
+  let _ : Fintype (E.cappedCutComponents C) := (E.cappedCutComponents_finite C).fintype
   exact ⟨(Finset.univ : Finset (E.cappedCutComponents C)).toList,
     fun D => Finset.mem_toList.mpr (Finset.mem_univ D), Finset.nodup_toList _⟩
 

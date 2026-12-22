@@ -33,14 +33,6 @@ recurrence.  The denominator is evaluated at the candidate section, while the ce
 term contains the output of a fixed slope section.  No second derivative of the graph is used.
 -/
 
-/-- The selected inverse center map cancels the center map at every source coordinate. -/
-theorem MetricGraphTransformData.inverseCenter_centerMap
-    (d : MetricGraphTransformData X)
-    (zeta : SmallLipschitzGraph X d.radius d.slope) (u : ℝ) :
-    d.inverseCenter zeta (d.centerMap zeta u) = u := by
-  rw [d.inverseCenter_eq zeta]
-  exact Function.leftInverse_invFun (d.centerMap_bijective zeta).1 u
-
 /-- The explicit order-one slope value is bounded pointwise by the numerator bound
 times the reciprocal of the lower denominator bound, before the cone self-map estimate. -/
 theorem norm_metricOrderOneSlopeValue_le_sharp

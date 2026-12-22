@@ -15,7 +15,7 @@ open scoped Topology BigOperators ContDiff
 open VelocityDetection.Effective.Expr ArrayRecipe JointCalculus
 
 def residualCode (a : Fin 2 → Code) (i : Fin 2) : Code :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   letI := neZeroFive
   (a i).diff 1 + a 0*(a i).diff 2 + a 1*(a i).diff 3 -
     .var 0*((((a i).diff 2).diff 2)+(((a i).diff 3).diff 3))
@@ -129,7 +129,7 @@ def source (d : Domain) (B R L : ℕ) (w : List (Fin b)) : Code := match d with
 
 def force (d : Domain) (B R L : ℕ) (M : TM0.Machine (Fin b) (Fin N))
     (w : List (Fin b)) (i : Fin 3) : Code :=
-  letI := neZeroTwo
+  letI := Numerals.neZeroTwo
   ![residualCode (field d B R L M w) 0,residualCode (field d B R L M w) 1,
     source (N:=N) d B R L w] i
 
@@ -255,7 +255,7 @@ def spaceCutoff (q : Fin 5 → ℕ → ℚ) : ℕ :=
 
 theorem cutoffs_good (d : Domain) {q : Fin 5 → ℕ → ℚ} {x : Fin 5 → ℝ}
     (hq : Names q x) (hν : 0 < x 0) : Good d (spaceCutoff q) (timeCutoff q) x := by
-  have h (i) : |x i-(q i 0:ℝ)| ≤ 1 := by simpa [accuracy] using hq i 0
+  have h (i) : |x i-(q i 0:ℝ)| ≤ 1 := by simpa [dyadicTolerance] using hq i 0
   have ht : (q 1 0:ℝ)+2 ≤ timeCutoff q := by
     exact_mod_cast (Nat.le_ceil (q 1 0+2))
   have hR : |(q 2 0:ℝ)|+|(q 3 0:ℝ)|+3 ≤ spaceCutoff q := by

@@ -136,7 +136,7 @@ lemma comp_homClass_eq : pullbackAlong f = DirectSum.map (H.map G f) := by aesop
 
 lemma id_comp : pullbackAlong (𝟙 M) x = x := by ext; simp [comp_homClass_eq]
 
-lemma map_id : map (𝟭 _) x = x := by ext; simpa using! mapExactFunctor_restrictAlong_id _
+lemma map_id : map (𝟭 _) x = x := by ext; simp
 
 lemma naturality (η : Φ ⟶ Ψ) x : comp (map Φ x) (homClass (η F)) = pullbackAlong (η N)
   (map Ψ x) := by apply x.induction_on .. <;> simp_all; solve_by_elim [mapExactFunctor_naturality]

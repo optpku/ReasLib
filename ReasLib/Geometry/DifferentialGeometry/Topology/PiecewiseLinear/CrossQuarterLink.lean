@@ -23,11 +23,6 @@ def crossQuarter (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
 def crossQuarterTriangle (r : ℝ) (i : Fin 4) : Set ((ℝ × ℝ) × ℝ) :=
   {p | ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ a + b ≤ r ∧ p = (a • fourSpokeModelLeaf i, b)}
 
-theorem fourSpokeModelLeaf_dot_self (i : Fin 4) :
-    (fourSpokeModelLeaf i).1 * (fourSpokeModelLeaf i).1 +
-      (fourSpokeModelLeaf i).2 * (fourSpokeModelLeaf i).2 = 1 := by
-  rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
-
 theorem norm_fourSpokeModelLeaf (i : Fin 4) : ‖fourSpokeModelLeaf i‖ = 1 := by
   rcases fourSpokeIndexCases i with rfl | rfl | rfl | rfl <;>
     simp [fourSpokeModelLeaf, Prod.norm_def]

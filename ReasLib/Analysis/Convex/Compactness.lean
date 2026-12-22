@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Convex.Join
 import ReasLib.Analysis.Convex.ClosedConvexHull
 import ReasLib.Analysis.Convex.FiniteCombination
 import ReasLib.Analysis.Convex.Caratheodory
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import Mathlib.Analysis.Convex.Topology
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.MetricSpace.Bounded
@@ -128,7 +128,7 @@ and repeated points. -/
 @[expose] def convexCombinations {E : Type*} [AddCommGroup E] [Module ℝ E]
     (T : Set E) (m : ℕ) : Set E :=
   {y | ∃ (x : Fin m → E) (w : Fin m → ℝ),
-    (∀ i, x i ∈ T) ∧ w ∈ stdSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i}
+    (∀ i, x i ∈ T) ∧ w ∈ standardSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i}
 
 /-- Membership in the fixed-length combination set is witnessed by points of `T`
 and a weight vector in the standard simplex. -/
@@ -136,7 +136,7 @@ theorem mem_convexCombinations_iff {E : Type*} [AddCommGroup E] [Module ℝ E]
     {T : Set E} {m : ℕ} {y : E} :
     y ∈ convexCombinations T m ↔
       ∃ (x : Fin m → E) (w : Fin m → ℝ),
-        (∀ i, x i ∈ T) ∧ w ∈ stdSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i :=
+        (∀ i, x i ∈ T) ∧ w ∈ standardSimplex ℝ (Fin m) ∧ y = ∑ i, w i • x i :=
   Iff.rfl
 
 /-- Fixed-length convex combinations from a compact set form a compact set. -/
@@ -151,7 +151,7 @@ theorem isCompact_convexCombinations {E : Type*} [AddCommGroup E] [Module ℝ E]
     exact ((continuous_apply i).comp continuous_fst).smul
       ((continuous_apply i).comp continuous_snd)
   have himage : convexCombinations T m =
-      f '' (stdSimplex ℝ (Fin m) ×ˢ Set.univ.pi (fun _ : Fin m => T)) := by
+      f '' (standardSimplex ℝ (Fin m) ×ˢ Set.univ.pi (fun _ : Fin m => T)) := by
     ext y
     constructor
     · rintro ⟨x, w, hx, hw, rfl⟩
@@ -159,7 +159,7 @@ theorem isCompact_convexCombinations {E : Type*} [AddCommGroup E] [Module ℝ E]
     · rintro ⟨⟨w, x⟩, ⟨hw, hx⟩, rfl⟩
       exact ⟨x, w, fun i => hx i (Set.mem_univ i), hw, rfl⟩
   rw [himage]
-  exact (IsCompact.prod (isCompact_stdSimplex ℝ (Fin m))
+  exact (IsCompact.prod (isCompact_standardSimplex ℝ (Fin m))
     (isCompact_univ_pi fun _ => hT)).image hf
 
 /-- In a finite-dimensional real module, a convex hull is the union of the sets of

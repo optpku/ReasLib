@@ -32,12 +32,6 @@ private theorem exists_image_separation_radius {X Y : Type*} [TopologicalSpace X
   rw [edist_dist, ← ENNReal.ofReal_coe_nnreal] at hd
   exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg r.coe_nonneg).mp hd
 
-private theorem isCompact_of_solid_torus {X : Type*} [TopologicalSpace X]
-    {S : Set X} (hS : IsTopologicalSolidTorus S) : IsCompact S := by
-  obtain ⟨φ⟩ := hS
-  have : CompactSpace S := φ.symm.compactSpace
-  exact isCompact_iff_compactSpace.mpr inferInstance
-
 universe u
 
 variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
@@ -148,12 +142,12 @@ theorem exists_section34_local_margins
     · exact (hbc e).1.isCompact_first.union (hbc e).1.isCompact_second
   have hBc (e) (i : Fin 6) : IsCompact (B e i) := by
     fin_cases i <;> dsimp [B]
-    · exact isCompact_of_solid_torus (hTn e)
+    · exact IsTopologicalSolidTorus.isCompact (hTn e)
     · exact hBdc _
     · exact (hBdc _).diff isOpen_interior
     · exact (hcp _).isCompact
     · exact (hcc _).isCompact.diff isOpen_interior
-    · exact (isCompact_of_solid_torus (hSn e)).diff isOpen_interior
+    · exact (IsTopologicalSolidTorus.isCompact (hSn e)).diff isOpen_interior
   have hAU (e) (i : Fin 6) : A e i ⊆ U := by
     fin_cases i <;> dsimp [A]
     · exact union_subset ((hbb e).2.first_subset.trans (hBbU e))

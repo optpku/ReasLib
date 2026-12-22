@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.RelativeFiniteType
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PushforwardContinuous
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
@@ -35,18 +36,11 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Etale
 
-/-- Schemes locally of finite type over `S`, regarded as objects over `S`. -/
-abbrev locallyOfFiniteTypeOver (S : Scheme.{u}) :=
-  MorphismProperty.Over (@LocallyOfFiniteType) ⊤ S
-
-/-- The structure morphism of a locally finite type object is locally of finite type. -/
-instance instLocallyOfFiniteType_hom {S : Scheme.{u}} (V : locallyOfFiniteTypeOver S) :
-    LocallyOfFiniteType V.hom :=
-  V.prop
+attribute [instance] AlgebraicGeometry.Scheme.RelativeFiniteType.locallyOfFiniteType_hom
 
 /-- The étale topology restricted to schemes locally of finite type over `S`. -/
 def etaleTopology (S : Scheme.{u}) :
-    GrothendieckTopology (locallyOfFiniteTypeOver S) :=
+    GrothendieckTopology (Scheme.RelativeFiniteType S) :=
   (MorphismProperty.Over.forget (@LocallyOfFiniteType) ⊤ S).restrictedTopology
     (S.overGrothendieckTopology @Etale)
 

@@ -12,6 +12,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.HessianAssembly
+import all ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.MixedFlatPath
 
 /-!
 # Fourth-order jets from Hessian evaluations on a basis
@@ -32,34 +33,6 @@ open scoped Matrix
 
 namespace DFP.TwoLeg
 
-private theorem bilinear_add_right
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : E [×2]→L[ℝ] F) (x y z : E) :
-    A ![x, y + z] = A ![x, y] + A ![x, z] := by
-  have hupdate (w : E) : Function.update ![x, 0] (1 : Fin 2) w = ![x, w] := by
-    funext i
-    fin_cases i <;> simp
-  have h := A.map_update_add ![x, 0] (1 : Fin 2) y z
-  simpa only [hupdate] using h
-
-private theorem bilinear_smul
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (A : E [×2]→L[ℝ] F) (c d : ℝ) (x y : E) :
-    A ![c • x, d • y] = (c * d) • A ![x, y] := by
-  have h := A.map_smul_univ ![c, d] ![x, y]
-  have hprod : (∏ i : Fin 2, ![c, d] i) = c * d := by
-    rw [Fin.prod_univ_two]
-    rfl
-  rw [hprod] at h
-  calc
-    A ![c • x, d • y] = A (fun i => ![c, d] i • ![x, y] i) := by
-      congr 1
-      funext i
-      fin_cases i <;> rfl
-    _ = (c * d) • A ![x, y] := h
-
 private theorem cross_of_basis
     (f : (ℝ × ℝ × ℝ) → ℝ) (P H : ℝ)
     (hP :
@@ -77,11 +50,11 @@ private theorem cross_of_basis
   have hv : ((0, P, H) : ℝ × ℝ × ℝ) = P • eP + H • eH := by
     ext <;> simp [eP, eH]
   have hPsmul : A ![u, P • eP] = P • A ![u, eP] := by
-    simpa only [one_mul, one_smul] using bilinear_smul A 1 P u eP
+    simpa only [one_mul, one_smul] using FiniteTaylorJet.bilinear_smul A 1 P u eP
   have hHsmul : A ![u, H • eH] = H • A ![u, eH] := by
-    simpa only [one_mul, one_smul] using bilinear_smul A 1 H u eH
+    simpa only [one_mul, one_smul] using FiniteTaylorJet.bilinear_smul A 1 H u eH
   change A ![u, (0, P, H)] = 0
-  rw [hv, bilinear_add_right, hPsmul, hHsmul]
+  rw [hv, FiniteTaylorJet.bilinear_add_right, hPsmul, hHsmul]
   change P • (iteratedFDeriv ℝ 2 f (0, 2, 1)) ![(1, 0, 0), (0, 1, 0)] +
       H • (iteratedFDeriv ℝ 2 f (0, 2, 1)) ![(1, 0, 0), (0, 0, 1)] = 0
   rw [hP, hH, smul_zero, smul_zero, add_zero]

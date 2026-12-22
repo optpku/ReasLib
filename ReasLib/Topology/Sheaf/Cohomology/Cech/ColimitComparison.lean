@@ -45,7 +45,7 @@ abbrev coefficientLift (X : TopCat.{u}) :
     (X.Sheaf AddCommGrpCat.{max u v w})
     AddCommGrpCat.{max u v w}
     AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)}).obj
-      TopCat.Presheaf.Cech.Colimit.universeLift.{max u v w}
+      AddCommGrpCat.uliftFunctor.{max (u + 1) (v + 1) (w + 1), max u v w}
 
 namespace cohomologyFunctorIso
 
@@ -76,7 +76,7 @@ abbrev liftedTargetCohomology (p : ℕ) :
     X.Sheaf AddCommGrpCat.{max u v w} ⥤
       AddCommGrpCat.{max (u + 1) (v + 1) (w + 1)} :=
   targetCohomology.{w, v, u} X p ⋙
-    TopCat.Presheaf.Cech.Colimit.universeLift.{max u v w}
+    AddCommGrpCat.uliftFunctor.{max (u + 1) (v + 1) (w + 1), max u v w}
 
 /-- The constant refinement diagram with value global sheaf cohomology. -/
 @[stacks 09UZ "constant sheaf cohomology target on open-cover refinements"]

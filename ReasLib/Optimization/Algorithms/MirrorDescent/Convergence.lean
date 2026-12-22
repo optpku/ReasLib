@@ -8,6 +8,7 @@ module
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Iteration
 public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
 public import ReasLib.Optimization.Algorithms.MirrorDescent.StepBounds
+import all ReasLib.Optimization.Algorithms.MirrorDescent.StepBounds
 public import ReasLib.Optimization.Algorithms.Subgradient.Convergence
 public import ReasLib.Optimization.BestValue
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousSum
@@ -283,43 +284,6 @@ variable [CompleteSpace E]
 variable {f ω : E → EReal} {C XStar : Set E} {fOpt σ : ℝ}
 variable {x g : ℕ → E} {t : ℕ → ℝ}
 
-omit [CompleteSpace E] in
-/-- At an effective-domain point, the Riesz image of a Euclidean subgradient of the real part
-of a proper extended-real objective is an algebraic subgradient of the original objective. -/
-private lemma selected_subgradient_toDualMap_mem
-    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
-    {y v : E} (hy : y ∈ effective_domain f)
-    (hv : v ∈ euclideanSubdifferentialAt (fun z ↦ (f z).toReal) y) :
-    (toDualMap ℝ E v : Module.Dual ℝ E) ∈ subdifferential f y := by
-  exact mem_subdifferential_of_mem_subdifferential_toReal_of_isProper
-    h_problem.toIsProperExtendedRealFunction hy
-    (mem_strongDualSubdifferential.mp (mem_euclideanSubdifferentialAt_iff.mp hv))
-
-/-- Every selected Euclidean subgradient of a constrained mirror-descent trajectory has norm
-at most the uniform bound on subgradients of the objective over the feasible set. -/
-lemma selected_subgradient_norm_le
-    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
-    (h_bound : SubgradientNormBoundOn f C)
-    (h_traj :
-      is_mirror_descent_trajectory (fun y ↦ (f y).toReal) (fun y ↦ (ω y).toReal) C x g t)
-    (n : ℕ) :
-    ‖g n‖ ≤ h_bound.L_f := by
-  -- Convert the Euclidean selected subgradient into the owner strong-dual subgradient surface.
-  have hx_feasible : x n ∈ C := h_traj.mem_feasible_set n
-  have hx_dom : x n ∈ effective_domain f := by
-    exact interior_subset (h_problem.feasible_subset_interior_effective_domain hx_feasible)
-  have hstrong :
-      (toDualMap ℝ E (g n) : Module.Dual ℝ E) ∈ subdifferential f (x n) :=
-    selected_subgradient_toDualMap_mem
-      (h_problem := h_problem) hx_dom (h_traj.subgradient_mem n)
-  simpa [mem_strongDualSubdifferential] using h_bound.norm_le hx_feasible hstrong
-
-/-- For a constrained mirror-descent trajectory, the sum of stepsize-weighted objective gaps
-through iteration `N` is bounded by the initial Bregman distance to an optimizer plus
-the accumulated correction `(1 / (2σ)) ∑_{n=0}^N t_n^2 ‖g_n‖^2`. The potential’s real part
-is differentiable on its subdifferential domain. -/
-alias weighted_gap_sum_le := _root_.mirror_descent_weighted_gap_sum_le_with_norm_correction
-
 /-- For a constrained mirror-descent trajectory with a potential whose real part is
 differentiable on its subdifferential domain, the running-best gap is bounded by the initial
 Bregman distance to an optimizer plus the correction using the selected subgradient norms,
@@ -366,7 +330,7 @@ lemma best_gap_le_with_norm_correction
         (sub_le_sub_right hbest_le fOpt)
         (h_stepsize_nonneg n)
   have hweighted :=
-    weighted_gap_sum_le
+    mirror_descent_weighted_gap_sum_le_with_norm_correction
       (h_problem := h_problem) (hω := hω) (hω_diff := hω_diff)
       (h_traj := h_traj) hxStar N
   have hmain :
@@ -387,102 +351,6 @@ lemma best_gap_le_with_norm_correction
     simpa [S, bestGap, mul_comm, mul_left_comm, mul_assoc] using hmain
   exact by
     simpa [S, bestGap] using hdiv
-
-/-- For a constrained mirror-descent trajectory with a potential whose real part is
-differentiable on its subdifferential domain, a uniform subgradient norm bound `L_f` gives
-a running-best gap estimate. Its numerator is the initial Bregman distance to an optimizer
-plus `(L_f² / (2σ)) ∑_{n=0}^N t_n²`, and its denominator is the stepsize prefix sum. -/
-lemma best_gap_le
-    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
-    (hω : IsBregmanPotentialOn ω C σ)
-    (hω_diff : ∀ z ∈ subdifferential_domain ω,
-      DifferentiableAt ℝ (fun w ↦ (ω w).toReal) z)
-    (h_bound : SubgradientNormBoundOn f C)
-    (h_traj :
-      is_mirror_descent_trajectory (fun y ↦ (f y).toReal) (fun y ↦ (ω y).toReal) C x g t)
-    {xStar : E} (hxStar : xStar ∈ XStar)
-    (N : ℕ) :
-    best_achieved_function_value (fun y ↦ (f y).toReal) x N - fOpt ≤
-      (B[ω] xStar (x 0) +
-          (h_bound.L_f ^ (2 : ℕ) / (2 * σ)) *
-            Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ))) /
-        Finset.sum (Finset.range (N + 1)) (fun n ↦ t n) := by
-  -- Start from the exact correction term and dominate each `‖g n‖²` by `h_bound.L_f²`.
-  have hbase :=
-    best_gap_le_with_norm_correction
-      (h_problem := h_problem) (hω := hω) (hω_diff := hω_diff)
-      (h_traj := h_traj) hxStar N
-  have hcorr_le :
-      (1 / (2 * σ)) *
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) ≤
-        (h_bound.L_f ^ (2 : ℕ) / (2 * σ)) *
-          Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ)) := by
-    -- Replace each norm square by the uniform bound `h_bound.L_f²`.
-    have hsum_le :
-        Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ)) ≤
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * h_bound.L_f ^ (2 : ℕ)) := by
-      refine Finset.sum_le_sum ?_
-      intro n hn
-      have hnorm_le :=
-        selected_subgradient_norm_le
-          (f := f) (ω := ω) (C := C) (XStar := XStar) (fOpt := fOpt)
-          (x := x) (g := g) (t := t) h_problem h_bound h_traj n
-      have hsq_le : ‖g n‖ ^ (2 : ℕ) ≤ h_bound.L_f ^ (2 : ℕ) := by
-        have hnorm_nonneg : 0 ≤ ‖g n‖ := norm_nonneg _
-        have hLf_nonneg : 0 ≤ h_bound.L_f := le_of_lt h_bound.L_f_pos
-        nlinarith
-      exact mul_le_mul_of_nonneg_left hsq_le (sq_nonneg (t n))
-    have hcoeff_nonneg : 0 ≤ 1 / (2 * σ) := by
-      have htwoσ_pos : 0 < 2 * σ := by
-        nlinarith [hω.sigma_pos]
-      exact le_of_lt (one_div_pos.mpr htwoσ_pos)
-    have hsum_factor :
-        Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * h_bound.L_f ^ (2 : ℕ)) =
-          Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ)) *
-            h_bound.L_f ^ (2 : ℕ) := by
-      exact
-        (Finset.sum_mul (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ))
-          (h_bound.L_f ^ (2 : ℕ))).symm
-    calc
-      (1 / (2 * σ)) *
-          Finset.sum (Finset.range (N + 1))
-            (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ))
-        ≤ (1 / (2 * σ)) *
-            Finset.sum (Finset.range (N + 1))
-              (fun n ↦ (t n) ^ (2 : ℕ) * h_bound.L_f ^ (2 : ℕ)) := by
-                exact mul_le_mul_of_nonneg_left hsum_le hcoeff_nonneg
-      _ = (1 / (2 * σ)) *
-            (Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ)) *
-              h_bound.L_f ^ (2 : ℕ)) := by
-            rw [hsum_factor]
-      _ = (h_bound.L_f ^ (2 : ℕ) / (2 * σ)) *
-            Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ)) := by
-            ring
-  have hprefix_pos :
-      0 < Finset.sum (Finset.range (N + 1)) (fun n ↦ t n) :=
-    positive_stepsize_prefix_sum_pos t h_traj.stepsize_pos N
-  -- Monotonicity in the numerator transfers the exact estimate to the uniform bound.
-  calc
-    best_achieved_function_value (fun y ↦ (f y).toReal) x N - fOpt
-      ≤ (B[ω] xStar (x 0) +
-            (1 / (2 * σ)) *
-              Finset.sum (Finset.range (N + 1))
-                (fun n ↦ (t n) ^ (2 : ℕ) * ‖g n‖ ^ (2 : ℕ))) /
-          Finset.sum (Finset.range (N + 1)) (fun n ↦ t n) := hbase
-    _ ≤ (B[ω] xStar (x 0) +
-            (h_bound.L_f ^ (2 : ℕ) / (2 * σ)) *
-              Finset.sum (Finset.range (N + 1)) (fun n ↦ (t n) ^ (2 : ℕ))) /
-          Finset.sum (Finset.range (N + 1)) (fun n ↦ t n) := by
-            exact
-              div_le_div_of_nonneg_right
-                (by
-                  simpa [add_comm, add_left_comm, add_assoc] using
-                    add_le_add_right hcorr_le (B[ω] xStar (x 0)))
-                (le_of_lt hprefix_pos)
 
 omit [CompleteSpace E] in
 /-- For the adaptive mirror-descent schedule with fallback norm bound `L_f` and positive
@@ -649,7 +517,7 @@ theorem best_value_tendsto_of_stepsize_ratio
             (h_bound.L_f ^ (2 : ℕ) / (2 * σ)) * (Q k / S k) := by
     intro k
     have hbase :=
-      best_gap_le
+      mirror_descent_best_value_gap_le
         (h_problem := h_problem) (hω := hω) (hω_diff := hω_diff) (h_bound := h_bound)
         (h_traj := h_traj) hxStar k
     have hS_pos_k : 0 < S k :=
@@ -699,7 +567,7 @@ theorem best_gap_le_predefined
         hxStar_data.1 (h_traj.mem_feasible_set (0))
         (hω_diff _ (mirrorDescent_memSubdifferentialDomain hω h_traj (0))))
   have hbase :=
-    best_gap_le
+    mirror_descent_best_value_gap_le
       (h_problem := h_problem) (hω := hω) (hω_diff := hω_diff) (h_bound := h_bound)
       (h_traj := h_traj) hxStar k
   have hsum_eq :

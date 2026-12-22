@@ -12,11 +12,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem inter_eq_on_subset {E : Type*} {C N A B : Set E}
-    (hCN : C ⊆ N) (hN : N ∩ A = N ∩ B) : C ∩ A = C ∩ B := by
-  have h := congrArg (fun S => C ∩ S) hN
-  rwa [← inter_assoc, inter_eq_left.mpr hCN, ← inter_assoc, inter_eq_left.mpr hCN] at h
-
 open Classical in
 theorem exists_interior_crossing_circle_neighborhood
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -40,8 +35,8 @@ theorem exists_interior_crossing_circle_neighborhood
       IsSubdivision R K ∧ R.faces.Finite ∧
       (PiecewiseLinear.restrict R J).space = J ∧
       let C := (derivedNeighborhood R (PiecewiseLinear.restrict R J)).space
-      IsCylindricalDiagram f spliceSquare C ∧
-      (∀ x ∈ spliceSquare, f (x, 0) = f (x, 1)) ∧
+      IsCylindricalDiagram f Set.symmetricUnitSquare C ∧
+      (∀ x ∈ Set.symmetricUnitSquare, f (x, 0) = f (x, 1)) ∧
       f '' section34MarkedAxis = J ∧
       f '' (section34MarkedRibbon 0 ∪ section34MarkedRibbon 2) = C ∩ frontier X ∧
       f '' (section34MarkedRibbon 1 ∪ section34MarkedRibbon 3) = C ∩ frontier Y ∧
@@ -73,8 +68,8 @@ theorem exists_interior_crossing_circle_neighborhood
   have hΓint : (PiecewiseLinear.restrict R J).space ⊆ interior R.space := by
     rw [hJR, hRK.space_eq]
     exact hJK
-  have hNX := inter_eq_on_subset hNU hfrontX
-  have hNY := inter_eq_on_subset hNU hfrontY
+  have hNX := PiecewiseLinear.inter_eq_of_subset_of_inter_eq hNU hfrontX
+  have hNY := PiecewiseLinear.inter_eq_of_subset_of_inter_eq hNU hfrontY
   obtain ⟨f, hf, hends, hpages, haxis, hfirst, hsecond, hCN, hJint⟩ :=
     chain.exists_untwisted_page_diagram (restrict_faces_subset R J) hΓint
       hNX hNY hNW₀ hNW₁ hP₀ hP₂ hP₁ hP₃
@@ -83,12 +78,15 @@ theorem exists_interior_crossing_circle_neighborhood
       (fun x hx => hball₁ x (hJR.subset hx)) hX hY hregX hregY
   let C := (derivedNeighborhood R (PiecewiseLinear.restrict R J)).space
   have hCW₀ : C ∩ W₀ = C ∩ frontier X :=
-    (inter_eq_on_subset hCN hNW₀).symm.trans (inter_eq_on_subset hCN hNX)
+    (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNW₀).symm.trans
+      (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNX)
   have hCW₁ : C ∩ W₁ = C ∩ frontier Y :=
-    (inter_eq_on_subset hCN hNW₁).symm.trans (inter_eq_on_subset hCN hNY)
+    (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNW₁).symm.trans
+      (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNY)
   refine ⟨R, f, hRK, hRfin, hJR, hf, hends, haxis.trans hJR,
-    hfirst.trans (inter_eq_on_subset hCN hNX),
-    hsecond.trans (inter_eq_on_subset hCN hNY), ?_, hCN.trans hNU, hJR.symm.subset.trans hJint⟩
+    hfirst.trans (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNX),
+    hsecond.trans (PiecewiseLinear.inter_eq_of_subset_of_inter_eq hCN hNY),
+    ?_, hCN.trans hNU, hJR.symm.subset.trans hJint⟩
   intro i
   rw [hpages i]
   change C ∩ P i = C ∩

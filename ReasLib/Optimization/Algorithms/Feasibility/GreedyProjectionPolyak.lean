@@ -139,7 +139,7 @@ theorem greedy_projection_polyak_bridge
           have hg_ne : g k ⟨x k, Set.mem_univ _⟩ ≠ 0 := by
             intro hg0
             have : ‖g k ⟨x k, Set.mem_univ _⟩‖ = 0 := by
-              simpa [hg0]
+              simp [hg0]
             rw [hg_norm] at this
             norm_num at this
           have hactive :

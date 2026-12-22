@@ -71,7 +71,6 @@ theorem broydenClassInverseUpdate_posDef_iff (H : MatrixN) (hH : H.PosDef)
   have hy : y.ofLp ≠ 0 := by
     intro h
     apply hsy
-    change dotProduct s.ofLp y.ofLp = 0
     rw [h, dotProduct_zero]
   have hyHy := (hH.dotProduct_mulVec_pos hy).ne'
   have hsec := satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp

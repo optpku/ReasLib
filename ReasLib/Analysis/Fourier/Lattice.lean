@@ -72,7 +72,7 @@ lemma latticeCharacter_eq_coordProd {d : ℕ} (t : EuclideanSpace ℝ (Fin d)) (
       -- Proof comment: for real scalars, the coordinate inner product is ordinary multiplication.
       rw [real_inner_eq_re_inner]
       simp [RCLike.inner_apply]
-    simpa using congrArg (fun r : ℝ ↦ (r : ℂ) * Complex.I) hcoord
+    simp
   rw [hphase, Complex.exp_sum]
 
 /-- Multiplying the inverse phase at `x` with the characteristic-function

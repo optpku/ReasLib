@@ -7,6 +7,8 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.CompositionJets
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarComposition
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 
 section
 noncomputable section
@@ -18,6 +20,24 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.PDE.RicciFlow.IntrinsicSpectral
 open scoped ContDiff Manifold Topology BigOperators
+
+section
+open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+
+theorem scalar0_ccOperatorFieldComp {N : Type*} [TopologicalSpace N] [ChartedSpace ℝ N]
+    [IsManifold 𝓘(ℝ, ℝ) ∞ N] [CompactSpace N] [T2Space N]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) N)
+    (S T : SmoothCcTensor g 0 0) (x : N) :
+    TensorRSField.scalar0 (ccOperatorFieldComp g 0 0 0 S T).toSection x =
+      TensorRSField.scalar0 S.toSection x * TensorRSField.scalar0 T.toSection x := by
+  let f : C^∞⟮𝓘(ℝ, ℝ), N; ℝ⟯ :=
+    ⟨TensorRSField.scalar0 S.toSection, TensorRSField.scalar0_smooth S.toSection⟩
+  have hS : scalarCc g f = S := SmoothCcTensor.ext_scalar0 (scalar0_scalarCc g f)
+  rw [← hS, operatorFieldComposition_zero_eq_operatorFieldApply, app_scalarCc,
+    scalar0_smul_cc, scalar0_scalarCc]
+
+end
 
 variable
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]

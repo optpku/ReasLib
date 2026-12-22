@@ -37,25 +37,25 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 variable {O O' : Sheaf J CommRingCat.{u}}
 
 local instance sameSitePushforwardIsRightAdjoint (alpha : O ⟶ O') :
-    (SheafOfModules.pushforward.{u} (F := 𝟭 C) (R := ringSheaf J O')
+    (SheafOfModules.pushforward.{u} (F := 𝟭 C) (R := Sheaf.ringSheafOfComm O')
       (ringedSiteStructureMap alpha)).IsRightAdjoint := by
-  letI : (PresheafOfModules.pushforward.{u} (F := 𝟭 C) (R := (ringSheaf J O').obj)
+  let : (PresheafOfModules.pushforward.{u} (F := 𝟭 C) (R := (Sheaf.ringSheafOfComm O').obj)
       (ringedSiteStructureMap alpha).hom).IsRightAdjoint :=
     Functor.isRightAdjoint_of_leftAdjointObjIsDefined_eq_top
-      (PresheafOfModules.pullbackObjIsDefined_eq_top (F := 𝟭 C) (R := (ringSheaf J O').obj)
+      (PresheafOfModules.pullbackObjIsDefined_eq_top (F := 𝟭 C) (R := (Sheaf.ringSheafOfComm O').obj)
         (ringedSiteStructureMap alpha).hom)
-  exact (SheafOfModules.PullbackConstruction.adjunction.{u} (F := 𝟭 C) (R := ringSheaf J O')
+  exact (SheafOfModules.PullbackConstruction.adjunction.{u} (F := 𝟭 C) (R := Sheaf.ringSheafOfComm O')
     (ringedSiteStructureMap alpha)).isRightAdjoint
 
 /-- The canonical map whose image is the extension of an ideal sheaf along a morphism of
 commutative ring sheaves on the same site. -/
 noncomputable def extensionMap (I : Subobject (unitModule J O)) (alpha : O ⟶ O') :
-    (SheafOfModules.pullback.{u} (F := 𝟭 C) (R := ringSheaf J O')
+    (SheafOfModules.pullback.{u} (F := 𝟭 C) (R := Sheaf.ringSheafOfComm O')
       (ringedSiteStructureMap alpha)).obj
         (I : ringedSiteModuleCategory J O) ⟶ unitModule J O' :=
-  (SheafOfModules.pullback.{u} (F := 𝟭 C) (R := ringSheaf J O')
+  (SheafOfModules.pullback.{u} (F := 𝟭 C) (R := Sheaf.ringSheafOfComm O')
     (ringedSiteStructureMap alpha)).map I.arrow ≫
-    SheafOfModules.pullbackObjUnitToUnit (F := 𝟭 C) (R := ringSheaf J O')
+    SheafOfModules.pullbackObjUnitToUnit (F := 𝟭 C) (R := Sheaf.ringSheafOfComm O')
       (ringedSiteStructureMap alpha)
 
 /-- The extension `I O'` of an ideal sheaf along a morphism `O ⟶ O'`, defined as the image

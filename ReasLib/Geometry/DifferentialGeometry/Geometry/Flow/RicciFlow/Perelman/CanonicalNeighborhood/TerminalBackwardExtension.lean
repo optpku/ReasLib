@@ -7,7 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Regularity.Terminal.ChartJets
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Regularity.Terminal.AncientJets
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CrossModelBallCapture
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBallCapture
 
 set_option autoImplicit false
 noncomputable section
@@ -381,7 +381,7 @@ theorem metricSourceCapture_of_metric_lower_crossModel
     RiemannianMetricComplete.closedEBall_isCompact hrs P.basepoint (L * r + 1)
   filter_upwards [hlower (L * r + 1) hR] with i hi
   obtain ⟨hsrc, hbd⟩ := hi
-  have hcap := ball_subset_image_of_metric_lower_crossModel (J := I3) (I := I3)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (J := I3) (I := I3)
     P.metric ((X.obj (f i)).metric) (F.partialDiffeomorph i) P.basepoint hR hL hK hsrc hbd
   have hbase : (F.partialDiffeomorph i) P.basepoint = (X.obj (f i)).basepoint :=
     F.basepoint_map i

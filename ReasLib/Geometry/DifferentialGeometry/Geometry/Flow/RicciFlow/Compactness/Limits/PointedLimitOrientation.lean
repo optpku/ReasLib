@@ -29,18 +29,16 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth
 
-private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by simp
-
 private theorem nonempty_smoothOrientation_of_tangentOrientationSection {M : Type*}
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (o : TangentOrientationSection M) :
     Nonempty (SmoothOrientation ThreeModel M) := by
   have h3 : Nonempty (DifferentialGeometry.ManifoldOrientation ThreeModel M 3) :=
-    ⟨{ dimension_eq := finrank_threeSpace
+    ⟨{ dimension_eq := finrank_threeSpace_eq_three
        orientation := o.orientation
        locally_constant := o.locally_constant }⟩
   obtain ⟨O⟩ := (congrArg (fun n => Nonempty (DifferentialGeometry.ManifoldOrientation
-    ThreeModel M n)) finrank_threeSpace).mpr h3
+    ThreeModel M n)) finrank_threeSpace_eq_three).mpr h3
   exact ⟨DifferentialGeometry.Topology.Manifold.smoothOrientationOfManifoldOrientation
     ThreeModel O⟩
 
@@ -52,7 +50,7 @@ private theorem nonempty_tangentOrientationSection_of_smoothOrientation {M : Typ
     DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
       ThreeModel o
   obtain ⟨O₃⟩ := (congrArg (fun n => Nonempty (DifferentialGeometry.ManifoldOrientation
-    ThreeModel M n)) finrank_threeSpace).mp ⟨O⟩
+    ThreeModel M n)) finrank_threeSpace_eq_three).mp ⟨O⟩
   exact ⟨O₃⟩
 
 theorem nonempty_tangentOrientationSection_of_pointedConvergence

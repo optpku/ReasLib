@@ -863,6 +863,7 @@ variable {Ω : Type u} [mΩ : MeasurableSpace Ω]
 variable {μ : Measure Ω} [IsProbabilityMeasure μ]
 variable {ℱ : Filtration ℕ mΩ} {X : ℕ → Ω → ℝ}
 
+omit [IsProbabilityMeasure μ] in
 /-- If the pathwise supremum of the absolute martingale increments has finite expectation,
 its real value bounds every increment simultaneously almost surely. -/
 private lemma ae_abs_increment_le_toReal_iSup
@@ -885,6 +886,7 @@ private lemma ae_abs_increment_le_toReal_iSup
     exact le_iSup (fun m : ℕ ↦ ENNReal.ofReal |X (m + 1) ω - X m ω|) n
   exact (ENNReal.ofReal_le_iff_le_toReal hω.ne).1 hle
 
+omit mΩ in
 /-- A path starting at zero and stopped at its first hit of the closed upper ray at a
 nonnegative barrier `r` stays below `r + B` if every absolute increment is at most `B`. -/
 private lemma stoppedAbove_le_add_of_abs_increment_le

@@ -116,7 +116,7 @@ private lemma support_indicator_mem_constraint {s : ℕ} (S : Finset ι) (hS : S
   -- The support indicator has exactly `s` ones and every coordinate lies in `[0, 1]`.
   rw [mem_sum_of_k_largest_constraint_set_iff]
   constructor
-  · simpa [support_indicator, hS]
+  · simp [support_indicator, hS]
   · intro i
     by_cases hi : i ∈ S
     · simp [support_indicator, hi]
@@ -171,6 +171,7 @@ private lemma sum_abs_le_sum_k_largest_abs_of_card_eq {s : ℕ}
     exact_mod_cast hleE
   simpa [hpair] using hleR
 
+omit [Fintype ι] in
 /-- equal-cardinality supports have equal numbers of exchanged indices. -/
 private lemma sdiff_card_eq_of_card_eq (S T : Finset ι) (hcard : S.card = T.card) :
     (S \ T).card = (T \ S).card := by
@@ -180,6 +181,7 @@ private lemma sdiff_card_eq_of_card_eq (S T : Finset ι) (hcard : S.card = T.car
     simpa using (Finset.card_sdiff (s := S) (t := T))
   rw [hs, ht, hcard]
 
+omit [Fintype ι] in
 /-- if every exchanged element of `S` dominates every exchanged element of
 `T`, then the exchanged sum of `T` is no larger than the exchanged sum of `S`. -/
 private lemma sum_sdiff_le_of_pairwise_le (w : ι → ℝ) (S T : Finset ι)
@@ -214,6 +216,7 @@ private lemma sum_sdiff_le_of_pairwise_le (w : ι → ℝ) (S T : Finset ι)
       rw [← hcard, Finset.card_eq_zero.mpr hST0]
     simp [hST0, hTS0]
 
+omit [Fintype ι] in
 /-- the no-beneficial-swap condition upgrades to global maximality among
 supports of the same cardinality. -/
 private lemma sum_le_of_exchange_property (w : ι → ℝ) (S T : Finset ι)
@@ -340,7 +343,7 @@ private lemma sum_k_largest_abs_le_support_sum_of_swap_condition {s : ℕ}
   by_cases hSempty : S = ∅
   · have hs0 : s = 0 := by simpa [hSempty] using hScard.symm
     subst hs0
-    simp [sum_k_largest_abs, sum_of_k_largest_values, hSempty]
+    simp [sum_k_largest_abs, hSempty]
   let absx : (EuclideanSpace ℝ ι) := toLp 2 fun i ↦ |x i|
   have hs : s ≤ Fintype.card ι := by
     calc
@@ -388,19 +391,16 @@ private lemma sum_k_largest_abs_le_support_sum_of_swap_condition {s : ℕ}
       -- Split the simplex mass into the chosen support and its complement.
       calc
         (Finset.univ \ S).sum (fun i ↦ y i) + S.sum y = ∑ i : ι, y i := by
-            simpa [add_comm, add_left_comm, add_assoc] using
-              (Finset.sum_sdiff (s₁ := S) (s₂ := Finset.univ) (f := y)
-                (Finset.subset_univ S))
+            simp [add_comm]
         _ = s := hy.1
     have hmass :
         (Finset.univ \ S).sum (fun i ↦ y i) = S.sum (fun i ↦ 1 - y i) := by
       -- The outside mass equals the total missing mass on the chosen support.
       have hsum_ones : S.sum (fun _ ↦ (1 : ℝ)) = s := by
-        simpa [hScard]
+        simp [hScard]
       have hdef :
           S.sum (fun i ↦ 1 - y i) = S.sum (fun _ ↦ (1 : ℝ)) - S.sum y := by
-        simpa using (Finset.sum_sub_distrib : S.sum (fun i ↦ (1 : ℝ) - y i) =
-          S.sum (fun _ ↦ (1 : ℝ)) - S.sum y)
+        simp
       rw [hdef]
       linarith
     have houtside :
@@ -436,9 +436,7 @@ private lemma sum_k_largest_abs_le_support_sum_of_swap_condition {s : ℕ}
           S.sum (fun i ↦ w i * y i) + (Finset.univ \ S).sum (fun i ↦ w i * y i) := by
       -- Split the pairing sum into the chosen support and the complement.
       symm
-      simpa [add_comm, add_left_comm, add_assoc] using
-        (Finset.sum_sdiff (s₁ := S) (s₂ := Finset.univ) (f := fun i ↦ w i * y i)
-          (Finset.subset_univ S))
+      simp
     have hreal :
         ((toDualMap ℝ (EuclideanSpace ℝ ι) absx) y : ℝ) ≤ S.sum (fun i ↦ w i) := by
       calc

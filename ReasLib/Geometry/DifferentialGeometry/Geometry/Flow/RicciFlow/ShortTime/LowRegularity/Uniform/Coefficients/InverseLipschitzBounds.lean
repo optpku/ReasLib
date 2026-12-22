@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.L
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Sobolev.Morrey
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
 
 set_option autoImplicit false
 
@@ -79,18 +80,6 @@ private theorem idSlotJet
     iteratedCovGrad_slotInsert_self_eq_zero g 1]
   norm_num
   linarith
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
-    slotInsertEndoCc (I := I) (M := M) g 1
-        (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
-      inverseMetricDifferenceSlotCoefficient (I := I) g gm +
-        slotInsertEndoCc (I := I) (M := M) g 1
-          (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
-  rw [metricComparisonEndomorphismField_eq_diff_add_self g gm g,
-    slotInsertEndoCc_add,
-    inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
 
 theorem invCoeff_h2_lip_uniform
     (hDim : Module.finrank ℝ E = 3)
@@ -186,7 +175,7 @@ theorem invCoeff_h2_lip_uniform
           (slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))‖ ^ 2) ≤ A ^ 2 := by
     intro gm W hW hWtie
-    rw [fullSlotSplit (I := I) (M := M) g gm]
+    rw [Internal.fullSlotSplit (I := I) (M := M) g gm]
     have hdiff := (hinv g hEq hjet W gm hW hWtie).2
     calc
       _ ≤ 2 * ((∑ j ∈ Finset.range 3,

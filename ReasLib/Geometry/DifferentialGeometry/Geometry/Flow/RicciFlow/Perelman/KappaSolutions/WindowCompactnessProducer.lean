@@ -59,10 +59,6 @@ theorem arcInterval_regular_subset {A T : Real} (hA : 0 < A) (hAT : A ≤ T) :
   intro t ht
   exact ⟨by linarith [ht.1], ht.2⟩
 
-theorem realTimeInterval_ext {D D' : RealTimeInterval} (hc : D.carrier = D'.carrier)
-    (hr : D.regular = D'.regular) (hi : D.initial = D'.initial) : D = D' :=
-  _root_.DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ext hc hr hi
-
 theorem not_arcInterval_eq_ancient (A : Real) (hA : 0 < A) :
     arcInterval A ≠ CanonicalNeighborhood.ancientTimeInterval := by
   intro h
@@ -428,7 +424,7 @@ theorem highCurvatureInterval_eq_arcInterval {T : Real} (hT : 0 < T)
     CanonicalNeighborhood.FiniteHorn.highCurvatureInterval hT S x t htpos hpos i =
       arcInterval (t i * S.scalar (t i) (x i)) := by
   have hc : 0 < t i * S.scalar (t i) (x i) := mul_pos (htpos i) (hpos i)
-  refine realTimeInterval_ext ?_ ?_ ?_
+  refine RealTimeInterval.ext ?_ ?_ ?_
   · rw [arcInterval_carrier hc,
       CanonicalNeighborhood.FiniteHorn.highCurvatureInterval_carrier]
   · rw [arcInterval_regular hc,

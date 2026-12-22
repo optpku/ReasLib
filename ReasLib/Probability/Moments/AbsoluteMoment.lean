@@ -48,6 +48,7 @@ theorem absoluteMoment_eq_expectation_abs_pow (X : Ω → ℝ) (k : ℕ) (μ : M
     absoluteMoment X k μ = μ[fun ω ↦ |X ω| ^ k] := by
   simp [absoluteMoment, moment_def]
 
+omit [MeasurableSpace Ω] in
 /-- Under pointwise nonnegativity, absolute powers coincide with
 ordinary powers. -/
 private theorem abs_pow_eq_pow_of_nonneg {Z : Ω → ℝ}

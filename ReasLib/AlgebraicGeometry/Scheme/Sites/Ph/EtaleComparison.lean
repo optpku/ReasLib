@@ -8,16 +8,17 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import Mathlib.CategoryTheory.CatCommSq
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Basic
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Big
+public import Mathlib.AlgebraicGeometry.Sites.Etale
+public import ReasLib.CategoryTheory.Limits.Over.FiniteConnected
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.Small
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Basic
 public import ReasLib.CategoryTheory.Sites.AbelianSheaf.Torsion
 public import ReasLib.CategoryTheory.Sites.TopologyComparison.Situation
 

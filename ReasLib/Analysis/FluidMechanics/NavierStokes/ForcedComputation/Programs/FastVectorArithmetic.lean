@@ -18,7 +18,7 @@ open scoped Topology
 def realNameBall (a : ℕ → ℚ) (n : ℕ) : RatBall :=
   ⟨a n, (2 : ℚ) ^ (-(n : ℤ))⟩
 
-def vectorNameBall (a : ℕ → RationalVector) (n : ℕ) (j : Fin 3) : RatBall :=
+def vectorNameBall (a : ℕ → RationalVector3) (n : ℕ) (j : Fin 3) : RatBall :=
   realNameBall (fun k => a k j) n
 
 theorem realNameBall_contains {a : ℕ → ℚ} {x : ℝ}
@@ -34,7 +34,7 @@ theorem realNameBall_converges {a : ℕ → ℚ} {x : ℝ}
   rw [he]
   exact errorTolerance_tendsto
 
-theorem vectorNameBall_contains {a : ℕ → RationalVector} {v : Space}
+theorem vectorNameBall_contains {a : ℕ → RationalVector3} {v : Space}
     (ha : IsFastVectorName a v) (n : ℕ) (j : Fin 3) :
     (vectorNameBall a n j).Contains (v j) := by
   apply realNameBall_contains
@@ -42,7 +42,7 @@ theorem vectorNameBall_contains {a : ℕ → RationalVector} {v : Space}
   exact (show |v j - (a k j : ℝ)| ≤ ‖v - rationalVector (a k)‖ from
     norm_le_pi_norm (v - rationalVector (a k)) j).trans (ha k)
 
-theorem vectorNameBall_converges {a : ℕ → RationalVector} {v : Space}
+theorem vectorNameBall_converges {a : ℕ → RationalVector3} {v : Space}
     (ha : IsFastVectorName a v) (j : Fin 3) :
     RatBall.Converges (fun n => vectorNameBall a n j) (v j) := by
   apply realNameBall_converges
@@ -67,7 +67,7 @@ theorem vectorBallReady_exists {b : ℕ → Fin 3 → RatBall} {v : Space}
   exact ⟨n, fun j => by exact_mod_cast (hn j).le⟩
 
 def evaluateVectorBalls (b : ℕ → Fin 3 → RatBall) (ε : ℚ)
-    (h : ∃ n, vectorBallReady b ε n) : RationalVector :=
+    (h : ∃ n, vectorBallReady b ε n) : RationalVector3 :=
   fun j => (b (Nat.find h) j).center
 
 theorem evaluateVectorBalls_spec {v : Space} (b : ℕ → Fin 3 → RatBall)

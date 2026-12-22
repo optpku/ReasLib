@@ -164,7 +164,10 @@ structure ConjugateSubgradientMethod (n : ℕ) where
   iterate_one : iterate 1 = initialPoint
   subgradient_one_mem : subgradient 1 ∈ innerProductSubdifferentialAt objective initialPoint
   activeSet_one : activeSet 1 = ({1} : Finset ℕ)
+  /-- The initial direction is the restart direction `d₁ = -g₁`. -/
   direction_one : direction 1 = -subgradient 1
+  /-- After the first step, the direction satisfies the combination and orthogonality
+  conditions for the retained directions. -/
   stepTwoSpec :
     ∀ k, 1 < k →
       ConjugateSubgradientMethod.IsDirectionUpdate
@@ -184,9 +187,12 @@ structure ConjugateSubgradientMethod (n : ℕ) where
         m₂
         m₃
         ε
+  /-- On continuation, the next subgradient is taken at the trial point `y_k`. -/
   trialSubgradient_mem :
     ∀ k, 1 ≤ k → η < ‖direction k‖ →
       subgradient (k + 1) ∈ innerProductSubdifferentialAt objective (trialPoint k)
+  /-- On continuation, if any trial-point subgradient passes the endpoint test, the chosen
+  subgradient `g_(k + 1)` must pass it as well. -/
   subgradient_succ_accepts_of_hasAcceptingBundleSubgradient :
     ∀ k, 1 ≤ k → η < ‖direction k‖ →
       ConjugateSubgradientMethod.HasAcceptingSubgradient
@@ -259,24 +265,6 @@ theorem mem_dropSetAt_iff
         method.ε < ‖method.iterate i - method.iterate (k + 1)‖ := by
   simp [dropSetAt]
 
-/-- The initial direction is the restart direction `d₁ = -g₁`. -/
-theorem direction_one_eq_neg_subgradient
-    (method : ConjugateSubgradientMethod n) :
-    method.direction 1 = -method.subgradient 1 :=
-  method.direction_one
-
-/-- At every stage `k > 1`, the run satisfies the direction combination and
-retained-direction orthogonality conditions. -/
-theorem isDirectionUpdate_at
-    (method : ConjugateSubgradientMethod n) {k : ℕ} (hk : 1 < k) :
-    IsDirectionUpdate
-      method.subgradient
-      method.activeSet
-      method.conjugateCoefficient
-      method.direction
-      k :=
-  method.stepTwoSpec k hk
-
 /-- At every stage `k > 1`, the run's direction equals the active-set combination
 `-g_k + ∑_{i ∈ I_k ∖ {k}} β_(k,i) d_i`. -/
 theorem direction_eq_combination
@@ -308,13 +296,6 @@ theorem inner_subgradient_direction_eq_zero
       method.direction
       k).1 (method.stepTwoSpec k hk) |>.2 i hi
 
-/-- At the initial point `x₁`, the recorded vector `g₁` is a subgradient of
-`method.objective`. -/
-theorem subgradient_one_mem_at_initialPoint
-    (method : ConjugateSubgradientMethod n) :
-    method.subgradient 1 ∈ innerProductSubdifferentialAt method.objective method.initialPoint :=
-  method.subgradient_one_mem
-
 /-- At a continuing stage `1 ≤ k` with `η < ‖d_k‖`, the trial point is `x_k + α_k • d_k`. -/
 theorem trialPoint_eq_add_smul_direction
     (method : ConjugateSubgradientMethod n) {k : ℕ}
@@ -329,31 +310,6 @@ theorem trialPoint_eq_add_smul_direction
       method.m₂
       method.m₃
       method.ε).1 (method.trialStep k hk hcontinue)).1
-
-/-- At a continuing stage `1 ≤ k` with `η < ‖d_k‖`, the successor subgradient
-`g_(k + 1)` belongs to the objective's subdifferential at the trial point `y_k`. -/
-theorem subgradient_succ_mem_at_trialPoint
-    (method : ConjugateSubgradientMethod n) {k : ℕ}
-    (hk : 1 ≤ k) (hcontinue : method.η < ‖method.direction k‖) :
-    method.subgradient (k + 1) ∈ innerProductSubdifferentialAt method.objective (method.trialPoint k) :=
-  method.trialSubgradient_mem k hk hcontinue
-
-/-- At a continuing stage `1 ≤ k` with `η < ‖d_k‖`, the existence of an accepting
-subgradient at the trial point implies that `g_(k + 1)` itself passes the endpoint test. -/
-theorem subgradient_succ_accepts
-    (method : ConjugateSubgradientMethod n) {k : ℕ}
-    (hk : 1 ≤ k) (hcontinue : method.η < ‖method.direction k‖)
-    (haccept :
-      HasAcceptingSubgradient
-        method.objective
-        (method.trialPoint k)
-        (method.direction k)
-        method.m₁) :
-    SatisfiesConjugateSubgradientAcceptanceTest
-      (method.subgradient (k + 1))
-      (method.direction k)
-      method.m₁ :=
-  method.subgradient_succ_accepts_of_hasAcceptingBundleSubgradient k hk hcontinue haccept
 
 /-- At a continuing stage `1 ≤ k` with `η < ‖d_k‖`, the next iterate is the trial
 point if an accepting subgradient exists, and is the current iterate otherwise. -/

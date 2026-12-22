@@ -20,7 +20,7 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Independence.InfinitePi
 import ReasLib.Probability.Process.PartialSum.Convergence
-import ReasLib.Probability.Process.PartialSum.Filtration
+import all ReasLib.Probability.Process.PartialSum.Filtration
 
 /-!
 # A Gaussian limit with infinite absolute first moments
@@ -292,14 +292,6 @@ private lemma lintegral_abs_add_integrable_eq_top
   have hZ_ne_top : ∫⁻ ω, ENNReal.ofReal |Z ω| ∂P ≠ ⊤ := ne_of_lt hltZ
   exact hZ_ne_top hZ
 
-/-- Partial sums commute with pointwise addition. -/
-private lemma partialSum_add
-    {Ω : Type*} [MeasurableSpace Ω] (Y Z : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
-    partialSum (fun k ω' ↦ Y k ω' + Z k ω') n ω =
-      partialSum Y n ω + partialSum Z n ω := by
-  -- Proof comment: finite sums distribute over pointwise addition.
-  simp [partialSum, Finset.sum_add_distrib]
-
 /-- There exists a sequence of mutually independent measurable real random variables, each
 with infinite absolute first moment, whose uncentered partial sums divided by `√n` converge
 in distribution to the standard Gaussian law. -/
@@ -319,7 +311,7 @@ public theorem exists_iIndepFun_infiniteAbsMoment_gaussianLimit :
     simpa [ν] using unitIntervalInvLaw_notIntegrable
   let Ω : Type u := heavyTailCLTSpace
   -- Local instance justification (proof-local temporary data): the infinite product and its projection laws require mass one for each marginal of this family.
-  letI : ∀ i : ULift.{u} ℕ, IsProbabilityMeasure (pairMarginalAt ν i) := fun i ↦
+  let : ∀ i : ULift.{u} ℕ, IsProbabilityMeasure (pairMarginalAt ν i) := fun i ↦
     pairMarginalIsProbability ν i.down
   let P : Measure Ω := Measure.infinitePi (pairMarginalAt ν)
   let Y : ℕ → Ω → ℝ := gaussianCoordinate
@@ -347,7 +339,7 @@ public theorem exists_iIndepFun_infiniteAbsMoment_gaussianLimit :
     -- measure.
     intro n
     -- Local instance justification (proof-local temporary data): the product projection needs the concrete spike factor to have mass one.
-    letI : IsProbabilityMeasure (rareSpikeLaw ν n) := rareSpikeLawIsProbability ν n
+    let : IsProbabilityMeasure (rareSpikeLaw ν n) := rareSpikeLawIsProbability ν n
     have hfst :
         HasLaw Prod.fst (gaussianReal 0 1) (pairMarginal ν n) :=
       (measurePreserving_fst (μ := gaussianReal 0 1) (ν := rareSpikeLaw ν n)).hasLaw
@@ -357,7 +349,7 @@ public theorem exists_iIndepFun_infiniteAbsMoment_gaussianLimit :
     -- measure.
     intro n
     -- Local instance justification (proof-local temporary data): the product projection requires the concrete spike factor to be s-finite.
-    letI : IsProbabilityMeasure (rareSpikeLaw ν n) := rareSpikeLawIsProbability ν n
+    let : IsProbabilityMeasure (rareSpikeLaw ν n) := rareSpikeLawIsProbability ν n
     have hsnd :
         HasLaw Prod.snd (rareSpikeLaw ν n) (pairMarginal ν n) :=
       (measurePreserving_snd (μ := gaussianReal 0 1) (ν := rareSpikeLaw ν n)).hasLaw

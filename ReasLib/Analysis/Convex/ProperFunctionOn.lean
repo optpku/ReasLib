@@ -208,7 +208,7 @@ lemma properConvexFunctionOn_extendedIndicator_add_const_singleton {n : Nat}
     have :
         (fun x => extendedIndicator ({a} : Set (Fin n → Real)) x + (c : EReal)) a ≤
           (c : EReal) := by
-      simp [extendedIndicator_singleton_add_const_apply]
+      simp
     exact
       (mem_epigraph_univ_iff
         (f := fun x => extendedIndicator ({a} : Set (Fin n → Real)) x + (c : EReal))).2 this

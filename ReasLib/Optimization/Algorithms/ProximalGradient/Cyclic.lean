@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 public import ReasLib.Algebra.Group.BlockUpdate
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Optimization.Algorithms.ProximalGradient.BlockDescent
 import Mathlib.Tactic.GCongr
 
@@ -953,7 +954,7 @@ lemma cbpg_outer_cycle_ereal_coefficient_bound
           (fun j : Fin p ↦
             ((((Li j : ℝ) / 2) *
                 ‖stage k j.1 - stage k (j.1 + 1)‖ ^ (2 : ℕ) : ℝ) : EReal)) := by
-    exact ereal_coe_sum Finset.univ
+    exact EReal.coe_finsetSum Finset.univ
       (fun j : Fin p ↦
         ((Li j : ℝ) / 2) * ‖stage k j.1 - stage k (j.1 + 1)‖ ^ (2 : ℕ))
   have hcast :

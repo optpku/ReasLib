@@ -100,7 +100,7 @@ namespace L2Prod
     [CompleteSpace E] [CompleteSpace F] :
     CompleteSpace (E × F) := by
   -- Local instance justification (defeq pin): completeness is for the transported product topology.
-  letI := seminormedAddCommGroupToProd E F
+  let := seminormedAddCommGroupToProd E F
   infer_instance
 
 /-- The coordinate map to `WithLp 2 (E × F)` is a real linear isometry when the raw

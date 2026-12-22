@@ -49,7 +49,7 @@ theorem intrinsicFramedExp_image_closedBall (p : M) {R : Real} (hR : 0 ≤ R) :
     have hfin : riemannianEDist I p q ≠ ⊤ :=
       ne_of_lt (lt_of_le_of_lt hq ENNReal.ofReal_lt_top)
     obtain ⟨v, hvexp, hvnorm⟩ :=
-      hopf_rinow_expMapIntrinsic_surjective_minimizing_of_ne_top (I := I) g hEnorm p q hfin
+      minExp_of_ne_top (I := I) g hEnorm p q hfin
     refine ⟨(normalFrame (I := I) g p).symm v, ?_, ?_⟩
     · rw [Metric.mem_closedBall, dist_zero_right,
         ← normalFrame_sqrt (I := I) g p ((normalFrame (I := I) g p).symm v),

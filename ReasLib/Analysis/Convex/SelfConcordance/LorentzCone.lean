@@ -105,7 +105,7 @@ private theorem negLog_quadratic_model_firstDeriv_at_zero
     calc
       deriv (fun t : ℝ ↦ -Real.log (q t)) 0
           = -deriv (fun t : ℝ ↦ Real.log (q t)) 0 := by
-              simpa using (deriv.neg (f := fun t : ℝ ↦ Real.log (q t)) (x := 0))
+              simp
       _ = -((q 0)⁻¹ * deriv q 0) := by
             rw [hcomp_log]
   calc
@@ -201,7 +201,7 @@ private theorem negLog_quadratic_model_directional_data_at_zero
       _ = deriv^[2] Inv.inv phi0 := by
             rw [iteratedDeriv_eq_iterate]
       _ = 2 * phi0 ^ (-3 : ℤ) := by
-            simpa using iter_deriv_inv 2 phi0
+            simp
       _ = 2 * (phi0 ^ (3 : ℕ))⁻¹ := by
             rw [zpow_neg]
             field_simp [hphi.ne']
@@ -516,7 +516,7 @@ theorem secondOrderConeBarrier_isSelfConcordantBarrierOnWith :
     calc
       0 ≤ 4 * (c ^ (2 : ℕ) - s * d) / s ^ (2 : ℕ) :=
         div_nonneg (mul_nonneg (by norm_num) hdisc) (sq_nonneg s)
-      _ = _ := by field_simp [hs.ne'] <;> ring
+      _ = _ := by field_simp [hs.ne']; ring
   have hstd : ConvexAnalysis.IsStandardSelfConcordantOn dom F := by
     refine ⟨hopen, hsmoothOn, ?_, ?_⟩
     · refine (convexOn_iff_hessian_quadratic_form_nonneg hopen hconv

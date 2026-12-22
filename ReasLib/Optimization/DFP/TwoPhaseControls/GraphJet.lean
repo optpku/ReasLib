@@ -112,4 +112,10 @@ theorem slowGraphJetPath_apply (ε : ℝ) :
       (ε, 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4, 1 + 8 * ε ^ 3) := by
   simp [slowGraphJetPath, graphJetPath, sub_eq_add_neg, neg_div, neg_mul]
 
+/-- The polynomial slow-graph path starts at the base two-leg state `(0, 2, 1)`. -/
+theorem slowGraphJetPath_zero :
+    slowGraphJetPath 0 = ((0, 2, 1) : ℝ × ℝ × ℝ) := by
+  rw [slowGraphJetPath_apply]
+  norm_num
+
 end DFP.TwoLeg

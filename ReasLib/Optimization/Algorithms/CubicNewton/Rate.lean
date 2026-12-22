@@ -203,7 +203,8 @@ lemma contraction_pow_le_exp (n : ℕ) :
       ((2 : ℝ) * Real.sqrt (L₃ : ℝ)) /
         ((2 : ℝ) * Real.sqrt (L₃ : ℝ) + Real.sqrt (σ₃ : ℝ)) = 1 - t
     dsimp [d, t]
-    field_simp [hd_ne] <;> ring
+    field_simp [hd_ne]
+    ring
   have hbase : ρ ≤ Real.exp (-t) := by
     rw [hrho_eq]
     exact Real.one_sub_le_exp_neg t
@@ -855,6 +856,7 @@ theorem minGradientNorm_le_four_mul_window_intermediate_bound
             ((m : ℝ) ^ (2 : ℕ) * ((3 * m : ℝ) + 1) * ((3 * m : ℝ) + 2)))
           (2 / 3 : ℝ) := hraised
 
+omit [InnerProductSpace ℝ E] [CompleteSpace E] in
 /-- For `m ≥ 1` and `L3 > 0`, bounding `m² (3m + 1) (3m + 2)` below by `m⁴` gives
 `(8 L3^(3/2) R₀^3 / (m² (3m + 1) (3m + 2)))^(2/3) ≤ 2^8 L3 R₀² / (4m)^(8/3)`,
 where `R₀ = ‖x0 - xStar‖`. -/

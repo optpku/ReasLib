@@ -23,9 +23,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (2 + 1))) = 2 + 1) :=
-  ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
 private local instance (O : TopologicalSpace.Opens NeckCylinder) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

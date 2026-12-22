@@ -68,7 +68,7 @@ theorem Over.mkIdTerminal.from.isStronglyCartesian {X : C} (a : Over X) :
     simp only [Over.mkIdTerminal_from_left, Category.id_comp]
     exact (Category.comp_id a.hom).symm
   · intro b g phi hphi
-    letI := hphi
+    let := hphi
     have hmap : g ≫ a.hom = phi.left := by
       have h := IsHomLift.fac (Over.forget X) (g ≫ a.hom) phi
       change g ≫ a.hom = 𝟙 b.left ≫ phi.left ≫ 𝟙 X at h
@@ -84,7 +84,7 @@ theorem Over.mkIdTerminal.from.isStronglyCartesian {X : C} (a : Over X) :
       simp only [Category.id_comp, Category.comp_id]
     · exact Over.mkIdTerminal.hom_ext _ _
     · intro psi' hpsi'
-      letI := hpsi'.1
+      let := hpsi'.1
       have h := IsHomLift.fac' (Over.forget X) g psi'
       change psi'.left = 𝟙 b.left ≫ g ≫ 𝟙 a.left at h
       apply Over.OverMorphism.ext

@@ -92,7 +92,7 @@ private theorem coeffAction_component_memLp
           simpa using
             (Continuous.comp_aestronglyMeasurable (continuous_apply j)
               hg_ofLp).aemeasurable
-        exact (A.measurable_apply i j).aemeasurable.mul hgj
+        exact (A.measurable_comp i j).aemeasurable.mul hgj
       convert hmeas_sum using 1
       ext x
       simp

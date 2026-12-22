@@ -15,7 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-
 noncomputable def axialRecenterRadius {a : ℝ} (c : AxialInterval a) : ℝ :=
   min ((c : ℝ) + a) (a - (c : ℝ)) / 2
 
@@ -61,7 +60,6 @@ theorem axialRecenter_coe {a : ℝ} (c : AxialInterval a)
     (axialRecenter c t : ℝ) = (c : ℝ) + (t : ℝ) :=
   rfl
 
-
 theorem axialRecenter_isOpenEmbedding {a : ℝ} (c : AxialInterval a) :
     IsOpenEmbedding (axialRecenter c) := by
   let g : AxialInterval (axialRecenterRadius c) → ℝ :=
@@ -75,13 +73,11 @@ theorem axialRecenter_isOpenEmbedding {a : ℝ} (c : AxialInterval a) :
   funext t
   rfl
 
-
 def recenteredBicollar
     {N : Type*} {a : ℝ}
     (Φ : SphereTwo × AxialInterval a → N) (c : AxialInterval a) :
     SphereTwo × AxialInterval (axialRecenterRadius c) → N :=
   fun x ↦ Φ (x.1, axialRecenter c x.2)
-
 
 theorem recenteredBicollar_isOpenEmbedding
     {N : Type*} [TopologicalSpace N] {a : ℝ}
@@ -145,7 +141,7 @@ theorem smoothBicollar_isOpenEmbedding
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
         Module.finrank ℝ EuclideanThree := by
     norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-  exact Manifold.isOpen_range_of_isSmoothEmbedding
+  exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
     (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
     (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
 

@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev PositiveE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev PositiveS2 := Metric.sphere (0 : PositiveE3) 1
 private abbrev PositiveIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ PositiveE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def positiveCuttingCylinder (r : ℝ) : Opens (PositiveS2 × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < r}, isOpen_Ioo.preimage continuous_snd⟩

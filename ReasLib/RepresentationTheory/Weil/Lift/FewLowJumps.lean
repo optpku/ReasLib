@@ -69,8 +69,9 @@ lemma relLength_deepConstants_le {i'} a A B (f : i.stepBack a = i') (ha : ∀ v,
   swap
   choose x' n m b e using (mem_sup.1 <| hx · |>.2)
   choose y d q B using (exists_inclKer_eq_of_projTriv_eq_zero <| b ·)
-  peel 3 exists_comb_of_jumpMultiplicity_le c hk .refl a i f
-    (by clear * - hu ho; grind [AntitoneOn]) (⟨_, B · (m _).2⟩) d with b t
+  obtain ⟨b, j, hj, t⟩ := exists_comb_of_jumpMultiplicity_le c hk .refl a i f
+    (by clear * - hu ho; grind [AntitoneOn]) (⟨_, B · (m _).2⟩) d
+  refine ⟨b, j, hj, ?_⟩
   obtain ⟨w, m, z, o, s⟩ := mem_sup.1 t
   have t := sum_smul_mem (t := univ) _ b fun l _ ↦ (hx l).1
   have m : ⟨_, S.inclKer.wittMap_mem_kisinLoc w.2⟩ ∈ locKisinPart (S.kerWithExponents i _) :=
@@ -127,8 +128,9 @@ lemma exists_relLength_deepConstants_le i : Submodule.relLength (S.constantAt i)
     refine Submodule.relLength_trans (ih (by lia))
       ((Submodule.relLength_comap ..).ge.trans (relLength_le_of_relations _ (fun x ⟨_, ⟨d, e⟩, _⟩ ↦
       by simpa [e] using X a d _ (by clear * - h₀; simp; grind)) fun x l ↦ ?_))
-    peel 3 exists_comb_of_jumpMultiplicity_le _ hk (sum_le_sum fun _ _ ↦
-      jump_extension_le _ (by omega)) 0 i rfl (by simp [raisedAtE]) x (l · |>.1.1) with b m
+    obtain ⟨b, j, hj, m⟩ := exists_comb_of_jumpMultiplicity_le _ hk (sum_le_sum fun _ _ ↦
+      jump_extension_le _ (by omega)) 0 i rfl (by simp [raisedAtE]) x (l · |>.1.1)
+    refine ⟨b, j, hj, ?_⟩
     rw [sup_of_le_right fun _ e ↦ mem_withExponents_of_le e (by clear * -; grind)] at m
     exact ⟨_, (sum_smul_mem _ b fun j _ ↦ (l j).1.2).rec fun x s ↦
       ⟨mem_withExponents_of_le (mem_withExponents_of_deep m s) (by clear * - h₀; grind), x, s⟩, rfl⟩

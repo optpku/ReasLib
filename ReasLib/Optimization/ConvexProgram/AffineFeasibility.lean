@@ -276,7 +276,7 @@ lemma affineFeasibilityFamily_nonpos_of_mem
   | inr s =>
       cases s with
       | inl q =>
-          simpa [affineFeasibilityFamily, hEq q]
+          simp [affineFeasibilityFamily, hEq q]
       | inr q =>
           simp [affineFeasibilityFamily, hEq q]
 

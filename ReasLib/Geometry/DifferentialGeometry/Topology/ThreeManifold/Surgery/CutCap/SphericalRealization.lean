@@ -17,12 +17,9 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : ChartedSpace (EuclideanHalfSpace 3)
-    (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
 
-local instance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private theorem linearEquiv_symm_trans_comp_eq {U V W X : Type*}
     [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
@@ -287,7 +284,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 variable {P Q D N : OrientedThreeStage.{u}} (X : SmoothCutCapTransition P Q D N)
 

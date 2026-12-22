@@ -63,7 +63,7 @@ theorem exists_marked_cell_side_alignment
     (hregX : closure (interior X) = X) (hregY : closure (interior Y) = Y) :
     ∃ H : (ℝ × ℝ) × ℝ → E, IsPLHomeomorphOn H spliceCylinder C ∧
       (∀ t, H (0, t) = G (0, t)) ∧
-      (∀ T : Set ℝ, H '' (spliceSquare ×ˢ T) = G '' (spliceSquare ×ˢ T)) ∧
+      (∀ T : Set ℝ, H '' (Set.symmetricUnitSquare ×ˢ T) = G '' (Set.symmetricUnitSquare ×ˢ T)) ∧
       H '' section34MarkedRibbon 0 = (C ∩ S₀) ∩ Y ∧
       H '' section34MarkedRibbon 2 = (C ∩ S₀) \ interior Y ∧
       H '' section34MarkedRibbon 1 = (C ∩ S₁) ∩ X ∧

@@ -48,6 +48,23 @@ noncomputable abbrev mapAEMeasurable {α β : Type*} [MeasurableSpace α] [Measu
     ProbabilityMeasure β :=
   μ.map f
 
+/-- A probability law on a pullback product sigma-algebra is determined
+by its pushforward along the full coordinate family. -/
+theorem eq_of_map_eq_of_comap_pi
+    {Ω : Type*} {ι : Type*} {α : ι → Type*} [mΩ : MeasurableSpace Ω]
+    [∀ i, MeasurableSpace (α i)] {P Q : ProbabilityMeasure Ω} {X : Ω → ∀ i, α i}
+    (hX :
+      mΩ =
+        MeasurableSpace.comap X (inferInstance : MeasurableSpace ((i : ι) → α i)))
+    (hmap : (P : Measure Ω).map X = (Q : Measure Ω).map X) :
+    P = Q := by
+  apply ProbabilityMeasure.toMeasure_injective
+  have hXm : Measurable X := Measurable.of_comap_le hX.ge
+  refine Measure.ext fun s hs ↦ ?_
+  have hs' : MeasurableSet[MeasurableSpace.comap X inferInstance] s := hX ▸ hs
+  obtain ⟨t, ht, rfl⟩ := MeasurableSpace.measurableSet_comap.mp hs'
+  rw [← Measure.map_apply hXm ht, hmap, Measure.map_apply hXm ht]
+
 end MeasureTheory.ProbabilityMeasure
 
 namespace Measurable

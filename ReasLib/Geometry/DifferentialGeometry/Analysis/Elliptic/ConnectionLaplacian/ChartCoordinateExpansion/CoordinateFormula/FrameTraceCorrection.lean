@@ -279,7 +279,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+protected lemma Internal.chartProjection_covRS_chartBasis_eq_partial_add_lower
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (m : Fin (Module.finrank ℝ E))
@@ -441,7 +441,7 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
                 covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y) := by
       refine Finset.sum_congr rfl (fun i _ => ?_)
       refine Finset.sum_congr rfl (fun m _ => ?_)
-      rw [chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+      rw [Internal.chartProjection_covRS_chartBasis_eq_partial_add_lower
         (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
     rw [hStep2]
     have hcoord_eq : ∀ i m : Fin (Module.finrank ℝ E),
@@ -580,7 +580,7 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
                 chartPushedRaw I α
                   (tensorChartComponentRaw (I := I) (M := M) g r s T₀ α I' J') y := by
         intro m
-        rw [covDerivComponent_lowerOrder_eq_linearCombination
+        rw [covDerivLowerOrderTerm_def
           (I := I) (M := M) g r s T₀ α m Idx Jdx y]
         rw [← Finset.sum_product']
         refine Finset.sum_congr rfl (fun p _ => ?_)

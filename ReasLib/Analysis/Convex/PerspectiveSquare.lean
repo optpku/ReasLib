@@ -102,11 +102,11 @@ theorem gradient_eq_of_pos {z : ℝ × ℝ} (hz : 0 < z.1) :
       (withTopRealPart extension) z =
         (-((z.2 / z.1) ^ (2 : ℕ)), (2 : ℝ) * (z.2 / z.1)) := by
   -- Local instance justification (defeq pin): the derivative is taken with the norm in the gradient statement.
-  letI := L2Prod.normedAddCommGroupToProd ℝ ℝ
+  let := L2Prod.normedAddCommGroupToProd ℝ ℝ
   -- Local instance justification (defeq pin): the Riesz map must use the inner product in the gradient statement.
-  letI := L2Prod.innerProductSpaceToProd ℝ ℝ
+  let := L2Prod.innerProductSpaceToProd ℝ ℝ
   -- Local instance justification (defeq pin): the Riesz map uses completeness for the fixed product geometry.
-  letI := L2Prod.completeSpaceToProd ℝ ℝ
+  let := L2Prod.completeSpaceToProd ℝ ℝ
   let gradVec : ℝ × ℝ :=
     (-(z.2 ^ (2 : ℕ)) * (z.1 ^ (2 : ℕ))⁻¹, ((2 : ℝ) * z.2) * z.1⁻¹)
   -- The positive half-plane is open, so near z the real representative is the rational branch.

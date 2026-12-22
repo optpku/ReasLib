@@ -35,8 +35,8 @@ public def oneIndex (multiplicity weight componentGenus : ℕ) (hm : 0 < multipl
   NumericalType.of 1 Nat.zero_lt_one (fun _ => multiplicity) (fun _ => weight)
     (fun _ => componentGenus) (fun _ _ => 0) (fun _ => hm) (fun _ => hw)
     (fun _ _ => rfl) (fun _ _ _ => le_rfl)
-    (fun I hI hI_univ => False.elim (hI_univ (Set.Nonempty.eq_univ hI)))
-    (fun _ => Finset.sum_eq_zero (fun j hj => zero_mul (multiplicity : ℤ)))
+    (fun _ hI hI_univ => False.elim (hI_univ (Set.Nonempty.eq_univ hI)))
+    (fun _ => Finset.sum_eq_zero (fun _ _ => zero_mul (multiplicity : ℤ)))
     (fun _ _ => dvd_zero _)
 
 /-- The diagonal intersection of a one-index numerical type is zero. -/

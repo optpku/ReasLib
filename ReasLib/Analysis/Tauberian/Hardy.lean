@@ -14,6 +14,7 @@ To cite Aristotle, tag @Aristotle-Harmonic on GitHub PRs/issues, and add as co-a
 Co-authored-by: Aristotle (Harmonic) <aristotle-harmonic@harmonic.fun>
 -/
 
+import ReasLib.Data.Finset.SumThrough
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Intervals
@@ -45,19 +46,14 @@ set_option autoImplicit false
 noncomputable section
 
 /-
-The partial sum s_n of the series u_n.
--/
-def hardy_s (u : ℕ → ℝ) (n : ℕ) : ℝ := ∑ i ∈ Finset.range (n + 1), u i
-
-/-
 The arithmetic mean sigma_n of the partial sums s_n.
 -/
-def hardy_sigma (u : ℕ → ℝ) (n : ℕ) : ℝ := (∑ i ∈ Finset.range (n + 1), hardy_s u i) / (n + 1)
+def hardy_sigma (u : ℕ → ℝ) (n : ℕ) : ℝ := (∑ i ∈ Finset.range (n + 1), Finset.sumThrough u i) / (n + 1)
 
 /-
 The delayed arithmetic mean sigma_{n,k}.
 -/
-def hardy_sigma_delayed (u : ℕ → ℝ) (n k : ℕ) : ℝ := (∑ i ∈ Finset.Ioc n (n + k), hardy_s u i) / k
+def hardy_sigma_delayed (u : ℕ → ℝ) (n k : ℕ) : ℝ := (∑ i ∈ Finset.Ioc n (n + k), Finset.sumThrough u i) / k
 
 /-
 Express delayed arithmetic means in terms of arithmetic means. Note: Corrected a likely typo in the source text from n/k to (n+1)/k.
@@ -126,18 +122,18 @@ theorem hardy_sigma_delayed_tendsto (u : ℕ → ℝ) (S : ℝ) (k : ℕ → ℕ
 Identity for the difference between delayed arithmetic mean and partial sum.
 -/
 theorem hardy_sigma_delayed_sub_s_eq (u : ℕ → ℝ) (n k : ℕ) (hk : k ≠ 0) :
-    hardy_sigma_delayed u n k - hardy_s u n =
+    hardy_sigma_delayed u n k - Finset.sumThrough u n =
     (1 / k) * ∑ j ∈ Finset.Icc 1 k, (k - j + 1 : ℝ) * u (n + j) := by
   field_simp;
   -- By definition of $hardy_sigma_delayed$, we can rewrite the left-hand side of the equation.
-  have h_def : hardy_sigma_delayed u n k - hardy_s u n = (1 / k : ℝ) * ∑ j ∈ Finset.Icc 1 k, (hardy_s u (n + j) - hardy_s u n) := by
-    unfold hardy_sigma_delayed hardy_s; norm_num [ Finset.sum_Ioc_succ_top, (Nat.succ_eq_succ ▸ Finset.Icc_succ_left_eq_Ioc) ] ; ring_nf;
+  have h_def : hardy_sigma_delayed u n k - Finset.sumThrough u n = (1 / k : ℝ) * ∑ j ∈ Finset.Icc 1 k, (Finset.sumThrough u (n + j) - Finset.sumThrough u n) := by
+    unfold hardy_sigma_delayed Finset.sumThrough; norm_num [ Finset.sum_Ioc_succ_top, (Nat.succ_eq_succ ▸ Finset.Icc_succ_left_eq_Ioc) ] ; ring_nf;
     rw [ show ( Finset.Ioc n ( n + k ) ) = Finset.image ( fun x => n + x ) ( Finset.Ioc 0 k ) from ?_, Finset.sum_image ] <;> norm_num ; ring_nf;
     norm_num [ hk ];
-  -- By definition of $hardy_s$, we can rewrite the sum inside the parentheses.
-  have h_sum : ∑ j ∈ Finset.Icc 1 k, (hardy_s u (n + j) - hardy_s u n) = ∑ j ∈ Finset.Icc 1 k, ∑ m ∈ Finset.Icc 1 j, u (n + m) := by
+  -- By definition of $Finset.sumThrough$, we can rewrite the sum inside the parentheses.
+  have h_sum : ∑ j ∈ Finset.Icc 1 k, (Finset.sumThrough u (n + j) - Finset.sumThrough u n) = ∑ j ∈ Finset.Icc 1 k, ∑ m ∈ Finset.Icc 1 j, u (n + m) := by
     refine' Finset.sum_congr rfl fun j hj => _;
-    erw [ Finset.sum_Ico_eq_sub _ _ ] <;> norm_num [ Finset.sum_range_succ, hardy_s ];
+    erw [ Finset.sum_Ico_eq_sub _ _ ] <;> norm_num [ Finset.sum_range_succ, Finset.sumThrough ];
     rw [ Finset.sum_range_add ] ; ring_nf;
   -- By interchanging the order of summation, we can rewrite the double sum.
   have h_interchange : ∑ j ∈ Finset.Icc 1 k, ∑ m ∈ Finset.Icc 1 j, u (n + m) = ∑ m ∈ Finset.Icc 1 k, ∑ j ∈ Finset.Icc m k, u (n + m) := by
@@ -151,7 +147,7 @@ Bound on the difference between delayed arithmetic mean and partial sum.
 -/
 theorem hardy_sigma_delayed_bound (u : ℕ → ℝ) (n k : ℕ) (A : ℝ) (hk : k ≠ 0)
     (h_u_bound : ∀ m, n < m → m ≤ n + k → |u m| ≤ A / m) :
-    |hardy_sigma_delayed u n k - hardy_s u n| ≤ (k : ℝ) / (n + 1) * A := by
+    |hardy_sigma_delayed u n k - Finset.sumThrough u n| ≤ (k : ℝ) / (n + 1) * A := by
   -- Applying the bound $|u_{n+j}| \leq A / (n+j)$ to each term in the sum.
   have h_sum_bound : ∑ j ∈ Finset.Icc 1 k, (k - j + 1 : ℝ) * |u (n + j)| ≤ ∑ j ∈ Finset.Icc 1 k, (k - j + 1 : ℝ) * (A / (n + j : ℝ)) := by
     exact Finset.sum_le_sum fun x hx => mul_le_mul_of_nonneg_left ( mod_cast h_u_bound _ ( by linarith [ Finset.mem_Icc.mp hx ] ) ( by linarith [ Finset.mem_Icc.mp hx ] ) ) ( by linarith [ show ( x : ℝ ) ≤ k by norm_cast; linarith [ Finset.mem_Icc.mp hx ] ] );
@@ -164,7 +160,7 @@ theorem hardy_sigma_delayed_bound (u : ℕ → ℝ) (n k : ℕ) (A : ℝ) (hk : 
     · exact le_trans ( abs_nonneg _ ) ( h_u_bound ( n + x ) ( by linarith [ Finset.mem_Icc.mp hx ] ) ( by linarith [ Finset.mem_Icc.mp hx ] ) ) |> le_trans <| by norm_num;
     · positivity;
   -- Applying the bound $|(k - j + 1) u_{n+j}| \leq k |u_{n+j}|$ to each term in the sum and using the triangle inequality.
-  have h_triangle : |hardy_sigma_delayed u n k - hardy_s u n| ≤ (1 / k : ℝ) * ∑ j ∈ Finset.Icc 1 k, (k - j + 1 : ℝ) * |u (n + j)| := by
+  have h_triangle : |hardy_sigma_delayed u n k - Finset.sumThrough u n| ≤ (1 / k : ℝ) * ∑ j ∈ Finset.Icc 1 k, (k - j + 1 : ℝ) * |u (n + j)| := by
     rw [ hardy_sigma_delayed_sub_s_eq u n k hk ];
     rw [ abs_mul, abs_of_nonneg ( by positivity ) ];
     exact mul_le_mul_of_nonneg_left ( le_trans ( Finset.abs_sum_le_sum_abs _ _ ) ( Finset.sum_le_sum fun _ _ => by rw [ abs_mul, abs_of_nonneg ] ; linarith [ show ( ↑‹ℕ› : ℝ ) ≤ k by norm_cast; linarith [ Finset.mem_Icc.mp ‹_› ] ] ) ) ( by positivity );
@@ -192,12 +188,12 @@ Eventually, the difference between delayed sigma and s is bounded by epsilon * A
 -/
 lemma hardy_diff_bound (u : ℕ → ℝ) (A : ℝ) (ε : ℝ) (hε : 0 < ε)
     (h_bound : ∀ n ≥ 1, |u n| ≤ A / n) :
-    ∀ᶠ n in Filter.atTop, |hardy_sigma_delayed u n (hardy_k ε n) - hardy_s u n| ≤ ε * A := by
+    ∀ᶠ n in Filter.atTop, |hardy_sigma_delayed u n (hardy_k ε n) - Finset.sumThrough u n| ≤ ε * A := by
   -- Apply `hardy_sigma_delayed_bound` with `k = hardy_k ε n`.
-  have h_bound : ∀ᶠ n in Filter.atTop, |hardy_sigma_delayed u n (hardy_k ε n) - hardy_s u n| ≤ (hardy_k ε n : ℝ) / (n + 1) * A := by
+  have h_bound : ∀ᶠ n in Filter.atTop, |hardy_sigma_delayed u n (hardy_k ε n) - Finset.sumThrough u n| ≤ (hardy_k ε n : ℝ) / (n + 1) * A := by
     field_simp;
     -- By the bound on the difference between the delayed arithmetic mean and the partial sum, we have:
-    have h_diff_bound : ∀ n ≥ 1, |hardy_sigma_delayed u n (hardy_k ε n) - hardy_s u n| ≤ (hardy_k ε n : ℝ) / (n + 1) * A := by
+    have h_diff_bound : ∀ n ≥ 1, |hardy_sigma_delayed u n (hardy_k ε n) - Finset.sumThrough u n| ≤ (hardy_k ε n : ℝ) / (n + 1) * A := by
       intros n hn
       apply hardy_sigma_delayed_bound u n (hardy_k ε n) A (by
       exact ne_of_gt ( lt_max_of_lt_left zero_lt_one )) (by
@@ -242,7 +238,7 @@ Hardy's Tauberian Theorem: If the arithmetic means of partial sums of a series c
 theorem hardy_tauberian (u : ℕ → ℝ) (A : ℝ) (S : ℝ)
     (h_conv : Filter.Tendsto (hardy_sigma u) Filter.atTop (nhds S))
     (h_bound : ∀ n ≥ 1, |u n| ≤ A / n) :
-    Filter.Tendsto (hardy_s u) Filter.atTop (nhds S) := by
+    Filter.Tendsto (Finset.sumThrough u) Filter.atTop (nhds S) := by
       convert tendsto_of_approx_aux _ _;
       exact |A| + 1;
       · positivity;
@@ -254,8 +250,3 @@ theorem hardy_tauberian (u : ℕ → ℝ) (A : ℝ) (S : ℝ)
           · exact fun n => Nat.pos_of_ne_zero ( by unfold hardy_k; aesop );
         · have := hardy_diff_bound u A ε hε h_bound;
           filter_upwards [ this ] with n hn using by rw [ abs_sub_comm ] ; exact le_trans hn ( mul_le_mul_of_nonneg_left ( by cases abs_cases A <;> linarith ) hε.le ) ;
-
-/-
-Hardy's Tauberian Theorem: If the arithmetic means of partial sums of a series converge to S, and the terms are O(1/n), then the series converges to S.
--/
-alias hardy_tauberian_theorem := _root_.hardy_tauberian

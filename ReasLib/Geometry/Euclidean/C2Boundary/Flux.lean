@@ -449,7 +449,7 @@ private lemma finiteCoordinateCutoffProduct_eventuallyEq_zero
       = (1 - χ a y) * (t.attach.erase a).prod (fun b ↦ (1 - χ b y)) := by
           symm
           exact Finset.mul_prod_erase (t.attach) (fun b ↦ 1 - χ b y)
-            (by simpa using Finset.mem_attach a)
+            (by simp)
     _ = 0 := by simp [hχ_eq_one]
 
 /-- Adding one more cutoff factor splits the near-field
@@ -763,7 +763,7 @@ theorem regularNeighborhoodFlux_eq_boundary
       have hx_not_mem : x ∉ tsupport φ := by
         intro hx_mem
         have hxK : x ∈ K := ⟨hx, hx_mem⟩
-        simpa [hK_empty] using hxK
+        simp [hK_empty] at hxK
       simp [image_eq_zero_of_notMem_tsupport hx_not_mem]
     rw [offFrontierDivergence_eq_zero h_boundary φ hφ_cont hφ_compact
       (hφ_subsetU.trans hU_subset) hφ_frontier_disjoint, hboundary_zero]
@@ -958,7 +958,7 @@ theorem regularNeighborhoodFlux_eq_boundary
       have hx_not_mem : x ∉ tsupport φFar := by
         intro hx_mem
         have hx_inter : x ∈ tsupport φFar ∩ frontier E := ⟨hx_mem, hx⟩
-        simpa [hφFar_frontier_disjoint] using hx_inter
+        simp [hφFar_frontier_disjoint] at hx_inter
       exact image_eq_zero_of_notMem_tsupport hx_not_mem
     -- On the frontier the far remainder vanishes, so only the near piece contributes.
     calc
@@ -1377,10 +1377,7 @@ theorem regularNeighborhoodFlux_eq_boundary
                   (splitPull '' (shear '' lowerSource))) =
               ∫ q in shear '' lowerSource, rawDiv (splitPull q) ∂MeasureTheory.volume
           rw [MeasureTheory.Measure.restrict_restrict_of_subset]
-          · change
-              ∫ x in splitPull '' (shear '' lowerSource), rawDiv x ∂MeasureTheory.volume =
-                ∫ q in shear '' lowerSource, rawDiv (splitPull q) ∂MeasureTheory.volume
-            exact
+          · exact
               (insertCoordinateMap_measurePreserving (i a.1)).setIntegral_image_emb
                 hsplitPull_emb rawDiv (shear '' lowerSource)
           · simpa [hchartImage_eq_splitPull] using hchartImage_subsetΩ
@@ -1447,7 +1444,6 @@ theorem regularNeighborhoodFlux_eq_boundary
                       (p.1, σ a.1 * (p.2 - ψext p.1)) := by
                 funext p
                 apply (hshearExt_bijective.1)
-                change shearExt ((Equiv.ofBijective shearExt hshearExt_bijective).symm p) = _
                 rw [Equiv.ofBijective_apply_symm_apply shearExt hshearExt_bijective p]
                 rcases hσ_cases a.1 with hσ | hσ <;> simp [shearExt, hσ]
               rw [hsymm]
@@ -1935,7 +1931,7 @@ theorem regularNeighborhoodFlux_eq_boundary
             constructor
             · rintro ⟨q, hq, rfl⟩
               refine ⟨q.1, hq.1.1, ?_⟩
-              simpa [γ, chartMap, hq.2]
+              simp [γ, chartMap, hq.2]
             · rintro ⟨z, hz, rfl⟩
               refine ⟨(z, 0), ?_, rfl⟩
               refine ⟨?_, by simp⟩
@@ -2025,8 +2021,6 @@ theorem regularNeighborhoodFlux_eq_boundary
               _ = ∫ z : C a.1,
                     inner ℝ (ψloc (γC z)) (h_boundary.outwardNormal (γC z))
                       ∂Measure.comap ((↑) : C a.1 → EuclideanSpace ℝ (Fin n)) ν := by
-                change (∫ x, inner ℝ (ψloc x) (h_boundary.outwardNormal x)
-                  ∂μb.restrict (γ '' C a.1)) = _
                 rw [← hmap_gammaC]
                 exact hγC_meas.integral_map _
               _ = _ := by
@@ -2098,8 +2092,6 @@ theorem regularNeighborhoodFlux_eq_boundary
                         (ψloc (γ z))
                         (h_boundary.outwardNormal (γ z)) ∂MeasureTheory.volume := by
             -- Then rewrite the `withDensity` source measure to the explicit scalar weight on `C`.
-            change (∫ z, inner ℝ (ψloc (γ z)) (h_boundary.outwardNormal (γ z))
-                ∂ν.restrict (C a.1)) = _
             rw [hν_restrict]
             change (∫ z, inner ℝ (ψloc (γ z)) (h_boundary.outwardNormal (γ z))
                 ∂(volume.restrict (C a.1)).withDensity (fun z ↦ ENNReal.ofReal (weight z))) = _
@@ -2234,7 +2226,7 @@ theorem regularNeighborhoodFlux_eq_boundary
               ext z
               by_cases hzC : z ∈ C a.1
               · simp [hzC]
-              · simp [hzC, or_comm]
+              · simp [hzC]
             rw [← hunion]
             exact
               MeasureTheory.integral_union_eq_left_of_forall
@@ -2255,7 +2247,7 @@ theorem regularNeighborhoodFlux_eq_boundary
               ext z
               by_cases hzB : z ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) R
               · simp [hzB, or_comm]
-              · simp [hzB, or_comm, and_left_comm, and_assoc]
+              · simp [hzB, or_comm]
             rw [← hunion]
             exact
               MeasureTheory.integral_union_eq_left_of_forall

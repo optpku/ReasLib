@@ -420,7 +420,7 @@ private theorem pathHistoryCylinder_lintegral
     simp [pre, j, Finset.mem_Iic.mp i.2]
   let μ := Kernel.finiteDimensional K pre hpref x
   have hμ : IsProbabilityMeasure μ :=
-    (Kernel.finiteDimensional_isMarkov K hK pre hpref).isProbabilityMeasure x
+    (Kernel.finiteDimensional_isMarkov K (hMarkov := hK) pre hpref).isProbabilityMeasure x
   let step := Kernel.comap (κt t) last (measurable_pi_apply _)
   have hstep : IsMarkovKernel step := by dsimp [step]; infer_instance
   let g : (I → E) → Finset.Iic n → E := finiteCoordinateProjection p

@@ -31,7 +31,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t) (hrho : 0 ≤ rho)
     (hroom : Real.sqrt (1 + delta) * (3 * rho) <
-      Real.sqrt (1 - delta) * modelRadius delta)
+      Real.sqrt (1 - delta) * Real.invSqrt delta)
     {y z : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
     (hz : z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho) :
@@ -45,15 +45,15 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
   let ghat := rescaledMetric S t (S.scalar t x) W.scalar_pos 0
   have hcomplete : RiemannianMetricComplete g :=
     ⟨MetricComplete.complete (W.model.atTime 0) (W.model_ancient.complete 0 (by simp))⟩
-  have hc : IsCompact (riemannianClosedBallOf g W.model.basepoint (modelRadius delta)) :=
+  have hc : IsCompact (riemannianClosedBallOf g W.model.basepoint (Real.invSqrt delta)) :=
     RiemannianMetricComplete.closedEBall_isCompact hcomplete W.model.basepoint _
-  have hsource : riemannianClosedBallOf g W.model.basepoint (modelRadius delta) ⊆
+  have hsource : riemannianClosedBallOf g W.model.basepoint (Real.invSqrt delta) ⊆
       W.embedding.source :=
     (riemannianClosedBallOf_mono g W.model.basepoint
       (le_add_of_nonneg_right zero_le_one)).trans W.buffered_ball
   have ht0 : (0 : ℝ) ∈ Icc (-modelDepth delta) 0 :=
     ⟨neg_nonpos.mpr (inv_nonneg.mpr W.eps_pos.le), le_rfl⟩
-  have hequiv : ∀ a ∈ riemannianClosedBallOf g W.model.basepoint (modelRadius delta),
+  have hequiv : ∀ a ∈ riemannianClosedBallOf g W.model.basepoint (Real.invSqrt delta),
       ∀ v : TangentSpace I3 a,
       (1 - delta) * g.inner a v v ≤
           ghat.inner (W.embedding a) (mfderiv I3 I3 W.embedding a v)
@@ -64,7 +64,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
     have h := W.comparison.equivalence 0 ht0 a ha v
     rw [W.comparison.pullback_eq 0 a ha (fun _ => v)] at h
     exact h
-  have hR : 0 < modelRadius delta := by
+  have hR : 0 < Real.invSqrt delta := by
     exact inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have h := crossModel_toReal_transfer g ghat W.embedding W.model.basepoint hR
     W.eps_pos.le W.eps_lt_one hrho hc hsource hequiv hroom y hy z hz
@@ -78,7 +78,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds
 theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
     {delta kappa rho : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t) (hdelta : delta ≤ 1 / 2)
-    (hrho : 0 ≤ rho) (hroom : 6 * rho < modelRadius delta)
+    (hrho : 0 ≤ rho) (hroom : 6 * rho < Real.invSqrt delta)
     {y z : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
     (hz : z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho) :
@@ -97,7 +97,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
   have hratio : Real.sqrt (1 + delta) ≤ 2 * Real.sqrt (1 - delta) := by
     nlinarith
   have hroom' : Real.sqrt (1 + delta) * (3 * rho) <
-      Real.sqrt (1 - delta) * modelRadius delta := by
+      Real.sqrt (1 - delta) * Real.invSqrt delta := by
     calc
       _ ≤ (2 * Real.sqrt (1 - delta)) * (3 * rho) :=
         mul_le_mul_of_nonneg_right hratio (by positivity)
@@ -115,7 +115,7 @@ theorem WindowedModelWitness.metricDistance_embedding_bounds_of_small_tolerance
 theorem WindowedModelWitness.metricDistance_image_bounds
     {delta kappa rho H C : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t) (hdelta : delta ≤ 1 / 2)
-    (hrho : 0 ≤ rho) (hroom : 6 * rho < modelRadius delta)
+    (hrho : 0 ≤ rho) (hroom : 6 * rho < Real.invSqrt delta)
     (A : Set W.model.M)
     (hball : A ⊆
       riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
@@ -139,7 +139,7 @@ theorem WindowedModelWitness.metricDistance_image_bounds
     exact bot_le
   have hsource : A ⊆ W.embedding.source :=
     hball.trans ((riemannianClosedBallOf_mono (W.model.S.base.metric 0)
-      W.model.basepoint (show rho ≤ modelRadius delta + 1 by linarith)).trans W.buffered_ball)
+      W.model.basepoint (show rho ≤ Real.invSqrt delta + 1 by linarith)).trans W.buffered_ball)
   refine ⟨hsource, ?_, ?_⟩
   · rintro _ ⟨y, hy, rfl⟩
     have h := (W.metricDistance_embedding_bounds_of_small_tolerance hdelta hrho hroom

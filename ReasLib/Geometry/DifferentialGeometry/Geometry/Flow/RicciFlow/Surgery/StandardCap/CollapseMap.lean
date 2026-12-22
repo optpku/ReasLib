@@ -22,7 +22,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def collapseMapAmbient (A : ℝ) (q : S2 × ℝ) : E3 :=
   max 0 (collapseRadius A q.2) • (q.1 : E3)
@@ -92,11 +92,6 @@ theorem collapseMap_retained {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (collapseMap hA hAB q : E3) = (transitionEnd + q.val.2) • (q.val.1 : E3) := by
   rw [collapseMap_apply, collapseRadius_eq_conformalRadius (by linarith),
     max_eq_right (conformalRadius_pos _).le, conformalRadius_cylindrical hq]
-
-theorem insertionCylinder_le_openCylinder {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
-  intro q hq
-  constructor <;> linarith [hq.1, hq.2]
 
 theorem collapseMap_insertionMap {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (q : insertionCylinder A B) :

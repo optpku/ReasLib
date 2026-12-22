@@ -147,7 +147,7 @@ theorem MeasureTheory.exists_polynomial_convolution_on_Icc
             ac_rfl
       _ = (Q m a).eval x := by
             symm
-            simpa [Q, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
+            simp [Q, Polynomial.eval_finsetSum, Polynomial.eval_monomial]
   let q : Polynomial ℝ := ∑ m ∈ Finset.range (p.natDegree + 1), Q m (p.coeff m)
   have hqdeg : q.natDegree ≤ p.natDegree := by
     apply Polynomial.natDegree_sum_le_of_forall_le
@@ -187,7 +187,7 @@ theorem MeasureTheory.exists_polynomial_convolution_on_Icc
                   (μ := (MeasureTheory.MeasureSpace.volume : MeasureTheory.Measure ℝ))
                   (f := f) (g := g) (x := x)).symm
         _ = ∫ t, f t * g (x - t) := by
-              simpa [MeasureTheory.convolution_def]
+              simp [MeasureTheory.convolution_def]
     have hsupp_f : Function.support f ⊆ Set.Ioc (0 : ℝ) 1 :=
       IsSupportedOnIcc.support_subset_Ioc hf hfs
     have hsupp_integrand : Function.support (fun t : ℝ => f t * g (x - t)) ⊆ Set.Ioc (0 : ℝ) 1 :=

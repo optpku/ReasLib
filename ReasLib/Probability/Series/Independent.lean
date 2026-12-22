@@ -18,6 +18,7 @@ import Mathlib.Tactic.NormNum
 import ReasLib.MeasureTheory.Function.L2
 import ReasLib.Probability.Martingale.PartialSum
 import ReasLib.Probability.Moments.Variance
+import ReasLib.Probability.Process.PartialSum.ConditionalExpectation
 
 /-!
 # Convergence of independent random series
@@ -78,20 +79,6 @@ private lemma partialSum_memLp_two_of_memLp_two
   -- finite addition.
   change MemLp (fun ω ↦ ∑ i ∈ Finset.range n, X i ω) 2 P
   exact MeasureTheory.memLp_finsetSum (Finset.range n) fun i _ ↦ hX_memLp i
-
-/-- Each finite partial sum of centered square-integrable increments is centered. -/
-private lemma partialSum_integral_zero_of_integral_zero
-    (P : Measure Ω) [IsProbabilityMeasure P] (X : ℕ → Ω → ℝ)
-    (hX_memLp : ∀ n, MemLp (X n) 2 P) (hX_centered : ∀ n, P[X n] = 0) :
-    ∀ n, P[partialSum X n] = 0 := by
-  intro n
-  -- Proof comment: integrate the finite-sum expression termwise and use the centeredness of each
-  -- increment.
-  change ∫ ω, ∑ i ∈ Finset.range n, X i ω ∂P = 0
-  rw [integral_finsetSum]
-  · exact Finset.sum_eq_zero fun i _ ↦ hX_centered i
-  · intro i _
-    exact (hX_memLp i).integrable (by norm_num)
 
 /-- The variance of a partial sum of pairwise uncorrelated square-integrable increments equals
 the sum of their variances. -/
@@ -162,7 +149,7 @@ theorem exists_memLp_two_ae_tendsto_partialSum_of_iIndepFun_summable_variance
   have hpartial_memLp : ∀ n, MemLp (partialSum Xm n) 2 P :=
     partialSum_memLp_two_of_memLp_two P Xm hXm_memLp
   have hpartial_centered : ∀ n, P[partialSum Xm n] = 0 :=
-    partialSum_integral_zero_of_integral_zero P Xm hXm_memLp hXm_centered
+    integral_partialSum_eq_zero P Xm hXm_memLp hXm_centered
   have hpartial_var :
       ∀ n, Var[partialSum Xm n; P] = ∑ i ∈ Finset.range n, Var[X i; P] := by
     intro n

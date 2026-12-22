@@ -207,6 +207,12 @@ theorem isPolyhedron_convexHull_of_affineIndependent [FiniteDimensional ℝ E] (
     (hs : AffineIndependent ℝ ((↑) : s → E)) : IsPolyhedron (convexHull ℝ (s : Set E)) :=
   (isHPolytope_convexHull_of_affineIndependent s hs).isPolyhedron
 
+theorem space_mono_of_faces_subset {K L : Geometry.SimplicialComplex ℝ E}
+    (h : L.faces ⊆ K.faces) : L.space ⊆ K.space := by
+  intro x hx
+  obtain ⟨s, hs, hxs⟩ := L.mem_space_iff.mp hx
+  exact K.convexHull_subset_space (h hs) hxs
+
 theorem isPolyhedron_space [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E)
     [Finite K.faces] : IsPolyhedron K.space := by
   have h : K.space = ⋃ s : K.faces, convexHull ℝ ((s : Finset E) : Set E) := by

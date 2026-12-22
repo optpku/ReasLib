@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Moving
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Coordinates.NablaComponents.Tensor0S
 open DifferentialGeometry.Tensor.Multilinear
 
 set_option autoImplicit false
@@ -23,7 +24,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
-
 
 private theorem coordinateFrame_coeff_contMDiffAt
     (Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -122,7 +122,6 @@ theorem oneForm_eval_coordinateFrame_contMDiffAt
     (fun A : Tensor0SModel 1 𝕜 E => A (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j y))
     (tensor0SSpace_continuousLinearEquiv_apply 1 y (α y)).symm
 
-
 theorem nabla0SFun_one_eval_smooth_slots
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -142,47 +141,6 @@ theorem nabla0SFun_one_eval_smooth_slots
     (fun j =>
       (oneForm_eval_coordinateFrame_contMDiffAt (I := I) α x₀ j).mdifferentiableAt
         (by simp))]
-
-omit [IsManifold I 2 M] in
-omit [CompleteSpace 𝕜] in
-private theorem coordinateFrame_covariantDeriv_apply_contMDiffAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x₀ : M) (j : CoordinateIdx (𝕜 := 𝕜) E) :
-    ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
-      (fun p : M =>
-        (⟨p, (cov (coordinateFrameAt (I := I) x₀ j) p) (X p)⟩ :
-          TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
-  let u := coordinateFrameSet (I := I) x₀
-  let frame := coordinateFrameAt (I := I) x₀
-  have hu : IsOpen u := coordinateFrameSet_open (I := I) x₀
-  have hx₀ : x₀ ∈ u := coordinateFrameAt_mem (I := I) x₀
-  have hframe_smooth :
-      CMDiff[u] ((∞ : WithTop ℕ∞) + 1) (T% (frame j)) := by
-    exact ((coordinateFrameAt_isLocalFrame (I := I) x₀).contMDiffOn j).of_le
-      (by simp)
-  have hcov_frame :
-      ContMDiffOn I (I.prod 𝓘(𝕜, E →L[𝕜] E)) (∞ : WithTop ℕ∞)
-        (fun p : M =>
-          (⟨p, cov (frame j) p⟩ :
-            TotalSpace (E →L[𝕜] E)
-              (fun p : M => TangentSpace I p →L[𝕜] TangentSpace I p)))
-        u := by
-    simpa [u, frame] using (hcov hu).contMDiff hframe_smooth
-  have hX_on :
-      CMDiff[u] (∞ : WithTop ℕ∞) (T% (fun p : M => X p)) :=
-    (X.contMDiff.of_le (by simp :
-      (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).contMDiffOn
-  have hW_on :
-      ContMDiffOn I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
-        (fun p : M =>
-          (⟨p, (cov (frame j) p) (X p)⟩ :
-            TotalSpace E (TangentSpace I : M -> Type _)))
-        u := by
-    simpa [frame] using hcov_frame.clm_bundle_apply hX_on
-  exact (hW_on x₀ hx₀).contMDiffAt (hu.mem_nhds hx₀)
 
 theorem nabla0SFun_one_eval_contMDiff
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -294,7 +252,7 @@ theorem nabla0SFun_one_eval_coordinateFrame_contMDiffAt
       ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
         (fun p : M => (⟨p, W p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀ := by
     simpa [W, Z] using
-      coordinateFrame_covariantDeriv_apply_contMDiffAt
+      Internal.coordinateFrame_covariantDeriv_apply_contMDiffAt
         (I := I) cov hcov X x₀ j
   have hcorr_raw :
       ContMDiffAt I 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)

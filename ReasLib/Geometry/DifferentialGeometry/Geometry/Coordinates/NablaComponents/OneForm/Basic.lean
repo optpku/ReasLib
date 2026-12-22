@@ -23,7 +23,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 theorem nabla0S_one_model_coord
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
@@ -144,7 +143,6 @@ theorem tensor0S_one_eval_coordFrame_sum
             αx (fun _ : Fin 1 => coordinateFrameAt (I := I) x₀ j x₀) := by
           simp [b]
 
-
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
 theorem tensor0S_one_eval_finset_sum
@@ -184,7 +182,7 @@ theorem tensor0S_one_eval_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-private theorem mdifferentiableAt_finset_sum
+protected theorem Internal.mdifferentiableAt_finset_sum
     {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜) {x : M}
     (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x) :
     MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
@@ -204,7 +202,7 @@ private theorem mdifferentiableAt_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-theorem oneForm_mvfderiv_finset_sum
+theorem mvfderiv_finset_sum
     {ι : Type*} (t : Finset ι) (f : ι -> M -> 𝕜)
     {x : M} (v : TangentSpace I x)
     (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(𝕜, 𝕜) (f i) x) :
@@ -220,7 +218,7 @@ theorem oneForm_mvfderiv_finset_sum
         intro j hj
         exact hf j (by simp [hj])
       have hsum : MDifferentiableAt I 𝓘(𝕜, 𝕜) (t.sum f) x := by
-        exact mdifferentiableAt_finset_sum (I := I) t f hft
+        exact Internal.mdifferentiableAt_finset_sum (I := I) t f hft
       calc
         mvfderiv (I := I) ((insert i t).sum f) x v
             = mvfderiv (I := I)
@@ -238,18 +236,17 @@ theorem oneForm_mvfderiv_finset_sum
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] in
-theorem oneForm_mvfderiv_mul
+theorem mvfderiv_mul
     {f g : M -> 𝕜} {x : M} (v : TangentSpace I x)
     (hf : MDifferentiableAt I 𝓘(𝕜, 𝕜) f x)
     (hg : MDifferentiableAt I 𝓘(𝕜, 𝕜) g x) :
     mvfderiv (I := I) (fun y : M => f y * g y) x v =
       f x * mvfderiv (I := I) g x v +
         mvfderiv (I := I) f x v * g x := by
-  change mvfderiv (I := I) (f • g) x v =
+  change mvfderiv (I := I) (f * g) x v =
       f x * mvfderiv (I := I) g x v +
         mvfderiv (I := I) f x v * g x
-  have hprod := congrArg (fun L : TangentSpace I x →L[𝕜] 𝕜 => L v)
-    (mvfderiv_mul hf hg)
+  have hprod := congr($(_root_.mvfderiv_mul (I := I) hf hg) v)
   simpa [smul_eq_mul, mul_comm, mul_left_comm, mul_assoc] using hprod
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 2 M] in
@@ -282,23 +279,4 @@ theorem oneForm_covariantDerivative_finset_sum
               rw [ih]
               simp [Finset.sum_insert, hit]
 
-omit [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [CompleteSpace 𝕜] in
-theorem oneForm_coordinateFrame_coeff_at_base_eq_coord
-    (x₀ : M) (Z : TangentSpace I x₀) (j : CoordinateIdx (𝕜 := 𝕜) E) :
-    (coordinateFrameAt_isLocalFrame_one (I := I) x₀).coeff j x₀ Z =
-      (coordinateFrameAtToBasis (I := I) x₀).coord j Z :=
-  _root_.DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_coeff_eq_toBasis_coord x₀ Z j
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M] [IsManifold I 2 M] in
-omit [IsManifold I ∞ M] in
-theorem oneForm_mvfderiv_congr_eventually
-    {f g : M -> 𝕜} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[𝓝 x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(𝕜, 𝕜)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
 end DifferentialGeometry.Tensor.Coordinates

@@ -35,7 +35,7 @@ private theorem normalized_local_zero_vertex
     (integralZeroChainClass (integralVertexChain (e x - e x))) at h
   simpa only [sub_self] using h
 
-local instance : Fact (finrank ℝ ℝ = 0 + 1) := ⟨by simp⟩
+attribute [local instance] DifferentialGeometry.Topology.realSphereFinrankFact
 
 private theorem real_unit_sphere_eq_positive_or_negative (x : sphere (0 : ℝ) 1) :
     x = (⟨1, by norm_num⟩ : sphere (0 : ℝ) 1) ∨

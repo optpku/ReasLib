@@ -7,7 +7,11 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Tilde.ChangeOfRings.Pullback
 public import ReasLib.CategoryTheory.Abelian.Injective.RightDerived.Composition
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
@@ -36,7 +40,7 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Affine
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.Modules CategoryTheory.Limits CategoryTheory.Functor
+open CategoryTheory.Limits CategoryTheory.Functor
 open Opposite TopCat TopologicalSpace
 
 noncomputable section

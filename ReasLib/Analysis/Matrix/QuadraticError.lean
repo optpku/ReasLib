@@ -105,7 +105,7 @@ theorem gap_eq_energy_of_minimizer
     simpa only [Matrix.toEuclideanLin, Matrix.toLpLin_apply, WithLp.ofLp_toLp, WithLp.ofLp_sub] using h
   unfold gap energy
   rw [hExpand]
-  simp [hGradZero, add_assoc, add_left_comm, add_comm]
+  simp [hGradZero]
 
 /-- At a quadratic minimizer, the gradient at `x`
 is the Hessian applied to the displacement `x - xStar`. -/

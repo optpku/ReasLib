@@ -510,18 +510,6 @@ theorem lK_energy_eq
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
-theorem lRayLag_int
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) (T : Real)
-    (x : M) (Z : TangentSpace I x) {b : Real}
-    (hb : 0 < b) (hbdom : b ∈ lRegularizedDomain S T x Z) :
-    IntervalIntegrable
-      (lRegularizedLagrangian S T (lRegularizedCurve S T x Z)) MeasureTheory.volume 0 b :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 omit [InnerProductSpace Real E] in
 omit [SigmaCompactSpace M] in
 theorem lRayHam_int
@@ -561,7 +549,8 @@ theorem lRayHam_int
     hFdcont.intervalIntegrable_of_Icc hb.le
   have hLagInt : IntervalIntegrable (lRegularizedLagrangian S T alpha)
       MeasureTheory.volume 0 b := by
-    simpa only [alpha] using lRayLag_int S hS T x Z hb hbdom
+    simpa only [alpha] using
+      intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom
   have hright : IntervalIntegrable
       (fun s ↦ (lRegularizedLagrangian S T alpha s - deriv F s) / 4)
       MeasureTheory.volume 0 b := (hLagInt.sub hFdint).div_const 4
@@ -595,7 +584,7 @@ theorem lK_ray_energy
         b * lRegularizedLagrangian S T (lRegularizedCurve S T x Z) b) / 2 := by
   exact lK_energy_eq S hS T b
     (lRegularizedCurve_isLRegularizedCurveOn (I := I) S hS T x Z hb hbdom)
-    (lRayLag_int S hS T x Z hb hbdom)
+    (intervalIntegrable_lRegularizedLagrangian_lRegularizedCurve S hS T x Z hb hbdom)
     (lRayHam_int S hS T x Z hb hbdom)
 
 end normedSpaceCompatibility

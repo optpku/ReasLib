@@ -119,12 +119,6 @@ theorem lt_on_Icc_of_deriv_nonneg_of_le
   simpa only [g, sub_sub_cancel] using
     lt_on_Icc_of_deriv_nonpos_of_le hgcont hga hgderiv (a + b - x) hx'
 
-theorem tendsto_gronwallBound_zero_zero (L T : ℝ) :
-    Tendsto
-      (fun z : ℝ × ℝ => gronwallBound z.1 L z.2 T)
-      (𝓝 (0, 0)) (𝓝 0) := by
-  exact gronwallBound_tendsto_zero L T
-
 theorem integralCurve_tendstoUniformlyOn_of_limit_tube
     {ι P X : Type*} {l : Filter ι}
     [NormedAddCommGroup X] [NormedSpace ℝ X]

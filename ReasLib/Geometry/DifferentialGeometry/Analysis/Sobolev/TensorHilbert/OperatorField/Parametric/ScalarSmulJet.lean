@@ -40,7 +40,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem rank_zero_one (x : M) (c : Tensor0SSpace 0 I x) :
+protected theorem Internal.rank_zero_one (x : M) (c : Tensor0SSpace 0 I x) :
     tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
         Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
           (I := I) (M := M) ∞ x = c := by
@@ -86,7 +86,7 @@ omit [I.Boundaryless]
       (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞ x)) Fin.elim0 = (zeta : M → ℝ) x
   rw [smul_apply, Tensor0SField.toRS0_apply,
-    rank_zero_one, Tensor0SSpace.toModel_smul,
+    Internal.rank_zero_one, Tensor0SSpace.toModel_smul,
     smul_apply]
   have hone : Tensor0SSpace.toModel
       (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
@@ -154,7 +154,7 @@ theorem app_scalarCc (g : SmoothRiemannianMetric I M)
         (I := I) (M := M) ∞).toTensorRSField ∞ x))
         (U.toSection x c) = ((zeta : M → ℝ) x) • U.toSection x c
   rw [smul_apply, Tensor0SField.toRS0_apply,
-    rank_zero_one]
+    Internal.rank_zero_one]
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [I.Boundaryless]

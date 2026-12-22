@@ -95,14 +95,6 @@ theorem IsGeneralizedConditionalGradientProblem.f_proper
   ne_bot := h.f_ne_bot
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
-/-- A generalized conditional-gradient problem supplies properness of its smooth term through an
-explicit theorem carrying the complete problem hypothesis. -/
-theorem IsGeneralizedConditionalGradientProblem.proper
-    {f g : E → EReal} {Lf : NNReal}
-    (h : IsGeneralizedConditionalGradientProblem f g Lf) :
-    IsProperExtendedRealFunction f :=
-  h.f_proper
-
 /-- At every point of its effective domain, the smooth term of a generalized
 conditional-gradient problem is differentiable as an extended-real-valued function. -/
 theorem IsGeneralizedConditionalGradientProblem.is_differentiable_at

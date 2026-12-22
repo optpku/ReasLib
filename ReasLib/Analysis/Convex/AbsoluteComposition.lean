@@ -29,19 +29,6 @@ triangle inequality and monotonicity.
 
 namespace ERealConvex
 
-/-- Pointwise triangle inequality for affine combinations: `| (1-t)x + t y |` is bounded by the
-corresponding convex combination of `|x|` and `|y|` when `t ∈ [0,1]`. -/
-private theorem abs_combo_le (a b t : Real) (ht0 : 0 ≤ t) (ht1 : 0 ≤ 1 - t) :
-    |(1 - t) * a + t * b| ≤ (1 - t) * |a| + t * |b| := by
-  calc
-    |(1 - t) * a + t * b| ≤ |(1 - t) * a| + |t * b| := by
-      simpa [mul_assoc, mul_left_comm, mul_comm, add_comm, add_left_comm, add_assoc] using
-        abs_add_le ((1 - t) * a) (t * b)
-    _ = |1 - t| * |a| + |t| * |b| := by
-      simp [abs_mul]
-    _ = (1 - t) * |a| + t * |b| := by
-      simp [abs_of_nonneg ht0, abs_of_nonneg ht1]
-
 /-- Let `f : ℝ^n → ℝ` be of the form `f(x) = g(abs x)` with
 `g : ℝ^n_+ → ℝ` and `abs x = (|x₁|, …, |xₙ|)`.
 
@@ -300,12 +287,11 @@ public theorem closedProperConvex_abs_comp_iff (n : Nat) (g : (Fin n → NNReal)
       let u : Fin n → NNReal := a • Function.nnabs x + b • Function.nnabs y
       have hle_abs : Function.nnabs ((1 - t) • x + t • y) ≤ u := by
         intro i
-        have htri :
-            |(1 - t) * x i + t * y i| ≤ (1 - t) * |x i| + t * |y i| :=
-          abs_combo_le (a := x i) (b := y i) (t := t) ht0' ht1'
         apply (NNReal.coe_le_coe).1
         change |(1 - t) * x i + t * y i| ≤ (1 - t) * |x i| + t * |y i|
-        exact htri
+        simpa only [smul_eq_mul, Real.norm_eq_abs] using
+          (convexOn_univ_norm (E := ℝ)).2
+            (Set.mem_univ (x i)) (Set.mem_univ (y i)) ht1' ht0' (sub_add_cancel 1 t)
       have hmono : g (Function.nnabs ((1 - t) • x + t • y)) ≤ g u := hg_mono hle_abs
       have hconv :
           g u ≤ a • g (Function.nnabs x) + b • g (Function.nnabs y) := by

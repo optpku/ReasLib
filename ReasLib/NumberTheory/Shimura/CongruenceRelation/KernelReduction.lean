@@ -226,7 +226,8 @@ lemma exists_param_pow_card_eq_zero : let T := torsionBySet (𝓞 E) _ (ker x.ba
   refine (iff_and_self.2 fun K ↦ o.imp_symm fun H ↦ (K _ (Z 1) (by simp_all) (fstHom ..)).rec
     fun τ ⟨_, h, K⟩ ↦ by simpa using K (u 1) _ (.id ..) (by rwa [u, Nat.card_eq_one_iff_exists.2
     ⟨⟨0, by simp⟩, by simpa [not_imp_not] using H⟩, pow_one] at h)).1 fun B _ _ _ z hz π ↦ ?_
-  peel exists_ker_parameter e ho hb co 1 (hp.pointEquiv z) (by simp [*]) π with τ _ K
+  refine (exists_ker_parameter e ho hb co 1 (hp.pointEquiv z) (by simp [*]) π).imp
+    fun τ ↦ .imp_right fun K ↦ ?_
   use (K (c • 𝟙 _) (.refl _) (.id _) (𝟙 _) (by simp)).1 t (hp.pointEquiv z)
     (by simpa [sub_smul] using hz _ ht) (fun s hs ↦ by simpa [mul_smul] using ((Ideal.torsionOf _ _
     s).span_singleton_le_iff_mem.2 (e.injective (by simpa [map_smul] using hs)) <|

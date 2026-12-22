@@ -23,6 +23,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+protected theorem Internal.conformal_exp_cancel (r : ℝ) : Real.exp (2 * r) * Real.exp (-r) ^ 2 = 1 := by
+  rw [pow_two, ← Real.exp_add, ← Real.exp_add]
+  convert Real.exp_zero using 2
+  ring
+
 def conformalMetricOfContDiff (g : SmoothRiemannianMetric I M) (F : M → ℝ)
     (hF : ContMDiff I 𝓘(ℝ) ∞ F) : SmoothRiemannianMetric I M where
   inner x := Real.exp (2 * F x) • g.inner x

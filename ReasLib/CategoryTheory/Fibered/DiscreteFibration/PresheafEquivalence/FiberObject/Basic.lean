@@ -58,7 +58,7 @@ private theorem fiberObjectReindex_eq_of_isHomLift
     {U V : C} (f : V ⟶ U) (x : p.Fiber U)
     {a : S} (φ : a ⟶ x.1) (hφ : p.IsHomLift f φ) :
     (IsDiscreteFibration.reindexObj p f x).1 = a := by
-  letI : p.IsHomLift f φ := hφ
+  let : p.IsHomLift f φ := hφ
   exact congrArg HomLift.domain
     ((IsDiscreteFibration.homLiftSubsingleton (f ≫ eqToHom x.2.symm)).elim
       (IsDiscreteFibration.lift p _) ⟨a, φ, inferInstance⟩)
@@ -80,7 +80,7 @@ private theorem fiberObject_isStronglyCartesian_of_isHomLift
   refine { universal_property' := ?_ }
   intro a' g φ' hφ'
   let l := IsDiscreteFibration.lift p g
-  letI : p.IsHomLift g l.hom := l.isHomLift
+  let : p.IsHomLift g l.hom := l.isHomLift
   let composite : HomLift p (g ≫ p.map φ) :=
     ⟨l.domain, l.hom ≫ φ, IsHomLift.comp p g (p.map φ) l.hom φ⟩
   let original : HomLift p (g ≫ p.map φ) := ⟨a', φ', hφ'⟩
@@ -262,7 +262,7 @@ theorem fiberObjectPresheaf.cartesianHom.map
     p.map (fiberObjectPresheaf.cartesianHom p f x) =
       eqToHom (p.fiberObjectPresheaf.map f x).2 ≫
         f.unop ≫ eqToHom x.2.symm := by
-  letI := Implementation.fiberObjectCartesianHom_isHomLift p f.unop x
+  let := Implementation.fiberObjectCartesianHom_isHomLift p f.unop x
   exact IsHomLift.fac' p f.unop (IsDiscreteFibration.cartesianHom p f.unop x)
 /- Proof strategy: apply mathlib's `IsHomLift.fac'` to the defining lift package. -/
 

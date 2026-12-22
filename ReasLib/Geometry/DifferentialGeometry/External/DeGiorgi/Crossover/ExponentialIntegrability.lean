@@ -10,7 +10,6 @@ Upstream project: https://github.com/scottnarmstrong/DeGiorgi
 -- Modified 2026-08-23: migrated Mathlib APIs and made coercion and rescaling bridges explicit
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.Crossover.LogGradient
 
-
 /-!
 # Crossover Exponential Integrability
 
@@ -29,7 +28,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "Cmo" =>
   ((volume.real (Metric.ball (0 : E) 1)) ^ (-(1 / 2 : ℝ)) * CPoincVal d)
-
 
 /-! ### Crossover Exponential Integrability
 
@@ -104,18 +102,6 @@ theorem crossoverUnitBallCutoffFDerivBound_spec :
           crossoverUnitBallCutoffFDerivBound (d := d) := by
   simpa [crossoverUnitBallCutoffFDerivBound] using
     (Classical.choose_spec (exists_crossoverUnitBallCutoff_fderiv_bound (d := d)))
-
-theorem crossover_volumeReal_ball_eq
-    (x : E) {r : ℝ} (hr : 0 < r) :
-    volume.real (Metric.ball x r) =
-      r ^ d * volume.real (Metric.ball (0 : E) 1) := by
-  have hd : d ≠ 0 := NeZero.ne d
-  have hdpos : 0 < d := Nat.pos_of_ne_zero hd
-  have : Nontrivial E := Module.nontrivial_of_finrank_pos (R := ℝ) (M := E) <| by
-    simpa [finrank_euclideanSpace] using hdpos
-  rw [← Measure.addHaar_real_closedBall_eq_addHaar_real_ball (μ := volume) x r,
-    Measure.addHaar_real_closedBall (μ := volume) x hr.le]
-  simp [finrank_euclideanSpace]
 
 theorem crossover_volumeReal_closedBall_eq
     (x : E) {r : ℝ} (hr : 0 < r) :
@@ -2036,6 +2022,5 @@ noncomputable def crossoverJNKloc (d : ℕ) [NeZero d] : ℝ :=
 
 noncomputable def crossoverJNKhalf (d : ℕ) [NeZero d] : ℝ :=
   (Nat.ceil ((97 : ℝ) ^ d) : ℝ) * crossoverJNKloc d
-
 
 end DeGiorgi

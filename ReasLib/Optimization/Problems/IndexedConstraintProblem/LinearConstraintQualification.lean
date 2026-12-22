@@ -77,7 +77,7 @@ theorem constraintOnRay_of_lfcq
     simpa [hci] using hx_zero
   calc
     problem.constraint i (xStar + t • d)
-        = ci (xStar + t • d) := by simpa [hci]
+        = ci (xStar + t • d) := by simp [hci]
     _ = ci xStar + t * ci d := by simp
     _ = t * ci d := by rw [hx_zero', zero_add]
     _ = t * problem.linearizedConstraintPairing xStar d i := by rw [hpair]

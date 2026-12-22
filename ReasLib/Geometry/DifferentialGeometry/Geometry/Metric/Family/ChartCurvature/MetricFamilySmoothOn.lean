@@ -49,8 +49,6 @@ theorem chartGramOnE_contDiffOn
     (hG.chartGramMatrix_contMDiffOn hJ α i j)).mono (Set.prod_mono_right interior_subset)
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15"),
-  deprecated_arg hk _hk (since := "2026-12-15")]
 theorem chartGram_jet_continuousOn
     {D : RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
@@ -68,7 +66,6 @@ theorem chartGram_jet_continuousOn
   exact (contMDiffOn_iteratedFDeriv_comp_prod_extChartAt hF hS k).continuousOn
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem chartGramPartialOnE_contDiffOn
     {D : RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}
@@ -110,7 +107,6 @@ theorem chartInvGramOnE_continuousOn
   (chartInvGramOnE_contDiffOn (I := I) hG hJreg α a b).continuousOn
 
 omit [CompleteSpace E] in
-@[deprecated_arg hJ _hJ (since := "2026-12-15")]
 theorem chartChristoffelOnE_contDiffOn
     {D : RealTimeInterval}
     {g_fam : Real → SmoothRiemannianMetric I M}

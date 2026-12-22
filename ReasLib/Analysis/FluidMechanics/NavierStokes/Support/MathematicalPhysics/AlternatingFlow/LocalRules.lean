@@ -21,25 +21,25 @@ noncomputable def readA (M : Machine) (N n : ℕ) (D : ℝ) : ℝ :=
   Profiles.decoder M.base ((M.base : ℝ) ^ (Scales.s N n + 1) * D) -
     ((M.base : ℝ) ^ Scales.K N n)⁻¹ * readB M N n D
 
-noncomputable def updateLeft (b _a l : ℕ) (r : Rule) (A _B : ℝ) : ℝ :=
-  letI := neZeroThree
-  letI := twoAtLeastTwo
+noncomputable def updateLeft (b _a l : ℕ) (r : TapeInstruction) (A _B : ℝ) : ℝ :=
+  letI := Numerals.neZeroThree
+  letI := Numerals.twoAtLeastTwo
   if r.2.2 = 0 then (b : ℝ) * A - 2 * l
   else if r.2.2 = 1 then A else ((2 * r.2.1 : ℕ) + A) / b
 
-noncomputable def updateRight (b a l : ℕ) (r : Rule) (_A B : ℝ) : ℝ :=
-  letI := neZeroThree
-  letI := twoAtLeastTwo
+noncomputable def updateRight (b a l : ℕ) (r : TapeInstruction) (_A B : ℝ) : ℝ :=
+  letI := Numerals.neZeroThree
+  letI := Numerals.twoAtLeastTwo
   let R := (b : ℝ) * B - 2 * a
   if r.2.2 = 0 then ((2 * l : ℕ) + ((2 * r.2.1 : ℕ) + R) / b) / b
   else if r.2.2 = 1 then ((2 * r.2.1 : ℕ) + R) / b else R
 
-noncomputable def branchNumerator (b K a l : ℕ) (r : Rule) (A B : ℝ) : ℝ :=
+noncomputable def branchNumerator (b K a l : ℕ) (r : TapeInstruction) (A B : ℝ) : ℝ :=
   (2 * r.1 : ℕ) + updateLeft b a l r A B +
     ((b : ℝ) ^ K)⁻¹ * updateRight b a l r A B
 
 noncomputable def branch (M : Machine) (N n q a : ℕ) (A B : ℝ) : ℝ :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   let r := M.command q a
   if r.2.2 = 0 then ∑ l ∈ Finset.range M.alphabet,
     Profiles.selector M.base l A * branchNumerator M.base (Scales.K N (n + 1)) a l r A B
@@ -57,7 +57,7 @@ noncomputable def haltWeight (M : Machine) (N n : ℕ) (D : ℝ) : ℝ :=
     if q = M.states ∨ q ∈ M.haltingStates then Profiles.selector M.base q (readC M N n D) else 0
 
 noncomputable def signal (M : Machine) (N n : ℕ) (D : ℝ) : ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   Scales.ε M.base N n - Scales.ε M.base N (n + 1) +
     2 * Scales.ε M.base N (n + 1) * haltWeight M N n D
 
@@ -73,7 +73,7 @@ lemma readA_smooth (M : Machine) (N n : ℕ) : ContDiff ℝ ∞ (readA M N n) :=
   exact ((Profiles.decoder_smooth M.base (by have := M.base_ge_four; omega)).comp
     (contDiff_const.mul contDiff_id)).sub (contDiff_const.mul (readB_smooth M N n))
 
-lemma branchNumerator_smooth (b K a l : ℕ) (r : Rule) (A B : ℝ → ℝ)
+lemma branchNumerator_smooth (b K a l : ℕ) (r : TapeInstruction) (A B : ℝ → ℝ)
     (hA : ContDiff ℝ ∞ A) (hB : ContDiff ℝ ∞ B) :
     ContDiff ℝ ∞ (fun D => branchNumerator b K a l r (A D) (B D)) := by
   unfold branchNumerator updateLeft updateRight
@@ -132,7 +132,7 @@ namespace AlternatingNS
 namespace LocalRule
 
 lemma branchNumerator_execute (b N n : ℕ) (hb : 0 < b) (c : Machine.Configuration)
-    (hc : Machine.Window N n c) (r : Rule) :
+    (hc : Machine.Window N n c) (r : TapeInstruction) :
     branchNumerator b (Scales.K N (n + 1)) (c.tape c.head) (c.tape (c.head - 1)) r
       (Machine.leftCode b N n c) (Machine.rightCode b N n c) =
     (2 * r.1 : ℕ) + Machine.leftCode b N (n + 1) (Machine.execute c r) +

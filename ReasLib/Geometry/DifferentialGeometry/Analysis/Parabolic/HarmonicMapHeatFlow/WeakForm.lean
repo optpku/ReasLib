@@ -237,33 +237,6 @@ private theorem harmonicMapFlowRaised_split
   rw [show metricComparisonEndomorphism (I := I) q q x v = v from by
     rw [metricComparisonEndomorphism_apply, inverseMetricSharpFib_g0FlatCLM]]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [BoundarylessManifold I M] in
-private theorem harmonicMapFlowSlot_add
-    (q : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x)) :
-    slotInsertEndoCc (I := I) (M := M) q s (A + B) =
-      slotInsertEndoCc (I := I) (M := M) q s A +
-        slotInsertEndoCc (I := I) (M := M) q s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [show ((slotInsertEndoCc (I := I) (M := M) q s A +
-      slotInsertEndoCc (I := I) (M := M) q s B).toSection x) =
-      (slotInsertEndoCc (I := I) (M := M) q s A).toSection x +
-        (slotInsertEndoCc (I := I) (M := M) q s B).toSection x from by
-          rw [SmoothCcTensor.toSection_add]
-          rfl]
-  rw [add_apply]
-  simp only [slotInsertEndoCc_toSection]
-  rw [show ((A + B) x) = A x + B x from by
-    rw [ContMDiffSection.coe_add]
-    rfl]
-  rw [slotInsertEndomorphism_add_left, add_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
   [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
@@ -299,7 +272,7 @@ theorem harmonicMapFlowFlux_eq_operatorFieldApply
           (metricComparisonEndomorphismField (I := I) (M := M) q h))
         (covGrad (I := I) (M := M) q 0 1 S) := by
   rw [harmonicMapFlowFlux, harmonicMapFlowDiff, harmonicMapFlowRaised_split (I := I) (M := M) q h,
-    harmonicMapFlowSlot_add (I := I) (M := M) q 1, operatorFieldApplication_add_left,
+    Geometry.Connection.slotInsertEndoCc_add (I := I) (M := M) q 1, operatorFieldApplication_add_left,
     harmonicMapFlowSlot_self_app]
   abel
 

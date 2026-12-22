@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Norm
 
-
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.PDE.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -42,25 +41,6 @@ theorem scalarSmoothOfSolution
   exact metricScalar_smooth (I := I) (M := M) (S.family.metric t)
 
 omit [SigmaCompactSpace M] in
-theorem scalarContOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
-      (D.carrier ×ˢ (Set.univ : Set M)) := by
-  exact hS.scalarCont
-
-omit [SigmaCompactSpace M] in
-theorem scalarTimeOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    {K : Set Real} {t : Real} (ht : t ∈ K) (hK : K ⊆ D.carrier)
-    (x : M) :
-    DifferentiableWithinAt Real (fun s : Real => S.scalar s x) K t := by
-  exact hS.scalarTime ht hK x
-
-omit [SigmaCompactSpace M] in
 theorem scalarRegularityOfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -79,9 +59,9 @@ theorem scalarRegularityOfSolution
       scalar_sq_div_grad := ?_
       scalar_grad_sub_const := ?_
       scalar_grad_const_mul_sub_const := ?_ }
-  · exact scalarContOfSolution (I := I) S hS
+  · exact hS.scalarCont
   · intro K t ht hK x
-    exact scalarTimeOfSolution (I := I) S hS ht hK x
+    exact hS.scalarTime ht hK x
   · intro t ht x
     exact ((scalarSmoothOfSolution (I := I) S t).contMDiffAt).mdifferentiableAt
       (by simp)
@@ -191,39 +171,6 @@ theorem ricciRegularityOfSolution
       ricci_norm_space := hS.ricciNormSpace
       ricci_norm_grad := hS.ricciNormGrad }
 
-omit [SigmaCompactSpace M] in
-theorem invEvolutionOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (x0 : M) :
-    InverseMetricEvolutionEquationInFrame
-      (I := I) S (coordInv (I := I) S x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-      (DifferentialGeometry.Tensor.Coordinates.coordinateFrameSet (I := I) x0) := by
-  exact coordInvEvolution (I := I) S hS x0
-
-omit [SigmaCompactSpace M] in
-theorem ricciEvolutionOfSolution
-    [I.Boundaryless]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (x0 : M) (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-    (i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E) :
-    HasDerivWithinAt
-      (fun s : Real =>
-        ricciCompInFrame (I := I) S
-          (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0) s x0 i j)
-      (ricciEvolutionRHSInFrame
-        (I := I) S S.base.rm04 (coordInv (I := I) S x0)
-        (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt (I := I) x0)
-        (coordRoughRic (I := I) S x0 (coordNab2Ric (I := I) S x0))
-        (t : Real) x0 i j)
-      D.carrier
-      (t : Real) := by
-  exact coordRicciEvolution (I := I) S hS x0 t i j
-
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem invSymmOfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -254,8 +201,6 @@ theorem ricciSymmOfSolution
       (DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x0)
       (fun a b => coordInv (I := I) S x0 t x0 a b) hinv i j
   simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt] using hsym
-
-alias coordinate_second_ricci_covariant_derivative_of_realization := _root_.DifferentialGeometry.PDE.RicciFlow.coordNab2Can
 
 omit [SigmaCompactSpace M] in
 theorem rough_laplacian_ricci_component_of_coordinate_realization
@@ -504,7 +449,7 @@ theorem ricciLapOfSolution
       simp [nablaA, derivs, nablaRicComp,
         CanonicalSpatialDerivs0S.ofSmoothConnection]
     have hnab2 :=
-      coordinate_second_ricci_covariant_derivative_of_realization
+      coordNab2Can
         (I := I) S t x (nablaA t) (nabla2A t)
         (by simpa [G, flowG] using h2 t)
         hnablaFixed
@@ -547,8 +492,8 @@ theorem smoothOfSolution
       scalarRegular := scalarRegularityOfSolution (I := I) S hS
       ricciRegular := ricciRegularityOfSolution (I := I) S hS
       scalarEvolution := scalarEvolution_of_isSolution (I := I) S hS
-      invEvolution := invEvolutionOfSolution (I := I) S hS
-      ricciEvolution := ricciEvolutionOfSolution (I := I) S hS
+      invEvolution := coordInvEvolution (I := I) S hS
+      ricciEvolution := coordRicciEvolution (I := I) S hS
       invSymm := invSymmOfSolution (I := I) S
       ricciSymm := ricciSymmOfSolution (I := I) S
       ricciLap := ricciLapOfSolution (I := I) S }

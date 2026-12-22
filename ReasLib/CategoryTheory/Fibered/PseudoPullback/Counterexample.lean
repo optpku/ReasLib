@@ -43,18 +43,15 @@ namespace TwoArrowCounterexample
 Prop fields in `toBase`, the induced fibre functor, and the pseudo-pullback category laws.
 Its object, functor, and identity-comparison payloads remain explicit. -/
 
-/-- The two-element group whose one-object category realizes the comparison groupoid. -/
-abbrev TwoArrowGroup := Multiplicative (ZMod 2)
-
 /-- The canonical one-object groupoid with two arrows. -/
-abbrev TwoArrowGroupoid := SingleObj TwoArrowGroup
+abbrev TwoArrowGroupoid := SingleObj (Multiplicative (ZMod 2))
 
 /-- The canonical one-object discrete category used for both legs of the cospan. -/
 abbrev OnePointCategory := Discrete PUnit
 
 /-- The unique object of `TwoArrowGroupoid`. -/
 def baseObject : TwoArrowGroupoid :=
-  SingleObj.star TwoArrowGroup
+  SingleObj.star (Multiplicative (ZMod 2))
 
 /-- The unique functor from `OnePointCategory` to `TwoArrowGroupoid`. -/
 @[stacks 0H2D "one-point leg of the two-arrow counterexample"]
@@ -91,7 +88,7 @@ def identityLift : Functor.Fiber (𝟭 TwoArrowGroupoid) baseObject :=
 element. -/
 @[stacks 0H2D "ordinary pullback point with arbitrary comparison arrow"]
 noncomputable def ordinaryPullbackPoint
-    (g : TwoArrowGroup) : pointToBase ⊡ pointToBase where
+    (g : (Multiplicative (ZMod 2))) : pointToBase ⊡ pointToBase where
   fst := pointObject
   snd := pointObject
   iso := asIso g
@@ -100,7 +97,7 @@ noncomputable def ordinaryPullbackPoint
 ordinary categorical pullback. -/
 @[stacks 0H2D "arbitrary comparison arrows in the categorical pullback"]
 theorem ordinaryPullbackPoint_iso_hom
-    (g : TwoArrowGroup) :
+    (g : (Multiplicative (ZMod 2))) :
     (ordinaryPullbackPoint g).iso.hom = g := by
   rfl
 
@@ -129,13 +126,13 @@ instance ordinaryPullbackIsDiscrete : IsDiscrete (pointToBase ⊡ pointToBase) w
 @[stacks 0H2D "ordinary categorical pullback has two objects"]
 theorem ordinaryPullbackNatCard :
     Nat.card (pointToBase ⊡ pointToBase) = 2 := by
-  let e : (pointToBase ⊡ pointToBase) ≃ TwoArrowGroup :=
+  let e : (pointToBase ⊡ pointToBase) ≃ (Multiplicative (ZMod 2)) :=
     { toFun := fun P ↦ P.iso.hom
       invFun := ordinaryPullbackPoint
       left_inv := fun P ↦ ordinaryPullback_ext rfl
       right_inv := fun _ ↦ rfl }
   calc
-    Nat.card (pointToBase ⊡ pointToBase) = Nat.card TwoArrowGroup := Nat.card_congr e
+    Nat.card (pointToBase ⊡ pointToBase) = Nat.card (Multiplicative (ZMod 2)) := Nat.card_congr e
     _ = 2 := Nat.card_zmod 2
 
 end TwoArrowCounterexample

@@ -99,9 +99,9 @@ ambient abelian category is short exact. -/
 @[stacks 05PQ "short exact sequences under inclusion"]
 theorem inclusion_shortExact_iff {S : ShortComplex B.FullSubcategory} :
     (S.map B.carrier.ι).ShortExact ↔ S.ShortExact := by
-  letI := B.abelianFullSubcategory
-  letI := B.inclusion_preservesFiniteLimits
-  letI := B.inclusion_preservesFiniteColimits
+  let := B.abelianFullSubcategory
+  let := B.inclusion_preservesFiniteLimits
+  let := B.inclusion_preservesFiniteColimits
   -- The stored abelian structure and the ambient full-subcategory structure have the same zeros.
   let z₀ : HasZeroMorphisms B.FullSubcategory :=
     @Preadditive.preadditiveHasZeroMorphisms _ _ B.abelianFullSubcategory.toPreadditive
@@ -118,7 +118,7 @@ ambient isomorphism class can have a large type of representatives. -/
 @[stacks 05PQ "replete closure"]
 theorem essentiallySmall_isoClosure :
     ObjectProperty.EssentiallySmall.{w} B.carrier.isoClosure := by
-  letI := B.smallCarrier
+  let := B.smallCarrier
   infer_instance
 
 /-- Construct a small abelian subcategory from its object property, model, abelian structure,

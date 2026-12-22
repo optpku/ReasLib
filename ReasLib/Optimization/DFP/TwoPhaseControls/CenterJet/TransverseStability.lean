@@ -15,6 +15,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet
 public import ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterCancellationBridge
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.Observables.CenterCancellationBridge
+import ReasLib.Optimization.DFP.TwoPhaseControls.GraphJet.Stability
 
 /-! # Transverse stability of the full-center observable -/
 
@@ -363,83 +364,6 @@ theorem canceledFullCenterDisplacement_eq_weightedFactors :
       dsimp only [ε, p, h, F, spectral, gradient, L, H, Q, U, delta, beta, C, T]
       linear_combination -ε ^ 2 * hraw1
 
-/-- A C¹ scalar factor preserves fifth-order closeness to the slow-graph path. -/
-private theorem smoothFactorStabilityUnderGraphJets
-    (G : ℝ × ℝ × ℝ → ℝ)
-    (hG : ContDiffAt ℝ 1 G ((0, 2, 1) : ℝ × ℝ × ℝ))
-    (p h : ℝ → ℝ)
-    (hp : (fun ε : ℝ ↦
-      p ε - (2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5))
-    (hh : (fun ε : ℝ ↦
-      h ε - (1 + 8 * ε ^ 3)) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5)) :
-    (fun ε : ℝ ↦ G (ε, p ε, h ε) - G (slowGraphJetPath ε)) =O[𝓝 0]
-      (fun ε : ℝ ↦ ε ^ 5) := by
-  let p0 : ℝ → ℝ :=
-    fun ε ↦ 2 + (198 / 5) * ε ^ 3 - (9 / 5) * ε ^ 4
-  let h0 : ℝ → ℝ := fun ε ↦ 1 + 8 * ε ^ 3
-  let x : ℝ → ℝ × ℝ × ℝ := fun ε ↦ (ε, p ε, h ε)
-  let x0 : ℝ → ℝ × ℝ × ℝ := fun ε ↦ (ε, p0 ε, h0 ε)
-  have hpDiff :
-      (fun ε ↦ p ε - p0 ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [p0] using hp
-  have hhDiff :
-      (fun ε ↦ h ε - h0 ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    simpa only [h0] using hh
-  have hpowFiveTendsto :
-      Tendsto (fun ε : ℝ ↦ ε ^ 5) (𝓝 0) (𝓝 0) := by
-    have hc : ContinuousAt (fun ε : ℝ ↦ ε ^ 5) 0 := by fun_prop
-    convert hc.tendsto using 1
-    norm_num
-  have hpTendsto : Tendsto p (𝓝 0) (𝓝 2) := by
-    have hp0Tendsto : Tendsto p0 (𝓝 0) (𝓝 2) := by
-      have hc : ContinuousAt p0 0 := by
-        dsimp only [p0]
-        fun_prop
-      convert hc.tendsto using 1
-      norm_num [p0]
-    simpa only [sub_add_cancel, zero_add] using
-      (hpDiff.trans_tendsto hpowFiveTendsto).add hp0Tendsto
-  have hhTendsto : Tendsto h (𝓝 0) (𝓝 1) := by
-    have hh0Tendsto : Tendsto h0 (𝓝 0) (𝓝 1) := by
-      have hc : ContinuousAt h0 0 := by
-        dsimp only [h0]
-        fun_prop
-      convert hc.tendsto using 1
-      norm_num [h0]
-    simpa only [sub_add_cancel, zero_add] using
-      (hhDiff.trans_tendsto hpowFiveTendsto).add hh0Tendsto
-  have hxTendsto :
-      Tendsto x (𝓝 0) (𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ)) := by
-    simpa only [x, id_eq, nhds_prod_eq] using
-      tendsto_id.prodMk (hpTendsto.prodMk hhTendsto)
-  have hx0Tendsto :
-      Tendsto x0 (𝓝 0) (𝓝 ((0, 2, 1) : ℝ × ℝ × ℝ)) := by
-    have hc : ContinuousAt x0 0 := by
-      dsimp only [x0, p0, h0]
-      fun_prop
-    convert hc.tendsto using 1
-    norm_num [x0, p0, h0]
-  have hpathDiff :
-      (fun ε ↦ x ε - x0 ε) =O[𝓝 0] (fun ε : ℝ ↦ ε ^ 5) := by
-    have hzero : (fun _ : ℝ ↦ (0 : ℝ)) =O[𝓝 0]
-        (fun ε : ℝ ↦ ε ^ 5) :=
-      Asymptotics.isBigO_zero _ _
-    simpa [x, x0] using hzero.prod_left (hpDiff.prod_left hhDiff)
-  have houter := hG.hasStrictFDerivAt one_ne_zero |>.isBigO_sub
-  have hpairs :
-      Tendsto (fun ε ↦ (x ε, x0 ε)) (𝓝 0)
-        (𝓝 (((0, 2, 1), (0, 2, 1)) :
-          (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ))) := by
-    simpa only [nhds_prod_eq] using hxTendsto.prodMk hx0Tendsto
-  have hcomposed := houter.comp_tendsto hpairs
-  have hcomposed' :
-      (fun ε ↦ G (x ε) - G (x0 ε)) =O[𝓝 0]
-        (fun ε ↦ x ε - x0 ε) := by
-    simpa only [Function.comp_def] using hcomposed
-  have hstability := hcomposed'.trans hpathDiff
-  simpa only [x, x0, p0, h0, slowGraphJetPath_apply] using hstability
-
 /-- Fifth-order graph errors change the canceled low center only at order eight
 and the canceled high center only at order nine. -/
 theorem canceledFullCenterDisplacement_stabilityUnderGraphJets
@@ -505,10 +429,10 @@ theorem canceledFullCenterDisplacement_stabilityUnderGraphJets
     hpath.eventually canceledFullCenterDisplacement_eq_weightedFactors
   have hfactorSlow :=
     hslow.eventually canceledFullCenterDisplacement_eq_weightedFactors
-  have hlow := smoothFactorStabilityUnderGraphJets
+  have hlow := Internal.smoothFactorStabilityUnderGraphJets
     fullCenterLowTransverseFactor fullCenterLowTransverseFactor_contDiffAt
       p h hp hh
-  have hhigh := smoothFactorStabilityUnderGraphJets
+  have hhigh := Internal.smoothFactorStabilityUnderGraphJets
     fullCenterHighTransverseFactor fullCenterHighTransverseFactor_contDiffAt
       p h hp hh
   constructor

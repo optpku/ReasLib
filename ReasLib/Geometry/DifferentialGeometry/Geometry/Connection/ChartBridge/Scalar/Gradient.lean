@@ -30,27 +30,13 @@ theorem gradient_eq_gradFun
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     gradientFun (I := I) g f x = gradFun (I := I) g f x := rfl
 
-theorem gradFun_metricDual
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
-    (v : TangentSpace I x) :
-    g.inner x (gradFun (I := I) g f x) v = mfderiv I 𝓘(ℝ, ℝ) f x v :=
-  inner_gradFun (I := I) g f x v
-
-theorem gradFun_metricDual_right
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
-    (v : TangentSpace I x) :
-    g.inner x v (gradFun (I := I) g f x) = mfderiv I 𝓘(ℝ, ℝ) f x v :=
-  inner_gradFun_right (I := I) g f x v
-
 theorem metricFlatMap_gradFun
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
     metricFlatMap (I := I) g x (gradFun (I := I) g f x) =
       (mfderiv I 𝓘(ℝ, ℝ) f x).toLinearMap := by
   ext v
   rw [metricFlatMap_apply]
-  exact gradFun_metricDual (I := I) g f x v
-
-alias gradFun_eq_metricSharp_mfderiv := _root_.DifferentialGeometry.Geometry.Operator.gradFun_def
+  exact Operator.inner_gradFun (I := I) g f x v
 
 theorem gradFun_unique
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) {x : M}
@@ -61,7 +47,7 @@ theorem gradFun_unique
   ext v
   rw [metricFlatLinear_apply, metricFlatLinear_apply]
   rw [hw v]
-  exact (gradFun_metricDual (I := I) g f x v).symm
+  exact (Operator.inner_gradFun (I := I) g f x v).symm
 
 theorem metricFlat_gradFun_apply
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
@@ -69,7 +55,7 @@ theorem metricFlat_gradFun_apply
     metricFlat g (fun y => gradFun (I := I) g f y) x v =
       mfderiv I 𝓘(ℝ, ℝ) f x v := by
   change g.inner x (gradFun (I := I) g f x) v = _
-  exact gradFun_metricDual (I := I) g f x v
+  exact Operator.inner_gradFun (I := I) g f x v
 
 theorem metricFlat_gradFun_eq_mvfderiv
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
@@ -78,18 +64,16 @@ theorem metricFlat_gradFun_eq_mvfderiv
   rw [metricFlat_gradFun_apply (I := I) g f x v]
   rfl
 
-alias gradFun_const := _root_.DifferentialGeometry.Geometry.Operator.gradFun_const
-
 lemma gradFun_zero
     (g : SmoothRiemannianMetric I M) (x : M) :
     gradFun (I := I) g (fun _ : M => (0 : ℝ)) x = (0 : TangentSpace I x) :=
-  gradFun_const (I := I) g 0 x
+  Operator.gradFun_const (I := I) g 0 x
 
 lemma gradFun_metricDual_mvfderiv
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M)
     (v : TangentSpace I x) :
     g.inner x (gradFun (I := I) g f x) v = mvfderiv (I := I) f x v := by
-  rw [gradFun_metricDual (I := I) g f x v]
+  rw [Operator.inner_gradFun (I := I) g f x v]
   rfl
 
 theorem gradFun_add
@@ -153,12 +137,6 @@ theorem gradFun_finset
       change gradFun (I := I) g (fun y => f i y + s.sum f y) x = _
       rw [gradFun_add (I := I) g hi hsum, ih hs]
 
-theorem gradFun_const_smul
-    (g : SmoothRiemannianMetric I M) (c : ℝ) {f : M → ℝ} {x : M}
-    (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
-    gradFun (I := I) g (c • f) x = c • gradFun (I := I) g f x :=
-  _root_.DifferentialGeometry.Geometry.Operator.gradFun_const_smul g c hf
-
 theorem gradFun_neg
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) :
@@ -167,7 +145,7 @@ theorem gradFun_neg
   have hneg : (fun y : M => -f y) = (-1 : ℝ) • f := by
     funext y
     simp only [Pi.smul_apply, neg_smul, one_smul]
-  rw [hneg, gradFun_const_smul (I := I) g (-1 : ℝ) hf]
+  rw [hneg, Operator.gradFun_const_smul (I := I) g (-1 : ℝ) hf]
   simp only [neg_smul, one_smul]
 
 theorem gradFun_sub
@@ -185,13 +163,6 @@ theorem gradFun_sub
     _ = gradFun (I := I) g f x - gradFun (I := I) g h x := by
       rw [gradFun_neg (I := I) g hh]
       rw [sub_eq_add_neg]
-
-theorem gradFun_contMDiff_total_section [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E x (gradFun (I := I) g f x)) :=
-  gradFun_contMDiff_total (I := I) g hf
 
 end Connection
 end Geometry

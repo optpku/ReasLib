@@ -175,10 +175,10 @@ lemma mem_smul_iff_forall_polar_le
     · intro hxC
       have : (1 / r) • x ∈ {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} := by
         simpa [hCpolar] using hxC
-      simpa [Set.mem_setOf_eq] using this
+      simpa [Set.mem_ofPred_eq] using this
     · intro hxP
       have : (1 / r) • x ∈ {x : E | ∀ φ ∈ polar (E := E) C, φ x ≤ 1} := by
-        simpa [Set.mem_setOf_eq] using hxP
+        simpa [Set.mem_ofPred_eq] using hxP
       simpa [hCpolar] using this
   -- Convert `φ ((1/r) • x) ≤ 1` to `φ x ≤ r`.
   constructor

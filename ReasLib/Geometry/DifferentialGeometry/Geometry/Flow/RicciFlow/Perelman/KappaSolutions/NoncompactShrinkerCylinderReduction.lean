@@ -120,7 +120,6 @@ private theorem roundTwoSphereShrinkerMetric_eq (h2 : 0 < (2 : ℝ)) :
   simp only [roundTwoSphereShrinkerMetric, roundSphereShrinkerMetric, scaleMetric_inner,
     roundSphereShrinkerRadius_two, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -129,7 +128,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 private local instance w5dManifoldOne : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
 
 def NoncompactShrinkerCylinderClassification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯) (sigma : ℝ) : Prop :=
@@ -162,7 +160,7 @@ private theorem localPullMetric_comp_diffeomorph
       (e.contMDiff.mdifferentiableAt (by simp))]
   rfl
 
-private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
+protected theorem Internal.mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :
     a ∈ MulAction.orbit (⊥ : Subgroup (Equiv.Perm X)) b ↔ a = b := by
   constructor
   · rintro ⟨g, rfl⟩
@@ -172,7 +170,7 @@ private theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b 
     rw [h]
     exact MulAction.mem_orbit_self b
 
-private theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
+protected theorem Internal.mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
     a ∈ MulAction.orbit cylinderAntipodalGroup b ↔
       a = b ∨ a = DifferentialGeometry.Geometry.cylinderAntipodalDiffeomorph b := by
   constructor
@@ -191,27 +189,6 @@ private theorem mem_orbit_cylinderAntipodalGroup_iff {a b : Cylinder} :
       exact MulAction.mem_orbit_self b
     · rw [h]
       exact ⟨cylinderAntipodalGroupGenerator, cylinderAntipodalGroupGenerator_smul b⟩
-
-private theorem mem_orbit_cylinderDiagonalGroup_iff {a b : Cylinder} :
-    a ∈ MulAction.orbit cylinderDiagonalGroup b ↔
-      a = b ∨ a = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b := by
-  constructor
-  · rintro ⟨g, rfl⟩
-    rcases cylinderDiagonalGroup_eq_one_or_generator g with h | h
-    · left
-      change g.1 b = b
-      rw [h]
-      rfl
-    · right
-      change g.1 b = DifferentialGeometry.Geometry.cylinderDiagonalDiffeomorph b
-      rw [h]
-      rfl
-  · rintro (ha | h)
-    · rw [ha]
-      exact MulAction.mem_orbit_self b
-    · rw [h]
-      exact ⟨cylinderDiagonalGroupGenerator, cylinderDiagonalGroupGenerator_smul b⟩
-
 
 omit [NoncompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
@@ -245,14 +222,12 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
   let PsiM : Cylinder → M := fun y => UniversalCover.proj (Psi y)
   let cover : Cylinder → M := PsiM ∘ down
   have hPsiM : IsLocalDiffeomorph CylinderI I ∞ PsiM :=
-    isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I)) Psi.isLocalDiffeomorph
+    UniversalCover.proj_comp_localDiffeo Psi
   have hcoverld : IsLocalDiffeomorph CylinderI I ∞ cover :=
     isLocalDiffeomorph_comp hPsiM down.isLocalDiffeomorph
   have hprojSurj : Function.Surjective (UniversalCover.proj (X := M)) := by
-    let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-    intro x
-    exact ⟨⟨x, Path.Homotopic.Quotient.mk
-      (PathConnectedSpace.somePath (default : M) x)⟩, rfl⟩
+    let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
+    exact UniversalCover.proj_surjective
   have hcoverSurj : Function.Surjective cover :=
     (hprojSurj.comp Psi.surjective).comp down.surjective
   have hcoverCov : IsCoveringMap cover :=
@@ -347,13 +322,13 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
     intro p q
     rw [← hcover_up p, ← hcover_up q,
       coveringDeckGroup_apply_eq_iff (solitonModelCovering_isCoveringMap hmodel), hgrp,
-      mem_orbit_bot_iff]
+      Internal.mem_orbit_bot_iff]
     exact ⟨fun h => (up.injective h).symm, fun h => by rw [h]⟩
   · refine ⟨Psi, hmetric, Or.inr (Or.inl ?_)⟩
     intro p q
     rw [← hcover_up p, ← hcover_up q,
       coveringDeckGroup_apply_eq_iff (solitonModelCovering_isCoveringMap hmodel), hgrp,
-      mem_orbit_cylinderAntipodalGroup_iff]
+      Internal.mem_orbit_cylinderAntipodalGroup_iff]
     constructor
     · rintro (h | h)
       · left
@@ -419,7 +394,6 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
             DifferentialGeometry.Geometry.cylinderDiagonal_apply]
           ring
 
-
 omit [NoncompactSpace M] in
 theorem cylinderQuotientModels_of_classification
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; ℝ⟯)
@@ -435,18 +409,13 @@ theorem cylinderQuotientModels_of_classification
       g f hsigma hdim hcomplete hsoliton hnonflat hclass
   have hlocal : IsLocalDiffeomorph CylinderI I ∞
       (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
-    isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I)) Psi.isLocalDiffeomorph
+    UniversalCover.proj_comp_localDiffeo Psi
   have hcover : IsCoveringMap (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
     (UniversalCover.proj_isCoveringMap (X := M)).comp_homeomorph Psi.toHomeomorph
   have hsurj : Function.Surjective (fun p : Cylinder => UniversalCover.proj (Psi p)) := by
-    let _ : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
-    intro x
-    exact ⟨Psi.symm ⟨x, Path.Homotopic.Quotient.mk
-      (PathConnectedSpace.somePath (default : M) x)⟩,
-      congrArg (UniversalCover.proj (X := M))
-        (Psi.apply_symm_apply _)⟩
+    let : PathConnectedSpace M := PathConnectedSpace.of_locallyPathConnectedSpace
+    exact (UniversalCover.proj_surjective (X := M)).comp Psi.surjective
   exact ⟨Psi, cylinderQuotientModels_of_fibres _ hlocal hcover hsurj hfibres⟩
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

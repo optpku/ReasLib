@@ -8,7 +8,8 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.SpecialFunctions.Dirichlet
-public import ReasLib.Analysis.SpecialFunctions.Popcorn
+public import ReasLib.Analysis.SpecialFunctions.Thomae
+public import Mathlib
 public import ReasLib.Analysis.OneVariable.Darboux
 
 /-!

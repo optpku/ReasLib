@@ -378,65 +378,6 @@ private lemma stronglyConvexStepsize_gap_le_rearranged
             h_bound.L_f ^ (2 : ℕ) / (σ * (n + 1 : ℝ)) := by
               rw [hCoeff, hInv, hLast]
 
--- Proof sketch: evaluate the shifted quadratic-coefficient sum by induction; each new term
--- cancels the previous boundary term and leaves only the final negative remainder.
-/-- The weighted squared-distance contributions telescope to the single
-terminal remainder `-(σ k (k + 1) / 4) d_{k+1}`. -/
-private lemma stronglyConvexWeightedDistanceTelescope
-    (d : ℕ → ℝ) (k : ℕ) :
-    Finset.sum (Finset.range (k + 1))
-        (fun n ↦
-          (σ * (n : ℝ) * ((n : ℝ) - 1) / 4) * d n -
-            (σ * (n : ℝ) * ((n : ℝ) + 1) / 4) * d (n + 1)) =
-      -(σ * (k : ℝ) * (k + 1 : ℝ) / 4) * d (k + 1) := by
-  induction k with
-  | zero =>
-      norm_num
-  | succ k hk =>
-      rw [Finset.sum_range_succ, hk]
-      simp [Nat.cast_add, Nat.cast_one, add_assoc]
-      ring
-
--- Proof sketch: evaluate the arithmetic progression sum directly in `ℝ` so later rate proofs can
--- use the closed form `∑_{n=0}^k n = k (k + 1) / 2` without repeated cast normalization.
-/-- The real-valued prefix sum of the integers `0, …, k` is
-`k (k + 1) / 2`. -/
-private theorem sumRangeNatCast (k : ℕ) :
-    Finset.sum (Finset.range (k + 1)) (fun n ↦ (n : ℝ)) =
-      (k : ℝ) * (k + 1) / 2 := by
-  induction k with
-  | zero =>
-      norm_num
-  | succ k hk =>
-      rw [Finset.sum_range_succ, hk]
-      have hpoly :
-          (k : ℝ) * (k + 1) / 2 + (k + 1 : ℝ) =
-            ((k + 1 : ℝ) * ((k + 1 : ℝ) + 1) / 2) := by
-        ring
-      simpa [Nat.cast_add, Nat.cast_one, add_comm, add_left_comm, add_assoc] using hpoly
-
--- Proof sketch: induct on `k`; the step adds the final term `(k + 1) / (k + 2)`, which is at
--- most `1`, so the whole prefix sum stays below `k + 1`.
-/-- The harmonic-type prefix sum `∑_{n=0}^k n / (n + 1)` is bounded by
-`k`. -/
-private theorem sumNatDivSucc_le (k : ℕ) :
-    Finset.sum (Finset.range (k + 1)) (fun n ↦ (n : ℝ) / (n + 1 : ℝ)) ≤ k := by
-  induction k with
-  | zero =>
-      norm_num
-  | succ k hk =>
-      rw [Finset.sum_range_succ]
-      have hfrac :
-          ((k + 1 : ℝ) / ((k + 1 : ℝ) + 1)) ≤ 1 := by
-        have hden : 0 < ((k + 1 : ℝ) + 1) := by positivity
-        exact (div_le_iff₀ hden).2 (by nlinarith)
-      have hmain :
-          Finset.sum (Finset.range (k + 1)) (fun n ↦ (n : ℝ) / (n + 1 : ℝ)) +
-              ((k + 1 : ℝ) / ((k + 1 : ℝ) + 1)) ≤
-            (k + 1 : ℝ) := by
-        nlinarith [hk, hfrac]
-      simpa [Nat.cast_add, Nat.cast_one] using hmain
-
 -- Proof sketch: multiply the one-step inequality by `n` and sum over the prefix. The positive
 -- and negative squared-distance terms telescope exactly, leaving only the final negative tail and
 -- the prefix sum of the harmonic-type remainder terms.
@@ -481,7 +422,7 @@ private lemma stronglyConvexStepsize_weightedGap_prefix_sum_le
             (σ * (n : ℝ) * ((n : ℝ) - 1) / 4) * d n -
               (σ * (n : ℝ) * ((n : ℝ) + 1) / 4) * d (n + 1)) =
         -(σ * (k : ℝ) * (k + 1 : ℝ) / 4) * d (k + 1) :=
-    stronglyConvexWeightedDistanceTelescope (σ := σ) d k
+    ProjectedSubgradient.stronglyConvexWeightedDistanceTelescope (σ := σ) d k
   have hrem_eq :
       Finset.sum (Finset.range (k + 1))
           (fun n ↦ (n : ℝ) * (h_bound.L_f ^ (2 : ℕ) / (σ * (n + 1 : ℝ)))) =
@@ -507,7 +448,7 @@ private lemma stronglyConvexStepsize_weightedGap_prefix_sum_le
     have hconst_nonneg : 0 ≤ h_bound.L_f ^ (2 : ℕ) / σ := by
       positivity
     have hsum_div :=
-      mul_le_mul_of_nonneg_left (sumNatDivSucc_le k) hconst_nonneg
+      mul_le_mul_of_nonneg_left (ProjectedSubgradient.sumNatDivSucc_le k) hconst_nonneg
     simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hsum_div
   calc
     Finset.sum (Finset.range (k + 1))
@@ -621,7 +562,7 @@ theorem projected_subgradient_best_value_gap_le_of_strongly_convex_stepsize
                   (by positivity)
     have hmain :
         ((k : ℝ) * (k + 1 : ℝ) / 2) * bestGap ≤ h_bound.L_f ^ (2 : ℕ) * k / σ := by
-      rw [sumRangeNatCast] at hbest_sum
+      rw [ProjectedSubgradient.sumRangeNatCast] at hbest_sum
       exact hbest_sum.trans hweighted
     have hkR_pos : 0 < (k : ℝ) := by
       exact_mod_cast hk_pos

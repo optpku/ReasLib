@@ -173,9 +173,9 @@ lemma exists_splitting_constTerm : ∃ m s₀ U D, (D :
   have : ∀ a b, (V.hom V').J a b ≠ 0 → Y.mapDegree d a = -Y.mapDegree d b := by
     simp [hom, Y.J_inv_eq_gradedGram, Y'.2, gradedGram, stringReversal, reindex_equiv Y.indexEquiv,
       reindex_equiv Y'.indexEquiv, mapDegree] at *; grind
-  peel (V.hom V').exists_splitting ⟨_, inclMatrix_transpose_mul_self
-    (.subtype (0 < Y.mapDegree d ·))⟩ (by simp [entrywise, inclMatrix]; grind) with _ _ _ D H
-  use H, by erw [inv_mul_eq_iff_eq_mul_of_invertible, H, Matrix.ext (M := _ᴴ * _),
+  obtain ⟨m, s₀, U, D, H⟩ := (V.hom V').exists_splitting ⟨_, inclMatrix_transpose_mul_self
+    (.subtype (0 < Y.mapDegree d ·))⟩ (by simp [entrywise, inclMatrix]; grind)
+  use m, s₀, U, D, H, by erw [inv_mul_eq_iff_eq_mul_of_invertible, H, Matrix.ext (M := _ᴴ * _),
     ← (eq_inclMatrix_mul_iff _).2] <;> simp [diagonal_apply, inclMatrix, mul_apply] <;> grind
   intros; erw [D.zeroTerm_apply, ← quotMean_comp (_root_.ratVectors ..) (.mk' _ (by tauto)) _ _
     val_injective.surjective_comp_right _] <;> simp_all [constTerm, ↓isContPeriodic_along_k,

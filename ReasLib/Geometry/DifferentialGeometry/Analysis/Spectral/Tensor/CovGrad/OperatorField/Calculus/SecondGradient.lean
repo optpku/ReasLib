@@ -16,10 +16,8 @@ open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 
-
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
-
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -246,125 +244,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
   simp
 
 section FrameSum
-
-private def innerPairBilin (x : M) (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (X : TangentSpace I x) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap
-    { toFun := fun Y => (K X Y) • (L X)
-      map_add' := fun Y Y' => by rw [map_add, add_smul]
-      map_smul' := fun c Y => by rw [map_smul, smul_eq_mul, RingHom.id_apply, mul_smul] }
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private lemma innerPairBilin_apply (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (X Y Y' : TangentSpace I x) :
-    innerPairBilin (I := I) x K L X Y Y' = K X Y * L X Y' := by
-  rw [innerPairBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-    smul_apply, smul_eq_mul]
-
-private def outerPairBilin (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap
-    { toFun := fun X => ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        (chartInvGramMatrix (I := I) g x x k l *
-          K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)) •
-          (ContinuousLinearMap.flip L (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))
-      map_add' := fun X X' => by
-        ext Y'
-        simp only [add_apply, FunLike.coe_sum,
-          FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply,
-          ContinuousLinearMap.flip_apply, map_add, smul_eq_mul]
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl (fun l _ => ?_)
-        let A : ℝ := chartInvGramMatrix (I := I) g x x k l
-        let P : ℝ := K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-        let P' : ℝ := K X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-        let Q : ℝ := L Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
-        change A * (P + P') * Q = A * P * Q + A * P' * Q
-        ring
-      map_smul' := fun c X => by
-        ext Y'
-        simp only [smul_apply, FunLike.coe_sum,
-          FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply,
-          ContinuousLinearMap.flip_apply, map_smul, smul_eq_mul, RingHom.id_apply]
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun l _ => ?_)
-        let A : ℝ := chartInvGramMatrix (I := I) g x x k l
-        let P : ℝ := K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-        let Q : ℝ := L Y' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
-        change A * (c * P) * Q = c * (A * P * Q)
-        ring }
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private lemma outerPairBilin_apply (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (X X' : TangentSpace I x) :
-    outerPairBilin (I := I) g x K L X X' =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x k l *
-          (K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) *
-            L X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)) := by
-  rw [outerPairBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  simp only [sum_apply, smul_apply, smul_eq_mul]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  let A : ℝ := chartInvGramMatrix (I := I) g x x k l
-  let P : ℝ := K X (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
-  let Q : ℝ := L X' (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
-  change A * P * Q = A * (P * Q)
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private theorem double_frame_bilin_trace_eq_fixed
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
-      ∑ m, ∑ n, chartInvGramMatrix (I := I) g x x m n *
-        (∑ k, ∑ l, chartInvGramMatrix (I := I) g x x k l *
-          (K (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x m)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k) *
-            L (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x n)
-              (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l))) := by
-  classical
-  have hinner : ∀ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
-      outerPairBilin (I := I) g x K L (B a) (B a) := by
-    intro a
-    rw [outerPairBilin_apply]
-    have h := orthonormal_basis_bilin_trace (I := I) (M := M) g (x := x)
-      (innerPairBilin (I := I) x K L (B a)) B hB
-    simp only [innerPairBilin_apply] at h
-    rw [h]
-  rw [Finset.sum_congr rfl (fun a _ => hinner a)]
-  have hout := orthonormal_basis_bilin_trace (I := I) (M := M) g (x := x)
-    (outerPairBilin (I := I) g x K L) B hB
-  rw [hout]
-  refine Finset.sum_congr rfl (fun m _ => ?_)
-  refine Finset.sum_congr rfl (fun n _ => ?_)
-  rw [outerPairBilin_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-private theorem double_frame_bilin_trace_indep
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (K L : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B C : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0)
-    (hC : ∀ i j, g.inner x (C i) (C j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * L (B a) (B b) =
-      ∑ a, ∑ b, K (C a) (C b) * L (C a) (C b) := by
-  rw [double_frame_bilin_trace_eq_fixed (I := I) g x K L B hB,
-    double_frame_bilin_trace_eq_fixed (I := I) g x K L C hC]
 
 private def toModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
     Tensor0SSpace s I x →L[ℝ] ℝ :=
@@ -627,7 +506,7 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     rfl
   rw [hrewrite (fun a => smoothOrthoFrame (I := I) g₁ y a y),
     hrewrite (fun a => smoothOrthoFrame (I := I) g₁ x₀ a y)]
-  exact double_frame_bilin_trace_indep (I := I) g₁ y
+  exact Analysis.Parabolic.TensorSpectral.double_frame_bilin_trace_indep (I := I) g₁ y
     (pairEvaluationScalarCLM (I := I) (M := M) 0 y (W y) ![])
     (pairEvaluationScalarCLM (I := I) (M := M) 2 y (tensorRank4PermuteCLM (I := I) (M := M) y σ G) v)
     (fun a => smoothOrthoFrame (I := I) g₁ y a y)

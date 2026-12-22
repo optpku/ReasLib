@@ -25,14 +25,12 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance backwardSliceTopology : TopologicalSpace F.M := F.topology
-local instance backwardSliceCharted : ChartedSpace H F.M := F.charted
-local instance backwardSliceSmooth : IsManifold I ∞ F.M := F.smooth
-local instance backwardSliceC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance backwardSliceSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact
-local instance backwardSliceT2 : T2Space F.M := F.t2
-local instance backwardSliceTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
 
 abbrev backwardSliceSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) :
     PointedRiemannianSeq.{u, uE, uH} (I := I) where
@@ -47,17 +45,14 @@ abbrev backwardSliceSequence (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : 
     basepoint := q i
     metric := scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) }
 
-
 theorem backwardSliceSequence_metric
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     ((backwardSliceSequence F tau htau q).obj i).metric =
       scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i)) := rfl
 
-
 theorem backwardSliceSequence_basepoint
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     (backwardSliceSequence F tau htau q).basepoint i = q i := rfl
-
 
 theorem backwardSliceSequence_edist
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
@@ -70,7 +65,6 @@ theorem backwardSliceSequence_edist
     (scaleMetric (tau i)⁻¹ (inv_pos.mpr (htau i)) (F.S.base.metric (-tau i))) x y = _
   rw [edistOf_scale, Real.sqrt_inv, ENNReal.ofReal_inv_of_pos (Real.sqrt_pos.mpr (htau i))]
 
-
 theorem backwardSliceSequence_dist
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M)
     (i : ℕ) (x y : F.M) :
@@ -80,7 +74,6 @@ theorem backwardSliceSequence_dist
         (riemannianEDistOf (I := I) (F.S.base.metric (-tau i)) x y).toReal := by
   rw [backwardSliceSequence_edist, ENNReal.toReal_mul, ENNReal.toReal_inv,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg (tau i))]
-
 
 theorem backwardSliceSequence_scalar
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) (x : F.M) :
@@ -99,7 +92,6 @@ theorem backwardSliceSequence_scalar
     tau i * metricScalarAt (I := I) (F.S.base.metric (-tau i)) x
   simpa only [inv_inv] using h
 
-
 theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) :
     SeqMetricComplete (I := I) (backwardSliceSequence F tau htau q) := by
@@ -114,12 +106,10 @@ theorem backwardSliceSequence_complete {kappa : ℝ} (hF : IsAncientKappaSolutio
     hslice.of_lower (inv_pos.mpr (htau i)) (fun _ _ => le_rfl)
   exact hscaled.complete
 
-
 theorem backwardSliceSequence_connected {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (i : ℕ) :
     @ConnectedSpace ((backwardSliceSequence F tau htau q).obj i).M
       ((backwardSliceSequence F tau htau q).obj i).topology := hF.connected
-
 
 theorem backwardSliceSequence_subseq
     (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (q : ℕ → F.M) (phi : ℕ → ℕ) :

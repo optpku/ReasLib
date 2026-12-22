@@ -37,8 +37,7 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-local instance subbundleTangentT2Space (x : M) : T2Space (TangentSpace I x) :=
-  FiberBundle.t2Space E (TangentSpace I) x
+attribute [local instance] tangentT2Space
 
 local instance subbundleTangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=
@@ -275,7 +274,7 @@ private theorem exists_local_unit_section_of_rank_eq_one
       IsOpen U ∧ x ∈ U ∧
       (∀ y ∈ U, s y ∈ S.fiber y) ∧
       (∀ y ∈ U, g.inner y (s y) (s y) = 1) := by
-  obtain ⟨U, e, hU, hxU, he⟩ := S.exists_frame x
+  obtain ⟨U, e, hU, hxU, he⟩ := S.exists_isSubbundleFrameOn x
   let i : Fin S.rank := ⟨0, by omega⟩
   let q : M → ℝ := fun y => g.inner y (e i y) (e i y)
   let u : ∀ y : M, TangentSpace I y := fun y => (Real.sqrt (q y))⁻¹ • e i y

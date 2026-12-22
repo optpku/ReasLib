@@ -79,6 +79,7 @@ lemma toPresheafFiber_naturality
       f.app (op X) ≫ u.toPresheafFiber X x G := by
   exact colimit.ι_map (whiskerLeft (Elements.π u).op f) (op (u.elementsMk X x))
 
+omit [HasColimitsOfShape u.Elementsᵒᵖ (Type w)] in
 /-- A compatible family of maps defines a natural transformation to the constant diagram. -/
 private theorem presheafFiberDesc_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (φ : ∀ (X : C) (_ : u.obj X), F.obj (op X) ⟶ E)
@@ -212,6 +213,7 @@ private def presheafFiberCostalkTo {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     φ (colimit.ι ((Elements.π u).op ⋙ F) (op (u.elementsMk X.unop element)) value)
   naturality _ _ arrow := presheafFiberCostalkTo_naturality u φ arrow
 
+omit [HasColimitsOfShape u.Elementsᵒᵖ (Type w)] in
 /-- Evaluation of a costalk transformation is natural on the opposite category of elements. -/
 private theorem presheafFiberCostalkFrom_naturality {F : Cᵒᵖ ⥤ Type w} {E : Type w}
     (ψ : F ⟶ u.presheafCostalk.obj E) {j k : u.Elementsᵒᵖ} (arrow : j ⟶ k) :

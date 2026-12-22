@@ -500,92 +500,6 @@ theorem nabla0SFun_eval_coordFrame_moving {s : ℕ}
               ((cov (V a) x₀) (X x₀))) := by
           rw [hcorr_sum]
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 2 M] in
-private theorem tangentFieldModelInChart_contDiffWithinAt_center_of_contMDiffAt
-    (V : (x : M) -> TangentSpace I x) (x₀ : M)
-    (hV : ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
-      (fun p : M => (⟨p, V p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀) :
-    ContDiffWithinAt 𝕜 (∞ : WithTop ℕ∞)
-      (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V)
-      (Set.range I) (extChartAt I x₀ x₀) := by
-  let e := trivializationAt E (TangentSpace I : M -> Type _) x₀
-  have hx : x₀ ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt' x₀
-  have hcoord :
-      ContMDiffAt I 𝓘(𝕜, E) (∞ : WithTop ℕ∞)
-        (fun p : M => (e ⟨p, V p⟩).2) x₀ :=
-    (e.contMDiffAt_section_iff hx).mp hV
-  have hsymm :
-      ContMDiffWithinAt 𝓘(𝕜, E) I (∞ : WithTop ℕ∞)
-        (extChartAt I x₀).symm (Set.range I) (extChartAt I x₀ x₀) := by
-    simpa using
-      contMDiffWithinAt_extChartAt_symm_range_self
-        (I := I) (n := (∞ : WithTop ℕ∞)) x₀
-  have hcenter :
-      (extChartAt I x₀).symm (extChartAt I x₀ x₀) = x₀ :=
-    (extChartAt I x₀).left_inv (mem_extChartAt_source (I := I) x₀)
-  have hcoord_center :
-      ContMDiffAt I 𝓘(𝕜, E) (∞ : WithTop ℕ∞)
-        (fun p : M => (e ⟨p, V p⟩).2)
-        ((extChartAt I x₀).symm (extChartAt I x₀ x₀)) := by
-    simpa [hcenter] using hcoord
-  have hfixed :
-      ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, E) (∞ : WithTop ℕ∞)
-        ((fun p : M => (e ⟨p, V p⟩).2) ∘ (extChartAt I x₀).symm)
-        (Set.range I) (extChartAt I x₀ x₀) :=
-    hcoord_center.comp_contMDiffWithinAt (x := extChartAt I x₀ x₀) hsymm
-  have heq :
-      tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V
-        =ᶠ[𝓝[Set.range I] (extChartAt I x₀ x₀)]
-      (fun p : M => (e ⟨p, V p⟩).2) ∘ (extChartAt I x₀).symm := by
-    filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x₀] with y hy
-    have hp_source : (extChartAt I x₀).symm y ∈ (extChartAt I x₀).source :=
-      (extChartAt I x₀).map_target hy
-    have hp_base : (extChartAt I x₀).symm y ∈ e.baseSet := by
-      simpa [e, TangentBundle.trivializationAt_baseSet, extChartAt_source] using hp_source
-    have hcoe :
-        ⇑(e.linearMapAt 𝕜 ((extChartAt I x₀).symm y)) =
-          fun z => (e ⟨(extChartAt I x₀).symm y, z⟩).2 :=
-      e.coe_linearMapAt_of_mem (R := 𝕜) hp_base
-    unfold tangentFieldModelInChart
-    change e.linearMapAt 𝕜 ((extChartAt I x₀).symm y)
-        (V ((extChartAt I x₀).symm y)) =
-      (e ⟨(extChartAt I x₀).symm y, V ((extChartAt I x₀).symm y)⟩).2
-    rw [hcoe]
-  have hmdiff :
-      ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, E) (∞ : WithTop ℕ∞)
-        (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V)
-        (Set.range I) (extChartAt I x₀ x₀) := by
-    refine hfixed.congr_of_eventuallyEq heq ?_
-    have hy : extChartAt I x₀ x₀ ∈ (extChartAt I x₀).target :=
-      mem_extChartAt_target (I := I) x₀
-    have hp_source :
-        (extChartAt I x₀).symm (extChartAt I x₀ x₀) ∈ (extChartAt I x₀).source :=
-      (extChartAt I x₀).map_target hy
-    have hp_base : (extChartAt I x₀).symm (extChartAt I x₀ x₀) ∈ e.baseSet := by
-      simp [e, TangentBundle.trivializationAt_baseSet] at hp_source ⊢
-    have hcoe :
-        ⇑(e.linearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))) =
-          fun z => (e ⟨(extChartAt I x₀).symm (extChartAt I x₀ x₀), z⟩).2 :=
-      e.coe_linearMapAt_of_mem (R := 𝕜) hp_base
-    unfold tangentFieldModelInChart
-    change e.linearMapAt 𝕜 ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
-        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀))) =
-      (e ⟨(extChartAt I x₀).symm (extChartAt I x₀ x₀),
-        V ((extChartAt I x₀).symm (extChartAt I x₀ x₀))⟩).2
-    rw [hcoe]
-  exact hmdiff.contDiffWithinAt
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 2 M] in
-private theorem tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
-    (V : (x : M) -> TangentSpace I x) (x₀ : M)
-    (hV : ContMDiffAt I (I.prod 𝓘(𝕜, E)) (∞ : WithTop ℕ∞)
-      (fun p : M => (⟨p, V p⟩ : TotalSpace E (TangentSpace I : M -> Type _))) x₀) :
-    DifferentiableWithinAt 𝕜
-      (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) x₀ V)
-      (Set.range I) (extChartAt I x₀ x₀) := by
-  exact (tangentFieldModelInChart_contDiffWithinAt_center_of_contMDiffAt
-    (I := I) V x₀ hV).differentiableWithinAt (by simp)
-
 omit [IsManifold I 2 M] in
 private theorem tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
     (V : (x : M) -> TangentSpace I x) (x₀ : M)
@@ -665,7 +579,7 @@ theorem tensor0S_eval_coordinateFrame_contMDiffAt
 
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
-private theorem coordinateFrame_covariantDeriv_apply_contMDiffAt
+protected theorem Internal.coordinateFrame_covariantDeriv_apply_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (∞ : WithTop ℕ∞))
@@ -732,7 +646,7 @@ theorem tensor0S_eval_coordinateFrame_covariantDerivative_slot_contMDiffAt
         (fun p : M => (⟨p, W p⟩ : TotalSpace E (TangentSpace I : M -> Type _)))
         x₀ := by
     simpa [W] using
-      coordinateFrame_covariantDeriv_apply_contMDiffAt
+      Internal.coordinateFrame_covariantDeriv_apply_contMDiffAt
         (I := I) cov hcov X x₀ (slots a)
   have hframe :
       ∀ i : Fin s,
@@ -857,7 +771,7 @@ theorem nabla0SFun_eval_coordinateFrame_contMDiffAt
         (tangentFieldModelInChart (𝕜 := 𝕜) (I := I) p (V a))
         (Set.range I) (extChartAt I p p) :=
     fun a =>
-      tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
+      Tensor0SBundle.tangentFieldModelInChart_differentiableWithinAt_center_of_contMDiffAt
         (I := I) (V a) p (hV_at a)
   have hcoord_p : ∀ a : Fin s, ∀ i : CoordinateIdx (𝕜 := 𝕜) E,
       MDifferentiableAt I 𝓘(𝕜, 𝕜)

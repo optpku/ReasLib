@@ -11,7 +11,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Fi
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-
 set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Parabolic
@@ -569,25 +568,6 @@ private theorem strong_derivWithin_nonpos_at_Icc_min_of_pos
   rw [hlin] at hnonneg
   exact nonpos_of_mul_nonneg_right hnonneg (sub_neg.mpr htpos)
 
-omit [TopologicalSpace M] in
-private theorem strong_derivWithin_add_eps_mul_time
-    {w : Real → M → Real} {T t epsilon : Real} {x : M}
-    (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
-    (hw : DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t) :
-    derivWithin (fun s => w s x + epsilon * s) (Set.Icc 0 T) t =
-      derivWithin (fun s => w s x) (Set.Icc 0 T) t + epsilon := by
-  have hlinear : DifferentiableWithinAt Real (fun s => epsilon * s)
-      (Set.Icc 0 T) t := by
-    simpa using
-      (differentiableWithinAt_fun_id (s := Set.Icc 0 T) (x := t)).const_mul epsilon
-  have hderiv_linear : derivWithin (fun s => epsilon * s)
-      (Set.Icc 0 T) t = epsilon := by
-    rw [derivWithin_const_mul epsilon (d := fun s : Real => s)
-      (s := Set.Icc 0 T) (x := t) differentiableWithinAt_id]
-    rw [derivWithin_id' (s := Set.Icc 0 T) (x := t) huniq]
-    ring
-  rw [derivWithin_fun_add hw hlinear, hderiv_linear]
-
 theorem strict_barrier_on_compact_set_of_isInteriorPoint
     (G : MetricConnectionFamily (I := I) (M := M) Real)
     (T : Real) (hT : 0 ≤ T)
@@ -665,7 +645,7 @@ theorem strict_barrier_on_compact_set_of_isInteriorPoint
     have hderiv_eq : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 =
         derivWithin (fun s => w s x0) (Set.Icc 0 T) t0 + epsilon :=
-      strong_derivWithin_add_eps_mul_time (M := M) huniq
+      Analysis.Parabolic.Internal.derivWithin_add_eps_mul_time (M := M) huniq
         (hw_time t0 ht0 ht0pos x0 hx0int)
     have hw_deriv_le : derivWithin (fun s => w s x0)
         (Set.Icc 0 T) t0 ≤ -epsilon := by
@@ -791,7 +771,7 @@ theorem strict_barrier_on_compact_manifold_interior_region
     have hderiv_eq : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 =
         derivWithin (fun s => w s x0) (Set.Icc 0 T) t0 + epsilon :=
-      strong_derivWithin_add_eps_mul_time (M := M) huniq
+      Analysis.Parabolic.Internal.derivWithin_add_eps_mul_time (M := M) huniq
         (hw_time t0 ht0 ht0pos x0 hx0U)
     have hw_deriv_le : derivWithin (fun s => w s x0)
         (Set.Icc 0 T) t0 ≤ -epsilon := by

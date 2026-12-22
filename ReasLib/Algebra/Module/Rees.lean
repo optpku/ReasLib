@@ -60,9 +60,7 @@ set_option backward.privateInPublic true in
 private theorem gradeEquiv_left_inv (I : Ideal R) (M : Type v) [AddCommMonoid M] [Module R M]
     (n : ℕ) (x : PowerSubmodule.stage I M n) :
     DirectSum.component R ℕ (fun d ↦ PowerSubmodule.stage I M d) n (of I M n x) = x := by
-  simpa [of] using
-    (DirectSum.component.lof_self (R := R)
-      (M := fun d ↦ PowerSubmodule.stage I M d) n x)
+  simp [of]
 
 set_option backward.privateInPublic true in
 /-- Inserting the component of a homogeneous Rees element recovers that element. -/

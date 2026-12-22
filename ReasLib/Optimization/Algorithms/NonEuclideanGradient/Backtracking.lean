@@ -88,35 +88,6 @@ instance is_backtracking_procedure_B4_index_accepts_fact
         (proximal_gradient_backtracking_trial_stepsize s η i) x xDagger) :=
   ⟨h.accepts⟩
 
-/-- A valid B4 backtracking index records differentiability of `f` at the current iterate `x`. -/
-theorem is_backtracking_procedure_B4_index_differentiableAt
-    {f : E → ℝ} {s : PosReal} {γ : ProximalGradientBacktrackingDecreaseFraction}
-    {η : ProximalGradientBacktrackingGrowthFactor}
-    {x xDagger : E} {i : ℕ}
-    (hi : is_backtracking_procedure_B4_index f s γ η x xDagger i) :
-    DifferentiableAt ℝ f x :=
-  hi.differentiableAt
-
-/-- A valid B4 backtracking index records that the chosen direction belongs to
-`Λ_{f'(x)}`. -/
-theorem is_backtracking_procedure_B4_index_counterpart_mem
-    {f : E → ℝ} {s : PosReal} {γ : ProximalGradientBacktrackingDecreaseFraction}
-    {η : ProximalGradientBacktrackingGrowthFactor}
-    {x xDagger : E} {i : ℕ}
-    (hi : is_backtracking_procedure_B4_index f s γ η x xDagger i) :
-    xDagger ∈ primalCounterparts (fderiv ℝ f x) :=
-  hi.counterpart_mem
-
-/-- A valid B4 backtracking index has an accepted trial curvature `s η^i`. -/
-theorem is_backtracking_procedure_B4_index_accepts
-    {f : E → ℝ} {s : PosReal} {γ : ProximalGradientBacktrackingDecreaseFraction}
-    {η : ProximalGradientBacktrackingGrowthFactor}
-    {x xDagger : E} {i : ℕ}
-    (hi : is_backtracking_procedure_B4_index f s γ η x xDagger i) :
-    non_euclidean_gradient_backtracking_B4_accepts
-      f γ (proximal_gradient_backtracking_trial_stepsize s η i) x xDagger :=
-  hi.accepts
-
 /-- A valid B4 backtracking index is minimal among the accepted geometric trials based on `s`. -/
 theorem is_backtracking_procedure_B4_index_minimal
     {f : E → ℝ} {s : PosReal} {γ : ProximalGradientBacktrackingDecreaseFraction}
@@ -153,7 +124,7 @@ theorem uses_non_euclidean_backtracking_B4_rule_accepts
     non_euclidean_gradient_backtracking_B4_accepts
       f γ (L k) (x k) (xDagger k) := by
   rcases hrule k with ⟨i, hi, hLk⟩
-  simpa [hLk] using is_backtracking_procedure_B4_index_accepts hi
+  simpa [hLk] using hi.accepts
 
 namespace NonEuclideanGradient.B4
 
@@ -231,9 +202,7 @@ theorem trial_le_max
   cases i with
   | zero =>
       -- The initial accepted trial is exactly the starting curvature `s`.
-      simpa [proximal_gradient_backtracking_trial_stepsize_coe] using
-        (le_max_left (s : ℝ)
-          (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))
+      simp [proximal_gradient_backtracking_trial_stepsize_coe]
   | succ n =>
       -- Minimality forces the previous geometric trial to be rejected.
       have hreject :
@@ -247,7 +216,7 @@ theorem trial_le_max
         exact hreject <|
           accepts_of_threshold_le
             hf γ (proximal_gradient_backtracking_trial_stepsize s η n)
-            (is_backtracking_procedure_B4_index_counterpart_mem hi) hge
+            (hi.counterpart_mem) hge
       have hη_pos : 0 < (η : ℝ) := lt_trans zero_lt_one η.2
       have hmul_lt :
           (η : ℝ) * (proximal_gradient_backtracking_trial_stepsize s η n : ℝ) <
@@ -305,7 +274,7 @@ theorem sufficient_decrease
       (γ : ℝ) / (L k : ℝ) * residual ≤ f (x k) - f (x (k + 1)) := by
     -- The accepted B4 trial gives the raw sufficient-decrease inequality at iteration `k`.
     simpa [non_euclidean_gradient_backtracking_B4_accepts, hLk, hstepk, residual] using
-      is_backtracking_procedure_B4_index_accepts hi
+      hi.accepts
   have hL_upper :
       (L k : ℝ) ≤
         max (s : ℝ) (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))) := by

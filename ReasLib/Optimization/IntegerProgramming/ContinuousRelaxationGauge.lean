@@ -60,7 +60,7 @@ theorem IsValidFunctionForContinuousInfiniteRelaxation.gauge_translate
   refine ⟨?_⟩
   intro y hy
   have hz : continuous_infinite_balance f y ∈ ℤ^q :=
-    hy.balance_mem_integerVectors
+    hy.lattice_balance
   have hbalance :
       continuous_infinite_balance f y - f =
         y.sum (fun r a ↦ (a : ℝ) • r) := by

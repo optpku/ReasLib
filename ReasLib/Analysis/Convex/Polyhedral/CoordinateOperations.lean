@@ -95,14 +95,6 @@ theorem isPolyhedralConvexSet_singleton_zero {m : ℕ} :
   exact polyhedralConvexSet_solutionSet_linearEq_and_inequalities m m 0
     (fun i => Pi.single i 1) (fun _ => 0) (fun _ => 0) (fun _ => 0)
 
-/-- The empty set in real coordinate space is polyhedral. -/
-theorem isPolyhedralConvexSet_empty {n : ℕ} :
-    IsPolyhedralConvexSet n (∅ : Set (Fin n → ℝ)) := by
-  refine (isPolyhedralConvexSet_iff_exists_finite_halfspaces n _).2
-    ⟨1, fun _ => 0, fun _ => -1, ?_⟩
-  ext x
-  simp
-
 /-- The height-one slice over a polyhedral base set is polyhedral. Its first
 coordinate is one and its remaining coordinates belong to the base set. -/
 lemma IsPolyhedralConvexSet.height_one_slice
@@ -142,8 +134,7 @@ theorem nonempty_convex_nonpositiveOrthant (m : ℕ) :
       Convex ℝ {z : Fin m → ℝ | ∀ i : Fin m, z i ≤ 0} := by
   constructor
   · exact ⟨fun _ => 0, by intro i; simp⟩
-  · intro u hu v hv a b ha hb hab
-    intro i
+  · intro u hu v hv a b ha hb hab i
     have hu0 : u i ≤ 0 := hu i
     have hv0 : v i ≤ 0 := hv i
     have : a * u i + b * v i ≤ 0 := by

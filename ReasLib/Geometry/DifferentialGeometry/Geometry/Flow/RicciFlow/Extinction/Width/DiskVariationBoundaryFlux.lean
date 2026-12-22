@@ -44,8 +44,7 @@ theorem inner_le_sqrt_inner_sub_smul_self_of_inner_eq_zero_and_inner_self_eq_one
     @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace 𝓘(ℝ, E) p, g.inner p v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p) v w]
+    rw [← (Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p).realizes_inner v w]
     change D.inner v w = Inner.inner ℝ v w
     exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
   have hνnorm : ‖ν‖ = 1 := by
@@ -88,10 +87,6 @@ theorem not_inner_le_sqrt_inner_sub_smul_self_without_inner_self_eq_one :
   intro h
   have h1 := h Complex.I (1 : ℂ) (2 * Complex.I) (0 : ℝ) (by simp [euclidean_inner_complex])
   simp [euclidean_inner_complex] at h1
-
-theorem diskMapPartial_id_self (z v : ℂ) : diskMapPartial (E := ℂ) id z v = v := by
-  rw [diskMapPartial, mfderiv_id]
-  exact ContinuousLinearMap.id_apply v
 
 theorem euclideanMetric_diskMapConformalCoefficient_id (z : ℂ) :
     diskMapConformalCoefficient (DifferentialGeometry.euclideanMetric (E := ℂ)) id z = 1 := by

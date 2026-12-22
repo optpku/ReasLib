@@ -70,7 +70,7 @@ lemma SatisfiesSubgradientInequality.le_directionalQuotient {n : ℕ}
 
 /-- Subgradients are exactly the dual linear minorants of the upper
 directional derivative. -/
-lemma satisfiesSubgradientInequality_iff_le_upperDirectionalDerivative {n : ℕ}
+lemma ERealConvex.subgradient_iff_le_directional {n : ℕ}
     (f : (Fin n → ℝ) → EReal) (hf : ConvexFunction f) (x : Fin n → ℝ)
     (hx : f x ≠ (⊤ : EReal) ∧ f x ≠ (⊥ : EReal))
     (xStar : Module.Dual ℝ (Fin n → ℝ)) :
@@ -126,7 +126,7 @@ lemma satisfiesSubgradientInequality_iff_le_upperDirectionalDerivative {n : ℕ}
 
 /-- Under the Euclidean identification, the subgradients are exactly the vectors whose
 dot products lie below the upper directional derivative. -/
-lemma mem_coordinate_slopeSet_iff_le_upperDirectionalDerivative {n : ℕ}
+lemma ERealConvex.mem_coordinateSubdiff_iff {n : ℕ}
     (f : (Fin n → ℝ) → EReal) (hf : ConvexFunction f) (x : Fin n → ℝ)
     (hx : f x ≠ (⊤ : EReal) ∧ f x ≠ (⊥ : EReal))
     (v : Fin n → ℝ) :
@@ -135,7 +135,7 @@ lemma mem_coordinate_slopeSet_iff_le_upperDirectionalDerivative {n : ℕ}
   -- Translate the dual statement back to vectors using `dotProductEquiv`.
   rw [mem_subgradientInequalitySet]
   simpa [dotProduct_comm] using
-    (satisfiesSubgradientInequality_iff_le_upperDirectionalDerivative
+    (ERealConvex.subgradient_iff_le_directional
       f hf x hx (dotProductEquiv ℝ (Fin n) v))
 
 /-- In coordinates, a negative supporting slope at zero is the sign convention

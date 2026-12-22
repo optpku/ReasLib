@@ -15,6 +15,7 @@ public import ReasLib.MeasureTheory.Measure.Measurability
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecificLimits.Basic
 import ReasLib.Probability.CDF.Convergence
+import all ReasLib.Topology.Order.LimitAtInfinity
 
 /-!
 # Exponential limits of scaled geometric laws
@@ -105,24 +106,6 @@ private lemma continuousAt_expProbabilityMeasure_cdf (α : ℝ) (hα : 0 < α) (
       Real.continuous_exp.comp
         ((continuous_const.mul (continuous_id.max continuous_const)).neg)
   exact hcont.continuousAt
-
-/-- Reindexing a `ℕ+`-sequence along `Nat.succPNat` preserves its
-`atTop` limit. -/
-private lemma tendsto_pnat_atTop_iff_succPNat {β : Type*} [TopologicalSpace β]
-    {f : ℕ+ → β} {l : Filter β} :
-    Tendsto f atTop l ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
-  constructor
-  · intro hf
-    -- Proof comment: compose the `ℕ+`-indexed limit with the order isomorphism `ℕ ≃o ℕ+`.
-    simpa [OrderIso.pnatIsoNat_symm_apply, Function.comp_def] using
-      hf.comp OrderIso.pnatIsoNat.symm.tendsto_atTop
-  · intro hf
-    -- Proof comment: compose the shifted sequence with `PNat.natPred` to recover the original
-    -- `ℕ+`-indexing.
-    have hcomp := hf.comp OrderIso.pnatIsoNat.tendsto_atTop
-    convert hcomp using 1
-    ext n
-    simp
 
 /-- For `0 ≤ u < 1 / 2`, the remainder in the expansion
 `Real.log (1 - u) = -u + O(u^2)` is bounded by `2 * u^2`. -/
@@ -446,7 +429,7 @@ theorem tendsto_scaledGeometric_iff
     have hWeakNat : Tendsto νs atTop (𝓝 ν) := by
       -- Proof comment: transport the weak convergence statement to the shifted `ℕ` indexing.
       simpa [νs, ν] using
-        (tendsto_pnat_atTop_iff_succPNat
+        (Filter.tendsto_pnat_atTop_iff_succPNat
           (f := fun n ↦ scaledGeometricProbabilityMeasure p hp_pos hp_lt_one n)
           (l := 𝓝 (expProbabilityMeasure α hα))).1 hWeak
     have hν_zero : cdf ((ν : ProbabilityMeasure ℝ) : Measure ℝ) 0 = 0 := by
@@ -486,7 +469,7 @@ theorem tendsto_scaledGeometric_iff
     have hRateNat :=
       rateLimit_of_zeroMass_and_unitTailNat α p hp_pos hp_lt_one hZero hUnitTail
     exact
-      (tendsto_pnat_atTop_iff_succPNat
+      (Filter.tendsto_pnat_atTop_iff_succPNat
         (f := fun n : ℕ+ ↦ (n : ℝ) * p n) (l := 𝓝 α)).2
         (by simpa using hRateNat)
   · intro hRate
@@ -494,7 +477,7 @@ theorem tendsto_scaledGeometric_iff
         Tendsto (fun n : ℕ ↦ (n + 1 : ℝ) * p (Nat.succPNat n)) atTop (𝓝 α) := by
       -- Proof comment: switch from the positive-natural index to the ordinary natural index.
       simpa using
-        (tendsto_pnat_atTop_iff_succPNat
+        (Filter.tendsto_pnat_atTop_iff_succPNat
           (f := fun n : ℕ+ ↦ (n : ℝ) * p n) (l := 𝓝 α)).1 hRate
     have hcdf :
         ∀ x : ℝ,
@@ -534,7 +517,7 @@ theorem tendsto_scaledGeometric_iff
         simpa [hsrc, htarget] using (tendsto_const_nhds.sub htail)
     have hWeakNat : Tendsto νs atTop (𝓝 ν) := hweakNat_iff.2 hcdf
     simpa [νs, ν] using
-      (tendsto_pnat_atTop_iff_succPNat
+      (Filter.tendsto_pnat_atTop_iff_succPNat
         (f := fun n ↦ scaledGeometricProbabilityMeasure p hp_pos hp_lt_one n)
         (l := 𝓝 (expProbabilityMeasure α hα))).2 hWeakNat
 

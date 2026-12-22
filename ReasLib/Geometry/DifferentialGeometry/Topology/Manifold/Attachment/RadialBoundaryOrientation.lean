@@ -19,7 +19,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Ball (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
   show Nonempty E2 from inferInstance
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]

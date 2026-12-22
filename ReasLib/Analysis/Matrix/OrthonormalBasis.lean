@@ -27,7 +27,7 @@ noncomputable def EuclideanSpace.orthonormalBasisWithVector
     (j : ι) (v : EuclideanSpace 𝕜 ι) (hv : ‖v‖ = 1) :
     { b : OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι) // b j = v } := by
   classical
-  have h : Orthonormal 𝕜 (({j} : Set ι).restrict (fun _ => v)) :=
+  have h : Orthonormal 𝕜 (({j} : Set ι).domRestrict (fun _ => v)) :=
     (@orthonormal_subsingleton_iff _ _ _ _ _ ({j} : Set ι)
       Set.subsingleton_singleton.coe_sort _).2 (fun _ => hv)
   have extension := h.exists_orthonormalBasis_extension_of_card_eq

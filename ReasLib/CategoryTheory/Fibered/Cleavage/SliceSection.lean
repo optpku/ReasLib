@@ -29,7 +29,7 @@ universe uC vC uS vS
 
 namespace CategoryTheory
 
-open Functor
+open _root_.CategoryTheory.Functor
 
 variable {C : Type uC} [Category.{vC} C]
 variable {S : Type uS} [Category.{vS} S]

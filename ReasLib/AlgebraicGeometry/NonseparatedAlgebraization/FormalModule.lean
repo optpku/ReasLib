@@ -35,7 +35,7 @@ namespace AlgebraicGeometry.NonseparatedAlgebraization
 /-- The ideal `(x, t^n)` in `A[x]`, presenting the chartwise module `A_n[x]/(x)`. -/
 def chartStageIdeal (k : Type u) [Field k] (n : ℕ) :
     Ideal (Polynomial (PowerSeries k)) :=
-  Ideal.span {Polynomial.X} ⊔ (adicIdeal k ^ n).map Polynomial.C
+  Ideal.span {Polynomial.X} ⊔ ((Ideal.span {(PowerSeries.X : PowerSeries k)}) ^ n).map Polynomial.C
 
 /-- The `A[x]`-module `A[x] / (x, t^n)`. -/
 def chartStageModule (k : Type u) [Field k] (n : ℕ) :
@@ -43,7 +43,7 @@ def chartStageModule (k : Type u) [Field k] (n : ℕ) :
   ModuleCat.of _ (Polynomial (PowerSeries k) ⧸ chartStageIdeal k n)
 
 /-- The quasi-coherent sheaf on `Spec(A[x])` associated to `A[x] / (x, t^n)`. -/
-def chartStage (k : Type u) [Field k] (n : ℕ) : (affineLine k).Modules :=
+def chartStage (k : Type u) [Field k] (n : ℕ) : (Scheme.polynomialLine (PowerSeries k)).Modules :=
   (tilde.functor (CommRingCat.of (Polynomial (PowerSeries k)))).obj
     (chartStageModule k n)
 

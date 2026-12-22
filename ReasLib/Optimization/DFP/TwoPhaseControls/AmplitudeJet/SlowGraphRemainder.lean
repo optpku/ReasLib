@@ -20,6 +20,7 @@ public import ReasLib.Optimization.DFP.TwoPhaseControls.StateMap
 import all ReasLib.LinearAlgebra.Matrix.RealSymmetric2
 import all ReasLib.Optimization.DFP.TwoPhaseControls.FirstLeg
 import all ReasLib.Optimization.DFP.TwoPhaseControls.SecondLeg
+import ReasLib.Optimization.DFP.TwoPhaseControls.FlatSliceJets.QuotientGerm
 
 /-!
 # Amplitude expansion along the polynomial slow graph
@@ -43,31 +44,6 @@ open Filter
 open scoped Topology
 
 namespace DFP.TwoLeg
-
-/-- Pointwise equal real-valued functions determine the same finite-order germ. -/
-private theorem eqModPow_of_eq (n : ℕ) {f g : ℝ → ℝ}
-    (h : ∀ ε, f ε = g ε) : EqModPow n f g := by
-  apply EqModPow.congr (EqModPow.refl n f)
-  · intro ε
-    rfl
-  · intro ε
-    exact (h ε).symm
-
-/-- Compatible finite-order numerator and denominator germs yield the corresponding
-quotient approximation. -/
-private theorem eqModPow_div_approx {n : ℕ}
-    {num den numP denP q : ℝ → ℝ}
-    (hnum : EqModPow n num numP) (hden : EqModPow n den denP)
-    (hpoly : EqModPow n numP (fun ε ↦ denP ε * q ε))
-    (hdenP : ContinuousAt denP 0) (hq : ContinuousAt q 0)
-    (hdenCont : ContinuousAt den 0) (hden0 : den 0 ≠ 0) :
-    EqModPow n (fun ε ↦ num ε / den ε) q := by
-  have hqRefl : EqModPow n q q := EqModPow.refl n q
-  have hdenMul : EqModPow n (fun ε ↦ den ε * q ε)
-      (fun ε ↦ denP ε * q ε) :=
-    hden.mul hqRefl hdenP hq
-  exact EqModPow.div_of_eq_mul
-    (hnum.trans (hpoly.trans hdenMul.symm)) hdenCont hden0
 
 set_option maxHeartbeats 1000000 in
 -- The explicit first-leg rational and square-root normalization has a large elaboration term.
@@ -167,7 +143,7 @@ private theorem slowGraphFirstLegAllGerms :
   have hInvB : EqModPow 8 (fun ε ↦ 1 / B ε) invBP := by
     have honeRefl : EqModPow 8 one one := EqModPow.refl 8 one
     have hBRefl : EqModPow 8 B B := EqModPow.refl 8 B
-    exact eqModPow_div_approx honeRefl hBRefl hInvBPoly hBcont hinvBPcont
+    exact EqModPow.div_approx honeRefl hBRefl hInvBPoly hBcont hinvBPcont
       hBcont hBzero
   have hInvCPoly : EqModPow 8 one (fun ε ↦ CP ε * invCP ε) := by
     apply EqModPow.of_factor
@@ -179,7 +155,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have hInvC : EqModPow 8 (fun ε ↦ 1 / C ε) invCP := by
     have honeRefl : EqModPow 8 one one := EqModPow.refl 8 one
-    exact eqModPow_div_approx honeRefl hC hInvCPoly hCPcont hinvCPcont
+    exact EqModPow.div_approx honeRefl hC hInvCPoly hCPcont hinvCPcont
       hCcont hCzero
   let numA : ℝ → ℝ := fun ε ↦ h ε * (p ε) ^ 2 * ε ^ 6 * (1 + ε) ^ 2
   let termAP : ℝ → ℝ := fun ε ↦ 4 * ε ^ 6 * (2 * ε + 1)
@@ -203,7 +179,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have htermA : EqModPow 8 (fun ε ↦ numA ε / C ε) termAP := by
     have hnumARefl : EqModPow 8 numA numA := EqModPow.refl 8 numA
-    exact eqModPow_div_approx hnumARefl hC htermAPoly hCPcont
+    exact EqModPow.div_approx hnumARefl hC htermAPoly hCPcont
       htermAPcont hCcont hCzero
   let numB : ℝ → ℝ := fun ε ↦
     h ε * p ε * ε ^ 3 * (1 + ε) * (1 + ε ^ 3)
@@ -223,7 +199,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have htermB : EqModPow 8 (fun ε ↦ numB ε / C ε) termBP := by
     have hnumBRefl : EqModPow 8 numB numB := EqModPow.refl 8 numB
-    exact eqModPow_div_approx hnumBRefl hC htermBPoly hCPcont
+    exact EqModPow.div_approx hnumBRefl hC htermBPoly hCPcont
       htermBPcont hCcont hCzero
   let numD : ℝ → ℝ := fun ε ↦ h ε * (1 + ε ^ 3) ^ 2
   let termDP : ℝ → ℝ := fun ε ↦
@@ -241,7 +217,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have htermD : EqModPow 8 (fun ε ↦ numD ε / C ε) termDP := by
     have hnumDRefl : EqModPow 8 numD numD := EqModPow.refl 8 numD
-    exact eqModPow_div_approx hnumDRefl hC htermDPoly hCPcont
+    exact EqModPow.div_approx hnumDRefl hC htermDPoly hCPcont
       htermDPcont hCcont hCzero
   let a : ℝ → ℝ := fun ε ↦
     h ε * p ε - numA ε / C ε + 1 / B ε
@@ -390,11 +366,11 @@ private theorem slowGraphFirstLegAllGerms :
     have hdenPoly : EqModPow 8
         (fun ε ↦ AP ε + dP ε - gapP ε)
         (fun ε ↦ 2 * lowRawP ε) := by
-      apply eqModPow_of_eq
+      apply EqModPow.of_eq
       intro ε
       dsimp only [lowRawP]
       ring
-    exact eqModPow_div_approx hlowNumerator htwoRefl hdenPoly htwoCont
+    exact EqModPow.div_approx hlowNumerator htwoRefl hdenPoly htwoCont
       hrawCont htwoCont htwoZero
   have hhighRaw : EqModPow 8 high highRawP := by
     have hrawCont : ContinuousAt highRawP 0 := by
@@ -403,11 +379,11 @@ private theorem slowGraphFirstLegAllGerms :
     have hdenPoly : EqModPow 8
         (fun ε ↦ AP ε + dP ε + gapP ε)
         (fun ε ↦ 2 * highRawP ε) := by
-      apply eqModPow_of_eq
+      apply EqModPow.of_eq
       intro ε
       dsimp only [highRawP]
       ring
-    exact eqModPow_div_approx hhighNumerator htwoRefl hdenPoly htwoCont
+    exact EqModPow.div_approx hhighNumerator htwoRefl hdenPoly htwoCont
       hrawCont htwoCont htwoZero
   have hlowPoly : EqModPow 8 lowRawP lowP := by
     apply EqModPow.of_factor
@@ -506,12 +482,12 @@ private theorem slowGraphFirstLegAllGerms :
   have htermQ : EqModPow 8 (fun ε ↦ numQ ε / threeB ε) termQP := by
     have hnumQRefl : EqModPow 8 numQ numQ := EqModPow.refl 8 numQ
     have hthreeBRefl : EqModPow 8 threeB threeB := EqModPow.refl 8 threeB
-    exact eqModPow_div_approx hnumQRefl hthreeBRefl htermQPoly hthreeBcont
+    exact EqModPow.div_approx hnumQRefl hthreeBRefl htermQPoly hthreeBcont
       htermQPcont hthreeBcont hthreeBzero
   have htermV : EqModPow 8 (fun ε ↦ numV ε / threeB ε) termVP := by
     have hnumVRefl : EqModPow 8 numV numV := EqModPow.refl 8 numV
     have hthreeBRefl : EqModPow 8 threeB threeB := EqModPow.refl 8 threeB
-    exact eqModPow_div_approx hnumVRefl hthreeBRefl htermVPoly hthreeBcont
+    exact EqModPow.div_approx hnumVRefl hthreeBRefl htermVPoly hthreeBcont
       htermVPcont hthreeBcont hthreeBzero
   let qP : ℝ → ℝ := fun ε ↦
     1 - 2 * ε ^ 3 - 2 * ε ^ 4 - (112 / 5) * ε ^ 6 - (96 / 5) * ε ^ 7
@@ -574,7 +550,7 @@ private theorem slowGraphFirstLegAllGerms :
       dsimp only [numeratorLP, highP, LP, aP, bP, dP]
       ring
   have hL : EqModPow 8 (fun ε ↦ numeratorL ε / high ε) LP := by
-    exact eqModPow_div_approx hnumL hhigh hLPoly hhighPcont hLPcont
+    exact EqModPow.div_approx hnumL hhigh hLPoly hhighPcont hLPcont
       hhighCont hhighZero
   let numeratorQ : ℝ → ℝ := fun ε ↦
     (d ε - low ε) * q ε - ε ^ 4 * b ε * v ε
@@ -608,7 +584,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have hQ : EqModPow 8
       (fun ε ↦ numeratorQ ε / Real.sqrt (denRad ε)) QP := by
-    exact eqModPow_div_approx hnumQFinal hden hQPoly hdenPcont hQPcont
+    exact EqModPow.div_approx hnumQFinal hden hQPoly hdenPcont hQPcont
       hdenCont hdenZero
   let numeratorU : ℝ → ℝ := fun ε ↦
     b ε * q ε + (d ε - low ε) * v ε
@@ -633,7 +609,7 @@ private theorem slowGraphFirstLegAllGerms :
       ring
   have hU : EqModPow 8
       (fun ε ↦ numeratorU ε / Real.sqrt (denRad ε)) UP := by
-    exact eqModPow_div_approx hnumU hden hUPoly hdenPcont hUPcont
+    exact EqModPow.div_approx hnumU hden hUPoly hdenPcont hUPcont
       hdenCont hdenZero
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · apply EqModPow.congr hL
@@ -1052,10 +1028,10 @@ private theorem slowGraphSecondLegAllGerms :
       dsimp only [numA₂P, betaP, termA₂P, LP, QP]
       ring
   have htermA₁ : EqModPow 8 (fun ε ↦ numA₁ ε / gamma ε) termA₁P := by
-    exact eqModPow_div_approx hnumA₁ hgamma htermA₁Poly hgammaPCont
+    exact EqModPow.div_approx hnumA₁ hgamma htermA₁Poly hgammaPCont
       htermA₁PCont hgammaCont hgammaZero
   have htermA₂ : EqModPow 8 (fun ε ↦ numA₂ ε / beta ε) termA₂P := by
-    exact eqModPow_div_approx hnumA₂ hbeta htermA₂Poly hbetaPCont
+    exact EqModPow.div_approx hnumA₂ hbeta htermA₂Poly hbetaPCont
       htermA₂PCont hbetaCont hbetaZero
   let a : ℝ → ℝ := fun ε ↦ L ε - numA₁ ε / gamma ε + numA₂ ε / beta ε
   let aP : ℝ → ℝ := fun ε ↦
@@ -1153,10 +1129,10 @@ private theorem slowGraphSecondLegAllGerms :
       dsimp only [numB₂P, betaP, termB₂P, LP, QP, HP, UP]
       ring
   have htermB₁ : EqModPow 8 (fun ε ↦ numB₁ ε / gamma ε) termB₁P := by
-    exact eqModPow_div_approx hnumB₁ hgamma htermB₁Poly hgammaPCont
+    exact EqModPow.div_approx hnumB₁ hgamma htermB₁Poly hgammaPCont
       htermB₁PCont hgammaCont hgammaZero
   have htermB₂ : EqModPow 8 (fun ε ↦ numB₂ ε / beta ε) termB₂P := by
-    exact eqModPow_div_approx hnumB₂ hbeta htermB₂Poly hbetaPCont
+    exact EqModPow.div_approx hnumB₂ hbeta htermB₂Poly hbetaPCont
       htermB₂PCont hbetaCont hbetaZero
   let b : ℝ → ℝ := fun ε ↦ -(numB₁ ε / gamma ε) + numB₂ ε / beta ε
   let bP : ℝ → ℝ := fun ε ↦
@@ -1238,10 +1214,10 @@ private theorem slowGraphSecondLegAllGerms :
       dsimp only [numD₂P, betaP, termD₂P, HP, UP]
       ring
   have htermD₁ : EqModPow 8 (fun ε ↦ numD₁ ε / gamma ε) termD₁P := by
-    exact eqModPow_div_approx hnumD₁ hgamma htermD₁Poly hgammaPCont
+    exact EqModPow.div_approx hnumD₁ hgamma htermD₁Poly hgammaPCont
       htermD₁PCont hgammaCont hgammaZero
   have htermD₂ : EqModPow 8 (fun ε ↦ numD₂ ε / beta ε) termD₂P := by
-    exact eqModPow_div_approx hnumD₂ hbeta htermD₂Poly hbetaPCont
+    exact EqModPow.div_approx hnumD₂ hbeta htermD₂Poly hbetaPCont
       htermD₂PCont hbetaCont hbetaZero
   let d : ℝ → ℝ := fun ε ↦ H ε - numD₁ ε / gamma ε + numD₂ ε / beta ε
   let dP : ℝ → ℝ := fun ε ↦
@@ -1319,10 +1295,10 @@ private theorem slowGraphSecondLegAllGerms :
       dsimp only [numvP, threeBetaP, betaP, termvP, deltaP, w₂P]
       ring
   have htermq : EqModPow 8 (fun ε ↦ numq ε / threeBeta ε) termqP := by
-    exact eqModPow_div_approx hnumq hthreeBeta htermqPoly hthreeBetaPCont
+    exact EqModPow.div_approx hnumq hthreeBeta htermqPoly hthreeBetaPCont
       htermqPCont hthreeBetaCont hthreeBetaZero
   have htermv : EqModPow 8 (fun ε ↦ numv ε / threeBeta ε) termvP := by
-    exact eqModPow_div_approx hnumv hthreeBeta htermvPoly hthreeBetaPCont
+    exact EqModPow.div_approx hnumv hthreeBeta htermvPoly hthreeBetaPCont
       htermvPCont hthreeBetaCont hthreeBetaZero
   let q : ℝ → ℝ := fun ε ↦ Q ε - numq ε / threeBeta ε
   let v : ℝ → ℝ := fun ε ↦ U ε - numv ε / threeBeta ε
@@ -1436,12 +1412,12 @@ private theorem slowGraphSecondLegAllGerms :
   have hlowDenPoly : EqModPow 8
       (fun ε ↦ AP ε + dP ε - gapP ε)
       (fun ε ↦ 2 * lowRawP ε) := by
-    apply eqModPow_of_eq
+    apply EqModPow.of_eq
     intro ε
     dsimp only [lowRawP]
     ring
   have hlowRaw : EqModPow 8 low lowRawP := by
-    exact eqModPow_div_approx hlowNumerator hTwoRefl hlowDenPoly hTwoCont
+    exact EqModPow.div_approx hlowNumerator hTwoRefl hlowDenPoly hTwoCont
       hlowRawPCont hTwoCont hTwoZero
   have hlowPoly : EqModPow 8 lowRawP lowP := by
     apply EqModPow.of_factor
@@ -1525,7 +1501,7 @@ private theorem slowGraphSecondLegAllGerms :
   have hdenZero : Real.sqrt (denRad 0) ≠ 0 := by positivity
   have hamplitude : EqModPow 8
       (fun ε ↦ numerator ε / Real.sqrt (denRad ε)) amplitudeP := by
-    exact eqModPow_div_approx hnumerator hden hfinalPoly hdenPCont
+    exact EqModPow.div_approx hnumerator hden hfinalPoly hdenPCont
       hamplitudePCont hdenCont hdenZero
   refine ⟨?_, ?_, ?_⟩
   · apply EqModPow.congr hamplitude
@@ -1562,7 +1538,6 @@ private theorem slowGraphSecondLegAllGerms :
     · intro ε
       dsimp only [dP, lowP]
       ring
-
 
 /-- The four first-leg removable factors have their order-eight germs along the
 polynomial slow graph. -/

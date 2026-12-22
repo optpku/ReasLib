@@ -63,14 +63,14 @@ theorem mixedSplitHull_realMixedPolyhedron
       convexHull ℝ
         ({xy : MixedRealPoint nI nC |
             A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b ∧
-              split_dot π xy.1 ≤ (π0 : ℝ)} ∪
+              Int.realDotProduct π xy.1 ≤ (π0 : ℝ)} ∪
           {xy : MixedRealPoint nI nC |
             A *ᵥ xy.1 + G *ᵥ xy.2 ≤ b ∧
-              (π0 : ℝ) + 1 ≤ split_dot π xy.1}) := by
+              (π0 : ℝ) + 1 ≤ Int.realDotProduct π xy.1}) := by
   rw [mixed_split_hull]
   congr 1
   ext xy
-  simp [split_dot, mem_real_mixed_polyhedron_iff]
+  simp [Int.realDotProduct, mem_real_mixed_polyhedron_iff]
 
 /-- Concatenation sends the lower mixed split branch to the flat lower branch with
 the same threshold and the normal extended by zero. -/
@@ -89,12 +89,12 @@ private theorem appendEquiv_image_mixed_split_branch_lower
   · rintro ⟨xy, hxy, rfl⟩
     refine (mem_split_branch_lower_iff).2 ?_
     refine ⟨⟨xy, hxy.1, rfl⟩, ?_⟩
-    simpa [split_dot, dotProduct, Fin.sum_univ_add] using hxy.2
+    simpa [Int.realDotProduct, dotProduct, Fin.sum_univ_add] using hxy.2
   · intro hu
     rcases (mem_split_branch_lower_iff).1 hu with ⟨huP, huπ⟩
     rcases huP with ⟨xy, hxyP, rfl⟩
     refine ⟨xy, ⟨hxyP, ?_⟩, rfl⟩
-    simpa [split_dot, dotProduct, Fin.sum_univ_add] using huπ
+    simpa [Int.realDotProduct, dotProduct, Fin.sum_univ_add] using huπ
 
 /-- Concatenation sends the upper mixed split branch to the flat upper branch with
 the same threshold and the normal extended by zero. -/
@@ -113,12 +113,12 @@ private theorem appendEquiv_image_mixed_split_branch_upper
   · rintro ⟨xy, hxy, rfl⟩
     refine (mem_split_branch_upper_iff).2 ?_
     refine ⟨⟨xy, hxy.1, rfl⟩, ?_⟩
-    simpa [split_dot, dotProduct, Fin.sum_univ_add] using hxy.2
+    simpa [Int.realDotProduct, dotProduct, Fin.sum_univ_add] using hxy.2
   · intro hu
     rcases (mem_split_branch_upper_iff).1 hu with ⟨huP, huπ⟩
     rcases huP with ⟨xy, hxyP, rfl⟩
     refine ⟨xy, ⟨hxyP, ?_⟩, rfl⟩
-    simpa [split_dot, dotProduct, Fin.sum_univ_add] using huπ
+    simpa [Int.realDotProduct, dotProduct, Fin.sum_univ_add] using huπ
 
 /-- Flattening by `Fin.appendEquiv` turns the mixed split hull into the flat split hull
 with zero-extended normal `Fin.append π 0` on `ℝ^(nI + nC)`. -/
@@ -130,7 +130,7 @@ theorem appendEquiv_image_mixed_split_hull
       split_hull
         (Fin.appendEquiv nI nC '' P)
         (Fin.append π (fun _ : Fin nC ↦ (0 : ℤ))) π0 := by
-  rw [mixed_split_hull, split_hull, isLinearMap_appendEquiv.image_convexHull, Set.image_union,
+  rw [mixed_split_hull, split_hull, Fin.isLinearMap_appendEquiv.image_convexHull, Set.image_union,
     appendEquiv_image_mixed_split_branch_lower, appendEquiv_image_mixed_split_branch_upper]
 
 /-- The mixed split closure `P^split` is the intersection of `P^(π, π₀)` over all nonzero

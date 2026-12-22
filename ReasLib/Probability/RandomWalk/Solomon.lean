@@ -26,6 +26,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import all ReasLib.Probability.Process.Markov.PathLaw
 
 /-!
 # Solomon's resistance criterion for walks in an environment
@@ -121,6 +122,7 @@ private theorem initialState_ae_eq_start_local
       simp]
     exact hReal.initial_singleton x
 
+omit [MeasurableSpace Ω] in
 /-- If the realized trajectory starts outside `A`, then the first hit
 searched from time `0` agrees with the first hit searched from time `1`. -/
 private theorem hittingAfter_zero_eq_one_of_not_mem_initial_local
@@ -134,7 +136,7 @@ private theorem hittingAfter_zero_eq_one_of_not_mem_initial_local
   · have hle :
         hittingAfter X A 0 ω ≤ hittingAfter X A 1 ω :=
       hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)
-    simpa [htop] using hle
+    simp [htop]
   · lift hittingAfter X A 0 ω to ℕ using htop with n hn
     have hn_ne_top : hittingAfter X A 0 ω ≠ ⊤ := by
       rw [← hn]
@@ -168,7 +170,7 @@ private theorem boundaryHitDistribution_eq_F_A_of_not_mem_boundary
   let μ : Measure Ω := (P x : Measure Ω)
   have hboundary : ({a, b} : Set E) = insert b ({a} : Set E) := by
     ext y
-    simp [Set.mem_insert_iff, Set.mem_singleton_iff, or_left_comm, or_comm]
+    simp [Set.mem_insert_iff, Set.mem_singleton_iff, or_comm]
   have hEventAE :
       {ω | hittingAfter X ({a, b} : Set E) 1 ω < ⊤ ∧
           stoppedValue X (hittingAfter X ({a, b} : Set E) 1) ω = b} =ᵐ[μ]
@@ -193,7 +195,7 @@ private theorem boundaryHitDistribution_eq_F_A_of_not_mem_boundary
           ({ω | hittingAfter X (insert b ({a} : Set E)) 1 ω < ⊤ ∧
               stoppedValue X (hittingAfter X (insert b ({a} : Set E)) 1) ω = b} :
             Set Ω) ω := by
-      simpa [hboundary]
+      simp [hboundary]
     have hright :
         ({ω | hittingAfter X (insert b ({a} : Set E)) 1 ω < ⊤ ∧
             stoppedValue X (hittingAfter X (insert b ({a} : Set E)) 1) ω = b} :
@@ -297,38 +299,6 @@ private theorem realizationPathKernel_isTimeHomogeneousMarkovProcess
     filter_upwards with ω
     rw [realizationPathKernel_transition (p := p) (P := P) (X := X) (x := X s ω) t]
 
-/-- Finite prefix avoidance of a boundary set is measurable on path
-space. -/
-private theorem avoidBeforePathEvent_measurable
-    {E : Type*} [MeasurableSpace E] [DiscreteMeasurableSpace E]
-    (B : Set E) :
-    ∀ n : ℕ, MeasurableSet {ξ : ℕ → E | ∀ m < n, ξ m ∉ B}
-  | 0 => by
-      simp
-  | n + 1 => by
-      have hEq :
-          {ξ : ℕ → E | ∀ m < n + 1, ξ m ∉ B} =
-            {ξ : ℕ → E | ∀ m < n, ξ m ∉ B} ∩ {ξ : ℕ → E | ξ n ∉ B} := by
-        ext ξ
-        constructor
-        · intro hξ
-          refine ⟨?_, ?_⟩
-          · intro m hm
-            exact hξ m (Nat.lt_succ_of_lt hm)
-          · exact hξ n (Nat.lt_succ_self n)
-        · intro hξ m hm
-          rcases Nat.lt_succ_iff_lt_or_eq.mp hm with hm | rfl
-          · exact hξ.1 m hm
-          · exact hξ.2
-      -- Proof comment: split the length-`n + 1` avoidance condition into the previous prefix and
-      -- the single coordinate constraint at time `n`.
-      rw [hEq]
-      refine (avoidBeforePathEvent_measurable B n).inter ?_
-      change MeasurableSet (((fun ξ : ℕ → E ↦ ξ n) ⁻¹' Bᶜ))
-      exact
-        (measurable_pi_apply n)
-          (by simpa using (MeasurableSet.of_discrete : MeasurableSet B))
-
 /-- On path space, hitting `insert b A` first at the distinguished
 state `b` means reaching `b` after avoiding the whole boundary beforehand. -/
 private def firstHitPathEvent
@@ -395,7 +365,7 @@ private theorem firstHitEvent_iff_exists
         simp [s, hnb]
     have hne_top : hittingAfter u s 0 ω ≠ ⊤ := by
       intro htop
-      simpa [htop] using hhit_le_n
+      simp [htop] at hhit_le_n
     lift hittingAfter u s 0 ω to ℕ using hne_top with t ht
     have hidx : (hittingAfter u s 0 ω).untopA = t := by
       rw [← ht, WithTop.untopA_eq_untop (by simp)]
@@ -405,7 +375,7 @@ private theorem firstHitEvent_iff_exists
     have hne_top0 : hittingAfter u s 0 ω ≠ ⊤ := by
       intro htop
       have ht_top : (t : ℕ∞) = ⊤ := ht.trans htop
-      simpa using ht_top
+      simp at ht_top
     have ht_mem : u t ω ∈ s := by
       simpa [hidx] using
         hittingAfter_mem_set_of_ne_top (u := u) (s := s) (n := 0) (ω := ω) hne_top0
@@ -692,7 +662,7 @@ private theorem F_A_eq_boundaryDatum_on_insert_boundary
           stoppedValue X (hittingAfter X (insert x A) 0) ω = X 0 ω := by
         simp [stoppedValue, hτ0]
       constructor
-      · simpa [hτ0]
+      · simp [hτ0]
       · simpa [hτ0] using hstop.trans hω
     have hEvent :
         μ {ω | hittingAfter X (insert x A) 0 ω < ⊤ ∧
@@ -785,8 +755,7 @@ private theorem randomEnvironmentTwoRayBoundary_compl_finite (N : ℕ) :
     ext x
     simp [randomEnvironmentTwoRayBoundary]
   rw [hcompl]
-  simpa using
-    (Set.finite_Ioo (-((N + 1 : ℕ) : ℤ)) (((N + 1 : ℕ) : ℤ)))
+  simp
 
 /-- The base point `0` lies outside every two-ray boundary. -/
 private theorem zero_not_mem_randomEnvironmentTwoRayBoundary (N : ℕ) :
@@ -939,7 +908,7 @@ private theorem integerPath_pos_of_startOne_and_no_zero
   induction n with
   | zero =>
       -- Proof comment: the initial state is fixed to `1`.
-      simpa [hstart]
+      simp [hstart]
   | succ n ih =>
       -- Proof comment: a positive nearest-neighbor step can only cross to the nonpositive side
       -- through `0`, which is excluded by the no-hit hypothesis.
@@ -959,7 +928,7 @@ private theorem integerPath_neg_of_startNegOne_and_no_zero
   induction n with
   | zero =>
       -- Proof comment: the initial state is fixed to `-1`.
-      simpa [hstart]
+      simp [hstart]
   | succ n ih =>
       -- Proof comment: a negative nearest-neighbor step can only cross to the nonnegative side
       -- through `0`, which is excluded by the no-hit hypothesis.
@@ -1023,14 +992,14 @@ private theorem randomEnvironment_harmonicCurrent_eq
   let p : ℤ → ℤ → ℝ≥0∞ := randomEnvironmentTransitionMatrix W
   let f : ℤ → ℝ := fun y ↦ (p x y).toReal * u y
   have hpair_finite : ({x - 1, x + 1} : Set ℤ).Finite := by
-    simpa [Set.insert_eq_of_mem] using (Set.finite_singleton (x - 1)).insert (x + 1)
+    simp
   have hnorm_support :
       Function.support (fun y : ℤ ↦ (p x y).toReal * ‖u y‖) ⊆ ({x - 1, x + 1} : Set ℤ) := by
     intro y hy
     by_cases hyLeft : y = x - 1
-    · simpa [hyLeft]
+    · simp [hyLeft]
     · by_cases hyRight : y = x + 1
-      · simpa [hyRight]
+      · simp [hyRight]
       · have hpy : p x y = 0 := by
           simp [p, randomEnvironmentTransitionMatrix, hyLeft, hyRight]
         have : (p x y).toReal * ‖u y‖ = 0 := by simp [hpy]
@@ -1060,7 +1029,7 @@ private theorem randomEnvironment_harmonicCurrent_eq
   have hsplit :
       ∑' y : ℤ, f y = f (x - 1) + f (x + 1) := by
     rw [tsum_eq_sum hsupport]
-    simp [f, hneq, hneq']
+    simp [f, hneq]
   have hrow_ne_zero :
       conductance (randomEnvironmentConductance W) x ≠ 0 :=
     ne_of_gt (randomEnvironmentConductance_vertexWeight_pos (W := W) hW x)
@@ -1294,8 +1263,7 @@ private theorem rightEdgeConductanceInverseSum_eq_rightPrefixSum_toReal
     have hi_nonneg : (0 : ℤ) ≤ (i : ℤ) := by
       exact_mod_cast Nat.zero_le i
     rw [randomEnvironmentEdgeConductance, ite_eq_left hi_nonneg]
-    simpa using congrArg Inv.inv
-      (ENNReal.toReal_inv (randomEnvironmentRightSeriesTerm W i))
+    simp
   · intro i hi
     exact randomEnvironmentRightSeriesTerm_ne_top (W := W) hW i
 
@@ -1312,8 +1280,7 @@ private theorem leftEdgeConductanceInverseSum_eq_leftPrefixSum_toReal
   · refine Finset.sum_congr rfl ?_
     intro i hi
     rw [randomEnvironmentEdgeConductance_negSucc]
-    simpa using congrArg Inv.inv
-      (ENNReal.toReal_inv (randomEnvironmentLeftSeriesTerm W i))
+    simp
   · intro i hi
     exact randomEnvironmentLeftSeriesTerm_ne_top (W := W) hW i
 
@@ -2140,17 +2107,6 @@ private theorem twoRayRightExitProbability_eq_prefixRatioByCurrents
   -- Proof comment: the origin current balance now identifies the right-exit value with the left
   -- prefix resistance divided by the total corridor resistance.
   simpa [left, right, v, leftSum, rightSum, randomEnvironmentRightExitPrefixRatio] using hfinal
-
-/-- The symmetric finite-corridor right-exit probability at `0` is the
-left prefix resistance divided by the total left-plus-right prefix resistance. -/
-private theorem twoRayRightExitProbability_eq_prefixRatio
-    (hW : W.IsElliptic) (N : ℕ) :
-    let left : ℤ := -((N + 1 : ℕ) : ℤ)
-    let right : ℤ := ((N + 1 : ℕ) : ℤ)
-    F_A P X ({left} : Set ℤ) 0 right = randomEnvironmentRightExitPrefixRatio W N := by
-  simpa using
-    twoRayRightExitProbability_eq_prefixRatioByCurrents
-      (W := W) (P := P) (X := X) hW N
 
 /-- A nearest-neighbor path started at `1` cannot first hit a negative
 wall before it first hits `0`. -/
@@ -3019,6 +2975,7 @@ theorem randomEnvironmentHitsEveryInteger_ae_of_bothSeries_eq_top
   -- applies verbatim.
   exact randomEnvironmentHitsEveryInteger_ae_of_recurrent W P X hW hrec
 
+omit [MeasurableSpace Ω] in
 /-- If the `(k + 1)`st entrance time into `x` is finite, then the `k`th
 entrance time is already finite. -/
 private theorem iteratedEntranceTime_finite_of_succ_finite
@@ -3037,8 +2994,9 @@ private theorem iteratedEntranceTime_finite_of_succ_finite
   -- Proof comment: if the previous entrance time is already `⊤`, the successor search set is
   -- empty, so the successor entrance time cannot be finite.
   rw [iteratedEntranceTime_succ, hempty] at hfin
-  simpa using hfin
+  simp at hfin
 
+omit [MeasurableSpace Ω] in
 /-- Once some iterated entrance time into `x` is `⊤`, only finitely many
 times can satisfy `Y n = x`. -/
 private theorem finiteVisits_of_iteratedEntranceTime_eq_top
@@ -3057,11 +3015,11 @@ private theorem finiteVisits_of_iteratedEntranceTime_eq_top
       have hsubset : S ⊆ ({0} : Set ℕ) := by
         intro n hn
         by_cases hzero : n = 0
-        · simpa [S, hzero]
+        · simp [hzero]
         · exfalso
           exact hNoPosHit n (Nat.pos_of_ne_zero hzero) (by simpa [S] using hn)
       -- Proof comment: if the first entrance time is `⊤`, then only the time-`0` visit can remain.
-      exact Set.Finite.subset (by simpa using (Set.finite_singleton 0)) hsubset
+      exact Set.Finite.subset (by simp) hsubset
   | succ k ih =>
       by_cases hkprev : (iteratedEntranceTime Y x k) ω = ⊤
       · -- Proof comment: if the earlier entrance time is already `⊤`, the induction hypothesis
@@ -3089,10 +3047,10 @@ private theorem finiteVisits_of_iteratedEntranceTime_eq_top
                 exact_mod_cast hNlt
               simpa [N, ENat.natCast_toNat hkprev] using hNlt'
             have : n ∈ ({n : ℕ | (iteratedEntranceTime Y x k) ω < n ∧ Y n ω = x} : Set ℕ) := ⟨hτlt, hn⟩
-            simpa [hTailEmpty] using this
+            simp [hTailEmpty] at this
         -- Proof comment: if the `(k + 1)`st entrance never occurs, every hit lies before the
         -- finite time `τ_x^k`.
-        exact Set.Finite.subset (by simpa using (Set.finite_Iic N)) hsubset
+        exact Set.Finite.subset (by simp) hsubset
 
 /-- Under `P 0`, a transient state `y` is visited only finitely many
 times almost surely. -/
@@ -3418,14 +3376,14 @@ private theorem integerPath_hitsLeftBoundary_before_right_of_bddAbove_and_tendst
           omega
         exact hleft_ne_zero <| hm_left.symm.trans (by simpa [hm_zero] using hstart)
       · have hm_pos : 0 < m := Nat.pos_iff_ne_zero.mpr hm_zero
-        have hmin : n ≤ m := Nat.find_min' hS_nonempty ⟨hm_pos, by simpa [hm_left]⟩
+        have hmin : n ≤ m := Nat.find_min' hS_nonempty ⟨hm_pos, by simp [hm_left]⟩
         exact (not_le_of_gt hm) hmin
     have hm_ne_right : Y m ≠ ((N + 1 : ℕ) : ℤ) := by
       intro hm_right
       have := hbounded m
       omega
     intro hm_mem
-    simp [left] at hm_mem
+    simp at hm_mem
     rcases hm_mem with hm_left | hm_right
     · exact hm_ne_left <| by simpa [left] using hm_left
     · exact hm_ne_right hm_right
@@ -3441,7 +3399,7 @@ private theorem integerPath_hitsRightBoundary_before_left_of_bddBelow_and_tendst
     ∃ n : ℕ, Y n = ((N + 1 : ℕ) : ℤ) ∧
       ∀ m < n, Y m ∉ ({-((N + 1 : ℕ) : ℤ), ((N + 1 : ℕ) : ℤ)} : Set ℤ) := by
   let Z : ℕ → ℤ := fun n ↦ -Y n
-  have hZstart : Z 0 = 0 := by simpa [Z, hstart]
+  have hZstart : Z 0 = 0 := by simp [Z, hstart]
   have hZstep : ∀ n : ℕ, Z (n + 1) = Z n + 1 ∨ Z (n + 1) = Z n - 1 := by
     intro n
     rcases hstep n with hright | hleft
@@ -3532,6 +3490,7 @@ private theorem integerPath_rightBoundaryHitEvent_of_bddBelow_and_tendsto_atTop
   rw [hpair] at hmain
   exact hmain
 
+omit [MeasurableSpace Ω] in
 /-- The event `Xₙ → -∞` is the union of its fixed upper-bound slices. -/
 private theorem tendstoAtBot_set_eq_iUnion_uniformUpperSlices
     (X : ℕ → Ω → ℤ) :
@@ -3556,6 +3515,7 @@ private theorem tendstoAtBot_set_eq_iUnion_uniformUpperSlices
     rcases Set.mem_iUnion.1 hω with ⟨N, hN⟩
     exact hN.1
 
+omit [MeasurableSpace Ω] in
 /-- The event `Xₙ → +∞` is the union of its fixed lower-bound slices.
 This is the positive-direction companion to the upper-slice decomposition above. -/
 private theorem tendstoAtTop_set_eq_iUnion_uniformLowerSlices
@@ -4148,7 +4108,7 @@ theorem randomEnvironmentWalk_prob_tendsToNegInfinity
                   (W := W) (P := P) (X := X) N
       _ = randomEnvironmentRightExitPrefixRatio W N := by
             simpa using
-              twoRayRightExitProbability_eq_prefixRatio
+              twoRayRightExitProbability_eq_prefixRatioByCurrents
                 (W := W) (P := P) (X := X) hW N
   have hdich :
       ∀ᵐ ω ∂μ, ω ∈ A ∪ B := by
@@ -4188,7 +4148,7 @@ theorem randomEnvironmentWalk_prob_tendsToNegInfinity
         rw [hA_zero_real] at hA_pos
         exact lt_irrefl _ hA_pos
       rw [solomonDirectionalSeriesRatio_eq_div hright_fin, hleft_top, top_add]
-      simpa [μ, A, hA_zero, hright_fin.ne]
+      simp [μ, A, hA_zero]
   · have hleft_fin : R⁻[W] < ∞ := lt_top_iff_ne_top.2 hleft_top
     by_cases hright_top : R⁺[W] = ∞
     · have hB_zero_real :

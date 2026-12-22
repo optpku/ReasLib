@@ -34,10 +34,8 @@ open Polynomial.Int
 
 private lemma M_lo : M 56 = 55 := by norm_num [M]
 
-private lemma M_hi : M 58 = 57 := by norm_num [M]
 private lemma A_lo (α : ℝ) : A 56 α = 1 - 2 * α / 55 := by rw [A, M]; push_cast; ring
 
-private lemma A_hi (α : ℝ) : A 58 α = 1 - 2 * α / 57 := by rw [A, M]; push_cast; ring
 private lemma c_lo {α : ℝ} (hα : 0 ≤ α) : c 56 α = (330 + 49 * α - 2 * α ^ 2) / (110 * (3 + α)) := by
   have h3 : (3 : ℝ) + α ≠ 0 := (three_add_pos hα).ne'
   rw [c, M]
@@ -704,7 +702,7 @@ public theorem finite_range_56_58 {n : ℕ} (h0 : 56 ≤ n) (h1 : n ≤ 58) {α 
   rw [show ((56 : ℕ) : ℝ) - 4 = 52 by norm_num] at hb
   rw [show (52 : ℝ) / 2 = ((26 : ℕ) : ℝ) by norm_num] at hb
   simp only [Real.rpow_natCast] at hb
-  rw [B56_58.integral_lo α hα, B56_58.M_lo, B56_58.M_hi, B56_58.A_hi] at hb
+  rw [B56_58.integral_lo α hα, B56_58.M_lo, M_succ 57, A_succ 57] at hb
   push_cast at hb
   have hid : (1 : ℝ) / 6 + 1 / (4 * (3 + α)) + 1 / (2 * 55) + 1 / (4 * 55 * (3 + α))
       + (1 - 2 * α / 57) ^ 2 * 58 * 57 * (58 - 2) / (4 * (3 + α))

@@ -33,7 +33,7 @@ variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 theorem of_tensorSquareMul_flat [Algebra.FiniteType A B]
     (hflat : (Algebra.tensorSquareMultiplication A B).Flat) :
     Algebra.Unramified A B := by
-  letI : Algebra.FormallyUnramified A B :=
+  let : Algebra.FormallyUnramified A B :=
     Algebra.FormallyUnramified.of_tensorSquareMul_flat hflat
   exact { formallyUnramified := inferInstance, finiteType := inferInstance }
 

@@ -80,7 +80,7 @@ private theorem ball_subset_image_closedBall_of_spatialNeck {M : Type u} [Topolo
     intro y hy
     exact ⟨hy.1, by
       constructor <;> linarith [hy.2.1, hy.2.2, neg_abs_le z.2, le_abs_self z.2]⟩
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (nk.cylinder.metric 0)
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (nk.cylinder.metric 0)
     (scaleMetric (metricScalarAt g v) nk.Q_pos g) nk.map z
     (L := (Real.sqrt (1 - eps))⁻¹) hR (inv_pos.mpr hsqrt)
     (nk.cylinder.isCompact_closedBall z hR.le)

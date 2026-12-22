@@ -307,7 +307,7 @@ theorem incrementToNNReal_ae_eq_stripIntegral
   -- once the `ENNReal` increment identity is available almost surely, apply
   -- `toNNReal` on both sides on that same full-measure event.
   filter_upwards [hEq] with ω hEqω
-  simpa [hEqω]
+  simp [hEqω]
 
 /-- If the jump intensity admits a subordinator Lévy–Khinchin representation, then the increment
 of the nonnegative-real process agrees almost surely with the converted strip integral. -/
@@ -481,7 +481,7 @@ theorem increment_hasLevyKhinchinRepresentation
               Real.exp (-((u : ℝ) *
                 (∫⁻ x, (x : ENNReal) ∂ stripFirstCoordinate X s t ω).toReal)) ∂
               (P : Measure Ω) := by
-                simpa [stripIntegralToNNReal, ENNReal.coe_toNNReal_eq_toReal]
+                simp [stripIntegralToNNReal, ENNReal.coe_toNNReal_eq_toReal]
         _ = Real.exp
               (∫ x : NNReal, (Real.exp (-((u : ℝ) * (x : ℝ))) - 1) ∂
                 ((((t - s : NNReal) : ENNReal) • ν))) := by
@@ -544,10 +544,10 @@ theorem hasStationaryIncrementLaws
     exact ((hprocNN_meas _).sub (hprocNN_meas _)).aemeasurable
   have hstLeftBase : t + r ≤ (s + t) + r := by
     have hst' : t ≤ s + t := by
-      simpa [add_comm] using (le_add_of_nonneg_left s.2 : t ≤ s + t)
-    simpa [add_assoc] using add_le_add_right hst' r
+      simp
+    simp [add_assoc]
   have hstRightBase : r ≤ s + r := by
-    simpa [add_comm] using (le_add_of_nonneg_left s.2 : r ≤ s + r)
+    simp [add_comm]
   have hleft_eq : left =ᵐ[(P : Measure Ω)] leftStrip := by
     exact processNNReal_increment_ae_eq_stripIntegral μ α ν hrep P X hX hstLeftBase
   have hright_eq : right =ᵐ[(P : Measure Ω)] rightStrip := by
@@ -734,7 +734,7 @@ theorem processENNReal_rightContinuous_of_exists_lt_top
       processENNReal X t ω =
         processENNReal X t ω +
           ∫⁻ x, (x : ENNReal) ∂ stripFirstCoordinate X t t ω := by
-    simpa [htail_zero]
+    simp [htail_zero]
   exact hsum.congr_of_eventuallyEq hEq hEq_t
 
 /-- If the jump intensity admits a subordinator Lévy–Khinchin representation, then the
@@ -760,7 +760,7 @@ theorem ae_rightContinuousPaths
   filter_upwards [hcoe] with ω hω t
   have hfinite :
       ∃ u : NNReal, t < u ∧ processENNReal X u ω < ∞ := by
-    refine ⟨t + 1, by simpa, ?_⟩
+    refine ⟨t + 1, by simp, ?_⟩
     -- on the full-measure coercion event, every deterministic time value of the
     -- `ENNReal` process is already finite.
     rw [← hω (t + 1)]

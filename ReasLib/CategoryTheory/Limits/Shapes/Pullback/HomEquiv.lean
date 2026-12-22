@@ -98,9 +98,9 @@ theorem lift_ofHom {T : C} (h : T ⟶ pullback f g) :
     lift f g (ofHom f g h) = h := by
   apply pullback.hom_ext
   · show lift f g (ofHom f g h) ≫ pullback.fst f g = h ≫ pullback.fst f g
-    simp [lift, ofHom, pullback.lift_fst]
+    simp [lift, ofHom]
   · show lift f g (ofHom f g h) ≫ pullback.snd f g = h ≫ pullback.snd f g
-    simp [lift, ofHom, pullback.lift_snd]
+    simp [lift, ofHom]
 
 /-- Taking projections after lifting a compatible pullback pair recovers the pair. -/
 @[stacks 016U "pullback projections after lift",
@@ -175,10 +175,10 @@ theorem symm_precomp {S T : C} (k : S ⟶ T) (p : CompatiblePair f g T) :
   apply pullback.hom_ext
   · show (homEquiv f g S).symm (CompatiblePair.precomp f g k p) ≫ pullback.fst f g =
       (k ≫ (homEquiv f g T).symm p) ≫ pullback.fst f g
-    simp [Category.assoc, pullback.lift_fst]
+    simp [Category.assoc]
   · show (homEquiv f g S).symm (CompatiblePair.precomp f g k p) ≫ pullback.snd f g =
       (k ≫ (homEquiv f g T).symm p) ≫ pullback.snd f g
-    simp [Category.assoc, pullback.lift_snd]
+    simp [Category.assoc]
 
 end homEquiv
 

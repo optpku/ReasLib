@@ -21,7 +21,7 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Band" => S2 × Icc (-1 : ℝ) 1
 local notation "Tube" => S2 × Icc (-2 : ℝ) 2
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 

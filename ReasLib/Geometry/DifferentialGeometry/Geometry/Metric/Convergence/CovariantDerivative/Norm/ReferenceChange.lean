@@ -72,7 +72,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem metric_deriv_norm_eq_iterCov
+protected theorem Internal.metric_deriv_norm_eq_iterCov
     (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
     metricDerivNorm q A B R x =
       Real.sqrt (normSq0S R x (2 + q)
@@ -123,7 +123,7 @@ theorem exists_uniform_metric_deriv_norm_reference_bound
       _ ≤ (F * (1 + Cc)) * S := by nlinarith [mul_nonneg hF (mul_nonneg hCc hS)]
   · have hc := hcomp u hu g gRef heq hb (metricTensorField A - metricTensorField B)
       x hx r (Nat.pos_of_ne_zero hr0) hr
-    simp_rw [← metric_deriv_norm_eq_iterCov] at hc
+    simp_rw [← Internal.metric_deriv_norm_eq_iterCov] at hc
     calc
       metricDerivNorm r A B g x ≤ Real.sqrt (C ^ (2 + r)) *
           (metricDerivNorm r A B gRef x + Cc *

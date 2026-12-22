@@ -289,7 +289,7 @@ theorem isLatticeDistributed_iff_exists_ne_zero_norm_charFun_eq_one
       · -- When the lattice collapses to a singleton, frequency `1` already works.
         refine ⟨1, one_ne_zero, ?_⟩
         rw [charFun_eq_phase_of_affineIntLattice μ (u := 1) hμlattice (by simp [hd])]
-        simpa using Complex.norm_exp_ofReal_mul_I a
+        simp
       · -- Otherwise choose the frequency whose period is exactly the lattice spacing.
         refine ⟨2 * Real.pi / d, div_ne_zero (by positivity) hd, ?_⟩
         have hperiod : Complex.exp (((2 * Real.pi / d) * d : ℝ) * Complex.I) = 1 := by
@@ -1259,7 +1259,7 @@ theorem uniformEquicontinuous_charFun_of_isTight
       _ = 2 := by
             norm_num [BoundedContinuousFunction.innerProbChar_apply, Complex.norm_exp_ofReal_mul_I]
   have hmeasureK_le_one : (ν.restrict K).real Set.univ ≤ 1 := by
-    simpa using (MeasureTheory.measureReal_le_one (μ := ν) (s := K))
+    simp
   have hIntK :
       ‖∫ x, g x ∂(ν.restrict K)‖ ≤ R * dist t s := by
     calc

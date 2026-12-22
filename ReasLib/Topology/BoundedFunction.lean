@@ -206,7 +206,7 @@ theorem tendsto_uniformDist_iff_tendstoUniformly
       have hconst :
           Filter.Tendsto (fun _ : ℕ => (0 : ℝ)) Filter.atTop (nhds (0 : ℝ)) :=
         tendsto_const_nhds
-      simpa [uniformDist, hX] using hconst
+      simp [uniformDist, hX]
   · constructor
     · intro hT
       refine (Metric.tendstoUniformly_iff).2 ?_

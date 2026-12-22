@@ -20,9 +20,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -36,7 +34,6 @@ namespace TensorSpectral
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
-
 
 section ChristoffelAtomsRiemannian
 
@@ -221,7 +218,7 @@ private theorem christoffelCorrection_riem_norm_le_on_pouTsupport
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 include manifold in
-private lemma chrRiem_slotConjFactor_self_apply
+protected lemma Internal.chrRiem_slotConjFactor_self_apply
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') {b : M}
     (hb : b ∈ (chartAt H α).source) (w : E) :
@@ -298,7 +295,7 @@ private lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsuppo
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k))).comp
             (chartTrivializationLinearMapSymm (I := I) (M := M) α b)) w‖ ≤ Cχ * Cvec * ‖w‖ := by
     intro w
-    rw [chrRiem_slotConjFactor_self_apply (I := I) (M := M) g α
+    rw [Internal.chrRiem_slotConjFactor_self_apply (I := I) (M := M) g α
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) hb_source w, hX_triv]
     have hround :
         trivToE (I := I) α b (trivFromE (I := I) α b w) = w :=
@@ -316,14 +313,14 @@ private lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsuppo
     (mul_nonneg hCχ_nn hCvec_nn) hpt
 
 omit [CompleteSpace E] in
-private lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport
+protected lemma Internal.christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (r : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M}, b ∈ tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
         ∀ (k : Fin (Module.finrank ℝ E)) (i : Fin r),
           (∏ j : Fin r,
-            ‖slotInputConjCLM (I := I) g r α
+            ‖slotConjCLM (I := I) g r α
               (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b j‖) ≤ C := by
   classical
   obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
@@ -332,102 +329,68 @@ private lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsuppor
     pow_nonneg (le_trans zero_le_one (le_max_right _ _)) r, ?_⟩
   intro b hb k i
   have h_factor_le : ∀ j : Fin r,
-      ‖slotInputConjCLM (I := I) g r α
+      ‖slotConjCLM (I := I) g r α
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b j‖ ≤ max C₀ 1 := by
     intro j
     by_cases hji : j = i
     · subst hji
-      rw [slotInputConjCLM_self]
+      rw [slotConjCLM_self]
       exact le_trans (hC₀_bound hb k) (le_max_left _ _)
-    · rw [slotInputConjCLM_other (I := I) g r α
+    · rw [slotConjCLM_other (I := I) g r α
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b hji]
       exact le_trans ContinuousLinearMap.norm_id_le (le_max_right _ _)
   calc (∏ j : Fin r,
-        ‖slotInputConjCLM (I := I) g r α
+        ‖slotConjCLM (I := I) g r α
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b j‖)
       ≤ ∏ _j : Fin r, max C₀ 1 :=
         Finset.prod_le_prod₀ (fun j _ => norm_nonneg _) (fun j _ => h_factor_le j)
     _ = (max C₀ 1) ^ r := by rw [Finset.prod_const]; simp
 
-omit [CompleteSpace E] in
-private lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {b : M}, b ∈ tsupport (fun x : M =>
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
-        ∀ (k : Fin (Module.finrank ℝ E)) (l : Fin s),
-          (∏ j : Fin s,
-            ‖slotOutputConjCLM (I := I) g s α
-              (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b j‖) ≤ C := by
-  classical
-  obtain ⟨C₀, hC₀_nn, hC₀_bound⟩ :=
-    christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport (I := I) (M := M) g α
-  refine ⟨(max C₀ 1) ^ s,
-    pow_nonneg (le_trans zero_le_one (le_max_right _ _)) s, ?_⟩
-  intro b hb k l
-  have h_factor_le : ∀ j : Fin s,
-      ‖slotOutputConjCLM (I := I) g s α
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b j‖ ≤ max C₀ 1 := by
-    intro j
-    by_cases hjl : j = l
-    · subst hjl
-      rw [slotOutputConjCLM_self]
-      exact le_trans (hC₀_bound hb k) (le_max_left _ _)
-    · rw [slotOutputConjCLM_other (I := I) g s α
-        (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b hjl]
-      exact le_trans ContinuousLinearMap.norm_id_le (le_max_right _ _)
-  calc (∏ j : Fin s,
-        ‖slotOutputConjCLM (I := I) g s α
-          (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b j‖)
-      ≤ ∏ _j : Fin s, max C₀ 1 :=
-        Finset.prod_le_prod₀ (fun j _ => norm_nonneg _) (fun j _ => h_factor_le j)
-    _ = (max C₀ 1) ^ s := by rw [Finset.prod_const]; simp
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_inputSlotChartKernel_apply_norm_le
+protected lemma Internal.chrRiem_inputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (i : Fin r) (b : M)
     (S : TensorRSModel r s ℝ E) :
     ‖inputSlotChartKernel (I := I) g r s α X i b S‖ ≤
-      (∏ j : Fin r, ‖slotInputConjCLM (I := I) g r α X i b j‖) * ‖S‖ := by
+      (∏ j : Fin r, ‖slotConjCLM (I := I) g r α X i b j‖) * ‖S‖ := by
   classical
   rw [inputSlotChartKernel_apply]
-  calc ‖S.comp (inputSlotPrecompCLM (I := I) g r α X i b)‖
-      ≤ ‖S‖ * ‖inputSlotPrecompCLM (I := I) g r α X i b‖ :=
+  calc ‖S.comp (slotTensorCompCLM (I := I) g r α X i b)‖
+      ≤ ‖S‖ * ‖slotTensorCompCLM (I := I) g r α X i b‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ ‖S‖ * (∏ j : Fin r, ‖slotInputConjCLM (I := I) g r α X i b j‖) := by
+    _ ≤ ‖S‖ * (∏ j : Fin r, ‖slotConjCLM (I := I) g r α X i b j‖) := by
         refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-        unfold inputSlotPrecompCLM
+        unfold slotTensorCompCLM
         exact ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
           (𝕜 := ℝ) (E := fun _ : Fin r => E) ℝ
-          (slotInputConjCLM (I := I) g r α X i b)
-    _ = (∏ j : Fin r, ‖slotInputConjCLM (I := I) g r α X i b j‖) * ‖S‖ := by
+          (slotConjCLM (I := I) g r α X i b)
+    _ = (∏ j : Fin r, ‖slotConjCLM (I := I) g r α X i b j‖) * ‖S‖ := by
         ring
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_outputSlotChartKernel_apply_norm_le
+protected lemma Internal.chrRiem_outputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (l : Fin s) (b : M)
     (S : TensorRSModel r s ℝ E) :
     ‖outputSlotChartKernel (I := I) g r s α X l b S‖ ≤
-      (∏ j : Fin s, ‖slotOutputConjCLM (I := I) g s α X l b j‖) * ‖S‖ := by
+      (∏ j : Fin s, ‖slotConjCLM (I := I) g s α X l b j‖) * ‖S‖ := by
   classical
   rw [outputSlotChartKernel_apply]
-  calc ‖(outputSlotPostcompCLM (I := I) g s α X l b).comp S‖
-      ≤ ‖outputSlotPostcompCLM (I := I) g s α X l b‖ * ‖S‖ :=
+  calc ‖(slotTensorCompCLM (I := I) g s α X l b).comp S‖
+      ≤ ‖slotTensorCompCLM (I := I) g s α X l b‖ * ‖S‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
-    _ ≤ (∏ j : Fin s, ‖slotOutputConjCLM (I := I) g s α X l b j‖) * ‖S‖ := by
+    _ ≤ (∏ j : Fin s, ‖slotConjCLM (I := I) g s α X l b j‖) * ‖S‖ := by
         refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-        unfold outputSlotPostcompCLM
+        unfold slotTensorCompCLM
         exact ContinuousMultilinearMap.norm_compContinuousLinearMapL_le
           (𝕜 := ℝ) (E := fun _ : Fin s => E) ℝ
-          (slotOutputConjCLM (I := I) g s α X l b)
+          (slotConjCLM (I := I) g s α X l b)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-private lemma chrRiem_tensorRSTriv_baseSet_eq_chartSource (r s : ℕ) (α : M) :
+protected lemma Internal.chrRiem_tensorRSTriv_baseSet_eq_chartSource (r s : ℕ) (α : M) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).baseSet =
       (chartAt H α).source := by
@@ -482,7 +445,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
-    christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport (I := I) (M := M) g r α
+    Internal.christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport (I := I) (M := M) g r α
   refine ⟨Cfrom * Cprod * Cto,
     mul_nonneg (mul_nonneg (le_of_lt hCfrom_pos) hCprod_nn) (le_of_lt hCto_pos), ?_⟩
   intro T b hb k i
@@ -491,7 +454,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [Internal.chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -523,7 +486,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_inputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (Internal.chrRiem_inputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k i) (norm_nonneg _)
   have h_to :
@@ -581,7 +544,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
-    chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
+    Internal.christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport (I := I) (M := M) g s α
   refine ⟨Cfrom * Cprod * Cto,
     mul_nonneg (mul_nonneg (le_of_lt hCfrom_pos) hCprod_nn) (le_of_lt hCto_pos), ?_⟩
   intro T b hb k l
@@ -590,7 +553,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [Internal.chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -622,7 +585,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_outputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (Internal.chrRiem_outputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k l) (norm_nonneg _)
   have h_to :

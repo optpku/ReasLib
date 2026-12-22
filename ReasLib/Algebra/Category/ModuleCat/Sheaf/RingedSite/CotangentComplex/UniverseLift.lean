@@ -23,8 +23,6 @@ open HomologicalComplex ComplexShape
 open SheafOfModules.RingedSite
 open scoped Simplicial
 
-set_option backward.privateInPublic true
-set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
 noncomputable section

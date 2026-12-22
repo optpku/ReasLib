@@ -12,7 +12,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import Mathlib.Topology.Semicontinuity.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Time.H1.Approximation.Ramp
 
-
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman
@@ -34,7 +33,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
+protected theorem Internal.rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
     timeH1.rampUp L (z + w) = timeH1.rampUp L z + timeH1.rampUp L w := by
   apply timeH1.ext
   · rw [← timeH1.toFun_zero (timeH1.rampUp L (z + w)),
@@ -54,11 +53,11 @@ private theorem rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
 private def rampUpLM (L : Real) (hL : 0 < L) :
     E →ₗ[Real] timeH1 E L where
   toFun := timeH1.rampUp L
-  map_add' := rampUp_add hL
+  map_add' := Internal.rampUp_add hL
   map_smul' := timeH1.rampUp_smul hL
 
 omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_tendsto {L : Real} (hL : 0 < L)
+protected theorem Internal.rampUp_tendsto {L : Real} (hL : 0 < L)
     {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
     Tendsto (fun n ↦ timeH1.rampUp L (z n)) atTop
       (nhds (timeH1.rampUp L z₀)) := by
@@ -66,77 +65,13 @@ private theorem rampUp_tendsto {L : Real} (hL : 0 < L)
 
 omit [NeZero (Module.finrank Real E)] in
 omit [FiniteDimensional ℝ E] in
-private theorem h1_uniform {L : Real}
-    (v : Nat → timeH1 E L) (u : timeH1 E L)
-    (hv : Tendsto v atTop (nhds u)) :
-    TendstoUniformly
-      (fun n (r : Icc (0 : Real) L) ↦ (v n).toFun r.1)
-      (fun r ↦ u.toFun r.1) atTop := by
-  rw [Metric.tendstoUniformly_iff]
-  intro ε hε
-  let C : Real := 1 + Real.sqrt L
-  have hC : 0 < C := by
-    dsimp only [C]
-    positivity
-  have hsub : Tendsto (fun n ↦ u - v n) atTop (nhds 0) := by
-    simpa only [sub_self] using (tendsto_const_nhds.sub hv :
-      Tendsto (fun n ↦ u - v n) atTop (nhds (u - u)))
-  have hnorm : Tendsto (fun n ↦ ‖u - v n‖) atTop (nhds 0) := by
-    have hn := continuous_norm.tendsto (0 : timeH1 E L) |>.comp hsub
-    convert hn using 1
-    · rfl
-    · simp only [norm_zero]
-  have hsmall : ∀ᶠ n in atTop, ‖u - v n‖ < ε / C :=
-    hnorm.eventually (Iio_mem_nhds (div_pos hε hC))
-  filter_upwards [hsmall] with n hn
-  intro r
-  have hfun : (u - v n).toFun r.1 = u.toFun r.1 - (v n).toFun r.1 := by
-    rw [sub_eq_add_neg, timeH1.toFun_add u (-v n) r.2]
-    have hneg := timeH1.toFun_smul (-1 : Real) (v n) r.2
-    simpa only [neg_one_smul, sub_eq_add_neg] using
-      congrArg (u.toFun r.1 + ·) hneg
-  rw [dist_eq_norm, ← hfun]
-  calc
-    ‖(u - v n).toFun r.1‖ ≤ C * ‖u - v n‖ :=
-      (u - v n).norm_toFun_le_norm r.2
-    _ < C * (ε / C) := mul_lt_mul_of_pos_left hn hC
-    _ = ε := by field_simp
-
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem timeH1_toFun_cast {a b : Real} (h : a = b)
-    (w : timeH1 E b) :
-    (h.symm ▸ w : timeH1 E a).toFun = w.toFun := by
-  subst b
-  rfl
-
-omit [NeZero (Module.finrank Real E)] in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-private theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
+protected theorem Internal.timeH1_tendsto_cast {a b : Real} (h : a = b)
     (w : Nat → timeH1 E b) (w0 : timeH1 E b)
     (hw : Tendsto w atTop (nhds w0)) :
     Tendsto (fun n ↦ h.symm ▸ w n) atTop (nhds (h.symm ▸ w0)) := by
   subst b
   exact hw
-
-omit [InnerProductSpace Real E] [FiniteDimensional Real E]
-  [NeZero (Module.finrank Real E)] in
-private theorem eventually_mem_buf
-    {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
-    (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
-    (hv : TendstoUniformly v f atTop) :
-    ∀ᶠ n in atTop, ∀ r, v n r ∈ K := by
-  obtain ⟨δ, hδ, hthick⟩ :=
-    hfc.exists_thickening_subset_open isOpen_interior (by
-      rintro _ ⟨r, rfl⟩
-      exact hfK r)
-  have hclose := (Metric.tendstoUniformly_iff.mp hv) δ hδ
-  filter_upwards [hclose] with n hn
-  intro r
-  apply interior_subset
-  apply hthick
-  exact Metric.mem_thickening_iff.mpr
-    ⟨f r, mem_range_self r, by simpa only [dist_comm] using hn r⟩
 
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
@@ -169,13 +104,13 @@ private theorem chart_tail_lim
   let beta0 : Real → M := fun s ↦ (extChartAt I p).symm (u0.toFun (s - c))
   have hL : 0 < b - c := sub_pos.mpr hcb
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) hL hz
+    have hr := Internal.rampUp_tendsto (E := E) hL hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul hL (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using
       tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u0 hv
+  have hcoord := Internal.tendstoUniformly_of_timeH1 v u0 hv
   have hsymm : UniformContinuousOn (extChartAt I p).symm K :=
     hKc.uniformContinuousOn_of_continuous <|
       (continuousOn_extChartAt_symm p).mono (hKchart.trans interior_subset)
@@ -260,7 +195,7 @@ private theorem chart_tail_lim
         rw [← htLen]
         exact hr
       change (vt n).toFun r = extChartAt I p (beta n (t 0 + r))
-      rw [timeH1_toFun_cast htLen (v n), ht0]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen (v n), ht0]
       exact hrep n hr')
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -275,7 +210,7 @@ private theorem chart_tail_lim
         rw [← htLen]
         exact hr
       change u0t.toFun r = extChartAt I p (beta0 (t 0 + r))
-      rw [timeH1_toFun_cast htLen u0, ht0]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen u0, ht0]
       exact hrepLim hr')
     (fun _ ↦ K) (fun _ ↦ hKc) (fun _ ↦ hKchart)
     (fun i n r ↦ by
@@ -286,7 +221,7 @@ private theorem chart_tail_lim
         exact r.property
       let r' : Icc (0 : Real) (b - c) := ⟨r.val, hrmem⟩
       change (vt n).toFun r.1 ∈ K
-      rw [timeH1_toFun_cast htLen (v n)]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen (v n)]
       have hk := hK n r'
       change (v n).toFun r'.1 ∈ K at hk
       have hrval : (r' : Real) = (r : Real) := by
@@ -301,7 +236,7 @@ private theorem chart_tail_lim
         exact r.property
       let r' : Icc (0 : Real) (b - c) := ⟨r.val, hrmem⟩
       change u0t.toFun r.1 ∈ K
-      rw [timeH1_toFun_cast htLen u0]
+      rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast htLen u0]
       have hk := hK0 r'
       have hrval : (r' : Real) = (r : Real) := by
         rfl
@@ -311,7 +246,7 @@ private theorem chart_tail_lim
       have hi : i = 0 := Fin.eq_zero i
       subst i
       change Tendsto vt atTop (nhds u0t)
-      exact timeH1_tendsto_cast htLen v u0 hv)
+      exact Internal.timeH1_tendsto_cast htLen v u0 hv)
     hcont huniform hreg
   have heq : EqOn beta0 gamma (Icc c b) := by
     intro s hs
@@ -426,12 +361,12 @@ theorem lCost_lt_event_of_carrier
   let v : Nat → timeH1 E (b - c) := fun n ↦
     u0 + timeH1.rampUp (b - c) (z n)
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) (sub_pos.mpr hcb) hz
+    have hr := Internal.rampUp_tendsto (E := E) (sub_pos.mpr hcb) hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul (sub_pos.mpr hcb) (0 : Real) (0 : E)
     simpa only [v, hr0, add_zero] using tendsto_const_nhds.add hr
-  have hcoord := h1_uniform v u0 hv
+  have hcoord := Internal.tendstoUniformly_of_timeH1 v u0 hv
   have hu0Range : IsCompact
       (range fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1) := by
     rw [← image_univ]
@@ -440,7 +375,7 @@ theorem lCost_lt_event_of_carrier
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) (b - c),
       (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
+    Internal.eventually_mem_of_tendstoUniformly (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K
       hu0Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord

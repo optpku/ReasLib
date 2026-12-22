@@ -7,8 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Buffer
 
-
-
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.FirstExit
 
@@ -202,7 +200,7 @@ private theorem NormalBallChart.MetricEquivOn.inv_join_le
       exact hv
     have hlaunch : Y.metric.inner x w w = d ^ 2 := by
       have hnonneg : 0 ≤ Y.metric.inner x w w :=
-        gInner_self_nonneg (I := I) Y.metric x w
+        metric_inner_self_nonneg (I := I) Y.metric x w
       calc
         Y.metric.inner x w w =
             (Real.sqrt (Y.metric.inner x w w)) ^ 2 :=

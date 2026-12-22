@@ -45,9 +45,6 @@ def id (X : Obj B) : Hom X X := ConnectedComponents.mk (𝟙 X.as)
 
 section CategoryImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 namespace Implementation
 
 end Implementation

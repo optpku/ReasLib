@@ -12,7 +12,6 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Basic
 
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -53,11 +52,6 @@ private lemma partialDerivWithin_scalarOnE_contMDiffOn_target
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial.contMDiffOn
 
-omit [Module.Finite ℝ E] in
-private lemma extChartAt_contMDiffOn_chart_source (α : M) :
-    ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E) (chartAt H α).source :=
-  contMDiffOn_extChartAt
-
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma chart_source_subset_preimage_target (α : M) :
     (chartAt H α).source ⊆
@@ -91,7 +85,7 @@ lemma gradChartCoeffWithin_contMDiffOn
       partialDerivWithin_scalarOnE_contMDiffOn_target (I := I) α hf j
     have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
         (chartAt H α).source :=
-      extChartAt_contMDiffOn_chart_source (I := I) α
+      Integral.DivergenceTheorem.WithBoundary.Internal.extChartAt_contMDiffOn_chartAt_source (I := I) α
     have hsubset : (chartAt H α).source ⊆
         (extChartAt I α : M → E) ⁻¹' (extChartAt I α).target :=
       chart_source_subset_preimage_target (I := I) α

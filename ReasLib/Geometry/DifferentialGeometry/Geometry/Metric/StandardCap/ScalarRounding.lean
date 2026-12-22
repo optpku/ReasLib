@@ -24,7 +24,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev cylinder := roundCylinderMetric (E := E3) (n := 2)
 private abbrev sphereMetric := scaleMetric 2 (by norm_num) (roundMetric (E := E3) (n := 2))

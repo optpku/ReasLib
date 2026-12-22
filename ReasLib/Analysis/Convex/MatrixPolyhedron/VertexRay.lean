@@ -72,7 +72,7 @@ private lemma matrix_mulVec_eq_sum_transposeColumns
   refine Finset.sum_congr rfl ?_
   intro j _
   ext i
-  simp [op_smul_eq_mul, smul_eq_mul, mul_comm]
+  simp [smul_eq_mul, mul_comm]
 
 /-- The pointed-cone hull of a set agrees with the generated cone of the
 same set. -/

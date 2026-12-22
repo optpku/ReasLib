@@ -494,10 +494,11 @@ private def qf : ℝ → ℝ := fun ε =>
 private def vf : ℝ → ℝ := fun ε =>
   Uf p h ε - deltaf p h ε * w2 p h ε / (3 * betaf p h ε)
 
-private theorem beta0 (hp1 : (p + 1) / 3 ≠ 0) : ((p+1)/3)^2 ≠ 0 := pow_ne_zero 2 hp1
-private theorem gamma0 (hp1 : (p + 1) / 3 ≠ 0) : ((p+1)/3)^2 ≠ 0 := pow_ne_zero 2 hp1
+private theorem baseDenominator_ne_zero (hp1 : (p + 1) / 3 ≠ 0) :
+    ((p + 1) / 3) ^ 2 ≠ 0 := pow_ne_zero 2 hp1
+
 private theorem beta3 (hp1 : (p + 1) / 3 ≠ 0) : (3 : ℝ) * ((p+1)/3)^2 ≠ 0 :=
-  mul_ne_zero (by norm_num) (pow_ne_zero 2 hp1)
+  mul_ne_zero (by norm_num) (baseDenominator_ne_zero p hp1)
 
 -- value of a germ at 0 equals its constant coefficient.
 private theorem germVal0 {f : ℝ → ℝ} {a₀ a₁ a₂ : ℝ}
@@ -520,10 +521,10 @@ private theorem gbf (hh : 0 < h) (hp1 : (p + 1) / 3 ≠ 0) : HasQuadraticGerm (b
       ((((cLf p h).mul (cHf p h hh)).mul (cw1 p h hh)).mul (cw2 p h hh))
   have hterm1 : HasQuadraticGerm
       (fun ε => ε^3 * Lf p h ε * Hf p h ε * w1 p h ε * w2 p h ε / gammaf p h ε) 0 0 0 := by
-    have := hnum1.div (ggamma p h hh) (gamma0 p hp1)
+    have := hnum1.div (ggamma p h hh) (baseDenominator_ne_zero p hp1)
     apply (this.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
   have hnum2 := (((gLf p h).mul (gQf p h)).mul (gHf p h hh)).mul (gUf p h)
-  have hterm2 := hnum2.div (gbeta p h hh) (beta0 p hp1)
+  have hterm2 := hnum2.div (gbeta p h hh) (baseDenominator_ne_zero p hp1)
   have hsum := (hterm1.neg).add hterm2
   apply (hsum.congrFunction (fun ε => by rw [bf])).congrCoefficients
   · ring
@@ -541,8 +542,8 @@ private theorem gdf (hh : 0 < h) (hp1 : (p + 1) / 3 ≠ 0) : HasQuadraticGerm (d
   have hUsq : HasQuadraticGerm (fun ε => Uf p h ε ^ 2) (((p+1)/3)^2) 0 0 := by
     have := (gUf p h).mul (gUf p h)
     apply (this.congrFunction (fun ε => by ring)).congrCoefficients <;> ring
-  have hterm1 := (hHsq.mul hw2sq).div (ggamma p h hh) (gamma0 p hp1)
-  have hterm2 := (hHsq.mul hUsq).div (gbeta p h hh) (beta0 p hp1)
+  have hterm1 := (hHsq.mul hw2sq).div (ggamma p h hh) (baseDenominator_ne_zero p hp1)
+  have hterm2 := (hHsq.mul hUsq).div (gbeta p h hh) (baseDenominator_ne_zero p hp1)
   have hsum := ((gHf p h hh).sub hterm1).add hterm2
   have hp1' : (p : ℝ) + 1 ≠ 0 := by
     intro hz; apply hp1; rw [hz]; norm_num
@@ -589,8 +590,8 @@ private theorem caf (hh : 0 < h) (hp1 : (p + 1) / 3 ≠ 0) : ContinuousAt (af p 
       Lf p h ε - ε^6 * Lf p h ε ^ 2 * w1 p h ε ^ 2 / gammaf p h ε
         + Lf p h ε ^ 2 * Qf p h ε ^ 2 / betaf p h ε) 0 := by
     have hc6 : ContinuousAt (fun ε : ℝ => ε^6) 0 := by fun_prop
-    have hgamma0 : gammaf p h 0 ≠ 0 := by rw [gammaf0 p h hh]; exact gamma0 p hp1
-    have hbeta0 : betaf p h 0 ≠ 0 := by rw [betaf0 p h hh]; exact beta0 p hp1
+    have hgamma0 : gammaf p h 0 ≠ 0 := by rw [gammaf0 p h hh]; exact baseDenominator_ne_zero p hp1
+    have hbeta0 : betaf p h 0 ≠ 0 := by rw [betaf0 p h hh]; exact baseDenominator_ne_zero p hp1
     have ht1 := (((hc6.mul ((cLf p h).pow 2)).mul ((cw1 p h hh).pow 2)).div
       hgamma hgamma0)
     have ht2 := (((cLf p h).pow 2).mul ((cQf p h).pow 2)).div hbeta hbeta0

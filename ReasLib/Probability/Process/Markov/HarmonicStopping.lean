@@ -13,10 +13,11 @@ public import ReasLib.Probability.Process.FirstHit
 public import ReasLib.Probability.Process.Markov.Realization
 public import Mathlib.Probability.Process.HittingTime
 import ReasLib.Probability.Kernel.Singleton
-import ReasLib.Probability.Process.Markov.OneStep
+import all ReasLib.Probability.Process.Markov.OneStep
 import ReasLib.Probability.Martingale.OptionalStopping
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import Mathlib.MeasureTheory.Measure.Support
+import ReasLib.Probability.Process.EntranceTime
 
 /-!
 # Harmonic functions at first entrance
@@ -75,52 +76,6 @@ private lemma adapted_processFiltration
   rw [processFiltration_apply]
   exact Measurable.of_comap_le
     (le_inf (hReal.measurable_process n).comap_le (present_le_generatedFiltrationSpace X n))
-
-
-/-- Bounded range makes every sampled value `f (X n)` integrable
-under the realization measure `(P x : Measure Ω)`. -/
-private lemma integrable_comp_process_of_boundedRange
-    {f : E → ℝ} (hX_meas : ∀ n : ℕ, Measurable (X n))
-    (hf_bdd : Bornology.IsBounded (Set.range f)) (x : E) :
-    ∀ n, Integrable (fun ω ↦ f (X n ω)) (P x : Measure Ω) := by
-  intro n
-  obtain ⟨R, hR⟩ := hf_bdd.exists_norm_le
-  -- Proof comment: bounded range gives a uniform deterministic `L¹` bound on the sampled
-  -- process.
-  refine Integrable.mono' (integrable_const R)
-    ((Measurable.of_discrete.comp (hX_meas n)).aestronglyMeasurable) ?_
-  filter_upwards with ω
-  simpa using hR (f (X n ω)) ⟨X n ω, rfl⟩
-
-omit [MeasurableSpace E] [DiscreteMeasurableSpace E] [MeasurableSpace Ω] in
-/-- If the realized trajectory starts outside `A`, then the first
-entrance time searched from `0` agrees with the first entrance time searched from `1`. -/
-private lemma hittingAfter_zero_eq_one_of_not_mem_initial
-    {A : Set E} {ω : Ω} (h0 : X 0 ω ∉ A) :
-    hittingAfter X A 0 ω = hittingAfter X A 1 ω := by
-  -- Proof comment: monotonicity in the search start gives one inequality, and `h0` excludes a
-  -- hit at time `0`, so the first hit from time `0` must in fact occur at some time `≥ 1`.
-  refine le_antisymm (hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)) ?_
-  by_cases htop : hittingAfter X A 0 ω = ⊤
-  · have hle : hittingAfter X A 0 ω ≤ hittingAfter X A 1 ω :=
-        hittingAfter_apply_mono (u := X) (s := A) (ω := ω) (by simp)
-    simp [htop]
-  · lift hittingAfter X A 0 ω to ℕ using htop with n hn
-    have hn_ne_top : hittingAfter X A 0 ω ≠ ⊤ := by
-      rw [← hn]
-      simp
-    have hidx : (hittingAfter X A 0 ω).untopA = n := by
-      rw [← hn, WithTop.untopA_eq_untop (by simp)]
-      exact (WithTop.untop_eq_iff (by simp)).2 rfl
-    have hmem : X n ω ∈ A := by
-      simpa [hidx] using
-        hittingAfter_mem_set_of_ne_top (u := X) (s := A) (n := 0) (ω := ω) hn_ne_top
-    have hn_pos : 1 ≤ n := by
-      by_contra hn_pos
-      have hn_zero : n = 0 := by omega
-      exact h0 (hn_zero ▸ hmem)
-    simpa [hn] using
-      hittingAfter_le_of_mem (u := X) (s := A) (n := 1) (ω := ω) hn_pos hmem
 
 omit [MeasurableSpace Ω] in
 /-- Before the first entrance time `τ`, truncating at the deterministic
@@ -786,6 +741,7 @@ private lemma hittingAfter_one_ae_ne_top_of_prob_eq_one
       (measurableSet_hittingAfter_one_lt_top (P := P) (X := X) (κ := κ) hReal A)).2 hτ
   simpa [lt_top_iff_ne_top] using hτ_ae
 
+omit [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- If the chain starts outside `A` almost surely, then the
 first-entrance times searched from `0` and from `1` agree almost surely. -/
 private lemma firstEntranceTimeFromZero_ae_eq_hittingAfter_one
@@ -1154,6 +1110,7 @@ private theorem exactFirstHitSlice_stepEvent_subset_truncatedStoppedValueSucc
     simpa using hstep
   simpa [htrunc] using hstep'
 
+omit [MeasurableSpace Ω] [MeasurableSpace E] [DiscreteMeasurableSpace E] in
 /-- Once the first entrance time is at most `n`, the `n` and `n + 1`
 deterministic truncations agree. -/
 private theorem truncatedStoppedValueOnA_succ_eqOn_postHit
@@ -1262,7 +1219,7 @@ private theorem truncatedStoppedOnAValueEvent_subset_firstHitAtStateEvent
         exact le_trans hτA_le hm_le_n'
       exact (not_lt_of_ge hτA_le_n) hpre
     rcases hinsert_mem with hEq | hA
-    · exact ⟨hτ_insert_lt, by simpa [hEq]⟩
+    · exact ⟨hτ_insert_lt, by simp [hEq]⟩
     · exact False.elim (hnotA hA)
 
 include p in
@@ -1783,7 +1740,6 @@ private theorem kernelRowAeEqFx0OfStateData
     -- PMF side.
     ext s hs
     rw [discreteMatrixKernel_apply, Measure.sum_apply _ hs]
-    change ∑' i : E, (p y i • Measure.dirac i) s = q.toMeasure s
     calc
       ∑' i : E, (p y i • Measure.dirac i) s
           = ∑' i : E, s.indicator (fun t : E ↦ p y t) i := by
@@ -1819,7 +1775,7 @@ private theorem kernelRowAeEqFx0OfStateData
   calc
     (discreteMatrixKernel p y) {w : E | ¬ f w = f x₀}
         = q.toMeasure {w : E | f w ≠ f x₀} := by
-            simpa [hrow_eq]
+            simp [hrow_eq]
     _ = q.toMeasure ({w : E | f w ≠ f x₀} ∩ q.support) := by
           symm
           exact q.toMeasure_apply_inter_support MeasurableSet.of_discrete
@@ -1920,7 +1876,7 @@ private theorem kernelPow_apply_eq_zero_of_singleton_zero
           ih y hyA
         -- Proof comment: any positive first step from `x` to `y` would transport positive
         -- `n`-step mass from `y` into `A`, so only rows with zero contribution remain.
-        simp [hxy, hy_zero]
+        simp [hy_zero]
 
 include p P X in
 /-- The restricted pre-hit current law is almost surely supported on
@@ -1971,7 +1927,7 @@ private theorem aeKernelRowEqFx0OfRestrictedPreHitCurrentLaw
       have hrow_univ : row Set.univ = 1 := by
         simpa [row] using
           ((hReal.semigroup.isMarkovKernel n).isProbabilityMeasure x₀).measure_univ
-      simpa [hiUnion_singletons, hrow_univ]
+      simp [hiUnion_singletons, hrow_univ]
     have hcount :
         {y : E | 0 < row ({y} : Set E)}.Countable :=
       Measure.countable_meas_pos_of_disjoint_of_meas_iUnion_ne_top row
@@ -2016,7 +1972,7 @@ private theorem aeKernelRowEqFx0OfRestrictedPreHitCurrentLaw
   -- off-support remainder, both of which are null for `ν`.
   have hsplit : bad = (bad ∩ support) ∪ (bad ∩ supportᶜ) := by
     ext y
-    by_cases hy : y ∈ support <;> simp [hy]
+    by_cases hy : y ∈ support <;> simp
   have hbad_le :
       ν bad ≤ ν (bad ∩ support) + ν (bad ∩ supportᶜ) := by
     calc
@@ -2140,8 +2096,8 @@ private theorem eq_of_positiveAtom_truncatedStoppedValue
             have hzx' : x₀ ≠ z := by
               exact fun hx => hzx hx.symm
             simp [hzx']
-          exact False.elim ((not_lt_of_ge (by simpa [hzero])) hpos_dirac)
-      simpa [hz_eq]
+          exact False.elim ((not_lt_of_ge (by simp [hzero])) hpos_dirac)
+      simp [hz_eq]
   | succ n ih =>
       intro z hz
       let μ : Measure Ω := (P x₀ : Measure Ω)
@@ -2268,7 +2224,7 @@ private theorem eq_of_positiveAtom_truncatedStoppedValue
           exact hne
         have hν_zero : ν ({z} : Set E) = 0 := by
           exact le_antisymm (le_trans hsingleton_mono (by simpa using hae)) bot_le
-        exact (not_lt_of_ge (by simpa [hν_zero])) hν_singleton
+        exact (not_lt_of_ge (by simp [hν_zero])) hν_singleton
 
 /-- A function harmonic outside `A` for the full transition rows is constant on the
 positive first-hit set from `x₀ ∉ A` if `f x₀` is greatest on that set. The set can include

@@ -498,7 +498,7 @@ lemma fenchelConjugate_translatedDifference
           rw [fenchelConjugate_translate (h := f) (a := -x)]
     _ = fenchelConjugate f xStar + ((β : ℝ) : EReal) -
           ((dotProduct x xStar : ℝ) : EReal) := by
-          simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+          simp [sub_eq_add_neg, add_left_comm, add_comm]
     _ = fenchelConjugate f xStar + f x - ((dotProduct x xStar : ℝ) : EReal) := by
           simp [hβ]
 
@@ -590,7 +590,7 @@ theorem fenchelConjugate_affine_eq_indicator_add_const
       simpa [hx, hb x] using (show ((x ⬝ᵥ b - μ : ℝ) : EReal) ≤ ((x ⬝ᵥ b - β : ℝ) : EReal) from by
         exact_mod_cast hreal)
     · exfalso
-      simpa [hx, extendedIndicator_of_mem, extendedIndicator_of_not_mem] using hμ
+      simp [hx, extendedIndicator_of_not_mem] at hμ
 
 /-- The effective domain of the conjugate of an affine map is the
 singleton consisting of its linear part in dot-product coordinates. -/
@@ -606,10 +606,10 @@ theorem effectiveDomain_fenchelConjugate_affine
   refine ⟨b, β, hb, ?_⟩
   ext xStar
   by_cases hx : xStar = b
-  · simp [hconj, effectiveDomain_eq, hx, extendedIndicator_of_mem, extendedIndicator_of_not_mem]
+  · simp [hconj, effectiveDomain_eq, hx, extendedIndicator_of_mem]
   · have htop :
         extendedIndicator ({b} : Set (Fin n → ℝ)) xStar + (β : EReal) = (⊤ : EReal) := by
-        simp [hx, extendedIndicator_of_mem, extendedIndicator_of_not_mem]
-    simp [hconj, effectiveDomain_eq, hx, htop]
+        simp [hx, extendedIndicator_of_not_mem]
+    simp [hconj, effectiveDomain_eq, hx]
 
 end ERealConvex

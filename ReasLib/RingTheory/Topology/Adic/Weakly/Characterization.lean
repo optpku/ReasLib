@@ -82,10 +82,10 @@ theorem isTaut_adicId {I : Ideal A} (hI : Ideal.IsWeaklyAdic I) :
     (fun J => ((Ideal.map (RingHom.id A) J).closure : Set A))
   refine hI.2.to_hasBasis (fun n _ => ?_) (fun J hJ => ?_)
   · refine ⟨I ^ n, ?_, by simp⟩
-    letI := I.adicTopology
+    let := I.adicTopology
     exact (I.openAddSubgroup n).isOpen'
   · have hJn : (J : Set A) ∈ @nhds A I.adicTopology 0 := by
-      letI := I.adicTopology
+      let := I.adicTopology
       exact hJ.mem_nhds J.zero_mem
     obtain ⟨n, _, hn⟩ := I.hasBasis_nhds_zero_adic.mem_iff.mp hJn
     exact ⟨n, trivial, by simpa using closure_mono hn⟩
@@ -206,11 +206,11 @@ theorem tfae [IsTopologicalRing A] [IsLinearTopology A A] :
       obtain ⟨I, hI⟩ := h.exists_ideal_isWeaklyAdic
       exact ⟨TautPreadicHom.ofAdicId hI⟩
     · rintro ⟨f⟩
-      letI := f.commRing
-      letI := f.topologicalSpace
-      letI := f.isTopologicalRing
-      letI := f.isLinearTopology
-      letI := f.isPreadicRing
+      let := f.commRing
+      let := f.topologicalSpace
+      let := f.isTopologicalRing
+      let := f.isLinearTopology
+      let := f.isPreadicRing
       obtain ⟨I, hI⟩ := IsPreadicRing.exists_ideal_isAdic (R := f.source)
       have hb : (nhds (0 : A)).HasBasis (fun _ : ℕ => True)
           (fun n => ((Ideal.map f.toRingHom (I ^ n)).closure : Set A)) := by

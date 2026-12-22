@@ -7,21 +7,23 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Decoding
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming K → width, ε → epsilon
+
 namespace Alternating.Memory
 open scoped BigOperators
 
-noncomputable def tapeUpdate (b a ell : ℕ) (i : Instruction) (A B : ℝ) : ℝ × ℝ :=
+noncomputable def tapeUpdate (b a ell : ℕ) (i : TapeInstruction) (A B : ℝ) : ℝ × ℝ :=
   let R := (b : ℝ) * B - 2 * a
   if i.2.2 = 2 then (((2 * i.2.1 : ℝ) + A) / b, R)
   else if i.2.2 = 1 then (A, ((2 * i.2.1 : ℝ) + R) / b)
   else ((b : ℝ) * A - 2 * ell,
     ((2 * ell : ℝ) + ((2 * i.2.1 : ℝ) + R) / b) / b)
 
-noncomputable def branchCode (b K a ell : ℕ) (i : Instruction) (A B : ℝ) : ℝ :=
+noncomputable def branchCode (b K a ell : ℕ) (i : TapeInstruction) (A B : ℝ) : ℝ :=
   ((2 * i.1 : ℝ) + (tapeUpdate b a ell i A B).1 +
     (b : ℝ)⁻¹ ^ K * (tapeUpdate b a ell i A B).2) / b
 
-theorem branchCode_smooth (b K a ell : ℕ) (i : Instruction) :
+theorem branchCode_smooth (b K a ell : ℕ) (i : TapeInstruction) :
     ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × ℝ => branchCode b K a ell i p.1 p.2) := by
   unfold branchCode tapeUpdate
   split_ifs <;> fun_prop
@@ -194,7 +196,7 @@ theorem rightSequence_moveLeft_add_two (c : Configuration) (p w j : ℕ) :
   omega
 
 
-theorem tapeUpdate_correct {b K : ℕ} (hb : 0 < b) (c : Configuration) (i : Instruction)
+theorem tapeUpdate_correct {b K : ℕ} (hb : 0 < b) (c : Configuration) (i : TapeInstruction)
     (hl : ∀ j, K ≤ j → leftSequence c j = 0)
     (hr : ∀ j, K ≤ j → rightSequence c j = 0) :
     tapeUpdate b (c.tape c.head) (c.tape (c.head - 1)) i
@@ -346,7 +348,7 @@ theorem actualBlock_right_cylinder (I : MachineInput) (hI : ValidInput I) (n : �
     exact symbol_digit_allowed ((configurationAt_valid hI n).2 _)
   · simp
 
-theorem branchCode_nonleft {b K a e : ℕ} {i : Instruction} (hi : i.2.2 ≠ 0) (A B : ℝ) :
+theorem branchCode_nonleft {b K a e : ℕ} {i : TapeInstruction} (hi : i.2.2 ≠ 0) (A B : ℝ) :
     branchCode b K a e i A B = branchCode b K a 0 i A B := by
   dsimp [branchCode, tapeUpdate]
   split_ifs with h2 h1

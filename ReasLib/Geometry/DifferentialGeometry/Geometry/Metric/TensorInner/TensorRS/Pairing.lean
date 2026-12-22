@@ -38,6 +38,25 @@ omit [BoundarylessManifold I M] [T2Space M] in
       Tensor0SSpace.ofModel
         (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)) := rfl
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+omit [BoundarylessManifold I M] [T2Space M] in
+open DifferentialGeometry.TensorMetric in
+lemma _root_.DifferentialGeometry.Geometry.Curvature.tensor0S_zero_span
+    (x : M) (τ : Tensor0SSpace 0 I x) :
+    τ = tensor00Scalar (I := I) (M := M) x τ • unitZeroSec (I := I) (M := M) x := by
+  apply Tensor0SSpace.toModel_injective
+  change Tensor0SSpace.toModel τ =
+    Tensor0SSpace.toModel ((tensor00Scalar (I := I) (M := M) x τ) •
+      (unitZeroSec (I := I) (M := M) x))
+  rw [Tensor0SSpace.toModel_smul]
+  apply ContinuousMultilinearMap.ext
+  intro m
+  rw [smul_apply]
+  rw [unitZeroSec_apply, Tensor0SSpace.toModel_ofModel,
+    ContinuousMultilinearMap.constOfIsEmpty_apply]
+  rw [tensor00Scalar_apply (I := I) (M := M) x τ m, smul_eq_mul, mul_one]
+  congr 1
+
 end DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.TensorMetric

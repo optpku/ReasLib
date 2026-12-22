@@ -92,7 +92,7 @@ lemma proximal_singleton_support
     fun z _ ↦ hf_proper.ne_bot z
   have hfconvOn : ConvexOn ℝ (effective_domain f) (fun z ↦ (f z).toReal) :=
     convexOn_toReal_of_is_convex_function hf_convex hne_bot
-  have hu_mem : u ∈ prox[f] x := by simpa [hprox]
+  have hu_mem : u ∈ prox[f] x := by simp [hprox]
   have hu_eff : u ∈ effective_domain f :=
     proximal_point_mem_effective_domain f hf_proper x hu_mem
   refine ⟨hu_eff, ?_⟩
@@ -218,27 +218,6 @@ universe u
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 open scoped Pointwise RealInnerProductSpace
 
-/-- Translation identity for squared distances in a real inner-product space. -/
-theorem quadratic_translate_identity (x u y : E) :
-    (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) =
-      (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (y - u) +
-        (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) :=
-  InnerProductSpace.half_norm_sub_sq_translate x u y
-
-/-- Compatibility name for the effective-domain property of proximal points. -/
-theorem mem_effective_domain_of_mem_prox
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f) (x : E) {u : E}
-    (hu : u ∈ prox[f] x) : u ∈ effective_domain f :=
-  proximal_point_mem_effective_domain f hf_proper x hu
-
-/-- Compatibility name for the support inequality induced by singleton proximality. -/
-theorem prox_singleton_implies_effective_domain_and_inner_support
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
-    (hf_convex : is_convex_function f) (x u : E) (hprox : prox[f] x = {u}) :
-    u ∈ effective_domain f ∧
-      ∀ y ∈ effective_domain f, ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤ f y - f u :=
-  proximal_singleton_support f hf_proper hf_convex x u hprox
-
 /-- The support inequality on the effective domain forces `u` to be the unique proximal minimizer. -/
 lemma prox_eq_singleton_of_effective_domain_and_inner_support
     (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f) (x u : E)
@@ -281,7 +260,8 @@ lemma prox_eq_singleton_of_effective_domain_and_inner_support
         calc
           (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) =
               (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (y - u) +
-                (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) := quadratic_translate_identity x u y
+                (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) :=
+                  InnerProductSpace.half_norm_sub_sq_translate x u y
           _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (y - u) +
                 (1 / 2 : ℝ) * ‖y - u‖ ^ (2 : ℕ) := by
                   rw [hinner_base]
@@ -324,7 +304,7 @@ lemma prox_eq_singleton_of_effective_domain_and_inner_support
   constructor
   · exact hu_mem
   · intro z hz
-    have hz_eff : z ∈ effective_domain f := mem_effective_domain_of_mem_prox f hf_proper x hz
+    have hz_eff : z ∈ effective_domain f := proximal_point_mem_effective_domain f hf_proper x hz
     have hz_val :
         f z = (((f z).toReal : ℝ) : EReal) :=
       (EReal.coe_toReal (mem_effective_domain.mp hz_eff).ne (hf_proper.ne_bot z)).symm
@@ -367,7 +347,8 @@ lemma prox_eq_singleton_of_effective_domain_and_inner_support
       calc
         (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
             (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (z - u) +
-              (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := quadratic_translate_identity x u z
+              (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) :=
+                InnerProductSpace.half_norm_sub_sq_translate x u z
         _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - inner ℝ (x - u) (z - u) +
               (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := by
                 rw [hinner_base]
@@ -384,8 +365,6 @@ lemma prox_eq_singleton_of_effective_domain_and_inner_support
         nlinarith [hlower, hz_min_real]
       nlinarith
     exact sub_eq_zero.mp (norm_eq_zero.mp (eq_zero_of_pow_eq_zero hnorm_sq))
-
-
 
 -- Proof sketch: extract the `(ii) ↔ (iii)` part of Theorem 6.39 by specializing the Chapter 3
 -- owner theorem `is_subgradient_at_iff_forall_mem_effective_domain` to
@@ -446,7 +425,7 @@ theorem prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
   · intro hprox
     -- The forward direction is the support inequality bridge specialized to a singleton prox set.
     exact (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le f hf_proper x u).2
-      (prox_singleton_implies_effective_domain_and_inner_support f hf_proper hf_convex x u hprox)
+      (proximal_singleton_support f hf_proper hf_convex x u hprox)
   · intro hsub
     -- The reverse direction rebuilds the proximal singleton directly from the support inequality.
     rcases (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le f hf_proper x u).1
@@ -493,7 +472,7 @@ theorem prox_eq_singleton_tfae_strongDualSubdifferential_inner_le
         intro hfu
         have hbad : (((inner ℝ (x - u) (y0 - u) : ℝ) : EReal)) ≤ (⊥ : EReal) := by
           simpa [hfu, hf_proper.ne_bot y0] using hineq_all y0
-        simpa using hbad
+        simp at hbad
       have hu : u ∈ effective_domain f :=
         mem_effective_domain.mpr (lt_top_iff_ne_top.mpr hfu_top)
       exact (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le f hf_proper x u).2

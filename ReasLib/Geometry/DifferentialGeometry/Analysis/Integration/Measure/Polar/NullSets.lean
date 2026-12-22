@@ -125,7 +125,7 @@ private theorem measure_sdiff_iUnion_compact_smul_eq_zero [Nontrivial E]
           lintegral_indicator_one hA
         _ = 0 := hAzero
 
-private theorem measure_setOf_forall_smul_notMem_of_isCompact
+theorem IsCompact.measure_setOf_forall_smul_notMem
     {K : Set E} (hK : IsCompact K) :
     μ {x | x ∈ K ∧ ∀ t : ℝ, 1 < t → t • x ∉ K} = 0 := by
   classical
@@ -160,14 +160,10 @@ theorem IsSigmaCompact.measure_setOf_forall_smul_notMem {S : Set E} (hS : IsSigm
     μ {x | x ∈ S ∧ ∀ t : ℝ, 1 < t → t • x ∉ S} = 0 := by
   obtain ⟨K, hK, hKS⟩ := hS
   have hnull : μ (⋃ n : ℕ, {x | x ∈ K n ∧ ∀ t : ℝ, 1 < t → t • x ∉ K n}) = 0 :=
-    measure_iUnion_null fun n => measure_setOf_forall_smul_notMem_of_isCompact μ (hK n)
+    measure_iUnion_null fun n => IsCompact.measure_setOf_forall_smul_notMem μ (hK n)
   apply measure_mono_null ?_ hnull
   rintro x ⟨hx, hxt⟩
   obtain ⟨n, hxn⟩ := mem_iUnion.mp (hKS.symm ▸ hx)
   refine mem_iUnion.mpr ⟨n, hxn, ?_⟩
   intro t ht htx
   exact hxt t ht (hKS ▸ mem_iUnion.mpr ⟨n, htx⟩)
-
-theorem IsCompact.measure_setOf_forall_smul_notMem {K : Set E} (hK : IsCompact K) :
-    μ {x | x ∈ K ∧ ∀ t : ℝ, 1 < t → t • x ∉ K} = 0 :=
-  hK.isSigmaCompact.measure_setOf_forall_smul_notMem μ

@@ -7,9 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.ChartTransitionTransportCLM
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -35,26 +33,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma coeFn_finsetSum_chartL2
-    (α : M) {ι : Type*} (s : Finset ι)
-    (G : ι → Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    (((∑ a ∈ s, G a) : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-        EuclN → ℝ)
-      =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
-      fun y => ∑ a ∈ s, ((G a : EuclN → ℝ) y) := by
-  classical
-  induction s using Finset.induction with
-  | empty =>
-      simp only [Finset.sum_empty]
-      exact Lp.coeFn_zero _ _ _
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha]
-      refine (Lp.coeFn_add (G a) (∑ b ∈ t, G b)).trans ?_
-      filter_upwards [ih] with y hy
-      rw [Pi.add_apply, hy, Finset.sum_insert ha]
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma transportChartCenters_finite (α : M) :
@@ -323,21 +301,17 @@ private lemma tensorL2ChartComponentCutoff_smooth_eq_transport_sum
                 transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x *
                   tensorChartComponentPou (I := I) (M := M) g r s S β Q.1 Q.2 x)
               y := by
-    refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
+    refine MeasureTheory.Lp.coeFn_fun_finsetSum_of_aeEq
       (transportChartCenters (I := I) (M := M) α)
       (fun β => ∑ Q : TensorCompIdx (E := E) r s,
         chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
           (tensorL2ChartComponent (I := I) (M := M) g r s
-            (S : TensorL2 r s g) β Q))).trans ?_
-    refine finsetSum_ae_eq (I := I) (M := M) α
-      (transportChartCenters (I := I) (M := M) α) (fun β _ => ?_)
-    refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
+            (S : TensorL2 r s g) β Q)) (fun β _ => ?_)
+    refine MeasureTheory.Lp.coeFn_fun_finsetSum_of_aeEq
       (Finset.univ : Finset (TensorCompIdx (E := E) r s))
       (fun Q => chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
         (tensorL2ChartComponent (I := I) (M := M) g r s
-          (S : TensorL2 r s g) β Q))).trans ?_
-    refine finsetSum_ae_eq (I := I) (M := M) α
-      (Finset.univ : Finset (TensorCompIdx (E := E) r s)) (fun Q _ => ?_)
+          (S : TensorL2 r s g) β Q)) (fun Q _ => ?_)
     exact chartTransitionTransportCLM_coeFn_smooth
       (I := I) (M := M) g r s β α S P₀ Q
   have h_pointwise :
@@ -430,14 +404,12 @@ theorem tensorL2ChartComponentCutoff_ae_eq_pou_transport_sum
   classical
   rw [tensorL2ChartComponentCutoff_eq_pou_transport_sum
     (I := I) (M := M) g r s u α P₀]
-  refine (coeFn_finsetSum_chartL2 (I := I) (M := M) α
+  refine MeasureTheory.Lp.coeFn_fun_finsetSum_of_aeEq
     (transportChartCenters (I := I) (M := M) α)
     (fun β => ∑ Q : TensorCompIdx (E := E) r s,
       chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
-        (tensorL2ChartComponent (I := I) (M := M) g r s u β Q))).trans ?_
-  refine finsetSum_ae_eq (I := I) (M := M) α
-    (transportChartCenters (I := I) (M := M) α) (fun β _ => ?_)
-  exact coeFn_finsetSum_chartL2 (I := I) (M := M) α
+        (tensorL2ChartComponent (I := I) (M := M) g r s u β Q)) (fun β _ => ?_)
+  exact Lp.coeFn_fun_finsetSum
     (Finset.univ : Finset (TensorCompIdx (E := E) r s))
     (fun Q => chartTransitionTransportCLM (I := I) (M := M) r s β α P₀ Q
       (tensorL2ChartComponent (I := I) (M := M) g r s u β Q))

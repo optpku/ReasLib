@@ -28,7 +28,7 @@ variable {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
   [IsManifold I ∞ M] [IsManifold J ∞ N]
 
 omit [FiniteDimensional ℝ E] in
-private theorem smooth_frame_section
+protected theorem Internal.smooth_frame_section
     (e : Trivialization E (Bundle.TotalSpace.proj : TangentBundle I M → M))
     [MemTrivializationAtlas e] {U : Set M} (hU : U ⊆ e.baseSet)
     {g : M → E} (hg : ContMDiffOn I 𝓘(ℝ, E) ∞ g U) :
@@ -63,7 +63,7 @@ private theorem exists_local_horizontal_lift
   have hA : ContMDiffOn I 𝓘(ℝ, E →L[ℝ] E') ∞ A U := by
     apply contMDiffOn_clm_apply_iff.mpr
     intro v
-    have hs := smooth_frame_section e (U := U) Set.inter_subset_left
+    have hs := Internal.smooth_frame_section e (U := U) Set.inter_subset_left
       (contMDiffOn_const (c := v))
     have hd := (hf.contMDiff_tangentMap (m := ∞) (by simp)).comp_contMDiffOn hs
     have hc := (e'.contMDiffOn (IB := J) (n := ∞)).comp hd
@@ -93,9 +93,9 @@ private theorem exists_local_horizontal_lift
     intro v
     apply contMDiffOn_clm_apply_iff.mpr
     intro w x hx
-    have hv := smooth_frame_section e (U := U) Set.inter_subset_left
+    have hv := Internal.smooth_frame_section e (U := U) Set.inter_subset_left
       (contMDiffOn_const (c := v))
-    have hw := smooth_frame_section e (U := U) Set.inter_subset_left
+    have hw := Internal.smooth_frame_section e (U := U) Set.inter_subset_left
       (contMDiffOn_const (c := w))
     have h1 := ContMDiffWithinAt.clm_bundle_apply (b := id)
       (E₁ := TangentSpace I) (E₂ := fun x ↦ TangentSpace I x →L[ℝ] ℝ)
@@ -120,7 +120,7 @@ private theorem exists_local_horizontal_lift
     exact (contMDiff_snd.comp_contMDiffOn hc).congr (fun x hx ↦
       e'.continuousLinearMapAt_apply_of_mem ℝ (hVU hx).2 _)
   refine ⟨V, hV, (fun x ↦ e.symmL ℝ x (R x (z x))),
-    smooth_frame_section e (fun x hx ↦ (hVU hx).1) (hR.clm_apply hz), ?_, ?_⟩
+    Internal.smooth_frame_section e (fun x hx ↦ (hVU hx).1) (hR.clm_apply hz), ?_, ?_⟩
   · intro x hx
     apply (e'.continuousLinearEquivAt ℝ (f x) (hVU hx).2).injective
     simpa only [A, z, ContinuousLinearMap.comp_apply,

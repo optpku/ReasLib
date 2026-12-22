@@ -23,13 +23,13 @@ section MetricLine
 
 variable {X : Type*} [MetricSpace X]
 
-private theorem positive_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
+protected theorem Internal.positive_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
     Isometry (fun t : ℝ≥0 => γ t) := by
   apply Isometry.of_dist_eq
   intro s t
   exact hγ.dist_eq s t
 
-private theorem negative_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
+protected theorem Internal.negative_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
     Isometry (fun t : ℝ≥0 => γ (-(t : ℝ))) := by
   apply Isometry.of_dist_eq
   intro s t
@@ -39,8 +39,8 @@ private theorem negative_ray_isometry {γ : ℝ → X} (hγ : Isometry γ) :
 theorem opposite_busemann_sum_nonpos {γ : ℝ → X} (hγ : Isometry γ) (x : X) :
     busemann (fun t : ℝ≥0 => γ t) x +
       busemann (fun t : ℝ≥0 => γ (-(t : ℝ))) x ≤ 0 := by
-  have hp := positive_ray_isometry hγ
-  have hn := negative_ray_isometry hγ
+  have hp := Internal.positive_ray_isometry hγ
+  have hn := Internal.negative_ray_isometry hγ
   have hlim := (tendsto_busemannApprox hp x).add (tendsto_busemannApprox hn x)
   apply le_of_tendsto hlim
   apply Eventually.of_forall
@@ -62,27 +62,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-private theorem laplacian_add_at_smooth (g : SmoothRiemannianMetric I M)
-    {f h : M → ℝ} {x : M}
-    (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x)
-    (hh : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ h x) :
-    laplacian (I := I) (LeviCivita (I := I) g) g (fun y => f y + h y) x =
-      laplacian (I := I) (LeviCivita (I := I) g) g f x +
-        laplacian (I := I) (LeviCivita (I := I) g) g h x := by
-  have hnear : ∀ᶠ y in 𝓝 x, MDifferentiableAt I 𝓘(ℝ, ℝ) h y := by
-    have h1 : ∀ᶠ y in 𝓝 x, ContMDiffAt I 𝓘(ℝ, ℝ) 1 h y :=
-      (contMDiffAt_iff_contMDiffAt_nhds (by decide)).mp (hh.of_le (by simp))
-    exact h1.mono fun _ hy => hy.mdifferentiableAt (by simp)
-  have hneg := laplacian_smul_at (I := I) (LeviCivita (I := I) g) g (-1 : ℝ)
-    hnear ((gradientFun_contMDiffAt (I := I) g hh).mdifferentiableAt (by simp))
-  have heq : (-1 : ℝ) • h = fun y => -h y := by
-    funext y
-    simp only [Pi.smul_apply, smul_eq_mul, neg_one_mul]
-  rw [heq, neg_one_mul] at hneg
-  have hsub := laplacian_sub_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hf hh.neg
-  rw [hneg] at hsub
-  simpa only [sub_neg_eq_add] using hsub
 
 end LocalCalculus
 
@@ -108,8 +87,8 @@ theorem opposite_busemann_sum_eq_zero
       busemann (fun t : ℝ≥0 => γ (-(t : ℝ))) x = 0 := by
   let cp : ℝ≥0 → M := fun t => γ t
   let cn : ℝ≥0 → M := fun t => γ (-(t : ℝ))
-  have hp : Isometry cp := positive_ray_isometry hγ
-  have hn : Isometry cn := negative_ray_isometry hγ
+  have hp : Isometry cp := Internal.positive_ray_isometry hγ
+  have hn : Isometry cn := Internal.negative_ray_isometry hγ
   let w : M → ℝ := fun y => busemann cp y + busemann cn y
   have hw : Continuous w := (lipschitzWith_busemann hp).continuous.add
     (lipschitzWith_busemann hn).continuous
@@ -138,7 +117,7 @@ theorem opposite_busemann_sum_eq_zero
     · change φp y + φn y = busemann cp y + busemann cn y
       rw [hcp, hcn]
     · exact Eventually.of_forall fun z => add_le_add (hbp z) (hbn z)
-    · rw [laplacian_add_at_smooth (I := I) g hpa hna]
+    · rw [Internal.laplacian_add_of_contMDiffAt (I := I) g hpa hna]
       linarith
   have heq := eq_of_smooth_lower_support_at_global_max (I := I) g w hw hsupport (γ 0) hmax x
   exact heq.trans hzero

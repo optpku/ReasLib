@@ -84,7 +84,7 @@ lemma negativeLogBarrierPairingRange_eq_insertBotImage
       have hinner' : inner ℝ y x = x * y := by
         rfl
       have hinner : inner ℝ y x = y * x := by
-        simpa [mul_comm] using hinner'
+        simp [mul_comm]
       calc
         x * y + Real.log x = y * x - -Real.log x := by ring
         _ = inner ℝ y x - -Real.log x := by rw [hinner]
@@ -98,7 +98,7 @@ lemma negativeLogBarrierPairingRange_eq_insertBotImage
       have hzero : ¬ 0 < (0 : ℝ) := by
         exact lt_irrefl 0
       -- The point `x = 0` already realizes the `⊥` contribution.
-      simp [negative_log_barrier, hzero, InnerProductSpace.toDualMap_apply_apply]
+      simp [negative_log_barrier, InnerProductSpace.toDualMap_apply_apply]
     · rcases hz with ⟨x, hx, rfl⟩
       refine ⟨x, ?_⟩
       -- A positive-ray point already appears in the original range with the same value.
@@ -109,7 +109,7 @@ lemma negativeLogBarrierPairingRange_eq_insertBotImage
       have hinner' : inner ℝ y x = x * y := by
         rfl
       have hinner : inner ℝ y x = y * x := by
-        simpa [mul_comm] using hinner'
+        simp [mul_comm]
       calc
         inner ℝ y x - -Real.log x = y * x + Real.log x := by
           rw [hinner]

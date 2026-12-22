@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.MeasureTheory.Function.LpSeminorm.Affine
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.ArzelaAscoli
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -20,19 +19,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma measurePreserving_constSub_E (z : E) :
-    MeasurePreserving (fun t : E => z - t) volume volume := by
-  have h_neg : MeasurePreserving (fun t : E => -t) volume volume :=
-    Measure.measurePreserving_neg volume
-  have h_addL : MeasurePreserving (fun t : E => z + t) volume volume :=
-    measurePreserving_add_left volume z
-  have heq : (fun t : E => z - t) = (fun t : E => z + (-t)) := by
-    funext t; rw [sub_eq_add_neg]
-  rw [heq]
-  exact h_addL.comp h_neg
-
-omit [NeZero d] in
-@[deprecated_arg hf _hf (since := "2026-12-15")]
 lemma eLpNorm_translate_eq
     {p : ℝ≥0∞} {f : E → ℝ}
     (_hf : AEStronglyMeasurable f volume) (h : E) :
@@ -395,8 +381,6 @@ theorem eLpNorm_convolution_sub_le_of_ae_translation_bound
   rw [show pr * (1 / pr) = 1 by field_simp, ENNReal.rpow_one]
 
 omit [NeZero d] in
-@[deprecated_arg hp_one _hp_one (since := "2026-12-15"),
-  deprecated_arg hp_top _hp_top (since := "2026-12-15")]
 theorem tendsto_lp_of_tendstoUniformlyOn_compact
     {p : ℝ≥0∞} (_hp_one : 1 ≤ p) (_hp_top : p ≠ ∞)
     {K : Set E} (hK_compact : IsCompact K)

@@ -201,11 +201,6 @@ theorem step (A : ModifiedRun n f) (k : ℕ) :
       A.x (k + 1) = A.x k + A.α k • A.d k :=
   ⟨A.hessianAt k, A.corrected_posDef k, A.linearSystem k, A.exactLineSearch k, A.update k⟩
 
-/-- The update rule identifies `x (k + 1)` with the line-search step `x k + α k • d k`. -/
-theorem nextIterate_eq_add_direction (A : ModifiedRun n f) (k : ℕ) :
-    A.x (k + 1) = A.x k + A.α k • A.d k :=
-  A.update k
-
 end ModifiedRun
 
 end Newton

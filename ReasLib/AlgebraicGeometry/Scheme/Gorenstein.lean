@@ -34,9 +34,7 @@ class Gorenstein (X : Scheme.{u}) : Prop where
 
 namespace Gorenstein
 
-/-- A Gorenstein scheme carries its canonical locally Noetherian instance. -/
-instance instIsLocallyNoetherian (X : Scheme.{u}) [h : Gorenstein X] :
-    IsLocallyNoetherian X := h.isLocallyNoetherian
+attribute [instance] AlgebraicGeometry.Scheme.Gorenstein.isLocallyNoetherian
 
 end Gorenstein
 

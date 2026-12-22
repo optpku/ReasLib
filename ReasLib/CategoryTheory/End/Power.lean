@@ -130,7 +130,7 @@ noncomputable abbrev kernelStep [HasKernels C] {M : C} (f : End M) (n : ℕ) :
 theorem kernelStep_comp_ι [HasKernels C] {M : C} (f : End M) (n : ℕ) :
     kernelStep f n ≫ kernel.ι (f ^ (n + 1)).asHom =
       kernel.ι (f ^ (n + 2)).asHom ≫ f.asHom := by
-  simp [kernelStep, Limits.ker, stepSquare, arrowStage, Arrow.hom, Arrow.mk]
+  simp [kernelStep, Limits.ker, stepSquare, Arrow.hom, Arrow.mk]
 
 /-- The inverse system of kernels of successive positive powers of an endomorphism. -/
 @[stacks 0H3D "endomorphism power kernel system"]
@@ -147,7 +147,8 @@ theorem kernelSystem_obj [HasKernels C] {M : C} (f : End M) (n : ℕ) :
 theorem kernelSystem_stepMap [HasKernels C] {M : C} (f : End M) (n : ℕ) :
     (kernelSystem f).stepMap n = kernelStep f n := by
   change (Limits.ker C).map ((arrowSystem f).stepMap n) = kernelStep f n
-  rw [arrowSystem_stepMap] <;> rfl
+  rw [arrowSystem_stepMap]
+  rfl
 
 /-- The canonical map from the kernel of `f^(n+1)` to the kernel of `f^(n+2)`. -/
 @[stacks 0H3D "endomorphism power kernel raising map"]
@@ -159,7 +160,7 @@ noncomputable abbrev kernelRaise [HasKernels C] {M : C} (f : End M) (n : ℕ) :
 @[simp, reassoc, stacks 0H3D "endomorphism power kernel raising factorization"]
 theorem kernelRaise_comp_ι [HasKernels C] {M : C} (f : End M) (n : ℕ) :
     kernelRaise f n ≫ kernel.ι (f ^ (n + 2)).asHom = kernel.ι (f ^ (n + 1)).asHom := by
-  simp [kernelRaise, Limits.ker, raiseSquare, arrowStage, Arrow.hom, Arrow.mk]
+  simp [kernelRaise, Limits.ker, raiseSquare, Arrow.hom, Arrow.mk]
 
 /-- The direct system of kernels of successive positive powers of an endomorphism. -/
 @[stacks 0H3D "endomorphism power kernel direct system"]
@@ -177,7 +178,8 @@ theorem kernelDirectSystem_map_succ [HasKernels C] {M : C} (f : End M) (n : ℕ)
     (kernelDirectSystem f).map (homOfLE (Nat.le_succ n)) = kernelRaise f n := by
   change (Limits.ker C).map ((arrowDirectSystem f).map (homOfLE (Nat.le_succ n))) =
     kernelRaise f n
-  rw [arrowDirectSystem_map_succ] <;> rfl
+  rw [arrowDirectSystem_map_succ]
+  rfl
 
 /-- The quotient stage associated to the `(n+1)`st power of an endomorphism. -/
 @[stacks 0H3D "endomorphism power quotient stage"]
@@ -205,7 +207,7 @@ noncomputable abbrev quotientStep [HasCokernels C] {M : C} (f : End M) (n : ℕ)
 @[simp, reassoc, stacks 0H3D "endomorphism power quotient transition factorization"]
 theorem quotientStep_comp_π [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
     cokernel.π (f ^ (n + 2)).asHom ≫ quotientStep f n = cokernel.π (f ^ (n + 1)).asHom := by
-  simp [quotientStep, Limits.coker, stepSquare, arrowStage, Arrow.hom, Arrow.mk]
+  simp [quotientStep, Limits.coker, stepSquare, Arrow.hom, Arrow.mk]
 
 /-- The forward quotient map induced by one further multiplication by `f`. -/
 @[stacks 0H3D "endomorphism power quotient raising zero relation"]
@@ -225,7 +227,7 @@ noncomputable def quotientRaise [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
 theorem quotientProjection_comp_raise [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
     cokernel.π (f ^ (n + 1)).asHom ≫ quotientRaise f n =
       f.asHom ≫ cokernel.π (f ^ (n + 2)).asHom := by
-  simp [quotientRaise, Limits.coker, raiseSquare, arrowStage, Arrow.hom, Arrow.mk]
+  simp [quotientRaise, Limits.coker, raiseSquare, Arrow.hom, Arrow.mk]
 
 /-- The square expressing that an endomorphism commutes with each of its powers. -/
 @[stacks 0H3D "endomorphism power action square"]
@@ -254,7 +256,7 @@ noncomputable abbrev quotientAction [HasCokernels C] {M : C} (f : End M) (n : �
 theorem quotientProjection_comp_action [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
     cokernel.π (f ^ (n + 1)).asHom ≫ quotientAction f n =
       f.asHom ≫ cokernel.π (f ^ (n + 1)).asHom := by
-  simp [quotientAction, Limits.coker, quotientActionSquare, arrowStage, Arrow.hom, Arrow.mk]
+  simp [quotientAction, Limits.coker, quotientActionSquare, Arrow.hom, Arrow.mk]
 
 /-- Raising and then lowering a quotient stage is the induced action of `f`. -/
 @[reassoc, stacks 0H3D "endomorphism power quotient raise-lower action"]
@@ -287,7 +289,8 @@ theorem quotientSystem_obj [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
 theorem quotientSystem_stepMap [HasCokernels C] {M : C} (f : End M) (n : ℕ) :
     (quotientSystem f).stepMap n = quotientStep f n := by
   change (Limits.coker C).map ((arrowSystem f).stepMap n) = quotientStep f n
-  rw [arrowSystem_stepMap] <;> rfl
+  rw [arrowSystem_stepMap]
+  rfl
 
 /-- The direct system of successive power quotients and the raising maps. -/
 @[stacks 0H3D "endomorphism power quotient direct system"]
@@ -305,7 +308,8 @@ theorem quotientDirectSystem_map_succ [HasCokernels C] {M : C} (f : End M) (n : 
     (quotientDirectSystem f).map (homOfLE (Nat.le_succ n)) = quotientRaise f n := by
   change (Limits.coker C).map ((arrowDirectSystem f).map (homOfLE (Nat.le_succ n))) =
     quotientRaise f n
-  rw [arrowDirectSystem_map_succ] <;> rfl
+  rw [arrowDirectSystem_map_succ]
+  rfl
 
 /-- The short complex formed by the power endomorphism and its cokernel projection. -/
 @[stacks 0H3D "endomorphism power quotient row"]

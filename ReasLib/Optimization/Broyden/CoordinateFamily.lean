@@ -34,25 +34,17 @@ variable {n : ℕ}
 local notation "Point" => EuclideanSpace ℝ (Fin n)
 local notation "MatrixN" => Matrix (Fin n) (Fin n) ℝ
 
-/-- Chapter05 Definition 5.2-extra-1: on the source denominator domain
-`dotProduct s y ≠ 0` and `dotProduct y (H.mulVec y) ≠ 0`, the inverse-Hessian Broyden class
-update is the weighted combination
-`(1 - φ) • dfpInverseUpdate H s y + φ • bfgsInverseUpdate H s y`. When `0 ≤ φ ≤ 1`, this is
-the Broyden convex class. -/
-def broydenClassInverseUpdate (H : MatrixN) (s y : Point) (φ : ℝ) : MatrixN :=
-  dsimp% only [Broyden.inverseUpdate] (Broyden.inverseUpdate H s y φ)
-
 /-- The Broyden class can be written as `dfpInverseUpdate H s y + φ • v vᵀ`. -/
 theorem broydenClassInverseUpdate_eq_dfpInverseUpdate_add
     (H : MatrixN) (hH : Matrix.IsSymm H) (s y : Point) (φ : ℝ) (hsy : dotProduct s y ≠ 0)
     (hyHy : 0 < dotProduct y (H.mulVec y)) :
-    broydenClassInverseUpdate H s y φ =
+    Broyden.inverseUpdate H s y φ =
       dfpInverseUpdate H s y
         + φ • Matrix.vecMulVec
             (broydenClassDirection H s y)
             (broydenClassDirection H s y) := by
   -- Rewrite the BFGS summand through the imported `dfp + v vᵀ` bridge.
-  rw [broydenClassInverseUpdate,
+  rw [Broyden.inverseUpdate,
     bfgsInverseUpdate_eq_dfpInverseUpdate_add_broydenClassDirection H hH s y hsy hyHy]
   -- Collect the two `dfpInverseUpdate` coefficients and the remaining rank-one term.
   ext i j
@@ -63,7 +55,7 @@ theorem broydenClassInverseUpdate_eq_dfpInverseUpdate_add
 theorem broydenClassInverseUpdate_eq_bfgsInverseUpdate_add
     (H : MatrixN) (hH : Matrix.IsSymm H) (s y : Point) (φ : ℝ) (hsy : dotProduct s y ≠ 0)
     (hyHy : 0 < dotProduct y (H.mulVec y)) :
-    broydenClassInverseUpdate H s y φ =
+    Broyden.inverseUpdate H s y φ =
       bfgsInverseUpdate H s y
         + (φ - 1) •
             Matrix.vecMulVec
@@ -82,7 +74,7 @@ theorem broydenClassInverseUpdate_eq_bfgsInverseUpdate_add
 theorem broydenClassInverseUpdate_eq_explicit
     (H : MatrixN) (hH : Matrix.IsSymm H) (s y : Point) (φ : ℝ) (hsy : dotProduct s y ≠ 0)
     (hyHy : 0 < dotProduct y (H.mulVec y)) :
-    broydenClassInverseUpdate H s y φ =
+    Broyden.inverseUpdate H s y φ =
       H
         + (dotProduct s y)⁻¹ • Matrix.vecMulVec s s
         - (dotProduct y (H.mulVec y))⁻¹ • Matrix.vecMulVec (H.mulVec y) (H.mulVec y)
@@ -91,15 +83,6 @@ theorem broydenClassInverseUpdate_eq_explicit
             (broydenClassDirection H s y) := by
   -- Expand the DFP base update and keep the Broyden rank-one correction unchanged.
   rw [broydenClassInverseUpdate_eq_dfpInverseUpdate_add H hH s y φ hsy hyHy, dfpInverseUpdate]
-
-/-- Helper for Chapter05 Definition 5.2-extra-1: the DFP inverse update satisfies the inverse
-secant equation whenever its two source denominators are nonzero. -/
-theorem dfpInverseUpdate_mulVec
-    (H : MatrixN) (s y : Point) (hsy : dotProduct s y ≠ 0)
-    (hyHy : dotProduct y (H.mulVec y) ≠ 0) :
-    (dfpInverseUpdate H s y).mulVec y = s :=
-  satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp
-    (dfpInverseUpdate_satisfiesQuasiNewtonEquation H s y hsy hyHy)
 
 /-- Helper for Chapter05 Definition 5.2-extra-1: the symmetrized outer-product sum
 `u vᵀ + v uᵀ` is symmetric. -/
@@ -117,12 +100,6 @@ theorem outerSelf_isSymm (u : Point) :
   rw [Matrix.IsSymm.ext_iff]
   intro i j
   simp [Matrix.vecMulVec_apply, mul_comm]
-
-/-- For symmetric `H`, the inverse-Hessian Broyden class update is symmetric for every `φ`. -/
-theorem broydenClassInverseUpdate_isSymm
-    {H : MatrixN} (hH : Matrix.IsSymm H) (s y : Point) (φ : ℝ) :
-    Matrix.IsSymm (broydenClassInverseUpdate H s y φ) :=
-  Broyden.inverseUpdate_isSymm hH s y φ
 
 /-- A nonzero curvature pairing `dotProduct s y` forces the secant vector `y` to be nonzero. -/
 theorem right_ne_zero_of_dotProduct_ne_zero {s y : Point} (hsy : dotProduct s y ≠ 0) :
@@ -201,19 +178,12 @@ theorem dfpInverseUpdate_dotProduct_mulVec_eq_completedSquare
           rw [hRhs]
           ring_nf
 
-/-- Helper for Chapter05 Definition 5.2-extra-1: positive definiteness of `H` and positive
-curvature imply positive definiteness of the DFP inverse update. -/
-theorem dfpInverseUpdate_posDef_of_posDef_of_curvature_local
-    (H : MatrixN) (hH : H.PosDef) (s y : Point) (hcurv : 0 < dotProduct s y) :
-    (dfpInverseUpdate H s y).PosDef :=
-  dfpInverseUpdate_posDef_of_posDef_of_curvature H hH s y hcurv
-
 /-- If `H` is positive definite, the curvature condition holds, and `φ ∈ [0, 1]`, then the
 Broyden convex class update is positive definite. -/
 theorem broydenClassInverseUpdate_posDef
     (H : MatrixN) (hH : H.PosDef) (s y : Point) (φ : ℝ)
     (hφ : 0 ≤ φ ∧ φ ≤ 1) (hcurv : 0 < dotProduct s y) :
-    (broydenClassInverseUpdate H s y φ).PosDef :=
+    (Broyden.inverseUpdate H s y φ).PosDef :=
   broydenClassInverseUpdate_posDef_of_nonnegativeParameter H hH s y φ hφ.1 hcurv
 
 /-- The Broyden class satisfies the inverse-form quasi-Newton equation
@@ -221,6 +191,6 @@ theorem broydenClassInverseUpdate_posDef
 theorem broydenClassInverseUpdate_mulVec
     (H : MatrixN) (s y : Point) (φ : ℝ)
     (hsy : dotProduct s y ≠ 0) (hyHy : dotProduct y (H.mulVec y) ≠ 0) :
-    (broydenClassInverseUpdate H s y φ).mulVec y = s :=
+    (Broyden.inverseUpdate H s y φ).mulVec y = s :=
   satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mp
     (Broyden.inverseUpdate_satisfiesSecant H s y φ hsy hyHy)

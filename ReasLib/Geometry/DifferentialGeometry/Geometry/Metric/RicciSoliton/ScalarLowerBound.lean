@@ -298,7 +298,7 @@ private theorem exists_log_one_add_sq_distance_base_support
         simp only [branchRadius, energy, branchEnergy]
         rw [Real.sq_sqrt]
         · ring
-        · exact gInner_self_nonneg (I := I) g O _
+        · exact metric_inner_self_nonneg (I := I) g O _
       rwa [hradiusSq] at hs
     apply Real.log_le_log (by positivity)
     change 1 + (riemannianEDist I O y).toReal ^ 2 ≤ 1 + 2 * energy y
@@ -336,7 +336,7 @@ private theorem exists_log_one_add_sq_distance_base_support
     rw [hphi_value]
     exact le_trans (Real.log_nonneg (by norm_num)) hy
   have hgrad_zero : gradientFun (I := I) g phi O = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hlocalMin
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hlocalMin
       (hphiO.mdifferentiableAt (by simp))
   refine ⟨phi, hphiO, ?_, hupper, hphi_eventually, hgrad_phi, ?_, ?_⟩
   · change phi O = Real.log
@@ -422,7 +422,7 @@ private theorem exists_local_soliton_control
           ((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2 := by
       dsimp only [q]
       nlinarith
-    have hinner := gInner_self_nonneg (I := I) g y v
+    have hinner := metric_inner_self_nonneg (I := I) g y v
     have hmul := mul_le_mul_of_nonneg_right hcoef hinner
     apply le_trans _ hlocal
     calc
@@ -489,7 +489,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
           g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
         exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector t
       _ = ell ^ 2 := (Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
+        (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
   have hderiv : ∀ t ∈ Set.Ioo (0 : Real) tail.conjugateScale,
       HasDerivAt z
           (-Matrix.trace ((curveShape (I := I) g γ V t) ^ 2)) t ∧
@@ -527,7 +527,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
           ht.1.ne' (hperp i)
     have hLI : LinearIndependent Real fun i => V i t := by
       simpa only [γ, V] using
-        intrinsicJacobi_linearIndependent_of_not_conj
+        Riemannian.Exponential.linearIndependent_intrinsicJacobi_of_not_isConjVec
           (I := I) g hEnorm tail.splitPoint tail.endpointVector v hv ht.1.ne'
             (tail.no_conjugate t ht)
     have hW : ∀ i j, jacobiWronskian (I := I) g γ (V i) (V j) t = 0 := by
@@ -1195,49 +1195,6 @@ private theorem cutoff_scalar_bound
     nlinarith
   exact hlocal.trans hcut
 
-open _root_.DifferentialGeometry.Tensor0SBundle
-  (MetricFiberData MetricInverseInBasis TangentMetricData
-  diagonalInvMetric identityInvMetric tangentMetricData)
-
-omit [NeZero (Module.finrank Real E)] [T2Space M] [I.Boundaryless]
-  [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem exists_metric_onFrame
-    (g : SmoothRiemannianMetric I M) (x : M) :
-    ∃ b : Module.Basis (Fin (Module.finrank Real (TangentSpace I x))) Real
-        (TangentSpace I x),
-      ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0 := by
-  classical
-  let D := (tangentMetricData (I := I) g x).metric
-  let : InnerProductSpace.Core Real (TangentSpace I x) := D.toCore
-  let : NormedAddCommGroup (TangentSpace I x) :=
-    @InnerProductSpace.Core.toNormedAddCommGroup Real (TangentSpace I x) _ _ _ D.toCore
-  let : InnerProductSpace Real (TangentSpace I x) :=
-    @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  let ob := stdOrthonormalBasis Real (TangentSpace I x)
-  refine ⟨ob.toBasis, ?_⟩
-  intro i j
-  have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
-    MetricFiberData.toCore_inner D (ob i) (ob j)
-  change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
-    (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
-  change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← hinner]
-  exact ob.inner_eq_ite i j
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [T2Space M]
-  [I.Boundaryless] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem metric_onFrame_inv
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (hON : ∀ i j,
-      g.inner x (basis i) (basis j) = if i = j then (1 : Real) else 0) :
-    MetricInverseInBasis (I := I) g x basis
-      (identityInvMetric (Idx := Idx)) := by
-  intro i j
-  constructor <;> simp [identityInvMetric, diagonalInvMetric, hON]
-
 omit [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
 private theorem scalar_sq_div_rank_le_ricci_normSq
@@ -1247,12 +1204,12 @@ private theorem scalar_sq_div_rank_le_ricci_normSq
       Tensor0SBundle.normSq0S (I := I) g x 2
         (metricRicciAt (I := I) (M := M) g x) := by
   classical
-  obtain ⟨basis, hON⟩ := exists_metric_onFrame (I := I) g x
+  obtain ⟨basis, hON⟩ := Tensor0SBundle.exists_orthonormal_basis (I := I) g x
   have h := metricTracePair0SAt_sq_le_card_mul_normSq0S
     (I := I) g basis
-      (identityInvMetric
+      (Tensor0SBundle.identityInvMetric
         (Idx := Fin (Module.finrank Real (TangentSpace I x))))
-      (metric_onFrame_inv (I := I) g basis hON)
+      (Tensor0SBundle.metricInverseInBasis_of_orthonormal (I := I) g basis hON)
       (metricRicciAt (I := I) (M := M) g x)
   rw [show Module.finrank Real (TangentSpace I x) =
     Module.finrank Real E from rfl] at h
@@ -1368,7 +1325,7 @@ private theorem weighted_scalar_cutoff_estimate
       (I := I) (LeviCivita (I := I) g) g hmetric
         hmin hv_mdiff hv_eventually hgrad_v
   have hgrad_v_zero : gradientFun (I := I) g v x = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g hmin hv_mdiff
+    gradientFun_eq_zero_of_isLocalMin (I := I) g hmin hv_mdiff
   have houter_diff : Differentiable Real outer :=
     fun t => (squared_cutoff_hasDerivAt T t).differentiableAt
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by

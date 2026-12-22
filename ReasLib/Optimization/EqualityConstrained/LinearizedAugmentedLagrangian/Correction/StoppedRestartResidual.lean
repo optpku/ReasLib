@@ -190,14 +190,6 @@ theorem stoppedReturnedResidual_eq_selected
     StoppedSafeguardedRestart.returnedMultiplier_apply]
   rfl
 
-/-- For a finite extended natural number, extraction with a default agrees with
-extraction using the proof of finiteness. -/
-private lemma stoppedUntopD_eq_untop (a : ℕ∞) (d : ℕ) (ha : a ≠ ⊤) :
-    a.untopD d = a.untop ha := by
-  cases a using ENat.recTopCoe with
-  | top => exact False.elim (ha rfl)
-  | coe k => rfl
-
 /-- A finite first-accepted index lies in its success event. -/
 theorem stoppedSelected_mem_success
     (restart : StoppedSafeguardedRestart (h := h) (oracle := oracle) (ℙ := ℙ)
@@ -207,7 +199,7 @@ theorem stoppedSelected_mem_success
     ω ∈ successEvent restart ((firstAccepted restart ω).untopD 0) := by
   have hindex : (firstAccepted restart ω).untopD 0 =
       (firstAccepted restart ω).untop htermination := by
-    exact stoppedUntopD_eq_untop _ 0 htermination
+    exact ENat.untopD_eq_untop _ 0 htermination
   rw [hindex]
   have hcompletion := firstAccepted_completion restart ω htermination
   rw [completionIndicator_eq_true] at hcompletion

@@ -25,7 +25,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ E3 = 3) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private theorem end_neck_raw_metric_eq_reference
     (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)

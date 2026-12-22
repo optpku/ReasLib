@@ -34,7 +34,6 @@ noncomputable section
 
 /- Private implementation visibility justification: public comparison maps use private
 cochain and germ constructions without exporting an implementation interface. -/
-set_option backward.privateInPublic true
 
 universe u
 
@@ -47,7 +46,7 @@ private abbrev sectionsSheafification (T : Scheme.{u}) :
     HasSheafify T.smallEtaleTopology AddCommGrpCat.{u + 1} :=
   (@instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover
           T.Etale inferInstance T.smallEtaleTopology AddCommGrpCat.{u + 1} inferInstance
-          (fun P U cover ↦ inferInstance) (fun U ↦ inferInstance)
+          (fun _ _ _ ↦ inferInstance) (fun _ ↦ inferInstance)
           _ _ inferInstance inferInstance
           (fun U ↦ @PreservesFilteredColimitsOfSize.preserves_filtered_colimits _ _ _ _
             (CategoryTheory.forget AddCommGrpCat.{u + 1})
@@ -55,7 +54,7 @@ private abbrev sectionsSheafification (T : Scheme.{u}) :
             (T.smallEtaleTopology.Cover U)ᵒᵖ inferInstance
             (@isFiltered_op_of_isCofiltered (T.smallEtaleTopology.Cover U) inferInstance
               (isCofiltered_of_semilatticeInf_nonempty (T.smallEtaleTopology.Cover U)))) inferInstance
-          (fun {U} cover ↦ inferInstance) inferInstance inferInstance (fun U ↦ inferInstance))
+          (fun {_} _ ↦ inferInstance) inferInstance inferInstance (fun _ ↦ inferInstance))
 
 /-- Abelian étale sheaves form an abelian category via left-exact sheafification. -/
 private abbrev sectionsAbelian (T : Scheme.{u}) :

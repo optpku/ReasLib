@@ -1129,7 +1129,7 @@ theorem hamilton_limit_is_solution
     (I := I) co.gInf J hJ hjoint
   have hrm04Cont := DifferentialGeometry.PDE.RicciFlow.rm04Cont_of_joint
     (I := I) co.gInf J hJ hjoint
-  apply DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_regularity
+  apply DifferentialGeometry.PDE.RicciFlow.isSolutionOn_of_reg
     (I := I) co.gInf hsmooth hpde hscalarCont hscalarTime
   · simpa only [hcarrier] using hricciCont
   · simpa only [hcarrier] using hrm04Cont
@@ -1975,7 +1975,6 @@ theorem exists_hamilton_vol
     with_unfolding_all
       exact hkB
 
-
 structure HamiltonSourceLink
     {g0 : SmoothRiemannianMetric I M}
     (P : HamiltonFiniteTimeFlow (I := I) (M := M) g0)
@@ -2083,8 +2082,6 @@ noncomputable def hamiltonSourceLink
       DifferentialGeometry.PDE.RicciFlow.parabolicSolution_scalar,
       DifferentialGeometry.PDE.RicciFlow.parabolicTime,
       hamiltonRescaledScalar, hamiltonRescaledTime, hamiltonScalar, hamiltonSolution]
-
-
 
 end HamiltonPositiveRicci
 end RicciFlow

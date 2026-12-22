@@ -61,34 +61,6 @@ theorem weightedTransverseHJet (P₃ H₃ P₄ H₄ : ℝ) :
   simpa only [graphJetPath_apply] using
     weightedTransverseHJet_via_scaleStationarity P₃ H₃ P₄ H₄
 
-/-- The shape-coordinate graph-invariance defect, evaluated at the updated signed
-scale, has the displayed cubic and quartic coefficients. -/
-theorem weightedTransversePDefectJet (P₃ H₃ P₄ H₄ : ℝ) :
-    FiniteTaylorJet.ofFunction ℝ 4
-        (fun ε : ℝ ↦
-          let x := DFP.TwoLeg.graphJetPath P₃ H₃ P₄ H₄ ε
-          let y := DFP.TwoLeg.stateMap x
-          let nextGraph := DFP.TwoLeg.graphJetPath P₃ H₃ P₄ H₄ y.1
-          y.2.1 - nextGraph.2.1) 0 =
-      FiniteTaylorJet.ofFunction ℝ 4
-        (fun ε : ℝ ↦
-          ((6 * H₃ - 10 * P₃ + 348) / 9) * ε ^ 3 +
-            ((6 * H₄ - 10 * P₄ - 18) / 9) * ε ^ 4) 0 := by
-  exact weightedTransversePDefectJet_via_scaleStationarity P₃ H₃ P₄ H₄
-
-/-- The high-coordinate graph-invariance defect, evaluated at the updated signed
-scale, has the displayed cubic and quartic coefficients. -/
-theorem weightedTransverseHDefectJet (P₃ H₃ P₄ H₄ : ℝ) :
-    FiniteTaylorJet.ofFunction ℝ 4
-        (fun ε : ℝ ↦
-          let x := DFP.TwoLeg.graphJetPath P₃ H₃ P₄ H₄ ε
-          let y := DFP.TwoLeg.stateMap x
-          let nextGraph := DFP.TwoLeg.graphJetPath P₃ H₃ P₄ H₄ y.1
-          y.2.2 - nextGraph.2.2) 0 =
-      FiniteTaylorJet.ofFunction ℝ 4
-        (fun ε : ℝ ↦ (8 - H₃) * ε ^ 3 - H₄ * ε ^ 4) 0 := by
-  exact weightedTransverseHDefectJet_via_scaleStationarity P₃ H₃ P₄ H₄
-
 /-- The paired transverse defect obtained by comparing the updated state with
 the coefficient graph evaluated at its updated signed scale. -/
 private def weightedTransverseActual

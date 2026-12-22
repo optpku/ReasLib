@@ -10,9 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -21,7 +19,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
-
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -189,12 +186,6 @@ lemma contDiff_mul_chartTest
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_mul_chartTest
-    {h φ : EuclN → ℝ} (hφ_cs : HasCompactSupport φ) :
-    HasCompactSupport (fun y => h y * φ y) :=
-  hφ_cs.mul_left
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma integrable_of_contDiff_hasCompactSupport
     {P : EuclN → ℝ} (hP : ContDiff ℝ ∞ P) (hP_cs : HasCompactSupport P) :
     Integrable P (volume : Measure EuclN) :=
@@ -237,19 +228,6 @@ lemma euclidPartial_chartPushedRaw_chartTestPullback_eqOn
       (Filter.eventuallyEq_of_mem (hopen.mem_nhds hy)
         (chartPushedRaw_chartTestPullback_eqOn (I := I) (M := M) α φ))]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport
-    {u : EuclN → ℝ} (l : Fin (Module.finrank ℝ E))
-    {y : EuclN} (hy : y ∉ tsupport u) :
-    euclidPartial (E := E) l u y = 0 := by
-  classical
-  have hopen_c : IsOpen (tsupport u)ᶜ := (isClosed_tsupport u).isOpen_compl
-  have hu_evt : u =ᶠ[𝓝 y] (fun _ => (0 : ℝ)) :=
-    Filter.eventually_of_mem (hopen_c.mem_nhds hy)
-      (fun z hz => image_eq_zero_of_notMem_tsupport hz)
-  rw [euclidPartial_def, Filter.EventuallyEq.fderiv_eq hu_evt,
-    fderiv_const_apply, zero_apply]
-
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 lemma density_scalarPrincipal_eq_principalIntegrand
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -278,11 +256,11 @@ lemma density_scalarPrincipal_eq_principalIntegrand
                 euclidPartial (E := E) l φ y) = 0 := by
       refine mul_eq_zero_of_right _ (Finset.sum_eq_zero (fun k _ => ?_))
       refine Finset.sum_eq_zero (fun l _ => ?_)
-      rw [euclidPartial_eq_zero_of_notMem_tsupport (E := E) k hyu]; ring
+      rw [Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) k hyu]; ring
     rw [hLHS_zero]
     rw [SmoothEllipticBilinearForm.principalIntegrand]
     refine (Finset.sum_eq_zero (fun i _ => Finset.sum_eq_zero (fun j _ => ?_))).symm
-    have := euclidPartial_eq_zero_of_notMem_tsupport (E := E) i hyu
+    have := Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) i hyu
     rw [euclidPartial_def] at this
     rw [this]; ring
 
@@ -292,7 +270,7 @@ theorem tensorComponent_chartBilinIdentity
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
     (hweak : ∀ v : SmoothCcTensor g r s,
@@ -347,7 +325,7 @@ theorem tensorComponent_chartBilinIdentity
     intro y hy
     rw [Function.mem_support] at hy
     by_contra hyφ
-    exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyφ)
+    exact hy (Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hyφ)
   have hdφ_support : ∀ l : Fin (Module.finrank ℝ E),
       tsupport (euclidPartial (E := E) l φ) ⊆
         chartTargetEuclid (I := I) (M := M) α := by
@@ -356,15 +334,15 @@ theorem tensorComponent_chartBilinIdentity
     intro z hz
     rw [Function.mem_support] at hz
     by_contra hz'
-    exact hz (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hz')
+    exact hz (Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hz')
   have hφ_partial_zero : ∀ l : Fin (Module.finrank ℝ E), ∀ y, y ∉ tsupport φ →
       euclidPartial (E := E) l φ y = 0 := fun l y hy =>
-    euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy
+    Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hy
   have hu_partial_zero : ∀ k : Fin (Module.finrank ℝ E), ∀ y,
       y ∉ tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) →
       euclidPartial (E := E) k
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) y = 0 :=
-    fun k y hy => euclidPartial_eq_zero_of_notMem_tsupport (E := E) k hy
+    fun k y hy => Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) k hy
   have hP_source : ContDiff ℝ ∞
       (fun y => densityOnEuclid (I := I) g α y *
         sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y * φ y) :=
@@ -411,7 +389,7 @@ theorem tensorComponent_chartBilinIdentity
                 g r s T α P₀) x) (EuclideanSpace.single i 1)) *
               ((fderiv ℝ φ x) (EuclideanSpace.single j 1))) :=
       ContDiff.sum (fun i _ => ContDiff.sum (fun j _ =>
-        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).contDiff_a
+        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).smooth_a
           i j).mul ((hu_cd.fderiv_right (m := ∞)
           (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl])).clm_apply
           contDiff_const)).mul ((hφ'.fderiv_right (m := ∞)
@@ -915,7 +893,7 @@ theorem tensorComponentWeakRHS_tsupport_subset
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
@@ -940,7 +918,7 @@ theorem tensorComponentWeakRHS_tsupport_subset
       y ∉ tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) →
       euclidPartial (E := E) k
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) y = 0 :=
-    fun k y hy => euclidPartial_eq_zero_of_notMem_tsupport (E := E) k hy
+    fun k y hy => Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) k hy
   have hzero_int : ∀ φ : EuclN → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       tsupport φ ⊆ V →
       ∫ y, φ y • tensorComponentWeakRHS (I := I) (M := M)
@@ -968,7 +946,7 @@ theorem tensorComponentWeakRHS_tsupport_subset
           have := hu_partial_zero i y hyu
           rw [euclidPartial_def] at this
           rw [this]; ring
-        · have := euclidPartial_eq_zero_of_notMem_tsupport (E := E) j hyφ
+        · have := Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) j hyφ
           rw [euclidPartial_def] at this
           rw [this]; ring
       rw [hprinc0]; ring
@@ -1005,7 +983,7 @@ theorem tensorComponentWeakRHS_hasCompactSupport
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
@@ -1034,7 +1012,7 @@ theorem tensorComponent_isSmoothWeakSolution
     (T F : SmoothCcTensor g r s) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
     (hK_target : K ⊆ chartTargetEuclid (I := I) (M := M) α)
-    (P₀ : CompIdx E r s)
+    (P₀ : TensorCompIdx (E := E) r s)
     (hT_support : tsupport T.toFun ⊆ (chartAt H α).source)
     (hF_support : tsupport F.toFun ⊆ (chartAt H α).source)
     (hT_K : tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) ⊆ K)
@@ -1053,7 +1031,7 @@ theorem tensorComponent_isSmoothWeakSolution
       y ∉ tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) →
       euclidPartial (E := E) k
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) y = 0 :=
-    fun k y hy => euclidPartial_eq_zero_of_notMem_tsupport (E := E) k hy
+    fun k y hy => Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) k hy
   have hRHS_support : tsupport (tensorComponentWeakRHS (I := I) (M := M)
       g r s T F α P₀) ⊆
       tsupport (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) :=

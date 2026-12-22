@@ -71,14 +71,14 @@ theorem simplyConnected_coverMembers_of_union
   have hφ : ∀ i, Function.Injective (fundamentalGroupAmalgamation U V x₀ hx₀ i) := by
     intro i a b _
     exact Subsingleton.elim a b
-  have hleft : Subsingleton (FundamentalGroup U (leftBasepoint U x₀ hx₀.1)) :=
+  have hleft : Subsingleton (FundamentalGroup U (subsetBasepoint U x₀ hx₀.1)) :=
     ⟨fun a b => Monoid.PushoutI.of_injective hφ false (hP.elim _ _)⟩
-  have hright : Subsingleton (FundamentalGroup V (rightBasepoint V x₀ hx₀.2)) :=
+  have hright : Subsingleton (FundamentalGroup V (subsetBasepoint V x₀ hx₀.2)) :=
     ⟨fun a b => Monoid.PushoutI.of_injective hφ true (hP.elim _ _)⟩
   constructor
   · exact (simplyConnectedSpace_iff_fundamentalGroup_subsingleton
-      U (leftBasepoint U x₀ hx₀.1)).2 hleft
+      U (subsetBasepoint U x₀ hx₀.1)).2 hleft
   · exact (simplyConnectedSpace_iff_fundamentalGroup_subsingleton
-      V (rightBasepoint V x₀ hx₀.2)).2 hright
+      V (subsetBasepoint V x₀ hx₀.2)).2 hright
 
 end DifferentialGeometry.Topology.VanKampen

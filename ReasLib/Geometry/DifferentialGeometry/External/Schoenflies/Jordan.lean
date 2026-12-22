@@ -316,7 +316,8 @@ theorem IsLoop.compl_openArc {f : ℝ → Plane} (hf : IsLoop f) {a b : ℝ}
     have htI : t ∈ I := ⟨hb.1.trans ht.1, ht.2⟩
     rcases eq_or_ne t 1 with rfl | ht1
     · -- The finish carries the start, and the start is strictly before the open subarc.
-      have := hf.injective_before_finish (hmI m hm).1 zero_mem_I (hmI m hm).2 one_ne_zero.symm
+      have := hf.injective_before_finish (hmI m hm).1
+        unitInterval.zero_mem (hmI m hm).2 one_ne_zero.symm
         (hms.trans hf.closes.symm)
       exact absurd (this ▸ hm.1) (not_lt.2 ha.1)
     · have := hf.injective_before_finish (hmI m hm).1 htI (hmI m hm).2 ht1 hms

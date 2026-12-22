@@ -153,7 +153,7 @@ theorem fundamental_inequality
         intro n
         have : 0 < α n := by apply hαpos
         have hineq := hL (x n - z) (x (n + 1) - z)
-        simp [-PiLp.inner_apply] at hineq
+        simp at hineq
 
         have : x (n + 1) - x n =
           (α n) • (f (x n) - x n) + e₁ n + e₂ n := by
@@ -188,7 +188,7 @@ theorem fundamental_inequality
         simp_rw [Real.sq_sqrt (hEnergy.nonneg (x n - z))]
         simp_rw [←mul_assoc, mul_add, ←add_assoc]
         simp_rw [←mul_assoc]
-        simp [-PiLp.inner_apply]
+        simp
         have : C₆ * √(φ (x n - z)) * C₁ * C₄ * α n ^ 2 * C₅ * √(φ (x n - z))
           = C₆ * C₁ * C₄ * C₅ * (α n) ^ 2 * φ (x n - z) := by
           rw [mul_comm]
@@ -201,7 +201,7 @@ theorem fundamental_inequality
         simp_rw [mul_comm C₆]
         simp_rw [add_mul, ←add_assoc]
         simp_rw [←pow_mul]
-        simp [-PiLp.inner_apply]
+        simp
         simp_rw [←neg_mul]
 
         simp_rw [mul_right_comm (b := α n ^ 2)]

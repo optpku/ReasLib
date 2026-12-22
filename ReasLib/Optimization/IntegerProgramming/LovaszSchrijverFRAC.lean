@@ -691,35 +691,6 @@ theorem mem_lovaszSchrijverNPlusFrac_iff_mem_NPlus
     x ∈ lovaszSchrijverNPlusFrac G ↔ x ∈ N₊(FRAC(G)) := by
   rw [lovaszSchrijverNPlusFrac_eq G]
 
-/-- The forward cyclic offset vanishes exactly when its endpoints coincide. -/
-private lemma cyclicOffset_eq_zero_iff {m : ℕ} [NeZero m] (i j : Fin m) :
-    Fin.cyclicOffset i j = 0 ↔ i = j := by
-  -- In the additive group `Fin m`, subtraction vanishes exactly on the diagonal.
-  rw [Fin.cyclicOffset_eq_sub_val]
-  constructor
-  · intro h
-    have hsub : j - i = 0 := Fin.ext h
-    exact (sub_eq_zero.mp hsub).symm
-  · rintro rfl
-    simp
-
-/-- On a cycle of length at least two, forward offset one identifies the successor. -/
-private lemma cyclicOffset_eq_one_iff {m : ℕ} [NeZero m]
-    (hm : 2 ≤ m) (i j : Fin m) :
-    Fin.cyclicOffset i j = 1 ↔ j = finRotate m i := by
-  -- Translate the numerical offset into addition by one in `Fin m`.
-  rw [Fin.cyclicOffset_eq_sub_val]
-  constructor
-  · intro h
-    have hone : (j - i : Fin m) = 1 := by
-      apply Fin.ext
-      simpa [Fin.val_one', Nat.mod_eq_of_lt hm] using h
-    have hadd := congrArg (fun z : Fin m ↦ z + i) hone
-    simpa [finRotate_apply, add_comm] using hadd
-  · rintro rfl
-    rw [finRotate_apply, add_comm, add_sub_cancel_right]
-    simp [Nat.mod_eq_of_lt hm]
-
 /-- At any label of a contained antihole, the predecessor and successor are adjacent,
 and the center is adjacent to every other label outside this triple. -/
 private lemma antiholeCenterNeighborhood
@@ -757,21 +728,21 @@ private lemma antiholeCenterNeighborhood
     intro heq
     have hoffZero :
         Fin.cyclicOffset ((finRotate H.length).symm j) (finRotate H.length j) = 0 :=
-      (cyclicOffset_eq_zero_iff _ _).2 heq
+      (Fin.cyclicOffset_eq_zero_iff _ _).2 heq
     omega
   refine ⟨hH _ _ hpredSuccNe hpredSuccOffsets.1 hpredSuccOffsets.2, ?_⟩
   intro i hij hipred hisucc
   have hforwardZero : Fin.cyclicOffset j i ≠ 0 := by
-    simpa [cyclicOffset_eq_zero_iff] using hij.symm
+    simpa [Fin.cyclicOffset_eq_zero_iff] using hij.symm
   have hforwardOne : Fin.cyclicOffset j i ≠ 1 := by
     intro hone
-    exact hisucc ((cyclicOffset_eq_one_iff htwo j i).1 hone)
+    exact hisucc ((Fin.cyclicOffset_eq_one_iff htwo j i).1 hone)
   have hbackwardZero : Fin.cyclicOffset i j ≠ 0 := by
-    simpa [cyclicOffset_eq_zero_iff] using hij
+    simpa [Fin.cyclicOffset_eq_zero_iff] using hij
   have hbackwardOne : Fin.cyclicOffset i j ≠ 1 := by
     intro hone
     have hrot : j = finRotate H.length i :=
-      (cyclicOffset_eq_one_iff htwo i j).1 hone
+      (Fin.cyclicOffset_eq_one_iff htwo i j).1 hone
     exact hipred <| by
       apply (finRotate H.length).injective
       simpa using hrot.symm

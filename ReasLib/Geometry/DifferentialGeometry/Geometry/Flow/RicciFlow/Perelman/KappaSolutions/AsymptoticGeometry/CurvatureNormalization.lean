@@ -52,11 +52,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ascrNormalizationTopology : TopologicalSpace F.M := F.topology
-local instance ascrNormalizationCharted : ChartedSpace H F.M := F.charted
-local instance ascrNormalizationSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ascrNormalizationC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
 theorem curvatureNormalizedFlow_ascr
     (hcar : D.carrier = Set.Iic 0) (hreg : D.regular = Set.Iio 0)
@@ -84,8 +82,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-attribute [local instance] ascrNormalizationTopology ascrNormalizationCharted
-  ascrNormalizationSmooth ascrNormalizationC1
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
 
 theorem ancientKappa_exists_curvatureNormalization_ascr {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F)

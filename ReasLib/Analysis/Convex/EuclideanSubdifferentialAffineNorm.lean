@@ -8,10 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Adjoint
-public import ReasLib.Analysis.Convex.EuclideanSubdifferential
 public import ReasLib.Analysis.Convex.EuclideanSubdifferentialNorm
-public import ReasLib.Analysis.Convex.SubdifferentialAffine
 public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Affine
 
 /-!
@@ -33,23 +30,9 @@ linear functionals under the Riesz identification.
 
 section
 
-open InnerProductSpace
 open Metric
 
 variable {m n : ℕ}
-
-/-- Pulling back a Riesz functional along a Euclidean matrix map yields the Riesz functional of the transpose image. -/
-lemma dualMap_riesz_eq_riesz_transpose
-    (A : Matrix (Fin m) (Fin n) ℝ) (y : EuclideanSpace ℝ (Fin m)) :
-    (A.toEuclideanLin.dualMap (toDualMap ℝ (EuclideanSpace ℝ (Fin m)) y) :
-      Module.Dual ℝ (EuclideanSpace ℝ (Fin n))) =
-      toDualMap ℝ (EuclideanSpace ℝ (Fin n)) (A.transpose.toEuclideanLin y) := by
-  -- Compare the two dual functionals pointwise and rewrite the pairing through the adjoint.
-  ext x
-  have hAdj : A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint := by
-    simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
-  simpa [LinearMap.dualMap_apply, InnerProductSpace.toDualMap_apply_apply, hAdj] using
-    (A.toEuclideanLin.adjoint_inner_left x y).symm
 
 /-- Pulling back the Euclidean norm subdifferential along the affine map `y ↦ A y + b` gives the
 vector-form chain-rule description `Aᵀ ∂‖·‖(A x + b)`. -/
@@ -100,6 +83,5 @@ theorem euclidean_subdifferentialAt_affine_l2_norm_eq_singleton_of_ne_zero
         (‖A.toEuclideanLin x + b‖⁻¹ • (A.toEuclideanLin x + b))} := by
   simpa [h] using
     (euclidean_subdifferentialAt_affine_l2_norm_eq_piecewise A b x)
-
 
 end

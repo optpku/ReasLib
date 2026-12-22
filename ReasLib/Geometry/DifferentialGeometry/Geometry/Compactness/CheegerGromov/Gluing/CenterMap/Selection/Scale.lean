@@ -43,22 +43,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
 
-noncomputable local instance centerMapModelModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance centerMapModelModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance centerMapModelModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance centerMapModelModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem normalChart_image_closedBall_subset_expMapC2_ball
     (Y : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (P : ProperMetricOn (I := I) Y) {c : Y.M} {R : Real}
@@ -506,7 +490,6 @@ theorem NormalRadiusProfile.sigmaCenterTail
           (seqCenterD hd P L n (gamma : Nat)) :=
         (h.mul_lambda_lt_exp (D := D) (c := 16)
           (R := seqRadius hd D P (L.φ n) (gamma : Nat)) hD h16 hx).le
-
 
 end CheegerGromovCompactness
 end DifferentialGeometry

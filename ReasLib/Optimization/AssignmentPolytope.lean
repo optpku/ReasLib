@@ -380,8 +380,7 @@ theorem mem_polytope_two_iff {x : (Fin 2 × Fin 2) → ℝ} :
       fin_cases j <;> simp [hx00, hx01, hx10, hx11]
     · -- The bounds `0 ≤ t ≤ 1` are exactly the nonnegativity constraints.
       intro i j
-      fin_cases i <;> fin_cases j <;> simp [hx00, hx01, hx10, hx11, ht_nonneg, ht_le_one,
-        sub_nonneg.mpr ht_le_one]
+      fin_cases i <;> fin_cases j <;> simp [hx00, hx01, hx10, hx11, ht_nonneg, sub_nonneg.mpr ht_le_one]
 
 /-- The diagonal permutation point of `polytope 2`. -/
 @[expose] def twoDiag : (Fin 2 × Fin 2) → ℝ :=
@@ -411,7 +410,7 @@ theorem twoSwap_mem_polytope :
 
 /-- The canonical tangent space for the assignment polytope is its
 ambient affine-span direction. -/
-@[expose] abbrev tangentSpace (n : ℕ) : Submodule ℝ ((Fin n × Fin n) → ℝ) :=
+abbrev tangentSpace (n : ℕ) : Submodule ℝ ((Fin n × Fin n) → ℝ) :=
   (affineSpan ℝ (polytope n)).direction
 
 /-- When `n > 0`, the uniform doubly stochastic point with all entries

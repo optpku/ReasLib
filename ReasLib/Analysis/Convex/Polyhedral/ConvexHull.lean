@@ -7,7 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import Mathlib.Analysis.Convex.StdSimplex
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import ReasLib.Analysis.Convex.Polyhedral
 public import ReasLib.Analysis.Convex.RecessionCone.WeightedSum
 import ReasLib.Analysis.Convex.Polyhedral.CoordinateOperations
@@ -646,7 +646,7 @@ private lemma iUnion_rawWeights_eq_iUnion_simplex
     {n m : ℕ} {C : Fin m → Set (Fin n → ℝ)} :
     (⋃ (lam : Fin m → ℝ), ⋃ (_ : (∀ i, 0 ≤ lam i) ∧ (∑ i, lam i) = 1),
       ∑ i, (if lam i = 0 then Set.rayRecessionCone ℝ (C i) else lam i • C i)) =
-      ⋃ (lam : stdSimplex ℝ (Fin m)), Set.recessionWeightedSum C lam := by
+      ⋃ (lam : standardSimplex ℝ (Fin m)), Set.recessionWeightedSum C lam := by
   change _ = ⋃ lam : {lam : Fin m → ℝ // (∀ i, 0 ≤ lam i) ∧ (∑ i, lam i) = 1},
     Set.recessionWeightedSum C lam
   rw [Set.iUnion_subtype]
@@ -661,7 +661,7 @@ public theorem closure_convexHull_iUnion_weightedSum
     (h_nonempty : ∀ i, (C i).Nonempty)
     (h_polyhedral : ∀ i, IsPolyhedralConvexSet n (C i)) :
     IsPolyhedralConvexSet n C' ∧
-      C' = ⋃ (lam : stdSimplex ℝ (Fin m)), Set.recessionWeightedSum C lam := by
+      C' = ⋃ (lam : standardSimplex ℝ (Fin m)), Set.recessionWeightedSum C lam := by
   subst C'
   obtain ⟨hpoly, hrepr⟩ := closure_convexHull_iUnion_rawWeights h_nonempty h_polyhedral
   exact ⟨hpoly, hrepr.trans iUnion_rawWeights_eq_iUnion_simplex⟩

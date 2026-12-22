@@ -53,7 +53,7 @@ namespace Presentation
 
 /-- The target presheaf in the fixed-ring module-sheafification adjunction. -/
 abbrev targetPresheaf (G : ringedSiteModuleCategory J O₂) :
-    PresheafOfModules (ringSheaf J O₂).obj :=
+    PresheafOfModules (Sheaf.ringSheafOfComm O₂).obj :=
   (moduleSheafificationRightAdjoint O₂).obj G
 
 namespace Section

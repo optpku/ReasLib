@@ -28,9 +28,16 @@ variable {n : ℕ}
 local notation "Point" => EuclideanSpace ℝ (Fin n)
 local notation "MatrixN" => Matrix (Fin n) (Fin n) ℝ
 
-/-- The column-form inverse DFP update satisfies the secant identity for an
-arbitrary matrix whenever both scalar denominators are nonzero. -/
-private theorem dfpColumn_mulVec_secant
+/-
+Copyright (c) 2026 the contributors to this file. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Wanli Ma, Zichen Wang
+Project repository: https://github.com/optpku/ReasLib
+-/
+
+/-- Helper for Chapter05 Definition 5.2-extra-1: the DFP inverse update satisfies the inverse
+secant equation whenever its two source denominators are nonzero. -/
+theorem dfpInverseUpdate_mulVec
     (H : MatrixN) (s y : Point) (hsy : dotProduct s y ≠ 0)
     (hyHy : dotProduct y (H.mulVec y) ≠ 0) :
     (dfpInverseUpdate H s y).mulVec y = s := by
@@ -62,7 +69,8 @@ inverse-form quasi-Newton equation `Hₖ₊₁ y = s`. -/
 theorem dfpInverseUpdate_satisfiesQuasiNewtonEquation
     (H : MatrixN) (s y : Point)
     (hsy : dotProduct s y ≠ 0) (hyHy : dotProduct y (H.mulVec y) ≠ 0) :
-    satisfiesQuasiNewtonEquation (dfpInverseUpdate H s y).toEuclideanLin y s := satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mpr (dfpColumn_mulVec_secant H s y hsy hyHy)
+    satisfiesQuasiNewtonEquation (dfpInverseUpdate H s y).toEuclideanLin y s :=
+  satisfiesQuasiNewtonEquation_toEuclideanLin_iff.mpr (dfpInverseUpdate_mulVec H s y hsy hyHy)
 
 /-- If the current inverse-Hessian approximation `H` is symmetric,
 then the canonical DFP inverse update is symmetric as well. -/

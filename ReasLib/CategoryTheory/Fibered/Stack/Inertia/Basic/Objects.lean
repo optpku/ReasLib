@@ -67,13 +67,13 @@ theorem isCartesian [Functor.IsFibered.InGroupoids X.p]
       p.IsHomLift f ψ ↔ X.p.IsHomLift f (CategoryTheory.RelativeInertia.hom ψ) := by
     constructor
     · intro h
-      letI := h
+      let := h
       exact IsHomLift.of_fac X.p f (CategoryTheory.RelativeInertia.hom ψ)
         (IsHomLift.domain_eq p f ψ)
         (IsHomLift.codomain_eq p f ψ)
         (IsHomLift.fac p f ψ)
     · intro h
-      letI := h
+      let := h
       exact IsHomLift.of_fac p f ψ
         (@IsHomLift.domain_eq C X.obj _ _ X.p U V A.obj B.obj f
           (CategoryTheory.RelativeInertia.hom ψ) h)
@@ -94,16 +94,16 @@ theorem isCartesian [Functor.IsFibered.InGroupoids X.p]
   refine { toIsHomLift := IsHomLift.map (BasedCategory.relativeInertia F).p φ
            universal_property := ?_ }
   intro Z ψ hψ
-  letI : X.p.IsHomLift (X.p.map (CategoryTheory.RelativeInertia.hom φ))
+  let : X.p.IsHomLift (X.p.map (CategoryTheory.RelativeInertia.hom φ))
       (CategoryTheory.RelativeInertia.hom ψ) := (lift_iff _ ψ).mp hψ
   obtain ⟨χ, ⟨hχ, hfac⟩, huniq⟩ :=
     Functor.IsCartesian.universal_property (p := X.p)
       (f := X.p.map (CategoryTheory.RelativeInertia.hom φ))
       (φ := CategoryTheory.RelativeInertia.hom φ) (CategoryTheory.RelativeInertia.hom ψ)
-  letI := hχ
-  letI := vertical A
+  let := hχ
+  let := vertical A
   have hZ := IsHomLift.domain_eq X.p (𝟙 (X.p.obj A.obj)) χ
-  letI : X.p.IsHomLift (𝟙 (X.p.obj A.obj)) Z.aut.asIso.hom := by
+  let : X.p.IsHomLift (𝟙 (X.p.obj A.obj)) Z.aut.asIso.hom := by
     rw [← hZ]
     exact vertical Z
   have hcomm : Z.aut.asIso.hom ≫ χ = χ ≫ A.aut.asIso.hom := by

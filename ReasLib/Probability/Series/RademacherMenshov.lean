@@ -21,6 +21,8 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import ReasLib.Analysis.SpecificLimits.Dyadic
+import ReasLib.Probability.Process.PartialSum.ConditionalExpectation
 
 /-!
 # Rademacher–Menshov bounds for normalized partial sums
@@ -188,6 +190,7 @@ private lemma normalizedTail_weighted_variance_summable
       ((summable_nat_add_iff N0).2 hseries)
   simpa [normalizedTail_variance_eq, mul_assoc] using hshift
 
+omit [MeasurableSpace Ω] in
 /-- Multiplying the normalized tail by the tail weights recovers the
 corresponding tail increment of the original partial sums. -/
 private lemma weighted_normalizedTail_partialSum_eq_tail_increment
@@ -215,15 +218,6 @@ private lemma weighted_normalizedTail_partialSum_eq_tail_increment
     _ = partialSum X (n + N0) ω - partialSum X N0 ω := by
           symm
           exact partialSum_sub_eq_sum_Ico X (Nat.le_add_left _ _) ω
-
-/-- Dyadic powers turn logarithms into linear factors in the block
-index. -/
-private lemma dyadicLog_pow_eq
-    (m : ℕ) :
-    Real.log ((2 ^ m : ℕ) : ℝ) = (m : ℝ) * Real.log 2 := by
-  -- Proof comment: cast the dyadic natural power to `ℝ` and apply `Real.log_pow`.
-  rw [Nat.cast_pow]
-  exact Real.log_pow (2 : ℝ) m
 
 /-- Summing over the first `N` dyadic blocks is the same as summing over
 the prefix from `1` through `2 ^ N - 1`. -/
@@ -318,7 +312,8 @@ private lemma shiftedDyadicWeight_le_logSqWeight
     -- Proof comment: on the dyadic block, the logarithm is at least the dyadic scale.
     have h :=
       Real.log_le_log (show 0 < (((2 ^ (m + 1) : ℕ) : ℝ)) by positivity) hpow_le
-    simpa [dyadicLog_pow_eq] using h
+    rw [Real.log_natCast_two_pow] at h
+    simpa using h
   have hlog_nonneg : 0 ≤ Real.log (i + N0 + 1) := Real.log_nonneg harg_one
   have hsquare :
       (((m + 2 : ℝ) * Real.log 2) ^ 2) ≤ (2 * Real.log (i + N0 + 1)) ^ 2 := by
@@ -447,21 +442,6 @@ private lemma partialSum_memLp_two_of_memLp_two
   change MemLp (fun ω ↦ ∑ i ∈ Finset.range n, Y i ω) 2 P
   exact memLp_finsetSum (Finset.range n) fun i _ ↦ hY_memLp i
 
-/-- Centered summands give centered finite partial sums. -/
-private lemma partialSum_mean_zero_of_mean_zero
-    (P : Measure Ω) [IsProbabilityMeasure P] (Y : ℕ → Ω → ℝ)
-    (hY_memLp : ∀ n, MemLp (Y n) 2 P)
-    (hY_centered : ∀ n, P[Y n] = 0) :
-    ∀ n, P[partialSum Y n] = 0 := by
-  intro n
-  -- Proof comment: integrate the finite-sum presentation termwise and use the centeredness of
-  -- each summand.
-  change ∫ ω, ∑ i ∈ Finset.range n, Y i ω ∂P = 0
-  rw [integral_finsetSum]
-  · exact Finset.sum_eq_zero fun i _ ↦ hY_centered i
-  · intro i _
-    exact (hY_memLp i).integrable (by norm_num)
-
 /-- The increment of `partialSum Y` across the finite interval
 `[start, start + len)`. -/
 private def blockIncrement (Y : ℕ → Ω → ℝ) (start len : ℕ) : Ω → ℝ :=
@@ -489,8 +469,8 @@ private lemma blockIncrement_mean_zero_of_mean_zero
   rw [integral_sub
     ((partialSum_memLp_two_of_memLp_two P Y hY_memLp (start + len)).integrable (by norm_num))
     ((partialSum_memLp_two_of_memLp_two P Y hY_memLp start).integrable (by norm_num))]
-  rw [partialSum_mean_zero_of_mean_zero P Y hY_memLp hY_centered,
-    partialSum_mean_zero_of_mean_zero P Y hY_memLp hY_centered]
+  rw [integral_partialSum_eq_zero P Y hY_memLp hY_centered,
+    integral_partialSum_eq_zero P Y hY_memLp hY_centered]
   ring
 
 /-- For square-integrable, pairwise uncorrelated summands, the variance of a block increment
@@ -1102,7 +1082,7 @@ private lemma summable_integralAbs_dyadicAnchors
   have hpartial_memLp : ∀ n, MemLp (partialSum Y n) 2 P :=
     partialSum_memLp_two_of_memLp_two P Y hY_memLp
   have hpartial_centered : ∀ n, P[partialSum Y n] = 0 :=
-    partialSum_mean_zero_of_mean_zero P Y hY_memLp hY_centered
+    integral_partialSum_eq_zero P Y hY_memLp hY_centered
   have hsqrt :
       Summable (fun m : ℕ ↦
         Real.sqrt (∑ i ∈ Finset.Icc (2 ^ (m + 1)) (2 ^ (m + 2) - 1), Var[Y i; P])) := by

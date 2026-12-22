@@ -51,7 +51,7 @@ theorem freeEvaluationIso_freeSection (I : Type w) [Finite I] (U : Cᵒᵖ) (i :
     (freeEvaluationIso R I U).hom ((freeSection (R := R) i).val U) =
       Pi.basisFun (R.obj.obj U) I i := by
   classical
-  letI : HasFiniteBiproducts (SheafOfModules.{w} R) :=
+  let : HasFiniteBiproducts (SheafOfModules.{w} R) :=
     HasFiniteBiproducts.of_hasFiniteProducts
   have h (j : I) :
       ιFree (R := R) i ≫ (biproductIso (fun _ : I ↦ unit R)).inv ≫
@@ -119,7 +119,7 @@ theorem repr_map {U V : Cᵒᵖ} (f : U ⟶ V) (x : M.val.obj U) (i : s.I) :
     (s.basis V).repr (M.val.map f x) i =
       R.obj.map f ((s.basis U).repr x i) := by
   classical
-  letI := Fintype.ofFinite s.I
+  let := Fintype.ofFinite s.I
   conv_lhs => rw [← (s.basis U).sum_repr x]
   simp only [map_sum, PresheafOfModules.map_smul, map_basis]
   simpa only [map_sum] using congrFun ((s.basis V).repr_sum_self

@@ -190,7 +190,7 @@ theorem rationalCanonicalBlockDiagLex_reindex
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
     simp [rationalCanonicalBlockDiagLex, sumToLexEquiv, Matrix.reindex_apply,
-      Matrix.submatrix_apply, Function.comp_def] <;> rfl
+      Function.comp_def] <;> rfl
 
 private theorem sum_blockSizes_lifted
     {b₁ : Type u} {b₂ : Type v} [Fintype b₁] [Fintype b₂]

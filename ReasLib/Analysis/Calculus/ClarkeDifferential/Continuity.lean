@@ -9,7 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
-import ReasLib.Analysis.LocallyConvex.WeakDual
+import ReasLib.Analysis.LocallyConvex.WeakDualSeparation
 public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Semicontinuity.Hemicontinuity
@@ -127,7 +127,7 @@ theorem toWeakDual_image_clarkeDifferential_eq_iInter_closedConvexHull_iUnion
       -- Weak-* compactness gives closedness in the Hausdorff weak dual.
       exact
         (isCompact_toWeakDual_image_clarkeDifferential_of_locallyLipschitzAt f x h_local).isClosed
-    rw [WeakDual.mem_closedConvex_iff_eval_le h_conv h_closed]
+    rw [WeakDual.mem_closedConvex_iff_eval h_conv h_closed]
     intro d
     obtain ⟨ξmax, hξmax_mem, hξmax_eval⟩ :=
       (isGreatest_eval_clarkeDifferential
@@ -279,4 +279,4 @@ theorem clarkeDifferential_upperHemicontinuousOn_of_finiteDimensional
     hweak.isInducing_comp
       (i := (StrongDual.toWeakDual : StrongDual ℝ E → WeakDual ℝ E))
       isInducing_toWeakDual_of_finiteDimensional
-      (by simpa [hrange] using (isClosed_univ : IsClosed (Set.univ : Set (WeakDual ℝ E))))
+      (by simp [hrange])

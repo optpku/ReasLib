@@ -91,10 +91,6 @@ used to view `J / J²` as a `B`-module. -/
 def toExtension : Algebra.Extension A B :=
   Algebra.Extension.ofSurjective P.toAlgHom P.surjective
 
-/-- A completed polynomial presentation is a surjective `A`-algebra map from
-`A[x_ι]^∧`. -/
-theorem toAlgHom_surjective : Function.Surjective P.toAlgHom := P.surjective
-
 /-- The kernel of `toExtension` recovers the kernel of the presentation map. -/
 theorem toExtension_ker : P.toExtension.ker = P.ker := rfl
 

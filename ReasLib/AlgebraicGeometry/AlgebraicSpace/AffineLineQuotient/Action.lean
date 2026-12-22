@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.OverRing
 public import Mathlib.Algebra.CharZero.Defs
 public import Mathlib.Algebra.Field.Basic
 public import Mathlib.Algebra.Group.ULift
@@ -59,6 +60,6 @@ theorem ofInt_zero : ofInt 0 = 1 := by rfl
 /-- The canonical affine line over a characteristic-zero field is integral. -/
 instance instIsIntegral_cover (k : Type u) [Field k] [CharZero k] :
     IsIntegral (AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.cover k).left :=
-  inferInstanceAs (IsIntegral (𝔸(ULift.{u} (Fin 1); AlgebraicGeometry.AlgebraicSpace.AffineLineQuotient.base k)))
+  inferInstanceAs (IsIntegral ((Scheme.affineSpaceOfRing 1 k)))
 
 end AlgebraicGeometry.AlgebraicSpace.AffineLineTranslation

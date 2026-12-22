@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisP
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Scaling
 import ReasLib.Geometry.DifferentialGeometry.Topology.FiberBundle.Separation
+import ReasLib.Geometry.DifferentialGeometry.Analysis.InnerProductSpace.RadialBilinearField.Derivative
 
 noncomputable section
 
@@ -27,7 +28,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E4 := EuclideanSpace ℝ (Fin 4)
 private abbrev Sphere3 := Metric.sphere (0 : E4) 1
 
-private local instance ambientDimension : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance modelDimension : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -145,17 +146,6 @@ section AmbientCalculus
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-private theorem norm_hasFDerivAt {x : E} (hx : x ≠ 0) :
-    HasFDerivAt (fun y : E => ‖y‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
-  have hr : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
-  have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt (pow_ne_zero 2 hr)
-  convert h using 1
-  · simp only [Real.sqrt_sq (norm_nonneg _)]
-  · rw [Real.sqrt_sq (norm_nonneg _)]
-    ext z
-    simp [smul_eq_mul]
-    ring
-
 private def roundExpression (p : F) (K : E →L[ℝ] F) (y : E) : F :=
   Real.cos (‖y‖ / Real.sqrt 2) • p +
     (Real.sin (‖y‖ / Real.sqrt 2) / ‖y‖) • K y
@@ -166,7 +156,7 @@ private theorem roundExpression_fderiv (p : F) (K : E →L[ℝ] F) {x : E} (hx :
       ((Real.cos (‖x‖ / Real.sqrt 2) * (⟪x, v⟫_ℝ / ‖x‖ / Real.sqrt 2) * ‖x‖ -
         Real.sin (‖x‖ / Real.sqrt 2) * (⟪x, v⟫_ℝ / ‖x‖)) / ‖x‖ ^ 2) • K x +
       (Real.sin (‖x‖ / Real.sqrt 2) / ‖x‖) • K v := by
-  have hn := norm_hasFDerivAt hx
+  have hn := Geometry.Riemannian.Internal.hasFDerivAt_norm_of_ne hx
   have hangle : HasFDerivAt (fun y : E => ‖y‖ / Real.sqrt 2)
       ((Real.sqrt 2)⁻¹ • (‖x‖⁻¹ • innerSL ℝ x)) x := by
     simpa only [div_eq_mul_inv] using hn.mul_const (Real.sqrt 2)⁻¹

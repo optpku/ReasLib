@@ -29,8 +29,17 @@ def integralSphereHomologyOneReducedEquiv [PathConnectedSpace (sphere (0 : E) 1)
   letI := spherePuncture_contractible (-v)
   exact ((integralSphereHomologyOneKernelEquiv v).trans
     (integralZeroMapKernelReducedEquiv (singularSubspaceInclusion
-      (subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)))).trans
+      (Set.subspaceIntersection ({v}ᶜ : Set (sphere (0 : E) 1)) {-v}ᶜ)))).trans
         (integralReducedZeroHomotopyEquiv (spherePoleIntersectionHomotopyEquiv v))
+
+theorem integralSphereHomologyOneReducedEquiv_apply_val
+    [PathConnectedSpace (Metric.sphere (0 : E) 1)]
+    (v : Metric.sphere (0 : E) 1)
+    (y : integralSingularHomology 1 (Metric.sphere (0 : E) 1)) :
+    (integralSphereHomologyOneReducedEquiv v y).val =
+      integralSingularHomologyMap 0 (spherePoleIntersectionHomotopyEquiv v).toFun
+        (integralSphereHomologyOneKernelEquiv v y).val :=
+  rfl
 
 /-- The required path-connectedness is proved from actual vector-space
 rank, rather than included as a sphere-homology hypothesis. -/

@@ -19,7 +19,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open scoped Manifold ContDiff BigOperators
 
-private theorem exists_wedge_coordinates (z : Fin 3 → ℝ) :
+protected theorem Internal.exists_wedge_coordinates (z : Fin 3 → ℝ) :
     ∃ a b : Fin 3 → ℝ, ∀ i : Fin 3,
       a (bivectorIndex3 i).1 * b (bivectorIndex3 i).2 -
         a (bivectorIndex3 i).2 * b (bivectorIndex3 i).1 = z i := by
@@ -62,7 +62,7 @@ theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : 
   let z : Fin 3 → ℝ := fun i => ∑ k : Fin n, c k *
     (basis.repr (v k) (bivectorIndex3 i).1 * basis.repr (w k) (bivectorIndex3 i).2 -
       basis.repr (v k) (bivectorIndex3 i).2 * basis.repr (w k) (bivectorIndex3 i).1)
-  obtain ⟨a₀, b₀, hab⟩ := exists_wedge_coordinates z
+  obtain ⟨a₀, b₀, hab⟩ := Internal.exists_wedge_coordinates z
   let a : TangentSpace I x := basis.equivFun.symm a₀
   let b : TangentSpace I x := basis.equivFun.symm b₀
   have ha (i : Fin 3) : basis.repr a i = a₀ i :=
@@ -124,7 +124,6 @@ theorem curvatureOperatorPositiveAt_iff_sectional (g : SmoothRiemannianMetric I 
     rw [← hvalue]
     simpa only [metricAlgebraicCurvatureTensorAt_coe, metricRm04StandardAt] using
       h a b (hgram.symm ▸ hnorm)
-
 
 theorem curvatureOperatorPositiveAt_of_leastCurvatureOperatorEigenvalueAt_pos
     (g : SmoothRiemannianMetric I M) (x : M)

@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Analysis.Matrix.SymmetricSpace
 public import Mathlib.Analysis.Convex.Hull
 public import Mathlib.LinearAlgebra.Matrix.Bilinear
 public import Mathlib.LinearAlgebra.Matrix.Vec
@@ -34,19 +35,10 @@ noncomputable section
 
 namespace ReasLib.Optimization.IntegerProgramming.CorrelationPolytope
 
-/-- The symmetric correlation-coordinate space on `Fin n` is the real matrix submodule
-self-adjoint for the identity form. -/
-abbrev Space (n : ℕ) :=
-  ↥(selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ))
-
 /-- Correlation-space points act as their underlying symmetric matrices. -/
 scoped instance instCoeFunSpace {n : ℕ} :
-    CoeFun (Space n) fun _ ↦ Fin n → Fin n → ℝ :=
+    CoeFun (RealSymmetricMatrixSpace.Space n) fun _ ↦ Fin n → Fin n → ℝ :=
   ⟨fun x ↦ x.1⟩
-
-/-- The ambient symmetric matrix underlying a correlation-space point. -/
-@[expose] def Space.toMatrix {n : ℕ} (x : Space n) : Matrix (Fin n) (Fin n) ℝ :=
-  x.1
 
 /-- The ambient matrix attached to a subset of `Fin n` has entries given by the products of
 the corresponding indicator coordinates. -/
@@ -56,8 +48,7 @@ the corresponding indicator coordinates. -/
 /-- The ambient matrix attached to a correlation vertex is symmetric. -/
 theorem vertexMatrix_isSymm {n : ℕ} (S : Finset (Fin n)) :
     (vertexMatrix S).IsSymm := by
-  refine Matrix.IsSymm.ext fun i j ↦ ?_
-  simp [vertexMatrix, mul_comm]
+  exact RealSymmetricMatrixSpace.isSymm_vecMulVec_self (fun i ↦ if i ∈ S then 1 else 0)
 
 /-- The ambient matrix attached to a correlation vertex belongs to the submodule
 self-adjoint for the identity form. -/
@@ -68,27 +59,13 @@ theorem vertexMatrix_mem {n : ℕ} (S : Finset (Fin n)) :
 
 /-- The correlation vertex attached to a finite subset is its indicator self-outer product
 in the symmetric space, with the zero matrix for the empty subset. -/
-@[expose] def vertex {n : ℕ} (S : Finset (Fin n)) : Space n :=
-  ⟨vertexMatrix S, vertexMatrix_mem S⟩
+@[expose] def vertex {n : ℕ} (S : Finset (Fin n)) : RealSymmetricMatrixSpace.Space n :=
+  RealSymmetricMatrixSpace.rankOne (fun i ↦ if i ∈ S then 1 else 0)
 
 /-- The ambient matrix of the correlation vertex attached to a finite subset is its
 indicator-coordinate matrix. -/
 @[simp] theorem vertex_toMatrix {n : ℕ} (S : Finset (Fin n)) :
     (vertex S).toMatrix = vertexMatrix S :=
-  rfl
-
-/-- Every correlation-space point has a symmetric underlying real matrix. -/
-theorem Space.isSymm {n : ℕ} (x : Space n) : x.1.IsSymm :=
-  RealSymmetricMatrixSpace.mem_iff_isSymm.mp x.property
-
-/-- The ambient matrix projection preserves addition of correlation-space points. -/
-@[simp] theorem Space.toMatrix_add {n : ℕ} (x y : Space n) :
-    (x + y).toMatrix = x.toMatrix + y.toMatrix :=
-  rfl
-
-/-- The ambient matrix projection preserves real scalar multiplication. -/
-@[simp] theorem Space.toMatrix_smul {n : ℕ} (a : ℝ) (x : Space n) :
-    (a • x).toMatrix = a • x.toMatrix :=
   rfl
 
 /-- An entry of the ambient vertex matrix is the product of two subset indicators. -/
@@ -102,9 +79,8 @@ indicators. -/
 theorem vertex_apply_diag {n : ℕ} (S : Finset (Fin n)) (i : Fin n) :
     vertex S i i = if i ∈ S then (1 : ℝ) else 0 := by
   -- On the diagonal, the rank-one matrix is the square of a `0/1` indicator, hence unchanged.
-  by_cases hi : i ∈ S
-  · simp [vertex, vertexMatrix, hi]
-  · simp [vertex, vertexMatrix, hi]
+  change vertexMatrix S i i = _
+  by_cases hi : i ∈ S <;> simp [vertexMatrix, hi]
 
 /-- The entries of a correlation vertex are products of the
 two endpoint indicators. -/
@@ -116,12 +92,12 @@ theorem vertex_apply {n : ℕ} (S : Finset (Fin n)) (i j : Fin n) :
 
 /-- The correlation vertices on `Fin n` range over the indicator self-outer products of all
 finite subsets. -/
-@[expose] def vertices (n : ℕ) : Set (Space n) :=
+@[expose] def vertices (n : ℕ) : Set (RealSymmetricMatrixSpace.Space n) :=
   Set.range fun S : Finset (Fin n) ↦ vertex S
 
 /-- The real correlation polytope on `Fin n` is the convex hull of the correlation vertices
 attached to its finite subsets. -/
-@[expose] def polytope (n : ℕ) : Set (Space n) :=
+@[expose] def polytope (n : ℕ) : Set (RealSymmetricMatrixSpace.Space n) :=
   convexHull ℝ (vertices n)
 
 /-- The correlation polytope equals the convex hull of its subset-indexed indicator
@@ -161,8 +137,8 @@ theorem cutMatrix_vec_dot_eq_trace
 is convex in the symmetric correlation-coordinate space. -/
 theorem convex_cutSublevel {n : ℕ} (a : Fin n → ℝ) :
     Convex ℝ
-      {Y : Space n | Matrix.trace (cutMatrix a * Y.toMatrix) ≤ 1} := by
-  let traceLinear : Space n →ₗ[ℝ] ℝ :=
+      {Y : RealSymmetricMatrixSpace.Space n | Matrix.trace (cutMatrix a * Y.toMatrix) ≤ 1} := by
+  let traceLinear : RealSymmetricMatrixSpace.Space n →ₗ[ℝ] ℝ :=
     (Matrix.traceLinearMap (Fin n) ℝ ℝ).comp
       ((mulLeftLinearMap (Fin n) ℝ (cutMatrix a)).comp
         (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)).subtype)
@@ -189,7 +165,7 @@ theorem cut_slack_at_vertex {n : ℕ} (a b : Fin n → ℝ) (hb : is_zero_one_ve
 /-- The correlation vertex attached to any finite subset satisfies the cut inequality
 for every real coefficient vector. -/
 theorem vertex_mem_cutSublevel {n : ℕ} (a : Fin n → ℝ) (S : Finset (Fin n)) :
-    vertex S ∈ {Y : Space n | Matrix.trace (cutMatrix a * Y.toMatrix) ≤ 1} := by
+    vertex S ∈ {Y : RealSymmetricMatrixSpace.Space n | Matrix.trace (cutMatrix a * Y.toMatrix) ≤ 1} := by
   let b : Fin n → ℝ := fun i ↦ if i ∈ S then 1 else 0
   have hb : is_zero_one_vector b := is_zero_one_vector_finsetIndicator S
   change Matrix.trace (cutMatrix a * (vertex S).toMatrix) ≤ 1
@@ -201,10 +177,10 @@ theorem vertex_mem_cutSublevel {n : ℕ} (a : Fin n → ℝ) (S : Finset (Fin n)
 
 /-- For every real vector `a`, the trace pairing with `2 Diag(a) - aaᵀ` is at most `1`
 throughout the correlation polytope. -/
-theorem cut_valid {n : ℕ} (a : Fin n → ℝ) {Y : Space n} (hY : Y ∈ polytope n) :
+theorem cut_valid {n : ℕ} (a : Fin n → ℝ) {Y : RealSymmetricMatrixSpace.Space n} (hY : Y ∈ polytope n) :
     Matrix.trace (cutMatrix a * Y.toMatrix) ≤ 1 := by
   have hvertices :
-      vertices n ⊆ {Z : Space n | Matrix.trace (cutMatrix a * Z.toMatrix) ≤ 1} := by
+      vertices n ⊆ {Z : RealSymmetricMatrixSpace.Space n | Matrix.trace (cutMatrix a * Z.toMatrix) ≤ 1} := by
     rintro _ ⟨S, rfl⟩
     exact vertex_mem_cutSublevel a S
   rw [polytope_eq_convexHull] at hY

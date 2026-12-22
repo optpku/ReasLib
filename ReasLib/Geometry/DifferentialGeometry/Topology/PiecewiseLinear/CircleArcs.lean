@@ -14,6 +14,18 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+theorem exists_pair_ne_of_isPLSphere_one {S : Set E}
+    (hS : IsPLSphere 1 S) : ∃ x ∈ S, ∃ y ∈ S, x ≠ y := by
+  obtain ⟨f, hf⟩ := hS
+  have h0 : (Pi.single (0 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
+    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨1, by simp⟩⟩
+  have h1 : (Pi.single (1 : Fin 3) (1 : ℝ)) ∈ stdSimplexBoundary 2 :=
+    ⟨Convexity.StdSimplex.single_mem_coordinateSet ℝ _, ⟨0, by simp⟩⟩
+  refine ⟨f _, hf.bijOn.mapsTo h0, f _, hf.bijOn.mapsTo h1, fun h => ?_⟩
+  have heq := hf.bijOn.injOn h0 h1 h
+  have hval := congrFun heq (0 : Fin 3)
+  simp at hval
+
 theorem IsPLHomeomorphOn.image_Ioo_eq_sdiff_endpoints {a b : ℝ} (hab : a < b)
     {γ : ℝ → E} {A : Set E} (hγ : IsPLHomeomorphOn γ (Icc a b) A) :
     γ '' Ioo a b = A \ {γ a, γ b} := by
@@ -42,7 +54,7 @@ theorem IsPLHomeomorphOn.closure_sdiff_endpoints {a b : ℝ} (hab : a < b)
   rw [← hγ.image_Ioo_eq_sdiff_endpoints hab,
     ← hγ.image_closure isCompact_Icc Ioo_subset_Icc_self, closure_Ioo hab.ne, hγ.image_eq]
 
-private theorem exists_planar_circle_coordinates [FiniteDimensional ℝ E]
+theorem exists_planar_isPLHomeomorphOn_of_isPLSphere_one [FiniteDimensional ℝ E]
     {S : Set E} (hS : IsPLSphere 1 S) :
     ∃ (C : Set (EuclideanSpace ℝ (Fin 2))) (f : E → EuclideanSpace ℝ (Fin 2)),
       IsPLSphere 1 C ∧ IsPLHomeomorphOn f S C := by
@@ -59,7 +71,7 @@ theorem exists_arc_decomposition_of_isPLSphere_one [FiniteDimensional ℝ E]
     ∃ (A B : Set E) (γ δ : ℝ → E),
       IsPLHomeomorphOn γ (Icc 0 1) A ∧ IsPLHomeomorphOn δ (Icc 0 1) B ∧
         γ 0 = p ∧ γ 1 = q ∧ δ 0 = p ∧ δ 1 = q ∧ A ∪ B = S ∧ A ∩ B = {p, q} := by
-  obtain ⟨C, f, hC, hf⟩ := exists_planar_circle_coordinates hS
+  obtain ⟨C, f, hC, hf⟩ := exists_planar_isPLHomeomorphOn_of_isPLSphere_one hS
   let g := Function.invFunOn f S
   have hg : IsPLHomeomorphOn g C S := hf.symm
   obtain ⟨A, B, hcut, hA, hB⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one hC

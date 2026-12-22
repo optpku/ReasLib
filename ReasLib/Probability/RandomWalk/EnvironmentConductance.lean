@@ -347,14 +347,14 @@ theorem randomEnvironmentConductance_symmetric (W : RandomEnvironment) (x y : �
       omega
     rw [randomEnvironmentConductance, ite_eq_left hy_right]
     rw [randomEnvironmentConductance, ite_eq_right hyx_right, ite_eq_left hyx_left]
-    simpa [hy_right]
+    simp [hy_right]
   · by_cases hy_left : y = x - 1
     · -- Proof comment: if `y = x - 1`, the reverse edge is the right-neighbor branch at `y`.
       have hyx_right : x = y + 1 := by
         omega
       rw [randomEnvironmentConductance, ite_eq_right hy_right, ite_eq_left hy_left]
       rw [randomEnvironmentConductance, ite_eq_left hyx_right]
-      simpa [hy_left]
+      simp [hy_left]
     · -- Proof comment: away from nearest neighbors, both directed edge weights vanish.
       have hyx_right : x ≠ y + 1 := by
         intro hyx_right

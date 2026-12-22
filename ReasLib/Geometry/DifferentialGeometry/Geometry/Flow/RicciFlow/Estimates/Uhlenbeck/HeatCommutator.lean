@@ -248,21 +248,11 @@ theorem covariantTensorSecondDerivativeCommutatorComponents_eq_slots {q : Nat}
   rw [hcomm a b slots]
   exact half_curvature_skew_action_eq_slots R A hskewLast a b slots
 
-def covariantTensorRicciSlotAction {q : Nat}
-    (Ric : Idx -> Idx -> Real) (A : (Fin q -> Idx) -> Real)
-    (b : Fin q -> Idx) : Real :=
-  ∑ r : Fin q, ∑ c : Idx,
-    Ric (b r) c * A (Function.update b r c)
-
 def covariantTensorNablaRicciSlotAction {q : Nat}
     (nablaRic : Idx -> Idx -> Idx -> Real)
     (A : (Fin q -> Idx) -> Real) (a : Idx) (b : Fin q -> Idx) : Real :=
   ∑ r : Fin q, ∑ c : Idx,
     nablaRic a (b r) c * A (Function.update b r c)
-
-def ricciFlowConnectionVariationOrthonormal
-    (nablaRic : Idx -> Idx -> Idx -> Real) (a b c : Idx) : Real :=
-  -nablaRic a b c - nablaRic b a c + nablaRic c a b
 
 def uhlenbeckTimeDerivativeOfCovariantDerivative {q : Nat}
     (Ric : Idx -> Idx -> Real) (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -271,10 +261,10 @@ def uhlenbeckTimeDerivativeOfCovariantDerivative {q : Nat}
     (a : Idx) (b : Fin q -> Idx) : Real :=
   nablaDtA a b -
       ∑ r : Fin q, ∑ c : Idx,
-        ricciFlowConnectionVariationOrthonormal nablaRic a (b r) c *
+        lowerRHS nablaRic a (b r) c *
           A (Function.update b r c) +
     (∑ c : Idx, Ric a c * DA c b) +
-    covariantTensorRicciSlotAction Ric (DA a) b
+    DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray Ric (DA a) b
 
 def uhlenbeckCovariantDerivativeOfTimeDerivative {q : Nat}
     (Ric : Idx -> Idx -> Real) (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -282,7 +272,7 @@ def uhlenbeckCovariantDerivativeOfTimeDerivative {q : Nat}
     (nablaDtA : Idx -> (Fin q -> Idx) -> Real)
     (a : Idx) (b : Fin q -> Idx) : Real :=
   nablaDtA a b + covariantTensorNablaRicciSlotAction nablaRic A a b +
-    covariantTensorRicciSlotAction Ric (DA a) b
+    DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray Ric (DA a) b
 
 private theorem nablaRicciSkewAction_eq_slots {q : Nat}
     (nablaRic : Idx -> Idx -> Idx -> Real)
@@ -352,7 +342,7 @@ theorem uhlenbeck_time_covariantDerivative_commutator {q : Nat}
   rw [nablaRicciSkewAction_eq_slots]
   have hconnection :
       -(∑ r : Fin q, ∑ c : Idx,
-          ricciFlowConnectionVariationOrthonormal nablaRic a (b r) c *
+          lowerRHS nablaRic a (b r) c *
             A (Function.update b r c)) -
           covariantTensorNablaRicciSlotAction nablaRic A a b =
         ∑ r : Fin q, ∑ c : Idx,
@@ -361,20 +351,20 @@ theorem uhlenbeck_time_covariantDerivative_commutator {q : Nat}
     rw [covariantTensorNablaRicciSlotAction]
     calc
       _ = ∑ r : Fin q, ∑ c : Idx,
-          (-(ricciFlowConnectionVariationOrthonormal nablaRic a (b r) c *
+          (-(lowerRHS nablaRic a (b r) c *
               A (Function.update b r c)) -
             nablaRic a (b r) c * A (Function.update b r c)) := by
               simp only [Finset.sum_sub_distrib, Finset.sum_neg_distrib]
       _ = _ := by
         refine Finset.sum_congr rfl fun r _ ↦ ?_
         refine Finset.sum_congr rfl fun c _ ↦ ?_
-        simp only [ricciFlowConnectionVariationOrthonormal]
+        simp only [lowerRHS]
         ring
   calc
     uhlenbeckTimeDerivativeOfCovariantDerivative Ric nablaRic A DA nablaDtA a b -
         uhlenbeckCovariantDerivativeOfTimeDerivative Ric nablaRic A DA nablaDtA a b =
       (-(∑ r : Fin q, ∑ c : Idx,
-          ricciFlowConnectionVariationOrthonormal nablaRic a (b r) c *
+          lowerRHS nablaRic a (b r) c *
             A (Function.update b r c)) -
         covariantTensorNablaRicciSlotAction nablaRic A a b) +
           ∑ c : Idx, Ric a c * DA c b := by

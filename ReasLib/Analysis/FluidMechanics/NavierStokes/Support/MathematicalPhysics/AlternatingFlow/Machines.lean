@@ -15,8 +15,8 @@ namespace Machine
 def Admissible (M : Machine) (c : Configuration) : Prop :=
   c.state ≤ M.states ∧ ∀ i, c.tape i < M.alphabet
 
-def command (M : Machine) (q a : ℕ) : Rule :=
-  letI := neZeroThree
+def command (M : Machine) (q a : ℕ) : TapeInstruction :=
+  letI := Numerals.neZeroThree
   if q = M.states ∨ q ∈ M.haltingStates then (q, a, 1)
   else (M.instruction q a).getD (M.states, a, 1)
 
@@ -271,7 +271,7 @@ end AlternatingNS
 namespace AlternatingNS
 namespace Machine
 
-def execute (c : Configuration) (r : Rule) : Configuration where
+def execute (c : Configuration) (r : TapeInstruction) : Configuration where
   state := r.1
   head := c.head + ((r.2.2.val : ℤ) - 1)
   tape := Function.update c.tape c.head r.2.1
@@ -279,7 +279,7 @@ def execute (c : Configuration) (r : Rule) : Configuration where
 lemma step_execute (M : Machine) (c : Configuration) :
     M.step c = execute c (M.command c.state (c.tape c.head)) := step_eq_command M c
 
-lemma execute_right (c : Configuration) (r : Rule) (hd : r.2.2 = 2) :
+lemma execute_right (c : Configuration) (r : TapeInstruction) (hd : r.2.2 = 2) :
     leftDigits (execute c r) 0 = 2 * r.2.1 ∧
     (∀ j, leftDigits (execute c r) (j + 1) = leftDigits c j) ∧
     (∀ j, rightDigits (execute c r) j = rightDigits c (j + 1)) := by
@@ -294,7 +294,7 @@ lemma execute_right (c : Configuration) (r : Rule) (hd : r.2.2 = 2) :
     have he : c.head + 1 + (j : ℤ) = c.head + ((j : ℤ) + 1) := by omega
     simp [rightDigits, execute, hd, he, Function.update_of_ne hi]
 
-lemma execute_stay (c : Configuration) (r : Rule) (hd : r.2.2 = 1) :
+lemma execute_stay (c : Configuration) (r : TapeInstruction) (hd : r.2.2 = 1) :
     (∀ j, leftDigits (execute c r) j = leftDigits c j) ∧
     rightDigits (execute c r) 0 = 2 * r.2.1 ∧
     (∀ j, rightDigits (execute c r) (j + 1) = rightDigits c (j + 1)) := by
@@ -307,7 +307,7 @@ lemma execute_stay (c : Configuration) (r : Rule) (hd : r.2.2 = 1) :
     have hi : c.head + ((j : ℤ) + 1) ≠ c.head := by omega
     simp [rightDigits, execute, hd, Function.update_of_ne hi]
 
-lemma execute_left (c : Configuration) (r : Rule) (hd : r.2.2 = 0) :
+lemma execute_left (c : Configuration) (r : TapeInstruction) (hd : r.2.2 = 0) :
     (∀ j, leftDigits (execute c r) j = leftDigits c (j + 1)) ∧
     rightDigits (execute c r) 0 = leftDigits c 0 ∧
     rightDigits (execute c r) 1 = 2 * r.2.1 ∧
@@ -325,7 +325,7 @@ lemma execute_left (c : Configuration) (r : Rule) (hd : r.2.2 = 0) :
     simp [rightDigits, execute, hd, he, Function.update_of_ne hi]
 
 lemma code_execute_right (b N n : ℕ) (hb : 0 < b) (c : Configuration)
-    (hc : Window N n c) (r : Rule) (hd : r.2.2 = 2) :
+    (hc : Window N n c) (r : TapeInstruction) (hd : r.2.2 = 2) :
     leftCode b N (n + 1) (execute c r) = ((2 * r.2.1 : ℕ) + leftCode b N n c) / b ∧
     rightCode b N (n + 1) (execute c r) =
       (b : ℝ) * rightCode b N n c - rightDigits c 0 := by
@@ -343,7 +343,7 @@ lemma code_execute_right (b N n : ℕ) (hb : 0 < b) (c : Configuration)
       (rightDigits_padded N n c hc)
 
 lemma code_execute_stay (b N n : ℕ) (hb : 0 < b) (c : Configuration)
-    (hc : Window N n c) (r : Rule) (hd : r.2.2 = 1) :
+    (hc : Window N n c) (r : TapeInstruction) (hd : r.2.2 = 1) :
     leftCode b N (n + 1) (execute c r) = leftCode b N n c ∧
     rightCode b N (n + 1) (execute c r) =
       ((2 * r.2.1 : ℕ) + ((b : ℝ) * rightCode b N n c - rightDigits c 0)) / b := by
@@ -360,7 +360,7 @@ lemma code_execute_stay (b N n : ℕ) (hb : 0 < b) (c : Configuration)
       (rightDigits_padded N n c hc)]
 
 lemma code_execute_left (b N n : ℕ) (hb : 0 < b) (c : Configuration)
-    (hc : Window N n c) (r : Rule) (hd : r.2.2 = 0) :
+    (hc : Window N n c) (r : TapeInstruction) (hd : r.2.2 = 0) :
     leftCode b N (n + 1) (execute c r) =
       (b : ℝ) * leftCode b N n c - leftDigits c 0 ∧
     rightCode b N (n + 1) (execute c r) =

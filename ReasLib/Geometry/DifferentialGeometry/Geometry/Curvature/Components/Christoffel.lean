@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
 open DifferentialGeometry.Geometry.Curvature
 
-
 set_option autoImplicit false
 
 noncomputable section
@@ -35,13 +34,11 @@ def christoffelCoordAt
   christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x₀ i j k
 
-
 def christoffelCoordFun
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E) (x : M) : Real :=
   christoffelSymbolInFrame cov (coordinateFrameAt (I := I) x₀)
     (coordinateFrameAt_isLocalFrame_one (I := I) x₀) x i j k
-
 
 def christoffelCoordDerivAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -98,36 +95,6 @@ def ConnectionCurvatureCoordAt
         ∑ m : CoordinateIdx (𝕜 := Real) E,
           christoffelCurvCoeffAt (I := I) cov x₀ i k j m •
             coordinateFrameAt (I := I) x₀ m x₀
-
-
-omit [FiniteDimensional ℝ E] in
-private theorem covariantDerivative_finset_sum
-    {ι : Type*} (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (t : Finset ι) (σ : ι -> (x : M) -> TangentSpace I x)
-    {x : M} (v : TangentSpace I x)
-    (hσ : ∀ i, MDiffAt (T% (σ i)) x) :
-    (cov (t.sum σ) x) v = t.sum (fun i => (cov (σ i) x) v) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      simp [cov.isCovariantDerivativeOnUniv.zero]
-  | insert i t hit ih =>
-      have hσi : MDiffAt (T% (σ i)) x := hσ i
-      have hsum : MDiffAt (T% (t.sum σ)) x := by
-        have hsum_raw := MDifferentiableAt.sum_section (s := t) (t := σ)
-          (fun i _ => hσ i)
-        simpa using hsum_raw
-      calc
-        (cov ((insert i t).sum σ) x) v
-            = (cov (σ i + t.sum σ) x) v := by
-              simp [Finset.sum_insert, hit]
-        _ = ((cov (σ i) x + cov (t.sum σ) x) v) := by
-              rw [cov.isCovariantDerivativeOnUniv.add hσi hsum]
-        _ = (cov (σ i) x) v + (cov (t.sum σ) x) v := by
-              simp
-        _ = (insert i t).sum (fun j => (cov (σ j) x) v) := by
-              rw [ih]
-              simp [Finset.sum_insert, hit]
 
 private theorem covariantDerivative_coordFrame_coeff
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -196,7 +163,7 @@ private theorem covariantDerivative_coordFrame_coeff
               (frame i x₀) := by
             rw [hcov_congr]
       _ = ∑ a : CoordinateIdx (𝕜 := Real) E, (cov (term a) x₀) (frame i x₀) := by
-            exact covariantDerivative_finset_sum (I := I) cov
+            exact covariantDerivative_finset_sum_tangent (I := I) cov
               (Finset.univ : Finset (CoordinateIdx (𝕜 := Real) E)) term (frame i x₀) hterm_diff
       _ = ∑ a : CoordinateIdx (𝕜 := Real) E,
             (mvfderiv (I := I) (z a) x₀ (frame i x₀) • frame a x₀ +
@@ -252,7 +219,6 @@ private theorem covariantDerivative_coordFrame_coeff
     refine Finset.sum_congr rfl fun a _ => ?_
     simp [z, christoffelCoordAt, frame]
   rw [hdiag, hconn]
-
 
 private theorem coordinateFrame_covariantDeriv_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

@@ -49,7 +49,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private lemma real_le_of_sq_le_mul_self {N K : ℝ} (hN : 0 ≤ N) (hK : 0 ≤ K)
+protected lemma Internal.real_le_of_sq_le_mul_self {N K : ℝ} (hN : 0 ≤ N) (hK : 0 ≤ K)
     (h : N ^ 2 ≤ K * N) : N ≤ K := by
   rcases eq_or_lt_of_le hN with h0 | hpos
   · rw [← h0]; exact hK
@@ -84,13 +84,14 @@ theorem inverseMetricSharpFib_g0FlatY_contMDiff
           (I := I) g₁ b ((g₀.inner b (Y b)).toLinearMap))) := by
     apply metricSharp_contMDiff_total (I := I) g₁
     intro γ j
-    exact metricFlat_chartComponent_contMDiffOn (I := I) g₀ Y γ j
+    exact DifferentialGeometry.Tensor.Coordinates.inner_chartBasisVec_contMDiffOn
+      g₀ Y γ j Y.contMDiff.contMDiffOn
   refine hsharpY.congr (fun x => ?_)
   rw [inverseMetricSharpFib_g0FlatCLM_eq_metricSharp (I := I) g₀ g₁ x (Y x)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private theorem cotangent_g0FlatY_mdiffAtCotangent
+protected theorem Internal.cotangent_g0FlatY_mdiffAtCotangent
     (g₀ : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     MDiffAtCotangent (I := I)
@@ -140,7 +141,7 @@ theorem endoCov_gInvDiffRaisedField_apply
     rw [hcong]
     exact Y.mdifferentiableAt (x := x)
   have hβcot : MDiffAtCotangent (I := I) (fun b : M => cotangentToCLM (I := I) (β b)) x :=
-    cotangent_g0FlatY_mdiffAtCotangent (I := I) g₀ Y x
+    Internal.cotangent_g0FlatY_mdiffAtCotangent (I := I) g₀ Y x
   have hsharpY_mdiff :=
     ((inverseMetricSharpFib_g0FlatY_contMDiff (I := I) g₀ g₁ Y) x).mdifferentiableAt
       (by norm_num)
@@ -364,7 +365,7 @@ theorem sqrt_inner_endoCov_gInvDiffRaisedField_le
       have hpp_le2 : g₀.inner x p p ≤ (C₀ * G * Nv * Nw) * Np := by
         refine hpp_le.trans (hchain.trans ?_)
         exact le_of_eq (by ring)
-      exact real_le_of_sq_le_mul_self hNp_nn hKnn (by rw [hNp_sq]; exact hpp_le2)
+      exact Internal.real_le_of_sq_le_mul_self hNp_nn hKnn (by rw [hNp_sq]; exact hpp_le2)
     have hsharp := norm_inverseMetricSharpFib_g0Flat_le (I := I) g₀ g₁
       (ccTensorBilinSymm (I := I) g₀ T) (fun y a b => h y a b)
       (by linarith : δ < 1) hδ0 hbound x p

@@ -244,23 +244,6 @@ theorem metricConnectionDifferenceLoweredCoefficient_self_sub
     g₀ g₁ gB P htie]
   abel
 
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma koszulCovecCc_unitModel_eq_connectionDifference_inner
-    (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
-    (htie : ∀ (y : M) (v w : TangentSpace I y),
-      g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm g₀ P y v w)
-    (x : M) (a b c : TangentSpace I x) :
-    unitModel g₀ 3 (koszulCovecCc g₀ P) x
-        ![tangentSpaceModelContinuousLinearEquiv (I := I) x c,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x a,
-          tangentSpaceModelContinuousLinearEquiv (I := I) x b] =
-      g₁.inner x (PDE.DeTurck.connectionDifference g₁ g₀ x a b) c := by
-  rw [koszulCovecCc_unitModel g₀ P x a b c]
-  rw [connectionDifferenceInner_g1_eq_half_covGrad_ccTensor02Symm g₀ g₁ P htie x a b c]
-  rfl
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem metricConnectionDifferenceLoweredCoefficient_self_eq_koszulCovecCc (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -289,7 +272,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_self_eq_koszulCovecCc (g₀
     · change m ((finRotate 3).symm 2) = m 1
       rw [show (finRotate 3).symm (2 : Fin 3) = 1 by decide]
   rw [hargs]
-  simpa using (koszulCovecCc_unitModel_eq_connectionDifference_inner
+  simpa using (Parabolic.TensorSpectral.koszulCovecCc_unitModel_eq_connectionDifference_g1_inner
     g₀ g₁ P htie x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1))

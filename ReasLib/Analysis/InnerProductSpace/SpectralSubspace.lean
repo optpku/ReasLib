@@ -228,14 +228,19 @@ theorem eigenvectorBasis_repr_shifted_apply {n : ℕ} (hA : A.IsSymmetric)
   simp [hA.eigenvectorBasis_apply_self_apply hn x i, sub_eq_add_neg, add_mul,
     Algebra.smul_def]
 
-/-- The squared norm is the sum of the squared norms of the orthonormal eigenbasis coordinates. -/
-private theorem norm_sq_eq_sum_eigenvectorBasis_repr {n : ℕ} (hA : A.IsSymmetric)
-    (hn : finrank 𝕜 E = n) (x : E) :
-    ‖x‖ ^ 2 = ∑ i : Fin n, ‖(hA.eigenvectorBasis hn).repr x i‖ ^ 2 := by
-  let b := hA.eigenvectorBasis hn
+/--
+Parseval identity in the self-adjoint eigenbasis, stated with the same coordinates used in the
+Rayleigh-numerator expansion.
+-/
+theorem norm_sq_eq_sum_norm_sq_repr {T : E →ₗ[𝕜] E} {n : ℕ} (hT : T.IsSymmetric)
+    (hn : Module.finrank 𝕜 E = n) (x : E) :
+    ‖x‖ ^ 2 = ∑ i : Fin n, ‖(hT.eigenvectorBasis hn).repr x i‖ ^ 2 := by
+  let b := hT.eigenvectorBasis hn
   calc
-    ‖x‖ ^ 2 = ‖b.repr x‖ ^ 2 := by rw [b.repr.norm_map]
-    _ = ∑ i : Fin n, ‖b.repr x i‖ ^ 2 := EuclideanSpace.norm_sq_eq _
+    ‖x‖ ^ 2 = ‖b.repr x‖ ^ 2 := by
+      rw [b.repr.norm_map]
+    _ = ∑ i : Fin n, ‖b.repr x i‖ ^ 2 := by
+      rw [EuclideanSpace.norm_sq_eq]
 
 /--
 If all selected eigenvalues lie in `[c - r, c + r]`, then the centered operator
@@ -276,13 +281,13 @@ theorem norm_shifted_apply_le_of_mem_spectralSubspace {n : ℕ} (hA : A.IsSymmet
       ‖T x‖ ^ 2 ≤ (r * ‖x‖) ^ 2 := by
     calc
       ‖T x‖ ^ 2 = ∑ i : Fin n, ‖b.repr (T x) i‖ ^ 2 := by
-        exact norm_sq_eq_sum_eigenvectorBasis_repr hA hn (T x)
+        exact norm_sq_eq_sum_norm_sq_repr hA hn (T x)
       _ ≤ ∑ i : Fin n, r ^ 2 * ‖b.repr x i‖ ^ 2 :=
         Finset.sum_le_sum fun i _ => hterm i
       _ = r ^ 2 * ∑ i : Fin n, ‖b.repr x i‖ ^ 2 := by
         rw [Finset.mul_sum]
       _ = r ^ 2 * ‖x‖ ^ 2 := by
-        rw [← norm_sq_eq_sum_eigenvectorBasis_repr hA hn x]
+        rw [← norm_sq_eq_sum_norm_sq_repr hA hn x]
       _ = (r * ‖x‖) ^ 2 := by
         ring
   exact (sq_le_sq₀ (norm_nonneg _) (mul_nonneg hr (norm_nonneg x))).mp hsq
@@ -326,13 +331,13 @@ theorem mul_norm_le_norm_shifted_apply_of_mem_spectralSubspace {n : ℕ}
       (r * ‖x‖) ^ 2 = r ^ 2 * ‖x‖ ^ 2 := by
         ring
       _ = r ^ 2 * ∑ i : Fin n, ‖b.repr x i‖ ^ 2 := by
-        rw [norm_sq_eq_sum_eigenvectorBasis_repr hA hn x]
+        rw [norm_sq_eq_sum_norm_sq_repr hA hn x]
       _ = ∑ i : Fin n, r ^ 2 * ‖b.repr x i‖ ^ 2 := by
         rw [Finset.mul_sum]
       _ ≤ ∑ i : Fin n, ‖b.repr (T x) i‖ ^ 2 :=
         Finset.sum_le_sum fun i _ => hterm i
       _ = ‖T x‖ ^ 2 := by
-        rw [norm_sq_eq_sum_eigenvectorBasis_repr hA hn (T x)]
+        rw [norm_sq_eq_sum_norm_sq_repr hA hn (T x)]
   exact (sq_le_sq₀ (mul_nonneg hr (norm_nonneg x)) (norm_nonneg _)).mp hsq
 
 /--

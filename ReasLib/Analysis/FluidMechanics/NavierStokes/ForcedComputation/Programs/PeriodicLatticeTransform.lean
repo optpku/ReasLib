@@ -23,9 +23,9 @@ theorem realRingHomCompTriple :
 theorem spaceContinuousSMul : ContinuousSMul ℝ Space := inferInstance
 
 def transverseLinear : Space →L[ℝ] Space :=
-  letI := neZeroThree
-  letI := twoAtLeastTwo
-  letI := threeAtLeastTwo
+  letI := Numerals.neZeroThree
+  letI := Numerals.twoAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
   letI := realRingHomCompTriple
   letI := spaceContinuousSMul
   ContinuousLinearMap.id ℝ Space - (3 / 2 : ℝ) •
@@ -54,8 +54,8 @@ theorem transverseLinear_bound (x : Space) : ‖transverseLinear x‖ ≤ 3 * �
     _ ≤ _ := by nlinarith [norm_nonneg x]
 
 def shiftVector : Space :=
-  letI := twoAtLeastTwo
-  letI := fourAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
+  letI := Numerals.fourAtLeastTwo
   WithLp.toLp 2 ![0, 1 / 4, 0]
 def shift (q : Torus) : Torus := q + torusMk shiftVector
 

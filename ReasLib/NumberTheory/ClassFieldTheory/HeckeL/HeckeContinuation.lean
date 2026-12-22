@@ -85,7 +85,10 @@ lemma tate_integral S (f : _ → ℂ) V μ [Measure.IsHaarMeasure μ] (hV : IsOp
     simp +contextual [Z, ← d.mem_ker, indicator, ite_and, ↓map_one, finIdeleAbs,
       ideleAbs_eq_prod_of_v_eq_one, *]⟩)) fun I p _ hp ⟨t, b, ih⟩ ↦ by
     obtain ⟨v, rfl⟩ := exists_apply_eq_apply asIdeal (ofPrime hp)
-    exact ⟨_, by simp [mul_le_one₀, *], (mul_left_surjective _).forall.2 fun x ↦ by
+    have hmul : ‖χ (v.1 * I)‖ ≤ 1 := by
+      rw [map_mul, norm_mul, e]
+      exact (mul_le_of_le_one_left (norm_nonneg _) (h.norm_heckeCoeff_le v)).trans b
+    exact ⟨_, hmul, (mul_left_surjective _).forall.2 fun x ↦ by
     rw [map_mul, hl v, ← mul_assoc, div_mul_cancel, map_mul, map_mul, Nat.cast_mul,
       natCast_mul_natCast_cpow, mul_mul_mul_comm, mul_assoc, ← ih]
     by_cases (d x).1 = I <;> by_cases hv : v ∈ S <;> simp [Z, v.3, heckeCoeff, *]

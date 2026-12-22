@@ -61,7 +61,7 @@ theorem inverseMetricEvolutionEquationInFrame_of_inverse_components
       gInvDt (t : Real) x i j =
         inverseMetricEvolutionRHSInFrame (I := I) S gInv frame (t : Real) x i j := by
     unfold inverseMetricEvolutionRHSInFrame raisedRicciCompInFrame
-    exact inverseMetric_derivative_solve
+    exact Tensor.Coordinates.inverseMetric_derivative_solve
       (metric := fun a b => metricCompInFrame (I := I) S frame (t : Real) x a b)
       (ric := fun a b => ricciCompInFrame (I := I) S frame (t : Real) x a b)
       (gInv := fun a b => gInv (t : Real) x a b)

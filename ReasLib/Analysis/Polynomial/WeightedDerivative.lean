@@ -38,6 +38,8 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.SimpRw
+import ReasLib.Analysis.Complex.AffineNorm
+import all ReasLib.Analysis.SpecialFunctions.PolynomialExp
 
 /-!
 # Weighted derivatives of complex polynomials
@@ -688,15 +690,6 @@ private lemma weightedDerivative_polarNorm_lower (s : ℕ) (g : ℂ[X]) (a : ℝ
   rw [intervalIntegral.integral_congr hcast] at hnormIntegral
   exact hquot.trans (mul_le_mul_of_nonneg_left hnormIntegral (Nat.cast_nonneg s))
 
-/-- The squared norm of a real affine expression in a complex number is a quadratic. -/
-private lemma norm_affine_sq (a b : ℝ) (q : ℂ) :
-    ‖(a : ℂ) + b * q‖ ^ 2 = a ^ 2 + 2 * a * b * q.re + b ^ 2 * ‖q‖ ^ 2 := by
-  -- Expand the real and imaginary coordinates once for all subsequent product estimates.
-  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im,
-    Complex.ofReal_re, Complex.ofReal_im, Complex.mul_re, Complex.mul_im,
-    zero_mul, zero_add, sub_zero]
-  ring
-
 /-- A uniform norm bound controls a finite affine product by a quadratic in the mean real part. -/
 private lemma normAffineProduct_le {ι : Type*} [Fintype ι] (q : ι → ℂ)
     (a b k : ℝ) (hcard : 0 < Fintype.card ι) (hbound : ∀ i, ‖q i‖ ≤ k) :
@@ -707,7 +700,7 @@ private lemma normAffineProduct_le {ι : Type*} [Fintype ι] (q : ι → ℂ)
   have hn : (0 : ℝ) < Fintype.card ι := Nat.cast_pos.mpr hcard
   have hsq (i : ι) : ‖(a : ℂ) + b * q i‖ ^ 2 ≤
       a ^ 2 + 2 * a * b * (q i).re + b ^ 2 * k ^ 2 := by
-    rw [norm_affine_sq]
+    rw [Complex.norm_sq_add_real_mul]
     have hb := mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (norm_nonneg _) (hbound i) 2) (sq_nonneg b)
     linarith
@@ -1958,7 +1951,7 @@ private lemma affineMeanSquare_nonneg {ι : Type*} [Fintype ι] (q : ι → ℂ)
   have hnR : (0 : ℝ) < Fintype.card ι := Nat.cast_pos.mpr hn
   have hpoint (i : ι) : 0 ≤ a ^ 2 + 2 * a * b * (q i).re + b ^ 2 * k ^ 2 := by
     have hnorm := sq_nonneg ‖(a : ℂ) + b * q i‖
-    rw [norm_affine_sq] at hnorm
+    rw [Complex.norm_sq_add_real_mul] at hnorm
     have hsq := mul_le_mul_of_nonneg_left
       (pow_le_pow_left₀ (norm_nonneg _) (hq i) 2) (sq_nonneg b)
     linarith
@@ -2595,7 +2588,7 @@ private lemma scaledAffineMeanSquare_le {ι : Type*} [Fintype ι] (q : ι → �
   have hpoint (i : ι) : ‖1 - (t : ℂ) * ((a : ℂ) * q i)‖ ^ 2 ≤
       1 - 2 * a * t * (q i).re + a ^ 2 * t ^ 2 * k ^ 2 := by
     rw [hfactor]
-    have hnorm := norm_affine_sq 1 (-a * t) (q i)
+    have hnorm := Complex.norm_sq_add_real_mul 1 (-a * t) (q i)
     norm_num only [Complex.ofReal_one, one_pow, one_mul] at hnorm
     rw [hnorm]
     have hsq := mul_le_mul_of_nonneg_left
@@ -2947,29 +2940,6 @@ private lemma productQuadraticMajorant_le_gaussian (a k x t : ℝ)
     nlinarith only [mul_le_mul_of_nonneg_left ht1 ha0, ha1]
   simpa only [neg_mul] using hpoly.trans (quadratic_le_gaussian (a * t) hu0 hu1)
 
-/-- At a nonpositive argument, the exponential is bounded by its quadratic Taylor polynomial. -/
-private lemma exp_neg_le_quadratic (v : ℝ) (hv : 0 ≤ v) :
-    Real.exp (-v) ≤ 1 - v + v ^ 2 / 2 := by
-  -- The difference has nonnegative derivative by the tangent-line inequality for exp.
-  let F : ℝ → ℝ := fun v ↦ 1 - v + v ^ 2 / 2 - Real.exp (-v)
-  have hF : Continuous F := by fun_prop
-  have hd (v : ℝ) : HasDerivAt F (-1 + v + Real.exp (-v)) v := by
-    have hp := ((hasDerivAt_const v (1 : ℝ)).sub (hasDerivAt_id v)).add
-      (((hasDerivAt_id v).pow 2).div_const 2)
-    apply (hp.sub ((hasDerivAt_id v).neg.exp)).congr_deriv
-    simp only [Pi.neg_apply, id_eq, Nat.cast_ofNat, Nat.reduceSub, pow_one, mul_one]
-    ring
-  have hmono : MonotoneOn F (Set.Icc (0 : ℝ) v) := by
-    apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v) hF.continuousOn
-    · intro z _
-      exact (hd z).hasDerivWithinAt
-    · intro z _
-      linarith only [Real.add_one_le_exp (-z)]
-  have hbound := hmono ⟨le_rfl, hv⟩ ⟨hv, le_rfl⟩ hv
-  simp only [F, neg_zero, zero_pow two_ne_zero, sub_zero, zero_div, add_zero,
-    Real.exp_zero, sub_self] at hbound
-  linarith only [hbound]
-
 /-- A Gaussian real-power bound retains the negative quadratic correction in its majorant. -/
 private lemma rpow_le_gaussianCorrection (b u p : ℝ) (hb : 0 ≤ b) (hp : 0 ≤ p)
     (hgaussian : b ≤ Real.exp (-u - u ^ 2 / 10)) :
@@ -2980,7 +2950,7 @@ private lemma rpow_le_gaussianCorrection (b u p : ℝ) (hb : 0 ≤ b) (hp : 0 �
   have hexponent : (-u - u ^ 2 / 10) * p = -p * u + -(p * u ^ 2 / 10) := by ring
   rw [hexponent, Real.exp_add] at hpower
   have hv : 0 ≤ p * u ^ 2 / 10 := by positivity
-  have hcorrection := exp_neg_le_quadratic (p * u ^ 2 / 10) hv
+  have hcorrection := Real.exp_neg_le_one_sub_add_sq_half hv
   have hpolynomial : 1 - p * u ^ 2 / 10 + (p * u ^ 2 / 10) ^ 2 / 2 =
       1 - p * u ^ 2 / 10 + p ^ 2 * u ^ 4 / 200 := by ring
   rw [hpolynomial] at hcorrection

@@ -27,9 +27,9 @@ def hamiltonPTimeDerivativeComponent
     (a b c : Idx) : Real :=
   nablaDtRic a b c - nablaDtRic b a c -
     ∑ p : Idx,
-      ricciFlowConnectionVariationOrthonormal nablaRic a c p * Ric p b +
+      lowerRHS nablaRic a c p * Ric p b +
     ∑ p : Idx,
-      ricciFlowConnectionVariationOrthonormal nablaRic b c p * Ric p a
+      lowerRHS nablaRic b c p * Ric p a
 
 def hamiltonRawRicciReactionComponent
     (R : Idx -> Idx -> Idx -> Idx -> Real)
@@ -70,14 +70,14 @@ theorem hamilton_ricci_reaction_uhlenbeck_correction
         covariantTensorNablaRicciSlotAction nablaRic
           (fun slots : Fin 2 -> Idx => Ric (slots 0) (slots 1)) a
           (fun q : Fin 2 => if q = 0 then b else c) +
-      covariantTensorRicciSlotAction Ric
+      DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray Ric
           (fun slots : Fin 2 -> Idx => nablaRic a (slots 0) (slots 1))
           (fun q : Fin 2 => if q = 0 then b else c) =
       hamiltonNablaRicciReactionComponent R nablaR Ric nablaRic a b c := by
   classical
   simp only [hamiltonNablaRawRicciReactionComponent,
     hamiltonNablaRicciReactionComponent,
-    covariantTensorNablaRicciSlotAction, covariantTensorRicciSlotAction,
+    covariantTensorNablaRicciSlotAction, DifferentialGeometry.Tensor0SBundle.covariantEndomorphismActionArray,
     Fin.sum_univ_two, Function.update_apply]
   simp only [↓reduceIte, Fin.isValue, one_ne_zero, zero_ne_one]
   have hOne :
@@ -179,11 +179,6 @@ def hamiltonPHeatComponent
     uhlenbeckHeatNablaRicciComponent Ric nablaRic nablaDtRic nabla3Ric b a c
 
 omit [DecidableEq Idx] in
-private theorem sum_swap_two (F : Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ b : Idx, F a b) = ∑ a : Idx, ∑ b : Idx, F b a := by
-  exact Finset.sum_comm.trans (by rfl)
-
-omit [DecidableEq Idx] in
 private theorem hamiltonP_reaction_regroup
     (R : Idx -> Idx -> Idx -> Idx -> Real)
     (Ric : Idx -> Idx -> Real)
@@ -254,8 +249,7 @@ private theorem hamiltonP_reaction_regroup
             refine Finset.sum_congr rfl fun e _ => ?_
             rw [hCurv d e]
       _ = ∑ d : Idx, ∑ e : Idx, R a d e b * nablaRic e d c := by
-            exact sum_swap_two
-              (fun d e => R a e d b * nablaRic d e c)
+            exact Finset.sum_comm (f := fun d e => R a e d b * nablaRic d e c)
   have hSlotA :
       curvatureSlotActionContraction R
           (fun e (slots : Fin 2 -> Idx) => nablaRic e (slots 0) (slots 1)) a

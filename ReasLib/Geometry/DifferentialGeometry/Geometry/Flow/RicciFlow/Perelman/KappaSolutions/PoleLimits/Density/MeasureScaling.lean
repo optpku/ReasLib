@@ -29,7 +29,7 @@ private local instance endpointDensityComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
-private local instance endpointDensityMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance endpointDensityBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity

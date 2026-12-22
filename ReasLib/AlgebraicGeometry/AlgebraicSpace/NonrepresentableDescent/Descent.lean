@@ -55,15 +55,9 @@ theorem affineLineHom_eq (k' : Type u) [Field k'] :
           (CommRingCat.ofHom (Polynomial.toMvPolynomial (ULift.up (0 : Fin 1))).toRingHom) :=
   rfl
 
-/-- The ground scheme `Spec(k)`. -/
-abbrev ground (k : Type u) [Field k] : Scheme.{u} := Spec (CommRingCat.of k)
-
-/-- The ground scheme is the spectrum of `k`. -/
-theorem ground_eq (k : Type u) [Field k] : ground k = Spec (CommRingCat.of k) := rfl
-
 /-- The covering morphism `Spec(k') → Spec(k)`. -/
 @[expose] def groundCover (k k' : Type u) [Field k] [Field k'] [Algebra k k'] :
-    Spec (CommRingCat.of k') ⟶ ground k :=
+    Spec (CommRingCat.of k') ⟶ (Spec (.of k)) :=
   Spec.map (CommRingCat.ofHom (algebraMap k k'))
 
 /-- The covering morphism is `Spec` of the algebra map. -/
@@ -149,13 +143,5 @@ theorem galActAffineLine_eq (k k' : Type u) [Field k] [Field k'] [Algebra k k'] 
       (PuncturedAffineSpace.coordinateModelIso (ULift.{u} (Fin 1)) k').hom ≫
         Spec.map (CommRingCat.ofHom (MvPolynomial.map (galConj k k' hdeg).toRingHom)) ≫
           (PuncturedAffineSpace.coordinateModelIso (ULift.{u} (Fin 1)) k').inv := rfl
-
-/-- Viewing `X` over `Spec(k)` via `S → Spec(k)`. -/
-@[expose] def toGround (k : Type u) [Field k] : base k ⟶ ground k :=
-  Spec.map (CommRingCat.ofHom Polynomial.C)
-
-/-- The morphism `S → Spec(k)` is `Spec` of the constant-coefficient map. -/
-theorem toGround_eq (k : Type u) [Field k] :
-    toGround k = Spec.map (CommRingCat.ofHom Polynomial.C) := rfl
 
 end AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent

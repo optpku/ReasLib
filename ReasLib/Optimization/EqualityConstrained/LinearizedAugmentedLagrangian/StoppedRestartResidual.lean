@@ -97,14 +97,6 @@ theorem finiteStoppedReturnedResidual_eq_selected
     StoppedSafeguardedRestart.returnedMultiplier_apply]
   rfl
 
-/-- Default unwrapping agrees with ordinary unwrapping
-on a finite extended natural. -/
-private lemma finiteStoppedUntopD_eq_untop (a : ℕ∞) (d : ℕ) (ha : a ≠ ⊤) :
-    a.untopD d = a.untop ha := by
-  cases a using ENat.recTopCoe with
-  | top => exact False.elim (ha rfl)
-  | coe k => rfl
-
 /-- A finite first-accepted index lies in its success
 event. -/
 theorem finiteStoppedSelected_mem_success
@@ -115,7 +107,7 @@ theorem finiteStoppedSelected_mem_success
     omega ∈ successEvent restart ((firstAccepted restart omega).untopD 0) := by
   have hindex : (firstAccepted restart omega).untopD 0 =
       (firstAccepted restart omega).untop htermination :=
-    finiteStoppedUntopD_eq_untop _ 0 htermination
+    ENat.untopD_eq_untop _ 0 htermination
   rw [hindex]
   have hcompletion := firstAccepted_completion restart omega htermination
   rw [completionIndicator_eq_true] at hcompletion

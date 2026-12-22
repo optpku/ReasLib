@@ -6,6 +6,14 @@ Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Source: https://github.com/openai/math
+The two real cast estimates are adapted from the following files
+at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0).
+* lean/OAI/MathematicalPhysics/AlternatingFlow/ExpNames.lean
+* lean/OAI/MathematicalPhysics/NavierStokes/VelocityDetection/CenterPaths.lean
+-/
+
 module
 
 public import Mathlib.Algebra.Order.Ring.Abs
@@ -39,6 +47,21 @@ theorem abs_neg_one_pow_sub_pow_succ {R : Type*} [Ring R] [LinearOrder R]
   rw [pow_succ, mul_neg_one, sub_neg_eq_add, ← mul_two, abs_mul,
     abs_neg_one_pow, abs_two, one_mul]
 
+/-- A rational number has absolute value at most the absolute value of its numerator. -/
+lemma Rat.abs_cast_le_natAbs_num (q : ℚ) : |(q : ℝ)| ≤ q.num.natAbs := by
+  have h : (q.den : ℝ) ≥ 1 := by exact_mod_cast q.den_pos
+  rw [Rat.cast_def, abs_div, ← Int.cast_abs, ← Int.natCast_natAbs, Int.cast_natCast,
+    abs_of_nonneg (Nat.cast_nonneg _)]
+  exact div_le_self (Nat.cast_nonneg _) h
+
+/-- The real images of distinct natural numbers are at least one unit apart. -/
+theorem Nat.one_le_abs_cast_sub_cast {k l : ℕ} (hkl : k ≠ l) :
+    (1 : ℝ) ≤ |(k : ℝ) - l| := by
+  rcases lt_or_gt_of_ne hkl with h | h
+  · have h' : (k : ℝ) + 1 ≤ l := by exact_mod_cast Nat.succ_le_of_lt h
+    exact le_abs.mpr (Or.inr (by linarith))
+  · have h' : (l : ℝ) + 1 ≤ k := by exact_mod_cast Nat.succ_le_of_lt h
+    exact le_abs.mpr (Or.inl (by linarith))
 
 namespace Real
 

@@ -257,7 +257,7 @@ lemma InfimalConvolution.gradient_mem_subdifferential_of_isMinOn
     · have hv_top : f v = ⊤ := le_antisymm le_top (not_lt.mp hv)
       have htop :
           (f □ ω.toEReal) x + ((inner ℝ g (y - x) : ℝ) : EReal) ≤ ⊤ := le_top
-      simpa [hv_top] using htop
+      simp [hv_top]
   rcases hreal x with ⟨rx, hrx⟩
   rcases hreal y with ⟨ry, hry⟩
   rw [hrx, hry] at hEReal
@@ -614,7 +614,7 @@ lemma quadraticUpperModel_infimalConvolution_toReal
     have hprod :
         ‖g - gε‖ * ‖d‖ ≤ δ / 2 := by
       have hmul := mul_le_mul_of_nonneg_right hnorm_le_sigma (norm_nonneg d)
-      exact le_trans hmul (by simpa [hsigma_mul])
+      exact le_trans hmul (by simp [hsigma_mul])
     have hinner :
         inner ℝ (gε - g) d ≤ δ / 2 := by
       have hcs : inner ℝ (gε - g) d ≤ ‖gε - g‖ * ‖d‖ := by

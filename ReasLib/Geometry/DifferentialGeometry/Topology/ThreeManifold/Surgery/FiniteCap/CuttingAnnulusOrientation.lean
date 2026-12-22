@@ -20,7 +20,7 @@ private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

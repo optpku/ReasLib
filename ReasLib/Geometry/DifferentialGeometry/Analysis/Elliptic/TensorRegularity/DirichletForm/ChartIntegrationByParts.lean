@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
@@ -32,7 +31,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma contDiff_of_contDiffOn_zero_off_closed
+protected lemma Internal.contDiff_of_contDiffOn_zero_off_closed
     {P : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     {U K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
@@ -44,17 +43,17 @@ private lemma contDiff_of_contDiffOn_zero_off_closed
   exact fun x hx => Classical.byContradiction fun ho => hx (hzero x ho)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma euclidPartial_eq_zero_of_notMem_tsupport
-    {g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+lemma _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport
+    {u : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (l : Fin (Module.finrank ℝ E))
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
-    (hy : y ∉ tsupport g) :
-    euclidPartial (E := E) l g y = 0 := by
+    (hy : y ∉ tsupport u) :
+    euclidPartial (E := E) l u y = 0 := by
   rw [euclidPartial_def, fderiv_of_notMem_tsupport ℝ hy]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma contDiff_of_contDiffOn_chartTarget
+protected lemma Internal.contDiff_of_contDiffOn_chartTarget_of_tsupport
     (α : M)
     {g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
@@ -70,7 +69,7 @@ private lemma contDiff_coeff_mul_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => f y * g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine Internal.contDiff_of_contDiffOn_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub (hf.mul hg) ?_
   intro y hy
@@ -84,12 +83,12 @@ private lemma contDiff_coeff_mul_partial_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => f y * euclidPartial (E := E) l g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine Internal.contDiff_of_contDiffOn_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
     (hf.mul (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l hg)) ?_
   intro y hy
-  rw [euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy, mul_zero]
+  rw [Analysis.Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hy, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 lemma contDiff_partial_coeff_mul_test
@@ -99,7 +98,7 @@ lemma contDiff_partial_coeff_mul_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => euclidPartial (E := E) l f y * g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine Internal.contDiff_of_contDiffOn_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
     ((euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l hf).mul hg) ?_
@@ -107,11 +106,11 @@ lemma contDiff_partial_coeff_mul_test
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasCompactSupport_coeff_mul_test
-    {f g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hg_support : HasCompactSupport g) :
-    HasCompactSupport (fun y => f y * g y) :=
-  hg_support.mul_left
+lemma hasCompactSupport_mul_chartTest
+    {h φ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
+    (hφ_cs : HasCompactSupport φ) :
+    HasCompactSupport (fun y => h y * φ y) :=
+  hφ_cs.mul_left
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma hasCompactSupport_coeff_mul_partial_test
@@ -125,7 +124,7 @@ private lemma hasCompactSupport_coeff_mul_partial_test
     intro y hy
     rw [Function.mem_support] at hy
     by_contra hy'
-    exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy')
+    exact hy (Analysis.Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hy')
   exact hpartial_support.mul_left
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -160,7 +159,7 @@ theorem chartTarget_integral_byParts
   rw [DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume
     (E := E)]
   have hg_global : ContDiff ℝ ∞ g :=
-    contDiff_of_contDiffOn_chartTarget (I := I) (M := M) α hg hg_tsub
+    Internal.contDiff_of_contDiffOn_chartTarget_of_tsupport (I := I) (M := M) α hg hg_tsub
   have hcontDiff_fg : ContDiff ℝ ∞ (fun y => f y * g y) :=
     contDiff_coeff_mul_test (I := I) (M := M) α hf hg hg_tsub
   have hcontDiff_f_dg :
@@ -170,7 +169,7 @@ theorem chartTarget_integral_byParts
       ContDiff ℝ ∞ (fun y => euclidPartial (E := E) l f y * g y) :=
     contDiff_partial_coeff_mul_test (I := I) (M := M) α l hf hg hg_tsub
   have hsupp_fg : HasCompactSupport (fun y => f y * g y) :=
-    hasCompactSupport_coeff_mul_test (E := E) hg_support
+    hasCompactSupport_mul_chartTest (E := E) hg_support
   have hsupp_f_dg :
       HasCompactSupport (fun y => f y * euclidPartial (E := E) l g y) :=
     hasCompactSupport_coeff_mul_partial_test (E := E) l hg_support
@@ -223,7 +222,7 @@ theorem chartTarget_integral_byParts
       f y * fderiv ℝ g y (EuclideanSpace.single l 1) = 0 := by
     intro y hy
     have hy' : y ∉ tsupport g := fun hyg => hy (hg_tsub hyg)
-    have := euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy'
+    have := Analysis.Parabolic.TensorSpectral.euclidPartial_zero_off_tsupport (E := E) l hy'
     rw [euclidPartial_def] at this
     rw [this, mul_zero]
   have hzero_df_g : ∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α →

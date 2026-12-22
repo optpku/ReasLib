@@ -289,13 +289,6 @@ instance instIsDefectiveDistributionFunction_finiteCdf (μ : Measure ℝ)
     ext x
     exact finiteCdf_apply μ x
 
-/-- A real sub-probability measure gives rise to a defective distribution function. -/
-theorem isDefectiveDistributionFunction_finiteCdf
-    (μ : Measure ℝ) (hμ : IsSubProbabilityMeasure μ) :
-    IsDefectiveDistributionFunction
-      (finiteCdf μ (hfinite := IsSubProbabilityMeasure.isFiniteMeasure μ (hμ := hμ))) :=
-  instIsDefectiveDistributionFunction_finiteCdf μ (hμ := hμ)
-
 /-- The Lebesgue–Stieltjes measure of the cumulative function of a finite real measure
 recovers the measure. -/
 theorem finiteCdf_measure (μ : Measure ℝ) [hfinite : IsFiniteMeasure μ] :
@@ -324,14 +317,14 @@ private noncomputable abbrev defectiveMeasureFiniteCdf
 private theorem isDefectiveDistributionFunction_subprobabilityFiniteCdf
     (μ : {μ : Measure ℝ // IsSubProbabilityMeasure μ}) :
     IsDefectiveDistributionFunction (subprobabilityFiniteCdf μ) :=
-  isDefectiveDistributionFunction_finiteCdf μ.1 μ.2
+  @instIsDefectiveDistributionFunction_finiteCdf μ.1 μ.2
 
 /-- The cumulative function of the Lebesgue–Stieltjes measure of a defective distribution
 function is defective. -/
 private theorem isDefectiveDistributionFunction_defectiveMeasureFiniteCdf
     (F : {F : StieltjesFunction ℝ // IsDefectiveDistributionFunction F}) :
     IsDefectiveDistributionFunction (defectiveMeasureFiniteCdf F) :=
-  isDefectiveDistributionFunction_finiteCdf F.1.measure
+  @instIsDefectiveDistributionFunction_finiteCdf F.1.measure
     (IsDefectiveDistributionFunction.isSubProbabilityMeasure F.1 (hF := F.2))
 
 /-- Probability measures on `ℝ` are in bijection with distribution functions via the canonical

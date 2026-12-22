@@ -80,17 +80,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [SigmaCompactSpace M] in
-private lemma lieCorrectionZero_iteratedCovGrad_succ_cometricDT_zero (g₀ : SmoothRiemannianMetric I M) (s m : ℕ) :
-    iteratedCovGrad (I := I) g₀ (s + 2) s (m + 1)
-      (pureTrace g₀ g₀ s) = 0 := by
-  induction m with
-  | zero =>
-      rw [iteratedCovGrad_succ, iteratedCovGrad_zero]
-      exact pureTrace_self_covGrad_eq_zero g₀ s
-  | succ m' ih =>
-      rw [iteratedCovGrad_succ, ih, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_zero]
-
 theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -110,7 +99,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
   classical
   obtain ⟨Λsf, Fsf, hΛsf_nn, hFsf_nn, hsf⟩ :=
     _root_.DifferentialGeometry.Analysis.Sobolev.lieFirstOrder_sharpFlat_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
-  obtain ⟨c0, hc0_nn, hc0⟩ := CurvatureCoefficientDifferenceJetTower.exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ (s + 2) s
+  obtain ⟨c0, hc0_nn, hc0⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ (s + 2) s
     (pureTrace g₀ g₀ s)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : 0 ≤ fr := Nat.cast_nonneg _
@@ -185,7 +174,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
               ((iteratedCovGrad (I := I) g₀ (s + 2) (s + 2) l W).toSection x) = 0 := by
       intro i' _ hi'0
       obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hi'0
-      rw [lieCorrectionZero_iteratedCovGrad_succ_cometricDT_zero (I := I) (M := M) g₀ s m]
+      rw [Parabolic.TensorSpectral.iteratedCovGrad_succ_cometricDoubleTraceField_eq_zero (I := I) (M := M) g₀ s m]
       rw [show ((0 : SmoothCcTensor g₀ (s + 2) (s + (m + 1))).toSection x) =
           (0 : TensorRSSpace (s + 2) (s + (m + 1)) I x) from by
         rw [SmoothCcTensor.toSection_zero]; rfl]
@@ -480,7 +469,7 @@ lemma lieCorrectionZero_iV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x 
   have hRHS : Tensor0SSpace.toModel
       (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) 1 x V B) w =
       Tensor0SSpace.toModel B (Fin.cons (show E from V) (fun k => (show E from w k))) :=
-    CurvatureCoefficientDifferenceJetTower.interiorProduct_toModel_eval_pal (I := I) (M := M) 1 x V B w
+    Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 1 x V B w
   rw [hRHS]
   have hrepr := smoothOrthoFrame_sum_inner g₁ x V
   have hexp : Tensor0SSpace.toModel B (Fin.cons (show E from V) (fun k => (show E from w k))) =
@@ -555,7 +544,7 @@ lemma lieCorrectionZero_cdV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x
   apply ContinuousMultilinearMap.ext
   intro w
   beta_reduce
-  rw [CurvatureCoefficientDifferenceJetTower.interiorProduct_toModel_eval_pal (I := I) (M := M) 1 x V
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 1 x V
     (connectionDifferenceFib (I := I) g₁ g₀ x om) w]
   rw [slotInsertEndomorphism_apply_eval]
   have hLHS : Tensor0SSpace.toModel (connectionDifferenceFib (I := I) g₁ g₀ x om)
@@ -572,7 +561,7 @@ lemma lieCorrectionZero_cdV_fiber (g₀ g₁ gB : SmoothRiemannianMetric I M) (x
       (Fin.cons V (fun k => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w k)))]
     congr 1
   rw [hLHS]
-  rw [_root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om
+  rw [Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om
     (Function.update w 0
       ((tangentLinearMapToModel
         (PDE.DeTurck.connectionDifference (I := I) g₁ g₀ x V)) (w 0)))]
@@ -1130,15 +1119,6 @@ theorem lieCorrectionZero_total_decomp (g₀ g₁ g_bg : SmoothRiemannianMetric 
   rw [lieCorrectionZero_amix_fiber (I := I) (M := M) g₀ g₁ g_bg x D]
   rw [lieCorrectionZero_riem_fiber (I := I) (M := M) g₀ g₁ x D]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma lieCorrectionZero_iteratedCovGrad_sub (g : SmoothRiemannianMetric I M) (r s q : ℕ)
-    (A B : SmoothCcTensor g r s) :
-    iteratedCovGrad (I := I) g r s q (A - B) =
-      iteratedCovGrad (I := I) g r s q A - iteratedCovGrad (I := I) g r s q B := by
-  rw [sub_eq_add_neg, iteratedCovGrad_add, iteratedCovGrad_neg, sub_eq_add_neg]
-
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1210,10 +1190,10 @@ lemma lieCorrectionZero_NEndoIns_decomp (g₀ g₁ g_bg : SmoothRiemannianMetric
     sub_apply, sub_apply]
   rw [slotInsertEndomorphism_apply_eval, slotInsertEndomorphism_apply_eval,
     slotInsertEndomorphism_apply_eval, slotInsertEndomorphism_apply_eval]
-  rw [_root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om _,
-    _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om _,
-    _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om _,
-    _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om _]
+  rw [Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om _,
+    Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om _,
+    Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om _,
+    Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om _]
   rw [Function.update_self, Function.update_self, Function.update_self, Function.update_self]
   simp only [tangentLinearMapToModel_apply, ContinuousLinearEquiv.symm_apply_apply]
   rw [show lieCorrectionZeroNEndo (I := I) g₀ g₁ g_bg x

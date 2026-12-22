@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Approximation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
@@ -42,14 +43,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance instMeasurableSpaceE_L2CompactnessTranslationIntegral : MeasurableSpace E := borel E
-local instance instBorelSpaceE_L2CompactnessTranslationIntegral : BorelSpace E := ⟨rfl⟩
-local instance instOpensMeasurableSpaceE_L2CompactnessTranslationIntegral :
-    OpensMeasurableSpace E := by infer_instance
-local instance instMeasurableAddE_L2CompactnessTranslationIntegral : MeasurableAdd E := by
-  infer_instance
-local instance instMeasurableNegE_L2CompactnessTranslationIntegral : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {ψ : E → ℝ}
 
@@ -88,7 +83,7 @@ theorem integral_norm_sq_translateL2_sub_le_sq_of_tsupport_subset_ball
       ∂kernelMeasure (E := E) ψ ≤ η ^ 2 := by
   classical
   let μ : Measure E := kernelMeasure (E := E) ψ
-  haveI : MeasureTheory.IsProbabilityMeasure μ :=
+  have : MeasureTheory.IsProbabilityMeasure μ :=
     ⟨kernelMeasure_univ (E := E) (ψ := ψ) hψc hψcs hψ0 hψint⟩
   have hμzero : μ ((Metric.ball (0 : E) δ)ᶜ) = 0 := by
     simpa [μ] using kernelMeasure_compl_ball_eq_zero_of_tsupport_subset (E := E) (ψ := ψ) hψsupp

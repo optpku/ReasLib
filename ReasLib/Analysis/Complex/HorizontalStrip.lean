@@ -7,6 +7,8 @@ module
 public import Mathlib.Analysis.Complex.PhragmenLindelof
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Complex.AbsMax
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # Maximum principles on symmetric horizontal strips
@@ -64,3 +66,45 @@ theorem horizontal_strip_strict (ha : 0 < a)
   exact h₀.ne (Eq.trans (hconst h0) he)
 
 end PhragmenLindelof
+
+/-- The positive term in the squared derivative estimate on the lines of height ±π/4. -/
+protected lemma Complex.Internal.pi_cosh_two_mul_sub_bounds (x : ℝ) :
+    0 < π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2 := by
+  have h_cosh : 1 + 2 * x ^ 2 ≤ Real.cosh (2 * x) := by
+    rw [Real.cosh_two_mul, Real.sinh_sq]
+    have hx_le := Real.self_le_sinh_iff.mpr (abs_nonneg x)
+    linarith [Real.cosh_two_mul x, Real.sinh_sq x,
+      show x ^ 2 ≤ Real.sinh x ^ 2 by
+        rw [← sq_abs x, ← sq_abs (Real.sinh x), Real.abs_sinh]
+        exact pow_le_pow_left₀ (abs_nonneg x) hx_le 2]
+  calc 0 < π * (1 - π / 4) := by
+        apply mul_pos Real.pi_pos
+        linarith [Real.pi_lt_four]
+    _ = π - π ^ 2 / 4 := by ring
+    _ ≤ (π - π ^ 2 / 4) + (2 * π - 4) * x ^ 2 := by
+      have : 0 ≤ 2 * π - 4 := by linarith [Real.pi_gt_three]
+      linarith [mul_nonneg this (sq_nonneg x)]
+    _ = π * (1 + 2 * x ^ 2) - π ^ 2 / 4 - 4 * x ^ 2 := by ring
+    _ ≤ π * Real.cosh (2 * x) - π ^ 2 / 4 - 4 * x ^ 2 := by
+      apply sub_le_sub_right
+      apply sub_le_sub_right
+      exact mul_le_mul_of_nonneg_left h_cosh Real.pi_pos.le
+
+/-- The real inequality for the derivative estimate on the lines of height ±π/2. -/
+protected lemma Complex.Internal.half_strip_real_bound (x : ℝ) :
+    (x + Real.sinh x * Real.cosh x) ^ 2 + (π / 2) ^ 2 ≤
+      (x ^ 2 + (π / 2) ^ 2) * Real.cosh x ^ 4 := by
+  have hx : x ^ 2 ≤ Real.sinh x ^ 2 := by
+    rw [← sq_abs x, ← sq_abs (Real.sinh x), Real.abs_sinh]
+    exact pow_le_pow_left₀ (abs_nonneg x) (Real.self_le_sinh_iff.mpr (abs_nonneg _)) 2
+  have ha : 2 ≤ (π / 2) ^ 2 := by nlinarith [Real.pi_gt_three]
+  calc
+    _ ≤ 2 * Real.sinh x ^ 2 * (1 + Real.cosh x ^ 2) + (π / 2) ^ 2 := by
+      nlinarith [sq_nonneg (x - Real.sinh x * Real.cosh x)]
+    _ = 2 * (Real.cosh x ^ 4 - 1) + (π / 2) ^ 2 := by
+      rw [Real.sinh_sq]
+      ring
+    _ ≤ (π / 2) ^ 2 * (Real.cosh x ^ 4 - 1) + (π / 2) ^ 2 := by
+      gcongr
+      exact sub_nonneg.mpr (one_le_pow₀ (Real.one_le_cosh _))
+    _ ≤ _ := by nlinarith [mul_nonneg (sq_nonneg x) (show 0 ≤ Real.cosh x ^ 4 by positivity)]

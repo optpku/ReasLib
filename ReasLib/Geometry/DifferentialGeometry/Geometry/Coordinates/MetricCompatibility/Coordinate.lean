@@ -132,7 +132,7 @@ theorem invCovZeroLocal
           gInv x k a * DG a m + DU k a * G a m := by
       intro a
       simpa [F, DG, DU, G, mul_comm, mul_left_comm, mul_assoc] using
-        mvfderiv_mul_real (I := I) (x := x) (X x)
+        DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) (x := x) (X x)
           (hginv_mdiff k a) (hmetric_mdiff a m)
     have hzero_raw :
         mvfderiv (I := I)
@@ -146,7 +146,7 @@ theorem invCovZeroLocal
             x (X x)
             =
           mvfderiv (I := I) (fun _ : M => if k = m then 1 else 0) x (X x) :=
-            deriv_congr_nhds (I := I) (X x) (hinvN k m)
+            PDE.RicciFlow.mvfderiv_eventuallyEq_congr (I := I) (X x) (hinvN k m)
         _ = 0 := by
             simp [mvfderiv]
     have hF_eq :
@@ -418,7 +418,6 @@ theorem gInvCovZeroAt
       (coordinateFrameSet_open (I := I) x₀)
       (coordinateFrameAt_mem (I := I) x₀)
       hginv_mdiff hmetric_mdiff k l
-
 
 end Components
 

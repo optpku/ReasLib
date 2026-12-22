@@ -136,7 +136,7 @@ private theorem liminf_mem_sequentialLiminfValuesAt [MetricSpace X] (f : X → E
     have hsource : NeBot (comap f (nhds L) ⊓ nhds x) := NeBot.of_map hmap
     simpa [inf_comm] using hsource
   -- Local instance justification (proof-local temporary data): needed by sequence extraction.
-  haveI : NeBot (nhds x ⊓ comap f (nhds L)) := hne
+  have : NeBot (nhds x ⊓ comap f (nhds L)) := hne
   rcases exists_seq_tendsto (nhds x ⊓ comap f (nhds L)) with ⟨u, hu⟩
   have hu' := tendsto_inf.1 hu
   refine ⟨u, hu'.1, ?_⟩

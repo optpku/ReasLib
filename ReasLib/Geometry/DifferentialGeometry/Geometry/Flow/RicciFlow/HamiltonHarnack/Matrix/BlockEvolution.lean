@@ -5,7 +5,6 @@ Project repository: https://github.com/optpku/ReasLib
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matrix.Quadratic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matrix.TestFields
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Matrix.Quadratic
 
 /-! # Exact evolution of the matrix quadratic form -/
 

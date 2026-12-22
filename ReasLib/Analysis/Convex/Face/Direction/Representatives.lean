@@ -76,7 +76,7 @@ lemma IsDirectionOf.exists_pos_smul
       calc
         (t - t') • d = t • d - t' • d := by
           simpa using (sub_smul t t' d)
-        _ = 0 := by simpa [hEq']
+        _ = 0 := by simp [hEq']
     rcases smul_eq_zero.mp hzero with ht | hdzero
     · exact sub_eq_zero.mp ht
     · exact (hdne hdzero).elim
@@ -95,7 +95,7 @@ lemma IsDirectionOf.exists_pos_smul
       d0 = x + u • d - x0 := h1'
       _ = x + u • d - (x + s • d) := by simp [hx0eq]
       _ = u • d - s • d := by
-        simpa [add_assoc] using (add_sub_add_left_eq_sub (u • d) (s • d) x)
+        simp
       _ = (u - s) • d := by
         symm
         simpa using (sub_smul u s d)
@@ -126,7 +126,7 @@ lemma IsDirectionOf.exists_pos_smul
         _ = x + (s • d + t • (r • d)) := by
           simp [add_assoc]
         _ = x + (s • d + (t * r) • d) := by
-          simp [smul_smul, mul_comm, mul_left_comm, mul_assoc]
+          simp [smul_smul, mul_comm]
         _ = x + (s + t * r) • d := by
           have hsum : s • d + (t * r) • d = (s + t * r) • d := by
             symm
@@ -148,12 +148,12 @@ lemma IsDirectionOf.exists_pos_smul
     have hmul := congrArg (fun v => (1 / r) • v) hd0eq'
     have hmul' : (1 / r) • d0 = d := by
       calc
-        (1 / r) • d0 = (1 / r) • (r • d) := by simpa [hd0eq']
+        (1 / r) • d0 = (1 / r) • (r • d) := by simp [hd0eq']
         _ = (1 / r * r) • d := by simp [smul_smul]
         _ = d := by
           have hcoef : (r⁻¹ * r : ℝ) = 1 := by
             field_simp [hrne]
-          simpa [hcoef]
+          simp [hcoef]
     exact hmul'.symm
   refine ⟨1 / r, ?_, hd_eq⟩
   exact one_div_pos.mpr hrpos

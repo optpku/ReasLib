@@ -33,7 +33,7 @@ theorem specMap_mapOfSpec
     (f : X ⟶ Spec (CommRingCat.of K)) (x : X) :
     Spec.map (CommRingCat.ofHom (mapOfSpec f x)) =
       X.fromSpecResidueField x ≫ f := by
-  letI : (f x).asIdeal.IsPrime := (f x).isPrime
+  let : (f x).asIdeal.IsPrime := (f x).isPrime
   rw [show CommRingCat.ofHom (mapOfSpec f x) =
       CommRingCat.ofHom (algebraMap K (f x).asIdeal.ResidueField) ≫
         (Scheme.Spec.residueFieldIso (CommRingCat.of K) (f x)).inv ≫
@@ -52,11 +52,11 @@ theorem exists_section_through_closedPoint_of_isAlgClosed
     ∃ g : Spec (CommRingCat.of K) ⟶ X.left,
       g ≫ X.hom = 𝟙 _ ∧ g (IsLocalRing.closedPoint K) = x.1 := by
   -- Local instance justification (defeq pin): use the algebra structure induced by `X.hom`.
-  letI : Algebra K (X.left.residueField x.1) := algebraOfSpec X.hom x.1
+  let : Algebra K (X.left.residueField x.1) := algebraOfSpec X.hom x.1
   have hxIntegral : Algebra.IsIntegral K (X.left.residueField x.1) := hx.isIntegral
   have hbij : Function.Bijective (mapOfSpec X.hom x.1) := by
     -- Local instance justification (proof-local temporary data): expose algebraicity to the bijectivity theorem.
-    letI : Algebra.IsIntegral K (X.left.residueField x.1) := hxIntegral
+    let : Algebra.IsIntegral K (X.left.residueField x.1) := hxIntegral
     simpa using
       (IsAlgClosed.algebraMap_bijective_of_isIntegral
         (k := K) (K := X.left.residueField x.1))

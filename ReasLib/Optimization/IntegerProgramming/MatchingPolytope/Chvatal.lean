@@ -223,11 +223,7 @@ private lemma finsetIndicator_dot_eq_sum
           · simp [h]
           · simp [h]
     _ = S.sum x := by
-          simpa using
-            (Finset.sum_filter
-              (s := (Finset.univ : Finset G.edgeSet))
-              (p := fun e : G.edgeSet ↦ e ∈ S)
-              (f := x)).symm
+          simp
 
 /-- The blossom coefficient vector sums exactly the coordinates indexed by
 `(G.inducedEdgeCoordFinset U)`. -/
@@ -236,17 +232,6 @@ lemma blossomVector_dot_eq_inducedEdgeSum
     blossomVector G U ⬝ᵥ x = ((G.inducedEdgeCoordFinset U)).sum x :=
   finsetIndicator_dot_eq_sum G (G.inducedEdgeCoordFinset U) x
 
-/-- The endpoint finset of an edge-coordinate is the unordered pair of
-its canonical `Sym2.out` endpoints. -/
-private lemma edgeToFinset_eq_pair
-    (e : G.edgeSet) :
-    ((e : Sym2 V).toFinset) = {e.1.out.1, e.1.out.2} := by
-  -- Rewrite the edge through its canonical endpoint presentation.
-  calc
-    ((e : Sym2 V).toFinset) = (s(e.1.out.1, e.1.out.2)).toFinset := by
-      simpa [e.1.out_eq]
-    _ = {e.1.out.1, e.1.out.2} := Sym2.toFinset_mk_eq
-
 /-- The vertices incident to an edge-coordinate `e` are exactly the two
 canonical endpoints of `e`. -/
 private lemma incidentVertexFinset_eq_edgeToFinset
@@ -254,7 +239,7 @@ private lemma incidentVertexFinset_eq_edgeToFinset
     (Finset.univ.filter fun w : V ↦ e ∈ incidentEdgeFinset G w) = (e : Sym2 V).toFinset := by
   -- Both finsets encode the same vertex-membership predicate `w ∈ (e : Sym2 V)`.
   ext w
-  simp [mem_incidentEdgeFinset_iff, SimpleGraph.edge_mem_incidenceSet_iff]
+  simp [mem_incidentEdgeFinset_iff]
 
 /-- The full matching constraints imply the degree relaxation by discarding the odd-set inequalities. -/
 private lemma matchingConstraintSet_subset_matchingDegreeConstraintSet :
@@ -395,7 +380,7 @@ theorem blossom_isMatchingDegreeSystemChvatalInequality
     have hne : e.1.out.1 ≠ e.1.out.2 := by
       have hadj : G.Adj e.1.out.1 e.1.out.2 := by
         have he : s(e.1.out.1, e.1.out.2) ∈ G.edgeSet := by
-          simpa [e.1.out_eq] using e.prop
+          simp [e.1.out_eq]
         exact (SimpleGraph.mem_edgeSet (G := G) (v := e.1.out.1) (w := e.1.out.2)).1 he
       exact G.ne_of_adj hadj
     by_cases heU : e ∈ (G.inducedEdgeCoordFinset U)
@@ -404,7 +389,7 @@ theorem blossom_isMatchingDegreeSystemChvatalInequality
       have hsum_eq_one :
           (Finset.univ.filter fun w : V ↦ e ∈ incidentEdgeFinset G w).sum u = 1 := by
         -- On an induced edge, both canonical endpoints contribute `1/2`.
-        rw [incidentVertexFinset_eq_edgeToFinset (G := G) e, edgeToFinset_eq_pair (G := G) e]
+        rw [incidentVertexFinset_eq_edgeToFinset (G := G) e, edge_toFinset_eq_pair (G := G) e]
         norm_num [u, hne, hEnds.1, hEnds.2]
       -- The chosen slack vanishes on induced edges because the aggregate coefficient is already `1`.
       simp [v, blossomVector, heU, hsum_eq_one]
@@ -412,7 +397,7 @@ theorem blossom_isMatchingDegreeSystemChvatalInequality
           0 ≤ (Finset.univ.filter fun w : V ↦ e ∈ incidentEdgeFinset G w).sum u := by
         -- Outside the induced-edge case, the blossom coefficient is `0`, so nonnegativity comes
         -- from summing nonnegative endpoint weights.
-        rw [incidentVertexFinset_eq_edgeToFinset (G := G) e, edgeToFinset_eq_pair (G := G) e]
+        rw [incidentVertexFinset_eq_edgeToFinset (G := G) e, edge_toFinset_eq_pair (G := G) e]
         by_cases h₁ : e.1.out.1 ∈ U <;> by_cases h₂ : e.1.out.2 ∈ U <;> simp [u, hne, h₁, h₂]
       have hblossom : blossomVector G U e = 0 := by
         simp [blossomVector, heU]
@@ -481,7 +466,7 @@ private lemma matchingPolytope_subset_matchingDegreeChvatalClosure :
       rw [dotProduct_sum]
       refine Finset.sum_congr rfl ?_
       intro i hi
-      simpa [smul_eq_mul] using dotProduct_smul c (w i) (z i)
+      simp [smul_eq_mul]
     _ ≤ ∑ i, w i * β := by
           refine Finset.sum_le_sum ?_
           intro i hi
@@ -576,9 +561,9 @@ private lemma incidentIncidenceSum_eq_degree
       incidentInH.card = (H.spanningCoe.incidenceFinset v).card := by
         simpa using congrArg Finset.card hmap
       _ = H.spanningCoe.degree v := by
-        simpa using H.spanningCoe.card_incidenceFinset_eq_degree v
+        simp
       _ = H.degree v := by
-        simpa using (Subgraph.degree_spanningCoe (G' := H) v)
+        simp
   calc
     (incidentEdgeFinset G v).sum (H.edgeIncidenceVector ℝ) = (incidentInH.card : ℝ) := hsum
     _ = H.degree v := by
@@ -672,7 +657,7 @@ lemma halfOddCycleIncidence_spec
             simpa only [Set.coe_toFinset] using
               SimpleGraph.Subgraph.sum_edgeIncidenceVector_induced p.toSubgraph U.toFinset
       _ = Fintype.card p.toSubgraph.edgeSet := by
-            simpa [hInduce]
+            simp [hInduce]
   have hdot :
       blossomVector G U ⬝ᵥ x = (Fintype.card p.toSubgraph.edgeSet : ℝ) / 2 := by
     rw [blossomVector_dot_eq_inducedEdgeSum (G := G) U x]

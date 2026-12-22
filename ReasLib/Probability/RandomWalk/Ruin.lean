@@ -244,6 +244,7 @@ theorem ruinProbability_le_exp_cgf_root {θStar k₀ : ℝ}
   rw [ruinProbability_def, hruin_union]
   exact hreal_union_le
 
+omit [MeasurableSpace Ω] in
 /-- Along a path whose increments are all `±1`, every partial sum is
 an integer-valued real number. -/
 private theorem partialSum_integerValued_of_twoPoint {ω : Ω}
@@ -263,12 +264,13 @@ private theorem partialSum_integerValued_of_twoPoint {ω : Ω}
       rcases hω n with hstep | hstep
       · refine ⟨z - 1, ?_⟩
         rw [hsucc, hz, hstep]
-        simpa [sub_eq_add_neg] using (Int.cast_sub z 1).symm
+        simp [sub_eq_add_neg]
       · refine ⟨z + 1, ?_⟩
         rw [hsucc, hz, hstep]
         rw [Int.cast_add]
         norm_num
 
+omit [IsProbabilityMeasure μ] in
 /-- Coordinatewise almost-everywhere equality of two increment
 processes transports to almost-everywhere equality of all finite partial sums. -/
 private theorem partialSum_ae_eq_of_incrementModification {Y1 Y2 : ℕ → Ω → ℝ}
@@ -282,6 +284,7 @@ private theorem partialSum_ae_eq_of_incrementModification {Y1 Y2 : ℕ → Ω �
   intro j hj
   exact hω j
 
+omit [IsProbabilityMeasure μ] in
 /-- Coordinatewise almost-everywhere equality of two increment
 processes transports the strict-ruin event for a fixed initial capital. -/
 private theorem ruinEvent_ae_eq_of_incrementModification {Y1 Y2 : ℕ → Ω → ℝ}
@@ -305,6 +308,7 @@ theorem ruinProbability_congr {Y1 Y2 : ℕ → Ω → ℝ}
   -- Rewrite the ruin event through the a.e.-equality of all finite partial sums.
   exact measureReal_congr (ruinEvent_ae_eq_of_incrementModification hYY k₀)
 
+omit [IsProbabilityMeasure μ] in
 /-- A coordinatewise almost-everywhere modification preserves the
 `±1` support condition. -/
 private theorem twoPoint_ae_of_ae_eq {Y1 Y2 : ℕ → Ω → ℝ}
@@ -316,6 +320,7 @@ private theorem twoPoint_ae_of_ae_eq {Y1 Y2 : ℕ → Ω → ℝ}
   -- Replace the modified increment by the original one inside the two-point alternative.
   simpa [hω] using hstep
 
+omit [MeasurableSpace Ω] in
 /-- On a path with `±1` increments, strict ruin by time `N` from
 capital `k₀` is equivalent to the shifted capital hitting `0` by time `N`. -/
 private theorem finiteRuin_iff_shiftedHitZero_of_twoPoint {ω : Ω} {k₀ N : ℕ}
@@ -424,6 +429,7 @@ private theorem shiftedCapitalProcessAdapted
   -- The natural filtration already sees `partialSum Y n`, so the shifted version is adapted too.
   exact (hS n).add measurable_const
 
+omit [IsProbabilityMeasure μ] in
 /-- The shifted exponential process is a fixed scalar multiple of the
 Cramér-Lundberg exponential martingale once `cgf (Y 0) μ θ⋆ = 0`. -/
 private theorem shiftedCapitalExponentialProcess_apply {θStar : ℝ} {k₀ : ℕ}
@@ -544,6 +550,7 @@ private theorem shiftedCapitalExponentialProcess_tendsto_zero_ae {θStar : ℝ} 
   simpa [c, Pi.smul_apply, shiftedCapitalExponentialProcess_apply (Y := Y) (μ := μ) (k₀ := k₀)
     hroot] using hω.const_mul c
 
+omit [MeasurableSpace Ω] in
 /-- Stopping the shifted exponential process at the first hit of `0`
 before time `N` splits into the hit contribution `1` and the no-hit terminal remainder. -/
 private theorem stoppedShiftedCapitalExponential_repr {θStar : ℝ} {k₀ : ℕ} (N : ℕ) :
@@ -840,10 +847,8 @@ private theorem ruinProbability_eq_exp_cgf_root_of_two_point_steps_of_measurable
         ∀ᵐ ω ∂μ, ‖Real.exp (ϑ * Y 0 ω)‖ ≤ max (Real.exp (-ϑ)) (Real.exp ϑ) := by
       filter_upwards [h_two_point 0] with ω hω
       rcases hω with hω | hω
-      · simpa [Real.norm_eq_abs, hω] using
-          (le_max_left (Real.exp (-ϑ)) (Real.exp ϑ))
-      · simpa [Real.norm_eq_abs, hω] using
-          (le_max_right (Real.exp (-ϑ)) (Real.exp ϑ))
+      · simp [Real.norm_eq_abs, hω]
+      · simp [Real.norm_eq_abs, hω]
     -- The `±1` support turns every exponential moment into a bounded measurable function.
     exact Integrable.mono' (integrable_const (max (Real.exp (-ϑ)) (Real.exp ϑ))) hExp_meas
       hExp_bound
@@ -1044,6 +1049,7 @@ private def measurableIncrementRepresentative
     (hY_ident : ∀ n, IdentDistrib (Y n) (Y 0) μ μ) : ℕ → Ω → ℝ :=
   fun n ↦ (hY_ident n).aemeasurable_fst.mk (Y n)
 
+omit [IsProbabilityMeasure μ] in
 /-- The chosen measurable representative agrees almost everywhere with
 the original increment process. -/
 private theorem ae_eq_measurableIncrementRepresentative
@@ -1053,6 +1059,7 @@ private theorem ae_eq_measurableIncrementRepresentative
   -- The measurable representative is obtained by modifying only on a null set.
   simpa [measurableIncrementRepresentative] using (hY_ident n).aemeasurable_fst.ae_eq_mk
 
+omit [IsProbabilityMeasure μ] in
 /-- The chosen representative process is genuinely measurable in each
 coordinate. -/
 private theorem measurable_measurableIncrementRepresentative
@@ -1062,6 +1069,7 @@ private theorem measurable_measurableIncrementRepresentative
   -- The representative is built from the measurable version attached to `IdentDistrib`.
   simpa [measurableIncrementRepresentative] using (hY_ident n).aemeasurable_fst.measurable_mk
 
+omit [IsProbabilityMeasure μ] in
 /-- Replacing each increment by the measurable representative keeps
 the family identically distributed with the time-`0` representative. -/
 private theorem identDistrib_measurableIncrementRepresentative

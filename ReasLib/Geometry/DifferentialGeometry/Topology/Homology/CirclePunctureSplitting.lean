@@ -279,18 +279,18 @@ theorem circleArcCycle_boundary :
 
 def circleArcIntersection : integralSingularCoefficients ⟶
     (integralSingularChains
-      ↥(subspaceIntersection polePunctured antipolePunctured)).X 0 :=
+      ↥(Set.subspaceIntersection polePunctured antipolePunctured)).X 0 :=
   integralChainHom 0 (integralVertexChain
     (⟨⟨circleWest, circleWest_mem_antipolePunctured⟩, circleWest_mem_polePunctured⟩ :
-      ↥(subspaceIntersection polePunctured antipolePunctured)) -
+      ↥(Set.subspaceIntersection polePunctured antipolePunctured)) -
     integralVertexChain
       (⟨⟨circleEast, circleEast_mem_antipolePunctured⟩, circleEast_mem_polePunctured⟩ :
-      ↥(subspaceIntersection polePunctured antipolePunctured)))
+      ↥(Set.subspaceIntersection polePunctured antipolePunctured)))
 
 theorem circleArcIntersection_inclusion :
     circleArcIntersection ≫ (integralSingularChainMap
         (singularSubspaceInclusion
-          (subspaceIntersection polePunctured antipolePunctured))).f 0 =
+          (Set.subspaceIntersection polePunctured antipolePunctured))).f 0 =
       circleUpperArcChain ≫ (integralSingularChains ↥antipolePunctured).d 1 0 := by
   unfold circleArcIntersection
   rw [integralChainHom_comp_map, circleUpperArcChain_boundary]
@@ -300,9 +300,9 @@ theorem circleArcIntersection_inclusion :
 
 theorem circleArcIntersection_boundary :
     circleArcIntersection ≫ (integralSingularChains
-      ↥(subspaceIntersection polePunctured antipolePunctured)).d 0 0 = 0 := by
+      ↥(Set.subspaceIntersection polePunctured antipolePunctured)).d 0 0 = 0 := by
   rw [(integralSingularChains
-      ↥(subspaceIntersection polePunctured antipolePunctured)).shape 0 0 (by simp),
+      ↥(Set.subspaceIntersection polePunctured antipolePunctured)).shape 0 0 (by simp),
     Limits.comp_zero]
 
 local instance : PathConnectedSpace PunctureCircle :=
@@ -313,10 +313,10 @@ theorem integralSphereHomologyOneReducedEquiv_circlePoleArcCycle_apply_val :
         (integralHomologyClassOf 0 circleArcCycle circleArcCycle_boundary)).val =
       integralSingularHomologyMap 0 (spherePoleIntersectionHomotopyEquiv circlePole).toFun
         (((integralSingularChains
-              ↥(subspaceIntersection polePunctured antipolePunctured)).liftCycles
+              ↥(Set.subspaceIntersection polePunctured antipolePunctured)).liftCycles
             circleArcIntersection 0 ChainComplex.next_nat_zero circleArcIntersection_boundary ≫
           (integralSingularChains
-              ↥(subspaceIntersection polePunctured antipolePunctured)).homologyπ 0)
+              ↥(Set.subspaceIntersection polePunctured antipolePunctured)).homologyπ 0)
           (ULift.up 1)) :=
   integralSphereHomologyOneReducedEquiv_liftCycles_apply circlePole circleArcCycle
     circleArcCycle_boundary circleLowerArcChain circleUpperArcChain rfl circleArcIntersection
@@ -348,7 +348,7 @@ theorem integralSphereHomologyOneReducedEquiv_eq_zero_of_mem_poleComplement
   simp only [homologicalComplex_liftCycles_zero]
   have hz0 : (integralSingularHomologyMap 0 (spherePoleIntersectionHomotopyEquiv circlePole).toFun)
       (0 : integralSingularHomology 0
-        ↥(subspaceIntersection polePunctured antipolePunctured)) = 0 :=
+        ↥(Set.subspaceIntersection polePunctured antipolePunctured)) = 0 :=
     map_zero _
   simpa using hz0
 

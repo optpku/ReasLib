@@ -55,6 +55,7 @@ private theorem isCompactOperator_of_finiteDimensionalRange
     (isCompactOperator_id_iff_finiteDimensional (𝕜 := ℝ)).2 h_range_fin
   exact (hId.clm_comp K.range.subtypeL).comp_clm K.rangeRestrict
 
+omit [MeasureTheory.SFinite μ] in
 /-- An `L²(μ; L²(μ))` section field defines a bounded operator on
 real `L²(Ω)`. -/
 private theorem sectionFieldOperator_add_apply
@@ -65,6 +66,7 @@ private theorem sectionFieldOperator_add_apply
   -- The section-field operator is linear in the test vector through `innerSL`.
   rw [(innerSL ℝ).map_add, ContinuousLinearMap.add_compLp]
 
+omit [MeasureTheory.SFinite μ] in
 /-- The section-field operator is scalar-linear in the test vector. -/
 private theorem sectionFieldOperator_smul_apply
     (u : MeasureTheory.Lp (MeasureTheory.Lp ℝ 2 μ) 2 μ)
@@ -184,9 +186,7 @@ theorem sectionFieldOperator_indicator_eq_rankOne
       (MeasureTheory.Lp.simpleFunc.indicatorConst 2 hs hμs.ne v :
         MeasureTheory.Lp (MeasureTheory.Lp ℝ 2 μ) 2 μ) =
         MeasureTheory.indicatorConstLp 2 hs hμs.ne v := by
-    simpa using
-      (MeasureTheory.Lp.simpleFunc.coe_indicatorConst
-        (p := (2 : ℝ≥0∞)) (μ := μ) (hs := hs) (hμs := hμs.ne) (c := v))
+    simp
   rw [hcoe]
   -- Compare both operators pointwise on each test vector.
   ext f
@@ -201,9 +201,9 @@ theorem sectionFieldOperator_indicator_eq_rankOne
         MeasureTheory.Lp.coeFn_smul (inner ℝ v f)
           (MeasureTheory.indicatorConstLp 2 hs hμs.ne (1 : ℝ))] with x hxComp hxv hx1 hxSmul
   by_cases hx : x ∈ s
-  · simpa [sectionFieldOperator, InnerProductSpace.rankOne_apply, hx, hs, real_inner_comm, hxComp, hxv, hx1,
+  · simp [sectionFieldOperator, InnerProductSpace.rankOne_apply, hx, real_inner_comm, hxComp, hxv, hx1,
       hxSmul]
-  · simpa [sectionFieldOperator, InnerProductSpace.rankOne_apply, hx, hs, real_inner_comm, hxComp, hxv, hx1,
+  · simp [sectionFieldOperator, InnerProductSpace.rankOne_apply, hx, hxComp, hxv, hx1,
       hxSmul]
 
 /-- Simple `L²(μ)`-valued section fields induce compact operators. -/
@@ -551,9 +551,7 @@ private theorem finiteRectKernel_memLp
   classical
   induction A using Finset.induction_on with
   | empty =>
-      simpa using
-        (MeasureTheory.MemLp.zero' (μ := MeasureTheory.Measure.prod μ μ)
-          (p := (2 : ℝ≥0∞)))
+      simp
   | @insert a A ha ih =>
       -- Add one rectangle summand to the already square-integrable finite rectangle family.
       have hRect :
@@ -697,6 +695,7 @@ private theorem finiteRectKernelOperator_isCompact
               (fun x y ↦ ∑ i ∈ A, rectangleKernel (Ω := Ω) (s i) (t i) (c i) x y) hRest))
       exact hRectCompact.add hRestCompact
 
+omit [MeasureTheory.SFinite μ] in
 /-- Measurable rectangles generate a measure-dense set algebra for the
 product measure. -/
 private theorem measurableRectangleAlgebraMeasureDense [MeasureTheory.SigmaFinite μ] :
@@ -724,6 +723,7 @@ private theorem measurableRectangleAlgebraMeasureDense [MeasureTheory.SigmaFinit
     MeasureTheory.Measure.MeasureDense.of_generateFrom_isSetAlgebra_sigmaFinite
       MeasureTheory.isSetAlgebra_generateSetAlgebra h_span_alg h_generate
 
+omit [MeasurableSpace Ω] in
 /-- The indicator of a measurable rectangle is exactly a one-term rectangle
 kernel. -/
 private theorem rectangleIndicator_eq_rectangleKernel
@@ -770,6 +770,7 @@ private theorem IsFiniteRectKernel.isCompactOperator
     finiteRectKernelOperator_isCompact (μ := μ) (A := Finset.univ) c s t
       (fun i _ ↦ hs i) (fun i _ ↦ ht i) (fun i _ ↦ hμs i) (fun i _ ↦ hμt i)
 
+omit [MeasurableSpace Ω] in
 /-- Multiplying two rectangle kernels multiplies their coefficients and
 intersects their sides. -/
 private theorem rectangleKernel_mul
@@ -779,8 +780,9 @@ private theorem rectangleKernel_mul
   -- Expand the four indicators pointwise and simplify the resulting cases.
   by_cases hs : x ∈ s <;> by_cases hu : x ∈ u <;>
       by_cases ht : y ∈ t <;> by_cases hv : y ∈ v <;>
-    simp [rectangleKernel, hs, hu, ht, hv, mul_assoc, mul_left_comm, mul_comm]
+    simp [rectangleKernel, hs, hu, ht, hv, mul_comm]
 
+omit [MeasureTheory.SFinite μ] in
 /-- A single measurable finite-measure rectangle is a finite rectangle
 kernel. -/
 private theorem isFiniteRectKernel_rectangle
@@ -799,6 +801,7 @@ private theorem isFiniteRectKernel_rectangle
   · funext x y
     simp
 
+omit [MeasureTheory.SFinite μ] in
 /-- The zero kernel is a finite rectangle kernel. -/
 private theorem isFiniteRectKernel_zero :
     IsFiniteRectKernel (μ := μ) (fun _ _ ↦ 0) := by
@@ -814,6 +817,7 @@ private theorem isFiniteRectKernel_zero :
   · funext x y
     simp
 
+omit [MeasureTheory.SFinite μ] in
 /-- A finite family of rectangle kernels indexed by any finite type can be
 repackaged into the `Fin n` witness used by `IsFiniteRectKernel`. -/
 private theorem isFiniteRectKernel_ofFintype
@@ -842,6 +846,7 @@ private theorem isFiniteRectKernel_ofFintype
       (e.symm.sum_comp
         (fun i : ι ↦ rectangleKernel (Ω := Ω) (s i) (t i) (c i) x y)).symm
 
+omit [MeasureTheory.SFinite μ] in
 /-- Scalar multiplication preserves the finite rectangle kernel class. -/
 private theorem IsFiniteRectKernel.smul
     {φ : Ω → Ω → ℝ}
@@ -852,8 +857,9 @@ private theorem IsFiniteRectKernel.smul
   refine ⟨n, fun i ↦ a * c i, s, t, hs, ht, hμs, hμt, ?_⟩
   -- Rescaling the coefficients rescales the whole finite rectangle sum pointwise.
   funext x y
-  simp [rectangleKernel, Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+  simp [rectangleKernel, Finset.mul_sum, mul_assoc]
 
+omit [MeasureTheory.SFinite μ] in
 /-- Finite rectangle kernels are closed under pointwise addition. -/
 private theorem IsFiniteRectKernel.add
     {φ ψ : Ω → Ω → ℝ}
@@ -875,6 +881,7 @@ private theorem IsFiniteRectKernel.add
       (hμs := fun i ↦ by cases i <;> simp [hμsφ, hμsψ])
       (hμt := fun i ↦ by cases i <;> simp [hμtφ, hμtψ]))
 
+omit [MeasureTheory.SFinite μ] in
 /-- Finite rectangle kernels are closed under pointwise multiplication. -/
 private theorem IsFiniteRectKernel.mul
     {φ ψ : Ω → Ω → ℝ}
@@ -1047,7 +1054,7 @@ private theorem finiteBoxRectAlgebraIndicator_isFiniteRectKernel
                 (-1 : ℝ) * ((a ∩ box).indicator (fun _ ↦ (1 : ℝ)) (x, y))) := by
         funext x y
         by_cases hz_box : (x, y) ∈ box <;> by_cases hz_a : (x, y) ∈ a <;>
-          simp [hz_box, hz_a, box, sub_eq_add_neg]
+          simp [hz_box, hz_a, box]
       exact hcompl_eq ▸ hsum
   | union a b ha hb ihA ihB =>
       have hmul :
@@ -1090,8 +1097,8 @@ private theorem finiteBoxRectAlgebraIndicator_isFiniteRectKernel
         funext x y
         by_cases hz_box : (x, y) ∈ box <;>
             by_cases hz_a : (x, y) ∈ a <;> by_cases hz_b : (x, y) ∈ b <;>
-          simp [hz_box, hz_a, hz_b, box, sub_eq_add_neg, add_assoc, add_left_comm, add_comm,
-            mul_assoc, mul_left_comm, mul_comm]
+          simp [hz_box, hz_a, hz_b, box, add_assoc, add_comm,
+            mul_comm]
       exact hunion_eq ▸ hfinal
 
 /-- A box-local rectangle algebra indicator is square-integrable on the
@@ -1174,6 +1181,7 @@ private theorem kernelOperator_sub_norm_le
   -- norm bound finishes the comparison.
   exact kernelOperator_norm_le (μ := μ) (k := fun x y ↦ φ x y - ψ x y) hsub hdiff
 
+omit [MeasureTheory.SFinite μ] in
 /-- The `L²(μ × μ)` norm of a kernel equals the square root of its
 squared energy integral. -/
 private theorem kernelLpNorm_eq_sqrt_integral_sq
@@ -1703,9 +1711,7 @@ private theorem exists_rectKernelApprox_tendsto
                   rw [← MeasureTheory.MemLp.toLp_sub h_kernel hφμ, hsubAmbient_eq]
           _ = ENNReal.toReal
                 (MeasureTheory.eLpNorm (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) 2 ambient) := by
-                  simpa using
-                    (MeasureTheory.Lp.norm_toLp
-                      (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hsubAmbient)
+                  simp
           _ = ENNReal.toReal
                 (MeasureTheory.eLpNorm
                   (coreBox.indicator (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2)) 2 ambient) := by
@@ -1718,9 +1724,7 @@ private theorem exists_rectKernelApprox_tendsto
                 (MeasureTheory.eLpNorm (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) 2 νS) := by
                 rw [hνS_eq]
           _ = ‖hsubCore.toLp (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2)‖ := by
-                simpa using
-                  (MeasureTheory.Lp.norm_toLp
-                    (fun z : Ω × Ω ↦ k z.1 z.2 - φ z.1 z.2) hsubCore).symm
+                simp
       have hcore_norm_eq :
           ‖hkνS.toLp (fun z : Ω × Ω ↦ k z.1 z.2) -
               hφνS.toLp (fun z : Ω × Ω ↦ φ z.1 z.2)‖ =
@@ -1811,7 +1815,7 @@ private theorem exists_rectKernelApprox_tendsto
             (fun z : Ω × Ω ↦ c * φ z.1 z.2) =ᵐ[(MeasureTheory.Measure.prod μ μ).restrict
               coreBoxᶜ] 0 := by
           filter_upwards [hφ_off] with z hz
-          simp [hz, smul_eq_mul]
+          simp [hz]
         refine ⟨fun x y ↦ c * φ x y, hsmul, hsmulνS, hsmul_off, ?_⟩
         calc
           MeasureTheory.MemLp.toLp (fun z : Ω × Ω ↦ c * φ z.1 z.2) hsmulνS =

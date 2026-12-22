@@ -80,13 +80,6 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X]
 
-private theorem relative_cochain_pullback_zero (n : ℕ) (A : Set X)
-    (p : (integralRelativeCochains A).X n) :
-    integralSingularCochainPullback n (singularSubspaceInclusion A)
-      ((integralRelativeCochainInclusion A).f n p) = 0 :=
-  congrArg (fun f : integralRelativeCochains A ⟶ integralSingularCochains A => f.f n p)
-    (integralRelativeCochainInclusion_comp A)
-
 private theorem twoSet_cochain_ambient_eq (n : ℕ) (A B : Set X)
     (p : (integralTwoSetRelativeCochains A B).X n) :
     (integralRelativeCochainInclusion A).f n
@@ -159,7 +152,8 @@ private theorem exists_relative_cochain_decomposition_of_correction (n : ℕ) (A
   let ιB := integralRelativeCochainInclusion B
   let p := ιA.f n (pA.f n b + fA.f n η)
   let q := ιB.f n (pB.f n b - fB.f n η)
-  refine ⟨p, q, relative_cochain_pullback_zero n A _, relative_cochain_pullback_zero n B _, ?_, ?_⟩
+  refine ⟨p, q, integralSingularCochainPullback_relativeInclusion_eq_zero n A _,
+    integralSingularCochainPullback_relativeInclusion_eq_zero n B _, ?_, ?_⟩
   · have hc : ιA.f n (fA.f n η) = ιB.f n (fB.f n η) :=
       twoSet_cochain_ambient_eq n A B η
     have hs := congrArg ((integralRelativeCochainInclusion (A ∩ B)).f n) hb

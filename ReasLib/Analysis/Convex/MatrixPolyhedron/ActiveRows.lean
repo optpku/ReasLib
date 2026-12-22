@@ -134,8 +134,8 @@ private lemma not_linearIndependent_auxiliary_slice_rows
     rw [Fin.sum_univ_two]
     by_cases hk : k = j
     · subst hk
-      simp [hrow0, hrow1, Pi.single_apply]
-    · simp [hrow0, hrow1, Pi.single_apply, hk]
+      simp [hrow0, hrow1]
+    · simp [hrow0, hrow1, hk]
   have hcoeff_zero :=
     (Fintype.linearIndependent_iff.mp hlin) (![1, 1] : Fin 2 → ℝ) hsum
   have h0 : ((![1, 1] : Fin 2 → ℝ) 0) = 0 := hcoeff_zero 0
@@ -183,12 +183,12 @@ lemma mem_coneCoordinateSlice_iff
     · subst hi0
       change (coneCoordinateSliceMatrix A j 0) ⬝ᵥ x ≤ coneCoordinateSliceRhs r j 0
       rw [hrow0, hrhs0, dotProduct]
-      simpa [Pi.single_apply, hxj]
+      simp [Pi.single_apply, hxj]
     · by_cases hi1 : i = 1
       · subst hi1
         change (coneCoordinateSliceMatrix A j 1) ⬝ᵥ x ≤ coneCoordinateSliceRhs r j 1
         rw [hrow1, hrhs1, dotProduct]
-        simpa [Pi.single_apply, hxj]
+        simp [Pi.single_apply, hxj]
       · rcases exists_tail_index_of_ne_auxiliary_slice_row hi0 hi1 with ⟨i', rfl⟩
         simpa [Matrix.mulVec, coneCoordinateSliceMatrix_tail_row, coneCoordinateSliceRhs_tail_row]
           using hx_cone i'
@@ -291,7 +291,7 @@ lemma exists_independent_active_rows_of_extremePoint
     have hmin_pos : 0 < δs.min' (by simp [δs]) := by
       have hmin_mem : δs.min' (by simp [δs]) ∈ δs := Finset.min'_mem _ _
       rcases Finset.mem_insert.mp hmin_mem with h1 | himage
-      · simpa [h1]
+      · simp [h1]
       · rcases Finset.mem_image.mp himage with ⟨i, _, hi⟩
         rw [← hi]
         exact hδ_pos i
@@ -346,10 +346,10 @@ lemma exists_independent_active_rows_of_extremePoint
     let xMinus : Fin n → ℝ := xbar - ε • r
     let xPlus : Fin n → ℝ := xbar + ε • r
     have hxMinus : xMinus ∈ primal_feasible_region A b := by
-      have hneg : |(-ε : ℝ)| ≤ ε := by simpa [abs_of_nonneg hε_pos.le]
+      have hneg : |(-ε : ℝ)| ≤ ε := by simp [abs_of_nonneg hε_pos.le]
       simpa [xMinus, sub_eq_add_neg] using (hperturb_mem (σ := -ε) hneg)
     have hxPlus : xPlus ∈ primal_feasible_region A b := by
-      have hpos : |(ε : ℝ)| ≤ ε := by simpa [abs_of_nonneg hε_pos.le]
+      have hpos : |(ε : ℝ)| ≤ ε := by simp [abs_of_nonneg hε_pos.le]
       simpa [xPlus] using (hperturb_mem (σ := ε) hpos)
     have hxMinus_ne : xMinus ≠ xbar := by
       intro hEq
@@ -369,7 +369,7 @@ lemma exists_independent_active_rows_of_extremePoint
     exact hxMinus_ne (hxext.2 xMinus hxMinus xPlus hxPlus hxbar_open)
   have hdim : Module.finrank ℝ ↥(Submodule.span ℝ activeRows) = n := by
     rw [hspan]
-    simpa using (Module.finrank_fin_fun ℝ (n := n))
+    simp
   obtain ⟨g, hg_mem, _hg_span, hg_linear⟩ :=
     Submodule.exists_fun_fin_finrank_span_eq ℝ activeRows
   let e : Fin (Module.finrank ℝ ↥(Submodule.span ℝ activeRows)) ≃ Fin n :=
@@ -394,7 +394,7 @@ lemma exists_independent_active_rows_of_extremePoint
     apply hrows_linear.injective
     calc
       rows i = A (chosen i).1 := (hchosen_row i).symm
-      _ = A (chosen j).1 := by simpa [hij]
+      _ = A (chosen j).1 := by simp [hij]
       _ = rows j := hchosen_row j
   let I : Fin n ↪ Fin m := ⟨fun i ↦ (chosen i).1, hchosen_injective⟩
   refine ⟨I, ?_, ?_⟩
@@ -555,7 +555,7 @@ lemma exists_independent_rows_of_coordinateSlice
       apply eq_zero_of_independent_rows_annihilate htail_linearIndependent
       intro k
       simpa [Matrix.mulVec, dotProduct] using htail_active k
-    exact hrj (by simpa [hr_zero])
+    exact hrj (by simp [hr_zero])
   obtain ⟨kAux, hkAux⟩ := haux_exists
   have hno_two_aux :
       ∀ {a b : Fin n}, a ≠ b → J a = 0 → J b = 1 → False := by
@@ -606,8 +606,7 @@ lemma exists_independent_rows_of_coordinateSlice
   let pivot : Fin ((n - 1) + 1) := Fin.cast hn_cast.symm kAux
   let skip : Fin (n - 1) → Fin n := fun i ↦ Fin.cast hn_cast (pivot.succAboveEmb i)
   have hskip_ne_aux : ∀ i : Fin (n - 1), skip i ≠ kAux := by
-    intro i
-    intro hskip
+    intro i hskip
     have :
         pivot.succAboveEmb i = pivot := by
       apply Fin.cast_injective hn_cast
@@ -634,7 +633,7 @@ lemma exists_independent_rows_of_coordinateSlice
       apply J.injective
       calc
         J (skip i) = (tail i).succ.succ := htail_eq i
-        _ = (tail i').succ.succ := by simpa [hij]
+        _ = (tail i').succ.succ := by simp [hij]
         _ = J (skip i') := (htail_eq i').symm⟩
   refine ⟨I, ?_, ?_⟩
   · intro i
@@ -697,7 +696,7 @@ lemma normalizingSliceMatrix_mulVec
   cases i using Fin.lastCases with
   | last =>
       simp [normalizingSliceMatrix, Matrix.mulVec, dotProduct, rowSumFunctional,
-        Fin.sum_univ_castSucc, Fin.snoc_last, mul_comm, mul_left_comm, mul_assoc]
+        Fin.snoc_last, mul_comm]
   | cast i =>
       simp [normalizingSliceMatrix, Matrix.mulVec, dotProduct, Fin.snoc_castSucc]
 
@@ -817,10 +816,10 @@ private lemma properConicCombination_iff_openSegment_on_normalizingSlice
         _ = -1 := by simp [hs₂_ne]
     have hx₁_mem_slice : x₁ ∈ primal_feasible_region (normalizingSliceMatrix A) normalizingSliceRhs := by
       -- Once the first summand is normalized, it lies on the slice boundary.
-      exact (mem_normalizingSlice_iff A x₁).2 ⟨hx₁_mem_cone, by simpa [hx₁_norm]⟩
+      exact (mem_normalizingSlice_iff A x₁).2 ⟨hx₁_mem_cone, by simp [hx₁_norm]⟩
     have hx₂_mem_slice : x₂ ∈ primal_feasible_region (normalizingSliceMatrix A) normalizingSliceRhs := by
       -- The same argument puts the second summand on the same boundary slice.
-      exact (mem_normalizingSlice_iff A x₂).2 ⟨hx₂_mem_cone, by simpa [hx₂_norm]⟩
+      exact (mem_normalizingSlice_iff A x₂).2 ⟨hx₂_mem_cone, by simp [hx₂_norm]⟩
     have hr₁_scaled : r₁ = s₁ • x₁ := by
       dsimp [x₁]
       rw [smul_smul, mul_inv_cancel₀ hs₁_ne, one_smul]
@@ -840,7 +839,7 @@ private lemma properConicCombination_iff_openSegment_on_normalizingSlice
       calc
         x = μ₁ • r₁ + μ₂ • r₂ := hdecomp
         _ = μ₁ • (s₁ • x₁) + μ₂ • (s₂ • x₂) := by rw [hr₁_scaled, hr₂_scaled]
-        _ = a • x₁ + b • x₂ := by simp [a, b, smul_smul, mul_assoc]
+        _ = a • x₁ + b • x₂ := by simp [a, b, smul_smul]
     have hab : a + b = 1 := by
       -- Applying the row-sum functional to the convex decomposition forces the coefficients to
       -- add up to `1`.
@@ -912,10 +911,10 @@ private lemma properConicCombination_iff_openSegment_on_normalizingSlice
       linarith
     have hx'_ne_zero : x' ≠ 0 := by
       intro hx'_zero
-      simpa [hx'_zero] using hx'_norm
+      simp [hx'_zero] at hx'_norm
     have hx''_ne_zero : x'' ≠ 0 := by
       intro hx''_zero
-      simpa [hx''_zero] using hx''_norm
+      simp [hx''_zero] at hx''_norm
     have hnot_sameRay : ¬ SameRay ℝ x' x'' := by
       intro hsame
       rcases SameRay.exists_pos hsame hx'_ne_zero hx''_ne_zero with ⟨u, v, hu, hv, huv⟩
@@ -954,7 +953,7 @@ private lemma exists_independent_active_rows_in_normalizingSlice
     have hx_zero : x = 0 := by
       ext i
       exact Fin.elim0 i
-    simpa [hx_zero] using hx_norm
+    simp [hx_zero] at hx_norm
   · have hn_cast : (n - 1) + 1 = n := by
       omega
     let rowsTail : Fin (n - 1) → Fin n → ℝ := fun i ↦ A (I i)
@@ -1008,7 +1007,7 @@ private lemma exists_independent_active_rows_in_normalizingSlice
       cases i using Fin.cases with
       | zero =>
           -- The prepended row is the always-active normalizing equation.
-          simpa [J', normalizingSliceMatrix_mulVec, normalizingSliceRhs, hx_norm]
+          simp [J', normalizingSliceMatrix_mulVec, normalizingSliceRhs, hx_norm]
       | succ i =>
           -- The tail rows are exactly the original active homogeneous rows.
           simpa [J', normalizingSliceMatrix_mulVec, normalizingSliceRhs] using hactive i
@@ -1090,8 +1089,7 @@ private lemma exists_independent_active_rows_of_normalizingSlice
     let pivot : Fin ((n - 1) + 1) := Fin.cast hn_cast.symm kAux
     let skip : Fin (n - 1) → Fin n := fun i ↦ Fin.cast hn_cast (pivot.succAboveEmb i)
     have hskip_ne_aux : ∀ i : Fin (n - 1), skip i ≠ kAux := by
-      intro i
-      intro hskip
+      intro i hskip
       have :
           pivot.succAboveEmb i = pivot := by
         apply Fin.cast_injective hn_cast
@@ -1113,7 +1111,7 @@ private lemma exists_independent_active_rows_of_normalizingSlice
         apply J.injective
         calc
           J (skip i) = (tail i).castSucc := htail_eq i
-          _ = (tail i').castSucc := by simpa [hij]
+          _ = (tail i').castSucc := by simp [hij]
           _ = J (skip i') := (htail_eq i').symm⟩
     refine ⟨I, ?_, ?_⟩
     · intro i
@@ -1195,7 +1193,7 @@ theorem isExtremeRay_iff_exists_independent_active_rows
       rhat ∈ primal_feasible_region (normalizingSliceMatrix A) normalizingSliceRhs := by
     -- The normalized vector still satisfies the original cone inequalities and now lies on the
     -- slice boundary.
-    exact (mem_normalizingSlice_iff A rhat).2 ⟨hrhat_mem, by simpa [α, hα_rhat]⟩
+    exact (mem_normalizingSlice_iff A rhat).2 ⟨hrhat_mem, by simp [α, hα_rhat]⟩
   have hrhat_extreme_iff_extremePoint :
       IsExtremeRayOfCone (primal_feasible_region A 0) rhat ↔
         rhat ∈
@@ -1259,7 +1257,7 @@ theorem isExtremeRay_iff_exists_independent_active_rows
       refine ⟨I, ?_, hI_linearIndependent⟩
       intro i
       -- Positive scaling preserves the active-equality condition.
-      simp [rhat, Matrix.mulVec_smul, hI_active i, mul_comm]
+      simp [rhat, Matrix.mulVec_smul, hI_active i]
     · rintro ⟨I, hI_active, hI_linearIndependent⟩
       refine ⟨I, ?_, hI_linearIndependent⟩
       intro i

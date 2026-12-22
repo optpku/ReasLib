@@ -56,7 +56,7 @@ theorem isProbabilityMeasure_clockLaw
     (w : ℕ → ℝ) (hw : ∀ n : ℕ, 0 < w n) :
     IsProbabilityMeasure (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the infinite product requires probability certificates for each rate-dependent marginal.
-  letI : ∀ i : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w i.2)).map Real.toNNReal) :=
+  let : ∀ i : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w i.2)).map Real.toNNReal) :=
     fun i ↦ by
       exact @Measure.isProbabilityMeasure_map _ _ _ _ _
         (isProbabilityMeasure_expMeasure (hw i.2)) _ (measurable_real_toNNReal.aemeasurable)
@@ -79,7 +79,7 @@ lemma clockCoordinate_hasLaw
       ((expMeasure (w n)).map Real.toNNReal)
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the infinite product requires probability certificates for each rate-dependent marginal.
-  letI : ∀ i : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w i.2)).map Real.toNNReal) :=
+  let : ∀ i : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w i.2)).map Real.toNNReal) :=
     fun i ↦ by
       exact @Measure.isProbabilityMeasure_map _ _ _ _ _
         (isProbabilityMeasure_expMeasure (hw i.2)) _ (measurable_real_toNNReal.aemeasurable)
@@ -142,7 +142,7 @@ lemma clockCoordinateReal_indep
       (fun ω : ClockTrajectory ↦ (ω j : ℝ))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the infinite-product independence theorem needs the pushed-forward probability certificate for each coordinate.
-  letI : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
+  let : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
     fun p ↦ by
       exact @Measure.isProbabilityMeasure_map _ _ _ _ _
         (isProbabilityMeasure_expMeasure (hw p.2)) _ (measurable_real_toNNReal.aemeasurable)
@@ -174,7 +174,7 @@ lemma clockCoordinateRealPair_hasLaw
       ((expMeasure (w i.2)).prod (expMeasure (w j.2)))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   have hi :
       HasLaw
@@ -210,10 +210,10 @@ lemma clockFiniteRealFamily_hasLaw_pi
       (Measure.pi fun i : Fin k ↦ expMeasure (w (f i).2))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   -- Local instance justification (proof-local temporary data): the infinite-product independence theorem needs the pushed-forward probability certificate for each coordinate.
-  letI : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
+  let : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
     fun p ↦ by
       exact @Measure.isProbabilityMeasure_map _ _ _ _ _
         (isProbabilityMeasure_expMeasure (hw p.2)) _ (measurable_real_toNNReal.aemeasurable)
@@ -289,7 +289,7 @@ lemma clockFiniteRealFamily_lastTwoPrefix_hasLaw
             (Measure.pi fun i : Fin k ↦ expMeasure (w (f i.castSucc.castSucc).2))))
         (Measure.pi fun i : Fin (k + 2) ↦ expMeasure (w (f i).2)) := by
     -- Local instance justification (proof-local temporary data): the finite product law needs probability certificates for the selected exponential rates.
-    letI : ∀ i : Fin (k + 2), IsProbabilityMeasure (expMeasure (w (f i).2)) :=
+    let : ∀ i : Fin (k + 2), IsProbabilityMeasure (expMeasure (w (f i).2)) :=
       fun i ↦ isProbabilityMeasure_expMeasure (hw (f i).2)
     refine ⟨?_, ?_⟩
     · exact
@@ -328,18 +328,18 @@ lemma clockFiniteRealFamily_prefixHeads_hasLaw
   let νlast : Measure ℝ := expMeasure (w (f (Fin.last (k + 2))).2)
   let νpenult : Measure ℝ := expMeasure (w (f (Fin.castSucc (Fin.last (k + 1)))).2)
   -- Local instance justification (proof-local temporary data): the reassociation argument needs a finite-measure certificate for its proof-defined last marginal.
-  letI : IsProbabilityMeasure νlast := by
+  let : IsProbabilityMeasure νlast := by
     dsimp [νlast]
     exact isProbabilityMeasure_expMeasure (hw _)
   -- Local instance justification (proof-local temporary data): the reassociation argument needs a finite-measure certificate for its proof-defined penultimate marginal.
-  letI : IsProbabilityMeasure νpenult := by
+  let : IsProbabilityMeasure νpenult := by
     dsimp [νpenult]
     exact isProbabilityMeasure_expMeasure (hw _)
   -- Local instance justification (proof-local temporary data): the finite product law needs probability certificates for the selected exponential rates.
-  letI : ∀ i : Fin (k + 1), IsProbabilityMeasure (expMeasure (w (f i.castSucc.castSucc).2)) :=
+  let : ∀ i : Fin (k + 1), IsProbabilityMeasure (expMeasure (w (f i.castSucc.castSucc).2)) :=
     fun i ↦ isProbabilityMeasure_expMeasure (hw _)
   -- Local instance justification (proof-local temporary data): the reassociation argument needs a finite-measure certificate for its proof-defined prefix law.
-  letI : IsProbabilityMeasure νprefix := by
+  let : IsProbabilityMeasure νprefix := by
     dsimp [νprefix]
     infer_instance
   have hbase :
@@ -402,7 +402,7 @@ lemma clockCoordinate_ae_pos
     expMeasure_singleton_eq_zero (w n) 0
   have hne_zero_exp : ∀ᵐ x ∂ expMeasure (w n), x ≠ 0 := by
     rw [ae_iff]
-    simpa using hsingleton
+    simp
   have hne_zero : ∀ᵐ ω ∂ clockLaw w, (ω (color, n) : ℝ) ≠ 0 := by
     exact (hcoord.ae_iff (p := fun x : ℝ ↦ x ≠ 0) (by fun_prop)).2 hne_zero_exp
   -- Proof comment: positivity is the conjunction of the almost-sure nonnegativity and the fact
@@ -418,7 +418,7 @@ lemma colorTotalTime_ae_lt_top
     ∀ᵐ ω ∂ clockLaw w, colorTotalTime color ω < ∞ := by
   let X : ℕ → ClockTrajectory → ℝ := fun n ω ↦ (ω (color, n) : ℝ)
   -- Local instance justification (proof-local temporary data): exponential integrability uses the clock probability certificate from the explicit rate inequalities.
-  letI : IsProbabilityMeasure (clockLaw w) := isProbabilityMeasure_clockLaw w hw
+  let : IsProbabilityMeasure (clockLaw w) := isProbabilityMeasure_clockLaw w hw
   have hX_nonneg : ∀ n : ℕ, 0 ≤ᵐ[clockLaw w] X n := fun n ↦
     ProbabilityTheory.HasLaw.ae_nonneg_of_expMeasure (clockCoordinateReal_hasLaw w hw color n)
   have hX_int : ∀ n : ℕ, Integrable (X n) (clockLaw w) := fun n ↦
@@ -460,13 +460,13 @@ lemma clockRealFamily_hasLaw_curry
         (fun _ : Bool ↦ Measure.infinitePi fun n : ℕ ↦ expMeasure (w n)))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   -- Local instance justification (proof-local temporary data): the product-law argument needs a family of marginal probability certificates from the explicit rate inequalities.
-  letI : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
+  let : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
     isProbabilityMeasure_expMeasure (hw n)
   -- Local instance justification (proof-local temporary data): the infinite-product independence theorem needs the pushed-forward probability certificate for each coordinate.
-  letI : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
+  let : ∀ p : Bool × ℕ, IsProbabilityMeasure ((expMeasure (w p.2)).map Real.toNNReal) :=
     fun p ↦ Measure.isProbabilityMeasure_map (by fun_prop)
   have hcoordIndep :
       iIndepFun
@@ -540,10 +540,10 @@ lemma clockRowFamily_iIndep
         fun ω : ClockTrajectory ↦ fun n : ℕ ↦ (ω (color, n) : ℝ))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   -- Local instance justification (proof-local temporary data): the product-law argument needs a family of marginal probability certificates from the explicit rate inequalities.
-  letI : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
+  let : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
     isProbabilityMeasure_expMeasure (hw n)
   have hfamily := clockRealFamily_hasLaw_curry w hw
   have hrow :
@@ -635,10 +635,10 @@ lemma colorRow_hasLaw
       (Measure.infinitePi fun n : ℕ ↦ expMeasure (w n))
       (clockLaw w) := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   -- Local instance justification (proof-local temporary data): the product-law argument needs a family of marginal probability certificates from the explicit rate inequalities.
-  letI : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
+  let : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
     isProbabilityMeasure_expMeasure (hw n)
   have hfamily := clockRealFamily_hasLaw_curry w hw
   have heval :
@@ -739,7 +739,7 @@ lemma colorRowHeadTail_map_eq_prod
           -- Local instance justification (proof-local temporary data): the split uses
           -- the probability certificates of the rate-dependent exponential marginals.
           -- Local instance justification (proof-local temporary data): the product-law argument needs a family of marginal probability certificates from the explicit rate inequalities.
-          letI : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
+          let : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w n)) := fun n ↦
             isProbabilityMeasure_expMeasure (hw n)
           exact Measure.infinitePi_map_natHeadTail (fun n ↦ expMeasure (w n))
 
@@ -774,12 +774,12 @@ lemma colorTotalTime_toReal_singleton_eq_zero
     exact
       (measurableSet_Iio : MeasurableSet (Set.Iio (∞ : ℝ≥0∞))).preimage hsumMeas
   -- Local instance justification (proof-local temporary data): the rectangle-product formula needs a finite-measure certificate for the exponential head at the supplied rate.
-  letI : IsProbabilityMeasure (expMeasure (w 0)) := isProbabilityMeasure_expMeasure (hw 0)
+  let : IsProbabilityMeasure (expMeasure (w 0)) := isProbabilityMeasure_expMeasure (hw 0)
   -- Local instance justification (proof-local temporary data): the product-law argument needs a family of marginal probability certificates from the explicit rate inequalities.
-  letI : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w (n + 1))) := fun n ↦
+  let : ∀ n : ℕ, IsProbabilityMeasure (expMeasure (w (n + 1))) := fun n ↦
     isProbabilityMeasure_expMeasure (hw (n + 1))
   -- Local instance justification (proof-local temporary data): the rectangle-product formula needs a finite-measure certificate for the proof-defined shifted product.
-  letI : IsProbabilityMeasure νTail := by
+  let : IsProbabilityMeasure νTail := by
     dsimp [νTail]
     infer_instance
   have htailFiniteAe : ∀ᵐ y ∂ νTail, y ∈ tailFinite := by
@@ -919,7 +919,7 @@ lemma totalTimes_equal_zero_measure
     (hsummable : Summable fun n : ℕ ↦ 1 / w n) :
     clockLaw w {ω | blackTotalTime ω = redTotalTime ω} = 0 := by
   -- Local instance justification (proof-local temporary data): the product-law argument uses the clock probability certificate obtained from the explicit positivity hypothesis.
-  letI : IsProbabilityMeasure (clockLaw w) :=
+  let : IsProbabilityMeasure (clockLaw w) :=
     isProbabilityMeasure_clockLaw w hw
   let f : ClockTrajectory → ℝ :=
     fun ω ↦ ENNReal.toReal (blackTotalTime ω)
@@ -942,7 +942,7 @@ lemma totalTimes_equal_zero_measure
             (measurable_colorTotalTime_toReal false).aemeasurable)).1
         (blackRedTotalTime_toReal_indep w hw)
   -- Local instance justification (proof-local temporary data): μBlack is defined only in this proof, and its singleton-zero law supplies the product-graph lemma's atomlessness hypothesis.
-  haveI : NullSingletonClass μBlack := by
+  have : NullSingletonClass μBlack := by
     refine ⟨fun t ↦ ?_⟩
     -- Proof comment: the black real total-time law has no singleton atoms by the one-color
     -- singleton-zero lemma.

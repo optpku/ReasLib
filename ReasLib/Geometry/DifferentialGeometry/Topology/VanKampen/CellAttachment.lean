@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 Source: https://github.com/qinz1yang/differential-geometry
 -/
+import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.ContractibleProduct
 import ReasLib.Geometry.DifferentialGeometry.Topology.Attachment.Basic
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homotopy.ClosedCell
 import ReasLib.Geometry.DifferentialGeometry.Topology.FundamentalGroup.Sphere
@@ -475,13 +476,6 @@ noncomputable def overlapHomeomorphDomain {X : Type u} [TopologicalSpace X] (n :
   (isOpenEmbedding_cellInteriorMap n φ).isEmbedding.homeomorphOfSubsetRange
     (overlap_subset_range_cellInteriorMap n φ)
 
-noncomputable def prodHomotopyEquivLeftOfContractible
-    (A B : Type*) [TopologicalSpace A] [TopologicalSpace B] [ContractibleSpace B] :
-    A × B ≃ₕ A :=
-  ((ContinuousMap.HomotopyEquiv.refl A).prodCongr
-      (ContractibleSpace.hequiv_unit B).some).trans
-    (Homeomorph.prodUnique A Unit).toHomotopyEquiv
-
 noncomputable def cellBoundaryThreeHomeomorphSphereTwo :
     CellBoundary 3 ≃ₜ SphereTwo where
   toFun := fun x => ⟨x, by simpa only [Metric.mem_sphere, dist_zero_right] using x.2⟩
@@ -492,6 +486,10 @@ noncomputable def cellBoundaryThreeHomeomorphSphereTwo :
     simpa only [Metric.mem_sphere, dist_zero_right] using x.2)
   continuous_invFun := Continuous.subtype_mk continuous_subtype_val (fun x => by
     simpa only [Metric.mem_sphere, dist_zero_right] using x.2)
+
+/-- The north pole transported to the boundary of the three-cell. -/
+noncomputable def cellBoundaryThreeNorth : CellBoundary 3 :=
+  cellBoundaryThreeHomeomorphSphereTwo.symm sphereTwoNorth
 
 theorem simplyConnectedSpace_cellBoundaryThree :
     SimplyConnectedSpace (CellBoundary 3) :=

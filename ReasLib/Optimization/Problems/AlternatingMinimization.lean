@@ -12,6 +12,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Defs
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import ReasLib.Data.Real.Positive
 public import ReasLib.Optimization.Problems.ConvexCompositeSmooth
+import Mathlib.Data.EReal.BigOperators
 import Mathlib.Analysis.Calculus.FDeriv.Basic
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Semicontinuity.Basic
@@ -72,7 +73,7 @@ variable {g : (i : Fin p) → Ei i → EReal}
 theorem f_effective_domain_nonempty
     (h : IsAlternatingMinimizationCompositeModel f g) :
     (effective_domain f).Nonempty := by
-  rcases (separableSum_proper g h.g_proper).effective_domain_nonempty with ⟨x, hx⟩
+  rcases (separableSum_proper g (hf_proper := h.g_proper)).effective_domain_nonempty with ⟨x, hx⟩
   exact ⟨x, interior_subset (h.g_effective_domain_subset_interior_f_effective_domain hx)⟩
 
 /-- The smooth term of a block-separable composite model is proper. -/
@@ -82,12 +83,6 @@ theorem f_proper
   ne_bot := h.f_ne_bot
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
-/-- A block-separable composite model induces properness of its smooth term. -/
-theorem instIsProperExtendedRealFunction
-    (h : IsAlternatingMinimizationCompositeModel f g) :
-    IsProperExtendedRealFunction f :=
-  h.f_proper
-
 open Filter
 open scoped BigOperators Topology
 
@@ -95,7 +90,7 @@ open scoped BigOperators Topology
 private lemma alternating_minimization_separableSum_ne_bot
     (hmodel : IsAlternatingMinimizationCompositeModel f g) :
     ∀ z : (i : Fin p) → Ei i, separableSum g z ≠ ⊥ :=
-  (separableSum_proper g hmodel.g_proper).ne_bot
+  (separableSum_proper g (hf_proper := hmodel.g_proper)).ne_bot
 
 /-- The objective `f + separableSum g` of a composite model never attains `⊥`. -/
 private lemma alternating_minimization_composite_objective_ne_bot
@@ -292,7 +287,7 @@ theorem objective_regular
               z.property
               i
         _ = (((∑ i : Fin p, (g i (z.1 i)).toReal : ℝ)) : EReal) := by
-          simpa using (ereal_coe_sum Finset.univ (fun i : Fin p ↦ (g i (z.1 i)).toReal)).symm
+          exact (EReal.coe_finsetSum Finset.univ (fun i : Fin p ↦ (g i (z.1 i)).toReal)).symm
     change Continuous (fun z : effective_domain (f + separableSum g) ↦ separableSum g z.1)
     rw [hsumEq]
     exact hsumCoe
@@ -361,30 +356,20 @@ variable {XStar : Set ((i : Fin p) → Ei i)} {FOpt : ℝ} {Lf : NNReal}
 /-- A finite-block convex-rate problem gives a composite smooth minimization problem
 with smooth term `f.toEReal` and aggregate regularizer `separableSum g`. -/
 theorem toIsCompositeSmoothMinimizationProblem
-    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf) :
+    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :
     IsCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf :=
   h.toIsFastProximalGradientProblem.toIsCompositeSmoothMinimizationProblem
 
-/-- A finite-block convex-rate problem supplies the composite smooth minimization
-instance for `f.toEReal` and `separableSum g`. -/
-instance instCompositeSmooth
-    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :
-    IsCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf :=
-  h.toIsCompositeSmoothMinimizationProblem
+attribute [instance] toIsCompositeSmoothMinimizationProblem
 
 /-- A finite-block convex-rate problem gives a convex composite smooth minimization
 problem with smooth term `f.toEReal` and aggregate regularizer `separableSum g`. -/
 theorem toIsConvexCompositeSmoothMinimizationProblem
-    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf) :
+    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :
     IsConvexCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf :=
   h.toIsFastProximalGradientProblem.toIsConvexCompositeSmoothMinimizationProblem
 
-/-- A finite-block convex-rate problem supplies the convex composite smooth
-minimization instance for `f.toEReal` and `separableSum g`. -/
-instance instConvexCompositeSmooth
-    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :
-    IsConvexCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf :=
-  h.toIsConvexCompositeSmoothMinimizationProblem
+attribute [instance] toIsConvexCompositeSmoothMinimizationProblem
 
 /-- At each positive objective level, the pairwise radius also bounds the distance
 from every point in the sublevel to the nonempty minimizer set. -/
@@ -435,7 +420,6 @@ theorem bounded_initial_sublevel_distance_to_optimal_set
   rcases h.optimal_set_nonempty with ⟨xStar, hxStar⟩
   refine (infDist_le_dist_of_mem hxStar).trans ?_
   simpa [dist_eq_norm] using hRα hx hxStar
-
 
 end IsAlternatingMinimizationConvexRateProblem
 

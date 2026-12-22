@@ -16,10 +16,9 @@ public import ReasLib.AlgebraicGeometry.Correspondence.TateGraded
 # Degree identities for graded correspondences
 
 The degree of a morphism between integer shifts is the target shift minus
-the source shift. The identities in this module show that an identity
-correspondence has degree zero, degrees add under composition, and the degree
-for tensor products comes from adding the source shifts and the target shifts
-separately.
+the source shift. `TateGraded.degree_id` and `TateGraded.degree_comp` give the
+identities for units and composition. The tensor identity below uses the sums
+of the source shifts and the target shifts.
 -/
 
 @[expose] public section
@@ -36,14 +35,6 @@ namespace AlgebraicGeometry.Correspondence
 variable {k : Type u} [Field k]
 
 namespace GradedCategory
-
-/-- Equality used to place identity correspondences in the graded Hom type. -/
-theorem degree_id (n : ℤ) : 0 = n - n :=
-  TateGraded.degree_id n
-
-/-- Equality identifying the sum of composable correspondence degrees. -/
-theorem degree_comp (a b c : ℤ) : (b - a) + (c - b) = c - a :=
-  TateGraded.degree_comp a b c
 
 /-- Equality identifying the tensor degree of two graded morphisms. -/
 theorem degree_tensor (a₁ b₁ a₂ b₂ : ℤ) :

@@ -53,77 +53,6 @@ variable {h : EqualityConstrained.Regularity f c}
 variable {oracle : EqualityConstrained.StochasticOracle f h.region ν}
 variable {params : LALM.Parameters h x₀ multiplier₀}
 
-/-- Among the first `K` indices, at most `q` are
-divisible by `q` whenever `K ≤ q ^ 2`. -/
-private lemma refreshIndexCard_le
-    (K q : ℕ) (hq : 0 < q) (hKq : K ≤ q * q) :
-    ((Finset.range K).filter (fun k ↦ k % q = 0)).card ≤ q := by
-  have hcard :
-      ((Finset.range K).filter (fun k ↦ k % q = 0)).card ≤
-        (Finset.range q).card := by
-    apply Finset.card_le_card_of_injOn (fun k ↦ k / q)
-    · intro k hk
-      have hk' := Finset.mem_filter.mp hk
-      apply Finset.mem_range.mpr
-      rw [Nat.div_lt_iff_lt_mul hq]
-      exact lt_of_lt_of_le (Finset.mem_range.mp hk'.1) hKq
-    · intro x hx y hy hxy
-      change x / q = y / q at hxy
-      have hx' := Finset.mem_filter.mp hx
-      have hy' := Finset.mem_filter.mp hy
-      have hxmod : x % q = 0 := hx'.2
-      have hymod : y % q = 0 := hy'.2
-      have hxrepr := Nat.div_add_mod x q
-      have hyrepr := Nat.div_add_mod y q
-      calc
-        x = q * (x / q) + x % q := hxrepr.symm
-        _ = q * (x / q) := by rw [hxmod, Nat.add_zero]
-        _ = q * (y / q) := by rw [hxy]
-        _ = q * (y / q) + y % q := by rw [hymod, Nat.add_zero]
-        _ = y := hyrepr
-  simpa only [Finset.card_range] using hcard
-
-/-- The scheduled refresh period squared covers the
-full iteration horizon. -/
-private lemma iteration_le_refreshPeriod_sq (K : ℕ) (hK : 2 ≤ K) :
-    K ≤ (SPIDER.refreshPeriod K : ℕ) * (SPIDER.refreshPeriod K : ℕ) := by
-  have hsqrtNonneg := Real.sqrt_nonneg (K : ℝ)
-  have hsqrtSquare := Real.sq_sqrt (Nat.cast_nonneg K)
-  have hsqrtCeil := Nat.le_ceil (Real.sqrt K)
-  have hceilNonneg :
-      (0 : ℝ) ≤ (Nat.ceil (Real.sqrt K) : ℝ) := Nat.cast_nonneg _
-  have hreal :
-      (K : ℝ) ≤ (Nat.ceil (Real.sqrt K) : ℝ) * Nat.ceil (Real.sqrt K) := by
-    nlinarith
-  rw [SPIDER.refreshPeriod_coe K hK]
-  exact_mod_cast hreal
-
-/-- The scheduled refresh period is at most one plus
-the square root of the iteration horizon. -/
-private lemma refreshPeriod_le_sqrt_add_one (K : ℕ) (hK : 2 ≤ K) :
-    ((SPIDER.refreshPeriod K : ℕ) : ℝ) ≤ Real.sqrt K + 1 := by
-  rw [SPIDER.refreshPeriod_coe K hK]
-  exact (Nat.ceil_lt_add_one (Real.sqrt_nonneg (K : ℝ))).le
-
-/-- The stochastic error-step coefficient is strictly
-positive. -/
-private lemma errorStepConstant_pos
-    (h : EqualityConstrained.Regularity f c)
-    (params : LALM.Parameters h x₀ multiplier₀) :
-    0 < LALM.Base.errorStepConstant h params := by
-  have hbeta : 0 < (params.beta : ℝ) := params.spec.1.2.1
-  have hrho : 0 < (params.rho : ℝ) := params.spec.1.2.2.1
-  have hfirst : 0 < (2 : ℝ) / params.beta := by positivity
-  have hsecond :
-      0 ≤ ((4 : ℝ) / h.licqModulus ^ 2) / params.rho := by positivity
-  have hsum :
-      0 < (2 : ℝ) / params.beta +
-        ((4 : ℝ) / h.licqModulus ^ 2) / params.rho :=
-    add_pos_of_pos_of_nonneg hfirst hsecond
-  rw [LALM.Base.errorStepConstant_def, LALM.Base.lyapunovErrorConstant_def,
-    LALM.multiplierErrorConstant_def]
-  positivity
-
 /-- The scheduled inner batch is bounded by its
 real-valued linear expression in the refresh period. -/
 private lemma innerBatchSize_le_linear
@@ -138,7 +67,7 @@ private lemma innerBatchSize_le_linear
     2 * LALM.Base.errorStepConstant h params * oracle.meanSquareLipschitz ^ 2
   have hA : 0 ≤ A := by
     dsimp only [A]
-    positivity [errorStepConstant_pos h params]
+    positivity [LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params]
   have hargument :
       0 ≤ A * (SPIDER.refreshPeriod K : ℕ) :=
     mul_nonneg hA (Nat.cast_nonneg _)
@@ -167,8 +96,9 @@ theorem Trajectory.gradientEvaluationCount_le_schedule
     (SPIDER.refreshPeriod K)
   have hq : 0 < (SPIDER.refreshPeriod K : ℕ) :=
     (SPIDER.refreshPeriod K).pos
-  have hrefreshCard := refreshIndexCard_le K (SPIDER.refreshPeriod K)
-    hq (iteration_le_refreshPeriod_sq K hK)
+  have hrefreshCard :=
+    (SPIDER.Internal.refreshIndexCard_le_ceilDiv K K (SPIDER.refreshPeriod K) hq le_rfl).trans
+      (SPIDER.ceilDiv_le_refreshPeriod K hK)
   calc
     run.gradientEvaluationCount K =
         ∑ k ∈ Finset.range K,
@@ -248,7 +178,7 @@ theorem gradientEvaluationCount_isBigO
   have hDNonneg : 0 ≤ D := le_trans zero_le_one hD
   have hA : 0 ≤ A := by
     dsimp only [A]
-    positivity [errorStepConstant_pos h params]
+    positivity [LALM.FiniteStopped.StoppedAttemptAnalysis.errorStepConstant_pos h params]
   have hK : 2 ≤ K := by
     dsimp only [K]
     exact (StochasticComplexity.iterationBudget_spec C ε).1
@@ -276,7 +206,7 @@ theorem gradientEvaluationCount_isBigO
       have hproduct : (3 : ℝ) * 1 ≤ (|C| + 3) * x ^ 2 :=
         mul_le_mul hthree hxSq hzeroOne hcoefficient
       nlinarith
-  have hrefreshRaw := refreshPeriod_le_sqrt_add_one K hK
+  have hrefreshRaw := SPIDER.refreshPeriod_le_sqrt_add_one K hK
   have hDsq : D ≤ D ^ 2 := by nlinarith
   have hKSquare : (K : ℝ) ≤ (D * x) ^ 2 := by
     calc

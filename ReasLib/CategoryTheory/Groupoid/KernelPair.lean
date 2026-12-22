@@ -18,8 +18,6 @@ public import ReasLib.CategoryTheory.Cofibered.Grothendieck
 # Kernel-pair groupoids of morphisms to cofibered groupoid categories
 -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 open CategoryTheory Limits Functor TypeCat

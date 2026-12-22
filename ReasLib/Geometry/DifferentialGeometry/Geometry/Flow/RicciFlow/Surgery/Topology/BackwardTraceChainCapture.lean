@@ -19,12 +19,11 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-open private ObservedHistory.activeStage_eq_of_time_mem
-  ObservedHistory.time_lt_succ_of_activeStage_eq_castSucc
+open private
+  ObservedHistory.activeStage_eq_of_time_mem
   ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp
   ObservedHistory.initialMetric_inner_le_exp_of_normSq_le
-  BackwardPointTrace.apply_point_eq_of_stage_eq
-  RetainedCoreHistory.exists_window_point_of_edist_le from
+  BackwardPointTrace.apply_point_eq_of_stage_eq from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Trace.Distortion
 
 open private ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
@@ -356,7 +355,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     have hu : (u : ℝ) ≤ H.toHistory.time j.succ := hu'u
     refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) hsum0
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.exists_window_point_of_edist_le H records hcan
+  obtain ⟨x, hxn', hxeq⟩ := RetainedCoreHistory.Internal.exists_window_point_of_edist_le H records hcan
     hacc j b hsM hDstar hDmodel xz hxzn _ (hnear.trans (ENNReal.ofReal_le_ofReal hdd'))
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩

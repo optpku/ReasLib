@@ -264,14 +264,6 @@ theorem asFunction_apply
     method.asFunction k = method.iterate k := by
   rfl
 
-/-- The stage `k = 1` iterate of `method` is the initial point `x₁`. -/
-theorem iterate_one
-    (method : _root_.GeneralizedReducedGradientMethod (basicDim := basicDim)
-    (nonbasicDim := nonbasicDim)) :
-    method.iterate 1 = method.initialPoint := by
-  -- Step 1 stores the initial iterate as the initial point.
-  exact method.iterate_one_eq
-
 /-- The stage `k = 1` iterate of `method` is feasible because it is the initial point
 `x₁ ∈ X`. -/
 theorem iterate_one_mem_feasibleSet
@@ -279,7 +271,7 @@ theorem iterate_one_mem_feasibleSet
     (nonbasicDim := nonbasicDim)) :
     method.iterate 1 ∈ method.feasibleSet := by
   -- The initial iterate is feasible because it is exactly the recorded initial point.
-  simpa [method.iterate_one] using method.initialPoint_mem
+  simpa [method.iterate_one_eq] using method.initialPoint_mem
 
 /-- The method terminates at stage `k` when the stopping test
 `‖g̃_k‖ ≤ ε` holds at `x_k`. -/

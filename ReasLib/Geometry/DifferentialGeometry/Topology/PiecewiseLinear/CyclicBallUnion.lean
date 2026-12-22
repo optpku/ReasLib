@@ -33,7 +33,7 @@ private theorem inter_subset_frontier_of_inter_eq_disks
     exact hD₀.interior_eq_empty_of_lt_finrank (by simp)
   exact inter_subset_frontier_of_regularClosed_of_interior_inter_eq_empty hB.closure_interior hI
 
-private theorem disk_union_subset_boundaryComplex [DecidableEq E3]
+protected theorem Internal.disk_union_subset_boundaryComplex [DecidableEq E3]
     (K : Geometry.SimplicialComplex ℝ E3) [Finite K.faces] (hK : IsPLBall 3 K.space)
     {B D₀ D₁ : Set E3} (hB : IsPLBall 3 B) (hD₀ : IsPLBall 2 D₀) (hD₁ : IsPLBall 2 D₁)
     (hinter : K.space ∩ B = D₀ ∪ D₁) : D₀ ∪ D₁ ⊆ (boundaryComplex 3 K).space := by
@@ -58,8 +58,8 @@ private theorem exists_cylindricalDiagram_of_inter_eq_disjoint_disks
   have hK : IsPLBall 3 K.space := hKA.symm ▸ hA
   have hL : IsPLBall 3 L.space := hLB.symm ▸ hB
   have hKL : K.space ∩ L.space = D₀ ∪ D₁ := by rw [hKA, hLB, hinter]
-  have hDK := disk_union_subset_boundaryComplex K hK hL hD₀ hD₁ hKL
-  have hDL := disk_union_subset_boundaryComplex L hL hK hD₀ hD₁
+  have hDK := Internal.disk_union_subset_boundaryComplex K hK hL hD₀ hD₁ hKL
+  have hDL := Internal.disk_union_subset_boundaryComplex L hL hK hD₀ hD₁
     ((inter_comm L.space K.space).trans hKL)
   obtain ⟨g, hg⟩ := hD₀
   obtain ⟨f, hf, _⟩ := exists_cylindricalDiagram_of_ball_pair (isPLBall_stdSimplex 2) K L hK hL
@@ -75,7 +75,7 @@ theorem isCombinatorialSolidTorus_union_of_inter_eq_disjoint_disks
   obtain ⟨f, hf⟩ := exists_cylindricalDiagram_of_inter_eq_disjoint_disks hA hB hD₀ hD₁ hdis hinter
   exact hf.isCombinatorialSolidTorus (isPLBall_stdSimplex 2) (by simp)
 
-private theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
+theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
     (C : ι → Set E3) (hC : ∀ i, IsClosed (C i)) {p : E3} (J : Set ι)
     (hp : ∀ i, p ∈ C i → i ∈ J) : (⋃ i ∈ J, C i) ∈ 𝓝[⋃ i, C i] p := by
   classical
@@ -92,7 +92,7 @@ private theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
       exact hy (mem_iUnion₂.mpr ⟨i, hiJ, hi⟩)
     exact mem_iUnion₂.mpr ⟨i, hiJ, hi⟩
 
-private theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
+protected theorem Internal.isCombinatorialManifoldWithBoundary_iUnion_of_cycle
     {n : ℕ} (C : Fin (n + 3) → Set E3) (hC : ∀ i, IsPLBall 3 (C i))
     (hnext : ∀ i j, (SimpleGraph.cycleGraph (n + 3)).Adj i j → IsPLBall 2 (C i ∩ C j))
     (hdis : ∀ i j, i ≠ j → ¬(SimpleGraph.cycleGraph (n + 3)).Adj i j →
@@ -145,7 +145,8 @@ theorem isCombinatorialSolidTorus_iUnion_of_cycle {n : ℕ}
   obtain ⟨K, hKfin, hKspace⟩ :=
     (IsPolyhedron.iUnion fun i => (hC i).isPolyhedron).exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype
-  have hK := isCombinatorialManifoldWithBoundary_iUnion_of_cycle C hC hnext hdis htriple K hKspace
+  have hK :=
+    Internal.isCombinatorialManifoldWithBoundary_iUnion_of_cycle C hC hnext hdis htriple K hKspace
   obtain ⟨A, B, D₀, D₁, hA, hB, hD₀, hD₁, hDD, hcover, hinter⟩ :=
     hK.exists_isPLBall_pair_cover_of_cycle C hC
       (fun i => hKspace.symm ▸ subset_iUnion C i) hnext hdis htriple

@@ -111,12 +111,6 @@ noncomputable instance shiftAdditive (n : ℤ) :
     change (shiftFunctor P.trW.Localization n).Additive
     infer_instance
 
-/-- The bundled family of shift-additivity instances required by triangulated APIs. -/
-@[stacks 05RI]
-noncomputable instance shiftsAdditive :
-    ∀ n : ℤ, (shiftFunctor (D / P) n).Additive :=
-  fun n => shiftAdditive P n
-
 /-- The localization-induced pretriangulated structure on a Verdier quotient. -/
 @[stacks 05RI]
 noncomputable instance pretriangulated : Pretriangulated (D / P) :=
@@ -136,7 +130,6 @@ noncomputable instance triangulated : IsTriangulated (D / P) :=
   by
     change IsTriangulated P.trW.Localization
     infer_instance
-
 
 end VerdierQuotient
 

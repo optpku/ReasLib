@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Top
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Geodesic.Seam
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryHorizonExtension
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ReducedVolumeTruncation
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialScalarDerivativeBounds
 
 set_option autoImplicit false
 
@@ -24,12 +25,6 @@ open scoped Manifold ContDiff ENNReal NNReal Topology
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
-
-private theorem incomingSlab_cast_metric {P : OrientedThreeStage.{u}} {a b finish : ℝ}
-    (h : a = b) (G : P.IncomingSlab a finish) :
-    (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
-  cases h
-  rfl
 
 private theorem stageEndTime_zero_ge_min (H : ObservedHistory.{u}) {a : ℝ}
     (ha : ∀ i : Fin H.eventCount, a ≤ H.time i.succ) :
@@ -142,7 +137,7 @@ theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeS
   have he0 : H.time 0 < H.stageEndTime 0 := by rw [htime0]; exact hθ.trans hθe
   obtain ⟨G, hG0, hGstage⟩ := ObservedHistory.exists_incomingSlab_stageMetric (H := H) 0 he0
   let G' : (H.stage 0).IncomingSlab 0 (H.stageEndTime 0) := htime0 ▸ G
-  have hG'metric : G'.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric htime0 G
+  have hG'metric : G'.flow.base.metric = G.flow.base.metric := Internal.incoming_metric_cast_initial_time htime0 G
   have hG'0 : G'.flow.base.metric 0 = H.initialMetric 0 := by
     rw [hG'metric, ← htime0]
     exact hG0

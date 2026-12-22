@@ -38,19 +38,17 @@ def spherePoint : Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1 :=
 theorem norm_spherePoint : ‖(spherePoint hn : EuclideanSpace ℝ (Fin n))‖ = 1 := by
   simp [spherePoint]
 
-def leftDefault : c.Punctured :=
+/-- A point in the punctured manifold, available without choosing a side. -/
+def puncturedDefault : c.Punctured :=
   c.radialMap (spherePoint hn) (3 / 2) ⟨by norm_num, by norm_num⟩
 
-def rightDefault : d.Punctured :=
-  d.radialMap (spherePoint hn) (3 / 2) ⟨by norm_num, by norm_num⟩
-
-theorem leftDefault_val :
-    (leftDefault c hn : M) = c.chart ((3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n))) :=
+theorem puncturedDefault_val :
+    (puncturedDefault c hn : M) = c.chart ((3 / 2 : ℝ) • (spherePoint hn : EuclideanSpace ℝ (Fin n))) :=
   BallChart.radialMap_val c (spherePoint hn) (3 / 2) _
 
-theorem leftDefault_mem_interior [T2Space M] : (leftDefault c hn : M) ∈ (c.interior : Set M) := by
-  change (leftDefault c hn : M) ∉ c.chart '' Metric.closedBall 0 1
-  rw [leftDefault_val]
+theorem puncturedDefault_mem_interior [T2Space M] : (puncturedDefault c hn : M) ∈ (c.interior : Set M) := by
+  change (puncturedDefault c hn : M) ∉ c.chart '' Metric.closedBall 0 1
+  rw [puncturedDefault_val]
   rintro ⟨y, hy, heq⟩
   have hy1 : ‖y‖ ≤ 1 := by
     simpa [Metric.mem_closedBall, dist_zero_right] using hy
@@ -67,23 +65,26 @@ theorem leftDefault_mem_interior [T2Space M] : (leftDefault c hn : M) ∈ (c.int
 
 end DefaultPoint
 
-section Left
+/-! The local construction up to the inclusion into the quotient works for either side. -/
+
+section PuncturedChart
 
 variable [T2Space M]
 
-def leftRegion (f : OpenPartialHomeomorph M H) : Set c.Punctured :=
+/-- The portion of the punctured manifold in the source of the chart. -/
+def puncturedRegion (f : OpenPartialHomeomorph M H) : Set c.Punctured :=
   Subtype.val ⁻¹' (f.source ∩ (c.interior : Set M))
 
 @[simp]
-theorem mem_leftRegion (f : OpenPartialHomeomorph M H) (p : c.Punctured) :
-    p ∈ leftRegion c f ↔ (p : M) ∈ f.source ∧ (p : M) ∈ (c.interior : Set M) :=
+theorem mem_puncturedRegion (f : OpenPartialHomeomorph M H) (p : c.Punctured) :
+    p ∈ puncturedRegion c f ↔ (p : M) ∈ f.source ∧ (p : M) ∈ (c.interior : Set M) :=
   Iff.rfl
 
-theorem isOpen_leftRegion (f : OpenPartialHomeomorph M H) : IsOpen (leftRegion c f) :=
+theorem isOpen_puncturedRegion (f : OpenPartialHomeomorph M H) : IsOpen (puncturedRegion c f) :=
   (f.open_source.inter c.interior.isOpen).preimage continuous_subtype_val
 
-theorem leftRegion_disjoint_seam (f : OpenPartialHomeomorph M H) :
-    ∀ z, c.boundaryMap z ∉ leftRegion c f := by
+theorem puncturedRegion_disjoint_seam (f : OpenPartialHomeomorph M H) :
+    ∀ z, c.boundaryMap z ∉ puncturedRegion c f := by
   intro z hp
   have hmem : (c.boundaryMap z : M) ∈ c.chart '' Metric.closedBall 0 1 :=
     ⟨(z : EuclideanSpace ℝ (Fin n)),
@@ -91,21 +92,12 @@ theorem leftRegion_disjoint_seam (f : OpenPartialHomeomorph M H) :
       rfl⟩
   exact (BallChart.mem_interior (c := c)).mp hp.2 hmem
 
-def leftTarget (f : OpenPartialHomeomorph M H) : Set (ConnectedSumQuotient c d a) :=
-  inl c d a '' leftRegion c f
-
-theorem mem_leftTarget (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a) :
-    x ∈ leftTarget c d a f ↔ ∃ p : c.Punctured, p ∈ leftRegion c f ∧ inl c d a p = x :=
-  Iff.rfl
-
-theorem isOpen_leftTarget (f : OpenPartialHomeomorph M H) : IsOpen (leftTarget c d a f) :=
-  isOpen_image_inl c d a (isOpen_leftRegion c f) (leftRegion_disjoint_seam c f)
-
-def leftChartSource (f : OpenPartialHomeomorph M H) : Set H :=
+/-- The part of the coordinate domain mapping into the interior. -/
+def interiorChartSource (f : OpenPartialHomeomorph M H) : Set H :=
   f '' (f.source ∩ (c.interior : Set M))
 
-theorem mem_leftChartSource (f : OpenPartialHomeomorph M H) (y : H) :
-    y ∈ leftChartSource c f ↔ y ∈ f.target ∧ f.symm y ∈ (c.interior : Set M) := by
+theorem mem_interiorChartSource (f : OpenPartialHomeomorph M H) (y : H) :
+    y ∈ interiorChartSource c f ↔ y ∈ f.target ∧ f.symm y ∈ (c.interior : Set M) := by
   constructor
   · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
     refine ⟨f.map_source hx1, ?_⟩
@@ -113,94 +105,80 @@ theorem mem_leftChartSource (f : OpenPartialHomeomorph M H) (y : H) :
   · rintro ⟨hy, hys⟩
     exact ⟨f.symm y, ⟨f.map_target hy, hys⟩, f.right_inv hy⟩
 
-theorem isOpen_leftChartSource (f : OpenPartialHomeomorph M H) :
-    IsOpen (leftChartSource c f) :=
+theorem isOpen_interiorChartSource (f : OpenPartialHomeomorph M H) :
+    IsOpen (interiorChartSource c f) :=
   f.isOpen_image_of_subset_source (f.open_source.inter c.interior.isOpen) Set.inter_subset_left
 
-theorem leftChartSource_subset_target (f : OpenPartialHomeomorph M H) :
-    leftChartSource c f ⊆ f.target :=
-  fun _ hy => ((mem_leftChartSource c f _).mp hy).1
+theorem interiorChartSource_subset_target (f : OpenPartialHomeomorph M H) :
+    interiorChartSource c f ⊆ f.target :=
+  fun _ hy => ((mem_interiorChartSource c f _).mp hy).1
 
-theorem symm_mem_of_mem_leftChartSource (f : OpenPartialHomeomorph M H) (y : H)
-    (hy : y ∈ leftChartSource c f) :
+theorem symm_mem_of_mem_interiorChartSource (f : OpenPartialHomeomorph M H) (y : H)
+    (hy : y ∈ interiorChartSource c f) :
     f.symm y ∈ f.source ∩ (c.interior : Set M) := by
   obtain ⟨x, ⟨hx1, hx2⟩, hxy⟩ := hy
   rw [← hxy, f.left_inv hx1]
   exact ⟨hx1, hx2⟩
 
-def leftCoord (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H) : c.Punctured :=
-  if h : y ∈ leftChartSource c f then
+/-- The inverse chart extended by the chosen default outside its source. -/
+def puncturedCoord (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H) : c.Punctured :=
+  if h : y ∈ interiorChartSource c f then
     ⟨f.symm y, fun hmem =>
-      (BallChart.mem_interior (c := c)).mp (symm_mem_of_mem_leftChartSource c f y h).2
+      (BallChart.mem_interior (c := c)).mp (symm_mem_of_mem_interiorChartSource c f y h).2
         (Set.image_mono Metric.ball_subset_closedBall hmem)⟩
-  else leftDefault c hn
+  else puncturedDefault c hn
 
-theorem leftCoord_val_of_mem (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H)
-    (hy : y ∈ leftChartSource c f) : (leftCoord c hn f y : M) = f.symm y := by
-  rw [leftCoord, dite_eq_left hy]
+theorem puncturedCoord_val_of_mem (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H)
+    (hy : y ∈ interiorChartSource c f) : (puncturedCoord c hn f y : M) = f.symm y := by
+  rw [puncturedCoord, dite_eq_left hy]
 
-theorem leftCoord_mem_leftRegion (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H)
-    (hy : y ∈ leftChartSource c f) : leftCoord c hn f y ∈ leftRegion c f := by
-  rw [mem_leftRegion]
-  obtain ⟨h1, h2⟩ := symm_mem_of_mem_leftChartSource c f y hy
-  exact ⟨by rw [leftCoord_val_of_mem c hn f y hy]; exact h1,
-    by rw [leftCoord_val_of_mem c hn f y hy]; exact h2⟩
+theorem puncturedCoord_mem_puncturedRegion (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H)
+    (hy : y ∈ interiorChartSource c f) : puncturedCoord c hn f y ∈ puncturedRegion c f := by
+  rw [mem_puncturedRegion]
+  obtain ⟨h1, h2⟩ := symm_mem_of_mem_interiorChartSource c f y hy
+  exact ⟨by rw [puncturedCoord_val_of_mem c hn f y hy]; exact h1,
+    by rw [puncturedCoord_val_of_mem c hn f y hy]; exact h2⟩
 
-def leftToFun (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
-    H → ConnectedSumQuotient c d a :=
-  fun y => inl c d a (leftCoord c hn f y)
-
-def leftSubtypeMap (f : OpenPartialHomeomorph M H) :
-    ↥(leftChartSource c f) → c.Punctured :=
+/-- The inverse chart on its actual coordinate domain. -/
+def puncturedSubtypeMap (f : OpenPartialHomeomorph M H) :
+    ↥(interiorChartSource c f) → c.Punctured :=
   fun y => ⟨f.symm (y : H), fun hmem =>
     (BallChart.mem_interior (c := c)).mp
-      (symm_mem_of_mem_leftChartSource c f (y : H) y.2).2
+      (symm_mem_of_mem_interiorChartSource c f (y : H) y.2).2
       (Set.image_mono Metric.ball_subset_closedBall hmem)⟩
 
-theorem leftSubtypeMap_val (f : OpenPartialHomeomorph M H) (y : ↥(leftChartSource c f)) :
-    (leftSubtypeMap c f y : M) = f.symm (y : H) := rfl
+theorem puncturedSubtypeMap_val (f : OpenPartialHomeomorph M H) (y : ↥(interiorChartSource c f)) :
+    (puncturedSubtypeMap c f y : M) = f.symm (y : H) := rfl
 
-theorem leftCoord_eq_leftSubtypeMap (hn : 0 < n) (f : OpenPartialHomeomorph M H)
-    (y : ↥(leftChartSource c f)) :
-    leftCoord c hn f (y : H) = leftSubtypeMap c f y :=
-  Subtype.ext (leftCoord_val_of_mem c hn f (y : H) y.2)
+theorem puncturedCoord_eq_puncturedSubtypeMap (hn : 0 < n) (f : OpenPartialHomeomorph M H)
+    (y : ↥(interiorChartSource c f)) :
+    puncturedCoord c hn f (y : H) = puncturedSubtypeMap c f y :=
+  Subtype.ext (puncturedCoord_val_of_mem c hn f (y : H) y.2)
 
-theorem leftToFun_comp_subtype_val (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
-    leftToFun c d a hn f ∘ (Subtype.val : ↥(leftChartSource c f) → H) =
-      inl c d a ∘ leftSubtypeMap c f := by
-  funext y
-  exact congrArg (inl c d a) (leftCoord_eq_leftSubtypeMap c hn f y)
-
-theorem leftSubtypeMap_continuous (f : OpenPartialHomeomorph M H) :
-    Continuous (leftSubtypeMap c f) := by
-  have hbase : Continuous fun y : ↥(leftChartSource c f) => f.symm (y : H) :=
+theorem puncturedSubtypeMap_continuous (f : OpenPartialHomeomorph M H) :
+    Continuous (puncturedSubtypeMap c f) := by
+  have hbase : Continuous fun y : ↥(interiorChartSource c f) => f.symm (y : H) :=
     f.continuousOn_symm.comp_continuous continuous_subtype_val
-      (fun y => leftChartSource_subset_target c f y.2)
+      (fun y => interiorChartSource_subset_target c f y.2)
   exact hbase.subtype_mk _
 
-theorem leftToFun_continuousOn (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
-    ContinuousOn (leftToFun c d a hn f) (leftChartSource c f) := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  refine ((continuous_inl c d a).comp (leftSubtypeMap_continuous c f)).congr fun y => ?_
-  exact congrArg (inl c d a) (leftCoord_eq_leftSubtypeMap c hn f y).symm
-
-theorem leftSubtypeMap_image_subset (f : OpenPartialHomeomorph M H)
-    (V : Set ↥(leftChartSource c f)) : leftSubtypeMap c f '' V ⊆ leftRegion c f := by
+theorem puncturedSubtypeMap_image_subset (f : OpenPartialHomeomorph M H)
+    (V : Set ↥(interiorChartSource c f)) : puncturedSubtypeMap c f '' V ⊆ puncturedRegion c f := by
   rintro p ⟨y, -, rfl⟩
-  rw [mem_leftRegion]
-  exact symm_mem_of_mem_leftChartSource c f (y : H) y.2
+  rw [mem_puncturedRegion]
+  exact symm_mem_of_mem_interiorChartSource c f (y : H) y.2
 
-theorem isOpen_leftSubtypeMap_image (f : OpenPartialHomeomorph M H)
-    {V : Set ↥(leftChartSource c f)} (hV : IsOpen V) :
-    IsOpen (leftSubtypeMap c f '' V) := by
-  have hVopen : IsOpen ((Subtype.val : ↥(leftChartSource c f) → H) '' V) :=
-    (isOpen_leftChartSource c f).isOpenEmbedding_subtypeVal.isOpenMap V hV
-  have hW : IsOpen (f.symm '' ((Subtype.val : ↥(leftChartSource c f) → H) '' V)) :=
+theorem isOpen_puncturedSubtypeMap_image (f : OpenPartialHomeomorph M H)
+    {V : Set ↥(interiorChartSource c f)} (hV : IsOpen V) :
+    IsOpen (puncturedSubtypeMap c f '' V) := by
+  have hVopen : IsOpen ((Subtype.val : ↥(interiorChartSource c f) → H) '' V) :=
+    (isOpen_interiorChartSource c f).isOpenEmbedding_subtypeVal.isOpenMap V hV
+  have hW : IsOpen (f.symm '' ((Subtype.val : ↥(interiorChartSource c f) → H) '' V)) :=
     f.isOpen_image_symm_of_subset_target hVopen (by
       rintro z ⟨y, -, rfl⟩
-      exact leftChartSource_subset_target c f y.2)
-  have heq : leftSubtypeMap c f '' V =
-      Subtype.val ⁻¹' (f.symm '' ((Subtype.val : ↥(leftChartSource c f) → H) '' V)) := by
+      exact interiorChartSource_subset_target c f y.2)
+  have heq : puncturedSubtypeMap c f '' V =
+      Subtype.val ⁻¹' (f.symm '' ((Subtype.val : ↥(interiorChartSource c f) → H) '' V)) := by
     ext p
     constructor
     · rintro ⟨y, hy, rfl⟩
@@ -210,11 +188,43 @@ theorem isOpen_leftSubtypeMap_image (f : OpenPartialHomeomorph M H)
   rw [heq]
   exact hW.preimage continuous_subtype_val
 
+end PuncturedChart
+
+section Left
+
+variable [T2Space M]
+
+def leftTarget (f : OpenPartialHomeomorph M H) : Set (ConnectedSumQuotient c d a) :=
+  inl c d a '' puncturedRegion c f
+
+theorem mem_leftTarget (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a) :
+    x ∈ leftTarget c d a f ↔ ∃ p : c.Punctured, p ∈ puncturedRegion c f ∧ inl c d a p = x :=
+  Iff.rfl
+
+theorem isOpen_leftTarget (f : OpenPartialHomeomorph M H) : IsOpen (leftTarget c d a f) :=
+  isOpen_image_inl c d a (isOpen_puncturedRegion c f) (puncturedRegion_disjoint_seam c f)
+
+def leftToFun (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
+    H → ConnectedSumQuotient c d a :=
+  fun y => inl c d a (puncturedCoord c hn f y)
+
+theorem leftToFun_comp_subtype_val (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
+    leftToFun c d a hn f ∘ (Subtype.val : ↥(interiorChartSource c f) → H) =
+      inl c d a ∘ puncturedSubtypeMap c f := by
+  funext y
+  exact congrArg (inl c d a) (puncturedCoord_eq_puncturedSubtypeMap c hn f y)
+
+theorem leftToFun_continuousOn (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
+    ContinuousOn (leftToFun c d a hn f) (interiorChartSource c f) := by
+  rw [continuousOn_iff_continuous_domRestrict]
+  refine ((continuous_inl c d a).comp (puncturedSubtypeMap_continuous c f)).congr fun y => ?_
+  exact congrArg (inl c d a) (puncturedCoord_eq_puncturedSubtypeMap c hn f y).symm
+
 theorem leftToFun_openMap (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
-    IsOpenMap ((leftChartSource c f).domRestrict (leftToFun c d a hn f)) := by
+    IsOpenMap ((interiorChartSource c f).domRestrict (leftToFun c d a hn f)) := by
   intro V hV
-  have himg : (leftChartSource c f).domRestrict (leftToFun c d a hn f) '' V =
-      leftToFun c d a hn f '' ((Subtype.val : ↥(leftChartSource c f) → H) '' V) := by
+  have himg : (interiorChartSource c f).domRestrict (leftToFun c d a hn f) '' V =
+      leftToFun c d a hn f '' ((Subtype.val : ↥(interiorChartSource c f) → H) '' V) := by
     ext x
     constructor
     · rintro ⟨y, hy, hxy⟩
@@ -226,12 +236,12 @@ theorem leftToFun_openMap (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
       exact hxy
   rw [himg]
   rw [← Set.image_comp, leftToFun_comp_subtype_val c d a hn f, Set.image_comp]
-  refine isOpen_image_inl c d a (isOpen_leftSubtypeMap_image c f hV) ?_
-  exact fun z hz => leftRegion_disjoint_seam c f z (leftSubtypeMap_image_subset c f V hz)
+  refine isOpen_image_inl c d a (isOpen_puncturedSubtypeMap_image c f hV) ?_
+  exact fun z hz => puncturedRegion_disjoint_seam c f z (puncturedSubtypeMap_image_subset c f V hz)
 
 theorem leftTargetExists (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a)
     (hx : x ∈ leftTarget c d a f) :
-    ∃ p : c.Punctured, p ∈ leftRegion c f ∧ inl c d a p = x :=
+    ∃ p : c.Punctured, p ∈ puncturedRegion c f ∧ inl c d a p = x :=
   (mem_leftTarget c d a f x).mp hx
 
 def leftWitness (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a)
@@ -239,7 +249,7 @@ def leftWitness (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a)
   Classical.choose (leftTargetExists c d a f x hx)
 
 theorem leftWitness_mem (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a)
-    (hx : x ∈ leftTarget c d a f) : leftWitness c d a f x hx ∈ leftRegion c f :=
+    (hx : x ∈ leftTarget c d a f) : leftWitness c d a f x hx ∈ puncturedRegion c f :=
   (Classical.choose_spec (leftTargetExists c d a f x hx)).1
 
 theorem inl_leftWitness (f : OpenPartialHomeomorph M H) (x : ConnectedSumQuotient c d a)
@@ -262,11 +272,11 @@ def leftPartialEquiv (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
     PartialEquiv H (ConnectedSumQuotient c d a) where
   toFun := leftToFun c d a hn f
   invFun := leftInvFun c d a f
-  source := leftChartSource c f
+  source := interiorChartSource c f
   target := leftTarget c d a f
   map_source' := by
     intro y hy
-    exact ⟨leftCoord c hn f y, leftCoord_mem_leftRegion c hn f y hy, rfl⟩
+    exact ⟨puncturedCoord c hn f y, puncturedCoord_mem_puncturedRegion c hn f y hy, rfl⟩
   map_target' := by
     intro x hx
     rw [leftInvFun_of_mem c d a f x hx]
@@ -275,24 +285,24 @@ def leftPartialEquiv (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
   left_inv' := by
     intro y hy
     have hx : leftToFun c d a hn f y ∈ leftTarget c d a f :=
-      ⟨leftCoord c hn f y, leftCoord_mem_leftRegion c hn f y hy, rfl⟩
+      ⟨puncturedCoord c hn f y, puncturedCoord_mem_puncturedRegion c hn f y hy, rfl⟩
     rw [leftInvFun_of_mem c d a f _ hx]
     have hchoose : (leftWitness c d a f (leftToFun c d a hn f y) hx : c.Punctured) =
-        leftCoord c hn f y :=
+        puncturedCoord c hn f y :=
       inl_injective c d a (inl_leftWitness c d a f _ hx)
-    rw [hchoose, leftCoord_val_of_mem c hn f y hy]
-    exact f.right_inv (leftChartSource_subset_target c f hy)
+    rw [hchoose, puncturedCoord_val_of_mem c hn f y hy]
+    exact f.right_inv (interiorChartSource_subset_target c f hy)
   right_inv' := by
     intro x hx
     rw [leftInvFun_of_mem c d a f x hx]
     set p := leftWitness c d a f x hx
-    have hp : p ∈ leftRegion c f := leftWitness_mem c d a f x hx
+    have hp : p ∈ puncturedRegion c f := leftWitness_mem c d a f x hx
     have hpx : inl c d a p = x := inl_leftWitness c d a f x hx
-    have hsrc : f (p : M) ∈ leftChartSource c f :=
+    have hsrc : f (p : M) ∈ interiorChartSource c f :=
       ⟨(p : M), ⟨hp.1, hp.2⟩, rfl⟩
-    have hcoord : leftCoord c hn f (f (p : M)) = p := by
+    have hcoord : puncturedCoord c hn f (f (p : M)) = p := by
       apply Subtype.ext
-      rw [leftCoord_val_of_mem c hn f (f (p : M)) hsrc, f.left_inv hp.1]
+      rw [puncturedCoord_val_of_mem c hn f (f (p : M)) hsrc, f.left_inv hp.1]
     rw [leftToFun, hcoord]
     exact hpx
 
@@ -300,11 +310,11 @@ def leftChart (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
     OpenPartialHomeomorph H (ConnectedSumQuotient c d a) :=
   OpenPartialHomeomorph.ofContinuousOpenRestrict (leftPartialEquiv c d a hn f)
     (leftToFun_continuousOn c d a hn f) (leftToFun_openMap c d a hn f)
-    (isOpen_leftChartSource c f)
+    (isOpen_interiorChartSource c f)
 
 @[simp]
 theorem leftChart_source (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
-    (leftChart c d a hn f).source = leftChartSource c f := rfl
+    (leftChart c d a hn f).source = interiorChartSource c f := rfl
 
 @[simp]
 theorem leftChart_target (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
@@ -312,10 +322,10 @@ theorem leftChart_target (hn : 0 < n) (f : OpenPartialHomeomorph M H) :
 
 @[simp]
 theorem leftChart_apply (hn : 0 < n) (f : OpenPartialHomeomorph M H) (y : H) :
-    leftChart c d a hn f y = inl c d a (leftCoord c hn f y) := rfl
+    leftChart c d a hn f y = inl c d a (puncturedCoord c hn f y) := rfl
 
 theorem leftChart_symm_apply_inl (hn : 0 < n) (f : OpenPartialHomeomorph M H)
-    {p : c.Punctured} (hp : p ∈ leftRegion c f) :
+    {p : c.Punctured} (hp : p ∈ puncturedRegion c f) :
     (leftChart c d a hn f).symm (inl c d a p) = f (p : M) := by
   have hx : inl c d a p ∈ leftTarget c d a f := ⟨p, hp, rfl⟩
   change leftInvFun c d a f (inl c d a p) = f (p : M)
@@ -327,11 +337,11 @@ theorem leftChart_symm_apply_inl (hn : 0 < n) (f : OpenPartialHomeomorph M H)
 theorem mem_leftChart_target_of_mem_source (hn : 0 < n) (f : OpenPartialHomeomorph M H)
     {u : c.interior} (hu : (u : M) ∈ f.source) :
     inl c d a (c.interiorToPunctured u) ∈ (leftChart c d a hn f).target := by
-  have hmem : f (u : M) ∈ leftChartSource c f := ⟨(u : M), ⟨hu, u.2⟩, rfl⟩
+  have hmem : f (u : M) ∈ interiorChartSource c f := ⟨(u : M), ⟨hu, u.2⟩, rfl⟩
   rw [leftChart_target]
-  refine ⟨leftCoord c hn f (f (u : M)), leftCoord_mem_leftRegion c hn f _ hmem, ?_⟩
+  refine ⟨puncturedCoord c hn f (f (u : M)), puncturedCoord_mem_puncturedRegion c hn f _ hmem, ?_⟩
   refine congrArg (inl c d a) (Subtype.ext ?_)
-  rw [leftCoord_val_of_mem c hn f (f (u : M)) hmem, f.left_inv hu]
+  rw [puncturedCoord_val_of_mem c hn f (f (u : M)) hmem, f.left_inv hu]
   exact (BallChart.interiorToPunctured_val c u).symm
 
 theorem exists_leftChart_mem_target_of_interior (hn : 0 < n) (u : c.interior) :
@@ -346,150 +356,37 @@ section Right
 
 variable [T2Space N]
 
-def rightRegion (g : OpenPartialHomeomorph N K) : Set d.Punctured :=
-  Subtype.val ⁻¹' (g.source ∩ (d.interior : Set N))
-
-@[simp]
-theorem mem_rightRegion (g : OpenPartialHomeomorph N K) (q : d.Punctured) :
-    q ∈ rightRegion d g ↔ (q : N) ∈ g.source ∧ (q : N) ∈ (d.interior : Set N) :=
-  Iff.rfl
-
-theorem isOpen_rightRegion (g : OpenPartialHomeomorph N K) : IsOpen (rightRegion d g) :=
-  (g.open_source.inter d.interior.isOpen).preimage continuous_subtype_val
-
-theorem rightRegion_disjoint_seam (g : OpenPartialHomeomorph N K) :
-    ∀ z, d.boundaryMap z ∉ rightRegion d g := by
-  intro z hq
-  have hmem : (d.boundaryMap z : N) ∈ d.chart '' Metric.closedBall 0 1 :=
-    ⟨(z : EuclideanSpace ℝ (Fin n)),
-      by simp [Metric.mem_closedBall],
-      rfl⟩
-  exact (BallChart.mem_interior (c := d)).mp hq.2 hmem
-
 def rightTarget (g : OpenPartialHomeomorph N K) : Set (ConnectedSumQuotient c d a) :=
-  inr c d a '' rightRegion d g
+  inr c d a '' puncturedRegion d g
 
 theorem mem_rightTarget (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a) :
-    x ∈ rightTarget c d a g ↔ ∃ q : d.Punctured, q ∈ rightRegion d g ∧ inr c d a q = x :=
+    x ∈ rightTarget c d a g ↔ ∃ q : d.Punctured, q ∈ puncturedRegion d g ∧ inr c d a q = x :=
   Iff.rfl
 
 theorem isOpen_rightTarget (g : OpenPartialHomeomorph N K) : IsOpen (rightTarget c d a g) :=
-  isOpen_image_inr c d a (isOpen_rightRegion d g) (rightRegion_disjoint_seam d g)
-
-def rightChartSource (g : OpenPartialHomeomorph N K) : Set K :=
-  g '' (g.source ∩ (d.interior : Set N))
-
-theorem mem_rightChartSource (g : OpenPartialHomeomorph N K) (z : K) :
-    z ∈ rightChartSource d g ↔ z ∈ g.target ∧ g.symm z ∈ (d.interior : Set N) := by
-  constructor
-  · rintro ⟨x, ⟨hx1, hx2⟩, rfl⟩
-    refine ⟨g.map_source hx1, ?_⟩
-    rwa [g.left_inv hx1]
-  · rintro ⟨hz, hzs⟩
-    exact ⟨g.symm z, ⟨g.map_target hz, hzs⟩, g.right_inv hz⟩
-
-theorem isOpen_rightChartSource (g : OpenPartialHomeomorph N K) :
-    IsOpen (rightChartSource d g) :=
-  g.isOpen_image_of_subset_source (g.open_source.inter d.interior.isOpen) Set.inter_subset_left
-
-theorem rightChartSource_subset_target (g : OpenPartialHomeomorph N K) :
-    rightChartSource d g ⊆ g.target :=
-  fun _ hz => ((mem_rightChartSource d g _).mp hz).1
-
-theorem symm_mem_of_mem_rightChartSource (g : OpenPartialHomeomorph N K) (z : K)
-    (hz : z ∈ rightChartSource d g) :
-    g.symm z ∈ g.source ∩ (d.interior : Set N) := by
-  obtain ⟨x, ⟨hx1, hx2⟩, hxz⟩ := hz
-  rw [← hxz, g.left_inv hx1]
-  exact ⟨hx1, hx2⟩
-
-def rightCoord (hn : 0 < n) (g : OpenPartialHomeomorph N K) (z : K) : d.Punctured :=
-  if h : z ∈ rightChartSource d g then
-    ⟨g.symm z, fun hmem =>
-      (BallChart.mem_interior (c := d)).mp (symm_mem_of_mem_rightChartSource d g z h).2
-        (Set.image_mono Metric.ball_subset_closedBall hmem)⟩
-  else rightDefault d hn
-
-theorem rightCoord_val_of_mem (hn : 0 < n) (g : OpenPartialHomeomorph N K) (z : K)
-    (hz : z ∈ rightChartSource d g) : (rightCoord d hn g z : N) = g.symm z := by
-  rw [rightCoord, dite_eq_left hz]
-
-theorem rightCoord_mem_rightRegion (hn : 0 < n) (g : OpenPartialHomeomorph N K) (z : K)
-    (hz : z ∈ rightChartSource d g) : rightCoord d hn g z ∈ rightRegion d g := by
-  rw [mem_rightRegion]
-  obtain ⟨h1, h2⟩ := symm_mem_of_mem_rightChartSource d g z hz
-  exact ⟨by rw [rightCoord_val_of_mem d hn g z hz]; exact h1,
-    by rw [rightCoord_val_of_mem d hn g z hz]; exact h2⟩
+  isOpen_image_inr c d a (isOpen_puncturedRegion d g) (puncturedRegion_disjoint_seam d g)
 
 def rightToFun (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
     K → ConnectedSumQuotient c d a :=
-  fun z => inr c d a (rightCoord d hn g z)
-
-def rightSubtypeMap (g : OpenPartialHomeomorph N K) :
-    ↥(rightChartSource d g) → d.Punctured :=
-  fun z => ⟨g.symm (z : K), fun hmem =>
-    (BallChart.mem_interior (c := d)).mp
-      (symm_mem_of_mem_rightChartSource d g (z : K) z.2).2
-      (Set.image_mono Metric.ball_subset_closedBall hmem)⟩
-
-theorem rightSubtypeMap_val (g : OpenPartialHomeomorph N K) (z : ↥(rightChartSource d g)) :
-    (rightSubtypeMap d g z : N) = g.symm (z : K) := rfl
-
-theorem rightCoord_eq_rightSubtypeMap (hn : 0 < n) (g : OpenPartialHomeomorph N K)
-    (z : ↥(rightChartSource d g)) :
-    rightCoord d hn g (z : K) = rightSubtypeMap d g z :=
-  Subtype.ext (rightCoord_val_of_mem d hn g (z : K) z.2)
+  fun z => inr c d a (puncturedCoord d hn g z)
 
 theorem rightToFun_comp_subtype_val (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
-    rightToFun c d a hn g ∘ (Subtype.val : ↥(rightChartSource d g) → K) =
-      inr c d a ∘ rightSubtypeMap d g := by
+    rightToFun c d a hn g ∘ (Subtype.val : ↥(interiorChartSource d g) → K) =
+      inr c d a ∘ puncturedSubtypeMap d g := by
   funext z
-  exact congrArg (inr c d a) (rightCoord_eq_rightSubtypeMap d hn g z)
-
-theorem rightSubtypeMap_continuous (g : OpenPartialHomeomorph N K) :
-    Continuous (rightSubtypeMap d g) := by
-  have hbase : Continuous fun z : ↥(rightChartSource d g) => g.symm (z : K) :=
-    g.continuousOn_symm.comp_continuous continuous_subtype_val
-      (fun z => rightChartSource_subset_target d g z.2)
-  exact hbase.subtype_mk _
+  exact congrArg (inr c d a) (puncturedCoord_eq_puncturedSubtypeMap d hn g z)
 
 theorem rightToFun_continuousOn (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
-    ContinuousOn (rightToFun c d a hn g) (rightChartSource d g) := by
+    ContinuousOn (rightToFun c d a hn g) (interiorChartSource d g) := by
   rw [continuousOn_iff_continuous_domRestrict]
-  refine ((continuous_inr c d a).comp (rightSubtypeMap_continuous d g)).congr fun z => ?_
-  exact congrArg (inr c d a) (rightCoord_eq_rightSubtypeMap d hn g z).symm
-
-theorem rightSubtypeMap_image_subset (g : OpenPartialHomeomorph N K)
-    (V : Set ↥(rightChartSource d g)) : rightSubtypeMap d g '' V ⊆ rightRegion d g := by
-  rintro q ⟨z, -, rfl⟩
-  rw [mem_rightRegion]
-  exact symm_mem_of_mem_rightChartSource d g (z : K) z.2
-
-theorem isOpen_rightSubtypeMap_image (g : OpenPartialHomeomorph N K)
-    {V : Set ↥(rightChartSource d g)} (hV : IsOpen V) :
-    IsOpen (rightSubtypeMap d g '' V) := by
-  have hVopen : IsOpen ((Subtype.val : ↥(rightChartSource d g) → K) '' V) :=
-    (isOpen_rightChartSource d g).isOpenEmbedding_subtypeVal.isOpenMap V hV
-  have hW : IsOpen (g.symm '' ((Subtype.val : ↥(rightChartSource d g) → K) '' V)) :=
-    g.isOpen_image_symm_of_subset_target hVopen (by
-      rintro z ⟨y, -, rfl⟩
-      exact rightChartSource_subset_target d g y.2)
-  have heq : rightSubtypeMap d g '' V =
-      Subtype.val ⁻¹' (g.symm '' ((Subtype.val : ↥(rightChartSource d g) → K) '' V)) := by
-    ext q
-    constructor
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨(z : K), ⟨z, hz, rfl⟩, rfl⟩
-    · rintro ⟨w, ⟨z, hz, rfl⟩, hwq⟩
-      exact ⟨z, hz, Subtype.ext hwq⟩
-  rw [heq]
-  exact hW.preimage continuous_subtype_val
+  refine ((continuous_inr c d a).comp (puncturedSubtypeMap_continuous d g)).congr fun z => ?_
+  exact congrArg (inr c d a) (puncturedCoord_eq_puncturedSubtypeMap d hn g z).symm
 
 theorem rightToFun_openMap (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
-    IsOpenMap ((rightChartSource d g).domRestrict (rightToFun c d a hn g)) := by
+    IsOpenMap ((interiorChartSource d g).domRestrict (rightToFun c d a hn g)) := by
   intro V hV
-  have himg : (rightChartSource d g).domRestrict (rightToFun c d a hn g) '' V =
-      rightToFun c d a hn g '' ((Subtype.val : ↥(rightChartSource d g) → K) '' V) := by
+  have himg : (interiorChartSource d g).domRestrict (rightToFun c d a hn g) '' V =
+      rightToFun c d a hn g '' ((Subtype.val : ↥(interiorChartSource d g) → K) '' V) := by
     ext x
     constructor
     · rintro ⟨z, hz, hxz⟩
@@ -501,12 +398,12 @@ theorem rightToFun_openMap (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
       exact hwx
   rw [himg]
   rw [← Set.image_comp, rightToFun_comp_subtype_val c d a hn g, Set.image_comp]
-  refine isOpen_image_inr c d a (isOpen_rightSubtypeMap_image d g hV) ?_
-  exact fun z hz => rightRegion_disjoint_seam d g z (rightSubtypeMap_image_subset d g V hz)
+  refine isOpen_image_inr c d a (isOpen_puncturedSubtypeMap_image d g hV) ?_
+  exact fun z hz => puncturedRegion_disjoint_seam d g z (puncturedSubtypeMap_image_subset d g V hz)
 
 theorem rightTargetExists (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a)
     (hx : x ∈ rightTarget c d a g) :
-    ∃ q : d.Punctured, q ∈ rightRegion d g ∧ inr c d a q = x :=
+    ∃ q : d.Punctured, q ∈ puncturedRegion d g ∧ inr c d a q = x :=
   (mem_rightTarget c d a g x).mp hx
 
 def rightWitness (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a)
@@ -514,7 +411,7 @@ def rightWitness (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a
   Classical.choose (rightTargetExists c d a g x hx)
 
 theorem rightWitness_mem (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a)
-    (hx : x ∈ rightTarget c d a g) : rightWitness c d a g x hx ∈ rightRegion d g :=
+    (hx : x ∈ rightTarget c d a g) : rightWitness c d a g x hx ∈ puncturedRegion d g :=
   (Classical.choose_spec (rightTargetExists c d a g x hx)).1
 
 theorem inr_rightWitness (g : OpenPartialHomeomorph N K) (x : ConnectedSumQuotient c d a)
@@ -537,11 +434,11 @@ def rightPartialEquiv (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
     PartialEquiv K (ConnectedSumQuotient c d a) where
   toFun := rightToFun c d a hn g
   invFun := rightInvFun c d a g
-  source := rightChartSource d g
+  source := interiorChartSource d g
   target := rightTarget c d a g
   map_source' := by
     intro z hz
-    exact ⟨rightCoord d hn g z, rightCoord_mem_rightRegion d hn g z hz, rfl⟩
+    exact ⟨puncturedCoord d hn g z, puncturedCoord_mem_puncturedRegion d hn g z hz, rfl⟩
   map_target' := by
     intro x hx
     rw [rightInvFun_of_mem c d a g x hx]
@@ -550,23 +447,23 @@ def rightPartialEquiv (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
   left_inv' := by
     intro z hz
     have hx : rightToFun c d a hn g z ∈ rightTarget c d a g :=
-      ⟨rightCoord d hn g z, rightCoord_mem_rightRegion d hn g z hz, rfl⟩
+      ⟨puncturedCoord d hn g z, puncturedCoord_mem_puncturedRegion d hn g z hz, rfl⟩
     rw [rightInvFun_of_mem c d a g _ hx]
     have hchoose : (rightWitness c d a g (rightToFun c d a hn g z) hx : d.Punctured) =
-        rightCoord d hn g z :=
+        puncturedCoord d hn g z :=
       inr_injective c d a (inr_rightWitness c d a g _ hx)
-    rw [hchoose, rightCoord_val_of_mem d hn g z hz]
-    exact g.right_inv (rightChartSource_subset_target d g hz)
+    rw [hchoose, puncturedCoord_val_of_mem d hn g z hz]
+    exact g.right_inv (interiorChartSource_subset_target d g hz)
   right_inv' := by
     intro x hx
     rw [rightInvFun_of_mem c d a g x hx]
     set q := rightWitness c d a g x hx
-    have hq : q ∈ rightRegion d g := rightWitness_mem c d a g x hx
+    have hq : q ∈ puncturedRegion d g := rightWitness_mem c d a g x hx
     have hqx : inr c d a q = x := inr_rightWitness c d a g x hx
-    have hsrc : g (q : N) ∈ rightChartSource d g := ⟨(q : N), ⟨hq.1, hq.2⟩, rfl⟩
-    have hcoord : rightCoord d hn g (g (q : N)) = q := by
+    have hsrc : g (q : N) ∈ interiorChartSource d g := ⟨(q : N), ⟨hq.1, hq.2⟩, rfl⟩
+    have hcoord : puncturedCoord d hn g (g (q : N)) = q := by
       apply Subtype.ext
-      rw [rightCoord_val_of_mem d hn g (g (q : N)) hsrc, g.left_inv hq.1]
+      rw [puncturedCoord_val_of_mem d hn g (g (q : N)) hsrc, g.left_inv hq.1]
     rw [rightToFun, hcoord]
     exact hqx
 
@@ -574,11 +471,11 @@ def rightChart (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
     OpenPartialHomeomorph K (ConnectedSumQuotient c d a) :=
   OpenPartialHomeomorph.ofContinuousOpenRestrict (rightPartialEquiv c d a hn g)
     (rightToFun_continuousOn c d a hn g) (rightToFun_openMap c d a hn g)
-    (isOpen_rightChartSource d g)
+    (isOpen_interiorChartSource d g)
 
 @[simp]
 theorem rightChart_source (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
-    (rightChart c d a hn g).source = rightChartSource d g := rfl
+    (rightChart c d a hn g).source = interiorChartSource d g := rfl
 
 @[simp]
 theorem rightChart_target (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
@@ -586,10 +483,10 @@ theorem rightChart_target (hn : 0 < n) (g : OpenPartialHomeomorph N K) :
 
 @[simp]
 theorem rightChart_apply (hn : 0 < n) (g : OpenPartialHomeomorph N K) (z : K) :
-    rightChart c d a hn g z = inr c d a (rightCoord d hn g z) := rfl
+    rightChart c d a hn g z = inr c d a (puncturedCoord d hn g z) := rfl
 
 theorem rightChart_symm_apply_inr (hn : 0 < n) (g : OpenPartialHomeomorph N K)
-    {q : d.Punctured} (hq : q ∈ rightRegion d g) :
+    {q : d.Punctured} (hq : q ∈ puncturedRegion d g) :
     (rightChart c d a hn g).symm (inr c d a q) = g (q : N) := by
   have hx : inr c d a q ∈ rightTarget c d a g := ⟨q, hq, rfl⟩
   change rightInvFun c d a g (inr c d a q) = g (q : N)
@@ -601,11 +498,11 @@ theorem rightChart_symm_apply_inr (hn : 0 < n) (g : OpenPartialHomeomorph N K)
 theorem mem_rightChart_target_of_mem_source (hn : 0 < n) (g : OpenPartialHomeomorph N K)
     {v : d.interior} (hv : (v : N) ∈ g.source) :
     inr c d a (d.interiorToPunctured v) ∈ (rightChart c d a hn g).target := by
-  have hmem : g (v : N) ∈ rightChartSource d g := ⟨(v : N), ⟨hv, v.2⟩, rfl⟩
+  have hmem : g (v : N) ∈ interiorChartSource d g := ⟨(v : N), ⟨hv, v.2⟩, rfl⟩
   rw [rightChart_target]
-  refine ⟨rightCoord d hn g (g (v : N)), rightCoord_mem_rightRegion d hn g _ hmem, ?_⟩
+  refine ⟨puncturedCoord d hn g (g (v : N)), puncturedCoord_mem_puncturedRegion d hn g _ hmem, ?_⟩
   refine congrArg (inr c d a) (Subtype.ext ?_)
-  rw [rightCoord_val_of_mem d hn g (g (v : N)) hmem, g.left_inv hv]
+  rw [puncturedCoord_val_of_mem d hn g (g (v : N)) hmem, g.left_inv hv]
   exact (BallChart.interiorToPunctured_val d v).symm
 
 theorem exists_rightChart_mem_target_of_interior (hn : 0 < n) (v : d.interior) :
@@ -662,20 +559,20 @@ theorem leftChartOnManifold_source (hn : 0 < n) (f : OpenPartialHomeomorph M H) 
   constructor
   · rintro ⟨hx1, hx2⟩
     refine ⟨hx1, ?_⟩
-    obtain ⟨-, hxs⟩ := (mem_leftChartSource c f (f x)).mp hx2
+    obtain ⟨-, hxs⟩ := (mem_interiorChartSource c f (f x)).mp hx2
     simpa [f.left_inv hx1] using hxs
   · rintro ⟨hx1, hx2⟩
-    exact ⟨hx1, (mem_leftChartSource c f (f x)).mpr
+    exact ⟨hx1, (mem_interiorChartSource c f (f x)).mpr
       ⟨f.map_source hx1, by simpa [f.left_inv hx1] using hx2⟩⟩
 
 theorem leftChartOnManifold_apply (hn : 0 < n) (f : OpenPartialHomeomorph M H) {x : M}
     (hx : x ∈ f.source ∩ (c.interior : Set M)) :
     leftChartOnManifold c d a hn f x =
       inl c d a (c.interiorToPunctured ⟨x, hx.2⟩) := by
-  have hsrc : f x ∈ leftChartSource c f := ⟨x, hx, rfl⟩
+  have hsrc : f x ∈ interiorChartSource c f := ⟨x, hx, rfl⟩
   rw [leftChartOnManifold, OpenPartialHomeomorph.trans_apply, leftChart_apply]
   refine congrArg (inl c d a) (Subtype.ext ?_)
-  rw [leftCoord_val_of_mem c hn f (f x) hsrc, f.left_inv hx.1]
+  rw [puncturedCoord_val_of_mem c hn f (f x) hsrc, f.left_inv hx.1]
   rfl
 
 end ChartOnManifold
@@ -708,7 +605,7 @@ theorem disjoint_leftTarget_rightTarget (f : OpenPartialHomeomorph M H)
   obtain ⟨p, hp, rfl⟩ := (mem_leftTarget c d a f x).mp hx
   obtain ⟨q, hq, hqeq⟩ := (mem_rightTarget c d a g (inl c d a p)).mp hx'
   obtain ⟨z, hz, -⟩ := (inl_eq_inr_iff c d a p q).mp hqeq.symm
-  exact leftRegion_disjoint_seam c f z (hz ▸ hp)
+  exact puncturedRegion_disjoint_seam c f z (hz ▸ hp)
 
 end DisjointTargets
 
@@ -745,15 +642,15 @@ theorem leftChart_trans_apply_eq (hn : 0 < n) (f g : OpenPartialHomeomorph M H) 
   have hy1 : y ∈ (leftChart c d a hn f).source := hy.1
   have hy2 : (leftChart c d a hn f) y ∈ (leftChart c d a hn g).target := by
     simpa using hy.2
-  have hcoord : leftCoord c hn f y ∈ leftRegion c g := by
+  have hcoord : puncturedCoord c hn f y ∈ puncturedRegion c g := by
     obtain ⟨q, hq, hqeq⟩ := (mem_leftTarget c d a g ((leftChart c d a hn f) y)).mp hy2
-    have hq' : q = leftCoord c hn f y := by
+    have hq' : q = puncturedCoord c hn f y := by
       apply inl_injective c d a
       rw [hqeq, leftChart_apply c d a hn f]
     rwa [hq'] at hq
   rw [OpenPartialHomeomorph.trans_apply, leftChart_apply c d a hn f,
     leftChart_symm_apply_inl c d a hn g hcoord]
-  exact congrArg g (leftCoord_val_of_mem c hn f y hy1)
+  exact congrArg g (puncturedCoord_val_of_mem c hn f y hy1)
 
 theorem leftChart_trans_source_subset (hn : 0 < n) (f g : OpenPartialHomeomorph M H) :
     ((leftChart c d a hn f).trans (leftChart c d a hn g).symm).source ⊆
@@ -762,14 +659,14 @@ theorem leftChart_trans_source_subset (hn : 0 < n) (f g : OpenPartialHomeomorph 
   rintro y ⟨hy1, hy2⟩
   have hy2' : (leftChart c d a hn f) y ∈ (leftChart c d a hn g).target := by
     simpa using hy2
-  refine ⟨leftChartSource_subset_target c f hy1, ?_⟩
+  refine ⟨interiorChartSource_subset_target c f hy1, ?_⟩
   obtain ⟨q, hq, hqeq⟩ := (mem_leftTarget c d a g ((leftChart c d a hn f) y)).mp hy2'
-  have hq' : q = leftCoord c hn f y := by
+  have hq' : q = puncturedCoord c hn f y := by
     apply inl_injective c d a
     rw [hqeq, leftChart_apply c d a hn f]
   rw [hq'] at hq
-  rw [mem_leftRegion] at hq
-  rw [leftCoord_val_of_mem c hn f y hy1] at hq
+  rw [mem_puncturedRegion] at hq
+  rw [puncturedCoord_val_of_mem c hn f y hy1] at hq
   exact hq.1
 
 end Transition
@@ -785,15 +682,15 @@ theorem rightChart_trans_apply_eq (hn : 0 < n) (g h : OpenPartialHomeomorph N K)
   have hz1 : z ∈ (rightChart c d a hn g).source := hz.1
   have hz2 : (rightChart c d a hn g) z ∈ (rightChart c d a hn h).target := by
     simpa using hz.2
-  have hcoord : rightCoord d hn g z ∈ rightRegion d h := by
+  have hcoord : puncturedCoord d hn g z ∈ puncturedRegion d h := by
     obtain ⟨q, hq, hqeq⟩ := (mem_rightTarget c d a h ((rightChart c d a hn g) z)).mp hz2
-    have hq' : q = rightCoord d hn g z := by
+    have hq' : q = puncturedCoord d hn g z := by
       apply inr_injective c d a
       rw [hqeq, rightChart_apply c d a hn g]
     rwa [hq'] at hq
   rw [OpenPartialHomeomorph.trans_apply, rightChart_apply c d a hn g,
     rightChart_symm_apply_inr c d a hn h hcoord]
-  exact congrArg h (rightCoord_val_of_mem d hn g z hz1)
+  exact congrArg h (puncturedCoord_val_of_mem d hn g z hz1)
 
 theorem rightChart_trans_source_subset (hn : 0 < n) (g h : OpenPartialHomeomorph N K) :
     ((rightChart c d a hn g).trans (rightChart c d a hn h).symm).source ⊆
@@ -802,14 +699,14 @@ theorem rightChart_trans_source_subset (hn : 0 < n) (g h : OpenPartialHomeomorph
   rintro z ⟨hz1, hz2⟩
   have hz2' : (rightChart c d a hn g) z ∈ (rightChart c d a hn h).target := by
     simpa using hz2
-  refine ⟨rightChartSource_subset_target d g hz1, ?_⟩
+  refine ⟨interiorChartSource_subset_target d g hz1, ?_⟩
   obtain ⟨q, hq, hqeq⟩ := (mem_rightTarget c d a h ((rightChart c d a hn g) z)).mp hz2'
-  have hq' : q = rightCoord d hn g z := by
+  have hq' : q = puncturedCoord d hn g z := by
     apply inr_injective c d a
     rw [hqeq, rightChart_apply c d a hn g]
   rw [hq'] at hq
-  rw [mem_rightRegion] at hq
-  rw [rightCoord_val_of_mem d hn g z hz1] at hq
+  rw [mem_puncturedRegion] at hq
+  rw [puncturedCoord_val_of_mem d hn g z hz1] at hq
   exact hq.1
 
 end TransitionRight

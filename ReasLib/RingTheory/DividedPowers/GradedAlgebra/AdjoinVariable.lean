@@ -155,7 +155,7 @@ theorem PositiveCoeffs.toCoeffs_smul (r : R) (x : PositiveCoeffs A) :
       r • Finsupp.embDomain posEmbedding x.2 :=
     Finsupp.embDomain_mapRange posEmbedding (fun a : A.evenPart ↦ r • a) x.2 (smul_zero r)
   simp [PositiveCoeffs.toCoeffs, PositiveCoeffs.constant, PositiveCoeffs.tail,
-    monomial, Finsupp.single_smul, smul_add, htail]
+    monomial, smul_add, htail]
 
 end Even
 

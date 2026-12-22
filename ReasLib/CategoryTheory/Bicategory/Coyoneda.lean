@@ -24,9 +24,6 @@ representability argument involving covariant hom-pseudofunctors.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory CategoryTheory.Pseudofunctor.StrongTrans
 
 universe w v u

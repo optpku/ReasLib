@@ -9,6 +9,7 @@ module
 
 public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Stationarity
 public import ReasLib.Order.Minimizer
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.CompositeObjective
 import ReasLib.Analysis.Convex.FirstOrder
 import ReasLib.Analysis.Convex.Subdifferential
@@ -50,8 +51,7 @@ variable [FiniteDimensional ℝ ((i : Fin p) → Ei i)]
 
 -- Local declaration justification: the original raw-tuple metric is transported from PiLp 2.
 -- Local instance justification (noncanonical choice): derivatives use the transported ℓ² seminorm.
-local instance (priority := 2000) : SeminormedAddCommGroup ((i : Fin p) → Ei i) :=
-  rawTupleNormedAddCommGroup.toSeminormedAddCommGroup
+attribute [local instance 2000] alternatingStationarityRawTupleSeminormedAddCommGroup
 
 -- Local declaration justification: the convergence statements and Riesz comparisons use the transported ℓ² geometry.
 -- Local instance justification (noncanonical choice): select the transported ℓ² metric and pairing on raw tuples.
@@ -92,7 +92,7 @@ theorem alternating_minimization_coordinatewise_minimum_is_global_minimizer
   exact
     (isMinOn_univ_iff_is_stationary_point
       hmodel.f_proper
-      (separableSum_proper g hmodel.g_proper)
+      (separableSum_proper g (hf_proper := hmodel.g_proper))
       (separableSum_convex g hmodel.g_proper hmodel.g_convex)
       (by
         simpa [finite_domain_eq_effective_domain (f := f.toEReal) (fun y ↦ by
@@ -114,6 +114,7 @@ theorem alternating_minimization_coordinatewise_minimum_mem_solution_set
   exact alternating_minimization_coordinatewise_minimum_is_global_minimizer
     f g hmodel hf_convex hcoord
 
+omit [FiniteDimensional ℝ ((i : Fin p) → Ei i)] in
 /-- On `effective_domain (f.toEReal + separableSum g)`, each block penalty value is a real coercion
 in `EReal`. -/
 private lemma alternatingMinimizationBlockValueEqCoeToReal
@@ -376,16 +377,15 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
       { ne_bot := ?_
         effective_domain_nonempty := ?_ }
     · intro yi
-      simpa [alternating_minimization_block_objective_base_apply] using
-        hmodel.f_ne_bot (Function.update z i yi)
+      simp
     · refine ⟨z i, ?_⟩
-      simpa [alternating_minimization_block_objective_base_apply, effective_domain, Function.toEReal]
+      simp [effective_domain, Function.toEReal]
   have hdomBlock :
       effective_domain (g i) ⊆
         interior (finite_domain (alternating_minimization_block_objective f.toEReal z z i)) := by
     -- The real-valued smooth slice has full finite domain after coercion to `EReal`.
     intro yi hyi
-    simp [alternating_minimization_block_objective_base_apply, finite_domain, effective_domain,
+    simp [finite_domain, effective_domain,
       Function.toEReal]
   have hdiff : DifferentiableAt ℝ f z :=
     (hmodel.f_toReal_differentiableOn_interior_effective_domain z hzInterior).differentiableAt
@@ -450,6 +450,7 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
   simpa only [alternating_minimization_block_objective_base_apply, Function.toEReal,
     Function.comp_def, EReal.toReal_coe, hnegDual] using! hstationary.2
 
+omit [FiniteDimensional ℝ ((i : Fin p) → Ei i)] in
 /-- On `effective_domain (f.toEReal + separableSum g)`, the composite objective agrees with the
 coercion of the real smooth term plus the real block-penalty sum. -/
 private lemma alternatingMinimizationCompositeValueEqCoeRealSum
@@ -474,10 +475,12 @@ private lemma alternatingMinimizationCompositeValueEqCoeRealSum
           i
     _ = (((f z : ℝ)) : EReal) +
           (((∑ i : Fin p, (g i (z i)).toReal : ℝ)) : EReal) := by
-      rw [← ereal_coe_sum Finset.univ (fun i : Fin p ↦ (g i (z i)).toReal)]
+      rw [← EReal.coe_finsetSum Finset.univ (fun i : Fin p ↦ (g i (z i)).toReal)]
     _ = (((f z + ∑ i : Fin p, (g i (z i)).toReal : ℝ)) : EReal) := by
       rw [← EReal.coe_add]
 
+omit [(i : Fin p) → InnerProductSpace ℝ (Ei i)] [FiniteDimensional ℝ ((i : Fin p) → Ei i)]
+    [(i : Fin p) → NormedAddCommGroup (Ei i)] in
 /-- If the next stage point is obtained by updating the current base at
 the same block, then the fixed-base argmin statement is unchanged when the base is switched to the
 updated point. -/
@@ -495,8 +498,9 @@ private lemma alternatingMinimizationArgminBaseInvariantOfSelfUpdate
         fun yi : Ei l ↦ (f.toEReal + separableSum g) (Function.update z l yi) := by
     funext yi
     simp
-  simpa [hslice]
+  simp
 
+omit [(i : Fin p) → InnerProductSpace ℝ (Ei i)] [FiniteDimensional ℝ ((i : Fin p) → Ei i)] in
 /-- Replacing block `m` in the earlier stage and subtracting the later
 stage point produces exactly the sum of the changed `l`- and `m`-block singleton directions. -/
 private lemma alternatingMinimizationBackwardTransportDisplacement
@@ -518,9 +522,11 @@ private lemma alternatingMinimizationBackwardTransportDisplacement
     · subst j
       have hlm' : l ≠ m := ne_of_lt hlm
       have hml : m ≠ l := ne_of_gt hlm
-      simp [Function.update, hlm', hml]
+      simp [Function.update, hml]
     · simp [Function.update, hjl, hjm]
 
+omit [(i : Fin p) → InnerProductSpace ℝ (Ei i)] [FiniteDimensional ℝ ((i : Fin p) → Ei i)]
+    [(i : Fin p) → NormedAddCommGroup (Ei i)] in
 /-- After undoing the earlier block-`l` update and changing block `m`,
 the real-valued separable penalty sum differs from the later-stage penalty only in the `l`- and
 `m`-coordinates. -/
@@ -561,7 +567,7 @@ private lemma alternatingMinimizationBackwardTransportPenaltyDifference
             ((g m yi).toReal +
               Finset.sum ((Finset.univ.erase l).erase m) (fun j ↦ (g j (z j)).toReal)) := by
             have hm_eq : (g m (y m)).toReal = (g m yi).toReal := by
-              simp [y, Function.update]
+              simp [y]
             have htail_eq :
                 Finset.sum ((Finset.univ.erase l).erase m) (fun j ↦ (g j (y j)).toReal) =
                   Finset.sum ((Finset.univ.erase l).erase m) (fun j ↦ (g j (z j)).toReal) := by
@@ -571,7 +577,7 @@ private lemma alternatingMinimizationBackwardTransportPenaltyDifference
               have hj_mem_l : j ∈ Finset.univ.erase l := Finset.mem_of_mem_erase hj
               have hj_ne_l : j ≠ l := (Finset.mem_erase.mp hj_mem_l).1
               have hyj : y j = zPrev j := by
-                simp [y, Function.update, hj_ne_m]
+                simp [y, hj_ne_m]
               have hzj : z j = zPrev j := by
                 simpa [Function.update, hj_ne_l] using
                   congrArg (fun w : (i : Fin p) → Ei i ↦ w j) hupdate
@@ -801,7 +807,7 @@ private lemma alternatingMinimizationTransportExactBlockArgminBackward
     -- In the infeasible branch the competitor value is `⊤`, so minimality is immediate.
     calc
       (f.toEReal + separableSum g) (Function.update zPrev m (zPrev m)) = (f.toEReal + separableSum g) zPrev := by simp
-      _ ≤ (f.toEReal + separableSum g) (Function.update zPrev m yi) := by simpa [hy_top] using (le_top : (f.toEReal + separableSum g) zPrev ≤ ⊤)
+      _ ≤ (f.toEReal + separableSum g) (Function.update zPrev m yi) := by simp [hy_top]
 
 /-- For any finite stage depth `N`, one can refine the cluster-point
 subsequence so that stage `N` converges to a point `z N`, while every earlier stage transition in

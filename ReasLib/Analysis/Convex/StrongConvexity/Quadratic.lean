@@ -156,7 +156,7 @@ theorem scalar_matrix_le_iff_le_symmetric_matrix_min_eigenvalue
     (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (hn : 0 < n) (σ : ℝ) :
     σ • (1 : Matrix (Fin n) (Fin n) ℝ) ≤ A ↔ σ ≤ symmetric_matrix_min_eigenvalue A hA hn := by
   -- Local instance justification (proof-local temporary data): hn supplies the finite-dimensional nonzero witness required by the spectrum endpoint.
-  letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+  let : NeZero n := ⟨Nat.ne_of_gt hn⟩
   let hHerm : A.IsHermitian := Matrix.IsSymm.isHermitian_of_real hA
   constructor
   · intro hle
@@ -301,7 +301,7 @@ theorem quadratic_affine_function_on_l2_exists_pos_strongConvexOn_iff_posDef
       -- Positive scalar lower bounds are exactly matrix strict positivity, hence positive
       -- definiteness for Hermitian real matrices.
       -- Local instance justification (proof-local temporary data): hn supplies NeZero n for the finite spectrum theorem.
-      letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+      let : NeZero n := ⟨Nat.ne_of_gt hn⟩
       simpa [Algebra.algebraMap_eq_smul_one] using
         ((CFC.exists_pos_algebraMap_le_iff (A := Matrix (Fin n) (Fin n) ℝ) (a := A)).trans
           ((StarOrderedRing.isStrictlyPositive_iff_spectrum_pos (a := A)).symm.trans

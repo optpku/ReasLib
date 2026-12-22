@@ -10,9 +10,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
-
 
 open Bundle Set Matrix
 open scoped Manifold Topology ContDiff BigOperators Matrix
@@ -31,60 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_bound_of_contDiffOn_int
-    {f : E → ℝ} (α : M)
-    (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
-    {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f y| ≤ C := by
-  classical
-  have hcont : ContinuousOn f K := (hf.continuousOn).mono hKsub
-  by_cases hKne : K.Nonempty
-  · have hcont_abs : ContinuousOn (fun y => |f y|) K :=
-      continuous_abs.comp_continuousOn hcont
-    obtain ⟨y₀, hy₀K, hy₀max⟩ := hK.exists_isMaxOn hKne hcont_abs
-    exact ⟨|f y₀|, abs_nonneg _, fun y hy => hy₀max hy⟩
-  · exact ⟨0, le_refl 0, fun y hy => absurd ⟨y, hy⟩ hKne⟩
-
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma exists_uniform_bound_of_int_family
-    {ι : Type*} [Finite ι] [Nonempty ι]
-    (α : M) (f : ι → E → ℝ)
-    (hf : ∀ i, ContDiffOn ℝ ∞ (f i) (interior (extChartAt I α).target))
-    {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ i, |f i y| ≤ C := by
-  classical
-  have hbound : ∀ i, ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, |f i y| ≤ C := fun i =>
-    exists_bound_of_contDiffOn_int (I := I) α (hf i) hK hKsub
-  choose C hC_nn hC_bd using hbound
-  refine ⟨Finset.univ.sup' Finset.univ_nonempty C, ?_, ?_⟩
-  · exact le_trans (hC_nn (Classical.arbitrary ι))
-      (Finset.le_sup' C (Finset.mem_univ (Classical.arbitrary ι)))
-  · intro y hy i
-    exact (hC_bd i y hy).trans (Finset.le_sup' C (Finset.mem_univ i))
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma partialDeriv_contDiffOn_int_of_contDiffOn
-    (α : M) {f : E → ℝ}
-    (hf : ContDiffOn ℝ ∞ f (interior (extChartAt I α).target))
-    (a : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a f) (interior (extChartAt I α).target) := by
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ f) (interior (extChartAt I α).target) :=
-    hf.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-  exact hfderiv.clm_apply contDiffOn_const
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partial_chartGramOnE_contDiffOn_int'
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (a l b : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a (chartGramOnE (I := I) g α l b))
-      (interior (extChartAt I α).target) :=
-  partialDeriv_contDiffOn_int_of_contDiffOn (I := I) α
-    ((chartGramOnE_contDiffOn (I := I) g α l b).mono interior_subset) a
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicciSecondOrderTerm_symm
@@ -275,40 +219,6 @@ theorem chartRicciTensor_sub_eq_principalSymbol_add_lowerOrder
   rw [hsplit]
   ring
 
-private lemma exists_chartChristoffel_bound_on_compact
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {K : Set E} (hK : IsCompact K) (hKsub : K ⊆ interior (extChartAt I α).target) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ i j k : Fin (Module.finrank ℝ E),
-      |chartChristoffel (I := I) g α i j k y| ≤ C := by
-  classical
-  have hsmooth : ∀ p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
-        (Fin (Module.finrank ℝ E)),
-      ContDiffOn ℝ ∞ (chartChristoffel (I := I) g α p.1.1 p.1.2 p.2)
-        (interior (extChartAt I α).target) := by
-    intro p
-    have heq : chartChristoffel (I := I) g α p.1.1 p.1.2 p.2 =
-        fun y : E => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) g α p.2 l y *
-            chartChristoffelBracket (I := I) g α p.1.1 p.1.2 l y := by
-      funext y
-      exact chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket (I := I) g α p.1.1 p.1.2 p.2 y
-    rw [heq]
-    refine ContDiffOn.mul contDiffOn_const ?_
-    refine ContDiffOn.sum (fun l _ => ?_)
-    refine ContDiffOn.mul ((chartInvGramOnE_contDiffOn (I := I) g α p.2 l).mono interior_subset) ?_
-    refine ContDiffOn.sub (ContDiffOn.add ?_ ?_) ?_
-    · exact partial_chartGramOnE_contDiffOn_int' (I := I) g α p.1.1 l p.1.2
-    · exact partial_chartGramOnE_contDiffOn_int' (I := I) g α p.1.2 l p.1.1
-    · exact partial_chartGramOnE_contDiffOn_int' (I := I) g α l p.1.1 p.1.2
-  obtain ⟨C, hC_nn, hC⟩ :=
-    exists_uniform_bound_of_int_family (I := I) α
-      (fun p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
-          (Fin (Module.finrank ℝ E)) => chartChristoffel (I := I) g α p.1.1 p.1.2 p.2)
-      hsmooth hK hKsub
-  exact ⟨C, hC_nn, fun y hy i j k => hC y hy ((i, j), k)⟩
-
-
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRicci_pou_lip
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
@@ -449,8 +359,8 @@ theorem exists_chartRicciTensor_lipschitz_on_compact
   have hCdiff_nn : 0 ≤ Cdiff :=
     le_trans (hCm_pos (Classical.arbitrary _)).le
       (Finset.le_sup' Cm (Finset.mem_univ (Classical.arbitrary _)))
-  obtain ⟨Mg1, hMg1_nn, hMg1⟩ := exists_chartChristoffel_bound_on_compact (I := I) g₁ α hK hKsub
-  obtain ⟨Mg2, hMg2_nn, hMg2⟩ := exists_chartChristoffel_bound_on_compact (I := I) g₂ α hK hKsub
+  obtain ⟨Mg1, hMg1_nn, hMg1⟩ := Parabolic.TensorSpectral.chartChristoffel_bdd_on_compact (I := I) g₁ α hK hKsub
+  obtain ⟨Mg2, hMg2_nn, hMg2⟩ := Parabolic.TensorSpectral.chartChristoffel_bdd_on_compact (I := I) g₂ α hK hKsub
   set Mg : ℝ := max Mg1 Mg2 with hMg_def
   have hMg_nn : 0 ≤ Mg := le_max_of_le_left hMg1_nn
   refine ⟨2 * (Module.finrank ℝ E : ℝ) * Cdiff +

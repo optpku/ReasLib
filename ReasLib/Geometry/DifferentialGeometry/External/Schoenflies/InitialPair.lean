@@ -523,10 +523,10 @@ def cellSet : InitialCell → Set Plane
 @[simp] theorem edgeArc_chord : Graph.edgeArc H.draw .chord = H.chordParam '' I := rfl
 
 theorem pos_mem_outer (i : Fin 6) : H.pos i ∈ H.outer i '' I :=
-  ⟨0, zero_mem_I, H.outer_zero i⟩
+  ⟨0, unitInterval.zero_mem, H.outer_zero i⟩
 
 theorem pos_succ_mem_outer (i : Fin 6) : H.pos (i + 1) ∈ H.outer i '' I :=
-  ⟨1, one_mem_I, H.outer_one i⟩
+  ⟨1, unitInterval.one_mem, H.outer_one i⟩
 
 /-- **A vertex lies on an outer edge only if it is one of its two ends.** Not an axiom of
 `HexData`: a vertex is an end of *its own* outer edge, so a vertex on a second edge is a point
@@ -742,9 +742,11 @@ theorem chordSet_inter_outerArcs : H.chordSet ∩ H.outerArcs = ({H.pos 1, H.pos
     exact H.chord_meet i ⟨hz, hi⟩
   · rintro z (rfl | rfl)
     · exact ⟨by simpa [chordSet, H.chord_zero] using
-        Set.mem_image_of_mem H.chordParam zero_mem_I, Set.mem_iUnion.2 ⟨1, H.pos_mem_outer 1⟩⟩
+        Set.mem_image_of_mem H.chordParam unitInterval.zero_mem,
+          Set.mem_iUnion.2 ⟨1, H.pos_mem_outer 1⟩⟩
     · exact ⟨by simpa [chordSet, H.chord_one] using
-        Set.mem_image_of_mem H.chordParam one_mem_I, Set.mem_iUnion.2 ⟨4, H.pos_mem_outer 4⟩⟩
+        Set.mem_image_of_mem H.chordParam unitInterval.one_mem,
+          Set.mem_iUnion.2 ⟨4, H.pos_mem_outer 4⟩⟩
 
 theorem outerSet_realization : H.realization.outerSet = H.outerArcs := by
   change V(initOuter.map H.point) ∪ (⋃ e ∈ E(initOuter.map H.point), Graph.edgeArc H.draw e) = _
@@ -818,7 +820,6 @@ theorem isConnected_nonboundary : IsConnected H.realization.nonboundary := by
   exact H.continuousOn_chord.mono Ioo_subset_I
 
 end HexData
-
 
 /-! ### The initial skeleton is 2-connected
 
@@ -1129,7 +1130,7 @@ theorem iUnion_tgtOuter (hα : |α| < 1) (hβ : |β| < 1) :
 
 theorem tgtPos_mem_modelCurve (hα : |α| < 1) (hβ : |β| < 1) (i : Fin 6) :
     tgtPos α β i ∈ modelCurve := by
-  refine tgtOuter_subset_modelCurve hα hβ i ⟨0, zero_mem_I, ?_⟩
+  refine tgtOuter_subset_modelCurve hα hβ i ⟨0, unitInterval.zero_mem, ?_⟩
   exact AffineMap.lineMap_apply_zero _ _
 
 theorem tgtPos_succ_ne (hα : |α| < 1) (hβ : |β| < 1) (i : Fin 6) :
@@ -1171,7 +1172,6 @@ noncomputable def targetHex (hα : |α| < 1) (hβ : |β| < 1) : HexData where
 /-- **The target outer cycle is exactly `S`.** -/
 theorem targetHex_outerArcs (hα : |α| < 1) (hβ : |β| < 1) :
     (targetHex hα hβ).outerArcs = modelCurve := iUnion_tgtOuter hα hβ
-
 
 /-! ### The source realization: the curve with one polygonal crosscut
 
@@ -1258,30 +1258,12 @@ theorem sourceHex_outerArcs {u w : Plane → Plane} {sp : ℝ → Plane}
     rfl
   rw [this, iUnion_tgtOuter hα hβ, hw.image_inv_eq]
 
-
 /-! ### The skeleton homeomorphism
 
 `g` is `u` on `C` and a chosen homeomorphism `P → [u(a), u(b)]` on the crosscut. The chosen
 homeomorphism is the one that matches the parameters: `sp t ↦ [u(a), u(b)](t)`. The two
 definitions agree at `a` and `b`, which is where `C` and `P` meet, so the pasting lemma applies
 to the two closed pieces of the skeleton. -/
-
-/-- A continuous injection of a compact set has a continuous inverse on its image. Stated for
-the set-level `Function.invFunOn`, which is what a parametrized arc has to be inverted with. -/
-theorem continuousOn_invFunOn_image {f : ℝ → Plane} {s : Set ℝ} (hs : IsCompact s)
-    (hf : ContinuousOn f s) (hinj : InjOn f s) :
-    ContinuousOn (Function.invFunOn f s) (f '' s) := by
-  rw [continuousOn_iff_isClosed]
-  intro F hF
-  refine ⟨f '' (F ∩ s), (hs.inter_left hF).image_of_continuousOn (hf.mono inter_subset_right)
-    |>.isClosed, ?_⟩
-  ext y
-  constructor
-  · rintro ⟨hy, x, hx, rfl⟩
-    rw [mem_preimage, hinj.leftInvOn_invFunOn hx] at hy
-    exact ⟨⟨x, ⟨hy, hx⟩, rfl⟩, ⟨x, hx, rfl⟩⟩
-  · rintro ⟨⟨x, ⟨hxF, hxs⟩, rfl⟩, -⟩
-    exact ⟨by rw [mem_preimage, hinj.leftInvOn_invFunOn hxs]; exact hxF, ⟨x, hxs, rfl⟩⟩
 
 /-! ### The initial matched pair, bundled
 
@@ -1419,8 +1401,8 @@ theorem cross_mem_curve_iff {t : ℝ} (ht : t ∈ I) : d.cross t ∈ C ↔ t = 0
     push Not at hcon
     refine inside_subset_compl (d.cross_inside ⟨⟨t, ht, rfl⟩, ?_⟩) hmem
     rintro (h | h)
-    · exact hcon.1 (d.injOn_cross ht zero_mem_I (h.trans d.cross_zero.symm))
-    · exact hcon.2 (d.injOn_cross ht one_mem_I (h.trans d.cross_one.symm))
+    · exact hcon.1 (d.injOn_cross ht unitInterval.zero_mem (h.trans d.cross_zero.symm))
+    · exact hcon.2 (d.injOn_cross ht unitInterval.one_mem (h.trans d.cross_one.symm))
   · rintro (rfl | rfl)
     · rw [d.cross_zero]; exact d.a_mem
     · rw [d.cross_one]; exact d.b_mem
@@ -1431,8 +1413,8 @@ theorem crossSet_inter_curve : d.crossSet ∩ C = ({d.a, d.b} : Set Plane) := by
     rcases (d.cross_mem_curve_iff ht).1 hz with rfl | rfl
     exacts [Or.inl d.cross_zero, Or.inr d.cross_one]
   · rintro z (rfl | rfl)
-    · exact ⟨⟨0, zero_mem_I, d.cross_zero⟩, d.a_mem⟩
-    · exact ⟨⟨1, one_mem_I, d.cross_one⟩, d.b_mem⟩
+    · exact ⟨⟨0, unitInterval.zero_mem, d.cross_zero⟩, d.a_mem⟩
+    · exact ⟨⟨1, unitInterval.one_mem, d.cross_one⟩, d.b_mem⟩
 
 /-! #### The map -/
 
@@ -1538,7 +1520,6 @@ theorem rightInvOn_skel :
   · rw [d.skelInv_of_mem hy, d.skelMap_of_mem (d.homeo.mapsTo_inv hy), d.homeo.rightInvOn hy]
   · rw [d.skelInv_tgtChord ht, d.skelMap_cross ht]
 
-
 /-- **The skeleton homeomorphism `g` of `def:matched-pair`.** It is `u` on the outer cycle
 (clause 2), and on the crosscut it is the chosen homeomorphism `P → [u(a), u(b)]` matching
 endpoints (clause 3); clause 1 is definitional here, both realizations being realizations of
@@ -1582,7 +1563,6 @@ theorem skeletonHomeo_eq_u {x : Plane} (hx : x ∈ C) : d.skeletonHomeo.toFun x 
 `P → [u(a), u(b)]` matches the two parametrizations, hence the endpoints. -/
 theorem skeletonHomeo_cross {t : ℝ} (ht : t ∈ I) :
     d.skeletonHomeo.toFun (d.cross t) = tgtChord d.xa d.xb t := d.skelMap_cross ht
-
 
 /-! ### The two 2-cells really are the two sides of the crosscut
 
@@ -1729,7 +1709,6 @@ theorem target_closure_cell_inter (harc : ∀ A : Set Plane, IsArc A → IsConne
   · exact d.isCrosscutTarget.closure_side_inter (fun _ h => h.isSeparating harc) d.isCutPairTarget
   · exact d.isCrosscutTarget.closure_side_inter (fun _ h => h.isSeparating harc)
       d.isCutPairTarget.symm
-
 
 end InitialData
 
@@ -1879,7 +1858,6 @@ theorem exists_initialData (harc : ∀ A : Set Plane, IsArc A → IsConnected A�
   · rw [hfim]
     exact ⟨ws, rfl⟩
 
-
 /-- **`prop:initial-pair`, assembled.** There is a matched pair whose source realization is `C`
 subdivided at the `u`-preimages of the four corners of `Q` and at two further points `a, b` of
 the countable dense strongly accessible set lying in two nonadjacent corner arcs, together with
@@ -1913,6 +1891,5 @@ theorem initial_pair (harc : ∀ A : Set Plane, IsArc A → IsConnected Aᶜ) (h
     d.isConnected_sourceRealization_nonboundary, d.isConnected_targetRealization_nonboundary,
     d.polygonal_cross, by rw [d.tgt_chordSet, d.u_apply_a, d.u_apply_b],
     fun x hx => d.skeletonHomeo_eq_u hx⟩
-
 
 end Schoenflies

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.CanonicalData
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Existence
 import ReasLib.Geometry.DifferentialGeometry.Topology.Exhaustion
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
@@ -484,49 +485,6 @@ noncomputable def tailMemberConvergence
     exact C
   have Cu := Cr.unrepoint bTail hbase'
   exact Cu.ofSubseq (fun n => σ (j₀ + n))
-
-namespace CanonicalMetricCompactness
-
-noncomputable def canonicalReferenceMetric
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : Nat) :
-    letI : TopologicalSpace (MetricSourceDomain (I := I) Phi k) :=
-      metricSourceDomainTopology (I := I) Phi k
-    letI : ChartedSpace H (MetricSourceDomain (I := I) Phi k) :=
-      metricSourceDomainChartedSpace (I := I) Phi k
-    letI : IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) :=
-      metric_source_domain_smooth (I := I) Phi k
-    SmoothRiemannianMetric I (MetricSourceDomain (I := I) Phi k) := by
-  letI : TopologicalSpace L.M := L.topology
-  letI : ChartedSpace H L.M := L.charted
-  letI : T2Space L.M := L.t2
-  letI : IsManifold I ∞ L.M := L.smooth
-  letI : SigmaCompactSpace L.M := L.sigmaCompact
-  letI : TopologicalSpace (MetricSourceDomain (I := I) Phi k) :=
-    metricSourceDomainTopology (I := I) Phi k
-  letI : ChartedSpace H (MetricSourceDomain (I := I) Phi k) :=
-    metricSourceDomainChartedSpace (I := I) Phi k
-  letI : T2Space (MetricSourceDomain (I := I) Phi k) :=
-    metric_source_domain_t2 (I := I) Phi k
-  letI : IsManifold I ∞ (MetricSourceDomain (I := I) Phi k) :=
-    metric_source_domain_smooth (I := I) Phi k
-  letI : SigmaCompactSpace (MetricSourceDomain (I := I) Phi k) :=
-    metric_source_domain_sigma_compact (I := I) Phi k (PointedRiemannianConvergenceMaps.isSigmaCompact_source (I := I) Phi k)
-  exact L.metric.restrictOpen (I := I) (metricSourceOpenSubset (I := I) Phi k)
-
-noncomputable def canonicalSourceData
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : Nat) :
-    MetricSourceData (I := I) Phi k :=
-  MetricSourceData.ofRestrictPullback (I := I)
-    (Φ := Phi) (k := k) (PointedRiemannianConvergenceMaps.isSigmaCompact_source (I := I) Phi k)
-    (canonicalReferenceMetric (I := I) Phi k)
-
-end CanonicalMetricCompactness
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

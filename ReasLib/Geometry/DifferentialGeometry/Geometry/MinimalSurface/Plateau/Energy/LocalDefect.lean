@@ -201,7 +201,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry
 
-private theorem integral_annular_energy_eq_sub
+protected theorem Internal.integral_annular_energy_eq_sub
     {f : ℂ → ℝ} {b : ℂ} {r R : ℝ} (hrR : r ≤ R)
     (hf : IntegrableOn f (closedBall b R)) :
     (∫ z in {z : ℂ | dist z b ∈ Icc r R}, f z) =
@@ -273,7 +273,7 @@ theorem exists_local_energy_contraction_with_minimizing_defect
       (by simpa only [mul_comm] using
         (lt_div_iff₀ (by positivity : 0 < 8 * Real.pi)).mp hsmall)
   have hle := hbound γ u hu b (R / 2) R (by positivity) (by linarith) hbr hsmallann
-  rw [hfactor, integral_annular_energy_eq_sub hhalf hi] at hle
+  rw [hfactor, Internal.integral_annular_energy_eq_sub hhalf hi] at hle
   have hscaled := (le_div_iff₀ hden).mpr (show
       (∫ z in closedBall b (R / 2), diskMapEnergyDensity g (diskExtension u) z) * (1 + k) ≤
         k * (∫ z in closedBall b R, diskMapEnergyDensity g (diskExtension u) z) +

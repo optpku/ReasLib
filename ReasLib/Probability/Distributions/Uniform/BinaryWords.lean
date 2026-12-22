@@ -120,7 +120,7 @@ private theorem map_permuteBinaryWord_uniformOn_eq_self {N M : ℕ}
         simp]
   rw [uniformOn_apply_finset, uniformOn_apply_finset]
   by_cases hx : x ∈ s <;>
-    simp [Finset.inter_singleton, hmem, hx]
+    simp [hmem, hx]
 
 /-- Drawing without replacement from an urn with `M` black entries among `N` total entries
 gives an exchangeable coordinate process under the uniform law on the fixed-weight words. -/

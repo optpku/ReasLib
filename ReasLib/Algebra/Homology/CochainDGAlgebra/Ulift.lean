@@ -74,6 +74,7 @@ theorem uliftMul_apply {X : ModuleCat.{v} R} {Y : ModuleCat.{w} R} {Z : ModuleCa
     (f : X →ₗ[R] Y →ₗ[R] Z) (x : ULift.{l} X) (y : ULift.{l} Y) :
     uliftMul.{u, v, w, z, l} f x y = ULift.up (f x.down y.down) := rfl
 
+open DifferentialGradedCategory (d_comp_left_index d_comp_right_index) in
 /-- Carrier-only universe lift of a cochain differential graded algebra. -/
 @[stacks 061V "universe lift of a cochain differential graded algebra"]
 def ulift (A : CochainDGAlgebra.{u, v} R) :
@@ -105,13 +106,13 @@ def ulift (A : CochainDGAlgebra.{u, v} R) :
     intro n m a b
     change ULift.up ((A.toCochainComplex.d (n + m) (n + m + 1))
         (A.mul n m a.down b.down)) =
-      cast (congrArg (fun i : ℤ ↦ ULift.{l} (A.X i)) (leftLeibnizIndex n m))
+      cast (congrArg (fun i : ℤ ↦ ULift.{l} (A.X i)) (d_comp_right_index n m))
         (ULift.up (A.mul (n + 1) m (A.d n a.down) b.down)) +
         n.negOnePow •
-          cast (congrArg (fun i : ℤ ↦ ULift.{l} (A.X i)) (rightLeibnizIndex n m))
+          cast (congrArg (fun i : ℤ ↦ ULift.{l} (A.X i)) (d_comp_left_index n m))
             (ULift.up (A.mul n (m + 1) a.down (A.d m b.down)))
-    rw [ulift_cast (congrArg (fun i : ℤ ↦ (A.X i : Type v)) (leftLeibnizIndex n m)),
-      ulift_cast (congrArg (fun i : ℤ ↦ (A.X i : Type v)) (rightLeibnizIndex n m))]
+    rw [ulift_cast (congrArg (fun i : ℤ ↦ (A.X i : Type v)) (d_comp_right_index n m)),
+      ulift_cast (congrArg (fun i : ℤ ↦ (A.X i : Type v)) (d_comp_left_index n m))]
     exact congrArg ULift.up (A.leibniz n m a.down b.down)
 
 /-- A DGA homomorphism induces a homomorphism between its universe lifts. -/

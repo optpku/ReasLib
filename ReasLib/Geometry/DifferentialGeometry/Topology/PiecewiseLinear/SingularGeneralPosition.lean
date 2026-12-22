@@ -16,6 +16,29 @@ open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
+open Classical in
+theorem boundaryComplex_space_eq_pair_of_space_eq_Icc
+    (R : Geometry.SimplicialComplex ℝ ℝ) [Finite R.faces]
+    (hRspace : R.space = Icc 0 1) (hRball : IsPLBall 1 R.space) :
+    (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space = {(0 : ℝ), 1} := by
+  have hsub : (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space ⊆
+      frontier R.space :=
+    boundaryComplex_space_subset_frontier_of_finrank (n := 0) (by simp) R
+      hRball.isCombinatorialManifoldWithBoundary
+  rw [hRspace, frontier_Icc (by norm_num : (0 : ℝ) ≤ 1)] at hsub
+  have hsphere : IsPLSphere 0
+      (@boundaryComplex _ _ _ (Classical.decEq _) 1 R).space :=
+    isPLSphere_boundaryComplex_space_of_isPLBall R hRball
+  obtain ⟨a, b, hab, hboundary⟩ := isPLSphere_zero_iff.mp hsphere
+  rw [hboundary] at hsub
+  have ha : a ∈ ({(0 : ℝ), 1} : Set ℝ) := hsub (Or.inl rfl)
+  have hb : b ∈ ({(0 : ℝ), 1} : Set ℝ) := hsub (Or.inr rfl)
+  rcases ha with (rfl | rfl) <;> rcases hb with (rfl | rfl)
+  · exact (hab rfl).elim
+  · exact hboundary
+  · rw [hboundary, pair_comm]
+  · exact (hab rfl).elim
+
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 

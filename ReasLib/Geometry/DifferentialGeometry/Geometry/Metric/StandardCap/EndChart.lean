@@ -20,7 +20,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def cylindricalEndDomain : Opens (S2 × ℝ) :=
   ⟨{q | transitionEnd < q.2}, isOpen_lt continuous_const continuous_snd⟩

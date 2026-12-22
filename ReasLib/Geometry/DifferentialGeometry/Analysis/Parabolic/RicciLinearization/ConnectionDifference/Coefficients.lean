@@ -58,28 +58,6 @@ lemma toModel_empty_eq_iso {y : M} (T : Tensor0SBundle.Tensor0SSpace 0 I y)
   exact congrArg _ (funext fun i => i.elim0)
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma curried_tsmdiffAt (n : ℕ)
-    (W : Π y : M, Tensor0SBundle.Tensor0SSpace (n + 1) I y) {x : M}
-    (hW : TensorSectionMDiffAt (I := I) (n + 1) W x)
-    (Y : Cₛ^(⊤ : ℕ∞)⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    TensorSectionMDiffAt (I := I) n
-      (fun y : M => Tensor0SNabla.curriedSection I M W y (Y y)) x := by
-  classical
-  unfold TensorSectionMDiffAt
-  have hCurried := mdifferentiableAt_curriedSection_of_section (I := I) (M := M) n W hW
-  have hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (Y y)) x :=
-    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-  exact MDifferentiableAt.clm_bundle_apply (𝕜 := ℝ)
-    (F₁ := E) (F₂ := Tensor0SBundle.Tensor0SModel n ℝ E)
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => Tensor0SBundle.Tensor0SSpace n I x)
-    (IM := I) (IB := I)
-    (b := id) (ϕ := fun y : M => Tensor0SNabla.curriedSection I M W y)
-    (v := fun y : M => Y y) hCurried hY
-
-omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 lemma deriv0_eq_extDeriv (g : SmoothRiemannianMetric I M)
     (sc : Π y : M, Tensor0SBundle.Tensor0SSpace 0 I y) (x : M) (v : TangentSpace I x) :
@@ -171,7 +149,8 @@ lemma tensor0SCovariantDerivative_two_toModel (g : SmoothRiemannianMetric I M)
     Yf v ![Zf x]
   have hWY : TensorSectionMDiffAt (I := I) 1
       (fun y : M => Tensor0SNabla.curriedSection I M W y (Yf y)) x :=
-    curried_tsmdiffAt (I := I) (M := M) 1 W hW Yf
+    Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF
+      (I := I) (M := M) 1 W hW Yf
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel (I := I) (M := M) g 0
     (fun y : M => Tensor0SNabla.curriedSection I M W y (Yf y)) hWY
     Zf v (fun i : Fin 0 => i.elim0)
@@ -274,7 +253,8 @@ lemma tensor0SCovariantDerivative_three_toModel (g : SmoothRiemannianMetric I M)
     Bf v ![Cf x, Df x]
   have hWB : TensorSectionMDiffAt (I := I) 2
       (fun y : M => Tensor0SNabla.curriedSection I M W y (Bf y)) x :=
-    curried_tsmdiffAt (I := I) (M := M) 2 W hW Bf
+    Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF
+      (I := I) (M := M) 2 W hW Bf
   have hcons1 : (Fin.cons (Bf x : E) ![(Cf x : E), (Df x : E)] : Fin 3 → E) =
       ![(Bf x : E), (Cf x : E), (Df x : E)] := by
     funext i; fin_cases i <;> rfl
@@ -1802,9 +1782,9 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
               (symmVelocityDiffCovGradBaseSec (I := I) (M := M) g₀ T T') u (Bf u)) z (Cf z)) y'
                 (Df y'))) x :=
     (Tensor0SNabla.mdifferentiableAt_scalarFn_iff_section I M _).mpr
-      (curried_tsmdiffAt (I := I) (M := M) 0 _
-        (curried_tsmdiffAt (I := I) (M := M) 1 _
-          (curried_tsmdiffAt (I := I) (M := M) 2 _
+      (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 0 _
+        (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 1 _
+          (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 2 _
             (kZeroSec_tsmdiffAt (I := I) (M := M) g₀ T T' x) Bf) Cf) Df)
   have hMDC1 : MDifferentiableAt I 𝓘(ℝ)
       (Tensor0SNabla.scalarFn I M
@@ -1814,8 +1794,8 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
             ((connectionDifferenceVecField (I := I) (M := M)
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Cf Bf) z)) y' (Df y'))) x :=
     (Tensor0SNabla.mdifferentiableAt_scalarFn_iff_section I M _).mpr
-      (curried_tsmdiffAt (I := I) (M := M) 0 _
-        (curried_tsmdiffAt (I := I) (M := M) 1 _
+      (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 0 _
+        (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 1 _
           (hUnitSec_tsmdiffAt (I := I) (M := M) g₀ T T' x)
           (connectionDifferenceVecField (I := I) (M := M)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Cf Bf)) Df)
@@ -1827,8 +1807,8 @@ private theorem kOneSec_deriv_eq_covariantJet_kernel (g₀ : SmoothRiemannianMet
           ((connectionDifferenceVecField (I := I) (M := M)
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf) y'))) x :=
     (Tensor0SNabla.mdifferentiableAt_scalarFn_iff_section I M _).mpr
-      (curried_tsmdiffAt (I := I) (M := M) 0 _
-        (curried_tsmdiffAt (I := I) (M := M) 1 _
+      (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 0 _
+        (Geometry.Connection.Internal.tensorSectionMDiffAt_curriedSection_applyVF (I := I) 1 _
           (hUnitSec_tsmdiffAt (I := I) (M := M) g₀ T T' x) Cf)
         (connectionDifferenceVecField (I := I) (M := M)
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g₀ Df Bf))
@@ -2253,7 +2233,7 @@ theorem linearizedRicciAt_eq_covariantJet_connectionDifferenceCoeff (g₀ : Smoo
       smoothCcTensorBilinForm (I := I) g₀ (T - T') b p q = smoothCcTensorBilinForm (I := I) g₀
         (T - T') b q p := by
     intro b p q
-    rw [ccTensorBilin_sub_two, ccTensorBilin_sub_two, hTsymm b p q, hT'symm b p q]
+    rw [ccTensorBilin_sub, ccTensorBilin_sub, hTsymm b p q, hT'symm b p q]
   have hcollapse : ccTensor02Symm (I := I) (M := M) g₀ (T - T') = T - T' :=
     ccTensor02Symm_eq_self (I := I) (M := M) g₀ (T - T') hsubsymm
   let A := operatorFieldApply (I := I) (M := M) g₀ 2 2

@@ -104,7 +104,7 @@ private theorem exists_powMkHomogeneous_of_mem_degreeZeroPartSet
   · have hz : (0 : A) ∈ Submonoid.powers g := by
       rw [← hzero]
       exact ⟨k, rfl⟩
-    letI := LocalizedModule.subsingleton (M := M) hz
+    let := LocalizedModule.subsingleton (M := M) hz
     exact ⟨k, 0, Subsingleton.elim _ _⟩
   · have hi : i = k • n :=
       DirectSum.degree_eq_of_mem_mem 𝒜 s.2

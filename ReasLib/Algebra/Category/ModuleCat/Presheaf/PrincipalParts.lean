@@ -51,15 +51,15 @@ private theorem hom_ext_universalClass (k : ℕ) (X : Cᵒᵖ)
     {N : ModuleCat (O₂.obj X)} {f g : module φ F k X ⟶ N}
     (h : ∀ m : F.obj X,
       f.hom (universalClass φ F k X m) = g.hom (universalClass φ F k X m)) : f = g := by
-  letI : Algebra (O₁.obj X) (O₂.obj X) :=
-    _root_.PrincipalParts.RingHom.algebra (φ.app X).hom
-  letI : Module (O₁.obj X) (F.obj X) :=
-    _root_.PrincipalParts.RingHom.sourceModule (φ.app X).hom (F.obj X)
-  letI : IsScalarTower (O₁.obj X) (O₂.obj X) (F.obj X) :=
+  let : Algebra (O₁.obj X) (O₂.obj X) :=
+    (φ.app X).hom.toAlgebra
+  let : Module (O₁.obj X) (F.obj X) :=
+    Module.compHom (F.obj X) (φ.app X).hom
+  let : IsScalarTower (O₁.obj X) (O₂.obj X) (F.obj X) :=
     IsScalarTower.of_compHom _ _ _
-  letI : Module (O₁.obj X) N :=
-    _root_.PrincipalParts.RingHom.sourceModule (φ.app X).hom N
-  letI : IsScalarTower (O₁.obj X) (O₂.obj X) N := IsScalarTower.of_compHom _ _ _
+  let : Module (O₁.obj X) N :=
+    Module.compHom N (φ.app X).hom
+  let : IsScalarTower (O₁.obj X) (O₂.obj X) N := IsScalarTower.of_compHom _ _ _
   apply ModuleCat.hom_ext
   exact _root_.PrincipalParts.linearMap_ext k h
 

@@ -98,7 +98,7 @@ noncomputable def ContMDiffSection.tensorProduct
   letI (x : B) : TopologicalSpace (E₁ x ⊗[𝕜] E₂ x) :=
     Bundle.TensorProduct.tensorFiberTopology 𝕜 F₁ F₂ E₁ E₂ x
   letI : TopologicalSpace (TotalSpace (F₁ ⊗[𝕜] F₂) (fun x => E₁ x ⊗[𝕜] E₂ x)) :=
-    Bundle.TensorProduct.tensorTotalSpaceTop
+    Bundle.TensorProduct.topologicalSpaceTotalSpace
       (𝕜 := 𝕜) (B := B) (F₁ := F₁) (F₂ := F₂) (E₁ := E₁) (E₂ := E₂)
   letI : FiberBundle (F₁ ⊗[𝕜] F₂) (fun x => E₁ x ⊗[𝕜] E₂ x) :=
     Bundle.TensorProduct.fiberBundle

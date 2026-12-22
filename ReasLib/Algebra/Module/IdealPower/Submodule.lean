@@ -190,7 +190,7 @@ theorem pi_mem (I : Ideal A) {ι : Type uι} {M : Type v} [Finite ι]
     (hx : ∀ i, x i ∈ stage I M n) : x ∈ stage I (ι → M) n := by
   classical
   -- Local instance justification (proof-local temporary data): enumerate the finite coordinates for LinearMap.sum_single_apply and the adic-stage finite sum.
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   rw [← LinearMap.sum_single_apply (fun _ : ι ↦ M) x]
   exact (stage I (ι → M) n).sum_mem fun i _ ↦
     map_mem I (LinearMap.single A (fun _ : ι ↦ M) i) n (hx i)

@@ -60,6 +60,16 @@ namespace PointedFlowData
 variable {I : ModelWithCorners Real E H}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
+/-- The distinguished point gives a default point on the flow manifold. -/
+@[instance_reducible]
+def inhabited (F : PointedFlowData.{u, uE, uH} (I := I) D) : Inhabited F.M :=
+  ⟨F.basepoint⟩
+
+/-- The Borel structure determined by the topology of the flow manifold. -/
+@[instance_reducible]
+def borelSpace (F : PointedFlowData.{u, uE, uH} (I := I) D) : MeasurableSpace F.M :=
+  @borel F.M F.topology
+
 def atTime (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) :
     PointedRiemannianManifold.{u, uE, uH} (I := I) where
   M := F.M

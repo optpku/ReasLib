@@ -46,9 +46,6 @@ variable (iX : X ⟶ X') (iY : Y ⟶ Y') (a : X ⟶ Y) (a' : X' ⟶ Y')
  
 variable (sqA : CommSq a iX iY a')
 
-/-- The target chart is the scheme already supplied by the target's atlas. -/
-abbrev targetAmbient : Over S := AtlasInput.scheme Y'
-
 /-- Pull the supplied target atlas back along the actual reference map on the source atlas. -/
 def sourceAmbient : Over S :=
   liftEtaleAtlas a' (AtlasInput.map X') (AtlasInput.map Y') (AtlasInput.representableEtale Y')
@@ -59,7 +56,7 @@ def sourceAmbientMap : ofOver (sourceAmbient a') ⟶ X' :=
     (AtlasInput.representableEtale Y')
 
 /-- The reference map between the two actual ambient schemes. -/
-def ambientReference : sourceAmbient a' ⟶ targetAmbient (Y' := Y') :=
+def ambientReference : sourceAmbient a' ⟶ AtlasInput.scheme Y' :=
   liftEtaleAtlas_fst a' (AtlasInput.map X') (AtlasInput.map Y')
     (AtlasInput.representableEtale Y')
 

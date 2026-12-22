@@ -21,7 +21,6 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set MeasureTheory Filter
@@ -46,27 +45,20 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in
-private lemma continuous_g_inner_smooth_sections
-    (g : SmoothRiemannianMetric I M)
-    (G X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    Continuous (fun b : M => g.inner b (G b) (X b)) :=
-  TangentBundle.continuous_g_inner_of_smooth_sections (I := I) (M := M) g G X
-
-omit [Module.Finite ℝ E] in
 private lemma continuous_g_norm_sq_smooth_section
     (g : SmoothRiemannianMetric I M)
     (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Continuous (fun b : M => g.inner b (G b) (G b)) :=
-  continuous_g_inner_smooth_sections g G G
+  TangentBundle.continuous_g_inner_of_smooth_sections g G G
 
 omit [Module.Finite ℝ E] in
-private lemma continuous_g_norm_smooth_section
+protected lemma Internal.continuous_g_norm_smooth_section
     (g : SmoothRiemannianMetric I M)
     (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Continuous (fun b : M => Real.sqrt (g.inner b (G b) (G b))) :=
   Real.continuous_sqrt.comp (continuous_g_norm_sq_smooth_section g G)
 
-private lemma exists_bound_continuous_compactSpace
+protected lemma Internal.exists_bound_continuous_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -86,7 +78,7 @@ private lemma exists_bound_continuous_compactSpace
     intro x
     exact (hM ⟨x⟩).elim
 
-private lemma continuous_memLp_of_compactSpace
+protected lemma Internal.continuous_memLp_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     (p : ℝ≥0∞)
@@ -97,7 +89,7 @@ private lemma continuous_memLp_of_compactSpace
       (I := I) (M := M) g
   have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
     hf.aestronglyMeasurable
-  obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace hf
+  obtain ⟨C, hC⟩ := Internal.exists_bound_continuous_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
 private lemma continuous_integrable_of_compactSpace
@@ -109,7 +101,7 @@ private lemma continuous_integrable_of_compactSpace
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
       (I := I) (M := M) g
   have h_one : MemLp f 1 (riemannianVolumeMeasure I M g) :=
-    continuous_memLp_of_compactSpace g 1 hf
+    Internal.continuous_memLp_of_compactSpace g 1 hf
   exact memLp_one_iff_integrable.mp h_one
 
 def HasWeakRiemannianGrad
@@ -189,10 +181,10 @@ theorem MemW1pIntrinsic_of_contMDiff
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     MemW1pIntrinsic (I := I) (M := M) g p u := by
   refine ⟨?_, gradG (I := I) g ⟨_, hu⟩, ?_, ?_⟩
-  · exact continuous_memLp_of_compactSpace g p hu.continuous
+  · exact Internal.continuous_memLp_of_compactSpace g p hu.continuous
   · exact hasWeakRiemannianGrad_grad_g_of_contMDiff (I := I) (M := M) g hu
-  · have hcont := continuous_g_norm_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
-    exact continuous_memLp_of_compactSpace g p hcont
+  · have hcont := Internal.continuous_g_norm_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
+    exact Internal.continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.add
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
@@ -219,11 +211,11 @@ theorem HasWeakRiemannianGrad.add
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
     continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G X)
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
     continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G' X)
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_add h_int_G h_int_G']
   rw [h₁.pairing_eq X hX, h₂.pairing_eq X hX]
   have h_div_cont : Continuous (divergenceG (I := I) g X) :=
@@ -234,7 +226,7 @@ theorem HasWeakRiemannianGrad.add
       hu.mono_exponent hp
     have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
       memLp_one_iff_integrable.mp hu_one
-    obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+    obtain ⟨C, hC⟩ := Internal.exists_bound_continuous_compactSpace h_div_cont
     refine hu_int.mul_bdd (c := C) ?_ ?_
     · exact h_div_cont.aestronglyMeasurable
     · filter_upwards with x
@@ -246,7 +238,7 @@ theorem HasWeakRiemannianGrad.add
       hv.mono_exponent hp
     have hv_int : Integrable v (riemannianVolumeMeasure I M g) :=
       memLp_one_iff_integrable.mp hv_one
-    obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+    obtain ⟨C, hC⟩ := Internal.exists_bound_continuous_compactSpace h_div_cont
     refine hv_int.mul_bdd (c := C) ?_ ?_
     · exact h_div_cont.aestronglyMeasurable
     · filter_upwards with x
@@ -277,8 +269,8 @@ theorem MemW1pIntrinsic.add
   obtain ⟨hv_p, G', hG'_weak, _hG'_p⟩ := hv
   refine ⟨hu_p.add hv_p, G + G', ?_, ?_⟩
   · exact HasWeakRiemannianGrad.add (I := I) (M := M) hp hG_weak hG'_weak hu_p hv_p
-  · have hcont := continuous_g_norm_smooth_section g (G + G')
-    exact continuous_memLp_of_compactSpace g p hcont
+  · have hcont := Internal.continuous_g_norm_smooth_section g (G + G')
+    exact Internal.continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.zero
     [T2Space M] [SigmaCompactSpace M]
@@ -345,7 +337,7 @@ theorem HasWeakRiemannianGrad.const_smul
       hu.mono_exponent hp
     have hu_int : Integrable u (riemannianVolumeMeasure I M g) :=
       memLp_one_iff_integrable.mp hu_one
-    obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace h_div_cont
+    obtain ⟨C, hC⟩ := Internal.exists_bound_continuous_compactSpace h_div_cont
     refine hu_int.mul_bdd (c := C) ?_ ?_
     · exact h_div_cont.aestronglyMeasurable
     · filter_upwards with x
@@ -366,8 +358,8 @@ theorem MemW1pIntrinsic.const_smul
   obtain ⟨hu_p, G, hG_weak, _hG_p⟩ := hu
   refine ⟨hu_p.const_mul c, c • G, ?_, ?_⟩
   · exact HasWeakRiemannianGrad.const_smul (I := I) (M := M) hp c hG_weak hu_p
-  · have hcont := continuous_g_norm_smooth_section g (c • G)
-    exact continuous_memLp_of_compactSpace g p hcont
+  · have hcont := Internal.continuous_g_norm_smooth_section g (c • G)
+    exact Internal.continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.pairing_inner_eq
     [T2Space M] [SigmaCompactSpace M]
@@ -397,11 +389,11 @@ theorem HasWeakRiemannianGrad.pairing_inner_diff_eq_zero
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
     continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G X)
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
     continuous_integrable_of_compactSpace g
-      (continuous_g_inner_smooth_sections g G' X)
+      (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_sub h_int_G h_int_G']
   rw [HasWeakRiemannianGrad.pairing_inner_eq h₁ h₂ X hX, sub_self]
 
@@ -630,7 +622,7 @@ private lemma gradInfimum_add_le_of_weakGrads
           Real.sqrt (g.inner x (G' x) (G' x))) p
         (riemannianVolumeMeasure I M g) := by
     refine eLpNorm_mono
-      (continuous_g_norm_smooth_section g (G + G')).aestronglyMeasurable ?_
+      (Internal.continuous_g_norm_smooth_section g (G + G')).aestronglyMeasurable ?_
     intro x
     rw [Real.norm_eq_abs (Real.sqrt _)]
     rw [Real.norm_eq_abs (Real.sqrt (g.inner x (G x) (G x)) +

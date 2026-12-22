@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.CurvatureOperato
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
 import ReasLib.Geometry.DifferentialGeometry.Bundle.Section
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Relowering
 
 set_option autoImplicit false
 noncomputable section
@@ -89,19 +90,6 @@ def connectionDifferenceQuadraticField (G g : SmoothRiemannianMetric I M) :=
     (tensor0SFieldProduct ∞ (metricLoweredConnectionDifferenceField G g)
       (metricLoweredConnectionDifferenceField G g)))
 
-omit [CompleteSpace E] [BoundarylessManifold I M] [T2Space M] in
-private theorem trace_orthonormal (G : SmoothRiemannianMetric I M)
-    (T : Tensor0SField (I := I) (M := M) ∞ 6) (x : M)
-    {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (b : Module.Basis ι ℝ (TangentSpace I x))
-    (hi : MetricInverseInBasis G x b (identityInvMetric (Idx := ι)))
-    (w : Fin 4 → TangentSpace I x) :
-    metricTraceFirstTwoField G T x w = ∑ i, T x (metricTraceInput (b i) (b i) w) := by
-  erw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
-    metricTraceFirstTwo0SAt_eq_sum_basis G b (identityInvMetric (Idx := ι)) hi]
-  simp only [metricTrace0S2InBasis, identityInvMetric, diagonalInvMetric,
-    ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-
 omit [CompleteSpace E] in
 private theorem quadratic_product_eval (G g : SmoothRiemannianMetric I M)
     (x : M) (a b : TangentSpace I x) (w : Fin 4 → TangentSpace I x) :
@@ -128,7 +116,7 @@ theorem connectionDifferenceQuadraticField_apply (G g : SmoothRiemannianMetric I
   classical
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G x
   have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [connectionDifferenceQuadraticField, trace_orthonormal G _ x b hi w]
+  rw [connectionDifferenceQuadraticField, Internal.trace_orthonormal G _ x b hi w]
   simp_rw [quadratic_product_eval]
   let Z := PDE.DeTurck.connectionDifference g G x (w 2) (w 1)
   have hrepr (i) : b.repr Z i = G.inner x Z (b i) := by

@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: ReasBook Team
+Authors: ReasBook Team, Zichen Wang
 Project credit: https://github.com/optpku/ReasBook
 Project repository: https://github.com/optpku/ReasLib
 -/
@@ -29,6 +29,18 @@ derivatives at zero. Operator-norm oscillation bounds control radial derivative 
 -/
 
 open Set SignType
+
+/-- Iterated derivatives of a compactly supported curve have compact support. -/
+public theorem LocalInvariantGraph.iteratedDeriv_hasCompactSupport
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {f : ℝ → X} (hf : HasCompactSupport f) (m : ℕ) :
+    HasCompactSupport (iteratedDeriv m f) := by
+  induction m with
+  | zero =>
+      simpa only [iteratedDeriv_zero] using hf
+  | succ m ih =>
+      rw [iteratedDeriv_succ]
+      exact ih.deriv
 
 /-- If `f : ℝ → ℝ` is `ContDiffOn ℝ (n+1)` on `Set.Icc x0 x` and `x0 < x`, then the `k`-th
 iterated derivative of `f` within `Set.Icc x0 x` at an interior point `c ∈ Set.Ioo x0 x` equals
@@ -66,7 +78,7 @@ lemma iteratedDeriv_sub_pow
           = (deriv^[k] (fun z : ℝ => z ^ n)) (x + (-a)) := by
               rw [iteratedDeriv_eq_iterate]
       _ = Finset.prod (Finset.range k) (fun i => ((n : ℝ) - i)) * (x + (-a)) ^ (n - k) := by
-            simpa using iter_deriv_pow n (x + (-a)) k
+            simp
   calc
     iteratedDeriv k (fun y : ℝ => (y - a) ^ n) x
         = iteratedDeriv k (fun y : ℝ => (y + (-a)) ^ n) x := by

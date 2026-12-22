@@ -12,20 +12,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
-import ReasLib.Analysis.Series.Dissipation
+public import ReasLib.Analysis.Series.Dissipation
 
 public section
 
 open Filter
 
 /-! Finite telescoping estimates for sequences with nonnegative divergent increments. -/
-
-/-- For arbitrary real increments satisfying a one-step decrease inequality, the later value
-is bounded by the initial value minus the partial sum of the increments. -/
-theorem le_sub_sum_range_of_succ_add_le {u v : ℕ → ℝ}
-    (hstep : ∀ n, u (n + 1) + v n ≤ u n) (n : ℕ) :
-    u n + ∑ i ∈ Finset.range n, v i ≤ u 0 :=
-  Real.add_sum_range_le_initial_of_descent hstep n
 
 /- ReasLib/Analysis/Asymptotics/PartialSumDivergence.lean:
 Source project DFP-ReasBook-4-32-1, module ReasLib/Analysis/Asymptotics/PartialSumDivergence.lean,
@@ -45,5 +38,5 @@ theorem tendsto_atBot_of_succ_add_le_of_not_summable {u v : ℕ → ℝ}
       u 0 - b ≤ ∑ i ∈ Finset.range n, v i :=
     hsum.eventually (eventually_ge_atTop (u 0 - b))
   filter_upwards [hsum_event] with n hn
-  have hbound := le_sub_sum_range_of_succ_add_le hstep n
+  have hbound := Real.add_sum_range_le_initial_of_descent hstep n
   linarith

@@ -15,17 +15,17 @@ namespace RapidForcing
 
 lemma addressPath_smooth (M : Machine) (d : ScaleData) (n m : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) (addressPath M d n m) :=
-  contDiff_const.add (theta_smooth.smul contDiff_const)
+  contDiff_const.add (OAI.transitionClock.smooth.smul contDiff_const)
 
 lemma materialFlow_loading (M : Machine) (w : M.Input)
     {X : ℝ → Space → Space} (hX : MaterialFlow (addressedVelocity M w) X)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
-    X t 0 = θ t • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0 := by
-  let c : ℝ → Space := fun s => θ s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0
-  have hc : ContDiff ℝ (⊤ : ℕ∞) c := theta_smooth.smul contDiff_const
+    X t 0 = OAI.transitionClock t • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0 := by
+  let c : ℝ → Space := fun s => OAI.transitionClock s • vec (-1) ((M.scaleData w).δ 0 * (M.initialDigit w : ℝ)) 0
+  have hc : ContDiff ℝ (⊤ : ℕ∞) c := OAI.transitionClock.smooth.smul contDiff_const
   have htr : TrajectoryOn (addressedVelocity M w) 0 1 c := by
     refine ⟨?_, ?_⟩
-    · simp [c, theta_zero (by norm_num : (0 : ℝ) ≤ 1 / 4)]
+    · simp [c, OAI.transitionClock.zero (by norm_num : (0 : ℝ) ≤ 1 / 4)]
     · intro s hs
       have h := addressedVelocity_at_loadingPath M w hs.2
       change addressedVelocity M w s (c s) = deriv c s at h
@@ -63,7 +63,7 @@ lemma materialFlow_addressPath (M : Machine) (w : M.Input)
     · rw [hstart]
       dsimp [η, c]
       rw [show 1 + (n : ℝ) - 1 - (n : ℝ) = 0 by ring]
-      simp [addressPath, theta_zero (by norm_num : (0 : ℝ) ≤ 1 / 4)]
+      simp [addressPath, OAI.transitionClock.zero (by norm_num : (0 : ℝ) ≤ 1 / 4)]
   have h := he (show 1 + (n : ℝ) + σ ∈ Icc (1 + (n : ℝ)) (2 + (n : ℝ)) from
     ⟨by linarith [hσ.1], by linarith [hσ.2]⟩)
   change X (1 + (n : ℝ) + σ) 0 = c (1 + (n : ℝ) + σ - 1 - (n : ℝ)) at h
@@ -97,7 +97,7 @@ lemma runAddress_nonterminal_end (M : Machine) (w : M.Input) {n : ℕ}
     addressPath M (M.scaleData w) n ((M.scaleData w).addressIndex (M.runCode w) n) 1 =
       vec (-1) ((M.scaleData w).history (M.runCode w) (n + 1)) 0 := by
   unfold addressPath
-  rw [runAddress_center, theta_one (by norm_num : (3 / 4 : ℝ) ≤ 1), one_smul]
+  rw [runAddress_center, OAI.transitionClock.one (by norm_num : (3 / 4 : ℝ) ≤ 1), one_smul]
   unfold addressDisplacement
   rw [runAddress_mod]
   dsimp only
@@ -121,7 +121,7 @@ lemma runAddress_terminal_first (M : Machine) (w : M.Input) {n : ℕ}
   unfold addressPath addressDisplacement
   rw [runAddress_mod]
   dsimp only
-  rw [M.runCode_terminal, ite_eq_left hn, theta_one (by norm_num : (3 / 4 : ℝ) ≤ 1)]
+  rw [M.runCode_terminal, ite_eq_left hn, OAI.transitionClock.one (by norm_num : (3 / 4 : ℝ) ≤ 1)]
   simp [addressCenter, vec, sub_eq_add_neg]
 
 theorem materialFlow_at_codeTime (M : Machine) (w : M.Input)
@@ -131,7 +131,7 @@ theorem materialFlow_at_codeTime (M : Machine) (w : M.Input)
   induction n with
   | zero =>
     simpa only [Nat.cast_zero, add_zero, (M.scaleData w).history_zero, M.runCode_zero,
-      theta_one (by norm_num : (3 / 4 : ℝ) ≤ 1), one_smul] using
+      OAI.transitionClock.one (by norm_num : (3 / 4 : ℝ) ≤ 1), one_smul] using
       materialFlow_loading M w hX (t := 1) (by constructor <;> norm_num)
   | succ n ih =>
     have hstart : X (1 + (n : ℝ)) 0 =
@@ -158,7 +158,7 @@ lemma materialFlow_nonhalting_first (M : Machine) (w : M.Input)
   by_cases ht1 : t ≤ 1
   · rw [materialFlow_loading M w hX ⟨ht, ht1⟩]
     simp only [PiLp.smul_apply, vec_zero_coord, smul_eq_mul, mul_neg_one]
-    exact neg_le_neg (theta_le_one t)
+    exact neg_le_neg (OAI.transitionClock.le_one t)
   · let n := Nat.floor (t - 1)
     have hn1 : (n : ℝ) ≤ t - 1 := Nat.floor_le (by linarith)
     have hn2 : t - 1 < (n : ℝ) + 1 := Nat.lt_floor_add_one _

@@ -303,7 +303,7 @@ lemma insertCoordinateMap_lipschitz
     (i : Fin (n + 1)) :
     LipschitzWith ‖insertCoordinateMap i‖₊ (insertCoordinateMap i) := by
   -- The operator norm of the bundled linear map gives the correct global Lipschitz control.
-  exact (insertCoordinateMap i).lipschitz
+  exact (insertCoordinateMap i).lipschitzWith
 
 /-- Inserting a pure scalar direction recovers the
 corresponding ambient basis vector. -/
@@ -345,7 +345,7 @@ lemma insertCoordinateMap_single_zero_eq_single_succAbove
       have hj' : j' ≠ j := by
         intro hj
         apply hk
-        simpa [hj]
+        simp [hj]
       simp [EuclideanSpace.insertCoordinateMap_apply_succAbove, EuclideanSpace.single, hj']
 
 end EuclideanSpace

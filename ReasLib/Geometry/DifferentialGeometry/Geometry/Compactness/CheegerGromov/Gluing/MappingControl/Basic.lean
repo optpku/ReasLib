@@ -173,7 +173,7 @@ theorem HasStageJetConvergence.mapsTo_tail
   let F := stageComparisonMap inp P Lphi s hs k l
   intro x hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le
+    _root_.Metric.closedBall_subset_closedBall hR0s.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by
@@ -415,7 +415,7 @@ theorem HasStageJetConvergence.return_tail
   intro x hx
   have hy := hmap k l hkMap hlMap hx
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le
+    _root_.Metric.closedBall_subset_closedBall hR0s.le
       (by simpa only [NetLimitData.hatSourceBall, Yk] using hx)
   obtain ⟨alpha, z, hzx, hzbuffer⟩ := hbuffer k x hxLarge
   have hzSelf : z ∈ Metric.closedBall z (eta alpha) := by

@@ -210,16 +210,16 @@ theorem support_function_posDef_unit_ball_eq_sqrt_dotProduct_inv_mulVec
       (Real.sqrt (dotProduct y (Q⁻¹.mulVec y)) : EReal) := by
   let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ) := Q.toSeminormedAddCommGroup hQ.posSemidef
   -- Local instance justification (proof-local temporary data): the matrix-induced seminorm is the temporary geometry used to apply the generic support theorem.
-  letI := qSeminormed
+  let := qSeminormed
   let qNormed : NormedAddCommGroup (Fin n → ℝ) := Q.toNormedAddCommGroup hQ
   -- Local instance justification (proof-local temporary data): the matrix-induced norm is the temporary geometry used to apply the generic support theorem.
-  letI := qNormed
+  let := qNormed
   -- Local instance justification (proof-local temporary data): this metric instance is induced by the temporary matrix norm for the closed-ball API.
-  letI : PseudoMetricSpace (Fin n → ℝ) := qNormed.toSeminormedAddCommGroup.toPseudoMetricSpace
+  let : PseudoMetricSpace (Fin n → ℝ) := qNormed.toSeminormedAddCommGroup.toPseudoMetricSpace
   -- Local instance justification (proof-local temporary data): this norm instance exposes the temporary matrix norm to the ball notation.
-  letI : Norm (Fin n → ℝ) := qNormed.toNorm
+  let : Norm (Fin n → ℝ) := qNormed.toNorm
   -- Local instance justification (proof-local temporary data): this inner-product instance is the matrix-induced structure required by the generic dual-norm theorem.
-  letI : InnerProductSpace ℝ (Fin n → ℝ) := Q.toInnerProductSpace hQ.posSemidef
+  let : InnerProductSpace ℝ (Fin n → ℝ) := Q.toInnerProductSpace hQ.posSemidef
   have hunitBall : (closedBall (0 : Fin n → ℝ) 1) = {x : Fin n → ℝ | ‖x‖ ≤ 1} := by
     ext x
     simp [dist_eq_norm]

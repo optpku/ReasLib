@@ -103,7 +103,7 @@ theorem isFiniteGloballyGenerated_iff_nonempty_finiteGeneratingSections
       (isGeneratedBy_iff_nonempty_generatingSections_equiv_fin ℱ r).mp hr
     exact ⟨⟨σ, ⟨Finite.of_equiv (ULift.{w} (Fin r)) e.symm⟩⟩⟩
   · rintro ⟨⟨σ, hσ⟩⟩
-    letI := hσ
+    let := hσ
     obtain ⟨r, ⟨e⟩⟩ := equiv_ulift_fin_of_finite σ.I
     exact ⟨⟨r, isGeneratedBy_of_generatingSections_equiv_ulift_fin e⟩⟩
 
@@ -118,7 +118,7 @@ instance free_hasGlobalPresentation (I : Type w) :
   let σ : (free I : SheafOfModules.{w} 𝒪).GeneratingSections :=
     { I := I, s := freeSection, epi := free_tautological_sections_epi I }
   have hσ : σ.π = 𝟙 _ := free_tautological_sections_symm I
-  haveI : Mono σ.π := by rw [hσ]; infer_instance
+  have : Mono σ.π := by rw [hσ]; infer_instance
   let ρ : (kernel σ.π).GeneratingSections :=
     { I := ULift.{w} Empty, s := fun i => i.down.elim,
       epi := (isZero_kernel_of_mono σ.π).epi _ }
@@ -130,7 +130,7 @@ instance free_hasFiniteGlobalPresentation (I : Type w) [Finite I] :
   let σ : (free I : SheafOfModules.{w} 𝒪).GeneratingSections :=
     { I := I, s := freeSection, epi := free_tautological_sections_epi I }
   have hσ : σ.π = 𝟙 _ := free_tautological_sections_symm I
-  haveI : Mono σ.π := by rw [hσ]; infer_instance
+  have : Mono σ.π := by rw [hσ]; infer_instance
   let ρ : (kernel σ.π).GeneratingSections :=
     { I := ULift.{w} Empty, s := fun i => i.down.elim,
       epi := (isZero_kernel_of_mono σ.π).epi _ }
@@ -265,7 +265,7 @@ instance isFinitePresentation_of_hasFiniteGlobalPresentation
     (ℱ : SheafOfModules.{w} 𝒪) [HasFiniteGlobalPresentation ℱ] :
     ℱ.IsFinitePresentation := by
   obtain ⟨⟨P, hP⟩⟩ := ‹HasFiniteGlobalPresentation ℱ›
-  letI := hP
+  let := hP
   exact P.isFinitePresentation
 
 variable [HasBinaryProducts C]

@@ -50,27 +50,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
     L.extendedMetric t = (G.flow.base.metric t).restrictOpen G.terminalRegularOpen :=
   ite_eq_left ht
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.continuousWithinAt_terminal_of_uniform
-    {Y Z : Type*} [TopologicalSpace Y] [PseudoMetricSpace Z]
-    {F : ℝ → Y → Z} {W : Set Y} {b : ℝ} {y : Y}
-    (hF : TendstoUniformlyOn F (F b) (𝓝[<] b) W)
-    (hcont : ContinuousWithinAt (F b) W y) :
-    ContinuousWithinAt (fun q : ℝ × Y => F q.1 q.2) (Iic b ×ˢ W) (b, y) := by
-  rw [ContinuousWithinAt, nhdsWithin_prod_eq, Metric.tendsto_nhds]
-  intro ε hε
-  have hclose : ∀ᶠ t in 𝓝[<] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    have h := Metric.tendstoUniformlyOn_iff.mp hF (ε / 2) (half_pos hε)
-    exact h.mono fun t ht z hz => by simpa only [dist_comm] using ht z hz
-  have hcloseLE : ∀ᶠ t in 𝓝[≤] b, ∀ z ∈ W, dist (F t z) (F b z) < ε / 2 := by
-    rw [← Iio_insert, nhdsWithin_insert, eventually_sup, eventually_pure]
-    exact ⟨fun z _ => by simpa only [dist_self] using half_pos hε, hclose⟩
-  have hsmall : ∀ᶠ z in 𝓝[W] y, dist (F b z) (F b y) < ε / 2 :=
-    Metric.tendsto_nhds.mp hcont (ε / 2) (half_pos hε)
-  filter_upwards [hcloseLE.prod_mk (hsmall.and self_mem_nhdsWithin)] with q hq
-  exact (dist_triangle (F q.1 q.2) (F b q.2) (F b y)).trans_lt
-    ((add_lt_add (hq.1 q.2 hq.2.2) hq.2.1).trans_eq (add_halves ε))
-
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.chartGram_jets_tendsto_terminal
     (L : G.TerminalLimitMetric) (p x : G.terminalRegularOpen)
     (hxchart : x ∈ (chartAt ThreeSpace p).source) :
@@ -136,7 +115,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
     L.metric z hzK i j).trans (mul_le_mul_of_nonneg_left hsum hC)
   simpa only [hzy] using h.trans_lt hsmall
 
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.chartGram_jets_continuousOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b)
     (p : G.terminalRegularOpen) (r : ℕ)
@@ -161,7 +139,8 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
         (chartGramOnE (I := ThreeModel) (L.extendedMetric t) p i j))
         (iteratedFDeriv ℝ r (chartGramOnE (I := ThreeModel) (L.extendedMetric s) p i j))
         (𝓝[<] s) W := by simpa only [L.extendedMetric_terminal] using hlim r i j
-    have hlocal := continuousWithinAt_terminal_of_uniform hlim'
+    have hlocal :=
+      Perelman.CanonicalNeighborhood.FiniteHorn.Internal.continuousWithinAt_terminal_of_uniform hlim'
       (by simpa only [L.extendedMetric_terminal] using hspatial.continuousWithinAt)
     have hfull : ContinuousWithinAt (fun q : ℝ × ThreeSpace => iteratedFDeriv ℝ r
         (chartGramOnE (I := ThreeModel) (L.extendedMetric q.1) p i j) q.2)
@@ -188,7 +167,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
     filter_upwards [nhdsWithin_le_nhds (continuous_fst.continuousAt.preimage_mem_nhds
       (Iio_mem_nhds htreg.2))] with q hq
     rw [L.extendedMetric_before hq]
-
 
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.extendedMetric_hasDerivAt
     (L : G.TerminalLimitMetric) {t : ℝ} (ht : t ∈ Ioo a s)
@@ -257,7 +235,6 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
     chartGramMatrix (L.extendedMetric q.1) p
       ((extChartAt ThreeModel p).symm (extChartAt ThreeModel p q.2)) i j
   rw [(extChartAt ThreeModel p).left_inv (hsource hq.2)]
-
 
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.chartGram_timeJets_contDiffOn_closed
     (L : G.TerminalLimitMetric) {b : ℝ} (hab : a ≤ b) (hbs : b < s)
@@ -409,7 +386,6 @@ private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.Inco
   funext s
   simp only [chartGramOnE, chartGramMatrix_apply, (extChartAt ThreeModel p).left_inv hxs]
 
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.TerminalLimitMetric.exists_time_derivative_fields
     (L : G.TerminalLimitMetric) {c : ℝ} (hac : a ≤ c) (hcb : c < s) :
     ∃ B : ℕ → ℝ → Tensor0SField (I := ThreeModel) (M := G.terminalRegularOpen) (n := ∞) 2,
@@ -442,6 +418,5 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   rw [← iteratedDerivWithin_succ] at hd
   exact (hd.congr_deriv (hB (q + 1) t ht x).symm).congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem self_mem_nhdsWithin fun s hs => hB q s hs x) (hB q t ht x)
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

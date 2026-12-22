@@ -180,7 +180,7 @@ theorem mem_wildInertia_iff_trivial_on_associatedGraded
     refine ⟨(mem_inertia_iff I sigma).mpr (fun x ↦ ?_), ?_⟩
     · simpa using h 0 x (by simp)
     · intro x
-      simpa using h 1 x (by simpa using x.2)
+      simpa using h 1 x (by simp)
 
 -- Proof strategy: forward, use `wildInertia_le_stabilizer` and induct on `n`; expand generators
 -- of `I ^ (n + 1)` with `Ideal.pow_succ` and the multiplicative action, using the cotangent

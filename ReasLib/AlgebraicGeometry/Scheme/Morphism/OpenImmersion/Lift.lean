@@ -48,10 +48,9 @@ theorem lift_stalkMap_isIso
       (g := f) (IsOpenImmersion.lift_fac j f h) (x := x)]
     have hx :
         ((IsOpenImmersion.lift j f h) ≫ j) x = f x := by
-      simpa using
-        congrArg (fun k : X ⟶ Z ↦ k x) (IsOpenImmersion.lift_fac j f h)
+      simp
     -- Local instance justification (proof-local temporary data): the stalk transport along the point equality is used only to infer that the displayed composite is an isomorphism.
-    haveI :
+    have :
         IsIso ((Z.presheaf.stalkCongr
           (.of_eq hx)).hom) := by
       infer_instance

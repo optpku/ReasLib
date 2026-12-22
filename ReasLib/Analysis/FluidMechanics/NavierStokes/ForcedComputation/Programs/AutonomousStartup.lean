@@ -75,19 +75,19 @@ theorem ramp_materialFlow {L : ℝ} {α : ℝ → ℝ} {W : Space → Space}
     (hW : LipschitzWith K W)
     (hΦ : IsMaterialFlow L (fun y => W y.2) Φ) :
     IsMaterialFlow L (rampVelocity α W)
-      (fun t x => Φ (accumulatedClock α t) x) where
-  initial x := by rw [accumulatedClock_zero, hΦ.initial]
-  ode t x := (hΦ.ode (accumulatedClock α t) x).scomp t
-    (accumulatedClock_hasDerivAt hα t)
+      (fun t x => Φ (intervalIntegral.fromZero α t) x) where
+  initial x := by rw [intervalIntegral.fromZero_zero, hΦ.initial]
+  ode t x := (hΦ.ode (intervalIntegral.fromZero α t) x).scomp t
+    (intervalIntegral.hasDerivAt_fromZero hα t)
   equivariant t x n := hΦ.equivariant _ x n
   unique x γ hγ₀ hγ t := by
-    have he : γ = fun t => Φ (accumulatedClock α t) x :=
+    have he : γ = fun t => Φ (intervalIntegral.fromZero α t) x :=
       ODE_solution_unique_univ (t₀ := 0) (s := fun _ => univ)
         (fun t => (ramp_lipschitz hαbound hW t).lipschitzOnWith)
         (fun t => ⟨hγ t, mem_univ _⟩)
-        (fun t => ⟨(hΦ.ode (accumulatedClock α t) x).scomp t
-          (accumulatedClock_hasDerivAt hα t), mem_univ _⟩)
-        (by simpa only [accumulatedClock_zero, hΦ.initial] using hγ₀)
+        (fun t => ⟨(hΦ.ode (intervalIntegral.fromZero α t) x).scomp t
+          (intervalIntegral.hasDerivAt_fromZero hα t), mem_univ _⟩)
+        (by simpa only [intervalIntegral.fromZero_zero, hΦ.initial] using hγ₀)
     exact congrFun he t
 
 theorem startupRamp_abs_le_one (t : ℝ) : |startupRamp t| ≤ 1 := by
@@ -109,8 +109,8 @@ theorem startup_materialFlow {L : ℝ} (hL : 0 < L) {W : Space → Space}
     ∃ Φ : ℝ → Space → Space,
       IsMaterialFlow L (fun y => W y.2) Φ ∧
       IsMaterialFlow L (rampVelocity startupRamp W)
-        (fun t x => Φ (accumulatedClock startupRamp t) x) ∧
-      ∀ x O, Reaches (fun t => Φ (accumulatedClock startupRamp t) x) O ↔
+        (fun t x => Φ (intervalIntegral.fromZero startupRamp t) x) ∧
+      ∀ x O, Reaches (fun t => Φ (intervalIntegral.fromZero startupRamp t) x) O ↔
         Reaches (fun t => Φ t x) O := by
   have hs : ContDiff ℝ ∞ (fun y : SpaceTime => W y.2) := hW.comp contDiff_snd
   have hsp : SpatiallyPeriodic L (fun y : SpaceTime => W y.2) := fun _ => hp

@@ -52,8 +52,8 @@ private theorem freeGroup_nat_not_fg : ¬ Group.FG (FreeGroup ℕ) := by
   intro h
   have hAb : Group.FG (Abelianization (FreeGroup ℕ)) :=
     Group.fg_of_surjective (f := Abelianization.of) (QuotientGroup.mk'_surjective _)
-  letI : AddGroup.FG (FreeAbelianGroup ℕ) := AddGroup.fg_iff_mul_fg.mpr hAb
-  letI : Module.Finite ℤ (FreeAbelianGroup ℕ) :=
+  let : AddGroup.FG (FreeAbelianGroup ℕ) := AddGroup.fg_iff_mul_fg.mpr hAb
+  let : Module.Finite ℤ (FreeAbelianGroup ℕ) :=
     Module.Finite.iff_addGroup_fg.mpr inferInstance
   exact (Module.Finite.finite_basis (FreeAbelianGroup.basis ℕ)).false
 
@@ -62,7 +62,7 @@ theorem exists_non_fg_subgroup_of_rank_gt_one
     (hRank : Nontrivial (IsFreeGroup.Generators F)) : ∃ H : Subgroup F, ¬ H.FG := by
   obtain ⟨H, ⟨b⟩⟩ := exists_countable_basis_subgroup hRank
   refine ⟨H, fun hH => ?_⟩
-  letI : Group.FG H := (Group.fg_iff_subgroup_fg H).mpr hH
+  let : Group.FG H := (Group.fg_iff_subgroup_fg H).mpr hH
   exact freeGroup_nat_not_fg (Group.fg_of_surjective
     (f := b.repr.toMonoidHom) b.repr.surjective)
 

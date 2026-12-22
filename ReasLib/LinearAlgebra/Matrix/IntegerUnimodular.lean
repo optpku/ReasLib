@@ -43,7 +43,6 @@ open scoped Matrix IntegerVectorNotation
 
 variable {m n : ℕ}
 
-
 open scoped Matrix IntegerVectorNotation
 
 /-- For a square integer matrix, unit determinant is equivalent to an integral two-sided inverse. -/
@@ -104,12 +103,6 @@ theorem IsIntegerUnimodular.width_le {A : Matrix (Fin m) (Fin n) ℤ}
     m = A.rank := hA.rank_eq.symm
     _ ≤ n := Matrix.rank_le_width A
 
-/-- Every maximal column minor of an integer unimodular matrix is a signed integer. -/
-theorem IsIntegerUnimodular.det_mem {A : Matrix (Fin m) (Fin n) ℤ}
-    (hA : A.IsIntegerUnimodular) (cols : Fin m ↪ Fin n) :
-    (A.submatrix id cols).det ∈ Set.range (SignType.cast : SignType → ℤ) := by
-  exact hA.det_submatrix_mem cols
-
 /-- For a square integer matrix, integer unimodularity is equivalent to a unit determinant. -/
 theorem isIntegerUnimodular_iff_isUnit_det (A : Matrix (Fin n) (Fin n) ℤ) :
     A.IsIntegerUnimodular ↔ IsUnit A.det := by
@@ -132,7 +125,7 @@ theorem isIntegerUnimodular_iff_isUnit_det (A : Matrix (Fin n) (Fin n) ℤ) :
     have hDetMem : A.det ∈ Set.range (SignType.cast : SignType → ℤ) := by
       simpa only [Matrix.submatrix_apply, Function.Embedding.coe_refl, id_eq,
         Matrix.submatrix_id_id] using
-        hA.det_mem (Function.Embedding.refl (Fin n))
+        hA.det_submatrix_mem (Function.Embedding.refl (Fin n))
     obtain ⟨s, hs⟩ := hDetMem
     cases s with
     | zero =>
@@ -277,8 +270,6 @@ theorem isUnit_det_iff_mulVec_mem_integerVectors (U : Matrix (Fin n) (Fin n) ℤ
   · intro hreflect
     -- Only the reverse implication is needed to recover unimodularity.
     exact isUnit_det_of_reflects_integerVectors U (fun x hx ↦ (hreflect x).mp hx)
-
-
 
 end
 end Matrix

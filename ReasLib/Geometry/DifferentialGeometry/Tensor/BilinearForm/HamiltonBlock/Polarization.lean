@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Trace
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.HamiltonGram
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.QuadraticContraction
 
 set_option autoImplicit false
 
@@ -33,15 +35,11 @@ def hamiltonBlockSigma
     (a b : Idx) : Real :=
   ∑ c, P a b c * W c + ∑ c, ∑ d, K a b c d * U c d
 
-def hamiltonBlockTrace
-    (gInv : Idx -> Idx -> Real) (M : Idx -> Idx -> Real) : Real :=
-  ∑ a, ∑ b, gInv a b * M a b
-
 theorem hamiltonBlockTrace_shift
     (gInv M Ric : Idx -> Idx -> Real) (c : Real) :
-    hamiltonBlockTrace gInv (fun a b => M a b + c * Ric a b) =
-      hamiltonBlockTrace gInv M + c * hamiltonBlockTrace gInv Ric := by
-  unfold hamiltonBlockTrace
+    DifferentialGeometry.Geometry.Connection.trace2 gInv (fun a b => M a b + c * Ric a b) =
+      DifferentialGeometry.Geometry.Connection.trace2 gInv M + c * DifferentialGeometry.Geometry.Connection.trace2 gInv Ric := by
+  unfold DifferentialGeometry.Geometry.Connection.trace2
   simp only [mul_add, Finset.sum_add_distrib]
   simp_rw [Finset.mul_sum]
   congr 1
@@ -60,30 +58,6 @@ theorem hamiltonBlockPolarized_diag
   simp only [mul_add, Finset.sum_add_distrib]
   ring_nf
 
-private theorem hamiltonBlock_sum_swap_four
-    (F : Idx -> Idx -> Idx -> Idx -> Real) :
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-      ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-  calc
-    (∑ a, ∑ b, ∑ c, ∑ d, F a b c d) =
-        ∑ b, ∑ a, ∑ c, ∑ d, F a b c d := by rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, F a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ b, ∑ d, ∑ a, F a b c d := by
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ b, ∑ a, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => ?_
-      rw [Finset.sum_comm]
-    _ = ∑ c, ∑ d, ∑ a, ∑ b, F a b c d := by
-      refine Finset.sum_congr rfl fun c _ => ?_
-      refine Finset.sum_congr rfl fun d _ => ?_
-      rw [Finset.sum_comm]
-
 theorem hamiltonBlockPolarized_comm
     (K : Idx -> Idx -> Idx -> Idx -> Real)
     (P : Idx -> Idx -> Idx -> Real)
@@ -100,7 +74,7 @@ theorem hamiltonBlockPolarized_comm
     calc
       (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * V c d) =
           ∑ c, ∑ d, ∑ a, ∑ b, K a b c d * U a b * V c d :=
-        hamiltonBlock_sum_swap_four _
+        PDE.RicciFlow.Internal.sum4Swap _
       _ = ∑ c, ∑ d, ∑ a, ∑ b, K c d a b * V c d * U a b := by
         refine Finset.sum_congr rfl fun c _ => ?_
         refine Finset.sum_congr rfl fun d _ => ?_
@@ -109,7 +83,7 @@ theorem hamiltonBlockPolarized_comm
         rw [hK c d a b]
         ring
       _ = ∑ a, ∑ b, ∑ c, ∑ d, K a b c d * V a b * U c d := by
-        rw [hamiltonBlock_sum_swap_four]
+        rw [PDE.RicciFlow.Internal.sum4Swap]
   have hMsum :
       (∑ a, ∑ b, M a b * W a * Z b) =
         ∑ a, ∑ b, M a b * Z a * W b := by

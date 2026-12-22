@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Bundle.ContinuousLinearMapSection.Basic
@@ -23,13 +24,25 @@ namespace DifferentialGeometry
 open Bundle
 open scoped Manifold ContDiff
 
+/-- Evaluating the differential equivalence of a smooth diffeomorphism
+agrees with the manifold derivative, including for different source and target models. -/
+theorem mfderivToContinuousLinearEquiv_apply
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
+    (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) (v : TangentSpace I x) :
+    Diffeomorph.mfderivToContinuousLinearEquiv Φ infty_ne_zero x v = mfderiv I J Φ x v :=
+  congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Φ x) => f v)
+    (Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) infty_ne_zero)
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-
-private lemma infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
 
 noncomputable def Diffeomorph.pullbackInner
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) :
@@ -86,14 +99,6 @@ private theorem pullbackInner_eval
   unfold Diffeomorph.pullbackInner
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.precomp_apply]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ N] in
-private theorem mfderiv_eq_mfderivCLE_apply
-    (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) (v : TangentSpace I x) :
-    Diffeomorph.mfderivToContinuousLinearEquiv Φ infty_ne_zero x v
-      = mfderiv I I Φ x v := by
-  have h := Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) infty_ne_zero
-  exact congrArg (fun f : TangentSpace I x →L[ℝ] TangentSpace I (Φ x) => f v) h
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem Diffeomorph.pullbackInner_isVonNBounded
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
@@ -112,7 +117,7 @@ theorem Diffeomorph.pullbackInner_isVonNBounded
     refine ⟨fun hv => ⟨hΦeq v, ?_, ?_⟩, ?_⟩
     · have h1 := pullbackInner_eval (g := g) (Φ := Φ) x v v
       rw [h1] at hv
-      have h2 := mfderiv_eq_mfderivCLE_apply (Φ := Φ) (x := x) v
+      have h2 := mfderivToContinuousLinearEquiv_apply (Φ := Φ) (x := x) v
       rw [← h2] at hv
       exact hv
     · change (hΦeq.symm : TangentSpace I (Φ x) → TangentSpace I x) (hΦeq v) = v
@@ -123,7 +128,7 @@ theorem Diffeomorph.pullbackInner_isVonNBounded
       rw [hsym]
       rw [pullbackInner_eval]
       have hImage : mfderiv I I Φ x (hΦeq.symm w) = w := by
-        have hmap := mfderiv_eq_mfderivCLE_apply (Φ := Φ) (x := x) (hΦeq.symm w)
+        have hmap := mfderivToContinuousLinearEquiv_apply (Φ := Φ) (x := x) (hΦeq.symm w)
         rw [← hmap]
         exact hΦeq.apply_symm_apply w
       rw [hImage]; exact hw
@@ -208,14 +213,12 @@ noncomputable def Diffeomorph.pullbackMetric
         ⟨y, Diffeomorph.pullbackInner g Φ y (Y y) (W y)⟩).2
     rfl
 
-
 theorem Diffeomorph.pullbackMetric_inner
     [T2Space M]
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) (x : M) (v w : TangentSpace I x) :
     (Diffeomorph.pullbackMetric g Φ).inner x v w
       = g.inner (Φ x) (mfderiv I I Φ x v) (mfderiv I I Φ x w) :=
   pullbackInner_eval g Φ x v w
-
 
 theorem Diffeomorph.pullbackMetric_refl
     [T2Space M]
@@ -245,7 +248,6 @@ theorem Diffeomorph.pullbackMetric_refl
     rfl
   unfold Diffeomorph.pullbackMetric
   congr 1
-
 
 theorem Diffeomorph.pullbackMetric_trans
     {P : Type*} [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]

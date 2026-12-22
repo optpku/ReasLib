@@ -203,7 +203,7 @@ theorem bernoulli_absolutelyContinuous_of_mem_Ioo (p q : NNReal) (hq : q ≤ 1)
   refine AbsolutelyContinuous.mk fun s _ hs ↦ ?_
   -- A `Ber_p`-null set is empty, so its `Ber_q`-mass vanishes as well.
   have hs_empty := bernoulliNullSet_eq_empty_of_zero_lt_one p hp_pos hp_lt_one hs
-  simpa [hs_empty]
+  simp [hs_empty]
 
 private lemma bernoulli_param_eq_zero_of_true_null (q : NNReal) (hq : q ≤ 1)
     (hz : bernoulliMeasure true false

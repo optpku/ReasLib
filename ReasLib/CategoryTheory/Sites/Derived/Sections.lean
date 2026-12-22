@@ -59,7 +59,7 @@ instance siteAbelianSectionsFunctor_additive (J : GrothendieckTopology C) (U : C
       (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj (op U)
   -- Local instance justification (defeq pin): pin the transported additive structure on the
   -- evaluation presentation used by `sheafSectionsNatIsoEvaluation`.
-  letI : F.Additive := inferInstance
+  let : F.Additive := inferInstance
   simpa [F, siteAbelianSectionsFunctor] using
     (Functor.additive_of_iso
       (sheafSectionsNatIsoEvaluation (J := J) (A := AddCommGrpCat.{w}) (X := U)).symm)
@@ -75,7 +75,7 @@ instance siteAbelianSectionsFunctor_preservesFiniteLimits
       (evaluation Cᵒᵖ AddCommGrpCat.{w}).obj (op U)
   -- Local instance justification (defeq pin): pin the transported finite-limit structure on the
   -- evaluation presentation before applying `preservesFiniteLimits_of_natIso`.
-  letI : PreservesFiniteLimits F := inferInstance
+  let : PreservesFiniteLimits F := inferInstance
   simpa [F, siteAbelianSectionsFunctor] using
     (preservesFiniteLimits_of_natIso
       (sheafSectionsNatIsoEvaluation (J := J) (A := AddCommGrpCat.{w}) (X := U)).symm)

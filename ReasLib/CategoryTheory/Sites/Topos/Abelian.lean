@@ -16,7 +16,6 @@ public import Mathlib.Algebra.Category.Grp.Limits
 
 /-! # Abelian sheaves under geometric morphisms -/
 
-set_option backward.privateInPublic true
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 set_option maxRecDepth 2000

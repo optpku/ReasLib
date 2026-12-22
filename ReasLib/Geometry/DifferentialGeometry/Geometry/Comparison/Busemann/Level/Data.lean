@@ -11,9 +11,6 @@ import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 
-open private geodesicSegment_eqOn_intrinsic
-  from ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-
 noncomputable section
 
 open Bundle Manifold Set
@@ -75,7 +72,6 @@ theorem busemann_sublevel_nonempty_iff
   · intro ha
     obtain ⟨p, hp, _hmin⟩ := exists_busemann_minimum_of_proper c hproper hbelow
     exact ⟨p, hp.le.trans ha⟩
-
 
 theorem busemann_sublevel_mono (c : ℝ≥0 → X) :
     Monotone (fun a : ℝ => {x : X | busemann c x ≤ a}) := by
@@ -219,7 +215,7 @@ theorem isTotallyConvex_busemann_sublevel
   rcases hab.eq_or_lt with rfl | hab
   · have ht' : t = a := le_antisymm ht.2 ht.1
     simpa only [ht'] using ha
-  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ := Internal.geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
   have hleft : busemann c (intrinsicGeodesic g hEnorm q v (a - r)) ≤ k := by
     simpa only [mem_ofPred_eq, heq (left_mem_Icc.mpr hab.le)] using ha
   have hright : busemann c (intrinsicGeodesic g hEnorm q v (b - r)) ≤ k := by

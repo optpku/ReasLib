@@ -14,11 +14,11 @@ periodically repeated loader occupy an otherwise unused incoming branch. -/
 namespace ForcedComputation
 open Alternating
 
-def shiftInstruction (i : Alternating.Instruction) : Alternating.Instruction :=
+def shiftInstruction (i : TapeInstruction) : TapeInstruction :=
   (i.1 + 1, i.2)
 
 def freshMachine (M : Alternating.Machine) : Alternating.Machine :=
-  letI := Alternating.neZeroThree
+  letI := Numerals.neZeroThree
   (M.1 + 1, M.2.1, M.haltingStates.image Nat.succ,
     ((List.range M.symbolCount).map fun a => some (1, a, (1 : Fin 3))) ::
       M.table.map (List.map (Option.map shiftInstruction)))
@@ -143,7 +143,7 @@ theorem freshInput_halts_iff {I : MachineInput} (hI : Alternating.ValidInput I) 
     simpa [freshInput, liftConfiguration] using hn
 
 theorem freshMachine_no_incoming {M : Alternating.Machine} {q a : ℕ}
-    {i : Alternating.Instruction} (hi : (freshMachine M).instruction q a = some i) :
+    {i : TapeInstruction} (hi : (freshMachine M).instruction q a = some i) :
     i.1 ≠ 0 := by
   cases q with
   | zero =>

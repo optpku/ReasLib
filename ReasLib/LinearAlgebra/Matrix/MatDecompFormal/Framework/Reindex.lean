@@ -90,4 +90,90 @@ lemma reindex_symm_eq_of_reindex_eq
 
 end Equiv
 
+section HeadTail
+
+variable {R : Type*}
+
+/-- Reindex both axes of `A` so that the minimum index is the singleton head
+and all other indices form the tail. -/
+noncomputable def headTailMatrix
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    (A : Matrix ι ι R) : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
+  Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
+
+/-- Pivot-ready branch: the head pivot is nonzero, so recurse on the Schur complement. -/
+def headPivotReady
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Zero R]
+    (A : Matrix ι ι R) : Prop :=
+  A (headElem (α := ι)) (headElem (α := ι)) ≠ 0
+
+/-- The one-entry matrix obtained by applying the supplied scalar inverse
+operation to the head diagonal entry of `A`. -/
+noncomputable def headPivotInv
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] [Inv R]
+    (A : Matrix ι ι R) : Matrix Unit Unit R :=
+  fun _ _ => (A (headElem (α := ι)) (headElem (α := ι)))⁻¹
+
+/-- Lower-right head-tail slice used by the Hessenberg descent. -/
+noncomputable def tailSlice
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    {R : Type*} (A : Matrix ι ι R) :
+    Matrix (TailIdx ι) (TailIdx ι) R :=
+  A.submatrix
+    (fun i : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr i))
+    (fun j : TailIdx ι => (headTailEquiv (α := ι)).symm (Sum.inr j))
+
+/-- The tail slice retains the entry at the corresponding original row and column. -/
+theorem tailSlice_apply
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    {R : Type*} (A : Matrix ι ι R) (i j : TailIdx ι) :
+    tailSlice ι A i j = A (i : ι) (j : ι) := by
+  change A ((headTailEquiv (α := ι)).symm (Sum.inr i))
+    ((headTailEquiv (α := ι)).symm (Sum.inr j)) = A (i : ι) (j : ι)
+  simp only [headTailEquiv_symm_apply_inr]
+
+/-- The recursive tail slice is the lower-right head-tail block. -/
+theorem tailSlice_eq_lowerRightBlock
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    {R : Type*} (A : Matrix ι ι R) :
+    tailSlice ι A =
+      (headTailMatrix ι A).toBlocks₂₂ :=
+  submatrix_inr_inr_eq_toBlocks₂₂ headTailEquiv headTailEquiv A
+
+/-- The lexicographic split has the same tail submatrix as the plain split. -/
+theorem toBlocks₂₂_headTailLex
+    {ι : Type*} [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    (A : Matrix ι ι R) :
+    (Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A).toBlocks₂₂ =
+      tailSlice ι A :=
+  (tailSlice_eq_lowerRightBlock ι A).symm
+
+/-- Lexicographic head-tail reindexing factors through the plain head-tail block view. -/
+theorem headTailMatrix_reindex_sumToLex
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    {R : Type*} (A : Matrix ι ι R) :
+    Matrix.reindex (sumToLexEquiv Unit (TailIdx ι))
+        (sumToLexEquiv Unit (TailIdx ι))
+        (headTailMatrix ι A) =
+      Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A := by
+  simp [headTailMatrix, headTailLexEquiv]
+
+/-- The lexicographic head-tail view is the block matrix of the plain head-tail blocks. -/
+theorem headTailLex_fromBlocks
+    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
+    {R : Type*} (A : Matrix ι ι R) :
+    Matrix.reindex (headTailLexEquiv (α := ι)) (headTailLexEquiv (α := ι)) A =
+      (fromBlocks
+        (headTailMatrix ι A).toBlocks₁₁
+        (headTailMatrix ι A).toBlocks₁₂
+        (headTailMatrix ι A).toBlocks₂₁
+        (headTailMatrix ι A).toBlocks₂₂ :
+          Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R) := by
+  rw [← headTailMatrix_reindex_sumToLex]
+  rw [← reindex_sumToLex_fromBlocks]
+  congr
+  exact (fromBlocks_toBlocks (headTailMatrix ι A)).symm
+
+end HeadTail
+
 end MatDecompFormal.Framework

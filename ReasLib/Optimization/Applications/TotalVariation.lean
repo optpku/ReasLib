@@ -128,7 +128,7 @@ private theorem one_dimensional_total_variation_difference_row_sum
   unfold Matrix.toEuclideanLin
   rw [Matrix.toLpLin_apply]
   -- Only the two adjacent entries in row `i` contribute to the matrix-vector product.
-  simp only [PiLp.toLp_apply, Matrix.mulVec, dotProduct,
+  simp only [Matrix.mulVec, dotProduct,
     one_dimensional_total_variation_difference_matrix_apply]
   exact one_dimensional_total_variation_difference_row_sum x i
 

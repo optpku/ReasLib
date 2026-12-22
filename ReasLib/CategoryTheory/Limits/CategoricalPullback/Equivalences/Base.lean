@@ -28,9 +28,6 @@ namespace Limits.CategoricalPullback
 
 section CategoricalPullbackEquivalencesImplementation
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 /-! ### Equivalence-invariance of the categorical pullback `⊡`
 
 Mathlib lists "Full equivalence-invariance of the notion (follows from suitable 2-functoriality)"

@@ -174,7 +174,7 @@ lemma exists_exposed_subface_of_pred_finrank_of_lineality_lt
     exact (is_proper_face_iff).2 ⟨hH0_local, hH0_nonempty, hH0_ssubset⟩
   obtain ⟨H, hH_facet_local, hH0H⟩ :=
     exists_is_facet_superset_of_is_proper_face hG_polyhedron hH0_proper_local
-  have hH_proper_local : is_proper_face G H := is_facet_to_is_proper_face hH_facet_local
+  have hH_proper_local : is_proper_face G H := hH_facet_local.isProper
   rcases is_proper_face_iff.mp hH_proper_local with ⟨hH_local, hH_nonempty, hH_ssubset⟩
   have hH_ambient_pair :
       IsExposed ℝ P H ∧ H ⊆ G :=

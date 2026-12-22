@@ -47,7 +47,7 @@ local finite type. -/
 theorem locallyOfFiniteType_restriction (f : X ⟶ S) [LocallyOfFiniteType f]
     (U : X.Opens) (V : S.Opens) (φ : U.toScheme ⟶ V.toScheme)
     (hφ : φ ≫ V.ι = U.ι ≫ f) : LocallyOfFiniteType φ := by
-  haveI : LocallyOfFiniteType (φ ≫ V.ι) := hφ.symm ▸ inferInstance
+  have : LocallyOfFiniteType (φ ≫ V.ι) := hφ.symm ▸ inferInstance
   exact locallyOfFiniteType_of_comp φ V.ι
 
 private theorem trdeg_le_of_ringHom_square
@@ -83,7 +83,7 @@ private theorem residueField_trdeg_eq_of_openImmersions
   let heq : f (i x) = j (f' x) := by
     simpa using congrArg (fun k : X' ⟶ Y ↦ k x) hc
   let b := (Y.residueFieldCongr heq).hom ≫ j.residueFieldMap (f' x)
-  haveI : IsIso b := by
+  have : IsIso b := by
     dsimp only [b]
     infer_instance
   let eR := (asIso b).commRingCatIsoToRingEquiv

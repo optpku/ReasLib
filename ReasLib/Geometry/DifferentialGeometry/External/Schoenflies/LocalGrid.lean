@@ -94,10 +94,6 @@ namespace Schoenflies
 most `2` and hence at Euclidean distance at most `2√2`. That single bound is what makes
 `FreshDense fresh δ` vacuous once `δ ≥ 4√2`. -/
 
-/-- The sup distance is at most the Euclidean distance. -/
-theorem supDist_le_dist (x y : Plane) : Plane.supDist x y ≤ dist x y :=
-  _root_.Schoenflies.Plane.supDist_eq_dist_le x y
-
 /-- **Any two points of `S` are within `2√2`.** -/
 theorem dist_le_of_mem_modelCurve {x y : Plane} (hx : x ∈ modelCurve) (hy : y ∈ modelCurve) :
     dist x y ≤ 2 * Real.sqrt 2 := by
@@ -136,7 +132,7 @@ the bottom side — and `FreshDense fresh δ` applied to that side forces `4 ≤
 
 /-- The two ends of the top or the bottom side of `S` are at distance at least `2`. -/
 theorem two_le_dist_side {P : Piece} (h : P = sideT ∨ P = sideB) : (2 : ℝ) ≤ dist P.1 P.2 := by
-  refine le_trans (le_of_eq ?_) (supDist_le_dist P.1 P.2)
+  refine le_trans (le_of_eq ?_) (Plane.supDist_eq_dist_le P.1 P.2)
   rcases h with rfl | rfl <;>
     · simp only [sideT, sideB, Plane.supDist, Plane.supNorm, Plane.sub_apply]
       norm_num
@@ -317,16 +313,6 @@ theorem Connected.of_spanning_le (hH : H.Connected) (hHK : H ≤ K) (hV : V(K) �
     K.Connected := by
   obtain ⟨u, hu⟩ := hH.nonempty
   exact Connected.of_hub (hHK.vertexSet_mono hu) fun x hx => (hH.reaches hu (hV hx)).mono hHK
-
-/-- **2-connectivity passes up to a graph with the same vertices.** -/
-theorem IsTwoConnected.of_le_of_vertexSet_subset (hH : H.IsTwoConnected) (hHK : H ≤ K)
-    (hV : V(K) ⊆ V(H)) : K.IsTwoConnected where
-  hasThreeVertices := hH.hasThreeVertices.mono hHK.vertexSet_mono
-  connected := hH.connected.of_spanning_le hHK hV
-  deleteVerts_connected := fun x _ =>
-    (hH.deleteVerts_connected' x).of_spanning_le (deleteVerts_mono hHK _) (by
-      simp only [vertexSet_deleteVerts]
-      exact Set.sdiff_subset_sdiff_left hV)
 
 end Graph
 

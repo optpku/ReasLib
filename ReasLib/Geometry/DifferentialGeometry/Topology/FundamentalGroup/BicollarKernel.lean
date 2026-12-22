@@ -45,7 +45,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_simplyConnectedSpace
     exact hS eh.symm.simplyConnectedSpace
   obtain ⟨g, hg⟩ := exists_fundamentalGroup_ne_one_of_not_simplyConnectedSpace hn
     (overlapBasepoint c.negativeCover c.positiveCover x hx)
-  have hnull : (fundamentalGroupLeftToAmbient c.negativeCover x hx.1).hom
+  have hnull : (fundamentalGroupToAmbient c.negativeCover x hx.1).hom
       ((fundamentalGroupInterToLeft c.negativeCover c.positiveCover x hx).hom g) = 1 :=
     Subsingleton.elim _ _
   rcases exists_nontrivial_fundamentalGroup_kernel_of_open_cover

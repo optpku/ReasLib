@@ -281,6 +281,60 @@ theorem exists_smooth_metric_of_smooth_tensor_small
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+theorem ccTensorMultilinear_sub (g : SmoothRiemannianMetric I M)
+    (S T : SmoothCcTensor g 0 2) (x : M) :
+    (ccTensorMultilinear (I := I) g (S - T) x : Tensor0SSpace 2 I x)
+      = (ccTensorMultilinear (I := I) g S x : Tensor0SSpace 2 I x)
+        - (ccTensorMultilinear (I := I) g T x : Tensor0SSpace 2 I x) := by
+  unfold ccTensorMultilinear
+  rw [SmoothCcTensor.toSection_sub]
+  change ((S.toSection - T.toSection) x)
+      (ContinuousMultilinearMap.constOfIsEmpty ℝ
+        (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
+    = (S.toSection x)
+        (ContinuousMultilinearMap.constOfIsEmpty ℝ
+          (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
+      - (T.toSection x)
+          (ContinuousMultilinearMap.constOfIsEmpty ℝ
+            (fun _ : Fin 0 => TangentSpace I x) (1 : ℝ))
+  rw [ContMDiffSection.coe_sub, Pi.sub_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+theorem ccTensorModel_sub (g : SmoothRiemannianMetric I M)
+    (S T : SmoothCcTensor g 0 2) (x : M) :
+    ccTensorModel (I := I) g (S - T) x =
+      ccTensorModel (I := I) g S x - ccTensorModel (I := I) g T x := by
+  unfold ccTensorModel
+  rw [ccTensorMultilinear_sub, Tensor0SSpace.toModel_sub]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+theorem ccTensorBilin_sub (g : SmoothRiemannianMetric I M)
+    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
+    smoothCcTensorBilinForm (I := I) g (S - T) x v w =
+      smoothCcTensorBilinForm (I := I) g S x v w - smoothCcTensorBilinForm (I := I) g T x v w := by
+  rw [ccTensorBilin_apply, ccTensorBilin_apply, ccTensorBilin_apply,
+    ccTensorModel_sub, sub_apply]
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+theorem _root_.DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_add
+    (g : SmoothRiemannianMetric I M)
+    (S T : SmoothCcTensor g 0 2) (x : M) (v w : TangentSpace I x) :
+    ccTensorBilinSymm (I := I) g (S + T) x v w =
+      ccTensorBilinSymm (I := I) g S x v w + ccTensorBilinSymm (I := I) g T x v w := by
+  have hadd : ccTensorModel (I := I) g (S + T) x =
+      ccTensorModel (I := I) g S x + ccTensorModel (I := I) g T x := by
+    have h := ccTensorModel_sub (I := I) g (S + T) T x
+    rw [add_sub_cancel_right] at h
+    exact sub_eq_iff_eq_add.mp h.symm
+  simp only [ccTensorBilinSymm_apply, ccTensorBilin_apply, hadd, add_apply]
+  ring
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
 theorem ccTensorMultilinear_smul (g : SmoothRiemannianMetric I M)
     (c : ℝ) (T : SmoothCcTensor g 0 2) (x : M) :
     (ccTensorMultilinear (I := I) g (c • T) x : Tensor0SSpace 2 I x)

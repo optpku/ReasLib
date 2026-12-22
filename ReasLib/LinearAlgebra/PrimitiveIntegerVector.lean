@@ -17,6 +17,7 @@ import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import ReasLib.NumberTheory.IntegerFamily
 
 /-!
 # Primitive integer vectors
@@ -83,28 +84,6 @@ lemma coordinate_gcd_pos
     exact hnatabs_ne (by simpa using hg_dvd)
   exact Nat.pos_of_ne_zero hg_ne
 
-/-- Coercing a natural-valued family into `ℤ` commutes with
-`Finset.gcd`. -/
-private lemma finset_gcd_int_cast_eq_nat_gcd
-    (s : Finset (Fin n))
-    (f : Fin n → ℕ) :
-    s.gcd (fun i ↦ (f i : ℤ)) = ((Finset.gcd s f : ℕ) : ℤ) := by
-  classical
-  refine Finset.induction_on s ?_ ?_
-  · simp
-  · intro a s ha hs
-    rw [Finset.gcd_insert, Finset.gcd_insert, hs]
-    exact congrArg (fun z : ℕ ↦ (z : ℤ)) (Int.gcd_natCast_natCast (f a) (Finset.gcd s f))
-
-/-- The integer gcd of coordinate absolute values is the coercion of
-their natural gcd. -/
-private lemma coordinate_gcd_int_cast_eq_nat_gcd_natAbs
-    (z : Fin n → ℤ) :
-    Finset.univ.gcd (fun i : Fin n ↦ ((z i).natAbs : ℤ)) =
-      ((Finset.gcd Finset.univ (fun i : Fin n ↦ Int.natAbs (z i)) : ℕ) : ℤ) := by
-  simpa using
-    finset_gcd_int_cast_eq_nat_gcd (n := n) Finset.univ (fun i : Fin n ↦ Int.natAbs (z i))
-
 /-- Dividing the coordinates of a nonzero integer vector by their absolute-value gcd
 results in coordinates whose absolute values have gcd one. -/
 lemma gcd_ediv_eq_one
@@ -142,7 +121,7 @@ private lemma intGcd_eq_one_of_nonnegative_primitive
           intro i hi
           rw [← Int.eq_natAbs_of_nonneg (hz_nonneg i)]
     _ = ((Finset.univ.gcd (fun i : Fin n ↦ Int.natAbs (z i)) : ℕ) : ℤ) := by
-          exact coordinate_gcd_int_cast_eq_nat_gcd_natAbs z
+          exact IntegerFamily.finset_gcd_natAbs_natCast z
     _ = 1 := by
           norm_num [hz_primitive]
 

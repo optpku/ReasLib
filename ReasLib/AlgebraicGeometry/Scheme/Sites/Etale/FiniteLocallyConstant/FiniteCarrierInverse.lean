@@ -66,17 +66,17 @@ instance intModule_hasWeakSheafify {C : Type (u + 1)} [Category.{u} C] (J : Grot
     [HasWeakSheafify J AddCommGrpCat.{u + 1}] : HasWeakSheafify J (ModuleCat.{u + 1} ℤ) := by
   let F := forget₂ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}
   let E := F.asEquivalence
-  letI : (sheafCompose J F).EssSurj :=
+  let : (sheafCompose J F).EssSurj :=
     { mem_essImage := fun A ↦
         ⟨(sheafCompose J E.inverse).obj A,
           ⟨ObjectProperty.isoMk _
             (Functor.isoWhiskerLeft A.obj E.counitIso)⟩⟩ }
-  letI : (sheafCompose J F).Full := inferInstance
-  letI : (sheafCompose J F).Faithful := inferInstance
-  letI : (sheafCompose J F).IsEquivalence := { }
+  let : (sheafCompose J F).Full := inferInstance
+  let : (sheafCompose J F).Faithful := inferInstance
+  let : (sheafCompose J F).IsEquivalence := { }
   let G := (CategoryTheory.Functor.whiskeringRight Cᵒᵖ (ModuleCat.{u + 1} ℤ) AddCommGrpCat.{u + 1}).obj F
-  letI : G.IsEquivalence := inferInstance
-  letI : (sheafToPresheaf J (ModuleCat.{u + 1} ℤ) ⋙ G).IsRightAdjoint :=
+  let : G.IsEquivalence := inferInstance
+  let : (sheafToPresheaf J (ModuleCat.{u + 1} ℤ) ⋙ G).IsRightAdjoint :=
     inferInstanceAs ((sheafCompose J F ⋙ sheafToPresheaf J AddCommGrpCat.{u + 1}).IsRightAdjoint)
   exact (Functor.isRightAdjoint_comp_iff_left (sheafToPresheaf J (ModuleCat.{u + 1} ℤ)) G).mp inferInstance
 /-- Integer-module forgetfulness uses the native coefficient adjunction, then abelian forgetfulness. -/

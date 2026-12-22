@@ -77,7 +77,7 @@ def box : Set Space := {x | ∀ i : Fin 3, |x i| ≤ 3}
 def plateau : Set Space := {x | ∀ i : Fin 3, |x i| < 2}
 
 noncomputable def cutoff (x : Space) : ℝ :=
-  letI := threeAtLeastTwo
+  letI := Numerals.threeAtLeastTwo
   ∏ i : Fin 3, Real.smoothTransition (3 - x i) * Real.smoothTransition (3 + x i)
 
 lemma cutoff_smooth : ContDiff ℝ ∞ cutoff := by

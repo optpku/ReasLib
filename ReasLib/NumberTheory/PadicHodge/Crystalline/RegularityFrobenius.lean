@@ -56,7 +56,7 @@ include hi in
 open AlgebraTensorModule in
 lemma exists_retraction : ∃ Ψ : _ →ₗ[Bcris] _, LeftInverse Ψ fun x i ↦ (f i).baseChange Bcris x :=
   ⟨liftBaseChange _ (curry (lTensor ℚ_[p] Bcris (pi f)).leftInverse 1) ∘ₗ piRightInv .., fun x ↦ by
-  induction x <;> simp_all [← Pi.add_def, ← Pi.zero_def]
+  induction x <;> simp_all [← Pi.add_def]
   erw [leftInverse_apply_of_inj (ker_eq_bot.2 (Flat.lTensor_preserves_injective_linearMap _
     (.of_ker _ (hi · ∘ congrFun)))) (1 ⊗ₜ _), ← tmul_eq_smul_one_tmul]⟩
 
@@ -105,7 +105,9 @@ lemma IsAdmissible.of_retraction (Φ : ∀ i, _ →ₗ[Bcris] Bcris ⊗ S i) (H 
   have E x : ∀ᶠ g in F, Θ (tensorAction _ (toGp g) (ρ' g) x) = toGp g • Θ x := .mono (.all fun i ↦
     (H i).and (eventually_tensorAction_eq (hv i) ((v i).1 (Φ i x)))) (by aesop)
   exact top_unique ((gciMapComap I).l_le_l_iff.1 (le_of_fixed_mem_of_saturated hF
-    (by simp_all [Θ, range_comp, range_eq_ker_of_leftInverse e]) (by simp; peel E; bound)
+    (by simp_all [Θ, range_comp, range_eq_ker_of_leftInverse e]) (by
+      simp
+      exact fun x ↦ (E x).mono fun _ h ↦ ⟨_, h⟩)
     fun _ ⟨y, h⟩ k ↦ ⟨y, subset_span ((E y).mp (k.mono (by lia))), h.2⟩))
 
 include hf hi

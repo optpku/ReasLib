@@ -36,6 +36,12 @@ variable {X Y : TopCat.{w}}
 
 namespace PresheafOfModules
 
+/-- The morphism of stalk rings induced by a morphism of commutative-ring presheaves. -/
+abbrev stalkRingMap {Z : TopCat.{u}} {R S : Z.Presheaf CommRingCat.{u}}
+    (f : R ⟶ S) (x : Z) : R.stalk x ⟶ S.stalk x :=
+  (TopCat.Presheaf.stalkFunctor CommRingCat.{u} x).map f
+
+
 variable {Z : TopCat.{u}} {𝒪 : Z.Presheaf RingCat.{u}}
 
 /-- The stalk of a presheaf of `𝒪`-modules, retaining its canonical module structure over the

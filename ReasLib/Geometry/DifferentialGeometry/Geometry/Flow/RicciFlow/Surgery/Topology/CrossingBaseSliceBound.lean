@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.CurvatureAtDistance.TimeComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.CurvatureAtDistance.AfterEvent
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.InitialWindowScalarBound
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCanonicalContinuation
 
 set_option autoImplicit false
 
@@ -95,16 +96,6 @@ theorem tendsto_scalar_mul_time_atTop :
         mul_le_mul_of_nonneg_left hgap hR
     _ ≤ 1 := h1.trans hn
 
-private theorem derivativeBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
-    {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
-    (h : F.DerivativeBoundBefore C q T) : F.DerivativeBoundBefore C q' T :=
-  fun x v hv hx => h x v hv (hqq.trans_lt hx)
-
-private theorem gradientBoundBefore_of_le_threshold {P : OrientedThreeStage.{u}} {a s' : ℝ}
-    {F : P.IncomingSlab a s'} {C : ℝ≥0} {q q' T : ℝ} (hqq : q ≤ q')
-    (h : F.GradientBoundBefore C q T) : F.GradientBoundBefore C q' T :=
-  fun x v hv hx => h x v hv (hqq.trans_lt hx)
-
 include hε hεcone hκ hphi hCs hH hG hrec hq hpar hθcap hpinch hslabs hbefore hsliver hbad in
 theorem eventually_scalar_le_on_normalized_ball_at_base :
     ∀ A : ℝ, 0 < A → ∃ Q : ℝ, 1 ≤ Q ∧ ∀ᶠ n in atTop,
@@ -184,9 +175,9 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
       (hacc.trans (hζn.trans (min_le_left _ _))) hlt ht₀t hts (y n) (qs n) ε hqpos hqsR
       ((le_max_left _ _).trans hRn) ((le_max_left _ _).trans hRtn) hclose hmet
       (hbefore n).2.2.2.2.1
-      (fun j hj => derivativeBoundBefore_of_le_threshold hq2 (hslab' j hj))
-      (derivativeBoundBefore_of_le_threshold hq2 (hbefore n).2.2.1)
-      (gradientBoundBefore_of_le_threshold hq2 (hbefore n).2.2.2.1) (hpinch n).1 (hpinch n).2
+      (fun j hj => Topology.ClosedOrientedManifold.IncomingSlab.derivativeBoundBefore_of_threshold_le _ hq2 (hslab' j hj))
+      (Topology.ClosedOrientedManifold.IncomingSlab.derivativeBoundBefore_of_threshold_le _ hq2 (hbefore n).2.2.1)
+      (Topology.ClosedOrientedManifold.IncomingSlab.gradientBoundBefore_of_threshold_le _ hq2 (hbefore n).2.2.2.1) (hpinch n).1 (hpinch n).2
       (hbefore n).2.2.2.2.2 ((le_max_left _ _).trans hρn)
       (hnotcw D₁ ((le_max_left _ _).trans (hDn.trans hD1))) z hz).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) hR0.le
@@ -234,8 +225,8 @@ theorem eventually_scalar_le_on_normalized_ball_at_base :
       (fun x v => by
         rw [congrArg (fun r => ((G n).flow.base.metric r).inner x v v) heq]
         exact hmet x v) (hslabs n).2.2.2.1
-      (fun i hi => derivativeBoundBefore_of_le_threshold hq2 (hslab' i hi))
-      (fun i hi => gradientBoundBefore_of_le_threshold hq2 ((hslabs n).2.2.1 i hi))
+      (fun i hi => Topology.ClosedOrientedManifold.IncomingSlab.derivativeBoundBefore_of_threshold_le _ hq2 (hslab' i hi))
+      (fun i hi => Topology.ClosedOrientedManifold.IncomingSlab.gradientBoundBefore_of_threshold_le _ hq2 ((hslabs n).2.2.1 i hi))
       (hslabs n).2.2.2.2 ((le_max_right _ _).trans hρn)
       (heq ▸ hnotcw D₂ ((le_max_right _ _).trans (hDn.trans hD1))) z hz).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_right _ _) hR0.le

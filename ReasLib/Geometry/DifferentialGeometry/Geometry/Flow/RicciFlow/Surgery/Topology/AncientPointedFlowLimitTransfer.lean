@@ -707,7 +707,7 @@ theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 <
     exact isClosed_le (by
       unfold riemannianEDistOf
       exact Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const
-  have hcapture := ball_subset_image_of_metric_lower_crossModel (g.restrictOpen V) h Φ x
+  have hcapture := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (g.restrictOpen V) h Φ x
     (R := R) (L := Real.sqrt 2) hR (Real.sqrt_pos.mpr (by norm_num)) hKin
     (fun y _ => hΦs ▸ mem_univ y) (fun y hy v => by
       rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), hisoΦ y (hΦs ▸ mem_univ y)]

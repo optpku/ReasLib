@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Lipschitz.CompactSo
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.LoopSpace.Neighborhood
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCapRange
+import ReasLib.Geometry.DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
 
 section
 
@@ -26,21 +27,6 @@ namespace DifferentialGeometry.Geometry
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
-
-omit [FiniteDimensional ℝ E] [T3Space M] in
-private theorem disk_energy_density_congr {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    {f h : ℂ → M} {z : ℂ} (heq : f =ᶠ[𝓝 z] h) :
-    diskMapEnergyDensity g f z = diskMapEnergyDensity g h z := by
-  unfold diskMapEnergyDensity diskMapPartial
-  rw [heq.mfderiv_eq, heq.eq_of_nhds]
-  have hcast :
-      (tangentSpaceCast 𝓘(ℝ, E) (h z) (h z) :
-        TangentSpace 𝓘(ℝ, E) (h z) →L[ℝ] TangentSpace 𝓘(ℝ, E) (h z)) =
-      ContinuousLinearMap.id ℝ _ := by
-    ext w
-    rfl
-  rw [hcast]
-  simp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -108,14 +94,14 @@ theorem exists_disk_cap_replacement_of_eqOn_sphere
       ae_restrict_of_ae_restrict_of_subset inter_subset_right
       (ae_mem_ball_of_measure_sphere_eq_zero (Measure.addHaar_sphere volume c r))
     filter_upwards [hD, hA] with z hzD hzA
-    exact disk_energy_density_congr ((hext z hzD).trans (hin z hzA))
+    exact diskMapEnergyDensity_congr_of_eventuallyEq g ((hext z hzD).trans (hin z hzA))
   have houtside : diskMapEnergyDensity g (diskExtension w) =ᵐ[volume.restrict (D \ A)]
       diskMapEnergyDensity g U := by
     have hD : ∀ᵐ z ∂volume.restrict (D \ A), z ∈ ball (0 : ℂ) 1 :=
       ae_restrict_of_ae_restrict_of_subset sdiff_subset ae_disk_interior
     filter_upwards [hD, ae_restrict_mem (measurableSet_closedBall.diff measurableSet_closedBall)]
       with z hzD hz
-    exact disk_energy_density_congr ((hext z hzD).trans (hout z hz.2))
+    exact diskMapEnergyDensity_congr_of_eventuallyEq g ((hext z hzD).trans (hout z hz.2))
   have hVint : IntegrableOn (diskMapEnergyDensity g v) (D ∩ A) :=
     (hWI.mono_set inter_subset_left).congr hinside
   refine ⟨w, hwLip, hinner, houter, hVint, ?_⟩

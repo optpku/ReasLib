@@ -120,8 +120,8 @@ theorem posDef_matrix_of_generated (A : StoppedRun f) (k : ℕ)
     (h : A.GeneratedThrough k) : (A.matrix k).PosDef :=
   DFP.posDef_of_curvature_prefix A.matrix (fun i => A.x (i + 1) - A.x i)
     (fun i => A.g (i + 1) - A.g i) k A.matrix0_posDef
-    (fun i hi => satisfiesCurvatureCondition_iff_dotProduct_pos.mp (h.curvatureAt hi))
-    (fun i hi => A.matrix_update_eq (h.notStopped hi))
+    (fun _ hi => satisfiesCurvatureCondition_iff_dotProduct_pos.mp (h.curvatureAt hi))
+    (fun _ hi => A.matrix_update_eq (h.notStopped hi))
 
 /-- At each recorded iterate, the gradient of the objective equals the stored gradient. -/
 theorem gradient_eq (A : StoppedRun f) (k : ℕ) : gradient f (A.x k) = A.g k :=

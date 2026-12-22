@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.CollapseQuotientComparison
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CubeTetrahedralChainBridge
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -19,13 +20,6 @@ namespace DifferentialGeometry.Topology
 open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 variable {X : Type u} [TopologicalSpace X]
-
-private theorem moduleCat_sum_apply {ι : Type*} {M N : ModuleCat.{u} ℤ} (s : Finset ι)
-    (f : ι → (M ⟶ N)) (x : M) : s.sum f x = s.sum (fun i => f i x) := by
-  classical
-  induction s using Finset.induction with
-  | empty => simp
-  | insert a s ha ih => simp [Finset.sum_insert ha]
 
 theorem integralSimplexChain_symm_mem_chainsIn (n : ℕ) (A : Set X)
     (σ : C(Convexity.StdSimplex ℝ (Fin (n + 1)), X)) (hσ : ∀ t, σ t ∈ A) :
@@ -42,7 +36,7 @@ theorem singularSimplexChain_apply_one_eq_integralSimplexChain (n : ℕ)
       integralSimplexChain n ((integralSingularSimplexEquiv n X).symm σ) := rfl
 
 theorem integralCoefficients_smul_apply {N : ModuleCat.{0} ℤ} (c : ℤ)
-    (f : integralCoefficients.{0} ⟶ N) (x : integralCoefficients.{0}) :
+    (f : integralSingularCoefficients.{0} ⟶ N) (x : integralSingularCoefficients.{0}) :
     (c • f) x = c • f x := by
   simp only [ModuleCat.hom_smul, LinearMap.smul_apply]
 

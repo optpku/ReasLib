@@ -50,6 +50,6 @@ variable (T : DividedPowerScheme.{u}) (S : Scheme.{u}) (f : T.scheme ⟶ S)
 
 /-- Restriction to the inverse-image base structure sheaf. -/
 abbrev coefficientRestriction :=
-  restrictionAlong.{u, u, u, u} (RingedSpace.DeRham.structureMap f.toShHom)
+  restrictionAlong.{u, u, u, u} (RingedSpace.Hom.inverseImageStructureSheafHomComm f.toShHom)
 
 end DividedPowerScheme.RelativeDifferentials

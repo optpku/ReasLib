@@ -22,7 +22,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev Cylinder := S2 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 private def verticalGraphField (h : S2 → ℝ) (χ : ℝ → ℝ) (p : Cylinder) : TangentSpace IC p :=
   (χ p.2 * h p.1) • DifferentialGeometry.Geometry.Metric.cylinderAxis p

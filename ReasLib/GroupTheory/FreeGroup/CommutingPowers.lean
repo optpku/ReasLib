@@ -43,7 +43,7 @@ private theorem isCyclic_of_commutative_free_group (G : Type*) [Group G] [IsFree
     [IsMulCommutative G] : IsCyclic G := by
   classical
   let e := IsFreeGroup.mulEquiv G
-  haveI : Subsingleton (IsFreeGroup.Generators G) := ⟨fun i j ↦ by
+  have : Subsingleton (IsFreeGroup.Generators G) := ⟨fun i j ↦ by
     have h := e.injective ((map_mul e _ _).trans
       ((mul_comm' (e (FreeGroup.of i)) (e (FreeGroup.of j))).trans (map_mul e _ _).symm))
     exact (show i = j ∧ j = i by
@@ -51,7 +51,7 @@ private theorem isCyclic_of_commutative_free_group (G : Type*) [Group G] [IsFree
   cases isEmpty_or_nonempty (IsFreeGroup.Generators G) with
   | inl h => exact isCyclic_of_surjective e e.surjective
   | inr h =>
-    letI := uniqueOfSubsingleton h.some
+    let := uniqueOfSubsingleton h.some
     exact isCyclic_of_surjective e e.surjective
 
 /-- In a free group, commuting nonzero integer powers of two elements force both elements
@@ -60,13 +60,13 @@ theorem exists_common_zpowers_generator_of_commute_zpow
     (a b : F) (m n : ℤ) (hm : m ≠ 0) (hn : n ≠ 0) (h : Commute (a ^ m) (b ^ n)) :
     ∃ c : F, a ∈ Subgroup.zpowers c ∧ b ∈ Subgroup.zpowers c := by
   let e := IsFreeGroup.toFreeGroup F
-  letI := e.injective.hasUniqueRoots e.toMonoidHom
+  let := e.injective.hasUniqueRoots e.toMonoidHom
   have hab : Commute a b :=
     (commute_of_commute_zpow_right hm (commute_of_commute_zpow_right hn h).symm).symm
   let H := Subgroup.closure ({a, b} : Set F)
-  haveI : IsMulCommutative H :=
+  have : IsMulCommutative H :=
     Subgroup.isMulCommutative_closure (Set.pairwise_pair.mpr fun _ ↦ ⟨hab, hab.symm⟩)
-  letI := isCyclic_of_commutative_free_group H
+  let := isCyclic_of_commutative_free_group H
   obtain ⟨c, hc⟩ := exists_zpow_surjective H
   have hmem (x : F) (hx : x ∈ H) : x ∈ Subgroup.zpowers (c : F) := by
     obtain ⟨k, hk⟩ := hc ⟨x, hx⟩

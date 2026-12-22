@@ -15,7 +15,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Measure.ManifoldRademacher
 import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.Topology.Algebra.Support
 
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian
@@ -49,7 +48,8 @@ private theorem radial_test_data
     HasCompactSupport φ ∧ tsupport φ ⊆ Ioo a' c' ×ˢ (univ : Set M)
   have hball : IsCompact (riemannianClosedBallOf g p R) := by
     by_cases hdim : Module.finrank ℝ E = 0
-    · let _ : Subsingleton M := subsingleton_of_preconnected_of_finrank_eq_zero I hdim
+    · let _ : Subsingleton M :=
+        DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero I hdim
       exact (Set.toFinite _).isCompact
     · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
       exact hg.closedEBall_isCompact p R
@@ -147,7 +147,6 @@ private theorem signed_radial_test_data
 
 end DifferentialGeometry.Geometry.Riemannian
 
-
 namespace DifferentialGeometry.Geometry.Operator
 
 open MeasureTheory
@@ -183,7 +182,6 @@ private theorem radial_product_slice_differentiability
   exact hx.const_smul (η t)
 
 end DifferentialGeometry.Geometry.Operator
-
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

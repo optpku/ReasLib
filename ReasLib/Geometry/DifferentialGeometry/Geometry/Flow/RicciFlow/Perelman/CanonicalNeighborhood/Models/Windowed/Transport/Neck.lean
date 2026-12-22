@@ -38,7 +38,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
     (horder : ⌈(2 * alpha)⁻¹⌉₊ ≤ modelOrder delta)
     (houter : ∀ y ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹,
       nk.map y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta)) :
+        W.model.basepoint (Real.invSqrt delta)) :
     ∃ nk' : StrongNeck S (2 * alpha) x t,
       nk'.map = partialDiffeomorphTransMixed nk.map W.embedding := by
   have hdepth : 1 < modelDepth delta := (one_lt_inv₀ W.eps_pos).mpr W.eps_lt_one
@@ -57,7 +57,7 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
       (rescaledMetric W.model.S 0 (W.model.S.scalar 0 W.model.basepoint) nk.Q_pos)
       (rescaledMetric S t (S.scalar t x) W.scalar_pos) W.embedding
       (riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-        W.model.basepoint (modelRadius delta)) (Icc (-1 : ℝ) 0) (modelOrder delta) delta :=
+        W.model.basepoint (Real.invSqrt delta)) (Icc (-1 : ℝ) 0) (modelOrder delta) delta :=
     { pullback := W.comparison.pullback
       pullback_eq := W.comparison.pullback_eq
       jet := W.comparison.jet
@@ -78,8 +78,8 @@ theorem WindowedModelWitness.exists_strongNeck_of_model
         rw [hmodel s]
         exact W.comparison.close a b hab s (htimes hs) y hy }
   have hVsource : riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta) ⊆ W.embedding.source :=
-    (riemannianClosedBallOf_mono _ _ (by linarith : modelRadius delta ≤ modelRadius delta + 1)).trans
+      W.model.basepoint (Real.invSqrt delta) ⊆ W.embedding.source :=
+    (riemannianClosedBallOf_mono _ _ (by linarith : Real.invSqrt delta ≤ Real.invSqrt delta + 1)).trans
       W.buffered_ball
   have htime : Icc (t - (S.scalar t x)⁻¹) t ⊆ D.carrier := by
     have hinv : (S.scalar t x)⁻¹ ≤ (delta * S.scalar t x)⁻¹ :=

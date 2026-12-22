@@ -49,9 +49,6 @@ def squareIso (G : S₁ ⥤ᵇ S₂) :
     S₁.p ⋙ 𝟭 C ≅ G.toFunctor ⋙ S₂.p :=
   Functor.rightUnitor S₁.p ≪≫ G.projectionIso.symm
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 end Inertia.map
 
 end Map

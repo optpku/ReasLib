@@ -206,9 +206,11 @@ private lemma bddBelow_firstProfile_of_full_claim
   -- The dedicated specialization helper yields the bounded-below conclusion for `range f₁`.
   exact bddBelow_firstProfile_of_all_multipliers hUniversal
 
-/-- Convexity, disjointness, and common diagonal recession of the zero sublevels
-cannot hold together with boundedness below and infimum zero for all nonnegative multipliers. -/
-private lemma not_full_multiplier_claim :
+/-- The conjunction asserting convexity and disjointness of the two zero sublevels,
+a common diagonal ray recession direction, and boundedness below with infimum zero for
+every nonnegative linear combination is false. The pair `(1, 0)` yields the first profile,
+which is unbounded below along the vertical ray. -/
+theorem not_nonneg_multiplier_zero_infimum :
     ¬ (Convex ℝ firstZeroSublevel ∧
       Convex ℝ secondZeroSublevel ∧
         firstZeroSublevel ∩ secondZeroSublevel = (∅ : Set (Fin 2 → ℝ)) ∧
@@ -222,7 +224,6 @@ private lemma not_full_multiplier_claim :
             ((![1, 1] : Fin 2 → ℝ) ∈
               Set.rayRecessionCone ℝ firstZeroSublevel ∩ Set.rayRecessionCone ℝ secondZeroSublevel)) := by
   intro hTarget
-  -- Route correction: convert the conjunction into the concrete bounded-below claim for `range f₁`.
   have hBddBelowRangeF1 :
       BddBelow (Set.range (fun x : Fin 2 → ℝ => firstProfile x)) :=
     bddBelow_firstProfile_of_full_claim hTarget
@@ -245,7 +246,7 @@ private lemma false_of_full_multiplier_claim :
               Set.rayRecessionCone ℝ firstZeroSublevel ∩ Set.rayRecessionCone ℝ secondZeroSublevel)) → False := by
   intro hTarget
   -- Route correction: expose the contradiction as an elimination helper for the main theorem.
-  exact not_full_multiplier_claim hTarget
+  exact not_nonneg_multiplier_zero_infimum hTarget
 
 /-- The conjunction of the geometric conditions and the universal multiplier clause is equivalent to false. -/
 private lemma full_multiplier_claim_iff_false :
@@ -268,25 +269,6 @@ private lemma full_multiplier_claim_iff_false :
   · intro hFalse
     -- The reverse implication is pure logic: `False` eliminates to any proposition.
     exact False.elim hFalse
-
-/-- The conjunction asserting convexity and disjointness of the two zero sublevels,
-a common diagonal ray recession direction, and boundedness below with infimum zero for
-every nonnegative linear combination is false. The pair `(1, 0)` yields the first profile,
-which is unbounded below along the vertical ray. -/
-theorem not_nonneg_multiplier_zero_infimum :
-    ¬ (Convex ℝ firstZeroSublevel ∧
-      Convex ℝ secondZeroSublevel ∧
-        firstZeroSublevel ∩ secondZeroSublevel = (∅ : Set (Fin 2 → ℝ)) ∧
-          (∀ lambda1 lambda2 : ℝ, 0 ≤ lambda1 → 0 ≤ lambda2 →
-            BddBelow
-                (Set.range
-                  (fun x : Fin 2 → ℝ => lambda1 * firstProfile x + lambda2 * secondProfile x)) ∧
-              sInf
-                  (Set.range
-                    (fun x : Fin 2 → ℝ => lambda1 * firstProfile x + lambda2 * secondProfile x)) = 0) ∧
-            ((![1, 1] : Fin 2 → ℝ) ∈
-              Set.rayRecessionCone ℝ firstZeroSublevel ∩ Set.rayRecessionCone ℝ secondZeroSublevel)) := by
-  exact not_full_multiplier_claim
 
 /-- The `ε`-sublevel set of the first planar profile when `k = 0` and of the second
 when `k = 1`. -/

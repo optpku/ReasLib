@@ -20,14 +20,14 @@ def join (X : Coord 2) (z : ℝ) : Coord 3 := ![X 0, X 1, z]
   fin_cases i <;> simp [horizontal, join]
 
 def torusEvent (u : VectorField 3) : Prop :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   ∃ t : ℝ, 0 ≤ t ∧ ∃ x : Coord 3,
     1 / ((32 : ℕ) : ℝ) < x 1 ∧ x 1 < 1 / ((8 : ℕ) : ℝ) ∧ (1 / ((2 : ℕ) : ℝ) : ℝ) < u t x 2
 
 def upperHalfPlane : Set (Coord 2) := {X | 0 < X 1}
 
 def planeMass (u : VectorField 3) (t : ℝ) : ℝ :=
-  letI := neZeroThree
+  letI := Numerals.neZeroThree
   ∫ q in upperHalfPlane ×ˢ Ioc (0 : ℝ) 1,
     u t (join q.1 q.2) 2 ∂(volume.prod volume)
 

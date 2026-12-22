@@ -192,8 +192,6 @@ theorem react3_diag (l1 l2 l3 : Real) :
   simp [Fin.sum_univ_three]
   ring
 
-alias curv3_diag_eq := _root_.DifferentialGeometry.PDE.RicciFlow.react3_diag
-
 theorem curv3_neg_eq (l1 l2 l3 : Real) :
     (∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, ∑ l : Fin 3,
       DifferentialGeometry.Geometry.Curvature.standardRmDiag3 (-l1) (-l2) (-l3) i k j l *
@@ -347,7 +345,7 @@ theorem curvReact3_frame
   unfold curvRicciRicciInFrame
   simp_rw [hraised]
   simp_rw [hRm]
-  exact curv3_diag_eq l1 l2 l3
+  exact react3_diag l1 l2 l3
 
 theorem canonReact3_frame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -1258,16 +1256,6 @@ theorem firstTrace_delta
     DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) g basis horth
   exact DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13 (I := I) g basis
     DifferentialGeometry.Geometry.Curvature.delta3 hinv Ric Rm13 Rm04 hRic hLower
-
-theorem delta3_symm (i j : Fin 3) :
-    DifferentialGeometry.Geometry.Curvature.delta3 i j =
-      DifferentialGeometry.Geometry.Curvature.delta3 j i := by
-  unfold DifferentialGeometry.Geometry.Curvature.delta3
-  by_cases hij : i = j
-  · subst j
-    simp
-  · have hji : j ≠ i := fun h => hij h.symm
-    simp [hij, hji]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
 theorem ricciSym_rm04

@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Model
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.Orientation
 import Mathlib.LinearAlgebra.Orientation
+import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 
 noncomputable section
@@ -30,7 +31,6 @@ abbrev TangentOrientationSection :=
   DifferentialGeometry.ManifoldOrientation ThreeModel M 3
 
 variable {M}
-
 
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N]
@@ -119,5 +119,10 @@ theorem preservesTangentOrientation_refl (o : TangentOrientationSection M) :
     exact hm.trans hr
 
 end
+
+theorem nonempty_tangentOrientationSection_threeSpace :
+    Nonempty (TangentOrientationSection ThreeSpace) :=
+  DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_of_simply_connected
+    (E := ThreeSpace) (M := ThreeSpace) (by simp)
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

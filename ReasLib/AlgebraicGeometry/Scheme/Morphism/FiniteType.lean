@@ -46,16 +46,6 @@ instance instFiniteType [QuasiCompact f] [LocallyOfFiniteType f] : FiniteType f 
   toQuasiCompact := inferInstance
   toLocallyOfFiniteType := inferInstance
 
-/-- A finite type morphism is quasi-compact. -/
-instance instQuasiCompactOfFiniteType [h : FiniteType f] :
-    QuasiCompact f :=
-  h.toQuasiCompact
-
-/-- A finite type morphism is locally of finite type. -/
-instance instLocallyOfFiniteTypeOfFiniteType [h : FiniteType f] :
-    LocallyOfFiniteType f :=
-  h.toLocallyOfFiniteType
-
 /-- Finite type structures are proposition-valued. -/
 instance instSubsingletonFiniteType :
     Subsingleton (FiniteType f) :=

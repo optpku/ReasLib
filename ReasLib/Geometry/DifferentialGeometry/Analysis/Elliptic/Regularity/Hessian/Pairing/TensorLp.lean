@@ -1056,7 +1056,7 @@ def tensorPairingSmoothLeibnizDischarge
           (u_h := smoothToH1Compl (I := I) (M := M) g v) g α φ
           ((toEuclidean (E := E)) (extChartAt I α x))) =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x
 
 omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma tensorPairingSmoothLeibnizDischarge_def
@@ -1069,7 +1069,7 @@ omit [NeZero (Module.finrank ℝ E)] in
               (u_h := smoothToH1Compl (I := I) (M := M) g v) g α φ
               ((toEuclidean (E := E)) (extChartAt I α x))) =
           hessPairingChart (I := I) g φ
-            (smoothScalarToContMDiffMap (I := I) (g := g) v) x := Iff.rfl
+            (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := Iff.rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorHessPairingFunc_aeEq_pou_weighted_chartLocal_smoothCase
@@ -1120,7 +1120,7 @@ theorem tensorHessPairingLp_smoothCase_of_discharge
           (u_h := smoothToH1Compl (I := I) (M := M) g v) g φ
         =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
         hessPairingChart (I := I) g φ
-          (smoothScalarToContMDiffMap (I := I) (g := g) v) := by
+          (SmoothScalar.toContMDiffMap (I := I) (g := g) v) := by
     filter_upwards [h_step1, h_discharge] with x hx_eq1 hx_eq2
     rw [hx_eq1, hx_eq2]
   apply Lp.ext_iff.mpr

@@ -599,10 +599,6 @@ def parabolicLowerOrderInterpolationHolderConst
     (parabolicValueInterpolationConst epsilon alpha C M)
     (2 * M / epsilon + C * epsilon) Bc M
 
-def bufferedParabolicLowerOrderInterpolationSupConst
-    (Bb : n → NNReal) (Bc epsilon C M : NNReal) : NNReal :=
-  parabolicLowerOrderSupConst Bb Bc (2 * M / epsilon + C * epsilon) M
-
 def bufferedParabolicLowerOrderInterpolationHolderConst
     (Kb Bb : n → NNReal)
     (Kc Bc epsilon delta alpha C M : NNReal) : NNReal :=
@@ -616,11 +612,11 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] in
 theorem bufferedParabolicLowerOrderInterpolationSupConst_add
     (Bb : n → NNReal) (Bc epsilon C₁ C₂ M₁ M₂ : NNReal) :
-    bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon
+    parabolicLowerOrderInterpolationSupConst Bb Bc epsilon
         (C₁ + C₂) (M₁ + M₂) =
-      bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon C₁ M₁ +
-        bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon C₂ M₂ := by
-  unfold bufferedParabolicLowerOrderInterpolationSupConst
+      parabolicLowerOrderInterpolationSupConst Bb Bc epsilon C₁ M₁ +
+        parabolicLowerOrderInterpolationSupConst Bb Bc epsilon C₂ M₂ := by
+  unfold parabolicLowerOrderInterpolationSupConst
   rw [show 2 * (M₁ + M₂) / epsilon + (C₁ + C₂) * epsilon =
       (2 * M₁ / epsilon + C₁ * epsilon) +
         (2 * M₂ / epsilon + C₂ * epsilon) by ring]
@@ -630,10 +626,10 @@ omit [DecidableEq n] [Nonempty n] [NormedAddCommGroup F]
   [NormedSpace Real F] in
 theorem bufferedParabolicLowerOrderInterpolationSupConst_nnreal_mul
     (d : NNReal) (Bb : n → NNReal) (Bc epsilon C M : NNReal) :
-    bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon
+    parabolicLowerOrderInterpolationSupConst Bb Bc epsilon
         (d * C) (d * M) =
-      d * bufferedParabolicLowerOrderInterpolationSupConst Bb Bc epsilon C M := by
-  unfold bufferedParabolicLowerOrderInterpolationSupConst
+      d * parabolicLowerOrderInterpolationSupConst Bb Bc epsilon C M := by
+  unfold parabolicLowerOrderInterpolationSupConst
   rw [show 2 * (d * M) / epsilon + d * C * epsilon =
       d * (2 * M / epsilon + C * epsilon) by ring]
   exact parabolicLowerOrderSupConst_nnreal_mul d Bb Bc _ _
@@ -911,7 +907,7 @@ theorem norm_parabolicLowerOrderTerm_le_of_buffered_ball_interpolation
     (p : ParabolicPoint (Euc n))
     (hp : p ∈ parabolicCylinder J (Metric.closedBall center r)) :
     ‖parabolicLowerOrderTerm b c u p‖ ≤
-      bufferedParabolicLowerOrderInterpolationSupConst
+      parabolicLowerOrderInterpolationSupConst
         Bb Bc epsilon C M := by
   have hsubset :
       parabolicCylinder J (Metric.closedBall center r) ⊆

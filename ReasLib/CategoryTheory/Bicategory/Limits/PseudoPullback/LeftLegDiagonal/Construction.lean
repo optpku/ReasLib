@@ -35,9 +35,6 @@ naturality equations are deferred proof obligations.
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped CategoryTheory.Bicategory
 
 universe w v u

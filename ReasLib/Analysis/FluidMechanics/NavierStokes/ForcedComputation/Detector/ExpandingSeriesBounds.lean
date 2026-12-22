@@ -16,10 +16,6 @@ namespace ForcedComputation.ExpandingDetector
 open ShearFlows Recorder VelocityDetector Set Filter
 open scoped ContDiff BigOperators Topology
 
-theorem half_geometric_sum_le_two (N : ℕ) :
-    (∑ n ∈ Finset.range N, (1 / 2 : ℝ) ^ n) ≤ 2 :=
-  _root_.sum_geometric_two_le N
-
 theorem expandingDrift_jet_bound
     (M : Alternating.Machine) (hM : M.WellFormed)
     (blank : Recorder.Symbol (State M) (Alphabet M)) (m : ℕ)
@@ -43,7 +39,7 @@ theorem expandingDrift_jet_bound
     _ ≤ ∑ n ∈ Finset.range N, B * (1 / 2 : ℝ) ^ n :=
       Finset.sum_le_sum (fun n _ => hb n y)
     _ = B * ∑ n ∈ Finset.range N, (1 / 2 : ℝ) ^ n := by rw [Finset.mul_sum]
-    _ ≤ B * 2 := mul_le_mul_of_nonneg_left (half_geometric_sum_le_two N) hB
+    _ ≤ B * 2 := mul_le_mul_of_nonneg_left (sum_geometric_two_le N) hB
     _ = _ := mul_comm _ _
 
 end ForcedComputation.ExpandingDetector

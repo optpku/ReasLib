@@ -598,9 +598,9 @@ private theorem upperTailChooseTailLog_tendstoRate {x : ℝ} (hx0 : 0 ≤ x) (hx
     have hnNonneg : (0 : EReal) ≤ n := by
       exact_mod_cast Nat.zero_le n
     have hnBot : (n : EReal) ≠ ⊥ := by
-      simpa using (EReal.coe_ne_bot (n : ℝ))
+      simp
     have hnTop : (n : EReal) ≠ ⊤ := by
-      simpa using (EReal.coe_ne_top (n : ℝ))
+      simp
     have hnZero : (n : EReal) ≠ 0 := by
       exact_mod_cast Nat.ne_of_gt hnPos
     have hChoosePos : 0 < Nat.choose n (a n) := Nat.choose_pos (Nat.le_of_lt hn.2)
@@ -639,9 +639,9 @@ private theorem upperTailChooseTailLog_tendstoRate {x : ℝ} (hx0 : 0 ≤ x) (hx
     have hnNonneg : (0 : EReal) ≤ n := by
       exact_mod_cast Nat.zero_le n
     have hnBot : (n : EReal) ≠ ⊥ := by
-      simpa using (EReal.coe_ne_bot (n : ℝ))
+      simp
     have hnTop : (n : EReal) ≠ ⊤ := by
-      simpa using (EReal.coe_ne_top (n : ℝ))
+      simp
     have hnZero : (n : EReal) ≠ 0 := by
       exact_mod_cast Nat.ne_of_gt hnPos
     have hChoosePos : 0 < Nat.choose n (a n) := Nat.choose_pos (Nat.le_of_lt hn.2)
@@ -801,9 +801,9 @@ theorem rademacher_partialSum_largeDeviation_upperTail
           · norm_num
           · simp
         have hn_bot : (n : EReal) ≠ ⊥ := by
-          simpa using (EReal.coe_ne_bot (n : ℝ))
+          simp
         have hn_top : (n : EReal) ≠ ⊤ := by
-          simpa using (EReal.coe_ne_top (n : ℝ))
+          simp
         have hn_zero : (n : EReal) ≠ 0 := by
           exact_mod_cast (Nat.ne_of_gt hn_pos)
         have hnegMul :
@@ -855,7 +855,7 @@ theorem rademacher_partialSum_largeDeviation_upperTail
       rw [hProbZero, ENNReal.log_zero]
       exact EReal.bot_div_of_pos_ne_top
         (by exact_mod_cast hn_pos)
-        (by simpa using (EReal.coe_ne_top (n : ℝ)))
+        (by simp)
     rw [hRateAboveOne]
     exact tendsto_const_nhds.congr' hEventually.symm
 

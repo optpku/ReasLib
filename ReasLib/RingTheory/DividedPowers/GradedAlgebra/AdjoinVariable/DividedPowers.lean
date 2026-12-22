@@ -31,31 +31,13 @@ namespace NonnegGradedAlgebra.Adjoin
 
 variable {R : Type u} [CommRing R]
 
-private theorem castPiece_add (A : NonnegGradedAlgebra.{u, v} R)
-    {m n : ℕ} (h : m = n) (x y : A.piece m) :
-    cast (congrArg A.piece h) (x + y) =
-      cast (congrArg A.piece h) x + cast (congrArg A.piece h) y := by
-  cases h
-  rfl
-
-private theorem castPiece_smul (A : NonnegGradedAlgebra.{u, v} R)
-    {m n : ℕ} (h : m = n) (r : R) (x : A.piece m) :
-    cast (congrArg A.piece h) (r • x) = r • cast (congrArg A.piece h) x := by
-  cases h
-  rfl
-
-private theorem castPiece_zero (A : NonnegGradedAlgebra.{u, v} R)
-    {m n : ℕ} (h : m = n) : cast (congrArg A.piece h) 0 = 0 := by
-  cases h
-  rfl
-
 private theorem sum_add_of_add {ι : Type*} {β : ι → Type*}
     [∀ i, AddCommMonoid (β i)] {M : Type*} [AddCommMonoid M]
     (f : ∀ i, β i → M) (hzero : ∀ i, f i 0 = 0)
     (hadd : ∀ i x y, f i (x + y) = f i x + f i y) (x y : Π₀ i, β i) :
     Implementation.sum (x + y) f = Implementation.sum x f + Implementation.sum y f := by
-  letI : DecidableEq ι := Classical.decEq ι
-  letI : ∀ i (x : β i), Decidable (x ≠ 0) := fun _ x ↦ Classical.propDecidable (x ≠ 0)
+  let : DecidableEq ι := Classical.decEq ι
+  let : ∀ i (x : β i), Decidable (x ≠ 0) := fun _ x ↦ Classical.propDecidable (x ≠ 0)
   exact DFinsupp.sum_add_index hzero hadd
 
 private theorem sum_smul_of_linear {ι : Type*} {β : ι → Type*}
@@ -64,8 +46,8 @@ private theorem sum_smul_of_linear {ι : Type*} {β : ι → Type*}
     (f : ∀ i, β i → M) (hzero : ∀ i, f i 0 = 0)
     (hsmul : ∀ i (r : R) (x : β i), f i (r • x) = r • f i x) (r : R) (x : Π₀ i, β i) :
     Implementation.sum (r • x) f = r • Implementation.sum x f := by
-  letI : DecidableEq ι := Classical.decEq ι
-  letI : ∀ i (x : β i), Decidable (x ≠ 0) := fun _ x ↦ Classical.propDecidable (x ≠ 0)
+  let : DecidableEq ι := Classical.decEq ι
+  let : ∀ i (x : β i), Decidable (x ≠ 0) := fun _ x ↦ Classical.propDecidable (x ≠ 0)
   unfold Implementation.sum
   change (DFinsupp.mapRange (fun _ xi ↦ r • xi) (fun _ ↦ smul_zero r) x).sum f = _
   rw [DFinsupp.sum_mapRange_index hzero, DFinsupp.smul_sum]
@@ -115,8 +97,8 @@ private theorem evenCoeffTerm_zero (hd : Odd d) (k : ℕ)
   unfold evenCoeffTerm
   split_ifs with hi
   · have hdeg : 2 * k - (i : ℕ) * d = 2 * k := by simp [hi]
-    simp [castPiece_zero A hdeg, map_zero]
-  · simp [castPiece_zero A (oddCoeffDegree d hd k i hi), map_zero]
+    simp [Implementation.cast_zero A hdeg, map_zero]
+  · simp [Implementation.cast_zero A (oddCoeffDegree d hd k i hi), map_zero]
 
 private theorem evenCoeffTerm_add (hd : Odd d) (k : ℕ)
     (i : {i : Fin 2 // (i : ℕ) * d ≤ 2 * k}) (x y : A.piece (2 * k - (i : ℕ) * d)) :
@@ -125,8 +107,8 @@ private theorem evenCoeffTerm_add (hd : Odd d) (k : ℕ)
   unfold evenCoeffTerm
   split_ifs with hi
   · have hdeg : 2 * k - (i : ℕ) * d = 2 * k := by simp [hi]
-    simp [castPiece_add A hdeg, map_add]
-  · simp [castPiece_add A (oddCoeffDegree d hd k i hi), map_add]
+    simp [Implementation.cast_add A hdeg, map_add]
+  · simp [Implementation.cast_add A (oddCoeffDegree d hd k i hi), map_add]
 
 private theorem evenCoeffTerm_smul (hd : Odd d) (k : ℕ)
     (i : {i : Fin 2 // (i : ℕ) * d ≤ 2 * k}) (r : R) (x : A.piece (2 * k - (i : ℕ) * d)) :
@@ -134,8 +116,8 @@ private theorem evenCoeffTerm_smul (hd : Odd d) (k : ℕ)
   unfold evenCoeffTerm
   split_ifs with hi
   · have hdeg : 2 * k - (i : ℕ) * d = 2 * k := by simp [hi]
-    simp [castPiece_smul A hdeg, map_smul]
-  · simp [castPiece_smul A (oddCoeffDegree d hd k i hi), map_smul]
+    simp [Implementation.cast_smul A hdeg, map_smul]
+  · simp [Implementation.cast_smul A (oddCoeffDegree d hd k i hi), map_smul]
 
 /-- Insert an odd homogeneous base coefficient as the coefficient of the adjoined variable. -/
 def oddCoeffFun (j : ℕ) (x : A.piece (2 * j + 1)) : Piece A d (2 * j + 1 + d) :=
@@ -152,7 +134,7 @@ theorem oddCoeffFun_add (j : ℕ)
     (x y : A.piece (2 * j + 1)) :
     oddCoeffFun A d j (x + y) = oddCoeffFun A d j x + oddCoeffFun A d j y := by
   unfold oddCoeffFun
-  rw [castPiece_add A (by simp)]
+  rw [Implementation.cast_add A (by simp)]
   exact DFinsupp.single_add _ _ _
 
 /-- Insertion of odd coefficients into an odd-variable extension preserves scalar multiplication. -/
@@ -160,7 +142,7 @@ theorem oddCoeffFun_smul (j : ℕ) (r : R)
     (x : A.piece (2 * j + 1)) :
     oddCoeffFun A d j (r • x) = r • oddCoeffFun A d j x := by
   unfold oddCoeffFun
-  rw [castPiece_smul A (by simp)]
+  rw [Implementation.cast_smul A (by simp)]
   exact DFinsupp.single_smul _ _
 
 /-- The linear insertion of an odd base coefficient as the variable coefficient. -/
@@ -200,7 +182,7 @@ private theorem evenCoeffTerm_zero (hd : Even d) (k : ℕ)
   have hdeg : 2 * k - i * d = 2 * ((2 * k - i * d) / 2) :=
     (Nat.two_mul_div_two_of_even <| (Nat.even_sub i.property).mpr
       ⟨fun _ ↦ hd.mul_left i, fun _ ↦ even_two_mul k⟩).symm
-  simp [evenCoeffTerm, castPiece_zero A hdeg, Finsupp.single_zero]
+  simp [evenCoeffTerm, Implementation.cast_zero A hdeg, Finsupp.single_zero]
 
 private theorem evenCoeffTerm_add (hd : Even d) (k : ℕ)
     (i : {i : ℕ // i * d ≤ 2 * k}) (x y : A.piece (2 * k - i * d)) :
@@ -209,7 +191,7 @@ private theorem evenCoeffTerm_add (hd : Even d) (k : ℕ)
   have hdeg : 2 * k - i * d = 2 * ((2 * k - i * d) / 2) :=
     (Nat.two_mul_div_two_of_even <| (Nat.even_sub i.property).mpr
       ⟨fun _ ↦ hd.mul_left i, fun _ ↦ even_two_mul k⟩).symm
-  simp [evenCoeffTerm, castPiece_add A hdeg, Finsupp.single_add]
+  simp [evenCoeffTerm, Implementation.cast_add A hdeg, Finsupp.single_add]
 
 private theorem evenCoeffTerm_smul (hd : Even d) (k : ℕ)
     (i : {i : ℕ // i * d ≤ 2 * k}) (r : R) (x : A.piece (2 * k - i * d)) :
@@ -217,7 +199,7 @@ private theorem evenCoeffTerm_smul (hd : Even d) (k : ℕ)
   have hdeg : 2 * k - i * d = 2 * ((2 * k - i * d) / 2) :=
     (Nat.two_mul_div_two_of_even <| (Nat.even_sub i.property).mpr
       ⟨fun _ ↦ hd.mul_left i, fun _ ↦ even_two_mul k⟩).symm
-  simp [evenCoeffTerm, castPiece_smul A hdeg, Finsupp.single_smul]
+  simp [evenCoeffTerm, Implementation.cast_smul A hdeg]
 
 /-- Insert an even homogeneous base coefficient at a specified divided-monomial exponent. -/
 def evenCoeffFun (i j : ℕ) (x : A.piece (2 * j)) : Piece A d (2 * j + i * d) :=
@@ -227,12 +209,12 @@ def evenCoeffFun (i j : ℕ) (x : A.piece (2 * j)) : Piece A d (2 * j + i * d) :
 /-- Insertion at a fixed divided-monomial exponent preserves addition. -/
 theorem evenCoeffFun_add (i j : ℕ) (x y : A.piece (2 * j)) :
     evenCoeffFun A d i j (x + y) = evenCoeffFun A d i j x + evenCoeffFun A d i j y := by
-  simp [evenCoeffFun, castPiece_add, DFinsupp.single_add]
+  simp [evenCoeffFun, Implementation.cast_add, DFinsupp.single_add]
 
 /-- Insertion at a fixed divided-monomial exponent preserves scalar multiplication. -/
 theorem evenCoeffFun_smul (i j : ℕ) (r : R) (x : A.piece (2 * j)) :
     evenCoeffFun A d i j (r • x) = r • evenCoeffFun A d i j x := by
-  simp [evenCoeffFun, castPiece_smul, DFinsupp.single_smul]
+  simp [evenCoeffFun, Implementation.cast_smul, DFinsupp.single_smul]
 
 /-- The linear insertion at a fixed divided-monomial exponent. -/
 def evenCoeffMap (i j : ℕ) : A.piece (2 * j) →ₗ[R] Piece A d (2 * j + i * d) where

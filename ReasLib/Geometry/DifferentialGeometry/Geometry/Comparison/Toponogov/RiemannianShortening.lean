@@ -34,19 +34,6 @@ def squaredRiemannianPairDefect (g : SmoothRiemannianMetric I M)
   s ^ 2 + t ^ 2 -
     riemannianDistance (I := I) g (alpha s) (beta t) ^ 2
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E]
-    [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [BoundarylessManifold I M] in
-private theorem riemannianEDistOf_ne_top_of_distance_pos
-    (g : SmoothRiemannianMetric I M) {x y : M}
-    (hpos : 0 < riemannianDistance (I := I) g x y) :
-    riemannianEDistOf (I := I) g x y ≠ (⊤ : ℝ≥0∞) := by
-  intro htop
-  unfold riemannianDistance at hpos
-  rw [htop] at hpos
-  simp at hpos
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [BoundarylessManifold I M] in
@@ -59,9 +46,9 @@ private theorem cos_riemannianComparisonAngle_of_radial
     Real.cos (riemannianComparisonAngle (I := I) g (alpha s) o (beta t)) =
       squaredRiemannianPairDefect (I := I) g alpha beta s t / (2 * s * t) := by
   have hox : riemannianEDistOf (I := I) g o (alpha s) ≠ (⊤ : ℝ≥0∞) :=
-    riemannianEDistOf_ne_top_of_distance_pos g (halpha.symm ▸ hs)
+    Internal.riemannianEDistOf_ne_top_of_distance_pos g (halpha.symm ▸ hs)
   have hoy : riemannianEDistOf (I := I) g o (beta t) ≠ (⊤ : ℝ≥0∞) :=
-    riemannianEDistOf_ne_top_of_distance_pos g (hbeta.symm ▸ ht)
+    Internal.riemannianEDistOf_ne_top_of_distance_pos g (hbeta.symm ▸ ht)
   have hside := riemannianComparisonAngle_sideInequalities
     (I := I) g (alpha s) o (beta t) hox hoy c.edist_ne_top
   have hside' : |s - t| ≤ riemannianDistance (I := I) g (alpha s) (beta t) ∧
@@ -170,11 +157,11 @@ private theorem riemannianComparisonAngle_antitone_fst_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs₂ ht
         (halpha_radial s₂ ⟨hs₂.le, hs₂A⟩) hbeta_t c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₁))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₁) (beta t))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s₂))
     (riemannianDistance (I := I) g o (beta t))
     (riemannianDistance (I := I) g (alpha s₂) (beta t))
@@ -236,11 +223,11 @@ private theorem riemannianComparisonAngle_antitone_snd_of_convex_defect
       cos_riemannianComparisonAngle_of_radial g hs ht₂ halpha_s
         (hbeta_radial t₂ ⟨ht₂.le, ht₂B⟩) c₂]
     exact hscaled
-  have htheta₁ := comparisonAngle_mem_Icc
+  have htheta₁ := Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₁))
     (riemannianDistance (I := I) g (alpha s) (beta t₁))
-  have htheta₂ := comparisonAngle_mem_Icc
+  have htheta₂ := Geometry.Comparison.Toponogov.comparisonAngle_mem_Icc
     (riemannianDistance (I := I) g o (alpha s))
     (riemannianDistance (I := I) g o (beta t₂))
     (riemannianDistance (I := I) g (alpha s) (beta t₂))

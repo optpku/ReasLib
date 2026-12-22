@@ -266,7 +266,7 @@ private lemma Real.charFun_exponentialWeight (a t : ℝ) (ha : 0 < a) :
         _ = (Complex.exp (((-(a : ℂ)) * x))) * Complex.exp ((t * x) * Complex.I) := by
               have harg : ((-(a : ℂ)) * x) = ((-(a * x) : ℝ) : ℂ) := by norm_num
               rw [harg]
-              simpa using (Complex.ofReal_exp (-(a * x))).symm
+              simp
         _ = Complex.exp (((-(a : ℂ)) * x) + ((t * x) * Complex.I)) := by rw [← Complex.exp_add]
         _ = Complex.exp (((-(a : ℂ)) + t * Complex.I) * x) := by
           congr 1
@@ -276,8 +276,7 @@ private lemma Real.charFun_exponentialWeight (a t : ℝ) (ha : 0 < a) :
           = -Complex.exp (((-(a : ℂ)) + t * Complex.I) * 0) / ((-(a : ℂ)) + t * Complex.I) := by
       simpa using integral_exp_mul_complex_Ioi (a := (-(a : ℂ) + t * Complex.I))
         (by
-          simpa [Complex.add_re, Complex.neg_re, Complex.mul_re, ha] using
-            (show -(a : ℝ) < 0 by linarith)) 0
+          simp [Complex.add_re, Complex.neg_re, Complex.mul_re, ha]) 0
     rw [MeasureTheory.integral_congr_ae hrew]
     calc
       ∫ x : ℝ in Set.Ioi (0 : ℝ), Complex.exp (((-(a : ℂ)) + t * Complex.I) * x)
@@ -290,7 +289,7 @@ private lemma Real.charFun_exponentialWeight (a t : ℝ) (ha : 0 < a) :
   · fun_prop
   · have hInt : MeasureTheory.IntegrableOn (fun x : ℝ => Real.exp (-a * x)) (Set.Ioi 0) :=
       integrableOn_exp_mul_Ioi (a := -a) (by linarith) 0
-    simpa [mul_comm, mul_left_comm, mul_assoc] using hInt.lintegral_lt_top
+    simp [mul_comm]
 
 /-- For `a > 0`, the integral of `exp (-a * x) * sinc x` over the positive half-line equals `arctan (a⁻¹)`. -/
 lemma Real.integral_exp_neg_mul_sinc (a : ℝ) (ha : 0 < a) :
@@ -371,7 +370,7 @@ lemma Real.integral_exp_neg_mul_sinc (a : ℝ) (ha : 0 < a) :
       have hInt2 :
           (∫ u in (-1 : ℝ) / a..(1 : ℝ) / a, (1 + u ^ 2)⁻¹)
             = Real.arctan ((1 : ℝ) / a) - Real.arctan ((-1 : ℝ) / a) := by
-        simpa using (integral_inv_one_add_sq (a := (-1 : ℝ) / a) (b := (1 : ℝ) / a))
+        simp
       have hfinal :
           Real.arctan ((1 : ℝ) / a) - Real.arctan ((-1 : ℝ) / a) = 2 * Real.arctan (a⁻¹) := by
         have h1 : ((1 : ℝ) / a) = a⁻¹ := by simp [one_div]
@@ -417,7 +416,7 @@ lemma Real.integral_exp_neg_mul_sinc (a : ℝ) (ha : 0 < a) :
       rw [hcoef]
       simp [smul_eq_mul]
     · fun_prop
-    · simpa using hlin
+    · simp
   calc
     ∫ x in Set.Ioi (0 : ℝ), Real.exp (-a * x) * Real.sinc x
         = ∫ x in Set.Ioi (0 : ℝ), Real.exp (-a * x) * Real.sinc (1 * x) := by simp
@@ -501,7 +500,8 @@ private lemma Real.weighted_sinc_primitive_eval
     have hFScaleDeriv : HasDerivAt (fun y : ℝ => F (α * y)) (α * Real.sinc (α * x)) x := by
       simpa [Function.comp_def, mul_assoc, mul_left_comm, mul_comm] using
         (hFderiv (x * α)).comp x (hasDerivAt_mul_const (x := x) α)
-    convert hExpDeriv.mul hFScaleDeriv using 1 <;> (first | rfl | ring)
+    convert hExpDeriv.mul hFScaleDeriv using 1
+    (first | rfl | ring)
   have hDerivIntEq :
       ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * (α * Real.sinc (α * x) - F (α * x)) = 0 := by
     have hFTC := MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto'

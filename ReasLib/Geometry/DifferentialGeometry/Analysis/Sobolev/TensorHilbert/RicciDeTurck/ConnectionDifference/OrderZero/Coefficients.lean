@@ -174,16 +174,9 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
     fin_cases j <;> rfl
   exact hL.trans hR.symm
 
-private lemma cDualBasis_eq_coord' (B : Module.Basis (Fin (Module.finrank ℝ E)) ℝ E)
-    (k : Fin (Module.finrank ℝ E)) :
-    B.cDualBasis k = LinearMap.toContinuousLinearMap (B.coord k) := by
-  rw [Module.Basis.cDualBasis, Module.Basis.map_apply]
-  exact congrArg (fun L : E →ₗ[ℝ] ℝ => LinearMap.toContinuousLinearMap L)
-    (congrFun (Module.Basis.coe_dualBasis B) k)
-
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma rs13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
+protected lemma Internal.ricciRS13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (β : Tensor0SBundle.Tensor0SSpace 1 I x) (v : Fin 3 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from B) β) v =
@@ -197,7 +190,7 @@ private lemma rs13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3
           (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
             ((Module.finBasis ℝ E).cDualBasis i))) v := by
     intro i
-    rw [rs13ContrVec, cDualBasis_eq_coord' (Module.finBasis ℝ E) i]
+    rw [rs13ContrVec, cDualBasis_eq_coord (Module.finBasis ℝ E) i]
     rw [map_sum]
     rw [show (∑ j : Fin (Module.finrank ℝ E),
         LinearMap.toContinuousLinearMap ((Module.finBasis ℝ E).coord i)
@@ -218,7 +211,7 @@ private lemma rs13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3
           Finsupp.single_apply,
         mul_ite, mul_one, mul_zero])]
     rw [Finset.sum_ite_eq' Finset.univ i]
-    simp [cDualBasis_eq_coord' (Module.finBasis ℝ E) i]
+    simp [cDualBasis_eq_coord (Module.finBasis ℝ E) i]
   have hexp : Tensor0SSpace.toModel β =
       ∑ i : Fin (Module.finrank ℝ E),
         (Tensor0SSpace.toModel β (Fin.cons ((Module.finBasis ℝ E) i) ![])) •
@@ -369,7 +362,7 @@ theorem connectionDifferenceGradContrInsertionField_eq_reindex_slotExtend
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         (covGrad (I := I) (M := M) g₀ 1 2
           (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D' (u 0) (Matrix.vecTail u)]
-    rw [rs13ContrVec_pairing (I := I) (M := M) x
+    rw [Internal.ricciRS13ContrVec_pairing (I := I) (M := M) x
       (show Tensor0SBundle.TensorRSSpace 1 3 I x from
         (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D'
@@ -567,14 +560,14 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ricciConnectionDifferenceQuadratic
     (fun A => riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq g 2 4 A perm210 i x) ?_ ?_
   · intro mid out
     rw [ricciQuadraticConnectionBlock, operatorFieldComposition_permCoeff_left,
-        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection]
+        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq]
     apply h
     intro m _
     rw [ricciQuadraticConnectionInner, operatorFieldComposition_permCoeff_left,
-        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection]
+        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq]
   · intro out
     rw [ricciQuadraticConnectionBlock, operatorFieldComposition_permCoeff_left,
-        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection]
+        riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq]
     exact h _ fun _ _ => rfl
 
 omit [SigmaCompactSpace M] in
@@ -600,8 +593,8 @@ theorem sqrt_riemannianFiberNormSq_iteratedCovGrad_orderZeroKernel_le
   · refine (sqrt_riemannianFiberNormSq_sub_le g 2 (4 + i) x _ _).trans_eq ?_
     rw [riemannianFiberNormSq_neg,
       riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq,
-      riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection,
-      riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection, two_mul]
+      riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq,
+      riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq, two_mul]
 
 end TensorSpectral
 end Parabolic

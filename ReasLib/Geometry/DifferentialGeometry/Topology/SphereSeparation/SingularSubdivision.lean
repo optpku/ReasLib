@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Homology.SubdivisionFactor
 import ReasLib.Geometry.DifferentialGeometry.Topology.Simplex.Coordinates
 import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
 import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
@@ -259,22 +260,10 @@ theorem barycentricPrefixBarycenter_apply {n : ℕ}
   rw [nonemptyFaceBarycenter_apply, barycentricPrefix_card]
   simp
 
-noncomputable def barycentricContractionFactor (n : ℕ) : ℝ :=
-  (n : ℝ) / (n + 1)
-
-theorem barycentricContractionFactor_nonneg (n : ℕ) :
-    0 ≤ barycentricContractionFactor n := by
-  exact div_nonneg (Nat.cast_nonneg n) (by positivity)
-
-theorem barycentricContractionFactor_lt_one (n : ℕ) :
-    barycentricContractionFactor n < 1 := by
-  rw [barycentricContractionFactor, div_lt_one (by positivity)]
-  norm_num
-
 private theorem inv_natSucc_sub_inv_natSucc_le_barycentricContractionFactor
     {n k l : ℕ} (hln : l ≤ n) :
     ((k : ℝ) + 1)⁻¹ - ((l : ℝ) + 1)⁻¹ ≤
-      barycentricContractionFactor n := by
+      affineSubdivisionFactor n := by
   have hk : ((k : ℝ) + 1)⁻¹ ≤ 1 := by
     apply inv_le_one_of_one_le₀
     norm_num
@@ -284,15 +273,15 @@ private theorem inv_natSucc_sub_inv_natSucc_le_barycentricContractionFactor
   calc
     ((k : ℝ) + 1)⁻¹ - ((l : ℝ) + 1)⁻¹ ≤
         1 - ((n : ℝ) + 1)⁻¹ := sub_le_sub hk hnl
-    _ = barycentricContractionFactor n := by
-      rw [barycentricContractionFactor]
+    _ = affineSubdivisionFactor n := by
+      rw [affineSubdivisionFactor]
       field_simp
       ring
 
 private theorem inv_natSucc_le_barycentricContractionFactor
     {n l : ℕ} (hl : 1 ≤ l) (hln : l ≤ n) :
-    ((l : ℝ) + 1)⁻¹ ≤ barycentricContractionFactor n := by
-  rw [barycentricContractionFactor, inv_eq_one_div,
+    ((l : ℝ) + 1)⁻¹ ≤ affineSubdivisionFactor n := by
+  rw [affineSubdivisionFactor, inv_eq_one_div,
     div_le_div_iff₀ (by positivity) (by positivity)]
   norm_cast
   nlinarith
@@ -305,7 +294,7 @@ theorem dist_barycentricPrefixBarycenter_apply_le_of_le {n : ℕ}
           (barycentricPrefix_nonempty σ k) i)
         (nonemptyFaceBarycenter (barycentricPrefix σ l)
           (barycentricPrefix_nonempty σ l) i) ≤
-      barycentricContractionFactor n := by
+      affineSubdivisionFactor n := by
   rw [barycentricPrefixBarycenter_apply,
     barycentricPrefixBarycenter_apply, Real.dist_eq]
   by_cases hik : σ.symm i ≤ k
@@ -325,7 +314,7 @@ theorem dist_barycentricPrefixBarycenter_apply_le_of_le {n : ℕ}
         (Nat.succ_le_iff.2 (Nat.zero_lt_of_lt (show (k : ℕ) < l from hlt)))
         (Nat.le_of_lt_succ l.isLt)
     · rw [ite_eq_right hil, sub_zero, abs_zero]
-      exact barycentricContractionFactor_nonneg n
+      exact affineSubdivisionFactor_nonneg n
 
 noncomputable def barycentricPermutationSimplexMap {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 1))) :
@@ -398,9 +387,9 @@ theorem dist_barycentricPermutationSimplexMap_le {n : ℕ}
     (x y : coordinateSet ℝ (Fin (n + 1))) :
     dist (barycentricPermutationSimplexMap σ x)
         (barycentricPermutationSimplexMap σ y) ≤
-      barycentricContractionFactor n := by
+      affineSubdivisionFactor n := by
   apply dist_affineStandardSimplexMap_le_of_pairwise _
-    (barycentricContractionFactor_nonneg n)
+    (affineSubdivisionFactor_nonneg n)
   intro k l i
   rcases le_total k l with hkl | hlk
   · exact dist_barycentricPrefixBarycenter_apply_le_of_le σ hkl i
@@ -410,9 +399,9 @@ theorem dist_barycentricPermutationSimplexMap_le {n : ℕ}
 theorem diam_range_barycentricPermutationSimplexMap_le {n : ℕ}
     (σ : Equiv.Perm (Fin (n + 1))) :
     Metric.diam (Set.range (barycentricPermutationSimplexMap σ)) ≤
-      barycentricContractionFactor n := by
+      affineSubdivisionFactor n := by
   apply Metric.diam_le_of_forall_dist_le
-    (barycentricContractionFactor_nonneg n)
+    (affineSubdivisionFactor_nonneg n)
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
   exact dist_barycentricPermutationSimplexMap_le σ x y
 

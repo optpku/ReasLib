@@ -38,7 +38,6 @@ theorem zero_outside_of_tsupport_subset
   exact image_eq_zero_of_notMem_tsupport (fun h => hx (hsub h))
 
 omit [NeZero d] in
-@[deprecated_arg hf _hf (since := "2026-12-15")]
 theorem fderiv_apply_zero_outside_of_tsupport_subset
     {Ω : Set E} {f : E → ℝ}
     (_hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -1125,7 +1124,6 @@ theorem exists_smooth_W1p_approx_of_supportedWitness_of_one_le
     simpa only [Pi.sub_apply, gradient_apply_eq_fderiv_single, Function.comp_apply] using!
       (hg'.subsequence hmono).tendsto_eLpNorm
 
-@[deprecated_arg hgrad_sub _hgrad_sub (since := "2026-12-15")]
 theorem exists_smooth_W1p_approx_of_supportedWitness
     {Ω K : Set E} (hΩ : IsOpen Ω)
     {p : ℝ} (hp : 1 < p)

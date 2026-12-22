@@ -45,7 +45,7 @@ namespace LALM.Correction
 
 universe u v
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 variable {n m : ℕ}
 variable {Ξ : Type u} [MeasurableSpace Ξ] {ν : Measure Ξ} [IsProbabilityMeasure ν]

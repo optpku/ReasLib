@@ -17,7 +17,7 @@ open ShearFlows MeasureTheory Set
 theorem cylinderMeasure_eq_restrict : cylinderMeasure =
     volume.restrict ((univ : Set Plane) ×ˢ Icc (0 : ℝ) 1) := by
   rw [Measure.volume_eq_prod]
-  simpa only [cylinderMeasure, verticalPeriodMeasure, Measure.restrict_univ] using
+  simpa only [cylinderMeasure, MeasureTheory.volumeUnitInterval, Measure.restrict_univ] using
     (Measure.prod_restrict (μ := (volume : Measure Plane)) (ν := (volume : Measure ℝ))
       univ (Icc (0 : ℝ) 1))
 

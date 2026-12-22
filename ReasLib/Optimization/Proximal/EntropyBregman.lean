@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Optimization.Proximal.Bregman
+public import ReasLib.Analysis.Convex.StandardSimplex
 public import ReasLib.Analysis.Optimization.EntropyBregman
 import ReasLib.Analysis.Convex.Entropy
 import ReasLib.Analysis.Convex.MulLog
@@ -37,12 +38,12 @@ namespace Optimization
 
 /-- On the standard simplex, the linear tilt of the entropy Bregman divergence from a
 positive base point is the coordinate entropy sum plus a linear term and a base-point constant. -/
-lemma entropyBregmanObjective_eq_sum (n : ℕ) (z : stdSimplex ℝ (Fin n))
+lemma entropyBregmanObjective_eq_sum (n : ℕ) (z : standardSimplex ℝ (Fin n))
     (g : Module.Dual ℝ (Fin n → ℝ)) (hz_pos : ∀ i, 0 < z.1 i) :
     let d : (Fin n → ℝ) → ℝ :=
       fun x => Real.log (n : ℝ) + ∑ i, x i * Real.log (x i)
     let gcoord : Fin n → ℝ := fun i => g (fun j => if j = i then (1 : ℝ) else 0)
-    ∀ x ∈ stdSimplex ℝ (Fin n),
+    ∀ x ∈ standardSimplex ℝ (Fin n),
       g (x - z.1) + ReasLib.bregmanDivergence d z.1 x =
         (∑ i, x i * Real.log (x i)) + ∑ i, x i * (gcoord i - Real.log (z.1 i)) -
           ∑ i, z.1 i * gcoord i := by
@@ -106,19 +107,19 @@ lemma entropyBregmanObjective_eq_sum (n : ℕ) (z : stdSimplex ℝ (Fin n))
 
 /-- At a positive simplex base point, softmax of the log base coordinates minus the dual
 coordinates is feasible and minimizes the linearly tilted entropy Bregman divergence. -/
-lemma entropyBregmanObjective_softmax_isMinOn (n : ℕ) (z : stdSimplex ℝ (Fin n))
+lemma entropyBregmanObjective_softmax_isMinOn (n : ℕ) (z : standardSimplex ℝ (Fin n))
     (g : Module.Dual ℝ (Fin n → ℝ)) (hz_pos : ∀ i, 0 < z.1 i) :
     let d : (Fin n → ℝ) → ℝ :=
       fun x => Real.log (n : ℝ) + ∑ i, x i * Real.log (x i)
     let gcoord : Fin n → ℝ := fun i => g (fun j => if j = i then (1 : ℝ) else 0)
     let s : Fin n → ℝ := fun i => Real.log (z.1 i) - gcoord i
     let u : Fin n → ℝ := fun i => Real.exp (s i) / (∑ j, Real.exp (s j))
-    u ∈ stdSimplex ℝ (Fin n) ∧
-      IsMinOn (fun x => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x) (stdSimplex ℝ (Fin n)) u := by
+    u ∈ standardSimplex ℝ (Fin n) ∧
+      IsMinOn (fun x => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x) (standardSimplex ℝ (Fin n)) u := by
   intro d gcoord s u
-  have hu : u ∈ stdSimplex ℝ (Fin n) :=
+  have hu : u ∈ standardSimplex ℝ (Fin n) :=
     @softmax_point_mem_stdSimplex n (neZero_of_mem_stdSimplex z.property) s
-  have hobjective (x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n)) :
+  have hobjective (x : Fin n → ℝ) (hx : x ∈ standardSimplex ℝ (Fin n)) :
       g (x - z.1) + ReasLib.bregmanDivergence d z.1 x =
         entropy_linear_objective s x - ∑ i, z.1 i * gcoord i := by
     rw [show g (x - z.1) + ReasLib.bregmanDivergence d z.1 x =
@@ -135,17 +136,17 @@ lemma entropyBregmanObjective_softmax_isMinOn (n : ℕ) (z : stdSimplex ℝ (Fin
 
 /-- For every feasible base point and linear functional, the linearly tilted entropy
 Bregman divergence is strictly convex on the standard simplex. -/
-lemma strictConvexOn_entropyBregmanObjective (n : ℕ) (z : stdSimplex ℝ (Fin n))
+lemma strictConvexOn_entropyBregmanObjective (n : ℕ) (z : standardSimplex ℝ (Fin n))
     (g : Module.Dual ℝ (Fin n → ℝ)) :
     let d : (Fin n → ℝ) → ℝ :=
       fun x => Real.log (n : ℝ) + ∑ i, x i * Real.log (x i)
-    StrictConvexOn ℝ (stdSimplex ℝ (Fin n))
+    StrictConvexOn ℝ (standardSimplex ℝ (Fin n))
       (fun x => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x) := by
   intro d
-  have hconvex := convex_stdSimplex ℝ (Fin n)
-  have hentropy : StrictConvexOn ℝ (stdSimplex ℝ (Fin n)) (entropyFunction n) :=
+  have hconvex := convex_standardSimplex ℝ (Fin n)
+  have hentropy : StrictConvexOn ℝ (standardSimplex ℝ (Fin n)) (entropyFunction n) :=
     (entropyFunction_strongConvexOn_stdSimplex n).strictConvexOn zero_lt_one
-  have hd : StrictConvexOn ℝ (stdSimplex ℝ (Fin n)) d := by
+  have hd : StrictConvexOn ℝ (standardSimplex ℝ (Fin n)) d := by
     have hd_eq : d = entropyFunction n + fun _ => Real.log (n : ℝ) := by
       funext x
       change Real.log (n : ℝ) + (∑ i, x i * Real.log (x i)) =
@@ -170,42 +171,42 @@ lemma strictConvexOn_entropyBregmanObjective (n : ℕ) (z : stdSimplex ℝ (Fin 
 /-- The Bregman prox for the entropy potential `log n + ∑ i, x i * log (x i)` at a
 positive simplex point has coordinates proportional to the base coordinates multiplied by
 the exponentials of the negated dual coordinates. -/
-theorem bregmanProx_entropy_apply (n : ℕ) (z : stdSimplex ℝ (Fin n))
+theorem bregmanProx_entropy_apply (n : ℕ) (z : standardSimplex ℝ (Fin n))
     (g : Module.Dual ℝ (Fin n → ℝ)) (hz_pos : ∀ i, 0 < z.1 i) :
     let d : (Fin n → ℝ) → ℝ :=
       fun x => Real.log (n : ℝ) + ∑ i, x i * Real.log (x i)
     let gcoord : Fin n → ℝ := fun i => g (fun j => if j = i then (1 : ℝ) else 0)
     ∀ i : Fin n,
-      (bregmanProx (stdSimplex ℝ (Fin n)) d z g : Fin n → ℝ) i =
+      (bregmanProx (standardSimplex ℝ (Fin n)) d z g : Fin n → ℝ) i =
         z.1 i * Real.exp (-gcoord i) / (∑ j, z.1 j * Real.exp (-gcoord j)) := by
   classical
   intro d gcoord i
   let s : Fin n → ℝ := fun j => Real.log (z.1 j) - gcoord j
   let u : Fin n → ℝ := fun j => Real.exp (s j) / (∑ k, Real.exp (s k))
   have hu_min :
-      u ∈ stdSimplex ℝ (Fin n) ∧
+      u ∈ standardSimplex ℝ (Fin n) ∧
         IsMinOn (fun x => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x)
-          (stdSimplex ℝ (Fin n)) u := by
+          (standardSimplex ℝ (Fin n)) u := by
     simpa [d, gcoord, s, u] using
       (entropyBregmanObjective_softmax_isMinOn (n := n) (z := z) (g := g) (hz_pos := hz_pos))
   have hmin_exists :
-      ∃ x : (stdSimplex ℝ (Fin n)),
+      ∃ x : (standardSimplex ℝ (Fin n)),
         IsMinOn (fun x : Fin n → ℝ => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x)
-          (stdSimplex ℝ (Fin n)) x := by
+          (standardSimplex ℝ (Fin n)) x := by
     exact ⟨⟨u, hu_min.1⟩, hu_min.2⟩
   have hmin_VQ :
       IsMinOn (fun x : Fin n → ℝ => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x)
-        (stdSimplex ℝ (Fin n)) (bregmanProx (stdSimplex ℝ (Fin n)) d z g) := by
+        (standardSimplex ℝ (Fin n)) (bregmanProx (standardSimplex ℝ (Fin n)) d z g) := by
     exact bregmanProx_isMinOn z g hmin_exists
   have hstrict :
-      StrictConvexOn ℝ (stdSimplex ℝ (Fin n))
+      StrictConvexOn ℝ (standardSimplex ℝ (Fin n))
         (fun x => g (x - z.1) + ReasLib.bregmanDivergence d z.1 x) := by
     simpa [d] using
       (strictConvexOn_entropyBregmanObjective (n := n) (z := z) (g := g))
   have hVQ_eq_u :
-      (bregmanProx (stdSimplex ℝ (Fin n)) d z g : Fin n → ℝ) = u := by
+      (bregmanProx (standardSimplex ℝ (Fin n)) d z g : Fin n → ℝ) = u := by
     refine StrictConvexOn.eq_of_isMinOn hstrict hmin_VQ hu_min.2 ?_ ?_
-    · exact (bregmanProx (stdSimplex ℝ (Fin n)) d z g).property
+    · exact (bregmanProx (standardSimplex ℝ (Fin n)) d z g).property
     · exact hu_min.1
   have hsimp : ∀ j, Real.exp (s j) = z.1 j * Real.exp (-gcoord j) := by
     intro j

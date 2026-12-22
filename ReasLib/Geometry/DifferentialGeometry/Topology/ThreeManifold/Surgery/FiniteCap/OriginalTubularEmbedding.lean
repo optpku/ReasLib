@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Model
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
 import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
 import ReasLib.Geometry.DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
@@ -21,8 +22,8 @@ private abbrev TubeE2 := EuclideanSpace ℝ (Fin 2)
 private abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
 private abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
 private abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ TubeE3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+open scoped EuclideanSpace
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
 private def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :

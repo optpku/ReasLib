@@ -34,8 +34,6 @@ open scoped BigOperators
 
 universe u v w
 
-set_option backward.privateInPublic true
-
 namespace MilnorK
 
 private abbrev NormPrime (k : Type u) [Field k] :=

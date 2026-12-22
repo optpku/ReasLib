@@ -85,13 +85,6 @@ theorem IsTube.exists_rim_of_mem_freeFace_inter (ht : IsTube K N C D Dbd h N') {
     have h0 := ht.inter_eq_empty_of_forall_notMem_faces hu hv huv hadj
     exact absurd (h0 ▸ (⟨hxCu, hxCv⟩ : x ∈ C u ∩ C v)) (notMem_empty x)
 
-theorem IsTube.rim_subset_freeFace (ht : IsTube K N C D Dbd h N') {e : Finset E3}
-    (he : e ∈ K.faces) (hc : e.card = 2) {v : E3} (hv : v ∈ K.vertices) (hve : v ∈ e) :
-    Dbd e ⊆ frontier (C v) ∩ frontier N := by
-  intro x hx
-  rw [← ht.splitProper e he hc] at hx
-  exact ⟨ht.splitDisk_subset_frontier hv he hc hve hx.1, hx.2⟩
-
 theorem IsTube.disjoint_rim_freeFace (ht : IsTube K N C D Dbd h N') {e : Finset E3}
     (he : e ∈ K.faces) (hc : e.card = 2) {v : E3} (hv : v ∈ K.vertices) (hve : v ∉ e) :
     Disjoint (Dbd e) (frontier (C v) ∩ frontier N) := by

@@ -35,8 +35,8 @@ theorem hasPointwiseLeftKanExtensionOfFinallySmall
     (hfinally : ∀ Y : D, FinallySmall.{w} (CostructuredArrow L Y)) :
     L.HasPointwiseLeftKanExtension F := by
   intro Y
-  letI : FinallySmall.{w} (CostructuredArrow L Y) := hfinally Y
-  letI : HasColimitsOfShape (CostructuredArrow L Y) H :=
+  let : FinallySmall.{w} (CostructuredArrow L Y) := hfinally Y
+  let : HasColimitsOfShape (CostructuredArrow L Y) H :=
     Limits.hasColimitsOfShape_of_finallySmall (CostructuredArrow L Y) H
   infer_instance
 
@@ -55,7 +55,7 @@ theorem pointwiseLeftExtensionOfFinallySmall_isLeftKanExtension
     (hfinally : ∀ Y : D, FinallySmall.{w} (CostructuredArrow L Y)) :
     (pointwiseLeftExtensionOfFinallySmall L F hfinally).right.IsLeftKanExtension
       (pointwiseLeftExtensionOfFinallySmall L F hfinally).hom := by
-  letI := hasPointwiseLeftKanExtensionOfFinallySmall L F hfinally
+  let := hasPointwiseLeftKanExtensionOfFinallySmall L F hfinally
   change (pointwiseLeftKanExtension L F).IsLeftKanExtension
     (pointwiseLeftKanExtensionUnit L F)
   infer_instance

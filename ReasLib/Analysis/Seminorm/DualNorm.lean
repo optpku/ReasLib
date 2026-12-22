@@ -238,7 +238,7 @@ theorem dualNorm_attained_on_closedBall
   have hcompact : IsCompact (p.closedBall 0 1) :=
     (isCompact_closedBall (0 : E) D).of_isClosed_subset hclosed hsubset
   have hnonempty : (p.closedBall 0 1).Nonempty := by
-    exact ⟨0, by simpa [Seminorm.mem_closedBall_zero]⟩
+    exact ⟨0, by simp⟩
   have hcont : ContinuousOn (fun v : E ↦ inner ℝ g v) (p.closedBall 0 1) := by
     simpa using (continuous_const.inner continuous_id).continuousOn
   obtain ⟨u, hu, huMax⟩ := hcompact.exists_isMaxOn hnonempty hcont
@@ -247,7 +247,7 @@ theorem dualNorm_attained_on_closedBall
     (hcompact.image (continuous_const.inner continuous_id)).bddAbove
   have himage_nonempty :
       ((fun v : E ↦ inner ℝ g v) '' p.closedBall 0 1).Nonempty := by
-    exact ⟨inner ℝ g 0, ⟨0, by simpa [Seminorm.mem_closedBall_zero], by simp⟩⟩
+    exact ⟨inner ℝ g 0, ⟨0, by simp, by simp⟩⟩
   have hsup_le :
       sSup ((fun v : E ↦ inner ℝ g v) '' p.closedBall 0 1) ≤ inner ℝ g u := by
     refine csSup_le himage_nonempty ?_

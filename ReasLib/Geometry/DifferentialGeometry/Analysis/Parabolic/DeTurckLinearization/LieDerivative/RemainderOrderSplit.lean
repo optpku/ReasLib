@@ -5,10 +5,10 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.MetricFamily.ChartLinearization
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.SecondDerivative
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-
 
 noncomputable section
 open Set Function
@@ -27,73 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma partial_chartGramOnE_differentiableAt'
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (p l b : Fin (Module.finrank ℝ E)) {y₀ : E}
-    (hy : y₀ ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartGramOnE (I := I) g α l b)) y₀ := by
-  have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b) (extChartAt I α).target :=
-    chartGramOnE_contDiffOn (I := I) g α l b
-  have hcd_int : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α l b)
-      (interior (extChartAt I α).target) := hcd.mono interior_subset
-  have hfderiv : ContDiffOn ℝ ∞ (fderiv ℝ (chartGramOnE (I := I) g α l b))
-      (interior (extChartAt I α).target) :=
-    hcd_int.fderiv_of_isOpen isOpen_interior (by rw [ENat.coe_top_add_one])
-  have hpd : ContDiffOn ℝ ∞ (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (chartGramOnE (I := I) g α l b))
-      (interior (extChartAt I α).target) := by
-    unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
-    exact hfderiv.clm_apply contDiffOn_const
-  exact (hpd.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_differentiableAt'
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j k : Fin (Module.finrank ℝ E)) {y₀ : E}
-    (hy : y₀ ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (fun y => chartChristoffel (I := I) g α i j k y) y₀ := by
-  classical
-  have heq : (fun y => chartChristoffel (I := I) g α i j k y) =
-      (fun y => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) g α k l y * chartChristoffelBracket (I := I) g α i j l y) := by
-    funext y; rw [chartChristoffel_eq_sum_invGramOnE_chartChristoffelBracket]
-  rw [heq]
-  refine DifferentiableAt.const_mul ?_ _
-  refine DifferentiableAt.fun_sum (fun l _ => ?_)
-  refine DifferentiableAt.mul (chartInvGramOnE_differentiableAt_interior (I := I) g α k l hy) ?_
-  unfold chartChristoffelBracket
-  exact ((partial_chartGramOnE_differentiableAt' (I := I) g α i l j hy).add
-    (partial_chartGramOnE_differentiableAt' (I := I) g α j l i hy)).sub
-    (partial_chartGramOnE_differentiableAt' (I := I) g α l i j hy)
-
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma christoffelFirstOrderCorrection_differentiableAt'
-    {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
-    {i j k : Fin (Module.finrank ℝ E)} {y₀ : E}
-    (hy : y₀ ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (fun y => christoffelFirstOrderCorrection (I := I) g₀ α h i j k y) y₀ := by
-  classical
-  unfold christoffelFirstOrderCorrection
-  refine DifferentiableAt.const_mul ?_ _
-  refine DifferentiableAt.fun_sum (fun l _ => ?_)
-  refine DifferentiableAt.mul ?_ ?_
-  · refine DifferentiableAt.neg ?_
-    refine DifferentiableAt.fun_sum (fun q _ => ?_)
-    refine DifferentiableAt.fun_sum (fun p _ => ?_)
-    refine DifferentiableAt.mul (DifferentiableAt.mul ?_ ?_) ?_
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy
-    · exact (h.differentiableAt p q y₀)
-    · exact chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy
-  · unfold chartChristoffelBracket
-    refine DifferentiableAt.sub (DifferentiableAt.add ?_ ?_) ?_
-    · exact partial_chartGramOnE_differentiableAt' (I := I) g₀ α i l j hy
-    · exact partial_chartGramOnE_differentiableAt' (I := I) g₀ α j l i hy
-    · exact partial_chartGramOnE_differentiableAt' (I := I) g₀ α l i j hy
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -269,9 +202,9 @@ private lemma partialDeriv_christoffelFirstOrderCorrection_split
       DifferentiableAt ℝ (chartChristoffelBracket (I := I) g₀ α a b l) y := by
     intro l
     unfold chartChristoffelBracket
-    exact ((partial_chartGramOnE_differentiableAt' (I := I) g₀ α a l b hy).add
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α b l a hy)).sub
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α l a b hy)
+    exact ((Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α a l b hy).add
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α b l a hy)).sub
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α l a b hy)
   rw [show (fun y' => christoffelFirstOrderCorrection (I := I) g₀ α h a b k y') =
       (fun y' => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
         (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
@@ -404,13 +337,13 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrection_cell
       (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
   have hΓdiff : DifferentiableAt ℝ (fun y' => chartChristoffel (I := I) g₀ α a b k y' -
       chartChristoffel (I := I) g_bg α a b k y') y :=
-    (chartChristoffel_differentiableAt' (I := I) g₀ α a b k hy).sub
-      (chartChristoffel_differentiableAt' (I := I) g_bg α a b k hy)
+    (Internal.chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
+      (Internal.chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
   have hiGdiff : DifferentiableAt ℝ (chartInvGramOnE (I := I) g₀ α a b) y :=
     chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy
   have hcfocdiff : DifferentiableAt ℝ
       (fun y' => christoffelFirstOrderCorrection (I := I) g₀ α h a b k y') y :=
-    christoffelFirstOrderCorrection_differentiableAt' (I := I) (g₀ := g₀) hy
+    Internal.christoffelFirstOrderCorrection_differentiableAt (I := I) (g₀ := g₀) hy
   rw [partialDeriv_add (E := E)
         (fun y' => (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
             chartInvGramOnE (I := I) g₀ α a p y' * h p q y' *
@@ -458,10 +391,10 @@ theorem partialDeriv_deTurckVFFirstOrderCorrection
       exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
         (h.differentiableAt p q y)).mul
         (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
-    · exact (chartChristoffel_differentiableAt' (I := I) g₀ α a b k hy).sub
-        (chartChristoffel_differentiableAt' (I := I) g_bg α a b k hy)
+    · exact (Internal.chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
+        (Internal.chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
     · exact (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul
-        (christoffelFirstOrderCorrection_differentiableAt' (I := I) (g₀ := g₀) hy)
+        (Internal.christoffelFirstOrderCorrection_differentiableAt (I := I) (g₀ := g₀) hy)
   rw [show (fun y' => deTurckVFFirstOrderCorrection (I := I) g₀ g_bg α h k y') =
       (fun y' => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
         ((-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
@@ -794,9 +727,9 @@ private lemma christoffelFirstOrderCorrectionRaw_differentiableAt'
     exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy).mul
       (hf p q)).mul (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
   · unfold chartChristoffelBracket
-    exact ((partial_chartGramOnE_differentiableAt' (I := I) g₀ α a l b hy).add
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α b l a hy)).sub
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α l a b hy)
+    exact ((Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α a l b hy).add
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α b l a hy)).sub
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α l a b hy)
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -933,9 +866,9 @@ private lemma partialDeriv_christoffelFirstOrderCorrectionRaw_split
       DifferentiableAt ℝ (chartChristoffelBracket (I := I) g₀ α a b l) y := by
     intro l
     unfold chartChristoffelBracket
-    exact ((partial_chartGramOnE_differentiableAt' (I := I) g₀ α a l b hy).add
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α b l a hy)).sub
-      (partial_chartGramOnE_differentiableAt' (I := I) g₀ α l a b hy)
+    exact ((Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α a l b hy).add
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α b l a hy)).sub
+      (Analysis.Spectral.DeTurckCoefficients.Internal.gramD1_diffAt (I := I) g₀ α l a b hy)
   rw [show (fun y' => christoffelFirstOrderCorrectionRaw (I := I) g₀ α f a b k y') =
       (fun y' => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
         (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
@@ -1071,8 +1004,8 @@ private lemma partialDeriv_deTurckVFFirstOrderCorrectionRaw_cell
       (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
   have hΓdiff : DifferentiableAt ℝ (fun y' => chartChristoffel (I := I) g₀ α a b k y' -
       chartChristoffel (I := I) g_bg α a b k y') y :=
-    (chartChristoffel_differentiableAt' (I := I) g₀ α a b k hy).sub
-      (chartChristoffel_differentiableAt' (I := I) g_bg α a b k hy)
+    (Internal.chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
+      (Internal.chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
   have hiGdiff : DifferentiableAt ℝ (chartInvGramOnE (I := I) g₀ α a b) y :=
     chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy
   have hcfocdiff : DifferentiableAt ℝ
@@ -1127,8 +1060,8 @@ theorem partialDeriv_deTurckVFFirstOrderCorrectionRaw
       exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
         (hf p q)).mul
         (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
-    · exact (chartChristoffel_differentiableAt' (I := I) g₀ α a b k hy).sub
-        (chartChristoffel_differentiableAt' (I := I) g_bg α a b k hy)
+    · exact (Internal.chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
+        (Internal.chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
     · exact (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul
         (christoffelFirstOrderCorrectionRaw_differentiableAt' (I := I) g₀ α f a b k hy hf)
   rw [show (fun y' => deTurckVFFirstOrderCorrectionRaw (I := I) g₀ g_bg α f k y') =
@@ -1406,8 +1339,8 @@ theorem lieDeTurckSlopeExprRaw_eq_orderSplit
       exact ((chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a p hy).mul
         (hf p q)).mul
         (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q b hy)
-    · exact (chartChristoffel_differentiableAt' (I := I) g₀ α a b k hy).sub
-        (chartChristoffel_differentiableAt' (I := I) g_bg α a b k hy)
+    · exact (Internal.chartChristoffel_differentiableAt (I := I) g₀ α a b k hy).sub
+        (Internal.chartChristoffel_differentiableAt (I := I) g_bg α a b k hy)
     · exact (chartInvGramOnE_differentiableAt_interior (I := I) g₀ α a b hy).mul
         (christoffelFirstOrderCorrectionRaw_differentiableAt' (I := I) g₀ α f a b k hy hf)
   have hVFsplit : ∀ d k : Fin (Module.finrank ℝ E),

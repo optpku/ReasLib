@@ -101,8 +101,6 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
   rw [hmetric, curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
-
-
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -169,7 +167,6 @@ theorem exists_terminal_normalized_inner_ball_curvature_derivative_bounds_of_bac
   exact hbound (H n) first (last n) hle (G n) (L n) (hinit n) (x n)
     (hq n) (hqQ n) (hQ n) hn.1 (fun j _ hj => hderiv n j hj) (hfinal n)
     (fun j _ hj => hpinch n j hj) (hpinchFinal n) hn.2.1 htrace hstart p y hy
-
 
 theorem exists_terminal_pointed_convergence_of_buffered_backward_traces
     (Phi : ℝ → ℝ) (hPhi : Perelman.AdmissiblePinchingFunction Phi) {C : ℝ≥0}
@@ -904,7 +901,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem exists_buffered_backward_traces_of_scalar_derivative_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -1033,7 +1029,6 @@ open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
-
 private theorem exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
       ∀ (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))
@@ -1156,8 +1151,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-
-private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
+protected theorem Internal.endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
     (A : P.ClosedSlab a s)
     (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
@@ -1283,7 +1277,7 @@ theorem RetainedCoreHistory.exists_normalized_pointed_convergence_at_scalar_esca
       Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
       (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
       (fun i => hs (ind i)) (fun i => x (ind i)) (fun _ => q₀)
-      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
+      (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (Internal.endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
       (fun i j => hderiv (ind i) j (Fin.le_last _)) (fun i => hfinal (ind i))
       (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) hrho (by
         intro R hR hRrho
@@ -1888,7 +1882,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-
 private theorem exists_compatible_solution_limits_of_pointed_terminal_pullbacks
     {X : PointedRiemannianSeq.{u, uE, uH} I}
     {P : PointedRiemannianManifold.{u, uE, uH} I} {f : ℕ → ℕ}
@@ -2183,13 +2176,6 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-
-private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (A : P.ClosedSlab a s)
-    (x : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
-    metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
-  metricScalarAt_restrictOpen _ _ _
-
 private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts :
     ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
       ∀ (H : ℕ → RetainedCoreHistory.{u})
@@ -2331,7 +2317,7 @@ private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar
         Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
         (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
         (fun i => hs (ind i)) (fun i => x (ind i)) (fun _ => q₀)
-        (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
+        (fun i => (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val) (fun i => (Internal.endpoint_scalar_eq (A (ind i)) (x (ind i))).symm) (fun _ => hq₀) (fun i => hqQ (ind i)) (fun i => hQ (ind i))
         (fun i j => hderiv (ind i) j (Fin.le_last _)) (fun i => hfinal (ind i))
         (fun i => hpinch (ind i)) (fun i => hpinchFinal (ind i)) hrho (by
           intro R hR hRrho

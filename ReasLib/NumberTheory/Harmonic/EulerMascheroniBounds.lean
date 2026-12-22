@@ -5,6 +5,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Real.InvSucc
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import ReasLib.Analysis.Calculus.DerivativeSign
@@ -60,38 +61,33 @@ private theorem deriv_err₃ (x : ℝ) (hx : 0 ≤ x) :
   field_simp
   ring
 
-/-- A reciprocal variable avoids a separate zero-index case. -/
-def reciprocal (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+def first (n : ℕ) : ℝ := eulerMascheroniSeq n + Real.invSucc n / 2
 
-def first (n : ℕ) : ℝ := eulerMascheroniSeq n + reciprocal n / 2
+def upper (n : ℕ) : ℝ := first n + Real.invSucc n ^ 2 / 12
 
-def upper (n : ℕ) : ℝ := first n + reciprocal n ^ 2 / 12
+def lower (n : ℕ) : ℝ := upper n - Real.invSucc n ^ 4 / 120
 
-def lower (n : ℕ) : ℝ := upper n - reciprocal n ^ 4 / 120
-
-private theorem r_pos (n : ℕ) : 0 < reciprocal n := by unfold reciprocal; positivity
-
-private theorem r_succ (n : ℕ) : reciprocal (n + 1) = reciprocal n / (1 + reciprocal n) := by
-  unfold reciprocal
+private theorem r_succ (n : ℕ) : Real.invSucc (n + 1) = Real.invSucc n / (1 + Real.invSucc n) := by
+  unfold Real.invSucc
   push_cast
   field_simp
 
-private theorem first_step (n : ℕ) : first (n + 1) - first n = err₁ (reciprocal n) := by
+private theorem first_step (n : ℕ) : first (n + 1) - first n = err₁ (Real.invSucc n) := by
   unfold first err₁
   rw [r_succ]
   simp only [eulerMascheroniSeq, harmonic_succ]
   push_cast
-  rw [show 1 + reciprocal n = ((n : ℝ) + 1 + 1) / (n + 1) by unfold reciprocal; field_simp,
+  rw [show 1 + Real.invSucc n = ((n : ℝ) + 1 + 1) / (n + 1) by unfold Real.invSucc; field_simp,
     log_div (by positivity) (by positivity)]
-  simp only [reciprocal, one_div]
+  simp only [Real.invSucc, one_div]
   ring
 
-private theorem upper_step (n : ℕ) : upper n - upper (n + 1) = err₂ (reciprocal n) := by
+private theorem upper_step (n : ℕ) : upper n - upper (n + 1) = err₂ (Real.invSucc n) := by
   unfold upper err₂
   rw [← first_step, r_succ]
   ring
 
-private theorem lower_step (n : ℕ) : lower (n + 1) - lower n = err₃ (reciprocal n) := by
+private theorem lower_step (n : ℕ) : lower (n + 1) - lower n = err₃ (Real.invSucc n) := by
   unfold lower err₃
   rw [← upper_step, r_succ]
   ring
@@ -100,36 +96,37 @@ theorem strictMono_first : StrictMono first := by
   apply strictMono_nat_of_lt_succ
   intro n
   rw [← sub_pos, first_step]
-  exact pos_of_pos_deriv (r_pos n) (by simp [err₁])
+  exact pos_of_pos_deriv (Real.invSucc_pos n) (by simp [err₁])
     (fun x hx ↦ deriv_err₁ x hx.1) (fun x hx ↦ by have := hx.1; positivity)
 
 theorem strictAnti_upper : StrictAnti upper := by
   apply strictAnti_nat_of_succ_lt
   intro n
   rw [← sub_pos, upper_step]
-  exact pos_of_pos_deriv (r_pos n) (by simp [err₂, err₁])
+  exact pos_of_pos_deriv (Real.invSucc_pos n) (by simp [err₂, err₁])
     (fun x hx ↦ deriv_err₂ x hx.1) (fun x hx ↦ by have := hx.1; positivity)
 
 theorem strictMono_lower : StrictMono lower := by
   apply strictMono_nat_of_lt_succ
   intro n
   rw [← sub_pos, lower_step]
-  exact pos_of_pos_deriv (r_pos n) (by simp [err₃, err₂, err₁])
+  exact pos_of_pos_deriv (Real.invSucc_pos n) (by simp [err₃, err₂, err₁])
     (fun x hx ↦ deriv_err₃ x hx.1) (fun x hx ↦ by have := hx.1; positivity)
-
-private theorem tendsto_r : Tendsto reciprocal atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
 
 theorem tendsto_first : Tendsto first atTop (𝓝 eulerMascheroniConstant) := by
   unfold first
-  simpa only [zero_div, add_zero] using tendsto_eulerMascheroniSeq.add (tendsto_r.div_const 2)
+  have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  simpa only [zero_div, add_zero] using tendsto_eulerMascheroniSeq.add (hscale.div_const 2)
 
 theorem tendsto_upper : Tendsto upper atTop (𝓝 eulerMascheroniConstant) := by
   unfold upper
-  simpa using tendsto_first.add ((tendsto_r.pow 2).div_const 12)
+  have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  simpa using tendsto_first.add ((hscale.pow 2).div_const 12)
 
 theorem tendsto_lower : Tendsto lower atTop (𝓝 eulerMascheroniConstant) := by
   unfold lower
-  simpa using tendsto_upper.sub ((tendsto_r.pow 4).div_const 120)
+  have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  simpa using tendsto_upper.sub ((hscale.pow 4).div_const 120)
 
 theorem first_lt (n : ℕ) : first n < eulerMascheroniConstant :=
   (strictMono_first (Nat.lt_succ_self n)).trans_le
@@ -149,7 +146,7 @@ theorem bounds_harmonic {n : ℕ} (hn : 0 < n) :
   obtain _ | n := n
   · contradiction
   have h := And.intro (first_lt n) (bounds n)
-  simp only [lower, upper, first, reciprocal, eulerMascheroniSeq] at h
+  simp only [lower, upper, first, Real.invSucc, eulerMascheroniSeq] at h
   simp only [harmonic_succ]
   push_cast
   rw [show ((harmonic n : ℝ) + ((n : ℝ) + 1)⁻¹) - log ((n : ℝ) + 1) - 1 / (2 * (n + 1)) =
@@ -164,7 +161,7 @@ theorem eulerMascheroniSeq_diff_lb {n m : ℕ} (h : n ≤ m) :
     (1 : ℝ) / (2 * (n + 1)) - 1 / (2 * (m + 1)) ≤
       eulerMascheroniSeq m - eulerMascheroniSeq n := by
   have h' := strictMono_first.monotone h
-  unfold first reciprocal at h'
+  unfold first Real.invSucc at h'
   simp only [div_div, mul_comm (_ + 1 : ℝ) 2] at h'
   linarith
 
@@ -179,7 +176,7 @@ theorem eulerMascheroniSeq_step_lb (n : ℕ) :
 theorem eulerMascheroniConstant_mem_Icc :
     eulerMascheroniConstant ∈ Icc 0.577215 0.577216 := by
   have h := bounds 15
-  norm_num [lower, upper, first, EulerMaclaurin.reciprocal, eulerMascheroniSeq] at h
+  norm_num [lower, upper, first, Real.invSucc, eulerMascheroniSeq] at h
   rw [show (16 : ℝ) = 2 ^ 4 by norm_num, log_pow] at h
   constructor <;> linarith [h.1, h.2, log_two_gt_d9, log_two_lt_d9]
 

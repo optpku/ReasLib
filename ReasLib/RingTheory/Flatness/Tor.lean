@@ -46,7 +46,7 @@ variable {M : Type u} [AddCommGroup M] [Module R M]
 theorem isZero_tor_succ (hM : Module.Flat R M) (n : ℕ) (N : ModuleCat R) :
     IsZero
       (((CategoryTheory.Tor (ModuleCat R) (n + 1)).obj (ModuleCat.of R M)).obj N) := by
-  letI : Module.Flat R M := hM
+  let : Module.Flat R M := hM
   let F := (tensoringLeft (ModuleCat R)).obj (ModuleCat.of R M)
   let P := CategoryTheory.projectiveResolution N
   refine IsZero.of_iso ?_ (P.isoLeftDerivedObj F (n + 1))

@@ -34,41 +34,9 @@ def deTurckMetricPrincipalDefectTotal (g₀ g : SmoothRiemannianMetric I M) :
     - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
         + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g)
 
-private theorem trace_perm_comp (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
+protected theorem Internal.trace_perm_comp (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
     traceHessianSlotPerm ((traceHessianSlotPerm⁻¹ * σ) j) = σ j := by
   rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem lieTrace_reindex (g₀ g₁ : SmoothRiemannianMetric I M)
-    (σ ρ : Equiv.Perm (Fin 4))
-    (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
-    deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-        (traceHessianCoeff (I := I) (M := M) g₀ g₁) ρ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [deTurckLieTraceCoeff_toSection, reindexCoefficientInputSlots_toSection,
-    traceHessianCoeff_toSection]
-  apply ContinuousLinearMap.ext
-  intro D
-  rw [reindexCoefficientInputSlotsFiber_apply, deTurckLieTraceFib, traceHessianFib,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
-    domDomCongrFibPerm_apply, domDomCongrFib_apply,
-    Tensor0SBundle.Tensor0SSpace.toModel_ofModel]
-  have harg : ContinuousMultilinearMap.domDomCongr σ
-      (Tensor0SBundle.Tensor0SSpace.toModel D) =
-      ContinuousMultilinearMap.domDomCongr traceHessianSlotPerm
-        (ContinuousMultilinearMap.domDomCongr ρ
-          (Tensor0SBundle.Tensor0SSpace.toModel D)) := by
-    apply ContinuousMultilinearMap.ext
-    intro v
-    simp only [ContinuousMultilinearMap.domDomCongr_apply]
-    refine congrArg _ (funext fun j => ?_)
-    rw [hcomp j]
-  rw [harg]
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -91,12 +59,12 @@ theorem deTurckMetricPrincipalDefectTotal_eq_reindex (g₀ g : SmoothRiemannianM
       - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
           + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g) := rfl
   rw [hPhi,
-    lieTrace_reindex (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
+    Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-      (trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
-    lieTrace_reindex (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
+      (Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
+    Parabolic.TensorSpectral.Internal.deTurckLieTraceCoeff_eq_reindex_traceHessian (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-      (trace_perm_comp deTurckLieSecondOrderDivSlotPermAT)]
+      (Internal.trace_perm_comp deTurckLieSecondOrderDivSlotPermAT)]
   abel
 
 omit [SigmaCompactSpace M] in

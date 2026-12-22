@@ -31,12 +31,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private theorem sqrt_pow (c : Real) (hc : 0 ≤ c) (n : Nat) :
-    Real.sqrt (c ^ n) = Real.sqrt c ^ n := by
-  induction n with
+theorem _root_.DifferentialGeometry.PDE.RicciFlow.sqrt_pow_of_nonneg {t : Real} (ht : 0 ≤ t) (m : ℕ) :
+    Real.sqrt (t ^ m) = Real.sqrt t ^ m := by
+  induction m with
   | zero => simp
-  | succ n ih =>
-      rw [pow_succ, Real.sqrt_mul (pow_nonneg hc n), ih, pow_succ]
+  | succ m ih => rw [pow_succ, pow_succ, Real.sqrt_mul (pow_nonneg ht m), ih]
 
 theorem chartGram_scale (c : Real) (hc : 0 < c)
     (g : SmoothRiemannianMetric I M) (x₀ x : M) :
@@ -107,7 +106,7 @@ theorem volume_scaleMetric [T2Space M] [SigmaCompactSpace M]
       ENNReal.ofReal (Real.sqrt c) ^ Module.finrank Real E •
         riemannianVolumeMeasure (I := I) (M := M) g := by
   rw [riemannianVolumeMeasure_def, riemannianVolumeMeasure_def]
-  simpa only [sqrt_pow c hc.le,
+  simpa only [PDE.RicciFlow.sqrt_pow_of_nonneg hc.le,
     ENNReal.ofReal_pow (Real.sqrt_nonneg c)] using
     riemMeasure_scale (I := I) (M := M) c hc g (chartAtlasPOU I M)
 

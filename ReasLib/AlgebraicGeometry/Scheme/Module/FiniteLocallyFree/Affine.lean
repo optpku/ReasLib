@@ -41,6 +41,38 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
 
+/-- The affine chart map identifies its top-open global-functions isomorphism with the
+canonical global-functions isomorphism of an affine scheme. -/
+private lemma fromSpecGammaIsoTop {X : Scheme.{u}} (U : X.affineOpens) :
+    let g := U.2.fromSpec
+    letI : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
+    let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
+      g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
+    (g.appIso ⊤).symm ≪≫ X.presheaf.mapIso (eqToIso hImage).symm.op =
+      Scheme.ΓSpecIso Γ(X, U) := by
+  dsimp only
+  let g := U.2.fromSpec
+  let : IsOpenImmersion g := IsAffineOpen.isOpenImmersion_fromSpec U.2
+  let hImage : g ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U.1 :=
+    g.image_top_eq_opensRange.trans U.2.opensRange_fromSpec
+  apply Iso.ext
+  rw [← cancel_mono (Scheme.ΓSpecIso Γ(X, U)).inv]
+  simp only [Iso.trans_hom, Category.assoc, Iso.hom_inv_id]
+  let q := (Spec Γ(X, U)).presheaf.map (eqToHom U.2.fromSpec_preimage_self).op
+  let : IsIso q := by
+    dsimp only [q]
+    infer_instance
+  rw [← cancel_mono q, Category.id_comp]
+  simp only [Category.assoc]
+  rw [← U.2.fromSpec_app_self]
+  simp only [Iso.symm_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.inv]
+  change (g.appIso ⊤).inv ≫ X.presheaf.map (eqToHom hImage.symm).op ≫
+    g.app U.1 = q
+  rw [g.naturality]
+  rw [Scheme.Hom.appIso_inv_app_assoc]
+  rw [← Functor.map_comp]
+  rfl
+
 attribute [-instance] TopCat.addCommGrpHasWeakSheafifyOver
   TopCat.addCommGrpWEqualsLocallyBijectiveOver in
 /-- Finite module generators give a finite local generating family for the associated sheaf.
@@ -49,10 +81,10 @@ theorem tilde_isFiniteType_of_module_finite
     {R : CommRingCat.{u}} (M : ModuleCat R) [h : Module.Finite R M] :
     SheafOfModules.IsFiniteType (tilde M) := by
   classical
-  letI : ∀ U : (Spec R).Opens,
+  let : ∀ U : (Spec R).Opens,
       HasWeakSheafify ((Opens.grothendieckTopology (Spec R)).over U)
         AddCommGrpCat.{u} := fun U ↦ inferInstance
-  letI : ∀ U : (Spec R).Opens,
+  let : ∀ U : (Spec R).Opens,
       ((Opens.grothendieckTopology (Spec R)).over U).WEqualsLocallyBijective
         AddCommGrpCat.{u} := fun U ↦ inferInstance
   obtain ⟨s, hs⟩ := h
@@ -69,10 +101,10 @@ instance instIsFinitePresentationTilde
     {R : CommRingCat.{u}} (M : ModuleCat R) [Module.FinitePresentation R M] :
     SheafOfModules.IsFinitePresentation (tilde M) := by
   classical
-  letI : ∀ U : (Spec R).Opens,
+  let : ∀ U : (Spec R).Opens,
       HasWeakSheafify ((Opens.grothendieckTopology (Spec R)).over U)
         AddCommGrpCat.{u} := fun U ↦ inferInstance
-  letI : ∀ U : (Spec R).Opens,
+  let : ∀ U : (Spec R).Opens,
       ((Opens.grothendieckTopology (Spec R)).over U).WEqualsLocallyBijective
         AddCommGrpCat.{u} := fun U ↦ inferInstance
   obtain ⟨s, hs, t, ht⟩ := Module.FinitePresentation.out (R := R) (M := M)

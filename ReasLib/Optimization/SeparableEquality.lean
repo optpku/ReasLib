@@ -10,6 +10,7 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Data.Matrix.Mul
 public import ReasLib.Analysis.Convex.Conjugate.Coordinate
+import Mathlib.Data.EReal.BigOperators
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic.FinCases
@@ -53,14 +54,14 @@ def primalObjective : {s : ℕ} →
     (n : Fin s → ℕ) →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         BlockVector s n → ℝ :=
-  fun {s} n f0 x => ∑ k, f0 k (x k)
+  fun {_} _ f0 x => ∑ k, f0 k (x k)
 
 /-- The equality-constraint value attached to a block vector in a decomposition problem. -/
 def constraintValue : {s m : ℕ} →
     (n : Fin s → ℕ) →
       ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
         BlockVector s n → Fin m → ℝ :=
-  fun {s m} n A x i => ∑ k, (A k).mulVec (x k) i
+  fun {_ _} _ A x i => ∑ k, (A k).mulVec (x k) i
 
 /-- The `k`th coordinate objective obtained from the decomposition Lagrangian at a fixed
 multiplier vector. -/
@@ -78,7 +79,7 @@ def coordinateMinimizerSet : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (k : Fin s) → Set (Fin (n k) → ℝ) :=
-  fun {s m} n f0 A lambda k =>
+  fun {_ _} n f0 A lambda k =>
     {xk |
       ∀ yk : Fin (n k) → ℝ,
         coordinateObjective n f0 A lambda k xk ≤
@@ -102,7 +103,7 @@ def lagrangian : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → BlockVector s n → ℝ :=
-  fun {s m} n f0 A a lambda x =>
+  fun {_ _} n f0 A a lambda x =>
     primalObjective n f0 x +
       ∑ i, lambda i * (constraintValue n A x i - a i)
 
@@ -125,7 +126,7 @@ def IsKuhnTuckerVector : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → Prop :=
-  fun {s m} n f0 A a lambda =>
+  fun {_ _} n f0 A a lambda =>
     ∃ v : ℝ,
       sInf (Set.range fun x => (lagrangian n f0 A a lambda x : EReal)) = (v : EReal) ∧
         sInf (Set.range fun x => extendedPrimalObjective n f0 A a x) = (v : EReal)
@@ -137,7 +138,7 @@ def IsConvexKuhnTuckerVector : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → Prop :=
-  fun {s m} n f0 A a lambda =>
+  fun {s _} n f0 A a lambda =>
     (∀ k : Fin s, ConvexOn ℝ Set.univ (f0 k)) ∧
       IsKuhnTuckerVector n f0 A a lambda
 
@@ -148,7 +149,7 @@ def IsOptimalSolution : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → BlockVector s n → Prop :=
-  fun {s m} n f0 A a x =>
+  fun {s _} n f0 A a x =>
     constraintValue n A x = a ∧
       ∀ y : BlockVector s n,
         constraintValue n A y = a →
@@ -197,7 +198,7 @@ theorem lagrangian_eq_shift_add_sum
         -(∑ i : Fin m, a i * lambda i) +
           ((∑ k : Fin s, f0 k (x k)) +
             ∑ k : Fin s, ∑ i : Fin m, lambda i * (A k).mulVec (x k) i) := by
-              simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, mul_comm]
+              simp [sub_eq_add_neg, add_left_comm, add_comm, mul_comm]
     _ =
         -(∑ i : Fin m, a i * lambda i) +
           ∑ k : Fin s, (f0 k (x k) + ∑ i : Fin m, lambda i * (A k).mulVec (x k) i) := by
@@ -205,7 +206,7 @@ theorem lagrangian_eq_shift_add_sum
     _ =
         -(dotProduct a lambda) +
           ∑ k : Fin s, coordinateObjective n f0 A lambda k (x k) := by
-              simp [dotProduct, coordinateObjective, mul_comm]
+              simp [dotProduct, coordinateObjective]
 
 /-- On a feasible block vector, the Lagrangian equals the primal
 objective. -/
@@ -288,8 +289,7 @@ theorem mem_coordinateMinimizerSet_of_lagrangian_minimal
       ∀ y : BlockVector s n,
         lagrangian n f0 A a lambda x ≤ lagrangian n f0 A a lambda y) :
     ∀ k : Fin s, x k ∈ coordinateMinimizerSet n f0 A lambda k := by
-  intro k
-  intro yk
+  intro k yk
   classical
   let g : Fin s → ℝ := fun j => coordinateObjective n f0 A lambda j (x j)
   let y : BlockVector s n := Function.update x k yk
@@ -300,9 +300,7 @@ theorem mem_coordinateMinimizerSet_of_lagrangian_minimal
       ∑ j : Fin s, coordinateObjective n f0 A lambda j (x j) =
         g k + Finset.sum (Finset.univ.erase k) g := by
     -- Split the finite sum into the `k` summand plus the unchanged tail.
-    simpa [g, add_comm] using
-      (Finset.sum_erase_add (s := (Finset.univ : Finset (Fin s))) (a := k) (f := g)
-        (Finset.mem_univ k)).symm
+    simp [g]
   have hfun :
       (fun j : Fin s => coordinateObjective n f0 A lambda j (y j)) =
         Function.update g k (coordinateObjective n f0 A lambda k yk) := by
@@ -412,7 +410,7 @@ noncomputable def dualFunction : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → EReal :=
-  fun {s m} n f0 A a uStar =>
+  fun {_ _} n f0 A a uStar =>
     sInf (Set.range fun x => (lagrangian n f0 A a uStar x : EReal))
 
 /-- The dual penalty is the pairing of `a` with the multiplier plus the sum of the block
@@ -422,7 +420,7 @@ noncomputable def dualPenalty : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → EReal :=
-  fun {s m} n f0 A a uStar =>
+  fun {s _} _ f0 A a uStar =>
     ((dotProduct a uStar : ℝ) : EReal) +
       ∑ k : Fin s,
         ERealConvex.fenchelConjugate (fun xk => (f0 k xk : EReal))
@@ -434,7 +432,7 @@ def IsDualPenaltyMinimizer : {s m : ℕ} →
       ((k : Fin s) → (Fin (n k) → ℝ) → ℝ) →
         ((k : Fin s) → Matrix (Fin m) (Fin (n k)) ℝ) →
           (Fin m → ℝ) → (Fin m → ℝ) → Prop :=
-  fun {s m} n f0 A a uStar =>
+  fun {_ m} n f0 A a uStar =>
     ∀ vStar : Fin m → ℝ,
       dualPenalty n f0 A a uStar ≤ dualPenalty n f0 A a vStar
 
@@ -514,7 +512,7 @@ theorem dualFunction_eq_shift_sub_sum_conjugates
               ((((f0 k (x k) + dotProduct (x k) ((A k).transpose.mulVec uStar)) : ℝ) :
                 EReal))) := by
               rw [EReal.coe_add,
-                ereal_coe_sum Finset.univ (fun k : Fin s =>
+                EReal.coe_finsetSum Finset.univ (fun k : Fin s =>
                     f0 k (x k) + dotProduct (x k) ((A k).transpose.mulVec uStar))]
   rw [hExpand]
   let F : (BlockVector s n) → EReal := fun x =>
@@ -883,7 +881,7 @@ theorem dualPenalty_jensen
                 (EReal.left_distrib_of_nonneg_of_ne_top hβE (EReal.coe_ne_top β)
                   (((dotProduct a v : ℝ) : EReal)) (∑ k : Fin s, blockTerm k v))
             rw [hαdist, hβdist]
-            simp only [add_assoc, add_left_comm, add_comm]
+            simp only [add_assoc, add_left_comm]
 
 /-- The separable equality Lagrangian is a constant shift plus the sum of affine-tilted
 block objectives, and its infimum is the same shift minus the sum of the block Fenchel

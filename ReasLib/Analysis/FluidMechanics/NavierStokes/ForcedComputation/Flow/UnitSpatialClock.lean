@@ -39,7 +39,7 @@ theorem unitSpatialClock_one {x : Plane} (hx : x ∈ clockRectangle.carrier) :
     exact ⟨by linarith [(hx j).1], by linarith [(hx j).2]⟩
 
 def verticalClock (x : Space) : Space :=
-  letI := ShearFlows.neZeroThree
+  letI := Numerals.neZeroThree
   unitSpatialClock (horizontal x) • basis 2
 
 theorem verticalClock_smooth : ContDiff ℝ ∞ verticalClock := by

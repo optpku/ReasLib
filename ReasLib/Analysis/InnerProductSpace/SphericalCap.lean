@@ -106,7 +106,7 @@ private lemma sqrt_alpha_sq_add_mul_sq_lipschitz {α : ℝ} (hα_left : 0 ≤ α
       have h_sq :=
         WithLp.prod_norm_sq_eq_of_L2
           (WithLp.toLp 2 ((0, sphericalCapScale α * t) : ℝ × ℝ))
-      simpa [sq, h_abs_sq] using h_sq
+      simp [sq, h_abs_sq]
   refine LipschitzWith.of_dist_le_mul ?_
   intro x y
   rw [Real.dist_eq]
@@ -138,8 +138,9 @@ private lemma sqrt_alpha_sq_add_mul_sq_lipschitz {α : ℝ} (hα_left : 0 ≤ α
     _ = sphericalCapScale α * dist x y := by
         rw [h_axis_norm (x - y), Real.dist_eq]
     _ = ↑(Real.toNNReal (sphericalCapScale α)) * dist x y := by
-        simpa [Real.toNNReal_of_nonneg h_scale_nonneg]
+        simp [Real.toNNReal_of_nonneg h_scale_nonneg]
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The singleton direction `d` and its orthogonal complement split
 the norm square of every vector. -/
 private lemma inner_sq_add_norm_sq_orthogonalComplement_starProjection
@@ -161,6 +162,7 @@ private def sphericalCapContract (d : E) (α : ℝ) : E → E :=
     sphericalCapScale α • ((ℝ ∙ d)ᗮ).starProjection x +
       Real.sqrt (α ^ 2 + (1 - α ^ 2) * ⟪d, x⟫ ^ 2) • d
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The contraction is globally `√(1 - α^2)`-Lipschitz because it
 acts orthogonally on the `d` and `dᗮ` coordinates. -/
 private lemma sphericalCapContract_lipschitz {d : E} (hd : ‖d‖ = 1) {α : ℝ}
@@ -219,7 +221,7 @@ private lemma sphericalCapContract_lipschitz {d : E} (hd : ‖d‖ = 1) {α : �
       rw [inner_sub_right]
     rw [hB_eq, norm_smul, hd, mul_one, Real.norm_eq_abs]
     rw [Real.dist_eq] at h_dist
-    exact le_trans h_dist (by simpa [h_inner_sub, Real.dist_eq, abs_mul, h_scale_nonneg])
+    exact le_trans h_dist (by simp [h_inner_sub, Real.dist_eq, h_scale_nonneg])
   have hB_sq_le : ‖B x - B y‖ ^ 2 ≤ sphericalCapScale α ^ 2 * ⟪d, x - y⟫ ^ 2 := by
     calc
       ‖B x - B y‖ ^ 2 ≤ (sphericalCapScale α * |⟪d, x - y⟫|) ^ 2 := by
@@ -245,6 +247,7 @@ private lemma sphericalCapContract_lipschitz {d : E} (hd : ‖d‖ = 1) {α : �
     exact (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp h_final_sq
   simpa [Real.toNNReal_of_nonneg h_scale_nonneg] using h_final
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The unit cap at level `1` contains only the distinguished
 direction. -/
 private lemma eq_direction_of_mem_sphericalCap_one {d z : E} (hd : ‖d‖ = 1)
@@ -265,11 +268,12 @@ private lemma eq_direction_of_mem_sphericalCap_one {d z : E} (hd : ‖d‖ = 1)
   -- Reconstructing `z` from its span and orthogonal parts shows that only `d` remains.
   calc
     z = (ℝ ∙ d).starProjection z + ((ℝ ∙ d)ᗮ).starProjection z := by
-      simpa using (Submodule.starProjection_add_starProjection_orthogonal (K := ℝ ∙ d) z).symm
+      simp
     _ = (⟪d, z⟫ : ℝ) • d + 0 := by
       rw [Submodule.starProjection_unit_singleton ℝ hd z, horth_zero]
     _ = d := by simp [h_inner_eq]
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The orthogonal component of a point in the cap has squared norm at
 most the cap radius squared. -/
 private lemma norm_sq_orthogonalComplement_starProjection_le_cap_radius_sq {d z : E}
@@ -437,9 +441,7 @@ private lemma sphericalCapContract_candidate_preimage {d z : E} (hd : ‖d‖ = 
           rw [smul_smul, mul_inv_cancel₀ hc_pos.ne', one_smul]
     _ = u + ⟪d, z⟫ • d := by rw [haxis]
     _ = z := by
-          simpa [hu, Submodule.starProjection_unit_singleton ℝ hd z, add_comm, add_left_comm,
-            add_assoc] using
-            (Submodule.starProjection_add_starProjection_orthogonal (K := ℝ ∙ d) z)
+          simp [hu, Submodule.starProjection_unit_singleton ℝ hd z, add_comm]
 
 /-- For `α < 1`, every cap point has an explicit preimage in the
 hemisphere under the contraction map. -/
@@ -465,11 +467,12 @@ private lemma sphericalCap_subset_contract_image_hemisphere {d : E} (hd : ‖d�
       positivity
     · -- At the endpoint `α = 1`, the cap collapses to the single point `d`.
       rw [eq_direction_of_mem_sphericalCap_one (d := d) (z := z) hd hz]
-      simp [sphericalCapContract, sphericalCapScale, hd, Submodule.starProjection_orthogonalComplement_singleton_eq_zero]
+      simp [sphericalCapContract, sphericalCapScale, hd]
   · rcases sphericalCapContract_preimage_of_mem (d := d) (z := z) hd hα_left hα_lt hz with
       ⟨x, hx, hcontract⟩
     exact ⟨x, hx, hcontract⟩
 
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 /-- The ENNReal Lipschitz factor `√(1 - α²)` is exactly the surface
 measure exponent `(1 - α²)^(((Module.finrank ℝ E - 1 : ℕ) : ℝ) / 2)`. -/
 private lemma sphericalCapScale_ennreal_rpow {α : ℝ} (hα_left : 0 ≤ α) (hα_right : α ≤ 1) :
@@ -493,7 +496,6 @@ private lemma sphericalCapScale_ennreal_rpow {α : ℝ} (hα_left : 0 ≤ α) (h
           rw [sphericalCapScale, Real.sqrt_eq_rpow, ← Real.rpow_natCast,
             ← Real.rpow_mul hbase_nonneg]
           have hexp : (1 / 2 : ℝ) * ↑(Module.finrank ℝ E - 1) = ((Module.finrank ℝ E - 1 : ℕ) : ℝ) / 2 := by
-            change (1 / 2 : ℝ) * ↑(Module.finrank ℝ E - 1) = ↑(Module.finrank ℝ E - 1) / 2
             ring
           rw [hexp]
           change Real.rpow (1 - α ^ 2) (((Module.finrank ℝ E - 1 : ℕ) : ℝ) / 2) =

@@ -27,8 +27,6 @@ in adic Taylor maps and the completed crystalline connection framework.
 
 noncomputable section
 
-set_option backward.privateInPublic true
-
 open AlgebraicGeometry CategoryTheory DividedPowerEnvelope DPPolynomial.DeRham
 open Connection.Adic
 open scoped TensorProduct

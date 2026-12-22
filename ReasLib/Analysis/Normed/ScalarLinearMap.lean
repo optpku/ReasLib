@@ -35,7 +35,7 @@ lemma ContinuousLinearMap.bijective_of_apply_one_ne_zero
     have hlin : L (x - y) = (x - y) * L 1 := by
       simpa [smul_eq_mul] using (L.map_smulₛₗ (x - y) 1)
     have hzero : L (x - y) = 0 := by
-      simpa [map_sub, hxy]
+      simp [map_sub, hxy]
     have hmul : (x - y) * L 1 = 0 := by
       simpa [hlin] using hzero
     have hxyeq : x - y = 0 := (mul_eq_zero.mp hmul).resolve_right hL

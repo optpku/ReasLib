@@ -50,7 +50,7 @@ theorem lift_map {a b : Over x} (f : (Over.post p).obj a ⟶ (Over.post p).obj b
     (Over.post p).map (lift p x f) = f := by
   apply Over.OverMorphism.ext
   -- Local instance justification (proof-local temporary data): read the image equation of the lift through the fixed arrow b.hom.
-  letI := strong p b.hom
+  let := strong p b.hom
   change p.map (Functor.IsStronglyCartesian.map p (p.map b.hom) b.hom
     (show p.map a.hom = f.left ≫ p.map b.hom from (Over.w f).symm) a.hom) = f.left
   exact (IsHomLift.eq_of_isHomLift _ _ _).symm
@@ -60,9 +60,9 @@ theorem post_faithful : (Over.post p : Over x ⥤ Over (p.obj x)).Faithful where
   map_injective {a b} {f g} h := by
     have hfg : p.map f.left = p.map g.left := congrArg (fun h => h.left) h
     -- Local instance justification (proof-local temporary data): compare two lifts through this fixed Cartesian arrow.
-    letI := strong p b.hom
+    let := strong p b.hom
     -- Local instance justification (defeq pin): the hypothesis hfg identifies the base image of these two particular lifts.
-    letI : p.IsHomLift (p.map f.left) g.left := hfg.symm ▸ IsHomLift.map p g.left
+    let : p.IsHomLift (p.map f.left) g.left := hfg.symm ▸ IsHomLift.map p g.left
     apply Over.OverMorphism.ext
     exact Functor.IsStronglyCartesian.ext p (p.map b.hom) b.hom (p.map f.left)
       ((Over.w f).trans (Over.w g).symm)
@@ -77,9 +77,9 @@ theorem post_essSurj : (Over.post p : Over x ⥤ Over (p.obj x)).EssSurj where
   mem_essImage y := by
     obtain ⟨a, φ, hφ⟩ := IsPreFibered.exists_isCartesian p (a := x) rfl y.hom
     -- Local instance justification (proof-local temporary data): use the Cartesian lift supplied by the input fibration for this y.hom.
-    letI : p.IsCartesian y.hom φ := hφ
+    let : p.IsCartesian y.hom φ := hφ
     -- Local instance justification (proof-local temporary data): identify that same lift with the given base arrow y.hom.
-    letI : p.IsHomLift y.hom φ := hφ.toIsHomLift
+    let : p.IsHomLift y.hom φ := hφ.toIsHomLift
     have hdom : p.obj a = y.left := IsHomLift.domain_eq p y.hom φ
     refine ⟨Over.mk φ, ⟨Over.isoMk (eqToIso hdom) ?_⟩⟩
     change eqToHom hdom ≫ y.hom = p.map φ

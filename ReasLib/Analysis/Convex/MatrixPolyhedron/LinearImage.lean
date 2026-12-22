@@ -98,7 +98,6 @@ lemma recessionCone_linearImage_eq_image_recessionCone_of_polyhedron
       primal_feasible_region A' b' =
         convexHull ℝ (Set.range fun i ↦ f (vertices i)) +
           Conic.finitelyGeneratedCone (R := ℝ) (fun i ↦ f (rays i)) := by
-    change primal_feasible_region A' b' = _
     rw [← hImage_matrix, hImage_repr, hQ_vertices, LinearMap.image_convexHull]
     congr 2
     ext z

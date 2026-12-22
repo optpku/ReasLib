@@ -13,6 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 public import Mathlib.LinearAlgebra.Matrix.Integer
 public import Mathlib.Data.Rat.Lemmas
 public import ReasLib.InformationTheory.EncodingSize
+import ReasLib.Algebra.Polynomial.NatEval
 
 /-!
 # Encoding size of rational matrix inverses
@@ -32,19 +33,6 @@ size also bounds the matrix dimension.
 @[expose] public section
 
 open scoped BigOperators Matrix
-
-/-- evaluating a polynomial
-with natural coefficients is monotone. -/
-private lemma polynomialNatEval_monotone (p : Polynomial ℕ) : Monotone p.eval := by
-  -- Addition preserves monotonicity, while each monomial is a nonnegative multiple of a power.
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq =>
-      intro a b hab
-      simpa only [Polynomial.eval_add] using Nat.add_le_add (hp hab) (hq hab)
-  | monomial k c =>
-      intro a b hab
-      simp only [Polynomial.eval_monomial]
-      exact Nat.mul_le_mul_left c (Nat.pow_le_pow_left hab k)
 
 /-- the encoding of a square
 rational matrix dominates its dimension. -/
@@ -123,16 +111,7 @@ private lemma inverseColumnEncodingSize_le_scaledInput
   have hcolumn := hp n A (Pi.single j 1) ((A⁻¹).col j) hA hsolution
   -- Monotonicity transports Proposition 1.9 along the uniform input-size estimate.
   exact hcolumn.trans
-    (polynomialNatEval_monotone p (standardBasisSystemEncodingSize_le A j))
-
-/-- the binary size of a product is at most the sum of the sizes of its factors. -/
-private lemma natSizeMul_le (a b : ℕ) : Nat.size (a * b) ≤ Nat.size a + Nat.size b := by
-  -- Compare the product with the product of the defining power-of-two bounds.
-  refine Nat.size_le.2 ?_
-  calc
-    a * b < 2 ^ Nat.size a * 2 ^ Nat.size b :=
-      Nat.mul_lt_mul_of_lt_of_lt (Nat.lt_size_self a) (Nat.lt_size_self b)
-    _ = 2 ^ (Nat.size a + Nat.size b) := by rw [pow_add]
+    (Polynomial.monotone_nat_eval p (standardBasisSystemEncodingSize_le A j))
 
 /-- the size of a finite product is bounded by the sum of factor sizes, with one empty-product bit. -/
 private lemma natSizeFinsetProd_le_sum_add_one
@@ -144,7 +123,7 @@ private lemma natSizeFinsetProd_le_sum_add_one
   | empty => simp
   | @insert a s ha ih =>
       simp only [Finset.prod_insert ha, Finset.sum_insert ha]
-      have hmul := natSizeMul_le (f a) (∏ i ∈ s, f i)
+      have hmul := Nat.size_mul_le (f a) (∏ i ∈ s, f i)
       omega
 
 /-- the common denominator of a rational matrix has size controlled by its entry encoding. -/
@@ -218,7 +197,7 @@ private lemma rationalMatrixNumeratorEntrySize_le
         (f := fun s : Fin n ↦ ∑ t : Fin n, EncodingSize.rational (A s t))
         (fun _ _ ↦ Nat.zero_le _) (Finset.mem_univ i))
   have hproduct : Nat.size (c * (A i j).num.natAbs) ≤
-      Nat.size c + Nat.size (A i j).num.natAbs := natSizeMul_le _ _
+      Nat.size c + Nat.size (A i j).num.natAbs := Nat.size_mul_le _ _
   -- Combine the quotient, numerator, and sign-bit contributions.
   simp only [EncodingSize.integer_eq, hcoordinate, Int.natAbs_mul, Int.natAbs_natCast]
   simp only [EncodingSize.rational_eq] at hentry
@@ -457,6 +436,5 @@ theorem rational_matrix_inverse_encoding_size_is_polynomially_bounded :
   -- Evaluate the displayed polynomial after replacing both occurrences of `n` by `L`.
   simpa only [L, uniformBound, Polynomial.eval_mul, Polynomial.eval_X,
     Polynomial.eval_add, Polynomial.eval_ofNat, Polynomial.eval_one] using hsum.trans htotal
-
 
 end

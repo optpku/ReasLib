@@ -35,10 +35,7 @@ theorem mul_unitPair_tangentSource_eq
     {S : Scheme.{u}} (G : Over S) [GrpObj G] (s : S) :
     tangentSpaceAt (G ⊗ G).hom ((lift η[G] η[G]).left s) =
       tangentSpaceAt (μ[G].left ≫ G.hom) ((lift η[G] η[G]).left s) := by
-  simpa using
-    congrArg
-      (fun f : (G ⊗ G).left ⟶ S ↦ tangentSpaceAt f ((lift η[G] η[G]).left s))
-      (Over.w μ[G]).symm
+  simp
 
 /-- The target tangent space for multiplication at the identity pair is the tangent space at the
 identity point. -/
@@ -73,9 +70,7 @@ private theorem rightUnitSection_retract
     rightUnitSection G ≫ μ[G].left = 𝟙 G.left := by
   -- The monoid-object right-unit law descends to the underlying scheme morphisms.
   have hsec_over : lift (𝟙 G) (toUnit G ≫ η[G]) ≫ μ[G] = 𝟙 G := by
-    simpa using
-      (CategoryTheory.MonObj.lift_comp_one_right
-        (B := G) (f := 𝟙 G) (g := toUnit G))
+    simp
   exact congrArg Over.Hom.left hsec_over
 
 /-- Multiplication retracts the left-unit section on the underlying schemes. -/
@@ -84,9 +79,7 @@ private theorem leftUnitSection_retract
     leftUnitSection G ≫ μ[G].left = 𝟙 G.left := by
   -- The monoid-object left-unit law descends to the underlying scheme morphisms.
   have hsec_over : lift (toUnit G ≫ η[G]) (𝟙 G) ≫ μ[G] = 𝟙 G := by
-    simpa using
-      (CategoryTheory.MonObj.lift_comp_one_left
-        (B := G) (f := toUnit G) (g := 𝟙 G))
+    simp
   exact congrArg Over.Hom.left hsec_over
 
 /-- The right-unit section induces a bijection on residue fields at the identity point. -/

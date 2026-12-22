@@ -41,8 +41,8 @@ theorem exists_pow_maximalIdeal_smul_top_eq_bot_of_isFiniteLength
     (hM : IsFiniteLength R M) :
     ∃ n : ℕ, maximalIdeal R ^ n • (⊤ : Submodule R M) = ⊥ := by
   have hfinite := isFiniteLength_iff_isNoetherian_isArtinian.mp hM
-  letI : IsNoetherian R M := hfinite.1
-  letI : IsArtinian R M := hfinite.2
+  let : IsNoetherian R M := hfinite.1
+  let : IsArtinian R M := hfinite.2
   let chain : ℕ →o (Submodule R M)ᵒᵈ :=
     ⟨fun n ↦ maximalIdeal R ^ n • (⊤ : Submodule R M),
       fun _ _ h ↦ Submodule.smul_mono_left (Ideal.pow_le_pow_right h)⟩

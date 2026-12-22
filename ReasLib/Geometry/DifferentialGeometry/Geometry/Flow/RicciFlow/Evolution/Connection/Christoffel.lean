@@ -174,20 +174,6 @@ theorem frameCoeff_eq_sum_inv_metricPairing
             (fun i j : Idx => gInv t x i j) hinvAt k V
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem frameCoeffLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (t : Real) {x : M} (hx : x ∈ u)
-    (k : Idx) (V : TangentSpace I x) :
-    hframe.coeff k x V =
-      ∑ l : Idx, gInv t x k l * (S.family.metric t).inner x (frame l x) V :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.frameCoeff_eq_sum_inv_metricPairing S gInv frame hframe hinv t hx k V
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelVariationEquationInFrameOn_of_pairing_local
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -209,7 +195,7 @@ theorem christoffelVariationEquationInFrameOn_of_pairing_local
             (t : Real)) :
     ChristoffelVariationEquationInFrameOn
       (I := I) S frame hframe
-      (christoffelVariationRHSFromLoweredInFrame (M := M) gInv loweredRHS) := by
+      (raiseLastIndexInFrame (M := M) gInv loweredRHS) := by
   intro t x hx i j k
   let pair : Idx -> Real -> Real :=
     fun l s =>
@@ -236,11 +222,11 @@ theorem christoffelVariationEquationInFrameOn_of_pairing_local
   refine hsum.congr ?_ ?_
   · intro s _hs
     symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection s (frame j) x) (frame i x))).symm
   · symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection (t : Real) (frame j) x) (frame i x))).symm
 
@@ -304,24 +290,6 @@ theorem christoffelSymbol_sub_eq_sum_inv_connectionDiff
                 (S.family.connection base (frame j) x) (frame i x))]
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem gammaSubLocal
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (hframe : IsLocalFrameOn I E 1 frame u)
-    (hinv : InvMetricLocal (I := I) S gInv frame u)
-    (base var : Real) {x : M} (hx : x ∈ u)
-    (i j k : Idx) :
-    DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection var) frame hframe x i j k -
-      DifferentialGeometry.Tensor.Coordinates.christoffelSymbolInFrame
-        (S.family.connection base) frame hframe x i j k =
-      ∑ l : Idx, gInv var x k l *
-        connectionDiffLoweredInFrame (I := I) S frame var base var x i j l :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.christoffelSymbol_sub_eq_sum_inv_connectionDiff S gInv frame hframe hinv base var hx i j k
-
-omit [SigmaCompactSpace M] [T2Space M] in
 theorem christoffelEvolutionEquationInFrameOn_of_pairing
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -362,11 +330,11 @@ theorem christoffelEvolutionEquationInFrameOn_of_pairing
   refine hsum.congr ?_ ?_
   · intro s _hs
     symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection s (frame j) x) (frame i x))).symm
   · symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection (t : Real) (frame j) x) (frame i x))).symm
 
@@ -411,11 +379,11 @@ theorem christoffelEvolutionEquationInFrameOn_of_pairing_local
   refine hsum.congr ?_ ?_
   · intro s _hs
     symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection s (frame j) x) (frame i x))).symm
   · symm
-    exact (frameCoeffLocal
+    exact (frameCoeff_eq_sum_inv_metricPairing
       (I := I) S gInv frame hframe hinv (t : Real) hx k
       ((S.family.connection (t : Real) (frame j) x) (frame i x))).symm
 

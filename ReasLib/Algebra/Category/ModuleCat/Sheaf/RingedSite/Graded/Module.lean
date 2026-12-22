@@ -42,13 +42,13 @@ and the unit law. -/
 @[stacks 0FQZ]
 structure GradedModuleSheaf (𝒜 : GradedAlgebraSheaf 𝒪 ι) where
   /-- The degreewise family of `𝒪`-module sheaves. -/
-  obj : ι → SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)
+  obj : ι → SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)
   /-- The degreewise right action on local sections. -/
   smul (n m : ι) (U : Cᵒᵖ) :
-      letI : CommRing ((ringSheaf J 𝒪).obj.obj U) :=
+      letI : CommRing ((Sheaf.ringSheafOfComm 𝒪).obj.obj U) :=
         inferInstanceAs (CommRing (𝒪.obj.obj U))
-      (obj n).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U]
-        (𝒜 m).val.obj U →ₗ[(ringSheaf J 𝒪).obj.obj U] (obj (n + m)).val.obj U
+      (obj n).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U]
+        (𝒜 m).val.obj U →ₗ[(Sheaf.ringSheafOfComm 𝒪).obj.obj U] (obj (n + m)).val.obj U
   /-- The action maps commute with restriction. -/
   map_smul {n m : ι} {U V : Cᵒᵖ} (f : U ⟶ V)
       (x : (obj n).val.obj U) (a : (𝒜 m).val.obj U) :
@@ -76,20 +76,20 @@ open scoped SheafOfModules.RingedSite.GradedModuleSheaf
 /-- A graded module sheaf evaluates to its degreewise module-sheaf family. -/
 instance instCoeFun (𝒜 : GradedAlgebraSheaf 𝒪 ι) :
     CoeFun (Mod(𝒜))
-      (fun _ ↦ ι → SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) where
+      (fun _ ↦ ι → SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)) where
   coe ℳ := ℳ.obj
 
 namespace GradedModuleSheaf
 
 /-- The underlying graded object of a graded module sheaf. -/
 def toGradedObject {𝒜 : GradedAlgebraSheaf 𝒪 ι} (ℳ : GradedModuleSheaf 𝒜) :
-    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪)) :=
+    GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪)) :=
   ℳ.obj
 
 /-- A graded module sheaf coerces to its underlying graded object. -/
 instance instCoeOut {𝒜 : GradedAlgebraSheaf 𝒪 ι} :
     CoeOut (Mod(𝒜))
-      (GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (ringSheaf J 𝒪))) where
+      (GradedObject ι (SheafOfModules.{max u v, v, u, max u v} (Sheaf.ringSheafOfComm 𝒪))) where
   coe ℳ := ℳ.toGradedObject
 
 /-- The degree-`n` local sections of a graded module sheaf. -/

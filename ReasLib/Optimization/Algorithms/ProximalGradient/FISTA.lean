@@ -266,7 +266,7 @@ lemma fista_smul_sub_comparison_point
   rw [smul_sub, smul_add]
   simp_rw [smul_smul]
   rw [hθ, hycoeff]
-  simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
+  simp [sub_eq_add_neg, add_comm]
 
 /-- The extrapolated point associated to a FISTA state `(x^(n-1), x^n, t_n)`, namely
 `x^n + ((t_n - 1) / t_(n+1)) (x^n - x^(n-1))`. -/

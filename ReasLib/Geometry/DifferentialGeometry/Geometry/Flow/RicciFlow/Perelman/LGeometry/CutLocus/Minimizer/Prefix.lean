@@ -311,4 +311,16 @@ theorem lRegularizedCosts_prefix_bdd_of_min
       (hd0.trans (by simp only [gamma, lRegularizedCurve_zero])) hdb
   · exact hbddSigma
 
+protected theorem Perelman.Internal.lMinDomain_down_of_slab_bounds
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
+    (T : ℝ) (x : M)
+    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
+      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
+        normSq0S (I := I) (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K) :
+    ∀ {Z : E} {sigma rho : ℝ}, (Z, sigma) ∈ lMinDomain S T x →
+      0 < rho → rho ≤ sigma → (Z, rho) ∈ lMinDomain S T x := by
+  intro Z sigma rho hmin hrho hle
+  obtain ⟨K, hK⟩ := Perelman.Internal.rm_bound_of_mem_lMinDomain S T x hRm hmin
+  exact lMinDomain_down_of_rm S hS K T x Z hmin hrho hle hK
+
 end DifferentialGeometry.PDE.RicciFlow

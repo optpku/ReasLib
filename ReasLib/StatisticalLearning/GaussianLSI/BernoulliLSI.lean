@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, lean-stat-learning-theory, Yuanhe Zhang, Jason D. Lee, Fanghui Liu
 Source: https://github.com/YuanheZ/lean-stat-learning-theory
 -/
+import ReasLib.Data.Bool.RealSign
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Count
@@ -26,7 +27,7 @@ the uniform Boolean cube, then transfers the inequality to normalized Rademacher
 
 * `flipCoord j ε`: Flip the j-th coordinate of ε, replacing ε_j with -ε_j
 * `bernoulliUniform n`: The uniform measure on {±1}^n (balanced Bernoulli product)
-* `signValue`: Maps Bool to ±1 ∈ ℝ
+* `Bool.realSign`: Maps Bool to ±1 ∈ ℝ
 
 ## Main results
 
@@ -54,22 +55,7 @@ namespace BernoulliLSI
 ## Sign values and coordinate flips
 -/
 
-/-- Map Bool to ±1 ∈ ℝ: True ↦ +1, False ↦ -1 -/
-def signValue (b : Bool) : ℝ := if b then 1 else -1
-
-/-- The Boolean value `true` has sign `1`. -/
-@[simp] theorem signValue_true : signValue true = 1 := rfl
-
-/-- The Boolean value `false` has sign `-1`. -/
-@[simp] theorem signValue_false : signValue false = -1 := rfl
-
-/-- Sign values are ±1, so their square is 1 -/
-@[simp] theorem signValue_sq (b : Bool) : (signValue b)^2 = 1 := by
-  cases b <;> simp [signValue]
-
-/-- The sign of the negated value -/
-@[simp] theorem signValue_not (b : Bool) : signValue (!b) = -signValue b := by
-  cases b <;> simp [signValue]
+attribute [simp] Bool.realSign_true Bool.realSign_false Bool.realSign_sq Bool.realSign_not
 
 variable {n : ℕ}
 
@@ -475,9 +461,9 @@ theorem twoPointEntropyCoord_castSucc_eq_slice {n : ℕ} (j : Fin n)
   cases b
   · -- false case: if false = true then ... else ... becomes sliceFalse
     simp only [twoPointEntropyCoord, flipCoord_castSucc_snoc, sliceFalse,
-               Bool.false_eq_true, if_false]
+               Bool.false_eq_true, ite_false]
   · -- true case: if true = true then ... else ... becomes sliceTrue
-    simp only [twoPointEntropyCoord, flipCoord_castSucc_snoc, sliceTrue, if_true]
+    simp only [twoPointEntropyCoord, flipCoord_castSucc_snoc, sliceTrue, ite_true]
 
 /-- Average of twoPointEntropyCoord at castSucc j equals average of slices -/
 theorem avg_twoPointEntropyCoord_castSucc {n : ℕ} (j : Fin n)
@@ -487,7 +473,7 @@ theorem avg_twoPointEntropyCoord_castSucc {n : ℕ} (j : Fin n)
     (twoPointEntropyCoord j (sliceTrue h) ε' + twoPointEntropyCoord j (sliceFalse h) ε') / 2 := by
   rw [twoPointEntropyCoord_castSucc_eq_slice j h ε' true]
   rw [twoPointEntropyCoord_castSucc_eq_slice j h ε' false]
-  simp only [if_true, Bool.false_eq_true, if_false]
+  simp only [ite_true, Bool.false_eq_true, ite_false]
 
 /-- The root-mean-square of the two values of `h` on a last-coordinate fiber. -/
 def condMeanSqrt {n : ℕ} (h : (Fin (n+1) → Bool) → ℝ) : (Fin n → Bool) → ℝ :=
@@ -694,7 +680,7 @@ open EfronSteinApp GaussianPoincare
 
 /-- Map from Boolean hypercube to Rademacher space: True ↦ 1, False ↦ -1. -/
 def toRademacher {n : ℕ} (ε : Fin n → Bool) : RademacherSpace n :=
-  fun i => signValue (ε i)
+  fun i => Bool.realSign (ε i)
 
 /-- Decode a point of the Rademacher product support, sending `1` to `true`
 and `-1` to `false` coordinatewise. -/
@@ -706,8 +692,8 @@ def fromRademacher {n : ℕ} (x : RademacherSpace n)
 theorem toRademacher_injective (n : ℕ) : Function.Injective (toRademacher (n := n)) := by
   intro ε₁ ε₂ h
   ext i
-  have hi : signValue (ε₁ i) = signValue (ε₂ i) := congrFun h i
-  cases hb₁ : ε₁ i <;> cases hb₂ : ε₂ i <;> simp_all [signValue]
+  have hi : Bool.realSign (ε₁ i) = Bool.realSign (ε₂ i) := congrFun h i
+  cases hb₁ : ε₁ i <;> cases hb₂ : ε₂ i <;> simp_all [Bool.realSign]
   · norm_num at hi
   · norm_num at hi
 
@@ -718,8 +704,8 @@ theorem toRademacher_flipCoord {n : ℕ} (j : Fin n) (ε : Fin n → Bool) :
   simp only [toRademacher, Function.update]
   by_cases h : i = j
   · subst h
-    simp only [flipCoord_same, signValue_not, dif_pos]
-  · simp only [dif_neg h]
+    simp only [flipCoord_same, Bool.realSign_not, dite_eq_left]
+  · simp only [dite_eq_right h]
     rw [flipCoord_noteq j i ε h]
 
 /-- The Rademacher sum after coordinate flip equals the shifted sum -/
@@ -803,7 +789,7 @@ theorem bernoulliUniform_map_toRademacher {n : ℕ} :
       -- Each factor is rademacherRealMeasure {toRademacher ε i} = 1/2
       have h_each : ∀ i : Fin (n+1), rademacherRealMeasure {toRademacher ε i} = 1/2 := by
         intro i
-        unfold toRademacher signValue
+        unfold toRademacher Bool.realSign
         rw [rademacherRealMeasure_eq]
         simp only [Measure.coe_add, Measure.coe_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
         rw [Measure.dirac_apply' _ (measurableSet_singleton _)]
@@ -827,13 +813,13 @@ theorem bernoulliUniform_map_toRademacher {n : ℕ} :
       intro x
       constructor
       · rintro ⟨ε, rfl⟩ i
-        unfold toRademacher signValue
+        unfold toRademacher Bool.realSign
         by_cases h : ε i <;> simp [h]
       · intro hx
         -- Construct the preimage
         use fun i => x i = 1
         ext i
-        unfold toRademacher signValue
+        unfold toRademacher Bool.realSign
         simp only []
         cases hx i with
         | inl h => simp [h]
@@ -968,7 +954,7 @@ theorem gradient_eq_sum_shifted {n : ℕ} [NeZero n] {f : ℝ → ℝ} (hf : Con
     rw [toRademacher_flipCoord]
     apply rademacherSumProd_flip_eq_shifted
     -- Need to show toRademacher ε j = 1 ∨ toRademacher ε j = -1
-    unfold toRademacher signValue
+    unfold toRademacher Bool.realSign
     simp only [ite_eq_left_iff, ite_eq_right_iff]
     by_cases h : ε j
     · left; simp [h]

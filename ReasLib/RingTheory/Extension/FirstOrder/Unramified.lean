@@ -87,7 +87,7 @@ theorem existsUniqueDerivation
   let α : A →ₐ[R] C := twisted (A := A) (B := B) dA
   -- Proof-local instance justification (explicit-map choice): this `A`-algebra structure varies
   -- with `dA`, so it cannot be a canonical global instance on `TrivSqZeroExt B M`.
-  letI : Algebra A C := α.toAlgebra
+  let : Algebra A C := α.toAlgebra
   let q : C →ₐ[A] B :=
     { (TrivSqZeroExt.fstHom B B M).toRingHom with
       commutes' := fun a => by
@@ -187,10 +187,10 @@ theorem existsUniqueDerivation
   change (gd p).snd = (g p).snd
   exact congrArg TrivSqZeroExt.snd (DFunLike.congr_fun hgd_eq p)
 
-/-- A universal first-order thickening preserves relative Kähler
-differentials after extension to its target. -/
-private theorem tensorMapBaseChange_bijective_aux
-    {P : Extension.{x} A B}
+/-- For a universal first-order thickening, the tensor-extended Kähler
+base-change map is bijective. -/
+@[stacks 04EF "(2), bijective Kaehler comparison"]
+theorem tensorMapBaseChange_bijective
     (hP : IsUniversal.{max x (max v w)} P) :
     Function.Bijective
       (KaehlerDifferential.tensorMapBaseChange R A P.Ring B) := by
@@ -298,7 +298,7 @@ theorem formallyUnramified
     (TensorProduct.mk P.Ring B M) 1
   have hbij : Function.Bijective
       (KaehlerDifferential.tensorMapBaseChange A A P.Ring B) :=
-    tensorMapBaseChange_bijective_aux (R := A) hP
+    tensorMapBaseChange_bijective (R := A) hP
   have htarget : Subsingleton (B ⊗[P.Ring] M) := hbij.2.subsingleton
   have hker : LinearMap.ker iP = ⊤ := by
     rw [LinearMap.ker_eq_top]
@@ -322,14 +322,5 @@ theorem formallyUnramified
     rw [← Submodule.mul_smul, hsq] at hm2
     simpa only [Submodule.bot_smul] using hm2
   simpa using this
-
-/-- For a universal first-order thickening, the tensor-extended Kähler
-base-change map is bijective. -/
-@[stacks 04EF "(2), bijective Kaehler comparison"]
-theorem tensorMapBaseChange_bijective
-    (hP : IsUniversal.{max x (max v w)} P) :
-    Function.Bijective
-      (KaehlerDifferential.tensorMapBaseChange R A P.Ring B) :=
-  tensorMapBaseChange_bijective_aux hP
 
 end Algebra.Extension.FirstOrder.IsUniversal

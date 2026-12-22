@@ -55,9 +55,9 @@ variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision
   b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
 variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map =
-  (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d
   b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
@@ -133,7 +133,7 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_retained_bound {C : ℕ �
     ∀ (q : Ret) (j : ℕ), j ≤ m →
       Real.sqrt (normSq0S gRet q (4 + j) (iterCov gRet 4 (metricRm04 gRet) j q)) ≤
         max (K j) (sSup (range (fun b : Boundary =>
-          C j * (metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) ^ (1 + (j : ℝ) / 2)))) := by
+          C j * (metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) ^ (1 + (j : ℝ) / 2)))) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let : ChartedSpace E3 Q :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
@@ -184,9 +184,9 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_retained_bound {C : ℕ �
     rw [hplaced] at hscalar
     apply hscalar.trans
     have hsup : C j * (metricScalarAt g
-        ((d₀ b'.val.1).offsetPoint (cuttingSign_sq b'.val.2))) ^ (1 + (j : ℝ) / 2) ≤
+        ((d₀ b'.val.1).offsetPoint (Bool.realSign_sq b'.val.2))) ^ (1 + (j : ℝ) / 2) ≤
         sSup (range (fun b : Boundary => C j * (metricScalarAt g
-          ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) ^ (1 + (j : ℝ) / 2))) :=
+          ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) ^ (1 + (j : ℝ) / 2))) :=
       le_csSup (Set.finite_range _).bddAbove ⟨b', rfl⟩
     exact hsup.trans (le_max_right _ _)
 
@@ -194,7 +194,7 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound {C : ℕ 
     (hw : ∀ b : Boundary, StaticInsertionAdditionalProperties C (w b))
     (hC : ∀ j ≤ m, 0 ≤ C j)
     (hratio : ∀ b : Boundary,
-      |metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+      |metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
         metricScalarAt g (x₀ b.val.1) - 1| ≤ c * precision b.val.1)
     (K : ℕ → ℝ) (Qmax : ℝ) (hQmax : 0 ≤ Qmax)
     (hin : ∀ p : retainedCore f R, ∀ j ≤ m,
@@ -231,11 +231,11 @@ theorem finiteFullPreparedMetric_curvature_jets_le_of_neck_scale_bound {C : ℕ 
     rintro z ⟨b, rfl⟩
     have hQ : 0 < metricScalarAt g (x₀ b.val.1) := (d₀ b.val.1).scalar_pos
     have hsmall : c * precision b.val.1 < 1 := (d b).precision_lt_one
-    have hupper : metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) /
+    have hupper : metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) /
         metricScalarAt g (x₀ b.val.1) ≤ 2 := by
       have hb := (abs_le.mp (hratio b)).2
       linarith
-    have hoffset : metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) ≤
+    have hoffset : metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) ≤
         2 * Qmax :=
       ((div_le_iff₀ hQ).mp hupper).trans (mul_le_mul_of_nonneg_left (hscale b) (by norm_num))
     exact mul_le_mul_of_nonneg_left

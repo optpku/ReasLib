@@ -42,7 +42,7 @@ theorem IsPolyhedron.isPolygonal_of_isArcBetween
   have hpq : p ≠ q := by
     obtain ⟨f, _, hi, _, hf0, hf1⟩ := harc
     intro hpq
-    exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
       (hf0.trans (hpq.trans hf1.symm)))
   obtain ⟨vs, hvs, hsub, hhead, hlast⟩ :=
     (Schoenflies.PolyReaches.of_isPreconnected hA.isLocallyPolyConnected

@@ -13,7 +13,11 @@ public import ReasLib.CategoryTheory.Sites.Descent.DescentDataPrime.OfIso
 public import ReasLib.CategoryTheory.Limits.ChosenPullback.Canonical
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Module.Basic
 public import Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Pullback
+public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
+public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Presentation
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.Spaces
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Pullback
 public import ReasLib.CategoryTheory.Sites.Topos.ModuleAdjunction
 public import ReasLib.Algebra.Category.ModuleCat.Sheaf.TensorScalarExtension
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesAtlasCharts

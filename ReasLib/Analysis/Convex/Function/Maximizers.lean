@@ -69,7 +69,7 @@ theorem ConvexOn.sSup_image_convexHull
       sSup ((fun x ↦ (f x : WithTop ℝ)) '' S) := by
   -- Local instance justification (proof-local temporary data): Jensen's maximum principle
   -- uses additive inverses induced by the real scalar action, while the statement uses the given monoid.
-  letI := Module.addCommMonoidToAddCommGroup ℝ (M := E)
+  let := Module.addCommMonoidToAddCommGroup ℝ (M := E)
   refine csSup_eq_csSup_of_forall_exists_le ?_ ?_
   · rintro _ ⟨x, hx, rfl⟩
     obtain ⟨y, hy, hxy⟩ := hf.exists_ge_of_mem_convexHull (subset_convexHull ℝ S) hx

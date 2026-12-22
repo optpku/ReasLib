@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.AdjacentSegments
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Time.Curve.StrictRefinement
 
 set_option autoImplicit false
 
@@ -29,30 +30,23 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-omit [NeZero (Module.finrank Real E)] in
-omit [FiniteDimensional ℝ E] in
-private theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
-    ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
-  subst b
-  rfl
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
     [CompactSpace M] in
-private theorem act_cast {a b : Real} (h : a = b)
+protected theorem Internal.act_cast {a b : Real} (h : a = b)
     (S : SolutionOn (I := I) (M := M) D) (T s : Real) (p : M)
     (v : timeH1 E b) :
     lChartAction S T s p (h.symm ▸ v : timeH1 E a) = lChartAction S T s p v := by
   subst b
   rfl
 
-private theorem ins_cast_of_ne {m : Nat} (j k : Fin (m + 2)) (hkj : k ≠ j) :
+protected theorem Internal.ins_cast_of_ne {m : Nat} (j k : Fin (m + 2)) (hkj : k ≠ j) :
     ((j.castSucc).succAbove k).castSucc =
       (j.castSucc.succ).succAbove k.castSucc := by
   apply Fin.ext
   simp only [Fin.val_castSucc, Fin.succAbove]
   split_ifs <;> simp_all <;> omega
 
-private theorem ins_succ {m : Nat} (j k : Fin (m + 2)) :
+protected theorem Internal.ins_succ {m : Nat} (j k : Fin (m + 2)) :
     ((j.castSucc).succAbove k).succ =
       (j.castSucc.succ).succAbove k.succ := by
   apply Fin.ext
@@ -138,17 +132,17 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
     simp only [tr, Fin.insertNth_apply_same]
   have htrTail1 : tr (head.succAbove j).succ = t j.succ := by
     rw [show (head.succAbove j).succ = node.succAbove j.succ by
-      simpa only [head, node] using ins_succ j j]
+      simpa only [head, node] using Internal.ins_succ j j]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld0 (k : Fin (m + 2)) (hkj : k ≠ j) :
       tr (head.succAbove k).castSucc = t k.castSucc := by
     rw [show (head.succAbove k).castSucc = node.succAbove k.castSucc by
-      simpa only [head, node] using ins_cast_of_ne j k hkj]
+      simpa only [head, node] using Internal.ins_cast_of_ne j k hkj]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld1 (k : Fin (m + 2)) :
       tr (head.succAbove k).succ = t k.succ := by
     rw [show (head.succAbove k).succ = node.succAbove k.succ by
-      simpa only [head, node] using ins_succ j k]
+      simpa only [head, node] using Internal.ins_succ j k]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have haTail : 0 ≤ c - t j.castSucc := sub_nonneg.mpr hc0.le
   let uTail0 : timeH1 E (partitionIntervalLength t j - (c - t j.castSucc)) :=
@@ -228,7 +222,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
           simpa only [hHeadLen] using hr
         have hh := hrepHead hr'
         rw [hurHead, htrHead0, hprHead]
-        rw [toFun_cast hHeadLen uHead]
+        rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast hHeadLen uHead]
         simpa only [i, j] using hh
     | p k =>
         by_cases hkj : k = j
@@ -244,7 +238,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
             · linarith [hr'.2]
           have hu := hrep j harg
           rw [hurTail, htrTail0, hprOld]
-          rw [toFun_cast hTailLen uTail0]
+          rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast hTailLen uTail0]
           rw [hs, hu]
           change extChartAt I (p j) (gamma
               (t j.castSucc + (c - t j.castSucc + r))) =
@@ -254,7 +248,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
             simpa only [hOldLen k hkj] using hr
           have hu := hrep k hr'
           rw [hurOld k hkj, htrOld0 k hkj, hprOld]
-          rw [toFun_cast (hOldLen k hkj) (u k)]
+          rw [Analysis.Parabolic.TimeSobolev.Internal.toFun_cast (hOldLen k hkj) (u k)]
           exact hu
   have hjne0 : (0 : Fin (m + 2)) ≠ j := by
     intro h
@@ -320,9 +314,9 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
   let v0r : timeH1 E (partitionIntervalLength tr i.castSucc) := hLeftLen.symm ▸ v0
   let v1r : timeH1 E (partitionIntervalLength tr i.succ) := hHeadLen'.symm ▸ v1
   have hv0rFun : v0r.toFun = v0.toFun := by
-    exact toFun_cast hLeftLen v0
+    exact Analysis.Parabolic.TimeSobolev.Internal.toFun_cast hLeftLen v0
   have hv1rFun : v1r.toFun = v1.toFun := by
-    exact toFun_cast hHeadLen' v1
+    exact Analysis.Parabolic.TimeSobolev.Internal.toFun_cast hHeadLen' v1
   have htar0r : MapsTo v0r.toFun (Icc (0 : Real) (partitionIntervalLength tr i.castSucc))
       (extChartAt I (pr i.castSucc)).target := by
     rw [hv0rFun, hLeftLen, hprLeft]
@@ -358,22 +352,22 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer
       lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) (ur i.castSucc) =
         lChartAction S T (t i.castSucc) (p i) (u i) := by
     rw [htrLeft0, hprLeft, hurLeft]
-    exact act_cast hLeftLen S T (t i.castSucc) (p i) (u i)
+    exact Internal.act_cast hLeftLen S T (t i.castSucc) (p i) (u i)
   have hActHead :
       lChartAction S T (tr i.succ.castSucc) (pr i.succ) (ur i.succ) =
         lChartAction S T (t j.castSucc) (p i) uHead := by
     rw [hheadIdx, htrHead0, hprHead, hurHead]
-    exact act_cast hHeadLen S T (t j.castSucc) (p i) uHead
+    exact Internal.act_cast hHeadLen S T (t j.castSucc) (p i) uHead
   have hActV0 :
       lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) v0r =
         lChartAction S T (t i.castSucc) (p i) v0 := by
     rw [htrLeft0, hprLeft]
-    exact act_cast hLeftLen S T (t i.castSucc) (p i) v0
+    exact Internal.act_cast hLeftLen S T (t i.castSucc) (p i) v0
   have hActV1 :
       lChartAction S T (tr i.succ.castSucc) (pr i.succ) v1r =
         lChartAction S T (t j.castSucc) (p i) v1 := by
     rw [htrHead0', hprHead']
-    exact act_cast hHeadLen' S T (t j.castSucc) (p i) v1
+    exact Internal.act_cast hHeadLen' S T (t j.castSucc) (p i) v1
   rw [hActLeft, hActHead, hActV0, hActV1] at hcmpR
   simpa only [i, j] using hcmpR
 

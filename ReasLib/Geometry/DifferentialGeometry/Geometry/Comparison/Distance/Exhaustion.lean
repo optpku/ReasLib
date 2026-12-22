@@ -135,63 +135,6 @@ private theorem exists_distanceExhaustionProfile_deriv_bounds :
         have hmax := Filter.eventually_principal.mp hs₂ s (Set.mem_Icc.2 ⟨hslo, hshi⟩)
         exact hmax.trans (le_trans (le_max_right _ _) (le_max_right _ _))
 
-private theorem laplacian_comp_of_eventually_mdiff
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    [FiniteDimensional Real E]
-    {H : Type*} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M]
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (g : SmoothRiemannianMetric I M)
-    {φ : Real → Real} {f : M → Real} {x : M}
-    (hφ : Differentiable Real φ)
-    (hφ' : DifferentiableAt Real (deriv φ) (f x))
-    (hf : ∀ᶠ y in nhds x,
-      MDifferentiableAt I (modelWithCornersSelf Real Real) f y)
-    (hgrad : MDiffAt
-      (T% fun y : M => gradientFun (I := I) g f y) x) :
-    laplacian (I := I) cov g (fun y : M => φ (f y)) x =
-      deriv φ (f x) * laplacian (I := I) cov g f x +
-        deriv (deriv φ) (f x) *
-          g.inner x (gradientFun (I := I) g f x)
-            (gradientFun (I := I) g f x) := by
-  let coeffFun : M → Real := fun y => deriv φ (f y)
-  have hcoeff : MDifferentiableAt I (modelWithCornersSelf Real Real) coeffFun x :=
-    hφ'.mdifferentiableAt.comp x hf.self_of_nhds
-  have hcompGrad : MDiffAt
-      (T% fun y : M => gradientFun (I := I) g (fun z => φ (f z)) y) x :=
-    grad_comp_mdiffAt (I := I) g hφ hφ' hf hgrad
-  have hproductGrad : MDiffAt
-      (T% fun y : M => coeffFun y • gradientFun (I := I) g f y) x :=
-    hcoeff.smul_section hgrad
-  have hgradEq :
-      (fun y : M => gradientFun (I := I) g (fun z => φ (f z)) y) =ᶠ[nhds x]
-        fun y : M => coeffFun y • gradientFun (I := I) g f y := by
-    filter_upwards [hf] with y hy
-    exact gradientFun_comp (I := I) g (hφ (f y)) hy
-  have hcovEq :
-      cov (fun y : M => gradientFun (I := I) g (fun z => φ (f z)) y) x =
-        cov (fun y : M => coeffFun y • gradientFun (I := I) g f y) x :=
-    cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-      hcompGrad hproductGrad Filter.univ_mem hgradEq
-  calc
-    laplacian (I := I) cov g (fun y : M => φ (f y)) x =
-        divergence (I := I) cov
-          (fun y : M => coeffFun y • gradientFun (I := I) g f y) x := by
-      unfold laplacian divergence
-      rw [hcovEq]
-    _ = coeffFun x * laplacian (I := I) cov g f x +
-          g.inner x (gradientFun (I := I) g coeffFun x)
-            (gradientFun (I := I) g f x) :=
-      divergence_smul_gradientFun_pair (I := I) cov g hcoeff hgrad
-    _ = deriv φ (f x) * laplacian (I := I) cov g f x +
-          deriv (deriv φ) (f x) *
-            g.inner x (gradientFun (I := I) g f x)
-              (gradientFun (I := I) g f x) := by
-      rw [gradientFun_comp (I := I) g hφ' hf.self_of_nhds]
-      simp [coeffFun]
-
 private theorem hessFun_comp_of_contDiff
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
     [FiniteDimensional Real E]
@@ -217,7 +160,7 @@ private theorem hessFun_comp_of_contDiff
     hphiDeriv.contMDiff.comp hf
   have hgradf : ContMDiff I (I.prod (modelWithCornersSelf Real E)) ∞
       (T% fun y : M ↦ gradFun (I := I) g f y) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    Geometry.Operator.gradFun_contMDiff_total (I := I) g hf
   have hgradEq :
       (fun y : M ↦ gradFun (I := I) g (phi ∘ f) y) =
         coeffFun • fun y : M ↦ gradFun (I := I) g f y := by
@@ -332,20 +275,16 @@ private theorem gInner_sq_le_mul
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
     (𝕜 := Real) (F := TangentSpace I x) v w
   have hvw : Inner.inner Real v w = g.inner x v w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v w
+    exact (Tensor0SBundle.tangentMetricData (I := I) g x).realizes_inner v w
   have hwv : Inner.inner Real w v = g.inner x v w := by
     calc
       Inner.inner Real w v = g.inner x w v :=
-        Tensor0SBundle.TangentMetricData.inner_eq
-          (Tensor0SBundle.tangentMetricData (I := I) g x) w v
+        (Tensor0SBundle.tangentMetricData (I := I) g x).realizes_inner w v
       _ = g.inner x v w := g.symm x w v
   have hvv : Inner.inner Real v v = g.inner x v v := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) v v
+    exact (Tensor0SBundle.tangentMetricData (I := I) g x).realizes_inner v v
   have hww : Inner.inner Real w w = g.inner x w w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
-      (Tensor0SBundle.tangentMetricData (I := I) g x) w w
+    exact (Tensor0SBundle.tangentMetricData (I := I) g x).realizes_inner w w
   rw [hvw, hwv, hvv, hww] at hcs
   simpa [Real.norm_eq_abs, pow_two] using hcs
 
@@ -518,7 +457,7 @@ theorem exists_proper_distance_exhaustion
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)
@@ -526,7 +465,7 @@ theorem exists_proper_distance_exhaustion
           apply sq_le_sq.mpr
           simpa [abs_of_nonneg (le_trans (by norm_num) hD)] using habs
         exact hsq.trans (le_trans (le_max_left _ _) (le_max_right _ _))
-      have hlapEq := laplacian_comp_of_eventually_mdiff
+      have hlapEq := Geometry.Operator.laplacian_comp_at
         (I := I) (LeviCivita (I := I) g) g hprofileDiff
           (hprofileDerivDiff (rho x)) hrhoDiff hrhoGrad
       have hlapBound :
@@ -661,7 +600,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
       · intro v
         rw [hessFun_const]
         exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-          (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g O v)
+          (metric_inner_self_nonneg (I := I) g O v)
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
@@ -729,7 +668,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
           g.inner x
               (gradientFun (I := I) g hbar x)
               (gradientFun (I := I) g hbar x) ≤ C := by
-        rw [hgradEq, Geometry.Riemannian.Exponential.gInner_smul_self
+        rw [hgradEq, SmoothRiemannianMetric.metric_inner_smul_self
           (I := I) g x, hrhoNorm]
         simp only [mul_one]
         have habs := hDfirst (rho x)
@@ -753,7 +692,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
             distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one hr]
           simp only [zero_mul, zero_add]
           exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-            (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v)
+            (metric_inner_self_nonneg (I := I) g x v)
         · have hrone : 1 ≤ dist O x := le_of_not_gt hr
           have hrpos : 0 < dist O x := lt_of_lt_of_le (by norm_num) hrone
           have hDnonneg : 0 ≤ D := le_trans (by norm_num) hD
@@ -766,7 +705,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
               deriv (deriv distanceExhaustionProfile) (rho x) ≤ D :=
             (le_abs_self _).trans (hDsecond (rho x))
           have hqnonneg : 0 ≤ g.inner x v v :=
-            Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v
+            metric_inner_self_nonneg (I := I) g x v
           have hfrac : 2 * g.inner x v v / dist O x ≤
               2 * g.inner x v v := by
             rw [div_le_iff₀ hrpos]
@@ -833,7 +772,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
-
 
 omit [I.Boundaryless] [T2Space M] in
 theorem exists_constant_proper_exhaustion_with_gradient_laplacian_bound

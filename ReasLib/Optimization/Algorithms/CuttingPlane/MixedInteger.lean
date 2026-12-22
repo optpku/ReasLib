@@ -228,13 +228,6 @@ variable
 
 namespace IsAlgorithm
 
-/-- An execution satisfying the algorithm contract starts from a relaxation containing `P.feasibleSet`. -/
-theorem initialRelaxation_contains_feasibleSet
-    (hAlgorithm :
-      execution.IsAlgorithm P isOptimalBasicSolutionOfRelaxation) :
-    P.feasibleSet ⊆ execution.relaxation 0 :=
-  hAlgorithm.initial_contains_feasibleSet
-
 /-- Every feasible point of `P` lies in the initial relaxation of an execution satisfying the algorithm contract. -/
 theorem mem_initialRelaxation
     (hAlgorithm :
@@ -287,16 +280,6 @@ theorem not_stopsAt_imp_relaxation_eq_inter
 
 end IsAlgorithm
 
-/-- An execution satisfying `IsAlgorithm` satisfies the stagewise clause at every stage. -/
-theorem stagewise
-    (hAlgorithm :
-      execution.IsAlgorithm P isOptimalBasicSolutionOfRelaxation)
-    (k : ℕ) :
-    execution.stagewiseClause P isOptimalBasicSolutionOfRelaxation k :=
-  hAlgorithm.stagewise k
-
 end
 
 end MixedIntegerCuttingPlaneExecution
-
-

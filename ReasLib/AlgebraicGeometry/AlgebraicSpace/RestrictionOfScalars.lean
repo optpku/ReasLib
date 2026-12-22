@@ -68,12 +68,6 @@ def fiberMap {S : Scheme.{u}} {Z B : AlgebraicSpace S} (g : Z ⟶ B) {T T' : Ove
     (T := ofOver T) (T' := ofOver T') g a
     (CategoryTheory.yoneda.map φ : ofOver T' ⟶ ofOver T)
 
-/-- A pair `(a, b)` consisting of a morphism `a : T ⟶ B` and a morphism
-`b : T ×_{a,B} Z ⟶ X` over `Z`. -/
-@[deprecated RestrictScalars.Pair (since := "2026-10-22")]
-abbrev Pair {S : Scheme.{u}} {X Z B : AlgebraicSpace S} (f : X ⟶ Z)
-    (g : Z ⟶ B) (T : Over S) := RestrictScalars.Pair f g (ofOver T)
-
 namespace Pair
 
 /-- Compatibility projection to the canonical pair base morphism. -/

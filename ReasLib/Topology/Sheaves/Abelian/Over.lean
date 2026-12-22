@@ -35,7 +35,7 @@ namespace TopCat
 equivalence between its opens and the slice site. -/
 private theorem addCommGrpHasSheafifyOver (X : TopCat.{u}) (U : Opens X) :
     HasSheafify ((Opens.grothendieckTopology X).over U) AddCommGrpCat.{max u w} := by
-  letI := addCommGrpHasSheafify.{w, u} (TopCat.of U)
+  let := addCommGrpHasSheafify.{w, u} (TopCat.of U)
   exact Equivalence.hasSheafify ((Opens.grothendieckTopology X).over U)
     (Opens.grothendieckTopology U) U.overEquivalence AddCommGrpCat.{max u w}
 
@@ -58,14 +58,14 @@ instance addCommGrpWEqualsLocallyBijectiveOver (X : TopCat.{u}) :
   let J := (Opens.grothendieckTopology X).over U
   let e := equivSmallModel.{max u w} (Over U)
   let K := e.inverse.inducedTopology J
-  letI : ∀ V : SmallModel.{max u w} (Over U), CategoryTheory.Limits.PreservesColimitsOfShape
+  let : ∀ V : SmallModel.{max u w} (Over U), CategoryTheory.Limits.PreservesColimitsOfShape
       (K.Cover V)ᵒᵖ (forget AddCommGrpCat.{max u w}) := fun V => by
-    letI : FinallySmall.{max u w} (K.Cover V)ᵒᵖ :=
+    let : FinallySmall.{max u w} (K.Cover V)ᵒᵖ :=
       finallySmall_of_essentiallySmall _
     exact FinallySmall.preservesColimitsOfShape_of_isFiltered
       (K.Cover V)ᵒᵖ (forget AddCommGrpCat.{max u w})
-  letI : K.WEqualsLocallyBijective AddCommGrpCat.{max u w} := inferInstance
-  letI := (e.sheafCongr J K AddCommGrpCat.{max u w}).isEquivalence_functor
+  let : K.WEqualsLocallyBijective AddCommGrpCat.{max u w} := inferInstance
+  let := (e.sheafCongr J K AddCommGrpCat.{max u w}).isEquivalence_functor
   exact GrothendieckTopology.WEqualsLocallyBijective.transport J K e.inverse
     (Functor.IsDenseSubsite.coverPreserving _ _ _)
 
@@ -76,7 +76,7 @@ instance addCommGrpHasWeakSheafifyOverOver (X : TopCat.{u}) :
       HasWeakSheafify (((Opens.grothendieckTopology X).over U).over V)
         AddCommGrpCat.{max u w} := by
   intro U V
-  letI := addCommGrpHasSheafifyOver X V.left
+  let := addCommGrpHasSheafifyOver X V.left
   exact (Equivalence.hasSheafify (((Opens.grothendieckTopology X).over U).over V)
     ((Opens.grothendieckTopology X).over V.left) V.iteratedSliceEquiv
     AddCommGrpCat.{max u w}).isRightAdjoint
@@ -88,7 +88,7 @@ instance addCommGrpWEqualsLocallyBijectiveOverOver (X : TopCat.{u}) :
       (((Opens.grothendieckTopology X).over U).over V).WEqualsLocallyBijective
         AddCommGrpCat.{max u w} := by
   intro U V
-  letI := (V.iteratedSliceEquiv.sheafCongr
+  let := (V.iteratedSliceEquiv.sheafCongr
     (((Opens.grothendieckTopology X).over U).over V)
     ((Opens.grothendieckTopology X).over V.left)
     AddCommGrpCat.{max u w}).isEquivalence_functor
@@ -98,4 +98,3 @@ instance addCommGrpWEqualsLocallyBijectiveOverOver (X : TopCat.{u}) :
     (Functor.IsDenseSubsite.coverPreserving _ _ _)
 
 end TopCat
-

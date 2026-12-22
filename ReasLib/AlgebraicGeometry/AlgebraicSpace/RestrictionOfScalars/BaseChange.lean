@@ -302,7 +302,7 @@ private theorem pairEquiv_right_inv (f : X ⟶ Z) (g : Z ⟶ B) (h : B' ⟶ B)
         change (fiberIso h g a').inv ≫ (pairInv f g h a' q hq).b ≫
           pullback.snd h (f ≫ g) = _
         rw [pairInv_lift]
-        simp [pairInvLift, pullback.lift_snd]
+        simp [pairInvLift]
       rw [hlift]
       exact fiber_transport_lift g hq q.b
 

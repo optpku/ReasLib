@@ -184,9 +184,11 @@ private theorem lastVisitTime_le_zero_eq_singleton :
   ext ⟨b⟩
   cases b
   · change counterexampleLastVisitTime (ULift.up false : twoPointSpace.{u}) ≤ 0 ↔ _
-    rw [hValues.1] <;> simp
+    rw [hValues.1]
+    simp
   · change counterexampleLastVisitTime (ULift.up true : twoPointSpace.{u}) ≤ 0 ↔ _
-    rw [hValues.2] <;> simp
+    rw [hValues.2]
+    simp
 
 end LastVisitCounterexample
 

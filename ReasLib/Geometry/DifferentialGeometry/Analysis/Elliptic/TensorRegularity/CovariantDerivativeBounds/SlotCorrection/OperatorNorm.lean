@@ -9,9 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Tensor.RSTensor.Norm.Operator
 import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff BigOperators
@@ -163,16 +161,6 @@ theorem tensorSlotSubstCLM_inputSlotChartCLM_opNorm_le (r : ℕ)
           (chartLeviCivitaParallelCLM (I := I) g α b X))‖ ≤
       (max ‖chartLeviCivitaParallelCLM (I := I) g α b X‖ 1) ^ r :=
   tensorSlotSubstCLM_tangentSlotCLM_opNorm_le (I := I) r b k _
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensorSlotSubstCLM_outputSlotChartCLM_opNorm_le (s : ℕ)
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Π b' : M, TangentSpace I b') (b : M) (l : Fin s) :
-    ‖tensorSlotSubstCLMRS (I := I) s b
-        (tangentSlotCLM (I := I) s l
-          (chartLeviCivitaParallelCLM (I := I) g α b X))‖ ≤
-      (max ‖chartLeviCivitaParallelCLM (I := I) g α b X‖ 1) ^ s :=
-  _root_.DifferentialGeometry.Analysis.Elliptic.tensorSlotSubstCLM_inputSlotChartCLM_opNorm_le s g α X b l
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem chartTensorRSInputSlotCorrection_opNorm_le (r s : ℕ)

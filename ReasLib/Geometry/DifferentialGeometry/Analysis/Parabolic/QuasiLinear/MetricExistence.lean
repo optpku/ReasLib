@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.Solution
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.Basic
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.PDE.RicciFlow
 

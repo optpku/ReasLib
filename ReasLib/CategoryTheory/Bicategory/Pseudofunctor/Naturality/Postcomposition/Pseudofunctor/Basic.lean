@@ -34,9 +34,6 @@ variable {B : Type uB} [Bicategory.{wB, vB} B]
 
 section Postcomposition
 
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
-
 open scoped Pseudofunctor.StrongTrans
 
 variable {A : Type uA} [Bicategory.{wA, vA} A]

@@ -113,13 +113,6 @@ private theorem scaleMetric_restrictOpen_eq {M : Type u} [TopologicalSpace M]
   intro x v w
   rfl
 
-private theorem rescaledMetric_congr_scale {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M] {D : RealTimeInterval}
-    (S : SolutionOn (I := I3) (M := M) D) (t : ℝ) {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q')
-    (h : Q = Q') : rescaledMetric S t Q hQ = rescaledMetric S t Q' hQ' := by
-  subst h
-  rfl
-
 theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
     {ε : ℝ} (hε : 0 < ε) (hsmall : ε < 1 / 11) :
     ∃ C τ₀ : ℝ, 1 ≤ C ∧ 0 < τ₀ ∧
@@ -167,7 +160,7 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
   intro X D S t R hR hS hRdef hX hage W h hid f hf P F hPc hcap V N hV hVF φ hφ hφF G hG hG0
     ψ hψ hconv κ hanc hbase o
   set T : ℝ := δ⁻¹
-  set rad : ℝ := modelRadius δ
+  set rad : ℝ := Real.invSqrt δ
   have hT : 0 < T := inv_pos.mpr hδ
   have hrad : 0 < rad := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
   have hθ : (0 : ℝ) ≤ T + 1 := by positivity
@@ -315,14 +308,14 @@ theorem exists_canonicalWitness_of_ancient_pointed_flow_limit
         model_scalar_base := hbase
         embedding := F.partialDiffeomorph (m i)
         buffered_ball := by
-          change riemannianClosedBallOf (G 0) P.basepoint (modelRadius δ + 1) ⊆ _
+          change riemannianClosedBallOf (G 0) P.basepoint (Real.invSqrt δ + 1) ⊆ _
           rw [hG0]
           exact hKV.trans (hsrc i)
         base_map := F.basepoint_map (m i)
         comparison := by
           rw [hresc]
           change MetricComparisonOn G _ _
-            (riemannianClosedBallOf (G 0) P.basepoint (modelRadius δ))
+            (riemannianClosedBallOf (G 0) P.basepoint (Real.invSqrt δ))
             (Icc (-modelDepth δ) 0) (modelOrder δ) δ
           rw [hG0]
           exact cmp
@@ -402,11 +395,11 @@ private noncomputable def windowedModelWitnessOfLimitComparison {N : Type u}
     (hanc : IsAncientKappaSolution κ (flowOfMetric ancientTimeInterval P G hG))
     (hbase : PointedFlowScalarAtBase (flowOfMetric ancientTimeInterval P G hG) 1)
     (E : PartialDiffeomorph I3 I3 P.M N ∞)
-    (hsrc : riemannianClosedBallOf P.metric P.basepoint (modelRadius δ + 1) ⊆ E.source)
+    (hsrc : riemannianClosedBallOf P.metric P.basepoint (Real.invSqrt δ + 1) ⊆ E.source)
     (hmap : E P.basepoint = x)
-    (cmp : MetricComparisonOn G h E (riemannianClosedBallOf P.metric P.basepoint (modelRadius δ))
+    (cmp : MetricComparisonOn G h E (riemannianClosedBallOf P.metric P.basepoint (Real.invSqrt δ))
       (Icc (-δ⁻¹) 0) (modelOrder δ) δ)
-    (hcap : riemannianBallOf (h 0) x (modelRadius δ - 1) ⊆ E '' E.source) :
+    (hcap : riemannianBallOf (h 0) x (Real.invSqrt δ - 1) ⊆ E '' E.source) :
     WindowedModelWitness δ κ ({ base.metric := h } : SolutionOn (I := I3) (M := N)
       (RealTimeInterval.closed (-L) 0 hL)) x 0 := by
   set Sh : SolutionOn (I := I3) (M := N) (RealTimeInterval.closed (-L) 0 hL) :=
@@ -435,14 +428,14 @@ private noncomputable def windowedModelWitnessOfLimitComparison {N : Type u}
       model_scalar_base := hbase
       embedding := E
       buffered_ball := by
-        change riemannianClosedBallOf (G 0) P.basepoint (modelRadius δ + 1) ⊆ _
+        change riemannianClosedBallOf (G 0) P.basepoint (Real.invSqrt δ + 1) ⊆ _
         rw [hG0]
         exact hsrc
       base_map := hmap
       comparison := by
         rw [hresc]
         change MetricComparisonOn G _ _
-          (riemannianClosedBallOf (G 0) P.basepoint (modelRadius δ))
+          (riemannianClosedBallOf (G 0) P.basepoint (Real.invSqrt δ))
           (Icc (-modelDepth δ) 0) (modelOrder δ) δ
         rw [hG0]
         exact cmp
@@ -597,7 +590,7 @@ theorem eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit
     isSigmaCompact_iff_sigmaCompactSpace.mp
       (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen I3 (W k n).isOpen)
   set T : ℝ := δ⁻¹
-  set rad : ℝ := modelRadius δ
+  set rad : ℝ := Real.invSqrt δ
   have hT : 0 < T := inv_pos.mpr hδ
   have hrad : 0 < rad := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
   have hθ : (0 : ℝ) ≤ T + 1 := by positivity
@@ -743,7 +736,7 @@ theorem eventually_scalar_derivative_bounds_of_ancient_pointed_flow_limit
       change riemannianEDistOf _ _ _ ≤ _
       rw [riemannianEDistOf_self]
       exact bot_le)
-    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (modelRadius δ - 1) ⊆
+    have hcapW : riemannianBallOf (h k (f (m i)) 0) ⟨_, hyW i⟩ (Real.invSqrt δ - 1) ⊆
         (E i) '' (E i).source := by
       rw [hh0]
       intro w hw

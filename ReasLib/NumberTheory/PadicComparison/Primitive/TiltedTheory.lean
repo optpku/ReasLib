@@ -72,7 +72,10 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     (by simp [mapGeneric_algebraMap, sub_mul, ← map_mul, i.eq])))⟧)⟩))).1 0))) (-1)).dvd_mul_left.1
     (by simpa [neg_add_eq_sub] using map_dvd f.1 l)))))) (@ac _ (@perfectRing_of_pow_surjective _ _
     _ _ p_eq_zero_of_algebra_oFlat ((isRadical_iff_quotient_reduced _).1 fun _ ⟨n, h⟩ ↦ by
-    peel 5 h; exact (isReduced_of_perfectRing (isPerfectTorsionFree_tilt _).1).1 _ ⟨n, by simpa⟩)
+    obtain ⟨a, ha, H⟩ := h
+    refine ⟨a, ha, fun d f u ↦ ?_⟩
+    exact (isReduced_of_perfectRing (isPerfectTorsionFree_tilt _).1).1 _ ⟨n, by
+      simpa using H d f u⟩)
     (Quot.ind (c.isPerfectTorsionFree_tilt.1.1.2.forall.2 (⟨⟦·⟧, rfl⟩)))))
   ⟨⟨tilt ⋙ moduleCoeff (tensorCoeff M), fun c x ↦ congr(⟨$(by simp [p_eq_zero_of_algebra_oFlat,
     ← Nat.cast_smul_eq_nsmul OFlat])⟩), let _ : EmbeddedInQpBar p ℚ := {}
@@ -81,5 +84,9 @@ def tiltTheory (ac : IsAcyclicOnPerfect (moduleCoeff (tensorCoeff M))) :
     (B · · |>.1 (ULift.map_surjective.2 (LinearMap.rTensor_surjective _ exists_rep))),
     fun c I x h n _ l ↦ (mem_span.1 ((range_map_eq_span_tmul ..).le ((rTensor_mkQ M ((J c
     I).restrictScalars OFlat)).le congr($((B ..).2 x h).1))) (c.nearZeros I ((tilt ⋙ tensorCoeff
-    M).map · |>.1.ker)) (by rintro _ ⟨y, m, rfl⟩; peel 5 y.2; simpa using! congr($this ⊗ₜ m))).elim
+    M).map · |>.1.ker)) (by
+      rintro _ ⟨y, m, rfl⟩
+      obtain ⟨a, ha, H⟩ := y.2
+      refine ⟨a, ha, fun d f u ↦ ?_⟩
+      simpa using! congr($(H d f u) ⊗ₜ m))).elim
     fun a h ↦ ⟨_, (n.sub_mem_iff_left (l h.1)).1.mt n.one_notMem, (congr(⟨$(h.2 · · ·)⟩))⟩⟩

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Evaluation
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.ConnectionDifference
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
@@ -60,15 +61,6 @@ private lemma metricDifference_apply (q h : SmoothRiemannianMetric I M)
   rw [heval, ← smul_sub]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem smoothCcTensorBilinForm_metricDifferenceCcTensor (q h : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    smoothCcTensorBilinForm (I := I) q
-        (metricDifferenceCcTensor (I := I) (M := M) q h) x v w =
-      h.inner x v w - q.inner x v w := by
-  unfold metricDifferenceCcTensor
-  rw [ccTensorBilin_sub, metricCcTensor_apply, metricCcTensor_apply]
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem metricDifference_unit (q h : SmoothRiemannianMetric I M)
     (x : M) (slots : Fin 2 → E) :
     unitModel (I := I) (M := M) q 2
@@ -104,26 +96,6 @@ theorem metricDifference_symm (q h : SmoothRiemannianMetric I M)
         (metricDifferenceCcTensor (I := I) (M := M) q h) x w v := by
   rw [smoothCcTensorBilinForm_metricDifferenceCcTensor, smoothCcTensorBilinForm_metricDifferenceCcTensor, h.symm x v w, q.symm x v w]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem metricDifference_symVal (q h : SmoothRiemannianMetric I M)
-    (x : M) (v w : TangentSpace I x) :
-    ccTensorBilinSymm (I := I) q
-        (metricDifferenceCcTensor (I := I) (M := M) q h) x v w =
-      h.inner x v w - q.inner x v w := by
-  rw [ccTensorBilinSymm_apply, smoothCcTensorBilinForm_metricDifferenceCcTensor, smoothCcTensorBilinForm_metricDifferenceCcTensor,
-    h.symm x v w, q.symm x v w]
-  ring
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem metric_ext_inner
-    {g h : SmoothRiemannianMetric I M}
-    (heq : ∀ (x : M) (v w : TangentSpace I x),
-      g.inner x v w = h.inner x v w) :
-    g = h :=
-  _root_.DifferentialGeometry.SmoothRiemannianMetric.ext_inner heq
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -134,7 +106,7 @@ theorem realize_metricDifference (q h : SmoothRiemannianMetric I M)
         (metricDifferenceCcTensor (I := I) (M := M) q h)) δ) :
     tensorSectionRealizeMetric (I := I) q
         (metricDifferenceCcTensor (I := I) (M := M) q h) hδ_lt hδ = h := by
-  apply metric_ext_inner
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [tensorSectionRealizeMetric_inner, metricDifference_symVal]
   ring

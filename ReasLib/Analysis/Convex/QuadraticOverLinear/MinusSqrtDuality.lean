@@ -362,7 +362,7 @@ lemma axis_subgradient_empty
   have hvec :
       (![t ^ 3, t ^ 2] : Fin 2 → ℝ) = t ^ 3 • ![1, 0] + t ^ 2 • ![0, 1] := by
     ext i
-    fin_cases i <;> simp [pow_succ, mul_comm, mul_left_comm, mul_assoc]
+    fin_cases i <;> simp [pow_succ, mul_comm]
   have hgVec :
       g (![t ^ 3, t ^ 2] : Fin 2 → ℝ) = a * t ^ 3 + b * t ^ 2 := by
     -- Expanding in the standard basis turns the affine support term into a polynomial in `t`.
@@ -543,7 +543,7 @@ lemma primal_strictConvexOn :
         ext i
         fin_cases i
         · simpa using h0
-        · simpa [hsecond]
+        · simp [hsecond]
       have hz1 : z 1 = x 1 := by
         calc
           z 1 = a * x 1 + b * y 1 := by
@@ -627,7 +627,7 @@ theorem primal_subgradient_eq_empty {x : Fin 2 → ℝ} (hx : x ∉ primalQuadra
   intro g hg
   have hzero := hg (0 : Fin 2 → ℝ)
   rw [htop] at hzero
-  have hbad : (⊤ : EReal) ≤ 0 := by simpa [primal] using hzero
+  have hbad : (⊤ : EReal) ≤ 0 := by simp [primal] at hzero
   exact not_top_le_coe 0 hbad
 
 /-- Every point with an algebraic subgradient lies in the open positive quadrant. -/

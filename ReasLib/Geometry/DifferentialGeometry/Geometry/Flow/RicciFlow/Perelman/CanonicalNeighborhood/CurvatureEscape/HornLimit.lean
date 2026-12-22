@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.Convergence.AnnularConvergence
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDirectionCompactness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornStructureHonest
-import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 
@@ -146,7 +145,7 @@ theorem exhaustsByOpen_diffeomorphFamily_sources {X : FlowSequence.{u}}
     funext i
     simp [Diffeomorph.toPartialDiffeomorph]
   rw [hsrc]
-  exact exhaustsByOpen_univ space
+  exact ExhaustsByOpen.univ space
 
 theorem nonempty_cheegerGromovLimit_of_diffeomorphFamily {X : FlowSequence.{u}}
     {space : Type u} [MetricSpace space] [ChartedSpace ThreeSpace space]
@@ -245,7 +244,7 @@ def cheegerGromovLimitEuclidean : CheegerGromovLimit euclideanFlowSequence where
   subseq := id
   strictMono := strictMono_id
   maps := fun _ => PartialDiffeomorph.refl (I := I3) ThreeSpace
-  exhaustion := exhaustsByOpen_univ ThreeSpace
+  exhaustion := ExhaustsByOpen.univ ThreeSpace
   convergence := by
     intro K _hK m eta heta
     filter_upwards with i

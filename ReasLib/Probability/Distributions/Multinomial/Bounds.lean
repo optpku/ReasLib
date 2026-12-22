@@ -182,7 +182,7 @@ private theorem empiricalLowerPrefactor_finSucc (m n : ℕ) :
       ((n + 1 : ℕ) : ENNReal)⁻¹ * empiricalLowerPrefactor (Fin m) n := by
   -- Proof comment: this is the power identity `a^(m + 1) = a * a^m` for the common base
   -- `((n + 1 : ℕ) : ENNReal)⁻¹`.
-  simp [empiricalLowerPrefactor, pow_succ, mul_assoc, mul_comm, mul_left_comm]
+  simp [empiricalLowerPrefactor, pow_succ, mul_comm]
 
 /-- The self-binomial parameter `r / n` lies in `[0, 1]` whenever
 `r ≤ n` and `n ≠ 0`. -/
@@ -564,7 +564,7 @@ private theorem encodedSelfHistogramMassFinSuccFactor {m n r : ℕ} (k : Fin m �
           ((((r : ℕ) : ENNReal) / (n : ENNReal)) ^ r *
             ∏ i : Fin m, (((k i : ℕ) : ENNReal) / (n : ENNReal)) ^ k i) := by
             rw [multinomialFinSuccSplit m n r k hk]
-            simp [Fin.prod_univ_succ, mul_assoc, mul_left_comm, mul_comm]
+            simp [Fin.prod_univ_succ, mul_assoc, mul_left_comm]
     _ = ((n.choose r : ENNReal) *
           ((((r : ℕ) : ENNReal) / (n : ENNReal)) ^ r) *
           ((((n - r : ℕ) : ENNReal) / (n : ENNReal)) ^ (n - r))) *

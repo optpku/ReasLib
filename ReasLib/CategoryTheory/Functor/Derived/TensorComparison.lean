@@ -83,7 +83,6 @@ def rawComparisonIso
     Functor.isoWhiskerRight τ LX ≪≫
     associator TY₀ P LX
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Reassociation does not change the component of the lax raw comparison. -/
 @[simp]
 theorem rawComparison_app
@@ -234,7 +233,7 @@ theorem comparisonOf_counit
       targetCounit LY LX P LP TX₀ TX εP εTX =
         sourceCounit LY LX P LP TY₀ TY εP εTY ≫
           (rawComparisonIso LX P TY₀ TX₀ τ).inv := by
-  letI := hTarget
+  let := hTarget
   exact Functor.leftDerivedNatTrans_fac
     (TY ⋙ LP) (LP.prod LP ⋙ TX)
     (sourceCounit LY LX P LP TY₀ TY εP εTY)
@@ -298,7 +297,7 @@ theorem comparisonInvOf_counit
       sourceCounit LY LX P LP TY₀ TY εP εTY =
         targetCounit LY LX P LP TX₀ TX εP εTX ≫
           (rawComparisonIso LX P TY₀ TX₀ τ).hom := by
-  letI := hSource
+  let := hSource
   exact Functor.leftDerivedNatTrans_fac
     (LP.prod LP ⋙ TX) (TY ⋙ LP)
     (targetCounit LY LX P LP TX₀ TX εP εTX)

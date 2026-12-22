@@ -61,11 +61,6 @@ def thickeningBaseIso (i1 : X ⟶ X1) [IsFirstOrderThickening i1]
     (IsIso.of_isIso_fac_left
       (show i1.hom.base ≫ h.hom.base = (i1 ≫ h).hom.base from rfl))
 
-/-- Underlying abelian sheaves of `𝒪`-modules on a ringed space. -/
-abbrev underlyingAbelian (Y : RingedSpace.{u}) :
-    Y.Modules ⥤ Y.carrier.Sheaf AddCommGrpCat.{u} :=
-  SheafOfModules.toSheaf Y.ringCatSheaf
-
 /-- Topological inverse image of abelian sheaves along the underlying continuous map of a
 ringed-space morphism. For a morphism between first-order thickenings of the same ringed space,
 this identifies abelian sheaves on the two homeomorphic spaces. -/
@@ -82,9 +77,9 @@ abbrev thickeningOpen (i1 : X ⟶ X1) [IsFirstOrderThickening i1]
 /-- Comparison of `h_* (i₁_* M)` with the topological pushforward of the underlying
 abelian sheaf of `i₁_* M`. -/
 def toSheaf_pushforward (M : X1.Modules) :
-    (underlyingAbelian X2).obj ((h _*).obj M) ⟶
+    (moduleUnderlyingSheaf X2).obj ((h _*).obj M) ⟶
       (TopCat.Sheaf.pushforward AddCommGrpCat.{u} h.hom.base).obj
-        ((underlyingAbelian X1).obj M) :=
+        ((moduleUnderlyingSheaf X1).obj M) :=
   𝟙 _
 
 /-- Counit of the pullback-pushforward adjunction along `h.hom.base`. -/
@@ -95,12 +90,12 @@ def transportedCounit (M : X1.carrier.Sheaf AddCommGrpCat.{u}) :
 
 /-- The transported comparison `𝒦₂ ⟶ 𝒦₁` of underlying abelian sheaves on `X'₁`. -/
 def transportedκ {K1 K2 : X.Modules} (κ : K2 ⟶ K1) :
-    (pullbackAlong h).obj ((underlyingAbelian X2).obj (((i1 ≫ h) _*).obj K2)) ⟶
-      (underlyingAbelian X1).obj ((i1 _*).obj K1) :=
-  (pullbackAlong h).map ((underlyingAbelian X2).map (((i1 ≫ h) _*).map κ)) ≫
-    (pullbackAlong h).map ((underlyingAbelian X2).map ((pushforwardCompIso i1 h).hom.app K1)) ≫
+    (pullbackAlong h).obj ((moduleUnderlyingSheaf X2).obj (((i1 ≫ h) _*).obj K2)) ⟶
+      (moduleUnderlyingSheaf X1).obj ((i1 _*).obj K1) :=
+  (pullbackAlong h).map ((moduleUnderlyingSheaf X2).map (((i1 ≫ h) _*).map κ)) ≫
+    (pullbackAlong h).map ((moduleUnderlyingSheaf X2).map ((pushforwardCompIso i1 h).hom.app K1)) ≫
       (pullbackAlong h).map (toSheaf_pushforward ((i1 _*).obj K1)) ≫
-        transportedCounit ((underlyingAbelian X1).obj ((i1 _*).obj K1))
+        transportedCounit ((moduleUnderlyingSheaf X1).obj ((i1 _*).obj K1))
 
 /-- Equality identifying `h⁻¹(h(U))` with `U` along `thickeningBaseIso`. -/
 theorem thickeningOpen_preimage_eq (i1 : X ⟶ X1) [IsFirstOrderThickening i1]

@@ -55,7 +55,7 @@ variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 def normalBundleDiffeomorphTangentSpaceAt [Subsingleton N] (x : N) :
     TotalSpace F (fun y ↦ h.normalSpaceAt y)
       ≃ₘ⟮IN.prod 𝓘(ℝ, F), 𝓘(ℝ, TangentSpace I (iota x))⟯ TangentSpace I (iota x) :=
-  (vectorBundleFiberDiffeomorph (IB := IN) (F := F) x).symm.trans
+  (DifferentialGeometry.vectorBundleFiberDiffeomorph (IB := IN) (F := F) x).symm.trans
     (h.normalSpaceAtContinuousLinearEquivTangentSpace x).toDiffeomorph
 
 @[simp]

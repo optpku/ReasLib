@@ -941,7 +941,7 @@ private theorem ownerSplitLastNormalizeAssembly_chartSpec {m : ℕ} (hm : 1 ≤ 
             (dirichletCoordsToSimplex (m + 1) (Nat.succ_le_succ hm) u)
             (Fin.cast (by omega) j.castSucc) =
           share * (dirichletCoordsToSimplex (m + 1) (Nat.succ_le_succ hm) u) j := by
-      simpa [splitLastReassembledCoords]
+      simp [splitLastReassembledCoords]
     rw [hsplitCoord]
     rcases Fin.eq_castSucc_or_eq_last j with ⟨k, rfl⟩ | rfl
     · rw [dirichletCoordsToSimplex_of_mem (n := m + 1) (hn := Nat.succ_le_succ hm) hu]
@@ -981,7 +981,7 @@ private theorem ownerSplitLastNormalizeAssembly_chartSpec {m : ℕ} (hm : 1 ≤ 
             (dirichletCoordsToSimplex (m + 1) (Nat.succ_le_succ hm) u)
             (Fin.cast (by omega) (Fin.last (m + 1))) =
           1 - share := by
-      simpa [splitLastReassembledCoords]
+      simp [splitLastReassembledCoords]
     rw [hlastCoord]
     rw [sum_splitLastChartCoords]
 
@@ -1802,7 +1802,7 @@ private theorem sum_splitLastAmbientOfPair {m : ℕ} (p : (Fin m → ℝ) × ℝ
   -- Proof comment: `splitLastPairEquiv` stores the prefix block on `castSucc` and the carried
   -- scalar on the last coordinate, so the ambient sum splits accordingly.
   rw [Fin.sum_univ_castSucc]
-  simp [splitLastPairEquiv, splitLastAmbientOfPair, add_comm, add_left_comm, add_assoc]
+  simp [splitLastPairEquiv, splitLastAmbientOfPair, add_comm]
 
 /-- Transporting ambient volume through the inverse pair splitting
 map yields the product volume on prefix coordinates and the last coordinate. -/
@@ -1849,7 +1849,7 @@ private theorem map_splitLastPairEquiv_volume_prod_eq_volume {m : ℕ} :
     _ = Measure.map id (volume : Measure (Fin (m + 1) → ℝ)) := by
           rw [Measure.map_map (splitLastPairEquiv m).measurable
             (splitLastPairEquiv m).symm.measurable]
-          simp [Function.comp]
+          simp
     _ = (volume : Measure (Fin (m + 1) → ℝ)) := by simp
 
 /-- The ambient scaling map multiplies the prefix coordinates by the
@@ -2053,7 +2053,7 @@ private theorem splitLastPairScaleFDeriv_matrix {m : ℕ} (p : (Fin m → ℝ) �
           · subst h
             simp [splitLastPairBasis, splitLastPairScaleFDeriv, LinearMap.toMatrix_apply]
           · simp [splitLastPairBasis, splitLastPairScaleFDeriv, LinearMap.toMatrix_apply,
-              Matrix.one_apply, h]
+              h]
       | inr j =>
           simp [splitLastPairBasis, splitLastPairScaleFDeriv, LinearMap.toMatrix_apply]
   | inr i =>
@@ -2095,7 +2095,7 @@ private theorem splitLastPairAssembleLinear_matrix {m : ℕ} :
             simp [splitLastPairBasis, splitLastPairAssembleLinear, splitLastPrefixSumCLM,
               LinearMap.toMatrix_apply]
           · simp [splitLastPairBasis, splitLastPairAssembleLinear, splitLastPrefixSumCLM,
-              LinearMap.toMatrix_apply, Matrix.one_apply, h]
+              LinearMap.toMatrix_apply, h]
       | inr j =>
           simp [splitLastPairBasis, splitLastPairAssembleLinear, splitLastPrefixSumCLM,
             LinearMap.toMatrix_apply]
@@ -3055,7 +3055,7 @@ private theorem map_dirichletDensityPrefixBeta_to_dirichletDensityMeasure {m : �
       apply (splitLastPairEquiv m).injective
       rw [hpairEquiv_zero]
       exact hq_zero
-    simpa [hq_eq]
+    simp [hq_eq]
   have hzero_null : μ zeroSlice = 0 := by
     -- Proof comment: the chart boundary removed by the Jacobian image is the single zero vector
     -- in pair coordinates, so it is null for ambient product volume.
@@ -3440,7 +3440,7 @@ private theorem dirichletDensityMeasure_eq_gammaProductMap {n : ℕ} (hn : 2 ≤
   -- Dirichlet pushforward, while `Prod.fst` of the product measure is the target density owner.
   rw [Measure.map_map measurable_fst hnormalizeWithSum_meas] at hprojected
   have hfst_map : Measure.map Prod.fst (ν.prod γ) = ν := by
-    simpa using (measurePreserving_fst (μ := ν) (ν := γ)).map_eq
+    simp
   rw [hfst_map] at hprojected
   simpa [μ, ν, normalizeWithSum] using! hprojected.symm
 

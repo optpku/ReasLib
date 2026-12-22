@@ -38,7 +38,7 @@ private local instance endpointTailCharted : ChartedSpace H F.M := F.charted
 private local instance endpointTailSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance endpointTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance endpointTailT2 : T2Space F.M := F.t2
-private local instance endpointTailMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance endpointTailBorel : BorelSpace F.M := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -102,7 +102,7 @@ private local instance endpointSourceTailCharted : ChartedSpace H F.M := F.chart
 private local instance endpointSourceTailSmooth : IsManifold I ∞ F.M := F.smooth
 private local instance endpointSourceTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance endpointSourceTailT2 : T2Space F.M := F.t2
-private local instance endpointSourceTailMeasurable : MeasurableSpace F.M := borel F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
 private local instance endpointSourceTailBorel : BorelSpace F.M := ⟨rfl⟩
 
 attribute [local instance] PointedRiemannianManifold.topology

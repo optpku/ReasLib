@@ -45,7 +45,7 @@ theorem isCrosscut_image_of_disk_arc {E : Type*} [NormedAddCommGroup E] [NormedS
       (Schoenflies.jordan_curve_theorem (isJordanCurve_of_isPLSphere_one hC))] at hxD
     exact hxD.resolve_right fun hxC => hx.2 (hmeet.subset ⟨hx.1, hxC⟩)
 
-private theorem exists_planar_disk_coordinates {E : Type*} [NormedAddCommGroup E]
+theorem exists_planar_coordinates_of_isPLBall_two {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {D : Set E} (hD : IsPLBall 2 D) :
     ∃ (C : Set (EuclideanSpace ℝ (Fin 2))) (s : E → EuclideanSpace ℝ (Fin 2)),
       IsPLSphere 1 C ∧ IsPLHomeomorphOn s D (closure (Schoenflies.inside C)) := by
@@ -88,8 +88,8 @@ theorem exists_isPLHomeomorphOn_eqOn_disk_crosscut
     rw [← hfP, ← hfJ, ← hf.bijOn.injOn.image_inter subset_union_right subset_union_left,
       hinter, image_pair]
     rfl
-  obtain ⟨C, s, hC, hs⟩ := exists_planar_disk_coordinates ⟨u, hu⟩
-  obtain ⟨C', t, hC', ht⟩ := exists_planar_disk_coordinates ⟨u', hu'⟩
+  obtain ⟨C, s, hC, hs⟩ := exists_planar_coordinates_of_isPLBall_two ⟨u, hu⟩
+  obtain ⟨C', t, hC', ht⟩ := exists_planar_coordinates_of_isPLBall_two ⟨u', hu'⟩
   have hsJ : s '' J = C := by
     rw [← huJ, ← image_comp]
     exact (hu.trans hs).image_stdSimplexBoundary.trans (frontier_closure_inside_of_isPLSphere_one

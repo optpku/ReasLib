@@ -44,10 +44,6 @@ theorem PlaneScalarSolution.cylinder_generator {T ν : ℝ}
     (∑ j : Fin 2, a t x j * spatialD j (w t) x) + h t x
   rw [scalar_directional_basis]
 
-theorem scalarLaplacian_smooth {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) :
-    ContDiff ℝ ∞ (scalarLaplacian f) :=
-  ContDiff.sum (fun j _ => spatialD_smooth j (spatialD_smooth j hf))
-
 theorem PlaneScalarSolution.timeDerivative_slice_continuous {T ν : ℝ}
     {a : ℝ → Plane → Plane} {h w : ℝ → Plane → ℝ}
     (hw : PlaneScalarSolution T ν a h w)

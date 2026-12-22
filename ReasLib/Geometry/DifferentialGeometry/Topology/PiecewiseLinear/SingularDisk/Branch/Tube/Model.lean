@@ -14,10 +14,10 @@ open Set
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 def tubeCellSphere : Set ((ℝ × ℝ) × ℝ) :=
-  spliceSquare ×ˢ ({0, 1} : Set ℝ) ∪ spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1
+  Set.symmetricUnitSquare ×ˢ ({0, 1} : Set ℝ) ∪ spliceSquareBoundary ×ˢ Icc (0 : ℝ) 1
 
 theorem frontier_spliceCylinder : frontier spliceCylinder = tubeCellSphere := by
-  have hsq : IsClosed spliceSquare := isHPolytope_spliceSquare.1.isClosed
+  have hsq : IsClosed Set.symmetricUnitSquare := isHPolytope_spliceSquare.1.isClosed
   rw [spliceCylinder, frontier_prod_eq, closure_Icc, frontier_Icc (by norm_num : (0 : ℝ) ≤ 1),
     hsq.closure_eq, ← spliceSquareBoundary_eq_frontier, tubeCellSphere]
 
@@ -27,7 +27,7 @@ theorem isPLSphere_tubeCellSphere : IsPLSphere 2 tubeCellSphere := by
 
 theorem tubeCellCentre_mem_interior :
     ((0 : ℝ × ℝ), (1 / 2 : ℝ)) ∈ interior spliceCylinder := by
-  rw [spliceCylinder, spliceSquare]
+  rw [spliceCylinder, Set.symmetricUnitSquare]
   simp only [interior_prod_eq, interior_Icc, Set.mem_prod, Set.mem_Ioo]
   norm_num
 
@@ -278,9 +278,9 @@ theorem image_tubeMeridianParam_Icc_threeQuarter_one (v : ℝ × ℝ) :
     congr 2
     ring
 
-theorem smul_mem_spliceSquare {v : ℝ × ℝ} (hv : v ∈ spliceSquare) {c : ℝ}
-    (hc : c ∈ Icc (0 : ℝ) 1) : c • v ∈ spliceSquare := by
-  rw [mem_spliceSquare] at hv ⊢
+theorem smul_mem_spliceSquare {v : ℝ × ℝ} (hv : v ∈ Set.symmetricUnitSquare) {c : ℝ}
+    (hc : c ∈ Icc (0 : ℝ) 1) : c • v ∈ Set.symmetricUnitSquare := by
+  rw [Set.mem_symmetricUnitSquare] at hv ⊢
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hv
   obtain ⟨hc0, hc1⟩ := hc
   simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
@@ -297,7 +297,7 @@ theorem tubeMeridian_subset_tubeCellSphere {v : ℝ × ℝ} (hv : v ∈ spliceSq
 
 theorem fourSpokeModelLeaf_mem_spliceSquareBoundary (k : Fin 4) :
     fourSpokeModelLeaf k ∈ spliceSquareBoundary := by
-  rw [mem_spliceSquareBoundary, mem_spliceSquare]
+  rw [mem_spliceSquareBoundary, Set.mem_symmetricUnitSquare]
   rcases fourSpokeIndexCases k with rfl | rfl | rfl | rfl <;> norm_num [fourSpokeModelLeaf]
 
 theorem tubeCellArc_subset_tubeCellSphere (k : Fin 4) : tubeCellArc k ⊆ tubeCellSphere :=
@@ -366,7 +366,7 @@ theorem mem_tubeCellArc_union_of_snd_eq_zero {p : (ℝ × ℝ) × ℝ} (hp : p �
       mem_tubeMeridian_iff.mpr ⟨c, z, hc, hz, hcase, ?_⟩⟩ <;>
       simp [fourSpokeModelLeaf]
   rcases hp with ⟨hxy, hz⟩ | ⟨hxy, hz⟩
-  · rw [mem_spliceSquare] at hxy
+  · rw [Set.mem_symmetricUnitSquare] at hxy
     have hz' : z ∈ Icc (0 : ℝ) 1 := by
       rcases hz with h | h <;> simp only [mem_singleton_iff] at h <;> rw [h] <;> norm_num
     have hcase : ∀ c : ℝ, c = 1 ∨ z = 0 ∨ z = 1 := by
@@ -379,7 +379,7 @@ theorem mem_tubeCellArc_union_of_snd_eq_zero {p : (ℝ × ℝ) × ℝ} (hp : p �
     · have h := (hmem (-x) ⟨by linarith, by linarith [hxy.1.1]⟩ (hcase (-x)) hz').2
       rw [neg_neg] at h
       exact Or.inr h
-  · rw [mem_spliceSquareBoundary, mem_spliceSquare] at hxy
+  · rw [mem_spliceSquareBoundary, Set.mem_symmetricUnitSquare] at hxy
     obtain ⟨⟨⟨h1, h2⟩, -⟩, hb⟩ := hxy
     rcases hb with hb | hb | hb | hb
     · have h := (hmem 1 ⟨zero_le_one, le_rfl⟩ (Or.inl rfl) hz).2
@@ -405,7 +405,7 @@ theorem mem_tubeCellArc_union_of_fst_eq_zero {p : (ℝ × ℝ) × ℝ} (hp : p �
       mem_tubeMeridian_iff.mpr ⟨c, z, hc, hz, hcase, ?_⟩⟩ <;>
       simp [fourSpokeModelLeaf]
   rcases hp with ⟨hxy, hz⟩ | ⟨hxy, hz⟩
-  · rw [mem_spliceSquare] at hxy
+  · rw [Set.mem_symmetricUnitSquare] at hxy
     have hz' : z ∈ Icc (0 : ℝ) 1 := by
       rcases hz with h | h <;> simp only [mem_singleton_iff] at h <;> rw [h] <;> norm_num
     have hcase : ∀ c : ℝ, c = 1 ∨ z = 0 ∨ z = 1 := by
@@ -418,7 +418,7 @@ theorem mem_tubeCellArc_union_of_fst_eq_zero {p : (ℝ × ℝ) × ℝ} (hp : p �
     · have h := (hmem (-y) ⟨by linarith, by linarith [hxy.2.1]⟩ (hcase (-y)) hz').2
       rw [neg_neg] at h
       exact Or.inr h
-  · rw [mem_spliceSquareBoundary, mem_spliceSquare] at hxy
+  · rw [mem_spliceSquareBoundary, Set.mem_symmetricUnitSquare] at hxy
     obtain ⟨⟨-, ⟨h1, h2⟩⟩, hb⟩ := hxy
     rcases hb with hb | hb | hb | hb
     · norm_num at hb

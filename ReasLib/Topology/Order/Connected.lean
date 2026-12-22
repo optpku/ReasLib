@@ -30,6 +30,23 @@ never takes the value zero.
 
 public section
 
+/-- Two points in an open order-connected set lie inside a bounded
+open interval contained in that set. -/
+protected lemma IsOpen.Internal.exists_Ioo_cover_pair {S : Set ℝ} (hS : IsOpen S)
+    (hOrd : Set.OrdConnected S) {x y : ℝ} (hx : x ∈ S) (hy : y ∈ S) :
+    ∃ l r, x ∈ Set.Ioo l r ∧ y ∈ Set.Ioo l r ∧ Set.Ioo l r ⊆ S := by
+  -- Choose interior bounds outside the smaller and larger of the two points.
+  have hMin : min x y ∈ S := (min_choice x y).elim (·.symm ▸ hx) (·.symm ▸ hy)
+  have hMax : max x y ∈ S := (max_choice x y).elim (·.symm ▸ hx) (·.symm ▸ hy)
+  obtain ⟨a, _, ha, hsub₁⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hS.mem_nhds hMin)
+  obtain ⟨_, b, hb, hsub₂⟩ := mem_nhds_iff_exists_Ioo_subset.mp (hS.mem_nhds hMax)
+  obtain ⟨l, hal, hl⟩ := exists_between ha.1
+  obtain ⟨r, hr, hrb⟩ := exists_between hb.2
+  refine ⟨l, r, ⟨hl.trans_le (min_le_left _ _), (le_max_left _ _).trans_lt hr⟩,
+    ⟨hl.trans_le (min_le_right _ _), (le_max_right _ _).trans_lt hr⟩, ?_⟩
+  exact Set.Ioo_subset_Icc_self.trans
+    (hOrd.out (hsub₁ ⟨hal, hl.trans ha.2⟩) (hsub₂ ⟨hb.1.trans hr, hrb⟩))
+
 /-- A nonempty subset of the real line is connected exactly when it is order-connected or a singleton. -/
 theorem Real.isConnected_iff_interval_or_singleton {S : Set ℝ} (hS : S.Nonempty) :
     IsConnected S ↔ Set.OrdConnected S ∨ ∃ x : ℝ, S = ({x} : Set ℝ) := by
@@ -64,7 +81,6 @@ theorem Set.OrdConnected.subset_Ici_or_subset_Iic_of_mem_frontier
       (Filter.mem_of_superset (isOpen_Ioo.mem_nhds ⟨hym', hmx⟩) ?_)
     intro z hz
     exact hs.out hy hx ⟨hz.1.le, hz.2.le⟩
-
 
 /-- A continuous function into a linearly ordered space with the order topology
 has constant sign on any preconnected set where it does not vanish. -/

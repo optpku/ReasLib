@@ -24,8 +24,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.PresentationRes
 
 @[expose] public section
 
-set_option backward.privateInPublic true
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Functor
   CategoryTheory.ObjectProperty Opposite
 open scoped Bicategory

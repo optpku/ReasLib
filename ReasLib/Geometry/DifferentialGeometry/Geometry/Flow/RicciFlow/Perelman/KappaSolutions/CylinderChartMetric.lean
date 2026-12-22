@@ -9,7 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Metric
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 
 set_option autoImplicit false
 noncomputable section
@@ -59,7 +59,6 @@ private theorem cylinder_mfderiv_prodMap_space (x : SpatialNeckCylinder)
   rw [mfderiv_prodMap hf mdifferentiableAt_id, mfderiv_id]
   rfl
 
-
 theorem cylinder_trivToE (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt SphereModel p.1).source)
     (v : TangentSpace SpatialNeckCylinderModel x) :
@@ -74,7 +73,6 @@ theorem cylinder_trivToE (p x : SpatialNeckCylinder)
   rw [cylinder_mfderiv_prodMap_space x _ (mdifferentiableAt_extChartAt hx)]
   rw [trivToE, TangentBundle.continuousLinearMapAt_trivializationAt hx]
   rfl
-
 
 theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt SphereModel p.1).source) (v : CylinderModel) :
@@ -97,7 +95,6 @@ theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
   · have hh := congrArg (trivFromE (I := 𝓡 2) p.1 x.1) (congrArg Prod.fst hpair)
     exact (trivFromE_trivToE (I := 𝓡 2) p.1 hsphere w.1).symm.trans hh
   · exact hsecond
-
 
 theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
     (p x : SpatialNeckCylinder) (hx : x.1 ∈ (chartAt SphereModel p.1).source) :
@@ -125,7 +122,6 @@ theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)
       simp only [lineProductMetricForm_apply, chartGramBilin_eq_innerJinv,
         modelInnerAt_apply, chartJinv_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-
 theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
@@ -146,26 +142,6 @@ theorem shrinkingCylinder_chartGramBilin_in_coordinates (s : ℝ) (hs : s < 1)
   rw [hfst] at hform
   exact hform
 
-private theorem chartGramBilin_coordinates_differentiableAt
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M) (p : M) {y : E}
-    (hy : y ∈ interior (extChartAt I p).target) :
-    DifferentiableAt ℝ (fun u => chartGramBilin g p ((extChartAt I p).symm u)) y := by
-  classical
-  let : NormedAddCommGroup (E →L[ℝ] ℝ) := inferInstance
-  let : NormedSpace ℝ (E →L[ℝ] ℝ) := inferInstance
-  let : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-  let : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-  change DifferentiableAt ℝ (fun u =>
-    ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-      chartGramOnE g p i j u • (chartCoordCLM E i).smulRight (chartCoordCLM E j)) y
-  refine DifferentiableAt.fun_sum (fun i _ => ?_)
-  refine DifferentiableAt.fun_sum (fun j _ => ?_)
-  exact (chartGramOnE_differentiableAt_int g p i j hy).smul_const _
-
-
 theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)
     (hy : y ∈ (extChartAt SpatialNeckCylinderModel p).target) :
@@ -180,13 +156,12 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
   have hysphere : y.1 ∈ interior (extChartAt (𝓡 2) p.1).target := by
     rw [(isOpen_extChartAt_target (I := 𝓡 2) p.1).interior_eq]
     exact hyprod.1
-  have hB := chartGramBilin_coordinates_differentiableAt
+  have hB := Internal.chartGramBilin_coordinates_differentiableAt
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 hysphere
   apply (hasFDerivAt_lineProductMetricForm (x := y) hB.hasFDerivAt (2 * (1 - s))).congr_of_eventuallyEq
   filter_upwards [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).mem_nhds hy]
     with u hu
   exact shrinkingCylinder_chartGramBilin_in_coordinates s hs p u hu
-
 
 theorem shrinkingCylinder_chartGramBilin_fderiv (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderModel)

@@ -116,7 +116,7 @@ theorem ContMDiffWithinAt.multilinear_bundle_comp
   let L := ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear
     𝕜 (fun _ : Fin k => F₁) (fun _ : Fin k => F₂) 𝕜
   have h := ((L.contDiff (n := n)).contMDiff.contMDiffAt.comp_contMDiffWithinAt p₀
-    (contMDiffWithinAt_pi_space.mpr hAc)).clm_apply hT.2
+    (contMDiffWithinAt_pi_module_iff.mpr hAc)).clm_apply hT.2
   let e := trivializationAt F₂ V₂ (b p₀)
   have hx : b p₀ ∈ e.baseSet := mem_baseSet_trivializationAt F₂ V₂ (b p₀)
   apply h.congr_of_eventuallyEq

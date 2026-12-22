@@ -9,6 +9,7 @@ module
 
 public import ReasLib.LinearAlgebra.Matrix.PosDef.SpectralForms
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+import all ReasLib.Analysis.MeanInequalities
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -33,23 +34,6 @@ public section
 namespace Matrix.PosDef
 
 open scoped BigOperators
-
-/-- On a positive interval `[lambdaMin, lambdaMax]`, the secant through the endpoint
-values of the reciprocal function bounds that function from above. -/
-private lemma one_div_le_endpoint_secant_of_mem_Icc
-    {lambdaMin lambdaMax μ : ℝ}
-    (hLambdaMinPos : 0 < lambdaMin)
-    (hLambdaOrder : lambdaMin ≤ lambdaMax)
-    (hμ : μ ∈ Set.Icc lambdaMin lambdaMax) :
-    μ⁻¹ ≤ (lambdaMax + lambdaMin - μ) / (lambdaMax * lambdaMin) := by
-  have hμPos : 0 < μ := lt_of_lt_of_le hLambdaMinPos hμ.1
-  have hLambdaMaxPos : 0 < lambdaMax := lt_of_lt_of_le hLambdaMinPos hLambdaOrder
-  have hSquare : 0 ≤ (μ - lambdaMin) * (lambdaMax - μ) :=
-    mul_nonneg (sub_nonneg.mpr hμ.1) (sub_nonneg.mpr hμ.2)
-  -- Clear the positive denominators using the endpoint product.
-  rw [inv_eq_one_div]
-  apply (div_le_div_iff₀ hμPos (mul_pos hLambdaMaxPos hLambdaMinPos)).2
-  nlinarith only [hSquare]
 
 /-- The quadratic `a ↦ a * (lambdaMax + lambdaMin - a)` is bounded above by its
 value at the midpoint of `[lambdaMin, lambdaMax]`. -/
@@ -192,7 +176,7 @@ theorem kantorovichInequality
       ∀ i, (hG.isHermitian.eigenvalues i)⁻¹ ≤
         (lambdaMax + lambdaMin - hG.isHermitian.eigenvalues i) / (lambdaMax * lambdaMin) := by
     intro i
-    exact one_div_le_endpoint_secant_of_mem_Icc hLambdaMinPos hLambdaOrder (hEig_mem i)
+    exact Real.one_div_le_endpoint_secant_of_mem_Icc hLambdaMinPos hLambdaOrder (hEig_mem i)
   have hNumerator :
       ∑ i, (lambdaMax + lambdaMin - hG.isHermitian.eigenvalues i) * ξ i =
         lambdaMax + lambdaMin - a := by

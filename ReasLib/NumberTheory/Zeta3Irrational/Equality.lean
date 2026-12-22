@@ -70,7 +70,7 @@ lemma integral_equality (s t : ℝ) (s0 : 0 < s) (s1 : s < 1) (t0 : 0 < t) (t1 :
     apply IntervalIntegrable.continuousOn_mul (hg := continuousOn_const)
     apply intervalIntegral.intervalIntegrable_inv
     · intros x hx
-      simp only [ge_iff_le, zero_le_one, Set.uIcc_of_le, Set.mem_Icc] at hx
+      simp only [zero_le_one, Set.uIcc_of_le, Set.mem_Icc] at hx
       intro r
       rw [sub_eq_zero] at r
       have ineq3 : (1 - x) * s ≤ 1 * s := by

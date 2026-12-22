@@ -34,7 +34,7 @@ variable {S : Scheme.{u}} (A : GradedQcAlgebra S)
 /-- The ordered product of a finite family of degree-one local sections, formed using the
 homogeneous unit and multiplication. -/
 def iteratedMul (U : (Opens S)ᵒᵖ) :
-    (n : ℕ) → (SymmetricPower.UFin n → (A.degreePiece 1).val.obj U) →
+    (n : ℕ) → (Fin.Lift n → (A.degreePiece 1).val.obj U) →
       (A.degreePiece n).val.obj U
   | 0, _ => A.one U
   | n + 1, x =>

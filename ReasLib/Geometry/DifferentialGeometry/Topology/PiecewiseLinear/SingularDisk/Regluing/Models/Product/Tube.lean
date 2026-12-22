@@ -26,9 +26,9 @@ theorem crossingProductTubeChart_apply (r : ℝ) (hr : r ≠ 0) (p : (ℝ × ℝ
     crossingProductTubeChart r hr p = spliceEmbedding ((r * p.1.1, r * p.1.2), p.2) := rfl
 
 private theorem scale_mem_square {r : ℝ} (hr : 0 ≤ r) (hr1 : r ≤ 1)
-    {p : ℝ × ℝ} (hp : p ∈ spliceSquare) : (r * p.1, r * p.2) ∈ spliceSquare := by
-  rcases mem_spliceSquare.mp hp with ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩
-  rw [mem_spliceSquare]
+    {p : ℝ × ℝ} (hp : p ∈ Set.symmetricUnitSquare) : (r * p.1, r * p.2) ∈ Set.symmetricUnitSquare := by
+  rcases Set.mem_symmetricUnitSquare.mp hp with ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩⟩
+  rw [Set.mem_symmetricUnitSquare]
   dsimp
   constructor <;> constructor <;> nlinarith
 
@@ -46,29 +46,23 @@ theorem crossingProductTubeScale_image_core {r : ℝ} (hr : r ≠ 0) :
     simp [crossingProductTubeScale_apply]
   rw [hfix.image_eq, image_id]
 
-private theorem crossingFigure_mem_iff {p : (ℝ × ℝ) × ℝ} :
-    p ∈ crossingFigure ↔ p ∈ spliceCylinder ∧ (p.1.1 = 0 ∨ p.1.2 = 0) := by
-  simp only [crossingFigure, crossingArcX, crossingArcY, spliceCylinder,
-    mem_prod, mem_union, mem_ofPred_eq]
-  tauto
-
 theorem crossingProductTubeScale_image_crossingFigure {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
     crossingProductTubeScale r hr.ne' '' crossingFigure =
       crossingFigure ∩ crossingProductTubeScale r hr.ne' '' spliceCylinder := by
   apply Subset.antisymm
   · rintro _ ⟨p, hp, rfl⟩
-    rcases crossingFigure_mem_iff.mp hp with ⟨hp, hx | hy⟩
-    · exact ⟨crossingFigure_mem_iff.mpr
+    rcases Internal.mem_crossingFigure_iff.mp hp with ⟨hp, hx | hy⟩
+    · exact ⟨Internal.mem_crossingFigure_iff.mpr
         ⟨crossingProductTubeScale_mapsTo_cylinder hr hr1 hp, Or.inl (by
           change r * p.1.1 = 0
           rw [hx, mul_zero])⟩, p, hp, rfl⟩
-    · exact ⟨crossingFigure_mem_iff.mpr
+    · exact ⟨Internal.mem_crossingFigure_iff.mpr
         ⟨crossingProductTubeScale_mapsTo_cylinder hr hr1 hp, Or.inr (by
           change r * p.1.2 = 0
           rw [hy, mul_zero])⟩, p, hp, rfl⟩
   · rintro q ⟨hq, p, hp, rfl⟩
-    refine ⟨p, crossingFigure_mem_iff.mpr ⟨hp, ?_⟩, rfl⟩
-    rcases (crossingFigure_mem_iff.mp hq).2 with hx | hy
+    refine ⟨p, Internal.mem_crossingFigure_iff.mpr ⟨hp, ?_⟩, rfl⟩
+    rcases (Internal.mem_crossingFigure_iff.mp hq).2 with hx | hy
     · exact Or.inl ((mul_eq_zero.mp hx).resolve_left hr.ne')
     · exact Or.inr ((mul_eq_zero.mp hy).resolve_left hr.ne')
 
@@ -98,7 +92,7 @@ theorem crossSeamTubeCore_crossingProductTubeChart {r : ℝ} (hr : 0 < r) (hr1 :
       have hfig := ((crossingProductTubeScale_image_crossingFigure hr hr1).subset
         ⟨p, hp, rfl⟩).1
       exact ⟨(hbase.image_crossingFigure.subset ⟨_, hfig, rfl⟩).1,
-        p, (crossingFigure_mem_iff.mp hp).1, rfl⟩
+        p, (Internal.mem_crossingFigure_iff.mp hp).1, rfl⟩
     · rintro z ⟨hz, p, hp, rfl⟩
       obtain ⟨q, hq, hqp⟩ := hbase.image_crossingFigure.symm.subset
         ⟨hz, hcyl ⟨p, hp, rfl⟩⟩
@@ -195,11 +189,11 @@ private theorem exists_model_radius_end_buffer {B : Set (EuclideanSpace ℝ (Fin
     (spliceEmbedding.continuous.continuousAt (x := ((0, 0), t))) ε hε
   exact ⟨δ, hδ, fun p hp hpBd => hεsub ⟨hδsub hp, hpBd⟩⟩
 
-private theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
-    (hp : p ∈ spliceSquare) (t : ℝ) :
+protected theorem Internal.scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
+    (hp : p ∈ Set.symmetricUnitSquare) (t : ℝ) :
     dist ((r * p.1, r * p.2), t) ((0, 0), t) ≤ r := by
-  have hx : |p.1| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).1
-  have hy : |p.2| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).2
+  have hx : |p.1| ≤ 1 := abs_le.mpr (Set.mem_symmetricUnitSquare.mp hp).1
+  have hy : |p.2| ≤ 1 := abs_le.mpr (Set.mem_symmetricUnitSquare.mp hp).2
   simp only [Prod.dist_eq, Real.dist_eq, sub_zero, sub_self, abs_zero,
     abs_mul, abs_of_nonneg hr, max_le_iff]
   exact ⟨⟨by nlinarith, by nlinarith⟩, hr⟩
@@ -226,10 +220,10 @@ theorem crossingProductCell_exists_tube_end_buffer {B : Set (EuclideanSpace ℝ 
   · apply hbuf₀ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 0) < δ₀
     rw [ht]
-    exact (scale_dist_core_le hr.le hp.1 0).trans_lt hr₀
+    exact (Internal.scale_dist_core_le hr.le hp.1 0).trans_lt hr₀
   · apply hbuf₁ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 1) < δ₁
     rw [show p.2 = 1 from ht]
-    exact (scale_dist_core_le hr.le hp.1 1).trans_lt hr₁
+    exact (Internal.scale_dist_core_le hr.le hp.1 1).trans_lt hr₁
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -589,7 +589,7 @@ theorem randomEnvironmentWalk_ae_nearestNeighbor
       refine Set.mem_iUnion.2 ⟨X (n + 1) ω, ?_⟩
       have hnot_adj :
           ¬ (X (n + 1) ω = X n ω + 1 ∨ X (n + 1) ω = X n ω - 1) := hω
-      simp [badFiber, hnot_adj, hω]
+      simp [badFiber, hnot_adj]
     · intro hω
       rcases Set.mem_iUnion.1 hω with ⟨y, hy⟩
       rcases Set.mem_iUnion.1 hy with ⟨z, hz⟩

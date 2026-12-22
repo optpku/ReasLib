@@ -35,7 +35,7 @@ private theorem iterated_ds_slice_congr (c : CurveMap M) (g : ℝ → SmoothRiem
     rw [funext ih]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-private theorem iterated_ds_add (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
+protected theorem Internal.iterated_ds_add (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (f h : ℝ → ℝ → ℝ) (t : ℝ) (ht : t ∈ J)
     (hf : ContDiff ℝ ∞ (fun x => f x t)) (hh : ContDiff ℝ ∞ (fun x => h x t))
@@ -164,7 +164,7 @@ private theorem exists_iterated_ds_tensorTangentJet_bound (c : CurveMap M)
     rw [iterated_ds_slice_congr c g
       (h := fun y τ => tensorTangentJet c g A (j + 1) (Fin.cons 0 v) y τ +
         ∑ i, tensorTangentJet c g A j (Function.update v i (v i + 1)) y τ) heq m x]
-    rw [iterated_ds_add c g hc hi _ _ t ht
+    rw [Internal.iterated_ds_add c g hc hi _ _ t ht
       (tensorTangentJet_contDiff c g hc hi A (j + 1) (Fin.cons 0 v) t ht)
       (ContDiff.sum (fun i _ => tensorTangentJet_contDiff c g hc hi A j
         (Function.update v i (v i + 1)) t ht)) m x]

@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 private abbrev SmoothE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev SmoothIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ SmoothE3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [ChartedSpace H M]

@@ -12,24 +12,24 @@ open MeasureTheory
 namespace AlternatingNS
 namespace Profiles
 
-noncomputable def pulse (t : ℝ) : ℝ := deriv clock t
+noncomputable def pulse (t : ℝ) : ℝ := deriv OAI.transitionClock t
 
 lemma pulse_smooth : ContDiff ℝ ∞ pulse := by
-  exact ContDiff.deriv' (by simpa using clock_smooth)
+  exact ContDiff.deriv' (by simpa using OAI.transitionClock.smooth)
 
-lemma clock_hasDeriv (t : ℝ) : HasDerivAt clock (pulse t) t :=
-  (clock_smooth.differentiable (by simp) t).hasDerivAt
+lemma clock_hasDeriv (t : ℝ) : HasDerivAt OAI.transitionClock (pulse t) t :=
+  (OAI.transitionClock.smooth.differentiable (by simp) t).hasDerivAt
 
 lemma pulse_zero_left (t : ℝ) (ht : t ≤ 0) : pulse t = 0 := by
-  have heq : clock =ᶠ[𝓝 t] (fun _ => 0) := by
+  have heq : OAI.transitionClock =ᶠ[𝓝 t] (fun _ => 0) := by
     filter_upwards [Iio_mem_nhds (by linarith : t < (1 : ℝ) / 4)] with u hu
-    exact clock_zero u hu.le
+    exact OAI.transitionClock.zero hu.le
   simpa [pulse] using heq.deriv_eq
 
 lemma pulse_zero_right (t : ℝ) (ht : 1 ≤ t) : pulse t = 0 := by
-  have heq : clock =ᶠ[𝓝 t] (fun _ => 1) := by
+  have heq : OAI.transitionClock =ᶠ[𝓝 t] (fun _ => 1) := by
     filter_upwards [Ioi_mem_nhds (by linarith : (3 : ℝ) / 4 < t)] with u hu
-    exact clock_one u hu.le
+    exact OAI.transitionClock.one hu.le
   simpa [pulse] using heq.deriv_eq
 
 end Profiles
@@ -106,15 +106,15 @@ lemma pulse_slot {A E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 lemma clock_slot {A E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (W : ℕ → A → E) (k : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (k : ℝ) (k + 1)) (x : A) :
-    glue Profiles.clock W t x = (∑ j ∈ Finset.range k, W j x) +
-      Profiles.clock (t - k) • W k x := by
-  rw [eq_sum Profiles.clock (fun u hu => Profiles.clock_zero u (by linarith)) W t x
+    glue OAI.transitionClock W t x = (∑ j ∈ Finset.range k, W j x) +
+      OAI.transitionClock (t - k) • W k x := by
+  rw [eq_sum OAI.transitionClock (fun u hu => OAI.transitionClock.zero (by linarith)) W t x
     (k + 1) (by simpa using ht.2), Finset.sum_range_succ]
   congr 1
   apply Finset.sum_congr rfl
   intro j hj
   have hj' : (j : ℝ) + 1 ≤ k := by exact_mod_cast (Finset.mem_range.1 hj)
-  rw [Profiles.clock_one _ (by linarith [ht.1]), one_smul]
+  rw [OAI.transitionClock.one (by linarith [ht.1]), one_smul]
 
 end TimeGlue
 end AlternatingNS

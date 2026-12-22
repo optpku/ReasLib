@@ -24,6 +24,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import all ReasLib.Topology.Order.LimitAtInfinity
 
 /-!
 # Limits of powers of characteristic functions
@@ -852,16 +853,6 @@ theorem isInfinitelyDivisibleCFP_iff_exists_charFun_pow_tendsto
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- Reindexing a positive-natural sequence along `Nat.succPNat` preserves convergence
-from `atTop` to any target filter. -/
-private theorem tendsto_pnat_atTop_iff_succPNat {β : Type*} [TopologicalSpace β]
-    {f : ℕ+ → β} {l : Filter β} :
-    Tendsto f atTop l ↔ Tendsto (fun n : ℕ ↦ f (Nat.succPNat n)) atTop l := by
-  have hmap := Filter.tendsto_map'_iff
-    (f := f) (g := OrderIso.pnatIsoNat.symm) (x := atTop) (y := l)
-  rw [OrderIso.pnatIsoNat.symm.map_atTop] at hmap
-  simpa only [OrderIso.pnatIsoNat_symm_apply, Function.comp_def] using hmap
-
 /-- A real probability law is infinitely divisible if its characteristic function is
 infinitely divisible in the characteristic-function sense. -/
 private theorem isInfinitelyDivisible_of_charFun_isInfinitelyDivisibleCFP
@@ -884,7 +875,7 @@ private theorem rootCharPow_tendsto_charFun
       Tendsto (fun n : ℕ+ ↦ charFun (ρ n : Measure ℝ) t ^ (n : ℕ)) atTop
         (𝓝 (charFun (μ : Measure ℝ) t)) := by
   intro t
-  rw [tendsto_pnat_atTop_iff_succPNat]
+  rw [Filter.tendsto_pnat_atTop_iff_succPNat]
   have hchar :
       Tendsto (fun n : ℕ ↦ charFun (μs n : Measure ℝ) t) atTop
         (𝓝 (charFun (μ : Measure ℝ) t)) := by

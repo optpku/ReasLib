@@ -37,12 +37,6 @@ variable {R : Type u} [CommRing R]
 variable {A : CochainDGAlgebra.{u, w} R}
 variable {X Z : ModuleCat.{v} R} {Y : ModuleCat.{w} R}
 
-private theorem ulift_cast {α β : Type v} (h : α = β)
-    (h' : ULift.{l} α = ULift.{l} β) (x : α) :
-    cast h' (ULift.up x) = ULift.up (cast h x) := by
-  cases h
-  rfl
-
 private theorem ulift_castLinearMap {X Y Z : ModuleCat.{v} R} (h : Y = Z)
     (h' : (ModuleCat.uliftFunctor.{l} R).obj Y = (ModuleCat.uliftFunctor.{l} R).obj Z)
     (f : X →ₗ[R] Y) (x : ULift.{l} X) :

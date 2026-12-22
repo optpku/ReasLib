@@ -173,7 +173,7 @@ theorem exists_pair_frontier_unbounded_component_three_surfaces
     intro y hy
     by_contra hyTotal
     have hyU : y ∈ U :=
-      (DifferentialGeometry.Topology.closure_connectedComponentIn_inter _ x).subset
+      (_root_.closure_connectedComponentIn_inter _ x).subset
         ⟨hy.1, hyTotal⟩
     exact hy.2 (hUopen.interior_eq.symm ▸ hyU)
   have hfront : frontier U = (M i).space ∪ (M j).space := by
@@ -188,7 +188,7 @@ theorem exists_pair_frontier_unbounded_component_three_surfaces
     have hyk : y ∈ I k :=
       ⟨hak ▸ hya, fun hyB => hyPair (Or.inl (hBS i hyB))⟩
     exact hInotX y hyk
-      ((DifferentialGeometry.Topology.closure_connectedComponentIn_inter _ x).subset
+      ((_root_.closure_connectedComponentIn_inter _ x).subset
         ⟨closure_mono hUX hy.1, hyPair⟩)
   refine ⟨i, j, k, hij, hik, hjk, hfront, ?_⟩
   intro y hy

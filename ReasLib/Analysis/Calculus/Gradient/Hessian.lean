@@ -461,6 +461,7 @@ lemma hessian_hasFDerivAt_of_contDiffAt
     exact hgrad_C2.fderiv_right (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)
   exact (hhessian_C1.differentiableAt one_ne_zero).hasFDerivAt
 
+omit [CompleteSpace E] in
 /-- The affine line `s ↦ x + s • d` has derivative `d`. -/
 private lemma affine_segment_hasDerivAt
     {x d : E} (t : ℝ) :

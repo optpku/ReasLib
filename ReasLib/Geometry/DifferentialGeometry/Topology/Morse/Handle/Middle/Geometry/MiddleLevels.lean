@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 namespace DifferentialGeometry.Topology
 
@@ -768,8 +768,8 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       · intro u hu
         change ModelField.recombineL (D.chart q hq).hk (u, 0) ∈ _
         rw [ModelField.recombineL_apply]
-        exact ⟨ModelField.posPart_recombine _ _ _, by
-          rw [ModelField.negPart_recombine]; exact hu⟩
+        exact ⟨posPart_recombine _ _ _, by
+          rw [negPart_recombine]; exact hu⟩
     · refine gen p hp _ ((ModelField.recombineL (D.chart p hp).hk).comp
         (ContinuousLinearMap.inr ℝ _ _)) ((D.chart p hp).rightModelSphere ε) (f p + ε - c)
         ?_ ?_ ?_
@@ -784,8 +784,8 @@ theorem exists_level_pushOff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       · intro u hu
         change ModelField.recombineL (D.chart p hp).hk (0, u) ∈ _
         rw [ModelField.recombineL_apply]
-        exact ⟨ModelField.negPart_recombine _ _ _, by
-          rw [ModelField.posPart_recombine]; exact hu⟩
+        exact ⟨negPart_recombine _ _ _, by
+          rw [posPart_recombine]; exact hu⟩
   choose Gm Ωm Km hΩm hKm hKΩ hGm hcov1 hcov2 using hex
   let s : Finset Ix := (Finset.univ.filter (fun q : {q // q ∈ crit} => q.1 ∈ L)).disjSum
     (Finset.univ.filter (fun p : {p // p ∈ crit} => p.1 ∈ R))
@@ -1507,7 +1507,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     (hpa : a < f p - max ε ε') (hpc : f p < c)
     (hU : ∀ y, f y ∈ Icc a (f p - ε) → ∀ x hx, y ∉ D.smallBall x hx)
     (hU' : ∀ y, g y ∈ Icc a (g p - ε') → ∀ x hx, y ∉ D'.smallBall x hx)
-    (gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
+    (gD : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk μ)))
       (ULift.down ⁻¹' diskSphere μ) μ) :
     Handle.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D'.leftDiscMap p μ ε' a) gD =
       Handle.discClass (f ⁻¹' Icc a c) (f ⁻¹' {a}) (D.leftDiscMap p μ ε a) gD := by
@@ -1548,7 +1548,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     intro u
     have h := DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
       (D.chart p hp).hk (recombine (D.chart p hp).hk u 0)
-    rw [ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero] at h
+    rw [negPart_recombine, posPart_recombine, norm_zero] at h
     exact (sq_eq_sq₀ (ModelField.morseNorm_nonneg _) (norm_nonneg _)).1 (by rw [h]; ring)
   have hnfgen : ∀ (h : M → ℝ) (e : MorseNormalChart I h p), e.χ = (D.chart p hp).χ →
       e.k = (D.chart p hp).k → ∀ u : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖u‖ ≤ e.R →
@@ -1562,7 +1562,7 @@ theorem discClass_leftDisc_eq_of_rescale {g : M → ℝ} (hf : ContMDiff I 𝓘(
     refine ⟨hsrc _ (by rw [hmn]; exact hu), ?_⟩
     rw [hnorm _ (by rw [hmn]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero]
+      negPart_recombine, posPart_recombine, norm_zero]
     ring
   have hRD : Real.sqrt (2 * ε) ≤ (D.chart p hp).R := by
     have h1 := (D.hrm p hp).2

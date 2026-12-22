@@ -47,7 +47,7 @@ theorem exists_eq_smul_of_linearMap_apply_eq_zero_of_finrank_eq_two {V : Type*}
 
 theorem affineMap_apply_eq_add_linear {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : V →ᵃ[ℝ] ℝ) (x y : V) : A x = A y + A.linear (x - y) := by
-  have h := A.linearMap_vsub x y
+  have h := A.linear_apply_vsub x y
   simp only [vsub_eq_sub] at h
   rw [h]
   ring

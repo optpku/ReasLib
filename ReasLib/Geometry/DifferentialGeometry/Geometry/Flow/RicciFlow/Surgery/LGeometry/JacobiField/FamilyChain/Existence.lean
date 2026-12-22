@@ -18,9 +18,11 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn
-  LWindowChain.exists_partition_of_cover LWindowChain.le_of_mem_stageDomain'
-  LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from
+open private
+  exists_stage_of_le
+  LWindowChain.exists_contMDiff_eqOn
+  LWindowChain.exists_partition_of_cover
+  mem_Ioo_of_mem_stageDomain from
   ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
 universe u
@@ -154,8 +156,8 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
     have x₂ := hxa (k + 1)
     rw [hmin k hk'] at p₁ y₁
     rw [hmin (k + 1) hk] at p₂ x₂
-    refine ⟨LWindowChain.mem_regularizedStage_Ioo' (W k).nonneg ⟨?_, y₁ hcv⟩ hIoo,
-      LWindowChain.mem_regularizedStage_Ioo' (W (k + 1)).nonneg ⟨x₂ hpos, ?_⟩ hIoo⟩
+    refine ⟨Internal.mem_regularizedStage_Ioo (W k).nonneg ⟨?_, y₁ hcv⟩ hIoo,
+      Internal.mem_regularizedStage_Ioo (W (k + 1)).nonneg ⟨x₂ hpos, ?_⟩ hIoo⟩
     · exact (p₁ (left_mem_Icc.2 (hlt k hk').le)).1.trans_lt (hlt k hk')
     · exact (hlt (k + 1) hk).trans_le (p₂ (right_mem_Icc.2 (hlt (k + 1) hk).le)).2
   · intro k hk
@@ -166,6 +168,5 @@ theorem exists_lFamilyChain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
     have h := hbase 0
     rw [h0] at h
     exact h hc0
-
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory

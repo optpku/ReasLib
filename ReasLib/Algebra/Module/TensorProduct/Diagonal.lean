@@ -151,11 +151,11 @@ private theorem diagonalOf_map_one :
   have hP : DistribSMul.toLinearMap A P (MonoidAlgebra.of A G 1) = LinearMap.id := by
     ext p
     change MonoidAlgebra.of A G (1 : G) • p = p
-    simpa only [map_one, one_smul]
+    simp only [map_one, one_smul]
   have hM : DistribSMul.toLinearMap A M (MonoidAlgebra.of Λ G 1) = LinearMap.id := by
     ext m
     change MonoidAlgebra.of Λ G (1 : G) • m = m
-    simpa only [map_one, one_smul]
+    simp only [map_one, one_smul]
   rw [hP, hM, TensorProduct.map_id]
   rfl
 
@@ -174,14 +174,14 @@ private theorem diagonalOf_map_mul (g h : G) :
     ext p
     change MonoidAlgebra.of A G (g * h) • p =
       MonoidAlgebra.of A G g • (MonoidAlgebra.of A G h • p)
-    simpa only [map_mul, mul_smul]
+    simp only [map_mul, mul_smul]
   have hM : DistribSMul.toLinearMap A M (MonoidAlgebra.of Λ G (g * h)) =
       DistribSMul.toLinearMap A M (MonoidAlgebra.of Λ G g) *
         DistribSMul.toLinearMap A M (MonoidAlgebra.of Λ G h) := by
     ext m
     change MonoidAlgebra.of Λ G (g * h) • m =
       MonoidAlgebra.of Λ G g • (MonoidAlgebra.of Λ G h • m)
-    simpa only [map_mul, mul_smul]
+    simp only [map_mul, mul_smul]
   rw [hP, hM, TensorProduct.map_mul]
 
 set_option backward.privateInPublic true in

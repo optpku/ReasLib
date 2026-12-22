@@ -65,10 +65,10 @@ theorem presheafModuleStalk_exact :
     exactFunctor (PresheafOfModules 𝒪.obj) (ModuleCat (p.stalkRing 𝒪))
       (p.presheafModuleStalkFunctor 𝒪) := by
   let U := forget₂ (ModuleCat (p.stalkRing 𝒪)) AddCommGrpCat
-  letI : PreservesFiniteLimits (p.presheafModuleStalkFunctor 𝒪 ⋙ U) :=
+  let : PreservesFiniteLimits (p.presheafModuleStalkFunctor 𝒪 ⋙ U) :=
     inferInstanceAs (PreservesFiniteLimits
       (PresheafOfModules.toPresheaf 𝒪.obj ⋙ p.presheafFiber))
-  letI : PreservesFiniteColimits (p.presheafModuleStalkFunctor 𝒪 ⋙ U) :=
+  let : PreservesFiniteColimits (p.presheafModuleStalkFunctor 𝒪 ⋙ U) :=
     inferInstanceAs (PreservesFiniteColimits
       (PresheafOfModules.toPresheaf 𝒪.obj ⋙ p.presheafFiber))
   exact ⟨preservesFiniteLimits_of_reflects_of_preserves _ U,
@@ -79,9 +79,9 @@ theorem presheafModuleStalk_exact :
 instance sheafModuleStalkFunctor_additive :
     (p.sheafModuleStalkFunctor 𝒪).Additive := by
   let U := forget₂ (ModuleCat (p.stalkRing 𝒪)) AddCommGrpCat
-  letI : (p.presheafFiber (A := AddCommGrpCat.{w})).Additive :=
+  let : (p.presheafFiber (A := AddCommGrpCat.{w})).Additive :=
     Functor.additive_of_preserves_binary_products _
-  letI : (p.sheafModuleStalkFunctor 𝒪 ⋙ U).Additive :=
+  let : (p.sheafModuleStalkFunctor 𝒪 ⋙ U).Additive :=
     inferInstanceAs (SheafOfModules.forget 𝒪 ⋙
       PresheafOfModules.toPresheaf 𝒪.obj ⋙ p.presheafFiber).Additive
   exact Functor.additive_of_comp_faithful _ U
@@ -95,12 +95,12 @@ noncomputable instance sheafModuleStalkFunctorPreservesColimits
   let S := PresheafOfModules.sheafification.{w} (𝟙 𝒪.obj)
   let I := SheafOfModules.forget.{w} 𝒪
   let T := SheafOfModules.toSheaf.{w} 𝒪
-  letI : PreservesColimitsOfSize.{w, w} (S ⋙ T) :=
+  let : PreservesColimitsOfSize.{w, w} (S ⋙ T) :=
     inferInstanceAs (PreservesColimitsOfSize.{w, w}
       (PresheafOfModules.toPresheaf 𝒪.obj ⋙ presheafToSheaf J AddCommGrpCat))
-  letI : PreservesColimitsOfSize.{w, w} T := by
+  let : PreservesColimitsOfSize.{w, w} T := by
     refine ⟨fun {K} _ ↦ ⟨fun {F} ↦ ?_⟩⟩
-    letI : PreservesColimit ((F ⋙ I) ⋙ S) T :=
+    let : PreservesColimit ((F ⋙ I) ⋙ S) T :=
       preservesColimit_of_preserves_colimit_cocone
         (isColimitOfPreserves S (colimit.isColimit (F ⋙ I)))
         (isColimitOfPreserves (S ⋙ T) (colimit.isColimit (F ⋙ I)))
@@ -109,7 +109,7 @@ noncomputable instance sheafModuleStalkFunctorPreservesColimits
         (asIso (PresheafOfModules.sheafificationAdjunction (𝟙 𝒪.obj)).counit)
     exact preservesColimit_of_iso_diagram T e
   let U := forget₂ (ModuleCat (p.stalkRing 𝒪)) AddCommGrpCat
-  letI : PreservesColimits (p.sheafModuleStalkFunctor 𝒪 ⋙ U) :=
+  let : PreservesColimits (p.sheafModuleStalkFunctor 𝒪 ⋙ U) :=
     inferInstanceAs (PreservesColimits (T ⋙ p.sheafFiber))
   exact ⟨fun {_} _ ↦ preservesColimitsOfShape_of_reflects_of_preserves _ U⟩
 
@@ -190,7 +190,7 @@ commutative-ring-valued stalk. -/
 @[stacks 04EQ "commutative stalk-ring comparison"]
 noncomputable abbrev stalkRingEquiv
     (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
-    p.stalkRing (ringSheaf J O) ≃+* p.stalkCommRing O :=
+    p.stalkRing (Sheaf.ringSheafOfComm O) ≃+* p.stalkCommRing O :=
   ((p.presheafFiberCompIso (forget₂ CommRingCat.{w} RingCat.{w})).app
     O.obj).ringCatIsoToRingEquiv
 
@@ -201,7 +201,7 @@ noncomputable abbrev moduleStalkFunctor
     (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
     ringedSiteModuleCategory.{uC, vC, w, w} J O ⥤
       ModuleCat.{w} (p.stalkCommRing O) :=
-  p.sheafModuleStalkFunctor (ringSheaf J O) ⋙
+  p.sheafModuleStalkFunctor (Sheaf.ringSheafOfComm O) ⋙
     ModuleCat.restrictScalars (p.stalkRingEquiv O).symm.toRingHom
 
 /-- The commutative-ring-valued module stalk functor is additive. -/
@@ -218,10 +218,10 @@ instance moduleStalkFunctor_preservesFiniteLimits
     (p : Point.{w} J) (O : Sheaf J CommRingCat.{w}) :
     PreservesFiniteLimits (p.moduleStalkFunctor O) := by
   let U := forget₂ (ModuleCat (p.stalkCommRing O)) AddCommGrpCat
-  letI : PreservesFiniteLimits (p.moduleStalkFunctor O ⋙ U) :=
+  let : PreservesFiniteLimits (p.moduleStalkFunctor O ⋙ U) :=
     inferInstanceAs (PreservesFiniteLimits
-      (SheafOfModules.forget (ringSheaf J O) ⋙
-        PresheafOfModules.toPresheaf (ringSheaf J O).obj ⋙ p.presheafFiber))
+      (SheafOfModules.forget (Sheaf.ringSheafOfComm O) ⋙
+        PresheafOfModules.toPresheaf (Sheaf.ringSheafOfComm O).obj ⋙ p.presheafFiber))
   exact preservesFiniteLimits_of_reflects_of_preserves _ U
 
 /-- The stalk of a module sheaf, retaining its canonical module structure over the
@@ -234,4 +234,3 @@ noncomputable abbrev moduleStalk
   (p.moduleStalkFunctor O).obj M
 
 end CategoryTheory.GrothendieckTopology.Point
-

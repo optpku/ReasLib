@@ -80,7 +80,7 @@ theorem exists_section34_outer_solid_band_filling_of_region
   have hJF := hann.first_subset.trans (subset_union_left.trans hfront.symm.subset)
   have hFS : u '' frontier R.space ⊆ Sp e :=
     (image_mono hclosed.frontier_subset).trans ((hRimage ▸ hR₀S).trans interior_subset)
-  have hgen := hcarry.mono_of_isPathConnected hann.ends_nonempty.1 hJF hFS
+  have hgen := hcarry.mono_of_isPathConnected hann.boundaries_nonempty.1 hJF hFS
     (htor.isPathConnected.image' (hu.continuousOn.mono (hclosed.frontier_subset.trans hRP)))
   rw [← hSimage] at hgen
   have hgenmodel := huS.carriesFundamentalGroupOnto_of_image_of_subset (isPolyhedron_space S).isCompact

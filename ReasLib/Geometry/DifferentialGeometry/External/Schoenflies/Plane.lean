@@ -41,6 +41,8 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 namespace Plane
 
+theorem smul_apply (r : ℝ) (x : Plane) (i : Fin 2) : (r • x) i = r * x i := rfl
+
 /-- Build a point of the plane from its two coordinates. -/
 abbrev mk (x y : ℝ) : Plane := !₂[x, y]
 

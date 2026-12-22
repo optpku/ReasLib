@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinker.Inputs
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticShrinkerBlowdown
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.NullPlaneRank
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
@@ -26,49 +27,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
 
-section BackwardSliceComponents
-
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
-  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
-
-local instance backwardSliceShrinkerReductionTopology : TopologicalSpace F.M := F.topology
-local instance backwardSliceShrinkerReductionCharted : ChartedSpace H F.M := F.charted
-local instance backwardSliceShrinkerReductionSmooth : IsManifold I ∞ F.M := F.smooth
-local instance backwardSliceShrinkerReductionT2 : T2Space F.M := F.t2
-local instance backwardSliceShrinkerReductionSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance backwardSliceShrinkerReductionTangentT2 :
-    T2Space (TangentBundle I F.M) := F.t2TangentBundle
-
-theorem exists_backward_slice_asymptotic_shrinker_of_antitone_compactness_rigidity
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (_hdim : 2 ≤ Module.finrank ℝ E)
-    (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) (_hescape : Tendsto tau atTop atTop)
-    (h : ∃ (q : ℕ → F.M) (p : F.M),
-      AntitoneOn (intrinsicReducedVolume F.S 0 p) (Set.Ioi 0) ∧
-      backwardSliceApproximateMetricCompactness F hF tau htau q ∧
-      backwardSliceLimitGradientShrinker F tau htau q p) :
-    ∃ (q : ℕ → F.M) (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
-      StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (I := I) (backwardSliceSequence F tau htau q) L phi)
-        (C : MetricConvergenceData (I := I) Phi),
-        (∀ k, C.domain k = CanonicalMetricCompactness.canonicalSourceData (I := I) Phi k) ∧
-        (∀ k, (C.domain k).referenceMetric = (C.domain k).limitMetric) ∧
-        MetricComplete (I := I) L ∧
-        (let _ : TopologicalSpace L.M := L.topology
-         let _ : ChartedSpace H L.M := L.charted
-         let _ : IsManifold I ∞ L.M := L.smooth
-         let _ : T2Space L.M := L.t2
-         ConnectedSpace L.M ∧
-         (∃ x : L.M, metricScalarAt (I := I) L.metric x ≠ 0) ∧
-         ∃ f : C^∞⟮I, L.M; ℝ⟯, gradientRicciSoliton (I := I) L.metric f 1) := by
-  obtain ⟨q, p, hmono, hcompact, hrigid⟩ := h
-  exact ⟨q, exists_backward_slice_asymptotic_shrinker_of_blowdownInput F hF tau htau q p
-    hmono hcompact hrigid⟩
-
-end BackwardSliceComponents
-
 section NullPlane
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -76,29 +34,17 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance backwardSliceShrinkerAncientTopology : TopologicalSpace F.M := F.topology
-local instance backwardSliceShrinkerAncientCharted : ChartedSpace H F.M := F.charted
-local instance backwardSliceShrinkerAncientSmooth : IsManifold I ∞ F.M := F.smooth
-local instance backwardSliceShrinkerAncientC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance backwardSliceShrinkerAncientC2 : IsManifold I ((∞ : WithTop ℕ∞) + 1) F.M := by
-  change IsManifold I ∞ F.M
-  infer_instance
-local instance backwardSliceShrinkerAncientT2 : T2Space F.M := F.t2
-local instance backwardSliceShrinkerAncientSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance backwardSliceShrinkerAncientTangentT2 :
-    T2Space (TangentBundle I F.M) := F.t2TangentBundle
-local instance backwardSliceShrinkerAncientInhabited : Inhabited F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.upstreamAncientSplittingInhabited F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.isManifold_infty_add_one_of_smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance backwardSliceShrinkerAncientLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance backwardSliceShrinkerAncientSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 omit [I.Boundaryless] in
 private theorem rmNormSq_eq_zero_of_curvatureOperatorImageAt_finrank_eq_zero

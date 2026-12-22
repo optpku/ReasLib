@@ -139,6 +139,7 @@ theorem sup'_eq_of_mem_activeIndices
   · exact Finset.sup'_le hs (fun j ↦ c j x) (fun j hj ↦ hi.2 j hj)
   · exact Finset.le_sup'_of_le (s := s) (f := fun j ↦ c j x) hi.1 le_rfl
 
+omit [CompleteSpace E] in
 /-- An inactive branch stays strictly below the active-branch
 supremum on a sufficiently small closed ball around `x`, once the active branches are packaged in
 an explicit finset selector `sA`. -/
@@ -271,7 +272,7 @@ private theorem pointwiseMax_eq_activeSup_on_closedBall
         exact ht ⟨j, by simpa [t, Finset.mem_filter] using And.intro hj hj_not_mem_sA⟩
     refine ⟨1, zero_lt_one, ?_⟩
     intro y hy
-    simpa [hsA_eq]
+    simp [hsA_eq]
 
 /-- After rewriting the nearby finite maximum by an explicit
 active selector, the fixed-base quotient is eventually bounded by the selector supremum of the

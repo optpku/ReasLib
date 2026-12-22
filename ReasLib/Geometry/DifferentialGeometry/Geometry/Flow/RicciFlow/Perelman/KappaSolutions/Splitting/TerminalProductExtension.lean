@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Topology
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
@@ -34,24 +35,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance upstreamAncientSplittingTopology : TopologicalSpace F.M := F.topology
-local instance upstreamAncientSplittingCharted : ChartedSpace H F.M := F.charted
-local instance upstreamAncientSplittingSmooth : IsManifold I ∞ F.M := F.smooth
-local instance upstreamAncientSplittingC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance upstreamAncientSplittingT2 : T2Space F.M := F.t2
-local instance upstreamAncientSplittingSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance upstreamAncientSplittingInhabited : Inhabited F.M := ⟨F.basepoint⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance upstreamAncientSplittingLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
 
-local instance upstreamAncientSplittingSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 omit [I.Boundaryless] in
 theorem pointedFlow_metricAlgebraicCurvatureTensorAt_mem_nonnegativeCone
@@ -168,15 +161,12 @@ theorem universalCover_product_inner_at_zero_of_negative_times
   have hcontA : ContinuousWithinAt (fun t : ℝ =>
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
         V W) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.metric_coeff_cont_of_metricFamilySmoothOn
-      (F.S.family.metric) F.isSolution.smoothMetric
-      (UniversalCover.proj (Phi (y, s))) V W
+    have hc := F.isSolution.smoothMetric.coeff_cont (UniversalCover.proj (Phi (y, s))) V W
     simpa only [ancientTimeInterval_carrier, UniversalCover.liftedMetric_inner_eq] using
       hc.continuousWithinAt (by simp)
   have hcontB : ContinuousWithinAt (fun t : ℝ =>
       (G.S.family.metric t).inner y v w + a * c) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.metric_coeff_cont_of_metricFamilySmoothOn
-      (G.S.family.metric) G.isSolution.smoothMetric y v w
+    have hc := G.isSolution.smoothMetric.coeff_cont y v w
     have h1 : ContinuousWithinAt (fun t : ℝ => (G.S.family.metric t).inner y v w)
         (Set.Iic 0) 0 := by
       simpa only [ancientTimeInterval_carrier] using hc.continuousWithinAt (by simp)
@@ -239,7 +229,6 @@ theorem ancient_fixed_universal_cover_product_of_negative_splitting
     rcases lt_or_eq_of_le ht with hlt | rfl
     · exact hprod t hlt
     · exact hprod0
-
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 

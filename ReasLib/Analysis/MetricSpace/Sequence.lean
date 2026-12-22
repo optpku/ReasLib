@@ -253,8 +253,7 @@ lemma isCauchySeqFrom_imp_cauchySeq_tail {X : Type*} [MetricSpace X] (x : ℕ �
 /-- A `CauchySeq` of the shifted tail yields a Cauchy sequence from index `m`. -/
 lemma cauchySeq_tail_imp_isCauchySeqFrom {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) :
     CauchySeq (fun n => x (n + m)) → IsCauchySeqFrom x m := by
-  intro h
-  intro ε hε
+  intro h ε hε
   rcases (Metric.cauchySeq_iff).1 h ε hε with ⟨N0, hN0⟩
   refine ⟨N0 + m, ?_, ?_⟩
   · exact Nat.le_add_left m N0
@@ -473,8 +472,7 @@ theorem isCompleteMetricSpace_iff_completeSpace (X : Type*) [MetricSpace X] :
     refine Metric.complete_of_cauchySeq_tendsto (α := X) ?_
     intro x hx
     exact hX x hx
-  · intro hX
-    intro x hx
+  · intro hX x hx
     exact @cauchySeq_tendsto_of_complete X ℕ _ _ hX x hx
 
 /-- A point approached arbitrarily closely by every tail is adherent to the set of values above the starting index. -/
@@ -1456,4 +1454,3 @@ public theorem mem_closure_iff_metricConvergesTo_seq {X : Type u} [PseudoMetricS
     have hclosed : IsClosed (closure A) := isClosed_closure
     exact
       mem_closed_of_converges (X := X) (E := closure A) hclosed hxclosure hxlim
-

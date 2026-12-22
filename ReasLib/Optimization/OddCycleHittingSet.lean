@@ -160,8 +160,7 @@ theorem existsCutContainingEdgeSetIffFeasibleEdgeSetDiff {V : Type u}
       by_contra hpEven
       have hpOdd : Odd p.length := Nat.not_even_iff_odd.mp hpEven
       have hpLenMap : (p.mapLe hFromLe).length = p.length := by
-        simpa [SimpleGraph.Walk.mapLe] using
-          (SimpleGraph.Walk.length_map (f := SimpleGraph.Hom.ofLE hFromLe) (p := p))
+        simp [SimpleGraph.Walk.mapLe]
       have hpOddMap : Odd (p.mapLe hFromLe).length := by
         rw [hpLenMap]
         exact hpOdd

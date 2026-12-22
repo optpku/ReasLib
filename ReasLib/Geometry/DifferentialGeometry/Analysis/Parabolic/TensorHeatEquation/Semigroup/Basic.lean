@@ -34,20 +34,12 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-abbrev TensorEigenIdx (g : SmoothRiemannianMetric I M) (r s : ℕ) : Type _ :=
-  TensorResolventEigenIndex (I := I) (M := M) g r s
-
-noncomputable abbrev TensorEigenIdx.lambda
-    {g : SmoothRiemannianMetric I M} {r s : ℕ}
-    (i : TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
-  tensorLaplacianEigenvalueOf i.fst.val
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_lambda_nonneg
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i := by
-  exact tensorLaplacianEigenvalueOf_nonneg_of_resolventEigenvalue i.fst.mem_unit_interval
+  exact DifferentialGeometry.Analysis.Laplacian.laplacianEigenvalueOf_nonneg_of_mem_Ioc i.fst.mem_unit_interval
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensor_heat_coeff_mem_unit_interval

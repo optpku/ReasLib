@@ -64,34 +64,6 @@ open ReasLib.Optimization.IntegerProgramming
 
 variable {n : ℕ}
 
-/-- A column-reindexed block
-matrix acts only through its leading coordinates. -/
-private lemma reindexedBlock_mulVec
-    {R ι κ κ₁ κ₂ : Type*}
-    [Fintype κ] [Fintype κ₁] [Finite κ₂] [Semiring R]
-    (e : κ ≃ κ₁ ⊕ κ₂) (M : Matrix ι κ R) (D : Matrix ι κ₁ R)
-    (hblock : Matrix.reindex (Equiv.refl _) e M = Matrix.fromCols D 0)
-    (z : κ → R) :
-    M *ᵥ z = D *ᵥ (fun i ↦ z (e.symm (Sum.inl i))) := by
-  classical
-  -- Pull the vector through the column equivalence and then discard the zero block.
-  -- Local instance justification (proof-local temporary data): the zero tail block is summed only in this proof, and its enumeration does not affect the matrix identity.
-  letI : Fintype κ₂ := Fintype.ofFinite κ₂
-  have hreindex :=
-    Matrix.submatrix_mulVec_equiv M (z ∘ e.symm) (Equiv.refl ι).symm e.symm
-  have hcoordinates : (z ∘ e.symm) ∘ e = z := by
-    funext j
-    exact congrArg z (e.symm_apply_apply j)
-  calc
-    M *ᵥ z = Matrix.reindex (Equiv.refl _) e M *ᵥ (z ∘ e.symm) := by
-      rw [Matrix.reindex_apply, hreindex, Equiv.symm_symm, hcoordinates,
-        Equiv.refl_symm]
-      rfl
-    _ = Matrix.fromCols D 0 *ᵥ (z ∘ e.symm) := by rw [hblock]
-    _ = D *ᵥ (fun i ↦ z (e.symm (Sum.inl i))) := by
-      simp only [Matrix.fromCols_mulVec, Matrix.zero_mulVec, add_zero]
-      rfl
-
 /-- A row of the inverse leading
 block becomes the corresponding coordinate row after undoing a column reindexing. -/
 private lemma inverseRow_vecMul_reindexedBlock
@@ -791,7 +763,8 @@ private lemma rationalPolyhedron_eq_integerHull_of_meetsMinimalFaces
     exact ⟨(mem_recessionCone_iff.mp hz) hx.1 a (Nat.cast_nonneg _),
       integerVectors_add_nat_smul_of_integral hx.2 z a⟩
 
-private theorem integerVectors_eq_castRange :
+/-- The integer lattice in the coordinate space is the range of the componentwise cast. -/
+protected theorem IntegerVectors.Internal.eq_castRange :
     ℤ^n = Set.range (fun z : Fin n → ℤ ↦ Int.cast ∘ z) := by
   ext x
   simp only [mem_integerVectors_iff, Set.mem_range]
@@ -808,7 +781,7 @@ theorem rational_polyhedron_is_integral_iff_minimal_faces_contain_integral_point
     -- Extremality prevents a convex combination of outside generators from entering the face.
     obtain ⟨q, hqF⟩ := hF.nonempty
     have hIntegral' : P = convexHull ℝ (P ∩ ℤ^n) := by
-      simpa only [integerVectors_eq_castRange] using (is_integral_iff.mp hIntegral)
+      simpa only [IntegerVectors.Internal.eq_castRange] using (is_integral_iff.mp hIntegral)
     have hqHull : q ∈ convexHull ℝ (P ∩ ℤ^n) := by
       rw [← hIntegral']
       exact hF.isExtreme.subset hqF
@@ -823,12 +796,12 @@ theorem rational_polyhedron_is_integral_iff_minimal_faces_contain_integral_point
       rw [hP_eq]
       exact convex_primal_feasible_region _ _
     have houtside : q ∈ P \ F :=
-      convexHull_min hgeneratorsOutside (hF.isExtreme.convex_diff hPconvex) hqHull
+      convexHull_min hgeneratorsOutside (hF.isExtreme.convex_sdiff hPconvex) hqHull
     exact houtside.2 hqF
   · intro hfaces
     -- The decomposition inclusion and recession stability identify `P` with its integer hull.
     apply is_integral_iff.mpr
-    simpa only [integerVectors_eq_castRange] using
+    simpa only [IntegerVectors.Internal.eq_castRange] using
       rationalPolyhedron_eq_integerHull_of_meetsMinimalFaces P hP hfaces
 
 /-- A rational polyhedron is integral if and only if every finite maximum of a linear
@@ -842,7 +815,7 @@ theorem rational_polyhedron_is_integral_iff_maxima_attained_by_integral_points
   constructor
   · intro hIntegral c z hz
     have hIntegral' : P = convexHull ℝ (P ∩ ℤ^n) := by
-      simpa only [integerVectors_eq_castRange] using (is_integral_iff.mp hIntegral)
+      simpa only [IntegerVectors.Internal.eq_castRange] using (is_integral_iff.mp hIntegral)
     have hzHull :
         IsGreatest ((c ⬝ᵥ ·) '' convexHull ℝ (P ∩ ℤ^n)) z := by
       rw [← hIntegral']

@@ -166,11 +166,11 @@ theorem fiberSliceEssSurj : (Over.post p : Over x ⥤ Over (p.obj x)).EssSurj wh
 theorem fiberSliceIsEquivalence :
     (Over.post p : Over x ⥤ Over (p.obj x)).IsEquivalence := by
   -- Local instance justification (instance diamond): use the proved Cartesian slice preimages for fullness, not a selected legacy equivalence.
-  letI := (fiberSliceFullyFaithful p x).full
+  let := (fiberSliceFullyFaithful p x).full
   -- Local instance justification (instance diamond): use the proved Cartesian slice preimages for faithfulness, not a selected legacy equivalence.
-  letI := (fiberSliceFullyFaithful p x).faithful
+  let := (fiberSliceFullyFaithful p x).faithful
   -- Local instance justification (instance diamond): the slice preimage used below comes from the given fibredness field and the proved essential-surjectivity certificate.
-  letI := fiberSliceEssSurj p x
+  let := fiberSliceEssSurj p x
   exact { }
 
 end AlgebraicGeometry.GroupoidsOver.Sheafification
@@ -226,7 +226,7 @@ theorem sieve_push_pull {x : E} (R : Sieve (p.obj x)) :
     exact R.downward_closed hg h
   · intro y f hf
     -- Local instance justification (instance diamond): the slice preimage used below comes from the given fibredness field and the proved essential-surjectivity certificate.
-    letI := fiberSliceEssSurj p x
+    let := fiberSliceEssSurj p x
     let F : Over x ⥤ Over (p.obj x) := Over.post p
     let A := F.objPreimage (Over.mk f)
     let e := F.objObjPreimageIso (Over.mk f)
@@ -283,7 +283,7 @@ topology with the corresponding base slice topology. -/
 theorem fiberSliceDense (x : E) : (Over.post p : Over x ⥤ Over (p.obj x)).IsDenseSubsite
     ((p.inheritedTopology J).over x) (J.over (p.obj x)) := by
   -- Local instance justification (instance diamond): select the proved slice equivalence instead of the imported admitted overPost instance.
-  letI := fiberSliceIsEquivalence p x
+  let := fiberSliceIsEquivalence p x
   refine { functorPushforward_mem_iff := ?_ }
   ·
     intro y R
@@ -314,30 +314,30 @@ theorem sectionSmall (P : Cᵒᵖ ⥤ AddCommGrpCat.{u}) (d : D) :
     Small.{u} ((sheafify K (P ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u})).obj
       (op (G.obj d))) := by
   -- Local instance justification (defeq pin): explicitly restrict the forgetful functor from universe u+1 to u-sized filtered diagrams used by this local site.
-  letI : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) :=
+  let : PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} _
   -- Local instance justification (defeq pin): this is the larger-coefficient sheafification on the specific u-small local topology J used by the comparison.
-  letI : HasSheafify J AddCommGrpCat.{u + 1} := inferInstance
+  let : HasSheafify J AddCommGrpCat.{u + 1} := inferInstance
   -- Local instance justification (defeq pin): specialize filtered-colimit preservation to the covering-sieve category of this local object V.
-  letI (V : D) : PreservesColimitsOfShape (J.Cover V)ᵒᵖ (forget AddCommGrpCat.{u + 1}) :=
+  let (V : D) : PreservesColimitsOfShape (J.Cover V)ᵒᵖ (forget AddCommGrpCat.{u + 1}) :=
     inferInstance
   -- Local instance justification (defeq pin): the comparison uses the universe lift on the local cover-indexed colimit, not colimits at arbitrary sizes.
-  letI (V : D) : PreservesColimitsOfShape (J.Cover V)ᵒᵖ
+  let (V : D) : PreservesColimitsOfShape (J.Cover V)ᵒᵖ
       AddCommGrpCat.uliftFunctor.{u + 1, u} := inferInstance
   -- Local instance justification (defeq pin): fix the universe lift on this covering sieve multiequalizer before assembling the sheafification comparison.
-  letI (V : D) (W : J.Cover V) (P : Dᵒᵖ ⥤ AddCommGrpCat.{u}) :
+  let (V : D) (W : J.Cover V) (P : Dᵒᵖ ⥤ AddCommGrpCat.{u}) :
       PreservesLimit (W.index P).multicospan AddCommGrpCat.uliftFunctor.{u + 1, u} := inferInstance
   -- Local instance justification (defeq pin): the forgetful functor needs u-sized limits here while its native coefficient universe is u+1.
-  letI : PreservesLimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) := inferInstance
+  let : PreservesLimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) := inferInstance
   -- Local instance justification (search instability): select the concrete plus-construction comparison directly, avoiding recursive essentially-small-site instance search.
-  letI : J.PreservesSheafification AddCommGrpCat.uliftFunctor.{u + 1, u} :=
+  let : J.PreservesSheafification AddCommGrpCat.uliftFunctor.{u + 1, u} :=
     GrothendieckTopology.instPreservesSheafification J AddCommGrpCat.uliftFunctor.{u + 1, u}
   let e₁ := ((G.pushforwardContinuousSheafificationCompatibility
     AddCommGrpCat.{u + 1} J K).app (P ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}))
   let e₂ := sheafifyComposeIso J AddCommGrpCat.uliftFunctor.{u + 1, u} (G.op ⋙ P)
   let e := ((sheafToPresheaf J AddCommGrpCat.{u + 1}).mapIso e₁).symm ≪≫ e₂
   -- Local instance justification (defeq pin): expose that the compared section is literally a universe lift of a small abelian group.
-  letI : Small.{u} ((sheafify J (G.op ⋙ P) ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}).obj (op d)) :=
+  let : Small.{u} ((sheafify J (G.op ⋙ P) ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u}).obj (op d)) :=
     inferInstanceAs (Small.{u} (ULift.{u + 1} ((sheafify J (G.op ⋙ P)).obj (op d))))
   exact small_of_injective (ConcreteCategory.bijective_of_isIso (e.hom.app (op d))).1
 

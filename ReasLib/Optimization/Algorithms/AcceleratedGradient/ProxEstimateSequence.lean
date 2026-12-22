@@ -51,7 +51,7 @@ by the infimum of the proximal estimate objective on the feasible set. -/
 def ProxEstimateBound {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (Q : Set E) (f d : E → ℝ) (L σ : ℝ) (α : ℕ → ℝ)
     (xSeq : ℕ → Q) (ySeq : ℕ → Q) (k : ℕ) : Prop :=
-  accumulatedWeights α k * f (ySeq k) ≤ proxEstimateValue Q f d L σ α xSeq k
+  Finset.sumThrough α k * f (ySeq k) ≤ proxEstimateValue Q f d L σ α xSeq k
 
 /-- For positive `L` and `σ`, a normalized center of a strongly convex regularizer
 gives a scaled quadratic lower bound with weight `α 0 ∈ (0, 1]`. -/
@@ -191,7 +191,7 @@ theorem proxEstimateBound_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     rfl
   unfold ProxEstimateBound proxEstimateValue
   rw [hobjective, hySeq0]
-  simpa only [accumulatedWeights, Nat.zero_add, Finset.range_one, Finset.sum_singleton] using hgoal
+  simpa only [Finset.sumThrough, Nat.zero_add, Finset.range_one, Finset.sum_singleton] using hgoal
 
 /-- Selects a feasible minimizer of the proximal estimate objective when one exists,
 with `xSeq k` as the fallback when the infimum is unattained. -/
@@ -415,17 +415,17 @@ minimizer when the next iterate uses the same coefficient. -/
 lemma proxEstimate_segment_displacement {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {Q : Set E} (hQ_convex : Convex ℝ Q) {f d : E → ℝ} {L σ : ℝ}
     (α : ℕ → ℝ) (xSeq ySeq : ℕ → Q) (k : ℕ) {x : E} (hx : x ∈ Q)
-    (hτ_nonneg : 0 ≤ α (k + 1) / accumulatedWeights α (k + 1))
-    (hτ_le : α (k + 1) / accumulatedWeights α (k + 1) ≤ 1)
+    (hτ_nonneg : 0 ≤ α (k + 1) / Finset.sumThrough α (k + 1))
+    (hτ_le : α (k + 1) / Finset.sumThrough α (k + 1) ≤ 1)
     (hx_update :
       (xSeq (k + 1) : E) =
-        (α (k + 1) / accumulatedWeights α (k + 1)) • (proxEstimateMinimizer Q f d L σ α xSeq k : E) +
-          (1 - α (k + 1) / accumulatedWeights α (k + 1)) • (ySeq k : E)) :
-    let τ := α (k + 1) / accumulatedWeights α (k + 1)
+        (α (k + 1) / Finset.sumThrough α (k + 1)) • (proxEstimateMinimizer Q f d L σ α xSeq k : E) +
+          (1 - α (k + 1) / Finset.sumThrough α (k + 1)) • (ySeq k : E)) :
+    let τ := α (k + 1) / Finset.sumThrough α (k + 1)
     let y : E := τ • x + (1 - τ) • (ySeq k : E)
     y ∈ Q ∧ y - (xSeq (k + 1) : E) = τ • (x - (proxEstimateMinimizer Q f d L σ α xSeq k : E)) := by
   classical
-  let τ := α (k + 1) / accumulatedWeights α (k + 1)
+  let τ := α (k + 1) / Finset.sumThrough α (k + 1)
   let y : E := τ • x + (1 - τ) • (ySeq k : E)
   have hy_mem : y ∈ Q := by
     have hyk : (ySeq k : E) ∈ Q := (ySeq k).property
@@ -451,26 +451,26 @@ the accumulated-weight pairing and the next-weight pairing reduces to the next w
 times the pairing of the displacement from the estimate minimizer. -/
 lemma proxEstimate_weighted_pairing {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {Q : Set E} {f d : E → ℝ} {L σ : ℝ} (α : ℕ → ℝ)
-    (xSeq ySeq : ℕ → Q) (k : ℕ) (hA_pos : 0 < accumulatedWeights α (k + 1))
+    (xSeq ySeq : ℕ → Q) (k : ℕ) (hA_pos : 0 < Finset.sumThrough α (k + 1))
     (hx_update :
       (xSeq (k + 1) : E) =
-        (α (k + 1) / accumulatedWeights α (k + 1)) • (proxEstimateMinimizer Q f d L σ α xSeq k : E) +
-          (1 - α (k + 1) / accumulatedWeights α (k + 1)) • (ySeq k : E))
+        (α (k + 1) / Finset.sumThrough α (k + 1)) • (proxEstimateMinimizer Q f d L σ α xSeq k : E) +
+          (1 - α (k + 1) / Finset.sumThrough α (k + 1)) • (ySeq k : E))
     (g : Module.Dual ℝ E) (x : E) :
-    accumulatedWeights α k * g ((ySeq k : E) - (xSeq (k + 1) : E)) +
+    Finset.sumThrough α k * g ((ySeq k : E) - (xSeq (k + 1) : E)) +
         α (k + 1) * g (x - (xSeq (k + 1) : E)) =
       α (k + 1) * g (x - (proxEstimateMinimizer Q f d L σ α xSeq k : E)) := by
-  have hsum : accumulatedWeights α (k + 1) = accumulatedWeights α k + α (k + 1) := by
-    rw [accumulatedWeights_apply, accumulatedWeights_apply, Finset.sum_range_succ]
-  have hab : accumulatedWeights α k + α (k + 1) ≠ 0 := by
+  have hsum : Finset.sumThrough α (k + 1) = Finset.sumThrough α k + α (k + 1) :=
+    Finset.sumThrough_succ α k
+  have hab : Finset.sumThrough α k + α (k + 1) ≠ 0 := by
     rw [← hsum]
     exact ne_of_gt hA_pos
   have hxLine : (xSeq (k + 1) : E) =
       AffineMap.lineMap (ySeq k : E) (proxEstimateMinimizer Q f d L σ α xSeq k : E)
-        (α (k + 1) / (accumulatedWeights α k + α (k + 1))) := by
+        (α (k + 1) / (Finset.sumThrough α k + α (k + 1))) := by
     simpa only [← hsum, AffineMap.lineMap_apply_module, add_comm] using hx_update
   rw [hxLine]
-  exact g.weighted_sub_apply_lineMap (accumulatedWeights α k) (α (k + 1)) hab x
+  exact g.weighted_sub_apply_lineMap (Finset.sumThrough α k) (α (k + 1)) hab x
     (ySeq k : E) (proxEstimateMinimizer Q f d L σ α xSeq k : E)
 
 /-- If `L ≥ 0`, `A > 0`, and `τ² ≤ 1 / A`, the coefficient `L / (2 * A)`
@@ -611,7 +611,7 @@ theorem proxEstimateBound_succ {E : Type*} [NormedAddCommGroup E] [NormedSpace �
           L * ‖x - y‖)
     (hconv : StrongConvexOn Q σ d) (hσ : 0 < σ)
     (xSeq ySeq : ℕ → Q) (k : ℕ) (hα_pos : ∀ k, 0 < α k)
-    (hα_sq : ∀ k, (α (k + 1)) ^ 2 ≤ accumulatedWeights α (k + 1))
+    (hα_sq : ∀ k, (α (k + 1)) ^ 2 ≤ Finset.sumThrough α (k + 1))
     (hRk : ProxEstimateBound Q f d L σ α xSeq ySeq k)
     (hzk_min :
       IsMinOn
@@ -624,7 +624,7 @@ theorem proxEstimateBound_succ {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     (hy_update : ySeq (k + 1) = linearizedQuadraticStep Q f L (xSeq (k + 1))) :
     ProxEstimateBound Q f d L σ α xSeq ySeq (k + 1) := by
   classical
-  let A := accumulatedWeights α (k + 1)
+  let A := Finset.sumThrough α (k + 1)
   let τ := weightCoefficient α k
   have hτ_props : 0 < A ∧ 0 ≤ τ ∧ τ ≤ 1 ∧ τ ^ 2 ≤ 1 / A := by
     exact weightCoefficient_bounds α k hα_pos hα_sq
@@ -738,8 +738,8 @@ theorem proxEstimateBound_succ {E : Type*} [NormedAddCommGroup E] [NormedSpace �
         _ ≤ A * f xk1 + (L / 2) * ‖z - zk‖ ^ 2 + α (k + 1) * g (z - zk) := by
           have h := add_le_add_left hcoeff (A * f xk1)
           simpa [add_comm, add_left_comm, add_assoc] using h
-    have hA_old_nonneg : 0 ≤ accumulatedWeights α k := by
-      unfold accumulatedWeights
+    have hA_old_nonneg : 0 ≤ Finset.sumThrough α k := by
+      unfold Finset.sumThrough
       exact Finset.sum_nonneg (fun i _ => le_of_lt (hα_pos i))
     have hsupport :
         f (ySeq k) ≥ f xk1 + g ((ySeq k : E) - xk1) := by
@@ -748,51 +748,51 @@ theorem proxEstimateBound_succ {E : Type*} [NormedAddCommGroup E] [NormedSpace �
       exact
         hf_convex.firstOrder_of_hasFDerivAt (hf_diff (xSeq (k + 1)) hxk1').hasFDerivAt hxk1' hyk'
     have hsupport_scaled :
-        accumulatedWeights α k * (f xk1 + g ((ySeq k : E) - xk1)) ≤
-          accumulatedWeights α k * f (ySeq k) := by
+        Finset.sumThrough α k * (f xk1 + g ((ySeq k : E) - xk1)) ≤
+          Finset.sumThrough α k * f (ySeq k) := by
       exact mul_le_mul_of_nonneg_left hsupport hA_old_nonneg
     have hpsi_linear :
-        accumulatedWeights α k * (f xk1 + g ((ySeq k : E) - xk1)) ≤
+        Finset.sumThrough α k * (f xk1 + g ((ySeq k : E) - xk1)) ≤
           proxEstimateValue Q f d L σ α xSeq k := by
       exact le_trans hsupport_scaled hRk
     have hpsi_plus :
-        accumulatedWeights α k * (f xk1 + g ((ySeq k : E) - xk1)) +
+        Finset.sumThrough α k * (f xk1 + g ((ySeq k : E) - xk1)) +
             α (k + 1) * (f xk1 + g (z - xk1)) ≤
           proxEstimateValue Q f d L σ α xSeq k + α (k + 1) * (f xk1 + g (z - xk1)) := by
       have h := add_le_add_right hpsi_linear (α (k + 1) * (f xk1 + g (z - xk1)))
       simpa [add_comm, add_left_comm, add_assoc] using h
     have hcombine :
-        accumulatedWeights α k * g ((ySeq k : E) - xk1) +
+        Finset.sumThrough α k * g ((ySeq k : E) - xk1) +
             α (k + 1) * g (z - xk1) =
           α (k + 1) * g (z - zk) := by
       have h :=
         proxEstimate_weighted_pairing (α := α) (xSeq := xSeq) (ySeq := ySeq)
           (k := k) (hA_pos := hA_pos) (hx_update := hx_update) g z
       simpa [xk1, zk] using h
-    have hA_sum : A = accumulatedWeights α k + α (k + 1) := by
-      simp [A, accumulatedWeights, Finset.sum_range_succ, add_comm, add_left_comm, add_assoc]
+    have hA_sum : A = Finset.sumThrough α k + α (k + 1) :=
+      Finset.sumThrough_succ α k
     have hpsi_plus' :
         A * f xk1 + α (k + 1) * g (z - zk) ≤
           proxEstimateValue Q f d L σ α xSeq k + α (k + 1) * (f xk1 + g (z - xk1)) := by
       calc
         A * f xk1 + α (k + 1) * g (z - zk) =
-            accumulatedWeights α k * (f xk1 + g ((ySeq k : E) - xk1)) +
+            Finset.sumThrough α k * (f xk1 + g ((ySeq k : E) - xk1)) +
               α (k + 1) * (f xk1 + g (z - xk1)) := by
           calc
             A * f xk1 + α (k + 1) * g (z - zk) =
-                (accumulatedWeights α k + α (k + 1)) * f xk1 + α (k + 1) * g (z - zk) := by
+                (Finset.sumThrough α k + α (k + 1)) * f xk1 + α (k + 1) * g (z - zk) := by
               simp [hA_sum]
             _ =
-                accumulatedWeights α k * f xk1 + α (k + 1) * f xk1 +
+                Finset.sumThrough α k * f xk1 + α (k + 1) * f xk1 +
                   α (k + 1) * g (z - zk) := by
               ring
             _ =
-                accumulatedWeights α k * f xk1 + α (k + 1) * f xk1 +
-                  (accumulatedWeights α k * g ((ySeq k : E) - xk1) +
+                Finset.sumThrough α k * f xk1 + α (k + 1) * f xk1 +
+                  (Finset.sumThrough α k * g ((ySeq k : E) - xk1) +
                     α (k + 1) * g (z - xk1)) := by
               rw [hcombine]
             _ =
-                accumulatedWeights α k * (f xk1 + g ((ySeq k : E) - xk1)) +
+                Finset.sumThrough α k * (f xk1 + g ((ySeq k : E) - xk1)) +
                   α (k + 1) * (f xk1 + g (z - xk1)) := by
               ring
         _ ≤ proxEstimateValue Q f d L σ α xSeq k + α (k + 1) * (f xk1 + g (z - xk1)) := by
@@ -863,7 +863,7 @@ lemma proxEstimateValue_le_scaled_prox_add {E : Type*} [NormedAddCommGroup E] [N
         (proxEstimateObjective Q f d L σ α xSeq k)
         Q (proxEstimateMinimizer Q f d L σ α xSeq k : E)) :
     ∀ xstar ∈ Q,
-      proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + accumulatedWeights α k * f xstar := by
+      proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + Finset.sumThrough α k * f xstar := by
   classical
   intro xstar hxstar
   have hpsi_le :=
@@ -886,10 +886,10 @@ lemma proxEstimateValue_le_scaled_prox_add {E : Type*} [NormedAddCommGroup E] [N
     exact mul_le_mul_of_nonneg_left hsupport hα_nonneg
   have hsum_eq :
       Finset.sum (Finset.range (k + 1)) (fun i => α i * f xstar) =
-        accumulatedWeights α k * f xstar := by
+        Finset.sumThrough α k * f xstar := by
     have hsum :=
       (Finset.sum_mul (s := Finset.range (k + 1)) (f := α) (a := f xstar))
-    simpa [accumulatedWeights, mul_comm, mul_left_comm, mul_assoc] using hsum.symm
+    simpa [Finset.sumThrough, mul_comm, mul_left_comm, mul_assoc] using hsum.symm
   have hpsi_le' :
       proxEstimateValue Q f d L σ α xSeq k ≤
         (L / σ) * d xstar +
@@ -899,7 +899,7 @@ lemma proxEstimateValue_le_scaled_prox_add {E : Type*} [NormedAddCommGroup E] [N
     proxEstimateValue Q f d L σ α xSeq k ≤
         (L / σ) * d xstar +
           Finset.sum (Finset.range (k + 1)) (fun i => α i * f xstar) := hpsi_le'
-    _ = (L / σ) * d xstar + accumulatedWeights α k * f xstar := by
+    _ = (L / σ) * d xstar + Finset.sumThrough α k * f xstar := by
         simp [hsum_eq]
 
 /-- With positive accumulated weight, a proximal estimate bound and an upper bound on the
@@ -908,26 +908,26 @@ accumulated weight. -/
 lemma ProxEstimateBound.gap_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {Q : Set E} {f d : E → ℝ} {L σ : ℝ}
     (α : ℕ → ℝ) (xSeq ySeq : ℕ → Q) (xstar : E) (k : ℕ)
-    (hA_pos : 0 < accumulatedWeights α k)
+    (hA_pos : 0 < Finset.sumThrough α k)
     (hRk : ProxEstimateBound Q f d L σ α xSeq ySeq k)
     (hpsi :
-      proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + accumulatedWeights α k * f xstar) :
-    f (ySeq k) - f xstar ≤ (L / σ) * d xstar / accumulatedWeights α k := by
+      proxEstimateValue Q f d L σ α xSeq k ≤ (L / σ) * d xstar + Finset.sumThrough α k * f xstar) :
+    f (ySeq k) - f xstar ≤ (L / σ) * d xstar / Finset.sumThrough α k := by
   have hcombine :
-      accumulatedWeights α k * f (ySeq k) ≤ (L / σ) * d xstar + accumulatedWeights α k * f xstar := by
+      Finset.sumThrough α k * f (ySeq k) ≤ (L / σ) * d xstar + Finset.sumThrough α k * f xstar := by
     exact le_trans hRk hpsi
   have hgap :
-      accumulatedWeights α k * (f (ySeq k) - f xstar) ≤ (L / σ) * d xstar := by
+      Finset.sumThrough α k * (f (ySeq k) - f xstar) ≤ (L / σ) * d xstar := by
     linarith
   have hgap' :
-      (f (ySeq k) - f xstar) * accumulatedWeights α k ≤ (L / σ) * d xstar := by
+      (f (ySeq k) - f xstar) * Finset.sumThrough α k ≤ (L / σ) * d xstar := by
     simpa [mul_comm, mul_left_comm, mul_assoc] using hgap
-  have hA_ne : accumulatedWeights α k ≠ 0 := ne_of_gt hA_pos
-  have hAinv_pos : 0 < (accumulatedWeights α k)⁻¹ := inv_pos.mpr hA_pos
+  have hA_ne : Finset.sumThrough α k ≠ 0 := ne_of_gt hA_pos
+  have hAinv_pos : 0 < (Finset.sumThrough α k)⁻¹ := inv_pos.mpr hA_pos
   have hgap'' :=
     mul_le_mul_of_nonneg_right hgap' (le_of_lt hAinv_pos)
   have hgap''' :
-      f (ySeq k) - f xstar ≤ (L / σ) * d xstar / accumulatedWeights α k := by
+      f (ySeq k) - f xstar ≤ (L / σ) * d xstar / Finset.sumThrough α k := by
     simpa [div_eq_mul_inv, mul_assoc, hA_ne] using hgap''
   exact hgap'''
 

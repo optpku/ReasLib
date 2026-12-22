@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.ChartFamily
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.TransitionLimits
 
-
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
 
@@ -1647,7 +1646,7 @@ theorem exists_supported_center_map_convergence
               (aInf alpha) (baseIndex inp.decay inp.realizes inp.pack hr))
             z gamma) := by
     intro alpha
-    exact (hlimAll alpha).raw_weightDataOn
+    exact (hlimAll alpha).weightDataOn_of_innerCover
       (Filter.Eventually.of_forall fun k z hz =>
         ((hpatchPhi k).1 alpha).2 hz |>.2)
   have htransAll : ∀ alpha target,

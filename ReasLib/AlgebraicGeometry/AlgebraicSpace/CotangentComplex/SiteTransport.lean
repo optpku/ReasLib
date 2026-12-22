@@ -22,8 +22,6 @@ open HomologicalComplex ComplexShape
 open SheafOfModules.RingedSite
 open scoped Simplicial
 
-set_option backward.privateInPublic true
-
 noncomputable section
 
 universe u

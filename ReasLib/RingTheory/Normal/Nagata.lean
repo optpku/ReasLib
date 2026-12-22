@@ -71,9 +71,9 @@ variable [IsScalarTower R (FractionRing R) L] [FiniteDimensional (FractionRing R
 theorem integralClosure_finite_of_finiteDimensional [hR : IsN2Ring R] :
     Module.Finite R (integralClosure R L) := by
   -- Local instance justification (proof-local temporary data): shrink the extension for N-2.
-  letI : Small.{u} L := Module.Finite.small (FractionRing R) L
+  let : Small.{u} L := Module.Finite.small (FractionRing R) L
   -- Local instance justification (defeq pin): transport the scalar tower through shrinking.
-  letI : IsScalarTower R (FractionRing R) (Shrink.{u} L) :=
+  let : IsScalarTower R (FractionRing R) (Shrink.{u} L) :=
     LinearEquiv.isScalarTower (FractionRing R) (Shrink.linearEquiv R L)
   exact Module.Finite.equiv (Shrink.algEquiv R L).mapIntegralClosure.toLinearEquiv
 
@@ -89,7 +89,7 @@ noncomputable instance (K : Type u) [Field K] : IsN2Ring K where
       let e₁ : FractionRing K ≃+* K := (FractionRing.algEquiv K K).toRingEquiv
       let e₂ : L ≃+* L := RingEquiv.refl _
       -- Local instance justification (proof-local temporary data): expose finite dimensionality.
-      letI : Module.Finite (FractionRing K) L := inferInstance
+      let : Module.Finite (FractionRing K) L := inferInstance
       let f : L ≃ₐ[K] L := AlgEquiv.refl
       have he : RingHom.comp (algebraMap K L) ↑e₁ =
           RingHom.comp ↑e₂ (algebraMap (FractionRing K) L) := by
@@ -97,9 +97,9 @@ noncomputable instance (K : Type u) [Field K] : IsN2Ring K where
         simpa [e₁, e₂] using IsFractionRing.algEquiv_commutes (FractionRing.algEquiv K K) f x
       exact Module.Finite.of_equiv_equiv e₁ e₂ he
     -- Local instance justification (proof-local temporary data): use transported finiteness.
-    letI : Module.Finite K L := hfinL
+    let : Module.Finite K L := hfinL
     -- Local instance justification (search instability): infer integrality from module finiteness.
-    letI : Algebra.IsIntegral K L := inferInstance
+    let : Algebra.IsIntegral K L := inferInstance
     have htop : integralClosure K L = ⊤ := integralClosure_eq_top_iff.2 inferInstance
     let e : integralClosure K L ≃ₐ[K] L :=
       (Subalgebra.equivOfEq (integralClosure K L) ⊤ htop).trans Subalgebra.topEquiv

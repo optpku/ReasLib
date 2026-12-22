@@ -54,8 +54,6 @@ theorem metricRm04_lifted_mem_sectionalNonnegativeCone_iff
   · intro h v w
     exact (h v w).trans_eq (UniversalCover.metricRm_lifted (I := I) g x' v w w v).symm
 
-alias metricAlgebraicCurvatureTensorAt_lifted_mem_operatorNonnegativeCone_iff := _root_.DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.metricAlgebraicCurvatureTensorAt_lifted_mem_curvatureOperatorNonnegativeCone_iff
-
 end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
 
 end

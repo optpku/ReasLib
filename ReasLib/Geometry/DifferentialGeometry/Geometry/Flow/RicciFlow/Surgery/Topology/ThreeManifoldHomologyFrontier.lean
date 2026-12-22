@@ -37,13 +37,14 @@ private theorem eq_or_eq_neg_iff_bijective_zsmul_of_coordinate_one
   constructor
   · rintro (h | h)
     · rw [h]
-      exact (isUnit_apply_iff_bijective_zsmul e g).mp (by rw [hgen]; exact isUnit_one)
+      exact (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt e g).mp
+        (by rw [hgen]; exact isUnit_one)
     · rw [h]
-      exact (isUnit_apply_iff_bijective_zsmul e (-g)).mp
+      exact (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt e (-g)).mp
         (by rw [map_neg, hgen]; exact Int.isUnit_iff.mpr (Or.inr rfl))
   · intro hb
     have hu : IsUnit (e c) :=
-      (isUnit_apply_iff_bijective_zsmul e _).mpr hb
+      (DifferentialGeometry.Algebra.Module.isUnit_iff_bijective_zsmul_of_equivInt e _).mpr hb
     rcases Int.isUnit_iff.mp hu with h | h
     · left
       exact e.injective (by rw [h, hgen])

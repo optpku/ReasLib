@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Topology.Manifold.UnitSpheres
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackLimit.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Harnack.TerminalTrace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Trace.Consequences
@@ -36,18 +37,18 @@ open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 private instance roundSphereShrinkFlowFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-abbrev RoundSphereShrinkSpace := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+open DifferentialGeometry.Topology (SphereThree)
 
-local instance roundSphereShrinkSpaceConnected : ConnectedSpace RoundSphereShrinkSpace := by
+local instance roundSphereShrinkSpaceConnected : ConnectedSpace SphereThree := by
   refine Subtype.connectedSpace
     (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 zero_le_one)
   rw [← Module.finrank_eq_rank]
   simp
 
-abbrev roundSphereShrinkFlowMetric : SmoothRiemannianMetric (𝓡 3) RoundSphereShrinkSpace :=
+abbrev roundSphereShrinkFlowMetric : SmoothRiemannianMetric (𝓡 3) SphereThree :=
   Geometry.roundSphereShrinkerMetric (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide)
 
-abbrev roundSphereShrinkFlowPotential : C^∞⟮𝓡 3, RoundSphereShrinkSpace; ℝ⟯ :=
+abbrev roundSphereShrinkFlowPotential : C^∞⟮𝓡 3, SphereThree; ℝ⟯ :=
   Geometry.roundSphereShrinkerPotential (A := EuclideanSpace ℝ (Fin 4)) (n := 3)
 
 private abbrev roundSphereShrinkFlowComplete :
@@ -69,7 +70,7 @@ theorem roundSphereShrinkFlow_domain :
 
 abbrev roundSphereShrinkFlow :
     PointedFlowData.{0, 0, 0} (I := 𝓡 3) ancientTimeInterval where
-  M := RoundSphereShrinkSpace
+  M := SphereThree
   basepoint := ⟨EuclideanSpace.single 0 1, by simp⟩
   S := Soliton.canonicalSolutionOn roundSphereShrinkFlowMetric roundSphereShrinkFlowPotential 1
     roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton ancientTimeInterval
@@ -81,7 +82,7 @@ theorem roundSphereShrinkFlow_metric_zero :
     roundSphereShrinkFlow.S.base.metric 0 = roundSphereShrinkFlowMetric :=
   Soliton.canonicalSolutionOn_metric_zero _ _ _ _ _ _
 
-theorem roundSphereShrinkFlow_scalar_zero (x : RoundSphereShrinkSpace) :
+theorem roundSphereShrinkFlow_scalar_zero (x : SphereThree) :
     roundSphereShrinkFlow.S.scalar 0 x = (3 / 2 : ℝ) := by
   have h : roundSphereShrinkFlow.S.scalar 0 x =
       metricScalarAt (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric 0) x := rfl
@@ -115,15 +116,15 @@ theorem roundSphereShrinkFlow_rmNormSq_ne_zero :
     change metricScalarAt (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric 0)
       roundSphereShrinkFlow.basepoint = 0
     have hbound := DifferentialGeometry.Geometry.Curvature.scalar_abs_le_rm (I := 𝓡 3)
-      (M := RoundSphereShrinkSpace) (roundSphereShrinkFlow.S.base.metric 0)
+      (M := SphereThree) (roundSphereShrinkFlow.S.base.metric 0)
       roundSphereShrinkFlow.basepoint
     have hrw : Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3)
         (roundSphereShrinkFlow.S.base.metric 0) roundSphereShrinkFlow.basepoint 4
-        (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+        (metricRm04At (I := 𝓡 3) (M := SphereThree)
           (roundSphereShrinkFlow.S.base.metric 0) roundSphereShrinkFlow.basepoint)) = 0 := by
       have hz : Tensor0SBundle.normSq0S (I := 𝓡 3)
           (roundSphereShrinkFlow.S.base.metric 0) roundSphereShrinkFlow.basepoint 4
-          (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+          (metricRm04At (I := 𝓡 3) (M := SphereThree)
             (roundSphereShrinkFlow.S.base.metric 0) roundSphereShrinkFlow.basepoint) = 0 := by
         simpa only [PointedFlowData.rmNormSq, SolutionOn.family_metric, SolutionFamily.rm04,
           metricRm04_apply] using hzero
@@ -156,10 +157,10 @@ private theorem exterior_quad_nonneg {F : Type*} [NormedAddCommGroup F]
   rw [key]
   exact real_inner_self_nonneg
 
-private abbrev roundSphereShrinkUnitMetric : SmoothRiemannianMetric (𝓡 3) RoundSphereShrinkSpace :=
+private abbrev roundSphereShrinkUnitMetric : SmoothRiemannianMetric (𝓡 3) SphereThree :=
   Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 4)) (n := 3)
 
-private theorem roundSphereShrinkUnitMetric_quad_nonneg (y : RoundSphereShrinkSpace) (n : ℕ)
+private theorem roundSphereShrinkUnitMetric_quad_nonneg (y : SphereThree) (n : ℕ)
     (c : Fin n → ℝ) (v w : Fin n → TangentSpace (𝓡 3) y) :
     0 ≤ ∑ i, ∑ j, c i * c j *
       metricRm04StandardAt (I := 𝓡 3) roundSphereShrinkUnitMetric y (v i) (w i) (w j) (v j) := by
@@ -186,9 +187,9 @@ private theorem roundSphereShrinkUnitMetric_quad_nonneg (y : RoundSphereShrinkSp
   exact exterior_quad_nonneg (fun i => Geometry.dIncl (n := 3) y (v i))
     (fun i => Geometry.dIncl (n := 3) y (w i)) c
 
-theorem roundSphereShrinkMetric_curvatureOperatorNonnegative (y : RoundSphereShrinkSpace) :
+theorem roundSphereShrinkMetric_curvatureOperatorNonnegative (y : SphereThree) :
     metricAlgebraicCurvatureTensorAt (I := 𝓡 3) roundSphereShrinkFlowMetric y ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := RoundSphereShrinkSpace) := by
+      algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3) (M := SphereThree) := by
   rw [metricAlgebraicCurvatureTensorAt_mem_curvatureOperatorNonnegativeCone_iff]
   intro n c v w
   have hg : roundSphereShrinkFlowMetric = scaleMetric (I := 𝓡 3)
@@ -236,20 +237,20 @@ theorem roundSphereShrinkFlow_nonnegativeCurvatureOperator (t : ℝ)
     metricAlgebraicCurvatureTensorAt_coe, metricRm04_apply] using hquad
 
 private theorem normSq0S_metricRm04At_scaleMetric (c : ℝ) (hc : 0 < c)
-    (x : RoundSphereShrinkSpace) :
+    (x : SphereThree) :
     Tensor0SBundle.normSq0S (I := 𝓡 3)
         (scaleMetric (I := 𝓡 3) c hc roundSphereShrinkFlowMetric) x 4
-        (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+        (metricRm04At (I := 𝓡 3) (M := SphereThree)
           (scaleMetric (I := 𝓡 3) c hc roundSphereShrinkFlowMetric) x) =
       (c⁻¹) ^ 2 * Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric x 4
-        (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric x) := by
+        (metricRm04At (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric x) := by
   simp only [← metricRm04_apply]
   rw [metricRm_scale, normSq0S_smul, normSq0S_scale]
   field_simp
 
 theorem roundSphereShrinkFlow_curvature_bound :
     ∀ a b : ℝ, Set.Icc a b ⊆ ancientTimeInterval.carrier →
-      ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : RoundSphereShrinkSpace,
+      ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : SphereThree,
         Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric t) x 4
           (roundSphereShrinkFlow.S.base.rm04 t x) ≤ C := by
   intro a b hab
@@ -258,8 +259,8 @@ theorem roundSphereShrinkFlow_curvature_bound :
       have h := hab (Set.mem_Icc.mpr ⟨hle, le_rfl⟩)
       simpa only [ancientTimeInterval_carrier, Set.mem_Iic] using h
     obtain ⟨B, hBpos, hB⟩ := DifferentialGeometry.Geometry.Tensor.exists_pos_bound_norm_on_compact
-      (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
-      (metricRm04 (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric)
+      (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric
+      (metricRm04 (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric)
       (isCompact_univ)
     refine ⟨(1 - 1 * b)⁻¹ ^ 2 * B ^ 2, fun t ht x => ?_⟩
     have htc : t ∈ Soliton.canonicalTimeDomain 1 :=
@@ -278,22 +279,22 @@ theorem roundSphereShrinkFlow_curvature_bound :
       simp only [Soliton.canonicalMetric]
       rw [← hPhi]
     have hboundPhi : Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
-        (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
+        (metricRm04At (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric
           (Phi x)) ≤ B ^ 2 := by
       have hs : Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
-          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := SphereThree)
             roundSphereShrinkFlowMetric (Phi x))) ≤ B := by
         simpa only [metricRm04_apply] using hB (Phi x) (Set.mem_univ (Phi x))
       have hnn : 0 ≤ Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4
-          (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
+          (metricRm04At (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric
             (Phi x)) :=
         normSq0S_nonneg (I := 𝓡 3) roundSphereShrinkFlowMetric (Phi x) 4 _
       have hz : (Real.sqrt (Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
-          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+          (Phi x) 4 (metricRm04At (I := 𝓡 3) (M := SphereThree)
             roundSphereShrinkFlowMetric (Phi x)))) ^ 2 ≤ B ^ 2 := by
         nlinarith [Real.sqrt_nonneg (Tensor0SBundle.normSq0S (I := 𝓡 3)
           roundSphereShrinkFlowMetric (Phi x) 4 (metricRm04At (I := 𝓡 3)
-            (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric (Phi x))), hs, hBpos.le]
+            (M := SphereThree) roundSphereShrinkFlowMetric (Phi x))), hs, hBpos.le]
       rwa [Real.sq_sqrt hnn] at hz
     have hcoef : (1 - 1 * t)⁻¹ ^ 2 ≤ (1 - 1 * b)⁻¹ ^ 2 := by
       have h1 : (1 - 1 * t)⁻¹ ≤ (1 - 1 * b)⁻¹ := by
@@ -306,7 +307,7 @@ theorem roundSphereShrinkFlow_curvature_bound :
       riemannNormSq_cross, normSq0S_metricRm04At_scaleMetric]
     calc (1 - 1 * t)⁻¹ ^ 2 * Tensor0SBundle.normSq0S (I := 𝓡 3) roundSphereShrinkFlowMetric
           (Phi x) 4
-          (metricRm04At (I := 𝓡 3) (M := RoundSphereShrinkSpace) roundSphereShrinkFlowMetric
+          (metricRm04At (I := 𝓡 3) (M := SphereThree) roundSphereShrinkFlowMetric
             (Phi x))
         ≤ (1 - 1 * t)⁻¹ ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_left hboundPhi (sq_nonneg _)
       _ ≤ (1 - 1 * b)⁻¹ ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_right hcoef (sq_nonneg _)
@@ -314,23 +315,23 @@ theorem roundSphereShrinkFlow_curvature_bound :
     exact absurd (le_trans ht.1 ht.2) hle
 
 theorem roundSphereShrinkFlow_traceHarnack (t : ℝ) (ht : t ∈ ancientTimeInterval.carrier)
-    (x : RoundSphereShrinkSpace) (V : TangentSpace (𝓡 3) x) :
+    (x : SphereThree) (V : TangentSpace (𝓡 3) x) :
     0 ≤ derivWithin (fun s : ℝ => roundSphereShrinkFlow.S.scalar s x)
           ancientTimeInterval.carrier t +
       2 * (roundSphereShrinkFlow.S.base.metric t).inner x
         (gradientAt (I := 𝓡 3) (flowG (I := 𝓡 3) roundSphereShrinkFlow.S) t
           (roundSphereShrinkFlow.S.scalar t) x) V +
-      2 * metricRicci (I := 𝓡 3) (M := RoundSphereShrinkSpace)
+      2 * metricRicci (I := 𝓡 3) (M := SphereThree)
         (roundSphereShrinkFlow.S.base.metric t) x (vec2 V V) := by
   have hcomplete : ∀ s ∈ ancientTimeInterval.carrier,
       RiemannianMetricComplete (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric s) :=
     fun s hs => Soliton.canonicalSolutionOn_complete roundSphereShrinkFlowMetric
       roundSphereShrinkFlowPotential 1 roundSphereShrinkFlowComplete roundSphereShrinkFlowSoliton
       ancientTimeInterval roundSphereShrinkFlow_domain hs
-  have hR : ∀ s ∈ ancientTimeInterval.carrier, ∀ y : RoundSphereShrinkSpace,
+  have hR : ∀ s ∈ ancientTimeInterval.carrier, ∀ y : SphereThree,
       metricAlgebraicCurvatureTensorAt (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric s) y ∈
         algebraicCurvatureOperatorNonnegativeCone (I := 𝓡 3)
-          (M := RoundSphereShrinkSpace) := by
+          (M := SphereThree) := by
     intro s hs y
     have hsC : s ∈ Soliton.canonicalTimeDomain 1 := roundSphereShrinkFlow_domain hs
     have hmetric : roundSphereShrinkFlow.S.base.metric s =

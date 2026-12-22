@@ -229,7 +229,7 @@ theorem bcD2_pair_abs_uniform
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem iterated_covgrad_comp_l2_sq
+protected theorem Internal.iterated_covgrad_comp_l2_sq
     (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + l) m
@@ -247,7 +247,7 @@ private theorem iterated_covgrad_comp_l2_sq
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem covgrad_jet_three_le_four
+protected theorem Internal.covgrad_jet_three_le_four
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range 3,
@@ -265,12 +265,12 @@ private theorem covgrad_jet_three_le_four
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 1 S,
     show ‖iteratedCovGrad (I := I) g r (s + 1) 2
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact Internal.iterated_covgrad_comp_l2_sq
           (I := I) (M := M) g r s 1 2 S]
   norm_num
 
@@ -369,7 +369,7 @@ theorem top_ker_grad_h3_uniform
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 3 j DΦ‖ ^ 2) ≤
         (Cjet * y) ^ 2 :=
-    (covgrad_jet_three_le_four
+    (Internal.covgrad_jet_three_le_four
       (I := I) (M := M) g 4 2 Φ).trans hΦjet
   have hjet1 := hjet 1 (by norm_num)
   have hjet2 := hjet 2 (by norm_num)

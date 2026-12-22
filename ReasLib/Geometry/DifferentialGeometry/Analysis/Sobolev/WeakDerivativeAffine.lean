@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
-import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Measure.Affine
+import ReasLib.MeasureTheory.Measure.Haar.Affine
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 import Mathlib.Analysis.Calculus.FDeriv.Affine
 
@@ -54,13 +54,14 @@ theorem weak_divergence_comp_affineEquiv
   calc
     _ = Measure.addHaarScalarFactor (μ.map e) ν •
         ∫ y in Ω, U y * fderiv ℝ ψ y (e.toAffineEquiv.linear v) ∂ν := by
-      rw [← integral_comp_affineEquiv e μ ν Ω]
+      rw [← Measure.setIntegral_preimage_affineEquiv e μ ν Ω]
       simp only [hderiv]
     _ = Measure.addHaarScalarFactor (μ.map e) ν •
         ((∑ i ∈ s, ∫ y in Ω, V i y * fderiv ℝ ψ y (e.toAffineEquiv.linear (w i)) ∂ν) -
           ∫ y in Ω, R y * ψ y ∂ν) := by rw [h]
     _ = _ := by
-      simp only [smul_sub, Finset.smul_sum, ← integral_comp_affineEquiv e μ ν Ω, hderiv, htest]
+      simp only [smul_sub, Finset.smul_sum,
+        ← Measure.setIntegral_preimage_affineEquiv e μ ν Ω, hderiv, htest]
 
 theorem weak_deriv_comp_affineEquiv
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

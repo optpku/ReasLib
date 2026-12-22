@@ -66,7 +66,7 @@ theorem uses_non_euclidean_gradient_stepsize_rule.parameter_pos
     have hnum : 0 < (barL : ℝ) - (Lf : ℝ) / 2 := by
       exact sub_pos.mpr barL.lower_bound
     have hden : 0 < (barL : ℝ) ^ (2 : ℕ) := by
-      simpa [pow_two] using sq_pos_of_pos (PosReal.coe_pos (barL : PosReal))
+      simp [pow_two]
     exact div_pos hnum hden
   · rcases hrest with hB4 | hexact
     · rcases hB4 with ⟨s, γ, η, _, rfl⟩

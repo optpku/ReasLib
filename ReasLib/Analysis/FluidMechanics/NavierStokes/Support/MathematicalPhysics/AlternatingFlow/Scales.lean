@@ -19,6 +19,10 @@ def s (N n : ℕ) : ℕ := (N + 1) * 2 ^ ((n + 3) ^ 2)
 
 noncomputable def ε (b N n : ℕ) : ℝ := ((b : ℝ) ^ s N n)⁻¹
 
+/-- A memory unit viewed as a power of the inverse alphabet size. -/
+lemma ε_eq_inv_pow (b N n : ℕ) : ε b N n = (b : ℝ)⁻¹ ^ s N n :=
+  (inv_pow (b : ℝ) (s N n)).symm
+
 lemma exponent_succ (n : ℕ) : (n + 1 + 3) ^ 2 = (n + 3) ^ 2 + (2 * n + 7) := by
   ring
 
@@ -167,14 +171,17 @@ lemma derivative_cost_bound (b N r n : ℕ) (hb : 2 ≤ b) (hn : r ≤ n) :
   apply (div_le_div_iff₀ (pow_pos hpos _) (pow_pos hpos _)).2
   simpa [pow_add, mul_comm] using h
 
+/-- The material and derivative estimates use the shifts `3` and `1` respectively. -/
+lemma summable_add_weighted_ε (b N J : ℕ) (hb : 2 ≤ b) (a : ℝ) (ha : 0 ≤ a) :
+    Summable (fun n : ℕ => ((n : ℝ) + a) ^ J * ε b N n) :=
+  Summable.of_nonneg_of_le
+    (fun n => mul_nonneg (by positivity) (ε_nonneg b N n (by omega)))
+    (fun n => mul_le_mul_of_nonneg_left (ε_le_geometric b N n hb) (by positivity))
+    (ReasLib.summable_add_pow_mul_geometric a J (r := 1 / 2) (by norm_num))
+
 lemma summable_weighted_ε (b N J : ℕ) (hb : 2 ≤ b) :
     Summable (fun n : ℕ => (1 + (n : ℝ)) ^ J * ε b N n) := by
-  have h₂ : Summable (fun n : ℕ => (1 + (n : ℝ)) ^ J * (1 / 2 : ℝ) ^ n) := by
-    simpa only [add_comm (1 : ℝ)] using
-      ReasLib.summable_add_pow_mul_geometric 1 J (r := 1 / 2) (by norm_num)
-  exact Summable.of_nonneg_of_le
-    (fun n => mul_nonneg (by positivity) (ε_nonneg b N n (by omega)))
-    (fun n => mul_le_mul_of_nonneg_left (ε_le_geometric b N n hb) (by positivity)) h₂
+  simpa only [add_comm (1 : ℝ)] using summable_add_weighted_ε b N J hb 1 zero_le_one
 
 lemma weighted_ε_tendsto_zero (b N J : ℕ) (hb : 2 ≤ b) :
     Filter.Tendsto (fun n : ℕ => (1 + (n : ℝ)) ^ J * ε b N n)

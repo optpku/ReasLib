@@ -41,7 +41,7 @@ def ofSection (f : P →ₐ[R] S) (σ : S → P)
   isScalarTower := by
     -- Local instance justification (noncanonical choice): the source algebra
     -- structure on `S` is determined by the explicit map `f`.
-    letI := f.toAlgebra
+    let := f.toAlgebra
     exact IsScalarTower.of_algebraMap_eq' f.comp_algebraMap.symm
   σ := σ
   algebraMap_σ := σ_spec

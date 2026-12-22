@@ -68,8 +68,8 @@ variable (hOriginal : ∀ i, f i = neckAmbientMap U (d₀ i))
 variable {k' : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R} → ℕ}
 variable (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
 variable (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, normalizedDatum g
-  ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (c * precision b.val.1) (k' b))
-variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+  ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (c * precision b.val.1) (k' b))
+variable (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
 variable (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, (d b).retainedSide = true)
 variable {A D ε : ℝ} {hA : 0 < A} {m : ℕ}
 variable (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
@@ -148,10 +148,10 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
         (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          normalizedDatum g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          normalizedDatum g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
             (c * precision b.val.1) (k' b))
         (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (d b).retainedSide = true)
         (D : ℝ) (m : ℕ) (ε : ℝ)
@@ -162,7 +162,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
       (∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
         cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R) →
       ∀ (Q : ℝ), 0 < Q → (∀ i, metricScalarAt g (x₀ i) = Q) →
-      (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
+      (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) →
       ∀ η : ℝ≥0∞,
       (∀ i, ENNReal.ofReal (8 * Q ^ (-3 / 2 : ℝ)) *
           riemannianVolumeMeasure (𝓡 3) CurvGE3 metric {x | ‖x‖ ≤ transitionEnd} + η ≤
@@ -215,7 +215,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit_threshold (A : ℝ) (hA : 0
         apply ENNReal.tsum_le_tsum
         intro b
         exact hfactory (c * precision b.val.1) (d b).precision_pos (hsmall b) (k' b)
-          g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2)) (d b) D m ε (w b) Q hQ (hlocal b)
+          g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2)) (d b) D m ε (w b) Q hQ (hlocal b)
       _ = _ := e.tsum_eq (fun _ => capConst)
   have houtput := finiteFullPreparedMetric_volume_le I hδ f hf hdisj hs U g R hRet c hc
     x₀ order d₀ hOriginal hrec d hmap hside w
@@ -255,10 +255,10 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
         (hrec : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (c * precision b.val.1)⁻¹ + 1 ≤ (precision b.val.1)⁻¹)
         (d : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          normalizedDatum g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
+          normalizedDatum g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))
             (c * precision b.val.1) (k' b))
         (hmap : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
-          (d b).map = (d₀ b.val.1).recenteringMap (cuttingSign_sq b.val.2) (hrec b))
+          (d b).map = (d₀ b.val.1).recenteringMap (Bool.realSign_sq b.val.2) (hrec b))
         (hside : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R},
           (d b).retainedSide = true)
         (D : ℝ) (m : ℕ) (ε : ℝ)
@@ -269,7 +269,7 @@ theorem exists_finiteFullPreparedMetric_volume_debit (A : ℝ) (hA : 0 < A) :
       (∀ i, cuttingSphereComponent hδ f hf hdisj (i, true) ∈ R ∧
         cuttingSphereComponent hδ f hf hdisj (i, false) ∉ R) →
       ∀ (Q : ℝ), 0 < Q → (∀ i, metricScalarAt g (x₀ i) = Q) →
-      (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))) →
+      (∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, Q / 2 ≤ metricScalarAt g ((d₀ b.val.1).offsetPoint (Bool.realSign_sq b.val.2))) →
       (∀ i, precision i ≤ Real.pi /
         (8 * (riemannianVolumeMeasure (𝓡 3) CurvGE3 metric {x | ‖x‖ ≤ transitionEnd}).toReal + 1)) →
     let : SecondCountableTopology H := I.secondCountableTopology

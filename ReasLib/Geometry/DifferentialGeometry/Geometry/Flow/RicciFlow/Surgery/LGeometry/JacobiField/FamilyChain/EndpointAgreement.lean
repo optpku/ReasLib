@@ -18,9 +18,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc mem_regularizedStage_Ioo LWindow.mem_range_of_mem_Icc from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-
 universe u
 
 variable {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
@@ -42,11 +39,11 @@ theorem historyLCurve_eq_of_family (Z₀ : H.historyLExpDomain hle T w p)
   have hr0 : 0 < r := W.nonneg.trans_lt hrW.1
   obtain ⟨lo'', hi'', hlo'', hhi'', W'', hrW'', -, γ'', hγ'', heq''⟩ :=
     (isHistoryLGeodesicOn_historyLCurve Z₀).2.2.1 r ⟨hr0, hrw⟩
-  have hj'' := LWindow.mem_range_of_mem_Icc W'' hrW'' ht
+  have hj'' := LWindow.Internal.mem_range_of_mem_Icc W'' hrW'' ht
   have hQ : ∀ s ∈ Ioo W''.a W''.b, T - s ^ 2 ∈ Icc (H.time j.val) (H.stageEndTime j.val) →
       H.historyLCurve hle T w p Z₀ ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩ s =
         W''.f ⟨j.val, hj''⟩ (γ'' s) := fun s hs hts =>
-    (heq'' ⟨j.val, hj''⟩ (mem_regularizedStage_Icc W''.nonneg ⟨hs.1.le, hs.2.le⟩ hts)).symm
+    (heq'' ⟨j.val, hj''⟩ (Internal.mem_regularizedStage_Icc W''.nonneg ⟨hs.1.le, hs.2.le⟩ hts)).symm
   have key : ∀ (l : Filter ℝ) [l.NeBot], l ≤ 𝓝 r →
       (∀ᶠ s in l, T - s ^ 2 ∈ Ioo (H.time j.val) (H.stageEndTime j.val)) →
       H.historyLCurve hle T w p Z₀ ⟨j.val, hlo.trans j.property.1, j.property.2.trans hhi⟩ r =
@@ -63,7 +60,7 @@ theorem historyLCurve_eq_of_family (Z₀ : H.historyLExpDomain hle T w p)
       filter_upwards [hl (isOpen_Ioo.mem_nhds hrW''), hl (isOpen_Ioo.mem_nhds hrW),
         hl (hK.mem_nhds hrK), hstage] with s h1 h2 h3 h4
       rw [← hQ s h1 ⟨h4.1.le, h4.2.le⟩]
-      exact hrep j s ⟨h3, mem_regularizedStage_Ioo W.nonneg h2 h4⟩
+      exact hrep j s ⟨h3, Internal.mem_regularizedStage_Ioo W.nonneg h2 h4⟩
     rw [hQ r hrW'' ht]
     exact tendsto_nhds_unique (hc2.congr' hev) hc1
   have hcont : Continuous fun s : ℝ => T - s ^ 2 := by fun_prop

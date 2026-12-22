@@ -47,7 +47,7 @@ abbrev localizedMap (phi : O₁ ⟶ O₂) (U : C) :
 
 /-- The relative-differentials sheaf of the localized ring morphism. -/
 abbrev localized (phi : O₁ ⟶ O₂) (U : C) :
-    SheafOfModules (ringSheaf (J.over U) (O₂.over U)) :=
+    SheafOfModules (CategoryTheory.Sheaf.ringSheafOfComm (J := J.over U) (O₂.over U)) :=
   relativeDifferentials (localizedMap phi U)
 
 end SheafOfModules.RingedSite.RelativeDifferentials

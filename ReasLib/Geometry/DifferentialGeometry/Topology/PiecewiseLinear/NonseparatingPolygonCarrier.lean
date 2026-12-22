@@ -181,7 +181,7 @@ end SolidTorus
 section Prism
 
 open Classical in
-private theorem isPLSphere_prism_frontier :
+theorem isPLSphere_stdSimplex_prism_boundary :
     IsPLSphere 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3) ×ˢ ({0, 1} : Set ℝ) ∪
       stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) := by
   have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
@@ -219,7 +219,7 @@ theorem IsPLSphere.exists_disk_or_annulus_of_subset_prism_lateral
         ψ '' (stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1) ⊆ stdSimplexBoundary 2 ×ˢ Icc (0 : ℝ) 1 ∧
         (∀ x ∈ stdSimplexBoundary 2, ψ (x, 0) = (x, 0)) ∧
         ψ '' (stdSimplexBoundary 2 ×ˢ {1}) = K := by
-  have hSig := isPLSphere_prism_frontier
+  have hSig := isPLSphere_stdSimplex_prism_boundary
   have hΔ : IsPLBall 2 (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := isPLBall_stdSimplex 2
   have hΔpoly : IsPolyhedron (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) := hΔ.isPolyhedron
   let _ : Finite (simplexBoundary (stdVertices 1) (stdVertices_affineIndependent 1)).faces :=

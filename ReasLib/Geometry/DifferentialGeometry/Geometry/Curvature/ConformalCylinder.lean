@@ -23,7 +23,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 local notation "gC" => (roundCylinderMetric (E := E3) (n := 2))
 local notation "gS" => (roundMetric (E := E3) (n := 2))

@@ -90,11 +90,11 @@ theorem Effective.trig {f : A → ℝ} (hf : Effective f) (flag : Bool) :
   have b (a : A) (n : ℕ) : |(q (a,n) : ℝ)| ≤ (M a : ℝ) := by
     have hf0 : |f a| ≤ (q (a,0)).num.natAbs + 1 := by
       have ht := (abs_add_le (f a - q (a,0)) (q (a,0))).trans
-        (add_le_add ((bq a 0).trans (error_le_one 0)) (rat_abs_bound _))
+        (add_le_add ((bq a 0).trans (Real.invSucc_le_one 0)) (Rat.abs_cast_le_natAbs_num _))
       rw [sub_add_cancel] at ht
       linarith
     have ht := (abs_add_le ((q (a,n) : ℝ) - f a) (f a)).trans
-      (add_le_add (by simpa only [abs_sub_comm] using (bq a n).trans (error_le_one n)) hf0)
+      (add_le_add (by simpa only [abs_sub_comm] using (bq a n).trans (Real.invSucc_le_one n)) hf0)
     rw [sub_add_cancel] at ht
     dsimp [M]; push_cast; linarith
   let N (a : A) (n : ℕ) := 2 * M a + 1 + n
@@ -109,7 +109,7 @@ theorem Effective.trig {f : A → ℝ} (hf : Effective f) (flag : Bool) :
         fun_prop)
     (by unfold N; fun_prop) ?_ ?_
   · intro a n
-    have hd : |CertifiedReal.trig flag (f a) - CertifiedReal.trig flag (q (a,n))| ≤ error n := by
+    have hd : |CertifiedReal.trig flag (f a) - CertifiedReal.trig flag (q (a,n))| ≤ Real.invSucc n := by
       cases flag
       · exact (Real.abs_cos_sub_cos_le _ _).trans (bq a n)
       · exact (Real.abs_sin_sub_sin_le _ _).trans (bq a n)
@@ -121,9 +121,10 @@ theorem Effective.trig {f : A → ℝ} (hf : Effective f) (flag : Bool) :
     have hn : Tendsto (fun n => N a n) atTop atTop :=
       tendsto_atTop_mono (fun n : ℕ => show n ≤ N a n by dsimp [N]; omega) tendsto_id
     have ht := (Real.summable_pow_div_factorial (M a : ℝ)).tendsto_atTop_zero.comp hn
+    have hscale : Tendsto Real.invSucc atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
     simpa only [Rat.cast_add, Rat.cast_mul, Rat.cast_ofNat, Rat.cast_pow, Rat.cast_natCast,
       cast_qerror, Rat.cast_div, Function.comp_apply, mul_div_assoc, mul_zero, add_zero] using
-      error_tendsto.add (ht.const_mul 2)
+      hscale.add (ht.const_mul 2)
 
 theorem Effective.sin {f : A → ℝ} (hf : Effective f) : Effective (fun a => Real.sin (f a)) := hf.trig true
 
@@ -160,9 +161,9 @@ def refinePrecision (n : ℕ) : ℕ := (n+1)^3-1
 @[fun_prop] theorem refinePrecision_recursive : Primrec refinePrecision := by
   unfold refinePrecision; fun_prop
 
-theorem error_refine (n : ℕ) : error (refinePrecision n) = error n ^ 3 := by
+theorem error_refine (n : ℕ) : Real.invSucc (refinePrecision n) = Real.invSucc n ^ 3 := by
   have h : 1 ≤ (n+1)^3 := by exact Nat.one_le_pow _ _ (by omega)
-  simp only [error, refinePrecision, Nat.cast_sub h, Nat.cast_pow, Nat.cast_add, Nat.cast_one]
+  simp only [Real.invSucc, refinePrecision, Nat.cast_sub h, Nat.cast_pow, Nat.cast_add, Nat.cast_one]
   rw [sub_add_cancel, one_div_pow]
 
 section Stencils

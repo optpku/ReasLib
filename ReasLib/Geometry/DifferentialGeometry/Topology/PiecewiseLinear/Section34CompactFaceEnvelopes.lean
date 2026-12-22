@@ -7,6 +7,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.Section34CompactVocabulary
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.PLCell.NestedShell
 import ReasLib.Geometry.DifferentialGeometry.Topology.InvarianceOfDomainManifold
+import ReasLib.Data.Finset.RealGaps
 
 open Set Topology Metric
 
@@ -49,13 +50,6 @@ theorem IsPLBall.isPLCellOn_frontier {A : Set (EuclideanSpace ℝ (Fin 3))} (hA 
     (image_id A).symm, ?_⟩
   rw [image_id]
   exact hr.image_stdSimplexBoundary.symm
-
-theorem exists_pos_forall_le_of_finite {ι : Type*} [Finite ι] (d : ι → ℝ) (hd : ∀ i, 0 < d i) :
-    ∃ δ, 0 < δ ∧ ∀ i, δ ≤ d i := by
-  cases isEmpty_or_nonempty ι
-  · exact ⟨1, one_pos, fun i => isEmptyElim i⟩
-  · obtain ⟨i₀, hi₀⟩ := Finite.exists_min d
-    exact ⟨d i₀, hd i₀, hi₀⟩
 
 theorem exists_pos_thickening_inter_thickening_subset {α : Type*} [MetricSpace α]
     [ProperSpace α] {X Y O : Set α} (hX : IsCompact X) (hY : IsCompact Y) (hO : IsOpen O)
@@ -181,7 +175,7 @@ theorem exists_pos_forall_not_isBounded_connectedComponentIn_of_finite {E : Type
   have : Finite Y₀ := hY₀.to_subtype
   choose d hd hdOb using fun y : Y₀ =>
     exists_pos_forall_not_isBounded_connectedComponentIn hcl hb (hy y y.2)
-  obtain ⟨δ, hδ, hδle⟩ := exists_pos_forall_le_of_finite d hd
+  obtain ⟨δ, hδ, hδle⟩ := Real.exists_pos_forall_le_of_finite d hd
   exact ⟨δ, hδ, fun Ob hOb y hyY =>
     hdOb ⟨y, hyY⟩ Ob (hOb.trans (cthickening_mono (hδle ⟨y, hyY⟩) Ob₀))⟩
 
@@ -483,7 +477,7 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
       isOpen_interior (image_convexHull_inter_subset_interior_of_ne hinj hsV hnhds hss)
     exact ⟨δ, hδ, fun _ => hsub⟩
   choose δ₁ hδ₁ hδ₁sub using hpair
-  obtain ⟨d₁, hd₁, hd₁le⟩ := exists_pos_forall_le_of_finite δ₁ hδ₁
+  obtain ⟨d₁, hd₁, hd₁le⟩ := Real.exists_pos_forall_le_of_finite δ₁ hδ₁
   have hOb₀c : ∀ t, IsCompact (section34CompactTetraObstacle
       (section34CompactVertexBallImage src f₁)
       (fun s => h '' convexHull ℝ (s.1 : Set E3)) t) := fun t =>
@@ -502,7 +496,7 @@ theorem exists_compactFaceEnvelopes (hV : IsOpen V) (hCV : C ⊆ V)
       (hOb₀c t).isClosed (hOb₀c t).isBounded (w.1.finite_toSet.image h) (hext t w hinc)
     exact ⟨d, hd, fun _ => hdOb⟩
   choose δ₂ hδ₂ hδ₂sub using hextd
-  obtain ⟨d₂, hd₂, hd₂le⟩ := exists_pos_forall_le_of_finite δ₂ hδ₂
+  obtain ⟨d₂, hd₂, hd₂le⟩ := Real.exists_pos_forall_le_of_finite δ₂ hδ₂
   have hδ : 0 < min d₁ d₂ := lt_min hd₁ hd₂
   refine ⟨fun s => thickening (min d₁ d₂) (h '' convexHull ℝ (s.1 : Set E3)) ∩
     (⋃ (w : Section34CompactVertexIndex K K') (_ : ¬ Section34Incident w.1 s.1),

@@ -5,6 +5,7 @@ Authors: The Tau Ceti contributors
 Source: https://github.com/qinz1yang/differential-geometry
 Upstream project: https://github.com/TauCetiProject/TauCeti
 -/
+import ReasLib.Analysis.Normed.Operator.Rank
 import ReasLib.Geometry.DifferentialGeometry.External.TauCeti.Analysis.Calculus.Sard.EqualDimension
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -17,15 +18,6 @@ open scoped Topology ContDiff
 namespace TauCeti
 
 open Function MeasureTheory MeasureTheory.Measure Set
-
-private theorem finrank_continuousLinearMap_real
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
-    Module.finrank ℝ E = Module.finrank ℝ (E →L[ℝ] ℝ) := by
-  calc
-    Module.finrank ℝ E = Module.finrank ℝ (Module.Dual ℝ E) :=
-      Subspace.dual_finrank_eq.symm
-    _ = Module.finrank ℝ (E →L[ℝ] ℝ) :=
-      (LinearMap.toContinuousLinearMap : (E →ₗ[ℝ] ℝ) ≃ₗ[ℝ] (E →L[ℝ] ℝ)).finrank_eq
 
 /-- **Almost every linear perturbation of a `C²` function is Morse.** For a Haar measure `ν` on
 the continuous dual, for `ν`-almost every functional `a` the function `f - a` has only
@@ -48,7 +40,8 @@ theorem ae_forall_bijective_fderiv_fderiv_sub
   have hdf : DifferentiableOn ℝ (fderiv ℝ f) U :=
     (hf.fderiv_of_isOpen (m := 1) hU (by norm_num)).differentiableOn one_ne_zero
   have hnull : ν (fderiv ℝ f '' {x ∈ U | ¬ Surjective (fderiv ℝ (fderiv ℝ f) x)}) = 0 := by
-    refine addHaar_image_eq_zero_of_not_surjective_fderivWithin ν finrank_continuousLinearMap_real
+    refine addHaar_image_eq_zero_of_not_surjective_fderivWithin ν
+      (ContinuousLinearMap.Internal.finrank_eq_real_dual E)
       (fun y hy => ?_) (fun _ hy => hy.2)
     exact ((hdf y hy.1).differentiableAt (hU.mem_nhds hy.1)).hasFDerivAt.hasFDerivWithinAt
   have hgood : ∀ᵐ a ∂ν,
@@ -71,7 +64,7 @@ theorem ae_forall_bijective_fderiv_fderiv_sub
     rw [heq.fderiv_eq, fderiv_sub_const]
   rw [h2]
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    finrank_continuousLinearMap_real).2 hsurj, hsurj⟩
+    (ContinuousLinearMap.Internal.finrank_eq_real_dual E)).2 hsurj, hsurj⟩
 
 /-- The linear perturbations that make a `C²` function Morse on an open set are dense in the
 continuous dual. No measurable structure appears in the statement: the Haar measure that produces

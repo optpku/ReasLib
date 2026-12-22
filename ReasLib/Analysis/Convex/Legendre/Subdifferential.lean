@@ -302,7 +302,7 @@ theorem subgradient_rightUnique_iff_essentiallySmooth
       obtain ⟨a, rfl⟩ := (dotProductEquiv ℝ (Fin n)).surjective u
       obtain ⟨b, rfl⟩ := (dotProductEquiv ℝ (Fin n)).surjective v
       rw [huniq hx hu, huniq hx hv]
-    · simpa [hs.subgradient_eq_empty_of_not_mem_interior x hx] using hu
+    · simp [hs.subgradient_eq_empty_of_not_mem_interior x hx] at hu
 
 /-- A coordinate selection of supporting slopes of a lower semicontinuous essentially
 smooth function is continuous on the interior of its effective domain. -/
@@ -422,7 +422,7 @@ theorem biUnique_subgradient_iff_legendreTypeOn_interior
       by_contra hn
       have he := hs.subgradient_eq_empty_of_not_mem_interior w
         (by rwa [effectiveDomain_univ_eq_effective_domain])
-      simpa [he] using hw
+      simp [he] at hw
     have hx' := hinter x hx
     have hy' := hinter y hy
     by_contra hne

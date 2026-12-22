@@ -23,9 +23,9 @@ theorem normalized_suspension_step (I : Alternating.MachineInput)
       SpatialExpression.suspensionField (normalizedHamiltonian I hI) y.2) Φ)
     {C D : Configuration (State (freshMachine I.1)) (Alphabet (freshMachine I.1))}
     (hstep : Step (finiteMachine (freshMachine I.1) (freshInput_valid hI).1) C D) :
-    Φ 1 (atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+    Φ 1 (atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
       (point (freshMachine I.1) (freshInput_valid hI).1 C)) 0) =
-      atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+      atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
         (point (freshMachine I.1) (freshInput_valid hI).1 D)) 1 := by
   obtain ⟨b, _, _, hx, he⟩ := step_branch hstep
   have h := normalized_branch_suspension I hI b hx hΦ
@@ -39,7 +39,7 @@ theorem normalized_suspension_step_safe (I : Alternating.MachineInput)
     (hstep : Step (finiteMachine (freshMachine I.1) (freshInput_valid hI).1) C D)
     (hD : recorderHalting (freshMachine I.1) D.control = false)
     (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-    3 / 16 ≤ Φ s (atHeight (shiftPoint (initialShift (freshInput I) (freshInput_valid hI))
+    3 / 16 ≤ Φ s (atHeight (translatedPoint (initialShift (freshInput I) (freshInput_valid hI))
       (point (freshMachine I.1) (freshInput_valid hI).1 C)) 0) 1 := by
   obtain ⟨b, _, ht, hx, _⟩ := step_branch hstep
   have hn : recorderHalting (freshMachine I.1) b.target = false := by rw [ht]; exact hD

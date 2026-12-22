@@ -238,7 +238,7 @@ lemma hasGradientAt_upperHalfPlaneQuadraticOverLinear
         inner ℝ (e.symm (euclideanGradientAt fCoord (e x))) z
       rw [fderiv_apply_eq_dot_euclideanGradientAt]
       rw [show e z = z.ofLp by rfl]
-      simpa [e, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
+      simp [e, EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]
     simpa [Function.comp_def, hmap] using hcomp
   have hgradAt :
       HasGradientAt
@@ -291,7 +291,8 @@ lemma gradientImage_upperHalfPlaneQuadraticOverLinear :
     have hgrad := (hasGradientAt_upperHalfPlaneQuadraticOverLinear hx).gradient
     -- Evaluating the gradient at `(2 ξ₁*, 1)` recovers the prescribed parabola point.
     rw [hgrad]
-    ext i <;> fin_cases i
+    ext i
+    fin_cases i
     · simp [x]
     · have hxStar' : xStar 1 = - (xStar 0) ^ 2 := hxStar
       have hcalc : -((2 * xStar 0) ^ 2 / (4 * (1 : ℝ) ^ 2)) = -(xStar 0) ^ 2 := by
@@ -331,7 +332,7 @@ private lemma exists_boundarySequence_gradient_not_tendsto_atTop :
       rw [tendsto_pi_nhds]
       intro j
       fin_cases j
-      · simpa using h0
+      · simp
       · simpa using h1
     simpa [xSeq, e, Function.comp_def] using e.symm.continuous.continuousAt.tendsto.comp hcoords
   · have hxSeq_tendsto :
@@ -348,7 +349,7 @@ private lemma exists_boundarySequence_gradient_not_tendsto_atTop :
         rw [tendsto_pi_nhds]
         intro j
         fin_cases j
-        · simpa using h0
+        · simp
         · simpa using h1
       simpa [xSeq, e, Function.comp_def] using e.symm.continuous.continuousAt.tendsto.comp hcoords
     have hclosure :
@@ -377,9 +378,10 @@ private lemma exists_boundarySequence_gradient_not_tendsto_atTop :
       have hgrad := (hasGradientAt_upperHalfPlaneQuadraticOverLinear (hxSeq_mem i)).gradient
       have hi_ne : (xSeq i) 1 ≠ 0 := ne_of_gt (hxSeq_mem i)
       rw [hgrad]
-      ext j <;> fin_cases j
+      ext j
+      fin_cases j
       · simp [xSeq, e]
-      · simp [xSeq, e, hi_ne]
+      · simp [xSeq, e]
     -- Along the vertical sequence the gradient vanishes identically, so its norm cannot tend to
     -- `+∞`.
     simpa [hgrad_zero] using

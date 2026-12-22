@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ReasLib, MatDecompFormal, Zichen Wang, Wanli Ma
 Source: https://github.com/wl-ma/MatDecompFormal
 -/
+import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Reductions.HeadSchur
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.LDL.Details
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Components.Properties.Reindex
 import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Framework.DecompositionDriver
@@ -34,82 +35,6 @@ section Presentation
 
 variable {ι R : Type*}
 
-/-- Tail index type for LDL descent: non-head indices of the index type `ι`. -/
-abbrev LDLTailIdx (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι] :=
-  { a : ι // a ≠ headElem (α := ι) }
-
-/-- Reindex `A` by `headTailEquiv` so the head index maps to `Sum.inl ()` and tail to `Sum.inr`. -/
-noncomputable def ldlHeadTailPlain
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*}
-    (A : Matrix ι ι R) : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
-  Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-
-/-- The `(1,1)` block inverse of `A`, i.e., `A[head,head]⁻¹` as a `Unit × Unit` matrix. -/
-noncomputable def ldlHeadInv
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} [Inv R]
-    (A : Matrix ι ι R) : Matrix Unit Unit R :=
-  fun _ _ => (A (headElem (α := ι)) (headElem (α := ι)))⁻¹
-
-/-- The lower off-diagonal factor `L₂₁ = A₂₁ * A₁₁⁻¹` used in the LDL Schur step. -/
-noncomputable def ldlLowerFactor
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} [Ring R] [Inv R]
-    (A : Matrix ι ι R) : Matrix (LDLTailIdx ι) Unit R :=
-  let A' := ldlHeadTailPlain ι A
-  A'.toBlocks₂₁ * ldlHeadInv ι A
-
-/-- The Schur complement of the head block: `A₂₂ - L₂₁ * A₁₂`. This is the subproblem matrix
-passed to the recursive LDL descent. -/
-noncomputable def ldlSchurSlice
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} [Ring R] [Inv R]
-    (A : Matrix ι ι R) : Matrix (LDLTailIdx ι) (LDLTailIdx ι) R :=
-  let A' := ldlHeadTailPlain ι A
-  A'.toBlocks₂₂ - ldlLowerFactor ι A * A'.toBlocks₁₂
-
-/-- The least-index Schur reduction accepts every matrix and reconstructs it from a replacement
-Schur slice by adding back the lower-factor correction in the tail block. -/
-noncomputable def ldlHeadTailReduction
-    (ι : Type*) [Fintype ι] [LinearOrder ι] [Nonempty ι]
-    {R : Type*} [Ring R] [Inv R] :
-    ReductionMethod ι ι (LDLTailIdx ι) (LDLTailIdx ι) R where
-  IsSliceable := fun _ => True
-  slice := fun A _ => ldlSchurSlice ι A
-  reconstruct := fun A _ slice_sol =>
-    let A' := ldlHeadTailPlain ι A
-    let A₁₁ := A'.toBlocks₁₁
-    let A₁₂ := A'.toBlocks₁₂
-    let A₂₁ := A'.toBlocks₂₁
-    let L₂₁ := ldlLowerFactor ι A
-    let A₂₂ := slice_sol + L₂₁ * A₁₂
-    (fromBlocks A₁₁ A₁₂ A₂₁ A₂₂).reindex (headTailEquiv (α := ι)).symm (headTailEquiv (α := ι)).symm
-  reconstruct_slice_eq := by
-    intro A _
-    classical
-    let A' : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
-      Matrix.reindex (headTailEquiv (α := ι)) (headTailEquiv (α := ι)) A
-    let Hinv : Matrix Unit Unit R := ldlHeadInv ι A
-    have h_reconstructed_eq_A' :
-        fromBlocks A'.toBlocks₁₁ A'.toBlocks₁₂ A'.toBlocks₂₁
-          (A'.toBlocks₂₂ - (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ +
-            (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂) = A' := by
-      have h22 :
-          A'.toBlocks₂₂ - (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ +
-              (A'.toBlocks₂₁ * Hinv) * A'.toBlocks₁₂ = A'.toBlocks₂₂ := by
-        abel
-      rw [h22]
-      exact fromBlocks_toBlocks A'
-    change
-      (fromBlocks A'.toBlocks₁₁ A'.toBlocks₁₂ A'.toBlocks₂₁
-        (A'.toBlocks₂₂ - A'.toBlocks₂₁ * Hinv * A'.toBlocks₁₂ +
-          A'.toBlocks₂₁ * Hinv * A'.toBlocks₁₂)).reindex
-          (headTailEquiv (α := ι)).symm (headTailEquiv (α := ι)).symm = A
-    rw [h_reconstructed_eq_A']
-    ext i j
-    simp [A']
-
 /-- The descent predicate for LDL: `LDL_P x` holds when `x.A` being positive definite implies
 it admits an LDL decomposition. -/
 def LDL_P {R : Type*} [Ring R] [PartialOrder R] [StarRing R]
@@ -125,15 +50,15 @@ omit [DecidableEq ι] in
 lemma ldlHeadBlock_posDef
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef) :
-    (ldlHeadTailPlain ι A).toBlocks₁₁.PosDef := by
-  let Aplain := ldlHeadTailPlain ι A
+    (headTailMatrix ι A).toBlocks₁₁.PosDef := by
+  let Aplain := headTailMatrix ι A
   have hhead : 0 < A (headElem (α := ι)) (headElem (α := ι)) := hPos.diag_pos
   have hdiag :
       Aplain.toBlocks₁₁ = diagonal (fun _ : Unit => A (headElem (α := ι)) (headElem (α := ι))) := by
     ext i j
     cases i
     cases j
-    simp [Aplain, ldlHeadTailPlain, Matrix.toBlocks₁₁, Matrix.reindex_apply]
+    simp [Aplain, headTailMatrix, Matrix.toBlocks₁₁, Matrix.reindex_apply]
   rw [hdiag]
   exact Matrix.PosDef.diagonal (fun _ => by simpa using hhead)
 
@@ -143,13 +68,13 @@ the singleton head block. -/
 lemma ldlHeadInv_eq_inv
     {R : Type*} [Field R]
     (A : Matrix ι ι R) :
-    ldlHeadInv ι A = (ldlHeadTailPlain ι A).toBlocks₁₁⁻¹ := by
-  let A11 := (ldlHeadTailPlain ι A).toBlocks₁₁
+    headPivotInv ι A = (headTailMatrix ι A).toBlocks₁₁⁻¹ := by
+  let A11 := (headTailMatrix ι A).toBlocks₁₁
   rw [Matrix.inv_subsingleton A11]
   ext i j
   cases i
   cases j
-  simp [A11, ldlHeadInv, ldlHeadTailPlain, Matrix.toBlocks₁₁, Matrix.reindex_apply,
+  simp [A11, headPivotInv, headTailMatrix, Matrix.toBlocks₁₁, Matrix.reindex_apply,
     Ring.inverse_eq_inv]
 
 omit [DecidableEq ι] in
@@ -157,13 +82,13 @@ private lemma ldlHeadTailPlain_fromBlocks
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R)
     (hHermA : A.IsHermitian) :
-    let Aplain := ldlHeadTailPlain ι A
+    let Aplain := headTailMatrix ι A
     fromBlocks Aplain.toBlocks₁₁ Aplain.toBlocks₁₂ Aplain.toBlocks₁₂ᵀ
       Aplain.toBlocks₂₂ = Aplain := by
   classical
   intro Aplain
   have hHerm : Aplain.IsHermitian := by
-    simpa [Aplain, ldlHeadTailPlain] using
+    simpa [Aplain, headTailMatrix] using
       hHermA.submatrix ((headTailEquiv (α := ι)).symm)
   have h21 : Aplain.toBlocks₂₁ = Aplain.toBlocks₁₂ᵀ := by
     ext i j
@@ -179,17 +104,17 @@ omit [DecidableEq ι] in
 private lemma ldlSchurSlice_posSemidef
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef) :
-    (ldlSchurSlice ι A).PosSemidef := by
+    (headSchurSlice ι A).PosSemidef := by
   classical
-  let Aplain : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
-    ldlHeadTailPlain ι A
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
+    headTailMatrix ι A
   let A11 : Matrix Unit Unit R := Aplain.toBlocks₁₁
-  let B : Matrix Unit (LDLTailIdx ι) R := Aplain.toBlocks₁₂
-  let D : Matrix (LDLTailIdx ι) (LDLTailIdx ι) R := Aplain.toBlocks₂₂
+  let B : Matrix Unit (TailIdx ι) R := Aplain.toBlocks₁₂
+  let D : Matrix (TailIdx ι) (TailIdx ι) R := Aplain.toBlocks₂₂
   have hAplainPos : Aplain.PosDef := hPos.submatrix (headTailEquiv (α := ι)).symm.injective
   have hA11Pos : A11.PosDef := ldlHeadBlock_posDef A hPos
   let pivotInv : Invertible A11 := hA11Pos.isUnit.invertible
-  have hInv : ldlHeadInv ι A = A11⁻¹ := by
+  have hInv : headPivotInv ι A = A11⁻¹ := by
     simpa [A11, Aplain] using ldlHeadInv_eq_inv A
   have hFrom : fromBlocks A11 B Bᴴ D = Aplain := by
     simpa [A11, B, D, Aplain, Matrix.conjTranspose_eq_transpose_of_trivial] using
@@ -206,24 +131,24 @@ private lemma ldlSchurSlice_posSemidef
     (@Matrix.PosDef.fromBlocks₁₁ _ _ _ inferInstance inferInstance inferInstance
       inferInstance inferInstance inferInstance inferInstance A11 B D hA11Pos pivotInv).1 hFull
   rw [← h21] at hSchur
-  simpa [ldlSchurSlice, ldlLowerFactor, ldlHeadTailPlain, Aplain, A11, B, D, hInv,
+  simpa [headSchurSlice, headLowerFactor, headTailMatrix, Aplain, A11, B, D, hInv,
     Matrix.conjTranspose_eq_transpose_of_trivial, mul_assoc] using hSchur
 
 private lemma ldlSchurSlice_dotProduct_pos
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef)
-    {y : LDLTailIdx ι → R} (hy : y ≠ 0) :
-    0 < star y ⬝ᵥ (ldlSchurSlice ι A *ᵥ y) := by
+    {y : TailIdx ι → R} (hy : y ≠ 0) :
+    0 < star y ⬝ᵥ (headSchurSlice ι A *ᵥ y) := by
   classical
-  let Aplain : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
-    ldlHeadTailPlain ι A
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
+    headTailMatrix ι A
   let A11 : Matrix Unit Unit R := Aplain.toBlocks₁₁
-  let B : Matrix Unit (LDLTailIdx ι) R := Aplain.toBlocks₁₂
-  let D : Matrix (LDLTailIdx ι) (LDLTailIdx ι) R := Aplain.toBlocks₂₂
+  let B : Matrix Unit (TailIdx ι) R := Aplain.toBlocks₁₂
+  let D : Matrix (TailIdx ι) (TailIdx ι) R := Aplain.toBlocks₂₂
   have hAplainPos : Aplain.PosDef := hPos.submatrix (headTailEquiv (α := ι)).symm.injective
   have hA11Pos : A11.PosDef := ldlHeadBlock_posDef A hPos
   let pivotInv : Invertible A11 := hA11Pos.isUnit.invertible
-  have hInv : ldlHeadInv ι A = A11⁻¹ := by
+  have hInv : headPivotInv ι A = A11⁻¹ := by
     simpa [A11, Aplain] using ldlHeadInv_eq_inv A
   have hFrom : fromBlocks A11 B Bᴴ D = Aplain := by
     simpa [A11, B, D, Aplain, Matrix.conjTranspose_eq_transpose_of_trivial] using
@@ -255,9 +180,9 @@ private lemma ldlSchurSlice_dotProduct_pos
     cases u
     simp [x]
   rw [hxzero, dotProduct_zero, zero_add, ← dotProduct_mulVec] at hquad
-  have hslice : ldlSchurSlice ι A = D - Bᴴ * A11⁻¹ * B := by
-    rw [show ldlSchurSlice ι A = D - Aplain.toBlocks₂₁ * A11⁻¹ * B by
-      simp [ldlSchurSlice, ldlLowerFactor, ldlHeadTailPlain,
+  have hslice : headSchurSlice ι A = D - Bᴴ * A11⁻¹ * B := by
+    rw [show headSchurSlice ι A = D - Aplain.toBlocks₂₁ * A11⁻¹ * B by
+      simp [headSchurSlice, headLowerFactor, headTailMatrix,
         Aplain, A11, B, D, hInv]]
     rw [h21]
   simpa [dotProduct_mulVec, hslice] using hquad
@@ -268,7 +193,7 @@ an `RCLike` field with trivial star. -/
 lemma ldlSchurSlice_posDef
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef) :
-    (ldlSchurSlice ι A).PosDef := by
+    (headSchurSlice ι A).PosDef := by
   apply Matrix.PosDef.of_dotProduct_mulVec_pos (ldlSchurSlice_posSemidef A hPos).1
   intro y hy
   exact ldlSchurSlice_dotProduct_pos A hPos hy
@@ -279,19 +204,19 @@ recovers the lower off-diagonal block. -/
 lemma ldlLowerFactor_mul_headBlock
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef) :
-    let Aplain := ldlHeadTailPlain ι A
+    let Aplain := headTailMatrix ι A
     let A11 : Matrix Unit Unit R := Aplain.toBlocks₁₁
-    ldlLowerFactor ι A * A11 = Aplain.toBlocks₂₁ := by
+    headLowerFactor ι A * A11 = Aplain.toBlocks₂₁ := by
   classical
   intro Aplain A11
-  have hInv : ldlHeadInv ι A = A11⁻¹ := by
+  have hInv : headPivotInv ι A = A11⁻¹ := by
     simpa [A11, Aplain] using ldlHeadInv_eq_inv A
   have hA11EntryPos : 0 < A11 () () := by
     simpa [A11] using (ldlHeadBlock_posDef A hPos).diag_pos
   have hA11EntryNe : A11 () () ≠ 0 := ne_of_gt hA11EntryPos
   ext i j
   cases j
-  simp [ldlLowerFactor, ldlHeadTailPlain, Aplain, A11, hInv, Matrix.mul_apply]
+  simp [headLowerFactor, headTailMatrix, Aplain, A11, hInv, Matrix.mul_apply]
   rw [mul_assoc]
   have hcancel : (A11 () ())⁻¹ * A11 () () = 1 := inv_mul_cancel₀ hA11EntryNe
   have hcancel' :
@@ -311,9 +236,9 @@ omit [DecidableEq ι] in
 private lemma ldlHeadBlock_mul_lowerFactorTranspose
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R) (hPos : A.PosDef) :
-    let Aplain := ldlHeadTailPlain ι A
+    let Aplain := headTailMatrix ι A
     let A11 : Matrix Unit Unit R := Aplain.toBlocks₁₁
-    A11 * (ldlLowerFactor ι A)ᵀ = Aplain.toBlocks₁₂ := by
+    A11 * (headLowerFactor ι A)ᵀ = Aplain.toBlocks₁₂ := by
   classical
   intro Aplain A11
   have h21 : Aplain.toBlocks₂₁ = Aplain.toBlocks₁₂ᵀ := by
@@ -321,7 +246,7 @@ private lemma ldlHeadBlock_mul_lowerFactorTranspose
     ext i j
     have hEq := congrArg (fun M => M (Sum.inr i) (Sum.inl j)) hAplainPos.1.eq
     simpa [Aplain, Matrix.toBlocks₂₁, Matrix.toBlocks₁₂] using hEq.symm
-  have hlower : ldlLowerFactor ι A * A11 = Aplain.toBlocks₂₁ :=
+  have hlower : headLowerFactor ι A * A11 = Aplain.toBlocks₂₁ :=
     ldlLowerFactor_mul_headBlock A hPos
   have htranspose := congrArg Matrix.transpose hlower
   have hA11 : A11ᵀ = A11 := by
@@ -335,11 +260,11 @@ slice recovers the original tail block. -/
 lemma ldlSchur_restore
     {R : Type*} [Ring R] [Inv R]
     (A : Matrix ι ι R) :
-    let Aplain := ldlHeadTailPlain ι A
-    ldlSchurSlice ι A + ldlLowerFactor ι A * Aplain.toBlocks₁₂ = Aplain.toBlocks₂₂ := by
+    let Aplain := headTailMatrix ι A
+    headSchurSlice ι A + headLowerFactor ι A * Aplain.toBlocks₁₂ = Aplain.toBlocks₂₂ := by
   classical
   intro Aplain
-  dsimp [ldlSchurSlice, ldlLowerFactor, ldlHeadTailPlain, Aplain]
+  dsimp [headSchurSlice, headLowerFactor, headTailMatrix, Aplain]
   abel
 
 
@@ -349,27 +274,27 @@ theorem ldlHeadTailSchurLift
     {R : Type*} [RCLike R] [TrivialStar R]
     (A : Matrix ι ι R)
     (hPos : A.PosDef)
-    (hP : HasLDLDecomposition (ldlSchurSlice ι A)) :
+    (hP : HasLDLDecomposition (headSchurSlice ι A)) :
     HasLDLDecomposition A := by
   classical
-  let Aplain : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
-    ldlHeadTailPlain ι A
+  let Aplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
+    headTailMatrix ι A
   let A11 : Matrix Unit Unit R := Aplain.toBlocks₁₁
-  let A12 : Matrix Unit (LDLTailIdx ι) R := Aplain.toBlocks₁₂
-  let l : Matrix (LDLTailIdx ι) Unit R := ldlLowerFactor ι A
+  let A12 : Matrix Unit (TailIdx ι) R := Aplain.toBlocks₁₂
+  let l : Matrix (TailIdx ι) Unit R := headLowerFactor ι A
   rcases hP with ⟨factors, hProps', hEq'⟩
   rcases factors with ⟨L', D'⟩
   rcases hProps' with ⟨hL', hDiag', hPosD'⟩
-  have hEqSchur : ldlSchurSlice ι A = L' * D' * L'ᵀ := by
+  have hEqSchur : headSchurSlice ι A = L' * D' * L'ᵀ := by
     simpa [HasLDLDecomposition, LDL_Schema] using hEq'
-  let Lplain : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
+  let Lplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 l L'
-  let Dplain : Matrix (Unit ⊕ LDLTailIdx ι) (Unit ⊕ LDLTailIdx ι) R :=
+  let Dplain : Matrix (Unit ⊕ TailIdx ι) (Unit ⊕ TailIdx ι) R :=
     fromBlocks A11 0 0 D'
-  let s : Unit ⊕ LDLTailIdx ι ≃ Unit ⊕ₗ LDLTailIdx ι :=
-    sumToLexEquiv Unit (LDLTailIdx ι)
-  let e : ι ≃ Unit ⊕ₗ LDLTailIdx ι := headTailLexEquiv (α := ι)
-  let Lblk : Matrix (Unit ⊕ₗ LDLTailIdx ι) (Unit ⊕ₗ LDLTailIdx ι) R :=
+  let s : Unit ⊕ TailIdx ι ≃ Unit ⊕ₗ TailIdx ι :=
+    sumToLexEquiv Unit (TailIdx ι)
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Lblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 l L'
   have hA11Diag : A11.IsDiag := Matrix.isDiag_of_subsingleton A11
   have hDplainDiag : Dplain.IsDiag := by
@@ -405,7 +330,7 @@ theorem ldlHeadTailSchurLift
     ldlLowerFactor_mul_headBlock A hPos
   have hupper : A11 * lᵀ = A12 :=
     ldlHeadBlock_mul_lowerFactorTranspose A hPos
-  have hrestore : ldlSchurSlice ι A + l * A12 = Aplain.toBlocks₂₂ :=
+  have hrestore : headSchurSlice ι A + l * A12 = Aplain.toBlocks₂₂ :=
     ldlSchur_restore A
   have hEqPlain : Aplain = Lplain * Dplain * Lplainᵀ := by
     calc
@@ -417,7 +342,7 @@ theorem ldlHeadTailSchurLift
         congr 1
         have hrestore' : Aplain.toBlocks₂₂ = l * A12 + L' * D' * L'ᵀ := by
           calc
-            Aplain.toBlocks₂₂ = ldlSchurSlice ι A + l * A12 := by
+            Aplain.toBlocks₂₂ = headSchurSlice ι A + l * A12 := by
               simpa [add_comm] using hrestore.symm
             _ = l * A12 + L' * D' * L'ᵀ := by
               rw [hEqSchur]
@@ -464,7 +389,7 @@ theorem ldlHeadTailSchurLift
             (Lplain * (Dplain * Lplainᵀ)) = L * (D * Lᵀ) := by
       simp [L, D, Matrix.submatrix_mul_equiv]
     rw [hRhsReindex] at hEqRe
-    simpa [Aplain, ldlHeadTailPlain, LDL_Schema, Matrix.mul_assoc] using hEqRe
+    simpa [Aplain, headTailMatrix, LDL_Schema, Matrix.mul_assoc] using hEqRe
 
 
 end RecursiveHelpers
@@ -473,7 +398,7 @@ end RecursiveHelpers
 complement, recurse on the smaller tail index type. -/
 noncomputable def ldl_strategy_core {R : Type*} [RCLike R] [TrivialStar R] :
     SquareStrategyCore R where
-  SliceIdx := fun {ι} fι dι oι nι => @LDLTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -487,18 +412,18 @@ noncomputable def ldl_strategy_core {R : Type*} [RCLike R] [TrivialStar R] :
     intro ι fι dι oι nι
     refine
       { transform := trivialSquareTransform _
-        reduction := ldlHeadTailReduction (R := R) ι
+        reduction := headSchurReduction (R := R) ι
         goal_is_sliceable := by rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (LDLTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       cases t
       simp
     · intro A hA
-      have hlt : Fintype.card (LDLTailIdx ι) < Fintype.card ι := by
-        simpa [LDLTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι)) (by simp))
@@ -548,12 +473,12 @@ noncomputable def ldl_strategy_proof {R : Type*} [RCLike R] [TrivialStar R] :
     · simpa [ldl_strategy_core, trivialSquareTransform] using hP
   lift := by
     intro ι fι dι oι nι A hA hP hPos
-    have hSlicePos : (ldlSchurSlice ι A).PosDef :=
+    have hSlicePos : (headSchurSlice ι A).PosDef :=
       ldlSchurSlice_posDef A hPos
     exact ldlHeadTailSchurLift A hPos
       (by
         refine hP ?_
-        simpa [ldl_strategy_core, ldlHeadTailReduction] using hSlicePos)
+        simpa [ldl_strategy_core, headSchurReduction, headSchurReductionWith] using hSlicePos)
 
 /-- Bundles the LDL strategy core and proof data into a `SquareStrategyData` record, ready for
 use by the descent driver. -/

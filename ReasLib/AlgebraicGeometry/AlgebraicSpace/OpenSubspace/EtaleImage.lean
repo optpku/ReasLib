@@ -13,6 +13,7 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Subspace
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Monomorphism
+import all ReasLib.AlgebraicGeometry.AlgebraicSpace.OpenSubspace.Atlas
 
 /-!
 # Étale images as open subspaces
@@ -36,24 +37,16 @@ end Points
 
 namespace OpenSubspace
 
-private theorem inclusion_presheaf_mono {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (X' : OpenSubspace X) : Mono (C := (Over S)ᵒᵖ ⥤ Type u) X'.ι := by
-  apply MorphismProperty.presheaf_monomorphisms_le_monomorphisms (C := Over S) X'.ι
-  apply MorphismProperty.relative_monotone _ _ X'.isOpenImmersion.presheaf
-  intro U V j hj
-  letI : AlgebraicGeometry.IsOpenImmersion j.left := hj
-  exact Over.mono_of_mono_left j
-
 private theorem inclusion_mono {S : Scheme.{u}} {X : AlgebraicSpace S}
     (X' : OpenSubspace X) : Mono X'.ι := by
-  letI := inclusion_presheaf_mono X'
+  let := inclusion_presheaf_mono X'
   exact ⟨fun {Z} g h e ↦ (cancel_mono (C := (Over S)ᵒᵖ ⥤ Type u) X'.ι).mp e⟩
 
 private theorem etale_of_factorization {S : Scheme.{u}} {X : AlgebraicSpace S} {U : Over S}
     {f : ofOver U ⟶ X} (hf : (MorphismProperty.over (@Etale)).presheaf f)
     (X' : OpenSubspace X) {f' : ofOver U ⟶ X'.X} (hfac : f' ≫ X'.ι = f) :
     (MorphismProperty.over (@Etale)).presheaf f' := by
-  letI := inclusion_presheaf_mono X'
+  let := inclusion_presheaf_mono X'
   have hfac' : CategoryStruct.comp (obj := (Over S)ᵒᵖ ⥤ Type u) f' X'.ι = f := hfac
   refine ⟨?_, ?_⟩
   intro T p

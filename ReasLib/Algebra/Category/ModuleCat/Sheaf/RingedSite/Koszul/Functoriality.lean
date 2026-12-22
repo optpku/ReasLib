@@ -17,7 +17,8 @@ public import ReasLib.CategoryTheory.Monoidal.Invertible
 public import ReasLib.CategoryTheory.GradedObject.Monoidal.Derivation
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Colimits
 public import ReasLib.CategoryTheory.GradedObject.Monoid
-public import ReasLib.Algebra.Category.ModuleCat.Presheaf.Koszul
+public import ReasLib.Algebra.Category.ModuleCat.Presheaf.ExteriorPower
+public import ReasLib.RingTheory.Sequence.Koszul.Basic
 public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Symmetric
 public import ReasLib.Algebra.Homology.HomologicalComplex.Monoidal.Component
 public import Mathlib.CategoryTheory.Comma.Over.Basic

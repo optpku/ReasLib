@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
-  recombine)
+  recombine negPart_recombine posPart_recombine)
 
 namespace DifferentialGeometry.Topology
 
@@ -716,7 +716,7 @@ theorem isIso_inclPair_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   have hB : isHomotopyEquivInclusion (f ⁻¹' Icc a t') (f ⁻¹' Icc a t') :=
     ⟨ContinuousMap.HomotopyEquiv.refl _, fun _ => rfl⟩
   have hA := isHomotopyEquivInclusion_slab hf D hcrit hε hεr ht htτ hτt' ht' hslab
-  exact SingularPair.isIso_relativeHomologyMap_inclOfLE_of_homotopyEquiv SingularPair.integerCoefficients
+  exact SingularPair.isIso_relativeHomologyMap_inclOfLE_of_homotopyEquiv integralSingularCoefficients
     (fun y hy => (h hy).1) sdiff_subset (subset_refl _) h hB hA j
 
 theorem isOpen_tube (D : GradientLikeStrip I f a b crit) {x : M} (hx : x ∈ crit) (δ : ℝ) :
@@ -822,20 +822,20 @@ theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
       refine interior_maximal ?_ (hN.preimage continuous_subtype_val) hpN
       intro y hy
       exact ⟨y.2, fun hc => Set.disjoint_left.1 hdisj hy hc⟩
-  have hexc := SingularPair.excision SingularPair.integerCoefficients hcov j
+  have hexc := SingularPair.excision integralSingularCoefficients hcov j
   let e := (homeomorphPreimageVal hBB).symm
   have himg : e '' (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩
       (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ)) \ D.slabCap τ)) =
       Subtype.val ⁻¹' V :=
     SingularPair.homeomorph_image_eq_of_mem_iff e
       fun x => ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨x.2, h.2⟩⟩
-  have hiso1 := SingularPair.isIso_relativeHomologyMap_homeoHom SingularPair.integerCoefficients e himg
+  have hiso1 := SingularPair.isIso_relativeHomologyMap_homeoHom integralSingularCoefficients e himg
     (SingularPair.mapsTo_homeoHom e himg) j
   have hcomp : SingularPair.inclOfLE (X := TopCat.of M) hBB =
       CategoryTheory.CategoryStruct.comp (SingularPair.homeoHom e) (SingularPair.incl X U) := rfl
   unfold Handle.inclPair
-  rw [SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hcomp,
-    SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients _ _ (SingularPair.mapsTo_homeoHom e himg)
+  rw [SingularPair.relativeHomologyMap_eq_of_eq integralSingularCoefficients hcomp,
+    SingularPair.relativeHomologyMap_comp integralSingularCoefficients _ _ (SingularPair.mapsTo_homeoHom e himg)
       (SingularPair.mapsTo_incl U V)]
   infer_instance
 
@@ -1312,7 +1312,7 @@ theorem isIso_tubeCoord (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLik
         (hΦ : MapsTo Φ (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ))
           {ULift.up 0}ᶜ),
         (∀ z, (Φ z).down = D.tubeCoordE x hx ε μ z.1) ∧
-          ∀ j, CategoryTheory.IsIso (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ j) := by
+          ∀ j, CategoryTheory.IsIso (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ j) := by
   have _ := hμ1
   obtain ⟨δs, hδs, hspec⟩ := tubeCoord_spec hf D hcrit hε hεr ht htτ hτt' ht' hslab hU hx hxτ hμ
   subst hxτ
@@ -2258,7 +2258,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     (hG : ContDiffAt ℝ 1 (D.tubeCoordE x hx ε μ ∘ F) z₀)
     (hdet : LinearMap.det (fderiv ℝ (D.tubeCoordE x hx ε μ ∘ F) z₀ : EuclideanSpace ℝ (Fin μ) →ₗ[ℝ]
       EuclideanSpace ℝ (Fin μ)) ≠ 0)
-    (g : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
+    (g : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk μ)))
       (ULift.down ⁻¹' diskSphere μ) μ) :
     ∃ r₀ > (0 : ℝ), ∀ r : ℝ, 0 < r → r < r₀ → ∀ ρ₁, 0 < ρ₁ → ρ₁ < D.rm x hx →
       Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t' \ D.slabCap τ) (fun y => F (z₀ + r • y)) g =
@@ -2304,7 +2304,7 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     intro u hu
     rw [(D.chart x hx).hnorm _ (by rw [hLnorm]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, hxτ]
+      negPart_recombine, posPart_recombine, norm_zero, hxτ]
     ring
   have hsrcL : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k), ‖u‖ ≤ (D.chart x hx).R →
       recombine (D.chart x hx).hk u 0 ∈ (D.chart x hx).χ.source := by
@@ -2425,14 +2425,14 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     have hnz := hnormz y hy
     have hneg : ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖ ≤
         δ / 2 := by
-      rw [ModelField.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
+      rw [negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
       have : ‖y‖ ≤ 1 := by simpa using hy
       exact mul_le_of_le_one_right hρ.le this
     refine ⟨⟨?_, ?_⟩, 0, le_rfl, ?_⟩
     · exact (D.inStrip x hx ⟨_, (D.chart x hx).mem_ball_of_le (hnz.trans hRle), rfl⟩).1.le
     · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        ModelField.posPart_recombine, hxτ, norm_zero]
+        posPart_recombine, hxτ, norm_zero]
       nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk
         (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
     · rw [D.flow_zero]
@@ -2487,12 +2487,12 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   have e1 : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
       ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
       (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g =
-        SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψ hψ (D.chart x hx).k g := by
+        SingularPair.relativeHomologyMap integralSingularCoefficients ψ hψ (D.chart x hx).k g := by
     unfold Handle.discClass
     rw [dite_eq_left ⟨hcontD, hmapsB, hmapsA⟩]
     rfl
   have e2 : Handle.euDiscClass (fun y => y) g =
-      SingularPair.relativeHomologyMap SingularPair.integerCoefficients ι hι (D.chart x hx).k g := by
+      SingularPair.relativeHomologyMap integralSingularCoefficients ι hι (D.chart x hx).k g := by
     unfold Handle.euDiscClass
     rw [dite_eq_left ⟨continuous_id.continuousOn, fun y hy h0 => by
       have hy1 : ‖y‖ = 1 := by simpa using hy
@@ -2506,18 +2506,18 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       rw [hΦeq]
       exact htc z.down.1 z.down.2
     exact congrArg (fun v : EuclideanSpace ℝ (Fin (D.chart x hx).k) => v.ofLp i) h1
-  have key : SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k
+  have key : SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k
       (Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
         ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
         (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g) = Handle.euDiscClass (fun y => y) g := by
     rw [← Handle.hrelMap_euMap_of_det_pos hk1x A hAdet (Handle.euDiscClass (fun y => y) g), e1, e2,
       ← CategoryTheory.ConcreteCategory.comp_apply, ← CategoryTheory.ConcreteCategory.comp_apply,
-      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
-      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
+      ← SingularPair.relativeHomologyMap_comp integralSingularCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
+      ← SingularPair.relativeHomologyMap_comp integralSingularCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
         (SingularPair.mapsTo_comp hι (Handle.euMap_mapsTo A)),
-      SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmor]
+      SingularPair.relativeHomologyMap_eq_of_eq integralSingularCoefficients hmor]
   have := hiso (D.chart x hx).k
-  have hinj : Function.Injective (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k) :=
+  have hinj : Function.Injective (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k) :=
     (ModuleCat.mono_iff_injective _).1 inferInstance
   have hz₀mem : z₀ ∈ Metric.closedBall z₀ r₁ := Metric.mem_closedBall_self hr₁.le
   have hFz0T : F z₀ ∈ D.tube x hx δ := by
@@ -2626,12 +2626,12 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   have e1F : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
       ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
       (fun y => F (z₀ + r • y)) g =
-        SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψF hψF (D.chart x hx).k g := by
+        SingularPair.relativeHomologyMap integralSingularCoefficients ψF hψF (D.chart x hx).k g := by
     unfold Handle.discClass
     rw [dite_eq_left ⟨hFrc, hFrB, hFrA⟩]
     rfl
   have e2F : Handle.euDiscClass (fun y => Gt (r • y)) g =
-      SingularPair.relativeHomologyMap SingularPair.integerCoefficients ιF hιF (D.chart x hx).k g := by
+      SingularPair.relativeHomologyMap integralSingularCoefficients ιF hιF (D.chart x hx).k g := by
     unfold Handle.euDiscClass
     rw [dite_eq_left ⟨hGrc, hGr0⟩]
   have hmorF : CategoryTheory.CategoryStruct.comp ψF Φ = ιF := by
@@ -2640,13 +2640,13 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
       rw [hΦeq]
       rfl
     exact congrArg (fun v : EuclideanSpace ℝ (Fin (D.chart x hx).k) => v.ofLp i) h1
-  have keyF : SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k
+  have keyF : SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k
       (Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
         ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
         (fun y => F (z₀ + r • y)) g) = Handle.euDiscClass (fun y => Gt (r • y)) g := by
     rw [e1F, e2F, ← CategoryTheory.ConcreteCategory.comp_apply,
-      ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψF Φ hψF hΦ (SingularPair.mapsTo_comp hψF hΦ),
-      SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmorF]
+      ← SingularPair.relativeHomologyMap_comp integralSingularCoefficients ψF Φ hψF hΦ (SingularPair.mapsTo_comp hψF hΦ),
+      SingularPair.relativeHomologyMap_eq_of_eq integralSingularCoefficients hmorF]
   have hloc : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
       ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) (fun y => F (z₀ + r • y)) g =
       ((SignType.sign (LinearMap.det (fderiv ℝ (D.tubeCoordE x hx ε (D.chart x hx).k ∘ F) z₀ :
@@ -2674,7 +2674,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hU : ∀ y, f y ∈ Icc t (τ - ε) → ∀ w hw, y ∉ D.smallBall w hw)
     {x : M} (hx : x ∈ crit) (hxτ : f x = τ) {μ : ℕ} (hμ : (D.chart x hx).k = μ) {ρ₁ : ℝ}
     (hρ₁ : 0 < ρ₁) (hρ₁R : ρ₁ < D.rm x hx)
-    (g : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
+    (g : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk μ)))
       (ULift.down ⁻¹' diskSphere μ) μ) :
     Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t' \ D.slabCap τ) (D.leftDiscMap x μ ε t) g =
       Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t' \ D.slabCap τ) (D.smallDiscMap x μ ρ₁) g := by
@@ -2709,7 +2709,7 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     intro u hu
     rw [(D.chart x hx).hnorm _ (by rw [hLnorm]; exact hu),
       DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-      ModelField.negPart_recombine, ModelField.posPart_recombine, norm_zero, hxτ]
+      negPart_recombine, posPart_recombine, norm_zero, hxτ]
     ring
   have hsrcL : ∀ u : EuclideanSpace ℝ (Fin (D.chart x hx).k), ‖u‖ ≤ (D.chart x hx).R →
       recombine (D.chart x hx).hk u 0 ∈ (D.chart x hx).χ.source := by
@@ -2912,7 +2912,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
           Set ↥(f ⁻¹' Icc a t' ∩ D.tube x hx δ)) ∧
         (∀ j, j ≠ (D.chart x hx).k → CategoryTheory.Limits.IsZero (Handle.relativeHomologyPair
           (f ⁻¹' Icc a t' ∩ D.tube x hx δ) ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) j)) ∧
-        ∀ g : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk (D.chart x hx).k)))
+        ∀ g : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk (D.chart x hx).k)))
             (ULift.down ⁻¹' diskSphere (D.chart x hx).k) (D.chart x hx).k, Handle.isGen g →
           (∀ y : Handle.relativeHomologyPair (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
               ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ) (D.chart x hx).k, ∃ m : ℤ,
@@ -2932,7 +2932,7 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
         (hΦ : MapsTo Φ (Subtype.val ⁻¹' ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ))
           {ULift.up 0}ᶜ),
         (∀ z, (Φ z).down = D.tubeCoordE x hx ε (D.chart x hx).k z.1) ∧
-          ∀ j, CategoryTheory.IsIso (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ j)) ∧
+          ∀ j, CategoryTheory.IsIso (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ j)) ∧
       (∀ z ∈ f ⁻¹' Icc a t' ∩ D.tube x hx δ,
         (D.tubeCoordE x hx ε (D.chart x hx).k z = 0 ↔ z ∈ D.slabCap τ)) ∧
       δ / 2 < D.rm x hx := by
@@ -2977,8 +2977,8 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
   have hk1x := hk1 x hx hxτ
   refine ⟨isOpen_tube D hx δ, hopen, fun j hj => ?_, fun g hg => ?_⟩
   · have := hiso j
-    exact (SingularPair.isZero_relativeHomology_EU_compl_singleton SingularPair.integerCoefficients hk1x (ULift.up 0) hj).of_iso
-      (CategoryTheory.asIso (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ j))
+    exact (SingularPair.isZero_relativeHomology_EU_compl_singleton integralSingularCoefficients hk1x (ULift.up 0) hj).of_iso
+      (CategoryTheory.asIso (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ j))
   · have hρ : 0 < δ / 2 := by linarith
     have hdisc : ∀ y : EuclideanSpace ℝ (Fin (D.chart x hx).k),
         D.smallDiscMap x (D.chart x hx).k (δ / 2) y =
@@ -3018,14 +3018,14 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
       have hnz := hnormz y hy
       have hneg : ‖negPart (D.chart x hx).hk (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖ ≤
           δ / 2 := by
-        rw [ModelField.negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
+        rw [negPart_recombine, norm_smul, Real.norm_of_nonneg hρ.le]
         have : ‖y‖ ≤ 1 := by simpa using hy
         exact mul_le_of_le_one_right hρ.le this
       refine ⟨⟨?_, ?_⟩, 0, le_rfl, ?_⟩
       · exact (D.inStrip x hx ⟨_, (D.chart x hx).mem_ball_of_le (hnz.trans hRle), rfl⟩).1.le
       · rw [(D.chart x hx).hnorm _ (hnz.trans hRle),
           DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-          ModelField.posPart_recombine, hxτ, norm_zero]
+          posPart_recombine, hxτ, norm_zero]
         nlinarith [sq_nonneg ‖negPart (D.chart x hx).hk
           (recombine (D.chart x hx).hk ((δ / 2) • y) 0)‖]
       · rw [D.flow_zero]
@@ -3080,12 +3080,12 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
     have e1 : Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
         ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
         (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g =
-          SingularPair.relativeHomologyMap SingularPair.integerCoefficients ψ hψ (D.chart x hx).k g := by
+          SingularPair.relativeHomologyMap integralSingularCoefficients ψ hψ (D.chart x hx).k g := by
       unfold Handle.discClass
       rw [dite_eq_left ⟨hcontD, hmapsB, hmapsA⟩]
       rfl
     have e2 : Handle.euDiscClass (fun y => y) g =
-        SingularPair.relativeHomologyMap SingularPair.integerCoefficients ι hι (D.chart x hx).k g := by
+        SingularPair.relativeHomologyMap integralSingularCoefficients ι hι (D.chart x hx).k g := by
       unfold Handle.euDiscClass
       rw [dite_eq_left ⟨continuous_id.continuousOn, fun y hy h0 => by
         have hy1 : ‖y‖ = 1 := by simpa using hy
@@ -3099,22 +3099,22 @@ theorem tube_hpair (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStri
         rw [hΦeq]
         exact htc z.down.1 z.down.2
       exact congrArg (fun v : EuclideanSpace ℝ (Fin (D.chart x hx).k) => v.ofLp i) h1
-    have key : SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k
+    have key : SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k
         (Handle.discClass (f ⁻¹' Icc a t' ∩ D.tube x hx δ)
           ((f ⁻¹' Icc a t' ∩ D.tube x hx δ) \ D.slabCap τ)
           (D.smallDiscMap x (D.chart x hx).k (δ / 2)) g) = Handle.euDiscClass (fun y => y) g := by
       rw [← Handle.hrelMap_euMap_of_det_pos hk1x A hAdet (Handle.euDiscClass (fun y => y) g), e1, e2,
         ← CategoryTheory.ConcreteCategory.comp_apply, ← CategoryTheory.ConcreteCategory.comp_apply,
-        ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
-        ← SingularPair.relativeHomologyMap_comp SingularPair.integerCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
+        ← SingularPair.relativeHomologyMap_comp integralSingularCoefficients ψ Φ hψ hΦ (SingularPair.mapsTo_comp hψ hΦ),
+        ← SingularPair.relativeHomologyMap_comp integralSingularCoefficients ι (Handle.euMap A) hι (Handle.euMap_mapsTo A)
           (SingularPair.mapsTo_comp hι (Handle.euMap_mapsTo A)),
-        SingularPair.relativeHomologyMap_eq_of_eq SingularPair.integerCoefficients hmor]
+        SingularPair.relativeHomologyMap_eq_of_eq integralSingularCoefficients hmor]
     obtain ⟨hgen, hind⟩ := Handle.euDiscClass_isGen hk1x g hg
     have := hiso (D.chart x hx).k
-    have hinj : Function.Injective (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k) :=
+    have hinj : Function.Injective (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k) :=
       (ModuleCat.mono_iff_injective _).1 inferInstance
     refine ⟨fun y => ?_, fun m hm => ?_⟩
-    · obtain ⟨m, hm⟩ := hgen (SingularPair.relativeHomologyMap SingularPair.integerCoefficients Φ hΦ (D.chart x hx).k y)
+    · obtain ⟨m, hm⟩ := hgen (SingularPair.relativeHomologyMap integralSingularCoefficients Φ hΦ (D.chart x hx).k y)
       refine ⟨m, hinj ?_⟩
       rw [hm, map_zsmul, key]
     · apply hind m
@@ -3190,7 +3190,7 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
     (hU : ∀ y, f y ∈ Icc t (τ - ε) ∪ Icc (τ + ε) t' → ∀ w hw, y ∉ D.smallBall w hw) {μ : ℕ}
     (hμ : ∀ x (hx : x ∈ crit), f x = τ → (D.chart x hx).k = μ) (hμ1 : 1 ≤ μ)
-    (g : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
+    (g : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk μ)))
       (ULift.down ⁻¹' diskSphere μ) μ) (hg : Handle.isGen g) :
     (∀ y : Handle.relativeHomologyPair (f ⁻¹' Icc a t') (f ⁻¹' Icc a t) μ, ∃ v : M → ℤ,
       y = ∑ x ∈ crit.filter (fun x => f x = τ),
@@ -3609,7 +3609,7 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
     {x : M} (hx : x ∈ crit) {μ : ℕ} (hμ : (D.chart x hx).k = μ + 1) {ε t t' : ℝ} (hε : 0 < ε)
     (hrm : 8 * ε < D.rm x hx ^ 2) (hat : a ≤ t) (ht : t < f x - ε) (hxt' : f x ≤ t')
     (ht'b : t' ≤ b) (hU : ∀ y, f y ∈ Icc t (f x - ε) → ∀ w hw, y ∉ D.smallBall w hw)
-    (gD' : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk (μ + 1))))
+    (gD' : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk (μ + 1))))
       (ULift.down ⁻¹' diskSphere (μ + 1)) (μ + 1)) :
     Handle.tripleBoundary (f ⁻¹' {a}) (f ⁻¹' Icc a t) (f ⁻¹' Icc a t') μ
         (Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t) (D.leftDiscMap x (μ + 1) ε t) gD') =
@@ -3658,14 +3658,14 @@ theorem tripleBoundary_leftDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gra
       morseNorm n (recombine d.hk v 0) ≤ d.R := by
     intro v hv
     refine MorseNormalChart.morseNorm_le_of_sq_le hRpos.le ?_
-    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_zero]
+    rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart d.hk, negPart_recombine,
+      posPart_recombine, norm_zero]
     nlinarith [norm_nonneg v]
   have hdisc_f : ∀ v : EuclideanSpace ℝ (Fin d.k), ‖v‖ ≤ Real.sqrt (2 * ε) →
       f (d.χ (recombine d.hk v 0)) = f x - ‖v‖ ^ 2 / 2 := by
     intro v hv
-    rw [d.hnorm _ (hdisc_nm v hv), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, ModelField.negPart_recombine,
-      ModelField.posPart_recombine, norm_zero]
+    rw [d.hnorm _ (hdisc_nm v hv), DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, negPart_recombine,
+      posPart_recombine, norm_zero]
     ring
   have hsp : ∀ y : EuclideanSpace ℝ (Fin (μ + 1)), 1 / 2 ≤ ‖y‖ →
       d.sphereParam ε (Handle.reidx y) ∈ d.χ.source ∧
@@ -4898,7 +4898,7 @@ theorem discClass_zero_eq_sign (hf : MorseStrip I f a b) (B : BlockConfig I f a 
     {r₁ : ℝ} (hr₁ : 0 < r₁) (hr₁y : r₁ < ‖y‖)
     (hiso : ∀ y' ∈ Metric.closedBall y r₁,
       B.D.leftSphereMap q (ℓ + 1) B.ε B.c (R (Handle.bigDisc ℓ ρ y')) ∈ B.D.slabCap B.α → y' = y)
-    (gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk ℓ)))
+    (gD : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk ℓ)))
       (ULift.down ⁻¹' diskSphere ℓ) ℓ) :
     ∃ r₀ > (0 : ℝ), ∀ r : ℝ, 0 < r → r < r₀ →
       Handle.discClass (f ⁻¹' Icc a B.c) (f ⁻¹' Icc a B.c \ B.D.slabCap B.α)
@@ -5278,8 +5278,8 @@ theorem count_eq_sum_bigDisc (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
 
 theorem sphereClass_cap_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (htr : B.transverse) (hℓ : 1 ≤ ℓ) (haα : a < B.α - B.ε)
-    (gS : SingularPair.singularHomology SingularPair.integerCoefficients (SingularPair.Sphere.liftedSphere ℓ) ℓ)
-    (gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk ℓ)))
+    (gS : SingularPair.singularHomology integralSingularCoefficients (SingularPair.Sphere.liftedSphere ℓ) ℓ)
+    (gD : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk ℓ)))
       (ULift.down ⁻¹' diskSphere ℓ) ℓ) {s : ℤ}
     (hs : ∀ (Bs As : Set M) (F : EuclideanSpace ℝ (Fin (ℓ + 1)) → M) (ρ : ℝ), 0 < ρ → ρ < 1 →
       ContinuousOn F (SingularPair.unitSphere ℓ) → MapsTo F (SingularPair.unitSphere ℓ) Bs →
@@ -5607,8 +5607,8 @@ theorem sphereClass_cap_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a 
 
 theorem sphereClass_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     (htr : B.transverse) (hℓ : 1 ≤ ℓ) (haα : a < B.α - B.ε)
-    (gS : SingularPair.singularHomology SingularPair.integerCoefficients (SingularPair.Sphere.liftedSphere ℓ) ℓ) (hgS : Handle.isGen gS)
-    (gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk ℓ)))
+    (gS : SingularPair.singularHomology integralSingularCoefficients (SingularPair.Sphere.liftedSphere ℓ) ℓ) (hgS : Handle.isGen gS)
+    (gD : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift (Disk ℓ)))
       (ULift.down ⁻¹' diskSphere ℓ) ℓ) (hgD : Handle.isGen gD) :
     ∃ s : ℤ, (s = 1 ∨ s = -1) ∧ ∀ q ∈ B.upperIndexCriticalPoints,
       Handle.sphereClass (f ⁻¹' Icc a B.c) (f ⁻¹' {a}) (B.D.leftSphereMap q (ℓ + 1) B.ε B.c) gS =
@@ -5803,7 +5803,7 @@ theorem count_surjective (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
     · rintro ⟨hx, hi⟩
       exact ⟨hx, B'.hQ x hx hi⟩
   obtain ⟨gD', hgD', hgS⟩ := Handle.exists_disc_generator.{u_2} ℓ hℓ1
-  have hgenD : ∃ gD : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift.{u_2} (Disk ℓ)))
+  have hgenD : ∃ gD : SingularPair.relativeHomology integralSingularCoefficients (TopCat.of (ULift.{u_2} (Disk ℓ)))
       (ULift.down ⁻¹' diskSphere ℓ) ℓ, Handle.isGen gD := by
     obtain ⟨k, rfl⟩ : ∃ k, ℓ = k + 1 := ⟨ℓ - 1, by omega⟩
     obtain ⟨g, hg, -⟩ := Handle.exists_disc_generator.{u_2} k (by omega)

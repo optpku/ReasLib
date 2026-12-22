@@ -110,8 +110,6 @@ private lemma setIntegral_density_eq_integral_weighted
   simp only [smul_eq_mul, mul_assoc, densityOnEuclid]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-@[deprecated_arg hf₁ _hf₁ (since := "2026-12-15"),
-  deprecated_arg hf₂ _hf₂ (since := "2026-12-15")]
 theorem chartPushedRaw_aeEq_of_aeEq
     (g : SmoothRiemannianMetric I M) (α : M)
     {f₁ f₂ : M → ℝ} (_hf₁ : Measurable f₁) (_hf₂ : Measurable f₂)

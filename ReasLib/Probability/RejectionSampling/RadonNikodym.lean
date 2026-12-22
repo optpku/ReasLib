@@ -65,7 +65,7 @@ private lemma unitIntervalSublevel_volume_eq (r : ℝ) (hr : 0 ≤ r) :
       exact le_trans (show (u : ℝ) ≤ (rI : ℝ) from hu) (min_le_right _ _)
   -- Proof comment: once the fiber is rewritten as an interval in `unitInterval`, `volume_Iic`
   -- gives the mass directly.
-  simpa [hset, rI] using unitInterval.volume_Iic rI
+  simp [hset, rI]
 
 /-- The rejection acceptance profile is pointwise nonnegative. -/
 private lemma rnDerivAcceptance_nonneg
@@ -451,7 +451,7 @@ theorem hasLaw_rejectionSamplingValue_of_rnDeriv_le
   have hacceptedMass_ne_zero : acceptedMass ≠ 0 := by
     have hpos : 0 < acceptedMass := by
       exact by
-        simpa [acceptedMass] using inv_pos.mpr h_ofReal_pos
+        simp [acceptedMass]
     exact ne_of_gt hpos
   have hacceptedMass_ne_top : acceptedMass ≠ ⊤ := by
     exact ENNReal.inv_ne_top.2 (ne_of_gt h_ofReal_pos)

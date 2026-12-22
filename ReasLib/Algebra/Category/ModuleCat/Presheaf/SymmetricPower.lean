@@ -32,29 +32,9 @@ namespace PresheafOfModules.SymmetricPower
 variable {C : Type u} [Category.{v} C]
 variable (𝒪 : Cᵒᵖ ⥤ CommRingCat.{w})
 
-/-- The underlying ring-valued presheaf of the commutative ring presheaf `𝒪`. -/
-abbrev RingPresheaf := CategoryTheory.Presheaf.ringPresheafOfComm 𝒪
-
-/-- A section module, viewed over the corresponding commutative section ring. -/
-abbrev sectionObj (F : PresheafOfModules.{w} (RingPresheaf 𝒪)) (U : Cᵒᵖ) :
-    ModuleCat (𝒪.obj U) :=
-  F.obj U
-
-/-- A module-presheaf restriction map, viewed along the corresponding commutative ring map. -/
-abbrev restriction (F : PresheafOfModules.{w} (RingPresheaf 𝒪))
-    {U V : Cᵒᵖ} (i : U ⟶ V) :
-    sectionObj 𝒪 F U ⟶
-      (ModuleCat.restrictScalars (𝒪.map i).hom).obj (sectionObj 𝒪 F V) :=
-  F.map i
-
 /-- The degree-`n` symmetric power of the module of sections over one object of the site. -/
-abbrev obj (F : PresheafOfModules.{w} (RingPresheaf 𝒪)) (n : ℕ) (U : Cᵒᵖ) :
+abbrev obj (F : PresheafOfModules.{w} (ringPresheaf 𝒪)) (n : ℕ) (U : Cᵒᵖ) :
     ModuleCat (𝒪.obj U) :=
   (sectionObj 𝒪 F U).symmetricPower n
-
-/-- A component of a module-presheaf morphism, viewed over the commutative section ring. -/
-abbrev homApp {F G : PresheafOfModules.{w} (RingPresheaf 𝒪)}
-    (f : F ⟶ G) (U : Cᵒᵖ) : sectionObj 𝒪 F U ⟶ sectionObj 𝒪 G U :=
-  f.app U
 
 end PresheafOfModules.SymmetricPower

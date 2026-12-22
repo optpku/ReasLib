@@ -156,43 +156,6 @@ open DifferentialGeometry.PDE.DeTurck.RicciLinearization
     Icc_subset_metricPerturbationPathDomain)
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (covGrad)
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-private lemma tsmRiemannianFiberNormSq_order_congr (g : SmoothRiemannianMetric I M)
-    (r s : ℕ) {n n' : ℕ} (h : n = n') (S : SmoothCcTensor g r s) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g r (s + n) x
-        ((iteratedCovGrad (I := I) g r s n S).toSection x) =
-      riemannianFiberNormSq (I := I) (M := M) g r (s + n') x
-        ((iteratedCovGrad (I := I) g r s n' S).toSection x) := by
-  subst h; rfl
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma tsmOperatorFieldComposition_coeffCorner_split (g₀ : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (Φ : SmoothCcTensor g₀ b c) (W : SmoothCcTensor g₀ a b) (j : ℕ) :
-    iteratedCovGrad (I := I) g₀ a c j (ccOperatorFieldComp (I := I) (M := M) g₀ a b c Φ W) =
-      ccOperatorFieldComp (I := I) (M := M) g₀ a b (c + j)
-          (iteratedCovGrad (I := I) g₀ b c j Φ) W +
-        ∑ k ∈ Finset.range j,
-          ccOperatorFieldComp (I := I) (M := M) g₀ a (b + (k + 1)) (c + j)
-            (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ b c Φ j (k + 1))
-            (iteratedCovGrad (I := I) g₀ a b (k + 1) W) := by
-  rw [iteratedCovGrad_operatorFieldComposition_eq (I := I) (M := M) g₀ a b c Φ W j]
-  rw [Finset.sum_range_succ' (fun k =>
-    ccOperatorFieldComp (I := I) (M := M) g₀ a (b + k) (c + j)
-      (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ b c Φ j k)
-      (iteratedCovGrad (I := I) g₀ a b k W)) j]
-  have hf0 : ccOperatorFieldComp (I := I) (M := M) g₀ a (b + 0) (c + j)
-      (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ b c Φ j 0)
-      (iteratedCovGrad (I := I) g₀ a b 0 W) =
-      ccOperatorFieldComp (I := I) (M := M) g₀ a b (c + j)
-        (iteratedCovGrad (I := I) g₀ b c j Φ) W :=
-    congrArg (fun Z : SmoothCcTensor g₀ b (c + j) =>
-      ccOperatorFieldComp (I := I) (M := M) g₀ a b (c + j) Z W)
-      (operatorFieldApplicationLeibnizPsi_zero_right (I := I) (M := M) g₀ b c Φ j)
-  rw [hf0]
-  exact add_comm _ _
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem ricciFirstOrderKoszulCoeff_topTerm_pointwise_le
@@ -352,7 +315,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
       have hw := riemannianFiberNormSq_iteratedCovGrad_operatorFieldApplicationLeibnizPsi_window_le
         (I := I) (M := M) g₀ 1 2 K1 i (k + 1) 0 (by omega) x
       rw [iteratedCovGrad_zero] at hw
-      rw [tsmRiemannianFiberNormSq_order_congr (I := I) (M := M) g₀ 1 2
+      rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 1 2
         (show (i - (k + 1)) + 0 = i - (k + 1) from by omega) K1 x] at hw
       exact hw
     have hprod :
@@ -397,7 +360,7 @@ private theorem ricciFirstOrderKoszulCoeff_lowerTerms_pointwise_le
                   (covGrad (I := I) (M := M) g₀ 1 2 K1)).toSection x) := by
           have h := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_rs
             (I := I) (M := M) g₀ 1 2 (i - (k + 2)) K1 x
-          rw [tsmRiemannianFiberNormSq_order_congr (I := I) (M := M) g₀ 1 2
+          rw [riemannianFiberNormSq_iteratedCovGrad_order_congr (I := I) (M := M) g₀ 1 2
             (show (i - (k + 2)) + 1 = i - (k + 1) from by omega) K1 x] at h
           exact h.symm
         rw [hcomm]
@@ -587,7 +550,7 @@ theorem ricciFirstOrderKoszulCoeff_perOrder_l2_topOrderSeparated_up_to_order
       rw [hK1_def, hW1_def]
       exact ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceCastG0 (I := I)
         (M := M) g₀ g₁]
-    rw [tsmOperatorFieldComposition_coeffCorner_split (I := I) (M := M) g₀ 3 1 2 K1 W1 i]
+    rw [Spectral.CurvatureCoefficientDifferenceJetTower.iteratedCovGrad_operatorFieldComposition_eq_coefficient_head_add_tail (I := I) (M := M) g₀ 3 1 2 K1 W1 i]
     rw [hHd_def]
     exact add_sub_cancel_left _ _
   refine ⟨Hd, ?_, ?_, ?_⟩

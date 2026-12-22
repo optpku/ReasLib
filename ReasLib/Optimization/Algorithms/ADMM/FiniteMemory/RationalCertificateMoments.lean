@@ -57,7 +57,7 @@ set_option maxHeartbeats 16000000 in
 position differences weighted by the exact rational interpolation weights. -/
 theorem caseFourUpper_interpolationMoment_eq_literal
     (b : Block) (d : Option (Fin 8)) (i : Fin 9 × Fin 2) :
-    interpolationMoment Pilot.literalMu b d i =
+    interpolationMoment RationalCertificates.CaseFour.InterpolationWeights.literalMu b d i =
       RationalCertificates.CaseFour.Upper.MatrixBridge.literalMoment b d i := by
   revert b d i
   decide +kernel

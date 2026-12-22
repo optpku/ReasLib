@@ -36,31 +36,27 @@ universe u
 
 namespace AlgebraicGeometry.ArtinVersalityCounterexample
 
-/-- The coordinate ring `Λ = k[s, t]`. -/
-abbrev coordRing (k : Type u) [Field k] : Type u :=
-  MvPolynomial (Fin 2) k
-
-/-- The generator `s = X 0` of `coordRing k`. -/
-def s (k : Type u) [Field k] : coordRing k :=
+/-- The generator `s = X 0` of `MvPolynomial (Fin 2) k`. -/
+def s (k : Type u) [Field k] : (MvPolynomial (Fin 2) k) :=
   MvPolynomial.X 0
 
-/-- The generator `t = X 1` of `coordRing k`. -/
-def t (k : Type u) [Field k] : coordRing k :=
+/-- The generator `t = X 1` of `MvPolynomial (Fin 2) k`. -/
+def t (k : Type u) [Field k] : (MvPolynomial (Fin 2) k) :=
   MvPolynomial.X 1
 
 /-- The base scheme `Spec(Λ)`. -/
 abbrev baseScheme (k : Type u) [Field k] : Scheme.{u} :=
-  Spec (CommRingCat.of (coordRing k))
+  Spec (CommRingCat.of (MvPolynomial (Fin 2) k))
 
 /-- The algebraic condition `F(A) = *`: the images of `s` and `t` together with
 finitely many elements annihilated by `s` generate the unit ideal. -/
-def HasF {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A) : Prop :=
+def HasF {k A : Type u} [Field k] [CommRing A] (φ : (MvPolynomial (Fin 2) k) →+* A) : Prop :=
   ∃ n : ℕ, ∃ f : Fin n → A,
     Ideal.span ({φ (s k), φ (t k)} ∪ Set.range f) = ⊤ ∧
       ∀ i : Fin n, f i * φ (s k) = 0
 
 /-- `HasF φ` is the generator/annihilator condition on the `Λ`-algebra `φ`. -/
-theorem hasF_spec {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A) :
+theorem hasF_spec {k A : Type u} [Field k] [CommRing A] (φ : (MvPolynomial (Fin 2) k) →+* A) :
     HasF φ ↔
       ∃ n : ℕ, ∃ f : Fin n → A,
         Ideal.span ({φ (s k), φ (t k)} ∪ Set.range f) = ⊤ ∧
@@ -69,7 +65,7 @@ theorem hasF_spec {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* 
 
 /-- The geometric condition that `V(s, t) ⊆ Spec(A)` has a quasi-compact open
 neighbourhood on which `s` vanishes. -/
-def ExistsQcOpen {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A) : Prop :=
+def ExistsQcOpen {k A : Type u} [Field k] [CommRing A] (φ : (MvPolynomial (Fin 2) k) →+* A) : Prop :=
   ∃ W : (Spec (CommRingCat.of A)).Opens,
     IsCompact (W : Set (Spec (CommRingCat.of A))) ∧
       (Spec (CommRingCat.of A)).zeroLocus
@@ -80,12 +76,12 @@ def ExistsQcOpen {k A : Type u} [Field k] [CommRing A] (φ : coordRing k →+* A
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (φ (s k)))) = 0
 
 /-- The homomorphism `coordRing k → k` sending both `s` and `t` to `0`. -/
-def originEval (k : Type u) [Field k] : coordRing k →+* k :=
+def originEval (k : Type u) [Field k] : (MvPolynomial (Fin 2) k) →+* k :=
   MvPolynomial.eval fun _ : Fin 2 ↦ (0 : k)
 
 /-- The coordinate ring of `U = Spec(k[s, t] / (s))`. -/
 abbrev testRing (k : Type u) [Field k] : Type u :=
-  coordRing k ⧸ Ideal.span ({s k} : Set (coordRing k))
+  (MvPolynomial (Fin 2) k) ⧸ Ideal.span ({s k} : Set (MvPolynomial (Fin 2) k))
 
 /-- The test scheme `U = Spec(k[s, t] / (s))`. -/
 def testScheme (k : Type u) [Field k] : Scheme.{u} :=
@@ -94,7 +90,7 @@ def testScheme (k : Type u) [Field k] : Scheme.{u} :=
 /-- The structure morphism `U ⟶ Spec(Λ)` induced by the quotient `Λ → Λ / (s)`. -/
 def testToBase (k : Type u) [Field k] : testScheme k ⟶ baseScheme k :=
   Spec.map (CommRingCat.ofHom
-    (Ideal.Quotient.mk (Ideal.span ({s k} : Set (coordRing k)))))
+    (Ideal.Quotient.mk (Ideal.span ({s k} : Set (MvPolynomial (Fin 2) k)))))
 
 /-- `U` as an object of `Over (Spec(Λ))`. -/
 def testOver (k : Type u) [Field k] : Over (baseScheme k) :=

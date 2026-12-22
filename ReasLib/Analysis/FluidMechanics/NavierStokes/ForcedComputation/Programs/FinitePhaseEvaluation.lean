@@ -15,7 +15,7 @@ namespace ForcedComputation
 open ShearFlows
 open scoped ContDiff
 
-def IsFastVectorName (a : ℕ → RationalVector) (v : Space) : Prop :=
+def IsFastVectorName (a : ℕ → RationalVector3) (v : Space) : Prop :=
   ∀ n, ‖v - rationalVector (a n)‖ ≤ errorTolerance n
 
 theorem initializedVelocityTolerance_pos (n : ℕ) :
@@ -23,7 +23,7 @@ theorem initializedVelocityTolerance_pos (n : ℕ) :
 
 def initializedVelocityName (loader body : Input)
     (hl : ValidInput loader) (hb : ValidInput body) (α : List (Fin 4))
-    (b : ℕ → RationalSpaceTime) : ℕ → RationalVector := fun n =>
+    (b : ℕ → RationalSpaceTime) : ℕ → RationalVector3 := fun n =>
   evaluateInitializedVelocity loader body hl hb α b ((2 : ℚ) ^ (-(n : ℤ))) (initializedVelocityTolerance_pos n)
 
 theorem initializedVelocityName_spec {loader body : Input}
@@ -36,10 +36,10 @@ theorem initializedVelocityName_spec {loader body : Input}
     ((2 : ℚ) ^ (-(n : ℤ))) (by positivity)
   simpa [initializedVelocityName, errorTolerance] using h
 
-def subtractNatName (c : ℕ) (a b : ℕ → RationalVector) : ℕ → RationalVector :=
+def subtractNatName (c : ℕ) (a b : ℕ → RationalVector3) : ℕ → RationalVector3 :=
   fun n => a (n + c + 1) - (c : ℚ) • b (n + c + 1)
 
-theorem subtractNatName_spec {a b : ℕ → RationalVector} {x y : Space}
+theorem subtractNatName_spec {a b : ℕ → RationalVector3} {x y : Space}
     (ha : IsFastVectorName a x) (hb : IsFastVectorName b y) (c : ℕ) :
     IsFastVectorName (subtractNatName c a b) (x - (c : ℝ) • y) := by
   intro n
@@ -75,12 +75,12 @@ theorem subtractNatName_spec {a b : ℕ → RationalVector} {x y : Space}
     _ = (1 + (c : ℝ)) * errorTolerance (n + c + 1) := by ring
     _ ≤ _ := ht
 
-def phaseName (r : ℕ) (a : ℕ → ℕ → RationalVector) : ℕ → ℕ → ℕ → RationalVector
+def phaseName (r : ℕ) (a : ℕ → ℕ → RationalVector3) : ℕ → ℕ → ℕ → RationalVector3
   | 0, k => a k
   | n + 1, k => subtractNatName (r + n) (phaseName r a n (k + 1)) (phaseName r a n k)
 
 theorem phaseName_spec (r : ℕ) {A : ℝ → Space} (hA : ContDiff ℝ ∞ A) (s : ℝ)
-    {a : ℕ → ℕ → RationalVector}
+    {a : ℕ → ℕ → RationalVector3}
     (ha : ∀ k, IsFastVectorName (a k) (iteratedDeriv k A s)) (n k : ℕ) :
     IsFastVectorName (phaseName r a n k) (iteratedDeriv k (phaseIter r A n) s) := by
   induction n generalizing k with

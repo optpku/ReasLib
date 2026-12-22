@@ -331,8 +331,8 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     exact zero_ne_one he1
   set E : Fin n → ℝ := DifferentialGeometry.Topology.Morse.CellAttachment.recombine d.hk e 0
     with hE
-  have hnE : negPart d.hk E = e := ModelField.negPart_recombine d.hk e 0
-  have hpE : posPart d.hk E = 0 := ModelField.posPart_recombine d.hk e 0
+  have hnE : negPart d.hk E = e := Morse.CellAttachment.negPart_recombine d.hk e 0
+  have hpE : posPart d.hk E = 0 := Morse.CellAttachment.posPart_recombine d.hk e 0
   set r := Real.sqrt (2 * ε) with hr
   have hr0 : 0 < r := Real.sqrt_pos.2 (by positivity)
   have hr2 : r ^ 2 = 2 * ε := Real.sq_sqrt (by positivity)

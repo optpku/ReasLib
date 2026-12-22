@@ -126,6 +126,7 @@ private lemma exists_stationary_between_of_slope_sign
   refine ⟨αStar, hαStar_mem, ?_⟩
   simpa [ψ] using hαStar_zero
 
+omit [CompleteSpace Point] in
 /-- The base point `xk` is the left endpoint when the ray
 is recentered at the stationary point `xk + αStar • dk`. -/
 private lemma stationary_ray_left
@@ -137,6 +138,7 @@ private lemma stationary_ray_left
     _ = xk + (αStar • dk + αStar • (-dk)) := by rw [smul_add]
     _ = (xk + αStar • dk) + αStar • (-dk) := by abel
 
+omit [CompleteSpace Point] in
 /-- The accepted point `xk + αk • dk` is the right endpoint
 when the ray is recentered at `xk + αStar • dk`. -/
 private lemma stationary_ray_right
@@ -171,7 +173,7 @@ private lemma stationary_ray_quadratic_bounds
   have h_stationary_neg : inner ℝ (∇ f xStar) (-dk) = 0 := by
     simpa [xStar, inner_neg_right] using h_stationary
   have h_leftEndpoint : xk = xStar + αStar • (-dk) := by
-    simpa [xStar] using stationary_ray_left xk dk αStar
+    simp [xStar]
   have h_rightEndpoint : xk + αk • dk = xStar + (αk - αStar) • dk := by
     simpa [xStar] using stationary_ray_right xk dk αk αStar
   have h_upperTaylor :=
@@ -210,6 +212,7 @@ private lemma stationary_ray_quadratic_bounds
     linarith
   exact ⟨by simpa [xStar] using h_upper, by simpa [xStar] using h_lower⟩
 
+omit [CompleteSpace Point] in
 /-- Once the common nonzero direction norm is cancelled, the
 strict quadratic comparison along the ray becomes a scalar square comparison in `αk` and `αStar`.
 -/
@@ -362,7 +365,7 @@ theorem armijo_decrease_of_gradientStrongMonotone
     have hdk_ne : dk ≠ 0 := by
       intro hdk_zero
       subst hdk_zero
-      simpa using h_descent
+      simp at h_descent
     have h_squareComparison :
         m * (αk - αStar) ^ 2 < M * αStar ^ 2 :=
       stationary_ray_square_comparison
@@ -414,7 +417,8 @@ theorem armijo_decrease_of_gradientStrongMonotone
     have hscaledGradient :
         ρ * η * (αk * αStar * ‖dk‖ ^ 2) ≤
           ρ * αk * (-inner ℝ (∇ f xk) dk) := by
-      convert hscaledGradient0 using 1 <;> ring
+      convert hscaledGradient0 using 1
+      ring
     have hdecrease_ge_core :
         ρ * η * (αk * αStar * ‖dk‖ ^ 2) ≤ f xk - f (xk + αk • dk) := by
       linarith

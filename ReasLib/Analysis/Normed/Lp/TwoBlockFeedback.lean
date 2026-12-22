@@ -122,7 +122,7 @@ theorem feedbackOperator_prefix_norm_le {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α 
     exact h.trans (add_le_add hq (mul_le_mul_of_nonneg_left hK (abs_nonneg γ)))
   have h := (truncate_pair_norm_le (feedbackOperator α γ y) T).trans
     (add_le_add hF hJ)
-  convert! h using 1 <;> dsimp [A] <;> ring
+  convert! h using 1; dsimp [A]; ring
 
 /-- The zero-state multiplier memory from the two output blocks. -/
 def zeroStateMemory (α : ℝ) (y : ℕ → Fin 2 → E) : ℕ → E :=

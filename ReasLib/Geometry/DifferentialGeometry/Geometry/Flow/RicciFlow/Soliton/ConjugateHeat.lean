@@ -141,7 +141,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
     fun_prop
   have hgradF : MDiffAt
       (T% fun y : M => gradientFun (I := I) G F y) x := by
-    exact (gradFun_contMDiff_total_section (I := I) G F.contMDiff x).mdifferentiableAt
+    exact (Geometry.Operator.gradFun_contMDiff_total (I := I) G F.contMDiff x).mdifferentiableAt
       (by simp)
   let expF : C^∞⟮I, M; Real⟯ :=
     ⟨fun y : M => Real.exp (-F y),
@@ -198,7 +198,7 @@ theorem canonicalConjugateHeatDensity_conjugateHeat
         ring
   have hgradExp : MDiffAt
       (T% fun y : M => gradientFun (I := I) G expF y) x := by
-    exact (gradFun_contMDiff_total_section (I := I) G expF.contMDiff x).mdifferentiableAt
+    exact (Geometry.Operator.gradFun_contMDiff_total (I := I) G expF.contMDiff x).mdifferentiableAt
       (by simp)
   have hlapDensity := laplacian_const_smul (I := I) (LeviCivita (I := I) G) G
     (base ^ p) (f := (expF : M → Real)) (x := x)

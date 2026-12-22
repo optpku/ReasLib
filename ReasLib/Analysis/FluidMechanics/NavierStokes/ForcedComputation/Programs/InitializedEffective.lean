@@ -34,7 +34,7 @@ algorithms; the extra time test only selects between overlapping exact germs. -/
 def evaluateInitializedForce (loader body : Input)
     (hloader : ValidInput loader) (hbody : ValidInput body)
     (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   if (b 6).1 ≤ 0 then 0
   else if (b 6).1 ≤ 1 then
     loader.velocityExpr.evaluateForce (velocityExpr_valid hloader) α a b ε hε
@@ -68,7 +68,7 @@ theorem evaluateInitializedForce_spec {loader body : Input}
       exact force_zero ν z
     rw [hzero, mixedDerivative_zero]
     have hεR : (0 : ℝ) < (ε : ℝ) := by exact_mod_cast hε
-    have hzv : ShearFlows.rationalVector (0 : RationalVector) = 0 := by
+    have hzv : ShearFlows.rationalVector (0 : RationalVector3) = 0 := by
       ext j
       change ((0 : ℚ) : ℝ) = 0
       norm_num

@@ -9,7 +9,15 @@ module
 
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FibrePower
-public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism.ClosedImmersion.Complement
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Morphism
+public import Mathlib.CategoryTheory.CommSq
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Closed.InverseImage
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Points.Comparison
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleLocal
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Atlas.Input
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FieldPoints
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.FreeQuotient
 public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.GlobalSections
 public import ReasLib.RepresentationTheory.PermutationSign
@@ -32,7 +40,6 @@ section Generic
 universe v w z
 variable {C : Type v} [Category C] {D : Type w} [Category D] {E : Type z} [Category E]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem offDiagonalWhiskerLeft_comp_eqToHom (A B T : C ⥤ C) (P : Cᵒᵖ ⥤ D) (M : D)
     (w : (Functor.const Cᵒᵖ).obj M ⟶ P)
     (hA : A.op ⋙ P = P) (hB : B.op ⋙ P = P) (hT : T.op ⋙ P = P)
@@ -54,7 +61,8 @@ private theorem offDiagonalPushforward_eqToIso_hom (J : GrothendieckTopology C) 
       eqToHom h := by
   subst B
   ext V
-  simp [Functor.sheafPushforwardContinuousIso, Functor.sheafPushforwardContinuousNatTrans] <;> rfl
+  simp [Functor.sheafPushforwardContinuousIso, Functor.sheafPushforwardContinuousNatTrans]
+  rfl
 
 private theorem offDiagonalWhiskerLeft_id_eqToHom (A : C ⥤ C) (P : Cᵒᵖ ⥤ D) (M : D)
     (w : (Functor.const Cᵒᵖ).obj M ⟶ P) (hA : A.op ⋙ P = P) (hId : A = 𝟭 C) :

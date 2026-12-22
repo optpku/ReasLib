@@ -206,7 +206,7 @@ lemma coordinateShiftedObjective_lowerBound_nonnegative
       have hσ2 : 0 < σ2 := by
         simpa using (hpos 0 h0_mem i)
       exact add_pos_of_nonneg_of_pos (le_max_right _ _) hσ2
-    exact PoissonLikelihood.coordinateObjective_le_of_pos hai (hpos f hf i)
+    exact poissonTerm_self_le hai (hpos f hf i)
   have hsum :
       (∑ i : Fin n,
         ((max (d i) 0 + σ2) - (max (d i) 0 + σ2) * Real.log (max (d i) 0 + σ2))) ≤

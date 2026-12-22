@@ -19,6 +19,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
@@ -229,11 +230,11 @@ theorem segmentDom_not_conj
       exact Real.sqrt_pos.mpr (g.pos x v hv0)
     have hinner : g.inner x v v = ℓ ^ 2 := by
       rw [hℓ_def]
-      exact (Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)).symm
+      exact (Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x v)).symm
     let u : E := (ℓ⁻¹ • v : E)
     have hunit : g.inner x u u = 1 := by
       dsimp [u]
-      rw [gInner_smul_self (I := I) g x ℓ⁻¹ v, hinner]
+      rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x ℓ⁻¹ v, hinner]
       have hpow : (ℓ⁻¹) ^ 2 * ℓ ^ 2 = 1 := by
         rw [← mul_pow, inv_mul_cancel₀ (ne_of_gt hℓ_pos), one_pow]
       exact hpow
@@ -271,7 +272,7 @@ theorem segmentDom_not_conj
         rw [← (ENNReal.ofReal_toReal hfin)]
         congr 1
         exact hv.symm.trans hℓ_def.symm
-      have hd := DifferentialGeometry.edistOf_le_arcLength (I := I) g
+      have hd := DifferentialGeometry.riemannianEDistOf_le_arcLength (I := I) g
         (a := 0) (b := ℓ) hℓ_pos.le hη
       have hdist_le' : riemannianEDist I x (η ℓ) ≤
           ENNReal.ofReal (arcLength (I := I) g η 0 ℓ) := by
@@ -1303,7 +1304,7 @@ theorem gBall_model_int
                       (show TangentSpace I x from (r.1 • u.1))) ≤ R
                   have hbval : g.inner x u.1 u.1 =
                       (Real.sqrt (g.inner x u.1 u.1)) ^ 2 :=
-                    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)).symm
+                    (Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x u.1)).symm
                   have hsq : g.inner x (show TangentSpace I x from (r.1 • u.1))
                         (show TangentSpace I x from (r.1 • u.1))
                       = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2 := by
@@ -1312,10 +1313,11 @@ theorem gBall_model_int
                         = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2
                     calc
                       g.inner x (r.1 • (u.1 : TangentSpace I x)) (r.1 • (u.1 : TangentSpace I x))
-                          = r.1 ^ 2 * g.inner x u.1 u.1 := gInner_smul_self (I := I) g x r.1 u.1
+                          = r.1 ^ 2 * g.inner x u.1 u.1 :=
+                            SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x r.1 u.1
                       _ = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2 := by
                             rw [mul_pow]
-                            conv_lhs => rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)]
+                            conv_lhs => rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x u.1)]
                   rw [hsq]
                   rw [Real.sqrt_sq_eq_abs]
                   rw [abs_of_nonneg (mul_nonneg r.2.le hc.le)]
@@ -1330,7 +1332,7 @@ theorem gBall_model_int
                   intro hmem_ball
                   have hbval : g.inner x u.1 u.1 =
                       (Real.sqrt (g.inner x u.1 u.1)) ^ 2 :=
-                    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)).symm
+                    (Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x u.1)).symm
                   have hsq : Real.sqrt (g.inner x (show TangentSpace I x from (r.1 • u.1))
                         (show TangentSpace I x from (r.1 • u.1)))
                       = r.1 * Real.sqrt (g.inner x u.1 u.1) := by
@@ -1409,7 +1411,7 @@ theorem gBall_model_int
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private lemma segmentBall_vol_le_explicit
+lemma segmentBall_vol_le
     [ConnectedSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)
@@ -1491,26 +1493,6 @@ private lemma segmentBall_vol_le_explicit
           ∂(modelHaar (E := E)).toSphere)
         * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
           simpa [F] using hstep4
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem segmentBall_vol_le [ConnectedSpace M] [PseudoEMetricSpace M]
-    [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun (x : M) ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (x : M) {q R : ℝ} (hq : 0 ≤ q) (hR : 0 < R)
-    (hd : 0 < Module.finrank ℝ E - 1)
-    (hRic : RicciBoundedBelow (I := I) g
-      (-(((Module.finrank ℝ E - 1 : ℕ) : ℝ) * q ^ 2))) :
-    riemannianVolumeMeasure (I := I) (M := M) g
-        {y : M | riemannianEDist I x y < ENNReal.ofReal R}
-      ≤ (∫⁻ θ : sphere (0 : E) 1,
-          ENNReal.ofReal (normalChartDensity (I := I) g x 0 *
-            (Real.sqrt (g.inner x θ.1 θ.1) ^ (Module.finrank ℝ E))⁻¹)
-          ∂(modelHaar (E := E)).toSphere)
-        * ENNReal.ofReal (hyperbolicRadialVolume q (Module.finrank ℝ E - 1) R) := by
-  exact segmentBall_vol_le_explicit (I := I) g hEnorm x hq hR hd hRic
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1608,7 +1590,7 @@ private lemma gUnit_speedSq_one
       (((Real.sqrt (g.inner x v v))⁻¹ • v) : TangentSpace I x) = 1 := by
   have hpos : 0 < g.inner x v v := g.pos x v hvne
   have hℓ : Real.sqrt (g.inner x v v) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hpos)
-  rw [gInner_smul_self (I := I) g x (Real.sqrt (g.inner x v v))⁻¹ v]
+  rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (Real.sqrt (g.inner x v v))⁻¹ v]
   calc
     ((Real.sqrt (g.inner x v v))⁻¹) ^ 2 * g.inner x v v =
         ((Real.sqrt (g.inner x v v))⁻¹) ^ 2 * (Real.sqrt (g.inner x v v)) ^ 2 := by
@@ -1645,7 +1627,7 @@ private lemma segmentDom_ext_dist
     exact ((mem_segmentDom (I := I) (g := g) (hEnorm := hEnorm) (x := x)
       (v := ((ℓ + ε) • u : TangentSpace I x))).mp hseg').symm
   have hsqrt : Real.sqrt (g.inner x ((ℓ + ε) • u) ((ℓ + ε) • u)) = ℓ + ε := by
-    rw [gInner_smul_self (I := I) g x (ℓ + ε) u]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (ℓ + ε) u]
     have hu : g.inner x u u = 1 := by
       simpa [u, ℓ] using gUnit_speedSq_one (I := I) g x v hvne
     rw [hu, mul_one]
@@ -1687,31 +1669,6 @@ private lemma segmentDom_same_length
   rw [h1, h2]
   congr 1
   rw [hvw]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-  [IsManifold I ∞ M] [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)] in
-private lemma mfderiv_shift_apply
-    {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I (∞ : WithTop ℕ∞) γ) (T a : ℝ) :
-    (mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => γ (s + T)) a (1 : ℝ) : E)
-      = (mfderiv 𝓘(ℝ, ℝ) I γ (a + T) (1 : ℝ) : E) := by
-  have hshift : HasMFDerivAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => s + T)
-      a (ContinuousLinearMap.id ℝ ℝ) := by
-    apply hasMFDerivAt_iff_hasFDerivAt.mpr
-    exact (hasFDerivAt_id a).add_const T
-  have hγ_at : HasMFDerivAt 𝓘(ℝ, ℝ) I γ (a + T) (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) := by
-    exact (hγ.contMDiffAt.mdifferentiableAt (by norm_num)).hasMFDerivAt
-  have hη_mfderiv : mfderiv 𝓘(ℝ, ℝ) I (γ ∘ (fun s : ℝ => s + T)) a
-      = (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)).comp (ContinuousLinearMap.id ℝ ℝ) :=
-    (hγ_at.comp a hshift).mfderiv
-  change (mfderiv 𝓘(ℝ, ℝ) I (γ ∘ (fun s : ℝ => s + T)) a (1 : ℝ) : E)
-      = (mfderiv 𝓘(ℝ, ℝ) I γ (a + T) (1 : ℝ) : E)
-  rw [hη_mfderiv]
-  change (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) ((ContinuousLinearMap.id ℝ ℝ) (1 : ℝ))
-      = (mfderiv 𝓘(ℝ, ℝ) I γ (a + T)) (1 : ℝ)
-  simp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -1817,7 +1774,7 @@ private lemma expMapIntrinsic_injective_early
     have hσ' : σ t = γv (t + ℓ) := rfl
     have hmfd : (mfderiv 𝓘(ℝ, ℝ) I σ t (1 : ℝ) : E) = (mfderiv 𝓘(ℝ,
       ℝ) I γv (t + ℓ) (1 : ℝ) : E) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γv) hγv_smooth ℓ t
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γv) hγv_smooth ℓ t
       simpa [σ] using h
     rw [hσ', hmfd]
     dsimp only [γv]
@@ -1840,7 +1797,7 @@ private lemma expMapIntrinsic_injective_early
       hℓpos hε (hγw_geo.isGeodesicOn (Set.Icc 0 ℓ)) hσgeo hγw_smooth hσsmooth
       hγw_unit hσunit (hjunc := by simpa [σ] using hγvγw.symm) hmin
     have hσ0 : mfderiv 𝓘(ℝ, ℝ) I σ 0 (1 : ℝ) = mfderiv 𝓘(ℝ, ℝ) I γv ℓ (1 : ℝ) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γv) hγv_smooth ℓ 0
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γv) hγv_smooth ℓ 0
       rw [zero_add] at h
       with_unfolding_all exact h
     rw [← hσ0]
@@ -1858,12 +1815,12 @@ private lemma expMapIntrinsic_injective_early
   have hηvelocity : (mfderiv 𝓘(ℝ, ℝ) I η₁ 0 (1 : ℝ) : E) = (mfderiv 𝓘(ℝ, ℝ) I η₂ 0 (1 : ℝ) : E) := by
     have h1 : (mfderiv 𝓘(ℝ, ℝ) I η₁ 0 (1 : ℝ) : E)
         = (mfderiv 𝓘(ℝ, ℝ) I γw ℓ (1 : ℝ) : E) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γw) hγw_smooth ℓ 0
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γw) hγw_smooth ℓ 0
       rw [zero_add] at h
       with_unfolding_all exact h
     have h2 : (mfderiv 𝓘(ℝ, ℝ) I η₂ 0 (1 : ℝ) : E)
         = (mfderiv 𝓘(ℝ, ℝ) I γv ℓ (1 : ℝ) : E) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γv) hγv_smooth ℓ 0
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γv) hγv_smooth ℓ 0
       rw [zero_add] at h
       with_unfolding_all exact h
     rw [h1, h2]
@@ -1873,13 +1830,13 @@ private lemma expMapIntrinsic_injective_early
   have hu0 : (u : E) = (uw : E) := by
     have h1 : (mfderiv 𝓘(ℝ, ℝ) I η₁ (-ℓ) (1 : ℝ) : E)
         = (mfderiv 𝓘(ℝ, ℝ) I γw 0 (1 : ℝ) : E) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γw) hγw_smooth ℓ (-ℓ)
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γw) hγw_smooth ℓ (-ℓ)
       have hneg : (-ℓ + ℓ : ℝ) = 0 := by ring
       rw [hneg] at h
       with_unfolding_all exact h
     have h2 : (mfderiv 𝓘(ℝ, ℝ) I η₂ (-ℓ) (1 : ℝ) : E)
         = (mfderiv 𝓘(ℝ, ℝ) I γv 0 (1 : ℝ) : E) := by
-      have h := mfderiv_shift_apply (I := I) (γ := γv) hγv_smooth ℓ (-ℓ)
+      have h := Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) (γ := γv) hγv_smooth ℓ (-ℓ)
       have hneg : (-ℓ + ℓ : ℝ) = 0 := by ring
       rw [hneg] at h
       with_unfolding_all exact h
@@ -2023,7 +1980,6 @@ private lemma intrinsicJacobi_smul
       = c⁻¹ • (mfderiv 𝓘(ℝ, ℝ) I G 0) 1
   rw [smul_apply, ContinuousLinearMap.id_apply]
   exact ContinuousLinearMap.map_smul (mfderiv 𝓘(ℝ, ℝ) I G 0) c⁻¹ (1 : ℝ)
-
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

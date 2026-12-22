@@ -34,11 +34,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (L : PointedRiemannianManifold.{u, uE, uH} (I := I))
 
-local instance reductionTopology : TopologicalSpace L.M := L.topology
-local instance reductionCharted : ChartedSpace H L.M := L.charted
-local instance reductionSmooth : IsManifold I ∞ L.M := L.smooth
-local instance reductionT2 : T2Space L.M := L.t2
-local instance reductionSigma : SigmaCompactSpace L.M := L.sigmaCompact
+attribute [local instance] PointedRiemannianManifold.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
 theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompactShrinkerIsometryModels
     (hdim : Module.finrank ℝ E = 3) (hcomplete : MetricComplete (I := I) L)

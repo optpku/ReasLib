@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/SheetFlows/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import Mathlib
 
 namespace OAI
@@ -16,7 +17,6 @@ open scoped BigOperators
 
 namespace Solenoidal
 
-abbrev Plane := Fin 2 → ℝ
 abbrev Space := Fin 3 → ℝ
 abbrev SpaceTime := ℝ × Space
 abbrev Field := ℝ → Space → Space

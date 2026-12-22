@@ -103,7 +103,7 @@ right-derived value. -/
 @[stacks 05SX "terminal identity denominator"]
 theorem computesAt [S.ContainsIdentities] (hQ : S.Q.FullyFaithfulTo X) :
     RightDerived.ComputesAt F S X := by
-  letI := hasPointwise (F := F) hQ
+  let := hasPointwise (F := F) hQ
   exact { toDefinedAt := definedAt hQ, isIso_valueLeg := isIso_valueLeg hQ }
 
 end RightDerived.IdentityDenominator
@@ -178,7 +178,7 @@ value. -/
 @[stacks 05SX "initial identity denominator"]
 theorem computesAt [S.ContainsIdentities] (hQ : S.Q.FullyFaithfulFrom X) :
     LeftDerived.ComputesAt F S X := by
-  letI := hasPointwise (F := F) hQ
+  let := hasPointwise (F := F) hQ
   exact { toDefinedAt := definedAt hQ, isIso_valueProjection := isIso_valueProjection hQ }
 
 end LeftDerived.IdentityDenominator

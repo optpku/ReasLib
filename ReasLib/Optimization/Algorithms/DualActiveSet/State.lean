@@ -276,6 +276,7 @@ multiplier is supported on the working set together with any remembered entering
 structure IsDualMethodConsistentControlState
     (P : DualMethodProblem n m)
     (s : DualMethodControlState n m) : Prop where
+  /-- Forgetting the entering index preserves consistency of the underlying stage. -/
   stage_consistent : IsDualMethodConsistentState P s.stage
   multiplier_support :
     DualMethodMultiplierSupported s.stage.workingSet s.entering s.stage.multiplier
@@ -289,15 +290,6 @@ def IsDualMethodConsistentControlState.atSelection
     IsDualMethodConsistentControlState P (DualMethodControlState.atSelection s) where
   stage_consistent := h
   multiplier_support := hSupported
-
-/-- Forgetting the remembered entering index from a consistent control state recovers the
-underlying stage consistency. -/
-theorem isDualMethodConsistentControlState_toStage
-    (P : DualMethodProblem n m)
-    (s : DualMethodControlState n m)
-    (h : IsDualMethodConsistentControlState P s) :
-    IsDualMethodConsistentState P s.stage :=
-  h.stage_consistent
 
 /-- The dual method is active at a state exactly when some residual is positive. -/
 def DualMethodState.active

@@ -22,7 +22,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {x : M}
 
-
 omit [FiniteDimensional ℝ E] in
 private theorem tensor02_vec2_smul
     (Q : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
@@ -33,7 +32,6 @@ private theorem tensor02_vec2_smul
   rw [hfun]
   have hmap := Q.map_smul_univ (fun _ : Fin 2 => c) (vec2 (I := I) v v)
   simpa [Fin.prod_univ_two, pow_two, smul_eq_mul] using hmap
-
 
 omit [FiniteDimensional ℝ E] in
 private theorem metric_inner_smul_self
@@ -93,5 +91,27 @@ theorem tensor02_quadForm_abs_le_of_unit_bound
   · refine tensor02_quadForm_le_of_unit_bound g Q (Λ := Λ) ?_ v
     intro u hu
     exact le_trans (le_abs_self _) (hunit u hu)
+
+omit [FiniteDimensional ℝ E] in
+theorem vec4_norm_prod_le_of_orthonormal
+    {Idx : Type*} [DecidableEq Idx]
+    (g : SmoothRiemannianMetric I M) {q : M}
+    (basis : Module.Basis Idx Real (TangentSpace I q))
+    (hON : ∀ i j : Idx,
+      g.inner q (basis i) (basis j) =
+        if i = j then (1 : Real) else 0)
+    (J V : TangentSpace I q) (i : Idx) :
+    (∏ a : Fin 4, Real.sqrt (g.inner q
+        ((vec4 (I := I) J V V (basis i)) a)
+        ((vec4 (I := I) J V V (basis i)) a))) ≤
+      Real.sqrt (g.inner q J J) *
+        (Real.sqrt (g.inner q V V)) ^ 2 := by
+  have hunit : Real.sqrt (g.inner q (basis i) (basis i)) = 1 := by
+    rw [hON i i]
+    simp
+  rw [Fin.prod_univ_four]
+  simp [vec4, hunit, pow_two]
+  ring_nf
+  exact le_rfl
 
 end DifferentialGeometry.Geometry.Curvature

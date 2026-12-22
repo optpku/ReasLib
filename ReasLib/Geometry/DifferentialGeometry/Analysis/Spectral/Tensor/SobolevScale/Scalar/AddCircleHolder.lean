@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevSca
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2.SmoothSections.ScalarNorm
 import Mathlib.Topology.Sequences
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleAgmon
 
 noncomputable section
 
@@ -27,14 +28,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem norm_sq_eq_integral_scalar0_sq
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S : SmoothCcTensor g 0 0) :
-    ‖S‖ ^ 2 = ∫ z, (TensorRSField.scalar0 S.toSection z) ^ 2
-      ∂riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g := by
-  rw [← real_inner_self_eq_norm_sq, SmoothCcTensor.inner_eq_integral_scalar0_mul]
-  simp only [pow_two]
 
 private theorem exists_scalar0_sub_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -72,12 +65,11 @@ private theorem exists_scalar0_sub_le
     calc
       _ ≤ Real.sqrt (K * ‖parameterDerivativeCcTensor g S‖ ^ 2) := by
         apply Real.sqrt_le_sqrt
-        simpa only [← norm_sq_eq_integral_scalar0_sq] using hint
+        simpa only [← Internal.norm_sq_eq_integral_scalar0_sq] using hint
       _ = _ := by rw [Real.sqrt_mul hK.le, Real.sqrt_sq (norm_nonneg _)]
   have h := u.toFun_sub_le hy hx
   rw [hu hx, hu hy, Real.norm_eq_abs] at h
   exact h.trans ((mul_le_mul_of_nonneg_left hd (Real.sqrt_nonneg _)).trans_eq (by ring))
-
 
 theorem exists_scalarH1ToContinuous_coe_sub_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :

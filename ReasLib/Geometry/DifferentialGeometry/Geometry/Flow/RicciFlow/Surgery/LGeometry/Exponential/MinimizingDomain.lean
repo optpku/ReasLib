@@ -25,7 +25,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 variable {H : ObservedHistory.{u}}
 
-private theorem setLIntegral_eq_zero_of_forall_mem {X : Type*} [MeasurableSpace X]
+protected theorem Internal.setLIntegral_eq_zero_of_forall_mem {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
   rw [lintegral_def, ← le_zero_iff]
@@ -249,7 +249,7 @@ theorem setLIntegral_regularMinimizerEndpoints_eq (hv : 0 < v)
         ∫⁻ q in E \ I, H.regularizedDensity first last hle T B v p q ∂μ :=
         lintegral_union_le _ _ _
     _ = ∫⁻ q in I, H.regularizedDensity first last hle T B v p q ∂μ := by
-        rw [setLIntegral_eq_zero_of_forall_mem μ
+        rw [Internal.setLIntegral_eq_zero_of_forall_mem μ
           fun q hq => regularizedDensity_eq_zero_of_mem_diff_image hfloor hv hT hq, add_zero]
 
 end MinDomain

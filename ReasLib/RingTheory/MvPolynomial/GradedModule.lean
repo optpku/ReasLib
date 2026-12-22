@@ -24,8 +24,6 @@ its summand, and `MvPolynomial.GradedModule.grade` is the range of that insertio
 
 noncomputable section
 
-set_option backward.privateInPublic true
-
 open scoped TensorProduct
 
 universe u v w

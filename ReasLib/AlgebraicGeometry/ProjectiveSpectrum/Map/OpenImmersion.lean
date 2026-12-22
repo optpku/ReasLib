@@ -94,7 +94,7 @@ theorem projMapDomain_eq_top_of_isIso_awayMap
     have hu := (hpsig.pow n).mul_val_inv
     have heq : x = (↑((hpsig.pow n).unit⁻¹) : B) * (x * (psi g) ^ n) := by
       have hu' : (↑((hpsig.pow n).unit⁻¹) : B) * (psi g) ^ n = 1 := by
-        simpa [mul_comm] using hu
+        simp [mul_comm]
       calc
         x = 1 * x := by rw [one_mul]
         _ = ((↑((hpsig.pow n).unit⁻¹) : B) * (psi g) ^ n) * x := by rw [hu']

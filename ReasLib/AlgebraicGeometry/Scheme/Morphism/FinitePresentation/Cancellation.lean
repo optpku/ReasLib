@@ -31,11 +31,11 @@ theorem LocallyOfFinitePresentation.of_comp
     [LocallyOfFinitePresentation (f ≫ g)] [LocallyOfFiniteType g] :
     LocallyOfFinitePresentation f := by
   let h : LocallyOfFinitePresentation (f ≫ g) := inferInstance
-  letI : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
+  let : IsZariskiLocalAtTarget @LocallyOfFinitePresentation.{u} :=
     @HasRingHomProperty.instIsZariskiLocalAtTarget
       (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
       instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation
-  letI : IsZariskiLocalAtSource @LocallyOfFinitePresentation.{u} :=
+  let : IsZariskiLocalAtSource @LocallyOfFinitePresentation.{u} :=
     @HasRingHomProperty.instIsZariskiLocalAtSource
       (@LocallyOfFinitePresentation.{u}) (@RingHom.FinitePresentation)
       instHasRingHomPropertyLocallyOfFinitePresentationFinitePresentation

@@ -23,7 +23,7 @@ open DifferentialGeometry.PDE.RicciFlow.Perelman
 
 universe u
 
-private theorem intervalIntegrable_lRegularizedLagrangian
+protected theorem Internal.intervalIntegrable_lRegularizedLagrangian
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := M) D) (hS : IsSolutionOn S)
@@ -127,7 +127,7 @@ theorem sum_lRegularizedAction_backwardSurvivorMap
       lRegularizedAction S T α (t 0) (t n) := by
   have hint (k : ℕ) (hk : k < n) :
       IntervalIntegrable (lRegularizedLagrangian S T α) volume (t k) (t (k + 1)) := by
-    exact intervalIntegrable_lRegularizedLagrangian S hS T (t k) (t (k + 1)) α hα
+    exact Internal.intervalIntegrable_lRegularizedLagrangian S hS T (t k) (t (k + 1)) α hα
       (hcarrier k hk)
   calc
     _ = ∑ k : Fin n, lRegularizedAction S T α (t k.val) (t (k.val + 1)) := by

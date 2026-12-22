@@ -64,13 +64,13 @@ def targetMask (d : Input) (i : Fin d.instructions.length) : Plane → ℝ :=
   planarMask d.period (d.targets i) d.targetRadius
 
 def heightMask (d : Input) (i : Fin d.instructions.length) : ℝ → ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   circleMask d.period (d.privateHeight i - 2*d.heightRadius)
     (d.privateHeight i - d.heightRadius) (d.privateHeight i + d.heightRadius)
     (d.privateHeight i + 2*d.heightRadius) (d.privateHeight i)
 
 def horizontalProfile (d : Input) (i : Fin d.instructions.length) (j : Fin 2) : ℝ → ℝ :=
-  letI := twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   periodize d.period (fun x => (x - (d.sources i).center j) *
     Real.smoothWindow (d.horizontalBox.lower j - 2*d.horizontalRadius)
       (d.horizontalBox.lower j - d.horizontalRadius)

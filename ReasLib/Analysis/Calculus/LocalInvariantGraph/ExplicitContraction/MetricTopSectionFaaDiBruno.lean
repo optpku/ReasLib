@@ -13,6 +13,7 @@ module
 
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionAnalyticBasics
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import ReasLib.Analysis.Calculus.LocalInvariantGraph.FaaDiBruno
 public section
 noncomputable section
 open scoped BigOperators NNReal Topology
@@ -38,55 +39,6 @@ of order `c.length < m` (continuous since `ζ` is `Cᵐ`), evaluated at a contin
 whose entries are `iteratedDeriv (c.partSize j) Φ` with `c.partSize j ≤ m` (continuous since `Φ`
 is `Cᵐ`).  No `C¹` control on the remainder itself is assumed.
 -/
-
-/-- An ordered finpartition of `m` has length `m` exactly when it is the atomic
-partition into singletons. -/
-private theorem orderedFinpartition_length_eq_iff_atomic
-    {m : ℕ} (c : OrderedFinpartition m) :
-    c.length = m ↔ c = OrderedFinpartition.atomic m := by
-  constructor
-  · intro hlen
-    -- With `length = m`, the `m` part sizes (each `≥ 1`) sum to `m`, hence all equal `1`.
-    have hsum : ∑ j, c.partSize j = m := by
-      have h : ∑ (j : Fin c.length), ∑ _r : Fin (c.partSize j), (1 : ℕ) = ∑ _i : Fin m, (1 : ℕ) :=
-        c.sum_sigma_eq_sum (fun _ => (1 : ℕ))
-      simpa using h
-    have hall : ∀ j, c.partSize j = 1 := by
-      intro j
-      have hle : ∀ k, 1 ≤ c.partSize k := fun k => c.partSize_pos k
-      by_contra hne
-      have hlt : 1 < c.partSize j := lt_of_le_of_ne (hle j) (Ne.symm hne)
-      have hcard : (Finset.univ : Finset (Fin c.length)).card = m := by simp [hlen]
-      have hgt : ∑ k, c.partSize k > ∑ _k : Fin c.length, (1 : ℕ) := by
-        refine Finset.sum_lt_sum (fun k _ => hle k) ⟨j, Finset.mem_univ j, hlt⟩
-      simp only [Finset.sum_const, hcard, smul_eq_mul, mul_one] at hgt
-      omega
-    -- Destructure `c` and substitute the length equality, so the ambient `Fin m` and the
-    -- part-index type `Fin length` become the same `Fin m`; then the greatest-element self-map
-    -- `j ↦ emb j 0` of `Fin m` is strictly monotone, hence the identity.
-    rcases c with ⟨length, partSize, hpos, emb, hmono, hpmono, hdisj, hcov⟩
-    dsimp only at hlen hall
-    subst length
-    obtain rfl : partSize = fun _ ↦ 1 := funext hall
-    have hg : StrictMono (fun j : Fin m => emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) := hpmono
-    have hid : ∀ j : Fin m,
-        emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ =
-          j := by
-      have hfun : (fun j : Fin m => emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) = id :=
-        le_antisymm hg.le_id hg.id_le
-      intro j
-      exact congrFun hfun j
-    -- Every `emb j : Fin 1 → Fin m` is determined by its value at `0`, which equals `j`.
-    have hemb : ∀ (j : Fin m) (r : Fin 1), emb j r = j := by
-      intro j r
-      have hr : r = ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ := Subsingleton.elim _ _
-      rw [hr]
-      exact hid j
-    simpa [OrderedFinpartition.ext_iff, OrderedFinpartition.atomic, funext_iff,
-      Fin.forall_fin_one] using hemb
-  · intro h
-    subst h
-    simp [OrderedFinpartition.atomic]
 
 /-- The order-`m` iterated derivative of the
 composition `ζ ∘ (centerMap ζ)` splits into the isolated atomic top term
@@ -151,7 +103,7 @@ theorem iteratedDeriv_zeta_comp_centerMap_atomic_split
   apply Finset.sum_congr _ (fun _ _ => rfl)
   ext c
   simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and,
-    ne_eq, orderedFinpartition_length_eq_iff_atomic]
+    ne_eq, GraphIterateBounds.orderedPartition_length_eq_iff_atomic]
 
 /-- At a point where the center-map derivative is nonzero, the order-`m` graph derivative
 at the image point is the composition derivative minus the non-atomic Faà-di-Bruno sum,
@@ -258,88 +210,6 @@ theorem iteratedDeriv_zeta_comp_centerMap_remainder_continuous
   -- The evaluation of a continuous multilinear map on a continuously varying vector is continuous.
   exact hjet.eval hvec
 
-/-- Every indexed part of an ordered finpartition with length different from one has
-size strictly below the size of the partitioned finite set. -/
-private theorem orderedFinpartition_partSize_lt_of_length_ne_one
-    {m : ℕ} (c : OrderedFinpartition m) (hlen : c.length ≠ 1) (j : Fin c.length) :
-    c.partSize j < m := by
-  have hlength : 1 < c.length := by
-    have hjlt : j.val < c.length := j.isLt
-    omega
-  have hcard : 1 < Fintype.card (Fin c.length) := by
-    simpa using hlength
-  obtain ⟨k, hkj⟩ := Fintype.exists_ne_of_one_lt_card hcard j
-  have hsum : ∑ i, c.partSize i = m := by
-    have h : ∑ (i : Fin c.length), ∑ _r : Fin (c.partSize i), (1 : ℕ) =
-        ∑ _i : Fin m, (1 : ℕ) :=
-      c.sum_sigma_eq_sum (fun _ ↦ (1 : ℕ))
-    simpa using h
-  have hsum_erase :
-      (∑ i ∈ Finset.univ.erase j, c.partSize i) + c.partSize j = m := by
-    calc
-      (∑ i ∈ Finset.univ.erase j, c.partSize i) + c.partSize j =
-          ∑ i, c.partSize i := Finset.sum_erase_add _ _ (Finset.mem_univ j)
-      _ = m := hsum
-  have hk_mem : k ∈ Finset.univ.erase j := by
-    rw [Finset.mem_erase]
-    exact ⟨hkj, Finset.mem_univ k⟩
-  have hk_le : c.partSize k ≤ ∑ i ∈ Finset.univ.erase j, c.partSize i :=
-    Finset.single_le_sum (fun _ _ ↦ Nat.zero_le _) hk_mem
-  have hk_pos : 0 < c.partSize k := c.partSize_pos k
-  omega
-
-/-- If `m ≥ 2` and the outer map and inner curve are `Cᵐ`, the Faà-di-Bruno summand
-of a partition of length different from `m` and `1` is `C¹`. Both the outer jet
-and every inner derivative in the summand have order strictly below `m`. -/
-private theorem orderedFinpartition_evaluation_contDiff_one
-    {Z Y : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (g : Z → Y) (f : ℝ → Z) {m : ℕ} (hm : 2 ≤ m)
-    (hg : ContDiff ℝ m g) (hf : ContDiff ℝ m f)
-    (c : OrderedFinpartition m) (hlenm : c.length ≠ m) (hlen1 : c.length ≠ 1) :
-    ContDiff ℝ 1 (fun u ↦ iteratedFDeriv ℝ c.length g (f u)
-      (fun j ↦ iteratedDeriv (c.partSize j) f u)) := by
-  have hlength_lt : c.length < m := lt_of_le_of_ne c.length_le hlenm
-  have houter_order_nat : 1 + c.length ≤ m := by
-    omega
-  have houter_order :
-      (1 : WithTop ℕ∞) + (c.length : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-    exact_mod_cast houter_order_nat
-  have houter : ContDiff ℝ 1 (iteratedFDeriv ℝ c.length g) :=
-    hg.iteratedFDeriv_right houter_order
-  have hone_nat : 1 ≤ m := by
-    omega
-  have hone : (1 : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-    exact_mod_cast hone_nat
-  have hf_one : ContDiff ℝ 1 f := hf.of_le hone
-  have hjet : ContDiff ℝ 1
-      (fun u ↦ iteratedFDeriv ℝ c.length g (f u)) :=
-    houter.comp hf_one
-  have hvec : ContDiff ℝ 1
-      (fun u ↦ (fun j ↦ iteratedDeriv (c.partSize j) f u)) := by
-    rw [contDiff_pi]
-    intro j
-    have hpart_lt : c.partSize j < m :=
-      orderedFinpartition_partSize_lt_of_length_ne_one c hlen1 j
-    have hpart_order_nat : c.partSize j + 1 ≤ m := by
-      omega
-    have hpart_order :
-        ((c.partSize j + 1 : ℕ) : WithTop ℕ∞) ≤ (m : WithTop ℕ∞) := by
-      exact_mod_cast hpart_order_nat
-    have hf_succ : ContDiff ℝ (c.partSize j + 1 : ℕ) f :=
-      hf.of_le hpart_order
-    exact (contDiff_nat_succ_iff_contDiff_one_iteratedDeriv.mp hf_succ).2
-  have hevaluation : ContDiff ℝ 1
-      (fun p : (Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z) ↦ p.1 p.2) := by
-    have heval : AnalyticOnNhd ℝ
-        (fun p : (Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z) ↦ p.1 p.2)
-        (Set.univ : Set ((Z [×c.length]→L[ℝ] Y) × (Fin c.length → Z))) :=
-      ContinuousLinearMap.analyticOnNhd_uncurry_of_multilinear
-        (ContinuousLinearMap.id ℝ (Z [×c.length]→L[ℝ] Y))
-        (s := Set.univ)
-    exact heval.contDiff
-  simpa only [Function.comp_def] using hevaluation.comp (hjet.prodMk hvec)
-
 /-- If the graph is `Cʳ` and `2 ≤ r ≤ d.nu`, the order-`r` center-map Faà-di-Bruno
 sum over partitions of length different from `r` and `1` is `C¹`. These exclusions
 leave one derivative for the outer jet and each inner derivative. -/
@@ -359,7 +229,7 @@ theorem iteratedDeriv_zeta_comp_centerMap_length_one_residual_contDiff
   apply ContDiff.sum
   intro c hc
   rw [Finset.mem_filter] at hc
-  exact orderedFinpartition_evaluation_contDiff_one
+  exact Internal.orderedFinpartition_summand_contDiff_one
     (ζ : ℝ → X) (d.centerMap ζ) hr hprev hcenter c hc.2.1 hc.2.2
 
 /-- If the graph is `Cᵐ` and `m ≤ d.nu`, the non-atomic order-`m` Faà-di-Bruno

@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SingularDi
 import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
 import Mathlib.Tactic.Group
+import ReasLib.Geometry.DifferentialGeometry.Topology.PiecewiseLinear.SingularDisk.BoundaryWord.Factorization
 
 open Set Topology
 
@@ -3195,20 +3196,6 @@ theorem not_mem_or_not_mem_of_eq_mul_conj_mul_conj
     (N.mul_mem ha (‹N.Normal›.conj_mem b hb x))
     (‹N.Normal›.conj_mem a⁻¹ (N.inv_mem ha) y)
 
-theorem not_mem_or_not_mem_of_eq_mul_conj_inv_mul
-    {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
-    {l a b x : G}
-    (hl : l = a * (x * (b⁻¹ * a) * x⁻¹)) (hlN : l ∉ N) :
-    a ∉ N ∨ b ∉ N := by
-  by_contra h
-  rw [not_or] at h
-  have ha : a ∈ N := not_not.mp h.1
-  have hb : b ∈ N := not_not.mp h.2
-  apply hlN
-  rw [hl]
-  exact N.mul_mem ha
-    (‹N.Normal›.conj_mem (b⁻¹ * a) (N.mul_mem (N.inv_mem hb) ha) x)
-
 open Classical in
 theorem not_loopClassMeets_or_not_loopClassMeets_of_eq_mul_conj_mul_conj
     {X : Type u} [TopologicalSpace X] [PathConnectedSpace X]
@@ -3273,20 +3260,6 @@ theorem not_mem_or_not_mem_of_four_path_preserving_order
         ((c * a) * (d⁻¹ * c * b⁻¹ * a)⁻¹)
         (N.mul_mem h₁ (N.inv_mem h₂)) (c * b * c⁻¹)⁻¹
       simpa only [inv_inv] using hconj) h₁
-
-theorem four_path_mul_conj_inv_mul_factorization
-    {G : Type*} [Group G] (s t u p : G) :
-    s * t * u * p =
-      (s * u) * ((u⁻¹ * t * u) * ((s * t⁻¹ * u * p⁻¹)⁻¹ * (s * u)) *
-        (u⁻¹ * t * u)⁻¹) := by
-  group
-
-theorem not_mem_or_not_mem_of_four_path_factorization
-    {G : Type*} [Group G] (N : Subgroup G) [N.Normal]
-    {s t u p : G} (hN : s * t * u * p ∉ N) :
-    s * u ∉ N ∨ s * t⁻¹ * u * p⁻¹ ∉ N := by
-  apply not_mem_or_not_mem_of_eq_mul_conj_inv_mul N
-    (four_path_mul_conj_inv_mul_factorization s t u p) hN
 
 open Classical in
 theorem not_loopClassMeets_or_not_loopClassMeets_of_four_path_factorization

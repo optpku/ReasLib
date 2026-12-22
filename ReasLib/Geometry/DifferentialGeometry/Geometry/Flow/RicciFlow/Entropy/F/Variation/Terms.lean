@@ -242,7 +242,7 @@ theorem expWeightedIntegralVariationIntegrand_eq_preIntegrationByParts
       gradPotentialNormSqVariation : M -> Real}
     (hvariation :
       ∀ x : M,
-        fFunctionalBracketVariation scalarCurvatureVariation
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation x =
           -metricVariationRicciHess x +
             weightedDivergenceTrace x + shiftedTrace x +
@@ -253,15 +253,15 @@ theorem expWeightedIntegralVariationIntegrand_eq_preIntegrationByParts
       DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature gradPotentialNormSq)
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x =
       DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity potential x *
           fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential potentialVariation metricVariationTrace
             metricVariationRicciHess weightedDivergenceTrace shiftedTrace x := by
   intro x
   unfold DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand fFunctionalPreIntegrationByPartsIntegrand
-    DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket
   rw [hvariation x]
+  unfold DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket
   unfold DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedMeasureVariationFactor
   ring
 
@@ -278,14 +278,14 @@ theorem expWeightedClosedVariationIntegrand_eq_preIntegrationByParts
     ∀ x : M,
       DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
           closedBracketVariation x =
       DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity potential x *
           fFunctionalPreIntegrationByPartsIntegrand scalarCurvature lapPotential potentialVariation metricVariationTrace
             metricVariationRicciHess weightedDivergenceTrace shiftedTrace x := by
   intro x
   unfold DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand fFunctionalPreIntegrationByPartsIntegrand
-    DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket
+    DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket
   rw [hvariation x]
 
 theorem fFunctionalIntegrationByPartsRemainder_integral_eq_zero [MeasurableSpace M]

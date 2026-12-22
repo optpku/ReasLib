@@ -668,7 +668,7 @@ private theorem quadraticBoundaryLiftingHessian_real
     integral_sq_mul_deriv_deriv_compact_kernel hρ hc, neg_zero, zero_smul, smul_zero,
     ContinuousLinearMap.smulRight_zero, zero_add, add_zero, smul_smul, he]
 
-private theorem uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
+protected theorem Internal.uniqueDiffOn_nonneg_im : UniqueDiffOn ℝ {z : ℂ | 0 ≤ z.im} := by
   apply uniqueDiffOn_convex (convex_halfSpace_im_ge 0)
   refine ⟨Complex.I, mem_interior_iff_mem_nhds.mpr ?_⟩
   have hH : {z : ℂ | 0 < z.im} ∈ 𝓝 Complex.I :=
@@ -685,10 +685,10 @@ private theorem fderivWithin_fderivWithin_quadraticBoundaryLifting
       (quadraticBoundaryLiftingDerivative ρ b) {w : ℂ | 0 ≤ w.im} := by
     intro w hw
     exact (hasFDerivWithinAt_quadraticBoundaryLifting (hρ.of_le (by norm_num)) hρc hb w).fderivWithin
-      (uniqueDiffOn_nonneg_im w hw)
+      (Internal.uniqueDiffOn_nonneg_im w hw)
   rw [fderivWithin_congr' he hz]
   exact (hasFDerivWithinAt_quadraticBoundaryLiftingDerivative hρ hρc hb z).fderivWithin
-    (uniqueDiffOn_nonneg_im z hz)
+    (Internal.uniqueDiffOn_nonneg_im z hz)
 
 theorem fderivWithin_two_quadraticBoundaryLifting_real
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
@@ -706,8 +706,8 @@ theorem laplacianWithin_quadraticBoundaryLifting
     {b : ℝ → F} (hb : Continuous b) {z : ℂ} (hz : 0 ≤ z.im) :
     InnerProductSpace.laplacianWithin (quadraticBoundaryLifting ρ b) {w : ℂ | 0 ≤ w.im} z =
       ∫ q : ℝ, (((1 + q ^ 2) / 2) * deriv (deriv ρ) q) • b (z.re - z.im * q) := by
-  rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ uniqueDiffOn_nonneg_im hz]
-  simp only [iteratedFDerivWithin_two_apply _ uniqueDiffOn_nonneg_im hz,
+  rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ Internal.uniqueDiffOn_nonneg_im hz]
+  simp only [iteratedFDerivWithin_two_apply _ Internal.uniqueDiffOn_nonneg_im hz,
     fderivWithin_fderivWithin_quadraticBoundaryLifting hρ hρc hb hz,
     quadraticBoundaryLiftingHessian, add_apply, ContinuousLinearMap.smulRight_apply,
     Complex.reCLM_apply, Complex.imCLM_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -878,7 +878,7 @@ private theorem contDiffOn_two_laplacian_trace_lifting
   · exact (hasFDerivWithinAt_zero_quadraticBoundaryLifting_real η.contDiff_normed
       η.hasCompactSupport_normed hb s).congr_of_eventuallyEq hew he.eq_of_nhds
   · change InnerProductSpace.laplacianWithin L {z : ℂ | 0 ≤ z.im} (s : ℂ) = b s
-    rw [(InnerProductSpace.laplacianWithin_congr_nhdsWithin hew uniqueDiffOn_nonneg_im).eq_of_nhdsWithin
+    rw [(InnerProductSpace.laplacianWithin_congr_nhdsWithin hew Internal.uniqueDiffOn_nonneg_im).eq_of_nhdsWithin
       (by simp : (s : ℂ) ∈ {z : ℂ | 0 ≤ z.im}),
       laplacianWithin_quadraticBoundaryLifting_real η.contDiff_normed η.hasCompactSupport_normed hb s]
     rw [show (∫ q : ℝ, ρ q) = 1 from η.integral_normed, one_smul]
@@ -1009,9 +1009,9 @@ private theorem laplacian_smul_quadraticBoundaryLifting
       ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hz)
   have he : InnerProductSpace.laplacianWithin (quadraticBoundaryLifting ρ b)
       {w : ℂ | 0 ≤ w.im} z = Laplacian.laplacian (quadraticBoundaryLifting ρ b) z := by
-    rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ uniqueDiffOn_nonneg_im hz.le,
+    rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ Internal.uniqueDiffOn_nonneg_im hz.le,
       InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane]
-    simp only [iteratedFDerivWithin_eq_iteratedFDeriv uniqueDiffOn_nonneg_im hQ hz.le]
+    simp only [iteratedFDerivWithin_eq_iteratedFDeriv Internal.uniqueDiffOn_nonneg_im hQ hz.le]
   have hΔ := (laplacianWithin_quadraticBoundaryLifting hρ hρc hb hz.le)
   rw [he] at hΔ
   have hζi : ContDiffAt ℝ 2 (fun w : ℂ => ζ w.im) z :=
@@ -1066,8 +1066,8 @@ theorem exists_holderOnWith_laplacianWithin_lifting
         hC2.contDiffAt (mem_of_superset
           ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hzpos)
           (fun w hw => (show 0 < w.im from hw).le))
-      rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ uniqueDiffOn_nonneg_im hz]
-      simp only [iteratedFDerivWithin_eq_iteratedFDeriv uniqueDiffOn_nonneg_im hLc hz]
+      rw [InnerProductSpace.laplacianWithin_eq_iteratedFDerivWithin_complexPlane _ Internal.uniqueDiffOn_nonneg_im hz]
+      simp only [iteratedFDerivWithin_eq_iteratedFDeriv Internal.uniqueDiffOn_nonneg_im hLc hz]
       rw [← congrFun (InnerProductSpace.laplacian_eq_iteratedFDeriv_complexPlane L) z]
       exact laplacian_smul_quadraticBoundaryLifting η.contDiff_normed
         η.hasCompactSupport_normed η.contDiff hb hzpos

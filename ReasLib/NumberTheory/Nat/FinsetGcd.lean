@@ -46,7 +46,7 @@ public theorem exists_sum_mul_eq_natCast_gcd {ι : Type*} (s : Finset ι) (f : �
       change (Nat.gcd (f a) g : ℤ) =
         (f a : ℤ) * (if a = a then u else c a * v) +
           ∑ i ∈ s, (f i : ℤ) * (if i = a then u else c i * v)
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       calc
         (Nat.gcd (f a) g : ℤ) = (f a : ℤ) * u + (g : ℤ) * v :=
           Nat.gcd_eq_gcd_ab (f a) g
@@ -57,6 +57,6 @@ public theorem exists_sum_mul_eq_natCast_gcd {ι : Type*} (s : Finset ι) (f : �
           apply Finset.sum_congr rfl
           intro i hi
           have hia : i ≠ a := fun h => ha (h ▸ hi)
-          rw [if_neg hia, mul_assoc]
+          rw [ite_eq_right hia, mul_assoc]
 
 end Finset

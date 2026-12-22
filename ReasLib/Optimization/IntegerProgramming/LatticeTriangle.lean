@@ -629,7 +629,7 @@ private lemma LatticeTriangle.normalized_height_eq_one
     funext k
     fin_cases k <;>
       simp [vertices, weights, p, Fin.sum_univ_three, smul_eq_mul, A, B] <;>
-      field_simp <;>
+      field_simp;
       nlinarith [show ((r : ℤ) : ℝ) + (H : ℝ) * (q : ℝ) = (c : ℝ) by
         exact_mod_cast hcDecomp]
   have hpHull :
@@ -732,13 +732,13 @@ lemma LatticeTriangle.intDet_eq_one_of_pos
         change (a 1 : ℝ) = (b 1 : ℝ) at hcoord
         exact sub_eq_zero.mpr (by exact_mod_cast hcoord.symm)
     rcases honly q hqHull with hqa | hqb | hqc
-    · have hqaReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ a := by simpa [hqa]
+    · have hqaReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ a := by simp [hqa]
       rw [hqaReal] at hqOpen
       exact habReal (left_mem_openSegment_iff.mp hqOpen)
-    · have hqbReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ b := by simpa [hqb]
+    · have hqbReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ b := by simp [hqb]
       rw [hqbReal] at hqOpen
       exact habReal (right_mem_openSegment_iff.mp hqOpen)
-    · have hqcReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ c := by simpa [hqc]
+    · have hqcReal : (Int.cast ∘ q : (Fin 2 → ℝ)) = Int.cast ∘ c := by simp [hqc]
       rw [hqcReal, openSegment_eq_image_lineMap] at hqOpen
       rcases hqOpen with ⟨t, _, htEq⟩
       have ht₀ := congrFun htEq 0

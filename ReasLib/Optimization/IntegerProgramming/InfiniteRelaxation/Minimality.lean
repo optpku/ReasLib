@@ -86,7 +86,7 @@ private theorem pure_integer_valid_function_reset_zero
               simp
         _ = (x.erase 0).sum (fun r n ↦ (n : ℝ) * π r) := herase_sum
     rw [hsum_eq]
-    exact pure_integer_valid_function_one_le_sum hπ herase_feasible
+    exact hπ.one_le_sum herase_feasible
 
 /-- Every minimal valid coefficient function for the pure integer relaxation vanishes at
 the origin. -/
@@ -404,7 +404,7 @@ private theorem pure_integer_valid_function_lower_at_sum
         pureIntegerSplitWeightedSum (ρ := π) (x := x) (r₁ := r₁) (r₂ := r₂) (a := a)
     calc
       1 ≤ y.sum (fun s n ↦ (n : ℝ) * π s) :=
-        pure_integer_valid_function_one_le_sum hπ hy_feasible
+        hπ.one_le_sum hy_feasible
       _ = x.sum (fun s n ↦ (n : ℝ) * ρ s) := by
         rw [hy_sum, hsum_support]
 
@@ -566,7 +566,7 @@ private theorem pure_integer_valid_function_lower_at_integer_translate
             simp
           · simp [ρ, hs_eq]
       rw [hsum_eq]
-      exact pure_integer_valid_function_one_le_sum hπ hx
+      exact hπ.one_le_sum hx
     · by_cases hxr0 : x r = 0
       · -- If `x r = 0`, the changed coefficient lies outside the support of `x`.
         have hr_not_mem : r ∉ x.support := by
@@ -580,7 +580,7 @@ private theorem pure_integer_valid_function_lower_at_integer_translate
             · exact False.elim <| hr_not_mem (hs_eq ▸ hs)
             · simp [ρ, hs_eq]
         rw [hsum_eq]
-        exact pure_integer_valid_function_one_le_sum hπ hx
+        exact hπ.one_le_sum hx
       · let t : (Fin q → ℝ) := r + fun i ↦ (w i : ℝ)
         let a : ℤ := x r
         let y : (Fin q → ℝ) →₀ ℤ := x + Finsupp.single t a - Finsupp.single r a
@@ -662,7 +662,7 @@ private theorem pure_integer_valid_function_lower_at_integer_translate
             pureIntegerTransferWeightedSum (ρ := π) (x := x) (r := r) (t := t) (a := a)
         calc
           1 ≤ y.sum (fun s n ↦ (n : ℝ) * π s) :=
-            pure_integer_valid_function_one_le_sum hπ hy_feasible
+            hπ.one_le_sum hy_feasible
           _ = x.sum (fun s n ↦ (n : ℝ) * ρ s) := by
             rw [hy_sum, hsum_support]
 
@@ -833,7 +833,7 @@ theorem pure_integer_minimal_valid_function_symmetry
               · exact False.elim <| hr_not_mem (hs_eq ▸ hs)
               · simp [ρ, hs_eq]
           rw [hsum_eq]
-          exact pure_integer_valid_function_one_le_sum hπvalid hx
+          exact hπvalid.one_le_sum hx
         · have hr_mem : r ∈ x.support := by
             simpa [Finsupp.mem_support_iff] using hxr0
           have hxr_pos : 0 < x r := lt_of_le_of_ne (hx_nonneg r) (Ne.symm hxr0)

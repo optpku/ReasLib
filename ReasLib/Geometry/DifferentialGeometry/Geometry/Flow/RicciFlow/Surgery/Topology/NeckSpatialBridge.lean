@@ -139,13 +139,6 @@ theorem NormalizedNeck.exists_spatialNeck
     constructor <;> linarith
   exact (hF ⟨(N.sphereMark,0),hm⟩).trans N.marked
 
-private theorem compactSide_cast
-    {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T)
-    (d : DifferentialGeometry.Topology.SphereSeparation.SphereSides S) :
-    (h ▸ d).compactSide = d.compactSide := by
-  cases h
-  rfl
-
 theorem exists_normalized_neck_compact_side_exclusion_tolerance :
     ∃ eta : ℝ, 0 < eta ∧
       ∀ eps : ℝ, eps ≤ eta →
@@ -177,7 +170,7 @@ theorem exists_normalized_neck_compact_side_exclusion_tolerance :
   let d' : DifferentialGeometry.Topology.SphereSeparation.SphereSides
       (range (fun q : Sphere 2 => nk.map (q, 0))) := hsphere.symm ▸ d
   have hd : d'.compactSide = d.compactSide := by
-    exact compactSide_cast hsphere.symm d
+    exact Perelman.CanonicalNeighborhood.FiniteHorn.Internal.compactSide_cast hsphere.symm d
   apply hexclude eps (heps.trans (min_le_left _ _)) M g N.center nk d'
   intro x hx
   obtain ⟨δ', k', N', hc, hδ', hk'⟩ := hall x (hd ▸ hx)

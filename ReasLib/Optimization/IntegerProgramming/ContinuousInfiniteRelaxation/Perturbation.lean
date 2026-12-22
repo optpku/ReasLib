@@ -39,7 +39,7 @@ lemma IsValidFunctionForContinuousInfiniteRelaxation.reset_zero
   refine { one_le := ?_ }
   intro x hx
   have hx_lattice : continuous_infinite_balance f x ∈ ℤ^q :=
-    hx.balance_mem_integerVectors
+    hx.lattice_balance
   have herase_balance :
       continuous_infinite_balance f (x.erase 0) = continuous_infinite_balance f x := by
     -- Erasing the origin preserves the balance because the origin contributes zero.
@@ -144,7 +144,7 @@ lemma IsValidFunctionForContinuousInfiniteRelaxation.replace_at_add
   let y : (Fin q → ℝ) →₀ NNReal :=
     x.erase (r₁ + r₂) + Finsupp.single r₁ a + Finsupp.single r₂ a
   have hx_lattice : continuous_infinite_balance f x ∈ ℤ^q :=
-    hx.balance_mem_integerVectors
+    hx.lattice_balance
   have hy_balance : continuous_infinite_balance f y = continuous_infinite_balance f x := by
     -- Splitting the mass leaves the balance unchanged.
     simpa [y, a] using
@@ -264,7 +264,7 @@ lemma IsValidFunctionForContinuousInfiniteRelaxation.replace_at_smul
   let cInv : NNReal := ⟨c⁻¹, le_of_lt (inv_pos.mpr hc)⟩
   let y : (Fin q → ℝ) →₀ NNReal := x.erase r + Finsupp.single (c • r) (cInv * a)
   have hx_lattice : continuous_infinite_balance f x ∈ ℤ^q :=
-    hx.balance_mem_integerVectors
+    hx.lattice_balance
   have hy_balance :
       continuous_infinite_balance f y =
         continuous_infinite_balance f x + (a : ℝ) • (c⁻¹ • (c • r) - r) := by

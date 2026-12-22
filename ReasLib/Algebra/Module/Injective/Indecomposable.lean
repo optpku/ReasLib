@@ -50,7 +50,7 @@ private theorem Module.End.isUnit_iff_ker_eq_bot_of_indecomposable_injective
       e.symm.toModuleIso ≪≫
         (ModuleCat.biprodIsoProd (ModuleCat.of R (LinearMap.ker g)) (ModuleCat.of R E)).symm
     rcases hE.2 _ _ ec with hzero | hzero
-    · haveI : Subsingleton (LinearMap.ker g) := ModuleCat.subsingleton_of_isZero hzero
+    · have : Subsingleton (LinearMap.ker g) := ModuleCat.subsingleton_of_isZero hzero
       have hgker : LinearMap.ker g = ⊥ := by
         apply (Submodule.eq_bot_iff _).mpr
         intro x hx
@@ -69,4 +69,3 @@ theorem Module.End.not_isUnit_iff_ker_ne_bot_of_indecomposable_injective
     (f : Module.End R E) :
     ¬ IsUnit f ↔ LinearMap.ker f ≠ ⊥ :=
   not_congr (Module.End.isUnit_iff_ker_eq_bot_of_indecomposable_injective R E hE f)
-

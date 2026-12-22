@@ -267,48 +267,6 @@ theorem deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (g₀ 
     (smoothExtensionTangent_mdiff (I := I) x q x)]
   simp only [smoothExtensionTangent_eq]
 
-open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open DifferentialGeometry.PDE.DeTurck.RicciLinearization
-  (metricPerturbationPath convexPerturbation metricPerturbationPath_inner_of_mem convexPerturbation_gFibreOpBound_abs
-    abs_convex_smallConstant_lt_one )
-open DifferentialGeometry.SmoothRiemannianMetric
-  (metric_inner_cauchy_schwarz_sq)
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-  (covGrad connectionDifference_gFibreNorm_le_iteratedCovGrad_of_lt_one deTurckLieConnectionDifferenceDerivativeBiContrFibFixedFrame_toModel)
-open DifferentialGeometry.Geometry.Curvature
-  (exists_covDerivConnectionDifference_gQuadratic_le_of_jetEnvelope
-    abs_tensor_one_three_flat_eval_le_fibreNorm_mul_sqrt)
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-  (g0FlatCLM cotangentToDual_g0FlatCLM g0FlatCLM_apply)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem abs_metric_inner_le (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    |g.inner x u v| ≤ Real.sqrt (g.inner x u u) * Real.sqrt (g.inner x v v) :=
-  _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x u v
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem sqrt_metric_inner_add_le (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    Real.sqrt (g.inner x (u + v) (u + v)) ≤
-      Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v) :=
-  _root_.DifferentialGeometry.SmoothRiemannianMetric.gNorm_add_le g x u v
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem sqrt_metric_inner_sub_le (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    Real.sqrt (g.inner x (u - v) (u - v)) ≤
-      Real.sqrt (g.inner x u u) + Real.sqrt (g.inner x v v) := by
-  have hneg : g.inner x (-v) (-v) = g.inner x v v := by
-    simp only [map_neg, neg_apply, neg_neg]
-  have h := sqrt_metric_inner_add_le (I := I) (M := M) g x u (-v)
-  rw [← sub_eq_add_neg] at h
-  rw [hneg] at h
-  exact h
-
 end DifferentialGeometry.Analysis.Sobolev
 
 end

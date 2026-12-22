@@ -43,21 +43,6 @@ private theorem chartGram_jet2_smooth (g : SmoothRiemannianMetric I M) (p : M)
   have h1 := h.fderiv_of_isOpen hW (m := ∞) (by simp)
   exact h.prodMk (h1.prodMk (h1.fderiv_of_isOpen hW (m := ∞) (by simp)))
 
-private theorem chartGram_jet2_det_ne (g : SmoothRiemannianMetric I M) (p : M)
-    {y : E} (hy : y ∈ (extChartAt I p).target) :
-    (Matrix.of (jet2 (chartGramPi (I := I) g p) y).1).det ≠ 0 := by
-  have hbase : (extChartAt I p).symm y ∈
-      (trivializationAt E (TangentSpace I) p).baseSet := by
-    rw [trivializationAt_baseSet_eq_chartAt_source]
-    have hs := (extChartAt I p).map_target hy
-    rwa [extChartAt_source_eq_chartAt_source (I := I)] at hs
-  have heq : Matrix.of (jet2 (chartGramPi (I := I) g p) y).1 =
-      chartGramMatrix (I := I) g p ((extChartAt I p).symm y) := by
-    ext i j
-    simp only [jet2, chartGramPi, chartGramOnE_def, Matrix.of_apply]
-  rw [heq]
-  exact (chartGramMatrix_det_pos (I := I) g p hbase).ne'
-
 theorem mapCInfConvergence_chartJetOperator
     (g : ℕ → SmoothRiemannianMetric I M) (ginf : SmoothRiemannianMetric I M)
     (p : M) {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
@@ -108,8 +93,8 @@ theorem mapCInfConvergence_chartJetOperator
   exact MapCInfConvergenceOnCompacts.comp hW hV hjets (mapCInfConvergence_const A)
     (fun k => chartGram_jet2_smooth (g k) p hW hWt)
     (chartGram_jet2_smooth ginf p hW hWt) (fun _ => hAc) hAc
-    (fun _ hy => chartGram_jet2_det_ne ginf p (hWt hy))
-    (fun k _ hy => chartGram_jet2_det_ne (g k) p (hWt hy))
+    (fun _ hy => Geometry.Curvature.Internal.chartGramPi_det_ne_zero ginf p (hWt hy))
+    (fun k _ hy => Geometry.Curvature.Internal.chartGramPi_det_ne_zero (g k) p (hWt hy))
 
 theorem mapCInfConvergence_chartChristoffel_of_gram
     (g : ℕ → SmoothRiemannianMetric I M) (ginf : SmoothRiemannianMetric I M)
@@ -160,7 +145,6 @@ theorem mapCInfConvergence_chartRicci_of_gram
     chartRicciTensor_eq_jet_of_mem h p hW hWt hy i j
   exact hh.congr hW (fun n y hy => heq (g n) y hy) (fun y hy => heq ginf y hy)
 
-
 theorem mapCInfConvergence_chartInvGram_of_gram
     (g : ℕ → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
     (p : M) {W : Set E} (hW : IsOpen W) (hWt : W ⊆ (extChartAt I p).target)
@@ -204,7 +188,7 @@ theorem uniform_spatial_jets_chartJetOperator_of_gram
   have hsmooth (h : SmoothRiemannianMetric I M) :
       ContDiffOn ℝ ∞ (fun z => A (jet2 (chartGramPi (I := I) h p) z)) W := by
     intro y hy
-    exact (hA _ (chartGram_jet2_det_ne h p (hWt hy))).comp_contDiffWithinAt y
+    exact (hA _ (Geometry.Curvature.Internal.chartGramPi_det_ne_zero h p (hWt hy))).comp_contDiffWithinAt y
       (chartGram_jet2_smooth h p hW hWt y hy)
   apply uniform_spatial_jets_of_sequential_convergence hW hS
     (fun n t y => A (jet2 (chartGramPi (I := I) (g n t) p) y))

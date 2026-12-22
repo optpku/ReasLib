@@ -48,7 +48,6 @@ theorem genericPointSpectrumCoproductTo_ι (X : Scheme.{u}) (η : genericPoints 
           Spec (X.residueField η.1)) η ≫
       genericPointSpectrumCoproductTo X =
         X.fromSpecResidueField η.1 := by
-  simpa [genericPointSpectrumCoproduct, genericPointSpectrumCoproductTo] using
-    pointSpectrumCoproductTo_ι X (genericPoints X) η
+  simp [genericPointSpectrumCoproductTo]
 
 end AlgebraicGeometry

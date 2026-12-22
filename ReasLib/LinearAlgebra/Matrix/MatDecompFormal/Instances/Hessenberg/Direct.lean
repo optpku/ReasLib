@@ -11,7 +11,7 @@ import ReasLib.LinearAlgebra.Matrix.MatDecompFormal.Instances.Hessenberg.Strateg
 
 This file packages the proof-side hooks for the Hessenberg descent template.
 The similarity transport is proved concretely. The lift hook is exactly the
-proof stored in `HessenbergDescentReady`.
+proof stored in `HessenbergLiftReady`.
 -/
 
 universe u
@@ -39,7 +39,7 @@ noncomputable def hessenberg_transport_hook
       (t.1.2 * A * t.1.1) t.2 rfl hPB
 
 /-- Lift hook for the Hessenberg descent: promotes the tail induction hypothesis once
-`HessenbergDescentReady` is satisfied. -/
+`HessenbergLiftReady` is satisfied. -/
 noncomputable def hessenberg_lift_hook
     {R : Type u} [Semiring R]
     (oracle :

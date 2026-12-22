@@ -93,7 +93,7 @@ lemma chartErr_ae_zero
     DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M β
   have hKβE_compact : IsCompact KβE := by
     simpa only [KβE, Set.image_image, Function.comp_apply] using
-      (chartImage_isCompact_of_compact_in_source (I := I) (M := M) β
+      (kEuclid_compact (I := I) (M := M) β
         hKβ_compact hKβ_sub)
   have h_off_meas : MeasurableSet
       (chartTargetEuclid (I := I) (M := M) β \ KβE) :=

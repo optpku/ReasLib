@@ -5,6 +5,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.HamiltonGram
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
 
 set_option autoImplicit false
 
@@ -26,13 +27,6 @@ private theorem swap_first3 {ι R : Type*} [Fintype ι] [AddCommMonoid R]
     _ = ∑ a, ∑ b, ∑ c, f b a c := by
       rfl
 
-private theorem sum_congr3 {ι R : Type*} [Fintype ι] [AddCommMonoid R]
-    {f g : ι → ι → ι → R} (h : ∀ a b c, f a b c = g a b c) :
-    (∑ a, ∑ b, ∑ c, f a b c) = ∑ a, ∑ b, ∑ c, g a b c := by
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  refine Finset.sum_congr rfl (fun c _ => h a b c)
-
 private theorem const_mul_sum2 {ι R : Type*} [Fintype ι] [Ring R]
     (k : R) (f : ι → ι → R) :
     (∑ a, ∑ b, k * f a b) = k * (∑ a, ∑ b, f a b) := by
@@ -45,17 +39,6 @@ private theorem neg_sum3 {ι R : Type*} [Fintype ι] [Ring R]
     (f : ι → ι → ι → R) :
     (∑ a, ∑ b, ∑ c, -f a b c) = -(∑ a, ∑ b, ∑ c, f a b c) := by
   simp only [Finset.sum_neg_distrib]
-
-private theorem sum_congr5 {ι R : Type*} [Fintype ι] [AddCommMonoid R]
-    {f g : ι → ι → ι → ι → ι → R}
-    (h : ∀ a b c d e, f a b c d e = g a b c d e) :
-    (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, f a b c d e) =
-      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, g a b c d e := by
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  refine Finset.sum_congr rfl (fun c _ => ?_)
-  refine Finset.sum_congr rfl (fun d _ => ?_)
-  refine Finset.sum_congr rfl (fun e _ => h a b c d e)
 
 private theorem neg_sum1 {ι R : Type*} [Fintype ι] [Ring R]
     (f : ι → R) : (∑ a, -f a) = -(∑ a, f a) := by
@@ -124,17 +107,6 @@ private theorem move3 {α β γ R : Type*} [Fintype α] [Fintype β] [Fintype γ
     _ = ∑ b, ∑ a, ∑ c, f a b c := swap_sum (fun a b => ∑ c, f a b c)
     _ = ∑ b, ∑ c, ∑ a, f a b c := by
       refine Finset.sum_congr rfl fun b _ => swap_sum _
-
-private theorem move4 {α β γ δ R : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
-    [AddCommMonoid R] (f : α → β → γ → δ → R) :
-    (∑ a, ∑ b, ∑ c, ∑ d, f a b c d) = ∑ b, ∑ c, ∑ d, ∑ a, f a b c d := by
-  calc
-    _ = ∑ b, ∑ a, ∑ c, ∑ d, f a b c d := swap_sum (fun a b => ∑ c, ∑ d, f a b c d)
-    _ = ∑ b, ∑ c, ∑ a, ∑ d, f a b c d := by
-      refine Finset.sum_congr rfl fun b _ => swap_sum (fun a c => ∑ d, f a b c d)
-    _ = ∑ b, ∑ c, ∑ d, ∑ a, f a b c d := by
-      refine Finset.sum_congr rfl fun b _ => ?_
-      refine Finset.sum_congr rfl fun c _ => swap_sum _
 
 private theorem move5 {α β γ δ ε R : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]
     [Fintype ε] [AddCommMonoid R] (f : α → β → γ → δ → ε → R) :
@@ -319,7 +291,7 @@ theorem hamiltonGram_reaction_eq_hamiltonReactionPolynomial
         calc
           _ = ∑ a, ∑ b, ∑ c,
               -(Y r a c * Y s b c * U a b) := by
-            apply sum_congr3
+            apply DeTurckCoefficients.LieCorrectionZeroNormalForm.sum_congr_3
             intro a b c
             rw [hU b a]
             ring
@@ -462,7 +434,7 @@ theorem hamiltonGram_reaction_eq_hamiltonReactionPolynomial
         (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, ∑ s,
           Y r a c * X s c * W a * (Y r b e * Y s d e * U b d)) =
           ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, Fsource a b c d e := by
-      apply sum_congr5
+      apply DeTurckCoefficients.LieCorrectionZeroNormalForm.sum_congr_5
       intro a b c d e
       calc
         _ = (W a * U b d) *
@@ -483,7 +455,7 @@ theorem hamiltonGram_reaction_eq_hamiltonReactionPolynomial
     rw [hfactor, reorder5_perm]
     rw [← neg_sum5 (fun a b c d e =>
       ((∑ r, Y r a d * Y r c e) * (∑ s, Y s d b * X s e) * U a b * W c))]
-    apply sum_congr5
+    apply DeTurckCoefficients.LieCorrectionZeroNormalForm.sum_congr_5
     intro a b c d e
     have hr : (∑ r, Y r c e * Y r a d) =
         ∑ r, Y r a d * Y r c e := by

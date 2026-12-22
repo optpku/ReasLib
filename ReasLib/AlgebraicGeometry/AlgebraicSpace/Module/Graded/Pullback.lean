@@ -24,7 +24,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.EtaleSite.SpacesTopos
 @[expose] public section
 
 open AlgebraicGeometry AlgebraicGeometry.AlgebraicSpace
-open AlgebraicGeometry.AlgebraicSpace.Modules
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open SheafOfModules
 

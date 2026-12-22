@@ -37,11 +37,7 @@ noncomputable local instance twoFormModelFiniteDimensional :
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
     (Module.finBasis Real E)).finiteDimensional_of_finite
 
-noncomputable local instance twoFormFiniteDimensionalSmoothness (x : M) :
-    FiniteDimensional Real
-      (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
+attribute [local instance] DifferentialGeometry.Geometry.Curvature.twoFormFiniteDimensional
 
 private def curvatureOperatorInterleave : Fin 6 ≃ Fin 6 :=
   Equiv.ofBijective ![0, 2, 4, 5, 1, 3] (by decide)
@@ -105,26 +101,6 @@ private theorem metricTraceFirstTwo0STensor_eq_sum_orthonormal
       (metricInverseInBasis_identity_of_orthonormal (I := I) g basis horth)]
   unfold metricTrace0S2InBasis
   simp [identityInvMetric, diagonalInvMetric]
-
-omit [CompleteSpace E] [T2Space M] in
-private theorem tensor0SFieldProduct_apply_local
-    {s q : ℕ}
-    (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) s)
-    (B : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) q)
-    (x : M) :
-    tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x =
-      Tensor0SSpace.product (A x) (B x) := by
-  apply tensor0SSpace_ext (s + q) x
-  intro v
-  change tensor0SSpaceFiberContinuousLinearEquiv (I := I) (s + q) x
-      (tensor0SFieldProduct (∞ : WithTop ℕ∞) A B x) v = _
-  unfold tensor0SFieldProduct MultilinearSection.product
-  change Bundle.continuousMultilinearMap.productFun
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x (A x))
-      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) q x (B x)) v = _
-  rw [Bundle.continuousMultilinearMap.product_fun_apply,
-    Tensor0SSpace.product_apply]
-  simp only [tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [T2Space M] in
 private theorem curvatureOperatorInterleavedProduct_traceInput_apply
@@ -373,7 +349,7 @@ private theorem curvatureOperatorContractedSection_apply
               (twoFormTensorSection (I := I) a)))) x = _
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwoField_apply,
     Tensor0SField.domDomCongr_apply]
-  rw [tensor0SFieldProduct_apply_local, twoFormTensorSection_apply]
+  rw [Tensor0SBundle.tensor0SField_product_eq, twoFormTensorSection_apply]
 
 private noncomputable def curvatureOperatorAppliedSection
     (g : SmoothRiemannianMetric I M)

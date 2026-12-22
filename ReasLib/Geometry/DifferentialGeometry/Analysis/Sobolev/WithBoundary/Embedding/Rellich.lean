@@ -109,7 +109,7 @@ private lemma exists_diagonal_chart_rellich_subseq
   exact ((hv a (φ k)).1.continuous.memLp_of_hasCompactSupport (hv a (φ k)).2.1).restrict _
 
 omit [IsManifold I_hs ∞ M] [T2Space M] [CompactSpace M] in
-private lemma chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
+protected lemma Internal.chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
     (α : M) (f : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw
         (I := I_hs) (M := M) α f =
@@ -177,7 +177,7 @@ private lemma exists_eLpNorm_chartPushedRaw_le_const_mul_chartSmoothExt
       (I := I_hs) (M := M) α f
   let ext : EuN → ℝ := chartSmoothExt (n := n) (M := M) α f
   have hraw : raw = fun y => ext (e.symm y) := by
-    exact chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
+    exact Internal.chartPushedRaw_eq_chartSmoothExt_comp_toEuclidean_symm
       (n := n) (M := M) α f
   have he : MeasurableEmbedding (e.symm :
       EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN)) → EuN) :=

@@ -17,6 +17,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Data.Fin.VecNotation
+open DifferentialGeometry.Topology (integralSingularCoefficients)
 
 noncomputable section
 
@@ -49,7 +50,6 @@ theorem staircaseCoordinate_mem (sigma : Equiv.Perm (Fin 3))
         · exact q.nonneg j
       _ = 1 := q.total_of_fintype
 
-
 def staircaseSimplex (sigma : Equiv.Perm (Fin 3)) :
     C(Convexity.StdSimplex ℝ (Fin 4), I^(Fin 3)) where
   toFun q i := ⟨staircaseCoordinate sigma q i, staircaseCoordinate_mem sigma q i⟩
@@ -68,11 +68,9 @@ variable {X : Type u} [TopologicalSpace X] {x : X}
 
 variable {Y : Type u} [TopologicalSpace Y]
 
-
 def genLoopPostcompose {N : Type*} (f : C(X, Y)) (c : GenLoop N X x) :
     GenLoop N Y (f x) :=
   ⟨f.comp c.val, fun z hz => by simp only [ContinuousMap.comp_apply, c.property z hz]⟩
-
 
 def basedHomotopyMap {N : Type*} (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x → HomotopyGroup N Y (f x) :=
@@ -81,7 +79,6 @@ def basedHomotopyMap {N : Type*} (f : C(X, Y)) (x : X) :
 @[simp] theorem basedHomotopyMap_mk {N : Type*} (f : C(X, Y))
     (c : GenLoop N X x) :
     basedHomotopyMap f x (Quotient.mk _ c) = Quotient.mk _ (genLoopPostcompose f c) := rfl
-
 
 theorem genLoopPostcompose_transAt {N : Type*} [DecidableEq N] (i : N)
     (f : C(X, Y)) (c d : GenLoop N X x) :
@@ -92,7 +89,6 @@ theorem genLoopPostcompose_transAt {N : Type*} [DecidableEq N] (i : N)
     GenLoop.transAt i (genLoopPostcompose f c) (genLoopPostcompose f d) z
   simp only [GenLoop.transAt, GenLoop.coe_copy]
   split_ifs <;> rfl
-
 
 def basedHomotopyHom {N : Type*} [DecidableEq N] [Nonempty N] (f : C(X, Y)) (x : X) :
     HomotopyGroup N X x →* HomotopyGroup N Y (f x) where
@@ -107,7 +103,7 @@ def basedHomotopyHom {N : Type*} [DecidableEq N] [Nonempty N] (f : C(X, Y)) (x :
         rw [genLoopPostcompose_transAt]
 
 def hurewiczCubeChain (c : GenLoop (Fin 3) X x) :
-    integralCoefficients ⟶ (IntegralChains X).X 3 :=
+    integralSingularCoefficients ⟶ (IntegralChains X).X 3 :=
   ∑ sigma : Equiv.Perm (Fin 3), ((sigma.sign : ℤˣ) : ℤ) •
     singularSimplexChain (c.val.comp (staircaseSimplex sigma))
 
@@ -117,8 +113,7 @@ private theorem nativeSimplex_chain_map (f : C(X, Y)) {n : ℕ}
       singularSimplexChain (f.comp s) := by
   exact SSet.ι_chainComplexMap_f (TopCat.toSSet.obj (TopCat.of X))
     (TopCat.toSSet.obj (TopCat.of Y)) (TopCat.toSSet.map (TopCat.ofHom f))
-    integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm s)
-
+    integralSingularCoefficients ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm s)
 
 theorem hurewiczCubeChain_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c ≫ (integralChainsFunctor.map (TopCat.ofHom f)).f 3 =
@@ -137,7 +132,6 @@ private theorem permutation_sign_sum_zero :
     Equiv.Perm.sign_swap (show (0 : Fin 3) ≠ 1 by decide),
     Units.val_neg, neg_one_mul, Finset.sum_neg_distrib] at h
   omega
-
 
 theorem hurewiczCubeChain_const (x : X) :
     hurewiczCubeChain (GenLoop.const : GenLoop (Fin 3) X x) = 0 := by
@@ -226,7 +220,7 @@ private theorem native_tetrahedron_boundary
     singularSimplexChain s ≫ (IntegralChains X).d 3 2 =
       ∑ k : Fin 4, (-1 : ℤ) ^ k.val • singularSimplexChain (s.comp (staircaseFace k)) := by
   exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d
-    (R := integralCoefficients)
+    (R := integralSingularCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋3⦌)).symm s)
 
 private theorem mapped_staircase_boundary (c : GenLoop (Fin 3) X x)
@@ -250,7 +244,8 @@ private theorem mapped_staircase_boundary (c : GenLoop (Fin 3) X x)
   rw [hzero, hthree]
   abel
 
-private theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
+theorem sum_sign_smul_eq_zero_of_swap_invariant {A : Type*} [AddCommGroup A]
+    (F : Equiv.Perm (Fin 3) → A)
     (i j : Fin 3) (hij : i ≠ j) (hF : ∀ e, F ((Equiv.swap i j).trans e) = F e) :
     (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • F e) = 0 := by
   classical
@@ -271,17 +266,16 @@ private theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm
 theorem hurewiczCubeChain_boundary (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c ≫ (IntegralChains X).d 3 2 = 0 := by
   classical
-  have h₁ := signed_swap_pairing
+  have h₁ := sum_sign_smul_eq_zero_of_swap_invariant
     (fun e => singularSimplexChain (c.val.comp ((staircaseSimplex e).comp (staircaseFace 1))))
     0 1 (by decide) (fun e => by rw [← staircase_face_one_swap e])
-  have h₂ := signed_swap_pairing
+  have h₂ := sum_sign_smul_eq_zero_of_swap_invariant
     (fun e => singularSimplexChain (c.val.comp ((staircaseSimplex e).comp (staircaseFace 2))))
     1 2 (by decide) (fun e => by rw [← staircase_face_two_swap e])
   unfold hurewiczCubeChain
   simp only [Preadditive.sum_comp, Linear.smul_comp, mapped_staircase_boundary,
     smul_add, smul_neg, Finset.sum_add_distrib, Finset.sum_neg_distrib]
   rw [h₁, h₂, neg_zero, zero_add]
-
 
 def hurewiczCubeClass (c : GenLoop (Fin 3) X x) : IntegralHomology X 3 :=
   ((IntegralChains X).liftCycles (hurewiczCubeChain c) 2
@@ -354,7 +348,8 @@ private def cubeFactorHomotopy {c d : GenLoop (Fin 3) X x}
     induction q using Quotient.inductionOn with
     | h q => exact h.apply_one q.down
 
-private theorem cubeClass_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
+theorem _root_.DifferentialGeometry.Topology.hurewiczCubeClass_natural {x : X}
+    (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (genLoopPostcompose f c) = integralHomologyMap 3 f (hurewiczCubeClass c) := by
   let F : IntegralChains X ⟶ IntegralChains Y := integralChainsFunctor.map (TopCat.ofHom f)
   have he :
@@ -366,26 +361,25 @@ private theorem cubeClass_natural (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
         (IntegralChains Y).homologyπ 3 := by
     rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
       HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k : integralCoefficients ⟶ (IntegralChains Y).cycles 3 =>
+    apply congrArg (fun k : integralSingularCoefficients ⟶ (IntegralChains Y).cycles 3 =>
       k ≫ (IntegralChains Y).homologyπ 3)
     apply (cancel_mono ((IntegralChains Y).iCycles 3)).1
     simp only [HomologicalComplex.liftCycles_i]
     exact hurewiczCubeChain_natural f c
-  exact (congrArg (fun k : integralCoefficients ⟶ IntegralHomology Y 3 => k (ULift.up 1)) he).symm
+  exact (congrArg (fun k : integralSingularCoefficients ⟶ IntegralHomology Y 3 => k (ULift.up 1)) he).symm
 
 theorem hurewiczCubeClass_homotopic {c d : GenLoop (Fin 3) X x} (h : GenLoop.Homotopic c d) :
     hurewiczCubeClass c = hurewiczCubeClass d := by
   obtain ⟨h⟩ := h
   have hmaps : integralHomologyMap 3 (cubeFactor c) = integralHomologyMap 3 (cubeFactor d) :=
     (show TopCat.Homotopy (TopCat.ofHom (cubeFactor c)) (TopCat.ofHom (cubeFactor d)) from
-      cubeFactorHomotopy h).congr_homologyMap_singularChainComplexFunctor integralCoefficients 3
-  have hc := cubeClass_natural (cubeFactor c) universalCube
-  have hd := cubeClass_natural (cubeFactor d) universalCube
+      cubeFactorHomotopy h).congr_homologyMap_singularChainComplexFunctor integralSingularCoefficients 3
+  have hc := DifferentialGeometry.Topology.hurewiczCubeClass_natural (cubeFactor c) universalCube
+  have hd := DifferentialGeometry.Topology.hurewiczCubeClass_natural (cubeFactor d) universalCube
   rw [cubeFactor_class] at hc hd
   exact hc.trans ((congrArg
     (fun k : IntegralHomology CubeBoundaryQuotient.{u} 3 ⟶ IntegralHomology X 3 =>
       k (hurewiczCubeClass universalCube)) hmaps).trans hd.symm)
-
 
 def hurewiczThree (x : X) : HomotopyGroup (Fin 3) X x → IntegralHomology X 3 :=
   Quotient.lift hurewiczCubeClass (fun _ _ h => hurewiczCubeClass_homotopic h)
@@ -522,7 +516,7 @@ private def concatAffineSimplex {n : ℕ} (v : Fin (n + 1) → ConcatVertex) :
       (Convexity.StdSimplex.continuous_weights_apply ℝ j).mul continuous_const)
 
 private def concatPrismChain {X : Type u} [TopologicalSpace X] {x : X}
-    (p q : GenLoop (Fin 3) X x) : integralCoefficients ⟶ (IntegralChains X).X 4 :=
+    (p q : GenLoop (Fin 3) X x) : integralSingularCoefficients ⟶ (IntegralChains X).X 4 :=
   ∑ k : Fin 12, concatSigns k • singularSimplexChain
     ((GenLoop.transAt (0 : Fin 3) p q).val.comp (concatAffineSimplex (concatCells k)))
 
@@ -570,7 +564,7 @@ private theorem concat_singular_boundary {X : Type u} [TopologicalSpace X] {n : 
     singularSimplexChain s ≫ (IntegralChains X).d (n + 1) n =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ i.val •
         singularSimplexChain (s.comp (concatSimplexFace n i)) := by
-  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := integralCoefficients)
+  exact (TopCat.toSSet.obj (TopCat.of X)).ιChainComplex_d (R := integralSingularCoefficients)
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n + 1⦌)).symm s)
 
 private theorem concatPrismChain_boundary_table {X : Type u} [TopologicalSpace X] {x : X}
@@ -1257,14 +1251,13 @@ private theorem concatPrismChain_boundary {X : Type u} [TopologicalSpace X] {x :
   rw [concatPrismChain_boundary_table, concatEnd_sum,
     concatSide_sum_zero, add_zero]
 
-
 private theorem hurewiczCubeClass_transAt {X : Type u} [TopologicalSpace X] {x : X}
     (p q : GenLoop (Fin 3) X x) :
     hurewiczCubeClass (GenLoop.transAt (0 : Fin 3) p q) =
       hurewiczCubeClass p + hurewiczCubeClass q := by
   let K := IntegralChains X
   let c := GenLoop.transAt (0 : Fin 3) p q
-  let z (r : GenLoop (Fin 3) X x) : integralCoefficients ⟶ K.cycles 3 :=
+  let z (r : GenLoop (Fin 3) X x) : integralSingularCoefficients ⟶ K.cycles 3 :=
     K.liftCycles (hurewiczCubeChain r) 2
       ((ComplexShape.down ℕ).next_eq' (by rfl)) (hurewiczCubeChain_boundary r)
   have hb : hurewiczCubeChain c - (hurewiczCubeChain p + hurewiczCubeChain q) =
@@ -1285,8 +1278,7 @@ private theorem hurewiczCubeClass_transAt {X : Type u} [TopologicalSpace X] {x :
       ((ComplexShape.down ℕ).next_eq' (by rfl)) (-concatPrismChain p q) hb
   have he : z c ≫ K.homologyπ 3 = z p ≫ K.homologyπ 3 + z q ≫ K.homologyπ 3 := by
     simpa only [Preadditive.sub_comp, Preadditive.add_comp, sub_eq_zero] using hzero
-  exact congrArg (fun f : integralCoefficients ⟶ IntegralHomology X 3 => f (ULift.up 1)) he
-
+  exact congrArg (fun f : integralSingularCoefficients ⟶ IntegralHomology X 3 => f (ULift.up 1)) he
 
 theorem hurewiczThree_mul (c d : HomotopyGroup (Fin 3) X x) :
     hurewiczThree x (c * d) = hurewiczThree x c + hurewiczThree x d := by
@@ -1312,12 +1304,12 @@ theorem hurewiczThree_natural (f : C(X, Y)) (c : HomotopyGroup (Fin 3) X x) :
           (IntegralChains Y).homologyπ 3 := by
       rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
         HomologicalComplex.liftCycles_comp_cyclesMap]
-      apply congrArg (fun k : integralCoefficients ⟶ (IntegralChains Y).cycles 3 =>
+      apply congrArg (fun k : integralSingularCoefficients ⟶ (IntegralChains Y).cycles 3 =>
         k ≫ (IntegralChains Y).homologyπ 3)
       apply (cancel_mono ((IntegralChains Y).iCycles 3)).1
       simp only [HomologicalComplex.liftCycles_i]
       exact hurewiczCubeChain_natural f c
-    exact (congrArg (fun k : integralCoefficients ⟶ IntegralHomology Y 3 => k (ULift.up 1)) he).symm
+    exact (congrArg (fun k : integralSingularCoefficients ⟶ IntegralHomology Y 3 => k (ULift.up 1)) he).symm
 
 def hurewiczThreeHom (x : X) :
     HomotopyGroup (Fin 3) X x →* Multiplicative (IntegralHomology X 3) where

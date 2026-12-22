@@ -63,7 +63,7 @@ theorem exists_stabilizing_index_of_bounded_rank (r : ℕ)
       rcases Finset.mem_insert.mp hy with rfl | hy
       · exact H.monotone (le_max_left _ _) hn
       · exact H.monotone (le_max_right _ _) (hm y hy)
-  haveI : Finite (IsFreeGroup.Generators K) := by
+  have : Finite (IsFreeGroup.Generators K) := by
     apply not_infinite_iff_finite.mp
     intro h
     let e : Fin (r + 1) ↪ IsFreeGroup.Generators K :=
@@ -81,12 +81,12 @@ theorem exists_stabilizing_index_of_bounded_rank (r : ℕ)
         (fun j ↦ FreeGroup.of (Function.invFun e j))) (e i)
       change p (b (e i)) = _ at he
       simpa only [Function.leftInverse_invFun e.injective i] using he
-    letI : Group.FG (H N) := (Group.fg_iff_subgroup_fg (H N)).2 (hfg N)
-    letI : Group.FG (FreeGroup (Fin (r + 1))) := Group.fg_of_surjective hq
+    let : Group.FG (H N) := (Group.fg_iff_subgroup_fg (H N)).2 (hfg N)
+    let : Group.FG (FreeGroup (Fin (r + 1))) := Group.fg_of_surjective hq
     obtain ⟨_, hcard⟩ := (FreeGroupBasis.ofFreeGroup (Fin (r + 1))).exists_fintype_card_eq_rank
     rw [← Nat.card_eq_fintype_card, Nat.card_fin] at hcard
     exact (Nat.not_succ_le_self r) (hcard.trans_le ((Group.rank_le_of_surjective q hq).trans (hrank N)))
-  letI := Fintype.ofFinite (IsFreeGroup.Generators K)
+  let := Fintype.ofFinite (IsFreeGroup.Generators K)
   obtain ⟨N, hN⟩ := finiteStage (Finset.univ.image b)
   have hKN : K ≤ H N := by
     have htop : Subgroup.closure (Set.range b) = ⊤ := by

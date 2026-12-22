@@ -40,7 +40,6 @@ theorem superPowerCutoff_eq_fwd_neg (η u : E → ℝ) (p : ℝ) :
     neg_div, Real.rpow_neg (abs_nonneg _)]
 
 omit [NeZero d] in
-@[deprecated_arg hu_pos _hu_pos (since := "2026-12-15")]
 theorem superPowerCutoff_neg_eq_fwd
     {u η : E → ℝ} {p : ℝ}
     (_hu_pos : ∀ x, 0 < u x) :

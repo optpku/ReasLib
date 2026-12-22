@@ -151,7 +151,7 @@ theorem mapsTo_chart_ball_of_riemannianCurveELength_lt
       ψ.left_inv hxsource, edist_dist, dist_zero_left, hxnorm]
   rw [heq] at hdisp
   have hlen : riemannianCurveELength g γ 0 t ≤ riemannianCurveELength g γ 0 b := by
-    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let : RiemannianBundle (TangentSpace 𝓘(ℝ, E) : M → Type _) := ⟨g.toRiemannianMetric⟩
     simp only [riemannianCurveELength_eq_pathELength]
     exact Manifold.pathELength_mono (I := 𝓘(ℝ, E)) le_rfl (ht.2.trans hq.2)
   exact (not_lt_of_ge (hdisp.trans (mul_le_mul_right hlen _))) hshort

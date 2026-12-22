@@ -14,7 +14,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
+local instance seamIntervalFact : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 theorem attachmentSeam_embedding_contMDiff
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

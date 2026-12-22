@@ -74,16 +74,16 @@ lemma norm_sinScaledSeq_le_inv_sqrt (n : ℕ) (x : ℝ) :
     exact (inv_nonneg).2 (Real.sqrt_nonneg _)
   calc
     ‖sinScaledSeq n x - (0 : ℝ)‖ = ‖sinScaledSeq n x‖ := by
-      simp 
+      simp
     _ = ‖(Real.sqrt (n : ℝ))⁻¹ * Real.sin ((n : ℝ) * x)‖ := by
       simp [sinScaledSeq]
     _ = ‖(Real.sqrt (n : ℝ))⁻¹‖ * ‖Real.sin ((n : ℝ) * x)‖ := by
-      simpa [norm_mul]
+      simp [norm_mul]
     _ ≤ ‖(Real.sqrt (n : ℝ))⁻¹‖ * 1 := by
       exact mul_le_mul_of_nonneg_left hsin (norm_nonneg _)
     _ = ‖(Real.sqrt (n : ℝ))⁻¹‖ := by simp
     _ = (Real.sqrt (n : ℝ))⁻¹ := by
-      simpa [Real.norm_eq_abs, abs_of_nonneg hnonneg]
+      simp [Real.norm_eq_abs]
 
 /-- The derivative of the scaled sine sequence is the corresponding scaled cosine. -/
 lemma deriv_sinScaledSeq (n : ℕ) (x : ℝ) :
@@ -151,9 +151,9 @@ lemma not_tendsto_deriv_sinScaledSeq_zero :
     have hnorm : ‖deriv (sinScaledSeq n) 0‖ = Real.sqrt (n : ℝ) := by
       calc
         ‖deriv (sinScaledSeq n) 0‖ = ‖(Real.sqrt (n : ℝ))⁻¹ * (n : ℝ)‖ := by
-          simpa [hderiv0]
+          simp [hderiv0]
         _ = (Real.sqrt (n : ℝ))⁻¹ * (n : ℝ) := by
-          simpa [Real.norm_eq_abs, abs_of_nonneg hnonneg]
+          simp [Real.norm_eq_abs]
         _ = Real.sqrt (n : ℝ) := hmul
     have hle : (1 : ℝ) ≤ Real.sqrt (n : ℝ) := by
       have hle' : (1 : ℝ) ≤ (n : ℝ) := by
@@ -302,7 +302,7 @@ lemma norm_sqrtShiftedSeq_sub_abs_le_inv (n : ℕ) (x : ℝ) :
   have hsqrt : Real.sqrt (1 / (n : ℝ) ^ 2) = (n : ℝ)⁻¹ := by
     have hpow' : 1 / (n : ℝ) ^ 2 = (1 / (n : ℝ)) ^ 2 := by
       symm
-      simpa using (one_div_pow (n : ℝ) 2)
+      simp
     have hnonneg_inv : 0 ≤ (1 / (n : ℝ)) := by
       have hnonneg : 0 ≤ (n : ℝ) := by
         exact_mod_cast (Nat.zero_le n)
@@ -349,14 +349,12 @@ lemma differentiableAt_sqrtShiftedSeq
     DifferentiableAt ℝ (sqrtShiftedSeq n) x := by
   have hconst :
       DifferentiableAt ℝ (fun _ : ℝ => (1 / (n : ℝ) ^ 2)) x := by
-    simpa using
-      (differentiableAt_const :
-        DifferentiableAt ℝ (fun _ : ℝ => (1 / (n : ℝ) ^ 2)) x)
+    simp
   have hpow : DifferentiableAt ℝ (fun y : ℝ => y ^ 2) x := by
-    simpa using (differentiableAt_pow (𝕜 := ℝ) (𝔸 := ℝ) 2 (x := x))
+    simp
   have hinner :
       DifferentiableAt ℝ (fun y : ℝ => 1 / (n : ℝ) ^ 2 + y ^ 2) x := by
-    simpa using hconst.add hpow
+    simp
   have hne : (1 / (n : ℝ) ^ 2 + x ^ 2) ≠ 0 :=
     sqrtShiftedSeq_inner_ne_zero n hn x
   have hsqrt :

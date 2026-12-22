@@ -95,7 +95,7 @@ theorem map_snd_jointPmf_apply {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (f :
       simp [Matrix.mulVec, dotProduct]
 
 /-- The joint laws for a fixed column-stochastic matrix `K`, indexed by the prior
-in `stdSimplex ℝ (Fin n)`, form a family for `DiscreteEM`. -/
+in `standardSimplex ℝ (Fin n)`, form a family for `DiscreteEM`. -/
 @[expose]
 def jointPmfFamily {m n : ℕ} (K : Matrix (Fin m) (Fin n) ℝ) (hK : K.IsColStochasticRect) :
     standardSimplex ℝ (Fin n) → PMF (Fin n × Fin m)

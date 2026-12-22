@@ -110,7 +110,7 @@ theorem of_eq_poissonDifference
     (hindep : IndepFun (fun ω t ↦ Nright t ω) (fun ω t ↦ Nleft t ω) μ)
     (hX : X = fun t ω ↦ (Nright t ω : ℤ) - Nleft t ω) :
     IsContinuousTimeSymmetricRandomWalk μ X := by
-  letI : IsProbabilityMeasure μ := hNright.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hNright.isProbabilityMeasure
   refine
     { stochastic := ?_
       zero := ?_

@@ -17,6 +17,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.Metric.Defs
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Injectivity
 
 set_option autoImplicit false
 
@@ -44,33 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [FiniteDimensional Real E]
-  [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M]
-  [T2Space M] [ConnectedSpace M] in
-private theorem mfderiv_comp_add_apply
-    {γ : Real → M} (hγ : ContMDiff 𝓘(Real, Real) I ∞ γ)
-    (b t : Real) :
-    (mfderiv 𝓘(Real, Real) I (fun s => γ (s + b)) t (1 : Real) : E) =
-      (mfderiv 𝓘(Real, Real) I γ (t + b) (1 : Real) : E) := by
-  have hshift : HasMFDerivAt 𝓘(Real, Real) 𝓘(Real, Real)
-      (fun s : Real => s + b) t (ContinuousLinearMap.id Real Real) := by
-    apply hasMFDerivAt_iff_hasFDerivAt.mpr
-    exact (hasFDerivAt_id t).add_const b
-  have hγat : HasMFDerivAt 𝓘(Real, Real) I γ (t + b)
-      (mfderiv 𝓘(Real, Real) I γ (t + b)) :=
-    (hγ.contMDiffAt.mdifferentiableAt (by simp)).hasMFDerivAt
-  have hcomp := (hγat.comp t hshift).mfderiv
-  change (mfderiv 𝓘(Real, Real) I
-      (γ ∘ fun s : Real => s + b) t (1 : Real) : E) =
-    (mfderiv 𝓘(Real, Real) I γ (t + b) (1 : Real) : E)
-  rw [hcomp]
-  change (mfderiv 𝓘(Real, Real) I γ (t + b))
-      ((ContinuousLinearMap.id Real Real) (1 : Real)) =
-    (mfderiv 𝓘(Real, Real) I γ (t + b)) (1 : Real)
-  simp
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
 theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_of_scalar_eq_zero
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -95,7 +69,7 @@ theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_o
     fun s => 0
   have hgrad : ContMDiff I (I.prod 𝓘(Real, E)) ∞
       (T% fun z => gradFun (I := I) g f z) :=
-    gradFun_contMDiff_total_section (I := I) g f.contMDiff
+    Operator.gradFun_contMDiff_total (I := I) g f.contMDiff
   have hVdiff (s : Real) :
       DifferentiableAt Real (chartRepAt (I := I) γ V s) s := by
     simpa only [V] using
@@ -312,7 +286,7 @@ theorem normalizedGradientRicciSoliton_riemannOp_velocity_eq_zero_along_geodesic
     let Z : (s : Real) → TangentSpace I (δ s) := fun _ => 0
     have hUeq (s : Real) : U s =
         (mfderiv 𝓘(Real, Real) I δ s (1 : Real) : E) :=
-      (mfderiv_comp_add_apply (I := I) hγ t₀ s).symm
+      (Geometry.Riemannian.Exponential.Internal.mfderiv_comp_add_const_apply_one (I := I) hγ t₀ s).symm
     have hUdiff (s : Real) :
         DifferentiableAt Real (chartRepAt (I := I) δ U s) s := by
       have hUfun : U = fun r =>
@@ -484,7 +458,7 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_scalar_eq_zero
   obtain ⟨p, hpmin⟩ :=
     normalizedGradientRicciSoliton_exists_potential_minimizer (I := I) h
   have hpcrit : gradFun (I := I) g f p = 0 :=
-    gradientFun_eq_zero_at_spatial_min (I := I) g
+    gradientFun_eq_zero_of_isLocalMin (I := I) g
       (hpmin.isLocalMin (isOpen_univ.mem_nhds (Set.mem_univ p)))
       ((f.contMDiff p).mdifferentiableAt (by simp))
   let expf : E → M := fun u =>

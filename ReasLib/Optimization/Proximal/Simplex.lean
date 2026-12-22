@@ -596,7 +596,7 @@ lemma exists_simplexL1PrimalMinimizer (n : ℕ) (xbar gbar : Fin n → ℝ) (L :
   have habs : Continuous (fun x : Fin n → ℝ => ∑ i, |x i - xbar i|) :=
     continuous_finsetSum _ fun i _ => ((continuous_apply i).sub continuous_const).abs
   have hf : Continuous f := hlin.add (continuous_const.mul (habs.pow 2))
-  exact (isCompact_stdSimplex ℝ (Fin n)).exists_isMinOn
+  exact (isCompact_standardSimplex ℝ (Fin n)).exists_isMinOn
     (stdSimplex_nonempty_of_pos hn) hf.continuousOn
 
 /-- At a simplex minimizer, the coefficient adjusted by the left absolute-value slope

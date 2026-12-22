@@ -201,11 +201,7 @@ theorem normalizedRadius_zero (a : ℝ) (x : ℝ × ℝ × ℝ) : normalizedRadi
 zero scale. -/
 theorem stageSigma_zero_unit (a : ℝ) (x : ℝ × ℝ × ℝ) :
     Normalized.stageSigma a 0 x 1 1 = 1 := by
-  simp [Normalized.stageSigma_def, Normalized.stepV_def, Normalized.stepW_def]
-
-/-- The normalized slope is continuous along regular state
-germs. -/
-alias slopeAlong_continuousAt := _root_.DFP.Polar.StageFeasibility.slopeAlong_continuousAt
+  simp [Normalized.stageSigma_def, DFP.Polar.Normalized.stepV_def, Normalized.stepW_def]
 
 /-- The canceled cotangent is continuous at nonzero angles
 and zero scale. -/
@@ -230,9 +226,9 @@ theorem stageSigmaAlong_continuousAt {E : Type*} [TopologicalSpace E]
     (hζ : ContinuousAt ζ z) (hη : ContinuousAt η z)
     (ha0 : a z ≠ 0) (ht0 : t z = 0) (hC : (X z).2.1 ≠ 0) :
     ContinuousAt (fun y ↦ Normalized.stageSigma (a y) (t y) (X y) (ζ y) (η y)) z := by
-  have hslope := slopeAlong_continuousAt hX hC
+  have hslope := StageFeasibility.slopeAlong_continuousAt hX hC
   have hcot := cotFactorAlong_continuousAt ha ht ha0 ht0
-  simp only [Normalized.stageSigma_def, Normalized.stepV_def, Normalized.stepW_def,
+  simp only [Normalized.stageSigma_def, DFP.Polar.Normalized.stepV_def, Normalized.stepW_def,
     dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one]
   fun_prop
@@ -244,7 +240,7 @@ theorem normalizedRadiusAlong_continuousAt {E : Type*} [TopologicalSpace E]
     (ha : ContinuousAt a z) (ht : ContinuousAt t z) (hX : ContinuousAt X z)
     (hC : (X z).2.1 ≠ 0) :
     ContinuousAt (fun y ↦ normalizedRadius (a y) (t y) (X y)) z := by
-  have hslope := slopeAlong_continuousAt hX hC
+  have hslope := StageFeasibility.slopeAlong_continuousAt hX hC
   simp only [normalizedRadius, Normalized.stageAngle_def]
   fun_prop
 
@@ -789,11 +785,6 @@ theorem TrajectoryBounds.normalized_regular {p : Parameters} {j0 : ℕ} {N M : �
   · exact hj.even_regular
   · simpa only [firstStage_def, Parameters.normalizedOddState_apply] using hj.odd_regular
 
-/-- The old and general symmetric-state interfaces coincide. -/
-theorem stateMatrix_eq_legacy (x : ℝ × ℝ × ℝ) :
-    PhysicalRecurrence.stateMatrix x = DFP.Polar.StageFeasibility.stateMatrix x := by
-  rw [PhysicalRecurrence.stateMatrix_def, DFP.Polar.StageFeasibility.stateMatrix_def]
-
 /-- The positivity and denominator conditions at one
 actual physical DFP stage. -/
 structure RawFeasible (p : Parameters) (k : ℕ) : Prop where
@@ -812,13 +803,11 @@ def RawFeasible.ofTrajectory {p : Parameters} {j0 : ℕ} {N M : ℝ}
   let q := p.withStartIndex j0
   have hβq : 0 < q.beta := by simpa only [q, p.withStartIndex_beta] using hβ
   have hstartq : 0 < q.startIndex := by simpa only [q, p.withStartIndex_startIndex] using hstart
-  have heven : ∀ j, (PhysicalRecurrence.stateMatrix (q.normalizedEvenState j)).PosDef := by
+  have heven : ∀ j, (DFP.Polar.StageFeasibility.stateMatrix (q.normalizedEvenState j)).PosDef := by
     intro j
-    rw [stateMatrix_eq_legacy]
     exact (DFP.Polar.StageFeasibility.regularState_posDef _ (h.normalized_regular j).1).1
-  have hodd : ∀ j, (PhysicalRecurrence.stateMatrix (q.normalizedOddState j)).PosDef := by
+  have hodd : ∀ j, (DFP.Polar.StageFeasibility.stateMatrix (q.normalizedOddState j)).PosDef := by
     intro j
-    rw [stateMatrix_eq_legacy]
     exact (DFP.Polar.StageFeasibility.regularState_posDef _ (h.normalized_regular j).2).1
   have hpos := q.matrix_posDef_of_normalized hstartq heven hodd
   have hoff := q.matrix_offDiagonal_pos_of_normalized hstartq

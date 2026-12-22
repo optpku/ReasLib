@@ -155,7 +155,7 @@ noncomputable def freezeHead03Field
         (e.linearEquivAt Real y hye).symm (b (σ 1))
       rw [e.symmL_apply hye, e.linearEquivAt_symm_apply]
   rw [hslot]
-  rw [metricTrace_tensor0S_curry_apply_cons]
+  rw [Tensor0SBundle.tensor0S_curry_apply_cons]
   rw [metricTrace_finCons_vec2_eq_vec3]
   rw [freezeHead03Slots_vec3]
 

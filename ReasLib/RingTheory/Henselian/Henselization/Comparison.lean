@@ -75,9 +75,9 @@ theorem standard_hom_ext (P : StandardEtalePair R) (f g : P.Ring →ₐ[R] T)
 theorem etale_hom_ext [Algebra.Etale R A] (f g : A →ₐ[R] T)
     (h : ∀ a, residue T (f a) = residue T (g a)) : f = g := by
   let q := RingHom.ker ((residue T).comp f.toRingHom)
-  haveI : q.IsPrime := RingHom.ker_isPrime _
+  have : q.IsPrime := RingHom.ker_isPrime _
   obtain ⟨s, hs, hstd⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) q
-  letI : Algebra.IsStandardEtale R (Localization.Away s) := hstd
+  let : Algebra.IsStandardEtale R (Localization.Away s) := hstd
   have hf : IsUnit (f s) := (residue_ne_zero_iff_isUnit _).mp hs
   have hg : IsUnit (g s) := (residue_ne_zero_iff_isUnit _).mp (h s ▸ hs)
   let fs : Localization.Away s →ₐ[R] T := IsLocalization.Away.liftAlgHom s hf (f := f)
@@ -206,8 +206,8 @@ theorem presentation_exists_rep {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) (a : Y) :
     letI := P.category
     ∃ z : Σ j : P.index, P.diagram.obj j, (P.cocone.app z.1).hom z.2 = a := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   obtain ⟨j, x, hx⟩ := Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves (forget CommRingCat.{u}) P.isColimit) a
   exact ⟨⟨j, x⟩, hx⟩
@@ -272,10 +272,10 @@ theorem presentationStageLift_residue {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     letI := P.category
     ∀ a : P.diagram.obj j,
       residue T (presentationStageLift P τ hτ j a) = τ ((P.cocone.app j).hom a) := by
-  letI := P.category
+  let := P.category
   intro a
-  letI : Algebra X (P.diagram.obj j) := (P.base.app j).hom.toAlgebra
-  letI : Algebra.Etale X (P.diagram.obj j) := (P.spec j).1
+  let : Algebra X (P.diagram.obj j) := (P.base.app j).hom.toAlgebra
+  let : Algebra.Etale X (P.diagram.obj j) := (P.spec j).1
   unfold presentationStageLift presentationStageAlgLift
   exact etaleLift_residue (R := X) _ _
 
@@ -287,10 +287,10 @@ theorem presentationStageLift_naturality {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     ∀ {i j : P.index} (s : i ⟶ j) (a : P.diagram.obj i),
       presentationStageLift P τ hτ j ((P.diagram.map s).hom a) =
         presentationStageLift P τ hτ i a := by
-  letI := P.category
+  let := P.category
   intro i j s a
-  letI : Algebra X (P.diagram.obj i) := (P.base.app i).hom.toAlgebra
-  letI : Algebra.Etale X (P.diagram.obj i) := (P.spec i).1
+  let : Algebra X (P.diagram.obj i) := (P.base.app i).hom.toAlgebra
+  let : Algebra.Etale X (P.diagram.obj i) := (P.spec i).1
   let left : P.diagram.obj i →ₐ[X] T :=
     { toRingHom := (presentationStageLift P τ hτ j).comp (P.diagram.map s).hom
       commutes' := fun r => by
@@ -318,8 +318,8 @@ theorem presentationStageLift_eq_of_cocone_eq {X Y : CommRingCat.{u}} {f : X ⟶
     ∀ (i j : P.index) (a : P.diagram.obj i) (b : P.diagram.obj j),
       (P.cocone.app i).hom a = (P.cocone.app j).hom b →
       presentationStageLift P τ hτ i a = presentationStageLift P τ hτ j b := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   intro i j a b h
   obtain ⟨k, si, sj, hij⟩ :=
     (Types.FilteredColimit.isColimit_eq_iff (P.diagram ⋙ forget CommRingCat.{u})
@@ -346,41 +346,38 @@ theorem presentationFun_cocone {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     letI := P.category
     ∀ a : P.diagram.obj j,
       presentationFun P τ hτ ((P.cocone.app j).hom a) = presentationStageLift P τ hτ j a := by
-  letI := P.category
+  let := P.category
   intro a
   exact presentationStageLift_eq_of_cocone_eq P τ hτ _ _ _ _
     (presentationRep_spec P ((P.cocone.app j).hom a))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The colimit lift preserves one. -/
 theorem presentationFun_one {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) :
     presentationFun P τ hτ 1 = 1 := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   let j : P.index := Classical.choice IsFiltered.nonempty
   simpa only [map_one] using presentationFun_cocone P τ hτ j 1
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The colimit lift preserves zero. -/
 theorem presentationFun_zero {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) :
     presentationFun P τ hτ 0 = 0 := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   let j : P.index := Classical.choice IsFiltered.nonempty
   simpa only [map_zero] using presentationFun_cocone P τ hτ j 0
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Two elements can be computed at a common stage, so the lift preserves addition. -/
 theorem presentationFun_add {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) (a b : Y) :
     presentationFun P τ hτ (a + b) = presentationFun P τ hτ a + presentationFun P τ hτ b := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   obtain ⟨j, x, y, rfl, rfl⟩ := Types.FilteredColimit.jointly_surjective_of_isColimit₂
     (isColimitOfPreserves (forget CommRingCat.{u}) P.isColimit) a b
   change presentationFun P τ hτ ((P.cocone.app j).hom x + (P.cocone.app j).hom y) =
@@ -388,14 +385,13 @@ theorem presentationFun_add {X Y : CommRingCat.{u}} {f : X ⟶ Y}
   rw [← map_add, presentationFun_cocone, presentationFun_cocone, presentationFun_cocone]
   exact map_add _ _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Computing a product at a common stage proves multiplicativity. -/
 theorem presentationFun_mul {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) (a b : Y) :
     presentationFun P τ hτ (a * b) = presentationFun P τ hτ a * presentationFun P τ hτ b := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   obtain ⟨j, x, y, rfl, rfl⟩ := Types.FilteredColimit.jointly_surjective_of_isColimit₂
     (isColimitOfPreserves (forget CommRingCat.{u}) P.isColimit) a b
   change presentationFun P τ hτ ((P.cocone.app j).hom x * (P.cocone.app j).hom y) =
@@ -403,27 +399,25 @@ theorem presentationFun_mul {X Y : CommRingCat.{u}} {f : X ⟶ Y}
   rw [← map_mul, presentationFun_cocone, presentationFun_cocone, presentationFun_cocone]
   exact map_mul _ _ _
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The induced map commutes with the given base map. -/
 theorem presentationFun_base {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) (r : X) :
     presentationFun P τ hτ (f.hom r) = algebraMap X T r := by
-  letI := P.category
-  letI := P.filtered
+  let := P.category
+  let := P.filtered
   let j : P.index := Classical.choice IsFiltered.nonempty
   have he := congrArg (fun q : X ⟶ Y => q.hom r) (P.spec j).2
   change (P.cocone.app j).hom ((P.base.app j).hom r) = f.hom r at he
   rw [← he, presentationFun_cocone]
   exact presentationStageLift_commutes P τ hτ j r
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The induced map lifts the original residue point. -/
 theorem presentationFun_residue {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (τ : Y →+* ResidueField T)
     (hτ : τ.comp f.hom = (residue T).comp (algebraMap X T)) (a : Y) :
     residue T (presentationFun P τ hτ a) = τ a := by
-  letI := P.category
+  let := P.category
   obtain ⟨⟨j, x⟩, rfl⟩ := presentation_exists_rep P a
   rw [presentationFun_cocone, presentationStageLift_residue]
 
@@ -450,12 +444,12 @@ theorem presentation_hom_ext {X Y : CommRingCat.{u}} {f : X ⟶ Y}
     (P : Presentation f) [Algebra X T] (g₁ g₂ : Y →+* T)
     (h₁ : g₁.comp f.hom = algebraMap X T) (h₂ : g₂.comp f.hom = algebraMap X T)
     (hres : ∀ a, residue T (g₁ a) = residue T (g₂ a)) : g₁ = g₂ := by
-  letI := P.category
+  let := P.category
   apply RingHom.ext
   intro a
   obtain ⟨⟨j, x⟩, rfl⟩ := presentation_exists_rep P a
-  letI : Algebra X (P.diagram.obj j) := (P.base.app j).hom.toAlgebra
-  letI : Algebra.Etale X (P.diagram.obj j) := (P.spec j).1
+  let : Algebra X (P.diagram.obj j) := (P.base.app j).hom.toAlgebra
+  let : Algebra.Etale X (P.diagram.obj j) := (P.spec j).1
   have he : presentationRestrict P g₁ h₁ j = presentationRestrict P g₂ h₂ j :=
     etale_hom_ext (R := X) _ _ (fun b => hres ((P.cocone.app j).hom b))
   exact AlgHom.congr_fun he x
@@ -527,13 +521,13 @@ noncomputable def liftFun (x : Rh) : T := by
   exact LiftConstruction.presentationFun P τ hτ (ULift.up x)
 
 theorem liftFun_one : liftFun (R := R) (Rh := Rh) (T := T) 1 = 1 := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_one _ _ _
 
 theorem liftFun_zero : liftFun (R := R) (Rh := Rh) (T := T) 0 = 0 := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_zero _ _ _
@@ -541,7 +535,7 @@ theorem liftFun_zero : liftFun (R := R) (Rh := Rh) (T := T) 0 = 0 := by
 theorem liftFun_mul (a b : Rh) :
     liftFun (R := R) (T := T) (a * b) =
       liftFun (R := R) (T := T) a * liftFun (R := R) (T := T) b := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_mul _ _ _ _ _
@@ -549,14 +543,14 @@ theorem liftFun_mul (a b : Rh) :
 theorem liftFun_add (a b : Rh) :
     liftFun (R := R) (T := T) (a + b) =
       liftFun (R := R) (T := T) a + liftFun (R := R) (T := T) b := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_add _ _ _ _ _
 
 theorem liftFun_algebraMap (r : R) :
     liftFun (R := R) (Rh := Rh) (T := T) (algebraMap R Rh r) = algebraMap R T r := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_base
@@ -566,7 +560,7 @@ theorem liftFun_algebraMap (r : R) :
 theorem liftFun_residue (a : Rh) :
     residue T (liftFun (R := R) (T := T) a) =
       residueLift (R := R) (Rh := Rh) (T := T) a := by
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   unfold liftFun
   exact LiftConstruction.presentationFun_residue _ _ _ _
@@ -630,8 +624,8 @@ theorem lift_residueFieldMap :
 are equal. -/
 @[ext, stacks 04GS "equality of henselization lifts"]
 theorem local_eq (f g : AlgHom.Local (R := R) (A := Rh) (B := T)) : f = g := by
-  letI : IsLocalHom f.hom.toRingHom := f.isLocal
-  letI : IsLocalHom g.hom.toRingHom := g.isLocal
+  let : IsLocalHom f.hom.toRingHom := f.isLocal
+  let : IsLocalHom g.hom.toRingHom := g.isLocal
   have hres (a : Rh) : residue T (f.hom a) = residue T (g.hom a) := by
     obtain ⟨rκ, hrκ⟩ :=
       (IsHenselizationOf.residueField_bijective (R := R) (S := Rh)).surjective (residue Rh a)
@@ -648,7 +642,7 @@ theorem local_eq (f g : AlgHom.Local (R := R) (A := Rh) (B := T)) : f = g := by
   let P := LiftConstruction.presentation
     (show CategoryTheory.MorphismProperty.ind.{max u v} CommRingCat.etale φ from
       IsHenselizationOf.isFilteredColimitOfEtale (R := R) (S := Rh))
-  letI : Algebra (ULift.{v} R) T :=
+  let : Algebra (ULift.{v} R) T :=
     ((algebraMap R T).comp (ULift.ringEquiv : ULift.{v} R ≃+* R).toRingHom).toAlgebra
   let f' : ULift.{u} Rh →+* T :=
     f.hom.toRingHom.comp (ULift.ringEquiv : ULift.{u} Rh ≃+* Rh).toRingHom
@@ -697,8 +691,8 @@ theorem lift_naturality {U : Type x} [CommRing U] [HenselianLocalRing U]
     (f : AlgHom.Local (R := R) (A := T) (B := U)) :
     f.hom.comp (lift (R := R) (Rh := Rh) (T := T)).hom =
       (lift (R := R) (Rh := Rh) (T := U)).hom := by
-  letI : IsLocalHom f.hom.toRingHom := f.isLocal
-  letI : IsLocalHom (lift (R := R) (Rh := Rh) (T := T)).hom.toRingHom :=
+  let : IsLocalHom f.hom.toRingHom := f.isLocal
+  let : IsLocalHom (lift (R := R) (Rh := Rh) (T := T)).hom.toRingHom :=
     (lift (R := R) (Rh := Rh) (T := T)).isLocal
   exact congrArg AlgHom.Local.hom
     (local_eq ⟨f.hom.comp (lift (R := R) (Rh := Rh) (T := T)).hom, by

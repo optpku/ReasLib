@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Algebra.BigOperators.Tuple
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeLinear
 
 set_option autoImplicit false
@@ -43,14 +44,6 @@ private theorem natAdd_append {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q
     (j : Fin q) : (Fin.append aPart bPart) (Fin.natAdd p j) = bPart j := by
   simp [Fin.append_right]
 
-private theorem castAdd_ne_natAdd {p q : ℕ} (i : Fin p) (j : Fin q) :
-    Fin.castAdd q i ≠ Fin.natAdd p j := by
-  intro h
-  have hv := congrArg Fin.val h
-  rw [Fin.val_castAdd, Fin.val_natAdd] at hv
-  have := i.isLt
-  omega
-
 omit [Fintype Idx] [DecidableEq Idx] in
 private theorem update_append_castAdd {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q → Idx)
     (i : Fin p) (v : Idx) :
@@ -63,7 +56,8 @@ private theorem update_append_castAdd {p q : ℕ} (aPart : Fin p → Idx) (bPart
     · rw [Function.update_self, Function.update_self]
     · rw [Function.update_of_ne (fun he => h (Fin.castAdd_injective _ _ he)),
         Fin.append_left, Function.update_of_ne h]
-  · rw [Fin.append_right, Function.update_of_ne (castAdd_ne_natAdd i j').symm, Fin.append_right]
+  · rw [Fin.append_right,
+      Function.update_of_ne (Fin.Internal.castAdd_ne_natAdd i j').symm, Fin.append_right]
 
 omit [Fintype Idx] [DecidableEq Idx] in
 private theorem update_append_natAdd {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q → Idx)
@@ -72,7 +66,8 @@ private theorem update_append_natAdd {p q : ℕ} (aPart : Fin p → Idx) (bPart 
       Fin.append aPart (Function.update bPart j v) := by
   funext k
   refine Fin.addCases (fun i' => ?_) (fun j' => ?_) k
-  · rw [Fin.append_left, Function.update_of_ne (castAdd_ne_natAdd i' j), Fin.append_left]
+  · rw [Fin.append_left,
+      Function.update_of_ne (Fin.Internal.castAdd_ne_natAdd i' j), Fin.append_left]
   · rw [Fin.append_right]
     rcases eq_or_ne j' j with rfl | h
     · rw [Function.update_self, Function.update_self]
@@ -96,7 +91,7 @@ private theorem tail_snoc_cons {p : ℕ} (d : Idx) (Y : Fin p → Idx) (c : Idx)
   · rw [Fin.succ_last, Fin.snoc_last, Fin.snoc_last]
 
 omit [Fintype Idx] [DecidableEq Idx] in
-private theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
+protected theorem Internal.update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
     Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.last p) a =
       (Fin.snoc Y a : Fin (p + 1) → Idx) := by
   funext i
@@ -105,7 +100,7 @@ private theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
   · rw [Function.update_self, Fin.snoc_last]
 
 omit [Fintype Idx] [DecidableEq Idx] in
-private theorem update_snoc_castSucc {p : ℕ} (Y : Fin p → Idx) (c a : Idx) (j : Fin p) :
+protected theorem Internal.update_snoc_castSucc {p : ℕ} (Y : Fin p → Idx) (c a : Idx) (j : Fin p) :
     Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.castSucc j) a =
       (Fin.snoc (Function.update Y j a) c : Fin (p + 1) → Idx) := by
   funext i
@@ -166,12 +161,12 @@ theorem covDerivStepCompU_contrTail_leibniz {p q : ℕ}
   classical
   simp only [covDerivStepComp, covDerivStepCompU, contrTail, Fin.tail_cons, Fin.cons_zero,
     castAdd_append, natAdd_append, snoc_cons_zero, tail_snoc_cons,
-    Fin.snoc_castSucc, Fin.snoc_last, update_snoc_castSucc, update_snoc_last]
+    Fin.snoc_castSucc, Fin.snoc_last, Internal.update_snoc_castSucc, Internal.update_snoc_last]
   rw [hext]
   simp only [castAdd_append, natAdd_append]
   rw [Fin.sum_univ_add]
   simp only [castAdd_append, natAdd_append, update_append_castAdd, update_append_natAdd,
-    Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, update_snoc_castSucc, update_snoc_last]
+    Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, Internal.update_snoc_castSucc, Internal.update_snoc_last]
   have hA :
       (∑ x : Fin p, ∑ x_1 : Idx, chr d (aPart x) x_1 *
           ∑ x_2 : Idx, A (Fin.snoc (Function.update aPart x x_1) x_2) * B (Fin.snoc bPart x_2)) =

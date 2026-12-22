@@ -49,15 +49,6 @@ private theorem fundamentalGroup_map_comp
       Path.Homotopic.Quotient.mk ((p.map f.continuous).map g.continuous)
     congr 1
 
-private theorem subset_of_isSpine
-    {S J : Set (EuclideanSpace ℝ (Fin 3))} (hJ : IsSpine S J) : J ⊆ S := by
-  obtain ⟨φ, _p, _hp, hJset⟩ := hJ
-  intro x hx
-  rw [hJset] at hx
-  obtain ⟨_y, ⟨q, _hq, _hqφ⟩, _hxy⟩ := hx
-  rw [← _hxy, ← _hqφ]
-  exact (φ q).property
-
 private theorem bijective_addMonoidHom_of_generator_eq
     (f : ℤ →+ ℤ) (h : f 1 = 1 ∨ f 1 = -1) : Function.Bijective f := by
   rcases h with h | h
@@ -176,15 +167,6 @@ private theorem bijective_of_cyclic_factorization
     bijective_of_cyclic_conjugate eH eK g hg'⟩
 
 open Classical in
-private theorem isCompact_of_isTopologicalSolidTorus_nested
-    {S : Set (EuclideanSpace ℝ (Fin 3))} (hS : IsTopologicalSolidTorus S) :
-    IsCompact S := by
-  let φ : S ≃ₜ (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×
-      Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) := Classical.choice hS
-  let _ : CompactSpace S := φ.symm.compactSpace
-  exact isCompact_iff_compactSpace.mpr inferInstance
-
-open Classical in
 theorem fundamentalGroup_map_inclusion_bijective_of_nested
     {S₁ S S₂ J : Set (EuclideanSpace ℝ (Fin 3))}
     (hS₁ : IsTopologicalSolidTorus S₁) (hS₂ : IsTopologicalSolidTorus S₂)
@@ -196,7 +178,7 @@ theorem fundamentalGroup_map_inclusion_bijective_of_nested
       Function.Bijective (FundamentalGroup.map
         (⟨Set.inclusion hJS, continuous_inclusion hJS⟩ : C(J, S)) x) := by
   intro hJS x
-  let hJ₁ : J ⊆ S₁ := subset_of_isSpine hJ
+  let hJ₁ : J ⊆ S₁ := hJ.subset
   let h₁S : S₁ ⊆ S := fun y hy => interior_subset (hS₁S hy)
   let hSsub₂ : S ⊆ S₂ := fun y hy => interior_subset (hSS₂ hy)
   let h₁₂ : S₁ ⊆ interior S₂ := fun y hy => hSS₂ (h₁S hy)
@@ -210,9 +192,9 @@ theorem fundamentalGroup_map_inclusion_bijective_of_nested
   have hiJ₁ : Function.Bijective (FundamentalGroup.map iJ₁ x) :=
     fundamentalGroup_map_inclusion_bijective_of_isSpine hJ hJ₁ x
   have hclosed₁ : IsClosed S₁ :=
-    (isCompact_of_isTopologicalSolidTorus_nested hS₁).isClosed
+    (IsTopologicalSolidTorus.isCompact hS₁).isClosed
   have hclosed₂ : IsClosed S₂ :=
-    (isCompact_of_isTopologicalSolidTorus_nested hS₂).isClosed
+    (IsTopologicalSolidTorus.isCompact hS₂).isClosed
   obtain ⟨eShell, heShell⟩ :=
     exists_homotopyEquiv_leftInverse_inclusion_of_isToroidalShell hclosed₁ hclosed₂ h₁₂ hshell
   have hi₁₂ : Function.Bijective (FundamentalGroup.map i₁₂ (iJ₁ x)) :=

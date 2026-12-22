@@ -17,12 +17,12 @@ open ShearFlows
 open scoped ContDiff
 
 def detectorPhase (C L n : ℕ) (t : ℝ) : ℝ :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   ((n : ℝ) + 1) * Real.smoothStep 0 1
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))
 
 def detectorSpeed (C L n : ℕ) (t : ℝ) : ℝ :=
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   (((n : ℝ) + 1) / (duration C L n : ℝ)) * Real.smoothPulse 0 1
     ((t - 2 * ((n : ℝ) + 1) - (duration C L n : ℝ)) / (duration C L n : ℝ))
 

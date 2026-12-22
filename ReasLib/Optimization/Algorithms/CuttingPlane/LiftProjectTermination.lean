@@ -55,7 +55,6 @@ variable
       ∀ k, Matrix (StageRow k) (Fin n) ℝ → (StageRow k → ℝ) → LiftProject.Cut n →
         Matrix (StageRow (k + 1)) (Fin n) ℝ → (StageRow (k + 1) → ℝ) → Prop)
 
-
 /-- An execution stops at stage `k` when its basic solution satisfies the binary restrictions on the first `p` coordinates. -/
 def StopsAt (k : ℕ) : Prop :=
   LiftProject.hasBinaryPrefix hp (execution.basic_solution k)
@@ -71,7 +70,6 @@ def StopsAt (k : ℕ) : Prop :=
     (k : ℕ) :
     execution.selectedIndexOption hp k = none ↔ StopsAt (hp := hp) (execution := execution) k := by
   simpa [StopsAt] using execution.selectedIndexOption_eq_none_iff hp k
-
 
 /-- Cuts generated at nonstopping stages with selected index `j`. -/
 def activeCutsAtIndex : Fin p → Set (LiftProject.Cut n)
@@ -222,43 +220,6 @@ theorem
     intro k₁ _ k₂ _ hEq
     exact hInjective hEq
   exact Set.infinite_univ (α := ℕ) hNatUnivFinite
-
-/-- An execution satisfying the stagewise contract terminates under finite active cuts and cut nonrepetition. -/
-theorem algorithmTerminates
-    [execution.IsAlgorithm hp c is_optimal_basic_solution_of_stage
-      is_optimal_original_solution is_restricted_system
-      is_optimal_basic_solution_of_auxiliary_lp is_j_cut_of_auxiliary_solution
-      next_stage_adds_cut]
-    (current_solution_violates_generated_cut :
-      ∀ k,
-        ¬ LiftProject.hasBinaryPrefix hp (execution.basic_solution k) →
-          ¬ (execution.generated_cut k).satisfied (execution.basic_solution k))
-    (active_generated_cut_injective :
-      ∀ ⦃k₁ k₂ : ℕ⦄,
-        ¬ LiftProject.hasBinaryPrefix hp (execution.basic_solution k₁) →
-        ¬ LiftProject.hasBinaryPrefix hp (execution.basic_solution k₂) →
-        execution.generated_cut k₁ = execution.generated_cut k₂ →
-        k₁ = k₂)
-    (finite_generated_cuts_at_index :
-      ∀ j : Fin p,
-        Set.Finite
-          {cut : LiftProject.Cut n |
-            ∃ k : ℕ,
-              ¬ LiftProject.hasBinaryPrefix hp (execution.basic_solution k) ∧
-                (execution.selected_index k, execution.generated_cut k) = (j, cut)}) :
-    ∃ T : ℕ,
-      StopsAt (hp := hp) (execution := execution) T := by
-  simpa using
-    algorithmTerminates_of_cutInjective_of_finiteGeneratedCuts
-      (hp := hp) (execution := execution) (c := c)
-      (is_optimal_basic_solution_of_stage := is_optimal_basic_solution_of_stage)
-      (is_optimal_original_solution := is_optimal_original_solution)
-      (is_restricted_system := is_restricted_system)
-      (is_optimal_basic_solution_of_auxiliary_lp := is_optimal_basic_solution_of_auxiliary_lp)
-      (is_j_cut_of_auxiliary_solution := is_j_cut_of_auxiliary_solution)
-      (next_stage_adds_cut := next_stage_adds_cut)
-      current_solution_violates_generated_cut active_generated_cut_injective
-      finite_generated_cuts_at_index
 
 end Execution
 end LiftProject

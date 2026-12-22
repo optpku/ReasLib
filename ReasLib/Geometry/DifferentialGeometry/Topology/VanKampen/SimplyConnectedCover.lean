@@ -34,7 +34,7 @@ noncomputable def fundamentalGroupLeftToAmbientEquivOfSimplyConnected
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace U]
     [SimplyConnectedSpace V] [SimplyConnectedSpace (↑(U ∩ V))] :
-    FundamentalGroup U (leftBasepoint U x₀ hx₀.1) ≃* FundamentalGroup X x₀ := by
+    FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) ≃* FundamentalGroup X x₀ := by
   let g := fundamentalGroupInterToRight U V x₀ hx₀
   have hg : Function.Bijective g := by
     constructor
@@ -54,8 +54,8 @@ theorem fundamentalGroupLeftToAmbientEquivOfSimplyConnected_toMonoidHom
     [SimplyConnectedSpace V] [SimplyConnectedSpace (↑(U ∩ V))] :
     (↑(fundamentalGroupLeftToAmbientEquivOfSimplyConnected
       U V hU hV hcover x₀ hx₀) :
-        FundamentalGroup U (leftBasepoint U x₀ hx₀.1) →* FundamentalGroup X x₀) =
-        (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom := by
+        FundamentalGroup U (subsetBasepoint U x₀ hx₀.1) →* FundamentalGroup X x₀) =
+        (fundamentalGroupToAmbient U x₀ hx₀.1).hom := by
   rfl
 
 noncomputable def fundamentalGroupRightToAmbientEquivOfSimplyConnected
@@ -63,7 +63,7 @@ noncomputable def fundamentalGroupRightToAmbientEquivOfSimplyConnected
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
     (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) [PathConnectedSpace V]
     [SimplyConnectedSpace U] [SimplyConnectedSpace (↑(U ∩ V))] :
-    FundamentalGroup V (rightBasepoint V x₀ hx₀.2) ≃* FundamentalGroup X x₀ := by
+    FundamentalGroup V (subsetBasepoint V x₀ hx₀.2) ≃* FundamentalGroup X x₀ := by
   let f := fundamentalGroupInterToLeft U V x₀ hx₀
   have hf : Function.Bijective f := by
     constructor
@@ -72,10 +72,10 @@ noncomputable def fundamentalGroupRightToAmbientEquivOfSimplyConnected
     · intro y
       exact ⟨1, Subsingleton.elim _ y⟩
   letI : IsIso f := (ConcreteCategory.isIso_iff_bijective f).2 hf
-  letI : IsIso (fundamentalGroupRightToAmbient V x₀ hx₀.2) :=
+  letI : IsIso (fundamentalGroupToAmbient V x₀ hx₀.2) :=
     (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀).isIso_inr_of_isIso
   exact CategoryTheory.Iso.groupIsoToMulEquiv
-    (asIso (fundamentalGroupRightToAmbient V x₀ hx₀.2))
+    (asIso (fundamentalGroupToAmbient V x₀ hx₀.2))
 
 @[simp]
 theorem fundamentalGroupRightToAmbientEquivOfSimplyConnected_toMonoidHom
@@ -85,8 +85,8 @@ theorem fundamentalGroupRightToAmbientEquivOfSimplyConnected_toMonoidHom
     [SimplyConnectedSpace U] [SimplyConnectedSpace (↑(U ∩ V))] :
     (↑(fundamentalGroupRightToAmbientEquivOfSimplyConnected
       U V hU hV hcover x₀ hx₀) :
-        FundamentalGroup V (rightBasepoint V x₀ hx₀.2) →* FundamentalGroup X x₀) =
-        (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom := by
+        FundamentalGroup V (subsetBasepoint V x₀ hx₀.2) →* FundamentalGroup X x₀) =
+        (fundamentalGroupToAmbient V x₀ hx₀.2).hom := by
   rfl
 
 end DifferentialGeometry.Topology.VanKampen

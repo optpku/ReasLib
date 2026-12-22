@@ -88,7 +88,7 @@ theorem pou_weighted_euclid_pairing_decompose
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x +
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x +
       ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
         (chartAtlasPOU I M α : M → ℝ) x *
           smoothPairingChristoffelDiff (I := I) (M := M) g α φ v
@@ -123,7 +123,7 @@ theorem pou_weighted_euclid_pairing_eq_hessPairingChart_pointwise_of_discharge
           smoothEuclidHessianPairingChart (I := I) (M := M) g α φ v
             ((toEuclidean (E := E)) (extChartAt I α x)) =
       hessPairingChart (I := I) g φ
-        (smoothScalarToContMDiffMap (I := I) (g := g) v) x := by
+        (SmoothScalar.toContMDiffMap (I := I) (g := g) v) x := by
   classical
   rw [pou_weighted_euclid_pairing_decompose (I := I) (M := M) g φ v x]
   rw [h_discharge x]

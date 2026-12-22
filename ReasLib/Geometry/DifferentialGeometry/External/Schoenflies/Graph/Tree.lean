@@ -287,9 +287,8 @@ private theorem isTree_edge_count_aux :
   induction n with
   | zero =>
     intro G hfin hle hT
-    have := hfin
     obtain ⟨a, ha⟩ := hT.connected.nonempty
-    have := (Set.ncard_pos (finite_vertexSet G)).2 ⟨a, ha⟩
+    have := (Set.ncard_pos hfin.finite_vertexSet).2 ⟨a, ha⟩
     omega
   | succ n ih =>
     intro G hfin hle hT
@@ -306,16 +305,16 @@ private theorem isTree_edge_count_aux :
         G.incidenceSet_subset_edgeSet x (he₀ ▸ Set.mem_singleton e₀)
       have hE : E(G.deleteVerts {x}).ncard = E(G).ncard - 1 := by
         rw [edgeSet_deleteVerts_singleton, he₀, Set.ncard_sdiff_singleton_of_mem he₀G]
-      have hEpos := (Set.ncard_pos (finite_edgeSet G)).2 ⟨e₀, he₀G⟩
+      have hEpos := (Set.ncard_pos hfin.finite_edgeSet).2 ⟨e₀, he₀G⟩
       have := ih _ inferInstance (by omega) hT'
       omega
     · -- A single vertex, and no edge: an edge would be a loop, and no acyclic graph has one.
       obtain ⟨a, ha⟩ := hT.connected.nonempty
-      have hpos := (Set.ncard_pos (finite_vertexSet G)).2 ⟨a, ha⟩
+      have hpos := (Set.ncard_pos hfin.finite_vertexSet).2 ⟨a, ha⟩
       have hV1 : V(G).ncard = 1 := by omega
       obtain ⟨c, hVc⟩ := Set.ncard_eq_one.1 hV1
       have hE : E(G).ncard = 0 := by
-        refine (Set.ncard_eq_zero (finite_edgeSet G)).2 (Set.eq_empty_iff_forall_notMem.2 ?_)
+        refine (Set.ncard_eq_zero hfin.finite_edgeSet).2 (Set.eq_empty_iff_forall_notMem.2 ?_)
         intro g hg
         obtain ⟨p, q, hpq⟩ := exists_isLink_of_mem_edgeSet hg
         have hp : p = c := by have := hpq.left_mem; rw [hVc] at this; exact this

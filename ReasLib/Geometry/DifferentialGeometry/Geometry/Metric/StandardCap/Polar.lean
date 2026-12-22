@@ -19,7 +19,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Sphere2 := Metric.sphere (0 : E3) 1
 
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 theorem metric_polar_pullback (q : Sphere2 × ℝ) (hq : 0 < q.2)
     (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :

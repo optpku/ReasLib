@@ -35,8 +35,8 @@ variable [AddCommMonoid M] [Module R M]
 @[stacks 00JH "finite projective module base change"]
 theorem baseChange (hM : Module.FiniteProjective R M) :
     Module.FiniteProjective S (S ⊗[R] M) := by
-  letI := hM.finite
-  letI := hM.projective
+  let := hM.finite
+  let := hM.projective
   exact ⟨inferInstance, inferInstance⟩
 
 end Module.FiniteProjective

@@ -82,7 +82,6 @@ theorem pullback_ne_zero
 
 end DifferentialGeometry.DifferentialForm
 
-
 theorem IsLocalDiffeomorph.contMDiff_alternating_of_pullback
     (hf : IsLocalDiffeomorph I J ∞ f) (hsurj : Function.Surjective f)
     (hα : ContMDiff I (I.prod 𝓘(Real, E [⋀^Fin k]→L[Real] Real)) ∞
@@ -205,7 +204,6 @@ theorem descend_pullback
   intro x
   exact descendedForm_pullback β hf hsurj hβ x
 
-
 set_option backward.isDefEq.respectTransparency false in
 theorem descend_ne_zero
     (β : DifferentialForm I M k)
@@ -229,13 +227,6 @@ private theorem cast_continuousLinearEquiv_apply
     (hyz ▸ D) v = hyz ▸ D v := by
   cases hyz
   rfl
-
-omit [IsManifold J ∞ N] in
-private theorem cast_tangent_eq_of_heq
-    {y z : N} (hyz : y = z)
-    (v : TangentSpace J y) (w : TangentSpace J z) (hvw : HEq v w) : hyz ▸ v = w := by
-  cases hyz
-  exact eq_of_heq hvw
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] in
 private theorem cast_localPush_apply
@@ -276,7 +267,7 @@ theorem comp_inverse_mfderiv_eq_of_fiber_preserving
     change A (C u) = B u
     dsimp only [A, B, C]
     rw [cast_continuousLinearEquiv_apply]
-    exact cast_tangent_eq_of_heq hmap _ _ (heq_of_eq hu.symm)
+    exact eq_of_heq (rec_heq_of_heq (C := TangentSpace J) hmap (heq_of_eq hu.symm))
   have hinv (v : TangentSpace J (f x)) : A.symm v = C (B.symm v) := by
     apply A.injective
     rw [A.apply_symm_apply, hAC, B.apply_symm_apply]
@@ -286,7 +277,6 @@ theorem comp_inverse_mfderiv_eq_of_fiber_preserving
   change β (Phi x) (fun i => A.symm (v i)) = β x (fun i => B.symm (v i))
   simp only [hinv]
   exact hβ x (fun i => B.symm (v i))
-
 
 theorem pullback_injective
     (f : M → N) (hf : ContMDiff I J ∞ f) (hsurj : Function.Surjective f)

@@ -50,14 +50,14 @@ theorem obj (h : MapsGE F tC tD p) (X : C) (a : ℤ) (hX : tC.IsGE X a) :
 /-- Preservation of lower bounds is invariant under a natural isomorphism of functors. -/
 theorem ofIso (h : MapsGE F tC tD p) (e : F ≅ G) : MapsGE G tC tD p := by
   intro X a hX
-  haveI := h X a hX
+  have := h X a hX
   exact tD.isGE_of_iso (e.app X) (a + p)
 
 /-- A lower-bound displacement may be decreased. -/
 theorem mono {p' : ℤ} (h : MapsGE F tC tD p) (hp : p' ≤ p) :
     MapsGE F tC tD p' := by
   intro X a hX
-  haveI := h X a hX
+  have := h X a hX
   exact tD.isGE_of_ge (F.obj X) (a + p') (a + p) (add_le_add_right hp a)
 
 /-- The identity functor preserves lower bounds without displacement. -/
@@ -95,14 +95,14 @@ theorem obj (h : MapsLE F tC tD q) (X : C) (b : ℤ) (hX : tC.IsLE X b) :
 /-- Preservation of upper bounds is invariant under a natural isomorphism of functors. -/
 theorem ofIso (h : MapsLE F tC tD q) (e : F ≅ G) : MapsLE G tC tD q := by
   intro X b hX
-  haveI := h X b hX
+  have := h X b hX
   exact tD.isLE_of_iso (e.app X) (b + q)
 
 /-- An upper-bound displacement may be increased. -/
 theorem mono {q' : ℤ} (h : MapsLE F tC tD q) (hq : q ≤ q') :
     MapsLE F tC tD q' := by
   intro X b hX
-  haveI := h X b hX
+  have := h X b hX
   exact tD.isLE_of_le (F.obj X) (b + q) (b + q') (add_le_add_right hq b)
 
 /-- The identity functor preserves upper bounds without displacement. -/

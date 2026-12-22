@@ -233,7 +233,7 @@ theorem isNegativeCurvatureDirectionAt_of_pivotSolve
   -- Convert the Hessian quadratic form to the matrix quadratic form `dkᵀ Gk dk`.
   have hquadratic_matrix :
       hessianQuadraticAt f x dk = dotProduct dk.ofLp (Gk.mulVec dk.ofLp) := by
-    rw [hessianQuadraticAt, hessianAt, hHessian.fderiv]
+    rw [hessianQuadraticAt, hessian_def, hHessian.fderiv]
     exact Matrix.inner_toEuclideanCLM Gk dk dk
   -- Recover the pivot normal form of the solve direction from the triangular system.
   obtain ⟨hdk_t, _hzeroAbove⟩ :=

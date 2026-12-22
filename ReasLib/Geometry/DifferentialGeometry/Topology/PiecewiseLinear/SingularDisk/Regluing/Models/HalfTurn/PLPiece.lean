@@ -111,7 +111,7 @@ theorem nonempty_plSeamTubeChart_twistedTubeChart :
     change (spliceEmbedding.symm (spliceEmbedding (twistedTubeLift p))).1.1 ∈
       Ioo (0 - 1 / 4) (0 + 1 / 4)
     rw [ContinuousLinearEquiv.symm_apply_apply]
-    have h := mem_spliceSquare.mp hp.1
+    have h := Set.mem_symmetricUnitSquare.mp hp.1
     change 0 - 1 / 4 < (p.1.1 - p.1.2) / 16 ∧
       (p.1.1 - p.1.2) / 16 < 0 + 1 / 4
     constructor <;> linarith [h.1.1, h.1.2, h.2.1, h.2.2]

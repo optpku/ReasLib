@@ -49,8 +49,6 @@ private theorem abs_metric_deriv_le_riemannNorm
       ((H.event j).incoming.flow.base.metric t).inner x v v) = _
     ring)
 
-
-
 private theorem abs_extendedMetric_derivWithin_le_riemannNorm
     (j : Fin H.eventCount) {t : ℝ} (ht : t ∈ Icc (H.time j.castSucc) (H.time j.succ))
     (y : (H.event j).incoming.terminalRegularOpen)
@@ -78,7 +76,6 @@ private theorem abs_extendedMetric_derivWithin_le_riemannNorm
       (metricRm04At ((H.event j).terminal.extendedMetric t) y)) *
       ((H.event j).terminal.extendedMetric t).inner y v v at hh
   exact hh.trans_eq (by ring)
-
 
 theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     {δ₀ δ eps : ℝ} {k : ℕ} (N : NormalizedNeck (H.event i).terminal.metric δ₀ k)
@@ -173,7 +170,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     have hd := abs_metric_deriv_le_riemannNorm j ⟨htlo, ht.2⟩
       (A.point j.castSucc hf hl) v
     apply hd.trans
-    have hv := inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
+    have hv := metric_inner_self_nonneg ((H.event j).incoming.flow.base.metric t)
       (A.point j.castSucc hf hl) v
     nlinarith
   · intro x hx A j hf hl y hy t ht htime
@@ -200,7 +197,7 @@ theorem NormalizedNeck.exists_compact_footprint_historical_curvature_bound
     refine ⟨hboth.1,hboth.2,?_⟩
     intro v
     apply (abs_extendedMetric_derivWithin_le_riemannNorm j ht y v).trans
-    have hv := inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
+    have hv := metric_inner_self_nonneg ((H.event j).terminal.extendedMetric t) y v
     nlinarith [hboth.2]
 
 end DifferentialGeometry.PDE.RicciFlow.Surgery.Topology

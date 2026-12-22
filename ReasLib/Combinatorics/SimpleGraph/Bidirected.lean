@@ -121,7 +121,7 @@ lemma addWeightOfEPs_toBidirectedPath_eq {G : SimpleGraph V} (ℓ : Sym2 V → �
       (p.edges.map ℓ).sum := by
   -- The directed and undirected objectives agree edge by edge after orienting the walk.
   -- Local instance justification (proof-local temporary data): pin the canonical quiver induced by this graph for recursive weight computation.
-  letI := (bidirectedDigraph G).toQuiver
+  let := (bidirectedDigraph G).toQuiver
   refine
     show (fun u v (p : G.Walk u v) ↦
       addWeightOfEPs (bidirectedArcLength ℓ) (toBidirectedPath p) = (p.edges.map ℓ).sum) _ _ p from
@@ -167,7 +167,7 @@ lemma addWeightOfEPs_toSimpleGraphWalk_eq {G : SimpleGraph V} (ℓ : Sym2 V → 
       ((toSimpleGraphWalk p).edges.map ℓ).sum := by
   -- Follow the walk recursion and rewrite both objective functions edge by edge.
   -- Local instance justification (proof-local temporary data): pin the canonical quiver induced by this graph for recursive weight computation.
-  letI := (bidirectedDigraph G).toQuiver
+  let := (bidirectedDigraph G).toQuiver
   induction p with
   | nil =>
       rw [Quiver.Path.addWeightOfEPs_nil]
@@ -227,7 +227,7 @@ private lemma alternatingEdgePath_addWeightOfEPs {G : SimpleGraph V} (ℓ : Sym2
       ((2 * n + 1 : ℕ) : ℝ) * ℓ (s(u, v)) := by
   -- Unfold one pair of traversals at a time and use the induction hypothesis.
   -- Local instance justification (proof-local temporary data): pin the canonical quiver induced by this graph for recursive weight computation.
-  letI := (bidirectedDigraph G).toQuiver
+  let := (bidirectedDigraph G).toQuiver
   induction n with
   | zero =>
       rw [alternatingEdgePath]

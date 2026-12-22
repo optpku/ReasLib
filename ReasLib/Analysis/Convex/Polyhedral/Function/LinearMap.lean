@@ -39,7 +39,7 @@ lemma IsPolyhedralConvexFunction.isClosed_image_epigraph
       ((fun p => prodLinearEquiv_append_coord n p) '' epigraph Set.univ f) := hfpoly.2
   have hpoly := hdomain.linear_image (linearMap_prod_coord A)
   have hclosed := hpoly.closed_finite_faces.1
-  let e := (prodLinearEquiv_append_coord m).toAffineEquiv.toHomeomorphOfFiniteDimensional
+  let e := (prodLinearEquiv_append_coord m).toContinuousLinearEquiv.toHomeomorph
   apply e.isClosed_image.1
   change IsClosed ((fun p => prodLinearEquiv_append_coord m p) ''
     (linearMap_prod A '' epigraph Set.univ f))

@@ -52,21 +52,9 @@ def StrictWitness (S : SolutionOn (I := I3) (M := M) D)
     ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
       ∀ s ∈ Set.Icc (-modelDepth eps) 0,
         ∀ y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-          W.model.basepoint (modelRadius eps),
+          W.model.basepoint (Real.invSqrt eps),
           tensor02CovDerivNormWith (I := I3) a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps
-
-omit [SigmaCompactSpace M] in
-theorem oriented_witness_mono (S : SolutionOn (I := I3) (M := M) D)
-    (hS : IsSolutionOn S) (o : TangentOrientationSection M)
-    {delta eps kappa : ℝ} (hde : delta ≤ eps) (he : eps < 1)
-    {x : M} {t : ℝ}
-    (hreg : ∀ s ∈ Set.Ioo (-modelDepth delta) 0,
-      parabolicTime t (S.scalar t x) s ∈ D.regular)
-    (hw : OrientedWitness S o delta kappa x t) :
-    OrientedWitness S o eps kappa x t := by
-  obtain ⟨W, oN, hO⟩ := hw
-  exact ⟨W.monoOfRegular hS hde he hreg, oN, hO⟩
 
 theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
     (hS : IsSolutionOn S) {eps kappa : ℝ}
@@ -82,7 +70,7 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
             ∀ a b : ℕ, a + 2 * b ≤ modelOrder eps →
               ∀ s ∈ Set.Icc (-modelDepth eps) 0,
                 ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0)
-                  W.model.basepoint (modelRadius eps),
+                  W.model.basepoint (Real.invSqrt eps),
                   tensor02CovDerivNormWith (I := I3) a (W.comparison.jet b s)
                     (W.model.S.base.metric s) (W.model.S.base.metric s) y < eps} := by
     ext q
@@ -93,14 +81,6 @@ theorem strict_model_witness_open (S : SolutionOn (I := I3) (M := M) D)
       exact ⟨hq, hW⟩
   rw [heq]
   exact hU.inter hbase
-
-
-theorem selected_countersequence_of_radius_failure {eps small kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    (heps : 0 < eps) (heps1 : eps < 1) (hsmall : 0 < small) (hs : small ≤ eps)
-    (failure : ∀ r : ℝ, 0 < r → r ≤ Real.sqrt eps →
-      ¬ ModelRadiusWorksClosed.{u} eps kappa sigma Phi r) :
-    Nonempty (SelectedCountersequence.{u} small kappa sigma Phi) := by
-  exact selected_countersequence_of_radius_failure' heps heps1 hsmall hs failure
 
 theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (heps : 0 < eps) (heps1 : eps < 1)
@@ -122,16 +102,16 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   have hsub : Set.Icc (-modelDepth eps) 0 ⊆ ancientTimeInterval.carrier :=
     fun s hs => by rw [ancientTimeInterval_carrier]; exact hs.2
   let Kb := riemannianClosedBallOf (I := I3) (A.extension.solution.base.metric 0)
-    A.extension.pointed.basepoint (modelRadius eps + 1)
+    A.extension.pointed.basepoint (Real.invSqrt eps + 1)
   let Ks := riemannianClosedBallOf (I := I3) (A.extension.solution.base.metric 0)
-    A.extension.pointed.basepoint (modelRadius eps)
+    A.extension.pointed.basepoint (Real.invSqrt eps)
   have hKb : IsCompact Kb := RiemannianMetricComplete.closedEBall_isCompact hmet _ _
   have hKs : IsCompact Ks := RiemannianMetricComplete.closedEBall_isCompact hmet _ _
   have hbig := A.extension.convergence Kb hKb (-(modelDepth eps)) 0 hab hsub (modelOrder eps) eps heps
   have hsmall := A.extension.convergence Ks hKs (-(modelDepth eps)) 0 hab hsub (modelOrder eps) eps heps
-  have hrad : 0 < modelRadius eps - 1 := by
-    have h1 : (1 : ℝ) < modelRadius eps := by
-      rw [modelRadius, one_lt_inv_iff₀]
+  have hrad : 0 < Real.invSqrt eps - 1 := by
+    have h1 : (1 : ℝ) < Real.invSqrt eps := by
+      rw [Real.invSqrt, one_lt_inv_iff₀]
       refine ⟨Real.sqrt_pos.mpr heps, ?_⟩
       rw [Real.sqrt_lt' (by norm_num : (0 : ℝ) < 1)]
       simpa using heps1
@@ -145,10 +125,10 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     linarith
   have hcap : ∀ᶠ i in Filter.atTop,
       riemannianBallOf (I := I3) ((X.term (L.subseq (A.extension.subseq i))).S.base.metric 0)
-        (X.term (L.subseq (A.extension.subseq i))).basepoint (modelRadius eps - 1) ⊆
+        (X.term (L.subseq (A.extension.subseq i))).basepoint (Real.invSqrt eps - 1) ⊆
         (Fm.partialDiffeomorph i) '' (Fm.partialDiffeomorph i).source := by
     filter_upwards [A.extension.strictMono.tendsto_atTop.eventually
-      (L.capture (modelRadius eps - 1) hrad)] with i hi
+      (L.capture (Real.invSqrt eps - 1) hrad)] with i hi
     exact hi
   filter_upwards [hd, hbig, hsmall, hcap] with i hdI hbigI hsmallI hcapI
   have hQ1 : (X.term (L.subseq (A.extension.subseq i))).S.scalar 0
@@ -216,14 +196,14 @@ theorem witness_of_ancient_extension {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
         (rescaledMetric (X.term (L.subseq (A.extension.subseq i))).S 0
           ((X.term (L.subseq (A.extension.subseq i))).S.scalar 0
             (X.term (L.subseq (A.extension.subseq i))).basepoint) hQpos 0)
-        (X.term (L.subseq (A.extension.subseq i))).basepoint (modelRadius eps - 1 + eta) :=
+        (X.term (L.subseq (A.extension.subseq i))).basepoint (Real.invSqrt eps - 1 + eta) :=
       (le_of_lt hq).trans (ENNReal.ofReal_le_ofReal (by linarith))
     have hq'' : q ∈ riemannianClosedBallOf (I := I3)
         (rescaledMetric (X.term (L.subseq (A.extension.subseq i))).S 0
           ((X.term (L.subseq (A.extension.subseq i))).S.scalar 0
             (X.term (L.subseq (A.extension.subseq i))).basepoint) hQpos 0)
         ((Fm.partialDiffeomorph i) A.extension.pointed.basepoint)
-        (modelRadius eps - 1 + eta) := by
+        (Real.invSqrt eps - 1 + eta) := by
       rw [hbase_eq]
       exact hq'
     obtain ⟨z, hz, hzq⟩ := hreserve hq''
@@ -581,13 +561,6 @@ theorem fixed_kappa_compactness {kappa : ℝ} (hkappa : 0 < kappa)
           (L.atTime 0) f, MetricSourceCapture F ∧ ConvergesOn F L.S := by
   exact DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_ancientKappa_fixed_kappa_compactness_captured
     hkappa X hX hbase
-
-theorem kappa_universal_derivatives (a b : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ kappa : ℝ, 0 < kappa →
-      ∀ P : PointedFlowData.{u, 0, 0} I3 ancientTimeInterval,
-        IsAncientKappaSolution kappa P → PointedFlowScalarAtBase P 1 →
-        ∀ J : MixedCurvatureJet P.S, J.norm a b 0 P.basepoint ≤ C :=
-  DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.exists_kappa_universal_derivatives a b
 
 theorem high_curvature_derivatives (a b : ℕ) :
     ∃ C eta : ℝ, 0 < C ∧ 0 < eta ∧

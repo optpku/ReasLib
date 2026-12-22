@@ -145,7 +145,7 @@ theorem weighted_subgradient_norm_sq_sum_le
           refine Finset.sum_le_sum ?_
           intro n hn
           have hx_feasible : x̄[n] ∈ C := by
-            simpa [projected_subgradient_method_iterate] using (x[n]).property
+            simp [projected_subgradient_method_iterate]
           have hnorm :
               ‖g n (x[n])‖ ≤ h_bound.L_f := by
             simpa using h_bound.norm_le hx_feasible (h_subgrad n)
@@ -370,14 +370,14 @@ theorem best_value_gap_tendsto_zero_of_stepsize_ratio
       rcases Finset.mem_image.mp hy with ⟨n, hn, rfl⟩
       have hx_image : f x̄[n] ∈ f '' C := by
         refine ⟨x̄[n], ?_, rfl⟩
-        simpa [projected_subgradient_method_iterate] using (x[n]).property
+        simp [projected_subgradient_method_iterate]
       have hlower : (fOpt : EReal) ≤ f x̄[n] :=
         h_problem.optimal_value_isGLB.left hx_image
       have hx_dom : x̄[n] ∈ effective_domain f := by
         exact
           interior_subset
             (h_problem.feasible_subset_interior_effective_domain
-              (by simpa [projected_subgradient_method_iterate] using (x[n]).property))
+              (by simp [projected_subgradient_method_iterate]))
       have htop : f x̄[n] ≠ ⊤ := ne_of_lt hx_dom
       have hbot : f x̄[n] ≠ ⊥ := h_problem.ne_bot _
       have hreal :

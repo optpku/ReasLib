@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.OverField.Component
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.Closure
 public import ReasLib.AlgebraicGeometry.Scheme.ClosedSubscheme.IrreducibleComponent
 public import ReasLib.AlgebraicGeometry.Scheme.GlobalSections
@@ -65,49 +66,7 @@ variable {k : Type u} [Field k]
 
 namespace RationalTail
 
-/-- The ideal sheaf of a selected reduced irreducible component. -/
-noncomputable def componentIdeal (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : X.left.IdealSheafData :=
-  Scheme.IdealSheafData.vanishingIdeal (X.left.irreducibleComponentClosed Z)
-
-/-- The scheme-theoretic closure ideal of the open complement of a component. -/
-noncomputable def complementIdeal (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : X.left.IdealSheafData :=
-  schemeTheoreticClosureIdeal (componentIdeal X Z).openComplement
-
-/-- The scheme-theoretic intersection of a component and the closure of its complement. -/
-noncomputable abbrev intersection (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : Scheme :=
-  Scheme.schemeTheoreticIntersection (componentIdeal X Z) (complementIdeal X Z)
-
-/-- The selected component, regarded as a scheme over the base field. -/
-noncomputable abbrev componentOver (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk ((componentIdeal X Z).subschemeι ≫ X.hom)
-
-/-- The closure of the open complement, regarded as a scheme over the base field. -/
-noncomputable abbrev complementOver (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk ((complementIdeal X Z).subschemeι ≫ X.hom)
-
-/-- The canonical map from the intersection into the selected component. -/
-noncomputable abbrev toComponent (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) :
-    intersection X Z ⟶ (componentIdeal X Z).subscheme :=
-  Scheme.IdealSheafData.inclusion (le_sup_left : componentIdeal X Z ≤
-    componentIdeal X Z ⊔ complementIdeal X Z)
-
-/-- The canonical map from the intersection into the complementary closure. -/
-noncomputable abbrev toComplement (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) :
-    intersection X Z ⟶ (complementIdeal X Z).subscheme :=
-  Scheme.IdealSheafData.inclusion (le_sup_right : complementIdeal X Z ≤
-    componentIdeal X Z ⊔ complementIdeal X Z)
-
-/-- The scheme-theoretic intersection, regarded as a scheme over the base field. -/
-noncomputable abbrev intersectionOver (X : SchemeOverField k)
-    (Z : irreducibleComponents X.left) : SchemeOverField k :=
-  Over.mk (toComponent X Z ≫ (componentIdeal X Z).subschemeι ≫ X.hom)
+open Component
 
 /-- Evaluation of component global functions at a point of the intersection. -/
 noncomputable def attachmentEvaluation (X : SchemeOverField k)
@@ -133,12 +92,6 @@ noncomputable def canonicalCollapse (X : SchemeOverField k)
     Spec.map (CommRingCat.ofHom (evaluationEquiv X Z x h_eval).symm.toRingHom) ≫
     (intersection X Z).fromSpecResidueField x ≫
     toComplement X Z
-
-end RationalTail
-
-open RationalTail
-
-namespace RationalTail
 
 end RationalTail
 

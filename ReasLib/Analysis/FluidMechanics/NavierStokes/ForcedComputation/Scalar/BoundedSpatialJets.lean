@@ -3,6 +3,7 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Scalar/BoundedSpatialJets.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.Coordinates
 import ReasLib.Analysis.FluidMechanics.NavierStokes.ForcedComputation.Scalar.BoundedDerivativeGraph
 import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.Analysis.Calculus.ContDiff.Comp
@@ -186,5 +187,9 @@ theorem norm_iteratedFDeriv_le (k : ℕ) (J : Space E F k) (n : ℕ) (hn : n ≤
 end ForcedComputation.BoundedSpatialJets
 
 end
+
+/-- Bounded scalar jets on the plane, used for coefficients and mild solutions. -/
+noncomputable abbrev ForcedComputation.PlaneJet (k : ℕ) :=
+  ForcedComputation.BoundedSpatialJets.Space Plane ℝ k
 
 end OAI

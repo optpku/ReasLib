@@ -46,8 +46,8 @@ private theorem equalitySieve_laws {a b : X} (f g : a ⟶ b) :
   intro V W k h l
   let first := χ.reindexLift k (⟨a, rfl⟩ : p.Fiber (p.obj a))
   let second := χ.reindexLift (l ≫ k) (⟨a, rfl⟩ : p.Fiber (p.obj a))
-  letI := first.isStronglyCartesian
-  letI := second.isStronglyCartesian
+  let := first.isStronglyCartesian
+  let := second.isStronglyCartesian
   let q := Functor.IsStronglyCartesian.map p k first.hom (g := l) rfl second.hom
   have hq : q ≫ first.hom = second.hom := Functor.IsStronglyCartesian.fac p k first.hom _ _
   change first.hom ≫ f = first.hom ≫ g at h
@@ -73,16 +73,16 @@ private theorem locallyEqual_cancel_stronglyCartesian {a b c : X} {R S : C}
     (f : R ⟶ S) (φ : a ⟶ b) [p.IsStronglyCartesian f φ]
     (k : p.obj c ⟶ R) (α β : c ⟶ a) (hα : p.IsHomLift k α) (hβ : p.IsHomLift k β)
     (h : LocallyEqual J p χ (α ≫ φ) (β ≫ φ)) : LocallyEqual J p χ α β := by
-  letI := hα
-  letI := hβ
+  let := hα
+  let := hβ
   refine ⟨(IsHomLift.fac' p k α).trans (IsHomLift.fac' p k β).symm,
     J.superset_covering ?_ h.2⟩
   intro V t ht
   let source := χ.reindexLift t (⟨c, rfl⟩ : p.Fiber (p.obj c))
-  letI := source.isStronglyCartesian
-  letI : p.IsHomLift (t ≫ k) (source.hom ≫ α) :=
+  let := source.isStronglyCartesian
+  let : p.IsHomLift (t ≫ k) (source.hom ≫ α) :=
     CategoryTheory.IsHomLift.comp p t k source.hom α
-  letI : p.IsHomLift (t ≫ k) (source.hom ≫ β) :=
+  let : p.IsHomLift (t ≫ k) (source.hom ≫ β) :=
     CategoryTheory.IsHomLift.comp p t k source.hom β
   change source.hom ≫ α = source.hom ≫ β
   change source.hom ≫ (α ≫ φ) = source.hom ≫ (β ≫ φ) at ht
@@ -119,9 +119,9 @@ theorem locallyEqual_comp {a b c : X} {f f' : a ⟶ b} {g g' : b ⟶ c}
   intro V k hk
   let source := χ.reindexLift k (⟨a, rfl⟩ : p.Fiber (p.obj a))
   let target := χ.reindexLift (k ≫ p.map f') (⟨b, rfl⟩ : p.Fiber (p.obj b))
-  letI := source.isStronglyCartesian
-  letI := target.isStronglyCartesian
-  letI : p.IsHomLift (k ≫ p.map f') (source.hom ≫ f') :=
+  let := source.isStronglyCartesian
+  let := target.isStronglyCartesian
+  let : p.IsHomLift (k ≫ p.map f') (source.hom ≫ f') :=
     CategoryTheory.IsHomLift.comp p k (p.map f') source.hom f'
   let q := Functor.IsCartesian.map p (k ≫ p.map f') target.hom (source.hom ≫ f')
   have hq : q ≫ target.hom = source.hom ≫ f' := Functor.IsCartesian.fac p _ _ _
@@ -266,7 +266,6 @@ def factor {a b : X} {R S : C} (f : R ⟶ S) (φ : a ⟶ b)
     inferInstance (p.obj c.obj) c.obj k (k ≫ f) rfl raw
     (representative_isHomLift J p χ (k ≫ f) τ))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem mapIsStronglyCartesian_laws {a b : X} {R S : C} (f : R ⟶ S) (φ : a ⟶ b)
     [hφ : p.IsStronglyCartesian f φ] :
     (projection J p χ).IsHomLift f ((ofOriginal J p χ).map φ) ∧
@@ -279,9 +278,9 @@ private theorem mapIsStronglyCartesian_laws {a b : X} {R S : C} (f : R ⟶ S) (�
   constructor
   · exact ofOriginal_isHomLift J p χ f φ hφ.toIsHomLift
   · intro c k τ hτ
-    letI := hτ
+    let := hτ
     let raw : c.obj ⟶ b := Quotient.out τ
-    letI : p.IsHomLift (k ≫ f) raw := representative_isHomLift J p χ (k ≫ f) τ
+    let : p.IsHomLift (k ≫ f) raw := representative_isHomLift J p χ (k ≫ f) τ
     let σ : c.obj ⟶ a := Functor.IsStronglyCartesian.map p f φ (g := k) rfl raw
     have hσ : p.IsHomLift k σ := Functor.IsStronglyCartesian.map_isHomLift p f φ rfl raw
     have hfac : σ ≫ φ = raw := Functor.IsStronglyCartesian.fac p f φ rfl raw
@@ -297,7 +296,7 @@ private theorem mapIsStronglyCartesian_laws {a b : X} {R S : C} (f : R ⟶ S) (�
         rw [hfac]
         exact Quotient.out_eq τ
     · intro r hr
-      letI := hr.1
+      let := hr.1
       let ρ : c.obj ⟶ a := Quotient.out r
       have hρ : p.IsHomLift k ρ := representative_isHomLift J p χ k r
       have hcomp : LocallyEqual J p χ (ρ ≫ φ) (σ ≫ φ) := by

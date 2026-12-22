@@ -15,54 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-private theorem surjective_fundamentalGroup_map_homeomorph
-    {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] (e : Y ≃ₜ Z) (y : Y) :
-    Function.Surjective (FundamentalGroup.map (e : C(Y, Z)) y) := by
-  have h := (fundamentalGroup_mapOfEq_bijective_of_homotopyEquiv
-    e.toHomotopyEquiv y (e y) rfl).2
-  change Function.Surjective (FundamentalGroup.mapOfEq (e : C(Y, Z))
-    (rfl : e y = e y)) at h
-  have heq : FundamentalGroup.mapOfEq (e : C(Y, Z)) (rfl : e y = e y) =
-      FundamentalGroup.map (e : C(Y, Z)) y := by
-    ext u
-    rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]
-    rfl
-  rwa [heq] at h
-
-private theorem product_fiber_mem_iff
-    {E : Type*} [TopologicalSpace E] {M Q X : Set E}
-    (φ : (M × Q) ≃ₜ X) (q : Q) (x : X) :
-    (x : E) ∈ range (fun m : M => (φ (m, q) : E)) ↔ (φ.symm x).2 = q := by
-  constructor
-  · rintro ⟨m, hm⟩
-    have hmx : φ (m, q) = x := Subtype.ext hm
-    rw [← hmx, φ.symm_apply_apply]
-  · intro hx
-    refine ⟨(φ.symm x).1, ?_⟩
-    have heq : ((φ.symm x).1, q) = φ.symm x := Prod.ext rfl hx.symm
-    change (φ ((φ.symm x).1, q) : E) = (x : E)
-    rw [heq, φ.apply_symm_apply]
-
-private theorem surjective_fundamentalGroup_circle_conjugate
-    {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    (eY : loopCircle ≃ₜ Y) (eZ : loopCircle ≃ₜ Z) (f : C(Y, Z))
-    (hf : ∀ y, Function.Surjective (FundamentalGroup.map f y)) :
-    Function.Surjective (FundamentalGroup.map
-      ((eZ.symm : C(Z, loopCircle)).comp (f.comp (eY : C(loopCircle, Y)))) 0) := by
-  intro u
-  obtain ⟨v, hv⟩ := surjective_fundamentalGroup_map_homeomorph eZ.symm (f (eY 0)) u
-  obtain ⟨w, hw⟩ := hf (eY 0) v
-  obtain ⟨z, hz⟩ := surjective_fundamentalGroup_map_homeomorph eY 0 w
-  refine ⟨z, ?_⟩
-  apply CategoryTheory.End.ext
-  change z.toPath.map ((eZ.symm : C(Z, loopCircle)).comp (f.comp (eY : C(loopCircle, Y)))) =
-    u.toPath
-  rw [Path.Homotopic.Quotient.map_comp, Path.Homotopic.Quotient.map_comp]
-  have hmap : FundamentalGroup.map (eZ.symm : C(Z, loopCircle)) (f (eY 0))
-      (FundamentalGroup.map f (eY 0) (FundamentalGroup.map (eY : C(loopCircle, Y)) 0 z)) = u := by
-    rw [hz, hw, hv]
-  exact congrArg (fun a => FundamentalGroup.toPath a) hmap
-
 theorem exists_returning_arc_of_primitive_longitude_in_charts
     {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace E3 N]
     {ι : Type*} [Finite ι] {J M Q X P : Set E3} {u : E3 → N}
@@ -89,7 +41,7 @@ theorem exists_returning_arc_of_primitive_longitude_in_charts
   let ρ : C(loopCircle, loopCircle) :=
     (eQ.symm : C(Q, loopCircle)).comp (π.comp (eJ : C(loopCircle, J)))
   have hρonto : Function.Surjective (FundamentalGroup.map ρ 0) :=
-    surjective_fundamentalGroup_circle_conjugate eJ eQ π honto
+    Internal.surjective_fundamentalGroup_circle_conjugate eJ eQ π honto
   obtain ⟨F, hlift, hperiod⟩ := exists_primitive_real_lift ρ hρonto
   have hproj (t : ℝ) : eQ (F t : loopCircle) = π (eJ (t : loopCircle)) := by
     rw [hlift]
@@ -120,7 +72,7 @@ theorem exists_returning_arc_of_primitive_longitude_in_charts
     intro t i ht
     have hpoint : (eJ (t : loopCircle) : E3) ∈
         range (fun m : M => (φ (m, q i) : E3)) :=
-      (product_fiber_mem_iff φ (q i) _).mpr ((hproj t).symm.trans ht)
+      (PiecewiseLinear.product_fiber_mem_iff φ (q i) _).mpr ((hproj t).symm.trans ht)
     obtain ⟨c, hpc, hc⟩ := hcross i (p t)
       ⟨(p t).property, mem_image_of_mem u hpoint⟩
     apply HasPLCurveCrossingOnAt.not_isLocalExtr_lift_in_chart c hpc hc (image_mono hJX)

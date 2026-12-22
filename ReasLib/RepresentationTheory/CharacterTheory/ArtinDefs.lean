@@ -48,8 +48,8 @@ lemma exists_apply_ne_zero_of_notMem_ker {G} [Group G] [TopologicalSpace G]
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-instance : NonarchimedeanGroup G := ⟨((nhds_basis_clopen 1).forall_iff (by tauto)).2 fun _ h ↦
-  IsTopologicalGroup.exist_openSubgroup_sub_clopen_nhds_of_one h.2 h.1⟩
+instance : NonarchimedeanGroup G := ⟨((nhds_basis_isClopen 1).forall_iff (by tauto)).2 fun _ h ↦
+  IsTopologicalGroup.exist_openSubgroup_sub_clopen_nhds_of_one h.1 h.2⟩
 
 /-- For profinite G and a closed subgroup H of G^ab, an element of G^ab killed by every
 continuous character G → ℚ/ℤ that kills H lies in H. -/

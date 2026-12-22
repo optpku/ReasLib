@@ -43,7 +43,7 @@ variable [J.HasSheafCompose
 variable [HasSheafify J AddCommGrpCat.{max u v w}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
 variable {O : Sheaf J CommRingCat.{max u v w}}
-variable [SheafOfModules.Localization.HasLowerShriek.{max u v w} (ringSheaf J O)]
+variable [SheafOfModules.Localization.HasLowerShriek.{max u v w} (Sheaf.ringSheafOfComm O)]
 
 /-- Pairs `(U, s)` consisting of an object of the site and a section of `M` over it. -/
 @[stacks 01DQ "free flat cover indices"]
@@ -55,7 +55,7 @@ noncomputable abbrev summand
     (M : ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O)
     (i : Index M) :
     ringedSiteModuleCategory.{u, v, max u v w, max u v w} J O :=
-  SheafOfModules.Localization.structureModule (ringSheaf J O) i.1
+  SheafOfModules.Localization.structureModule (Sheaf.ringSheafOfComm O) i.1
 
 /-- The coproduct of localized structure modules indexed by all local sections of `M`. -/
 @[stacks 01DQ "canonical free flat object"]
@@ -71,7 +71,7 @@ noncomputable def summandHom
     (i : Index M) :
     summand M i ⟶ M :=
   (SheafOfModules.Localization.structureModuleHomEquiv
-    (ringSheaf J O) i.1 M).symm i.2
+    (Sheaf.ringSheafOfComm O) i.1 M).symm i.2
 
 /-- The canonical map from the free flat object onto `M`. -/
 @[stacks 01DQ "free flat cover"]

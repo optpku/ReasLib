@@ -8,8 +8,8 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.LinearImage
+import all ReasLib.Analysis.Convex.Conjugate.LinearImage
 import ReasLib.Analysis.Convex.Conjugate.Indicator
-import ReasLib.Analysis.Convex.LinearImage
 import ReasLib.Analysis.Convex.Sublevel.RelativeInterior
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -37,16 +37,6 @@ namespace Set
 
 open ERealConvex
 open scoped Pointwise
-
-private lemma dotProduct_map_eq_dotProduct_adjoint {n m : Nat}
-    (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))
-    (x : Fin n → ℝ) (yStar : Fin m → ℝ) :
-    dotProduct (A (WithLp.toLp 2 x) : Fin m → ℝ) yStar =
-      dotProduct x
-        ((LinearMap.adjoint A) (WithLp.toLp 2 yStar) : Fin n → ℝ) := by
-  have hinner :=
-    LinearMap.adjoint_inner_right (A := A) (x := WithLp.toLp 2 x) (y := WithLp.toLp 2 yStar)
-  simpa [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm] using hinner.symm
 
 /-- For any coordinate set `C`, the one-sided polar of its linear image under
 `A` is the preimage of its polar under the adjoint of `A`. -/
@@ -84,7 +74,7 @@ theorem coordinatePolar_image_linearMap {n m : Nat}
         (dotProduct x (Aadj (WithLp.toLp 2 yStar) : Fin n → ℝ) : ℝ) =
             dotProduct (A (WithLp.toLp 2 x) : Fin m → ℝ) yStar := by
               simpa [Aadj] using
-                (dotProduct_map_eq_dotProduct_adjoint
+                (ERealConvex.dotProduct_map_eq_dotProduct_adjoint
                   (A := A) (x := x) (yStar := yStar)).symm
         _ ≤ 1 := hyx
     simpa [Set.preimage, Aadj] using hy'
@@ -99,21 +89,9 @@ theorem coordinatePolar_image_linearMap {n m : Nat}
       (dotProduct (A (WithLp.toLp 2 x) : Fin m → ℝ) yStar : ℝ) =
           dotProduct x (Aadj (WithLp.toLp 2 yStar) : Fin n → ℝ) := by
             simpa [Aadj] using
-              (dotProduct_map_eq_dotProduct_adjoint
+              (ERealConvex.dotProduct_map_eq_dotProduct_adjoint
                 (A := A) (x := x) (yStar := yStar))
       _ ≤ 1 := hyx
-
-private theorem convexFunction_fiberInfimum {n m : ℕ}
-    (A : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))
-    (f : (Fin n → ℝ) → EReal) (hf : ConvexFunction f) :
-    ConvexFunction (fun y => fiberInfimum A (fun x => f (x : Fin n → ℝ)) (WithLp.toLp 2 y)) := by
-  let e := EuclideanSpace.equiv (Fin n) ℝ
-  let e' := EuclideanSpace.equiv (Fin m) ℝ
-  have hf' := (convexFunctionOn_univ_iff_is_convex_function f).mp hf
-  have hp := is_convex_function_precompose_affineMap hf' e.toLinearMap.toAffineMap
-  have hi := is_convex_function_fiberInfimum_linearMap A hp
-  exact (convexFunctionOn_univ_iff_is_convex_function _).mpr
-    (is_convex_function_precompose_affineMap hi e'.symm.toLinearMap.toAffineMap)
 
 /-- The image of the unit support sublevel lies in the unit sublevel of the fiber infimum. -/
 private theorem image_supportSublevel_subset_fiberInfimumSublevel {n m : ℕ}
@@ -324,7 +302,7 @@ private theorem properConvex_support_fiberInfimum_of_zero_mem_closure {n m : ℕ
   have hs : ConvexFunction (SupportFunction.coordinate D) := by
     rw [← fenchelConjugate_extendedIndicator_eq_coordinate]
     exact (fenchelConjugate_closedConvex (n := m) (f := extendedIndicator D)).2
-  refine ⟨convexFunction_fiberInfimum Aadj _ hs, ?_, ?_⟩
+  refine ⟨ERealConvex.convexFunction_fiberInfimum Aadj _ hs, ?_, ?_⟩
   · refine ⟨((0 : Fin n → ℝ), (0 : ℝ)), ?_⟩
     exact ⟨(Set.mem_univ (0 : Fin n → ℝ)), support_fiberInfimum_zero_le Aadj D⟩
   · intro p _
@@ -365,7 +343,7 @@ private theorem coordinateSupport_preimage_eq_adjointImage_closure {n m : ℕ}
   have hs : ConvexFunction (SupportFunction.coordinate D) := by
     rw [← fenchelConjugate_extendedIndicator_eq_coordinate]
     exact (fenchelConjugate_closedConvex (n := m) (f := extendedIndicator D)).2
-  have hc : ConvexFunction h := convexFunction_fiberInfimum A.adjoint _ hs
+  have hc : ConvexFunction h := ERealConvex.convexFunction_fiberInfimum A.adjoint _ hs
   have hconj : fenchelConjugate h =
       extendedIndicator
         ((fun x : Fin n → ℝ => (A (WithLp.toLp 2 x) : Fin m → ℝ)) ⁻¹' closure D) := by

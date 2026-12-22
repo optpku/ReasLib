@@ -34,7 +34,7 @@ theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
     {delta kappa epsm eps C rho : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     {U : Set W.model.M} (L : LocalCap W.model.S epsm W.model.basepoint 0 U)
-    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hrho : 0 ≤ rho) (hbuffer : 8 * rho ≤ Real.invSqrt delta)
     (houter : U ⊆ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint rho)
     (heps : epsm ≤ eps) (hsmall : eps < 1 / 11)
     (necks : ∀ i, StrongNeck S eps (W.embedding (L.chain.centers i)) t)
@@ -44,7 +44,7 @@ theorem WindowedModelWitness.canonicalAlternative_cap_of_transported_necks
     Nonempty (CanonicalAlternative S eps C x t (W.embedding '' U)) := by
   have hsource : U ⊆ W.embedding.source :=
     houter.trans ((riemannianClosedBallOf_mono _ _
-      (by linarith : rho ≤ modelRadius delta + 1)).trans W.buffered_ball)
+      (by linarith : rho ≤ Real.invSqrt delta + 1)).trans W.buffered_ball)
   have htube : L.tube ⊆ U := subset_union_right.trans L.union_eq.ge
   have hdeep : ∀ y ∈ W.embedding '' L.tube,
       10000 / Real.sqrt (S.scalar t x) ≤ metricDistance (S.base.metric t) x y :=

@@ -4,13 +4,13 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.Trace
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
-
 
 namespace DifferentialGeometry.Geometry.Connection
 
@@ -31,12 +31,6 @@ section RicciCoordVariation
 open DifferentialGeometry.Tensor.Coordinates
 
 variable [DecidableEq (CoordinateIdx (𝕜 := Real) E)]
-
-def trace2
-    {ι : Type*} [Fintype ι]
-    (gInv T : ι -> ι -> Real) : Real :=
-  ∑ i : ι, ∑ j : ι, gInv i j * T i j
-
 
 theorem trace2_deriv
     {ι : Type*} [Fintype ι]
@@ -203,7 +197,6 @@ def gammaCovCoordAt
       DifferentialGeometry.Geometry.Curvature.christoffelCoordAt (I := I) cov x0 dir j a *
         gammaDot x0 k i a)
 
-
 def gammaTraceCovAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (gammaDot :
@@ -212,7 +205,6 @@ def gammaTraceCovAt
     (x0 : M) (dir j : CoordinateIdx (𝕜 := Real) E) : Real :=
   ∑ p : CoordinateIdx (𝕜 := Real) E,
     gammaCovCoordAt (I := I) cov gammaDot x0 dir p p j
-
 
 def ricciVarCoordRHS
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -418,7 +410,6 @@ theorem lcRicciVarCoord
   refine hsum.congr_deriv ?_
   simp [ricciVarCoordRHS, gammaTraceCovAt, Finset.sum_sub_distrib]
 
-
 def scalarCoordDerivAt
     (f : M -> Real) (x0 : M) (i : CoordinateIdx (𝕜 := Real) E) : Real :=
   mvfderiv (I := I) f x0 (coordinateFrameAt (I := I) x0 i x0)
@@ -428,24 +419,11 @@ def scalarCoordDerivFun
     (x : M) : Real :=
   mvfderiv (I := I) f x (coordinateFrameAt (I := I) x0 j x)
 
-
 def scalarCoordSecondAt
     (f : M -> Real) (x0 : M)
     (i j : CoordinateIdx (𝕜 := Real) E) : Real :=
   mvfderiv (I := I) (scalarCoordDerivFun (I := I) f x0 j) x0
     (coordinateFrameAt (I := I) x0 i x0)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
-private theorem mvfderiv_congr_eventually_real
-    {f g : M -> Real} {x : M} (v : TangentSpace I x)
-    (h : f =ᶠ[nhds x] g) :
-    mvfderiv (I := I) f x v = mvfderiv (I := I) g x v := by
-  have hmf := Filter.EventuallyEq.mfderiv_eq (I := I) (I' := 𝓘(Real, Real)) h
-  have hx : f x = g x := h.eq_of_nhds
-  unfold mvfderiv
-  rw [hmf, hx]
-  rfl
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
@@ -622,7 +600,7 @@ theorem traceDerivAt
             x (frame d x) *
           metricDot x p l) := by
   classical
-  have hcongr := mvfderiv_congr_eventually_real
+  have hcongr := PDE.RicciFlow.mvfderiv_eventuallyEq_congr
     (I := I) (x := x) (frame d x) htrace
   rw [hcongr]
   have hmdiffInner : ∀ p : Idx,
@@ -702,7 +680,7 @@ theorem traceDerivAt
   rw [hinner]
   refine Finset.sum_congr rfl fun l _hl => ?_
   simpa [mul_comm, mul_left_comm, mul_assoc] using
-    DifferentialGeometry.Tensor.Coordinates.mvfderiv_mul_real
+    DifferentialGeometry.Geometry.Operator.mvfderiv_mul
       (I := I) (x := x) (frame d x)
       (hgInv_mdiff p l) (hmetricDot_mdiff p l)
 
@@ -952,7 +930,7 @@ theorem gammaTraceDeriv
         x0 (coordinateFrameAt (I := I) x0 i x0) =
       (1 / 2 : Real) *
         scalarCoordSecondAt (I := I) metricTrace x0 i j := by
-  have hcongr := mvfderiv_congr_eventually_real
+  have hcongr := PDE.RicciFlow.mvfderiv_eventuallyEq_congr
     (I := I) (x := x0)
     (coordinateFrameAt (I := I) x0 i x0) htrace_eventual
   rw [hcongr]

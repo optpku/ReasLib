@@ -148,26 +148,26 @@ namespace WeaklyRadicial
 
 /-- The identity morphism of an algebraic space is weakly radicial. -/
 instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : WeaklyRadicial (𝟙 X) := by
-  letI : Mono (𝟙 X) := ⟨fun _ _ h ↦ by simpa only [Category.comp_id] using h⟩
+  let : Mono (𝟙 X) := ⟨fun _ _ h ↦ by simpa only [Category.comp_id] using h⟩
   constructor
   intro p
-  letI : Mono (𝟙 (ofOver (Over.mk p.structureHom))) :=
+  let : Mono (𝟙 (ofOver (Over.mk p.structureHom))) :=
     ⟨fun _ _ h ↦ by simpa only [Category.comp_id] using h⟩
   let s : ofOver (Over.mk p.structureHom) ⟶ pullback p.hom (𝟙 X) :=
     pullback.lift (𝟙 _) p.hom (by simp)
   have hs : s ≫ pullback.fst p.hom (𝟙 X) = 𝟙 _ := pullback.lift_fst _ _ _
-  haveI : Mono s := mono_of_mono_fac hs
+  have : Mono s := mono_of_mono_fac hs
   have hK : Spec.map (CommRingCat.ofHom (algebraMap p.K p.K)) = 𝟙 _ :=
     Spec.map_id _
   let a : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap p.K p.K)) ≫ p.structureHom) ⟶
       Over.mk p.structureHom :=
     Over.homMk (Spec.map (CommRingCat.ofHom (algebraMap p.K p.K))) rfl
-  haveI : Mono a.left := by
+  have : Mono a.left := by
     change Mono (Spec.map (CommRingCat.ofHom (algebraMap p.K p.K)))
     rw [hK]
     infer_instance
-  haveI : Mono a := Over.mono_of_mono_left a
-  haveI : Mono (specFieldExtensionHom p.structureHom p.K) := by
+  have : Mono a := Over.mono_of_mono_left a
+  have : Mono (specFieldExtensionHom p.structureHom p.K) := by
     constructor
     intro Z g h hgh
     exact (cancel_mono (yoneda.map a)).1 hgh
@@ -175,12 +175,6 @@ instance id {S : Scheme.{u}} {X : AlgebraicSpace S} : WeaklyRadicial (𝟙 X) :=
     (weaklyRadicial_points_of_split_mono p.structureHom _ s hs) p.K
     (specFieldExtensionHom p.structureHom p.K ≫ s) ?_
   rw [Category.assoc, hs, Category.comp_id]
-
-/-- A weakly radicial morphism has weakly radicial field-valued fibres. -/
-theorem spec {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
-    [WeaklyRadicial f] (p : FieldValuedPoint Y) :
-    isWeaklyRadicialOver p.structureHom (pullback.fst p.hom f) :=
-  WeaklyRadicial.fieldValuedPullback p
 
 /-- A morphism is weakly radicial as soon as every field-valued fibre is weakly
 radicial over `Spec(K)`. -/
@@ -195,7 +189,7 @@ theorem unique_points {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
     [WeaklyRadicial f] (p : FieldValuedPoint Y) :
     Nonempty (Points (pullback p.hom f)) ∧
       Subsingleton (Points (pullback p.hom f)) :=
-  isWeaklyRadicialOver.unique_points _ _ (spec p)
+  isWeaklyRadicialOver.unique_points _ _ (fieldValuedPullback (f := f) p)
 
 /-- A weakly radicial morphism has, on every field-valued fibre, a monomorphism
 from `Spec(L)` over `Spec(K)` for a purely inseparable extension `L / K`. -/
@@ -206,7 +200,7 @@ theorem exists_mono {S : Scheme.{u}} {X Y : AlgebraicSpace S} {f : X ⟶ Y}
       (ι : specFieldExtension p.structureHom L ⟶ pullback p.hom f),
       Mono ι ∧
         ι ≫ pullback.fst p.hom f = specFieldExtensionHom p.structureHom L :=
-  isWeaklyRadicialOver.exists_mono _ _ (spec p)
+  isWeaklyRadicialOver.exists_mono _ _ (fieldValuedPullback (f := f) p)
 
 end WeaklyRadicial
 

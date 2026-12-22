@@ -263,76 +263,6 @@ theorem tensor0S_curry_toModel_apply_tangent {n : ℕ} {b : M}
       (tangentSpaceModelContinuousLinearEquiv (I := I) b v0) vs
 
 omit [CompleteSpace 𝕜] in
-private theorem continuous_section_apply_aux : ∀ (n : ℕ)
-    (T : ∀ b : M, Tensor0SSpace n I b)
-    (_hT : Continuous (fun b : M =>
-      TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-        (E := fun x : M => Tensor0SSpace n I x) b (T b)))
-    (v : Fin n → ∀ b : M, TangentSpace I b)
-    (_hv : ∀ i : Fin n, Continuous (fun b : M =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))),
-    Continuous (fun b : M =>
-      Tensor0SSpace.eval (T b) (fun i : Fin n => v i b))
-  | 0, T, hT, v, _hv => by
-    rw [continuous_iff_continuousAt]
-    intro x
-    have hT_at : ContinuousAt
-        (fun b : M =>
-          TotalSpace.mk' (Tensor0SModel 0 𝕜 E)
-            (E := fun y : M => Tensor0SSpace 0 I y) b (T b)) x :=
-      hT.continuousAt
-    rw [FiberBundle.continuousAt_totalSpace] at hT_at
-    obtain ⟨_, hT_fibre⟩ := hT_at
-    have hcurry_cont : Continuous
-        ((continuousMultilinearCurryFin0 𝕜 E 𝕜) :
-          ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => E) 𝕜 → 𝕜) :=
-      (continuousMultilinearCurryFin0 𝕜 E 𝕜).toContinuousLinearEquiv.continuous
-    have hcomp : ContinuousAt
-        (fun b : M =>
-          (continuousMultilinearCurryFin0 𝕜 E 𝕜)
-            ((trivializationAt (Tensor0SModel 0 𝕜 E)
-              (fun y : M => Tensor0SSpace 0 I y) x ⟨b, T b⟩).2)) x :=
-      hcurry_cont.continuousAt.comp hT_fibre
-    refine hcomp.congr ?_
-    filter_upwards with b
-    rw [trivializationAt_tensor0SBundle_zero_fibre (I := I) (M := M) T x b]
-    have hev : (continuousMultilinearCurryFin0 𝕜 E 𝕜)
-        (ContinuousMultilinearMap.constOfIsEmpty 𝕜
-          (fun _ : Fin 0 => E) ((T b) 0)) = (T b) 0 := by
-      change (ContinuousMultilinearMap.constOfIsEmpty 𝕜
-        (fun _ : Fin 0 => E) ((T b) 0)) 0 = (T b) 0
-      rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-    rw [hev]
-    have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
-    rw [huniq]
-    rfl
-  | n + 1, T, hT, v, hv => by
-    have hCurry := continuous_curriedSection_of_continuous_section (I := I) (M := M) T hT
-    have hApplied : Continuous
-        (fun b : M =>
-          TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-            (E := fun x : M => Tensor0SSpace n I x) b
-            ((curriedSection T b) (v 0 b))) :=
-      Continuous.clm_bundle_apply (𝕜 := 𝕜)
-        (F₁ := E) (F₂ := Tensor0SModel n 𝕜 E)
-        (E₁ := fun x : M => TangentSpace I x)
-        (E₂ := fun x : M => Tensor0SSpace n I x)
-        (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
-        hCurry (hv 0)
-    have hRec := continuous_section_apply_aux n
-      (fun b : M => (curriedSection T b) (v 0 b))
-      hApplied
-      (fun (i : Fin n) (b : M) => v i.succ b)
-      (fun i => hv i.succ)
-    refine hRec.congr (fun b => ?_)
-    rw [tensor0S_curry_apply_eval]
-    congr 1
-    funext j
-    refine Fin.cases ?_ ?_ j
-    · simp [Fin.cons_zero]
-    · intro k; simp [Fin.cons_succ]
-
-omit [CompleteSpace 𝕜] in
 private theorem trivializationAt_tensor0SBundle_succ_fibre_pt {n : ℕ}
     {b : M} (A : Tensor0SSpace (n + 1) I b) (x₀ : M) :
     (trivializationAt (Tensor0SModel (n + 1) 𝕜 E)
@@ -448,20 +378,92 @@ private theorem continuous_curry_of_continuous_base {P : Type*} [TopologicalSpac
     (A := T p) (x₀ := b p₀) hp).symm
 
 omit [CompleteSpace 𝕜] in
-private theorem continuous_section_apply_base_aux {P : Type*} [TopologicalSpace P] :
-    ∀ (n : ℕ)
-    (b : P → M)
-    (_hb : Continuous b)
+theorem continuous_section_apply
+    {n : ℕ}
+    (T : ∀ b : M, Tensor0SSpace n I b)
+    (hT : Continuous (fun b : M =>
+      TotalSpace.mk' (Tensor0SModel n 𝕜 E)
+        (E := fun x : M => Tensor0SSpace n I x) b (T b)))
+    (v : Fin n → ∀ b : M, TangentSpace I b)
+    (hv : ∀ i : Fin n, Continuous (fun b : M =>
+      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))) :
+    Continuous (fun b : M =>
+      Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) := by
+  induction n with
+  | zero =>
+    rw [continuous_iff_continuousAt]
+    intro x
+    have hT_at : ContinuousAt
+        (fun b : M =>
+          TotalSpace.mk' (Tensor0SModel 0 𝕜 E)
+            (E := fun y : M => Tensor0SSpace 0 I y) b (T b)) x :=
+      hT.continuousAt
+    rw [FiberBundle.continuousAt_totalSpace] at hT_at
+    obtain ⟨_, hT_fibre⟩ := hT_at
+    have hcurry_cont : Continuous
+        ((continuousMultilinearCurryFin0 𝕜 E 𝕜) :
+          ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => E) 𝕜 → 𝕜) :=
+      (continuousMultilinearCurryFin0 𝕜 E 𝕜).toContinuousLinearEquiv.continuous
+    have hcomp : ContinuousAt
+        (fun b : M =>
+          (continuousMultilinearCurryFin0 𝕜 E 𝕜)
+            ((trivializationAt (Tensor0SModel 0 𝕜 E)
+              (fun y : M => Tensor0SSpace 0 I y) x ⟨b, T b⟩).2)) x :=
+      hcurry_cont.continuousAt.comp hT_fibre
+    refine hcomp.congr ?_
+    filter_upwards with b
+    rw [trivializationAt_tensor0SBundle_zero_fibre (I := I) (M := M) T x b]
+    have hev : (continuousMultilinearCurryFin0 𝕜 E 𝕜)
+        (ContinuousMultilinearMap.constOfIsEmpty 𝕜
+          (fun _ : Fin 0 => E) ((T b) 0)) = (T b) 0 := by
+      change (ContinuousMultilinearMap.constOfIsEmpty 𝕜
+        (fun _ : Fin 0 => E) ((T b) 0)) 0 = (T b) 0
+      rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
+    rw [hev]
+    have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
+    rw [huniq]
+    rfl
+  | succ n ih =>
+    have hCurry := continuous_curriedSection_of_continuous_section (I := I) (M := M) T hT
+    have hApplied : Continuous
+        (fun b : M =>
+          TotalSpace.mk' (Tensor0SModel n 𝕜 E)
+            (E := fun x : M => Tensor0SSpace n I x) b
+            ((curriedSection T b) (v 0 b))) :=
+      Continuous.clm_bundle_apply (𝕜 := 𝕜)
+        (F₁ := E) (F₂ := Tensor0SModel n 𝕜 E)
+        (E₁ := fun x : M => TangentSpace I x)
+        (E₂ := fun x : M => Tensor0SSpace n I x)
+        (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
+        hCurry (hv 0)
+    have hRec := ih
+      (fun b : M => (curriedSection T b) (v 0 b))
+      hApplied
+      (fun (i : Fin n) (b : M) => v i.succ b)
+      (fun i => hv i.succ)
+    refine hRec.congr (fun b => ?_)
+    rw [tensor0S_curry_apply_eval]
+    congr 1
+    funext j
+    refine Fin.cases ?_ ?_ j
+    · simp [Fin.cons_zero]
+    · intro k; simp [Fin.cons_succ]
+
+omit [CompleteSpace 𝕜] in
+theorem continuous_section_apply_base
+    {P : Type*} [TopologicalSpace P] {n : ℕ}
+    (b : P → M) (hb : Continuous b)
     (T : ∀ p : P, Tensor0SSpace n I (b p))
-    (_hT : Continuous (fun p : P =>
+    (hT : Continuous (fun p : P =>
       TotalSpace.mk' (Tensor0SModel n 𝕜 E)
         (E := fun x : M => Tensor0SSpace n I x) (b p) (T p)))
     (v : Fin n → ∀ p : P, TangentSpace I (b p))
-    (_hv : ∀ i : Fin n, Continuous (fun p : P =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b p) (v i p))),
+    (hv : ∀ i : Fin n, Continuous (fun p : P =>
+      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b p) (v i p))) :
     Continuous (fun p : P =>
-      Tensor0SSpace.eval (T p) (fun i : Fin n => v i p))
-  | 0, b, hb, T, hT, v, _hv => by
+      Tensor0SSpace.eval (T p) (fun i : Fin n => v i p)) := by
+  induction n with
+  | zero =>
     rw [continuous_iff_continuousAt]
     intro p₀
     have hT_at := hT.continuousAt (x := p₀)
@@ -496,7 +498,7 @@ private theorem continuous_section_apply_base_aux {P : Type*} [TopologicalSpace 
     have huniq : (fun i : Fin 0 => v i p) = (0 : Fin 0 → E) := Subsingleton.elim _ _
     rw [huniq]
     rfl
-  | n + 1, b, hb, T, hT, v, hv => by
+  | succ n ih =>
     have hCurry := continuous_curry_of_continuous_base (I := I) (M := M)
       (n := n) (b := b) (T := T) hb hT
     have hApplied : Continuous
@@ -511,7 +513,7 @@ private theorem continuous_section_apply_base_aux {P : Type*} [TopologicalSpace 
         (b := b)
         (ϕ := fun p : P => tensor0SCurry (I := I) (M := M) n (b p) (T p))
         (v := fun p : P => v 0 p) hCurry (hv 0)
-    have hRec := continuous_section_apply_base_aux n b hb
+    have hRec := ih
       (fun p : P => (tensor0SCurry (I := I) (M := M) n (b p) (T p)) (v 0 p))
       hApplied
       (fun (i : Fin n) (p : P) => v i.succ p)
@@ -523,103 +525,6 @@ private theorem continuous_section_apply_base_aux {P : Type*} [TopologicalSpace 
     refine Fin.cases ?_ ?_ j
     · simp [Fin.cons_zero]
     · intro k; simp [Fin.cons_succ]
-
-private theorem contMDiff_section_apply_aux : ∀ (n : ℕ)
-    (T : ∀ b : M, Tensor0SSpace n I b)
-    (_hT : ContMDiff I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
-      (fun b : M =>
-        TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-          (E := fun x : M => Tensor0SSpace n I x) b (T b)))
-    (v : Fin n → ∀ b : M, TangentSpace I b)
-    (_hv : ∀ i : Fin n, ContMDiff I (I.prod 𝓘(𝕜, E)) ∞
-      (fun b : M =>
-        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))),
-    ContMDiff I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b))
-  | 0, T, hT, v, _hv => by
-    intro x
-    have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
-      (E := fun y : M => Tensor0SSpace 0 I y) x).mp (hT x)
-    have hcurry :
-        ContMDiff 𝓘(𝕜, Tensor0SModel 0 𝕜 E) 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
-          (continuousMultilinearCurryFin0 𝕜 E 𝕜) :=
-      (continuousMultilinearCurryFin0 𝕜 E 𝕜).toContinuousLinearMap.contMDiff
-    have hcomp :
-        ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
-          (fun b : M =>
-            (continuousMultilinearCurryFin0 𝕜 E 𝕜)
-              ((trivializationAt (Tensor0SModel 0 𝕜 E)
-                (fun y : M => Tensor0SSpace 0 I y) x ⟨b, T b⟩).2)) x :=
-      hcurry.contMDiffAt.comp x hT_at
-    refine hcomp.congr_of_eventuallyEq ?_
-    filter_upwards with b
-    rw [trivializationAt_tensor0SBundle_zero_fibre (I := I) (M := M) T x b]
-    have hev : (continuousMultilinearCurryFin0 𝕜 E 𝕜)
-        (ContinuousMultilinearMap.constOfIsEmpty 𝕜
-          (fun _ : Fin 0 => E) ((T b) 0)) = (T b) 0 := by
-      change (ContinuousMultilinearMap.constOfIsEmpty 𝕜
-        (fun _ : Fin 0 => E) ((T b) 0)) 0 = (T b) 0
-      rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
-    rw [hev]
-    have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
-    rw [huniq]
-    rfl
-  | n + 1, T, hT, v, hv => by
-    have hCurry := contMDiff_curriedSection_of_contMDiff_section (I := I) (M := M) T hT
-    have hApplied : ContMDiff I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
-        (fun b : M =>
-          TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-            (E := fun x : M => Tensor0SSpace n I x) b
-            ((curriedSection T b) (v 0 b))) :=
-      ContMDiff.clm_bundle_apply (𝕜 := 𝕜) (n := (∞ : WithTop ℕ∞))
-        (F₁ := E) (F₂ := Tensor0SModel n 𝕜 E)
-        (E₁ := fun x : M => TangentSpace I x)
-        (E₂ := fun x : M => Tensor0SSpace n I x)
-        (IM := I) (IB := I)
-        (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
-        hCurry (hv 0)
-    have hRec := contMDiff_section_apply_aux n
-      (fun b : M => (curriedSection T b) (v 0 b))
-      hApplied
-      (fun (i : Fin n) (b : M) => v i.succ b)
-      (fun i => hv i.succ)
-    refine hRec.congr (fun b => ?_)
-    rw [tensor0S_curry_apply_eval]
-    refine Eq.symm ?_
-    congr 1
-    funext j
-    refine Fin.cases ?_ ?_ j
-    · simp [Fin.cons_zero]
-    · intro k; simp [Fin.cons_succ]
-
-omit [CompleteSpace 𝕜] in
-theorem continuous_section_apply
-    {n : ℕ}
-    (T : ∀ b : M, Tensor0SSpace n I b)
-    (hT : Continuous (fun b : M =>
-      TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-        (E := fun x : M => Tensor0SSpace n I x) b (T b)))
-    (v : Fin n → ∀ b : M, TangentSpace I b)
-    (hv : ∀ i : Fin n, Continuous (fun b : M =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))) :
-    Continuous (fun b : M =>
-      Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) :=
-  continuous_section_apply_aux n T hT v hv
-
-omit [CompleteSpace 𝕜] in
-theorem continuous_section_apply_base
-    {P : Type*} [TopologicalSpace P] {n : ℕ}
-    (b : P → M) (hb : Continuous b)
-    (T : ∀ p : P, Tensor0SSpace n I (b p))
-    (hT : Continuous (fun p : P =>
-      TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-        (E := fun x : M => Tensor0SSpace n I x) (b p) (T p)))
-    (v : Fin n → ∀ p : P, TangentSpace I (b p))
-    (hv : ∀ i : Fin n, Continuous (fun p : P =>
-      TotalSpace.mk' E (E := fun x : M => TangentSpace I x) (b p) (v i p))) :
-    Continuous (fun p : P =>
-      Tensor0SSpace.eval (T p) (fun i : Fin n => v i p)) :=
-  continuous_section_apply_base_aux n b hb T hT v hv
 
 omit [CompleteSpace 𝕜] in
 private theorem
@@ -793,8 +698,63 @@ theorem contMDiff_section_apply
       (fun b : M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))) :
     ContMDiff I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) :=
-  contMDiff_section_apply_aux n T hT v hv
+      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) := by
+  induction n with
+  | zero =>
+    intro x
+    have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
+      (E := fun y : M => Tensor0SSpace 0 I y) x).mp (hT x)
+    have hcurry :
+        ContMDiff 𝓘(𝕜, Tensor0SModel 0 𝕜 E) 𝓘(𝕜, 𝕜) (∞ : WithTop ℕ∞)
+          (continuousMultilinearCurryFin0 𝕜 E 𝕜) :=
+      (continuousMultilinearCurryFin0 𝕜 E 𝕜).toContinuousLinearMap.contMDiff
+    have hcomp :
+        ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
+          (fun b : M =>
+            (continuousMultilinearCurryFin0 𝕜 E 𝕜)
+              ((trivializationAt (Tensor0SModel 0 𝕜 E)
+                (fun y : M => Tensor0SSpace 0 I y) x ⟨b, T b⟩).2)) x :=
+      hcurry.contMDiffAt.comp x hT_at
+    refine hcomp.congr_of_eventuallyEq ?_
+    filter_upwards with b
+    rw [trivializationAt_tensor0SBundle_zero_fibre (I := I) (M := M) T x b]
+    have hev : (continuousMultilinearCurryFin0 𝕜 E 𝕜)
+        (ContinuousMultilinearMap.constOfIsEmpty 𝕜
+          (fun _ : Fin 0 => E) ((T b) 0)) = (T b) 0 := by
+      change (ContinuousMultilinearMap.constOfIsEmpty 𝕜
+        (fun _ : Fin 0 => E) ((T b) 0)) 0 = (T b) 0
+      rw [ContinuousMultilinearMap.constOfIsEmpty_apply]
+    rw [hev]
+    have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
+    rw [huniq]
+    rfl
+  | succ n ih =>
+    have hCurry := contMDiff_curriedSection_of_contMDiff_section (I := I) (M := M) T hT
+    have hApplied : ContMDiff I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
+        (fun b : M =>
+          TotalSpace.mk' (Tensor0SModel n 𝕜 E)
+            (E := fun x : M => Tensor0SSpace n I x) b
+            ((curriedSection T b) (v 0 b))) :=
+      ContMDiff.clm_bundle_apply (𝕜 := 𝕜) (n := (∞ : WithTop ℕ∞))
+        (F₁ := E) (F₂ := Tensor0SModel n 𝕜 E)
+        (E₁ := fun x : M => TangentSpace I x)
+        (E₂ := fun x : M => Tensor0SSpace n I x)
+        (IM := I) (IB := I)
+        (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
+        hCurry (hv 0)
+    have hRec := ih
+      (fun b : M => (curriedSection T b) (v 0 b))
+      hApplied
+      (fun (i : Fin n) (b : M) => v i.succ b)
+      (fun i => hv i.succ)
+    refine hRec.congr (fun b => ?_)
+    rw [tensor0S_curry_apply_eval]
+    refine Eq.symm ?_
+    congr 1
+    funext j
+    refine Fin.cases ?_ ?_ j
+    · simp [Fin.cons_zero]
+    · intro k; simp [Fin.cons_succ]
 
 theorem contMDiff_tensor0SField_apply
     {n : ℕ}
@@ -850,19 +810,21 @@ theorem contMDiffAt_curriedSection_of_contMDiffAt_section {n : ℕ}
         (fun y : M => Tensor0SSpace (n + 1) I y) x₀ ⟨b, T b⟩).2)
   exact trivializationAt_homBundle_curriedSection_eq (I := I) (M := M) T x₀ b hb
 
-private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
+theorem contMDiffAt_section_apply
+    {n : ℕ} {x₀ : M}
     (T : ∀ b : M, Tensor0SSpace n I b)
-    (_hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
+    (hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
       (fun b : M =>
         TotalSpace.mk' (Tensor0SModel n 𝕜 E)
           (E := fun x : M => Tensor0SSpace n I x) b (T b)) x₀)
     (v : Fin n → ∀ b : M, TangentSpace I b)
-    (_hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E)) ∞
+    (hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E)) ∞
       (fun b : M =>
-        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀),
+        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀) :
     ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀
-  | 0, x₀, T, hT, v, _hv => by
+      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ := by
+  induction n with
+  | zero =>
     have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y) x₀).mp hT
     have hcurry :
@@ -889,7 +851,7 @@ private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
     have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
     rw [huniq]
     rfl
-  | n + 1, x₀, T, hT, v, hv => by
+  | succ n ih =>
     have hCurry := contMDiffAt_curriedSection_of_contMDiffAt_section
       (I := I) (M := M) T x₀ hT
     have hApplied : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
@@ -904,7 +866,7 @@ private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
         (IM := I) (IB := I)
         (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
         hCurry (hv 0)
-    have hRec := contMDiffAt_section_apply_aux n x₀
+    have hRec := ih
       (fun b : M => (curriedSection T b) (v 0 b))
       hApplied
       (fun (i : Fin n) (b : M) => v i.succ b)
@@ -921,21 +883,6 @@ private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
     refine Fin.cases ?_ ?_ j
     · simp [Fin.cons_zero]
     · intro k; simp [Fin.cons_succ]
-
-theorem contMDiffAt_section_apply
-    {n : ℕ} {x₀ : M}
-    (T : ∀ b : M, Tensor0SSpace n I b)
-    (hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E)) ∞
-      (fun b : M =>
-        TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-          (E := fun x : M => Tensor0SSpace n I x) b (T b)) x₀)
-    (v : Fin n → ∀ b : M, TangentSpace I b)
-    (hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E)) ∞
-      (fun b : M =>
-        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀) :
-    ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ :=
-  contMDiffAt_section_apply_aux n x₀ T hT v hv
 
 omit [CompleteSpace 𝕜] in
 theorem contMDiffAt_curriedSection_of_contMDiffAt_section_one {n : ℕ}
@@ -980,21 +927,23 @@ theorem contMDiffAt_curriedSection_of_contMDiffAt_section_one {n : ℕ}
         (fun y : M => Tensor0SSpace (n + 1) I y) x₀ ⟨b, T b⟩).2)
   exact trivializationAt_homBundle_curriedSection_eq (I := I) (M := M) T x₀ b hb
 
-private theorem contMDiffAt_section_apply_one_aux : ∀ (n : ℕ) (x₀ : M)
+theorem contMDiffAt_section_apply_one
+    {n : ℕ} {x₀ : M}
     (T : ∀ b : M, Tensor0SSpace n I b)
-    (_hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E))
+    (hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E))
       (1 : WithTop ℕ∞)
       (fun b : M =>
         TotalSpace.mk' (Tensor0SModel n 𝕜 E)
           (E := fun x : M => Tensor0SSpace n I x) b (T b)) x₀)
     (v : Fin n → ∀ b : M, TangentSpace I b)
-    (_hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E))
+    (hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E))
       (1 : WithTop ℕ∞)
       (fun b : M =>
-        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀),
+        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀) :
     ContMDiffAt I 𝓘(𝕜, 𝕜) (1 : WithTop ℕ∞)
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀
-  | 0, x₀, T, hT, v, _hv => by
+      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ := by
+  induction n with
+  | zero =>
     have hT_at := (Bundle.contMDiffAt_section (F := Tensor0SModel 0 𝕜 E)
       (E := fun y : M => Tensor0SSpace 0 I y) x₀).mp hT
     have hcurry :
@@ -1025,7 +974,7 @@ private theorem contMDiffAt_section_apply_one_aux : ∀ (n : ℕ) (x₀ : M)
     have huniq : (fun i : Fin 0 => v i b) = (0 : Fin 0 → E) := Subsingleton.elim _ _
     rw [huniq]
     rfl
-  | n + 1, x₀, T, hT, v, hv => by
+  | succ n ih =>
     have hCurry := contMDiffAt_curriedSection_of_contMDiffAt_section_one
       (I := I) (M := M) T x₀ hT
     have hApplied : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E))
@@ -1041,7 +990,7 @@ private theorem contMDiffAt_section_apply_one_aux : ∀ (n : ℕ) (x₀ : M)
         (IM := I) (IB := I)
         (b := id) (ϕ := fun b : M => curriedSection T b) (v := fun b : M => v 0 b)
         hCurry (hv 0)
-    have hRec := contMDiffAt_section_apply_one_aux n x₀
+    have hRec := ih
       (fun b : M => (curriedSection T b) (v 0 b))
       hApplied
       (fun (i : Fin n) (b : M) => v i.succ b)
@@ -1058,23 +1007,6 @@ private theorem contMDiffAt_section_apply_one_aux : ∀ (n : ℕ) (x₀ : M)
     refine Fin.cases ?_ ?_ j
     · simp [Fin.cons_zero]
     · intro k; simp [Fin.cons_succ]
-
-theorem contMDiffAt_section_apply_one
-    {n : ℕ} {x₀ : M}
-    (T : ∀ b : M, Tensor0SSpace n I b)
-    (hT : ContMDiffAt I (I.prod 𝓘(𝕜, Tensor0SModel n 𝕜 E))
-      (1 : WithTop ℕ∞)
-      (fun b : M =>
-        TotalSpace.mk' (Tensor0SModel n 𝕜 E)
-          (E := fun x : M => Tensor0SSpace n I x) b (T b)) x₀)
-    (v : Fin n → ∀ b : M, TangentSpace I b)
-    (hv : ∀ i : Fin n, ContMDiffAt I (I.prod 𝓘(𝕜, E))
-      (1 : WithTop ℕ∞)
-      (fun b : M =>
-        TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀) :
-    ContMDiffAt I 𝓘(𝕜, 𝕜) (1 : WithTop ℕ∞)
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ :=
-  contMDiffAt_section_apply_one_aux n x₀ T hT v hv
 
 theorem contMDiffWithinAt_section_apply_prod (n : ℕ)
     {s : Set (M × 𝕜)} {p₀ : M × 𝕜}

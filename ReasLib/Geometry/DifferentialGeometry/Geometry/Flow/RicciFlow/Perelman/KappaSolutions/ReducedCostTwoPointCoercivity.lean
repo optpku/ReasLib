@@ -24,11 +24,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance reducedCostChangingTopology : TopologicalSpace F.M := F.topology
-local instance reducedCostChangingCharted : ChartedSpace H F.M := F.charted
-local instance reducedCostChangingSmooth : IsManifold I ∞ F.M := F.smooth
-local instance reducedCostChangingT2 : T2Space F.M := F.t2
-local instance reducedCostChangingSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 def ReducedCostChangingDistanceBound
     (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval) : Prop :=
@@ -62,28 +62,6 @@ theorem collapsedVolumeChi_eq_blueprint_two_point_constant :
 theorem collapsedVolumeChi_mul_two_point_denominator :
     collapsedVolumeChi * 9216 = 1 := by
   norm_num [collapsedVolumeChi]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-private theorem intervalIntegrable_changingDistanceIntegrand {Lm LM : ℝ} :
-    IntervalIntegrable (fun s : ℝ =>
-      ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
-        Real.sqrt (Lm + 1) +
-      Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)) volume 0 1 := by
-  have h1 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))
-  have h2 : IntervalIntegrable
-      (fun s : ℝ => s ^ (-(1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))
-  have h3 : IntervalIntegrable
-      (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
-  have hsum : IntervalIntegrable (fun s : ℝ =>
-      (4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
-        4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    ((h1.const_mul _).add (h2.const_mul _)).add (h3.const_mul _)
-  exact (hsum.mul_const _).add ((h1.const_mul (Real.sqrt 3)).mul_const _)
 
 theorem exists_endpoint_integral_data_not_dini_bound :
     ∃ D : ℝ → ℝ, ContinuousOn D (Icc (0 : ℝ) 1) ∧ D 0 = 0 ∧ D 1 = 1 ∧
@@ -136,7 +114,7 @@ theorem reducedCostDistanceEikonal_of_changingDistance
       Real.sqrt (redLength F.S 0 x b tau + 1) +
     Real.sqrt 3 * t ^ (-(3 / 4) : ℝ) * Real.sqrt (redLength F.S 0 x a tau + 1)
   have hGint : IntervalIntegrable G volume 0 1 :=
-    intervalIntegrable_changingDistanceIntegrand (E := E)
+    Internal.intervalIntegrable_growthIntegrand (E := E)
       (Lm := redLength F.S 0 x b tau) (LM := redLength F.S 0 x a tau)
   have hstep := ContinuousOn.sub_le_integral_of_dini_le (f := D) (g := G) (a := 0) (b := 1)
     (by norm_num) hcont hac hGint hdini
@@ -184,8 +162,6 @@ theorem reducedCostChangingDistanceBound_of_growth
     ReducedCostChangingDistanceBound (I := I) F :=
   reducedCostChangingDistanceBound_of_slope (I := I) F
     (reducedCostDistanceSlope_of_growth (I := I) F h)
-
-alias ancientKappaThree_reducedCost_two_point_of_slope_reduction := _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.ancientKappaThree_reducedCost_two_point_of_slope
 
 theorem ancientKappaThree_reducedCost_two_point_self {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) (p : F.M) {tau : ℝ} (htau : 0 < tau) :

@@ -149,6 +149,7 @@ private theorem submodularNormalizeEmptyInt {γ : Type*} [DecidableEq γ]
     simpa [normalizeEmptyInt, hS, hT, hI] using hmain
   · simpa [normalizeEmptyInt, hS, hT, hI] using hf S T
 
+omit [Fintype α] in
 /-- If `f ∅` is nonnegative, changing only the empty-set value does not
 change the submodular polyhedron after casting to `ℝ`. -/
 private theorem mem_submodularPolyhedron_normalizeEmptyInt_iff
@@ -173,19 +174,19 @@ private theorem mem_submodularPolyhedron_normalizeEmptyInt_iff
 /-- The nonempty greedy prefixes on `Fin n` are indexed injectively by
 their length. -/
 private theorem submodularGreedyPrefix_succ_injective (n : ℕ) :
-    Function.Injective (fun k : Fin n ↦ submodularGreedyPrefix n (k.1 + 1)) := by
+    Function.Injective (fun k : Fin n ↦ Finset.finPrefix (n := n) (k.1 + 1)) := by
   intro i j hij
   -- Compare membership of each index in the equal prefixes to recover both inequalities.
-  have hi_mem : i ∈ submodularGreedyPrefix n (i.1 + 1) := by
-    simpa using (mem_submodularGreedyPrefix_iff n (i.1 + 1) i).2 (Nat.lt_succ_self _)
-  have hj_mem : j ∈ submodularGreedyPrefix n (j.1 + 1) := by
-    simpa using (mem_submodularGreedyPrefix_iff n (j.1 + 1) j).2 (Nat.lt_succ_self _)
+  have hi_mem : i ∈ Finset.finPrefix (n := n) (i.1 + 1) := by
+    simp
+  have hj_mem : j ∈ Finset.finPrefix (n := n) (j.1 + 1) := by
+    simp
   have hij_le : i.1 ≤ j.1 := by
-    have hi_mem' : i ∈ submodularGreedyPrefix n (j.1 + 1) := by simpa [hij] using hi_mem
-    exact Nat.lt_succ_iff.mp ((mem_submodularGreedyPrefix_iff n (j.1 + 1) i).1 hi_mem')
+    have hi_mem' : i ∈ Finset.finPrefix (n := n) (j.1 + 1) := by simpa [hij] using hi_mem
+    exact Nat.lt_succ_iff.mp ((@Finset.mem_finPrefix n (j.1 + 1) i).1 hi_mem')
   have hji_le : j.1 ≤ i.1 := by
-    have hj_mem' : j ∈ submodularGreedyPrefix n (i.1 + 1) := by simpa [hij] using hj_mem
-    exact Nat.lt_succ_iff.mp ((mem_submodularGreedyPrefix_iff n (i.1 + 1) j).1 hj_mem')
+    have hj_mem' : j ∈ Finset.finPrefix (n := n) (i.1 + 1) := by simp [hij]
+    exact Nat.lt_succ_iff.mp ((@Finset.mem_finPrefix n (i.1 + 1) j).1 hj_mem')
   exact Fin.ext (Nat.le_antisymm hij_le hji_le)
 
 /-- The sorted dual certificate uses consecutive coefficient gaps, with
@@ -197,18 +198,18 @@ private def sortedPrefixGap {n : ℕ} (c : Fin n → ℤ) (k : Fin n) : ℤ :=
 chain. -/
 private def sortedPrefixDualVector {n : ℕ} (c : Fin n → ℤ) (S : Finset (Fin n)) : ℝ :=
   ∑ k : Fin n,
-    if S = submodularGreedyPrefix n (k.1 + 1) then (sortedPrefixGap c k : ℝ) else 0
+    if S = Finset.finPrefix (n := n) (k.1 + 1) then (sortedPrefixGap c k : ℝ) else 0
 
 /-- Each prefix set carries exactly its own coefficient gap. -/
 private theorem sortedPrefixDualVector_apply_prefix {n : ℕ} (c : Fin n → ℤ) (k : Fin n) :
-    sortedPrefixDualVector c (submodularGreedyPrefix n (k.1 + 1)) = (sortedPrefixGap c k : ℝ) := by
+    sortedPrefixDualVector c (Finset.finPrefix (n := n) (k.1 + 1)) = (sortedPrefixGap c k : ℝ) := by
   -- Isolate the unique nonzero summand coming from the matching prefix index `k`.
   unfold sortedPrefixDualVector
   rw [Finset.sum_eq_single_of_mem k (Finset.mem_univ k)]
   · simp
   · intro j _ hj
     have hprefix :
-        submodularGreedyPrefix n (k.1 + 1) ≠ submodularGreedyPrefix n (j.1 + 1) := by
+        Finset.finPrefix (n := n) (k.1 + 1) ≠ Finset.finPrefix (n := n) (j.1 + 1) := by
       intro hEq
       exact hj ((submodularGreedyPrefix_succ_injective n) hEq.symm)
     simp [hprefix]
@@ -216,7 +217,7 @@ private theorem sortedPrefixDualVector_apply_prefix {n : ℕ} (c : Fin n → ℤ
 /-- The prefix-chain certificate vanishes away from the greedy chain. -/
 private theorem sortedPrefixDualVector_eq_zero_of_not_prefix {n : ℕ} (c : Fin n → ℤ)
     {S : Finset (Fin n)}
-    (hS : ∀ k : Fin n, S ≠ submodularGreedyPrefix n (k.1 + 1)) :
+    (hS : ∀ k : Fin n, S ≠ Finset.finPrefix (n := n) (k.1 + 1)) :
     sortedPrefixDualVector c S = 0 := by
   -- Every support test in the defining sum fails, so all summands vanish.
   unfold sortedPrefixDualVector
@@ -230,17 +231,17 @@ private theorem sortedPrefixDualVector_empty {n : ℕ} (c : Fin n → ℤ) :
   -- Every nonempty prefix contains its endpoint `k`, so the empty set is outside the support.
   refine sortedPrefixDualVector_eq_zero_of_not_prefix c ?_
   intro k hEq
-  have hk_mem : k ∈ submodularGreedyPrefix n (k.1 + 1) := by
-    simpa using (mem_submodularGreedyPrefix_iff n (k.1 + 1) k).2 (Nat.lt_succ_self _)
-  have : k ∈ (∅ : Finset (Fin n)) := by simpa [hEq] using hk_mem
-  simpa using this
+  have hk_mem : k ∈ Finset.finPrefix (n := n) (k.1 + 1) := by
+    simp
+  have : k ∈ (∅ : Finset (Fin n)) := by simp [hEq]
+  simp at this
 
 /-- Summing the prefix-chain certificate against any test function
 collapses to the greedy prefix support. -/
 private theorem sortedPrefixDualVector_sum_over_prefixes {n : ℕ}
     (c : Fin n → ℤ) (φ : Finset (Fin n) → ℝ) :
     ∑ S : Finset (Fin n), sortedPrefixDualVector c S * φ S =
-      ∑ k : Fin n, (sortedPrefixGap c k : ℝ) * φ (submodularGreedyPrefix n (k.1 + 1)) := by
+      ∑ k : Fin n, (sortedPrefixGap c k : ℝ) * φ (Finset.finPrefix (n := n) (k.1 + 1)) := by
   classical
   -- Expand the supported certificate and swap the two finite sums before isolating each prefix.
   unfold sortedPrefixDualVector
@@ -248,7 +249,7 @@ private theorem sortedPrefixDualVector_sum_over_prefixes {n : ℕ}
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl ?_
   intro k hk
-  rw [Finset.sum_eq_single_of_mem (submodularGreedyPrefix n (k.1 + 1)) (Finset.mem_univ _)]
+  rw [Finset.sum_eq_single_of_mem (Finset.finPrefix (n := n) (k.1 + 1)) (Finset.mem_univ _)]
   · simp
   · intro S _ hS
     simp [hS]
@@ -274,11 +275,11 @@ private theorem sortedPrefixDualVector_nonneg {n : ℕ} (c : Fin n → ℤ)
     0 ≤ sortedPrefixDualVector c S := by
   classical
   -- Either `S` is one of the supported prefixes, or the certificate vanishes there.
-  by_cases hS : ∃ k : Fin n, S = submodularGreedyPrefix n (k.1 + 1)
+  by_cases hS : ∃ k : Fin n, S = Finset.finPrefix (n := n) (k.1 + 1)
   · rcases hS with ⟨k, rfl⟩
     simpa [sortedPrefixDualVector_apply_prefix] using
       (sortedPrefixGap_nonneg c hAntitone hNonneg k)
-  · have hS' : ∀ k : Fin n, S ≠ submodularGreedyPrefix n (k.1 + 1) := by
+  · have hS' : ∀ k : Fin n, S ≠ Finset.finPrefix (n := n) (k.1 + 1) := by
       intro k hEq
       exact hS ⟨k, hEq⟩
     simp [sortedPrefixDualVector_eq_zero_of_not_prefix, hS']
@@ -287,13 +288,13 @@ private theorem sortedPrefixDualVector_nonneg {n : ℕ} (c : Fin n → ℤ)
 private theorem sortedPrefixDualVector_integer {n : ℕ} (c : Fin n → ℤ) (S : Finset (Fin n)) :
     sortedPrefixDualVector c S ∈ Set.range (Int.cast : ℤ → ℝ) := by
   -- The certificate is either one explicit prefix gap or the zero value off the prefix chain.
-  by_cases hS : ∃ k : Fin n, S = submodularGreedyPrefix n (k.1 + 1)
+  by_cases hS : ∃ k : Fin n, S = Finset.finPrefix (n := n) (k.1 + 1)
   · rcases hS with ⟨k, rfl⟩
-    exact ⟨sortedPrefixGap c k, by simpa [sortedPrefixDualVector_apply_prefix]⟩
-  · have hS' : ∀ k : Fin n, S ≠ submodularGreedyPrefix n (k.1 + 1) := by
+    exact ⟨sortedPrefixGap c k, by simp [sortedPrefixDualVector_apply_prefix]⟩
+  · have hS' : ∀ k : Fin n, S ≠ Finset.finPrefix (n := n) (k.1 + 1) := by
       intro k hEq
       exact hS ⟨k, hEq⟩
-    exact ⟨0, by simpa [sortedPrefixDualVector_eq_zero_of_not_prefix, hS']⟩
+    exact ⟨0, by simp [sortedPrefixDualVector_eq_zero_of_not_prefix, hS']⟩
 
 /-- The zero-tail gaps telescope along the prefix chain to recover each
 sorted objective coefficient. -/
@@ -374,7 +375,7 @@ private theorem sortedPrefixDualVector_coordinate {n : ℕ} (c : Fin n → ℤ) 
             by_cases hiS : i ∈ S <;> simp [hiS]
     _ = ∑ k : Fin n,
           (sortedPrefixGap c k : ℝ) *
-            (if i ∈ submodularGreedyPrefix n (k.1 + 1) then (1 : ℝ) else 0) := by
+            (if i ∈ Finset.finPrefix (n := n) (k.1 + 1) then (1 : ℝ) else 0) := by
           simpa using
             sortedPrefixDualVector_sum_over_prefixes c
               (fun S : Finset (Fin n) ↦ if i ∈ S then (1 : ℝ) else 0)
@@ -382,8 +383,8 @@ private theorem sortedPrefixDualVector_coordinate {n : ℕ} (c : Fin n → ℤ) 
           refine Finset.sum_congr rfl ?_
           intro k hk
           by_cases hik : i.1 < k.1 + 1
-          · simp [mem_submodularGreedyPrefix_iff, hik]
-          · simp [mem_submodularGreedyPrefix_iff, hik]
+          · simp [Finset.mem_finPrefix, hik]
+          · simp [Finset.mem_finPrefix, hik]
     _ = (c i : ℝ) := sortedPrefixGap_tailSum c i
 
 /-- Abel summation on nat ranges converts the prefix-gap expression into
@@ -443,10 +444,7 @@ private theorem prefixGapObjective_rangeByParts
                 -Finset.sum (Finset.range n) (fun k ↦ (a (k + 1) - a k) * G (k + 1)) =
                   Finset.sum (Finset.range n)
                     (fun k ↦ -((a (k + 1) - a k) * G (k + 1))) := by
-              simpa using
-                (Finset.sum_neg_distrib
-                  (s := Finset.range n)
-                  (f := fun k ↦ (a (k + 1) - a k) * G (k + 1))).symm
+              simp
             rw [hneg]
             refine Finset.sum_congr rfl ?_
             intro k hk
@@ -460,7 +458,7 @@ private theorem sortedPrefixDualObjective_eq_greedyObjective {n : ℕ}
     ∑ S : Finset (Fin n), sortedPrefixDualVector c S * (g S : ℝ) =
       ∑ i : Fin n, (c i : ℝ) * submodularGreedySolution g i := by
   let a : ℕ → ℝ := fun k ↦ if hk : k < n then (c ⟨k, hk⟩ : ℝ) else 0
-  let G : ℕ → ℝ := fun k ↦ (g (submodularGreedyPrefix n k) : ℝ)
+  let G : ℕ → ℝ := fun k ↦ (g (Finset.finPrefix (n := n) k) : ℝ)
   have hLeft :
       ∑ S : Finset (Fin n), sortedPrefixDualVector c S * (g S : ℝ) =
         Finset.sum (Finset.range n) (fun k ↦ G (k + 1) * (a k - a (k + 1))) := by
@@ -468,25 +466,25 @@ private theorem sortedPrefixDualObjective_eq_greedyObjective {n : ℕ}
       ∑ S : Finset (Fin n), sortedPrefixDualVector c S * (g S : ℝ)
         = ∑ k : Fin n,
             (sortedPrefixGap c k : ℝ) *
-              (g (submodularGreedyPrefix n (k.1 + 1)) : ℝ) := by
+              (g (Finset.finPrefix (n := n) (k.1 + 1)) : ℝ) := by
               simpa using sortedPrefixDualVector_sum_over_prefixes c (fun S ↦ (g S : ℝ))
       _ = Finset.sum (Finset.range n) (fun k ↦ G (k + 1) * (a k - a (k + 1))) := by
             have hrange :
                 (∑ k : Fin n,
                     (sortedPrefixGap c k : ℝ) *
-                      (g (submodularGreedyPrefix n (k.1 + 1)) : ℝ)) =
+                      (g (Finset.finPrefix (n := n) (k.1 + 1)) : ℝ)) =
                   Finset.sum (Finset.range n)
                     (fun k ↦
                       if hk : k < n then
                         (sortedPrefixGap c ⟨k, hk⟩ : ℝ) *
-                          (g (submodularGreedyPrefix n (k + 1)) : ℝ)
+                          (g (Finset.finPrefix (n := n) (k + 1)) : ℝ)
                       else 0) := by
               simpa using
                 (Fin.sum_univ_eq_sum_range
                   (fun k : ℕ ↦
                     if hk : k < n then
                       (sortedPrefixGap c ⟨k, hk⟩ : ℝ) *
-                        (g (submodularGreedyPrefix n (k + 1)) : ℝ)
+                        (g (Finset.finPrefix (n := n) (k + 1)) : ℝ)
                     else 0) n)
             rw [hrange]
             refine Finset.sum_congr rfl ?_
@@ -509,9 +507,9 @@ private theorem sortedPrefixDualObjective_eq_greedyObjective {n : ℕ}
     rw [hrange]
     refine Finset.sum_congr rfl ?_
     intro k hk
-    simp [a, G, submodularGreedySolution, submodularGreedySolutionInt, hk]
+    simp [a, G, submodularGreedySolution, submodularGreedySolutionInt]
   have hGZero : G 0 = 0 := by
-    simp [G, hgEmpty, submodularGreedyPrefix]
+    simp [G, hgEmpty, Finset.finPrefix]
   have haTail : a n = 0 := by
     simp [a]
   calc
@@ -598,6 +596,7 @@ theorem systemMatrix_vecMul_apply
           exact Fintype.sum_equiv (Fintype.equivFin (Finset α)) _ _ fun i ↦ by
             simp
 
+omit [DecidableEq α] in
 /-- Reindexing coordinates along `Fintype.equivFin α` preserves the primal
 linear objective. -/
 private theorem submodular_primal_objective_reindex
@@ -610,6 +609,7 @@ private theorem submodular_primal_objective_reindex
   exact Fintype.sum_equiv (Fintype.equivFin α) _ _ fun j ↦ by
     simp [LinearEquiv.funCongrLeft_apply, LinearMap.funLeft_apply]
 
+omit [DecidableEq α] in
 /-- Reindexing subset rows along `Fintype.equivFin (Finset α)` preserves
 the dual objective. -/
 private theorem submodular_dual_objective_reindex
@@ -979,7 +979,7 @@ theorem totally_dual_integral_systemMatrix
     -- Reindex the primal objective into sorted coordinates once.
     calc
       (fun j ↦ (c j : ℝ)) ⬝ᵥ xStar = ∑ j : Fin n, (c j : ℝ) * xStar j := by
-        simpa [n, dotProduct]
+        simp [n, dotProduct]
       _ = ∑ j : Fin n, (c (σ j) : ℝ) * xStar (σ j) := by
             symm
             simpa using
@@ -992,7 +992,7 @@ theorem totally_dual_integral_systemMatrix
     -- The same reindexing identifies the unsorted greedy point with its sorted coordinates.
     calc
       (fun j ↦ (c j : ℝ)) ⬝ᵥ xGreedyFin = ∑ j : Fin n, (c j : ℝ) * xGreedyFin j := by
-        simpa [n, dotProduct]
+        simp [n, dotProduct]
       _ = ∑ j : Fin n, (c (σ j) : ℝ) * xGreedyFin (σ j) := by
             symm
             simpa using

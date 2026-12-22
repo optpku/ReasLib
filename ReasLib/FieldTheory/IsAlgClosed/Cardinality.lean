@@ -58,15 +58,15 @@ theorem exists_algClosed_extension_cardinal_gt
   let F : Type u := FractionRing (MvPolynomial σ k)
   let K : Type u := AlgebraicClosure F
   -- Local instance justification (defeq pin): expose the canonical field structure on `F`.
-  letI : Field F := inferInstance
+  let : Field F := inferInstance
   -- Local instance justification (defeq pin): expose the canonical `k`-algebra structure on `F`.
-  letI : Algebra k F := inferInstance
+  let : Algebra k F := inferInstance
   -- Local instance justification (defeq pin): expose the canonical field structure on `K`.
-  letI : Field K := inferInstance
+  let : Field K := inferInstance
   -- Local instance justification (defeq pin): expose the algebraic-closure algebra structure.
-  letI : Algebra F K := inferInstance
+  let : Algebra F K := inferInstance
   -- Local instance justification (instance diamond): fix the composite `k`-algebra structure on `K`.
-  letI : Algebra k K := Algebra.compHom K (algebraMap k F)
+  let : Algebra k K := Algebra.compHom K (algebraMap k F)
   have hk_le_sigma : Cardinal.mk k ≤ Cardinal.mk σ :=
     le_of_lt (lt_of_le_of_lt (by
       dsimp [bound]

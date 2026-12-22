@@ -47,7 +47,7 @@ def compactAction (M : DiscreteModuleCat Λ Γ) [Finite M.obj.V] :
         { toLinearMap := (M.obj.ρ γ).asHom.hom
           cont := by
             -- Local instance justification (defeq pin): compactModule fixes the discrete topology on this same carrier; this proof uses that exact instance.
-            letI : DiscreteTopology (compactModule M.obj.V).toModule := ⟨rfl⟩
+            let : DiscreteTopology (compactModule M.obj.V).toModule := ⟨rfl⟩
             exact continuous_of_discreteTopology }
       map_one' := by
         apply End.ext

@@ -97,8 +97,7 @@ lemma resetWalkNoHitHorizon_zero_eq_firstReturnTail
     have hle' : iteratedEntranceTime X 0 1 ω ≤ n := le_of_not_gt hle
     rcases (firstReturnTime_le_iff (X := X) 0 n ω).1 hle' with ⟨j, hj, hjEq⟩
     exact hω j hj.1 hj.2 (by simpa [zero_add] using hjEq)
-  · intro hω
-    intro m hm hmN hmEq
+  · intro hω m hm hmN hmEq
     have hle : iteratedEntranceTime X 0 1 ω ≤ n :=
       (firstReturnTime_le_iff (X := X) 0 n ω).2
         ⟨m, ⟨hm, hmN⟩, by simpa [zero_add] using hmEq⟩
@@ -148,7 +147,7 @@ private theorem resetWalkNoHitHorizon_stepDecomposition
         exact hω 1 (by simp) (by omega)
       rcases Nat.exists_eq_succ_of_ne_zero hstep_ne_zero with ⟨z, hz⟩
       refine Set.mem_iUnion.2 ⟨z, ?_⟩
-      refine ⟨by simpa [A, hz], ?_⟩
+      refine ⟨by simp [A, hz], ?_⟩
       intro m hm hmM
       simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using
         hω (m + 1) (by omega) (by omega)
@@ -229,8 +228,7 @@ lemma resetWalkNoHitHorizon_eq_shiftedPrefixProduct
         constructor
         · intro _
           simp
-        · intro _
-          intro m hm1 hm0 hmEq
+        · intro _ m hm1 hm0 hmEq
           omega
       -- Proof comment: a horizon of length `0` imposes no constraint, so the probability is `1`.
       simp [hset]
@@ -275,7 +273,7 @@ lemma resetWalkNoHitHorizon_eq_shiftedPrefixProduct
         _ = ENNReal.ofReal (Finset.prod (Finset.range (n + 1)) fun k ↦ p (s + k)) := by
               congr 1
               rw [Finset.prod_range_succ' (f := fun k ↦ p (s + k))]
-              simp [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+              simp [Nat.add_left_comm, Nat.add_comm]
 
 /-- The first-return tail probabilities at state `0` are exactly the
 explicit prefix products of the reset-walk parameters. -/
@@ -528,7 +526,7 @@ theorem resetWalk_isRecurrentMarkovChain_iff_not_summable_one_sub
           refine Set.mem_iInter.2 ?_
           intro n
           have hω_top : iteratedEntranceTime X 0 1 ω = ⊤ := by simpa using hω
-          simpa [tailEvent, hω_top]
+          simp [tailEvent, hω_top]
       have hfinite_meas :
           MeasurableSet {ω | iteratedEntranceTime X 0 1 ω < ⊤} :=
         measurableSet_firstReturnTimeFinite
@@ -620,7 +618,7 @@ theorem resetWalk_isPositiveRecurrentMarkovChain_iff_massSeries_lt_top
       change 0 < (((μ Set.univ)⁻¹ : ℝ≥0∞) • μ) ({0} : Set ℕ)
       rw [Measure.smul_apply]
       exact ENNReal.mul_pos
-        (by simp [hμ_univ_pos.ne', hμ_univ_lt_top.ne])
+        (by simp [hμ_univ_lt_top.ne])
         hμ0_pos.ne'
     have hpos0 : IsPositiveRecurrentState P X 0 :=
       posRecurrent_of_invariantMass_pos

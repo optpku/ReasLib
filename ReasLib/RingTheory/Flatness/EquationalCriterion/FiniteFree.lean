@@ -100,7 +100,7 @@ theorem flat_iff_kernelFactorization :
     Module.Flat R M ↔ KernelFactorization R M := by
   constructor
   · intro hflat
-    letI : Module.Flat R M := hflat
+    let : Module.Flat R M := hflat
     intro n f x hx
     simpa using
       (Module.Flat.exists_factorization_of_apply_eq_zero_of_free

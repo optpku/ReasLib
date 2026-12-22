@@ -30,11 +30,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
-local instance endpointTopology : TopologicalSpace F.M := F.topology
-local instance endpointCharted : ChartedSpace H F.M := F.charted
-local instance endpointSmooth : IsManifold I ∞ F.M := F.smooth
-local instance endpointT2 : T2Space F.M := F.t2
-local instance endpointSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 private theorem lowerSemicontinuous_lCost_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -148,11 +148,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance ancientEndpointContinuityTopology : TopologicalSpace F.M := F.topology
-local instance ancientEndpointContinuityCharted : ChartedSpace H F.M := F.charted
-local instance ancientEndpointContinuitySmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientEndpointContinuityT2 : T2Space F.M := F.t2
-local instance ancientEndpointContinuitySigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem continuous_lCost_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

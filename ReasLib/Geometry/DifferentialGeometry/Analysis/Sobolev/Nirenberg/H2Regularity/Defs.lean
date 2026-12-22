@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
 import ReasLib.Geometry.DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -18,43 +17,6 @@ namespace DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-theorem diffQuot_bound_of_smooth_compactSupport
-    {f : E → ℝ} (hf : ContDiff ℝ 1 f) (hf_support : HasCompactSupport f)
-    (i : Fin d) :
-    ∃ L : ℝ, 0 ≤ L ∧
-      ∀ h : ℝ, ∀ x : E,
-        |DifferentialGeometry.Analysis.Sobolev.diffQuot i h f x| ≤ L := by
-  obtain ⟨L, hL_nn, hLip⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.lipschitz_of_contDiff_compactSupport
-      (d := d) hf hf_support
-  refine ⟨L, hL_nn, fun h x => ?_⟩
-  by_cases hh : h = 0
-  · simp [DifferentialGeometry.Analysis.Sobolev.diffQuot, hh, hL_nn]
-  · rw [DifferentialGeometry.Analysis.Sobolev.diffQuot_apply_of_ne (d := d) i hh f x]
-    have hLip_apply :
-        ‖f (x + h • EuclideanSpace.single i 1) - f x‖ ≤
-          L * ‖x + h • EuclideanSpace.single i 1 - x‖ := hLip _ _
-    have hsimp : x + h • EuclideanSpace.single i 1 - x =
-        h • EuclideanSpace.single i 1 := by
-      rw [add_sub_cancel_left]
-    rw [hsimp] at hLip_apply
-    have hsing_norm :
-        ‖(EuclideanSpace.single i (1 : ℝ) : E)‖ = 1 := by simp
-    have hnorm_smul :
-        ‖h • EuclideanSpace.single i (1 : ℝ)‖ = |h| := by
-      rw [norm_smul, hsing_norm, mul_one, Real.norm_eq_abs]
-    rw [hnorm_smul] at hLip_apply
-    rw [abs_div]
-    have habs_h : 0 < |h| := abs_pos.mpr hh
-    rw [div_le_iff₀ habs_h]
-    have h_lhs_norm :
-        |f (x + h • EuclideanSpace.single i 1) - f x| =
-          ‖f (x + h • EuclideanSpace.single i 1) - f x‖ :=
-      (Real.norm_eq_abs _).symm
-    rw [h_lhs_norm]
-    exact hLip_apply
 
 structure SmoothEllipticBilinearForm
     (d : ℕ) [NeZero d] (Ω : Set (EuclideanSpace ℝ (Fin d))) where
@@ -71,10 +33,6 @@ structure SmoothEllipticBilinearForm
     lam * ‖ξ‖ ^ 2 ≤ ⟪ξ, DeGiorgi.matMulE (a x) ξ⟫_ℝ
 
 namespace SmoothEllipticBilinearForm
-
-theorem contDiff_a {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) (i j : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun x : E => B.a x i j) :=
-  B.smooth_a i j
 
 theorem continuous_a {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) (i j : Fin d) :
     Continuous (fun x : E => B.a x i j) :=
@@ -137,7 +95,7 @@ theorem bounded_fderiv_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm
     have hcont : Continuous
         (fun x : E => (fderiv ℝ (fun y : E => B.a y ij.1 ij.2) x)
           (EuclideanSpace.single k 1)) :=
-      ((B.contDiff_a ij.1 ij.2).continuous_fderiv (by simp)).clm_apply continuous_const
+      ((B.smooth_a ij.1 ij.2).continuous_fderiv (by simp)).clm_apply continuous_const
     rcases hK.bddAbove_image hcont.abs.continuousOn with ⟨Mij, hMij⟩
     refine ⟨max Mij 0, le_max_right _ _, fun x hx => ?_⟩
     have h := hMij (mem_image_of_mem _ hx)

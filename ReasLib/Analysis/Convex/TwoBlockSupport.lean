@@ -390,14 +390,14 @@ private lemma majorantFDerivDominatedByMarginalDirectionalDerivative
   have hzero_int :
       (0 : ℝ) ∈ interior (effective_domain etaLine) := by
     -- The touching real majorant forces the line restriction to stay finite from above as well.
-    simpa [heff_univ] using (show (0 : ℝ) ∈ interior (Set.univ : Set ℝ) by simp)
+    simp [heff_univ]
   have hzero_fin :
       (0 : ℝ) ∈ interior (finite_domain etaLine) := by
     simpa [finite_domain_eq_effective_domain hne_bot_line] using hzero_int
   -- Local instance justification (proof-local temporary data): the real-convexity criterion and subgradient pairing bound require properness of the constructed line restriction etaLine.
-  letI : IsProperExtendedRealFunction etaLine :=
+  let : IsProperExtendedRealFunction etaLine :=
     { ne_bot := hne_bot_line
-      effective_domain_nonempty := ⟨0, by simpa [heff_univ]⟩ }
+      effective_domain_nonempty := ⟨0, by simp [heff_univ]⟩ }
   have hetaLine_convex : is_convex_function etaLine := by
     have heta_eff_univ : effective_domain eta = Set.univ := by
       ext z
@@ -431,7 +431,7 @@ private lemma majorantFDerivDominatedByMarginalDirectionalDerivative
     · simp [chiLine, effective_domain]
     · intro t ht
       have ht_eta : t ∈ effective_domain etaLine := by
-        simpa [heff_univ]
+        simp [heff_univ]
       calc
         (chiLine t : EReal) ≥ etaLine t := hetaLine_le_chiLine t
         _ ≥ etaLine 0 + (p (t - 0) : EReal) := hp_eta.2 t ht_eta
@@ -516,7 +516,7 @@ lemma convex_contact_support_at_fixed_point_of_differentiable_majorant
         simp
       · intro _
         exact mem_effective_domain.mpr (lt_of_le_of_lt (heta_le_chi z) (by simp))
-    simpa [heff_univ] using (show x0 ∈ interior (Set.univ : Set E) by simp)
+    simp [heff_univ]
   have hx0_fin : x0 ∈ interior (finite_domain eta) := by
     simpa [finite_domain_eq_effective_domain hne_bot] using hx0_int
   have hy_eff : y ∈ effective_domain eta := by
@@ -592,7 +592,7 @@ private lemma pair_support_of_active_and_zero_inactive_subgradients_counterexamp
     constructor
     · simp [effective_domain]
     · intro v hv
-      simpa [Real.norm_eq_abs] using (show (0 : ℝ) ≤ ‖v‖ by exact norm_nonneg v)
+      simp
   · intro hforall
     have hbad := hforall 1 1
     norm_num at hbad
@@ -658,7 +658,7 @@ lemma attained_inactive_marginal_support_of_joint_convex_split_objective
       eta x ≤ (((h (x, v0) : ℝ) : EReal)) + q v0 :=
         inactive_split_marginal_le_frozen_slice_value
       _ = (chi x : EReal) := by
-            simp [chi, hqv0_coe, add_assoc, add_left_comm, add_comm]
+            simp [chi, hqv0_coe, add_comm]
   have hcontact : eta x0 = (chi x0 : EReal) := by
     -- At `x0`, the chosen inactive witness `v0` attains the marginal infimum.
     simpa [eta, chi, hqv0_coe, add_assoc, add_left_comm, add_comm] using hattained

@@ -196,7 +196,7 @@ lemma IsMinimalValidFunctionForContinuousInfiniteRelaxation.positivelyHomogeneou
 /-- A minimal valid function for the continuous infinite relaxation is sublinear. -/
 theorem IsMinimalValidFunctionForContinuousInfiniteRelaxation.sublinear
     {f : Fin q → ℝ} {ψ : (Fin q → ℝ) → ℝ}
-    (hψ : IsMinimalValidFunctionForContinuousInfiniteRelaxation f ψ) :
+    [hψ : IsMinimalValidFunctionForContinuousInfiniteRelaxation f ψ] :
     ψ.Sublinear := by
   refine ⟨?_, ?_⟩
   · exact IsMinimalValidFunctionForContinuousInfiniteRelaxation.subadditive hψ
@@ -389,7 +389,7 @@ theorem IsMinimalValidFunctionForContinuousInfiniteRelaxation.nonnegative
     0 ≤ ψ r := by
   -- Sublinearity gives continuity in finite dimension.
   have hsublinear : ψ.Sublinear :=
-    IsMinimalValidFunctionForContinuousInfiniteRelaxation.sublinear hψ
+    hψ.sublinear
   have hcont : Continuous ψ :=
     Function.Sublinear.continuous hsublinear
   let φ : (Fin q → ℚ) → Fin q → ℝ := fun s i ↦ (s i : ℝ)
@@ -407,9 +407,4 @@ theorem IsMinimalValidFunctionForContinuousInfiniteRelaxation.nonnegative
     simp [hDense.closure_range]
   exact hClosureSubset hr_closure
 
-/-- A minimal valid coefficient function for the continuous infinite relaxation is sublinear. -/
-instance instIsMinimalValidFunctionForContinuousInfiniteRelaxationToSublinear
-    {f : Fin q → ℝ} {ψ : (Fin q → ℝ) → ℝ}
-    [hψ : IsMinimalValidFunctionForContinuousInfiniteRelaxation f ψ] :
-    ψ.Sublinear :=
-  IsMinimalValidFunctionForContinuousInfiniteRelaxation.sublinear hψ
+attribute [instance] IsMinimalValidFunctionForContinuousInfiniteRelaxation.sublinear

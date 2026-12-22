@@ -49,7 +49,7 @@ theorem modelValue_def (p : Parameters) (k : ℕ) :
 is exactly the quadratic endpoint value in the original Euclidean coordinates. -/
 theorem modelValue_eq_half_norm_sq (p : Parameters) (k : ℕ) :
     modelValue p k = ‖p.point k‖ ^ 2 / 2 := by
-  rw [modelValue_def, Parameters.point_def, norm_smul, PhysicalRealization.polarUnit_norm,
+  rw [modelValue_def, Parameters.point_def, norm_smul, PointGeometry.polarUnit_norm,
     mul_one, Real.norm_eq_abs, sq_abs]
 
 /-- the original initial directional pairing. -/
@@ -213,18 +213,6 @@ theorem curvatureRatio_eq (p : Parameters) (k : ℕ) (hstart : 0 < p.startIndex)
     (PhysicalRealization.zeta_pos p (k + 1))
     (PhysicalRealization.angleIncrement_sin_pos p hstart k) hW
 
-/-- the positive limiting angular coefficient. -/
-theorem limitAngle_pos (i : Fin 2) : 0 < Normalized.limitAngle i := by
-  fin_cases i
-  · simpa only [Fin.zero_eta, Fin.isValue, Normalized.limitAngle_zero] using
-      mul_pos zero_lt_two AngularGeometry.baseAngle_pos
-  · simpa only [Fin.mk_one, Fin.isValue, Normalized.limitAngle_one] using
-      AngularGeometry.baseAngle_pos
-
-/-- the analytic sine quotient has the source zero-scale
-value. -/
-alias sinFactor_zero := _root_.DFP.Polar.Normalized.sinFactor_at_zero
-
 /-- the source Armijo limit for either phase. -/
 def armijoLimit (ν : ℝ) (i : Fin 2) : ℝ :=
   1 - Normalized.limitAngle i / (2 * RadiusExpansions.referenceSlope ν i)
@@ -385,7 +373,7 @@ theorem regularArmijo_reference (ν : ℝ) (i : Fin 2)
     regularArmijo i (referenceData ν i) = armijoLimit ν i := by
   rw [regularArmijo_def, referenceData_def, armijoLimit_def]
   simp only [ratioData_zero, ratioData_one, ratioData_two, stageAngle_zero, Real.cos_zero,
-    sinFactor_zero, regularRadius_zero, mul_one]
+    Normalized.sinFactor_at_zero, regularRadius_zero, mul_one]
   field_simp
   ring
 
@@ -395,7 +383,8 @@ theorem regularCurvature_reference (ν : ℝ) (i : Fin 2)
     regularCurvature i (referenceData ν i) = curvatureLimit ν i := by
   rw [regularCurvature_def, referenceData_def, curvatureLimit_def]
   simp only [ratioData_zero, ratioData_one, ratioData_two, ratioData_three, stageAngle_zero,
-    Real.cos_zero, sinFactor_zero, regularRadius_zero, mul_one, div_self one_ne_zero, one_mul]
+    Real.cos_zero, Normalized.sinFactor_at_zero, regularRadius_zero, mul_one,
+    div_self one_ne_zero, one_mul]
   field_simp
 
 /-- an analytic map sends a uniformly linear

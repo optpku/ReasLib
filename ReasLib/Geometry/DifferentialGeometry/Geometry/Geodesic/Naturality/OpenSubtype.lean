@@ -14,6 +14,58 @@ set_option autoImplicit false
 
 noncomputable section
 
+namespace DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+
+open Bundle Manifold Set DifferentialGeometry.Tensor.Coordinates
+open scoped Manifold ContDiff
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+theorem chartBasisVecFiber_restrictOpen (U : TopologicalSpace.Opens M) (p x : U)
+    (hx : (x : M) ∈ (chartAt H (p : M)).source) (i : Fin (Module.finrank ℝ E)) :
+    chartBasisVecFiber (I := I) p i x = chartBasisVecFiber (I := I) (p : M) i (x : M) := by
+  let : Nonempty U := ⟨p⟩
+  have hxU : x ∈ (chartAt H p).source := by
+    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
+    exact hx
+  change (trivializationAt E (TangentSpace I (M := U)) p).symmL ℝ x (chartModelBasis E i) =
+    (trivializationAt E (TangentSpace I (M := M)) (p : M)).symmL ℝ (x : M) (chartModelBasis E i)
+  rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hxU,
+    TangentBundle.symmL_trivializationAt_eq_core (I := I) hx,
+    tangentCoordChange_opens (I := I) p x x hx]
+  rfl
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem extChartAt_opens_symm_coe (U : TopologicalSpace.Opens M) (p : U) {y : E}
+    (hy : y ∈ (extChartAt I p).target) :
+    (((extChartAt I p).symm y : U) : M) = (extChartAt I (p : M)).symm y := by
+  let : Nonempty U := ⟨p⟩
+  have hyTarget : I.symm y ∈ (chartAt H p).target := by
+    have hy' : (∃ z, I z = y) ∧ I.symm y ∈ (chartAt H p).target := by
+      simpa [extChartAt] using hy
+    exact hy'.2
+  change ((chartAt H p).symm (I.symm y) : U) = (chartAt H (p : M)).symm (I.symm y)
+  rw [TopologicalSpace.Opens.chartAt_eq] at hyTarget ⊢
+  exact OpenPartialHomeomorph.subtypeRestr_symm_apply _ _ hyTarget
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
+theorem extChartAt_opens_target_subset (U : TopologicalSpace.Opens M) (p : U) :
+    (extChartAt I p).target ⊆ (extChartAt I (p : M)).target := by
+  intro y hy
+  have hz := (extChartAt I p).map_target hy
+  have hzM : (((extChartAt I p).symm y : U) : M) ∈ (extChartAt I (p : M)).source := by
+    rw [extChartAt_source_eq_chartAt_source (I := I)] at hz ⊢
+    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hz
+    exact hz
+  have hxy : extChartAt I (p : M) (((extChartAt I p).symm y : U) : M) = y :=
+    (extChartAt I p).right_inv hy
+  rw [← hxy]
+  exact (extChartAt I (p : M)).map_source hzM
+
+end DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions
+
 namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
@@ -33,30 +85,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [NeZero (Module.finrank Real E)]
     in
-private theorem chartBasisVec_open
-    (U : Opens M)
-    (a x : U)
-    (hx : (x : M) ∈ (chartAt H (a : M)).source)
-    (i : Fin (Module.finrank Real E)) :
-    DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) a i x =
-      DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) (a : M) i (x : M) := by
-  let : Nonempty U := ⟨a⟩
-  have hxU : x ∈ (chartAt H a).source := by
-    rw [TopologicalSpace.Opens.chartAt_eq,
-      OpenPartialHomeomorph.subtypeRestr_source]
-    exact hx
-  change
-    (trivializationAt E (TangentSpace I (M := U)) a).symmL Real x
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i) =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL Real (x : M)
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)
-  rw [TangentBundle.symmL_trivializationAt_eq_core (I := I) hxU,
-    TangentBundle.symmL_trivializationAt_eq_core (I := I) hx,
-    tangentCoordChange_opens (I := I) a x x hx]
-  rfl
-
-omit [NeZero (Module.finrank Real E)]
-    in
 theorem chartGram_open
     (g : SmoothRiemannianMetric I M) (U : Opens M)
     [T2Space U] (a x : U)
@@ -66,8 +94,8 @@ theorem chartGram_open
       DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g (a : M) (x : M) i j := by
   rw [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
     SmoothRiemannianMetric.restrictOpen_inner,
-    chartBasisVec_open (I := I) U a x hx i,
-    chartBasisVec_open (I := I) U a x hx j]
+    PDE.RicciFlow.Perelman.KappaSolutions.chartBasisVecFiber_restrictOpen (I := I) U a x hx i,
+    PDE.RicciFlow.Perelman.KappaSolutions.chartBasisVecFiber_restrictOpen (I := I) U a x hx j]
 
 omit [NeZero (Module.finrank Real E)]
     in

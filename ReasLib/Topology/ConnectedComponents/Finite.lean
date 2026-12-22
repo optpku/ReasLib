@@ -32,12 +32,12 @@ theorem finite_connectedComponents_of_compactSpace_of_isOpen_connectedComponent
     Finite (ConnectedComponents X) := by
   -- Local instance justification (proof-local temporary data): quotient compactness is needed
   -- only to apply the compact-discrete finiteness criterion.
-  letI : CompactSpace (ConnectedComponents X) :=
+  let : CompactSpace (ConnectedComponents X) :=
     Function.Surjective.compactSpace ConnectedComponents.continuous_coe
       ConnectedComponents.surjective_coe
   -- Local instance justification (proof-local temporary data): component openness supplies
   -- quotient discreteness only for this compact-discrete finiteness proof.
-  letI : DiscreteTopology (ConnectedComponents X) :=
+  let : DiscreteTopology (ConnectedComponents X) :=
     ConnectedComponents.discreteTopology_iff.mpr hopen
   exact finite_of_compact_of_discrete
 

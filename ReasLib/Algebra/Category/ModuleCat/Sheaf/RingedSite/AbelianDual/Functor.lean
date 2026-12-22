@@ -50,13 +50,13 @@ variable (O : Sheaf J CommRingCat.{w})
 /-- The underlying abelian sheaf of a module sheaf on a ringed site. -/
 noncomputable abbrev underlying :
     ringedSiteModuleCategory.{u, v, max u v z, w} J O ⥤ Sheaf J AddCommGrpCat.{max u v z} :=
-  SheafOfModules.toSheaf (ringSheaf J O)
+  SheafOfModules.toSheaf (Sheaf.ringSheafOfComm O)
 
 /-- Local abelian-sheaf morphisms from the restriction of `F` to the restriction of `𝒥`. -/
 @[stacks 01DR "local abelian dual"]
 def LocalHom (𝒥 : Sheaf J AddCommGrpCat.{max u v z})
     (F : ringedSiteModuleCategory.{u, v, max u v z, w} J O) (U : Cᵒᵖ) :=
-  (SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).obj (F.over U.unop) ⟶
+  (SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).obj (F.over U.unop) ⟶
     𝒥.over U.unop
 
 namespace LocalHom
@@ -68,7 +68,7 @@ noncomputable instance instAddCommGroup
     (F : ringedSiteModuleCategory.{u, v, max u v z, w} J O) (U : Cᵒᵖ) :
     AddCommGroup (LocalHom O 𝒥 F U) :=
   inferInstanceAs (AddCommGroup
-    ((SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).obj (F.over U.unop) ⟶
+    ((SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).obj (F.over U.unop) ⟶
       𝒥.over U.unop))
 
 /-- Endomorphisms of the source act on local abelian duals by precomposition. -/
@@ -77,13 +77,13 @@ noncomputable instance instModuleEnd
     (𝒥 : Sheaf J AddCommGrpCat.{max u v z})
     (F : ringedSiteModuleCategory.{u, v, max u v z, w} J O) (U : Cᵒᵖ) :
     Module
-      (End ((SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).obj
+      (End ((SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).obj
         (F.over U.unop)))ᵐᵒᵖ
       (LocalHom O 𝒥 F U) :=
   inferInstanceAs (Module
-    (End ((SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).obj
+    (End ((SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).obj
       (F.over U.unop)))ᵐᵒᵖ
-    (((SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).obj
+    (((SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).obj
       (F.over U.unop)) ⟶ 𝒥.over U.unop))
 
 end LocalHom
@@ -95,8 +95,8 @@ noncomputable def restrictFun
     (F : ringedSiteModuleCategory.{u, v, max u v z, w} J O) {U V : Cᵒᵖ} (i : U ⟶ V) :
     LocalHom O 𝒥 F U → LocalHom O 𝒥 F V :=
   fun f ↦
-    (SheafOfModules.toSheaf ((ringSheaf J O).over V.unop)).map
-        ((SheafOfModules.overFunctorMap (ringSheaf J O) i.unop).inv.app F) ≫
+    (SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over V.unop)).map
+        ((SheafOfModules.overFunctorMap (Sheaf.ringSheafOfComm O) i.unop).inv.app F) ≫
       (J.overMapPullback AddCommGrpCat.{max u v z} i.unop).map f ≫
         (Sheaf.pushforwardOverMapIso 𝒥 i.unop).hom
 
@@ -120,7 +120,7 @@ noncomputable def preFun
     {F G : ringedSiteModuleCategory.{u, v, max u v z, w} J O} (f : F ⟶ G) (U : Cᵒᵖ) :
     LocalHom O 𝒥 G U → LocalHom O 𝒥 F U :=
   fun g ↦
-    (SheafOfModules.toSheaf ((ringSheaf J O).over U.unop)).map (f.over U.unop) ≫ g
+    (SheafOfModules.toSheaf ((Sheaf.ringSheafOfComm O).over U.unop)).map (f.over U.unop) ≫ g
 
 /-- Precomposition of local abelian duals preserves addition. -/
 theorem preFun_add

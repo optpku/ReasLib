@@ -19,11 +19,6 @@ namespace DifferentialGeometry.Simplex
 
 variable {n : ℕ} {X : Type*} [TopologicalSpace X]
 
-private theorem face_delete_map (i : Fin (n + 2))
-    (p : coordinateSet ℝ (Fin (n + 2))) (hi : p.val i = 0) :
-    coordinateMap i.succAbove (faceDelete i ⟨p, hi⟩) = p :=
-  congrArg Subtype.val (faceInsert_faceDelete i ⟨p, hi⟩)
-
 private theorem face_values_eq
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))
     (h : ∀ (i : Fin (n + 3)) (j : Fin (n + 2))
@@ -40,7 +35,7 @@ private theorem face_values_eq
   let q := faceDelete i ⟨p, hi⟩
   have hq : q.val j = 0 := hj
   let z := faceDelete j ⟨q, hq⟩
-  have hz : coordinateMap j.succAbove z = q := face_delete_map j q hq
+  have hz : coordinateMap j.succAbove z = q := coordinateMap_faceDelete j q hq
   have hother : faceDelete (i.succAbove j) ⟨p, hj⟩ =
       coordinateMap (j.predAbove i).succAbove z := by
     apply (faceHomeomorph (i.succAbove j)).injective
@@ -48,9 +43,9 @@ private theorem face_values_eq
     change coordinateMap (i.succAbove j).succAbove
       (faceDelete (i.succAbove j) ⟨p, hj⟩) =
         coordinateMap (i.succAbove j).succAbove (coordinateMap (j.predAbove i).succAbove z)
-    rw [face_delete_map]
+    rw [coordinateMap_faceDelete]
     calc
-      p = coordinateMap i.succAbove q := (face_delete_map i p hi).symm
+      p = coordinateMap i.succAbove q := (coordinateMap_faceDelete i p hi).symm
       _ = coordinateMap i.succAbove (coordinateMap j.succAbove z) := congrArg _ hz.symm
       _ = _ := by
         rw [coordinateMap_comp_apply, coordinateMap_comp_apply]
@@ -120,7 +115,6 @@ theorem boundaryDesc_face
   rw [boundaryDescFun_face f h _ i (map_succAbove_apply_pivot i p)]
   exact congrArg (f i) (faceDelete_faceInsert i p)
 
-
 theorem boundaryDesc_unique
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))
     (h : ∀ (i : Fin (n + 3)) (j : Fin (n + 2))
@@ -135,7 +129,7 @@ theorem boundaryDesc_unique
   obtain ⟨i, hi⟩ := p.property
   let q := faceDelete i ⟨p.val, hi⟩
   have he : p = ⟨coordinateMap i.succAbove q, ⟨i, map_succAbove_apply_pivot i q⟩⟩ :=
-    Subtype.ext (face_delete_map i p.val hi).symm
+    Subtype.ext (coordinateMap_faceDelete i p.val hi).symm
   rw [he, hg, boundaryDesc_face]
 
 def boundarySphereDesc

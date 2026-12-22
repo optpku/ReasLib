@@ -138,7 +138,7 @@ theorem metricConnectionDifferenceLoweringCoefficient_apply
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-private theorem raised_inner
+protected theorem Internal.raised_inner
     (g gm : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :
     gm.inner x (metricComparisonEndomorphismField (I := I) (M := M) g gm x v) w =
@@ -187,7 +187,7 @@ theorem covariantJetNormSq_connectionDifferenceKernel_le
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem connLower_unit
+protected theorem Internal.connLower_unit
     (g gm : SmoothRiemannianMetric I M) (x : M)
     (v : Fin 3 → E) :
     unitModel (I := I) (M := M) g 3
@@ -282,14 +282,14 @@ private theorem connLowerK
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
     (metricComparisonEndomorphismField (I := I) (M := M) g gm x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)))]
-  rw [raised_inner (I := I) (M := M) g gm x, g.symm x]
+  rw [Internal.raised_inner (I := I) (M := M) g gm x, g.symm x]
   change g.inner x (PDE.DeTurck.connectionDifference (I := I) gm g x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 0))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 1)))
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v 2)) =
     unitModel (I := I) (M := M) g 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) x v
-  rw [connLower_unit (I := I) (M := M) g gm x v]
+  rw [Internal.connLower_unit (I := I) (M := M) g gm x v]
 omit sigmaCompactSpace in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem connectionDifferenceLowOrderOperator_apply
@@ -1298,7 +1298,7 @@ private theorem ccSwap_app
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem ccInputSlotSymm_action
+protected theorem Internal.operatorFieldApplication_ccInputSlotSymm_apply
     (g : SmoothRiemannianMetric I M) (C : SmoothCcTensor g 2 2)
     (W : SmoothCcTensor g 0 2) :
     operatorFieldApply (I := I) (M := M) g 2 2
@@ -1310,54 +1310,6 @@ private theorem ccInputSlotSymm_action
     ccSwap_app (I := I) (M := M) g W]
   unfold ccTensor02Symm
   rw [operatorFieldApplication_smul_right, operatorFieldApplication_add_right]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem cc22_ext
-    (g : SmoothRiemannianMetric I M) (C D : SmoothCcTensor g 2 2)
-    (h : ∀ W : SmoothCcTensor g 0 2,
-      operatorFieldApply (I := I) (M := M) g 2 2 C W =
-        operatorFieldApply (I := I) (M := M) g 2 2 D W) :
-    C = D := by
-  classical
-  refine SmoothCcTensor.ext ?_
-  refine ContMDiffSection.ext fun x => ?_
-  refine tensorRSSpace_ext 2 2 x fun u => ?_
-  let V : TensorRSSpace 0 2 I x :=
-    (show TensorRSSpace 0 2 I x from
-      ((MixedSection.eval₀ (F := E)
-        (E := (TangentSpace I : M → Type _)) x).smulRight u))
-  obtain ⟨σW, hσW⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (n := (⊤ : ℕ∞)) (F := TensorRSModel 0 2 ℝ E)
-    (V := fun z : M => TensorRSSpace 0 2 I z) x V
-  let W₀ : SmoothCcTensor g 0 2 :=
-    { toSection := σW
-      hasCompactSupport := HasCompactSupport.of_compactSpace _ }
-  have h1 : (operatorFieldApply (I := I) (M := M) g 2 2 C W₀).toSection x =
-      (operatorFieldApply (I := I) (M := M) g 2 2 D W₀).toSection x := by
-    rw [h W₀]
-  have h2 : (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        C.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        W₀.toSection x) (unitTensor (I := I) (M := M) x)) =
-    (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x from
-        D.toSection x)
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        W₀.toSection x) (unitTensor (I := I) (M := M) x)) := by
-    exact congrArg
-      (fun Z : TensorRSSpace 0 2 I x =>
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from Z)
-          (unitTensor (I := I) (M := M) x)) h1
-  have hWval :
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        W₀.toSection x) (unitTensor (I := I) (M := M) x) = u := by
-    rw [show W₀.toSection x = V from hσW]
-    change ((MixedSection.eval₀ (F := E)
-        (E := (TangentSpace I : M → Type _)) x).smulRight u)
-      (ContinuousMultilinearMap.constOfIsEmpty ℝ
-        (fun _ : Fin 0 => TangentSpace I x) 1) = u
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rwa [hWval] at h2
 
 def symmetrizedRicciConnectionDifferenceLowOrderCoefficient
     (g gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2) :
@@ -1376,10 +1328,12 @@ private theorem ricciGood_eq_safe
         g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
     symmetrizedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P =
       reducedRicciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P := by
-  apply cc22_ext (I := I) (M := M) g
+  apply Internal.cc22_ext_app (I := I) (M := M) g
   intro W
-  rw [symmetrizedRicciConnectionDifferenceLowOrderCoefficient, ccInputSlotSymm_action]
-  rw [reducedRicciConnectionDifferenceLowOrderCoefficient, ccInputSlotSymm_action]
+  rw [symmetrizedRicciConnectionDifferenceLowOrderCoefficient,
+    Internal.operatorFieldApplication_ccInputSlotSymm_apply]
+  rw [reducedRicciConnectionDifferenceLowOrderCoefficient,
+    Internal.operatorFieldApplication_ccInputSlotSymm_apply]
   let SW := ccTensor02Symm (I := I) (M := M) g W
   have hSW : ∀ (x : M) (u v : TangentSpace I x),
       ccTensorBilin (I := I) g SW x u v =
@@ -1424,21 +1378,6 @@ private theorem term_const
     JointlySmoothCcTensorFamily g r 2 (metricPerturbationPathDomain δ δ') (fun _ => A) := by
   exact JointlySmoothCcTensorFamily.const (I := I) (M := M)
     (S := metricPerturbationPathDomain δ δ') g A
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem term_comp
-    (g : SmoothRiemannianMetric I M) (a b : ℕ)
-    (A : ℝ → SmoothCcTensor g b 2) (B : SmoothCcTensor g a b)
-    {δ δ' : ℝ}
-    (hA : JointlySmoothCcTensorFamily g b 2 (metricPerturbationPathDomain δ δ') A) :
-    JointlySmoothCcTensorFamily g a 2 (metricPerturbationPathDomain δ δ')
-      (fun t => ccOperatorFieldComp (I := I) (M := M) g a b 2 (A t) B) := by
-  have hA' : JointlySmoothCcTensorFamily (I := I) g b 2
-      (metricPerturbationPathDomain δ δ') A := hA
-  have hB := JointlySmoothCcTensorFamily.const (I := I) (M := M)
-    (S := metricPerturbationPathDomain δ δ') g B
-  exact JointlySmoothCcTensorFamily.comp (I := I) (M := M)
-    (a := a) (b := b) (c := 2) g hA' hB
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 theorem connectionDifferenceLowOrderOperator_joint
@@ -1718,75 +1657,6 @@ private theorem safeLow_joint
             (metricPerturbationPath (I := I) g T 0 hδ hδZ t) (t • T))) at hsymm
   exact hsymm
 
-omit sigmaCompactSpace in
-private theorem half_joint
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    {δ : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ) :
-    JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
-      (fun t => ricciPalatiniHalfCoefficient (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hδ hδZ t)) := by
-  have hconn :=
-    linearizedRicciConnectionDifferenceOrder0Coeff_jointContMDiffOn_smallPerturbationSet
-      (I := I) (M := M) g T 0 hδ hδZ
-  have hriem : JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
-    (fun t => ricciOrderZeroRiemannCoeff
-        (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hδ hδZ t)) := by
-    rw [JointlySmoothCcTensorFamily]
-    exact ricciOrderZeroRiemannCoeff_metricPerturbationPath_jointContMDiff
-      (I := I) (M := M) g T 0 hδ hδZ
-  have hsum := JointlySmoothCcTensorFamily.add g
-    hconn (JointlySmoothCcTensorFamily.smul g (1 / 2 : ℝ) hriem)
-  simpa only [ricciPalatiniHalfCoefficient,
-    linearizedRicciConnectionDifferenceOrder0Coeff] using hsum
-
-omit sigmaCompactSpace in
-private theorem low_order_decomposition_joint_continuous
-    (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
-    {δ : ℝ}
-    (hδ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g T) δ)
-    (hδZ : gFibreOpBound (I := I) (M := M) g
-      (ccTensorBilinSymm (I := I) g
-        (0 : SmoothCcTensor g 0 2)) δ) :
-    JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
-      (fun t => ricciDecomposition0 (I := I) (M := M) g
-        (metricPerturbationPath (I := I) g T 0 hδ hδZ t) (t • T)) := by
-  have hriem := term_const (I := I) (M := M) g
-    (ricciOrderZeroRiemannCoeff (I := I) (M := M) g g)
-    (δ := δ) (δ' := δ)
-  have hAA :=
-    ricciOrderZeroAACommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ
-  have hBackground :=
-    ricciOrderZeroBackgroundRCommCoeffField_metricPerturbationPath_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ
-  have hBackground0 := term_const (I := I) (M := M) g
-    (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g g)
-    (δ := δ) (δ' := δ)
-  have hBackgroundDiff := JointlySmoothCcTensorFamily.sub g hBackground hBackground0
-  have hSwap := term_comp (I := I) (M := M) g 2 2 _
-    (ccSlotSwapField (I := I) (M := M) g) hBackgroundDiff
-  have hSharp :=
-    ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ
-  have hFold :=
-    ricciContractionRemainderField_metricPerturbationPath_covariantJetJointSmoothness
-      (I := I) (M := M) g T hδ hδZ
-  have htail := JointlySmoothCcTensorFamily.sub g
-    (JointlySmoothCcTensorFamily.add g hSwap
-      (JointlySmoothCcTensorFamily.smul g (1 / 2 : ℝ) hSharp))
-    hFold
-  have hinner := JointlySmoothCcTensorFamily.add g hAA htail
-  have hall := JointlySmoothCcTensorFamily.add g hriem
-    (JointlySmoothCcTensorFamily.smul g (2 : ℝ) hinner)
-  simpa only [ricciDecomposition0] using hall
-
 def pathIntegrand
     (g g_bg : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {δ : ℝ}
@@ -1966,9 +1836,9 @@ private theorem oldRicci_joint
         (0 : SmoothCcTensor g 0 2)) δ) :
     JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
       (oldRicci (I := I) (M := M) g T hδ hδZ) := by
-  have hh := half_joint (I := I) (M := M) g T hδ hδZ
+  have hh := Internal.ricciHalf_joint (I := I) (M := M) g T hδ hδZ
   have hscaled := JointlySmoothCcTensorFamily.smul g (-2 : ℝ) hh
-  have hdecomposition := low_order_decomposition_joint_continuous (I := I) (M := M)
+  have hdecomposition := Internal.ricciDecomposition0_joint (I := I) (M := M)
     g T hδ hδZ
   have hsum := JointlySmoothCcTensorFamily.add g hscaled hdecomposition
   change JointlySmoothCcTensorFamily g 2 2 (metricPerturbationPathDomain δ δ)
@@ -2589,6 +2459,57 @@ theorem lowData_split
   simp only [lowerScaleActionCoefficients, LowerScaleActionCoefficients.firstOrderAction,
     LowerScaleActionCoefficients.secondOrderAction, operatorFieldApplication_add_left, operatorFieldApplication_sub_left]
   abel
+
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+/-- The sharp-flat composition inserts the metric comparison endomorphism at slot zero. -/
+protected theorem Internal.sharpFlatEndoCc_eq_slotInsertEndoCc
+    (g g₁ : SmoothRiemannianMetric I M) :
+    sharpFlatEndoCc (I := I) g g₁ =
+      slotInsertEndoCc (I := I) (M := M) g 0
+        (metricComparisonEndomorphismField (I := I) (M := M) g g₁) := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  apply tensorRSSpace_ext 1 1 x
+  intro om
+  apply cotangentToDualLinear_injective (I := I) (x := x)
+  apply LinearMap.ext
+  intro w
+  rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
+  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+        (slotInsertEndoCc (I := I) (M := M) g 0
+          (metricComparisonEndomorphismField (I := I) (M := M) g g₁)).toSection x) om =
+      slotInsertEndomorphism (I := I) (M := M) 1 0 x
+        (metricComparisonEndomorphism (I := I) g g₁ x) om from rfl]
+  rw [cotangent_slot_apply (I := I) (M := M) x
+    (metricComparisonEndomorphism (I := I) g g₁ x) om w]
+  rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
+        (sharpFlatEndoCc (I := I) g g₁).toSection x) om =
+      g0FlatCLM (I := I) g x (inverseMetricSharpFib (I := I) g₁ x om) from rfl]
+  rw [cotangentToDual_g0FlatCLM]
+  rw [show cotangentToDual (I := I) om
+      (metricComparisonEndomorphism (I := I) g g₁ x w) =
+      g₁.inner x (inverseMetricSharpFib (I := I) g₁ x om)
+        (metricComparisonEndomorphism (I := I) g g₁ x w) from by
+    rw [← cotangentToDualLinear_apply]
+    exact (inverseMetricSharpFib_inner (I := I) g₁ x om
+      (metricComparisonEndomorphism (I := I) g g₁ x w)).symm]
+  rw [show metricComparisonEndomorphism (I := I) g g₁ x w =
+      inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g x w) from by
+    rw [metricComparisonEndomorphism_apply]]
+  rw [g₁.symm x (inverseMetricSharpFib (I := I) g₁ x om)
+    (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g x w))]
+  rw [inverseMetricSharpFib_inner (I := I) g₁ x
+    (g0FlatCLM (I := I) g x w) (inverseMetricSharpFib (I := I) g₁ x om)]
+  rw [cotangentToDualLinear_apply, cotangentToDual_g0FlatCLM]
+  rw [g.symm x w (inverseMetricSharpFib (I := I) g₁ x om)]
 
 end IntrinsicSpectral
 end RicciFlow

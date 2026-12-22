@@ -19,7 +19,7 @@ open scoped ContDiff
 
 def unitForceName {V : ℝ → Plane → Plane}
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (components V))
-    (C L : ℕ) (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) : ℕ → RationalVector :=
+    (C L : ℕ) (α : List (Fin 4)) (b : ℕ → RationalSpaceTime) : ℕ → RationalVector3 :=
   fun n => evaluateUnitForce hV o C L α b (ClockedExpr.dyadic n) (ClockedExpr.dyadic_pos n)
 
 theorem unitForceName_spec {V : ℝ → Plane → Plane}
@@ -63,7 +63,7 @@ theorem viscosityBalls_converges {V : ℝ → Plane → Plane} {ν : ℝ} {y : S
 def evaluateViscosityForce {V : ℝ → Plane → Plane} {ν : ℝ} {y : SpaceTime}
     (hV : ContDiff ℝ ∞ (Function.uncurry V)) (o : PlanarJetOracle (components V))
     (C L : ℕ) (α : List (Fin 4)) (a : ℕ → ℚ) (b : ℕ → RationalSpaceTime)
-    (ha : IsFastRealName a ν) (hb : IsFastName b y) (ε : ℚ) (hε : 0 < ε) : RationalVector :=
+    (ha : IsFastRealName a ν) (hb : IsFastName b y) (ε : ℚ) (hε : 0 < ε) : RationalVector3 :=
   evaluateVectorBalls (viscosityBalls hV o C L α a b ha hb) ε
     (vectorBallReady_exists (viscosityBalls_converges hV o C L α a b ha hb) hε)
 

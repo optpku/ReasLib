@@ -120,7 +120,7 @@ set_option maxHeartbeats 16000000 in
 reconstructed lower matrix equals the exact candidate matrix used in the LDL recurrence. -/
 theorem lowerMatrix_eq_candidate : lowerMatrix caseFour .upper = Pilot.candidateK := by
   have hMu (b : Block) (a d : Option (Fin 8)) :
-      reconstructMu caseFour b a d = Pilot.literalMu b a d :=
+      reconstructMu caseFour b a d = RationalCertificates.CaseFour.InterpolationWeights.literalMu b a d :=
     caseFour_reconstructMu_eq_literal b a d
   ext i j
   rw [lowerMatrix_factored, storage_eq]

@@ -66,7 +66,7 @@ abbrev linearMap (problem : SimplexSaddlePointProblem n m) :
     EuclideanSpace ℝ (Fin (n : ℕ)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (m : ℕ)) :=
   problem.matrix.toEuclideanLin
 
-/-- The Euclidean-coordinate preimage of `stdSimplex ℝ ι` is compact. -/
+/-- The Euclidean-coordinate preimage of `standardSimplex ℝ ι` is compact. -/
 private theorem euclideanPreimageStdSimplexIsCompact
     (ι : Type*) [Fintype ι] :
     IsCompact ((EuclideanSpace.equiv ι ℝ) ⁻¹' standardSimplex ℝ ι) := by
@@ -74,7 +74,7 @@ private theorem euclideanPreimageStdSimplexIsCompact
   simpa using
     (EuclideanSpace.equiv ι ℝ).toHomeomorph.isCompact_preimage.2 (isCompact_standardSimplex ℝ ι)
 
-/-- The Euclidean-coordinate preimage of `stdSimplex ℝ ι` is closed. -/
+/-- The Euclidean-coordinate preimage of `standardSimplex ℝ ι` is closed. -/
 private theorem euclideanPreimageStdSimplexIsClosed
     (ι : Type*) [Fintype ι] :
     IsClosed ((EuclideanSpace.equiv ι ℝ) ⁻¹' standardSimplex ℝ ι) := by
@@ -82,7 +82,7 @@ private theorem euclideanPreimageStdSimplexIsClosed
   simpa using
     (EuclideanSpace.equiv ι ℝ).toHomeomorph.isClosed_preimage.2 (isClosed_standardSimplex ℝ ι)
 
-/-- The Euclidean-coordinate preimage of `stdSimplex ℝ ι` is convex. -/
+/-- The Euclidean-coordinate preimage of `standardSimplex ℝ ι` is convex. -/
 private theorem euclideanPreimageStdSimplexConvex
     (ι : Type*) [Fintype ι] :
     Convex ℝ ((EuclideanSpace.equiv ι ℝ) ⁻¹' standardSimplex ℝ ι) := by

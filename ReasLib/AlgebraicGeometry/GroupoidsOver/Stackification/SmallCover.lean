@@ -41,10 +41,10 @@ local instance : MorphismProperty.IsMultiplicative
     ((@Flat ⊓ @LocallyOfFinitePresentation) : MorphismProperty Scheme.{u}) where
   id_mem X := ⟨inferInstance, inferInstance⟩
   comp_mem f g hf hg := by
-    letI := hf.1
-    letI := hf.2
-    letI := hg.1
-    letI := hg.2
+    let := hf.1
+    let := hf.2
+    let := hg.1
+    let := hg.2
     exact ⟨inferInstance, inferInstance⟩
 
 /-- The native small covering family refining the base scheme sieve. -/

@@ -65,8 +65,8 @@ theorem finite_iff (M : Type w) [AddCommMonoid M] [Module (R × S) M] :
       ⟨Function.injective_id, Function.surjective_id⟩
   constructor
   · intro hM
-    letI : Module.Finite (R × S) M := hM
-    letI : Module.Finite (R × S) (L × Q) :=
+    let : Module.Finite (R × S) M := hM
+    let : Module.Finite (R × S) (L × Q) :=
       Module.Finite.equiv (factorLinearEquiv R S M)
     have hL : Module.Finite (R × S) L :=
       Module.Finite.of_surjective (LinearMap.fst (R × S) L Q)
@@ -76,9 +76,9 @@ theorem finite_iff (M : Type w) [AddCommMonoid M] [Module (R × S) M] :
         (LinearMap.snd_surjective (R := R × S) (M := L) (M₂ := Q))
     exact ⟨hleft.mp hL, hright.mp hQ⟩
   · rintro ⟨hL, hQ⟩
-    letI : Module.Finite (R × S) L := hleft.mpr hL
-    letI : Module.Finite (R × S) Q := hright.mpr hQ
-    letI : Module.Finite (R × S) (L × Q) := inferInstance
+    let : Module.Finite (R × S) L := hleft.mpr hL
+    let : Module.Finite (R × S) Q := hright.mpr hQ
+    let : Module.Finite (R × S) (L × Q) := inferInstance
     exact Module.Finite.equiv (factorLinearEquiv R S M).symm
 
 end Module.Product

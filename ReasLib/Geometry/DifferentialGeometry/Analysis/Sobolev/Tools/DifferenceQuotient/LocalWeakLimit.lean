@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakLimit
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
@@ -11,7 +12,6 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
 import Mathlib.Analysis.Normed.Operator.Extend
 import Mathlib.MeasureTheory.Function.L2Space
-
 
 noncomputable section
 
@@ -547,38 +547,6 @@ omit [NeZero d] in
         ∂(volume : Measure E) := rfl
 
 omit [NeZero d] in
-private lemma diffQuot_eq_zero_of_notMem_cthickening_local
-    {φ : E → ℝ} (_hφ_support : HasCompactSupport φ)
-    (k : Fin d) {h₀ : ℝ} (_hh₀ : 0 ≤ h₀) {h : ℝ} (hh_bd : |h| ≤ h₀) :
-    ∀ x : E, x ∉ Metric.cthickening h₀ (tsupport φ) →
-      diffQuot k h φ x = 0 := by
-  intro x hx
-  have hxnot : x ∉ tsupport φ := fun h => hx (Metric.self_subset_cthickening _ h)
-  have hφx : φ x = 0 := image_eq_zero_of_notMem_tsupport hxnot
-  have hxhe : x + h • EuclideanSpace.single k 1 ∉ tsupport φ := by
-    intro hin
-    apply hx
-    have hnorm :
-        dist x (x + h • EuclideanSpace.single k 1) = |h| := by
-      rw [dist_eq_norm]
-      have heq : x - (x + h • EuclideanSpace.single k 1) =
-          -(h • EuclideanSpace.single k 1) := by abel
-      rw [heq, norm_neg, norm_smul]
-      rw [show ‖(EuclideanSpace.single k (1 : ℝ) : E)‖ = 1 by simp]
-      rw [Real.norm_eq_abs, mul_one]
-    have h_dist_le : dist x (x + h • EuclideanSpace.single k 1) ≤ h₀ := by
-      rw [hnorm]; exact hh_bd
-    exact Metric.mem_cthickening_of_dist_le x
-      (x + h • EuclideanSpace.single k 1) h₀ (tsupport φ) hin h_dist_le
-  have hφxhe : φ (x + h • EuclideanSpace.single k 1) = 0 :=
-    image_eq_zero_of_notMem_tsupport hxhe
-  by_cases hh : h = 0
-  · rw [hh]; simp [diffQuot]
-  · rw [diffQuot_apply_of_ne (d := d) k hh φ x]
-    rw [hφx, hφxhe]
-    simp
-
-omit [NeZero d] in
 private lemma tendsto_integral_w_diffQuot_phi_local
     {Ω : Set E} {w : E → ℝ}
     (hw_l2 : MemLp w 2 ((volume : Measure E).restrict Ω))
@@ -686,7 +654,7 @@ private lemma tendsto_integral_w_diffQuot_phi_local
       linarith
     · have h_neg_h_bd : |-(hₙ n)| ≤ h₀ := by rw [abs_neg]; exact hn
       have hdq_zero : diffQuot k (-(hₙ n)) φ x = 0 :=
-        diffQuot_eq_zero_of_notMem_cthickening_local (d := d) hφ_support k hh₀_nn
+        Internal.diffQuot_eq_zero_of_notMem_cthickening (d := d) hφ_support k hh₀_nn
           h_neg_h_bd x hx
       rw [hdq_zero, mul_zero, norm_zero]
       simp [bound, Set.indicator_of_notMem hx]
@@ -729,49 +697,11 @@ private lemma tendsto_integral_w_diffQuot_phi_local
     h_pointwise_bound h_bound_int h_pointwise_convergence
 
 omit [NeZero d] in
-private lemma abs_integral_mul_le_eLpNorm_two_local
-    {μ : Measure E} {f g : E → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
-    ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ eLpNorm f 2 μ * eLpNorm g 2 μ := by
-  have h_abs_le_lintegral :
-      ENNReal.ofReal |∫ x, f x * g x ∂μ| ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := by
-    rw [← Real.norm_eq_abs]
-    have hint : ‖∫ x, f x * g x ∂μ‖ₑ ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ :=
-      enorm_integral_le_lintegral_enorm _
-    have hofreal : ENNReal.ofReal ‖∫ x, f x * g x ∂μ‖ = ‖∫ x, f x * g x ∂μ‖ₑ :=
-      ofReal_norm _
-    rw [hofreal]; exact hint
-  have h_lintegral_eq :
-      ∫⁻ x, ‖f x * g x‖ₑ ∂μ = eLpNorm (fun x => g x * f x) 1 μ := by
-    rw [eLpNorm_one_eq_lintegral_enorm
-      (show AEStronglyMeasurable (fun x => g x * f x) μ from
-        hg.aestronglyMeasurable.mul hf.aestronglyMeasurable)]
-    refine lintegral_congr (fun x => ?_)
-    simp [enorm_mul, mul_comm]
-  have : ENNReal.HolderTriple (2 : ℝ≥0∞) (2 : ℝ≥0∞) 1 := by
-    constructor
-    rw [show (1 : ℝ≥0∞)⁻¹ = 1 from inv_one]
-    rw [ENNReal.inv_two_add_inv_two]
-  have h_smul_bound :
-      eLpNorm (fun x => g x * f x) 1 μ ≤ eLpNorm g 2 μ * eLpNorm f 2 μ := by
-    have h_mul_eq :
-        (fun x => g x * f x) = (g : E → ℝ) • (f : E → ℝ) := by
-      funext x; simp [smul_eq_mul]
-    rw [h_mul_eq]
-    have : ENNReal.HolderTriple (2 : ℝ≥0∞) (2 : ℝ≥0∞) 1 := inferInstance
-    exact eLpNorm_smul_le_mul_eLpNorm hg.aestronglyMeasurable hf.aestronglyMeasurable
-  calc
-    ENNReal.ofReal |∫ x, f x * g x ∂μ|
-        ≤ ∫⁻ x, ‖f x * g x‖ₑ ∂μ := h_abs_le_lintegral
-    _ = eLpNorm (fun x => g x * f x) 1 μ := h_lintegral_eq
-    _ ≤ eLpNorm g 2 μ * eLpNorm f 2 μ := h_smul_bound
-    _ = eLpNorm f 2 μ * eLpNorm g 2 μ := mul_comm _ _
-
-omit [NeZero d] in
 private lemma abs_integral_mul_le_norm_lp_mul_norm_lp_local
     {μ : Measure E} {f g : E → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     |∫ x, f x * g x ∂μ| ≤
       (eLpNorm f 2 μ).toReal * (eLpNorm g 2 μ).toReal := by
-  have h_ennreal := abs_integral_mul_le_eLpNorm_two_local (μ := μ) hf hg
+  have h_ennreal := Internal.abs_integral_mul_le_eLpNorm_two (μ := μ) hf hg
   have h_finite_f : eLpNorm f 2 μ ≠ ∞ := hf.eLpNorm_lt_top.ne
   have h_finite_g : eLpNorm g 2 μ ≠ ∞ := hg.eLpNorm_lt_top.ne
   have h_finite : eLpNorm f 2 μ * eLpNorm g 2 μ ≠ ∞ :=

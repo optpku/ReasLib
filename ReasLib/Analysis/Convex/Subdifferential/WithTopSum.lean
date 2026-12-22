@@ -242,6 +242,7 @@ private lemma mem_weighted_originModel_sum_of_mem_subdifferential
     exact hu₂_scaled
   exact Set.mem_add.2 ⟨u₁, hu₁_mem, u₂, hu₂_mem, hsum⟩
 
+omit [CompleteSpace V] in
 /-- In the doubly-zero branch, the weighted sum has
 singleton zero subdifferential at every interior domain point. -/
 private lemma subdifferential_weightedAdd_zero_zero_eq_singleton_zero
@@ -256,6 +257,7 @@ private lemma subdifferential_weightedAdd_zero_zero_eq_singleton_zero
   simpa [interior_dom_weightedAdd] using
     constrainedSubdifferential_zero_eq_singleton (dom f₁ ∩ dom f₂) hxInter
 
+omit [CompleteSpace V] in
 /-- In the zero-left positive-right branch, the subdifferential is the constrained subdifferential of the surviving scaled summand. -/
 private lemma subdifferential_weightedAdd_zero_left_eq_constrained
     (f₁ f₂ : V → WithTop ℝ)
@@ -265,6 +267,7 @@ private lemma subdifferential_weightedAdd_zero_left_eq_constrained
   rw [weightedAdd_zero_left f₁ f₂ hα₂,
     subdifferential_topExtension_eq_constrainedSubdifferential]
 
+omit [CompleteSpace V] in
 /-- In the positive-left zero-right branch, the subdifferential is the constrained subdifferential of the surviving scaled summand. -/
 private lemma subdifferential_weightedAdd_zero_right_eq_constrained
     (f₁ f₂ : V → WithTop ℝ)

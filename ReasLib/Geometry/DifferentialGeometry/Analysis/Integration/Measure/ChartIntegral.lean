@@ -23,7 +23,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-@[deprecated_arg hf _hf (since := "2026-12-15")]
 theorem integral_riemannianVolumeMeasure_eq_chartLocalMeasure_of_tsupport_subset
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
     [T2Space M] [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M) (alpha : M)

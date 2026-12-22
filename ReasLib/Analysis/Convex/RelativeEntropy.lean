@@ -163,7 +163,7 @@ noncomputable def relativeEntropyHull (N : ℕ) :
   fun p ↦
     let x := p.1
     let y := p.2
-    if negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ then
+    if Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ then
       ∑ i ∈ positiveScaleIndices x ∩ positiveScaleIndices y,
         (((x i) * Real.log (x i / y i) : ℝ) : EReal)
     else
@@ -173,7 +173,7 @@ noncomputable def relativeEntropyHull (N : ℕ) :
 there are no negative scales or exceptional indices, and `+∞` otherwise. -/
 @[simp] theorem relativeEntropyHull_apply (N : ℕ) (x y : Fin N → ℝ) :
     relativeEntropyHull N (x, y) =
-      if negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ then
+      if Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ then
         ∑ i ∈ positiveScaleIndices x ∩ positiveScaleIndices y,
           (((x i) * Real.log (x i / y i) : ℝ) : EReal)
       else
@@ -229,8 +229,6 @@ private lemma mem_epigraph_closed_relative_entropy_generator_iff {t r : ℝ} :
     (t, r) ∈ _root_.realEpigraph (fun s : ℝ ↦ (closed_relative_entropy_generator s : EReal)) ↔
       0 ≤ t ∧ t * Real.log t ≤ r := by
   rw [_root_.mem_realEpigraph]
-  change (closed_relative_entropy_generator t : EReal) ≤ (r : EReal) ↔
-    0 ≤ t ∧ t * Real.log t ≤ r
   by_cases ht : 0 ≤ t
   · rw [closed_relative_entropy_generator_apply_of_nonneg ht,
       EReal.coe_le_coe_iff, and_iff_right ht]
@@ -284,7 +282,7 @@ private theorem closed_relative_entropy_generator_div_norm_eventually_ge_log_nor
     rw [hnorm_eq, closed_relative_entropy_generator_apply_of_pos ht_pos, ← EReal.coe_div]
     have hquot : (t * Real.log t) / t = Real.log t := by
       field_simp [ht_pos.ne']
-    simpa [hnorm_eq, hquot]
+    simp [hquot]
 
 /-- The explicit branch formula is a pointwise minorant of the original
 Kullback-Leibler divergence. -/
@@ -294,11 +292,11 @@ private theorem relativeEntropyHull_le_relativeEntropy (N : ℕ) :
   by_cases hpos : (∀ i, 0 < x i) ∧ (∀ i, 0 < y i)
   · obtain ⟨hx, hy⟩ := hpos
     have hbranch :
-        negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ := by
+        Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ := by
       -- In the strictly positive regime, neither the negative-index set nor the exceptional set
       -- contributes any coordinates.
       ext i
-      simp [negativeScaleIndices, relativeEntropyExceptionalIndices, hy i, (hx i).ne', (hy i).ne',
+      simp [Finset.negativeIndices, relativeEntropyExceptionalIndices, hy i, (hx i).ne', (hy i).ne',
         not_lt.mpr (hy i).le, not_lt.mpr (le_of_lt (hx i))]
     have hpositive_univ : positiveScaleIndices x ∩ positiveScaleIndices y = Finset.univ := by
       -- Every coordinate belongs to both positive-index sets in this branch.
@@ -439,16 +437,16 @@ theorem coordinatePhiDivergence_entropy_eq_hull
     closed_relative_entropy_generator closed_relative_entropy_generator_mem_gammaZero
     closed_relative_entropy_generator_supercoercive x y]
   by_cases hbranch :
-      negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
+      Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
   · -- When the exceptional union is empty, the reduced formula is finite and only the common
     -- positive coordinates contribute.
-    have hneg_empty : negativeScaleIndices y = ∅ := by
+    have hneg_empty : Finset.negativeIndices y = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.2
       intro i hi
-      have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+      have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
         Finset.mem_union.mpr (Or.inl hi)
       rw [hbranch] at this
-      simpa using this
+      simp at this
     have hzero_branch :
         ∀ i ∈ zeroScaleIndices y, x i = 0 := by
       intro i hi
@@ -458,10 +456,10 @@ theorem coordinatePhiDivergence_entropy_eq_hull
           simpa [zeroScaleIndices] using hi
         have hi' : i ∈ relativeEntropyExceptionalIndices x y := by
           simp [relativeEntropyExceptionalIndices, hy0, hxi]
-        have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+        have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
           Finset.mem_union.mpr (Or.inr hi')
         rw [hbranch] at this
-        simpa using this
+        simp at this
     rw [ite_eq_left ⟨hneg_empty, hzero_branch⟩, relativeEntropyHull_apply,
       ite_eq_left hbranch]
     have hsum_terms :
@@ -483,14 +481,14 @@ theorem coordinatePhiDivergence_entropy_eq_hull
           by_contra hx_neg
           have hxi_neg : x i < 0 := lt_of_not_ge hx_neg
           have hi' : i ∈ relativeEntropyExceptionalIndices x y := by
-            simp [relativeEntropyExceptionalIndices, hxi_neg, hyi, hxi_neg.ne']
-          have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+            simp [relativeEntropyExceptionalIndices, hxi_neg, hyi]
+          have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
             Finset.mem_union.mpr (Or.inr hi')
           rw [hbranch] at this
-          simpa using this
+          simp at this
         have hx_zero : x i = 0 := le_antisymm (le_of_not_gt hxi) hx_nonneg
         rw [hx_zero, zero_div, closed_relative_entropy_generator_apply_zero]
-        simp [hxi]
+        simp
     calc
       ∑ i ∈ positiveScaleIndices y,
           (y i : EReal) * (closed_relative_entropy_generator (x i / y i) : EReal)
@@ -506,10 +504,9 @@ theorem coordinatePhiDivergence_entropy_eq_hull
             (((x i) * Real.log (x i / y i) : ℝ) : EReal) := by
             congr 1
             ext i
-            simp [positiveScaleIndices, and_comm,
-              and_left_comm, and_assoc]
+            simp [positiveScaleIndices, and_comm]
   · by_cases hreduced :
-      negativeScaleIndices y = ∅ ∧
+      Finset.negativeIndices y = ∅ ∧
         ∀ i ∈ zeroScaleIndices y, x i = 0
     · -- If the reduced branch is still active, the only possible obstruction is a positive
       -- coordinate with `x i < 0`, which forces one summand to be `+∞`.
@@ -517,17 +514,17 @@ theorem coordinatePhiDivergence_entropy_eq_hull
       have hex :
           ∃ i, x i < 0 ∧ 0 < y i := by
         have hunion_nonempty :
-            (negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y).Nonempty :=
+            (Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y).Nonempty :=
           Finset.nonempty_iff_ne_empty.mpr hbranch
         rcases hunion_nonempty.exists_mem with ⟨i, hi⟩
         rcases Finset.mem_union.mp hi with hi_neg | hi_exc
-        · simpa [hreduced.1] using hi_neg
+        · simp [hreduced.1] at hi_neg
         · have hi_cases :
               (x i ≠ 0 ∧ y i = 0) ∨ (x i < 0 ∧ 0 < y i) := by
             simpa [relativeEntropyExceptionalIndices] using hi_exc
           rcases hi_cases with hzero | hposneg
           · have hi_zero : i ∈ zeroScaleIndices y := by
-              simpa [zeroScaleIndices, hzero.2]
+              simp [zeroScaleIndices, hzero.2]
             -- The zero-coordinate obstruction is excluded by the reduced branch hypothesis.
             exact False.elim (hzero.1 (hreduced.2 i hi_zero))
           · exact ⟨i, hposneg.1, hposneg.2⟩
@@ -546,7 +543,7 @@ theorem coordinatePhiDivergence_entropy_eq_hull
       have hyj : 0 < y j := by simpa [positiveScaleIndices] using hj
       exact scaled_closed_relative_entropy_generator_ne_bot hyj
     · -- Failure of the reduced branch conditions forces both formulas to be `+∞`.
-      simpa [relativeEntropyHull_apply, hbranch, hreduced]
+      simp [relativeEntropyHull_apply, hbranch, hreduced]
 
 /-- The explicit lower semicontinuous hull never takes the value
 `-∞`. -/
@@ -555,7 +552,7 @@ private theorem relativeEntropyHull_ne_bot (N : ℕ)
     relativeEntropyHull N p ≠ ⊥ := by
   rcases p with ⟨x, y⟩
   rw [relativeEntropyHull_apply]
-  by_cases hbranch : negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
+  by_cases hbranch : Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
   · rw [ite_eq_left hbranch]
     exact
       EReal.finset_sum_ne_bot (positiveScaleIndices x ∩ positiveScaleIndices y)
@@ -569,42 +566,42 @@ scales. -/
 private theorem relativeEntropyHull_finite_branch_conditions
     {N : ℕ} {x y : Fin N → ℝ} {ξ : ℝ}
     (hξ : relativeEntropyHull N (x, y) ≤ (ξ : EReal)) :
-    negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ ∧
+    Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ ∧
       (∀ i, 0 ≤ y i) ∧
       (∀ i, y i = 0 → x i = 0) ∧
       (∀ i, 0 < y i → 0 ≤ x i) := by
-  have hbranch : negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ := by
+  have hbranch : Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅ := by
     rw [relativeEntropyHull_apply] at hξ
-    by_cases hcase : negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
+    by_cases hcase : Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y = ∅
     · exact hcase
     · simp [hcase] at hξ
   refine ⟨hbranch, ?_, ?_, ?_⟩
   · intro i
     by_contra hy_neg
     have hy_neg' : y i < 0 := lt_of_not_ge hy_neg
-    have hi : i ∈ negativeScaleIndices y := by
-      simp [negativeScaleIndices, hy_neg']
-    have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+    have hi : i ∈ Finset.negativeIndices y := by
+      simp [Finset.negativeIndices, hy_neg']
+    have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
       Finset.mem_union.mpr (Or.inl hi)
     rw [hbranch] at this
-    simpa using this
+    simp at this
   · intro i hy0
     by_contra hx0
     have hi : i ∈ relativeEntropyExceptionalIndices x y := by
       simp [relativeEntropyExceptionalIndices, hy0, hx0]
-    have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+    have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
       Finset.mem_union.mpr (Or.inr hi)
     rw [hbranch] at this
-    simpa using this
+    simp at this
   · intro i hy_pos
     by_contra hx_nonneg
     have hx_neg : x i < 0 := lt_of_not_ge hx_nonneg
     have hi : i ∈ relativeEntropyExceptionalIndices x y := by
-      simp [relativeEntropyExceptionalIndices, hx_neg, hy_pos, hx_neg.ne']
-    have : i ∈ negativeScaleIndices y ∪ relativeEntropyExceptionalIndices x y :=
+      simp [relativeEntropyExceptionalIndices, hx_neg, hy_pos]
+    have : i ∈ Finset.negativeIndices y ∪ relativeEntropyExceptionalIndices x y :=
       Finset.mem_union.mpr (Or.inr hi)
     rw [hbranch] at this
-    simpa using this
+    simp at this
 
 /-- When the denominator stays positive, the regularized scalar entropy
 term converges to the finite branch value. -/
@@ -735,14 +732,14 @@ private theorem regularized_kullbackLeibler_sum_tendsto
             · simp [hxi]
             · have hxi_zero : x i = 0 := by
                 exact le_antisymm (le_of_not_gt hxi) (hx_nonneg i hyi)
-              simp [term, hxi, hxi_zero]
+              simp [term, hxi_zero]
       _ = Finset.sum ((positiveScaleIndices y).filter (fun i ↦ 0 < x i)) term := by
             rw [Finset.sum_filter]
       _ = Finset.sum (positiveScaleIndices x ∩ positiveScaleIndices y) term := by
             have hfilter_eq :
                 (positiveScaleIndices y).filter (fun i ↦ 0 < x i) = positiveScaleIndices x ∩ positiveScaleIndices y := by
               ext i
-              simp [positiveScaleIndices, and_comm, and_left_comm, and_assoc]
+              simp [positiveScaleIndices, and_comm]
             rw [hfilter_eq]
   rw [htarget] at hsum_piecewise
   simpa [term] using hsum_piecewise
@@ -776,7 +773,7 @@ theorem mem_closure_relativeEntropy_epigraph
     by_cases hyi : 0 < y i
     · exact hx_nonneg i hyi
     · have hyi_zero : y i = 0 := le_antisymm (le_of_not_gt hyi) (hy_nonneg i)
-      simpa [hxy_zero i hyi_zero] using (show (0 : ℝ) ≤ 0 by norm_num)
+      simp [hxy_zero i hyi_zero]
   let xeps : ℝ → Fin N → ℝ := fun eps i ↦ x i + eps ^ 2
   let yeps : ℝ → Fin N → ℝ := fun eps i ↦ y i + eps
   let KLeps : ℝ → ℝ := fun eps ↦

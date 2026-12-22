@@ -33,7 +33,7 @@ lemma natAffineFamilyOfFiniteCover {X : Scheme.{u}} {U : X.Opens} (s : Set X.Ope
     simpa using hcover
   ·
     -- Local instance justification (proof-local temporary data): the proof-derived `Fintype` is scoped only to reindex the finite cover via `Fintype.equivFin`.
-    letI : Fintype s := hs.fintype
+    let : Fintype s := hs.fintype
     have hsSubtypeNonempty : Nonempty s := by
       rcases Set.nonempty_iff_ne_empty.mpr hsEmpty with ⟨W, hW⟩
       exact ⟨⟨W, hW⟩⟩

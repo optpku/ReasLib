@@ -35,7 +35,7 @@ private theorem WindowedModelWitness.comparison_jet_zero_contDiffWithinAt
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
     (hy : y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+      W.model.basepoint (Real.invSqrt delta)) (v : Fin 2 → TangentSpace I3 y) :
     ContDiffWithinAt ℝ ∞ (fun r => W.comparison.jet 0 r y v)
       (Icc (-modelDepth delta) 0) s := by
   let a : ℝ := -modelDepth delta
@@ -125,7 +125,7 @@ theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
     (hy : y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+      W.model.basepoint (Real.invSqrt delta)) (v : Fin 2 → TangentSpace I3 y) :
     ContDiffWithinAt ℝ ∞ (fun r => W.comparison.jet q r y v)
       (Icc (-modelDepth delta) 0) s := by
   have hdepth : -modelDepth delta < 0 := neg_lt_zero.mpr (inv_pos.mpr W.eps_pos)
@@ -143,7 +143,7 @@ theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Ioc (-modelDepth delta) 0) (y : W.model.M)
     (hy : y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+      W.model.basepoint (Real.invSqrt delta)) (v : Fin 2 → TangentSpace I3 y) :
     HasDerivWithinAt (fun r => W.comparison.jet q r y v)
       (W.comparison.jet (q + 1) s y v) (Icc (-modelDepth delta) 0) s := by
   rw [W.comparison.jet_succ q s ⟨hs.1.le, hs.2⟩ y hy v]
@@ -158,7 +158,7 @@ theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet_unit
       parabolicTime t (S.scalar t x) s ∈ D.regular)
     (q : ℕ) {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 0) (y : W.model.M)
     (hy : y ∈ riemannianClosedBallOf (I := I3) (W.model.S.base.metric 0)
-      W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace I3 y) :
+      W.model.basepoint (Real.invSqrt delta)) (v : Fin 2 → TangentSpace I3 y) :
     HasDerivWithinAt (fun r => W.comparison.jet q r y v)
       (W.comparison.jet (q + 1) s y v) (Icc (-1 : ℝ) 0) s := by
   have hdepth : 1 < modelDepth delta := (one_lt_inv₀ W.eps_pos).mpr W.eps_lt_one

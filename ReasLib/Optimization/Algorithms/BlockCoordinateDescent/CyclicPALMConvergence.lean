@@ -58,32 +58,6 @@ private lemma coeRealBlockEnergy {ι : Type*} [Fintype ι] {E : ι → Type*}
   push_cast
   exact Finset.sum_congr rfl (fun i _ ↦ coeFiniteCost (hx i))
 
-/-- Proximal minimization of a proper cost yields
-a finite value and a global quadratic support. -/
-private lemma proxQuadraticSupport {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    {f : E → WithTop ℝ} {c : ℝ} {a u : E} (hf : WithTop.IsProper f)
-    (hu : u ∈ Moreau.prox f c a) :
-    f u < ⊤ ∧ ∀ v, f u + ↑(⟪c • (a - u), v - u⟫ - (c / 2) * ‖v - u‖ ^ 2 : ℝ) ≤ f v := by
-  have hmin := isMinOn_univ_iff.mp (Moreau.mem_prox_iff.mp hu)
-  refine ⟨Moreau.value_lt_top_of_mem_prox hf hu, fun v ↦ ?_⟩
-  -- The difference of the penalties is an affine term minus a squared distance.
-  have hsplit : v - a = (v - u) + (u - a) := (sub_add_sub_cancel v u a).symm
-  have hneg : u - a = -(a - u) := (neg_sub a u).symm
-  have hinner : ⟪v - u, u - a⟫ = -⟪a - u, v - u⟫ := by
-    rw [real_inner_comm (u - a) (v - u), hneg, inner_neg_left]
-  have hpenalty : (c / 2) * ‖u - a‖ ^ 2 - (c / 2) * ‖v - a‖ ^ 2 =
-      ⟪c • (a - u), v - u⟫ - (c / 2) * ‖v - u‖ ^ 2 := by
-    rw [hsplit, norm_add_sq_real, hinner, inner_smul_left, RCLike.conj_to_real]
-    ring
-  have hv := hmin v
-  simp only [Moreau.objective_apply] at hv
-  let penalty : ℝ := (c / 2) * ‖v - a‖ ^ 2
-  have hcancel : f v + (penalty : WithTop ℝ) + ((-penalty : ℝ) : WithTop ℝ) = f v := by
-    rw [add_assoc, ← WithTop.coe_add, add_neg_cancel, WithTop.coe_zero, add_zero]
-  have hbound := (add_le_add_left hv ((-penalty : ℝ) : WithTop ℝ)).trans_eq hcancel
-  rw [← hpenalty, sub_eq_add_neg, WithTop.coe_add, ← add_assoc]
-  exact hbound
-
 /-- A sum of differences at adjacent cuts equals the
 difference between the first and last cuts. -/
 private lemma sumAdjacentDrops {p : ℕ} (e : Fin (p + 1) → ℝ) :
@@ -387,7 +361,7 @@ private lemma sweepCoordinateSupport {old next : PiLp 2 (fun i ↦ EuclideanSpac
     rw [sub_right_comm, smul_sub, smul_smul, mul_inv_cancel₀ hc.ne', one_smul]
   dsimp only
   intro u
-  have hs := (proxQuadraticSupport (hProper i) hp).2 u
+  have hs := (Moreau.quadratic_support_of_mem_prox (hProper i) hp).2 u
   rw [hslope] at hs
   refine (add_le_add_right (WithTop.coe_le_coe.mpr ?_) _).trans hs
   exact sub_le_sub_left (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hC zero_le_two)

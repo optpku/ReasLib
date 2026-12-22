@@ -89,6 +89,15 @@ theorem mem_cutIndices_iff_exists_tube_mem_componentSet (C : ConnectedComponents
     rw [← hconst]
     exact hz₀'
 
+theorem cutIndices_nonempty_of_preconnectedSpace [PreconnectedSpace M.Carrier]
+    [Nonempty E.tubes.Index] (C : ConnectedComponents M.Carrier) :
+    E.cutIndices C ≠ ∅ := by
+  obtain ⟨a⟩ := ‹Nonempty E.tubes.Index›
+  refine Finset.nonempty_iff_ne_empty.mp ⟨a, ?_⟩
+  rw [E.mem_cutIndices_iff_exists_tube_mem_componentSet C a]
+  exact ⟨(sphereBasePoint, ⟨0, by norm_num⟩),
+    (ClosedOrientedManifold.componentSet_eq_univ_of_preconnectedSpace M C ▸ Set.mem_univ _)⟩
+
 theorem mk_coreBoundarySphere_eq (C : ConnectedComponents M.Carrier)
     (a : E.cutIndices C) (side : Bool)
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -220,6 +229,5 @@ theorem componentConnectedSumDecomposition_iff_localReconstruction_of_incidenceG
   omega
 
 end SphericalCutCapTransition
-
 
 end DifferentialGeometry.Topology

@@ -45,8 +45,8 @@ variable {X : FiberedCategoryOver.Groupoids.{u, v, max u v, v} C}
 theorem fiberHom_ext {T : C} {x y : X.p.Fiber T} {z : X.total}
     (α β : x ⟶ y) (φ : y.1 ⟶ z) (h : α.1 ≫ φ = β.1 ≫ φ) : α = β := by
   apply Functor.Fiber.hom_ext
-  letI : X.p.IsHomLift (𝟙 (X.p.obj y.1)) α.1 := y.2.symm ▸ α.2
-  letI : X.p.IsHomLift (𝟙 (X.p.obj y.1)) β.1 := y.2.symm ▸ β.2
+  let : X.p.IsHomLift (𝟙 (X.p.obj y.1)) α.1 := y.2.symm ▸ α.2
+  let : X.p.IsHomLift (𝟙 (X.p.obj y.1)) β.1 := y.2.symm ▸ β.2
   exact Functor.IsCartesian.ext X.p (X.p.map φ) φ α.1 β.1 h
 
 end PresheafKernelPair

@@ -130,7 +130,7 @@ theorem twoIsoReindex_sections_cancel {f f' : U ⟶ X} (t : f ≅ f')
         Iso.hom_inv_id_app_assoc])
   have hs := s.property ψ.op
   change (F.map (𝟙 P.apex).op) (s.val (Opposite.op P)) = _ at hs
-  simp only [op_id, Functor.map_id, ConcreteCategory.id_apply] at hs
+  simp only [op_id, Functor.map_id] at hs
   exact hs.symm
 
 end CategoryTheory.FiberedCategoryOver.Groupoids.Cech

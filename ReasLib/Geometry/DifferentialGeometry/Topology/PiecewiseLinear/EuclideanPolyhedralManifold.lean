@@ -10,6 +10,11 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
+/-- Classical equality on vertices of simplicial complexes in Euclidean three-space. -/
+@[implicit_reducible] noncomputable def euclideanThreeDecidableEq :
+    DecidableEq (EuclideanSpace ℝ (Fin 3)) :=
+  Classical.decEq _
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
 
 open Classical in

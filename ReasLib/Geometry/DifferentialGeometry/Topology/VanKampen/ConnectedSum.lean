@@ -233,7 +233,7 @@ theorem connectedSumLeftFactorHom_eq_inverseBallDeletion_then_inclusion
     (BN : SmoothEmbeddedClosedThreeCellWithCollar N)
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) (b : CellBoundary 3) :
     connectedSumLeftFactorHom BM BN glue b =
-      ((fundamentalGroupLeftToAmbient
+      ((fundamentalGroupToAmbient
           (connectedSumNeckLeft BM.boundaryMap BN.boundaryMap glue)
           (connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b)
           (connectedSumNeckMidpoint_mem_inter
@@ -278,7 +278,7 @@ theorem connectedSumRightFactorHom_eq_inverseBallDeletion_then_inclusion
     (BN : SmoothEmbeddedClosedThreeCellWithCollar N)
     (glue : CellBoundary 3 ≃ₜ CellBoundary 3) (b : CellBoundary 3) :
     connectedSumRightFactorHom BM BN glue b =
-      ((fundamentalGroupRightToAmbient
+      ((fundamentalGroupToAmbient
           (connectedSumNeckRight BM.boundaryMap BN.boundaryMap glue)
           (connectedSumNeckMidpoint BM.boundaryMap BN.boundaryMap glue b)
           (connectedSumNeckMidpoint_mem_inter

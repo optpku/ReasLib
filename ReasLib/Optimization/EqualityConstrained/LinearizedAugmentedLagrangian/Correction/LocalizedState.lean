@@ -52,7 +52,7 @@ variable {params : Parameters h x₀ multiplier₀}
 variable {Q B b : ℕ+} {confidence : ℝ}
 
 /-- The numerical state before the initial batch. -/
-@[expose] def initialPreBatchData : PreBatchData (n := n) (m := m) :=
+@[expose] def initialPreBatchData : PreBatchState (n := n) (m := m) :=
   preBatchDataOfComponents x₀ x₀ multiplier₀ 0
 
 /-- The initial numerical state satisfies every
@@ -131,7 +131,7 @@ theorem initialActivePreBatchState_rawEstimate
 batch stores the preceding raw estimate and the corrected run fields. -/
 @[expose] noncomputable def actualPreBatchData
     (run : StochasticRun h oracle P x₀ multiplier₀ params Q B b)
-    (k : ℕ) (omega : Ω) : PreBatchData (n := n) (m := m) :=
+    (k : ℕ) (omega : Ω) : PreBatchState (n := n) (m := m) :=
   preBatchDataOfComponents
     (run.point k omega) (run.point (k - 1) omega) (run.multiplier k omega)
     (if k = 0 then 0 else

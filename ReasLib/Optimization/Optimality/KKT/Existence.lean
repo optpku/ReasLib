@@ -72,7 +72,7 @@ private lemma exists_activeStationarity
         refine ConstraintQualification.linearizedFeasibleDirection_mem_posTangentCone c fStar hfStar hc hregular ?_
         intro i
         have hi_zero := hy_active_eq_zero i
-        exact le_of_eq (by simpa [hi_zero])
+        exact le_of_eq (by simp [hi_zero])
       have hderiv_zero :
           (fderiv ℝ J fStar) y = 0 :=
         hmin.hasFDerivWithinAt_eq_zero hJ.hasFDerivAt.hasFDerivWithinAt hy_tangent hnegy_tangent

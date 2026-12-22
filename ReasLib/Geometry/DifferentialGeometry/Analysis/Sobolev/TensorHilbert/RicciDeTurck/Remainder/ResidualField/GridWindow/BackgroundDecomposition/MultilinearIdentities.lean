@@ -93,27 +93,6 @@ def sharpGradKoszulKernelNegativeKoszulSwapPermutation : Equiv.Perm (Fin 6) :=
    fun i => (![2, 3, 4, 5, 1, 0] : Fin 6 → Fin 6) i,
    by decide, by decide⟩
 
-set_option backward.isDefEq.respectTransparency false in
-omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma metricCcTensor_unitModel_apply (g : SmoothRiemannianMetric I M) (x : M)
-    (m : Fin 2 → E) :
-    unitModel (I := I) (M := M) g₀ 2 (metricCcTensor (I := I) (M := M) g₀ g) x m =
-      g.inner x (m 0) (m 1) := by
-  have hbase : unitModel (I := I) (M := M) g₀ 2 (metricCcTensor (I := I) (M := M) g₀ g) x =
-      Tensor0SSpace.toModel (metricCcTensorFib (I := I) g x) := by
-    rw [unitModel]
-    change Tensor0SSpace.toModel
-        ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight
-          (metricCcTensorFib (I := I) g x)
-          (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => TangentSpace I x)
-            (1 : ℝ))) =
-      Tensor0SSpace.toModel (metricCcTensorFib (I := I) g x)
-    rw [ContinuousLinearMap.smulRight_apply, MixedSection.eval₀_apply,
-      ContinuousMultilinearMap.constOfIsEmpty_apply, one_smul]
-  rw [hbase]
-  rfl
-
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 lemma tensorBilinearPairing_expand_left (S : SmoothCcTensor g₀ 0 2) (x : M)

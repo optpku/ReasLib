@@ -20,6 +20,7 @@ public import ReasLib.RingTheory.Henselian.StrictHenselization
 public import ReasLib.RingTheory.LocalRing.ResidueField.Model
 public import ReasLib.RingTheory.Henselian.StrictHenselization.ResidueCoordinate
 public import ReasLib.RingTheory.LocalRing.ResidueField.MaximalIdeal
+import ReasLib.RingTheory.Henselian.Henselization.Comparison
 
 @[expose] public section
 
@@ -49,63 +50,6 @@ universe u v
 noncomputable section
 
 namespace IsStrictHenselizationOf.PointedEtale
-
-private theorem simpleRoot_eq_of_residue_eq
-    {T : Type*} [CommRing T] [IsLocalRing T]
-    (P : T[X]) {a b : T} (ha : P.eval a = 0) (hb : P.eval b = 0)
-    (hd : IsUnit (P.derivative.eval a)) (hr : residue T a = residue T b) : a = b := by
-  obtain ⟨Q, hQ⟩ := Polynomial.dvd_iff_isRoot.mpr ha
-  have hda : P.derivative.eval a = Q.eval a := by
-    rw [hQ]
-    simp
-  rw [hda] at hd
-  have hrQ : residue T (Q.eval b) = residue T (Q.eval a) := by
-    rw [← Polynomial.eval₂_at_apply, ← Polynomial.eval₂_at_apply, hr]
-  have hu : IsUnit (Q.eval b) := (residue_ne_zero_iff_isUnit _).mp
-    (hrQ ▸ (residue_ne_zero_iff_isUnit _).mpr hd)
-  have hz : (b - a) * Q.eval b = 0 := by
-    simpa [hQ] using hb
-  exact (sub_eq_zero.mp (hu.mul_left_eq_zero.mp hz)).symm
-
--- Use Mathlib instances to keep this proof independent of the deferred essentially-etale bridge.
-attribute [-instance] Algebra.EssEtale.of_etale in
-private theorem etaleHom_ext
-    {R A T : Type*} [CommRing R] [CommRing A] [CommRing T]
-    [Algebra R A] [Algebra R T] [IsLocalRing T] [Algebra.Etale R A]
-    (f g : A →ₐ[R] T) (h : ∀ a, residue T (f a) = residue T (g a)) : f = g := by
-  have hstd (P : StandardEtalePair R) (f g : P.Ring →ₐ[R] T)
-      (h : ∀ a, residue T (f a) = residue T (g a)) : f = g := by
-    apply P.hom_ext
-    let Q := P.map (algebraMap R T)
-    have hf : Q.HasMap (f P.X) := (P.hasMap_X.map f).map_algebraMap
-    have hg : Q.HasMap (g P.X) := (P.hasMap_X.map g).map_algebraMap
-    exact simpleRoot_eq_of_residue_eq Q.f
-      (by simpa [Polynomial.aeval_def] using hf.1)
-      (by simpa [Polynomial.aeval_def] using hg.1)
-      (by simpa [Polynomial.aeval_def] using hf.isUnit_derivative_f) (h P.X)
-  let q := RingHom.ker ((residue T).comp f.toRingHom)
-  haveI : q.IsPrime := RingHom.ker_isPrime _
-  obtain ⟨s, hs, hstds⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) q
-  letI : Algebra.IsStandardEtale R (Localization.Away s) := hstds
-  have hf : IsUnit (f s) := (residue_ne_zero_iff_isUnit _).mp hs
-  have hg : IsUnit (g s) := (residue_ne_zero_iff_isUnit _).mp (h s ▸ hs)
-  let fs : Localization.Away s →ₐ[R] T := IsLocalization.Away.liftAlgHom s hf (f := f)
-  let gs : Localization.Away s →ₐ[R] T := IsLocalization.Away.liftAlgHom s hg (f := g)
-  have hres : (residue T).comp fs.toRingHom = (residue T).comp gs.toRingHom := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers s)
-    ext a
-    simpa [fs, gs, IsLocalization.Away.liftAlgHom_apply, IsLocalization.Away.lift_eq] using h a
-  obtain ⟨P⟩ := Algebra.IsStandardEtale.nonempty_standardEtalePresentation
-    (R := R) (S := Localization.Away s)
-  have he : fs.comp P.equivRing.symm.toAlgHom = gs.comp P.equivRing.symm.toAlgHom :=
-    hstd P.P _ _ (fun a => DFunLike.congr_fun hres (P.equivRing.symm a))
-  have he' : fs = gs := by
-    apply AlgHom.ext
-    intro a
-    simpa using AlgHom.congr_fun he (P.equivRing a)
-  ext a
-  have hh := AlgHom.congr_fun he' (algebraMap A (Localization.Away s) a)
-  simpa [fs, gs, IsLocalization.Away.liftAlgHom_apply, IsLocalization.Away.lift_eq] using hh
 
 private theorem exists_standard_residue_lift
     {R T : Type*} [CommRing R] [CommRing T] [Algebra R T] [HenselianLocalRing T]
@@ -145,9 +89,9 @@ private theorem exists_etale_residue_lift
     (τ : A →ₐ[R] ResidueField T) :
     ∃ f : A →ₐ[R] T, ∀ a, residue T (f a) = τ a := by
   let q := RingHom.ker τ.toRingHom
-  haveI : q.IsPrime := RingHom.ker_isPrime _
+  have : q.IsPrime := RingHom.ker_isPrime _
   obtain ⟨s, hs, hstds⟩ := Algebra.IsEtaleAt.exists_isStandardEtale (R := R) q
-  letI : Algebra.IsStandardEtale R (Localization.Away s) := hstds
+  let : Algebra.IsStandardEtale R (Localization.Away s) := hstds
   let τs : Localization.Away s →ₐ[R] ResidueField T :=
     IsLocalization.Away.liftAlgHom s (isUnit_iff_ne_zero.mpr hs) (f := τ)
   obtain ⟨P⟩ := Algebra.IsStandardEtale.nonempty_standardEtalePresentation

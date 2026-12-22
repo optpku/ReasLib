@@ -3,6 +3,7 @@ Source: https://github.com/lsernau/grh-lean
 GRH compact, Copyright 2026 Anthropic, PBC. See LICENSES/GRH/NOTICE.
 -/
 
+import ReasLib.RingTheory.Ideal.QuotSpan
 import ReasLib.LinearAlgebra.Matrix.ValuationNormalForms
 import ReasLib.RingTheory.Length.Relative
 import ReasLib.RingTheory.FittingIdeal.RowIdeal
@@ -34,9 +35,6 @@ variable {O O' Γ n A : Type*} [CommRing O] [CommRing O'] [Fintype n] [Ring A] {
 
 /-- O is a discrete valuation ring (in particular a domain). -/
 class DVR O [CommRing O] extends IsDomain O, IsDiscreteValuationRing O
-
-/-- The quotient ring O/aO. -/
-abbrev QuotSpan (a : O) := O ⧸ span {a}
 
 /-- O is a discrete valuation ring of characteristic 0, finite and free over ℤ_ℓ, with finite
 quotients by nonzero ideals: the integer ring of a finite extension of ℚ_ℓ. -/

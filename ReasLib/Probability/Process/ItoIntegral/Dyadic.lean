@@ -40,7 +40,7 @@ with integrand given by the corresponding sample path of `H`. -/
 noncomputable def dyadicItoIntegralProcess (hM : IsContinuousLocalMartingale ℱ μ M)
     (H : NNReal → Ω → ℝ) : NNReal → Ω → ℝ :=
   fun T ω ↦
-    _root_.pathwiseItoIntegralAlong
+    ProbabilityTheory.PathwiseIto.pathwiseItoIntegralAlong
       (fun t : NNReal ↦ H t ω)
       (⟨fun t : NNReal ↦ M t ω, hM.continuous ω⟩ : ContinuousMap NNReal ℝ)
       TimePartition.dyadicPartitionSequence T
@@ -50,7 +50,7 @@ integral of `H · ω` against the continuous path `M · ω` along the dyadic par
 theorem dyadicItoIntegralProcess_apply (hM : IsContinuousLocalMartingale ℱ μ M)
     (H : NNReal → Ω → ℝ) (T : NNReal) (ω : Ω) :
     hM.dyadicItoIntegralProcess H T ω =
-      _root_.pathwiseItoIntegralAlong
+      ProbabilityTheory.PathwiseIto.pathwiseItoIntegralAlong
         (fun t : NNReal ↦ H t ω)
         (⟨fun t : NNReal ↦ M t ω, hM.continuous ω⟩ : ContinuousMap NNReal ℝ)
         TimePartition.dyadicPartitionSequence T := rfl

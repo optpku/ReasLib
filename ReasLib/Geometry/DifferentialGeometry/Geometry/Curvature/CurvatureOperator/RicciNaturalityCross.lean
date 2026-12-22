@@ -32,24 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 variable [T2Space M] [I.Boundaryless] [T2Space N] [J.Boundaryless]
 
-private theorem metricRm04StdAt_eq_inner_riemannOp
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (X Y Z W : TangentSpace I x) :
-    metricRm04StandardAt (I := I) g x X Y Z W =
-      g.inner x W (riemannOp (cov := LeviCivita (I := I) g) x X Y Z) := by
-  let _ : CompleteSpace E := FiniteDimensional.complete Real E
-  rw [metricRm04StandardAt_apply,
-    show metricRm04At (I := I) g x =
-        riemannCurvature04At g (metricCov (I := I) g) (metricCov_smooth (I := I) g) x
-      from rfl,
-    riemannCurvature04At_apply_const]
-  have : CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-    LeviCivita_isContMDiff g
-  rw [connectionRiemannCurvatureField_tangentConst_eq_riemannOp (metricCov (I := I) g)
-      (metricCov_smooth (I := I) g) x X Y Z,
-    show riemannOp (cov := metricCov (I := I) g) x X Y Z =
-        riemannOp (cov := LeviCivita (I := I) g) x X Y Z from rfl]
-
 theorem ricciTensor_pullbackCross
     (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
     (x : M) (v w : TangentSpace I x) :
@@ -117,12 +99,12 @@ theorem ricciTensor_pullbackCross
           (cov := LeviCivita (I := I)
             (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ))
           x (basis i) v w) (basis i),
-      ← metricRm04StdAt_eq_inner_riemannOp
+      ← CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
         (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Φ)
         x (basis i) v w (basis i),
       metricRm04Standard_pullbackCross
         (I := I) (J := J) g Φ x (basis i) v w (basis i),
-      metricRm04StdAt_eq_inner_riemannOp
+      CheegerGromovCompactness.metricRm04StandardAt_eq_inner_riemannOp
         (I := J) g (Φ x)
         (mfderiv I J (Φ : M → N) x (basis i))
         (mfderiv I J (Φ : M → N) x v)

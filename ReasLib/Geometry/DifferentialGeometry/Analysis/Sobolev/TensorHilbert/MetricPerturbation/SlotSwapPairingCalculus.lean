@@ -57,17 +57,6 @@ private lemma cons_cons_comp_swap01 {α : Type*} {t : ℕ} (a b : α) (m : Fin t
       rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]
       rfl
 
-private lemma comp_decomposeFin_symm_zero {α : Type*} {s : ℕ} (σ : Equiv.Perm (Fin s))
-    (w : Fin (s + 1) → α) :
-    (fun k : Fin (s + 1) => w ((Equiv.Perm.decomposeFin.symm (0, σ)) k)) =
-      Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j)) := by
-  funext k
-  refine Fin.cases ?_ (fun k' => ?_) k
-  · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
-    rfl
-  · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
-    rfl
-
 private lemma cons_cons_comp_decomposeFin_double {α : Type*} {t : ℕ}
     (tau : Equiv.Perm (Fin (t + 2))) (a b : α) (v : Fin (t + 2) → α) :
     (fun k : Fin (t + 4) =>
@@ -233,39 +222,6 @@ theorem homTensorRSFieldApply_swap_l2Inner_hop (g : SmoothRiemannianMetric I M) 
   rw [homTensorRSFieldApply_swap_norm_eq (I := I) (M := M) g t F hF A]
   rw [homTensorRSFieldApply_swap_norm_eq (I := I) (M := M) g t F hF B]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem unitModel_covGrad_of_unitModel_domDomCongr
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : Equiv.Perm (Fin s))
-    (S S' : SmoothCcTensor g 0 s)
-    (hSS' : ∀ y : M, unitModel (I := I) (M := M) g s S' y =
-      ContinuousMultilinearMap.domDomCongr σ (unitModel (I := I) (M := M) g s S y))
-    (y : M) :
-    unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s S') y =
-      ContinuousMultilinearMap.domDomCongr (Equiv.Perm.decomposeFin.symm (0, σ))
-        (unitModel (I := I) (M := M) g (s + 1) (covGrad (I := I) (M := M) g 0 s S) y) := by
-  classical
-  refine ContinuousMultilinearMap.ext (fun w => ?_)
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [unitModel, unitModel]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s S' y
-    (unitTensor (I := I) (M := M) y) w]
-  rw [comp_decomposeFin_symm_zero σ w]
-  rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s S y
-    (unitTensor (I := I) (M := M) y)
-    (Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j)))]
-  rw [show Matrix.vecTail (Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j))
-      : Fin (s + 1) → E) = (fun j : Fin s => Matrix.vecTail w (σ j)) from by
-    funext j; simp [Matrix.vecTail, Fin.cons_succ]]
-  rw [show (Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j))
-      : Fin (s + 1) → E) 0 = w 0 from rfl]
-  have h := tensorCovDerivAt_unit_toModel_domDomCongr_of_section (I := I) (M := M)
-    g s σ S S' hSS' y
-      ((tangentSpaceModelContinuousLinearEquiv (I := I) y).symm (w 0))
-  have happ := congrArg (fun T : ContinuousMultilinearMap ℝ
-    (fun _ : Fin s => TangentSpace I y) ℝ => T (Matrix.vecTail w)) h
-  exact happ
-
 omit [SigmaCompactSpace M] in
 theorem homTensorRSFieldApply_swap_rawConnLap_comm (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
@@ -297,7 +253,7 @@ theorem homTensorRSFieldApply_swap_rawConnLap_comm (g : SmoothRiemannianMetric I
       ContinuousMultilinearMap.domDomCongr tau1
         (unitModel (I := I) (M := M) g (t + 3)
           (covGrad (I := I) (M := M) g 0 (t + 2) U) y) :=
-    fun y => unitModel_covGrad_of_unitModel_domDomCongr (I := I) (M := M) g (t + 2) tau
+    fun y => Parabolic.TensorSpectral.unitModel_covGrad_domDomCongr (I := I) (M := M) g (t + 2) tau
       U (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U) h0 y
   have h2 : ∀ y : M, unitModel (I := I) (M := M) g (t + 4)
       (covGrad (I := I) (M := M) g 0 (t + 3)
@@ -307,7 +263,7 @@ theorem homTensorRSFieldApply_swap_rawConnLap_comm (g : SmoothRiemannianMetric I
         (unitModel (I := I) (M := M) g (t + 4)
           (covGrad (I := I) (M := M) g 0 (t + 3)
             (covGrad (I := I) (M := M) g 0 (t + 2) U)) y) :=
-    fun y => unitModel_covGrad_of_unitModel_domDomCongr (I := I) (M := M) g (t + 3) tau1
+    fun y => Parabolic.TensorSpectral.unitModel_covGrad_domDomCongr (I := I) (M := M) g (t + 3) tau1
       (covGrad (I := I) (M := M) g 0 (t + 2) U)
       (covGrad (I := I) (M := M) g 0 (t + 2)
         (homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F U)) h1 y

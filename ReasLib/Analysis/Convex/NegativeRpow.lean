@@ -74,7 +74,7 @@ lemma negativeRpowExtensionPairingRange_eq_insertBotImage
       have hinner' : inner ℝ y x = x * y := by
         rfl
       have hinner : inner ℝ y x = y * x := by
-        simpa [mul_comm] using hinner'
+        simp [mul_comm]
       calc
         x * y + x ^ p / p = y * x + x ^ p * p⁻¹ := by ring
         _ = inner ℝ y x - -x ^ p / p := by
@@ -101,7 +101,7 @@ lemma negativeRpowExtensionPairingRange_eq_insertBotImage
       have hinner' : inner ℝ y x = x * y := by
         rfl
       have hinner : inner ℝ y x = y * x := by
-        simpa [mul_comm] using hinner'
+        simp [mul_comm]
       calc
         inner ℝ y x - -x ^ p / p = y * x + x ^ p * p⁻¹ := by
               rw [hinner]

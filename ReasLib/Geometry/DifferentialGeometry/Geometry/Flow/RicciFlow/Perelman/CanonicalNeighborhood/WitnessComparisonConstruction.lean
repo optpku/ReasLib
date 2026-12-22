@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ca
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Models.Windowed.Domain.CaptureReserve
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Compactness.Convergence.IntrinsicTimeJets
 
-
 set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Filter Set
@@ -30,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance comparisonConstructionC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-
 
 def metricComparisonOnOfGenuineTimeTowers
     (h : ℝ → SmoothRiemannianMetric I N) (g : ℝ → SmoothRiemannianMetric I3 M)
@@ -69,19 +67,18 @@ def metricComparisonOnOfGenuineTimeTowers
     rw [hB₀]
   close := hbound
 
-
 theorem MetricComparisonOn.exists_source_capture_reserve
     (h : ℝ → SmoothRiemannianMetric I N) (g : ℝ → SmoothRiemannianMetric I3 M)
     (F : PartialDiffeomorph I I3 N M ∞) (p : N)
     {J : Set ℝ} (hzero : (0 : ℝ) ∈ J) {order : ℕ} {eps : ℝ}
     (heps : 0 < eps) (heps1 : eps < 1)
-    (C : MetricComparisonOn h g F (riemannianClosedBallOf (h 0) p (modelRadius eps)) J order eps)
-    (hcompact : IsCompact (riemannianClosedBallOf (h 0) p (modelRadius eps)))
-    (hsource : riemannianClosedBallOf (h 0) p (modelRadius eps) ⊆ F.source) :
+    (C : MetricComparisonOn h g F (riemannianClosedBallOf (h 0) p (Real.invSqrt eps)) J order eps)
+    (hcompact : IsCompact (riemannianClosedBallOf (h 0) p (Real.invSqrt eps)))
+    (hsource : riemannianClosedBallOf (h 0) p (Real.invSqrt eps) ⊆ F.source) :
     ∃ eta : ℝ, 0 < eta ∧
-      riemannianClosedBallOf (g 0) (F p) (modelRadius eps - 1 + eta) ⊆
-        F '' riemannianClosedBallOf (h 0) p (modelRadius eps) := by
-  let R := modelRadius eps
+      riemannianClosedBallOf (g 0) (F p) (Real.invSqrt eps - 1 + eta) ⊆
+        F '' riemannianClosedBallOf (h 0) p (Real.invSqrt eps) := by
+  let R := Real.invSqrt eps
   let L := (Real.sqrt (1 - eps))⁻¹
   have hR : 0 < R := inv_pos.mpr (Real.sqrt_pos.mpr heps)
   have hL : 0 < L := inv_pos.mpr (Real.sqrt_pos.mpr (by linarith))
@@ -104,7 +101,7 @@ theorem MetricComparisonOn.exists_source_capture_reserve
       _ = L ^ 2 * ((1 - eps) * (h 0).inner y v v) := by
         rw [← mul_assoc, hfactor, one_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_left hh (sq_nonneg L)
-  exact ⟨eta, heta, closedBall_subset_image_of_metric_lower_crossModel
+  exact ⟨eta, heta, PartialDiffeomorph.closedBall_subset_image_closedBall_of_metric_lower
     (h 0) (g 0) F p hR hL hr hcompact hsource hlower⟩
 
 end DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

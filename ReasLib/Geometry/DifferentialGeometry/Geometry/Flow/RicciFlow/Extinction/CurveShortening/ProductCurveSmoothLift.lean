@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
+protected theorem Internal.isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
     (hf : Function.Injective f) : f.IsInvertible := by
   have hf1 : f 1 ≠ 0 := by
     intro h
@@ -43,7 +43,7 @@ private theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
     rw [ContinuousLinearMap.comp_apply, hx x, hgy, ContinuousLinearMap.id_apply]
     field_simp
 
-private theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
+protected theorem Internal.isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞
       (fun s : ℝ => (s : AddCircle (1 : ℝ))) t := by
   have hinv : ∀ y ∈ (univ : Set ℝ),
@@ -62,7 +62,7 @@ private theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) y := by
       rw [hmd.mfderiv_abuse, ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
     rw [hderiv]
-    exact isInvertible_of_injective_realLine _
+    exact Internal.isInvertible_of_injective_realLine _
       (AddCircle.bijective_mfderiv_coe y).1
   obtain ⟨Φ, htΦ, -, hEq⟩ :=
     DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty
@@ -76,7 +76,7 @@ theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
     (hy : ∀ p, (y p : AddCircle (1 : ℝ)) = f p)
     (hyc : ContinuousOn y U) : ContDiffOn ℝ ∞ y U := by
   intro q hq
-  obtain ⟨Φ, hqΦ, hEqΦ⟩ := isLocalDiffeomorphAt_addCircle_coe (y q)
+  obtain ⟨Φ, hqΦ, hEqΦ⟩ := Internal.isLocalDiffeomorphAt_addCircle_coe (y q)
   have hΦ : Φ (y q) = f q := (hEqΦ hqΦ).symm.trans (hy q)
   have hfq : f q ∈ Φ.target := by
     rw [← hΦ]
@@ -100,7 +100,7 @@ theorem contDiffOn_of_contMDiffOn_addCircle_lift {U : Set (ℝ × ℝ)}
   exact (contMDiffWithinAt_iff_contDiffWithinAt.mp hcomp).congr_of_eventuallyEq heq hpt
 
 omit [CompleteSpace E] in
-private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
+protected theorem Internal.contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) I ∞
@@ -127,7 +127,7 @@ private theorem contMDiff_fst_quotientProductAtlas (A : QuotientProductAtlas I M
   exact hsmooth.contMDiffAt (Φ.open_target.mem_nhds hzΦ)
 
 omit [CompleteSpace E] in
-private theorem contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
+protected theorem Internal.contMDiff_snd_quotientProductAtlas (A : QuotientProductAtlas I M) [I.Boundaryless] :
     letI := A.charts
     letI := A.smoothManifold
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
@@ -166,7 +166,7 @@ theorem projection_smoothOn_of_map_smoothOn (A : QuotientProductAtlas I M) [I.Bo
     c.projection.SmoothOn (I := I) J := by
   let := A.charts
   let := A.smoothManifold
-  refine ((contMDiff_fst_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hm).congr
+  refine ((Internal.contMDiff_fst_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hm).congr
     (fun p _ => ?_)
   rfl
 
@@ -181,7 +181,7 @@ theorem contDiffOn_height_of_map_smoothOn_of_continuousOn (A : QuotientProductAt
   let := A.charts
   let := A.smoothManifold
   refine contDiffOn_of_contMDiffOn_addCircle_lift ?_ (fun p => c.lift_eq p.1 p.2) hyc
-  refine ((contMDiff_snd_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hm).congr
+  refine ((Internal.contMDiff_snd_quotientProductAtlas (I := I) (M := M) A).comp_contMDiffOn hm).congr
     (fun p _ => ?_)
   rfl
 

@@ -52,7 +52,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
         (riemannianVolumeMeasure (I := I) (M := M) (G.metric s0)))
     (hvariation :
       ∀ x : M,
-        fFunctionalBracketVariation scalarCurvatureVariation
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation x =
           -metricVariationRicciHess x +
             weightedDivergenceTrace x + shiftedTrace x +
@@ -64,7 +64,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
@@ -80,7 +80,7 @@ theorem first_variation_integral_eq_pre_integration_by_parts
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0))
         =
@@ -132,7 +132,7 @@ theorem closed_integral_eq_pre_integration_by_parts
     (∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
           closedBracketVariation x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
@@ -146,7 +146,7 @@ theorem closed_integral_eq_pre_integration_by_parts
     (∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
           closedBracketVariation x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0))
         =
@@ -199,13 +199,13 @@ theorem first_variation_eq_pre_integration_by_parts_of_closed_bracket
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
           closedBracketVariation x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0))
     (hclosed_variation :
@@ -218,7 +218,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_closed_bracket
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
@@ -250,7 +250,7 @@ theorem bracketClosed_eventually
           ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure (muPath s)
               (potentialPath s))) =
         ∫ x,
-          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
           ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure (muPath s)
               (potentialPath s))) :
@@ -263,7 +263,7 @@ theorem bracketClosed_eventually
       fun s : Real =>
         ∫ x,
           DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s) x
           ∂(muPath s) := by
   filter_upwards [hmeas, hibp] with s hmeas_s hibp_s
@@ -286,20 +286,20 @@ theorem bracketClosed_eventually
               (gradPotentialNormSqPath s)) hmeas_s).symm
     _ =
       ∫ x,
-        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
           (lapPotentialPath s) x
         ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure (muPath s)
             (potentialPath s)) := hibp_s
     _ =
       ∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
         ∂(muPath s) := by
         exact DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure_integral_eq_base
           (mu := muPath s) (potential := potentialPath s)
           (integrand :=
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s)) hmeas_s
 
 theorem closedCompare
@@ -322,7 +322,7 @@ theorem closedCompare
         fun s : Real =>
           ∫ x,
             DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-              DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+              DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
                 (lapPotentialPath s) x
             ∂(volumeMeasureFamily (I := I) (M := M) G s))
     (hscalar_deriv :
@@ -358,7 +358,7 @@ theorem closedCompare
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s) x)
         s0)
     (hpotential0 : potentialPath s0 = potential)
@@ -369,21 +369,21 @@ theorem closedCompare
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0) := by
   have horig :=
     fFunctionalBaseIntegral_hasDerivAt_at (I := I) (M := M) G
       hscalar_deriv hgrad_deriv hpotential_deriv htrace hmetric_regularity horig_regularity
   have hclosed :=
-    closedBase_deriv (I := I) (M := M) G
+    fFunctionalBaseIntegral_hasDerivAt_at (I := I) (M := M) G
       hscalar_deriv hlap_deriv hpotential_deriv htrace hmetric_regularity
       hclosed_regularity
   have hclosed_orig :
@@ -397,9 +397,9 @@ theorem closedCompare
         (∫ x,
           DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand
             (potentialPath s0) potentialVariation metricVariationTrace
-            (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s0)
+            (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
               (lapPotentialPath s0))
-            (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+            (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
               lapPotentialVariation) x
           ∂(volumeMeasureFamily (I := I) (M := M) G s0))
         s0 :=
@@ -411,24 +411,24 @@ theorem closedCompare
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0))
         =
       ∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand
           (potentialPath s0) potentialVariation metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s0)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (lapPotentialPath s0))
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0) := hderiv_eq
     _ =
       ∫ x,
         DifferentialGeometry.Analysis.Entropy.Perelman.expWeightedIntegralVariationIntegrand potential potentialVariation
           metricVariationTrace
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket scalarCurvature lapPotential)
-          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvature lapPotential)
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0) := by
         simp [hpotential0, hscalar0, hlap0]
@@ -457,7 +457,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
         fun s : Real =>
           ∫ x,
             DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-              DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+              DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
                 (lapPotentialPath s) x
             ∂(volumeMeasureFamily (I := I) (M := M) G s))
     (hscalar_deriv :
@@ -493,7 +493,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s) x)
         s0)
     (hpotential0 : potentialPath s0 = potential)
@@ -501,7 +501,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
     (hlap0 : lapPotentialPath s0 = lapPotential)
     (hclosed_variation :
       ∀ x : M,
-        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation x =
           -metricVariationRicciHess x +
             weightedDivergenceTrace x + shiftedTrace x) :
@@ -510,7 +510,7 @@ theorem first_variation_eq_pre_integration_by_parts_of_weighted_divergence
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,
@@ -555,7 +555,7 @@ theorem first_variation_eq_pre_integration_by_parts
               (volumeMeasureFamily (I := I) (M := M) G s)
               (potentialPath s))) =
         ∫ x,
-          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+          DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
             (lapPotentialPath s) x
           ∂(DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialWeightedMeasure
               (volumeMeasureFamily (I := I) (M := M) G s)
@@ -593,7 +593,7 @@ theorem first_variation_eq_pre_integration_by_parts
       FunctionRegularAt
         (fun s : Real => fun x : M =>
           DifferentialGeometry.Analysis.Entropy.Perelman.expNegPotentialDensity (potentialPath s) x *
-            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracket (scalarCurvaturePath s)
+            DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s)
               (lapPotentialPath s) x)
         s0)
     (hpotential0 : potentialPath s0 = potential)
@@ -601,7 +601,7 @@ theorem first_variation_eq_pre_integration_by_parts
     (hlap0 : lapPotentialPath s0 = lapPotential)
     (hclosed_variation :
       ∀ x : M,
-        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalClosedBracketVariation scalarCurvatureVariation
+        DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             lapPotentialVariation x =
           -metricVariationRicciHess x +
             weightedDivergenceTrace x + shiftedTrace x) :
@@ -610,7 +610,7 @@ theorem first_variation_eq_pre_integration_by_parts
           (potentialPath s0) potentialVariation metricVariationTrace
           (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket (scalarCurvaturePath s0)
             (gradPotentialNormSqPath s0))
-          (fFunctionalBracketVariation scalarCurvatureVariation
+          (DifferentialGeometry.Analysis.Entropy.Perelman.fFunctionalBracket scalarCurvatureVariation
             gradPotentialNormSqVariation) x
         ∂(volumeMeasureFamily (I := I) (M := M) G s0)) =
       ∫ x,

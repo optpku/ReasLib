@@ -128,8 +128,10 @@ private theorem orderedFiniteSetChain_comp_subsetEmbedding [OrderBot I]
   intro i
   -- Proof comment: the subset embedding is defined by passing through the two ordered-set
   -- identifications, so applying the `J`-chain cancels the final inverse order isomorphism.
-  simp [orderedFiniteSetSubsetEmbedding, orderedFiniteSetChain, finiteSetSubtypeEmbedding] <;> rfl
+  simp [orderedFiniteSetSubsetEmbedding, orderedFiniteSetChain, finiteSetSubtypeEmbedding]
+  rfl
 
+omit [MeasurableSpace E] in
 /-- Restricting the ordered `J`-tuple to `L` is the same as first
 projecting to the ordered subchain corresponding to `L`. -/
 private theorem restrict_orderedFiniteSetTuple_eq_comp_orderedSubchainProjection [OrderBot I]
@@ -144,7 +146,8 @@ private theorem restrict_orderedFiniteSetTuple_eq_comp_orderedSubchainProjection
   -- Proof comment: both descriptions pick the same `J`-coordinate for each `i : L`; the new
   -- statement isolates that transport before any measure argument is attempted.
   funext z i
-  simp [orderedFiniteSetSubsetEmbedding, finiteSetSubtypeEmbedding] <;> rfl
+  simp [orderedFiniteSetSubsetEmbedding, finiteSetSubtypeEmbedding]
+  rfl
 
 /-- The ordered-subchain coordinate projection is measurable. -/
 private theorem measurable_orderedSubchainProjection [OrderBot I]
@@ -205,7 +208,7 @@ private theorem pathFamilyWithBot_isProbability [OrderBot I]
     (hMarkov : ∀ {s t} (hst : s < t), IsMarkovKernel (K hst))
     (x : E) (J : Finset I) (hJ0 : ⊥ ∈ J) :
     IsProbabilityMeasure (pathFamilyWithBot K x J hJ0) := by
-  have hMarkovChain := finiteDimensional_isMarkov K hMarkov
+  have hMarkovChain := finiteDimensional_isMarkov K (hMarkov := hMarkov)
     (orderedFiniteSetChain J hJ0) (orderedFiniteSetChain_strictMono J hJ0)
   exact @Measure.isProbabilityMeasure_map _ _ _ _ _
     (hMarkovChain.isProbabilityMeasure x) _
@@ -291,7 +294,7 @@ private theorem orderedFiniteSetChain_image_eq [OrderBot I]
           ⟨i.1, by
             dsimp [J]
             rw [card_image_strictChain (I := I) j hj]
-            simpa [Finset.mem_Iic] using i.2⟩ = j i := by
+            simp⟩ = j i := by
   classical
   intro J hJ0 i
   let jFin : Fin (n + 1) → I := fun k ↦ j ((Finset.iicOrderIsoFin n).symm k)
@@ -491,6 +494,7 @@ private theorem measurable_lookup_imageChain [OrderBot I]
   exact measurable_pi_apply
     ((⟨j i, Finset.mem_image.mpr ⟨i, Finset.mem_univ _, rfl⟩⟩ : J))
 
+omit [MeasurableSpace E] in
 /-- The lookup map composed with the full path restriction is exactly the
 finite-coordinate projection associated to `j`. -/
 private theorem lookup_comp_restrict_image_eq_finiteCoordinateProjection [OrderBot I]
@@ -517,7 +521,7 @@ private theorem measure_map_iicCast {n m : ℕ}
 /-- Equal `Iic` lengths give a canonical order isomorphism. -/
 private def iicCongrOrderIso {n m : ℕ} (h : n = m) : Finset.Iic n ≃o Finset.Iic m where
   toFun i := ⟨i.1, by simpa [h] using i.2⟩
-  invFun i := ⟨i.1, by simpa [h] using i.2⟩
+  invFun i := ⟨i.1, by simp [h]⟩
   left_inv i := by
     cases i
     rfl
@@ -885,7 +889,7 @@ theorem existsUnique_pathMeasure_of_marginalKernel [hBot : OrderBot I]
   let P0 : Measure (I → E) := κpath ∘ₘ μ
   have hP0prob : IsProbabilityMeasure P0 := by
     -- Local instance justification (proof-local temporary data): The composition probability instance needs the supplied Markov proof as a typeclass argument.
-    letI : IsMarkovKernel κpath := hκpath.1
+    let : IsMarkovKernel κpath := hκpath.1
     dsimp [P0]
     infer_instance
   have hP0marginals :

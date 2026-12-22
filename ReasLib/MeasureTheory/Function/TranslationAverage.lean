@@ -690,7 +690,7 @@ theorem tendsto_eLpNorm_integerTranslateAverage {p : ℝ} (hp : 1 < p) {f : ℝ 
   have hCesaroMemLp : ∀ n, MemLp (integerTranslateAverage f n) (p' : ℝ≥0∞) volume :=
     MemLp.integerTranslateAverage hf'
   -- Local instance justification (proof-local temporary data): the convergence comparison needs the standard Lp topology at the coerced exponent, using the bound derived from hp.
-  letI : Fact (1 ≤ (p' : ℝ≥0∞)) := ⟨by exact_mod_cast hp'Fact.le⟩
+  let : Fact (1 ≤ (p' : ℝ≥0∞)) := ⟨by exact_mod_cast hp'Fact.le⟩
   simpa [hp'] using
     (Lp.tendsto_Lp_iff_tendsto_eLpNorm'' (fun n ↦ integerTranslateAverage f n) hCesaroMemLp 0
       MemLp.zero).mp (by simpa using tendsto_toLp_integerTranslateAverage (hp := ⟨hp'Fact⟩) hf')

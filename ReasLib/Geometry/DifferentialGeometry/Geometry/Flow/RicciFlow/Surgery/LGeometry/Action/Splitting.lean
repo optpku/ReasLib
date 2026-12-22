@@ -18,10 +18,8 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.ObservedHistory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.PDE.RicciFlow.Perelman
 
-open private mem_regularizedStage_Icc LWindow.mem_range_of_mem_Icc from
-  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private le_of_mem_stageDomain bounds_of_action_eq_cost absolutelyContinuous_truncate from
-ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
+open private absolutelyContinuous_truncate from
+  ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 
 universe u
 
@@ -51,11 +49,11 @@ theorem historyLAction_split_of_eqOn
   have hmin : H.regularizedExtendedAction first last T B₀ 0 w α =
       H.regularizedCost first last hle T B₀ 0 w (α ⟨last, hle, le_rfl⟩ 0)
         (α ⟨first, le_rfl, hle⟩ w) := by rw [hp]; exact hmin₀
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := Internal.bounds_of_regularizedCost_eq hle hmin hfin
   have hv' : 0 < v' := hv.trans hvv'
   have hfκ' : first ≤ κ' := first_le_of_mem_stageDomain hv'.le hv'w hlower hκ'
   have hfκ : first ≤ κ := first_le_of_mem_stageDomain hv.le (hvv'.le.trans hv'w) hlower hκ
-  have hκ'κ : κ' ≤ κ := le_of_mem_stageDomain hκ' hκ (by nlinarith)
+  have hκ'κ : κ' ≤ κ := Internal.le_of_mem_stageDomain hκ' hκ (by nlinarith)
   have hZmin' : Z₀.1 ∈ H.historyMinDomain hle T B₀ w p := ⟨α, hgeo, hinit, hac, hp, hmin₀, hfin⟩
   have hminv' : Zv'.1 ∈ H.historyMinDomain hκ'l T B₀ v' p := by
     rw [hZv']; exact mem_historyMinDomain_of_le hfloor hκ'l hv' hv'w hκ' hZmin'
@@ -77,9 +75,9 @@ theorem historyLAction_split_of_eqOn
     (fun t ht x => hfloor κ _ (H.mapsTo_regularizedStage_Ioo T 0 v' κ ht) x)
     (fun j : H.StageInterval κ' last => α ⟨j.val, hfκ'.trans j.property.1, j.property.2⟩)
     (B := B₀) hac'
-  have hrκ := LWindow.mem_range_of_mem_Icc W hvW
+  have hrκ := LWindow.Internal.mem_range_of_mem_Icc W hvW
     ⟨H.time_le_of_mem_stageDomain hκ, H.le_stageEndTime_of_mem_stageDomain hκ⟩
-  have hrκ' := LWindow.mem_range_of_mem_Icc W hv'W
+  have hrκ' := LWindow.Internal.mem_range_of_mem_Icc W hv'W
     ⟨H.time_le_of_mem_stageDomain hκ', H.le_stageEndTime_of_mem_stageDomain hκ'⟩
   let W' := W.restrict hrκ'.1 hrκ.2 hκ'κ hvW.1.le hvv' hv'W.2.le hκ hκ'
   have hγ1 : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ := hγ.of_le (by decide)
@@ -137,7 +135,7 @@ theorem historyLAction_split
   rw [hγβ r (hsub hr)]
   have hrW := hKW (hsub hr)
   exact historyLCurve_eq_of_family Z₀ hlo hhi W hK hβc hrep j (hsub hr) hrW
-    (hr.2.trans_lt hv'w) (mem_regularizedStage_Icc W.nonneg ⟨hrW.1.le, hrW.2.le⟩ ht)
+    (hr.2.trans_lt hv'w) (Internal.mem_regularizedStage_Icc W.nonneg ⟨hrW.1.le, hrW.2.le⟩ ht)
 
 theorem historyLJacobianDensity_domain (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w p)
     (hZo : Z₀.1 ∈ H.historyLExpOpenDomain hle T w p) {κ : Fin (H.eventCount + 1)}

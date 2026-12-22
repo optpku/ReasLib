@@ -133,7 +133,7 @@ noncomputable def ofArrowFunctor
     change Epi ((P.obj A).hom ≫ eqToHom q)
     apply epi_comp'
     · exact epi_obj A
-    · letI : IsIso (eqToHom q) := (eqToIso q).isIso_hom
+    · let : IsIso (eqToHom q) := (eqToIso q).isIso_hom
       exact inferInstance
   projective_obj := projective_obj
 

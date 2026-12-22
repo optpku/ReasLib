@@ -71,7 +71,7 @@ lemma quarterTurnMapping_not_cyclicallyMonotone :
   rw [Fin.sum_univ_three, h₀, h₁, h₂] at hineq
   have hineq' : (1 : ℝ) ≤ 0 := by
     -- On this explicit 3-cycle, the cyclic sum evaluates to `1`, contradicting nonpositivity.
-    convert hineq using 1 <;>
+    convert hineq using 1;
       norm_num [x, xStar, quarterTurnCoords, dotProduct, Fin.sum_univ_two, Matrix.cons_val_two]
   linarith
 

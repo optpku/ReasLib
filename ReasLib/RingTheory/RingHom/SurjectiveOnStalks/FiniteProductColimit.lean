@@ -43,11 +43,11 @@ theorem algebraMap_surjectiveOnStalks_of_finitePiColimit
   rw [surjectiveOnStalks_iff_forall_maximal']
   intro J hJ s
   -- Local instance justification (proof-local temporary data): IsFiltered is introduced only to transport the supplied colimit through forgetful functors.
-  letI : IsFiltered I := ⟨⟩
+  let : IsFiltered I := ⟨⟩
   let E : CommAlgCat k ⥤ Under (CommRingCat.of k) :=
     (commAlgCatEquivUnder (CommRingCat.of k)).functor
   -- Local instance justification (proof-local temporary data): this preservation instance is used only to transport the supplied cocone in the proof.
-  letI : PreservesColimit F E := by
+  let : PreservesColimit F E := by
     dsimp [E]
     infer_instance
   let cUnder : Cocone (F ⋙ E ⋙ Under.forget (CommRingCat.of k)) :=
@@ -69,7 +69,7 @@ theorem algebraMap_surjectiveOnStalks_of_finitePiColimit
     PrimeSpectrum.comap (e j).inv.hom p
   obtain ⟨a, q, hq⟩ := PrimeSpectrum.exists_comap_evalRingHom_eq pPi
   -- Local instance justification (proof-local temporary data): decidable equality is used only to form the selected Pi.single coordinate in this proof.
-  letI : DecidableEq (ι j) := Classical.decEq _
+  let : DecidableEq (ι j) := Classical.decEq _
   refine ⟨((e j).hom y) a, 1, (c.ι.app j) ((e j).inv.hom (Pi.single a 1)), ?_, ?_, ?_⟩
   · intro hd
     have hp_stage : (e j).inv.hom (Pi.single a 1) ∈ p.asIdeal := hd

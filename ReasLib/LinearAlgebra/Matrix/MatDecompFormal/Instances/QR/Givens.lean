@@ -57,7 +57,7 @@ lemma givensRadius_sq (a b : ℝ) : givensRadius a b ^ 2 = a ^ 2 + b ^ 2 := by
 /-- If the radius of a real pair vanishes, both coordinates vanish. -/
 lemma givensRadius_eq_zero_imp (a b : ℝ) (h : givensRadius a b = 0) : a = 0 ∧ b = 0 := by
   have hs : a ^ 2 + b ^ 2 = 0 := by
-    have hsq : givensRadius a b ^ 2 = 0 := by simpa [h]
+    have hsq : givensRadius a b ^ 2 = 0 := by simp [h]
     rw [givensRadius_sq] at hsq
     exact hsq
   have ha : a = 0 := by nlinarith
@@ -98,7 +98,7 @@ lemma givens_head_value (a b : ℝ) :
     (givensC a b) * a + (givensS a b) * b = givensRadius a b := by
   by_cases h : givensRadius a b = 0
   · rcases givensRadius_eq_zero_imp a b h with ⟨ha, hb⟩
-    simp [givensC, givensS, h, givensRadius, ha, hb]
+    simp [givensC, givensS, givensRadius, ha, hb]
   · have hc : givensC a b = a / givensRadius a b := by simp [givensC, h]
     have hs : givensS a b = b / givensRadius a b := by simp [givensS, h]
     rw [hc, hs]
@@ -115,50 +115,50 @@ section PairSplit
 variable {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
 
 /-- The tail indices other than the selected index `i`. -/
-abbrev GivensRestIdx (i : QRTailIdx ι) := {x : QRTailIdx ι // x ≠ i}
+abbrev GivensRestIdx (i : TailIdx ι) := {x : TailIdx ι // x ≠ i}
 
 /-- The equivalence between the singleton tail index `i` and `Unit`. -/
-noncomputable def singledTailEquivUnit (i : QRTailIdx ι) :
-    {x : QRTailIdx ι // x = i} ≃ Unit where
+noncomputable def singledTailEquivUnit (i : TailIdx ι) :
+    {x : TailIdx ι // x = i} ≃ Unit where
   toFun _ := ()
   invFun _ := ⟨i, rfl⟩
   left_inv := by intro x; rcases x with ⟨x, rfl⟩; rfl
   right_inv := by intro u; cases u; rfl
 
 /-- Split the tail into the selected index `i` and its complement. -/
-noncomputable def givensTailSplitEquiv (i : QRTailIdx ι) :
-    QRTailIdx ι ≃ Unit ⊕ GivensRestIdx i :=
-  (Equiv.sumCompl fun x : QRTailIdx ι => x = i).symm.trans
+noncomputable def givensTailSplitEquiv (i : TailIdx ι) :
+    TailIdx ι ≃ Unit ⊕ GivensRestIdx i :=
+  (Equiv.sumCompl fun x : TailIdx ι => x = i).symm.trans
     (Equiv.sumCongr (singledTailEquivUnit i) (Equiv.refl _))
 
 /--
 Split the index type into the ordered pair of the least index and `i`, followed by the
 remaining tail.
 -/
-noncomputable def givensPairEquiv (i : QRTailIdx ι) :
+noncomputable def givensPairEquiv (i : TailIdx ι) :
     ι ≃ (Unit ⊕ Unit) ⊕ GivensRestIdx i :=
   (headTailEquiv (α := ι)).trans <|
     (Equiv.sumCongr (Equiv.refl _) (givensTailSplitEquiv i)).trans <|
       (Equiv.sumAssoc Unit Unit (GivensRestIdx i)).symm
 
 /-- The pair equivalence sends the least index to the first coordinate of the rotation block. -/
-@[simp] theorem givensPairEquiv_apply_head (i : QRTailIdx ι) :
+@[simp] theorem givensPairEquiv_apply_head (i : TailIdx ι) :
     givensPairEquiv i (headElem (α := ι)) = Sum.inl (Sum.inl ()) := by
   simp [givensPairEquiv]
 
 /-- The pair equivalence sends `i` to the second coordinate of the rotation block. -/
-@[simp] theorem givensPairEquiv_apply_target (i : QRTailIdx ι) :
+@[simp] theorem givensPairEquiv_apply_target (i : TailIdx ι) :
     givensPairEquiv i i.1 = Sum.inl (Sum.inr ()) := by
   simp [givensPairEquiv, givensTailSplitEquiv]
 
 /-- The first rotation coordinate corresponds to the least index. -/
-@[simp] theorem givensPairEquiv_symm_apply_head (i : QRTailIdx ι) :
+@[simp] theorem givensPairEquiv_symm_apply_head (i : TailIdx ι) :
     (givensPairEquiv i).symm (Sum.inl (Sum.inl ())) = headElem (α := ι) := by
   apply (givensPairEquiv i).injective
   simp
 
 /-- The second rotation coordinate corresponds to the selected tail index `i`. -/
-@[simp] theorem givensPairEquiv_symm_apply_target (i : QRTailIdx ι) :
+@[simp] theorem givensPairEquiv_symm_apply_target (i : TailIdx ι) :
     (givensPairEquiv i).symm (Sum.inl (Sum.inr ())) = i.1 := by
   apply (givensPairEquiv i).injective
   simp
@@ -217,7 +217,7 @@ omit [Semiring R] in
 /-- Transposing the two-coordinate Givens block negates its sine coefficient. -/
 lemma givens2x2CS_transpose (c s : R) :
     (givens2x2CS c s)ᵀ = givens2x2CS c (-s) := by
-  ext i j <;> cases i <;> cases j <;> simp [givens2x2CS]
+  ext i j; cases i <;> cases j <;> simp [givens2x2CS]
 
 /-- Transposing the Givens block with an identity complement negates the sine coefficient. -/
 lemma givensEmbeddedBlockMatrix_transpose
@@ -231,7 +231,7 @@ lemma givensEmbeddedMatrix_transpose
     {γ : Type u} [Fintype γ] [DecidableEq γ]
     (e : ι ≃ (Unit ⊕ Unit) ⊕ γ) (c s : R) :
     (givensEmbeddedMatrix e c s)ᵀ = givensEmbeddedMatrix e c (-s) := by
-  simp [givensEmbeddedMatrix, givensEmbeddedBlockMatrix_transpose, Matrix.transpose_reindex]
+  simp [givensEmbeddedMatrix, givensEmbeddedBlockMatrix_transpose]
 
 end GenericCSTranspose
 
@@ -282,7 +282,7 @@ lemma isOrthogonalMatrix_givens2x2CS_of_entries (c s : R)
     (hdiag₂ : s * s + c * c = 1) :
     IsOrthogonalMatrix (givens2x2CS c s) := by
   rw [IsOrthogonalMatrix]
-  ext i j <;> cases i <;> cases j <;>
+  ext i j; cases i <;> cases j <;>
     simp [givens2x2CS, Matrix.mul_apply, Fintype.sum_sum_type,
       hdiag₁, hoff₁, hoff₂, hdiag₂]
 
@@ -374,7 +374,7 @@ lemma isOrthogonalMatrix_givens2x2 (a b : ℝ) :
 In split coordinates, use the head and target entries of the first column of `A` to choose a
 real Givens block and extend it by the identity.
 -/
-noncomputable def givensPairBlockMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+noncomputable def givensPairBlockMatrix (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     Matrix ((Unit ⊕ Unit) ⊕ GivensRestIdx i) ((Unit ⊕ Unit) ⊕ GivensRestIdx i) ℝ :=
   fromBlocks
     (givens2x2 (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι))))
@@ -385,7 +385,7 @@ In split coordinates, apply the block with coefficients `c` and `s` to the head 
 pair and the identity to the remaining tail.
 -/
 noncomputable def givensPairBlockMatrixCS {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) :
+    (i : TailIdx ι) (c s : R) :
     Matrix ((Unit ⊕ Unit) ⊕ GivensRestIdx i) ((Unit ⊕ Unit) ⊕ GivensRestIdx i) R :=
   givensEmbeddedBlockMatrix (GivensRestIdx i) c s
 
@@ -393,7 +393,7 @@ noncomputable def givensPairBlockMatrixCS {R : Type v} [Semiring R] [Neg R]
 The real Givens matrix on the least index and `i`, chosen from their entries in the first
 column of `A`.
 -/
-noncomputable def givensPairMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
+noncomputable def givensPairMatrix (i : TailIdx ι) (A : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
   Matrix.reindex (givensPairEquiv i).symm (givensPairEquiv i).symm
     (givensPairBlockMatrix i A)
 
@@ -402,7 +402,7 @@ The embedded block with coefficients `c` and `s` on the least index and the sele
 index `i`.
 -/
 noncomputable def givensPairMatrixCS {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) : Matrix ι ι R :=
+    (i : TailIdx ι) (c s : R) : Matrix ι ι R :=
   givensEmbeddedMatrix (givensPairEquiv i) c s
 
 /--
@@ -411,7 +411,7 @@ Givens matrix.
 -/
 lemma givensPairMatrixCS_isGivensMatrix
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) (hcs : c ^ 2 + s ^ 2 = 1) :
+    (i : TailIdx ι) (c s : R) (hcs : c ^ 2 + s ^ 2 = 1) :
     IsGivensMatrix (givensPairMatrixCS i c s) := by
   refine ⟨GivensRestIdx i, inferInstance, inferInstance,
     (show ι ≃ (Unit ⊕ Unit) ⊕ GivensRestIdx i from givensPairEquiv i), c, s, hcs, ?_⟩
@@ -420,7 +420,7 @@ lemma givensPairMatrixCS_isGivensMatrix
 /-- A normalized head and target block is a Givens product with one factor. -/
 lemma givensPairMatrixCS_isGivensProduct
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) (hcs : c ^ 2 + s ^ 2 = 1) :
+    (i : TailIdx ι) (c s : R) (hcs : c ^ 2 + s ^ 2 = 1) :
     IsGivensProduct (givensPairMatrixCS i c s) := by
   refine ⟨[givensPairMatrixCS i c s], ?_, ?_⟩
   · intro M hM
@@ -435,7 +435,7 @@ split coordinates.
 -/
 lemma isOrthogonalMatrix_givensPairBlockMatrixCS_of_orthogonal
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R)
+    (i : TailIdx ι) (c s : R)
     (h2 : IsOrthogonalMatrix (givens2x2CS c s)) :
     IsOrthogonalMatrix (givensPairBlockMatrixCS i c s) := by
   rw [givensPairBlockMatrixCS, givensEmbeddedBlockMatrix, IsOrthogonalMatrix]
@@ -456,7 +456,7 @@ split coordinates.
 -/
 lemma isOrthogonalMatrix_givensPairBlockMatrixCS
     {R : Type v} [Ring R]
-    (i : QRTailIdx ι) (c s : R)
+    (i : TailIdx ι) (c s : R)
     (hcomm : c * s = s * c) (hcs : c ^ 2 + s ^ 2 = 1) :
     IsOrthogonalMatrix (givensPairBlockMatrixCS i c s) := by
   exact isOrthogonalMatrix_givensPairBlockMatrixCS_of_orthogonal i c s
@@ -468,7 +468,7 @@ the original coordinates.
 -/
 lemma isOrthogonalMatrix_givensPairMatrixCS_of_block
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R)
+    (i : TailIdx ι) (c s : R)
     (hblock : IsOrthogonalMatrix (givensPairBlockMatrixCS i c s)) :
     IsOrthogonalMatrix (givensPairMatrixCS i c s) := by
   rw [givensPairMatrixCS]
@@ -483,7 +483,7 @@ original coordinates.
 -/
 lemma isOrthogonalMatrix_givensPairMatrixCS_of_orthogonal
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R)
+    (i : TailIdx ι) (c s : R)
     (h2 : IsOrthogonalMatrix (givens2x2CS c s)) :
     IsOrthogonalMatrix (givensPairMatrixCS i c s) := by
   exact isOrthogonalMatrix_givensPairMatrixCS_of_block i c s
@@ -495,7 +495,7 @@ matrix in the original coordinates.
 -/
 lemma isOrthogonalMatrix_givensPairMatrixCS
     {R : Type v} [Ring R]
-    (i : QRTailIdx ι) (c s : R)
+    (i : TailIdx ι) (c s : R)
     (hcomm : c * s = s * c) (hcs : c ^ 2 + s ^ 2 = 1) :
     IsOrthogonalMatrix (givensPairMatrixCS i c s) := by
   exact isOrthogonalMatrix_givensPairMatrixCS_of_orthogonal i c s
@@ -507,7 +507,7 @@ entry plus `c` times the target entry.
 -/
 lemma givensPairMatrixCS_mul_apply_target_head
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) (A : Matrix ι ι R) :
+    (i : TailIdx ι) (c s : R) (A : Matrix ι ι R) :
     ((givensPairMatrixCS i c s) * A) i.1 (headElem (α := ι)) =
       -s * A (headElem (α := ι)) (headElem (α := ι)) + c * A i.1 (headElem (α := ι)) := by
   let e := givensPairEquiv i
@@ -528,7 +528,7 @@ entry plus `s` times the target entry.
 -/
 lemma givensPairMatrixCS_mul_apply_head_head
     {R : Type v} [Semiring R] [Neg R]
-    (i : QRTailIdx ι) (c s : R) (A : Matrix ι ι R) :
+    (i : TailIdx ι) (c s : R) (A : Matrix ι ι R) :
     ((givensPairMatrixCS i c s) * A) (headElem (α := ι)) (headElem (α := ι)) =
       c * A (headElem (α := ι)) (headElem (α := ι)) + s * A i.1 (headElem (α := ι)) := by
   let e := givensPairEquiv i
@@ -546,7 +546,7 @@ lemma givensPairMatrixCS_mul_apply_head_head
 /-- Under left multiplication, the first-column entry at a tail index `k ≠ i` is unchanged. -/
 lemma givensPairMatrixCS_mul_apply_other_head
     {R : Type v} [Semiring R] [Neg R]
-    (i k : QRTailIdx ι) (c s : R) (A : Matrix ι ι R) (hk : k ≠ i) :
+    (i k : TailIdx ι) (c s : R) (A : Matrix ι ι R) (hk : k ≠ i) :
     ((givensPairMatrixCS i c s) * A) k.1 (headElem (α := ι)) = A k.1 (headElem (α := ι)) := by
   let e := givensPairEquiv i
   let Ablk := Matrix.reindex e e A
@@ -624,16 +624,16 @@ theorem givens_transport_of_orthogonal_left
 The real head and target matrix is the embedded block obtained by inserting the normalized
 coefficients of the two first-column entries.
 -/
-lemma givensPairMatrix_eq_givensPairMatrixCS (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma givensPairMatrix_eq_givensPairMatrixCS (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     givensPairMatrix i A =
       givensPairMatrixCS i
         (givensC (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι))))
         (givensS (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι)))) := by
   simp [givensPairMatrix, givensPairMatrixCS, givensPairBlockMatrix, givensEmbeddedMatrix,
-    givensEmbeddedBlockMatrix, givensPairBlockMatrixCS, givens2x2, givens2x2CS]
+    givensEmbeddedBlockMatrix, givens2x2, givens2x2CS]
 
 /-- The real head and target matrix is an embedded Givens matrix. -/
-lemma givensPairMatrix_isGivensMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma givensPairMatrix_isGivensMatrix (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     IsGivensMatrix (givensPairMatrix i A) := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
   exact givensPairMatrixCS_isGivensMatrix i
@@ -644,7 +644,7 @@ lemma givensPairMatrix_isGivensMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) 
       (A i.1 (headElem (α := ι))))
 
 /-- The real head and target matrix is a Givens product. -/
-lemma givensPairMatrix_isGivensProduct (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma givensPairMatrix_isGivensProduct (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     IsGivensProduct (givensPairMatrix i A) := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
   exact givensPairMatrixCS_isGivensProduct i
@@ -655,7 +655,7 @@ lemma givensPairMatrix_isGivensProduct (i : QRTailIdx ι) (A : Matrix ι ι ℝ)
       (A i.1 (headElem (α := ι))))
 
 /-- The real head and target rotation in split coordinates is orthogonal. -/
-lemma isOrthogonalMatrix_givensPairBlockMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma isOrthogonalMatrix_givensPairBlockMatrix (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     IsOrthogonalMatrix (givensPairBlockMatrix i A) := by
   simpa [givensPairBlockMatrix, givensPairBlockMatrixCS, givens2x2]
     using! isOrthogonalMatrix_givensPairBlockMatrixCS i
@@ -667,7 +667,7 @@ lemma isOrthogonalMatrix_givensPairBlockMatrix (i : QRTailIdx ι) (A : Matrix ι
         (A i.1 (headElem (α := ι))))
 
 /-- The real head and target rotation in the original coordinates is orthogonal. -/
-lemma isOrthogonalMatrix_givensPairMatrix (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma isOrthogonalMatrix_givensPairMatrix (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     IsOrthogonalMatrix (givensPairMatrix i A) := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
   exact isOrthogonalMatrix_givensPairMatrixCS i
@@ -682,7 +682,7 @@ lemma isOrthogonalMatrix_givensPairMatrix (i : QRTailIdx ι) (A : Matrix ι ι �
 Left multiplication by the real head and target rotation zeros the selected tail entry in
 the first column.
 -/
-lemma givensPairMatrix_mul_apply_target_head (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma givensPairMatrix_mul_apply_target_head (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     ((givensPairMatrix i A) * A) i.1 (headElem (α := ι)) = 0 := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
   rw [givensPairMatrixCS_mul_apply_target_head]
@@ -695,7 +695,7 @@ lemma givensPairMatrix_mul_apply_target_head (i : QRTailIdx ι) (A : Matrix ι �
 Left multiplication by the real head and target rotation puts the radius of the two original
 first-column entries at the head.
 -/
-lemma givensPairMatrix_mul_apply_head_head (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma givensPairMatrix_mul_apply_head_head (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     ((givensPairMatrix i A) * A) (headElem (α := ι)) (headElem (α := ι)) =
       givensRadius (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι))) := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
@@ -707,8 +707,6 @@ lemma givensPairMatrix_mul_apply_head_head (i : QRTailIdx ι) (A : Matrix ι ι 
 
 end MatrixStep
 
-
-
 section Sweep
 
 variable {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
@@ -717,7 +715,7 @@ variable {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty 
 The inverse pair equivalence sends each coordinate of the complement to its original tail
 index in the matrix.
 -/
-@[simp] theorem givensPairEquiv_symm_apply_rest (i : QRTailIdx ι) (k : GivensRestIdx i) :
+@[simp] theorem givensPairEquiv_symm_apply_rest (i : TailIdx ι) (k : GivensRestIdx i) :
     (givensPairEquiv i).symm (Sum.inr k) = k.1.1 := by
   apply (givensPairEquiv i).injective
   simp [givensPairEquiv, givensTailSplitEquiv]
@@ -726,14 +724,14 @@ index in the matrix.
 The pair equivalence sends every remaining tail index to its coordinate in the complement
 summand.
 -/
-@[simp] theorem givensPairEquiv_apply_rest (i : QRTailIdx ι) (k : GivensRestIdx i) :
+@[simp] theorem givensPairEquiv_apply_rest (i : TailIdx ι) (k : GivensRestIdx i) :
     givensPairEquiv i k.1.1 = Sum.inr k := by
   apply (givensPairEquiv i).symm.injective
   simp [givensPairEquiv_symm_apply_rest]
 
 /-- The real rotation at `i` leaves first-column entries at tail indices `k ≠ i` unchanged. -/
 lemma givensPairMatrix_mul_apply_other_head
-    (i k : QRTailIdx ι) (A : Matrix ι ι ℝ) (hk : k ≠ i) :
+    (i k : TailIdx ι) (A : Matrix ι ι ℝ) (hk : k ≠ i) :
     ((givensPairMatrix i A) * A) k.1 (headElem (α := ι)) = A k.1 (headElem (α := ι)) := by
   rw [givensPairMatrix_eq_givensPairMatrixCS i A]
   exact givensPairMatrixCS_mul_apply_other_head i k
@@ -743,8 +741,8 @@ lemma givensPairMatrix_mul_apply_other_head
 
 /-- A list enumerating every tail index once for a full first-column sweep. -/
 noncomputable def qrGivensTailList (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    [Nonempty ι] : List (QRTailIdx ι) :=
-  (Finset.univ : Finset (QRTailIdx ι)).toList
+    [Nonempty ι] : List (TailIdx ι) :=
+  (Finset.univ : Finset (TailIdx ι)).toList
 
 /--
 Sweep the supplied tail list by left multiplication, choosing the coefficients for each
@@ -752,8 +750,8 @@ target from the current matrix.
 -/
 noncomputable def qrGivensSweepMatrixCS
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R) :
-    List (QRTailIdx ι) → Matrix ι ι R → Matrix ι ι R
+    (coeff : TailIdx ι → Matrix ι ι R → R × R) :
+    List (TailIdx ι) → Matrix ι ι R → Matrix ι ι R
   | [], A => A
   | i :: is, A =>
       let cs := coeff i A
@@ -765,8 +763,8 @@ coefficient policy.
 -/
 lemma qrGivensSweepMatrixCS_preserves_head_of_not_mem
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R) :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι R) {k : QRTailIdx ι},
+    (coeff : TailIdx ι → Matrix ι ι R → R × R) :
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι R) {k : TailIdx ι},
       k ∉ l →
         qrGivensSweepMatrixCS coeff l A k.1 (headElem (α := ι)) =
           A k.1 (headElem (α := ι))
@@ -795,11 +793,11 @@ every listed entry.
 -/
 lemma qrGivensSweepMatrixCS_zero_of_mem
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
-    (hzero : ∀ (i : QRTailIdx ι) (A : Matrix ι ι R),
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
+    (hzero : ∀ (i : TailIdx ι) (A : Matrix ι ι R),
       let cs := coeff i A
       ((givensPairMatrixCS i cs.1 cs.2) * A) i.1 (headElem (α := ι)) = 0) :
-    ∀ {l : List (QRTailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι R) {k : QRTailIdx ι},
+    ∀ {l : List (TailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι R) {k : TailIdx ι},
       k ∈ l → qrGivensSweepMatrixCS coeff l A k.1 (headElem (α := ι)) = 0
   | [], _hnd, A, k, hk => by cases hk
   | i :: is, hnd, A, k, hk => by
@@ -827,12 +825,12 @@ lemma qrGivensSweepMatrixCS_zero_of_mem
 Choose the normalized real coefficients from the current head and target entries in the
 first column.
 -/
-noncomputable def qrGivensCoeff (i : QRTailIdx ι) (A : Matrix ι ι ℝ) : ℝ × ℝ :=
+noncomputable def qrGivensCoeff (i : TailIdx ι) (A : Matrix ι ι ℝ) : ℝ × ℝ :=
   (givensC (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι))),
     givensS (A (headElem (α := ι)) (headElem (α := ι))) (A i.1 (headElem (α := ι))))
 
 /-- The real coefficient policy zeros the target entry in one first-column step. -/
-lemma qrGivensCoeff_zero (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma qrGivensCoeff_zero (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     let cs := qrGivensCoeff i A
     ((givensPairMatrixCS i cs.1 cs.2) * A) i.1 (headElem (α := ι)) = 0 := by
   simpa only [qrGivensCoeff, ← givensPairMatrix_eq_givensPairMatrixCS] using
@@ -843,7 +841,7 @@ The matrix obtained by sweeping a list of tail indices with the normalized real 
 policy.
 -/
 noncomputable def qrGivensSweepMatrix :
-    List (QRTailIdx ι) → Matrix ι ι ℝ → Matrix ι ι ℝ :=
+    List (TailIdx ι) → Matrix ι ι ℝ → Matrix ι ι ℝ :=
   qrGivensSweepMatrixCS qrGivensCoeff
 
 /--
@@ -852,8 +850,8 @@ and multiplies the first step on the right of the multiplier for the updated mat
 -/
 noncomputable def qrGivensSweepQCS
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R) :
-    List (QRTailIdx ι) → Matrix ι ι R → Matrix ι ι R
+    (coeff : TailIdx ι → Matrix ι ι R → R × R) :
+    List (TailIdx ι) → Matrix ι ι R → Matrix ι ι R
   | [], _ => 1
   | i :: is, A =>
       let cs := coeff i A
@@ -867,8 +865,8 @@ recursive sweep.
 -/
 lemma qrGivensSweepQCS_mul_eq
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R) :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι R),
+    (coeff : TailIdx ι → Matrix ι ι R → R × R) :
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι R),
       qrGivensSweepQCS coeff l A * A = qrGivensSweepMatrixCS coeff l A
   | [], A => by simp [qrGivensSweepQCS, qrGivensSweepMatrixCS]
   | i :: is, A => by
@@ -881,11 +879,11 @@ Givens product.
 -/
 lemma qrGivensSweepQCS_isGivensProduct
     {R : Type v} [Semiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
-    (hcs : ∀ (i : QRTailIdx ι) (A : Matrix ι ι R),
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
+    (hcs : ∀ (i : TailIdx ι) (A : Matrix ι ι R),
       let cs := coeff i A
       cs.1 ^ 2 + cs.2 ^ 2 = 1) :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι R),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι R),
       IsGivensProduct (qrGivensSweepQCS coeff l A)
   | [], A => isProductOf_one IsGivensMatrix
   | i :: is, A => by
@@ -901,7 +899,7 @@ omit [DecidableEq ι] in
 The real coefficient policy gives a pair with sum of squares one for every target and
 current matrix.
 -/
-lemma qrGivensCoeff_norm (i : QRTailIdx ι) (A : Matrix ι ι ℝ) :
+lemma qrGivensCoeff_norm (i : TailIdx ι) (A : Matrix ι ι ℝ) :
     let cs := qrGivensCoeff i A
     cs.1 ^ 2 + cs.2 ^ 2 = 1 := by
   simpa [qrGivensCoeff] using
@@ -915,11 +913,11 @@ sweep multiplier is orthogonal.
 -/
 lemma qrGivensSweepQCS_isOrthogonalMatrix_of_steps
     {R : Type v} [CommSemiring R] [Neg R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
-    (horth : ∀ (i : QRTailIdx ι) (A : Matrix ι ι R),
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
+    (horth : ∀ (i : TailIdx ι) (A : Matrix ι ι R),
       let cs := coeff i A
       IsOrthogonalMatrix (givens2x2CS cs.1 cs.2)) :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι R),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι R),
       IsOrthogonalMatrix (qrGivensSweepQCS coeff l A)
   | [], A => by
       simpa [qrGivensSweepQCS] using (isOrthogonalMatrix_one)
@@ -939,11 +937,11 @@ orthogonal sweep multiplier.
 -/
 lemma qrGivensSweepQCS_isOrthogonalMatrix
     {R : Type v} [CommRing R]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
-    (hcs : ∀ (i : QRTailIdx ι) (A : Matrix ι ι R),
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
+    (hcs : ∀ (i : TailIdx ι) (A : Matrix ι ι R),
       let cs := coeff i A
       cs.1 ^ 2 + cs.2 ^ 2 = 1) :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι R),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι R),
       IsOrthogonalMatrix (qrGivensSweepQCS coeff l A) := by
   exact qrGivensSweepQCS_isOrthogonalMatrix_of_steps coeff
     (fun i A => by
@@ -953,12 +951,12 @@ lemma qrGivensSweepQCS_isOrthogonalMatrix
 
 /-- The accumulated left multiplier for the sweep using the normalized real coefficient policy. -/
 noncomputable def qrGivensSweepQ :
-    List (QRTailIdx ι) → Matrix ι ι ℝ → Matrix ι ι ℝ :=
+    List (TailIdx ι) → Matrix ι ι ℝ → Matrix ι ι ℝ :=
   qrGivensSweepQCS qrGivensCoeff
 
 /-- Left multiplication by the accumulated real multiplier gives the real sweep's updated matrix. -/
 lemma qrGivensSweepQ_mul_eq :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℝ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℝ),
       qrGivensSweepQ l A * A = qrGivensSweepMatrix l A := by
   intro l A
   simpa [qrGivensSweepQ, qrGivensSweepMatrix] using
@@ -966,7 +964,7 @@ lemma qrGivensSweepQ_mul_eq :
 
 /-- The real sweep multiplier is orthogonal for any list of tail indices. -/
 lemma isOrthogonalMatrix_qrGivensSweepQ :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℝ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℝ),
       IsOrthogonalMatrix (qrGivensSweepQ l A) := by
   intro l A
   simpa [qrGivensSweepQ] using
@@ -974,7 +972,7 @@ lemma isOrthogonalMatrix_qrGivensSweepQ :
 
 /-- The real sweep preserves the first-column entry at each omitted tail index. -/
 lemma qrGivensSweepMatrix_preserves_head_of_not_mem :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℝ) {k : QRTailIdx ι},
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℝ) {k : TailIdx ι},
       k ∉ l →
         qrGivensSweepMatrix l A k.1 (headElem (α := ι)) = A k.1 (headElem (α := ι)) := by
   intro l A k hk
@@ -983,7 +981,7 @@ lemma qrGivensSweepMatrix_preserves_head_of_not_mem :
 
 /-- The real sweep zeros the first-column entry at each index of a duplicate-free tail list. -/
 lemma qrGivensSweepMatrix_zero_of_mem :
-    ∀ {l : List (QRTailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι ℝ) {k : QRTailIdx ι},
+    ∀ {l : List (TailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι ℝ) {k : TailIdx ι},
       k ∈ l → qrGivensSweepMatrix l A k.1 (headElem (α := ι)) = 0 := by
   intro l hnd A k hk
   simpa [qrGivensSweepMatrix] using
@@ -995,13 +993,13 @@ lemma qrGivensSweepMatrix_ready (A : Matrix ι ι ℝ) :
   ext i j
   cases j
   have hi_mem : i ∈ qrGivensTailList ι := by
-    simpa [qrGivensTailList] using (show i ∈ (Finset.univ : Finset (QRTailIdx ι)) by simp)
+    simp [qrGivensTailList]
   exact qrGivensSweepMatrix_zero_of_mem
-    ((Finset.univ : Finset (QRTailIdx ι)).nodup_toList) A hi_mem
+    ((Finset.univ : Finset (TailIdx ι)).nodup_toList) A hi_mem
 
 /-- The accumulated real sweep multiplier is a Givens product for any list of targets. -/
 lemma qrGivensSweepQ_isGivensProduct :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℝ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℝ),
       IsGivensProduct (qrGivensSweepQ l A) := by
   intro l A
   simpa [qrGivensSweepQ] using
@@ -1023,7 +1021,7 @@ multiplier and transpose and the law that it zeros the first column below the he
 noncomputable def qrGivensTransformCS
     {R : Type v} [CommSemiring R] [Neg R]
     (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
     (horth : ∀ A : Matrix ι ι R,
       IsOrthogonalMatrix (qrGivensSweepQCS coeff (qrGivensTailList ι) A))
     (horthT : ∀ A : Matrix ι ι R,
@@ -1063,7 +1061,7 @@ noncomputable def qrGivensStrategyCoreCS
     {R : Type v} [CommSemiring R] [Neg R]
     (coeff :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
-        QRTailIdx ι → Matrix ι ι R → R × R)
+        TailIdx ι → Matrix ι ι R → R × R)
     (horth :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         ∀ A : Matrix ι ι R,
@@ -1077,7 +1075,7 @@ noncomputable def qrGivensStrategyCoreCS
         ∀ A : Matrix ι ι R,
           QRReady ι (qrGivensSweepQCS (coeff ι) (qrGivensTailList ι) A * A)) :
     SquareStrategyCore R where
-  SliceIdx := fun {ι} fι dι oι nι => @QRTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -1096,14 +1094,14 @@ noncomputable def qrGivensStrategyCoreCS
           funext A
           rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (QRTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       simp
     · intro A hA
-      have hlt : Fintype.card (QRTailIdx ι) < Fintype.card ι := by
-        simpa [QRTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι))
@@ -1140,7 +1138,7 @@ noncomputable def qr_givens_strategy_proofCS
     {R : Type v} [CommSemiring R] [Neg R]
     (coeff :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
-        QRTailIdx ι → Matrix ι ι R → R × R)
+        TailIdx ι → Matrix ι ι R → R × R)
     (horth :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         ∀ A : Matrix ι ι R,
@@ -1195,12 +1193,6 @@ noncomputable def qr_givens_framework_inst : SquareSubtypeInductionInstance ℝ 
     QR_P
     qr_base_univ
     qr_givens_strategy_data
-
-/--
-Every real square matrix on a finite linearly ordered index type with decidable equality
-admits a QR factorization by Givens sweeps.
--/
-alias exists_qr_decomposition_givens_basic := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 section StrongVariant
 
@@ -1307,11 +1299,13 @@ noncomputable def givensLiftEquiv
       | inl uv =>
           have hs : e.symm (Sum.inl uv) = b := by
             simpa using (congrArg e.symm h).symm
-          simp [h, hs] <;> rfl
+          simp [h, hs]
+          rfl
       | inr g =>
           have hs : e.symm (Sum.inr g) = b := by
             simpa using (congrArg e.symm h).symm
-          simp [h, hs] <;> rfl
+          simp [h, hs]
+          rfl
   right_inv := by
     intro x
     rcases x with (_ | x)
@@ -1336,19 +1330,19 @@ lemma blockDiag_one_givensEmbeddedMatrix
   ext i j
   change _ = (givensEmbeddedBlockMatrix (Unit ⊕ γ) c s) (givensLiftEquiv e i) (givensLiftEquiv e j)
   rcases i with (⟨⟩ | i) <;> rcases j with (⟨⟩ | j)
-  · simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply] <;> rfl
+  · simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix]
   · cases h : e j with
     | inl uv =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, h]
     | inr g =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, h]
   · cases h : e i with
     | inl uv =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, h]
     | inr g =>
-        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, h] <;> rfl
+        simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, h]
   · cases hi : e i <;> cases hj : e j <;>
-      simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, hi, hj] <;> rfl
+      simp [givensEmbeddedMatrix, givensLiftEquiv, givensEmbeddedBlockMatrix, Matrix.one_apply, hi, hj]
 
 /-- Adjoining a singleton identity block to a Givens matrix gives an embedded Givens matrix. -/
 lemma isGivensMatrix_blockDiag_one
@@ -1401,25 +1395,25 @@ theorem givensQRReady_headTailSubmatrixLift
     (hP :
       HasGivensQR
         (A.submatrix
-          (fun i : QRTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : QRTailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)))) :
     HasGivensQR A := by
   classical
-  let e : ι ≃ Unit ⊕ₗ QRTailIdx ι := headTailLexEquiv (α := ι)
-  let Ablk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R := Matrix.reindex e e A
+  let e : ι ≃ Unit ⊕ₗ TailIdx ι := headTailLexEquiv (α := ι)
+  let Ablk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R := Matrix.reindex e e A
   have hSlice :
       A.submatrix
-          (fun i : QRTailIdx ι => headTailEquiv.symm (Sum.inr i))
-          (fun j : QRTailIdx ι => headTailEquiv.symm (Sum.inr j)) =
+          (fun i : TailIdx ι => headTailEquiv.symm (Sum.inr i))
+          (fun j : TailIdx ι => headTailEquiv.symm (Sum.inr j)) =
         Ablk.toBlocks₂₂ := by
-    simpa [Ablk, e] using qr_headTailSlice_eq_tailBlock A
+    exact tailSlice_eq_lowerRightBlock _ A
   have hA21 : Ablk.toBlocks₂₁ = 0 := by
     exact hA
   rcases (show HasGivensQR Ablk.toBlocks₂₂ by rwa [hSlice] at hP) with
     ⟨Q', R', hQprod', hQorth', hR', hEq'⟩
-  let Qblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R :=
+  let Qblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks (1 : Matrix Unit Unit R) 0 0 Q'
-  let Rblk : Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R :=
+  let Rblk : Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R :=
     fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 R'
   have hEqA :
       A =
@@ -1439,7 +1433,7 @@ theorem givensQRReady_headTailSubmatrixLift
         (isOrthogonalMatrix_blockDiag_one hQorth')
   · have hRblk : IsUpperTriangular Rblk := by
       rw [show Rblk = (fromBlocks Ablk.toBlocks₁₁ Ablk.toBlocks₁₂ 0 R' :
-        Matrix (Unit ⊕ₗ QRTailIdx ι) (Unit ⊕ₗ QRTailIdx ι) R) by rfl]
+        Matrix (Unit ⊕ₗ TailIdx ι) (Unit ⊕ₗ TailIdx ι) R) by rfl]
       have hUpper := hR'
       dsimp [IsUpperTriangular, BlockTriangular] at hUpper ⊢
       intro i j hij
@@ -1505,7 +1499,7 @@ below the head and that its multiplier and transpose are orthogonal Givens produ
 noncomputable def qrGivensTransformStrongCS
     {R : Type v} [CommSemiring R] [Neg R]
     (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (coeff : QRTailIdx ι → Matrix ι ι R → R × R)
+    (coeff : TailIdx ι → Matrix ι ι R → R × R)
     (horth : ∀ A : Matrix ι ι R,
       IsOrthogonalMatrix (qrGivensSweepQCS coeff (qrGivensTailList ι) A))
     (hprod : ∀ A : Matrix ι ι R,
@@ -1557,7 +1551,7 @@ noncomputable def qrGivensStrategyCoreStrongCS
     {R : Type v} [CommSemiring R] [Neg R]
     (coeff :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
-        QRTailIdx ι → Matrix ι ι R → R × R)
+        TailIdx ι → Matrix ι ι R → R × R)
     (horth :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         ∀ A : Matrix ι ι R,
@@ -1579,7 +1573,7 @@ noncomputable def qrGivensStrategyCoreStrongCS
         ∀ A : Matrix ι ι R,
           QRReady ι (qrGivensSweepQCS (coeff ι) (qrGivensTailList ι) A * A)) :
     SquareStrategyCore R where
-  SliceIdx := fun {ι} fι dι oι nι => @QRTailIdx ι fι oι nι
+  SliceIdx := fun {ι} fι dι oι nι => @TailIdx ι fι oι nι
   sliceFintype := by
     intro ι fι dι oι nι
     infer_instance
@@ -1598,14 +1592,14 @@ noncomputable def qrGivensStrategyCoreStrongCS
           funext A
           rfl
         μ := fun _ => Fintype.card ι
-        μ_slice := fun _ => Fintype.card (QRTailIdx ι)
+        μ_slice := fun _ => Fintype.card (TailIdx ι)
         μ_mono := ?_
         slice_progress := ?_ }
     · intro A t
       simp
     · intro A hA
-      have hlt : Fintype.card (QRTailIdx ι) < Fintype.card ι := by
-        simpa [QRTailIdx] using
+      have hlt : Fintype.card (TailIdx ι) < Fintype.card ι := by
+        simpa [TailIdx] using
           (Fintype.card_subtype_lt
             (p := fun a : ι => a ≠ headElem (α := ι))
             (x := headElem (α := ι))
@@ -1647,7 +1641,7 @@ noncomputable def qr_givens_strategy_proof_strongCS
     {R : Type v} [CommSemiring R] [Neg R]
     (coeff :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
-        QRTailIdx ι → Matrix ι ι R → R × R)
+        TailIdx ι → Matrix ι ι R → R × R)
     (horth :
       ∀ (ι : Type u) [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι],
         ∀ A : Matrix ι ι R,
@@ -1748,22 +1742,6 @@ theorem exists_givens_qr_with_product_trace
     (A : Matrix ι ι ℝ) : GivensQRTrace A :=
   givensQRTrace_of_hasGivensQR
     (exists_qr_decomposition_givens A)
-
-/--
-For each real square matrix on a finite linearly ordered index type with decidable equality,
-there is a QR factorization whose final orthogonal factor is the product of a list of
-embedded Givens matrices.
--/
-theorem exists_givens_qr_with_trace
-    {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι]
-    (A : Matrix ι ι ℝ) : GivensQRTrace A :=
-  exists_givens_qr_with_product_trace A
-
-/--
-Ordinary QR existence for real square matrices on finite linearly ordered index types with
-decidable equality follows by retaining the factors of Givens product QR.
--/
-alias exists_qr_decomposition_givens_hasQR := _root_.MatDecompFormal.Instances.exists_qr_decomposition
 
 end StrongVariant
 
@@ -1967,7 +1945,7 @@ lemma isUnitaryMatrix_complexGivensEmbeddedMatrix
 /-- Apply the complex Givens block to the least index and the tail index i, fixing the other coordinates. -/
 noncomputable def complexGivensPairMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (c s : ℂ) : Matrix ι ι ℂ :=
+    (i : TailIdx ι) (c s : ℂ) : Matrix ι ι ℂ :=
   complexGivensEmbeddedMatrix (givensPairEquiv i) c s
 
 /--
@@ -1980,14 +1958,14 @@ the individual factors in ordered products of complex Givens rotations.
 def IsComplexGivensMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [hne : Nonempty ι]
     (Q : Matrix ι ι ℂ) : Prop :=
-  ∃ i : QRTailIdx ι, ∃ c s : ℂ,
+  ∃ i : TailIdx ι, ∃ c s : ℂ,
     star c * c + star s * s = 1 ∧
       Q = complexGivensPairMatrix i c s
 
 /-- The rotation on the least index and i is unitary for normalized coefficients. -/
 lemma isUnitaryMatrix_complexGivensPairMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (c s : ℂ)
+    (i : TailIdx ι) (c s : ℂ)
     (hcs : star c * c + star s * s = 1) :
     IsUnitaryMatrix (complexGivensPairMatrix i c s) :=
   isUnitaryMatrix_complexGivensEmbeddedMatrix (givensPairEquiv i) c s hcs
@@ -1995,7 +1973,7 @@ lemma isUnitaryMatrix_complexGivensPairMatrix
 /-- The embedded pair matrix with normalized coefficients is a complex Givens matrix. -/
 theorem complexGivensPairMatrix_isComplexGivensMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (c s : ℂ)
+    (i : TailIdx ι) (c s : ℂ)
     (hcs : star c * c + star s * s = 1) :
     IsComplexGivensMatrix (complexGivensPairMatrix i c s) :=
   ⟨i, c, s, hcs, rfl⟩
@@ -2034,7 +2012,7 @@ lemma complexGivensEmbeddedBlockMatrix_conjTranspose
 /-- The adjoint rotates the same pair of indices with coefficients (star c, -s). -/
 lemma complexGivensPairMatrix_conjTranspose
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (c s : ℂ) :
+    (i : TailIdx ι) (c s : ℂ) :
     (complexGivensPairMatrix i c s)ᴴ =
       complexGivensPairMatrix i (star c) (-s) := by
   simp [complexGivensPairMatrix, complexGivensEmbeddedMatrix,
@@ -2060,7 +2038,7 @@ theorem isComplexGivensMatrix_conjTranspose
 second row of the two-coordinate block acting on the two selected entries. -/
 lemma complexGivensPairMatrix_mul_apply_target_head
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (c s : ℂ) (A : Matrix ι ι ℂ) :
+    (i : TailIdx ι) (c s : ℂ) (A : Matrix ι ι ℂ) :
     ((complexGivensPairMatrix i c s) * A) i.1 (headElem (α := ι)) =
       -star s * A (headElem (α := ι)) (headElem (α := ι)) +
         star c * A i.1 (headElem (α := ι)) := by
@@ -2081,7 +2059,7 @@ lemma complexGivensPairMatrix_mul_apply_target_head
 /-- The rotation for i fixes the least-column entry in each tail row k ≠ i. -/
 lemma complexGivensPairMatrix_mul_apply_other_head
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i k : QRTailIdx ι) (c s : ℂ) (A : Matrix ι ι ℂ) (hk : k ≠ i) :
+    (i k : TailIdx ι) (c s : ℂ) (A : Matrix ι ι ℂ) (hk : k ≠ i) :
     ((complexGivensPairMatrix i c s) * A) k.1 (headElem (α := ι)) =
       A k.1 (headElem (α := ι)) := by
   let e := givensPairEquiv i
@@ -2105,7 +2083,7 @@ lemma complexGivensPairMatrix_mul_apply_other_head
 /-- Select coefficients from the least-row and i-row entries of the current least column. -/
 noncomputable def complexGivensCoeff
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (A : Matrix ι ι ℂ) : ℂ × ℂ :=
+    (i : TailIdx ι) (A : Matrix ι ι ℂ) : ℂ × ℂ :=
   (complexGivensC (A (headElem (α := ι)) (headElem (α := ι)))
       (A i.1 (headElem (α := ι))),
     complexGivensS (A (headElem (α := ι)) (headElem (α := ι)))
@@ -2114,7 +2092,7 @@ noncomputable def complexGivensCoeff
 /-- The selected coefficients have squared norms summing to one. -/
 lemma complexGivensCoeff_norm
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (A : Matrix ι ι ℂ) :
+    (i : TailIdx ι) (A : Matrix ι ι ℂ) :
     let cs := complexGivensCoeff i A
     star cs.1 * cs.1 + star cs.2 * cs.2 = 1 := by
   simpa [complexGivensCoeff] using
@@ -2125,7 +2103,7 @@ lemma complexGivensCoeff_norm
 /-- Rotating with the selected coefficients zeros the least-column entry in row i. -/
 lemma complexGivensCoeff_zero
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (A : Matrix ι ι ℂ) :
+    (i : TailIdx ι) (A : Matrix ι ι ℂ) :
     let cs := complexGivensCoeff i A
     ((complexGivensPairMatrix i cs.1 cs.2) * A) i.1 (headElem (α := ι)) = 0 := by
   dsimp [complexGivensCoeff]
@@ -2137,7 +2115,7 @@ lemma complexGivensCoeff_zero
 /-- The rotation selected from the least-column entries is a normalized embedded Givens matrix. -/
 lemma complexGivensCoeff_pair_isComplexGivensMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (i : QRTailIdx ι) (A : Matrix ι ι ℂ) :
+    (i : TailIdx ι) (A : Matrix ι ι ℂ) :
     let cs := complexGivensCoeff i A
     IsComplexGivensMatrix (complexGivensPairMatrix i cs.1 cs.2) := by
   exact complexGivensPairMatrix_isComplexGivensMatrix i _ _
@@ -2147,7 +2125,7 @@ lemma complexGivensCoeff_pair_isComplexGivensMatrix
 produced by the preceding steps. -/
 noncomputable def complexGivensSweepMatrix
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    List (QRTailIdx ι) → Matrix ι ι ℂ → Matrix ι ι ℂ
+    List (TailIdx ι) → Matrix ι ι ℂ → Matrix ι ι ℂ
   | [], A => A
   | i :: is, A =>
       let cs := complexGivensCoeff i A
@@ -2156,7 +2134,7 @@ noncomputable def complexGivensSweepMatrix
 /-- The accumulated left multiplier, with later rotations to the left of earlier rotations. -/
 noncomputable def complexGivensSweepQ
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    List (QRTailIdx ι) → Matrix ι ι ℂ → Matrix ι ι ℂ
+    List (TailIdx ι) → Matrix ι ι ℂ → Matrix ι ι ℂ
   | [], _ => 1
   | i :: is, A =>
       let cs := complexGivensCoeff i A
@@ -2167,7 +2145,7 @@ noncomputable def complexGivensSweepQ
 /-- Applying the accumulated multiplier to the original matrix gives the swept matrix. -/
 lemma complexGivensSweepQ_mul_eq
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℂ),
       complexGivensSweepQ l A * A = complexGivensSweepMatrix l A
   | [], A => by simp [complexGivensSweepQ, complexGivensSweepMatrix]
   | i :: is, A => by
@@ -2177,7 +2155,7 @@ lemma complexGivensSweepQ_mul_eq
 /-- The accumulated multiplier for any list of tail rows is unitary. -/
 lemma complexGivensSweepQ_unitary
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℂ),
       IsUnitaryMatrix (complexGivensSweepQ l A)
   | [], A => by
       simpa [complexGivensSweepQ] using (isUnitaryMatrix_one : IsUnitaryMatrix (1 : Matrix ι ι ℂ))
@@ -2194,7 +2172,7 @@ lemma complexGivensSweepQ_unitary
 /-- The factors in left-to-right product order, with later rotations listed first. -/
 noncomputable def complexGivensSweepSteps
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    List (QRTailIdx ι) → Matrix ι ι ℂ → List (Matrix ι ι ℂ)
+    List (TailIdx ι) → Matrix ι ι ℂ → List (Matrix ι ι ℂ)
   | [], _ => []
   | i :: is, A =>
       let cs := complexGivensCoeff i A
@@ -2205,7 +2183,7 @@ noncomputable def complexGivensSweepSteps
 /-- Every factor of the sweep is a normalized embedded complex Givens matrix. -/
 lemma complexGivensSweepSteps_all
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℂ),
       ∀ M ∈ complexGivensSweepSteps l A, IsComplexGivensMatrix M
   | [], _A, M, hM => by
       cases hM
@@ -2223,7 +2201,7 @@ lemma complexGivensSweepSteps_all
 /-- The ordered product of sweep factors is the accumulated left multiplier. -/
 lemma complexGivensSweepSteps_product
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ),
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℂ),
       matrixProduct (complexGivensSweepSteps l A) =
         complexGivensSweepQ l A
   | [], A => by
@@ -2247,14 +2225,14 @@ lemma complexGivensSweepSteps_product
 and reversing their product order. -/
 noncomputable def complexGivensSweepAdjointSteps
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ) :
+    (l : List (TailIdx ι)) (A : Matrix ι ι ℂ) :
     List (Matrix ι ι ℂ) :=
   (complexGivensSweepSteps l A).map Matrix.conjTranspose |>.reverse
 
 /-- Each reversed adjoint factor is a normalized embedded complex Givens matrix. -/
 lemma complexGivensSweepAdjointSteps_all
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ) :
+    (l : List (TailIdx ι)) (A : Matrix ι ι ℂ) :
     ∀ M ∈ complexGivensSweepAdjointSteps l A, IsComplexGivensMatrix M := by
   intro M hM
   rw [complexGivensSweepAdjointSteps] at hM
@@ -2266,7 +2244,7 @@ lemma complexGivensSweepAdjointSteps_all
 /-- The ordered product of reversed adjoint factors is the adjoint of the sweep multiplier. -/
 lemma complexGivensSweepAdjointSteps_product
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι]
-    (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ) :
+    (l : List (TailIdx ι)) (A : Matrix ι ι ℂ) :
     matrixProduct (complexGivensSweepAdjointSteps l A) =
       (complexGivensSweepQ l A)ᴴ := by
   rw [complexGivensSweepAdjointSteps,
@@ -2276,7 +2254,7 @@ lemma complexGivensSweepAdjointSteps_product
 /-- The sweep preserves the least-column entry in a tail row absent from its list. -/
 lemma complexGivensSweepMatrix_preserves_head_of_not_mem
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ (l : List (QRTailIdx ι)) (A : Matrix ι ι ℂ) {k : QRTailIdx ι},
+    ∀ (l : List (TailIdx ι)) (A : Matrix ι ι ℂ) {k : TailIdx ι},
       k ∉ l →
         complexGivensSweepMatrix l A k.1 (headElem (α := ι)) =
           A k.1 (headElem (α := ι))
@@ -2302,8 +2280,8 @@ lemma complexGivensSweepMatrix_preserves_head_of_not_mem
 /-- A sweep over a duplicate-free list zeros the least-column entries in all listed rows. -/
 lemma complexGivensSweepMatrix_zero_of_mem
     {ι : Type u} [Fintype ι] [DecidableEq ι] [LinearOrder ι] [Nonempty ι] :
-    ∀ {l : List (QRTailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι ℂ)
-      {k : QRTailIdx ι},
+    ∀ {l : List (TailIdx ι)} (_hnd : l.Nodup) (A : Matrix ι ι ℂ)
+      {k : TailIdx ι},
       k ∈ l → complexGivensSweepMatrix l A k.1 (headElem (α := ι)) = 0
   | [], _hnd, A, k, hk => by cases hk
   | i :: is, hnd, A, k, hk => by
@@ -2338,7 +2316,7 @@ lemma complexGivensSweep_ready
   have hi_mem : i ∈ qrGivensTailList ι := by
     simp [qrGivensTailList]
   exact complexGivensSweepMatrix_zero_of_mem
-    ((Finset.univ : Finset (QRTailIdx ι)).nodup_toList) A hi_mem
+    ((Finset.univ : Finset (TailIdx ι)).nodup_toList) A hi_mem
 
 end ComplexSweep
 

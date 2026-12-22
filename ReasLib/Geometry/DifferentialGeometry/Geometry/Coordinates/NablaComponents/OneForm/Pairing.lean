@@ -23,7 +23,6 @@ variable {I : ModelWithCorners 𝕜 E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M]
 
-
 omit [IsManifold I 2 M] in
 omit [CompleteSpace 𝕜] in
 theorem oneForm_pair_coordFrame_eventually
@@ -123,7 +122,7 @@ theorem oneForm_pair_coordFrame_product_rule
       mvfderiv (I := I) (fun y : M => α y (fun _ : Fin 1 => Z y)) x₀ (X x₀) =
         mvfderiv (I := I)
           (fun y : M => ∑ j : CoordinateIdx (𝕜 := 𝕜) E, zfun j y * afun j y) x₀ (X x₀) := by
-    exact oneForm_mvfderiv_congr_eventually (I := I) (X x₀) (by
+    exact mvfderiv_congr_eventually (I := I) (X x₀) (by
       simpa [zfun, afun] using hpair_ev)
   rw [hderiv_congr]
   have hsum_fun :
@@ -133,14 +132,14 @@ theorem oneForm_pair_coordFrame_product_rule
     funext y
     simp
   rw [hsum_fun]
-  rw [oneForm_mvfderiv_finset_sum (I := I) (t := Finset.univ)
+  rw [mvfderiv_finset_sum (I := I) (t := Finset.univ)
     (f := fun j y => zfun j y * afun j y) (x := x₀) (v := X x₀)]
   · refine Finset.sum_congr rfl fun j _ => ?_
-    rw [oneForm_mvfderiv_mul (I := I) (f := zfun j) (g := afun j) (x := x₀)
+    rw [mvfderiv_mul (I := I) (f := zfun j) (g := afun j) (x := x₀)
       (v := X x₀) (hdiff_z j) (hdiff_α j)]
     have hzj : zfun j x₀ = z j := by
       rw [hz j]
-      exact oneForm_coordinateFrame_coeff_at_base_eq_coord (I := I) x₀ (Z x₀) j
+      exact coordinateFrameAt_coeff_eq_toBasis_coord (I := I) x₀ (Z x₀) j
     have hdzj : mvfderiv (I := I) (zfun j) x₀ (X x₀) = dz j := by
       exact (hdz j).symm
     have haj :

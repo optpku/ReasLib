@@ -341,82 +341,6 @@ theorem exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiber
   rw [Real.sq_sqrt hsum_nn]
   exact hfin
 
-private noncomputable def outerPairBilinChartα (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
-    TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
-  haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap
-    { toFun := fun X => ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        (chartInvGramMatrix (I := I) g α x k l * K X (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x)) •
-          (ContinuousLinearMap.flip Dd (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x))
-      map_add' := fun X X' => by
-        ext Y'
-        simp only [add_apply, FunLike.coe_sum,
-          FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply,
-          ContinuousLinearMap.flip_apply, map_add, smul_eq_mul]
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [← Finset.sum_add_distrib]
-        refine Finset.sum_congr rfl (fun l _ => ?_)
-        ring
-      map_smul' := fun c X => by
-        ext Y'
-        simp only [smul_apply, FunLike.coe_sum,
-          FunLike.coe_smul, Finset.sum_apply, Pi.smul_apply,
-          ContinuousLinearMap.flip_apply, map_smul, smul_eq_mul, RingHom.id_apply]
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun l _ => ?_)
-        ring }
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma outerPairBilinChartα_apply (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (X X' : TangentSpace I x) :
-    outerPairBilinChartα (I := I) g α K Dd X X' =
-      ∑ k : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g α x k l *
-          (K X (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) *
-            Dd X' (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x)) := by
-  rw [outerPairBilinChartα, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
-  simp only [sum_apply, smul_apply, smul_eq_mul,
-    ContinuousLinearMap.flip_apply]
-  refine Finset.sum_congr rfl (fun k _ => ?_)
-  refine Finset.sum_congr rfl (fun l _ => ?_)
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma double_frame_bilin_trace_chartα
-    (g : SmoothRiemannianMetric I M) (α : M) {x : M}
-    (hxbase : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (K Dd : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    (B : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (hB : ∀ i j, g.inner x (B i) (B j) = if i = j then (1 : ℝ) else 0) :
-    ∑ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
-      ∑ m, ∑ n, chartInvGramMatrix (I := I) g α x m n *
-        (∑ k, ∑ l, chartInvGramMatrix (I := I) g α x k l *
-          (K (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) *
-            Dd (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α n x) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α l x))) := by
-  classical
-  have hinner : ∀ a, ∑ b, K (B a) (B b) * Dd (B a) (B b) =
-      outerPairBilinChartα (I := I) g α K Dd (B a) (B a) := by
-    intro a
-    rw [outerPairBilinChartα_apply]
-    have h := orthonormal_basis_bilin_trace_chartα (I := I) g α hxbase
-      (innerPairBilin (I := I) x K Dd (B a)) B hB
-    simp only [innerPairBilin_apply, smul_eq_mul] at h
-    rw [h]
-  rw [Finset.sum_congr rfl (fun a _ => hinner a)]
-  have hout := orthonormal_basis_bilin_trace_chartα (I := I) g α hxbase
-    (outerPairBilinChartα (I := I) g α K Dd) B hB
-  simp only [smul_eq_mul] at hout
-  rw [hout]
-  refine Finset.sum_congr rfl (fun m _ => ?_)
-  refine Finset.sum_congr rfl (fun n _ => ?_)
-  rw [outerPairBilinChartα_apply]
-
 private def toModelEvalCLM (s : ℕ) (x : M) (v : Fin s → E) :
     Tensor0SSpace s I x →L[ℝ] ℝ :=
   haveI : FiniteDimensional ℝ (Tensor0SSpace s I x) := inferInstance
@@ -659,10 +583,10 @@ private lemma curvatureDecompositionMonomialBiContrFibAppY_chartCoord_jointContM
                 (σp i)))))
       ((chartAt H α).source ×ˢ metricPerturbationPathDomain δ δ) := by
     refine contMDiffOn_finsetSum (fun m _ => contMDiffOn_finsetSum (fun n _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T 0
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T 0
       hδ hδZ α m n).mul ?_
     refine contMDiffOn_finsetSum (fun k _ => contMDiffOn_finsetSum (fun l _ => ?_))
-    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn_free (I := I) g₀ T 0
+    refine (metricPerturbationPath_chartInvGramMatrix_jointContMDiffOn (I := I) g₀ T 0
       hδ hδZ α k l).mul ?_
     refine (hWpair m k).mul ?_
     refine (hYtuple (fun i => (Fin.cons n (Fin.cons l ![σc 0, σc 1]) :

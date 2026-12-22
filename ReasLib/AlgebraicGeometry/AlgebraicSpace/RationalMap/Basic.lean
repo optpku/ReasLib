@@ -68,7 +68,7 @@ theorem domainInf_condition {U V X : AlgebraicSpace S} (ι : U ⟶ X) (j : V ⟶
 /-- The fibre product of two open immersions into `X` remains an open immersion into `X`. -/
 instance instIsOpenImmersionDomainInfHom {U V X : AlgebraicSpace S} (ι : U ⟶ X) (j : V ⟶ X)
     [IsOpenImmersion ι] [IsOpenImmersion j] : IsOpenImmersion (domainInfHom ι j) := by
-  letI : MorphismProperty.IsStableUnderComposition
+  let : MorphismProperty.IsStableUnderComposition
       (MorphismProperty.over (@AlgebraicGeometry.IsOpenImmersion) :
         MorphismProperty (Over S)) :=
     ⟨fun f g hf hg ↦ MorphismProperty.comp_mem

@@ -26,7 +26,7 @@ theorem hasGradientAt_const_mul_norm_sub_sq
     convert! (hasStrictFDerivAt_norm_sq (x - a)).hasFDerivAt.comp x
       ((hasFDerivAt_id x).sub_const a) using 1
     ext y
-    simp [InnerProductSpace.toDual_apply_apply, real_inner_smul_left, two_mul]
+    simp [InnerProductSpace.toDual_apply_apply, two_mul]
   simpa [smul_smul, mul_comm] using hsq.const_mul c
 
 @[expose] public section

@@ -6,6 +6,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Complex.HyperbolicBounds
+public import ReasLib.Analysis.Fourier.TruncatedExponential
 public import ReasLib.Analysis.Meromorphic.Residue
 import ReasLib.Analysis.Meromorphic.SimplePole
 
@@ -111,9 +112,6 @@ theorem Phi_star.meromorphic (ν ε : ℝ) : Meromorphic (Phi_star ν ε) := by
   unfold Phi_star B mulCoth coth
   simp_rw [Complex.tanh_eq_sinh_div_cosh]
   fun_prop
-
-theorem w_re (ν : ℝ) (z : ℂ) : (-2 * π * I * z + ν).re = 2 * π * z.im + ν := by
-  simp
 
 /-- The row of possible poles. -/
 def pole (ν : ℝ) (n : ℤ) : ℂ := n - I * ν / (2 * π)

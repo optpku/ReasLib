@@ -40,7 +40,7 @@ theorem image_closedBall_eq_closure_inside_of_boundary_eq (F : Plane ≃ₜ Plan
     F '' closedBall (0 : Plane) 1 =
         F '' closure (Schoenflies.inside (sphere (0 : Plane) 1)) := by rw [hclosed]
     _ = closure (Schoenflies.inside (F '' sphere (0 : Plane) 1)) := by
-      rw [F.image_closure, image_inside]
+      rw [F.image_closure, Schoenflies.image_inside_homeomorph]
     _ = closure (Schoenflies.inside (range e)) := by rw [hboundary]
 
 theorem exists_homeomorph_closedBall_closure_inside_of_partialDiffeomorph

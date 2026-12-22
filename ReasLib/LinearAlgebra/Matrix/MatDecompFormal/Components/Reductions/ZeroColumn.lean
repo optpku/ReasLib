@@ -57,8 +57,7 @@ noncomputable def ZeroColumnMethod
         (A.submatrix (fun i => er.symm (Sum.inr i)) (fun j => ec.symm (Sum.inr j)))) = A
     have h_slice_eq_A₂₂ :
         A.submatrix (fun i => er.symm (Sum.inr i)) (fun j => ec.symm (Sum.inr j)) = A'.toBlocks₂₂ := by
-      simpa [A'] using
-        submatrix_inr_inr_eq_toBlocks₂₂ er ec A
+      simp [A']
     rw [h_slice_eq_A₂₂]
     -- Prove that the left blocks A₁₁ and A₂₁ of A' are both zero
     have h_zero_blocks : A'.toBlocks₁₁ = 0 ∧ A'.toBlocks₂₁ = 0 := by

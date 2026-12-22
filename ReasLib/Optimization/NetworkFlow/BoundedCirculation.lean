@@ -35,13 +35,13 @@ variable {V A : Type} [Fintype A]
 outgoing flows agree at every vertex and which lie between the given bounds coordinatewise. -/
 @[expose]
 def boundedCirculations (tail head : A → V) (ℓ u : A → ℝ) : Set (A → ℝ) :=
-  {x | (∀ v : V, incoming head x v = outgoing tail x v) ∧ ℓ ≤ x ∧ x ≤ u}
+  {x | (∀ v : V, flowAt head x v = flowAt tail x v) ∧ ℓ ≤ x ∧ x ≤ u}
 
 /-- An arc vector is a bounded circulation exactly when it conserves flow at every vertex and
 lies between the lower and upper bounds on every arc. -/
 theorem mem_boundedCirculations_iff {tail head : A → V} {ℓ u x : A → ℝ} :
     x ∈ boundedCirculations tail head ℓ u ↔
-      (∀ v : V, incoming head x v = outgoing tail x v) ∧ ℓ ≤ x ∧ x ≤ u :=
+      (∀ v : V, flowAt head x v = flowAt tail x v) ∧ ℓ ≤ x ∧ x ≤ u :=
   Iff.rfl
 
 private lemma incomingCutArcs_eq_filter (tail head : A → V) (X : Finset V) :
@@ -61,7 +61,7 @@ private lemma outgoingCutArcs_eq_filter (tail head : A → V) (X : Finset V) :
 /-- Summing the vertex-balance equations over a finite side shows that the total flow entering
 the side equals the total flow leaving it. -/
 private lemma cutBalance_of_conservation (tail head : A → V) (x : A → ℝ)
-    (hbalance : ∀ v : V, incoming head x v = outgoing tail x v) (X : Finset V) :
+    (hbalance : ∀ v : V, flowAt head x v = flowAt tail x v) (X : Finset V) :
     Finset.sum (incomingCutArcs tail head X) x =
       Finset.sum (outgoingCutArcs tail head X) x := by
   have hzero : Finset.sum X (vertexBalance tail head x) = 0 := by
@@ -108,18 +108,18 @@ theorem cutCondition_of_mem_boundedCirculations
 
 private lemma flowBalance_of_not_mem_incidentVertexSupport
     (tail head : A → V) (x : A → ℝ) {v : V} (hv : v ∉ incidentVertexSupport tail head) :
-    incoming head x v = outgoing tail x v := by
-  have hin : incomingArcs head v = ∅ := by
+    flowAt head x v = flowAt tail x v := by
+  have hin : arcsAt head v = ∅ := by
     ext a
-    simp only [mem_incomingArcs_iff, Finset.notMem_empty, iff_false]
+    simp only [mem_arcsAt_iff, Finset.notMem_empty, iff_false]
     intro ha
     exact hv (ha ▸ head_mem_incidentVertexSupport tail head a)
-  have hout : outgoingArcs tail v = ∅ := by
+  have hout : arcsAt tail v = ∅ := by
     ext a
-    simp only [mem_outgoingArcs_iff, Finset.notMem_empty, iff_false]
+    simp only [mem_arcsAt_iff, Finset.notMem_empty, iff_false]
     intro ha
     exact hv (ha ▸ tail_mem_incidentVertexSupport tail head a)
-  simp [incoming_def, outgoing_def, hin, hout]
+  simp [flowAt_def, hin, hout]
 
 /-- For pointwise ordered arc bounds, a bounded circulation exists if and only if the incoming
 lower bounds sum to at most the outgoing upper bounds on every vertex subset. -/
@@ -164,7 +164,7 @@ theorem boundedCirculations_nonempty_iff_cutCondition
         cutCapacity tail' head' cap' S at hvalue
       linarith [hcut_lower, hcut_upper, hvalue]
     have hfeas : IsFeasibleSTFlow tail' head' LowerBound.Vertex.source LowerBound.Vertex.sink cap' f :=
-      hmax.isFeasibleSTFlow
+      hmax.toIsFeasibleSTFlow
     have hsource_eq :
         stFlowValue tail' head' LowerBound.Vertex.source f =
           cutCapacity tail' head' cap'
@@ -200,8 +200,8 @@ theorem boundedCirculations_nonempty_iff_cutCondition
       by_cases hv : v ∈ incidentVertexSupport tail head
       · let sv : LowerBound.SupportVertex tail head := ⟨v, hv⟩
         have hnode_balance :
-            incoming head' f (LowerBound.Vertex.node v) =
-              outgoing tail' f (LowerBound.Vertex.node v) := by
+            flowAt head' f (LowerBound.Vertex.node v) =
+              flowAt tail' f (LowerBound.Vertex.node v) := by
           exact hfeas.toIsSTFlow.conservation (LowerBound.Vertex.node v) (by simp) (by simp)
         have hsource_arc :
             f (LowerBound.sourceArc sv) = LowerBound.sourceCapacity tail head ℓ sv := by
@@ -215,33 +215,33 @@ theorem boundedCirculations_nonempty_iff_cutCondition
               LowerBound.Vertex.sink ∉ LowerBound.fullSourceSide tail head
             exact ⟨Or.inr ⟨sv, rfl⟩, (LowerBound.isSTCutSide_fullSourceSide tail head).2⟩)
         have hin :
-            incoming head' f (LowerBound.Vertex.node v) =
-              incoming head y v + f (LowerBound.sourceArc sv) := by
+            flowAt head' f (LowerBound.Vertex.node v) =
+              flowAt head y v + f (LowerBound.sourceArc sv) := by
           simpa [y] using LowerBound.incoming_node tail head f v hv
         have hout :
-            outgoing tail' f (LowerBound.Vertex.node v) =
-              outgoing tail y v + f (LowerBound.sinkArc sv) := by
+            flowAt tail' f (LowerBound.Vertex.node v) =
+              flowAt tail y v + f (LowerBound.sinkArc sv) := by
           simpa [y] using LowerBound.outgoing_node tail head f v hv
         have hy_balance :
-            incoming head y v + LowerBound.sourceCapacity tail head ℓ sv =
-              outgoing tail y v + LowerBound.sinkCapacity tail head ℓ sv := by
+            flowAt head y v + LowerBound.sourceCapacity tail head ℓ sv =
+              flowAt tail y v + LowerBound.sinkCapacity tail head ℓ sv := by
           calc
-            incoming head y v + LowerBound.sourceCapacity tail head ℓ sv
-                = incoming head y v + f (LowerBound.sourceArc sv) := by rw [hsource_arc]
-            _ = incoming head' f (LowerBound.Vertex.node v) := hin.symm
-            _ = outgoing tail' f (LowerBound.Vertex.node v) := hnode_balance
-            _ = outgoing tail y v + f (LowerBound.sinkArc sv) := hout
-            _ = outgoing tail y v + LowerBound.sinkCapacity tail head ℓ sv := by rw [hsink_arc]
+            flowAt head y v + LowerBound.sourceCapacity tail head ℓ sv
+                = flowAt head y v + f (LowerBound.sourceArc sv) := by rw [hsource_arc]
+            _ = flowAt head' f (LowerBound.Vertex.node v) := hin.symm
+            _ = flowAt tail' f (LowerBound.Vertex.node v) := hnode_balance
+            _ = flowAt tail y v + f (LowerBound.sinkArc sv) := hout
+            _ = flowAt tail y v + LowerBound.sinkCapacity tail head ℓ sv := by rw [hsink_arc]
         have hcap_diff :
             LowerBound.sourceCapacity tail head ℓ sv - LowerBound.sinkCapacity tail head ℓ sv =
-              incoming head ℓ v - outgoing tail ℓ v := by
+              flowAt head ℓ v - flowAt tail ℓ v := by
           simpa [vertexBalance] using LowerBound.sourceCapacity_sub_sinkCapacity tail head ℓ sv
         have hinx :
-            incoming head x v = incoming head ℓ v + incoming head y v := by
-          simp only [x, incoming_def, Finset.sum_add_distrib]
+            flowAt head x v = flowAt head ℓ v + flowAt head y v := by
+          simp only [x, flowAt_def, Finset.sum_add_distrib]
         have houtx :
-            outgoing tail x v = outgoing tail ℓ v + outgoing tail y v := by
-          simp only [x, outgoing_def, Finset.sum_add_distrib]
+            flowAt tail x v = flowAt tail ℓ v + flowAt tail y v := by
+          simp only [x, flowAt_def, Finset.sum_add_distrib]
         linarith
       · exact flowBalance_of_not_mem_incidentVertexSupport tail head x hv
     · intro a

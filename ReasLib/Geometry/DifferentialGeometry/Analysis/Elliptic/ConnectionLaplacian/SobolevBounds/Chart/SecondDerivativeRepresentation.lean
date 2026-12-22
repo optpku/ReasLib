@@ -22,9 +22,7 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold ContinuousLinearMap Filter
 open MeasureTheory
@@ -54,22 +52,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-noncomputable local instance rawConnLapModelDualNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance rawConnLapModelDualNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance rawConnLapModelBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance rawConnLapModelBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
 
 private lemma aemeasurable_fintype_sum_two
     {α ι κ : Type*} [MeasurableSpace α] [Fintype ι] [Fintype κ]
@@ -1480,25 +1462,6 @@ private lemma chartTargetEuclid_eq_of_chartAt_eq
   unfold DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
   rw [extChartAt_eq_of_chartAt_eq (I := I) (M := M) h_eq]
 
-private lemma sum_sq_le_sq_sum_finset
-    {ι : Type*} (s : Finset ι) (f : ι → ℝ≥0∞) :
-    ∑ i ∈ s, (f i) ^ 2 ≤ (∑ i ∈ s, f i) ^ 2 := by
-  classical
-  set S : ℝ≥0∞ := ∑ i ∈ s, f i with hS_def
-  have hS_sq : S ^ 2 = S * S := sq S
-  have hineq : ∀ i ∈ s, (f i) ^ 2 ≤ f i * S := by
-    intro i hi
-    have hi_le_S : f i ≤ S := Finset.single_le_sum
-      (f := f) (fun _ _ => zero_le) hi
-    have hsq_eq : (f i) ^ 2 = f i * f i := sq (f i)
-    rw [hsq_eq]
-    exact mul_le_mul_of_nonneg_left hi_le_S (zero_le)
-  calc ∑ i ∈ s, (f i) ^ 2
-      ≤ ∑ i ∈ s, f i * S := Finset.sum_le_sum hineq
-    _ = (∑ i ∈ s, f i) * S := by rw [← Finset.sum_mul]
-    _ = S * S := by rw [← hS_def]
-    _ = S ^ 2 := hS_sq.symm
-
 private lemma tsum_sq_le_sq_tsum_ennreal
     {ι : Type*} (f : ι → ℝ≥0∞) :
     ∑' i, (f i) ^ 2 ≤ (∑' i, f i) ^ 2 := by
@@ -1798,17 +1761,6 @@ private lemma tangent_continuousLinearMapAt_eq_of_chartAt_eq
   congr 1
   exact Subtype.ext h_chart
 
-private lemma finset_sum_sq_le_card_mul_sum_sq
-    {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
-    (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
-  classical
-  have hbase := Finset.sum_mul_sq_le_sq_mul_sq s
-    (fun _ : ι => (1 : ℝ)) f
-  simp only [one_mul, one_pow] at hbase
-  have h_sum_one : (∑ _i ∈ s, (1 : ℝ)) = (s.card : ℝ) := by simp
-  rw [h_sum_one] at hbase
-  exact hbase
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma tensorChartComponentRaw_chartTransition_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -1889,7 +1841,7 @@ private lemma tensorChartComponentRaw_sq_chartTransition_bound
   have hCS : (∑ Q, f Q) ^ 2 ≤
       ((Finset.univ : Finset (TensorCompIdx (E := E) r s)).card : ℝ) *
         ∑ Q, (f Q) ^ 2 :=
-    finset_sum_sq_le_card_mul_sum_sq
+    Internal.sum_finset_sq_le_card_mul_sum_sq
       (Finset.univ : Finset (TensorCompIdx (E := E) r s)) f
   refine hCS.trans ?_
   have h_sum_bound :

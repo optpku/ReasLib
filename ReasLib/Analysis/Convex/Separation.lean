@@ -588,7 +588,7 @@ theorem Convex.exists_affineSeparator_of_mem_intrinsicFrontier {G : Set F} {m : 
     exact (show (intrinsicClosure ℝ G).Nonempty from ⟨m, hclosure⟩).ofIntrinsicClosure
   obtain ⟨uₛ, huₛ⟩ := exists_carrierInteriorPoint_of_nonemptyConvex hG hGne
   -- Local instance justification (proof-local temporary data): the transported point mₛ supplies the affine span torsor nonemptiness needed by constVSub.
-  letI : Nonempty (_root_.affineSpan ℝ G) := ⟨mₛ⟩
+  let : Nonempty (_root_.affineSpan ℝ G) := ⟨mₛ⟩
   let e := AffineIsometryEquiv.constVSub ℝ mₛ
   let γ : (_root_.affineSpan ℝ G).direction →ᵃ[ℝ] F :=
     (_root_.affineSpan ℝ G).subtype.comp e.symm.toAffineEquiv.toAffineMap
@@ -941,7 +941,7 @@ private lemma areStronglySeparated_of_uniform_inner_margin {C D : Set 𝓗} {u :
   have hsSup_upper_ne_top : ((⟪d0, u⟫_ℝ : EReal) - ε) ≠ ⊤ := by
     have hfinite : (⟪d0, u⟫_ℝ : EReal) + (-ε : EReal) ≠ ⊤ :=
       EReal.add_ne_top hinner_d0_ne_top hnegε_ne_top
-    simpa [sub_eq_add_neg] using hfinite
+    simp [sub_eq_add_neg]
   have hsSup_ne_top : sSup S ≠ ⊤ :=
     ne_top_of_le_ne_top hsSup_upper_ne_top hsSup_upper
   have hsSup_ne_bot : sSup S ≠ ⊥ := by

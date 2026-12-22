@@ -46,8 +46,8 @@ and f(N) ⊆ N', then it holds for (M', N', z). -/
 lemma IndexDvd.map (h : IndexDvd M N z) (f : V →ₗ[O] U) : M' ≤ M.map f ⊔ N' → N.map f ≤ N' →
   IndexDvd M' N' z := by
   intro a b _ _ H; choose x hx y hy e using by simpa using (mem_sup.1 <| a <| H ·)
-  peel h _ x hx
-  simpa [← e, add_mem_cancel_right, hy] using b ⟨_, this, rfl⟩
+  refine (h _ x hx).imp fun _ ↦ .imp_right fun hm i ↦ ?_
+  simpa [← e, add_mem_cancel_right, hy] using b ⟨_, hm i, rfl⟩
 
 /-- Let f_i : V → U be O-linear, M ⊂ V, N' ⊂ U submodules, with `IndexDvd` holding for (M,
 f_i⁻¹(N'), z) for each i. For finite s it then holds for (Q, N', z^|s|), Q the span of N' and the

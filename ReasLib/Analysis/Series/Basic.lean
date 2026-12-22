@@ -151,7 +151,7 @@ public lemma partialSumsFromOne_add_tail {β : Type*} [AddCommMonoid β]
           partialSumsFromOne x (Nat.succ k)
               = partialSumsFromOne x k + x (k + 1) := hsum
           _ = (partialSumsFromOne x n + (Finset.Icc (n + 1) k).sum (fun i => x i)) + x (k + 1) := by
-                simp [ih hnk', add_left_comm, add_comm]
+                simp [ih hnk', add_comm]
           _ = partialSumsFromOne x n + ((Finset.Icc (n + 1) k).sum (fun i => x i) + x (k + 1)) := by
                 simp [add_assoc]
           _ = partialSumsFromOne x n + (Finset.Icc (n + 1) (Nat.succ k)).sum (fun i => x i) := by

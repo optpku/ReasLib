@@ -60,12 +60,6 @@ theorem eventually_subset_source_of_metricSourceConvergesOn
   obtain ⟨k0, hk0⟩ := h 1 zero_lt_one
   exact Filter.eventually_atTop.2 ⟨k0, fun k hk => (hk0 k hk).1⟩
 
-theorem ExhaustsByOpen.univ (M : Type u) [TopologicalSpace M] :
-    ExhaustsByOpen (fun _ : ℕ => (Set.univ : Set M)) where
-  isOpen := fun _ => isOpen_univ
-  mono_step := fun _ => Set.subset_univ _
-  subset := fun _K _ => ⟨0, fun _ _ => Set.subset_univ _⟩
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
@@ -130,7 +124,7 @@ theorem metricSourceCapture_of_metricComparisonOn
           (mfderiv I3 I3 (F.partialDiffeomorph i) y v) := hh
     rw [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
     linarith
-  have hcap := ball_subset_image_of_metric_lower_crossModel (h 0) (g i 0)
+  have hcap := PartialDiffeomorph.ball_subset_image_closedBall_of_metric_lower (h 0) (g i 0)
     (F.partialDiffeomorph i) Lp.basepoint hR hsqrt hK hsrc hlower
   have hr' : r ≤ R / Real.sqrt 2 := by
     rw [le_div_iff₀ hsqrt, hRdef]

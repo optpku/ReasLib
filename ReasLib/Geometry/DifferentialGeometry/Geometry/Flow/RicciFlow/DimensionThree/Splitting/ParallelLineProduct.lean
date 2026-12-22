@@ -12,6 +12,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.C
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorVanishing
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.DimensionThree.UniversalCover
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.UniversalCover
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank.Ancient.Rank
 
 set_option autoImplicit false
 noncomputable section
@@ -27,25 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem rm04_eq_zero_of_image_finrank_eq_zero
-    (g : SmoothRiemannianMetric I M) (x : M) (hdim : Module.finrank ℝ E = 3)
-    (hzero : Module.finrank ℝ (curvatureOperatorImageAt g x
-      (metricAlgebraicCurvatureTensorAt g x)) = 0) : metricRm04At g x = 0 := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  apply DimensionThree.metricRm04At_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero g x hdim
-  let _ : FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-      (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
-  have hrange := Submodule.finrank_eq_zero.mp hzero
-  rw [curvatureOperatorImageAt_eq_range] at hrange
-  refine ContinuousLinearMap.ext fun v => ?_
-  have hmem : curvatureOperatorEndomorphismAt g x (metricAlgebraicCurvatureTensorAt g x) v ∈
-      (curvatureOperatorEndomorphismAt g x (metricAlgebraicCurvatureTensorAt g x)).range :=
-    ⟨v, rfl⟩
-  rw [hrange] at hmem
-  exact hmem
 
 theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -74,7 +56,7 @@ theorem curvatureOperatorImageAt_finrank_eq_one_of_line [ConnectedSpace M]
   rcases curvatureOperatorImageAt_finrank_trichotomy_at_right_endpoint S hS hdim hab hcar hreg hR
     with hzero | hone | hthree
   · obtain ⟨y, hy⟩ := hnonflat
-    exact (hy (rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hzero y))).elim
+    exact (hy (Internal.rm04_eq_zero_of_image_finrank_eq_zero _ y hdim (hzero y))).elim
   · exact hone x
   · have hp := DimensionThree.leastCurvatureOperatorEigenvalueAt_pos_of_image_finrank_eq_three
       (S.base.metric b) x hdim (metricAlgebraicCurvatureTensorAt (S.base.metric b) x)

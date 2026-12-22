@@ -37,7 +37,7 @@ universe w v₁ u₁
 
 namespace CategoryTheory
 
-open Functor Limits
+open _root_.CategoryTheory.Functor Limits
 open SemiRepresentableFamily.Over
 
 variable {C : Type u₁} [Category.{v₁} C]

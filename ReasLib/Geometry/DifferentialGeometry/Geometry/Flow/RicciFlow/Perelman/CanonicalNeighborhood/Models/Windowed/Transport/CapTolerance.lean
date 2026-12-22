@@ -69,9 +69,9 @@ theorem LocalCap.exists_windowed_transport_tolerance
   have hdelta' := hdelta.trans (min_le_right _ _)
   have hd4 : delta ≤ 1 / 4 := hdelta'.trans (min_le_left _ _)
   have hdsq : delta ≤ (8 * rho + 1)⁻¹ ^ 2 := hdelta'.trans (min_le_right _ _)
-  have hbuffer : 8 * rho ≤ modelRadius delta := by
-    have hh := modelRadius_anti W.eps_pos hdsq
-    rw [modelRadius, Real.sqrt_sq (inv_nonneg.mpr hradpos.le), inv_inv] at hh
+  have hbuffer : 8 * rho ≤ Real.invSqrt delta := by
+    have hh := Real.invSqrt_anti W.eps_pos hdsq
+    rw [Real.invSqrt, Real.sqrt_sq (inv_nonneg.mpr hradpos.le), inv_inv] at hh
     linarith
   obtain ⟨necks, hmap⟩ := hd M D S delta kappa x t W hdd hS hreg rfl
   exact W.canonicalAlternative_cap_of_transported_necks L hd4 hrho.le hbuffer houter

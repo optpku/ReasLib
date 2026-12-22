@@ -638,7 +638,7 @@ private lemma existsExactCoupling_of_quantizedCoupling {d n : ℕ}
           {z | coordGridQuantizer d n z.1 ≤ coordGridQuantizer d n z.2} = 1 := by
   classical
   -- Local instance justification (proof-local temporary data): these finite sums enumerate the actual quantizer range.
-  letI : Fintype (quantizedRange d n) := (coordGridQuantizer_range_finite d n).fintype
+  let : Fintype (quantizedRange d n) := (coordGridQuantizer_range_finite d n).fintype
   let Λμ : Measure ((Fin d → ℝ) × (Fin d → ℝ)) :=
     liftedMapCoupling μ1 μ2 (quantizedRangeMap d n) ψ
   have hfst :
@@ -1076,7 +1076,7 @@ private lemma cdf_le_of_stochasticLE_finOne
                   (MeasureTheory.measureReal_add_measureReal_compl
                     (μ := (fin1RealLaw μ1 : Measure ℝ)) measurableSet_Iic)
         _ = 1 := by
-              simpa using (ProbabilityMeasure.measureReal_eq_coe_coeFn (fin1RealLaw μ1) Set.univ)
+              simp
     calc
       ProbabilityTheory.cdf (fin1RealLaw μ1 : Measure ℝ) x +
           (fin1RealLaw μ1 (Set.Ioi x) : ℝ)
@@ -1103,7 +1103,7 @@ private lemma cdf_le_of_stochasticLE_finOne
                   (MeasureTheory.measureReal_add_measureReal_compl
                     (μ := (fin1RealLaw μ2 : Measure ℝ)) measurableSet_Iic)
         _ = 1 := by
-              simpa using (ProbabilityMeasure.measureReal_eq_coe_coeFn (fin1RealLaw μ2) Set.univ)
+              simp
     calc
       ProbabilityTheory.cdf (fin1RealLaw μ2 : Measure ℝ) x +
           (fin1RealLaw μ2 (Set.Ioi x) : ℝ)
@@ -1604,7 +1604,7 @@ private lemma existsOrderedCoupling_of_stochasticLE_pos {d : ℕ}
                 {z | z.1 ≤ z.2} = 1 := by
       intro n
       -- Local instance justification (proof-local temporary data): these finite sums enumerate the actual quantizer range.
-      letI : Fintype (quantizedRange d n) := (coordGridQuantizer_range_finite d n).fintype
+      let : Fintype (quantizedRange d n) := (coordGridQuantizer_range_finite d n).fintype
       exact existsOrderedCoupling_finite_of_hall
         (ν1 := μ1.map (quantizedRangeMap d n))
         (ν2 := μ2.map (quantizedRangeMap d n))

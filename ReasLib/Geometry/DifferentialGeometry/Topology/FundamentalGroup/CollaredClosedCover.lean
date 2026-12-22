@@ -89,7 +89,7 @@ theorem exists_nontrivial_fundamentalGroup_kernel_of_closed_cover
       (⟨e, c.continuous_e⟩ : C(S, X)) := by
     ext x
     exact hz x
-  have hzgnull : (fundamentalGroupLeftToAmbient U (z s).val (z s).property.1).hom
+  have hzgnull : (fundamentalGroupToAmbient U (z s).val (z s).property.1).hom
       ((fundamentalGroupInterToLeft U V (z s).val (z s).property).hom
         (FundamentalGroup.map z s g)) = 1 := by
     have h := hnull

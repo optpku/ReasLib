@@ -8,6 +8,8 @@ import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Encoding
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming s → scale, K → width, ε → epsilon
+
 namespace Alternating.Memory
 open scoped BigOperators
 open Finset
@@ -24,7 +26,7 @@ theorem old_block_integer {b N : ℕ} (hb : 0 < b) {j a : ℕ}
   simp only [Int.cast_mul, Int.cast_pow, Int.cast_natCast]
   rw [← hk]
   conv_lhs => rw [hexp]
-  simp only [pow_add, epsilon, inv_pow]
+  simp only [pow_add, epsilon]
   dsimp [d]
   field_simp
   rw [pow_add, pow_one]
@@ -52,7 +54,7 @@ theorem donor_scaled {b N : ℕ} (hb : 2 ≤ b)
   simp only [donor, history, range_add_one, filter_insert, ite_true]
   rw [sum_insert (by simp), mul_add, mul_sum]
   have hlast : (b : ℝ) ^ scale N n * (epsilon b N n * (C n).code) = (C n).code := by
-    simp [epsilon, inv_pow, hb0]
+    simp [epsilon, hb0]
   rw [hlast, Int.cast_sum]
   rw [sum_congr rfl (fun j hj => hk j hj)]
   ring

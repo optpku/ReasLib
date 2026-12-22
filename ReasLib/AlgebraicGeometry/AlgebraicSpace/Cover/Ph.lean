@@ -75,11 +75,7 @@ class PhCovering {S : Scheme.{u}} {ι : Type v} {X : AlgebraicSpace S}
 
 namespace PhCovering
 
-/-- Every member of a ph covering family is locally of finite type. -/
-instance instLocallyOfFiniteType {S : Scheme.{u}} {ι : Type v}
-    {X : AlgebraicSpace S} {Xi : ι → AlgebraicSpace S} {f : ∀ i, Xi i ⟶ X}
-    [PhCovering Xi f] (i : ι) : LocallyOfFiniteType (f i) :=
-  ‹PhCovering Xi f›.locallyOfFiniteType i
+attribute [instance] AlgebraicGeometry.AlgebraicSpace.PhCovering.locallyOfFiniteType
 
 end PhCovering
 

@@ -15,6 +15,7 @@ public import ReasLib.Optimization.DFP.SecantDegeneration
 public import Mathlib.Analysis.Matrix.PosDef
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import ReasLib.Analysis.Calculus.Gradient.MeanValue
 
 /-!
 # Secant degeneration in planar DFP
@@ -39,17 +40,6 @@ open Set Filter
 open scoped Matrix Topology ContDiff
 
 namespace DFP.PlanarConvergence.SecantDegeneration
-
-/-- Differentiation of an affine line identifies the derivative with the gradient inner product. -/
-theorem hasDerivAt_line_objective {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] [CompleteSpace F] {f : F → ℝ} (hf : Differentiable ℝ f)
-    (x v : F) (t : ℝ) :
-    HasDerivAt (fun s : ℝ ↦ f (x + s • v)) (inner ℝ (gradient f (x + t • v)) v) t := by
-  have hline : HasDerivAt (fun s : ℝ ↦ x + s • v) v t := by
-    simpa only [one_smul] using (hasDerivAt_id' t).smul_const v |>.const_add x
-  have hcomp := (hf (x + t • v)).hasFDerivAt.comp_hasDerivAt t hline
-  convert! hcomp using 1
-  simp only [inner_gradient_left]
 
 /-- A twice continuously differentiable strongly convex function has Hessian quadratic form bounded below by its convexity constant. -/
 theorem hessianLowerBound_of_strongConvex {F : Type*} [NormedAddCommGroup F]
@@ -79,7 +69,7 @@ theorem hessianLowerBound_of_strongConvex {F : Type*} [NormedAddCommGroup F]
       convert! hquad using 1
       simp only [real_inner_comm v (x + t • v)]
       ring
-    exact (hasDerivAt_line_objective hdiff x v t).sub hquad'
+    exact (Differentiable.hasDerivAt_line_inner_gradient hdiff x v t).sub hquad'
   have hmono : Monotone
       (fun t : ℝ ↦ inner ℝ (gradient f (x + t • v)) v - μ * inner ℝ (x + t • v) v) := by
     have h := hlineConvex.monotoneOn_deriv
@@ -95,7 +85,6 @@ theorem hessianLowerBound_of_strongConvex {F : Type*} [NormedAddCommGroup F]
   have hnonneg := hsecond.nonneg_of_monotone hmono
   simpa only [zero_smul, add_zero, inner_zero_right, zero_add,
     real_inner_self_eq_norm_sq, sub_nonneg] using hnonneg
-
 
 /-- The displacement between consecutive points of a planar secant iteration. -/
 def step (iteration : DFP.SecantIteration 2) (k : ℕ) : EuclideanSpace ℝ (Fin 2) :=
@@ -280,7 +269,7 @@ theorem frame_first_quadratic (A : Matrix (Fin 2) (Fin 2) ℝ)
     simpa only [WithLp.toLp_ofLp] using Matrix.toEuclideanCLM_toLp A (WithLp.ofLp u)
   rw [hoperator, EuclideanSpace.inner_eq_star_dotProduct]
   simp only [star_trivial, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
-    planarFrameFirstColumn, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    EuclideanPlane.frame_apply_zero, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   ring
 
 /-- The normalized secant direction gives a positive lower bound on the inverse-Hessian Rayleigh form, which is bounded by the largest ordered eigenvalue. -/

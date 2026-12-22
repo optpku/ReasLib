@@ -452,6 +452,30 @@ theorem metric_target_domain_sigma_compact
   change SigmaCompactSpace {x : (X.obj (subseq k)).M // x ∈ Φ.target k}
   exact isSigmaCompact_iff_sigmaCompactSpace.mp hσ
 
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
+/-- The source domain of a pointed convergence map is σ-compact. -/
+theorem PointedRiemannianConvergenceMaps.sigmaCompactSource
+    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {subseq : ℕ → ℕ}
+    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
+    letI : TopologicalSpace (MetricSourceDomain (I := I) Φ k) :=
+      metricSourceDomainTopology (I := I) Φ k
+    SigmaCompactSpace (MetricSourceDomain (I := I) Φ k) :=
+  metric_source_domain_sigma_compact Φ k (Φ.isSigmaCompact_source k)
+
+omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
+/-- The target domain of a pointed convergence map is σ-compact. -/
+theorem PointedRiemannianConvergenceMaps.sigmaCompactTarget
+    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
+    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
+    {subseq : ℕ → ℕ}
+    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ) :
+    letI : TopologicalSpace (MetricTargetDomain (I := I) Φ k) :=
+      metricTargetDomainTopology (I := I) Φ k
+    SigmaCompactSpace (MetricTargetDomain (I := I) Φ k) :=
+  metric_target_domain_sigma_compact Φ k (Φ.isSigmaCompact_target k)
+
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 private theorem metric_cont_mdiff_open_cod
     {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -729,7 +753,6 @@ theorem metric_source_compact_set_is_compact
       exact ⟨⟨x, hKsrc hxK⟩, hxK, rfl⟩
   rw [hImage]
   exact hK
-
 
 end MetricCompactnessCore
 

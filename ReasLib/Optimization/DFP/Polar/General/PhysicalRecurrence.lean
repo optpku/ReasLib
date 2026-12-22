@@ -24,15 +24,7 @@ open scoped Matrix Topology
 
 namespace DFP.Polar.General.PhysicalRecurrence
 
-/-- A normalized coordinate triple is a
-canonical symmetric matrix. -/
-def stateMatrix (x : ℝ × ℝ × ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
-  RealSymmetric2.matrix x.1 x.2.1 x.2.2
-
-/-- The matrix represented by a normalized state. -/
-theorem stateMatrix_def (x : ℝ × ℝ × ℝ) :
-    stateMatrix x = RealSymmetric2.matrix x.1 x.2.1 x.2.2 := by
-  rfl
+open DFP.Polar.StageFeasibility (stateMatrix stateMatrix_def)
 
 /-- Undoing the diagonal normalization gives
 the physical local matrix. -/
@@ -56,16 +48,6 @@ theorem recoverMatrix_isHermitian (t : ℝ) (x : ℝ × ℝ × ℝ) :
     (recoverMatrix t x).IsHermitian := by
   rw [recoverMatrix_apply, ← RealSymmetric2.matrix_eq]
   exact RealSymmetric2.matrix_isHermitian _ _ _
-
-/-- Diagonal scaling followed by its inverse
-is the identity at every nonzero scale. -/
-theorem scale_mul_invScale {t : ℝ} (ht : t ≠ 0) :
-    Normalized.scaleMatrix t * Normalized.invScaleMatrix t = 1 := by
-  rw [Normalized.scaleMatrix_def, Normalized.invScaleMatrix_def]
-  ext i j
-  fin_cases i
-  all_goals fin_cases j
-  all_goals simp [Matrix.mul_apply, Fin.sum_univ_two, ht]
 
 /-- Inverse diagonal scaling also cancels
 on the left. -/
@@ -135,10 +117,8 @@ theorem recoverMatrix_rescale (β v : ℝ) {t : ℝ} (ht : t ≠ 0)
   ext i j
   fin_cases i
   all_goals fin_cases j
-  all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one]
+  all_goals simp only [Matrix.of_apply]
   all_goals field_simp [ht, hρ]
-
 
 /-- A positive normalized matrix remains
 positive definite after undoing a nonzero diagonal scale. -/
@@ -206,13 +186,13 @@ namespace DFP.Polar.General.Parameters
 canonical inverse-normalization interface. -/
 theorem evenMatrix_eq_recoverMatrix (p : Parameters) (j : ℕ) :
     p.evenMatrix j = PhysicalRecurrence.recoverMatrix (p.scale j) (p.normalizedEvenState j) := by
-  rw [evenMatrix_apply, PhysicalRecurrence.recoverMatrix, PhysicalRecurrence.stateMatrix_def]
+  rw [evenMatrix_apply, PhysicalRecurrence.recoverMatrix, DFP.Polar.StageFeasibility.stateMatrix_def]
 
 /-- The concrete intermediate raw matrix uses
 the same inverse-normalization interface and boundary scale. -/
 theorem oddMatrix_eq_recoverMatrix (p : Parameters) (j : ℕ) :
     p.oddMatrix j = PhysicalRecurrence.recoverMatrix (p.scale j) (p.normalizedOddState j) := by
-  rw [oddMatrix_apply, PhysicalRecurrence.recoverMatrix, PhysicalRecurrence.stateMatrix_def]
+  rw [oddMatrix_apply, PhysicalRecurrence.recoverMatrix, DFP.Polar.StageFeasibility.stateMatrix_def]
 
 /-- The actual successor scale equals
 the analytic scale-change factor used by the canceled map. -/
@@ -264,12 +244,11 @@ theorem matrix_step (p : Parameters) (hβ : 0 < p.beta) (hstart : 0 < p.startInd
     rw [hindex, matrix_even, matrix_odd, zeta_odd, zeta_even]
     exact evenMatrix_step p hβ hstart j
 
-
 /-- Normalized positive definiteness at
 both phases implies positive definiteness of every concrete raw matrix. -/
 theorem matrix_posDef_of_normalized (p : Parameters) (hstart : 0 < p.startIndex)
-    (hEven : ∀ j, (PhysicalRecurrence.stateMatrix (p.normalizedEvenState j)).PosDef)
-    (hOdd : ∀ j, (PhysicalRecurrence.stateMatrix (p.normalizedOddState j)).PosDef) (k : ℕ) :
+    (hEven : ∀ j, (DFP.Polar.StageFeasibility.stateMatrix (p.normalizedEvenState j)).PosDef)
+    (hOdd : ∀ j, (DFP.Polar.StageFeasibility.stateMatrix (p.normalizedOddState j)).PosDef) (k : ℕ) :
     (p.matrix k).PosDef := by
   rcases Nat.even_or_odd' k with ⟨j, rfl | rfl⟩
   · rw [matrix_even, evenMatrix_eq_recoverMatrix]

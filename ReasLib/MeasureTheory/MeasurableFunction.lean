@@ -298,9 +298,8 @@ private lemma helperForLemma_7_11_openBox_refines_cylinder
       simpa [a, b, hi, Set.mem_Ioo] using hxi
     · have hlt1 : x i - 1 < x i := by linarith
       have hlt2 : x i < x i + 1 := by linarith
-      simpa [a, b, hi] using And.intro hlt1 hlt2
-  · intro y hy
-    intro i hi
+      simp [a, b, hi]
+  · intro y hy i hi
     have hyi : y i ∈ Set.Ioo (a i) (b i) := hy i
     have hyi' : y i ∈ Set.Ioo (l i hi) (u i hi) := by
       simpa [a, b, hi, Set.mem_Ioo] using hyi
@@ -390,9 +389,7 @@ private lemma helperForLemma_7_11_nullMeasurable_preimage_of_generateFrom
     · intro W hWC hWMeas
       rcases hWC with ⟨a, b, rfl⟩
       exact hbox a b
-    · simpa using (MeasureTheory.nullMeasurableSet_empty :
-        MeasureTheory.NullMeasurableSet (∅ : Set (EuclideanSpace ℝ (Fin n)))
-          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))
+    · simp
     · intro W hWMeas hWNull
       rw [helperForLemma_7_11_preimageImage_compl (f := f) W]
       exact hΩ.diff hWNull

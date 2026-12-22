@@ -31,12 +31,6 @@ local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 private local instance fixedCylinderSphereDimension :
     Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
-private theorem fixedCylinder_antipodal (x : SphereTwo) :
-    sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)
-        x = -x := by
-  apply Subtype.ext
-  rfl
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -44,34 +38,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance fixedCylinderTopology : TopologicalSpace F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.reducedCostGradientTopology F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
 
-local instance fixedCylinderCharted : ChartedSpace H F.M := F.charted
-local instance fixedCylinderSmooth : IsManifold I ∞ F.M := F.smooth
-local instance fixedCylinderInhabited : Inhabited F.M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.splitSurfaceGeometryBaseInhabited F
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
 
-local instance fixedCylinderT2 : T2Space F.M := F.t2
-local instance fixedCylinderSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance fixedCylinderLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance fixedCylinderSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-
-private theorem fixedCylinder_local
-    (Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M) :
-    IsLocalDiffeomorph CylinderI I ∞
-      (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
-  isLocalDiffeomorph_comp (UniversalCover.proj_localDiffeo (I := I) (M := F.M))
-    Psi.isLocalDiffeomorph
-
-private theorem fixedCylinder_covering
-    (Psi : Cylinder ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M) :
-    IsCoveringMap (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
-  (UniversalCover.proj_isCoveringMap (X := F.M)).comp_homeomorph Psi.toHomeomorph
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
@@ -108,8 +84,9 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
   obtain ⟨T, hT, Psi, hproduct, hsurj, hcases⟩ :=
     ancientKappa_null_plane_fixed_cylinder_deck_fibres F hF hdim
       t₀ ht₀ x₀ v₀ w₀ hplane hnull
-  have hlocal := fixedCylinder_local F Psi
-  have hcover := fixedCylinder_covering F Psi
+  have hlocal := UniversalCover.proj_comp_localDiffeo Psi
+  have hcover :=
+    (UniversalCover.proj_isCoveringMap (X := F.M)).comp_homeomorph Psi.toHomeomorph
   rcases hcases with ⟨_, hsingle⟩ | ⟨_, hsphere | ⟨c, hdiagonal⟩⟩
   · have hinj : Function.Injective (fun p : Cylinder => UniversalCover.proj (Psi p)) :=
       fun p q hpq => ((hsingle p q).mp hpq).symm
@@ -118,7 +95,7 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
   · have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
           q = p ∨ q = (-p.1, p.2) := by
-      simpa only [fixedCylinder_antipodal] using hsphere
+      exact hsphere
     obtain ⟨d, hd⟩ := SphereAntipodalQuotient.exists_product_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi p))
       hlocal.contMDiff.continuous hlocal.isOpenMap hsurj hfibres
@@ -136,14 +113,14 @@ theorem ancientKappa_null_plane_fixed_cylinder_smooth_models {kappa : ℝ}
     rw [hD]
     exact hd p
   · let Psi' := (cylinderLineTranslation c).trans Psi
-    have hlocal' := fixedCylinder_local F Psi'
-    have hcover' := fixedCylinder_covering F Psi'
+    have hlocal' := UniversalCover.proj_comp_localDiffeo Psi'
+    have hcover' :=
+      (UniversalCover.proj_isCoveringMap (X := F.M)).comp_homeomorph Psi'.toHomeomorph
     have hsurj' := cylinderDeck_recenter_surjective Psi hsurj c
     have hfibres : ∀ p q : Cylinder,
         UniversalCover.proj (Psi' p) = UniversalCover.proj (Psi' q) ↔
           q = p ∨ q = (-p.1, -p.2) := by
-      simpa only [fixedCylinder_antipodal] using
-        cylinderDeck_recenter_fibres Psi c hdiagonal
+      exact cylinderDeck_recenter_fibres Psi c hdiagonal
     obtain ⟨d, hd⟩ := CylinderDiagonalQuotient.exists_homeomorph
       (fun p : Cylinder => UniversalCover.proj (Psi' p))
       hlocal'.contMDiff.continuous hlocal'.isOpenMap hsurj' hfibres

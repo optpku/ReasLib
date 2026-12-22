@@ -510,7 +510,7 @@ theorem universalCoverDeckContinuousConstSMul
     letI := universalCoverDeckMulAction hp e
     ContinuousConstSMul (FundamentalGroup B (p e)) E := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeckContinuousConstSMul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   refine ⟨?_⟩
   intro γ
   -- Transport continuity of the corresponding deck transformation along the universal-cover
@@ -528,7 +528,7 @@ theorem universalCoverDeck_isCancelSMul
     letI := universalCoverDeckMulAction hp e
     IsCancelSMul (FundamentalGroup B (p e)) E := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_isCancelSMul.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   refine
     { right_cancel' := ?_ }
   intro γ₁ γ₂ x hγ
@@ -556,7 +556,7 @@ theorem universalCoverDeck_isCancelSMul
     rw [hbot]
     exact bot_le
   -- Local instance justification (proof-local temporary data): Path connectedness from hp supplies the total-space hypothesis for the covering-morphism and monodromy API.
-  letI : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
+  let : PathConnectedSpace E := (SimplyConnectedSpace.iff_pathConnected_subsingleton.mp hp.simplyConnectedSpace).1
   rcases
     (IsPathConnectedCoveringMap.existsUnique_coveringSpaceMorphism_iff_fundamentalGroup_range_le
       hp.isPathConnectedCoveringMap hp.isPathConnectedCoveringMap (p x) x₀ y₀).2 hsub with
@@ -581,14 +581,14 @@ theorem universalCoverDeck_exists_nhds_disjoint_image
     letI := universalCoverDeckMulAction hp e
     ∃ U ∈ nhds x, ∀ γ : FundamentalGroup B (p e), γ • x ≠ x → Disjoint ((γ • ·) '' U) U := by
   -- Local instance justification (proof-local temporary data): The action selected by hp and e determines the smul notation and ambient orbit setoid in universalCoverDeck_exists_nhds_disjoint_image.
-  letI := universalCoverDeckMulAction hp e
+  let := universalCoverDeckMulAction hp e
   -- Local instance justification (proof-local temporary data): Cancellation for the transported action supplies freeness at the point in universalCoverDeck_exists_nhds_disjoint_image.
-  letI : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
+  let : IsCancelSMul (FundamentalGroup B (p e)) E := universalCoverDeck_isCancelSMul hp e
   let hx := hp.isPathConnectedCoveringMap.2 (p x)
   -- Local instance justification (proof-local temporary data): The chosen point inhabits this fiber so the evenly covered neighborhood gives a trivialization.
-  letI : Nonempty (p ⁻¹' {p x}) := ⟨⟨x, rfl⟩⟩
+  let : Nonempty (p ⁻¹' {p x}) := ⟨⟨x, rfl⟩⟩
   -- Local instance justification (proof-local temporary data): The discrete fiber or fiber quotient topology supplies the continuity or openness used in universalCoverDeck_exists_nhds_disjoint_image.
-  letI : DiscreteTopology (p ⁻¹' {p x}) := hx.isEvenlyCovered.1
+  let : DiscreteTopology (p ⁻¹' {p x}) := hx.isEvenlyCovered.1
   let t : Bundle.Trivialization (p ⁻¹' {p x}) p := hx.isEvenlyCovered.toTrivialization
   let U : Set E := t.source ∩ (Prod.snd ∘ t) ⁻¹' {⟨x, rfl⟩}
   have hUopen : IsOpen U := by

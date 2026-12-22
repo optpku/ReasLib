@@ -311,18 +311,6 @@ theorem continuousOn_toReal_effective_domain_of_proper
   exact continuousOn_toReal_effective_domain
     h_closed h_convex (fun x _ ↦ IsProperExtendedRealFunction.ne_bot (f := f) x)
 
-/-- The real-valued restriction of a lower semicontinuous convex function on `ℝ`
-avoiding bottom on its effective domain is continuous on that domain. -/
-@[deprecated continuousOn_toReal_effective_domain (since := "2026-10-17")]
-alias continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate :=
-  continuousOn_toReal_effective_domain
-
-/-- The real-valued restriction of a proper lower semicontinuous convex function on `ℝ`
-is continuous on its effective domain. -/
-@[deprecated continuousOn_toReal_effective_domain_of_proper (since := "2026-10-17")]
-alias continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper :=
-  continuousOn_toReal_effective_domain_of_proper
-
 /-- The finite real part of a closed convex `WithTop ℝ`-valued function on `ℝ` is continuous
 relative to its entire effective domain, including endpoints that belong to the domain. -/
 theorem ClosedConvexFunction.continuousOn_withTopRealPart
@@ -697,9 +685,9 @@ theorem exists_ball_sSup_lt_top_of_lowerSemicontinuous {H : Type*} [PseudoMetric
     by_contra hempty
     have hempty_eq : (⋃ n : ℕ, interior (C n)) = ∅ := Set.not_nonempty_iff_eq_empty.mp hempty
     have : x ∈ closure (∅ : Set H) := by
-      simpa [hempty_eq] using hx_closure
+      simp [hempty_eq] at hx_closure
     have : False := by
-      simpa using this
+      simp at this
     exact this.elim
   rcases hnonempty with ⟨x₀, hx₀⟩
   rcases mem_iUnion.mp hx₀ with ⟨n, hn⟩

@@ -69,41 +69,6 @@ theorem endpointPolarLift_sub_frameAngle_coe
   rw [endpointPolarAngleLift_coe, endpointPolarAngle_def, ← hangle]
   exact EuclideanPlane.orientation.oangle_sub_left hbasis hlow hradial
 
-/-- The initial
-lift/frame difference is the physical initial correction angle. -/
-private theorem endpointPolarLiftFrameBase
-    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2))
-    (hinitial : (orbit.state 0).lowVector =
-      EuclideanSpace.basisFun (Fin 2) ℝ 0) :
-    orbit.endpointPolarAngleLift C 0 - orbit.frameAngle 0 =
-      (EuclideanPlane.orientation.oangle (orbit.state 0).lowVector
-        (orbit.endpoint 0 - C)).toReal := by
-  rw [DFP.TwoPhaseOrbit.endpointPolarAngleLift_zero,
-    DFP.TwoPhaseOrbit.frameAngle_zero, sub_zero,
-    DFP.TwoPhaseOrbit.endpointPolarAngle_def, hinitial]
-
-/-- An even
-lift/frame quotient equals the oriented angle from the low vector to the endpoint. -/
-private theorem endpointPolarLiftFrameQuotientAt
-    (orbit : DFP.TwoPhaseOrbit) (C : EuclideanSpace ℝ (Fin 2)) (j : ℕ)
-    (hlow : (orbit.state j).lowVector ≠ 0)
-    (hangle : EuclideanPlane.orientation.oangle
-      (EuclideanSpace.basisFun (Fin 2) ℝ 0) (orbit.state j).lowVector =
-        (orbit.frameAngle j : Real.Angle))
-    (hradial : orbit.endpoint (2 * j) - C ≠ 0) :
-    ((orbit.endpointPolarAngleLift C (2 * j) - orbit.frameAngle j : ℝ) :
-        Real.Angle) =
-      EuclideanPlane.orientation.oangle (orbit.state j).lowVector
-        (orbit.endpoint (2 * j) - C) := by
-  have hbasis : (EuclideanSpace.basisFun (Fin 2) ℝ 0) ≠ 0 := by
-    intro hzero
-    have hcoordinate := congrArg
-      (fun v : EuclideanSpace ℝ (Fin 2) ↦ v 0) hzero
-    simp [EuclideanSpace.basisFun_apply] at hcoordinate
-  rw [Real.Angle.coe_sub, DFP.TwoPhaseOrbit.endpointPolarAngleLift_coe,
-    DFP.TwoPhaseOrbit.endpointPolarAngle_def, ← hangle]
-  exact EuclideanPlane.orientation.oangle_sub_left hbasis hlow hradial
-
 /-- If the initial low vector is the first basis vector and the frame angles
 represent the nonzero low vectors, the polar lift minus the frame angle equals
 the physical correction at zero and equals it modulo `2π` at every even
@@ -125,9 +90,9 @@ theorem endpointPolarLiftFrameQuotient
             Real.Angle) =
           EuclideanPlane.orientation.oangle (orbit.state j).lowVector
             (orbit.endpoint (2 * j) - C)) := by
-  refine ⟨endpointPolarLiftFrameBase orbit C hinitial, ?_⟩
+  refine ⟨endpointPolarLift_sub_frameAngle_zero orbit C hinitial, ?_⟩
   intro j
-  exact endpointPolarLiftFrameQuotientAt orbit C j (hlow j) (hangle j)
+  exact endpointPolarLift_sub_frameAngle_coe orbit C j (hlow j) (hangle j)
     (hradial (2 * j))
 
 /-- At each even endpoint, the polar lift minus the accumulated frame angle is the

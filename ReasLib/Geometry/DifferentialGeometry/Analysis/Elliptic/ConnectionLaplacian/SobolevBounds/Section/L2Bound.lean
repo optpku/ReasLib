@@ -46,6 +46,26 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+/-- Finite Cauchy–Schwarz for the extended nonnegative chart contributions. -/
+protected lemma Internal.ennreal_sq_finset_sum_le_card_mul_finset_sum_sq
+    {ι : Type*} (s : Finset ι) (f : ι → ℝ≥0∞) :
+    (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ≥0∞) * ∑ i ∈ s, (f i) ^ 2 := by
+  by_cases h : ∀ i ∈ s, f i ≠ ⊤
+  · have hsq : ∀ i ∈ s, f i ^ 2 ≠ ⊤ := fun i hi => ENNReal.pow_ne_top (h i hi)
+    apply (ENNReal.toReal_le_toReal (ENNReal.pow_ne_top (ENNReal.sum_ne_top.mpr h))
+      (ENNReal.mul_ne_top (by simp) (ENNReal.sum_ne_top.mpr hsq))).mp
+    rw [ENNReal.toReal_pow, ENNReal.toReal_sum h, ENNReal.toReal_mul, ENNReal.toReal_sum hsq]
+    simp only [ENNReal.toReal_pow, ENNReal.toReal_natCast]
+    simpa using Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun i => (f i).toReal)
+  · push Not at h
+    obtain ⟨i, hi, htop⟩ := h
+    have hcard : (s.card : ℝ≥0∞) ≠ 0 := by
+      exact_mod_cast (Finset.card_pos.mpr ⟨i, hi⟩).ne'
+    have hsum : ∑ j ∈ s, f j ^ 2 = ⊤ := by
+      exact ENNReal.sum_eq_top.mpr ⟨i, hi, by rw [htop, sq, ENNReal.top_mul_top]⟩
+    rw [hsum, ENNReal.mul_top hcard]
+    exact le_top
+
 noncomputable def chartSobolevSectionNormPou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     ℝ≥0∞ :=
@@ -184,49 +204,6 @@ private lemma section_normSq_apply_eq_pushedNormSq
       (I := I) (M := M) r s α
       (fun b : M => T.toSection b) hy]
   rfl
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma density_pou_sq_le_section
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (h_support_ne :
-      (tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)).Nonempty)
-    {y : EuclN}
-    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
-    chartDensity g α
-        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-      (((chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) ≤
-      (chartDensitySupPou (I := I) (M := M) g α + 1) *
-      (((chartAtlasPOU I M α : M → ℝ)
-          ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) ^ 2) := by
-  classical
-  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
-  set ρ : ℝ := (chartAtlasPOU I M α : M → ℝ) x with hρ_def
-  set dens : ℝ := chartDensity g α x with hdens_def
-  have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
-    rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
-    exact hy
-  have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α x
-  have hρ_sq_nn : 0 ≤ ρ ^ 2 := sq_nonneg _
-  by_cases hρ_zero : ρ = 0
-  · rw [show ρ ^ 2 = 0 from by rw [hρ_zero]; ring]
-    simp
-  · have hx_support : x ∈ tsupport
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) :=
-      subset_tsupport _ (Function.mem_support.mpr hρ_zero)
-    have hy_image : (toEuclidean (E := E)).symm y ∈
-        (extChartAt I α) '' (tsupport
-          ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ)) := by
-      refine ⟨x, hx_support, ?_⟩
-      rw [hx_def]
-      exact (extChartAt I α).right_inv hy_target
-    have hdens_le : dens ≤ chartDensitySupPou (I := I) (M := M) g α := by
-      rw [hdens_def, hx_def]
-      exact chartDensitySupPou_le (I := I) (M := M) g α h_support_ne hy_image
-    have hbound : dens ≤ chartDensitySupPou (I := I) (M := M) g α + 1 := by
-      linarith
-    exact mul_le_mul_of_nonneg_right hbound hρ_sq_nn
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
@@ -386,7 +363,7 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
                   (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
                     (fun b : M => T.toSection b) y)) := by
       intro y hy
-      have hdens_pou_sq_le := density_pou_sq_le_section
+      have hdens_pou_sq_le := Internal.density_pou_sq_le
         (I := I) (M := M) g α h_support_ne hy
       have hdens_nn : 0 ≤ chartDensity g α
           ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) :=

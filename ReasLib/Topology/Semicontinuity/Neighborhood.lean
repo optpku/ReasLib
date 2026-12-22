@@ -96,7 +96,7 @@ lemma upperSemicontinuousWithinAt_congr_of_local_eq {α : Type*} [TopologicalSpa
         exact this.2
     exact propext this
   have hnhds : nhdsWithin x s = nhdsWithin x t :=
-    (nhdsWithin_eq_iff_eventuallyEq (s := s) (t := t) (x := x)).2 hEvent
+    (nhdsWithin_eq_iff_eventuallyEqSet (s := s) (t := t) (x := x)).2 hEvent
   constructor
   · intro hs y hxy
     simpa [UpperSemicontinuousWithinAt, hnhds] using hs y hxy

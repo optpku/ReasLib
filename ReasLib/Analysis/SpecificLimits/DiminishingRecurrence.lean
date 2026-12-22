@@ -378,8 +378,7 @@ private lemma shifted_reciprocal_square_sum_le
       refine ⟨i - (j + 2 * p), ?_, ?_⟩
       · apply Finset.mem_range.mpr
         omega
-      · change j + (i - (j + 2 * p)) + 2 * p = i
-        omega
+      · omega
     · intro m hm
       simp [one_div, Nat.cast_add, Nat.cast_mul]
   rw [hreindex]

@@ -42,8 +42,7 @@ lemma stdLevelIndex_lastResLevel_eq : ∃ C, ∃ k : ℤ, ∀ ϑ :
     card_levelModulus_resRing, LevelPlaces.card_GL_levelModulus, field, card_ResField,
     relIndex_levelOf, Nat.card_pi, Subgroup.index_pi_univ, div_pow,
     prod_eq_zero_iff, zpow_sub₀, zpow_add₀, zpow_mul, prod_pow,
-    -Nat.card_eq_fintype_card, Bool.cond_false, -Bool.cond_eq_ite,
-    @univ_eq_empty (D.levelPlaces .one).TwistIndex _ ⟨nofun⟩]
+    -Nat.card_eq_fintype_card, Bool.cond_false, @univ_eq_empty (D.levelPlaces .one).TwistIndex _ ⟨nofun⟩]
   field_simp [prod_eq_zero_iff, NeZero.ne]; ring!
 
 /-- For forms x, y of level g on U(Y₀), ⟨ι_ϑx, ι_ϑy⟩ = [K₀ : J_m]·d·⟨ux, uy⟩, where J_m = the level

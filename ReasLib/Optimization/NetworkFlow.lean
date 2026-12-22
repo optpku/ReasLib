@@ -46,73 +46,39 @@ namespace NetworkFlow
 
 variable {N : Type u} {A : Type v} {M : Type w} [Fintype A] [AddCommMonoid M]
 
-/-- The finite set of arcs entering the vertex `v`. -/
+/-- The arcs with the specified endpoint at `v`. Taking `head` selects the
+incoming arcs and taking `tail` selects the outgoing arcs. -/
 @[expose]
-def incomingArcs (head : A → N) (v : N) : Finset A :=
+def arcsAt (endpoint : A → N) (v : N) : Finset A :=
   let _ : DecidableEq A := Classical.decEq A
   let _ : DecidableEq N := Classical.decEq N
-  Finset.univ.filter fun a ↦ head a = v
+  Finset.univ.filter fun a ↦ endpoint a = v
 
-/-- The finite set of arcs leaving the vertex `v`. -/
-@[expose]
-def outgoingArcs (tail : A → N) (v : N) : Finset A :=
-  let _ : DecidableEq A := Classical.decEq A
-  let _ : DecidableEq N := Classical.decEq N
-  Finset.univ.filter fun a ↦ tail a = v
-
-/-- An arc is in the incoming fiber of `v` exactly when its head is `v`. -/
-@[simp] theorem mem_incomingArcs_iff {head : A → N} {v : N} {e : A} :
-    e ∈ incomingArcs head v ↔ head e = v := by
+/-- Membership is determined by the chosen endpoint. -/
+@[simp] theorem mem_arcsAt_iff {endpoint : A → N} {v : N} {e : A} :
+    e ∈ arcsAt endpoint v ↔ endpoint e = v := by
   classical
-  simp [incomingArcs]
+  simp [arcsAt]
 
-/-- An arc is in the outgoing fiber of `v` exactly when its tail is `v`. -/
-@[simp] theorem mem_outgoingArcs_iff {tail : A → N} {v : N} {e : A} :
-    e ∈ outgoingArcs tail v ↔ tail e = v := by
-  classical
-  simp [outgoingArcs]
-
-/-- The total flow on arcs entering the vertex `v`. -/
+/-- Total flow at `v` using `head` for inflow or `tail` for outflow. -/
 @[expose]
-def incoming (head : A → N) (x : A → M) (v : N) : M :=
-  Finset.sum (NetworkFlow.incomingArcs head v) x
+def flowAt (endpoint : A → N) (x : A → M) (v : N) : M :=
+  Finset.sum (arcsAt endpoint v) x
 
-/-- The total flow on arcs leaving the vertex `v`. -/
-@[expose]
-def outgoing (tail : A → N) (x : A → M) (v : N) : M :=
-  Finset.sum (NetworkFlow.outgoingArcs tail v) x
+/-- Expand a vertex flow as the sum over the corresponding fiber of arcs. -/
+theorem flowAt_def (endpoint : A → N) (x : A → M) (v : N) :
+    flowAt endpoint x v = Finset.sum (arcsAt endpoint v) x := rfl
 
-/-- `NetworkFlow.incoming` is the sum over the incoming arc fiber of `v`. -/
-theorem incoming_def (head : A → N) (x : A → M) (v : N) :
-    NetworkFlow.incoming head x v = Finset.sum (NetworkFlow.incomingArcs head v) x := rfl
-
-/-- `NetworkFlow.outgoing` is the sum over the outgoing arc fiber of `v`. -/
-theorem outgoing_def (tail : A → N) (x : A → M) (v : N) :
-    NetworkFlow.outgoing tail x v = Finset.sum (NetworkFlow.outgoingArcs tail v) x := rfl
-
-/-- If a real-valued flow vanishes off `C`, its incoming flow at `v` is the sum over the arcs
-of `C` entering `v`. -/
-theorem incoming_eq_sum_filter_of_eq_zero_offSupport
-    [DecidableEq N] {head : A → N} {C : Finset A} {x : A → ℝ}
+/-- For a flow supported on `C`, the sum can be restricted to the arcs of `C`. -/
+theorem flowAt_eq_sum_filter_of_eq_zero_offSupport
+    [DecidableEq N] {endpoint : A → N} {C : Finset A} {x : A → ℝ}
     (hsupp : ∀ a, a ∉ C → x a = 0) (v : N) :
-    incoming head x v = Finset.sum (C.filter fun a ↦ head a = v) x := by
-  rw [incoming_def]
+    flowAt endpoint x v = Finset.sum (C.filter fun a ↦ endpoint a = v) x := by
+  rw [flowAt_def]
   symm
-  refine Finset.sum_subset (fun a ha ↦ mem_incomingArcs_iff.mpr (Finset.mem_filter.mp ha).2) ?_
+  refine Finset.sum_subset (fun a ha ↦ mem_arcsAt_iff.mpr (Finset.mem_filter.mp ha).2) ?_
   intro a ha hnot
-  exact hsupp a fun haC ↦ hnot (Finset.mem_filter.mpr ⟨haC, mem_incomingArcs_iff.mp ha⟩)
-
-/-- If a real-valued flow vanishes off `C`, its outgoing flow at `v` is the sum over the arcs
-of `C` leaving `v`. -/
-theorem outgoing_eq_sum_filter_of_eq_zero_offSupport
-    [DecidableEq N] {tail : A → N} {C : Finset A} {x : A → ℝ}
-    (hsupp : ∀ a, a ∉ C → x a = 0) (v : N) :
-    outgoing tail x v = Finset.sum (C.filter fun a ↦ tail a = v) x := by
-  rw [outgoing_def]
-  symm
-  refine Finset.sum_subset (fun a ha ↦ mem_outgoingArcs_iff.mpr (Finset.mem_filter.mp ha).2) ?_
-  intro a ha hnot
-  exact hsupp a fun haC ↦ hnot (Finset.mem_filter.mpr ⟨haC, mem_outgoingArcs_iff.mp ha⟩)
+  exact hsupp a fun haC ↦ hnot (Finset.mem_filter.mpr ⟨haC, mem_arcsAt_iff.mp ha⟩)
 
 end NetworkFlow
 
@@ -130,29 +96,16 @@ theorem arcInducedDigraph_adj_iff (tail head : A → N) (C : Finset A) (u v : N)
     (arcInducedDigraph tail head C).Adj u v ↔ ∃ a ∈ C, tail a = u ∧ head a = v := by
   rfl
 
-/-- The number of arcs in `C` entering a vertex. -/
-noncomputable def incomingArcCount (head : A → N) (C : Finset A) (v : N) : ℕ :=
+/-- The number of arcs of `C` with a given endpoint. -/
+noncomputable def arcCountAt (endpoint : A → N) (C : Finset A) (v : N) : ℕ :=
   let _ : DecidableEq N := Classical.decEq N
-  (C.filter fun a ↦ head a = v).card
+  (C.filter fun a ↦ endpoint a = v).card
 
-/-- The number of arcs in `C` leaving a vertex. -/
-noncomputable def outgoingArcCount (tail : A → N) (C : Finset A) (v : N) : ℕ :=
-  let _ : DecidableEq N := Classical.decEq N
-  (C.filter fun a ↦ tail a = v).card
-
-/-- The number of arcs of `C` entering `v` is the cardinality of the corresponding filter. -/
-theorem incomingArcCount_eq_card_filter [DecidableEq N]
-    (head : A → N) (C : Finset A) (v : N) :
-    incomingArcCount head C v = (C.filter fun a ↦ head a = v).card := by
-  unfold incomingArcCount
-  apply congrArg Finset.card
-  exact Finset.ext (fun a ↦ by simp only [Finset.mem_filter])
-
-/-- The number of arcs of `C` leaving `v` is the cardinality of the corresponding filter. -/
-theorem outgoingArcCount_eq_card_filter [DecidableEq N]
-    (tail : A → N) (C : Finset A) (v : N) :
-    outgoingArcCount tail C v = (C.filter fun a ↦ tail a = v).card := by
-  unfold outgoingArcCount
+/-- Use the supplied equality decision procedure for the endpoint filter. -/
+theorem arcCountAt_eq_card_filter [DecidableEq N]
+    (endpoint : A → N) (C : Finset A) (v : N) :
+    arcCountAt endpoint C v = (C.filter fun a ↦ endpoint a = v).card := by
+  unfold arcCountAt
   apply congrArg Finset.card
   exact Finset.ext (fun a ↦ by simp only [Finset.mem_filter])
 
@@ -209,7 +162,7 @@ variable [Fintype A]
 @[mk_iff isCirculation_iff]
 class IsCirculation (tail head : A → N) (x : A → ℝ) : Prop where
   /-- Incoming and outgoing flow agree at every vertex. -/
-  flow_conservation (v : N) : incoming head x v = outgoing tail x v
+  flow_conservation (v : N) : flowAt head x v = flowAt tail x v
   /-- The flow is nonnegative on every arc. -/
   nonneg (a : A) : 0 ≤ x a
 
@@ -230,7 +183,7 @@ class IsCircuit (tail head : A → N) (C : Finset A) : Prop where
     ((arcInducedDigraph tail head C).toSimpleGraphInclusive.induce
       (circuitVertexSet tail head C)).Connected
   /-- Every vertex has equal entering and leaving arc counts. -/
-  balanced (v : N) : incomingArcCount head C v = outgoingArcCount tail C v
+  balanced (v : N) : arcCountAt head C v = arcCountAt tail C v
 
 /-- A nonempty connected arc set with exactly one entering and leaving arc at each incident vertex. -/
 @[mk_iff isSimpleCircuit_iff]
@@ -243,7 +196,7 @@ class IsSimpleCircuit (tail head : A → N) (C : Finset A) : Prop where
       (circuitVertexSet tail head C)).Connected
   /-- Each incident vertex has one entering and one leaving arc. -/
   one_in_one_out (v : N) (hv : v ∈ circuitVertexSet tail head C) :
-    incomingArcCount head C v = 1 ∧ outgoingArcCount tail C v = 1
+    arcCountAt head C v = 1 ∧ arcCountAt tail C v = 1
 
 omit [Fintype A] in
 /-- Each incident vertex of a simple circuit has a unique arc entering it in the circuit. -/
@@ -253,7 +206,7 @@ theorem IsSimpleCircuit.existsUnique_incomingArc
     ∃! a : A, a ∈ C ∧ head a = v := by
   classical
   have hcount := (hC.one_in_one_out v hv).1
-  rw [incomingArcCount_eq_card_filter] at hcount
+  rw [arcCountAt_eq_card_filter] at hcount
   rcases Finset.card_eq_one.mp hcount with ⟨a, ha⟩
   refine ⟨a, Finset.mem_filter.mp (ha.symm ▸ Finset.mem_singleton_self a), ?_⟩
   intro b hb
@@ -269,7 +222,7 @@ theorem IsSimpleCircuit.existsUnique_outgoingArc
     ∃! a : A, a ∈ C ∧ tail a = v := by
   classical
   have hcount := (hC.one_in_one_out v hv).2
-  rw [outgoingArcCount_eq_card_filter] at hcount
+  rw [arcCountAt_eq_card_filter] at hcount
   rcases Finset.card_eq_one.mp hcount with ⟨a, ha⟩
   refine ⟨a, Finset.mem_filter.mp (ha.symm ▸ Finset.mem_singleton_self a), ?_⟩
   intro b hb
@@ -280,17 +233,17 @@ theorem IsSimpleCircuit.existsUnique_outgoingArc
 /-- At every vertex, a simple circuit has equally many entering and leaving arcs. -/
 theorem IsSimpleCircuit.balanced
     {tail head : A → N} {C : Finset A} (hC : IsSimpleCircuit tail head C) (v : N) :
-    incomingArcCount head C v = outgoingArcCount tail C v := by
+    arcCountAt head C v = arcCountAt tail C v := by
   classical
   by_cases hv : v ∈ circuitVertexSet tail head C
   · rcases hC.one_in_one_out v hv with ⟨hin, hout⟩
     rw [hin, hout]
-  · have hin : incomingArcCount head C v = 0 := by
-      rw [incomingArcCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+  · have hin : arcCountAt head C v = 0 := by
+      rw [arcCountAt, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
       intro a haC hhead
       exact hv ⟨a, haC, Or.inr hhead⟩
-    have hout : outgoingArcCount tail C v = 0 := by
-      rw [outgoingArcCount, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+    have hout : arcCountAt tail C v = 0 := by
+      rw [arcCountAt, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
       intro a haC htail
       exact hv ⟨a, haC, Or.inl htail⟩
     rw [hin, hout]

@@ -25,7 +25,8 @@ theorem exists_homeomorph_closed_disk_extending_crosscut
   have hpq : p ≠ q := by
     obtain ⟨a, _, ha, _, ha₀, ha₁⟩ := hP
     intro heq
-    exact zero_ne_one (ha zero_mem_I one_mem_I (ha₀.trans (heq.trans ha₁.symm)))
+    exact zero_ne_one (ha unitInterval.zero_mem unitInterval.one_mem
+      (ha₀.trans (heq.trans ha₁.symm)))
   obtain ⟨A₁, A₂, hcut⟩ := exists_isCutPair hC hp hq hpq
   let reflArc (A : Set Plane) : ArcHomeo A A p q p q := {
     toFun := id
@@ -63,10 +64,10 @@ theorem exists_homeomorph_closed_disk_extending_crosscut
   let T₂ := closure (inside (A₂ ∪ Q))
   have he₁image : e₁ '' D₁ = T₁ := by
     dsimp [D₁, T₁]
-    rw [e₁.image_closure, image_inside, he₁curve]
+    rw [e₁.image_closure, Schoenflies.image_inside_homeomorph, he₁curve]
   have he₂image : e₂ '' D₂ = T₂ := by
     dsimp [D₂, T₂]
-    rw [e₂.image_closure, image_inside, he₂curve]
+    rw [e₂.image_closure, Schoenflies.image_inside_homeomorph, he₂curve]
   have hsep₁ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut hPC)
   have hsep₂ := jordan_curve_theorem (isJordanCurve_cut_arc_union hP hcut.symm hPC)
   have hA₁sub : A₁ ⊆ D₁ := fun _ hx =>

@@ -243,10 +243,13 @@ structure VariableEliminationMethod where
   active_one : active 1
   feasible (k : ℕ) (hk : 1 ≤ k) (hactive : active k) :
     iterate k ∈ feasibleSet
+  /-- At an active stage the iterate lies on the elimination graph `x_B = φ x_N`. -/
   iterate_compatible (k : ℕ) (hk : 1 ≤ k) (hactive : active k) :
     (iterate k).1 = φ (iterate k).2
   basicJacobian_nonsingular (k : ℕ) (hk : 1 ≤ k) (hactive : active k) :
     IsUnit (Matrix.det (basicJacobian k))
+  /-- The Jacobian blocks, multiplier and reduced gradient solve the split linearization
+  equations at each active stage. -/
   stepTwoSpec (k : ℕ) (hk : 1 ≤ k) (hactive : active k) :
     EqualityConstrained.VariableElimination.linearizationSpec
       objective
@@ -389,29 +392,13 @@ theorem active_succ_iff_not_terminatedAt
     refine (VariableEliminationMethod.active_succ_iff method k hk).2 ⟨hActive, ?_⟩
     simpa [VariableEliminationMethod.terminatedAt, not_le] using hNotTerminated
 
-/-- The equality-constraint equation `method.constraint (x_B, x_N) = 0` is solved exactly by the
-elimination relation `x_B = method.φ x_N`. -/
-theorem constraint_eq_zero_iff
-    (method : VariableEliminationMethod (basicDim := basicDim) (nonbasicDim := nonbasicDim)) (xB : EuclideanSpace ℝ (Fin basicDim))
-    (xN : EuclideanSpace ℝ (Fin nonbasicDim)) :
-    method.constraint (xB, xN) = 0 ↔ xB = method.φ xN :=
-  method.constraint_eq_zero_iff_eq_phi xB xN
-
 /-- Every graph point `(method.φ x_N, x_N)` of the elimination map satisfies the equality
 constraints. -/
 theorem constraint_graph_eq_zero
     (method : VariableEliminationMethod (basicDim := basicDim) (nonbasicDim := nonbasicDim))
     (xN : EuclideanSpace ℝ (Fin nonbasicDim)) :
     method.constraint (method.φ xN, xN) = 0 :=
-  (method.constraint_eq_zero_iff _ _).2 rfl
-
-/-- At each active stage, the current iterate lies on the elimination graph
-`x_B = method.φ x_N`. -/
-theorem iterate_fst_eq_phi_of_active
-    (method : VariableEliminationMethod (basicDim := basicDim) (nonbasicDim := nonbasicDim))
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    (method.iterate k).1 = method.φ (method.iterate k).2 :=
-  method.iterate_compatible k hk hactive
+  (method.constraint_eq_zero_iff_eq_phi _ _).2 rfl
 
 /-- At each active stage, the current iterate is exactly the graph point over its nonbasic
 component. -/
@@ -421,7 +408,7 @@ theorem iterate_eq_graphPoint_of_active
     method.iterate k = method.graphPoint (method.iterate k).2 := by
   ext <;>
     simp [VariableEliminationMethod.graphPoint,
-      method.iterate_fst_eq_phi_of_active hk hactive]
+      method.iterate_compatible k hk hactive]
 
 /-- At each active stage, the current iterate satisfies the equality constraints defining the
 elimination graph. -/
@@ -431,21 +418,6 @@ theorem constraint_iterate_eq_zero_of_active
     method.constraint (method.iterate k) = 0 := by
   rw [method.iterate_eq_graphPoint_of_active hk hactive]
   exact method.constraint_graph_eq_zero (method.iterate k).2
-
-/-- At every active stage `k ≥ 1`, the recorded transposed Jacobian blocks, multiplier,
-and reduced gradient satisfy the split linearization equations. -/
-theorem stepTwoSpec_of_active
-    (method : VariableEliminationMethod (basicDim := basicDim) (nonbasicDim := nonbasicDim))
-    {k : ℕ} (hk : 1 ≤ k) (hactive : method.active k) :
-    EqualityConstrained.VariableElimination.linearizationSpec
-      method.objective
-      method.constraint
-      (method.iterate k)
-      (method.basicJacobian k)
-      (method.nonbasicJacobian k)
-      (method.multiplier k)
-      (method.reducedGradient k) :=
-  method.stepTwoSpec k hk hactive
 
 /-- At each active stage, the recorded reduced gradient `g̃_k` agrees with the canonical
 gradient of the reduced objective at `(x_N)_k`. -/

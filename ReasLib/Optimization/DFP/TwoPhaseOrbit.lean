@@ -939,8 +939,8 @@ private theorem firstLegFrameDenom_ne_zero (s : State) (h : PhaseValidity s) :
   rw [firstLegGradientLow_eq_div, hzero, div_zero] at hfactor
   exact lt_irrefl 0 hfactor
 
-/-- The fixed first-leg frame of valid phase data is special orthogonal. -/
-private theorem firstLegFrame_mem_specialOrthogonal (s : State) (h : PhaseValidity s) :
+/-- The fixed first-leg eigenframe of valid phase data is special orthogonal. -/
+theorem PhaseValidity.firstLegFrame_mem_specialOrthogonal {s : State} (h : PhaseValidity s) :
     DFP.FirstLeg.frame s.ε s.p s.h ∈
       Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
   let M := DFP.FirstLeg.outputMetric s.ε s.p s.h
@@ -955,7 +955,7 @@ private theorem nextFrame_mem_specialOrthogonal (s : State) (h : PhaseValidity s
     s.next.frame ∈ Matrix.specialOrthogonalGroup (Fin 2) ℝ := by
   rw [State.next_frame, State.middleFrame_def]
   exact mul_mem (mul_mem h.frame_specialOrthogonal
-    (firstLegFrame_mem_specialOrthogonal s h))
+    (h.firstLegFrame_mem_specialOrthogonal))
       (secondLegFrame_mem_specialOrthogonal s h)
 
 /-- A valid physical transition preserves strict positivity of the stored amplitude. -/
@@ -1159,6 +1159,13 @@ theorem ofSlowCurve_coordinates (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ) :
       rfl
   | succ j ih =>
       rw [ofSlowCurve_succ, State.next_coordinates, ih, Function.iterate_succ_apply']
+
+/-- The scale of a slow-curve orbit is the first coordinate of the iterated state map. -/
+theorem _root_.ReasLib.Optimization.DFP.CenterManifold.orbitScale_eq_iterate
+    (p h : ℝ → ℝ) (ε₀ : ℝ) (j : ℕ) :
+    ((ofSlowCurve p h ε₀).state j).ε =
+      (DFP.TwoLeg.stateMap^[j] (ε₀, p ε₀, h ε₀)).1 := by
+  simpa only [State.coordinates_def] using congrArg Prod.fst (ofSlowCurve_coordinates p h ε₀ j)
 
 /-- Every sufficiently small slow-curve orbit has valid phase data at every cycle. -/
 theorem ofSlowCurve_phaseValidity (p h : ℝ → ℝ)

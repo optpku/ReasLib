@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Probability.Process.AlleleFrequency
 public import ReasLib.Probability.Process.Markov.OneStep
 public import ReasLib.Probability.Kernel.MatrixAction
 public import Mathlib.Data.PNat.Basic
@@ -48,34 +49,6 @@ namespace ProbabilityTheory
 
 variable (N : ℕ+)
 
-/-- The type-`A` gene frequency corresponding to the count state `i ∈ {0, ..., N}`. -/
-@[expose] def wrightFrequency (i : Fin (N + 1)) : ℝ :=
-  (i : ℝ) / N
-
-/-- The nonnegative real parameter of a Wright transition row is at most one. -/
-theorem wrightFrequency_le_one (i : Fin (N + 1)) :
-    Real.toNNReal (wrightFrequency N i) ≤ 1 := by
-  have hN : (0 : ℝ) < N := by
-    exact_mod_cast N.pos
-  have hi_le : (i : ℝ) ≤ N := by
-    exact_mod_cast Nat.le_of_lt_succ i.2
-  have hfreq_le : wrightFrequency N i ≤ 1 := by
-    calc
-      wrightFrequency N i = (i : ℝ) / N := by rw [wrightFrequency]
-      _ ≤ N / N := by
-        exact div_le_div_of_nonneg_right hi_le hN.le
-      _ = 1 := by
-        field_simp [hN.ne']
-  exact Real.toNNReal_le_one.2 hfreq_le
-
-/-- Wright frequencies are nonnegative because counts are nonnegative. -/
-theorem wrightFrequency_nonneg (i : Fin (N + 1)) :
-    0 ≤ wrightFrequency N i := by
-  -- Proof comment: the frequency is the nonnegative count `i` divided by the positive population
-  -- size `N`.
-  rw [wrightFrequency]
-  positivity
-
 /-- In the finite Wright–Fisher model with population size `N`, the next generation count
 from a state with type-`A` frequency `x = i / N` has the binomial law
 `binomial N x`. Its singleton masses give the one-step transition matrix on the finite state
@@ -83,15 +56,15 @@ space `Fin (N + 1)`. -/
 @[expose] def wrightTransitionMatrix : Fin (N + 1) → Fin (N + 1) → ℝ≥0∞ :=
   fun i j ↦
     binomial (N : ℕ)
-      ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
-        Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩ {(j : ℕ)}
+      ⟨alleleFrequency N i, alleleFrequency_nonneg N i,
+        alleleFrequency_le_one N i⟩ {(j : ℕ)}
 
 /-- Expanding `wrightTransitionMatrix` gives the canonical binomial row law of Wright's model. -/
 theorem wrightTransitionMatrix_apply (i j : Fin (N + 1)) :
     wrightTransitionMatrix N i j =
       binomial (N : ℕ)
-        ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
-          Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩ {(j : ℕ)} :=
+        ⟨alleleFrequency N i, alleleFrequency_nonneg N i,
+          alleleFrequency_le_one N i⟩ {(j : ℕ)} :=
   rfl
 
 /-- The Wright transition matrix is stochastic. -/
@@ -99,8 +72,8 @@ theorem wrightTransitionMatrix_isStochasticMatrix :
     IsStochasticMatrix (wrightTransitionMatrix N) := by
   intro i
   let p : I :=
-    ⟨wrightFrequency N i, wrightFrequency_nonneg N i,
-      Real.toNNReal_le_one.mp (wrightFrequency_le_one N i)⟩
+    ⟨alleleFrequency N i, alleleFrequency_nonneg N i,
+      alleleFrequency_le_one N i⟩
   change (∑' j : Fin (N + 1), binomial (N : ℕ) p {(j : ℕ)}) = 1
   rw [tsum_fintype,
     Fin.sum_univ_eq_sum_range (fun k : ℕ ↦ binomial (N : ℕ) p {k}) (N + 1),
@@ -113,11 +86,6 @@ theorem wrightTransitionMatrix_isStochasticMatrix :
 instance instIsMarkovKernelWrightTransitionMatrix :
     IsMarkovKernel (discreteMatrixKernel (wrightTransitionMatrix N)) :=
   discreteMatrixKernel_isMarkovKernel _ (wrightTransitionMatrix_isStochasticMatrix N)
-
-/-- The Wright frequency has bounded range on the finite state space. -/
-theorem wrightFrequency_isBounded :
-    Bornology.IsBounded (Set.range (wrightFrequency N)) := by
-  exact (Set.toFinite _).isBounded
 
 /-- The real-form binomial mass is nonnegative on the unit interval. -/
 private lemma binomialMassReal_nonneg (n k : ℕ) {x : NNReal} (hx : x ≤ 1) :
@@ -135,20 +103,20 @@ private lemma binomialMassReal_nonneg (n k : ℕ) {x : NNReal} (hx : x ≤ 1) :
 
 /-- One Wright transition preserves the expected gene frequency. -/
 lemma wrightFrequencyMeanStep (i : Fin (N + 1)) :
-    (∑' y : Fin (N + 1), (wrightTransitionMatrix N i y).toReal * wrightFrequency N y) =
-      wrightFrequency N i := by
+    (∑' y : Fin (N + 1), (wrightTransitionMatrix N i y).toReal * alleleFrequency N y) =
+      alleleFrequency N i := by
   rw [tsum_fintype]
   have hN : (N : ℝ) ≠ 0 := by
     exact_mod_cast N.ne_zero
-  set x : NNReal := Real.toNNReal (wrightFrequency N i)
+  set x : NNReal := Real.toNNReal (alleleFrequency N i)
   have hx : x ≤ 1 := by
-    simpa [x] using wrightFrequency_le_one N i
-  have hx_nonneg : 0 ≤ wrightFrequency N i := by
-    exact wrightFrequency_nonneg N i
-  have hx_real : (x : ℝ) = wrightFrequency N i := by
+    exact Real.toNNReal_le_one.2 (alleleFrequency_le_one N i)
+  have hx_nonneg : 0 ≤ alleleFrequency N i := by
+    exact alleleFrequency_nonneg N i
+  have hx_real : (x : ℝ) = alleleFrequency N i := by
     simp [x, Real.toNNReal_of_nonneg hx_nonneg]
   have hrewrite :
-      (∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * wrightFrequency N b) =
+      (∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * alleleFrequency N b) =
         ∑ b : Fin (N + 1),
           ((Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ))) *
             ((b : ℝ) / N) := by
@@ -169,11 +137,11 @@ lemma wrightFrequencyMeanStep (i : Fin (N + 1)) :
         exact binomialMassReal_nonneg N (b : ℕ) hx
       rw [hbin, ENNReal.toReal_ofReal hbin_nonneg]
     have hfreq :
-        wrightFrequency N b = (b : ℝ) / N := by
-      rw [wrightFrequency]
+        alleleFrequency N b = (b : ℝ) / N := by
+      rw [alleleFrequency]
     rw [hprob, hfreq]
   calc
-    ∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * wrightFrequency N b
+    ∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * alleleFrequency N b
       = ∑ b : Fin (N + 1),
           ((Nat.choose N b : ℝ) * (x : ℝ) ^ (b : ℕ) * (1 - (x : ℝ)) ^ (N - (b : ℕ))) *
             ((b : ℝ) / N) := hrewrite
@@ -196,19 +164,19 @@ lemma wrightFrequencyMeanStep (i : Fin (N + 1)) :
           rw [ReasLib.sum_range_binomial_weight_mul N (x : ℝ)]
     _ = (x : ℝ) := by
           field_simp [hN]
-    _ = wrightFrequency N i := by
-          simpa [hx_real] using hx_real
+    _ = alleleFrequency N i := by
+          simp [hx_real]
 
 /-- The Wright frequency is harmonic for the Wright transition matrix. -/
 theorem wrightFrequency_isHarmonic :
-    IsHarmonic (discreteMatrixKernel (wrightTransitionMatrix N)) (wrightFrequency N) := by
+    IsHarmonic (discreteMatrixKernel (wrightTransitionMatrix N)) (alleleFrequency N) := by
   exact (isHarmonic_discreteMatrixKernel_iff_tsum (wrightTransitionMatrix N)
-    (wrightTransitionMatrix_isStochasticMatrix N) (wrightFrequency N)).2
+    (wrightTransitionMatrix_isStochasticMatrix N) (alleleFrequency N)).2
     (fun i ↦ ⟨Summable.of_finite, wrightFrequencyMeanStep N i⟩)
 
 /-- The Wright frequency defect at count `i` is `x * (1 - x)`, where `x = i / N`. -/
 @[expose] def wrightFrequencyDefect (i : Fin (N + 1)) : ℝ :=
-  wrightFrequency N i * (1 - wrightFrequency N i)
+  alleleFrequency N i * (1 - alleleFrequency N i)
 
 /-- One Wright transition multiplies the expected defect polynomial by
 `1 - 1 / N`. -/
@@ -218,12 +186,12 @@ lemma wrightEndpointDefectStep (i : Fin (N + 1)) :
   rw [tsum_fintype]
   have hN : (N : ℝ) ≠ 0 := by
     exact_mod_cast N.ne_zero
-  set x : NNReal := Real.toNNReal (wrightFrequency N i)
+  set x : NNReal := Real.toNNReal (alleleFrequency N i)
   have hx : x ≤ 1 := by
-    simpa [x] using wrightFrequency_le_one N i
-  have hx_nonneg : 0 ≤ wrightFrequency N i := by
-    exact wrightFrequency_nonneg N i
-  have hx_real : (x : ℝ) = wrightFrequency N i := by
+    exact Real.toNNReal_le_one.2 (alleleFrequency_le_one N i)
+  have hx_nonneg : 0 ≤ alleleFrequency N i := by
+    exact alleleFrequency_nonneg N i
+  have hx_real : (x : ℝ) = alleleFrequency N i := by
     simp [x, Real.toNNReal_of_nonneg hx_nonneg]
   have hrewrite :
       (∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * wrightFrequencyDefect N b) =
@@ -246,8 +214,8 @@ lemma wrightEndpointDefectStep (i : Fin (N + 1)) :
         exact binomialMassReal_nonneg N (b : ℕ) hx
       rw [hbin, ENNReal.toReal_ofReal hbin_nonneg]
     have hfreq :
-        wrightFrequency N b = (b : ℝ) / N := by
-      rw [wrightFrequency]
+        alleleFrequency N b = (b : ℝ) / N := by
+      rw [alleleFrequency]
     rw [hprob, wrightFrequencyDefect, hfreq]
   calc
     ∑ b : Fin (N + 1), (wrightTransitionMatrix N i b).toReal * wrightFrequencyDefect N b
@@ -420,23 +388,23 @@ variable [hReal : IsMarkovProcessRealization
 the realization measure `(P i : Measure Ω)`. -/
 private lemma integrableWrightFrequencyProcess
     (i : Fin (N + 1)) :
-    ∀ n, Integrable (fun ω ↦ wrightFrequency N (X n ω)) (P i : Measure Ω) := by
+    ∀ n, Integrable (fun ω ↦ alleleFrequency N (X n ω)) (P i : Measure Ω) := by
   intro n
-  obtain ⟨R, hR⟩ := (wrightFrequency_isBounded N).exists_norm_le
+  obtain ⟨R, hR⟩ := (alleleFrequency_isBounded N).exists_norm_le
   refine Integrable.mono' (integrable_const R) ?_ ?_
-  · change AEStronglyMeasurable (fun ω ↦ wrightFrequency N (X n ω)) (P i : Measure Ω)
-    exact ((Measurable.of_discrete : Measurable (wrightFrequency N)).comp
+  · change AEStronglyMeasurable (fun ω ↦ alleleFrequency N (X n ω)) (P i : Measure Ω)
+    exact ((Measurable.of_discrete : Measurable (alleleFrequency N)).comp
       (hReal.measurable_process n)).aestronglyMeasurable
   · filter_upwards with ω
-    simpa using hR (wrightFrequency N (X n ω)) ⟨X n ω, rfl⟩
+    simpa using hR (alleleFrequency N (X n ω)) ⟨X n ω, rfl⟩
 
 /-- Integrating the next-step Wright frequency over an
 `processFiltration X n`-measurable set agrees with integrating the current-step frequency. -/
 lemma wrightFrequencySetIntegralSuccEq
     (i : Fin (N + 1)) (n : ℕ) {s : Set Ω} (hs_meas : MeasurableSet[processFiltration X n] s) :
-    ∫ ω in s, wrightFrequency N (X (n + 1) ω) ∂(P i : Measure Ω) =
-      ∫ ω in s, wrightFrequency N (X n ω) ∂(P i : Measure Ω) := by
-  let M : ℕ → Ω → ℝ := fun n ω ↦ wrightFrequency N (X n ω)
+    ∫ ω in s, alleleFrequency N (X (n + 1) ω) ∂(P i : Measure Ω) =
+      ∫ ω in s, alleleFrequency N (X n ω) ∂(P i : Measure Ω) := by
+  let M : ℕ → Ω → ℝ := fun n ω ↦ alleleFrequency N (X n ω)
   let μ : Measure Ω := (P i : Measure Ω)
   let ν : Measure (Fin (N + 1)) := ((μ.restrict s).map (X n))
   have hs_history : MeasurableSet[generatedFiltrationSpace X n] s := by
@@ -451,55 +419,55 @@ lemma wrightFrequencySetIntegralSuccEq
     intro x A hA k
     simpa only [Nat.add_comm 1 k, pow_one] using hReal.markov_property x hA k 1
   rcases (isHarmonic_iff (p := discreteMatrixKernel (wrightTransitionMatrix N))
-      (f := wrightFrequency N)).mp (wrightFrequency_isHarmonic N) with ⟨_, hharmonic⟩
-  have hcurrent_int : Integrable (wrightFrequency N) ν := by
+      (f := alleleFrequency N)).mp (wrightFrequency_isHarmonic N) with ⟨_, hharmonic⟩
+  have hcurrent_int : Integrable (alleleFrequency N) ν := by
     -- Proof comment: boundedness of the Wright frequency gives integrability after restricting to
     -- the current-history event and pushing forward along `X n`.
     exact
       (MeasureTheory.integrable_map_measure
-        (μ := μ.restrict s) (f := X n) (g := wrightFrequency N)
+        (μ := μ.restrict s) (f := X n) (g := alleleFrequency N)
         (Measurable.of_discrete.aestronglyMeasurable)
         (hReal.measurable_process n).aemeasurable).2 <|
         (integrableWrightFrequencyProcess (N := N) (P := P) (X := X) i n).restrict
-  have hnext_int : Integrable (wrightFrequency N) (((μ.restrict s).map (X (n + 1)))) := by
+  have hnext_int : Integrable (alleleFrequency N) (((μ.restrict s).map (X (n + 1)))) := by
     exact
       (MeasureTheory.integrable_map_measure
-        (μ := μ.restrict s) (f := X (n + 1)) (g := wrightFrequency N)
+        (μ := μ.restrict s) (f := X (n + 1)) (g := alleleFrequency N)
         (Measurable.of_discrete.aestronglyMeasurable)
         (hReal.measurable_process (n + 1)).aemeasurable).2 <|
         (integrableWrightFrequencyProcess (N := N) (P := P) (X := X) i (n + 1)).restrict
   have hcomp_int :
-      Integrable (wrightFrequency N)
+      Integrable (alleleFrequency N)
         ((discreteMatrixKernel (wrightTransitionMatrix N)) ∘ₘ ν) := by
     -- Proof comment: the restricted next-step law already agrees with the one-step Wright kernel
     -- applied to the restricted current-state law.
     rw [← hrestricted]
     exact hnext_int
   have hcurrent_map :
-      ∫ y, wrightFrequency N y ∂ν = ∫ ω in s, M n ω ∂μ := by
-    change ∫ y, wrightFrequency N y ∂((μ.restrict s).map (X n)) =
-      ∫ ω, wrightFrequency N (X n ω) ∂(μ.restrict s)
+      ∫ y, alleleFrequency N y ∂ν = ∫ ω in s, M n ω ∂μ := by
+    change ∫ y, alleleFrequency N y ∂((μ.restrict s).map (X n)) =
+      ∫ ω, alleleFrequency N (X n ω) ∂(μ.restrict s)
     rw [MeasureTheory.integral_map (hReal.measurable_process n).aemeasurable
       hcurrent_int.aestronglyMeasurable]
   have hnext_map :
-      ∫ y, wrightFrequency N y ∂(((μ.restrict s).map (X (n + 1)))) =
+      ∫ y, alleleFrequency N y ∂(((μ.restrict s).map (X (n + 1)))) =
         ∫ ω in s, M (n + 1) ω ∂μ := by
-    change ∫ y, wrightFrequency N y ∂((μ.restrict s).map (X (n + 1))) =
-      ∫ ω, wrightFrequency N (X (n + 1) ω) ∂(μ.restrict s)
+    change ∫ y, alleleFrequency N y ∂((μ.restrict s).map (X (n + 1))) =
+      ∫ ω, alleleFrequency N (X (n + 1) ω) ∂(μ.restrict s)
     rw [MeasureTheory.integral_map (hReal.measurable_process (n + 1)).aemeasurable
       hnext_int.aestronglyMeasurable]
   have hcomp_integral :
-      ∫ y, wrightFrequency N y ∂((μ.restrict s).map (X (n + 1))) =
-        ∫ y, ∫ z, wrightFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
+      ∫ y, alleleFrequency N y ∂((μ.restrict s).map (X (n + 1))) =
+        ∫ y, ∫ z, alleleFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
     rw [hrestricted]
     calc
-      ∫ y, wrightFrequency N y ∂((discreteMatrixKernel (wrightTransitionMatrix N)) ∘ₘ ν)
+      ∫ y, alleleFrequency N y ∂((discreteMatrixKernel (wrightTransitionMatrix N)) ∘ₘ ν)
           =
-            ∫ y, wrightFrequency N y
+            ∫ y, alleleFrequency N y
               ∂((discreteMatrixKernel (wrightTransitionMatrix N) ∘ₖ
                 ProbabilityTheory.Kernel.const Unit ν) ()) := by
               rw [ProbabilityTheory.Kernel.comp_const, ProbabilityTheory.Kernel.const_apply]
-      _ = ∫ y, ∫ z, wrightFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
+      _ = ∫ y, ∫ z, alleleFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
             exact
               ProbabilityTheory.Kernel.integral_comp
                 (η := discreteMatrixKernel (wrightTransitionMatrix N))
@@ -508,25 +476,25 @@ lemma wrightFrequencySetIntegralSuccEq
                   rw [ProbabilityTheory.Kernel.comp_const, ProbabilityTheory.Kernel.const_apply]
                   exact hcomp_int
   have hharmonic_integral :
-      ∫ y, ∫ z, wrightFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν =
-        ∫ y, wrightFrequency N y ∂ν := by
+      ∫ y, ∫ z, alleleFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν =
+        ∫ y, alleleFrequency N y ∂ν := by
     refine MeasureTheory.integral_congr_ae ?_
     exact Filter.Eventually.of_forall fun y ↦ (hharmonic y).symm
   -- Proof comment: rewrite the restricted next-step law as a kernel average over the current
   -- state and collapse that average using harmonicity of the frequency observable.
   calc
     ∫ ω in s, M (n + 1) ω ∂μ
-        = ∫ y, wrightFrequency N y ∂(((μ.restrict s).map (X (n + 1)))) := hnext_map.symm
-    _ = ∫ y, ∫ z, wrightFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
+        = ∫ y, alleleFrequency N y ∂(((μ.restrict s).map (X (n + 1)))) := hnext_map.symm
+    _ = ∫ y, ∫ z, alleleFrequency N z ∂discreteMatrixKernel (wrightTransitionMatrix N) y ∂ν := by
           exact hcomp_integral
-    _ = ∫ y, wrightFrequency N y ∂ν := hharmonic_integral
+    _ = ∫ y, alleleFrequency N y ∂ν := hharmonic_integral
     _ = ∫ ω in s, M n ω ∂μ := hcurrent_map
 
 /-- For any realization of Wright's model, the gene-frequency process is a martingale. -/
 theorem wrightFrequency_martingale
     (i : Fin (N + 1)) :
-    Martingale (fun n ω ↦ wrightFrequency N (X n ω)) (processFiltration X) (P i : Measure Ω) := by
-  let M : ℕ → Ω → ℝ := fun n ω ↦ wrightFrequency N (X n ω)
+    Martingale (fun n ω ↦ alleleFrequency N (X n ω)) (processFiltration X) (P i : Measure Ω) := by
+  let M : ℕ → Ω → ℝ := fun n ω ↦ alleleFrequency N (X n ω)
   let μ : Measure Ω := (P i : Measure Ω)
   have hX_meas : ∀ n : ℕ, Measurable (X n) :=
     hReal.measurable_process
@@ -543,7 +511,7 @@ theorem wrightFrequency_martingale
   have hM_stronglyAdapted : StronglyAdapted (processFiltration X) M := by
     have hM_adapted : Adapted (processFiltration X) M := by
       intro n
-      exact (Measurable.of_discrete : Measurable (wrightFrequency N)).comp (hX_adapted n)
+      exact (Measurable.of_discrete : Measurable (alleleFrequency N)).comp (hX_adapted n)
     intro n
     -- Proof comment: composing the adapted state process with the discrete Wright frequency keeps
     -- the process strongly adapted.
@@ -559,21 +527,21 @@ theorem wrightFrequency_martingale
 theorem wrightFrequency_ae_tendsto_limitProcess
     (i : Fin (N + 1)) :
     ∀ᵐ ω ∂(P i : Measure Ω),
-      Tendsto (fun n ↦ wrightFrequency N (X n ω)) atTop
-        (nhds (Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+      Tendsto (fun n ↦ alleleFrequency N (X n ω)) atTop
+        (nhds (Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
           (processFiltration X) (P i : Measure Ω) ω)) := by
-  let M : ℕ → Ω → ℝ := fun n ω ↦ wrightFrequency N (X n ω)
+  let M : ℕ → Ω → ℝ := fun n ω ↦ alleleFrequency N (X n ω)
   refine (wrightFrequency_martingale (N := N) (P := P) (X := X) i).submartingale
     |>.ae_tendsto_limitProcess (R := (1 : NNReal)) fun n ↦ ?_
   show eLpNorm (M n) 1 (P i : Measure Ω) ≤ (1 : ℝ≥0∞)
   have hbound : ∀ᵐ ω ∂(P i : Measure Ω), ‖M n ω‖ ≤ (1 : ℝ) := by
     filter_upwards with ω
     have hnonneg : 0 ≤ M n ω := by
-      change 0 ≤ wrightFrequency N (X n ω)
-      rw [wrightFrequency]
+      change 0 ≤ alleleFrequency N (X n ω)
+      rw [alleleFrequency]
       positivity
     have hle : M n ω ≤ 1 := by
-      exact Real.toNNReal_le_one.1 (wrightFrequency_le_one N (X n ω))
+      exact alleleFrequency_le_one N (X n ω)
     simpa [Real.norm_eq_abs, abs_of_nonneg hnonneg] using hle
   have hLp :
       eLpNorm (M n) 1 (P i : Measure Ω) ≤
@@ -607,26 +575,26 @@ almost surely. -/
 lemma wrightLimitProcess_ae_memUnitInterval
     (i : Fin (N + 1)) :
     ∀ᵐ ω ∂(P i : Measure Ω),
-      Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+      Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
         (processFiltration X) (P i : Measure Ω) ω ∈ Set.Icc (0 : ℝ) 1 := by
   filter_upwards [wrightFrequency_ae_tendsto_limitProcess (N := N) (P := P) (X := X) i] with ω hω
   refine isClosed_Icc.mem_of_tendsto hω ?_
   exact Filter.Eventually.of_forall fun n ↦ by
     constructor
-    · change 0 ≤ wrightFrequency N (X n ω)
-      rw [wrightFrequency]
+    · change 0 ≤ alleleFrequency N (X n ω)
+      rw [alleleFrequency]
       positivity
-    · exact Real.toNNReal_le_one.1 (wrightFrequency_le_one N (X n ω))
+    · exact alleleFrequency_le_one N (X n ω)
 
 /-- The defect polynomial of the martingale limit has zero integral. -/
 lemma wrightEndpointDefectLimitIntegralEqZero
     (i : Fin (N + 1)) :
     ∫ ω,
-      Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+      Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
           (processFiltration X) (P i : Measure Ω) ω *
-        (1 - Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+        (1 - Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
           (processFiltration X) (P i : Measure Ω) ω) ∂(P i : Measure Ω) = 0 := by
-  let M : ℕ → Ω → ℝ := fun n ω ↦ wrightFrequency N (X n ω)
+  let M : ℕ → Ω → ℝ := fun n ω ↦ alleleFrequency N (X n ω)
   let μ : Measure Ω := (P i : Measure Ω)
   let L : Ω → ℝ := Filtration.limitProcess M (processFiltration X) μ
   let g : ℝ → ℝ := fun x ↦ x * (1 - x)
@@ -641,11 +609,11 @@ lemma wrightEndpointDefectLimitIntegralEqZero
     intro n
     filter_upwards with ω
     have h0 : 0 ≤ M n ω := by
-      change 0 ≤ wrightFrequency N (X n ω)
-      rw [wrightFrequency]
+      change 0 ≤ alleleFrequency N (X n ω)
+      rw [alleleFrequency]
       positivity
     have h1 : M n ω ≤ 1 := by
-      exact Real.toNNReal_le_one.1 (wrightFrequency_le_one N (X n ω))
+      exact alleleFrequency_le_one N (X n ω)
     have hnonneg : 0 ≤ g (M n ω) := by
       dsimp [g]
       exact mul_nonneg h0 (sub_nonneg.mpr h1)
@@ -683,7 +651,7 @@ lemma wrightEndpointDefectLimitIntegralEqZero
         (fun n ↦ ∫ ω, g (M n ω) ∂μ) =
           fun n : ℕ ↦ (1 - 1 / (N : ℝ)) ^ n * wrightFrequencyDefect N i := by
       funext n
-      change ∫ ω, wrightFrequency N (X n ω) * (1 - wrightFrequency N (X n ω)) ∂μ =
+      change ∫ ω, alleleFrequency N (X n ω) * (1 - alleleFrequency N (X n ω)) ∂μ =
           (1 - 1 / (N : ℝ)) ^ n * wrightFrequencyDefect N i
       simpa [g, wrightFrequencyDefect] using
         wrightEndpointDefectIntegralAtTime (N := N) (P := P) (X := X) i n
@@ -698,10 +666,10 @@ lemma wrightEndpointDefectLimitIntegralEqZero
 theorem wrightFrequency_limitProcess_ae_mem_endpoints
     (i : Fin (N + 1)) :
     ∀ᵐ ω ∂(P i : Measure Ω),
-      Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+      Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
         (processFiltration X) (P i : Measure Ω) ω ∈ ({0, 1} : Set ℝ) := by
   let μ : Measure Ω := (P i : Measure Ω)
-  let L : Ω → ℝ := Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω)) (processFiltration X) μ
+  let L : Ω → ℝ := Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω)) (processFiltration X) μ
   change ∀ᵐ ω ∂μ, L ω ∈ ({0, 1} : Set ℝ)
   have hL_mem : ∀ᵐ ω ∂μ, L ω ∈ Set.Icc (0 : ℝ) 1 :=
     wrightLimitProcess_ae_memUnitInterval (N := N) (P := P) (X := X) i
@@ -742,11 +710,11 @@ the absorbing values `0` and `1`. -/
 theorem wrightFrequency_ae_tendsto_zero_or_one
     (i : Fin (N + 1)) :
     (∀ᵐ ω ∂(P i : Measure Ω),
-      Tendsto (fun n ↦ wrightFrequency N (X n ω)) atTop
-        (nhds (Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+      Tendsto (fun n ↦ alleleFrequency N (X n ω)) atTop
+        (nhds (Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
           (processFiltration X) (P i : Measure Ω) ω))) ∧
       (∀ᵐ ω ∂(P i : Measure Ω),
-        Filtration.limitProcess (fun n ω ↦ wrightFrequency N (X n ω))
+        Filtration.limitProcess (fun n ω ↦ alleleFrequency N (X n ω))
         (processFiltration X) (P i : Measure Ω) ω ∈ ({0, 1} : Set ℝ)) := by
   exact ⟨wrightFrequency_ae_tendsto_limitProcess (N := N) (P := P) (X := X) i,
     wrightFrequency_limitProcess_ae_mem_endpoints (N := N) (P := P) (X := X) i⟩

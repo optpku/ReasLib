@@ -88,7 +88,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
 
 /-- A norm-dependent function is proper because its scalar profile is proper and agrees with the
 function on the nonnegative norm ray. -/
-theorem IsNormDependent.isProper {f : E → EReal} (hf : IsNormDependent f) :
+theorem IsNormDependent.isProper {f : E → EReal} [hf : IsNormDependent f] :
     IsProperExtendedRealFunction f := by
   rcases hf.profile_exists with ⟨g, hgProper, hg_neg, rfl⟩
   refine ⟨?_, ?_⟩
@@ -101,15 +101,12 @@ theorem IsNormDependent.isProper {f : E → EReal} (hf : IsNormDependent f) :
     have hr_nonneg : 0 ≤ r := by
       by_contra hr_nonneg
       have htop : g r = ⊤ := hg_neg r (lt_of_not_ge hr_nonneg)
-      simpa [effective_domain, htop] using hr
+      simp [effective_domain, htop] at hr
     rcases exists_norm_eq E hr_nonneg with ⟨x, hx⟩
     refine ⟨x, ?_⟩
     simpa [effective_domain, Function.comp_apply, hx] using hr
 
-/-- A norm-dependent function is proper. -/
-instance IsNormDependent.instIsProperExtendedRealFunction (f : E → EReal)
-    [hf : IsNormDependent f] : IsProperExtendedRealFunction f :=
-  hf.isProper
+attribute [instance] IsNormDependent.isProper
 
 end
 
@@ -163,7 +160,7 @@ theorem isNormDependent_iff_isSymmetricFunction (f : EuclideanSpace ℝ ι → E
         have hr_nonneg : 0 ≤ r := by
           by_contra hr_nonneg
           have htop : g r = ⊤ := hg_neg r (lt_of_not_ge hr_nonneg)
-          simpa [effective_domain, htop] using hr
+          simp [effective_domain, htop] at hr
         refine ⟨Pi.single i0 r, ?_⟩
         simpa [effective_domain, Function.comp_apply, hfg, Real.norm_of_nonneg hr_nonneg] using hr
     · intro A hA x
@@ -192,8 +189,7 @@ theorem isNormDependent_iff_isSymmetricFunction (f : EuclideanSpace ℝ ι → E
           eq_of_same_norm_of_isSymmetricFunction i0 hsym
             (x := toLp 2 (Pi.single i0 ‖toLp 2 u‖ : ι → ℝ)) (y := toLp 2 u)
             (by
-              simpa using
-                PiLp.norm_toLp_single (p := 2) (β := fun _ : ι ↦ ℝ) i0 ‖toLp 2 u‖)
+              simp)
         have hu_fin : f (toLp 2 u) < ⊤ := by
           simpa [effective_domain, Function.comp_apply] using hu
         have hrep_fin : f (toLp 2 (Pi.single i0 ‖toLp 2 u‖ : ι → ℝ)) < ⊤ := by
@@ -210,8 +206,7 @@ theorem isNormDependent_iff_isSymmetricFunction (f : EuclideanSpace ℝ ι → E
         eq_of_same_norm_of_isSymmetricFunction i0 hsym
           (x := toLp 2 (Pi.single i0 ‖x‖ : ι → ℝ)) (y := x)
           (by
-            simpa using
-              PiLp.norm_toLp_single (p := 2) (β := fun _ : ι ↦ ℝ) i0 ‖x‖)
+            simp)
       simpa [Function.comp_apply, hnonneg] using hsame.symm
 
 end

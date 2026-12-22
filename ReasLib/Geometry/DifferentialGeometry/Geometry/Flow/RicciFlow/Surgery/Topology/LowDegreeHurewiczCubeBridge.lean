@@ -30,41 +30,6 @@ theorem hurewiczCubeClass_congr_val {y z : X}
   rw [hd]
   rfl
 
-theorem hurewiczCubeClass_natural {x : X} (f : C(X, Y)) (c : GenLoop (Fin 3) X x) :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeClass
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose f c) =
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralHomologyMap 3 f
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeClass c) := by
-  let F : DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains X ⟶
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y :=
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralChainsFunctor.map (TopCat.ofHom f)
-  have he :
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains X).liftCycles
-          (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain c) 2
-          ((ComplexShape.down ℕ).next_eq' (by rfl))
-          (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary c) ≫
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains X).homologyπ 3 ≫
-          HomologicalComplex.homologyMap F 3 =
-      (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y).liftCycles
-          (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain
-            (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.genLoopPostcompose f c)) 2
-          ((ComplexShape.down ℕ).next_eq' (by rfl))
-          (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain_boundary _) ≫
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y).homologyπ 3 := by
-    rw [HomologicalComplex.homologyπ_naturality, ← Category.assoc,
-      HomologicalComplex.liftCycles_comp_cyclesMap]
-    apply congrArg (fun k :
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients ⟶
-        (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y).cycles 3 =>
-      k ≫ (DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y).homologyπ 3)
-    apply (cancel_mono
-      ((DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralChains Y).iCycles 3)).1
-    simp only [HomologicalComplex.liftCycles_i]
-    exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.hurewiczCubeChain_natural f c
-  exact (congrArg (fun k :
-    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.integralCoefficients ⟶
-      DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.IntegralHomology Y 3 => k (ULift.up 1)) he).symm
-
 def cubeSphereCollapse (n : ℕ) : GenLoop (Fin (n + 1)) (liftedHomotopySphere.{u} n)
     (ULift.up (cubeSphereBasepoint n)) where
   val := ⟨fun t => ULift.up (cubeSphereProjection n t),

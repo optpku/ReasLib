@@ -31,7 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
     (a : MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Icc 0 a.length)
-    (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1) :
+    (hbuffer : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1) :
     ContinuousOn (fun v => W.embedding.symm (a.point v)) (Icc 0 s) ∧
       W.embedding.symm (a.point 0) = W.model.basepoint ∧
       (∀ v ∈ Icc 0 s, a.point v ∈ W.embedding.target ∧
@@ -41,8 +41,8 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
     intro v hv
     have hvlen : v ∈ Icc 0 a.length := ⟨hv.1, hv.2.trans hs.2⟩
     have hball : a.point v ∈ riemannianBallOf
-        (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (modelRadius delta - 1) := by
-      change riemannianEDistOf _ x (a.point v) < ENNReal.ofReal (modelRadius delta - 1)
+        (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (Real.invSqrt delta - 1) := by
+      change riemannianEDistOf _ x (a.point v) < ENNReal.ofReal (Real.invSqrt delta - 1)
       rw [edistOf_rescaledMetric_zero, a.edistOf_start hvlen,
         ← ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
       exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg
@@ -68,7 +68,7 @@ theorem WindowedModelWitness.minimizingArm_lift_on_prefix
 theorem WindowedModelWitness.exists_arm_crossing_of_separated_model_endpoints
     {delta kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness delta kappa S x t)
     (a : MinimizingArm (S.base.metric t) x) {s : ℝ} (hs : s ∈ Ioc 0 a.length)
-    (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
+    (hbuffer : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
     {T : Set W.model.M} (d : TwoSidedSeparation T)
     (hbase : W.model.basepoint ∈ d.negativeSide)
     (hend : W.embedding.symm (a.point s) ∈ d.positiveSide) :
@@ -89,7 +89,7 @@ theorem WindowedModelWitness.exists_arm_slice_crossing_of_model_separation
     (F : PartialDiffeomorph IC I3 Cylinder W.model.M ∞)
     (neck : StrongNeck S eps x t) (hmap : neck.map = F.trans W.embedding)
     (a : MinimizingArm (S.base.metric t) x) {s h : ℝ} (hs : s ∈ Ioc 0 a.length)
-    (hbuffer : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
+    (hbuffer : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
     (d : TwoSidedSeparation (F '' (univ ×ˢ ({h} : Set ℝ))))
     (hbase : W.model.basepoint ∈ d.negativeSide)
     (hend : W.embedding.symm (a.point s) ∈ d.positiveSide) :
@@ -111,8 +111,8 @@ theorem WindowedModelWitness.exists_armNeckHeights_of_model_slice_separations
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
-    (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
-    (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
+    (hsa : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
+    (hvb : Real.sqrt (S.scalar t x) * v < Real.invSqrt delta - 1)
     (hdepth : twoArmNoReturnDepth (M := M) ≤ H) (hH : H < (2 * alpha)⁻¹)
     (dneg : TwoSidedSeparation (F '' (univ ×ˢ ({-H} : Set ℝ))))
     (dpos : TwoSidedSeparation (F '' (univ ×ˢ ({H} : Set ℝ))))
@@ -140,8 +140,8 @@ theorem WindowedModelWitness.exists_transversePath_of_model_slice_separations
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
-    (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
-    (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
+    (hsa : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
+    (hvb : Real.sqrt (S.scalar t x) * v < Real.invSqrt delta - 1)
     (hdepth : twoArmNoReturnDepth (M := M) ≤ H) (hH : H < (2 * alpha)⁻¹)
     (dneg : TwoSidedSeparation (F '' (univ ×ˢ ({-H} : Set ℝ))))
     (dpos : TwoSidedSeparation (F '' (univ ×ˢ ({H} : Set ℝ))))
@@ -168,8 +168,8 @@ theorem WindowedModelWitness.exists_transversePath_of_opposite_model_slice_sides
     (neck : StrongNeck S (2 * alpha) x t) (hmap : neck.map = F.trans W.embedding)
     (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
-    (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
-    (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
+    (hsa : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
+    (hvb : Real.sqrt (S.scalar t x) * v < Real.invSqrt delta - 1)
     (hdepth : twoArmNoReturnDepth (M := M) ≤ H) (hH : H < (2 * alpha)⁻¹)
     (dneg : TwoSidedSeparation (F '' (univ ×ˢ ({-H} : Set ℝ))))
     (dpos : TwoSidedSeparation (F '' (univ ×ˢ ({H} : Set ℝ))))
@@ -206,8 +206,8 @@ theorem WindowedModelWitness.exists_transversePath_of_global_cylinder_axial_boun
     (hmap : neck.map = e.toPartialDiffeomorph.trans W.embedding)
     (a b : MinimizingArm (S.base.metric t) x) {s v H : ℝ}
     (hs : s ∈ Ioc 0 a.length) (hv : v ∈ Ioc 0 b.length)
-    (hsa : Real.sqrt (S.scalar t x) * s < modelRadius delta - 1)
-    (hvb : Real.sqrt (S.scalar t x) * v < modelRadius delta - 1)
+    (hsa : Real.sqrt (S.scalar t x) * s < Real.invSqrt delta - 1)
+    (hvb : Real.sqrt (S.scalar t x) * v < Real.invSqrt delta - 1)
     (hdepth : twoArmNoReturnDepth (M := M) ≤ H) (hH : H < (2 * alpha)⁻¹)
     (hneg : (e.symm (W.embedding.symm (a.point s))).2 < -H)
     (hpos : H < (e.symm (W.embedding.symm (b.point v))).2) :

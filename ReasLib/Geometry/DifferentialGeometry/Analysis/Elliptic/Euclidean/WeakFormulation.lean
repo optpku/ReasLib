@@ -52,7 +52,7 @@ theorem EllipticCoeff.memLp_matMulE
     MemLp (fun x => matMulE (A.a x) (F x)) p (volume.restrict Omega) := by
   have hentry : ∀ i j : Fin d, MemLp (fun x => A.a x i j) ⊤ (volume.restrict Omega) := by
     intro i j
-    refine memLp_top_of_bound (A.measurable_apply i j).aestronglyMeasurable A.Λ ?_
+    refine memLp_top_of_bound (A.measurable_comp i j).aestronglyMeasurable A.Λ ?_
     filter_upwards [A.mixed_bound] with x hx
     simpa [PiLp.inner_apply, matMulE_apply, Matrix.mulVec, dotProduct] using
       hx (EuclideanSpace.single j 1) (EuclideanSpace.single i 1)

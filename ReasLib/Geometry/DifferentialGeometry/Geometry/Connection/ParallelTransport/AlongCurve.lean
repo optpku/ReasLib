@@ -819,42 +819,6 @@ theorem chartGramAlongCurve_hasDerivAt
   rw [hfun] at hsum
   exact hsum
 
-omit [NeZero (Module.finrank ℝ E)] in
-lemma chartCoord_chartChristoffelContraction
-    (g : SmoothRiemannianMetric I M) (α : M) (v w y : E)
-    (l : Fin (Module.finrank ℝ E)) :
-    chartCoord (E := E) l
-        (chartChristoffelContraction (I := I) g α v w y) =
-      ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-        chartChristoffel (I := I) g α i j l y *
-          chartCoord (E := E) i v * chartCoord (E := E) j w := by
-  classical
-  rw [chartChristoffelContraction_def, chartCoord, map_sum, Finsupp.finsetSum_apply]
-  have hbasis : ∀ k : Fin (Module.finrank ℝ E),
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) l = if k = l then 1 else 0 := by
-    intro k
-    classical
-    exact (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr_self_apply k l
-  calc
-    ∑ k : Fin (Module.finrank ℝ E),
-        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
-          ((∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) •
-            DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) l
-      = ∑ k : Fin (Module.finrank ℝ E),
-          (∑ i, ∑ j, chartChristoffel (I := I) g α i j k y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w) *
-            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) l) := by
-        refine Finset.sum_congr rfl (fun k _ => ?_)
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    _ = ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
-          chartChristoffel (I := I) g α i j l y *
-            chartCoord (E := E) i v * chartCoord (E := E) j w := by
-        rw [Finset.sum_eq_single l]
-        · rw [hbasis l]; simp
-        · intro k _ hkl; rw [hbasis k, ite_eq_right hkl]; ring
-        · intro hl; exact absurd (Finset.mem_univ l) hl
-
 private lemma sum4_swap_outer_inner {ι : Type*} [Fintype ι]
     (f : ι → ι → ι → ι → ℝ) :
     (∑ a, ∑ b, ∑ c, ∑ d, f a b c d)
@@ -937,14 +901,14 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
         = Vpc l + ∑ k, ∑ i, Γ k i l * uc k * Vc i := by
     intro l
     rw [chartCoord, map_add, Finsupp.add_apply, ← chartCoord, ← chartCoord,
-      chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (V t) u]
+      Geodesic.chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (V t) u]
   have hcovW : ∀ l : Fin (Module.finrank ℝ E),
       chartCoord (E := E) l
           (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u)
         = Wpc l + ∑ k, ∑ j, Γ k j l * uc k * Wc j := by
     intro l
     rw [chartCoord, map_add, Finsupp.add_apply, ← chartCoord, ← chartCoord,
-      chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (W t) u]
+      Geodesic.chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (W t) u]
   have hval :
       (∑ l, ∑ j, G l j * chartCoord (E := E) l
           (Vprime t + chartChristoffelContraction (I := I) g α (uPrime t) (V t) u) * Wc j)
@@ -1027,7 +991,6 @@ theorem chartGramAlongCurve_hasDerivAt_covariant
   exact hbase
 
 end MetricCompatibilityAlongCurve
-
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -1163,8 +1126,6 @@ theorem chartGramAlongCurve_hasDerivWithinAt
   rw [hfun] at hsum
   exact hsum
 
-
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartGramAlongCurve_hasDerivWithinAt_covariant
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M) (V W : ℝ → E)
@@ -1214,14 +1175,14 @@ theorem chartGramAlongCurve_hasDerivWithinAt_covariant
         = Vpc l + ∑ k, ∑ i, Γ k i l * uc k * Vc i := by
     intro l
     rw [chartCoord, map_add, Finsupp.add_apply, ← chartCoord, ← chartCoord,
-      chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (V t) u]
+      Geodesic.chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (V t) u]
   have hcovW : ∀ l : Fin (Module.finrank ℝ E),
       chartCoord (E := E) l
           (Wprime t + chartChristoffelContraction (I := I) g α (uPrime t) (W t) u)
         = Wpc l + ∑ k, ∑ j, Γ k j l * uc k * Wc j := by
     intro l
     rw [chartCoord, map_add, Finsupp.add_apply, ← chartCoord, ← chartCoord,
-      chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (W t) u]
+      Geodesic.chartCoord_chartChristoffelContraction (I := I) g α (uPrime t) (W t) u]
   have hval :
       (∑ l, ∑ j, G l j * chartCoord (E := E) l
           (Vprime t + chartChristoffelContraction (I := I) g α (uPrime t) (V t) u) * Wc j)

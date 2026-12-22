@@ -48,14 +48,11 @@ theorem scalarLaplacian_compactSupport {f : Plane → ℝ} (hf : HasCompactSuppo
   rw [he]
   exact h₀.add h₁
 
-theorem scalarLaplacian_smooth {f : Plane → ℝ} (hf : ContDiff ℝ ∞ f) :
-    ContDiff ℝ ∞ (scalarLaplacian f) := by
-  unfold scalarLaplacian
-  exact ContDiff.sum (fun j _ => spatialD_smooth j (spatialD_smooth j hf))
-
 theorem massCutoff_laplacian_bound :
     ∃ C : ℕ, 1 ≤ C ∧ ∀ x, |scalarLaplacian massCutoff x| ≤ C := by
-  obtain ⟨B, hB⟩ := (scalarLaplacian_smooth massCutoff_smooth).continuous.bounded_above_of_compact_support (scalarLaplacian_compactSupport massCutoff_compactSupport)
+  have hcont := (VelocityDetector.scalarLaplacian_smooth massCutoff_smooth).continuous
+  obtain ⟨B, hB⟩ := hcont.bounded_above_of_compact_support
+    (scalarLaplacian_compactSupport massCutoff_compactSupport)
   let C : ℕ := ⌈max 1 B⌉₊
   have hC : max 1 B ≤ (C : ℝ) := Nat.le_ceil _
   have h₁ : (1 : ℝ) ≤ C := (le_max_left _ _).trans hC

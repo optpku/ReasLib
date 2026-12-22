@@ -8,6 +8,13 @@ Upstream project: https://github.com/alonamaloh/schoenflies-lean
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
+/-
+The frontier of the closed inside is adapted from TriangleMeshGeometricFree.
+Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: ClassificationOfSurfaces contributors
+Upstream project: https://github.com/mccorvie/classification-of-surfaces
+-/
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.Curve
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.Concatenate
 import ReasLib.Geometry.DifferentialGeometry.External.Schoenflies.Topology
@@ -462,5 +469,16 @@ theorem crosscut_cells (hC : IsSeparating C)
   -- (b): equal cells would have equal closures, hence equal arcs.
   rintro rfl
   exact hne (hc₁.symm.trans hc₂)
+
+theorem IsSeparating.frontier_closure_inside {C : Set Plane}
+    (hC : IsSeparating C) : frontier (closure (inside C)) = C := by
+  apply Set.Subset.antisymm (frontier_closure_subset.trans_eq hC.frontier_inside)
+  intro x hx
+  apply (mem_frontier_iff_notMem_interior ((IsRegionOf.inside C).subset_closure hC hx)).mpr
+  intro hxi
+  have hd : Disjoint (interior (closure (inside C))) (closure (outside C)) :=
+    ((disjoint_inside_outside.closure_left hC.isOpen_outside).mono_left
+      interior_subset).closure_right isOpen_interior
+  exact Set.disjoint_left.mp hd hxi ((IsRegionOf.outside C).subset_closure hC hx)
 
 end Schoenflies

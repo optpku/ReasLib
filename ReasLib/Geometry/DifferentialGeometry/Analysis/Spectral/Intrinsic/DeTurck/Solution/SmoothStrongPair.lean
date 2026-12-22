@@ -277,11 +277,11 @@ theorem rhsBase_eq_lap_rem (g₀ g_bg : SmoothRiemannianMetric I M)
 
 theorem smoothLap_coeff (g₀ : SmoothRiemannianMetric I M) (σ : ℝ)
     (T : SmoothCcTensor g₀ 0 2)
-    (i : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx
       (I := I) (M := M) g₀ 0 2) :
     (ccTensorToHs (I := I) (M := M) g₀ 2 σ
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T)).coeff i =
-      -(DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
+      -(DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda
         (I := I) (M := M) i) *
         (ccTensorToHs (I := I) (M := M) g₀ 2 σ T).coeff i := by
   classical
@@ -786,7 +786,7 @@ theorem metricRD_unique
     hPhi₁ hPhi₂ hPhi₁0 hPhi₂0 hδ_lt hsmall₁ hsmall₂ hsymm₁ hsymm₂
     hball₁ hball₂ hunit₁ hunit₂ hNbound₁ hNbound₂
   intro t ht
-  apply metric_ext_inner
+  apply SmoothRiemannianMetric.ext_inner
   intro x v w
   have h := congrArg
     (fun T : SmoothCcTensor q 0 2 =>
@@ -911,7 +911,7 @@ theorem metricRD_local
     intro t ht
     exact le_trans (hN₂ t ht) (by rw [hBdef]; exact le_max_right _ _)
   obtain ⟨C₁, C₂, hmix⟩ :=
-    deTurckSobolevNHa2Symm_mixed_lipschitz_pointwise
+    deTurckSobolevNonlinearitySymm_mixed_lipschitz_pointwise
       (I := I) (M := M) (g₀ := q) (g_bg := g_bg) a ha
   obtain ⟨rho, Tmix, hrho, hTmix, hbudget⟩ :=
     exists_mixBudget C₁ C₂ hB

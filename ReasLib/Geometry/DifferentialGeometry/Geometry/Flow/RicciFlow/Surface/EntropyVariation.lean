@@ -11,6 +11,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.S
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyContinuity
 
 set_option autoImplicit false
 
@@ -34,10 +35,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-local instance surfaceDerivativeMeasurable : MeasurableSpace M :=
-  _root_.DifferentialGeometry.PDE.RicciFlow.Perelman.KappaSolutions.surfaceEntropyMeasurable
+attribute [local instance] borel
 
-local instance surfaceDerivativeBorel : BorelSpace M := ⟨rfl⟩
+attribute [local instance] BorelSpace.of_borel
 
 theorem surfaceArea_hasDerivAt
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
@@ -249,16 +249,6 @@ section StaticEntropyAlgebra
 
 variable [Nonempty M]
 
-omit [CompleteSpace E] [IsManifold I 1 M] in
-private theorem surfaceDerivative_area_positive
-    (g : SmoothRiemannianMetric I M) : 0 < surfaceArea g := by
-  let μ := riemannianVolumeMeasure (I := I) (M := M) g
-  let volumeFinite : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
-  let volumePositive : μ.IsOpenPosMeasure :=
-    riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g
-  exact measureReal_univ_pos
-
 theorem surfaceEntropy_eq_scalarLogIntegral_add
     (g : SmoothRiemannianMetric I M)
     (hpositive : ∀ x : M, 0 < metricScalarAt (I := I) g x) :
@@ -279,7 +269,7 @@ theorem surfaceEntropy_eq_scalarLogIntegral_add
   have hRlogint : Integrable (fun x : M => R x * Real.log (R x)) μ :=
     ((metricScalar_smooth g).continuous.mul hlog).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have hAne : surfaceArea g ≠ 0 := (surfaceDerivative_area_positive g).ne'
+  have hAne : surfaceArea g ≠ 0 := (surfaceArea_pos g).ne'
   change (∫ x, R x * Real.log (R x * surfaceArea g) ∂μ) =
     (∫ x, R x * Real.log (R x) ∂μ) + (∫ x, R x ∂μ) * Real.log (surfaceArea g)
   calc
@@ -314,7 +304,7 @@ private theorem surfaceDerivative_variance_identity
   have hR2int : Integrable (fun x : M => (R x) ^ 2) μ :=
     ((metricScalar_smooth g).continuous.pow 2).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have hAne : A ≠ 0 := (surfaceDerivative_area_positive g).ne'
+  have hAne : A ≠ 0 := (surfaceArea_pos g).ne'
   have hExpand : (∫ x, (R x - r) ^ 2 ∂μ) = Q - 2 * r * C + A * r ^ 2 := by
     calc
       (∫ x, (R x - r) ^ 2 ∂μ) =
@@ -365,7 +355,7 @@ theorem surfaceEntropy_hasDerivAt_first
   have hC : HasDerivAt C 0 t := totalScalarCurvature_hasDerivAt_zero S hS hdim ht
   have hJ : HasDerivAt J (-F + Q) t :=
     surfaceDerivative_scalarLogIntegral_hasDerivAt S hS hdim hpositive ht
-  have hAne : A t ≠ 0 := (surfaceDerivative_area_positive (S.family.metric t)).ne'
+  have hAne : A t ≠ 0 := (surfaceArea_pos (S.family.metric t)).ne'
   have hVariance : Q - (C t) ^ 2 / A t = V :=
     surfaceDerivative_variance_identity (S.family.metric t)
   have hsum := hJ.add (hC.mul (hA.log hAne))

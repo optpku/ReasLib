@@ -127,10 +127,10 @@ private lemma normConstraintGradientMultiplierIncrement_le
     (hmultiplier : ‖run.multiplier k‖ ≤ Λ) :
     ‖EqualityConstrained.constraintGradient c (run.point k)
         (run.multiplier (k + 1) - run.multiplier k)‖ ≤
-      Uncorrected.primalConstant h Δ β ρ * ‖run.step k‖ +
-        Uncorrected.primalComparisonConstant h Δ β ρ Λ * ‖run.step (k - 1)‖ := by
-  let A := Uncorrected.primalConstant h Δ β ρ
-  let B := Uncorrected.primalComparisonConstant h Δ β ρ Λ
+      LALM.primalConstant h Δ β ρ * ‖run.step k‖ +
+        LALM.primalComparisonConstant h Δ β ρ Λ * ‖run.step (k - 1)‖ := by
+  let A := LALM.primalConstant h Δ β ρ
+  let B := LALM.primalComparisonConstant h Δ β ρ Λ
   have hpred : k - 1 + 1 = k := Nat.sub_add_cancel hk_pos
   have hxCurrent : run.point k ∈ h.region :=
     hsegmentCurrent (left_mem_segment ℝ _ _)
@@ -217,7 +217,7 @@ private lemma normConstraintGradientMultiplierIncrement_le
           ρ * h.constraintGradientBound * linearizationConstant h * Δ *
             ‖run.step k‖ := add_le_add_right herrorCurrent _
       _ = A * ‖run.step k‖ := by
-        dsimp only [A, Uncorrected.primalConstant]
+        dsimp only [A, LALM.primalConstant]
         ring
   have hpreviousPair :
       ‖β • run.step (k - 1) -
@@ -241,7 +241,7 @@ private lemma normConstraintGradientMultiplierIncrement_le
             ‖run.step (k - 1)‖ := add_le_add_right herrorPrevious _
       _ = A *
           ‖run.step (k - 1)‖ := by
-        dsimp only [A, Uncorrected.primalConstant]
+        dsimp only [A, LALM.primalConstant]
         ring
   -- Substitute the identity, apply the four termwise estimates, and collect coefficients.
   rw [constraintGradientMultiplierIncrement run k hk_pos]
@@ -299,7 +299,7 @@ private lemma normConstraintGradientMultiplierIncrement_le
         hoperatorApplied
     _ = A * ‖run.step k‖ +
         B * ‖run.step (k - 1)‖ := by
-      dsimp only [A, B, Uncorrected.primalComparisonConstant]
+      dsimp only [A, B, LALM.primalComparisonConstant]
       ring
 
 /-- For a fixed-penalty linearized augmented Lagrangian run, assume that both
@@ -317,10 +317,10 @@ theorem norm_multiplier_succ_sub_sq_le_of_step_bounds
     (hstepCurrent : ‖run.step k‖ ≤ Δ) (hstepPrevious : ‖run.step (k - 1)‖ ≤ Δ)
     (hmultiplier : ‖run.multiplier k‖ ≤ Λ) :
     ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 ≤
-      Uncorrected.multiplierPrimalConstant h Δ β ρ Λ *
+      LALM.multiplierPrimalConstant h Δ β ρ Λ *
         (‖run.step k‖ ^ 2 + ‖run.step (k - 1)‖ ^ 2) := by
-  let A := Uncorrected.primalConstant h Δ β ρ
-  let B := Uncorrected.primalComparisonConstant h Δ β ρ Λ
+  let A := LALM.primalConstant h Δ β ρ
+  let B := LALM.primalComparisonConstant h Δ β ρ Λ
   -- LICQ converts the comparison estimate on the constraint-gradient image into a
   -- scalar estimate for the multiplier increment itself.
   have hx : run.point k ∈ h.region := hsegmentCurrent (left_mem_segment ℝ _ _)
@@ -335,10 +335,10 @@ theorem norm_multiplier_succ_sub_sq_le_of_step_bounds
   have hρ : 0 < ρ := run.rho_pos
   have hβ : 0 < β := run.beta_pos
   have hprimalNonneg : 0 ≤ A := by
-    dsimp only [A, Uncorrected.primalConstant]
+    dsimp only [A, LALM.primalConstant]
     positivity
   have hcomparisonNonneg : 0 ≤ B := by
-    dsimp only [B, Uncorrected.primalComparisonConstant]
+    dsimp only [B, LALM.primalComparisonConstant]
     exact
       add_nonneg (add_nonneg hprimalNonneg h.gradientLipschitz.coe_nonneg)
         (mul_nonneg h.constraintGradientLipschitz.coe_nonneg hΛ)
@@ -427,7 +427,7 @@ theorem norm_multiplier_succ_sub_sq_le_of_step_bounds
             (h.licqModulus : ℝ) ^ 2 := by
     rw [le_div_iff₀ hlicqSquarePos]
     simpa only [mul_comm] using hscaledFinal
-  rw [Uncorrected.multiplierPrimalConstant]
+  rw [LALM.multiplierPrimalConstant]
   calc
     ‖run.multiplier (k + 1) - run.multiplier k‖ ^ 2 ≤
         (4 * max (A ^ 2) (B ^ 2) *

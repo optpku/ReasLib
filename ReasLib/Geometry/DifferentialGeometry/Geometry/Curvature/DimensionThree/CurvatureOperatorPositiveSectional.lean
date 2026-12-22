@@ -29,7 +29,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private theorem diagonal_rank_three_nonzero (d : Fin 3 → Real)
+protected theorem Curvature.DimensionThree.Internal.diagonal_rank_three_nonzero (d : Fin 3 → Real)
     (h : (Matrix.diagonal d).rank = 3) : ∀ i, d i ≠ 0 := by
   intro i hi
   have hcard : Fintype.card {j : Fin 3 // d j ≠ 0} = 3 := by
@@ -107,7 +107,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
       rw [← hdiag_eq]
       exact hRrank
     have hdiag_ne' : ∀ j, Rmat j j ≠ 0 :=
-      diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
+      Curvature.DimensionThree.Internal.diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
     exact hdiag_ne' i hi
   have hdiag_pos : ∀ i, 0 < Rmat i i := fun i =>
     lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm (hdiag_ne i))
@@ -164,7 +164,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
         simpa [u] using hu
       exact hc (funext hc0)
     have hposu : 0 < g.inner x u u := g.pos x u hu
-    convert hposu using 1; try rfl
+    convert hposu using 1
     simp only [dotProduct, Matrix.mulVec, G, star_trivial]
     simp [u, vec2]
     ring

@@ -146,7 +146,7 @@ private lemma eLpNorm_const_mul
   simp [Real.enorm_eq_ofReal_abs]
 
 omit [NeZero d] in
-private lemma eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
+protected lemma Internal.eLpNorm_translate_eq (k : Fin d) (h : ℝ) (F : EuclN → ℝ) :
     eLpNorm (translate k h F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) := by
   set τ : EuclN ≃ₜ EuclN :=
@@ -187,7 +187,7 @@ private lemma eLpNorm_diffQuot_neg_le
     eLpNorm_sub_le (by norm_num : (1 : ℝ≥0∞) ≤ 2)
   have h_τF_eq : eLpNorm (translate k (-h) F) 2 (volume : Measure EuclN) =
       eLpNorm F 2 (volume : Measure EuclN) :=
-    eLpNorm_translate_eq (d := d) k (-h) F
+    Internal.eLpNorm_translate_eq (d := d) k (-h) F
   rw [h_τF_eq] at h_minkowski
   have h_step : eLpNorm (translate k (-h) F - F) 2 (volume : Measure EuclN) ≤
       2 * eLpNorm F 2 (volume : Measure EuclN) := by

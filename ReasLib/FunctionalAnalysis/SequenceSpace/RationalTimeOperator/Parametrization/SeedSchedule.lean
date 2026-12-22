@@ -490,7 +490,7 @@ theorem seedRadius_lt_time_sub_one (n : ℕ) : seedRadius n < seedTime n - 1 := 
   have hp : 0 < (1 / 2 : ℝ) ^ n := by positivity
   unfold seedRadius seedTime
   rw [pow_add, pow_add]
-  norm_num <;> linarith
+  norm_num
 
 /-- The radii are uniformly bounded by the first radius. -/
 theorem seedRadius_le_one_div_128 (n : ℕ) : seedRadius n ≤ 1 / 128 := by

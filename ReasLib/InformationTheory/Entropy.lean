@@ -5,13 +5,19 @@ Authors: Xuanzhi Ren
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
+Source: https://github.com/qinz1yang/differential-geometry
+-/
+
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -37,6 +43,26 @@ whose total mass is at most one.
 
 open scoped BigOperators
 
+/-- The negative entropy summand is subadditive on nonnegative reals. -/
+theorem Real.negMulLog_add_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    Real.negMulLog (a + b) ≤ Real.negMulLog a + Real.negMulLog b := by
+  rcases ha.eq_or_lt with rfl | ha
+  · simp only [zero_add, Real.negMulLog_zero, zero_add]
+    exact le_rfl
+  rcases hb.eq_or_lt with rfl | hb
+  · simp only [add_zero, Real.negMulLog_zero, add_zero]
+    exact le_rfl
+  have hla : Real.log a ≤ Real.log (a + b) :=
+    Real.log_le_log ha (le_add_of_nonneg_right hb.le)
+  have hlb : Real.log b ≤ Real.log (a + b) :=
+    Real.log_le_log hb (le_add_of_nonneg_left ha.le)
+  have hama : a * Real.log a ≤ a * Real.log (a + b) :=
+    mul_le_mul_of_nonneg_left hla ha.le
+  have hbmb : b * Real.log b ≤ b * Real.log (a + b) :=
+    mul_le_mul_of_nonneg_left hlb hb.le
+  rw [Real.negMulLog, Real.negMulLog, Real.negMulLog]
+  nlinarith
+
 namespace InformationTheory
 
 /-- A valid real logarithmic base is positive and different from `1`. -/
@@ -55,7 +81,7 @@ private theorem natCast_one_lt (b : ℕ) (hb : 2 ≤ b) : (1 : ℝ) < b := by
 /-- The logarithmic base attached to a natural number `b ≥ 2`. -/
 def ofNat (b : ℕ) (hb : 2 ≤ b) : LogBase :=
   have h : (1 : ℝ) < b := by
-    exact_mod_cast (show (1 : ℕ) < b from lt_of_lt_of_le one_lt_two hb)
+    exact natCast_one_lt b hb
   ⟨b, zero_lt_one.trans h, ne_of_gt h⟩
 
 end LogBase

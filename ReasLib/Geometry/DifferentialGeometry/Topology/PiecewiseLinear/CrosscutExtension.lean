@@ -31,7 +31,7 @@ theorem exists_isPLHomeomorphOn_eqOn_crosscut
   have hpq : p ≠ q := by
     obtain ⟨γ, -, hi, -, hγ0, hγ1⟩ := hcross.arc
     intro hpq
-    exact zero_ne_one (hi Schoenflies.zero_mem_I Schoenflies.one_mem_I
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem
       (hγ0.trans (hpq.trans hγ1.symm)))
   obtain ⟨A, B, hcut, -, -⟩ := exists_isCutPair_isPLBall_of_isPLSphere_one hJ
     hcross.left_mem hcross.right_mem hpq

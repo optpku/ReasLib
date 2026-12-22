@@ -18,6 +18,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Reg
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Projection.JointGramJetBounds
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.RawComponentJetBounds
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

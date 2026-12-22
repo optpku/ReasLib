@@ -152,6 +152,8 @@ structure Run (E : Type u)
   hasGradientAt (k : ℕ) : HasGradientAt f (g k) (x k)
   shrinkFactors_mem (k : ℕ) (hk : params.ε < ‖g k‖) (σ : ℝ) (hσ : σ ∈ shrinkFactors k) :
       params.σ₁ ≤ σ ∧ σ ≤ params.σ₂
+  /-- A nonterminal iteration takes the first acceptable trial along the scaled direction
+  of steepest descent. -/
   lineSearch (k : ℕ) (hk : params.ε < ‖g k‖) :
       IsBacktrackingLineSearchStep
         (Params.acceptable params f x k (α k))
@@ -213,19 +215,6 @@ theorem gradient_eq (run : Run E) (k : ℕ) :
     gradient run.f (run.x k) = run.g k :=
   (run.hasGradientAt k).gradient
 
-/-- A nonterminal iteration of a Barzilai-Borwein run carries the least-acceptance
-backtracking witness on the steepest-descent direction scaled by the initial trial step. -/
-theorem lineSearch_of_not_stopped
-    (run : Run E) {k : ℕ} (hk : run.params.ε < ‖run.g k‖) :
-    IsBacktrackingLineSearchStep
-      (Params.acceptable run.params run.f run.x k (run.α k))
-      (run.x k)
-      ((Params.trialStep run.params (run.α k)) •
-        GradientDescent.direction run.f (run.x k))
-      (backtrackingArmijoStepSizes run.params.σ₁ (run.shrinkFactors k))
-      (run.shrinkFactors k).length :=
-  run.lineSearch k hk
-
 /-- A nonterminal iteration satisfies the nonmonotone acceptance test at its accepted
 step length. -/
 theorem accepts_of_not_stopped
@@ -237,7 +226,7 @@ theorem accepts_of_not_stopped
         (GradientDescent.update run.f (run.stepSize k) (run.x k)) := by
     simpa [Run.acceptedScale, BarzilaiBorwein.acceptedScale,
       run.stepSize_eq k, backtrackingTrialPoint_apply, GradientDescent.update_apply, smul_smul] using
-      (run.lineSearch_of_not_stopped hk).accepts
+      (run.lineSearch k hk).accepts
   simpa [Run.acceptedScale, BarzilaiBorwein.acceptedScale,
     run.stepSize_eq k] using
     (Params.acceptable_iff_accepts run.params run.f run.x k (run.α k)
@@ -249,7 +238,7 @@ theorem stepSize_pos_of_not_stopped
     0 < run.stepSize k := by
   rw [run.stepSize_eq k]
   exact mul_pos
-    (run.lineSearch_of_not_stopped hk).acceptedStep_pos
+    (run.lineSearch k hk).acceptedStep_pos
     (Params.trialStep_pos run.params (run.α k))
 
 /-- At a nonterminal iteration, every trial before the accepted index fails the
@@ -261,7 +250,7 @@ theorem not_accepts_of_lt
       (backtrackingArmijoStepSizes run.params.σ₁ (run.shrinkFactors k) m *
         Params.trialStep run.params (run.α k)) := by
   intro hAccepts
-  apply (run.lineSearch_of_not_stopped hk).not_accepts_of_lt hm
+  apply (run.lineSearch k hk).not_accepts_of_lt hm
   have hAcceptable :
       Params.acceptable run.params run.f run.x k (run.α k)
         (backtrackingArmijoStepSizes run.params.σ₁ (run.shrinkFactors k) m)

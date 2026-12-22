@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderSmoothness
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -18,8 +17,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
 
 section LevelOneWitness
 

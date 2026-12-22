@@ -7,45 +7,28 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.Scheme.FieldExtension.Geometric
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.IntrinsicDualStalk
 public import ReasLib.AlgebraicGeometry.Scheme.Module.Etale.CurveComparison.CharacterRootsCoefficient
 
 /-!
-# The geometric curve for finite dual comparisons
+# Connectedness of the curve in geometric dual stalk comparisons
 
-The base change of a scheme over a field to its algebraic closure carries a canonical
-structure as a scheme over the algebraic closure. The structure morphism is the base
-change of the original one. The resulting scheme is connected whenever the geometric
-base change is connected.
+Pass from geometric base change to the object over the algebraic closure
+without changing the underlying space.
 -/
 
 @[expose] public section
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Action.ModuleCat
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SchemeOverField
-noncomputable section
+
+open AlgebraicGeometry
+
 universe u
 
-namespace ActualFiniteDualComparison
-variable {k : Type u} [Field k]
-variable (Λ : Type (u + 1)) [CommRing Λ] [Finite Λ]
-variable (X : SchemeOverField k) [ConnectedSpace (geometricBaseChange X)]
-variable (ηbar : GeometricPoint (geometricBaseChange X))
+namespace AlgebraicGeometry.SchemeOverField
 
-abbrev geometricCurve : SchemeOverField (AlgebraicClosure k) :=
-  Over.mk (FieldExtension.toBase k (AlgebraicClosure k) X.hom)
-
-instance geometricCurve_connected : ConnectedSpace (geometricCurve X).left :=
+/-- Both comparison constructions use the same space over the algebraic closure. -/
+instance geometricModel_connected {k : Type u} [Field k] (X : SchemeOverField k)
+    [ConnectedSpace (geometricBaseChange X)] : ConnectedSpace (geometricModel X).left :=
   inferInstanceAs (ConnectedSpace (geometricBaseChange X))
 
-variable [HasWeakSheafify (geometricBaseChange X).smallEtaleTopology (ModuleCat.{u + 1} Λ)]
-variable [∀ U : (geometricBaseChange X).Etale,
-    HasWeakSheafify ((geometricBaseChange X).smallEtaleTopology.over U) (ModuleCat.{u + 1} Λ)]
-variable [HasWeakSheafify (geometricBaseChange X).smallEtaleTopology
-    (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card Λ)))]
-variable [∀ U : (geometricBaseChange X).Etale,
-    HasWeakSheafify ((geometricBaseChange X).smallEtaleTopology.over U)
-      (ModuleCat.{u + 1} (ActualRootsModule.Coeff.{u} (Nat.card Λ)))]
-variable [HasSheafify (geometricBaseChange X).smallEtaleTopology AddCommGrpCat.{u + 1}]
-variable (hΛ : IsUnit (Nat.card Λ : k))
-
-end ActualFiniteDualComparison
+end AlgebraicGeometry.SchemeOverField

@@ -44,14 +44,6 @@ abbrev target (y : Y.obj) :=
 section Reverse
 variable [Functor.IsFibered.InGroupoids Y.p] [Functor.IsFibered.InGroupoids S.p]
 
-/-- A groupoid fibration's given Cartesian data may be read at any specified lift of the
-same base arrow. This transports its existing witness, without asserting a new lifting factory. -/
-theorem cartesianOfHomLift {A : Type*} [Category A] (p : A ⥤ C)
-    [Functor.IsFibered.InGroupoids p] {R T : C} (r : R ⟶ T)
-    {a b : A} (f : a ⟶ b) [p.IsHomLift r f] : p.IsCartesian r f := by
-  subst_hom_lift p r f
-  infer_instance
-
 /-- The actual base arrow of a comma index, with the based-functor endpoint equalities. -/
 def reverseBase (y : Y.obj) (a : target F G y) : X.p.obj a.left ⟶ Y.p.obj y :=
   eqToHom (F.w_obj a.left).symm ≫ S.p.map a.hom ≫ eqToHom (G.w_obj y)

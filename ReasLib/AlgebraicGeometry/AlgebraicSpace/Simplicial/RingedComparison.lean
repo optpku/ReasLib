@@ -11,8 +11,6 @@ public import ReasLib.AlgebraicGeometry.AlgebraicSpace.Simplicial.SmallTopos
 
 /-! # The total fppf–étale square of ringed topoi -/
 
-set_option backward.privateInPublic true
-
 @[expose] public section
 
 universe u

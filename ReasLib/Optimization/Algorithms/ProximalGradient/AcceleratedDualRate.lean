@@ -908,13 +908,13 @@ lemma shiftedDualGapToComparisonAtWReal
         hyEffn
         hθ_mem
   -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires properness of the split regularizer.
-  letI : IsProperExtendedRealFunction (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) :=
+  let : IsProperExtendedRealFunction (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) :=
     hminproblem.g_proper
   -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires lower semicontinuity of the split regularizer.
-  letI : Fact (LowerSemicontinuous (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
+  let : Fact (LowerSemicontinuous (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
     ⟨hminproblem.g_closed⟩
   -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires convexity of the split regularizer.
-  letI : Fact (is_convex_function (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
+  let : Fact (is_convex_function (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
     ⟨hminproblem.g_convex⟩
   have haccept :
       proximal_gradient_backtracking_B2_accepts
@@ -1168,13 +1168,13 @@ lemma shiftedDualInitialEnergyBound
           ((L : ℝ) / 2) * ‖yStar - y0‖ ^ (2 : ℕ) ≤
         FOptR - (Obj (y 1)).toReal := by
     -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires properness of the split regularizer.
-    letI : IsProperExtendedRealFunction (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) :=
+    let : IsProperExtendedRealFunction (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)) :=
       hminproblem.g_proper
     -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires lower semicontinuity of the split regularizer.
-    letI : Fact (LowerSemicontinuous (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
+    let : Fact (LowerSemicontinuous (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
       ⟨hminproblem.g_closed⟩
     -- Local instance justification (proof-local temporary data): B2 acceptance and the gap use T, which requires convexity of the split regularizer.
-    letI : Fact (is_convex_function (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
+    let : Fact (is_convex_function (fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z))) :=
       ⟨hminproblem.g_convex⟩
     have haccept :
         proximal_gradient_backtracking_B2_accepts

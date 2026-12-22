@@ -180,10 +180,10 @@ theorem comparisonInv_naturality [PreservesInternalHom F]
     (ihom (F.obj X)).map (F.map g) ≫ comparisonInv F X Z =
       comparisonInv F X Y ≫ F.map ((ihom X).map g) := by
   -- Local instance justification (proof-local temporary data): invert the source component for inverse naturality.
-  letI : IsIso ((natTrans F X).app Y) :=
+  let : IsIso ((natTrans F X).app Y) :=
     PreservesInternalHom.isIso_comparison X Y
   -- Local instance justification (proof-local temporary data): invert the target component for inverse naturality.
-  letI : IsIso ((natTrans F X).app Z) :=
+  let : IsIso ((natTrans F X).app Z) :=
     PreservesInternalHom.isIso_comparison X Z
   change (F ⋙ ihom (F.obj X)).map g ≫
       CategoryTheory.inv ((natTrans F X).app Z) =

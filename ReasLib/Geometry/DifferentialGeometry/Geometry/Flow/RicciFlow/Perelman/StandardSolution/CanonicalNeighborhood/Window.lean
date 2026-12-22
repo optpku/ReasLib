@@ -48,16 +48,6 @@ private theorem nonempty_window_tangentOrientation (D : ℝ) :
     O₃
   exact ⟨oE.restrictOpen (standardCapWindow D)⟩
 
-private theorem le_mul_of_half_scalar_lower {τ c₀ T RS RQ : ℝ} (hτ : 0 ≤ τ) (hc₀ : 0 < c₀)
-    (hT1 : T < 1) (hQ : c₀ / (1 - T) ≤ RQ) (hS : 1 / 2 * RQ ≤ RS)
-    (hT : 2 * τ / (c₀ + 2 * τ) ≤ T) : τ ≤ T * RS := by
-  have hden : 0 < c₀ + 2 * τ := by linarith
-  have h1T : 0 < 1 - T := by linarith
-  have hT0 : 0 ≤ T := le_trans (by positivity) hT
-  have hTc : 2 * τ ≤ T * (c₀ + 2 * τ) := by rwa [div_le_iff₀ hden] at hT
-  have hQ' : c₀ ≤ RQ * (1 - T) := by rwa [div_le_iff₀ h1T] at hQ
-  nlinarith [mul_le_mul_of_nonneg_left hS hT0, mul_le_mul_of_nonneg_left hQ' hT0]
-
 theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) :
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ (Θ r : ℝ), Θ < 1 →
@@ -121,8 +111,8 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
           ((min_le_right _ _).trans (min_le_left _ _))))).2
     rw [metricScalarAt_restrictOpen] at hlow
     have hτ : τ' ≤ T * S.scalar T z :=
-      le_mul_of_half_scalar_lower hτ'.le hc₀ hT1 (hQlow Q z.val T ⟨hT0, hT1⟩) hlow
-        (hΘ₃def ▸ hold)
+      Surgery.Topology.le_mul_of_half_standard_scalar_lower hτ'.le hc₀ hT1
+        (hQlow Q z.val T ⟨hT0, hT1⟩) hlow (hΘ₃def ▸ hold)
     obtain ⟨o⟩ := nonempty_window_tangentOrientation D
     have hOW := hwit Q T hT0 hTΘ S hS
       (fun τ hτ i hi v => (hclose τ hτ i (hi.trans (le_max_left _ _)) v).trans_le

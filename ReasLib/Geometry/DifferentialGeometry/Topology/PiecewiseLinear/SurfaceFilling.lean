@@ -60,7 +60,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_closure_connectedCompone
     · exact ⟨_, hX, by rwa [hR], by rwa [hR]⟩
     · exact ⟨_, hY, by rwa [hR], by rwa [hR]⟩
   · have hpA : p ∈ connectedComponentIn L.spaceᶜ a :=
-      (Topology.closure_connectedComponentIn_inter L.spaceᶜ a).subset ⟨hR.subset hp, hpL⟩
+      (_root_.closure_connectedComponentIn_inter L.spaceᶜ a).subset ⟨hR.subset hp, hpL⟩
     have hopen : IsOpen (connectedComponentIn L.spaceᶜ a) :=
       (isPolyhedron_space L).isClosed.isOpen_compl.connectedComponentIn
     have hRnhds : R.space ∈ 𝓝[K.space] p := by

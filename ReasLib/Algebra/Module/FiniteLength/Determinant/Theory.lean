@@ -7,12 +7,8 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Properties
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.Functoriality
+public import ReasLib.Algebra.Module.FiniteLength.Determinant.Functor
 public import ReasLib.Algebra.Module.FiniteLength.Determinant.Exact.ThreeByThree
-public import ReasLib.Algebra.Module.FiniteLength.Determinant.ExteriorPower
-public import Mathlib.CategoryTheory.Core
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 
 /-!
 # Theories of finite-length determinant lines
@@ -35,29 +31,13 @@ namespace Module.FiniteLengthDeterminant
 
 namespace Theory
 
-/-- The property that a bundled module has finite length. -/
-def moduleProperty (R : Type u) [CommRing R] : ObjectProperty (ModuleCat.{v} R) :=
-  _root_.Module.FiniteLengthDeterminant.Properties.moduleProperty R
-
-/-- Membership in `moduleProperty R` is finite length of the underlying module. -/
+/-- Membership in `Properties.moduleProperty R` is finite length of the underlying module. -/
 theorem mem_moduleProperty_iff (R : Type u) [CommRing R] (M : ModuleCat.{v} R) :
-    moduleProperty R M ↔ IsFiniteLength R M := Iff.rfl
+    Properties.moduleProperty R M ↔ IsFiniteLength R M := Iff.rfl
 
-/-- The property that a bundled vector space is one-dimensional. -/
-def lineProperty (κ : Type u) [Field κ] : ObjectProperty (ModuleCat.{v} κ) :=
-  _root_.Module.FiniteLengthDeterminant.Properties.lineProperty κ
-
-/-- Membership in `lineProperty κ` is equality of the dimension with one. -/
+/-- Membership in `Properties.lineProperty κ` is equality of the dimension with one. -/
 theorem mem_lineProperty_iff (κ : Type u) [Field κ] (L : ModuleCat.{v} κ) :
-    lineProperty κ L ↔ Module.finrank κ L = 1 := Iff.rfl
-
-/-- The groupoid of finite-length `R`-modules and their isomorphisms. -/
-abbrev ModuleCore (R : Type u) [CommRing R] :=
-  Core ((moduleProperty.{u, v} R).FullSubcategory)
-
-/-- The groupoid of one-dimensional `κ`-vector spaces and their isomorphisms. -/
-abbrev LineCore (κ : Type u) [Field κ] :=
-  Core ((lineProperty.{u, v} κ).FullSubcategory)
+    Properties.lineProperty κ L ↔ Module.finrank κ L = 1 := Iff.rfl
 
 variable (R : Type u) [CommRing R] [IsLocalRing R]
 
@@ -72,7 +52,7 @@ theorem ofModule_obj (M : ModuleCat.{v} R) (hM : IsFiniteLength R M) :
 /-- An isomorphism of finite-length modules as a morphism in `ModuleCore R`. -/
 def ofIso {M N : ModuleCat.{v} R} (hM : IsFiniteLength R M)
     (hN : IsFiniteLength R N) (e : M ≅ N) : ofModule R M hM ⟶ ofModule R N hN :=
-  ⟨ObjectProperty.isoMk (moduleProperty R) e⟩
+  ⟨ObjectProperty.isoMk (Properties.moduleProperty R) e⟩
 
 /-- The property that a finite-length module is annihilated by the maximal ideal. -/
 def residueProperty : ObjectProperty (ModuleCore.{u, v} R) :=
@@ -102,8 +82,8 @@ end Theory
 comparison equivalence for every finite-length short exact sequence. -/
 structure Theory (R : Type u) [CommRing R] [IsLocalRing R] where
   /-- The functor from finite-length modules and isomorphisms to residue-field lines. -/
-  toFunctor : Theory.ModuleCore.{u, v} R ⥤
-    Theory.LineCore.{u, max u v} (IsLocalRing.ResidueField R)
+  toFunctor : ModuleCore.{u, v} R ⥤
+    LineCore.{u, max u v} (IsLocalRing.ResidueField R)
   /-- The comparison `D(K) ⊗ D(M) ≃ D(L)` attached to a short exact sequence
   `K ⟶ L ⟶ M`. -/
   comparison : ∀ (S : ShortComplex (ModuleCat.{v} R))
@@ -131,7 +111,7 @@ theorem value_def (D : Theory.{u, v} R) (M : ModuleCat.{v} R)
 def mapEquiv (D : Theory.{u, v} R) {M N : ModuleCat.{v} R}
     (hM : IsFiniteLength R M) (hN : IsFiniteLength R N) (e : M ≅ N) :
     D.value M hM ≃ₗ[IsLocalRing.ResidueField R] D.value N hN :=
-  ((lineProperty (IsLocalRing.ResidueField R)).ι.mapIso
+  ((Properties.lineProperty (IsLocalRing.ResidueField R)).ι.mapIso
     (D.toFunctor.map (ofIso R hM hN e)).iso).toLinearEquiv
 
 /-- The restriction of a determinant theory to modules annihilated by the maximal ideal. -/
@@ -224,14 +204,14 @@ def functorEquiv {D E : Theory.{u, v} R} (e : D.toFunctor ≅ E.toFunctor)
     (X : ModuleCore.{u, v} R) :
     (D.toFunctor.obj X).of.obj ≃ₗ[IsLocalRing.ResidueField R]
       (E.toFunctor.obj X).of.obj :=
-  ((lineProperty (IsLocalRing.ResidueField R)).ι.mapIso (e.app X).hom.iso).toLinearEquiv
+  ((Properties.lineProperty (IsLocalRing.ResidueField R)).ι.mapIso (e.app X).hom.iso).toLinearEquiv
 
 /-- The linear equivalence underlying a component of a residue normalization. -/
 def normalizationEquiv {D E : Theory.{u, v} R} (e : D.restriction ≅ E.restriction)
     (X : ResidueCore.{u, v} R) :
     (D.restriction.obj X).of.obj ≃ₗ[IsLocalRing.ResidueField R]
       (E.restriction.obj X).of.obj :=
-  ((lineProperty (IsLocalRing.ResidueField R)).ι.mapIso (e.app X).hom.iso).toLinearEquiv
+  ((Properties.lineProperty (IsLocalRing.ResidueField R)).ι.mapIso (e.app X).hom.iso).toLinearEquiv
 
 /-- Compatibility of a functor isomorphism with every short-exact comparison equivalence. -/
 def Compatible (D E : Theory.{u, v} R) (e : D.toFunctor ≅ E.toFunctor) : Prop :=

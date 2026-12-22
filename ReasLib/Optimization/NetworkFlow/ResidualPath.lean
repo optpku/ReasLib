@@ -184,19 +184,6 @@ lemma residualPathVertices_length_eq_add_one
   | cons a P =>
       simp [residualPathVertices]
 
-/-- Every residual step already comes with a concrete active residual
-arc witness whose endpoints realize that step. -/
-private lemma exists_residual_arc_of_step
-    (tail head : A → V) (c x : A → ℝ) {u v : V}
-    (hstep : ResidualStep tail head c x u v) :
-    ∃ a : ResidualArc A,
-      ResidualArc.tail tail head a = u ∧
-        ResidualArc.head tail head a = v ∧
-        IsActiveResidualArc c x a := by
-  -- Unpack the step witness directly into its oriented-edge realization.
-  rcases hstep with ⟨a, ha_active, ha_tail, ha_head⟩
-  exact ⟨a, ha_tail, ha_head, ha_active⟩
-
 /-- Prepending one active residual arc to a generalized residual path
 with matching endpoint data yields a longer generalized residual path. -/
 lemma IsResidualPathBetween.cons
@@ -217,8 +204,8 @@ lemma IsResidualPathBetween.cons
     · intro b hb
       rcases List.mem_singleton.mp hb with rfl
       exact ha_active
-    · simpa [ha_tail]
-    · simpa [ha_head]
+    · simp [ha_tail]
+    · simp [ha_head]
   · rcases hP_path with ⟨hP_ne, hP_active, hP_head, hP_last, hP_chain⟩
     cases P with
     | nil =>
@@ -235,7 +222,7 @@ lemma IsResidualPathBetween.cons
           rcases List.mem_cons.mp hz with rfl | hz'
           · exact ha_active
           · exact hP_active z hz'
-        · simpa [ha_tail]
+        · simp [ha_tail]
         · simpa using hP_last
         · exact hP_chain.cons_cons hlink
 
@@ -259,8 +246,8 @@ lemma IsResidualPathBetween.snoc
     · intro b hb
       rcases List.mem_singleton.mp hb with rfl
       exact ha_active
-    · simpa [ha_tail]
-    · simpa [ha_head]
+    · simp [ha_tail]
+    · simp [ha_head]
   · rcases hP_path with ⟨hP_ne, hP_active, hP_head, hP_last, hP_chain⟩
     refine Or.inr ?_
     refine ⟨by simp, ?_, ?_, ?_, ?_⟩
@@ -272,8 +259,8 @@ lemma IsResidualPathBetween.snoc
     · simpa [List.head?_append_of_ne_nil P hP_ne] using hP_head
     · -- The appended singleton contributes the new terminal head vertex.
       have hlast : (P ++ [a]).getLast? = some a := by
-        simpa using List.getLast?_append_cons P a ([] : List (ResidualArc A))
-      simpa [hlast, ha_head]
+        simp
+      simp [hlast, ha_head]
     · -- The chain glues at the old endpoint `v`, which is the tail of the appended arc.
       refine hP_chain.append (List.isChain_singleton _) ?_
       intro b hb_last z hz_head
@@ -451,7 +438,7 @@ lemma IsResidualSTPath.splitAtMember
                   (ResidualArc.head tail head b) (ResidualArc.tail tail head a) P₁ := by
               simpa [hlink] using hprefix
             refine ⟨b :: P₁, P₂, ?_, ?_, hsuffix⟩
-            · simpa [hdecomp, List.cons_append]
+            · simp [hdecomp, List.cons_append]
             · exact IsResidualPathBetween.cons tail head c x hs rfl hb_active hprefix'
 
 /-- Any finite chain of residual steps can be realized by a generalized
@@ -473,7 +460,7 @@ private lemma exists_residual_path_between_of_vertex_chain
         exact (List.isChain_cons.mp hchain).1 _ (by simp)
       have htail : List.IsChain (ResidualStep tail head c x) (v :: W) := by
         exact (List.isChain_cons.mp hchain).2
-      rcases exists_residual_arc_of_step tail head c x huv with
+      rcases Internal.exists_residual_arc_of_step tail head c x huv with
         ⟨a, ha_tail, ha_head, ha_active⟩
       rcases exists_residual_path_between_of_vertex_chain tail head c x (L := v :: W)
           (by simp) htail with ⟨P, hP, hlen⟩
@@ -592,7 +579,7 @@ private lemma duplicate_decomposition {α : Type*} {x : α} {L : List α}
             · rcases ih hmem_tail with ⟨L₂, L₃, hEq⟩
               exact ⟨y :: L₂, L₃, by simp [hEq, List.cons_append]⟩
       rcases hsplit with ⟨L₂, L₃, hEq⟩
-      exact ⟨[], L₂, L₃, by simpa [hEq]⟩
+      exact ⟨[], L₂, L₃, by simp [hEq]⟩
   | @cons_duplicate y l hdup ih =>
       rcases ih with ⟨L₁, L₂, L₃, hEq⟩
       exact ⟨y :: L₁, L₂, L₃, by simp [hEq, List.cons_append]⟩
@@ -688,12 +675,12 @@ private lemma shortenResidualPathBetweenOfDuplicateVertex
         have : w = u := by
           have htmp : some w = some u := by simpa using hhead_opt_short
           exact Option.some.inj htmp
-        simpa [this]
+        simp [this]
     | cons a L₁ =>
         have : a = u := by
           have htmp : some a = some u := by simpa using hhead_opt_short
           exact Option.some.inj htmp
-        simpa [this]
+        simp [this]
   have hlast_eq : (L₁ ++ w :: L₃).getLast hshort_ne = v := by
     have : some ((L₁ ++ w :: L₃).getLast hshort_ne) = some v := by
       simpa [List.getLast?_eq_getLast_of_ne_nil hshort_ne] using hlast_opt_short
@@ -703,7 +690,7 @@ private lemma shortenResidualPathBetweenOfDuplicateVertex
     have hlen :
         (L₁ ++ w :: L₂ ++ w :: L₃).length =
           (L₁ ++ w :: L₃).length + (L₂.length + 1) := by
-      simp [List.length_append, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+      simp [List.length_append, Nat.add_left_comm, Nat.add_comm]
     rw [hlen]
     exact Nat.lt_add_of_pos_right (Nat.succ_pos _)
   have hQ_lt : Q.length < P.length := by
@@ -1008,7 +995,7 @@ lemma shortestResidualPathMemberDistanceEqualities [Fintype V]
       residualDistance tail head c x s t = P.length := hst_len
       _ = (P₁ ++ a :: P₂).length := by rw [hdecomp]
       _ = P₁.length + 1 + P₂.length := by
-        simp [List.length_append, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+        simp [List.length_append, Nat.add_left_comm, Nat.add_comm]
       _ =
           residualDistance tail head c x s (ResidualArc.tail tail head a) + 1 +
             residualDistance tail head c x (ResidualArc.head tail head a) t := by
@@ -1154,7 +1141,7 @@ lemma shortestResidualPathMemberTotalEquality [Fintype V]
         = P₁.length + 1 + P₂.length := by
       rw [hprefix_len, hsuffix_len]
     _ = (P₁ ++ a :: P₂).length := by
-      simp [List.length_append, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+      simp [List.length_append, Nat.add_left_comm, Nat.add_comm]
     _ = P.length := by rw [hdecomp]
     _ = residualDistance tail head c x s t := hst_len.symm
 

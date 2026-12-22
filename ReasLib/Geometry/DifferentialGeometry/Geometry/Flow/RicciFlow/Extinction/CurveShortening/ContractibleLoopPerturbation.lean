@@ -23,27 +23,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [CompactSpace M] [T2Space M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-alias exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt := _root_.DifferentialGeometry.SmoothRiemannianMetric.exists_pos_forall_riemannianEDistOf_lt_of_norm_sub_lt
-
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)]
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_pos_forall_isContractibleLoop_of_riemannianEDistOf_lt
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ : ℝ≥0∞, 0 < ρ ∧
-      ∀ {γ₀ γ₁ : DifferentialGeometry.Topology.freeLoop M}, ContinuousMap.Nullhomotopic γ₀ →
-      (∀ z, riemannianEDistOf g (γ₁ z) (γ₀ z) < ρ) → ContinuousMap.Nullhomotopic γ₁ := by
-  exact DifferentialGeometry.Topology.FreeLoop.exists_pos_forall_nullhomotopic_of_riemannianEDistOf_lt g
-
-theorem exists_pos_forall_isContractibleLoop_of_norm_sub_lt
-    (g : SmoothRiemannianMetric I M) (e : M → F) (he : Topology.IsEmbedding e) :
-    ∃ δ > 0, ∀ {γ₀ γ₁ : DifferentialGeometry.Topology.freeLoop M}, ContinuousMap.Nullhomotopic γ₀ →
-      (∀ z, ‖e (γ₁ z) - e (γ₀ z)‖ < δ) → ContinuousMap.Nullhomotopic γ₁ := by
-  exact DifferentialGeometry.Topology.FreeLoop.exists_pos_forall_nullhomotopic_of_norm_sub_lt g e he
 
 theorem exists_pos_forall_loopFamily_isContractibleLoop_of_norm_sub_lt
     (g : SmoothRiemannianMetric I M) (e : M → F) (he : Topology.IsEmbedding e) :
@@ -84,27 +65,5 @@ namespace DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening
 open Surgery.Topology
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-alias loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero := _root_.DifferentialGeometry.Topology.FreeLoop.loopFamily_norm_sub_lt_of_iteratedFDerivWithin_zero
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [CompactSpace M] [T2Space M] [T2Space (TangentBundle I M)]
-
-theorem exists_pos_forall_loopFamily_isContractibleLoop_of_iteratedFDerivWithin_zero
-    (g : SmoothRiemannianMetric I M) (e : M → F) (he : Topology.IsEmbedding e) :
-    ∃ δ > 0, ∀ (γ Γ : ℝ → DifferentialGeometry.Topology.freeLoop M) (J : Set ℝ),
-      (∀ t ∈ J, ContinuousMap.Nullhomotopic (γ t)) →
-      (∀ p ∈ Icc (0 : ℝ) 1 ×ˢ J,
-        ‖iteratedFDerivWithin ℝ 0
-            (fun q : ℝ × ℝ => e (Γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p -
-          iteratedFDerivWithin ℝ 0
-            (fun q : ℝ × ℝ => e (γ q.2 (q.1 : Surgery.Topology.Circle))) (univ ×ˢ J) p‖ < δ) →
-      ∀ t ∈ J, ContinuousMap.Nullhomotopic (Γ t) := by
-  exact DifferentialGeometry.Topology.FreeLoop.exists_pos_forall_loopFamily_nullhomotopic_of_iteratedFDerivWithin_zero
-    g e he
-
 
 end DifferentialGeometry.PDE.RicciFlow.Extinction.CurveShortening

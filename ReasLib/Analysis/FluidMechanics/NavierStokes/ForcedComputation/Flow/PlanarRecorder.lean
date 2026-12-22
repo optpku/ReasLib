@@ -51,14 +51,14 @@ def point (M : Alternating.Machine) (hM : M.WellFormed)
   coordinateMap M hM (codedPoint M C)
 
 def observer : Set Plane :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   letI := ShearFlows.thirtyTwoAtLeastTwo
-  letI := ShearFlows.eightAtLeastTwo
+  letI := Numerals.eightAtLeastTwo
   {x | 1 / 32 < x 1 ∧ x 1 < 1 / 8}
 
 /-- The input-dependent loading endpoint is a finite rational expression. -/
 def initialPoint (I : Alternating.MachineInput) (hI : Alternating.ValidInput I) : Fin 2 → ℚ :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ![shift I.1 (Alternating.ValidInput.machine_wellFormed hI) + compression I.1 (Alternating.ValidInput.machine_wellFormed hI) * initialPointQ I hI 1,
     43 / 128 - (11 / 32) * initialPointQ I hI 0]
 

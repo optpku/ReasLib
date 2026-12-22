@@ -56,9 +56,10 @@ theorem exists_unitSpeed_minimizing_riemannian_geodesic
   let w : TangentSpace I p := L⁻¹ • v
   have hw : g.inner p w w = 1 := by
     have hvv : g.inner p v v = L ^ 2 := by
-      rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hvnorm']
+      rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v), hvnorm']
     dsimp only [w]
-    rw [gInner_smul_self (I := I), hvv, ← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
+    rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I), hvv,
+      ← mul_pow, inv_mul_cancel₀ hLpos.ne', one_pow]
   let γ := intrinsicGeodesic (I := I) g hEnorm p w
   have hzero : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p w
   have hend : γ L = q := by
@@ -188,7 +189,6 @@ theorem exists_riemannian_ray [NoncompactSpace M]
   rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm,
     ← riemMetric_dist_eq (I := I)]
   exact hisom.dist_eq s t
-
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [ConnectedSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

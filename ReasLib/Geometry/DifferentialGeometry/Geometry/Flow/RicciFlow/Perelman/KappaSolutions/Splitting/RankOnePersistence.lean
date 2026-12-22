@@ -152,15 +152,12 @@ variable {H : Type} [TopologicalSpace H]
   [I.Boundaryless] {D : RealTimeInterval}
   (F : PointedFlowData.{0, 0, 0} (I := I) D)
 
-local instance ancientPointedFlowTopology : TopologicalSpace F.M := F.topology
-local instance ancientPointedFlowCharted : ChartedSpace H F.M := F.charted
-local instance ancientPointedFlowSmooth : IsManifold I ∞ F.M := F.smooth
-local instance ancientPointedFlowC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance ancientPointedFlowT2 : T2Space F.M := F.t2
-local instance ancientPointedFlowT2TangentBundle : T2Space (TangentBundle I F.M) :=
-  F.t2TangentBundle
-local instance ancientPointedFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2TangentBundle
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
 
 theorem exists_global_product_of_pastTailRankOne_of_completeBoundedCurvatureInputs
     [SimplyConnectedSpace F.M]
@@ -241,22 +238,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance rankOneSplittingTopology : TopologicalSpace F.M := F.topology
-local instance rankOneSplittingCharted : ChartedSpace H F.M := F.charted
-local instance rankOneSplittingSmooth : IsManifold I ∞ F.M := F.smooth
-local instance rankOneSplittingC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
-local instance rankOneSplittingT2 : T2Space F.M := F.t2
-local instance rankOneSplittingSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance rankOneSplittingInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance rankOneSplittingLocallyPathConnected :
-    LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance rankOneSplittingSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
 
 theorem one_le_curvatureOperatorImageAt_finrank_on_negativeTime_of_rankOneOnPastTail
     (hconnected : ConnectedSpace F.M)

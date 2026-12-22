@@ -15,6 +15,7 @@ module
 public import Mathlib.Analysis.Convex.Hull
 public import ReasLib.Analysis.Convex.IntegralCone
 public import ReasLib.Analysis.Convex.RecessionCone.Set
+public import ReasLib.LinearAlgebra.FinAppend
 public import ReasLib.Optimization.MixedInteger
 
 /-!
@@ -38,6 +39,37 @@ open scoped BigOperators Pointwise
 
 variable {n p : ℕ}
 
+namespace MixedInteger
+
+/-- A singleton-weighted finite sum collapses to its active coordinate. -/
+private lemma sumCastIteMul_eq_active
+    {k : ℕ}
+    (f : Fin k → ℝ)
+    (i : Fin k)
+    (c : ℚ) :
+    ∑ j : Fin k, (((if j = i then c else 0 : ℚ) : ℝ) * f j) = (c : ℝ) * f i := by
+  -- Only the selected coordinate survives the singleton coefficient family.
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro j _ hji
+    simp [hji]
+  · simp
+
+/-- The selector row on the first flattened block evaluates to its selected coordinate. -/
+private lemma sumFirstBlockSelectorRow_eq_active
+    (u : Fin (n + p) → ℝ) (i : Fin n) (c : ℚ) :
+    ∑ j : Fin (n + p),
+        (((Fin.append
+            (fun l : Fin n ↦ if l = i then c else 0)
+            (fun _ : Fin p ↦ 0) j : ℚ) : ℝ) * u j) =
+      (c : ℝ) * u (Fin.castAdd p i) := by
+  -- Split the two coordinate blocks and collapse the unique nonzero term in the first block.
+  rw [Fin.sum_univ_add]
+  simp only [Fin.append_left, Fin.append_right]
+  simpa using sumCastIteMul_eq_active (fun j : Fin n ↦ u (Fin.castAdd p j)) i c
+
+end MixedInteger
+
 /-- Flattening by `Fin.appendEquiv` rewrites mixed-integer membership as
 membership in the flattened ambient set together with integrality of the first block. -/
 lemma mem_flattened_mixed_integer_points_iff
@@ -60,26 +92,6 @@ lemma mem_flattened_mixed_integer_points_iff
     rw [mem_mixed_integer_lattice_iff]
     simpa using hu_int
 
-/-- Flattening by `Fin.appendEquiv` is linear on the mixed ambient
-space. -/
-lemma isLinearMap_appendEquiv :
-    IsLinearMap ℝ (Fin.appendEquiv (α := ℝ) n p) := by
-  refine ⟨?_, ?_⟩
-  · intro x y
-    ext i
-    refine Fin.addCases ?_ ?_ i
-    · intro j
-      simp [Fin.appendEquiv]
-    · intro j
-      simp [Fin.appendEquiv]
-  · intro a x
-    ext i
-    refine Fin.addCases ?_ ?_ i
-    · intro j
-      simp [Fin.appendEquiv]
-    · intro j
-      simp [Fin.appendEquiv]
-
 /-- Flattening commutes with affine ray translations. -/
 lemma Fin.appendEquiv_add_smul
     (x d : MixedRealPoint n p) (a : ℝ) :
@@ -88,9 +100,9 @@ lemma Fin.appendEquiv_add_smul
   calc
     Fin.appendEquiv (α := ℝ) n p (x + a • d)
         = Fin.appendEquiv (α := ℝ) n p x + Fin.appendEquiv (α := ℝ) n p (a • d) :=
-          (isLinearMap_appendEquiv (n := n) (p := p)).map_add x (a • d)
+          (Fin.isLinearMap_appendEquiv (n := n) (p := p)).map_add x (a • d)
     _ = Fin.appendEquiv (α := ℝ) n p x + a • Fin.appendEquiv (α := ℝ) n p d := by
-          rw [(isLinearMap_appendEquiv (n := n) (p := p)).map_smul]
+          rw [(Fin.isLinearMap_appendEquiv (n := n) (p := p)).map_smul]
 
 /-- Flattening commutes with convex hull because the flattening map is
 linear. -/
@@ -98,7 +110,7 @@ lemma appendEquiv_image_convexHull
     (S : Set (MixedRealPoint n p)) :
     Fin.appendEquiv (α := ℝ) n p '' convexHull ℝ S =
       convexHull ℝ (Fin.appendEquiv (α := ℝ) n p '' S) := by
-  simpa using (isLinearMap_appendEquiv (n := n) (p := p)).image_convexHull S
+  simpa using (Fin.isLinearMap_appendEquiv (n := n) (p := p)).image_convexHull S
 
 /-- Recession directions are preserved by the flattening equivalence. -/
 lemma mem_recessionCone_flatten_iff
@@ -168,7 +180,7 @@ private lemma firstBlock_mem_integerVectors_of_mem_integralIntcone
   refine (mem_integerVectors_iff).2
     ⟨fun i : Fin n ↦ ∑ j : Fin q, (a j : ℤ) * rays j (Fin.castAdd p i), ?_⟩
   funext i
-  simp [Pi.smul_apply, smul_eq_mul, mul_comm, mul_left_comm, mul_assoc]
+  simp [Pi.smul_apply, smul_eq_mul, mul_comm]
 
 /-- If the flattened ambient set is the Minkowski sum of a base and an integral
 cone, its flattened mixed-integer points are the sum of the integer slice of the base

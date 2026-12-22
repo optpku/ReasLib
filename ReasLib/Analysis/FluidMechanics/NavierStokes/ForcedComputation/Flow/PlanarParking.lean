@@ -122,7 +122,7 @@ def parkingCenter (n : ℕ) (i : Fin n) : Fin 2 → ℚ :=
 
 /-- This contains the whole four-shear trajectory, not only its endpoints. -/
 def parkingBox (n : ℕ) (κ : ℚ) (i : Fin n) : RationalBox 2 :=
-  letI := ShearFlows.neZeroTwo
+  letI := Numerals.neZeroTwo
   ⟨![parkingCenter n i 0 - parkingScale n * κ, 3 / 4 - (3 / 8) * κ],
     ![parkingCenter n i 0 + parkingScale n * κ, 3 / 4 + (3 / 8) * κ]⟩
 

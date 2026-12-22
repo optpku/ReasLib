@@ -35,8 +35,9 @@ lemma add (hv : JetControl v B) (hw : JetControl w C) :
   obtain ⟨h,hh,he',hc⟩ := hw
   refine ⟨fun p => g p+h p, hg.add hh, fun t ht x => by dsimp only; rw [he t ht x,he' t ht x], ?_⟩
   intro J k p
-  rw [fun_iteratedFDeriv_add_apply (hg.of_le (finite_order k)).contDiffAt
-    (hh.of_le (finite_order k)).contDiffAt, Rat.cast_add]
+  have horder := ENat.natCast_le_of_coe_top_le_withTop le_rfl k
+  rw [fun_iteratedFDeriv_add_apply (hg.of_le horder).contDiffAt
+    (hh.of_le horder).contDiffAt, Rat.cast_add]
   calc
     _ ≤ (1+‖p‖)^J * (‖iteratedFDeriv ℝ k g p‖ + ‖iteratedFDeriv ℝ k h p‖) :=
       mul_le_mul_of_nonneg_left (norm_add_le _ _) (by positivity)
@@ -48,8 +49,9 @@ lemma sub (hv : JetControl v B) (hw : JetControl w C) :
   obtain ⟨h,hh,he',hc⟩ := hw
   refine ⟨fun p => g p-h p, hg.sub hh, fun t ht x => by dsimp only; rw [he t ht x,he' t ht x], ?_⟩
   intro J k p
-  rw [fun_iteratedFDeriv_sub_apply (hg.of_le (finite_order k)).contDiffAt
-    (hh.of_le (finite_order k)).contDiffAt, Rat.cast_add]
+  have horder := ENat.natCast_le_of_coe_top_le_withTop le_rfl k
+  rw [fun_iteratedFDeriv_sub_apply (hg.of_le horder).contDiffAt
+    (hh.of_le horder).contDiffAt, Rat.cast_add]
   calc
     _ ≤ (1+‖p‖)^J * (‖iteratedFDeriv ℝ k g p‖ + ‖iteratedFDeriv ℝ k h p‖) :=
       mul_le_mul_of_nonneg_left (norm_sub_le _ _) (by positivity)
@@ -75,7 +77,8 @@ lemma const_smul (hv : JetControl v B) (r : ℝ) (q : ℚ) (hq : ‖r‖ ≤ (q:
   obtain ⟨g,hg,he,hb⟩ := hv
   refine ⟨fun p => r • g p, hg.const_smul r, fun t ht x => by dsimp only; rw [he t ht x], ?_⟩
   intro J k p
-  rw [iteratedFDeriv_const_smul_apply' (hg.of_le (finite_order k)).contDiffAt,
+  rw [iteratedFDeriv_const_smul_apply'
+    (hg.of_le (ENat.natCast_le_of_coe_top_le_withTop le_rfl k)).contDiffAt,
     norm_smul, Rat.cast_mul]
   calc
     _ = ‖r‖ * ((1+‖p‖)^J * ‖iteratedFDeriv ℝ k g p‖) := by ring
@@ -94,7 +97,7 @@ lemma direction_bound {g : ℝ × Space → E} (hg : ContDiff ℝ (⊤ : ℕ∞)
     ‖iteratedFDeriv ℝ k (fun q => fderiv ℝ g q v) p‖ ≤
       ‖iteratedFDeriv ℝ (k+1) g p‖ := by
   have h := norm_iteratedFDeriv_clm_apply_const (c := v) (x := p)
-    (hg.fderiv_right (by simp)).contDiffAt (finite_order k)
+    (hg.fderiv_right (by simp)).contDiffAt (ENat.natCast_le_of_coe_top_le_withTop le_rfl k)
   rw [norm_iteratedFDeriv_fderiv] at h
   exact h.trans (by
     simpa using mul_le_mul_of_nonneg_right hv (norm_nonneg (iteratedFDeriv ℝ (k+1) g p)))
@@ -183,7 +186,8 @@ lemma smul {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   calc
     _ ≤ (1+‖p‖)^J * ∑ i ∈ Finset.range (k+1),
         (k.choose i : ℝ) * ‖iteratedFDeriv ℝ i g p‖ * ‖iteratedFDeriv ℝ (k-i) h p‖ :=
-      mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_smul_le hg hh p (finite_order k)) (by positivity)
+      mul_le_mul_of_nonneg_left (norm_iteratedFDeriv_smul_le hg hh p
+        (ENat.natCast_le_of_coe_top_le_withTop le_rfl k)) (by positivity)
     _ = ∑ i ∈ Finset.range (k+1), (k.choose i : ℝ) *
         ((1+‖p‖)^J * ‖iteratedFDeriv ℝ i g p‖) * ‖iteratedFDeriv ℝ (k-i) h p‖ := by
       rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i _; ring

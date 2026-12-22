@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Adjunction.CompositionIso
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Etale.SmallToBig
 public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Comparison
-public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Big
+public import ReasLib.AlgebraicGeometry.Scheme.Sites.Ph.Basic
+public import ReasLib.CategoryTheory.Sites.Topos.ContinuousRightAdjoint.Computations
 public import ReasLib.CategoryTheory.Adjunction.BaseChange
 
 /-!

@@ -62,23 +62,6 @@ def is_generalized_conditional_gradient_trajectory.of_clauses
     argmin_mem := harg
     step_eq := hstep }
 
-/-- A generalized conditional-gradient trajectory starts from a point of the effective domain. -/
-theorem is_generalized_conditional_gradient_trajectory_zero
-    {f : E → ℝ} {g : E → EReal} {x p : ℕ → E}
-    {t : ℕ → Set.Icc (0 : ℝ) 1}
-    (h : is_generalized_conditional_gradient_trajectory f g x p t) :
-    x 0 ∈ effective_domain g :=
-  h.zero_mem_effective_domain
-
-/-- At each iteration, a generalized conditional-gradient trajectory chooses a minimizer of the
-linearized subproblem at the current iterate. -/
-theorem is_generalized_conditional_gradient_trajectory_argmin
-    {f : E → ℝ} {g : E → EReal} {x p : ℕ → E}
-    {t : ℕ → Set.Icc (0 : ℝ) 1}
-    (h : is_generalized_conditional_gradient_trajectory f g x p t) (k : ℕ) :
-    p k ∈ generalized_conditional_gradient_argmin f g (x k) :=
-  h.argmin_mem k
-
 /-- At each iteration, a generalized conditional-gradient trajectory chooses a minimizer and
 updates by the prescribed affine step. -/
 theorem is_generalized_conditional_gradient_trajectory_step

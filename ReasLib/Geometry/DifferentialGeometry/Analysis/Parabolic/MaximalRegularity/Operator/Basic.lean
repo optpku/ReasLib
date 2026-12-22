@@ -157,7 +157,6 @@ theorem summable_solutionModeCoeff_Ha1_of_nonneg (hT : 0 ≤ T)
     ((summable_weight_mul_norm_timeModeCoeff_sq h_compact (f := f)).mul_left (Real.sqrt (T * (1 + T)) ^ 2))
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem summable_solutionModeCoeff_Ha1 (hT : 0 < T) (_hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -267,7 +266,6 @@ theorem maximalRegularitySolutionFieldHa1_timeModeCoeff_of_pos (hT : 0 < T)
       h_compact f) i
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolutionFieldHa1_timeModeCoeff (hT : 0 < T)
     (_hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
@@ -341,8 +339,6 @@ theorem maximalRegularityOp_timeDeriv
         (maximalRegularityOp (I := I) (M := M) a hT f) =
       maximalRegularityDerivField (I := I) (M := M) a hT.le f :=
   rfl
-
-alias maximalRegularityOp_trace0 := _root_.DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.maximalRegularityOp_trace0_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem maximalRegularityOp_norm_Ha2_le_of_nonneg
@@ -509,7 +505,6 @@ theorem norm_maximalRegularityOpCLM_le
   exact maximalRegularityOp_norm_le_self h_compact hT f
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (_hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))
@@ -520,7 +515,6 @@ theorem maximalRegularitySolutionFieldHa1_add (hT : 0 < T) (_hT1 : T ≤ 1)
   exact map_add (maximalRegularitySolutionFieldHa1CLM a h_compact hT) f f'
 
 omit [NeZero (Module.finrank ℝ E)] in
-@[deprecated_arg hT1 _hT1 (since := "2026-12-15")]
 theorem maximalRegularitySolutionFieldHa1_sub (hT : 0 < T) (_hT1 : T ≤ 1)
     (h_compact : IsCompactOperator (tensorResolventL2
       (I := I) (M := M) g r s))

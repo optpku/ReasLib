@@ -118,7 +118,7 @@ private theorem kernel_lift_shortExact {A B C : ModuleCat.{v} R}
     apply (cancel_mono (kernel.ι g)).1
     simp only [Category.assoc, kernel.lift_ι, kernel.condition, zero_comp])
   change S.ShortExact
-  haveI : Epi S.g := h.epi_kernelLift
+  have : Epi S.g := h.epi_kernelLift
   refine { exact := ?_ }
   let φ : S ⟶ ShortComplex.mk (kernel.ι f) f (kernel.condition f) :=
     { τ₁ := 𝟙 _

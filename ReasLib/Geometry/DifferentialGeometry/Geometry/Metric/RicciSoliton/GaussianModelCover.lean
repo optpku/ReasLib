@@ -25,31 +25,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-private noncomputable def identityTrivialization (X : Type*) [TopologicalSpace X] :
-    Trivialization Unit (id : X → X) :=
-  { toOpenPartialHomeomorph := (Homeomorph.prodUnique X Unit).symm.toOpenPartialHomeomorph
-    baseSet := Set.univ
-    open_baseSet := isOpen_univ
-    source_eq := by simp
-    target_eq := by simp
-    proj_toFun := by intro p hp; rfl }
-
-private theorem identity_isCoveringMap (X : Type*) [TopologicalSpace X] :
-    IsCoveringMap (id : X → X) := by
-  refine IsCoveringMap.mk (f := (id : X → X)) (fun _ : X => Unit)
-    (fun _ => identityTrivialization X) ?_
-  intro x
-  exact Set.mem_univ x
-
-omit [FiniteDimensional Real E] [I.Boundaryless] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [T2Space M] in
-private theorem diffeomorph_isCoveringMap
-  (Φ : E ≃ₘ⟮modelWithCornersSelf Real E, I⟯ M) :
-    IsCoveringMap (Φ : E → M) := by
-  have hcomp := (identity_isCoveringMap E).homeomorph_comp Φ.toHomeomorph
-  change IsCoveringMap (Φ : E → M) at hcomp
-  exact hcomp
-
 theorem exists_solitonModelCovering_of_isGaussianGradientRicciSoliton
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; Real⟯}
     (h : normalizedGradientRicciSoliton (I := I) g f)
@@ -98,7 +73,7 @@ theorem exists_solitonModelCovering_of_isGaussianGradientRicciSoliton
   refine ⟨cover, ?_⟩
   refine ⟨normalizedGradientRicciSoliton_gaussian, h,
     Ψ.symm.isLocalDiffeomorph, Ψ.symm.surjective,
-    diffeomorph_isCoveringMap Ψ.symm, ?_, ?_⟩
+    Ψ.symm.toHomeomorph.isCoveringMap, ?_, ?_⟩
   · intro x v w
     have hxy := Diffeomorph.pullbackMetricCross_inner g Ψ.symm x v w
     rw [Diffeomorph.pullbackMetricCross_symm_eq_iff.mp hmetric'] at hxy

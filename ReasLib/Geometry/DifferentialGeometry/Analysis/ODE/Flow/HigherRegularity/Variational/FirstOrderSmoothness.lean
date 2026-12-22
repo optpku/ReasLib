@@ -6,7 +6,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.OrbitComparison
 
-
 noncomputable section
 
 open Set Function Filter Metric Asymptotics Real
@@ -18,8 +17,6 @@ namespace ODE
 namespace Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-
-attribute [local instance] variationalAugmentedEndNormedAddCommGroup
 
 section LevelOneSmoothnessClause
 
@@ -58,7 +55,6 @@ theorem exists_contDiffOn_fromAugmentedFlow_one_of_C2
   exact ⟨T, ρ, hT, hρ, aΦ, h_smooth⟩
 
 end LevelOneSmoothnessClause
-
 
 section VariationalLinearMapCongr
 
@@ -152,7 +148,6 @@ theorem exists_fderiv_eq_fromAugmentedFlow_coprod_timePieceFn
     ht ht'' hi hj isOpen_univ hf_C1 (fun _ _ => mem_univ _)).fderiv
 
 end CoproductHelper
-
 
 end Flow
 end ODE

@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
 import Mathlib.Topology.MetricSpace.HolderNorm
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Cancellation
 
 open Gaussian
 
@@ -35,7 +36,7 @@ theorem baseHeatHalf_nonneg (x : V) : 0 ≤ baseHeatHalf x := by
   unfold baseHeatHalf
   exact mul_nonneg (Real.sqrt_nonneg _) (baseHeat_nonneg x)
 
-private theorem baseHeatFirst_int :
+protected theorem Internal.baseHeatFirst_int :
     Integrable (fun x : V => ‖x‖ * baseHeat x) := by
   have h := (gaussMoment_int (V := V) 1
     (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul (baseHeatMass V)⁻¹
@@ -50,7 +51,7 @@ private theorem baseHeatFirst_int :
 
 theorem baseHeatHalf_int : Integrable (baseHeatHalf : V → ℝ) := by
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseHeat x) := by
-    have h := (baseHeat_int (V := V)).add (baseHeatFirst_int (V := V))
+    have h := (baseHeat_int (V := V)).add (Internal.baseHeatFirst_int (V := V))
     have heq : (fun x : V => (1 + ‖x‖) * baseHeat x) =
         fun x : V => baseHeat x + ‖x‖ * baseHeat x := by
       funext x
@@ -136,19 +137,6 @@ variable {V F : Type*}
   [Nontrivial V]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V]
-  [BorelSpace V] [Nontrivial V] [NormedSpace ℝ F] [CompleteSpace F] in
-private theorem holder_half {K : ℝ≥0} {u : V → F}
-    (hu : HolderWith K (1 / 2 : ℝ≥0) u) (x y : V) :
-    ‖u (x - y) - u x‖ ≤ (K : ℝ) * Real.sqrt ‖y‖ := by
-  have hxy : dist (x - y) x = ‖y‖ := by
-    rw [dist_eq_norm]
-    have : (x - y) - x = -y := by abel
-    rw [this, norm_neg]
-  have h := hu.dist_le (x - y) x
-  rw [dist_eq_norm, hxy] at h
-  simpa [Real.sqrt_eq_rpow] using h
-
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [CompleteSpace F] in
 omit [FiniteDimensional ℝ V] in
 private theorem approx_integrand {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
@@ -159,7 +147,7 @@ private theorem approx_integrand {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
   calc
     heatKernel t y * ‖u (x - y) - u x‖
         ≤ heatKernel t y * ((K : ℝ) * Real.sqrt ‖y‖) :=
-      mul_le_mul_of_nonneg_left (holder_half hu x y) (heatKernel_nonneg ht y)
+      mul_le_mul_of_nonneg_left (Internal.heatKernel_holder_half_bound hu x y) (heatKernel_nonneg ht y)
     _ = (K : ℝ) * heatHalf t y := by
       rw [heatHalf_eq ht]
       ring
@@ -215,7 +203,7 @@ theorem baseHeatHolder_nonneg (alpha : NNReal) (x : V) :
 theorem baseHeatHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     Integrable (baseHeatHolder alpha : V → Real) := by
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseHeat x) := by
-    have h := (baseHeat_int (V := V)).add (baseHeatFirst_int (V := V))
+    have h := (baseHeat_int (V := V)).add (Internal.baseHeatFirst_int (V := V))
     have heq : (fun x : V => (1 + ‖x‖) * baseHeat x) =
         fun x : V => baseHeat x + ‖x‖ * baseHeat x := by
       funext x

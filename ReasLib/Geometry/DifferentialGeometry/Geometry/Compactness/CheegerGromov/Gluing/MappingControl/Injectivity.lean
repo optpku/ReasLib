@@ -125,7 +125,7 @@ theorem HasStageJetConvergence.inj_tail
   have hxy : dist y x < rho0 :=
     hxyHalf.trans_le (by linarith [hrho, hrho_le])
   have hxLarge : x ∈ Lphi.hatSourceBall inp.decay P s k :=
-    cball_subset_of_le hR0s.le hx
+    _root_.Metric.closedBall_subset_closedBall hR0s.le hx
   obtain ⟨alpha, z, hzx, hball, hcoord⟩ := hbuffer k x hxLarge
   let ck := seqCenterD inp.decay P Lphi k (alpha.1 : Nat)
   let cl := seqCenterD inp.decay P Lphi l (alpha.1 : Nat)

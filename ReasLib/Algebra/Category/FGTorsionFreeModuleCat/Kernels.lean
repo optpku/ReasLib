@@ -104,9 +104,9 @@ theorem kernelι_lift_unique {W : FGTorsionFreeModuleCat.{v} R} (f : N ⟶ M) (g
 noncomputable def kernelι_isKernel (f : N ⟶ M) :
     IsLimit (KernelFork.ofι (kernelι f) (kernel_condition f)) :=
   KernelFork.IsLimit.ofι (kernelι f) (kernel_condition f)
-    (fun {W'} g' hg' ↦ kernelι_lift f g' hg')
-    (fun {W'} g' hg' ↦ kernelι_lift_fac f g' hg')
-    (fun {W'} g' hg' lift hlift ↦ kernelι_lift_unique f g' hg' lift hlift)
+    (fun {_} g' hg' ↦ kernelι_lift f g' hg')
+    (fun {_} g' hg' ↦ kernelι_lift_fac f g' hg')
+    (fun {_} g' hg' lift hlift ↦ kernelι_lift_unique f g' hg' lift hlift)
 
 /-- Quotienting the module cokernel by its torsion gives a finitely generated torsion-free module. -/
 theorem cokernelObj_property (f : N ⟶ M) :
@@ -197,9 +197,9 @@ theorem cokernelπ_desc_unique {P : FGTorsionFreeModuleCat.{v} R} (f : N ⟶ M) 
 noncomputable def cokernelπ_isCokernel (f : N ⟶ M) :
     IsColimit (CokernelCofork.ofπ (cokernelπ f) (cokernel_condition f)) :=
   CokernelCofork.IsColimit.ofπ (cokernelπ f) (cokernel_condition f)
-    (fun {Z'} g' hg' ↦ cokernelπ_desc f g' hg')
-    (fun {Z'} g' hg' ↦ cokernelπ_desc_fac f g' hg')
-    (fun {Z'} g' hg' desc hdesc ↦ cokernelπ_desc_unique f g' hg' desc hdesc)
+    (fun {_} g' hg' ↦ cokernelπ_desc f g' hg')
+    (fun {_} g' hg' ↦ cokernelπ_desc_fac f g' hg')
+    (fun {_} g' hg' desc hdesc ↦ cokernelπ_desc_unique f g' hg' desc hdesc)
 
 variable (R) in
 /-- Kernels of finitely generated torsion-free modules over a Noetherian domain are finitely
@@ -208,9 +208,9 @@ instance instIsClosedUnderKernels [IsDomain R] [IsNoetherianRing R] :
     (ModuleCat.isFGTorsionFree.{v} R).IsClosedUnderKernels where
   kernels_le := by
     rintro _ ⟨f, k, hk, hN, hM⟩
-    letI := Fork.IsLimit.mono hk
-    letI : Module.Finite R _ := hN.1
-    letI : Module.IsTorsionFree R _ := hN.2
+    let := Fork.IsLimit.mono hk
+    let : Module.Finite R _ := hN.1
+    let : Module.IsTorsionFree R _ := hN.2
     have hi : Function.Injective k.ι.hom := (ModuleCat.mono_iff_injective k.ι).mp inferInstance
     exact ⟨Module.Finite.of_injective k.ι.hom hi,
       hi.moduleIsTorsionFree _ (fun r x ↦ k.ι.hom.map_smul r x)⟩

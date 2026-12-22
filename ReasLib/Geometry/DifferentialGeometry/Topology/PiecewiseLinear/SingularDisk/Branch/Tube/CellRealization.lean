@@ -65,23 +65,23 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
     (hfar : ∀ j k, j + 1 < k → k ≤ m → (j ≠ 0 ∨ k ≠ m) →
       Disjoint (coneSet (c j) (K j).space) (coneSet (c k) (K k).space)) :
     ∃ (φ : (ℝ × ℝ) × ℝ → E) (u : ℝ × ℝ → ℝ × ℝ),
-      IsCylindricalDiagram φ spliceSquare (⋃ k ≤ m, coneSet (c k) (K k).space) ∧
-      IsPLHomeomorphOn u spliceSquare spliceSquare ∧
-      (∀ x ∈ spliceSquare, φ (x, 0) = φ (u x, 1)) ∧ u 0 = 0 ∧
+      IsCylindricalDiagram φ Set.symmetricUnitSquare (⋃ k ≤ m, coneSet (c k) (K k).space) ∧
+      IsPLHomeomorphOn u Set.symmetricUnitSquare Set.symmetricUnitSquare ∧
+      (∀ x ∈ Set.symmetricUnitSquare, φ (x, 0) = φ (u x, 1)) ∧ u 0 = 0 ∧
       (∀ i, u (fourSpokeModelLeaf i) = fourSpokeModelLeaf (fourSpokeFlipPerm i)) ∧
       φ '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) = ⋃ k ≤ m, coneSet (c k) {y₀ k, y₁ k} ∧
       (∀ i, φ (fourSpokeModelLeaf i, 0) = γ 0 i (1 / 2)) ∧ φ (0, 0) = c 0 := by
   classical
-  have hsq : IsPolyhedron spliceSquare := isHPolytope_spliceSquare.isPolyhedron
+  have hsq : IsPolyhedron Set.symmetricUnitSquare := isHPolytope_spliceSquare.isPolyhedron
   have hMCL : ∀ k, ∃ G : (ℝ × ℝ) × ℝ → E,
-      IsPLHomeomorphOn G (spliceSquare ×ˢ Icc (0 : ℝ) 1) (coneSet (c k) (K k).space) ∧
+      IsPLHomeomorphOn G (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) (coneSet (c k) (K k).space) ∧
       G ((0 : ℝ × ℝ), (1 / 2 : ℝ)) = c k ∧
       (∀ i, ∀ t ∈ Icc (0 : ℝ) 1, G (tubeMeridianParam (fourSpokeModelLeaf i) t) = γ k i t) ∧
       (∀ i, G '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1) =
         coneSet (c k) (T k i)) ∧
       G '' (({0} : Set (ℝ × ℝ)) ×ˢ Icc (0 : ℝ) 1) = coneSet (c k) {y₀ k, y₁ k} ∧
-      G '' (spliceSquare ×ˢ ({0} : Set ℝ)) = D₀ k ∧
-      G '' (spliceSquare ×ˢ ({1} : Set ℝ)) = D₁ k := by
+      G '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) = D₀ k ∧
+      G '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) = D₁ k := by
     intro k
     have : Finite (K k).faces := (hKfin k).to_subtype
     obtain ⟨G, hG, hGc, hGγ, hGstrip, hGcore, hG0, hG1, -⟩ :=
@@ -90,7 +90,7 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
         (hb₁ k) (hy₀ k) (hy₁ k)
     exact ⟨G, hG, hGc, hGγ, hGstrip, hGcore, hG0, hG1⟩
   choose G hG hGc hGγ hGstrip hGcore hG0 hG1 using hMCL
-  have hzero : (0 : ℝ × ℝ) ∈ spliceSquare := zero_mem_spliceSquare
+  have hzero : (0 : ℝ × ℝ) ∈ Set.symmetricUnitSquare := zero_mem_spliceSquare
   have hGbot : ∀ k i, G k (fourSpokeModelLeaf i, 0) = γ k i (1 / 4) := by
     intro k i
     rw [← tubeMeridianParam_quarter]
@@ -103,16 +103,16 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
     intro k i
     rw [← tubeMeridianParam_half]
     exact hGγ k i _ ⟨by norm_num, by norm_num⟩
-  have hsegsub : ∀ i, segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ spliceSquare :=
-    segment_fourSpokeModelLeaf_subset_spliceSquare
-  have hGarm : ∀ k i (a : ℝ), a ∈ Icc (0 : ℝ) 1 → G k '' (spliceSquare ×ˢ ({a} : Set ℝ)) ⊆
+  have hsegsub : ∀ i, segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ⊆ Set.symmetricUnitSquare :=
+    segment_zero_fourSpokeModelLeaf_subset
+  have hGarm : ∀ k i (a : ℝ), a ∈ Icc (0 : ℝ) 1 → G k '' (Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ)) ⊆
       (K k).space →
       G k '' (segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({a} : Set ℝ)) =
-        T k i ∩ G k '' (spliceSquare ×ˢ ({a} : Set ℝ)) := by
+        T k i ∩ G k '' (Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ)) := by
     intro k i a ha hsub
     have hlev : segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ ({a} : Set ℝ) =
         segment ℝ (0 : ℝ × ℝ) (fourSpokeModelLeaf i) ×ˢ Icc (0 : ℝ) 1 ∩
-          spliceSquare ×ˢ ({a} : Set ℝ) := by
+          Set.symmetricUnitSquare ×ˢ ({a} : Set ℝ) := by
       rw [prod_inter_prod, inter_eq_left.mpr (hsegsub i),
         inter_eq_right.mpr (singleton_subset_iff.mpr ha)]
     rw [hlev, (hG k).bijOn.injOn.image_inter (prod_mono (hsegsub i) subset_rfl)
@@ -131,12 +131,12 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
   have hs₀ : IsPLHomeomorphOn (fun t : ℝ => 1 / 2 * t + 0) (Icc 0 1) (Icc 0 (1 / 2)) :=
     isPLHomeomorphOn_mul_add_Icc (by norm_num) (by norm_num) (by norm_num)
   have hup : IsPLHomeomorphOn (G 0 ∘ Prod.map id fun t : ℝ => 1 / 2 * t + 1 / 2)
-      (spliceSquare ×ˢ Icc (0 : ℝ) 1) (G 0 '' (spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1)) :=
+      (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) (G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1)) :=
     (hsq.isPLHomeomorphOn_id.prodMap hs₁).trans ((hG 0).restrict
       (hsq.prod isHPolytope_Icc.isPolyhedron) (prod_mono subset_rfl
         (Icc_subset_Icc (by norm_num) le_rfl)))
   have hlow : IsPLHomeomorphOn (G 0 ∘ Prod.map Prod.swap fun t : ℝ => 1 / 2 * t + 0)
-      (spliceSquare ×ˢ Icc (0 : ℝ) 1) (G 0 '' (spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2))) := by
+      (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) (G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2))) := by
     have h := (isPLHomeomorphOn_swap_spliceSquare.prodMap hs₀).trans ((hG 0).restrict
       (hsq.prod isHPolytope_Icc.isPolyhedron) (prod_mono subset_rfl
         (Icc_subset_Icc le_rfl (by norm_num))))
@@ -166,8 +166,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
     if k = 0 then G 0 ∘ Prod.map id fun t : ℝ => 1 / 2 * t + 1 / 2
     else if k = m + 1 then G 0 ∘ Prod.map Prod.swap fun t : ℝ => 1 / 2 * t + 0 else G k
   let B' : ℕ → Set E := fun k =>
-    if k = 0 then G 0 '' (spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1)
-    else if k = m + 1 then G 0 '' (spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2))
+    if k = 0 then G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1)
+    else if k = m + 1 then G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2))
     else coneSet (c k) (K k).space
   have hG'0 : G' 0 = G 0 ∘ Prod.map id fun t : ℝ => 1 / 2 * t + 1 / 2 := ite_eq_left rfl
   have hG'L : G' (m + 1) = G 0 ∘ Prod.map Prod.swap fun t : ℝ => 1 / 2 * t + 0 := by
@@ -177,22 +177,22 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
     intro k h0 h1
     change (if k = 0 then _ else if k = m + 1 then _ else _) = _
     rw [ite_eq_right h0, ite_eq_right h1]
-  have hB'0 : B' 0 = G 0 '' (spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1) := ite_eq_left rfl
-  have hB'L : B' (m + 1) = G 0 '' (spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2)) := by
+  have hB'0 : B' 0 = G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1) := ite_eq_left rfl
+  have hB'L : B' (m + 1) = G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2)) := by
     change (if m + 1 = 0 then _ else if m + 1 = m + 1 then _ else _) = _
     rw [ite_eq_right (Nat.succ_ne_zero m), ite_eq_left rfl]
   have hB'k : ∀ k, k ≠ 0 → k ≠ m + 1 → B' k = coneSet (c k) (K k).space := by
     intro k h0 h1
     change (if k = 0 then _ else if k = m + 1 then _ else _) = _
     rw [ite_eq_right h0, ite_eq_right h1]
-  have hUsub : G 0 '' (spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1) ⊆ coneSet (c 0) (K 0).space := by
+  have hUsub : G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1) ⊆ coneSet (c 0) (K 0).space := by
     rw [← (hG 0).image_eq]
     exact image_mono (prod_mono subset_rfl (Icc_subset_Icc (by norm_num) le_rfl))
-  have hLsub : G 0 '' (spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2)) ⊆ coneSet (c 0) (K 0).space := by
+  have hLsub : G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2)) ⊆ coneSet (c 0) (K 0).space := by
     rw [← (hG 0).image_eq]
     exact image_mono (prod_mono subset_rfl (Icc_subset_Icc le_rfl (by norm_num)))
   have hGdisj : ∀ (Y Z : Set ℝ), Y ⊆ Icc (0 : ℝ) 1 → Z ⊆ Icc (0 : ℝ) 1 → Disjoint Y Z →
-      Disjoint (G 0 '' (spliceSquare ×ˢ Y)) (G 0 '' (spliceSquare ×ˢ Z)) := by
+      Disjoint (G 0 '' (Set.symmetricUnitSquare ×ˢ Y)) (G 0 '' (Set.symmetricUnitSquare ×ˢ Z)) := by
     intro Y Z hY hZ hYZ
     rw [disjoint_iff_inter_eq_empty, ← (hG 0).bijOn.injOn.image_inter
       (prod_mono subset_rfl hY) (prod_mono subset_rfl hZ), prod_inter_prod, hYZ.inter_eq,
@@ -200,7 +200,7 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
   have hsw0 : Prod.swap (0 : ℝ × ℝ) = 0 := rfl
   have hcone_sub : ∀ k (X : Set E), X ⊆ (K k).space → X ⊆ coneSet (c k) (K k).space :=
     fun k X hX => hX.trans (subset_coneSet _ _)
-  have hG' : ∀ k ≤ m + 1, IsPLHomeomorphOn (G' k) (spliceSquare ×ˢ Icc (0 : ℝ) 1) (B' k) := by
+  have hG' : ∀ k ≤ m + 1, IsPLHomeomorphOn (G' k) (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1) (B' k) := by
     intro k hk
     rcases Nat.eq_zero_or_pos k with rfl | hk0
     · rw [hG'0, hB'0]
@@ -210,8 +210,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
         exact hlow
       · rw [hG'k k hk0.ne' hk1.ne, hB'k k hk0.ne' hk1.ne]
         exact hG k
-  have hcap' : ∀ k ≤ m, G' k '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-      G' (k + 1) '' (spliceSquare ×ˢ ({0} : Set ℝ)) := by
+  have hcap' : ∀ k ≤ m, G' k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+      G' (k + 1) '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) := by
     intro k hk
     rcases Nat.eq_zero_or_pos k with rfl | hk0
     · rw [hG'0, himgUp, hsUp1, hG1, zero_add, hG'k 1 one_ne_zero (by omega), hG0,
@@ -246,7 +246,7 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
         rw [swap_fourSpokeModelLeaf, show (1 : ℝ) / 2 * 0 + 0 = 0 by norm_num, hGbot]
       · rw [hG'k k hk0.ne' (by omega), hG'k (k + 1) (by omega) (by omega), hGtop, hGbot,
           hpt k hk1]
-  have hadj' : ∀ k < m, B' k ∩ B' (k + 1) = G' k '' (spliceSquare ×ˢ ({1} : Set ℝ)) := by
+  have hadj' : ∀ k < m, B' k ∩ B' (k + 1) = G' k '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) := by
     intro k hk
     rcases Nat.eq_zero_or_pos k with rfl | hk0
     · rw [hB'0, zero_add, hB'k 1 one_ne_zero (by omega), hG'0, himgUp, hsUp1, hG1]
@@ -278,8 +278,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
       · exact (hfar 0 k hjk hk (Or.inr hk1.ne)).mono_left hUsub
     · rw [hB'k j hj0.ne' (by omega)]
       exact hfar j k hjk hk (Or.inl hj0.ne')
-  have hlast' : (⋃ k ≤ m, B' k) ∩ B' (m + 1) = G' 0 '' (spliceSquare ×ˢ ({0} : Set ℝ)) ∪
-      G' m '' (spliceSquare ×ˢ ({1} : Set ℝ)) := by
+  have hlast' : (⋃ k ≤ m, B' k) ∩ B' (m + 1) = G' 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) ∪
+      G' m '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) := by
     rw [hB'L, hG'0, himgUp, hsUp0, hG'k m (by omega) (by omega), hG1, hcapc]
     apply Subset.antisymm
     · rintro x ⟨hx, hxL⟩
@@ -287,8 +287,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
       rcases Nat.eq_zero_or_pos k with rfl | hk0
       · rw [hB'0] at hxk
         left
-        have hmem : x ∈ G 0 '' (spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1) ∩
-            G 0 '' (spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2)) := ⟨hxk, hxL⟩
+        have hmem : x ∈ G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1) ∩
+            G 0 '' (Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2)) := ⟨hxk, hxL⟩
         rw [← (hG 0).bijOn.injOn.image_inter
           (prod_mono subset_rfl (Icc_subset_Icc (by norm_num) le_rfl))
           (prod_mono subset_rfl (Icc_subset_Icc le_rfl (by norm_num))), prod_inter_prod,
@@ -324,8 +324,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
         · rw [← hG0] at hx
           exact image_mono (prod_mono subset_rfl (singleton_subset_iff.mpr
             (show (0 : ℝ) ∈ Icc (0 : ℝ) (1 / 2) from ⟨le_rfl, by norm_num⟩))) hx
-  have hclose' : G' (m + 1) '' (spliceSquare ×ˢ ({1} : Set ℝ)) =
-      G' 0 '' (spliceSquare ×ˢ ({0} : Set ℝ)) := by
+  have hclose' : G' (m + 1) '' (Set.symmetricUnitSquare ×ˢ ({1} : Set ℝ)) =
+      G' 0 '' (Set.symmetricUnitSquare ×ˢ ({0} : Set ℝ)) := by
     rw [hG'L, himgLow, image_swap_spliceSquare, hsLow1, hG'0, himgUp, hsUp0]
   have hσ' : ∀ i, G' (m + 1) (fourSpokeModelLeaf (fourSpokeFlipPerm i), 1) =
       G' 0 (fourSpokeModelLeaf i, 0) := by
@@ -353,8 +353,8 @@ theorem exists_cylinder_of_markedCells {m : ℕ} (hm : 2 ≤ m) {c : ℕ → E}
       obtain ⟨k, hk, hxk⟩ := mem_iUnion₂.mp hx
       rcases Nat.eq_zero_or_pos k with rfl | hk0
       · rw [← (hG 0).image_eq] at hxk
-        have hsplit : spliceSquare ×ˢ Icc (0 : ℝ) 1 = spliceSquare ×ˢ Icc (1 / 2 : ℝ) 1 ∪
-            spliceSquare ×ˢ Icc (0 : ℝ) (1 / 2) := by
+        have hsplit : Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) 1 = Set.symmetricUnitSquare ×ˢ Icc (1 / 2 : ℝ) 1 ∪
+            Set.symmetricUnitSquare ×ˢ Icc (0 : ℝ) (1 / 2) := by
           rw [← prod_union, union_comm, Icc_union_Icc_eq_Icc (by norm_num) (by norm_num)]
         rw [hsplit, image_union] at hxk
         rcases hxk with hxk | hxk

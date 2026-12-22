@@ -18,14 +18,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-
-private theorem collar_subset {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
-  intro q hq
-  change -2 * A < q.2 ∧ q.2 < B at hq
-  change -B < q.2 ∧ q.2 < B
-  exact ⟨by linarith [hq.1], hq.2⟩
+open scoped EuclideanSpace
 
 theorem insertionMap_isLocalDiffeomorph {A B : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) :
@@ -58,7 +51,7 @@ theorem insertedPullbackMetric_rounded_inner {A B η : ℝ}
     (v w : TangentSpace IC q) :
     (insertedPullbackMetric hA hAB hη h).inner q v w =
       Real.exp (2 * conformalFactor q.val.2) *
-        (h.restrictOpenOfSubset (collar_subset hAB)).inner q v w := by
+        (h.restrictOpenOfSubset (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB)).inner q v w := by
   have hc : insertionCutoff A q.val.2 = 1 := by
     apply Real.smoothTransition.one_of_one_le
     apply (le_div_iff₀ hA).mpr
@@ -73,7 +66,7 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
     (gRef : SmoothRiemannianMetric IC (insertionCylinder A B))
     (q : insertionCylinder A B) (hq : q.val.2 = 0) (m : ℕ) :
     metricCovDeriv (insertedPullbackMetric hA hAB hη h) gRef m q =
-      metricCovDeriv (h.restrictOpenOfSubset (collar_subset hAB)) gRef m q := by
+      metricCovDeriv (h.restrictOpenOfSubset (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB)) gRef m q := by
   let : SigmaCompactSpace (insertionCylinder A B) := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC (insertionCylinder A B).isOpen)
   let W : Opens (insertionCylinder A B) :=
@@ -81,7 +74,7 @@ theorem insertedPullbackMetric_metricCovDeriv_at_height_zero {A B η : ℝ}
       isOpen_lt continuous_const (continuous_snd.comp continuous_subtype_val)⟩
   let : SigmaCompactSpace W := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC W.isOpen)
-  let h₀ := h.restrictOpenOfSubset (collar_subset hAB)
+  let h₀ := h.restrictOpenOfSubset (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB)
   let r := conformalMetricOfContDiff h₀
     (fun y : insertionCylinder A B => conformalFactor y.val.2)
     (contDiff_conformalFactor.contMDiff.comp

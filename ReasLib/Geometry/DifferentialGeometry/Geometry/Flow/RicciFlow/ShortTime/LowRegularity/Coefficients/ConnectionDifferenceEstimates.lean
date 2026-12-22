@@ -10,6 +10,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Oper
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.SlotIdentities
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.QuadraticJets
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 
 /-!
 # Sobolev estimates for the connection difference
@@ -707,17 +708,6 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_bound
       (mul_nonneg (mul_nonneg hB10 hA) hD2)
   exact hraw'.trans (pow_le_pow_left₀ hlin0 hlin 2)
 
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem lieSecondOrder_self_le
-    (g gT : SmoothRiemannianMetric I M) :
-    covariantJetNormSq (I := I) (M := M) g 2
-        (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gT) ≤
-      (Module.finrank ℝ E : ℝ) ^ 2 *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (connectionDifferenceSection (I := I) gT g) := by
-  exact covariantJetNormSq_le_of_pointwise_iteratedCovGrad_le g _ _
-    (deTurckLieCovariantDerivativeSecondOrderCoefficient_l2 g gT) 2
-
 theorem deTurck_lie_term_two_coefficient_sobolev_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -817,7 +807,7 @@ theorem deTurck_lie_term_two_coefficient_sobolev_two_bound
           (Module.finrank ℝ E : ℝ) ^ 2 *
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceSection (I := I) g g) :=
-          lieSecondOrder_self_le (I := I) (M := M) g g
+          Internal.lieSecondOrder_self_le (I := I) (M := M) g g
         _ = 0 := by
           rw [connectionDifferenceSection_self, covariantJetNormSq_zero, mul_zero]
     · exact covariantJetNormSq_nonneg (I := I) (M := M) g _

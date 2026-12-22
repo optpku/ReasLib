@@ -35,7 +35,7 @@ variable [∀ {i i' : I} (h : i ≤ i'), Affine (D.map (homOfLE h))]
 variable (i : I) {T : AlgebraicSpace S} (g : T ⟶ D.obj (OrderDual.toDual i))
 
 /-- A cofinal bound of the base stage and an arbitrary index, as a tail object. -/
-def coneToD_bound (k : OrderDual I) : Tail i :=
+def coneToD_bound (k : OrderDual I) : Set.Ici i :=
   ⟨directedBound i (OrderDual.ofDual k), directedBound_le_left i (OrderDual.ofDual k)⟩
 
 end AlgebraicGeometry.AlgebraicSpace.DirectedAffine

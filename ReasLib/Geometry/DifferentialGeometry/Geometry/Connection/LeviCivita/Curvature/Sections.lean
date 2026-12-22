@@ -301,7 +301,7 @@ private theorem nabla0SFun_perm
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M]
     [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M] in
-private theorem finCons_vec4_eq_vec5 {x : M}
+protected theorem Internal.finCons_vec4_eq_vec5 {x : M}
     (A W X Y Z : TangentSpace I x) :
     Fin.cons A (vec4 (I := I) W X Y Z) =
       vec5 (I := I) A W X Y Z := by
@@ -460,10 +460,10 @@ theorem levi_civita_covariant_riemann_symmetries
     rw [← hAsec]
     rw [show vec5 (I := I) (Asec x) W X Y Z =
         Fin.cons (Asec x) (vec4 (I := I) W X Y Z) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [show vec5 (I := I) (Asec x) W X Z Y =
         Fin.cons (Asec x) (vec4 (I := I) W X Z Y) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [hleft, hright]
     exact hsymm
   constructor
@@ -497,10 +497,10 @@ theorem levi_civita_covariant_riemann_symmetries
     rw [← hAsec]
     rw [show vec5 (I := I) (Asec x) X W Y Z =
         Fin.cons (Asec x) (vec4 (I := I) X W Y Z) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [show vec5 (I := I) (Asec x) W X Y Z =
         Fin.cons (Asec x) (vec4 (I := I) W X Y Z) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [hleft, hright]
     exact hsymm
   · intro A W X Y Z
@@ -536,10 +536,10 @@ theorem levi_civita_covariant_riemann_symmetries
     rw [← hAsec]
     rw [show vec5 (I := I) (Asec x) W X Y Z =
         Fin.cons (Asec x) (vec4 (I := I) W X Y Z) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [show vec5 (I := I) (Asec x) Y Z W X =
         Fin.cons (Asec x) (vec4 (I := I) Y Z W X) by
-        rw [finCons_vec4_eq_vec5]]
+        rw [Internal.finCons_vec4_eq_vec5]]
     rw [hleft, hright]
     exact hsymm
 
@@ -867,7 +867,7 @@ theorem levi_civita_second_bianchi
             rw [← hD]
             rw [show vec5 (I := I) (D x) (P x) (Q x) (R x) W =
                 Fin.cons (D x) (vec4 (I := I) (P x) (Q x) (R x) W) by
-                rw [finCons_vec4_eq_vec5]]
+                rw [Internal.finCons_vec4_eq_vec5]]
             exact htotal
       _ =
         nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -1092,7 +1092,7 @@ theorem levi_civita_covariant_ricci_eq_riemann_trace
         (I := I) g)
       Rm04 basis gInv hinv A B C
   simpa [cov, hcov, Rm04, Ric, nablaRm04, nablaRic, hRicField,
-    finCons_vec4_eq_vec5] using htrace
+    Internal.finCons_vec4_eq_vec5] using htrace
 
 omit [SigmaCompactSpace M] [I.Boundaryless] in
 theorem levi_civita_second_covariant_ricci_eq_riemann_trace

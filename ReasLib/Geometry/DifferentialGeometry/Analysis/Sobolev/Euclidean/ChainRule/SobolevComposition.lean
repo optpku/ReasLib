@@ -109,27 +109,9 @@ theorem SmoothDiffeoBoundedAtOrder.eLpNorm_comp_toFun_le_const
         (by positivity : (0 : ℝ) < 1 / Φ.jacobianLowerBound)] at h_pow_le
   exact h_pow_le
 
-
 variable {d : ℕ} [NeZero d]
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
-
-omit [NeZero d] in
-private lemma euclidean_coord_le_norm
-    (v : EuclideanSpace ℝ (Fin d)) (i : Fin d) :
-    |v i| ≤ ‖v‖ := by
-  classical
-  have h_sq : (v i)^2 ≤ ‖v‖^2 := by
-    rw [EuclideanSpace.real_norm_sq_eq]
-    have h_le := Finset.single_le_sum
-      (f := fun j : Fin d => (v j)^2)
-      (fun j _ => sq_nonneg _) (Finset.mem_univ i)
-    convert h_le
-  have hv_norm_nn : 0 ≤ ‖v‖ := norm_nonneg _
-  have h_abs_sq : |v i|^2 = (v i)^2 := sq_abs _
-  rw [show |v i| = Real.sqrt ((v i)^2) from (Real.sqrt_sq_eq_abs _).symm]
-  rw [show ‖v‖ = Real.sqrt (‖v‖^2) from (Real.sqrt_sq hv_norm_nn).symm]
-  exact Real.sqrt_le_sqrt h_sq
 
 omit [NeZero d] in
 private lemma continuousMultilinearMap_norm_le_sum_basis
@@ -194,7 +176,8 @@ private lemma continuousMultilinearMap_norm_le_sum_basis
       rw [Finset.abs_prod]
       refine Finset.prod_le_prod₀ ?_ ?_
       · intro i _; exact abs_nonneg _
-      · intro i _; exact euclidean_coord_le_norm (d := d) (m i) (β i)
+      · intro i _
+        simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (m i) (β i)
     exact mul_le_mul_of_nonneg_right h_prod_le (abs_nonneg _)
   refine (Finset.sum_le_sum (fun β _ => h_inner_bound β)).trans ?_
   have h_factor :
@@ -417,7 +400,6 @@ lemma eLpNorm_iteratedFDeriv_le_wkpNorm
   refine Finset.sum_le_sum ?_
   intro β _
   rw [h_iter_eq]
-
 
 omit [NeZero d] in
 private lemma SmoothDiffeoBoundedAtOrder.norm_iteratedFDeriv_comp_toFun_le_sum
@@ -1228,7 +1210,6 @@ theorem MemWkp.comp_smoothDiffeoBoundedAtOrder
       ψ hψ_smooth hψ_compact hψ_support hψ_close
   exact (MemWkp_congr_ae (d := d) hp_one hΩ h_v_eq_uΦ).mp hv_mem
 
-
 theorem SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
     {kmax : ℕ}
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
@@ -1389,7 +1370,6 @@ theorem SmoothDiffeoBoundedAtOrder.wkpNorm_comp_le
   rw [zero_add] at h_tendsto_rhs
   exact ge_of_tendsto h_tendsto_rhs (Filter.Eventually.of_forall h_bound2)
 
-
 omit [NeZero d] in
 theorem eLpNorm_comp_toFun_le_const
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
@@ -1410,7 +1390,6 @@ noncomputable def wkpCompConst
     ((k.factorial : ℝ) * Φ.derivBoundMaxOne ^ k) *
     ((1 / Φ.jacobianLowerBound) ^ (1 / p.toReal)) *
     ((k + 1 : ℕ) : ℝ)
-
 
 theorem wkpNorm_comp_smooth_le
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)

@@ -115,7 +115,7 @@ theorem laplacian_extend {f : ScalarField n} {C : ℝ}
     (hf : ContDiff ℝ ∞ (uncurry f))
     (hs : ∀ t X, f t X ≠ 0 → ∀ i, |X i| ≤ C) :
     laplacian (extend f) = extend (laplacian f) := by
-  have hfd (i : Fin n) := TailSpace.Jets.contDiff_uncurry_spatialD hf i
+  have hfd (i : Fin n) := contDiff_uncurry_spatialD hf i
   have hsd (i : Fin n) := boundedSupport_spatialD hf hs i
   have hdd (i : Fin n) : spatialD i (spatialD i (extend f)) =
       extend (spatialD i (spatialD i f)) := by

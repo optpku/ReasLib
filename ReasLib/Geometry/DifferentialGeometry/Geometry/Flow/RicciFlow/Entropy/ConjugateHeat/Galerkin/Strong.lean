@@ -13,6 +13,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Subsequence
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (TensorEigenIdx)
 open DifferentialGeometry.PDE.RicciFlow DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -552,8 +553,8 @@ theorem galerkinLimVelocity_lift
       ContinuousOn
         (fun s : Real => (galerkinLimVelocity hτ.le hlim s).coeff i)
         (Icc (0 : Real) tau') := by
-    exact (coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-      (σ := 0) i).continuous.comp_continuousOn
+    exact (tensorHsCoeffL (I := I) (M := M) (g := q) (r := 0) (s := 0)
+      (a := 0) i).continuous.comp_continuousOn
         ((galerkinLimVelocity_cont hτ.le hlim).mono hsubTau)
   have hvelCoeff
       (i : TensorEigenIdx (I := I) (M := M) q 0 0) :
@@ -714,8 +715,8 @@ private lemma conjGalerkinSubseq_mode_rhs_bounds
       (j : TensorEigenIdx (I := I) (M := M) q 0 0) :
       |(scalarGalerkinPert (I := I) (M := M) S T r (U N r)).coeff j| ≤
         Kpert * Real.sqrt B2 := by
-    have hcoeff := abs_coeff_le_norm (I := I) (M := M) j
-      (scalarGalerkinPert (I := I) (M := M) S T r (U N r))
+    have hcoeff := tensorHsAbsCoeffLe (I := I) (M := M)
+      (scalarGalerkinPert (I := I) (M := M) S T r (U N r)) j
     have hcoeff' :
         |(scalarGalerkinPert (I := I) (M := M) S T r (U N r)).coeff j| ≤
           ‖scalarGalerkinPert (I := I) (M := M) S T r (U N r)‖ := by
@@ -750,8 +751,8 @@ private lemma conjGalerkinSubseq_mode_rhs_bounds
     have hPc : ContinuousOn
         (fun r => (scalarGalerkinPert (I := I) (M := M) S T r (U N r)).coeff j)
         (Icc (0 : Real) tau) :=
-      (coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-        (σ := (0 : Real)) j).continuous.comp_continuousOn hPcont
+      (tensorHsCoeffL (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (a := (0 : Real)) j).continuous.comp_continuousOn hPcont
     have hdiag : ContinuousOn
         (fun r => -TensorEigenIdx.lambda (I := I) (M := M) j * V N r j)
         (Icc (0 : Real) tau) := continuousOn_const.mul hVcont
@@ -886,8 +887,8 @@ theorem galerkinLim_mode_ftc
           (U (phi n) r)).coeff i) atTop
         (𝓝 ((scalarGalerkinPert (I := I) (M := M) S T r
           (galerkinLimHs hlim 2 r hrIcc)).coeff i)) :=
-      ((coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-        (σ := (0 : Real)) i).continuous.tendsto _).comp hPlim
+      ((tensorHsCoeffL (I := I) (M := M) (g := q) (r := 0) (s := 0)
+        (a := (0 : Real)) i).continuous.tendsto _).comp hPlim
     have hdiag : Tendsto
         (fun n => -TensorEigenIdx.lambda (I := I) (M := M) i * V (phi n) r i)
         atTop (𝓝 (-TensorEigenIdx.lambda (I := I) (M := M) i * ulim r i)) :=
@@ -972,8 +973,8 @@ theorem galerkinLim_mode_deriv
     (SmoothCcTensor.toL2 u0) i
   let f : Real → Real := fun r => (galerkinLimVelocity hτ.le hlim r).coeff i
   have hfIcc : ContinuousOn f (Icc (0 : Real) tau) := by
-    exact (coeffCLM (I := I) (M := M) (g := q) (r := 0) (s := 0)
-      (σ := (0 : Real)) i).continuous.comp_continuousOn
+    exact (tensorHsCoeffL (I := I) (M := M) (g := q) (r := 0) (s := 0)
+      (a := (0 : Real)) i).continuous.comp_continuousOn
         (galerkinLimVelocity_cont hτ.le hlim)
   have hfIoo : ContinuousOn f (Ioo (0 : Real) tau) :=
     hfIcc.mono Ioo_subset_Icc_self
@@ -1020,9 +1021,9 @@ theorem galerkinLim_mode_c1
     have hvel : ContinuousOn
         (fun t : Real ↦ (galerkinLimVelocity hτ.le hlim t).coeff i)
         (Ioo (0 : Real) tau) := by
-      exact ((coeffCLM (I := I) (M := M)
+      exact ((tensorHsCoeffL (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-        (σ := (0 : Real)) i).continuous.comp_continuousOn
+        (a := (0 : Real)) i).continuous.comp_continuousOn
           (galerkinLimVelocity_cont hτ.le hlim)).mono Ioo_subset_Icc_self
     exact hvel.congr fun t ht ↦ (galerkinLim_mode_deriv hτ hlim ht i).deriv
 
@@ -1053,8 +1054,8 @@ theorem galerkinLim_ftc
     ((galerkinLimVelocity_cont hτ.le hlim).mono
       (uIcc_subset_Icc h0mem ht)).intervalIntegrable
   have hmap := ContinuousLinearMap.intervalIntegral_comp_comm
-    (coeffCLM (I := I) (M := M) (g := S.family.metric (T : Real))
-      (r := 0) (s := 0) (σ := (0 : Real)) i) hInt
+    (tensorHsCoeffL (I := I) (M := M) (g := S.family.metric (T : Real))
+      (r := 0) (s := 0) (a := (0 : Real)) i) hInt
   change (∫ r in (0 : Real)..t, (galerkinLimVelocity hτ.le hlim r).coeff i) =
     (∫ r in (0 : Real)..t, galerkinLimVelocity hτ.le hlim r).coeff i at hmap
   simp only [tensorHsInclusion_coeff_apply,
@@ -1130,9 +1131,9 @@ theorem galerkinLimExt_deriv
     have hInt : IntervalIntegrable w volume 0 r :=
       hw.intervalIntegrable _ _
     have hmap := ContinuousLinearMap.intervalIntegral_comp_comm
-      (coeffCLM (I := I) (M := M)
+      (tensorHsCoeffL (I := I) (M := M)
         (g := S.family.metric (T : Real)) (r := 0) (s := 0)
-        (σ := (m : Real)) i) hInt
+        (a := (m : Real)) i) hInt
     change (∫ s in (0 : Real)..r, (w s).coeff i) =
       (∫ s in (0 : Real)..r, w s).coeff i at hmap
     have hIntEq :

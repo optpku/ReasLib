@@ -24,7 +24,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.StandardCap
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 def insertionCylinder (A B : ℝ) : Opens (S2 × ℝ) :=
   ⟨{q | q.2 ∈ Ioo (-2 * A) B}, isOpen_Ioo.preimage continuous_snd⟩
@@ -39,7 +39,7 @@ def insertionInner (A : ℝ) : Opens E3 :=
 def insertionBall (B : ℝ) : Opens E3 :=
   ⟨{x | ‖x‖ < transitionEnd + B}, isOpen_lt continuous_norm continuous_const⟩
 
-private theorem insertionCylinder_le_original {A B : ℝ} (hAB : 2 * A < B) :
+theorem insertionCylinder_le_openCylinder {A B : ℝ} (hAB : 2 * A < B) :
     insertionCylinder A B ≤ DifferentialGeometry.Geometry.Neck.openCylinder B := by
   intro q hq
   change -2 * A < q.2 ∧ q.2 < B at hq
@@ -178,7 +178,7 @@ private def insertionCollarMetric {A B η : ℝ} (hAB : 2 * A < B) (hη : 0 < η
     (h : SmoothRiemannianMetric IC (DifferentialGeometry.Geometry.Neck.openCylinder B)) :
     SmoothRiemannianMetric IC (insertionCylinder A B) :=
   conformalMetricOfContDiff
-    ((h.restrictOpenOfSubset (insertionCylinder_le_original hAB)).convexComb
+    ((h.restrictOpenOfSubset (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB)).convexComb
       (scaleMetric η hη ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (insertionCylinder A B)))
       (fun q => insertionCutoff A q.val.2) (smooth_cutoff_collar A B)
       (fun q => insertionCutoff_mem A q.val.2))
@@ -190,7 +190,7 @@ private theorem insertionCollarMetric_inner {A B η : ℝ} (hAB : 2 * A < B) (h�
     (insertionCollarMetric hAB hη h).inner q v w =
       Real.exp (2 * conformalFactor q.val.2) *
         (insertionCutoff A q.val.2 *
-          h.inner (Opens.inclusion (insertionCylinder_le_original hAB) q) v w +
+          h.inner (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q) v w +
         (1 - insertionCutoff A q.val.2) * η *
           (roundCylinderMetric (E := E3) (n := 2)).inner q.val v w) := by
   unfold insertionCollarMetric
@@ -372,7 +372,7 @@ theorem insertedMetric_interpolation {A B η : ℝ}
       (mfderiv IC (𝓡 3) (insertionMap hA hAB) q w) =
       Real.exp (2 * conformalFactor q.val.2) *
         (insertionCutoff A q.val.2 *
-          h.inner (Opens.inclusion (insertionCylinder_le_original hAB) q) v w +
+          h.inner (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q) v w +
         (1 - insertionCutoff A q.val.2) * η *
           (roundCylinderMetric (E := E3) (n := 2)).inner q.val v w) := by
   rw [insertionMap_mfderiv_chart, insertionMap_mfderiv_chart]
@@ -392,7 +392,7 @@ theorem insertedMetric_retained {A B η : ℝ}
     (insertedMetric hA hAB hη h).inner (insertionMap hA hAB q)
       (mfderiv IC (𝓡 3) (insertionMap hA hAB) q v)
       (mfderiv IC (𝓡 3) (insertionMap hA hAB) q w) =
-      h.inner (Opens.inclusion (insertionCylinder_le_original hAB) q) v w := by
+      h.inner (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q) v w := by
   rw [insertedMetric_interpolation, insertionCutoff_one hA (by linarith),
     conformalFactor_eq_zero_of_nonneg hq]
   ring_nf

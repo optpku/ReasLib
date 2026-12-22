@@ -291,7 +291,7 @@ theorem lowerContravariantSlot_cometricRaiseSlot0Field (g₀ : SmoothRiemannianM
       (unitTensor (I := I) (M := M) x))
     (g0FlatCLM (I := I) g₀ x
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0)))]
-  rw [interiorProduct_toModel_eval_pal (I := I) (M := M) (s + 1) x
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) (s + 1) x
     (inverseMetricSharpFib (I := I) g₀ x
       (g0FlatCLM (I := I) g₀ x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))))
@@ -763,12 +763,12 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
       ∑ a ∈ Finset.range (m + 1),
         ((Module.finrank ℝ E : ℝ) * CA a) *
           ((∑ l ∈ Finset.range (m + 1 - a), CA l) *
-            Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2)),
+            Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2)),
     fun m => mul_nonneg (diagonalGridGrowthFactor_nonneg (E := E) m)
       (Finset.sum_nonneg (fun a _ => mul_nonneg
         (mul_nonneg (Nat.cast_nonneg _) (hCA_nn a))
         (mul_nonneg (Finset.sum_nonneg (fun l _ => hCA_nn l))
-          (Combinatorics.windowPairCellCount_nonneg _ _)))), ?_⟩
+          (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)))), ?_⟩
   intro g₁ T htie δ hδ_le hδ0 hbound m x
   set b : ℕ → ℝ := fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
     ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) with hb_def
@@ -798,7 +798,7 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
               (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)) ≤
       (((Module.finrank ℝ E : ℝ) * CA a) *
         ((∑ l ∈ Finset.range (m + 1 - a), CA l) *
-          Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2))) * Wfin := by
+          Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2))) * Wfin := by
     intro a ha
     rw [Finset.mem_range] at ha
     have hΦ : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + a) x
@@ -828,10 +828,10 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
       exact sum_antidiagonalTupleGrid_le_boundedFactorGridWindow b hb (by omega) (by omega)
     have hpair : Combinatorics.boundedFactorGridWindow b (m + 1) (a + 2) *
         Combinatorics.boundedFactorGridWindow b (m + 1) ((m - a) + 2) ≤
-        Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2) * Wfin := by
+        Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2) * Wfin := by
       refine le_trans (Combinatorics.boundedFactorGridWindow_mul_le b hb (m + 1)
         (a + 2) ((m - a) + 2) (by omega) (by omega)) ?_
-      refine mul_le_mul_of_nonneg_left ?_ (Combinatorics.windowPairCellCount_nonneg _ _)
+      refine mul_le_mul_of_nonneg_left ?_ (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
       rw [hWfin_def]
       refine Combinatorics.boundedFactorGridWindow_mono b hb (le_refl _) ?_
       omega
@@ -855,13 +855,13 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
             (Combinatorics.boundedFactorGridWindow b (m + 1) (a + 2) *
               Combinatorics.boundedFactorGridWindow b (m + 1) ((m - a) + 2)) := by ring
       _ ≤ (((Module.finrank ℝ E : ℝ) * CA a) * (∑ l ∈ Finset.range (m + 1 - a), CA l)) *
-            (Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2) * Wfin) := by
+            (Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2) * Wfin) := by
           refine mul_le_mul_of_nonneg_left hpair ?_
           exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hCA_nn a))
             (Finset.sum_nonneg (fun l _ => hCA_nn l))
       _ = (((Module.finrank ℝ E : ℝ) * CA a) *
             ((∑ l ∈ Finset.range (m + 1 - a), CA l) *
-              Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2))) * Wfin := by ring
+              Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2))) * Wfin := by ring
   change diagonalGridGrowthFactor (E := E) m *
       (∑ a ∈ Finset.range (m + 1),
         riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + a) x
@@ -876,7 +876,7 @@ theorem exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNo
       ∑ a ∈ Finset.range (m + 1),
         ((Module.finrank ℝ E : ℝ) * CA a) *
           ((∑ l ∈ Finset.range (m + 1 - a), CA l) *
-            Combinatorics.windowPairCellCount (a + 2) ((m - a) + 2))) * Wfin
+            Combinatorics.antidiagonalTuplePairCount (a + 2) ((m - a) + 2))) * Wfin
   rw [mul_assoc, Finset.sum_mul]
   refine mul_le_mul_of_nonneg_left ?_ (diagonalGridGrowthFactor_nonneg (E := E) m)
   exact Finset.sum_le_sum hterm
@@ -999,7 +999,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_topOrderSeparated_le (I := I) (M := M) g₀ hδ₀
   obtain ⟨KP, hKP_nn, hKP⟩ := exists_palatiniConnectionDifferencePair_iteratedCovGrad_riemannianFiberNormSq_le (I := I) (M := M) g₀ hδ₀
   obtain ⟨KQ, hKQ_nn, hKQ⟩ := exists_quadraticConnectionDifferenceCc_iteratedCovGrad_riemannianFiberNormSq_le (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cg, hcg_nn, hcg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 0 2
+  obtain ⟨cg, hcg_nn, hcg⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ 0 2
     (riemannianMetricCcTensor (I := I) (M := M) g₀)
   set n : ℝ := (Module.finrank ℝ E : ℝ) with hn_def
   have hn_nn : (0 : ℝ) ≤ n := Nat.cast_nonneg _

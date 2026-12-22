@@ -6,6 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Splitting.SurfaceFactorGeometry
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
+import ReasLib.MeasureTheory.Measure.BorelSpace
 
 set_option autoImplicit false
 
@@ -31,34 +32,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
   (G : PointedFlowData.{u, 0, 0} (I := 𝓡 2) ancientTimeInterval)
 
-local instance splitSurfaceKappaBaseTopology : TopologicalSpace F.M := F.topology
-local instance splitSurfaceKappaBaseCharted : ChartedSpace H F.M := F.charted
-local instance splitSurfaceKappaBaseSmooth : IsManifold I ∞ F.M := F.smooth
-local instance splitSurfaceKappaBaseC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance splitSurfaceKappaBaseT2 : T2Space F.M := F.t2
-local instance splitSurfaceKappaBaseSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance splitSurfaceKappaBaseInhabited : Inhabited F.M := ⟨F.basepoint⟩
-local instance splitSurfaceKappaBaseLocallyPathConnected : LocallyPathConnectedSpace F.M := by
-  let _ : LocallyPathConnectedSpace H :=
-    I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
-  exact ChartedSpace.locallyPathConnectedSpace H F.M
-local instance splitSurfaceKappaBaseSemilocallySimplyConnected :
-    SemilocallySimplyConnectedSpace F.M :=
-  manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
-local instance splitSurfaceKappaBaseMeasurable : MeasurableSpace F.M := borel F.M
-local instance splitSurfaceKappaBaseBorel : BorelSpace F.M := ⟨rfl⟩
-
-local instance splitSurfaceKappaSurfaceTopology : TopologicalSpace G.M := G.topology
-local instance splitSurfaceKappaSurfaceCharted :
-    ChartedSpace (EuclideanSpace ℝ (Fin 2)) G.M := G.charted
-local instance splitSurfaceKappaSurfaceSmooth : IsManifold (𝓡 2) ∞ G.M := G.smooth
-local instance splitSurfaceKappaSurfaceC1 : IsManifold (𝓡 2) 1 G.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance splitSurfaceKappaSurfaceT2 : T2Space G.M := G.t2
-local instance splitSurfaceKappaSurfaceSigma : SigmaCompactSpace G.M := G.sigmaCompact
-local instance splitSurfaceKappaSurfaceMeasurable : MeasurableSpace G.M := borel G.M
-local instance splitSurfaceKappaSurfaceBorel : BorelSpace G.M := ⟨rfl⟩
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.topology
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.charted
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.smooth
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.t2
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.sigmaCompact
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.inhabited
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.locallyPathConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.semilocallySimplyConnected
+attribute [local instance] DifferentialGeometry.CheegerGromovCompactness.PointedFlowData.borelSpace
+attribute [local instance] BorelSpace.of_borel
 
 variable (Phi : (G.M × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), I⟯ UniversalCover F.M)
   (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (y : G.M) (s : ℝ)

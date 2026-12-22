@@ -46,6 +46,7 @@ variable {H G : Type u}
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
+omit [IsTopologicalGroup H] [IsTopologicalGroup G] in
 /-- The kernel of a covering homomorphism has the discrete topology inherited from the fiber over the identity. -/
 private theorem kernel_discreteTopology_of_covering
     (p : H →ₜ* G) (hp : IsCoveringMap (p : H → G)) :
@@ -56,7 +57,7 @@ private theorem kernel_discreteTopology_of_covering
       intro x
       simp [MonoidHom.mem_ker])
   -- Local instance justification (proof-local temporary data): transport discreteness across the explicit fiber-kernel homeomorphism.
-  letI : DiscreteTopology ((p : H → G) ⁻¹' ({1} : Set G)) :=
+  let : DiscreteTopology ((p : H → G) ⁻¹' ({1} : Set G)) :=
     (hp 1).discreteTopology_fiber
   exact e.symm.discreteTopology
 
@@ -74,6 +75,7 @@ private theorem conjugation_to_discrete_normal_subgroup_constant
   intro g
   simpa [c] using TotallyDisconnectedSpace.eq_of_continuous c hc g 1
 
+omit [IsTopologicalGroup H] [IsTopologicalGroup G] in
 /-- A covering-space automorphism preserves the base projection pointwise. -/
 private theorem covering_space_aut_comm
     (p : H →ₜ* G) (α : Aut (Over.mk (TopCat.ofHom p.toContinuousMap))) (x : H) :
@@ -117,6 +119,7 @@ theorem discreteNormalSubgroup_le_center
 -- Left translation by a kernel element lies over the covering homomorphism `p`.
 -- Proof sketch: if `k ∈ ker p`, then `p (k * h) = p k * p h = p h`, so left translation by `k`
 -- commutes with the map `p`.
+omit [IsTopologicalGroup G] in
 private theorem kernelLeftTranslation_over
     (p : H →ₜ* G) (k : p.ker) :
     TopCat.ofHom (Homeomorph.mulLeft (k : H)) ≫ TopCat.ofHom p.toContinuousMap =
@@ -127,7 +130,7 @@ private theorem kernelLeftTranslation_over
   simp [Homeomorph.coe_mulLeft, hk, map_mul]
 
 /-- Left translation by a kernel element defines a covering-space automorphism of `p`. -/
-@[expose] def kernelLeftTranslationAut
+def kernelLeftTranslationAut
     (p : H →ₜ* G) (k : p.ker) :
     Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) :=
   Aut.of <| Over.isoMk
@@ -184,7 +187,7 @@ theorem kernelLeftTranslationAut_mul
 
 /-- The canonical homomorphism from `ker p` to covering-space automorphisms is given by left
 translation. -/
-@[expose] def kernelLeftTranslationAutHom
+def kernelLeftTranslationAutHom
     (p : H →ₜ* G) :
     p.ker →* Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) where
   toFun := kernelLeftTranslationAut p
@@ -195,6 +198,7 @@ section ConnectedTotalSpace
 
 variable [ConnectedSpace H]
 
+omit [ConnectedSpace H] [IsTopologicalGroup H] [IsTopologicalGroup G] in
 /-- The image of the identity under a covering-space automorphism lies in the kernel. -/
 private theorem autInvFun_mem_kernel
     (p : H →ₜ* G) (α : Aut (Over.mk (TopCat.ofHom p.toContinuousMap))) :
@@ -209,6 +213,7 @@ private def autInvFun
     Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) → p.ker :=
   fun α ↦ ⟨α.asIso.hom.left.hom (1 : H), autInvFun_mem_kernel p α⟩
 
+omit [ConnectedSpace H] in
 /-- Evaluation at the identity is a left inverse to left translation. -/
 private theorem autInvFun_leftInverse
     (p : H →ₜ* G) :
@@ -224,7 +229,7 @@ private theorem autInvFun_rightInverse
     (p : H →ₜ* G) (hp : IsCoveringMap (p : H → G)) :
     Function.RightInverse (autInvFun p) (kernelLeftTranslationAutHom p) := by
   -- Local instance justification (proof-local temporary data): establish continuity of the evaluation ratio in the inverse proof.
-  letI : DiscreteTopology p.ker := kernel_discreteTopology_of_covering p hp
+  let : DiscreteTopology p.ker := kernel_discreteTopology_of_covering p hp
   intro α
   let f : H → H := α.asIso.hom.left.hom
   have hf : Continuous f := α.asIso.hom.left.hom.continuous
@@ -281,7 +286,7 @@ theorem kernelLeftTranslationAutHom_bijective
 
 /-- Under a covering homomorphism with connected total group, left translation identifies
 the kernel with the automorphism group in the over-category. -/
-@[expose] noncomputable def kernelMulEquivCoveringSpaceAut
+noncomputable def kernelMulEquivCoveringSpaceAut
     (p : H →ₜ* G) (hp : IsCoveringMap (p : H → G)) :
     p.ker ≃* Aut (Over.mk (TopCat.ofHom p.toContinuousMap)) :=
   MulEquiv.ofBijective

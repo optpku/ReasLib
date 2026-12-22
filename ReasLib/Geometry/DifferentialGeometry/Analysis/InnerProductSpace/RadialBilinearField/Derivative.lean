@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Riemannian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem hasFDerivAt_norm_of_ne {x : E} (hx : x ≠ 0) :
+protected theorem Internal.hasFDerivAt_norm_of_ne {x : E} (hx : x ≠ 0) :
     HasFDerivAt (fun y : E => ‖y‖) (‖x‖⁻¹ • innerSL ℝ x) x := by
   have hn : ‖x‖ ≠ 0 := norm_ne_zero_iff.mpr hx
   have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt (pow_ne_zero 2 hn)
@@ -33,7 +33,7 @@ private theorem hasFDerivAt_norm_of_ne {x : E} (hx : x ≠ 0) :
 theorem differentiableAt_radialBilinearField {a : ℝ → ℝ} {x : E}
     (ha : DifferentiableAt ℝ a ‖x‖) (hx : x ≠ 0) :
     DifferentiableAt ℝ (radialBilinearField a) x := by
-  have hn := (hasFDerivAt_norm_of_ne hx).differentiableAt
+  have hn := (Internal.hasFDerivAt_norm_of_ne hx).differentiableAt
   have he : DifferentiableAt ℝ (NormedSpace.normalize : E → E) x :=
     (hn.inv (norm_ne_zero_iff.mpr hx)).smul differentiableAt_id
   have hc : DifferentiableAt ℝ (fun y : E => (a ‖y‖ / ‖y‖) ^ 2) x := by
@@ -66,7 +66,7 @@ theorem fderiv_radialBilinearField_apply {a : ℝ → ℝ} {a' : ℝ} {x : E}
     have h := hsub.div
       ((hasDerivAt_id ‖x‖).pow 2) (pow_ne_zero 2 hn)
     convert h using 1 <;> first | rfl | (dsimp [dd]; field_simp)
-  have hnorm := hasFDerivAt_norm_of_ne hx
+  have hnorm := Internal.hasFDerivAt_norm_of_ne hx
   have hcNorm := hc.comp_hasFDerivAt x hnorm
   have hdNorm := hd.comp_hasFDerivAt x hnorm
   have hv : HasFDerivAt (fun y : E => ⟪y, v⟫_ℝ) (innerSL ℝ v) x := by

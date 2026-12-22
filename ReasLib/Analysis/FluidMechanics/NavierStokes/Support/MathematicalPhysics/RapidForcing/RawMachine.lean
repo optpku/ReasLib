@@ -14,7 +14,7 @@ open Encodable
 open scoped BigOperators
 namespace RapidForcing
 open EffectiveArithmetic
-@[fun_prop] lemma computable_fin_val {n : ℕ} : Computable (fun i : Fin n => i.val) := Primrec.fin_val.to_comp
+attribute [fun_prop] Computable.fin_val
 @[fun_prop] lemma compPred_nat_lt : CompPred (fun p : ℕ × ℕ => p.1 < p.2) := Primrec.nat_lt.decide.to_comp
 @[fun_prop] lemma compPred_nat_le : CompPred (fun p : ℕ × ℕ => p.1 ≤ p.2) := Primrec.nat_le.decide.to_comp
 

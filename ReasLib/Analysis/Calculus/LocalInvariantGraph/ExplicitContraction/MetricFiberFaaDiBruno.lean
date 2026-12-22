@@ -15,6 +15,7 @@ public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionCore
 public import ReasLib.Analysis.Calculus.LocalInvariantGraph.ExplicitContraction.MetricTopSectionAnalyticBasics
 public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import ReasLib.Analysis.Calculus.LocalInvariantGraph.FaaDiBruno
 public section
 noncomputable section
 open scoped NNReal Topology
@@ -44,49 +45,6 @@ center and fiber contributions. If the graph is differentiable at zero and
 `HasFDerivAt d.R (LocalCutoff.centerStable d.L) (0, 0)` holds, the center contribution
 vanishes at zero.
 -/
-
-/-- Among ordered finpartitions of `m`, the only one whose `length` equals `m` is the
-atomic partition, whose parts are all singletons. -/
-private theorem orderedFinpartition_length_eq_iff_atomic
-    {m : ℕ} (c : OrderedFinpartition m) :
-    c.length = m ↔ c = OrderedFinpartition.atomic m := by
-  constructor
-  · intro hlen
-    -- With `length = m`, the `m` part sizes (each `≥ 1`) sum to `m`, hence all equal `1`.
-    have hsum : ∑ j, c.partSize j = m := by
-      have h : ∑ (j : Fin c.length), ∑ _r : Fin (c.partSize j), (1 : ℕ) = ∑ _i : Fin m, (1 : ℕ) :=
-        c.sum_sigma_eq_sum (fun _ => (1 : ℕ))
-      simpa using h
-    have hall : ∀ j, c.partSize j = 1 := by
-      intro j
-      have hle : ∀ k, 1 ≤ c.partSize k := fun k => c.partSize_pos k
-      by_contra hne
-      have hlt : 1 < c.partSize j := lt_of_le_of_ne (hle j) (Ne.symm hne)
-      have hcard : (Finset.univ : Finset (Fin c.length)).card = m := by simp [hlen]
-      have hgt : ∑ k, c.partSize k > ∑ _k : Fin c.length, (1 : ℕ) := by
-        refine Finset.sum_lt_sum (fun k _ => hle k) ⟨j, Finset.mem_univ j, hlt⟩
-      simp only [Finset.sum_const, hcard, smul_eq_mul, mul_one] at hgt
-      omega
-    -- Destructure `c` and substitute the length equality, so the ambient `Fin m` and the
-    -- part-index type `Fin length` become the same `Fin m`; then the greatest-element self-map
-    -- `j ↦ emb j 0` of `Fin m` is strictly monotone, hence the identity.
-    rcases c with ⟨length, partSize, hpos, emb, hmono, hpmono, hdisj, hcov⟩
-    dsimp only at hlen hall
-    subst length
-    obtain rfl : partSize = fun _ ↦ 1 := funext hall
-    have hg : StrictMono (fun j : Fin m => emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) := hpmono
-    have hid : ∀ j : Fin m, emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ = j := by
-      have hfun : (fun j : Fin m => emb j ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩) = id :=
-        le_antisymm hg.le_id hg.id_le
-      intro j; exact congrFun hfun j
-    -- Every `emb j : Fin 1 → Fin m` is determined by its value at `0`, which equals `j`.
-    have hemb : ∀ (j : Fin m) (r : Fin 1), emb j r = j := by
-      intro j r
-      have hr : r = ⟨1 - 1, Nat.sub_one_lt_of_lt (hpos j)⟩ := Subsingleton.elim _ _
-      rw [hr]; exact hid j
-    simpa [OrderedFinpartition.ext_iff, OrderedFinpartition.atomic, funext_iff,
-      Fin.forall_fin_one] using hemb
-  · intro h; subst h; simp [OrderedFinpartition.atomic]
 
 /-- If `m ≤ d.nu` and the graph is `C^m`, the order-`m` derivative of the fiber
 remainder is the outer order-`m` derivative applied to the repeated graph-curve
@@ -144,7 +102,7 @@ theorem iteratedDeriv_fiber_remainder_atomic_split_of_contDiff
   apply Finset.sum_congr _ (fun _ _ => rfl)
   ext c
   simp only [Finset.mem_erase, Finset.mem_filter, Finset.mem_univ, and_true, true_and,
-    ne_eq, orderedFinpartition_length_eq_iff_atomic]
+    ne_eq, GraphIterateBounds.orderedPartition_length_eq_iff_atomic]
 
 /-- If `m + 1 ≤ d.nu` and the graph is `C^(m+1)`, the order-`m` derivative of the
 fiber remainder at `u` splits into the all-singleton summand and the sum over

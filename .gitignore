@@ -2,6 +2,8 @@
 /docs/*
 !/docs/LibraryInventory.md
 !/docs/ImportMoves.tsv
+!/docs/CanonicalDeclarations.tsv
+!/docs/DeclarationArguments.tsv
 !/docs/DeclarationOrigins.tsv
 !/docs/ModuleConsolidation.md
 !/docs/ModuleConsolidation.tsv

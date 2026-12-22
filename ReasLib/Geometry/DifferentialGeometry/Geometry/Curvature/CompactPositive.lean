@@ -287,7 +287,7 @@ end MetricOrthonormalTwoFrameOn
 omit [I.Boundaryless] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 theorem exists_positive_curvature_lowerBound_on_compact
     {g : SmoothRiemannianMetric I M}
-    (hsec : hasPositiveSectionalCurvature (I := I) g)
+    (hsec : HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     {K : Set M} (hKcompact : IsCompact K) (hKne : K.Nonempty) :
     ∃ κ : ℝ, 0 < κ ∧
@@ -324,7 +324,7 @@ theorem compact_curvature_margin
     [ConnectedSpace M] [T2Space (TangentBundle I M)]
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsec : hasPositiveSectionalCurvature (I := I) g)
+    (hsec : HasPositiveSectionalCurvature (I := I) g)
     (hdim : 2 ≤ Module.finrank ℝ E)
     (C : Set M) (hCcompact : IsCompact C) (hCne : C.Nonempty) :
     letI : IsManifold I 1 M :=

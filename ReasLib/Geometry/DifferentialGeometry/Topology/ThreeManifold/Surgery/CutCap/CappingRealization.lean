@@ -155,18 +155,9 @@ theorem SphericalCutCapTransition.retainedCore_iff {P Q D N : OrientedThreeStage
 
 set_option autoImplicit false
 
-local instance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
+attribute [local instance] DifferentialGeometry.Topology.closedCellThreeChartedSpace
 
-local instance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ClosedCell 3) :=
-  DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-private theorem sphereToClosedCell_norm
-    (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
-    ‖(DifferentialGeometry.Topology.sphereToClosedCell z).1‖ = 1 := by
-  have h : dist z.1 (0 : EuclideanSpace ℝ (Fin 3)) = 1 := z.2
-  rw [dist_eq_norm, sub_zero] at h
-  exact h
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private theorem closedCell_mem_closure_ballInterior (z : DifferentialGeometry.Topology.ClosedCell 3) :
     z ∈ closure {w : DifferentialGeometry.Topology.ClosedCell 3 | ‖w.1‖ < 1} := by
@@ -307,7 +298,7 @@ theorem SmoothCutCapCompletion.retained_complement_of_sphericalCapping
         exact (K.cap_embedding b).isEmbedding.injective (hb.trans hy'')
       have hnorm : ‖w.1‖ = 1 := by
         rw [← hw']
-        exact sphereToClosedCell_norm w'
+        exact norm_eq_of_mem_sphere w'
       exact absurd hnorm (by linarith)
     have hcl := closure_mono hsubc himg
     rw [closure_compl] at hcl

@@ -1066,7 +1066,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobo
       rw [hBh_def, zero_add, congrFun hfT_def (n / 2 + 1)]
       exact hd
   have hX : ‖operatorFieldApply (I := I) (M := M) g₀ 2 2 Φp T₀‖ ≤ ‖Φp‖ * Bm :=
-    operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀ 2 2
+    operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
       Φp T₀ Bm hBm_nn hBm_pt
   have hΦcore := (hc22 p C₀).1
   rw [← hΦp_def] at hΦcore
@@ -1308,11 +1308,6 @@ lemma DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (g₀ : SmoothRiemanni
       slotExtend (I := I) (M := M) g₀ r s Φ from iteratedCovGrad_zero _ _ _ _] at h
     rw [show iteratedCovGrad (I := I) g₀ r s 0 Φ = Φ from iteratedCovGrad_zero _ _ _ _] at h
     exact h
-
-private lemma two_mul_add_one_natCast (p : ℕ) :
-    (((2 * p + 1 : ℕ) : ℝ) + 1) = ((2 * p + 2 : ℕ) : ℝ) := by
-  push_cast
-  ring
 
 lemma exists_connLapIterate_operatorFieldApplication_sobolevHs_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -2107,7 +2102,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
             εa * CJ (b + 2)) * (1 + f₂) := by ring
   have hXb : ‖Xp‖ ≤ Bm * εa * u₂ + Bm * (KE1 p * (1 + f₂)) := by
     have hX : ‖Xp‖ ≤ ‖Φp‖ * Bm :=
-      operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀ 2 2
+      operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
         Φp T₀ Bm hBm_nn hBm_pt
     have hΦcore := (hc22 p C₀).1
     have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p) C₀‖ ≤
@@ -2161,7 +2156,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     have hp1 : ‖operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 1)
         (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀‖ ≤
         Bm * εa * u₃ + Bm * (KE2 p * (1 + f₂)) := by
-      have hX := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀
+      have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
         2 (2 + 1) (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀ Bm hBm_nn hBm_pt
       have hΦcore := (hc22 p C₀).2
       have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p + 1) C₀‖ ≤
@@ -2225,7 +2220,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
           covGrad (I := I) (M := M) g₀ 0 2 T₀ from
             (covGrad_eq_iteratedCovGrad_one (I := I) (M := M) g₀ 0 2 T₀).symm] at hd
         exact hd
-      have hX := operatorFieldApply_l2_le_of_pointwise_fiberNormSq_bound_right (I := I) (M := M) g₀
+      have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
         (2 + 1) (2 + 1) (slotExtend (I := I) (M := M) g₀ 2 2 Φp)
         (covGrad (I := I) (M := M) g₀ 0 2 T₀) (CDS0 1 * fT (1 + (n / 2 + 1)))
         (mul_nonneg (hCDS0_nn 1) (hfT_nn _)) hdsup

@@ -409,9 +409,7 @@ theorem gradientWithin_lower_quadratic_model
         segment_corrected_within_remainder_deriv_abs_le
           hQ₂_convex hφ_hasGradientWithinAt hφ_gradient_lipschitz huBase hu ht_mem)
       (by
-        simpa [mul_assoc] using
-          (show IntervalIntegrable (fun t : ℝ ↦ t) MeasureTheory.volume 0 1 from
-            intervalIntegrable_id).const_mul ((L₂φ : ℝ) * ‖u - uBase‖ ^ (2 : ℕ)))
+        simp [mul_assoc])
   have hR0 : remainder 0 = 0 := by
     simp [remainder]
   have hR1 :

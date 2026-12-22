@@ -143,8 +143,7 @@ theorem diffStep_norm_le
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
+    rw [← (tangentMetricData (I := I) g₂ x).realizes_inner (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]
     exact ob.inner_eq_ite i j
@@ -463,8 +462,7 @@ theorem covStepDiff_norm_le
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
+    rw [← (tangentMetricData (I := I) g₂ x).realizes_inner (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]
     exact ob.inner_eq_ite i j
@@ -738,8 +736,7 @@ private theorem exists_g_onbasis (g : SmoothRiemannianMetric I M) (x : M) :
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]; exact ob.inner_eq_ite i j
   have hinv : MetricInverseInBasis (I := I) g x basis
@@ -765,7 +762,7 @@ noncomputable def Dtower (n : ℕ) (q : ℝ) (r : ℕ) (Racc : ℕ → ℝ) : �
   | (N + 1) => 1 + Racc N +
       (((r + N : ℕ) : ℝ) * Real.sqrt ((n : ℝ) ^ (r + N + 1)) * q) * Dtower n q r Racc N
 
-private theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ → ℝ}
+protected theorem Internal.Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc : ℕ → ℝ}
     (hR : ∀ m, 0 ≤ Racc m) (N : ℕ) : 0 ≤ Dtower n q r Racc N := by
   induction N with
   | zero => simp [Dtower]
@@ -776,7 +773,6 @@ private theorem Dtower_nonneg (n : ℕ) {q : ℝ} (hq : 0 ≤ q) (r : ℕ) {Racc
       have h3 : (0 : ℝ) ≤ (((r + N : ℕ) : ℝ) * Real.sqrt ((n : ℝ) ^ (r + N + 1)) * q) *
           Dtower n q r Racc N := mul_nonneg h2 ih
       simp only [Dtower]; linarith
-
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 theorem iterCovG1_le
@@ -864,7 +860,7 @@ theorem iterCovG1_le
       have hC2 : Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) c) ≤ cstep * (DN * SN) :=
         le_trans hboundC (mul_le_mul_of_nonneg_left ihN hcstep_nn)
       have hDN_nn : 0 ≤ DN := by
-        rw [hDNdef]; exact Dtower_nonneg (Module.finrank ℝ E) hqnn r hRnn N
+        rw [hDNdef]; exact Internal.Dtower_nonneg (Module.finrank ℝ E) hqnn r hRnn N
       have hSN_nn : 0 ≤ SN := by rw [hSNdef]; exact hSnn N
       have hRN_nn : 0 ≤ Racc N := hRnn N
       have hAterm_nn : 0 ≤ Real.sqrt (normSq0S (I := I) g₂ x (r + N + 1) a) := Real.sqrt_nonneg _
@@ -914,7 +910,6 @@ private theorem telescoping_covariant_derivative_difference_accumulation_one (g�
       = covStep (I := I) g₁ r (telescAccum (I := I) g₁ g₂ r T 0)
         + diffStep (I := I) g₁ g₂ r T := rfl
   rw [hunfold, show telescAccum (I := I) g₁ g₂ r T 0 = 0 from rfl, covariant_derivative_step_zero, zero_add]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem iterCovG1_two

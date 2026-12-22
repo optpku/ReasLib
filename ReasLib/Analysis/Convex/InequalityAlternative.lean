@@ -11,6 +11,7 @@ module
 public import ReasLib.Analysis.Convex.IntrinsicInterior.Euclidean
 public import ReasLib.Analysis.Convex.ProperFunctionOn
 public import ReasLib.LinearAlgebra.AffineMap
+import Mathlib.Data.EReal.BigOperators
 import ReasLib.Analysis.Convex.AffineFunction
 import ReasLib.Analysis.Convex.EpigraphInterior
 import ReasLib.Analysis.Convex.FunctionOnOperations
@@ -244,7 +245,7 @@ theorem weightedSum_nonneg_of_toReal_on {n m : ℕ}
     calc
       (((∑ i : Fin m, l i * (f i x).toReal) : ℝ) : EReal)
           = ∑ i : Fin m, (((l i * (f i x).toReal : ℝ) : EReal)) := by
-              exact ereal_coe_sum Finset.univ (fun i : Fin m => l i * (f i x).toReal)
+              exact EReal.coe_finsetSum Finset.univ (fun i : Fin m => l i * (f i x).toReal)
       _ = ∑ i : Fin m, ((l i : ℝ) : EReal) * f i x := by
             refine Finset.sum_congr rfl ?_
             intro i hi
@@ -345,8 +346,9 @@ theorem weightedSum_nonneg_on_of_on_relativeInterior {n m : ℕ}
                       exact hterm
         _ = (((∑ i : Fin m, l i * (f i (y : Fin n → ℝ)).toReal) : ℝ) : EReal) := by
               symm
-              exact ereal_coe_sum Finset.univ (fun i : Fin m => l i * (f i (y : Fin n → ℝ)).toReal)
-    constructor <;> simp [hEqCoe]
+              exact EReal.coe_finsetSum Finset.univ (fun i : Fin m => l i * (f i (y : Fin n → ℝ)).toReal)
+    rw [hEqCoe]
+    exact ⟨EReal.coe_ne_top _, EReal.coe_ne_bot _⟩
   have hriLower :
       ∀ y ∈ euclideanRelativeInterior n D,
         g (y : Fin n → ℝ) ≥ ((0 : ℝ) : EReal) := by
@@ -523,7 +525,7 @@ theorem not_mixedFeasible_of_weightedSum_certificate {X : Type*} {k l : ℕ}
     · exfalso
       have hfi0top : fStrict i0 x = (⊤ : EReal) := by simpa [eq_comm] using htop
       have : ¬ ((⊤ : EReal) < (0 : EReal)) := by simp
-      exact this (by simpa [hfi0top] using hfi0neg)
+      exact this (by simp [hfi0top] at hfi0neg)
     · rcases hcoe with ⟨r, hr⟩
       have hrneg : r < 0 := by
         have : ((r : ℝ) : EReal) < (0 : EReal) := by simpa [hr] using hfi0neg
@@ -1118,7 +1120,7 @@ theorem strictCertificate_of_affineSupport
         _ = (((∑ j : Fin l, (mu0 * lamAffineSupport j) * fAffine j x : ℝ) : ℝ) : EReal) := by
               rw [hsum_real]
         _ = ∑ j : Fin l, (((mu0 * lamAffineSupport j) * fAffine j x : ℝ) : EReal) := by
-              exact ereal_coe_sum Finset.univ
+              exact EReal.coe_finsetSum Finset.univ
                 (fun j : Fin l => (mu0 * lamAffineSupport j) * fAffine j x)
         _ = ∑ j : Fin l, (((mu0 * lamAffineSupport j : ℝ) : EReal) * ((fAffine j x : ℝ) : EReal)) := by
               refine Finset.sum_congr rfl ?_

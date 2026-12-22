@@ -6,9 +6,7 @@ Source: https://github.com/qinz1yang/differential-geometry
 
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
 
-
 noncomputable section
-
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -36,32 +34,6 @@ omit [NeZero (Module.finrank ℝ E)] in
       ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ := by
   unfold iteratedCovGradSobolevNorm
   simp
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-private theorem toHs_norm_le_succ
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} (σ : ℕ)
-    (T' : SmoothCcTensor g r s) :
-    ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) σ T'‖ ≤
-      ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (σ + 1) T'‖ := by
-  rw [tensorPouSobolevHilbert_norm_eq, tensorPouSobolevHilbert_norm_eq]
-  refine ENNReal.toReal_mono ?_ (tensorPouSobolevHsNorm_le_succ (I := I) (M := M) g σ T')
-  exact (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g (σ + 1) T').ne
-
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem toHs_norm_mono_order
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {σ τ : ℕ} (hστ : σ ≤ τ)
-    (T' : SmoothCcTensor g r s) :
-    ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) σ T'‖ ≤
-      ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) τ T'‖ := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hστ
-  clear hστ
-  induction d with
-  | zero => simp
-  | succ d ih =>
-      refine le_trans ih ?_
-      rw [show σ + (d + 1) = (σ + d) + 1 from by ring]
-      exact toHs_norm_le_succ (I := I) (M := M) g (σ + d) T'
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in

@@ -254,7 +254,7 @@ theorem x_normalClosure_inf_z_normalClosure_eq_commutator :
       | .x => by change π x ∈ Subgroup.zpowers (π y); rw [hπx]; exact Subgroup.one_mem _
       | .y => Subgroup.mem_zpowers _) g
   have hcommX : commutator Group ≤ normalClosureX := by
-    letI : IsMulCommutative (Group ⧸ normalClosureX) := inferInstance
+    let : IsMulCommutative (Group ⧸ normalClosureX) := inferInstance
     intro g hg
     have hh : π g ∈ (commutator Group).map π := ⟨g, hg, rfl⟩
     have hr : π.range = ⊤ := MonoidHom.range_eq_top.mpr (QuotientGroup.mk'_surjective _)
@@ -408,20 +408,20 @@ theorem commutator_has_infinite_free_basis :
     intro h
     have hAb : Group.FG (Abelianization (FreeGroup ℤ)) :=
       Group.fg_of_surjective (f := Abelianization.of) (QuotientGroup.mk'_surjective _)
-    letI : AddGroup.FG (FreeAbelianGroup ℤ) := AddGroup.fg_iff_mul_fg.mpr hAb
-    letI : Module.Finite ℤ (FreeAbelianGroup ℤ) := Module.Finite.iff_addGroup_fg.mpr inferInstance
+    let : AddGroup.FG (FreeAbelianGroup ℤ) := AddGroup.fg_iff_mul_fg.mpr hAb
+    let : Module.Finite ℤ (FreeAbelianGroup ℤ) := Module.Finite.iff_addGroup_fg.mpr inferInstance
     exact (Module.Finite.finite_basis (FreeAbelianGroup.basis ℤ)).false
-  letI : IsFreeGroup normalClosureX := (IsFreeGroup.ofMulEquiv squareBasisEquiv)
+  let : IsFreeGroup normalClosureX := (IsFreeGroup.ofMulEquiv squareBasisEquiv)
   let K := (commutator Group).comap normalClosureX.subtype
   let e : K ≃* commutator Group :=
     Subgroup.subgroupOfEquivOfLe (x_normalClosure_inf_z_normalClosure_eq_commutator ▸
       (inf_le_left : normalClosureX ⊓ normalClosureZ ≤ normalClosureX))
-  letI : IsFreeGroup (commutator Group) := IsFreeGroup.ofMulEquiv e
+  let : IsFreeGroup (commutator Group) := IsFreeGroup.ofMulEquiv e
   let b := IsFreeGroup.basis (commutator Group)
   have hi : Infinite (IsFreeGroup.Generators (commutator Group)) := by
     apply not_finite_iff_infinite.mp
     intro h
-    letI : Group.FG (commutator Group) :=
+    let : Group.FG (commutator Group) :=
       Group.fg_of_surjective (f := b.repr.symm.toMonoidHom) b.repr.symm.surjective
     exact hnfg (Group.fg_of_surjective commutatorToFree_surjective)
   exact ⟨ULift.{u} _, inferInstance, ⟨b.reindex Equiv.ulift.symm⟩⟩

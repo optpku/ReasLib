@@ -39,7 +39,7 @@ theorem exists_isArcBetween_sdiff_subset_inside {K : Set Plane} (hK : IsJordanCu
       · exact hzpq (Or.inr (mem_singleton_iff.mpr
           (by rw [mem_singleton_iff.mp h, Homeomorph.symm_apply_apply])))
     have hin := hA.sdiff_subset hz'
-    rw [hfr, ← image_inside] at hin
+    rw [hfr, ← Schoenflies.image_inside_homeomorph] at hin
     obtain ⟨w, hw, hwz⟩ := hin
     rw [← hwz, Homeomorph.symm_apply_apply]
     exact hw
@@ -48,10 +48,10 @@ theorem isCutPair_of_isLoop {f : ℝ → Plane} (hf : IsLoop f) {q : ℝ} (hq0 :
     (hq1 : q < 1) :
     IsCutPair (f '' I) (f 0) (f q) (f '' Icc 0 q) (f '' Icc 0 0 ∪ f '' Icc q 1) := by
   have hqI : q ∈ I := ⟨hq0.le, hq1.le⟩
-  exact ⟨hf.middle_IsArcBetween zero_mem_I hqI hq1.ne hq0,
-    (hf.outside_IsArcBetween zero_mem_I hqI zero_ne_one hq1.ne hq0).reverse,
-    IsLoop.pieces_cover zero_mem_I hqI,
-    hf.pieces_meet_at_ends zero_mem_I hqI zero_ne_one hq1.ne hq0⟩
+  exact ⟨hf.middle_IsArcBetween unitInterval.zero_mem hqI hq1.ne hq0,
+    (hf.outside_IsArcBetween unitInterval.zero_mem hqI zero_ne_one hq1.ne hq0).reverse,
+    IsLoop.pieces_cover unitInterval.zero_mem hqI,
+    hf.pieces_meet_at_ends unitInterval.zero_mem hqI zero_ne_one hq1.ne hq0⟩
 
 theorem false_of_isCutPair_of_inside_subset {S J S₁ S₂ A₁ A₂ : Set Plane}
     {y₁ y₂ y₃ y₄ : Plane} (hS : IsJordanCurve S) (hJ : IsJordanCurve J)
@@ -61,7 +61,7 @@ theorem false_of_isCutPair_of_inside_subset {S J S₁ S₂ A₁ A₂ : Set Plane
   have h₁₂ : y₁ ≠ y₂ := by
     obtain ⟨f, -, hi, -, hf0, hf1⟩ := hcutS.fst
     intro h
-    exact zero_ne_one (hi zero_mem_I one_mem_I (hf0.trans (h.trans hf1.symm)))
+    exact zero_ne_one (hi unitInterval.zero_mem unitInterval.one_mem (hf0.trans (h.trans hf1.symm)))
   have h₃₄ : y₃ ≠ y₄ := by
     rintro rfl
     exact h₃.2 (hcutJ.inter_eq.subset ⟨h₃.1, h₄.1⟩)
@@ -231,7 +231,7 @@ theorem continuousOn_injOn_image_of_isLoop_of_strictMonoOn {γ τ : ℝ → Plan
       rw [invFunOn_isLoop_apply hγ ⟨ht.1, ht.2.lt_of_ne ht1⟩]
   have hlt1 : ∀ t ∈ Ico (0 : ℝ) 1, H t ∈ Ico (0 : ℝ) 1 := by
     intro t ht
-    have h := hHm (Ico_subset_Icc_self ht) one_mem_I ht.2
+    have h := hHm (Ico_subset_Icc_self ht) unitInterval.one_mem ht.2
     rw [hH1] at h
     exact ⟨(hmapsH (Ico_subset_Icc_self ht)).1, h⟩
   refine ⟨?_, ?_, ?_⟩
@@ -264,9 +264,11 @@ theorem exists_matching_of_isLoop_of_strictMono {γ τ : ℝ → Plane} (hγ : I
   have hγ1 : γ 1 = γ 0 := hγ.closes.symm
   have hτ1 : τ 1 = τ 0 := hτ.closes.symm
   have h0G : (0 : ℝ) ∈ G :=
-    ⟨zero_mem_I, by rw [mem_preimage, h0]; exact mem_image_of_mem τ zero_mem_I⟩
+    ⟨unitInterval.zero_mem,
+      by rw [mem_preimage, h0]; exact mem_image_of_mem τ unitInterval.zero_mem⟩
   have h1G : (1 : ℝ) ∈ G :=
-    ⟨one_mem_I, by rw [mem_preimage, hγ1, h0]; exact mem_image_of_mem τ zero_mem_I⟩
+    ⟨unitInterval.one_mem,
+      by rw [mem_preimage, hγ1, h0]; exact mem_image_of_mem τ unitInterval.zero_mem⟩
   have hkey : ∀ t ∈ G, t ≠ 1 → hh t ∈ Ico (0 : ℝ) 1 ∧ τ (hh t) = γ t := by
     intro t ht ht1
     simp only [hhh, ite_eq_right ht1]
@@ -303,9 +305,9 @@ theorem exists_matching_of_isLoop_of_strictMono {γ τ : ℝ → Plane} (hγ : I
     · rintro ⟨t, ht, rfl⟩
       rcases eq_or_ne t 1 with rfl | ht1
       · rw [hh1]
-        refine ⟨one_mem_I, ?_⟩
+        refine ⟨unitInterval.one_mem, ?_⟩
         rw [mem_preimage, hτ1, ← h0]
-        exact mem_image_of_mem γ zero_mem_I
+        exact mem_image_of_mem γ unitInterval.zero_mem
       · obtain ⟨e1, e2⟩ := hkey t ht ht1
         refine ⟨Ico_subset_Icc_self e1, ?_⟩
         rw [mem_preimage, e2]

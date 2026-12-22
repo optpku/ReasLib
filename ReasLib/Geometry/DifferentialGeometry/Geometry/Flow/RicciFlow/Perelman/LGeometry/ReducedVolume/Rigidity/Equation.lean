@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LG
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.ReducedMonotonicity
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Operator.Gradient.Regularity
 
-
 noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow.Perelman
@@ -68,28 +67,6 @@ private theorem lExpTrace_eq_laplacian_of_rm
   rw [hlc, lap_eq_hess_on g hU hA hyU] at hl
   rw [lExpTrace_eq_branch S hS T x Z tau hdom hnconj]
   exact congrArg (fun r => r + S.scalar (T - tau) y) hl.symm
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-private theorem rm_bound_of_mem_lMinDomain
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
-    (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
-      ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-        Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K)
-    {Z : E} {sigma : ℝ} (hmin : (Z, sigma) ∈ lMinDomain S T x) :
-    ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
-      Tensor0SBundle.normSq0S (S.base.metric t) z 4 (S.base.rm04 t z) ≤ K := by
-  have hdom := ((mem_lMinDomain S T x Z sigma).mp hmin).1
-  have hsigma := lMinDomain_pos S T x Z sigma hmin
-  apply hRm sigma hsigma
-  intro t ht
-  have ht0 : 0 ≤ T - t := sub_nonneg.mpr ht.2
-  have htS : T - t ≤ sigma := by linarith only [ht.1]
-  have hsqrt : Real.sqrt (T - t) ∈ Icc (0 : ℝ) (Real.sqrt sigma) :=
-    ⟨Real.sqrt_nonneg _, Real.sqrt_le_sqrt htS⟩
-  have h := lExpPosDom_regularity S T x Z hdom hsqrt
-  have heq : T - (Real.sqrt (T - t)) ^ 2 = t := by rw [Real.sq_sqrt ht0]; ring
-  simpa only [heq] using h
-
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 private theorem lK_quotient_eq_of_mem_lMinDomain
@@ -156,7 +133,7 @@ theorem redLength_laplacian_eq_of_redVolume_eq_one
         lK S T (lRegularizedCurve S T x Z) (Real.sqrt s) /
           (2 * s * Real.sqrt s) := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
+  obtain ⟨K, hK⟩ := Internal.rm_bound_of_mem_lMinDomain S T x hRm hmin
   have hssigma := hsigma
   have hmins := lMinDomain_down_of_rm S hS K T x Z hmin hs hssigma.le hK
   have hdom := ((mem_lMinDomain S T x Z s).mp hmins).1
@@ -211,7 +188,7 @@ theorem redLength_conjugateHeat_of_redVolume_eq_one
   have ht := (redLength_hasDeriv_of_rm S hS T hg x hRm hs hZ).deriv
   have hgrad := redLength_grad_ray_of_rm S hS T hg x hRm hs hZ
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
-  obtain ⟨K, hK⟩ := rm_bound_of_mem_lMinDomain S T x hRm hmin
+  obtain ⟨K, hK⟩ := Internal.rm_bound_of_mem_lMinDomain S T x hRm hmin
   have hmins := lMinDomain_down_of_rm S hS K T x Z hmin hs hsigma.le hK
   have henergy := lK_quotient_eq_of_mem_lMinDomain S hS T x hmins
   rw [ht, hlap, hgrad, henergy]

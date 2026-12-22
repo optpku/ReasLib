@@ -28,16 +28,16 @@ theorem integralRelativeHomologyMap_bijective_of_isOpenEmbedding_of_isClosed_ima
   let B : Set Y := range f
   let e : X ≃ₜ B := hf.isEmbedding.toHomeomorph
   let g : ContinuousMap X B := ⟨e, e.continuous⟩
-  have hg : MapsTo g Kᶜ (subspaceIntersection A B) := by
+  have hg : MapsTo g Kᶜ (Set.subspaceIntersection A B) := by
     intro x hx
     exact image_compl_subset hf.injective ⟨x, hx, rfl⟩
-  have hg' : MapsTo e.symm (subspaceIntersection A B) Kᶜ := by
+  have hg' : MapsTo e.symm (Set.subspaceIntersection A B) Kᶜ := by
     intro y hy hx
     apply hy
     refine ⟨e.symm y, hx, ?_⟩
     exact congrArg Subtype.val (e.apply_symm_apply y)
   have hgbij : Function.Bijective (integralRelativeHomologyMap n g hg) := by
-    let E := integralRelativeHomologyHomeomorphIso n e Kᶜ (subspaceIntersection A B) hg hg'
+    let E := integralRelativeHomologyHomeomorphIso n e Kᶜ (Set.subspaceIntersection A B) hg hg'
     exact ⟨(ModuleCat.mono_iff_injective E.hom).mp inferInstance,
       (ModuleCat.epi_iff_surjective E.hom).mp inferInstance⟩
   have hcover : A ∪ B = univ := by

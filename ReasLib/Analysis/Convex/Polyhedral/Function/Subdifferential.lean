@@ -57,10 +57,10 @@ private theorem ne_bot_of_finite_point {n : ℕ} {f : (Fin n → ℝ) → EReal}
     have hheight : a * r + b * v = μ := by
       dsimp [v]
       field_simp [hb.ne']
-      <;> ring
+     ; ring
     have hle := mem_epigraph_univ_iff.mp h
     change f (a • x + b • z) ≤ ((a * r + b * v : ℝ) : EReal) at hle
-    simpa only [Set.mem_setOf_eq, hheight] using hle
+    simpa only [Set.mem_ofPred_eq, hheight] using hle
   have hclosure := closure_minimal hsegment (hlsc μ)
   have hbound : f x ≤ (μ : EReal) :=
     hclosure (segment_subset_closure_openSegment (left_mem_segment ℝ x z))

@@ -340,7 +340,7 @@ omit [NeZero d] in
 private theorem map_single {S : Type u} [CommRing S] (f : R →+* S) (i : Fin d) :
     (fun k ↦ f ((Pi.single i 1 : Fin d → R) k)) = (Pi.single i 1 : Fin d → S) := by
   funext k
-  by_cases h : i = k <;> simp [Pi.single_apply, h]
+  by_cases h : i = k <;> simp [h]
 
 private theorem mulOfStructureConst_map {S : Type u} [CommRing S] (f : R →+* S)
     (m : FreeDimAlgebra R d) (x y : Fin d → R) :

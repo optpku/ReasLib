@@ -750,7 +750,7 @@ edge lists agree, and it is why no matching lemma, and hence no general position
 theorem isPreHexCrosscut (h : IsK33Config G x y e) (hd : IsDrawing G drawing)
     (hpoly : ∀ f ∈ E(G), IsPolygonal (edgeArc drawing f)) (s : Fin 3) :
     IsPreHexCrosscut drawing e s := by
-  have hpq : x s ≠ y (s + 1) := h.x_ne_y s (s + 1)
+  have hpq : x s ≠ y (s + 1) := h.ne s (s + 1)
   have hA1 := h.arcA_isArcBetween hd s
   have hA2 := h.arcB_isArcBetween hd s
   have hCh := hd.edge_isArcBetween (h.isLink s (s + 1))

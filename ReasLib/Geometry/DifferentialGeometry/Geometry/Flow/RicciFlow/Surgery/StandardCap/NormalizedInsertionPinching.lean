@@ -24,7 +24,7 @@ private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
 private abbrev S2 := Metric.sphere (0 : E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 private local instance : NeZero (Module.finrank ℝ EC) := ⟨by simp⟩
 private abbrev cyl := roundCylinderMetric (E := E3) (n := 2)
@@ -79,13 +79,6 @@ private theorem controlled_HamiltonIvey (d : normalizedDatum g x₀ δ k)
   rw [hR, hν, ← mul_div_assoc]
   exact (mem_fixedHamiltonIveyRegion_scale_iff d.scalar_pos a _ _).mpr hin
 end Incoming
-
-private theorem old_subset {A B : ℝ} (hAB : 2 * A < B) :
-    insertionCylinder A B ≤ openCylinder B := by
-  intro q hq
-  change -2 * A < q.2 ∧ q.2 < B at hq
-  change -B < q.2 ∧ q.2 < B
-  exact ⟨by linarith [hq.1], hq.2⟩
 
 private theorem outer_point {A B : ℝ} (hA : 0 < A) (hAB : 2 * A < B)
     (x : insertionBall B) (hx : conformalRadius (-A) < ‖(x : E3)‖) :
@@ -154,10 +147,10 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
       d.controlledMetric_error_lt).trans
       ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hδ.le).mpr (by linarith))
   have hmono (q : insertionCylinder A δ⁻¹) (hq : -A < q.val.2) :
-      metricScalarAt d.controlledMetric (Opens.inclusion (old_subset hAB) q) ≤
+      metricScalarAt d.controlledMetric (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q) ≤
           metricScalarAt normOut (insertionMap hA hAB q) ∧
-        2 * leastCurvatureOperatorEigenvalueAt d.controlledMetric (Opens.inclusion (old_subset hAB) q)
-            (metricAlgebraicCurvatureTensorAt d.controlledMetric (Opens.inclusion (old_subset hAB) q)) ≤
+        2 * leastCurvatureOperatorEigenvalueAt d.controlledMetric (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q)
+            (metricAlgebraicCurvatureTensorAt d.controlledMetric (Opens.inclusion (PDE.RicciFlow.StandardCap.insertionCylinder_le_openCylinder hAB) q)) ≤
           2 * leastCurvatureOperatorEigenvalueAt normOut (insertionMap hA hAB q)
             (metricAlgebraicCurvatureTensorAt normOut (insertionMap hA hAB q)) := by
     by_cases hz : q.val.2 ≤ 0

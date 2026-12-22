@@ -39,6 +39,6 @@ noncomputable def mapRestrictScalarsFun (φ : R →+* S)
     M.symmetricPower n → N.symmetricPower n :=
   @SymmetricPower.restrictScalarsMap R S _ _ φ.toAlgebra M _ _ N _ _
     (Module.compHom N φ) (@IsScalarTower.of_compHom R S N _ _ φ.toAlgebra _)
-    (SymmetricPower.UFin n) f.hom
+    (Fin.Lift n) f.hom
 
 end ModuleCat.symmetricPower

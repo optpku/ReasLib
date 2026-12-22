@@ -17,7 +17,6 @@ noncomputable section
 
 namespace DifferentialGeometry.PDE.RicciFlow
 
-
 open Bundle
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
@@ -881,35 +880,6 @@ def ofBarrier
   parabolic := hparabolic
   null := hnull
 
-def ofSymmNull
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
-    {T delta : Real}
-    (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (X : TimeDependentVectorField (I := I) (M := M))
-    (N : TwoTensorReaction (I := I) (M := M))
-    (hbar : TensorBarrierRegularityOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X N T)
-    (hparabolic :
-      TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-        X N
-        (fun t x => pinchNab2ModelSec (I := I) S delta t x)
-        (fun t x => pinchNablaModel (I := I) S delta t x) T)
-    (hdep :
-      TensorReactionSymmInputOn (I := I) (M := M)
-        (fun t : Real => S.base.metric t) N (Set.Icc 0 T))
-    (hnull :
-      TensorNullEigenvectorConditionSymm (I := I) (M := M)
-        (fun t : Real => S.base.metric t) N (Set.Icc 0 T)) :
-    RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta :=
-  ofBarrier (I := I) (M := M) hS hTsub X N hbar hparabolic
-    (null_of_symm (I := I) (M := M) hdep hnull)
-
 def ofShiftN
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
@@ -931,39 +901,8 @@ def ofShiftN
         (fun t x => pinchNab2ModelSec (I := I) S delta t x)
         (fun t x => pinchNablaModel (I := I) S delta t x) T) :
     RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta :=
-  ofSymmNull (I := I) (M := M) hS hTsub X
+  ofBarrier (I := I) (M := M) hS hTsub X
     (shiftNRaw (I := I) (M := M) delta) hbar hparabolic
-    (shiftNRaw_symmInputOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (Set.Icc 0 T) delta)
-    (shiftNRaw_null_symm (I := I) (M := M)
-      (G := fun t : Real => S.base.metric t) (U := Set.Icc 0 T)
-      hdelta13 hdim)
-
-def ofShiftNLt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
-    {T delta : Real}
-    (hdelta13 : delta < (1 : Real) / 3)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (X : TimeDependentVectorField (I := I) (M := M))
-    (hbar : TensorBarrierRegularityOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X (shiftNRaw (I := I) (M := M) delta) T)
-    (hparabolic :
-      TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-        X (shiftNRaw (I := I) (M := M) delta)
-        (fun t x => pinchNab2ModelSec (I := I) S delta t x)
-        (fun t x => pinchNablaModel (I := I) S delta t x) T) :
-    RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta :=
-  ofSymmNull (I := I) (M := M) hS hTsub X
-    (shiftNRaw (I := I) (M := M) delta) hbar hparabolic
-    (shiftNRaw_symmInputOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (Set.Icc 0 T) delta)
     (shiftNRaw_null_symm_of_lt (I := I) (M := M)
       (G := fun t : Real => S.base.metric t) (U := Set.Icc 0 T)
       hdelta13 hdim)
@@ -1070,7 +1009,7 @@ theorem ricci_nonneg_weak_maximum_principle_of_hypotheses
     (hnull : TensorNullEigenvectorCondition (I := I) (M := M) G N (Set.Icc 0 T))
     (hinit : TwoTensorFamilyNonnegativeAtTime (I := I) (M := M) Ric 0) :
     TwoTensorFamilyNonnegativeOn (I := I) (M := M) Ric (Set.Icc 0 T) := by
-  exact hamilton_tensor_weak_maximum_principle (I := I) (M := M) (G := G) (S := Ric)
+  exact tensor_weak_maximum_principle_of_barrier_limit (I := I) (M := M) (G := G) (S := Ric)
     (X := X) (N := N) (nabla2S := nabla2Ric) (nablaS := nablaRic)
     hreg hparabolic hnull hinit
 
@@ -1134,7 +1073,7 @@ theorem ricci_pinch_weak_maximum_principle_of_hypotheses
       (pinchTensor (I := I) (M := M) G Ric scalar delta) 0) :
     TwoTensorFamilyNonnegativeOn (I := I) (M := M)
       (pinchTensor (I := I) (M := M) G Ric scalar delta) (Set.Icc 0 T) := by
-  exact hamilton_tensor_weak_maximum_principle (I := I) (M := M) (G := G)
+  exact tensor_weak_maximum_principle_of_barrier_limit (I := I) (M := M) (G := G)
     (S := pinchTensor (I := I) (M := M) G Ric scalar delta)
     (X := X) (N := N) (nabla2S := nabla2S) (nablaS := nablaS)
     hreg hparabolic hnull hinit
@@ -1234,8 +1173,6 @@ theorem pinch_solution_closed
     hdelta13 hdim hTsub hTreg).preserve
       (I := I) (M := M) hT hinit
 
-alias pinch_solution_closed_nonneg := _root_.DifferentialGeometry.PDE.RicciFlow.pinch_solution_closed
-
 theorem ricci_nonnegative_of_closed_solution
     [I.Boundaryless] [T2Space M]
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -1261,7 +1198,7 @@ theorem ricci_nonnegative_of_closed_solution
   have hpinch : PinchPres (I := I) (M := M)
       (fun t : Real => S.base.metric t)
       (twoTensorSecToFamily (I := I) (M := M) S.ricci) S.scalar T 0 :=
-    pinch_solution_closed_nonneg (I := I) (M := M) hS hT
+    pinch_solution_closed (I := I) (M := M) hS hT
       (by norm_num) hdim hTsub hTreg hinit0
   intro t ht x v
   exact (by

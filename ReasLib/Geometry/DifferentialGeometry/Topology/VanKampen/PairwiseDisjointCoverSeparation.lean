@@ -31,22 +31,11 @@ private theorem simplyConnectedSpace_subtype_preimage_iff {X : Type u} [Topologi
     SimplyConnectedSpace {x : ↥B // x.1 ∈ A} ↔ SimplyConnectedSpace ↥A :=
   (subtypePreimageHomeomorph hAB).toHomotopyEquiv.simplyConnectedSpace_iff
 
-private theorem pathConnectedSpace_of_homeomorph {A B : Type u} [TopologicalSpace A]
-    [TopologicalSpace B] (e : A ≃ₜ B) : PathConnectedSpace A ↔ PathConnectedSpace B := by
-  constructor
-  · intro h
-    have h3 := (pathConnectedSpace_iff_univ.mp h).image e.continuous
-    rw [Set.image_univ, e.surjective.range_eq] at h3
-    exact pathConnectedSpace_iff_univ.mpr h3
-  · intro h
-    have h3 := (pathConnectedSpace_iff_univ.mp h).image e.symm.continuous
-    rw [Set.image_univ, e.symm.surjective.range_eq] at h3
-    exact pathConnectedSpace_iff_univ.mpr h3
-
 private theorem pathConnectedSpace_subtype_preimage_iff {X : Type u} [TopologicalSpace X]
     {A B : Set X} (hAB : A ⊆ B) :
     PathConnectedSpace {x : ↥B // x.1 ∈ A} ↔ PathConnectedSpace ↥A :=
-  pathConnectedSpace_of_homeomorph (subtypePreimageHomeomorph hAB)
+  let e := subtypePreimageHomeomorph hAB
+  ⟨fun _ => e.pathConnectedSpace, fun _ => e.symm.pathConnectedSpace⟩
 
 private theorem isPathConnected_union_iUnion_fin {X : Type u} [TopologicalSpace X] :
     ∀ {n : ℕ} (U : Set X) (V : Fin n → Set X), IsPathConnected U →

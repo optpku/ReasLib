@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.Flux
 import ReasLib.Geometry.DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.RoughMap
 
@@ -66,10 +67,6 @@ structure HarmonicMapFlowMeasurability
     (fun z ↦ Q z (grad v z) (grad u z - grad v z))
       (spaceTimeVolume : Measure (ℝ × V))
 
-def harmonicMapFlowFlux (A : ℝ × V → G →L[ℝ] F) (grad : X → ℝ × V → G)
-    (u : X) (z : ℝ × V) : F :=
-  A z (grad u z)
-
 def harmonicMapFlowQuadraticSource (Q : ℝ × V → G →L[ℝ] G →L[ℝ] F)
     (grad : X → ℝ × V → G) (u : X) (z : ℝ × V) : F :=
   Q z (grad u z) (grad u z)
@@ -123,15 +120,10 @@ theorem existsUnique_harmonicMapFlow_fixedPoint {T eps K R eta : ℝ} {C : ℝ�
       (hmeas.principal u v) (hmeas.quad_left u v) (hmeas.quad_right u v)
       (M.grad_ball u hu) (M.grad_ball v hv) (M.grad_diff u v)
       (M.carleson_ball u hu) (M.carleson_ball v hv) (M.carleson_diff u v)
-    have hpEq :
-        (fun z ↦ harmonicMapFlowFlux A grad u z - harmonicMapFlowFlux A grad v z) =
-          (fun z ↦ A z (grad u z - grad v z)) := by
-      funext z
-      exact (map_sub (A z) (grad u z) (grad v z)).symm
     have hprincipal :
         ‖fluxPot (harmonicMapFlowFlux A grad u) - fluxPot (harmonicMapFlowFlux A grad v)‖ ≤
           4 * eps * ‖u - v‖ := by
-      rw [← H.flux_sub, hpEq]
+      rw [← H.flux_sub, harmonicMapFlowFlux_sub]
       exact (H.flux_norm hs.principalWt hs.principalCarleson).trans_eq (by ring)
     have hquadratic :
         ‖sourcePot (harmonicMapFlowQuadraticSource Q grad u) - sourcePot (harmonicMapFlowQuadraticSource Q grad v)‖ ≤

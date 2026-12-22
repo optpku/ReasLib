@@ -27,7 +27,7 @@ import Mathlib.Topology.Bornology.Basic
 import Mathlib.Topology.Sequences
 import Mathlib.Analysis.Normed.Lp.WithLp
 import Mathlib.Analysis.Normed.Lp.PiLp
-import Mathlib.Analysis.Convex.StdSimplex
+import ReasLib.Analysis.Convex.StandardSimplex
 import Mathlib.LinearAlgebra.Matrix.Stochastic
 
 import ReasLib.Probability.ReinforcementLearning.Data.Int.GCD
@@ -61,13 +61,13 @@ class StochasticVec (x : S → ℝ) : Prop where
 
 /-- A real vector is stochastic exactly when it belongs to the standard simplex. -/
 lemma stochasticVec_iff_mem_stdSimplex (x : S → ℝ) :
-    StochasticVec x ↔ x ∈ stdSimplex ℝ S :=
+    StochasticVec x ↔ x ∈ standardSimplex ℝ S :=
   ⟨fun h => ⟨h.nonneg, h.rowsum⟩, fun h => ⟨h.1, h.2⟩⟩
 
 /-- Each coordinate of a probability vector is at most one. -/
 lemma StochasticVec.le_one (x : S → ℝ) [StochasticVec x] (s : S) :
     x s ≤ 1 :=
-  stdSimplex.le_one ⟨x, (stochasticVec_iff_mem_stdSimplex x).mp inferInstance⟩ s
+  standardSimplex.le_one ⟨x, (stochasticVec_iff_mem_stdSimplex x).mp inferInstance⟩ s
 
 section simplex
 
@@ -80,10 +80,10 @@ instance instStochasticVecOfLpForallRealValL1SpaceMemSetSimplex (x : ↑(Simplex
 
 /-- The probability simplex is closed in the finite real ℓ¹ space. -/
 instance instIsClosedL1SpaceSimplex : IsClosed (Simplex S) := by
-  have h : Simplex S = WithLp.ofLp ⁻¹' stdSimplex ℝ S :=
+  have h : Simplex S = WithLp.ofLp ⁻¹' standardSimplex ℝ S :=
     Set.ext fun x => stochasticVec_iff_mem_stdSimplex x.ofLp
   rw [h]
-  exact (isClosed_stdSimplex ℝ S).preimage (PiLp.continuous_ofLp 1 _)
+  exact (isClosed_standardSimplex ℝ S).preimage (PiLp.continuous_ofLp 1 _)
 
 /-- The ℓ¹ probability simplex is complete with its inherited metric. -/
 theorem instCompleteSpaceElemL1SpaceSimplex : CompleteSpace (Simplex S) :=
@@ -112,7 +112,7 @@ lemma simplex_subset_closedBall :
 
 /-- The probability simplex is compact in the ℓ¹ topology. -/
 lemma simples_is_compact : IsCompact (Simplex S) := by
-  have h : Simplex S = WithLp.toLp 1 '' stdSimplex ℝ S := by
+  have h : Simplex S = WithLp.toLp 1 '' standardSimplex ℝ S := by
     ext x
     constructor
     · intro hx
@@ -120,7 +120,7 @@ lemma simples_is_compact : IsCompact (Simplex S) := by
     · rintro ⟨y, hy, rfl⟩
       exact (stochasticVec_iff_mem_stdSimplex y).mpr hy
   rw [h]
-  exact (isCompact_stdSimplex ℝ S).image (PiLp.continuous_toLp 1 _)
+  exact (isCompact_standardSimplex ℝ S).image (PiLp.continuous_toLp 1 _)
 
 end simplex
 
@@ -226,7 +226,7 @@ instance instClosedUnderAddReturn_times (P : Matrix S S ℝ) [RowStochastic P] (
   : ClosedUnderAdd (return_times P i) := by
   constructor
   intro a b ha hb
-  simp only [return_times, Set.mem_setOf_eq] at ha hb ⊢
+  simp only [return_times, Set.mem_ofPred_eq] at ha hb ⊢
   obtain ⟨ha1, ha2⟩ := ha
   obtain ⟨hb1, hb2⟩ := hb
   constructor

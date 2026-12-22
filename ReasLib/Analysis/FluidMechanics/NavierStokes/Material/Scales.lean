@@ -4,40 +4,15 @@ Source: https://github.com/openai/math
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/NavierStokes/Material/Scales.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Material.Model
-import ReasLib.Analysis.SpecificLimits.GeometricSeries
 import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.MathematicalPhysics.AlternatingFlow.Scales
 
 namespace OAI
 
+open OAI.AlternatingNS.Scales renaming s → scale, K → width, ε → epsilon
+
 namespace Alternating.Memory
 open scoped BigOperators
 open Finset
-
-def width (N n : ℕ) : ℕ := N + 2 * n + 2
-
-def scale (N n : ℕ) : ℕ := (N + 1) * 2 ^ ((n + 3) ^ 2)
-
-noncomputable def epsilon (b N n : ℕ) : ℝ := (b : ℝ)⁻¹ ^ scale N n
-
-theorem scale_succ (N n : ℕ) :
-    scale N (n + 1) = 2 ^ (2 * n + 7) * scale N n := by
-  unfold scale
-  have h : (n + 1 + 3) ^ 2 = (n + 3) ^ 2 + (2 * n + 7) := by ring
-  rw [h, pow_add]
-  ring
-
-theorem exponent_linear_lower (n : ℕ) :
-    8 * (n + 1) ≤ 2 ^ ((n + 3) ^ 2) :=
-  OAI.AlternatingNS.Scales.pow_lower n
-
-theorem scale_above_block (N n : ℕ) : 1 + 2 * width N n < scale N n := by
-  have h := Nat.mul_le_mul_left (N + 1) (exponent_linear_lower n)
-  dsimp [scale, width]
-  nlinarith
-
-theorem scale_pos (N n : ℕ) : 0 < scale N n := by
-  unfold scale
-  positivity
 
 theorem ratio_lower (n : ℕ) : 128 * (n + 1) ≤ 2 ^ (2 * n + 7) := by
   calc
@@ -46,59 +21,20 @@ theorem ratio_lower (n : ℕ) : 128 * (n + 1) ≤ 2 ^ (2 * n + 7) := by
     _ ≤ 2 ^ (2 * n + 7) := Nat.pow_le_pow_right (by decide) (by omega)
 
 theorem twice_scale_le_succ (N n : ℕ) : 2 * scale N n ≤ scale N (n + 1) := by
-  rw [scale_succ]
+  rw [AlternatingNS.Scales.s_succ]
   exact Nat.mul_le_mul_right _ (by have := ratio_lower n; omega)
-
-theorem scale_strictMono (N : ℕ) : StrictMono (scale N) := by
-  apply strictMono_nat_of_lt_succ
-  intro n
-  have := twice_scale_le_succ N n
-  have := scale_pos N n
-  omega
-
-theorem scale_succ_gap (N n : ℕ) :
-    scale N n + 1 + 2 * width N n < scale N (n + 1) := by
-  have := scale_above_block N n
-  have := twice_scale_le_succ N n
-  omega
 
 theorem old_block_gap (N : ℕ) {j n : ℕ} (h : j < n) :
     scale N j + 1 + 2 * width N j < scale N n :=
-  (scale_succ_gap N j).trans_le ((scale_strictMono N).monotone (by omega))
-
-theorem index_le_scale (N n : ℕ) : n ≤ scale N n := by
-  have := scale_above_block N n
-  dsimp [width] at this
-  omega
-
-theorem derivative_budget (N r n : ℕ) (h : r ≤ n) :
-    scale N n + (r + 1) * (scale N n + 1 + width N n) ≤ scale N (n + 1) := by
-  have hk : 1 + width N n ≤ scale N n := by
-    have := scale_above_block N n
-    omega
-  have hr : 2 * r + 3 ≤ 2 ^ (2 * n + 7) := by
-    have := ratio_lower n
-    omega
-  calc
-    _ ≤ scale N n + (r + 1) * (2 * scale N n) := by gcongr; omega
-    _ = (2 * r + 3) * scale N n := by ring
-    _ ≤ 2 ^ (2 * n + 7) * scale N n := Nat.mul_le_mul_right _ hr
-    _ = _ := (scale_succ N n).symm
-
-theorem epsilon_pos {b : ℕ} (hb : 0 < b) (N n : ℕ) : 0 < epsilon b N n := by
-  unfold epsilon
-  positivity
-
-theorem epsilon_nonneg {b : ℕ} (hb : 0 < b) (N n : ℕ) : 0 ≤ epsilon b N n :=
-  (epsilon_pos hb N n).le
+  (AlternatingNS.Scales.scale_gap N j).trans_le ((AlternatingNS.Scales.strictMono_s N).monotone (by omega))
 
 theorem epsilon_succ_le {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
     epsilon b N (n + 1) ≤ epsilon b N n * (b : ℝ)⁻¹ := by
   have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast (by omega : 1 ≤ b)
   have hbase : (b : ℝ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hb1
   have h := pow_le_pow_of_le_one (by positivity : 0 ≤ (b : ℝ)⁻¹) hbase
-    (Nat.succ_le_of_lt (scale_strictMono N (Nat.lt_succ_self n)))
-  simpa [epsilon, pow_succ] using h
+    (Nat.succ_le_of_lt (AlternatingNS.Scales.strictMono_s N (Nat.lt_succ_self n)))
+  simpa only [AlternatingNS.Scales.ε_eq_inv_pow, pow_succ] using h
 
 theorem epsilon_succ_half {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
     2 * epsilon b N (n + 1) ≤ epsilon b N n := by
@@ -106,15 +42,7 @@ theorem epsilon_succ_half {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
   have hinv : (b : ℝ)⁻¹ ≤ 1 / 2 := by
     simpa using (inv_anti₀ (by norm_num : (0 : ℝ) < 2) hb')
   have h := (epsilon_succ_le hb N n).trans
-    (mul_le_mul_of_nonneg_left hinv (epsilon_nonneg (by omega) N n))
-  linarith
-
-theorem epsilon_strictAnti {b : ℕ} (hb : 2 ≤ b) (N : ℕ) :
-    StrictAnti (epsilon b N) := by
-  apply strictAnti_nat_of_succ_lt
-  intro n
-  have := epsilon_succ_half hb N n
-  have := epsilon_pos (by omega : 0 < b) N (n + 1)
+    (mul_le_mul_of_nonneg_left hinv (AlternatingNS.Scales.ε_nonneg b N n (by omega)))
   linarith
 
 theorem epsilon_sum_range {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
@@ -129,81 +57,21 @@ theorem epsilon_sum_range {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
 theorem epsilon_sum_range_le {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
     ∑ j ∈ range n, epsilon b N j ≤ 2 * epsilon b N 0 := by
   have := epsilon_sum_range hb N n
-  have := epsilon_pos (by omega : 0 < b) N n
-  linarith
-
-theorem epsilon_summable {b : ℕ} (hb : 2 ≤ b) (N : ℕ) :
-    Summable (epsilon b N) :=
-  summable_of_sum_range_le (fun n => epsilon_nonneg (by omega) N n)
-    (epsilon_sum_range_le hb N)
-
-theorem epsilon_tsum_le {b : ℕ} (hb : 2 ≤ b) (N : ℕ) :
-    ∑' n, epsilon b N n ≤ 2 * epsilon b N 0 :=
-  (epsilon_summable hb N).tsum_le_of_sum_range_le (epsilon_sum_range_le hb N)
-
-theorem initial_epsilon_small {b : ℕ} (hb : 4 ≤ b) (N : ℕ) :
-    2 * epsilon b N 0 < 1 / 4 := by
-  have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast (by omega : 1 ≤ b)
-  have hb4 : (4 : ℝ) ≤ b := by exact_mod_cast hb
-  have hs : 2 ≤ scale N 0 := by have := scale_above_block N 0; dsimp [width] at this; omega
-  have h1 := pow_le_pow_of_le_one (by positivity : 0 ≤ (b : ℝ)⁻¹)
-    (inv_le_one_of_one_le₀ hb1) hs
-  have hbase : (b : ℝ)⁻¹ ≤ 1 / 4 := by
-    simpa using inv_anti₀ (by norm_num : (0 : ℝ) < 4) hb4
-  have h2 : (b : ℝ)⁻¹ ^ 2 ≤ (1 / 16 : ℝ) := by
-    calc
-      _ ≤ (1 / 4 : ℝ) ^ 2 := by gcongr
-      _ = _ := by norm_num
-  change 2 * (b : ℝ)⁻¹ ^ scale N 0 < 1 / 4
+  have := AlternatingNS.Scales.ε_pos b N n (by omega)
   linarith
 
 theorem epsilon_tsum_small {b : ℕ} (hb : 4 ≤ b) (N : ℕ) :
     ∑' n, epsilon b N n < 1 / 4 :=
-  (epsilon_tsum_le (by omega) N).trans_lt (initial_epsilon_small hb N)
-
-theorem derivative_cost_absorbed {b : ℕ} (hb : 2 ≤ b) (N r n : ℕ) (hn : r ≤ n) :
-    epsilon b N (n + 1) * (b : ℝ) ^ ((r + 1) * (scale N n + 1 + width N n)) ≤
-      epsilon b N n := by
-  have hbpos : (0 : ℝ) < b := by exact_mod_cast (by omega : 0 < b)
-  have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast (by omega : 1 ≤ b)
-  have hpow := pow_le_pow_right₀ hb1 (derivative_budget N r n hn)
-  rw [pow_add] at hpow
-  have hdiv :
-      (b : ℝ) ^ ((r + 1) * (scale N n + 1 + width N n)) / (b : ℝ) ^ scale N (n + 1) ≤
-        1 / (b : ℝ) ^ scale N n := by
-    apply (div_le_div_iff₀ (pow_pos hbpos _) (pow_pos hbpos _)).2
-    simpa [mul_comm] using hpow
-  simpa [epsilon, inv_pow, div_eq_mul_inv, mul_comm] using hdiv
-
-theorem epsilon_le_geometric {b : ℕ} (hb : 2 ≤ b) (N n : ℕ) :
-    epsilon b N n ≤ (1 / 2 : ℝ) ^ n := by
-  have hb1 : (1 : ℝ) ≤ b := by exact_mod_cast (by omega : 1 ≤ b)
-  have hb2 : (2 : ℝ) ≤ b := by exact_mod_cast hb
-  have hbase : (b : ℝ)⁻¹ ≤ 1 / 2 := by
-    simpa using inv_anti₀ (by norm_num : (0 : ℝ) < 2) hb2
-  calc
-    epsilon b N n ≤ (b : ℝ)⁻¹ ^ n :=
-      pow_le_pow_of_le_one (by positivity) (inv_le_one_of_one_le₀ hb1) (index_le_scale N n)
-    _ ≤ _ := by gcongr
-
-theorem weighted_geometric_summable (J : ℕ) :
-    Summable (fun n : ℕ => ((n : ℝ) + 3) ^ J * (1 / 2 : ℝ) ^ n) :=
-  ReasLib.summable_add_pow_mul_geometric 3 J (r := 1 / 2) (by norm_num)
-
-theorem weighted_epsilon_summable {b : ℕ} (hb : 2 ≤ b) (N J : ℕ) :
-    Summable (fun n : ℕ => ((n : ℝ) + 3) ^ J * epsilon b N n) := by
-  apply Summable.of_nonneg_of_le
-    (fun n => mul_nonneg (by positivity) (epsilon_nonneg (by omega : 0 < b) N n))
-    (fun n => mul_le_mul_of_nonneg_left (epsilon_le_geometric hb N n) (by positivity))
-    (weighted_geometric_summable J)
+  (AlternatingNS.Scales.total_memory_le b N (by omega)).trans_lt
+    (AlternatingNS.Scales.initial_memory_small b N hb)
 
 theorem weighted_epsilon_bounded {b : ℕ} (hb : 2 ≤ b) (N J : ℕ) :
     ∃ C : ℝ, ∀ n : ℕ, ((n : ℝ) + 3) ^ J * epsilon b N n ≤ C := by
   refine ⟨∑' n : ℕ, ((n : ℝ) + 3) ^ J * epsilon b N n, ?_⟩
   intro n
-  apply (weighted_epsilon_summable hb N J).le_tsum n
+  apply (AlternatingNS.Scales.summable_add_weighted_ε b N J hb 3 (by norm_num)).le_tsum n
   intro i _hi
-  exact mul_nonneg (by positivity) (epsilon_nonneg (by omega) N i)
+  exact mul_nonneg (by positivity) (AlternatingNS.Scales.ε_nonneg b N i (by omega))
 
 end Alternating.Memory
 
@@ -217,12 +85,12 @@ noncomputable def slotMajorant (b N r n : ℕ) : ℝ :=
 theorem slotMajorant_nonneg {b : ℕ} (hb : 2 ≤ b) (N r n : ℕ) :
     0 ≤ slotMajorant b N r n := by
   unfold slotMajorant
-  exact add_nonneg (epsilon_nonneg (by omega) N n)
-    (mul_nonneg (epsilon_nonneg (by omega) N (n + 1)) (by positivity))
+  exact add_nonneg (AlternatingNS.Scales.ε_nonneg b N n (by omega))
+    (mul_nonneg (AlternatingNS.Scales.ε_nonneg b N (n + 1) (by omega)) (by positivity))
 
 theorem slotMajorant_tail {b : ℕ} (hb : 2 ≤ b) (N r n : ℕ) (hn : r ≤ n) :
     slotMajorant b N r n ≤ 2 * epsilon b N n := by
-  have := derivative_cost_absorbed hb N r n hn
+  have := AlternatingNS.Scales.derivative_cost_bound b N r n hb hn
   dsimp [slotMajorant]
   linarith
 
@@ -231,7 +99,7 @@ theorem weighted_slotMajorant_bounded {b : ℕ} (hb : 2 ≤ b) (N r J : ℕ) :
       ∀ n : ℕ, ((n : ℝ) + 3) ^ J * slotMajorant b N r n ≤ C := by
   obtain ⟨B, hB⟩ := weighted_epsilon_bounded hb N J
   have hB0 : 0 ≤ B :=
-    (mul_nonneg (by positivity) (epsilon_nonneg (by omega) N 0)).trans (hB 0)
+    (mul_nonneg (by positivity) (AlternatingNS.Scales.ε_nonneg b N 0 (by omega))).trans (hB 0)
   let A := ∑ n ∈ Finset.range r, ((n : ℝ) + 3) ^ J * slotMajorant b N r n
   have hA : 0 ≤ A := Finset.sum_nonneg fun n _ =>
     mul_nonneg (by positivity) (slotMajorant_nonneg hb N r n)

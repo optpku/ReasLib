@@ -118,7 +118,7 @@ theorem evaluation.piIso.map [HasPointwiseProduct F] {k l : K} (h : k ⟶ l) :
       (evaluation.piIso F k).hom ≫ Pi.map (fun t ↦ (F t).map h) := by
   apply Pi.hom_ext
   intro t
-  simpa [Category.assoc] using (Pi.π F t).naturality h
+  simp [Category.assoc]
 
 /-- The inverse fixed-family product comparisons are natural in the evaluation object. -/
 @[reassoc, stacks 08Q4 "inverse pointwise product structure map"]
@@ -232,8 +232,8 @@ theorem evaluation.productIso.map
     (X ⨯ Y).map h ≫ (evaluation.productIso X Y l).hom =
       (evaluation.productIso X Y k).hom ≫ prod.map (X.map h) (Y.map h) := by
   apply prod.hom_ext
-  · simpa [Category.assoc] using (prod.fst : X ⨯ Y ⟶ X).naturality h
-  · simpa [Category.assoc] using (prod.snd : X ⨯ Y ⟶ Y).naturality h
+  · simp [Category.assoc]
+  · simp [Category.assoc]
 
 /-- The inverse binary-product comparisons are natural in the evaluation object. -/
 @[reassoc, stacks 016Q "inverse pointwise binary-product structure map", stacks 016Z]

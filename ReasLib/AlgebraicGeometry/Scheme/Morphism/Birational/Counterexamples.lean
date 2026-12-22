@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.AlgebraicGeometry.AffineSpace.PolynomialLine
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import ReasLib.AlgebraicGeometry.Scheme.Morphism.Birational.Localization
 
@@ -37,10 +38,6 @@ element of `k`. -/
 abbrev Variables :=
   Unit ⊕ k
 
-/-- The polynomial base ring in the distinguished coordinate. -/
-abbrev BaseRing :=
-  Polynomial k
-
 /-- The multivariable polynomial ring containing the distinguished and indexed coordinates. -/
 abbrev AmbientRing :=
   MvPolynomial (Variables k) k
@@ -65,14 +62,14 @@ abbrev ThickeningRing :=
   AmbientRing k ⧸ relations k
 
 /-- The canonical map from the polynomial base ring to the thickening ring. -/
-abbrev inclusion : BaseRing k →+* ThickeningRing k :=
+abbrev inclusion : Polynomial k →+* ThickeningRing k :=
   Polynomial.eval₂RingHom
     (algebraMap k (ThickeningRing k))
     (Ideal.Quotient.mk _ (x k))
 
 /-- The map from the ambient polynomial ring to the base ring sending `x` to `X` and every
 `y_α` to zero. -/
-def retractionAux : AmbientRing k →+* BaseRing k :=
+def retractionAux : AmbientRing k →+* Polynomial k :=
   MvPolynomial.eval₂Hom Polynomial.C
     (fun i ↦ Sum.elim (fun _ ↦ Polynomial.X) (fun _ ↦ 0) i)
 
@@ -85,23 +82,19 @@ theorem relations_le_ker_retractionAux :
   · simp [retractionAux, y, RingHom.mem_ker]
 
 /-- The retraction from the thickening ring to the polynomial base ring. -/
-abbrev retraction : ThickeningRing k →+* BaseRing k :=
+abbrev retraction : ThickeningRing k →+* Polynomial k :=
   Ideal.Quotient.lift (relations k) (retractionAux k) (relations_le_ker_retractionAux k)
-
-/-- The affine scheme of the polynomial base ring. -/
-abbrev BaseScheme : Scheme :=
-  Spec (CommRingCat.of (BaseRing k))
 
 /-- The affine scheme of the thickening ring. -/
 abbrev ThickeningScheme : Scheme :=
   Spec (CommRingCat.of (ThickeningRing k))
 
 /-- The spectrum morphism from the thickening to the affine line. -/
-abbrev toBase : ThickeningScheme k ⟶ BaseScheme k :=
+abbrev toBase : ThickeningScheme k ⟶ Scheme.polynomialLine k :=
   Spec.map (CommRingCat.ofHom (inclusion k))
 
 /-- The spectrum morphism from the affine line to the thickening. -/
-abbrev toThickening : BaseScheme k ⟶ ThickeningScheme k :=
+abbrev toThickening : Scheme.polynomialLine k ⟶ ThickeningScheme k :=
   Spec.map (CommRingCat.ofHom (retraction k))
 
 end AffineLineThickening
@@ -112,7 +105,7 @@ namespace OddLocalization
 def submonoid : Submonoid ℤ where
   carrier := {z | Odd z}
   one_mem' := by
-    simpa using odd_one
+    simp
   mul_mem' := by
     intro a b ha hb
     exact Odd.mul ha hb

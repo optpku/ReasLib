@@ -39,13 +39,6 @@ private theorem sum_reorder_b_out {s : Nat} {α : Type*} [AddCommMonoid α]
   rw [Finset.sum_comm
     (f := fun I0 b : _ => ∑ J0 : Fin s -> Idx, F I0 J0 b)]
 
-def christoffelCorrectionComp {s : Nat}
-    (Γ : Idx -> Idx -> Real)
-    (cA : (Fin s -> Idx) -> Real) :
-    (Fin s -> Idx) -> Real :=
-  fun I0 =>
-    ∑ b : Fin s, ∑ a : Idx, Γ (I0 b) a * cA (Function.update I0 b a)
-
 theorem coordContract_sub_left {s : Nat}
     (gInv : Idx -> Idx -> Real)
     (cA cA' cB : (Fin s -> Idx) -> Real) :
@@ -246,8 +239,8 @@ theorem coordContractDt_eq_neg_christoffelCorrection {s : Nat}
       DU p q =
         - ((∑ c : Idx, Γ c p * gInv c q) + (∑ c : Idx, Γ c q * gInv p c))) :
     coordContractDt gInv DU cA cB =
-      - coordContract gInv (christoffelCorrectionComp Γ cA) cB
-        - coordContract gInv cA (christoffelCorrectionComp Γ cB) := by
+      - coordContract gInv (covariantEndomorphismActionArray Γ cA) cB
+        - coordContract gInv cA (covariantEndomorphismActionArray Γ cB) := by
   classical
   have hStep1 :
       coordContractDt gInv DU cA cB =
@@ -303,11 +296,11 @@ theorem coordContractDt_eq_neg_christoffelCorrection {s : Nat}
     refine Finset.sum_congr rfl fun b _ => ?_
     exact coordContractDt_secondPart_slot gInv Γ cA cB b]
   have hContrA :
-      coordContract gInv (christoffelCorrectionComp Γ cA) cB =
+      coordContract gInv (covariantEndomorphismActionArray Γ cA) cB =
         ∑ b : Fin s, ∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
           (∏ a : Fin s, gInv (I0 a) (J0 a)) *
             (∑ c : Idx, Γ (I0 b) c * cA (Function.update I0 b c)) * cB J0 := by
-    unfold coordContract christoffelCorrectionComp
+    unfold coordContract covariantEndomorphismActionArray
     rw [show
         (∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
             (∏ a : Fin s, gInv (I0 a) (J0 a)) *
@@ -322,11 +315,11 @@ theorem coordContractDt_eq_neg_christoffelCorrection {s : Nat}
       (∏ a : Fin s, gInv (I0 a) (J0 a)) *
         (∑ c : Idx, Γ (I0 b) c * cA (Function.update I0 b c)) * cB J0)]
   have hContrB :
-      coordContract gInv cA (christoffelCorrectionComp Γ cB) =
+      coordContract gInv cA (covariantEndomorphismActionArray Γ cB) =
         ∑ b : Fin s, ∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
           (∏ a : Fin s, gInv (I0 a) (J0 a)) *
             cA I0 * (∑ c : Idx, Γ (J0 b) c * cB (Function.update J0 b c)) := by
-    unfold coordContract christoffelCorrectionComp
+    unfold coordContract covariantEndomorphismActionArray
     rw [show
         (∑ I0 : Fin s -> Idx, ∑ J0 : Fin s -> Idx,
             (∏ a : Fin s, gInv (I0 a) (J0 a)) * cA I0 *
@@ -347,8 +340,7 @@ section DirectionalDeriv
 
 variable {Idx : Type*} [Fintype Idx]
 
-open DifferentialGeometry.Tensor.Coordinates (mvfderiv_mul_real
-  mvfderiv_finset_sum_real)
+open DifferentialGeometry.Tensor.Coordinates (mvfderiv_finset_sum_real)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_prod_real
@@ -391,7 +383,7 @@ theorem mvfderiv_finset_prod_real
           (fun y : M => ∏ j ∈ insert i t, f j y) =
             fun y : M => f i y * ∏ j ∈ t, f j y := by
         funext y; rw [Finset.prod_insert hit]
-      rw [hsplit, mvfderiv_mul_real (I := I) v hfi hprodt, ih hft]
+      rw [hsplit, DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) v hfi hprodt, ih hft]
       rw [Finset.sum_insert hit]
       rw [Finset.erase_insert hit]
       have hother :
@@ -437,8 +429,8 @@ theorem mvfderiv_coordContract_summand {s : Nat}
     simpa [Finset.prod_fn] using this
   have hAB : MDifferentiableAt I 𝓘(Real, Real)
       (fun y : M => (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0) x := hprodU.mul hcA
-  rw [mvfderiv_mul_real (I := I) v hAB hcB]
-  rw [mvfderiv_mul_real (I := I) v hprodU hcA]
+  rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) v hAB hcB]
+  rw [DifferentialGeometry.Geometry.Operator.mvfderiv_mul (I := I) v hprodU hcA]
   rw [mvfderiv_finset_prod_real (Finset.univ : Finset (Fin s))
     (fun a y => U y (I0 a) (J0 a)) v (fun a _ => hU (I0 a) (J0 a))]
   ring
@@ -625,7 +617,7 @@ theorem inner0S_nabla {s : Nat}
       refine congrArg (fun w => B y w) ?_
       funext a
       rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_basis_apply]
-  rw [DifferentialGeometry.Tensor.Coordinates.deriv_congr_nhds (I := I) (x := x) (X x) hlocal]
+  rw [DifferentialGeometry.PDE.RicciFlow.mvfderiv_eventuallyEq_congr (I := I) (x := x) (X x) hlocal]
   rw [mvfderiv_coordContract U cA cB (X x) hUmdiff hcAmdiff hcBmdiff]
   rw [show
       coordContractDt (U x) (fun i j => mvfderiv (I := I) (fun y => U y i j) x (X x))
@@ -640,7 +632,7 @@ theorem inner0S_nabla {s : Nat}
     (cA x) (cB x) (fun p q => rfl)]
   have hcompA : ∀ I0 : Fin s -> Idx,
       mvfderiv (I := I) (fun y => cA y I0) x (X x) -
-          christoffelCorrectionComp Γ (cA x) I0 =
+          covariantEndomorphismActionArray Γ (cA x) I0 =
         tensor0SComponent (I := I)
           (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
           (fun i => frame i x) I0 := by
@@ -667,7 +659,7 @@ theorem inner0S_nabla {s : Nat}
       rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
     rw [hRHS, hnab, hDcA]
     congr 1
-    simp only [christoffelCorrectionComp, hΓ]
+    simp only [covariantEndomorphismActionArray, hΓ]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
     rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply]
@@ -676,7 +668,7 @@ theorem inner0S_nabla {s : Nat}
     rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
   have hcompB : ∀ J0 : Fin s -> Idx,
       mvfderiv (I := I) (fun y => cB y J0) x (X x) -
-          christoffelCorrectionComp Γ (cB x) J0 =
+          covariantEndomorphismActionArray Γ (cB x) J0 =
         tensor0SComponent (I := I)
           (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
           (fun i => frame i x) J0 := by
@@ -703,7 +695,7 @@ theorem inner0S_nabla {s : Nat}
       rw [DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
     rw [hRHS, hnab, hDcB]
     congr 1
-    simp only [christoffelCorrectionComp, hΓ]
+    simp only [covariantEndomorphismActionArray, hΓ]
     refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun k _ => ?_
     congr 1
     rw [DifferentialGeometry.Tensor.Coordinates.coordComponent0SAt_apply]
@@ -729,13 +721,13 @@ theorem inner0S_nabla {s : Nat}
   have hgroupA :
       coordContract (U x)
             (fun I0 => mvfderiv (I := I) (fun y => cA y I0) x (X x)) (cB x) -
-          coordContract (U x) (christoffelCorrectionComp Γ (cA x)) (cB x) =
+          coordContract (U x) (covariantEndomorphismActionArray Γ (cA x)) (cB x) =
         inner0S (I := I) g x s
           (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x) (B x) := by
     rw [← coordContract_sub_left]
     rw [show
         (fun I0 => mvfderiv (I := I) (fun y => cA y I0) x (X x) -
-            christoffelCorrectionComp Γ (cA x) I0) =
+            covariantEndomorphismActionArray Γ (cA x) I0) =
           fun I0 => tensor0SComponent (I := I)
             (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X A x)
             (fun i => frame i x) I0 from funext hcompA]
@@ -745,13 +737,13 @@ theorem inner0S_nabla {s : Nat}
   have hgroupB :
       coordContract (U x) (cA x)
             (fun J0 => mvfderiv (I := I) (fun y => cB y J0) x (X x)) -
-          coordContract (U x) (cA x) (christoffelCorrectionComp Γ (cB x)) =
+          coordContract (U x) (cA x) (covariantEndomorphismActionArray Γ (cB x)) =
         inner0S (I := I) g x s (A x)
           (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x) := by
     rw [← coordContract_sub_right]
     rw [show
         (fun J0 => mvfderiv (I := I) (fun y => cB y J0) x (X x) -
-            christoffelCorrectionComp Γ (cB x) J0) =
+            covariantEndomorphismActionArray Γ (cB x) J0) =
           fun J0 => tensor0SComponent (I := I)
             (nabla0SFun (E := E) (H := H) (I := I) (M := M) s cov X B x)
             (fun i => frame i x) J0 from funext hcompB]

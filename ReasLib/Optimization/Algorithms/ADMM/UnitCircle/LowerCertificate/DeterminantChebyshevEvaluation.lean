@@ -29,7 +29,7 @@ namespace ADMM.UnitCircle.LowerCertificate.DeterminantPolynomial
 evaluation of its cached Chebyshev transform coefficients cast to rationals, divided
 by the common determinant denominator. -/
 theorem startLaurent_real_eval (x : ℝ) :
-    (realPolynomial startLaurent).eval x =
+    (realPolynomial Determinant.startDeterminantLaurent).eval x =
       Polynomial.Rat.evaluate (Polynomial.Int.toRational startChebPolynomial) x /
         Determinant.determinantDenominator := by
   rw [realPolynomial_perm startLaurent_perm_paired, startPaired]
@@ -46,7 +46,7 @@ theorem startLaurent_real_eval (x : ℝ) :
 evaluation of its cached Chebyshev transform coefficients cast to rationals, divided
 by the common determinant denominator. -/
 theorem lowerLaurent_real_eval (x : ℝ) :
-    (realPolynomial lowerLaurent).eval x =
+    (realPolynomial Determinant.lowerDeterminantLaurent).eval x =
       Polynomial.Rat.evaluate (Polynomial.Int.toRational lowerChebPolynomial) x /
         Determinant.determinantDenominator := by
   rw [realPolynomial_perm lowerLaurent_perm_paired, lowerPaired]
@@ -73,7 +73,7 @@ def lowerDirectPolynomial : List ℤ :=
 evaluation of its direct Chebyshev expansion coefficients cast to rationals, divided
 by the common determinant denominator. -/
 theorem startLaurent_direct_eval (x : ℝ) :
-    (realPolynomial startLaurent).eval x =
+    (realPolynomial Determinant.startDeterminantLaurent).eval x =
       Polynomial.Rat.evaluate (Polynomial.Int.toRational startDirectPolynomial) x /
         Determinant.determinantDenominator := by
   rw [startLaurent_real_eval]
@@ -87,7 +87,7 @@ theorem startLaurent_direct_eval (x : ℝ) :
 evaluation of its direct Chebyshev expansion coefficients cast to rationals, divided
 by the common determinant denominator. -/
 theorem lowerLaurent_direct_eval (x : ℝ) :
-    (realPolynomial lowerLaurent).eval x =
+    (realPolynomial Determinant.lowerDeterminantLaurent).eval x =
       Polynomial.Rat.evaluate (Polynomial.Int.toRational lowerDirectPolynomial) x /
         Determinant.determinantDenominator := by
   rw [lowerLaurent_real_eval]

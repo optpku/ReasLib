@@ -377,7 +377,7 @@ private theorem blockRowRealFamily_hasLaw
           = Measure.infinitePi
               (fun p : ℕ × ℕ ↦ P.map (fun ω ↦ (X p.1 p.2 ω : ℝ))) := by
             -- Local instance justification (proof-local temporary data): the joint-law criterion needs a probability base measure, which the mark law and unit-block volume supply.
-            letI : IsProbabilityMeasure P :=
+            let : IsProbabilityMeasure P :=
               (hX_law 0 0).isProbabilityMeasure_iff.2 (blockVolumeIsProbabilityMeasure 0)
             exact
               (iIndepFun_iff_map_fun_eq_infinitePi_map₀'
@@ -432,11 +432,11 @@ private theorem blockRowRealFamily_iIndep
             (fun m : ℕ ↦ Measure.infinitePi fun _ : ℕ ↦
               volume.restrict (Set.Ioc (m : ℝ) (m + 1)))) := by
       -- Local instance justification (proof-local temporary data): the infinite-product projection requires probability row laws, supplied by the unit mass of each block.
-      letI : ∀ m : ℕ, IsProbabilityMeasure
+      let : ∀ m : ℕ, IsProbabilityMeasure
           (Measure.infinitePi fun _ : ℕ ↦ volume.restrict (Set.Ioc (m : ℝ) (m + 1))) :=
         fun m ↦ by
           -- Local instance justification (proof-local temporary data): the row product has probability marginals because its half-open unit block has volume one.
-          letI : ∀ _ : ℕ, IsProbabilityMeasure
+          let : ∀ _ : ℕ, IsProbabilityMeasure
               (volume.restrict (Set.Ioc (m : ℝ) (m + 1))) :=
             fun _ ↦ blockVolumeIsProbabilityMeasure m
           infer_instance
@@ -447,7 +447,7 @@ private theorem blockRowRealFamily_iIndep
     -- Evaluate the joint row-family law at a fixed block index.
     exact heval.comp hfamily
   -- Local instance justification (proof-local temporary data): the product-law characterization of row independence needs a probability base measure, supplied by any mark law.
-  letI : IsProbabilityMeasure P :=
+  let : IsProbabilityMeasure P :=
     (hX_law 0 0).isProbabilityMeasure_iff.2 (blockVolumeIsProbabilityMeasure 0)
   -- Compare the joint row-family law with the infinite product of its row
   -- marginals to recover independence of the rows.
@@ -718,7 +718,7 @@ private theorem blockLocalTime_mono {s t : NNReal} (hst : s ≤ t) (n : ℕ) :
   by_cases hs_lt : n < Nat.floor (s : ℝ)
   · -- Blocks already completed by time `s` stay completed at time `t`.
     have ht_lt : n < Nat.floor (t : ℝ) := lt_of_lt_of_le hs_lt hfloor
-    simpa [blockLocalTime_of_lt hs_lt, blockLocalTime_of_lt ht_lt]
+    simp [blockLocalTime_of_lt hs_lt, blockLocalTime_of_lt ht_lt]
   · by_cases hs_eq : n = Nat.floor (s : ℝ)
     · -- The `s`-block is either still the last block at time `t`, or it has
       -- become a fully completed earlier block.
@@ -737,18 +737,17 @@ private theorem blockLocalTime_mono {s t : NNReal} (hst : s ≤ t) (n : ℕ) :
         exact lt_of_le_of_ne hs_ge hs_ne
       by_cases ht_lt : n < Nat.floor (t : ℝ)
       · -- A block inactive at time `s` may become fully active by time `t`.
-        simpa [blockLocalTime_of_gt hs_gt, blockLocalTime_of_lt ht_lt] using (bot_le : (0 : I) ≤ 1)
+        simp [blockLocalTime_of_gt hs_gt, blockLocalTime_of_lt ht_lt]
       · by_cases ht_eq : n = Nat.floor (t : ℝ)
         · -- Or it may become the final active block of time `t`.
-          simpa [blockLocalTime_of_gt hs_gt, blockLocalTime_of_eq ht_eq] using
-            (bot_le : (0 : I) ≤ lastBlockTime t n ht_eq)
+          simp [blockLocalTime_of_gt hs_gt, blockLocalTime_of_eq ht_eq]
         · -- If the block is still beyond `⌊t⌋`, both local times are `0`.
           have ht_ge : Nat.floor (t : ℝ) ≤ n := Nat.le_of_not_gt ht_lt
           have ht_ne : Nat.floor (t : ℝ) ≠ n := by
             intro h
             exact ht_eq h.symm
           have ht_gt : Nat.floor (t : ℝ) < n := lt_of_le_of_ne ht_ge ht_ne
-          simpa [blockLocalTime_of_gt hs_gt, blockLocalTime_of_gt ht_gt]
+          simp [blockLocalTime_of_gt hs_gt, blockLocalTime_of_gt ht_gt]
 
 omit [MeasurableSpace Ω] in
 /-- The global counting process is the finite sum of the blockwise
@@ -1025,6 +1024,7 @@ private theorem blockRowCountUpTo_eq_process
     blockMarkToUnitInterval_le_iff (X n k ω) t
   simp [unitIntervalBlockMarks, hpos, hcut]
 
+omit [MeasurableSpace Ω] in
 /-- The measurable row transport reproduces the actual block increment
 sequence. -/
 private theorem blockIncrementRowMap_comp_eq_actual
@@ -1395,7 +1395,7 @@ theorem poissonizedUniformBlockCountingProcess_isPoissonProcess
       simpa [htail] using hi_le
     have hpair : iIndepFun F P := by
       -- Local instance justification (proof-local temporary data): Combining the independent row laws requires probability normalization, supplied by the Poisson law of the first block length.
-      letI : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
+      let : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
       -- The pair-indexed block increment family is already independent blockwise.
       simpa [F] using
         blockIncrementPair_iIndep
@@ -1455,7 +1455,7 @@ theorem poissonizedUniformBlockCountingProcess_isPoissonProcess
                   (blockLocalTime (u p.2) p.1) ω)
           P := by
       -- Local instance justification (proof-local temporary data): Combining the independent row laws requires probability normalization, supplied by the Poisson law of the first block length.
-      letI : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
+      let : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
       exact blockIncrementPair_iIndep
           P α L X hLX_indep hX_indep hL_indep hL_meas hX_meas hL_law hX_law u hu
     have hblock_indep : iIndepFun F P := by
@@ -1479,7 +1479,7 @@ theorem poissonizedUniformBlockCountingProcess_isPoissonProcess
             (∑ n ∈ Finset.range (Nat.floor (t : ℝ) + 1), rates n))
           P := by
       -- Local instance justification (proof-local temporary data): The finite-prefix Poisson law requires probability normalization, supplied by the Poisson law of the first block length.
-      letI : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
+      let : IsProbabilityMeasure P := (hL_law 0).isProbabilityMeasure
       exact hblock_indep.hasLaw_sum_range_poissonMeasure hblock_law (Nat.floor (t : ℝ) + 1)
     have hsum_eq :
         (∑ n ∈ Finset.range (Nat.floor (t : ℝ) + 1), F n) =

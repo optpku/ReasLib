@@ -38,13 +38,13 @@ private theorem ccWeight_even
     (g₀ : SmoothRiemannianMetric I M) (s k : ℕ) (S : SmoothCcTensor g₀ 0 s)
     (h_compact : IsCompactOperator
       (tensorResolventL2 g₀ 0 s)) :
-    Summable (fun m : Parabolic.TensorHeatEquation.TensorEigenIdx
+    Summable (fun m : Parabolic.TensorSpectral.TensorEigenIdx
         g₀ 0 s =>
       tensorSobolevWeight m ((2 * k : ℕ) : ℝ) *
         (tensorL2Coeff h_compact (SmoothCcTensor.toL2 S) m) ^ 2) := by
   classical
   have hterm :
-      (fun m : Parabolic.TensorHeatEquation.TensorEigenIdx
+      (fun m : Parabolic.TensorSpectral.TensorEigenIdx
           g₀ 0 s =>
         tensorSobolevWeight m ((2 * k : ℕ) : ℝ) *
           (tensorL2Coeff h_compact (SmoothCcTensor.toL2 S) m) ^ 2) =
@@ -64,7 +64,7 @@ private theorem ccWeight_sum
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ) (S : SmoothCcTensor g₀ 0 s)
     (h_compact : IsCompactOperator
       (tensorResolventL2 g₀ 0 s)) :
-    Summable (fun m : Parabolic.TensorHeatEquation.TensorEigenIdx
+    Summable (fun m : Parabolic.TensorSpectral.TensorEigenIdx
         g₀ 0 s =>
       tensorSobolevWeight m σ *
         (tensorL2Coeff h_compact (SmoothCcTensor.toL2 S) m) ^ 2) := by
@@ -91,7 +91,7 @@ def ccTensorToHs (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
 @[simp] theorem ccTensorToHs_coeff
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s)
-    (m : Parabolic.TensorHeatEquation.TensorEigenIdx
+    (m : Parabolic.TensorSpectral.TensorEigenIdx
       g₀ 0 s) :
     (ccTensorToHs g₀ s σ S).coeff m =
       tensorL2Coeff
@@ -167,7 +167,7 @@ omit [BoundarylessManifold I M] in
 theorem tensorL2Inner_eq_tsum_l2Coeff_cross
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (A B : SmoothCcTensor g₀ 0 s) :
     tensorL2Inner g₀ 0 s A.toFun B.toFun =
-      ∑' i : Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' i : Parabolic.TensorSpectral.TensorEigenIdx
           g₀ 0 s,
         tensorL2Coeff
             (tensorResolventL2_isCompactOperator g₀ 0 s)
@@ -185,7 +185,7 @@ theorem ccToHs_norm_sq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s) :
     ‖ccTensorToHs g₀ s σ S‖ ^ 2 =
-      ∑' m : Parabolic.TensorHeatEquation.TensorEigenIdx
+      ∑' m : Parabolic.TensorSpectral.TensorEigenIdx
           g₀ 0 s,
         tensorSobolevWeight m σ *
           (tensorL2Coeff
@@ -198,7 +198,7 @@ theorem cc_partial_le_norm
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
     (S : SmoothCcTensor g₀ 0 s)
     (F : Finset
-      (Parabolic.TensorHeatEquation.TensorEigenIdx
+      (Parabolic.TensorSpectral.TensorEigenIdx
         g₀ 0 s)) :
     (∑ m ∈ F,
         tensorSobolevWeight m σ *
@@ -221,7 +221,7 @@ theorem ccToHs_norm_mono
 
 theorem ccToHs_eigen
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
-    (i : Parabolic.TensorHeatEquation.TensorEigenIdx
+    (i : Parabolic.TensorSpectral.TensorEigenIdx
       g 0 s) :
     ccTensorToHs g s σ
         (eigenvectorSmooth g 0 s i) =
@@ -235,8 +235,8 @@ theorem ccToHs_eigen
 
 theorem ccToHs_sum_eigen_norm_sq
     (g : SmoothRiemannianMetric I M) (s : ℕ) (σ : ℝ)
-    (F : Finset (Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s))
-    (c : Parabolic.TensorHeatEquation.TensorEigenIdx g 0 s → ℝ) :
+    (F : Finset (Parabolic.TensorSpectral.TensorEigenIdx g 0 s))
+    (c : Parabolic.TensorSpectral.TensorEigenIdx g 0 s → ℝ) :
     ‖ccTensorToHs g s σ (∑ i ∈ F, c i • eigenvectorSmooth g 0 s i)‖ ^ 2 =
       ∑ i ∈ F, tensorSobolevWeight i σ * c i ^ 2 := by
   classical

@@ -1542,6 +1542,29 @@ theorem face_eq (h : R.IsCellDecomposition D) {F T : γ} (hF : F ∈ S.faces) (h
 
 end IsCellDecomposition
 
+/-- An open face is disjoint from the realized skeleton. Each point of an edge
+belongs either to its open edge cell or to one of its two vertex cells. -/
+theorem disjoint_cell_skeletonSet {S : CellStructure γ} (R : S.Realization)
+    {D : Set Plane} (hcd : R.IsCellDecomposition D) {F : γ} (hF : F ∈ S.faces) :
+    Disjoint (R.cell F) R.skeletonSet := by
+  refine Set.disjoint_left.2 fun x hx hxsk => ?_
+  have hvertex {a : γ} (ha : a ∈ V(S.skel)) : x ≠ R.pos a := by
+    have hd := hcd.disjoint (S.mem_cells_of_mem_faces hF) (S.mem_cells_of_mem_vertexSet ha)
+      (S.faces_ne_vertexSet hF ha)
+    rw [R.cell_vertex ha] at hd
+    exact fun h => Set.disjoint_left.1 hd hx (Set.mem_singleton_iff.mpr h)
+  rcases hxsk with hv | he
+  · rw [Realization.vertexSet_graph] at hv
+    obtain ⟨a, ha, heq⟩ := hv
+    exact hvertex ha heq.symm
+  · obtain ⟨e, he, hxe⟩ := Set.mem_iUnion₂.1 he
+    rw [Realization.edgeSet_graph] at he
+    obtain ⟨a, b, hl⟩ := Graph.exists_isLink_of_mem_edgeSet he
+    have hd := hcd.disjoint (S.mem_cells_of_mem_faces hF) (S.mem_cells_of_mem_edgeSet he)
+      (S.faces_ne_edgeSet hF he)
+    rw [R.cell_edge hl] at hd
+    exact Set.disjoint_left.1 hd hx ⟨hxe, by simp [hvertex hl.left_mem, hvertex hl.right_mem]⟩
+
 end Realization
 
 /-- **Assertion (ix)**, in full: geometric containment in the source realization, geometric

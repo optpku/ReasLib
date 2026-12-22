@@ -26,11 +26,6 @@ private theorem sphere_inner_self (y : Metric.sphere (0 : A) 1) :
   rw [real_inner_self_eq_norm_sq, (mem_sphere_zero_iff_norm.mp y.2)]
   norm_num
 
-private theorem sphere_inner_dIncl (y : Metric.sphere (0 : A) 1)
-    (v : TangentSpace (𝓡 n) y) : inner Real (y : A) (dIncl (n := n) y v) = 0 := by
-  rw [← dInclEquiv_coe (n := n) y]
-  exact Submodule.mem_orthogonal_singleton_iff_inner_right.mp (dInclEquiv (n := n) y v).property
-
 private def cylinderTangentFramingMap (x : Metric.sphere (0 : A) 1 × Real) :
     TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x →L[Real] A :=
   (dIncl (n := n) x.1).coprod ((ContinuousLinearMap.id Real Real).smulRight (x.1 : A))
@@ -43,7 +38,7 @@ private theorem cylinderTangentFramingMap_inner (x : Metric.sphere (0 : A) 1 × 
     (v : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x) :
     inner Real (x.1 : A) (cylinderTangentFramingMap x v) = v.2 := by
   rw [cylinderTangentFramingMap_apply, inner_add_right, inner_smul_right]
-  erw [sphere_inner_dIncl, sphere_inner_self]
+  erw [dIncl_orth, sphere_inner_self]
   simp only [mul_one, zero_add]
 
 private theorem cylinderTangentFramingMap_bijective (x : Metric.sphere (0 : A) 1 × Real) :
@@ -89,7 +84,6 @@ def cylinderTangentFraming (x : Metric.sphere (0 : A) 1 × Real) :
     (v : TangentSpace ((𝓡 n).prod 𝓘(Real, Real)) x) :
     cylinderTangentFraming x v = dIncl (n := n) x.1 v.1 + v.2 • (x.1 : A) := rfl
 
-
 theorem cylinderTangentFraming_contMDiff :
     ContMDiff ((𝓡 n).prod 𝓘(Real, Real)).tangent 𝓘(Real, A) ∞
       (fun v : TangentBundle ((𝓡 n).prod 𝓘(Real, Real))
@@ -123,7 +117,6 @@ theorem cylinderTangentFraming_contMDiff :
         (Metric.sphere (0 : A) 1 × Real) => (v.proj.1 : A)) :=
     contMDiff_coe_sphere.comp ((contMDiff_proj (TangentSpace (𝓡 n))).comp hsphere)
   exact hhor.add (hver.smul hbase)
-
 
 theorem cylinderTangentFraming_prodCongr (e : A ≃ₗᵢ[Real] A)
     (psi : Real ≃ₘ⟮𝓘(Real, Real), 𝓘(Real, Real)⟯ Real)
@@ -167,7 +160,6 @@ theorem cylinderTangentFraming_hom_contMDiff :
   rw [contMDiffAt_totalSpace]
   refine ⟨contMDiff_proj (TangentSpace ((𝓡 n).prod 𝓘(Real, Real))) v, ?_⟩
   exact cylinderTangentFraming_contMDiff v
-
 
 def cylinderDifferentialForm {k : Nat} (α : A [⋀^Fin k]→L[Real] Real) :
     DifferentialForm ((𝓡 n).prod 𝓘(Real, Real)) (Metric.sphere (0 : A) 1 × Real) k := by

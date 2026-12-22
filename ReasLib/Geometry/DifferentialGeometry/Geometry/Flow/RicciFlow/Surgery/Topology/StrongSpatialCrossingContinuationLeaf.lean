@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/
 Source: https://github.com/qinz1yang/differential-geometry
 -/
 
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SpatialCrossingContinuationLeaf
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuation
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckPrefix
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryStrongNeckExtendHorizon
@@ -34,127 +35,6 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 universe u
 
 namespace RetainedCoreHistory
-
-
-private theorem derivativeBoundBefore_double {P : OrientedThreeStage.{u}} {a s : ℝ}
-    {G : P.IncomingSlab a s} {Ctime : ℝ≥0} {q t₀ : ℝ} (hq : 0 ≤ q)
-    (h : G.DerivativeBoundBefore Ctime q t₀) :
-    G.DerivativeBoundBefore (2 * Ctime) (2 * q) t₀ := by
-  intro y t ht hqy
-  refine (h y t ht (by linarith)).trans ?_
-  push_cast
-  nlinarith [Ctime.coe_nonneg, sq_nonneg (G.flow.scalar t y)]
-
-private theorem exists_spatial_crossing_bad_point (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    {p : CutoffParameters} (records : ∀ i, GeometricCutoffRecord H.toHistory i p)
-    (Φ : (H.stage (Fin.last H.eventCount)).Carrier → ℝ → Prop)
-    {qcan qs ζ ζ' ς η₃ t₀ : ℝ} {Ctime : ℝ≥0}
-    (hζ : 0 < ζ) (hζ' : 0 < ζ') (hς : 0 < ς) (hη₃ : 0 < η₃) (hq : 0 ≤ qcan)
-    (ht₀ : t₀ ∈ Ico (H.time (Fin.last H.eventCount)) s)
-    (hdb : G.DerivativeBoundBefore Ctime qcan t₀) (hdOn : G.DerivativeBoundOn Ctime qcan t₀ η₃)
-    (hfail : ∀ η : ℝ, 0 < η → η ≤ η₃ → t₀ + η ≤ s →
-      ∃ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
-        H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ t < s ∧
-        qs < G.flow.scalar t y ∧ Φ y t) :
-    ∃ η : ℝ, 0 < η ∧ t₀ + η < s ∧
-      G.DerivativeBoundBefore (2 * Ctime) (2 * qcan) (t₀ + η) ∧
-      (∀ t ∈ Icc t₀ (t₀ + η), ∀ x : (H.stage (Fin.last H.eventCount)).Carrier,
-        G.flow.scalar t x * η ≤ ζ ∧ |G.flow.scalar t x - G.flow.scalar t₀ x| ≤ ζ' ∧
-        ∀ v : TangentSpace ThreeModel x,
-          (G.flow.base.metric t).inner x v v ≤
-            Real.exp 1 * (G.flow.base.metric t₀).inner x v v ∧
-          (G.flow.base.metric t₀).inner x v v ≤
-            Real.exp 1 * (G.flow.base.metric t).inner x v v) ∧
-      (∃ S : ℝ, 0 < S ∧ (∀ i b, ((records i).static b).neck.scale ≤ S) ∧ S * η ≤ ς) ∧
-      ∃ (y : (H.stage (Fin.last H.eventCount)).Carrier) (t : ℝ),
-        H.time (Fin.last H.eventCount) < t ∧ t₀ ≤ t ∧ t < t₀ + η ∧ t < s ∧
-        qs < G.flow.scalar t y ∧ Φ y t := by
-  obtain ⟨K₀, hK₀⟩ := G.exists_forall_Icc_riemannNorm_le (b := t₀) ht₀.2
-  have hK : ∀ x, G.riemannNorm t₀ x ≤ max K₀ 1 :=
-    fun x => (hK₀ t₀ ⟨ht₀.1, le_rfl⟩ x).trans (le_max_left _ _)
-  obtain ⟨η₁, hη₁, -, hη₁s, hsl⟩ :=
-    G.exists_sliver_forward_comparison (lt_max_of_lt_right one_pos) hζ ht₀ hK
-  obtain ⟨δ, hδ, -, hclose⟩ := G.exists_forall_Icc_scalar_riemannNorm_metric_close ht₀ hζ'
-  obtain ⟨S, hS, hSle⟩ := H.exists_forall_neck_scale_le records
-  have hst : 0 < (s - t₀) / 2 := by linarith [ht₀.2]
-  set η : ℝ := min (min ((s - t₀) / 2) η₁) (min δ (min (ς / S) η₃)) with hηdef
-  have hηs : η ≤ (s - t₀) / 2 := (min_le_left _ _).trans (min_le_left _ _)
-  have hηη₁ : η ≤ η₁ := (min_le_left _ _).trans (min_le_right _ _)
-  have hηδ : η ≤ δ := (min_le_right _ _).trans (min_le_left _ _)
-  have hηS : η ≤ ς / S := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
-  have hηη₃ : η ≤ η₃ := (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hηpos : 0 < η := lt_min (lt_min hst hη₁) (lt_min hδ (lt_min (div_pos hς hS) hη₃))
-  have hηlt : t₀ + η < s := by linarith
-  refine ⟨η, hηpos, hηlt, derivativeBoundBefore_double hq
-    (G.derivativeBoundBefore_of_derivativeBoundOn hdb hdOn (by linarith) hηlt.le),
-    fun t ht x => ?_, ⟨S, hS, hSle, ?_⟩, hfail η hηpos hηη₃ hηlt.le⟩
-  · have ht₁ : t ∈ Icc t₀ (t₀ + η₁) := ⟨ht.1, ht.2.trans (by linarith)⟩
-    obtain ⟨-, hR, hmet, -⟩ := hsl t ht₁
-    refine ⟨?_, ?_, fun v => hmet x v⟩
-    · obtain ⟨-, hRη⟩ := hR x
-      rcases le_total 0 (G.flow.scalar t x) with h0 | h0
-      · exact (mul_le_mul_of_nonneg_left hηη₁ h0).trans hRη
-      · exact (mul_nonpos_of_nonpos_of_nonneg h0 hηpos.le).trans hζ.le
-    · have hmax : max (H.time (Fin.last H.eventCount)) (t₀ - δ) ≤ t₀ :=
-        max_le ht₀.1 (by linarith)
-      exact (hclose t ⟨hmax.trans ht.1, by linarith [ht.2]⟩ t₀ ⟨hmax, by linarith⟩ x).1
-  · have := (le_div_iff₀ hS).mp hηS
-    linarith
-
-private theorem le_static_scale_of_neckRadius_le {H : RetainedCoreHistory.{u}}
-    {p₀ p : CutoffParameters} {δ₀ ρ₀ : ℝ}
-    {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
-    (hrec : H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records)
-    (hΛδ : p₀.recenterConstant * δ₀ ≤ 1 / 2) {X : ℝ} (hX : 0 < X)
-    (hρ : ρ₀ ≤ Real.sqrt (1 / (2 * X))) (i : Fin H.eventCount)
-    (b : (H.toHistory.event i).RetainedBoundaryIndex) :
-    X ≤ ((records i).static b).neck.scale := by
-  have hlt := hrec.inv_two_mul_sq_lt_static_scale hΛδ i b
-  have hρpos : 0 < ρ₀ :=
-    (p.neckRadius_pos _ (H.toHistory.time_nonneg i.succ)).trans_le (hrec.2.2.2.2.2.2.2 i)
-  have hsq : ρ₀ ^ 2 ≤ 1 / (2 * X) :=
-    calc ρ₀ ^ 2 ≤ Real.sqrt (1 / (2 * X)) ^ 2 := pow_le_pow_left₀ hρpos.le hρ 2
-      _ = 1 / (2 * X) := Real.sq_sqrt (by positivity)
-  have h2 : 2 * ρ₀ ^ 2 ≤ X⁻¹ :=
-    calc 2 * ρ₀ ^ 2 ≤ 2 * (1 / (2 * X)) := by linarith
-      _ = X⁻¹ := by rw [one_div, mul_inv, ← mul_assoc, mul_inv_cancel₀ two_ne_zero, one_mul]
-  have h3 := inv_anti₀ (by positivity) h2
-  rw [inv_inv] at h3
-  exact h3.trans hlt.le
-
-private theorem metricScalarAt_extendAt_eq (H : RetainedCoreHistory.{u})
-    (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
-    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
-      H.initialMetric (Fin.last H.eventCount)) {t : ℝ}
-    (hat : H.time (Fin.last H.eventCount) < t) (hts : t < s)
-    (y : (H.stage (Fin.last H.eventCount)).Carrier)
-    (ŷ : ((H.extendAt hend G hG hat hts).toHistory.stageAt
-      (H.extendAtTime hend G hG hat hts)).Carrier) (hŷ : HEq ŷ y) :
-    metricScalarAt ((H.extendAt hend G hG hat hts).toHistory.stageMetric
-        ((H.extendAt hend G hG hat hts).toHistory.activeStage
-          (H.extendAtTime hend G hG hat hts)) (H.extendAtTime hend G hG hat hts)) ŷ =
-      G.flow.scalar t y := by
-  have hlast : (H.extendAt hend G hG hat hts).toHistory.activeStage
-      (H.extendAtTime hend G hG hat hts) = Fin.last H.eventCount :=
-    H.activeStage_extendHorizon_eq_last (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
-      (H.extendAtTime hend G hG hat hts) hat.le
-  have hmet : (H.extendAt hend G hG hat hts).toHistory.stageMetric (Fin.last H.eventCount)
-      (H.extendAtTime hend G hG hat hts) = G.flow.base.metric t :=
-    H.stageMetric_extendHorizon_last_of_mem_Icc (hend ▸ hat.le) (G.closedPrefix t hat hts) hG
-      ⟨hat.le, le_rfl⟩
-  revert ŷ
-  change ∀ ŷ : ((H.extendAt hend G hG hat hts).toHistory.stage
-      ((H.extendAt hend G hG hat hts).toHistory.activeStage
-        (H.extendAtTime hend G hG hat hts))).Carrier, HEq ŷ y → _
-  generalize (H.extendAt hend G hG hat hts).toHistory.activeStage
-    (H.extendAtTime hend G hG hat hts) = k at hlast ⊢
-  subst hlast
-  intro ŷ hŷ
-  obtain rfl := eq_of_heq hŷ
-  rw [hmet]
-  rfl
 
 private theorem slab_metric_of_extendAt (H : RetainedCoreHistory.{u})
     (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
@@ -333,7 +213,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
         hcOn, hfail⟩ := hev
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
+        RetainedCoreHistory.Internal.exists_spatial_crossing_bad_point (H.prefixAt j.castSucc)
           (H.toHistory.event j).incoming (H.prefixRecords j.castSucc records)
           (fun y t => (H.toHistory.event j).incoming.flow.scalar t y * (t - H.time j.castSucc) < θ ∧
             ¬ H.CapWindowPoint records j.castSucc y t ((n : ℝ) + 1) (1 - 1 / ((n : ℝ) + 2)) ∧
@@ -350,7 +230,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
         H.inCutoffClass_prefixAt hH j.castSucc,
         ⟨(H.isContinuationSlab_event hH.2.2.1 j).1, H.event_initial j⟩,
         H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le
+        fun i b => RetainedCoreHistory.Internal.le_static_scale_of_neckRadius_le
           (H.isCanonicalCutoffRecordFamily_prefixAt j.castSucc hrec) hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨H.eventSlabsPinched_prefixAt j.castSucc hpinch, hpinch j⟩,
@@ -371,7 +251,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
         η₃, hη₃, hdOn, hgOn, hcOn, hfail⟩ := hterm
       obtain ⟨η, hη, hηs, hder2, hsl, ⟨S, -, hSle, hSη⟩, y, t, hat, ht₀t, htη, hts, hqR, hθ',
           hcwp, hcl⟩ :=
-        RetainedCoreHistory.exists_spatial_crossing_bad_point H G records
+        RetainedCoreHistory.Internal.exists_spatial_crossing_bad_point H G records
           (fun y t => G.flow.scalar t y * (t - H.time (Fin.last H.eventCount)) < θ ∧
             ¬ H.CapWindowPoint records (Fin.last H.eventCount) y t ((n : ℝ) + 1)
               (1 - 1 / ((n : ℝ) + 2)) ∧
@@ -384,7 +264,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
             ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, ht.2.2.2.2.1, ht.2.2.2.2.2.1, ht.2.2.2.2.2.2.1,
               ht.2.2.2.2.2.2.2⟩)
       exact ⟨H, s, G, p, p₀, records, δb, ρb, qs, t₀, η, t, y, hH, hG, hrec, hqn, hparn,
-        fun i b => RetainedCoreHistory.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
+        fun i b => RetainedCoreHistory.Internal.le_static_scale_of_neckRadius_le hrec hH.2.2.2.2
           (mul_pos (by positivity) (hq0 n)) hρb i b,
         ⟨hpinch, hpG⟩, ⟨hcan, hder, hgrad, hspat, hncL⟩, ⟨ht₀, hcb, hdb, hgb, hsb, hnc⟩,
         ⟨hη, hηs, hder2, hsl, fun i b =>
@@ -425,7 +305,7 @@ theorem strongSpatialCrossingContinuation_holds (P₀ : OrientedThreeStage.{u})
     fun n => by rw [htime n]; exact (hbad n).1
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (τ n)) (τ n)) (ŷ n) = (G n).flow.scalar (t n) (y n) :=
-    fun n => RetainedCoreHistory.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
+    fun n => RetainedCoreHistory.Internal.metricScalarAt_extendAt_eq (H n) (hH n).2.1 (G n) (hG n).2
       (hbad n).1 (hts n) (y n) (ŷ n) (hŷ n)
   have hdin := fun n => (H n).derivativeBound_inputs_extendAt (hH n).2.1 (G n) (hG n).2 (hbad n).1
     (hts n) (hq0 n).le (hslabs n).2.1

@@ -62,29 +62,6 @@ private lemma mixedFrameAngleCoefficientPolynomial (r : ℝ) :
     ∑ n : Fin 2, (![0, -3] : Fin 2 → ℝ) n * r ^ (n : ℕ) = -3 * r := by
   simp [Fin.sum_univ_succ]
 
-/-- Simultaneous negation preserves a positive fixed-frame low coordinate. -/
-private lemma orientedLowCoordinate_eq_of_fixedFrameCoordinates_neg
-    (a b d q u : ℝ) (v : Fin 2 → ℝ)
-    (hcoords :
-      (EuclideanPlane.frame (RealSymmetric2.lowVector a b d)).transpose.mulVec v =
-        ![q, u]) (hq : 0 < q) :
-    (OrientedEigenframe.frame a b d (WithLp.toLp 2 (-v))).transpose.mulVec (-v) 0 = q := by
-  -- Negating the input flips the oriented frame and the updated coordinates together.
-  have hinner : inner ℝ (RealSymmetric2.lowVector a b d)
-      (WithLp.toLp 2 v) = q := by
-    have hzero := congrArg (fun w : Fin 2 → ℝ ↦ w 0) hcoords
-    simpa [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.transpose_apply,
-      EuclideanPlane.frame, PiLp.inner_apply, mul_comm] using hzero
-  have hinnerNe : inner ℝ (RealSymmetric2.lowVector a b d)
-      (WithLp.toLp 2 v) ≠ 0 := by
-    rw [hinner]
-    exact ne_of_gt hq
-  rw [WithLp.toLp_neg,
-    orientedEigenframe_frame_negate_gradient_of_inner_ne_zero a b d
-      (WithLp.toLp 2 v) hinnerNe]
-  simp only [Matrix.transpose_neg, Matrix.neg_mulVec, Matrix.mulVec_neg, neg_neg]
-  exact orientedEigenframe_lowCoordinate_eq_of_positive_coordinate a b d q u v hcoords hq
-
 /-- The independent raw amplitude has its unit removable value at radius zero. -/
 private lemma mixedIndependentRawAmplitude_zeroRadius (b : ℝ) :
     mixedIndependentRawAmplitude b 0 2 1 = 1 := by
@@ -96,38 +73,6 @@ private lemma mixedIndependentRawAmplitude_zeroRadius (b : ℝ) :
     mixedIndependentRawAmplitude b 0 2 1 =
         (observableMap b (0, 2, 1)).amplitudeRatio := hraw.symm
     _ = 1 := hamp
-
-/-- The tangent quotient of two fixed low-vector frames is expressed by their
-    off-diagonal entries and low-frame gaps. -/
-private lemma mixedCanonicalFrameSlope_eq_lowVectorQuotient
-    (a₁ b₁ d₁ a₂ b₂ d₂ : ℝ)
-    (h₁ : RealSymmetric2.lowDenom a₁ b₁ d₁ ≠ 0)
-    (h₂ : RealSymmetric2.lowDenom a₂ b₂ d₂ ≠ 0) :
-    (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
-        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 1 0 /
-      (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁) *
-        EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂)) 0 0 =
-      (-(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
-          (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) /
-        ((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
-            (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂)) := by
-  -- Expand the two low-vector frames only at this small algebraic interface.
-  have hmul := Matrix.two_mul_expl
-    (EuclideanPlane.frame (RealSymmetric2.lowVector a₁ b₁ d₁))
-    (EuclideanPlane.frame (RealSymmetric2.lowVector a₂ b₂ d₂))
-  rw [hmul.2.2.1, hmul.1]
-  simp only [EuclideanPlane.frame, EuclideanPlane.perp_apply,
-    RealSymmetric2.lowVector, RealSymmetric2.lowRaw, PiLp.smul_apply, PiLp.toLp_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
-  calc
-    _ = (-(b₁ * (d₂ - RealSymmetric2.low a₂ b₂ d₂) +
-            (d₁ - RealSymmetric2.low a₁ b₁ d₁) * b₂) *
-          ((RealSymmetric2.lowDenom a₁ b₁ d₁)⁻¹ * (RealSymmetric2.lowDenom a₂ b₂ d₂)⁻¹)) /
-        (((d₁ - RealSymmetric2.low a₁ b₁ d₁) *
-            (d₂ - RealSymmetric2.low a₂ b₂ d₂) - b₁ * b₂) *
-          ((RealSymmetric2.lowDenom a₁ b₁ d₁)⁻¹ * (RealSymmetric2.lowDenom a₂ b₂ d₂)⁻¹)) := by
-      congr 1 <;> ring
-    _ = _ := mul_div_mul_right _ _ (mul_ne_zero (inv_ne_zero h₁) (inv_ne_zero h₂))
 
 /-- The lower-left/upper-left slope is unchanged by a nonzero global scalar sign. -/
 private lemma mixedFrameSlope_smul_invariant
@@ -361,9 +306,7 @@ private lemma mixedRawFrameAngleSlope_eq_canonical_of_projectionDomain
       simpa [F₂, M₂, independentSecondMetric, t₂] using hframe
     · right
       simpa [F₂, M₂, independentSecondMetric, t₂] using hframe
-  have hfixed := mixedCanonicalFrameSlope_eq_lowVectorQuotient
-    (r ^ 2 * t₁.1) (r * t₁.2.1) t₁.2.2
-    (r ^ 2 * t₂.1) (r * t₂.2.1) t₂.2.2 hdenomFirst hdenomSecond
+  have hfixed := RealSymmetric2.lowFrameProduct_entryRatio hdenomFirst hdenomSecond
   have hfixed' :
       (F₁ * F₂) 1 0 / (F₁ * F₂) 0 0 = canonicalFrameSlope θ r := by
     have hm1 : independentRadiusFirstMetricTriple (θ, r) =
@@ -856,7 +799,7 @@ private lemma mixedIndependentRawAmplitude_eq_secondGradientLow_of_signedFrame
       rw [Matrix.mulVec_neg, hgradFixedSecond]
       ext i
       fin_cases i <;> simp
-    have hcoord := orientedLowCoordinate_eq_of_fixedFrameCoordinates_neg
+    have hcoord := OrientedEigenframe.lowCoord_neg_eq_of_pos
       (r ^ 2 * t₂.1) (r * t₂.2.1) t₂.2.2 Glo (r * Ghi) v₂
       hgradFixedSecond hGlo
     simpa [hmetricSecond, M₂, t₂, v₂, Glo, Ghi, RealSymmetric2.matrix] using hcoord

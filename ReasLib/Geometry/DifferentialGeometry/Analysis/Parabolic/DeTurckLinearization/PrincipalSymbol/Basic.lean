@@ -7,7 +7,6 @@ Source: https://github.com/qinz1yang/differential-geometry
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Formula
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
 
 open Set Function
@@ -31,28 +30,6 @@ variable [hSigma : SigmaCompactSpace M] [hT2 : T2Space M]
 
 section Output
 
-omit [NeZero (Module.finrank ℝ E)] hSigma hT2 hBoundaryless in
-private lemma centeredChartTangentBasis_repr_apply_add (x : M)
-    (v₁ v₂ : TangentSpace I x)
-    (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
-      (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₁ i +
-        (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v₂ i := by
-  exact congrArg
-    (fun p : Fin (Module.finrank ℝ E) →₀ ℝ => p i)
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr.map_add v₁ v₂)
-
-omit [NeZero (Module.finrank ℝ E)] hSigma hT2 hBoundaryless in
-private lemma centeredChartTangentBasis_repr_apply_smul (x : M)
-    (a : ℝ) (v : TangentSpace I x)
-    (i : Fin (Module.finrank ℝ E)) :
-    (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (a • v) i =
-      a * (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr v i := by
-  have h := congrArg
-    (fun p : Fin (Module.finrank ℝ E) →₀ ℝ => p i)
-    ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr.map_smul a v)
-  simpa only [Finsupp.smul_apply, smul_eq_mul] using h
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
 def deTurckCorrectionSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
@@ -70,28 +47,28 @@ def deTurckCorrectionSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ :
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [RicciLinearization.Internal.centeredChartTangentBasis_repr_apply_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [RicciLinearization.Internal.centeredChartTangentBasis_repr_apply_smul]
       ring)
     (fun v w₁ w₂ => by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [RicciLinearization.Internal.centeredChartTangentBasis_repr_apply_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [RicciLinearization.Internal.centeredChartTangentBasis_repr_apply_smul]
       ring) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
 

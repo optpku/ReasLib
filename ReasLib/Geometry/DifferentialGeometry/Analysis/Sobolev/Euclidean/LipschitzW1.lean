@@ -22,7 +22,6 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-@[deprecated_arg hB _hB (since := "2026-12-15")]
 theorem lip_of_local_comp
     {f : E → ℝ} {B : ℝ≥0}
     (hf : LocallyLipschitz f) (hf_support : HasCompactSupport f)

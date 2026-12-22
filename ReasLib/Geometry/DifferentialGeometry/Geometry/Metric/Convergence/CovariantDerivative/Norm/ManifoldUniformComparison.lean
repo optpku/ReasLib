@@ -137,15 +137,6 @@ theorem exists_manifold_uniform_iterated_covariant_derivative_norm_comparison
     covariant_derivative_norm_comparison_of_intrinsic_metric_equivalence g gRef T p
       (x := x) hC (hequiv x hx) 1 Cc zero_le_one hCc hF3 r hr0 hrp
 
-private theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    (A B R : SmoothRiemannianMetric I M) (q : ℕ) (x : M) :
-    metricDerivNorm q A B R x =
-      Real.sqrt (normSq0S R x (2 + q)
-        (iterCov R 2 (metricTensorField A - metricTensorField B) q x)) := by
-  classical
-  exact metricDerivNorm_eq_iterCov A B R q
-
 theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
     (p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
@@ -190,7 +181,7 @@ theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
       _ ≤ (F * (1 + Cc)) * S := by nlinarith [mul_nonneg hF (mul_nonneg hCc hS)]
   · have hc := hcomp u hu g gRef heq hb (metricTensorField A - metricTensorField B)
       x hx r (Nat.pos_of_ne_zero hr0) hr
-    simp_rw [← metricDerivNorm_eq_sqrt_normSq_iterCov] at hc
+    simp_rw [← Internal.metric_deriv_norm_eq_iterCov] at hc
     calc
       metricDerivNorm r A B g x ≤ Real.sqrt (C ^ (2 + r)) *
           (metricDerivNorm r A B gRef x + Cc *

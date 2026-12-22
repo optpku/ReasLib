@@ -192,6 +192,27 @@ def standardExteriorEquiv : (p : ℕ) →
   | 1 => exteriorPower.oneEquiv B Ω[B⁄A]
   | p + 2 => LinearEquiv.refl B _
 
+section
+
+variable {B B' : Type u} [CommRing B] [CommRing B']
+
+/-- The image of an index for a basic form under a ring homomorphism. -/
+def generatorMap (b : B →+* B') (p : ℕ) : Generator B p → Generator B' p :=
+  fun x ↦ (b x.1, fun i ↦ b (x.2 i))
+
+/-- The semilinear map on free basic-form modules induced by a map of total rings. -/
+def freeMap (b : B →+* B') (p : ℕ) : Free B p →ₛₗ[b] Free B' p :=
+  (Finsupp.lmapDomain B' B' (generatorMap b p)).comp
+    (Finsupp.mapRange.linearMap b.toSemilinearMap)
+
+/-- The free basic-form map applies the total-ring map to coefficients and entries. -/
+theorem freeMap_single (b : B →+* B') (p : ℕ) (x : Generator B p) (c : B) :
+    freeMap b p (Finsupp.single x c) =
+      Finsupp.single (generatorMap b p x) (b c) := by
+  simp [freeMap]
+
+end
+
 namespace SquareNaturality
 
 variable {A A' B B' : Type u}
@@ -201,15 +222,6 @@ variable [Algebra A B] [Algebra A' B']
 /-- Apply the total-ring map to a free differential symbol and its coefficient. -/
 def differentialSymbols (b : B →+* B') : (B →₀ B) →ₛₗ[b] (B' →₀ B') :=
   (Finsupp.lmapDomain B' B' b).comp (Finsupp.mapRange.linearMap b.toSemilinearMap)
-
-/-- Apply a total-ring map to every entry of a basic-form index. -/
-def basicIndex (b : B →+* B') (p : ℕ) : Generator B p → Generator B' p :=
-  fun x ↦ (b x.1, fun i ↦ b (x.2 i))
-
-/-- The free basic-form map uses the same specified coefficient homomorphism. -/
-def basicSymbols (b : B →+* B') (p : ℕ) : Free B p →ₛₗ[b] Free B' p :=
-  (Finsupp.lmapDomain B' B' (basicIndex b p)).comp
-    (Finsupp.mapRange.linearMap b.toSemilinearMap)
 
 end SquareNaturality
 

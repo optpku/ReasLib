@@ -18,7 +18,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Exponential.GaussLemma.Pul
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.Seminorm.Radial
 import Mathlib.Geometry.Manifold.Riemannian.PathELength
 
-
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Analysis.Calculus
@@ -56,7 +55,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 section LengthBookkeeping
-
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem subArc_of_minimizer_is_minimizer
@@ -135,7 +133,6 @@ end LengthBookkeeping
 section RadialUniqueMinimizer
 
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem radialDist_endpoint_le_pathELength
@@ -1441,7 +1438,6 @@ section LocalRadialIdentification
 
 variable [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)]
 
-
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] [NeZero (Module.finrank ℝ E)] in
 private lemma radialCurve_contMDiffOn_Icc
     (g : SmoothRiemannianMetric I M) (p : M) (a : E)
@@ -1742,10 +1738,9 @@ theorem local_radial_identification_of_minimizer
     have := hφ_eq (t₀ + s) hs'
     rw [hq_def]; exact this
 
-
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-private lemma norm_le_sqrt_inner_div_sqrt_coercive
+protected lemma Internal.norm_le_sqrt_inner_div_sqrt_coercive
     (g : SmoothRiemannianMetric I M) (c : M) (x : E) :
     ‖x‖ ≤ Real.sqrt (g.inner c x x) / Real.sqrt (metricCoerciveConst (I := I) g c) := by
   have hc_pos : 0 < metricCoerciveConst (I := I) g c := metricCoerciveConst_pos (I := I) g c
@@ -1896,7 +1891,7 @@ private theorem path_confined_to_normalBall
       rw [hK_def]
       refine ⟨ψ (γ s), ?_, ?_⟩
       · rw [Metric.mem_closedBall, dist_zero_right]
-        have hnb := norm_le_sqrt_inner_div_sqrt_coercive (I := I) g c (ψ (γ s))
+        have hnb := Internal.norm_le_sqrt_inner_div_sqrt_coercive (I := I) g c (ψ (γ s))
         rw [← hsc_def] at hnb
         have hρs_eq : Real.sqrt (g.inner c (ψ (γ s)) (ψ (γ s))) = ρ s := rfl
         rw [hρs_eq] at hnb

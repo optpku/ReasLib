@@ -34,13 +34,10 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-
 def standardCapRho (r : ℝ) : ℝ := if r ≤ 0 then 0 else Real.exp (-1 / r)
-
 
 def standardCapEta (r : ℝ) : ℝ :=
   standardCapRho (1 - r) / (standardCapRho r + standardCapRho (1 - r))
-
 
 def standardCapA0 : ℝ := Real.pi / Real.sqrt 2 - 1 / 2
 
@@ -48,7 +45,6 @@ def standardCapL : ℝ := standardCapA0 + 1
 
 theorem standardCapL_eq_transitionEnd :
     standardCapL = DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd := rfl
-
 
 def standardCapAngle (r : ℝ) : ℝ :=
   (Real.sqrt 2)⁻¹ * ∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)
@@ -60,7 +56,7 @@ def standardCapInner (x v w : ThreeSpace) : ℝ :=
     (standardCapWarp ‖x‖ / ‖x‖) ^ 2 * ⟪v, w⟫_ℝ +
       (1 - (standardCapWarp ‖x‖ / ‖x‖) ^ 2) * ⟪x, v⟫_ℝ * ⟪x, w⟫_ℝ / ‖x‖ ^ 2
 
-private theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
+protected theorem Internal.standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = expNegInvGlue r := by
   by_cases hr : r ≤ 0
   · simp [standardCapRho, expNegInvGlue, hr]
   · simp only [standardCapRho, expNegInvGlue, ite_eq_right hr]
@@ -69,7 +65,7 @@ private theorem standardCapRho_eq_expNegInvGlue (r : ℝ) : standardCapRho r = e
 
 private theorem standardCapEta_eq_smoothTransition (x : ℝ) :
     standardCapEta x = Real.smoothTransition (1 - x) := by
-  simp only [standardCapEta, Real.smoothTransition, standardCapRho_eq_expNegInvGlue,
+  simp only [standardCapEta, Real.smoothTransition, Internal.standardCapRho_eq_expNegInvGlue,
     sub_sub_cancel]
   rw [add_comm]
 
@@ -93,7 +89,7 @@ private theorem standardCapAngle_eq (r : ℝ) :
   simp only [standardCapAngle, DifferentialGeometry.PDE.RicciFlow.StandardCap.angle, one_div]
   rw [h1]
 
-private theorem standardCapWarp_eq_warpingFunction (r : ℝ) :
+protected theorem Internal.standardCapWarp_eq_warpingFunction (r : ℝ) :
     standardCapWarp r = DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction r := by
   simp only [standardCapWarp, DifferentialGeometry.PDE.RicciFlow.StandardCap.warpingFunction,
     standardCapAngle_eq]
@@ -112,7 +108,7 @@ theorem exists_unique_standardCapMetric :
     · rw [DifferentialGeometry.PDE.RicciFlow.StandardCap.metric_inner_of_ne_zero hx,
         standardCapInner, ite_eq_right hx]
       rw [DifferentialGeometry.Geometry.Riemannian.radialBilinearField_apply]
-      simp only [standardCapWarp_eq_warpingFunction]
+      simp only [Internal.standardCapWarp_eq_warpingFunction]
       field_simp
   exact ⟨DifferentialGeometry.PDE.RicciFlow.StandardCap.metric, hinner, fun g' hg' =>
     SmoothRiemannianMetric.ext_inner fun x v w => (hg' x v w).trans (hinner x v w).symm⟩
@@ -134,7 +130,7 @@ theorem standardCapConformalCoordinate_eq_conformalCoordinate (r : Ioi (0 : ℝ)
     DifferentialGeometry.PDE.RicciFlow.StandardCap.conformalCoordinate, standardCapL,
     standardCapA0, DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionEnd,
     DifferentialGeometry.PDE.RicciFlow.StandardCap.transitionStart, div_eq_mul_inv]
-  simp only [standardCapWarp_eq_warpingFunction]
+  simp only [Internal.standardCapWarp_eq_warpingFunction]
   rw [intervalIntegral.integral_const_mul]
 
 theorem standardCapConformalCoordinate_bijective :
@@ -151,7 +147,6 @@ theorem standardCapConformalCoordinate_bijective :
       DifferentialGeometry.PDE.RicciFlow.StandardCap.conformalRadius_pos y⟩, ?_⟩
     rw [standardCapConformalCoordinate_eq_conformalCoordinate,
       DifferentialGeometry.PDE.RicciFlow.StandardCap.conformalCoordinate_conformalRadius]
-
 
 def standardCapRadiusOfZ (z : ℝ) : ℝ :=
   (Function.invFun standardCapConformalCoordinate z).1
@@ -173,7 +168,6 @@ namespace OrientedThreeStage
 
 open DifferentialGeometry.Topology.ClosedOrientedManifold
 
-
 structure _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab (P : OrientedThreeStage.{u}) (a s : ℝ) where
   lt : a < s
   flow : SolutionOn (I := ThreeModel) (M := P.Carrier) (RealTimeInterval.closedOpen a s lt)
@@ -192,7 +186,6 @@ open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-
 def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.riemannNorm (t : ℝ) (x : P.Carrier) : ℝ :=
   Real.sqrt (normSq0S (G.flow.base.metric t) x 4 (G.flow.base.rm04 t x))
 
@@ -201,14 +194,12 @@ def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.ter
     ∃ a' ∈ Ico a s, ∃ K : ℝ, 0 ≤ K ∧
       ∀ y ∈ U, ∀ t ∈ Ico a' s, G.riemannNorm t y ≤ K}
 
-
 theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.terminalRegularRegion_isOpen : IsOpen G.terminalRegularRegion := by
   rw [isOpen_iff_mem_nhds]
   rintro x ⟨U, hU, hxU, a', ha', K, hK, hbound⟩
   apply Filter.mem_of_superset (hU.mem_nhds hxU)
   intro y hy
   exact ⟨U, hU, hy, a', ha', K, hK, hbound⟩
-
 
 def _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.terminalRegularOpen : TopologicalSpace.Opens P.Carrier :=
   ⟨G.terminalRegularRegion, G.terminalRegularRegion_isOpen⟩
@@ -308,7 +299,6 @@ theorem oldOutput_injective : Function.Injective E.oldOutput := by
   exact Subtype.ext (E.transition.trace.capping.coreEmbedding.injective
     (E.transition.trace.presentation.injective hpres))
 
-
 theorem regularCrossing_right_unique {p : P.Carrier} {q r : Q.Carrier}
     (hq : E.RegularCrossing p q) (hr : E.RegularCrossing p r) : q = r := by
   obtain ⟨x, _, hxp, hxq⟩ := hq
@@ -316,7 +306,6 @@ theorem regularCrossing_right_unique {p : P.Carrier} {q r : Q.Carrier}
   have hxy : x = y := Subtype.ext (Subtype.ext (hxp.trans hyp.symm))
   subst y
   exact hxq.symm.trans hyr
-
 
 theorem regularCrossing_left_unique {p r : P.Carrier} {q : Q.Carrier}
     (hp : E.RegularCrossing p q) (hr : E.RegularCrossing r q) : p = r := by

@@ -47,33 +47,33 @@ namespace RealSymmetricMatrixSpace
 variable {n : ℕ}
 
 /-- The real symmetric submodule inherits the identity-induced Frobenius normed group. -/
-@[expose] instance symmetricMatrixNormedAddCommGroup :
+instance symmetricMatrixNormedAddCommGroup :
     NormedAddCommGroup (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   @Submodule.normedAddCommGroup ℝ _ _ Matrix.identityFrobeniusNormedAddCommGroup _
     (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ))
 
 /-- The Frobenius metric on the real symmetric submodule is the metric of its normed group. -/
-@[expose] instance (priority := 1100) symmetricMatrixMetricSpace :
+instance (priority := 1100) symmetricMatrixMetricSpace :
     MetricSpace (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   symmetricMatrixNormedAddCommGroup.toMetricSpace
 
 /-- The Frobenius pseudometric on real symmetric matrices is induced by their normed group. -/
-@[expose] instance (priority := 1100) symmetricMatrixPseudoMetricSpace :
+instance (priority := 1100) symmetricMatrixPseudoMetricSpace :
     PseudoMetricSpace (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   symmetricMatrixNormedAddCommGroup.toPseudoMetricSpace
 
 /-- The uniformity on real symmetric matrices is induced by the Frobenius metric. -/
-@[expose] instance (priority := 1100) symmetricMatrixUniformSpace :
+instance (priority := 1100) symmetricMatrixUniformSpace :
     UniformSpace (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   symmetricMatrixNormedAddCommGroup.toPseudoMetricSpace.toUniformSpace
 
 /-- The topology on real symmetric matrices is induced by the Frobenius metric. -/
-@[expose] instance (priority := 1100) symmetricMatrixTopologicalSpace :
+instance (priority := 1100) symmetricMatrixTopologicalSpace :
     TopologicalSpace (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   symmetricMatrixNormedAddCommGroup.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
 /-- The real symmetric submodule is a real normed space for the inherited Frobenius norm. -/
-@[expose] instance symmetricMatrixNormedSpace :
+instance symmetricMatrixNormedSpace :
     NormedSpace ℝ (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   @Submodule.normedSpace ℝ ℝ _ _ _ _
     (Matrix.identityFrobeniusNormedAddCommGroup (n := n)).toSeminormedAddCommGroup
@@ -81,7 +81,7 @@ variable {n : ℕ}
     (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ))
 
 /-- The real symmetric submodule inherits the identity-induced Frobenius inner product. -/
-@[expose] instance symmetricMatrixInnerProductSpace :
+instance symmetricMatrixInnerProductSpace :
     InnerProductSpace ℝ (selfAdjointMatricesSubmodule (1 : Matrix (Fin n) (Fin n) ℝ)) :=
   @Submodule.innerProductSpace ℝ _ _
     (Matrix.identityFrobeniusNormedAddCommGroup (n := n)).toSeminormedAddCommGroup

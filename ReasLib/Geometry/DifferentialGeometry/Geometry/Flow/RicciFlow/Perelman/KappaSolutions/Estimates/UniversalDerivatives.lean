@@ -8,7 +8,6 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Ka
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.Estimates.MixedDerivatives
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TimeDerivatives.Scaling
 
-
 set_option autoImplicit false
 noncomputable section
 
@@ -27,28 +26,21 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-private theorem threeSpace_finrank : Module.finrank ℝ ThreeSpace = 3 := by
-  simp [ThreeSpace]
-
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
-  ⟨by rw [threeSpace_finrank]; norm_num⟩
-
+  ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
 def mixedCurvatureWeight (a b : ℕ) : ℝ := 1 + (a : ℝ) / 2 + b
-
 
 def UniversalMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
     IsAncientKappaSolution (I := I3) kappa F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
 
-
 def RoundMixedJetBound (a b : ℕ) (C : ℝ) : Prop :=
   ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
     IsAncientKappaSolution (I := I3) kappa F →
     IsShrinkingSphericalSpaceFormFlow (I := I3) F → ∀ t ≤ 0, ∀ x : F.M,
       mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b
-
 
 theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧
@@ -57,7 +49,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
         ¬ IsShrinkingSphericalSpaceFormFlow (I := I3) F → ∀ t ≤ 0, ∀ x : F.M,
           mixedCurvatureNorm F.S a b t x ≤ C * F.S.scalar t x ^ mixedCurvatureWeight a b := by
   obtain ⟨C, hC, hbound⟩ := exists_normalized_klim_mixed_jet_bound (I := I3)
-    threeSpace_finrank universalKappaConstant 0 le_rfl a b
+    finrank_threeSpace_eq_three universalKappaConstant 0 le_rfl a b
   refine ⟨C, hC, ?_⟩
   intro kappa F hF hnotround t ht x
   set Q : ℝ := F.S.scalar t x with hQdef
@@ -65,7 +57,7 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hG : KLim universalKappaConstant (universalNormalizedFlow F hF ht x) :=
     ancientKappaThree_toKLim (universalNormalizedFlow F hF ht x)
       (universalNormalizedFlow_isAncientKappaSolution_universal F hF hnotround ht x)
-      threeSpace_finrank
+      finrank_threeSpace_eq_three
   have hbase : (universalNormalizedFlow F hF ht x).S.scalar 0
       (universalNormalizedFlow F hF ht x).basepoint = 1 :=
     universalNormalizedFlow_scalarAtBase F hF ht x
@@ -85,7 +77,6 @@ theorem exists_universal_mixed_jet_bound_of_not_round (a b : ℕ) :
   have hw : 0 < Q ^ mixedCurvatureWeight a b := Real.rpow_pos_of_pos hQ _
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
-
 
 theorem exists_universal_mixed_jet_bound (a b : ℕ) {C₁ : ℝ}
     (hround : RoundMixedJetBound.{u} a b C₁) :

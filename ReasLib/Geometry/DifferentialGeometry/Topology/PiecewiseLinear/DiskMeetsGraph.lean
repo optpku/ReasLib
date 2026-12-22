@@ -60,13 +60,6 @@ section Arms
 variable {K : Geometry.SimplicialComplex ℝ E3} {N N' : Set E3} {C : E3 → Set E3}
   {D Dbd : Finset E3 → Set E3} {h : E3 → E3}
 
-theorem IsTube.rim_subset_frontier_inter_frontier (ht : IsTube K N C D Dbd h N') {f : Finset E3}
-    (hf : f ∈ K.faces) (hfc : f.card = 2) {a : E3} (ha : a ∈ K.vertices) (haf : a ∈ f) :
-    Dbd f ⊆ frontier (C a) ∩ frontier N := by
-  intro x hx
-  rw [← ht.splitProper f hf hfc] at hx
-  exact ⟨ht.splitDisk_subset_frontier ha hf hfc haf hx.1, hx.2⟩
-
 theorem IsTube.isConnected_frontier_inter_frontier (ht : IsTube K N C D Dbd h N') {v : E3}
     (hv : v ∈ K.vertices) : IsConnected (frontier (C v) ∩ frontier N) :=
   (ht.freeFaceConnected v hv).subset_closure sdiff_subset
@@ -1173,7 +1166,7 @@ theorem section33_disk_meets_graph
   have hrimFr : ∀ f ∈ K.faces, f.card = 2 → v₁ ∈ f →
       Ebd f ⊆ h '' (frontier (C v₁) ∩ frontier N) := fun f hf hfc hvf => by
     rw [hd.rimEq f hf hfc]
-    exact image_mono (ht.rim_subset_frontier_inter_frontier hf hfc hv₁ hvf)
+    exact image_mono (ht.rim_subset_freeFace hf hfc hv₁ hvf)
   obtain ⟨w₂, hw₂⟩ : (Ebd e₂).Nonempty := by
     obtain ⟨φ⟩ := hpc₂.isSphere
     obtain ⟨v, hv⟩ := (NormedSpace.sphere_nonempty (x := (0 : EuclideanSpace ℝ (Fin 2)))

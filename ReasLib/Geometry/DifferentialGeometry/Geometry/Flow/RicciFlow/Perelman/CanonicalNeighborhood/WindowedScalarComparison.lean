@@ -52,8 +52,8 @@ private theorem abs_ricciTensor_le_of_rmNormSq_le
       _ ≤ K ^ 2 * g.inner z a a * g.inner z b b * g.inner z c c :=
         riemannOp_normSq_le_of_rmNormSq_le g z hrm a b c
       _ = _ := by
-        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (inner_self_nonneg g z a),
-          Real.sq_sqrt (inner_self_nonneg g z b), Real.sq_sqrt (inner_self_nonneg g z c)]
+        rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (metric_inner_self_nonneg g z a),
+          Real.sq_sqrt (metric_inner_self_nonneg g z b), Real.sq_sqrt (metric_inner_self_nonneg g z c)]
   have hh := abs_ricciTensor_le_of_riemannOp_le g hKr v w
   simpa only [show Module.finrank ℝ ThreeSpace = 3 from by simp [ThreeSpace], Nat.cast_ofNat] using hh
 
@@ -61,7 +61,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     {delta kappa K : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t) (hK : 0 ≤ K)
     {s : ℝ} (hs : s ∈ Icc (-modelDepth delta) 0) {y : W.model.M}
-    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius delta))
+    (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt delta))
     (hrm : W.model.rmNormSq s y ≤ K ^ 2) :
     |metricScalarAt (rescaledMetric S t (S.scalar t x) W.scalar_pos s) (W.embedding y) -
       W.model.S.scalar s y| ≤ scalarComparisonC 3 delta (3 * K) := by
@@ -77,7 +77,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
     refine ⟨?_⟩
     exact MetricComplete.complete (W.model.atTime 0)
       (W.model_ancient.complete 0 (by change (0 : ℝ) ≤ 0; exact le_rfl))
-  have hR : 0 < modelRadius delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt delta := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have horder : 2 ≤ modelOrder delta := by
     have hh := Nat.one_le_ceil_iff.mpr (inv_pos.mpr W.eps_pos)
     change 2 ≤ ⌈delta⁻¹⌉₊ + 1
@@ -94,7 +94,7 @@ theorem WindowedModelWitness.scalar_sub_le_of_model_curvature_bound
   have hric := abs_ricciTensor_le_of_rmNormSq_le (witnessModelMetric F h s) y' hK hmodelnorm
   have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I3)
     (witnessModelMetric F h s) (witnessPullbackMetric F ghat s) hEq hJet1 hJet2
-    (show y' ∈ Subtype.val ⁻¹' riemannianClosedBallOf (h 0) W.model.basepoint (modelRadius delta)
+    (show y' ∈ Subtype.val ⁻¹' riemannianClosedBallOf (h 0) W.model.basepoint (Real.invSqrt delta)
       from hy) hric
   rw [witnessPullbackMetric, openPullbackMetric_scalar, witnessModelMetric,
     metricScalarAt_restrictOpen] at hmain
@@ -105,7 +105,7 @@ theorem WindowedModelWitness.scalar_ratio_sub_one_le_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     |S.scalar t (W.embedding y) / (S.scalar t x * W.model.S.scalar 0 y) - 1| ≤
       243 * C2 * (1 + 3 * C2) * delta := by
@@ -154,7 +154,7 @@ theorem WindowedModelWitness.scalar_bounds_on_canonical_domain
     {delta kappa eps C1 C2 : ℝ} {x : M} {t : ℝ}
     (W : WindowedModelWitness delta kappa S x t)
     (K : CanonicalWitness W.model.S eps C1 C2 W.model.basepoint 0)
-    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ modelRadius delta)
+    (hdelta : delta ≤ 1 / 4) (hbuffer : 2 * C1 ≤ Real.invSqrt delta)
     (hsmall : 486 * C2 * (1 + 3 * C2) * delta ≤ 1)
     {y : W.model.M} (hy : y ∈ K.domain.carrier) :
     (2 * C2)⁻¹ * S.scalar t x ≤ S.scalar t (W.embedding y) ∧

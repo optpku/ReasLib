@@ -58,7 +58,7 @@ lemma bound (x y z : ℝ) (x0 : 0 < x) (x1 : x < 1) (y0 : 0 < y) (y1 : y < 1) (z
   calc
     _ ≤ x * (1 -x) * y * (1 - y) * z * (1 - z) / (2 * √(1 - x) * √(x * z) * (1 - y * z)) := by
       refine div_le_div₀ (by positivity) (le_refl _) (by positivity) ?_
-      rwa [mul_le_mul_iff_of_pos_right] <;> linarith
+      rwa [mul_le_mul_iff_of_pos_right]
     _ ≤ x * (1 -x) * y * (1 - y) * z * (1 - z) / (2 * √(1 - x) * √(x * z) * 2 * √(1 - y) * √((1 - z) * y)) := by
       refine div_le_div₀ (by positivity) (le_refl _) (by positivity) ?_
       rw [mul_assoc, mul_assoc]

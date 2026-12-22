@@ -44,7 +44,7 @@ theorem ClosedSubspace.IsAssociated.hom_ext
     {g g' : X ⟶ Z} (hg : g ≫ i = f) (hg' : g' ≫ i = f) :
     g = g' := by
   have hclosed := hi.toIsClosedImmersion.isClosedEmbedding
-  haveI : Mono i.toShHom :=
+  have : Mono i.toShHom :=
     SheafedSpace.mono_of_base_injective_of_stalk_epi i.toShHom hclosed.injective
       fun z => by
         have hpush : IsIso (Z.presheaf.stalkPushforward CommRingCat i.base z) :=
@@ -58,7 +58,7 @@ theorem ClosedSubspace.IsAssociated.hom_ext
           Z.presheaf.stalkPushforward CommRingCat i.base z)
         exact epi_comp' (ConcreteCategory.epi_of_surjective _ hsurj)
           (@IsIso.epi_of_iso _ _ _ _ _ hpush)
-  haveI : Mono i := forgetToSheafedSpace.mono_of_mono_map
+  have : Mono i := forgetToSheafedSpace.mono_of_mono_map
     (inferInstance : Mono i.toShHom)
   exact (cancel_mono i).mp (hg.trans hg'.symm)
 
@@ -76,7 +76,7 @@ theorem ClosedSubspace.IsAssociated.overHom_subsingleton
 theorem ClosedSubspace.IsAssociated.overIso_subsingleton
     (hi : ClosedSubspace.IsAssociated i I) (f : X ⟶ Y) :
     Subsingleton (Over.mk f ≅ Over.mk i) := by
-  letI := hi.overHom_subsingleton f
+  let := hi.overHom_subsingleton f
   exact ⟨fun e e' => Iso.ext (Subsingleton.elim e.hom e'.hom)⟩
 
 end AlgebraicGeometry.LocallyRingedSpace

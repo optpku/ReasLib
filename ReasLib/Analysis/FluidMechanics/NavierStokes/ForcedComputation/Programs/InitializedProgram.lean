@@ -22,7 +22,7 @@ def hasTimeCollar (c : ℝ) (V : Velocity) : Prop :=
 
 def collarSwitch (c : ℝ) (U V : Velocity) : Velocity :=
   letI := ShearFlows.oneTwentyEightAtLeastTwo
-  letI := ShearFlows.twoAtLeastTwo
+  letI := Numerals.twoAtLeastTwo
   fun y =>
   (1 - Real.smoothTransition (128 * (y.1 - c) + 1 / 2)) • U y +
     Real.smoothTransition (128 * (y.1 - c) + 1 / 2) • V y

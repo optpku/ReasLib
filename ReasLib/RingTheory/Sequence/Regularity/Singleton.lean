@@ -39,7 +39,7 @@ theorem isRegular_nil_iff : IsRegular M ([] : List R) ↔ Nontrivial M := by
     exact hne (Subsingleton.elim _ _)
   · intro h
     -- `IsRegular` consumes nontriviality as a class; this branch supplies the explicit iff input.
-    letI : Nontrivial M := h
+    let : Nontrivial M := h
     rw [isRegular_iff]
     constructor
     · rw [isWeaklyRegular_iff_Fin]

@@ -40,13 +40,13 @@ variable [HasWeakSheafify J AddCommGrpCat.{max u v}]
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 variable {𝒪' 𝒪 : Sheaf J CommRingCat.{max u v}} (π : 𝒪' ⟶ 𝒪)
 variable [IsFirstOrderThickening π]
-variable [(SheafOfModules.restrictScalars (ringSheafMap π)).IsRightAdjoint]
+variable [(SheafOfModules.restrictScalars (Sheaf.ringSheafOfCommMap π)).IsRightAdjoint]
 
 /-- The adjunction unit M ⟶ i_* i^* M of extension and restriction of scalars along π. -/
 abbrev extendRestrictUnit (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
     M ⟶ (restrictionAlong π).obj
-      ((SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj M) :=
-  (SheafOfModules.ChangeOfRings.extendRestrictAdjunction (ringSheafMap π)).unit.app M
+      ((SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj M) :=
+  (SheafOfModules.ChangeOfRings.extendRestrictAdjunction (Sheaf.ringSheafOfCommMap π)).unit.app M
 
 /-- The 𝒪'-module ℐ M, as the kernel of the extension-restriction unit of M. -/
 def idealMulO' (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
@@ -56,7 +56,7 @@ def idealMulO' (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
 /-- The 𝒪-module ℐ M, obtained by extending scalars of `idealMulO' π M` along π. -/
 def idealMul (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :
     ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪 :=
-  (SheafOfModules.ChangeOfRings.extendScalars (ringSheafMap π)).obj (idealMulO' π M)
+  (SheafOfModules.ChangeOfRings.extendScalars (Sheaf.ringSheafOfCommMap π)).obj (idealMulO' π M)
 
 /-- The short complex ℐ M ⟶ M ⟶ i_* i^* M of 𝒪'-modules associated to the unit of M. -/
 def unitShortComplex (M : ringedSiteModuleCategory.{u, v, max u v, max u v} J 𝒪') :

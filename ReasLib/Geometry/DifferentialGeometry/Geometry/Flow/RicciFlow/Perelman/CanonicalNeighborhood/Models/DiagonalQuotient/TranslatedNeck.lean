@@ -156,7 +156,7 @@ theorem exists_strongNeck_diagonal_projection_translate
       jet_succ := by intro b s hs y hy v; simp
       equivalence := by
         intro s hs y hy v
-        have hnn := inner_self_nonneg (C.metric s) y v
+        have hnn := metric_inner_self_nonneg (C.metric s) y v
         simp only [metricTensorField_apply]
         constructor <;> nlinarith
       close := by

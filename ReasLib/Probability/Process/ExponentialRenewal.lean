@@ -13,6 +13,7 @@ public import ReasLib.Probability.Independence.IID
 public import ReasLib.Probability.Distributions.Exponential
 public import ReasLib.Probability.HasLaw
 public import ReasLib.MeasureTheory.Measure.Simplex
+import all ReasLib.MeasureTheory.Measure.Simplex
 public import ReasLib.MeasureTheory.Measure.Pi
 import Mathlib.Probability.StrongLaw
 import Mathlib.MeasureTheory.Integral.Prod
@@ -106,7 +107,7 @@ theorem ae_interarrival_pos_of_iid_exponential
     (hα : 0 < α) :
     ∀ᵐ ω ∂μ, ∀ n, 0 < W n ω := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   have h_pos_exp : ∀ᵐ x ∂expMeasure α, 0 < x := by
     -- Proof comment: the exponential law assigns zero mass to the nonpositive half-line.
     rw [ae_iff]
@@ -135,20 +136,6 @@ private theorem expMeasure_real_Ioi_eq_exp_of_nonneg {θ t : ℝ} (hθ : 0 < θ)
   rw [measureReal_def, expMeasure_Ioi_eq_exp_of_nonneg hθ ht,
     ENNReal.toReal_ofReal (Real.exp_pos _).le]
 
-/-- Rewrite integration against `expMeasure θ` as integration against its
-real-valued density. -/
-private theorem integralExpMeasure_eq_integral_density {θ : ℝ} (hθ : 0 < θ) {f : ℝ → ℝ} :
-    ∫ x, f x ∂expMeasure θ = ∫ x, exponentialPDFReal θ x * f x := by
-  -- Proof comment: unfold `expMeasure` as a `withDensity` measure and simplify the scalar density
-  -- on `ℝ`.
-  rw [expMeasure, gammaMeasure,
-    integral_withDensity_eq_integral_toReal_smul (μ := volume) (f := gammaPDF 1 θ)
-      (measurable_gammaPDFReal 1 θ).ennreal_ofReal
-      (ae_of_all _ fun _ ↦ ENNReal.ofReal_lt_top)]
-  refine integral_congr_ae ?_
-  filter_upwards with x
-  simp [gammaPDF, exponentialPDFReal, gammaPDFReal_nonneg zero_lt_one hθ x, smul_eq_mul]
-
 /-- The exponential tail is multiplicative on nonnegative shifts, which
 is the concrete memoryless identity used in the increment-mass computation. -/
 private theorem expMeasureRealIoi_add_eq_mul {θ r s : ℝ}
@@ -163,14 +150,6 @@ private theorem expMeasureRealIoi_add_eq_mul {θ r s : ℝ}
     ring
   rw [hadd, Real.exp_add]
 
-/-- The finite prefix-sum map on `Fin n → ℝ` is measurable. -/
-private theorem prefixSum_measurable (n : ℕ) :
-    Measurable (fun z : Fin n → ℝ ↦ ∑ i, z i) := by
-  -- Proof comment: a finite sum of measurable coordinate projections is measurable.
-  refine Finset.measurable_sum Finset.univ ?_
-  intro i hi
-  exact measurable_pi_apply i
-
 /-- An i.i.d. exponential interarrival sequence almost surely has
 strictly increasing arrival times and arrival times diverging to `∞`. -/
 private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential
@@ -179,12 +158,12 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential
     (hW0_law : HasLaw (W 0) (expMeasure α) μ)
     (hα : 0 < α) :
     ∀ᵐ ω ∂μ,
-      StrictMono (fun n ↦ arrivalTime W n ω) ∧
-        Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop := by
+      StrictMono (fun n ↦ partialSum W n ω) ∧
+        Tendsto (fun n ↦ partialSum W n ω) atTop atTop := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   -- Local instance justification (proof-local temporary data): The interarrival law transports the positive-rate exponential probability measure to μ; probability-space integration and singleton-mass inference require this derived evidence.
-  letI : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
   let F : ℝ → ℝ := Set.indicator (Set.Ioi (1 : ℝ)) (fun _ ↦ (1 : ℝ))
   let Y : ℕ → Ω → ℝ := fun n ω ↦ F (W n ω)
   have hF_meas : Measurable F := by
@@ -242,13 +221,13 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential
   · -- Proof comment: strictly positive interarrivals force strict growth of the arrival-time
     -- partial sums.
     refine strictMono_nat_of_lt_succ fun n ↦ ?_
-    rw [arrivalTime_succ]
+    rw [partialSum_succ]
     exact lt_add_of_pos_right _ (hW_pos_ω n)
   · -- Route correction: instead of summing the exponential interarrivals directly, compare them
     -- with the count of gaps larger than `1`. The strong law yields a positive linear frequency of
     -- such gaps, and each such gap contributes at least `1` to the arrival-time sum.
     have hYsum_le_arrival :
-        ∀ n, (∑ i ∈ Finset.range n, Y i ω) ≤ arrivalTime W n ω := by
+        ∀ n, (∑ i ∈ Finset.range n, Y i ω) ≤ partialSum W n ω := by
       intro n
       calc
         ∑ i ∈ Finset.range n, Y i ω ≤ ∑ i ∈ Finset.range n, W i ω := by
@@ -258,8 +237,8 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential
             simpa [Y, F, hlarge] using hbound
           · have hnonneg : 0 ≤ W i ω := (hW_pos_ω i).le
             simpa [Y, F, hlarge] using hnonneg
-        _ = arrivalTime W n ω := by
-          simp [arrivalTime]
+        _ = partialSum W n ω := by
+          simp [partialSum]
     have hhalf_pos : 0 < μ[Y 0] / 2 := by
       linarith
     have hhalf_lt : μ[Y 0] / 2 < μ[Y 0] := by
@@ -283,7 +262,7 @@ private theorem ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential
       -- Proof comment: a positive multiple of `n` still diverges to `∞`.
       exact Filter.Tendsto.const_mul_atTop' hhalf_pos tendsto_natCast_atTop_atTop
     have harrival_lower :
-        (fun n : ℕ ↦ (μ[Y 0] / 2) * (n : ℝ)) ≤ᶠ[atTop] fun n ↦ arrivalTime W n ω := by
+        (fun n : ℕ ↦ (μ[Y 0] / 2) * (n : ℝ)) ≤ᶠ[atTop] fun n ↦ partialSum W n ω := by
       filter_upwards [hlinear_le_sumY] with n hn
       exact le_trans hn (hYsum_le_arrival n)
     -- Proof comment: eventual domination by a divergent linear function forces the arrival times
@@ -297,12 +276,12 @@ theorem ae_arrivalTime_strictMono_of_iid_exponential
     (hW_iid : IsIID W μ)
     (hW0_law : HasLaw (W 0) (expMeasure α) μ)
     (hα : 0 < α) :
-    ∀ᵐ ω ∂μ, StrictMono (fun n ↦ arrivalTime W n ω) := by
+    ∀ᵐ ω ∂μ, StrictMono (fun n ↦ partialSum W n ω) := by
   filter_upwards [ae_interarrival_pos_of_iid_exponential μ α W hW_iid hW0_law hα] with ω hω
   -- Proof comment: strictly positive interarrivals force strict growth of the arrival-time
   -- partial sums.
   refine strictMono_nat_of_lt_succ fun n ↦ ?_
-  rw [arrivalTime_succ]
+  rw [partialSum_succ]
   exact lt_add_of_pos_right _ (hω n)
 
 /-- An i.i.d. exponential interarrival sequence almost surely has arrival
@@ -312,7 +291,7 @@ theorem ae_arrivalTime_tendsto_of_iid_exponential
     (hW_iid : IsIID W μ)
     (hW0_law : HasLaw (W 0) (expMeasure α) μ)
     (hα : 0 < α) :
-    ∀ᵐ ω ∂μ, Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop := by
+    ∀ᵐ ω ∂μ, Tendsto (fun n ↦ partialSum W n ω) atTop atTop := by
   filter_upwards
     [ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential μ α W hW_iid hW0_law hα]
     with ω hω
@@ -389,15 +368,15 @@ private theorem renewalIncrementFinGrid_singletonFiber_nullMeasurable_of_iid_exp
       exact (interarrival_hasLaw_of_iid_exponential μ α W hW_iid hW0_law n).aemeasurable.ae_eq_mk
     filter_upwards [hWm_ae] with ω hω
     funext i
-    have harrival : ∀ n : ℕ, arrivalTime W n ω = arrivalTime Wm n ω := by
+    have harrival : ∀ n : ℕ, partialSum W n ω = partialSum Wm n ω := by
       intro n
-      simp [arrivalTime, hω]
+      simp [partialSum, hω]
     have hpath :
         ∀ t : NNReal, renewalProcess W t ω = renewalProcess Wm t ω := by
       intro t
       have hgood_iff :
-          (0 < arrivalTime W 1 ω ∧ Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop) ↔
-            (0 < arrivalTime Wm 1 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop) := by
+          (0 < partialSum W 1 ω ∧ Tendsto (fun n ↦ partialSum W n ω) atTop atTop) ↔
+            (0 < partialSum Wm 1 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop) := by
         constructor
         · intro hgood
           refine ⟨?_, ?_⟩
@@ -410,54 +389,54 @@ private theorem renewalIncrementFinGrid_singletonFiber_nullMeasurable_of_iid_exp
       have hraw :
           renewalCount W t ω = renewalCount Wm t ω := by
         have hset :
-            ({n : ℕ | t < arrivalTime W (n + 1) ω} : Set ℕ) =
-              {n : ℕ | t < arrivalTime Wm (n + 1) ω} := by
+            ({n : ℕ | t < partialSum W (n + 1) ω} : Set ℕ) =
+              {n : ℕ | t < partialSum Wm (n + 1) ω} := by
           ext n
-          change (t : ℝ) < arrivalTime W (n + 1) ω ↔ (t : ℝ) < arrivalTime Wm (n + 1) ω
+          change (t : ℝ) < partialSum W (n + 1) ω ↔ (t : ℝ) < partialSum Wm (n + 1) ω
           rw [harrival (n + 1)]
         rw [renewalCount, renewalCount, hset]
       by_cases hgood :
-          0 < arrivalTime W 1 ω ∧ Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop
+          0 < partialSum W 1 ω ∧ Tendsto (fun n ↦ partialSum W n ω) atTop atTop
       · have hgoodm :
-            0 < arrivalTime Wm 1 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop :=
+            0 < partialSum Wm 1 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop :=
           hgood_iff.mp hgood
         by_cases h1 :
-            0 < arrivalTime W 1 ω ∧ Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop
+            0 < partialSum W 1 ω ∧ Tendsto (fun n ↦ partialSum W n ω) atTop atTop
         · by_cases h2 :
-              0 < arrivalTime Wm 1 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop
+              0 < partialSum Wm 1 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop
           · -- Proof comment: on genuine renewal paths for both sequences, the public count uses
             -- the raw branch, and the raw counts already agree.
             have hw0 : 0 < W 0 ω := by
-              simpa [arrivalTime_succ, arrivalTime_zero] using h1.1
+              simpa [partialSum_succ, partialSum_zero] using h1.1
             have hwm0 : 0 < Wm 0 ω := by
-              simpa [arrivalTime_succ, arrivalTime_zero] using h2.1
-            simpa [renewalProcess, arrivalTime_succ, arrivalTime_zero, h1, h2, hraw,
+              simpa [partialSum_succ, partialSum_zero] using h2.1
+            simp [renewalProcess, partialSum_succ, partialSum_zero, h1, h2, hraw,
               hw0, hwm0]
           · exact (h2 hgoodm).elim
         · exact (h1 hgood).elim
       · have hgoodm :
-            ¬ (0 < arrivalTime Wm 1 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop) :=
+            ¬ (0 < partialSum Wm 1 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop) :=
           by
             intro hcontra
             exact hgood (hgood_iff.mpr hcontra)
         by_cases h1 :
-            0 < arrivalTime W 1 ω ∧ Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop
+            0 < partialSum W 1 ω ∧ Tendsto (fun n ↦ partialSum W n ω) atTop atTop
         · exact (hgood h1).elim
         · by_cases h2 :
-              0 < arrivalTime Wm 1 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop
+              0 < partialSum Wm 1 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop
           · exact (hgoodm h2).elim
           · -- Proof comment: off the genuine-renewal event, both public representatives are reset
             -- to the zero process.
             have hbad0 :
-                ¬ (0 < W 0 ω ∧ Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop) := by
-              simpa [arrivalTime_succ, arrivalTime_zero] using h1
+                ¬ (0 < W 0 ω ∧ Tendsto (fun n ↦ partialSum W n ω) atTop atTop) := by
+              simpa [partialSum_succ, partialSum_zero] using h1
             have hbadm0 :
-                ¬ (0 < Wm 0 ω ∧ Tendsto (fun n ↦ arrivalTime Wm n ω) atTop atTop) := by
-              simpa [arrivalTime_succ, arrivalTime_zero] using h2
-            simpa [renewalProcess, arrivalTime_succ, arrivalTime_zero, hbad0, hbadm0]
+                ¬ (0 < Wm 0 ω ∧ Tendsto (fun n ↦ partialSum Wm n ω) atTop atTop) := by
+              simpa [partialSum_succ, partialSum_zero] using h2
+            simp [renewalProcess, partialSum_succ, partialSum_zero, hbad0, hbadm0]
     -- Proof comment: once the whole interarrival path agrees pointwise, the public renewal count
     -- agrees at every time, hence so does the finite increment vector.
-    simpa [f, fm, hpath (u i.succ), hpath (u i.castSucc)]
+    simp [f, fm, hpath (u i.succ), hpath (u i.castSucc)]
   have hf_ae : AEMeasurable f μ := hfm_meas.aemeasurable.congr hf_ae_eq.symm
   -- Proof comment: an a.e.-measurable countable-valued map has null-measurable singleton fibers.
   simpa [f, Set.preimage, Set.ofPred_eq_eq_singleton] using
@@ -477,7 +456,7 @@ private theorem prefixBlockPairHasLawOfIidExponential
       ((Measure.pi (fun _ : Fin K ↦ expMeasure α)).prod
         (Measure.pi (fun _ : Fin (l + 1) ↦ expMeasure α))) μ := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   let e₁ : (Fin (K + (l + 1)) → ℝ) ≃ᵐ ((Fin K ⊕ Fin (l + 1)) → ℝ) :=
     (MeasurableEquiv.piCongrLeft (fun _ : Fin (K + (l + 1)) ↦ ℝ) finSumFinEquiv).symm
   let e₂ : ((Fin K ⊕ Fin (l + 1)) → ℝ) ≃ᵐ (Fin K → ℝ) × (Fin (l + 1) → ℝ) :=
@@ -586,10 +565,10 @@ private theorem relativeBlockStrip_headShift_preimage_eq_zeroAnchored
       have hlast :
           shiftHead (Fin.last (Nat.succ l)) = y (Fin.last (Nat.succ l)) := by
         have hne : (0 : Fin (Nat.succ (Nat.succ l))) ≠ Fin.last (Nat.succ l) := by
-          simpa using (Fin.castSucc_ne_last (0 : Fin (Nat.succ l)))
+          simp
         -- Proof comment: once the block has at least two coordinates, the head shift leaves the
         -- terminal coordinate unchanged.
-        simp [shiftHead, hne]
+        simp [shiftHead]
       have hprefix :
           ∑ i : Fin (Nat.succ l), shiftHead i.castSucc =
             ∑ i : Fin (Nat.succ l), y i.castSucc - r := by
@@ -667,12 +646,10 @@ private theorem zeroAnchoredBlockStrip_piFinLast_preimage_eq_succ
             (x, y)) i) =
         ∑ i : Fin (l + 1), y i + x := by
     -- Proof comment: the total block sum is the prefix sum plus the split terminal coordinate.
-    simpa [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.snoc_castSucc,
-      Fin.snoc_last, add_comm, add_left_comm, add_assoc] using
-      (Fin.sum_univ_castSucc (f := Fin.snoc y x))
+    simp [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, add_comm]
   -- Proof comment: once the prefix and total sums are normalized, the transported strip is the
   -- explicit last-split head/tail region.
-  simp [Set.mem_preimage, Set.mem_ofPred_eq, hprefix, htotal, add_comm, add_left_comm, add_assoc]
+  simp [Set.mem_ofPred_eq, add_comm]
 
 /-- For a fixed tail, the zero-anchored head section is the single tail
 set `Ioi (d - ∑ i, y i)` exactly on the simplex branch `∑ i, y i ≤ d`. -/
@@ -701,7 +678,7 @@ private theorem zeroAnchoredBlockStrip_headSection_eq
       change (x, y) ∈
           {p : ℝ × (Fin l → ℝ) | 0 < p.1 ∧ (∑ i, p.2 i) ≤ d ∧ d < p.1 + ∑ i, p.2 i}
       simp [hx0, hsum, hxd]
-  · simp [Set.mem_preimage, Set.mem_ofPred_eq, hsum]
+  · simp [hsum]
 
 /-- The one-dimensional section of the zero-anchored strip has the
 explicit exponential tail mass on the simplex branch and vanishes off that branch. -/
@@ -727,7 +704,7 @@ private theorem piExpMeasureFin_eq_withDensity_exponentialDensity
       volume.withDensity
         (fun x : Fin n → ℝ ↦ ENNReal.ofReal (∏ i : Fin n, exponentialPDFReal α (x i))) := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   have hpdf : exponentialPDF α = gammaPDF 1 α := by
     funext x
     rfl
@@ -795,7 +772,7 @@ private theorem measurableSet_zeroAnchoredHeadTailStrip
     MeasurableSet
       {p : ℝ × (Fin l → ℝ) | 0 < p.1 ∧ (∑ i, p.2 i) ≤ d ∧ d < p.1 + ∑ i, p.2 i} := by
   have htailSum : Measurable (fun p : ℝ × (Fin l → ℝ) ↦ ∑ i : Fin l, p.2 i) :=
-    (prefixSum_measurable l).comp measurable_snd
+    (MeasureTheory.measurable_fin_sum_apply l).comp measurable_snd
   have htotal : Measurable (fun p : ℝ × (Fin l → ℝ) ↦ p.1 + ∑ i : Fin l, p.2 i) :=
     measurable_fst.add htailSum
   -- Proof comment: each coordinate inequality is measurable because the head coordinate and tail
@@ -857,7 +834,7 @@ private theorem zeroAnchoredBlockStrip_realMass_eq_tailIntegral_zero
     -- unique-coordinate equivalence.
     rw [measureReal_def, hmeasure, hray_eq, ← measureReal_def,
       expMeasure_real_Ioi_eq_exp_of_nonneg hα hd]
-    simpa [hd, hpi0_univ]
+    simp [hd, hpi0_univ]
   · have hray_eq : ray = ∅ := by
       simp [ray, hd]
     have hd_not : ¬ 0 ≤ d := hd
@@ -890,8 +867,7 @@ private theorem zeroAnchoredBlockStrip_realMass_eq_tailIntegral
       let e : (ℝ × (Fin (l + 1) → ℝ)) ≃ᵐ (Fin (l + 2) → ℝ) :=
         (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (l + 2) ↦ ℝ) (Fin.last (l + 1))).symm
       -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-      letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
-
+      let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
 
       have hem :
           MeasurePreserving e μprod (Measure.pi (fun _ : Fin (l + 2) ↦ expMeasure α)) := by
@@ -912,7 +888,7 @@ private theorem zeroAnchoredBlockStrip_realMass_eq_tailIntegral
           (measurable_pi_apply 0).comp measurable_snd
         have htailSum :
             Measurable (fun p : ℝ × (Fin (l + 1) → ℝ) ↦ ∑ i : Fin (l + 1), p.2 i) :=
-          (prefixSum_measurable (l + 1)).comp measurable_snd
+          (MeasureTheory.measurable_fin_sum_apply (l + 1)).comp measurable_snd
         have htotal :
             Measurable (fun p : ℝ × (Fin (l + 1) → ℝ) ↦ p.1 + ∑ i : Fin (l + 1), p.2 i) :=
           measurable_fst.add htailSum
@@ -1128,13 +1104,13 @@ private theorem tailDensity_mul_headSection_eq_simplexIndicator
       have hprod_zero : ∏ j : Fin l, exponentialPDFReal α (y j) = 0 := by
         simpa using
           (Finset.prod_eq_zero (s := Finset.univ) (i := i) (by simp) hpdf_zero)
-      simpa [hsum, Set.indicator_of_notMem hy_not_mem, hprod_zero]
+      simp [hsum, Set.indicator_of_notMem hy_not_mem, hprod_zero]
   · have hy_not_mem :
         y ∉ {z : Fin l → ℝ | (∀ i, 0 ≤ z i) ∧ ∑ i, z i ≤ d} := by
       simp [Set.mem_ofPred_eq, hsum]
     -- Proof comment: outside the simplex branch, both the head-section term and the indicator
     -- vanish immediately.
-    simpa [hsum, Set.indicator_of_notMem hy_not_mem]
+    simp [hsum]
 
 /-- The real mass of the zero-anchored strip is the explicit Poisson
 weight attached to the singleton `{l}`. -/
@@ -1218,7 +1194,7 @@ private theorem measurableSet_zeroAnchoredBlockStrip
       Measurable (fun z : Fin (l + 1) → ℝ ↦ ∑ i : Fin l, z i.castSucc) := by
     exact Finset.measurable_sum Finset.univ fun i _ ↦ measurable_pi_apply i.castSucc
   have htotal : Measurable (fun z : Fin (l + 1) → ℝ ↦ ∑ i : Fin (l + 1), z i) :=
-    prefixSum_measurable (l + 1)
+    MeasureTheory.measurable_fin_sum_apply (l + 1)
   -- Proof comment: each strip inequality is the preimage of a measurable half-line under a
   -- coordinate sum map.
   refine (hhead measurableSet_Ioi).inter ?_
@@ -1302,7 +1278,7 @@ private theorem expProductHeadShift_measure_eq_expFactor_mul
       rw [hsymm]
       refine Finset.prod_congr rfl ?_
       intro i hi
-      simp [shiftVec]
+      simp
     have hprod :
         ∏ i : Fin (l + 1), exponentialPDFReal α ((e.symm y) i) =
           Real.exp (-(α * r)) * ∏ i : Fin (l + 1), exponentialPDFReal α (y i) := by
@@ -1314,7 +1290,7 @@ private theorem expProductHeadShift_measure_eq_expFactor_mul
             ∏ i : Fin l, exponentialPDFReal α ((y + Function.update (0 : Fin (l + 1) → ℝ) 0 r) i.succ)
           = exponentialPDFReal α (y 0 + r) *
               ∏ i : Fin l, exponentialPDFReal α (y i.succ) := by
-                simp [shiftVec]
+                simp
         _ = (Real.exp (-(α * r)) * exponentialPDFReal α (y 0)) *
               ∏ i : Fin l, exponentialPDFReal α (y i.succ) := by
                 rw [hheadDensity]
@@ -1371,7 +1347,7 @@ private theorem relativeBlockStrip_mass_eq_headGap_mass_mul_poissonSingleton
       (expMeasure α).real (Set.Ioi r) *
         (poissonMeasure (Real.toNNReal α * d)).real ({l} : Set ℕ) := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
 
   let zeroStrip : Set (Fin (l + 1) → ℝ) :=
     {z : Fin (l + 1) → ℝ | 0 < z 0 ∧ (∑ i : Fin l, z i.castSucc) ≤ d ∧
@@ -1412,7 +1388,7 @@ private theorem relativeBlockStrip_measure_eq_headGap_measure_mul_poissonSinglet
         r < y 0 ∧ (∑ i : Fin l, y i.castSucc) ≤ r + d ∧ r + d < ∑ i : Fin (l + 1), y i} =
       (expMeasure α) (Set.Ioi r) * poissonMeasure (α * d) ({l} : Set ℕ) := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
 
   have hα_real : 0 < (α : ℝ) := by
     exact_mod_cast hα
@@ -1436,7 +1412,7 @@ private theorem piExpMeasure_headGap_measure
       {y : Fin (l + 1) → ℝ | r < y 0} =
       (expMeasure α) (Set.Ioi r) := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   have hpre :
       {y : Fin (l + 1) → ℝ | r < y 0} = (Function.eval (0 : Fin (l + 1))) ⁻¹' Set.Ioi r := by
     ext y
@@ -1546,7 +1522,7 @@ private theorem prefixBase_relativeStrip_prodMass_eq_mul_headGap
           p.1 ∈ prefixBase ∧ r p.1 < p.2 0}) *
         poissonMeasure (α * d) ({l} : Set ℕ) := by
   -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-  letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+  let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
   let νPrefix : Measure (Fin K → ℝ) := Measure.pi (fun _ : Fin K ↦ expMeasure α)
   let νTail : Measure (Fin (l + 1) → ℝ) := Measure.pi (fun _ : Fin (l + 1) ↦ expMeasure α)
   let stripEvent : Set ((Fin K → ℝ) × (Fin (l + 1) → ℝ)) :=
@@ -1572,7 +1548,7 @@ private theorem prefixBase_relativeStrip_prodMass_eq_mul_headGap
   have htotalSum :
       Measurable
         (fun p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) ↦ ∑ i : Fin (l + 1), p.2 i) :=
-    (prefixSum_measurable (l + 1)).comp measurable_snd
+    (MeasureTheory.measurable_fin_sum_apply (l + 1)).comp measurable_snd
   have hresidual : Measurable (fun p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) ↦ r p.1 + d) :=
     (hr_meas.comp measurable_fst).add measurable_const
   have hheadMeas : MeasurableSet headEvent := by
@@ -1595,7 +1571,7 @@ private theorem prefixBase_relativeStrip_prodMass_eq_mul_headGap
           {p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) | p.1 ∈ prefixBase} ∩
             {p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) | r p.1 < p.2 0} := by
       ext p
-      simp [headEvent, and_assoc]
+      simp [headEvent]
     rw [hheadEq]
     exact hprefixMeas.inter hgap
   have hstripMeas : MeasurableSet stripEvent := by
@@ -1663,7 +1639,7 @@ private theorem prefixBase_relativeStrip_prodMass_eq_mul_headGap
       rw [relativeBlockStrip_measure_eq_headGap_measure_mul_poissonSingleton
         hα l (r x) (hr_nonneg x hx) d]
       rw [← piExpMeasure_headGap_measure hα l (r x)]
-      simpa [poissonMass, headMass, νTail, mul_comm]
+      simp [poissonMass, headMass, νTail, mul_comm]
     · -- Proof comment: outside the prefix base, the strip section is empty and therefore zero.
       rw [prodMk_preimage_prefixRelativeStrip d prefixBase r x]
       simp [poissonMass, headMass, Set.indicator_of_notMem, hx]
@@ -1693,11 +1669,11 @@ omit [MeasurableSpace Ω] in
 `W K, ..., W (K + l)`. -/
 private theorem renewal_increment_two_time_iff_splitRelativeBlockStrip
     (W : ℕ → Ω → ℝ) {ω : Ω}
-    (h_arrival_strict : StrictMono (fun n ↦ arrivalTime W n ω))
-    (h_arrival_tendsto : Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop)
+    (h_arrival_strict : StrictMono (fun n ↦ partialSum W n ω))
+    (h_arrival_tendsto : Tendsto (fun n ↦ partialSum W n ω) atTop atTop)
     {s t : NNReal} (hst : s ≤ t) {K l : ℕ} :
-    let r : ℝ := (s : ℝ) - arrivalTime W K ω
-    arrivalTime W K ω ≤ s ∧
+    let r : ℝ := (s : ℝ) - partialSum W K ω
+    partialSum W K ω ≤ s ∧
       (fun i : Fin (l + 1) ↦ W (K + i) ω) ∈
         {y : Fin (l + 1) → ℝ |
           r < y 0 ∧ (∑ i : Fin l, y i.castSucc) ≤ r + (t - s : NNReal) ∧
@@ -1706,21 +1682,21 @@ private theorem renewal_increment_two_time_iff_splitRelativeBlockStrip
         renewalProcess W t ω - renewalProcess W s ω = l) := by
   dsimp
   have hthreshold :
-      (s : ℝ) - arrivalTime W K ω + (t - s : NNReal) = (t : ℝ) - arrivalTime W K ω := by
+      (s : ℝ) - partialSum W K ω + (t - s : NNReal) = (t : ℝ) - partialSum W K ω := by
     rw [NNReal.coe_sub hst]
     ring
   have hhead :
-      (s : ℝ) - arrivalTime W K ω < W K ω ↔ s < arrivalTime W (K + 1) ω := by
+      (s : ℝ) - partialSum W K ω < W K ω ↔ s < partialSum W (K + 1) ω := by
     -- Proof comment: the residual-gap inequality is exactly the upper strip inequality at time
     -- `s` after rewriting `T_(K+1)` as `T_K + W_K`.
     constructor
     · intro h
-      have hs : (s : ℝ) < arrivalTime W K ω + W K ω := by
+      have hs : (s : ℝ) < partialSum W K ω + W K ω := by
         linarith
-      simpa [arrivalTime_succ] using hs
+      simpa [partialSum_succ] using hs
     · intro h
-      have hs : (s : ℝ) < arrivalTime W K ω + W K ω := by
-        simpa [arrivalTime_succ] using h
+      have hs : (s : ℝ) < partialSum W K ω + W K ω := by
+        simpa [partialSum_succ] using h
       linarith
   have hprefixSum :
       (∑ i : Fin l, W (K + i) ω) =
@@ -1738,10 +1714,10 @@ private theorem renewal_increment_two_time_iff_splitRelativeBlockStrip
         renewalProcess W s ω = K ∧
           renewalProcess W t ω - renewalProcess W s ω = l := by
       have hrel :
-          arrivalTime W K ω ≤ s ∧
-            s < arrivalTime W (K + 1) ω ∧
-            (∑ i ∈ Finset.range l, W (K + i) ω) ≤ (t : ℝ) - arrivalTime W K ω ∧
-            (t : ℝ) - arrivalTime W K ω < ∑ i ∈ Finset.range (l + 1), W (K + i) ω := by
+          partialSum W K ω ≤ s ∧
+            s < partialSum W (K + 1) ω ∧
+            (∑ i ∈ Finset.range l, W (K + i) ω) ≤ (t : ℝ) - partialSum W K ω ∧
+            (t : ℝ) - partialSum W K ω < ∑ i ∈ Finset.range (l + 1), W (K + i) ω := by
         rcases hmem with ⟨hgap, hlower, hupper⟩
         refine ⟨hKle, hhead.mp ?_, ?_, ?_⟩
         · simpa using hgap
@@ -1755,10 +1731,10 @@ private theorem renewal_increment_two_time_iff_splitRelativeBlockStrip
     exact hsplit
   · intro hcount
     have hrel :
-        arrivalTime W K ω ≤ s ∧
-          s < arrivalTime W (K + 1) ω ∧
-          (∑ i ∈ Finset.range l, W (K + i) ω) ≤ (t : ℝ) - arrivalTime W K ω ∧
-          (t : ℝ) - arrivalTime W K ω < ∑ i ∈ Finset.range (l + 1), W (K + i) ω :=
+        partialSum W K ω ≤ s ∧
+          s < partialSum W (K + 1) ω ∧
+          (∑ i ∈ Finset.range l, W (K + i) ω) ≤ (t : ℝ) - partialSum W K ω ∧
+          (t : ℝ) - partialSum W K ω < ∑ i ∈ Finset.range (l + 1), W (K + i) ω :=
       (renewalProcess_two_time_iff_relative_block_strip
         W h_arrival_strict h_arrival_tendsto hst).1 hcount
     refine ⟨hrel.1, ?_⟩
@@ -1815,7 +1791,7 @@ block `(W 0, ..., W (K - 1))` recovers the arrival time `T_n` whenever `n ≤ K`
 private theorem splitPrefixArrival_eval_eq_arrivalTime
     (W : ℕ → Ω → ℝ) {K n : ℕ} (ω : Ω) (hn : n ≤ K) :
     (∑ i ∈ Finset.range n, if hi : i < K then (fun j : Fin K ↦ W j ω) ⟨i, hi⟩ else 0) =
-      arrivalTime W n ω := by
+      partialSum W n ω := by
   -- Proof comment: under the bound `n ≤ K`, every index in `range n` lands in the stored prefix
   -- block, so the truncated prefix sum is exactly the usual arrival-time sum.
   have hEq :
@@ -1825,7 +1801,7 @@ private theorem splitPrefixArrival_eval_eq_arrivalTime
     intro i hi
     have hiK : i < K := lt_of_lt_of_le (Finset.mem_range.mp hi) hn
     simp [hiK]
-  simpa [arrivalTime] using hEq
+  simpa [partialSum] using hEq
 
 /-- The zero-anchored increment-vector singleton masses are exactly the
 singleton masses of the corresponding product Poisson law. -/
@@ -1847,9 +1823,9 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
   induction m with
   | zero =>
       -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-      letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+      let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
       -- Local instance justification (proof-local temporary data): The interarrival law transports the positive-rate exponential probability measure to μ; probability-space integration and singleton-mass inference require this derived evidence.
-      letI : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
+      let : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
       -- Proof comment: for the empty grid there is only one increment vector, so both singleton
       -- events are the whole space.
       have hleft :
@@ -2039,9 +2015,9 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
           ((Measure.pi (fun _ : Fin K ↦ expMeasure α)).prod
             (Measure.pi (fun _ : Fin (l + 1) ↦ expMeasure α)))
         -- Local instance justification (proof-local temporary data): The explicit positive rate supplies the exponential probability measure needed by product-measure, marginal-law and integrability inference in this proof.
-        letI : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
+        let : IsProbabilityMeasure (expMeasure α) := isProbabilityMeasure_expMeasure hα
         -- Local instance justification (proof-local temporary data): The interarrival law transports the positive-rate exponential probability measure to μ; probability-space integration and singleton-mass inference require this derived evidence.
-        letI : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
+        let : IsProbabilityMeasure μ := hW0_law.isProbabilityMeasure
         have hst : s ≤ t := by
           change u (Fin.castSucc (Fin.last m)) ≤ u (Fin.last (m + 1))
           exact hu (by simp [Fin.le_iff_val_le_val])
@@ -2052,7 +2028,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
         have hprefixCount_le : ∀ j : Fin (m + 1), prefixCount j ≤ K := by
           intro j
           refine Fin.lastCases ?_ ?_ j
-          · simpa [hprefixCount_last]
+          · simp [hprefixCount_last]
           · intro i
             simpa [prefixCount, K, kPrefix] using prefixRangeSum_le_total kPrefix i
         have huPrefix_le_s : ∀ j : Fin (m + 1), uPrefix j ≤ s := by
@@ -2064,38 +2040,38 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
           simpa [prefixArrival] using splitPrefixArrival_measurable (K := K) n
         have hprefixArrival_eval :
             ∀ {ω : Ω} {n : ℕ}, n ≤ K →
-              prefixArrival n ((splitBlock ω).1) = arrivalTime W n ω := by
+              prefixArrival n ((splitBlock ω).1) = partialSum W n ω := by
           intro ω n hn
           simpa [splitBlock, prefixArrival] using
             splitPrefixArrival_eval_eq_arrivalTime W (K := K) (n := n) ω hn
         have hheadGap_iff :
             ∀ {ω : Ω},
               residualGap ((splitBlock ω).1) < (splitBlock ω).2 0 ↔
-                s < arrivalTime W (K + 1) ω := by
+                s < partialSum W (K + 1) ω := by
           intro ω
-          have hprefixK : prefixArrival K ((splitBlock ω).1) = arrivalTime W K ω :=
+          have hprefixK : prefixArrival K ((splitBlock ω).1) = partialSum W K ω :=
             hprefixArrival_eval (ω := ω) (n := K) le_rfl
           have hresidual :
-              residualGap ((splitBlock ω).1) = (s : ℝ) - arrivalTime W K ω := by
+              residualGap ((splitBlock ω).1) = (s : ℝ) - partialSum W K ω := by
             simpa [residualGap] using congrArg (fun z ↦ (s : ℝ) - z) hprefixK
           have htail0 : (splitBlock ω).2 0 = W K ω := by
             simp [splitBlock]
           constructor
           · intro hgap
             rw [hresidual, htail0] at hgap
-            have hs' : (s : ℝ) < arrivalTime W K ω + W K ω := by
+            have hs' : (s : ℝ) < partialSum W K ω + W K ω := by
               linarith
-            simpa [arrivalTime_succ] using hs'
+            simpa [partialSum_succ] using hs'
           · intro hsUpper
-            have hs' : (s : ℝ) < arrivalTime W K ω + W K ω := by
-              simpa [arrivalTime_succ] using hsUpper
+            have hs' : (s : ℝ) < partialSum W K ω + W K ω := by
+              simpa [partialSum_succ] using hsUpper
             rw [hresidual, htail0]
             linarith
 
         have hprefixPathwise :
             ∀ {ω : Ω},
-              StrictMono (fun n ↦ arrivalTime W n ω) →
-              Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop →
+              StrictMono (fun n ↦ partialSum W n ω) →
+              Tendsto (fun n ↦ partialSum W n ω) atTop atTop →
               (ω ∈ prefixEvent ↔ splitBlock ω ∈ headEvent) := by
           intro ω hstrict htend
           have hstrips :
@@ -2103,8 +2079,8 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
                   renewalProcess W (uPrefix i.succ) ω -
                     renewalProcess W (uPrefix i.castSucc) ω = kPrefix i) ↔
                 ∀ j : Fin (m + 1),
-                  arrivalTime W (prefixCount j) ω ≤ uPrefix j ∧
-                    uPrefix j < arrivalTime W (prefixCount j + 1) ω := by
+                  partialSum W (prefixCount j) ω ≤ uPrefix j ∧
+                    uPrefix j < partialSum W (prefixCount j + 1) ω := by
             simpa [prefixCount] using
               (renewalProcess_finGrid_iff_arrival_strips
                 W hstrict htend huPrefix0 huPrefix kPrefix)
@@ -2137,7 +2113,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
                     exact (hstrip j).2
                   simpa [hlt] using hupper
                 · simp [hlt]
-            · have hsUpper : s < arrivalTime W (K + 1) ω := by
+            · have hsUpper : s < partialSum W (K + 1) ω := by
                 simpa [uPrefix, s, hprefixCount_last] using (hstrip (Fin.last m)).2
               exact (hheadGap_iff (ω := ω)).2 hsUpper
           · intro hω
@@ -2154,11 +2130,11 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
                     else
                       True := by
               simpa [prefixBase] using hbase
-            have hsUpper : s < arrivalTime W (K + 1) ω := (hheadGap_iff (ω := ω)).1 hgap
+            have hsUpper : s < partialSum W (K + 1) ω := (hheadGap_iff (ω := ω)).1 hgap
             have hstrip :
                 ∀ j : Fin (m + 1),
-                  arrivalTime W (prefixCount j) ω ≤ uPrefix j ∧
-                    uPrefix j < arrivalTime W (prefixCount j + 1) ω := by
+                  partialSum W (prefixCount j) ω ≤ uPrefix j ∧
+                    uPrefix j < partialSum W (prefixCount j + 1) ω := by
               intro j
               have hj := hbase' j
               refine ⟨?_, ?_⟩
@@ -2180,8 +2156,8 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
             exact hinc i
         have hfullPathwise :
             ∀ {ω : Ω},
-              StrictMono (fun n ↦ arrivalTime W n ω) →
-              Tendsto (fun n ↦ arrivalTime W n ω) atTop atTop →
+              StrictMono (fun n ↦ partialSum W n ω) →
+              Tendsto (fun n ↦ partialSum W n ω) atTop atTop →
               (ω ∈ fullEvent ↔ splitBlock ω ∈ stripEvent) := by
           intro ω hstrict htend
           have hprefix := hprefixPathwise (ω := ω) hstrict htend
@@ -2195,7 +2171,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
               simpa [headEvent] using hhead
             rcases hhead' with ⟨hbase, _⟩
             have hresidual :
-                residualGap ((splitBlock ω).1) = (s : ℝ) - arrivalTime W K ω := by
+                residualGap ((splitBlock ω).1) = (s : ℝ) - partialSum W K ω := by
               simpa [residualGap] using
                 congrArg (fun z ↦ (s : ℝ) - z)
                   (hprefixArrival_eval (ω := ω) (n := K) le_rfl)
@@ -2237,19 +2213,19 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
               simpa using congrFun hprefixEvent i
             have hprefixStrips :
                 ∀ j : Fin (m + 1),
-                  arrivalTime W (prefixCount j) ω ≤ uPrefix j ∧
-                    uPrefix j < arrivalTime W (prefixCount j + 1) ω := by
+                  partialSum W (prefixCount j) ω ≤ uPrefix j ∧
+                    uPrefix j < partialSum W (prefixCount j + 1) ω := by
               simpa [prefixCount] using
                 (renewalProcess_finGrid_iff_arrival_strips
                   W hstrict htend huPrefix0 huPrefix kPrefix).1 hinc
-            have hKle : arrivalTime W K ω ≤ s := by
+            have hKle : partialSum W K ω ≤ s := by
               simpa [uPrefix, s, hprefixCount_last] using (hprefixStrips (Fin.last m)).1
             have hresidual :
-                residualGap ((splitBlock ω).1) = (s : ℝ) - arrivalTime W K ω := by
+                residualGap ((splitBlock ω).1) = (s : ℝ) - partialSum W K ω := by
               simpa [residualGap] using
                 congrArg (fun z ↦ (s : ℝ) - z)
                   (hprefixArrival_eval (ω := ω) (n := K) le_rfl)
-            have hgapRaw : (s : ℝ) - arrivalTime W K ω < W K ω := by
+            have hgapRaw : (s : ℝ) - partialSum W K ω < W K ω := by
               simpa [splitBlock, hresidual] using hgap
             have hlowerRaw := by
               simpa [splitBlock, hresidual] using hlower
@@ -2304,7 +2280,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
           refine (hlowerSet j).inter ?_
           by_cases hlt : prefixCount j < K
           · simpa [hlt] using hupperSet j
-          · simpa [hlt] using (MeasurableSet.univ : MeasurableSet (Set.univ : Set (Fin K → ℝ)))
+          · simp [hlt]
         have hresidual_meas : Measurable residualGap := by
           simpa only [residualGap, Function.comp_def] using
             (measurable_const_sub (s : ℝ)).comp (hprefixArrival_meas K)
@@ -2345,7 +2321,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
                 {p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) | p.1 ∈ prefixBase} ∩
                   {p : (Fin K → ℝ) × (Fin (l + 1) → ℝ) | residualGap p.1 < p.2 0} := by
             ext p
-            simp [headEvent, and_assoc]
+            simp [headEvent]
           rw [hEq]
           exact hprefixMeas.inter hgapMeas
         have hstripEvent : MeasurableSet stripEvent := by
@@ -2380,7 +2356,7 @@ private theorem zeroAnchoredRenewalIncrementFinGrid_singletonMassOfIidExponentia
               simp [sub_pos]
             rw [hpre]
             exact
-              (((prefixSum_measurable (l + 1)).comp measurable_snd).sub
+              (((MeasureTheory.measurable_fin_sum_apply (l + 1)).comp measurable_snd).sub
                 ((hresidual_meas.comp measurable_fst).add measurable_const)) measurableSet_Ioi
           have hEq :
               stripEvent =
@@ -2573,11 +2549,7 @@ theorem renewalProcess_finGrid_hasLaw_pi_poisson
         refine ⟨measurable_snd.aemeasurable, ?_⟩
         -- Proof comment: under a product law, forgetting the first coordinate preserves the tail
         -- product law.
-        simpa using
-          (Measure.map_snd_prod
-            (μ := poissonMeasure (α * (v (0 : Fin (m + 1)).succ - v (0 : Fin (m + 1)).castSucc)))
-            (ν := Measure.pi
-              (fun i : Fin m ↦ poissonMeasure (α * (v i.succ.succ - v i.succ.castSucc)))))
+        simp
   have hTailLaw :
       HasLaw
         (fun ω ↦ fun i : Fin m ↦
@@ -2647,7 +2619,7 @@ theorem renewalProcess_hasIndepIncrements
     funext i
     exact (hcoordLaw i).map_eq
   -- Local instance justification (proof-local temporary data): The finite-grid product law supplies probability of μ, required by the product-map characterization of independent increments.
-  letI : IsProbabilityMeasure μ := hGridLaw.isProbabilityMeasure
+  let : IsProbabilityMeasure μ := hGridLaw.isProbabilityMeasure
   -- Proof comment: once the finite-grid increment vector has the product law, independence is
   -- exactly the standard product-measure characterization.
   refine (iIndepFun_iff_map_fun_eq_pi_map hmeas).2 ?_
@@ -2708,10 +2680,10 @@ theorem ae_renewalCount_eq_renewalProcess
     [ae_arrivalTime_strictMono_and_tendsto_of_iid_exponential μ α W hW_iid hW0_law hα]
     with ω hω
   intro t
-  have h_first_arrival : 0 < arrivalTime W 1 ω := by
+  have h_first_arrival : 0 < partialSum W 1 ω := by
     -- Proof comment: the almost-sure strict-monotonicity event yields the positive first
     -- arrival-time hypothesis needed to select the raw-count branch.
-    simpa [arrivalTime_zero] using hω.1 (show 0 < 1 by omega)
+    simpa [partialSum_zero] using hω.1 (show 0 < 1 by omega)
   -- Proof comment: on the genuine renewal event, the public representative agrees pointwise with
   -- the textbook `sInf` count.
   exact (renewalProcess_eq_renewalCount W h_first_arrival hω.2).symm

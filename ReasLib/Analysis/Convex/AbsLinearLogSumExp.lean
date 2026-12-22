@@ -523,6 +523,7 @@ theorem absLinearLogSumExp_hessian_quadraticForm_eq
           (∑ i, absLinearLogSumExpLambda μ a i x * inner ℝ (a i) h) ^ (2 : ℕ) :=
           absLinearLogSumExp_secondDirectionalDerivative_eq (μ := μ) (a := a) x h
 
+omit [CompleteSpace E] in
 /-- The square of the signed mean of the directional pairings is bounded by their second
 moment with respect to the normalized symmetric exponential weights. -/
 private theorem lambda_pairing_sq_le_weighted_second_moment

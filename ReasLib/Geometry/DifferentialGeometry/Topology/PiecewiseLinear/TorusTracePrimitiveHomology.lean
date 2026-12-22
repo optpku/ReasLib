@@ -45,25 +45,6 @@ theorem CarriesFirstHomologyOnto.inclusion_generator_eq_one_or_neg_one
         (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)) (eJ.symm 1)) = -1 :=
   integralSingularHomologyMap_generator_eq_one_or_neg_one_of_surjective 1 _ (h.2 hJT) eJ eT
 
-theorem IsPLSphere.nonempty_integralSingularHomology_one_equiv_int
-    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {J : Set E} (hJ : IsPLSphere 1 J) :
-    Nonempty (integralSingularHomology 1 J ≃ₗ[ℤ] ℤ) := by
-  obtain ⟨f, hf⟩ := hJ
-  let β : stdSimplexBoundary 2 ≃ₜ DifferentialGeometry.Simplex.boundary (Fin 3) :=
-    { toFun := fun z => ⟨⟨z.1, z.2.1⟩, z.2.2⟩
-      invFun := fun z => ⟨z.1.1, z.1.2, z.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl
-      continuous_toFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
-      continuous_invFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _ }
-  let e : J ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
-    (hf.homeomorph.symm.trans β).trans
-      (DifferentialGeometry.Simplex.stdSimplexNormedBoundarySphereHomeomorph
-        (EuclideanSpace.equiv (Fin 2) ℝ).symm)
-  exact ⟨(integralSingularHomologyHomotopyEquiv 1 e.toHomotopyEquiv).trans
-    (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))⟩
-
 theorem IsTopologicalSolidTorus.nonempty_integralSingularHomology_one_equiv_int
     {Y : Type} [TopologicalSpace Y] {T : Set Y} (hT : IsTopologicalSolidTorus T) :
     Nonempty (integralSingularHomology 1 T ≃ₗ[ℤ] ℤ) := by
@@ -86,7 +67,7 @@ theorem IsPLSphere.exists_primitive_homology_coordinates
           (⟨inclusion hcarry.1, continuous_inclusion hcarry.1⟩ : C(J, T)) (eJ.symm 1)) = 1 ∨
         eT (integralSingularHomologyMap 1
           (⟨inclusion hcarry.1, continuous_inclusion hcarry.1⟩ : C(J, T)) (eJ.symm 1)) = -1 := by
-  obtain ⟨eJ⟩ := hJ.nonempty_integralSingularHomology_one_equiv_int
+  obtain ⟨eJ⟩ := hJ.nonempty_integralSingularHomologyOne_equiv_int
   obtain ⟨eT⟩ := hT.nonempty_integralSingularHomology_one_equiv_int
   exact ⟨eJ, eT, hcarry.inclusion_generator_eq_one_or_neg_one eJ eT hcarry.1⟩
 

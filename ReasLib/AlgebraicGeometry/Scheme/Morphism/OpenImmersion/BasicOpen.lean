@@ -52,9 +52,7 @@ theorem exists_affineOpen_mappingTo_basicOpen
   · have hs :
         (IsOpenImmersion.affineOpensEquiv i) Wi =
           ⟨⟨U.basicOpen f, (isAffineOpen_top U).basicOpen f⟩, hf⟩ := by
-        simpa [Wi] using
-          (IsOpenImmersion.affineOpensEquiv i).apply_symm_apply
-            ⟨⟨U.basicOpen f, (isAffineOpen_top U).basicOpen f⟩, hf⟩
+        simp [Wi]
     have hs' : ((IsOpenImmersion.affineOpensEquiv i) Wi).1.1 = U.basicOpen f := by
       simpa using congrArg (fun Z ↦ Z.1.1) hs
     have himage : (Scheme.Hom.opensFunctor i).obj (Wi : W.Opens) = U.basicOpen f :=
@@ -90,7 +88,7 @@ theorem exists_basicOpen_mappingTo_basicOpen
       p ''ᵁ (((Wi : W.Opens) : Scheme).basicOpen ai) = U.basicOpen r := by
     simpa [p, r] using Scheme.image_basicOpen p ai
   have hr' : U.basicOpen r' = U.basicOpen r := by
-    simpa [r'] using Scheme.basicOpen_res_eq U r (eqToHom hp.symm).op
+    simp [r']
   exact hsource.trans <| himage.trans <| hr'.symm.trans hf'.symm
 
 /-- Given two open immersions from a scheme into affine schemes, every source point has one

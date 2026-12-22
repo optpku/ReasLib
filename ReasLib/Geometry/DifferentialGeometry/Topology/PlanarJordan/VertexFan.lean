@@ -129,7 +129,8 @@ theorem exists_homeomorph_image_vertex_fan_of_nontrivial {ι : Type*} (s : Finse
   have hpv : ∀ k ∈ s, p k ≠ v := by
     intro k hk hpk
     obtain ⟨f, _, hfi, _, hf0, hf1⟩ := hA k hk
-    exact zero_ne_one (hfi zero_mem_I one_mem_I (hf0.trans (hpk.symm.trans hf1.symm)))
+    exact zero_ne_one (hfi unitInterval.zero_mem unitInterval.one_mem
+      (hf0.trans (hpk.symm.trans hf1.symm)))
   have hpinj : InjOn p (s : Set ι) := by
     intro k hk l hl hkl
     by_contra hne
@@ -158,7 +159,7 @@ theorem exists_homeomorph_image_vertex_fan_of_nontrivial {ι : Type*} (s : Finse
       rintro rfl
       exact hx.2 (he₀p k hk)
     have hmem : e₀ y ∈ e₀ '' inside C := ⟨y, hAI k hk ⟨hy, hyp⟩, rfl⟩
-    rwa [image_inside, he₀C] at hmem
+    rwa [Schoenflies.image_inside_homeomorph, he₀C] at hmem
   let P := B i ∪ B j
   have hP : IsArcBetween P (p i) (p j) := (hB i hi).reverse.concatenate (hB j hj)
     (fun _ hx hy => (hBB i hi j hj hij).subset ⟨hx, hy⟩)

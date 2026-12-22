@@ -58,8 +58,7 @@ theorem diskExtension_riemannian_lipschitz
     simpa only [ENNReal.coe_one, one_mul] using diskRetraction_lipschitz x y
   gcongr
 
-local instance : IsFiniteMeasure (volume.restrict (Metric.closedBall (0 : ℂ) 1)) :=
-  isFiniteMeasure_restrict.mpr (isCompact_closedBall (0 : ℂ) 1).measure_lt_top.ne
+attribute [local instance] unitDiskFiniteVolume
 
 theorem integrable_riemannianDiskAreaDensity
     (g : SmoothRiemannianMetric I M) {u : closedDisk → M} {C : ℝ≥0}

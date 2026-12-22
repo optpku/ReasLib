@@ -34,12 +34,12 @@ variable (X : Type u) [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘
 
 -- Local instance justification (instance diamond): `MeromorphicAt.mul` uses the additive normed
 -- group projected from its normed algebra, so chart expressions must use that same instance.
-noncomputable local instance : NormedAddCommGroup ℂ :=
+noncomputable local instance MeromorphicFunctionField.complexNormedAddCommGroup : NormedAddCommGroup ℂ :=
   NonUnitalNormedRing.toNormedAddCommGroup
 
 -- Local instance justification (instance diamond): `MeromorphicAt.mul` uses the normed-space
 -- structure induced by `NormedAlgebra ℂ ℂ`, so the chart expressions must use that same instance.
-noncomputable local instance : NormedSpace ℂ ℂ := NormedAlgebra.toNormedSpace ℂ
+noncomputable local instance MeromorphicFunctionField.complexNormedSpace : NormedSpace ℂ ℂ := NormedAlgebra.toNormedSpace ℂ
 
 /-- The coordinate expression of a representative in the extended chart at a point. -/
 noncomputable abbrev MeromorphicFunctionField.chartExpression
@@ -246,10 +246,10 @@ private theorem manifold_punctured_nhds_neBot (x : X) :
   -- isolated points.
   -- Local instance justification (proof-local temporary data): the manifold's `T1Space`
   -- structure is needed only to derive nontriviality of this punctured neighborhood.
-  letI : T1Space X := (𝓘(ℂ)).t1Space X
+  let : T1Space X := (𝓘(ℂ)).t1Space X
   -- Local instance justification (proof-local temporary data): the chosen point witnesses
   -- nontriviality only while constructing the punctured-neighborhood filter instance.
-  letI : Nontrivial X := complexChartedSpace_nontrivial X x
+  let : Nontrivial X := complexChartedSpace_nontrivial X x
   exact inferInstance
 
 omit [IsManifold 𝓘(ℂ) 1 X] [ConnectedSpace X] in
@@ -339,7 +339,7 @@ private theorem isMeromorphic_eq_zero_or_nonzero_mem_codiscrete {f : X → ℂ}
   -- The zero-germ locus is clopen, hence either empty or all of the connected space.
   -- Local instance justification (proof-local temporary data): the `T1Space` structure is
   -- used only to apply the local zero-germ clopenness criterion.
-  letI : T1Space X := (𝓘(ℂ)).t1Space X
+  let : T1Space X := (𝓘(ℂ)).t1Space X
   have hclopen : IsClopen {x | f =ᶠ[𝓝[≠] x] 0} :=
     eventuallyEqZeroSet_isClopen X f
       (fun x ↦ isMeromorphic_eventually_eq_zero_or_eventually_ne_zero X hf x)

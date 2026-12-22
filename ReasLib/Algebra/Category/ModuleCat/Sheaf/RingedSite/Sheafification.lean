@@ -20,7 +20,7 @@ fixed commutative ring sheaf.
 @[expose] public section
 
 open CategoryTheory
-open SheafOfModules.RingedSite (ringSheaf ringedSiteModuleCategory)
+open SheafOfModules.RingedSite (ringedSiteModuleCategory)
 
 noncomputable section
 
@@ -33,6 +33,6 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{z}]
 
 /-- Sheafification of presheaves of modules over a fixed commutative ring sheaf. -/
 noncomputable abbrev moduleSheafification (𝒪 : Sheaf J CommRingCat.{w}) :
-    PresheafOfModules.{z} (ringSheaf J 𝒪).obj ⥤
+    PresheafOfModules.{z} (Sheaf.ringSheafOfComm 𝒪).obj ⥤
       ringedSiteModuleCategory.{u, v, z, w} J 𝒪 :=
-  PresheafOfModules.sheafification.{z} (𝟙 (ringSheaf J 𝒪).obj)
+  PresheafOfModules.sheafification.{z} (𝟙 (Sheaf.ringSheafOfComm 𝒪).obj)

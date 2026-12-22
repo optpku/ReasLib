@@ -3,7 +3,9 @@ Source: https://github.com/openai/math
 -/
 
 /- Adapted from openai/math, lean/OAI/MathematicalPhysics/AlternatingFlow/Model.lean at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0). -/
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.RationalTriple
 import Mathlib
+import ReasLib.Analysis.FluidMechanics.NavierStokes.Support.FiniteIndices
 
 namespace OAI
 
@@ -11,17 +13,7 @@ open scoped BigOperators ENNReal NNReal Topology ContDiff
 open MeasureTheory
 namespace AlternatingNS
 
-theorem neZeroThree : NeZero 3 := ⟨Nat.succ_ne_zero 2⟩
-
-theorem twoAtLeastTwo : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
-
-theorem threeAtLeastTwo : Nat.AtLeastTwo 3 := ⟨Nat.le_succ 2⟩
-
-theorem eightAtLeastTwo : Nat.AtLeastTwo 8 := ⟨by decide⟩
-
-abbrev Rule := ℕ × ℕ × Fin 3
-
-abbrev Machine := ℕ × ℕ × ℕ × List ℕ × List (Option Rule)
+abbrev Machine := ℕ × ℕ × ℕ × List ℕ × List (Option TapeInstruction)
 
 namespace Machine
 
@@ -33,9 +25,9 @@ def initialState (M : Machine) : ℕ := M.2.2.1
 
 def haltingStates (M : Machine) : List ℕ := M.2.2.2.1
 
-def table (M : Machine) : List (Option Rule) := M.2.2.2.2
+def table (M : Machine) : List (Option TapeInstruction) := M.2.2.2.2
 
-def instruction (M : Machine) (q a : ℕ) : Option Rule :=
+def instruction (M : Machine) (q a : ℕ) : Option TapeInstruction :=
   (M.table[q * M.alphabet + a]?).join
 
 def WellFormed (M : Machine) : Prop :=
@@ -81,8 +73,6 @@ abbrev Space := EuclideanSpace ℝ (Fin 3)
 abbrev Field (E : Type*) := ℝ → Space → E
 abbrev Velocity := Field Space
 abbrev Pressure := Field ℝ
-abbrev MultiIndex := Fin 3 → ℕ
-
 noncomputable section
 
 def e (i : Fin 3) : Space := EuclideanSpace.single i 1
@@ -183,8 +173,6 @@ def IsTrajectory (u : Velocity) (a : Space) (γ : ℝ → Space) : Prop :=
 
 def observedParticle : Space := (EuclideanSpace.equiv (Fin 3) ℝ).symm ![-1, 0, 0]
 
-abbrev RationalPoint := ℚ × ℚ × ℚ × ℚ
-abbrev RationalVector := ℚ × ℚ × ℚ
 abbrev IndexCode := ℕ × ℕ × ℕ
 abbrev Program := Nat.Partrec.Code
 abbrev FieldProgram := Program × Program × Program
@@ -195,11 +183,8 @@ def Returns {A B : Type*} [Encodable A] [Encodable B]
 
 def index (α : IndexCode) : MultiIndex := ![α.1, α.2.1, α.2.2]
 
-def rationalVector (q : RationalVector) : Space :=
-  (EuclideanSpace.equiv (Fin 3) ℝ).symm ![(q.1 : ℝ), (q.2.1 : ℝ), (q.2.2 : ℝ)]
-
-def rationalPoint (q : RationalPoint) : ℝ × Space :=
-  ((q.1 : ℝ), rationalVector q.2)
+def rationalPoint (q : RationalSpaceTimeTuple) : ℝ × Space :=
+  ((q.1 : ℝ), RationalTriple.toEuclidean q.2)
 
 def dyadicError (n : ℕ) : ℝ := (1 / 2 : ℝ) ^ n
 
@@ -208,10 +193,10 @@ def ComputableReal (r : ℝ) : Prop :=
     ∀ n, |r - (a n : ℝ)| ≤ dyadicError n
 
 def ProgramFor (c : FieldProgram) (F : Velocity) : Prop :=
-  (∀ (l : ℕ) (α : IndexCode) (q : RationalPoint) (k : ℕ),
-    ∃ v : RationalVector, Returns c.1 (l, α, q, k) v ∧
+  (∀ (l : ℕ) (α : IndexCode) (q : RationalSpaceTimeTuple) (k : ℕ),
+    ∃ v : RationalTriple, Returns c.1 (l, α, q, k) v ∧
       (0 ≤ q.1 →
-        ‖rationalVector v - mixed l (index α) F (rationalPoint q).1 (rationalPoint q).2‖
+        ‖RationalTriple.toEuclidean v - mixed l (index α) F (rationalPoint q).1 (rationalPoint q).2‖
           ≤ dyadicError k)) ∧
   (∀ (l : ℕ) (α : IndexCode) (R k : ℕ),
     ∃ m : ℕ, Returns c.2.1 (l, α, R, k) m ∧

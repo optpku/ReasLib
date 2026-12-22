@@ -294,11 +294,6 @@ theorem contDiff_gradient {p : ScalarField} (hp : ContDiff ℝ ∞ (lifted p)) :
     ContDiff ℝ ∞ (lifted (gradient p)) :=
   (contDiff_piLp _).mpr (fun i => contDiff_spaceD hp i)
 
-alias divergence_gradient := _root_.OAI.PeriodicLattice.Residual.divergence_gradient
-
-theorem gradient_neg {p : ScalarField} : gradient (-p) = -gradient p :=
-  _root_.OAI.PeriodicLattice.Residual.gradient_neg p
-
 theorem integral_gradient {p : ScalarField} (hp : ContDiff ℝ ∞ (lifted p)) (t : ℝ) :
     (∫ q, gradient p t q ∂torusVolume) = 0 := by
   ext i
@@ -343,7 +338,7 @@ theorem solenoidalForce_solenoidal (ν : ℝ) (d : Input) : Solenoidal (solenoid
   intro t ht q
   rw [solenoidalForce, divergence_sub (smooth_slice_differentiable (force_contDiff ν d) t)
     (smooth_slice_differentiable (contDiff_gradient (potential_contDiff d)) t),
-    ← Pi.sub_apply, ← Pi.sub_apply, divergence_gradient]
+    ← Pi.sub_apply, ← Pi.sub_apply, Residual.divergence_gradient]
   change divergence (force ν d) t q - laplacian (potential d) t q = 0
   rw [potential_poisson, sub_self]
 
@@ -359,7 +354,7 @@ theorem solenoidalForce_equations (ν : ℝ) (d : Input) :
   refine ⟨?_, (equations ν d).2⟩
   intro t ht q
   rw [(equations ν d).1 t ht q, Residual.gradient_zero, Pi.zero_apply, Pi.zero_apply,
-    neg_zero, zero_add, gradient_neg]
+    neg_zero, zero_add, Residual.gradient_neg]
   change ν • laplacian (velocity d) t q + force ν d t q =
     -(-gradient (potential d) t q) + ν • laplacian (velocity d) t q +
       (force ν d t q - gradient (potential d) t q)

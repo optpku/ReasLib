@@ -11,6 +11,26 @@ set_option autoImplicit false
 
 noncomputable section
 
+namespace DifferentialGeometry.CheegerGromovCompactness.PointedFlowSeq
+
+universe u uE uH
+
+variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  (X : PointedFlowSeq.{u, uE, uH} (I := I))
+
+/-- Topology on a limit flow defined on the sequence's time interval. -/
+@[instance_reducible]
+def limitTopology (L : PointedFlowData.{u, uE, uH} (I := I) X.D) :
+    TopologicalSpace L.M := L.topology
+
+/-- Topology on a term of the pointed flow sequence. -/
+@[instance_reducible]
+def termTopology (i : ℕ) : TopologicalSpace (X.term i).M := (X.term i).topology
+
+end DifferentialGeometry.CheegerGromovCompactness.PointedFlowSeq
+
 namespace DifferentialGeometry.CheegerGromovCompactness.PointedCGHMaps
 
 open scoped Manifold ContDiff
@@ -34,16 +54,13 @@ def atTime (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ)
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).partialDiffeomorph k = Phi.partialDiffeomorph k := rfl
 
-
 @[simp] theorem atTime_source
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).source k = Phi.source k := rfl
 
-
 @[simp] theorem atTime_target
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :
     (Phi.atTime (L := L) t).target k = Phi.target k := rfl
-
 
 @[simp] theorem atTime_map
     (Phi : PointedCGHMaps (I := I) X (L.atTime (I := I) 0) phi) (t : ℝ) (k : ℕ) :

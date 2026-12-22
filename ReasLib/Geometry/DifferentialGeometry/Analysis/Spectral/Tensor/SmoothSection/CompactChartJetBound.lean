@@ -15,7 +15,6 @@ open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
@@ -243,82 +242,6 @@ lemma iteratedFDeriv_rawPullR_le_zeroContent_sum_on_compact
         refine le_trans h_final ?_
         apply mul_le_mul_of_nonneg_right (le_max_right _ _) hRHSsum_nn
 
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner_on_compact
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    {K_M : Set M} (hK_M : IsCompact K_M)
-    (hK_M_sub : K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (S : SmoothCcTensor g r s)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E))
-        (b : M), b ∈ K_M →
-        (tensorChartComponentRaw (I := I) (M := M)
-            g r s S α Idx Jdx b) ^ 2 ≤
-          C * tensorInnerPointwise (I := I) (M := M) g r s b
-            (S.toFun b) (S.toFun b) := by
-  classical
-  obtain ⟨K, hK_nn, h_norm⟩ :=
-    chartTrivializationNorm_le_const_mul_chartTensorInnerPointwise_rs_model_on_compact
-      (I := I) (M := M) (E := E) g r s α hK_M hK_M_sub
-  set C_proj : ℝ := chartComponentProjectionUniformBound (E := E) r s
-  have hC_proj_nn : 0 ≤ C_proj :=
-    chartComponentProjectionUniformBound_nonneg (E := E) r s
-  refine ⟨C_proj ^ 2 * K, mul_nonneg (sq_nonneg _) hK_nn, ?_⟩
-  intro S Idx Jdx b hb
-  set T : TensorRSModel r s ℝ E :=
-    tensorTrivProj (I := I) (M := M) g r s S α b with hT_def
-  set P_IJ : TensorRSModel r s ℝ E →L[ℝ] ℝ :=
-    tensorChartComponentProjection (E := E) r s Idx Jdx with hP_def
-  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := hK_M_sub hb
-  have hQ_nn : 0 ≤ tensorInnerPointwise (I := I) (M := M) g r s b
-      (S.toFun b) (S.toFun b) :=
-    tensorInnerPointwise_nonneg (I := I) (M := M) g r s b _
-  have hraw_eq : tensorChartComponentRaw (I := I) (M := M)
-      g r s S α Idx Jdx b = P_IJ T := rfl
-  have h_proj_le : ‖P_IJ T‖ ≤ C_proj * ‖T‖ :=
-    (ContinuousLinearMap.le_opNorm _ _).trans
-      (mul_le_mul_of_nonneg_right
-        (tensorChartComponentProjection_norm_le_uniform (E := E) r s Idx Jdx)
-        (norm_nonneg _))
-  have h_proj_sq_le : (P_IJ T) ^ 2 ≤ C_proj ^ 2 * ‖T‖ ^ 2 := by
-    have h_abs : (P_IJ T) ^ 2 = ‖P_IJ T‖ ^ 2 := by
-      rw [Real.norm_eq_abs, sq_abs]
-    rw [h_abs]
-    have hsq := mul_self_le_mul_self (norm_nonneg _) h_proj_le
-    have h_rhs : (C_proj * ‖T‖) * (C_proj * ‖T‖) = C_proj ^ 2 * ‖T‖ ^ 2 := by ring
-    have h_lhs : ‖P_IJ T‖ * ‖P_IJ T‖ = ‖P_IJ T‖ ^ 2 := by rw [sq]
-    linarith [hsq, h_lhs.symm.le, h_rhs.symm.le, h_lhs.le, h_rhs.le]
-  have h_chart_sq_le : ‖T‖ ^ 2 ≤
-      K * chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T :=
-    h_norm b hb T
-  have h_chart_eq : chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b T T =
-      tensorInnerPointwise (I := I) (M := M) g r s b (S.toFun b) (S.toFun b) := by
-    rw [hT_def]
-    exact chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
-      (I := I) (M := M) g r s α S hb_base
-  have h_triv_sq_le : ‖T‖ ^ 2 ≤ K *
-      tensorInnerPointwise (I := I) (M := M) g r s b
-        (S.toFun b) (S.toFun b) := by
-    rw [← h_chart_eq]; exact h_chart_sq_le
-  have hC_proj_sq_nn : 0 ≤ C_proj ^ 2 := sq_nonneg _
-  have h_chain_sq : (P_IJ T) ^ 2 ≤
-      C_proj ^ 2 *
-        (K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (S.toFun b) (S.toFun b)) :=
-    h_proj_sq_le.trans (mul_le_mul_of_nonneg_left h_triv_sq_le hC_proj_sq_nn)
-  rw [hraw_eq]
-  have h_rhs_rearr :
-      C_proj ^ 2 *
-        (K * tensorInnerPointwise (I := I) (M := M) g r s b
-            (S.toFun b) (S.toFun b)) =
-        C_proj ^ 2 * K *
-          tensorInnerPointwise (I := I) (M := M) g r s b
-            (S.toFun b) (S.toFun b) := by ring
-  linarith [h_chain_sq, h_rhs_rearr.le, h_rhs_rearr.symm.le]
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [BoundarylessManifold I M] in
@@ -349,7 +272,8 @@ lemma exists_zeroContentR_le_fiberNorm_on_compact
     rw [Integral.Measure.trivializationAt_baseSet_eq_chartAt_source (I := I)]
     exact hK_M_sub
   obtain ⟨Craw, hCraw_nn, hCraw⟩ :=
-    tensorChartComponentRaw_sq_le_const_mul_tensorInner_on_compact (I := I) (M := M)
+    Parabolic.TensorSpectral.tensorChartComponentRaw_sq_le_const_mul_tensorInner_on_compact
+      (I := I) (M := M)
       g r s α hK_M hK_M_base
   set Npair : ℝ := (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
     (Fin s → Fin (Module.finrank ℝ E))) : ℝ) with hNpair_def

@@ -241,10 +241,6 @@ noncomputable def lieCorrectionZeroRiemFib
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-alias lieCorrectionZero_ddc_section_contMDiff := _root_.DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongr_section_contMDiff_local
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 theorem lieCorrectionZero_prod_section_contMDiff
     {p q : ℕ} (Y : ∀ x : M, Tensor0SSpace p I x) (K : ∀ x : M, Tensor0SSpace q I x)
     (hY : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel p ℝ E)) ∞
@@ -311,7 +307,7 @@ theorem lieCorrectionZeroTraceStep_section_contMDiff
       (fun x : M => TotalSpace.mk' (Tensor0SModel p ℝ E)
         (E := fun z : M => Tensor0SSpace p I z) x
         (lieCorrectionZeroTraceStep (I := I) g p σ x (Z x))) := by
-  have hZρ := lieCorrectionZero_ddc_section_contMDiff (I := I) σ (fun x => Z x) hZ
+  have hZρ := domDomCongr_section_contMDiff_local (I := I) σ (fun x => Z x) hZ
   have hfield := ContMDiff.clm_bundle_apply (b := id)
     (cometricDoubleTraceFib_contMDiff (I := I) g p) hZρ
   refine hfield.congr (fun x => ?_)
@@ -424,7 +420,7 @@ theorem lieCorrectionZeroMixedConnectionFib_contMDiff
     (φ := fun x => lieCorrectionZeroMixedConnectionFib (I := I) g₀ g₁ g_bg x)
   intro Y
   have hhalf := lieCorrectionZeroMixedConnectionHalfFib_section_contMDiff (I := I) g₀ g₁ g_bg Y
-  have hswap := lieCorrectionZero_ddc_section_contMDiff (I := I) (Equiv.swap 0 1)
+  have hswap := domDomCongr_section_contMDiff_local (I := I) (Equiv.swap 0 1)
     (fun x => lieCorrectionZeroMixedConnectionHalfFib (I := I) g₀ g₁ g_bg x (Y x)) hhalf
   have hswap' : ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel 2 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SModel 2 ℝ E)

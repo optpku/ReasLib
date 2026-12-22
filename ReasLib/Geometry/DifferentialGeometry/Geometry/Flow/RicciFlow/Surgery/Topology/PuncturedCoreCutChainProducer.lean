@@ -20,7 +20,7 @@ namespace DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+attribute [local instance] DifferentialGeometry.Topology.tubeIntervalFact
 
 namespace TubeSystem
 
@@ -384,7 +384,7 @@ theorem puncturedCoreCutChainProducer_of_cutSystemProducer
   fun c hpar => (h c hpar).elim fun d => ⟨d.toCutChain, d.base⟩
 
 theorem puncturedCoreCutSystemProducer_of_middleSphereCuttingSeparation
-    (h : E.middleSphereCuttingSeparation) : E.PuncturedCoreCutSystemProducer :=
+    (h : E.ComponentwisePuncturedCoreOfParent) : E.PuncturedCoreCutSystemProducer :=
   fun c hpar =>
     let hsc : SimplyConnectedSpace
         ↥(E.trace.tubes.puncturedCoreComponent (E.childCoreComponent c)) := h c hpar

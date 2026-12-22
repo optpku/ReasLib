@@ -18,7 +18,7 @@ namespace OpenPartialHomeomorph
 variable {X E : Type*} [TopologicalSpace X] [T2Space X]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem mapsTo_image_closedBall_of_integral_bound_from_left (e : OpenPartialHomeomorph X E)
+theorem mapsTo_image_closedBall_of_integral_bound (e : OpenPartialHomeomorph X E)
     {γ : ℝ → X} {a b R : ℝ} {v : ℝ → ℝ} (hab : a ≤ b) (hR : 0 < R)
     (hγ : ContinuousOn γ (Icc a b)) (hstart : γ a ∈ e.source)
     (hcompact : IsCompact (Metric.closedBall (e (γ a)) R))
@@ -114,7 +114,7 @@ theorem mapsTo_image_closedBall_of_integral_bound_of_mem_Icc (e : OpenPartialHom
     rw [uIcc_of_le (hx.1.trans hx.2), uIcc_of_le hpq]
     exact Icc_subset_Icc hp hq
   have hfwd : MapsTo γ (Icc x b) (e.symm '' Metric.closedBall (e (γ x)) R) :=
-    mapsTo_image_closedBall_of_integral_bound_from_left e hx.2 hR
+    mapsTo_image_closedBall_of_integral_bound e hx.2 hR
       (hγ.mono (Icc_subset_Icc hx.1 le_rfl)) hstart hcompact hsub
       (fun t ht hsrc => hfd t ⟨hx.1.trans_lt ht.1, ht.2⟩ hsrc)
       (hvi hx.1 hx.2 le_rfl) (fun t ht => hvn t ⟨hx.1.trans ht.1, ht.2⟩)
@@ -125,7 +125,7 @@ theorem mapsTo_image_closedBall_of_integral_bound_of_mem_Icc (e : OpenPartialHom
     have hγn : ContinuousOn (fun t => γ (-t)) (Icc (-x) (-a)) :=
       hγ.comp continuous_neg.continuousOn (fun t ht => ⟨by linarith only [ht.2], by linarith only [ht.1, hx.2]⟩)
     have hin := ((IntervalIntegrable.iff_comp_neg).mp (hvi le_rfl hx.1 hx.2)).symm
-    have hh := mapsTo_image_closedBall_of_integral_bound_from_left e (neg_le_neg hx.1) hR hγn
+    have hh := mapsTo_image_closedBall_of_integral_bound e (neg_le_neg hx.1) hR hγn
       (by simpa only [neg_neg] using hstart) (by simpa only [neg_neg] using hcompact)
       (by simpa only [neg_neg] using hsub) (v := fun t => v (-t))
       (fun t ht hsrc => by
@@ -144,20 +144,5 @@ theorem mapsTo_image_closedBall_of_integral_bound_of_mem_Icc (e : OpenPartialHom
   rcases le_total x t with hxt | htx
   · exact hfwd ⟨hxt, ht.2⟩
   · simpa only [neg_neg] using hbwd ⟨neg_le_neg htx, neg_le_neg ht.1⟩
-
-
-theorem mapsTo_image_closedBall_of_integral_bound (e : OpenPartialHomeomorph X E)
-    {γ : ℝ → X} {a b R : ℝ} {v : ℝ → ℝ} (hab : a ≤ b) (hR : 0 < R)
-    (hγ : ContinuousOn γ (Icc a b)) (hstart : γ a ∈ e.source)
-    (hcompact : IsCompact (Metric.closedBall (e (γ a)) R))
-    (hsub : Metric.closedBall (e (γ a)) R ⊆ e.target)
-    (hfd : ∀ t ∈ Ioo a b, γ t ∈ e.source → DifferentiableAt ℝ (e ∘ γ) t)
-    (hv : IntervalIntegrable v volume a b) (hvn : ∀ t ∈ Icc a b, 0 ≤ v t)
-    (hbound : ∀ t ∈ Ioo a b, γ t ∈ e.symm '' Metric.closedBall (e (γ a)) R →
-      ‖deriv (e ∘ γ) t‖ ≤ v t)
-    (hlen : ∫ t in a..b, v t < R) :
-    MapsTo γ (Icc a b) (e.symm '' Metric.closedBall (e (γ a)) R) :=
-  e.mapsTo_image_closedBall_of_integral_bound_of_mem_Icc ⟨le_rfl, hab⟩ hR hγ hstart
-    hcompact hsub hfd hv hvn hbound hlen
 
 end OpenPartialHomeomorph

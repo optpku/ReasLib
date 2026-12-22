@@ -35,9 +35,9 @@ variable {M : Type v} [AddCommGroup M] [Module R M]
 theorem of_finite_flat_of_localRing [IsLocalRing R]
     (hfinite : Module.Finite R M) (hflat : Module.Flat R M) :
     Module.FiniteProjective R M := by
-  letI := hfinite
-  letI := hflat
-  letI : Module.Free R M := Module.free_of_flat_of_isLocalRing
+  let := hfinite
+  let := hflat
+  let : Module.Free R M := Module.free_of_flat_of_isLocalRing
   exact ⟨hfinite, inferInstance⟩
 
 /-- A finite-projective module over a local ring is free.
@@ -48,8 +48,8 @@ instances merely to obtain the free module structure. -/
 @[stacks 00JJ "(1) finite projective modules over local rings are free"]
 theorem free_of_isLocalRing [IsLocalRing R]
     (hM : Module.FiniteProjective R M) : Module.Free R M := by
-  letI := hM.finite
-  letI := hM.projective
+  let := hM.finite
+  let := hM.projective
   exact Module.free_of_flat_of_isLocalRing
 
 end LocalRing

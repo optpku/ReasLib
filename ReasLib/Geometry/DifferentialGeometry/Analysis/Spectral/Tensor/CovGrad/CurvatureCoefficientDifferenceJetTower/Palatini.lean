@@ -256,7 +256,7 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
           (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁)).toSection x)
         (unitTensor (I := I) (M := M) x)) om]
-    rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 3 x
+    rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 3 x
       (inverseMetricSharpFib (I := I) g₀ x om) _ v]
     rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
@@ -422,44 +422,6 @@ theorem riemannLoweredBackgroundDifference_palatini_repr
   rw [← hc1, ← hc2, ← hq1, ← hq2]
   ring
 
-def gridSumPairCount (m1 m2 : ℕ) : ℝ :=
-  ∑ k1 ∈ Finset.range m1, ∑ k2 ∈ Finset.range m2, tGridCount k1 * tGridCount k2
-
-lemma gridSumPairCount_nonneg (m1 m2 : ℕ) : 0 ≤ gridSumPairCount m1 m2 :=
-  Finset.sum_nonneg fun k1 _ => Finset.sum_nonneg fun k2 _ =>
-    mul_nonneg (tGridCount_nonneg k1) (tGridCount_nonneg k2)
-
-lemma gridSum_mul_gridSum_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (m1 m2 m3 : ℕ)
-    (h3 : m1 + m2 ≤ m3 + 1) :
-    (∑ k ∈ Finset.range m1, Combinatorics.antidiagonalTupleGrid b k) *
-      (∑ k ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k) ≤
-    gridSumPairCount m1 m2 * ∑ k ∈ Finset.range m3, Combinatorics.antidiagonalTupleGrid b k := by
-  classical
-  have hG_nn : ∀ k, 0 ≤ Combinatorics.antidiagonalTupleGrid b k :=
-    fun k => Combinatorics.antidiagonalTupleGrid_nonneg b hb k
-  have hS3_nn : 0 ≤ ∑ k ∈ Finset.range m3, Combinatorics.antidiagonalTupleGrid b k :=
-    Finset.sum_nonneg fun k _ => hG_nn k
-  rw [Finset.sum_mul]
-  rw [gridSumPairCount, Finset.sum_mul]
-  refine Finset.sum_le_sum fun k1 hk1 => ?_
-  calc Combinatorics.antidiagonalTupleGrid b k1 *
-        ∑ k ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k
-      = ∑ k2 ∈ Finset.range m2, Combinatorics.antidiagonalTupleGrid b k1 *
-          Combinatorics.antidiagonalTupleGrid b k2 := by rw [Finset.mul_sum]
-    _ ≤ ∑ k2 ∈ Finset.range m2, (tGridCount k1 * tGridCount k2) *
-          (∑ k ∈ Finset.range m3, Combinatorics.antidiagonalTupleGrid b k) := by
-        refine Finset.sum_le_sum fun k2 hk2 => ?_
-        refine le_trans (antidiagonalTupleGrid_mul_le b hb k1 k2) ?_
-        refine mul_le_mul_of_nonneg_left ?_
-          (mul_nonneg (tGridCount_nonneg k1) (tGridCount_nonneg k2))
-        refine Finset.single_le_sum (f := fun k => Combinatorics.antidiagonalTupleGrid b k)
-          (fun k _ => hG_nn k) ?_
-        rw [Finset.mem_range] at hk1 hk2 ⊢
-        omega
-    _ = (∑ k2 ∈ Finset.range m2, tGridCount k1 * tGridCount k2) *
-          (∑ k ∈ Finset.range m3, Combinatorics.antidiagonalTupleGrid b k) := by
-        rw [Finset.sum_mul]
-
 def perturbationSharpEndoFib (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
@@ -596,7 +558,7 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
         slotInsertEndomorphism (I := I) (M := M) 1 0 x
           (perturbationSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
     rw [slotInsertEndomorphism_apply_eval]
-    rw [toModel_om_single_eq_cotangentToDual (I := I) (M := M) x om
+    rw [Tensor0SBundle.toModel_one_eq_cotangentToDual (I := I) (M := M) x om
       (Function.update w 0
         (tangentLinearMapToModel
           (perturbationSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
@@ -620,7 +582,7 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
               (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)
             (unitTensor (I := I) (M := M) x))) om) from rfl]
   rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [interiorProduct_toModel_eval_pal (I := I) (M := M) 1 x
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) 1 x
     (inverseMetricSharpFib (I := I) g₀ x om) _ w]
   rw [show Tensor0SSpace.toModel
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -854,12 +816,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
   obtain ⟨CA, hCA_nn, hCA⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_tgrid
     (I := I) (M := M) g₀ hδ₀
   set AA : ℕ → ℕ → ℝ := fun i i' => ∑ l ∈ Finset.range (i + 1 - i'),
-    CA i' * CA l * gridSumPairCount (i' + 2) (l + 2) with hAA_def
+    CA i' * CA l * Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2) with hAA_def
   have hAA_nn : ∀ i i', 0 ≤ AA i i' := by
     intro i i'
     rw [hAA_def]
     exact Finset.sum_nonneg fun l _ =>
-      mul_nonneg (mul_nonneg (hCA_nn i') (hCA_nn l)) (gridSumPairCount_nonneg _ _)
+      mul_nonneg (mul_nonneg (hCA_nn i') (hCA_nn l)) (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
   clear_value AA
   refine ⟨fun i => 8 * CA (i + 1) + 8 * (diagonalGridGrowthFactor (E := E) i *
       ∑ i' ∈ Finset.range (i + 1), (Module.finrank ℝ E : ℝ) * AA i i'),
@@ -1005,26 +967,26 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
     have hpairsum : ∀ l ∈ Finset.range (i + 1 - i'),
         (CA i' * ∑ k ∈ Finset.range (i' + 2), Combinatorics.antidiagonalTupleGrid b k) *
           (CA l * ∑ k ∈ Finset.range (l + 2), Combinatorics.antidiagonalTupleGrid b k) ≤
-        (CA i' * CA l * gridSumPairCount (i' + 2) (l + 2)) * WW := by
+        (CA i' * CA l * Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2)) * WW := by
       intro l hl
       have hl_le : l ≤ i - i' := by
         rw [Finset.mem_range] at hl; omega
-      have hgs := gridSum_mul_gridSum_le b hb (i' + 2) (l + 2) (i + 3) (by omega)
+      have hgs := Combinatorics.antidiagonalTupleGridWindow_mul_le_of_add_le b hb (i' + 2) (l + 2) (i + 3) (by omega)
       calc (CA i' * ∑ k ∈ Finset.range (i' + 2), Combinatorics.antidiagonalTupleGrid b k) *
             (CA l * ∑ k ∈ Finset.range (l + 2), Combinatorics.antidiagonalTupleGrid b k)
           = (CA i' * CA l) *
               ((∑ k ∈ Finset.range (i' + 2), Combinatorics.antidiagonalTupleGrid b k) *
                 (∑ k ∈ Finset.range (l + 2), Combinatorics.antidiagonalTupleGrid b k)) := by
             ring
-        _ ≤ (CA i' * CA l) * (gridSumPairCount (i' + 2) (l + 2) *
+        _ ≤ (CA i' * CA l) * (Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2) *
               (∑ k ∈ Finset.range (i + 3), Combinatorics.antidiagonalTupleGrid b k)) := by
             refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCA_nn i') (hCA_nn l))
             exact hgs
-        _ ≤ (CA i' * CA l) * (gridSumPairCount (i' + 2) (l + 2) * WW) := by
+        _ ≤ (CA i' * CA l) * (Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2) * WW) := by
             refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (hCA_nn i') (hCA_nn l))
-            refine mul_le_mul_of_nonneg_left ?_ (gridSumPairCount_nonneg _ _)
+            refine mul_le_mul_of_nonneg_left ?_ (Combinatorics.antidiagonalTuplePairCount_nonneg _ _)
             exact hgsum_le_WW (i + 3) (le_refl _)
-        _ = (CA i' * CA l * gridSumPairCount (i' + 2) (l + 2)) * WW := by ring
+        _ = (CA i' * CA l * Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2)) * WW := by ring
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 2 (3 + i') x
           ((iteratedCovGrad (I := I) g₀ 2 3 i'
             (termSlotEndoPassZeroCc (I := I) (M := M) g₀
@@ -1045,11 +1007,11 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
           rw [mul_assoc, Finset.mul_sum]
       _ ≤ (Module.finrank ℝ E : ℝ) *
           ∑ l ∈ Finset.range (i + 1 - i'),
-            (CA i' * CA l * gridSumPairCount (i' + 2) (l + 2)) * WW := by
+            (CA i' * CA l * Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2)) * WW := by
           exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum hpairsum) hfr_nn
       _ = ((Module.finrank ℝ E : ℝ) * AA i i') * WW := by
           have hAAval : AA i i' = ∑ l ∈ Finset.range (i + 1 - i'),
-              CA i' * CA l * gridSumPairCount (i' + 2) (l + 2) := by rw [hAA_def]
+              CA i' * CA l * Combinatorics.antidiagonalTuplePairCount (i' + 2) (l + 2) := by rw [hAA_def]
           rw [hAAval, ← Finset.sum_mul]
           ring
   have hQ_le : riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
@@ -1181,16 +1143,6 @@ lemma linearMap_trace_eq_orthoFrame_inner_sum (g₀ : SmoothRiemannianMetric I M
   refine Finset.sum_congr rfl (fun i _ => ?_)
   simp only [Matrix.diag_apply]
   rw [LinearMap.toMatrix_apply, hrepr (G (bB i)) i, hbB_coe i]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma interiorProduct_toModel_eval_lc (s : ℕ) (x : M) (v : TangentSpace I x)
-    (D : Tensor0SSpace (s + 1) I x) (w : Fin s → E) :
-    Tensor0SSpace.toModel
-        (Tensor0SBundle.interiorProduct (𝕜 := ℝ) (I := I) s x v D) w =
-      Tensor0SSpace.toModel D
-        (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x v) w) :=
-  _root_.DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.interiorProduct_toModel_eval_pal s x v D w
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma toModel_om_eval_lc (x : M) (om : Tensor0SSpace 1 I x) (V : E) :
@@ -1376,7 +1328,7 @@ theorem slotInsert_ricMixedSharp_sub_ricEndoRaised_eq_raise_doubleTrace
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1) W2).toSection x)
           (unitTensor (I := I) (M := M) x)) from
     cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [interiorProduct_toModel_eval_lc (I := I) (M := M) (0 + 1) x
+  rw [Tensor0SBundle.toModel_interiorProduct_apply (I := I) (M := M) (0 + 1) x
     (inverseMetricSharpFib (I := I) g₀ x om) _ m]
   rw [show Tensor0SSpace.toModel
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -1664,7 +1616,7 @@ theorem exists_ricEndoBackgroundDifferenceField_covariant_jet_bound
   obtain ⟨CD, hCD_nn, hCD⟩ :=
     exists_metricComparisonDifferenceEndomorphismField_covariant_jet_bound
       (I := I) (M := M) g₀ hδ₀
-  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_backgroundJet_riemannianFiberNormSq_bound (I := I) (M := M) g₀ 1 1
+  obtain ⟨cbg, hcbg_nn, hcbg⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_bound g₀ 1 1
     (slotInsertEndoCc (I := I) (M := M) g₀ 0 (ricEndoRaisedField (I := I) (M := M) g₀))
   refine ⟨fun i => 2 * CL i + 2 * (diagonalGridGrowthFactor (E := E) i *
       ∑ j ∈ Finset.range (i + 1), (2 * CL j + 2 * cbg j) *

@@ -39,11 +39,11 @@ namespace AlgebraicGeometry.AlgebraicSpace.NonrepresentableDescent
 
 /-- The spectrum map induced by the inclusion of polynomials into power series. -/
 @[expose] def powerSeriesHom (k : Type u) [Field k] :
-    Spec (CommRingCat.of (PowerSeries k)) ⟶ base k :=
+    Spec (CommRingCat.of (PowerSeries k)) ⟶ Scheme.polynomialLine k :=
   Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (PowerSeries k)))
 
 /-- The power-series spectrum over the affine line via the polynomial inclusion. -/
-@[expose] def powerSeriesOver (k : Type u) [Field k] : Over (base k) :=
+@[expose] def powerSeriesOver (k : Type u) [Field k] : Over (Scheme.polynomialLine k) :=
   Over.mk (powerSeriesHom k)
 
 /-- The structure map of the power-series spectrum is induced by the polynomial inclusion. -/
@@ -60,7 +60,7 @@ theorem powerSeriesOver_hom (k : Type u) [Field k] :
   Spec.map (CommRingCat.ofHom (algebraMap (PowerSeries k) (LaurentSeries k)))
 
 /-- The Laurent-series spectrum over the affine line through the power-series spectrum. -/
-@[expose] def laurentOver (k : Type u) [Field k] : Over (base k) :=
+@[expose] def laurentOver (k : Type u) [Field k] : Over (Scheme.polynomialLine k) :=
   Over.mk (verticalHom k ≫ (powerSeriesOver k).hom)
 
 /-- The structure map of the Laurent-series spectrum factors through the power-series spectrum. -/

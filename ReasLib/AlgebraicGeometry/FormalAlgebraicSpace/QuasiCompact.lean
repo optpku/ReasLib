@@ -34,7 +34,7 @@ private theorem quasiCompact_of_isIso_space {S : Scheme.{u}}
     AlgebraicSpace.QuasiCompact f := by
   constructor
   intro Z P g pZ pX hZ sq
-  haveI : IsIso pZ := sq.isIso_fst_of_isIso
+  have : IsIso pZ := sq.isIso_fst_of_isIso
   let eSpace : P ≅ Z := asIso pZ
   let e : P.functorOfPoints ≅ Z.functorOfPoints :=
     { hom := eSpace.hom
@@ -47,7 +47,7 @@ private theorem quasiCompact_of_isIso_space {S : Scheme.{u}}
   · show (MorphismProperty.over (@AlgebraicGeometry.Etale)).presheaf (p ≫ e.inv)
     exact MorphismProperty.RespectsIso.postcomp _ e.inv p hp
   · show Presheaf.IsLocallySurjective (Scheme.etaleTopology.over S) (p ≫ e.inv)
-    letI := hs
+    let := hs
     exact Presheaf.isLocallySurjective_comp _ p e.inv
 
 end AlgebraicGeometry.FormalAlgebraicSpace.ReductionData

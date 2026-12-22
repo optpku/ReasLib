@@ -40,8 +40,7 @@ theorem sqrt_inner_add_le
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g x) z z]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
@@ -63,8 +62,7 @@ theorem sqrt_inner_smul
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g x) z z]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
@@ -85,14 +83,12 @@ theorem abs_inner_le_sqrt_mul_sqrt
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g x) z z]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
   have hinner : g.inner x v w = inner Real v w := by
-    rw [← TangentMetricData.inner_eq
-      (tangentMetricData (I := I) g x) v w]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner v w]
     exact MetricFiberData.toCore_inner D v w
   rw [hinner, hnorm, hnorm]
   exact abs_real_inner_le_norm v w
@@ -119,6 +115,27 @@ theorem inner_sum_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_apply, smul_eq_mul, hexp i, sq]
 
+omit [FiniteDimensional ℝ E] in
+/-- A full orthonormal family for the metric at a point determines a tangent basis. -/
+theorem exists_basis_of_orthonormal [NeZero (Module.finrank ℝ E)]
+    (g : SmoothRiemannianMetric I M) (x : M)
+    (e : Fin (Module.finrank ℝ E) → TangentSpace I x)
+    (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
+    ∃ b : Module.Basis (Fin (Module.finrank ℝ E)) ℝ (TangentSpace I x), ∀ i, b i = e i := by
+  have hli : LinearIndependent ℝ e := by
+    refine LinearIndependent.of_pairwise_dual_eq_zero_one e
+      (fun i => (g.inner x (e i)).toLinearMap) ?_ ?_
+    · intro i j hij
+      exact (hON i j).trans (ite_eq_right hij)
+    · intro i
+      exact (hON i i).trans (ite_eq_left rfl)
+  have hcard : Fintype.card (Fin (Module.finrank ℝ E)) = Module.finrank ℝ (TangentSpace I x) := by
+    rw [Fintype.card_fin]
+    rfl
+  let : Nonempty (Fin (Module.finrank ℝ E)) := ⟨⟨0, NeZero.pos _⟩⟩
+  exact ⟨basisOfLinearIndependentOfCardEqFinrank hli hcard,
+    fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank hli hcard) i⟩
+
 theorem expand_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     (hcard : Fintype.card ι = Module.finrank ℝ (TangentSpace I x))
@@ -135,7 +152,7 @@ theorem expand_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
+    rw [← (tangentMetricData (I := I) g x).realizes_inner a b]
     change D.inner a b = Inner.inner ℝ a b
     exact (MetricFiberData.toCore_inner D a b).symm
   have hONi : Orthonormal ℝ v := by

@@ -67,8 +67,8 @@ variable [∀ Z : Scheme.{u},
 /-- Direct image of abelian small-étale sheaves along a composite is the iterated direct image. -/
 noncomputable def abelianPushforwardAlong_comp {A B C : Scheme.{u}}
     (p : B ⟶ A) (q : C ⟶ B) :
-    abelianPushforwardAlong q ⋙ abelianPushforwardAlong p ≅
-      abelianPushforwardAlong (q ≫ p) :=
+    AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} q ⋙ AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} p ≅
+      AlgebraicGeometry.Scheme.Etale.smallEtalePushforwardAb.{u, u} (q ≫ p) :=
   conjugateIsoEquiv
     (((smallEtalePullback p).sheafAdjunctionContinuous AddCommGrpCat.{u}
         A.smallEtaleTopology B.smallEtaleTopology).comp

@@ -5,6 +5,14 @@ Authors: Ziyu Wang, Zaiwen Wen
 Project repository: https://github.com/optpku/ReasLib
 -/
 
+/-
+Source: https://github.com/openai/math
+The bound for a pair of digits is adapted from the following files
+at adc7f1241b42e322a6451854ab7e4b4c146bf78a (Apache 2.0).
+* lean/OAI/MathematicalPhysics/NavierStokes/ForcedComputation/Programs/LatticeArithmetic.lean
+* lean/OAI/MathematicalPhysics/RapidForcing/MachineDigits.lean
+-/
+
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
@@ -52,5 +60,13 @@ lemma exists_fin_sum_eq_of_le_mul
         refine ⟨Fin.cons ⟨k, Nat.lt_succ_self k⟩ t, ?_⟩
         have hk_le_a : k ≤ a := Nat.le_of_lt hk_lt_a
         simpa [Fin.sum_univ_succ, ht, Nat.add_comm] using (Nat.sub_add_cancel hk_le_a).symm
+
+/-- Appending a digit smaller than `b` to a number smaller than `B` gives a
+number smaller than `b * B`. -/
+theorem radix_pair_lt {b B a t : ℕ} (ha : a < b) (ht : t < B) : a + b * t < b * B := by
+  calc
+    a + b * t < b + b * t := Nat.add_lt_add_right ha _
+    _ = b * (t + 1) := by rw [Nat.mul_succ, Nat.add_comm]
+    _ ≤ b * B := Nat.mul_le_mul_left _ (Nat.succ_le_of_lt ht)
 
 end Nat

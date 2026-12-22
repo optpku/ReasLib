@@ -138,6 +138,7 @@ structure PowellYuanMethod (n me mi : ℕ) where
   iterate_one : iterate 1 = initialPoint
   sigmaStart_one : sigmaStart 1 = initialSigma
   hessianApproximation_one : hessianApproximation 1 = initialHessianApproximation
+  /-- The coordinates of the direction give a global solution of the quadratic subproblem. -/
   direction_solution :
     ∀ k : ℕ, 1 ≤ k →
       (sqpSubproblem k).IsSolution (searchDirection k).ofLp
@@ -218,18 +219,11 @@ theorem terminatedAt_iff
     method.terminatedAt k ↔ ‖method.searchDirection k‖ ≤ method.tolerance :=
   Iff.rfl
 
-/-- The recorded scalar `Φₖ,i'(0)` is the derivative of the recorded merit model `Φₖ,i` at
-`0`. -/
-theorem phiHasDerivAtZero_at
-    (method : PowellYuanMethod n me mi) (k i : ℕ) :
-    HasDerivAt (method.phi k i) (method.phiDerivAtZero k i) 0 :=
-  method.phiHasDerivAtZero k i
-
 /-- The recorded scalar `Φₖ,i'(0)` agrees with `deriv (Φₖ,i) 0`. -/
 theorem phiDerivAtZero_eq_deriv
     (method : PowellYuanMethod n me mi) (k i : ℕ) :
     method.phiDerivAtZero k i = deriv (method.phi k i) 0 := by
-  simpa using (method.phiHasDerivAtZero_at k i).deriv.symm
+  simpa using (method.phiHasDerivAtZero k i).deriv.symm
 
 /-- The recorded profiles, slopes, penalty data, and steplengths at stage `k` form a merit
 backtracking prefix ending at the recorded accepted index. -/
@@ -261,13 +255,6 @@ theorem acceptedInnerLoopAt_iff
         (method.sigma k)
         (method.acceptedInnerIndex k) :=
   Iff.rfl
-
-/-- At every stage `k ≥ 1`, the coordinate vector of the recorded direction is feasible and
-globally minimizes the recorded quadratic subproblem over its feasible set. -/
-theorem direction_solution_at
-    (method : PowellYuanMethod n me mi) {k : ℕ} (hk : 1 ≤ k) :
-    (method.sqpSubproblem k).IsSolution (method.searchDirection k).ofLp :=
-  method.direction_solution k hk
 
 /-- At each stage `k ≥ 1` that fails the stopping test, the recorded trials form an
 accepted merit backtracking prefix. -/

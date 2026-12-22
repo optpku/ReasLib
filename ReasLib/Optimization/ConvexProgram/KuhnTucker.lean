@@ -102,7 +102,7 @@ private theorem lagrangianPrimalInf_lt_top (hC : P.constraintSet.Nonempty) (u : 
   obtain ⟨x, hx⟩ := hC
   have hxC : x ∈ P.asOrdinaryConvexProgram.C := hx
   refine (P.lagrangianPrimalInf_le_lagrangian u x).trans_lt ?_
-  simp only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, if_pos hxC]
+  simp only [lagrangianAtCoordinates, OrdinaryConvexProgram.lagrangian, ite_eq_left hxC]
   split
   · exact EReal.coe_lt_top _
   · exact bot_lt_top

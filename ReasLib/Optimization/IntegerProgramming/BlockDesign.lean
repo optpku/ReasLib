@@ -7,6 +7,7 @@ Project repository: https://github.com/optpku/ReasLib
 
 module
 
+public import ReasLib.Data.Fin.Triangle
 public import ReasLib.Combinatorics.BlockDesign
 public import ReasLib.Optimization.IntegerProgramming.ZeroOne
 
@@ -33,36 +34,15 @@ open ReasLib.Optimization.IntegerProgramming
 
 namespace BlockDesign
 
-/-- The strict row pairs `(i, i')` with `i < i'`, used to index the auxiliary variables attached
-to distinct rows. -/
-abbrev StrictRowPair (v : ℕ) := { p : Fin v × Fin v // p.1 < p.2 }
-
-namespace StrictRowPair
-
-/-- The first row in a strict row pair. -/
-abbrev fst {v : ℕ} (p : StrictRowPair v) : Fin v :=
-  p.1.1
-
-/-- The second row in a strict row pair. -/
-abbrev snd {v : ℕ} (p : StrictRowPair v) : Fin v :=
-  p.1.2
-
-/-- The two rows in a strict row pair are distinct. -/
-theorem fst_ne_snd {v : ℕ} (p : StrictRowPair v) :
-    p.fst ≠ p.snd :=
-  Fin.ne_of_lt p.2
-
-end StrictRowPair
-
 /-- The pure `0,1` linear formulation for block design parameters uses real binary entries `x i j`
 and real binary auxiliaries `y p j` for strict row pairs. The constraints prescribe row sums `r`,
 column sums `k`, and sums `λ` of the linearized products `x p.fst j * x p.snd j`. -/
 def ZeroOneLinearFeasible
     (v b r k lam : ℕ) : Prop :=
   ∃ x : Matrix (Fin v) (Fin b) ℝ,
-    ∃ y : StrictRowPair v → Fin b → ℝ,
+    ∃ y : Fin.StrictUpperTriangle v → Fin b → ℝ,
       is_zero_one_family (fun ij : Fin v × Fin b ↦ x ij.1 ij.2) ∧
-        is_zero_one_family (fun pj : StrictRowPair v × Fin b ↦ y pj.1 pj.2) ∧
+        is_zero_one_family (fun pj : Fin.StrictUpperTriangle v × Fin b ↦ y pj.1 pj.2) ∧
           (∀ i, ∑ j, x i j = r) ∧
             (∀ j, ∑ i, x i j = k) ∧
               (∀ p, ∑ j, y p j = lam) ∧
@@ -76,9 +56,9 @@ theorem zeroOneLinearFeasible_iff
     {v b r k lam : ℕ} :
     ZeroOneLinearFeasible v b r k lam ↔
       ∃ x : Matrix (Fin v) (Fin b) ℝ,
-        ∃ y : StrictRowPair v → Fin b → ℝ,
+        ∃ y : Fin.StrictUpperTriangle v → Fin b → ℝ,
           is_zero_one_family (fun ij : Fin v × Fin b ↦ x ij.1 ij.2) ∧
-            is_zero_one_family (fun pj : StrictRowPair v × Fin b ↦ y pj.1 pj.2) ∧
+            is_zero_one_family (fun pj : Fin.StrictUpperTriangle v × Fin b ↦ y pj.1 pj.2) ∧
               (∀ i, ∑ j, x i j = r) ∧
                 (∀ j, ∑ i, x i j = k) ∧
                   (∀ p, ∑ j, y p j = lam) ∧
@@ -92,14 +72,14 @@ strict row pair, the corresponding rows of the binary real matrix have dot produ
 theorem strictRowPair_dotProduct_eq
     {v b lam : ℕ}
     {x : Matrix (Fin v) (Fin b) ℝ}
-    {y : StrictRowPair v → Fin b → ℝ}
+    {y : Fin.StrictUpperTriangle v → Fin b → ℝ}
     (hx : is_zero_one_family (fun ij : Fin v × Fin b ↦ x ij.1 ij.2))
-    (hy : is_zero_one_family (fun pj : StrictRowPair v × Fin b ↦ y pj.1 pj.2))
+    (hy : is_zero_one_family (fun pj : Fin.StrictUpperTriangle v × Fin b ↦ y pj.1 pj.2))
     (hpair : ∀ p, ∑ j, y p j = lam)
     (hy_le_fst : ∀ p j, y p j ≤ x p.fst j)
     (hy_le_snd : ∀ p j, y p j ≤ x p.snd j)
     (hlower : ∀ p j, x p.fst j + x p.snd j - 1 ≤ y p j) :
-    ∀ p : StrictRowPair v, dotProduct (x p.fst) (x p.snd) = lam := by
+    ∀ p : Fin.StrictUpperTriangle v, dotProduct (x p.fst) (x p.snd) = lam := by
   intro p
   -- Each auxiliary coordinate coincides with the corresponding row-entry product.
   calc
@@ -128,7 +108,7 @@ theorem exists_hasParameters_iff_zeroOneLinearFeasible
   constructor
   · rintro ⟨A, hA⟩
     let x : Matrix (Fin v) (Fin b) ℝ := fun i j ↦ A i j
-    let y : StrictRowPair v → Fin b → ℝ := fun p j ↦ x p.fst j * x p.snd j
+    let y : Fin.StrictUpperTriangle v → Fin b → ℝ := fun p j ↦ x p.fst j * x p.snd j
     have hxBinary : is_zero_one_family (fun ij : Fin v × Fin b ↦ x ij.1 ij.2) := by
       apply is_zero_one_family_iff.mpr
       intro ij
@@ -139,7 +119,7 @@ theorem exists_hasParameters_iff_zeroOneLinearFeasible
       · right
         simp [x, h1]
     have hyBinary : is_zero_one_family
-        (fun pj : StrictRowPair v × Fin b ↦ y pj.1 pj.2) := by
+        (fun pj : Fin.StrictUpperTriangle v × Fin b ↦ y pj.1 pj.2) := by
       apply is_zero_one_family_iff.mpr
       intro pj
       -- The auxiliary variables are products of binary coordinates, hence still binary.
@@ -238,14 +218,14 @@ theorem exists_hasParameters_iff_zeroOneLinearFeasible
       have hrowPairDot := strictRowPair_dotProduct_eq
         hxBinary hyBinary hpair hy_le_fst hy_le_snd hlower
       obtain hlt | hgt := lt_or_gt_of_ne hii'
-      · let p : StrictRowPair v := ⟨(i, i'), hlt⟩
+      · let p : Fin.StrictUpperTriangle v := ⟨(i, i'), hlt⟩
         have hdotCast : (((dotProduct (A i) (A i') : ℕ) : ℝ)) = lam := by
           calc
           (((dotProduct (A i) (A i') : ℕ) : ℝ)) = dotProduct (x i) (x i') := hDotCast i i'
           _ = lam := by
             simpa [p] using hrowPairDot p
         exact_mod_cast hdotCast
-      · let p : StrictRowPair v := ⟨(i', i), hgt⟩
+      · let p : Fin.StrictUpperTriangle v := ⟨(i', i), hgt⟩
         have hdotCast : (((dotProduct (A i) (A i') : ℕ) : ℝ)) = lam := by
           calc
           (((dotProduct (A i) (A i') : ℕ) : ℝ)) = dotProduct (x i) (x i') := hDotCast i i'

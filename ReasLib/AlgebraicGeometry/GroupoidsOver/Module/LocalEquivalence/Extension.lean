@@ -23,7 +23,6 @@ public import Mathlib.CategoryTheory.Sites.IsSheafFor
 
 @[expose] public section
 
-set_option backward.privateInPublic true
 set_option maxHeartbeats 1600000
 
 open CategoryTheory Opposite FiberedCategoryOver.Groupoids
@@ -36,13 +35,13 @@ universe u
 namespace AlgebraicGeometry.GroupoidsOver.LocalEquivalenceModules
 
 variable {S : Scheme.{u}} {X Y : GroupoidsOver S}
-variable (f : X ⟶ Y) 
+variable (f : X ⟶ Y)
 
 /-- The sieve on which a target arrow between source images admits a source lift. -/
 private def liftedSectionSieve {x' x : X.total}
     (a : (toFunctor f).obj x' ⟶ (toFunctor f).obj x) : Sieve x' where
   arrows z k := ∃ l : z ⟶ x, (toFunctor f).map l = (toFunctor f).map k ≫ a
-  downward_closed := fun {z w} k hk h ↦
+  downward_closed := fun {_ _} k hk h ↦
     ⟨h ≫ hk.choose,
       ((toFunctor f).map_comp h hk.choose).trans
         ((congrArg (fun b ↦ (toFunctor f).map h ≫ b) hk.choose_spec).trans
@@ -50,4 +49,3 @@ private def liftedSectionSieve {x' x : X.total}
             (congrArg (fun b ↦ b ≫ a) ((toFunctor f).map_comp h k).symm)))⟩
 
 end AlgebraicGeometry.GroupoidsOver.LocalEquivalenceModules
-

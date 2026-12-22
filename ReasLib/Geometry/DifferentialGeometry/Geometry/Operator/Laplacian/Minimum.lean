@@ -10,6 +10,8 @@ import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 import Mathlib.Analysis.Calculus.DerivativeTest
+import ReasLib.Geometry.DifferentialGeometry.Bundle.TangentCoordChange.MatrixEntries
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -18,7 +20,6 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Geometry.Operator
 
 noncomputable section
-
 
 open Bundle
 open scoped Manifold ContDiff
@@ -55,16 +56,6 @@ private theorem mdifferentiableAt_tangentConstAt_self
     ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x v)
     (mem_baseSet_trivializationAt E (TangentSpace I) x)
 
-omit [FiniteDimensional ℝ E] in
-private theorem tangent_continuousLinearMapAt_self (x : M) :
-    (trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x =
-      (1 : E →L[Real] E) := by
-  rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
-    (b₀ := x) (b := x) (mem_chart_source H x)]
-  ext v
-  exact (tangentBundleCore I M).coordChange_self (achart H x) x
-    (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H x) v
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem writtenInExtChartAt_real_eq
     (f : M → Real) (x : M) :
@@ -73,28 +64,6 @@ private theorem writtenInExtChartAt_real_eq
   funext y
   rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
   rfl
-
-private theorem deriv_deriv_nonneg_of_isLocalMin
-    {φ : Real -> Real} {t₀ : Real}
-    (hmin : IsLocalMin φ t₀)
-    (hcont : ContinuousAt φ t₀) :
-    0 <= deriv (deriv φ) t₀ := by
-  by_contra hnot
-  have hneg : deriv (deriv φ) t₀ < 0 := lt_of_not_ge hnot
-  have hmax : IsLocalMax φ t₀ :=
-    isLocalMax_of_deriv_deriv_neg hneg hmin.deriv_eq_zero hcont
-  have hφ_const : φ =ᶠ[nhds t₀] fun _ => φ t₀ := by
-    unfold IsLocalMin IsMinFilter at hmin
-    unfold IsLocalMax IsMaxFilter at hmax
-    filter_upwards [hmin, hmax] with t hle hge
-    exact le_antisymm hge hle
-  have hderiv_const :
-      deriv φ =ᶠ[nhds t₀] fun _ => 0 := by
-    filter_upwards [hφ_const.deriv] with t ht
-    simpa using ht
-  have hzero : deriv (deriv φ) t₀ = 0 := by
-    simpa using hderiv_const.deriv_eq
-  linarith
 
 omit [FiniteDimensional ℝ E] in
 private theorem fderiv_fderiv_apply_self_nonneg_of_isLocalMin_model
@@ -118,7 +87,7 @@ private theorem fderiv_fderiv_apply_self_nonneg_of_isLocalMin_model
         simpa [line] using hF.continuousAt
       exact hF0.comp hline_cont
     have hnonneg : 0 <= deriv (deriv φ) 0 :=
-      deriv_deriv_nonneg_of_isLocalMin hmin_line hcont_line
+      DifferentialGeometry.Analysis.second_deriv_nonneg_of_isLocalMin hmin_line hcont_line
     have hline_deriv : ∀ t : Real, HasDerivAt line v t := by
       intro t
       simpa [line, one_smul] using ((hasDerivAt_id t).smul_const v).const_add y
@@ -321,7 +290,6 @@ theorem mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint
   simpa only [mvfderiv, ContinuousLinearMap.comp_apply, zero_apply] using
     congrArg (fun L : TangentSpace I x →L[Real] Real => L v) hmvfderiv
 
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mfderiv_eq_zero_at_spatial_min
     [I.Boundaryless]
@@ -332,7 +300,6 @@ theorem mfderiv_eq_zero_at_spatial_min
   mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint
     (I := I) hmin BoundarylessManifold.isInteriorPoint hf
 
-
 theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
     (g : SmoothRiemannianMetric I M) {f : M -> Real} {x : M}
     (hmin : IsLocalMin f x)
@@ -341,9 +308,6 @@ theorem gradientFun_eq_zero_at_spatial_min_of_isInteriorPoint
     gradientFun (I := I) g f x = 0 := by
   exact gradientFun_eq_zero_of_mfderiv_eq_zero (I := I) g f
     (mfderiv_eq_zero_at_spatial_min_of_isInteriorPoint (I := I) hmin hx hf)
-
-
-alias gradientFun_eq_zero_at_spatial_min := _root_.DifferentialGeometry.Geometry.Operator.gradientFun_eq_zero_of_isLocalMin
 
 def LaplacianNonnegativeAtSpatialMin
     [hVectorBundle : VectorBundle Real E (TangentSpace I : M -> Type _)]
@@ -409,7 +373,7 @@ private theorem fderiv_fderiv_self_nonneg_of_isLocalMin
   have hvModel :
       vModel = tangentSpaceModelContinuousLinearEquiv (I := I) x v := by
     dsimp only [vModel]
-    rw [tangent_continuousLinearMapAt_self]
+    rw [Analysis.Parabolic.TensorSpectral.chartJ_self]
     rfl
   have hmin_chart : IsLocalMin F z₀ := by
     have hmin' :
@@ -600,7 +564,6 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
         cov_gradientFun_inner_self_nonneg_at_spatial_min_of_isInteriorPoint
           (I := I) cov g hmc hmin hx hf hf_near hgrad v)
 
-
 theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
     [I.Boundaryless]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -614,7 +577,6 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
   0 <= laplacian (I := I) cov g f x :=
   laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
     (I := I) cov g hmc hmin BoundarylessManifold.isInteriorPoint hf hf_near hgrad
-
 
 theorem laplacianNonnegativeAtSpatialMin_of_metricCompatible
     [I.Boundaryless]

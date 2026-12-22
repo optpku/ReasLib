@@ -51,7 +51,7 @@ variable {params : Parameters h x₀ multiplier₀}
 
 namespace StoppedAttemptAnalysis
 
-open StochasticRun.Localization
+open _root_.LALM.Correction.StochasticRun.Localization
 
 variable {Q B b : ℕ+} {confidence : ℝ} {K : ℕ}
 variable {X : Set (EuclideanSpace ℝ (Fin n))}
@@ -393,7 +393,7 @@ theorem initialStepBound_nonneg_of_attempt
     unfold StoppedAttempt.baseStep
     rw [dite_eq_left hkK]
     cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hkK⟩ omega with
-    | inl u => simp [hstate]
+    | inl u => simp
     | inr a =>
         exfalso
         apply hnotactive
@@ -409,7 +409,7 @@ theorem initialStepBound_nonneg_of_attempt
       exact Nat.not_lt_of_ge hkPrefix
     rw [activeGradientErrorIntegrand, dite_eq_left hkK]
     cases hstate : attempt.state ⟨k, Nat.lt_succ_of_lt hkK⟩ omega with
-    | inl u => simp [hstate]
+    | inl u => simp
     | inr a =>
         exfalso
         apply hnotactive

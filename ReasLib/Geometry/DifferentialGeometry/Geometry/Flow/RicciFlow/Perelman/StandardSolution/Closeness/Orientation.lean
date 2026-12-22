@@ -44,18 +44,18 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 omit [T2Space M] in
 private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {t : ℝ}
-    (W : WindowedModelWitness eps kappa S x t) {ρ : ℝ} (hρ : ρ < modelRadius eps)
+    (W : WindowedModelWitness eps kappa S x t) {ρ : ℝ} (hρ : ρ < Real.invSqrt eps)
     {y : W.model.M}
     (hy : y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint ρ) :
     riemannianEDistOf (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) x (W.embedding y) ≤
       ENNReal.ofReal (Real.sqrt (1 + eps) * ρ) := by
-  have hR : 0 < modelRadius eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
+  have hR : 0 < Real.invSqrt eps := inv_pos.mpr (Real.sqrt_pos.mpr W.eps_pos)
   have hL : 0 < Real.sqrt (1 + eps) := Real.sqrt_pos.mpr (by linarith [W.eps_pos])
   have hsource : riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps) ⊆ W.embedding.source :=
+      (Real.invSqrt eps) ⊆ W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
   have hupper : ∀ z ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps), ∀ v : TangentSpace I3 z,
+      (Real.invSqrt eps), ∀ v : TangentSpace I3 z,
       (rescaledMetric S t (S.scalar t x) W.scalar_pos 0).inner (W.embedding z)
         (mfderiv I3 I3 W.embedding z v) (mfderiv I3 I3 W.embedding z v) ≤
         Real.sqrt (1 + eps) ^ 2 * (W.model.S.base.metric 0).inner z v v := by
@@ -68,7 +68,7 @@ private theorem edist_embedding_le_of_lt_modelRadius {eps kappa : ℝ} {x : M} {
     rw [heq] at hle
     exact hle
   have hy' : riemannianEDistOf (W.model.S.base.metric 0) W.model.basepoint y <
-      ENNReal.ofReal (modelRadius eps) :=
+      ENNReal.ofReal (Real.invSqrt eps) :=
     lt_of_le_of_lt hy ((ENNReal.ofReal_lt_ofReal_iff hR).mpr hρ)
   have hmap := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_ball
     (W.model.S.base.metric 0) (rescaledMetric S t (S.scalar t x) W.scalar_pos 0) W.embedding
@@ -206,7 +206,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 private theorem modelRadius_add_one_lt {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
-    modelRadius δ + 1 < modelRadius (δ / 4) := by
+    Real.invSqrt δ + 1 < Real.invSqrt (δ / 4) := by
   have hs : Real.sqrt (δ / 4) = Real.sqrt δ / 2 := by
     rw [Real.sqrt_div' δ (by norm_num : (0 : ℝ) ≤ 4),
       show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
@@ -214,7 +214,7 @@ private theorem modelRadius_add_one_lt {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1)
   have hlt : Real.sqrt δ < 1 := by
     rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
     exact Real.sqrt_lt_sqrt hδ.le hδ1
-  simp only [modelRadius, hs]
+  simp only [Real.invSqrt, hs]
   rw [inv_div]
   have h1 : 1 < (Real.sqrt δ)⁻¹ := one_lt_inv₀ hpos |>.mpr hlt
   have h2 : 2 / Real.sqrt δ = 2 * (Real.sqrt δ)⁻¹ := by rw [div_eq_mul_inv]
@@ -228,9 +228,9 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
       Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
     (hR : 1 ≤ Q.val.toSolutionOn.scalar T₀ x) {r D : ℝ} (hx : ‖x‖ ≤ r)
-    (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
+    (hD : r + 2 * (Real.invSqrt δ + 1) * Real.sqrt Λ ≤ D) :
     W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) := by
+      (Real.invSqrt δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) := by
   rintro _ ⟨y, hy, rfl⟩
   change ‖W.embedding y‖ < D + 1
   have hPs : (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀).scalar 0 x =
@@ -254,15 +254,15 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
   set u := |‖W.embedding y‖ - ‖x‖|
   set a := Real.sqrt ((parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀).scalar 0 x)
   set b := Real.sqrt Λ⁻¹
-  set c := Real.sqrt (1 + δ / 4) * (modelRadius δ + 1)
-  have hρ : 0 < modelRadius δ + 1 := by
-    have : 0 < modelRadius δ := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
+  set c := Real.sqrt (1 + δ / 4) * (Real.invSqrt δ + 1)
+  have hρ : 0 < Real.invSqrt δ + 1 := by
+    have : 0 < Real.invSqrt δ := inv_pos.mpr (Real.sqrt_pos.mpr hδ)
     linarith
   have hb : 0 ≤ b := Real.sqrt_nonneg _
   have ha1 : 1 ≤ a := by
     rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
     exact Real.sqrt_le_sqrt (by rw [hPs]; exact hR)
-  have hc : c ≤ 2 * (modelRadius δ + 1) := by
+  have hc : c ≤ 2 * (Real.invSqrt δ + 1) := by
     refine mul_le_mul_of_nonneg_right ?_ hρ.le
     rw [Real.sqrt_le_left (by norm_num)]
     linarith
@@ -273,7 +273,7 @@ private theorem image_subset_standardCapWindow {Q : StandardSolution} {T₀ : �
   have hreal := (ENNReal.ofReal_le_ofReal_iff (by positivity)).mp hchain
   have hbΛ : b * Real.sqrt Λ = 1 := by
     rw [← Real.sqrt_mul hΛ0.le, inv_mul_cancel₀ (by linarith), Real.sqrt_one]
-  have hu : u ≤ 2 * (modelRadius δ + 1) * Real.sqrt Λ := by
+  have hu : u ≤ 2 * (Real.invSqrt δ + 1) * Real.sqrt Λ := by
     have hsΛ : 0 ≤ Real.sqrt Λ := Real.sqrt_nonneg _
     have hu0 : 0 ≤ u := abs_nonneg _
     have hbu : b * u ≤ a * (b * u) := le_mul_of_one_le_left (mul_nonneg hb hu0) ha1
@@ -292,21 +292,6 @@ section StrictWitness
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem nonempty_euclidean_tangentOrientation :
-    Nonempty (TangentOrientationSection ThreeSpace) := by
-  let e := (finCongr (by simp : Module.finrank ℝ ThreeSpace = 3)).symm
-  let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation ThreeSpace
-    (Orientation.reindex ℝ ThreeSpace e
-      ((EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation))
-  obtain ⟨O, _⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_eq_of_smoothOrientation
-      (𝓡 3) o
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
-  let O₃ : DifferentialGeometry.ManifoldOrientation (𝓡 3) ThreeSpace 3 :=
-    cast (congrArg (fun n =>
-      DifferentialGeometry.ManifoldOrientation (𝓡 3) ThreeSpace n) hdim) O
-  exact ⟨O₃⟩
-
 private theorem isPreconnected_standardCapWindow (D : ℝ) :
     IsPreconnected (standardCapWindow D : Set ThreeSpace) := by
   have h : (standardCapWindow D : Set ThreeSpace) = Metric.ball 0 (D + 1) := by
@@ -323,15 +308,15 @@ theorem StandardSolution.exists_strict_oriented_witness
     (hR1 : 1 ≤ Q.val.toSolutionOn.scalar T₀ x.val) (hΛ1 : 1 ≤ Λ)
     (hΛ : ∀ y (v : TangentSpace (𝓡 3) y),
       Λ⁻¹ * StandardCap.metric.inner y v v ≤ (Q.val.metric T₀).inner y v v)
-    (hx : ‖x.val‖ ≤ r) (hD : r + 2 * (modelRadius δ + 1) * Real.sqrt Λ ≤ D) :
+    (hx : ‖x.val‖ ≤ r) (hD : r + 2 * (Real.invSqrt δ + 1) * Real.sqrt Λ ≤ D) :
     ∃ W : WindowedModelWitness δ standardModelKappa
         (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) x.val 0,
       (∀ a b, a + 2 * b ≤ modelOrder δ → ∀ s ∈ Icc (-modelDepth δ) 0,
-        ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (modelRadius δ),
+        ∀ y ∈ riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint (Real.invSqrt δ),
           tensor02CovDerivNormWith a (W.comparison.jet b s)
             (W.model.S.base.metric s) (W.model.S.base.metric s) y < δ) ∧
       ∃ hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-          (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace),
+          (Real.invSqrt δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace),
         (∀ o : TangentOrientationSection (standardCapWindow D),
           ∃ oN : TangentOrientationSection W.model.M,
             ∀ y ∈ (W.toRestrictOpen (x := x) hU).embedding.source,
@@ -345,7 +330,7 @@ theorem StandardSolution.exists_strict_oriented_witness
     have ht := ((mem_lifetimeInterval_carrier Q.val.lifetime Q.val.lifetime_pos T₀).mp hT₀mem).2
     rw [Q.lifetime_eq_one] at ht
     exact ENNReal.ofReal_lt_one.mp ht
-  obtain ⟨oE⟩ := nonempty_euclidean_tangentOrientation
+  obtain ⟨oE⟩ := Surgery.Topology.nonempty_tangentOrientationSection_threeSpace
   have hP : IsSolutionOn (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) :=
     parabolicSolution_isSolutionOn _ Q.val.isSolutionOn T₀ 1 one_pos hT₀mem
   have hwP : OrientedWitness (parabolicSolution Q.val.toSolutionOn T₀ 1 one_pos hT₀mem) oE
@@ -395,7 +380,7 @@ theorem StandardSolution.exists_strict_oriented_witness
   have hlt : δ / 4 < δ := by linarith
   let W := W₄.monoOfRegular hP hlt.le hδ1 hreg4
   have hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) :=
+      (Real.invSqrt δ + 1) ⊆ (standardCapWindow D : Set ThreeSpace) :=
     image_subset_standardCapWindow hT₀mem hδ hδ1 W₄ hΛ1 hΛ hR1 hx hD
   refine ⟨W, W₄.mono_of_regular_strict_of_lt hP hlt hδ1 hreg4, hU, ?_, ?_⟩
   · let : PreconnectedSpace (standardCapWindow D) :=

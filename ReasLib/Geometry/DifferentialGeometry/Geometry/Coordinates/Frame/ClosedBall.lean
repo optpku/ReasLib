@@ -18,9 +18,8 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
 
 variable {m : ℕ}
 local notation "EuN" => EuclideanSpace ℝ (Fin (m + 1))
-local instance : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
-  closedCellChartedSpaceSucc m
-local instance : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) := closedCellIsManifold m
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
+attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 private theorem closedCell_chart_eq {x y : ClosedCell (m + 1)}
     (hx : ‖x.val‖ < 1) (hy : ‖y.val‖ < 1) :

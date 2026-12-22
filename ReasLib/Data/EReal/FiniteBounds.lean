@@ -61,7 +61,7 @@ lemma sSup_range_eq_top_iff_no_realUpperBound
       rcases hy with ⟨x, rfl⟩
       exact hM x
     have : (⊤ : EReal) ≤ (M : EReal) := by
-      simpa [hTop] using hsSup_le
+      simp [hTop] at hsSup_le
     simp at this
   · intro hNoUpper
     rw [EReal.eq_top_iff_forall_lt]

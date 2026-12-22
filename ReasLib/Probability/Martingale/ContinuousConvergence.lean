@@ -68,8 +68,7 @@ private def natSkeletonFiltration
 subsequence `k = 2^n * m`. -/
 private theorem dyadicTime_mul_pow (n m : ℕ) :
     TimePartition.dyadicPartitionSequence n ((2 ^ n) * m) = m := by
-  simpa [TimePartition.dyadicPartitionSequence] using
-    TimePartition.dyadicRefinementIndex_spec 0 m n (Nat.zero_le n)
+  simp [TimePartition.dyadicPartitionSequence]
 
 omit [IsProbabilityMeasure μ] in
 /-- The positive-part bound restricts to every dyadic row. -/
@@ -242,6 +241,7 @@ private theorem bddAbovePosPartOfELpNormOneBounded
     exact (ENNReal.ofReal_le_coe).1 hRt
   exact (integral_mono_ae hposInt hnormInt hpos_le_norm).trans hnormBound
 
+omit [IsProbabilityMeasure μ] in
 /-- If one discrete sampled process converges almost surely both to its
 canonical limit process and to a given target, then these limits agree almost surely. -/
 private theorem sampledLimitProcess_ae_eq_of_ae_tendsto
@@ -271,6 +271,7 @@ private theorem dyadicRightApprox_eventually_le {t q : NNReal} (hqt : t < q) :
   intro m
   exact (hN (N + m) (Nat.le_add_right N m)).le
 
+omit [MeasurableSpace Ω] in
 /-- The dyadic row value at the ceiling index is exactly the sampled
 value at the right-dyadic approximation. -/
 private theorem dyadicRowProcess_rightApprox
@@ -281,6 +282,7 @@ private theorem dyadicRowProcess_rightApprox
   -- once through the explicit ceiling approximation.
   simp [dyadicRowProcess, TimePartition.dyadicPartitionSequence, NNReal.dyadicRightApprox]
 
+omit [MeasurableSpace Ω] in
 /-- Right continuity transports a strict upper-threshold witness to
 all sufficiently fine right-dyadic approximations. -/
 private theorem eventually_gt_dyadicRightApprox_of_lt
@@ -305,6 +307,7 @@ private theorem eventually_gt_dyadicRightApprox_of_lt
   rcases hstrictApprox with ⟨N, hN⟩
   exact ⟨N, fun m ↦ hN (N + m) (Nat.le_add_right N m)⟩
 
+omit [MeasurableSpace Ω] in
 /-- Right continuity transports a strict lower-threshold witness to
 all sufficiently fine right-dyadic approximations. -/
 private theorem eventually_lt_dyadicRightApprox_of_lt
@@ -362,6 +365,7 @@ private theorem ae_allDyadicRowUpcrossingsAeLtTop
   exact dyadicRowUpcrossingsAeLtTopRat
     (X := X) (ℱ := ℱ) (μ := μ) hX hbounded n hab
 
+omit [MeasurableSpace Ω] in
 /-- The finer dyadic row agrees with the coarser row on even indices. -/
 private theorem dyadicRowProcess_refine_even
     (n k : ℕ) (ω : Ω) :
@@ -372,6 +376,7 @@ private theorem dyadicRowProcess_refine_even
     simpa only [Nat.add_sub_cancel_left, pow_one] using h
   simp only [dyadicRowProcess, htime]
 
+omit [MeasurableSpace Ω] in
 /-- Every coarse dyadic crossing already appears in the next finer row
 no later than the corresponding even index. -/
 private theorem dyadicRowCrossingTime_le_refine
@@ -623,11 +628,12 @@ private theorem aeLtTop_dyadicRowUpcrossingsSup
       have hsubpos : 0 < (b : ℝ) - (a : ℝ) := sub_pos.mpr (Rat.cast_lt.2 hab)
       exact (ENNReal.ofReal_pos.mpr hsubpos).ne'
     exact ENNReal.div_lt_top
-      (by simpa [C] using ENNReal.add_ne_top.2 ⟨ENNReal.coe_ne_top, by simp⟩)
+      (by simp [C])
       hden
   filter_upwards [ae_lt_top hEnvelopeMeas hEnvelopeFinite] with ω hω
   exact hω
 
+omit [MeasurableSpace Ω] in
 /-- A finite dyadic envelope yields one uniform natural-number bound
 for all dyadic-row finite-horizon upcrossing counts on the same inner interval. -/
 private theorem natBoundOfDyadicUpcrossingsBeforeEnvelope
@@ -660,6 +666,7 @@ private theorem natBoundOfDyadicUpcrossingsBeforeEnvelope
   -- count and then by the global dyadic envelope bound.
   simpa using hBefore.trans (hRow.trans hEnvelopeLe)
 
+omit [MeasurableSpace Ω] in
 /-- Successive inner-barrier witnesses along one dyadic row force the
 finite-horizon upcrossing count to exceed the length of the witness prefix. -/
 private theorem lt_upcrossingsBefore_ofDyadicWitnessPrefix
@@ -736,6 +743,7 @@ private theorem lt_upcrossingsBefore_ofDyadicWitnessPrefix
         exact lt_of_le_of_lt ihSucc hStep
   exact hPrefix K le_rfl
 
+omit [MeasurableSpace Ω] in
 /-- If the `(k + 1)`-st continuous upper crossing were not before the
 horizon, then the finite-horizon upcrossing count could not exceed `k`. -/
 private theorem upperCrossingTime_lt_of_lt_upcrossingsBeforeNNReal
@@ -757,6 +765,7 @@ private theorem upperCrossingTime_lt_of_lt_upcrossingsBeforeNNReal
         (upperCrossingTime_mono (a := a) (b := b) (f := X) (N := T) (ω := ω) hk1n) hn
   exact not_lt_of_ge hSupLe hk
 
+omit [MeasurableSpace Ω] in
 /-- Every realized continuous lower crossing in a finite prefix occurs
 strictly before the horizon. -/
 private theorem lowerCrossingTime_lt_of_lt_upcrossingsBeforeNNReal
@@ -770,6 +779,7 @@ private theorem lowerCrossingTime_lt_of_lt_upcrossingsBeforeNNReal
       (n := k) (ω := ω))
     (upperCrossingTime_lt_of_lt_upcrossingsBeforeNNReal (X := X) hT hk)
 
+omit [MeasurableSpace Ω] in
 /-- A realized continuous lower crossing before the horizon lands in
 the lower barrier `Set.Iic a`. -/
 private theorem lowerCrossingValue_le_of_ltNNReal
@@ -813,6 +823,7 @@ private theorem lowerCrossingValue_le_of_ltNNReal
   rw [isClosed_Iic.closure_eq] at hmem_closure
   simpa [Set.mem_Iic] using hmem_closure
 
+omit [MeasurableSpace Ω] in
 /-- A realized continuous upper crossing before the horizon lands in
 the upper barrier `Set.Ici b`. -/
 private theorem upperCrossingValue_ge_of_ltNNReal
@@ -893,6 +904,7 @@ private theorem eventuallyDyadicRowLtOfLowerCrossing
   -- the eventual inequality is exactly the transported right-continuity estimate.
   simpa [dyadicRowProcess_rightApprox] using hN m
 
+omit [MeasurableSpace Ω] in
 /-- A strict upper-barrier witness at a continuous upper crossing
 persists on all sufficiently fine right-dyadic samples of one row. -/
 private theorem eventuallyDyadicRowGtOfUpperCrossing
@@ -931,6 +943,7 @@ private theorem eventuallyDyadicRowGtOfUpperCrossing
   -- and apply the eventual strict lower bound.
   simpa [dyadicRowProcess_rightApprox] using hN m
 
+omit [MeasurableSpace Ω] in
 /-- For `NNReal`-indexed paths, finite total upcrossings are
 equivalent to one uniform natural-number bound on every finite horizon. -/
 private theorem upcrossingsLtTopNNReal_iff
@@ -984,7 +997,7 @@ private theorem upcrossingsLtTopOfDyadicEnvelope
       have hZero : upcrossingsBefore (a : ℝ) (b : ℝ) X 0 ω = 0 := by
         simp [upcrossingsBefore]
       have hTooManyZero : K < 0 := by
-        simpa [hT0, hZero] using hTooMany'
+        simp [hT0, hZero] at hTooMany'
       exact Nat.not_lt_zero K hTooManyZero
     have hOuterPrefix :
         K + 1 ≤ upcrossingsBefore (a : ℝ) (b : ℝ) X T ω :=
@@ -1137,6 +1150,7 @@ private theorem submartingaleUpcrossingsAeLtTopNNReal
   exact upcrossingsLtTopOfDyadicEnvelope
     (X := X) (hX_rc := hX_rc) (ω := ω) haa' ha'b' hb'b hω_sup
 
+omit [MeasurableSpace Ω] in
 /-- Convergence of the natural-time skeleton supplies a finite full
 tail `liminf` for the continuous-time norm profile. -/
 private theorem liminfLtTopOfNatSkeletonTendstoNNReal
@@ -1174,6 +1188,7 @@ private theorem liminfLtTopOfNatSkeletonTendstoNNReal
     liminf_le_of_frequently_le' hFreq
   exact lt_of_le_of_lt hLiminf (by simp [B])
 
+omit [MeasurableSpace Ω] in
 /-- A finite alternating witness prefix forces the corresponding
 continuous upper crossing to occur before the witness horizon. -/
 private theorem upperCrossingTime_lt_ofContinuousWitnessPrefix
@@ -1246,6 +1261,7 @@ private theorem upperCrossingTime_lt_ofContinuousWitnessPrefix
     lt_of_le_of_lt hUpperFinal (hUpper_lt_T ⟨K, Nat.lt_succ_self K⟩)
   simpa [T] using hUpperFinal_lt
 
+omit [MeasurableSpace Ω] in
 /-- A realized continuous upper crossing before the horizon already
 contributes one index to the finite-horizon upcrossing count. -/
 private theorem leUpcrossingsBeforeOfUpperCrossingTimeLtNNReal
@@ -1259,6 +1275,7 @@ private theorem leUpcrossingsBeforeOfUpperCrossingTimeLtNNReal
   simp only [upcrossingsBefore]
   exact le_csSup hBound hn
 
+omit [MeasurableSpace Ω] in
 /-- Frequent visits below `a` and above `b` yield any prescribed
 finite alternating prefix of continuous witness times. -/
 private theorem existsAlternatingWitnessPrefixOfFrequently
@@ -1332,6 +1349,7 @@ private theorem existsAlternatingWitnessPrefixOfFrequently
       hNextGapNat j
     exact lt_of_lt_of_le (lt_add_of_pos_right _ (by norm_num : (0 : NNReal) < 1)) hstep
 
+omit [MeasurableSpace Ω] in
 /-- One alternating continuous witness prefix can be frozen onto a
 single dyadic row on any strictly smaller inner interval. -/
 private theorem dyadicWitnessPrefixOfContinuousWitnessPrefix
@@ -1577,7 +1595,7 @@ private theorem existsMonotoneBadSubsequenceOfNotTendstoZero
     intro n
     induction n with
     | zero =>
-        simpa [τ] using (zero_le (next 0) : (0 : NNReal) ≤ next 0)
+        simp [τ]
     | succ n ih =>
         have hge :
             max (τ n) ((n + 1 : ℕ) : NNReal) ≤ τ (n + 1) := by
@@ -1596,6 +1614,7 @@ private theorem existsMonotoneBadSubsequenceOfNotTendstoZero
     | succ n =>
         simpa [τ] using hnext_bad (max (τ n) ((n + 1 : ℕ) : NNReal))
 
+omit [IsProbabilityMeasure μ] in
 /-- The natural-time limit process is strongly measurable for the
 ambient terminal sigma-algebra. -/
 private theorem natSkeletonLimitProcess_stronglyMeasurable :
@@ -1615,6 +1634,7 @@ private theorem natSkeletonLimitProcess_stronglyMeasurable :
   rintro _ ⟨n, rfl⟩
   exact le_sSup ⟨(n : NNReal), rfl⟩
 
+omit [IsProbabilityMeasure μ] in
 /-- Any almost-sure terminal limit identifies the ambient canonical
 limit process. -/
 private theorem limitProcessAeEqOfAeTendstoNNReal
@@ -1631,6 +1651,7 @@ private theorem limitProcessAeEqOfAeTendstoNNReal
   filter_upwards [hchosen, hZlimit] with ω hωChosen hωZ
   exact tendsto_nhds_unique hωChosen hωZ
 
+omit [IsProbabilityMeasure μ] in
 /-- Any full-time path limit must agree with the natural-time limit
 process because both limits are seen along the cofinal natural-number subsequence. -/
 private theorem tendsto_natSkeletonLimit_of_fullTimeLimit

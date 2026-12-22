@@ -8,6 +8,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Probability.Distributions.FairCoin
+import all ReasLib.Probability.Distributions.FairCoin
 public import ReasLib.Probability.JointPMF
 public import ReasLib.Probability.JointPMF.Expectation
 public import Mathlib.Probability.Distributions.Bernoulli
@@ -36,58 +37,26 @@ open scoped BigOperators ENNReal ProbabilityTheory
 
 namespace ProbabilityTheory.TwoFairCoins
 
-/-- The fair-coin success probability is `1 / 2` in `ℝ`. -/
-private theorem fairProbReal :
-    (FairCoin.fairProb : ℝ) = 1 / 2 := by
-  calc
-    (FairCoin.fairProb : ℝ) =
-        Ber((1 : ℝ), 0, FairCoin.fairProb).real {1} := by
-      symm
-      rw [ProbabilityTheory.bernoulliMeasure_real_apply FairCoin.fairProb
-        (measurableSet_singleton (1 : ℝ))]
-      simp
-    _ = FairCoin.valuePmf.toMeasure.real {1} := by
-      rw [← FairCoin.valuePmf_toMeasure_eq]
-    _ = 1 / 2 := by
-      rw [MeasureTheory.measureReal_def,
-        FairCoin.valuePmf.toMeasure_apply_singleton 1 (measurableSet_singleton 1),
-        FairCoin.valuePmf_one]
-      norm_num
-
 /-- The fair-coin success probability is `1 / 2` in `ℝ≥0`. -/
 private theorem fairProbToNNReal :
     (unitInterval.toNNReal FairCoin.fairProb : NNReal) = (1 / 2 : NNReal) := by
   apply Subtype.ext
-  exact fairProbReal
+  exact FairCoin.coe_fairProb
 
 /-- The complementary fair-coin probability is `1 / 2` in `ℝ≥0`. -/
 private theorem fairProbSymmToNNReal :
     (unitInterval.toNNReal (unitInterval.symm FairCoin.fairProb) : NNReal) = (1 / 2 : NNReal) := by
   apply Subtype.ext
   change (1 - (FairCoin.fairProb : ℝ)) = (1 / 2 : ℝ)
-  rw [fairProbReal]
+  rw [FairCoin.coe_fairProb]
   norm_num
-
-/-- `ENNReal.ofReal (1 / 2)` is the ENNReal half mass. -/
-private theorem ennrealHalf :
-    ENNReal.ofReal (1 / 2 : ℝ) = (1 / 2 : ℝ≥0∞) := by
-  rw [one_div, ENNReal.ofReal_inv_of_pos]
-  · norm_num
-  · norm_num
-
-/-- `ENNReal.ofReal (1 / 4)` is the ENNReal quarter mass. -/
-private theorem ennrealQuarter :
-    ENNReal.ofReal (1 / 4 : ℝ) = (1 / 4 : ℝ≥0∞) := by
-  rw [one_div, ENNReal.ofReal_inv_of_pos]
-  · norm_num
-  · norm_num
 
 /-- Two quarter masses add to one half mass. -/
 private theorem quarterMassAdd :
     (1 / 4 : ℝ≥0∞) + (1 / 4 : ℝ≥0∞) = (1 / 2 : ℝ≥0∞) := by
   have hreal :
       ((1 / 4 : ℝ≥0∞) + (1 / 4 : ℝ≥0∞)).toReal = ((1 / 2 : ℝ≥0∞)).toReal := by
-    rw [ENNReal.toReal_add (by simp) (by simp), ← ennrealQuarter, ← ennrealHalf]
+    rw [ENNReal.toReal_add (by simp) (by simp), ← FairCoin.ennrealQuarter, ← FairCoin.ennrealHalf]
     norm_num
   exact (ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)).mp hreal
 
@@ -98,22 +67,9 @@ private theorem fourQuarterMassSum :
       ((1 / 4 : ℝ≥0∞) + ((1 / 4 : ℝ≥0∞) + ((1 / 4 : ℝ≥0∞) + (1 / 4 : ℝ≥0∞)))).toReal =
         (1 : ℝ≥0∞).toReal := by
     rw [ENNReal.toReal_add (by simp) (by simp), ENNReal.toReal_add (by simp) (by simp),
-      ENNReal.toReal_add (by simp) (by simp), ← ennrealQuarter]
+      ENNReal.toReal_add (by simp) (by simp), ← FairCoin.ennrealQuarter]
     norm_num
   exact (ENNReal.toReal_eq_toReal_iff' (by simp) (by simp)).mp hreal
-
-/-- A joint mass of `1 / 4` divided by a marginal mass of `1 / 2` gives a conditional
-mass of `1 / 2`. -/
-private theorem quarterMassDivHalf :
-    (1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞) = (1 / 2 : ℝ≥0∞) := by
-  have hreal :
-      ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)).toReal = ((1 / 2 : ℝ≥0∞)).toReal := by
-    rw [ENNReal.toReal_div, ← ennrealQuarter, ← ennrealHalf]
-    norm_num
-  have hfinite : ((1 / 4 : ℝ≥0∞) / (1 / 2 : ℝ≥0∞)) < ∞ := by
-    rw [div_eq_mul_inv]
-    exact ENNReal.mul_lt_top (by simp) (by simp)
-  exact (ENNReal.toReal_eq_toReal_iff' (ne_of_lt hfinite) (by simp)).mp hreal
 
 private theorem joint_sum_eq_one :
     ∑ p ∈ ({(0, 0), (0, 1), (1, 1), (1, 2)} : Finset (ℕ × ℕ)),
@@ -207,15 +163,15 @@ theorem sndMarginal_toMeasure_eq_binomial :
   match y with
   | 0 =>
       rw [sndMarginalZero, ProbabilityTheory.binomial_singleton]
-      rw [fairProbReal, ← ennrealQuarter]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealQuarter]
       norm_num
   | 1 =>
       rw [sndMarginalOne, ProbabilityTheory.binomial_singleton]
-      rw [fairProbReal, ← ennrealHalf]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealHalf]
       norm_num
   | 2 =>
       rw [sndMarginalTwo, ProbabilityTheory.binomial_singleton]
-      rw [fairProbReal, ← ennrealQuarter]
+      rw [FairCoin.coe_fairProb, ← FairCoin.ennrealQuarter]
       norm_num
   | y + 3 =>
       rw [sndMarginal_eq_zero_of_ne_zero_ne_one_ne_two]
@@ -252,11 +208,11 @@ theorem condSndGivenFst_zero_toMeasure_eq :
   | 0 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalZero]
       simpa [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal] using
-        quarterMassDivHalf
+        FairCoin.quarterMassDivHalf
   | 1 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalZero]
       simpa [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal] using
-        quarterMassDivHalf
+        FairCoin.quarterMassDivHalf
   | y + 2 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalZero]
       simp [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal]
@@ -276,11 +232,11 @@ theorem condSndGivenFst_one_toMeasure_eq :
   | 1 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalOne]
       simpa [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal] using
-        quarterMassDivHalf
+        FairCoin.quarterMassDivHalf
   | 2 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalOne]
       simpa [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal] using
-        quarterMassDivHalf
+        FairCoin.quarterMassDivHalf
   | y + 3 =>
       rw [ProbabilityTheory.JointPmf.condSndGivenFst_apply, joint_apply, fstMarginalOne]
       simp [ProbabilityTheory.bernoulliMeasure_def, fairProbSymmToNNReal, fairProbToNNReal]
@@ -317,28 +273,28 @@ open JointPmf
 theorem sndMarginal_toMeasure_real_zero :
     (sndMarginal joint).toMeasure.real {0} = 1 / 4 := by
   rw [sndMarginal_toMeasure_eq_binomial]
-  rw [ProbabilityTheory.binomial_real_zero, fairProbReal]
+  rw [ProbabilityTheory.binomial_real_zero, FairCoin.coe_fairProb]
   norm_num
 
 /-- The probability of exactly one head in two independent fair tosses is `1 / 2`. -/
 theorem sndMarginal_toMeasure_real_one :
     (sndMarginal joint).toMeasure.real {1} = 1 / 2 := by
   rw [sndMarginal_toMeasure_eq_binomial, ProbabilityTheory.binomial_real_singleton]
-  rw [fairProbReal]
+  rw [FairCoin.coe_fairProb]
   norm_num
 
 /-- The probability of two heads in two independent fair tosses is `1 / 4`. -/
 theorem sndMarginal_toMeasure_real_two :
     (sndMarginal joint).toMeasure.real {2} = 1 / 4 := by
   rw [sndMarginal_toMeasure_eq_binomial]
-  rw [ProbabilityTheory.binomial_real_self, fairProbReal]
+  rw [ProbabilityTheory.binomial_real_self, FairCoin.coe_fairProb]
   norm_num
 
 /-- The real-valued count has expectation `1` under `Bin(2, FairCoin.fairProb)`. -/
 private theorem integral_totalHeads_binomial_two :
     ∫ y : ℕ, (y : ℝ) ∂Bin(2, FairCoin.fairProb) = 1 := by
   -- Evaluate the expectation by the finite binomial integral formula.
-  rw [ProbabilityTheory.integral_binomial, fairProbReal]
+  rw [ProbabilityTheory.integral_binomial, FairCoin.coe_fairProb]
   rw [show Finset.Iic (2 : ℕ) = ({0, 1, 2} : Finset ℕ) by decide]
   norm_num [Finset.sum_insert, Nat.choose, smul_eq_mul]
 
@@ -353,7 +309,7 @@ private theorem integral_totalHeads_givenFirstZero :
         (ProbabilityTheory.integral_bernoulliMeasure
           (x := 1) (y := 0) FairCoin.fairProb (f := fun y : ℕ ↦ (y : ℝ)))
     _ = 1 / 2 := by
-      rw [fairProbReal]
+      rw [FairCoin.coe_fairProb]
       norm_num
 
 /-- The real-valued count has expectation `3 / 2` under `Ber(2, 1, FairCoin.fairProb)`. -/
@@ -367,7 +323,7 @@ private theorem integral_totalHeads_givenFirstOne :
         (ProbabilityTheory.integral_bernoulliMeasure
           (x := 2) (y := 1) FairCoin.fairProb (f := fun y : ℕ ↦ (y : ℝ)))
     _ = 3 / 2 := by
-      rw [fairProbReal]
+      rw [FairCoin.coe_fairProb]
       norm_num
 
 /-- The weighted sum of the real-valued count under the fair Bernoulli PMF on

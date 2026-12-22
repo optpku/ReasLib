@@ -17,74 +17,6 @@ variable {Ea : Type} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea]
   {U : Set M} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M U}
   {src srcBd : Section34CutLabelOf 𝒦 𝒦' → Set M}
 
-private theorem eq_of_source_subset_of_dim_le
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {m l : Section34CutLabelOf 𝒦 𝒦'}
-    (hml : src m ⊆ src l) (hd : section34Dim l ≤ section34Dim m) : m = l := by
-  obtain ⟨-, -, -, -, -, -, hdim, -⟩ := hcut
-  rcases hdim l m hml with heq | hlt
-  · exact heq
-  · omega
-
-private theorem faceArc_vertex_eq
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (a : Section34ArcIndex 𝒦 𝒦')
-    (w : Section34VertexIndex 𝒦 𝒦') (hsub : src (.faceArc a) ⊆ src (.vertexBall w)) :
-    a.1.2 = w := by
-  obtain ⟨-, -, -, hcell, -, -, -, -, -, harc, -, -, -, havoid, -⟩ := id hcut
-  have hsf : src (.faceArc a) ⊆ src (.faceDisk a.1.1) := by
-    rw [harc a]
-    exact inter_subset_right
-  obtain ⟨x, hx⟩ := (hcell (.faceArc a)).nonempty
-  have hi : Section34Incident w.1 a.1.1.1 := by
-    by_contra hi
-    have hxm : x ∈ src (.faceDisk a.1.1) ∩ src (.vertexBall w) := ⟨hsf hx, hsub hx⟩
-    rw [havoid a.1.1 w hi] at hxm
-    exact hxm
-  let b : Section34ArcIndex 𝒦 𝒦' := ⟨(a.1.1, w), hi⟩
-  have hab : src (.faceArc a) ⊆ src (.faceArc b) := by
-    rw [harc b]
-    exact fun y hy => ⟨hsub hy, hsf hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hab le_rfl
-  exact congrArg (fun r : Section34ArcIndex 𝒦 𝒦' => r.1.2) (Section34Label.faceArc.inj heq)
-
-private theorem patch_vertex_eq
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (p : Section34PatchIndex 𝒦 𝒦')
-    (w : Section34VertexIndex 𝒦 𝒦') (hsub : src (.patch p) ⊆ src (.vertexBall w)) :
-    p.1.2 = w := by
-  obtain ⟨-, -, -, hcell, -, -, -, -, -, -, -, hpatch, -, -, -, havoid, -⟩ := id hcut
-  have hst : src (.patch p) ⊆ src (.tetraBall p.1.1) := by
-    rw [hpatch p]
-    exact inter_subset_left
-  obtain ⟨x, hx⟩ := (hcell (.patch p)).nonempty
-  have hi : Section34Incident w.1 p.1.1.1 := by
-    by_contra hi
-    have hxm : x ∈ src (.tetraBall p.1.1) ∩ src (.vertexBall w) := ⟨hst hx, hsub hx⟩
-    rw [havoid p.1.1 w hi] at hxm
-    exact hxm
-  let q : Section34PatchIndex 𝒦 𝒦' := ⟨(p.1.1, w), hi⟩
-  have hpq : src (.patch p) ⊆ src (.patch q) := by
-    rw [hpatch q]
-    exact fun y hy => ⟨hst hy, hsub hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hpq le_rfl
-  exact congrArg (fun r : Section34PatchIndex 𝒦 𝒦' => r.1.2) (Section34Label.patch.inj heq)
-
-private theorem not_faceDisk_subset_vertexBall
-    (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) (s : Section34SimplexIndex 𝒦 3)
-    (w : Section34VertexIndex 𝒦 𝒦') : ¬ src (.faceDisk s) ⊆ src (.vertexBall w) := by
-  intro hsub
-  obtain ⟨-, -, -, hcell, -, -, -, -, -, harc, -, -, -, havoid, -⟩ := id hcut
-  obtain ⟨x, hx⟩ := (hcell (.faceDisk s)).nonempty
-  have hi : Section34Incident w.1 s.1 := by
-    by_contra hi
-    have hxm : x ∈ src (.faceDisk s) ∩ src (.vertexBall w) := ⟨hx, hsub hx⟩
-    rw [havoid s w hi] at hxm
-    exact hxm
-  let a : Section34ArcIndex 𝒦 𝒦' := ⟨(s, w), hi⟩
-  have hsa : src (.faceDisk s) ⊆ src (.faceArc a) := by
-    rw [harc a]
-    exact fun y hy => ⟨hsub hy, hy⟩
-  have heq := eq_of_source_subset_of_dim_le hcut hsa (by simp [section34Dim])
-  cases heq
-
 theorem Section34CutFrame.exists_edge_of_vertex_intersection
     (hcut : Section34CutFrame U 𝒦 𝒦' src srcBd) {w w' : Section34VertexIndex 𝒦 𝒦'}
     (hne : w ≠ w') (hmeet : (src (.vertexBall w) ∩ src (.vertexBall w')).Nonempty) :
@@ -97,22 +29,24 @@ theorem Section34CutFrame.exists_edge_of_vertex_intersection
   have hkw' : src k ⊆ src (.vertexBall w') := hk.2
   cases k with
   | vertexBall v =>
-    have hvw := Section34Label.vertexBall.inj (eq_of_source_subset_of_dim_le hcut hkw le_rfl)
-    have hvw' := Section34Label.vertexBall.inj (eq_of_source_subset_of_dim_le hcut hkw' le_rfl)
+    have hvw := Section34Label.vertexBall.inj
+      (Internal.eq_of_source_subset_of_dim_le hcut hkw le_rfl)
+    have hvw' := Section34Label.vertexBall.inj
+      (Internal.eq_of_source_subset_of_dim_le hcut hkw' le_rfl)
     exact (hne (hvw.symm.trans hvw')).elim
   | tetraBall t =>
-    have he := eq_of_source_subset_of_dim_le hcut hkw le_rfl
+    have he := Internal.eq_of_source_subset_of_dim_le hcut hkw le_rfl
     cases he
   | splitDisk e =>
     exact ⟨e, hvertexEdge w e ⟨x, hx.1, hxk⟩, hvertexEdge w' e ⟨x, hx.2, hxk⟩⟩
   | faceDisk s =>
-    exact (not_faceDisk_subset_vertexBall hcut s w hkw).elim
+    exact (Internal.not_faceDisk_subset_vertexBall hcut s w hkw).elim
   | patch p =>
-    exact (hne ((patch_vertex_eq hcut p w hkw).symm.trans
-      (patch_vertex_eq hcut p w' hkw'))).elim
+    exact (hne ((Internal.patch_vertex_eq hcut p w hkw).symm.trans
+      (Internal.patch_vertex_eq hcut p w' hkw'))).elim
   | faceArc a =>
-    exact (hne ((faceArc_vertex_eq hcut a w hkw).symm.trans
-      (faceArc_vertex_eq hcut a w' hkw'))).elim
+    exact (hne ((Internal.faceArc_vertex_eq hcut a w hkw).symm.trans
+      (Internal.faceArc_vertex_eq hcut a w' hkw'))).elim
   | edgeArc i =>
     have hxD : x ∈ src (.splitDisk i.1.2) := by
       rw [hedge i] at hxk

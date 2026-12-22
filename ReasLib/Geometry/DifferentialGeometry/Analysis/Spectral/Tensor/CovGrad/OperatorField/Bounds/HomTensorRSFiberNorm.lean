@@ -18,9 +18,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-
 noncomputable section
-
 
 open Bundle Manifold Set IsManifold DifferentialGeometry.Tensor0SBundle ContinuousLinearMap Filter
 open scoped Manifold Topology ContDiff BigOperators InnerProductSpace
@@ -46,17 +44,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 section GenericHomOpNorm
-
-private lemma exists_one_lt_mul_sq_lt {c L : ℝ} (h : c < L) :
-    ∃ r : ℝ, 1 < r ∧ c * r ^ 2 < L := by
-  have htend : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 c) := by
-    have h1 : Tendsto (fun r : ℝ => c * r ^ 2) (𝓝 1) (𝓝 (c * (1 : ℝ) ^ 2)) :=
-      tendsto_const_nhds.mul ((continuous_pow 2).tendsto 1)
-    simpa using h1
-  have hev : ∀ᶠ r in 𝓝 (1 : ℝ), c * r ^ 2 < L := htend.eventually (Iio_mem_nhds h)
-  have hev2 : ∀ᶠ r in 𝓝[>] (1 : ℝ), c * r ^ 2 < L := hev.filter_mono nhdsWithin_le_nhds
-  rcases (hev2.and self_mem_nhdsWithin).exists with ⟨r, hr2, hr1⟩
-  exact ⟨r, hr1, hr2⟩
 
 private lemma continuous_homBundle_opNorm
     {B : Type*} [TopologicalSpace B]
@@ -177,7 +164,7 @@ private lemma continuous_homBundle_opNorm
   rw [tendsto_order]
   refine ⟨?_, ?_⟩
   · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
+    obtain ⟨r, hr1, hrlt⟩ := Geometry.Metric.Internal.exists_one_lt_mul_sq_lt hc
     have hev1 : ∀ᶠ y in 𝓝 x₀, c * r ^ 2 < ‖Ψtil y‖ :=
       hnormtil_lim.eventually (lt_mem_nhds hrlt)
     filter_upwards [hev1, hfwd hr1] with y hy1 hy2
@@ -188,7 +175,7 @@ private lemma continuous_homBundle_opNorm
         _ = ‖Ψ y‖ * r ^ 2 := by ring
     exact lt_of_mul_lt_mul_right hchain (le_of_lt hr2pos)
   · intro c hc
-    obtain ⟨r, hr1, hrlt⟩ := exists_one_lt_mul_sq_lt hc
+    obtain ⟨r, hr1, hrlt⟩ := Geometry.Metric.Internal.exists_one_lt_mul_sq_lt hc
     have hlim2 : Tendsto (fun y => r ^ 2 * ‖Ψtil y‖) (𝓝 x₀) (𝓝 (r ^ 2 * ‖Ψ x₀‖)) :=
       hnormtil_lim.const_mul _
     have hlt2 : r ^ 2 * ‖Ψ x₀‖ < c := by rw [mul_comm]; exact hrlt
@@ -309,7 +296,6 @@ section Payoff
 
 variable (g : SmoothRiemannianMetric I M) (r a c : ℕ)
 
-
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -333,7 +319,6 @@ theorem exists_continuous_riemannianFiberNormSq_homTensorRS_section_clm_le
     (I := I) (M := M) g r a c x (Ψ x) v) ?_
   exact mul_le_mul_of_nonneg_right (hN_bound x)
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g r a x v)
-
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [CompleteSpace E] in

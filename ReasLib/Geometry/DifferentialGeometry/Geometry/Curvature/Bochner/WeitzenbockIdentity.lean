@@ -14,7 +14,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-
 noncomputable section
 
 open Bundle Manifold Set FiberBundle NormedSpace Filter
@@ -79,8 +78,6 @@ theorem laplacian_inner_self_half [I.Boundaryless]
         frobeniusSqGradVector (I := I) g V x := by
   rw [hLeibniz]
   ring
-
-alias laplacian_grad_eq_grad_laplacian_plus_ricciSharp := _root_.DifferentialGeometry.Geometry.Connection.connLaplacian_grad_eq_grad_laplacian_plus_ricciSharp_of_inner_form
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacian_grad_inner_eq_grad_laplacian_plus_ricci [I.Boundaryless]
@@ -333,7 +330,7 @@ theorem sum_abstractHessian_orthonormal_eq_laplacian [I.Boundaryless]
         chartInvGramMatrix (I := I) g x x k l *
           chartHessianTensor (I := I) g x f k l x) =
       chartHessTrace (I := I) g f x from rfl]
-  exact chartHessTrace_eq_laplacian_pointwise_of_boundaryless (I := I) g hf x
+  exact chartHessTrace_eq_laplacian_of_boundaryless (I := I) g hf x
 
 theorem sum_abstractHessian_smoothOrthoFrame_eq_laplacian [I.Boundaryless]
     (g : SmoothRiemannianMetric I M)
@@ -495,7 +492,7 @@ theorem leibnizTraceIdentity_holds [I.Boundaryless]
   set hgVV : ContMDiff I 𝓘(ℝ, ℝ) ∞
     (fun b : M => g.inner b (V b) (V b)) := normGradSq_contMDiff (I := I) g hf with hgVV_def
   have hV_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    Operator.gradFun_contMDiff_total (I := I) g hf
   have h_trace := sum_abstractHessian_smoothOrthoFrame_eq_laplacian (I := I) g hgVV x
   rw [← h_trace]
   rw [show ∑ i : Fin (Module.finrank ℝ E),
@@ -854,7 +851,7 @@ private lemma heart_per_summand_swap [I.Boundaryless]
   have hB_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) :=
     smoothOrthoFrame_smooth (I := I) g x i
   have hGf_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Gf) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    Operator.gradFun_contMDiff_total (I := I) g hf
   have hB_at : MDiffAt (T% B) x := (hB_smooth x).mdifferentiableAt (by simp)
   have hW_at : MDiffAt (T% W) x := (hW x).mdifferentiableAt (by simp)
   have hGf_at : MDiffAt (T% Gf) x := (hGf_smooth x).mdifferentiableAt (by simp)
@@ -1028,7 +1025,7 @@ private lemma heart_per_summand_assembled [I.Boundaryless]
   have hB_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B) :=
     smoothOrthoFrame_smooth (I := I) g x i
   have hGf_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Gf) :=
-    gradFun_contMDiff_total_section (I := I) g hf
+    Operator.gradFun_contMDiff_total (I := I) g hf
   have hB_at : MDiffAt (T% B) x := (hB_smooth x).mdifferentiableAt (by simp)
   have hQ_at : MDiffAt (T% Q) x :=
     covApply_mdifferentiableAt_local (cov := cov) hB_at
@@ -1212,7 +1209,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
           (X := smoothOrthoFrame (I := I) g x i) (Y := W)
           (Z := fun b => gradFun (I := I) g f b) (x := x)
           (smoothOrthoFrame_smooth (I := I) g x i) hW_smooth
-          (gradFun_contMDiff_total_section (I := I) g hf)
+          (Operator.gradFun_contMDiff_total (I := I) g hf)
       rw [show (smoothOrthoFrame (I := I) g x i x) =
               (smoothOrthoFrame (I := I) g x i) x from rfl,
           show w = W x from hW_eq.symm,
@@ -1237,7 +1234,7 @@ theorem heartOfBochnerInner_holds [I.Boundaryless]
       fun i => smoothOrthoFrame_smooth (I := I) g x i
     have hGf_smooth : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
         (T% (fun b => gradFun (I := I) g f b)) :=
-      gradFun_contMDiff_total_section (I := I) g hf
+      Operator.gradFun_contMDiff_total (I := I) g hf
     have h_each_diff : ∀ i : Fin (Module.finrank ℝ E),
         MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b : M =>
           abstractHessian (I := I) g f b

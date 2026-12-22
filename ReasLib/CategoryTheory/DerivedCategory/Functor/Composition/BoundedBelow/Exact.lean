@@ -60,7 +60,7 @@ noncomputable instance comparisonIsIsoOfSecondExact
       change IsIso ((Functor.Homotopy.toDerived G).map f.hom)
       exact (Functor.RightDerived.Exact.isInvertedBy G) _ hf
     exact isIso_of_reflects_iso _ DerivedCategory.Plus.ι
-  letI hunitG : IsIso (Functor.RightDerived.Bounded.unit G) :=
+  let hunitG : IsIso (Functor.RightDerived.Bounded.unit G) :=
     Functor.isIso_of_isRightDerivedFunctor_of_inverts
       (Functor.RightDerived.Bounded.functor G) (Functor.RightDerived.Bounded.unit G) hG
   rw [NatTrans.isIso_iff_isIso_app]
@@ -71,11 +71,11 @@ noncomputable instance comparisonIsIsoOfSecondExact
   rw [← NatTrans.isIso_app_iff_of_iso (comparison F G) e]
   let J := (InjectiveObject.ι A).mapHomotopyCategoryPlus.obj Y
   change IsIso ((comparison F G).app (DerivedCategory.Plus.Qh.obj J))
-  letI (n : ℤ) : Injective (J.obj.as.X n) := by dsimp [J]; infer_instance
-  letI : IsIso ((Functor.RightDerived.Bounded.unit F).app J) := by
+  let (n : ℤ) : Injective (J.obj.as.X n) := by dsimp [J]; infer_instance
+  let : IsIso ((Functor.RightDerived.Bounded.unit F).app J) := by
     dsimp only [Functor.RightDerived.Bounded.unit, Functor.RightDerived.Bounded.functor]
     infer_instance
-  letI : IsIso ((Functor.RightDerived.Bounded.unit (F ⋙ G)).app J) := by
+  let : IsIso ((Functor.RightDerived.Bounded.unit (F ⋙ G)).app J) := by
     dsimp only [Functor.RightDerived.Bounded.unit, Functor.RightDerived.Bounded.functor]
     infer_instance
   have hfac :
@@ -90,7 +90,7 @@ noncomputable instance comparisonIsIsoOfSecondExact
       Functor.whiskerRight_app, Functor.associator_hom_app,
       Category.comp_id]
     erw [Category.id_comp]
-  letI : IsIso ((Functor.RightDerived.Bounded.unit (F ⋙ G)).app J ≫
+  let : IsIso ((Functor.RightDerived.Bounded.unit (F ⋙ G)).app J ≫
       (comparison F G).app (DerivedCategory.Plus.Qh.obj J)) := by
     rw [hfac]
     exact IsIso.comp_isIso'

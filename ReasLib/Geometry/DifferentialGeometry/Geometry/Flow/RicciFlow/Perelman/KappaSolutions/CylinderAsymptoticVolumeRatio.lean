@@ -35,12 +35,6 @@ private local instance cylinderAvrProductMeasurable : MeasurableSpace (SphereTwo
   borel (SphereTwo × ℝ)
 private local instance cylinderAvrProductBorel : BorelSpace (SphereTwo × ℝ) := ⟨rfl⟩
 
-private theorem cylinderAvr_cast_apply {X : Type*}
-    {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂) (mu : @Measure X m₁) (U : Set X) :
-    (cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) mu) U = mu U := by
-  cases hm
-  rfl
-
 private theorem cylinderAvr_product_ball_volume_le
     (h : SmoothRiemannianMetric (𝓡 2) SphereTwo)
     (gP : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ, ℝ)) (SphereTwo × ℝ))
@@ -73,7 +67,7 @@ private theorem cylinderAvr_product_ball_volume_le
     _ = riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ *
         (volume : Measure ℝ) (Ioo (p.2 - r) (p.2 + r)) := by
       rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        cylinderAvr_cast_apply
+        cast_measure_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance),
         Measure.prod_prod]

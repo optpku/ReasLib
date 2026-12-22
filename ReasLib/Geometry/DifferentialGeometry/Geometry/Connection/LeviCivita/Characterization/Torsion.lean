@@ -45,7 +45,6 @@ theorem torsion_free_at_apply
   rw [cov.torsion_apply hX hY] at hzero
   exact sub_eq_zero.mp hzero
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_apply
     {cov : CovariantDerivative I E (TangentSpace I : M -> Type _)}
@@ -54,7 +53,6 @@ theorem torsion_free_apply
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     cov Y x (X x) - cov X x (Y x) = VectorField.mlieBracket I X Y x :=
   torsion_free_at_apply (I := I) (htf x) hX hY
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem torsion_free_family_apply
@@ -67,18 +65,6 @@ theorem torsion_free_family_apply
     G.connectionAt t Y x (X x) - G.connectionAt t X x (Y x) =
       VectorField.mlieBracket I X Y x :=
   torsion_free_apply (I := I) (htf t) hX hY
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem coordinate_basis_coord_eq_sum_inv_metric_inner
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv)
-    (a : Idx) (V : TangentSpace I x) :
-    basis.coord a V =
-      ∑ k : Idx, gInv a k * g.inner x (basis k) V :=
-  _root_.DifferentialGeometry.Tensor0SBundle.coord_eq_sum_inverseMetric_mul_inner g x basis gInv hinv a V
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
@@ -196,7 +182,6 @@ theorem coordinate_christoffel_symm_of_torsionFree
   rw [hzero] at hskew
   exact sub_eq_zero.mp hskew.symm
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_coordinateFrame_apply_symm
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -273,8 +258,8 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
   have hcoord :
       basis.coord k A =
         ∑ l : CoordinateIdx (𝕜 := Real) E, gInv k l * g.inner x0 (basis l) A :=
-    coordinate_basis_coord_eq_sum_inv_metric_inner
-      (I := I) g basis gInv hinv k A
+    Tensor0SBundle.coord_eq_sum_inverseMetric_mul_inner
+      (I := I) g x0 basis gInv hinv k A
   have hinner :
       ∀ l : CoordinateIdx (𝕜 := Real) E,
         g.inner x0 (basis l) A =
@@ -325,7 +310,6 @@ theorem leviCivitaConnectionOfMetric_coordinate_christoffel_formula
           refine Finset.sum_congr rfl fun l _ => ?_
           rw [koszulScalar_coordinateFrame_eq_metric_derivs (I := I) g x0 i j l]
 
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
     (g : SmoothRiemannianMetric I M) (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E) :
@@ -347,7 +331,6 @@ theorem leviCivitaConnectionOfMetric_coordinate_torsion_basis_zero
     rw [leviCivitaConnectionOfMetric_coordinate_christoffel_symm (I := I) g x0 i j k]
     ring
   simpa [hframe, hx, IsLocalFrameOn.coeff] using hcoeff
-
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnectionOfMetric_isTorsionFree

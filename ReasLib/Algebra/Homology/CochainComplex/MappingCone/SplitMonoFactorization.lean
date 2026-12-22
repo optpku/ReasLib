@@ -138,7 +138,7 @@ theorem π_naturality
       π α₁ ≫ mappingCone.map α₁ α₂ a b h := by
   dsimp only [map, π]
   apply biprod.hom_ext'
-  · simp [mappingCone.map, Category.assoc]
+  · simp [mappingCone.map]
   · simp only [biprod.inr_map_assoc, biprod.inr_desc, biprod.inr_desc_assoc,
       Preadditive.comp_neg, Preadditive.neg_comp]
     congr 1
@@ -237,7 +237,7 @@ def retraction (K L : CochainComplex C ℤ) (n : ℤ) :
 @[simp, stacks 013N]
 theorem ι_f_comp_retraction (α : K ⟶ L) (n : ℤ) :
     (ι α).f n ≫ retraction K L n = 𝟙 _ := by
-  simp [ι, retraction, Category.assoc]
+  simp [ι, retraction]
 
 /-- Each component of the canonical split-monomorphic factorization inclusion is split monic. -/
 @[stacks 013N]
@@ -262,10 +262,8 @@ def coneSection (α : K ⟶ L) (n : ℤ) :
 theorem coneSection_comp_π_f (α : K ⟶ L) (n : ℤ) :
     coneSection α n ≫ (π α).f n = 𝟙 _ := by
   apply mappingCone.ext_from α (n + 1) n rfl
-  · simp [coneSection, π, mappingCone.map, Category.assoc, Preadditive.sub_comp,
-      Preadditive.comp_sub]
-  · simp [coneSection, π, mappingCone.map, Category.assoc, Preadditive.sub_comp,
-      Preadditive.comp_sub]
+  · simp [coneSection, π, mappingCone.map, Category.assoc, Preadditive.sub_comp]
+  · simp [coneSection, π, mappingCone.map, Category.assoc, Preadditive.sub_comp]
 
 /-- The degreewise retraction and cone section decompose the identity on the factorization
 object. -/
@@ -276,15 +274,12 @@ theorem splitting_id (α : K ⟶ L) (n : ℤ) :
       𝟙 _ := by
   apply biprodX_ext_from
   · simp [retraction, coneSection, π, ι, mappingCone.map, Category.assoc,
-      Preadditive.comp_add, Preadditive.comp_sub, Preadditive.add_comp,
-      Preadditive.sub_comp]
+      Preadditive.comp_add, Preadditive.comp_sub]
   · apply mappingCone.ext_from (𝟙 K) (n + 1) n rfl
     · simp [retraction, coneSection, π, ι, biprod.lift_eq, mappingCone.map,
-        Category.assoc, Preadditive.comp_add, Preadditive.comp_sub,
-        Preadditive.add_comp, Preadditive.sub_comp]
+        Category.assoc, Preadditive.comp_add, Preadditive.comp_sub]
     · simp [retraction, coneSection, π, ι, biprod.lift_eq, mappingCone.map,
-        Category.assoc, Preadditive.comp_add, Preadditive.comp_sub,
-        Preadditive.add_comp, Preadditive.sub_comp]
+        Category.assoc, Preadditive.comp_add, Preadditive.comp_sub]
 
 /-- The canonical degreewise splitting of the split-monomorphic mapping-cone short complex. -/
 @[stacks 013N "degreewise splitting of the factorization short complex"]
@@ -304,8 +299,8 @@ theorem obj_plus
     CochainComplex.plus C (obj K L) := by
   obtain ⟨k, hk⟩ := hK
   obtain ⟨l, hl⟩ := hL
-  letI := hk
-  letI := hl
+  let := hk
+  let := hl
   refine ⟨min l (k - 1), ?_⟩
   rw [isStrictlyGE_iff]
   intro n hn
@@ -326,8 +321,8 @@ theorem obj_bounded_above
     CochainComplex.minus C (obj K L) := by
   obtain ⟨k, hk⟩ := hK
   obtain ⟨l, hl⟩ := hL
-  letI := hk
-  letI := hl
+  let := hk
+  let := hl
   refine ⟨max l k, ?_⟩
   rw [isStrictlyLE_iff]
   intro n hn

@@ -135,7 +135,7 @@ def closedPointOfMatrix (k : Type u) [Field k] (A : Matrix (Fin 3) (Fin 3) k) :
 theorem isClosed_singleton_closedPointOfMatrix (k : Type u) [Field k]
     (A : Matrix (Fin 3) (Fin 3) k) :
     IsClosed {closedPointOfMatrix k A} := by
-  letI : IsClosedImmersion (homOfCoords k (coordsOfMatrix k A)) :=
+  let : IsClosedImmersion (homOfCoords k (coordsOfMatrix k A)) :=
     isClosedImmersion_of_comp_eq_id _ _ (homOfCoords_comp k (coordsOfMatrix k A))
   have h := (homOfCoords k (coordsOfMatrix k A)).isClosedEmbedding.isClosed_range
   rwa [Set.range_eq_singleton] at h
@@ -189,7 +189,7 @@ private lemma rank_eq_one_iff_nonzero_and_minors (k : Type u) [Field k] (A : Mat
   · intro hA
     refine ⟨?_, ?_⟩
     · rintro rfl
-      simpa using hA
+      simp at hA
     · intro p q
       have hr := Matrix.rank_submatrix_le A p.succAbove q.succAbove
       rw [hA] at hr

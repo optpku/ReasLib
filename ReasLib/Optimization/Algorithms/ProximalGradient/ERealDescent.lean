@@ -54,7 +54,6 @@ variable (hg_effective_domain_subset_interior_f_effective_domain :
 variable (hf_toReal_smooth_on_interior_effective_domain :
   is_l_smooth_on (fun y ↦ (f y).toReal) (interior (effective_domain f)) Lf)
 
-
 /- Domain preservation, proximal support, and smooth descent for EReal prox-gradient steps. -/
 
 -- Proof sketch: let `x⁺ = T[L, f, g] x`. Apply the Chapter 5 descent lemma to
@@ -77,7 +76,7 @@ lemma prox_grad_operator_mem_effective_domain_g
           {T[L, f, g] x} := by
     -- Expand the Chapter 10 prox-grad operator back to the singleton proximal step.
     simpa [proximal_gradient_step] using prox_grad_operator_eq_singleton f g L x
-  rcases prox_singleton_implies_effective_domain_and_inner_support
+  rcases proximal_singleton_support
       ((((1 / L : PosReal) : EReal) • g))
       hg_scaled.1
       hg_scaled.2.2
@@ -144,7 +143,7 @@ lemma prox_grad_linear_term_le_toReal
       simpa [EReal.coe_sub] using hsupportE
     exact EReal.coe_le_coe_iff.mp hsupportE'
   have hLinv : (1 / (1 / L : PosReal) : ℝ) = (L : ℝ) := by
-    simp [PosReal.coe_inv]
+    simp
   have hleft :
       inner ℝ ((1 / (1 / L : PosReal) : ℝ) • (z - xPlus)) ((x : E) - xPlus) =
         (L : ℝ) * ‖(x : E) - xPlus‖ ^ (2 : ℕ) -
@@ -163,7 +162,7 @@ lemma prox_grad_linear_term_le_toReal
             (starRingEnd ℝ) (L : ℝ) * inner ℝ ((x : E) - xPlus) ((x : E) - xPlus) := by
           rw [inner_smul_left]
         _ = (L : ℝ) * ‖(x : E) - xPlus‖ ^ (2 : ℕ) := by
-          simp [real_inner_self_eq_norm_sq]
+          simp
     have hgrad :
         inner ℝ ((L : ℝ) • ((1 / L : ℝ) • ∇ (fun y ↦ (f y).toReal) (x : E))) ((x : E) - xPlus) =
           inner ℝ (∇ (fun y ↦ (f y).toReal) (x : E)) ((x : E) - xPlus) := by
@@ -530,9 +529,7 @@ theorem ProximalGradient.B1.stepsize_le_max
   cases i with
   | zero =>
       -- At the initial trial, the accepted stepsize is exactly `s`.
-      simpa [proximal_gradient_backtracking_trial_stepsize_coe] using
-        (le_max_left (s : ℝ)
-          (((η : ℝ) * (Lf : ℝ)) / (2 * (1 - (γ : ℝ)))))
+      simp [proximal_gradient_backtracking_trial_stepsize_coe]
   | succ n =>
       have hreject :
           ¬ proximal_gradient_backtracking_accepts

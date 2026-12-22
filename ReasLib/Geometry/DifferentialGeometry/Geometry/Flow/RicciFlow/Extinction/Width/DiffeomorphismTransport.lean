@@ -9,6 +9,7 @@ import ReasLib.Geometry.DifferentialGeometry.Topology.StandardModel
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Curvature.RicciPullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.Pullback
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+import ReasLib.Geometry.DifferentialGeometry.Geometry.Curve.VelocityRegularity
 
 noncomputable section
 
@@ -177,15 +178,9 @@ theorem unitTangent_chartRep_differentiableAt
     (hc : c.SmoothOn (I := I) univ) (hi : c.ImmersedOn (I := I) univ) :
     DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t)
       (fun y => c.unitTangent g y t) x) x :=
-  Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
+  Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
     ((c.unitTangent_contMDiff g univ hc hi t (mem_univ t)).contMDiffAt.of_le
       (by decide : (2 : WithTop ℕ∞) ≤ ∞))
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
-theorem slice_mdifferentiableAt (c : CurveMap Q) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) (x : ℝ) :
-    MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x :=
-  (CurveMap.slice_contMDiffAt c J hc t ht x).mdifferentiableAt (by simp)
 
 theorem curvatureVector_postcomposeDiffeomorph [I.Boundaryless]
     [T2Space Q] [T2Space A]
@@ -397,15 +392,6 @@ theorem disk_curvature_inequality_of_standardModelCopy
     exact hineq
 
 omit [FiniteDimensional ℝ E] in
-theorem chartRepAt_velocityField_differentiableAt {γ : ℝ → Q} {t : ℝ}
-    (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ γ t) :
-    DifferentiableAt ℝ (chartRepAt (I := I) γ
-      (fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) t) t := by
-  refine Variation.chartRepAt_differentiableAt_of_total_contMDiffAt
-    (I := I) (V := fun s => mfderiv 𝓘(ℝ, ℝ) I γ s (1 : ℝ)) ?_
-  exact hγ.velocityLift (m := 2) (by decide)
-
-omit [FiniteDimensional ℝ E] in
 theorem mfderiv_straightLine_apply_one (z v : ℂ) (s : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => z + t • v) s (1 : ℝ) = v := by
   have h : HasFDerivAt (fun t : ℝ => z + t • v) ((1 : ℝ →L[ℝ] ℝ).smulRight v) s :=
@@ -446,7 +432,8 @@ theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 :=
     (show ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (F ∘ fun t : ℝ => z + t • v) 0 from
       hF.comp_of_eq (contMDiffAt_straightLine z v 0) (by simp))
-  refine (chartRepAt_velocityField_differentiableAt (I := I) hγ).congr_of_eventuallyEq ?_
+  refine (Geometry.Riemannian.Variation.velocity_rep_diffAt (I := I)
+    (fun t : ℝ => F (z + t • v)) 0 hγ).congr_of_eventuallyEq ?_
   have hline : Tendsto (fun t : ℝ => z + t • v) (𝓝 (0 : ℝ)) (𝓝 z) := by
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)

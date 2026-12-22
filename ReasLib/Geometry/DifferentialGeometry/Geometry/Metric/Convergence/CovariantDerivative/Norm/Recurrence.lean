@@ -53,7 +53,7 @@ theorem component_l2_iter_cov_eq_sqrt_norm_sq
   congr 1
   rw [Tensor0SBundle.normSq0S_identity_eq_sum_sq (I := I) g y (r + j)
     (hframe.toBasisAt hy) hinv (iterCov (I := I) gC r T j y)]
-  simp only [compL2Sq]
+  simp only [DifferentialGeometry.Tensor0SBundle.compNormSqMulti]
   refine Finset.sum_congr rfl fun n _ => ?_
   rw [iterCovComp_eq_iterCov (I := I) gC T frame hframe hu j hy n]
   congr 1

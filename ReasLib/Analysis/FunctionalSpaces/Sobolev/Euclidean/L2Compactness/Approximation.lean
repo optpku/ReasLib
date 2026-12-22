@@ -2,6 +2,7 @@
 Source: https://github.com/abenenson/rellich-kondrachov
 -/
 
+import ReasLib.MeasureTheory.Measure.BorelSpace
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation
 import ReasLib.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -49,14 +50,8 @@ section Volume
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance : MeasurableSpace E := borel E
-local instance : BorelSpace E := ⟨rfl⟩
-local instance : OpensMeasurableSpace E := by
-  infer_instance
-local instance : MeasurableAdd E := by
-  infer_instance
-local instance : MeasurableNeg E := by
-  infer_instance
+attribute [local instance] borel
+attribute [local instance] BorelSpace.of_borel
 
 variable {K : Set E} (hK : IsCompact K) (hKm : MeasurableSet K)
 variable (ψ : E → ℝ)
@@ -483,7 +478,6 @@ lemma norm_sq_smoothL2_sub_extendByZeroL2_le_integral_norm_sq_translateL2_sub_ex
     exact this.trans_eq (hswap.trans hRHS_rewrite)
   -- Restore the original statement.
   simpa [S, F, μ] using hmain
-
 
 end Volume
 

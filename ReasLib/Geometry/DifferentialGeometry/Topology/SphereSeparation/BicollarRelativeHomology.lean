@@ -17,16 +17,9 @@ open Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private theorem bicollar_finTwo_eq_zero_or_one (i : Fin 2) :
-    i = 0 ∨ i = 1 := by
-  refine Fin.cases (Or.inl rfl) (fun j ↦ ?_) i
-  exact Fin.cases (Or.inr rfl) (fun k ↦ Fin.elim0 k) j
-
-
 def centralSliceComplementLower {a : ℝ} (ha : 0 < a) :
     Set ((zeroSliceDomain ha)ᶜ : Set (SphereTwo × AxialInterval a)) :=
   {x | x.1.2 < axialZero ha}
-
 
 def centralSliceComplementUpper {a : ℝ} (ha : 0 < a) :
     Set ((zeroSliceDomain ha)ᶜ : Set (SphereTwo × AxialInterval a)) :=
@@ -132,12 +125,12 @@ noncomputable def centralSliceComplementComponentsEquivFinTwo
       (fun _ ↦ centralSliceComplementUpper ha)
   apply ConnectedComponents.equivOfIsClopenOfIsConnected (U := U)
   · intro i
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl
     · exact centralSliceComplementLower_isClopen ha
     · exact centralSliceComplementUpper_isClopen ha
   · intro i j hij
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl <;>
-      rcases bicollar_finTwo_eq_zero_or_one j with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl <;>
+      rcases SphereSeparation.finTwo_eq_zero_or_one j with rfl | rfl
     · exact False.elim (hij rfl)
     · apply Set.disjoint_left.2
       intro x h₁ h₂
@@ -160,7 +153,7 @@ noncomputable def centralSliceComplementComponentsEquivFinTwo
     · exact Set.mem_iUnion.2 ⟨0, h⟩
     · exact Set.mem_iUnion.2 ⟨1, h⟩
   · intro i
-    rcases bicollar_finTwo_eq_zero_or_one i with rfl | rfl
+    rcases SphereSeparation.finTwo_eq_zero_or_one i with rfl | rfl
     · exact centralSliceComplementLower_isConnected ha
     · exact centralSliceComplementUpper_isConnected ha
 
@@ -184,7 +177,6 @@ theorem centralSliceComplement_reducedSingularH0_iso_int
     (TopCat.of ((zeroSliceDomain ha)ᶜ :
       Set (SphereTwo × AxialInterval a)))
     (centralSliceComplementComponentsEquivFinTwo ha)
-
 
 theorem axialInterval_contractibleSpace {a : ℝ} (ha : 0 < a) :
     ContractibleSpace (AxialInterval a) := by

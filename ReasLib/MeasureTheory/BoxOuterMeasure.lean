@@ -264,7 +264,7 @@ lemma boxOuterMeasure_zero_univ :
       boxOuterMeasureCoverCost_zeroDim_eq_top htiNonempty
     have htsumTop : (∑' n, boxOuterMeasureCoverCost 0 (t n)) = (⊤ : ENNReal) := by
       exact ENNReal.tsum_eq_top_of_eq_top ⟨i, htiTop⟩
-    simpa [htsumTop]
+    simp [htsumTop]
   exact top_le_iff.mp hTopLe
 
 /-- For a sequence of zero-dimensional open boxes, the sums of their outer measures
@@ -336,7 +336,7 @@ lemma boxOuterMeasure_zero_Icc (a b : Fin 0 → ℝ) :
 product volume. -/
 lemma boxOuterMeasure_zero_Icc_ne_volume (a b : Fin 0 → ℝ) :
     boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) := by
-  simpa [boxOuterMeasure_zero_Icc] using ENNReal.top_ne_one
+  simp [boxOuterMeasure_zero_Icc]
 
 /-- Equality of a closed coordinate box outer measure with its product volume forces
 the dimension to be nonzero. -/

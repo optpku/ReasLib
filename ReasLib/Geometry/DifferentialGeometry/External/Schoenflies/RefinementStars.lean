@@ -527,8 +527,9 @@ on both sides of the skeleton homeomorphism at once. -/
 theorem pos_pair_subset_edgeArc (R : S.Realization) {e a b : γ} (hl : S.skel.IsLink e a b) :
     ({R.pos a, R.pos b} : Set Plane) ⊆ Graph.edgeArc R.drawing e := by
   obtain ⟨-, -, hlink⟩ := R.isDrawing.edge_param (by rw [Graph.edgeSet_map]; exact hl.edge_mem)
-  have h0 : R.drawing e 0 ∈ Graph.edgeArc R.drawing e := Set.mem_image_of_mem _ zero_mem_I
-  have h1 : R.drawing e 1 ∈ Graph.edgeArc R.drawing e := Set.mem_image_of_mem _ one_mem_I
+  have h0 : R.drawing e 0 ∈ Graph.edgeArc R.drawing e :=
+    Set.mem_image_of_mem _ unitInterval.zero_mem
+  have h1 : R.drawing e 1 ∈ Graph.edgeArc R.drawing e := Set.mem_image_of_mem _ unitInterval.one_mem
   have hpair : ({R.pos a, R.pos b} : Set Plane) = {R.drawing e 0, R.drawing e 1} := by
     rcases (hl.map R.pos).eq_and_eq_or_eq_and_eq hlink with ⟨ha, hb⟩ | ⟨ha, hb⟩
     · rw [ha, hb]

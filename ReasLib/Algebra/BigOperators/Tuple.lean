@@ -1,10 +1,16 @@
 /-
 Project repository: https://github.com/optpku/ReasLib
+Source: https://github.com/qinz1yang/differential-geometry
 -/
 
 /-
 Copyright (c) 2026 the contributors to this file. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
+Copyright 2026 The DifferentialGeometry contributors
+Released under Apache 2.0 license as described in LICENSES/DifferentialGeometry/LICENSE.
 -/
 
 module
@@ -21,10 +27,23 @@ public import Mathlib.Data.Fintype.BigOperators
 
 public section
 
+protected theorem Fin.Internal.castAdd_ne_natAdd {p q : ℕ} (i : Fin p) (j : Fin q) :
+    Fin.castAdd q i ≠ Fin.natAdd p j := by
+  intro h
+  have hv := congrArg Fin.val h
+  rw [Fin.val_castAdd, Fin.val_natAdd] at hv
+  have := i.isLt
+  omega
+
 theorem Matrix.vec_pair_eq_ite {α : Type*} (a b : α) :
     ![a, b] = fun q => if q = 0 then a else b := by
   funext i
   exact Fin.cases rfl (fun j => by rw [Fin.eq_zero j]; rfl) i
+
+theorem Matrix.update_vec_pair_zero {α : Type*} (a b c : α) :
+    Function.update ![a, b] (0 : Fin 2) c = ![c, b] := by
+  funext i
+  by_cases hi : i = 0 <;> simp [Matrix.vec_pair_eq_ite, hi]
 
 namespace Fintype
 
@@ -80,6 +99,14 @@ theorem prod_comm_blocks (f : α → β → γ → δ → M) :
   simpa only [prod_prod_type] using
     (Finset.prod_comm (s := Finset.univ) (t := Finset.univ)
       (f := fun (ij : α × β) (kl : γ × δ) => f ij.1 ij.2 kl.1 kl.2))
+
+protected theorem Internal.sum_three_cycle {A : Type*} [Fintype A]
+    {R : Type*} [AddCommMonoid R] (F : A → A → A → R) :
+    (∑ a, ∑ b, ∑ c, F a b c) = ∑ a, ∑ b, ∑ c, F b c a := by
+  calc
+    (∑ a, ∑ b, ∑ c, F a b c) = ∑ a, ∑ c, ∑ b, F a b c :=
+      Finset.sum_congr rfl fun a _ => Finset.sum_comm
+    _ = ∑ c, ∑ a, ∑ b, F a b c := Finset.sum_comm
 
 /-- A product supported on tuples that vary in a single coordinate can be
 taken over just that coordinate. -/

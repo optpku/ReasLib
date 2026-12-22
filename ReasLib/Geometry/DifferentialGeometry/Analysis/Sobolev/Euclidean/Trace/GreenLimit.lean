@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.L2Convergence
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
 import Mathlib.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Function.L2Space
+import ReasLib.MeasureTheory.Function.L2
 
 noncomputable section
 
@@ -15,17 +16,6 @@ open MeasureTheory Set Filter
 open scoped Topology NNReal ENNReal
 
 namespace DifferentialGeometry.Analysis
-
-private theorem inner_toLp_eq_integral_mul
-    {P : Type*} [MeasurableSpace P] {μ : Measure P} {f g : P → ℝ}
-    (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
-    inner ℝ (hf.toLp f) (hg.toLp g) = ∫ x, f x * g x ∂μ := by
-  rw [L2.inner_def]
-  apply integral_congr_ae
-  filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
-  rw [hfx, hgx, real_inner_comm]
-  rfl
-
 
 theorem integral_mul_weak_deriv_snd_add_eq_boundary_of_tendsto
     {K : ℕ → ℝ≥0} {f : ℕ → ℝ × ℝ → ℝ} (hf : ∀ n, LipschitzWith (K n) (f n))
@@ -51,7 +41,7 @@ theorem integral_mul_weak_deriv_snd_add_eq_boundary_of_tendsto
       f n (x, b x) * g (x, b x) - f n (x, a x) * g (x, a x)) atTop (𝓝 B)) :
     (∫ p in regionBetween a b s, G p * g p + v p * fderiv ℝ g p (0, 1)) = B := by
   have hgrad := hweak (hgm.toLp g)
-  simp only [inner_toLp_eq_integral_mul] at hgrad
+  simp only [MeasureTheory.inner_toLp_eq_integral_mul] at hgrad
   have hfun := DifferentialGeometry.Analysis.Integration.tendsto_integral_mul_of_eLpNorm_two hfn hv hdgm hlim
   have hsum := hgrad.add hfun
   have hn (n : ℕ) :

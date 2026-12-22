@@ -79,35 +79,27 @@ def coord (k : Type u) [CommRing k] : MvPolynomial (Fin 2) k :=
   let u := X 0 * X 1
   if ringChar k = 2 then u * (u + 1) else u ^ 2
 
-/-- The domain `k[s, t]` of the universally reducible-fibre construction. -/
-abbrev Ring (k : Type u) [CommRing k] : Type u :=
-  MvPolynomial (Fin 2) k
-
 /-- The `k[x]`-algebra map sending `Polynomial.X` to `AllClosedFibres.coord`. -/
-def algebraMap (k : Type u) [CommRing k] : Polynomial k →ₐ[k] Ring k :=
+def algebraMap (k : Type u) [CommRing k] : Polynomial k →ₐ[k] (MvPolynomial (Fin 2) k) :=
   Polynomial.aeval (coord k)
 
 /-- The closed fibre `A / (x - α) A` of `AllClosedFibres.algebraMap`. -/
 abbrev closedFibre (k : Type u) [CommRing k] (α : k) : Type u :=
-  Ring k ⧸ Ideal.span {algebraMap k (Polynomial.X - Polynomial.C α)}
+  (MvPolynomial (Fin 2) k) ⧸ Ideal.span {algebraMap k (Polynomial.X - Polynomial.C α)}
 
 end AllClosedFibres
 
 namespace OriginFibre
 
-/-- The domain `k[u, v, w]` of the exceptional-origin construction. -/
-abbrev Ring (k : Type u) [CommRing k] : Type u :=
-  MvPolynomial (Fin 3) k
-
 /-- The map `k[x, y] → k[u, v, w]` sending `(x, y)` to `(u v, u w)`. -/
 def algebraMap (k : Type u) [CommRing k] :
-    MvPolynomial (Fin 2) k →ₐ[k] Ring k :=
+    MvPolynomial (Fin 2) k →ₐ[k] (MvPolynomial (Fin 3) k) :=
   MvPolynomial.aeval fun i : Fin 2 ↦
     if i = 0 then X (0 : Fin 3) * X 1 else X (0 : Fin 3) * X 2
 
 /-- The closed fibre `A / (x - α, y - β) A` of `OriginFibre.algebraMap`. -/
 abbrev closedFibre (k : Type u) [CommRing k] (α β : k) : Type u :=
-  Ring k ⧸
+  (MvPolynomial (Fin 3) k) ⧸
     Ideal.span
       {algebraMap k (X 0 - MvPolynomial.C α), algebraMap k (X 1 - MvPolynomial.C β)}
 

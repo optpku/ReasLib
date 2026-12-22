@@ -23,8 +23,6 @@ open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
 open HomologicalComplex ComplexShape
 open scoped Simplicial
 
-set_option backward.privateInPublic true
-
 noncomputable section
 
 universe u

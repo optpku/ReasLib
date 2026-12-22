@@ -37,15 +37,15 @@ private theorem coneUnderlyingModuleMap_app {A B : S.QcAlgebraUnder} (f : A ⟶ 
   let α : QcAlgebraUnder.sheaf S A ⟶ QcAlgebraUnder.sheaf S B :=
     ((QcAlgebraUnder.forget S).map f).right
   let rawUnit :
-      SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S A)) ⟶
+      SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S A)) ⟶
         (restrictionAlong α).obj
-          (SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S B))) := by
+          (SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S B))) := by
     let rawPush :=
       SheafOfModules.unitToPushforwardObjUnit
-        (SheafOfModules.ChangeOfRings.homOverId (ringSheafMap (J := Opens.grothendieckTopology S) α))
+        (SheafOfModules.ChangeOfRings.homOverId (Sheaf.ringSheafOfCommMap (J := Opens.grothendieckTopology S) α))
     exact rawPush ≫
-      (SheafOfModules.ChangeOfRings.pushforwardIso (ringSheafMap (J := Opens.grothendieckTopology S) α)).hom.app
-        (SheafOfModules.unit (ringSheaf (Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S B)))
+      (SheafOfModules.ChangeOfRings.pushforwardIso (Sheaf.ringSheafOfCommMap (J := Opens.grothendieckTopology S) α)).hom.app
+        (SheafOfModules.unit (CategoryTheory.Sheaf.ringSheafOfComm (J := Opens.grothendieckTopology S) (QcAlgebraUnder.sheaf S B)))
   let raw : QcAlgebraUnder.underlyingModule S A ⟶
       (restrictionAlong (A.obj.hom ≫ α)).obj (unitModule (Opens.grothendieckTopology S)
         (QcAlgebraUnder.sheaf S B)) :=

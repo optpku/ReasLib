@@ -124,13 +124,9 @@ namespace SmoothCutCapTransition
 
 variable {P Q D N : OrientedThreeStage.{u}} (E : SmoothCutCapTransition P Q D N)
 
-
 theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.ChildCore c) := by
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   exact ⟨⟨x, hx⟩⟩
-
-
-alias childCore_compact := _root_.DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.SmoothCutCapTransition.childCore_compactSpace
 
 theorem childCore_connected (c : ConnectedComponents Q.Carrier) : ConnectedSpace (E.ChildCore c) := by
   apply isConnected_iff_connectedSpace.mp
@@ -156,7 +152,6 @@ theorem childCore_isOpen (c : ConnectedComponents Q.Carrier) :
   rw [he]
   exact isOpen_connectedComponent
 
-
 def childCoreOpen (c : ConnectedComponents Q.Carrier) : TopologicalSpace.Opens E.trace.tubes.core :=
   ⟨{x | ConnectedComponents.mk x = E.childCoreComponent c}, E.childCore_isOpen c⟩
 
@@ -164,7 +159,6 @@ def childCoreOpen (c : ConnectedComponents Q.Carrier) : TopologicalSpace.Opens E
     ChartedSpace (EuclideanHalfSpace 3) (E.ChildCore c) :=
   let := E.coreCharts
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) (E.childCoreOpen c))
-
 
 theorem childCore_isManifold (c : ConnectedComponents Q.Carrier) :
     let := E.childCoreCharts c
@@ -220,7 +214,7 @@ theorem rfs_actual_descendants (c : ConnectedComponents Q.Carrier) :
     Nonempty (E.ChildCore c) ∧ CompactSpace (E.ChildCore c) ∧ ConnectedSpace (E.ChildCore c) ∧
       IsManifold (𝓡∂ 3) ∞ (E.ChildCore c) ∧
       IsConnected ((𝓡∂ 3).interior (E.ChildCore c)) :=
-  ⟨E.childCore_nonempty c, E.childCore_compact c, E.childCore_connected c,
+  ⟨E.childCore_nonempty c, E.childCore_compactSpace c, E.childCore_connected c,
     E.childCore_isManifold c, E.childCore_interior_connected c⟩
 
 end SmoothCutCapTransition

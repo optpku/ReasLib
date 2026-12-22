@@ -9,7 +9,6 @@ import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterIn
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
 import ReasLib.Geometry.DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
 
-
 noncomputable section
 
 open MeasureTheory Metric Filter Topology Set Function
@@ -27,7 +26,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma integral_const_indicator_eq
+lemma _root_.DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth.integral_const_indicator_eq
     {u : E → ℝ} (k : Fin d) (h : ℝ) (η : E → ℝ) (c : ℝ) :
     ∫ x, c * (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
         (diffQuot k h u x)^2 ∂(volume : Measure E) =
@@ -49,7 +48,6 @@ private lemma integral_const_indicator_eq
     · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx]; ring
     · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx]; ring]
   rw [MeasureTheory.integral_indicator (isClosed_tsupport η).measurableSet]
-
 
 theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -258,7 +256,7 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
             (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
             (diffQuot k h u x)^2 ∂(volume : Measure E)
         from by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]]
-    have h_indicator_eq := integral_const_indicator_eq (d := d) k h η
+    have h_indicator_eq := NirenbergCrossBoundsNonSmooth.integral_const_indicator_eq (d := d) k h η
       ((1 / (ε / d_real)) * Λ^2 * N^2) (u := u)
     rw [h_indicator_eq]
     have h_eta_sq_diffQuot_int : ∀ i : Fin d,
@@ -327,7 +325,6 @@ theorem translated_coeff_cutoff_deriv_diffQuot_cross_bound
     refine mul_le_mul_of_nonneg_left h_diffQuot_sq_le ?_
     rw [h_C_eq]; exact mul_nonneg h_d_real_sq_nn h_factor_nn
   linarith
-
 
 theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -840,7 +837,6 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
     rw [← h_C_eq]
   linarith
 
-
 theorem coeff_diffQuot_cutoff_deriv_cross_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
@@ -1045,7 +1041,7 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
             (diffQuot k h u x)^2 ∂(volume : Measure E) =
         M * N * ∫ x in tsupport η,
           (diffQuot k h u x)^2 ∂(volume : Measure E) :=
-      integral_const_indicator_eq (d := d) k h η (M * N) (u := u)
+      NirenbergCrossBoundsNonSmooth.integral_const_indicator_eq (d := d) k h η (M * N) (u := u)
     rw [show (∑ i : Fin d, ∑ j : Fin d, ∫ x, (M * N *
             (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
             ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2 +
@@ -1227,7 +1223,6 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
     rw [← h_C_eq]
   exact h_total_bound
 
-
 omit [NeZero d] in
 private theorem nirenbergTestFunction_sq_integral_le
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u)
@@ -1361,7 +1356,7 @@ private theorem nirenbergTestFunction_sq_integral_le
       (Set.indicator (tsupport η) (fun _ : E => (1 : ℝ)) x) *
       (diffQuot k h u x)^2 ∂(volume : Measure E) =
     8 * N^2 * ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) :=
-    integral_const_indicator_eq (d := d) k h η (8 * N^2) (u := u)
+    NirenbergCrossBoundsNonSmooth.integral_const_indicator_eq (d := d) k h η (8 * N^2) (u := u)
   rw [h_t1_eq]
   have h_t2_eq : ∫ x, 2 * (η x)^2 *
       (diffQuot k h
@@ -1378,7 +1373,6 @@ private theorem nirenbergTestFunction_sq_integral_le
         funext x; ring]
     rw [integral_const_mul]
   rw [h_t2_eq]
-
 
 theorem c_term_bound
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -1680,7 +1674,6 @@ theorem c_term_bound
         C * ∫ x in Ω', (u x)^2 ∂(volume : Measure E) := by ring
     linarith
   linarith
-
 
 omit [NeZero d] in
 theorem f_term_bound

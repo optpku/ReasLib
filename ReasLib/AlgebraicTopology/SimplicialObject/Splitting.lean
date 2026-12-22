@@ -109,18 +109,10 @@ def IsSplit (X : SimplicialObject C) : Prop :=
 namespace Splitting
 
 /-- A chosen monic splitting witnesses splitness of the underlying simplicial object. -/
-@[stacks 017P "chosen monic splitting witnesses splitness"]
+@[stacks 017P "chosen monic splitting witnesses splitness",
+  stacks 017P "splitness from an explicit monic splitting proof"]
 theorem isSplit {X : SimplicialObject C} (s : Splitting X) [s.IsMonic] :
     IsSplit X := ⟨s, inferInstance⟩
-
-/-- A chosen splitting witnesses splitness when monicity is supplied as an ordinary proof.
-
-This proof-form companion avoids requiring downstream users to install a temporary instance for
-an already established splitting property. -/
-@[stacks 017P "splitness from an explicit monic splitting proof"]
-theorem isSplit_of_monic {X : SimplicialObject C} (s : Splitting X)
-    (hs : s.IsMonic) : IsSplit X :=
-  _root_.CategoryTheory.SimplicialObject.Splitting.isSplit s
 
 end Splitting
 
@@ -287,7 +279,7 @@ theorem natTrans.app (S : Split C) (Δ : SimplexCategoryᵒᵖ) :
 @[stacks 017P "split decomposition natural isomorphism instance"]
 instance natTrans.isIso (C : Type u) [Category.{v} C] [HasFiniteCoproducts C]
     (Δ : SimplexCategoryᵒᵖ) : IsIso (natTrans C Δ) := by
-  letI : ∀ S : Split C, IsIso ((natTrans C Δ).app S) := fun S ↦ decomposition.isIso S Δ
+  let : ∀ S : Split C, IsIso ((natTrans C Δ).app S) := fun S ↦ decomposition.isIso S Δ
   exact NatIso.isIso_of_isIso_app _
 
 /-- The canonical decomposition of split simplicial objects as a natural isomorphism in a
@@ -337,7 +329,7 @@ private theorem exists_epi_of_le {m n : ℕ} (h : m ≤ n) :
   | refl => exact ⟨𝟙 _, inferInstance⟩
   | @step n h ih =>
     obtain ⟨e, he⟩ := ih
-    letI : Epi e := he
+    let : Epi e := he
     exact ⟨SimplexCategory.σ (0 : Fin (n + 1)) ≫ e, inferInstance⟩
 
 /-- A morphism of split simplicial objects in types that is injective on the distinguished
@@ -366,7 +358,7 @@ theorem app_injective_iff {S₁ S₂ : Split (Type u)} (Φ : S₁ ⟶ S₂) (n :
   constructor
   · intro hΦ m hm x y hxy
     obtain ⟨e, he⟩ := exists_epi_of_le hm
-    letI : Epi e := he
+    let : Epi e := he
     let a : Splitting.IndexSet (op ⦋n⦌) := Splitting.IndexSet.mk e
     apply Cofan.inj_injective_of_isColimit (S₁.s.isColimit (op ⦋n⦌)) a
     apply hΦ
@@ -396,7 +388,7 @@ theorem app_surjective_iff {S₁ S₂ : Split (Type u)} (Φ : S₁ ⟶ S₂) (n 
   constructor
   · intro hΦ m hm y
     obtain ⟨e, he⟩ := exists_epi_of_le hm
-    letI : Epi e := he
+    let : Epi e := he
     let a : Splitting.IndexSet (op ⦋n⦌) := Splitting.IndexSet.mk e
     obtain ⟨x, hx⟩ := hΦ ((S₂.s.cofan (op ⦋n⦌)).inj a y)
     obtain ⟨b, z, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit

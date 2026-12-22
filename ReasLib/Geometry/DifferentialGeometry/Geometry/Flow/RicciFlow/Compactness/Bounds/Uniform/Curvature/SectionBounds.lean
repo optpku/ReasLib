@@ -8,6 +8,7 @@ import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness
 
 import ReasLib.Geometry.DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.JetComparison.Tower
 import ReasLib.Geometry.DifferentialGeometry.Tensor.Mixed.Field
+import ReasLib.Geometry.DifferentialGeometry.Analysis.Estimates.ProductBounds
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
@@ -16,7 +17,6 @@ open DifferentialGeometry.TensorMetric
 set_option autoImplicit false
 
 noncomputable section
-
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
@@ -44,7 +44,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-
 def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :
     SmoothCcTensor g 0 s where
@@ -52,7 +51,6 @@ def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
     MixedSection.fromMultilinearSection (𝕜 := ℝ) (F := E) (IB := I)
       (E := (TangentSpace I : M → Type _)) ∞ A
   hasCompactSupport := HasCompactSupport.of_compactSpace _
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 @[simp] theorem smoothCompactTensorOfField_unit (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -124,10 +122,8 @@ theorem iterCovGrad_smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) 
   rw [hR]
   exact hL
 
-
 def riemannCurvatureSection (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 4 :=
   smoothCompactTensorOfField (I := I) g 4 (metricRm04 (I := I) (M := M) g)
-
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 @[simp] theorem riemannCurvatureSection_unit (g : SmoothRiemannianMetric I M) :
@@ -150,10 +146,6 @@ theorem iterCovGrad_riemannCurvatureSection (g : SmoothRiemannianMetric I M) (a 
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) a) :=
   iterCovGrad_smoothCompactTensorOfField (I := I) g 4 a (metricRm04 (I := I) (M := M) g)
 
-private theorem sqLeOfSqrtLe {a K : ℝ} (ha : 0 ≤ a) (h : Real.sqrt a ≤ K) :
-    a ≤ K ^ 2 := by
-  nlinarith [Real.sq_sqrt ha, Real.sqrt_nonneg a]
-
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M) (a : ℕ) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x : M,
@@ -162,7 +154,7 @@ theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M
         K ^ 2 := by
   obtain ⟨K, hK0, hK⟩ := exists_curvJet_sup (I := I) (M := M) g a
   refine ⟨K, hK0, fun x => ?_⟩
-  refine sqLeOfSqrtLe (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (4 + a) x _) ?_
+  refine DifferentialGeometry.Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (4 + a) x _) ?_
   rw [riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g a x]
   exact hK x
 
@@ -188,7 +180,6 @@ theorem exists_riemannCurvatureSection_jet_bounds (g : SmoothRiemannianMetric I 
       · have hmono : K ^ 2 ≤ max K K' ^ 2 := by nlinarith [le_max_left K K']
         exact le_trans (hK j (Nat.lt_succ_iff.mp hlt) x) hmono
 
-
 omit [SigmaCompactSpace M] in
 theorem exists_uniform_riemannCurvatureSection_bound
     (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
@@ -207,7 +198,7 @@ theorem exists_uniform_riemannCurvatureSection_bound
         ((riemannCurvatureSection (I := I) (M := M) g₀).toSection x) =
       normSq0S (I := I) g₀ x 4 (metricRm04 (I := I) (M := M) g₀ x) :=
     riemannianFiberNormSq_riemannCurvatureSection_eq (I := I) g₀ 0 x
-  refine sqLeOfSqrtLe (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _) ?_
+  refine DifferentialGeometry.Analysis.le_sq_of_sqrt_le (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 4 x _) ?_
   rw [hkey]
   exact hC x
 

@@ -42,7 +42,7 @@ theorem of_tensorSquareMul_flat
   have hI := RingHom.Flat.ker_pure_of_surjective hflat
     Algebra.tensorSquareMultiplication.surjective
   change (KaehlerDifferential.ideal A B).Pure at hI
-  letI : (KaehlerDifferential.ideal A B).Pure := hI
+  let : (KaehlerDifferential.ideal A B).Pure := hI
   exact ⟨(Ideal.cotangent_subsingleton_iff _).mpr
     (Ideal.isIdempotentElem_of_pure _)⟩
 

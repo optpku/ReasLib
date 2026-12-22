@@ -31,7 +31,7 @@ theorem compactSpace_iff_forall_isClosedMap_fst
       IsClosedMap (Prod.fst : Z × X → Z) := by
   constructor
   · intro hX Z _
-    letI := hX
+    let := hX
     exact isClosedMap_fst_of_compactSpace
   · intro h
     have hproj (Z : Type u) [TopologicalSpace Z] :

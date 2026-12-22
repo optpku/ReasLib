@@ -256,7 +256,7 @@ theorem pullbackSheafifyStalkComparison_inv_hom_id
     {X Y : TopCat.{w}} (f : X ⟶ Y) (𝒢 : Y.Sheaf A) (x : X) :
     pullbackSheafifyStalkComparisonInv f 𝒢 x ≫
       pullbackSheafifyStalkComparison f 𝒢 x = 𝟙 _ := by
-  haveI : IsIso (pullbackSheafifyStalkComparison f 𝒢 x) := by
+  have : IsIso (pullbackSheafifyStalkComparison f 𝒢 x) := by
     dsimp only [pullbackSheafifyStalkComparison]
     infer_instance
   apply (cancel_epi (pullbackSheafifyStalkComparison f 𝒢 x)).1

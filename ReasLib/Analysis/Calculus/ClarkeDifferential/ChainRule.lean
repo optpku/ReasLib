@@ -9,7 +9,7 @@ Project repository: https://github.com/optpku/ReasLib
 module
 
 public import ReasLib.Analysis.Calculus.ClarkeDifferential
-import ReasLib.Analysis.LocallyConvex.WeakDual
+import ReasLib.Analysis.LocallyConvex.WeakDualSeparation
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 import ReasLib.Analysis.Calculus.ClarkeDifferential.ContDiff
@@ -436,7 +436,7 @@ private lemma exactComponentQuotientVector_bounded_of_nearby_pairs
         (1 / p.2 : ℝ) • (h (p.1 + p.2 • d) - h p.1) := by
     -- Rewrite the exact quotient vector as one scalar multiple of the codomain difference.
     ext i
-    simp [exactComponentQuotientVector_apply, hp_ne]
+    simp [exactComponentQuotientVector_apply]
     field_simp [hp_ne]
   have hmove : dist (p.1 + p.2 • d) p.1 = p.2 * ‖d‖ := by
     -- The displacement from `p.1` to the endpoint in direction `d` has the expected size.
@@ -481,7 +481,7 @@ private lemma composite_quotient_eq_outer_exactComponentQuotient
       h p.1 + p.2 • exactComponentQuotientVector h d p = h (p.1 + p.2 • d) := by
     -- Compare the two codomain vectors coordinatewise and clear the scalar denominator.
     ext i
-    simp [exactComponentQuotientVector_apply, hp_ne]
+    simp [exactComponentQuotientVector_apply]
     field_simp [hp_ne]
     ring
   -- Once the codomain vectors agree, the two real difference quotients are identical.
@@ -924,7 +924,7 @@ private lemma toWeakDual_mem_chainRule_closedConvexHull_of_mem_clarkeDifferentia
   have h_local_comp :
       LocallyLipschitzAt (fun y ↦ g (h y)) x :=
     locallyLipschitzAt_comp_of_components g h x h_local_h h_local_g
-  rw [WeakDual.mem_closedConvex_iff_eval_le convex_closedConvexHull isClosed_closedConvexHull]
+  rw [WeakDual.mem_closedConvex_iff_eval convex_closedConvexHull isClosed_closedConvexHull]
   intro d
   have hξ_support :
       ξ d ≤ clarkeDirectionalDerivReal (fun y ↦ g (h y)) x d := by

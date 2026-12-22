@@ -652,7 +652,7 @@ private lemma isSemialgebraicNearFiber {κ : Type*} [Finite κ]
       z (Sum.inr cost) < w cost + z (Sum.inl ()) / 2}.isSemialgebraic := by
     convert hAll using 1
     ext z
-    simp only [mem_ofPred_eq, mem_preimage, Function.comp_apply, MvPolynomial.eval_X,
+    simp only [mem_ofPred_eq, Function.comp_apply, MvPolynomial.eval_X,
       map_add, map_mul, MvPolynomial.eval_C, t, n, n', Sum.elim_inl, Sum.elim_inr, div_eq_mul_inv]
     have hProjection (w : κ → ℝ) : (fun i ↦ Sum.elim z w (proj i)) =
         Sum.elim (z ∘ Sum.inl) w := by

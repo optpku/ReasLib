@@ -34,8 +34,8 @@ Brick B6 of `lem:polygonal-redrawing` (H6): polygonal connectivity one level up.
   concurrently and defines a relation of the same meaning; the two want unifying.
 * `IsLocallyPolyConnected` — the hypothesis replacing openness.
 * `PolyReaches.of_isPreconnected` — Lemma 1.1 (polygonal connectedness) over a carrier.
-* `exists_poly_of_isPreconnected'` — the old `exists_poly_of_isPreconnected` re-derived from
-  it, verbatim; the `example` below it is a machine check that the statements agree.
+* The final example checks that specializing the carrier theorem to an open set gives
+  the statement of `exists_poly_of_isPreconnected`.
 -/
 
 open Metric Set
@@ -207,11 +207,10 @@ theorem isLocallyPolyConnected_of_isOpen (hC : IsOpen C) : IsLocallyPolyConnecte
     PolyReaches.of_segment
       (((convex_ball w r).segment_subset (mem_ball_self hr) hz.1).trans hball)⟩
 
-/-- `PolyPath.exists_poly_of_isPreconnected`, re-derived from the carrier version. -/
-alias exists_poly_of_isPreconnected' := _root_.Schoenflies.exists_poly_of_isPreconnected
-
--- The generalisation is genuine: this `rfl` typechecks only if the statement above is
--- literally the one `PolyPath` proves, proof irrelevance doing the rest.
-example : @exists_poly_of_isPreconnected = @exists_poly_of_isPreconnected' := rfl
+-- Both proofs have the same statement when the carrier is open.
+example (hC : IsOpen C) (hconn : IsPreconnected C) (hx : x ∈ C) (hy : y ∈ C) :
+    exists_poly_of_isPreconnected hC hconn hx hy =
+      exists_poly_of_isPreconnected_of_locally
+        (isLocallyPolyConnected_of_isOpen hC) hconn hx hy := rfl
 
 end Schoenflies

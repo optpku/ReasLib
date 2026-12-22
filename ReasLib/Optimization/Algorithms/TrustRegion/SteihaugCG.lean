@@ -136,6 +136,7 @@ structure SteihaugCGAlgorithm (n : ℕ) where
       α j =
         steihaugResidualPairingAt gradient preconditionedGradient j /
           matrixQuadratic hessianApprox (searchDirection j)
+  /-- Each continuing Steihaug-CG iteration updates the trial step by `s_(j+1) = s_j + α_j d_j`. -/
   stepUpdate :
     ∀ j : ℕ, continuingIteration j → step (j + 1) = step j + α j • searchDirection j
   boundaryTauPos :
@@ -150,10 +151,12 @@ structure SteihaugCGAlgorithm (n : ℕ) where
     ∀ j : ℕ, continuingIteration j →
       steihaugWeightedNorm weightMatrix (step (j + 1)) ≥ Δ →
       returnedStep = step j + τBoundary j • searchDirection j
+  /-- Inside the trust region, the gradient update is `g_(j+1) = g_j + α_j B d_j`. -/
   gradientUpdate :
     ∀ j : ℕ, continuingIteration j →
       steihaugWeightedNorm weightMatrix (step (j + 1)) < Δ →
       gradient (j + 1) = gradient j + α j • hessianApprox.mulVec (searchDirection j)
+  /-- Inside the trust region, the preconditioned gradient is `v_(j+1) = W⁻¹ g_(j+1)`. -/
   preconditionedGradientUpdate :
     ∀ j : ℕ, continuingIteration j →
       steihaugWeightedNorm weightMatrix (step (j + 1)) < Δ →
@@ -210,30 +213,6 @@ abbrev SteihaugCGAlgorithm.weightedNorm (A : SteihaugCGAlgorithm n) (s : Euclide
 /-- The residual threshold `ε * sqrt (g₀ᵀ v₀)` used by the residual stopping test. -/
 abbrev SteihaugCGAlgorithm.residualThreshold (A : SteihaugCGAlgorithm n) : ℝ :=
   steihaugResidualThreshold A.ε A.gradient A.preconditionedGradient
-
-/-- On a continuing Steihaug-CG iteration, the next trial step is
-`s_(j + 1) = s_j + α_j d_j`. -/
-theorem SteihaugCGAlgorithm.step_next_eq (A : SteihaugCGAlgorithm n) {j : ℕ}
-    (hContinue : A.continuingIteration j) :
-    A.step (j + 1) = A.step j + A.α j • A.searchDirection j :=
-  A.stepUpdate j hContinue
-
-/-- On a continuing Steihaug-CG iteration that stays inside the trust region, the next gradient is
-`g_(j+1) = g_j + α_j B d_j`. -/
-theorem SteihaugCGAlgorithm.gradient_next_eq (A : SteihaugCGAlgorithm n) {j : ℕ}
-    (hContinue : A.continuingIteration j)
-    (hInterior : steihaugWeightedNorm A.weightMatrix (A.step (j + 1)) < A.Δ) :
-    A.gradient (j + 1) = A.gradient j + A.α j • A.hessianApprox.mulVec (A.searchDirection j) :=
-  A.gradientUpdate j hContinue hInterior
-
-/-- On a continuing Steihaug-CG iteration that stays inside the trust region, the next preconditioned
-gradient is
-`v_(j+1) = W⁻¹ g_(j+1)`. -/
-theorem SteihaugCGAlgorithm.preconditionedGradient_next_eq (A : SteihaugCGAlgorithm n) {j : ℕ}
-    (hContinue : A.continuingIteration j)
-    (hInterior : steihaugWeightedNorm A.weightMatrix (A.step (j + 1)) < A.Δ) :
-    A.preconditionedGradient (j + 1) = A.weightMatrixInv.mulVec (A.gradient (j + 1)) :=
-  A.preconditionedGradientUpdate j hContinue hInterior
 
 /-- On a continuing Steihaug-CG iteration that stays inside the trust region and does not satisfy
 the residual stopping test, the next search direction is

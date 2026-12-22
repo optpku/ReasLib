@@ -402,6 +402,7 @@ private lemma segment_corrected_remainder_hasDerivAt
   apply hmain.congr_deriv
   simp only [inner_sub_left, inner_gradient_left]
 
+omit [FiniteDimensional ℝ E] in
 /-- Along a segment based at `x`, the secant slopes of the scalar slice
 converge to the ambient gradient pairing at `x` when the parameter tends to `0` from the right.
 -/
@@ -422,6 +423,7 @@ private lemma segment_slope_tendsto_gradientPairing
   exact
     (hasDerivWithinAt_iff_tendsto_slope' (by simp : (0 : ℝ) ∉ Set.Ioi (0 : ℝ))).mp hslice
 
+omit [FiniteDimensional ℝ E] in
 /-- On the whole space, the corrected first-order remainder along a
 segment has derivative given by the gradient increment paired with the segment direction as soon
 as the canonical ambient gradient exists pointwise. -/
@@ -528,7 +530,7 @@ private lemma tangent_error_upperBound
       (by
         have hint : IntervalIntegrable (fun t : ℝ ↦ t) MeasureTheory.volume 0 1 :=
           Continuous.intervalIntegrable continuous_id 0 1
-        simpa [mul_assoc] using hint.const_mul ((L : ℝ) * (p d) ^ (2 : ℕ)))
+        simp [mul_assoc])
   have hR0 :
       (fun t : ℝ ↦ f (x + t • d) - f x - t * inner ℝ (∇ f x) d) 0 = 0 := by
     simp [d]
@@ -566,6 +568,7 @@ private lemma tangent_error_upperBound
     f y - f x - inner ℝ (∇ f x) (y - x) ≤ ((L : ℝ) / 2) * (p d) ^ (2 : ℕ) := hupper
     _ = ((L : ℝ) / 2) * (p (x - y)) ^ (2 : ℕ) := by rw [hp_sym]
 
+omit [p.IsNorm] in
 /-- A fixed-base affine-model remainder bound measured with the separated
 seminorm `p` still forces the prescribed field value `g x` to be the ambient gradient of `f` at
 `x`, after converting the seminorm control to the ambient norm on the finite-dimensional space. -/
@@ -663,7 +666,7 @@ private lemma gradient_quadratic_lower_bound_of_tangent_error_bounds
       have hpneg : p (y - (y + d)) = p d := by
         calc
           p (y - (y + d)) = p (-d) := by abel_nf
-          _ = p d := by simpa using (map_neg_eq_map p d)
+          _ = p d := by simp
       simpa [hpneg] using hy'
     have hphi_upper :
         φ (y + d) - φ y - inner ℝ gy d ≤
@@ -828,6 +831,7 @@ private lemma monotoneGradientBounds_of_cocoerciveGradient
       _ = (L : ℝ) * (p (x - y)) ^ (2 : ℕ) := by
             ring
 
+omit [FiniteDimensional ℝ E] [p.IsNorm] in
 /-- The tangent estimates at the convex-combination point give the two-sided Jensen gap
 bound after weighting the endpoint inequalities by `α` and `1 - α`. -/
 private lemma convexCombinationQuadraticBound_of_tangent_error_bounds
@@ -1191,6 +1195,7 @@ private lemma convexOn_univ_of_convexCombinationGradientBound
       positivity
   linarith
 
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [p.IsNorm] in
 /-- Nonnegativity of the Jensen gap implies convexity on the whole space. -/
 private lemma convexOn_univ_of_convexCombinationQuadraticBound
     (h7 : smoothConvexConvexCombinationQuadraticBoundOn p L Set.univ f) :
@@ -1275,7 +1280,7 @@ private lemma tangent_error_upperBound_of_monotoneGradientBounds
         exact hpair_upper
     · have hint : IntervalIntegrable (fun t : ℝ ↦ t) MeasureTheory.volume 0 1 :=
         Continuous.intervalIntegrable continuous_id 0 1
-      simpa [mul_assoc] using hint.const_mul ((L : ℝ) * (p d) ^ (2 : ℕ))
+      simp [mul_assoc]
   have hR0 : R 0 = 0 := by
     simp [R, d]
   have hR1 : R 1 = f y - f x - inner ℝ (∇ f x) (y - x) := by
@@ -1383,7 +1388,7 @@ private lemma gradient_quadratic_lower_bound_of_jensen
     have hseg : (1 - β) • x + (1 - (1 - β)) • y = x + β • (y - x) := by
       calc
         (1 - β) • x + (1 - (1 - β)) • y = AffineMap.lineMap x y β := by
-          simpa [AffineMap.lineMap_apply_module]
+          simp [AffineMap.lineMap_apply_module]
         _ = x + β • (y - x) := by
           simpa [add_comm] using (AffineMap.lineMap_apply_module' x y β)
     have hstep :
@@ -1407,6 +1412,7 @@ private lemma gradient_quadratic_lower_bound_of_jensen
   dsimp [A] at hlimit
   linarith
 
+omit [p.IsNorm] [FiniteDimensional ℝ E] in
 /-- With ambient gradient witnesses, the endpoint limit of the two-sided Jensen gap
 recovers both tangent estimates. -/
 private lemma tangent_error_bounds_of_jensen_of_hasGradientAt
@@ -1451,7 +1457,7 @@ private lemma tangent_error_bounds_of_jensen_of_hasGradientAt
     have hseg : (1 - β) • x + (1 - (1 - β)) • y = x + β • (y - x) := by
       calc
         (1 - β) • x + (1 - (1 - β)) • y = AffineMap.lineMap x y β := by
-          simpa [AffineMap.lineMap_apply_module]
+          simp [AffineMap.lineMap_apply_module]
         _ = x + β • (y - x) := by
           simpa [add_comm] using (AffineMap.lineMap_apply_module' x y β)
     have hstep : φ β - φ 0 ≤ β * (f y - f x) := by
@@ -1483,7 +1489,7 @@ private lemma tangent_error_bounds_of_jensen_of_hasGradientAt
     have hseg : (1 - β) • x + (1 - (1 - β)) • y = x + β • (y - x) := by
       calc
         (1 - β) • x + (1 - (1 - β)) • y = AffineMap.lineMap x y β := by
-          simpa [AffineMap.lineMap_apply_module]
+          simp [AffineMap.lineMap_apply_module]
         _ = x + β • (y - x) := by
           simpa [add_comm] using (AffineMap.lineMap_apply_module' x y β)
     have hstep :
@@ -1512,6 +1518,7 @@ private lemma tangent_error_bounds_of_jensen_of_hasGradientAt
   · linarith
   · simpa [B] using hupper
 
+omit [CompleteSpace E] [FiniteDimensional ℝ E] in
 /-- Affine combinations of two points on the same line remain on that
 line with the expected scalar parameter. -/
 private lemma affineLineCombination_eq
@@ -1522,7 +1529,7 @@ private lemma affineLineCombination_eq
   calc
     α • (x + s • d) + (1 - α) • (x + t • d)
         = α • x + (α * s) • d + ((1 - α) • x + ((1 - α) * t) • d) := by
-            simp [smul_add, smul_smul, mul_comm, mul_left_comm, mul_assoc]
+            simp [smul_add, smul_smul, mul_comm]
     _ = (α • x + (1 - α) • x) + ((α * s) • d + ((1 - α) * t) • d) := by
           abel_nf
     _ = (α + (1 - α)) • x + ((α * s) + (1 - α) * t) • d := by
@@ -1530,6 +1537,7 @@ private lemma affineLineCombination_eq
     _ = x + (α * s + (1 - α) * t) • d := by
           simp
 
+omit [CompleteSpace E] [FiniteDimensional ℝ E] in
 /-- Subtracting two points on the same affine line leaves the scalar
 difference times the direction vector. -/
 private lemma affineLineSub_eq
@@ -1562,6 +1570,7 @@ private lemma line_gradient_jensen_bound
   rw [affineLineCombination_eq x d s t α] at hline
   simpa [one_smul, zero_smul] using hline
 
+omit [p.IsNorm] [CompleteSpace E] [FiniteDimensional ℝ E] in
 /-- The two-sided quadratic Jensen gap bound restricts to the same one-dimensional quadratic Jensen-gap
 bound along every affine line `t ↦ x + t • d`. -/
 private lemma line_quadratic_jensen_bound
@@ -1580,6 +1589,7 @@ private lemma line_quadratic_jensen_bound
   rw [affineLineCombination_eq x d s t α, affineLineSub_eq x d s t] at hline
   simpa [one_smul, zero_smul] using hline
 
+omit [p.IsNorm] [FiniteDimensional ℝ E] in
 /-- Under the two-sided gradient pairing estimate, pairing the totalized gradient along a line with
 the line direction gives a monotone scalar field with a linear increment bound. -/
 private lemma segment_pairing_bounds_of_monotoneGradientBounds
@@ -1637,6 +1647,7 @@ private lemma segment_pairing_bounds_of_monotoneGradientBounds
       exact le_of_mul_le_mul_left hupper' hδ_pos
     exact ⟨hm_nonneg, hm_upper⟩
 
+omit [p.IsNorm] in
 /-- Restricting the two-sided quadratic Jensen gap bound to a line gives the right-tangent error bound
 at the left endpoint of the scalar slice. -/
 private lemma segment_tangent_error_bounds_of_convexCombinationQuadraticBound
@@ -2018,7 +2029,7 @@ private lemma rightDirectionalDerivativeLinearMapOfConvexCombinationQuadraticBou
         D (a • d) = D ((-a) • (-d)) := by
           congr 1
           calc
-            a • d = -((-a) • d) := by simpa using (neg_smul (-a) d).symm
+            a • d = -((-a) • d) := by simp
             _ = (-a) • (-d) := by rw [smul_neg]
         _ = (-a) * D (-d) := hsmul_nonneg (-d) hneg'.le
         _ = a * D d := by rw [hodd d]; ring
@@ -2049,7 +2060,7 @@ private lemma rightDirectionalDerivativeLinearMapOfConvexCombinationQuadraticBou
         calc
           (1 / 2 : ℝ) • (z + (2 * t) • d₁) + (1 / 2 : ℝ) • (z + (2 * t) • d₂)
               = (1 / 2 : ℝ) • z + t • d₁ + ((1 / 2 : ℝ) • z + t • d₂) := by
-                  simp [smul_add, smul_smul, mul_comm, mul_left_comm, mul_assoc]
+                  simp [smul_add, smul_smul, mul_comm]
           _ = ((1 / 2 : ℝ) • z + (1 / 2 : ℝ) • z) + (t • d₁ + t • d₂) := by
                 abel_nf
           _ = z + (t • d₁ + t • d₂) := by
@@ -2111,7 +2122,6 @@ private lemma rightDirectionalDerivativeLinearMapOfConvexCombinationQuadraticBou
   rw [abs_of_nonneg hnonneg]
   exact hupper
 
-
 /-- The two-sided Jensen gap yields an ambient gradient at each base point by giving
 an affine approximation with a quadratic remainder. -/
 private lemma hasGradientAt_of_convexCombinationQuadraticBound
@@ -2133,8 +2143,7 @@ private lemma hasGradientAt_of_convexCombinationQuadraticBound
     let d : E := y - z
     obtain ⟨hdEll, hdBound⟩ := hell d
     have hRiesz : inner ℝ gz d = ell d := by
-      simpa [gz] using
-        (InnerProductSpace.toDual_symm_apply (𝕜 := ℝ) (E := E) (x := gz) (y := ell))
+      simp [gz]
     -- Rewrite the recovered linear functional back into the ambient affine model at `z`.
     have hmodel :
         f y - affineModelAt f g z y = f y - f z - ell (y - z) := by
@@ -2173,12 +2182,6 @@ private lemma tangent_error_bounds_of_convexCombinationQuadraticBound
   have _ := hconv
   exact tangent_error_bounds_of_jensen_of_hasGradientAt
     h7 hgrad
-
-/-- The witnessed gradient pairing bound gives both tangent error estimates. -/
-private lemma tangent_error_bounds_of_monotoneGradientBounds
-    (h5 : smoothConvexMonotoneGradientBoundsWithGradientOn p L Set.univ f) :
-    smoothConvexTangentErrorBoundsOn p L (∇ f) Set.univ f := by
-  exact tangent_error_bounds_of_witnessedMonotoneGradientBounds h5
 
 /-- For a positive smoothness constant `L`, whole-space smooth convexity with respect to
 a separated seminorm is equivalent to six conditions on tangent error, gradient increments,
@@ -2238,7 +2241,7 @@ theorem convexC1SeminormSmooth_tfae
     exact ⟨fun x _ ↦ h3.1 x, monotoneGradientBounds_of_cocoerciveGradient h3.2 hL⟩
   tfae_have 5 → 2 := by
     intro h5
-    exact ⟨fun x ↦ h5.1 (by simp), tangent_error_bounds_of_monotoneGradientBounds h5⟩
+    exact ⟨fun x ↦ h5.1 (by simp), tangent_error_bounds_of_witnessedMonotoneGradientBounds h5⟩
   tfae_have 3 → 6 := by
     intro h2
     exact ⟨h2.1, convexCombinationGradientBound_of_gradient_quadratic_lower_bound h2.2 hL⟩

@@ -84,7 +84,8 @@ theorem trivialRestriction_id (i : X ⟶ X') [IsFirstOrderThickening i] (F K : X
         map_add' := trivialRestriction_add i F K (𝟙 U) } =
       𝟙 (trivialSection i F K U) := by
   ext m
-  simp [trivialRestriction] <;> rfl
+  simp [trivialRestriction]
+  rfl
 
 /-- Restriction along a composite morphism is the composite restriction. -/
 theorem trivialRestriction_comp (i : X ⟶ X') [IsFirstOrderThickening i] (F K : X.Modules)

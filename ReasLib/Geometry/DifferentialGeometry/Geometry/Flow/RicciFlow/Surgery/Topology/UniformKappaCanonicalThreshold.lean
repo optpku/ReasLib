@@ -24,7 +24,7 @@ open DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
 
 universe u
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.curvatureOperatorLowerBoundAt_mono_three {M : Type u} [TopologicalSpace M]
+protected theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.curvatureOperatorLowerBoundAt_mono_three {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold I3 ∞ M]
     (g : SmoothRiemannianMetric I3 M) (x : M)
     (A : algebraicCurvatureTensorSubmodule (I := I3) (M := M) x) {K K' : ℝ}
@@ -39,7 +39,7 @@ private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.Inco
   have h3 := mul_le_mul_of_nonneg_right hK h2
   linarith
 
-private theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
+protected theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
     (hPhi : Perelman.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
     (hA : A₀ ≤ A) (v : ℝ) :
     Perelman.rescalePinchingFunction A Phi v ≤ Perelman.rescalePinchingFunction A₀ Phi v := by
@@ -188,8 +188,8 @@ theorem _root_.DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab
   have hpin3 : Perelman.PhiAlmostNonnegative S3 D3.carrier
       (Perelman.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
-    exact curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
-      (rescalePinchingFunction_antitone_scale hPhi hA₀ hA0A _)
+    exact DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
+      (DifferentialGeometry.Topology.ClosedOrientedManifold.IncomingSlab.Internal.rescalePinchingFunction_antitone_scale hPhi hA₀ hA0A _)
   have hncAux : Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ((G.flow.timeShift a).timeRestrict W) kappa rho := by
     refine ⟨hrho, ?_⟩

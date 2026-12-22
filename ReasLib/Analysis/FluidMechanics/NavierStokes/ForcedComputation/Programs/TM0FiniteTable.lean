@@ -18,7 +18,7 @@ namespace ForcedComputation.FiniteMachine
 open Alternating Turing
 
 def encodeAction {g q : ℕ} (a : Fin (g + 1)) :
-    Fin (q + 1) × TM0.Stmt (Fin (g + 1)) → Instruction
+    Fin (q + 1) × TM0.Stmt (Fin (g + 1)) → TapeInstruction
   | (r, .move .left) => (r.val, a.val, 0)
   | (r, .move .right) => (r.val, a.val, 2)
   | (r, .write b) => (r.val, b.val, 1)
